@@ -1,0 +1,37 @@
+**Proposition 451.2 (singular obstruction to a uniform relative energy approximation).**
+In every neighborhood of $p=2$, no finite $M$ bounds $A_{p,\delta}\le M A_2$ uniformly over
+$0<\delta\le1$ and $w\in\mathbb C^2$, even for the CAR sign. In particular the estimate
+$|A_{p,\delta}(w)-A_2(w)|\le M|2/p-1|^2A_2(w)$ is impossible, and convergence to $A_2$ is not uniform.
+
+*Proof.* Let $a\to0$ through nonzero values of either sign, $p=2/(1+a)$, $\delta=a^2$,
+$\ell=\log(1/|a|)$ and $\kappa=2L^2$. The direction $w=(1,0)$ is differentiated along $H(tw)$
+with $|t|<\delta$, so every state used is faithful. Since $x=L-2\ell$ and $ax\to0$,
+
+$$
+\begin{gathered}
+k\cosh(ax)+a\sinh(ax)=a^2(\kappa+x)+O(a^4(1+|x|^3)),\\
+A_{p,a^2}(1,0)=\tfrac{16}5\ell+\tfrac{26}5-\tfrac85(\kappa+L)+o(1),\qquad
+\frac{A_{p,a^2}(1,0)}{A_2(1,0)}\sim\tfrac8{13}\ell\longrightarrow\infty.
+\end{gathered}
+\tag{451.9}
+$$
+
+Here division of the Taylor error by $\delta=a^2$ still gives $o(1)$, and $P,c=2+O(a^2)$.
+The smallest suffix eigenvalue is $a^4/(1+a^4)$, with both physical temperatures unchanged.
+Passing to the normalized root $B_\delta/\sqrt N$ and direction $H(w)/\sqrt N$ divides both
+quadratic forms by $N$, preserving the ratio and placing the obstruction precisely in §450's class.
+At each fixed $\delta$, the first nonzero exponent coefficients are explicitly
+
+$$
+\begin{aligned}
+A_0&=\tfrac{26}5+a^2[\tfrac{26}5-2\kappa-\tfrac8{5\delta}(\kappa+x)]+O_\delta(a^4),\\
+A_1&=\tfrac{14}5+a^2[\tfrac{14}5-2\kappa-\tfrac{8\delta}5(\kappa-x)]+O_\delta(a^4),\\
+C_\varepsilon&=-\tfrac{8\varepsilon}5[1+a^2(1-\kappa+x^2/2)]+O_\delta(a^4).
+\end{aligned}
+\tag{451.10}
+$$
+
+The $a^2$ coefficient in $A_0$ grows as $(8/(5\delta))\log(1/\delta)$; there is no linear exponent term.
+This is compatible with §450's even dependence on faithful root bands. It disproves neither a general
+one-sided lower energy comparison nor Wu's deficit inequality. $\square$
+

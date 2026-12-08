@@ -1,0 +1,36 @@
+**Corollary 451.4 (joint near-quadratic positive deficit).**
+On the same path $\delta=a^2$, $p=2/(1+a)$, $a\to0\ne0$, put
+$\gamma=16/5+8/(3L)$ and $b_2=14/5-2\log10/(3L)>7/15$. Then
+
+$$
+\begin{gathered}
+Q_{00}=\gamma\ell+O(1),\quad Q_{11}=b_2+o(1),\quad Q_{01}=-8\varepsilon/5+o(1),\\
+Q_{p,a^2}(w)\ge\tfrac\gamma2\ell|w_0|^2+\tfrac{b_2}2|w_1|^2
+\quad\text{for all sufficiently small nonzero }|a|.
+\end{gathered}
+\tag{451.15}
+$$
+
+*Proof.* Use (451.9), $B_0=-8\ell+6L+2\log5+o(1)$, $B_1=2\log10+o(1)$ and
+$\alpha=1/(3L)+O(a^2)$. For the displayed lower bound, take $Q_{00}\ge3\gamma\ell/4$,
+$Q_{11}\ge3b_2/4$ and absorb the mixed term with losses $\gamma\ell/4$ and
+$4|Q_{01}|^2/(\gamma\ell)\le b_2/4$ in the two diagonal coefficients.
+Formula (451.13) gives $\Delta_p^W(\tau_{a^2})\to2/5-\log(5/4)/(3L)>0$.
+Hence (451.14) yields (451.11) along this joint family with a positive, possibly $a$-dependent radius.
+The local sharp deficit is positive even where the relative energy ratio diverges. $\square$
+
+The proved class consists of two qubits, both temperatures $\log4$, either literal sign, a diagonal suffix base
+of arbitrarily small positive spectrum, and the four real dimensions of independent complex prefix coherences
+that preserve the suffix bit. It covers neither suffix-bit-changing coherences nor arbitrary Hermitian transverse
+matrices, arbitrary temperatures or dimensions. No spectrum-independent root neighborhood is asserted.
+The earlier diagonal cubic obstruction of §449 and the faithful-band bounds of §450 retain their scopes.
+
+The remaining quantifiers in Wu v1 Remark 3.15 are outstanding here: (3.54) with the exact coefficient (3.55)
+requires $E_p(\rho)\ge\alpha_p^*(\beta)D(\rho\Vert\bigotimes_i d_{t_i})$ for **every** finite signed-spin
+system, every sign pattern, every admissible finite collection $t_i\ge0$ with $\beta=\max_i t_i$,
+every positive invertible density and every $1<p<\infty$ (with the continuous coefficient at $\beta=0$).
+This section proves that inequality only in the specified local families and neither proves nor refutes its
+remaining universal validity with that sharp coefficient, or Conjecture 3.14's exact-time criterion.
+Wu's established crossing-$p=2$ and tracial cases, and §448's full finite-system $p=2$ positivity, remain intact;
+a local two-qubit calculation does not supply the missing arbitrary-sign, all-input proof.
+

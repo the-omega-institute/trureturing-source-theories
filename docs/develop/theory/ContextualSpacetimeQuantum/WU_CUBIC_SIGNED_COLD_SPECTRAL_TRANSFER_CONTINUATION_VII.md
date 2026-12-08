@@ -3144,3 +3144,314 @@ of their squared norms gives this difference at $r_2=1/2$.
 $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 451. Exact complex transverse curvature at a collapsing suffix
+
+This section continues §§448–450 as read at Theory commit `91019819c726450b327e3b2ab47ac3b5f93abf07`.
+The physical functional and prescribed sharp coefficient are due to Jinsong Wu, *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, Remark 3.15, (3.54)–(3.55),
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The complex Hessian, spectral obstruction and local deficit proofs below reconstruct the supplied
+8 December 2026 `wu-next.txt` research proof; its numerical checks are not premises here.
+
+Use ordinary trace and natural logarithms. For $1<p<\infty$ put
+
+$$
+L=\log2,\quad q=\tfrac14,\quad \beta=\log4=2L,\quad p'=\frac p{p-1},\quad
+a=\frac2p-1,\quad r=1+a,\quad s=1-a,\quad c=\frac2{1-a^2}.
+$$
+
+On the ordered basis $00,01,10,11$ take the literal jumps and reference density
+
+$$
+e=|0\rangle\langle1|,\quad P_\varepsilon=\operatorname{diag}(1,\varepsilon),\quad
+J_1=e\otimes I,\quad J_2=P_\varepsilon\otimes e,\quad
+\varepsilon\in\{-1,1\},\quad D=\operatorname{diag}(1,4,4,16)/25.
+\tag{451.1}
+$$
+
+Both actual temperatures equal $\beta$. Direct multiplication gives $J_i^2=0$,
+$`J_iJ_i^*+J_i^*J_i=I`$, $J_1J_2=\varepsilon J_2J_1$ and $`J_1^*J_2=\varepsilon J_2J_1^*`$.
+Thus $\varepsilon=-1$ is the genuine CAR sign. For a positive root $X$ define
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^2\frac c{1+q}\left[
+ \operatorname{Tr}X^2(Q_i+q(I-Q_i))
+ -q^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+ -q^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\quad Q_i=J_iJ_i^*,\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+\qquad n_X=\operatorname{Tr}X^2.
+\end{aligned}
+\tag{451.2}
+$$
+
+These are homogeneous of degree two, with $E_p(\rho)=\mathcal E_p(\sqrt\rho)$ exactly (447.2),
+since $\theta=1/p=r/2$, and $\mathcal U(X)=n_XD(X^2/n_X\Vert D)$.
+For $0<\delta\le1$ and **independent** $w_0,w_1\in\mathbb C$ set
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,2\delta,2),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R=|w_0|^2+|w_1|^2,\quad N=5(1+\delta^2),\quad N_w=N+2R,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w.
+\end{gathered}
+\tag{451.3}
+$$
+
+If $\sqrt R<\delta$, the two suffix blocks have lower bounds $\delta-|w_0|$ and $1-|w_1|$;
+hence the root and density are faithful. With the first qubit as prefix, its actual root compression is
+
+$$
+\begin{gathered}
+G=\operatorname{diag}(1,2)/\sqrt5,\quad
+V=\operatorname{Tr}_{U}[(G\otimes I)\sqrt{\rho_{\delta,w}}]
+  =\sqrt5\operatorname{diag}(\delta,1)/\sqrt{N_w},\\
+Y=G\otimes V=B_\delta/\sqrt{N_w},\quad Z=H(w)/\sqrt{N_w},\quad
+b=\operatorname{Tr}V^2=N/N_w,\quad h=2R/N_w,\quad
+V^2/b=\tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}
+\tag{451.4}
+$$
+
+Indeed the weighted prefix trace kills $H(w)$, proving exact transversality. The actual suffix marginal is
+$\operatorname{diag}(5\delta^2+2|w_0|^2,5+2|w_1|^2)/N_w$, generally different from $\tau_\delta$.
+
+**Theorem 451.1 (exact energy and sharp deficit Hessians).** Put
+
+$$
+\begin{gathered}
+k=4(\cosh(aL)-1),\quad P=c(1-k),\quad x=\log(2\delta),\\
+A_0=P+\frac{4c}5\left[2-\delta^{-1}(k\cosh(ax)+a\sinh(ax))\right],\\
+A_1=P+\frac{4c}5\left[\tfrac12-\delta(k\cosh(ax)-a\sinh(ax))\right],\quad
+C_\varepsilon=-\frac{4\varepsilon P}5\cosh(ax),\\
+A_{p,\delta}(w)=A_0|w_0|^2+A_1|w_1|^2+2C_\varepsilon\operatorname{Re}(w_0\overline w_1),\\
+B_0=4\log\delta+6L+2\log5-2\log(1+\delta^2),\quad
+B_1=2L+2\log5-2\log(1+\delta^2).
+\end{gathered}
+\tag{451.5}
+$$
+
+Then, uniformly over the complex unit sphere at each fixed $p,\delta$,
+
+$$
+\begin{aligned}
+\mathcal E_p(B_\delta+H)-\mathcal E_p(B_\delta)&=A_{p,\delta}(w)+O_{p,\delta}(R^2),\\
+\mathcal U(B_\delta+H)-\mathcal U(B_\delta)&=B_0|w_0|^2+B_1|w_1|^2+O_\delta(R^2).
+\end{aligned}
+\tag{451.6}
+$$
+
+The coefficient in Wu's (3.55), evaluated at this actual cap, is exactly
+
+$$
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'}\beta\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)}
+=\frac{c[\cosh L-\cosh(aL)]}{2L\sinh L}=\frac P{6L}.
+\tag{451.7}
+$$
+
+Thus for $\Delta_p(\rho)=E_p(\rho)-\alpha D(\rho\Vert D)$ the homogeneous deficit quadratic term is
+$Q_{p,\delta}(w)=A_{p,\delta}(w)-\alpha(B_0|w_0|^2+B_1|w_1|^2)$.
+Write $\mathbf Q$ for its Hermitian matrix: $Q_{00}=A_0-\alpha B_0$, $Q_{11}=A_1-\alpha B_1$,
+$Q_{01}=Q_{10}=C_\varepsilon$. These quadratic terms are one half of the corresponding real Hessians.
+
+*Proof.* Group by the suffix bit. Write $T=\operatorname{diag}(1,2)$ and
+$K(z)=\left(\begin{smallmatrix}0&z\\\overline z&0\end{smallmatrix}\right)$, so the blocks are
+$A=\delta T+K(w_0)$ and $B=T+K(w_1)$. The second-mode energy is exactly
+
+$$
+\frac{4c}5\left[\operatorname{Tr}A^2+\tfrac14\operatorname{Tr}B^2
+-2^{-r}\operatorname{Tr}A^sP_\varepsilon B^rP_\varepsilon
+-2^{-s}\operatorname{Tr}A^rP_\varepsilon B^sP_\varepsilon\right].
+\tag{451.8}
+$$
+
+For any real $t$ put $U_t=2^t-1-t$, $V_t=1-2^t+t2^{t-1}$ and $L_t=2^t-1$.
+The eigenvalues of $dT+K(z)$ are $d-|z|^2/d+O(|z|^4)$ and $2d+|z|^2/d+O(|z|^4)$.
+Their spectral projections give diagonal quadratic coefficients
+$d^{t-2}|z|^2\operatorname{diag}(U_t,V_t)$ and off-diagonal linear term $d^{t-1}L_tK(z)$
+in $(dT+K(z))^t$. This retains the complex entries $z,\overline z$.
+The first-mode occupation coefficient on each block is $5/4$, while
+
+$$
+\begin{gathered}
+U_r+U_s+2^{-r}V_r+2^{-s}V_s=\tfrac54 k,\qquad L_rL_s=1-k,\\
+U_r+2^sV_r=k+a,\qquad U_s+2^rV_s=k-a.
+\end{gathered}
+$$
+
+Thus each first-mode block contributes $P|z|^2$. In (451.8) the occupation coefficients are $2$ and $1/2$;
+the mixed diagonal combinations simplify to
+
+$$
+\begin{aligned}
+2^{-r}\delta^{-r}(k-a)+2^{-s}\delta^{-s}(k+a)&=\delta^{-1}[k\cosh(ax)+a\sinh(ax)],\\
+2^{-r}\delta^s(k+a)+2^{-s}\delta^r(k-a)&=\delta[k\cosh(ax)-a\sinh(ax)].
+\end{aligned}
+$$
+
+The cross term is $-(8\varepsilon c/5)L_rL_s[2^{-r}\delta^{-a}+2^{-s}\delta^a]
+\operatorname{Re}(w_0\overline w_1)$; the bracket is $\cosh(ax)$. This proves the energy coefficients.
+For $f(u)=u^2\log u^2$, the coefficient in $\operatorname{Tr}f(dT+K(z))$ is
+$[f'(2d)-f'(d)]/d=4\log d+8L+2$.
+The potential coefficients in $\operatorname{Tr}H^2\log D$ are $2L-2\log25$ and $6L-2\log25$;
+the mass correction contributes $2(\log N+1)$ to each. Subtraction gives $B_0,B_1$.
+All functions are real analytic for positive roots. Conjugation by $\operatorname{diag}(1,1,-1,-1)$
+sends $H$ to $-H$ and $J_1$ to $-J_1$, fixing $J_2,D$; both functionals are invariant.
+There are no odd total degrees, giving the quartic remainders. Finally $pp'=2c$,
+$\cosh L=5/4$, $\sinh L=3/4$ give (451.7). $\square$
+
+At $p=2$ the energy form is independent of $\delta$:
+
+$$
+A_2(w)=\tfrac{26}5|w_0|^2+\tfrac{14}5|w_1|^2
+-\tfrac{16\varepsilon}5\operatorname{Re}(w_0\overline w_1).
+$$
+
+Its Hermitian matrix has eigenvalues $2,6$. The sign remains visible for arbitrary relative complex phases.
+
+**Proposition 451.2 (singular obstruction to a uniform relative energy approximation).**
+In every neighborhood of $p=2$, no finite $M$ bounds $A_{p,\delta}\le M A_2$ uniformly over
+$0<\delta\le1$ and $w\in\mathbb C^2$, even for the CAR sign. In particular the estimate
+$|A_{p,\delta}(w)-A_2(w)|\le M|2/p-1|^2A_2(w)$ is impossible, and convergence to $A_2$ is not uniform.
+
+*Proof.* Let $a\to0$ through nonzero values of either sign, $p=2/(1+a)$, $\delta=a^2$,
+$\ell=\log(1/|a|)$ and $\kappa=2L^2$. The direction $w=(1,0)$ is differentiated along $H(tw)$
+with $|t|<\delta$, so every state used is faithful. Since $x=L-2\ell$ and $ax\to0$,
+
+$$
+\begin{gathered}
+k\cosh(ax)+a\sinh(ax)=a^2(\kappa+x)+O(a^4(1+|x|^3)),\\
+A_{p,a^2}(1,0)=\tfrac{16}5\ell+\tfrac{26}5-\tfrac85(\kappa+L)+o(1),\qquad
+\frac{A_{p,a^2}(1,0)}{A_2(1,0)}\sim\tfrac8{13}\ell\longrightarrow\infty.
+\end{gathered}
+\tag{451.9}
+$$
+
+Here division of the Taylor error by $\delta=a^2$ still gives $o(1)$, and $P,c=2+O(a^2)$.
+The smallest suffix eigenvalue is $a^4/(1+a^4)$, with both physical temperatures unchanged.
+Passing to the normalized root $B_\delta/\sqrt N$ and direction $H(w)/\sqrt N$ divides both
+quadratic forms by $N$, preserving the ratio and placing the obstruction precisely in §450's class.
+At each fixed $\delta$, the first nonzero exponent coefficients are explicitly
+
+$$
+\begin{aligned}
+A_0&=\tfrac{26}5+a^2[\tfrac{26}5-2\kappa-\tfrac8{5\delta}(\kappa+x)]+O_\delta(a^4),\\
+A_1&=\tfrac{14}5+a^2[\tfrac{14}5-2\kappa-\tfrac{8\delta}5(\kappa-x)]+O_\delta(a^4),\\
+C_\varepsilon&=-\tfrac{8\varepsilon}5[1+a^2(1-\kappa+x^2/2)]+O_\delta(a^4).
+\end{aligned}
+\tag{451.10}
+$$
+
+The $a^2$ coefficient in $A_0$ grows as $(8/(5\delta))\log(1/\delta)$; there is no linear exponent term.
+This is compatible with §450's even dependence on faithful root bands. It disproves neither a general
+one-sided lower energy comparison nor Wu's deficit inequality. $\square$
+
+**Theorem 451.3 (fixed-exponent positive sharp deficit near a collapsing suffix).**
+For every fixed $1<p<\infty$ there is $\delta_p>0$ such that for $0<\delta<\delta_p$,
+$\mathbf Q_{p,\delta}$ is positive definite on all of $\mathbb C^2$, for either sign.
+Writing $\lambda_{p,\delta}>0$ for its least eigenvalue, there is $0<\eta_{p,\delta}<\delta/2$ such that
+
+$$
+\Delta_p(\rho_{\delta,w})\ge b\Delta_p^W(\tau_\delta)
+ +\frac{\lambda_{p,\delta}}{2N_w}R>0\qquad(R<\eta_{p,\delta}^2),
+\tag{451.11}
+$$
+
+where $\Delta_p^W(\tau)=E_p^W(\tau)-\alpha D(\tau\Vert d_{\log4})$ uses the single physical suffix jump
+and exactly the same coefficient (451.7). The base deficit is itself strictly positive in this range.
+
+*Proof.* For $0<h_0=|a|<1$, strict convexity between $k(0)=0,k(1)=1$ gives $0<k<h_0$.
+The nonnegative cosh series also gives $k\le a^2<1$, hence $0<P\le c$. As $\delta\downarrow0$,
+
+$$
+\begin{gathered}
+Q_{00}\sim\tfrac{2c}5(h_0-k)2^{-h_0}\delta^{-1-h_0},\quad
+Q_{11}\longrightarrow b_p:=P[1-\log10/(3L)]+\tfrac{2c}5,\quad Q_{01}=O_p(\delta^{-h_0}),\\
+b_p>\tfrac{2c}5-\tfrac P6\ge\tfrac{7c}{30}>0,\qquad
+|Q_{01}|^2/Q_{00}=O_p(\delta^{1-h_0})\longrightarrow0.
+\end{gathered}
+\tag{451.12}
+$$
+
+Indeed $k\cosh(ax)+a\sinh(ax)=[(k-h_0)(2\delta)^{-h_0}+(k+h_0)(2\delta)^{h_0}]/2$;
+the entropy contribution to $Q_{00}$ is only logarithmic, and the suffix correction to $A_1$ vanishes.
+The bound for $b_p$ uses $\log10<(7/2)L$, equivalently $100<128$.
+At $a=0$, separately, $Q_{00}=(4/(3L))\log(1/\delta)+O(1)$, $Q_{01}=-8\varepsilon/5$ and
+$Q_{11}\to b_2>7/15$. In both cases Young's inequality gives, for sufficiently small $\delta$,
+
+$$
+Q_{p,\delta}(w)\ge\tfrac12Q_{00}|w_0|^2+\tfrac12b_p|w_1|^2.
+$$
+
+This bound holds for all complex phases, since the cross loss is at most
+$(Q_{00}/2)|w_0|^2+(2|Q_{01}|^2/Q_{00})|w_1|^2$.
+The base is controlled directly, without an external one-qubit positivity assertion:
+
+$$
+\begin{aligned}
+E_p^W(\tau_\delta)&=\frac{4c}{5(1+\delta^2)}
+ [\delta^2+\tfrac14-2^{-r}\delta^s-2^{-s}\delta^r],\\
+D(\tau_\delta\Vert d_{\log4})&=\log(5/4)-\log(1+\delta^2)
+ +\frac{2\delta^2}{1+\delta^2}\log(2\delta),\\
+\lim_{\delta\downarrow0}\Delta_p^W(\tau_\delta)
+ &=c/5-P\log(5/4)/(6L)>c/30.
+\end{aligned}
+\tag{451.13}
+$$
+
+The last inequality uses $P\le c$ and $\log(5/4)<L$; reduce $\delta_p$ to ensure base positivity.
+At $B_\delta/\sqrt N=G\otimes\sqrt{\tau_\delta}$ the prefix energy vanishes and the suffix signs
+contract to one, so $\mathcal E_p(B_\delta)=NE_p^W(\tau_\delta)$ and
+$\mathcal U(B_\delta)=ND(\tau_\delta\Vert d_{\log4})$. Homogeneity and (451.4) therefore give exactly
+
+$$
+N_w[\Delta_p(\rho_{\delta,w})-b\Delta_p^W(\tau_\delta)]
+=(\mathcal E_p-\alpha\mathcal U)(B_\delta+H)-(\mathcal E_p-\alpha\mathcal U)(B_\delta)
+=Q_{p,\delta}(w)+O_{p,\delta}(R^2).
+\tag{451.14}
+$$
+
+Choose $\eta_{p,\delta}$ small enough that the absolute remainder is at most
+$\lambda_{p,\delta}R/2$. Equation (451.11) follows. All expansions are at $\delta>0$;
+no differentiability at a singular state or uniform root radius is used. $\square$
+
+**Corollary 451.4 (joint near-quadratic positive deficit).**
+On the same path $\delta=a^2$, $p=2/(1+a)$, $a\to0\ne0$, put
+$\gamma=16/5+8/(3L)$ and $b_2=14/5-2\log10/(3L)>7/15$. Then
+
+$$
+\begin{gathered}
+Q_{00}=\gamma\ell+O(1),\quad Q_{11}=b_2+o(1),\quad Q_{01}=-8\varepsilon/5+o(1),\\
+Q_{p,a^2}(w)\ge\tfrac\gamma2\ell|w_0|^2+\tfrac{b_2}2|w_1|^2
+\quad\text{for all sufficiently small nonzero }|a|.
+\end{gathered}
+\tag{451.15}
+$$
+
+*Proof.* Use (451.9), $B_0=-8\ell+6L+2\log5+o(1)$, $B_1=2\log10+o(1)$ and
+$\alpha=1/(3L)+O(a^2)$. For the displayed lower bound, take $Q_{00}\ge3\gamma\ell/4$,
+$Q_{11}\ge3b_2/4$ and absorb the mixed term with losses $\gamma\ell/4$ and
+$4|Q_{01}|^2/(\gamma\ell)\le b_2/4$ in the two diagonal coefficients.
+Formula (451.13) gives $\Delta_p^W(\tau_{a^2})\to2/5-\log(5/4)/(3L)>0$.
+Hence (451.14) yields (451.11) along this joint family with a positive, possibly $a$-dependent radius.
+The local sharp deficit is positive even where the relative energy ratio diverges. $\square$
+
+The proved class consists of two qubits, both temperatures $\log4$, either literal sign, a diagonal suffix base
+of arbitrarily small positive spectrum, and the four real dimensions of independent complex prefix coherences
+that preserve the suffix bit. It covers neither suffix-bit-changing coherences nor arbitrary Hermitian transverse
+matrices, arbitrary temperatures or dimensions. No spectrum-independent root neighborhood is asserted.
+The earlier diagonal cubic obstruction of §449 and the faithful-band bounds of §450 retain their scopes.
+
+The remaining quantifiers in Wu v1 Remark 3.15 are outstanding here: (3.54) with the exact coefficient (3.55)
+requires $E_p(\rho)\ge\alpha_p^*(\beta)D(\rho\Vert\bigotimes_i d_{t_i})$ for **every** finite signed-spin
+system, every sign pattern, every admissible finite collection $t_i\ge0$ with $\beta=\max_i t_i$,
+every positive invertible density and every $1<p<\infty$ (with the continuous coefficient at $\beta=0$).
+This section proves that inequality only in the specified local families and neither proves nor refutes its
+remaining universal validity with that sharp coefficient, or Conjecture 3.14's exact-time criterion.
+Wu's established crossing-$p=2$ and tracial cases, and §448's full finite-system $p=2$ positivity, remain intact;
+a local two-qubit calculation does not supply the missing arbitrary-sign, all-input proof.
+
+## 追加锚（本行以下为增补区）
