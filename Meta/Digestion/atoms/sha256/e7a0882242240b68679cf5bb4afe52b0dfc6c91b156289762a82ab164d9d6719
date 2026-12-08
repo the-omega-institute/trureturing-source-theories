@@ -1,0 +1,24 @@
+**Corollary 453.3 (finite local positivity along the faithful product bases).**
+Under (453.1), for each fixed $p,L,M,\delta$ there is $\eta>0$ such that
+$\Delta_p(\rho_{\delta,w})\ge0$ whenever $R_w<\eta^2$. Equality holds
+exactly at $\delta=v^{-1}$ and $w=0$.
+
+*Proof.* The one-mode sharp inequality of Wu v1 Theorem 3.1 and the
+coefficient ordering (453.8) give $\Delta_p^W(\tau_\delta)\ge0$.
+The strict one-mode equality criterion gives a positive suffix deficit
+when $\delta\ne v^{-1}$. For this criterion use (153.3) of the signed
+cold spectral transfer [Continuation III](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#153-the-physical-real-power-energy-and-signed-marginals).
+Thus (453.13) covers every base with a positive definite Hessian.
+The remaining base is exactly $B_\delta^2/N=D$. Given a faithful density
+$\rho$ near $D$, define
+$X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$. This tends to $I$ at $D$.
+After dividing by $\operatorname{Tr}(D X_\rho)$, it satisfies the
+Gibbs-centered section of the previously established [Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes).
+The diagonal sign conjugation in (15.2) commutes with $D$ and
+preserves this section and the operator norm, so the same theorem
+applies to (453.2). Homogeneity and the normalization
+$(D^{1/(2p)}X_\rho D^{1/(2p)})^p=\rho$ give a strictly positive
+deficit for $\rho\ne D$. In (453.3), a nonzero $w$ gives a nondiagonal
+positive root and hence cannot give $D$. The Gibbs state has zero
+energy and entropy. $\square$
+

@@ -1,0 +1,9 @@
+**Zero-temperature continuation.** The positive-temperature theorem implies positive semidefiniteness
+also for $L=0$ or $M=0$ with $L,M\ge0$ and $\cosh M\le2$, at each fixed $p,\delta$.
+To verify this, approximate those parameters by positive ones within the same suffix bound.
+The roots $B_\delta$ remain faithful, so the original matrix-power functionals and their root
+Hessians are continuous in the parameters. The coefficient has the continuous value
+$\alpha_p^*(0)=1/2$; equivalently $k\to h^2$, $P\to2$, $\Gamma\to4$ as $L\to0$.
+The closed cone of positive semidefinite matrices gives the stated continuation.
+This paragraph asserts no additional endpoint strictness.
+

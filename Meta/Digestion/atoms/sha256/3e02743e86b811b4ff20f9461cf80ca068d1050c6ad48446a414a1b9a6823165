@@ -1,0 +1,53 @@
+**Corollary 453.3 (finite local positivity along the faithful product bases).**
+Under (453.1), for each fixed $p,L,M,\delta$ there is $\eta>0$ such that
+$\Delta_p(\rho_{\delta,w})\ge0$ whenever $R_w<\eta^2$. Equality holds
+exactly at $\delta=v^{-1}$ and $w=0$.
+
+*Proof.* The one-mode sharp inequality of Wu v1 Theorem 3.1 and the
+coefficient ordering (453.8) give $\Delta_p^W(\tau_\delta)\ge0$.
+The strict one-mode equality criterion gives a positive suffix deficit
+when $\delta\ne v^{-1}$. For this criterion use (153.3) of the signed
+cold spectral transfer [Continuation III](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#153-the-physical-real-power-energy-and-signed-marginals).
+Thus (453.13) covers every base with a positive definite Hessian.
+The remaining base is exactly $B_\delta^2/N=D$. Given a faithful density
+$\rho$ near $D$, define
+$X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$. This tends to $I$ at $D$.
+After dividing by $\operatorname{Tr}(D X_\rho)$, it satisfies the
+Gibbs-centered section of the previously established [Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes).
+The diagonal sign conjugation in (15.2) commutes with $D$ and
+preserves this section and the operator norm, so the same theorem
+applies to (453.2). Homogeneity and the normalization
+$(D^{1/(2p)}X_\rho D^{1/(2p)})^p=\rho$ give a strictly positive
+deficit for $\rho\ne D$. In (453.3), a nonzero $w$ gives a nondiagonal
+positive root and hence cannot give $D$. The Gibbs state has zero
+energy and entropy. $\square$
+
+**Zero-temperature continuation.** The positive-temperature theorem implies positive semidefiniteness
+also for $L=0$ or $M=0$ with $L,M\ge0$ and $\cosh M\le2$, at each fixed $p,\delta$.
+To verify this, approximate those parameters by positive ones within the same suffix bound.
+The roots $B_\delta$ remain faithful, so the original matrix-power functionals and their root
+Hessians are continuous in the parameters. The coefficient has the continuous value
+$\alpha_p^*(0)=1/2$; equivalently $k\to h^2$, $P\to2$, $\Gamma\to4$ as $L\to0$.
+The closed cone of positive semidefinite matrices gives the stated continuation.
+This paragraph asserts no additional endpoint strictness.
+
+**Sources and remaining scope.** The ODE construction and unequal-temperature expansion come from
+the supplied `wu-global-suffix-ode.txt`; `wu-global-direct-replay.txt` supplies the owner's independent
+physical matrix-power checks. The equal-temperature opening was proposed in
+`wu-uniform-suffix-sectors.txt`, §1. This append reconstructs their complete ordinary proofs and
+checks the physical coefficients independently; the separate spectral-sector arguments are not
+premises. Wu retains credit for the signed-spin model, functionals, sharp coefficient, one-mode
+theorem and original conjecture. These new deductions are repo-derived, with no exhaustive
+literature-priority assertion and no Lean/kernel or frozen-status claim.
+
+The theorem covers exactly the two independent complex coherences in (453.3), every faithful
+diagonal suffix ratio, arbitrary positive prefix temperature and the stated suffix bound, for either
+literal sign. The finite local coverage includes the Gibbs base by Corollary 453.3.
+The universal premise (3.54) in Wu v1 Remark 3.15 still requires every finite signed-spin system,
+every sign pattern, every admissible collection $1\le\mu_j^4\le e^\beta$, every real exponent
+$1<p<\infty$ and every positive invertible observable, with exactly (3.55).
+The remark explicitly says that a one-qubit proof is insufficient for arbitrary signs.
+Other transverse directions, unrestricted suffix temperatures and arbitrary dimensions remain
+outside this proof; that universal inequality and Conjecture 3.14's general exact-time criterion
+remain outstanding here. The crossing-two and tracial cases already proved in v1 retain their scope.
+
