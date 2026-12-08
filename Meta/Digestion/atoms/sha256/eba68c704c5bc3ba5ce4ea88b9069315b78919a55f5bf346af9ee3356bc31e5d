@@ -1,0 +1,249 @@
+**Theorem 926.1 (Compression of the full coherent Petz residual).** Let the environment be the orthogonal sum of a main space of dimension $n$ and an arbitrary finite-dimensional tail space. On a retained qubit put $D_s=\operatorname{diag}(1,s)$ and $Q=D_s/(1+s)$, with $0<s<1$. Let $B$ be a density operator and, in the environmental main-tail order, write
+$$
+ H=(1+s)B=\begin{pmatrix}M&V^*\\ V&N\end{pmatrix},\qquad
+ H_0=M\oplus N,\qquad c=1-r.
+$$
+Assume the actual physical marginal identities
+$$
+ \operatorname{Tr}_{\rm env}M=cD_s,\qquad
+ \operatorname{Tr}_{\rm env}N=rD_s,
+$$
+and assume that the only main-tail reference bridges have opposite retained endpoints:
+$$
+ V=V_gP_{M,H}+V_fP_{M,L},\qquad
+ V_g=P_{T,L}VP_{M,H},\quad V_f=P_{T,H}VP_{M,L}.
+$$
+Here the subscripts specify environmental sector and physical retained coordinate. Retained operators are lifted by the environmental identity. The main block $M$ may have arbitrary retained coherence consistent with its actual marginal $cD_s$. All reference blocks may be positive semidefinite, with exact zero eigenvalues. The full reference may be saturated.
+
+Let $A$ be any density operator supported on $B$, with main and tail masses $c,r$, arbitrary main block and arbitrary main-tail cross block $X$, and retained marginal $P$ in a fixed compact set $\mathcal K$ of faithful qubit densities. Suppose $r,s$ are sufficiently small and $r/s\le K_0<\infty$. Define the actual loss and ordinary Petz return by
+$$
+ \Delta=D(A\Vert B)-D(P\Vert Q),\qquad
+ R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B.
+$$
+For every integer $j\ge1$ there are an environmental CPTP compression $\mathcal C$ and an isometric environmental decoder $\mathcal J$ whose compressed environment dimension is at most
+$$
+ n+4nj+4n+1.
+$$
+For a finite family of $m$ allowed sources with common reference and splitting, one pair of maps works for all labels with dimension at most $n+4nj+4nm+1$. Its reference-dependent part is common to all sources. The additional source-dependent part retains all their cross spans. Write $A'=\mathcal C(A)$, $B'=\mathcal C(B)$, $R'=\mathcal R_{B'}(P)$ and $\Delta'=D(A'\Vert B')-D(P\Vert Q)$. Both retained marginals are exact, the compressed chart has the same physical main and tail marginals and bridge directions, and
+$$
+ 0\le\Delta'\le\Delta.
+$$
+With $E=\|(A-R)-\mathcal J(A'-R')\|_1$, the same maps satisfy
+$$
+ \begin{aligned}
+ E&\le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta
+       &&(0\le\Delta\le1),\\
+ E&\le C(j^{-1}+\sqrt r)
+       &&(\Delta\ge0),\\
+ E&\le C\sqrt{j^{-1}+\sqrt r}\,\sqrt\Delta
+   \le C(j^{-1/2}+r^{1/4})\sqrt\Delta
+       &&(\Delta\ge0).
+ \end{aligned}
+$$
+The constant $C$ depends only on an upper bound for $n$, on $K_0$ and on $\mathcal K$. It is independent of every positive spectral floor, the tail dimension, the loss and the number of source labels. For root fidelity,
+$$
+ \mathsf F(A,\mathcal J(A'))\ge1-r,\qquad
+ \mathsf F(R,\mathcal J(R'))\ge1-C(r+j^{-2}).
+$$
+Consequently, when $\Delta>0$ and $\|A-R\|_1/\sqrt\Delta>C(j^{-1/2}+r^{1/4})$, one has $\Delta'>0$ and
+$$
+ \frac{\|A'-R'\|_1}{\sqrt{\Delta'}}
+ \ge \frac{\|A-R\|_1}{\sqrt\Delta}
+      -C(j^{-1/2}+r^{1/4}).
+$$
+Every fixed strict squared-score excess $q+\eta$, with $q\ge0$ and $\eta>0$, therefore transfers to a score strictly above $q+\eta/2$ in bounded dimension, by first choosing $j$ and then taking $r,s$ small. For any number $k$ of copies, the original and compressed experiments, with the sources, their actual returns, or both as labels, admit common channels in both directions with normalized trace error at most
+$$
+ \sqrt{1-\big(1-C(r+j^{-2})\big)_+^{2k}}.
+$$
+
+*Proof.* All square roots are the actual positive square roots. No inverse of $M$ or of its retained diagonal blocks will be used. Constants in per-column estimates below do not depend on $n$ or on spectra. Constants after summing the finitely many main columns may depend on $n$ as stated.
+
+First record the loss budgets. Put $A^d=A_M\oplus A_T$, $\bar B=H_0/(1+s)$ and $\bar\Delta=\Delta(A^d,\bar B)$. Environmental pinching preserves the retained marginals, so data processing gives $0\le\bar\Delta\le\Delta$. On the positive-mass sectors put $\rho_M=A_M/c$, $\rho_T=A_T/r$, $\sigma_M=M/[c(1+s)]$, $\sigma_T=N/[r(1+s)]$, and denote the retained marginals of $\rho_\nu$ by $P_\nu$. Both $\sigma_\nu$ have actual retained marginal $Q$, and $cP_M+rP_T=P$. Thus the exact entropy identity is
+$$
+ \begin{aligned}
+ \bar\Delta&=cf_M+rf_T,\\
+ f_\nu&=D(\rho_\nu\Vert\sigma_\nu)
+           -\operatorname{Tr}P_\nu(\log P-\log Q)\\
+ &=\big[D(\rho_\nu\Vert\sigma_\nu)-D(P_\nu\Vert Q)\big]
+       +D(P_\nu\Vert P)\ge0.
+ \end{aligned}
+$$
+Zero-mass sectors are omitted. This identity does not assume a product source or a product main reference.
+
+The whole-reference Gibbs argument in §913 gives, with $S=\sqrt H$,
+$$
+ \|P_LSP_H\|_2\le C\sqrt{s\Delta}.
+$$
+Indeed Gibbs variational comparison bounds the mass-one Gibbs gap by $\Delta$ for any supported source. Apply the same argument to $(A^d,\bar B)$ to obtain the identical bound for $\sqrt{H_0}$, with $\bar\Delta\le\Delta$. The retained pinches of $H$ and $H_0$ coincide because every removed bridge has opposite retained endpoints. The blockwise Powers–Størmer argument of Lemma 922.1 therefore yields, in the present coherent-main setting as well,
+$$
+ \|(\sqrt H-\sqrt{H_0})D_s^{-1/2}\|_2\le C\sqrt\Delta.
+$$
+To spell out the spectral independence, for a positive $K$ whose root has retained blocks $\left(\begin{smallmatrix}U&Z\\Z^*&W\end{smallmatrix}\right)$, the squared Hilbert–Schmidt errors on each diagonal block between $\sqrt K$ and $\sqrt{\mathcal P K}$ are at most $\|Z\|_2^2$. The off-diagonal errors have the same bound. Right multiplication by $D_s^{-1/2}$ costs at most $s^{-1/2}$, and $\|Z\|_2^2\le Cs\Delta$. Apply this separately to $H,H_0$.
+
+Squaring $S$ as in Lemma 922.1 and using the physical traces gives
+$$
+ \|V_f\|_2\le Cs\sqrt\Delta,\qquad
+ \|V_g\|_2\le C\sqrt{s\Delta}.
+ \tag{926.1}
+$$
+In detail the forward factors are bounded by $\sqrt s$ and $\sqrt r$, whereas the reverse factors are bounded by $1$ and $\sqrt{sr}$. The common high-low root factor is bounded by $C\sqrt{s\Delta}$ and $r\le K_0s$. None of these arguments requires a diagonal main reference. All these budgets also hold after compression, with $\Delta'$.
+
+Let $S_M=\sqrt M$. Write the retained pinch of $M$ as
+$$
+ M_d=c\operatorname{diag}(D_H,sD_L),\qquad
+ \widehat D=\operatorname{diag}(D_H,D_L),
+$$
+where $D_H,D_L$ are positive semidefinite environmental density operators. The main high-low block $Z_M=P_{M,H}S_MP_{M,L}$ satisfies $\|Z_M\|_2\le C\sqrt{s\Delta}$ by the bound for $\sqrt{H_0}$. The same blockwise argument gives
+$$
+ \|(S_M-\sqrt{M_d})D_s^{-1/2}\|_2
+ =\|D_s^{-1/2}(S_M-\sqrt{M_d})\|_2
+ \le C\sqrt\Delta.
+ \tag{926.2}
+$$
+The equality here follows from invariance under adjoint.
+
+The actual amplitude estimate of §909 at the supported pair $(A^d,\bar B)$, restricted to its main block and with its adjoint orientation if necessary, is
+$$
+ \|\sqrt{A_M}-\sqrt P D_s^{-1/2}S_M\|_2\le C\sqrt\Delta.
+$$
+Since $D_s^{-1/2}\sqrt{M_d}=\sqrt c\,\widehat D^{1/2}$, (926.2) compares the second term to $\sqrt c\sqrt P\widehat D^{1/2}$. Comparing that product with its adjoint through the self-adjoint $\sqrt{A_M}$ proves
+$$
+ \|[\sqrt P,\widehat D^{1/2}]\|_2\le C\sqrt{\Delta/c},\qquad
+ \|[P,\widehat D^{1/2}]\|_2\le C\sqrt{\Delta/c}.
+ \tag{926.3}
+$$
+The second assertion follows by expanding $[P,T]=\sqrt P[\sqrt P,T]+[\sqrt P,T]\sqrt P$. This replaces any similarity-multiplier or conditional-floor hypothesis.
+
+We now construct a single kept space for all estimates. Take an orthonormal eigenbasis $e_i$ of $M$ with positive eigenvalues $\lambda_i$, and put $v_i=Ve_i$, embedded in the joint tail. For every $i$ keep both physical environmental components of the tail projection of
+$$
+ \left(\frac{\lambda_i}{\lambda_i+H}\right)^b v_i,
+ \qquad 0\le b\le j-1.
+ \tag{926.4}
+$$
+There are at most $2n$ such eigenvectors, so this costs at most $4nj$ tail environmental directions. Positivity gives $Ve=0$ for $e\in\ker M$: otherwise the quadratic form on vectors $(te,y)$ would have a nonzero linear term in $t$ and could not be nonnegative. Also $He=0$, hence $\sqrt H e=0$, for these embedded main vectors. No rational column is needed at zero eigenvalue.
+
+Keep the entire main environment. For each source keep both environmental components of $\operatorname{ran}X^*$. Its joint dimension is at most $2n$, so this costs at most $4n$ environmental directions per label. Compress the orthogonal complement to one erasure flag, and decode as in §918: include the kept environment and send the flag to any fixed unit vector in its complement. Omit the flag if there is no complement. These are an environmental CPTP map and an isometric decoder, with the asserted dimensions. The decoder preserves every main block and every source cross block exactly. Both retained marginals and both sector masses are exact. The flag has no main bridge, and the kept bridges retain their physical endpoints. Data processing gives $0\le\Delta'\le\Delta$, including source support on $B'$. The latter also follows directly by applying the channel to $A\le tB$ for some finite $t$ on the actual finite-dimensional support. Compression after decoding fixes all compressed sources, references and returns, since they are block diagonal between kept space and flag.
+
+For $\lambda_i>0$, the preserved equations $(\lambda_i+H)y=\lambda_i x$ show inductively that the rational columns (926.4) lift exactly from the compressed reference. Main components are automatically kept, and the flag is uncoupled from these equations. Positivity of $\lambda_i+H$ gives uniqueness. With $\iota$ the decoded inclusion, the exact identity
+$$
+ (\sqrt H-\sqrt{\lambda_i})e_i
+       =(\sqrt H+\sqrt{\lambda_i})^{-1}v_i
+$$
+and the degree-$(j-1)$ approximation from §921 to
+$$
+ \frac{\sqrt\lambda}{\sqrt\lambda+\sqrt x}
+ =\varphi\!\left(\frac\lambda{\lambda+x}\right),\qquad
+ \varphi(z)=\frac{\sqrt z}{\sqrt z+\sqrt{1-z}},
+$$
+give, for $U=(\sqrt H-\sqrt{H_0})E_M$ and its compressed counterpart,
+$$
+ \|(U-\iota U')e_i\|\le\frac{C\|Ve_i\|}{j\sqrt{\lambda_i}}.
+ \tag{926.5}
+$$
+Here $E_M$ is the main joint inclusion. The approximation error is $C/j$ on $[0,1]$: after $z=(1+\cos\theta)/2$ the cosine coefficients are $O(k^{-2})$, as proved in §921. Thus (926.5) holds uniformly down to arbitrarily small positive $\lambda_i$, while kernel columns agree exactly. Importantly the very same rational columns will suffice for the absolute comparison. No forward polynomial space is added.
+
+We prove the weighted, per-column estimate needed for the coherent main. Write $e=e_H+e_L$ for any unit positive-eigenvalue eigenvector of $M$, with eigenvalue $\lambda$, and set $a=\|e_H\|$, $b=\|e_L\|$. The main linear Gram weight is
+$$
+ w(e)=\|\widehat D^{1/2}D_s^{-1/2}e\|.
+$$
+From the diagonal blocks of $M$,
+$$
+ w(e)\le c^{-1/2}\big(\|S_Me_H\|+s^{-1}\|S_Me_L\|\big).
+$$
+Projecting $S_Me=\sqrt\lambda e$ into its retained blocks and using $\|Z_M\|\le C\sqrt{s\Delta}$ gives, for $\nu=H,L$,
+$$
+ \|S_Me_\nu\|\le\sqrt\lambda\|e_\nu\|+C\sqrt{s\Delta}.
+$$
+As $c$ is bounded below,
+$$
+ w(e)\le C\left[\sqrt\lambda(a+b/s)+\sqrt{\Delta/s}\right].
+ \tag{926.6}
+$$
+Positivity of the two-sector block matrix gives the Schur estimate
+$$
+ \|Ve\|\le\sqrt{\lambda\|N\|},\qquad \|N\|\le(1+s)r.
+ \tag{926.7}
+$$
+Consequently the last term of (926.6), multiplied by $\|Ve\|/\sqrt\lambda$, is at most $C\sqrt\Delta$, because $r/s\le K_0$.
+
+For the other terms use $Ve=V_ge_H+V_fe_L$. The products with $V_f$ are bounded by $C\sqrt\Delta$ using (926.1), since $(a+b/s)s b\le2$. The product $a\|V_ge_H\|$ is bounded by $C\sqrt\Delta$ as well. The potentially dangerous product is $(b/s)\|V_ge_H\|$. A local estimate controls this product with the physical low-sector scale $s$. In physical retained blocks of $S=\sqrt H$,
+$$
+ V_ge_H=P_{T,L}(S_{LH}S_{HH}+S_{LL}S_{LH})e_H.
+$$
+The physical low trace gives $\|S_{LL}\|\le\sqrt s$, while $\|S_{LH}\|_2\le C\sqrt{s\Delta}$. Moreover
+$$
+ \|S_{HH}e_H\|\le\|Se_H\|=\|S_Me_H\|
+       \le\sqrt\lambda a+C\sqrt{s\Delta}.
+$$
+The equality follows from the actual main principal block $H_{MM}=M$ by evaluating the squared norms through the positive square roots $\sqrt H$ and $\sqrt M$. Therefore
+$$
+ \|V_ge_H\|\le C\sqrt{s\Delta}
+       \big(\sqrt\lambda a+\sqrt{s\Delta}+\sqrt s\,a\big).
+ \tag{926.8}
+$$
+Finally $\sqrt\lambda b=\|P_{M,L}S_Me\|\le\sqrt{cs}$ by the physical main low trace. Multiplying (926.8) by $b/s$ bounds its three terms by $C\sqrt\Delta$, $C\Delta$ and $C\sqrt\Delta$, respectively. For $\Delta\le1$ this proves the dimension- and spectrum-independent estimate
+$$
+ \frac{w(e)\|Ve\|}{\sqrt\lambda}\le C\sqrt\Delta.
+ \tag{926.9}
+$$
+This is a per-column assertion. Summing up to $2n$ columns below is a finite-dimensional estimate with an $n$-dependent constant. No bound uniform in unbounded main rank is asserted.
+
+We next compare full residuals. Write physical factors with output on the left as
+$$
+ G=\sqrt H D_s^{-1/2}\sqrt P,\qquad
+ \bar G=\sqrt{H_0}D_s^{-1/2}\sqrt P,
+$$
+so $R=GG^*$ and $\bar R=\bar G\bar G^*$. Split their input columns into main and tail. The weighted root budget gives $\|G-\bar G\|_2\le C\sqrt\Delta$. Both tail factors have squared norm exactly $r$, by their actual reference tail marginals $rQ$. Their Gram difference is therefore $O(\sqrt{r\Delta})$. The quadratic main increment is $O(\Delta)$.
+
+Before adding its adjoint, the exact main linear term is
+$$
+ L=U D_s^{-1/2}P D_s^{-1/2}S_ME_M^*.
+$$
+Use (926.2) on the left-normalized $S_M$ and Schatten Hölder with $\|UD_s^{-1/2}\|_2\le C\sqrt\Delta$ to replace this by $\sqrt c\,UD_s^{-1/2}P\widehat D^{1/2}E_M^*$ at cost $C\Delta$. Then (926.3) commutes $P$ to the right at cost $C\Delta$, leaving
+$$
+ L_0=\sqrt c\,UD_s^{-1/2}\widehat D^{1/2}PE_M^*.
+$$
+Perform both replacements also after compression, at cost $C\Delta'\le C\Delta$. Expanding $U-\iota U'$ in the eigenbasis of $M$, the row belonging to $e_i$ in $D_s^{-1/2}\widehat D^{1/2}P$ has norm at most $w(e_i)$, since $\|P\|\le1$. Kernel columns vanish. Equations (926.5) and (926.9), summed as rank-one trace norms over at most $2n$ positive columns, yield
+$$
+ \|L_0-\mathcal J(L_0')\|_1\le\frac{C_n}{j}\sqrt\Delta
+ \qquad(\Delta\le1).
+ \tag{926.10}
+$$
+The order of the retained factor and the environmental roots has thus been accounted for without a main spectral inverse.
+
+It remains to control the pinched tail residual. Choose a fixed $\epsilon>0$ so that every qubit density within trace norm $\epsilon$ of $\mathcal K$ lies in an enlarged compact faithful set. If $\|P_T-P\|_1\le\epsilon$, apply the §909 amplitude estimate to the normalized tail pair $(\rho_T,\sigma_T)$ with retained source $P_T$ in this enlarged set. Turning the amplitude bound into a trace bound gives
+$$
+ \|\rho_T-\mathcal R_{\sigma_T}(P_T)\|_1
+ \le C\sqrt{D(\rho_T\Vert\sigma_T)-D(P_T\Vert Q)}.
+$$
+The Petz channel is trace preserving because the actual reference marginal is faithful $Q$. Contractivity and Pinsker compare its inputs $P_T,P$. The entropy identity then gives
+$$
+ \|A_T-\bar R_T\|_1\le Cr\sqrt{f_T}\le C\sqrt{r\Delta}.
+ \tag{926.11}
+$$
+If instead $\|P_T-P\|_1>\epsilon$, Pinsker gives $D(P_T\Vert P)\ge\epsilon^2/2$. The trivial trace estimate $\|A_T-\bar R_T\|_1\le2r$ is then bounded by $Cr\sqrt{D(P_T\Vert P)}$, proving (926.11) again. This argument makes no compactness claim for normalized tail states near a rank change. Apply exactly the same close/far argument to the compressed tail, with its own conditional and $\Delta'\le\Delta$.
+
+The pinched main source and return cancel exactly in the decoded comparison because the whole main environment and $M$ are kept. The source cross block cancels exactly by construction. Combining (926.10), (926.11), the two tail Gram bounds and the two main quadratic bounds proves
+$$
+ E\le C(j^{-1}+\sqrt r+\sqrt\Delta)\sqrt\Delta
+ \qquad(0\le\Delta\le1).
+ \tag{926.12}
+$$
+These arguments include $\Delta'=0$ without dividing by it.
+
+For the absolute comparison use the same rational kept space and (926.7) directly in (926.5): every positive-eigenvalue column error is at most $C\sqrt r/j$, independently of its eigenvalue. Kernel column errors are zero. The common main baseline $S_M$ cancels, hence this is also the column error between the actual main square roots. Summing squared column errors, and only now using the physical weight, gives
+$$
+ \|G_M-\iota G_M'\|_2
+ \le\frac{C\sqrt{nr/s}}j\le\frac{C\sqrt n}j.
+ \tag{926.13}
+$$
+Both main factors have squared norm $c$, and both tail factors have squared norm $r$. Embed the compressed auxiliary columns by the same decoder. Their tail difference has norm at most $2\sqrt r$. Thus the two normalized return factors are purifications at squared distance at most $C(n/j^2+r)$. This proves the return fidelity estimate and the absolute return trace error $C(\sqrt r+\sqrt n/j)$. The source has a success Kraus operator equal to the kept projection $\Pi$, with $\operatorname{Tr}A\Pi\ge c$, proving $\mathsf F(A,\mathcal J(A'))\ge1-r$ and source trace error $O(\sqrt r)$. For bounded $n$ the absolute residual bound follows. No forward-only reference, reverse deletion, or extra polynomial span is required for this estimate.
+
+Set $d=j^{-1}+\sqrt r$. If $d\le1$, use (926.12) when $\Delta\le d$. Its normalized right side is at most $C(d+\sqrt d)\le C\sqrt d$. When $\Delta>d$, the absolute bound gives $E/\sqrt\Delta\le Cd/\sqrt\Delta\le C\sqrt d$. If $d>1$, use (926.12) for $\Delta\le1$ and the absolute bound for $\Delta>1$. Since $1<d\le2$, both give $E/\sqrt\Delta\le C\sqrt d$ after increasing $C$. At $\Delta=0$ the residuals vanish by Petz equality (also by (926.12)), so the undivided assertion holds there. This proves all three residual bounds.
+
+Isometric decoding identifies compressed and decoded trace norms. If the claimed score lower bound has positive numerator, the residual comparison makes $A'-R'$ nonzero. Petz equality then excludes $\Delta'=0$. Dividing by $\sqrt{\Delta'}\le\sqrt\Delta$ gives the score inequality. Choose a fixed $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$, then a degree and small $r$ making $C(j^{-1/2}+r^{1/4})<a$, to obtain the strict-score conclusion.
+
+The same construction keeps every source cross span in a finite family. All other spaces depend only on the reference. The budgets and comparisons apply label by label with the same constants. Tensoring the fidelity bounds gives the stated $k$-copy normalized trace bound in the decoded direction. In the opposite direction compression maps each original source exactly to its compressed source. For returns, fidelity monotonicity and the identity of compression after decoding on each compressed return give $\mathsf F(\mathcal C(R),R')\ge\mathsf F(R,\mathcal J(R'))$. Thus the same common channels give the stated comparison in the opposite direction as well.
+
+Finally, every support statement above is on the actual finite-dimensional support. The §909 amplitude and §913 Gibbs estimates hold there, and the root identities and Schur estimates used here are valid for positive semidefinite matrices directly. Exact kernels of $M$ are removed directly by positivity. Accordingly no uniform floor, faithful-main approximation, or compactness passage across a changing joint rank is needed, even at saturation. If $r=0$, positivity removes both reference and source bridges and keeping the main environment is exact. This completes the proof. $\square$
+
