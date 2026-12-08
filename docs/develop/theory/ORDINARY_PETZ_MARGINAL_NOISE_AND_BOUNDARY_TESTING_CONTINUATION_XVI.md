@@ -1840,3 +1840,115 @@ The traceless Hermitian qubit matrix $D_i$ satisfies $D_i^2=\|D_i\|^2I$. Consequ
 The supported forms and matched entropy interpretation are those of §987. The radial measure uses the same relative modular resolvents with a single bounded order perturbation of the input reference. The coarsening examples and rigidity criterion use actual conditional densities and the ordinary return on the same flags. Yang's general von Neumann strip boundary identity remains an open comparison for this resolvent approach. [Yang, arXiv:2609.33815v2, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
 
 ## 追加锚（本行以下为增补区）
+
+## 992. Finite coefficient four from averaged spectral functions
+
+Use finite retained and environmental spaces, with densities $P,Q,\tau,B$, faithful $Q,\tau$, and the actual marginals $\operatorname{Tr}_E B=Q$ and $\operatorname{Tr}_R B=\tau$. Set $A=P\otimes\tau$ and
+$$
+R_B(P)=\sqrt B\,(Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q).
+$$
+The logarithm with subscript $+$ acts as $\log$ on the positive spectrum and as zero on the kernel. All fidelities below are root fidelities.
+
+**Theorem 992.1 (Averaged spectral commutation).** Form the retained Hermitian matrices
+$$
+J=\operatorname{Tr}_E(\sqrt B(I\otimes\sqrt\tau)),\quad
+L=\operatorname{Tr}_E((\log_+B)(I\otimes\tau)),\quad
+Z=\operatorname{Tr}_E(\Pi_{\ker B}(I\otimes\tau)).
+$$
+If $J,L,Z$ commute with $Q$, then for every $P$ of finite loss and every $N\ge1$,
+$$
+F(A,R_B(P))\ge e^{-\Delta/2},\qquad
+\frac12\|A^{\otimes N}-R_B(P)^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}.
+\tag{992.1}
+$$
+In particular $\|R_B(P)-A\|_1^2\le4(1-e^{-\Delta})\le4\Delta$.
+
+*Proof.* Let $\bar P$ be the pinching of $P$ by the distinct eigenspaces of $Q$. Finite loss is equivalent to $\operatorname{Tr}(PZ)=0$. The commutation assumption gives $\operatorname{Tr}(\bar P Z)=\operatorname{Tr}(P Z)$, so the pinched source also has finite loss. Its loss is the same because
+$$
+\Delta=\operatorname{Tr}P\left(\log Q+\operatorname{Tr}(\tau\log\tau)I-L\right).
+$$
+In fact the physical amplitudes
+$$
+U=\sqrt P\otimes\sqrt\tau,\qquad V=\sqrt B(Q^{-1/2}\sqrt P\otimes I)
+$$
+have Hilbert–Schmidt norm one and row states $A,R_B(P)$. Their real overlap is $\operatorname{Re}\operatorname{Tr}(P J Q^{-1/2})$. It is invariant under the same pinching. Apply the nonnegative spectral-weight Jensen argument of Theorem 38.1 to $\bar P$, which commutes with $Q$. That argument bounds this particular real overlap below by $e^{-\Delta/2}$. The physical amplitudes for $P$ therefore have the same bound. Their vectorizations are normalized purifications, and the same pair tensorizes on $N$ copies. The trace norm of the difference of two unit pure states is twice the square root of one minus their squared overlap. Partial trace gives (992.1). $\square$
+
+Assume now that $B$ commutes with $I\otimes\tau$. Put $M=B(I\otimes\tau^{-1})$ and write
+$$
+\mathbb E_\tau(T)=\operatorname{Tr}_E[(I\otimes\sqrt\tau)T(I\otimes\sqrt\tau)].
+$$
+Then $M\ge0$, $\operatorname{Tr}_R M=I_E$ and $\mathbb E_\tau(M)=Q$. The three conditions of Theorem 992.1 are implied by commutation of $\mathbb E_\tau(\Pi_\alpha)$ with $Q$ for all spectral projections of $M$. Indeed $J=\mathbb E_\tau(\sqrt M)$, $Z=\mathbb E_\tau(\Pi_{\ker M})$, and
+$$
+L=\mathbb E_\tau(\log_+M)+\operatorname{Tr}(\tau\log\tau)I
+-\operatorname{Tr}_E(\Pi_{\ker M}(I\otimes\tau\log\tau)).
+$$
+For a faithful $M$ the last summand vanishes. In the singular case the last summand is killed by either source once $\operatorname{Tr}(PZ)=\operatorname{Tr}(\bar P Z)=0$. To see this, $\Pi_{\ker M}$ commutes with $I\otimes\tau$ and the finite-dimensional inequality $-\tau\log\tau\le \|\log\tau\|\tau$ applies on every environmental eigenvalue. The same proof therefore applies with the three terms from $M$, including its kernel projection, for the normalized reference even when $L$ itself fails to commute.
+
+**Corollary 992.2 (Two spectral values and the retained-qubit three-value case).** The bounds (992.1) hold at any retained dimension whenever the normalized $M$ has at most two distinct spectral values. They also hold at retained dimension two whenever $M$ has at most three distinct spectral values.
+
+*Proof.* At two values each spectral projection is affine in $M$. At three values each has degree at most two in $M$. For a retained qubit write
+$$
+M=\tfrac12 I+\sum_{i=1}^3\sigma_i\otimes C_i,
+$$
+where $\sigma_i$ are the Pauli matrices and the Hermitian $C_i$ commute with $\tau$. The scalar term is fixed by $\operatorname{Tr}_R M=I_E$. In $M^2-M$ the retained off-scalar part is a sum of Pauli matrices tensored with $i[C_j,C_k]$. Each has zero weighted trace against $\tau$. Hence $\mathbb E_\tau(M^2)$ differs from $Q$ by a scalar matrix. This proves all the projected commutations needed above. $\square$
+
+**Proposition 992.3 (Two-value qubit references and spin representations).** Suppose the retained dimension is two and $M$ has exactly two distinct spectral values. Write $M=\ell I+(h-\ell)\Pi$ with spectral projection $\Pi$ at $h>\ell$. The environmental marginal forces $\operatorname{Tr}_R\Pi=2a I_E$ for a scalar $0<a<1$. If $a=1/2$, the three Pauli coefficients of $\Pi$ commute with each other and with $\tau$, so $M$ has classical environmental flags. If $a\ne1/2$, then
+$$
+\Pi=a I-(1-2a)\sum_{i=1}^3\sigma_i\otimes S_i ,
+\tag{992.2}
+$$
+where the $S_i$ are the generators of a direct sum of copies of one irreducible spin $j>0$, commute with $\tau$, and satisfy $|1-2a|=(2j+1)^{-1}$. In the latter case $Q=I/2$. Conversely these commuting or spin data, with the indicated scalar term, give a projection. Choosing $\ell\ge0$ and $h>\ell$ with $2\ell+2a(h-\ell)=1$ gives precisely the required normalized environmental marginal.
+
+*Proof.* Write $\Pi=aI+\sum_i\sigma_i\otimes C_i$. Pauli multiplication in $\Pi^2=\Pi$ gives $\sum_i C_i^2=a(1-a)I$ and $i[C_j,C_k]=(1-2a)C_i$ for every cyclic triple $(i,j,k)$. At $a=1/2$ these are pairwise commutation and the scalar squared length. Otherwise set $S_i=-C_i/(1-2a)$. They obey $[S_j,S_k]=iS_i$ and have scalar Casimir $a(1-a)/(1-2a)^2$. By the finite-dimensional unitary representation theory of $\mathfrak{su}(2)$, the Casimir $j(j+1)$ is strictly increasing in the nonnegative half-integer spin and determines a single spin on all summands. Solving for $a$ gives the formula. Since each $S_i$ is a scalar multiple of a commutator and commutes with $\tau$, its weighted trace against $\tau$ is zero, so $Q=I/2$. The algebraic identities also prove the converse. $\square$
+
+**Proposition 992.4 (Physical examples and the sharp collective profile).** The two-value class in Corollary 992.2 includes a faithful retained-qubit experiment with a noncommuting source and a strictly negative real spectral weight of Theorem 38.1. It also includes a retained-qutrit example with nontracial $Q$ and scalar environmental commutant. In the two-value class the linear coefficient four, the nonlinear one-copy profile $4(1-e^{-\Delta})$, and the finite-copy profile in (992.1) are sharp in the limits specified below.
+
+*Proof.* For the first example take two flags of weights $4/7,3/7$ and conditional qubit densities with Bloch vectors $(3/10,0,2/5)$ and $(-2/5,0,3/10)$. Their normalized eigenvalues are $3/4,1/4$. Their true mean $Q$ is diagonal with entries $19/28,9/28$. Take $P$ to be the pure state of $(1,-1)/\sqrt2$. For the joint reference eigenvalue $3/7$ in flag one and the product reference eigenvalue $(9/28)(4/7)$, the real spectral weight is
+$$
+\frac47\left(\frac12\cdot\frac1{10}-\frac12\cdot\frac3{10}\right)=-\frac2{35}.
+$$
+All four joint reference eigenvalues are distinct, and all four product reference eigenvalues are distinct. The two spectral projectors here are therefore the full projectors at their stated values.
+
+For the quantum qutrit example take a qubit environment of state $I/2$ and $M=I/4+\Pi/2$, where $\Pi$ projects onto $(|0,0\rangle+|1,1\rangle)/\sqrt2$ on the first two retained levels. Its environmental marginal is $I_E$. The retained mean is $\operatorname{diag}(3/8,3/8,1/4)$. Any environmental Hermitian matrix commuting with $M$ must preserve the maximally entangled line and is therefore scalar. A source superposing levels $0$ and $2$ does not commute with this retained mean.
+
+For sharpness use the two-flag experiment of Proposition 990.3 with $\kappa=1$. Take $0<|t|<1$ and $P=|e_0\rangle\langle e_0|$. The conditionals $D_\pm=Q\pm t\sqrt{qh}X$ have the same two eigenvalues $\lambda_\pm$, with $\lambda_++\lambda_-=1$. In each flag the ordinary return has the original weight and is pure, with amplitude $D_\pm^{1/2}e_0/\sqrt q$. The squared magnitude of the coefficient at $e_1$ in either flag is
+$$
+b_q(t)^2=\frac{t^2h}{(\sqrt{\lambda_+}+\sqrt{\lambda_-})^2}.
+$$
+This follows from the degree-one interpolation of the square root. For each $N$ the half trace distance is exactly $\sqrt{1-(1-b_q(t)^2)^N}$, since every flag word has the same squared overlap. At fixed $t$, $q\downarrow0$ gives $b_q(t)^2\to t^2$ and $\Delta\to-\log(1-t^2)$ by Proposition 990.3. Thus the finite-copy and nonlinear one-copy bounds are attained in the limit for every fixed prescribed positive limiting loss, and the linear coefficient is sharp by letting $t\to0$. The same formula at $t_N^2=\lambda/N$, $q_N\downarrow0$, gives the limit $\sqrt{1-e^{-\lambda}}$ for $\lambda>0$. Indeed, write $m_q$ for the radial measure mass of Proposition 990.3. Then $m_q\to1$, and the bound $\left|(1+tx)^{-1}-1\right|\le |t|/(1-|t|)$ on $[-1,1]$ gives $\left|\Delta/t^2-m_q\right|\le |t|/(1-|t|)$ uniformly in $q$. Hence $N\Delta\to\lambda$ along every such sequence. The exact $b_q(t)$ formula gives $N b_{q_N}(t_N)^2\to\lambda$. $\square$
+
+**Proposition 992.5 (The first obstruction to averaged commutation).** In the normalized retained-qubit setting, put $G=\sum_i C_i^2$, $v_i=\operatorname{Tr}(\tau C_i)$ and $w_i=\operatorname{Tr}(\tau C_iG)$. If $M$ has exactly four distinct spectral values, then $\mathbb E_\tau(\sqrt M)$ commutes with $Q$ exactly when $v\times w=0$. Under this condition the averages of all spectral projections commute with $Q$. There is a faithful two-qubit example with four spectral values, both actual marginals, scalar environmental commutant, and $v\times w\ne0$.
+
+*Proof.* Set $T=\sum_i\sigma_i\otimes C_i$, so $T^2=I\otimes G+\sum_i\sigma_i\otimes D_i$ where $D_i=i[C_j,C_k]$ for cyclic triples. In $T^3=(TT^2+T^2T)/2$ the retained Pauli coefficient at $\sigma_i$ is $\{C_i,G\}/2$ plus a linear combination of commutators of the $C_j,D_k$. The weighted traces of these commutators vanish, since every coefficient commutes with $\tau$. The Pauli coefficient of $\mathbb E_\tau(T^3)$ is therefore $w_i$, a real number. Since $\mathbb E_\tau(T^2)$ is scalar, the commutator $[\mathbb E_\tau(M^3),Q]$ is $2i(w\times v)\cdot\sigma$. The polynomial of degree at most three interpolating $\sqrt{x}$ at the four spectral values has a strictly positive cubic coefficient. This is the third divided difference of $\sqrt{x}$, positive by its positive third derivative on $(0,\infty)$. When the lowest spectral value is zero, approximate it by positive values and use the uniform positive lower bound on the third derivative up to the largest eigenvalue in the mean-value formula. The coefficient remains positive by continuity of divided differences at distinct nodes. Since the lower-degree averages commute, this proves the equivalence. Every spectral projection is also a polynomial of degree at most three.
+
+For the example take $\tau=I/2$ and $C_1=aI+xX$, $C_2=bY$, $C_3=cI+zZ$ on the environmental qubit, with $a=c=z=1/16$, $x=1/8$ and $b=1/32$. The sum of the three operator norms is below $1/2$, so $M=I/2+T$ is positive definite, with $\operatorname{Tr}_R M=I_E$. The weighted vectors satisfy
+$$
+v=(a,0,c),\qquad w=g v+(2ax^2,0,2cz^2),\qquad
+g=a^2+x^2+b^2+c^2+z^2 ,
+$$
+so $v\times w\ne0$. If $M$ had at most three spectral values, polynomial reduction of $M^3$ to degree at most two would give a zero commutator. It therefore has four distinct values on the four-dimensional joint space. An environmental reducing operator must commute with both $X$ and $Y$ by the first two retained Pauli coefficients, so it is scalar. The two actual marginals are those of $B=M/2$. $\square$
+
+Four spectral values already allow strict failure of the exponential fidelity bound. In the two-flag experiment of XV Theorem 983.4 the normalized matrix is $X\oplus Y$. The eigenvalues of $X$ are $1/4,3/4$, while those of $Y$ tend to $0,1$ and are positive before the limit. Thus there are exactly four values for small $q>0$. The strict inequality $2(1-F)>\Delta$ from that theorem gives $F<1-\Delta/2<e^{-\Delta/2}$. The three-value threshold in Corollary 992.2 is therefore sharp for the uniform exponential fidelity conclusion on retained qubits.
+
+## 993. A physical obstruction to radial monotonicity of the actual quotient
+
+**Proposition 993.1 (A coherent two-qubit radial counterexample).** There are two-dimensional retained and environmental systems, a pure retained source $P$, and a real reference ray $B_{\epsilon,s}$ with two fixed nontracial actual marginals, for which the ordinary squared trace quotient at $s=1/4$ exceeds its limit at $s=0^+$. No nontrivial environmental projection reduces $B_{\epsilon,s}$ for $s>0$.
+
+*Proof.* Let $X,Y,Z$ be the Pauli matrices and $W=X\otimes X+Y\otimes Y+Z\otimes Z$. Set
+$$
+P=(I+Y)/2,\quad Q_\epsilon=\tau_\epsilon=(I+\epsilon Z)/2,\quad
+B_{\epsilon,s}=Q_\epsilon\otimes\tau_\epsilon-s W/4.
+$$
+Pauli traces give both marginals exactly. At $\epsilon=0$, $W$ is twice swap minus the identity. The reference eigenvalues are $(1-s)/4$ on the triplet and $(1+3s)/4$ on the singlet. The ray is uniformly faithful for $0\le s\le1/4$ and all sufficiently small $\epsilon$. Swap invariance under identical rotations on both qubits permits computing the tracial quotients with $P=|e_0\rangle\langle e_0|$. In the product basis the middle block of $\sqrt{B_{0,s}}$ has diagonal $u=(\sqrt{1-s}+\sqrt{1+3s})/4$ and off-diagonal $v=(\sqrt{1-s}-\sqrt{1+3s})/4$. The middle block of the return minus source has trace $s/2$ and determinant $-v^2$. The other two entries are $-s/2$ and zero. The loss is the spectral log average with singlet weight $1/4$, yielding
+$$
+e_0(s)=\tfrac12\left(s+\sqrt{s^2+(\sqrt{1-s}-\sqrt{1+3s})^2}\right),\qquad
+\Delta_0(s)=-\tfrac34\log(1-s)-\tfrac14\log(1+3s).
+$$
+The expansions at zero give $e_0(s)^2/\Delta_0(s)\to(3+\sqrt5)/3<7/4$. At $s=1/4$ the error is $(1+\sqrt{41-8\sqrt{21}})/8>19/50$, by squaring the comparison with $\sqrt{21}<2878/625$. The loss is $\frac14\log(256/189)<19/250$. For this bound put $x=67/445$ and use $\frac14\log(256/189)\le(x+x^3/(3(1-x^2)))/2<19/250$ by the positive $\operatorname{arctanh}$ series. Hence the finite quotient exceeds $19/10$.
+
+Uniform faithfulness makes both the finite quotient and its tangent limit continuous at $\epsilon=0$. For the tangent limit, the return is analytic in $(\epsilon,s)$ and the loss has vanishing first derivative in $s$ by the marginal cancellation in Theorem 990.1. The quadratic loss coefficient at $\epsilon=0$ is $3/2>0$. On nearby rays the ratio tends to the squared trace norm of the linear return divided by the quadratic loss coefficient. This formula follows from trace-norm continuity even when the linear return has a kernel. The two strict inequalities therefore persist with room for any sufficiently small positive $\epsilon$, when the actual marginals are nontracial and $P$ fails to commute with $Q_\epsilon$. Finally if an environmental Hermitian $T$ commutes with the reference through $I\otimes T$, the retained $X$ and $Y$ coefficients force $[X,T]=[Y,T]=0$. Thus $T$ is scalar. $\square$
+
+The spectral argument in §992 reuses the commuting-source case of Theorem 38.1 on an auxiliary pinched source. The examples and the trace comparison use the original physical source. The bounds apply at finite loss under their stated spectral hypotheses. The unrestricted finite coefficient for the paired-marginal product-source problem remains open. The explicit radial calculation in §993 and its faithful continuation were independently checked using the two-qubit square root and the rational logarithm bounds.
+
+## 追加锚（本行以下为增补区）

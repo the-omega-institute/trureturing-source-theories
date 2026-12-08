@@ -1,0 +1,8 @@
+**Corollary 992.2 (Two spectral values and the retained-qubit three-value case).** The bounds (992.1) hold at any retained dimension whenever the normalized $M$ has at most two distinct spectral values. They also hold at retained dimension two whenever $M$ has at most three distinct spectral values.
+
+*Proof.* At two values each spectral projection is affine in $M$. At three values each has degree at most two in $M$. For a retained qubit write
+$$
+M=\tfrac12 I+\sum_{i=1}^3\sigma_i\otimes C_i,
+$$
+where $\sigma_i$ are the Pauli matrices and the Hermitian $C_i$ commute with $\tau$. The scalar term is fixed by $\operatorname{Tr}_R M=I_E$. In $M^2-M$ the retained off-scalar part is a sum of Pauli matrices tensored with $i[C_j,C_k]$. Each has zero weighted trace against $\tau$. Hence $\mathbb E_\tau(M^2)$ differs from $Q$ by a scalar matrix. This proves all the projected commutations needed above. $\square$
+

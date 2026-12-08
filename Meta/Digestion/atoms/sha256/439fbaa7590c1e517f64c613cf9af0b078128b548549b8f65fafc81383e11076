@@ -1,0 +1,35 @@
+**Theorem 992.1 (Averaged spectral commutation).** Form the retained Hermitian matrices
+$$
+J=\operatorname{Tr}_E(\sqrt B(I\otimes\sqrt\tau)),\quad
+L=\operatorname{Tr}_E((\log_+B)(I\otimes\tau)),\quad
+Z=\operatorname{Tr}_E(\Pi_{\ker B}(I\otimes\tau)).
+$$
+If $J,L,Z$ commute with $Q$, then for every $P$ of finite loss and every $N\ge1$,
+$$
+F(A,R_B(P))\ge e^{-\Delta/2},\qquad
+\frac12\|A^{\otimes N}-R_B(P)^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}.
+\tag{992.1}
+$$
+In particular $\|R_B(P)-A\|_1^2\le4(1-e^{-\Delta})\le4\Delta$.
+
+*Proof.* Let $\bar P$ be the pinching of $P$ by the distinct eigenspaces of $Q$. Finite loss is equivalent to $\operatorname{Tr}(PZ)=0$. The commutation assumption gives $\operatorname{Tr}(\bar P Z)=\operatorname{Tr}(P Z)$, so the pinched source also has finite loss. Its loss is the same because
+$$
+\Delta=\operatorname{Tr}P\left(\log Q+\operatorname{Tr}(\tau\log\tau)I-L\right).
+$$
+In fact the physical amplitudes
+$$
+U=\sqrt P\otimes\sqrt\tau,\qquad V=\sqrt B(Q^{-1/2}\sqrt P\otimes I)
+$$
+have Hilbert–Schmidt norm one and row states $A,R_B(P)$. Their real overlap is $\operatorname{Re}\operatorname{Tr}(P J Q^{-1/2})$. It is invariant under the same pinching. Apply the nonnegative spectral-weight Jensen argument of Theorem 38.1 to $\bar P$, which commutes with $Q$. That argument bounds this particular real overlap below by $e^{-\Delta/2}$. The physical amplitudes for $P$ therefore have the same bound. Their vectorizations are normalized purifications, and the same pair tensorizes on $N$ copies. The trace norm of the difference of two unit pure states is twice the square root of one minus their squared overlap. Partial trace gives (992.1). $\square$
+
+Assume now that $B$ commutes with $I\otimes\tau$. Put $M=B(I\otimes\tau^{-1})$ and write
+$$
+\mathbb E_\tau(T)=\operatorname{Tr}_E[(I\otimes\sqrt\tau)T(I\otimes\sqrt\tau)].
+$$
+Then $M\ge0$, $\operatorname{Tr}_R M=I_E$ and $\mathbb E_\tau(M)=Q$. The three conditions of Theorem 992.1 are implied by commutation of $\mathbb E_\tau(\Pi_\alpha)$ with $Q$ for all spectral projections of $M$. Indeed $J=\mathbb E_\tau(\sqrt M)$, $Z=\mathbb E_\tau(\Pi_{\ker M})$, and
+$$
+L=\mathbb E_\tau(\log_+M)+\operatorname{Tr}(\tau\log\tau)I
+-\operatorname{Tr}_E(\Pi_{\ker M}(I\otimes\tau\log\tau)).
+$$
+For a faithful $M$ the last summand vanishes. In the singular case the last summand is killed by either source once $\operatorname{Tr}(PZ)=\operatorname{Tr}(\bar P Z)=0$. To see this, $\Pi_{\ker M}$ commutes with $I\otimes\tau$ and the finite-dimensional inequality $-\tau\log\tau\le \|\log\tau\|\tau$ applies on every environmental eigenvalue. The same proof therefore applies with the three terms from $M$, including its kernel projection, for the normalized reference even when $L$ itself fails to commute.
+

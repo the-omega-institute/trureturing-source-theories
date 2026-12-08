@@ -1,0 +1,9 @@
+## 992. Finite coefficient four from averaged spectral functions
+
+Use finite retained and environmental spaces, with densities $P,Q,\tau,B$, faithful $Q,\tau$, and the actual marginals $\operatorname{Tr}_E B=Q$ and $\operatorname{Tr}_R B=\tau$. Set $A=P\otimes\tau$ and
+$$
+R_B(P)=\sqrt B\,(Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q).
+$$
+The logarithm with subscript $+$ acts as $\log$ on the positive spectrum and as zero on the kernel. All fidelities below are root fidelities.
+

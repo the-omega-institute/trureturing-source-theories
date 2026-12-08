@@ -1,0 +1,18 @@
+**Proposition 993.1 (A coherent two-qubit radial counterexample).** There are two-dimensional retained and environmental systems, a pure retained source $P$, and a real reference ray $B_{\epsilon,s}$ with two fixed nontracial actual marginals, for which the ordinary squared trace quotient at $s=1/4$ exceeds its limit at $s=0^+$. No nontrivial environmental projection reduces $B_{\epsilon,s}$ for $s>0$.
+
+*Proof.* Let $X,Y,Z$ be the Pauli matrices and $W=X\otimes X+Y\otimes Y+Z\otimes Z$. Set
+$$
+P=(I+Y)/2,\quad Q_\epsilon=\tau_\epsilon=(I+\epsilon Z)/2,\quad
+B_{\epsilon,s}=Q_\epsilon\otimes\tau_\epsilon-s W/4.
+$$
+Pauli traces give both marginals exactly. At $\epsilon=0$, $W$ is twice swap minus the identity. The reference eigenvalues are $(1-s)/4$ on the triplet and $(1+3s)/4$ on the singlet. The ray is uniformly faithful for $0\le s\le1/4$ and all sufficiently small $\epsilon$. Swap invariance under identical rotations on both qubits permits computing the tracial quotients with $P=|e_0\rangle\langle e_0|$. In the product basis the middle block of $\sqrt{B_{0,s}}$ has diagonal $u=(\sqrt{1-s}+\sqrt{1+3s})/4$ and off-diagonal $v=(\sqrt{1-s}-\sqrt{1+3s})/4$. The middle block of the return minus source has trace $s/2$ and determinant $-v^2$. The other two entries are $-s/2$ and zero. The loss is the spectral log average with singlet weight $1/4$, yielding
+$$
+e_0(s)=\tfrac12\left(s+\sqrt{s^2+(\sqrt{1-s}-\sqrt{1+3s})^2}\right),\qquad
+\Delta_0(s)=-\tfrac34\log(1-s)-\tfrac14\log(1+3s).
+$$
+The expansions at zero give $e_0(s)^2/\Delta_0(s)\to(3+\sqrt5)/3<7/4$. At $s=1/4$ the error is $(1+\sqrt{41-8\sqrt{21}})/8>19/50$, by squaring the comparison with $\sqrt{21}<2878/625$. The loss is $\frac14\log(256/189)<19/250$. For this bound put $x=67/445$ and use $\frac14\log(256/189)\le(x+x^3/(3(1-x^2)))/2<19/250$ by the positive $\operatorname{arctanh}$ series. Hence the finite quotient exceeds $19/10$.
+
+Uniform faithfulness makes both the finite quotient and its tangent limit continuous at $\epsilon=0$. For the tangent limit, the return is analytic in $(\epsilon,s)$ and the loss has vanishing first derivative in $s$ by the marginal cancellation in Theorem 990.1. The quadratic loss coefficient at $\epsilon=0$ is $3/2>0$. On nearby rays the ratio tends to the squared trace norm of the linear return divided by the quadratic loss coefficient. This formula follows from trace-norm continuity even when the linear return has a kernel. The two strict inequalities therefore persist with room for any sufficiently small positive $\epsilon$, when the actual marginals are nontracial and $P$ fails to commute with $Q_\epsilon$. Finally if an environmental Hermitian $T$ commutes with the reference through $I\otimes T$, the retained $X$ and $Y$ coefficients force $[X,T]=[Y,T]=0$. Thus $T$ is scalar. $\square$
+
+The spectral argument in §992 reuses the commuting-source case of Theorem 38.1 on an auxiliary pinched source. The examples and the trace comparison use the original physical source. The bounds apply at finite loss under their stated spectral hypotheses. The unrestricted finite coefficient for the paired-marginal product-source problem remains open. The explicit radial calculation in §993 and its faithful continuation were independently checked using the two-qubit square root and the rational logarithm bounds.
+
