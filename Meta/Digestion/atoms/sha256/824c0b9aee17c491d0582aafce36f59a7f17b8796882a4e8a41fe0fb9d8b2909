@@ -1,0 +1,47 @@
+**Theorem 920.1 (Many rare labels at positive ordinary-Petz score).** Fix $0<a<1$, $0<p<1$, and $\lambda>0$. There is a sequence of physical single-main-flag references $B$ and finite source families $A_x$, all with the same retained source $P=\operatorname{diag}(1-p,p)$ and all in the chart of §919 with $r=s\to0$. The number of labels tends to infinity. Their actual ordinary-Petz returns coincide at a state $R$. For every label, uniformly,
+$$
+ \Delta_x/r\ \longrightarrow\ d=(1-a)\log 2+pa I(a,1)>0,\qquad
+ \|A_x-R\|_1/\sqrt r\ \longrightarrow\frac{2p\sqrt a}{1+\sqrt a}.
+$$
+Use $N_{\rm copy}$ copies with $N_{\rm copy}r\to\lambda$, so $N_{\rm copy}\Delta_x\to\lambda d$.
+
+For any fixed output environment dimension bound $m_0$, let $\mathcal C$ be an arbitrary common environmental CPTP map of output dimension at most $m_0$. Allow it to depend on the entire family. Even with arbitrary collective decoders $\mathcal D_{N_{\rm copy}}$ on the compressed experiment,
+$$
+ \liminf\inf_{\mathcal C,\mathcal D_{N_{\rm copy}}}\ \sup_x
+ \frac12\left\|A_x^{\otimes N_{\rm copy}}
+   -\mathcal D_{N_{\rm copy}}\big(\mathcal C(A_x)^{\otimes N_{\rm copy}}\big)\right\|_1
+ \ \ge\ \frac{1-e^{-\lambda(1-a)/4}}2 .
+$$
+The same lower bound holds for an experiment that also includes $R$ as a label. In this construction the compression of §919 preserves the single-copy residual to relative error $o(\sqrt{\Delta_x})$ at degree one, and identifies all the compressed source labels exactly.
+
+*Proof.* For an integer $M$ choose a binary code $\mathcal X_M\subset\{0,1\}^M$ with pairwise Hamming distance at least $M/4$ and size tending to infinity. For example greedily choose a word and delete its Hamming ball of radius $\lfloor M/4\rfloor$. Each ball has at most $\exp(M h(1/4))$ elements, where $h(u)=-u\log u-(1-u)\log(1-u)$, by the binomial bound. Since $h(1/4)<\log2$ the resulting code grows exponentially.
+
+Take a main environment flag, an active tail flag, and inactive flags $(i,b)$ for $1\le i\le M$, $b\in\{0,1\}$. In reference coordinates before division by $1+s$, put $c=1-r$, $r=s$ and
+$$
+ M_{\rm ref}=c\operatorname{diag}(1,s),\qquad
+ N_{\rm ref}=r\operatorname{diag}(1,s)\otimes
+ \left(a|*\rangle\langle *|+\frac{1-a}{2M}\sum_{i,b}|i,b\rangle\langle i,b|\right).
+$$
+Place one real forward edge $t\sqrt{sar}$ between main low and active tail high, with $t=\sqrt r$. The reference is positive definite for sufficiently small $r$ because the relative edge squared is $t^2/c<1$. It has exact retained marginal $Q=\operatorname{diag}(1,s)/(1+s)$, since the two endpoints have different environment flags. For each $x\in\mathcal X_M$ take
+$$
+ A_x=P\otimes\left(c|{\rm main}\rangle\langle{\rm main}|
+      +ar|*\rangle\langle *|
+      +\frac{(1-a)r}{M}\sum_i |i,x_i\rangle\langle i,x_i|\right).
+$$
+Its retained marginal is exactly $P$ and it is supported on $B$. All labels have the same actual Petz return because their marginal and reference agree.
+
+For the loss, deleting the forward edge gives the exact conditional classical loss $r(1-a)\log2$. The remaining entropy increment comes from the active two-coordinate block. With $r=s$, divide that reference block by $s$. Its diagonal is $(c,a)$ and the edge is $t\sqrt a$. The log resolvent expansion on this uniformly positive two-coordinate block gives the main-low diagonal logarithm increment
+$$
+ t^2 a\int_0^\infty\frac{du}{(c+u)^2(a+u)}+O(t^4).
+$$
+The remaining diagonal logarithm increment is $O(t^2)$ and it pairs with a source mass of order $r$. The main-low mass is $cp$. Using $t^2=r$ gives the stated limit for $\Delta_x$. For the recovery, the off-diagonal of the normalized two-coordinate square root is $t\sqrt a/(\sqrt c+\sqrt a)+O(t^3)$ by the Sylvester expansion. In the actual Petz return, the contribution of the main-low Petz weight to the active off-diagonal is $t p\sqrt{ca}/(\sqrt c+\sqrt a)+o(t)$. The tail-high weight contributes $O(st)$. The diagonal recovery changes are $O(t^2)$ and the inactive source-to-return difference costs $O(r)$. Therefore the off-diagonal and adjoint give the claimed trace limit. All estimates are independent of $M$ and of the chosen label.
+
+For two labels with normalized Hamming distance $h_{xy}$, the environmental probability laws have common identical mass $1-r(1-a)h_{xy}$ and disjoint remainders. Their $N_{\rm copy}$-product laws have common identical mass $(1-r(1-a)h_{xy})^{N_{\rm copy}}$, because a word of flags is common exactly when every factor lies in the shared support. The retained copy of $P$ is identical for the labels. Thus their normalized trace distance is at least
+$$
+ 1-(1-r(1-a)/4)^{N_{\rm copy}}\ \longrightarrow\ 1-e^{-\lambda(1-a)/4}.
+$$
+
+Write each compressed source as a common main and active part plus $r(1-a)\tau_x$, with $\tau_x$ a normalized compressed inactive state. For any fixed $\epsilon>0$ the density operators in dimension at most $m_0$ have a finite $\epsilon/2$-net in trace norm, using zero padding if needed. Once $|\mathcal X_M|$ exceeds this bound, two different labels have $\|\tau_x-\tau_y\|_1\le\epsilon$, uniformly over the choice of $\mathcal C$. Their compressed $N_{\rm copy}$-product normalized trace distance is at most $N_{\rm copy}r(1-a)\epsilon/2$ by telescoping. No collective decoder increases it. If the uniform decoding error is $\alpha$, the triangle inequality for these two original labels bounds their distance above by $2\alpha+N_{\rm copy}r(1-a)\epsilon/2$. Pass to the limit and let $\epsilon\downarrow0$ to obtain the lower bound.
+
+For the particular physical degree-one projection in §919, the only retained tail environment vector is the active flag. The active reference block and its entire Petz factor survive unchanged. Each erased inactive source block has the same retained marginal, so all compressed sources are identical. The original and decoded residuals differ only in the inactive contribution, whose trace norm is $O(r)=o(\sqrt{\Delta_x})$. This exact compression meets the relative residual requirement while the stated multiple-copy lower bound applies. $\square$
+
