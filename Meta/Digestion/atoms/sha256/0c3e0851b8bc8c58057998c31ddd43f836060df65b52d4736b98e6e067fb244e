@@ -1,0 +1,26 @@
+**Corollary 930.3 (Strict scores and common finite-copy experiments for coherent retained sources).** Under Theorem 930.2 put $a_j=C(j^{-1/2}+r^{1/4})$. Whenever $\Delta>0$ and $\|A-R\|_1/\sqrt\Delta>a_j$, one has $\Delta'>0$ and
+$$
+ \frac{\|A'-R'\|_1}{\sqrt{\Delta'}}
+ \ge\frac{\|A-R\|_1}{\sqrt\Delta}-a_j.
+ \tag{930.49}
+$$
+For each fixed $q\ge0$ and $\eta>0$, every squared score at least $q+\eta$ transfers to a squared score strictly above $q+\eta/2$ by choosing a fixed $j$ and then taking $r,s$ small. The common environmental dimension is bounded by (930.38). For every integer $\ell\ge1$, the source and actual-return experiments, separately or jointly as labels, admit the common channels $\mathcal C^{\otimes\ell}$ and $\mathcal J^{\otimes\ell}$ in both directions with normalized trace error at most
+$$
+ \sqrt{1-\big(1-C(r+j^{-2})\big)_+^{2\ell}}.
+ \tag{930.50}
+$$
+
+*Proof.* Isometric decoding preserves trace norms. The residual comparison and the strict hypothesis give
+$$
+ \|A'-R'\|_1\ge\|A-R\|_1-a_j\sqrt\Delta>0.
+$$
+Petz equality at zero loss excludes $\Delta'=0$. Division by $\sqrt{\Delta'}\le\sqrt\Delta$ gives (930.49). Choose $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$, then choose $j$ and small $r$ so that $a_j<a$. This proves the strict squared-score assertion for the same finite family.
+
+The fidelities in (930.5), multiplicativity of root fidelity and $\tfrac12\|\rho-\sigma\|_1\le\sqrt{1-\mathsf F(\rho,\sigma)^2}$ give (930.50) in the decoded direction. In the compressed direction the sources are mapped exactly. Each compressed reference is block diagonal between the kept environment and its flag. Its root and its actual ordinary Petz return have the same block structure. Compression after decoding fixes such a return, so fidelity monotonicity gives
+$$
+ \mathsf F(\mathcal C(R),R')\ge\mathsf F(R,\mathcal J(R')).
+$$
+Tensoring proves the same bound in this direction. All maps are common to all labels. $\square$
+
+The quantitative retained coherence supplies (930.44), which selects a common approximately product root and thereby a new environmental main. The fixed bound on $n$ controls the number of grouped columns and the constants after their summation. The proof makes no uniform assertion as $|P_{HL}|$ approaches zero or as $n$ becomes unbounded. Proposition 927.4 retains its individual-column conclusion and Proposition 928.1 retains its isometric decoder obstruction. This section is a manuscript deduction from the pinned source and the supplied derivation. Its conclusions concern actual ordinary Petz returns and actual finite-parameter losses. Formalization and freezing remain with the main repository.
+
