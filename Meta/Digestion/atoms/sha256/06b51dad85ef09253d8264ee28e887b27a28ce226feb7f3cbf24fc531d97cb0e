@@ -1,0 +1,37 @@
+**Theorem 59.1 (Exact risk for every finite adaptive Gaussian budget).** Fix a known pair $A_\lambda,B_\lambda$ from §58, with its common exact spectral vector supplied. Let the query space be the disjoint union $\mathcal Q=(\{R\}\times(0,\infty))\sqcup(\{H\}\times(0,\infty))$. Set $f_i(R,s)=T_i(s)$ and $f_i(H,t)=\operatorname{Tr}e^{-tL_i}$. Let $\sigma:\mathcal Q\to(0,\infty)$ be known and Borel, the same under both hypotheses, and suppose
+
+$$
+0<M_\lambda:=\sup_{q\in\mathcal Q}
+ \frac{|f_B(q)-f_A(q)|}{\sigma(q)}<\infty.
+\tag{59.1}
+$$
+
+For every integer $n\ge0$, allow every measurable causal randomized policy using at most $n$ readings. Its private seed is independent of the unknown label and the noise. At step $k$ it selects a query from the past and its seed and receives
+
+$$
+Y_k=f_i(q_k)+\sigma(q_k)Z_k,
+\qquad Z_k\overset{\rm iid}{\sim}N(0,1),
+\tag{59.2}
+$$
+
+with each $Z_k$ independent of all previous observations and all private randomization. For every such known pair and variance function the infimum binary worst-case error is exactly
+
+$$
+\inf_{\pi,\widehat i}\ \max_{i\in\{A,B\}}
+ \mathbb P_i^{\pi}\{\widehat i\ne i\}
+ =\Phi\!\left(-\frac{\sqrt n\,M_\lambda}{2}\right),
+\tag{59.3}
+$$
+
+where $\Phi$ is the standard normal distribution function. The same formula holds for either index label in (58.8). The infimum need not be attained if the supremum in (59.1) is not attained.
+
+Proof. Write $\theta=-1$ under $A$, $\theta=+1$ under $B$, and $d(q)=(f_B(q)-f_A(q))/\sigma(q)$. Centering a reading at the midpoint and dividing by $\sigma(q)$ gives $N(\theta d(q)/2,1)$. Start instead with $n$ independent master readings $X_k\sim N(\theta M_\lambda/2,1)$ and independent $U_k\sim N(0,1)$. Simulate any policy recursively by feeding it the centered standardized response
+
+$$
+\frac{d(q_k)}{M_\lambda}X_k
+ +\sqrt{1-\frac{d(q_k)^2}{M_\lambda^2}}\,U_k.
+\tag{59.4}
+$$
+
+The unused $X_k,U_k$ are independent of the simulated past. Thus this model-independent randomization has exactly the conditional laws (59.2), including randomized query choices and stopping. Every allowed adaptive experiment is therefore a randomization of the master experiment. Its minimax risk is at least the master's symmetric likelihood-ratio risk, the right side of (59.3). Conversely, repeating any fixed query gives equal errors $\Phi(-\sqrt n\,|d(q)|/2)$ under its likelihood-ratio rule. Choose queries with $|d(q)|\uparrow M_\lambda$ to prove the matching infimum. The $n=0$ value is the fair-guess risk $1/2$. This is a two-hypothesis experiment with known candidate responses; it supplies a lower bound for any larger physical class containing the pair. $\square$
+

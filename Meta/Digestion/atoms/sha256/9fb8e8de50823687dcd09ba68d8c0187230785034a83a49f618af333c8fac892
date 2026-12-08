@@ -1,0 +1,41 @@
+**Theorem 58.2 (Sharp uniform scalar trace gaps).** For the pair in Theorem 58.1 put $R_\lambda=T_B-T_A$ and $h_\lambda(t)=\operatorname{Tr}e^{-tL_B}-\operatorname{Tr}e^{-tL_A}$. There are constants $c,C>0$, independent of $0<\lambda<\lambda_0$ after shrinking $\lambda_0$, such that
+
+$$
+\begin{aligned}
+|R_\lambda(s)|&\le C\lambda(1+|s|)^{-3/2}
+ &&(\operatorname{Re}s\ge-3/2),\\
+c\lambda\le\sup_{s>0}|R_\lambda(s)|&\le C\lambda,\qquad
+c\lambda\le\sup_{t>0}|h_\lambda(t)|\le C\lambda,\\
+|h_\lambda(t)|&\le C\lambda\min(\sqrt t,1)e^{-3t/2}
+ &&(t>0),\\
+h_\lambda(t)&=-m\varepsilon(1-a)\sqrt{t/\pi}+O(\lambda t)
+ &&(0<t\le1).
+\end{aligned}
+\tag{58.6}
+$$
+
+The first line uses the holomorphic extension across every common spectral pole; the last remainder is uniform in both variables.
+
+Proof. The Dirichlet terms in (58.5) cancel. Near each common simple zero divide both determinants by its common linear factor. Their analytic nonvanishing factors agree at $\lambda=0$ and stay bounded away from zero on smaller closed disks. Their logarithmic-derivative difference is therefore $O(\lambda)$ there, including at the removed poles. Off those disks the same conclusion follows directly from a compact lower bound for $|D_0|$.
+
+For large $|s|$ in the half-plane, use the analytic matrix above in the form
+
+$$
+\widehat M_i=sI+\sqrt s\operatorname{diag}(h_{v,i})
+                  +\operatorname{diag}(j_{v,i})+E_i(s).
+$$
+
+Here $h_{v,i}=m_{v,i}^{-1}\sum_{e\ni v}\sqrt{c_e\rho_e}$. The entries of $E_i$, their $s$ derivatives and their first two $\lambda$ derivatives decay exponentially in $\sqrt{|s|}$ up to fixed polynomial factors. All diagonal parameters and their first two derivatives remain bounded. The convergent Neumann expansion of $\widehat M_i^{-1}$ thus gives
+
+$$
+R_\lambda(s)=-\frac{\delta h_\lambda}{2s^{3/2}}
+                       +O(\lambda|s|^{-2}),\qquad
+\delta h_\lambda=\sum_v(h_{v,B}-h_{v,A})
+                =m\varepsilon(1-a)=3\lambda+O(\lambda^2).
+\tag{58.7}
+$$
+
+The remainder difference is $O(\lambda)$ because the two logarithmic derivatives agree at zero; their matrices need not agree there. This proves the first line of (58.6). A sufficiently large fixed positive shift in (58.7) proves the resolvent lower bound.
+
+Trace summability gives the Laplace identity $R_\lambda(s)=\int_0^\infty e^{-st}h_\lambda(t)\,dt$ on $\operatorname{Re}s>0$. Absolute Fourier inversion on a positive vertical line, followed by a rectangular contour shift to $\operatorname{Re}s=-3/2$, is justified by the first bound in (58.6); horizontal sides vanish as their heights tend to infinity. It yields $|h_\lambda(t)|\le C\lambda e^{-3t/2}$. For $0<t\le1$, invert instead on $\operatorname{Re}s=1/t$. Integrating $|s|^{-3/2}$ gives $C\lambda\sqrt t$. Subtracting the leading term of (58.7) and integrating its $O(\lambda|s|^{-2})$ remainder gives $O(\lambda t)$, since $\mathcal L^{-1}(s^{-3/2})=2\sqrt{t/\pi}$. This proves the remaining upper bounds and early coefficient. A sufficiently small fixed time gives the heat lower bound because $\delta h_\lambda/\lambda\to3$. $\square$
+

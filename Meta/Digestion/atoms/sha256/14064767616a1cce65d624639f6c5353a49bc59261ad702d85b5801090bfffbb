@@ -1,0 +1,99 @@
+**Theorem 58.1 (Prescribed initial spectral block on actual metric trees).** Fix an integer $m\ge1$ and real numbers $0<g_1<\cdots<g_m<3/2$. There is $\lambda_0\in(0,g_1)$ such that, for every $0<\lambda<\lambda_0$, two positive dynamic-mass metric trees $A_\lambda,B_\lambda$ on the same labelled topology have exactly the same first $m+1$ scalar eigenvalues
+
+$$
+\lambda,g_1,\ldots,g_m,
+\tag{58.1}
+$$
+
+all simple, and every remaining scalar eigenvalue exceeds $3/2$. Both trees have $V=m+2$, $E=m+1$, physical cycle rank zero, and all edge lengths and diffusivities equal to one. Their numbers of positive finite grounds are $m$ and $m+1$. Every mass is positive and finite at each physical member, and every nonzero physical or normalized ground has a positive lower bound independent of $\lambda$. The bounds and $\lambda_0$ may depend on $m$ and the fixed rates.
+
+Proof. Attach $m$ labelled leaves $v_j$ to vertex $2$ of a unit edge $12$. On $12$ set $c=\rho=1$; on every leaf edge set $c=\rho=\varepsilon>0$. Denote physical ground conductances by $\gamma_v$, to distinguish them from the prescribed rates $g_j$. Choose
+
+$$
+\begin{aligned}
+A:&\quad (m_1,m_2,m_{v_j})=(1,1,1),
+& (\gamma_1,\gamma_2,\gamma_{v_j})&=(0,0,b^A_j),\\
+B:&\quad (m_1,m_2,m_{v_j})=(a^{-1},(2-a)^{-1},1),
+& (\gamma_1,\gamma_2,\gamma_{v_j})&=\left(0,\frac{(1-a)^2}{2-a},b^B_j\right).
+\end{aligned}
+\tag{58.2}
+$$
+
+Here the same $\varepsilon$ is used in both trees. We shall obtain real analytic parameter functions near zero with
+
+$$
+\varepsilon(\lambda)=\frac3m\lambda+O(\lambda^2),\qquad
+a(\lambda)=3\lambda+O(\lambda^2),\qquad
+b^i_j(\lambda)=g_j+O(\lambda),\qquad
+b^B_j-b^A_j=O(\lambda^2).
+\tag{58.3}
+$$
+
+Use $H(s)=\sqrt s\coth\sqrt s$, $K(s)=\sqrt s\operatorname{csch}\sqrt s$, with $H(0)=K(0)=1$ and $H^2-K^2=s$. Set
+
+$$
+\begin{aligned}
+P_i&=s+\alpha_iH,& C_{j,i}&=s+b^i_j+\varepsilon H,\\
+(\alpha_A,\beta_A,j_{2,A})&=(1,1,0),&
+(\alpha_B,\beta_B,j_{2,B})&=(a,2-a,(1-a)^2),\\
+d_A&=s(s+2H+1),&d_B&=d_A+a(1-a)^2H.
+\end{aligned}
+$$
+
+If $N_i$ is the physical current matrix and $W_i$ the diagonal mass matrix, the matrix $\widehat M_i=W_i^{-1}N_i$ is similar to its symmetric mass normalization and has the same determinant. Explicitly,
+
+$$
+\widehat M_i=
+\begin{pmatrix}
+P_i&-\alpha_iK&0\\
+-\beta_iK&s+j_{2,i}+\beta_i(1+m\varepsilon)H&-\beta_i\varepsilon K\mathbf1^{\mathsf T}\\
+0&-\varepsilon K\mathbf1&\operatorname{diag}(C_{j,i})
+\end{pmatrix}.
+$$
+
+Its entries, unlike entries containing $\sqrt a$, are analytic in the parameters at zero. Expanding the leaf block gives the exact determinant
+
+$$
+D_i=d_i\prod_jC_{j,i}
+ +\beta_iP_i\left[m\varepsilon H\prod_jC_{j,i}
+ -\varepsilon^2K^2\sum_j\prod_{\ell\ne j}C_{\ell,i}\right].
+\tag{58.4}
+$$
+
+All connector endpoints are included. By the physical trace identity,
+
+$$
+T_i(s):=\operatorname{Tr}(s+L_i)^{-1}
+ =(m+1)r_D(s)+\frac{\partial_sD_i(s)}{D_i(s)},\qquad
+r_D(s)=\frac{H(s)-1}{2s}.
+\tag{58.5}
+$$
+
+Each density-rescaled edge still contributes its full unit-interval Dirichlet spectrum. The mass factor $\det W_i$ is independent of $s$, so its logarithmic derivative vanishes.
+
+At the analytic boundary $\varepsilon=a=0$, $b^i_j=g_j$, both determinants equal
+
+$$
+D_0(s)=d_A(s)\prod_j(s+g_j),\qquad
+\partial_sD_0(0)=3\Pi_g,\qquad \Pi_g=\prod_jg_j>0.
+$$
+
+The ungrounded one-edge operator with unit endpoint masses has no positive eigenvalue at most $3/2$. Indeed its non-Dirichlet determinant is $d_A$; self-adjointness excludes nonreal spectral zeros. For $0<u\le3/2$, putting $k=\sqrt u<\pi/2$ gives
+
+$$
+H(-u)=k\cot k>1-u/2,\qquad
+-u+2H(-u)+1>3-2u\ge0.
+$$
+
+The first inequality follows from $\sin k<k$, $\cos k>1-k^2/2>0$. There are no Dirichlet poles in $\operatorname{Re}s\ge-3/2$. Thus the only zeros of $D_0$ in that half-plane are the simple zeros $0,-g_1,\ldots,-g_m$.
+
+Put $F_j=d_A(-g_j)\prod_{\ell\ne j}(g_\ell-g_j)\ne0$. First solve the exact equations $D_A(-\lambda)=D_A(-g_1)=\cdots=D_A(-g_m)=0$ for $(\varepsilon,b^A_1,\ldots,b^A_m)$. At zero the first Jacobian row is $(m\Pi_g,0,\ldots,0)$ and the lower $b^A$ block is $\operatorname{diag}(F_j)$. The analytic implicit function theorem applies, and differentiation of the first equation gives $\varepsilon'(0)=3/m$. With this $\varepsilon(\lambda)$, solve the corresponding $B$ equations for $(a,b^B_1,\ldots,b^B_m)$. Its first row is $(\Pi_g,0,\ldots,0)$ and its lower $b^B$ block is the same. Here $\partial_\varepsilon D_B(0)=0$, so $a'(0)=3$. At $s=-g_j$ both $\varepsilon$ derivatives are $H(-g_j)F_j$, while the $a$ derivative vanishes. Hence
+
+$$
+(b^A_j)'(0)=(b^B_j)'(0)=-\frac3mH(-g_j),
+$$
+
+which proves (58.3). For small positive $\lambda$, $\varepsilon>0$, $0<a<1/2$, and $b^i_j\ge g_1/2$. The extra $B$ ground has $j_2\ge1/4$ and $\gamma_2\ge1/8$. This verifies all physical and ground-gap assertions.
+
+For completeness, these matched zeros are the entire initial spectrum. Uniformly for large $|s|$ in $\operatorname{Re}s\ge-3/2$, hyperbolic estimates give $D_i=s^{m+2}(1+O(|s|^{-1/2}))$, excluding large zeros. On the remaining compact set, convergence to $D_0$ excludes zeros away from small disjoint disks about its zeros; Rouché's theorem gives exactly one simple zero in each disk. The exact equations place them at $-\lambda,-g_j$. Harmonic extension of current-matrix nullvectors gives actual eigenfunctions, and (58.5) gives multiplicity one. Connectedness and a positive ground make the scalar kernel trivial. Shrinking $\lambda_0$ establishes (58.1) and the strict next-eigenvalue bound. The boundary point itself is used only analytically. $\square$
+

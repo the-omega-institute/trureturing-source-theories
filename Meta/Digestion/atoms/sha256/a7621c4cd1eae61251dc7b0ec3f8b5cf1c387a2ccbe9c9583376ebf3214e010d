@@ -1,0 +1,58 @@
+**Proposition 59.2 (Universal first variation and local Gaussian limit).** Now fix $\sigma(R,s)=\sigma_R>0$ and $\sigma(H,t)=\sigma_H>0$. For every fixed $m$ and prescribed block as in Theorem 58.1, the same functions
+
+$$
+Q(s)=\frac{H(s)(1+s-H(s))}{s(s+2H(s)+1)},\qquad
+r_0(s)=3Q'(s),\qquad h_0=\mathcal L^{-1}r_0
+\tag{59.5}
+$$
+
+give, uniformly on the stated domains,
+
+$$
+\begin{aligned}
+R_\lambda(s)&=\lambda r_0(s)
+       +O\!\left(\lambda^2(1+|s|)^{-3/2}\right)
+ &&(\operatorname{Re}s\ge-3/2),\\
+h_\lambda(t)&=\lambda h_0(t)+O(\lambda^2e^{-3t/2})
+ &&(t>0),\\
+\frac{M_\lambda}{\lambda}&\longrightarrow
+M_0:=\max\left\{\frac{\sup_{s>0}|r_0(s)|}{\sigma_R},
+                  \frac{\sup_{t>0}|h_0(t)|}{\sigma_H}\right\}
+\in(0,\infty).
+\end{aligned}
+\tag{59.6}
+$$
+
+Constants in the remainders may depend on the fixed block and $m$; $r_0,h_0,M_0$ do not. Apparent singularities in (59.5) in this half-plane are removable. For every sequence $\lambda_k\downarrow0$ and nonnegative integer budgets $n_k$ such that $n_k\lambda_k^2\to\rho\in[0,\infty]$, the exact pair risks tend to
+
+$$
+\Phi(-M_0\sqrt\rho/2),
+\tag{59.7}
+$$
+
+with value $1/2$ at $\rho=0$ and $0$ at $\rho=\infty$. For $0<\rho<\infty$, the master experiment has sufficient statistic converging to $N(\theta M_0\sqrt\rho/2,1)$, and repeated deterministic queries approaching the optimal standardized gap realize the same local experiment.
+
+Proof. Differentiate (58.4) at zero, initially away from its limiting zeros. The first derivatives of the leaf products agree by (58.3) and cancel. Crucially, the limiting center factors are different:
+
+$$
+(\beta_AP_A)|_0=s+H,\qquad (\beta_BP_B)|_0=2s.
+$$
+
+Since $a'(0)=3$ and $m\varepsilon'(0)=3$, their contribution gives
+
+$$
+\left.\partial_\lambda\log\frac{D_B}{D_A}\right|_0
+ =\frac{3H+3H[2s-(s+H)]}{d_A}
+ =3Q(s).
+\tag{59.8}
+$$
+
+Differentiation in $s$ proves (59.5). Analytic division by the shared factors $s+\lambda$ and $s+g_j$ makes the logarithmic-derivative difference jointly analytic near each limiting zero. The parameter functions extend to a fixed complex neighborhood of zero; the divided factors stay uniformly nonzero on the compact disks. Taylor's theorem there, and off the disks, gives a uniform $O(\lambda^2)$ remainder. The large-$s$ Neumann series used in (58.7), with two bounded parameter derivatives of the analytic matrix $\widehat M_i$, gives its weighted version in (59.6). Contour inversion as in Theorem 58.2 gives the heat remainder and defines $h_0$ by an absolutely convergent vertical integral. In particular $h_0$ is bounded, and
+
+$$
+r_0(s)=-\frac{3}{2s^{3/2}}+O(s^{-2})\quad(s\to+\infty),
+\qquad h_0(t)=-3\sqrt{t/\pi}+O(t)\quad(t\downarrow0).
+$$
+
+Thus $M_0$ is positive and finite. Uniform convergence of the standardized gaps gives $M_\lambda/\lambda\to M_0$, so Theorem 59.1 proves (59.7). The standardized sum of the master readings is exactly $N(\theta\sqrt{n_k}M_{\lambda_k}/2,1)$. Choose deterministic $q_k$ with $|d_{\lambda_k}(q_k)|\ge M_{\lambda_k}-\lambda_k^2$; the signed standardized sum of $n_k$ repeats has the same finite-$\rho$ limit. This establishes the attainable local experiment as well as the lower bound for every adaptive policy. For $\rho=0$ or $\infty$, (59.3) gives the stated endpoint risks directly. In particular, for every fixed finite budget, minimax error over the whole small-$\lambda$ family is $1/2$, even when the policy may use the supplied exact $\lambda$ and prescribed block. $\square$
+

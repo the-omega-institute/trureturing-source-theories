@@ -3227,3 +3227,270 @@ By Theorem 54.1 the actual grounded flux supertraces are $0$ and $-1$, and the f
 This section was independently audited and written by a Codex CLI worker from `metric-paired-ground-owner.txt` and `metric-paired-ground-heat-transfer.txt`, against Theory revision `03a180946e56065fd99164c6b631ee71c1e634be`, using Lemma 18.1 and §§52–55 of this volume. The matched §56 is the companion author-pipeline argument, not part of that pinned checkout. The present proof adds a fixed exponential rate, the uniform square-root early bound and coefficient, and the joint midpoint construction. The noise model is bounded additive tables with fixed positive absolute tolerances; it does not assert the same obstruction for specified stochastic noise laws, relative errors or vanishing tolerances. No Lean/kernel verification or external priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 58. A prescribed finite low spectrum does not stabilize the grounded flux index
+
+This append extends §§56–57. Any fixed finite list of distinct rates in $(0,3/2)$ can be prescribed exactly above the common small eigenvalue. The physical scalar traces and finite-ground flux complex are those of §§52 and 54.
+
+**Theorem 58.1 (Prescribed initial spectral block on actual metric trees).** Fix an integer $m\ge1$ and real numbers $0<g_1<\cdots<g_m<3/2$. There is $\lambda_0\in(0,g_1)$ such that, for every $0<\lambda<\lambda_0$, two positive dynamic-mass metric trees $A_\lambda,B_\lambda$ on the same labelled topology have exactly the same first $m+1$ scalar eigenvalues
+
+$$
+\lambda,g_1,\ldots,g_m,
+\tag{58.1}
+$$
+
+all simple, and every remaining scalar eigenvalue exceeds $3/2$. Both trees have $V=m+2$, $E=m+1$, physical cycle rank zero, and all edge lengths and diffusivities equal to one. Their numbers of positive finite grounds are $m$ and $m+1$. Every mass is positive and finite at each physical member, and every nonzero physical or normalized ground has a positive lower bound independent of $\lambda$. The bounds and $\lambda_0$ may depend on $m$ and the fixed rates.
+
+Proof. Attach $m$ labelled leaves $v_j$ to vertex $2$ of a unit edge $12$. On $12$ set $c=\rho=1$; on every leaf edge set $c=\rho=\varepsilon>0$. Denote physical ground conductances by $\gamma_v$, to distinguish them from the prescribed rates $g_j$. Choose
+
+$$
+\begin{aligned}
+A:&\quad (m_1,m_2,m_{v_j})=(1,1,1),
+& (\gamma_1,\gamma_2,\gamma_{v_j})&=(0,0,b^A_j),\\
+B:&\quad (m_1,m_2,m_{v_j})=(a^{-1},(2-a)^{-1},1),
+& (\gamma_1,\gamma_2,\gamma_{v_j})&=\left(0,\frac{(1-a)^2}{2-a},b^B_j\right).
+\end{aligned}
+\tag{58.2}
+$$
+
+Here the same $\varepsilon$ is used in both trees. We shall obtain real analytic parameter functions near zero with
+
+$$
+\varepsilon(\lambda)=\frac3m\lambda+O(\lambda^2),\qquad
+a(\lambda)=3\lambda+O(\lambda^2),\qquad
+b^i_j(\lambda)=g_j+O(\lambda),\qquad
+b^B_j-b^A_j=O(\lambda^2).
+\tag{58.3}
+$$
+
+Use $H(s)=\sqrt s\coth\sqrt s$, $K(s)=\sqrt s\operatorname{csch}\sqrt s$, with $H(0)=K(0)=1$ and $H^2-K^2=s$. Set
+
+$$
+\begin{aligned}
+P_i&=s+\alpha_iH,& C_{j,i}&=s+b^i_j+\varepsilon H,\\
+(\alpha_A,\beta_A,j_{2,A})&=(1,1,0),&
+(\alpha_B,\beta_B,j_{2,B})&=(a,2-a,(1-a)^2),\\
+d_A&=s(s+2H+1),&d_B&=d_A+a(1-a)^2H.
+\end{aligned}
+$$
+
+If $N_i$ is the physical current matrix and $W_i$ the diagonal mass matrix, the matrix $\widehat M_i=W_i^{-1}N_i$ is similar to its symmetric mass normalization and has the same determinant. Explicitly,
+
+$$
+\widehat M_i=
+\begin{pmatrix}
+P_i&-\alpha_iK&0\\
+-\beta_iK&s+j_{2,i}+\beta_i(1+m\varepsilon)H&-\beta_i\varepsilon K\mathbf1^{\mathsf T}\\
+0&-\varepsilon K\mathbf1&\operatorname{diag}(C_{j,i})
+\end{pmatrix}.
+$$
+
+Its entries, unlike entries containing $\sqrt a$, are analytic in the parameters at zero. Expanding the leaf block gives the exact determinant
+
+$$
+D_i=d_i\prod_jC_{j,i}
+ +\beta_iP_i\left[m\varepsilon H\prod_jC_{j,i}
+ -\varepsilon^2K^2\sum_j\prod_{\ell\ne j}C_{\ell,i}\right].
+\tag{58.4}
+$$
+
+All connector endpoints are included. By the physical trace identity,
+
+$$
+T_i(s):=\operatorname{Tr}(s+L_i)^{-1}
+ =(m+1)r_D(s)+\frac{\partial_sD_i(s)}{D_i(s)},\qquad
+r_D(s)=\frac{H(s)-1}{2s}.
+\tag{58.5}
+$$
+
+Each density-rescaled edge still contributes its full unit-interval Dirichlet spectrum. The mass factor $\det W_i$ is independent of $s$, so its logarithmic derivative vanishes.
+
+At the analytic boundary $\varepsilon=a=0$, $b^i_j=g_j$, both determinants equal
+
+$$
+D_0(s)=d_A(s)\prod_j(s+g_j),\qquad
+\partial_sD_0(0)=3\Pi_g,\qquad \Pi_g=\prod_jg_j>0.
+$$
+
+The ungrounded one-edge operator with unit endpoint masses has no positive eigenvalue at most $3/2$. Indeed its non-Dirichlet determinant is $d_A$; self-adjointness excludes nonreal spectral zeros. For $0<u\le3/2$, putting $k=\sqrt u<\pi/2$ gives
+
+$$
+H(-u)=k\cot k>1-u/2,\qquad
+-u+2H(-u)+1>3-2u\ge0.
+$$
+
+The first inequality follows from $\sin k<k$, $\cos k>1-k^2/2>0$. There are no Dirichlet poles in $\operatorname{Re}s\ge-3/2$. Thus the only zeros of $D_0$ in that half-plane are the simple zeros $0,-g_1,\ldots,-g_m$.
+
+Put $F_j=d_A(-g_j)\prod_{\ell\ne j}(g_\ell-g_j)\ne0$. First solve the exact equations $D_A(-\lambda)=D_A(-g_1)=\cdots=D_A(-g_m)=0$ for $(\varepsilon,b^A_1,\ldots,b^A_m)$. At zero the first Jacobian row is $(m\Pi_g,0,\ldots,0)$ and the lower $b^A$ block is $\operatorname{diag}(F_j)$. The analytic implicit function theorem applies, and differentiation of the first equation gives $\varepsilon'(0)=3/m$. With this $\varepsilon(\lambda)$, solve the corresponding $B$ equations for $(a,b^B_1,\ldots,b^B_m)$. Its first row is $(\Pi_g,0,\ldots,0)$ and its lower $b^B$ block is the same. Here $\partial_\varepsilon D_B(0)=0$, so $a'(0)=3$. At $s=-g_j$ both $\varepsilon$ derivatives are $H(-g_j)F_j$, while the $a$ derivative vanishes. Hence
+
+$$
+(b^A_j)'(0)=(b^B_j)'(0)=-\frac3mH(-g_j),
+$$
+
+which proves (58.3). For small positive $\lambda$, $\varepsilon>0$, $0<a<1/2$, and $b^i_j\ge g_1/2$. The extra $B$ ground has $j_2\ge1/4$ and $\gamma_2\ge1/8$. This verifies all physical and ground-gap assertions.
+
+For completeness, these matched zeros are the entire initial spectrum. Uniformly for large $|s|$ in $\operatorname{Re}s\ge-3/2$, hyperbolic estimates give $D_i=s^{m+2}(1+O(|s|^{-1/2}))$, excluding large zeros. On the remaining compact set, convergence to $D_0$ excludes zeros away from small disjoint disks about its zeros; Rouché's theorem gives exactly one simple zero in each disk. The exact equations place them at $-\lambda,-g_j$. Harmonic extension of current-matrix nullvectors gives actual eigenfunctions, and (58.5) gives multiplicity one. Connectedness and a positive ground make the scalar kernel trivial. Shrinking $\lambda_0$ establishes (58.1) and the strict next-eigenvalue bound. The boundary point itself is used only analytically. $\square$
+
+**Theorem 58.2 (Sharp uniform scalar trace gaps).** For the pair in Theorem 58.1 put $R_\lambda=T_B-T_A$ and $h_\lambda(t)=\operatorname{Tr}e^{-tL_B}-\operatorname{Tr}e^{-tL_A}$. There are constants $c,C>0$, independent of $0<\lambda<\lambda_0$ after shrinking $\lambda_0$, such that
+
+$$
+\begin{aligned}
+|R_\lambda(s)|&\le C\lambda(1+|s|)^{-3/2}
+ &&(\operatorname{Re}s\ge-3/2),\\
+c\lambda\le\sup_{s>0}|R_\lambda(s)|&\le C\lambda,\qquad
+c\lambda\le\sup_{t>0}|h_\lambda(t)|\le C\lambda,\\
+|h_\lambda(t)|&\le C\lambda\min(\sqrt t,1)e^{-3t/2}
+ &&(t>0),\\
+h_\lambda(t)&=-m\varepsilon(1-a)\sqrt{t/\pi}+O(\lambda t)
+ &&(0<t\le1).
+\end{aligned}
+\tag{58.6}
+$$
+
+The first line uses the holomorphic extension across every common spectral pole; the last remainder is uniform in both variables.
+
+Proof. The Dirichlet terms in (58.5) cancel. Near each common simple zero divide both determinants by its common linear factor. Their analytic nonvanishing factors agree at $\lambda=0$ and stay bounded away from zero on smaller closed disks. Their logarithmic-derivative difference is therefore $O(\lambda)$ there, including at the removed poles. Off those disks the same conclusion follows directly from a compact lower bound for $|D_0|$.
+
+For large $|s|$ in the half-plane, use the analytic matrix above in the form
+
+$$
+\widehat M_i=sI+\sqrt s\operatorname{diag}(h_{v,i})
+                  +\operatorname{diag}(j_{v,i})+E_i(s).
+$$
+
+Here $h_{v,i}=m_{v,i}^{-1}\sum_{e\ni v}\sqrt{c_e\rho_e}$. The entries of $E_i$, their $s$ derivatives and their first two $\lambda$ derivatives decay exponentially in $\sqrt{|s|}$ up to fixed polynomial factors. All diagonal parameters and their first two derivatives remain bounded. The convergent Neumann expansion of $\widehat M_i^{-1}$ thus gives
+
+$$
+R_\lambda(s)=-\frac{\delta h_\lambda}{2s^{3/2}}
+                       +O(\lambda|s|^{-2}),\qquad
+\delta h_\lambda=\sum_v(h_{v,B}-h_{v,A})
+                =m\varepsilon(1-a)=3\lambda+O(\lambda^2).
+\tag{58.7}
+$$
+
+The remainder difference is $O(\lambda)$ because the two logarithmic derivatives agree at zero; their matrices need not agree there. This proves the first line of (58.6). A sufficiently large fixed positive shift in (58.7) proves the resolvent lower bound.
+
+Trace summability gives the Laplace identity $R_\lambda(s)=\int_0^\infty e^{-st}h_\lambda(t)\,dt$ on $\operatorname{Re}s>0$. Absolute Fourier inversion on a positive vertical line, followed by a rectangular contour shift to $\operatorname{Re}s=-3/2$, is justified by the first bound in (58.6); horizontal sides vanish as their heights tend to infinity. It yields $|h_\lambda(t)|\le C\lambda e^{-3t/2}$. For $0<t\le1$, invert instead on $\operatorname{Re}s=1/t$. Integrating $|s|^{-3/2}$ gives $C\lambda\sqrt t$. Subtracting the leading term of (58.7) and integrating its $O(\lambda|s|^{-2})$ remainder gives $O(\lambda t)$, since $\mathcal L^{-1}(s^{-3/2})=2\sqrt{t/\pi}$. This proves the remaining upper bounds and early coefficient. A sufficiently small fixed time gives the heat lower bound because $\delta h_\lambda/\lambda\to3$. $\square$
+
+**Corollary 58.3 (Degree-one index and bounded additive errors).** Let $L^i_1=d_{\gamma,i}d_{\gamma,i}^*$ be the actual grounded flux operator of §54, retaining every positive ground-current coordinate. Then, for every $t>0$,
+
+$$
+\begin{array}{c|cc}
+ &A_\lambda&B_\lambda\\ \hline
+\dim\ker L_i&0&0\\
+\dim\ker L^i_1&m-1&m\\
+\mathcal I_i:=\operatorname{Tr}e^{-tL_i}-\operatorname{Tr}e^{-tL^i_1}&1-m&-m\\
+\nu^{\rm norm}_{1,i}:=\dim\ker L^i_1-(m-1)&0&1\\
+\mathcal I^{\rm norm}_i:=\mathcal I_i+(m-1)=-\nu^{\rm norm}_{1,i}&0&-1
+\end{array}
+\tag{58.8}
+$$
+
+This normalization subtracts a known background kernel count; the measured scalar traces remain raw. The block (58.1) is also the common first $m+1$ positive degree-one eigenvalues, with multiplicities; the degree-one zero modes precede it.
+
+For every fixed $\delta_R,\delta_H>0$, there is a single sufficiently small $\lambda>0$, depending only on these tolerances and the fixed construction, for which binary recovery of either index in (58.8) has minimax error exactly $1/2$, even given the exact vector (58.1) and both entire scalar response functions with bounded additive error tables.
+
+Proof. Theorem 54.1 gives $\dim\ker L_1=E+G-V=G-1$ and positive spectral pairing, proving (58.8). Choose $\lambda$ so that $\|R_\lambda\|_\infty\le2\delta_R$ and $\|h_\lambda\|_\infty\le2\delta_H$. For each modality supply the midpoint of its two exact trace functions. The errors relative to each model are continuous deterministic tables within the respective bounds, fixed before any private randomness and independently of the procedure. The entire observed functions and exact calibration vector coincide. Consequently every measurable randomized procedure has sum of its two error probabilities at least one, whether it uses adaptive interleavings, repeats, stopping, or the entire tables. Nontermination, if allowed, counts as failure. Taking the infimum over procedures of the maximum over the two labels and their admissible deterministic Borel error tables gives $1/2$: the lower bound just proved is attained by a fair private guess. Exact noiseless traces still distinguish the pair by Theorem 58.2. $\square$
+
+## 59. Exact Gaussian query risk and the calibration-independent local experiment
+
+**Theorem 59.1 (Exact risk for every finite adaptive Gaussian budget).** Fix a known pair $A_\lambda,B_\lambda$ from §58, with its common exact spectral vector supplied. Let the query space be the disjoint union $\mathcal Q=(\{R\}\times(0,\infty))\sqcup(\{H\}\times(0,\infty))$. Set $f_i(R,s)=T_i(s)$ and $f_i(H,t)=\operatorname{Tr}e^{-tL_i}$. Let $\sigma:\mathcal Q\to(0,\infty)$ be known and Borel, the same under both hypotheses, and suppose
+
+$$
+0<M_\lambda:=\sup_{q\in\mathcal Q}
+ \frac{|f_B(q)-f_A(q)|}{\sigma(q)}<\infty.
+\tag{59.1}
+$$
+
+For every integer $n\ge0$, allow every measurable causal randomized policy using at most $n$ readings. Its private seed is independent of the unknown label and the noise. At step $k$ it selects a query from the past and its seed and receives
+
+$$
+Y_k=f_i(q_k)+\sigma(q_k)Z_k,
+\qquad Z_k\overset{\rm iid}{\sim}N(0,1),
+\tag{59.2}
+$$
+
+with each $Z_k$ independent of all previous observations and all private randomization. For every such known pair and variance function the infimum binary worst-case error is exactly
+
+$$
+\inf_{\pi,\widehat i}\ \max_{i\in\{A,B\}}
+ \mathbb P_i^{\pi}\{\widehat i\ne i\}
+ =\Phi\!\left(-\frac{\sqrt n\,M_\lambda}{2}\right),
+\tag{59.3}
+$$
+
+where $\Phi$ is the standard normal distribution function. The same formula holds for either index label in (58.8). The infimum need not be attained if the supremum in (59.1) is not attained.
+
+Proof. Write $\theta=-1$ under $A$, $\theta=+1$ under $B$, and $d(q)=(f_B(q)-f_A(q))/\sigma(q)$. Centering a reading at the midpoint and dividing by $\sigma(q)$ gives $N(\theta d(q)/2,1)$. Start instead with $n$ independent master readings $X_k\sim N(\theta M_\lambda/2,1)$ and independent $U_k\sim N(0,1)$. Simulate any policy recursively by feeding it the centered standardized response
+
+$$
+\frac{d(q_k)}{M_\lambda}X_k
+ +\sqrt{1-\frac{d(q_k)^2}{M_\lambda^2}}\,U_k.
+\tag{59.4}
+$$
+
+The unused $X_k,U_k$ are independent of the simulated past. Thus this model-independent randomization has exactly the conditional laws (59.2), including randomized query choices and stopping. Every allowed adaptive experiment is therefore a randomization of the master experiment. Its minimax risk is at least the master's symmetric likelihood-ratio risk, the right side of (59.3). Conversely, repeating any fixed query gives equal errors $\Phi(-\sqrt n\,|d(q)|/2)$ under its likelihood-ratio rule. Choose queries with $|d(q)|\uparrow M_\lambda$ to prove the matching infimum. The $n=0$ value is the fair-guess risk $1/2$. This is a two-hypothesis experiment with known candidate responses; it supplies a lower bound for any larger physical class containing the pair. $\square$
+
+**Proposition 59.2 (Universal first variation and local Gaussian limit).** Now fix $\sigma(R,s)=\sigma_R>0$ and $\sigma(H,t)=\sigma_H>0$. For every fixed $m$ and prescribed block as in Theorem 58.1, the same functions
+
+$$
+Q(s)=\frac{H(s)(1+s-H(s))}{s(s+2H(s)+1)},\qquad
+r_0(s)=3Q'(s),\qquad h_0=\mathcal L^{-1}r_0
+\tag{59.5}
+$$
+
+give, uniformly on the stated domains,
+
+$$
+\begin{aligned}
+R_\lambda(s)&=\lambda r_0(s)
+       +O\!\left(\lambda^2(1+|s|)^{-3/2}\right)
+ &&(\operatorname{Re}s\ge-3/2),\\
+h_\lambda(t)&=\lambda h_0(t)+O(\lambda^2e^{-3t/2})
+ &&(t>0),\\
+\frac{M_\lambda}{\lambda}&\longrightarrow
+M_0:=\max\left\{\frac{\sup_{s>0}|r_0(s)|}{\sigma_R},
+                  \frac{\sup_{t>0}|h_0(t)|}{\sigma_H}\right\}
+\in(0,\infty).
+\end{aligned}
+\tag{59.6}
+$$
+
+Constants in the remainders may depend on the fixed block and $m$; $r_0,h_0,M_0$ do not. Apparent singularities in (59.5) in this half-plane are removable. For every sequence $\lambda_k\downarrow0$ and nonnegative integer budgets $n_k$ such that $n_k\lambda_k^2\to\rho\in[0,\infty]$, the exact pair risks tend to
+
+$$
+\Phi(-M_0\sqrt\rho/2),
+\tag{59.7}
+$$
+
+with value $1/2$ at $\rho=0$ and $0$ at $\rho=\infty$. For $0<\rho<\infty$, the master experiment has sufficient statistic converging to $N(\theta M_0\sqrt\rho/2,1)$, and repeated deterministic queries approaching the optimal standardized gap realize the same local experiment.
+
+Proof. Differentiate (58.4) at zero, initially away from its limiting zeros. The first derivatives of the leaf products agree by (58.3) and cancel. Crucially, the limiting center factors are different:
+
+$$
+(\beta_AP_A)|_0=s+H,\qquad (\beta_BP_B)|_0=2s.
+$$
+
+Since $a'(0)=3$ and $m\varepsilon'(0)=3$, their contribution gives
+
+$$
+\left.\partial_\lambda\log\frac{D_B}{D_A}\right|_0
+ =\frac{3H+3H[2s-(s+H)]}{d_A}
+ =3Q(s).
+\tag{59.8}
+$$
+
+Differentiation in $s$ proves (59.5). Analytic division by the shared factors $s+\lambda$ and $s+g_j$ makes the logarithmic-derivative difference jointly analytic near each limiting zero. The parameter functions extend to a fixed complex neighborhood of zero; the divided factors stay uniformly nonzero on the compact disks. Taylor's theorem there, and off the disks, gives a uniform $O(\lambda^2)$ remainder. The large-$s$ Neumann series used in (58.7), with two bounded parameter derivatives of the analytic matrix $\widehat M_i$, gives its weighted version in (59.6). Contour inversion as in Theorem 58.2 gives the heat remainder and defines $h_0$ by an absolutely convergent vertical integral. In particular $h_0$ is bounded, and
+
+$$
+r_0(s)=-\frac{3}{2s^{3/2}}+O(s^{-2})\quad(s\to+\infty),
+\qquad h_0(t)=-3\sqrt{t/\pi}+O(t)\quad(t\downarrow0).
+$$
+
+Thus $M_0$ is positive and finite. Uniform convergence of the standardized gaps gives $M_\lambda/\lambda\to M_0$, so Theorem 59.1 proves (59.7). The standardized sum of the master readings is exactly $N(\theta\sqrt{n_k}M_{\lambda_k}/2,1)$. Choose deterministic $q_k$ with $|d_{\lambda_k}(q_k)|\ge M_{\lambda_k}-\lambda_k^2$; the signed standardized sum of $n_k$ repeats has the same finite-$\rho$ limit. This establishes the attainable local experiment as well as the lower bound for every adaptive policy. For $\rho=0$ or $\infty$, (59.3) gives the stated endpoint risks directly. In particular, for every fixed finite budget, minimax error over the whole small-$\lambda$ family is $1/2$, even when the policy may use the supplied exact $\lambda$ and prescribed block. $\square$
+
+### 59.3. Sources and verification boundary
+
+The literature status of this append is `repo-derived`, using Lemma 18.1 and §§52,54–57 at Theory revision `d1a5eba8fcfa9f681e050707ad937a81e7546e21`. The owner supplied the analytic general-block and Gaussian proof in `metric-prescribed-low-spectrum-proof.txt`; the finished independent Codex CLI construction in `metric-two-poles-independent-proof.txt` supplies a separate two-pole result and the one-edge gap argument. This Codex CLI preparation is a serial synthesis using the source `theory-volume-template` skill. Supporting evidence supplied by the owner comprises exact symbolic determinant checks for 1–5 connectors and independent mpmath consistency checks, including `metric-prescribed-low-spectrum-replay.txt` at $m=1,2,4$. Finite checks support the algebra; the analytic arguments above establish the universal statements. A GPT Pro audit independently checked the Gaussian simulation and, in a focused follow-up using the distinct limiting center factors, the simultaneous root slopes and the first variation (59.8). No Lean/kernel verification or external priority is claimed. Fresh Gaussian readings in §59 and fixed bounded additive tables in Corollary 58.3 are distinct experiments; direct flux measurements are additional observables.
+
+## 追加锚（本行以下为增补区）
