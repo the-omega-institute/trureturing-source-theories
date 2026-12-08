@@ -1,0 +1,28 @@
+**Theorem 917.3 (The coefficient four for all loss in the product main chart).** Keep the data of Theorem 916.1, with any main spectrum $D\ge\kappa I$. At arbitrary positive loss,
+$$
+ \limsup\frac{e^2\langle L,PL\rangle}{\Delta\|PL\|^2}
+ \le 4\limsup\Phi(D,K)\le4g(\lfloor1/\kappa\rfloor K)\le4.
+$$
+In particular this whole chart has $\limsup e^2/\Delta\le4$. The sharp coefficient $4g(K)$ holds at arbitrary positive loss if the forward arrow satisfies $[D,W_f(T+xI)^{-1}W_f^*]=0$ for all $x>0$, with $J,T,W_f$ as in §916. In that class the proportional family of §916 attains the coefficient.
+
+*Proof.* For $\Delta\to0$ use Theorem 916.1 and $\Phi(D,K)\ge g(K)$ since $d_i\le1$. Consider a subsequence with loss bounded below. The window cost and isometric approximation in §916 apply to every $D$ in the asserted range. In detail, in the normalized arrow $E^*J E=D$ and $\sqrt J E D^{-1/2}$ is an isometry. In removing the reverse bridge the main high eigenvalues have the same fixed floor. Hence the weighted root error is $O(\sqrt r)$ and $e=e_J+o(1)$. The finite-window proof uses the same floor on $D$ to eliminate the scaled high block $D/s$. It otherwise uses only the entropy completion, the exact physical bridge supports, and the fixed-window resolvent bounds. Thus, with $p=\langle L,PL\rangle$ and $\mathcal D(x)=E^*(J+xI)^{-1}E-(D+xI)^{-1}$, for each fixed $0<\alpha<\omega$ and $0<\varepsilon<1$ it gives
+$$
+ \Delta\ge(1-\varepsilon)p\int_\alpha^\omega\operatorname{Tr}D\mathcal D(x)\,dx-o(1).
+$$
+The upper tail above $\omega$ is $O(\omega^{-2})$ since the resolvent increment is $O(x^{-3})$, uniformly under bounded $\|T\|$ and $\|W_f\|$. Put $D_\alpha=D+\alpha I$ and $J_\alpha=J+\alpha I$. Use the isometry obtained from $J_\alpha,D_\alpha$ but keep the physical mixture weights $d_i$. The proof of Lemma 917.1 applies with those weights and with scalar comparisons at the diagonal scales $d_i+\alpha$. It gives
+$$
+ e_{J_\alpha}^2
+ \le4\|PL\|^2
+ \left[\sum_i d_i g\!\left(\frac{\|T\|+\alpha}{d_i+\alpha}\right)\right]
+ \int_\alpha^\infty\operatorname{Tr}D\mathcal D(x)\,dx .
+$$
+The root change is $O(\sqrt\alpha)$ in the isometry operator norm by the uniform floor, so it is also $O(\sqrt\alpha)$ in trace difference of the normalized mixtures. Use $\|T\|\le\operatorname{Tr}T$ and $\limsup\operatorname{Tr}T\le K$. The bounded number of $d_i$ and their common positive lower bound make the coefficient comparison uniform. Let the sequence tend to its limit, then let $\omega\uparrow\infty$, $\alpha\downarrow0$ and $\varepsilon\downarrow0$. The lower bound on loss absorbs the absolute isometry errors. Finally $\|PL\|^2\le p$ for a density. This proves the nonflat bound.
+
+Under the commutation hypothesis the diagonal main resolvents commute with $D$. The compressed root of $J_\alpha$ therefore commutes with $D$ by its integral representation. Choose a common eigenbasis of $D$ and this compressed root. Its normalized root columns then have orthogonal tail components because the full normalized columns are orthonormal and the main components are diagonal. Compress the shifted root to each main coordinate and its associated nonzero tail direction as in Theorem 915.2. The scalar scales are $d_i+\alpha$ and the shifted costs $\beta_i$ on the tail directions sum to at most $\operatorname{Tr}T+n\alpha$. The weighted coefficient is at most
+$$
+ \sum_i d_i g(\beta_i/(d_i+\alpha))
+ \le \sum_i d_i g(\beta_i/d_i)
+ \le g(\operatorname{Tr}T+n\alpha).
+$$
+The same argument with the fixed window gives the sharp $4g(K)$ coefficient. The attaining proportional model has this resolvent commutation and the ordinary common product recovery estimate is the one from §916. $\square$
+

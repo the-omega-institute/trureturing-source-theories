@@ -1,0 +1,29 @@
+**Proposition 917.2 (Sharp exact cost for the square-root cross block and a strict full-return separation).** Keep the assumptions of Lemma 917.1 and let $Z$ be the main-to-tail block of $\sqrt J$. Write $\mathcal L=\operatorname{Tr}D(\log D-E^*\log J E)$ and $k=\operatorname{Tr}T$. Then
+$$
+ \|\sqrt D Z\|_1^2\le g(k)\mathcal L.
+$$
+The constant is sharp. There exist positive definite $J$ with main rank two and tail rank one for which the full isometric trace difference for a diagonal faithful $P$ is strictly greater than $2\langle L,PL\rangle\|\sqrt D Z\|_1$.
+
+*Proof.* Write $J=U\operatorname{diag}(\lambda_a)U^*$ with main and tail rows $U_M,U_T$ in the eigenbasis of $D$. Put $f(x)=x-1-\log x$. Since $J_{MM}=D$, the linear moment terms cancel and
+$$
+ \mathcal L=\sum_{i,a} d_i |(U_M)_{ia}|^2 f(\lambda_a/d_i).
+$$
+For a main-by-tail contraction $C$ put $F=CU_T$. The relation $U_MU_T^*=0$ allows us to subtract $\sqrt{d_i}$ in each row of the trace pairing with $\sqrt D Z$. Weighted Cauchy–Schwarz bounds its square by $\mathcal L$ times
+$$
+ \sum_{i,a}d_i|F_{ia}|^2\,g(\lambda_a/d_i).
+$$
+Terms with $\lambda_a=d_i$ have zero numerator. If $\mathcal L<\infty$, the main rows have zero coefficient on the kernel of $J$, so the zero-eigenvalue terms also vanish in the pairing. If $\mathcal L=\infty$ and $k>0$ the inequality is immediate. The weights have total mass at most one. Their first moment is $\operatorname{Tr}(CTC^*)\le k$. Concavity, with any unused mass at zero, bounds the sum by $g(k)$. The zero-tail case is immediate. Trace-norm duality proves the inequality. On $J=\left(\begin{smallmatrix}1&u\\u&k\end{smallmatrix}\right)\otimes D$ the scalar expansion as $u\downarrow0$ gives the exact coefficient of Lemma 915.1 also for the logarithmic cost.
+
+For strict separation use the positive definite square root
+$$
+ \sqrt J=\frac1{\sqrt{11}}
+ \begin{pmatrix}2&1&1\\1&2&0\\1&0&2\end{pmatrix},
+ \qquad
+ D=\frac1{11}\begin{pmatrix}6&4\\4&5\end{pmatrix}.
+$$
+The first two coordinates are main. Direct multiplication gives $\|\sqrt D Z\|_1=\sqrt6/11$. The exact low-state difference is
+$$
+ \frac1{11}\begin{pmatrix}-1&0&2\\0&0&1\\2&1&1\end{pmatrix}.
+$$
+The unscaled matrix has characteristic polynomial $\lambda^3-6\lambda-1$, with two negative roots and positive root $\lambda_+>\sqrt6$. Its trace is zero. Hence its trace norm is $2\lambda_+$, giving the strict separation after multiplying by the physical low weight. This also gives a physical limiting reference of §916. Take the indicated scalar tail as high and add the unused low filler of trace $sr$. For $m=cs$ choose $r=5s/(11+5s)$ so the actual high tail is $mT$, and take the main low bridge $mW$. The normalized forward arrow is $J$ plus the uncoupled low filler. The other retained marginal identities are exact because the sectors have orthogonal environments. With the product source and zero source cross block the physical main return converges to the stated isometric pair by §916. $\square$
+
