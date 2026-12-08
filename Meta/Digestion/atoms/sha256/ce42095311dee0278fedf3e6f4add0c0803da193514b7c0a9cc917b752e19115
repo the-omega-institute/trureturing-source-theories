@@ -1,0 +1,24 @@
+**Theorem 998.2 (Critical logarithmic loss for a nearly singular flag).** Let $0<\ell_q<q$ satisfy
+$$
+q^{3/2}\log(1/\ell_q)\longrightarrow L\in(0,\infty).
+$$
+For each $q$ minimize
+$$
+G_q(P,M)=\langle\psi,[\log Q-\log M+D(\log)_Q[M-Q]]\psi\rangle
+\tag{998.4}
+$$
+over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. This is a closed subset of the compact product of the unit source sphere and the unitary orbit with the specified eigenvalues. Both eigenvalues are positive, so $G_q$ is continuous there. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
+
+*Proof.* The positive ordered-resolvent remainder of Theorem 994.1 gives $G_q\ge0$. Positivity of the logarithm derivative and $M-Q\succeq-Q$ give $D(\log)_Q[M-Q]\succeq-I$. Writing $W$ for the actual source probability at the lower eigenvalue of $M$ yields
+$$
+G_q\ge W\log(1/\ell_q)-p\log(1/q)-(1-p)\log(1/h)-1 .
+\tag{998.5}
+$$
+Here $\ell_q/q\to0$. For any sequence along which $G_q$ is bounded above, use (998.3) in (998.5) and put $x=p/q^{3/2}$. Since $\delta/q\to1$, the contribution $W\log(1/\ell_q)$ dominates a positive constant times $(1+x)^2/(\sqrt q+x)$ for small $q$. The negative source term has magnitude at most $xq^{3/2}\log(1/q)+O(q)$. Thus boundedness forces $x$ to stay in a compact subinterval of $(0,\infty)$, first excluding $x\to\infty$ by the linear lower growth and then excluding $x\to0$. Now (998.5) also gives $W=O(q^{3/2})$. Both $\psi$ and the upper eigenline of $M$ then tend to the high retained line, and $H_{HH}\to0$ for $H=M-Q$. In the expectation of $D(\log)_Q(H)$, the low diagonal term has magnitude at most $p/q=O(\sqrt q)$, the high term tends to zero, and the off-diagonal term is $O(\sqrt p\,|\log q|)=o(1)$ by the divided difference of $\log$. Also $\langle\psi,\log Q\,\psi\rangle=o(1)$. It follows that
+$$
+G_q=W\log(1/\ell_q)+o(1)
+$$
+on every bounded sequence, since the upper conditional eigenvalue tends to one. Theorem 998.1 therefore gives $\liminf G_q\ge2L$. For the matching upper bound choose $p=q^{3/2}/2$ and attain (998.1). Then $W\sim2q^{3/2}$, and the same direct estimates of the logarithm and derivative show $G_q\to2L$.
+
+For the physical realization use this attaining $M$ in a flag of weight $v=q^3$, and use $C=(Q-vM)/(1-v)$ in the other flag. For small $q$, $C\succeq(q/2)I$ and both conditional matrices have trace one. The true retained mean is $Q$ and the environmental marginal is $\operatorname{diag}(v,1-v)$. The second flag is balanced because the first flag and the mean are balanced. After the mean cancels the logarithm derivatives, the full loss is $vG_q(P,M)+(1-v)G_q(P,C)$. The positive resolvent formula gives $G_q(P,C)=O(v^2/q^2)=o(v)$. Together these give $\Delta/v\to2L$. $\square$
+
