@@ -1,0 +1,28 @@
+**Scope and antecedents.** The construction includes $k=1$: there is
+one retained level of multiplicity $M+1$, and the limits are $1$ and $4$.
+For tracial environments the corresponding sharp values in Theorem 948.5
+are $k-1/2$ and $4k-2$. The present sharpness is uniform over faithful
+nontracial environments and arbitrary retained multiplicities; it is not
+an assertion for each fixed nontracial $\tau$. Its retained rank is
+$k+M\to\infty$, so it does not establish the same optimum at fixed
+retained rank or with simple retained spectrum. In retained dimension
+one the additional environmental marginal condition even forces $B=A$.
+The tensor estimate (949.3) makes no tensor-sharpness assertion.
+
+The upper proof extends the actual resolvent rows of §§945–946 using
+Corollary 948.6; the separated-mode limit is (948.19). Independent Codex CLI and GPT Pro reviews checked the integrated marginal
+cancellation and the physical weights and limiting order of the sharp witness. Earlier §944.4 requires
+classical environment flags, §37 requires special spectral blocks, and
+I §38.1 gives the stronger fidelity estimate for commuting $P,Q$
+(including the $k=1$ upper bound). I §77 concerns Gibbs optimizers,
+rather than the prescribed product source. At main trureturing commit
+`5f4229ac90f7c78657b71c3ae0417752d52a0a4c`,
+`PetzSupportedLinearRank.ordinary_petz_traceNorm_sq_le_four_linear_rank`
+states the general supported bound
+$4(\nu_+(P)+\nu_+(Q)-1)\Delta$, where $\nu_+$ counts distinct positive
+levels. This already gives the trace upper bound $4k\Delta$ for pure $P$;
+it does not supply (949.2) independently of $\nu_+(P)$ or the physical
+sharpness in (949.8). No prior equivalent of the full statement was found
+in the searched local Theory and main sources. This is a manuscript
+proof, without a new Lean verification or an external novelty claim.
+

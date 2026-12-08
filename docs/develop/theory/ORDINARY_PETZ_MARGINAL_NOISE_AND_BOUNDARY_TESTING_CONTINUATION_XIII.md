@@ -3759,3 +3759,272 @@ The loss therefore converges, and square-root continuity passes the
 bounds to $B$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 949. Nontracial product sources and the sharp spectral-count coefficient
+
+This section continues §§945, 946 and 948 at Theory source commit
+`01fd7e78072581217084fc8e8f194e0451bec7eb`. All spaces are finite
+dimensional, logarithms are natural, and the trace norm is the full trace
+norm. The channel is the actual partial trace throughout.
+
+**Theorem 949.1 (Actual finite-loss bound for any faithful environment).**
+Let $P$ be a retained density, let $Q>0$ be a retained density with at most
+$k$ distinct eigenvalues, and let $\tau>0$ be any environmental density.
+For a joint density $B$ with $\operatorname{Tr}_E B=Q$, put
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad X=B-D,\\
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{949.1}
+$$
+Then, uniformly in all dimensions, multiplicities, spectral floors and
+joint coherences,
+$$
+\boxed{a^2\le k\Delta,\qquad e^2\le4k\Delta.}
+\tag{949.2}
+$$
+Singular $P$ and singular finite-loss $B$ are allowed. Zero loss implies
+$R=A$. With $\gamma=\max\{0,1-k\Delta/2\}$, every common CPTP map
+$\Lambda_N$ satisfies
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+\le2\sqrt{1-\gamma^{2N}}
+\le\min\{2,2\sqrt{Nk\Delta}\}\qquad(N\ge1).
+\tag{949.3}
+$$
+
+*Proof.* First suppose $B>0$. Product logarithms give
+$D(A\Vert D)=D(P\Vert Q)$, hence
+$\Delta=\operatorname{Tr}A(\log D-\log B)$. Write
+$G_D(s)=(s+D)^{-1}$ and $G_B(s)=(s+B)^{-1}$. In an eigenbasis
+$\tau e_l=\tau_l e_l$, put $X_{ll}=(I\otimes\langle e_l|)X
+(I\otimes|e_l\rangle)$. The linear resolvent trace cancels after
+integration and summation: substituting $s=\tau_l u$ in each term gives
+$$
+\begin{aligned}
+\int_0^\infty\operatorname{Tr}A G_D(s)XG_D(s)\,ds
+&=\sum_l\int_0^\infty\tau_l\operatorname{Tr}
+ P(s+\tau_l Q)^{-1}X_{ll}(s+\tau_l Q)^{-1}\,ds\\
+&=\int_0^\infty\operatorname{Tr}
+ P(u+Q)^{-1}\Bigl(\sum_lX_{ll}\Bigr)(u+Q)^{-1}\,du=0.
+\end{aligned}
+\tag{949.4}
+$$
+Here the source factor $\tau_l$, the Jacobian $\tau_l$, and the two
+resolvent factors $\tau_l^{-1}$ cancel exactly, and
+$\sum_lX_{ll}=\operatorname{Tr}_E X=0$. The original integrand need
+not vanish pointwise. The exact second resolvent identity therefore gives
+$$
+\boxed{\displaystyle
+\Delta=\int_0^\infty\operatorname{Tr}
+A G_D(s)XG_B(s)XG_D(s)\,ds.}
+\tag{949.5}
+$$
+This is the actual finite loss, with its actual $B$ resolvent, not a
+Hessian or an optimized-source loss. At each fixed faithful tuple all
+integrals converge; no uniform spectral floor is required.
+
+Let $Q=\sum_{j=1}^q q_j\Pi_j$, $q\le k$, using the full retained
+spectral projections. Independently diagonalize $Bv_r=\lambda_r v_r$
+and write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$. For each $\alpha,l,r$ set
+$d_{jl}=\tau_l q_j$ and
+$z_j=\langle v_r,X((\Pi_j\psi_\alpha)\otimes e_l)\rangle$.
+The mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$
+and (949.5) yield the exact coherent rows
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,l,r}p_\alpha\tau_l
+ \left|\sum_{j=1}^q
+ \frac{z_j}{\sqrt{d_{jl}}(\sqrt{\lambda_r}+\sqrt{d_{jl}})}\right|^2,\\
+\Delta&=\sum_{\alpha,l,r}p_\alpha\tau_l
+ \int_0^\infty\frac1{s+\lambda_r}
+ \left|\sum_{j=1}^q\frac{z_j}{s+d_{jl}}\right|^2\,ds.
+\end{aligned}
+\tag{949.6}
+$$
+Each source column has only $q$ input poles, even when $D$ has more
+distinct eigenvalues. Each $z_j$ retains the entire retained multiplicity
+and all coherence at that pole. Corollary 948.6's unanchored scalar
+comparison states, for arbitrary positive $d_j,\lambda$ and complex $z_j$,
+$$
+\left|\sum_j\frac{z_j}{\sqrt{d_j}(\sqrt\lambda+\sqrt{d_j})}\right|^2
+\le q\int_0^\infty\frac1{s+\lambda}
+ \left|\sum_j\frac{z_j}{s+d_j}\right|^2\,ds.
+\tag{949.7}
+$$
+Indeed $s=\lambda u$, $d_j=\lambda b_j$ makes both sides acquire
+$\lambda^{-2}$ and reduces this to its $\lambda=1$ form. Summing gives
+$a^2\le k\Delta$. No association of the output eigenvalue with an
+input pole is needed.
+
+The actual retained marginal gives $\operatorname{Tr}R=1$;
+$D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$ gives
+$M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. Thus Schatten Hölder gives $e\le2a$.
+The factor order in (949.1) never commutes $P$ with $Q$.
+The normalized purifications have overlap
+$c=\operatorname{Tr}(M_0^*M_1)$ with
+$\operatorname{Re}c=1-a^2/2$; their tensor overlap has modulus $|c|^N$.
+The argument of (946.35) proves (949.3).
+
+For singular finite-loss $B$, set $B_\delta=(1-\delta)B+\delta D$.
+It preserves the retained marginal, and also the environmental marginal
+when $\operatorname{Tr}_H B=\tau$. Lower semicontinuity and logarithmic
+monotonicity give
+$$
+ D(A\Vert B)\le\liminf_{\delta\downarrow0}D(A\Vert B_\delta),\qquad
+ D(A\Vert B_\delta)\le D(A\Vert B)-\log(1-\delta).
+$$
+For the second inequality, apply monotonicity first to
+$B_\delta+uI\ge(1-\delta)(B+uI)$ and then let $u\downarrow0$
+on the support of $A$. The losses converge. Square-root continuity
+passes all bounds to $B$. $\square$
+
+**Theorem 949.2 (Sharp small-relative-perturbation coefficients).**
+In the class (949.1), let
+$\eta=\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}$ and take suprema over
+all finite dimensions and retained multiplicities. For each $k\ge1$,
+$$
+\boxed{\begin{aligned}
+\lim_{r\downarrow0}\sup_{0<\eta\le r,\ \Delta>0}\frac{a^2}{\Delta}&=k,\\
+\lim_{r\downarrow0}\sup_{0<\eta\le r,\ \Delta>0}\frac{e^2}{\Delta}&=4k.
+\end{aligned}}
+\tag{949.8}
+$$
+These values persist when exactly $k$ retained eigenvalues, nontracial
+$\tau$, faithful $P$, and both exact physical marginals
+$\operatorname{Tr}_E B=Q$, $\operatorname{Tr}_H B=\tau$ are required
+simultaneously.
+
+*Proof.* Theorem 949.1 gives the upper bounds. For the lower bounds fix
+$0<\rho,\varepsilon<1$ and an integer $M\ge1$. Take retained
+orthonormal vectors $e_1,\ldots,e_k,\phi_1,\ldots,\phi_M$ and environment
+basis $f_0,\ldots,f_M$. Define
+$$
+\begin{gathered}
+x_j=\rho^{j-1},\quad Z=M+\sum_jx_j,\quad
+Q=Z^{-1}\operatorname{diag}(x_1,\ldots,x_k,1,\ldots,1),\\
+\psi=k^{-1/2}\sum_je_j,\quad P=|\psi\rangle\langle\psi|,\quad
+c=(1-\varepsilon)/M,\quad
+\tau=\operatorname{diag}(\varepsilon,c,\ldots,c),\\
+\lambda=\varepsilon/Z,\quad d_j=cx_j/Z,\quad b_j=d_j/\lambda,
+\quad h=\sum_j\sqrt{k b_j}\,e_j,\\
+u_l=\psi\otimes f_l,\quad v_l=\phi_l\otimes f_0\quad(1\le l\le M),\\
+V=\sum_{l=1}^M\bigl(|v_l\rangle\langle h\otimes f_l|
+                       +|h\otimes f_l\rangle\langle v_l|\bigr),
+\qquad B_t=D+tV.
+\end{gathered}
+\tag{949.9}
+$$
+Both partial traces of $V$ vanish: its environment endpoints are
+orthogonal, and $\phi_l\perp h$. Thus $B_t$ has both exact marginals.
+There are exactly $k$ retained levels, since the padding repeats $x_1=1$.
+The relative perturbation is a sum of disjoint stars, each with $k$
+entries $\sqrt{k}/\lambda$, so
+$$
+\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}=k/\lambda,\qquad
+\eta_t=k|t|/\lambda<1\ \Longrightarrow\ B_t>0.
+\tag{949.10}
+$$
+
+All derivatives below are at $t=0$ with this finite positive tuple fixed.
+The Sylvester derivative $S=(d/dt)\sqrt{B_t}|_0$ satisfies
+$\sqrt D S+S\sqrt D=V$. Put
+$$
+\begin{aligned}
+L&=\sum_j\frac{\sqrt{b_j}}{\sqrt{d_j}(\sqrt\lambda+\sqrt{d_j})}
+ =\lambda^{-1}\sum_j\frac1{1+\sqrt{b_j}},\\
+\mathcal E&=\int_0^\infty\frac1{s+\lambda}
+                   \left|\sum_j\frac{\sqrt{b_j}}{s+d_j}\right|^2ds
+ =\lambda^{-2}\int_0^\infty\frac1{1+u}
+                   \left|\sum_j\frac{\sqrt{b_j}}{u+b_j}\right|^2du.
+\end{aligned}
+\tag{949.11}
+$$
+Directly $\dot M_1=\sum_{l=1}^M\sqrt c\,L
+|v_l\rangle\langle u_l|$. The source column $\psi\otimes f_0$ contributes
+zero, and reverse source rows contribute zero because the source has no
+padding component. Formula (949.5) then gives every loss contribution:
+$$
+\frac{a_t^2}{t^2}\longrightarrow(1-\varepsilon)L^2,\qquad
+\frac{\Delta_t}{t^2}\longrightarrow(1-\varepsilon)\mathcal E>0.
+\tag{949.12}
+$$
+For the physical trace norm, the derivative is
+$$
+\dot R_0=cL\sum_{l=1}^M
+ (|v_l\rangle\langle u_l|+|u_l\rangle\langle v_l|),\qquad
+\|\dot R_0\|_1=2McL=2(1-\varepsilon)L.
+\tag{949.13}
+$$
+The pairs $(u_l,v_l)$ are mutually orthogonal, so these are disjoint
+two-dimensional blocks. Consequently, at the fixed tuple,
+$$
+\frac{a_t^2}{\Delta_t}\longrightarrow\frac{L^2}{\mathcal E},\qquad
+\frac{e_t^2}{\Delta_t}\longrightarrow
+                 4(1-\varepsilon)\frac{L^2}{\mathcal E}.
+\tag{949.14}
+$$
+In particular the physical trace coefficient retains the factor
+$1-\varepsilon$; it is not obtained by equating $e_t$ with $2a_t$.
+
+Now choose $\varepsilon_n\downarrow0$, $\rho_n\downarrow0$ and integers
+$M_n\to\infty$ with $M_n\varepsilon_n\to\infty$, for example $\varepsilon_n=1/n$, $\rho_n=n^{-2}$, and $M_n=n^3$ for $n\ge2$. Then every
+$b_j=x_j(1-\varepsilon)/(M\varepsilon)$ tends to zero and adjacent
+ratios tend to zero. For $g_j(u)=\sqrt{b_j}/(u+b_j)$, diagonal weighted
+Grams tend to one by $u=b_jv$ and dominated convergence. Off-diagonal
+weighted Grams are bounded by their unweighted correlations (948.19),
+which tend to zero. Therefore
+$$
+\lambda^2\mathcal E\longrightarrow k,\qquad
+\lambda L\longrightarrow k,\qquad
+L^2/\mathcal E\longrightarrow k.
+\tag{949.15}
+$$
+After fixing each tuple, choose $t_n>0$ sufficiently small to approximate
+both directional quotients in (949.14), keep $\Delta_{t_n}>0$, and ensure
+$k t_n/\lambda_n<1/n$. This gives actual finite witnesses with
+$\eta_n\to0$. No Taylor estimate uniform in a collapsing spectrum is used.
+The environment is nontracial for all sufficiently large $n$.
+Finally, at each fixed positive-loss witness replace $P$ by
+$(1-\alpha)P+\alpha I_H/(k+M)$ with sufficiently small $\alpha>0$.
+Loss and return are linear in $P$, and the square root and both norms
+are continuous. Choosing $\alpha_n\downarrow0$ after $t_n$ preserves both
+limits and gives faithful $A=P\otimes\tau$ without changing $B,Q,\tau$
+or either physical marginal. $\square$
+
+**Scope and antecedents.** The construction includes $k=1$: there is
+one retained level of multiplicity $M+1$, and the limits are $1$ and $4$.
+For tracial environments the corresponding sharp values in Theorem 948.5
+are $k-1/2$ and $4k-2$. The present sharpness is uniform over faithful
+nontracial environments and arbitrary retained multiplicities; it is not
+an assertion for each fixed nontracial $\tau$. Its retained rank is
+$k+M\to\infty$, so it does not establish the same optimum at fixed
+retained rank or with simple retained spectrum. In retained dimension
+one the additional environmental marginal condition even forces $B=A$.
+The tensor estimate (949.3) makes no tensor-sharpness assertion.
+
+The upper proof extends the actual resolvent rows of §§945–946 using
+Corollary 948.6; the separated-mode limit is (948.19). Independent Codex CLI and GPT Pro reviews checked the integrated marginal
+cancellation and the physical weights and limiting order of the sharp witness. Earlier §944.4 requires
+classical environment flags, §37 requires special spectral blocks, and
+I §38.1 gives the stronger fidelity estimate for commuting $P,Q$
+(including the $k=1$ upper bound). I §77 concerns Gibbs optimizers,
+rather than the prescribed product source. At main trureturing commit
+`5f4229ac90f7c78657b71c3ae0417752d52a0a4c`,
+`PetzSupportedLinearRank.ordinary_petz_traceNorm_sq_le_four_linear_rank`
+states the general supported bound
+$4(\nu_+(P)+\nu_+(Q)-1)\Delta$, where $\nu_+$ counts distinct positive
+levels. This already gives the trace upper bound $4k\Delta$ for pure $P$;
+it does not supply (949.2) independently of $\nu_+(P)$ or the physical
+sharpness in (949.8). No prior equivalent of the full statement was found
+in the searched local Theory and main sources. This is a manuscript
+proof, without a new Lean verification or an external novelty claim.
+
+## 追加锚（本行以下为增补区）

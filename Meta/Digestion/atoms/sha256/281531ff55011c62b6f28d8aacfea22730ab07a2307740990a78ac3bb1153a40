@@ -1,0 +1,119 @@
+**Theorem 949.1 (Actual finite-loss bound for any faithful environment).**
+Let $P$ be a retained density, let $Q>0$ be a retained density with at most
+$k$ distinct eigenvalues, and let $\tau>0$ be any environmental density.
+For a joint density $B$ with $\operatorname{Tr}_E B=Q$, put
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad X=B-D,\\
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{949.1}
+$$
+Then, uniformly in all dimensions, multiplicities, spectral floors and
+joint coherences,
+$$
+\boxed{a^2\le k\Delta,\qquad e^2\le4k\Delta.}
+\tag{949.2}
+$$
+Singular $P$ and singular finite-loss $B$ are allowed. Zero loss implies
+$R=A$. With $\gamma=\max\{0,1-k\Delta/2\}$, every common CPTP map
+$\Lambda_N$ satisfies
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+\le2\sqrt{1-\gamma^{2N}}
+\le\min\{2,2\sqrt{Nk\Delta}\}\qquad(N\ge1).
+\tag{949.3}
+$$
+
+*Proof.* First suppose $B>0$. Product logarithms give
+$D(A\Vert D)=D(P\Vert Q)$, hence
+$\Delta=\operatorname{Tr}A(\log D-\log B)$. Write
+$G_D(s)=(s+D)^{-1}$ and $G_B(s)=(s+B)^{-1}$. In an eigenbasis
+$\tau e_l=\tau_l e_l$, put $X_{ll}=(I\otimes\langle e_l|)X
+(I\otimes|e_l\rangle)$. The linear resolvent trace cancels after
+integration and summation: substituting $s=\tau_l u$ in each term gives
+$$
+\begin{aligned}
+\int_0^\infty\operatorname{Tr}A G_D(s)XG_D(s)\,ds
+&=\sum_l\int_0^\infty\tau_l\operatorname{Tr}
+ P(s+\tau_l Q)^{-1}X_{ll}(s+\tau_l Q)^{-1}\,ds\\
+&=\int_0^\infty\operatorname{Tr}
+ P(u+Q)^{-1}\Bigl(\sum_lX_{ll}\Bigr)(u+Q)^{-1}\,du=0.
+\end{aligned}
+\tag{949.4}
+$$
+Here the source factor $\tau_l$, the Jacobian $\tau_l$, and the two
+resolvent factors $\tau_l^{-1}$ cancel exactly, and
+$\sum_lX_{ll}=\operatorname{Tr}_E X=0$. The original integrand need
+not vanish pointwise. The exact second resolvent identity therefore gives
+$$
+\boxed{\displaystyle
+\Delta=\int_0^\infty\operatorname{Tr}
+A G_D(s)XG_B(s)XG_D(s)\,ds.}
+\tag{949.5}
+$$
+This is the actual finite loss, with its actual $B$ resolvent, not a
+Hessian or an optimized-source loss. At each fixed faithful tuple all
+integrals converge; no uniform spectral floor is required.
+
+Let $Q=\sum_{j=1}^q q_j\Pi_j$, $q\le k$, using the full retained
+spectral projections. Independently diagonalize $Bv_r=\lambda_r v_r$
+and write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$. For each $\alpha,l,r$ set
+$d_{jl}=\tau_l q_j$ and
+$z_j=\langle v_r,X((\Pi_j\psi_\alpha)\otimes e_l)\rangle$.
+The mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$
+and (949.5) yield the exact coherent rows
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,l,r}p_\alpha\tau_l
+ \left|\sum_{j=1}^q
+ \frac{z_j}{\sqrt{d_{jl}}(\sqrt{\lambda_r}+\sqrt{d_{jl}})}\right|^2,\\
+\Delta&=\sum_{\alpha,l,r}p_\alpha\tau_l
+ \int_0^\infty\frac1{s+\lambda_r}
+ \left|\sum_{j=1}^q\frac{z_j}{s+d_{jl}}\right|^2\,ds.
+\end{aligned}
+\tag{949.6}
+$$
+Each source column has only $q$ input poles, even when $D$ has more
+distinct eigenvalues. Each $z_j$ retains the entire retained multiplicity
+and all coherence at that pole. Corollary 948.6's unanchored scalar
+comparison states, for arbitrary positive $d_j,\lambda$ and complex $z_j$,
+$$
+\left|\sum_j\frac{z_j}{\sqrt{d_j}(\sqrt\lambda+\sqrt{d_j})}\right|^2
+\le q\int_0^\infty\frac1{s+\lambda}
+ \left|\sum_j\frac{z_j}{s+d_j}\right|^2\,ds.
+\tag{949.7}
+$$
+Indeed $s=\lambda u$, $d_j=\lambda b_j$ makes both sides acquire
+$\lambda^{-2}$ and reduces this to its $\lambda=1$ form. Summing gives
+$a^2\le k\Delta$. No association of the output eigenvalue with an
+input pole is needed.
+
+The actual retained marginal gives $\operatorname{Tr}R=1$;
+$D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$ gives
+$M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. Thus Schatten Hölder gives $e\le2a$.
+The factor order in (949.1) never commutes $P$ with $Q$.
+The normalized purifications have overlap
+$c=\operatorname{Tr}(M_0^*M_1)$ with
+$\operatorname{Re}c=1-a^2/2$; their tensor overlap has modulus $|c|^N$.
+The argument of (946.35) proves (949.3).
+
+For singular finite-loss $B$, set $B_\delta=(1-\delta)B+\delta D$.
+It preserves the retained marginal, and also the environmental marginal
+when $\operatorname{Tr}_H B=\tau$. Lower semicontinuity and logarithmic
+monotonicity give
+$$
+ D(A\Vert B)\le\liminf_{\delta\downarrow0}D(A\Vert B_\delta),\qquad
+ D(A\Vert B_\delta)\le D(A\Vert B)-\log(1-\delta).
+$$
+For the second inequality, apply monotonicity first to
+$B_\delta+uI\ge(1-\delta)(B+uI)$ and then let $u\downarrow0$
+on the support of $A$. The losses converge. Square-root continuity
+passes all bounds to $B$. $\square$
+
