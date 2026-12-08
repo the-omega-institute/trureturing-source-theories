@@ -1,0 +1,58 @@
+**Theorem 988.1 (Universal common log-tail truncation).** Use the supported
+normal Schwarz comparison of §987. Let $\mu,\nu$ be the spectral probability
+measures of the input and output relative modular operators on their physical
+vectors. Put $X=-\log\lambda$ on either measure, with $X=+\infty$ at $\lambda=0$.
+For $u\in\mathbb R$ let $F_\mu(u)=\mu\{X>u\}$, $F_\nu(u)=\nu\{X>u\}$ and
+$H=F_\mu-F_\nu$. If $\mathcal L=\int_0^\infty g(s)\,ds$, then
+
+$$
+\int_{\mathbb R} H_-(u)\,du\le 2\log 2,\qquad
+\int_{\mathbb R}H(u)\,du=\mathcal L,\qquad
+\int_{\mathbb R}|H(u)|\,du\le\mathcal L+4\log 2 .
+\tag{988.1}
+$$
+
+Use the extended signed integral in the middle equality. On the
+positive-log half-line, let $w_R:[0,\infty)\to[0,1]$ be any family of
+measurable profiles with bounded support for each $R$, converging almost
+everywhere to one. Apply the same truncation
+$h_R(x)=\int_0^x w_R(u)\,du$ to the positive part of each $X$, and keep
+each negative part. The difference of the truncated spectral expectations
+converges to $\mathcal L$, including when the individual entropies are both
+infinite or when $\mathcal L=+\infty$.
+
+*Proof.* Let $Z$ have the symmetric logistic density
+$k(v)=e^v/(1+e^v)^2$ on $\mathbb R$. It has mean zero and
+$\mathbb E|Z|=2\log 2$, by integrating its upper tail. For $s=e^{-u}$,
+
+$$
+\mathbb P(X+Z>u\mid\lambda)=\frac{s}{s+\lambda},
+\qquad
+(H*k)(u)=s\,g(s)\ge0,\qquad
+\int_{\mathbb R}(H*k)(u)\,du=\mathcal L.
+\tag{988.2}
+$$
+
+The formula at $\lambda=0$ uses $+\infty+Z=+\infty$. For any survival
+function $F$ of such a law, the translation difference
+$F(u-v)-F(u)$ has constant sign in $u$. Its integral is $v$ times the mass
+of the law on $\mathbb R$, by integrating the difference of threshold
+indicators for each finite $X$. Its $L^1$ norm is at most $|v|$.
+Fubini and the zero mean of $Z$ give
+
+$$
+D_F=F-F*k\in L^1(\mathbb R),\qquad
+\int_{\mathbb R}D_F=0,\qquad
+\|D_F\|_1\le 2\log 2.
+\tag{988.3}
+$$
+
+Each signed part of $D_F$ has mass at most $\log 2$. Thus
+$D_{F_\mu}-D_{F_\nu}$ has integral zero and negative part of mass at most
+$2\log 2$. Since $H*k\ge0$, this proves (988.1). The first spectral moments
+bound the negative logarithmic parts separately via $\log^+\lambda\le\lambda$.
+Layer cake writes the difference of truncated expectations as
+$\int_{u<0}H+\int_{u\ge0}w_R H$. Dominated convergence handles the negative
+part of $H$. Fatou's lemma and $w_R\le1$ handle the positive part, with
+dominated convergence when that part is finite. $\square$
+

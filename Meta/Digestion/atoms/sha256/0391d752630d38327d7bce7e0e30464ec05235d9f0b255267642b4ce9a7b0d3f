@@ -1,0 +1,28 @@
+**Corollary 988.2 (Optimal coupling and unmatched thresholds).** If
+$\mathcal L<\infty$, there is a coupling of the log-spectral laws with
+$\mathbb E|X_\mu-X_\nu|\le\mathcal L+4\log 2$ and
+$\mathbb E(X_\mu-X_\nu)=\mathcal L$. Its absolute cost is minimal among all
+couplings. Use cost zero for a matched pair of infinite atoms.
+For independent hard thresholds $R,S\to\infty$ on the input and output
+positive logarithms, the truncated difference tends to $\mathcal L$
+exactly when the oriented unmatched tail integral
+$\int_S^R F_\nu(u)\,du$ tends to zero.
+
+*Proof.* If $\mathcal L$ is finite, (988.1) makes $H$ integrable, so the
+two atoms at $+\infty$ agree. The increasing quantile coupling pairs them.
+At each threshold $u$ its two exceedance events are nested intervals in
+the common uniform quantile coordinate. Their symmetric difference has
+mass $|H(u)|$. Layer cake gives the absolute-cost identity
+$\mathbb E|X_\mu-X_\nu|=\int_{\mathbb R}|H|$ and the corresponding signed
+identity. In any other coupling the mass of the symmetric difference
+is at least $|H(u)|$, giving minimality by Tonelli. The bound concerns
+these two physical spectral laws. For the cutoff criterion, subtract
+the common-at-$R$ difference from the independent difference. By layer
+cake the result is precisely $\int_S^R F_\nu(u)\,du$.
+Theorem 988.1 supplies the common limit. $\square$
+
+The positive resolvent gap in (988.2) is the physical hypothesis that
+makes the signed-tail integrability test in §987 automatic. The bound
+$4\log 2$ is a uniform additive bound. The optimal constant remains
+open here.
+

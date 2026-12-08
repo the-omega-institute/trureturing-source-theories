@@ -1,0 +1,98 @@
+**Theorem 987.4 (Necessary and sufficient tail condition).**
+Push $\mu,\nu$ forward by $X=-\log\lambda$, with $X=+\infty$ at
+$\lambda=0$. Write $X_+=\max(X,0)$ and $X_-=\max(-X,0)$, and set
+
+$$
+ \begin{gathered}
+ H(u)=\mu\{X>u\}-\nu\{X>u\}
+     =\mu([0,e^{-u}))-\nu([0,e^{-u})),\quad u\ge0,\\
+ C_-=-\int X_-\,d\mu+\int X_-\,d\nu.
+ \end{gathered}
+ \tag{987.17}
+$$
+
+Here the notation for $X$ in integrals denotes its spectral scalar
+function, and $C_-$ is finite by (987.9). For each $R>0$ allow any
+Borel $w_R:[0,\infty)\to[0,1]$ of bounded support, equal to one on
+$[0,R]$. Define the common increasing 1-Lipschitz truncation
+
+$$
+ \begin{aligned}
+ h_R(x)&=\int_0^x w_R(u)\,du\quad(0\le x<\infty),&
+ h_R(+\infty)&=\int_0^\infty w_R(u)\,du,\\
+ F_R(X)&=-X_-+h_R(X_+),&
+ D_R&=\int F_R(X)\,d\mu-\int F_R(X)\,d\nu .
+ \end{aligned}
+ \tag{987.18}
+$$
+
+This is a specified class of common scalar regulators: the same
+$w_R$ acts on both measures, and it may be selected using the
+given pair of measures. For every sequence $R\to\infty$ and every
+choice of such profiles, the following equivalences hold:
+
+$$
+ \begin{array}{ll}
+ \mathcal L<\infty:
+ &D_R\to\mathcal L\ \hbox{for all profiles}
+   \quad\Longleftrightarrow\quad
+   \displaystyle\int_0^\infty |H(u)|\,du<\infty,\\[2mm]
+ \mathcal L=\infty:
+ &D_R\to+\infty\ \hbox{for all profiles}
+   \quad\Longleftrightarrow\quad
+   \displaystyle\int_0^\infty H_-(u)\,du<\infty .
+ \end{array}
+ \tag{987.19}
+$$
+
+There is no assertion about arbitrary unrelated approximations of
+the two physical states or of the channel.
+
+*Proof.* Each positive truncation is bounded and the negative
+parts are integrable. Layer cake and Fubini give the exact identity
+
+$$
+ D_R=C_-+\int_0^\infty w_R(u)H(u)\,du.
+ \tag{987.20}
+$$
+
+For $w_R=\mathbf1_{[0,R]}$, this is the common hard floor
+$\varepsilon=e^{-R}$, so
+$C_-+\int_0^R H\to\mathcal L$ by Proposition 987.3.
+
+If $\mathcal L$ is finite and $|H|$ is integrable, every allowed
+profile satisfies
+
+$$
+ \left|D_R-\left(C_-+\int_0^R H\right)\right|
+ \le\int_R^\infty |H|\longrightarrow0.
+ \tag{987.21}
+$$
+
+Conversely, finite convergence of the hard integral and
+$\int|H|=\infty$ force both $\int H_+$ and $\int H_-$ to be infinite.
+For any fixed $\delta>0$ and any integer $R$, select a finite
+$S>R$ with $\int_R^S H_+=\delta$. Such an $S$ exists because the
+integral is a continuous function of its upper endpoint, starts
+at zero, and tends to infinity. Adjoin to $[0,R]$ just the Borel
+set $(R,S)\cap\{H>0\}$. Its indicator is an allowed $w_R$ whose
+value (987.20) is the hard value plus $\delta$. Using $\{H<0\}$
+instead gives a shift of $-\delta$. Thus universal convergence to
+the hard value fails. In fact any prescribed fixed real shift is
+obtainable; the profiles in this necessity argument are permitted
+to depend on $H$.
+
+If $\mathcal L=\infty$ and $\int H_-<\infty$, every profile obeys
+
+$$
+ D_R\ge C_-+\int_0^R H-\int_R^\infty H_-\longrightarrow+\infty.
+ \tag{987.22}
+$$
+
+If instead $\int H_-=\infty$, its mass beyond every finite $R$
+is infinite. The same continuous-endpoint selection on
+$\{H<0\}$ supplies a bounded extra tail of any requested negative
+area. For all sufficiently large integers $R$, it can cancel the
+finite hard value down to any chosen real constant, or down to
+$-R$. These are allowed profiles, proving necessity. $\square$
+

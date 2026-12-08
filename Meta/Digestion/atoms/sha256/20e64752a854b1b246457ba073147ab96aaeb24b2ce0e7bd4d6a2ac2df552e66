@@ -1,0 +1,131 @@
+**Theorem 987.2 (Three nonnegative resolvent terms).**
+For the data of Lemma 987.1 and $t>0$, put
+
+$$
+ \begin{gathered}
+ x_t=(A+t)^{-1}a,\qquad y_t=(B+t)^{-1}b,\qquad w_t=x_t-Vy_t,\\
+ g(t)=\langle a,(A+t)^{-1}a\rangle
+       -\langle b,(B+t)^{-1}b\rangle.
+ \end{gathered}
+ \tag{987.7}
+$$
+
+Then the exact identity, with its stated domains, is
+
+$$
+ \begin{aligned}
+ g(t)
+ &=\|(A+t)^{1/2}w_t\|^2\\
+ &\quad+\bigl(\|B^{1/2}y_t\|^2-\|A^{1/2}Vy_t\|^2\bigr)\\
+ &\quad+t\bigl(\|y_t\|^2-\|Vy_t\|^2\bigr)
+ \ \ge\ t\|w_t\|^2\ \ge0.
+ \end{aligned}
+ \tag{987.8}
+$$
+
+Let $\mu(E)=\langle a,E_A(E)a\rangle$ and
+$\nu(E)=\langle b,E_B(E)b\rangle$ on $[0,\infty)$. These are
+probability measures, including their atoms at zero, and
+
+$$
+ \int\lambda\,d\mu=\sigma(p)\le1,\qquad
+ \int\lambda\,d\nu=\sigma'(p')\le1.
+ \tag{987.9}
+$$
+
+The matched-resolvent loss
+
+$$
+ \mathcal L_\Phi(\rho,\sigma)=\int_0^\infty g(t)\,dt\in[0,\infty]
+ \tag{987.10}
+$$
+
+is well defined. If $D_{\rm Araki}(\rho\Vert\sigma)<\infty$, it equals
+$D_{\rm Araki}(\rho\Vert\sigma)-D_{\rm Araki}(\rho'\Vert\sigma')$.
+If the input entropy is infinite and the output entropy finite, it is
+infinite. When both entropies are infinite, (987.10) defines a matched
+extension, without assigning a value to their formal subtraction.
+Moreover,
+
+$$
+ \mathcal L_\Phi=0
+ \quad\Longleftrightarrow\quad x_t=Vy_t\text{ for every }t>0
+ \quad\Longleftrightarrow\quad \mu=\nu.
+ \tag{987.11}
+$$
+
+For consecutive normal unital Schwarz maps, $\mathcal L$ is additive
+in $[0,\infty]$.
+
+*Proof.* The resolvents give $x_t\in\operatorname{Dom}A$ and
+$y_t\in\operatorname{Dom}B$. Lemma 987.1 supplies
+$Vy_t\in\operatorname{Dom}A^{1/2}$. With the inner product linear in
+its second variable, the cross term is
+
+$$
+ \operatorname{Re}\langle(A+t)^{1/2}x_t,(A+t)^{1/2}Vy_t\rangle
+ =\operatorname{Re}\langle a,Vy_t\rangle
+ =\langle b,y_t\rangle.
+ \tag{987.12}
+$$
+
+Expanding the square gives (987.8). Its last two terms are
+nonnegative by form domination and contraction, respectively.
+In particular no undefined unbounded operator $B-V^\ast AV$ is used.
+The graph at $a,b$ proves (987.9). Since the measures have equal
+mass, subtracting $1/t$ from each resolvent and using
+$\lambda/[t(t+\lambda)]\le\lambda/t^2$ gives
+$g(t)=O(t^{-2})$ at infinity.
+
+The negative part of $-\log\lambda$ is integrable by (987.9).
+Thus the extended spectral integral
+$D_{\rm Araki}(\rho\Vert\sigma)=-\int\log\lambda\,d\mu$ is
+unambiguous, with $-\log0=+\infty$, and similarly for $\nu$
+[H1, §2.2 and transpose symmetry]. The soft-floor calculation in
+Proposition 987.3 below identifies (987.10) with the stated entropy
+differences whenever that subtraction is defined.
+
+If $\mathcal L=0$, continuity and nonnegativity of $g$ imply
+$g(t)=0$ for every $t>0$, and (987.8) gives $w_t=0$. Conversely,
+$x_t=Vy_t$ implies
+$\langle a,x_t\rangle=\langle V^\ast a,y_t\rangle
+=\langle b,y_t\rangle$. Equality $\mu=\nu$ plainly implies $g=0$.
+For the reverse implication, equality of all Stieltjes transforms
+determines these finite measures: products of distinct resolvents
+are their divided differences, repeated factors follow by uniform
+limits, and their algebra is dense in $C_0([0,\infty))$ by
+Stone–Weierstrass. Finally the scalar gaps for two successive maps
+telescope at each $t$; both are nonnegative, so their integrals add
+by Tonelli, including infinite values. $\square$
+
+The exact finite predecessor is the declaration
+*D5.S3.Quantum.Divergence.ResolventDefectRigidity.resolvent_defect_identity_and_bound*
+in the main repository file
+*D5/S3/Quantum/Divergence/ResolventDefectRigidity.lean*, read at
+1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7. Its hypotheses are finite
+complex matrices $A,B\succeq0$, $V^\ast V\le I$, $V^\ast AV\le B$,
+a vector $b$ with $\|Vb\|=\|b\|$, and $t>0$. With
+$H=A+tI$, $K=B+tI$, $a=Vb$, $x=H^{-1}a$, $y=K^{-1}b$,
+$w=x-Vy$, $C=K-V^\ast HV$, and
+$g=\operatorname{Re}\langle a,x\rangle-\operatorname{Re}\langle b,y\rangle$,
+its statement is exactly
+
+$$
+ \begin{gathered}
+ g=\operatorname{Re}\langle w,Hw\rangle+
+       \operatorname{Re}\langle y,Cy\rangle,\qquad
+ t\|w\|^2\le g,\\
+ g=0\quad\Longleftrightarrow\quad (w=0\text{ and }Cy=0).
+ \end{gathered}
+ \tag{987.13}
+$$
+
+Equation (987.8) separates the finite comparison term in (987.13)
+into the form defect and the norm defect. The finite file explicitly
+does not establish the entropy integral, Petz equality or singular
+support reduction; those are not imported as formalized conclusions.
+Hiai's Theorem 4.1(iv) already supplies monotonicity for these normal
+unital Schwarz maps. Here the supported-domain proof and the exact
+positive decomposition are written out; general data processing is
+not a priority claim.
+
