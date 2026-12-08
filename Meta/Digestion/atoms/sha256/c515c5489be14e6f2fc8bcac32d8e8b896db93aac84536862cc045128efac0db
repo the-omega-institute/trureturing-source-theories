@@ -1,0 +1,4 @@
+## 62. Joint scaling: quadratic scalar gaps and a linear boundary gap
+
+This append-only continuation of Theory `948c30a8d5a0ea207b06033143dfebb4dd1876e3` uses the analytic determinant, full trace identity, and calibration equations of §61 to refine their joint small-parameter behaviour.
+

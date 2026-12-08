@@ -1,0 +1,25 @@
+**Corollary 62.2 (Ratios and bounded-noise lower bounds).** Set
+$\delta_\lambda=\max\{\|R_\lambda\|_\infty,\|q_\lambda\|_\infty\}$.
+For the fixed design,
+$$
+\frac{\Delta Z_\lambda}{\|R_\lambda\|_\infty}
+\asymp\frac{\Delta Z_\lambda}{\|q_\lambda\|_\infty}
+\asymp\lambda^{-1},\qquad
+\Delta Z_\lambda\asymp\sqrt{\delta_\lambda}.
+\tag{62.10}
+$$
+In particular neither scalar sup gap gives a uniform Lipschitz bound for the boundary gap on this family.
+
+In the exact finite-query experiment of Corollary 61.2, with the common edge data, masses, and initial roots also revealed, the binary minimax expected absolute loss for estimating $Z(1)$ is exactly $\Delta Z_\lambda/2$; the index-identification error remains exactly $1/2$.
+
+Even if both entire scalar tables are available, allow adversarial absolute error at most $\eta$ in each table's sup norm. Whenever $\delta_\lambda\le2\eta$, their midpoint tables are admissible under both candidates, with zero error at every calibrated probe. They give identical transcripts for arbitrary table queries, including adaptive queries and stopping. The triangle inequality gives boundary expected absolute loss at least $\Delta Z_\lambda/2$ for one candidate, and binary index error at least $1/2$; midpoint estimation and fair guessing attain these bounds for this known pair. If $\delta_\lambda\le C_*\lambda^2$, choosing $\lambda=\sqrt{2\eta/C_*}$ proves, for all sufficiently small $\eta$,
+$$
+\text{minimax boundary expected absolute loss}\ \ge c_*\sqrt\eta
+\tag{62.11}
+$$
+over any parameter class containing these pairs, with a fixed $c_*>0$ depending on the design. Expectation here is over the estimator's private randomness; the errors are bounded adversarial functions, not independent samples from an unspecified noise law.
+
+### 62.3. Scope and source
+
+All constants except the explicit $c_Z$ and fractional coefficients may depend on the fixed rates, finite query locations, chosen high grounds, and calibration matrix $J$; they are uniform only in sufficiently small $\lambda$ (and $\eta$ in (62.11)). Exact ambiguity concerns the prescribed finite scalar list; the full-table consequence uses the stated bounded-error experiment. No distributional statistical lower bound follows without an observation law. The family approaches zero connector conductivity/density and zero central grounds as $\lambda\downarrow0$, so this is not a uniform claim on a class bounded away from those strata. Ordinary cycle rank is zero in both trees; the differing invariant is the actual grounded flux index. This is a `repo-derived` refinement of §61 from §§5--10 of `fixed-mass-petz-wu-20261209/heat/runner/6282ed695166211f314cce64/attempt-1/proof.txt`, not an external priority claim or a Lean/kernel-verified result.
+
