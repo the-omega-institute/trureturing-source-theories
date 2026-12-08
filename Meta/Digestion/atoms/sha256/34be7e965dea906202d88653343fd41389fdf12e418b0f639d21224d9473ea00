@@ -1,0 +1,79 @@
+**Theorem 951.2 (Sharp physical directional coefficients).** Use exactly
+the setting and notation (950.1)–(950.2): $P$ is any retained density,
+$Q>0$ and $\tau>0$ are densities, $V=V^*$ satisfies
+$\operatorname{Tr}_E V=0$, $A=P\otimes\tau$, $D=Q\otimes\tau$,
+$B_t=D+tV$, and $R_t$ is its actual ordinary Petz return. Write
+$$
+\gamma_Q=\gamma(q_2/q_1),\qquad \beta_Q=\frac3{2+\gamma_Q},
+$$
+where $q_1,q_2>0$ are the two eigenvalues of $Q$, counted with
+multiplicity. With $U=M'_0$, $b=\|U\|_2^2$,
+$L=U\sqrt A+\sqrt A U^*$, and the actual quadratic loss coefficient
+$\mathcal E$ of (950.2),
+$$
+\boxed{\quad b\le\beta_Q\mathcal E,\qquad
+ \|L\|_1^2\le4\beta_Q\mathcal E
+       =\frac{12}{2+\gamma_Q}\mathcal E\le6\mathcal E.\quad}
+\tag{951.4}
+$$
+These bounds are uniform over environmental dimension, faithful $\tau$,
+all $P$, and all such directions. At each fixed tuple with
+$\mathcal E>0$, (950.4) gives
+$$
+\lim_{t\to0}\frac{a_t^2}{\Delta_t}=\frac b{\mathcal E}\le\beta_Q,
+\qquad
+\lim_{t\to0}\frac{e_t^2}{\Delta_t}
+ =\frac{\|L\|_1^2}{\mathcal E}\le4\beta_Q<6.
+\tag{951.5}
+$$
+Over this class of fixed tuples and nonzero-loss directions, the exact
+suprema are
+$$
+\boxed{\quad\sup\frac b{\mathcal E}=\frac32,\qquad
+                  \sup\frac{\|L\|_1^2}{\mathcal E}=6.\quad}
+\tag{951.6}
+$$
+Both suprema persist if $P$ must be faithful. The upper bounds also
+hold with both physical marginals prescribed; (951.6) asserts sharpness
+in the larger class with the retained marginal prescribed.
+
+*Proof of the upper bounds.* Diagonalize $Q,\tau$ in product bases and
+write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For the actual row $i=(\alpha,l,r,a)$ of (950.11), set
+$$
+\lambda=q_a\tau_r,\quad y=\tau_l/\tau_r,\quad x=q_{a'}/q_a,\quad
+z_j=V_{ar;jl}\psi_{\alpha j},\quad
+c_j^i=\frac{\sqrt{p_\alpha\tau_l}\,z_j}
+ {\lambda\sqrt{\rho_j}(1+\sqrt{\rho_j})},\quad
+\rho_j=q_j\tau_l/\lambda.
+$$
+Here $a'$ is the other retained index; zero source weights are omitted.
+Rescaling the physical integration variable by $\lambda$ identifies
+$b_i=|c_a^i+c_{a'}^i|^2$ and
+$\mathcal E_i=\mathfrak T_{\gamma(x)}(c_a^i,c_{a'}^i;y,xy)$.
+The involution $\iota(i)=(\alpha,r,l,a)$ has output scale
+$\lambda y$ and normalized poles $(y^{-1},xy^{-1})$. Importantly,
+Hermiticity gives the common *weighted reading* magnitude
+$$
+|c_a^i|=|c_a^{\iota(i)}|
+ =\frac{\sqrt{p_\alpha\tau_r}\,
+              |V_{ar;al}\psi_{\alpha a}|}
+        {\lambda(1+\sqrt y)}.
+\tag{951.7}
+$$
+This includes the reverse output scale; equality of the raw matrix
+magnitudes alone would not suffice. Both rows have the same
+$\gamma(x)=\gamma_Q$, since $\gamma(x^{-1})=\gamma(x)$.
+Lemma 951.1 gives
+$b_i+b_{\iota(i)}\le\beta_Q(\mathcal E_i+\mathcal E_{\iota(i)})$.
+Sum over every label $i$ and divide by two. This counts fixed points
+$l=r$ correctly as well. Repeated environmental eigenvalues retain
+their labels; coincident retained poles are combined by continuity,
+without introducing derivative poles. If $Q$ is scalar then
+$\gamma_Q=1$ and the same argument gives $b\le\mathcal E$.
+Finally Schatten Hölder and $\|\sqrt A\|_2=1$ give
+$\|L\|_1\le2\sqrt b$. The directional expansions and integrated
+linear cancellation are (950.4)–(950.5), using the actual retained
+marginal and the factor order in (950.2). The lower bounds are proved
+next. $\square$
+

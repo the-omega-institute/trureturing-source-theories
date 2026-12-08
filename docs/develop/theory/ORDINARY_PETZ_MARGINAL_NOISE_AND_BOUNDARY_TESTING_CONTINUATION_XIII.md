@@ -4627,3 +4627,322 @@ claim. These are manuscript proofs, without a Lean verification,
 freezing, official acceptance, or an external priority claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 951. Exact paired rows and the sharp directional coefficient six for retained qubits
+
+This supplement continues §950 at Theory source commit
+`69eacc033862f38d3803d6489944bf867ee127d6`. All spaces are finite
+dimensional, logarithms are natural, and the trace norm is the full trace
+norm. The retained space is $H=\mathbb C^2$. The pairing below evaluates
+§950's directional amplitude gap: its optimal universal coefficient is
+$3/2$, and the optimal physical directional trace coefficient is six
+when the actual retained marginal is prescribed. Sharpness with the
+additional environmental marginal prescribed is not established here.
+
+**Lemma 951.1 (Exact Gram identity and paired scalar bound).** In
+$\mathcal H=L^2([0,\infty),ds/(1+s))$, put $h_v(s)=v/(s+v)$ and
+$$
+\begin{gathered}
+G(p,q)=\int_0^\infty\frac{ds}{(1+s)(s+p)(s+q)},\qquad
+G_0(p,q)=\int_0^\infty\frac{ds}{(s+p)(s+q)},\\
+\gamma(x)=\frac{\sqrt x\log x}{x-1},\qquad\gamma(1)=1.
+\end{gathered}
+$$
+For $p,q>0$,
+$$
+(1+\sqrt p)(1+\sqrt q)G(p,q)
+ =G_0(p,q)+2G(\sqrt p,\sqrt q).
+\tag{951.1}
+$$
+Consequently the resolvent row with reading coordinates $a,b$, namely
+$z_1=a\sqrt p(1+\sqrt p)$ and $z_2=b\sqrt q(1+\sqrt q)$, has energy
+$$
+\begin{aligned}
+\int_0^\infty\left|\frac{z_1}{s+p}+\frac{z_2}{s+q}\right|^2
+ \frac{ds}{1+s}
+ &=\mathfrak T_{\gamma(q/p)}(a,b;p,q),\\
+\mathfrak T_\theta(a,b;p,q)
+ &:=|a|^2+|b|^2+2\theta\operatorname{Re}(\bar a b)
+       +2\|a h_{\sqrt p}+b h_{\sqrt q}\|_{\mathcal H}^2.
+\end{aligned}
+\tag{951.2}
+$$
+Take two rows with poles $(p,xp)$ and $(p^{-1},xp^{-1})$ and
+coordinates $(a,b)$ and $(a',c)$, where $|a|=|a'|$. If $N$ is the sum
+of their squared readings and $T$ the sum of their energies, then
+$$
+\boxed{\quad N\le\frac{3}{2+\gamma(x)}T\le\frac32T.\quad}
+\tag{951.3}
+$$
+The universal paired constant $3/2$ is sharp; optimality of the displayed
+refinement for each fixed $x$ is not asserted.
+
+*Proof.* Partial fractions give, with continuous values at coincidences,
+$$
+F(u)=\frac{\log u}{u-1},\quad F(1)=1,\qquad
+G(p,q)=\frac{F(p)-F(q)}{q-p},\qquad
+G_0(p,q)=\frac{\log(q/p)}{q-p}.
+$$
+To check the square-root arguments in (951.1), set $u=\sqrt p$,
+$v=\sqrt q$. Direct substitution of this explicit $F$ gives
+$$
+(1+u)(1+v)[F(u^2)-F(v^2)]-2\log(v/u)
+ =2(u+v)[F(u)-F(v)].
+$$
+Division by $v^2-u^2$ proves (951.1). Continuity includes $p=q$,
+$p=1$ and $q=1$. Multiplying its entries by $\sqrt{pq}$ gives
+(951.2), since $\sqrt{pq}G_0(p,q)=\gamma(q/p)$ and
+$\sqrt{pq}G(\sqrt p,\sqrt q)=\langle h_{\sqrt p},h_{\sqrt q}\rangle$.
+In particular the unweighted diagonal entry is one.
+
+If $a=a'=0$, (951.2) gives $T\ge N$. Otherwise rotate the rows
+independently and divide by the common magnitude, obtaining coordinates
+$(1,b)$ and $(1,c)$. Interchange the rows so that their first poles are
+$p\ge1$ and $p^{-1}$. First replace the cross coefficient in (951.2)
+by the auxiliary value zero, keeping all functions fixed. To show
+$3T_0-2N\ge0$, the contribution of the first row is
+$$
+J_p(b)=1+|b|^2-4\operatorname{Re}b
+              +6\|h_{\sqrt p}+b h_{\sqrt{xp}}\|_{\mathcal H}^2.
+$$
+Writing $b=u+iv$ adds exactly
+$v^2(1+6\|h_{\sqrt{xp}}\|_{\mathcal H}^2)\ge0$ to $J_p(u)$;
+the same holds for $c$. It therefore suffices to treat real $b,c$.
+
+If $b,c\ge0$, cross terms in both squared norms are nonnegative, and
+$$
+\begin{gathered}
+m(p):=1+2\|h_{\sqrt p}\|_{\mathcal H}^2
+ =\frac{p\log p-p+1}{(\sqrt p-1)^2},\quad m(1)=2,\\
+m(p)+m(p^{-1})
+ =\frac{(1+\sqrt p)\log p}{\sqrt p-1}\ge4.
+\end{gathered}
+$$
+The last inequality follows from
+$\log u\ge2(u-1)/(u+1)$ for $u\ge1$, with its limiting value at one.
+Thus $T_0\ge4+b^2+c^2$, and
+$3T_0-2N\ge(b-2)^2+(c-2)^2$.
+
+If $b\ge0$ and $c<0$, then $h_{\sqrt p}\ge h_1$ pointwise and
+$\|h_1\|_{\mathcal H}^2=1/2$. Hence
+$J_p(b)\ge(b-2)^2$, while
+$J_{p^{-1}}(c)\ge1+c^2-4c>0$.
+
+Finally let $b=-d<0$, allowing either sign of $c$. Set
+$g(s)=2/[3(1+s)^2]$. In $\mathcal H$,
+$$
+\langle h_{\sqrt p},g\rangle\ge2/9,\qquad
+\langle h_{\sqrt{xp}},g\rangle\le1/3,\qquad \|g\|^2=1/9.
+$$
+The inequality $\|f\|^2\ge2\operatorname{Re}\langle f,g\rangle-\|g\|^2$
+gives $\|h_{\sqrt p}-d h_{\sqrt{xp}}\|^2\ge1/3-2d/3$.
+Therefore $J_p(-d)\ge3+d^2$, whereas
+$J_{p^{-1}}(c)\ge(c-2)^2-3$. Their sum is nonnegative.
+These cases exhaust all real signs, proving $T_0\ge2N/3$.
+
+Here $0<\gamma(x)\le1$: writing $x=e^{2u}$ gives
+$\gamma(x)=u/\sinh u$, with value one at zero. At auxiliary coefficient
+one, (951.2) gives $T_1\ge N$. Affinity in that coefficient now yields
+$$
+T=(1-\gamma)T_0+\gamma T_1\ge\frac{2+\gamma}{3}N.
+$$
+At $p=1$, $x\downarrow0$, and coordinates $(1,2)$ in both rows,
+each reading is nine and each energy tends to six, proving universal
+sharpness. No inverse Gram matrix or extra confluent direction is used.
+$\square$
+
+**Theorem 951.2 (Sharp physical directional coefficients).** Use exactly
+the setting and notation (950.1)–(950.2): $P$ is any retained density,
+$Q>0$ and $\tau>0$ are densities, $V=V^*$ satisfies
+$\operatorname{Tr}_E V=0$, $A=P\otimes\tau$, $D=Q\otimes\tau$,
+$B_t=D+tV$, and $R_t$ is its actual ordinary Petz return. Write
+$$
+\gamma_Q=\gamma(q_2/q_1),\qquad \beta_Q=\frac3{2+\gamma_Q},
+$$
+where $q_1,q_2>0$ are the two eigenvalues of $Q$, counted with
+multiplicity. With $U=M'_0$, $b=\|U\|_2^2$,
+$L=U\sqrt A+\sqrt A U^*$, and the actual quadratic loss coefficient
+$\mathcal E$ of (950.2),
+$$
+\boxed{\quad b\le\beta_Q\mathcal E,\qquad
+ \|L\|_1^2\le4\beta_Q\mathcal E
+       =\frac{12}{2+\gamma_Q}\mathcal E\le6\mathcal E.\quad}
+\tag{951.4}
+$$
+These bounds are uniform over environmental dimension, faithful $\tau$,
+all $P$, and all such directions. At each fixed tuple with
+$\mathcal E>0$, (950.4) gives
+$$
+\lim_{t\to0}\frac{a_t^2}{\Delta_t}=\frac b{\mathcal E}\le\beta_Q,
+\qquad
+\lim_{t\to0}\frac{e_t^2}{\Delta_t}
+ =\frac{\|L\|_1^2}{\mathcal E}\le4\beta_Q<6.
+\tag{951.5}
+$$
+Over this class of fixed tuples and nonzero-loss directions, the exact
+suprema are
+$$
+\boxed{\quad\sup\frac b{\mathcal E}=\frac32,\qquad
+                  \sup\frac{\|L\|_1^2}{\mathcal E}=6.\quad}
+\tag{951.6}
+$$
+Both suprema persist if $P$ must be faithful. The upper bounds also
+hold with both physical marginals prescribed; (951.6) asserts sharpness
+in the larger class with the retained marginal prescribed.
+
+*Proof of the upper bounds.* Diagonalize $Q,\tau$ in product bases and
+write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For the actual row $i=(\alpha,l,r,a)$ of (950.11), set
+$$
+\lambda=q_a\tau_r,\quad y=\tau_l/\tau_r,\quad x=q_{a'}/q_a,\quad
+z_j=V_{ar;jl}\psi_{\alpha j},\quad
+c_j^i=\frac{\sqrt{p_\alpha\tau_l}\,z_j}
+ {\lambda\sqrt{\rho_j}(1+\sqrt{\rho_j})},\quad
+\rho_j=q_j\tau_l/\lambda.
+$$
+Here $a'$ is the other retained index; zero source weights are omitted.
+Rescaling the physical integration variable by $\lambda$ identifies
+$b_i=|c_a^i+c_{a'}^i|^2$ and
+$\mathcal E_i=\mathfrak T_{\gamma(x)}(c_a^i,c_{a'}^i;y,xy)$.
+The involution $\iota(i)=(\alpha,r,l,a)$ has output scale
+$\lambda y$ and normalized poles $(y^{-1},xy^{-1})$. Importantly,
+Hermiticity gives the common *weighted reading* magnitude
+$$
+|c_a^i|=|c_a^{\iota(i)}|
+ =\frac{\sqrt{p_\alpha\tau_r}\,
+              |V_{ar;al}\psi_{\alpha a}|}
+        {\lambda(1+\sqrt y)}.
+\tag{951.7}
+$$
+This includes the reverse output scale; equality of the raw matrix
+magnitudes alone would not suffice. Both rows have the same
+$\gamma(x)=\gamma_Q$, since $\gamma(x^{-1})=\gamma(x)$.
+Lemma 951.1 gives
+$b_i+b_{\iota(i)}\le\beta_Q(\mathcal E_i+\mathcal E_{\iota(i)})$.
+Sum over every label $i$ and divide by two. This counts fixed points
+$l=r$ correctly as well. Repeated environmental eigenvalues retain
+their labels; coincident retained poles are combined by continuity,
+without introducing derivative poles. If $Q$ is scalar then
+$\gamma_Q=1$ and the same argument gives $b\le\mathcal E$.
+Finally Schatten Hölder and $\|\sqrt A\|_2=1$ give
+$\|L\|_1\le2\sqrt b$. The directional expansions and integrated
+linear cancellation are (950.4)–(950.5), using the actual retained
+marginal and the factor order in (950.2). The lower bounds are proved
+next. $\square$
+
+**Proposition 951.3 (Actual trace sharpness, in the correct marginal class).**
+Use Proposition 944.6's two-qubit family, with
+$$
+\begin{gathered}
+Q_\delta=\operatorname{diag}(\delta,1)/(1+\delta),\quad
+\psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\quad
+\tau=I_2/2,\\
+W_0=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+V_\delta=\tfrac12(Q_\delta^{1/2}W_0Q_\delta^{1/2})\otimes X,\quad
+B_{t,\delta}=Q_\delta\otimes\tau+tV_\delta.
+\end{gathered}
+$$
+For fixed $0<\delta<1$ and sufficiently small $t$, these are faithful
+joint references with actual retained marginal $Q_\delta$, and
+$\eta=|t|(1+\sqrt5)/2$. The directional formulas (944.25)–(944.27)
+read
+$$
+\begin{gathered}
+h_\delta=\frac1{\sqrt2}
+ \begin{pmatrix}\sqrt\delta/(1+\sqrt\delta)\\
+              1/(1+\sqrt\delta)+1/2\end{pmatrix},\qquad
+b_\delta=\|h_\delta\|^2\longrightarrow9/8,\\
+\mathcal E_\delta=C_\delta
+ =\frac14+\frac\delta2h(\delta)
+                 +(\delta/2+\sqrt\delta)g(\delta)
+ \longrightarrow3/4,
+\end{gathered}
+$$
+where $g,h$ are the explicit integrals in (944.2). In the environmental
+$X$ basis the source and return have two blocks of weight $1/2$, with
+opposite first derivatives. Since $\psi,h_\delta$ are real,
+$$
+\|L_\delta\|_1
+ =\big\||h_\delta\rangle\langle\psi|
+              +|\psi\rangle\langle h_\delta|\big\|_1
+ =2\|h_\delta\|.
+$$
+Indeed the two eigenvalues inside this trace norm are
+$\langle\psi,h_\delta\rangle\pm\|h_\delta\|$. Thus the *physical full
+trace norm*, rather than only its amplitude upper bound, gives
+$$
+\lim_{\delta\downarrow0}\frac{b_\delta}{\mathcal E_\delta}=3/2,
+\qquad
+\lim_{\delta\downarrow0}
+       \frac{\|L_\delta\|_1^2}{\mathcal E_\delta}=6.
+\tag{951.8}
+$$
+Every coefficient is taken first at a fixed faithful $\delta>0$.
+For actual finite instances choose $\delta_n\downarrow0$ and then,
+for each tuple, $0<t_n<\min(1/4,1/n)$ making both actual ratios within
+$1/n$ of their directional limits. Analyticity and $C_{\delta_n}>0$
+ensure this choice and positive loss. Then $\eta_n\to0$ and the actual
+ratios approach $3/2$ and six. Faithful sources follow by replacing $P$
+at each fixed tuple by $(1-\epsilon)P+\epsilon I_2/2$ and taking
+$\epsilon>0$ sufficiently small before choosing $t_n$; $b,\mathcal E,L$
+are continuous in $P$ and $\mathcal E>0$ persists.
+
+The marginal distinction is explicit:
+$$
+\operatorname{Tr}_E B_{t,\delta}=Q_\delta,\qquad
+\operatorname{Tr}_H B_{t,\delta}
+ =I_2/2+\frac{t}{2(1+\delta)}X.
+\tag{951.9}
+$$
+Environmental pinching gives $D$, but the environmental marginal is
+not $\tau$ when $t\ne0$. Hence this witness proves precisely the
+sharpness stated in (951.6), without proving sharpness under both
+marginal constraints. $\square$
+
+**Corollary 951.4 (Rectangular refinement).** In the exact setting of
+Corollary 950.6, with its capacity $\kappa$ from (950.25),
+$$
+\boxed{\quad
+\frac{\|L\|_1^2}{\mathcal E}
+ \le4\kappa\frac b{\mathcal E}
+ \le\frac{12\kappa}{2+\gamma_Q}\le6\kappa\le6.
+\quad}
+\tag{951.10}
+$$
+For nonzero rectangles the positive-loss assertion follows from
+Theorem 950.1, and $\gamma_Q>0$ gives a strict bound below six at each
+fixed tuple. For $\kappa<1$, $6\kappa$ also gives a uniform directional
+gap independent of the retained spectrum. Equations (950.27)–(950.28)
+remain valid and can be substituted directly into this improved bound.
+The proof is the exact abstract conversion (950.23), followed by
+(951.4); abstract trace sharpness does not assert physical sharpness
+with a retained-traceless rectangle. For Proposition 951.3 the
+environmental rectangle has retained trace $1/[2(1+\delta)]\ne0$,
+so it fails (950.24)'s second-marginal hypothesis. The abstract
+conversion still applies to it, with $\kappa=1$.
+
+**Zero loss, scope and provenance.** The exact zero-directional-loss
+conclusions of Theorem 950.1 are unchanged: $\mathcal E=0$ implies
+$\Delta_t=a_t=e_t=0$ throughout the positive line, and imposing both
+marginals forces $V=0$. No value is assigned to $0/0$.
+
+All new upper improvements concern derivatives at product references.
+For every fixed positive-loss tuple and every $\sigma>0$, the actual
+finite-$t$ ratios are eventually bounded by $\beta_Q+\sigma$ and
+$4\beta_Q+\sigma$, respectively. The neighborhood may depend on the
+tuple. A common radius, or a uniform finite-$\eta$ upper improvement
+for varying nontracial tuples, does not follow from these Taylor
+expansions. Theorem 949.1's finite-loss coefficients two and eight
+remain available; Proposition 951.3 supplies finite-instance lower
+examples, not a uniform finite-$\eta$ upper theorem. The fixed-tuple
+fidelity and common-processing consequences of Corollary 950.4 may
+use $\beta_Q$ in place of $c_2$, with the same qualifications.
+
+GPT Pro supplied the exact paired argument. Independent Codex CLI review
+checked the Gram identity, physical weights, complex reduction, and all sign
+cases against the pinned manuscript. Physical sharpness is inherited from Proposition
+944.6 with the marginal clarification (951.9); the rectangular
+conversion is Theorem 950.5. These are manuscript proofs, with no Lean
+verification, freezing, official acceptance or external priority claim.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,69 @@
+**Proposition 951.3 (Actual trace sharpness, in the correct marginal class).**
+Use Proposition 944.6's two-qubit family, with
+$$
+\begin{gathered}
+Q_\delta=\operatorname{diag}(\delta,1)/(1+\delta),\quad
+\psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\quad
+\tau=I_2/2,\\
+W_0=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+V_\delta=\tfrac12(Q_\delta^{1/2}W_0Q_\delta^{1/2})\otimes X,\quad
+B_{t,\delta}=Q_\delta\otimes\tau+tV_\delta.
+\end{gathered}
+$$
+For fixed $0<\delta<1$ and sufficiently small $t$, these are faithful
+joint references with actual retained marginal $Q_\delta$, and
+$\eta=|t|(1+\sqrt5)/2$. The directional formulas (944.25)–(944.27)
+read
+$$
+\begin{gathered}
+h_\delta=\frac1{\sqrt2}
+ \begin{pmatrix}\sqrt\delta/(1+\sqrt\delta)\\
+              1/(1+\sqrt\delta)+1/2\end{pmatrix},\qquad
+b_\delta=\|h_\delta\|^2\longrightarrow9/8,\\
+\mathcal E_\delta=C_\delta
+ =\frac14+\frac\delta2h(\delta)
+                 +(\delta/2+\sqrt\delta)g(\delta)
+ \longrightarrow3/4,
+\end{gathered}
+$$
+where $g,h$ are the explicit integrals in (944.2). In the environmental
+$X$ basis the source and return have two blocks of weight $1/2$, with
+opposite first derivatives. Since $\psi,h_\delta$ are real,
+$$
+\|L_\delta\|_1
+ =\big\||h_\delta\rangle\langle\psi|
+              +|\psi\rangle\langle h_\delta|\big\|_1
+ =2\|h_\delta\|.
+$$
+Indeed the two eigenvalues inside this trace norm are
+$\langle\psi,h_\delta\rangle\pm\|h_\delta\|$. Thus the *physical full
+trace norm*, rather than only its amplitude upper bound, gives
+$$
+\lim_{\delta\downarrow0}\frac{b_\delta}{\mathcal E_\delta}=3/2,
+\qquad
+\lim_{\delta\downarrow0}
+       \frac{\|L_\delta\|_1^2}{\mathcal E_\delta}=6.
+\tag{951.8}
+$$
+Every coefficient is taken first at a fixed faithful $\delta>0$.
+For actual finite instances choose $\delta_n\downarrow0$ and then,
+for each tuple, $0<t_n<\min(1/4,1/n)$ making both actual ratios within
+$1/n$ of their directional limits. Analyticity and $C_{\delta_n}>0$
+ensure this choice and positive loss. Then $\eta_n\to0$ and the actual
+ratios approach $3/2$ and six. Faithful sources follow by replacing $P$
+at each fixed tuple by $(1-\epsilon)P+\epsilon I_2/2$ and taking
+$\epsilon>0$ sufficiently small before choosing $t_n$; $b,\mathcal E,L$
+are continuous in $P$ and $\mathcal E>0$ persists.
+
+The marginal distinction is explicit:
+$$
+\operatorname{Tr}_E B_{t,\delta}=Q_\delta,\qquad
+\operatorname{Tr}_H B_{t,\delta}
+ =I_2/2+\frac{t}{2(1+\delta)}X.
+\tag{951.9}
+$$
+Environmental pinching gives $D$, but the environmental marginal is
+not $\tau$ when $t\ne0$. Hence this witness proves precisely the
+sharpness stated in (951.6), without proving sharpness under both
+marginal constraints. $\square$
+

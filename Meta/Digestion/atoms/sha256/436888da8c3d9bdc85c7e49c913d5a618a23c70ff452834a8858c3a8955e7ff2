@@ -1,0 +1,22 @@
+**Corollary 951.4 (Rectangular refinement).** In the exact setting of
+Corollary 950.6, with its capacity $\kappa$ from (950.25),
+$$
+\boxed{\quad
+\frac{\|L\|_1^2}{\mathcal E}
+ \le4\kappa\frac b{\mathcal E}
+ \le\frac{12\kappa}{2+\gamma_Q}\le6\kappa\le6.
+\quad}
+\tag{951.10}
+$$
+For nonzero rectangles the positive-loss assertion follows from
+Theorem 950.1, and $\gamma_Q>0$ gives a strict bound below six at each
+fixed tuple. For $\kappa<1$, $6\kappa$ also gives a uniform directional
+gap independent of the retained spectrum. Equations (950.27)–(950.28)
+remain valid and can be substituted directly into this improved bound.
+The proof is the exact abstract conversion (950.23), followed by
+(951.4); abstract trace sharpness does not assert physical sharpness
+with a retained-traceless rectangle. For Proposition 951.3 the
+environmental rectangle has retained trace $1/[2(1+\delta)]\ne0$,
+so it fails (950.24)'s second-marginal hypothesis. The abstract
+conversion still applies to it, with $\kappa=1$.
+
