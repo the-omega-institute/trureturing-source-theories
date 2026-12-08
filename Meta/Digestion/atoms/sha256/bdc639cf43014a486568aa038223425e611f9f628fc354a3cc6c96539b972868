@@ -1,0 +1,24 @@
+**High band: the true cap scale.** For $b_j\ge b_0$, scalar Young
+absorbs each mixed term in (441.7) into half the positive field, with
+costs $Cq_jd_j^{-(1-\theta)/\theta}$ and
+$Cq_jd_j^{-\theta/(1-\theta)}$. Uniformly on $K$, for a finite $N$,
+
+$$
+ R_j\ge c_2d_jw_j-Cq_j(1+d_j^{-N}).                  \tag{441.10}
+$$
+
+If $d_j\ge1/4$, this error is $O(q_j)=o(a)$ by (441.2), since
+$q_j/a\le e^{-(t_*-\mu\beta)}$. If $d_j<1/4$, then $t_j>3\beta/4$
+and $d_j^{-N}\le(\beta/b_0)^N$, so the error is $o(a)$ because
+$a\ge e^{-\mu\beta}$ and $\mu\le1/2$. For $b_j\to0$, retain (441.9),
+already justified by $B$-scale purity. Hence $\sum R_j\ge-o(a)$,
+retaining all the nonnegative terms $c_pa(w_j^\xi)^2$ in (441.9).
+Testing (441.8) on $E_S\ge\epsilon a$ now uses
+$\log(1/a)=\mu\beta+O(1)$ and the identical half-margin, proving
+$E_S=o(a)$ and then $I,S(\sigma)=o(\beta a)$. Retaining (441.9) in
+(441.8) forces $w_j^\xi\to0$ at every zero-offset mode. Other modes
+already have $w_j\to0$. A finite sum of empty-bit projections bounds
+the complement of $|1\cdots1\rangle$, proving full fast occupation.
+These ratio estimates remain valid for varying $p\in K$; no fixed-$p$
+limit or strict separation from $2$ has been inserted.
+

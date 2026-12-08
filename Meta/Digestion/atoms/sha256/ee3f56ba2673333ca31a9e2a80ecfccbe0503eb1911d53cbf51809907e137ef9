@@ -1,0 +1,15 @@
+**Sources and remaining scope.** The supplied strengthened brief is the
+source of the proposed repair and high-band argument; the computations
+above independently check them. The optional exponential-prefix proof was
+not used. The canonical-purification entropy bound, Araki–Lieb and Lieb
+concavity are established inputs. The narrow main comparison at
+`b57250fab8bd99522dce0288ab9278322e916ae5` inspected
+`WuConjugateExponentEnergy.lean`, `WuTracialSpectatorSqrtEnergy.lean`,
+`PartialTraceMutualInformation.lean` and `Library/SpinModels/wu2026sharp.md`.
+They supply related energy, spectator and marginal infrastructure, not this
+all-sign warm-prefix cap-scale theorem. No Lean or external verification
+was run. No gap remains in the stated sequential result; unrestricted
+signed Wu positivity, endpoint exponents, growing dimensions and cap-scale
+reset outside (441.2) remain unproved here. $o(B)$ alone is not $o(a)$
+when $B/a$ diverges. This draft is an ordinary proof, not official acceptance.
+

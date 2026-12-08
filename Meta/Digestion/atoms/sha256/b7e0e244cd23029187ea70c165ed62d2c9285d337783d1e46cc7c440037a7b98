@@ -1,0 +1,31 @@
+**True reset and actual spectral statements.** At either proved scale $r$,
+(343.4) is the literal identity
+$\mathfrak R_S=E_S-\alpha(D_s+I)+H_F$, $H_F\ge0$.
+Thus $\mathfrak R_S\ge-o(r)$ and $\Delta_F\le\alpha I=o(r)$.
+Also (441.7) gives $\Delta_F\ge-o(r)$, so $\Delta_F=o(r)$ and
+$\mathfrak R_S\le-\Delta_F=o(r)$: the full remainder is $o(r)$,
+not merely a bound on a replacement model. In fact $H_F=o(r)$ and
+$E_S-\alpha(D_s+I)=o(r)$. Initial-prefix removal requires no sign
+conjugation. This is conditional on $\Delta\le0$, not a universal
+nonnegative conditional LSI, which §344 correctly rules out.
+
+Entropy inversion now improves $z$ to $o(r)$: otherwise $z\ge\epsilon r$
+would contradict $z\log(1/z)=o(\beta r)$ and $\log(1/r)\asymp\beta$.
+To verify (441.3) for the actual top line, projection $P$ in (441.5)
+commutes with right multiplication by $1\otimes(1-P_\beta)$, so
+$\|V(1-P_\beta)\|_2^2\le\|X(1\otimes(1-P_\beta))\|_2^2=z$.
+Hermiticity gives $\|V-vP_\beta\|_2^2\le2z$, $v=\langle\xi,V\xi\rangle\ge0$.
+Since $\operatorname{Tr}V^2=1-h$, $(1-v)^2=O((h+z)^2)$.
+Orthogonality gives $\|X-G\otimes P_\beta\|_2^2\le h+2z+O((h+z)^2)$;
+$\|A^2-C^2\|_1\le(\|A\|_2+\|C\|_2)\|A-C\|_2$ finishes the proof.
+
+If $S=W\cup L$ consists of a fixed warm head $W$ followed by diverging
+slow sites $L$, put $A_L=e^{-\min_Lt_i}$. The actual low spectral part
+after the top $d_W$ eigenvalues equals
+$D_W\otimes(D_L-\lambda_{\max}(D_L)|1_L\rangle\langle1_L|)
+\otimes P_\beta+o_1(A_L)$. Indeed (441.3) has error $o(\sqrt r)=o(A_L)$;
+the model top-$d_W$ cluster has a fixed positive spectral gap, so its
+spectral cut is trace-norm Lipschitz locally. Expanding $D_L$ yields the
+single-empty-bit tail $D_W\otimes\sum_{i\in L}q_i|b_i\rangle\langle b_i|
+\otimes P_\beta+o_1(A_L)$. With no such $L$ this tail assertion is omitted.
+

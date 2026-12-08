@@ -1,0 +1,76 @@
+**Theorem 441.1 (fast-scale and high-band true prefix removal).**
+Along every such family with $\Delta(\rho)\le0$, put $\sigma=\rho_F$,
+$D_s=D(\rho_S\Vert D_S)$ and $I=S(\rho_S)+S(\sigma)-S(\rho)$.
+Then $E_S=o(B)$, $I=o(\beta B)$ and $S(\sigma)=o(\beta B)$.
+The reduced fast deficit $\Delta_F(\sigma)$, with its literal reduced sign
+strings and the same $\alpha$, is $o(B)$. The genuine prefix-reset
+remainder $\mathfrak R_S=\Delta-\Delta_F$ is also $o(B)$, in absolute value.
+If, in addition,
+
+$$
+ t_*-\mu\beta\longrightarrow+\infty,                         \tag{441.2}
+$$
+
+all these assertions hold with $a$ replacing $B$. This includes bounded
+fast offsets and the exact cap, for all compact interior exponents including
+$p=2$. At either asserted scale $r\in\{B,a\}$ the actual fast marginal has
+an eventually simple top eigenline $P_\beta=|\xi_\beta\rangle\langle\xi_\beta|$,
+with residual weight $z=1-\lambda_{\max}(\sigma)=o(r)$, and
+
+$$
+ \|\sigma-P_\beta\|_1=2z=o(r),\qquad
+ \|\sqrt\rho-G\otimes P_\beta\|_2=o(\sqrt r),\qquad
+ \|\rho-D_S\otimes P_\beta\|_1=o(\sqrt r).       \tag{441.3}
+$$
+
+Under (441.2), $P_\beta\to|1\cdots1\rangle\langle1\cdots1|$:
+every fast mode is occupied in the actual limiting state. At general
+$B$ scale this occupation conclusion holds for every fast mode whose
+offset $\beta-t_j$ stays bounded below by a positive constant.
+
+**Proof: the sharp auxiliary-uniform projection.** On the real Hilbert
+space of Hermitian matrices, let $P_i$ project onto
+$\ker(X\mapsto XJ_i-\sqrt{q_i}J_iX)$. Writing the bit-$i$ blocks as
+$X=\left(\begin{smallmatrix}U_0&W\\W^*&V\end{smallmatrix}\right)$ and
+$J_i=\left(\begin{smallmatrix}0&U\\0&0\end{smallmatrix}\right)$, where
+$U=U^*=U^{-1}$ is its preceding sign string, direct multiplication gives
+
+$$
+ \|(1-P_i)X\|_2^2=\frac{\|U_0-\sqrt{q_i}UVU\|_2^2}{1+q_i}+2\|W\|_2^2,
+\quad
+ \frac{2\|XJ_i-\sqrt{q_i}J_iX\|_2^2}{1+q_i}
+ =\frac{2\|U_0-\sqrt{q_i}UVU\|_2^2}{1+q_i}+2\|W\|_2^2.
+\tag{441.4}
+$$
+
+These projections commute, including with any auxiliary matrix factor.
+Indeed complexify the displayed real subspaces, and group matrix units
+$|x\rangle\langle y|$ by $\delta=x\oplus y$. If $\delta_i=1$, $P_i=0$.
+If $\delta_i=0$, it projects the common bit onto the normalized vector
+$(\sqrt{q_i}\chi_i(\delta),1)$, where
+$\chi_i(\delta)=(-1)^{\sum_{l<i:\varepsilon_{li}=-1}\delta_l}$.
+The XOR is preserved; different surviving projections act on distinct common
+bits. Each complex projection preserves adjoints, so its restriction really
+is the Hermitian orthogonal projection, not the full non-Hermitian kernel.
+For a prefix their joint range is $G\otimes\operatorname{Herm}(F)$:
+all prefix XOR bits vanish, making every surviving $\chi_i=1$.
+Thus $P=\prod_SP_i$, $PX=G\otimes V$ with
+$V=\operatorname{Tr}_S[(G\otimes1)X]$, and $1-P\le\sum_S(1-P_i)$.
+For $X\ge0$, $V\ge0$ by weighted partial trace.
+
+Integral Cauchy–Schwarz on $[y,x]$ gives
+$(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})
+\ge4\theta(1-\theta)(\sqrt x-\sqrt y)^2$ for $x,y\ge0$.
+The eigenbasis formula for $E_i$ uses $x=\lambda_u$, $y=q_i\lambda_v$
+and weight $|(J_i)_{uv}|^2$; it therefore gives $E_i\ge E_{2,i}$,
+where $E_{2,i}=2\|XJ_i-\sqrt{q_i}J_iX\|_2^2/(1+q_i)$.
+With $X=\sqrt\rho$, (441.4) proves the sharp constant-one estimate
+
+$$
+ h:=\|X-G\otimes V\|_2^2\le E_S,\qquad \operatorname{Tr}V^2=1-h.
+\tag{441.5}
+$$
+
+Sharpness already holds for a one-bit Hermitian off-diagonal matrix at $p=2$.
+All these computations allow an arbitrary finite auxiliary dimension.
+

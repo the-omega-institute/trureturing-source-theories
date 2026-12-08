@@ -1,0 +1,32 @@
+## 441. Sharp signed prefix projection and true reset at the fast and cap scales
+
+This append follows Continuation VI §440 at Theory pin
+`01d6d8dc17f71160079e846aca001581b36615e3`, without altering it.
+The original problem, ordinary-trace physical energy and sharp coefficient are
+[Wu, arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1).
+We retain Continuation V (338.1)–(338.2), (339.1), (343.4) and §380.
+All limits below are sequential, uniform for $p$ in a fixed compact
+$K\Subset(1,\infty)$, fixed dimensions, every exchange sign and every rank.
+
+Let $S=\{1,\ldots,k\}$ be an initial physical prefix, and let its nonempty
+complement $F$ consist of finitely many fast modes. Set $q_i=e^{-t_i}$,
+$d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t})$, $D_S=\bigotimes_Sd_{t_i}$,
+$G=\sqrt{D_S}$, $D_F=\bigotimes_Fd_{t_j}$, and assume
+$0\le t_i\le T=o(\beta)$ on $S$, $c\beta\le t_j\le\beta$ on $F$,
+where $c>0$, $\beta\to\infty$ and $\max_Ft_j=\beta$. In particular $S$
+may contain warm sites, zero-temperature-parameter sites and diverging sites.
+Write $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$,
+$J_i=(\prod_{l<i:\varepsilon_{li}=-1}Z_l)e_i$ and $Q_i=J_iJ_i^*$.
+For a density $\rho$, let $E_i$ be exactly (338.2), $E_S=\sum_SE_i$ and
+$\Delta=\sum_iE_i-\alpha D(\rho\Vert D_S\otimes D_F)$, with
+
+$$
+\theta=1/p,\quad \mu=\min(\theta,1-\theta),\quad
+c_p=[2\theta(1-\theta)]^{-1},\quad
+ g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\quad\alpha=c_pg/\beta,\quad
+ a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\quad
+ B=e^{-\theta t_*}+e^{-(1-\theta)t_*},\quad t_*=\min_Ft_j.
+\tag{441.1}
+$$
+
