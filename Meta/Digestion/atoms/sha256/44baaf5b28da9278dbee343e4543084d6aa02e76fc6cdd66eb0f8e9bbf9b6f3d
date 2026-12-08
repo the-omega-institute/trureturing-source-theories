@@ -1,0 +1,69 @@
+**Theorem 451.3 (fixed-exponent positive sharp deficit near a collapsing suffix).**
+For every fixed $1<p<\infty$ there is $\delta_p>0$ such that for $0<\delta<\delta_p$,
+$\mathbf Q_{p,\delta}$ is positive definite on all of $\mathbb C^2$, for either sign.
+Writing $\lambda_{p,\delta}>0$ for its least eigenvalue, there is $0<\eta_{p,\delta}<\delta/2$ such that
+
+$$
+\Delta_p(\rho_{\delta,w})\ge b\Delta_p^W(\tau_\delta)
+ +\frac{\lambda_{p,\delta}}{2N_w}R>0\qquad(R<\eta_{p,\delta}^2),
+\tag{451.11}
+$$
+
+where $\Delta_p^W(\tau)=E_p^W(\tau)-\alpha D(\tau\Vert d_{\log4})$ uses the single physical suffix jump
+and exactly the same coefficient (451.7). The base deficit is itself strictly positive in this range.
+
+*Proof.* For $0<h_0=|a|<1$, strict convexity between $k(0)=0,k(1)=1$ gives $0<k<h_0$.
+The nonnegative cosh series also gives $k\le a^2<1$, hence $0<P\le c$. As $\delta\downarrow0$,
+
+$$
+\begin{gathered}
+Q_{00}\sim\tfrac{2c}5(h_0-k)2^{-h_0}\delta^{-1-h_0},\quad
+Q_{11}\longrightarrow b_p:=P[1-\log10/(3L)]+\tfrac{2c}5,\quad Q_{01}=O_p(\delta^{-h_0}),\\
+b_p>\tfrac{2c}5-\tfrac P6\ge\tfrac{7c}{30}>0,\qquad
+|Q_{01}|^2/Q_{00}=O_p(\delta^{1-h_0})\longrightarrow0.
+\end{gathered}
+\tag{451.12}
+$$
+
+Indeed $k\cosh(ax)+a\sinh(ax)=[(k-h_0)(2\delta)^{-h_0}+(k+h_0)(2\delta)^{h_0}]/2$;
+the entropy contribution to $Q_{00}$ is only logarithmic, and the suffix correction to $A_1$ vanishes.
+The bound for $b_p$ uses $\log10<(7/2)L$, equivalently $100<128$.
+At $a=0$, separately, $Q_{00}=(4/(3L))\log(1/\delta)+O(1)$, $Q_{01}=-8\varepsilon/5$ and
+$Q_{11}\to b_2>7/15$. In both cases Young's inequality gives, for sufficiently small $\delta$,
+
+$$
+Q_{p,\delta}(w)\ge\tfrac12Q_{00}|w_0|^2+\tfrac12b_p|w_1|^2.
+$$
+
+This bound holds for all complex phases, since the cross loss is at most
+$(Q_{00}/2)|w_0|^2+(2|Q_{01}|^2/Q_{00})|w_1|^2$.
+The base is controlled directly, without an external one-qubit positivity assertion:
+
+$$
+\begin{aligned}
+E_p^W(\tau_\delta)&=\frac{4c}{5(1+\delta^2)}
+ [\delta^2+\tfrac14-2^{-r}\delta^s-2^{-s}\delta^r],\\
+D(\tau_\delta\Vert d_{\log4})&=\log(5/4)-\log(1+\delta^2)
+ +\frac{2\delta^2}{1+\delta^2}\log(2\delta),\\
+\lim_{\delta\downarrow0}\Delta_p^W(\tau_\delta)
+ &=c/5-P\log(5/4)/(6L)>c/30.
+\end{aligned}
+\tag{451.13}
+$$
+
+The last inequality uses $P\le c$ and $\log(5/4)<L$; reduce $\delta_p$ to ensure base positivity.
+At $B_\delta/\sqrt N=G\otimes\sqrt{\tau_\delta}$ the prefix energy vanishes and the suffix signs
+contract to one, so $\mathcal E_p(B_\delta)=NE_p^W(\tau_\delta)$ and
+$\mathcal U(B_\delta)=ND(\tau_\delta\Vert d_{\log4})$. Homogeneity and (451.4) therefore give exactly
+
+$$
+N_w[\Delta_p(\rho_{\delta,w})-b\Delta_p^W(\tau_\delta)]
+=(\mathcal E_p-\alpha\mathcal U)(B_\delta+H)-(\mathcal E_p-\alpha\mathcal U)(B_\delta)
+=Q_{p,\delta}(w)+O_{p,\delta}(R^2).
+\tag{451.14}
+$$
+
+Choose $\eta_{p,\delta}$ small enough that the absolute remainder is at most
+$\lambda_{p,\delta}R/2$. Equation (451.11) follows. All expansions are at $\delta>0$;
+no differentiability at a singular state or uniform root radius is used. $\square$
+

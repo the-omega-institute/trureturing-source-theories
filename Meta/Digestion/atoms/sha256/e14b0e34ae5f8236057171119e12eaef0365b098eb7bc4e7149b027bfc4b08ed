@@ -1,0 +1,73 @@
+## 451. Exact complex transverse curvature at a collapsing suffix
+
+This section continues §§448–450 as read at Theory commit `91019819c726450b327e3b2ab47ac3b5f93abf07`.
+The physical functional and prescribed sharp coefficient are due to Jinsong Wu, *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, Remark 3.15, (3.54)–(3.55),
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The complex Hessian, spectral obstruction and local deficit proofs below reconstruct the supplied
+8 December 2026 `wu-next.txt` research proof; its numerical checks are not premises here.
+
+Use ordinary trace and natural logarithms. For $1<p<\infty$ put
+
+$$
+L=\log2,\quad q=\tfrac14,\quad \beta=\log4=2L,\quad p'=\frac p{p-1},\quad
+a=\frac2p-1,\quad r=1+a,\quad s=1-a,\quad c=\frac2{1-a^2}.
+$$
+
+On the ordered basis $00,01,10,11$ take the literal jumps and reference density
+
+$$
+e=|0\rangle\langle1|,\quad P_\varepsilon=\operatorname{diag}(1,\varepsilon),\quad
+J_1=e\otimes I,\quad J_2=P_\varepsilon\otimes e,\quad
+\varepsilon\in\{-1,1\},\quad D=\operatorname{diag}(1,4,4,16)/25.
+\tag{451.1}
+$$
+
+Both actual temperatures equal $\beta$. Direct multiplication gives $J_i^2=0$,
+$`J_iJ_i^*+J_i^*J_i=I`$, $J_1J_2=\varepsilon J_2J_1$ and $`J_1^*J_2=\varepsilon J_2J_1^*`$.
+Thus $\varepsilon=-1$ is the genuine CAR sign. For a positive root $X$ define
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^2\frac c{1+q}\left[
+ \operatorname{Tr}X^2(Q_i+q(I-Q_i))
+ -q^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+ -q^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\quad Q_i=J_iJ_i^*,\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+\qquad n_X=\operatorname{Tr}X^2.
+\end{aligned}
+\tag{451.2}
+$$
+
+These are homogeneous of degree two, with $E_p(\rho)=\mathcal E_p(\sqrt\rho)$ exactly (447.2),
+since $\theta=1/p=r/2$, and $\mathcal U(X)=n_XD(X^2/n_X\Vert D)$.
+For $0<\delta\le1$ and **independent** $w_0,w_1\in\mathbb C$ set
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,2\delta,2),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R=|w_0|^2+|w_1|^2,\quad N=5(1+\delta^2),\quad N_w=N+2R,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w.
+\end{gathered}
+\tag{451.3}
+$$
+
+If $\sqrt R<\delta$, the two suffix blocks have lower bounds $\delta-|w_0|$ and $1-|w_1|$;
+hence the root and density are faithful. With the first qubit as prefix, its actual root compression is
+
+$$
+\begin{gathered}
+G=\operatorname{diag}(1,2)/\sqrt5,\quad
+V=\operatorname{Tr}_{U}[(G\otimes I)\sqrt{\rho_{\delta,w}}]
+  =\sqrt5\operatorname{diag}(\delta,1)/\sqrt{N_w},\\
+Y=G\otimes V=B_\delta/\sqrt{N_w},\quad Z=H(w)/\sqrt{N_w},\quad
+b=\operatorname{Tr}V^2=N/N_w,\quad h=2R/N_w,\quad
+V^2/b=\tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}
+\tag{451.4}
+$$
+
+Indeed the weighted prefix trace kills $H(w)$, proving exact transversality. The actual suffix marginal is
+$\operatorname{diag}(5\delta^2+2|w_0|^2,5+2|w_1|^2)/N_w$, generally different from $\tau_\delta$.
+

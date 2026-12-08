@@ -1,0 +1,94 @@
+**Theorem 451.1 (exact energy and sharp deficit Hessians).** Put
+
+$$
+\begin{gathered}
+k=4(\cosh(aL)-1),\quad P=c(1-k),\quad x=\log(2\delta),\\
+A_0=P+\frac{4c}5\left[2-\delta^{-1}(k\cosh(ax)+a\sinh(ax))\right],\\
+A_1=P+\frac{4c}5\left[\tfrac12-\delta(k\cosh(ax)-a\sinh(ax))\right],\quad
+C_\varepsilon=-\frac{4\varepsilon P}5\cosh(ax),\\
+A_{p,\delta}(w)=A_0|w_0|^2+A_1|w_1|^2+2C_\varepsilon\operatorname{Re}(w_0\overline w_1),\\
+B_0=4\log\delta+6L+2\log5-2\log(1+\delta^2),\quad
+B_1=2L+2\log5-2\log(1+\delta^2).
+\end{gathered}
+\tag{451.5}
+$$
+
+Then, uniformly over the complex unit sphere at each fixed $p,\delta$,
+
+$$
+\begin{aligned}
+\mathcal E_p(B_\delta+H)-\mathcal E_p(B_\delta)&=A_{p,\delta}(w)+O_{p,\delta}(R^2),\\
+\mathcal U(B_\delta+H)-\mathcal U(B_\delta)&=B_0|w_0|^2+B_1|w_1|^2+O_\delta(R^2).
+\end{aligned}
+\tag{451.6}
+$$
+
+The coefficient in Wu's (3.55), evaluated at this actual cap, is exactly
+
+$$
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'}\beta\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)}
+=\frac{c[\cosh L-\cosh(aL)]}{2L\sinh L}=\frac P{6L}.
+\tag{451.7}
+$$
+
+Thus for $\Delta_p(\rho)=E_p(\rho)-\alpha D(\rho\Vert D)$ the homogeneous deficit quadratic term is
+$Q_{p,\delta}(w)=A_{p,\delta}(w)-\alpha(B_0|w_0|^2+B_1|w_1|^2)$.
+Write $\mathbf Q$ for its Hermitian matrix: $Q_{00}=A_0-\alpha B_0$, $Q_{11}=A_1-\alpha B_1$,
+$Q_{01}=Q_{10}=C_\varepsilon$. These quadratic terms are one half of the corresponding real Hessians.
+
+*Proof.* Group by the suffix bit. Write $T=\operatorname{diag}(1,2)$ and
+$K(z)=\left(\begin{smallmatrix}0&z\\\overline z&0\end{smallmatrix}\right)$, so the blocks are
+$A=\delta T+K(w_0)$ and $B=T+K(w_1)$. The second-mode energy is exactly
+
+$$
+\frac{4c}5\left[\operatorname{Tr}A^2+\tfrac14\operatorname{Tr}B^2
+-2^{-r}\operatorname{Tr}A^sP_\varepsilon B^rP_\varepsilon
+-2^{-s}\operatorname{Tr}A^rP_\varepsilon B^sP_\varepsilon\right].
+\tag{451.8}
+$$
+
+For any real $t$ put $U_t=2^t-1-t$, $V_t=1-2^t+t2^{t-1}$ and $L_t=2^t-1$.
+The eigenvalues of $dT+K(z)$ are $d-|z|^2/d+O(|z|^4)$ and $2d+|z|^2/d+O(|z|^4)$.
+Their spectral projections give diagonal quadratic coefficients
+$d^{t-2}|z|^2\operatorname{diag}(U_t,V_t)$ and off-diagonal linear term $d^{t-1}L_tK(z)$
+in $(dT+K(z))^t$. This retains the complex entries $z,\overline z$.
+The first-mode occupation coefficient on each block is $5/4$, while
+
+$$
+\begin{gathered}
+U_r+U_s+2^{-r}V_r+2^{-s}V_s=\tfrac54 k,\qquad L_rL_s=1-k,\\
+U_r+2^sV_r=k+a,\qquad U_s+2^rV_s=k-a.
+\end{gathered}
+$$
+
+Thus each first-mode block contributes $P|z|^2$. In (451.8) the occupation coefficients are $2$ and $1/2$;
+the mixed diagonal combinations simplify to
+
+$$
+\begin{aligned}
+2^{-r}\delta^{-r}(k-a)+2^{-s}\delta^{-s}(k+a)&=\delta^{-1}[k\cosh(ax)+a\sinh(ax)],\\
+2^{-r}\delta^s(k+a)+2^{-s}\delta^r(k-a)&=\delta[k\cosh(ax)-a\sinh(ax)].
+\end{aligned}
+$$
+
+The cross term is $-(8\varepsilon c/5)L_rL_s[2^{-r}\delta^{-a}+2^{-s}\delta^a]
+\operatorname{Re}(w_0\overline w_1)$; the bracket is $\cosh(ax)$. This proves the energy coefficients.
+For $f(u)=u^2\log u^2$, the coefficient in $\operatorname{Tr}f(dT+K(z))$ is
+$[f'(2d)-f'(d)]/d=4\log d+8L+2$.
+The potential coefficients in $\operatorname{Tr}H^2\log D$ are $2L-2\log25$ and $6L-2\log25$;
+the mass correction contributes $2(\log N+1)$ to each. Subtraction gives $B_0,B_1$.
+All functions are real analytic for positive roots. Conjugation by $\operatorname{diag}(1,1,-1,-1)$
+sends $H$ to $-H$ and $J_1$ to $-J_1$, fixing $J_2,D$; both functionals are invariant.
+There are no odd total degrees, giving the quartic remainders. Finally $pp'=2c$,
+$\cosh L=5/4$, $\sinh L=3/4$ give (451.7). $\square$
+
+At $p=2$ the energy form is independent of $\delta$:
+
+$$
+A_2(w)=\tfrac{26}5|w_0|^2+\tfrac{14}5|w_1|^2
+-\tfrac{16\varepsilon}5\operatorname{Re}(w_0\overline w_1).
+$$
+
+Its Hermitian matrix has eigenvalues $2,6$. The sign remains visible for arbitrary relative complex phases.
+
