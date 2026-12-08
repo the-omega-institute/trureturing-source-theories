@@ -1,0 +1,9 @@
+## 966. Finite phase experiments and common Petz recovery at collapsing spectra
+
+Use half-trace distance $T$. For experiments $\mathcal E=(\rho_k)$
+and $\mathcal F=(\sigma_k)$ with the same labels, write
+$d(\mathcal E,\mathcal F)=\inf_\Lambda\max_k T(\Lambda(\rho_k),\sigma_k)$,
+where the infimum is over channels independent of the label.
+The two experiments below use the actual Petz returns and the
+normalized Sylvester returns from §§963–965.
+
