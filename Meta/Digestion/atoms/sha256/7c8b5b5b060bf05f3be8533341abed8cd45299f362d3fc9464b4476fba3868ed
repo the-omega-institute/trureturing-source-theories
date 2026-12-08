@@ -1,0 +1,11 @@
+**Corollary 1010.2 (Sharp Bayes error at each exact loss and copy number).** For every $\delta>0$, integer $N\ge1$ and prior $\pi\in[0,1]$ on the source, the infimum of the optimal binary Bayes error over the class $0<a\le1/2$ at exact loss $\Delta=\delta$ is
+$$
+\frac{1-\sqrt{1-4\pi(1-\pi)e^{-N\delta}}}{2}.
+\tag{1010.4}
+$$
+A single balanced faithful two-flag family approaches this infimum uniformly in the prior for every fixed $N$. At equal prior the supremum of $D_N$ is $\sqrt{1-e^{-N\delta}}$.
+
+*Proof.* The actual flag word probabilities agree under the source and return. Thus observing the word leaves the prior unchanged. Given the word, the two states are pure with squared overlap $Y=\prod_{i=1}^N X_i$. The trace norm of their Hermitian difference with weights $\pi,1-\pi$ is $\sqrt{1-4\pi(1-\pi)Y}$, by its two-dimensional eigenvalues. The Bayes error is the average of $(1-\sqrt{1-4\pi(1-\pi)Y})/2$, attained by the Helstrom measurement in each word block. This function of $Y$ is convex and nondecreasing. Jensen and $\mathbb E Y=m_1^N\ge e^{-N\delta}$ give the lower bound (1010.4).
+
+For sharpness use the central mean $u=0$ with equal probabilities at $t$ and $-t$. For each $a>0$ choose $t_a>0$ to give the exact loss $\delta$ by Theorem 1007.1. For each fixed $t\in(0,1)$, the loss of this law tends to $-\log(1-t^2)$ as $a\downarrow0$. Indeed in $e_0$ the lower spectral weight is $1-O_t(a)$ and its eigenvalue satisfies $\lambda_-/a\to1-t^2$, while the upper eigenvalue tends to one. The base contribution is $f_a(0)=-\log a$, so the spectral formula gives the limit. The loss is strictly increasing in $t>0$ by Theorem 1007.1. Comparing at fixed radii on either side of $t_*=\sqrt{1-e^{-\delta}}$ therefore gives $t_a\to t_*$. The chart gives $m_1=X_a(t_a,0)\to1-t_*^2=e^{-\delta}$. The two overlaps have the same square, so $Y=m_1^N$ in every word. The conditional error formula converges to (1010.4). This convergence is uniform in $\pi$ because $4\pi(1-\pi)\le1$ and $|\sqrt v-\sqrt w|\le\sqrt{|v-w|}$ on $[0,1]$. At $\pi=1/2$ the Bayes error is $(1-D_N)/2$, giving the stated supremum. $\square$
+
