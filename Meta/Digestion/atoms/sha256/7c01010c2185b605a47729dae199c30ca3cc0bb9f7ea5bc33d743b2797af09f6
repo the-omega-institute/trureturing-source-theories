@@ -7,3 +7,5 @@ $$
 
 The fixed-temperature minimization underlying the second line of (1003.2) is the two-marginal specialization of Feliciangeli, Gerolin and Portinale, *A Non-Commutative Entropic Optimal Transport Approach to Quantum Composite Systems at Positive Temperature*, Theorem 2.1. Here the temperature is one and the Hamiltonian is $-sL$. The term involving $\log\pi$ is fixed on the coupling set. Optimizing the scalar local potential converts their exponential-trace dual to the logarithmic partition function above. The same-coupling entropy-budget conversion, projected response estimate and use in the actual Petz score are proved in this section. [Primary source, arXiv:2106.11217v3](https://arxiv.org/abs/2106.11217v3)
 
+The order-relative entropy comparison in the proof is the BKM estimate of Gao and Rouzé, *Complete Entropic Inequalities for Quantum Markov Chains*, Lemma 2.2. Its coefficient is $\kappa(b)=(b\log b-b+1)/(b-1)^2$ for $b>1$, with limit $1/2$ at one. Applying it to the projected interaction gives (1003.3). [Primary source, arXiv:2102.04146v3](https://arxiv.org/abs/2102.04146v3)
+
