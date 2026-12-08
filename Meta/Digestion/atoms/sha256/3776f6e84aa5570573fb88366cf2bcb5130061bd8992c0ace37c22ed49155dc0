@@ -1,0 +1,81 @@
+**Theorem 45.5 (Native current cap with a fixed thirty-two-probe stage).**
+At $s=4,t=2$, take $(U,P,L,Q)=(1,2,1,2)$ samples per native row
+and query the two actual verticals $V_a,V_b$. This thirty-two-probe
+stage admits a full-current continuation of at most four physical
+probes. Its exact worst-case total cap is $36$, also for zero-error
+randomization.
+
+Proof of the upper bound. The omitted mask edges form a forest.
+Contracting them leaves core vertices $a^+,a^-,b^+,b^-,c,d$,
+where only the unqueried verticals at $c,d$ have been contracted.
+The ten selected $U,L$ edges and the two queried verticals form the
+octahedron $K_{2,2,2}$, with nonadjacent pairs
+$(a^+,b^-),(a^-,b^+),(c,d)$. Alongside each of its ten horizontal
+core edges is a private two-edge $P$ or $Q$ path. The contracted
+graph $H_S$ therefore has $16$ vertices and $32$ edges. In particular
+it is simple; neither $a^+$ and $a^-$ nor $b^+$ and $b^-$ have
+been identified.
+
+Let $\beta=\partial r$. Any error of weight at most two is supported
+on a forest. If $\beta$ has exactly two nonzero vertices $v,w$,
+the error is their single edge, if present, or a two-edge path through
+a common neighbor. Once the support is fixed, the coefficients are
+unique by leaf equations, even over a composite modulus. A single
+edge has weight two in (45.10); a two-edge error has weight one.
+An adjacent horizontal core pair has three common neighbors, an
+adjacent vertical core pair has two, and a nonadjacent core pair
+has four. If an endpoint is a private middle vertex there are at
+most two common neighbors. It follows that in this case
+
+$$
+W=2\,\mathbf1_{\{vw\in E(H_S)\}}+|N(v)\cap N(w)|\le5,
+\tag{45.11}
+$$
+
+and the list has at most four currents. If $\beta$ has three nonzero
+vertices, an error must be a two-edge path on those vertices, with
+at most three choices of center. If it has four, there are at most
+three matchings. All these errors cost two and have weight one.
+If $\beta=0$, only the empty error occurs: a nonempty forest-supported
+flow cannot have zero boundary. Its weight is three. No error of
+size at most two has any other boundary support. This includes the
+case where two nonunit edge values cancel at a path's middle vertex.
+Thus $W\le5$ for every legal initial word. Native full distance is
+nine, greater than four, so Lemma 45.4 supplies at most four further
+physical probes.
+
+Proof of fixed-stage necessity. Give the stage the single nonzero
+reply $U_{ab}=1$. The following four currents are compatible:
+
+$$
+\begin{array}{c|c}
+\text{current}&\text{initial cost}\\ \hline
+Z=0&1\\
+A=U_{ab}-P_{ab}&2\\
+B=U_{ab}-U_{ac}-U_{cb}&2\\
+C=U_{ab}-U_{ad}-U_{db}&2.
+\end{array}
+\tag{45.12}
+$$
+
+Their actual verticals are all zero. The three nonzero currents have
+coefficient one on $U_{ab}$ and pairwise disjoint supports outside
+that path. Consequently every informative additional coordinate
+either separates $Z$ from the other three or singles out one of
+$A,B,C$. After its fixed sign normalization the query is binary.
+
+If the first further query separates $Z$, answer one. All four
+candidates now have cost two. Two remaining queries cannot identify
+four saturated states using only one-versus-three partitions: a
+worst first branch leaves three states for one binary query. If the
+first query singles out one of $A,B,C$, answer zero. This leaves
+$Z$ of cost one and two saturated alternatives. A next $U_{ab}$
+query answered one leaves three saturated states for one query.
+A query singling out one of the saturated alternatives, answered
+zero, leaves $Z$ of cost one and the other alternative of cost two;
+no final single query can separate them, since answering according
+to the latter raises the former's cost by at most one. A constant
+query supplies no information. Thus three additional queries fail,
+whereas four suffice by the upper bound. The completions and
+randomized reduction are those of Lemma 45.1. QED.
+

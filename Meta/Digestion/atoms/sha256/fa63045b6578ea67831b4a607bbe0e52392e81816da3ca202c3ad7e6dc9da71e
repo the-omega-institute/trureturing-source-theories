@@ -1,0 +1,175 @@
+**Theorem 45.6 (Native current cap with a fixed forty-probe stage).**
+At $s=4,t=3$, query two distinct segments of each of the twenty
+horizontal paths, and no vertical. This forty-probe stage admits
+a full-current continuation of at most five physical probes. Its
+exact worst-case total cap is $45$, also for zero-error randomization.
+The upper-bound construction works on every finite simple source
+at stretch $s\ge4$, with total cap $8m+5$.
+
+Proof of the upper bound. The omitted edges form a forest: removing
+two segments from each horizontal path leaves only path fragments
+attached to the source copies and their vertical matching. After
+contraction, each source row has four private two-edge paths between
+its source endpoints. Upper and lower copies are identified here
+only because their original, still unqueried verticals were contracted.
+
+Orient a selected two-edge path as $v\to i\to w$, and write its
+error values as $A_i,B_i$. Its middle-vertex syndrome is the known
+value $b_i=A_i-B_i$. Call the path marked if $b_i\ne0$, and let
+$k$ count marked paths. An unmarked path is either error-free or
+balanced, with $A_i=B_i=\delta\ne0$, at cost two. On a marked
+path with $b_i=b\ne0$, the possibilities are
+
+$$
+\begin{array}{c|c}
+(A_i,B_i)&\text{cost}\\ \hline
+(b,0)\text{ or }(0,-b)&1\quad\text{(singleton)}\\
+(x,x-b),\ x\notin\{0,b\}&2\quad\text{(split)}.
+\end{array}
+\tag{45.13}
+$$
+
+These equalities are in $R$, with no unit assumption on $b$.
+For clarity, the source syndrome equation can also be written
+explicitly. If $\beta_v$ is the boundary of the reply vector at a
+source vertex, then a path $i$ in row $e:v\to w$ contributes
+$D_eA_i-b_i\mathbf e_w$ to that boundary. Consequently
+
+$$
+\gamma:=\beta_{\rm source}+\sum_i b_i\mathbf e_{w(i)}
+=\sum_iD_{e(i)}A_i.
+\tag{45.14}
+$$
+
+The right side includes a balanced path with $A_i=\delta$. All
+quantities on the left are known. Equations (45.13)–(45.14), with
+total cost at most three, exhaust the list. We treat each possible $k$.
+
+Case $k=0$. The error is empty or consists of one balanced path.
+When $\gamma\ne0$, simplicity identifies a unique row $e$ and
+nonzero $\delta$ with $\gamma=\delta D_e$. There are four candidate
+balanced paths in that row, each of initial cost two. Outside the row
+all candidates have the same horizontal coefficients. At either
+endpoint $v$ normalize its actual vertical reply using the common
+outside upper incidence $O_v$:
+
+$$
+-D_{ve}(\text{reply on }V_v+O_v)
+\quad\text{has honest value }S_e.
+\tag{45.15}
+$$
+
+The upper-error and lower-error candidates give two $S_e$ values
+separated by $\delta\ne0$. Each candidate has at most one remaining
+discrepancy. Query both endpoint verticals. If the normalized answers
+agree, at least one is honest, so their common value is honest and
+fixes the layer. In the upper layer read three fresh $P_e$ segments;
+in the lower layer read three fresh $Q_e$ segments. The two candidates
+in that layer have distinct coefficients there. Majority among the
+three replies identifies the path despite one possible error. These
+long paths have at least three unused segments. The excess is five.
+If the vertical answers disagree, every survivor has spent its last
+error. At most four saturated candidates remain, requiring at most
+three separating probes by Lemma 45.4, again excess at most five.
+For $\gamma=0$ the empty error is unique.
+
+Case $k=1$. Let the marked path $i$ lie in row $e:v\to w$ with
+syndrome $b\ne0$. There is either that marked path alone, or a
+singleton there and one balanced unmarked path. Suppose first that
+$\gamma$ is supported on $v,w$. Any additional balanced path must
+lie in the same row, since otherwise its other endpoint would give
+a nonzero coordinate outside $v,w$. The equation fixes a value
+$C=A_i+\delta$, where $\delta=0$ for no extra balanced path.
+There are three other paths available in the row.
+
+If $C\in\{0,b\}$, there is one singleton-alone candidate of cost
+one and at most three singleton-plus-balanced candidates of cost
+three. Their weight sum for budget three is at most $3+3=6$;
+Lemma 45.4 gives at most five extra probes.
+
+If $C\notin\{0,b\}$, there is one split-alone candidate of cost
+two and at most six cost-three candidates: two singleton choices,
+each with three balanced-path choices. Query one fresh segment of
+$i$. The split candidate's honest coefficient differs from both
+singleton coefficients. A reply equal to neither singleton coefficient
+leaves only the split candidate. A reply equal to one singleton
+coefficient leaves at most three candidates of that singleton type
+and the split candidate. The latter has now incurred its third error.
+All survivors are saturated, so at most three separating probes
+finish. The excess is at most four.
+
+If $\gamma$ has a nonzero coordinate outside $v,w$, all candidates
+are singleton-plus-balanced and cost three. For each of the two
+singleton choices, (45.14) identifies at most one other row $f$ and
+its balanced coefficient, by simplicity and the two nonzero incidence
+entries. There are at most four path choices in $f$, and $f\ne e$.
+A fresh $i$ segment truthfully fixes its singleton choice. The
+remaining candidates agree outside $f$. One unused actual endpoint
+vertical of $f$, normalized as in (45.15), truthfully fixes the layer;
+one fresh $P_f$ or $Q_f$ segment fixes the path within that layer.
+The excess is at most three.
+
+Case $k=2$. There is no room for an unmarked balanced path. Each
+marked path is a singleton, except that at most one may be split.
+If the two source rows differ, their incidence columns are independent
+by two-edge forest elimination. Equation (45.14) fixes both $A$
+values, hence the error vector uniquely.
+
+If their row is the same, write the equation as $A_i+A_j=C$.
+There are $n\le2$ singleton/singleton solutions, each of cost two:
+each of the two choices for $A_i$ permits at most one for $A_j$.
+For a solution with one split, choose which path is split and one
+of the other path's two singleton values, giving four possibilities
+before excluding invalid splits. Each singleton/singleton solution
+makes exactly two of those possibilities invalid. Thus at most
+$4-2n$ cost-three solutions remain. Their total weight is at most
+$2n+(4-2n)=4$, so three further probes suffice.
+
+Case $k=3$. All three marked paths are singletons; every candidate
+costs three. Read one fresh segment of each marked path. These replies
+are truthful and determine all three singleton choices, hence the
+full current, using three additional probes. Case $k>3$ is infeasible.
+
+The cases exhaust every legal initial word and give excess at most
+five. Short paths have two unused segments at $s=4$, long paths
+have three, and the only threefold repetition used above is on a
+long path. Native distance nine, and more generally distance
+$2s+1\ge9$, justifies every use of Lemma 45.4. Normalization of a
+shared vertical is used only after the outside coefficients agree
+across all surviving candidates. It never assumes an unknown report
+truthful or supplies an independent copy of a vertical.
+
+Proof of fixed-stage necessity. Give both sampled $U_{ab}$ segments
+reply one and all other first-stage coordinates reply zero. Four
+compatible currents, each of initial cost two, are
+
+$$
+Z=0,\qquad A=U_{ab}-P_{ab},\qquad
+B=U_{ab}-L_{ab},\qquad C=U_{ab}-Q_{ab}.
+\tag{45.16}
+$$
+
+Each has one remaining discrepancy, and all four full-current targets
+are distinct. At any physical or ambient coordinate their honest
+values have at most two possibilities: zero and a fixed signed unit,
+or just one common value. A putative four-query continuation can
+therefore be restricted to a binary reply tree. At a node with two
+honest values use those two replies; if all four currents agree, use
+that common reply and any distinct residue as the two branches.
+
+For each candidate, its honest continuation and the four continuations
+obtained by flipping exactly one of the four binary replies and then
+answering honestly give five distinct depth-four binary strings.
+Distinctness follows from their first flipped position, even though
+later queries are adaptive. Each string has a fixed whole-word
+extension with at most one additional error, because coordinates
+are not repeated. A policy stopping earlier may be padded to depth
+four by unused physical queries, retaining its answer. Correctness
+would require disjoint sets of at least five strings for the four
+different currents. But $4\cdot5=20>2^4=16$. Thus four additional
+queries cannot suffice. This restriction to legal binary replies is
+valid for every $d\ge2$, regardless of the other available residues.
+Lemma 45.1 gives the randomized assertion. The upper bound supplies
+five, establishing the exact architectural cap. This packing argument
+concerns four full currents, not their two-valued gain partition. QED.
+

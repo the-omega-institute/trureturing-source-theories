@@ -1,0 +1,64 @@
+**Proposition 45.8 (Transfers on the same inputs).** Keep the retained
+simplicial complex $X$ and mask inclusion of §§30, 39 and 43.5. If
+$H_1(X;\mathbb Z)=\mathbb Z/n[u]$ and $i_*[z]=cH(z)[u]$, then
+with $q$-level edge qudits the actual supported logical-$Z$ label has
+order
+
+$$
+g=\gcd(n,q),\qquad r_c=\frac{g}{\gcd(g,c)}.
+\tag{45.20}
+$$
+
+When $1<r_c\mid d$, its classical readout and zero test satisfy
+(45.18), and the thirty-probe first-stage cap is exactly $33$.
+For $r_c=1$ they have cap zero; for $r_c\nmid d$ they are not
+identifiable even without substitutions.
+
+For physical replies modulo $p^k$, with $p$ prime and $k\ge1$,
+the full modular response $A_pi(z)$ on this same $X$ has exactly
+the full-current adaptive cap, unrestricted or with any prescribed
+first stage. Thus (45.3), (45.17), (45.19), and the architectural
+equalities $36$ and $45$ apply to that full response on the same
+input/word pairs.
+
+Proof. The supported label is precisely the antecedent inclusion
+label in $\mathbb Z/g[u]$, with order (45.20). Multiplication by
+$c$ identifies its possible values with $H\bmod r_c$ and preserves
+zero status. This is (45.2); the unit-gain circuits used in the
+converses remain nontrivial in every such supported quotient. The
+constant and insufficient-precision cases follow from §45.1.
+
+For the response, use the existing integer simplicial boundaries:
+
+$$
+B_1B_2=0,\qquad
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j
+\quad\text{over }\mathbb Z/p^k.
+\tag{45.21}
+$$
+
+Multiplication of the finite geometric series gives the identity
+modulo $p^k$. For a cycle $x=i(z)$,
+$A_px-x=B_2(pB_2^{\mathsf T}x)$ is an actual boundary. In particular
+this is the same class-preserving operator as in Theorem 39.1, using
+the same vertices, edges, triangles and matrices. From the full
+current compute $A_pi(z)$ without queries. From the full ambient
+response apply the inverse in (45.21) and restrict to the mask to
+recover $z$, again without queries. These operations apply to each
+fixed input/word pair and each seed, preserving the exact transcript
+and first stage. They prove equality of the two readout tasks, not
+only a transfer of one upper bound. QED.
+
+For example, on the unchanged nine-level specialization of §43.5,
+the supported label $3H[u]$ has order three. With physical replies
+modulo nine it has the scalar intervals (45.18), while the full
+current and full response have (45.17). Its three-level supported
+label is constant and is excluded from positive lower bounds. Gain
+alone does not determine the full response: zero and $U_{ab}-Q_{ab}$
+with its forced verticals have equal gain zero but different currents,
+hence different responses by invertibility. No scalar real heat
+observation, harmonic projection, or adaptive quantum recovery
+channel is inferred from these classical static-word policies.
+

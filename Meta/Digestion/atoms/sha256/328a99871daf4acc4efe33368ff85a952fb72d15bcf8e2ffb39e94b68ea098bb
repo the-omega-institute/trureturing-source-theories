@@ -1,0 +1,40 @@
+**Lemma 45.4 (Weighted continuation on actual coordinates).** Suppose
+the full physical code has distance greater than $2t$. After an
+initial transcript let its compatible current list have costs $c_i$
+and weight sum
+
+$$
+W=\sum_i(t-c_i+1).
+\tag{45.10}
+$$
+
+There is a deterministic continuation recovering the full current
+in at most $W-1$ further physical probes. Moreover, if the unqueried
+mask edges form a forest, contraction of just that forest gives a
+graph $H_S$ in which the list can be enumerated as the error vectors
+$E$ of weight at most $t$ satisfying
+$\partial_{H_S}E=\partial_{H_S}r$, where $r$ is the initial reply
+vector on the selected edges $S$.
+
+Proof. Retain exactly the candidates of current accumulated cost at
+most $t$, with weight $t-c_i+1$. If two distinct candidates remain,
+they differ at an unqueried actual coordinate. Otherwise their entire
+distance would be at most their combined discrepancy cost on queried
+coordinates, at most $2t$. Query such a coordinate, choosing the first
+in a fixed ordering. For every reply at least one of the two candidates
+incurs a discrepancy. The total weight drops by at least one, deleting
+any candidate when its weight reaches zero. On a legal branch the
+honest candidate remains with weight at least one. Hence $W-1$
+queries suffice to leave a unique current.
+
+For the contraction assertion, the restriction of a circulation to
+$S$ is a circulation on $H_S$. Conversely, the latter lifts uniquely
+over the omitted forest: in each forest component the total required
+boundary is zero, and successive leaf equations determine all omitted
+edge values. Thus restriction is an isomorphism of circulation modules
+over $R$. With $E=r-x|_S$, its boundary equation is precisely the one
+stated, and its weight is the candidate's initial discrepancy cost.
+This contraction only enumerates candidates. Every subsequent query
+in the continuation is still an unused original physical coordinate;
+neither a contracted edge sum nor a copied vertical is queried. QED.
+

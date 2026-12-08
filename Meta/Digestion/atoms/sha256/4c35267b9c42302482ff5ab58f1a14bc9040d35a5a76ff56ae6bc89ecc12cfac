@@ -1,0 +1,108 @@
+**Theorem 45.3 (Native scalar cap with a fixed thirty-probe stage).**
+At $s=4,t=2$, query $(U,P,L,Q)=(2,1,1,2)$ distinct segments on
+each native row. This thirty-probe first stage admits a continuation
+of at most three physical probes that recovers $H\bmod d$, hence
+every allowed scalar output. For each nontrivial scalar output and
+its zero test, the minimum worst-case total cap with this exact first
+stage is $33$, including zero-error randomization.
+
+Proof of the upper bound. Retain every residue current with initial
+discrepancy cost at most two. The set is finite and contains the
+honest current. A flag is a disagreement between the two samples of
+one $U$ or $Q$ path. There are at most two flags.
+
+The initial projection has gain distance at least three. A circulation
+difference with at most two nonzero queried coordinates can change
+only singly sampled $P,L$ paths, which have gain zero, or exactly one
+twice-sampled $U,Q$ path. The latter changes just one row total,
+contradicting $DT=0$ because an incidence column has unit entries.
+Thus any two candidates with different gains have combined initial
+discrepancy cost at least three.
+
+With two flags, every candidate spends one error at each and has no
+remaining budget. All other path coefficients are honest. A flagged
+coefficient must be one of its two replies; a third value costs two
+at that flag. If the flags lie on distinct rows, their two source
+incidence columns are independent over $R$: two distinct edges of a
+simple graph form a forest, and leaf elimination applies. Conservation
+fixes both flagged coefficients. If the flags lie on one row, its
+total is fixed by the other rows, and hence the sum of the two flagged
+coefficients is fixed. That sum is their contribution to $H$. No
+further probe is needed.
+
+With one flag on path $j$, every other gain path has its unanimous
+coefficient in all candidates: changing its two samples would cost
+two in addition to the flag's one. Distinct gains therefore have
+distinct $j$ coefficients. Query two fresh segments of $j$, stopping
+earlier if the gain becomes unique. A distinct-gain pair differs on
+both new coordinates, so its combined new discrepancy cost is at
+least two. With the initial distance three this exceeds the combined
+budget four. The gain is unique by probe $32$. A short $U$ has the
+two unused segments required; a long $Q$ has three.
+
+With no flags, write the $U,Q$ consensuses as $u_e,q_e$, the $P,L$
+single replies as $p_e,l_e$, and put
+
+$$
+F_e=u_e+p_e+l_e+q_e,\qquad H_0=\sum_e(u_e+q_e).
+\tag{45.7}
+$$
+
+A candidate whose gain differs from $H_0$ changes exactly one gain
+path, spending both errors on its two old samples and changing no
+other reported path. Consequently, for a row $e$ and $\delta\ne0$,
+
+$$
+DF=\delta D_e,\qquad H=H_0-\delta,
+\quad\text{with the changed path }U_e\text{ or }Q_e.
+\tag{45.8}
+$$
+
+The two nonzero divergence positions identify at most one row by
+source simplicity, and their signed entries determine $\delta$.
+If no such row exists, return $H_0$. Otherwise the only possible
+gains are $H_0$ and $H_0-\delta$. Every candidate of the latter
+gain has spent both errors. Every candidate of gain $H_0$ keeps all
+$U,Q$ consensuses and has initial cost at least one, since $DF\ne0$.
+
+Query a fresh $U_e$ segment. An answer different from $u_e$
+eliminates the changed-$Q$ candidate and saturates every surviving
+$H_0$ candidate. A second fresh $U_e$ is then truthful for all
+survivors and distinguishes the gains. If instead the first answer
+is $u_e$, the changed-$U$ candidate is eliminated. Query fresh $Q_e$.
+Answer $q_e$ leaves only $H_0$. Any other answer saturates every
+surviving $H_0$ candidate, so a second fresh $Q_e$ truthfully
+distinguishes the gains. This uses at most three additional probes.
+Each short $U$ uses at most four segments and each long $Q$ at most
+four. The argument works for arbitrary nonzero $\delta$, including
+nonunits and elements of order two.
+
+Proof of fixed-stage necessity. Give the first stage the single
+nonzero reply $P_{ab}=1$, all other replies being zero. Four compatible
+currents are
+
+$$
+\begin{array}{c|c|c}
+\text{current}&\text{initial cost}&H\\ \hline
+Z=0&1&0\\
+C=P_{ab}-L_{ab}&1&0\\
+A=P_{ab}-U_{ab}&2&-1\\
+B=P_{ab}-Q_{ab}&2&-1.
+\end{array}
+\tag{45.9}
+$$
+
+All include their actual forced verticals. On a first additional
+$U$ query in that row, answer zero, retaining $Z,B$. On a $Q$ or
+$L$ query, answer zero, retaining $Z,A$. On a $P$ query, answer one,
+retaining $C,A$. At either endpoint vertical, $Z,A$ have common value
+zero; answer that value. At any other coordinate answer zero, again
+retaining such a pair. In each case a gain-zero candidate still has
+cost one and a gain-minus-one candidate has cost two. On any second
+additional query, answer according to the latter. The former then
+has cost at most two, so both fit. Their residues and zero statuses
+differ for every nontrivial allowed scalar mark. Two additional
+queries cannot suffice. Static completion and the finite-seed argument
+give the claimed deterministic and randomized architectural equality.
+QED.
+
