@@ -4500,3 +4500,400 @@ This is a manuscript append under `theory-volume-template`; no ingestion,
 build, Lean/kernel verification, freezing or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 985. Uniform sharp four at retained spectral collapse for quantum environments
+
+This append uses Theory pin `a7b3339f93a21346679b419a6676164d15fba675`,
+XV §§980–984. It resolves the simultaneous source/loss boundary left by
+Corollary 983.2 and the scope paragraph of §984 for arbitrary finite
+quantum environments, and then extends the result to normal type-I states.
+Use natural logarithms, ordinary traces and the full trace norm.
+
+**Theorem 985.1 (Uniform finite quantum-environment collapse theorem).**
+There are absolute constants $C<\infty$ and $q_0\in(0,1/2)$ with the
+following property. Let $\mathsf H=\mathbb C^2$, let $E$ be any finite
+environment, and let $P,\tau,B$ be densities on $\mathsf H,E,\mathsf H\otimes E$.
+For $0<q<q_0$, put $h=1-q$ and require both actual marginals:
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(q,h),\qquad
+\operatorname{Tr}_E B=Q,\quad \operatorname{Tr}_{\mathsf H}B=\tau,\\
+A=P\otimes\tau,\quad D=Q\otimes\tau,\quad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1,\qquad L=\log(1/q).
+\end{gathered}
+\tag{985.1}
+$$
+
+Then, uniformly in all these data,
+
+$$
+\mathfrak e\le2(1+C L^{-1/2})\sqrt\Delta.
+\tag{985.2}
+$$
+
+This includes mixed, singular and complex noncommuting $P$, singular
+$\tau$, and finite-loss singular $B$. There is no environmental or joint
+spectral floor, no dimension bound and no positive-loss floor. In particular,
+$\Delta\asymp q$, $\Delta=o(q)$ and all smaller positive scales are included.
+If $\mathcal C_{\rm fin}(q)$ is the supremum of $\mathfrak e^2/\Delta$
+over the finite instances (985.1) with $\Delta>0$, then
+
+$$
+\lim_{q\downarrow0}\mathcal C_{\rm fin}(q)=4.
+\tag{985.3}
+$$
+
+*Proof: amplitudes and the exact weighted row convention.* First take
+$\tau,B>0$ and $P=|\psi\rangle\langle\psi|$. Write
+$p=|\psi_L|^2$, $a=\psi_L/\sqrt q$, $b=\psi_H/\sqrt h$, and set
+
+$$
+\begin{gathered}
+Z=\sqrt\tau,\quad Y=\sqrt B=\begin{pmatrix}S&K\\K^\dagger&H\end{pmatrix},
+\quad E_0=S-\sqrt q Z,\quad F_0=H-\sqrt h Z,\\
+U\xi=\psi\otimes Z\xi,\qquad
+V\xi=Y(Q^{-1/2}\psi\otimes\xi),\\
+C_L=a\binom{E_0}{K^\dagger},\quad
+C_H=b\binom K{F_0},\quad C=C_L+C_H=V-U,\\
+UU^\dagger=A,\quad VV^\dagger=R,\quad
+\|U\|_2=\|V\|_2=1,\quad U_2=\|C_L\|_2,\quad V_2=\|C_H\|_2.
+\end{gathered}
+\tag{985.4}
+$$
+
+Here $\|\cdot\|_2$ is the ordinary Hilbert–Schmidt norm of operators
+$E\to\mathsf H\otimes E$. The returned normalization uses
+$\operatorname{Tr}_E B=Q$. The splits $C_L,C_H$ refer to retained input
+columns, not orthogonal retained output blocks. Let $U_L,U_H$ denote
+the output components of $U$, with norms $\sqrt p,\sqrt{1-p}$.
+
+Choose complete orthonormal eigenbases $Bv_y=\lambda_yv_y$ and
+$\tau|l\rangle=\tau_l|l\rangle$, retaining multiplicities. In the following
+row formulas, $u=(C_L)_{yl}$ and $v=(C_H)_{yl}$ are the actual matrix
+entries of these amplitude operators. They equal $\sqrt{\tau_l}$ times
+the raw coordinates $\widetilde u,\widetilde v$ of (980.5). Thus
+(980.5)–(980.6), or (983.10), gives exactly
+
+$$
+\begin{gathered}
+x=\tfrac12\log(h/q),\quad \gamma=x/\sinh x,\quad
+r=\sqrt{q\tau_l/\lambda_y},\quad t=\sqrt{h\tau_l/\lambda_y},\\
+h_c(z)=\frac c{z+c},\qquad
+\|f\|_{\mathcal K}^2=\int_0^\infty|f(z)|^2\frac{dz}{1+z},\\
+E_{yl}=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
+       +2\|u h_r+v h_t\|_{\mathcal K}^2,\qquad
+\Delta=\sum_{y,l}E_{yl}.
+\end{gathered}
+\tag{985.5}
+$$
+
+There is no further $\tau_l$ outside this energy or inside its norm.
+Equivalently, in raw coordinates the single factor $\tau_l$ multiplies
+every quadratic term, including the integral. In particular the row norm
+is $L^2(dz/(1+z))$, not unweighted Lebesgue norm. The block operators
+in (985.4) receive no extra multiplication by $Z$. Since $0<\gamma<1$,
+
+$$
+E_{yl}\ge(1-\gamma)(|u|^2+|v|^2),\quad
+U_2^2+V_2^2\le\frac\Delta{1-\gamma},\quad
+\|C\|_2^2\le\frac{2\Delta}{1-\gamma}.
+\tag{985.6}
+$$
+
+*Relative spectral screening and the first-marginal trace moment.* Put
+$J=\{(y,l):\lambda_y\le\sqrt q\,\tau_l\}$ and $s=\max(1,r)$.
+On $J$, $t/s\ge c q^{-1/4}$ for an absolute $c>0$: if $r\ge1$,
+use $t/r=\sqrt{h/q}$; otherwise use $t\ge\sqrt h\,q^{-1/4}$.
+For small $q$ the interval $[s,t]$ is nonempty, $h_t\ge1/2$ there, and
+
+$$
+\int_s^\infty h_r(z)^2\frac{dz}{1+z}\le\frac{r^2}{2s^2}\le\frac12,
+\qquad \log\frac{1+t}{1+s}\ge L/8.
+$$
+
+The inequality $|v|h_t\le|u h_r+v h_t|+|u|h_r$ consequently implies
+
+$$
+\frac{|v|^2}{4}\log\frac{1+t}{1+s}
+\le2\|u h_r+v h_t\|_{\mathcal K}^2+|u|^2
+\le\left(1+\frac1{1-\gamma}\right)E_{yl},\qquad
+\sum_J|(C_H)_{yl}|^2\le C_1\Delta/L.
+\tag{985.7}
+$$
+
+This remains uniform when $\lambda_y/\tau_l$ vanishes arbitrarily fast.
+For one contraction $T:E\to E$, use $W=(TZ,0)^{\mathsf T}$. The same
+$T$ acts on every row, and the factor order is
+
+$$
+\operatorname{Tr}(W^\dagger C_H)
+=\operatorname{Tr}(ZT^\dagger bK)=\operatorname{Tr}(T^\dagger bKZ),
+\qquad W_{yl}=\sqrt{\tau_l}\langle v_y,e_L\otimes T|l\rangle\rangle.
+$$
+
+One has $\sum_J|W_{yl}|^2\le1$. On the complementary relative spectral
+set, $\tau_l<\lambda_y/\sqrt q$, so the trace moment is
+
+$$
+\begin{aligned}
+\sum_{J^c}|W_{yl}|^2
+&\le q^{-1/2}\sum_y\lambda_y\sum_l
+ |\langle v_y,e_L\otimes T|l\rangle\rangle|^2\\
+&\le q^{-1/2}\sum_y\lambda_y\|\Pi_Lv_y\|^2
+=q^{-1/2}\operatorname{Tr}(\Pi_LB)=\sqrt q.
+\end{aligned}
+\tag{985.8}
+$$
+
+The middle step uses contraction of $T^\dagger$; the last equality is
+exactly $\operatorname{Tr}_E B=Q$. Here $\Pi_L$ includes $I_E$.
+Cauchy–Schwarz on $J,J^c$, followed by trace-norm duality, proves
+
+$$
+\|bKZ\|_1\le C_2(L^{-1/2}+q^{1/4})\sqrt\Delta.
+\tag{985.9}
+$$
+
+This uses a relative spectral trace moment, not an absolute eigenvalue
+cutoff or a physical truncation. For $D_H=(bK,0)^{\mathsf T}$, pairing
+first with $U_H$ and then with $U_L$ gives
+
+$$
+\begin{aligned}
+\|D_HU^\dagger+UD_H^\dagger\|_1
+&\le2|\psi_H|\|bKZ\|_1+2\sqrt p\,\|D_H\|_2\\
+&\le C_3(L^{-1/2}+q^{1/4}+\sqrt p)\sqrt\Delta.
+\end{aligned}
+\tag{985.10}
+$$
+
+*Near-high source and small loss: both amplitude regimes.* Suppose
+$p\le qL$ and $\Delta\le\sqrt q$. For small $q$, $|b|\ge1/2$.
+The first marginal also gives
+$\operatorname{Tr}(S^2+KK^\dagger)=q$, hence
+$\|S\|_2,\|K\|_2\le\sqrt q$. The second actual marginal has a different,
+operator-valued use:
+
+$$
+\begin{gathered}
+Z^2=S^2+KK^\dagger+K^\dagger K+H^2,\qquad
+N=S^2+KK^\dagger+K^\dagger K,\\
+\sqrt h(F_0Z+ZF_0)=qZ^2-N-F_0^2,\qquad
+\|N-qZ^2\|_1\le2\sqrt q(\|E_0\|_2+\|K\|_2).
+\end{gathered}
+\tag{985.11}
+$$
+
+For the last estimate factor $S^2-qZ^2=E_0S+\sqrt q ZE_0$;
+Schatten Hölder bounds it by $2\sqrt q\|E_0\|_2$, while the two
+$K$ squares contribute $2\|K\|_2^2\le2\sqrt q\|K\|_2$.
+No commutation between $Z$ and the root blocks is assumed.
+
+If $|a|>q^{1/4}$, use
+$\|E_0\|_2+\|K\|_2\le\sqrt2 U_2/|a|$ and
+$\|F_0\|_2\le V_2/|b|$ in (985.11). It follows that
+
+$$
+\|F_0Z+ZF_0\|_1\le C_4(q^{1/4}\sqrt\Delta+\Delta).
+\tag{985.12}
+$$
+
+The high diagonal of $C_HU_H^\dagger+U_HC_H^\dagger$ is precisely
+$(|\psi_H|^2/\sqrt h)(F_0Z+ZF_0)$: its coefficient is real even for
+complex sources. Control the low output by (985.10), the pairing with
+$U_L$ by $2\sqrt p V_2$, and $C_L$ against $U$ by $2U_2$. Keeping
+the whole quadratic remainder in
+$R-A=CU^\dagger+UC^\dagger+CC^\dagger$ yields
+
+$$
+\mathfrak e\le2U_2+
+C_5(L^{-1/2}+q^{1/4}+\sqrt p+\sqrt\Delta)\sqrt\Delta.
+\tag{985.13}
+$$
+
+If $|a|\le q^{1/4}$, instead retain $G_H=(0,bF_0)^{\mathsf T}$
+and set $C'=C_L+G_H$. Delete only $D_H$ from the linear residual.
+Its remaining cross term lies in the lower output coordinate and
+contains $aK^\dagger$, not $aE_0$. Thus
+
+$$
+\begin{aligned}
+\|C'\|_2^2
+&\le U_2^2+V_2^2+2|ab|\|K\|_2\|F_0\|_2\\
+&\le U_2^2+V_2^2+2(|a|/|b|)V_2^2
+\le\frac{1+O(q^{1/4})}{1-\gamma}\Delta,\\
+\mathfrak e&\le2\|C'\|_2+
+\|D_HU^\dagger+UD_H^\dagger\|_1+\|C\|_2^2.
+\end{aligned}
+\tag{985.14}
+$$
+
+The remainder remains $CC^\dagger$, not $C'C'^\dagger$, and its norm
+is at most $2\Delta/(1-\gamma)$. In both regimes
+$\gamma=O(L\sqrt q)$, $\sqrt p\le\sqrt{qL}$ and
+$\sqrt\Delta\le q^{1/4}$. Equations (985.6), (985.10), (985.13)–(985.14)
+therefore give (985.2) with absolute constants, including $a=0$.
+The $\Delta$ terms were retained throughout; no division by the loss
+occurs, so this also covers $\Delta=o(q)$ without a new cutoff.
+
+*Complementary finite estimates.* If $qL<p<1$, (983.2)–(983.3), with
+pure-source coherence $m=1$, gives
+
+$$
+\mathfrak e^2\le4(1+2\beta)\Delta,\qquad
+\beta\le K_\eta\sqrt{q/h}\sqrt{(1-p)/p}
+\le\frac{\sqrt{6+3\sqrt3}}{\sqrt{hL}},\quad \eta=\sqrt{q/h}.
+\tag{985.15}
+$$
+
+At $p=1$ the commuting-source endpoint of Theorem 983.1 gives
+$\mathfrak e^2\le4\Delta$. Independently, for $\Delta>\sqrt q$,
+the exact finite two-marginal estimate (981.3) gives
+
+$$
+\mathfrak e^2\le
+4\left[(1-\gamma^2)^{-1/2}
+ +\sqrt{\frac{3(1-p)q}{h\Delta}}\right]^2\Delta.
+\tag{985.16}
+$$
+
+Its relative error for $\mathfrak e/(2\sqrt\Delta)$ is
+$O(\gamma^2+\sqrt{q/(h\Delta)})=O(L^{-1/2})$ on this branch.
+These estimates, together with the near-high small-loss argument,
+cover every pure source and every positive finite loss. At zero loss,
+Theorem 980.1 gives exact recovery.
+
+*Mixtures: linear true loss and convex squared trace norm.* For fixed
+faithful $B,\tau,Q$, cancellation of the two source entropy terms gives
+
+$$
+\begin{aligned}
+H_{\rm loss}&=\log Q+\operatorname{Tr}(\tau\log\tau)I_{\mathsf H}
+ -\operatorname{Tr}_E[(I_{\mathsf H}\otimes\tau)\log B],\\
+\Delta(P)&=\operatorname{Tr}(PH_{\rm loss}).
+\end{aligned}
+\tag{985.17}
+$$
+
+For $P=\sum_jw_jP_j$ with pure $P_j$, let $X_j=R(P_j)-P_j\otimes\tau$.
+The return and residual are linear, while triangle inequality and scalar
+convexity give explicitly
+
+$$
+\begin{gathered}
+\Delta(P)=\sum_jw_j\Delta(P_j),\qquad
+\mathfrak e(P)^2=\Big\|\sum_jw_jX_j\Big\|_1^2
+\le\Big(\sum_jw_j\|X_j\|_1\Big)^2
+\le\sum_jw_j\|X_j\|_1^2,\\
+\mathfrak e(P)^2\le4(1+C L^{-1/2})^2\sum_jw_j\Delta(P_j)
+=4(1+C L^{-1/2})^2\Delta(P).
+\end{gathered}
+\tag{985.18}
+$$
+
+All component losses are nonnegative by data processing, with zero error
+at zero loss. This is the explicit reduction of (983.18), not an assertion
+that a general difference of relative entropies is convex.
+
+*Supported limits and sharpness.* If $\tau$ is singular, positivity and
+the second marginal support $B$ on $\mathsf H\otimes\operatorname{supp}\tau$;
+restrict there first. For finite-loss singular $B$, use
+$B_\epsilon=(1-\epsilon)B+\epsilon D$. It preserves both actual marginals.
+The supported limit (983.14) gives
+$0\le\Delta_\epsilon\le(1-\epsilon)\Delta$ and
+$\Delta_\epsilon\to\Delta$; square-root continuity gives $R_\epsilon\to R$.
+Thus the bound passes with unchanged constants. Every positively weighted
+pure component of a finite-loss source is supported in $\operatorname{supp}B$.
+No unsupported logarithm or difference of infinite entropies is used.
+
+For the lower bound reproduce the physical two-flag family (983.19):
+
+$$
+\begin{gathered}
+Q=\frac{\operatorname{diag}(\delta,1)}{1+\delta},\quad
+\tau=I_2/2,\quad P=|L\rangle\langle L|,\quad
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\\pm t\sqrt\delta&1\end{pmatrix},
+\quad B=\frac{M_+\oplus M_-}{2(1+\delta)},\\
+\mathfrak e^2=\frac{4t^2}{1+\delta+2\sqrt{\delta(1-t^2)}},\qquad
+\Delta=t^2[1+O(t^2+\delta(1+|\log\delta|))].
+\end{gathered}
+\tag{985.19}
+$$
+
+Each block has determinant $\delta(1-t^2)>0$ and trace $1+\delta$;
+their off-diagonals cancel, so both actual marginals hold exactly.
+The error/loss formulas are (983.21). For any fixed $r>0$, take
+$t^2=\delta^r$ and $\delta\downarrow0$. Then $q\sim\delta$,
+$\Delta\sim\delta^r$ and $\mathfrak e^2/\Delta\to4$, proving (985.3).
+In particular $r=1$ and $r>1$ retain sharpness at and below the scale $q$.
+Only the lower example uses flags. $\square$
+
+**Corollary 985.2 (Normal type-I extension with the same constants).**
+Theorem 985.1 also holds when $E$ is any Hilbert space and $B,\tau$ are
+normal density operators, with the same finite true loss (985.1).
+The limiting optimal coefficient remains four.
+
+*Proof.* Positivity reduces to the separable support $E_0=\operatorname{supp}\tau$.
+Choose increasing finite-rank spectral projections $P_n\uparrow I_{E_0}$
+strongly and embed into $\widehat E=E_0\oplus\mathbb C*$, where $*$ is a new
+unit vector. The environmental compression with erasure flag is the
+trace-preserving completely positive map
+
+$$
+\Phi_n(X)=P_nXP_n+\operatorname{Tr}[(I-P_n)X]|*\rangle\langle*|.
+\tag{985.20}
+$$
+
+Its adjoint is normal and unital. Its output is supported on the finite
+space $P_nE_0\oplus\mathbb C*$. Set $B_n=(\mathrm{id}\otimes\Phi_n)(B)$,
+$\tau_n=\Phi_n(\tau)$ and $A_n=P\otimes\tau_n$. Trace preservation and
+locality give exactly $\operatorname{Tr}_{\widehat E}B_n=Q$ and
+$\operatorname{Tr}_{\mathsf H}B_n=\tau_n$. Data processing yields
+
+$$
+0\le\Delta_n=D(A_n\Vert B_n)-D(P\Vert Q)\le\Delta.
+\tag{985.21}
+$$
+
+On the common space, extend the originals by zero on $*$. For every
+trace-class density $S$, strong finite-rank cutoffs satisfy
+$\|S-P_nSP_n\|_1\to0$. In the joint case use $I_{\mathsf H}\otimes P_n$;
+the erased tail block is positive with trace exactly the missing mass.
+Consequently $A_n\to A$ and $B_n\to B$ in trace norm. Powers–Størmer and
+Schatten Hölder, with $M=Q^{-1/2}PQ^{-1/2}\otimes I_{\widehat E}$, give
+
+$$
+\|\sqrt{B_n}-\sqrt B\|_2^2\le\|B_n-B\|_1,\qquad
+\|R_n-R\|_1\le2\|M\|\,\|\sqrt{B_n}-\sqrt B\|_2\longrightarrow0.
+\tag{985.22}
+$$
+
+Here both roots have Hilbert–Schmidt norm one and $\|M\|\le1/q<\infty$
+at each fixed $q$. Apply the finite bound to $B_n,A_n$, use
+$\Delta_n\le\Delta$, and pass to the limit. Neither entropy convergence
+nor a simultaneous $n,q$ limit is required. The constants stay absolute
+for every $q\in(0,q_0)$, and (985.19) still proves sharpness. $\square$
+
+*Scope and provenance.* The first marginal supplies the relative trace
+moment (985.8) and normalization; the second supplies the operator
+cancellation (985.11). This closes the arbitrary quantum-environment
+retained-collapse boundary, including $p_L=O(q)$ and $\Delta=o(q)$.
+The exact finite coefficient four away from retained spectral collapse,
+correlated sources $A\ne P\otimes\tau$, and general channels remain open.
+The normal density-operator extension concerns $\mathcal B(E)$ only;
+an arbitrary semifinite extension is a separate following step, not a
+claim of this append.
+
+The finite argument is the owner's `petz-uniform-quantum-collapse-owner-proof.txt`
+(SHA-256 `eef43da5ed6ada39d2bb1799eacfab695c12a8cd8fb06d8847cc17699cc4ce83`).
+The supplied Pro audit `oracle/quantum-audit.txt`
+(SHA-256 `46697514738f9f759bf3a57cb35ed2a48f43f4a04ffc69ef4fd27da995af0459`)
+checked its new finite mechanism, conditional on the cited XV inputs;
+the editor checked those inputs at the displayed Theory pin and
+independently checked the type-I compression above. This is a manuscript
+proof with explicit inherited inputs, not a Lean or official acceptance claim.
+
+## 追加锚（本行以下为增补区）
