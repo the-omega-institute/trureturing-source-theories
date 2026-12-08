@@ -1,0 +1,21 @@
+**Lemma 914.1 (An arrow matrix bound for the square-root overlap).** Let $J=\begin{pmatrix}1&w\\w^*&T\end{pmatrix}\ge0$, with $0\le T\le kI$ and $k>0$. Put $a=\langle e_0,\sqrt J e_0\rangle$ for the first standard coordinate and, for $x>0$, write
+$$
+D(x)=\langle e_0,(J+xI)^{-1}e_0\rangle-\frac1{1+x},
+\qquad f_k(x)=\frac1{(1+x)^2(k+x)}.
+$$
+For any $0<\alpha<\omega$ with $\omega\ge1$,
+$$
+2(1-a)\le \frac2\pi
+ \frac{\int_\alpha^\omega \sqrt x f_k(x)\,dx}{\int_\alpha^\omega f_k(x)\,dx}
+ \int_\alpha^\omega D(x)\,dx
+ +C_k\big(\sqrt\alpha+\omega^{-3/2}\big),
+$$
+where $C_k$ stays bounded for bounded $k$. As $\alpha\downarrow0$ and $\omega\uparrow\infty$ the prefactor of $\int_\alpha^\omega D$ tends to $g(k)$ of §909. In particular $2(1-a)\le g(k)(-\langle e_0,\log J\,e_0\rangle)$ with the extended log expectation at a singular matrix.
+
+*Proof.* The Schur inverse gives
+$$
+S(x)=w(T+xI)^{-1}w^*,\qquad
+D(x)=\frac{S(x)}{(1+x)^2}\left(1-\frac{S(x)}{1+x}\right)^{-1}.
+$$
+The ratio $D/f_k$ is nonincreasing. Indeed, $(k+x)S(x)$ is a nonnegative combination of the decreasing functions $(k+x)/(\lambda+x)$ for $\lambda\in[0,k]$. Also $S(x)/(1+x)$ decreases and is less than one for $x>0$ by positivity. Integrating the product of the increasing function $\sqrt x$ and this decreasing ratio against $f_k(x)dx$ on $[\alpha,\omega]$ gives at most the product of their means under the normalized same measure. This follows by integrating $(\sqrt x-\sqrt y)((D/f_k)(x)-(D/f_k)(y))\le0$ against two copies. The root integral gives $2(1-a)=(2/\pi)\int_0^\infty \sqrt x D(x)dx$. For $x$ near zero use $D(x)\le1/x$. For $x\ge1$, $S(x)\le1$ by the Schur order and $S(x)\le k/x$ by $\|w\|^2\le k$. Therefore $D(x)\le2k/x^3$. These two tail estimates give the stated error. The denominator at the full interval is $I(k,1)$. Its weighted numerator times $2/\pi$ is $(1+\sqrt k)^{-2}$. For instance, apply the root integral to the two-by-two matrix with $T=k$ and scalar $w$, divide by $|w|^2$, and take $w\to0$ using the Schur formula and dominated convergence. The left side divided by $|w|^2$ tends to $(1+\sqrt k)^{-2}$ by the Sylvester derivative, since $2(1-a)=\|\sqrt J e_0-e_0\|^2$. This proves the prefactor limit. The log integral is $\int_0^\infty D(x)dx$, including divergence when the first coordinate has nonzero kernel weight. $\square$
+
