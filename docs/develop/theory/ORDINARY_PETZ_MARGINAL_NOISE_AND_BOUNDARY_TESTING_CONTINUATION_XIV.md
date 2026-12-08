@@ -3751,3 +3751,292 @@ mixed sources uses the convexity inequality of §956. The finite
 bound follows from Corollary 967.2. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 972. The first three-label correction to cyclic reconstruction
+
+Fix $m\ge3$, use the Poisson residue probabilities $p_r$ of (966.1),
+and write $\delta_m(\lambda)$ for the common measure-and-prepare
+half-trace reconstruction radius of §968. The labels and the common
+preparation channel have the same meanings as there. All asymptotic
+statements below are for fixed $m$ as $\lambda\downarrow0$.
+
+**Theorem 972.1 (Sharp small-signal radius and the first label dependence).**
+For each fixed $m\ge3$,
+
+$$
+\delta_m(\lambda)=\sqrt\lambda
+ -3\,2^{-7/3}\lambda^{5/6}-25\,2^{-17/3}\lambda^{7/6}
+ -\mathbf{1}_{\{m=3\}}\,2^{-5/6}\lambda^{4/3}
+ +O_m(\lambda^{3/2}).
+\tag{972.1}
+$$
+
+A Fourier basis measurement of the full residue space and a qubit
+preparation after each outcome attain this expansion. The physical
+Petz experiments of Theorem 966.1 have this limiting radius, with
+$\lambda$ fixed in their copy limit and then tending to zero as in §968.
+The infimum defining the radius allows preparations on the entire
+residue space.
+
+*Proof.* Let $t=p_1/(p_0+p_1)$ and $s(e)=\sqrt{e(1-e)}$.
+Write
+$F_t(e)=(e-t)^2+t(1-t)(1-s(e))^2$
+for the squared qubit objective in (970.1). Put $w_0=2^{-2/3}$ and
+$f(w)=w^2-2\sqrt w$. For a qubit optimizer, the vacuum upper bound
+gives $e\le t+\sqrt t$. Uniformly on this interval,
+$F_t(e)=t+e^2-2t\sqrt e+O(t^{3/2})$.
+Comparing with $e=t^{2/3}w_0$ and dividing by $t^{4/3}$ bounds
+$f(e/t^{2/3})$ above. Since $f(w)\to\infty$ as $w\to\infty$,
+the optimizer has bounded $w=e/t^{2/3}$. On bounded $w\ge0$ the
+exact formula gives
+
+$$
+F_t(t^{2/3}w)=t+t^{4/3}f(w)-t^{5/3}w+O(t^2).
+\tag{972.2}
+$$
+
+Indeed $(e-t)^2$ contributes $-2te$ and the term
+$t(1-t)s(e)^2$ contributes $te$ at order $t^{5/3}$.
+Replacing $\sqrt{1-e}$ by one in the remaining square-root term
+costs $O(te^{3/2})=O(t^2)$; its other normalization errors are
+also $O(t^2)$ on this scale. The function $f$ has its unique
+minimum $f(w_0)=-3\,2^{-4/3}$ and satisfies
+$f(w)-f(w_0)\ge(w-w_0)^2$ by $f''\ge2$ on $(0,\infty)$
+and continuity at zero. Thus, with $x=w-w_0$,
+
+$$
+F_t(t^{2/3}w)
+\ge t+t^{4/3}f(w_0)-t^{5/3}w_0
+   +t^{4/3}(x^2-t^{1/3}x)-O(t^2).
+$$
+
+Completing the square gives $x^2-t^{1/3}x\ge-t^{2/3}/4$.
+The choice $e_0=t^{2/3}w_0$ therefore achieves the optimal
+squared radius to within $O(t^2)$, and
+
+$$
+r_2(t)=\sqrt t
+ -3\,2^{-7/3}t^{5/6}-25\,2^{-17/3}t^{7/6}
+ +O(t^{3/2}).
+\tag{972.3}
+$$
+
+Here the coefficient at order $t^{7/6}$ is
+$-w_0/2-f(w_0)^2/8=-2^{-5/3}-9\,2^{-17/3}
+=-25\,2^{-17/3}$. Also
+$\sqrt{F_t(e_0)}=r_2(t)+O(t^{3/2})$.
+
+Write $a=\sqrt{p_0p_1}$, $\varepsilon=1-p_0-p_1$ and
+$b_m=\sqrt{p_{m-1}p_0}$. The Poisson series gives
+$\varepsilon=O_m(\lambda^2)$,
+$t=\lambda+O_m(\lambda^2)$,
+$a=(1-\varepsilon)\sqrt{t(1-t)}$,
+$b_3=\lambda/\sqrt2+O(\lambda^2)$ and
+$b_m=O_m(\lambda^{3/2})$ for $m\ge4$. All the adjacent pairs
+$\sqrt{p_i p_{i+1}}$ with $1\le i\le m-2$ are
+$O_m(\lambda^{3/2})$. Throughout the proof adjacency is
+directed cyclically, with the pair $(m-1,0)$ included once.
+
+For the upper bound let $\omega=e^{2\pi i/m}$ and measure in
+the Fourier basis
+$f_k=m^{-1/2}\sum_{j=0}^{m-1}\omega^{kj}|j\rangle$.
+Prepare
+$\phi_k(e_0)=\sqrt{1-e_0}|0\rangle+\sqrt{e_0}\,\omega^k|1\rangle$
+on outcome $k$. Covariance gives the same error for every label.
+At label zero the returned state $\sigma$ is supported on the
+qubit, its excited probability is $e_0$, and its real off-diagonal
+entry is
+
+$$
+s(e_0)\left(a+b_m+\sum_{i=1}^{m-2}\sqrt{p_i p_{i+1}}\right).
+\tag{972.4}
+$$
+
+Indeed the outcome probability is
+$m^{-1}\sum_{i,j}\sqrt{p_i p_j}\,\omega^{k(j-i)}$,
+whereas the prepared $01$ entry is $s(e_0)\omega^{-k}$.
+Summing over $k$ selects exactly $j-i=1\pmod m$, including
+$(i,j)=(m-1,0)$.
+
+Compare $\sigma$ first to the normalized qubit target at label zero.
+Let $c=\sqrt{t(1-t)}$ and $d=c(1-s(e_0))$.
+Their squared distance is $(e_0-t)^2+(d-h)^2$, where
+
+$$
+h=s(e_0)\left(b_m+\sum_{i=1}^{m-2}\sqrt{p_i p_{i+1}}
+                        -\varepsilon c\right)
+  =s(e_0)\bigl(b_m+O_m(\lambda^{3/2})\bigr).
+$$
+
+Here $d\asymp\sqrt\lambda$, $e_0-t=O_m(\lambda^{2/3})$ and
+$h=O_m(\lambda^{4/3})$. The derivative of
+$y\mapsto\sqrt{(e_0-t)^2+y^2}$ is
+$1+O_m(\lambda^{1/3})$ on the segment between $d-h$ and $d$.
+Consequently this qubit distance is
+$r_2(t)-s(e_0)b_m+O_m(\lambda^{3/2})$.
+The derivative error is $O_m(\lambda^{5/3})$ and the omitted
+adjacent pairs cost $O_m(\lambda^{11/6})$, both within the stated
+remainder.
+
+To compare to the full pure target $\rho_0$, decompose
+$\rho_0-\sigma$ into its qubit block $A$, tail block $D$ and
+cross block $B$. The block $A$ differs by operator norm
+$\varepsilon$ from the normalized qubit difference, so
+$\alpha=\lambda_{\max}(A)\asymp\sqrt\lambda$.
+Moreover $\|D\|=\varepsilon$ and
+$\|B\|^2=(1-\varepsilon)\varepsilon$, using operator norms.
+The full difference is a rank-one positive operator minus a
+positive matrix, hence has at most one positive eigenvalue.
+Its trace is zero, so its half-trace norm is its largest
+eigenvalue $\mu$. Compression gives $\mu\ge\alpha$.
+For small $\lambda$ this is larger than $\varepsilon$, and the
+Schur complement gives
+
+$$
+\mu\le\alpha+\frac{\|B\|^2}{\mu-\varepsilon}
+       =\alpha+O_m(\lambda^{3/2}).
+$$
+
+The change from the normalized qubit difference to $A$ costs
+only $O_m(\varepsilon)$. We have therefore proved
+
+$$
+\delta_m(\lambda)
+ \le r_2(t)-s(e_0)b_m+O_m(\lambda^{3/2}).
+\tag{972.5}
+$$
+
+For the lower bound choose a channel within $\lambda^2$ of the
+infimum and twirl it over the cyclic group. Let $L$ be the
+worst-case error after twirling; then
+$\delta_m(\lambda)\le L\le\delta_m(\lambda)+\lambda^2$.
+Preparations of this channel may occupy the entire residue space.
+Set $P=|0\rangle\langle0|+|1\rangle\langle1|$ and follow the
+channel by
+$R(X)=PXP+\operatorname{Tr}((I-P)X)|0\rangle\langle0|$,
+identifying its output with a qubit. This channel is covariant
+and fixes all qubit states. Applied to the target, it gives
+excited probability $p_1$ and real coherence $a$ at label zero.
+By contractivity the distance between this target and the
+composed output is at most $L$. Call the composed channel
+$\Psi$. It is covariant and measure-and-prepare.
+
+On a normalized qubit phase input let $e$ denote the returned
+excited probability, and set
+$u=\langle1|\Psi(|0\rangle\langle0|)|1\rangle$.
+Nonnegative populations give $(1-t)u\le e$. Covariance implies
+that only diagonal input matrix units contribute to output
+populations, so the composed output on the full orbit has
+excited probability $(1-\varepsilon)e+\eta$, where
+$0\le\eta\le\varepsilon$. Testing the excited-state projector
+and using $p_1=(1-\varepsilon)t$ gives
+$(1-\varepsilon)|e-t|\le L+\varepsilon$.
+The vacuum strategy gives
+$L\le\sqrt{1-p_0}+\lambda^2=O_m(\sqrt\lambda)$,
+so $e=O_m(\sqrt\lambda)$ and $u=O_m(\sqrt\lambda)$.
+
+For each input pair $(i,j)$, a measure-and-prepare decomposition
+$\Psi(X)=\sum_x\operatorname{Tr}(M_xX)\sigma_x$ gives
+
+$$
+\big|\langle0|\Psi(|i\rangle\langle j|)|1\rangle\big|
+ \le
+ \left(\sum_x(M_x)_{jj}(\sigma_x)_{11}\right)^{1/2}
+ \left(\sum_x(M_x)_{ii}(\sigma_x)_{00}\right)^{1/2}.
+\tag{972.6}
+$$
+
+Indeed positivity bounds each summand in modulus by
+$\sqrt{(M_x)_{jj}(M_x)_{ii}(\sigma_x)_{11}(\sigma_x)_{00}}$,
+and Cauchy–Schwarz gives (972.6). The sums can also be
+integrals. Under covariance an input matrix unit $|i\rangle\langle j|$
+has character $\omega^{i-j}$, whereas the output $01$ entry has
+character $\omega^{-1}$. Thus only $j-i=1\pmod m$ contributes
+to that entry. For the wraparound pair $(m-1,0)$ the first
+factor in (972.6) is $\sqrt u$ and the second is at most one.
+Every other omitted multiplier is bounded by one.
+
+Compare the compressed full input and target with the normalized
+qubit input and target. Their excited probabilities change by
+$O_m(\varepsilon)$. The main $01$ pair changes only by its
+normalization factor $1-\varepsilon$; the target coherence has
+the same factor. The remaining output coherences have total
+modulus at most
+$b_m\sqrt u+\sum_{i=1}^{m-2}\sqrt{p_i p_{i+1}}$.
+The qubit trace norm and the triangle inequality therefore cost
+at most $b_m\sqrt u+O_m(\lambda^{3/2})$ in this comparison.
+The restriction of $\Psi$ to normalized qubit inputs is itself
+a covariant measure-and-prepare qubit channel. The fixed-$e$
+lower bound proved in Theorem 970.1 now yields
+
+$$
+L\ge\sqrt{F_t(e)}-b_m\sqrt u-O_m(\lambda^{3/2}).
+\tag{972.7}
+$$
+
+The preliminary estimate $u=O_m(\sqrt\lambda)$ gives
+$b_m\sqrt u=O_m(\lambda^{5/4})$. Combining (972.7), (972.5)
+and $L\le\delta_m(\lambda)+\lambda^2$ gives
+$\sqrt{F_t(e)}\le r_2(t)+O_m(\lambda^{5/4})$, and hence
+$F_t(e)\le r_2(t)^2+O_m(\lambda^{7/4})$.
+The earlier uniform expansion remains valid for
+$e\le C_m\sqrt t$. Together with (972.3), it bounds
+$f(w)$ above for $w=e/t^{2/3}$, so $w$ is bounded.
+Using (972.2) once more and the squared form of (972.3) gives
+
+$$
+f(w)-f(w_0)
+ \le t^{1/3}(w-w_0)+O_m(t^{5/12}+t^{2/3})
+ =O_m(t^{1/3}).
+$$
+
+Here $t\asymp\lambda$, $7/4-4/3=5/12>1/3$, and boundedness
+of $w$ justifies the last estimate. Strong convexity thus gives
+$w=w_0+O_m(t^{1/6})$. Since $w_0>0$, it follows that
+
+$$
+\sqrt u\le\sqrt{e/(1-t)}
+     \le t^{1/3}\sqrt{w_0}+O_m(t^{1/2}).
+$$
+
+Use $\sqrt{F_t(e)}\ge r_2(t)$ in (972.7), and then use
+$L\le\delta_m(\lambda)+\lambda^2$. Since $b_m=O_m(\lambda)$,
+the error in the last bound for $\sqrt u$ contributes only
+$O_m(\lambda^{3/2})$. We obtain
+
+$$
+\delta_m(\lambda)
+ \ge r_2(t)-b_m t^{1/3}\sqrt{w_0}-O_m(\lambda^{3/2}).
+$$
+
+In (972.5),
+$s(e_0)=t^{1/3}\sqrt{w_0}+O(t)$ gives the matching upper bound.
+This lower bound includes arbitrary tail preparations because
+$R$ was applied only after the unrestricted channel, and its
+comparison was in the contractive direction. Such preparations
+cannot improve any coefficient displayed in (972.1).
+
+Replacing $t$ by $\lambda$ in (972.3) costs
+$O_m(\lambda^{3/2})$. For $m=3$,
+
+$$
+b_3 t^{1/3}\sqrt{w_0}
+ =2^{-5/6}\lambda^{4/3}+O(\lambda^{7/3}),
+$$
+
+whereas for $m\ge4$ the corresponding product is
+$O_m(\lambda^{11/6})$, hence within the remainder in (972.1).
+This proves that expansion and the asserted attaining strategy.
+
+Finally, suppose two experiments admit channels in both
+directions with worst half-trace errors at most $d_1,d_2$.
+Transporting a measure-and-prepare reconstruction by these two
+channels preserves its form and changes its error by at most
+$d_1+d_2$, by the triangle inequality and contractivity.
+Applying the same argument in the opposite direction bounds
+the absolute difference of the optimal radii by $d_1+d_2$.
+Theorem 966.1 sends these comparison errors to zero at each
+fixed $\lambda$ with the same label set. Sending $\lambda$ to
+zero afterwards proves the physical assertion. $\square$
+
+## 追加锚（本行以下为增补区）
