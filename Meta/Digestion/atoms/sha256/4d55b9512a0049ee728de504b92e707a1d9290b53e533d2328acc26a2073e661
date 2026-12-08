@@ -1,0 +1,97 @@
+**Theorem 44.6 (Physical cut upper bound and conditional sharpness).**
+After any realizable stalled prefix of §44.4 on row $e$, at most
+$\kappa_e$ further distinct physical probes determine $U_e$, hence
+every output in §44.1. Across the realizable stalled prefixes on that
+row, the minimum worst-case additional hard cap is exactly
+$\kappa_e$, also for zero-error randomized continuations. The lower
+bound is for this conditional continuation problem; it is not a
+converse for arbitrary initial strategies.
+
+Proof of attainment. Choose a minimizing side $W$ in (44.10). For
+each crossing $P_f$ or $L_f$ path, query one of its actual segments.
+For each crossing vertical query that actual vertical. These are
+$|\delta_K(W)|$ distinct fresh physical coordinates.
+For an oriented prism edge $a$ write
+$\epsilon_W(a)=\boldsymbol1_W(\operatorname{head}a)
+-\boldsymbol1_W(\operatorname{tail}a)$. Summing (44.9) over $W$
+gives, since $e:v\to w$ has $v^+\in W,w^+\notin W$,
+
+$$
+0=\sum_{a\in\delta_K(W)}\epsilon_W(a)n_a-\alpha+g_W,
+\qquad
+g_W=\sum_{f\ne e}U_f\sum_{z\in W}(b_f^+)_z
+       +\sum_f Q_f\sum_{z\in W}(b_f^-)_z.
+\tag{44.11}
+$$
+
+All terms other than $\alpha$ are known after the cut probes, so
+$\alpha=g_W+\sum_{a\in\delta_K(W)}\epsilon_W(a)n_a$.
+Only addition and signs are used; the coefficient of $\alpha$ is
+a unit for every cyclic modulus.
+
+Here is the literal physical cut behind (44.11). Keep each source
+copy on the side prescribed by $W$. If a nuisance path's endpoints
+are on different sides, put its internal vertices on their respective
+endpoint sides with the single transition at the chosen queried
+segment. If its endpoints are on the same side, put all its internal
+vertices there. For each target path use the same construction with
+any one segment when its endpoints are separated. Its contribution
+is already known except on $U_e$, whose contribution is $-\alpha$.
+The internal vertices of the different paths are private, so these
+assignments do not conflict. Summing physical divergence on this
+vertex side produces exactly (44.11). In particular, a crossing
+horizontal path costs one actual query, and shared verticals are
+counted just once.
+
+Proof of conditional necessity. For any chosen row $e$, realize a
+stalled prefix by taking all other target replies to be zero and giving
+the $2t$ distinct segments of $U_e$ exactly $t$ zero and $t$ unit
+replies. For example, in its fixed segment-query order give the first
+$t$ replies zero and the last $t$ replies one. No prefix can certify
+this path, since neither value ever appears $t+1$ times. All other
+target paths are initially unanimous, so the prefix policy reaches
+this stall with length $N_0$.
+
+Take the zero circulation and the fixed whole word $w_0$ which has
+that pattern on $U_e$ and is zero on every other physical and ambient
+coordinate. It has exactly $t$ substitutions. Follow any deterministic
+correct continuation on this fixed input/word pair. Consider a stage
+with fewer than $\kappa_e$ additional probes. Let $A$ consist of
+the prism edges whose physical nuisance paths, or physical verticals,
+have been queried in the continuation. Several probes on one path
+delete only one prism edge, and probes on other already-known target
+paths or off the mask delete none. Thus $|A|<\kappa_e$.
+
+By the definition of edge connectivity there remains a $v^+$–$w^+$
+path in $K-A$. Take it simple. Expand each of its horizontal edges
+to the entire original $P_f$ or $L_f$ path and each vertical to the
+same actual physical vertical. Combine $U_e$ traversed from $v^+$
+to $w^+$ with this expanded path traversed back to $v^+$. This is
+an oriented integral physical circuit $C$. It has coefficient one
+on $U_e$, zero on every other target path, gain one, and zero on
+every queried nuisance coordinate. Avoidance holds on the full
+physical paths, not merely at their contracted endpoints. The shared
+verticals in the expanded circuit automatically satisfy physical
+conservation.
+
+The zero input has exactly $t$ discrepancies with the displayed
+prefix, at the unit replies on $U_e$. The circuit $C$ has exactly
+$t$ discrepancies, at its zero replies on $U_e$, and agrees with
+all continuation replies so far, which are zero. Define its full word
+by those observed replies on queried coordinates and honest $C$
+values elsewhere. It is a legal static word for $C$ and yields the
+same deterministic transcript. The two gains are zero and one, so
+all the stated scalar outputs, marks and zero tests distinguish them
+over every permitted modulus. A correct policy therefore cannot stop
+with fewer than $\kappa_e$ further probes on the fixed zero-completion
+run. Lemma 44.1, restricted to this finite conditional family, gives
+the same randomized lower bound. QED.
+
+The worst-case quantifier is essential. A stalled word may distribute
+its $t$ wrong replies among several symbols, leaving only one value
+with $t$ occurrences; such a prefix can already determine the honest
+coefficient. The theorem does not claim that every stalled transcript
+requires $\kappa_e$ probes. It supplies an upper bound for each one
+and a matching ambiguous stalled family. Likewise it does not assume
+that a globally optimal strategy must ever use this prefix.
+

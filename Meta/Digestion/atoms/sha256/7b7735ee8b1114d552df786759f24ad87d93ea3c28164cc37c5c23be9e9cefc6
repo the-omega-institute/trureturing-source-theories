@@ -1,0 +1,85 @@
+**Theorem 44.2 (Budget-uniform scalar converse).** For every graph,
+modulus, stretch, budget and output in §44.1, if that output is
+recoverable, then
+
+$$
+\mathcal A_t(F;J,s,d)=\mathcal A_t^{\rm zr}(F;J,s,d)
+\ \ge\ 2m(t+1)+t.
+\tag{44.3}
+$$
+
+The inequality applies to shorter stretches as a conditional lower
+bound; it asserts no recovery strategy there. In this mask recovery
+is possible exactly for $0\le t\le s$.
+
+Proof. On each row take the two integral unit-gain connectors
+$C_{e,+}=U_e-P_e$ and $C_{e,-}=Q_e-L_e$. They have zero vertical
+coefficients and zero coefficients on other rows. They are actual
+circulations: within their layer the two path boundaries cancel at both
+endpoints, including endpoints shared with other rows. Each has gain
+one. Their $2m$ physical supports are pairwise disjoint, and each
+distinguishes every stated output from its value at zero.
+
+Fix a correct deterministic policy and follow its all-zero reply path.
+It cannot stop while some connector has received at most $t$ distinct
+queries on its support. Zero fits that transcript with no discrepancies;
+the connector fits it by changing just those queried support entries.
+The outputs differ. Therefore the policy must reach the first time $B$
+at which every connector has received at least $t+1$ hits. Disjointness
+gives
+
+$$
+B\ge 2m(t+1).
+\tag{44.4}
+$$
+
+For $t=0$, this is the desired bound. Suppose $t\ge1$ and choose a
+connector $C$ receiving its $(t+1)$-st hit at the pending $B$-th
+query. Define a whole word $w_C$ as follows: on the queried coordinates
+strictly before $B$ use zero; on all other coordinates use the honest
+word of $C$. This word is fixed once this deterministic zero path and
+$C$ are selected. It differs from $C$ at exactly its $t$ earlier hits.
+Running the policy on $w_C$ gives zero replies through $B-1$, the
+nonzero signed unit value of $C$ at $B$, and honest $C$ replies
+thereafter. Thus one legal static input/word pair realizes the entire
+constructed run.
+
+At any prefix ending no later than query $B+t-1$, at most $t$
+reported coordinates are nonzero: none preceded $B$, and at most $t$
+queries have occurred since. Complete that prefix by zero on unqueried
+coordinates. The resulting whole word is within $t$ substitutions of
+the zero circulation. Both this zero hypothesis and the fixed $C$
+hypothesis fit the prefix and have different outputs. The policy cannot
+halt at such a prefix. It must use at least $B+t$ queries on the legal
+pair $(C,w_C)$, proving (44.3). If the graph has too few available
+coordinates to continue, correctness itself is contradicted. Lemma 44.1
+gives the randomized assertion.
+
+For completeness, the recoverability qualification is exact. A
+connector has $2s+1$ nonzero physical coordinates. When $t>s$,
+split these coordinates into two sets of size at most $t$ and make
+one whole word agree with zero on one set and the connector on the
+other. Even all physical replies then fit both inputs. Conversely the
+physical graph has no simple circuit of length less than $2s+1$.
+Every circuit uses entire horizontal paths, since their internal
+vertices have degree two. It uses at least two such paths: the
+verticals alone form a matching, and a single horizontal path joins
+distinct source vertices. If exactly two paths are used, their
+projections form a two-edge closed source walk. Simplicity forces
+them to lie on the same source row. In the same layer they are the
+two distinct paths of total length $2s+1$; in different layers
+they require both endpoint verticals and have length at least
+$2s+2$. With at least three horizontal paths the length is at
+least $3s\ge2s+1$.
+
+A nonzero residue circulation has a cycle in its nonzero support:
+otherwise leaf deletion on that support forces every coefficient to
+vanish. Its Hamming weight is consequently at least $2s+1$.
+Reading all physical coordinates and selecting the unique residue
+circulation within distance $t\le s$ recovers the full current,
+hence every allowed scalar output. Uniqueness follows from the
+triangle inequality. This also agrees with the fixed-readout
+recoverability range of
+[Theorem 33.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#33-all-substitution-radii-at-a-fixed-physical-stretch).
+QED.
+

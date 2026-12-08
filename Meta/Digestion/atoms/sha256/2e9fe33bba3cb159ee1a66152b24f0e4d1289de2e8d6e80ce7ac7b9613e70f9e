@@ -1,0 +1,53 @@
+### 44.8. The retained CSS label and modular Hodge context
+
+The scalar mark is the supported homology label of the retained
+realization when the antecedent inclusion is
+$H_1(X;\mathbb Z)=\mathbb Z/n[u]$ and
+$i_*[z]=cH(z)[u]$. With $q$-level edge qudits put
+$g=\gcd(n,q)$. The actual supported logical-$Z$ label lies in
+$\mathbb Z/g[u]$ and has order $r_c=g/\gcd(g,c)$.
+[Proposition 30.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#302-the-retained-integer-boundary-and-the-physical-css-code)
+uses the existing integer simplicial boundary maps to identify this
+label and the trivial supported logical-$X$ quotient. Consequently,
+if $r_c>1$ and $r_c\mid d$, the results above apply to classical
+physical-input readout of that very label. If $r_c=1$ the label is
+constant and has cap zero, so it is excluded from the nontrivial
+lower bounds.
+
+For example keep exactly the native $X$ of §43.5 at $p=3,k=2$.
+Replies modulo nine and its nine-level label $3H[u]$ have $r_c=3$;
+the latter therefore has native two-substitution cap in $[32,35]$.
+Its three-level supported label is identically zero. This changes
+the classical error budget without changing a face, check, edge qudit
+or vertical. It does not turn the adaptive classical strategy into
+a quantum error-correction channel. The CSS construction of commuting
+checks is classical background [S4–S5]; exact quantum recoverability
+uses an operator-compression condition [S6], as in the predecessor.
+
+Likewise the modular response antecedent uses the actual integer
+boundaries of $X$:
+
+$$
+B_1B_2=0,\qquad
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j
+\quad\text{over }\mathbb Z/p^k.
+\tag{44.14}
+$$
+
+The combinatorial Laplace operator is standard [S7]. The finite-ring
+inverse and its same-complex interpretation are the explicit
+[Theorem 39.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#39-a-local-modular-hodge-response-preserving-the-actual-css-class)
+antecedent: multiplication of the series gives the identity modulo
+$p^k$, and for a cycle $x$, $A_px-x=B_2(pB_2^{\mathsf T}x)$ is
+an actual boundary. Thus the full ambient response is equivalent,
+by probe-free invertible postprocessing, to the full residue current.
+The scalar results here recover its class label, not that full vector.
+Class preservation does not identify different currents. For example,
+zero and the physical circuit with $+1$ on $U_{ab}$, $-1$ on
+$Q_{ab}$ and its forced endpoint verticals have the same gain zero,
+but different currents and, by (44.14), different full responses.
+No real harmonic projection or scalar heat-return interpretation is
+used in the cut proof.
+
