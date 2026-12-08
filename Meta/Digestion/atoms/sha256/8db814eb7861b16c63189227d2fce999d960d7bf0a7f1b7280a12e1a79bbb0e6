@@ -1,0 +1,35 @@
+**Corollary 453.2 (uniform all-exponent Gibbs eigenvalue opening at equal $\log4$).**
+Let $L=M=\log2$, so $k=4(\cosh(hL)-1)$, $\alpha=P/(6L)$ and $x=\log(2\delta)$.
+With
+
+$$
+b_* =\frac{h^2-k}{1-k}+\frac1{3L},\qquad
+\frac1{3L}\le b_*\le1-\frac1{3L},
+$$
+
+the least eigenvalue of the coefficient matrix satisfies
+
+$$
+\lambda_{\min}(\mathbf Q/P)=\frac8{25}b_*(1-b_*)x^2+O(|x|^3),
+\tag{453.14}
+$$
+
+uniformly over $1<p<\infty$. At $x=0$ its eigenvalues are $0,2$, with unit kernel vector
+$(1,2\varepsilon)/\sqrt5$. Thus the opening coefficient is uniformly positive.
+
+*Proof.* At zero (453.9) gives
+$\mathbf Q/P=\left(\begin{smallmatrix}8/5&-4\varepsilon/5\\-4\varepsilon/5&2/5\end{smallmatrix}\right)$.
+Here $\mathfrak b(0)=b_*$ and $B_*=3L/2$; the bounds on $\ell$ above give the displayed
+interval, whose endpoints lie strictly between zero and one.
+From (453.11)–(453.12), $\mathscr D=2(1-b_*)x+O(x^2)$,
+$\mathscr T=O(x^2)$ and $J=b_*(1-b_*)x^2+O(|x|^3)$.
+Since $\det(\mathbf Q/P)=W_0W_1J=(16/25)J$ and the other eigenvalue is $2+O(x)$,
+(453.14) follows with exactly the stated factor.
+For uniformity, use $\xi=h^2\in[0,1]$. All numerators in (453.9) are jointly analytic
+in $(\xi,x)$, using the even power series in $h$. At $\xi=1$ the numerator of $F$ vanishes
+identically in $x$, since $e^{-x}(\cosh x+\sinh x)=1$; $1-k$ has a simple zero there.
+Thus the quotient has an analytic extension. The same holds for $F(-x)$ and $\ell$.
+Compactness of $[0,1]$, and the eigenvalue separation $2$ at zero, give one common
+neighborhood and a uniform cubic remainder. The endpoints $\xi=1$ are used only to bound
+the remainder, not to assert an inequality at $p=1$ or $p=\infty$. $\square$
+

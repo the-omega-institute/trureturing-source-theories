@@ -3839,3 +3839,357 @@ the exact-time conjecture. The failed upper reference is an energy
 Hessian obstruction and is not a counterexample to either external claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 453. Global transverse curvature from a coupled ODE at bounded suffix temperature
+
+This append continues §451 at Theory commit `423fdf154f2c6de222acb1a40502c745fe5f18d6`.
+It replaces separate spectral-sector estimates for this transverse class by one proof for every
+faithful diagonal suffix. The physical energy, entropy and prescribed coefficient remain those of
+Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+
+Use ordinary trace, natural logarithms, $1<p<\infty$, $p'=p/(p-1)$, and
+
+$$
+\begin{gathered}
+L,M>0,\quad \cosh M\le2,\quad t=e^L,\quad v=e^M,\quad
+\beta=2\max(L,M),\quad h=|2/p-1|,\quad r=1+h,\quad s=1-h,\quad c=\frac2{1-h^2},\\
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\quad D=d_{2L}\otimes d_{2M},\quad
+e=|0\rangle\langle1|,\quad P_\varepsilon=\operatorname{diag}(1,\varepsilon),\quad
+J_1=e\otimes I,\quad J_2=P_\varepsilon\otimes e,\quad \varepsilon\in\{-1,1\}.
+\end{gathered}
+\tag{453.1}
+$$
+
+The actual inverse temperatures are $2L,2M$; in particular $L,M$ are half of them.
+The sign $\varepsilon=-1$ is literal CAR. Put $q_1=t^{-2}$, $q_2=v^{-2}$, $Q_i=J_iJ_i^*$ and retain exactly
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^2\frac c{1+q_i}
+ \left[\operatorname{Tr}X^2(Q_i+q_i(I-Q_i))
+ -q_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+ -q_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+ \qquad n_X=\operatorname{Tr}X^2,\\
+\alpha&=\alpha_p^*(\beta)=\frac{pp'}\beta
+ \frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\qquad
+\Phi=\mathcal E_p-\alpha\mathcal U.
+\end{aligned}
+\tag{453.2}
+$$
+
+Replacing $2/p-1$ by its absolute value only exchanges the two mixed trace terms.
+For arbitrary $\delta>0$ and independent $w_0,w_1\in\mathbb C$, use the basis $00,01,10,11$ and set
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,t\delta,t),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R_w=|w_0|^2+|w_1|^2,\quad N=(1+t^2)(1+\delta^2),\quad N_w=N+2R_w,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w.
+\end{gathered}
+\tag{453.3}
+$$
+
+For $\sqrt{R_w}<\min(\delta,1)$ the root is positive. The physical weighted compression is exactly
+
+$$
+\begin{gathered}
+G=\frac{\operatorname{diag}(1,t)}{\sqrt{1+t^2}},\quad
+V=\operatorname{Tr}_{U}[(G\otimes I)\sqrt{\rho_{\delta,w}}]
+ =\frac{\sqrt{1+t^2}\operatorname{diag}(\delta,1)}{\sqrt{N_w}},\\
+G\otimes V=B_\delta/\sqrt{N_w},\quad
+m_w=\operatorname{Tr}V^2=N/N_w,\quad
+\tau_\delta=V^2/m_w=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}
+\tag{453.4}
+$$
+
+Indeed the weighted trace kills $H(w)$ exactly. The suffix here is this compressed root suffix,
+whereas the actual marginal has diagonal entries $((1+t^2)\delta^2+2|w_0|^2)/N_w$ and
+$((1+t^2)+2|w_1|^2)/N_w$.
+
+**Theorem 453.1 (all suffix spectra and all real exponents in the exact transverse class).**
+Define
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=cS,\quad
+\Gamma=2L\coth(L/2),\quad W_0=\frac2{1+v^{-2}},\quad W_1=\frac{2v^{-2}}{1+v^{-2}},\\
+x=\log(v\delta),\quad z=\frac{\delta^2}{1+\delta^2},\quad z_0=\frac1{1+v^2},\quad
+F(x)=\frac{1-e^{-x}[k\cosh(hx)+h\sinh(hx)]}{S}.
+\end{gathered}
+\tag{453.5}
+$$
+
+At each fixed $p,L,M,\delta$, the quadratic coefficient of $\Phi(B_\delta+H)-\Phi(B_\delta)$ is
+$w^*\mathbf Qw$, where $\mathbf Q=\mathbf A-\alpha\operatorname{diag}(B_0,B_1)$ and
+
+$$
+\begin{gathered}
+A_{00}=P+PW_0F(x),\quad A_{11}=P+PW_1F(-x),\quad
+A_{01}=A_{10}=-\varepsilon P\sqrt{W_0W_1}\cosh(hx),\\
+B_0=\Gamma+2\log(z/z_0),\qquad B_1=\Gamma+2\log((1-z)/(1-z_0)),\\
+\Phi(B_\delta+H)-\Phi(B_\delta)=w^*\mathbf Qw+O_{p,L,M,\delta}(R_w^2).
+\end{gathered}
+\tag{453.6}
+$$
+
+The real transverse Hessian is twice this quadratic form. It is positive semidefinite for every
+$\delta>0$. It is positive definite unless both $\delta=v^{-1}$ and $L\ge M$.
+In that exceptional case its kernel is exactly the complex line $w_1=\varepsilon v w_0$;
+the coefficient matrix has complex rank one. If $M>L$ it is positive definite also at Gibbs.
+
+*Proof.* First verify the physical expansion. For $T=\operatorname{diag}(1,t)$ and
+$K(w)=\left(\begin{smallmatrix}0&w\\\overline w&0\end{smallmatrix}\right)$, the diagonal quadratic
+and off-diagonal linear coefficients in $(dT+K(w))^a$ are respectively
+$d^{a-2}|w|^2\operatorname{diag}(U_a,V_a)$ and $d^{a-1}L_aK(w)$, where
+
+$$
+U_a=\frac{t^a-1-a(t-1)}{(t-1)^2},\quad
+V_a=\frac{1-t^a+a t^{a-1}(t-1)}{(t-1)^2},\quad L_a=\frac{t^a-1}{t-1}.
+$$
+
+These follow by expanding the eigenvalues $d-|w|^2/[d(t-1)]+O(|w|^4)$ and
+$td+|w|^2/[d(t-1)]+O(|w|^4)$ and their spectral projections. Direct algebra gives
+
+$$
+L_rL_s=S,\qquad U_r+t^sV_r=k+h,\qquad U_s+t^rV_s=k-h,\qquad
+U_r+U_s+t^{-r}V_r+t^{-s}V_s=(1+t^{-2})k.
+\tag{453.7}
+$$
+
+Consequently the first-mode quadratic coefficient is $P$ on each suffix block.
+Writing $A=\delta T+K(w_0)$ and $B=T+K(w_1)$, the second-mode energy is exactly
+
+$$
+\frac c{1+v^{-2}}\left[\operatorname{Tr}A^2+v^{-2}\operatorname{Tr}B^2
+ -v^{-r}\operatorname{Tr}A^sP_\varepsilon B^rP_\varepsilon
+ -v^{-s}\operatorname{Tr}A^rP_\varepsilon B^sP_\varepsilon\right].
+$$
+
+Substitution of (453.7) gives its diagonal coefficients $PW_0F(x),PW_1F(-x)$.
+Its mixed coefficient, multiplying $2\operatorname{Re}(w_0\overline w_1)$, is
+$-2\varepsilon cS\cosh(hx)/[v(1+v^{-2})]$, exactly $A_{01}$ in (453.6).
+For $f(u)=u^2\log u^2$, the coefficient of $|w|^2$ in $\operatorname{Tr}f(dT+K(w))$ is
+
+$$
+\frac{f'(td)-f'(d)}{d(t-1)}=4\log d+\frac{4tL}{t-1}+2.
+$$
+
+If $Z_D=(1+t^2)(1+v^2)$, the coefficients in $\operatorname{Tr}H^2\log D$ are
+$2L-2\log Z_D$ and $2L+4M-2\log Z_D$. The mass correction subtracts $2(\log N+1)$
+from each. This proves $B_0,B_1$. Analyticity at the faithful root and conjugation by
+$\operatorname{diag}(1,1,-1,-1)$, which sends $H$ to $-H$ and preserves both functionals,
+give the quartic remainder, uniformly over the complex unit sphere.
+
+The exact prefix coefficient and its cap comparison are
+
+$$
+\alpha_p^*(2L)=\frac{c[\cosh L-\cosh(hL)]}{2L\sinh L}
+=\frac P\Gamma,\qquad \alpha\le\frac P\Gamma.
+\tag{453.8}
+$$
+
+Indeed $pp'=2c$ gives the identity, and
+
+$$
+\frac1{\alpha_p^*(b)}=\frac b{pp'}
+ \left[\coth\!\left(\frac b{2p}\right)+\coth\!\left(\frac b{2p'}\right)\right]
+$$
+
+is strictly increasing for $b>0$, since $u\coth u$ is strictly increasing there.
+Thus $\kappa=1-\alpha\Gamma/P\ge0$, with $\kappa=0$ exactly when $L\ge M$.
+Divide $\mathbf Q$ by $P$ and apply congruence with
+$\operatorname{diag}(W_0^{-1/2},W_1^{-1/2})$. The result is
+
+$$
+\begin{pmatrix}U&-\varepsilon R\\-\varepsilon R&V\end{pmatrix}
++\kappa\operatorname{diag}(W_0^{-1},W_1^{-1}),\quad
+\begin{cases}
+U=F(x)-\dfrac{2\alpha}{PW_0}\log(z/z_0),\\
+V=F(-x)-\dfrac{2\alpha}{PW_1}\log((1-z)/(1-z_0)),\\
+R=\cosh(hx).
+\end{cases}
+\tag{453.9}
+$$
+
+Here $U(0)=V(0)=R(0)=1$. Put
+
+$$
+\ell=\frac{h^2-k}{S},\quad \sigma=h\sinh(hx),\quad
+g(x)=\frac{4\alpha}{PW_0}\frac{e^x}{1+e^{2x}/v^2},\quad
+\mathfrak b(x)=\ell R(x)+g(x).
+$$
+
+Differentiating $F$ gives $F'=e^{-x}(\sigma-\ell R)$.
+Since $z/(1-z)=e^{2x}/v^2$ and $W_1/W_0=v^{-2}$, the two entropy derivatives pair exactly:
+
+$$
+U'=e^{-x}(\sigma-\mathfrak b),\qquad
+V'=e^x(\sigma+\mathfrak b),\qquad R'=\sigma.
+\tag{453.10}
+$$
+
+We need $0<\mathfrak b<R$. As a function of $\xi=h^2\in[0,1]$,
+$k(\xi)=\sum_{n\ge1}L^{2n}\xi^n/[(2n)!(\cosh L-1)]$ is strictly convex,
+with $k(0)=0$, $k(1)=1$ and $k'(1)=B_*:=\Gamma/4>1$.
+The chord and strict tangent bounds give
+
+$$
+0\le\ell=1-\frac{1-\xi}{1-k(\xi)}<1-\frac1{B_*}\qquad(0\le\xi<1).
+$$
+
+Also $e^x/(1+e^{2x}/v^2)\le v/2$, so (453.8) and the actual suffix bound imply
+
+$$
+0<g(x)\le\frac{\alpha(v+v^{-1})}{P}
+\le\frac{\cosh M}{2B_*}\le\frac1{B_*}.
+$$
+
+Because $R\ge1$, these inequalities prove $0<\mathfrak b<R$ for every real $x$,
+including $h=0$ and the boundary $\cosh M=2$.
+
+Now set $\mathscr T=e^xU+e^{-x}V-2R$ and $\mathscr D=e^xU-e^{-x}V$.
+Equation (453.10) yields
+
+$$
+\mathscr T'=\mathscr D,\quad \mathscr D'=\mathscr T+2(R-\mathfrak b),\quad
+\mathscr T(0)=\mathscr D(0)=0.
+$$
+
+The exact solutions are
+
+$$
+\mathscr T(x)=2\int_0^x\sinh(x-u)[R(u)-\mathfrak b(u)]\,du,\qquad
+\mathscr D(x)=2\int_0^x\cosh(x-u)[R(u)-\mathfrak b(u)]\,du.
+\tag{453.11}
+$$
+
+For $x\ne0$, oriented integration gives $\mathscr T(x)>0$ and
+$\operatorname{sgn}\mathscr D(x)=\operatorname{sgn}x$; this includes negative $x$.
+The determinant $J=UV-R^2$ satisfies
+
+$$
+J'=\sigma\mathscr T+\mathfrak b\mathscr D,\qquad J(0)=0.
+\tag{453.12}
+$$
+
+Since $\sigma$ has the sign of $x$ or vanishes, $J'$ has strictly the sign of $x$.
+Integrating from zero in either direction gives $UV>R^2$ for every $x\ne0$.
+Continuity from $U(0)=V(0)=1$ now gives $U,V>0$ on the whole line.
+Thus the first matrix in (453.9) is positive definite off zero and positive semidefinite at zero.
+At zero the additional diagonal is positive definite if $\kappa>0$.
+If $\kappa=0$, undoing the congruence gives the kernel
+$\sqrt{W_0}w_0=\varepsilon\sqrt{W_1}w_1$, equivalently $w_1=\varepsilon v w_0$.
+This proves every asserted strictness statement. $\square$
+
+At any base where $\lambda_{\min}(\mathbf Q)=\lambda>0$, (453.4), homogeneity and the
+quartic remainder give a genuine strict local excess over the physical compressed suffix:
+for some $0<\eta<\min(\delta,1)/2$ and $0<R_w<\eta^2$,
+
+$$
+\Delta_p(\rho_{\delta,w})\ge m_w\Delta_p^W(\tau_\delta)+\frac{\lambda R_w}{2N_w}
+>m_w\Delta_p^W(\tau_\delta).
+\tag{453.13}
+$$
+
+Here $\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha D(\rho\Vert D)$ and the one-mode
+$\Delta_p^W$ uses $d_{2M}$, the actual suffix jump and the same cap coefficient $\alpha$.
+Indeed $\Phi(B_\delta)=N\Delta_p^W(\tau_\delta)$: the Gibbs prefix has zero energy and
+the signed suffix factor contracts to $\operatorname{Tr}G^2=1$.
+Consequently the exact identity underlying (453.13) is
+$N_w[\Delta_p(\rho_{\delta,w})-m_w\Delta_p^W(\tau_\delta)]
+=\Phi(B_\delta+H)-\Phi(B_\delta)$.
+No uniform perturbation radius is claimed.
+
+**Corollary 453.2 (uniform all-exponent Gibbs eigenvalue opening at equal $\log4$).**
+Let $L=M=\log2$, so $k=4(\cosh(hL)-1)$, $\alpha=P/(6L)$ and $x=\log(2\delta)$.
+With
+
+$$
+b_* =\frac{h^2-k}{1-k}+\frac1{3L},\qquad
+\frac1{3L}\le b_*\le1-\frac1{3L},
+$$
+
+the least eigenvalue of the coefficient matrix satisfies
+
+$$
+\lambda_{\min}(\mathbf Q/P)=\frac8{25}b_*(1-b_*)x^2+O(|x|^3),
+\tag{453.14}
+$$
+
+uniformly over $1<p<\infty$. At $x=0$ its eigenvalues are $0,2$, with unit kernel vector
+$(1,2\varepsilon)/\sqrt5$. Thus the opening coefficient is uniformly positive.
+
+*Proof.* At zero (453.9) gives
+$\mathbf Q/P=\left(\begin{smallmatrix}8/5&-4\varepsilon/5\\-4\varepsilon/5&2/5\end{smallmatrix}\right)$.
+Here $\mathfrak b(0)=b_*$ and $B_*=3L/2$; the bounds on $\ell$ above give the displayed
+interval, whose endpoints lie strictly between zero and one.
+From (453.11)–(453.12), $\mathscr D=2(1-b_*)x+O(x^2)$,
+$\mathscr T=O(x^2)$ and $J=b_*(1-b_*)x^2+O(|x|^3)$.
+Since $\det(\mathbf Q/P)=W_0W_1J=(16/25)J$ and the other eigenvalue is $2+O(x)$,
+(453.14) follows with exactly the stated factor.
+For uniformity, use $\xi=h^2\in[0,1]$. All numerators in (453.9) are jointly analytic
+in $(\xi,x)$, using the even power series in $h$. At $\xi=1$ the numerator of $F$ vanishes
+identically in $x$, since $e^{-x}(\cosh x+\sinh x)=1$; $1-k$ has a simple zero there.
+Thus the quotient has an analytic extension. The same holds for $F(-x)$ and $\ell$.
+Compactness of $[0,1]$, and the eigenvalue separation $2$ at zero, give one common
+neighborhood and a uniform cubic remainder. The endpoints $\xi=1$ are used only to bound
+the remainder, not to assert an inequality at $p=1$ or $p=\infty$. $\square$
+
+**Corollary 453.3 (finite local positivity along the faithful product bases).**
+Under (453.1), for each fixed $p,L,M,\delta$ there is $\eta>0$ such that
+$\Delta_p(\rho_{\delta,w})\ge0$ whenever $R_w<\eta^2$. Equality holds
+exactly at $\delta=v^{-1}$ and $w=0$.
+
+*Proof.* The one-mode sharp inequality of Wu v1 Theorem 3.1 and the
+coefficient ordering (453.8) give $\Delta_p^W(\tau_\delta)\ge0$.
+The strict one-mode equality criterion gives a positive suffix deficit
+when $\delta\ne v^{-1}$. For this criterion use (153.3) of the signed
+cold spectral transfer [Continuation III](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#153-the-physical-real-power-energy-and-signed-marginals).
+Thus (453.13) covers every base with a positive definite Hessian.
+The remaining base is exactly $B_\delta^2/N=D$. Given a faithful density
+$\rho$ near $D$, define
+$X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$. This tends to $I$ at $D$.
+After dividing by $\operatorname{Tr}(D X_\rho)$, it satisfies the
+Gibbs-centered section of the previously established [Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes).
+The diagonal sign conjugation in (15.2) commutes with $D$ and
+preserves this section and the operator norm, so the same theorem
+applies to (453.2). Homogeneity and the normalization
+$(D^{1/(2p)}X_\rho D^{1/(2p)})^p=\rho$ give a strictly positive
+deficit for $\rho\ne D$. In (453.3), a nonzero $w$ gives a nondiagonal
+positive root and hence cannot give $D$. The Gibbs state has zero
+energy and entropy. $\square$
+
+**Zero-temperature continuation.** The positive-temperature theorem implies positive semidefiniteness
+also for $L=0$ or $M=0$ with $L,M\ge0$ and $\cosh M\le2$, at each fixed $p,\delta$.
+To verify this, approximate those parameters by positive ones within the same suffix bound.
+The roots $B_\delta$ remain faithful, so the original matrix-power functionals and their root
+Hessians are continuous in the parameters. The coefficient has the continuous value
+$\alpha_p^*(0)=1/2$; equivalently $k\to h^2$, $P\to2$, $\Gamma\to4$ as $L\to0$.
+The closed cone of positive semidefinite matrices gives the stated continuation.
+This paragraph asserts no additional endpoint strictness.
+
+**Sources and remaining scope.** The ODE construction and unequal-temperature expansion come from
+the supplied `wu-global-suffix-ode.txt`; `wu-global-direct-replay.txt` supplies the owner's independent
+physical matrix-power checks. The equal-temperature opening was proposed in
+`wu-uniform-suffix-sectors.txt`, §1. This append reconstructs their complete ordinary proofs and
+checks the physical coefficients independently; the separate spectral-sector arguments are not
+premises. Wu retains credit for the signed-spin model, functionals, sharp coefficient, one-mode
+theorem and original conjecture. These new deductions are repo-derived, with no exhaustive
+literature-priority assertion and no Lean/kernel or frozen-status claim.
+
+The theorem covers exactly the two independent complex coherences in (453.3), every faithful
+diagonal suffix ratio, arbitrary positive prefix temperature and the stated suffix bound, for either
+literal sign. The finite local coverage includes the Gibbs base by Corollary 453.3.
+The universal premise (3.54) in Wu v1 Remark 3.15 still requires every finite signed-spin system,
+every sign pattern, every admissible collection $1\le\mu_j^4\le e^\beta$, every real exponent
+$1<p<\infty$ and every positive invertible observable, with exactly (3.55).
+The remark explicitly says that a one-qubit proof is insufficient for arbitrary signs.
+Other transverse directions, unrestricted suffix temperatures and arbitrary dimensions remain
+outside this proof; that universal inequality and Conjecture 3.14's general exact-time criterion
+remain outstanding here. The crossing-two and tracial cases already proved in v1 retain their scope.
+
+## 追加锚（本行以下为增补区）

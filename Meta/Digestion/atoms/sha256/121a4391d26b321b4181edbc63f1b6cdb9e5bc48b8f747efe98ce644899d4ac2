@@ -1,0 +1,20 @@
+**Sources and remaining scope.** The ODE construction and unequal-temperature expansion come from
+the supplied `wu-global-suffix-ode.txt`; `wu-global-direct-replay.txt` supplies the owner's independent
+physical matrix-power checks. The equal-temperature opening was proposed in
+`wu-uniform-suffix-sectors.txt`, §1. This append reconstructs their complete ordinary proofs and
+checks the physical coefficients independently; the separate spectral-sector arguments are not
+premises. Wu retains credit for the signed-spin model, functionals, sharp coefficient, one-mode
+theorem and original conjecture. These new deductions are repo-derived, with no exhaustive
+literature-priority assertion and no Lean/kernel or frozen-status claim.
+
+The theorem covers exactly the two independent complex coherences in (453.3), every faithful
+diagonal suffix ratio, arbitrary positive prefix temperature and the stated suffix bound, for either
+literal sign. The finite local coverage includes the Gibbs base by Corollary 453.3.
+The universal premise (3.54) in Wu v1 Remark 3.15 still requires every finite signed-spin system,
+every sign pattern, every admissible collection $1\le\mu_j^4\le e^\beta$, every real exponent
+$1<p<\infty$ and every positive invertible observable, with exactly (3.55).
+The remark explicitly says that a one-qubit proof is insufficient for arbitrary signs.
+Other transverse directions, unrestricted suffix temperatures and arbitrary dimensions remain
+outside this proof; that universal inequality and Conjecture 3.14's general exact-time criterion
+remain outstanding here. The crossing-two and tracial cases already proved in v1 retain their scope.
+

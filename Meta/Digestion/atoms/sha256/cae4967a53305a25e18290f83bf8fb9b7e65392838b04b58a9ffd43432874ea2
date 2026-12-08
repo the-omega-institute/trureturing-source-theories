@@ -1,0 +1,70 @@
+## 453. Global transverse curvature from a coupled ODE at bounded suffix temperature
+
+This append continues §451 at Theory commit `423fdf154f2c6de222acb1a40502c745fe5f18d6`.
+It replaces separate spectral-sector estimates for this transverse class by one proof for every
+faithful diagonal suffix. The physical energy, entropy and prescribed coefficient remain those of
+Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54).
+
+Use ordinary trace, natural logarithms, $1<p<\infty$, $p'=p/(p-1)$, and
+
+$$
+\begin{gathered}
+L,M>0,\quad \cosh M\le2,\quad t=e^L,\quad v=e^M,\quad
+\beta=2\max(L,M),\quad h=|2/p-1|,\quad r=1+h,\quad s=1-h,\quad c=\frac2{1-h^2},\\
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\quad D=d_{2L}\otimes d_{2M},\quad
+e=|0\rangle\langle1|,\quad P_\varepsilon=\operatorname{diag}(1,\varepsilon),\quad
+J_1=e\otimes I,\quad J_2=P_\varepsilon\otimes e,\quad \varepsilon\in\{-1,1\}.
+\end{gathered}
+\tag{453.1}
+$$
+
+The actual inverse temperatures are $2L,2M$; in particular $L,M$ are half of them.
+The sign $\varepsilon=-1$ is literal CAR. Put $q_1=t^{-2}$, $q_2=v^{-2}$, $Q_i=J_iJ_i^*$ and retain exactly
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_{i=1}^2\frac c{1+q_i}
+ \left[\operatorname{Tr}X^2(Q_i+q_i(I-Q_i))
+ -q_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^*
+ -q_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^*\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+ \qquad n_X=\operatorname{Tr}X^2,\\
+\alpha&=\alpha_p^*(\beta)=\frac{pp'}\beta
+ \frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\qquad
+\Phi=\mathcal E_p-\alpha\mathcal U.
+\end{aligned}
+\tag{453.2}
+$$
+
+Replacing $2/p-1$ by its absolute value only exchanges the two mixed trace terms.
+For arbitrary $\delta>0$ and independent $w_0,w_1\in\mathbb C$, use the basis $00,01,10,11$ and set
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,t\delta,t),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R_w=|w_0|^2+|w_1|^2,\quad N=(1+t^2)(1+\delta^2),\quad N_w=N+2R_w,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w.
+\end{gathered}
+\tag{453.3}
+$$
+
+For $\sqrt{R_w}<\min(\delta,1)$ the root is positive. The physical weighted compression is exactly
+
+$$
+\begin{gathered}
+G=\frac{\operatorname{diag}(1,t)}{\sqrt{1+t^2}},\quad
+V=\operatorname{Tr}_{U}[(G\otimes I)\sqrt{\rho_{\delta,w}}]
+ =\frac{\sqrt{1+t^2}\operatorname{diag}(\delta,1)}{\sqrt{N_w}},\\
+G\otimes V=B_\delta/\sqrt{N_w},\quad
+m_w=\operatorname{Tr}V^2=N/N_w,\quad
+\tau_\delta=V^2/m_w=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}
+\tag{453.4}
+$$
+
+Indeed the weighted trace kills $H(w)$ exactly. The suffix here is this compressed root suffix,
+whereas the actual marginal has diagonal entries $((1+t^2)\delta^2+2|w_0|^2)/N_w$ and
+$((1+t^2)+2|w_1|^2)/N_w$.
+
