@@ -1176,3 +1176,244 @@ For the upper bound one may add a positive scalar identity to both ordered matri
 Apply Theorem 924.1 with the chosen degree $j$ to each $B_\epsilon$. For the fixed finite source and reference dimensions pass to a subsequence with constant compressed dimension. The environmental CPTP compressors and isometric environmental decoders have a convergent subsequence by compactness of the trace-preserving Choi matrices and of the finite-dimensional isometries. For a finite family use the common pair from the theorem and the same subsequence for every label. The limiting maps preserve the exact retained marginals. Lower semicontinuity at the compressed pair gives $\Delta'\le\liminf_{\epsilon\to0}\Delta_\epsilon'\le\Delta$ and hence support. The ordinary Petz return is continuous at these references since $Q$ is fixed and faithful and the matrix square root is continuous. Passing to the limit in the decoded residual estimate proves the assertion, and the strict-margin conclusion follows with the same choices of $j$ and $r$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 925. Conditional environmental decision risks at a prescribed physical loss
+
+This section uses §§922–924 of Continuation XII at Theory revision `cfbea3e620b1cfbe3062d052ee05adeb12c833e9`. All logarithms are natural. The loss is the actual relative-entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$ of that chart.
+
+**Theorem 925.1 (Conditional label risk and two exact physical calibrations).** Let $c=1-r>0$, let $D_H,D_L$ be the main environmental density operators in §924 on an arbitrary common finite-dimensional space, and put $\beta=|(\sqrt P)_{HL}|^2>0$. Define the equal-prior conditional experiment by choosing one retained label $H$ or $L$ with probability $1/2$ and supplying $N$ independent copies of its main environmental state $D_H$ or $D_L$. Its minimum average error is
+$$
+ e_N=\frac12\left(1-\frac12\|D_H^{\otimes N}-D_L^{\otimes N}\|_1\right).
+$$
+For every physical supported source in §924,
+$$
+ e_N\ge\frac{1-\sqrt{1-\left(1-\frac{\Delta}{2c\beta}\right)_+^{2N}}}{2},
+ \qquad x_+=\max\{x,0\}.
+$$
+This includes singular main conditionals with fixed retained reference marginal and finite supported loss. Equal priors specify this decision problem independently of the physical reference frequencies $Q_{HH},Q_{LL}$.
+
+There are two families realizing the following further assertions. Fix $0<a<1$, fix small $r=s>0$, and set
+$$
+ P=\frac{I+aX}{2},\qquad Q=\frac{\operatorname{diag}(1,s)}{1+s},\qquad c=1-r,
+$$
+where $X=|H\rangle\langle L|+|L\rangle\langle H|$. Both families have a two-dimensional main environment, one additional tail flag, zero reference and source bridges, and the common matched product tail $A_T=rP$, $B_T=rQ$. Their retained marginals are exactly $P,Q$. Their sources are positive definite on the corresponding actual reference supports. In each family choose the source that minimizes the physical loss subject to these data and to main source marginal $P$.
+
+For the smooth family take $0<t<1$ and
+$$
+ D_H=\operatorname{diag}\left(\frac{1+t}{2},\frac{1-t}{2}\right),\qquad
+ D_L=\operatorname{diag}\left(\frac{1-t}{2},\frac{1+t}{2}\right).
+$$
+Its unique minimizing main source is an equal mixture, over the two environmental flags, of retained qubit states with Bloch vectors $(a,0,b)$ and $(a,0,-b)$. Here $b\in(0,\sqrt{1-a^2})$ is the unique solution of
+$$
+ \frac{b\operatorname{atanh}\sqrt{a^2+b^2}}{\sqrt{a^2+b^2}}
+ =\operatorname{atanh}t.
+$$
+Writing its loss as $\Delta=c f_a(t)$ gives
+$$
+ f_a(t)=\kappa_a t^2+O(t^4),\qquad
+ \kappa_a=\frac{1-a/\operatorname{atanh}a}{2}>0.
+$$
+Measurement of each environmental flag followed by majority rule, with a fair randomized decision on ties, attains $e_N$. Whenever $t=t_N\to0$ and $N\Delta/c\to\tau\in(0,\infty)$,
+$$
+ e_N\longrightarrow\Phi\left(-\sqrt{\tau/\kappa_a}\right),
+$$
+where $\Phi$ is the standard normal distribution function.
+
+For the rare family take $0<\varepsilon<1$ and
+$$
+ D_H=\operatorname{diag}(1,0),\qquad
+ D_L=\operatorname{diag}(1-\varepsilon,\varepsilon).
+$$
+The unique minimizing main source has common-flag block $P-w|L\rangle\langle L|$ and rare-flag block $w|L\rangle\langle L|$, with
+$$
+ w=\varepsilon k+O(\varepsilon^2),\qquad
+ k=\exp\langle L|\log P|L\rangle=\frac{\sqrt{1-a^2}}2.
+$$
+Its loss $\Delta=c g_a(\varepsilon)$ satisfies
+$$
+ g_a(\varepsilon)=\rho_a\varepsilon+O(\varepsilon^2),\qquad
+ \rho_a=\frac{1-\sqrt{1-a^2}}2>0.
+$$
+The decision that reports $L$ upon observing any rare flag and reports $H$ otherwise attains
+$$
+ e_N=\frac{(1-\varepsilon)^N}{2}.
+$$
+Whenever $\varepsilon=\varepsilon_N\to0$ and $N\Delta/c\to\tau\in(0,\infty)$,
+$$
+ e_N\longrightarrow\frac12\exp(-\tau/\rho_a).
+$$
+For every sufficiently small fixed $\tau>0$ and every sufficiently large integer $N$, the two parameters can be calibrated to exactly the same physical loss $\Delta=c\tau/N$. Their risks have different limits. The same fixed six-dimensional joint space also supplies calibrations with exactly $N\Delta=1$ and explicit optimal readouts. These conclusions hold with fixed small $r=s$, and along $r=s\to0$ with the corresponding mass $c=1-r$.
+
+*Proof.* Write $\alpha=\operatorname{Tr}(\sqrt{D_H}\sqrt{D_L})$. The main commutator estimate proved in §924 gives
+$$
+ \begin{aligned}
+ \Delta&\ge\frac c2\|[\widehat D^{1/2},(P\otimes I)^{1/2}]\|_2^2\\
+ &=c\beta\|\sqrt{D_H}-\sqrt{D_L}\|_2^2
+ =2c\beta(1-\alpha).
+ \end{aligned}
+$$
+Indeed the two off-diagonal retained blocks of the commutator are scalar multiples of the difference of the environmental roots, and their squared norms add. The diagonal blocks vanish. Consequently $\alpha\ge(1-\Delta/(2c\beta))_+$. For root fidelity $F_*(U,V)=\|\sqrt U\sqrt V\|_1$, the trace-norm bound on the trace gives $F_*(D_H,D_L)\ge\alpha$. Root fidelity is multiplicative under tensor products. The upper trace-distance bound of Fuchs–van de Graaf therefore gives
+$$
+ \frac12\|D_H^{\otimes N}-D_L^{\otimes N}\|_1
+ \le\sqrt{1-F_*(D_H,D_L)^{2N}}
+ \le\sqrt{1-(1-\Delta/(2c\beta))_+^{2N}}.
+$$
+The equal-prior Helstrom formula proves the claimed lower bound.
+
+For singular conditionals use precisely the faithful regularization of Corollary 924.2. Keep the source $A$ fixed and supported, keep $P,Q,c$ fixed, and replace $B$ by $B_\eta=(1-\eta)B+\eta B_*$ with faithful product main conditionals in $B_*$, the same tail, and zero bridges. The main conditionals become $(1-\eta)D_\nu+\eta D_*$. Lower semicontinuity and $B_\eta\ge(1-\eta)B$ imply
+$$
+ D(A\Vert B)\le\liminf_{\eta\downarrow0}D(A\Vert B_\eta)
+ \le\limsup_{\eta\downarrow0}D(A\Vert B_\eta)
+ \le D(A\Vert B),
+$$
+since $D(A\Vert B_\eta)\le D(A\Vert B)-\log(1-\eta)$. Thus $\Delta_\eta\to\Delta$. Continuity of finite-dimensional square roots, tensor products and trace norms passes the estimate to the endpoint. The limit here is at each fixed $N$.
+
+We now verify the two physical constructions and the constrained minima. Write $q_H=1/(1+s)$ and $q_L=s/(1+s)$. On the orthogonal main and tail environment spaces set
+$$
+ B=c\left(q_H|H\rangle\langle H|\otimes D_H
+          +q_L|L\rangle\langle L|\otimes D_L\right)\oplus rQ,
+ \qquad A=c\rho\oplus rP,
+ \qquad \operatorname{Tr}_E\rho=P.
+$$
+The trace of each conditional is one. Hence both displayed joint states have trace one and retained marginals $Q,P$, respectively. Their main masses are $c$ and their tail masses are $r$. The physical $H=(1+s)B$ has main block $c\operatorname{diag}(D_H,sD_L)$ and tail $r\operatorname{diag}(1,s)$, as required. Direct-sum relative entropy and cancellation of the retained $\log Q$ term give the exact identity
+$$
+ \frac{\Delta}{c}
+ =\operatorname{Tr}\rho\log\rho
+   -\operatorname{Tr}\rho\log\widehat D
+   -\operatorname{Tr}P\log P,
+ \qquad \widehat D=\operatorname{diag}(D_H,D_L).
+$$
+The product tail contributes exactly zero loss. This identity shows that the constrained main Gibbs loss is independent of $Q$ for these sources. In the singular case logarithms are evaluated on the actual reference support.
+
+Both references are diagonal in the environmental flags. Dephasing the source in those flags preserves its retained marginal and cannot increase its relative entropy to $B$. Thus the minimization reduces to positive retained blocks $R_0,R_1$ with $R_0+R_1=P$. Strict convexity of $\operatorname{Tr}\rho\log\rho$ on the allowed support implies uniqueness. It also shows that a source with flag coherence cannot furnish a further minimizer, since equality in the dephasing entropy inequality forces flag diagonality.
+
+For the smooth family the reduced objective is invariant under swapping the flags and conjugating each retained block by $X$. This follows from the displayed cancellation identity even though $Q$ generally has unequal diagonal entries. Average over that symmetry. Uniqueness makes the minimizing blocks invariant, so $R_1=XR_0X$ and each block has trace $1/2$. Complex conjugation in the chosen real basis is another symmetry. Averaging with it sets the retained $Y$ coordinate to zero. The constraint then forces
+$$
+ R_0=\frac12\sigma_b,\qquad R_1=\frac12\sigma_{-b},\qquad
+ \sigma_b=\frac{I+aX+bZ}{2},\qquad
+ Z=|H\rangle\langle H|-|L\rangle\langle L|.
+$$
+Define
+$$
+ h(v)=\frac{1+v}{2}\log\frac{1+v}{2}
+      +\frac{1-v}{2}\log\frac{1-v}{2},\qquad
+ R=\sqrt{a^2+b^2}.
+$$
+The exact scalar objective, including all normalization constants, is
+$$
+ F_a(b,t)=h(R)-h(a)-\frac12\log(1-t^2)-b\operatorname{atanh}t,
+ \qquad |b|\le\sqrt{1-a^2}.
+$$
+Its derivative is $b\operatorname{atanh}R/R-\operatorname{atanh}t$. The derivative of its first term is strictly positive, as follows from $h'(R)=\operatorname{atanh}R$, $h''(R)=1/(1-R^2)$ and $a>0$. The objective is strictly convex. At $b=0$ its derivative is negative, and at the positive endpoint its one-sided derivative is $+\infty$. Hence the unique stationary point stated in the theorem is the global minimum and is strictly interior. In particular both $\sigma_b$ and $\sigma_{-b}$ are faithful. The implicit function theorem at $(b,t)=(0,0)$ gives
+$$
+ b=\frac{a}{\operatorname{atanh}a}t+O(t^3).
+$$
+Substitution into $F_a$ proves $f_a(t)=\kappa_a t^2+O(t^4)$. The minimum is even and analytic near zero, and
+$$
+ f_a'(t)=\frac{t-b}{1-t^2}=2\kappa_a t+O(t^3)>0
+$$
+for small positive $t$.
+
+The smooth conditional states commute. Measuring their common eigenbasis preserves their entire likelihood ratio, so it attains the quantum Helstrom optimum. If $K$ counts the first flag, its likelihood ratio is $((1+t)/(1-t))^{2K-N}$. Thus majority rule with randomized ties is optimal and
+$$
+ e_N=\Pr\{K<N/2\}+\frac12\Pr\{K=N/2\},
+ \qquad K\sim\operatorname{Bin}\left(N,\frac{1+t}{2}\right).
+$$
+Under the stated scaling $Nt^2\to\tau/\kappa_a$. The Lindeberg central limit theorem applies to this triangular array of independent Bernoulli variables. Their success probabilities tend to $1/2$, their total variance is asymptotic to $N/4$, and the centered summands are bounded. The standardized threshold tends to $-\sqrt{\tau/\kappa_a}$. A binomial point mass is $O(N^{-1/2})$ uniformly when the success probability stays in a compact subset of $(0,1)$, by Stirling's formula. Thus the randomized tie contribution tends to zero and the asserted normal limit follows.
+
+For the rare family the supported rare-flag block has the form $wE$, where $E=|L\rangle\langle L|$. The common-flag block must then be $S(w)=P-wE$. Positivity gives the exact feasible interval
+$$
+ 0\le w\le W=\frac{1-a^2}{2},\qquad
+ \det S(w)=\frac{1-a^2}{4}-\frac w2.
+$$
+The exact scalar constrained relative entropy after the retained cancellation is
+$$
+ G_a(w,\varepsilon)
+ =\operatorname{Tr}S(w)\log S(w)+w\log w-\operatorname{Tr}P\log P
+  -\left(\frac12-w\right)\log(1-\varepsilon)-w\log\varepsilon.
+$$
+Here $0\log0=0$. For $0<w<W$ differentiation gives
+$$
+ \begin{aligned}
+ \partial_wG_a
+ &=\log\frac{w(1-\varepsilon)}{\varepsilon}
+      -\langle L|\log S(w)|L\rangle,\\
+ \partial_w^2G_a
+ &=\frac1w+\langle L|\mathrm D\log_{S(w)}[E]|L\rangle>0.
+ \end{aligned}
+$$
+The second term is nonnegative because
+$$
+ \langle L|\mathrm D\log_S[E]|L\rangle
+ =\int_0^\infty\langle L|(S+uI)^{-1}|L\rangle^2\,du\ge0.
+$$
+At $w\downarrow0$ the first derivative tends to $-\infty$. At $w\uparrow W$ the least eigenvalue of $S(w)$ tends to zero, and its kernel at $W$ has nonzero overlap with $|L\rangle$. Consequently $\langle L|\log S(w)|L\rangle\to-\infty$ and the derivative tends to $+\infty$. There is exactly one minimizer in $(0,W)$, with stationarity equation
+$$
+ w=\frac{\varepsilon}{1-\varepsilon}
+       \exp\langle L|\log(P-wE)|L\rangle.
+$$
+This proves global optimality and excludes both boundary candidates. The implicit function theorem for this last equation at $(w,\varepsilon)=(0,0)$ yields $w=k\varepsilon+O(\varepsilon^2)$. The eigenvalues of $P$ are $(1+a)/2,(1-a)/2$, and $|L\rangle$ has equal squared overlap with their eigenvectors. Hence $k=\sqrt{1-a^2}/2$.
+
+For completeness the terms of first order in the exact objective are
+$$
+ \begin{aligned}
+ \operatorname{Tr}S(w)\log S(w)
+ &=\operatorname{Tr}P\log P-w(\log k+1)+O(w^2),\\
+ G_a(w,\varepsilon)
+ &=\frac{\varepsilon}{2}-w(\log k+1)
+        +w\log(w/\varepsilon)+O(\varepsilon^2)
+ \quad\text{when }w=k\varepsilon+O(\varepsilon^2).
+ \end{aligned}
+$$
+Thus $g_a(\varepsilon)=\rho_a\varepsilon+O(\varepsilon^2)$. At the minimizer the envelope derivative is
+$$
+ g_a'(\varepsilon)
+ =\frac{1/2-w}{1-\varepsilon}-\frac{w}{\varepsilon}
+ =\rho_a+O(\varepsilon)>0
+$$
+for sufficiently small positive $\varepsilon$. The minimizing $S(w)$ is positive definite and $w>0$, so the source is faithful on the three-dimensional main reference support. The tail $rP$ is faithful as well.
+
+In the rare conditional experiment, $H$ always emits the common flag. A rare flag certifies $L$. On the all-common string the likelihood under $H$ is one and under $L$ is $(1-\varepsilon)^N$, so the optimal decision there is $H$. The exact risk and its exponential limit follow. This likelihood calculation also proves optimality among all collective quantum measurements, since both density operators are diagonal.
+
+The two local strict monotonicity results allow exact calibration. For each fixed $\tau>0$ and all sufficiently large $N$, define the unique small positive parameters by
+$$
+ f_a(t_N)=g_a(\varepsilon_N)=\frac{\tau}{N}.
+$$
+These are explicit scalar prescriptions for the physical states and their minimizing sources. They give exactly equal $N\Delta=c\tau$ at every such $N$. The two limiting risks have the small-$\tau$ expansions
+$$
+ \begin{aligned}
+ \Phi(-\sqrt{\tau/\kappa_a})
+ &=\frac12-\frac{\sqrt\tau}{\sqrt{2\pi\kappa_a}}+O(\tau^{3/2}),\\
+ \frac12e^{-\tau/\rho_a}
+ &=\frac12-\frac{\tau}{2\rho_a}+O(\tau^2).
+ \end{aligned}
+$$
+They therefore differ for all sufficiently small positive $\tau$. Convergence makes the finite-$N$ risks unequal for all sufficiently large $N$ at that exact common loss.
+
+One can also exhibit a fixed physical choice at the threshold itself. Take $a=3/5$ and $r=s=1/100$, so $c=99/100$, $\rho_a=1/10$, and $\kappa_a=(1-3/(5\log2))/2$. For all sufficiently large integers $N$, calibrate
+$$
+ f_a(t_N)=g_a(\varepsilon_N)=\frac1{cN}.
+$$
+Both physical losses are then exactly $\Delta=1/N$. The joint dimension stays $2(2+1)=6$. The explicit majority and rare-flag readouts above have limiting risks
+$$
+ \Phi\left(-\frac1{\sqrt{c\kappa_a}}\right),\qquad
+ \frac12e^{-1/(c\rho_a)}.
+$$
+These are unequal even at this threshold. For example, put $z=1/\sqrt{c\kappa_a}$. The elementary Mills bounds
+$$
+ \frac{z}{1+z^2}\frac{e^{-z^2/2}}{\sqrt{2\pi}}
+ <\Phi(-z)<\frac1z\frac{e^{-z^2/2}}{\sqrt{2\pi}}
+$$
+give the conservative disjoint enclosures
+$$
+ 5.2\times10^{-5}
+ <\Phi(-z)<5.7\times10^{-5},\qquad
+ 2.0\times10^{-5}<\frac12e^{-1000/99}<2.1\times10^{-5}.
+$$
+The enclosures follow by substituting $0.69314<\log2<0.69315$ in those elementary bounds. Thus sufficiently large finite-$N$ instances at the identical threshold have distinct risks, and both optimal decisions are observed by measuring the displayed environmental flags. All normalizations, minimizers and scalar losses above are independent of $s$ after the retained cancellation. They remain valid for fixed small $r=s$, or for $r=s\to0$ with calibration by the current value of $c$. In the latter case $c\to1$. $\square$
+
+The fidelity inequality used here is the standard Fuchs–van de Graaf inequality, with the root-fidelity convention made explicit above. See C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states,” IEEE Transactions on Information Theory 45 (1999), 1216–1227, doi:10.1109/18.761271. The probability limit uses the classical Lindeberg central limit theorem for bounded independent triangular arrays and the elementary binomial point-mass estimate from Stirling's formula. These standard inputs are applied to the conditional environmental experiment specified in the theorem. 
+
+The scope is the equal-prior label decision from independent copies of the two main conditional states. The physical retained reference weights remain $Q$, and the exact examples constrain the normalized main source marginal to $P$. A comparison of full physical marginal experiments, a different prior, tail-sampling protocols, and correlated repeated preparations each require their own decision analysis. The universal bound supplies a lower bound on this conditional risk. The two calibrated families establish that the scalar $N\Delta$ alone does not determine its exact value. All assertions in this section are finite-dimensional mathematical statements with the limiting regimes specified above.
+
+## 追加锚（本行以下为增补区）

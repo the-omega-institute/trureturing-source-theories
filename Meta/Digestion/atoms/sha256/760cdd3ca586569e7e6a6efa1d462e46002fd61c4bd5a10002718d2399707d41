@@ -1,0 +1,4 @@
+## 925. Conditional environmental decision risks at a prescribed physical loss
+
+This section uses §§922–924 of Continuation XII at Theory revision `cfbea3e620b1cfbe3062d052ee05adeb12c833e9`. All logarithms are natural. The loss is the actual relative-entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$ of that chart.
+
