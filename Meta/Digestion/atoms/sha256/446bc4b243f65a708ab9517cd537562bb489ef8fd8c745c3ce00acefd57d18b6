@@ -1,0 +1,101 @@
+**Proposition 984.3 (A rational obstruction to the symmetric choice).**
+In retained-first order take
+
+$$
+q=1/100,\quad \tau=I_E/2,\quad E=\mathbb C^2,\qquad
+B=\operatorname{diag}(3,1,197,199)/400,\qquad
+T=\sigma_x\otimes\operatorname{diag}(1,-1).
+\tag{984.12}
+$$
+
+These are faithful physical reference data with both actual marginals
+in (984.1), and $`T=T^*`$, $T^2=I$. Direct calculation gives
+
+$$
+\begin{gathered}
+H_{\rm loss}=\operatorname{diag}(d_L,d_H),\quad
+F_T=\begin{pmatrix}0&f\\f&0\end{pmatrix},\\
+d_L=\tfrac12\log(4/3),\quad
+d_H=\tfrac12\log(39204/39203),\quad
+f=\frac{\sqrt{591}-\sqrt{199}}{12\sqrt{11}}.
+\end{gathered}
+\tag{984.13}
+$$
+
+The symmetric specialization of (984.5) is equivalent to
+$H_{\rm loss}\succeq F_T^2/4$ and fails here. Nevertheless coefficient
+four holds for every source in this same reference, and an admissible
+nonsymmetric certificate exists for the displayed $T$.
+
+*Proof.* The actual marginal sums in (984.12) are immediate. The
+conditional environmental densities are
+$C_L=\operatorname{diag}(3,1)/4$ and
+$C_H=\operatorname{diag}(197,199)/396$; these give (984.13).
+The sign failure has the rational certificates
+
+$$
+\sqrt{591}>24,\quad\sqrt{199}<15,\quad\sqrt{11}<10/3,
+\quad f>9/40>1/5,\qquad
+d_H<\frac1{2\cdot39203}<\frac1{10000}<\frac{f^2}{4}.
+\tag{984.14}
+$$
+
+Here $\log(1+x)<x$ proves the logarithmic bound. In contrast, take
+$\Gamma_T=\bigl(\begin{smallmatrix}0&\sqrt{qh}f\\0&0\end{smallmatrix}\bigr)$.
+Its Schur complement is $\operatorname{diag}(q(d_L-f^2),h d_H)>0$:
+$\log(1+x)>x/(1+x)$ gives $d_L>1/8$, while
+$\sqrt{591}<25$, $\sqrt{199}>14$ give $f^2<121/1584<1/8$.
+
+To certify coefficient four for all sources here, it suffices to prove
+the following retained-block diagonal fact. If $[B,Q\otimes I_E]=0$,
+write $B=\operatorname{diag}(qC_L,hC_H)$, where both $C_j$ are densities
+and $\tau=qC_L+hC_H$. For arbitrary, possibly coherent mixed $P$, put
+$U=\sqrt P\otimes\sqrt\tau$ and
+$V=\sqrt B(Q^{-1/2}\sqrt P\otimes I_E)$. Then $`UU^*=A`$, $`VV^*=R`$,
+both Hilbert–Schmidt norms are one, and direct multiplication yields
+
+$$
+\Delta=\sum_{j=L,H}p_jD(\tau\Vert C_j),\qquad
+\|V-U\|_2^2=\sum_{j=L,H}p_j\|\sqrt{C_j}-\sqrt\tau\|_2^2,
+\qquad \mathfrak e^2\le4\|V-U\|_2^2\le4\Delta.
+\tag{984.15}
+$$
+
+For the last inequality, spectral probabilities
+$r_a|\langle u_a,v_b\rangle|^2$ and Jensen's inequality give
+$D(\rho\Vert\sigma)\ge-2\log\operatorname{Tr}(\sqrt\rho\sqrt\sigma)
+\ge\|\sqrt\rho-\sqrt\sigma\|_2^2$.
+Schatten Hölder gives $\mathfrak e\le2\|V-U\|_2$.
+Restriction and limits cover supported singular data of finite loss.
+This subclass proof permits coherent $P$ and certifies the obstruction
+in its own family. The unrestricted upper endpoint in Theorem 982.1
+remains open; no reduction of a general off-diagonal $B$ is supplied.
+$\square$
+
+The obstruction also persists in the critical coherent window. Indeed,
+for $q\downarrow0$ take
+
+$$
+B_q=\operatorname{diag}(3q/4,q/4,1/2-3q/4,1/2-q/4),\quad
+p=\frac{4q}{1+4q},\quad\psi=(\sqrt p,\sqrt{1-p})^{\mathsf T}.
+\tag{984.16}
+$$
+
+The marginals are $Q,I_E/2$. With $d_L$ as above,
+$d_H(q)=-\tfrac12\log(1-q^2/(4h^2))\sim q^2/8$ and
+$\Delta=p d_L+(1-p)d_H(q)\sim4qd_L$.
+For the same $T$, the off-diagonal entry of $F_T$ tends to
+$f_0=(\sqrt6-\sqrt2)/4>0$, so the symmetric requirement still fails.
+In each environmental flag the
+trace residual has off-diagonal entry
+$\sqrt{p(1-p)}(\sqrt{(C_L)_l(C_H)_l}-1/2)$ and diagonal entries $O(q)$.
+The two limiting off-diagonal coefficients have absolute sum $f_0$;
+hence $\mathfrak e\sim2\sqrt p f_0$ and
+$\mathfrak e^2/\Delta\to(2-\sqrt3)/d_L<4$.
+The strict inequality also follows from $2-\sqrt3<1/2<4d_L$.
+Tensoring all environmental data with any finite density preserves
+loss and trace error, allowing arbitrarily small positive spectator
+eigenvalues. This is a failure of a stronger certificate choice, not
+a physical trace witness above four. Unlike Proposition 983.3,
+whose source is $\Pi_L$, (984.16) has $p_L\sim4q$ and a coherent source.
+

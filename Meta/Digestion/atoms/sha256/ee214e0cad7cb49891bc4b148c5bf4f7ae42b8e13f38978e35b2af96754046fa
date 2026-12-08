@@ -1,0 +1,30 @@
+## 984. Exact physical Schur duality and the critical classical-flag boundary
+
+This section extends XV §§980–983 at Theory pin
+`4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`, without changing earlier claims.
+Theorem 982.1 gives $4\le C_{\rm pair}<6$. Corollary 983.2 confines
+a persistent excess above four in retained spectral collapse to coherent
+sources with $p_L=O(q_L)$ and loss $\Delta=O(q_L)$; it does not decide
+that boundary. We give an exact finite certificate equivalence, an
+obstruction to its symmetric specialization, and a coefficient-four
+theorem on a specified classical-flag part of the boundary.
+
+Use natural logarithms, ordinary traces and the full trace norm. Set
+$H=\mathbb C^2$, $q=q_L\in(0,1/2)$, $h=1-q$ and $Q=\operatorname{diag}(q,h)$.
+For a finite-dimensional environment $E$, initially take $B,\tau>0$ with
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau,\qquad
+A=P\otimes\tau,\quad Y=\sqrt B,\\
+R=Y(Q^{-1/2}PQ^{-1/2}\otimes I_E)Y,\qquad
+\Delta(P)=D(A\Vert B)-D(P\Vert Q),\quad
+\mathfrak e(P)=\|R-A\|_1.
+\end{gathered}
+\tag{984.1}
+$$
+
+Here $P$ is any retained density and $p_j=\langle j|P|j\rangle$ for $j=L,H$.
+Both marginals are actual; in particular
+$\operatorname{Tr}R=\operatorname{Tr}A=1$.
+

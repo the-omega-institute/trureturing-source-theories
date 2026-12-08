@@ -1,0 +1,58 @@
+**Proposition 984.1 (Same-source finite trace and logarithmic moments).**
+Choose an orthonormal eigenbasis $(|l\rangle)$ of $\tau$, with weights
+$\tau_l>0$, retaining separate labels for repeated eigenvalues. Let $V_a$
+be the spectral projections of $B$ at its distinct eigenvalues $\lambda_a>0$,
+let $J_lx=x\otimes|l\rangle$, and set $`C_{a,l}=J_l^*V_aJ_l`$. Then
+
+$$
+\begin{gathered}
+C_{a,l}\succeq0,\quad \sum_a C_{a,l}=I_H,\qquad
+\sum_{a,l}\lambda_a C_{a,l}=Q,\qquad
+\sum_a\lambda_a\operatorname{Tr}_H V_a=\tau,\\
+s_\tau=\sum_l\tau_l\log\tau_l,\qquad
+H_{\rm loss}=\log Q+s_\tau I_H
+ -\sum_{a,l}\tau_l\log\lambda_a\,C_{a,l}\succeq0,\qquad
+\Delta(P)=\operatorname{Tr}(PH_{\rm loss}).
+\end{gathered}
+\tag{984.2}
+$$
+
+For one physical Hermitian contraction $T$ on $H\otimes E$, put
+
+$$
+\begin{gathered}
+\mathcal E_\tau(T)=\sum_l\tau_lJ_l^*TJ_l,\qquad
+F_T=Q^{-1/2}\operatorname{Tr}_E(YTY)Q^{-1/2}-\mathcal E_\tau(T),\\
+Z=Q^{-1/2}PQ^{-1/2},\quad L=\sqrt Q H_{\rm loss}\sqrt Q,\quad
+K_T=\operatorname{Tr}_E(YTY)-\sqrt Q\mathcal E_\tau(T)\sqrt Q.
+\end{gathered}
+\tag{984.3}
+$$
+
+The exact tested trace and loss identities are
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E(YTY)=\sum_{a,b}\sqrt{\lambda_a\lambda_b}
+                       \operatorname{Tr}_E(V_aTV_b),\\
+\operatorname{Tr}T(R-A)=\operatorname{Tr}(PF_T)=\operatorname{Tr}(ZK_T),
+\qquad \Delta(P)=\operatorname{Tr}(ZL),\qquad
+Z\succeq0,\quad\operatorname{Tr}(ZQ)=1.
+\end{gathered}
+\tag{984.4}
+$$
+
+*Proof.* The resolutions of the identity and both partial traces of
+$B=\sum_a\lambda_aV_a$ give the first line of (984.2). Expansion of the
+product logarithms cancels $\operatorname{Tr}(P\log P)$ and gives its
+second line. Data processing under $\operatorname{Tr}_E$ makes this loss
+nonnegative for every pure $P$, proving $H_{\rm loss}\succeq0$.
+Expanding both copies of $Y$ and cycling the trace proves (984.4).
+This is the linear loss (983.18) in exact spectral cohorts.
+The unweighted finite trace moment and the $\tau_l$-weighted log
+moment use the same spectral projections. For $P=|\psi\rangle\langle\psi|$,
+both use the same $z=Q^{-1/2}\psi$, with $`z^*Qz=1`$; if $p_L\le Cq$,
+then $|z_L|^2\le C$. Neither source phases nor output trace signs may
+be optimized separately on individual spectral or environmental labels.
+No environmental inverse occurs. $\square$
+
