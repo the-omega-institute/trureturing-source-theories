@@ -1,0 +1,61 @@
+**Theorem 1002.1 (Sharp decoupling in the joint high-population limit).** Use the actual marginals, product source and ordinary Petz return of (986.1)–(986.2) on $\mathbb M_2\overline\otimes M$. The normal environment $M$ is arbitrary, including type III, and the retained density $P$ may be mixed. Write $p=\operatorname{Tr}_2(P\Pi_L)$ and $R_M=\operatorname{Tr}_2 R$. Along every sequence with $q\to0$, $p\to0$ and $0<\Delta<\infty$,
+$$
+\limsup\frac{\|R-P\otimes R_M\|_1^2}{\Delta}\le2 .
+\tag{1002.1}
+$$
+More precisely, for all sufficiently small $q>0$, the norm on the left before squaring is at most $[\sqrt2+C(\sqrt p+\sqrt{\log L_0/L_0})]\sqrt\Delta$, where $L_0=\log(1/q)$ and $C$ is absolute. The two populations may approach zero at arbitrary relative rates. The constant is attained in the limit with $R_M=h_\tau$, both by a faithful finite reference and on any environment of the form $\mathbb M_2\overline\otimes M_0$ with $M_0$ a type III factor carrying a faithful normal state.
+
+*Proof.* First take the faithful reference and pure retained source of (986.10). Use its amplitudes $U,V=U+C$ and split $C=C_L+C_H$ by the retained input columns. Put $L_0=\log(1/q)$. Equations (986.12) and (986.19) give
+$$
+\|C\|_2=O(\sqrt\Delta),\qquad
+\|C_L\|_2\le2\sqrt p,\qquad
+\|C_H\|_2\le\sqrt{3q/h} .
+\tag{1002.2}
+$$
+The middle inequality compares the two terms of $C_L$, each of norm $\sqrt p$ by the first retained moment in (986.6). In particular $\|C\|_2^2=O((\sqrt p+\sqrt q)\sqrt\Delta)$, including losses much smaller than either population.
+
+Let $T$ be the relative modular operator on the right column of Lemma 986.2 and $\Pi=\mathbf1_{(0,\sqrt q]}(T)$. Fix $b>0$ and $0<\eta<1/2$. With $A_b$ from §1000 set
+$$
+\mathcal F_b=\|A_b(\sqrt{T/q})^{1/2}\Pi C_L\|_2^2 .
+$$
+The bounded multiplier takes its value at the spectral origin by continuity. Apply (986.11) on the spectral set $\Pi$, dropping its complement by positivity. In each Gram row the part without the integral supplies $(1-\gamma)(|u|^2+|v|^2)$. In the integral restrict to $0\le w\le b$, write $h_r(w)=(1+w\sqrt{\lambda/q})^{-1}$ and bound $h_t$ by one. The scalar inequality $|\alpha+\beta|^2\ge(1-\eta)|\alpha|^2-\eta^{-1}|\beta|^2$ then gives
+$$
+\Delta\ge (1-\eta-\gamma)\mathcal F_b
+          -2\eta^{-1}\log(1+b)\|\Pi C_H\|_2^2 .
+$$
+The estimate (986.13) yields $\|\Pi C_H\|_2^2\le C_0\Delta/L_0$. Thus, with constants uniform in $P,B,M$,
+$$
+(1-\eta-\gamma)\mathcal F_b\le(1+O_{b,\eta}(L_0^{-1}))\Delta .
+\tag{1002.3}
+$$
+This uses the spectral location of the high-column energy and therefore permits $p=0$ and arbitrary $p/q$.
+
+For a contraction $W_0\in M$ put $W=(W_0Z,0)^{\mathsf T}$ for $Z=h_\tau^{1/2}$. Its norm and quadratic moment obey (986.14). In particular $\|W\|_2^2\le1$ and $q^{-1}\|T^{1/2}W\|_2^2\le1$. The scalar inequality of §1000 gives the spectral bound
+$$
+\begin{aligned}
+\|A_b(\sqrt{T/q})^{-1/2}\Pi W\|_2^2&\le\tfrac12+\epsilon_b,\\
+\|(1-\Pi)W\|_2^2&\le\sqrt q,
+\end{aligned}
+$$
+where $\epsilon_b\downarrow0$. The first line integrates $1/A_b(s)\le(s^2+5)/12+\epsilon_b$ against the spectral measure of the single test column. Cauchy–Schwarz on the two complementary spectral sets and (986.12) give
+$$
+|\langle W,C_L\rangle|\le \sqrt{(1/2+\epsilon_b)\mathcal F_b}+O(q^{1/4}\sqrt\Delta) .
+$$
+The test pairing is $\operatorname{tr}(W_0^*(C_L)^{(L)} Z)$, with superscript $(L)$ denoting the low output coordinate. Taking the supremum of its absolute value over all contractions gives the same estimate on $\|(C_L)^{(L)}Z\|_1$. For the high input column $C_H$, (986.13)–(986.14) give $\|(C_H)^{(L)}Z\|_1=O((L_0^{-1/2}+q^{1/4})\sqrt\Delta)$. Thus
+$$
+\|C^{(L)}Z\|_1\le \sqrt{(1/2+\epsilon_b)\mathcal F_b}+O((L_0^{-1/2}+q^{1/4})\sqrt\Delta) .
+\tag{1002.4}
+$$
+
+Write $X=R-A$ and $D_M=R_M-h_\tau$. In retained coordinates $X_{HH}=D_M-X_{LL}$. Subtracting $\Pi_H\otimes D_M$ leaves diagonal blocks $X_{LL},-X_{LL}$ and off-diagonal blocks $X_{LH},X_{HL}$. The predual norm of the off-diagonal self-adjoint matrix is $2\|X_{LH}\|_1$ by polar decomposition in the measurable algebra. The identity $X=CU^*+UC^*+CC^*$ gives $\|X_{LL}\|_1\le 2\sqrt p\|C\|_2+\|C\|_2^2$ and
+$$
+\|X_{LH}\|_1\le\|C^{(L)}Z\|_1+\sqrt p\|C\|_2+\|C\|_2^2 .
+$$
+These are Haagerup Hölder estimates for the actual output blocks. Contractivity gives $\|D_M\|_1\le\|X\|_1\le2\|C\|_2$. Since $\|P-\Pi_H\|_1=2\sqrt p$ for the pure source, replacing $\Pi_H\otimes D_M$ by $P\otimes D_M$ costs $O(\sqrt{p\Delta})$. For the stated finite rate, the scalar error in (1002.4) can be chosen as $\epsilon_b=400/b^2$ for $b\ge5$. When $s\le1/20$, the integral over $[0,5]$ has $I_b(s)\ge(16/25)\log6>7/10$, so $1/A_b(s)\le5/12$. When $s>1/20$, the tail $2\int_b^\infty[(1+w)(1+sw)^2]^{-1}\,dw$ is at most $1/(s^2 b^2)\le400/b^2$. As $A_b$ and $A_\infty$ are at least one, this also bounds the difference of their reciprocals. Choose $b=\sqrt{L_0}$ and $\eta=\sqrt{\log L_0/L_0}$. The error in (1002.3) is bounded by $2C_0\eta^{-1}\log(1+b)/L_0=O(\eta)$. Also $\gamma=O(L_0\sqrt q)$, $\epsilon_b=O(1/L_0)$ and $q^{1/4}=o(\eta)$. Substitution into (1002.2)–(1002.4) gives the stated finite bound.
+
+For the mixed source, first bound $\|X-\Pi_H\otimes D_M\|_1$ with the same estimates before the replacement. This map inside the norm is linear in $P$. Decompose a mixed qubit at fixed $p$ into pure qubits at that same population using a convex combination of phases for its off-diagonal entry. For a faithful reference the true loss is affine on this decomposition. To see this in the normal setting, use (986.22) on the orthogonal spectral decomposition of the full-rank $P$. Each eigenvector of $P$ has finite loss. Hence the two corresponding right-column vectors of Lemma 986.2 are in the quadratic-form domains of both $\log^+T$ and $\log^-T$. Their span is the entire retained test column span. On that span $\langle z,\log T z\rangle$ is a finite quadratic form. Lemmas 986.2–986.3 and (986.22) identify the loss with the trace of $P$ against the same form subtracted from $\log Q$, so it averages over the same-population pure decomposition as well. Triangle inequality and scalar Jensen now give the same bound on the centered norm. The bounds $\|P-\Pi_H\|_1\le2\sqrt p$ and $\|D_M\|_1=O(\sqrt\Delta)$ follow from the same pure decomposition. This justifies the replacement by $P\otimes D_M$ for mixed sources, even though $P\otimes R_M$ is nonlinear in $P$.
+
+The support corner and faithful reference regularization in (986.23) extend all bounds to arbitrary finite-loss $B$ and normal $\tau$. At fixed data the regularization preserves $P,Q,\tau$, gives convergence in predual norm of $R$ and $R_M$, and gives convergence of $\Delta$. Every bound used above is uniform in the regularizing parameter. Thus the proof remains valid in arbitrary normal environments without a spectral floor.
+
+For attainment take the faithful family of Theorem 1000.3. It has $R_M=h_\tau$, and its squared trace quotient tends to two. Tensor it with a common faithful normal state $\omega$ of any $M_0$ as in the statement to obtain a type III environment. The product reference has the stated true marginals and its return is $R\otimes h_\omega$. The relative modular operator tensorizes on product states, and the common state vector is fixed by its own modular operator, so the true loss is unchanged. The full predual norm of a functional tensored with a common positive state is its original norm by duality, with the reverse bound obtained by testing on the original algebra tensored with the identity. The quotient is therefore preserved. $\square$
+

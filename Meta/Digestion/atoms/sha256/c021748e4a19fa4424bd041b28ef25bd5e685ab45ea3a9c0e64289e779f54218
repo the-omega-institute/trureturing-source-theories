@@ -1,0 +1,13 @@
+**Corollary 1002.2 (Sharp equal-prior testing gain over the returned environment).** In the regime of Theorem 1002.1, let $b_M$ be the optimal equal-prior error for the binary normal-state pair $(h_\tau,R_M)$ on the environment. Let $b_N$ be the optimal equal-prior error for $(A,R)$ on the joint algebra. Then
+$$
+\limsup \frac{b_M-b_N}{\sqrt\Delta}\le\frac1{2\sqrt2} .
+\tag{1002.5}
+$$
+This coefficient is attained by the same physical pairs as in Theorem 1002.1, including on type III environments.
+
+*Proof.* The Jordan decomposition of a self-adjoint normal functional gives the Helstrom formula $b=\tfrac12-\tfrac14\|\rho-\sigma\|_1$. The projection supporting the positive part implements the optimal effect. The environment restriction is exact on both states, so $b_M\ge b_N$. Tensoring a signed environmental functional with $P$ preserves its predual norm. The triangle inequality gives
+$$
+4(b_M-b_N)=\|A-R\|_1-\|h_\tau-R_M\|_1\le\|R-P\otimes R_M\|_1 .
+$$
+Apply (1002.1). The attaining examples have $h_\tau=R_M$, so their risk gap is one quarter of the entire joint trace error. They retain the same two physical hypotheses, including after adjoining the common type III state. $\square$
+
