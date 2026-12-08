@@ -1,0 +1,23 @@
+**Corollary 927.3 (Strict scores and common finite-copy experiments).** Under Theorem 927.1, whenever $\Delta>0$ and
+$$
+ \frac{\|A-R\|_1}{\sqrt\Delta}
+       >C(j^{-1/2}+r^{1/4}),
+$$
+one has $\Delta'>0$ and
+$$
+ \frac{\|A'-R'\|_1}{\sqrt{\Delta'}}
+ \ge\frac{\|A-R\|_1}{\sqrt\Delta}
+       -C(j^{-1/2}+r^{1/4}).
+ \tag{927.26}
+$$
+For every fixed $q_0\ge0$ and $\varepsilon>0$, a squared score at least $q_0+\varepsilon$ transfers to a squared score strictly above $q_0+\varepsilon/2$ in dimension (927.3), by first fixing $j$ and then taking $r,s$ small. For every integer $k\ge1$, the source and actual-return experiments, separately or together as labels, admit the same channels in both directions with normalized trace error at most
+$$
+ \sqrt{1-\big(1-C(r+j^{-2})\big)_+^{2k}}.
+ \tag{927.27}
+$$
+The maps are the tensor powers of the single-copy maps, and normalized trace error means one half of the trace norm.
+
+*Proof.* Isometric decoding preserves the compressed trace norm. The residual comparison makes $A'-R'$ nonzero under the strict hypothesis. Petz equality excludes $\Delta'=0$, and $\sqrt{\Delta'}\le\sqrt\Delta$ proves (927.26). Choose a fixed $a>0$ with $\sqrt{q_0+\varepsilon}-a>\sqrt{q_0+\varepsilon/2}$, then choose $j,r$ making the subtracted error smaller than $a$. The physical dimension bound is independent of $s,t$ and the spectral floors. The third-class error constants may depend on $\mu$.
+
+Tensoring (927.5) and applying the root-fidelity trace bound gives (927.27) in the decoded direction. In the compressed direction sources are mapped exactly. Every compressed reference and source is block diagonal between the kept space and the erasure flag. Its square root and its ordinary return have this same structure. Compression after decoding fixes these compressed returns. Fidelity monotonicity therefore gives $\mathsf F(\mathcal C(R),R')\ge\mathsf F(R,\mathcal J(R'))$, proving the same bound in this direction. All maps are common to the labels. $\square$
+

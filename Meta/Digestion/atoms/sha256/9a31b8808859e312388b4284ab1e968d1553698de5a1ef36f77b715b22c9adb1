@@ -1,0 +1,19 @@
+**Lemma 927.2 (Transport of the original source coherence budget).** For the compressor in Theorem 927.1, environmental pinching commutes with compression. With $(A')^d=\mathcal C(A^d)$ one has
+$$
+ \|\sqrt{A'}-\sqrt{(A')^d}\|_2
+       \le\|\sqrt A-\sqrt{A^d}\|_2
+       \le L\sqrt\Delta.
+ \tag{927.25}
+$$
+In particular environmentally block diagonal sources remain environmentally block diagonal.
+
+*Proof.* The kept projection contains the whole main environment and splits as main plus kept tail. The erasure flag belongs to the tail. Formula (927.20) therefore commutes with main-tail pinching. For positive matrices $a,b$ the affinity $\operatorname{Tr}\sqrt a\sqrt b$ is monotone increasing under CPTP maps. One proof uses Lieb's joint concavity of this affinity, isometric invariance and a Stinespring dilation. For a partial trace over a $d$-dimensional auxiliary space, finite unitary twirling gives $(\operatorname{Tr}_{\rm aux}a)\otimes I/d$ and the analogous expression for $b$. Joint concavity and simultaneous unitary invariance show that their affinity is at least the original one. Tensoring with $I/d$ leaves affinity unchanged. This proves the partial-trace assertion and hence the CPTP assertion. This is the $\alpha=1/2$ Petz affinity data processing statement.
+
+Since
+$$
+ \|\sqrt a-\sqrt b\|_2^2
+ =\operatorname{Tr}a+\operatorname{Tr}b
+       -2\operatorname{Tr}\sqrt a\sqrt b,
+$$
+trace preservation proves (927.25). The argument uses affinity between the actual pair $A,A^d$. It supplies a bound by the original $\Delta$. A bound by $L\sqrt{\Delta'}$ is an additional claim requiring additional hypotheses. The proof of Theorem 927.1 uses (927.25) throughout. $\square$
+
