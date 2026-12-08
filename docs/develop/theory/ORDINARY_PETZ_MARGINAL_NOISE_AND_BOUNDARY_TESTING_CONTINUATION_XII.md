@@ -422,3 +422,69 @@ Right multiplication by $P_H$ kills the first term. The compact lower bound on $
 *Proof.* For a nonzero reverse edge, a projected resolvent mass $a_G\ge1/2$ gives $b\ge1/2$. If $a_G<1/2$, Lemma 912.1 and $\|N\|\le(1+s)r=o(1)$ give $\|[P_L,\sqrt N]\|_2^2\langle u,N^{-1}u\rangle\ge c$ for $u=G^*/\|G\|$. The supported reference Schur order gives $t^2s\|G\|^2\langle u,N^{-1}u\rangle\le1-r$. Theorem 913.1 hence gives $\Gamma\ge c' t^2\|G\|^2$. Thus $b$ has a fixed positive lower bound and the rate required in Theorem 912.2 holds. For a zero reverse edge use Theorem 909.1. Attainment uses the physical family of Theorem 910.1. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 914. The exact forward resolvent at finite loss
+
+**Lemma 914.1 (An arrow matrix bound for the square-root overlap).** Let $J=\begin{pmatrix}1&w\\w^*&T\end{pmatrix}\ge0$, with $0\le T\le kI$ and $k>0$. Put $a=\langle e_0,\sqrt J e_0\rangle$ for the first standard coordinate and, for $x>0$, write
+$$
+D(x)=\langle e_0,(J+xI)^{-1}e_0\rangle-\frac1{1+x},
+\qquad f_k(x)=\frac1{(1+x)^2(k+x)}.
+$$
+For any $0<\alpha<\omega$ with $\omega\ge1$,
+$$
+2(1-a)\le \frac2\pi
+ \frac{\int_\alpha^\omega \sqrt x f_k(x)\,dx}{\int_\alpha^\omega f_k(x)\,dx}
+ \int_\alpha^\omega D(x)\,dx
+ +C_k\big(\sqrt\alpha+\omega^{-3/2}\big),
+$$
+where $C_k$ stays bounded for bounded $k$. As $\alpha\downarrow0$ and $\omega\uparrow\infty$ the prefactor of $\int_\alpha^\omega D$ tends to $g(k)$ of §909. In particular $2(1-a)\le g(k)(-\langle e_0,\log J\,e_0\rangle)$ with the extended log expectation at a singular matrix.
+
+*Proof.* The Schur inverse gives
+$$
+S(x)=w(T+xI)^{-1}w^*,\qquad
+D(x)=\frac{S(x)}{(1+x)^2}\left(1-\frac{S(x)}{1+x}\right)^{-1}.
+$$
+The ratio $D/f_k$ is nonincreasing. Indeed, $(k+x)S(x)$ is a nonnegative combination of the decreasing functions $(k+x)/(\lambda+x)$ for $\lambda\in[0,k]$. Also $S(x)/(1+x)$ decreases and is less than one for $x>0$ by positivity. Integrating the product of the increasing function $\sqrt x$ and this decreasing ratio against $f_k(x)dx$ on $[\alpha,\omega]$ gives at most the product of their means under the normalized same measure. This follows by integrating $(\sqrt x-\sqrt y)((D/f_k)(x)-(D/f_k)(y))\le0$ against two copies. The root integral gives $2(1-a)=(2/\pi)\int_0^\infty \sqrt x D(x)dx$. For $x$ near zero use $D(x)\le1/x$. For $x\ge1$, $S(x)\le1$ by the Schur order and $S(x)\le k/x$ by $\|w\|^2\le k$. Therefore $D(x)\le2k/x^3$. These two tail estimates give the stated error. The denominator at the full interval is $I(k,1)$. Its weighted numerator times $2/\pi$ is $(1+\sqrt k)^{-2}$. For instance, apply the root integral to the two-by-two matrix with $T=k$ and scalar $w$, divide by $|w|^2$, and take $w\to0$ using the Schur formula and dominated convergence. The left side divided by $|w|^2$ tends to $(1+\sqrt k)^{-2}$ by the Sylvester derivative, since $2(1-a)=\|\sqrt J e_0-e_0\|^2$. This proves the prefactor limit. The log integral is $\int_0^\infty D(x)dx$, including divergence when the first coordinate has nonzero kernel weight. $\square$
+
+**Theorem 914.2 (The sharp coefficient at arbitrary loss in the single-main-flag chart).** Keep the physical chart, exact retained marginals, supported source, compact faithful $P$, and $K=\limsup r/s<\infty$ in Theorem 912.2. Allow all positive losses, arbitrary supported source cross blocks, and $\eta_{\rm op}\le1$. Then the same sharp coefficient and common product recovery conclusion hold. In particular no condition on the reverse spectral rate, on the size of the entropy loss, or on the size of $\eta_{\rm op}\sqrt{r/s}$ is required.
+
+*Proof.* Corollary 913.2 handles subsequences with $\Delta\to0$ and also the case $K=0$. It suffices to consider a subsequence with $\Delta$ bounded below and finite $K>0$. Set $c=1-r$, $m=cs$, and let $H_f$ be the full unnormalized reference $H=(1+s)B$ with the reverse row removed. In the order main high, main low, tail, $H_f$ is the scalar $c$ and $mJ$, where $J$ has the form of Lemma 914.1 with $T=N/m$, $w=V_f/m$. Here $V_f$ denotes the actual nonzero row into the tail from the main low coordinate. The positivity of $J$ follows by taking the principal low and tail block of $H$. Its $T$ is at most $kI$ for all sufficiently small $s$ for every $k>K$.
+
+First compare the actual return to the two-dimensional isometry determined by $J$. The bridge order gives $\|V_g\|_2^2\le c\,sr$, where $V_g$ denotes the actual reverse row into the tail. The Hilbert–Schmidt Sylvester estimate of §909 applied at $H_f$ gives $\|\sqrt H-\sqrt{H_f}\|_2=O(\|V_g\|_2)$, since the linear Sylvester term connects the scalar main high block to $mJ$ and its denominators are at least $\sqrt c$. This estimate also holds for singular $H_f$ by adding $\varepsilon I$ to both matrices, applying the positive endpoint estimate, and passing to the root limit. After weighting by $\operatorname{diag}(1,s)^{-1/2}$ on every environment flag the root difference is $O(\sqrt r)$ in Hilbert–Schmidt norm. Both weighted factors with $\sqrt P$ have squared norm one by their exact retained reference marginals, so their Gram returns have trace distance $O(\sqrt r)$. For $H_f$ the Gram contribution from tail weights has trace $r$ by the physical tail marginal. The main part is $c UPU^*$, where $U$ sends the high vector to the main high coordinate and the low vector to $\sqrt J e_0$. This is an isometry since the high coordinate is separate and $\|\sqrt J e_0\|=1$. Positivity of the actual source and its tail trace $r$ give $\|X\|_1\le\sqrt{(1-r)r}$, and $A_M=P+O(r)$ by the retained identity. Thus
+$$
+e=\|U_0 P U_0^*-UPU^*\|_1+o(1),
+$$
+where $U_0$ uses $e_0$ as its low vector. The error is uniform in tail dimension.
+
+Let $p=\langle L,PL\rangle$, and let $z_P$ be the off-diagonal entry of $P$ at high and low. The difference of the two isometric states has trace norm squared
+$$
+4\big[p^2(1-a^2)+2|z_P|^2(1-a)\big]
+\le 8\|PL\|^2(1-a).
+$$
+Indeed the normalized sum and difference of $e_0,\sqrt J e_0$ are orthogonal to each other and to the main high vector. In that basis the difference has only an edge from the normalized difference to the other two coordinates, with squared row norm $p^2(1-a^2)+2|z_P|^2(1-a)$. The degenerate case $a=1$ gives zero directly.
+
+Next fix $0<\alpha<\omega$ and $0<\varepsilon<1$. At each resolvent parameter $\xi$ write $\mathcal R_A(\xi)\ge0$ for the pairing of the positive remainder of Lemma 871.1 with the actual source. Retain a fraction $1-\varepsilon$ of its integral on $[m\alpha,m\omega]$. The remaining fraction, together with the Gibbs term, still pays a fixed positive multiple of the full reverse budget by §§912–913, with constant depending on $\varepsilon$. The shallow and deep square completions of §910 therefore give
+$$
+\Delta\ge (1-o(1))T_{f,+}
+          +(1-\varepsilon)\int_{m\alpha}^{m\omega}\mathcal R_A(\xi)\,d\xi .
+$$
+Only the positive remainder and Gibbs budget have been split. The principal quadratic, its linear term and the source penalty have their full coefficients in that completion. No small-loss or small-coupling hypothesis enters the completion. For a zero reverse edge the completion from §909 applies and the same remainder can be retained. At a singular reference endpoint obtain the inequality by fixed-data mixing as in §912. In this use the cutoff can be fixed by $d=\sqrt{\log(1/r)}+\log(1/r)\sqrt{s(1+\log(1/s))}$ from the uniform reverse budget, independently of the mixing parameter.
+
+Define $D^0(x)=S(x)/(1+x)^2$ for the arrow $J$. The deep part of the scaled forward row has squared norm at most $e^{-d}/c$ by $w^*w\le T$ and the spectral split at $s e^{-d}$. It follows on the fixed window that
+$$
+T_{f,+}\ge p\int_\alpha^\omega D^0(x)dx-o(1).
+$$
+Here the full forward integrand becomes $(A_M)_{LL}D^0(x)$ after changing variables $\xi=mx$, and $(A_M)_{LL}=p+O(r)$. Also
+$$
+\int_{m\alpha}^{m\omega}\mathcal R_A(\xi)\,d\xi
+ =p\int_\alpha^\omega [D(x)-D^0(x)]dx+o(1).
+$$
+To see this, use the exact resolvent identity of §871 to express the remainder as the full inverse difference minus the principal top quadratic and plus the two linear cross terms. On the fixed scaled window, the scaled full and pinched resolvents and the scaled principal terms are bounded in operator norm by constants depending on $\alpha,\omega,k$. In the full pairing the parts from the source tail and its cross block then cost $O(r+\sqrt r)$. The linear source terms have the same bound. In the order main high followed by the arrow block, the full scaled reference has top diagonal $c/m=1/s$ and top off-diagonal of bounded norm by the reverse row estimate. At $x\ge\alpha$ its Schur correction on $J+xI$ has norm $O(s)$. The lower inverse block differs from $(J+xI)^{-1}$ by $O(s)$ by the resolvent identity and the inverse bounds, and the off-diagonal and high-block increments are $O(s)$. In the principal quadratic the reverse terms have a factor at most $(1/s+x)^{-1}$, so only the forward principal entry contributes in the limit. This proves the stated remainder formula without estimating the logarithm at zero.
+
+As $D\ge D^0\ge0$, the preceding bounds give
+$$
+\Delta\ge (1-\varepsilon)p\int_\alpha^\omega D(x)dx-o(1).
+$$
+The integrated principal forward term on this fixed window is uniformly bounded, so its relative error can be applied after restricting it to the window. Apply Lemma 914.1 to the isometric error bound with this integral estimate. On the subsequence with positive lower loss and compact faithful $P$, the root tail error divided by $\Delta$ vanishes as $\alpha\downarrow0,\omega\uparrow\infty$. Take the limits in that order after the sequence limit, then let $\varepsilon\downarrow0$ and $k\downarrow K$. This gives the sharp normalized coefficient $4g(K)$. Attainment is the family in §910, and the same product bound follows directly from the general supported amplitude comparison of §909. $\square$
+
+## 追加锚（本行以下为增补区）
