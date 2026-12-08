@@ -1,0 +1,17 @@
+**Scope and proof lineage 938.4.** Current request 1751 strengthens the supplied
+`petz-strict-compression-structure-proof.txt`, §§2–6: its exact split, disjoint-involution
+bridge comparison, weighted evacuation test and rare-mass Pinsker argument are retained.
+The supplied `petz-resonant-bridge-coefficient-four-brief.txt` proposes the interacting-$U$
+extension and direct commuting-cost comparison; the complete algebra above verifies both independently.
+This is a repo-derived manuscript argument, using the spectral theorem, quantum Pinsker,
+scalar AM--GM/Jensen, and purification contraction; no external-priority claim is made.
+A targeted search in Continuations XI–XII at the stated pin found no duplicate of these criteria.
+The coefficient-four formula in §917.3 is a $\limsup$ bound in §916.1's product-main chart,
+with its stated spectral-floor and scaling hypotheses; (938.5) is instead an exact finite-state bound.
+The return-memory comparisons of §§935–937 are distinct from this actual-source score.
+All displayed constants are uniform over rank, dimension, collapsing faithful $Q,\tau$,
+singular $P$, and bridge strengths tending to saturation while $\|U\|<1$ at each instance.
+Exact saturation, nonresonant references and sources with $A\ne\mathcal E(A)$ are outside this proof.
+No coefficient sharpness, unrestricted compression theorem, resolution of $C(2)=6$,
+Lean verification, freezing or official acceptance is asserted.
+

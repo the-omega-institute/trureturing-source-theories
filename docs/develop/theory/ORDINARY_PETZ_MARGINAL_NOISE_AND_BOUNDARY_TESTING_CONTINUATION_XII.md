@@ -4805,3 +4805,158 @@ from §935 and the supplied `petz-untagged-collective-probe.txt`; §934's differ
 This repo-derived manuscript makes no external-priority, Lean-verification, freezing or official-acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 938. Symmetric resonant bridges: exact loss, evacuation and coefficient four
+
+Continue after §937 at Theory pin `01d6d8dc17f71160079e846aca001581b36615e3`.
+All spaces below are finite dimensional, with no uniform dimension or rank bound.
+Use natural logarithms, Umegaki relative entropy $D$, and the full trace norm $\|\cdot\|_1$.
+Let $\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+and let $Q,\tau$ be faithful densities with $\mathcal E_E(\tau)=\tau$.
+For any density $A=\mathcal E(A)$ set $P=\operatorname{Tr}_E A$ and
+$$
+ B_0=Q\otimes\tau,\quad R_0=P\otimes\tau,\quad
+ U=U^*,\quad \|U\|<1,\quad [U,B_0]=0,\quad
+ \mathcal E(U)=0,\quad \mathcal E(U^2)=U^2,
+ \qquad B=B_0^{1/2}(I+U)B_0^{1/2}.
+$$
+These conditions allow arbitrary interacting bridges between two environmental blocks:
+there $U$ has off-diagonal form and $U^2$ is block diagonal.
+They also allow any number of blocks whenever the displayed symmetry conditions hold;
+no decomposition into disjoint partial involutions is required.
+Write the actual ordinary Petz return and physical loss as
+$$
+ R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B,\qquad
+ \Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1.
+$$
+
+**Theorem 938.1 (Exact split and bridge comparison).** The reference $B$ is faithful,
+$\mathcal E(B)=B_0$, $\operatorname{Tr}_E B=Q$, and
+$$
+ C:=\log B_0-\mathcal E(\log B)=-\tfrac12\log(I-U^2)\ge0,\qquad
+ x:=D(A\Vert R_0),\quad J:=\operatorname{Tr}AC,\quad W:=\operatorname{Tr}R_0C,
+ \qquad \Delta=x+J.
+ \tag{938.1}
+$$
+Put $T=\sqrt{I+U}$ and
+$$
+ a=f(U^2),\qquad
+ f(t)=\frac{\sqrt{1+\sqrt t}+\sqrt{1-\sqrt t}}2\quad(0\le t<1).
+$$
+Then the true return, without requiring $[P,Q]=0$ or $[R_0,U]=0$, satisfies
+$$
+ R=TR_0T,\qquad \mathcal E(T)=a\ge e^{-C/4},\qquad
+ \|R-R_0\|_1^2\le4[1-(\operatorname{Tr}R_0a)^2]\le2W,
+ \qquad e\le\sqrt{2x}+\sqrt{2W}.
+ \tag{938.2}
+$$
+
+*Proof.* Pinching is a bimodule map over its fixed algebra. Thus
+$\mathcal E(U^{2j})=U^{2j}$ and $\mathcal E(U^{2j+1})=U^{2j}\mathcal E(U)=0$.
+The norm-convergent logarithm and square-root series give
+$\mathcal E\log(I+U)=\frac12\log(I-U^2)$ and $\mathcal E(T)=f(U^2)$.
+Commutation with $B_0$ gives the logarithm identity in (938.1).
+Also $\mathcal E(B)=B_0$, and environmental pinching preserves the retained partial trace;
+hence $B$ is a faithful density with the asserted marginal.
+Since $A$ is pinched, $\operatorname{Tr}A\log B=\operatorname{Tr}A\mathcal E(\log B)$.
+The tensor logarithm identity yields
+$D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert P\otimes\tau)$, proving the exact split.
+For singular $P$, positivity and $\operatorname{Tr}_E A=P$ imply
+$\operatorname{supp}A\subseteq\operatorname{supp}P\otimes E=\operatorname{supp}R_0$.
+All occurrences of $\log P$ and $\log R_0$ are restricted to their supports;
+the entropies here are finite, and no faithful approximation of $P$ is needed.
+
+Since $\sqrt B=T\sqrt{B_0}=\sqrt{B_0}T$,
+$\sqrt{B_0}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{B_0}=R_0$ gives $R=TR_0T$.
+The matrices $T\sqrt{R_0}$ and $\sqrt{R_0}$ vectorize to unit purifications
+of $R$ and $R_0$: $\operatorname{Tr}R_0U=0$ ensures unit norm of the former.
+Their overlap is $q=\operatorname{Tr}R_0T=\operatorname{Tr}R_0a\in[0,1]$.
+Pure-state trace distance and partial-trace contraction give $4(1-q^2)$.
+For $u=\sqrt{1-t}$, $f(t)^2=(1+u)/2\ge\sqrt u$, so
+$f(t)\ge(1-t)^{1/8}$, equivalently $a\ge e^{-C/4}$.
+Thus $1-q\le W/4$ and $4(1-q^2)\le8(1-q)\le2W$.
+Finally full-norm quantum Pinsker gives $\|A-R_0\|_1^2\le2x$;
+the triangle inequality proves the last assertion. $\square$
+
+**Corollary 938.2 (Necessary evacuation and rare-block improvement).** If $\Delta>0$ and
+$J>0$, then
+$$
+ \frac{e^2}{\Delta}\le2+\frac{2W}{J}.
+ \tag{938.3}
+$$
+In particular strict score $e^2/\Delta>6+\eta$, $\eta\ge0$, necessarily requires
+$J<2W/(4+\eta)$; above six requires $J<W/2$.
+For a rare source modification, let $Z=I_H\otimes Z_E$ be a sum of pinching blocks,
+$p=\operatorname{Tr}(\tau Z_E)\in(0,1]$, and assume
+$ZA(I-Z)=0$ and $(I-Z)A(I-Z)=(I-Z)R_0(I-Z)$.
+Then both $Z$ blocks have mass $p$, and, writing $A_Z=ZAZ$,
+$$
+ x=pD(A_Z/p\Vert (R_0)_Z/p),\qquad
+ \|A-R_0\|_1^2\le2px,\qquad
+ e\le\sqrt{2px}+\sqrt{2W},\qquad
+ \frac{e^2}{\Delta}\le2p+\frac{2W}{J}\quad(J>0).
+ \tag{938.4}
+$$
+Consequently score above $6+\eta$ requires
+$J<2W/(6+\eta-2p)$, and above six requires $J<W/(3-p)$.
+These are necessary conditions, not constructions of strict sources.
+
+*Proof.* Apply scalar Cauchy--Schwarz to
+$\sqrt{2x}+\sqrt{2W}=\sqrt2\sqrt x+\sqrt{2W/J}\sqrt J$.
+The direct-sum entropy identity and conditional Pinsker give (938.4);
+repeat Cauchy--Schwarz with $\sqrt{2p}$ in place of $\sqrt2$.
+No division by $J$ is made when $J=0$; the triangle bounds remain valid.
+If $W=0$, they give $e^2\le2x\le2\Delta$ (or $2px$ in the rare case),
+so strict excess is impossible. When $J=0<W$, evacuation is automatic
+but the quotient bounds involving $W/J$ assert nothing. $\square$
+
+**Theorem 938.3 (Uniform coefficient four for commuting cost).** Under the same hypotheses,
+if $[R_0,C]=0$, then at every loss, including zero,
+$$
+ e^2\le4\bigl(1-e^{-x-J/2}\bigr)\le4x+2J\le4\Delta.
+ \tag{938.5}
+$$
+This does not require $J\ge W/2$, nor commutation of $A$ with $R_0$ or $C$.
+
+*Proof.* Vectorize $\sqrt A$ and $T\sqrt{R_0}$ directly.
+They are unit purifications of $A$ and the true $R$, not of an auxiliary return.
+Since $A,R_0$ and their square roots are pinched, their overlap is
+$$
+ g=\operatorname{Tr}\sqrt A\,T\sqrt{R_0}
+   =\operatorname{Tr}\sqrt A\,a\sqrt{R_0}.
+$$
+As $U^2=I-e^{-2C}$, $a$ is a function of $C$.
+Choose a common eigenbasis $y$ for $R_0,C$, with eigenvalues $r_y,c_y$,
+and an eigenbasis $x'$ for $A$, with eigenvalues $\lambda_{x'}$.
+On $\lambda_{x'}>0,r_y>0$ put
+$\mu_{x'y}=\lambda_{x'}|\langle x'|y\rangle|^2$; these weights sum to one.
+Support inclusion makes all omitted zero-$r_y$ overlaps vanish.
+The positive product $a\sqrt{R_0}$ makes $g$ real and nonnegative, and scalar Jensen gives
+$$
+ g\ge\sum_{x',y}\mu_{x'y}
+   \exp\!\left[-\tfrac12(\log\lambda_{x'}-\log r_y)-\tfrac14c_y\right]
+ \ge\exp(-x/2-J/4).
+$$
+Here the weighted logarithmic difference is exactly $D(A\Vert R_0)=x$,
+and the weighted $c_y$ is exactly $J$; no measured or surrogate entropy is substituted.
+Pure-state comparison and partial trace give $e^2\le4(1-g^2)$,
+and $1-e^{-v}\le v$ proves (938.5). $\square$
+
+**Scope and proof lineage 938.4.** Current request 1751 strengthens the supplied
+`petz-strict-compression-structure-proof.txt`, §§2–6: its exact split, disjoint-involution
+bridge comparison, weighted evacuation test and rare-mass Pinsker argument are retained.
+The supplied `petz-resonant-bridge-coefficient-four-brief.txt` proposes the interacting-$U$
+extension and direct commuting-cost comparison; the complete algebra above verifies both independently.
+This is a repo-derived manuscript argument, using the spectral theorem, quantum Pinsker,
+scalar AM--GM/Jensen, and purification contraction; no external-priority claim is made.
+A targeted search in Continuations XI–XII at the stated pin found no duplicate of these criteria.
+The coefficient-four formula in §917.3 is a $\limsup$ bound in §916.1's product-main chart,
+with its stated spectral-floor and scaling hypotheses; (938.5) is instead an exact finite-state bound.
+The return-memory comparisons of §§935–937 are distinct from this actual-source score.
+All displayed constants are uniform over rank, dimension, collapsing faithful $Q,\tau$,
+singular $P$, and bridge strengths tending to saturation while $\|U\|<1$ at each instance.
+Exact saturation, nonresonant references and sources with $A\ne\mathcal E(A)$ are outside this proof.
+No coefficient sharpness, unrestricted compression theorem, resolution of $C(2)=6$,
+Lean verification, freezing or official acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

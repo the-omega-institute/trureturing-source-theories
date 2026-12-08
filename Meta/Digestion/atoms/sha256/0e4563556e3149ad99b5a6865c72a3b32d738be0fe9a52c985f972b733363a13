@@ -1,0 +1,32 @@
+**Theorem 938.3 (Uniform coefficient four for commuting cost).** Under the same hypotheses,
+if $[R_0,C]=0$, then at every loss, including zero,
+$$
+ e^2\le4\bigl(1-e^{-x-J/2}\bigr)\le4x+2J\le4\Delta.
+ \tag{938.5}
+$$
+This does not require $J\ge W/2$, nor commutation of $A$ with $R_0$ or $C$.
+
+*Proof.* Vectorize $\sqrt A$ and $T\sqrt{R_0}$ directly.
+They are unit purifications of $A$ and the true $R$, not of an auxiliary return.
+Since $A,R_0$ and their square roots are pinched, their overlap is
+$$
+ g=\operatorname{Tr}\sqrt A\,T\sqrt{R_0}
+   =\operatorname{Tr}\sqrt A\,a\sqrt{R_0}.
+$$
+As $U^2=I-e^{-2C}$, $a$ is a function of $C$.
+Choose a common eigenbasis $y$ for $R_0,C$, with eigenvalues $r_y,c_y$,
+and an eigenbasis $x'$ for $A$, with eigenvalues $\lambda_{x'}$.
+On $\lambda_{x'}>0,r_y>0$ put
+$\mu_{x'y}=\lambda_{x'}|\langle x'|y\rangle|^2$; these weights sum to one.
+Support inclusion makes all omitted zero-$r_y$ overlaps vanish.
+The positive product $a\sqrt{R_0}$ makes $g$ real and nonnegative, and scalar Jensen gives
+$$
+ g\ge\sum_{x',y}\mu_{x'y}
+   \exp\!\left[-\tfrac12(\log\lambda_{x'}-\log r_y)-\tfrac14c_y\right]
+ \ge\exp(-x/2-J/4).
+$$
+Here the weighted logarithmic difference is exactly $D(A\Vert R_0)=x$,
+and the weighted $c_y$ is exactly $J$; no measured or surrogate entropy is substituted.
+Pure-state comparison and partial trace give $e^2\le4(1-g^2)$,
+and $1-e^{-v}\le v$ proves (938.5). $\square$
+

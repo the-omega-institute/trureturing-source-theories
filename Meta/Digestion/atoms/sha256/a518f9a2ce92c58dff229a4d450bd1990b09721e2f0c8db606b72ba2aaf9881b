@@ -1,0 +1,32 @@
+**Corollary 938.2 (Necessary evacuation and rare-block improvement).** If $\Delta>0$ and
+$J>0$, then
+$$
+ \frac{e^2}{\Delta}\le2+\frac{2W}{J}.
+ \tag{938.3}
+$$
+In particular strict score $e^2/\Delta>6+\eta$, $\eta\ge0$, necessarily requires
+$J<2W/(4+\eta)$; above six requires $J<W/2$.
+For a rare source modification, let $Z=I_H\otimes Z_E$ be a sum of pinching blocks,
+$p=\operatorname{Tr}(\tau Z_E)\in(0,1]$, and assume
+$ZA(I-Z)=0$ and $(I-Z)A(I-Z)=(I-Z)R_0(I-Z)$.
+Then both $Z$ blocks have mass $p$, and, writing $A_Z=ZAZ$,
+$$
+ x=pD(A_Z/p\Vert (R_0)_Z/p),\qquad
+ \|A-R_0\|_1^2\le2px,\qquad
+ e\le\sqrt{2px}+\sqrt{2W},\qquad
+ \frac{e^2}{\Delta}\le2p+\frac{2W}{J}\quad(J>0).
+ \tag{938.4}
+$$
+Consequently score above $6+\eta$ requires
+$J<2W/(6+\eta-2p)$, and above six requires $J<W/(3-p)$.
+These are necessary conditions, not constructions of strict sources.
+
+*Proof.* Apply scalar Cauchy--Schwarz to
+$\sqrt{2x}+\sqrt{2W}=\sqrt2\sqrt x+\sqrt{2W/J}\sqrt J$.
+The direct-sum entropy identity and conditional Pinsker give (938.4);
+repeat Cauchy--Schwarz with $\sqrt{2p}$ in place of $\sqrt2$.
+No division by $J$ is made when $J=0$; the triangle bounds remain valid.
+If $W=0$, they give $e^2\le2x\le2\Delta$ (or $2px$ in the rare case),
+so strict excess is impossible. When $J=0<W$, evacuation is automatic
+but the quotient bounds involving $W/J$ assert nothing. $\square$
+
