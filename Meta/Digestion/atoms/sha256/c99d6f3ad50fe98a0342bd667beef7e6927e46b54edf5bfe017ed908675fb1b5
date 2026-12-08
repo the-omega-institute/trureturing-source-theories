@@ -1,0 +1,73 @@
+**Theorem 994.1 (Equal flag probabilities and a Poisson trace gap).** There is a faithful reference family on a retained qubit and a two-flag environment with both actual marginals. The environmental flag distributions of the product source and its ordinary Petz return agree exactly. Write $q$ for the smaller retained reference eigenvalue and $v=q^3$. Its positive entropy loss satisfies $\Delta/v\to d$ for a constant $d>0$. For every sequence with $Nv\to a\in(0,\infty)$,
+$$
+\frac12\|A^{\otimes N}-R^{\otimes N}\|_1
+ \longrightarrow \mathcal D(a)
+ =\mathbb E_{K\sim\operatorname{Pois}(a)}
+       \sqrt{1-(1-\theta)^K},\qquad \theta=\frac{49}{949}.
+\tag{994.1}
+$$
+Here $d<\theta-1/1024$. In particular $\mathcal D(1024)>\sqrt{1-e^{-1024d}}$. This strictly violates the finite-copy exponential trace profile for all sufficiently small $q$ along a physical sequence of copy numbers. The deficit in the limiting trace distance satisfies
+$$
+1-\mathcal D(a)=\tfrac12e^{-\theta a}
+   + O\!\left(e^{-(2\theta-\theta^2)a}\right).
+\tag{994.2}
+$$
+For this family the actual single-copy error satisfies
+$$
+\|A-R\|_1\sim\frac{xv}{2\sqrt q},
+\qquad
+\frac{\|A-R\|_1^2}{\Delta}\sim \frac{x^2}{4d}q^2,
+\qquad x=\frac8{73}.
+\tag{994.3}
+$$
+
+*Proof.* Let $Q=\operatorname{diag}(q,h)$ with $h=1-q$, and take the conditional density of the rare flag to be
+$$
+M=\frac{S^2}{949},\qquad
+S=\begin{pmatrix}10&2\\2&29\end{pmatrix}.
+$$
+The entries of $M$ are $x=8/73$, $b=6/73$ and $1-x=65/73$ on the low diagonal, off diagonal and high diagonal, respectively. The conditional reference of the common flag is $C_q=(Q-vM)/(1-v)$. The matrix $S$ is positive definite and $C_q\succeq(q/2)I$ for small $q$ because $v=q^3$. The physical reference $B=vM\oplus(1-v)C_q$ has actual marginals $Q$ and $\tau=\operatorname{diag}(v,1-v)$. Set
+$$
+u_q=\frac{\sqrt{b^2+(x-q)^2}-b}{x-q},\qquad
+z_q=\frac{(u_q,1)^{\mathsf T}}{\sqrt{q u_q^2+h}},\qquad
+\psi_q=\sqrt Q\,z_q .
+$$
+Here $q<x$ and $u_q\to1/2$. Take $P=|\psi_q\rangle\langle\psi_q|$ and $A=P\otimes\tau$. The identity $(x-q)(u_q^2-1)+2bu_q=0$ gives $z_q^* M z_q=z_q^*Qz_q=1$. The affine definition of $C_q$ gives $z_q^*C_qz_q=1$ as well. The ordinary Petz return is
+$$
+R=v|\phi_{1,q}\rangle\langle\phi_{1,q}|
+  \oplus(1-v)|\phi_{0,q}\rangle\langle\phi_{0,q}|,\qquad
+\phi_{1,q}=\sqrt M\,z_q,\quad \phi_{0,q}=\sqrt{C_q}\,z_q .
+$$
+Both returned vectors are unit vectors. The source and return therefore have identical weights even before any asymptotic limit.
+
+For the loss, use $G_Q(D)=\log Q-\log D+D\log_Q(D-Q)$ and cancel the derivatives with the exact retained mean. This gives
+$$
+\Delta=v\langle\psi_q,G_Q(M)\psi_q\rangle
+ +(1-v)\langle\psi_q,G_Q(C_q)\psi_q\rangle .
+$$
+The resolvent remainder as in XV (983.27) bounds the common term by $O(v^2/q^2)=o(v)$. In the rare term $\langle\psi_q,\log Q\,\psi_q\rangle\to0$ and the diagonal log-derivative terms tend to $x/4$ and $-x$. Its off-diagonal term is $O(\sqrt q\,|\log q|)$ by the divided difference of the logarithm. Thus
+$$
+d=-\langle e_H,\log M\,e_H\rangle-\frac{6}{73}>0.
+$$
+Scalar Jensen gives $-\langle e_H,\log M\,e_H\rangle\ge-\log(1-x)\ge x$, which proves positivity.
+
+The gap $s$ between the two eigenvalues of $M$ satisfies $s^2=3393/5329$ and $797/1000<s<399/500$ by exact squaring. The smaller eigenvalue $\ell=(1-s)/2$ lies between $1/10$ and $203/2000$. Its spectral weight at $e_H$ is $\frac12(1-(57/73)/s)<\frac12(1-28500/29127)$. The series for the logarithm gives $-\log(1-\ell)\le\ell+\ell^2/(2(1-\ell))$. Also $-\log\ell<\log 10<7/3$, where the last inequality follows by summing the exponential series through degree six. Hence the rational upper bound
+$$
+d<
+\frac{203}{2000}+
+ \frac{(203/2000)^2}{2(1-203/2000)}
+ +\frac7{6}\!\left(1-\frac{28500}{29127}\right)-\frac6{73}
+ < \frac{49}{949}-\frac1{1024}
+\tag{994.4}
+$$
+certifies the strict gap.
+
+Put $\theta_{i,q}=1-|\langle\psi_q,\phi_{i,q}\rangle|^2$. The rare vector tends to $(7,30)^{\mathsf T}/\sqrt{949}$, so $\theta_{1,q}\to49/949$. For the common vector put $H=C_q-Q$ and $D=\sqrt{C_q}-\sqrt Q$. The mixed Sylvester equation $\sqrt{C_q}D+D\sqrt Q=H$ gives $\|D\|_2=O(v/\sqrt q)$. The exact equation $\sqrt Q D+D\sqrt Q=H-D^2$ then gives
+$$
+D=L+O(v^2/q^{3/2}),\qquad
+L_{ij}=H_{ij}/(\sqrt{Q_{ii}}+\sqrt{Q_{jj}}),
+$$
+in Hilbert–Schmidt norm. Since $z_q$ stays bounded and $\sqrt q\,L/v$ tends to $-(x/2)|e_L\rangle\langle e_L|$, it follows that $\sqrt q(\phi_{0,q}-\psi_q)/v\to -(x/4)e_L$. Projecting onto the orthogonal complement of $\psi_q$ yields $\sqrt{\theta_{0,q}}\sim xv/(4\sqrt q)$. Each block is a pure-state comparison and keeps the source flag weight. Summing the two block trace norms proves (994.3). Cauchy–Schwarz on the exact flag formula bounds $\|A-R\|_1^2/4$ by $v\theta_{1,q}+(1-v)\theta_{0,q}$. The latter upper bound divided by $\Delta$ tends to $\theta/d>1$.
+
+For $N$ copies, let $K$ count the rare flags. It has the same $\operatorname{Bin}(N,v)$ law under both hypotheses. On a word with $K=k$, the squared overlap is $(1-\theta_{1,q})^k(1-\theta_{0,q})^{N-k}$. The conditional Helstrom effect attains the full trace formula. When $Nv\to a$, $N\theta_{0,q}\to0$ and the count converges in total variation to $\operatorname{Pois}(a)$. The bounded summands converge at each fixed count, proving (994.1) and $N\Delta\to ad$. For $y\in[0,1]$, $1-\sqrt{1-y}=y/2+O(y^2)$ with a uniform constant. Substitution of $y=(1-\theta)^K$ and evaluation of the two Poisson moments give (994.2). Moreover $1-\mathcal D(a)\le e^{-a\theta}$ whereas $1-\sqrt{1-e^{-ad}}\ge e^{-ad}/2$. At $a=1024$, (994.4) implies $e^{-a(\theta-d)}<e^{-1}<1/2$, which proves the strict comparison. $\square$
+
