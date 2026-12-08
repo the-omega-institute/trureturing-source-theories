@@ -1,0 +1,17 @@
+## 969. A uniform trace gap near retained eigenvector sources
+
+Use the both-marginal directional model of §954. Let
+$r=q_L/q_H\in(0,1)$, $\theta=1/(1+r)$ and $\lambda=r/(1+r)$.
+The budget in (960.1) is
+$D_{f,g}=\operatorname{diag}(\theta,\theta f+\lambda g,
+\theta g+\lambda f)$ for $f+g=1$. Define
+
+$$
+\begin{gathered}
+m=\min\{\theta-1/2,\lambda/3\},\qquad c_0=r^2/108,\
+H_0=5200/r^6,\qquad \delta=e^{-2H_0/\lambda},\qquad
+M=(2\delta^2r^2)^{-1},\
+J=8/(r^2c_0)+2M/(r^2c_0^2),\qquad a=m/(4J).
+\end{gathered}
+$$
+
