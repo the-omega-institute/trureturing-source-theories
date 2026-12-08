@@ -3518,3 +3518,289 @@ The removed hypothesis is precisely the source pinching-loss condition of §929 
 
 ## 追加锚（本行以下为增补区）
 
+
+## 932. Two rare quantum labels in the bounded-main physical chart
+
+This append is based on Theory revision `f9b05087824dc579bbd8bc4a38a39b4ae5fb764d`. It uses the physical chart and ordinary Petz convention of §931, the active bridge of §920, and the inherited Hermitian expander and complex-matrix commutator gap of Continuation IV §367. The expander construction and its authorship remain with the sources cited there. The uniform square-root estimate below is also derived explicitly, following `petz-expander-finite-copy-independent-proof-audit.txt`. This section combines those inputs with the two-sign construction in `petz-two-rare-quantum-labels-derivation.txt`.
+
+All traces are ordinary, unnormalized matrix traces, all logarithms are natural, and all spaces are finite dimensional. Write
+$$
+ \operatorname{Aff}(X,Y)=\operatorname{Tr}\sqrt X\sqrt Y
+$$
+for the square-root affinity of densities. This affinity is multiplicative and nondecreasing under CPTP maps. It is the Hilbert–Schmidt inner product of the positive square roots. Trace errors below include the factor $1/2$.
+
+**Theorem 932.1 (Binary rare-window obstruction).** Fix $0<a<1$. Take an unbounded sequence of available environmental dimensions $d$ from IV §367, with inherited involutions $S_d$ on $\mathbb C^2\otimes\mathbb C^d$ and block gap $\gamma>0$. Decrease $\gamma$ if necessary so that $\kappa=\gamma/8<1$. Fix $0<\varepsilon<\kappa$ and put
+$$
+\begin{aligned}
+ h(\varepsilon)&=\frac{1+\varepsilon}{2}\log(1+\varepsilon)
+                 +\frac{1-\varepsilon}{2}\log(1-\varepsilon),\\
+ I(a,1)&=\int_0^\infty\frac{du}{(1+u)^2(a+u)},\\
+ D_*&=(1-a)h(\varepsilon)+\frac a2 I(a,1),\\
+ u&=1-\sqrt{1-\varepsilon^2},\qquad
+ v=\frac{\varepsilon^2(1-\kappa)}{2(1-\varepsilon)}.
+\end{aligned} \tag{932.1}
+$$
+Then $0<v<\varepsilon^2/2<u<1$ and $D_*>0$. There are faithful references $B$ and exactly two faithful sources $A_+,A_-$ in the physical chart (931.1)–(931.3), with original main dimension $n=1$, $r=s\downarrow0$, retained sources $P=I_2/2$, and independently growing tail dimension $d+1$. Their actual ordinary Petz returns coincide at $R$. Their true losses are exactly equal for every $r,d$ and satisfy
+$$
+ \Delta_+=\Delta_-=: \Delta_r,\qquad
+ \frac{\Delta_r}{r}\longrightarrow D_*,\qquad
+ \frac{\|A_\pm-R\|_1}{\sqrt r}
+ \longrightarrow\frac{\sqrt a}{1+\sqrt a}. \tag{932.2}
+$$
+In particular their ordinary squared scores converge to the positive constant
+$$
+ \frac{\|A_\pm-R\|_1^2}{\Delta_r}
+ \longrightarrow \frac{a}{(1+\sqrt a)^2D_*}. \tag{932.3}
+$$
+A degree-one projection–erasure compressor with environmental dimension three identifies the two source labels exactly. Its actual compressed loss is the common bridge loss defined below, and its decoded residual error is $O(r)=o(\sqrt{\Delta_r})$.
+
+For $N\ge1$, allow different environmental CPTP encoders $\Lambda_i$ on the individual copies, with output environmental dimensions $k_i\le d/2$. They can depend on $r,d,N$ and on the entire binary family. The retained qubits are untouched. Let $\mathcal E_N=\bigotimes_{i=1}^N(\mathrm{id}_2\otimes\Lambda_i)$ and define the reverse deficiency
+$$
+ \eta_N(\mathcal E_N)=\inf_{\mathcal D_N}\max_{\theta\in\{+,-\}}
+ \frac12\left\|A_\theta^{\otimes N}
+       -\mathcal D_N\mathcal E_N(A_\theta^{\otimes N})\right\|_1, \tag{932.4}
+$$
+where $\mathcal D_N$ is any joint CPTP decoder on all compressed systems. With $p_r=(1-a)r$, uniformly over all these encoders,
+$$
+ \eta_N(\mathcal E_N)\ge\frac18
+ \left[(1-p_rv)^N-(1-p_ru)^N\right]^2. \tag{932.5}
+$$
+Consequently, whenever $Nr\to\lambda\in(0,\infty)$,
+$$
+ N\Delta_+=N\Delta_-\longrightarrow\lambda D_*,\qquad
+ \liminf\inf_{\mathcal E_N}\eta_N(\mathcal E_N)
+ \ge\frac18\left[e^{-(1-a)\lambda v}-e^{-(1-a)\lambda u}\right]^2>0.
+ \tag{932.6}
+$$
+Every fixed environmental cap is included once $d$ is sufficiently large. The forward deficiency for each chosen encoded experiment is zero.
+
+*Proof.* We first establish the dimension-uniform mark estimate. Relabel the environmental dimension in IV §367 as $d$. Its inherited input is
+$$
+\begin{gathered}
+ S_d=S_d^*,\qquad S_d^2=I_{2d},\qquad \operatorname{Tr}_E S_d=0,\\
+ \sum_{\alpha,\beta=1}^2\|[K,(S_d)_{\alpha\beta}]\|_2^2
+ \ge\gamma\left(\|K\|_2^2-\frac{|\operatorname{Tr}K|^2}{d}\right)
+ \quad(K\in M_d(\mathbb C)).
+\end{gathered} \tag{932.7}
+$$
+In particular $\operatorname{Tr}S_d=0$. Thus its $+1$ and $-1$ eigenspaces both have dimension $d$. Set
+$$
+ x=\frac{I_{2d}}{2d},\qquad D=\frac{S_d}{2d},\qquad
+ \tau_\pm=x\pm\varepsilon D. \tag{932.8}
+$$
+These are faithful densities with retained marginal $P=I_2/2$. Their eigenvalues are $(1+\varepsilon)/(2d)$ and $(1-\varepsilon)/(2d)$, each with multiplicity $d$, so
+$$
+ D(\tau_+\Vert x)=D(\tau_-\Vert x)=h(\varepsilon),\qquad
+ \operatorname{Aff}(\tau_+,\tau_-)=\sqrt{1-\varepsilon^2}=1-u.
+ \tag{932.9}
+$$
+
+Let $\Lambda:M_d\to M_k$ be any CPTP map with $k\le d/2$. Write
+$$
+ G=\Lambda(I_d),\quad G_0=I_2\otimes G,\quad
+ T=\mathrm{id}_2\otimes\Lambda,\quad W=T(S_d),\quad
+ x'=G_0/(2d),\quad D'=W/(2d).
+$$
+All inverse powers are restricted to the relevant support. Positivity gives $-x'\le D'\le x'$ and makes $D'$ vanish on $\ker x'$. Choose Kraus matrices $A_b$ for $\Lambda$. The composite of $\Lambda$ with the supported map $Y\mapsto\Lambda^*(G^{-1/2}YG^{-1/2})$ has Kraus matrices
+$$
+ K_{ba}=A_b^*G^{-1/2}A_a.
+$$
+Both $\sum_{ba}K_{ba}^*K_{ba}$ and $\sum_{ba}K_{ba}K_{ba}^*$ equal $I_d$. Each $K_{ba}$ has rank at most $k$, and $\sum_{ba}\|K_{ba}\|_2^2=d$. Expanding squared commutators, using $S_d^2=I$, gives
+$$
+\begin{aligned}
+ \sum_{ba}\|[I_2\otimes K_{ba},S_d]\|_2^2
+ &=4d-2\mathcal P,\\
+ \mathcal P&=\operatorname{Tr}[WG_0^{-1/2}WG_0^{-1/2}].
+\end{aligned}
+$$
+Apply (932.7) to each $K_{ba}$ and use
+$|\operatorname{Tr}K_{ba}|^2\le k\|K_{ba}\|_2^2$. This proves
+$$
+ 4d-2\mathcal P\ge\gamma(d-k),\qquad
+ \frac{\mathcal P}{2d}\le1-\frac\gamma4(1-k/d)\le1-\kappa.
+ \tag{932.10}
+$$
+For a positive density $X$ on its support and a supported Hermitian perturbation $Y$, let
+$$
+ h_X(Y)=\frac12\|\mathrm D\sqrt{\,\cdot\,}_X[Y]\|_2^2.
+$$
+In an eigenbasis of $X$ with eigenvalues $x_i>0$, the square-root derivative has entries $Y_{ij}/(\sqrt{x_i}+\sqrt{x_j})$. The arithmetic–geometric mean inequality therefore gives
+$$
+ h_{x'}(D')\le\frac18\sum_{ij}\frac{|D'_{ij}|^2}{\sqrt{x'_ix'_j}}
+ =\frac{\mathcal P}{16d}\le\frac{1-\kappa}{8}.
+ \tag{932.11}
+$$
+
+Here is the required nonasymptotic remainder estimate, including singular output references. Suppose $\operatorname{Tr}Y=0$ and $-X\le Y\le X$, and work on $\operatorname{supp}X$. Put $R_t=(X+tI)^{-1}$ and $C_t=R_t^{1/2}YR_t^{1/2}$, so $\|C_t\|\le1$. In the square-root resolvent integral use
+$$
+ (I+zC_t)^{-1}=I-zC_t+z^2C_t^2(I+zC_t)^{-1}.
+$$
+The linear contribution to $1-\operatorname{Aff}(X,X+zY)$ is $-z\operatorname{Tr}Y/2=0$. The remainder is exactly
+$$
+ \frac{z^2}{\pi}\int_0^\infty t^{1/2}
+ \operatorname{Tr}\left[\sqrt X R_t^{1/2}C_t^2
+       (I+zC_t)^{-1}R_t^{1/2}\right]dt.
+$$
+For $|z|<1$, scalar functional calculus bounds $C_t^2(I+zC_t)^{-1}$ above by $C_t^2/(1-|z|)$ and below by $C_t^2/(1+|z|)$. The weight outside this matrix is positive, so these bounds survive the trace. The integral with the inverse factor omitted, divided by $\pi$, is $h_X(Y)$. Indeed the sandwich identifies it with the second-order coefficient, and
+$1-\operatorname{Aff}(X,X+zY)=\|\sqrt{X+zY}-\sqrt X\|_2^2/2$ identifies that coefficient with the Sylvester derivative above. All integrals converge on the finite-dimensional support. Consequently
+$$
+ 1-\operatorname{Aff}(X,X\pm\varepsilon Y)
+ \le\frac{\varepsilon^2}{1-\varepsilon}h_X(Y). \tag{932.12}
+$$
+This argument imposes no lower bound uniform in $\Lambda$ on a positive eigenvalue of $X$. Apply it to $x',D'$. The Hilbert–Schmidt triangle inequality between $\sqrt{x'+\varepsilon D'}$, $\sqrt{x'}$, and $\sqrt{x'-\varepsilon D'}$ gives, using (932.11),
+$$
+ 1-\operatorname{Aff}(T\tau_+,T\tau_-)
+ \le\frac{4\varepsilon^2}{1-\varepsilon}h_{x'}(D')
+ \le v. \tag{932.13}
+$$
+Since $\varepsilon<\kappa$, one has $(1-\kappa)/(1-\varepsilon)<1$. Also $1-\sqrt{1-\varepsilon^2}>\varepsilon^2/2$. This proves the strict, dimension-independent per-mark gap $u>v$.
+
+We next place the mark in the physical bounded-main chart. Take the environment
+$$
+ \mathcal E=\mathbb C|m\rangle\oplus\mathbb C|b\rangle\oplus E_d,
+ \qquad \dim E_d=d,
+$$
+where $m$ is the original main flag, $b$ is the active tail flag, and $E_d$ is the rare tail sector. For $r=s\in(0,1/2)$ put $c=1-r$, $t=\sqrt r$, and $p_r=(1-a)r$. In retained order $H,L$, set $D_s=\operatorname{diag}(1,s)$ and define
+$$
+\begin{aligned}
+ H_0={}&cD_s\otimes|m\rangle\langle m|
+       +arD_s\otimes|b\rangle\langle b|
+       +p_rD_s\otimes I_d/d,\\
+ H={}&H_0+t\sqrt{sar}\bigl(|L,m\rangle\langle H,b|
+                                  +|H,b\rangle\langle L,m|\bigr),\\
+ B={}&H/(1+s),\\
+ A_\pm={}&cP\otimes|m\rangle\langle m|
+          +arP\otimes|b\rangle\langle b|+p_r\tau_\pm.
+\end{aligned} \tag{932.14}
+$$
+The last terms act on $\mathbb C^2\otimes E_d$. The only nondiagonal reference block, in the ordered coordinates $(L,m),(H,b)$, is
+$$
+ sC_r,\qquad
+ C_r=\begin{pmatrix}c&t\sqrt a\\t\sqrt a&a\end{pmatrix}. \tag{932.15}
+$$
+It is positive definite because $\det C_r=a(c-r)>0$. Every other diagonal reference entry is positive, and both sources are faithful. The bridge has zero trace and zero environmental partial trace. Hence the exact identities are
+$$
+\begin{gathered}
+ \operatorname{Tr}H=1+s,\quad\operatorname{Tr}B=1,\quad
+ \operatorname{Tr}_E H=D_s,\quad\operatorname{Tr}_E B=Q=D_s/(1+s),\\
+ \operatorname{Tr}_E M=cD_s,\quad\operatorname{Tr}_E N=rD_s,\\
+ \operatorname{Tr}A_\pm=c+ar+p_r=1,\quad
+ \operatorname{Tr}_E A_\pm=P,\quad
+ \operatorname{Tr}(A_\pm)_M=c,\quad\operatorname{Tr}(A_\pm)_T=r.
+\end{gathered} \tag{932.16}
+$$
+Thus (931.1)–(931.3) hold with $n=1$, $r/s=1$, $c\ge1/2$, and the compact faithful retained source set $\{I_2/2\}$. No restriction couples the choice of available $d$ to $r$.
+
+The ordinary Petz map for partial trace is, for every retained matrix $Z$,
+$$
+ \mathcal R_B(Z)=\sqrt B\,(Q^{-1/2}ZQ^{-1/2}\otimes I_E)\sqrt B
+              =\sqrt H\,(D_s^{-1/2}ZD_s^{-1/2}\otimes I_E)\sqrt H.
+ \tag{932.17}
+$$
+It is CP and trace preserving, since the adjoint trace identity is $\operatorname{Tr}_E B=Q$. In particular the actual return $R=\mathcal R_B(P)$ is identical for both sources. On the rare sector it equals $p_rx$. On the other untouched coordinates it equals the corresponding source entries.
+
+For an exact loss computation put $B_0=H_0/(1+s)$ and $L_r=\operatorname{Tr}A_\pm(\log H_0-\log H)$. The latter is sign independent because the reference change is confined to (932.15), where the sources agree. The block-diagonal relative entropy formula gives
+$$
+ D(A_\pm\Vert B_0)-D(P\Vert Q)=p_rh(\varepsilon). \tag{932.18}
+$$
+For clarity, on the rare block the entropy difference is
+$D(\tau_\pm\Vert Q\otimes I_d/d)-D(P\Vert Q)=D(\tau_\pm\Vert x)$.
+The identity follows because $\log(Q\otimes I_d/d)-\log x$ is retained and $\operatorname{Tr}_E\tau_\pm=P$. The common sector weights sum to one and cancel their classical logarithms. Therefore the true loss is exactly
+$$
+ \Delta_+=\Delta_-=p_rh(\varepsilon)+L_r. \tag{932.19}
+$$
+There is no asymptotic replacement in this equality.
+
+Write
+$$
+ J_c=\log c-(\log C_r)_{11},\qquad
+ J_a=\log a-(\log C_r)_{22}.
+$$
+The source masses on (932.15) are $c/2$ and $ar/2$, so
+$$
+ L_r=\frac c2J_c+\frac{ar}{2}J_a. \tag{932.20}
+$$
+The logarithm resolvent formula gives the exact positive expressions
+$$
+\begin{aligned}
+ J_c&=t^2a\int_0^\infty
+ \frac{du}{(c+u)^2(a+u)}
+ \left(1-\frac{t^2a}{(c+u)(a+u)}\right)^{-1},\\
+ J_a&=t^2a\int_0^\infty
+ \frac{du}{(a+u)^2(c+u)}
+ \left(1-\frac{t^2a}{(c+u)(a+u)}\right)^{-1}.
+\end{aligned} \tag{932.21}
+$$
+Here $t^2a/((c+u)(a+u))\le r/c<1$. For fixed $a$, dominated convergence yields
+$J_c/r\to aI(a,1)$ and $J_a=O(r)$. Thus $L_r/r\to aI(a,1)/2$. Equations (932.19)–(932.21) prove the loss limit, with constants independent of $d$. The integral in (932.1) is finite and strictly positive. Equivalently it is $(a-1-\log a)/(1-a)^2$.
+
+We compute the actual residual directly from (932.17). Write
+$$
+ F_r=\sqrt{C_r}=\begin{pmatrix}\alpha&\beta\\\beta&\delta\end{pmatrix},
+ \qquad
+ \beta=\frac{t\sqrt a}{\sqrt{c+a+2\sqrt{a(c-r)}}}.
+$$
+On (932.15), (932.17) is exactly
+$$
+ R_{\rm act}=F_r\operatorname{diag}(1/2,s/2)F_r.
+$$
+Because $\alpha^2+\beta^2=c$ and $\delta^2+\beta^2=a$, the source-minus-return block has diagonal entries $(1-s)\beta^2/2$ and $-(1-s)\beta^2/2$, and off-diagonal entry $-\beta(\alpha+s\delta)/2$. Its trace norm is
+$$
+ z_r=\sqrt{(1-s)^2\beta^4+\beta^2(\alpha+s\delta)^2}.
+ \tag{932.22}
+$$
+The rare residual is $\pm p_r\varepsilon D$, of trace norm $p_r\varepsilon$, and every other residual block vanishes. Consequently the exact formula is
+$$
+ \|A_\pm-R\|_1=z_r+p_r\varepsilon. \tag{932.23}
+$$
+As $r\to0$, $\alpha\to1$, $\delta\to\sqrt a$ and
+$\beta/\sqrt r\to\sqrt a/(1+\sqrt a)$. This proves (932.2) and (932.3) for the actual ordinary Petz score.
+
+For the asserted degree-one compression keep $|m\rangle,|b\rangle$ and erase $E_d$ to a single orthogonal flag $|e\rangle$. Explicitly, for $\Pi=|m\rangle\langle m|+|b\rangle\langle b|$, use
+$$
+ \mathcal C_E(X)=\Pi X\Pi+\operatorname{Tr}_{E_d}(X)|e\rangle\langle e|
+$$
+with the trace term understood on the discarded environmental block. Applied jointly by $\mathrm{id}_2$, the flag block is the retained partial trace of that block. Thus $A'_+=A'_-$, their flag block is $p_rP$, and the reference flag block is $p_rQ$. Their retained marginals remain exactly $P,Q$. The main and active reference block is unchanged. Inserting $B'$ into the actual Petz formula makes the flag return exactly $p_rP$ and leaves the active return in (932.22) unchanged. In particular
+$$
+ \Delta'_+=\Delta'_-=L_r,\qquad
+ \|A'_\pm-R'\|_1=z_r. \tag{932.24}
+$$
+Choose any fixed unit vector in $E_d$ and decode $|e\rangle$ to it, keeping $m,b$ by inclusion. This is an environmental isometry $\mathcal J$. The compressed rare residual is zero, giving the exact error
+$$
+ \|(A_\pm-R)-\mathcal J(A'_\pm-R')\|_1
+       =p_r\varepsilon=O(r)=o(\sqrt{\Delta_r}). \tag{932.25}
+$$
+Individually, the source, reference and return differ from their decoded compressed counterparts by at most $2p_r$ in trace norm. Indeed their only differences are rare blocks with identical trace $p_r$. This also verifies the physical marginals used by the compressed benchmark. This projection retains the sole active tail direction, so no higher rational degree or concentration estimate is required.
+
+It remains to prove the experiment bound for every allowed encoder. Orthogonality of the source sectors and (932.9) give the exact input affinity
+$$
+ \operatorname{Aff}(A_+,A_-)=c+ar+p_r(1-u)=1-p_ru.
+ \tag{932.26}
+$$
+Fix one environmental encoder $\Lambda_i$ on the full environment. Restriction to operators on $E_d$ is a CPTP map from $M_d$ to its output algebra $M_{k_i}$, so (932.13) applies. The common main and active source part has trace $1-p_r$ under both labels. Provisionally keep an auxiliary binary flag distinguishing this common part from the rare part before applying the encoder. These flagged outputs have affinity
+$$
+ (1-p_r)+p_r\operatorname{Aff}\bigl((\mathrm{id}_2\otimes\Lambda_i)\tau_+,
+                                  (\mathrm{id}_2\otimes\Lambda_i)\tau_-\bigr)
+ \ge1-p_rv.
+$$
+Erasing this auxiliary flag is CPTP and produces exactly the actual encoded sources, so their affinity is at least $1-p_rv$. The auxiliary flag is used only in the proof and is never charged as physical encoder memory. This argument remains valid when the actual encoder merges the main, active and rare sectors. It gives a uniform one-copy gain of at least $p_r(u-v)$ over (932.26), with $u-v>0$ independent of $r,d$ and of the encoder.
+
+Multiplicativity now yields
+$$
+ a_N:=\operatorname{Aff}(A_+^{\otimes N},A_-^{\otimes N})=(1-p_ru)^N,
+ \qquad
+ a'_N:=\operatorname{Aff}(\mathcal E_N A_+^{\otimes N},
+                         \mathcal E_N A_-^{\otimes N})\ge(1-p_rv)^N.
+ \tag{932.27}
+$$
+For any decoder with maximum half trace error $\eta$, Powers–Størmer gives square-root Hilbert–Schmidt error at most $\sqrt{2\eta}$ for each label. Changing the two arguments of affinity in turn and applying Cauchy–Schwarz bounds the change by $2\sqrt{2\eta}$. Affinity monotonicity under that decoder therefore implies
+$$
+ a'_N-a_N\le2\sqrt{2\eta}.
+$$
+Taking the infimum proves (932.5). Since $Nr\to\lambda$ and $p_r=(1-a)r$, the two powers in (932.27) tend to the exponentials in (932.6). The loss limit was proved independently in (932.19)–(932.21), so both exact same losses obey $N\Delta_r\to\lambda D_*$. The encoder itself is a channel from the original experiment to the encoded one and realizes zero forward error. This completes the proof. $\square$
+
+**Scope and attribution.** The bound concerns independent per-copy environmental CPTP encoders with bounded total output environmental dimension, together with arbitrary collective CPTP decoding that may also use the retained qubits. The encoders may vary with the copy and may merge sectors. Any physical classical output is part of that dimension bound. The proof does not establish (932.5) for joint encoders across copies, for unrestricted classical side information, or for encoders allowed to act jointly on a retained qubit and its environment. The inherited expander gap is the existence input from IV §367 and its cited sources. The new conclusion is the binary rare-sector placement with bounded original main dimension, exact same physical losses, positive actual score, and the finite rare-window bound. It differs in these parameters from §920 and from the whole-environment expander examples.
+
+The particular compressor in (932.24) preserves the residual at the relative scale required by §931 while its encoded binary experiment has identical labels. For the full allowed class, (932.6) proves a positive uniform reverse deficiency in the window $Nr\to\lambda>0$. This is compatible with §931.2, whose error bound need not vanish in that window. Adding the common actual return $R$ as a third experiment label preserves the binary deficiency lower bound by restriction to the two sources. No assertion is made that this added return satisfies the original-source sector-mass identities (931.3). The construction supplies a positive score and makes no above-six score claim or determination of the global constant $C(2)$. These are analytic proofs with the inherited existence input, without a Lean compilation or a formal-freezing claim.
+
+## 追加锚（本行以下为增补区）
