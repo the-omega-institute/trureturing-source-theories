@@ -1,0 +1,129 @@
+**Theorem 930.2 (A coherent retained source supplies a common spectral main).** Fix $n_0,K,c_0>0$, a compact set $\mathcal K$ of faithful qubit densities and $\nu>0$. Let the original environmental splitting have main projection $E_0$ of rank $n\le n_0$, with $n\ge1$. Assume the physical reference identities of §929,
+$$
+ \begin{aligned}
+ H&=(1+s)B,\quad D_s=\operatorname{diag}(1,s),\quad
+ Q=D_s/(1+s),\quad\operatorname{Tr}_{\rm env}B=Q,\\
+ \operatorname{Tr}_{\rm env}(E_0HE_0)&=(1-r)D_s,\qquad
+ \operatorname{Tr}_{\rm env}((I-E_0)H(I-E_0))=rD_s,\\
+ 1-r&\ge c_0,\qquad 0\le r\le Ks.
+ \end{aligned}
+ \tag{930.36}
+$$
+There is no restriction on any of the four reference bridge directions or on retained coherence within either sector. All blocks can be singular and the full reference can be saturated.
+
+Consider a fixed family of $m\ge1$ actual source densities, each supported on $B$, with retained marginal $P\in\mathcal K$ and original tail mass $r$. Assume for every label, in the displayed basis of $Q$,
+$$
+ |P_{HL}|\ge\nu.
+ \tag{930.37}
+$$
+The original source cross blocks and main blocks are arbitrary. Then, for every integer $j\ge1$ and sufficiently small $s$, one environmental CPTP compressor and one isometric environmental decoder work for the family with environmental dimension
+$$
+ d_j\le2n+8nj+4nm+1.
+ \tag{930.38}
+$$
+They preserve the exact retained marginals, have $0\le\Delta'\le\Delta$, and satisfy all residual and fidelity bounds in (930.5). Constants depend only on $n_0,K,c_0,\mathcal K,\nu$. They are independent of tail dimension, positive spectral floors, joint ranks, the losses and $m$. The absolute and fidelity constants can be chosen independently of $\nu$. The new main environment is selected from the reference alone and is common to all labels. Its sector retained matrices need not equal those in (930.36).
+
+*Proof.* Use physical retained blocks on the entire environment and define
+$$
+ D_H=H_{HH},\qquad D_L=H_{LL}/s,\qquad
+ D_{\rm av}=\frac{D_H+D_L}{2},\qquad S=\sqrt H.
+ \tag{930.39}
+$$
+Both $D_H,D_L$ are density operators, since the exact global retained matrix of $H$ is $D_s$. They depend on the reference alone.
+
+Fix one source for the estimates. The whole-reference Gibbs comparison in §913, with its gap paid by the actual loss as in (930.8), gives
+$$
+ \|P_HSP_L\|_2\le C\sqrt{s\Delta}.
+ \tag{930.40}
+$$
+Let $H_{\rm ret}=\operatorname{diag}(H_{HH},H_{LL})$ denote the retained pinch, still acting on the whole environment. The same blockwise Powers–Størmer calculation used in (930.10) yields
+$$
+ \|(S-\sqrt{H_{\rm ret}})D_s^{-1/2}\|_2
+ =\|D_s^{-1/2}(S-\sqrt{H_{\rm ret}})\|_2
+ \le C\sqrt\Delta.
+ \tag{930.41}
+$$
+Explicitly, if $S=\left(\begin{smallmatrix}U&Z\\Z^*&W\end{smallmatrix}\right)$, then $H_{HH}=U^2+ZZ^*$ and $H_{LL}=W^2+Z^*Z$. Each squared diagonal root error is at most $\|Z\|_2^2$, and each off-diagonal root block has that same squared norm. The retained weight costs at most $s^{-1}$ in the squared norm. Equation (930.40) gives (930.41) without a support inverse.
+
+Put $T_D=\operatorname{diag}(\sqrt{D_H},\sqrt{D_L})$. The actual-pair amplitude comparison and (930.41) imply
+$$
+ \|\sqrt A-\sqrt P T_D\|_2\le C\sqrt\Delta.
+ \tag{930.42}
+$$
+Taking adjoints and using self-adjointness of $\sqrt A$ gives $\|[\sqrt P,T_D]\|_2\le C\sqrt\Delta$. The exact two-by-two block calculation is
+$$
+ \|[\sqrt P,T_D]\|_2^2
+ =2|(\sqrt P)_{HL}|^2\|\sqrt{D_H}-\sqrt{D_L}\|_2^2.
+ \tag{930.43}
+$$
+For any qubit density, Cayley–Hamilton for $\sqrt P$ gives
+$$
+ P_{HL}=(\operatorname{Tr}\sqrt P)(\sqrt P)_{HL},\qquad
+ \operatorname{Tr}\sqrt P\le\sqrt2.
+$$
+Thus $|(\sqrt P)_{HL}|\ge\nu/\sqrt2$, and
+$$
+ \|\sqrt{D_H}-\sqrt{D_L}\|_2\le C_\nu\sqrt\Delta.
+ \tag{930.44}
+$$
+This estimate is labelwise with the same reference densities and a uniform constant.
+
+Operator concavity of the square root gives
+$$
+ \sqrt{D_{\rm av}}\ge\frac{\sqrt{D_H}+\sqrt{D_L}}2.
+$$
+Multiplying by either positive $\sqrt{D_X}$ and taking the trace yields
+$$
+ \operatorname{Tr}(\sqrt{D_X}\sqrt{D_{\rm av}})
+ \ge\frac{1+\operatorname{Tr}(\sqrt{D_H}\sqrt{D_L})}{2}
+ \quad(X=H,L).
+$$
+As all three densities have trace one, it follows that
+$$
+ \|\sqrt{D_X}-\sqrt{D_{\rm av}}\|_2^2
+ \le\tfrac12\|\sqrt{D_H}-\sqrt{D_L}\|_2^2.
+$$
+Combining this with (930.42) and $\|\sqrt P\|\le1$ proves
+$$
+ \|\sqrt A-\sqrt P\otimes\sqrt{D_{\rm av}}\|_2
+ \le C_\nu\sqrt\Delta.
+ \tag{930.45}
+$$
+
+Choose $E$ to be a rank-$n$ projection onto the top $n$ environmental eigenvalues of $D_{\rm av}$. At a degeneracy choose a fixed reducing rank slice. Zero eigenspaces can be used to complete the rank. This is a reference-only choice. From the original exact sector traces,
+$$
+ \operatorname{Tr}((I-E_0)D_H)=\operatorname{Tr}((I-E_0)D_L)=r.
+$$
+The Ky Fan variational principle therefore gives
+$$
+ \operatorname{Tr}((I-E)D_{\rm av})\le r,\qquad
+ \operatorname{Tr}((I-E)D_H)\le2r,\qquad
+ \operatorname{Tr}((I-E)D_L)\le2r.
+ \tag{930.46}
+$$
+The last two inequalities use positivity and $D_X\le2D_{\rm av}$. For the new environmental splitting $E\oplus(I-E)$, its tail block $N$ thus satisfies
+$$
+ \operatorname{Tr}N_{HH}\le2r,\qquad
+ \operatorname{Tr}N_{LL}\le2sr.
+ \tag{930.47}
+$$
+In particular $\|N\|\le2(1+s)r$. Environmental pinching preserves the global retained pair even when its individual sector retained matrices have nonzero coherences.
+
+It remains to verify the source hypothesis for this new splitting. The product root in (930.45) commutes with $E$, because $E$ reduces $D_{\rm av}$. Let $\mathcal P_E$ be environmental pinching and put $W=\sqrt A$. Orthogonal projection in Hilbert–Schmidt space gives
+$$
+ \|W-\mathcal P_E(W)\|_2\le C_\nu\sqrt\Delta.
+$$
+Write $W=\left(\begin{smallmatrix}U_A&Z_A\\Z_A^*&V_A\end{smallmatrix}\right)$ in the new environmental order. Then $A_M=U_A^2+Z_AZ_A^*$ and $A_T=V_A^2+Z_A^*Z_A$. Powers–Størmer bounds each diagonal squared root error by $\|Z_A\|_2^2$. Adding the two off-diagonal blocks gives
+$$
+ \|\sqrt A-\sqrt{A^d}\|_2^2
+ \le4\|Z_A\|_2^2
+ =2\|W-\mathcal P_E(W)\|_2^2
+ \le C_\nu\Delta.
+ \tag{930.48}
+$$
+Consequently the same new projection $E$ satisfies (930.3) for every label with one constant $L=C_\nu$. The argument never assumes a small original source cross block.
+
+Apply Lemma 930.1 with $a=2$ and with protected projection $F=E_0$, whose rank is $n$ and whose source success mass is exactly $1-r$. The lemma keeps the projection of $\operatorname{ran}E_0$ into the new tail, adding at most $n$ dimensions. Thus the kept space contains the original main environment, even though the grouping uses the new main environment. This gives (930.38) and the source fidelity $1-r$. The return fidelity and absolute constants in that lemma are independent of its coherence constant, hence can be chosen independently of $\nu$. The remaining estimates follow from (930.47)–(930.48).
+
+When $r=0$, positivity and the original exact zero tail mass place both reference and sources in the original main environment, and identity compression is exact. For $r>0$, exact kernels of $D_H,D_L,D_{\rm av},M,N$ and $H$ cause no extra restriction. The proof uses actual square roots, reducing spectral slices and positive resolvent shifts. All sources retain their actual support inclusion throughout compression. This completes the proof. $\square$
+

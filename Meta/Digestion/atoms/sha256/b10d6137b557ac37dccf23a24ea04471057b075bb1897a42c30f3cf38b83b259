@@ -1,0 +1,6 @@
+## 930. Compression from quantitative retained coherence by choosing a new main environment
+
+The source for this section is the actual manuscript `docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md` at Theory revision `2d3a56d615bd8ae0c13b14a981a73d27287820d2`. The source bytes at that commit were read locally. The inputs are the supported ordinary amplitude estimate proved inside §909, Theorem 913.1, the rational approximation in §921, the physical factor calculations in §§926–927, the affinity transport in Lemma 927.2, and the two-family spectral grouping in §929. The amplitude estimate is the arbitrary-supported-pair estimate inside the proof of §909. The extra hypotheses of its sharp single-flag theorem are not used here. Proposition 928.1 explains the retained dependence on bounded main dimension. The deductions below extend §929 to bounded reference tail masses and then choose a reference-dependent main environment for coherent retained sources.
+
+All spaces are finite dimensional. All logarithms are natural and all norms are unnormalized. Retained operators are lifted by the environmental identity. Root fidelity means $\mathsf F(a,b)=\|\sqrt a\sqrt b\|_1$. Dimension bounds count environmental dimensions, including an erasure flag. The physical joint dimension is twice the displayed environmental bound.
+
