@@ -1,0 +1,39 @@
+**Theorem 913.1 (The Gibbs gap controls the physical cross block).** Let $Q=\operatorname{diag}(1,s)/(1+s)$, where $0<s<1$, and let $B_T\ge0$ be any finite-dimensional joint operator with actual retained marginal $rQ$, $r>0$. On retained operators use the identity lift. Write $P_H,P_L$ for the spectral projections of $Q$ in decreasing order, $N=(1+s)B_T$, and
+$$
+Z=\exp_{\operatorname{supp} B_T}(\log B_T+\log P-\log Q),\qquad
+\Gamma=r-\operatorname{Tr}Z.
+$$
+Here the supported exponential compresses the additive retained logarithms to the support of $B_T$ and extends the result by zero. For $P$ in a fixed compact set of faithful qubit densities there are $c>0$ and $s_0>0$ depending only on that set such that, whenever $s<s_0$,
+$$
+\Gamma\ \ge\ \frac{c}{s}\|[P_L,\sqrt N]\|_2^2 .
+$$
+The constants are independent of the tail dimension, rank and positive eigenvalue floor.
+
+*Proof.* Put $z=\operatorname{Tr}Z>0$, and let $P_Z$ be the retained marginal of $Z/z$. By the Gibbs identity of §889, the actual relative-entropy loss for $(Z/z,B_T/r)$ is
+$$
+\Delta_Z=\log(r/z)-D(P_Z\Vert P)\ge0 .
+$$
+The identity holds on the positive support because $\log Z$ there equals the compressed exponent and trace pairings with $Z$ ignore the kernel. In particular $z\le r$. The logistic point evaluation of §889 gives the amplitude comparison
+$$
+\|\sqrt Z-\sqrt{z/r}\sqrt{P_Z}\,Q^{-1/2}\sqrt{B_T}\|_2^2
+\le4z\Delta_Z .
+$$
+We use the same logistic comparison before point evaluation to isolate the terms for each reference population.
+
+If $z/r$ is bounded below sufficiently close to one, Pinsker and $D(P_Z\Vert P)\le\log(r/z)$ put $P_Z$ in a fixed compact faithful set. In the complementary case $\Gamma\ge c_0r$ for a fixed $c_0>0$. Since $\|P_L\sqrt N\|_2^2=\operatorname{Tr}(P_LN)=sr$, one has $\|[P_L,\sqrt N]\|_2^2\le 2sr$. This proves the assertion in that case. In the remaining case let $q_H,q_L$ be the two eigenvalues of $Q$ and put $X=\sqrt Z$, $Y=\sqrt{(z/r)B_T}$. The supported logistic inequality of §807, scaled by $z$, gives
+$$
+\int_{\mathbb R} w(t)
+\left\|\sum_{j=H,L}q_j^{-it}\big(XP_Z^{it}P_j
+     -q_j^{-1/2}P_Z^{1/2+it}P_jY\big)\right\|_2^2dt
+ \le z\Delta_Z\le\Gamma,\qquad
+ w(t)=\frac{\pi}{\cosh(2\pi t)+1}.
+$$
+
+Write the eigenvalues of $P_Z$ as $\nu_1,\nu_2$ with $\delta=\log(\nu_2/\nu_1)\ge0$. For each $j$ the summand is a sum of two exponentials at frequencies $\alpha_j=\log(\nu_1/q_j)$ and $\alpha_j+\delta$, with Hilbert–Schmidt coefficients $D_{1j},D_{2j}$. Its value at zero is $D_{1j}+D_{2j}$. Use the scalar functions $g_j(t)=e^{it\alpha_j}$ and $h_j(t)=e^{it\alpha_j}(e^{it\delta}-1)/\delta$, with $h_j=it g_j$ when $\delta=0$. The two coefficients in this basis are $D_{1j}+D_{2j}$ and $\delta D_{2j}$. At exact coincidence the second coefficient is zero. The Gram matrix of each pair for the weight $w$ has a uniform positive lower bound: the functions $1$ and $(e^{it\delta}-1)/\delta$ are independent in $L^2(w)$ for $\delta>0$, as are $1,it$ at zero, and the Gram matrix varies continuously on the compact interval of possible $\delta$. This continuity follows from $|(e^{it\delta}-1)/\delta|\le |t|$ and the finite second moment of $w$.
+
+The two carrier frequencies differ by $\log(1/s)$. Cross Gram entries tend uniformly to zero as $s\to0$. Indeed the Fourier transform of $w$ is $k(x)=(x/2)/\sinh(x/2)$. A cross entry is $k$, a first divided difference of $k$, or a second divided difference expressed as an average of $k''$. All arguments differ from $\pm\log(1/s)$ by bounded amounts, and $k,k',k''$ decay there. The Gram matrix of the four functions therefore has a uniform positive lower bound for small $s$. Applying it coordinatewise to the Hilbert–Schmidt coefficients bounds each of the two summands at zero in squared norm by $C\Gamma$. In particular
+$$
+\|XP_L-q_L^{-1/2}\sqrt{P_Z}P_LY\|_2^2\le C\Gamma .
+$$
+Right multiplication by $P_H$ kills the first term. The compact lower bound on $P_Z$ and the lower bound on $z/r$ then give $\Gamma\ge c\,q_L^{-1}\|P_L\sqrt{B_T}P_H\|_2^2$. Since $q_L=s/(1+s)$ and the squared commutator norm is twice the squared cross-block norm, this gives the result. The argument uses the supported logistic inequality at the actual pair and allows any singular $B_T$. $\square$
+
