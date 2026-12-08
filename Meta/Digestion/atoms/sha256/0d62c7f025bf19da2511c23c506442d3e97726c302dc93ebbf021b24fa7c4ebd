@@ -1,0 +1,20 @@
+**Corollary 58.3 (Degree-one index and bounded additive errors).** Let $L^i_1=d_{\gamma,i}d_{\gamma,i}^*$ be the actual grounded flux operator of §54, retaining every positive ground-current coordinate. Then, for every $t>0$,
+
+$$
+\begin{array}{c|cc}
+ &A_\lambda&B_\lambda\\ \hline
+\dim\ker L_i&0&0\\
+\dim\ker L^i_1&m-1&m\\
+\mathcal I_i:=\operatorname{Tr}e^{-tL_i}-\operatorname{Tr}e^{-tL^i_1}&1-m&-m\\
+\nu^{\rm norm}_{1,i}:=\dim\ker L^i_1-(m-1)&0&1\\
+\mathcal I^{\rm norm}_i:=\mathcal I_i+(m-1)=-\nu^{\rm norm}_{1,i}&0&-1
+\end{array}
+\tag{58.8}
+$$
+
+This normalization subtracts a known background kernel count; the measured scalar traces remain raw. The block (58.1) is also the common first $m+1$ positive degree-one eigenvalues, with multiplicities; the degree-one zero modes precede it.
+
+For every fixed $\delta_R,\delta_H>0$, there is a single sufficiently small $\lambda>0$, depending only on these tolerances and the fixed construction, for which binary recovery of either index in (58.8) has minimax error exactly $1/2$, even given the exact vector (58.1) and both entire scalar response functions with bounded additive error tables.
+
+Proof. Theorem 54.1 gives $\dim\ker L_1=E+G-V=G-1$ and positive spectral pairing, proving (58.8). Choose $\lambda$ so that $\|R_\lambda\|_\infty\le2\delta_R$ and $\|h_\lambda\|_\infty\le2\delta_H$. For each modality supply the midpoint of its two exact trace functions. The errors relative to each model are continuous deterministic tables within the respective bounds, fixed before any private randomness and independently of the procedure. The entire observed functions and exact calibration vector coincide. Consequently every measurable randomized procedure has sum of its two error probabilities at least one, whether it uses adaptive interleavings, repeats, stopping, or the entire tables. Nontermination, if allowed, counts as failure. Taking the infimum over procedures of the maximum over the two labels and their admissible deterministic Borel error tables gives $1/2$: the lower bound just proved is attained by a fair private guess. Exact noiseless traces still distinguish the pair by Theorem 58.2. $\square$
+
