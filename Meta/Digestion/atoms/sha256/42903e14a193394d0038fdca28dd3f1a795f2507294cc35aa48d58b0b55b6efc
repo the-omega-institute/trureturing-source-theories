@@ -1,0 +1,4 @@
+## 1000. Sharp trace constants at the boundary and on the full balanced disk
+
+Use the balanced pure qubit experiments of §999. The conditional references $M_i=M_a(z_i)$ are complex qubit densities with positive probabilities $w_i$, true mean $Q=M_a(u)$, and $u=\sum_iw_i z_i$ in the open disk. The first diagonal entry $a$ is taken in the basis of the prewhitened source $Q^{-1/2}\psi=e_0/\sqrt a$. The product source $A$ and its ordinary Petz return $R$ have the same actual flag probabilities. The finite-loss assumption implies that each conditional is faithful by §998. Write $D_1=\|A-R\|_1/2$ and $\Delta=D(A\|B)-D(P\|Q)$.
+

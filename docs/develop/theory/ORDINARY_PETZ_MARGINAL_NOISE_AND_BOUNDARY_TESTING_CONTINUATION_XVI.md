@@ -2353,3 +2353,160 @@ For the reverse bound, use $u=0$ and the two flags $z=\pm t$ with equal weights.
 *Proof.* The pointwise bound in the proof of Theorem 999.2 gives $\sum_iw_iJ_a(z_i,u)\le(1-2\sqrt a+o(\sqrt a))\Delta$, uniformly in the experiment. Under the stated loss condition this is at most $\Delta-\Delta^2/2\le1-e^{-\Delta}$ for small $a$. Therefore $m_1=1-\sum_iw_iJ_a(z_i,u)\ge e^{-\Delta}$ and Theorem 995.1 applies. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1000. Sharp trace constants at the boundary and on the full balanced disk
+
+Use the balanced pure qubit experiments of §999. The conditional references $M_i=M_a(z_i)$ are complex qubit densities with positive probabilities $w_i$, true mean $Q=M_a(u)$, and $u=\sum_iw_i z_i$ in the open disk. The first diagonal entry $a$ is taken in the basis of the prewhitened source $Q^{-1/2}\psi=e_0/\sqrt a$. The product source $A$ and its ordinary Petz return $R$ have the same actual flag probabilities. The finite-loss assumption implies that each conditional is faithful by §998. Write $D_1=\|A-R\|_1/2$ and $\Delta=D(A\|B)-D(P\|Q)$.
+
+**Theorem 1000.1 (Sharp boundary coefficient two).** Along every sequence of these experiments with $a\downarrow0$, $|u|\to1$ and $\Delta>0$,
+$$
+\limsup \frac{\|A-R\|_1^2}{\Delta}\le2 .
+\tag{1000.1}
+$$
+Real two-flag families realize the limit two. All rates of approach to the boundary, conditional spectral collapse and vanishing loss are allowed.
+
+*Proof.* Change to an eigenbasis $e_L,e_H$ of $Q$ with eigenvalues $q\le h$, and write $p=|\langle e_L,\psi\rangle|^2$. Since $\psi=\sqrt Q e_0/\sqrt a$ and $\det Q=a(1-a)(1-|u|^2)$,
+$$
+q\le 2a(1-|u|^2),\qquad p\le q/a,\qquad
+\frac{p}{q}=\frac{|\langle e_L,e_0\rangle|^2}{a}\ge\frac{1-a/h}{a}.
+$$
+The last inequality uses $a=\langle e_0,Qe_0\rangle\ge h|\langle e_H,e_0\rangle|^2$. In particular $q,p\to0$ and $p>0$ for small $a$.
+
+For each flag split $\phi_i-\psi=L_i+H_i$ where
+$$
+L_i=\frac{\psi_L}{\sqrt q}(\sqrt{M_i}-\sqrt Q)e_L,\qquad
+H_i=\frac{\psi_H}{\sqrt h}(\sqrt{M_i}-\sqrt Q)e_H .
+$$
+Write $U^2=\sum_iw_i\|L_i\|^2$ and $V^2=\sum_iw_i\|H_i\|^2$. The root-column comparison (983.9) gives
+$$
+V^2\le K_{\sqrt{q/h}}^2\,\frac{q(1-p)}{hp}\,U^2=O(a)U^2 .
+$$
+The constant is absolute as $q\downarrow0$. The comparison uses both actual marginals of the block reference as in (983.5)–(983.9).
+
+Let $\ell_i\le h_i$ be the eigenvalues of $M_i$ with unit eigenvectors $m_{i,-},m_{i,+}$. Put $s_i=\sqrt{\ell_i/q}$. In the physical row identity (983.10), the two poles in the lower row of the $i$th flag are $r_i=1/s_i$ and $t_i=\sqrt{h/\ell_i}$. Indeed the full joint eigenvalue of that row is $w_i\ell_i$ and the actual environmental eigenvalue is $w_i$. The raw displacement entries in that row are $\langle m_{i,-},L_i\rangle$ and $\langle m_{i,-},H_i\rangle$, with weight $w_i$ outside the energy. The quadratic term without the integral bounds the two column norms below by $(1-\gamma)(U^2+V^2)$, where $\gamma=x/\sinh x$ and $x=\frac12\log(h/q)$. For $T>0$ set
+$$
+I_T(s)=\int_0^T\frac{dw}{(1+w)(1+sw)^2},\qquad A_T(s)=1+2I_T(s),
+$$
+and fix $0<\eta<1$. Restrict the nonnegative integral term to the lower row of each flag and to $0\le w\le T$. Use $|\alpha+\beta|^2\ge(1-\eta)|\alpha|^2-\eta^{-1}|\beta|^2$, and bound the high-pole function by one. It follows that
+$$
+\begin{aligned}
+F_T&=\sum_iw_i\bigl[A_T(s_i)|\langle m_{i,-},L_i\rangle|^2+
+                            |\langle m_{i,+},L_i\rangle|^2\bigr],\\
+\Delta&\ge (1-\eta-\gamma)F_T-\frac{2}{\eta}\log(1+T)V^2
+ \ge (1-\eta-\gamma-O_{T,\eta}(a))F_T.
+\end{aligned}
+\tag{1000.2}
+$$
+Here $U^2\le F_T$. This estimate compares errors relative to the actual loss at any positive scale.
+
+Both returned and source vectors in each flag are unit vectors. Their half trace distance is $\|(I-P)\phi_i\|$. The unique orthogonal source direction has high-coordinate modulus $\sqrt p$ in the retained eigenbasis. Therefore
+$$
+D_1\le \sum_iw_i|\langle e_L,L_i\rangle|+\sqrt p\, U+V .
+$$
+Resolve the first term in the conditional eigenbases and use weighted Cauchy–Schwarz with the weights of $F_T$. Since $|\langle m_{i,-},e_L\rangle|\le1$ and $h_i\ge1/2$, the exact mean gives
+$$
+\begin{aligned}
+\sum_iw_i|\langle e_L,L_i\rangle|
+&\le \sqrt{F_T}\left(\sum_iw_i\frac1{A_T(s_i)}
+                  +\sum_iw_i|\langle m_{i,+},e_L\rangle|^2\right)^{1/2},\\
+\sum_iw_i|\langle m_{i,+},e_L\rangle|^2
+&\le 2\sum_iw_i\langle e_L,M_i e_L\rangle=2q,\qquad
+\sum_iw_i s_i^2\le1 .
+\end{aligned}
+\tag{1000.3}
+$$
+The last relation uses $\ell_i\le\langle e_L,M_i e_L\rangle$ before taking the mean.
+
+For $s>0$ the substitution $r=w/(1+w)$ gives
+$$
+I_\infty(s)=\int_0^1\frac{1-r}{(1+(s-1)r)^2}\,dr
+\ge\frac{9}{2(s+2)^2}.
+$$
+The inequality is Jensen against the probability density $2(1-r)$ of mean $1/3$. It proves
+$$
+\frac1{1+2I_\infty(s)}
+ \le \frac{(s+2)^2}{(s+2)^2+9}
+ \le \frac{s^2+5}{12}.
+$$
+The second step follows from $(s^2+5)((s+2)^2+9)-12(s+2)^2=(s-1)^2(s^2+6s+17)$. At $s=0$ the integral diverges and the inequality extends by zero on the left. The decreasing continuous functions $1/A_T$ converge uniformly to $1/(1+2I_\infty)$ on $[0,\sqrt7]$ by monotone compact convergence to a continuous limit. Continuity at zero follows from divergence of $I_\infty(s)$ as $s\downarrow0$, by monotone convergence in the integral. For $s\ge\sqrt7$ the bound $(s^2+5)/12\ge1$ already applies at finite $T$. Thus for a scalar error $\epsilon_T\downarrow0$,
+$$
+\sum_iw_i\frac1{A_T(s_i)}\le \frac12+\epsilon_T .
+\tag{1000.4}
+$$
+This estimate remains uniform for arbitrary flag counts and spectra.
+
+Combine (1000.2)–(1000.4) and $V=O(\sqrt a)U$. Along the sequence in the theorem, for each fixed $T,\eta$,
+$$
+\limsup \frac{D_1^2}{\Delta}\le\frac{1/2+\epsilon_T}{1-\eta}.
+$$
+Let $T$ tend to infinity and $\eta$ tend to zero. The full trace norm is $2D_1$, proving (1000.1).
+
+For sharpness take a real mean $0<u<1$ and two equal flags $z_\pm=u\pm t$ with $0<t<1-u$. For each such $u,t$, the vector and log expansions in §999 give convergence of $D_1$ and $\Delta$ as $a\downarrow0$ to their $J_0,G_0$ expressions. Next take $t\downarrow0$. The squared angle derivative of $\phi_0$ in this real direction is $1/(1-u^2)$ and the quadratic coefficient of $G_0$ is $(1+u^2)/(1-u^2)$. The limiting quotient with the full trace norm is $4/(1+u^2)$. Choosing $u\uparrow1$ and then choosing $t,a$ at each $u$ so that the two preceding limits are approximated with errors tending to zero constructs the required simultaneous sequence. The retained mean is exact and both conditional coordinates are strictly inside the disk for every member. $\square$
+
+**Corollary 1000.2 (Sharp full-disk coefficient).** At each fixed $a$, let $C(a)$ be the supremum of $\|A-R\|_1^2/\Delta$ over the same balanced flag experiments with $\Delta>0$ and all $|u|<1$. Then
+$$
+C(a)=4-8\sqrt a+o(\sqrt a)\qquad(a\downarrow0).
+$$
+In particular the single-copy coefficient four holds at sufficiently small $a$ uniformly over the entire complex disk of means.
+
+*Proof.* Theorem 1000.1 implies the existence of $a_0,\kappa>0$ such that $0<a<a_0$ and $1-\kappa<|u|<1$ give quotient at most three. Otherwise taking $a,\kappa$ successively below $1/n$ would contradict (1000.1). On the remaining compact subdisk Theorem 999.2 gives the sharp expansion, including lower witnesses at $u=0$ whose quotients tend to four. For all sufficiently small $a$ the supremum over the compact subdisk is above three and equals the full-disk supremum. $\square$
+
+**Theorem 1000.3 (Coefficient two after accounting for the returned environment).** Let $P=|\psi\rangle\langle\psi|$ be pure on the retained qubit, and let $B$ be a reference on the retained qubit and an arbitrary finite quantum environment with actual marginals $Q=\operatorname{diag}(q,h)$ and $\tau$. Use the product source $A=P\otimes\tau$, its ordinary return $R$, and the loss $\Delta$ of (985.1). Put $p=|\langle e_L,\psi\rangle|^2$ and $d_E=\|\operatorname{Tr}_{\mathsf H}(R-A)\|_1$. Along every sequence with $p\to0$, $q/p\to0$ and $0<\Delta<\infty$,
+$$
+\limsup \frac{(\|A-R\|_1-d_E)^2}{\Delta}\le 2.
+\tag{1000.5}
+$$
+The constant is sharp with $d_E=0$ on a qubit environment and a faithful reference with scalar environmental commutant.
+
+*Proof.* Restrict to the support of $\tau$. First take $B$ faithful there. With $Z=\sqrt\tau$, write the source amplitude as $S=\psi\otimes Z$ and the return amplitude as $S+C$, where
+$$
+C=L+H,\qquad
+L=\frac{\psi_L}{\sqrt q}(\sqrt B-\sqrt Q\otimes Z)(e_L\otimes I),\qquad
+H=\frac{\psi_H}{\sqrt h}(\sqrt B-\sqrt Q\otimes Z)(e_H\otimes I).
+$$
+The Hilbert–Schmidt norms $U=\|L\|_2$, $V=\|H\|_2$ satisfy $V=O(\sqrt{q/p})\,U$ by (983.9). Also $U\le2\sqrt p$. Each of the two amplitude terms forming $L$ has squared Hilbert–Schmidt norm $p$ by the actual retained marginal of $B$. The two-pole energy (985.5) has $\gamma=x/\sinh x\in(0,1)$ for $x=\frac12\log(h/q)>0$ and gives $U^2+V^2\le\Delta/(1-\gamma)$. In particular $\|C\|_2^2=O(\sqrt p\,\sqrt\Delta)$ along the sequence, by using the absolute bound for one factor and the loss bound for the other.
+
+Take the complete joint reference eigenbasis $Bv_y=\lambda_yv_y$ and the environmental eigenbasis $\tau|l\rangle=\tau_l|l\rangle$. Put $s_{yl}=\sqrt{\lambda_y/(q\tau_l)}$. Write $L_{yl},H_{yl}$ for the actual entries of the amplitude operators in these bases, which include the environmental weights as specified in (985.5). The same truncated integral argument as in (1000.2), now on every row, gives
+$$
+F_T=\sum_{y,l}A_T(s_{yl})|L_{yl}|^2,\qquad
+\Delta\ge(1-\eta-\gamma-O_{T,\eta}(q/p)) F_T
+$$
+for fixed $T>0$ and $\eta\in(0,1)$. Here the high column contribution costs at most $2\eta^{-1}\log(1+T)V^2$ and $U^2\le F_T$.
+
+Let $L^{(L)}=(\langle e_L|\otimes I)L$ denote the low retained output of $L$. For any contraction $T_0$ on the environment use the test operator $W=(e_L\otimes T_0)Z$. Then $\operatorname{Tr}(W^\dagger L)=\operatorname{Tr}(T_0^\dagger L^{(L)}Z)$. The tests obey the two moment bounds
+$$
+\begin{aligned}
+\sum_{y,l}|W_{yl}|^2&=\|T_0 Z\|_2^2\le1,\\
+\sum_{y,l}s_{yl}^2|W_{yl}|^2
+ &=q^{-1}\sum_y\lambda_y\,\|T_0^\dagger(\langle e_L|\otimes I)v_y\|^2
+ \le q^{-1}\operatorname{Tr}[(|e_L\rangle\langle e_L|\otimes I)B]=1 .
+\end{aligned}
+$$
+The second identity uses the factor $\sqrt{\tau_l}$ in $W_{yl}$ and its cancellation with the denominator of $s_{yl}^2$. The uniform scalar majorant used for (1000.4) gives $\sum_{y,l}|W_{yl}|^2/A_T(s_{yl})\le1/2+\epsilon_T$. Weighted Cauchy–Schwarz and trace-norm duality therefore prove
+$$
+\|L^{(L)}Z\|_1\le\sqrt{(1/2+\epsilon_T)F_T}.
+\tag{1000.6}
+$$
+
+Write $X=R-A=CS^\dagger+SC^\dagger+CC^\dagger$ in retained output blocks. The diagonal identity $X_{HH}=\operatorname{Tr}_{\mathsf H}X-X_{LL}$ yields $\|X\|_1-d_E\le2\|X_{LL}\|_1+2\|X_{LH}\|_1$. In $X_{LH}$ the linear term containing $C^{(L)}Z$ has coefficient $\overline{\psi_H}$. The other linear term is bounded in trace norm by $\sqrt p\,\|C\|_2$. Replacing $C^{(L)}$ by $L^{(L)}$ costs at most $V$, since $\|Z\|_2=1$. The two linear terms of $X_{LL}$ cost at most $2\sqrt p\,\|C\|_2$, and each quadratic block costs at most $\|C\|_2^2$. These Hölder bounds prove
+$$
+\frac{\|X\|_1-d_E}{2}\le
+\|L^{(L)}Z\|_1+O\!\left((\sqrt p+\sqrt{q/p})\sqrt\Delta\right).
+$$
+The difference on the left is nonnegative by trace-norm contractivity. Use (1000.6), then let $T$ grow and $\eta$ decrease to obtain (1000.5). For finite-loss singular $B$, apply the finite estimates to $(1-\epsilon)B+\epsilon Q\otimes\tau$ and send $\epsilon$ to zero at fixed data. Both actual reference marginals are fixed. The return and its environmental error are continuous by the square root formula. Convexity in the second entropy argument and lower semicontinuity give convergence of the loss. This extends the same estimates with no positive spectral floor.
+
+For sharpness start with any real two-flag attaining sequence from Theorem 1000.1. Work in its balanced basis $e_0,e_1$ and the two flag coordinates. Its positive reference square root has diagonal environmental blocks $A_0,D_0$ and real diagonal off-diagonal block $K=K^\dagger$. The two entries of $K$ are distinct, since for positive coordinate $z$ the quantity $z/\sqrt{1+2\sqrt{a(1-a)}s(z)}$ strictly increases. The two-flag witnesses can be chosen with $z_\pm>0$. Replace $\tau=I/2$ by $\tau_\epsilon=I/2+\epsilon X_E$ where $X_E$ interchanges the two flag coordinates, and form
+$$
+Y_\epsilon=\begin{pmatrix}
+(a\tau_\epsilon-K^2)^{1/2}&K\\
+K&((1-a)\tau_\epsilon-K^2)^{1/2}
+\end{pmatrix},\qquad B_\epsilon=Y_\epsilon^2 .
+$$
+For each member the two square-root arguments and $Y_\epsilon$ remain positive definite at sufficiently small $\epsilon$ by continuity from the original faithful experiment. The environmental marginal is exactly $\tau_\epsilon$ and the upper retained diagonal of $Q_\epsilon=\operatorname{Tr}_E B_\epsilon$ is $a$. Choose $\psi_\epsilon=\sqrt{Q_\epsilon}e_0/\sqrt a$. The ordinary return is $Y_\epsilon(|e_0\rangle\langle e_0|\otimes I)Y_\epsilon/a$. Taking its environmental marginal gives $((a\tau_\epsilon-K^2)+K^2)/a=\tau_\epsilon$. An environmental operator commuting with $B_\epsilon$ also commutes with its square root and with $\tau_\epsilon$. It must commute with diagonal $K$ of distinct entries, and then commutation with $\tau_\epsilon$ for $\epsilon>0$ forces it to be scalar. The balanced basis is used to construct $B_\epsilon$. For the low and high coordinates in (1000.5), use an eigenbasis of the actual marginal $Q_\epsilon$. At each unperturbed witness the smaller eigenvalue $q_0$ is positive and simple. Its spectral projection $\Pi_{L,\epsilon}=(h_\epsilon I-Q_\epsilon)/(h_\epsilon-q_\epsilon)$ therefore varies continuously for small $\epsilon$. The relevant population is
+$$
+p_\epsilon=\|\Pi_{L,\epsilon}\psi_\epsilon\|^2
+=\frac{q_\epsilon}{a}\langle e_0,\Pi_{L,\epsilon}e_0\rangle .
+$$
+In the eigenbasis of $Q_\epsilon$ the product source and ordinary return are conjugated by the same retained unitary tensored with $I_E$. The return formula has this covariance because positive square roots and inverse square roots commute with unitary conjugation. The two relative entropies and the joint trace norm are unitarily invariant, and the environmental marginal and scalar environmental commutant are invariant under retained conjugation. For each witness choose $\epsilon>0$ so small that the changes in $q,p,q/p$ and the finite positive-loss trace quotient tend to zero along the sequence. Continuity at that witness follows from $q_0,p_0,\Delta_0>0$, the simple retained eigenvalues and faithfulness of the reference. The resulting faithful quantum environment family attains two and has $d_E=0$ exactly. $\square$
+
+## 追加锚（本行以下为增补区）
