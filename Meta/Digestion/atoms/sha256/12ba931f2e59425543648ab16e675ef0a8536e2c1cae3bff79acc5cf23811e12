@@ -9,3 +9,5 @@ g=a^2+x^2+b^2+c^2+z^2 ,
 $$
 so $v\times w\ne0$. If $M$ had at most three spectral values, polynomial reduction of $M^3$ to degree at most two would give a zero commutator. It therefore has four distinct values on the four-dimensional joint space. An environmental reducing operator must commute with both $X$ and $Y$ by the first two retained Pauli coefficients, so it is scalar. The two actual marginals are those of $B=M/2$. $\square$
 
+Four spectral values already allow strict failure of the exponential fidelity bound. In the two-flag experiment of XV Theorem 983.4 the normalized matrix is $X\oplus Y$. The eigenvalues of $X$ are $1/4,3/4$, while those of $Y$ tend to $0,1$ and are positive before the limit. Thus there are exactly four values for small $q>0$. The strict inequality $2(1-F)>\Delta$ from that theorem gives $F<1-\Delta/2<e^{-\Delta/2}$. The three-value threshold in Corollary 992.2 is therefore sharp for the uniform exponential fidelity conclusion on retained qubits.
+
