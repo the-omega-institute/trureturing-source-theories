@@ -1,0 +1,8 @@
+If $T$ is normal UCP, they are also equivalent to:
+
+5. There is a normal UCP map $R:M\to N$ such that
+   $\rho_0\circ R=\rho$ and $\sigma_0\circ R=\sigma$.
+6. Every $\sigma$-rotated Petz transpose on the reference support corners
+   recovers $\rho$, as well as $\sigma$; in particular the ordinary
+   transpose, at rotation zero, recovers both.
+

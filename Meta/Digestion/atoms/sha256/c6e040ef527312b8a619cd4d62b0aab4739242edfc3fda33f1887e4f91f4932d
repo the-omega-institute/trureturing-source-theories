@@ -1,0 +1,75 @@
+**Lemma 989.3 (Sign-consistent upper-boundary domination).** For every
+$t\in\mathbb R$ and $h\in M_+$, in the faithful reference corners,
+
+$$
+\gamma_t(h):=\langle K_tb,hK_tb\rangle
+\le (\rho_0\circ R_t)(h).
+\tag{989.10}
+$$
+
+These are normal positive functionals, and the right side is a state.
+No entropy-finiteness assumption is used.
+
+*Proof.* Let $K_\sigma=J_MV_\sigma J_N$. The KMS transpose identity
+at positive squares, equivalently [FH, (25)] at $t=0$, gives for $x\in N$
+
+$$
+\begin{aligned}
+\langle J_Nx\xi_{\sigma_0},R_0(h)J_Nx\xi_{\sigma_0}\rangle
+ &=\langle J_Mh^{1/2}\xi_\sigma,
+          T(x^\ast x)J_Mh^{1/2}\xi_\sigma\rangle\\
+ &\ge\|T(x)J_Mh^{1/2}\xi_\sigma\|^2
+  =\|h^{1/2}K_\sigma J_Nx\xi_{\sigma_0}\|^2.
+\end{aligned}
+\tag{989.11}
+$$
+
+The inequality is Schwarz. For the last equality use that
+$J_Mh^{1/2}J_M$ commutes with $T(x)$ and $J_M\xi_\sigma=\xi_\sigma$.
+The vectors $J_Nx\xi_{\sigma_0}$ are dense because the reference is
+faithful, and every operator in (989.11) is bounded. Hence
+$K_\sigma^\ast hK_\sigma\le R_0(h)$ as a bounded operator inequality.
+Since $P$ commutes with $h$, $C=PK_\sigma P_0$ gives, for $\eta\in H_0$,
+
+$$
+\langle C\eta,hC\eta\rangle\le\langle\eta,R_0(h)\eta\rangle.
+\tag{989.12}
+$$
+
+Relative modular covariance on the right carriers says
+$A^{it}hA^{-it}=\varsigma_{\sigma,M}^t(h)$ and likewise for $B$.
+Apply (989.12) to $\eta=B^{-it}b$ and
+$h$ replaced by $\varsigma_{\sigma,M}^{-t}(h)$. It follows that
+
+$$
+\begin{aligned}
+\gamma_t(h)
+&\le\langle B^{-it}b,
+ R_0(\varsigma_{\sigma,M}^{-t}(h))B^{-it}b\rangle\\
+&=\rho_0\bigl(\varsigma_{\sigma_0,N}^t
+             (R_0(\varsigma_{\sigma,M}^{-t}(h)))\bigr)
+ =\rho_0(R_t(h)).
+\end{aligned}
+\tag{989.13}
+$$
+
+Vector functionals are normal, and $R_t$ is normal UCP, so the last
+functional is a normal state. This proves (989.10), the content of
+[FH, Lemma 2], with the signs and support projections explicit.
+$\square$
+
+As a check on orientation, in finite faithful density matrices (989.8)
+is
+
+$$
+\Gamma(1/2+it)=\sigma^{1/2+it}
+ T(\sigma_0^{-1/2-it}\rho_0^{1/2+it})\rho^{-it}.
+\tag{989.14}
+$$
+
+Schwarz bounds its density by
+$\sigma^{1/2+it}T(\sigma_0^{-1/2-it}\rho_0
+\sigma_0^{-1/2+it})\sigma^{1/2-it}$, exactly the density of
+$\rho_0\circ R_t$ for (989.7). Equation (989.14) is an orientation
+check; (989.8)–(989.13) supply the unbounded and nonfaithful proof.
+

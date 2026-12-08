@@ -1,0 +1,11 @@
+**Theorem 989.2 (Supported sufficiency without finite entropy).** For the
+data (989.1), the following are equivalent:
+
+1. $\mathcal L_T=0$.
+2. $D_r^{\rm P}(\rho\Vert\sigma)=D_r^{\rm P}(\rho_0\Vert\sigma_0)$
+   for one $r\in(0,1)$.
+3. Those Petz divergences agree for every $r\in(0,1)$.
+4. On the spectral cyclic spaces $K_B=\overline{\{f(B)b:f\text{ bounded Borel}\}}$
+   and $K_A$ defined similarly, $V|_{K_B}$ is a unitary $W:K_B\to K_A$ and
+   $Wf(B)b=f(A)a$ for every bounded Borel $f$.
+
