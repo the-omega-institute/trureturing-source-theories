@@ -1,0 +1,19 @@
+**Corollary 1008.2 (The oriented flag pair).** In the balanced qubit chart of §999 rotate the true mean to $u\ge0$ and put
+$$
+h(r)=(1+2\sqrt{a(1-a)}\sqrt{1-r^2})^{-1/2}.
+$$
+For any finite flag law at a nonzero mean with
+$$
+(1-2a)\operatorname{Cov}(\operatorname{Re}z,h(|z|))\ge0,
+\tag{1008.4}
+$$
+the signed mean overlap $\operatorname{Re}\mathbb E\langle\phi_a(u),\phi_a(z)\rangle$ is at least $e^{-\Delta/2}$. Consequently $m_1\ge e^{-\Delta}$ and the all-copy bound holds. In particular a real pair $x<u<y$ with its exact mean weights satisfies the bound whenever $(1-2a)(x+y)\ge0$. Any strict violation for $0<a<1/2$ therefore admits a real two-flag witness with $x<-y$ and $0<u<y$.
+
+*Proof.* Set $c=\sqrt{a(1-a)}$. In the original chart take the real eigenvectors $(\cos\theta,-\sin\theta)$ and $(\sin\theta,\cos\theta)$ of $Q=M_a(u)$, with the lower eigenvalue first and $0<\theta<\pi/2$. They give nonnegative coordinates of $e_0$ and hence of $\phi_a(u)$. Their rotation angle satisfies $\cos(2\theta)=(1-2a)/\sqrt{(1-2a)^2+4c^2u^2}$. The square-root identity $\sqrt{M_a(z)}=h(|z|)(M_a(z)+\sqrt{\det M_a(z)}I)$ gives the real off-diagonal of $K$ in that basis as
+$$
+c\cos(2\theta)\mathbb E[(\operatorname{Re}z-u)h(|z|)] .
+$$
+Thus (1008.4) is the condition of Theorem 1008.1. The normalized flag formula shows that its real purification overlap is the signed mean in the claim, whose square is bounded above by $m_1$ by Cauchy–Schwarz. For the real pair its covariance has the sign of $h(|y|)-h(|x|)$, hence the sign of $x+y$. The central mean $u=0$ is already covered for $a\le1/2$ by Theorem 1007.1. Apply the faithful real-pair reduction of Theorem 1004.2 to a hypothetical strict violation. $\square$
+
+The sign condition includes faithful coherent environments. For instance use a qubit environment with $\tau=I_2/2$ and $M$ initially given by the two blocks $M_a(0),M_a(1/2)$ at $a=1/4$. The actual retained marginal is $Q=M_a(1/4)$. Perturb that normalized reference by $\eta Z_R\otimes X_E$, where $Z=\operatorname{diag}(1,-1)$ and $X$ interchanges the two basis vectors. Both actual marginals are preserved, and faithfulness and the strict positive real off-diagonal in the retained eigenbasis persist for sufficiently small $|\eta|>0$. The environmental Pauli coefficients of $M$ include nonzero multiples of $X_E,Z_E$ and hence do not commute. The same example accepts a mixed source obtained by mixing the chart source with a positive amount of $I_2/2$ while keeping some positive weight on the chart source. It therefore has noncommuting averaged square root and actual reference marginal, and satisfies (1008.1).
+

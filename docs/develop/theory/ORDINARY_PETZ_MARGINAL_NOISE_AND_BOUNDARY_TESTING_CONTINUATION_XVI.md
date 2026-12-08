@@ -3529,3 +3529,67 @@ At the origin, the squared-overlap logarithm has coefficient $r^2/(1+r)^2$ in $|
 Finally the smaller eigenvalue is $d^2+O(d^4)$ and its weight is $b+O(d^2)$ as $d\downarrow0$, by the two spectral projections of the conditional matrix. The larger eigenvalue is $1+O(d^2)$. It follows that $\mathfrak D_a=-2b\log d+\log a+o(1)$, while $e^{-\mathfrak L_a}=a+2bd+O(d^2)$ by (1007.1). Inverting the first estimate gives the large-loss expression. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1008. A square-root sign condition for ordinary Petz recovery
+
+Use the actual-marginal setup $A=P\otimes\tau$, $B$, $Q$, $R_B(P)$ and $\Delta$ of §992, with faithful $Q,\tau$ and finite $\Delta$. Suppose $B$ commutes with $I\otimes\tau$. Write $M=B(I\otimes\tau^{-1})$, let $\mathbb E_\tau$ be the retained expectation of §992 and put
+$$
+L=\sqrt Q,\qquad K=\mathbb E_\tau\sqrt M,\qquad
+s=\operatorname{Re}\operatorname{Tr}(P K L^{-1}).
+$$
+In the amplitude representation of §992, $s$ is the real overlap of the physical purifications.
+
+**Theorem 1008.1 (A sufficient sign condition).** Let $P$ be pure, with unit vector $\psi$. Use an eigenbasis of $Q$ phased so that the coordinates of $\psi$ are real and nonnegative. Suppose the real parts of the off-diagonal entries of $K$ between indices in the support of $\psi$ are nonnegative. Then
+$$
+s\ge e^{-\Delta/2},\qquad
+F(A,R_B(P))\ge e^{-\Delta/2},\qquad
+\frac12\|A^{\otimes N}-R_B(P)^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}
+\quad(N\ge1).
+\tag{1008.1}
+$$
+For a retained qubit the same conclusion holds for mixed $P$ if $\operatorname{Re}(P_{10}K_{01})\ge0$ in an eigenbasis of $Q$. The conclusions allow singular $B$ of finite loss.
+
+*Proof.* For any real symmetric positive definite matrix $C$ whose off-diagonal entries are nonnegative and a strictly positive real unit vector $h$, set $D_{ii}=(Ch)_i/h_i$. Then $D>0$ and
+$$
+v^*(D-C)v=\sum_{i<j} C_{ij}h_i h_j
+   \left|\frac{v_i}{h_i}-\frac{v_j}{h_j}\right|^2\ge0.
+$$
+Thus monotonicity of the operator logarithm bounds its expectation in $C$ by that in $D$. For any positive diagonal matrix $L$ the scalar log Jensen inequality now gives
+$$
+\langle h,(\log C-\log L)h\rangle
+\le\sum_i h_i^2\log(D_{ii}/L_{ii})
+\le \log\langle h,C L^{-1}h\rangle .
+\tag{1008.2}
+$$
+If $h$ has zero coordinates, first compress $C$ and $L$ to the support of $h$. Compression Jensen for $\log$ bounds the original expectation by the compressed one. The diagonal reference logarithm and the overlap on the right are preserved exactly.
+
+For the pure source apply the unital operator Jensen inequality to $\log(\sqrt M+\epsilon I)$ for $\epsilon>0$, giving the upper bound $\log(K+\epsilon I)$ after averaging over the environment. Next apply compression to the support of $\psi$. Conjugation in the chosen eigenbasis fixes $\psi$, so a further operator Jensen inequality replaces the compressed matrix by its entrywise real part. This real part is positive definite with nonnegative off-diagonal entries. Apply (1008.2) to it and the compressed diagonal $L$. The real overlap is unaffected by these operations, and the resulting inequality is
+$$
+\operatorname{Tr}\left[P\left(\mathbb E_\tau\log(\sqrt M+\epsilon I)-\log L\right)\right]
+\le\log\left(s+\epsilon\operatorname{Tr}(P L^{-1})\right).
+\tag{1008.3}
+$$
+The left converges to $-\Delta/2$. Indeed $\Delta=\operatorname{Tr}(P\log Q)-\operatorname{Tr}((P\otimes\tau)\log_+ M)$ since the reference commutes with $I\otimes\tau$, and finite loss makes the source vanish on $\ker M$. The limit in (1008.3) implies $s>0$ and $s\ge e^{-\Delta/2}$. The amplitude proof of Theorem 992.1 gives the remaining comparisons.
+
+For a mixed qubit source, choose the phase of the eigenbasis so that $K_{01}$ is real and nonnegative. If $K_{01}=0$, choose it so that $P_{10}$ is real and nonnegative. Then the real part of $P$ is a real positive semidefinite matrix with nonnegative off-diagonal entry. It is a convex combination of pure states with nonnegative real vectors. In fact when its first diagonal entry $p$ is positive, the matrix with entries $(p,r,r,q)$ is the sum of the two rank-at-most-one factors from vectors $(\sqrt p,r/\sqrt p)$ and $(0,\sqrt{q-r^2/p})$, and when $p=0$ it is diagonal. Average the pure-vector inequality (1008.2) for $C=K+\epsilon I$ over this decomposition, and use scalar log Jensen on the right. Both operands depend only on the real part of $P$, since $K,L$ are real. The initial operator log Jensen from $\sqrt M+\epsilon I$ applies directly to $P$. This proves (1008.3) and the same limit. $\square$
+
+**Corollary 1008.2 (The oriented flag pair).** In the balanced qubit chart of §999 rotate the true mean to $u\ge0$ and put
+$$
+h(r)=(1+2\sqrt{a(1-a)}\sqrt{1-r^2})^{-1/2}.
+$$
+For any finite flag law at a nonzero mean with
+$$
+(1-2a)\operatorname{Cov}(\operatorname{Re}z,h(|z|))\ge0,
+\tag{1008.4}
+$$
+the signed mean overlap $\operatorname{Re}\mathbb E\langle\phi_a(u),\phi_a(z)\rangle$ is at least $e^{-\Delta/2}$. Consequently $m_1\ge e^{-\Delta}$ and the all-copy bound holds. In particular a real pair $x<u<y$ with its exact mean weights satisfies the bound whenever $(1-2a)(x+y)\ge0$. Any strict violation for $0<a<1/2$ therefore admits a real two-flag witness with $x<-y$ and $0<u<y$.
+
+*Proof.* Set $c=\sqrt{a(1-a)}$. In the original chart take the real eigenvectors $(\cos\theta,-\sin\theta)$ and $(\sin\theta,\cos\theta)$ of $Q=M_a(u)$, with the lower eigenvalue first and $0<\theta<\pi/2$. They give nonnegative coordinates of $e_0$ and hence of $\phi_a(u)$. Their rotation angle satisfies $\cos(2\theta)=(1-2a)/\sqrt{(1-2a)^2+4c^2u^2}$. The square-root identity $\sqrt{M_a(z)}=h(|z|)(M_a(z)+\sqrt{\det M_a(z)}I)$ gives the real off-diagonal of $K$ in that basis as
+$$
+c\cos(2\theta)\mathbb E[(\operatorname{Re}z-u)h(|z|)] .
+$$
+Thus (1008.4) is the condition of Theorem 1008.1. The normalized flag formula shows that its real purification overlap is the signed mean in the claim, whose square is bounded above by $m_1$ by Cauchy–Schwarz. For the real pair its covariance has the sign of $h(|y|)-h(|x|)$, hence the sign of $x+y$. The central mean $u=0$ is already covered for $a\le1/2$ by Theorem 1007.1. Apply the faithful real-pair reduction of Theorem 1004.2 to a hypothetical strict violation. $\square$
+
+The sign condition includes faithful coherent environments. For instance use a qubit environment with $\tau=I_2/2$ and $M$ initially given by the two blocks $M_a(0),M_a(1/2)$ at $a=1/4$. The actual retained marginal is $Q=M_a(1/4)$. Perturb that normalized reference by $\eta Z_R\otimes X_E$, where $Z=\operatorname{diag}(1,-1)$ and $X$ interchanges the two basis vectors. Both actual marginals are preserved, and faithfulness and the strict positive real off-diagonal in the retained eigenbasis persist for sufficiently small $|\eta|>0$. The environmental Pauli coefficients of $M$ include nonzero multiples of $X_E,Z_E$ and hence do not commute. The same example accepts a mixed source obtained by mixing the chart source with a positive amount of $I_2/2$ while keeping some positive weight on the chart source. It therefore has noncommuting averaged square root and actual reference marginal, and satisfies (1008.1).
+
+## 追加锚（本行以下为增补区）

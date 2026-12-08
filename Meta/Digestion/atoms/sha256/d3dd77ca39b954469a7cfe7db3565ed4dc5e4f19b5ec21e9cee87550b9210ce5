@@ -1,0 +1,9 @@
+## 1008. A square-root sign condition for ordinary Petz recovery
+
+Use the actual-marginal setup $A=P\otimes\tau$, $B$, $Q$, $R_B(P)$ and $\Delta$ of §992, with faithful $Q,\tau$ and finite $\Delta$. Suppose $B$ commutes with $I\otimes\tau$. Write $M=B(I\otimes\tau^{-1})$, let $\mathbb E_\tau$ be the retained expectation of §992 and put
+$$
+L=\sqrt Q,\qquad K=\mathbb E_\tau\sqrt M,\qquad
+s=\operatorname{Re}\operatorname{Tr}(P K L^{-1}).
+$$
+In the amplitude representation of §992, $s$ is the real overlap of the physical purifications.
+
