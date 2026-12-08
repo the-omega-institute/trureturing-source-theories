@@ -1,0 +1,8 @@
+## 1007. The sharp finite-loss and all-copy profile at the central mean
+
+Use the balanced ordinary Petz experiment of §999 with $u=0$. Fix $0<a\le1/2$ and write $b=1-a$. For a flag $z$, define $v=ab|z|^2$ and $d=\sqrt{ab-v}$. The conditional tangent loss $\mathfrak D_a(v)=G_a(z,0)$ and negative log squared overlap $\mathfrak L_a(v)=-\log X_a(z,0)$ are radial. In particular,
+$$
+\mathfrak L_a(v)=-\log\frac{(a+d)^2}{a(1+2d)},\qquad 0\le v<ab .
+\tag{1007.1}
+$$
+
