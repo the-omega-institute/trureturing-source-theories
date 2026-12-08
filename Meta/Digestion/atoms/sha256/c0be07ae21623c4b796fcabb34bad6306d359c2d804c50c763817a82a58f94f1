@@ -1,0 +1,26 @@
+**Corollary 961.3 (Directional trace bound in full nontracial environments).**
+For every fixed retained eigenvalue ratio strictly between zero and one,
+there is a neighborhood of equal environmental eigenvalues in which the
+coefficient-four directional bound holds at arbitrary environmental
+dimension for every retained source. It also holds at the retained
+ratio $1/256$ for environments with two distinct eigenvalues in ratio
+$1/262144$, with arbitrary multiplicities. Both conclusions persist
+under sufficiently small changes of the indicated spectral parameters.
+
+*Proof.* The strictness in Theorem 961.1 is uniform over the compact
+space of pure retained sources at each fixed unequal retained spectrum.
+The entries of the physical matrix $K$ and the budget are continuous
+in the faithful spectra, since the resolvent integrals and the positive
+definite energy matrix are continuous. Thus the scalar condition
+holds whenever each pair of environmental eigenvalues has normalized
+weights sufficiently close to $(1/2,1/2)$. Apply Theorem 960.1.
+
+In a two-eigenvalue environment at the second stated ratio, pairs within
+one eigenspace use Theorem 961.1. Pairs crossing the eigenspaces use
+Proposition 961.2. Exchanging the environmental labels takes $W$ to
+$W^*$ and interchanges the $12$ and $21$ budget coordinates, so each
+ordering has the same certificate. Compactness of the source space
+and strictness give the open neighborhood of these spectra. Once
+again Theorem 960.1 includes arbitrary directions and mixed retained
+sources. $\square$
+

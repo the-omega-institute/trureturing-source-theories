@@ -1921,3 +1921,211 @@ is below $0.6965$. The physical objective at the intermediate ratio
 requires the coisometry constraint. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 961. Exact weighted certificates at equal weights and at a nontracial pair
+
+Retain the weighted matrix test (960.1), with
+$\theta=q_H/(q_L+q_H)$. This section treats arbitrary pure retained
+sources, including coherent superpositions in the $Q$ eigenbasis.
+
+**Theorem 961.1 (All source angles at equal environmental weights).**
+For $f=g=1/2$ and every faithful retained qubit $Q$, the physical
+matrix $K$ satisfies (960.1) for every pure $P$. If the retained
+eigenvalues differ, the inequality is strict for every pure $P$.
+
+*Proof.* Scale $Q$ to $\operatorname{diag}(x^2,1)$, with
+$x=\sqrt{q_L/q_H}$. Scaling $Q$ multiplies the readout $R$ and energy
+$\mathbf E$ by reciprocal first and second powers of the scale,
+respectively, so $K$ is unchanged. Rephase its eigenbasis to write
+$\psi=(\sqrt p,\sqrt{1-p})^{\mathsf T}$. Set $k=\sqrt{p(1-p)}$ and
+write the traceless block as $W=\left(\begin{smallmatrix}d&y\\z&-d\end{smallmatrix}\right)$.
+Use input coordinates $r=(y+z)/\sqrt2$, $s=(y-z)/\sqrt2$. On output,
+keep $C_{11}$ and use $B_\pm=(C_{12}\pm C_{21})/\sqrt2$ in the
+$(\psi,\psi^\perp)$ basis with $\psi^\perp=(-\sqrt{1-p},\sqrt p)^{\mathsf T}$.
+
+Write
+
+$$
+A=p/x^2-(1-p),\quad B=\frac{p/x-(1-p)}{1+x},\quad
+B_s=\frac{p/x+(1-p)}{1+x},\quad M_0=1+1/x^2.
+$$
+
+The three readings from (956.1) are
+$Ad+\sqrt2kr/x$, $-kM_0d/\sqrt2+Br$, and $B_s s$, respectively.
+For $0<x<1$ let $\ell=-\log x$ and put
+
+$$
+J_L=\frac{x^{-2}-1-2\ell}{(1-x^2)^2},\qquad
+J_H=\frac{x^2-1+2\ell}{(1-x^2)^2}.
+$$
+
+These are the resolvent integrals with poles $(x^2,x^2,1)$ and
+$(x^2,1,1)$, respectively. The actual two-direction energy, in the
+$(d,r,s)$ coordinates, has entries
+
+$$
+\mathbf E_{dd}=2(p/x^4+1-p),\quad
+\mathbf E_{rr}=\mathbf E_{ss}=2(pJ_L+(1-p)J_H),\quad
+\mathbf E_{dr}=2\sqrt2k(J_L-J_H),\quad \mathbf E_{ds}=\mathbf E_{rs}=0.
+$$
+
+These entries follow by using the two block directions $W,W^*$ in
+(950.2). Each equal environmental weight contributes a factor two
+after rescaling its resolvent variable to remove $1/2$.
+
+Set $D_\theta=\operatorname{diag}(\theta,1/2,1/2)$ and
+$K=R\mathbf E^{-1}R^{\mathsf T}$. The Schur complement equates
+$K\preceq D_\theta$ with
+$\mathbf E-R^{\mathsf T}D_\theta^{-1}R\succeq0$. Its antisymmetric entry
+is nonnegative by convexity of the square and the one-pole estimates
+$J_L\ge1/[x^2(1+x)^2]$ and $J_H\ge1/(1+x)^2$. These follow from
+$(\sqrt t-1)^2\le t-1-\log t$ at $t=1/x^2$ and $t=x^2$, and are strict
+when $x<1$.
+
+The symmetric block has entries
+
+$$
+\begin{aligned}
+a_{11}&=(1-x^2)A^2+k^2M_0^2,\\
+a_{22}&=2\left[p\left(J_L-\frac{1}{x^2(1+x)^2}\right)
+ +(1-p)\left(J_H-\frac{1}{(1+x)^2}\right)-k^2\right],\\
+a_{12}&=\sqrt2 k\left[2(J_L-J_H)-(1+x^2)A/x+M_0 B\right].
+\end{aligned}
+\tag{961.1}
+$$
+
+In particular $a_{11}>0$ for $x<1$. The block is affine in $\ell$.
+The elementary log bounds
+$2(1-x)/(1+x)\le\ell\le(1-x^2)/(2x)$ follow by differentiation.
+It suffices to check the determinant at these two rational endpoints.
+For the lower endpoint the integral values are
+$((3x+1)/(x^2(1+x)^3),(x+3)/(1+x)^3)$, and for the upper endpoint
+they are $(1/(x^2(1+x)),1/(x(1+x)))$.
+
+Put $x=1/(1+u)$ and $p=v/(1+v)$. Multiply $\det(a_{ij})$ by
+$x^5(1+x)^6(1+u)^{11}(1+v)^3$ at the lower endpoint and by
+$x^5(1+x)^2(1+u)^7(1+v)^3$ at the upper endpoint. Substitution in
+(961.1) gives the following coefficient rows in ascending powers of
+$v$, indexed by the power of $u$. The respective multipliers simplify to
+$(u+2)^6(1+v)^3$ and $(u+2)^2(1+v)^3$. Omitted rows are zero.
+
+| Power of $u$ | Lower endpoint coefficients | Upper endpoint coefficients |
+| ---: | --- | --- |
+| 1 | 64, 128, 256, 64 | 4, 20, 4, 4 |
+| 2 | 192, 576, 1472, 512 | 6, 50, 26, 22 |
+| 3 | 224, 1136, 3728, 1824 | 2, 66, 66, 50 |
+| 4 | 128, 1128, 5592, 3808 | 0, 58, 86, 60 |
+| 5 | 36, 476, 5724, 5156 | 0, 34, 62, 40 |
+| 6 | 4, −40, 4388, 4728 | 0, 12, 24, 14 |
+| 7 | 0, −84, 2608, 2972 | 0, 2, 4, 2 |
+| 8 | 0, 0, 1148, 1264 | |
+| 9 | 0, 12, 336, 348 | |
+| 10 | 0, 2, 56, 56 | |
+| 11 | 0, 0, 4, 4 | |
+
+At the lower endpoint split $4u^6$ into two copies of $2u^6$.
+The first gives a nonnegative quadratic together with
+$-40u^6v+4388u^6v^2$, since $40^2\le4\cdot2\cdot4388$.
+The other gives a nonnegative quadratic with
+$-84u^7v+1148u^8v^2$, since $84^2\le4\cdot2\cdot1148$.
+Every remaining term is nonnegative. For $u>0$, both determinant
+polynomials are strictly positive at each finite $v\ge0$.
+The terms in $v^3$ also give strict positivity at $p=1$ after taking
+the limit. Convex interpolation proves the symmetric block positive
+definite at the actual logarithm whenever $x<1$. Continuity gives
+positive semidefiniteness at $x=1$. $\square$
+
+**Proposition 961.2 (An exact nontracial test and a failed unweighted choice).**
+For the fixed spectra
+$Q=\operatorname{diag}(1,256)/257$ and
+$(f,g)=(1,262144)/262145$, (960.1) is strict for every pure retained
+source. For these spectra the replacement of $\theta$ by one fails
+at a pure source with coordinates $(1,128)/\sqrt{16385}$.
+
+*Proof.* Work with raw weights $(1,256)$ and $(1,262144)$.
+Restoring the normalizations multiplies $R$ by $257$ and
+$\mathbf E$ by $257^2\cdot262145$. Use the raw budget
+$\operatorname{diag}(\theta(f+g),\theta f+(1-\theta)g,\theta g+(1-\theta)f)$
+with $\theta=256/257$. Write $\psi=(1,w)/\sqrt{1+w^2}$, with endpoint
+$\psi=(0,1)$ by continuity. Use the real coordinate basis
+$(\operatorname{diag}(1,-1),E_{12},E_{21})$ for $W$.
+
+The quadratic energy matrix is obtained by polarization from
+
+$$
+\mathcal E_{\rm raw}(W)=\sum_{(a,b,T)\in\{(f,g,W),(g,f,W^*)\}}
+ b\sum_{i,j,k} T_{ij}\overline{T_{ik}}P_{jk}\,I(aq_i,bq_j,bq_k),
+\qquad I(u,v,z)=\int_0^\infty\frac{ds}{(s+u)(s+v)(s+z)}.
+$$
+
+For distinct poles, $I$ is the sum of $-\log u/[(u-v)(u-z)]$ and
+its two cyclic counterparts. For repeated
+poles, use the formula in §958.2. The readout is (956.1). Since the
+poles are dyadic and their square roots are rational, the matrix
+$(1+w^2)^2(\mathbf E-R^{\mathsf T}D^{-1}R)$, with $D$ the raw budget,
+has polynomial entries in $w$ and is affine in $\log2$.
+
+Place $\log2$ between $0.6931471805$ and $0.6931471806$ by summing
+10 terms of the $\operatorname{atanh}(1/3)$ series multiplied by two,
+with remainder at most $2(1/3)^{21}/[21(1-(1/3)^2)]$. At either rational
+endpoint the leading principal minors of orders one to three are
+polynomials in $w^2$. Substitution in the energy and readout formulas
+gives the following strict rational lower bounds for their coefficients,
+in ascending order.
+
+| Order | Coefficient lower bounds |
+| ---: | --- |
+| 1 | $4\cdot10^{-5},4\cdot10^{-5},6\cdot10^{-10}$ |
+| 2 | $6\cdot10^{-13},1.3\cdot10^{-12},6\cdot10^{-13},1.1\cdot10^{-14},6\cdot10^{-19}$ |
+| 3 | $1.2\cdot10^{-17},3.7\cdot10^{-17},3.8\cdot10^{-17},1.3\cdot10^{-17},2.3\cdot10^{-19},1.8\cdot10^{-22},9\cdot10^{-27}$ |
+
+Sylvester's criterion at both log endpoints and matrix affinity give
+strict positivity. The leading coefficients give the same statement
+at the omitted source endpoint $w=\infty$ after dividing each minor
+by $(1+w^2)^{2j}$, where $j$ is its order.
+
+For the failed choice $\theta=1$ use $w=128$ and
+$W=\left(\begin{smallmatrix}-2/3&1\\-1/2&2/3\end{smallmatrix}\right)$.
+It is traceless, so both physical marginal requirements hold for
+the off-diagonal environmental perturbation. The upper-right raw
+reading and its energy evaluate to
+
+$$
+b_0=\frac{52558276}{757529327115},\qquad
+\mathcal E_0=\frac{462429177}{127985098617840640}
++\frac{35259215086817658565823}{24278485610278087707032665252200}\log2.
+$$
+
+The same log enclosure and rational arithmetic give
+$b_0^2>(26/25)\mathcal E_0$. Normalization yields
+$K_{22}\ge |C_{12}|^2/\mathcal E>(26/25)f$, violating the budget with
+$\theta=1$. This comparison is a failure of that scalar certificate
+for a genuine physical direction. $\square$
+
+**Corollary 961.3 (Directional trace bound in full nontracial environments).**
+For every fixed retained eigenvalue ratio strictly between zero and one,
+there is a neighborhood of equal environmental eigenvalues in which the
+coefficient-four directional bound holds at arbitrary environmental
+dimension for every retained source. It also holds at the retained
+ratio $1/256$ for environments with two distinct eigenvalues in ratio
+$1/262144$, with arbitrary multiplicities. Both conclusions persist
+under sufficiently small changes of the indicated spectral parameters.
+
+*Proof.* The strictness in Theorem 961.1 is uniform over the compact
+space of pure retained sources at each fixed unequal retained spectrum.
+The entries of the physical matrix $K$ and the budget are continuous
+in the faithful spectra, since the resolvent integrals and the positive
+definite energy matrix are continuous. Thus the scalar condition
+holds whenever each pair of environmental eigenvalues has normalized
+weights sufficiently close to $(1/2,1/2)$. Apply Theorem 960.1.
+
+In a two-eigenvalue environment at the second stated ratio, pairs within
+one eigenspace use Theorem 961.1. Pairs crossing the eigenspaces use
+Proposition 961.2. Exchanging the environmental labels takes $W$ to
+$W^*$ and interchanges the $12$ and $21$ budget coordinates, so each
+ordering has the same certificate. Compactness of the source space
+and strictness give the open neighborhood of these spectra. Once
+again Theorem 960.1 includes arbitrary directions and mixed retained
+sources. $\square$
+
+## 追加锚（本行以下为增补区）
