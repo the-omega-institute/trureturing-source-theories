@@ -3804,3 +3804,124 @@ Taking the infimum proves (932.5). Since $Nr\to\lambda$ and $p_r=(1-a)r$, the tw
 The particular compressor in (932.24) preserves the residual at the relative scale required by §931 while its encoded binary experiment has identical labels. For the full allowed class, (932.6) proves a positive uniform reverse deficiency in the window $Nr\to\lambda>0$. This is compatible with §931.2, whose error bound need not vanish in that window. Adding the common actual return $R$ as a third experiment label preserves the binary deficiency lower bound by restriction to the two sources. No assertion is made that this added return satisfies the original-source sector-mass identities (931.3). The construction supplies a positive score and makes no above-six score claim or determination of the global constant $C(2)$. These are analytic proofs with the inherited existence input, without a Lean compilation or a formal-freezing claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 933. Finite-family quantization of a semi-classical physical rare tail
+
+Use Continuation XII §§920, 925 and 931 at Theory pin `f9b05087824dc579bbd8bc4a38a39b4ae5fb764d`. This section gives a finite-family experiment comparison in the physical product-reference rare-tail chart. Its companion §932 concerns the fixed-two-label quantum-tail obstruction. Throughout, trace norms are unnormalized and simulation errors use half trace norm.
+
+**Theorem 933.1 (Common environmental quantization including actual Petz returns).** Fix a protected environment core $F$ of dimension $d_0$, containing the original main environment and all active bridge directions. Let the remaining environment $E$ have orthonormal basis $(e_x)_{x=1}^n$. On the retained qubit $H$, take a faithful density $Q$ and densities $P_1,\ldots,P_m$. Let $0<p<1$ and suppose the physical reference and supported source densities have the exact forms
+$$
+ B=(1-p)\beta\oplus p(Q\otimes\omega),\qquad
+ A_\ell=(1-p)\alpha_\ell\oplus p\tau_\ell,
+ \tag{933.1}
+$$
+where $\beta,\alpha_\ell$ are arbitrary densities on $H\otimes F$ with retained marginals $Q,P_\ell$, respectively, and
+$$
+ \omega=\sum_x\omega_x|e_x\rangle\langle e_x|,\qquad
+ \tau_\ell=\sum_x\tau_{\ell,x}\otimes|e_x\rangle\langle e_x|,\qquad
+ \sum_x\tau_{\ell,x}=P_\ell.
+ \tag{933.2}
+$$
+Here $\omega$ and every $\tau_\ell$ have trace one, $\tau_{\ell,x}\ge0$, and $\tau_\ell$ is supported on $Q\otimes\omega$. Exact kernels and arbitrary noncommutation among the retained blocks are allowed. Thus the global retained marginals are exactly $Q,P_\ell$. In a rare-tail scaling assume $p\le\kappa r$ for fixed $\kappa$. The case $p\asymp r$ is included.
+
+For every $\delta>0$ there are one environmental CPTP encoder $C_E$ and one environmental CPTP decoder $D_E$, common to all labels, with output environment dimension
+$$
+ d_0+J,\qquad J\le C_m(1+\delta^{-1})^{4m+1},
+ \tag{933.3}
+$$
+independent of $n$, the reference spectral floor and all block kernels. Both channels act identically on the protected core. Write $C=\operatorname{id}_H\otimes C_E$, $D=\operatorname{id}_H\otimes D_E$ and
+$$
+ R_\ell=B^{1/2}(Q^{-1/2}P_\ell Q^{-1/2}\otimes I)B^{1/2},\qquad
+ R_\ell'=(CB)^{1/2}(Q^{-1/2}P_\ell Q^{-1/2}\otimes I)(CB)^{1/2}.
+$$
+These are the actual ordinary-Petz returns before and after compression. They satisfy
+$$
+ R_\ell'=C(R_\ell),\qquad
+ \max_{\rho\in\mathcal S}\|\rho-DC(\rho)\|_1\le p\delta,
+ \qquad \mathcal S=\{B,A_1,\ldots,A_m,R_1,\ldots,R_m\}.
+ \tag{933.4}
+$$
+Compression and decoding preserve every retained marginal exactly. For the labelled experiments $(\rho^{\otimes N})_{\rho\in\mathcal S}$ and $((C\rho)^{\otimes N})_{\rho\in\mathcal S}$, the forward deficiency is zero and the reverse deficiency is at most
+$$
+ \min\{1,Np\delta/2\}\le\min\{1,\kappa L\delta/2\}
+ \quad\text{when }Nr\le L.
+ \tag{933.5}
+$$
+The witnessing channels are $C^{\otimes N}$ and $D^{\otimes N}$. Hence any prescribed positive comparison error on this finite rare window admits a dimension bound depending only on $d_0,m,\kappa,L$ and that error. No sharpness is asserted for the exponent $4m+1$.
+
+*Proof.* First recompute the return from the physical reference. Put $T_\ell=Q^{-1/2}P_\ell Q^{-1/2}$. Direct-sum square roots and the product rare block give
+$$
+ R_\ell=(1-p)\sqrt\beta(T_\ell\otimes I_F)\sqrt\beta
+          \oplus p(P_\ell\otimes\omega).
+ \tag{933.6}
+$$
+The normalized core return has trace $\operatorname{Tr}(T_\ell Q)=1$. Formula (933.6) holds with singular $\beta$ and $\omega$ by their positive square roots. Every bridge internal to $F$ remains inside this exact core expression.
+
+Define the probability envelope
+$$
+ w_x=\frac{\omega_x+\sum_{\ell=1}^m\operatorname{Tr}\tau_{\ell,x}}{m+1}.
+$$
+Its sum is one. A zero $w_x$ forces $\omega_x=0$ and all $\tau_{\ell,x}=0$. For $w_x>0$ set $X_{\ell,x}=\tau_{\ell,x}/w_x$ and $b_x=\omega_x/w_x$. Then
+$$
+ X_{\ell,x}\ge0,\qquad
+ \|X_{\ell,x}\|_1\le m+1,\qquad 0\le b_x\le m+1.
+ \tag{933.7}
+$$
+Partition these tuples deterministically into cells so that two tuples in one cell satisfy $\|X_{\ell,x}-X_{\ell,y}\|_1\le\delta$ for every $\ell$ and $|b_x-b_y|\le\delta$. For completeness, represent a Hermitian qubit matrix by its two diagonal entries and the real and imaginary parts of its upper off-diagonal entry. Every coordinate lies in $[-M,M]$, where $M=m+1$. A half-open grid with coordinate width $\delta/4$ works. Indeed a matrix difference with coordinate differences at most $h$ has trace norm at most $\sqrt{12}h$. Use the same grid width for $b$. In real dimension $4m+1$ the number of occupied cells is at most $(2+8M/\delta)^{4m+1}$, which gives (933.3) with a constant depending only on $m$.
+
+For each occupied cell $c$, set
+$$
+ W_c=\sum_{x\in c}w_x>0,\qquad
+ \Omega_c=\sum_{x\in c}\omega_x,\qquad
+ S_{\ell,c}=\sum_{x\in c}\tau_{\ell,x}.
+$$
+The encoder keeps $F$ unchanged and sends each rare basis flag in cell $c$ to a single orthogonal flag $f_c$. Explicit environmental Kraus operators are the identity inclusion on $F$ and $|f_{c(x)}\rangle\langle e_x|$ for every $x$. Assign zero-envelope basis vectors to any occupied cell. These Kraus operators have adjoint products summing to the input identity. The decoder has the identity inclusion on $F$ and Kraus operators
+$$
+ \sqrt{w_x/W_c}\,|e_x\rangle\langle f_c|\quad(x\in c).
+$$
+Their adjoint products also sum to the identity. Thus both maps are CPTP on the full environment algebras, including arbitrary inputs. They preserve the retained qubit identically.
+
+The compressed rare reference is $pQ\otimes\sum_c\Omega_c|f_c\rangle\langle f_c|$ and its core is $(1-p)\beta$. Repeating the computation of (933.6) gives rare return $pP_\ell\otimes\sum_c\Omega_c|f_c\rangle\langle f_c|$ and the identical original core return. This proves $R_\ell'=C(R_\ell)$ exactly.
+
+Put $\overline X_{\ell,c}=S_{\ell,c}/W_c$ and $\overline b_c=\Omega_c/W_c$. Each is a convex average of the coordinates in its cell, so
+$$
+ \|X_{\ell,x}-\overline X_{\ell,c}\|_1\le\delta,\qquad
+ |b_x-\overline b_c|\le\delta\quad(x\in c).
+$$
+After decoding, the source block at $x$ is $p w_x\overline X_{\ell,c}$, and the rare reference scalar is $p w_x\overline b_c$. Orthogonality of the rare flags and $\sum_xw_x=1$ give source trace error at most $p\delta$ and scalar reference error at most $p\delta$. Tensoring the latter scalar difference with the normalized $Q$ or $P_\ell$ gives the same bound for $B$ or $R_\ell$. The protected core is exact. This proves (933.4).
+
+For normalized states, expanding the difference of tensor powers into $N$ terms gives
+$$
+ \|\rho^{\otimes N}-(DC\rho)^{\otimes N}\|_1
+ \le N\|\rho-DC\rho\|_1.
+$$
+The forward images are exact, and this inequality proves (933.5). For example choose $\delta\le2\varepsilon/(\kappa L)$ when $L>0$ to obtain reverse error at most $\varepsilon$. All constructions are independent of the unknown label and its prior. $\square$
+
+**Proposition 933.2 (Common-core marked-Poisson comparison).** Let a separately labelled family have states $\sigma_\theta=(1-p)\gamma\oplus p\zeta_\theta$, with the same known normalized core density $\gamma$ and the same $p$ for every label. The normalized quantum marks $\zeta_\theta$ may have arbitrary finite dimension and arbitrary noncommutation. Its $N$-copy experiment is exactly equivalent in both directions to
+$$
+ \mathcal B_\theta=\bigoplus_{k=0}^N
+   {N\choose k}p^k(1-p)^{N-k}\zeta_\theta^{\otimes k}.
+ \tag{933.8}
+$$
+On the countable direct sum of mark tensor powers, define
+$$
+ \mathcal P_\theta=\bigoplus_{k\ge0}
+   e^{-Np}\frac{(Np)^k}{k!}\zeta_\theta^{\otimes k},
+ \qquad \zeta_\theta^{\otimes0}=1.
+ \tag{933.9}
+$$
+There are common CPTP simulations between the original experiment and (933.9) with half-trace error at most $\min\{1,Np^2\}$ in either direction, uniformly in all labels, priors and mark dimensions. In particular this error tends to zero when $p\le\kappa r$, $Nr\le L$ and $r\to0$.
+
+*Proof.* Measure the core/rare sector at every position, order the rare factors by their original positions, and discard the core factors. This preserves the states and gives (933.8). Conditional on $k$, every subset of $k$ positions has the same probability $1/{N\choose k}$. Conversely draw that subset uniformly, insert $N-k$ copies of $\gamma$, and permute the $k$ ordered quantum marks into the chosen positions. The resulting state is exactly $\sigma_\theta^{\otimes N}$. These operations are common CPTP channels, with the quantum marks untouched.
+
+For one trial, the total variation distance between $\operatorname{Bern}(p)$ and $\operatorname{Pois}(p)$ is $p(1-e^{-p})\le p^2$. Indeed their common probability mass is $(1-p)+pe^{-p}$. Couple $N$ independent pairs with this mismatch probability. The probability of any mismatch is at most $Np^2$, so summing the coordinates proves
+$$
+ \operatorname{TV}(\operatorname{Bin}(N,p),\operatorname{Pois}(Np))\le Np^2.
+$$
+Embed (933.8) in the countable carrier of (933.9). Every normalized block is the same $\zeta_\theta^{\otimes k}$ in both states. Their half-trace distance is therefore exactly the total variation distance of the count laws. For a forward simulation use the exact count reduction and this inclusion. For a reverse simulation measure the count, use the exact restoration channel for $k\le N$, and prepare any fixed normalized output for $k>N$. This defines a CPTP channel on the whole carrier. Its action on $\mathcal B_\theta$ is exact, so contractivity bounds its error on $\mathcal P_\theta$ by $Np^2$. Finally $Np^2\le\kappa^2 Lr$. $\square$
+
+The common-core hypothesis in Proposition 933.2 must be checked for the selected labels. In Theorem 933.1 the normalized source cores $\alpha_\ell$ and return cores $\sqrt\beta(T_\ell\otimes I)\sqrt\beta$ can differ. Proposition 933.2 applies to any subfamily whose normalized core agrees across its labels. The full source-and-return family always has the comparison (933.5).
+
+**Scope and attribution.** This is a direct finite-dimensional proof from the physical product rare block, a probability envelope, a real box grid and trace-norm contraction. It is `repo-derived`, with no literature-priority claim. The protected core may contain the active reference bridges used in §920 and the bounded-main setting of §931. The number $m$ is fixed, as required by the covering bound. Section 920 allows the number of classical labels to grow. Section 925 concerns conditional environmental decision risks at a specified physical loss. The companion §932 permits fully quantum rare environmental marks and obtains its obstruction with two labels. Here the shared classical environmental basis supplies the common finite tuple partition while retaining all qubit matrix blocks. Proposition 933.2 specializes the tag-and-order mechanism and the $Np^2$ count coupling already proved in Continuation I §69.1, with the related noncommuting direct-sum construction in Continuation V §386. Its proof is included here for the stated common-core family. These assertions concern experiment comparison on $Nr\le L$ and include the actual recomputed Petz labels through (933.6).
+
+## 追加锚（本行以下为增补区）

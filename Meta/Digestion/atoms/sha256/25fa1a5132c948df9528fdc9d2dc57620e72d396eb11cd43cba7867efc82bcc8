@@ -1,0 +1,88 @@
+**Theorem 933.1 (Common environmental quantization including actual Petz returns).** Fix a protected environment core $F$ of dimension $d_0$, containing the original main environment and all active bridge directions. Let the remaining environment $E$ have orthonormal basis $(e_x)_{x=1}^n$. On the retained qubit $H$, take a faithful density $Q$ and densities $P_1,\ldots,P_m$. Let $0<p<1$ and suppose the physical reference and supported source densities have the exact forms
+$$
+ B=(1-p)\beta\oplus p(Q\otimes\omega),\qquad
+ A_\ell=(1-p)\alpha_\ell\oplus p\tau_\ell,
+ \tag{933.1}
+$$
+where $\beta,\alpha_\ell$ are arbitrary densities on $H\otimes F$ with retained marginals $Q,P_\ell$, respectively, and
+$$
+ \omega=\sum_x\omega_x|e_x\rangle\langle e_x|,\qquad
+ \tau_\ell=\sum_x\tau_{\ell,x}\otimes|e_x\rangle\langle e_x|,\qquad
+ \sum_x\tau_{\ell,x}=P_\ell.
+ \tag{933.2}
+$$
+Here $\omega$ and every $\tau_\ell$ have trace one, $\tau_{\ell,x}\ge0$, and $\tau_\ell$ is supported on $Q\otimes\omega$. Exact kernels and arbitrary noncommutation among the retained blocks are allowed. Thus the global retained marginals are exactly $Q,P_\ell$. In a rare-tail scaling assume $p\le\kappa r$ for fixed $\kappa$. The case $p\asymp r$ is included.
+
+For every $\delta>0$ there are one environmental CPTP encoder $C_E$ and one environmental CPTP decoder $D_E$, common to all labels, with output environment dimension
+$$
+ d_0+J,\qquad J\le C_m(1+\delta^{-1})^{4m+1},
+ \tag{933.3}
+$$
+independent of $n$, the reference spectral floor and all block kernels. Both channels act identically on the protected core. Write $C=\operatorname{id}_H\otimes C_E$, $D=\operatorname{id}_H\otimes D_E$ and
+$$
+ R_\ell=B^{1/2}(Q^{-1/2}P_\ell Q^{-1/2}\otimes I)B^{1/2},\qquad
+ R_\ell'=(CB)^{1/2}(Q^{-1/2}P_\ell Q^{-1/2}\otimes I)(CB)^{1/2}.
+$$
+These are the actual ordinary-Petz returns before and after compression. They satisfy
+$$
+ R_\ell'=C(R_\ell),\qquad
+ \max_{\rho\in\mathcal S}\|\rho-DC(\rho)\|_1\le p\delta,
+ \qquad \mathcal S=\{B,A_1,\ldots,A_m,R_1,\ldots,R_m\}.
+ \tag{933.4}
+$$
+Compression and decoding preserve every retained marginal exactly. For the labelled experiments $(\rho^{\otimes N})_{\rho\in\mathcal S}$ and $((C\rho)^{\otimes N})_{\rho\in\mathcal S}$, the forward deficiency is zero and the reverse deficiency is at most
+$$
+ \min\{1,Np\delta/2\}\le\min\{1,\kappa L\delta/2\}
+ \quad\text{when }Nr\le L.
+ \tag{933.5}
+$$
+The witnessing channels are $C^{\otimes N}$ and $D^{\otimes N}$. Hence any prescribed positive comparison error on this finite rare window admits a dimension bound depending only on $d_0,m,\kappa,L$ and that error. No sharpness is asserted for the exponent $4m+1$.
+
+*Proof.* First recompute the return from the physical reference. Put $T_\ell=Q^{-1/2}P_\ell Q^{-1/2}$. Direct-sum square roots and the product rare block give
+$$
+ R_\ell=(1-p)\sqrt\beta(T_\ell\otimes I_F)\sqrt\beta
+          \oplus p(P_\ell\otimes\omega).
+ \tag{933.6}
+$$
+The normalized core return has trace $\operatorname{Tr}(T_\ell Q)=1$. Formula (933.6) holds with singular $\beta$ and $\omega$ by their positive square roots. Every bridge internal to $F$ remains inside this exact core expression.
+
+Define the probability envelope
+$$
+ w_x=\frac{\omega_x+\sum_{\ell=1}^m\operatorname{Tr}\tau_{\ell,x}}{m+1}.
+$$
+Its sum is one. A zero $w_x$ forces $\omega_x=0$ and all $\tau_{\ell,x}=0$. For $w_x>0$ set $X_{\ell,x}=\tau_{\ell,x}/w_x$ and $b_x=\omega_x/w_x$. Then
+$$
+ X_{\ell,x}\ge0,\qquad
+ \|X_{\ell,x}\|_1\le m+1,\qquad 0\le b_x\le m+1.
+ \tag{933.7}
+$$
+Partition these tuples deterministically into cells so that two tuples in one cell satisfy $\|X_{\ell,x}-X_{\ell,y}\|_1\le\delta$ for every $\ell$ and $|b_x-b_y|\le\delta$. For completeness, represent a Hermitian qubit matrix by its two diagonal entries and the real and imaginary parts of its upper off-diagonal entry. Every coordinate lies in $[-M,M]$, where $M=m+1$. A half-open grid with coordinate width $\delta/4$ works. Indeed a matrix difference with coordinate differences at most $h$ has trace norm at most $\sqrt{12}h$. Use the same grid width for $b$. In real dimension $4m+1$ the number of occupied cells is at most $(2+8M/\delta)^{4m+1}$, which gives (933.3) with a constant depending only on $m$.
+
+For each occupied cell $c$, set
+$$
+ W_c=\sum_{x\in c}w_x>0,\qquad
+ \Omega_c=\sum_{x\in c}\omega_x,\qquad
+ S_{\ell,c}=\sum_{x\in c}\tau_{\ell,x}.
+$$
+The encoder keeps $F$ unchanged and sends each rare basis flag in cell $c$ to a single orthogonal flag $f_c$. Explicit environmental Kraus operators are the identity inclusion on $F$ and $|f_{c(x)}\rangle\langle e_x|$ for every $x$. Assign zero-envelope basis vectors to any occupied cell. These Kraus operators have adjoint products summing to the input identity. The decoder has the identity inclusion on $F$ and Kraus operators
+$$
+ \sqrt{w_x/W_c}\,|e_x\rangle\langle f_c|\quad(x\in c).
+$$
+Their adjoint products also sum to the identity. Thus both maps are CPTP on the full environment algebras, including arbitrary inputs. They preserve the retained qubit identically.
+
+The compressed rare reference is $pQ\otimes\sum_c\Omega_c|f_c\rangle\langle f_c|$ and its core is $(1-p)\beta$. Repeating the computation of (933.6) gives rare return $pP_\ell\otimes\sum_c\Omega_c|f_c\rangle\langle f_c|$ and the identical original core return. This proves $R_\ell'=C(R_\ell)$ exactly.
+
+Put $\overline X_{\ell,c}=S_{\ell,c}/W_c$ and $\overline b_c=\Omega_c/W_c$. Each is a convex average of the coordinates in its cell, so
+$$
+ \|X_{\ell,x}-\overline X_{\ell,c}\|_1\le\delta,\qquad
+ |b_x-\overline b_c|\le\delta\quad(x\in c).
+$$
+After decoding, the source block at $x$ is $p w_x\overline X_{\ell,c}$, and the rare reference scalar is $p w_x\overline b_c$. Orthogonality of the rare flags and $\sum_xw_x=1$ give source trace error at most $p\delta$ and scalar reference error at most $p\delta$. Tensoring the latter scalar difference with the normalized $Q$ or $P_\ell$ gives the same bound for $B$ or $R_\ell$. The protected core is exact. This proves (933.4).
+
+For normalized states, expanding the difference of tensor powers into $N$ terms gives
+$$
+ \|\rho^{\otimes N}-(DC\rho)^{\otimes N}\|_1
+ \le N\|\rho-DC\rho\|_1.
+$$
+The forward images are exact, and this inequality proves (933.5). For example choose $\delta\le2\varepsilon/(\kappa L)$ when $L>0$ to obtain reverse error at most $\varepsilon$. All constructions are independent of the unknown label and its prior. $\square$
+
