@@ -1,0 +1,15 @@
+# Wu cubic signed cold spectral transfer, continuation VII: the exact crossover reset
+
+This volume continues §443 from Theory revision
+`eecae9634c24a5fd1d73a3746456a90361f780d8`. It uses generic-v1 with
+append-only numbering and the terminal append anchor.
+[Continuation VI §443](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md#443-local-entropy-compensation-below-critical-separation-and-the-true-signed-prefix-reset)
+
+The finite-dimensional energy and sharp one-site coefficient use Jinsong Wu’s
+Remark 3.15 and equations (3.54)–(3.55).
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+
+The crossover proof and deductions are repo-derived from §§441–443.
+An independent Codex CLI audit checked the compression, Gibbs normalization and
+reduced marginal estimates. GPT Pro reviewed the support and entropy arguments.
+

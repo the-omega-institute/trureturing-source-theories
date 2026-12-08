@@ -1,0 +1,10 @@
+## 444. Exact crossover coercivity and the true signed prefix reset
+
+Theorem 443.1 assumed $b=o(\beta a)$. We replace it by
+$b=O(\beta a)$, including $b\asymp\beta a$, while retaining the
+independent condition $T=o(\beta)$ on the prefix. The two terms that
+must now be preserved are the actual low-block pinching entropy and the
+physical high-mass normalization. A retained compression-Jensen defect
+controls the former without any uniform lower bound on the prefix Gibbs
+spectrum.
+
