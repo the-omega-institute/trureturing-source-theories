@@ -2619,3 +2619,76 @@ $$
 Apply (1002.1). The attaining examples have $h_\tau=R_M$, so their risk gap is one quarter of the entire joint trace error. They retain the same two physical hypotheses, including after adjoining the common type III state. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1003. Correlation budgets and the interaction part of the reference logarithm
+
+Let $H=\mathbb C^2$, let $E$ be finite dimensional and let $B>0$ be a joint reference density with retained marginal $Q$. For any joint density $\rho$, write $P=\operatorname{Tr}_E\rho$, $\tau=\operatorname{Tr}_H\rho$, and $\pi=P\otimes\tau$. The product support $\mathcal S=\operatorname{supp}P\otimes\operatorname{supp}\tau$ contains the support of every coupling of $P,\tau$. All auxiliary variational problems below take place on $\mathcal S$, where $\pi>0$. Write $L$ for the compression of the full $\log B$ to $\mathcal S$. The real linear space $\mathcal L$ consists of the local observables $A\otimes I+I\otimes C$ on this support. Put
+$$
+I=D(\rho\Vert\pi),\qquad m=\operatorname{Tr}[(\rho-\pi)L],\qquad
+K=\inf_{U\in\mathcal L}\|L-U\|_\infty .
+$$
+Use the true loss $\Delta=D(\rho\Vert B)-D(P\Vert Q)$ and the true ordinary return $R=\sqrt B (Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt B$. The product source $\pi$ has loss $\Delta_0$ and the same ordinary return. Equality of the two marginals gives
+$$
+\Delta=\Delta_0+I-m .\tag{1003.1}
+$$
+Indeed, the expectation of $\log\pi=\log P\otimes I+I\otimes\log\tau$ on the product support is equal for $\rho$ and $\pi$. The identity uses the compression of the original reference logarithm to $\mathcal S$.
+
+**Theorem 1003.1 (Exact fixed-marginal response and its sharp BKM coefficient).** Let $\mathcal C$ be the set of densities on $\mathcal S$ with marginals $P,\tau$. For $t\ge0$ define
+$$
+M(t)=\max_{\zeta\in\mathcal C,\ D(\zeta\Vert\pi)\le t}\operatorname{Tr}[(\zeta-\pi)L] .
+$$
+Then for $t>0$,
+$$
+\begin{aligned}
+M(t)&=\inf_{s>0}\frac{t+F(s)}s,\\
+F(s)&=\inf_{U\in\mathcal L}\bigl[\log\operatorname{Tr}\exp(\log\pi+sL+U)-\operatorname{Tr}\pi(sL+U)\bigr] .
+\end{aligned}\tag{1003.2}
+$$
+For fixed $s>0$ the second infimum is attained, and its Gibbs density is the unique coupling maximizing $s\operatorname{Tr}[(\zeta-\pi)L]-D(\zeta\Vert\pi)$. Let $\Omega_\pi(A)=\int_0^1\pi^{r}A\pi^{1-r}\,dr$ be the BKM covariance operator and define
+$$
+V=\min_{U\in\mathcal L}\operatorname{Tr}[(L-U)\Omega_\pi(L-U)] .
+$$
+Writing $L_H=(\mathrm{id}\otimes\tau)(L)$, $L_E=(P\otimes\mathrm{id})(L)$ and $\ell=\operatorname{Tr}(\pi L)$, the minimizing residual is $L_\perp=L-L_H\otimes I-I\otimes L_E+\ell I$. In particular $V\le K^2$. At fixed data, $M(t)=\sqrt{2Vt}+O(t)$ as $t\downarrow0$. The opposite signed response has the same sharp coefficient. Moreover, for any coupling $\rho\le b\pi$ with $b\ge1$,
+$$
+|m|\le\sqrt{2b V I} .\tag{1003.3}
+$$
+This finite estimate is uniform in spectra and dimensions. When $V=0$, the response is identically zero.
+
+*Proof.* For fixed $s$ use the Gibbs variational formula for every choice of local $U$. Since its expectation is fixed on $\mathcal C$, the displayed expression for $F(s)$ bounds the supremum of $sm-I$ over couplings from above. The supremum is attained by compactness and is strictly concave as a function of the coupling, hence its maximizer is unique. It is faithful on $\mathcal S$. If a candidate maximizer has a kernel, mixing it with $\pi$ at weight $\epsilon$ raises its von Neumann entropy by a strictly positive quantity of order $\epsilon|\log\epsilon|$ on that kernel. To see the order, the eigenvalues issuing from zero are bounded below by $\epsilon\lambda_{\min}(\pi)$ and above by $O(\epsilon)$ by the operator lower bound and Weyl's inequality. The positive eigenvalues contribute $O(\epsilon)$, and the linear terms change by $O(\epsilon)$. The mixture preserves both marginals and raises the objective. At the faithful maximizer all variations $X=X^*$ with both partial traces zero are available. Their trace-annihilator is exactly $\mathcal L$, by adjointness of the two partial traces. The entropy stationarity condition therefore puts $\log\zeta-\log\pi-sL$ in $\mathcal L$. The maximizer has the displayed Gibbs form for a local $U$ and saturates the variational formula. This proves the second line and attainment.
+
+The map $M$ is bounded, nondecreasing and concave by compactness of the coupling set, convexity of relative entropy and linearity of the response. For $t>0$ it has a supporting slope $\lambda\ge0$. If $\lambda>0$, its supporting inequality gives $\sup_{\zeta\in\mathcal C}[m(\zeta)-\lambda D(\zeta\Vert\pi)]\le M(t)-\lambda t$. A coupling attaining $M(t)$ and its entropy feasibility give the reverse bound. Set $s=1/\lambda$. If $\lambda=0$, then $M(t)$ is the unconstrained maximum of $m$ and $F(s)/s$ tends to it as $s\to\infty$, since entropy is bounded on $\mathcal C$ at fixed $\pi$. For every $s>0$ the variational upper bound also gives $M(t)\le(t+F(s))/s$. This proves the first line of (1003.2).
+
+For the metric estimate write $X=\rho-\pi$ and let $L_\perp=L-U_*$ at a minimum in the definition of $V$. The BKM inner product is positive definite on the finite matrix space on $\mathcal S$, so the orthogonal projection exists. Pairing $L$ against $A\otimes I$ reduces the BKM inner product to the pairing of $L_H$ and $A$ for $P$, since the two powers of $\tau$ combine under the environmental trace. Pairing against $I\otimes C$ gives the corresponding identity for $\tau$. The displayed residual has both state-weighted conditional expectations zero, and is therefore the orthogonal residual. In a spectral basis of $\pi$, the logarithmic means defining $\Omega_\pi$ are bounded by the arithmetic means. Hence $\operatorname{Tr}(Y\Omega_\pi(Y))\le\operatorname{Tr}(\pi Y^2)\le\|Y\|_\infty^2$ for Hermitian $Y$. Minimize over $Y=L-U$ to obtain $V\le K^2$. Its stationarity says $\operatorname{Tr}[U\Omega_\pi(L_\perp)]=0$ for all $U\in\mathcal L$. Thus $X_*=\Omega_\pi(L_\perp)$ has both marginals zero. Let $g_\pi(X,X)=\operatorname{Tr}[X\Omega_\pi^{-1}(X)]$. Cauchy–Schwarz gives $|m|^2\le Vg_\pi(X,X)$. The inverse covariance is the Fréchet derivative of the logarithm, as follows by evaluating both multipliers in a spectral basis of $\pi$. Its quadratic form is $\int_0^\infty\operatorname{Tr}[X(\pi+u)^{-1}X(\pi+u)^{-1}]\,du$. For the path $\pi+rX$ and $0\le r<1$, the hypothesis $\rho\le b\pi$ gives $\pi+rX\le b\pi$. Resolvent order bounds the path quadratic form below by the one for $b\pi$. Indeed $A\mapsto\operatorname{Tr}(XAXA)$ is increasing on positive $A$ for Hermitian $X$, since for $A=B+C$, $B,C\ge0$, the two cross traces and the $C$ term are nonnegative. Rescaling the resolvent variable gives $g_{b\pi}=b^{-1}g_\pi$. Integrate the entropy Hessian with weight $1-r$ to obtain $I\ge g_\pi(X,X)/(2b)$. The endpoint follows by continuity if it is singular. This proves (1003.3).
+
+At fixed $\pi$, every coupling with entropy at most $t$ has $\|X\|_1\le\sqrt{2t}$ by Pinsker, and hence $\rho\le(1+O(\sqrt t))\pi$. This gives the sharp upper coefficient. If $V>0$, the faithful states $\pi+\epsilon X_*$ are actual couplings for sufficiently small positive or negative $\epsilon$, with $m=\epsilon V$ and $I=\epsilon^2 V/2+O(|\epsilon|^3)$. Along either ray $I$ is strictly increasing in $|\epsilon|$ close to zero by the positive entropy Hessian. Choosing the exact budget gives the matching lower coefficients. When $V=0$, $L$ is local on $\mathcal S$, so both signed responses vanish. $\square$
+
+**Corollary 1003.2 (Correlation necessary for a strict ordinary-Petz score).** In (1003.1), write $e=\|\rho-R\|_1$ and $v=\|\rho-\pi\|_1$. Then
+$$
+e\le v+\sqrt{6(\Delta-I+m)}\le \sqrt{2I}+\sqrt{6(\Delta-I+M(I))} .\tag{1003.4}
+$$
+For $c>6$ and $\Delta>0$, a strict score $e^2>c\Delta$ requires
+$$
+I>\frac{(c-6)^2\Delta^2}{2(6K+2\sqrt{c\Delta})^2} .\tag{1003.5}
+$$
+Under $\rho\le b\pi$ it also requires
+$$
+I>\frac{(c-6)^2\Delta^2}{2(6\sqrt{bV}+2\sqrt{c\Delta})^2} .\tag{1003.6}
+$$
+The statements apply with unmatched environmental marginals and preserve the original physical output qubit and true loss.
+
+*Proof.* Apply XV Theorem 980.1 to $(\pi,B)$, which uses its actual $P,Q$ and permits arbitrary environmental state $\tau$. This gives $\|\pi-R\|_1\le\sqrt{6\Delta_0}$. Triangle inequality and (1003.1) give (1003.4). The local subtraction gives $m\le Kv\le K\sqrt{2I}$ by Pinsker. In the order-relative case (1003.3) instead gives $m\le\sqrt{bV}\sqrt{2I}$. In either case write $k$ for the corresponding upper coefficient. If $\sqrt{2I}<\sqrt{c\Delta}$, square the resulting strict inequality $\sqrt{c\Delta}-\sqrt{2I}<\sqrt{6(\Delta-I+k\sqrt{2I})}$ to obtain
+$$
+(c-6)\Delta<(6k+2\sqrt{c\Delta})\sqrt{2I}-8I.
+$$
+Discarding the final nonpositive term gives the stated thresholds. If $\sqrt{2I}\ge\sqrt{c\Delta}$ the same strict lower bound on $\sqrt{2I}$ already follows from $(c-6)\Delta<2c\Delta\le(6k+2\sqrt{c\Delta})\sqrt{2I}$. This proves both implications. Tensoring with a common faithful environmental spectator preserves (1003.1), $K$ and the observables' optimal response. In fact the compressions of the local Hamiltonian certificate in the two directions use addition of the spectator logarithm and conditional expectation in its state, respectively. The marginal on the original pair has entropy no larger than the full correlation budget by data processing, and a product spectator lift attains the same response. $\square$
+
+**Proposition 1003.3 (An actual two-qubit response attaining the metric coefficient).** Take $Z=\operatorname{diag}(1,-1)$, $P=\tau=I_2/2$, and $B=e^{J Z\otimes Z}/(4\cosh J)$ with real $J\ne0$. For $0\le r\le1$ write $\iota(r)=\frac12[(1+r)\log(1+r)+(1-r)\log(1-r)]$. For $0\le t\le\log2$, the response is $M(t)=|J|\iota^{-1}(t)$, attained by $\rho_r=(I+r\operatorname{sgn}(J) Z\otimes Z)/4$. In particular $K=|J|$, $V=J^2$, and the actual return and loss along this response are
+$$
+R=B,\qquad \Delta=\log\cosh J+\iota(r)-|J|r .\tag{1003.7}
+$$
+
+*Proof.* Dephasing in the joint product basis preserves the uniform marginals and the response, and decreases the entropy relative to $\pi$. Every diagonal coupling of the two uniform binary marginals has the form $(I+x Z\otimes Z)/4$ for $-1\le x\le1$. Its response is $Jx$ and its correlation is $\iota(|x|)$. This gives the exact maximum including the endpoints and recovers $\sqrt{2V}$ as $t\downarrow0$. Subtract the scalar part of $\log B$ to see $K\le|J|$, and pair with $(Z\otimes Z)/4$, a unit trace-norm functional annihilating the local subspace, to get equality. At $\pi=I_4/4$ the BKM projection is the Hilbert–Schmidt projection and $Z\otimes Z$ is perpendicular to the local space, giving $V=J^2$. The retained states coincide, so the return is $B$. Equation (1003.1) gives (1003.7). $\square$
+
+The fixed-temperature minimization underlying the second line of (1003.2) is the two-marginal specialization of Feliciangeli, Gerolin and Portinale, *A Non-Commutative Entropic Optimal Transport Approach to Quantum Composite Systems at Positive Temperature*, Theorem 2.1. Here the temperature is one and the Hamiltonian is $-sL$. The term involving $\log\pi$ is fixed on the coupling set. Optimizing the scalar local potential converts their exponential-trace dual to the logarithmic partition function above. The same-coupling entropy-budget conversion, projected response estimate and use in the actual Petz score are proved in this section. [Primary source, arXiv:2106.11217v3](https://arxiv.org/abs/2106.11217v3)
+
+## 追加锚（本行以下为增补区）

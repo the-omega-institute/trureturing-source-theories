@@ -1,0 +1,13 @@
+## 1003. Correlation budgets and the interaction part of the reference logarithm
+
+Let $H=\mathbb C^2$, let $E$ be finite dimensional and let $B>0$ be a joint reference density with retained marginal $Q$. For any joint density $\rho$, write $P=\operatorname{Tr}_E\rho$, $\tau=\operatorname{Tr}_H\rho$, and $\pi=P\otimes\tau$. The product support $\mathcal S=\operatorname{supp}P\otimes\operatorname{supp}\tau$ contains the support of every coupling of $P,\tau$. All auxiliary variational problems below take place on $\mathcal S$, where $\pi>0$. Write $L$ for the compression of the full $\log B$ to $\mathcal S$. The real linear space $\mathcal L$ consists of the local observables $A\otimes I+I\otimes C$ on this support. Put
+$$
+I=D(\rho\Vert\pi),\qquad m=\operatorname{Tr}[(\rho-\pi)L],\qquad
+K=\inf_{U\in\mathcal L}\|L-U\|_\infty .
+$$
+Use the true loss $\Delta=D(\rho\Vert B)-D(P\Vert Q)$ and the true ordinary return $R=\sqrt B (Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt B$. The product source $\pi$ has loss $\Delta_0$ and the same ordinary return. Equality of the two marginals gives
+$$
+\Delta=\Delta_0+I-m .\tag{1003.1}
+$$
+Indeed, the expectation of $\log\pi=\log P\otimes I+I\otimes\log\tau$ on the product support is equal for $\rho$ and $\pi$. The identity uses the compression of the original reference logarithm to $\mathcal S$.
+
