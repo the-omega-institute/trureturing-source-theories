@@ -612,3 +612,97 @@ The compressed tail costs in that proof sum to at most $\operatorname{Tr}T+n\alp
 The attaining family of §910 tensored with $D$ gives the same loss and trace error and stays physical with both directions and source coherence. The common product recovery estimate follows from the general supported amplitude estimate in §909, which applies to the present physical pair. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 917. Arbitrary-loss bounds for a nonflat product main spectrum
+
+**Lemma 917.1 (Diagonal resolvent comparison for a matrix main block).** Let $D>0$ have trace one, with eigenvalues $d_i$ and eigenvectors $v_i$. Let $J=\left(\begin{smallmatrix}D&W\\W^*&T\end{smallmatrix}\right)\ge0$ with $T\ge0$, and let $E$ be the main inclusion. For $b\ge\|T\|$ put
+$$
+\Phi(D,b)=\sum_i d_i g(b/d_i)
+$$
+with $g$ of §909. Form the two physical isometries as in Theorem 915.2, now with second low part $\sqrt J E D^{-1/2}$ and physical state $P\otimes D$. Write $e_J$ for the trace norm of the difference between the two isometric states. Then
+$$
+ e_J^2\le4\|PL\|^2\,\Phi(D,b)\,\operatorname{Tr}D\big(\log D-E^*\log J E\big).
+$$
+Here the logarithmic expectations can be infinite. In particular $\Phi(D,b)\le g(nb)\le1$, where $n$ is the main dimension.
+
+*Proof.* If $b=0$, positivity forces $W=0$ and the two isometric states agree. Otherwise put $R_D(x)=(D+xI)^{-1}$ and
+$$
+ F(x)=T+xI-W^*R_D(x)W,\qquad
+ h_i(x)=\langle v_i,[E^*(J+xI)^{-1}E-R_D(x)]v_i\rangle .
+$$
+The Schur inverse gives
+$$
+ h_i(x)=\frac{\langle W^*v_i,F(x)^{-1}W^*v_i\rangle}{(d_i+x)^2}.
+$$
+The ratio of $h_i(x)$ to $f_i(x)=(d_i+x)^{-2}(b+x)^{-1}$ is nonincreasing. Indeed $F(x)>0$ and
+$$
+ \frac{d}{dx}\frac{F(x)}{b+x}
+ =\frac{bI-T+W^*R_D(x)W+(b+x)W^*R_D(x)^2W}{(b+x)^2}\ge0.
+$$
+Inversion reverses the order. As in Lemma 914.1, integrate this ratio against $f_i(x)dx$ and use the opposite monotonicity of $\sqrt x$. The same inequality on finite windows follows by integrating the product of the two signed differences under two copies of the normalized measure. Passing to the full interval gives
+$$
+ \frac{2}{\pi\sqrt{d_i}}\int_0^\infty\sqrt x\,h_i(x)\,dx
+ \le g(b/d_i)\int_0^\infty h_i(x)\,dx.
+$$
+The ratio of the two integrals of $f_i$ is the scalar one of Lemma 914.1 after $x=d_i y$. The left side is $2(1-a_i)$ where $a_i=\langle E v_i,\sqrt J E v_i\rangle/\sqrt{d_i}$. The integral on the right is $\ell_i=\log d_i-\langle E v_i,\log J E v_i\rangle$. The integral formulas follow by the scalar root and logarithm representations on each spectral coordinate. Near zero $0\le h_i(x)\le1/x$ and at infinity $h_i(x)=O(x^{-3})$, so the root integral converges. The log integral has its extended interpretation.
+
+Decompose $P\otimes D$ as a sum with weights $d_i$ of $P$ on the $i$th environmental coordinate. In each pair of isometries the high vector is unchanged and the two low vectors have overlap $a_i\in[0,1]$. The trace estimate of §914 bounds the $i$th normalized trace difference by $2\|PL\|\sqrt{2(1-a_i)}$. The triangle inequality and Cauchy–Schwarz with weights $d_i$ give the stated estimate because $\sum_i d_i\ell_i$ is the logarithmic cost. Concavity gives $\Phi(D,b)\le g(\sum_i b)=g(nb)$. $\square$
+
+**Proposition 917.2 (Sharp exact cost for the square-root cross block and a strict full-return separation).** Keep the assumptions of Lemma 917.1 and let $Z$ be the main-to-tail block of $\sqrt J$. Write $\mathcal L=\operatorname{Tr}D(\log D-E^*\log J E)$ and $k=\operatorname{Tr}T$. Then
+$$
+ \|\sqrt D Z\|_1^2\le g(k)\mathcal L.
+$$
+The constant is sharp. There exist positive definite $J$ with main rank two and tail rank one for which the full isometric trace difference for a diagonal faithful $P$ is strictly greater than $2\langle L,PL\rangle\|\sqrt D Z\|_1$.
+
+*Proof.* Write $J=U\operatorname{diag}(\lambda_a)U^*$ with main and tail rows $U_M,U_T$ in the eigenbasis of $D$. Put $f(x)=x-1-\log x$. Since $J_{MM}=D$, the linear moment terms cancel and
+$$
+ \mathcal L=\sum_{i,a} d_i |(U_M)_{ia}|^2 f(\lambda_a/d_i).
+$$
+For a main-by-tail contraction $C$ put $F=CU_T$. The relation $U_MU_T^*=0$ allows us to subtract $\sqrt{d_i}$ in each row of the trace pairing with $\sqrt D Z$. Weighted Cauchy–Schwarz bounds its square by $\mathcal L$ times
+$$
+ \sum_{i,a}d_i|F_{ia}|^2\,g(\lambda_a/d_i).
+$$
+Terms with $\lambda_a=d_i$ have zero numerator. If $\mathcal L<\infty$, the main rows have zero coefficient on the kernel of $J$, so the zero-eigenvalue terms also vanish in the pairing. If $\mathcal L=\infty$ and $k>0$ the inequality is immediate. The weights have total mass at most one. Their first moment is $\operatorname{Tr}(CTC^*)\le k$. Concavity, with any unused mass at zero, bounds the sum by $g(k)$. The zero-tail case is immediate. Trace-norm duality proves the inequality. On $J=\left(\begin{smallmatrix}1&u\\u&k\end{smallmatrix}\right)\otimes D$ the scalar expansion as $u\downarrow0$ gives the exact coefficient of Lemma 915.1 also for the logarithmic cost.
+
+For strict separation use the positive definite square root
+$$
+ \sqrt J=\frac1{\sqrt{11}}
+ \begin{pmatrix}2&1&1\\1&2&0\\1&0&2\end{pmatrix},
+ \qquad
+ D=\frac1{11}\begin{pmatrix}6&4\\4&5\end{pmatrix}.
+$$
+The first two coordinates are main. Direct multiplication gives $\|\sqrt D Z\|_1=\sqrt6/11$. The exact low-state difference is
+$$
+ \frac1{11}\begin{pmatrix}-1&0&2\\0&0&1\\2&1&1\end{pmatrix}.
+$$
+The unscaled matrix has characteristic polynomial $\lambda^3-6\lambda-1$, with two negative roots and positive root $\lambda_+>\sqrt6$. Its trace is zero. Hence its trace norm is $2\lambda_+$, giving the strict separation after multiplying by the physical low weight. This also gives a physical limiting reference of §916. Take the indicated scalar tail as high and add the unused low filler of trace $sr$. For $m=cs$ choose $r=5s/(11+5s)$ so the actual high tail is $mT$, and take the main low bridge $mW$. The normalized forward arrow is $J$ plus the uncoupled low filler. The other retained marginal identities are exact because the sectors have orthogonal environments. With the product source and zero source cross block the physical main return converges to the stated isometric pair by §916. $\square$
+
+**Theorem 917.3 (The coefficient four for all loss in the product main chart).** Keep the data of Theorem 916.1, with any main spectrum $D\ge\kappa I$. At arbitrary positive loss,
+$$
+ \limsup\frac{e^2\langle L,PL\rangle}{\Delta\|PL\|^2}
+ \le 4\limsup\Phi(D,K)\le4g(\lfloor1/\kappa\rfloor K)\le4.
+$$
+In particular this whole chart has $\limsup e^2/\Delta\le4$. The sharp coefficient $4g(K)$ holds at arbitrary positive loss if the forward arrow satisfies $[D,W_f(T+xI)^{-1}W_f^*]=0$ for all $x>0$, with $J,T,W_f$ as in §916. In that class the proportional family of §916 attains the coefficient.
+
+*Proof.* For $\Delta\to0$ use Theorem 916.1 and $\Phi(D,K)\ge g(K)$ since $d_i\le1$. Consider a subsequence with loss bounded below. The window cost and isometric approximation in §916 apply to every $D$ in the asserted range. In detail, in the normalized arrow $E^*J E=D$ and $\sqrt J E D^{-1/2}$ is an isometry. In removing the reverse bridge the main high eigenvalues have the same fixed floor. Hence the weighted root error is $O(\sqrt r)$ and $e=e_J+o(1)$. The finite-window proof uses the same floor on $D$ to eliminate the scaled high block $D/s$. It otherwise uses only the entropy completion, the exact physical bridge supports, and the fixed-window resolvent bounds. Thus, with $p=\langle L,PL\rangle$ and $\mathcal D(x)=E^*(J+xI)^{-1}E-(D+xI)^{-1}$, for each fixed $0<\alpha<\omega$ and $0<\varepsilon<1$ it gives
+$$
+ \Delta\ge(1-\varepsilon)p\int_\alpha^\omega\operatorname{Tr}D\mathcal D(x)\,dx-o(1).
+$$
+The upper tail above $\omega$ is $O(\omega^{-2})$ since the resolvent increment is $O(x^{-3})$, uniformly under bounded $\|T\|$ and $\|W_f\|$. Put $D_\alpha=D+\alpha I$ and $J_\alpha=J+\alpha I$. Use the isometry obtained from $J_\alpha,D_\alpha$ but keep the physical mixture weights $d_i$. The proof of Lemma 917.1 applies with those weights and with scalar comparisons at the diagonal scales $d_i+\alpha$. It gives
+$$
+ e_{J_\alpha}^2
+ \le4\|PL\|^2
+ \left[\sum_i d_i g\!\left(\frac{\|T\|+\alpha}{d_i+\alpha}\right)\right]
+ \int_\alpha^\infty\operatorname{Tr}D\mathcal D(x)\,dx .
+$$
+The root change is $O(\sqrt\alpha)$ in the isometry operator norm by the uniform floor, so it is also $O(\sqrt\alpha)$ in trace difference of the normalized mixtures. Use $\|T\|\le\operatorname{Tr}T$ and $\limsup\operatorname{Tr}T\le K$. The bounded number of $d_i$ and their common positive lower bound make the coefficient comparison uniform. Let the sequence tend to its limit, then let $\omega\uparrow\infty$, $\alpha\downarrow0$ and $\varepsilon\downarrow0$. The lower bound on loss absorbs the absolute isometry errors. Finally $\|PL\|^2\le p$ for a density. This proves the nonflat bound.
+
+Under the commutation hypothesis the diagonal main resolvents commute with $D$. The compressed root of $J_\alpha$ therefore commutes with $D$ by its integral representation. Choose a common eigenbasis of $D$ and this compressed root. Its normalized root columns then have orthogonal tail components because the full normalized columns are orthonormal and the main components are diagonal. Compress the shifted root to each main coordinate and its associated nonzero tail direction as in Theorem 915.2. The scalar scales are $d_i+\alpha$ and the shifted costs $\beta_i$ on the tail directions sum to at most $\operatorname{Tr}T+n\alpha$. The weighted coefficient is at most
+$$
+ \sum_i d_i g(\beta_i/(d_i+\alpha))
+ \le \sum_i d_i g(\beta_i/d_i)
+ \le g(\operatorname{Tr}T+n\alpha).
+$$
+The same argument with the fixed window gives the sharp $4g(K)$ coefficient. The attaining proportional model has this resolvent commutation and the ordinary common product recovery estimate is the one from §916. $\square$
+
+## 追加锚（本行以下为增补区）

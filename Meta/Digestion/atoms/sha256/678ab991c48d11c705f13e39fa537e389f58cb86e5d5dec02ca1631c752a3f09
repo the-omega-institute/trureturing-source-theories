@@ -1,0 +1,33 @@
+**Lemma 917.1 (Diagonal resolvent comparison for a matrix main block).** Let $D>0$ have trace one, with eigenvalues $d_i$ and eigenvectors $v_i$. Let $J=\left(\begin{smallmatrix}D&W\\W^*&T\end{smallmatrix}\right)\ge0$ with $T\ge0$, and let $E$ be the main inclusion. For $b\ge\|T\|$ put
+$$
+\Phi(D,b)=\sum_i d_i g(b/d_i)
+$$
+with $g$ of §909. Form the two physical isometries as in Theorem 915.2, now with second low part $\sqrt J E D^{-1/2}$ and physical state $P\otimes D$. Write $e_J$ for the trace norm of the difference between the two isometric states. Then
+$$
+ e_J^2\le4\|PL\|^2\,\Phi(D,b)\,\operatorname{Tr}D\big(\log D-E^*\log J E\big).
+$$
+Here the logarithmic expectations can be infinite. In particular $\Phi(D,b)\le g(nb)\le1$, where $n$ is the main dimension.
+
+*Proof.* If $b=0$, positivity forces $W=0$ and the two isometric states agree. Otherwise put $R_D(x)=(D+xI)^{-1}$ and
+$$
+ F(x)=T+xI-W^*R_D(x)W,\qquad
+ h_i(x)=\langle v_i,[E^*(J+xI)^{-1}E-R_D(x)]v_i\rangle .
+$$
+The Schur inverse gives
+$$
+ h_i(x)=\frac{\langle W^*v_i,F(x)^{-1}W^*v_i\rangle}{(d_i+x)^2}.
+$$
+The ratio of $h_i(x)$ to $f_i(x)=(d_i+x)^{-2}(b+x)^{-1}$ is nonincreasing. Indeed $F(x)>0$ and
+$$
+ \frac{d}{dx}\frac{F(x)}{b+x}
+ =\frac{bI-T+W^*R_D(x)W+(b+x)W^*R_D(x)^2W}{(b+x)^2}\ge0.
+$$
+Inversion reverses the order. As in Lemma 914.1, integrate this ratio against $f_i(x)dx$ and use the opposite monotonicity of $\sqrt x$. The same inequality on finite windows follows by integrating the product of the two signed differences under two copies of the normalized measure. Passing to the full interval gives
+$$
+ \frac{2}{\pi\sqrt{d_i}}\int_0^\infty\sqrt x\,h_i(x)\,dx
+ \le g(b/d_i)\int_0^\infty h_i(x)\,dx.
+$$
+The ratio of the two integrals of $f_i$ is the scalar one of Lemma 914.1 after $x=d_i y$. The left side is $2(1-a_i)$ where $a_i=\langle E v_i,\sqrt J E v_i\rangle/\sqrt{d_i}$. The integral on the right is $\ell_i=\log d_i-\langle E v_i,\log J E v_i\rangle$. The integral formulas follow by the scalar root and logarithm representations on each spectral coordinate. Near zero $0\le h_i(x)\le1/x$ and at infinity $h_i(x)=O(x^{-3})$, so the root integral converges. The log integral has its extended interpretation.
+
+Decompose $P\otimes D$ as a sum with weights $d_i$ of $P$ on the $i$th environmental coordinate. In each pair of isometries the high vector is unchanged and the two low vectors have overlap $a_i\in[0,1]$. The trace estimate of §914 bounds the $i$th normalized trace difference by $2\|PL\|\sqrt{2(1-a_i)}$. The triangle inequality and Cauchy–Schwarz with weights $d_i$ give the stated estimate because $\sum_i d_i\ell_i$ is the logarithmic cost. Concavity gives $\Phi(D,b)\le g(\sum_i b)=g(nb)$. $\square$
+
