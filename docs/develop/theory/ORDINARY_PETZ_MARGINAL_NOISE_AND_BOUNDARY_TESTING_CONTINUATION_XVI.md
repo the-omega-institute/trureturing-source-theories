@@ -1726,3 +1726,117 @@ identical anchor below. No repository changes, ingestion, builds or
 new worktree were performed for this preparation.
 
 ## 追加锚（本行以下为增补区）
+
+## 990. A positive spectral measure for loss along a reversible reference ray
+
+**Theorem 990.1 (Radial loss for normal Schwarz maps).** Use the supported standard-form conventions of Lemma 987.1. Let $\Phi:N\to M$ be normal, unital and Schwarz. Let $\rho$ and $\sigma_0$ be normal states on $M$ with $\mathcal L_\Phi(\rho,\sigma_0)=0$, where $\mathcal L_\Phi$ is the matched resolvent loss (987.10). Let $\omega$ be a self-adjoint normal functional with $\omega\circ\Phi=0$ and
+$$
+-\kappa\sigma_0\le\omega\le\kappa\sigma_0
+$$
+for a finite $\kappa\ge0$. Put $\sigma_t=\sigma_0+t\omega$. There is a finite positive Borel measure $\lambda$ on $[-\kappa,\kappa]$ of mass at most $\kappa^2$ such that
+$$
+\mathcal L_\Phi(\rho,\sigma_t)=t^2\int\frac{d\lambda(x)}{1+tx}
+\tag{990.1}
+$$
+for every real $t$ for which $\sigma_t\ge0$. For $t\ne0$ the integrand at $1+tx=0$ has value $+\infty$. It suffices to regard it as a function on the support of $\lambda$, where $1+tx\ge0$. At $t=0$ the loss is zero. In particular the representation holds for a product source $P\otimes\tau$ and product base reference $Q\otimes\tau$ on $M_d\overline\otimes\mathcal E$ with $P$ supported on $Q$, for an arbitrary von Neumann environment $\mathcal E$ and any normal environmental state $\tau$. The retained state and the environment of the reference may both be held fixed by also requiring $\omega(1\otimes Y)=0$ for all $Y\in\mathcal E$.
+
+*Proof.* Write $a=\xi_\rho$, $p=s_M(\rho)$, and $A_t=\Delta_{\sigma_t,\rho}$. For every admissible $t$, including one at a singular endpoint, the vectors $ya+\zeta$ of (987.5) form a core for $A_t^{1/2}$ by its defining graph closure. On these vectors the form of $A_t$ is given by $\sigma_t(ypy^*)$, independent of $\zeta$ in the complement of the right support. Denote by $q_\omega$ its perturbation form. Polarization of the order bounds shows that $q_\omega$ vanishes along $\ker A_0^{1/2}$ and induces a Hermitian form on the images under $A_0^{1/2}$ of core vectors, with diagonal bounded by $\kappa$ times the squared image norm. Thus it has the form
+$$
+q_\omega[\eta]=\langle A_0^{1/2}\eta,H A_0^{1/2}\eta\rangle
+$$
+for a bounded self-adjoint $H$ with $\|H\|\le\kappa$, extended by zero on the orthogonal complement of the closure of those images. This follows from the bounded form representation and the cores in (987.5). When $\sigma_t\ge c_t\sigma_0$ for some $c_t>0$, the bounds above and below on the common core identify the form domains of $A_t$ and $A_0$. Fix $u>0$ and put
+$$
+R_u=(A_0+u)^{-1},\qquad K_u=A_0^{1/2}R_u^{1/2},\qquad H_u=K_u H K_u,\qquad v_u=R_u^{1/2}a.
+$$
+The resolvent of $A_t$ is $R_u^{1/2}(1+tH_u)^{-1}R_u^{1/2}$. Indeed the inner operator represents the $A_t+u$ form in the $A_0+u$ form norm, and is bounded below by $\min(1,c_t)$. The output reference is fixed by $\omega\circ\Phi=0$. The baseline assumption and the continuous nonnegative deficit of Theorem 987.2 show that the output resolvent expectation at every $u$ equals $\langle a,R_u a\rangle$. Therefore the new deficit is
+$$
+g_t(u)=\langle v_u,[(1+tH_u)^{-1}-1]v_u\rangle.
+$$
+It is nonnegative for both signs of sufficiently small $t$ and vanishes at zero, so its linear term is zero for each $u$. Expanding the inverse once more gives
+$$
+g_t(u)=t^2\langle w_u,(1+tH_u)^{-1}w_u\rangle,\qquad w_u=H_u v_u.
+\tag{990.2}
+$$
+In particular the pointwise first variation cancels even when the perturbation pairs with the source.
+
+Let $\lambda(E)=\int_0^\infty\langle w_u,\mathbf1_E(H_u)w_u\rangle\,du$. The fields $K_u$ and $R_u^{1/2}$ are norm continuous on $u>0$ by scalar functional calculus on $A_0$. The integrands are measurable first for continuous spectral functions, then for bounded Borel functions by bounded monotone convergence. Since $K_u$ is a positive contraction,
+$$
+H_u^2=K_u H K_u^2 H K_u\le\kappa^2 K_u^2,\qquad
+\int_0^\infty\|w_u\|^2\,du
+ \le\kappa^2\int_0^\infty\langle a,A_0(A_0+u)^{-2}a\rangle\,du\le\kappa^2.
+$$
+The last step follows by integrating the scalar kernel, which integrates to one at each positive spectral value and zero at zero. This proves countable additivity and the mass bound, and Tonelli applied to (990.2) proves (990.1) at every relatively faithful parameter.
+
+For a remaining admissible endpoint $t$, let $s\uparrow1$ with $0<s<1$ and consider $st$. Then $\sigma_{st}\ge(1-s)\sigma_0$. The positive $A_t+u$ form on the common core implies $1+tH_u\ge0$ by density of that core in the $A_0+u$ form norm. Thus $1+tx\ge0$ for $\lambda$-almost every $x$. For fixed $u$ the resolvent quadratic form is the supremum of $2\operatorname{Re}\langle a,\eta\rangle-q_{A_t}[\eta]-u\|\eta\|^2$ over the same defining core at all parameters. It is convex and lower semicontinuous in the parameter. The deficit is nonnegative and zero at the origin, so $g_{st}(u)$ increases to $g_t(u)$ by convexity and lower semicontinuity. Its integral shares this limit. On the right of (990.1) use bounded convergence on $tx\ge0$ and monotone convergence on $tx<0$ for $1/(1+stx)$. This yields (990.1) at the endpoint, including infinite loss. For the product application, the tensor-product relative modular form gives $D_{\rm Araki}(P\otimes\tau\Vert Q\otimes\tau)=D(P\Vert Q)<\infty$. The retained embedding therefore has zero baseline loss. A nonfaithful $\tau$ is allowed by the supported forms. $\square$
+
+**Corollary 990.2 (Fourth-order loss and coarsening).** Let $m_j=\int x^j\,d\lambda(x)$ for the measure of Theorem 990.1, and set $r=|t|\kappa<1$. Then
+$$
+t^2m_0-t^3m_1+\frac{t^4m_2}{1+r}
+\le\mathcal L_\Phi(\rho,\sigma_t)
+\le t^2m_0-t^3m_1+\frac{t^4m_2}{1-r},\qquad
+m_1^2\le m_0m_2,\qquad m_2\le\kappa^2 m_0.
+\tag{990.3}
+$$
+Suppose two such experiments are related by a fixed normal Schwarz coarsening, with the same final output and zero loss at the same baseline. Write $m_j$ and $\widehat m_j$ for their moments before and after coarsening. Then $m_0\ge\widehat m_0$, and equality implies $m_1=\widehat m_1$ and $m_2\ge\widehat m_2$.
+
+*Proof.* Expand $(1+tx)^{-1}=1-tx+t^2x^2/(1+tx)$ and apply the support bound and Cauchy–Schwarz. For coarsening, Theorem 987.2 gives additivity and a nonnegative difference of the losses for both signs of $t$. Dividing by $t^2$ and expanding at zero gives the asserted sequence of comparisons. $\square$
+
+**Proposition 990.3 (Sharp mass in a two-flag experiment).** For any $\kappa>0$ the bound $\kappa^2$ in Theorem 990.1 is sharp. Already for a retained qubit and two classical flags, the physical measures converge weakly to the measure of density $|x|$ on $[-\kappa,\kappa]$.
+
+*Proof.* Give both flags weight $1/2$. Put $Q=\operatorname{diag}(q,h)$ with $h=1-q$, $0<q<1/2$, and put $P=|e_0\rangle\langle e_0|$. Use the conditional references $Q\pm t\kappa\sqrt{qh}X$, where $X$ interchanges the basis vectors. Both physical reference marginals stay fixed and the relative bound is $\kappa$. The elementary matrix log resolvent about $Q$ in each flag gives a positive measure with the same transform near zero as (990.1). Equality of all moments and density of polynomials on $[-\kappa,\kappa]$ identify the measure. At resolvent parameter $u>0$ this matrix computation places half of $\kappa^2 a_q(u)^2/(q+u)\,du$ at each of $\pm\kappa a_q(u)$, where $a_q(u)=\sqrt{qh/((q+u)(h+u))}$. Indeed the normalized perturbation is $\pm\kappa a_q(u)X$, and its action on $(Q+u)^{-1/2}e_0$ has equal squared projections on the two eigenspaces. The linear terms in the logarithms cancel between the flags. With $u=qy$, the total weight is $\kappa^2 h/((1+y)^2(h+qy))\,dy$, bounded by $\kappa^2(1+y)^{-2}\,dy$. Dominated convergence followed by $x=\kappa/\sqrt{1+y}$ gives density $|x|$ on the symmetric support. Its mass is $\kappa^2$, and its radial loss is $-\log(1-\kappa^2 t^2)$ on $|t|<1/\kappa$. The limiting integral diverges at both endpoints via the density near them. $\square$
+
+## 991. Physical coarse graining that preserves the quadratic loss
+
+**Proposition 991.1 (First coarsening loss at fourth order).** There is a fixed coarse graining of a three-flag environment for a product source on a retained qutrit. It preserves both physical reference marginals in the sense that the retained marginal stays fixed and the environmental one is sent to the source marginal by the same map. The quadratic and cubic coefficients of the entropy loss before and after coarsening agree. Their difference is $t^4/8+O(t^6)$ as $t\to0$. Splitting the merged flag with its original conditional probabilities produces a trace error between the two actual ordinary Petz returns of $t^2/8+O(|t|^3)$.
+
+*Proof.* Take the retained basis $e_0,e_1,e_2$, source $P=|e_0\rangle\langle e_0|$, reference marginal $Q=I/3$, and
+$$
+X=|e_0\rangle\langle e_1|+|e_1\rangle\langle e_0|,\qquad
+Z=\operatorname{diag}(0,1,-1).
+$$
+The flags have probabilities $1/4,1/4,1/2$, and the conditional reference densities are $(I+tH_i)/3$ with $H_1=X+Z$, $H_2=X-Z$, $H_3=-X$. They are faithful for small $|t|$, have unit trace and average to $Q$. The classical channel merges the first two flags. Their merged conditional density is $(I+tX)/3$, and the other one stays $(I-tX)/3$. All the conditional source densities are $P$. With $v=e_0$ the entropy loss is the weighted average of $-\langle v,\log(I+tH_i)v\rangle$. In the merged flag use $X$ in the same formula. All first moments vanish. The second moments are one because $H_i v=\pm e_1$. The average third moments in the merged group and its lift both vanish. For the fourth moment, $(X\pm Z)^2v=v\pm e_1$ and $X^2v=v$, giving an excess of one in that group of probability $1/2$. Multiplying by the fourth logarithmic coefficient $1/4$ gives $t^4/8$. Conjugation by $\operatorname{diag}(1,-1,1)$ sends $X+Z$ to $-(X-Z)$ and preserves $v$, so all odd moments cancel within this group. The post-coarsening group at $X$ is also even, which gives the $O(t^6)$ remainder.
+
+For the channel that discards the flag, the fine joint reference has blocks $B_i=w_i(I+tH_i)/3$ and its image is $Q=I/3$. The ordinary return of $P$ has block $B_i^{1/2}Q^{-1/2}P Q^{-1/2}B_i^{1/2}=w_i|\psi_{H_i}\rangle\langle\psi_{H_i}|$, with $\psi_H=\sqrt{I+tH}\,v$. Apply the same formula to the coarse reference and the channel that discards its coarse flag. The trace norm comparison is on the fine flag-labelled space after the split. The vector has norm one since $\langle v,Hv\rangle=0$. The merged flag has vector $\psi_X$. The binomial series gives $\psi_{X\pm Z}-\psi_X=\mp t^2e_1/8+O(|t|^3)$. The difference of the corresponding pure-state matrices is $\mp t^2X/8+O(|t|^3)$ in trace norm. Since $\|X\|_1=2$, the two lifted flags together contribute $t^2/8+O(|t|^3)$, and the third flag agrees exactly. $\square$
+
+Proposition 991.1 also separates loss comparison from measure domination. The two measures of Theorem 990.1 have equal mass, and their transforms differ at nonzero small $t$. Hence the fine measure cannot dominate the coarse measure. In particular no positive measure can represent their loss difference in the form (990.1), since its mass would have to vanish.
+
+**Proposition 991.2 (Any prescribed even order in physical flag coarsening).** For every integer $k\ge1$ there is a retained $(k+2)$-level system with the same three flag probabilities and deterministic coarsening as in Proposition 991.1. The entropy loss removed by the coarsening is
+$$
+\frac{t^{2k+2}}{4(k+1)}+O(t^{2k+4}).
+$$
+Splitting with the original conditional probabilities produces trace error $|\binom{1/2}{k+1}|\,|t|^{k+1}+O(|t|^{k+2})$ between the actual ordinary returns.
+
+*Proof.* Use $Q=I/(k+2)$ and $P=|e_0\rangle\langle e_0|$. Let $X$ be the adjacency matrix of the path $0,\ldots,k$, extended by zero on $e_{k+1}$, and let $Z=|e_k\rangle\langle e_k|-|e_{k+1}\rangle\langle e_{k+1}|$. The conditional references $(I+tH_i)/(k+2)$ with $H_1=X+Z$, $H_2=X-Z$, $H_3=-X$ are faithful for small $|t|$, have trace one and average to $Q$. The merged group has conditional perturbation $X$. Since a path from $0$ to $k$ needs at least $k$ steps and has exactly one walk of that minimal length,
+$$
+(X\pm Z)^j e_0=X^j e_0\quad(0\le j\le k),\qquad
+(X\pm Z)^{k+1}e_0=X^{k+1}e_0\pm e_k .
+$$
+The diagonal unitary alternating signs along the path conjugates $X+Z$ to $-(X-Z)$ and fixes $e_0$. Thus all averaged odd scalar moments vanish. The even moment of order $2j$ is the squared norm of the $j$th vector power applied to $e_0$. At $2k+2$, the two signed perturbations increase its average by one over $X$. The merged group has weight $1/2$, so the log series gives the first formula. The square-root series has first vector difference $\pm\binom{1/2}{k+1}t^{k+1}e_k$. This vector is orthogonal to $e_0$ and its linear contribution to the pure-state difference has trace norm $2|\binom{1/2}{k+1}|\,|t|^{k+1}$. Multiplication by the group's total weight gives the second formula. $\square$
+
+**Proposition 991.3 (Qubit rigidity for classical flag merging).** In a product-source experiment let the finite classical flags have positive probabilities $w_i$ and conditional reference densities $Q+tV_i$ with $\sum_i w_i V_i=0$, where $Q>0$ and each $V_i$ is Hermitian and traceless. Coarsen by a fixed partition of the flags. Let $\bar V_i$ denote the conditional average in the group containing $i$. For any source density $P$, the quadratic entropy-loss coefficients before and after merging agree if and only if every $V_i-\bar V_i$ annihilates the cyclic subspace generated by $\operatorname{ran}P$ under $Q$. In retained dimension two, equality forces $V_i=\bar V_i$ for all $i$. Splitting each group using its original conditional probabilities then recovers both state families and their ordinary returns exactly.
+
+For $Q=I/2$ and conditional references $(I+tH_i)/2$, write $\bar H_i$ for their perturbation averages, $r=|t|\max_i\|H_i\|<1$, and $b=\frac12\sum_i w_i\|H_i-\bar H_i\|^2$. Here the norms in $r,b$ are operator norms and $b$ is exactly the difference of quadratic coefficients. The difference of actual losses obeys
+$$
+\frac{t^2 b}{(1+r)^2}\le\Delta_{\rm fine}-\Delta_{\rm coarse}
+\le\frac{t^2 b}{(1-r)^2}.
+\tag{991.1}
+$$
+The split coarse ordinary return differs from the fine ordinary return in trace norm by at most $|t|\sqrt{2b(1+r)/(1-r)}$.
+
+*Proof.* Put $G_u=(Q+u)^{-1}$. The exact positive difference of the quadratic coefficients is the conditional variance
+$$
+\sum_i w_i\int_0^\infty
+\|G_u^{1/2}(V_i-\bar V_i)G_u\sqrt P\|_2^2\,du .
+$$
+This follows from the resolvent coefficient and Hilbert–Schmidt conditional variance in each group. It vanishes precisely when $(V_i-\bar V_i)G_u\sqrt P=0$ for every $i,u>0$, by continuity and positivity. The linear span of the columns $G_u\sqrt P$ over all $u$ is precisely the $Q$-cyclic subspace of $\operatorname{ran}P$. Expanding at large $u$ proves one inclusion by extracting every power of $Q$, and finite-dimensional functional calculus proves the other. In dimension two, a traceless Hermitian matrix killing one nonzero vector is zero. The split channel acts only on classical flags. When $V_i=\bar V_i$, the reference, source and ordinary return all have constant conditional matrices in each group, giving the exact claim.
+
+For the quantitative part write $D_i=H_i-\bar H_i$ and $M_i=I+t\bar H_i$, $B_i=I+tH_i$. The log resolvent expansion about $M_i$ cancels its linear term within each group and the deficit is exactly
+$$
+t^2\sum_i w_i\int_0^\infty
+\operatorname{Tr}\!\left[P (M_i+u)^{-1}D_i(B_i+u)^{-1}D_i(M_i+u)^{-1}\right]du .
+$$
+The traceless Hermitian qubit matrix $D_i$ satisfies $D_i^2=\|D_i\|^2I$. Consequently the integrand without $w_i$ is between $\|D_i\|^2/(1+r+u)^3$ and $\|D_i\|^2/(1-r+u)^3$. Integrating gives (991.1), and the coefficient at $t=0$ identifies $b$. The mixed Sylvester formula gives $\|\sqrt{B_i}-\sqrt{M_i}\|\le |t|\|D_i\|/(2\sqrt{1-r})$. The physical conditional ordinary returns have factors $\sqrt{B_i}\sqrt P$ and $\sqrt{M_i}\sqrt P$, whose Hilbert–Schmidt norms are at most $\sqrt{1+r}$. Hölder bounds the trace distance of their squared factors by $|t|\|D_i\|\sqrt{(1+r)/(1-r)}$. Average over the lifted flags and use Cauchy–Schwarz to conclude. $\square$
+
+The supported forms and matched entropy interpretation are those of §987. The radial measure uses the same relative modular resolvents with a single bounded order perturbation of the input reference. The coarsening examples and rigidity criterion use actual conditional densities and the ordinary return on the same flags. Yang's general von Neumann strip boundary identity remains an open comparison for this resolvent approach. [Yang, arXiv:2609.33815v2, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
+
+## 追加锚（本行以下为增补区）

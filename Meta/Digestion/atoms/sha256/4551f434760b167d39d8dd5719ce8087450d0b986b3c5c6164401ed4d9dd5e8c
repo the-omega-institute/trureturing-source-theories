@@ -1,0 +1,12 @@
+**Corollary 990.2 (Fourth-order loss and coarsening).** Let $m_j=\int x^j\,d\lambda(x)$ for the measure of Theorem 990.1, and set $r=|t|\kappa<1$. Then
+$$
+t^2m_0-t^3m_1+\frac{t^4m_2}{1+r}
+\le\mathcal L_\Phi(\rho,\sigma_t)
+\le t^2m_0-t^3m_1+\frac{t^4m_2}{1-r},\qquad
+m_1^2\le m_0m_2,\qquad m_2\le\kappa^2 m_0.
+\tag{990.3}
+$$
+Suppose two such experiments are related by a fixed normal Schwarz coarsening, with the same final output and zero loss at the same baseline. Write $m_j$ and $\widehat m_j$ for their moments before and after coarsening. Then $m_0\ge\widehat m_0$, and equality implies $m_1=\widehat m_1$ and $m_2\ge\widehat m_2$.
+
+*Proof.* Expand $(1+tx)^{-1}=1-tx+t^2x^2/(1+tx)$ and apply the support bound and Cauchy–Schwarz. For coarsening, Theorem 987.2 gives additivity and a nonnegative difference of the losses for both signs of $t$. Dividing by $t^2$ and expanding at zero gives the asserted sequence of comparisons. $\square$
+
