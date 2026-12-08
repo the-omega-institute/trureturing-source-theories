@@ -1,0 +1,45 @@
+**Theorem 947.2 (The Schur kernel comparison).** For distinct positive
+$1,b,c$, let $R_0$ and $v=(v_b,v_c)^T$ be as in Proposition 946.6,
+and define
+$$
+\begin{gathered}
+\psi_x=f_x-2g(x)f_1,\qquad v_x=\ell(x)-g(x),\\
+K_0=\begin{pmatrix}
+1/b&\log(c/b)/(c-b)\\
+\log(c/b)/(c-b)&1/c
+\end{pmatrix},\qquad
+D_m=\operatorname{diag}(m(b),m(c)).
+\end{gathered}
+\tag{947.14}
+$$
+Then, as real symmetric matrices and as complex Hermitian matrices,
+$$
+R_0\succeq D_mK_0D_m.
+\tag{947.15}
+$$
+Here $R_0$ is the $\mathcal H$ Gram matrix of $\psi_b,\psi_c$;
+$K_0$ is the unweighted $L^2(ds)$ Gram matrix of $f_b,f_c$.
+
+*Proof.* For real $a_b,a_c$ and any real smooth compactly supported $u$,
+Lemma 947.1 gives
+$$
+\begin{aligned}
+\int_0^\infty u(s)\sum_{x\in\{b,c\}}a_xm(x)f_x(s)\,ds
+&=\int_0^\infty Y(s)\sum_{x\in\{b,c\}}a_xf_x(s)\,ds\\
+&=\int_0^\infty Y(s)\sum_{x\in\{b,c\}}a_x\psi_x(s)\,ds.
+\end{aligned}
+\tag{947.16}
+$$
+Weighted Cauchy--Schwarz and (947.4) bound its absolute value by
+$$
+\|u\|_{L^2(ds)}
+\left\|\sum_{x\in\{b,c\}}a_x\psi_x\right\|_{\mathcal H}.
+$$
+Real $C_c^\infty(0,\infty)$ is dense in real $L^2(ds)$.
+Taking the supremum over its unit ball and squaring yields
+$a^TD_mK_0D_ma\le a^TR_0a$. This proves (947.15) for real
+coefficients. For a real symmetric matrix $S=R_0-D_mK_0D_m$ and
+$z=x+iy$, with real $x,y$,
+$z^*Sz=x^TSx+y^TSy\ge0$. Thus the same comparison holds for
+all complex coefficients. $\square$
+

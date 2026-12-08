@@ -1,0 +1,13 @@
+**Provenance and scope.** The scalar multiplier and contour-contraction
+argument were supplied in the accompanying `petz-oracle-proof.txt`
+research note and checked here against the pinned definitions. This
+supplement supplies the branch-endpoint, cutoff, signed-weight, and
+complex-coefficient details. Its fixed-ratio and separated-ray lower
+limits reuse Theorem 946.2; its physical realization, optional matched
+environment marginal, and tensor comparison reuse Theorems 946.4--946.5
+and (946.35). This is a mathematical manuscript proof, without a
+literature-priority claim, Lean verification, freezing, or official
+acceptance. It proves the sharp scalar and one-copy asymptotic physical
+constants in the three-distinct-eigenvalue class; no unrestricted
+spectral recovery constant or tensor optimality is asserted.
+

@@ -1,0 +1,84 @@
+**Corollary 947.4 (The evaluated finite-loss and tensor consequences of
+Theorem 946.4).** Let $P$ be any retained density, $Q>0$ a retained
+density with at most three distinct eigenvalues, and $E$ an environment
+of dimension $m$. Let $B$ be a joint density satisfying
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad
+\operatorname{Tr}_E B=Q,\\
+\eta=\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{947.22}
+$$
+Set, with the indicated factor order,
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2,\qquad e=\|A-R\|_1.
+\end{gathered}
+\tag{947.23}
+$$
+In Lemma 946.3 the same coefficient $L_3$ now has the evaluated form
+$$
+\begin{gathered}
+J_\eta=[\sqrt{1-\eta},\sqrt{1+\eta}],\\
+L_3(\eta)=\max_{p\in J_\eta}\max(1,p^2)
+ \left[\sqrt{5/2}+B_3(J_\eta)|p-1|\right]^2,\\
+L_3(0)=5/2,\qquad L_3(\eta)=5/2+O(\eta).
+\end{gathered}
+\tag{947.24}
+$$
+Here $B_3(J)$ is the finite derivative bound defined in (946.20);
+it is not assigned a new numerical value. Then
+$$
+a^2\le L_3(\eta)\Delta,\qquad
+e^2\le4L_3(\eta)\Delta=[10+O(\eta)]\Delta.
+\tag{947.25}
+$$
+These are bounds on the actual finite entropy loss. They are uniform
+in dimension, multiplicities, coherences, $P$, and the spectral floor of
+$Q$. Singular $P$ is allowed. At $\Delta=0$ the ordinary return is exact.
+
+The existing tensor consequence (946.35) holds with this same
+$L_3(\eta)$. Namely, with
+$\gamma=\max\{0,1-L_3(\eta)\Delta/2\}$, every $N\ge1$ and every
+common CPTP map $\Lambda_N$ satisfy
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+&\le2\sqrt{1-\gamma^{2N}}\\
+&\le\min\{2,2\sqrt{N L_3(\eta)\Delta}\}.
+\end{aligned}
+\tag{947.26}
+$$
+It compares the tensor powers of the original source and ordinary
+return, followed by the same processing.
+
+*Proof.* Theorem 947.3 evaluates $K_3$ in Lemma 946.3 and Theorem
+946.4. The complex extension in Theorem 947.2 ensures that the scalar
+bound applies to the coherent rows in (946.34). The uniform displacement
+lemma compares the actual row parameter
+$p=\sqrt{\lambda_\ell/a}\in J_\eta$ to its anchor; no Hessian
+replacement of $\Delta$ is made. Summing those rows and applying
+$e\le2a$ gives (947.25). In particular, for $0\le\eta\le3/4$,
+(946.28) reads
+$$
+5/2\le L_3(\eta)
+\le(1+\eta)\left[\sqrt{5/2}
+                    +B_3([1/2,3/2])\eta\right]^2.
+\tag{947.27}
+$$
+The actual marginal condition makes $R$ a density and
+$\|M_0\|_2=\|M_1\|_2=1$. For the purification overlap
+$\zeta=\operatorname{Tr}(M_0^*M_1)$,
+$\operatorname{Re}\zeta=1-a^2/2$, hence $|\zeta|\ge\gamma$.
+The tensor overlap has modulus $|\zeta|^N$. The trace distance of the
+pure purifications, followed by partial trace and $\Lambda_N$, gives
+the first inequality in (947.26); the elementary power bound gives
+the second. This uses $|\zeta|^N$, without assuming the overlap real.
+The one-copy sharp constant ten does not assert tensor sharpness at
+nonvanishing total loss. Nor does (947.25) replace $4L_3(\eta)$ by
+ten at a fixed nonzero $\eta$. $\square$
+
