@@ -1,0 +1,112 @@
+**Corollary 444.2 (true reduced spectral weight and entropy).** Under
+Theorem 444.1, the actual fast marginal $\sigma=\rho_F$ has an
+eventually simple largest eigenvalue. With
+$z=1-\lambda_{\max}(\sigma)$ and $Q=\sum_{j\in F}q_j$,
+
+$$
+z=Q+o(\sqrt{ab}),\qquad
+S(\sigma)=\sum_{j\in F}t_jq_j+o(\beta\sqrt{ab}).
+\tag{444.36}
+$$
+
+More precisely,
+
+$$
+S(\sigma)=z\log(1/b)+O(b),\qquad
+S(\sigma)-\sum_{j\in F}t_jq_j
+ =\log(1/b)(z-Q)+O(b).
+\tag{444.37}
+$$
+
+**Proof.** Use the empty-prefix run on the actual $\sigma$, with
+$\Delta_F=o(a)$ just proved. Its bootstrap gives the actual spectral
+low mass $z=O(b)$ and an eventually simple top line $P$. Now
+$\rho_H=(1-z)P$, $\ell=z$, $D=1$ and $h=L=0$.
+Each active compressed block is one dimensional, so $K_j=B_j=0$;
+the compression defects $C_j$ can still be nonzero and must be kept
+until the pinching argument has been completed.
+To display the physical normalization on this run explicitly,
+
+$$
+\begin{aligned}
+D(\sigma\Vert D_F)
+ &=-S(\sigma)+\sum_{j\in F}
+ [t_j\operatorname{Tr}\sigma Q_j^F+\log(1+q_j)],\\
+\Delta_F&=\alpha S(\sigma)+\sum_{j\in F}R_j^{\rm red},\\
+\frac{\Delta_F}{c_p}
+ &\ge-\frac g\beta(1-z)\log(1-z)
+ +\frac g\beta\left[
+ \sum_{j\in\mathcal C}\ell_j\log(1/\ell_j)
+ +\ell_0\log(1/\ell_0)-L_{\rm pin}\right]
+ +\sum_{j\in F}R_j^{\rm red}/c_p.
+\end{aligned}
+\tag{444.38}
+$$
+
+Here $R_j^{\rm red}$ is exactly (444.7) with $\sigma,J_j^F$.
+The last inequality drops only the nonnegative conditional intrinsic
+entropy of the remainder; its high term and pinching loss are exact.
+The proof of (444.29) applies to this run as well. The scale-$a$
+coercivity (444.34), rather than just its scale-$b$ compactness step,
+therefore gives
+
+$$
+\ell_0=z-\sum_{j\in\mathcal C}\ell_j=o(a),\qquad
+\sum_{j\in\mathcal C}\Phi_\theta(\ell_j,q_j)=o(a).
+\tag{444.39}
+$$
+
+For $x,y\ge0$,
+
+$$
+\Phi_\theta(x,y)\ge
+ \theta(1-\theta)\frac{(x-y)^2}{\max(x,y)},
+\tag{444.40}
+$$
+
+where the zero-zero contribution is zero. If $x>y>0$, integrate each
+power derivative on $[y,x]$ and bound it below by its value at $x$;
+symmetry and continuity give the other cases. Hence Cauchy–Schwarz gives
+
+$$
+\left|\sum_{j\in\mathcal C}(\ell_j-q_j)\right|^2
+ \le\frac{z+Q}{\theta(1-\theta)}
+       \sum_{j\in\mathcal C}\Phi_\theta(\ell_j,q_j)
+ \le Cb\sum_{j\in\mathcal C}\Phi_\theta(\ell_j,q_j)=o(ab).
+\tag{444.41}
+$$
+
+There is no division by a vanishing block mass. Nonactive
+$\sum q_j=O(a/\beta)=o(a)$ and $a\le\sqrt{ab}$.
+Equations (444.39)–(444.41) prove the claimed estimate for the actual
+spectral $z$, without substituting a bit-occupation surrogate.
+
+Every low eigenvalue is at most $Cb$ in fixed dimension. Writing them
+as $b$ times bounded nonnegative numbers shows
+$S(\sigma)=z\log(1/b)+O(b)$; the top eigenvalue contributes $O(z)$.
+Also
+
+$$
+\sum_{j\in F}[t_j-\log(1/b)]q_j
+ =\sum_{j\in F}q_j\log(b/q_j)=O(b),
+$$
+
+since $x\log(1/x)$ is bounded on $[0,1]$. This proves (444.37).
+Finally $\log(1/b)=O(\beta)$ and
+$b/(\beta\sqrt{ab})=\sqrt R/\beta=O(\beta^{-1/2})\to0$,
+which proves the entropy estimate in (444.36). $\square$
+
+The exact Gibbs calibration remains physical: for
+$\rho=D\otimes D_F$, every literal signed energy and the full deficit
+are zero, while
+$1-\lambda_{\max}(D_F)=Q+O(b^2)$ and
+$S(D_F)=\sum_Ft_jq_j+O(b+\beta b^2)$.
+In particular the fast entropy may be of order $\beta b$ at the
+crossover; (444.36) specifies the error, not a vanishing claim at the
+smaller entropy scale $\beta a$.
+
+The quantitative regime with unbounded $b/(\beta a)$ remains open in this
+argument. Inequality (444.28) identifies the estimate required there,
+$L_{\rm pin}=o(\beta a)$ from the retained compression and affinity terms.
+The full finite-temperature positivity and associated time condition remain open.
+
