@@ -1,0 +1,27 @@
+**Endpoint and scope.** The Gibbs example at the end of §446, with
+$t_1=t_2=\mu\beta/2$ and $t_3=\beta$, is included for every literal
+sign and every compact interior exponent, including $p=2$. Here the
+first two sites belong to $U$, and their exact two-bit Gibbs product
+retains the double-flip mass $q_1q_2/[(1+q_1)(1+q_2)]$ and its
+normalization. Nothing labels that mass an $o(a)$ residual debt.
+The same proof covers bounded suffix temperatures, zero parameters,
+arbitrarily small positive slopes and moving nonuniform scales.
+
+When suffix temperatures remain bounded, $D_F$ need not approach a pure
+state. Accordingly the unconditional conclusion is trace convergence to
+the actual $D_F$, with full occupation added only if $t_{\min}\to\infty$.
+The exact reduced spectral comparison below gives the applicable entropy
+and low-weight expansions. The general interior-exponent finite-temperature
+inequality (3.54) and its exact time condition remain open.
+
+The predecessor statements (443.2), (444.2), (445.13) and (446.3) all
+retain fast-temperature restrictions absent from (447.16). The signed
+root gap itself is inherited from (441.4)–(441.5); the new step is
+(447.5)–(447.13) and its use on the enlarged thermal prefix. Wu v1
+Remark 3.15 supplies the original problem and coefficient, rather than
+this asymptotic reset theorem. A targeted search of these theory
+predecessors and the local Wu library found no identical theorem;
+Independent Codex CLI and GPT Pro checked the signed permutation, actual
+cap estimate and reduced rerun. The local charge estimate (447.13) uses
+the two-sector calculation supplied in the independent audit.
+

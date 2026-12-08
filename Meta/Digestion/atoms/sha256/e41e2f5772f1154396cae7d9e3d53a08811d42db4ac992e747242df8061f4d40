@@ -1,0 +1,52 @@
+**Corollary 447.5 (Actual reduced spectrum and exact Gibbs entropy).**
+Let $b=\max\{a,\max_{j\in F}q_j\}$ and write the eigenvalues in
+decreasing order. Then
+$$
+\begin{gathered}
+\|\sqrt{\lambda(\sigma)}-\sqrt{\lambda(D_F)}\|_{\ell^2}=o(\sqrt a),\\
+1-\lambda_{\max}(\sigma)
+ =1-\lambda_{\max}(D_F)+o(\sqrt{ab}),\qquad
+S(\sigma)=S(D_F)+o(\beta\sqrt{ab}).
+\end{gathered}
+$$
+At the precision in the second line, the exact Gibbs tail can be
+replaced by $\sum_F q_j$ precisely when $b^3=o(a)$.
+
+**Proof.** In the actual empty-prefix rerun retain the positive
+$\alpha b_0 S(\tau)$ term through the refined cap estimate.
+It gives $S(\tau)=o(\beta a)$ and
+$1-\lambda_{\max}(\tau)=o(a)$ by the same entropy inversion.
+In these coordinates the remaining sites have total Gibbs tail
+$O(a/\beta)=o(a)$. The squared distance between the square-root
+spectra of $\tau$ and this remaining Gibbs density is $o(a)$,
+since both tails have that weight and their leading coordinates
+tend to one. Tensoring with the same active Gibbs factor preserves
+the square-root spectral distance before sorting. Sorting can only
+decrease it by the rearrangement inequality.
+The actual normalized product root $Y/\sqrt{b_0}$ differs from
+$\sqrt\sigma$ in Hilbert–Schmidt norm by $o(\sqrt a)$.
+Hoffman–Wielandt therefore proves the first line, also after undoing
+the physical permutation.
+
+Write $z,z_F$ for the two eigenvalue tails. The norm of their
+square-root tail vectors differs by $o(\sqrt a)$. As $z_F=O(b)$,
+both are $O(\sqrt b)$. Cauchy–Schwarz now bounds the sum of absolute
+differences of the tail eigenvalues by $o(\sqrt{ab})$. The top
+eigenvalue difference is bounded by this same sum. The classical
+finite-dimensional entropy continuity bound applied to the two
+spectra gives an error $o(\beta\sqrt{ab})$ because
+$\log(1/\sqrt{ab})=O(\beta)$.
+
+Finally, with $q_*=\max_Fq_j$, the exact Gibbs tail is
+$z_F=1-\prod_F(1+q_j)^{-1}$. The bounds
+$z_F\le\sum_Fq_j/(1+q_j)$ and the elementary finite-product expansion
+give
+$$
+\frac{q_*^2}{1+q_*}\le\sum_Fq_j-z_F\le C_F q_*^2.
+$$
+For $b=q_*$ their ratio to $\sqrt{ab}$ is comparable to
+$\sqrt{b^3/a}$. On the branch $b=a$ both ratios tend to zero.
+This proves the stated criterion. The exact Gibbs state with a fast
+site at $t=0$ can have a multiple top eigenvalue, which explains the
+use of eigenvalue tails at arbitrary temperatures. $\square$
+

@@ -1,0 +1,40 @@
+**Lemma 447.2 (adjacent signed permutation inside the suffix).**
+An arbitrary subset of a suffix $F$ can be moved to its beginning by
+adjacent permutations, together with diagonal unitaries on $F$, so that
+all literal signed jumps are transported to those for the new order,
+with their original labelled pair signs. The Gibbs product is
+transported exactly. Every jump and temperature in the original initial
+prefix $S$ is preserved. The original total deficit, actual reduced
+deficit, mutual information, thermal reset and fast energy gap are
+invariant under this simultaneous transport.
+
+**Proof.** Suppose adjacent labelled sites $i,j$ are in that order.
+For $\varepsilon_{ij}=+1$ no phase is needed. For
+$\varepsilon_{ij}=-1$, let $n_i=|1\rangle\langle1|_i$ and put
+$C_{ij}=(-1)^{n_in_j}$. Directly on the two-bit basis,
+
+$$
+C_{ij}e_iC_{ij}^*=e_iZ_j,\qquad
+C_{ij}e_jC_{ij}^*=Z_ie_j.
+\tag{447.14}
+$$
+
+The old jumps have the form $A_ie_i$ and $A_jZ_ie_j$, with the
+earlier sign factors $A_i,A_j$. Their conjugates are $A_iZ_je_i$
+and $A_je_j$, precisely the literal jumps with $j$ preceding $i$.
+All other jumps are unchanged: the phase is diagonal, and their flipped
+bits are elsewhere. The coordinate permutation then presents the tensor
+factors in the new order. Each phase commutes with every diagonal Gibbs
+factor. Restricting all swaps to $F$ gives a unitary $I_S\otimes W_F$
+and leaves the original $S$ initial. In particular,
+
+$$
+(I_S\otimes W_F)(D_S\otimes\rho_F)(I_S\otimes W_F)^*
+ =D_S\otimes W_F\rho_FW_F^*.
+\tag{447.15}
+$$
+
+Unitary invariance of powers, trace and entropy proves every claimed
+invariance, with coordinates and reference transported together.
+Iterating adjacent swaps proves the lemma. $\square$
+
