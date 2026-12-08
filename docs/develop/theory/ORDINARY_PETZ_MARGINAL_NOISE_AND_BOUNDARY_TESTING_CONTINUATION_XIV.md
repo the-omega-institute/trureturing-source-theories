@@ -4759,3 +4759,234 @@ print('PASS: all 8 coupled-log corners and all 24 strict leading minors.',flush=
 ```
 
 ## 追加锚（本行以下为增补区）
+
+## 975. Finite ordinary Petz recovery from both actual marginals and a spectral ceiling
+
+This section extends the exact finite rows (952.7)–(952.8), at Theory
+revision `af95dc92348afb8c70e6ce55fbb279529a04cea3`.
+Use natural logarithms, ordinary traces, and the full trace norm.
+
+**Theorem 975.1 (A finite spectral sector and a strict tracial bound).**
+Let $H=\mathbb C^2$, let $Q>0,\tau>0$ be densities on $H,E$, with
+$E$ finite dimensional, and let $P$ be any density on $H$.
+Let $B\succeq0$ be a joint density with both actual marginals
+$\operatorname{Tr}_E B=Q$ and $\operatorname{Tr}_H B=\tau$. Put
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\quad D=Q\otimes\tau,\quad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\quad
+\mathfrak a^2=\|(\sqrt B-\sqrt D)D^{-1/2}\sqrt A\|_2^2,\quad
+\mathfrak e=\|A-R\|_1.
+\end{gathered}
+\tag{975.1}
+$$
+
+Write $q_1\le q_2$ for the eigenvalues of $Q$,
+$\kappa=\lambda_{\max}(\tau)/\lambda_{\min}(\tau)$, and define
+
+$$
+\begin{gathered}
+\gamma=\frac{\sqrt{q_1q_2}\log(q_2/q_1)}{q_2-q_1},\quad
+\delta=1-\gamma,\quad r_0=\sqrt{q_1/(2\kappa)},\quad t_0=\sqrt{q_2/(2\kappa)},\\
+I(s)=\int_0^\infty\frac{s^2\,dw}{(w+s)^2(1+w)}
+=\frac{s}{1-s}+\frac{s^2\log s}{(1-s)^2},\quad I(1)=\tfrac12,\\
+F(s)=\frac{\log s}{s-1},\quad F(1)=1,\qquad
+J(r,t)=\frac{rt(F(r)-F(t))}{t-r},\quad J(r,r)=I(r).
+\end{gathered}
+\tag{975.2}
+$$
+
+Use $\gamma=1$ at $q_1=q_2$. If
+
+$$
+2J(r_0,t_0)+2\sqrt{I(r_0)I(t_0)}\ge\delta,
+\tag{975.3}
+$$
+
+then $\mathfrak a^2\le\Delta$ and $\mathfrak e^2\le4\Delta$.
+A clear explicit range satisfying (975.3) is
+
+$$
+\operatorname{spec}(Q)\subset[1/4,3/4],\qquad \kappa\le1300.
+\tag{975.4}
+$$
+
+For the same retained interval, a tracial environment gives the stronger
+finite bounds, uniformly in $d=\dim E$,
+
+$$
+\tau=I_E/d\quad\Longrightarrow\quad
+\mathfrak a^2\le\tfrac34\Delta,\qquad \mathfrak e^2\le3\Delta.
+\tag{975.5}
+$$
+
+There is no relative-radius assumption on $B-D$, no floor on positive
+joint eigenvalues, and no purity, reality or commutation restriction on $P$.
+The constants are upper bounds; no optimality is asserted.
+
+*Proof.* First suppose $B>0$. Set $X=B-D$ and $G_Y(s)=(s+Y)^{-1}$.
+Product logarithms and the integrated retained-marginal cancellation give
+
+$$
+\Delta=\operatorname{Tr}A(\log D-\log B)
+=\int_0^\infty\operatorname{Tr}A G_D(s)XG_B(s)XG_D(s)\,ds.
+\tag{975.6}
+$$
+
+Indeed, in the linear resolvent term, substituting $s=\tau_l u$ on
+environmental label $l$ cancels the source factor, Jacobian and two inverse
+scales; the remaining trace contains $\sum_lX_{ll}=\operatorname{Tr}_E X=0$.
+This cancellation is after integration, not necessarily pointwise.
+
+Resolve $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For each $\alpha,l$ set $a=\sqrt{q_1\tau_l}$, $b=\sqrt{q_2\tau_l}$ and
+$z_i=X((\Pi_i\psi_\alpha)\otimes e_l)$. For each unit $B$ eigenvector
+$v_y$ of eigenvalue $y^2>0$, put
+
+$$
+u=\frac{\langle v_y,z_1\rangle}{a(y+a)},\quad
+v=\frac{\langle v_y,z_2\rangle}{b(y+b)},\quad r=a/y,\quad t=b/y.
+$$
+
+The exact reading and energy in this row are
+
+$$
+\begin{aligned}
+L&=|u+v|^2,\\
+E&=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
++2\|u h_r+v h_t\|_{\mathcal H}^2,\\
+h_s(w)&=s/(w+s),\qquad \mathcal H=L^2((0,\infty),dw/(1+w)).
+\end{aligned}
+\tag{975.7}
+$$
+
+Both rows carry exactly one common weight $p_\alpha\tau_l$; their sums
+are $\mathfrak a^2$ and the actual $\Delta$. To check every factor, use
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$ for the reading.
+For the energy put $p=r^2,q=t^2$ in the scalar identity behind (952.8):
+
+$$
+(1+\sqrt p)(1+\sqrt q)\int_0^\infty\frac{dw}{(1+w)(w+p)(w+q)}
+=\int_0^\infty\frac{dw}{(w+p)(w+q)}
++2\int_0^\infty\frac{dw}{(1+w)(w+\sqrt p)(w+\sqrt q)}.
+$$
+
+Multiply by $\sqrt{pq}$. The first Gram has diagonal one and off-diagonal
+$\gamma$; the second is precisely the debt in (975.7). Partial fractions
+prove the identity and (975.2), continuously through repeated poles.
+Thus these are finite $B$ rows, retaining every source coherence.
+
+Pinching into the two retained diagonal blocks gives
+$B\preceq2\operatorname{pin}(B)\preceq2(I_H\otimes\tau)$: each positive
+diagonal block is bounded by their sum $\tau$. Hence
+$y^2\le2\lambda_{\max}(\tau)$ and $(r,t)=c(r_0,t_0)$ for some $c\ge1$.
+The debt increases as a Hermitian form under simultaneous scaling:
+substitute $w=c z$ to obtain the increasing measure $c\,dz/(1+cz)$.
+
+At any two poles the matrix of $E-L$ is
+
+$$
+\begin{pmatrix}2I(r)&2J(r,t)-\delta\\2J(r,t)-\delta&2I(t)\end{pmatrix}.
+\tag{975.8}
+$$
+
+Its necessary-and-sufficient PSD condition is
+$2J+2\sqrt{I(r)I(t)}\ge\delta$:
+Cauchy–Schwarz already gives $2J\le2\sqrt{I(r)I(t)}$, so the other
+side of the absolute-value determinant test is automatic.
+Apply this at $(r_0,t_0)$ and use scaling to prove (975.3).
+
+Here is an explicit verification of (975.4). For fixed $r_0^2+t_0^2=C$,
+write $p=r_0t_0$. The integrand of $J$ apart from $1/(1+w)$ is
+$p/(w^2+w\sqrt{C+2p}+p)$, increasing in $p$. Thus its smallest value
+on the retained interval is at $(q_1,q_2)=(1/4,3/4)$; increasing $\kappa$
+only decreases it. At $\kappa=1300$ these poles exceed $1/102,1/59$.
+The elementary bounds
+$\sqrt3>34641/20000$, $\log3>109861/100000$,
+$\log102>462497/100000$, $\log59<203877/50000$ give
+
+$$
+\delta<\frac{243}{5000}
+<\frac4{43}\left(\frac{102}{101}\frac{462497}{100000}
+-\frac{59}{58}\frac{203877}{50000}\right)
+<4J(r_0,t_0)\le2J(r_0,t_0)+2\sqrt{I(r_0)I(t_0)}.
+$$
+
+These logarithm bounds follow by the positive series for
+$\log z=2\sum_{n\ge0}((z-1)/(z+1))^{2n+1}/(2n+1)$, with its geometric
+tail bound, after powers-of-two reduction for $59,102$.
+
+For (975.5), scaling reduces to $r_0=\sqrt{q_1/2},t_0=\sqrt{q_2/2}<1$.
+Put $x=\log(t_0/r_0)\le\log3/2<11/20$; then $\gamma=x/\sinh x$ and
+$x^2/(6+x^2)\le\delta\le x^2/6$. The lower bound uses the cubic term
+of $\sinh$; the upper uses $(2n+1)!\ge6^n$ and $x^2<6$.
+Write $h_\pm=(h_{r_0}\pm h_{t_0})/2$, $S=u+v$, $T=u-v$. Then
+
+$$
+E=(1-\delta/2)|S|^2+(\delta/2)|T|^2+2\|S h_++T h_-\|^2.
+$$
+
+The harmonic mean $m=2r_0t_0/(r_0+t_0)$ is minimized at the interval
+endpoint and exceeds $4/9$; pointwise $h_+\ge h_m$. Consequently
+$\|h_+\|^2\ge I(4/9)>7/25$, using $\log(9/4)<13/16$.
+For $0<s\le1$, substitution $w=sz$ shows
+$\|\partial_{\log s}h_s\|^2\le\int_0^\infty z^2(1+z)^{-5}dz=1/12$.
+Integrating this derivative gives
+$\|h_-\|^2\le x^2/48\le(2521/19200)\delta$.
+Young's inequality with $\varepsilon=7/20$ now gives
+
+$$
+\begin{aligned}
+E&\ge\left(1-\frac{121}{4800}+\frac{13}{10}\frac7{25}\right)|S|^2
++\left(\frac12-\frac{26}{7}\frac{2521}{19200}\right)\delta|T|^2\\
+&=\frac{32131}{24000}|S|^2+\frac{827}{67200}\delta|T|^2
+\ge\frac43|S|^2.
+\end{aligned}
+$$
+
+The two exponential bounds used here follow already from the Taylor
+partial sums of degrees five at $11/10$ and four at $13/16$.
+Sum the physical rows, including every component of mixed $P$.
+
+Finally $M_0=\sqrt A$ and $M_1=\sqrt B D^{-1/2}\sqrt A$ satisfy
+$M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$ because $\operatorname{Tr}_E B=Q$.
+Schatten Hölder gives $\mathfrak e\le2\|M_1-M_0\|_2=2\mathfrak a$.
+For singular finite-loss $B$, use $B_\epsilon=(1-\epsilon)B+\epsilon D$.
+Both actual marginals stay fixed, and lower semicontinuity together with
+$D(A\Vert B_\epsilon)\le D(A\Vert B)-\log(1-\epsilon)$ gives convergence
+of the actual losses. The latter bound follows by logarithmic monotonicity
+with $uI$ regularization. Square-root continuity passes the returns and
+amplitudes to the limit, including zero loss. $\square$
+
+**Example 975.2 (A faithful physical point with a negative spectral weight).**
+Take $\tau=I_3/3$, $Q=\operatorname{diag}(1/4,3/4)$,
+$P=\left(\begin{smallmatrix}1/100&1/20\\1/20&99/100\end{smallmatrix}\right)$,
+and $B=\bigoplus_{z=1/5,1/10,-3/10}C_z/3$ in environmental order, where
+$C_z=\left(\begin{smallmatrix}1/4&z\\z&3/4\end{smallmatrix}\right)$.
+Each block is positive, the coherences sum to zero, and both actual
+marginals are $Q,\tau$. Also $\det P=37/5000>0$ and $[P,Q]\ne0$.
+For the simple eigenvalue $\lambda=(10-\sqrt{41})/60$ of the first flag,
+its projection has entries $(\Pi_\lambda)_{00}=(\sqrt{41}+5)/(2\sqrt{41})$
+and $(\Pi_\lambda)_{10}=-2/\sqrt{41}$. At $D$ eigenvalue $a=1/12$,
+the full spectral weight of I §38 is exactly
+$\operatorname{Re}\operatorname{Tr}(A\Pi_\lambda E_a)
+=(\sqrt{41}-15)/(600\sqrt{41})<0$.
+Thus neither that nonnegative-weight criterion nor base §37's diagonal
+fixed-environment spectral compression applies. The actual loss is finite
+and strictly positive by (975.6), since $A>0$ and $X\ne0$.
+
+**Corollary 975.3 (Collective trace bound).** In the respective sectors
+of (975.4) and (975.5), set $K=1$ and $K=3/4$. For every $N\ge1$,
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1\le
+2\sqrt{1-\max(0,1-K\Delta/2)^{2N}}.
+$$
+Proof. Vectorizations of $M_0,M_1$ purify $A,R$ and the real part of
+their overlap is $1-\mathfrak a^2/2$. Tensor these purifications
+and use the pure-state trace formula and partial-trace contraction.
+$\square$
+
+## 追加锚（本行以下为增补区）

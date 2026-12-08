@@ -1,0 +1,17 @@
+**Example 975.2 (A faithful physical point with a negative spectral weight).**
+Take $\tau=I_3/3$, $Q=\operatorname{diag}(1/4,3/4)$,
+$P=\left(\begin{smallmatrix}1/100&1/20\\1/20&99/100\end{smallmatrix}\right)$,
+and $B=\bigoplus_{z=1/5,1/10,-3/10}C_z/3$ in environmental order, where
+$C_z=\left(\begin{smallmatrix}1/4&z\\z&3/4\end{smallmatrix}\right)$.
+Each block is positive, the coherences sum to zero, and both actual
+marginals are $Q,\tau$. Also $\det P=37/5000>0$ and $[P,Q]\ne0$.
+For the simple eigenvalue $\lambda=(10-\sqrt{41})/60$ of the first flag,
+its projection has entries $(\Pi_\lambda)_{00}=(\sqrt{41}+5)/(2\sqrt{41})$
+and $(\Pi_\lambda)_{10}=-2/\sqrt{41}$. At $D$ eigenvalue $a=1/12$,
+the full spectral weight of I §38 is exactly
+$\operatorname{Re}\operatorname{Tr}(A\Pi_\lambda E_a)
+=(\sqrt{41}-15)/(600\sqrt{41})<0$.
+Thus neither that nonnegative-weight criterion nor base §37's diagonal
+fixed-environment spectral compression applies. The actual loss is finite
+and strictly positive by (975.6), since $A>0$ and $X\ne0$.
+

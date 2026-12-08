@@ -1,0 +1,11 @@
+**Corollary 975.3 (Collective trace bound).** In the respective sectors
+of (975.4) and (975.5), set $K=1$ and $K=3/4$. For every $N\ge1$,
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1\le
+2\sqrt{1-\max(0,1-K\Delta/2)^{2N}}.
+$$
+Proof. Vectorizations of $M_0,M_1$ purify $A,R$ and the real part of
+their overlap is $1-\mathfrak a^2/2$. Tensor these purifications
+and use the pure-state trace formula and partial-trace contraction.
+$\square$
+
