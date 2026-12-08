@@ -1,0 +1,30 @@
+**Theorem 946.2 (Resolved spectral boundaries and finiteness).** Let
+$$
+K_3=\sup_{1,b,c\text{ distinct positive}}C_3(b,c)
+    =\sup_{b,c>0}C_3^*(b,c).
+\tag{946.10}
+$$
+Then $5/2\le K_3<\infty$. Every sequence escaping compact subsets of
+$(0,\infty)^2$ has $\limsup C_3^*\le5/2$. More precisely, by symmetry
+assume $b\le c$ and take subsequences as necessary. Write
+$$
+\kappa(r)=\frac{\sqrt r\log(1/r)}{1-r},\qquad
+\kappa(0)=0,\quad\kappa(1)=1.
+$$
+Let $C_2^*(q)$ be the continuous confluent extension of the two-pole
+constant of §944.1; thus
+$$
+C_2^*(q)=\frac12+
+ \frac{(\ell(q)-g(q))^2}{h(q)-2g(q)^2}\quad(q\ne1),\qquad
+C_2^*(1)=\frac9{16},\qquad C_2^*(q)\le\frac32.
+\tag{946.11}
+$$
+All noncompact regimes have the following limits:
+
+| Spectral regime | Limit of $C_3^*(b,c)$ |
+| --- | --- |
+| $c\to0$, $b/c\to r\in[0,1]$ | $1/2+2/(1+\kappa(r))$ |
+| $b\to0$, $c\to q\in(0,\infty)$ | $1+C_2^*(q)$ |
+| $b\to q\in(0,\infty)$, $c\to\infty$ | $C_2^*(q)$ |
+| $b\to0$, $c\to\infty$ | $3/2$ |
+| $b\to\infty$, $c\ge b$ | $1/2$, uniformly in $c/b$ |

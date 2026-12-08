@@ -1762,3 +1762,724 @@ from the largest row. The three-pole inequality for general bounded spectral
 ratios remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 946. Three-pole compactification, finite ordinary Petz loss, and the exact physical optimum
+
+This supplement extends §945 from separated retained spectra to arbitrary
+positive three-pole ratios. Its source baseline is Theory commit
+`401f768e02f0efc2d8e9cce8f4e2f06bde0dee94`, especially
+[§944](#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery).
+All spaces below are finite dimensional, logarithms are natural, traces are
+ordinary, and $\|\cdot\|_1$ is the full trace norm. The number of distinct
+retained eigenvalues, with arbitrary multiplicities, is at most three;
+this is a spectral-class assumption, not an unrestricted recovery theorem.
+
+The result is a finite spectrum-independent coefficient and an exact
+reduction of its optimal small-relative-perturbation value to a scalar
+constant $K_3$. It proves $5/2\le K_3<\infty$ and an asymptotic physical
+coefficient exactly $4K_3$. The equality $K_3=5/2$, and hence a uniform
+sharp coefficient ten over this entire class, remains unproved. The
+separated-spectrum witness for the lower ten is already in §945 and is
+not repeated here.
+
+**Theorem 946.1 (Exact dual function and finite confluent limits).** Put
+$d=(1,b,c)$, with distinct positive entries, and
+$$
+\begin{gathered}
+f_x(s)=\frac1{s+x},\qquad
+\mathcal H=L^2((0,\infty),ds/(1+s)),\qquad
+\mathcal L(f)=\frac1\pi\int_0^\infty
+                 \frac{f(s)}{\sqrt s(1+s)}\,ds,\\
+\ell(x)=\mathcal L(f_x)=\frac1{\sqrt x(1+\sqrt x)},\qquad
+G_{jk}=\int_0^\infty\frac{ds}{(1+s)(s+d_j)(s+d_k)}.
+\end{gathered}
+\tag{946.1}
+$$
+Then $G>0$ and the exact squared dual norm, allowing all complex
+coefficients, is
+$$
+C_3(b,c)=\ell^T G^{-1}\ell
+ =\sup_{z\ne0}\frac{|\sum_j\ell(d_j)z_j|^2}{z^*Gz}.
+\tag{946.2}
+$$
+A real maximizing vector is $G^{-1}\ell$; its entries need not be positive.
+Define the continuous-at-one functions
+$$
+\begin{gathered}
+F(x)=\frac{\log x}{x-1},\quad F(1)=1,\qquad
+g(x)=\frac{x-1-\log x}{(x-1)^2},\quad g(1)=\tfrac12,\\
+h(x)=\frac{\log x-1+1/x}{(x-1)^2},\quad h(1)=\tfrac12,\qquad
+k(b,c)=\frac{F(b)-F(c)}{c-b}.
+\end{gathered}
+$$
+The Gram matrix is
+$$
+G=\begin{pmatrix}
+1/2&g(b)&g(c)\\
+g(b)&h(b)&k(b,c)\\
+g(c)&k(b,c)&h(c)
+\end{pmatrix}.
+\tag{946.3}
+$$
+For every positive pair, including collisions, use instead the
+three-dimensional space
+$$
+V(b,c)=\left\{\frac{p(s)}{(s+1)(s+b)(s+c)}:
+                          \deg p\le2\right\}.
+\tag{946.4}
+$$
+The squared dual norm of $\mathcal L$ on this space is denoted
+$C_3^*(b,c)$. It is finite and continuous throughout $(0,\infty)^2$,
+and equals $C_3$ for distinct poles. It supplies the path-independent
+limits through distinct poles at every finite positive collision.
+In particular
+$$
+C_3^*(1,1)=\frac{21}{32}.
+\tag{946.5}
+$$
+Setting repeated poles equal in a simple-resolvent sum before optimizing
+lowers its dimension; that operation does not retain these confluent
+limits.
+
+*Proof.* Partial fractions give
+$$
+\int_0^\infty\frac{ds}{(s+1)(s+x)}=F(x),\quad
+\int_0^\infty\frac{ds}{(s+1)^2(s+x)}=g(x),\quad
+\int_0^\infty\frac{ds}{(s+1)(s+x)^2}=h(x)=-F'(x).
+$$
+The sign of the off-diagonal divided difference follows from the exact
+identity
+$$
+\frac1{(s+b)(s+c)}
+ =\frac{(s+b)^{-1}-(s+c)^{-1}}{c-b}.
+\tag{946.6}
+$$
+Strict independence of distinct resolvents proves $G>0$. Riesz
+representation gives (946.2), also over complex coefficients since the
+Gram and functional coordinates are real.
+
+In (946.4) take the basis $s^j/[(s+1)(s+b)(s+c)]$, $j=0,1,2$.
+On compact positive parameter sets its Gram and functional coordinates
+are continuous by dominated convergence, and its Gram is positive
+definite even at repeated poles. Inversion in this basis proves the
+continuation assertion without inverting a singular simple-pole Gram.
+
+For clarity, the double nonanchor collision $b=c=q\ne1$ has basis
+$f_1,f_q,f_q^2$, Gram and functional coordinates
+$$
+\begin{gathered}
+H_q=\begin{pmatrix}
+1/2&g(q)&-g'(q)\\
+g(q)&h(q)&-h'(q)/2\\
+-g'(q)&-h'(q)/2&h''(q)/6
+\end{pmatrix},\qquad
+m_q=(1/2,\ell(q),-\ell'(q))^T,\\
+C_3^*(q,q)=m_q^T H_q^{-1}m_q.
+\end{gathered}
+\tag{946.7}
+$$
+The signs use $\partial_q f_q=-f_q^2$. At $b=1,c=q\ne1$, use
+$f_1,f_1^2,f_q$, with
+$$
+\begin{gathered}
+\widetilde H_q=\begin{pmatrix}
+1/2&1/3&g(q)\\
+1/3&1/4&(1/2-g(q))/(q-1)\\
+g(q)&(1/2-g(q))/(q-1)&h(q)
+\end{pmatrix},\qquad
+\widetilde m_q=(1/2,3/8,\ell(q))^T,\\
+C_3^*(1,q)=\widetilde m_q^T\widetilde H_q^{-1}\widetilde m_q.
+\end{gathered}
+\tag{946.8}
+$$
+At the triple collision use $(s+1)^{-r}$, $r=1,2,3$. Its Gram is
+$H_{rt}=1/(r+t)$ and its functional is
+$m=(1/2,3/8,5/16)^T$. Exact inversion gives $m^TH^{-1}m=21/32$.
+The two-dimensional anchor jet has constant
+$$
+(1/2,3/8)\begin{pmatrix}1/2&1/3\\1/3&1/4\end{pmatrix}^{-1}
+                         (1/2,3/8)^T=\frac9{16}.
+\tag{946.9}
+$$
+By contrast the single simple pole $f_1$ has constant $1/2$. $\square$
+
+**Theorem 946.2 (Resolved spectral boundaries and finiteness).** Let
+$$
+K_3=\sup_{1,b,c\text{ distinct positive}}C_3(b,c)
+    =\sup_{b,c>0}C_3^*(b,c).
+\tag{946.10}
+$$
+Then $5/2\le K_3<\infty$. Every sequence escaping compact subsets of
+$(0,\infty)^2$ has $\limsup C_3^*\le5/2$. More precisely, by symmetry
+assume $b\le c$ and take subsequences as necessary. Write
+$$
+\kappa(r)=\frac{\sqrt r\log(1/r)}{1-r},\qquad
+\kappa(0)=0,\quad\kappa(1)=1.
+$$
+Let $C_2^*(q)$ be the continuous confluent extension of the two-pole
+constant of §944.1; thus
+$$
+C_2^*(q)=\frac12+
+ \frac{(\ell(q)-g(q))^2}{h(q)-2g(q)^2}\quad(q\ne1),\qquad
+C_2^*(1)=\frac9{16},\qquad C_2^*(q)\le\frac32.
+\tag{946.11}
+$$
+All noncompact regimes have the following limits:
+
+| Spectral regime | Limit of $C_3^*(b,c)$ |
+| --- | --- |
+| $c\to0$, $b/c\to r\in[0,1]$ | $1/2+2/(1+\kappa(r))$ |
+| $b\to0$, $c\to q\in(0,\infty)$ | $1+C_2^*(q)$ |
+| $b\to q\in(0,\infty)$, $c\to\infty$ | $C_2^*(q)$ |
+| $b\to0$, $c\to\infty$ | $3/2$ |
+| $b\to\infty$, $c\ge b$ | $1/2$, uniformly in $c/b$ |
+
+This is a boundary resolution with ratio information; there is no claim
+of continuity on the naive closed square $[0,\infty]^2$. For example the
+corner $(0,0)$ has different limits at $b/c\to0$ and $b/c\to1$.
+
+*Proof.* The following bases retain the derivative directions at any
+coincidence. Convergence of their positive definite normalized Gram
+matrices and their functional coordinates proves convergence of dual
+norms.
+
+First suppose $c\to0$ and $r=b/c$ stays in a compact subset of $(0,1]$.
+Use
+$$
+u=f_1,\qquad v=\sqrt c\,f_c,\qquad
+w=\frac{c^{3/2}}{(s+b)(s+c)}.
+\tag{946.12}
+$$
+After $s=ct$, the last two functions are $c^{-1/2}$ times
+$(t+1)^{-1}$ and $[(t+r)(t+1)]^{-1}$. Their Gram converges to the
+unweighted $L^2(dt)$ Gram of those two functions, uniformly on such
+$r$ intervals, including $r=1$. Their cross Grams with $u$ vanish:
+$\langle u,v\rangle=\sqrt c\,g(c)\to0$ and
+$\langle u,w\rangle=O(\sqrt c)$. Their functional coordinates tend to
+$1$ and $1/[\sqrt r(1+\sqrt r)]$. The anchor contributes $1/2$.
+For $r\ne1$ the low space equivalently has basis
+$\sqrt r/(t+r),1/(t+1)$, Gram
+$\left(\begin{smallmatrix}1&\kappa(r)\\\kappa(r)&1\end{smallmatrix}\right)$,
+and functional $(1,1)$. Its constant is $2/(1+\kappa(r))$.
+At $r=1$ the nonsingular basis $(t+1)^{-1},(t+1)^{-2}$ has Gram
+$\left(\begin{smallmatrix}1&1/2\\1/2&1/3\end{smallmatrix}\right)$
+and functional $(1,1/2)$; its constant is exactly one. This proves the
+first table entry for $r>0$, including its endpoint at one.
+
+If $c\to0$ and $b/c\to0$, use $f_1,\sqrt b f_b,\sqrt c f_c$.
+Since $d h(d)\to1$, $\sqrt d\,g(d)\to0$, and
+$$
+0\le\sqrt{bc}\,k(b,c)
+ \le\frac{\sqrt{b/c}\log(c/b)}{1-b/c}\longrightarrow0,
+\tag{946.13}
+$$
+the Gram tends to $\operatorname{diag}(1/2,1,1)$ and the functional
+to $(1/2,1,1)$. Thus the limit is $5/2$. In particular $b=\delta^2$,
+$c=\delta\downarrow0$ proves $K_3\ge5/2$.
+
+When one pole tends to zero and the other to $q>0$, keep the finite-pole
+basis
+$$
+f_1,\qquad\frac1{(s+1)(s+c)}.
+\tag{946.14}
+$$
+It remains independent as $c\to1$. The normalized small-pole vector
+$\sqrt b f_b$ has norm tending to one, functional tending to one,
+and cross Grams $O(\sqrt b(1+|\log b|))$ with this basis. This gives
+$1+C_2^*(q)$. For one pole tending to infinity, the extra vector
+$c f_c/\sqrt{\log c}$ has norm tending to one, functional tending to
+zero, and cross Grams tending to zero against the analogous finite-pole
+basis. This gives $C_2^*(q)$, also at $q=1$.
+For the mixed limit $b\to0,c\to\infty$, use
+$f_1,\sqrt b f_b,c f_c/\sqrt{\log c}$. Its small-large cross Gram is
+$$
+\frac{\sqrt b}{\sqrt{\log c}}\frac c{c-b}\{F(b)-F(c)\}\longrightarrow0.
+\tag{946.15}
+$$
+The limiting functional is $(1/2,1,0)$ and the diagonal Gram is
+$\operatorname{diag}(1/2,1,1)$, giving $3/2$.
+
+For both large poles, a single basis works uniformly for every $c\ge b$:
+$$
+u=f_1,\qquad v=b f_b,\qquad
+w=\frac{cs}{(s+b)(s+c)}
+ =\frac c{c-b}(c f_c-b f_b).
+\tag{946.16}
+$$
+The rational expression defines $w$ also at $b=c$; the divided difference
+has the displayed positive sign. For $b\ge1$,
+$$
+\begin{gathered}
+\|v\|_{\mathcal H}^2=b^2h(b)\sim\log b,\qquad
+\|w\|_{\mathcal H}^2\ge\tfrac1{36}\log(3/2),\qquad
+0\le\langle v,w\rangle\le1,\\
+\langle u,v\rangle=b g(b)\to1,\qquad
+0\le\langle u,w\rangle
+ \le\int_0^\infty\frac{s\,ds}{(s+1)^2(s+b)}
+ =O((1+\log b)/b),\\
+\mathcal L(v)=\frac{\sqrt b}{1+\sqrt b}\to1,\qquad
+\mathcal L(w)=\frac{c}{(\sqrt c+\sqrt b)(1+\sqrt c)(1+\sqrt b)}
+ \le b^{-1/2}.
+\end{gathered}
+\tag{946.17}
+$$
+For the norm lower bound, $w\ge1/6$ on $[b,2b]$ and its measure there
+is at least $\log(3/2)$. For the cross bound, drop
+$s/(s+1)\le1$ and $c/(s+c)\le1$ to integrate $b/(s+b)^2$.
+Splitting the remaining integral at $b$ proves its stated rate.
+Normalize $v,w$ by their own norms. Their cross Grams with each other
+and with $u$ tend to zero, and their functional coordinates tend to
+zero, uniformly in $c\ge b$. The remaining constant is $1/2$.
+
+These regimes exhaust subsequences escaping the positive parameter
+quadrant. On compact positive sets Theorem 946.1 supplies finite
+continuous dual norms. A hypothetical unbounded sequence would
+contradict either the compact or boundary alternatives, proving
+$K_3<\infty$. Density of distinct pairs proves the equality of the two
+suprema in (946.10). As further checks on the collision strata,
+$$
+\begin{aligned}
+\lim_{q\downarrow0}C_3^*(q,q)&=3/2,&
+\lim_{q\to\infty}C_3^*(q,q)&=1/2,\\
+\lim_{q\downarrow0}C_3^*(1,q)&=25/16,&
+\lim_{q\to\infty}C_3^*(1,q)&=9/16.
+\end{aligned}
+\tag{946.18}
+$$
+They follow from the same independent-block limits with the anchor jet
+(946.9), rather than deletion of its derivative direction. $\square$
+
+**Lemma 946.3 (Uniform displacement of the physical row).** For $p>0$ put
+$$
+\begin{gathered}
+\ell_p(d)=\frac1{\sqrt d(p+\sqrt d)},\qquad
+\mathcal L_p(f)=\frac p\pi\int_0^\infty
+                  \frac{f(s)}{\sqrt s(s+p^2)}\,ds,\\
+E_p(f)=\int_0^\infty\frac{|f(s)|^2}{s+p^2}\,ds.
+\end{gathered}
+\tag{946.19}
+$$
+Thus $\mathcal L_p(f_d)=\ell_p(d)$, including the confluent coordinates
+obtained by differentiating in $d$. For every compact interval
+$J\subset(0,\infty)$ define
+$$
+B_3(J)=\sup_{p\in J,\ b,c>0}
+ \|\partial_p\mathcal L_p\|_{(V(b,c),E_1)^*}<\infty.
+\tag{946.20}
+$$
+For $0\le\eta<1$ let
+$$
+\begin{gathered}
+J_\eta=[\sqrt{1-\eta},\sqrt{1+\eta}],\\
+L_3(\eta)=\max_{p\in J_\eta}\max(1,p^2)
+ \left[\sqrt{K_3}+B_3(J_\eta)|p-1|\right]^2.
+\end{gathered}
+\tag{946.21}
+$$
+This is finite, $L_3(0)=K_3$, and $L_3(\eta)=K_3+O(\eta)$ as
+$\eta\downarrow0$, with an absolute but unevaluated constant.
+For $f\in V(b,c)$ and $p\in J_\eta$,
+$$
+|\mathcal L_p(f)|^2\le L_3(\eta) E_p(f).
+\tag{946.22}
+$$
+
+*Proof.* Finiteness of (946.20) requires uniform control of the
+functional derivatives at collapsing and confluent spectra; continuity
+of a nonconfluent inverse Gram alone would not suffice. Use the bases in
+Theorem 946.2, whose normalized Grams are uniformly nondegenerate in
+each limiting regime. Their functional and derivative coordinates have
+the following uniform limits for $p\in J$.
+
+For one small pole,
+$$
+\sqrt d\,\ell_p(d)=\frac1{p+\sqrt d}\to\frac1p,\qquad
+\sqrt d\,\partial_p\ell_p(d)
+ =-\frac1{(p+\sqrt d)^2}\to-\frac1{p^2}.
+\tag{946.23}
+$$
+For comparable small poles in (946.12), write $x=\sqrt c$ and
+$y=\sqrt{b/c}$. The exact cancellation-free formula is
+$$
+\mathcal L_p(w)
+ =\frac{p+x(1+y)}{y(1+y)(p+xy)(p+x)}
+ \longrightarrow\frac1{p\,y(1+y)}.
+\tag{946.24}
+$$
+This formula and its $p$ derivative converge uniformly when $y$ is
+bounded away from zero, including $y=1$; the derivative limit is
+$-1/[p^2y(1+y)]$. If $y\to0$, (946.23) in the decoupled basis
+(946.13) applies instead. Finite-pole coordinates and their derivatives
+are smooth on compact positive sets, including the divided-difference
+basis (946.14).
+
+For a single large pole,
+$$
+d\ell_p(d)=\frac{\sqrt d}{p+\sqrt d},\qquad
+d\partial_p\ell_p(d)=-\frac{\sqrt d}{(p+\sqrt d)^2};
+\tag{946.25}
+$$
+both vanish after division by $\sqrt{\log d}$. For the uniform two-large
+contrast in (946.16), write $x=\sqrt c\ge y=\sqrt b$. Exactly,
+$$
+\begin{aligned}
+\mathcal L_p(w)&=\frac{cp}{(x+y)(p+x)(p+y)},\\
+\partial_p\mathcal L_p(w)
+ &=\frac{c(xy-p^2)}{(x+y)(p+x)^2(p+y)^2}.
+\end{aligned}
+\tag{946.26}
+$$
+If $M=\max J$ and $b\ge1$, then
+$|\mathcal L_p(w)|\le M/\sqrt b$ and
+$|\partial_p\mathcal L_p(w)|\le(1+2M)/\sqrt b$.
+For example differentiating the product in the first line bounds the
+second by
+$$
+\frac{c}{(x+y)(p+x)(p+y)}
+ \left(1+\frac p{p+x}+\frac p{p+y}\right)
+ \le\frac{1+2M}{y}.
+$$
+Together with the norm lower bound (946.17), these estimates remain
+uniform when $c/b\to1$ or $c/b\to\infty$. The mixed small-large regime
+uses (946.15), (946.23) and (946.25). On compact positive parameter
+sets, differentiating (946.19) in the polynomial basis (946.4) gives
+continuous coordinates and a positive definite Gram, uniformly in
+$p\in J$. The same subsequence argument as in Theorem 946.2 therefore
+bounds the derivative dual norms globally. It also bounds the
+undifferentiated functionals. This proves (946.20).
+
+For $J$ containing $1$, the fundamental theorem of calculus in the
+finite-dimensional dual space gives
+$$
+\|\mathcal L_p\|_{E_1^*}
+ \le\sqrt{K_3}+B_3(J)|p-1|.
+\tag{946.27}
+$$
+Pointwise $E_p(f)\ge E_1(f)/\max(1,p^2)$, proving (946.22).
+For $0\le\eta\le3/4$, the fixed interval $J=[1/2,3/2]$ contains
+$J_\eta$ and $|p-1|\le\eta$. In particular
+$$
+K_3\le L_3(\eta)
+ \le(1+\eta)[\sqrt{K_3}+B_3([1/2,3/2])\eta]^2,
+\tag{946.28}
+$$
+which proves the asserted expansion. These formulas do not evaluate
+$B_3$ or $K_3$ numerically. $\square$
+
+**Theorem 946.4 (Uniform finite-loss estimate for arbitrary three-pole spectra).**
+Let $P$ be any retained density, including a singular one, and $Q>0$ a
+retained density with at most three distinct eigenvalues, with arbitrary
+multiplicities. For an environment of dimension $m\ge1$ set
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{946.29}
+$$
+Here $B$ is a joint density, with arbitrary coherence. Define the actual
+ordinary partial-trace Petz return and actual loss by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+ a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{946.30}
+$$
+Then
+$$
+a^2\le L_3(\eta)\Delta,\qquad
+e^2\le4L_3(\eta)\Delta
+       =[4K_3+O(\eta)]\Delta\quad(\eta\downarrow0).
+\tag{946.31}
+$$
+The last equality describes the bounding coefficient. The estimate is
+uniform in all dimensions, multiplicities, $P,B$, and the spectral floor
+of $Q$. At zero loss the return is exact. No commutation, pinching or
+classical-flag assumption is needed.
+
+*Proof.* The actual retained marginal ensures $R$ is a density and
+$$
+M_0M_0^*=A,\quad M_1M_1^*=R,\quad
+\|M_0\|_2=\|M_1\|_2=1.
+\tag{946.32}
+$$
+The right-factor order $D^{-1/2}\sqrt A$ is retained even when $P,Q$
+do not commute. Product logarithms give
+$\Delta=\operatorname{Tr}A(\log D-\log B)$, also for singular $P$.
+With $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$, the exact second
+resolvent identity and the marginal cancel the linear term:
+$$
+\begin{gathered}
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+ =\tfrac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,
+ \qquad g_s=(Q/m+sI_H)^{-1},\\
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_DH_BG_BH_BG_D\,ds\ge0.
+\end{gathered}
+\tag{946.33}
+$$
+This is the actual finite loss, not its Hessian. Positivity and finite
+spectral floors at each tuple justify the integral; no uniform lower
+spectral floor is used.
+
+Let $\Pi_j$ be the spectral projections of $D$, with distinct eigenvalues
+$d_j$, and choose an independent eigenbasis $v_\ell$ of $B$, with
+$\lambda_\ell>0$. Write
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For each $u=\psi_\alpha\otimes e_k$ set
+$z_j=\langle v_\ell,H_B\Pi_j u\rangle$. These coefficients collect the
+whole multiplicity of each pole and all coherences. The mixed Sylvester
+equation for $S=\sqrt B-\sqrt D$ gives
+$$
+\sqrt B S+S\sqrt D=H_B,\qquad
+\langle v_\ell,S\Pi_j u\rangle
+ =\frac{z_j}{\sqrt{\lambda_\ell}+\sqrt{d_j}}.
+$$
+Consequently the exact row formulas are
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \left|\sum_j\frac{z_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+                \left|\sum_j\frac{z_j}{s+d_j}\right|^2ds.
+\end{aligned}
+\tag{946.34}
+$$
+The order bounds $(1-\eta)D\le B\le(1+\eta)D$ pair each increasingly
+ordered $\lambda_\ell$, by min--max and with multiplicity, with an input
+pole $a$ satisfying $(1-\eta)a\le\lambda_\ell\le(1+\eta)a$.
+Scale all input poles and $s$ by $a$ and put
+$p=\sqrt{\lambda_\ell/a}\in J_\eta$. One input pole is now one.
+Both the squared functional and energy acquire the same factor $a^{-2}$.
+Lemma 946.3 thus compares every actual row in (946.34). With fewer
+than three poles, embed the span into a three-pole space with zero extra
+coefficients. Summing proves the bound for $a^2$.
+Finally Schatten Hölder in
+$R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*$ gives $e\le2a$ and proves
+(946.31), including its zero-loss assertion. $\square$
+
+The normalized-purification consequence of §944.5 applies with
+$L_3(\eta)$: if $c=\operatorname{Tr}(M_0^*M_1)$, then
+$\operatorname{Re}c=1-a^2/2$, and with
+$\gamma=\max\{0,1-L_3(\eta)\Delta/2\}$, for every $N\ge1$ and common
+CPTP map $\Lambda_N$,
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ \le2\sqrt{1-\gamma^{2N}}
+ \le\min\{2,2\sqrt{N L_3(\eta)\Delta}\}.
+\tag{946.35}
+$$
+The tensor argument uses $|c|^N$, not $\operatorname{Re}(c^N)$.
+The sharpness assertion below concerns the one-copy quotient; (946.35)
+does not supply tensor sharpness at nonvanishing total loss.
+
+**Theorem 946.5 (Every real row witness is physical; exact optimum $\Gamma_3$).**
+For fixed distinct positive $d=(1,b,c)$ and nonzero real $z$, there are
+physical instances of Theorem 946.4, with exactly three distinct retained
+eigenvalues, such that as $\eta\to0$,
+$$
+\frac{a^2}{\Delta}\longrightarrow
+ \frac{|\ell^Tz|^2}{z^TGz},\qquad
+\frac{e^2}{\Delta}\longrightarrow
+ \frac{4|\ell^Tz|^2}{z^TGz},\qquad \Delta>0.
+\tag{946.36}
+$$
+Precisely define the optimal small-relative-perturbation coefficient by
+$$
+\begin{aligned}
+\Gamma_3&=\lim_{r\downarrow0}\sup\left\{
+ \frac{e^2}{\Delta}:\ (P,Q,B,m)\text{ satisfy (946.29)},\
+ 0<\eta\le r,\ \Delta>0\right\},\\
+\Gamma_3^{\mathrm{Gram}}&=\lim_{r\downarrow0}\sup\left\{
+ \frac{a^2}{\Delta}:\ \text{the same class and restrictions}\right\}.
+\end{aligned}
+\tag{946.37}
+$$
+All finite dimensions and positive multiplicities are allowed in these
+suprema. Then the exact identities are
+$$
+\boxed{\ \Gamma_3=4K_3,\qquad
+          \Gamma_3^{\mathrm{Gram}}=K_3.\ }
+\tag{946.38}
+$$
+They hold also if the suprema are restricted to exactly three distinct
+retained eigenvalues, or require faithful $P$. If arbitrary
+multiplicities are retained, they also hold with the additional equality
+$\operatorname{Tr}_H B=I_E/m$ of the environment marginals.
+
+*Proof.* Fix $d,z$ and $0<\varepsilon<1$, and set
+$$
+\begin{gathered}
+T=\operatorname{diag}(1,b,c),\quad Z=1+b+c,\quad Q=T/Z,\\
+\psi_\varepsilon=(\varepsilon,
+       \sqrt{(1-\varepsilon^2)/2},\sqrt{(1-\varepsilon^2)/2})^T,
+ \quad P=|\psi_\varepsilon\rangle\langle\psi_\varepsilon|,\\
+V_{00}=z_0/\varepsilon,\qquad
+V_{0j}=V_{j0}=z_j/(\psi_\varepsilon)_j\quad(j=1,2),\qquad
+V_{11}=V_{12}=V_{22}=0,\qquad W=T^{-1/2}VT^{-1/2}.
+\end{gathered}
+\tag{946.39}
+$$
+Use two tracial environment levels and $X=\sigma_x$. For
+$0<t<\|W\|_{\mathrm{op}}^{-1}$ define
+$$
+B=\tfrac12(\sqrt Q\otimes I_2)(I+tW\otimes X)(\sqrt Q\otimes I_2),
+\qquad A=P\otimes I_2/2.
+\tag{946.40}
+$$
+This is a faithful joint density with actual retained marginal $Q$ and
+relative norm exactly $\eta=t\|W\|_{\mathrm{op}}<1$. No separate
+normalization of its two environment blocks is imposed or needed.
+In the $X$ eigenbasis put
+$$
+M_\pm=T\pm tV,\qquad K_\pm=\sqrt{M_\pm}T^{-1/2},\qquad
+v_\pm=K_\pm\psi_\varepsilon.
+$$
+The actual source and ordinary Petz return are
+$A=(P\oplus P)/2$ and
+$R=(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)/2$.
+Since $(K_+^*K_++K_-^*K_-)/2=I$, their global Gram factors are unit
+vectors in Hilbert--Schmidt norm, even if individual block masses differ.
+The exact loss, with the physical marginal $Q$, is
+$$
+\Delta=\langle\psi_\varepsilon,
+ [\log T-\tfrac12(\log M_++\log M_-)]\psi_\varepsilon\rangle.
+\tag{946.41}
+$$
+All scalar normalizations have canceled.
+
+Take $t\to0$ first, at fixed $(b,c,z,\varepsilon)$. Square roots and
+logarithms are analytic there. Write
+$K_\pm=I\pm tU+O(t^2)$ and $h=U\psi_\varepsilon$; Sylvester
+differentiation gives
+$$
+U_{ij}=\frac{V_{ij}}{\sqrt{d_j}(\sqrt{d_i}+\sqrt{d_j})},\qquad
+h_0=\ell^Tz,\qquad
+h_j=\frac{\varepsilon z_j}{(\psi_\varepsilon)_j(1+\sqrt{d_j})}.
+$$
+Thus the full Gram and logarithmic coefficients, including the reverse
+rows forced by Hermiticity, are exactly
+$$
+\begin{aligned}
+A_\varepsilon:=\lim_{t\to0}\frac{a^2}{t^2}
+ &=|\ell^Tz|^2+\varepsilon^2\sum_{j=1}^2
+  \frac{z_j^2}{(\psi_\varepsilon)_j^2(1+\sqrt{d_j})^2},\\
+D_\varepsilon:=\lim_{t\to0}\frac{\Delta}{t^2}
+ &=z^TGz+\varepsilon^2\sum_{j=1}^2
+          \frac{z_j^2g(d_j)}{(\psi_\varepsilon)_j^2}>0.
+\end{aligned}
+\tag{946.42}
+$$
+Indeed the entropy integrand is the sum of the anchor-row energy
+$|\sum_j z_j/(s+d_j)|^2/(s+1)$ and the two reverse-row terms
+$\varepsilon^2z_j^2/[(\psi_\varepsilon)_j^2(s+d_j)(s+1)^2]$.
+The latter integrate to the displayed $g(d_j)$ terms, with positive
+signs. They cannot be discarded at a fixed tuple.
+
+For real $h,\psi_\varepsilon$ with $\|\psi_\varepsilon\|=1$, the
+Hermitian derivative
+$|h\rangle\langle\psi_\varepsilon|+
+ |\psi_\varepsilon\rangle\langle h|$ has its two possible nonzero
+eigenvalues $\langle\psi_\varepsilon,h\rangle\pm\|h\|$. Its full
+trace norm is $2\|h\|$. The opposite derivatives in the two blocks,
+including their weights $1/2$, therefore give
+$$
+\lim_{t\to0}\frac{e^2}{t^2}=4A_\varepsilon.
+\tag{946.43}
+$$
+Now let $\varepsilon\downarrow0$ after this directional limit.
+The reverse-row costs in (946.42) vanish and (946.36) follows.
+For actual finite instances choose a diagonal sequence of positive
+$t_n$, after fixing each $\varepsilon_n$, so that the directional
+quotients are approximated to the desired accuracy, $\Delta_n>0$, and
+$t_n\|W_n\|\le1/n$. There is no claim of a Taylor remainder uniform
+in $\varepsilon$, in collapsing spectra, or in $z$. In particular
+$W$ may grow like $\varepsilon^{-1}$, and positivity requires the
+stated strict $t\|W\|<1$ margin at each finite tuple.
+
+Choose real maximizing $z=G^{-1}\ell$, and then a sequence of distinct
+$(b,c)$ approaching $K_3$. The same diagonal choice of $\varepsilon,t$
+proves the lower bounds in (946.38), including a maximum approached on
+a confluent stratum. The uniform upper bounds follow from
+(946.28) and (946.31), so both limits in (946.37) have the stated values.
+At each finite tuple replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$, with sufficiently small $\alpha>0$.
+The product-source loss and Petz return are linear in $P$, and both
+norms are continuous; positive loss and the limiting quotients persist.
+This proves the faithful-source assertion.
+
+There is a marginal caveat for the elementary three-dimensional
+construction: in the $X$ basis its environment weights are
+$(1\pm t\operatorname{Tr}V/Z)/2$. Its retained marginal is exactly
+$Q$, but its environment marginal need not equal $I_2/2$.
+To impose that optional second marginal, adjoin a source-orthogonal
+retained vector $e_*$ with eigenvalue one in $T$ and set
+$V_{**}=-V_{00}$, with all new off-diagonal entries zero. Extend
+$\psi_\varepsilon$ by zero and renormalize $Q$ by $Z+1$.
+Now $\operatorname{Tr}V=0$, the retained reference still has exactly
+three distinct eigenvalues (the anchor has multiplicity two), and both
+marginals are exact. The added vector contributes neither to (946.41)
+nor to (946.42). The same construction and, if desired, subsequent
+faithful-source approximation give (946.38) with both marginals matched.
+This optional argument does not assert the additional condition at
+retained rank exactly three. $\square$
+
+**Proposition 946.6 (Exact remaining sharp inequality and margin caveat).**
+For distinct positive $1,b,c$, put
+$$
+\begin{gathered}
+r_b=h(b)-2g(b)^2,\quad r_c=h(c)-2g(c)^2,\quad
+r_{bc}=k(b,c)-2g(b)g(c),\\
+v_b=\ell(b)-g(b),\quad v_c=\ell(c)-g(c),\quad
+R_0=\begin{pmatrix}r_b&r_{bc}\\r_{bc}&r_c\end{pmatrix}>0.
+\end{gathered}
+$$
+Schur complementation gives
+$$
+C_3=\frac12+
+ \frac{r_cv_b^2-2r_{bc}v_bv_c+r_bv_c^2}{r_br_c-r_{bc}^2}.
+\tag{946.44}
+$$
+Consequently the following statements are equivalent: $K_3=5/2$;
+$\Gamma_3=10$; and the pointwise inequality
+$$
+r_cv_b^2-2r_{bc}v_bv_c+r_bv_c^2
+ \le2(r_br_c-r_{bc}^2)
+\tag{946.45}
+$$
+for all such finite positive pairs. Continuity then includes all finite
+confluent limits. Theorems 946.1--946.5 do not prove (946.45).
+
+*Proof and interpretation.* Eliminating the anchor $f_1$, whose squared
+norm and functional coordinate are both $1/2$, yields
+$C_3=1/2+v^TR_0^{-1}v$. This proves (946.44), (946.45), and the
+equivalences using $K_3\ge5/2$ and (946.38). Separate two-pole
+estimates control the diagonal residuals but do not control their
+correlation $r_{bc}$.
+
+The boundary theorem reduces a possible strict excess to the bounded
+positive region, including confluent strata: for each $\mu>0$, the set
+$\{(b,c):C_3^*(b,c)\ge5/2+\mu\}$ is compact, and if $K_3>5/2$
+its maximum is attained at a finite positive pair in that extended
+space and approached by distinct poles. There is no uniform strict
+boundary margin below $5/2$; the hierarchy approaches equality.
+Accordingly these statements do not supply one predetermined compact
+box or an evaluated cutoff sufficient to certify the sharp equality.
+A scalar excess with a proved positive margin transfers by
+(946.39)--(946.43) to a finite physical excess with a smaller positive
+margin, by choosing $\varepsilon$ and then $t$ sufficiently small.
+No parameter-uniform lower bound on that admissible $t$ is claimed.
+$\square$
+
+**Provenance.** This repo-derived proof uses the physical loss and Gram identities
+of §944 and the separated-spectrum witness of §945. An independent Codex CLI audit
+supplied the finite collisions, boundary classification and physical realization.
+The sharp scalar question is (946.45).
+
+## 追加锚（本行以下为增补区）

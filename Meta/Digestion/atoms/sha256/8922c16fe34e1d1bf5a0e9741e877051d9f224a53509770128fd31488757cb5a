@@ -1,0 +1,5 @@
+**Provenance.** This repo-derived proof uses the physical loss and Gram identities
+of §944 and the separated-spectrum witness of §945. An independent Codex CLI audit
+supplied the finite collisions, boundary classification and physical realization.
+The sharp scalar question is (946.45).
+

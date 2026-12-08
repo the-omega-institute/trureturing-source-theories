@@ -1,0 +1,151 @@
+**Theorem 946.5 (Every real row witness is physical; exact optimum $\Gamma_3$).**
+For fixed distinct positive $d=(1,b,c)$ and nonzero real $z$, there are
+physical instances of Theorem 946.4, with exactly three distinct retained
+eigenvalues, such that as $\eta\to0$,
+$$
+\frac{a^2}{\Delta}\longrightarrow
+ \frac{|\ell^Tz|^2}{z^TGz},\qquad
+\frac{e^2}{\Delta}\longrightarrow
+ \frac{4|\ell^Tz|^2}{z^TGz},\qquad \Delta>0.
+\tag{946.36}
+$$
+Precisely define the optimal small-relative-perturbation coefficient by
+$$
+\begin{aligned}
+\Gamma_3&=\lim_{r\downarrow0}\sup\left\{
+ \frac{e^2}{\Delta}:\ (P,Q,B,m)\text{ satisfy (946.29)},\
+ 0<\eta\le r,\ \Delta>0\right\},\\
+\Gamma_3^{\mathrm{Gram}}&=\lim_{r\downarrow0}\sup\left\{
+ \frac{a^2}{\Delta}:\ \text{the same class and restrictions}\right\}.
+\end{aligned}
+\tag{946.37}
+$$
+All finite dimensions and positive multiplicities are allowed in these
+suprema. Then the exact identities are
+$$
+\boxed{\ \Gamma_3=4K_3,\qquad
+          \Gamma_3^{\mathrm{Gram}}=K_3.\ }
+\tag{946.38}
+$$
+They hold also if the suprema are restricted to exactly three distinct
+retained eigenvalues, or require faithful $P$. If arbitrary
+multiplicities are retained, they also hold with the additional equality
+$\operatorname{Tr}_H B=I_E/m$ of the environment marginals.
+
+*Proof.* Fix $d,z$ and $0<\varepsilon<1$, and set
+$$
+\begin{gathered}
+T=\operatorname{diag}(1,b,c),\quad Z=1+b+c,\quad Q=T/Z,\\
+\psi_\varepsilon=(\varepsilon,
+       \sqrt{(1-\varepsilon^2)/2},\sqrt{(1-\varepsilon^2)/2})^T,
+ \quad P=|\psi_\varepsilon\rangle\langle\psi_\varepsilon|,\\
+V_{00}=z_0/\varepsilon,\qquad
+V_{0j}=V_{j0}=z_j/(\psi_\varepsilon)_j\quad(j=1,2),\qquad
+V_{11}=V_{12}=V_{22}=0,\qquad W=T^{-1/2}VT^{-1/2}.
+\end{gathered}
+\tag{946.39}
+$$
+Use two tracial environment levels and $X=\sigma_x$. For
+$0<t<\|W\|_{\mathrm{op}}^{-1}$ define
+$$
+B=\tfrac12(\sqrt Q\otimes I_2)(I+tW\otimes X)(\sqrt Q\otimes I_2),
+\qquad A=P\otimes I_2/2.
+\tag{946.40}
+$$
+This is a faithful joint density with actual retained marginal $Q$ and
+relative norm exactly $\eta=t\|W\|_{\mathrm{op}}<1$. No separate
+normalization of its two environment blocks is imposed or needed.
+In the $X$ eigenbasis put
+$$
+M_\pm=T\pm tV,\qquad K_\pm=\sqrt{M_\pm}T^{-1/2},\qquad
+v_\pm=K_\pm\psi_\varepsilon.
+$$
+The actual source and ordinary Petz return are
+$A=(P\oplus P)/2$ and
+$R=(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)/2$.
+Since $(K_+^*K_++K_-^*K_-)/2=I$, their global Gram factors are unit
+vectors in Hilbert--Schmidt norm, even if individual block masses differ.
+The exact loss, with the physical marginal $Q$, is
+$$
+\Delta=\langle\psi_\varepsilon,
+ [\log T-\tfrac12(\log M_++\log M_-)]\psi_\varepsilon\rangle.
+\tag{946.41}
+$$
+All scalar normalizations have canceled.
+
+Take $t\to0$ first, at fixed $(b,c,z,\varepsilon)$. Square roots and
+logarithms are analytic there. Write
+$K_\pm=I\pm tU+O(t^2)$ and $h=U\psi_\varepsilon$; Sylvester
+differentiation gives
+$$
+U_{ij}=\frac{V_{ij}}{\sqrt{d_j}(\sqrt{d_i}+\sqrt{d_j})},\qquad
+h_0=\ell^Tz,\qquad
+h_j=\frac{\varepsilon z_j}{(\psi_\varepsilon)_j(1+\sqrt{d_j})}.
+$$
+Thus the full Gram and logarithmic coefficients, including the reverse
+rows forced by Hermiticity, are exactly
+$$
+\begin{aligned}
+A_\varepsilon:=\lim_{t\to0}\frac{a^2}{t^2}
+ &=|\ell^Tz|^2+\varepsilon^2\sum_{j=1}^2
+  \frac{z_j^2}{(\psi_\varepsilon)_j^2(1+\sqrt{d_j})^2},\\
+D_\varepsilon:=\lim_{t\to0}\frac{\Delta}{t^2}
+ &=z^TGz+\varepsilon^2\sum_{j=1}^2
+          \frac{z_j^2g(d_j)}{(\psi_\varepsilon)_j^2}>0.
+\end{aligned}
+\tag{946.42}
+$$
+Indeed the entropy integrand is the sum of the anchor-row energy
+$|\sum_j z_j/(s+d_j)|^2/(s+1)$ and the two reverse-row terms
+$\varepsilon^2z_j^2/[(\psi_\varepsilon)_j^2(s+d_j)(s+1)^2]$.
+The latter integrate to the displayed $g(d_j)$ terms, with positive
+signs. They cannot be discarded at a fixed tuple.
+
+For real $h,\psi_\varepsilon$ with $\|\psi_\varepsilon\|=1$, the
+Hermitian derivative
+$|h\rangle\langle\psi_\varepsilon|+
+ |\psi_\varepsilon\rangle\langle h|$ has its two possible nonzero
+eigenvalues $\langle\psi_\varepsilon,h\rangle\pm\|h\|$. Its full
+trace norm is $2\|h\|$. The opposite derivatives in the two blocks,
+including their weights $1/2$, therefore give
+$$
+\lim_{t\to0}\frac{e^2}{t^2}=4A_\varepsilon.
+\tag{946.43}
+$$
+Now let $\varepsilon\downarrow0$ after this directional limit.
+The reverse-row costs in (946.42) vanish and (946.36) follows.
+For actual finite instances choose a diagonal sequence of positive
+$t_n$, after fixing each $\varepsilon_n$, so that the directional
+quotients are approximated to the desired accuracy, $\Delta_n>0$, and
+$t_n\|W_n\|\le1/n$. There is no claim of a Taylor remainder uniform
+in $\varepsilon$, in collapsing spectra, or in $z$. In particular
+$W$ may grow like $\varepsilon^{-1}$, and positivity requires the
+stated strict $t\|W\|<1$ margin at each finite tuple.
+
+Choose real maximizing $z=G^{-1}\ell$, and then a sequence of distinct
+$(b,c)$ approaching $K_3$. The same diagonal choice of $\varepsilon,t$
+proves the lower bounds in (946.38), including a maximum approached on
+a confluent stratum. The uniform upper bounds follow from
+(946.28) and (946.31), so both limits in (946.37) have the stated values.
+At each finite tuple replace $P$ by
+$(1-\alpha)P+\alpha I_H/\dim H$, with sufficiently small $\alpha>0$.
+The product-source loss and Petz return are linear in $P$, and both
+norms are continuous; positive loss and the limiting quotients persist.
+This proves the faithful-source assertion.
+
+There is a marginal caveat for the elementary three-dimensional
+construction: in the $X$ basis its environment weights are
+$(1\pm t\operatorname{Tr}V/Z)/2$. Its retained marginal is exactly
+$Q$, but its environment marginal need not equal $I_2/2$.
+To impose that optional second marginal, adjoin a source-orthogonal
+retained vector $e_*$ with eigenvalue one in $T$ and set
+$V_{**}=-V_{00}$, with all new off-diagonal entries zero. Extend
+$\psi_\varepsilon$ by zero and renormalize $Q$ by $Z+1$.
+Now $\operatorname{Tr}V=0$, the retained reference still has exactly
+three distinct eigenvalues (the anchor has multiplicity two), and both
+marginals are exact. The added vector contributes neither to (946.41)
+nor to (946.42). The same construction and, if desired, subsequent
+faithful-source approximation give (946.38) with both marginals matched.
+This optional argument does not assert the additional condition at
+retained rank exactly three. $\square$
+

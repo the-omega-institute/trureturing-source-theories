@@ -1,0 +1,52 @@
+**Proposition 946.6 (Exact remaining sharp inequality and margin caveat).**
+For distinct positive $1,b,c$, put
+$$
+\begin{gathered}
+r_b=h(b)-2g(b)^2,\quad r_c=h(c)-2g(c)^2,\quad
+r_{bc}=k(b,c)-2g(b)g(c),\\
+v_b=\ell(b)-g(b),\quad v_c=\ell(c)-g(c),\quad
+R_0=\begin{pmatrix}r_b&r_{bc}\\r_{bc}&r_c\end{pmatrix}>0.
+\end{gathered}
+$$
+Schur complementation gives
+$$
+C_3=\frac12+
+ \frac{r_cv_b^2-2r_{bc}v_bv_c+r_bv_c^2}{r_br_c-r_{bc}^2}.
+\tag{946.44}
+$$
+Consequently the following statements are equivalent: $K_3=5/2$;
+$\Gamma_3=10$; and the pointwise inequality
+$$
+r_cv_b^2-2r_{bc}v_bv_c+r_bv_c^2
+ \le2(r_br_c-r_{bc}^2)
+\tag{946.45}
+$$
+for all such finite positive pairs. Continuity then includes all finite
+confluent limits. Theorems 946.1--946.5 do not prove (946.45).
+
+*Proof and interpretation.* Eliminating the anchor $f_1$, whose squared
+norm and functional coordinate are both $1/2$, yields
+$C_3=1/2+v^TR_0^{-1}v$. This proves (946.44), (946.45), and the
+equivalences using $K_3\ge5/2$ and (946.38). Separate two-pole
+estimates control the diagonal residuals but do not control their
+correlation $r_{bc}$.
+
+The boundary theorem reduces a possible strict excess to the bounded
+positive region, including confluent strata: for each $\mu>0$, the set
+$\{(b,c):C_3^*(b,c)\ge5/2+\mu\}$ is compact, and if $K_3>5/2$
+its maximum is attained at a finite positive pair in that extended
+space and approached by distinct poles. There is no uniform strict
+boundary margin below $5/2$; the hierarchy approaches equality.
+Accordingly these statements do not supply one predetermined compact
+box or an evaluated cutoff sufficient to certify the sharp equality.
+A scalar excess with a proved positive margin transfers by
+(946.39)--(946.43) to a finite physical excess with a smaller positive
+margin, by choosing $\varepsilon$ and then $t$ sufficiently small.
+No parameter-uniform lower bound on that admissible $t$ is claimed.
+$\square$
+
+**Provenance.** This repo-derived proof uses the physical loss and Gram identities
+of §944 and the separated-spectrum witness of §945. An independent Codex CLI audit
+supplied the finite collisions, boundary classification and physical realization.
+The sharp scalar question is (946.45).
+

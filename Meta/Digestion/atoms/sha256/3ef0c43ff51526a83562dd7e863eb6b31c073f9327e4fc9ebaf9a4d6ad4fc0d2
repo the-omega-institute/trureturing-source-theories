@@ -1,0 +1,19 @@
+## 946. Three-pole compactification, finite ordinary Petz loss, and the exact physical optimum
+
+This supplement extends §945 from separated retained spectra to arbitrary
+positive three-pole ratios. Its source baseline is Theory commit
+`401f768e02f0efc2d8e9cce8f4e2f06bde0dee94`, especially
+[§944](#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery).
+All spaces below are finite dimensional, logarithms are natural, traces are
+ordinary, and $\|\cdot\|_1$ is the full trace norm. The number of distinct
+retained eigenvalues, with arbitrary multiplicities, is at most three;
+this is a spectral-class assumption, not an unrestricted recovery theorem.
+
+The result is a finite spectrum-independent coefficient and an exact
+reduction of its optimal small-relative-perturbation value to a scalar
+constant $K_3$. It proves $5/2\le K_3<\infty$ and an asymptotic physical
+coefficient exactly $4K_3$. The equality $K_3=5/2$, and hence a uniform
+sharp coefficient ten over this entire class, remains unproved. The
+separated-spectrum witness for the lower ten is already in §945 and is
+not repeated here.
+
