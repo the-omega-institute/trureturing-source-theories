@@ -1,0 +1,61 @@
+**Proposition 952.8 (Sharp uniform small-relative-radius limit).** Let
+$C_a(\varepsilon)$ and $C_e(\varepsilon)$ be the suprema of
+$\mathfrak a^2/\Delta$ and $\mathfrak e^2/\Delta$ over the class
+(952.1) with $\Delta>0$ and
+$$
+0<\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}\le\varepsilon.
+$$
+Then
+$$
+\boxed{\quad
+\lim_{\varepsilon\downarrow0}C_a(\varepsilon)=3/2,\qquad
+\lim_{\varepsilon\downarrow0}C_e(\varepsilon)=6.
+\quad}
+\tag{952.19}
+$$
+Both statements hold already for real symmetric data, and persist if $P$
+is required to be faithful. The suprema prescribe the retained marginal.
+
+*Proof.* Theorem 952.1 gives the uniform upper limits. For the lower
+limits use the actual two-qubit family of Proposition 951.3:
+$$
+\begin{gathered}
+Q_\delta=\operatorname{diag}(\delta,1)/(1+\delta),\quad
+\psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,
+\quad\tau=I_2/2,\\
+W_0=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+B_{t,\delta}=D_\delta+
+\tfrac t2(Q_\delta^{1/2}W_0Q_\delta^{1/2})\otimes X,
+\quad D_\delta=Q_\delta\otimes I_2/2.
+\end{gathered}
+$$
+These are faithful for $0<\delta<1$, $0<t<1/4$, have actual retained
+marginal $Q_\delta$, and have relative norm $t(1+\sqrt5)/2$. At each
+fixed $\delta>0$ the actual amplitudes and loss are analytic near $t=0$.
+The explicit coefficients checked in (944.25)–(944.27) and (951.8) are
+$$
+b_\delta=\left\|\frac1{\sqrt2}
+ \begin{pmatrix}\sqrt\delta/(1+\sqrt\delta)\\
+       1/(1+\sqrt\delta)+1/2\end{pmatrix}\right\|^2\to9/8,
+\qquad \mathcal E_\delta\to3/4,
+\qquad \|L_\delta\|_1^2=4b_\delta.
+$$
+Thus the successive fixed-$\delta$ directional limits of the two
+quotients approach $3/2$ and six. Choose $\delta_n\downarrow0$ and
+then at each fixed $\delta_n$ choose sufficiently small
+$0<t_n<\min(1/4,1/n)$ to approximate both directional quotients within
+$1/n$, with positive actual loss. This produces actual finite tuples of
+vanishing relative norm and the required quotients. For every fixed
+$\varepsilon>0$ their tail belongs to its supremum, proving the lower
+limits in (952.19). Faithful sources follow by the continuous replacement
+$P\mapsto(1-\rho)P+\rho I_2/2$ at each fixed tuple before choosing
+$t_n$, with $\rho>0$ sufficiently small. All this uses real data.
+
+The marginal distinction is concrete:
+$$
+\operatorname{Tr}_H B_{t,\delta}
+=I_2/2+\frac{t}{2(1+\delta)}X\ne\tau\quad(t\ne0).
+$$
+Consequently the witness supplies sharpness in precisely the stated
+retained-marginal class. $\square$
+

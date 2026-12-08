@@ -1,0 +1,103 @@
+**Lemma 952.2 (Exact loss, source weights and Gram debt).** Write
+$G_X(s)=(s+X)^{-1}$ and define the quadratic comparison energy
+$$
+\mathcal E_D=\int_0^\infty
+\operatorname{Tr}A G_D(s)H_0G_D(s)H_0G_D(s)\,ds.
+$$
+Then
+$$
+\Delta=\int_0^\infty
+\operatorname{Tr}A G_D(s)H_0G_B(s)H_0G_D(s)\,ds,
+\qquad
+\frac{\mathcal E_D}{1+\eta}\le\Delta
+\le\frac{\mathcal E_D}{1-\eta}.
+\tag{952.5}
+$$
+Choose product eigenbases of $Q,\tau$, keeping all environmental labels,
+and write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$. For each source vector
+$v=\psi_\alpha\otimes e_l$, let
+$$
+\begin{gathered}
+a=\sqrt{q_1\tau_l},\qquad b=\sqrt{q_2\tau_l},\qquad
+z_a=H_0((\Pi_1\psi_\alpha)\otimes e_l),\quad
+z_b=H_0((\Pi_2\psi_\alpha)\otimes e_l),\\
+c_t^X=\frac1t(\sqrt X+t)^{-1}z_t\quad(t=a,b),\\
+\mathcal E_X(v)=\int_0^\infty
+\left\|(s+X)^{-1/2}
+\left(\frac{z_a}{s+a^2}+\frac{z_b}{s+b^2}\right)\right\|^2ds.
+\end{gathered}
+\tag{952.6}
+$$
+Here $\Pi_1,\Pi_2$ are the retained eigenprojections, tensored with the
+identity when acting on a joint vector. The exact sums are
+$$
+\begin{aligned}
+\Delta&=\sum_{\alpha,l}p_\alpha\tau_l\mathcal E_B(v),&
+\mathcal E_D&=\sum_{\alpha,l}p_\alpha\tau_l\mathcal E_D(v),\\
+\mathfrak a^2&=\sum_{\alpha,l}p_\alpha\tau_l
+                         \|c_a^B+c_b^B\|^2,&
+\mathcal B_D&:=\sum_{\alpha,l}p_\alpha\tau_l
+                         \|c_a^D+c_b^D\|^2.
+\end{aligned}
+\tag{952.7}
+$$
+For a scalar output coordinate of $X$ with eigenvalue $y^2>0$, put
+$u_t=\langle e_y,c_t^X\rangle$ and
+$h_r(s)=r/(s+r)$ in $\mathcal H=L^2(ds/(1+s))$. Its contribution to
+$\mathcal E_X(v)$ is exactly
+$$
+|u_a|^2+|u_b|^2+2\gamma_Q\operatorname{Re}(\overline{u_a}u_b)
+ +2\|u_a h_{a/y}+u_b h_{b/y}\|_{\mathcal H}^2.
+\tag{952.8}
+$$
+The last summand is the nonnegative Gram debt. If the two retained poles
+coincide, combine their coefficients into a single pole.
+
+*Proof.* Product logarithms give $\Delta=\operatorname{Tr}A(\log D-\log B)$.
+In the integrated first resolvent term, substituting $s=\tau_l u$ in
+each environmental diagonal block gives
+$$
+\int_0^\infty\operatorname{Tr}A G_D(s)H_0G_D(s)\,ds
+=\int_0^\infty\operatorname{Tr}P(u+Q)^{-1}
+                 (\operatorname{Tr}_E H_0)(u+Q)^{-1}\,du=0.
+$$
+The source factor and Jacobian cancel the two inverse scale factors.
+This gives the cancellation after integration.
+The exact second resolvent identity gives (952.5). The relative sandwich
+gives $(1+\eta)^{-1}G_D(s)\preceq G_B(s)
+\preceq(1-\eta)^{-1}G_D(s)$, proving its comparison bounds.
+
+The exact mixed Sylvester identity is
+$$
+\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=H_0.
+$$
+Applying it on each input pole gives the $B$ amplitude in (952.7).
+Replacing the left square root by $\sqrt D$ gives the derivative
+$S_D$ solving $\sqrt D S_D+S_D\sqrt D=H_0$. Hence
+$\mathcal B_D=\|S_DD^{-1/2}\sqrt A\|_2^2$. The positive loss
+identity gives the other two sums. In particular $p_\alpha\tau_l$
+occurs exactly once, outside the vectors $z_a,z_b$.
+
+For an output eigenvalue $y^2$, put $s=y^2 t$ in its scalar integral.
+The resulting reading coordinates are
+$$
+\frac{\langle e_y,z_a\rangle}{y^2(a/y)(1+a/y)}
+=\frac{\langle e_y,z_a\rangle}{a(y+a)},
+$$
+and the analogous expression for $b$. The normalized input poles are
+$p=a^2/y^2,q=b^2/y^2$. Both original quadratic expressions carry
+the same factor $y^{-4}$. The identity verified in Lemma 951.1 is
+$$
+(1+\sqrt p)(1+\sqrt q)
+ \int_0^\infty\frac{dt}{(1+t)(t+p)(t+q)}
+=\int_0^\infty\frac{dt}{(t+p)(t+q)}
+ +2\int_0^\infty\frac{dt}{(1+t)(t+\sqrt p)(t+\sqrt q)}.
+$$
+For example it follows by partial fractions with
+$F(u)=\log u/(u-1)$ and continuous values at coincidences.
+Multiplication by $\sqrt{pq}$ gives (952.8), since the first
+integral has diagonal one and off-diagonal
+$\sqrt{pq}\log(q/p)/(q-p)=\gamma_Q$. This also verifies the
+square-root arguments and the coefficient two of the debt. $\square$
+

@@ -1,0 +1,51 @@
+**Theorem 952.1 (Uniform finite upper bound).** Let $P$ be any density on
+$H=\mathbb C^2$, let $Q>0$ be a density on $H$, and let $\tau>0$ be a
+density on any finite-dimensional environment $E$. Put
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad H_0=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+(1-\eta)D\preceq B\preceq(1+\eta)D,
+\qquad 0<\eta\le\tfrac12,\\
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+M_B=\sqrt B D^{-1/2}\sqrt A,\qquad M_0=\sqrt A,\\
+\mathfrak a^2=\|M_B-M_0\|_2^2,\qquad
+\mathfrak e=\|A-R\|_1,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q).
+\end{gathered}
+\tag{952.1}
+$$
+Thus $B$ is a faithful density with its actual retained marginal $Q$.
+Let $q_1\le q_2$ be the eigenvalues of $Q$, counted with multiplicity, and set
+$$
+\gamma_Q=\frac{\sqrt{q_2/q_1}\log(q_2/q_1)}{q_2/q_1-1},
+\quad\gamma_Q=1\text{ if }q_1=q_2,\qquad
+\beta_Q=\frac3{2+\gamma_Q}.
+\tag{952.2}
+$$
+There are absolute finite constants $C_0,C$, independent of all the data
+above, such that
+$$
+\mathfrak a^2\le
+\begin{cases}
+(\beta_Q+C_0\eta)(1+\eta)\Delta,&\gamma_Q<1/3,\\
+\displaystyle\frac2{1+\gamma_Q}\Delta,&\gamma_Q\ge1/3,
+\end{cases}
+\qquad \mathfrak e^2\le4\mathfrak a^2.
+\tag{952.3}
+$$
+In particular,
+$$
+\boxed{\quad
+\mathfrak a^2\le(3/2+C\eta)\Delta,\qquad
+\mathfrak e^2\le(6+4C\eta)\Delta.
+\quad}
+\tag{952.4}
+$$
+These inequalities include zero loss, allow singular $P$ and noncommuting
+$P,Q$, and remain valid with the additional constraint
+$\operatorname{Tr}_H B=\tau$. Their quantifiers are uniform over varying
+tuples: for every $\varepsilon>0$ a single sufficiently small relative
+radius gives the trace coefficient $6+\varepsilon$ for every such tuple.
+The proof follows the lemmas below.
+
