@@ -1273,3 +1273,110 @@ determinant gives at least the signed determinant for that sign. Apply
 Theorem 956.1 to pass to every balanced multiplicity. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 957. An explicit spectral bound with both marginals prescribed
+
+**Theorem 957.1 (Uniform quantitative gap from six).** In the
+both-marginal directional setting of Theorem 954.1, put
+$\rho_Q=483/(323+160\gamma_Q)$. Then
+
+$$
+b\le\rho_Q\mathcal E,
+\qquad \|L\|_1^2\le \frac{1932}{323+160\gamma_Q}\mathcal E.
+\tag{957.1}
+$$
+
+The latter coefficient is at most $1932/323<6$, uniformly over the
+retained spectrum, the environmental spectrum and dimension, and the
+complex source and direction. The finite analogues from §952 are
+$\mathfrak a^2\le(\rho_Q+C\eta)\Delta$ and
+$\mathfrak e^2\le4(\rho_Q+C\eta)\Delta$ with an absolute constant $C$.
+
+*Proof.* Use the physical rows (954.3)–(954.4). For a small-retained-
+eigenvalue row and its reversal, the same-retained coefficients have
+equal modulus. After choosing row phases, divide by this common modulus
+to write the two reading pairs as $(1,b_0)$ and $(1,c_0)$. If the common
+modulus vanishes the energy already controls the squared reading.
+After exchanging the two rows if necessary, their first square-root
+pole arguments are $u\ge1$ and $1/u$. The first row's second argument
+$v$ satisfies $v\ge u$, since the retained output is the smaller one.
+
+Write $N_0=|1+b_0|^2+|1+c_0|^2$, and let $T_\theta$ be the sum of the
+two exact row energies with the bare Gram correlation replaced by
+$\theta$ and the debt functions held fixed. We show
+
+$$
+3T_0-2N_0\ge N_0/161.
+\tag{957.2}
+$$
+
+Imaginary parts contribute nonnegative terms to the difference of the
+two sides of (957.2). In each row they add a multiple of the squared
+imaginary part with coefficient $3-2-1/161$ plus its nonnegative debt.
+It suffices to take $b_0,c_0$ real. Use the measure $ds/(1+s)$ for all
+function norms below.
+
+If $b_0\ge0$, then $h_u+b_0h_v\ge(1+b_0)h_1$ pointwise, and
+$\|h_1\|^2=1/2$. Keeping this part of the first row's debt gives
+$T_0\ge3+2b_0+2b_0^2+c_0^2$. Therefore
+
+$$
+3T_0-2N_0\ge1+2b_0+4b_0^2+(c_0-2)^2\ge N_0/12.
+$$
+
+For the last inequality, use
+$N_0\le2(1+b_0^2)+10((c_0-2)^2+1)$ by completing squares.
+
+If $b_0=-d<0$, then $h_u-dh_v\ge h_1-d$ wherever $h_1>d$. The lower
+bound on its squared norm is
+
+$$
+J(d)=\int_d^1 (x-d)^2\,\frac{dx}{x}
+ =\frac12-2d+\frac32d^2-d^2\log d
+ \quad(0<d\le1),
+$$
+
+by substituting $x=h_1(s)$ in the positive part integral. For $d\ge1$
+set $J(d)=0$ and use the continuous value at zero. Thus
+$3T_0-2N_0\ge(c_0-2)^2+H(d)$, where
+$H(d)=d^2+4d-2+6J(d)$. For $d\ge1/2$, the bound
+$H(d)\ge d^2+4d-2\ge(1+d^2)/5$ follows from the endpoint and monotonicity.
+For $0<d\le1/2$, use $-\log d\ge2(1-d)/(1+d)$. Direct substitution gives
+
+$$
+16(1+d)\left(H(d)-\tfrac{1+d^2}{16}\right)
+ \ge 15-113d+223d^2-33d^3
+ \ge \tfrac{11}{64}-\tfrac{123}{16}x+190x^2>0,
+ \qquad x=d-\tfrac14.
+$$
+
+The second inequality follows by expanding in $x$ and using
+$|x|\le1/4$. The final quadratic has discriminant $-18311/256$.
+Including the continuous endpoint gives $H(d)\ge(1+d^2)/16$ for all
+$d\ge0$. Put $z=c_0-2$ and $A_0=1+d^2\ge1$. Completing squares gives
+$N_0\le A_0+(z+3)^2\le161(z^2+A_0/16)$, proving (957.2).
+
+At auxiliary correlation one the bare Gram is the squared reading, so
+$T_1\ge N_0$. Interpolation with (957.2) gives
+$T_{\gamma_Q}\ge (323+160\gamma_Q)N_0/483$. Sum over the actual
+small-retained-eigenvalue pairs, counting each row and each fixed point
+with its proper weight as in (951.7). If $b_L,\mathcal E_L$ denote the
+two sums, this gives $b_L\le\rho_Q\mathcal E_L$.
+
+Let $C_L$ and $C_H$ be the totals of $2\operatorname{Re}(\bar a z)$ on
+the two retained output levels. The signed relation (955.2) follows
+by the explicit denominator computation after that equation, which
+uses the identical forward and reverse square-root sums and remains
+valid for unequal environmental eigenvalues. Thus
+$C_H=-\sqrt\delta C_L$. The exact energy minus squared amplitude on
+each output level is the nonnegative debt sum minus
+$(1-\gamma_Q)C_L$ or $(1-\gamma_Q)C_H$. If $C_L\le0$, their sum is
+nonnegative and $b\le\mathcal E$. If $C_L>0$, then $C_H<0$ and
+$b_H\le\mathcal E_H$. Since $0\le\gamma_Q\le1$ gives $\rho_Q\ge1$, both cases yield
+$b_L+b_H\le\rho_Q(\mathcal E_L+\mathcal E_H)$.
+For a scalar retained spectrum, the single-pole bound gives the
+same result with $\rho_Q=1$. The trace conversion follows from
+$\|L\|_1\le2\sqrt b$. Apply the uniform additive comparison in §952
+with $V=B-D$ for the finite bounds. $\square$
+
+## 追加锚（本行以下为增补区）
