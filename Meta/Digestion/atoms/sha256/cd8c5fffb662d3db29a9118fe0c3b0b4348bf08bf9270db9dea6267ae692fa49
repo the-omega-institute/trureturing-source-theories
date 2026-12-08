@@ -1,0 +1,51 @@
+**Corollary 944.4 (Classical flags with arbitrary positive weights).** Let
+$w_j>0$, $\sum_jw_j=1$, and let $B_j>0$ be retained qubit densities with
+$$
+\sum_j w_jB_j=Q>0,\qquad
+\max_j\|Q^{-1/2}(B_j-Q)Q^{-1/2}\|_{\mathrm{op}}\le\eta<1.
+$$
+For any retained density $P$, set
+$$
+A=\bigoplus_j w_jP=P\otimes\tau,\quad
+B=\bigoplus_j w_jB_j,\quad \tau=\operatorname{diag}(w_j),\quad
+R=\bigoplus_j w_j\sqrt{B_j}Q^{-1/2}PQ^{-1/2}\sqrt{B_j}.
+$$
+Then $R$ is the actual ordinary Petz return, and with
+$\Delta=D(A\Vert B)-D(P\Vert Q)$ one has (944.12) and (944.20), using
+$D=Q\otimes\tau$ and the factors (944.13). This statement allows
+nontracial $\tau$ but requires a genuinely classical flag reference in the
+specified flag basis.
+
+*Proof.* Put $H_j=B_j-Q$. The marginal condition is
+$\sum_jw_jH_j=0$. Product logarithms and block logarithms give
+$$
+\begin{aligned}
+\Delta
+ &=\sum_jw_j\operatorname{Tr}P(\log Q-\log B_j)\\
+ &=\sum_jw_j\int_0^\infty
+ \operatorname{Tr}P\,G_Q(s)H_jG_{B_j}(s)H_jG_Q(s)\,ds.
+\end{aligned}
+\tag{944.21}
+$$
+The linear resolvent contribution cancels only after summing:
+$\sum_jw_j\operatorname{Tr}P G_QH_jG_Q=0$ at every $s$.
+Pinching in the flag basis fixes $B$ itself and generally does not give
+$Q\otimes\tau$; that pinching cannot be used as the cancellation argument.
+Individual logarithmic differences in the first line of (944.21) need not
+be nonnegative.
+
+Within each flag use right eigenvectors of $Q$ and left eigenvectors of
+$B_j$. The proof of (944.18)–(944.20) applies to the positive energy of that
+flag, with the same $L(\eta)$, and summing with weights $w_j$ proves
+(944.20). More explicitly the global factors are
+$$
+M_0=\bigoplus_j\sqrt{w_j}\sqrt P,\qquad
+M_1=\bigoplus_j\sqrt{w_j}\sqrt{B_j}Q^{-1/2}\sqrt P.
+$$
+Their squared norms are respectively one and
+$\operatorname{Tr}[(Q^{-1/2}PQ^{-1/2})\sum_jw_jB_j]=1$.
+Only these global factors are normalized: a returned factor in an individual
+flag need not have squared norm one, even though $B_j$ is a density.
+The final Hölder step is therefore valid globally and proves (944.12).
+$\square$
+

@@ -1,0 +1,139 @@
+**Theorem 944.3 (Finite-loss recovery for a two-eigenvalue retained reference).**
+Let $H,E$ be finite dimensional with $m=\dim E\ge1$. Let $P$ be any density on $H$ and let $Q>0$ be a density on $H$ with at most two distinct eigenvalues. Put
+$$
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m.
+$$
+Let $B$ be a joint density with $\operatorname{Tr}_E B=Q$ and write
+$$
+H_B=B-D,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+$$
+Thus $B\ge(1-\eta)D>0$. No block-diagonal, pinching, or commutation
+hypothesis on $B$ is required. Define the actual ordinary Petz return and
+actual relative-entropy loss by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1.
+\end{gathered}
+$$
+Then, with the explicit function (944.8),
+$$
+\boxed{\quad e^2\le4L(\eta)\Delta.\quad}
+\tag{944.12}
+$$
+In particular $e^2\le(6+O(\eta))\Delta$ uniformly over $m,Q,P,B$.
+The constant implicit in $O(\eta)$ is absolute; no lower bound on the
+smallest eigenvalue of $Q$ is imposed, even along a varying family.
+Singular $P$ is allowed, with $0\log0=0$. At $\Delta=0$ one has $R=A$.
+
+*Proof.* The ordinary partial-trace Petz map is CP and trace preserving:
+for any retained $X$ the trace of its output is
+$\operatorname{Tr}[(Q^{-1/2}XQ^{-1/2})\operatorname{Tr}_E B]
+=\operatorname{Tr}X$. It sends $Q$ to $B$, so $R$ is a density.
+The following specific Gram factors give the actual source and return:
+$$
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+M_0M_0^*=A,\quad M_1M_1^*=R,\quad
+\|M_0\|_2^2=\|M_1\|_2^2=1.
+\tag{944.13}
+$$
+Indeed $D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$.
+The order of the right factors $D^{-1/2}\sqrt A$ is essential when $P$
+does not commute with $Q$.
+
+Set $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$.
+Product logarithms on the support of $A$ give
+$D(A\Vert D)=D(P\Vert Q)$ and hence
+$\Delta=\operatorname{Tr}A(\log D-\log B)$.
+The exact second resolvent identity is
+$$
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D.
+\tag{944.14}
+$$
+It is important to cancel the first term before interpreting the second as
+the actual loss. Write $G_D(s)=g_s\otimes I_E$, with
+$g_s=(Q/m+sI_H)^{-1}$. Then
+$$
+\operatorname{Tr}A G_D(s)H_BG_D(s)
+ =\frac1m\operatorname{Tr}_H\left[g_sPg_s\operatorname{Tr}_E H_B\right]
+ =0
+\tag{944.15}
+$$
+because $\operatorname{Tr}_E H_B=0$. Thus, exactly and without a Taylor
+remainder,
+$$
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_D(s)H_BG_B(s)H_BG_D(s)\,ds\ge0.
+\tag{944.16}
+$$
+Each integrand is a squared norm after inserting $\sqrt A$ and
+$G_B^{1/2}$. Faithfulness bounds it near zero, and it is $O(s^{-3})$
+at infinity; the linear term in (944.14) is $O(s^{-2})$.
+If one uses the narrower hypothesis of §943, an environmental pinching
+$\mathcal E$ with $\mathcal E(B)=D$ instead proves (944.15) by
+$\mathcal E(H_B)=0$, trace self-adjointness, and the fact that
+$G_DAG_D$ is fixed by $\mathcal E$. This is precisely where pinching
+removes the linear entropy term. Neither argument replaces $B$ by its
+pinching inside $G_B$ or $\log B$; the coherent quadratic energy in
+(944.16) is retained.
+
+Let $d_j$ be the distinct eigenvalues of $D$ and $Pi_j$ the corresponding
+spectral projections, for at most two values of $j$. Independently choose an
+orthonormal eigenbasis $v_ell$ of the physical $B$, with eigenvalues
+$lambda_ell$. For $S=sqrt B-sqrt D$, the mixed Sylvester equation gives
+$$
+sqrt B S+Ssqrt D=H_B,qquad
+langle v_ell,SPi_j u
+angle
+=rac{langle v_ell,H_BPi_j u
+angle}{sqrt{lambda_ell}+sqrt{d_j}}
+	ag{944.17}
+$$
+for every vector $u$. Decompose the retained source
+$P=sum_alpha p_alpha|psi_alpha
+anglelanglepsi_alpha|$ and choose an
+environment basis $(e_k)$. For each $ell,alpha,k$ put
+$c_j=langle v_ell,H_BPi_j(psi_alphaotimes e_k)
+angle$.
+Each coefficient collects the entire multiplicity of its pole.
+The formulas below use a zero second coefficient with a repeated pole if
+$Q$ is scalar.
+Using columns $\psi_\alpha\otimes e_k$ in the Hilbert–Schmidt norm,
+(944.17) gives
+$$
+\|M_1-M_0\|_2^2
+ =\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^2
+ \frac{c_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2.
+\tag{944.18}
+$$
+The spectral expansion of $G_B$ in (944.16) gives exactly
+$$
+\Delta=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+ \left|\sum_{j=1}^2\frac{c_j}{s+d_j}\right|^2ds.
+\tag{944.19}
+$$
+Each input column uses two poles. The coefficients $c_j$ include all coherences of $H_B$.
+
+Order the eigenvalues of $B,D$ increasingly with multiplicity. The order bounds
+$(1-\eta)D\le B\le(1+\eta)D$ and the min–max principle give
+$(1-\eta)d_\ell^\uparrow\le\lambda_\ell^\uparrow
+ \le(1+\eta)d_\ell^\uparrow$.
+Every $d_\ell^\uparrow$ is one of $d_1,d_2$. Thus each physical output
+row can be paired with one input pole $a=d_\ell^\uparrow$, using the other
+pole as $b$ in Lemma 944.2; interchange the two coefficients when needed.
+Repeated eigenvalues cause no difficulty, including $Q=I_H/2$.
+Comparing (944.18) and (944.19) row by row proves
+$$
+a^2:=\|M_1-M_0\|_2^2\le L(\eta)\Delta.
+\tag{944.20}
+$$
+Finally
+$R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*$.
+Schatten Hölder and the two unit norms in (944.13) give $e\le2a$.
+This proves (944.12), its zero-loss case and all uniformity claims.
+No perturbative remainder or inverse lower spectral floor entered the proof.
+$\square$
+

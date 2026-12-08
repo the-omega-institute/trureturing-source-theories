@@ -1,0 +1,125 @@
+**Proposition 944.6 (The limiting coefficient six is sharp in this class).**
+There exist two-qubit instances of Theorem 944.3 with an environmental
+pinching $\mathcal E(B)=D$, relative norm $\eta\to0$, and a collapsing
+retained spectral floor, such that
+$$
+\Delta>0,\qquad \frac{\|A-R\|_1^2}{\Delta}\longrightarrow6,
+\qquad \frac{\|M_1-M_0\|_2^2}{\Delta}\longrightarrow\frac32.
+\tag{944.23}
+$$
+Thus neither six in the small-relative-perturbation trace estimate nor
+$3/2$ in its source-weighted purification estimate can be decreased
+uniformly. The same supremum can be approached with faithful $P$.
+
+*Proof.* Use the physical family of §943.2, but first take a directional
+limit at each fixed faithful retained reference. This avoids relying on a
+Taylor remainder uniform in a collapsing eigenvalue. Write
+$$
+\begin{gathered}
+D_\delta=\operatorname{diag}(\delta,1),\quad Q_\delta=D_\delta/(1+\delta),
+\quad \psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\\
+W=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+B_{t,\delta}=\tfrac12(Q_\delta^{1/2}\otimes I)
+                  (I+tW\otimes X)(Q_\delta^{1/2}\otimes I),\\
+A=P\otimes I_2/2,\qquad D=Q_\delta\otimes I_2/2.
+\end{gathered}
+$$
+For $0<\delta<1$ and $0<t<1/4$, this is a faithful density, has retained
+marginal $Q_\delta$, and has pinching $D$ in the computational environment
+basis. Its relative norm is exactly
+$\eta=t\|W\|_{\mathrm{op}}=t(1+\sqrt5)/2$.
+In the environmental $X$ basis define
+$$
+V_\delta=\begin{pmatrix}0&\sqrt\delta\\\sqrt\delta&1\end{pmatrix},\quad
+M_\pm=D_\delta\pm tV_\delta,\quad
+K_\pm=\sqrt{M_\pm}D_\delta^{-1/2},\quad v_\pm=K_\pm\psi.
+$$
+The actual source and return are
+$\tfrac12(P\oplus P)$ and
+$\tfrac12(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)$.
+The scalar normalizations cancel from the logarithmic loss, giving exactly
+$$
+\Delta=\langle\psi,[\log D_\delta
+          -\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\tag{944.24}
+$$
+At every fixed $\delta>0$ the roots and logarithms are analytic near $t=0$.
+The Sylvester derivative, with right preconditioning, is
+$$
+\left.\frac{dK_+}{dt}\right|_{t=0}
+=T_\delta=
+\begin{pmatrix}
+0&\sqrt\delta/(1+\sqrt\delta)\\
+1/(1+\sqrt\delta)&1/2
+\end{pmatrix},\qquad h_\delta=T_\delta\psi.
+\tag{944.25}
+$$
+The derivative for $K_-$ is $-T_\delta$. Consequently
+$$
+\lim_{t\downarrow0}\frac{\|M_1-M_0\|_2^2}{t^2}=\|h_\delta\|^2,
+\qquad
+\lim_{t\downarrow0}\frac{e}{t}
+ =\||h_\delta\rangle\langle\psi|+|\psi\rangle\langle h_\delta|\|_1
+ =2\|h_\delta\|.
+\tag{944.26}
+$$
+For the last equality, $h_\delta,\psi$ are real and $\|\psi\|=1$;
+the two eigenvalues of that Hermitian matrix are
+$\langle\psi,h_\delta\rangle\pm\|h_\delta\|$, giving the stated full
+trace norm. Equation (944.25) gives
+$h_\delta\to(0,3/(2\sqrt2))^T$ and hence
+$\|h_\delta\|^2\to9/8$ as $\delta\downarrow0$.
+
+The quadratic resolvent coefficient in (944.24), again at fixed $\delta$,
+is
+$$
+\begin{aligned}
+C_\delta
+&:=\lim_{t\downarrow0}\Delta/t^2
+ =\int_0^\infty\langle\psi,
+  (D_\delta+s)^{-1}V_\delta(D_\delta+s)^{-1}
+  V_\delta(D_\delta+s)^{-1}\psi\rangle ds\\
+&=\frac14+\frac{\delta}{2}h(\delta)
+                +(\delta/2+\sqrt\delta)g(\delta).
+\end{aligned}
+\tag{944.27}
+$$
+For completeness the integrand before integration is
+$$
+\frac12\left\{
+ \frac{\delta}{(s+\delta)(s+1)^2}
+ +\frac1{s+1}\left(\frac{\sqrt\delta}{s+\delta}
+                         +\frac1{s+1}\right)^2\right\},
+$$
+which proves (944.27) using (944.2) and
+$\int_0^\infty(s+1)^{-3}ds=1/2$.
+It is positive, and $\delta h(\delta)\to1$ while
+$(\delta+\sqrt\delta)g(\delta)\to0$. Thus $C_\delta\to3/4$.
+Equations (944.26)–(944.27) prove the fully faithful directional limits
+$$
+\lim_{\delta\downarrow0}\lim_{t\downarrow0}\frac{e^2}{\Delta}
+=\frac{4(9/8)}{3/4}=6,\qquad
+\lim_{\delta\downarrow0}\lim_{t\downarrow0}
+ \frac{\|M_1-M_0\|_2^2}{\Delta}=\frac32.
+$$
+To obtain actual finite instances, choose $\delta_n\downarrow0$, and for
+each fixed $\delta_n$ choose $0<t_n<\min(1/4,1/n)$ so that both ratios
+are within $1/n$ of their fixed-$\delta_n$ directional limits and
+$\Delta>0$. Analyticity and $C_{\delta_n}>0$ ensure this choice.
+Then $\eta_n\to0$, all references remain faithful, and (944.23) follows.
+This also independently establishes sharpness in addition to §943.2's
+explicit matched path $\delta=t^8$; no entropy is evaluated at $\delta=0$.
+Finally replace $P$ at each finite tuple by
+$(1-\epsilon)P+\epsilon I_2/2$ with sufficiently small $\epsilon>0$.
+The product-source loss is linear in $P$, the Petz return is linear in $P$,
+and both norms are continuous. Positive loss and ratios arbitrarily close
+to the displayed ones persist, proving the faithful-source assertion.
+$\square$
+
+**Provenance.** The two-pole estimate and its application to the finite-loss recovery
+are repo-derived. The proof uses the normalized purification amplitudes and the exact
+resolvent formula with the physical reference. Independent Codex CLI and GPT Pro reviews
+checked the scalar series, the mixed spectral rows and the normalization. The general
+coherent nontracial environment and the optimal constant at fixed positive relative
+perturbation remain open.
+

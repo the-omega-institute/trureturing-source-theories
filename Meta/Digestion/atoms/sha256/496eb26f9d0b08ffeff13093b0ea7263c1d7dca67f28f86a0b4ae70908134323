@@ -1,0 +1,77 @@
+**Lemma 944.2 (Finite displacement of the physical output row).** Define the
+following absolute constant entirely in terms of (944.2):
+$$
+C_0=\sup_{x>0,\ x\ne1}
+ \frac{|x-1|}{x(1+x)^2\sqrt{r(x^2)}}<\infty.
+\tag{944.7}
+$$
+For $0\le\eta<1$, define
+$$
+\begin{aligned}
+L(\eta)=\max_{\sqrt{1-\eta}\le p\le\sqrt{1+\eta}}
+ \max(1,p^2)\left(
+ \frac{2}{p+1}\sqrt{\frac32}
+ +\frac{|p-1|C_0}{(p+1)\min(1,p)}\right)^2.
+\end{aligned}
+\tag{944.8}
+$$
+This is a finite, dimension-independent function, with
+$L(0)=3/2$ and $L(\eta)=3/2+O(\eta)$ as $\eta\downarrow0$.
+If $a,b,\lambda>0$ and $(1-\eta)a\le\lambda\le(1+\eta)a$, then
+$$
+\left|\frac{c_1}{\sqrt a(\sqrt\lambda+\sqrt a)}
+       +\frac{c_2}{\sqrt b(\sqrt\lambda+\sqrt b)}\right|^2
+\le L(\eta)\int_0^\infty
+ \frac{|c_1/(s+a)+c_2/(s+b)|^2}{s+\lambda}\,ds
+\tag{944.9}
+$$
+for arbitrary complex $c_1,c_2$.
+
+*Proof.* First justify the finiteness in (944.7), rather than assuming a
+uniform inverse Gram bound at coincident poles. The displayed function is
+continuous away from $x=1$, since $r>0$. The formulas (944.2) give
+$$
+\begin{gathered}
+r(q)\sim q^{-1}\quad(q\downarrow0),\qquad
+r(q)=\frac{(q-1)^2}{36}+O((q-1)^3)\quad(q\to1),\\
+r(q)\sim\frac{\log q}{q^2}\quad(q\to\infty).
+\end{gathered}
+$$
+Consequently the limits of the function in (944.7) as $x$ tends to zero,
+one, and infinity are respectively $1,3/4,0$. Continuity on the remaining
+compact intervals proves $C_0<\infty$.
+
+Scale $a$ to one and put $x=\sqrt{b/a}$, $p=\sqrt{\lambda/a}$.
+Use first the row-one Gram matrix $G(x^2)$ for the functional with coordinates
+$$
+\ell_p(1)=\frac1{p+1},\qquad
+\ell_p(x^2)=\frac1{x(p+x)}.
+$$
+The exact coordinate identity
+$$
+\frac1{x(p+x)}-\frac{2}{(p+1)x(1+x)}
+ =\frac{(p-1)(x-1)}{x(p+x)(p+1)(1+x)}
+\tag{944.10}
+$$
+shows that this functional is $2/(p+1)$ times the row-one functional of
+Theorem 944.1, plus a functional zero on the first coordinate. The latter
+has squared dual norm equal to its second coordinate squared divided by
+$r(x^2)$, as is also immediate from the orthogonal coordinates in (944.3).
+The triangle inequality for the dual Hilbert norm, (944.7), and
+$p+x\ge\min(1,p)(1+x)$ therefore bound the row-one dual norm by
+$$
+\frac{2}{p+1}\sqrt{\frac32}
+ +\frac{|p-1|C_0}{(p+1)\min(1,p)}.
+\tag{944.11}
+$$
+Pointwise in $s\ge0$,
+$(s+p^2)^{-1}\ge\max(1,p^2)^{-1}(s+1)^{-1}$.
+Replacing the row-one energy by the row-$p$ energy thus costs at most
+$\max(1,p^2)$ in the squared constant. If $x=1$ there is only one pole;
+the row-one functional has squared norm $1/2$, and scaling it by
+$2/(p+1)$ gives the same bound without any correction term.
+Scaling back contributes $a^{-2}$ to both sides. Taking the maximum over
+the allowed $p$ proves (944.9). The maximum in (944.8) is on a compact
+positive interval. On that interval $p=1+O(\eta)$ as $\eta\downarrow0$,
+which proves the claimed expansion and $L(0)=3/2$. $\square$
+

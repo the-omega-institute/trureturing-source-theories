@@ -704,3 +704,537 @@ the two §942 estimates with a product source and a symmetric nonresonant bridge
 on two qubits. The unrestricted rank-two upper bound remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 944. A sharp two-pole row theorem and finite-loss ordinary Petz recovery
+
+This supplement is read against Theory source commit
+`eecae9634c24a5fd1d73a3746456a90361f780d8`, in particular
+[§943](#943-a-commuting-source-bridge-and-a-nonresonant-symmetric-obstruction)
+and [I §40](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#40-a-spectrum-independent-ordinary-petz-bound-for-two-retained-blocks).
+The estimate applies to retained references with at most two distinct eigenvalues,
+product sources and coherent joint references. The coefficient tends uniformly to six
+as the relative perturbation tends to zero, even when the reference spectral floor collapses.
+Use finite-dimensional complex Hilbert spaces, natural logarithms, ordinary
+traces, the Hilbert–Schmidt norm $\|\cdot\|_2$, and the full trace norm
+$\|\cdot\|_1$.
+
+**Theorem 944.1 (Sharp two-pole Sylvester row inequality).** For $a,b>0$ and
+$c_1,c_2\in\mathbb C$,
+$$
+\left|\frac{c_1}{2a}+\frac{c_2}{\sqrt b(\sqrt a+\sqrt b)}\right|^2
+\le\frac32\int_0^\infty
+ \frac{|c_1/(s+a)+c_2/(s+b)|^2}{s+a}\,ds.
+\tag{944.1}
+$$
+The constant $3/2$ is the optimal constant uniform in $a,b$. For $a=b$ the
+optimal constant is $1/2$; for each distinct positive pair it is strictly less
+than $3/2$, with supremum $3/2$ as $b/a\downarrow0$.
+
+*Proof.* Scale $s$ by $a$, so that $a=1$, and put $q=b/a=y^2$.
+In $L^2([0,\infty),ds/(s+1))$ the functions
+$f_1(s)=(s+1)^{-1}$ and $f_q(s)=(s+q)^{-1}$ have Gram matrix
+$$
+G(q)=\begin{pmatrix}1/2&g(q)\\g(q)&h(q)\end{pmatrix},\qquad
+ g(q)=\frac{q-1-\log q}{(q-1)^2},\quad
+ h(q)=\frac{\log q-1+1/q}{(q-1)^2}.
+\tag{944.2}
+$$
+These integrals follow by partial fractions, or by differentiating
+$\int_0^\infty[(s+1)(s+q)]^{-1}ds=\log q/(q-1)$.
+For $q\ne1$, strict linear independence gives
+$r(q):=h(q)-2g(q)^2>0$. Orthogonalizing $f_q$ against $f_1$ gives
+$$
+\begin{aligned}
+c^*G(q)c&=\tfrac12|c_1+2g(q)c_2|^2+r(q)|c_2|^2,\\
+\tfrac12c_1+\ell(q)c_2
+ &=\tfrac12(c_1+2g(q)c_2)+(\ell(q)-g(q))c_2,\qquad
+ \ell(q)=\frac1{y(1+y)}.
+\end{aligned}
+$$
+Thus the exact squared dual norm, also for complex coefficients, is
+$$
+C(q)=\frac12+\frac{(\ell(q)-g(q))^2}{r(q)}.
+\tag{944.3}
+$$
+Cauchy–Schwarz attains this norm by choosing the two orthogonal coordinates
+proportional to their Riesz coefficients. Consequently $C(q)\le3/2$ is
+equivalent to $r(q)-(\ell(q)-g(q))^2\ge0$.
+
+Here is a complete positivity proof for that scalar expression. Put
+$z=2\log y/(y^2-1)>0$. Direct substitution into (944.2) gives
+$$
+(1-y^2)^2\{r(q)-(\ell(q)-g(q))^2\}
+=z(y^2+2/y-3)-3(z-1)^2.
+\tag{944.4}
+$$
+Dividing its right side by $z$ reduces positivity to
+$$
+y^2+2/y+3\ge3(z+z^{-1}).
+\tag{944.5}
+$$
+Write $y=e^u$, so $z=e^{-u}u/\sinh u$. Multiplying the difference in
+(944.5) by the positive quantity $4e^u u\sinh u$ for $u\ne0$ gives
+$$
+f(u)=2u(e^{4u}+2e^{2u}-3+2e^u-2e^{-u})
+      -3(e^{4u}-2e^{2u}+1)-12u^2.
+\tag{944.6}
+$$
+The entire power series of $f$ has zero coefficients in degrees zero through
+five. For $k\ge2$ its degree-$k$ coefficient multiplied by $k!$ is
+$$
+A_k=(k/2-3)4^k+(2k+6)2^k
+       +4k(1+(-1)^k)-24\,\mathbf1_{k=2}.
+$$
+For $k\ge6$ these are positive: the first term is nonnegative, the second
+positive, and the third nonnegative. Hence $f(u)>0$ for $u>0$.
+For $u=-v<0$, expand the entire function $e^{4v}f(-v)$. Again its first
+six coefficients vanish. For $k\ge2$, divide its degree-$k$ coefficient
+multiplied by $k!$ by $k4^k$; the result is
+$$
+b_k=\frac45(5/4)^k-\frac{3k}4+\frac94-\frac3k
+       -\frac43(3/4)^k+(6/k-2)2^{-k}.
+$$
+Its degree-six coefficient multiplied by $6!$ is $1200>0$.
+For $k\ge6$ the sum of the first two terms of $b_k$ increases, since its
+increment is $(1/5)(5/4)^k-3/4>0$, already positive at $k=6$.
+The terms $-3/k$ and $-(4/3)(3/4)^k$ also increase. The increment of the
+last term is $2^{-k}(1+3/(k+1)-6/k)>0$. Thus $b_k\ge b_6>0$ for every
+$k\ge6$, and $f(-v)>0$ for $v>0$. This proves (944.5) strictly when
+$y\ne1$, hence $C(q)<3/2$.
+
+At $q=1$ both poles coincide and direct integration gives the exact constant
+$1/2$. As $q\downarrow0$, $g(q)=O(1+|\log q|)$,
+$h(q)\sim q^{-1}$ and $\ell(q)\sim q^{-1/2}$. Formula (944.3) then gives
+$C(q)\to3/2$, proving optimality. Scaling back multiplies both sides by
+$a^{-2}$ and proves (944.1). $\square$
+
+**Lemma 944.2 (Finite displacement of the physical output row).** Define the
+following absolute constant entirely in terms of (944.2):
+$$
+C_0=\sup_{x>0,\ x\ne1}
+ \frac{|x-1|}{x(1+x)^2\sqrt{r(x^2)}}<\infty.
+\tag{944.7}
+$$
+For $0\le\eta<1$, define
+$$
+\begin{aligned}
+L(\eta)=\max_{\sqrt{1-\eta}\le p\le\sqrt{1+\eta}}
+ \max(1,p^2)\left(
+ \frac{2}{p+1}\sqrt{\frac32}
+ +\frac{|p-1|C_0}{(p+1)\min(1,p)}\right)^2.
+\end{aligned}
+\tag{944.8}
+$$
+This is a finite, dimension-independent function, with
+$L(0)=3/2$ and $L(\eta)=3/2+O(\eta)$ as $\eta\downarrow0$.
+If $a,b,\lambda>0$ and $(1-\eta)a\le\lambda\le(1+\eta)a$, then
+$$
+\left|\frac{c_1}{\sqrt a(\sqrt\lambda+\sqrt a)}
+       +\frac{c_2}{\sqrt b(\sqrt\lambda+\sqrt b)}\right|^2
+\le L(\eta)\int_0^\infty
+ \frac{|c_1/(s+a)+c_2/(s+b)|^2}{s+\lambda}\,ds
+\tag{944.9}
+$$
+for arbitrary complex $c_1,c_2$.
+
+*Proof.* First justify the finiteness in (944.7), rather than assuming a
+uniform inverse Gram bound at coincident poles. The displayed function is
+continuous away from $x=1$, since $r>0$. The formulas (944.2) give
+$$
+\begin{gathered}
+r(q)\sim q^{-1}\quad(q\downarrow0),\qquad
+r(q)=\frac{(q-1)^2}{36}+O((q-1)^3)\quad(q\to1),\\
+r(q)\sim\frac{\log q}{q^2}\quad(q\to\infty).
+\end{gathered}
+$$
+Consequently the limits of the function in (944.7) as $x$ tends to zero,
+one, and infinity are respectively $1,3/4,0$. Continuity on the remaining
+compact intervals proves $C_0<\infty$.
+
+Scale $a$ to one and put $x=\sqrt{b/a}$, $p=\sqrt{\lambda/a}$.
+Use first the row-one Gram matrix $G(x^2)$ for the functional with coordinates
+$$
+\ell_p(1)=\frac1{p+1},\qquad
+\ell_p(x^2)=\frac1{x(p+x)}.
+$$
+The exact coordinate identity
+$$
+\frac1{x(p+x)}-\frac{2}{(p+1)x(1+x)}
+ =\frac{(p-1)(x-1)}{x(p+x)(p+1)(1+x)}
+\tag{944.10}
+$$
+shows that this functional is $2/(p+1)$ times the row-one functional of
+Theorem 944.1, plus a functional zero on the first coordinate. The latter
+has squared dual norm equal to its second coordinate squared divided by
+$r(x^2)$, as is also immediate from the orthogonal coordinates in (944.3).
+The triangle inequality for the dual Hilbert norm, (944.7), and
+$p+x\ge\min(1,p)(1+x)$ therefore bound the row-one dual norm by
+$$
+\frac{2}{p+1}\sqrt{\frac32}
+ +\frac{|p-1|C_0}{(p+1)\min(1,p)}.
+\tag{944.11}
+$$
+Pointwise in $s\ge0$,
+$(s+p^2)^{-1}\ge\max(1,p^2)^{-1}(s+1)^{-1}$.
+Replacing the row-one energy by the row-$p$ energy thus costs at most
+$\max(1,p^2)$ in the squared constant. If $x=1$ there is only one pole;
+the row-one functional has squared norm $1/2$, and scaling it by
+$2/(p+1)$ gives the same bound without any correction term.
+Scaling back contributes $a^{-2}$ to both sides. Taking the maximum over
+the allowed $p$ proves (944.9). The maximum in (944.8) is on a compact
+positive interval. On that interval $p=1+O(\eta)$ as $\eta\downarrow0$,
+which proves the claimed expansion and $L(0)=3/2$. $\square$
+
+**Theorem 944.3 (Finite-loss recovery for a two-eigenvalue retained reference).**
+Let $H,E$ be finite dimensional with $m=\dim E\ge1$. Let $P$ be any density on $H$ and let $Q>0$ be a density on $H$ with at most two distinct eigenvalues. Put
+$$
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m.
+$$
+Let $B$ be a joint density with $\operatorname{Tr}_E B=Q$ and write
+$$
+H_B=B-D,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+$$
+Thus $B\ge(1-\eta)D>0$. No block-diagonal, pinching, or commutation
+hypothesis on $B$ is required. Define the actual ordinary Petz return and
+actual relative-entropy loss by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1.
+\end{gathered}
+$$
+Then, with the explicit function (944.8),
+$$
+\boxed{\quad e^2\le4L(\eta)\Delta.\quad}
+\tag{944.12}
+$$
+In particular $e^2\le(6+O(\eta))\Delta$ uniformly over $m,Q,P,B$.
+The constant implicit in $O(\eta)$ is absolute; no lower bound on the
+smallest eigenvalue of $Q$ is imposed, even along a varying family.
+Singular $P$ is allowed, with $0\log0=0$. At $\Delta=0$ one has $R=A$.
+
+*Proof.* The ordinary partial-trace Petz map is CP and trace preserving:
+for any retained $X$ the trace of its output is
+$\operatorname{Tr}[(Q^{-1/2}XQ^{-1/2})\operatorname{Tr}_E B]
+=\operatorname{Tr}X$. It sends $Q$ to $B$, so $R$ is a density.
+The following specific Gram factors give the actual source and return:
+$$
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+M_0M_0^*=A,\quad M_1M_1^*=R,\quad
+\|M_0\|_2^2=\|M_1\|_2^2=1.
+\tag{944.13}
+$$
+Indeed $D^{-1/2}AD^{-1/2}=Q^{-1/2}PQ^{-1/2}\otimes I_E$.
+The order of the right factors $D^{-1/2}\sqrt A$ is essential when $P$
+does not commute with $Q$.
+
+Set $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$.
+Product logarithms on the support of $A$ give
+$D(A\Vert D)=D(P\Vert Q)$ and hence
+$\Delta=\operatorname{Tr}A(\log D-\log B)$.
+The exact second resolvent identity is
+$$
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D.
+\tag{944.14}
+$$
+It is important to cancel the first term before interpreting the second as
+the actual loss. Write $G_D(s)=g_s\otimes I_E$, with
+$g_s=(Q/m+sI_H)^{-1}$. Then
+$$
+\operatorname{Tr}A G_D(s)H_BG_D(s)
+ =\frac1m\operatorname{Tr}_H\left[g_sPg_s\operatorname{Tr}_E H_B\right]
+ =0
+\tag{944.15}
+$$
+because $\operatorname{Tr}_E H_B=0$. Thus, exactly and without a Taylor
+remainder,
+$$
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_D(s)H_BG_B(s)H_BG_D(s)\,ds\ge0.
+\tag{944.16}
+$$
+Each integrand is a squared norm after inserting $\sqrt A$ and
+$G_B^{1/2}$. Faithfulness bounds it near zero, and it is $O(s^{-3})$
+at infinity; the linear term in (944.14) is $O(s^{-2})$.
+If one uses the narrower hypothesis of §943, an environmental pinching
+$\mathcal E$ with $\mathcal E(B)=D$ instead proves (944.15) by
+$\mathcal E(H_B)=0$, trace self-adjointness, and the fact that
+$G_DAG_D$ is fixed by $\mathcal E$. This is precisely where pinching
+removes the linear entropy term. Neither argument replaces $B$ by its
+pinching inside $G_B$ or $\log B$; the coherent quadratic energy in
+(944.16) is retained.
+
+Let $d_j$ be the distinct eigenvalues of $D$ and $Pi_j$ the corresponding
+spectral projections, for at most two values of $j$. Independently choose an
+orthonormal eigenbasis $v_ell$ of the physical $B$, with eigenvalues
+$lambda_ell$. For $S=sqrt B-sqrt D$, the mixed Sylvester equation gives
+$$
+sqrt B S+Ssqrt D=H_B,qquad
+langle v_ell,SPi_j u
+angle
+=rac{langle v_ell,H_BPi_j u
+angle}{sqrt{lambda_ell}+sqrt{d_j}}
+	ag{944.17}
+$$
+for every vector $u$. Decompose the retained source
+$P=sum_alpha p_alpha|psi_alpha
+anglelanglepsi_alpha|$ and choose an
+environment basis $(e_k)$. For each $ell,alpha,k$ put
+$c_j=langle v_ell,H_BPi_j(psi_alphaotimes e_k)
+angle$.
+Each coefficient collects the entire multiplicity of its pole.
+The formulas below use a zero second coefficient with a repeated pole if
+$Q$ is scalar.
+Using columns $\psi_\alpha\otimes e_k$ in the Hilbert–Schmidt norm,
+(944.17) gives
+$$
+\|M_1-M_0\|_2^2
+ =\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^2
+ \frac{c_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2.
+\tag{944.18}
+$$
+The spectral expansion of $G_B$ in (944.16) gives exactly
+$$
+\Delta=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+ \left|\sum_{j=1}^2\frac{c_j}{s+d_j}\right|^2ds.
+\tag{944.19}
+$$
+Each input column uses two poles. The coefficients $c_j$ include all coherences of $H_B$.
+
+Order the eigenvalues of $B,D$ increasingly with multiplicity. The order bounds
+$(1-\eta)D\le B\le(1+\eta)D$ and the min–max principle give
+$(1-\eta)d_\ell^\uparrow\le\lambda_\ell^\uparrow
+ \le(1+\eta)d_\ell^\uparrow$.
+Every $d_\ell^\uparrow$ is one of $d_1,d_2$. Thus each physical output
+row can be paired with one input pole $a=d_\ell^\uparrow$, using the other
+pole as $b$ in Lemma 944.2; interchange the two coefficients when needed.
+Repeated eigenvalues cause no difficulty, including $Q=I_H/2$.
+Comparing (944.18) and (944.19) row by row proves
+$$
+a^2:=\|M_1-M_0\|_2^2\le L(\eta)\Delta.
+\tag{944.20}
+$$
+Finally
+$R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*$.
+Schatten Hölder and the two unit norms in (944.13) give $e\le2a$.
+This proves (944.12), its zero-loss case and all uniformity claims.
+No perturbative remainder or inverse lower spectral floor entered the proof.
+$\square$
+
+**Corollary 944.4 (Classical flags with arbitrary positive weights).** Let
+$w_j>0$, $\sum_jw_j=1$, and let $B_j>0$ be retained qubit densities with
+$$
+\sum_j w_jB_j=Q>0,\qquad
+\max_j\|Q^{-1/2}(B_j-Q)Q^{-1/2}\|_{\mathrm{op}}\le\eta<1.
+$$
+For any retained density $P$, set
+$$
+A=\bigoplus_j w_jP=P\otimes\tau,\quad
+B=\bigoplus_j w_jB_j,\quad \tau=\operatorname{diag}(w_j),\quad
+R=\bigoplus_j w_j\sqrt{B_j}Q^{-1/2}PQ^{-1/2}\sqrt{B_j}.
+$$
+Then $R$ is the actual ordinary Petz return, and with
+$\Delta=D(A\Vert B)-D(P\Vert Q)$ one has (944.12) and (944.20), using
+$D=Q\otimes\tau$ and the factors (944.13). This statement allows
+nontracial $\tau$ but requires a genuinely classical flag reference in the
+specified flag basis.
+
+*Proof.* Put $H_j=B_j-Q$. The marginal condition is
+$\sum_jw_jH_j=0$. Product logarithms and block logarithms give
+$$
+\begin{aligned}
+\Delta
+ &=\sum_jw_j\operatorname{Tr}P(\log Q-\log B_j)\\
+ &=\sum_jw_j\int_0^\infty
+ \operatorname{Tr}P\,G_Q(s)H_jG_{B_j}(s)H_jG_Q(s)\,ds.
+\end{aligned}
+\tag{944.21}
+$$
+The linear resolvent contribution cancels only after summing:
+$\sum_jw_j\operatorname{Tr}P G_QH_jG_Q=0$ at every $s$.
+Pinching in the flag basis fixes $B$ itself and generally does not give
+$Q\otimes\tau$; that pinching cannot be used as the cancellation argument.
+Individual logarithmic differences in the first line of (944.21) need not
+be nonnegative.
+
+Within each flag use right eigenvectors of $Q$ and left eigenvectors of
+$B_j$. The proof of (944.18)–(944.20) applies to the positive energy of that
+flag, with the same $L(\eta)$, and summing with weights $w_j$ proves
+(944.20). More explicitly the global factors are
+$$
+M_0=\bigoplus_j\sqrt{w_j}\sqrt P,\qquad
+M_1=\bigoplus_j\sqrt{w_j}\sqrt{B_j}Q^{-1/2}\sqrt P.
+$$
+Their squared norms are respectively one and
+$\operatorname{Tr}[(Q^{-1/2}PQ^{-1/2})\sum_jw_jB_j]=1$.
+Only these global factors are normalized: a returned factor in an individual
+flag need not have squared norm one, even though $B_j$ is a density.
+The final Hölder step is therefore valid globally and proves (944.12).
+$\square$
+
+**Corollary 944.5 (Normalized purification and finite-copy consequence).**
+In either Theorem 944.3 or Corollary 944.4 put
+$$
+c=\operatorname{Tr}(M_0^*M_1),\quad
+q=\operatorname{Re}c=1-\tfrac12\|M_1-M_0\|_2^2,\quad
+\gamma=\max\{0,1-L(\eta)\Delta/2\}.
+$$
+The root fidelity satisfies $F(A,R)\ge|c|\ge\gamma$. For every integer
+$N\ge1$ and every common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma^{2N}}\\
+ &\le\min\{2,\,2\sqrt{N L(\eta)\Delta}\}.
+\end{aligned}
+\tag{944.22}
+$$
+Here $R^{\otimes N}$ is precisely the ordinary Petz return from
+$P^{\otimes N}$ with reference $B^{\otimes N}$ under the tensor partial
+trace. Consequently $N L(\eta)\Delta\to0$ implies indistinguishability
+under every such collective processing.
+
+*Proof.* Vectorize the actual matrices $M_0,M_1$ in (944.13). They are unit
+vectors whose reduced states are $A,R$, and their overlap is $c$.
+Normalization gives the exact identity for $q$, and (944.20) gives
+$q\ge1-L(\eta)\Delta/2$. Cauchy–Schwarz gives $|c|\le1$; the overlap
+bound for purifications gives $F(A,R)\ge|c|\ge\max(0,q)\ge\gamma$.
+The overlap can be complex; the tensor argument uses $|c^N|=|c|^N$,
+not an unjustified lower bound on $\operatorname{Re}(c^N)$.
+The trace norm between the tensor powers of these two pure purifications
+is $2\sqrt{1-|c|^{2N}}$. Partial trace and $\Lambda_N$ contract it,
+proving the first line of (944.22). If $L(\eta)\Delta\le2$, Bernoulli's
+inequality gives $1-\gamma^{2N}\le N L(\eta)\Delta$; if it is larger,
+the bound by two proves the second line directly. Tensor products of
+positive square roots and retained inverses in the ordinary Petz formula
+prove its claimed tensorization. $\square$
+
+**Proposition 944.6 (The limiting coefficient six is sharp in this class).**
+There exist two-qubit instances of Theorem 944.3 with an environmental
+pinching $\mathcal E(B)=D$, relative norm $\eta\to0$, and a collapsing
+retained spectral floor, such that
+$$
+\Delta>0,\qquad \frac{\|A-R\|_1^2}{\Delta}\longrightarrow6,
+\qquad \frac{\|M_1-M_0\|_2^2}{\Delta}\longrightarrow\frac32.
+\tag{944.23}
+$$
+Thus neither six in the small-relative-perturbation trace estimate nor
+$3/2$ in its source-weighted purification estimate can be decreased
+uniformly. The same supremum can be approached with faithful $P$.
+
+*Proof.* Use the physical family of §943.2, but first take a directional
+limit at each fixed faithful retained reference. This avoids relying on a
+Taylor remainder uniform in a collapsing eigenvalue. Write
+$$
+\begin{gathered}
+D_\delta=\operatorname{diag}(\delta,1),\quad Q_\delta=D_\delta/(1+\delta),
+\quad \psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\\
+W=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+B_{t,\delta}=\tfrac12(Q_\delta^{1/2}\otimes I)
+                  (I+tW\otimes X)(Q_\delta^{1/2}\otimes I),\\
+A=P\otimes I_2/2,\qquad D=Q_\delta\otimes I_2/2.
+\end{gathered}
+$$
+For $0<\delta<1$ and $0<t<1/4$, this is a faithful density, has retained
+marginal $Q_\delta$, and has pinching $D$ in the computational environment
+basis. Its relative norm is exactly
+$\eta=t\|W\|_{\mathrm{op}}=t(1+\sqrt5)/2$.
+In the environmental $X$ basis define
+$$
+V_\delta=\begin{pmatrix}0&\sqrt\delta\\\sqrt\delta&1\end{pmatrix},\quad
+M_\pm=D_\delta\pm tV_\delta,\quad
+K_\pm=\sqrt{M_\pm}D_\delta^{-1/2},\quad v_\pm=K_\pm\psi.
+$$
+The actual source and return are
+$\tfrac12(P\oplus P)$ and
+$\tfrac12(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)$.
+The scalar normalizations cancel from the logarithmic loss, giving exactly
+$$
+\Delta=\langle\psi,[\log D_\delta
+          -\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\tag{944.24}
+$$
+At every fixed $\delta>0$ the roots and logarithms are analytic near $t=0$.
+The Sylvester derivative, with right preconditioning, is
+$$
+\left.\frac{dK_+}{dt}\right|_{t=0}
+=T_\delta=
+\begin{pmatrix}
+0&\sqrt\delta/(1+\sqrt\delta)\\
+1/(1+\sqrt\delta)&1/2
+\end{pmatrix},\qquad h_\delta=T_\delta\psi.
+\tag{944.25}
+$$
+The derivative for $K_-$ is $-T_\delta$. Consequently
+$$
+\lim_{t\downarrow0}\frac{\|M_1-M_0\|_2^2}{t^2}=\|h_\delta\|^2,
+\qquad
+\lim_{t\downarrow0}\frac{e}{t}
+ =\||h_\delta\rangle\langle\psi|+|\psi\rangle\langle h_\delta|\|_1
+ =2\|h_\delta\|.
+\tag{944.26}
+$$
+For the last equality, $h_\delta,\psi$ are real and $\|\psi\|=1$;
+the two eigenvalues of that Hermitian matrix are
+$\langle\psi,h_\delta\rangle\pm\|h_\delta\|$, giving the stated full
+trace norm. Equation (944.25) gives
+$h_\delta\to(0,3/(2\sqrt2))^T$ and hence
+$\|h_\delta\|^2\to9/8$ as $\delta\downarrow0$.
+
+The quadratic resolvent coefficient in (944.24), again at fixed $\delta$,
+is
+$$
+\begin{aligned}
+C_\delta
+&:=\lim_{t\downarrow0}\Delta/t^2
+ =\int_0^\infty\langle\psi,
+  (D_\delta+s)^{-1}V_\delta(D_\delta+s)^{-1}
+  V_\delta(D_\delta+s)^{-1}\psi\rangle ds\\
+&=\frac14+\frac{\delta}{2}h(\delta)
+                +(\delta/2+\sqrt\delta)g(\delta).
+\end{aligned}
+\tag{944.27}
+$$
+For completeness the integrand before integration is
+$$
+\frac12\left\{
+ \frac{\delta}{(s+\delta)(s+1)^2}
+ +\frac1{s+1}\left(\frac{\sqrt\delta}{s+\delta}
+                         +\frac1{s+1}\right)^2\right\},
+$$
+which proves (944.27) using (944.2) and
+$\int_0^\infty(s+1)^{-3}ds=1/2$.
+It is positive, and $\delta h(\delta)\to1$ while
+$(\delta+\sqrt\delta)g(\delta)\to0$. Thus $C_\delta\to3/4$.
+Equations (944.26)–(944.27) prove the fully faithful directional limits
+$$
+\lim_{\delta\downarrow0}\lim_{t\downarrow0}\frac{e^2}{\Delta}
+=\frac{4(9/8)}{3/4}=6,\qquad
+\lim_{\delta\downarrow0}\lim_{t\downarrow0}
+ \frac{\|M_1-M_0\|_2^2}{\Delta}=\frac32.
+$$
+To obtain actual finite instances, choose $\delta_n\downarrow0$, and for
+each fixed $\delta_n$ choose $0<t_n<\min(1/4,1/n)$ so that both ratios
+are within $1/n$ of their fixed-$\delta_n$ directional limits and
+$\Delta>0$. Analyticity and $C_{\delta_n}>0$ ensure this choice.
+Then $\eta_n\to0$, all references remain faithful, and (944.23) follows.
+This also independently establishes sharpness in addition to §943.2's
+explicit matched path $\delta=t^8$; no entropy is evaluated at $\delta=0$.
+Finally replace $P$ at each finite tuple by
+$(1-\epsilon)P+\epsilon I_2/2$ with sufficiently small $\epsilon>0$.
+The product-source loss is linear in $P$, the Petz return is linear in $P$,
+and both norms are continuous. Positive loss and ratios arbitrarily close
+to the displayed ones persist, proving the faithful-source assertion.
+$\square$
+
+**Provenance.** The two-pole estimate and its application to the finite-loss recovery
+are repo-derived. The proof uses the normalized purification amplitudes and the exact
+resolvent formula with the physical reference. Independent Codex CLI and GPT Pro reviews
+checked the scalar series, the mixed spectral rows and the normalization. The general
+coherent nontracial environment and the optimal constant at fixed positive relative
+perturbation remain open.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,13 @@
+## 944. A sharp two-pole row theorem and finite-loss ordinary Petz recovery
+
+This supplement is read against Theory source commit
+`eecae9634c24a5fd1d73a3746456a90361f780d8`, in particular
+[§943](#943-a-commuting-source-bridge-and-a-nonresonant-symmetric-obstruction)
+and [I §40](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#40-a-spectrum-independent-ordinary-petz-bound-for-two-retained-blocks).
+The estimate applies to retained references with at most two distinct eigenvalues,
+product sources and coherent joint references. The coefficient tends uniformly to six
+as the relative perturbation tends to zero, even when the reference spectral floor collapses.
+Use finite-dimensional complex Hilbert spaces, natural logarithms, ordinary
+traces, the Hilbert–Schmidt norm $\|\cdot\|_2$, and the full trace norm
+$\|\cdot\|_1$.
+
