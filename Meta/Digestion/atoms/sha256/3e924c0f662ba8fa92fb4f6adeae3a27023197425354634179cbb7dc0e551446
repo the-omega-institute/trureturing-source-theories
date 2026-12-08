@@ -1,0 +1,56 @@
+**Theorem 999.2 (Sharp first correction to the finite trace coefficient).** Fix $0<\kappa<1$ and use the complex chart of Theorem 999.1 with $|u|\le1-\kappa$. At each fixed $a$, take the supremum $C_\kappa(a)$ of $\|A-R\|_1^2/\Delta$ over all these finite balanced flag experiments with $\Delta>0$. Then
+$$
+C_\kappa(a)=4-8\sqrt a+o(\sqrt a)\qquad(a\downarrow0).
+\tag{999.3}
+$$
+In particular the finite coefficient four holds on the whole stated complex sector whenever $a$ is sufficiently small. The two opposite flags at $u=0$ attain the first correction in the small-displacement limit.
+
+*Proof.* Fix the radius $r<1$ from the boundary estimate in Theorem 999.1, choosing it close enough to one so that $G_a\ge2$ on $|z|>r$. Write $\varepsilon=\sqrt a$ and $S=s(u)$. Uniformly on $|z|\le r$ the expansion of the unit vector is
+$$
+\phi_a(z)=\phi_0(z)+\varepsilon h(z)+O_r(\varepsilon^2),
+\qquad h(z)=(|z|^2,-s(z)z)^{\mathsf T},
+$$
+through second derivatives. In the lower spectral projection the first-order off-diagonal entries are $-\varepsilon\bar z$ and $-\varepsilon z$. The spectral projector formula and the unit vector expansion give
+$$
+W_a(z,u)=S^2+\varepsilon W_1(z,u)+O_r(\varepsilon^2),
+\qquad W_1(z,u)=2S\bigl(|u|^2-\operatorname{Re}(\bar u z)\bigr),
+$$
+also through second derivatives in $z$. The coefficient of $\varepsilon\log a$ in the renormalized $f_a$ is $-W_1$, an affine function of $z$. It cancels from $G_a$. The other first-order term in $f_a$ is $f_1(z,u)=-W_1(z,u)\log s(z)^2$. Define $G_1$ to be its tangent remainder at $z=u$, and $J_1$ the first-order term of $J_a$ obtained from the unit vector expansion. It follows that
+$$
+\begin{aligned}
+G_a&=G_0+\varepsilon G_1+
+  O_r\bigl(\varepsilon^2(1+|\log a|)|z-u|^2\bigr),\\
+J_a&=J_0+\varepsilon J_1+O_r(\varepsilon^2|z-u|^2).
+\end{aligned}
+\tag{999.4}
+$$
+The quadratic displacement factors follow by integrating the Hessians. The constant and linear terms at $z=u$ vanish for both $J_a$ and its coefficients, by normalization. The remainders are uniform in $u$ on the specified compact base set.
+
+For $z\ne u$ the quantity $G_0-J_0$ is strictly positive by (999.2), since the chord gap is $|1-\langle\phi_0(u),\phi_0(z)\rangle|^2$ and $\phi_0$ is injective. On approaching the diagonal in a direction $e$ of unit modulus,
+$$
+\frac{G_0-J_0}{|z-u|^2}\longrightarrow
+\frac{(\operatorname{Re}(\bar u e))^2}{s(u)^2}
+ + (\operatorname{Im}(\bar u e))^2 .
+\tag{999.5}
+$$
+Indeed the term $2S^2(t-1-\log t)$ in (999.2) gives the real-part square divided by $S^2$ since $D s(u)[e]=-\operatorname{Re}(\bar u e)/S$. The normalized chord gap gives the imaginary-part square since $\langle\phi_0(u),D\phi_0(u)[e]\rangle=i\operatorname{Im}(\bar u e)$. The quadratic expansions are uniform on compact disks. The right side of (999.5) is at least $|u|^2$. Thus for each $\rho>0$ the quotient on the left is bounded below by a positive constant on $|z|\le r$ and $\max(|z|,|u|)\ge\rho$, with $z\ne u$. This follows by compactness away from the diagonal and (999.5) along it. On the same set, $G_a/|z-u|^2$ is uniformly bounded above by the integrated Hessian estimates. By (999.4), $(G_a-J_a)/G_a$ therefore has a positive lower bound there for sufficiently small $a$. On $|z|>r$, the choice of $r$ gives $(G_a-J_a)/G_a\ge1/2$.
+
+At the origin $G_1(z,0)=0$ since $W_1(z,0)=0$. Also $\phi_a(0)=e_0$ and
+$$
+J_a(z,0)=\frac{(1-a)|z|^2}{1+2\sqrt{a(1-a)}\,s(z)} ,
+\qquad J_1(z,0)=-2s(z)|z|^2 .
+$$
+The Hessian in $z$ of $G_1-J_1$ at $(z,u)=(0,0)$ is $4I$. These functions have Hessians continuous in both variables on compact disks and vanish to first order at $z=u$. Consequently along every sequence $z,u\to0$ with $z\ne u$,
+$$
+\frac{G_1-J_1}{|z-u|^2}\to2,
+\qquad
+\frac{G_0}{|z-u|^2}\to1 .
+$$
+For the second relation the limiting logarithm has Hessian $2I$ at $(z,u)=(0,0)$. If a sequence with $a\downarrow0$ has $(G_a-J_a)/(\varepsilon G_a)$ bounded above, the bounds away from the origin force $z,u\to0$. Formula (999.4) and $G_0-J_0\ge0$ then give
+$$
+\liminf_{a\downarrow0}\frac{G_a-J_a}{\varepsilon G_a}\ge2
+$$
+along that sequence. The comparison $G_a>0$ for $z\ne u$ follows from Theorem 999.1's Hessian and boundary estimates. The lower limit therefore holds for the infimum over all allowed pairs. In particular $J_a\le(1-2\sqrt a+o(\sqrt a))G_a$ uniformly. Cauchy–Schwarz over the flag distribution proves the upper bound in (999.3).
+
+For the reverse bound, use $u=0$ and the two flags $z=\pm t$ with equal weights. Their conditional errors are equal, and the ratio of squared half trace distance to loss is $J_a(t,0)/G_a(t,0)$. Take the positive real $t$ to zero for each fixed $a$. From the integrated Hessians in (999.4), $G_a(t,0)/t^2$ has limit $1+O(a(1+|\log a|))$ since $G_1(t,0)=0$. The preceding exact formula for $J_a(t,0)$ gives the limiting numerator divided by $t^2$ as $(1-a)/(1+2\sqrt{a(1-a)})=1-2\sqrt a+O(a)$. This proves the matching lower bound at the same $a$. $\square$
+

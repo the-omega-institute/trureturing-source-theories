@@ -1,0 +1,4 @@
+**Corollary 999.3 (The exponential profile at all copy numbers).** Fix $\kappa\in(0,1)$ and $\gamma\in(0,4)$. Under the hypotheses of Theorem 999.2, if $a$ is sufficiently small and $\Delta\le(4-\gamma)\sqrt a$, then $D_N\le\sqrt{1-e^{-N\Delta}}$ for every $N\ge1$.
+
+*Proof.* The pointwise bound in the proof of Theorem 999.2 gives $\sum_iw_iJ_a(z_i,u)\le(1-2\sqrt a+o(\sqrt a))\Delta$, uniformly in the experiment. Under the stated loss condition this is at most $\Delta-\Delta^2/2\le1-e^{-\Delta}$ for small $a$. Therefore $m_1=1-\sum_iw_iJ_a(z_i,u)\ge e^{-\Delta}$ and Theorem 995.1 applies. $\square$
+

@@ -1,0 +1,25 @@
+## 999. Sharp trace control in the small diagonal balanced-qubit limit
+
+Use a retained qubit and a finite classical flag distribution $(w_i)$ as in §995. Choose a basis with $Q^{-1/2}\psi=e_0/\sqrt a$, where $0<a<1$. There is a complex coordinate $z_i$ for each conditional matrix in this basis:
+$$
+M_a(z_i)=\begin{pmatrix}
+a & \sqrt{a(1-a)}\,\bar z_i\\
+\sqrt{a(1-a)}\,z_i & 1-a
+\end{pmatrix},\qquad |z_i|\le1.
+$$
+Write $u=\sum_iw_i z_i$ for the coordinate of the actual retained mean $Q=M_a(u)$. Require $|u|<1$. The chart follows from the normalization of every flag and trace one, extending Proposition 997.1 to complex data. Conversely these matrices give physical balanced flags and source $\psi=\sqrt Q e_0/\sqrt a$. The finite-loss support condition forces every positive-weight flag to have $|z_i|<1$, by the rank-one obstruction of §998.
+
+Put $s(z)=\sqrt{1-|z|^2}$ and $\epsilon_a=\sqrt a(1+|\log a|)$. With the basis and phase just fixed, define
+$$
+\phi_a(z)=\frac{(\sqrt a+\sqrt{1-a}\,s(z),\,\sqrt{1-a}\,z)^{\mathsf T}}
+                  {\sqrt{1+2\sqrt{a(1-a)}\,s(z)}},
+\qquad
+\phi_0(z)=(s(z),z)^{\mathsf T}.
+$$
+The square-root calculation of Proposition 997.1 gives $\phi_a(z)=\sqrt{M_a(z)}e_0/\sqrt a$. In particular $\psi=\phi_a(u)$ and all these vectors are unit vectors. For fixed $a,u$, let $f_a(z)=-\langle\phi_a(u),\log M_a(z)\phi_a(u)\rangle$. Derivatives in $z$ are real derivatives in the plane. Write
+$$
+G_a(z,u)=f_a(z)-f_a(u)-Df_a(u)[z-u],\qquad
+J_a(z,u)=1-|\langle\phi_a(u),\phi_a(z)\rangle|^2 .
+$$
+The physical loss is $\Delta=\sum_i w_i G_a(z_i,u)$ and the actual half trace distance is $\sum_i w_i\sqrt{J_a(z_i,u)}$. The tangent subtraction in $\Delta$ cancels by the exact retained mean.
+

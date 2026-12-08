@@ -2224,3 +2224,132 @@ If $Nv q^{3/2}\to b\in(0,\infty)$, then $D_N\to\sqrt{1-e^{-2b}}$.
 By Theorem 995.1 the trace distance is the expectation of $\sqrt{1-(1-\theta_{1,q})^K(1-\theta_{0,q})^{N-K}}$ for the common binomial count $K\sim\operatorname{Bin}(N,v)$. If $Nv\to a$, then $N\theta_{0,q}/q^{3/2}=O(v/q^{5/2})\to0$. At each fixed count the summand divided by $q^{3/4}$ tends to $\sqrt{2K}$. The squared scaled summand is bounded above by $(K\theta_{1,q}+N\theta_{0,q})/q^{3/2}$, whose expectations stay bounded. This gives uniform integrability of the scaled summand, so total-variation convergence of the count gives the first limit. If $Nv q^{3/2}\to b$, then $Nv\to\infty$ and $K/(Nv)\to1$ in probability by the binomial variance. Together with $N\theta_{0,q}=O(v/q^{5/2})\to0$ this makes the squared conditional overlap tend to $e^{-2b}$ in probability. The trace summand is bounded by one, which gives the second limit. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 999. Sharp trace control in the small diagonal balanced-qubit limit
+
+Use a retained qubit and a finite classical flag distribution $(w_i)$ as in §995. Choose a basis with $Q^{-1/2}\psi=e_0/\sqrt a$, where $0<a<1$. There is a complex coordinate $z_i$ for each conditional matrix in this basis:
+$$
+M_a(z_i)=\begin{pmatrix}
+a & \sqrt{a(1-a)}\,\bar z_i\\
+\sqrt{a(1-a)}\,z_i & 1-a
+\end{pmatrix},\qquad |z_i|\le1.
+$$
+Write $u=\sum_iw_i z_i$ for the coordinate of the actual retained mean $Q=M_a(u)$. Require $|u|<1$. The chart follows from the normalization of every flag and trace one, extending Proposition 997.1 to complex data. Conversely these matrices give physical balanced flags and source $\psi=\sqrt Q e_0/\sqrt a$. The finite-loss support condition forces every positive-weight flag to have $|z_i|<1$, by the rank-one obstruction of §998.
+
+Put $s(z)=\sqrt{1-|z|^2}$ and $\epsilon_a=\sqrt a(1+|\log a|)$. With the basis and phase just fixed, define
+$$
+\phi_a(z)=\frac{(\sqrt a+\sqrt{1-a}\,s(z),\,\sqrt{1-a}\,z)^{\mathsf T}}
+                  {\sqrt{1+2\sqrt{a(1-a)}\,s(z)}},
+\qquad
+\phi_0(z)=(s(z),z)^{\mathsf T}.
+$$
+The square-root calculation of Proposition 997.1 gives $\phi_a(z)=\sqrt{M_a(z)}e_0/\sqrt a$. In particular $\psi=\phi_a(u)$ and all these vectors are unit vectors. For fixed $a,u$, let $f_a(z)=-\langle\phi_a(u),\log M_a(z)\phi_a(u)\rangle$. Derivatives in $z$ are real derivatives in the plane. Write
+$$
+G_a(z,u)=f_a(z)-f_a(u)-Df_a(u)[z-u],\qquad
+J_a(z,u)=1-|\langle\phi_a(u),\phi_a(z)\rangle|^2 .
+$$
+The physical loss is $\Delta=\sum_i w_i G_a(z_i,u)$ and the actual half trace distance is $\sum_i w_i\sqrt{J_a(z_i,u)}$. The tangent subtraction in $\Delta$ cancels by the exact retained mean.
+
+**Theorem 999.1 (Uniform estimate including conditional spectra approaching zero).** For every $\kappa\in(0,1)$ there are constants $a_\kappa>0$ and $C_\kappa<\infty$ such that, whenever $0<a<a_\kappa$, $|u|\le1-\kappa$ and $|z|<1$,
+$$
+J_a(z,u)\le (1+C_\kappa\epsilon_a)G_a(z,u).
+\tag{999.1}
+$$
+Consequently every such physical flag experiment satisfies $\|A-R\|_1^2\le4(1+C_\kappa\epsilon_a)\Delta$. The bound is uniform over flag laws, flag counts, and the rate of collapse of the conditional spectra and of $\Delta$. The asymptotic coefficient four is sharp.
+
+*Proof.* Define the limiting tangent remainder using the weight of the first component of $\phi_0(u)$:
+$$
+G_0(z,u)
+= s(u)^2\log\frac{s(u)^2}{s(z)^2}
+ -2\operatorname{Re}(\bar u(z-u)).
+$$
+Put $t=s(z)/s(u)$. Direct expansion gives
+$$
+G_0(z,u)-\|\phi_0(z)-\phi_0(u)\|^2
+ =2s(u)^2(t-1-\log t)\ge0 .
+\tag{999.2}
+$$
+For two unit complex vectors $\xi,\eta$, $\|\xi-\eta\|^2-(1-|\langle\xi,\eta\rangle|^2)=|1-\langle\xi,\eta\rangle|^2$. Hence $G_0(z,u)\ge J_0(z,u)$ and $G_0(z,u)\ge|z-u|^2$.
+
+For uniform passage to the finite matrix, write $\lambda_\pm(z)$ for its eigenvalues and $W_a(z,u)=\langle\phi_a(u),\Pi_-(z)\phi_a(u)\rangle$ for its lower spectral weight. Take $a<1/4$ so the eigengap is positive throughout the closed disk. The formulas
+$$
+\lambda_-=\frac{a(1-a)s(z)^2}{\lambda_+},
+\qquad \Pi_-=\frac{\lambda_+ I-M_a(z)}{\lambda_+-\lambda_-}
+$$
+give $\lambda_+=1+O(a)$ and $\Pi_-=|e_0\rangle\langle e_0|+O(\sqrt a)$ uniformly on the disk. The same estimates hold through second derivatives after subtracting the indicated constants. Indeed $\lambda_+=(1+\sqrt{1-4a(1-a)s(z)^2})/2$. Its derivatives are $O(a)$ since $s(z)^2$ is polynomial and the discriminant is bounded away from zero for all sufficiently small $a$. The nonconstant off-diagonal entries in $M_a$ and their first derivatives are $O(\sqrt a)$, and its second derivatives are zero. The formula for $\phi_a(u)$ gives $\phi_a(u)=\phi_0(u)+O(\sqrt a)$ uniformly. Thus $W_a(z,u)=s(u)^2+O(\sqrt a)$ through second derivatives in $z$, uniformly in $u$.
+
+The spectral logarithm gives the exact renormalized expression
+$$
+f_a(z)+s(u)^2\log a
+= -(W_a-s(u)^2)\log a-W_a\log s(z)^2
+-W_a\log(1-a)+(2W_a-1)\log\lambda_+ .
+$$
+On each closed disk $|z|\le r<1$, this expression differs from $-s(u)^2\log s(z)^2$ by $O_r(\epsilon_a)$ in the norm controlling all derivatives in $z$ of orders zero to two. For the singular boundary use $W_a\ge s(u)^2/2$ uniformly, owing to the lower bound on $s(u)$. Away from the explicit term $-W_a\log s(z)^2$, all terms on the right stay uniformly bounded on the full disk. The base value and its gradient stay bounded at $|u|\le1-\kappa$ by the derivative estimate in the smaller disk. As the added constant cancels out of the tangent remainder, this proves
+$$
+G_a(z,u)\ge \tfrac12 s(u)^2[-\log s(z)^2]-C'_\kappa .
+$$
+Choose $r\in(1-\kappa,1)$ sufficiently close to one so that $|z|>r$ implies $G_a(z,u)\ge1$. That region satisfies (999.1) by $J_a\le1$.
+
+On the disk $|z|\le r$, the line segment from $u$ to $z$ stays in the same disk. Integrating the Hessian difference along it gives $|G_a-G_0|\le C_r\epsilon_a|z-u|^2$. The explicit vector formula gives $\phi_a=\phi_0+O_r(\sqrt a)$ with the same two derivatives. The functions $J_a$ and $J_0$ and their first derivatives in $z$ vanish at $z=u$ because the squared overlap of unit vectors has a maximum there. Their second derivatives differ by $O_r(\sqrt a)$ uniformly in $u$, so $|J_a-J_0|\le C_r\sqrt a|z-u|^2$. Using (999.2) and taking $a_\kappa$ smaller if needed now gives (999.1). Cauchy–Schwarz over the true flag law gives the trace bound. For sharpness take $u=0$, $\psi=e_0$, and two equal weights with $z=\pm t$. First take $a\downarrow0$ at fixed $0<t<1$. The half trace distance tends to $t$ and the loss to $-\log(1-t^2)$. Then take $t\downarrow0$, giving a squared full trace quotient tending to four. $\square$
+
+**Theorem 999.2 (Sharp first correction to the finite trace coefficient).** Fix $0<\kappa<1$ and use the complex chart of Theorem 999.1 with $|u|\le1-\kappa$. At each fixed $a$, take the supremum $C_\kappa(a)$ of $\|A-R\|_1^2/\Delta$ over all these finite balanced flag experiments with $\Delta>0$. Then
+$$
+C_\kappa(a)=4-8\sqrt a+o(\sqrt a)\qquad(a\downarrow0).
+\tag{999.3}
+$$
+In particular the finite coefficient four holds on the whole stated complex sector whenever $a$ is sufficiently small. The two opposite flags at $u=0$ attain the first correction in the small-displacement limit.
+
+*Proof.* Fix the radius $r<1$ from the boundary estimate in Theorem 999.1, choosing it close enough to one so that $G_a\ge2$ on $|z|>r$. Write $\varepsilon=\sqrt a$ and $S=s(u)$. Uniformly on $|z|\le r$ the expansion of the unit vector is
+$$
+\phi_a(z)=\phi_0(z)+\varepsilon h(z)+O_r(\varepsilon^2),
+\qquad h(z)=(|z|^2,-s(z)z)^{\mathsf T},
+$$
+through second derivatives. In the lower spectral projection the first-order off-diagonal entries are $-\varepsilon\bar z$ and $-\varepsilon z$. The spectral projector formula and the unit vector expansion give
+$$
+W_a(z,u)=S^2+\varepsilon W_1(z,u)+O_r(\varepsilon^2),
+\qquad W_1(z,u)=2S\bigl(|u|^2-\operatorname{Re}(\bar u z)\bigr),
+$$
+also through second derivatives in $z$. The coefficient of $\varepsilon\log a$ in the renormalized $f_a$ is $-W_1$, an affine function of $z$. It cancels from $G_a$. The other first-order term in $f_a$ is $f_1(z,u)=-W_1(z,u)\log s(z)^2$. Define $G_1$ to be its tangent remainder at $z=u$, and $J_1$ the first-order term of $J_a$ obtained from the unit vector expansion. It follows that
+$$
+\begin{aligned}
+G_a&=G_0+\varepsilon G_1+
+  O_r\bigl(\varepsilon^2(1+|\log a|)|z-u|^2\bigr),\\
+J_a&=J_0+\varepsilon J_1+O_r(\varepsilon^2|z-u|^2).
+\end{aligned}
+\tag{999.4}
+$$
+The quadratic displacement factors follow by integrating the Hessians. The constant and linear terms at $z=u$ vanish for both $J_a$ and its coefficients, by normalization. The remainders are uniform in $u$ on the specified compact base set.
+
+For $z\ne u$ the quantity $G_0-J_0$ is strictly positive by (999.2), since the chord gap is $|1-\langle\phi_0(u),\phi_0(z)\rangle|^2$ and $\phi_0$ is injective. On approaching the diagonal in a direction $e$ of unit modulus,
+$$
+\frac{G_0-J_0}{|z-u|^2}\longrightarrow
+\frac{(\operatorname{Re}(\bar u e))^2}{s(u)^2}
+ + (\operatorname{Im}(\bar u e))^2 .
+\tag{999.5}
+$$
+Indeed the term $2S^2(t-1-\log t)$ in (999.2) gives the real-part square divided by $S^2$ since $D s(u)[e]=-\operatorname{Re}(\bar u e)/S$. The normalized chord gap gives the imaginary-part square since $\langle\phi_0(u),D\phi_0(u)[e]\rangle=i\operatorname{Im}(\bar u e)$. The quadratic expansions are uniform on compact disks. The right side of (999.5) is at least $|u|^2$. Thus for each $\rho>0$ the quotient on the left is bounded below by a positive constant on $|z|\le r$ and $\max(|z|,|u|)\ge\rho$, with $z\ne u$. This follows by compactness away from the diagonal and (999.5) along it. On the same set, $G_a/|z-u|^2$ is uniformly bounded above by the integrated Hessian estimates. By (999.4), $(G_a-J_a)/G_a$ therefore has a positive lower bound there for sufficiently small $a$. On $|z|>r$, the choice of $r$ gives $(G_a-J_a)/G_a\ge1/2$.
+
+At the origin $G_1(z,0)=0$ since $W_1(z,0)=0$. Also $\phi_a(0)=e_0$ and
+$$
+J_a(z,0)=\frac{(1-a)|z|^2}{1+2\sqrt{a(1-a)}\,s(z)} ,
+\qquad J_1(z,0)=-2s(z)|z|^2 .
+$$
+The Hessian in $z$ of $G_1-J_1$ at $(z,u)=(0,0)$ is $4I$. These functions have Hessians continuous in both variables on compact disks and vanish to first order at $z=u$. Consequently along every sequence $z,u\to0$ with $z\ne u$,
+$$
+\frac{G_1-J_1}{|z-u|^2}\to2,
+\qquad
+\frac{G_0}{|z-u|^2}\to1 .
+$$
+For the second relation the limiting logarithm has Hessian $2I$ at $(z,u)=(0,0)$. If a sequence with $a\downarrow0$ has $(G_a-J_a)/(\varepsilon G_a)$ bounded above, the bounds away from the origin force $z,u\to0$. Formula (999.4) and $G_0-J_0\ge0$ then give
+$$
+\liminf_{a\downarrow0}\frac{G_a-J_a}{\varepsilon G_a}\ge2
+$$
+along that sequence. The comparison $G_a>0$ for $z\ne u$ follows from Theorem 999.1's Hessian and boundary estimates. The lower limit therefore holds for the infimum over all allowed pairs. In particular $J_a\le(1-2\sqrt a+o(\sqrt a))G_a$ uniformly. Cauchy–Schwarz over the flag distribution proves the upper bound in (999.3).
+
+For the reverse bound, use $u=0$ and the two flags $z=\pm t$ with equal weights. Their conditional errors are equal, and the ratio of squared half trace distance to loss is $J_a(t,0)/G_a(t,0)$. Take the positive real $t$ to zero for each fixed $a$. From the integrated Hessians in (999.4), $G_a(t,0)/t^2$ has limit $1+O(a(1+|\log a|))$ since $G_1(t,0)=0$. The preceding exact formula for $J_a(t,0)$ gives the limiting numerator divided by $t^2$ as $(1-a)/(1+2\sqrt{a(1-a)})=1-2\sqrt a+O(a)$. This proves the matching lower bound at the same $a$. $\square$
+
+**Corollary 999.3 (The exponential profile at all copy numbers).** Fix $\kappa\in(0,1)$ and $\gamma\in(0,4)$. Under the hypotheses of Theorem 999.2, if $a$ is sufficiently small and $\Delta\le(4-\gamma)\sqrt a$, then $D_N\le\sqrt{1-e^{-N\Delta}}$ for every $N\ge1$.
+
+*Proof.* The pointwise bound in the proof of Theorem 999.2 gives $\sum_iw_iJ_a(z_i,u)\le(1-2\sqrt a+o(\sqrt a))\Delta$, uniformly in the experiment. Under the stated loss condition this is at most $\Delta-\Delta^2/2\le1-e^{-\Delta}$ for small $a$. Therefore $m_1=1-\sum_iw_iJ_a(z_i,u)\ge e^{-\Delta}$ and Theorem 995.1 applies. $\square$
+
+## 追加锚（本行以下为增补区）
