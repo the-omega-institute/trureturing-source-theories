@@ -1,0 +1,137 @@
+**Theorem 43.1 (Sharp one-substitution full-current cap).** In the
+model of §43.1, for every $s\ge1$ and $d\ge2$, the exact adaptive
+hard cap for the full residue circulation is
+
+$$
+\mathcal A_{\mathrm{cur},1}(J,s,d)=4m+2.
+\tag{43.2}
+$$
+
+A deterministic policy attains it. The lower bound also holds for
+zero-error randomized policies with the hard-cap convention above.
+
+Proof. First read one segment of every $U,P,L,Q$ path, for $4m$
+queries. Write their normalized reports as $a_U,a_P,a_L,a_Q$, set
+$F=a_U+a_P+a_L+a_Q$, and compute $b=DF$ in $R$.
+
+If $b=0$, all these reports are honest. Indeed, a nonzero discrepancy
+$\eta$ on a single initially queried path in row $e$ would give
+$b=\eta D_e\ne0$: $D_e$ has two distinct endpoints and unit entries
+$-1,1$. An error at an unqueried segment, vertical or ambient edge
+does not affect this argument. Return the reported coefficients on
+all their path segments and the verticals $-D(a_U+a_P)$.
+
+If $b\ne0$, the unique erroneous initial coordinate lies on a row
+$e$, with $b=\eta D_e$ and $\eta\ne0$. The two support vertices
+identify $e$ by simplicity of $J$, including in characteristic two.
+Either incidence entry determines $\eta$ by a sign. All initial
+reports outside $e$ are honest, and the single replacement has been
+spent, so every subsequent probe is truthful. We know
+
+$$
+T_e=F_e-\eta.
+\tag{43.3}
+$$
+
+Choose an endpoint $v$ of $e$ and compute the known outside upper
+incidence $O_v=\sum_{f\ne e}D_{vf}(a_{U,f}+a_{P,f})$. Query its
+single actual vertical. Equation (43.1) gives
+
+$$
+S_e=-D_{ve}(V_v+O_v).
+\tag{43.4}
+$$
+
+This uses $D_{ve}^2=1$, with no division by $\eta$. Every other
+incident row, including both detours and any attached trees, is
+included in $O_v$. Comparing $a_{U,e}+a_{P,e}$ with $S_e$ now
+identifies the affected layer: its difference is $\eta$ for an
+upper-path error and zero for a lower-path error. These are distinct.
+
+In the upper case read a fresh segment of $P_e$, set $P_e$ to that
+truthful reply and $U_e=S_e-P_e$. Keep the honest lower reports.
+In the lower case read a fresh segment of $Q_e$, set $Q_e$ to that
+reply and $L_e=T_e-S_e-Q_e$. Keep the honest upper reports.
+Both $P_e,Q_e$ have at least two segments, even when $s=1$.
+Recompute all verticals from (43.1). This uses exactly two more
+distinct probes in the exceptional branch and returns the full word.
+The arithmetic uses a linear number of ring operations and polynomial
+bit complexity in the graph description and $\log d$. Nonunit
+discrepancies such as $3,6$ modulo nine require no special branch.
+
+For necessity, fix a deterministic correct policy and follow its
+all-zero transcript. On every row consider the six two-path circuits:
+the upper connector $U-P$, the lower connector $L-Q$, and the four
+upper/lower pairs closed by the two actual endpoint verticals.
+For any two distinct row paths $j,k$, the corresponding circuit
+$C_{jk}$ has coefficients $+1$ on $j$, $-1$ on $k$, zero on other
+paths, and $V=-DS$. These are integral signed simple circuits.
+Other incident rows have coefficient zero even at shared vertices.
+
+Before stopping on the zero transcript the policy must hit each
+of these circuits in at least two physical coordinates: with at most
+one hit the circuit and zero both fit the replies within one error
+and have different current targets. Let $B$ be the first query at
+which all these two-hit obligations hold. The $2m$ single-layer
+connectors have pairwise disjoint horizontal supports. Each needs
+two hits, so $B\ge4m$.
+
+Suppose first that $B\ge4m+1$. Choose a circuit receiving its second
+hit at $B$. Keep replies zero through $B-1$, then answer its signed
+unit coefficient at the pending $B$-th coordinate. Zero fits with
+one discrepancy at $B$, and that circuit fits with one discrepancy
+at its sole earlier hit. The targets differ. Thus the policy must
+continue beyond $B$, forcing at least $4m+2$ queries on some input.
+
+It remains to rule out cap $4m+1$ if $B=4m$. Then all $B$ queries
+are horizontal, each layer connector has exactly two hits, and no
+vertical was queried. Let $(u,p,l,q)$ be the four path-hit counts
+on one row. The six circuit obligations imply
+
+$$
+u+p=l+q=2,\qquad u+l,u+q,p+l,p+q\ge2.
+\tag{43.5}
+$$
+
+Taking the least count in each layer gives
+$\min(u,p)+\min(l,q)\ge2$, while each minimum is at most one.
+Hence all four counts are one. Exactly one segment of every path
+has been read by query $B$.
+
+Let $j$ be the path on row $e$ receiving the pending $B$-th query.
+Answer $+1$ in its path orientation, with all earlier replies zero.
+There are four distinct compatible currents: zero and the three
+$C_{jk}$, one for each other path $k$ of row $e$. Zero uses its
+one discrepancy at $B$; $C_{jk}$ uses its one discrepancy at the
+already queried segment of $k$. They remain distinct for every
+$d\ge2$. No one additional physical query separates them:
+
+- On a fresh segment of $j$, all three circuits answer $+1$.
+- On another row-$e$ path $k$, zero and the other two circuits
+  answer zero.
+- On an endpoint vertical, zero and the same-layer connector
+  answer zero; the two cross-layer circuits share the other answer.
+- Every other physical or ambient coordinate is zero on all four.
+
+Choose a shared answer in each case. At least two distinct targets
+then fit through query $4m+1$, and this extra answer adds no
+discrepancy for either. A path without a fresh segment simply
+offers no such query. This excludes every available last query.
+
+The converse uses static whole words. For each surviving candidate,
+assign the displayed replies on the distinct queried coordinates and
+its honest values everywhere else. The resulting full word differs
+from that candidate on at most one coordinate. With the deterministic
+policy it produces exactly the constructed causal transcript.
+Constructing witnesses from a decision tree is therefore valid
+without an adversary replacing values during execution.
+
+For a randomized policy, the fixed finite ambient edge set and finite
+ring give only finitely many residue-current/full-word pairs. Choose
+one integral representative for each residue current. Intersect their
+probability-one correctness and cap events. A seed in this finite
+intersection defines a deterministic policy correct on every pair
+with the same cap, and hence obeying the proved lower bound. This
+argument fixes universal correctness of a seed; it does not allow
+the actual input or corruption to depend on the private seed. QED.
+

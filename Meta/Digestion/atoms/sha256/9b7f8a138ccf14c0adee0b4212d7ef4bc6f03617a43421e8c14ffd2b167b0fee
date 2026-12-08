@@ -1,0 +1,15 @@
+Let $j$ be the path on row $e$ receiving the pending $B$-th query.
+Answer $+1$ in its path orientation, with all earlier replies zero.
+There are four distinct compatible currents: zero and the three
+$C_{jk}$, one for each other path $k$ of row $e$. Zero uses its
+one discrepancy at $B$; $C_{jk}$ uses its one discrepancy at the
+already queried segment of $k$. They remain distinct for every
+$d\ge2$. No one additional physical query separates them:
+
+- On a fresh segment of $j$, all three circuits answer $+1$.
+- On another row-$e$ path $k$, zero and the other two circuits
+  answer zero.
+- On an endpoint vertical, zero and the same-layer connector
+  answer zero; the two cross-layer circuits share the other answer.
+- Every other physical or ambient coordinate is zero on all four.
+

@@ -1,0 +1,30 @@
+**Theorem 43.2 (Sharp marked-gain cap).** For $s\ge3$, each of
+$H\bmod d$, $H\bmod r$ for $1<r\mid d$, and their zero tests has
+exact one-substitution adaptive hard cap $4m+1$. The same holds
+for a supported label $cH[u]\in\mathbb Z/g[u]$ when
+$r=g/\gcd(g,c)>1$ and $r\mid d$. Zero-error randomization does
+not lower these caps.
+
+Proof. Read two distinct segments on every $U$ and $Q$, for $4m$
+queries. If each pair agrees, its common value is honest: corrupting
+both would require two replacements. Otherwise there is exactly one
+disagreeing pair. Read a third segment of that path; its reply is
+truthful since the disagreement has already spent the sole error.
+All other target paths were honest. Summing recovers $H\bmod d$
+within $4m+1$ queries, and reduction gives the other outputs.
+The third segment exists since $U$ has length at least three and
+$Q$ has length at least four.
+
+For necessity use the four unit-gain circuits $U-P,L-Q,U-L,P-Q$
+on every row, including the actual endpoint verticals for the latter
+two. Each has gain $\pm1$, so changes every stated target from
+zero. On the zero transcript each must receive at least two hits.
+The disjoint layer connectors force their completion time $B\ge4m$.
+At the pending last required hit, reply with the completing circuit's
+signed unit value, leaving previous replies zero. Zero and that
+circuit then each fit with one discrepancy and have different gains
+and zero status. A further query is necessary, giving $4m+1$.
+The static completion and finite-seed arguments from Theorem 43.1
+apply verbatim. Finally $c(H-H')=0$ modulo $g$ holds exactly when
+$H-H'=0$ modulo $r$, proving the label assertion. QED.
+
