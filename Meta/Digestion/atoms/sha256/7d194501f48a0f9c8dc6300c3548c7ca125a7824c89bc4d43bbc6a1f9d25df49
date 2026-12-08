@@ -1,0 +1,128 @@
+**Theorem 969.1 (All environmental weights near the commuting-source locus).**
+For every pure retained source $P=|\psi\rangle\langle\psi|$
+with $\min\{|\langle e_L,\psi\rangle|,|\langle e_H,\psi\rangle|\}\le a$,
+where $e_L,e_H$ are the eigenvectors of $Q$, the physical scalar
+matrix of §960 satisfies
+
+$$
+D_{f,g}-K(f,g)\succeq (m/2)I
+\qquad(f,g>0,\ f+g=1).
+\tag{969.1}
+$$
+
+Consequently, for every retained source density satisfying
+$|P_{LH}|\le a\sqrt{1-a^2}$, all faithful environments and both-marginal
+directions obey
+
+$$
+\|L\|_1^2\le \bigl(4-\min\{1-r,2r/3\}\bigr)\mathcal E .
+\tag{969.2}
+$$
+
+In the finite setting of Theorem 967.1 the same coefficient acquires
+an additive $O(\eta)$ in $\|R-A\|_1^2/\Delta$, with an absolute
+error constant.
+
+*Proof.* Scale the retained reference to $Q=\operatorname{diag}(r,1)$,
+which leaves $K$ unchanged. For either retained eigenvector source,
+Corollary 958.2 and Proposition 960.2 make the three entries of
+$K$ real and diagonal and give
+$k_A\le1/2$,
+$k_B\le\max\{f/2, f\sqrt g/(\sqrt{rf}+\sqrt g)\}$, and the
+interchanged bound for $k_C$. The budget gap for $f/2$ is at least
+$\min\{\theta-1/2,\lambda\}$. To control the other term put
+$b=\sqrt r$ and $s=\sqrt{g/f}$. The budget gap to that term is
+
+$$
+\frac{b(1-bs+b^2s^2+bs^3)}
+ {(1+b^2)(1+s^2)(b+s)}
+\ge\frac{b^2}{3(1+b^2)}.
+$$
+
+Indeed $1-bs+b^2s^2\ge(1+b^2s^2)/2$ and
+$b^2+bs+b^2s^2\le3(1+b^2s^2)/2$. Combining the three coordinates
+gives a gap of at least $mI$ at either pure eigenvector.
+
+We next give an energy floor uniform at the environmental endpoints.
+For a traceless complex matrix $W$, use the sum of the physical
+two-block integrals in (962.1). If $f\le g$, restrict both integrals
+to the interval $s=ft$ with $1\le t\le2$. Put
+$u=(gQ+ftI)^{-1}\psi$ and $v=(Q+tI)^{-1}\psi$. After the change
+of variable, the sum of the integrands is at least
+$\|Wu\|^2/6+2\|W^*v\|^2/3$. Here $\|u\|\ge2/3$ and
+$\|v\|\ge1/3$. The positive diagonal resolvents give
+
+$$
+\frac{|\langle u,v\rangle|}{\|u\|\|v\|}
+\ge\frac{(gr+ft)(r+t)}{(g+ft)(1+t)}
+\ge r/2 .
+$$
+
+For unit vectors $u_0,v_0$ of overlap modulus $c$ one has
+$\|Wu_0\|^2+\|W^*v_0\|^2\ge(c^2/2)\|W\|_2^2$ on traceless
+matrices. In the basis $u_0=e_1$, $v_0=ce_1+\sqrt{1-c^2}e_2$,
+the quadratic form on coordinates $(\sqrt2 W_{11},W_{12},W_{21})$
+has trace three and eigenvalues $1,1\pm\sqrt{1-c^2}$, by expanding
+the two squared norms. The smallest eigenvalue is at least $c^2/2$.
+Thus $\mathcal E_\psi(W)\ge c_0\|W\|_2^2$. Exchange the two labels
+and take the adjoint of $W$ to cover $g<f$.
+
+For $f\le1/2$, write $T=\log(1/f)$. On $s\in[f,1]$ the first
+integral in (962.1) has inverse output bound $(4s)^{-1}I$ after
+including $g$. Also
+$\|(gQ+sI)^{-1}\psi-Q^{-1}\psi\|\le4s/r^2$, by the resolvent
+identity and $g\ge1/2$. Keeping this interval gives
+
+$$
+\mathcal E_\psi(W)\ge
+(T/8)\|WQ^{-1}\psi\|^2-(2/r^4)\|W\|_2^2.
+$$
+
+The physical readout in (956.1) satisfies
+$\|C(W)-WQ^{-1}P\|_2\le 2\sqrt{2f}\|W\|_2/r^{3/2}$.
+Indeed in the retained eigenbasis the first Sylvester term differs
+from its value at $f=0$ by at most
+$\sqrt{f/g}/r^{3/2}$ per unit input entry after the inverse retained
+square root. The second term is at most $\sqrt{f/g}/r$ per unit
+entry. Multiplying each by the source projection is contractive
+in Hilbert–Schmidt norm. Combining the readout and energy bounds,
+and using $fT\le1$, gives
+
+$$
+\|K(f,1-f)\|_{\rm op}\le
+\frac{16+3456/r^6}{T}+\frac{1728f}{r^5}
+\le\frac{H_0}{T}.
+$$
+
+The same bound holds at the other endpoint with $g$ in place
+of $f$. Thus $D_{f,g}-K\succeq(\lambda/2)I$ for every pure
+source when $\min(f,g)\le\delta$.
+
+On the remaining interval, take an orthonormal input basis for
+traceless matrices. The energy lies between $c_0I$ and $MI$,
+the upper bound following from integrating $(s+\delta r)^{-3}$.
+Rephase the retained eigenbasis so that $\psi$ is real, and use
+the oriented real source basis for both $\psi$ and an eigenvector
+source $\phi$. With $h=\|\psi-\phi\|$, the energy quadratic form
+satisfies $\|\mathbf E_\psi-\mathbf E_\phi\|\le2Mh$, since it is
+itself a positive source quadratic form uniformly bounded by $M$.
+The Sylvester denominator in (956.1) is at least
+$\sqrt r(\sqrt f+\sqrt g)$. Therefore $\|R_\psi\|\le1/r$.
+Changing the source projection and then the output basis gives
+$\|R_\psi-R_\phi\|\le4h/r$. Using the inverse identity in
+$K=R\mathbf E^{-1}R^{\mathsf T}$ gives
+$\|K_\psi-K_\phi\|\le Jh$. For the closer eigenvector source,
+$h\le2a$ under the stated condition. The gap of $mI$ at that
+source gives (969.1) on the interior. The endpoint bound and
+$m\le\lambda$ give (969.1) on both tails.
+
+Since $D_{f,g}\preceq\theta I$, (969.1) improves the budget by
+the factor $1-m/(2\theta)$. The pair and singleton proof of
+Theorem 960.1 gives (969.2) for the pure sources. For the stated
+mixed sources put $z=|P_{LH}|$ and take $w\in[0,a^2]$ with
+$w(1-w)=z^2$. The matrices with the same off-diagonal entry as
+$P$ and diagonals $(w,1-w)$ and $(1-w,w)$ are pure sources in the
+given neighborhood. Positivity puts $P$ on the segment joining
+them. The convexity bound of Theorem 956.1 then gives (969.2)
+for $P$. Corollary 967.2 gives the finite transfer. $\square$
+
