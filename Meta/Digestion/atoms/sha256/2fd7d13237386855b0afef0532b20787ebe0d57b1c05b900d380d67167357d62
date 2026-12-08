@@ -1,0 +1,24 @@
+**Corollary 60.4 (Finite-query minimax and boundary nonidentifiability).** Supply the exact spectral vector (60.1) and only the exact scalar readings at the prescribed finite sets in (60.2). Even for the known binary pair, the minimax error for identifying $G$, $\dim\ker L_1$, or $\mathcal I$ is $1/2$. The minimax expected absolute loss for the physical boundary target $Z(1)$ is exactly
+
+$$
+\inf_{\widehat Z}\max_{i=A,B}\mathbb E_i|\widehat Z-Z_i(1)|
+ =\frac{|Z_A(1)-Z_B(1)|}{2}\ge\frac18.
+\tag{60.16}
+$$
+
+These conclusions allow private randomness, repeated queries, stopping and adaptive choice within the prescribed sets.
+
+Proof. Every allowed query returns the same value under both candidates. Coupling the private seeds makes the entire transcripts identical, including stopping. Thus the two data laws coincide. Binary error probabilities have sum at least one, with a fair guess attaining worst-case error $1/2$. Under the common output law the triangle inequality gives $\mathbb E|\widehat Z-Z_A(1)|+\mathbb E|\widehat Z-Z_B(1)|\ge|Z_A(1)-Z_B(1)|$; the deterministic midpoint attains equality in the worst-case bound. This proves (60.16), and hence absence of an inverse modulus for this boundary target from these exact finite data.
+
+There is also a bounded-noise consequence for both entire scalar trace tables. Given positive tolerances $\delta_R,\delta_H$, choose $\lambda$ so that the two sup-norm gaps in (60.14) are at most $2\delta_R,2\delta_H$. Supply their midpoint tables. The errors under either model are fixed continuous functions, chosen before the private seed, bounded by the respective tolerances, and zero at every calibrated sample. The complete noisy tables and exact side data coincide, while (60.11) still gives the boundary gap. Thus the worst-case absolute-loss lower bound $1/8$ persists in this different observation experiment, by the same proof. $\square$
+
+### 60.5. Scope, scaling and sources
+
+The order of quantifiers is: fix the finite ages, shifts and low excited rates; choose the high leaves and a sufficiently small $\lambda$; then construct the pair. Duplicated queries add no constraints. Exact equality is asserted at the fixed scalar samples, not on a continuum or for one pair against every randomized adaptive policy with unrestricted real query points. The supplied spectral data contain eigenvalues and multiplicities, not eigenvectors, boundary residues, physical masses or ground locations. The boundary response and flux measurements are additional observations. There is no contradiction with §§43 and 53: here graph size grows as $V=m+k+\ell+2$.
+
+The family leaves bounded-mass, positive-incidence compact classes: $m_{1,B}\sim(3\lambda)^{-1}$ and $\varepsilon\sim3\lambda/r$. Each individual physical member nevertheless has positive finite masses and positive connector coefficients, with no hard clamps. The construction requires a sufficiently small lowest rate; it does not prescribe a lowest rate bounded away from zero. If unit diffusivity is relaxed, any distinct positive excited rates can be realized: choose $\kappa$ with $\max_jg_j/\kappa<3/2$, apply the theorem to rates $g_j/\kappa,\lambda/\kappa$, ages $\kappa t_i$ and shifts $s_u/\kappa$, then multiply all conductivities and grounds by $\kappa$. This gives $L\mapsto\kappa L$, $Q(t)\mapsto Q(\kappa t)$, $T(s)\mapsto\kappa^{-1}T(s/\kappa)$, and a boundary gap tending to $1/(2\kappa)$ at shift $\kappa$.
+
+This is a `repo-derived` extension of [Theory #858](https://github.com/the-omega-institute/trureturing-source-theories/pull/858), using (52.3), Theorem 54.1 and §§58–59 at the immutable revision linked above. The construction source is `paired-marginal-wu-heat-20261209/heat/runner/89c7b3cb0eac8ae09c1260d5/attempt-1/proof.txt`. For original metric-graph cohomological background see Olaf Post, [*Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3 and Theorem 4.3; the distinction between its edge-only setting and the present dynamic-mass finite-ground space remains as stated in §54. The new conjunction here is exact finite global scalar matching, the prescribed initial spectrum, differing actual grounded indices, and a nonvanishing physical named-boundary gap; the uniform scale and Gaussian simulation mechanism are inherited and adapted from §§58–59.
+
+Prepared serially by Codex CLI from the supplied analytic proof, using the repository's `theory-volume-template` writing skill. The supplied replay supports the determinant, mixed Jacobian, nonlinear matching and physical boundary normalization numerically; separate symbolic checks of the center determinant and arrowhead formula for one through three leaves also passed. The arguments above, rather than those finite diagnostics, establish the exact statements. No Lean/kernel verification or external priority is asserted.
+

@@ -1,0 +1,143 @@
+**Theorem 60.1 (Exact mixed scalar samples and initial eigenvalues).** Fix $m\ge1$, $0<g_1<\cdots<g_m<d:=3/2$, distinct positive heat ages $t_1,\ldots,t_k$, and distinct positive scalar resolvent shifts $s_1,\ldots,s_\ell$, where $k,\ell\ge0$ and $n:=k+\ell\ge1$. Put $r=m+n$. There is $\lambda_0\in(0,g_1)$ such that, for each $0<\lambda<\lambda_0$, two connected dynamic-mass metric trees $A_\lambda,B_\lambda$ on the same labelled topology have $V=r+2$, $E=r+1$, and exactly the same first $m+1$ scalar eigenvalues
+
+$$
+\lambda,g_1,\ldots,g_m,
+\qquad \text{all simple, with every other scalar eigenvalue greater than }d.
+\tag{60.1}
+$$
+
+Writing $Q_i(t)=\operatorname{Tr}e^{-tL_i}$ and $T_i(s)=\operatorname{Tr}(s+L_i)^{-1}$ for the raw traces on the full edge-plus-dynamic-vertex space, one has exactly
+
+$$
+Q_A(t_j)=Q_B(t_j)\quad(1\le j\le k),\qquad
+T_A(s_u)=T_B(s_u)\quad(1\le u\le\ell).
+\tag{60.2}
+$$
+
+Every edge length and diffusivity is one. All conductivities, densities and vertex masses are strictly positive and finite at each physical member. Grounds are nonnegative and finite; the positive physical grounds and their mass-normalized values have a positive lower bound independent of $\lambda$. Physical masses vary between the candidates. The common values in (60.2) are produced by the construction, rather than being arbitrary prescribed numerical trace values. Constants and $\lambda_0$ may depend on the entire fixed design, including its spacings.
+
+Proof. Attach $r$ labelled leaves $v_j$ to vertex $2$ of the unit edge $12$. On $12$ set $c=\rho=1$; on every leaf edge set $c=\rho=\varepsilon$. Leaf masses are one. With physical ground conductances denoted by $\gamma$, choose
+
+$$
+\begin{aligned}
+A:&\quad (m_1,m_2)=(1,1),
+&& (\gamma_1,\gamma_2,\gamma_{v_j})=(0,0,b^A_j),\\
+B:&\quad (m_1,m_2)=(a^{-1},(2-a)^{-1}),
+&& (\gamma_1,\gamma_2,\gamma_{v_j})=
+       \left(0,\frac{(1-a)^2}{2-a},b^B_j\right).
+\end{aligned}
+\tag{60.3}
+$$
+
+Both candidates use the same $\varepsilon$. Let $H(s)=\sqrt s\coth\sqrt s$, $K(s)=\sqrt s\operatorname{csch}\sqrt s$, with $H(0)=K(0)=1$ and $H^2-K^2=s$. For each candidate put
+
+$$
+\begin{aligned}
+(\alpha_A,\beta_A,j_{2,A})&=(1,1,0),&
+(\alpha_B,\beta_B,j_{2,B})&=(a,2-a,(1-a)^2),\\
+P_i&=s+\alpha_iH,& C_{j,i}&=s+b^i_j+\varepsilon H,\\
+d_A&=s(s+2H+1),&d_B&=d_A+a(1-a)^2H.
+\end{aligned}
+$$
+
+If $N_i(s)$ is the physical current matrix and $W_i=\operatorname{diag}(m_v)$, direct current balance gives
+
+$$
+W_i^{-1}N_i=
+\begin{pmatrix}
+P_i&-\alpha_iK&0\\
+-\beta_iK&s+j_{2,i}+\beta_i(1+r\varepsilon)H&-\beta_i\varepsilon K\mathbf1^{\mathsf T}\\
+0&-\varepsilon K\mathbf1&\operatorname{diag}(C_{j,i})
+\end{pmatrix}.
+$$
+
+The two-by-two determinant before attaching leaves is $d_i$, using $H^2-K^2=s$. Expanding the leaf Schur complement therefore gives the exact determinant
+
+$$
+D_i:=\det(W_i^{-1}N_i)
+=d_i\prod_j C_{j,i}
+ +\beta_iP_i\left[r\varepsilon H\prod_j C_{j,i}
+ -\varepsilon^2K^2\sum_j\prod_{v\ne j}C_{v,i}\right].
+\tag{60.4}
+$$
+
+This polynomial expression retains every endpoint and is analytic in $a,\varepsilon,b$ at zero. By (52.3), equivalently (58.5),
+
+$$
+T_i(s)=(r+1)r_D(s)+\partial_s\log D_i(s),
+\qquad r_D(s)=\frac{H(s)-1}{2s}.
+\tag{60.5}
+$$
+
+Indeed $\det N_i=(\det W_i)D_i$ and the physical mass factor is constant in $s$, even when masses subsequently depend on $\lambda$. Each density-rescaled leaf edge still contributes its full unit-interval Dirichlet trace $r_D$.
+
+Choose distinct high base grounds $h_1,\ldots,h_n\in(d,d+1)$ as specified below, and let $c=(g_1,\ldots,g_m,h_1,\ldots,h_n)$. At the analytic base $p_0$, where $a=\varepsilon=0$ and $b=c$, both determinants equal
+
+$$
+D_0(s)=d_A(s)\prod_{j=1}^r(s+c_j).
+$$
+
+To apply the implicit function theorem to heat constraints, an extension of the actual heat trace is necessary. Fix $b_*>0$. On $\operatorname{Re}s\ge b_*$, $D_0$ has no zeros or Dirichlet poles. This remains true in a small complex parameter neighborhood: compact lower bounds handle bounded $s$, while uniformly at infinity
+
+$$
+D_i(s)=s^{r+2}(1+O(|s|^{-1/2})),\qquad
+\partial_s\log D_i(s)=\frac{r+2}{s}
+ -\frac{\alpha_i+\beta_i+(\beta_i+1)r\varepsilon}{2s^{3/2}}
+ +O(|s|^{-2}).
+$$
+
+The convergent large-$s$ matrix expansion and holomorphic parameter bounds give the same uniform control after parameter differentiation on a smaller neighborhood. In particular $F_i(s;p):=\partial_s\log D_i(s;p)-\partial_s\log D_0(s)$ is jointly holomorphic there and is $O(\|p-p_0\|(1+|s|)^{-3/2})$ on the vertical line. Define, for $t>0$,
+
+$$
+q_i(t;p)=q_0(t)+\frac{1}{2\pi i}
+ \int_{b_*-i\infty}^{b_*+i\infty}e^{st}F_i(s;p)\,ds.
+\tag{60.6}
+$$
+
+Here $q_0$ is the heat trace of the direct sum of the ungrounded unit edge with unit dynamic endpoint masses, $r$ Dirichlet unit intervals, and $r$ scalar atoms at the rates $c_j$. Its resolvent is precisely (60.5) with $D_0$. The integral is absolutely and locally normally convergent in $p$, hence defines a holomorphic extension, real on real parameters. At physical parameters, (60.5) identifies $F_i$ as the Laplace transform of $Q_i-q_0$. These heat traces are continuous for $t>0$ and integrable after multiplication by $e^{-b_*t}$; Fourier inversion with the integrable transform $F_i(b_*+iy;p)$ proves $q_i=Q_i$. Thus (60.6) extends the full metric-graph heat trace. The base is an analytic device, not a physical zero-conductivity or infinite-mass member. Differentiating the normally convergent integral yields
+
+$$
+\left.\partial_{b_j}\partial_s\log D_i\right|_{p_0}
+ =-(s+c_j)^{-2},\qquad
+\left.\partial_{b_j}q_i(t;p)\right|_{p_0}
+ =-t e^{-c_jt}.
+\tag{60.7}
+$$
+
+The high grounds can be chosen so that the $n$ by $n$ matrix
+
+$$
+J_{ij}=-t_i e^{-h_jt_i}\quad(1\le i\le k),\qquad
+J_{k+u,j}=-(s_u+h_j)^{-2}\quad(1\le u\le\ell)
+\tag{60.8}
+$$
+
+is invertible. The row functions of $h$ are independent on every open interval in $(d,d+1)$: an identically vanishing combination continues to the complex plane away from the points $-s_u$, where its double-pole principal parts force all rational coefficients to vanish. The remaining distinct exponentials are independent, by repeated differentiation or the Rolle zero bound. Their evaluation vectors therefore span $\mathbb R^n$, so choose $n$ forming a basis; these nodes are necessarily distinct. For heat-only designs any distinct high nodes work: a nonzero combination of $n$ distinct real exponentials has at most $n-1$ distinct real zeros, by division by one exponential, differentiation, and induction using Rolle's theorem.
+
+Hold $b^A_{m+j}=h_j$ fixed. Set $\Pi=\prod_vc_v>0$ and $F_j=d_A(-g_j)\prod_{v\ne j}(c_v-g_j)\ne0$ for $j\le m$. The nonvanishing uses the one-edge gap from §58: for $0<u\le d$, $H(-u)>1-u/2$, so $-u+2H(-u)+1>3-2u\ge0$. Hence $D_0$ has only the simple zeros $0,-g_1,\ldots,-g_m$ in $\operatorname{Re}s\ge-d$.
+
+First impose $D_A(-\lambda)=D_A(-g_1)=\cdots=D_A(-g_m)=0$ in the variables $(\varepsilon,b^A_1,\ldots,b^A_m)$. At zero the first Jacobian row is $(r\Pi,0,\ldots,0)$ and the lower ground block is $\operatorname{diag}(F_j)$. The analytic implicit function theorem applies. With this analytic $A(\lambda)$ and $\varepsilon(\lambda)$ fixed, impose on $B$
+
+$$
+D_B(-\lambda)=D_B(-g_j)=0\ (1\le j\le m),\qquad
+q_B(t_i)=q_A(t_i),\qquad T_B(s_u)=T_A(s_u)
+\tag{60.9}
+$$
+
+in the $1+m+n$ variables $(a,b^B_1,\ldots,b^B_m,b^B_{m+1},\ldots,b^B_r)$. The spectral rows have first row $(\Pi,0,\ldots,0)$, lower low-ground block $\operatorname{diag}(F_j)$, and zero high-ground columns. By (60.7) the remaining high-ground block is $J$. The full Jacobian is block lower triangular with invertible diagonal blocks, so the analytic implicit function theorem proves all of (60.9) exactly, using the genuine extension (60.6).
+
+Since $D_0'(0)=3\Pi$, $\partial_\varepsilon D_B(0)|_{p_0}=0$, and the $a$ derivative vanishes at $-g_j$, differentiation gives
+
+$$
+\begin{aligned}
+\varepsilon&=3\lambda/r+O(\lambda^2),&a&=3\lambda+O(\lambda^2),\\
+(b^A_j)'(0)&=(b^B_j)'(0)=-3H(-g_j)/r\quad(j\le m),&
+b^B_{m+j}&=h_j+O(\lambda).
+\end{aligned}
+\tag{60.10}
+$$
+
+Thus $b^B_j-b^A_j=O(\lambda^2)$ for $j\le m$. For small positive $\lambda$, $\varepsilon>0$, $0<a<1/2$, and all leaf grounds exceed half their base values. The extra $B$ ground obeys $j_{2,B}\ge1/4$ and $\gamma_{2,B}\ge1/8$, proving the asserted positivity and ground gaps.
+
+Finally these determinant zeros are the entire initial spectrum. The uniform large-$s$ expansion in $\operatorname{Re}s\ge-d$ excludes zeros outside a fixed compact set. On the remaining compact set, convergence to $D_0$ and Rouché's theorem give exactly one simple zero near each listed base zero and no others; (60.9) locates them exactly. There is no Dirichlet level in this half-plane, since $\pi^2>d$. Harmonic extension of current-matrix nullvectors gives actual edge eigenfunctions, and (60.5) gives residue one at each simple zero. Connectedness and a positive ground give scalar kernel zero. This proves (60.1)–(60.2). $\square$
+
