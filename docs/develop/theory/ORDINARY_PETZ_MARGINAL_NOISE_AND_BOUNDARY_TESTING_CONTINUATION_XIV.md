@@ -2899,3 +2899,182 @@ give the lower limit $\sqrt{1-e^{-4\lambda}}$. The upper limit proved
 above applies to the full unflagged states. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 966. Finite phase experiments and common Petz recovery at collapsing spectra
+
+Use half-trace distance $T$. For experiments $\mathcal E=(\rho_k)$
+and $\mathcal F=(\sigma_k)$ with the same labels, write
+$d(\mathcal E,\mathcal F)=\inf_\Lambda\max_k T(\Lambda(\rho_k),\sigma_k)$,
+where the infimum is over channels independent of the label.
+The two experiments below use the actual Petz returns and the
+normalized Sylvester returns from §§963–965.
+
+**Theorem 966.1 (A finite cyclic experiment with common physical marginals).**
+Fix $m\ge3$ and $\lambda>0$. For every small $\epsilon>0$ there are
+$m$ faithful joint references $B_k$, $0\le k<m$, with common faithful
+marginals $Q,\tau$, common source $A=P\otimes\tau$ and common
+partial trace. The retained dimension is two and $P$ is pure.
+As $\epsilon\downarrow0$, the relative radii tend to zero, the
+minimum retained eigenvalue tends to zero, and there is a common
+integer sequence $N$ with $N\Delta_k\to\lambda$ for all $k$.
+
+Let $\omega=e^{2\pi i/m}$ and
+$p_r=\mathbb P\{\operatorname{Pois}(\lambda)\equiv r\pmod m\}$.
+Then the actual $N$-copy Petz experiment converges in both channel
+deficiencies to the pure-state experiment with vectors
+
+$$
+\psi_k=\sum_{r=0}^{m-1}\sqrt{p_r}\,\omega^{kr}|r\rangle.
+\tag{966.1}
+$$
+
+The normalized Sylvester experiment converges in both deficiencies
+to a constant experiment.
+
+*Proof.* Use the construction of §965 with the following common data.
+Take $s=e^{-2\pi/(m\epsilon)}$, $r_0=1-s$ and $n=\lceil s^{-2}\rceil$.
+Keep the common $Y$ and geometric unit vector $u$ made with $r_0$.
+For label $k$ use the Toeplitz power $(1-z)^{ik\epsilon}$ and the
+same $16^{-j}$ correction for the backward coefficient of degree $j$.
+The proofs of positivity, normalization and relative order in (965.1)
+give matrices $X_k$ with trace of $X_k^2$ one and
+$Y^{-1}X_k^2Y^{-1}=I+O_m(\epsilon)$. In the approximate eigenvector
+argument, $(1-r_0)^{ik\epsilon}=\omega^{-k}$. Inversion thus gives
+$X_k^{-1}Y u=\omega^k u+O_m(\epsilon)$. The scalar zero power
+gives $X_0=Y$. All error constants are uniform over this finite label set.
+
+Choose a common $0<q\le(\lambda_{\min}(Y)\epsilon^2/100)^4$ and
+$b=q^{3/2}$. The $Q,P,\tau$ and the cross block $w$ in §965 are
+common. Put $K_k=X_k^2-Y^2$ in the two opposite diagonal
+displacements of $B_k$. The trace and relative-order checks in §965
+apply to each label. In particular both marginals are exact, and
+the loss calculation there gives $\Delta_k=(1+O_m(\epsilon))b\epsilon^2$.
+One can take $N=\lfloor\lambda/(b\epsilon^2)\rfloor$.
+
+For the reducing subspace $\mathcal V$ from §965, each actual returned
+state has weight $b$ and a pure conditional vector whose upper
+block is $\epsilon\omega^k u+O_m(\epsilon^2)$ and whose last entry
+is $1-\epsilon^2/2+O_m(\epsilon^3)$. Thus its conditional vector
+differs by $O_m(\epsilon^2)$ in norm from the common-coordinate
+vector $v_k=(\epsilon\omega^k u,\sqrt{1-\epsilon^2})^{\mathsf T}$.
+The complementary block of the returned state is on the $H$
+environmental background, and its normalized density is exactly
+$Y^2-(q/q_H)K_k$. This has relative radius $O_m(\epsilon q)$
+about $Y^2$. Its square-root amplitude differs from $Y$ by
+$O_m(\epsilon q)$ in Hilbert–Schmidt norm. Indeed operator
+monotonicity of the square root bounds the difference between
+$\pm C_m\epsilon qY$, and factoring through $Y^{1/2}$ on both
+sides bounds the Hilbert–Schmidt norm by Schatten Hölder and
+$\|Y\|_2=1$.
+
+Using the two orthogonal blocks as flags, a purification of the
+actual return therefore differs from the purification with conditional
+vector $v_k$ and common background $Y^2$ by at most
+$C_m\sqrt{b\epsilon^4+\epsilon^2q^2}$ in norm. By the pure overlap
+bound of Theorem 963.3, the $N$-copy trace error tends to zero.
+Indeed $Nb\epsilon^4\to0$ and $N\epsilon^2q^2=O(q^2/b)\to0$.
+
+The unnormalized Sylvester rare column is identical for every
+label because its cross block and reference $D$ are common.
+Its background columns differ from those at $k=0$ by
+$O_m(\epsilon q)$ in Hilbert–Schmidt norm. The one-pole energy
+bound in §952 gives this directly from the relative background
+displacement, whose energy is $O_m(\epsilon^2 q^2)$ as in §965.
+The norm of each unnormalized amplitude is at least one by the
+exact marginal cancellation in Theorem 963.3. Normalizing these
+vectors increases their comparison norm by at most a factor two.
+Another application of the pure overlap bound makes the whole
+$N$-copy Sylvester experiment uniformly $o(1)$ from its state
+at $k=0$. Channels to and from a constant experiment use the
+trace channel and preparation of this representative state.
+
+For the idealized actual experiment, orthogonal flag patterns
+are independent of the label. Conditionally on $j$ rare flags,
+the label vectors are $v_k^{\otimes j}$, with common background
+states on the other slots. Their Gram matrices have entries
+
+$$
+G^{(j)}_{kl}=
+\left(1+\epsilon^2(\omega^{l-k}-1)\right)^j .
+$$
+
+For $J\sim\operatorname{Bin}(N,b)$, $\epsilon^2J\to\lambda$ in
+probability. Thus $G^{(J)}$ converges in probability to the matrix
+with entries $e^{\lambda(\omega^{l-k}-1)}$, which is the Gram matrix
+of (966.1) by the Poisson characteristic function. Each $p_r>0$.
+By continuity of the positive matrix square root in fixed
+dimension, the canonical Gram columns converge in probability
+to the corresponding columns of the limiting square root.
+
+The two channels can be chosen jointly for all labels. On
+each flag pattern, discard the common background and map the
+span of $v_k^{\otimes j}$ isometrically to the columns of
+$(G^{(j)})^{1/2}$ in $\mathbb C^m$. The Gram matrix identity
+ensures the isometry even when this span has smaller dimension.
+Its channel extension sends the orthogonal complement to a
+fixed state. In the reverse direction, sample the same flag
+pattern independently, use the inverse isometry on the span of
+the canonical columns, and prepare the common background on the
+other slots. Extend the inverse by a fixed state on its orthogonal
+complement. Identify the limiting canonical columns with (966.1)
+by a fixed unitary. The conditional error of both channels is
+bounded by the distance between canonical columns, by
+contractivity for the reverse channel. This error is bounded and
+tends to zero in probability uniformly over the finite labels,
+so the mean error tends to zero. This proves both comparison
+directions. $\square$
+
+**Corollary 966.2 (Exact collective success and common reverse deficiency).**
+For the family in Theorem 966.1, the uniform-prior success
+probability for identifying the label from the true output
+converges to $(\sum_r\sqrt{p_r})^2/m$. From the Sylvester output it
+converges to $1/m$. The deficiency from the true experiment to
+the Sylvester experiment tends to zero. The reverse deficiency
+converges to the strictly positive $d_\lambda$ characterized by
+
+$$
+\min_{q_r\ge0,\,\sum_r q_r=1}\sum_{r=0}^{m-1}
+                  \frac{p_r}{d_\lambda+q_r}=1 .
+\tag{966.2}
+$$
+
+At a trial radius $d>0$ the minimizing weights are
+$q_r=(c\sqrt{p_r}-d)_+$ with $c$ determined by their sum.
+In particular the solution requires only a scalar root and a
+probability normalization.
+
+*Proof.* Channel comparison in both directions transfers optimized
+bounded-loss risk, and deficiency satisfies the triangle inequality
+under channel composition. It therefore suffices to work with (966.1)
+and the constant experiment. Covariance under the diagonal unitary
+$V|r\rangle=\omega^r|r\rangle$ allows a covariant optimal POVM, by
+averaging any POVM over the cyclic group together with its labels.
+Its reference effect has diagonal $1/m$, and each entry has modulus
+at most $1/m$ by positivity. This gives the claimed success upper
+bound on $\psi_0$. The rank-one effect with all entries $1/m$
+and its translates form the Fourier basis measurement and attain
+the bound. A constant experiment has success $1/m$ and can
+be recovered by state preparation from any experiment.
+
+A channel from a constant experiment prepares one density for
+all labels. Symmetrizing that density under $V$ preserves or
+improves its worst radius by convexity and covariance. Its
+symmetrization is diagonal, with weights $q_r$. For a pure
+vector, the difference from a density has at most one positive
+eigenvalue, so its half-trace distance is the positive eigenvalue
+or zero. For $d>0$, the upper bound by $d$ is therefore equivalent to
+$|\psi_0\rangle\langle\psi_0|\preceq dI+\operatorname{diag}(q)$.
+Congruence by the inverse square root gives
+$\sum_r p_r/(d+q_r)\le1$. For a fixed $d$, differentiating the
+strictly convex objective over the simplex gives equal
+derivatives on occupied coordinates and the one-sided inequality
+on the others. These conditions are exactly
+$q_r=(c\sqrt{p_r}-d)_+$, and the normalization has a unique solution.
+The minimized value is continuous and strictly decreasing in $d$.
+Its limit at zero is $(\sum_r\sqrt{p_r})^2>1$ by
+Cauchy–Schwarz with equality at proportional square-root weights.
+At $d=1$ the minimized value is strictly below one, by using
+strictly positive weights. Thus (966.2) has a unique solution.
+This center realizes the reverse deficiency. $\square$
+
+## 追加锚（本行以下为增补区）
