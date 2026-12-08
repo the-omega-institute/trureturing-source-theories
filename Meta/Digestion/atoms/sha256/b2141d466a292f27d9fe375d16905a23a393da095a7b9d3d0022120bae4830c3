@@ -1,0 +1,73 @@
+## 458. Exact global decomposition on one-active-prefix occupation block algebras
+
+This append is based on Theory revision
+<code>4b076e62638806427e76296759b81d5bb6be1a1b</code>, including
+§§456–457 above. It proves the original global inequality on the entire
+one-active-prefix occupation block algebra, for arbitrary amplitudes and
+complex blocks. It also places the negative compression differences of
+§457 inside an exact nonnegative global decomposition.
+
+The model, original question and coefficient belong to Jinsong Wu,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Theorem 3.1 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1).
+The proof mechanism has existing Theory predecessors: the two-block
+Hölder comparison in
+[the rank-two volume, §37.1 and (38.7)](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#371-warm-comparison-and-entropy-integral),
+the physical conditional entropy identity of
+[Continuation IV, Lemma 246.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#246-the-physical-warm-classical-family-and-its-common-rotation),
+and especially the spectator-block Hölder and entropy-chain argument of
+[Continuation III, Theorem 145.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#145-the-sharp-fixed-difference-coefficient).
+Equation (456.25) is the immediate conditional-entropy predecessor.
+Here we retain every nonnegative remainder of that argument and use the
+true marginal of the perturbed state. No external priority claim is made.
+
+Use ordinary trace and natural logarithms. Fix $n=m+1$, $m\ge1$,
+finite half-biases $L,M_j\ge0$, any finite cap
+$\beta\ge2\max(L,M_1,\ldots,M_m)$, and arbitrary exchange signs.
+Thus the saturated cap of §457 and larger caps are both included.
+Retain the literal forward strings $J_i$, projections $Q_i$ and physical
+rates of (457.1)–(457.2), and set
+
+$$
+\begin{gathered}
+p\in(1,\infty),\quad p'=p/(p-1),\quad h=|2/p-1|,\quad
+r=1+h,\quad s=1-h,\quad c=pp'/2=2/(1-h^2),\\
+t=e^L,\quad v_j=e^{M_j},\quad
+d_{2K}=\frac{\operatorname{diag}(1,e^{2K})}{1+e^{2K}},\quad
+q_j(a)=\frac{v_j^{2a}}{1+v_j^2},\quad q_z=\prod_jq_j(z_j),\\
+D=d_{2L}\otimes\operatorname{diag}(q_z),\qquad
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}
+       {\beta\sinh(\beta/2)},\qquad \alpha_p^*(0)=\tfrac12.
+\end{gathered}
+\tag{458.1}
+$$
+
+In particular $r,s>0$ and $r+s=2$. For a positive root $X$ use exactly
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_i\frac c{1+a_i}
+\left[\operatorname{Tr}X^2\{Q_i+a_i(I-Q_i)\}
+-a_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^\ast
+-a_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^\ast\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-N_X\log N_X,
+\qquad N_X=\operatorname{Tr}X^2,\\
+\Phi(X)&=\mathcal E_p(X)-\alpha\mathcal U(X),\qquad
+\Delta_p(X^2/N_X)=\Phi(X)/N_X.
+\end{aligned}
+\tag{458.2}
+$$
+
+Here $a_1=t^{-2}$, $a_{j+1}=v_j^{-2}$, and $x\log x=0$ at $x=0$.
+Write $\mathcal E_K(A)$ for the single-mode energy in (458.2) at
+half-bias $K$, jump $e=|0\rangle\langle1|$, and rate $e^{-2K}$, and put
+
+$$
+\mathcal U_K(A)=\operatorname{Tr}A^2(\log A^2-\log d_{2K})
+-(\operatorname{Tr}A^2)\log\operatorname{Tr}A^2,
+\qquad \alpha_K=\alpha_p^*(2K).
+\tag{458.3}
+$$
+

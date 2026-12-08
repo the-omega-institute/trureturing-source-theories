@@ -1,0 +1,72 @@
+**Proposition 458.5 (conditional reduction for more active prefix modes).**
+For $k\ge1$ replace the active space by $(\mathbb C^2)^{\otimes k}$,
+put $X=\bigoplus_zA_z\succeq0$ with $2^k\times2^k$ blocks, and let
+$D_A$ be its physical product Gibbs reference. Write
+$\mathcal E_A$ for the true restricted signed prefix energy, with
+
+$$
+J_i^A=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad 1\le i\le k,\qquad
+W_j=\prod_{i\le k:\,\varepsilon_{i,k+j}=-1}Z_i.
+\tag{458.23}
+$$
+
+Define $\mathcal U_A$ against $D_A$ with its block mass subtraction.
+Use (458.4)–(458.6) for the suffix masses and replace $V_j$ in the
+edge energy by $W_j$. Then, without any assumption on the prefix
+inequality, one has the exact identity
+
+$$
+\begin{aligned}
+\Phi(X)={}&\sum_z[\mathcal E_A(A_z)-\alpha\mathcal U_A(A_z)]
++\sum_{j,u}[\mathscr C_{j,u}-\alpha_{M_j}\mathscr U_{j,u}]\\
+&+\sum_{j,u}\mathscr H_{j,u}
++\sum_{j,u}(\alpha_{M_j}-\alpha)\mathscr U_{j,u}
++\alpha N_X\mathfrak B(\mu).
+\end{aligned}
+\tag{458.24}
+$$
+
+All terms except the first sum are nonnegative. Hence the $k$-mode
+inequality $\mathcal E_A(A)\ge\alpha\mathcal U_A(A)$ for this actual
+restricted signed generator would imply the global inequality on
+the corresponding occupation block algebra.
+
+*Proof.* Prefix strings contain no suffix occupations, so their energy
+is exactly $\sum_z\mathcal E_A(A_z)$. Earlier suffix string factors
+cancel on each edge, leaving exactly $W_j$. The dimension-independent
+Hölder inequality (458.10), the scalar one-qubit inequality, and the
+direct-sum entropy calculation (458.11)–(458.12) give (458.24).
+No tensorization of the noncommuting prefix generator is assumed.
+For $k=1$ its first sum is nonnegative by Wu's proved theorem;
+for larger $k$ the required prefix inequality remains an explicit
+hypothesis unless independently established. $\square$
+
+The original external scope is important. Wu's Remark 3.15 asks for
+(3.54) on every positive invertible observable of every finite signed
+system, at every exponent, with $1\le\mu_i^4\le e^\beta$ and every
+sign choice. It states that this universal assertion would imply
+Conjecture 3.14, the exact hypercontractive-time criterion
+$e^{-2t}\le B_p(\beta)/B_r(\beta)$ for $1<p\le r<\infty$, where
+$B_a(\beta)=\sinh(\beta/(2a'))/\sinh(\beta/(2a))$ and
+$B_a(0)=a-1$. The original paper already proves the range
+$p\le2\le r$ and the tracial case. Its explicit caution that a
+one-qubit proof is insufficient for arbitrary signs is respected:
+Theorem 458.1 uses the additional occupation block structure, and
+Proposition 458.5 does not presume the missing $k$-mode input.
+The unrestricted same-side nontracial conjecture and all-observable
+inequality remain unsettled by this append.
+
+This section transcribes and checks the completed
+<code>../wu/runner/bf2b61290ffe1778827d351f/attempt-1/proof.txt</code>,
+against the pinned predecessors and the saved original Wu v1 excerpts.
+Those captures identify only v1 in the submission history as checked
+on 8 December 2026 UTC; no exhaustive literature search is asserted.
+The decomposition, strict star application and exact-family cold
+calculation are ordinary mathematical proofs derived from those inputs.
+Finite spectral replay in this publication attempt supplements the
+proofs; it is not a proof of their universal quantifiers. Codex prepared
+the append using the Theory volume template conventions. There is no
+claim of independent review, Lean/kernel verification, freezing or
+official acceptance.
+
