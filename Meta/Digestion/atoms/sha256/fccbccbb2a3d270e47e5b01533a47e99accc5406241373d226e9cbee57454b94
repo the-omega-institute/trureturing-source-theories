@@ -1,0 +1,52 @@
+**Theorem 1010.1 (The full balanced all-copy profile).** For every $0<a\le1/2$, every finite balanced flag law on the complex disk with its actual retained mean $u$ and finite loss $\Delta$ satisfies
+$$
+m_1\ge e^{-\Delta},
+\qquad
+D_N\le\sqrt{1-e^{-N\Delta}}\quad(N\ge1).
+\tag{1010.1}
+$$
+Both inequalities are strict at positive loss. The range of $a$ is sharp. For each fixed $1/2<a<1$ there are faithful real two-flag counterexamples to the all-copy profile with the exact retained mean.
+
+*Proof.* Rotate the retained mean so that $u\ge0$. The complex-to-real replacement of Theorem 1004.2 preserves the mean and both observables $\Delta,m_1$. On the resulting finite real support, use the vertices of the probability polytope with actual mean $u$. The loss and overlap moment are affine in the weights, hence the function $e^{-\Delta}-m_1$ is convex. It suffices to show it is nonpositive at one-point vertices and strictly negative at any two-point vertex. The one-point vertex at $u$ has $\Delta=0,m_1=1$.
+
+At a two-point vertex write $x<u<y$ and $w=(y-u)/(y-x)$ for the weight of $x$. If $u=0$, Theorem 1007.1 gives the strict conclusion. Suppose $u>0$ and $x+y\ge0$. Corollary 1008.2 gives the bound through the log Jensen inequality for the two conditional square roots $R_x,R_y$. That operator Jensen inequality is strict. Indeed the Hermitian difference $U=R_x-R_y$ is nonzero and satisfies
+$$
+\operatorname{Tr}[U(R_x+R_y)]=\operatorname{Tr}M_a(x)-\operatorname{Tr}M_a(y)=0.
+$$
+Since $R_x+R_y$ is positive definite, the difference is indefinite and therefore invertible in dimension two. Let $K=wR_x+(1-w)R_y$. For each $s>0$ the second resolvent identity gives
+$$
+\begin{aligned}
+&w(R_x+sI)^{-1}+(1-w)(R_y+sI)^{-1}-(K+sI)^{-1}\\
+&\quad=w(1-w)(K+sI)^{-1}
+ U\big[(1-w)(R_x+sI)^{-1}+w(R_y+sI)^{-1}\big]U(K+sI)^{-1}.
+\end{aligned}
+$$
+The right side is positive definite. Integrating it gives strict log Jensen in $\phi_a(u)$. The remaining steps of Theorem 1008.1 and Corollary 1008.2 preserve this strict comparison.
+
+Now suppose $x+y<0$ and $u>0$. Here $r_x=|x|>r_y=y>u$. Retain the total weights $w,1-w$ of those two radii. At each radius $r$ replace the conditional law by the pair $\{r,-r\}$ with probabilities $(1+u/r)/2$ and $(1-u/r)/2$. Both radii are less than one by faithfulness, and the probabilities are positive since $r>u$. The new experiment has the same actual mean $u$ and its conditional mean at each radius is $u$. In particular the covariance in (1008.4) vanishes. Write $\Delta_*,m_*$ for its observables. Corollary 1008.2 gives $m_*\ge e^{-\Delta_*}$.
+
+To compare the two experiments, write $c=\sqrt{a(1-a)}$, $\psi=\phi_a(u)$, and $d(t)=\sqrt{\det M_a(t)}=c\sqrt{1-t^2}$. At fixed radius, $f_a(t)=-\langle\psi,\log M_a(t)\psi\rangle$ is affine in $t$ with slope
+$$
+F(d)=-2c\psi_0\psi_1\,\frac{2\operatorname{atanh}\sqrt{1-4d^2}}{\sqrt{1-4d^2}}.
+\tag{1010.2}
+$$
+Indeed $\log M_a(t)=(\log d)I+\frac{2\operatorname{atanh}g}{g}(M_a(t)-I/2)$ for $g=\sqrt{1-4d^2}$, with the continuous value at $g=0$. The function $\operatorname{atanh}(g)/g$ increases in $g\in[0,1)$ by the representation $\int_0^1(1-g^2s^2)^{-1}ds$. Thus $F(d)$ increases strictly in $d$ when $u>0$, since then $\psi_0,\psi_1>0$. The square-root chart gives
+$$
+X_a(t,u)=\frac{[\psi_0(a+d)+c\psi_1t]^2}{a(1+2d)}.
+$$
+At fixed radius $t^2$ is constant. The affine slope of $X_a$ in $t$ is therefore
+$$
+S(d)=\frac{2c\psi_0\psi_1}{a}\frac{a+d}{1+2d}.
+\tag{1010.3}
+$$
+It is nondecreasing in $d$ for $a\le1/2$, because the derivative of the quotient is $(1-2a)/(1+2d)^2$.
+
+For either slope $C=F$ or $C=S$, the actual mean identity yields
+$$
+w C(d(x))(x-u)+(1-w)C(d(y))(y-u)
+=w(u-x)[C(d(y))-C(d(x))].
+$$
+Here $d(x)<d(y)$, so the right side is positive for $C=F$ and nonnegative for $C=S$. The radius replacement fixes the constant term of each affine observable and replaces its conditional first moment by $u$. Since the entropy baseline $f_a(u)$ is fixed, this gives $\Delta>\Delta_*$ and $m_1\ge m_*$. It follows that $m_1>e^{-\Delta}$.
+
+Every nonconstant finite real flag law has at least one nonconstant vertex with positive weight in any convex representation of its weights by vertices. Jensen for the convex function $e^{-\Delta}-m_1$ gives the strict inequality for that law. A nonconstant complex law stays nonconstant after the radius replacement of Theorem 1004.2. In fact a replaced flag supported only at the single coordinate $u$ must have radius $u$ and real part $u$, so it was already $u$. Positive loss entails a nonconstant law. Theorem 995.1 transfers the bound on $m_1$ to every $D_N$, and Theorem 1005.2 together with Theorem 995.1 gives the sharp upper endpoint for $a$. $\square$
+

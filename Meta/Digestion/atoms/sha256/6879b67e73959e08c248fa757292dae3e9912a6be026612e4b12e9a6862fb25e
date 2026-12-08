@@ -1,0 +1,4 @@
+## 1010. The sharp half-diagonal threshold for the full balanced profile
+
+Use the balanced pure retained-qubit flag chart of §999. Write $D_N=\frac12\|A^{\otimes N}-R^{\otimes N}\|_1$ for the actual ordinary-Petz half trace distance, and $m_1=\mathbb E|\langle\phi_a(u),\phi_a(z)\rangle|^2$.
+
