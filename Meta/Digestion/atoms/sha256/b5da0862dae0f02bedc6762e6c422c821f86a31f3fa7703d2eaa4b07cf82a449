@@ -1,0 +1,86 @@
+**Theorem 66.6 (Generic finite instantaneous observations).**
+Assume the same fixed graph and distinct pairs $(d_v,k_v)$.
+Let $I\subset(0,\infty)$ be a nonempty bounded open interval.
+For Lebesgue almost every tuple of $2n+1$ ages in $I$, the map
+
+$$
+g\longmapsto(f_g(t_1),\ldots,f_g(t_{2n+1}))
+\tag{66.31}
+$$
+
+is injective and immersive simultaneously for all $g\in\mathbb R^n$.
+On every compact ground box it is bi-Lipschitz onto its image.
+At any fixed ground vector, almost every tuple of $n$ ages in $I$
+has invertible sample derivative and hence gives local recovery.
+The exceptional set in this last assertion may depend on that vector.
+
+*Proof.* First the response is jointly real analytic in $(g,t)$
+for $t>0$. To see this directly, complexify $g$ near a real base
+point, shift its base generator to be nonnegative, and write the
+Dyson series over the normalized time simplex. Its $r$th term is
+bounded on compact subsets of $\operatorname{Re}t>0$ by a common
+constant times $|t|^r\|V\|^r/r!$. On the interior of the simplex
+the semigroup factors are holomorphic in $t$; its boundary has
+measure zero, and dominated integration gives weak holomorphy.
+The normal convergence and local bounds give joint holomorphy
+of the scalar pairing. Real restrictions prove the assertion.
+
+Here is an explicit incidence proof of the finite-age assertion.
+Let $P$ be a second-countable finite-dimensional parameter manifold
+of dimension $q$, and let $G(z,t)$ be real analytic with no
+identically zero time section. At any incident zero $G(z,t)=0$
+the order in $t$ is a finite integer $r\ge1$:
+$\partial_t^{r-1}G(z,t)=0$ and
+$\partial_t^rG(z,t)\ne0$. For $m$ simultaneous zero ages,
+partition the incidence set by their $m$ orders. For a fixed
+order tuple, at any point in this set the equations
+$\partial_{t_i}^{r_i-1}G(z,t_i)=0$, $1\le i\le m$,
+have an invertible diagonal time derivative matrix. The implicit
+function theorem represents their solution set locally as a
+$C^1$ graph of the $m$ ages over the $z$ variables.
+All incidence points of that order stratum in this neighborhood
+belong to that graph; lower derivative conditions need not be
+solved to obtain this inclusion. Second countability supplies a
+countable subcover for each stratum, and there are countably many
+order tuples. Thus the projection of the incidence set into $I^m$
+is contained in a countable union of local $C^1$ images of
+$q$-dimensional charts. Such images are Lebesgue null when $m>q$,
+by locally Lipschitz chart bounds.
+
+For injectivity take
+$P=\{(g,h)\in\mathbb R^{2n}:g\ne h\}$ and
+$G((g,h),t)=f_g(t)-f_h(t)$. Proposition 66.5 and analyticity
+ensure that no section vanishes identically on $I$; here $q=2n$.
+For immersion take $P=\mathbb R^n\times S^{n-1}$ and
+$G((g,\xi),t)=D_gf_g(t)\xi$; now $q=2n-1$, and again
+Proposition 66.5 excludes identically zero sections. For $n=1$
+the sphere is the two-point zero-dimensional manifold. With
+$m=2n+1$ both bad projections are null. Repeated ages also lie
+in a null set. This proves the simultaneous global assertions.
+
+For a fixed $g$, the $n$ scalar functions
+$t\mapsto\partial_{g_{v_j}}f_g(t)$ are linearly independent
+on $I$. Their evaluation vectors therefore span $\mathbb R^n$;
+otherwise a fixed nonzero vector orthogonal to their span would
+give a vanishing time section. Some $n$-age evaluation determinant
+is nonzero. That determinant is analytic on the connected open
+set $I^n$, so its zero set is null. The inverse function theorem
+gives the last local assertion.
+
+For the compact inverse estimate in (66.31), immersion makes
+the smallest singular value uniformly positive on the compact
+box. Uniform continuity of the derivative gives a common lower
+Lipschitz bound for sufficiently close ground pairs by Taylor
+expansion along their straight segments. For pairs separated by
+a fixed positive distance, the ratio of data distance to ground
+distance has a positive minimum by compactness and injectivity.
+A bounded derivative gives the forward Lipschitz bound. $\square$
+
+This generic design permits any prescribed positive interval,
+including intervals far from zero. Its $2n+1$ sufficient count
+is not an optimal count theorem for this graph family. Theorem
+66.1 proves the optimal count $n$ when sufficiently early ages
+are allowed, and adds their exact logarithmic stability cost.
+The general analytic finite-experiment mechanism in this companion
+is established prior art, as specified in §66.9.
+

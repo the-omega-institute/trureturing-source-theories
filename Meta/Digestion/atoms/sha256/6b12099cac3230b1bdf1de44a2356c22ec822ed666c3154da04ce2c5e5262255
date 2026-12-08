@@ -1,0 +1,55 @@
+**Theorem 66.1 (Exactly n deterministic early readings and their sharp inverse exponent).**
+Suppose the pairs $(d_v,k_v)$, $v\in U$, are pairwise distinct.
+Index $U$ in increasing lexicographic order, so $d_1\le\cdots\le d_n$,
+and, within each distance tie, $k_j$ strictly increases. Fix any
+numbers $0<a_1<\cdots<a_n$ and any full-dimensional compact box
+$C=\prod_{j=1}^n[\underline g_j,\overline g_j]\subset[0,\infty)^n$,
+with finite bounds and $\underline g_j<\overline g_j$.
+There exists $\varepsilon_0>0$, depending on this graph, box and
+chosen $a_i$, such that, for every $0<\varepsilon<\varepsilon_0$,
+each of the two maps
+
+$$
+F^{\mathrm I}_\varepsilon(g)
+   =(f_g(a_i\varepsilon))_{i=1}^n,
+\qquad
+F^{\mathrm C}_\varepsilon(g)
+   =(W_g(a_i\varepsilon))_{i=1}^n
+\tag{66.2}
+$$
+
+is a global bi-Lipschitz embedding of $C$ into $\mathbb R^n$.
+The ages are deterministic and independent of the unknown $g$.
+No numerical formula for $\varepsilon_0$ is asserted.
+For either modality $\nu\in\{\mathrm I,\mathrm C\}$, define the
+sharp inverse Euclidean Lipschitz constant by
+
+$$
+\mathcal L^\nu_\varepsilon
+ =\sup_{\substack{g,h\in C\\g\ne h}}
+ \frac{\|g-h\|_2}
+      {\|F^\nu_\varepsilon(g)-F^\nu_\varepsilon(h)\|_2}.
+\tag{66.3}
+$$
+
+Then both constants obey the exact limit
+
+$$
+\lim_{\varepsilon\downarrow0}
+ \varepsilon\log\mathcal L^\nu_\varepsilon
+ =\frac{d_1^2}{a_1}
+   +\sum_{j=2}^n\frac{d_j^2-d_{j-1}^2}{a_j}.
+\tag{66.4}
+$$
+
+Fewer than $n$ continuous real scalar coordinates cannot identify
+all grounds on $C$. Thus each separate design in (66.2) attains
+the minimal continuous scalar information count. The assertion
+does not require $2n$ readings by combining the modalities.
+
+We prove the theorem in §§66.2–66.5. Repeated distances are permitted;
+the hop condition supplies the additional polynomial separation.
+The limit describes small-age ill-conditioning on the fixed graph,
+not a uniform inverse constant across graphs or a small-noise
+minimax exponent of the kind in (63.17).
+

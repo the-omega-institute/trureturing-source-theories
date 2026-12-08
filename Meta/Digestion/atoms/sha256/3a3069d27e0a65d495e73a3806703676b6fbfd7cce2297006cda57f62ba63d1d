@@ -1,0 +1,35 @@
+### 66.1. Physical experiment and the sharp deterministic design
+
+Fix a finite connected labelled compact metric graph, allowing loops
+and parallel edges. Every edge has fixed length $\ell_e>0$,
+conductivity $c_e>0$ and density $\rho_e>0$, and every vertex has a
+fixed positive dynamic mass $m_v$. Use the Hilbert space, matching
+form domain and generator of (63.1)–(63.3), equivalently (65.1).
+Only the grounds at a specified set $U=\{v_1,\ldots,v_n\}$ of $n\ge1$
+distinct vertices are unknown. All other grounds are fixed, finite
+and nonnegative. Choose one observed vertex $o$, which may belong
+to $U$. With $b_v$ having vertex coordinate $1/m_v$ and zero
+elsewhere, the physical readings are
+
+$$
+\begin{aligned}
+f_g(t)&=K_g(t;o,o)=\langle b_o,e^{-tA_g}b_o\rangle,\
+W_g(t)&=\int_0^t f_g(u)\,du,\
+Z_g(s;v,w)&=\langle b_v,(A_g+s)^{-1}b_w\rangle
+             =(N_g(s)^{-1})_{vw}.
+\end{aligned}
+\tag{66.1}
+$$
+
+No mass normalization or finite-network heat replacement is made.
+In particular $K_g(0;v,w)=\delta_{vw}/m_v$, and every distributed
+interval mode remains in the experiment.
+
+Put $L_e=\ell_e\sqrt{\rho_e/c_e}$ and $\gamma_e=\sqrt{c_e\rho_e}$.
+For each vertex $v$, let $d_v$ be the minimum of $\sum_{e\in P}L_e$
+over paths from $o$ to $v$, and let $k_v$ be the fewest edges in
+any path attaining that minimum. Set $(d_o,k_o)=(0,0)$. Positive
+edge lengths imply that a shortest nontrivial path has no loop or
+repeated vertex, although there may be several such paths and
+parallel-edge choices.
+

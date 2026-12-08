@@ -1,0 +1,10 @@
+### 66.2. A uniform complex walk expansion with dynamic masses
+
+We use the complexified physical space. The square root is principal:
+for $\operatorname{Re}s>0$, write $z=\sqrt s$, so
+$|\arg z|<\pi/4$ and $\operatorname{Re}z\ge |s|^{1/2}/\sqrt2$.
+The estimates below are uniform throughout
+$\operatorname{Re}s\ge1$, $|s|\to\infty$, including vertical lines
+arbitrarily close in angle to the imaginary axis. No continuation
+to a larger resolvent sector is assumed.
+

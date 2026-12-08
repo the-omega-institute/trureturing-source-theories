@@ -1,0 +1,48 @@
+**Proposition 66.7 (Labelled all-time aliases on identical arms).**
+There is a fixed positive physical metric graph with two unknown
+grounds at vertices with the same $(d_v,k_v)$ such that distinct
+labelled ground vectors have identical observed heat at every
+positive age, and identical cumulative heat and self-impedance.
+
+*Proof.* Take a star observed at its center $o$, with two identical
+arms ending at $u$ and $v$. Give the arms equal positive length,
+conductivity and density, and their leaves equal positive dynamic
+masses. Fix the center mass and ground, and make any additional
+arms and grounds invariant under exchanging these two arms.
+The unitary $T$ that exchanges their edge functions and leaf
+coordinates preserves the physical Hilbert norm and matching
+form domain, fixes $b_o$, and satisfies
+
+$$
+T A_{(g_u,g_v)}T^{-1}=A_{(g_v,g_u)}.
+\tag{66.32}
+$$
+
+For any distinct finite nonnegative $g_u,g_v$, functional calculus
+therefore gives
+
+$$
+\begin{aligned}
+K_{(g_u,g_v)}(t;o,o)&=K_{(g_v,g_u)}(t;o,o),&&t>0,\
+W_{(g_u,g_v)}(t)&=W_{(g_v,g_u)}(t),&&t>0,\
+Z_{(g_u,g_v)}(s;o,o)&=Z_{(g_v,g_u)}(s;o,o),&&s>0.
+\end{aligned}
+\tag{66.33}
+$$
+
+The two unknown leaves both have $(d,k)=(L,1)$. The graph,
+every edge coefficient and every mass are unchanged; only the
+two labelled grounds are swapped. All grounds may be chosen
+strictly positive, and both vectors can lie in a common
+swap-invariant full-dimensional compact box. $\square$
+
+This is an actual all-time symmetry, not just a cancellation of
+the leading asymptotic determinant. Conversely, coincidence of
+some pairs does not by itself prove an alias: subleading path
+data can separate nonsymmetric configurations. The distance-and-hop
+condition is sufficient, and this section does not classify all
+graphs failing it. Unknown edges, unknown masses, changing topology,
+optimal port placement, constrained low-spectrum manifolds, and
+statistical precision for estimating the individual readings are
+separate problems.
+

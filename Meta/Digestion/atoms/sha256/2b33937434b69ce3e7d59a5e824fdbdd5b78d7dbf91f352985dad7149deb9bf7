@@ -1,0 +1,29 @@
+### 66.4. All sorted minors and all segment averages at once
+
+For a fixed modality, define positive constants $\beta_j$ and powers
+$q_j$ by
+
+$$
+\begin{array}{c|cc|cc}
+ &\beta_j^{\mathrm I}&q_j^{\mathrm I}
+ &\beta_j^{\mathrm C}&q_j^{\mathrm C}\\ \hline
+ d_j>0&B_j&5/2+2k_j&B_j/d_j^2&9/2+2k_j\\
+ v_j=o&m_o^{-2}&1&(2m_o^2)^{-1}&2
+\end{array}
+\tag{66.19}
+$$
+
+The second row occurs at most once, since only $o$ has distance
+zero. Within every positive-distance tie block the powers $q_j$
+are strictly increasing. For either modality the sign-reversed
+sample Jacobian $J_\varepsilon(g)=-DF_\varepsilon(g)$ satisfies
+
+$$
+(J_\varepsilon(g))_{ij}
+ =\beta_j a_i^{q_j}\varepsilon^{q_j}
+       e^{-d_j^2/(a_i\varepsilon)}(1+o(1)),
+\tag{66.20}
+$$
+
+with the error uniform in $g\in C$.
+

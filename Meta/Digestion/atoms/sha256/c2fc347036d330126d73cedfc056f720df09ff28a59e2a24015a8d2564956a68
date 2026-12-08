@@ -1,0 +1,76 @@
+**Theorem 67.1 (Deterministic and Gaussian minimax scales).** Take either
+of the two physical $n$-reading designs of §66. Let $\mathcal K$ be its
+fixed full-dimensional compact ground box and let $L_\epsilon$ be the
+sharp Euclidean inverse Lipschitz constant. In the experiment
+$Y=F_\epsilon(g)+Z$, measure error by the expected Euclidean distance
+to $g$. With $Z$ an adversarial vector of norm at most $\delta$, or
+a single isotropic Gaussian vector of standard deviation $\delta$,
+the minimax risk satisfies, for all sufficiently small $\epsilon>0$
+and every $\delta>0$,
+
+$$
+ c\min(1,\delta L_\epsilon)
+ \le \mathfrak R_\epsilon(\delta)
+ \le C\min(1,\delta L_\epsilon).
+\tag{67.1}
+$$
+
+The constants are positive and independent of $\delta,\epsilon$.
+Writing $B=d_1^2/a_1+\sum_{j=2}^n(d_j^2-d_{j-1}^2)/a_j$, if
+$\epsilon\log\delta_\epsilon\to-R$ with $R\in[0,\infty]$, then
+
+$$
+ \lim_{\epsilon\downarrow0}\epsilon\log \mathfrak R_\epsilon(\delta_\epsilon)
+ =-(R-B)_+.
+\tag{67.2}
+$$
+
+*Proof.* Each Jacobian minor and each segment-average minor in §66 has
+the same leading coefficient, sign and scale as the corresponding
+minor at any one interior point $g_0$. This follows from the sorted
+permutation expansion, including its nonzero determinants within
+equal-distance groups. Cofactor inversion therefore gives entrywise
+uniform relative convergence of the inverse segment-average and local
+Jacobian matrices to $J_\epsilon(g_0)^{-1}$, meaning that their
+entries are the corresponding entries of $J_\epsilon(g_0)^{-1}$
+times $1+o(1)$. All entries are nonzero for small $\epsilon$.
+In fixed dimension the operator-norm difference is
+$o(\|J_\epsilon(g_0)^{-1}\|)$, uniformly. Line integration and the
+actual directional derivative at $g_0$ give
+$L_\epsilon\sim\|J_\epsilon(g_0)^{-1}\|$.
+
+For the upper bound take a measurable least-residual fit in
+$\mathcal K$, which exists by compactness and the measurable maximum
+theorem. The data distance between the fit and $g$ is at most
+$2\|Z\|$, by the optimality of the fit and the triangle inequality.
+Thus the error is bounded by $2L_\epsilon\|Z\|$ and by the fixed
+diameter of $\mathcal K$. In the Gaussian case,
+$\mathbb E\|Z\|=\delta\mathbb E\|G\|$ for a standard $n$-dimensional
+Gaussian vector $G$.
+
+Put $r=\operatorname{dist}(g_0,\partial\mathcal K)>0$. Every point in
+the open data ball of radius $r/L_\epsilon$ about $F_\epsilon(g_0)$
+lies in the image of the interior. Indeed the image is compact, its
+interior-parameter image is open, and boundary-parameter images are
+at data distance at least $r/L_\epsilon$. A radial segment inside the
+ball cannot meet a first exit point. Pick a maximal absolute entry of
+$J_\epsilon(g_0)^{-1}$, which is at least
+$\|J_\epsilon(g_0)^{-1}\|/n$. Move along its data-coordinate direction
+for a distance $b=\min(\delta,r/(2L_\epsilon))$. The local inverse
+derivative of the corresponding parameter coordinate keeps the same
+sign and at least a fixed fraction of that entry along the entire
+segment, by the uniform cofactor comparisons. Integrating gives two
+parameters with separation at least $cL_\epsilon b$.
+
+Their midpoint data reply is admissible in the bounded-noise
+experiment, so the triangle inequality gives at least half their
+parameter separation for worst-case expected error. In the Gaussian
+experiment their observation laws have KL divergence
+$b^2/(2\delta^2)\le1/2$. Pinsker's inequality bounds total variation
+by $1/2$. The two-point loss bound, obtained by integrating the
+triangle inequality against the smaller of the two densities, gives
+at least one quarter of their separation as the maximum risk. This
+also holds for randomized estimates. The two physical parameters are
+fixed before any noise or private seed. Combining the bounds gives
+(67.1), and the inverse exponent of §66 then gives (67.2). $\square$
+

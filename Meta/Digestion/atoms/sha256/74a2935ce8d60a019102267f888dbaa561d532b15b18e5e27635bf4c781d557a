@@ -1,0 +1,129 @@
+**Lemma 66.3 (Uniform physical small-age derivative laws).**
+Define $D_v(t;g)=-\partial_{g_v}f_g(t)$ and
+$H_v(t;g)=-\partial_{g_v}W_g(t)$. For $d_v>0$, put
+
+$$
+p_v=\frac52+2k_v,\qquad
+B_v=\frac{C_v^2}{\sqrt{\pi d_v}\,d_v^{p_v}}.
+\tag{66.12}
+$$
+
+Then, uniformly on every compact ground box,
+
+$$
+\begin{aligned}
+D_v(t;g)&=B_vt^{p_v}e^{-d_v^2/t}(1+o(1)),\
+H_v(t;g)&=\frac{B_v}{d_v^2}t^{p_v+2}e^{-d_v^2/t}(1+o(1)),
+                         &&t\downarrow0.
+\end{aligned}
+\tag{66.13}
+$$
+
+At the observed vertex the corresponding laws are
+$D_o(t;g)=t/m_o^2\,(1+o(1))$ and
+$H_o(t;g)=t^2/(2m_o^2)\,(1+o(1))$.
+
+*Proof.* The bounded ground perturbation is
+$V_h=\sum_{v\in U}h_v\langle b_v,\,\cdot\,\rangle b_v$.
+Duhamel differentiation, with the physical normalization of
+(63.7)–(63.8), gives
+
+$$
+\begin{aligned}
+D_v(t;g)&=\int_0^t K_g(t-u;o,v)K_g(u;v,o)\,du,\
+\int_0^\infty e^{-st}D_v(t;g)\,dt&=Z_g(s;o,v)^2,\
+H_v(t;g)&=\int_0^tD_v(u;g)\,du.
+\end{aligned}
+\tag{66.14}
+$$
+
+These are derivatives in a ground parameter, not time derivatives.
+The first integral is continuous and of at most exponential order,
+uniformly on compact ground sets, including signed ones. For
+nonnegative grounds the generator is nonnegative; a compact signed
+family has a common finite lower bound by bounded perturbation.
+For real $g$ the spectral semigroup is holomorphic in the actual
+time sector $|\arg t|<\pi/2$, with the usual uniform bounds on
+compact subsets or closed smaller sectors after a common shift.
+Only positive real time is needed in the saddle calculation.
+
+Fix $d=d_v>0$, $k=k_v$ and let $x=d/t$, $s_0=x^2$.
+For sufficiently small $t$, this line lies to the right of the
+common spectral growth bound. By (66.5), the Fourier transform of
+the continuous causal function $e^{-s_0t}D_v(t;g)$ is integrable.
+Fourier inversion gives the genuine absolutely convergent Bromwich
+integral
+
+$$
+D_v(t;g)=\frac1{2\pi}\int_{\mathbb R}
+          e^{(x^2+iy)t}Z_g(x^2+iy;o,v)^2\,dy.
+\tag{66.15}
+$$
+
+It inverts the actual distributed-edge heat derivative. Set
+$y=x^{3/2}u$. For each fixed $u$,
+
+$$
+\sqrt{x^2+ix^{3/2}u}
+ =x+\frac{i\sqrt x\,u}{2}+\frac{u^2}{8}
+       +O(x^{-1/2}|u|^3).
+\tag{66.16}
+$$
+
+The imaginary linear term in $-2d\sqrt s$ cancels $iyt$.
+After taking out $C_v^2x^{-5/2-2k}e^{-d^2/t}$, including
+the factor $dy=x^{3/2}du$, the integrand tends to
+$e^{-du^2/4}/(2\pi)$, uniformly in $g$ for each bounded $u$.
+
+For a global domination, set
+$r=|y|/x^2$ and
+$\Phi(r)=\sqrt{(\sqrt{1+r^2}+1)/2}-1$.
+There is a constant $c>0$ such that
+$\Phi(r)\ge cr^2$ on $[0,1]$ and
+$\Phi(r)\ge c\sqrt r$ on $[1,\infty)$: the quotient limits
+at zero and infinity are positive, and the intervening quotients
+are continuous and positive. Since
+$\operatorname{Re}\sqrt{x^2+iy}-x=x\Phi(r)$, for $x\ge1$ this yields
+
+$$
+\operatorname{Re}\sqrt{x^2+ix^{3/2}u}-x
+ \ge\begin{cases}
+ c u^2,& |y|\le x^2,\\
+ c\sqrt{|u|},& |y|\ge x^2.
+ \end{cases}
+\tag{66.17}
+$$
+
+In the second case the direct bound is
+$cx^{3/4}\sqrt{|u|}$, which is stronger. The normalized
+polynomial factor has modulus
+$|(s/x^2)^{-2-k}|\le1$. The complex relative error in (66.5)
+is bounded uniformly on the entire line, tending to zero as
+$x\to\infty$. Thus a constant times
+$e^{-c_d u^2}+e^{-c_d\sqrt{|u|}}$ is an integrable majorant,
+independent of $g$ and large $x$. Uniform dominated convergence
+in (66.15) proves
+
+$$
+D_v(t;g)\sim C_v^2x^{-5/2-2k}e^{-d^2/t}
+       \frac1{2\pi}\int_{\mathbb R}e^{-du^2/4}\,du
+ =\frac{C_v^2}{\sqrt{\pi d}}
+       (t/d)^{5/2+2k}e^{-d^2/t}.
+\tag{66.18}
+$$
+
+This supplies both the actual density law and its constant;
+a logarithmic Tauberian law for a cumulative reading alone would
+not supply this step.
+
+Integration of the uniform equivalent uses
+$\int_0^t u^p e^{-d^2/u}\,du\sim t^{p+2}e^{-d^2/t}/d^2$,
+obtained by substituting $y=d^2/u$ in the exponential tail.
+It proves the second line of (66.13). For $v=o$, strong continuity
+on the finite-dimensional vertex range gives
+$K_g(u;o,o)\to1/m_o$ uniformly in $g$ as $u\downarrow0$.
+Uniformity follows from a compact parameter covering and the
+bounded-perturbation norm estimate, with a common exponential
+factor for signed grounds. Substitute $u=t\theta$ in (66.14)
+and integrate; this gives both asserted root laws. $\square$
+

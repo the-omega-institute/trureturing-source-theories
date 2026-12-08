@@ -1,0 +1,39 @@
+**Proposition 66.5 (Fixed-graph all-time uniqueness).**
+Under the distance-and-hop hypothesis of Theorem 66.1, the full
+scalar curve $f_g(t)$, $t>0$, identifies $g$ globally and its
+parameter differential has zero kernel at every $g$. Both statements
+hold on all of $\mathbb R^n$ if signed grounds are admitted as
+bounded perturbations. Equality on any nonempty open positive-age
+interval already implies equality of the grounds.
+
+*Proof.* For signed grounds the operator remains self-adjoint and
+bounded below. For every fixed pair of ground vectors and sufficiently
+large real $s$, inverse-matrix differentiation and the resolvent
+identity give
+
+$$
+\begin{aligned}
+Z_g(s;o,o)-Z_h(s;o,o)
+ &=\sum_{v\in U}(h_v-g_v)Z_g(s;o,v)Z_h(s;v,o),\
+\partial_{g_v}Z_g(s;o,o)&=-Z_g(s;o,v)^2.
+\end{aligned}
+\tag{66.30}
+$$
+
+If $g\ne h$, choose the unique lexicographically smallest
+$(d_v,k_v)$ with $h_v-g_v\ne0$. By Lemma 66.2 its term has
+leading factor
+$(h_v-g_v)C_v^2s^{-2-k_v}e^{-2d_v\sqrt s}$.
+Any term with greater distance is exponentially smaller, and any
+term with the same distance and larger hop count is smaller by a
+power of $s$. The combination is therefore nonzero. The identical
+argument applied to $\sum_v\xi_vZ_g(s;o,v)^2$ proves that it
+cannot vanish identically for any nonzero real $\xi$.
+
+The physical Laplace identity and (66.14), justified to the right
+of the relevant common lower spectral bound, transfer these two
+conclusions to the full heat curve and its parameter differential.
+Finally, $f_g$ is real analytic for $t>0$, by spectral semigroup
+holomorphy. Equality on an open age interval extends to all positive
+ages by the identity theorem, and then (66.30) applies. $\square$
+

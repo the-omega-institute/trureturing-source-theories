@@ -1,0 +1,76 @@
+### 66.9. Sources, prior art and the verification boundary
+
+The owner-designated mathematical inputs, both dated 9 December
+2026, are <code>instantaneous-sharp-heat-design-owner-proof.txt</code>
+and <code>fixed-graph-heat-recovery-owner-proof.txt</code>, in
+<code>fixed-graph-finite-recovery-and-petz-20261209</code>.
+Their respective SHA-256 values are
+<code>195055c23f4f8754d04cb67356e2062e38dfcb885d32c886c84cb64e648efa03</code>
+and
+<code>2538e0f17224c0d12995766ede44b324f2d6407078553719eb5f9a4d9e843588</code>.
+The first supplies the exact-$n$ instantaneous and cumulative
+design, uniform complex walk estimate, saddle constant and tie-block
+argument; the second, parts A–B, supplies all-time and generic-age
+recovery, and part C supplies the cofactor identities used here.
+These contributions are attributed to those owner sources. The
+publication worker independently rederived their arguments and
+expanded the proofs; editorial verification is not a separate
+priority claim.
+
+At the requested Theory pin
+<code>d42439ed92d0bada49df62728e95d8b5a697595a</code>, the original
+volume containing §§63–64 has Git blob
+<code>f29ff7aaced16ca77c92128e62f776fc53571883</code> and SHA-256
+<code>f5547502aa6cddd089549781635467e0119a96701da78c29b7e177f391102773</code>.
+The present continuation containing §65 has blob
+<code>225c05c6c653ac5e61dbfe291034d8e97cf955fe</code> and SHA-256
+<code>2eab578ccb22fe163a7297c4771edeb608e16bcd4a9c4c5264cd93a51cf629d3</code>.
+The citations above refer to those exact versions. In particular,
+(63.1)–(63.3) supply the dynamic-mass physical normalization,
+(63.7)–(63.8) the actual heat derivative, Theorem 63.2 the
+all-vertex scalar-count benchmark, Theorem 63.6 its calibrated-path
+one-port result, and Proposition 63.8 its all-time endpoint boundary.
+Theorem 64.1 is the existential one-port finite-design alias;
+Theorem 65.1 extends that existential result to full partial-port
+matrices. Its short-support and absolutely convergent Bromwich
+methods are antecedents for the analytic setting, while Theorem
+65.7 gives the complementary local fixed-interval example.
+
+The primary-source comparisons are as follows. A checked abstract
+is identified as such; conclusions from an unexamined full text
+are not attributed to it.
+
+| Source and checked version | Exact role and limits |
+| --- | --- |
+| [E. D. Sontag, *For differential equations with r parameters, 2r+1 experiments are enough for identification*, arXiv:math/0111135v2](https://arxiv.org/abs/math/0111135v2), §§1.1–1.2, Theorems 1–2, Remark 1.2 and §2 | <code>literature-attested</code>: for analytic response maps on a finite-dimensional parameter space, generic full-measure sets of $2r+1$ experiments distinguish all distinguishable parameter pairs. The no-input example explicitly treats experiments differing only in the final observation time; Remark 1.2 includes that time as an experiment coordinate. Thus identification by finitely many sampled times and its generic $2n+1$ mechanism are prior art. This is finite-time sampling of continuous evolution, not a theorem about an arbitrary discrete-time recurrence. The abstract-response Theorem 2 is the relevant comparison for an infinite-dimensional PDE with finitely many parameters; no finite-dimensional state assumption is imposed on this heat operator by analogy. Theorem 66.6 also proves immersion and compact inverse bounds directly. Sontag's general-class sharpness of $2r+1$ does not assert sharpness for this graph family. |
+| [S. Avdonin and J. Bell, *Determining a distributed conductance parameter for a neuronal cable model defined on a tree graph*, Inverse Problems and Imaging 9 (2015), 645–659](https://doi.org/10.3934/ipi.2015.9.645), official publisher abstract | <code>literature-attested</code>: a pre-existing metric-tree diffusion inverse problem, with unique reconstruction of a spatially distributed conductance parameter by the boundary control method. The checked abstract establishes this PDE identification context; it is not evidence for the exact-$n$ one-port dynamic-mass Robin heat-age theorem or its sharp cost here. |
+| [S. Avdonin, P. Kurasov and M. Nowaczyk, *Inverse problems for quantum trees II: Recovering matching conditions for star graphs*, Inverse Problems and Imaging 4 (2010), 579–598](https://doi.org/10.3934/ipi.2010.4.579), official publisher abstract | <code>literature-attested</code>: recovery of a star-graph Schrödinger operator, including its central matching conditions, from the Titchmarsh–Weyl matrix or dynamical response, even a specified reduced principal block. Such full response data differ from $n$ scalar heat ages and from the positive dynamic vertex masses used here. |
+| [S. Avdonin, V. Mikhaylov and K. Nurtazina, *On inverse dynamical and spectral problems for the wave and Schrödinger equations on finite trees. The leaf peeling method*, arXiv:2505.07466v1](https://arxiv.org/html/2505.07466v1), introduction and §2, (2.1)–(2.12) | <code>literature-attested</code>: tree inverse PDE context with edge-only Hilbert space, continuity and internal Kirchhoff conditions, Dirichlet spectral data and a prescribed-value-to-derivative dynamical response. These hypotheses and observations are kept distinct from this fixed-coefficient Robin current-to-temperature heat experiment. |
+| [O. Post, *Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3, Example 3.10, Remark 3.11 and §4 | <code>literature-attested</code>: metric-graph operators and exact edge/discrete spectral correspondence in their specified edge-only setting. The vertex space in that construction is not a substitute for the positive dynamic masses in (63.1). Its spectral and index results do not supply this finite-age inverse theorem. |
+| Theorems 66.1 and 66.6, Lemmas 66.2–66.4 and Propositions 66.5 and 66.7 | <code>repo-derived</code>: the owner-source fixed-graph recovery results and their proofs as given in this section, with the generic identification framework credited to Sontag. Bounded perturbation calculus, Fourier inversion, Rolle's theorem, rearrangement, cofactor inversion and invariance of domain are standard tools. No <code>suspected-novel</code> priority classification or exhaustive literature claim is made. |
+
+**Production and review provenance.** The local writing context is
+<code>skills/theory-volume-template/SKILL.md</code> with its
+<code>APPEND.md</code> append discipline. One Codex publication
+worker read the owner sources and exact pinned Theory objects,
+checked retained primary originals and official publisher pages,
+rederived the analytic proofs, and prepared this append serially.
+There was no delegated proof or review seat, blind cross-model
+comparison, sshx review, or external referee. Independence means
+checking the supplied reasoning, not independent authorship of its
+results or model-diverse consensus. The separate source-evidence
+artifact records the exact bytes, hashes and retrieval references.
+
+**Verification boundary.** The mathematical check covers the
+right-half-plane relative error, loop and parallel-edge handling,
+addition of shortest-path ties, actual-time saddle inversion and
+its Gaussian constant, uniform integration to cumulative heat,
+all simultaneous segment averages and their sorted tie-block
+minors, the sharp cofactor maximization, the dimension obstruction,
+complete-curve separation, the generic incidence argument and the
+exact branch-permutation alias. A separate finite exact-rational
+cross-check covers 840 cofactor and sorted-assignment cases for
+$1\le n\le7$, including ties; the general identities are proved
+in (66.28)–(66.29), rather than inferred from these cases.
+The arguments in this section are ordinary analytic proofs.
+
