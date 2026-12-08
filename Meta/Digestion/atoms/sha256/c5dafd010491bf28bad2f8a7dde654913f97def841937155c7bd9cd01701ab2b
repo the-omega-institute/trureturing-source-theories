@@ -1,0 +1,59 @@
+**Corollary 446.3 (actual reduced weight and exact Gibbs entropy).**
+Under Theorem 446.2 the actual $\sigma=\rho_F$ has eventually simple top eigenvalue.
+With $z=1-\lambda_{\max}(\sigma)$, $Q=\sum_Fq_j$ and $z_F=1-\prod_F(1+q_j)^{-1}$,
+
+$$
+z=Q+o(\sqrt{ab})=z_F+o(\sqrt{ab}),\qquad S(\sigma)=S(D_F)+o(\beta\sqrt{ab}),\qquad
+S(D_F)=\sum_F\left[\frac{t_jq_j}{1+q_j}+\log(1+q_j)\right].
+\tag{446.18}
+$$
+
+**Proof.** Use the actual empty-prefix rerun. Then $M=\sigma_L$ has trace $z=O(b)$, and the active ranges are one dimensional.
+Equation (446.17) gives $\ell_0=o(a)$ and $\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)=o(a)$.
+The derivative bound and Cauchy–Schwarz in (445.38) give
+$\sum_{\mathcal C}|\ell_j-q_j|\le[C(z+Q)\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)]^{1/2}=o(\sqrt{ab})$;
+multiplication by $t_j\le\beta$ gives the corresponding $o(\beta\sqrt{ab})$ bound.
+The omitted Gibbs masses sum to $O(a/\beta)$, while $z_F=Q+O(b^2)$ and $b^2=o(a)\le o(\sqrt{ab})$, proving the weight assertion.
+
+For entropy let $\mathcal P$ pinch onto the active ranges and their complement, and set $M_0=\Pi_0M\Pi_0$, $L_{\rm pin}=D(M\Vert\mathcal PM)$.
+Since $N$ is block diagonal and now $D=1$, its exact relative-entropy chain identity is
+
+$$
+\mathcal D(M\Vert N)=L_{\rm pin}+\sum_{\mathcal C}q_jf(\ell_j/q_j)+\mathcal D(M_0\Vert u_0\Pi_0)=o(\beta a).
+\tag{446.19}
+$$
+
+Every summand is nonnegative; the last is taken on the residual range.
+Thus both the pinching and scalar corrections are $o(\beta a)$, with all compression debts retained in deriving coercivity.
+Use exactly the normalization in (445.39), rather than an $O(b)$ approximation:
+
+$$
+S(\sigma)=\sum_{\mathcal C}[t_j\ell_j+q_j-q_jf(\ell_j/q_j)]
++\ell_0+S(M_0)-L_{\rm pin}+O(b^2).
+\tag{446.20}
+$$
+
+Here $S(M_0)=-\operatorname{Tr}M_0\log M_0\le\ell_0\log(d_F/\ell_0)$, so $\ell_0+S(M_0)=o(\beta a)$, also at zero mass.
+The exact physical Gibbs formula in (446.18), namely (445.36), has expansion (445.41):
+$S(D_F)=\sum_F(t_jq_j+q_j)+O((1+\beta)b^2)$.
+Its remainder is $o(\beta a)$ and the nonactive summands total $O(a)$.
+Subtracting from (446.20) and using the weighted mass bound proves the entropy assertion.
+In particular the physical $\sum_Fq_j$ normalization is retained, and no auxiliary $u_0$ replaces it. $\square$
+
+**Endpoint example and scope.**
+Take empty prefix, three suffix sites, fixed $p$, arbitrary literal signs, and $t_1=t_2=\mu\beta/2$, $t_3=\beta$.
+Put $q=e^{-\mu\beta/2}$, $Q_\beta=e^{-\beta}$, $\mathcal Z=(1+q)^2(1+Q_\beta)$, and use the exact physical Gibbs density $\rho=d_{t_1}\otimes d_{t_2}\otimes d_\beta$.
+Every $E_i$ and $\Delta$ is exactly zero. Its high line is $|111\rangle$ and its active single-flip lines are $|011\rangle,|101\rangle$, up to signs.
+The residual low block contains $|001\rangle$ with mass $q^2/\mathcal Z$, so $\ell_0/a\ge1/(A_\beta\mathcal Z)$ stays bounded away from zero.
+In fact here $\ell_0/a\to1/2$ for $p=2$ and $\ell_0/a\to1$ for fixed $p\ne2$; the other residual masses are $o(a)$.
+For either physical pair $(r,s)$ the low-low transition $|011\rangle\to|001\rangle$ contributes exactly
+$q^s(q^2/\mathcal Z)^r(q/\mathcal Z)^s=q^2/\mathcal Z$.
+Thus an $o(a)$ free remainder with a positive residual-debt coefficient fails at this endpoint already at Gibbs.
+This limits the single-flip truncation: physical double flips and their normalization cancellations must be retained to proceed farther.
+It is not a counterexample to the reset, which is exact at Gibbs; no optimal physical threshold, including the one-active-site case, is claimed.
+
+The new proof replaces (445.26) and the separate entropy payments (445.27)–(445.32), while preserving the exact functional (445.14), expansion (445.21), true-cap argument (445.29), reset identity (445.34) and actual comparisons (445.35)–(445.41).
+The proof has been checked against those pinned identities, including singular states, empty active set, empty prefix, repeated powers at $\theta=1/2$ and subexponentially collapsing $D$.
+This supplement records the analytic proof and the exact Gibbs example.
+The full finite-temperature signed Wu positivity problem and its associated time condition remain outstanding.
+

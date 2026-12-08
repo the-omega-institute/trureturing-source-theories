@@ -1619,3 +1619,372 @@ band constant $\kappa_*$. The full finite-temperature signed Wu positivity
 problem and associated time condition remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 446. A quadratic mixed remainder and every fixed fast slope above $\mu/2$
+
+This append uses §445 of Theory VII at revision 84512e41320a005bab0ef86a57c2313c35bf60d3.
+The mixed-trace estimate uses the actual high spectral root and the displaced occupation fields from the physical deficit. Independent Codex CLI review supplied the quadratic mixed estimate and the Gibbs endpoint example.
+The physical functional and sharp coefficient retain §445's attribution to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, Remark 3.15, (3.54)–(3.55), [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The extension below is repo-derived. All earlier manuscript bytes, numbering, authorship and source licenses are preserved.
+
+**Lemma 446.1 (sharp leading logarithm for one faithful reference).**
+Fix $0<\epsilon\le1/2$, let $\theta\in[\epsilon,1-\epsilon]$, and take $A\ge0$, $N>0$ on the same finite-dimensional space.
+Use $0\log0=0$ and define the unnormalized quantities
+
+$$
+\begin{aligned}
+\mathcal D(A\Vert N)&=\operatorname{Tr}A(\log A-\log N)-\operatorname{Tr}A+\operatorname{Tr}N,\\
+\mathcal G_\theta(A,N)&=\operatorname{Tr}A+\operatorname{Tr}N-\operatorname{Tr}A^\theta N^{1-\theta}-\operatorname{Tr}A^{1-\theta}N^\theta.
+\end{aligned}
+\tag{446.1}
+$$
+
+Both are nonnegative. If $\|A\|/\lambda_{\min}(N)\le e^{H_\beta}$, $0\le H_\beta=O(\beta)$ and $\beta\to\infty$, then
+$\mathcal D(A\Vert N)\le[H_\beta+O_\epsilon(1+\log\beta)]\mathcal G_\theta(A,N)$.
+The error constant may also depend on the fixed bound for $H_\beta/\beta$; the leading coefficient of $H_\beta$ is one.
+
+**Proof.** Put $f(x)=x\log x-x+1$, $f(0)=1$, and $\phi_\theta(x)=(x^\theta-1)(x^{1-\theta}-1)$.
+The scalar bound underlying (445.28) gives $f(x)\le C_\epsilon[1+\log_+x]\phi_\theta(x)$.
+Indeed the ratio is uniformly bounded on $[0,2]$, with limits $1$ at zero and $[2\theta(1-\theta)]^{-1}$ at one; for $x\ge2$, $\phi_\theta(x)\ge(1-2^{-\epsilon})^2x$.
+On $0\le x\le B_\beta=\beta^{2/\epsilon}$ this costs $O_\epsilon(1+\log\beta)$.
+For $B_\beta\le x\le e^{H_\beta}$, $\phi_\theta(x)=x(1-x^{-\theta})(1-x^{-(1-\theta)})\ge x(1-\beta^{-2})^2$ and $f(x)\le x\log x\le H_\beta x$.
+Thus the ratio on the entire interval is at most $H_\beta+O_\epsilon(1+\log\beta)$.
+Diagonalize $A$ and $N$ separately and sum this scalar inequality at $x=a_u/n_v$ with weights $n_v|\langle u,v\rangle|^2$.
+The sums are exactly (446.1), proving the assertion also for singular $A$ and unequal traces.
+For scalar $x\to\infty$, $f(x)/\phi_\theta(x)\sim\log x$ uniformly in the stated exponents, so the leading constant is sharp. $\square$
+
+**Theorem 446.2 (true signed prefix reset with a quadratic scale condition).**
+Fix finite qubit dimensions and $K\Subset(1,\infty)$. Use ordinary trace and natural logarithms.
+Let $S=\{1,\ldots,k\}$ be an initial prefix, possibly empty, and $F$ its nonempty suffix.
+Keep exactly the literal signs, Gibbs densities and physical normalization of (445.12)–(445.14):
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z_l=\operatorname{diag}(1,-1)_l,\quad
+J_i=\left(\prod_{l<i:\,\varepsilon_{li}=-1}Z_l\right)e_i,\quad Q_i=J_iJ_i^*,\quad \varepsilon_{li}\in\{-1,1\},\\
+p\in K,\quad\theta=1/p,\quad\mu=\min(\theta,1-\theta),\quad c_p=[2\theta(1-\theta)]^{-1},\\
+0\le t_i\le T=o(\beta)\ (i\in S),\qquad 0\le t_j\le\beta\ (j\in F),\qquad\beta=\max_Ft_j\to\infty,\\
+q_i=e^{-t_i},\quad d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t}),\quad
+D=\bigotimes_Sd_{t_i},\quad D_F=\bigotimes_Fd_{t_j},\quad L=\|\log D\|,\\
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\quad b=\max\{a,\max_Fq_j\},\quad R=b/a,\quad
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},\quad\alpha=c_pg/\beta.
+\end{gathered}
+\tag{446.2}
+$$
+
+For empty $S$, set $D=1$ and $L=0$. Replace the narrow-band condition of §445 by
+
+$$
+\log(1/b)\ge\lambda_0\beta\quad\text{eventually for some fixed }\lambda_0>0,
+\qquad e^{(1-2\mu)L}b^2=o(a).
+\tag{446.3}
+$$
+
+The second condition already implies the first for compact $K$; the first is displayed to identify the bootstrap input.
+For every density $\rho$, of any rank, retain both physical mixed terms:
+
+$$
+\begin{aligned}
+w_i&=\operatorname{Tr}\rho Q_i,\quad
+M_i=\operatorname{Tr}\rho^{1-\theta}J_i\rho^\theta J_i^*,\quad
+M'_i=\operatorname{Tr}\rho^\theta J_i\rho^{1-\theta}J_i^*,\\
+E_i(\rho)&=\frac{c_p}{1+q_i}[w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i],\\
+E_S&=\sum_SE_i(\rho),\qquad \Delta=\sum_iE_i(\rho)-\alpha D(\rho\Vert D\otimes D_F).
+\end{aligned}
+\tag{446.4}
+$$
+
+Factor the actual jumps as $J_j=P_j^S\otimes J_j^F$, and define $\Delta_F(\sigma)=\sum_FE_j^F(\sigma)-\alpha D(\sigma\Vert D_F)$ with these literal reduced jumps and the same actual $\beta,g,\alpha$.
+If $\Delta\le\eta_\beta a$, $\eta_\beta\to0$, then the actual $\sigma=\rho_F$ and $T_S\rho=D\otimes\sigma$ satisfy
+
+$$
+\begin{gathered}
+E_S=o(a),\quad D_s:=D(\rho_S\Vert D)=o(\beta a),\quad I:=I(S:F)_\rho=o(\beta a),\\
+H_F:=\sum_F[E_j(\rho)-E_j(T_S\rho)]=o(a),\quad
+\Delta=o(a),\quad\Delta_F(\sigma)=o(a),\quad\mathfrak R_S:=\Delta-\Delta_F(\sigma)=o(a),\\
+\sigma\longrightarrow|1\cdots1\rangle\langle1\cdots1|\quad\text{in trace norm}.
+\end{gathered}
+\tag{446.5}
+$$
+
+In particular every fixed $\delta>0$ and finite $B$ admit $t_{\min}\ge(\mu/2+\delta)\beta-B$.
+For $p=2$ the exponential factor in (446.3) is one. In this case $t_{\min}-\beta/4\to+\infty$ suffices for any independent $T=o(\beta)$.
+The assertions are sequentially uniform for fixed dimensions, compact $K$ and the stated scale assumptions, all literal signs and all ranks.
+
+**Proof.** Choose $\epsilon>0$ with $\theta,1-\theta,\mu\ge\epsilon$ on $K$.
+Then $A_\beta=ae^{\mu\beta}\in[1,2]$, $L\le k(T+\log2)=o(\beta)$, and (446.3) implies
+$b^2=o(a)$, $be^L\to0$ and $\beta b\to0$.
+Conversely $e^{(1-2\mu)L}b^2=o(a)$ implies $b^2\le2e^{-\epsilon\beta}$ eventually, hence the first condition with, for example, $\lambda_0=\epsilon/3$.
+For the stated fixed-slope consequence,
+
+$$
+\frac{e^{(1-2\mu)L}b^2}{a}\le e^{(1-2\mu)L}\bigl(a+e^{2B}e^{-2\delta\beta}\bigr)\longrightarrow0.
+\tag{446.6}
+$$
+
+No additional relation to $T=o(\beta)$ is used. On the branch $b=e^{-t_{\min}}$, the quadratic condition is equivalently
+$2t_{\min}-\mu\beta-(1-2\mu)L\to+\infty$, since $\log A_\beta$ is bounded.
+
+Use the exact prefix estimates (445.20). Write $X=\sqrt\rho$, $G=\sqrt D$,
+$V=\operatorname{Tr}_S[(G\otimes I)X]\ge0$, $h=\|X-G\otimes V\|_2^2\le E_S$, $b_0=\operatorname{Tr}V^2=1-h$, $\tau=V^2/b_0$,
+and $H(A)=\operatorname{Tr}A[\log A-\log(D\otimes I)]$.
+The exact expansion (445.21), with $v_j=\beta-t_j$ and $d_j=v_j/\beta$, is
+
+$$
+\begin{aligned}
+\Delta&=E_S-\alpha H(\rho)+\sum_FR_j,\\
+R_j/c_p&=\left[gd_j+1-g-\frac{2q_j}{1+q_j}\right]w_j
++\frac{q_j}{1+q_j}-\frac g\beta\log(1+q_j)
+-\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\quad
+1-g=\frac{a-2e^{-\beta}}{1-e^{-\beta}}\ge0.
+\end{aligned}
+\tag{446.7}
+$$
+
+Here $d_j$ denotes a scalar field, not $d_t$. The source Young bound is $R_j\ge cd_jw_j-Cq_j(1+d_j^{-N})$ for $d_j>0$.
+For $d_j\ge1/4$ its error is $O(b)$; for $d_j<1/4$, $v_j\ge1$, it is $O(e^{-3\beta/4}(1+\beta^N))=o(a)$.
+For $v_j\le1$, (446.7) instead gives $R_j=c_pgd_jw_j+O(a)$.
+Together with $H(\rho)\le b_0\log b_0-b_0S(\tau)+(3+L)h$ and $\alpha(3+L)=o(1)$, this proves exactly the bootstrap (445.22).
+Entropy inversion uses $\log(1/b)\ge\lambda_0\beta$: first $z_\tau=1-\lambda_{\max}(\tau)\le C\beta b$, then $S(\tau)\ge z_\tau\log(1/z_\tau)$ gives $z_\tau=O(b)$.
+Thus (445.23)–(445.24), whose cutoff needs only $be^L\to0$, give, with $P=|\xi\rangle\langle\xi|$, $v=\lambda_{\max}(V)$ and $d_S=2^k$,
+
+$$
+\begin{gathered}
+E_S+h+\sum_Fd_jw_j=O(b),\quad \|X-G\otimes P\|_2=O(\sqrt b),\\
+\rho=\rho_H+M,\quad M=\rho_L,\quad \ell=\operatorname{Tr}M\le Cb,\quad \|M\|\le Cb,\quad
+\lambda_{\min}^+(\rho_H)\ge e^{-L}/9,\\
+\|\sqrt{\rho_H}-vG\otimes P\|_2^2\le4h,\qquad
+H(\rho_H)\le4(3+L)h+(1-\ell)\log(1-\ell).
+\end{gathered}
+\tag{446.8}
+$$
+
+Here $\rho_H$ consists of the largest $d_S$ eigenvalues. The rank approximation and the common root cutoff in (445.24) establish these estimates without the old small-$\kappa$ restriction.
+Keep its high-mass normalization: $-(g/\beta)(1-\ell)\log(1-\ell)\ge(g/\beta)\ell-O(b^2/\beta)$.
+
+Take the unchanged active set $\mathcal C=\{j:t_j\le\mu\beta+\log\beta\}$.
+On it $d_j\ge1/3$, $w_j=O(b)$, $a/(2\beta)\le q_j\le b$; off it $q_j\le a/\beta$.
+Project $\xi$ onto its occupied active bits and normalize to $\widetilde\xi$; for empty $\mathcal C$ use $\widetilde\xi=\xi$.
+As in (445.25), put
+
+$$
+\begin{gathered}
+\zeta_j=J_j^F\widetilde\xi,\quad W_ju=u\otimes\zeta_j,\quad \Pi_j=W_jW_j^*,\quad
+\Pi_A=\sum_{\mathcal C}\Pi_j,\quad\Pi_0=I-\Pi_A,\quad\Gamma=I_S\otimes|\widetilde\xi\rangle\langle\widetilde\xi|,\\
+\ell_j=\operatorname{Tr}M\Pi_j,\quad \ell_0=\operatorname{Tr}M\Pi_0,\quad
+f_j=w_j-\ell_j\ge\operatorname{Tr}\rho_HQ_j\ge0,\qquad Z=E_S+\sum_{\mathcal C}f_j=O(b).
+\end{gathered}
+\tag{446.9}
+$$
+
+The $\zeta_j$ are orthonormal, with just their own active bit empty, and $\Pi_j\le Q_j$.
+The reverse triangle inequality in (446.8) gives $|v-\sqrt{1-\ell}|\le2\sqrt h$.
+Consequently $\|\sqrt{\rho_H}-\sqrt{1-\ell}G\otimes P\|_2\le4\sqrt h$.
+Applying $Q_j$ gives $(1-\ell)\langle\xi,Q_j^F\xi\rangle\le C(\operatorname{Tr}\rho_HQ_j+h)$.
+Summing over the finite active set proves $\|\widetilde\xi-\xi\|^2\le CZ$.
+With $B_H=(1-\ell)D\otimes|\widetilde\xi\rangle\langle\widetilde\xi|$ and $P_L=I-\operatorname{supp}\rho_H$, including zero low eigenvalues, it follows that
+
+$$
+\|\sqrt{\rho_H}-\sqrt{B_H}\|_2^2\le CZ,\quad
+\|\rho_H-B_H\|_2\le C\sqrt Z,\quad
+\operatorname{Tr}\Gamma P_L\le Ce^LZ.
+\tag{446.10}
+$$
+
+For the last bound use $P_L\sqrt{\rho_H}=0$ and $B_H\ge(1-\ell)e^{-L}\Gamma$.
+
+We now replace (445.26). For each active $j$ and each pair $(r,s)=(1-\theta,\theta),(\theta,1-\theta)$, with multiplicity, split the trace into high-left, low-high and low-low terms.
+The combined high-left term is at most $Ce^{sL}\operatorname{Tr}\rho_HQ_j$, because $\rho_H^r\le9^se^{sL}\rho_H$ and $\rho^s\le I$.
+After its coefficient $q_j^s$ it is at most $C(be^L)^sf_j=o(1)f_j$.
+The spectra of $\sqrt{\rho_H}$ and $\sqrt{B_H}$ lie in
+$\{0\}\cup[e^{-L/2}/3,1]$ eventually.
+On this union the divided differences of $x^{2s}$, including a zero
+endpoint, are at most $C e^{(1/2-s)_+L}$ uniformly in the two exponents.
+This follows from the mean value theorem for positive inputs and the
+quotient $x^{2s-1}$ when the other input is zero.
+Expanding in the two root eigenbases and using (446.10) gives
+$\|\rho_H^s-B_H^s\|_2\le C e^{(1/2-s)_+L}\sqrt Z$.
+The literal prefix sign commutes with $D$, so
+$J_jB_H^sJ_j^*=(1-\ell)^sW_jD^sW_j^*$.
+Since $\operatorname{Tr}M^r\le Cb^r$, the weighted replacement error is at
+most $Cb e^{(1/2-s)_+L}\sqrt Z$. Young's inequality bounds it by
+$\nu Z+C_\nu e^{(1-2\mu)L}b^2$ for any fixed $\nu>0$ because $s\ge\mu$.
+The model factor $(1-\ell)^s\le1$ may be dropped in this upper bound.
+
+For the low-low term the exact signed geometry is $\Pi_AJ_j=\Pi_AJ_j\Gamma$, hence $J_j=\Pi_0J_j+\Pi_AJ_j\Gamma$.
+Indeed $\Pi_iJ_j=0$ for $i\ne j$, and $(J_j^F)^*\zeta_j=\widetilde\xi$; prefix signs act unitarily within the prefix.
+Split the squared norm $\|M^{r/2}J_jM^{s/2}\|_2^2$ using this identity.
+Compression concavity gives $\operatorname{Tr}\Pi_0M^r\le C\ell_0^r$, while $M^s\le Cb^sP_L$.
+Using also $\|M^r\|\le Cb^r$ and (446.10), the result, before and after weighting, is
+
+$$
+\begin{aligned}
+\operatorname{Tr}M^rJ_jM^sJ_j^*&\le Cb^s\ell_0^r+Cb\operatorname{Tr}\Gamma P_L,\\
+q_j^s\operatorname{Tr}M^rJ_jM^sJ_j^*&\le Cb^{2s}\ell_0^{1-s}+Ce^Lb^{1+s}Z
+\le\nu\ell_0+C_\nu b^2+o(1)Z.
+\end{aligned}
+\tag{446.11}
+$$
+
+Young's inequality has free exponent exactly $2$, uniformly for $s\in[\epsilon,1-\epsilon]$.
+Combining all three pieces proves the required stronger estimate
+
+$$
+q_j^s\operatorname{Tr}\rho^rJ_j\rho^sJ_j^*
+\le q_j^s\operatorname{Tr}(W_j^*M^rW_j)D^s
++\nu(Z+\ell_0)+o(1)Z+C_\nu e^{(1-2\mu)L}b^2.
+\tag{446.12}
+$$
+
+The finite sum over sites and both powers permits any desired small total $\nu$.
+At $\theta=1/2$ the identical terms occur twice throughout; no sum over a set of distinct exponents is intended.
+
+Introduce one faithful analytic reference, without changing any physical Gibbs factor:
+$u_0=a/(2\beta)$, $t_0=\log(1/u_0)$, $\widehat D=D\otimes I_F$, and
+
+$$
+N=\sum_{\mathcal C}q_jW_jDW_j^*+N_0,\quad N_0=u_0\widehat D\Pi_0,\quad
+n_0=\operatorname{Tr}N_0=u_0(d_F-|\mathcal C|)=O(a/\beta),\quad
+\lambda_{\min}(N)\ge u_0e^{-L}.
+\tag{446.13}
+$$
+
+All $\Pi_j$ commute with $\widehat D$. Set $A_j=W_j^*MW_j$ and define the actual combined low debt
+
+$$
+\begin{aligned}
+G_j&=\ell_j+q_j-\sum_{(r,s)}q_j^s\operatorname{Tr}(W_j^*M^rW_j)D^s
+=\Phi_\theta(\ell_j,q_j)+B_j+C_j\ge0,\\
+\mathcal T&=\ell_0+\sum_{\mathcal C}G_j.
+\end{aligned}
+\tag{446.14}
+$$
+
+Here $\Phi_\theta(x,y)=(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})$ and $B_j,C_j$ are exactly the two affinity and compression debts of (445.25).
+For clarity they are the sums of $q_j^s[\ell_j^r-\operatorname{Tr}A_j^rD^s]$ and $q_j^s\operatorname{Tr}[A_j^r-W_j^*M^rW_j]D^s$, respectively.
+Hölder and compression concavity prove their nonnegativity, including zero masses.
+Orthogonality of the reference blocks and nonnegativity of the residual mixed traces give $\mathcal G_\theta(M,N)\le\mathcal T+n_0$.
+Lemma 446.1 applies with $H_\beta=\log(C\beta R)+L=O(\beta)$, taking $C\ge1$ large enough also for $M=0$.
+As $L=o(\beta)$, $\kappa_\beta=\log R/\beta\le\mu\le1/2$, and $n_0=O(a/\beta)$, it yields
+
+$$
+\frac g\beta\mathcal D(M\Vert N)\le[\kappa_\beta+o(1)]\mathcal T+o(a),\qquad
+t_0/\beta=\mu+o(1),\quad\mu-\kappa_\beta=\log(1/b)/\beta+O(1/\beta).
+\tag{446.15}
+$$
+
+The exact block logarithm gives the affine identity
+$H(M)=\mathcal D(M\Vert N)+\ell-\operatorname{Tr}N-\sum_{\mathcal C}t_j\ell_j-t_0\ell_0$.
+Combine it with (446.7), (446.8) and (446.12), using spectral orthogonality to add $H(\rho_H)$ and $H(M)$.
+Remove denominators only from negative mixed terms; the other denominator errors are $O(b^2)$.
+Keep $(1-g)w_j$, and use $[gd_j+1-g]\ell_j+(gt_j/\beta)\ell_j=\ell_j$.
+The linear high normalization $g\ell/\beta$ cancels the affine $-g\ell/\beta$ exactly up to $O(b^2/\beta)$.
+With $\mathcal F=\sum_{\mathcal C}[gd_j+1-g]f_j$, this proves
+
+$$
+\begin{aligned}
+\Delta/c_p\ge{}&[1-4\alpha(3+L)]E_S/c_p+\mathcal F+(\mathcal T-\ell_0)
++(gt_0/\beta)\ell_0-(g/\beta)\mathcal D(M\Vert N)\\
+&+(g/\beta)[\operatorname{Tr}N-\sum_{\mathcal C}\log(1+q_j)]
++\sum_{F\setminus\mathcal C}R_j/c_p-\nu(Z+\ell_0)-o(1)Z-C_\nu e^{(1-2\mu)L}b^2.
+\end{aligned}
+\tag{446.16}
+$$
+
+The square bracket is nonnegative since $\log(1+q_j)\le q_j$.
+There is no discarded $b/\beta$ term, separate pinching payment, or second relative-entropy payment.
+By (446.15) the coefficients left on $\mathcal T-\ell_0$ and $\ell_0$ are at least $1-\kappa_\beta-o(1)$ and $\lambda_0-o(1)$.
+Also $\mathcal F\ge c\sum_{\mathcal C}f_j$, so it absorbs the errors proportional to $Z$.
+
+For the remaining sites refine any subsequence so the active set is fixed and each true offset $v_j$ either tends to zero ($N_0^{\rm cap}$) or stays above some fixed $\delta_v>0$ ($N_+$).
+On $N_+$ the source Young errors are $O(a/\beta)$ for $d_j\ge1/4$ and otherwise $O(e^{-3\beta/4}[1+(\beta/\delta_v)^N])=o(a)$.
+Hence $R_j\ge cd_jw_j-o(a)$.
+On $N_0^{\rm cap}$ the root approximation and uniform power continuity give $M_j,M'_j=|\langle\xi,J_j^F\xi\rangle|^2+o(1)$.
+The exact prefix factor is $\operatorname{Tr}D^{1-\theta}P_j^SD^\theta(P_j^S)^*=1$.
+Here $(1-g)/a\to1$, $q_j/a\to0$, and $(q_j^\theta+q_j^{1-\theta})/a\to1$.
+With $w_j^\xi=\langle\xi,Q_j^F\xi\rangle$, two-sector Cauchy–Schwarz gives $|\langle\xi,J_j^F\xi\rangle|^2\le w_j^\xi(1-w_j^\xi)$.
+Thus exactly as in (445.29), including every actual cap site $t_j=\beta$, $R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a)$.
+Choosing $\nu$ small in (446.16) now gives
+
+$$
+\Delta\ge c\left[E_S+\sum_{\mathcal C}f_j+\mathcal T+
+\sum_{N_+}d_jw_j+\sum_{N_0^{\rm cap}}\{d_jw_j+a(w_j^\xi)^2\}\right]
+-Ce^{(1-2\mu)L}b^2-o(a).
+\tag{446.17}
+$$
+
+The upper deficit and (446.3) force every displayed nonnegative debt to be $o(a)$ and $\Delta=o(a)$; (446.15) also gives $\mathcal D(M\Vert N)=o(\beta a)$.
+Active $w_j=O(b)\to0$; on $N_+$ the bootstrap gives $w_j\le C\beta b/\delta_v\to0$; on $N_0^{\rm cap}$, (446.17) gives $w_j^\xi\to0$.
+Since $w_j-w_j^\xi=o(1)$, summing the empty-bit projections proves $P\to|1\cdots1\rangle\langle1\cdots1|$.
+The root approximation and partial trace give the asserted actual marginal limit. Every subsequence has the refinement used above, so the conclusions hold globally.
+
+It remains to identify the actual reset. Prefix Pauli twirling and concavity of each directed mixed trace give $H_F\ge0$, as in (445.34).
+Each Pauli conjugates the literal prefix sign only by a scalar sign; its mixed factor on both $I_S/d_S$ and $D$ is exactly one.
+The exact identity (445.34) is $\mathfrak R_S=E_S-\alpha(D_s+I)+H_F$.
+The bounds (445.20) give $D_s\le C(1+T)E_S=o(\beta a)$ and $I\le E_S[\log(1/E_S)+C]=o(\beta a)$.
+For the latter write $E_S=au$, $u\to0$, and use $\log(1/a)=O(\beta)$ and $u\log(1/u)\to0$.
+Consequently $\Delta_F(\sigma)\le\Delta+\alpha(D_s+I)=o(a)$.
+Rerun the proved lower-bound argument on this actual $\sigma$ with empty prefix, $D=1$, $h=L=0$, retaining the same physical $\beta,g,\alpha,D_F$.
+Its scale condition holds since $b^2=o(a)$; it gives $\Delta_F\ge-o(a)$ and hence $\Delta_F=o(a)$.
+The exact reset identity then gives $\mathfrak R_S=o(a)$ and $H_F=o(a)$, completing (446.5). $\square$
+
+**Corollary 446.3 (actual reduced weight and exact Gibbs entropy).**
+Under Theorem 446.2 the actual $\sigma=\rho_F$ has eventually simple top eigenvalue.
+With $z=1-\lambda_{\max}(\sigma)$, $Q=\sum_Fq_j$ and $z_F=1-\prod_F(1+q_j)^{-1}$,
+
+$$
+z=Q+o(\sqrt{ab})=z_F+o(\sqrt{ab}),\qquad S(\sigma)=S(D_F)+o(\beta\sqrt{ab}),\qquad
+S(D_F)=\sum_F\left[\frac{t_jq_j}{1+q_j}+\log(1+q_j)\right].
+\tag{446.18}
+$$
+
+**Proof.** Use the actual empty-prefix rerun. Then $M=\sigma_L$ has trace $z=O(b)$, and the active ranges are one dimensional.
+Equation (446.17) gives $\ell_0=o(a)$ and $\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)=o(a)$.
+The derivative bound and Cauchy–Schwarz in (445.38) give
+$\sum_{\mathcal C}|\ell_j-q_j|\le[C(z+Q)\sum_{\mathcal C}\Phi_\theta(\ell_j,q_j)]^{1/2}=o(\sqrt{ab})$;
+multiplication by $t_j\le\beta$ gives the corresponding $o(\beta\sqrt{ab})$ bound.
+The omitted Gibbs masses sum to $O(a/\beta)$, while $z_F=Q+O(b^2)$ and $b^2=o(a)\le o(\sqrt{ab})$, proving the weight assertion.
+
+For entropy let $\mathcal P$ pinch onto the active ranges and their complement, and set $M_0=\Pi_0M\Pi_0$, $L_{\rm pin}=D(M\Vert\mathcal PM)$.
+Since $N$ is block diagonal and now $D=1$, its exact relative-entropy chain identity is
+
+$$
+\mathcal D(M\Vert N)=L_{\rm pin}+\sum_{\mathcal C}q_jf(\ell_j/q_j)+\mathcal D(M_0\Vert u_0\Pi_0)=o(\beta a).
+\tag{446.19}
+$$
+
+Every summand is nonnegative; the last is taken on the residual range.
+Thus both the pinching and scalar corrections are $o(\beta a)$, with all compression debts retained in deriving coercivity.
+Use exactly the normalization in (445.39), rather than an $O(b)$ approximation:
+
+$$
+S(\sigma)=\sum_{\mathcal C}[t_j\ell_j+q_j-q_jf(\ell_j/q_j)]
++\ell_0+S(M_0)-L_{\rm pin}+O(b^2).
+\tag{446.20}
+$$
+
+Here $S(M_0)=-\operatorname{Tr}M_0\log M_0\le\ell_0\log(d_F/\ell_0)$, so $\ell_0+S(M_0)=o(\beta a)$, also at zero mass.
+The exact physical Gibbs formula in (446.18), namely (445.36), has expansion (445.41):
+$S(D_F)=\sum_F(t_jq_j+q_j)+O((1+\beta)b^2)$.
+Its remainder is $o(\beta a)$ and the nonactive summands total $O(a)$.
+Subtracting from (446.20) and using the weighted mass bound proves the entropy assertion.
+In particular the physical $\sum_Fq_j$ normalization is retained, and no auxiliary $u_0$ replaces it. $\square$
+
+**Endpoint example and scope.**
+Take empty prefix, three suffix sites, fixed $p$, arbitrary literal signs, and $t_1=t_2=\mu\beta/2$, $t_3=\beta$.
+Put $q=e^{-\mu\beta/2}$, $Q_\beta=e^{-\beta}$, $\mathcal Z=(1+q)^2(1+Q_\beta)$, and use the exact physical Gibbs density $\rho=d_{t_1}\otimes d_{t_2}\otimes d_\beta$.
+Every $E_i$ and $\Delta$ is exactly zero. Its high line is $|111\rangle$ and its active single-flip lines are $|011\rangle,|101\rangle$, up to signs.
+The residual low block contains $|001\rangle$ with mass $q^2/\mathcal Z$, so $\ell_0/a\ge1/(A_\beta\mathcal Z)$ stays bounded away from zero.
+In fact here $\ell_0/a\to1/2$ for $p=2$ and $\ell_0/a\to1$ for fixed $p\ne2$; the other residual masses are $o(a)$.
+For either physical pair $(r,s)$ the low-low transition $|011\rangle\to|001\rangle$ contributes exactly
+$q^s(q^2/\mathcal Z)^r(q/\mathcal Z)^s=q^2/\mathcal Z$.
+Thus an $o(a)$ free remainder with a positive residual-debt coefficient fails at this endpoint already at Gibbs.
+This limits the single-flip truncation: physical double flips and their normalization cancellations must be retained to proceed farther.
+It is not a counterexample to the reset, which is exact at Gibbs; no optimal physical threshold, including the one-active-site case, is claimed.
+
+The new proof replaces (445.26) and the separate entropy payments (445.27)–(445.32), while preserving the exact functional (445.14), expansion (445.21), true-cap argument (445.29), reset identity (445.34) and actual comparisons (445.35)–(445.41).
+The proof has been checked against those pinned identities, including singular states, empty active set, empty prefix, repeated powers at $\theta=1/2$ and subexponentially collapsing $D$.
+This supplement records the analytic proof and the exact Gibbs example.
+The full finite-temperature signed Wu positivity problem and its associated time condition remain outstanding.
+
+## 追加锚（本行以下为增补区）
