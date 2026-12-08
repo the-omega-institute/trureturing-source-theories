@@ -1,0 +1,6 @@
+## 929. Grouped spectral compression for the full coherent reference
+
+The reference text for this section is Continuation XII at Theory revision `fbf69fb85f4265b7a91e42271899fd040b86842a`. We use the supported ordinary amplitude estimate proved within §909, the Gibbs cross-root estimate of Theorem 913.1, the degree estimate in §921, and the physical factor algebra and affinity transport of §§926–927. The amplitude estimate in the proof of §909 applies to an arbitrary supported pair with compact faithful retained source marginal, through the auxiliary mass-one-half construction given there. Its use here requires that estimate alone. The sharp single-main-flag theorem in §909 has its own additional hypotheses. The spectral grouping below supplies the missing estimate for the unrestricted reference class identified after Proposition 927.4.
+
+All spaces are finite dimensional. All logarithms are natural. Norms are unnormalized. Retained operators are lifted by the environmental identity. An environmental dimension includes every erasure flag.
+

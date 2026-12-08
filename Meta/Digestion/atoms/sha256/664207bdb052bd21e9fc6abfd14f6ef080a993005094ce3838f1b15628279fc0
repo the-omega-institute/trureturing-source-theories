@@ -1,0 +1,23 @@
+**Corollary 929.2 (Strict score transfer and common finite-copy comparison).** Under Theorem 929.1, put $a_j=C(j^{-1/2}+r^{1/4})$. For each label with $\Delta>0$ and $\|A-R\|_1/\sqrt\Delta>a_j$, one has $\Delta'>0$ and
+$$
+ \frac{\|A'-R'\|_1}{\sqrt{\Delta'}}
+ \ge\frac{\|A-R\|_1}{\sqrt\Delta}-a_j.
+ \tag{929.36}
+$$
+For every fixed $q\ge0$ and $\eta>0$, a squared score at least $q+\eta$ transfers to a squared score strictly above $q+\eta/2$, by first fixing $j$ and then taking $r,s$ small. The dimension bound is (929.4) for the fixed source family. For every integer $k\ge1$, the source and actual-return experiments, separately or together as labels, admit the common channels $\mathcal C^{\otimes k}$ and $\mathcal J^{\otimes k}$ in both directions with normalized trace error at most
+$$
+ \sqrt{1-\big(1-C(r+j^{-2})\big)_+^{2k}}.
+ \tag{929.37}
+$$
+
+*Proof.* Isometric decoding preserves the compressed trace norm. The residual estimate makes $A'-R'$ nonzero under the strict hypothesis. Petz equality excludes $\Delta'=0$. The triangle inequality and $\sqrt{\Delta'}\le\sqrt\Delta$ then prove (929.36). Choose $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$, and choose $j,r$ so that $a_j<a$.
+
+For the decoded direction, tensor multiplicativity of root fidelity and the bound $\tfrac12\|\rho-\sigma\|_1\le\sqrt{1-\mathsf F(\rho,\sigma)^2}$ give (929.37) from (929.6), after one common enlargement of $C$. In the compressed direction sources are mapped exactly. Every compressed reference is block diagonal between kept space and erasure flag, so its positive square root and its actual Petz return have the same block structure. Compression after decoding fixes such a return. Fidelity monotonicity therefore gives
+$$
+ \mathsf F(\mathcal C(R),R')
+ \ge\mathsf F(R,\mathcal J(R')).
+$$
+Tensoring proves (929.37) in this direction as well. All channels are common to every label in the fixed family. $\square$
+
+The scope is the full coherent reference with bounded main environmental dimension and the explicit source condition (929.3). Environmentally block diagonal sources satisfy this condition with $L=0$. Proposition 927.4 retains its exact individual-column counterexample. The grouped estimate (929.28) uses the two rational sets and the adapted soft basis. Proposition 928.1 retains its dependence on unbounded main rank for isometric decoding. The present conclusions compare actual physical residuals through environmental CPTP compression and an isometric decoder, with the stated bounded-main and fixed-family hypotheses.
+
