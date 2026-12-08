@@ -1,0 +1,178 @@
+**Theorem 458.1 (global decomposition with the true suffix marginal).**
+Let $X=\bigoplus_{z\in\{0,1\}^m}A_z\ne0$ with arbitrary complex
+Hermitian $2\times2$ blocks $A_z\succeq0$. Equivalently,
+$X\in M_2\otimes\operatorname{Diag}(\{0,1\}^m)$ in suffix-block order.
+Define
+
+$$
+n_z=\operatorname{Tr}A_z^2,\quad b_z=\sqrt{n_z},\quad
+N_X=\sum_zn_z,\quad \mu_z=n_z/N_X,\quad
+\sigma_z=A_z^2/n_z\quad(n_z>0).
+\tag{458.4}
+$$
+
+The actual marginal of $\rho=X^2/N_X$ is
+$\operatorname{Tr}_1\rho=\operatorname{diag}(\mu)$.
+For an edge $(j,u)$, with endpoints $z_0=(u,j=0)$ and $z_1=(u,j=1)$,
+write $A_a=A_{z_a}$, $n_a=n_{z_a}$, $a=v_j^{-2}$, and
+$V_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$. Define its actual
+energy, scalar comparison and Hölder excess by
+
+$$
+\begin{aligned}
+\mathscr E_{j,u}&=\frac c{1+a}\left[n_0+an_1
+-a^{r/2}\operatorname{Tr}A_0^sV_jA_1^rV_j^\ast
+-a^{s/2}\operatorname{Tr}A_0^rV_jA_1^sV_j^\ast\right],\\
+\mathscr C_{j,u}&=\frac c{1+a}\left[n_0+an_1
+-a^{r/2}n_0^{s/2}n_1^{r/2}
+-a^{s/2}n_0^{r/2}n_1^{s/2}\right],\\
+\mathscr H_{j,u}&=\mathscr E_{j,u}-\mathscr C_{j,u},\\
+\mathscr U_{j,u}&=\sum_{a=0}^1 n_a
+ \log\frac{n_a}{(n_0+n_1)q_j(a)}.
+\end{aligned}
+\tag{458.5}
+$$
+
+A zero-mass row contributes zero. Let $H_\mu$ be Shannon entropy and
+retain the dual total correlation
+
+$$
+\mathfrak B(\mu)=H_\mu(Z_1,\ldots,Z_m)
+-\sum_jH_\mu(Z_j\mid Z_{-j})
+=\sum_jH_\mu(Z_{-j})-(m-1)H_\mu(Z_1,\ldots,Z_m)\ge0.
+\tag{458.6}
+$$
+
+Set $g_z=\mathcal E_L(A_z)-\alpha_L\mathcal U_L(A_z)$ and
+$g_{j,u}=\mathscr C_{j,u}-\alpha_{M_j}\mathscr U_{j,u}$.
+Then the following is an exact identity, with every summand nonnegative:
+
+$$
+\boxed{\begin{aligned}
+\Phi(X)={}&\sum_zg_z+\sum_{j,u}g_{j,u}+\sum_{j,u}\mathscr H_{j,u}\\
+&+(\alpha_L-\alpha)\sum_z\mathcal U_L(A_z)
++\sum_{j,u}(\alpha_{M_j}-\alpha)\mathscr U_{j,u}
++\alpha N_X\mathfrak B(\mu).
+\end{aligned}}
+\tag{458.7}
+$$
+
+Consequently, for all the data in (458.1), including all semidefinite
+block endpoints,
+
+$$
+\begin{aligned}
+\Delta_p(\rho)\ge{}&\alpha\mathfrak B(\mu)
++\frac1{N_X}\sum_{j,u}\mathscr H_{j,u}
++(\alpha_L-\alpha)\sum_z\mu_zD_{\rm rel}(\sigma_z\Vert d_{2L})\\
+&+\sum_{j,u}(\alpha_{M_j}-\alpha)\mu(u)
+ D_{\rm rel}(\mu_j(\cdot\mid u)\Vert q_j)\ge0.
+\end{aligned}
+\tag{458.8}
+$$
+
+Zero-mass conditional terms are understood as zero. The zero root has
+$\Phi(0)=0$, without defining a normalized state.
+
+*Proof.* Wu's proved one-qubit Theorem 3.1, after reversing the two
+occupation labels, gives
+$\mathcal E_K(A)\ge\alpha_K\mathcal U_K(A)$.
+The positive-root change of variables is
+$x=d_{2K}^{-1/(2p)}A^{2/p}d_{2K}^{-1/(2p)}$; a scalar normalization
+cancels by degree-two homogeneity. The two mixed powers are exchanged
+when $2/p-1$ changes sign. Continuity of positive powers and
+$x^2\log x^2$ extends the assertion from $A>0$ to $A\succeq0$.
+The reference remains faithful. No signed many-mode inequality is used.
+
+For $K>0$ the exact coefficient is
+
+$$
+\alpha_K=\frac{pp'}{2K\{\coth(K/p)+\coth(K/p')\}}.
+\tag{458.9}
+$$
+
+For each $b>0$, the derivative of $K\coth(bK)$ is positive, since
+$\sinh(2bK)>2bK$. Thus $\alpha_K$ decreases with $K$, and
+$\alpha_L,\alpha_{M_j}\ge\alpha_p^*(\beta)=\alpha$.
+The continuous value at $K=0$ is $1/2$. This also proves the required
+ordering when some or all actual biases or the cap vanish.
+
+The prefix jump is $e\otimes I$, so its energy is
+$\sum_z\mathcal E_L(A_z)$. On a suffix edge, all earlier suffix
+occupation signs are scalars and cancel with their adjoints. The
+remaining prefix string is exactly $V_j$. Functional calculus on the
+blocks therefore gives the first line of (458.5), with the actual
+rates and no spectator multiplicity omitted.
+
+For any positive matrices $A,B$, any unitary $V$, and $r+s=2$ with
+$r,s>0$, Hölder gives
+
+$$
+0\le\operatorname{Tr}A^sVB^rV^\ast
+\le(\operatorname{Tr}A^2)^{s/2}(\operatorname{Tr}B^2)^{r/2}.
+\tag{458.10}
+$$
+
+For completeness, diagonalize $A$ and $VBV^\ast$, with eigenvalues
+$\lambda_i,\eta_k$. The squared overlaps $P_{ik}$ have every row and
+column sum one. Scalar Hölder on the finite measure $P_{ik}$ bounds
+$\sum_{ik}P_{ik}\lambda_i^s\eta_k^r$ by
+$(\sum_{ik}P_{ik}\lambda_i^2)^{s/2}
+ (\sum_{ik}P_{ik}\eta_k^2)^{r/2}$, proving (458.10).
+For nonzero matrices, equality holds exactly when
+$A/\sqrt{\operatorname{Tr}A^2}
+=VBV^\ast/\sqrt{\operatorname{Tr}B^2}$:
+the scalar equality condition identifies the normalized squared
+eigenvalues on every nonzero overlap, hence their eigenspaces and
+the normalized positive roots. This includes zero eigenvalues.
+
+Applying (458.10) to both mixed terms proves $\mathscr H_{j,u}\ge0$.
+Moreover $\mathscr C_{j,u}$ is exactly
+$\mathcal E_{M_j}(\operatorname{diag}(b_{z_0},b_{z_1}))$, and its
+one-qubit entropy is exactly $\mathscr U_{j,u}$. The same proved
+one-qubit theorem gives $g_{j,u}\ge0$, as well as $g_z\ge0$.
+
+Direct-sum relative entropy, including the global mass subtraction,
+gives the exact identity
+
+$$
+\mathcal U(X)=\sum_z\mathcal U_L(A_z)
++N_XD_{\rm rel}(\mu\Vert q),\qquad
+\mathcal U_L(A_z)=n_zD_{\rm rel}(\sigma_z\Vert d_{2L}).
+\tag{458.11}
+$$
+
+Since $q$ is a product, summing the actual conditional rows yields
+
+$$
+\begin{aligned}
+\frac1{N_X}\sum_{j,u}\mathscr U_{j,u}
+&=-\sum_jH_\mu(Z_j\mid Z_{-j})-\sum_z\mu_z\log q_z\\
+&=D_{\rm rel}(\mu\Vert q)+\mathfrak B(\mu).
+\end{aligned}
+\tag{458.12}
+$$
+
+The entropy chain rule and reduction of entropy under conditioning give
+$H_\mu(Z)\ge\sum_jH_\mu(Z_j\mid Z_{-j})$, so
+$\mathfrak B(\mu)\ge0$. This is an entropy identity for the true law
+$\mu$; it does not replace a correlated vertexwise log-ratio field by
+conditional log-ratios. Substitute (458.11)–(458.12) and
+$\mathcal E_p(X)=\sum_z\mathcal E_L(A_z)+\sum_{j,u}\mathscr E_{j,u}$
+into (458.2), then add and subtract the one-site coefficients. This
+gives (458.7) exactly. Relative entropy nonnegativity, coefficient
+ordering and the preceding inequalities prove every claimed sign.
+Division by $N_X$ gives (458.8). All expressions extend continuously
+to zero blocks and singular blocks; alternatively regularize each
+$A_z$ by $A_z+\epsilon I$ and take $\epsilon\downarrow0$. $\square$
+
+The physical Wick-frame unitary $C_\varepsilon$ in §457 commutes with
+$D$ and preserves this block algebra. Thus, for a faithful density in
+Theorem 458.1,
+$x_\rho=C_\varepsilon D^{-1/(2p)}\rho^{1/p}
+D^{-1/(2p)}C_\varepsilon$ is an original positive invertible observable,
+and (455.15) identifies the deficit with Wu's (3.54). Singular roots
+give its continuous positive-semidefinite extension. The statement
+concerns this occupation block algebra, without a product law, a
+spectral floor, or a restriction of $p$ to a neighborhood of $2$.
+

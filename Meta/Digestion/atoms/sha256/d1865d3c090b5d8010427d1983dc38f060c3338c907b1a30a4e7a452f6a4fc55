@@ -1,0 +1,56 @@
+**Corollary 458.2 (strict global positivity throughout the physical star).**
+For the roots of (457.3), allow every complex $w_z$ satisfying the
+closed positivity conditions $|w_z|^2\le t d_z^2$. Then (458.7) holds
+with the true suffix law
+
+$$
+\mu_z=\frac{(1+t^2)d_z^2+2|w_z|^2}{N_w},\qquad
+N_w=(1+t^2)\sum_zd_z^2+2\sum_z|w_z|^2.
+\tag{458.13}
+$$
+
+In particular take the star (457.11), $m\ge2$, $L,M>0$, $v=e^M$,
+and only $w_{\mathbf0}=w$ nonzero. For every $p\in(1,\infty)$,
+every cap $\beta\ge2\max(L,M)$, every sign pattern, every phase, and
+$0\le|w|^2\le t$, the global deficit is strictly positive.
+More explicitly, put $A=T+K(w)$, $T=\operatorname{diag}(1,t)$,
+$B_0=1+t^2$ and $b=\sqrt{B_0+2|w|^2}$. Then
+
+$$
+\begin{aligned}
+\mathscr H_{\rm star}=
+\frac{mc}{1+v^{-2}}\big[&b^sB_0^{r/2}-\operatorname{Tr}A^sT^r
++b^rB_0^{s/2}-\operatorname{Tr}A^rT^s\big],\\
+\Delta_p(\rho_w)&\ge\alpha\mathfrak B(\mu_w)
++\mathscr H_{\rm star}/N_w>0.
+\end{aligned}
+\tag{458.14}
+$$
+
+*Proof.* Squaring each root block gives (458.13). More generally,
+if exactly one $w_z$ is nonzero and $m\ge1$, an incident suffix edge
+joins a nondiagonal positive root to a positive diagonal root.
+They cannot be proportional after the diagonal sign conjugation.
+The equality criterion in (458.10) therefore makes that edge excess
+strictly positive, including when the excited root is rank one.
+
+For the star the neighbors of $\mathbf0$ have roots $vT$.
+Their factors $v^r,v^s$ cancel the physical rates in (458.5), giving
+exactly the first line of (458.14). All other edge excesses vanish,
+as their blocks are proportional to $T$ and commute with $V_j$.
+The displayed excess is positive for $w\ne0$. The diagonal entries
+of every power of $A$ depend only on $|w|$, while its off-diagonal
+entries are scalar multiples of $w$. Hence the prefix energy and
+every incident mixed trace, as well as the entropy, are independent
+of the phase and all signs on this one-support family.
+
+At $w=0$, $\mu=\pi$ is the star law. Put $R=(Z_3,\ldots,Z_m)$,
+empty for $m=2$. Conditional on $R=\mathbf0$, the two selected bits
+have weights $(1,v^2,v^2,1)$, whose opposite-corner products differ
+when $v>1$. This event has positive mass, so
+$I_\pi(Z_1;Z_2\mid R)>0$. Applying the chain rule with $R$ first and
+the selected bits last gives
+$\mathfrak B(\pi)\ge I_\pi(Z_1;Z_2\mid R)>0$; the preceding chain
+terms are nonnegative by conditioning. Since $\alpha>0$ for every
+finite cap, (458.14) is strict also at zero amplitude. $\square$
+

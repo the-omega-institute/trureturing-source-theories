@@ -1,0 +1,112 @@
+**Proposition 458.4 (uniform cold limit along the exact star family).**
+Fix $m\ge2$, $p\in(1,\infty)$ and $L>0$. In (457.11) let
+$M\to\infty$ with $v=e^M$ and the exact cap $\beta=2M$ for $M>L$.
+Keep the entire closed interval $\zeta=|w|^2\in[0,t]$.
+With $A=T+K(w)$, $S_d=mv^2+2^m-m$, $N=B_0S_d$, one has
+
+$$
+\begin{aligned}
+\Delta_p^{\rm suf}(\tau)
+&=\frac{c\log m}{2M}+O(e^{-sM}),\\
+\Phi(B)&\sim\frac{B_0mc\log m}{2M}e^{2M},\\
+\Phi(X_w)-\Phi(B)&\longrightarrow F_{m,p,L}(w)\\
+&:=\mathcal E_L(A)
++mc\left[\operatorname{Tr}A^2+B_0
+-\operatorname{Tr}A^sT^r-\operatorname{Tr}A^rT^s\right]
+-2c(m-1)|w|^2.
+\end{aligned}
+\tag{458.17}
+$$
+
+The last convergence is uniform over amplitudes, phases and exchange
+signs, including the rank-one endpoint. In particular,
+
+$$
+\sup_{|w|^2\le t}
+\frac{|\Phi(X_w)-\Phi(B)|}{\Phi(B)}
+=O(Me^{-2M})\longrightarrow0.
+\tag{458.18}
+$$
+
+*Proof.* Count the actual suffix edges. The $m$ origin-to-weight-one
+edges are Gibbs and have zero energy. The $m(m-1)$ weight-one to
+weight-two edges have reversed roots $(v,1)$, and the remaining
+$m(2^{m-1}-m)$ edges have equal roots $(1,1)$. Thus exactly
+
+$$
+\begin{aligned}
+\mathcal E_p^{\rm suf}(\sqrt\tau)
+=\frac c{(1+v^{-2})S_d}\big\{&m(m-1)
+ [v^2+v^{-2}-v^{2h}-v^{-2h}]\\
+&+m(2^{m-1}-m)[1+v^{-2}-v^{-r}-v^{-s}]\big\},\\
+D_{\rm rel}(\pi\Vert q)
+=m\log(1+v^2)-\log S_d
+&-\frac{2Mm(2^{m-1}-1)}{S_d}.
+\end{aligned}
+\tag{458.19}
+$$
+
+The second line uses the actual expected Hamming weight, rather than
+a product surrogate for $\pi$. Consequently the energy is
+$c(m-1)+O(e^{-2sM}+e^{-2M})$, the entropy is
+$2(m-1)M-\log m+O(Me^{-2M})$, and
+$\alpha_p^*(2M)=c[1+O(e^{-sM})]/(2M)$.
+Their difference proves the first two lines of (458.17).
+
+Only the prefix block at the origin and its $m$ incident suffix
+edges change when $w$ is introduced. Since $\mathcal E_L(T)=0$,
+the exact energy difference is
+
+$$
+\mathcal E_p(X_w)-\mathcal E_p(B)
+=\mathcal E_L(A)+\frac{mc}{1+v^{-2}}
+ [\operatorname{Tr}A^2+B_0
+-\operatorname{Tr}A^sT^r-\operatorname{Tr}A^rT^s].
+\tag{458.20}
+$$
+
+For $\Psi(A)=\operatorname{Tr}A^2\log A^2$, exact subtraction of
+the global entropy gives
+
+$$
+\begin{aligned}
+\mathcal U(X_w)-\mathcal U(B)
+={}&\Psi(A)-\Psi(T)-\operatorname{Tr}(A^2-T^2)\log d_{2L}
+-2\zeta\log q_{\mathbf0}\\
+&-[(N+2\zeta)\log(N+2\zeta)-N\log N],\qquad
+q_{\mathbf0}=(1+v^2)^{-m}.
+\end{aligned}
+\tag{458.21}
+$$
+
+Here $\operatorname{Tr}(A^2-T^2)\log d_{2L}
+=\zeta\operatorname{Tr}\log d_{2L}$, and uniformly for $0\le\zeta\le t$,
+
+$$
+(N+2\zeta)\log(N+2\zeta)-N\log N
+=2\zeta(\log N+1)+O(N^{-1}).
+\tag{458.22}
+$$
+
+The matrix $A$ ranges over a compact positive-semidefinite set.
+Positive powers and $x^2\log x^2$ remain continuous at its zero
+eigenvalue. Therefore all the fixed-$L$ terms in (458.20)–(458.21)
+are uniformly bounded, including at $\zeta=t$. Since
+$\log N=2M+\log(B_0m)+O(e^{-2M})$, (458.21) is
+$4(m-1)M\zeta+O(1)$ uniformly. Multiplication by the exact $\alpha$
+shows that its contribution tends uniformly to $2c(m-1)\zeta$.
+Together with (458.20), this proves the last line of (458.17).
+Uniform boundedness of the difference and the positive baseline
+asymptotic prove (458.18). Phase and sign independence were established
+in Corollary 458.2. $\square$
+
+As a check on its relation to §457, the coefficient of $|w|^2$ in
+$F_{m,p,L}$ at $w=0$ is
+$c\{3-(2m+1)k_L(h)\}$, exactly (457.14). The limit retains that
+possibly negative compression coefficient. Equation (458.18) excludes
+compensation of the growing baseline by any amplitude path, even one
+approaching positivity at an arbitrary rate, in this fixed-$m,p,L$
+cold family. It makes no uniform assertion as $m,p,L$ themselves vary.
+The pointwise global theorem (458.7) already covers such varying finite
+data without a cold approximation.
+

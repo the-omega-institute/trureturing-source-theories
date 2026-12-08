@@ -1,0 +1,48 @@
+**Proposition 458.3 (exact global versus root-compression difference).**
+For the family $X_w=B+H(w)$ of (457.3), set
+$S_d=\sum_zd_z^2$, $N=B_0S_d$, $\pi_z=d_z^2/S_d$ and
+$\tau=\operatorname{diag}(\pi)$. The physical weighted root compression
+with $G=T/\sqrt{B_0}$ is exactly
+
+$$
+\begin{gathered}
+V=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_w}]
+=\frac{\sqrt{B_0}}{\sqrt{N_w}}\operatorname{diag}(d_z),\qquad
+G\otimes V=B/\sqrt{N_w},\\
+m_w=\operatorname{Tr}V^2=N/N_w,\qquad V^2/m_w=\tau,\\
+\Phi(B)=N\Delta_p^{\rm suf}(\tau),\\
+N_w\{\Delta_p(\rho_w)-m_w\Delta_p^{\rm suf}(\tau)\}
+=\Phi(X_w)-\Phi(B).
+\end{gathered}
+\tag{458.15}
+$$
+
+The suffix functional uses its actual restricted signed strings and
+the same cap coefficient. In general $\pi$ differs from the true
+marginal $\mu$ in (458.13). In the star, for example, (458.14) gives
+
+$$
+\Phi(X_w)-\Phi(B)\ge
+-\Phi(B)+\alpha N_w\mathfrak B(\mu_w)+\mathscr H_{\rm star}.
+\tag{458.16}
+$$
+
+*Proof.* The prefix trace of $GK(w_z)$ is zero, which proves the
+first two lines of (458.15). At $B/\sqrt N=G\otimes\sqrt\tau$ the
+prefix energy is zero. The prefix spectator trace in each suffix
+term is one; diagonal signs commute with $G$ and $\sqrt\tau$.
+Product-reference entropy additivity gives
+$\mathcal U(B)=ND_{\rm rel}(\tau\Vert\operatorname{diag}q)$.
+These facts and degree-two homogeneity prove the last two lines.
+Multiplying (458.14) by $N_w$ and subtracting $\Phi(B)$ gives
+(458.16). $\square$
+
+Thus the negative curvature (457.14), the strict finite decrease
+(457.22), and failure of compression monotonicity (457.24) remain
+valid. They concern the last difference in (458.15), whereas the
+global deficit includes the actual baseline. At the rational physical
+witness of §457, $p=12$, $t=(6/5)^6$, $v=(6/5)^{60}$, $m=2$ and
+$|w|=1/2$, that difference is negative and the global deficit exceeds
+$1$, as certified there. Corollary 458.2 proves positivity at every
+other admissible amplitude of that same physical star as well.
+

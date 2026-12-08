@@ -1594,3 +1594,544 @@ does not claim Lean/kernel verification, freezing or official
 acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 458. Exact global decomposition on one-active-prefix occupation block algebras
+
+This append is based on Theory revision
+<code>4b076e62638806427e76296759b81d5bb6be1a1b</code>, including
+§§456–457 above. It proves the original global inequality on the entire
+one-active-prefix occupation block algebra, for arbitrary amplitudes and
+complex blocks. It also places the negative compression differences of
+§457 inside an exact nonnegative global decomposition.
+
+The model, original question and coefficient belong to Jinsong Wu,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Theorem 3.1 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1).
+The proof mechanism has existing Theory predecessors: the two-block
+Hölder comparison in
+[the rank-two volume, §37.1 and (38.7)](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#371-warm-comparison-and-entropy-integral),
+the physical conditional entropy identity of
+[Continuation IV, Lemma 246.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md#246-the-physical-warm-classical-family-and-its-common-rotation),
+and especially the spectator-block Hölder and entropy-chain argument of
+[Continuation III, Theorem 145.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#145-the-sharp-fixed-difference-coefficient).
+Equation (456.25) is the immediate conditional-entropy predecessor.
+Here we retain every nonnegative remainder of that argument and use the
+true marginal of the perturbed state. No external priority claim is made.
+
+Use ordinary trace and natural logarithms. Fix $n=m+1$, $m\ge1$,
+finite half-biases $L,M_j\ge0$, any finite cap
+$\beta\ge2\max(L,M_1,\ldots,M_m)$, and arbitrary exchange signs.
+Thus the saturated cap of §457 and larger caps are both included.
+Retain the literal forward strings $J_i$, projections $Q_i$ and physical
+rates of (457.1)–(457.2), and set
+
+$$
+\begin{gathered}
+p\in(1,\infty),\quad p'=p/(p-1),\quad h=|2/p-1|,\quad
+r=1+h,\quad s=1-h,\quad c=pp'/2=2/(1-h^2),\\
+t=e^L,\quad v_j=e^{M_j},\quad
+d_{2K}=\frac{\operatorname{diag}(1,e^{2K})}{1+e^{2K}},\quad
+q_j(a)=\frac{v_j^{2a}}{1+v_j^2},\quad q_z=\prod_jq_j(z_j),\\
+D=d_{2L}\otimes\operatorname{diag}(q_z),\qquad
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}
+       {\beta\sinh(\beta/2)},\qquad \alpha_p^*(0)=\tfrac12.
+\end{gathered}
+\tag{458.1}
+$$
+
+In particular $r,s>0$ and $r+s=2$. For a positive root $X$ use exactly
+
+$$
+\begin{aligned}
+\mathcal E_p(X)&=\sum_i\frac c{1+a_i}
+\left[\operatorname{Tr}X^2\{Q_i+a_i(I-Q_i)\}
+-a_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^\ast
+-a_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^\ast\right],\\
+\mathcal U(X)&=\operatorname{Tr}X^2(\log X^2-\log D)-N_X\log N_X,
+\qquad N_X=\operatorname{Tr}X^2,\\
+\Phi(X)&=\mathcal E_p(X)-\alpha\mathcal U(X),\qquad
+\Delta_p(X^2/N_X)=\Phi(X)/N_X.
+\end{aligned}
+\tag{458.2}
+$$
+
+Here $a_1=t^{-2}$, $a_{j+1}=v_j^{-2}$, and $x\log x=0$ at $x=0$.
+Write $\mathcal E_K(A)$ for the single-mode energy in (458.2) at
+half-bias $K$, jump $e=|0\rangle\langle1|$, and rate $e^{-2K}$, and put
+
+$$
+\mathcal U_K(A)=\operatorname{Tr}A^2(\log A^2-\log d_{2K})
+-(\operatorname{Tr}A^2)\log\operatorname{Tr}A^2,
+\qquad \alpha_K=\alpha_p^*(2K).
+\tag{458.3}
+$$
+
+**Theorem 458.1 (global decomposition with the true suffix marginal).**
+Let $X=\bigoplus_{z\in\{0,1\}^m}A_z\ne0$ with arbitrary complex
+Hermitian $2\times2$ blocks $A_z\succeq0$. Equivalently,
+$X\in M_2\otimes\operatorname{Diag}(\{0,1\}^m)$ in suffix-block order.
+Define
+
+$$
+n_z=\operatorname{Tr}A_z^2,\quad b_z=\sqrt{n_z},\quad
+N_X=\sum_zn_z,\quad \mu_z=n_z/N_X,\quad
+\sigma_z=A_z^2/n_z\quad(n_z>0).
+\tag{458.4}
+$$
+
+The actual marginal of $\rho=X^2/N_X$ is
+$\operatorname{Tr}_1\rho=\operatorname{diag}(\mu)$.
+For an edge $(j,u)$, with endpoints $z_0=(u,j=0)$ and $z_1=(u,j=1)$,
+write $A_a=A_{z_a}$, $n_a=n_{z_a}$, $a=v_j^{-2}$, and
+$V_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$. Define its actual
+energy, scalar comparison and Hölder excess by
+
+$$
+\begin{aligned}
+\mathscr E_{j,u}&=\frac c{1+a}\left[n_0+an_1
+-a^{r/2}\operatorname{Tr}A_0^sV_jA_1^rV_j^\ast
+-a^{s/2}\operatorname{Tr}A_0^rV_jA_1^sV_j^\ast\right],\\
+\mathscr C_{j,u}&=\frac c{1+a}\left[n_0+an_1
+-a^{r/2}n_0^{s/2}n_1^{r/2}
+-a^{s/2}n_0^{r/2}n_1^{s/2}\right],\\
+\mathscr H_{j,u}&=\mathscr E_{j,u}-\mathscr C_{j,u},\\
+\mathscr U_{j,u}&=\sum_{a=0}^1 n_a
+ \log\frac{n_a}{(n_0+n_1)q_j(a)}.
+\end{aligned}
+\tag{458.5}
+$$
+
+A zero-mass row contributes zero. Let $H_\mu$ be Shannon entropy and
+retain the dual total correlation
+
+$$
+\mathfrak B(\mu)=H_\mu(Z_1,\ldots,Z_m)
+-\sum_jH_\mu(Z_j\mid Z_{-j})
+=\sum_jH_\mu(Z_{-j})-(m-1)H_\mu(Z_1,\ldots,Z_m)\ge0.
+\tag{458.6}
+$$
+
+Set $g_z=\mathcal E_L(A_z)-\alpha_L\mathcal U_L(A_z)$ and
+$g_{j,u}=\mathscr C_{j,u}-\alpha_{M_j}\mathscr U_{j,u}$.
+Then the following is an exact identity, with every summand nonnegative:
+
+$$
+\boxed{\begin{aligned}
+\Phi(X)={}&\sum_zg_z+\sum_{j,u}g_{j,u}+\sum_{j,u}\mathscr H_{j,u}\\
+&+(\alpha_L-\alpha)\sum_z\mathcal U_L(A_z)
++\sum_{j,u}(\alpha_{M_j}-\alpha)\mathscr U_{j,u}
++\alpha N_X\mathfrak B(\mu).
+\end{aligned}}
+\tag{458.7}
+$$
+
+Consequently, for all the data in (458.1), including all semidefinite
+block endpoints,
+
+$$
+\begin{aligned}
+\Delta_p(\rho)\ge{}&\alpha\mathfrak B(\mu)
++\frac1{N_X}\sum_{j,u}\mathscr H_{j,u}
++(\alpha_L-\alpha)\sum_z\mu_zD_{\rm rel}(\sigma_z\Vert d_{2L})\\
+&+\sum_{j,u}(\alpha_{M_j}-\alpha)\mu(u)
+ D_{\rm rel}(\mu_j(\cdot\mid u)\Vert q_j)\ge0.
+\end{aligned}
+\tag{458.8}
+$$
+
+Zero-mass conditional terms are understood as zero. The zero root has
+$\Phi(0)=0$, without defining a normalized state.
+
+*Proof.* Wu's proved one-qubit Theorem 3.1, after reversing the two
+occupation labels, gives
+$\mathcal E_K(A)\ge\alpha_K\mathcal U_K(A)$.
+The positive-root change of variables is
+$x=d_{2K}^{-1/(2p)}A^{2/p}d_{2K}^{-1/(2p)}$; a scalar normalization
+cancels by degree-two homogeneity. The two mixed powers are exchanged
+when $2/p-1$ changes sign. Continuity of positive powers and
+$x^2\log x^2$ extends the assertion from $A>0$ to $A\succeq0$.
+The reference remains faithful. No signed many-mode inequality is used.
+
+For $K>0$ the exact coefficient is
+
+$$
+\alpha_K=\frac{pp'}{2K\{\coth(K/p)+\coth(K/p')\}}.
+\tag{458.9}
+$$
+
+For each $b>0$, the derivative of $K\coth(bK)$ is positive, since
+$\sinh(2bK)>2bK$. Thus $\alpha_K$ decreases with $K$, and
+$\alpha_L,\alpha_{M_j}\ge\alpha_p^*(\beta)=\alpha$.
+The continuous value at $K=0$ is $1/2$. This also proves the required
+ordering when some or all actual biases or the cap vanish.
+
+The prefix jump is $e\otimes I$, so its energy is
+$\sum_z\mathcal E_L(A_z)$. On a suffix edge, all earlier suffix
+occupation signs are scalars and cancel with their adjoints. The
+remaining prefix string is exactly $V_j$. Functional calculus on the
+blocks therefore gives the first line of (458.5), with the actual
+rates and no spectator multiplicity omitted.
+
+For any positive matrices $A,B$, any unitary $V$, and $r+s=2$ with
+$r,s>0$, Hölder gives
+
+$$
+0\le\operatorname{Tr}A^sVB^rV^\ast
+\le(\operatorname{Tr}A^2)^{s/2}(\operatorname{Tr}B^2)^{r/2}.
+\tag{458.10}
+$$
+
+For completeness, diagonalize $A$ and $VBV^\ast$, with eigenvalues
+$\lambda_i,\eta_k$. The squared overlaps $P_{ik}$ have every row and
+column sum one. Scalar Hölder on the finite measure $P_{ik}$ bounds
+$\sum_{ik}P_{ik}\lambda_i^s\eta_k^r$ by
+$(\sum_{ik}P_{ik}\lambda_i^2)^{s/2}
+ (\sum_{ik}P_{ik}\eta_k^2)^{r/2}$, proving (458.10).
+For nonzero matrices, equality holds exactly when
+$A/\sqrt{\operatorname{Tr}A^2}
+=VBV^\ast/\sqrt{\operatorname{Tr}B^2}$:
+the scalar equality condition identifies the normalized squared
+eigenvalues on every nonzero overlap, hence their eigenspaces and
+the normalized positive roots. This includes zero eigenvalues.
+
+Applying (458.10) to both mixed terms proves $\mathscr H_{j,u}\ge0$.
+Moreover $\mathscr C_{j,u}$ is exactly
+$\mathcal E_{M_j}(\operatorname{diag}(b_{z_0},b_{z_1}))$, and its
+one-qubit entropy is exactly $\mathscr U_{j,u}$. The same proved
+one-qubit theorem gives $g_{j,u}\ge0$, as well as $g_z\ge0$.
+
+Direct-sum relative entropy, including the global mass subtraction,
+gives the exact identity
+
+$$
+\mathcal U(X)=\sum_z\mathcal U_L(A_z)
++N_XD_{\rm rel}(\mu\Vert q),\qquad
+\mathcal U_L(A_z)=n_zD_{\rm rel}(\sigma_z\Vert d_{2L}).
+\tag{458.11}
+$$
+
+Since $q$ is a product, summing the actual conditional rows yields
+
+$$
+\begin{aligned}
+\frac1{N_X}\sum_{j,u}\mathscr U_{j,u}
+&=-\sum_jH_\mu(Z_j\mid Z_{-j})-\sum_z\mu_z\log q_z\\
+&=D_{\rm rel}(\mu\Vert q)+\mathfrak B(\mu).
+\end{aligned}
+\tag{458.12}
+$$
+
+The entropy chain rule and reduction of entropy under conditioning give
+$H_\mu(Z)\ge\sum_jH_\mu(Z_j\mid Z_{-j})$, so
+$\mathfrak B(\mu)\ge0$. This is an entropy identity for the true law
+$\mu$; it does not replace a correlated vertexwise log-ratio field by
+conditional log-ratios. Substitute (458.11)–(458.12) and
+$\mathcal E_p(X)=\sum_z\mathcal E_L(A_z)+\sum_{j,u}\mathscr E_{j,u}$
+into (458.2), then add and subtract the one-site coefficients. This
+gives (458.7) exactly. Relative entropy nonnegativity, coefficient
+ordering and the preceding inequalities prove every claimed sign.
+Division by $N_X$ gives (458.8). All expressions extend continuously
+to zero blocks and singular blocks; alternatively regularize each
+$A_z$ by $A_z+\epsilon I$ and take $\epsilon\downarrow0$. $\square$
+
+The physical Wick-frame unitary $C_\varepsilon$ in §457 commutes with
+$D$ and preserves this block algebra. Thus, for a faithful density in
+Theorem 458.1,
+$x_\rho=C_\varepsilon D^{-1/(2p)}\rho^{1/p}
+D^{-1/(2p)}C_\varepsilon$ is an original positive invertible observable,
+and (455.15) identifies the deficit with Wu's (3.54). Singular roots
+give its continuous positive-semidefinite extension. The statement
+concerns this occupation block algebra, without a product law, a
+spectral floor, or a restriction of $p$ to a neighborhood of $2$.
+
+**Corollary 458.2 (strict global positivity throughout the physical star).**
+For the roots of (457.3), allow every complex $w_z$ satisfying the
+closed positivity conditions $|w_z|^2\le t d_z^2$. Then (458.7) holds
+with the true suffix law
+
+$$
+\mu_z=\frac{(1+t^2)d_z^2+2|w_z|^2}{N_w},\qquad
+N_w=(1+t^2)\sum_zd_z^2+2\sum_z|w_z|^2.
+\tag{458.13}
+$$
+
+In particular take the star (457.11), $m\ge2$, $L,M>0$, $v=e^M$,
+and only $w_{\mathbf0}=w$ nonzero. For every $p\in(1,\infty)$,
+every cap $\beta\ge2\max(L,M)$, every sign pattern, every phase, and
+$0\le|w|^2\le t$, the global deficit is strictly positive.
+More explicitly, put $A=T+K(w)$, $T=\operatorname{diag}(1,t)$,
+$B_0=1+t^2$ and $b=\sqrt{B_0+2|w|^2}$. Then
+
+$$
+\begin{aligned}
+\mathscr H_{\rm star}=
+\frac{mc}{1+v^{-2}}\big[&b^sB_0^{r/2}-\operatorname{Tr}A^sT^r
++b^rB_0^{s/2}-\operatorname{Tr}A^rT^s\big],\\
+\Delta_p(\rho_w)&\ge\alpha\mathfrak B(\mu_w)
++\mathscr H_{\rm star}/N_w>0.
+\end{aligned}
+\tag{458.14}
+$$
+
+*Proof.* Squaring each root block gives (458.13). More generally,
+if exactly one $w_z$ is nonzero and $m\ge1$, an incident suffix edge
+joins a nondiagonal positive root to a positive diagonal root.
+They cannot be proportional after the diagonal sign conjugation.
+The equality criterion in (458.10) therefore makes that edge excess
+strictly positive, including when the excited root is rank one.
+
+For the star the neighbors of $\mathbf0$ have roots $vT$.
+Their factors $v^r,v^s$ cancel the physical rates in (458.5), giving
+exactly the first line of (458.14). All other edge excesses vanish,
+as their blocks are proportional to $T$ and commute with $V_j$.
+The displayed excess is positive for $w\ne0$. The diagonal entries
+of every power of $A$ depend only on $|w|$, while its off-diagonal
+entries are scalar multiples of $w$. Hence the prefix energy and
+every incident mixed trace, as well as the entropy, are independent
+of the phase and all signs on this one-support family.
+
+At $w=0$, $\mu=\pi$ is the star law. Put $R=(Z_3,\ldots,Z_m)$,
+empty for $m=2$. Conditional on $R=\mathbf0$, the two selected bits
+have weights $(1,v^2,v^2,1)$, whose opposite-corner products differ
+when $v>1$. This event has positive mass, so
+$I_\pi(Z_1;Z_2\mid R)>0$. Applying the chain rule with $R$ first and
+the selected bits last gives
+$\mathfrak B(\pi)\ge I_\pi(Z_1;Z_2\mid R)>0$; the preceding chain
+terms are nonnegative by conditioning. Since $\alpha>0$ for every
+finite cap, (458.14) is strict also at zero amplitude. $\square$
+
+**Proposition 458.3 (exact global versus root-compression difference).**
+For the family $X_w=B+H(w)$ of (457.3), set
+$S_d=\sum_zd_z^2$, $N=B_0S_d$, $\pi_z=d_z^2/S_d$ and
+$\tau=\operatorname{diag}(\pi)$. The physical weighted root compression
+with $G=T/\sqrt{B_0}$ is exactly
+
+$$
+\begin{gathered}
+V=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_w}]
+=\frac{\sqrt{B_0}}{\sqrt{N_w}}\operatorname{diag}(d_z),\qquad
+G\otimes V=B/\sqrt{N_w},\\
+m_w=\operatorname{Tr}V^2=N/N_w,\qquad V^2/m_w=\tau,\\
+\Phi(B)=N\Delta_p^{\rm suf}(\tau),\\
+N_w\{\Delta_p(\rho_w)-m_w\Delta_p^{\rm suf}(\tau)\}
+=\Phi(X_w)-\Phi(B).
+\end{gathered}
+\tag{458.15}
+$$
+
+The suffix functional uses its actual restricted signed strings and
+the same cap coefficient. In general $\pi$ differs from the true
+marginal $\mu$ in (458.13). In the star, for example, (458.14) gives
+
+$$
+\Phi(X_w)-\Phi(B)\ge
+-\Phi(B)+\alpha N_w\mathfrak B(\mu_w)+\mathscr H_{\rm star}.
+\tag{458.16}
+$$
+
+*Proof.* The prefix trace of $GK(w_z)$ is zero, which proves the
+first two lines of (458.15). At $B/\sqrt N=G\otimes\sqrt\tau$ the
+prefix energy is zero. The prefix spectator trace in each suffix
+term is one; diagonal signs commute with $G$ and $\sqrt\tau$.
+Product-reference entropy additivity gives
+$\mathcal U(B)=ND_{\rm rel}(\tau\Vert\operatorname{diag}q)$.
+These facts and degree-two homogeneity prove the last two lines.
+Multiplying (458.14) by $N_w$ and subtracting $\Phi(B)$ gives
+(458.16). $\square$
+
+Thus the negative curvature (457.14), the strict finite decrease
+(457.22), and failure of compression monotonicity (457.24) remain
+valid. They concern the last difference in (458.15), whereas the
+global deficit includes the actual baseline. At the rational physical
+witness of §457, $p=12$, $t=(6/5)^6$, $v=(6/5)^{60}$, $m=2$ and
+$|w|=1/2$, that difference is negative and the global deficit exceeds
+$1$, as certified there. Corollary 458.2 proves positivity at every
+other admissible amplitude of that same physical star as well.
+
+**Proposition 458.4 (uniform cold limit along the exact star family).**
+Fix $m\ge2$, $p\in(1,\infty)$ and $L>0$. In (457.11) let
+$M\to\infty$ with $v=e^M$ and the exact cap $\beta=2M$ for $M>L$.
+Keep the entire closed interval $\zeta=|w|^2\in[0,t]$.
+With $A=T+K(w)$, $S_d=mv^2+2^m-m$, $N=B_0S_d$, one has
+
+$$
+\begin{aligned}
+\Delta_p^{\rm suf}(\tau)
+&=\frac{c\log m}{2M}+O(e^{-sM}),\\
+\Phi(B)&\sim\frac{B_0mc\log m}{2M}e^{2M},\\
+\Phi(X_w)-\Phi(B)&\longrightarrow F_{m,p,L}(w)\\
+&:=\mathcal E_L(A)
++mc\left[\operatorname{Tr}A^2+B_0
+-\operatorname{Tr}A^sT^r-\operatorname{Tr}A^rT^s\right]
+-2c(m-1)|w|^2.
+\end{aligned}
+\tag{458.17}
+$$
+
+The last convergence is uniform over amplitudes, phases and exchange
+signs, including the rank-one endpoint. In particular,
+
+$$
+\sup_{|w|^2\le t}
+\frac{|\Phi(X_w)-\Phi(B)|}{\Phi(B)}
+=O(Me^{-2M})\longrightarrow0.
+\tag{458.18}
+$$
+
+*Proof.* Count the actual suffix edges. The $m$ origin-to-weight-one
+edges are Gibbs and have zero energy. The $m(m-1)$ weight-one to
+weight-two edges have reversed roots $(v,1)$, and the remaining
+$m(2^{m-1}-m)$ edges have equal roots $(1,1)$. Thus exactly
+
+$$
+\begin{aligned}
+\mathcal E_p^{\rm suf}(\sqrt\tau)
+=\frac c{(1+v^{-2})S_d}\big\{&m(m-1)
+ [v^2+v^{-2}-v^{2h}-v^{-2h}]\\
+&+m(2^{m-1}-m)[1+v^{-2}-v^{-r}-v^{-s}]\big\},\\
+D_{\rm rel}(\pi\Vert q)
+=m\log(1+v^2)-\log S_d
+&-\frac{2Mm(2^{m-1}-1)}{S_d}.
+\end{aligned}
+\tag{458.19}
+$$
+
+The second line uses the actual expected Hamming weight, rather than
+a product surrogate for $\pi$. Consequently the energy is
+$c(m-1)+O(e^{-2sM}+e^{-2M})$, the entropy is
+$2(m-1)M-\log m+O(Me^{-2M})$, and
+$\alpha_p^*(2M)=c[1+O(e^{-sM})]/(2M)$.
+Their difference proves the first two lines of (458.17).
+
+Only the prefix block at the origin and its $m$ incident suffix
+edges change when $w$ is introduced. Since $\mathcal E_L(T)=0$,
+the exact energy difference is
+
+$$
+\mathcal E_p(X_w)-\mathcal E_p(B)
+=\mathcal E_L(A)+\frac{mc}{1+v^{-2}}
+ [\operatorname{Tr}A^2+B_0
+-\operatorname{Tr}A^sT^r-\operatorname{Tr}A^rT^s].
+\tag{458.20}
+$$
+
+For $\Psi(A)=\operatorname{Tr}A^2\log A^2$, exact subtraction of
+the global entropy gives
+
+$$
+\begin{aligned}
+\mathcal U(X_w)-\mathcal U(B)
+={}&\Psi(A)-\Psi(T)-\operatorname{Tr}(A^2-T^2)\log d_{2L}
+-2\zeta\log q_{\mathbf0}\\
+&-[(N+2\zeta)\log(N+2\zeta)-N\log N],\qquad
+q_{\mathbf0}=(1+v^2)^{-m}.
+\end{aligned}
+\tag{458.21}
+$$
+
+Here $\operatorname{Tr}(A^2-T^2)\log d_{2L}
+=\zeta\operatorname{Tr}\log d_{2L}$, and uniformly for $0\le\zeta\le t$,
+
+$$
+(N+2\zeta)\log(N+2\zeta)-N\log N
+=2\zeta(\log N+1)+O(N^{-1}).
+\tag{458.22}
+$$
+
+The matrix $A$ ranges over a compact positive-semidefinite set.
+Positive powers and $x^2\log x^2$ remain continuous at its zero
+eigenvalue. Therefore all the fixed-$L$ terms in (458.20)–(458.21)
+are uniformly bounded, including at $\zeta=t$. Since
+$\log N=2M+\log(B_0m)+O(e^{-2M})$, (458.21) is
+$4(m-1)M\zeta+O(1)$ uniformly. Multiplication by the exact $\alpha$
+shows that its contribution tends uniformly to $2c(m-1)\zeta$.
+Together with (458.20), this proves the last line of (458.17).
+Uniform boundedness of the difference and the positive baseline
+asymptotic prove (458.18). Phase and sign independence were established
+in Corollary 458.2. $\square$
+
+As a check on its relation to §457, the coefficient of $|w|^2$ in
+$F_{m,p,L}$ at $w=0$ is
+$c\{3-(2m+1)k_L(h)\}$, exactly (457.14). The limit retains that
+possibly negative compression coefficient. Equation (458.18) excludes
+compensation of the growing baseline by any amplitude path, even one
+approaching positivity at an arbitrary rate, in this fixed-$m,p,L$
+cold family. It makes no uniform assertion as $m,p,L$ themselves vary.
+The pointwise global theorem (458.7) already covers such varying finite
+data without a cold approximation.
+
+**Proposition 458.5 (conditional reduction for more active prefix modes).**
+For $k\ge1$ replace the active space by $(\mathbb C^2)^{\otimes k}$,
+put $X=\bigoplus_zA_z\succeq0$ with $2^k\times2^k$ blocks, and let
+$D_A$ be its physical product Gibbs reference. Write
+$\mathcal E_A$ for the true restricted signed prefix energy, with
+
+$$
+J_i^A=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\quad 1\le i\le k,\qquad
+W_j=\prod_{i\le k:\,\varepsilon_{i,k+j}=-1}Z_i.
+\tag{458.23}
+$$
+
+Define $\mathcal U_A$ against $D_A$ with its block mass subtraction.
+Use (458.4)–(458.6) for the suffix masses and replace $V_j$ in the
+edge energy by $W_j$. Then, without any assumption on the prefix
+inequality, one has the exact identity
+
+$$
+\begin{aligned}
+\Phi(X)={}&\sum_z[\mathcal E_A(A_z)-\alpha\mathcal U_A(A_z)]
++\sum_{j,u}[\mathscr C_{j,u}-\alpha_{M_j}\mathscr U_{j,u}]\\
+&+\sum_{j,u}\mathscr H_{j,u}
++\sum_{j,u}(\alpha_{M_j}-\alpha)\mathscr U_{j,u}
++\alpha N_X\mathfrak B(\mu).
+\end{aligned}
+\tag{458.24}
+$$
+
+All terms except the first sum are nonnegative. Hence the $k$-mode
+inequality $\mathcal E_A(A)\ge\alpha\mathcal U_A(A)$ for this actual
+restricted signed generator would imply the global inequality on
+the corresponding occupation block algebra.
+
+*Proof.* Prefix strings contain no suffix occupations, so their energy
+is exactly $\sum_z\mathcal E_A(A_z)$. Earlier suffix string factors
+cancel on each edge, leaving exactly $W_j$. The dimension-independent
+Hölder inequality (458.10), the scalar one-qubit inequality, and the
+direct-sum entropy calculation (458.11)–(458.12) give (458.24).
+No tensorization of the noncommuting prefix generator is assumed.
+For $k=1$ its first sum is nonnegative by Wu's proved theorem;
+for larger $k$ the required prefix inequality remains an explicit
+hypothesis unless independently established. $\square$
+
+The original external scope is important. Wu's Remark 3.15 asks for
+(3.54) on every positive invertible observable of every finite signed
+system, at every exponent, with $1\le\mu_i^4\le e^\beta$ and every
+sign choice. It states that this universal assertion would imply
+Conjecture 3.14, the exact hypercontractive-time criterion
+$e^{-2t}\le B_p(\beta)/B_r(\beta)$ for $1<p\le r<\infty$, where
+$B_a(\beta)=\sinh(\beta/(2a'))/\sinh(\beta/(2a))$ and
+$B_a(0)=a-1$. The original paper already proves the range
+$p\le2\le r$ and the tracial case. Its explicit caution that a
+one-qubit proof is insufficient for arbitrary signs is respected:
+Theorem 458.1 uses the additional occupation block structure, and
+Proposition 458.5 does not presume the missing $k$-mode input.
+The unrestricted same-side nontracial conjecture and all-observable
+inequality remain unsettled by this append.
+
+This section transcribes and checks the completed
+<code>../wu/runner/bf2b61290ffe1778827d351f/attempt-1/proof.txt</code>,
+against the pinned predecessors and the saved original Wu v1 excerpts.
+Those captures identify only v1 in the submission history as checked
+on 8 December 2026 UTC; no exhaustive literature search is asserted.
+The decomposition, strict star application and exact-family cold
+calculation are ordinary mathematical proofs derived from those inputs.
+Finite spectral replay in this publication attempt supplements the
+proofs; it is not a proof of their universal quantifiers. Codex prepared
+the append using the Theory volume template conventions. There is no
+claim of independent review, Lean/kernel verification, freezing or
+official acceptance.
+
+## 追加锚（本行以下为增补区）
