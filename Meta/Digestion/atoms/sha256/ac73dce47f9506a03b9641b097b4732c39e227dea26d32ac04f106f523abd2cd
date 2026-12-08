@@ -7,7 +7,16 @@ D_N\le\sqrt{1-e^{-N\Delta}}\quad(N\ge1).
 $$
 Both inequalities are strict at positive loss. The range of $a$ is sharp. For each fixed $1/2<a<1$ there are faithful real two-flag counterexamples to the all-copy profile with the exact retained mean.
 
-*Proof.* Rotate the retained mean so that $u\ge0$. The complex-to-real replacement of Theorem 1004.2 preserves the mean and both observables $\Delta,m_1$. On the resulting finite real support, use the vertices of the probability polytope with actual mean $u$. The loss and overlap moment are affine in the weights, hence the function $e^{-\Delta}-m_1$ is convex. It suffices to show it is nonpositive at one-point vertices and strictly negative at any two-point vertex. The one-point vertex at $u$ has $\Delta=0,m_1=1$.
+*Proof.* Rotate the retained mean so that $u\ge0$ and the source vector $\psi=\phi_a(u)$ is real. At each radius $r=|z|>0$, replace the flag $z$ by $r,-r$ with probabilities $(1+\operatorname{Re}z/r)/2$ and $(1-\operatorname{Re}z/r)/2$. Keep radius-zero flags as they are. The replacement preserves the radius and averages the new coordinate to $\operatorname{Re}z$. The total mean stays $u$ because the original imaginary parts have zero mean. Every new conditional matrix uses its actual chart entry $M_a(\pm r)$. It is faithful because finite loss requires $r<1$. The source and return still assign the same flag weights, since every conditional return vector in §999 is normalized.
+
+This replacement preserves the loss and overlap moment simultaneously. The conditional logarithm is affine in $M_a(z)$ on a fixed spectrum by two-point interpolation, and the spectrum depends only on $r$. Its expectation in the real $\psi$ is affine in $\operatorname{Re}z$. At a repeated eigenvalue the conditional matrix is scalar and constant on the radius class. For the overlap, the ordinary square root gives
+$$
+X_a(z,u)=\frac{|\psi_0(a+d)+c\psi_1z|^2}{a(1+2d)},
+\qquad c=\sqrt{a(1-a)},\quad d=c\sqrt{1-r^2}.
+$$
+This is affine in $\operatorname{Re}z$ at a fixed $r$, since $|z|^2=r^2$. The two sign weights therefore give exactly the old $f_a(z)$ and $X_a(z,u)$ as expectations. The common retained mean leaves the loss baseline $f_a(u)$ fixed.
+
+On the resulting finite real support, use the vertices of the probability polytope with actual mean $u$. A vertex has at most two support points, since three positive weights admit a nonzero signed perturbation preserving total mass and first moment. The loss and overlap moment are affine in the weights, hence the function $e^{-\Delta}-m_1$ is convex. It suffices to show it is nonpositive at one-point vertices and strictly negative at any two-point vertex. The one-point vertex at $u$ has $\Delta=0,m_1=1$.
 
 At a two-point vertex write $x<u<y$ and $w=(y-u)/(y-x)$ for the weight of $x$. If $u=0$, Theorem 1007.1 gives the strict conclusion. Suppose $u>0$ and $x+y\ge0$. Corollary 1008.2 gives the bound through the log Jensen inequality for the two conditional square roots $R_x,R_y$. That operator Jensen inequality is strict. Indeed the Hermitian difference $U=R_x-R_y$ is nonzero and satisfies
 $$
