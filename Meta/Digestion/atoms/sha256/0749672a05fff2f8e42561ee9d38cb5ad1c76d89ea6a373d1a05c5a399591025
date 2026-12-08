@@ -1,0 +1,46 @@
+### 43.1. Signed physical coordinates and static errors
+
+Let $J$ be a finite simple source graph, with $m\ge1$ edges and an
+arbitrary orientation. At each source vertex $v$ put $v^+,v^-$ and
+one actual vertical $v^-\longrightarrow v^+$. A source edge $e:v\to w$
+has four internally private directed paths: $U_e,P_e$ from $v^+$ to
+$w^+$ and $L_e,Q_e$ from $v^-$ to $w^-$. Their respective lengths
+are $(s,s+1,s,s+1)$ for a fixed $s\ge1$. Every segment is a distinct
+physical coordinate; verticals at common endpoints are shared.
+Orienting an ambient simplex differently merely changes the sign
+used to normalize its reply into this convention.
+
+Fix $R=\mathbb Z/d$, $d\ge2$. The input is an integral circulation
+on this literal mask $G$, reduced modulo $d$, and extended by zero
+to any fixed finite ambient edge set. A full reply word differs on at most
+one physical coordinate, including vertical and ambient coordinates.
+The input and word are fixed before a private seed is drawn. A policy
+queries distinct physical edges and must return its target exactly.
+A randomized hard cap $K$ means pointwise almost-sure correctness
+and at most $K$ queries almost surely for each allowed input/word
+pair; the same $K$ applies to all pairs.
+
+Internal conservation makes a path coefficient constant after sign
+normalization. With head-positive source incidence $D$, write
+
+$$
+T=U+P+L+Q,\qquad S=U+P,\qquad
+DT=0,\qquad V=-DS,\qquad H=\sum_e(U_e+Q_e).
+\tag{43.1}
+$$
+
+These are necessary and sufficient physical conservation equations:
+the upper boundary is $DS+V$, the lower boundary is $D(T-S)-V$,
+and internal path vertices have zero boundary. In particular $V_v$
+is one shared physical coefficient, not a collection of row copies.
+The scalar targets below are residues of $H$, not its unrecoverable
+integer value from residue probes.
+
+Every residue solution of (43.1) is an allowed integral input.
+Choose a spanning forest of $J$ and eliminate each nonforest
+coefficient of $T$ using its integral fundamental circuit. The
+remaining forest circulation is zero by leaf deletion, over any
+cyclic ring. Lift the circuit coefficients to integers, lift
+$U,P,L$ arbitrarily, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over
+$\mathbb Z$. Thus no saturation or field assumption is implicit.
+

@@ -1,0 +1,10 @@
+## 43. Exact one-substitution adaptive current and marked-gain caps
+
+This section continues the volume at Theory commit
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`. It settles the
+one-substitution adaptive full-current and full modular-response case
+left open in §42, on the unchanged stretch-four double triangle and
+its attached trees. The sharp caps are $4m+2$ for the full current
+and $4m+1$ for a nontrivial marked gain. The fixed minima in §§40–41
+remain unchanged. The adaptive radii two and three remain open here.
+

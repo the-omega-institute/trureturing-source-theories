@@ -1,0 +1,50 @@
+### 43.6. Sources, exact replay and scope
+
+The source is the supplied research packet
+`fixed-mass-petz-wu-20261209/smith/runner/ad629a6e72c89d6d7e34b88e/attempt-1`.
+Its `proof.txt` has SHA-256
+`8a6ed16140b838532884d95348d46884ed7701b9118a014756be5433b5fabef2`.
+The pinned volume was checked against the exact local Git blob at
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`; its SHA-256 is
+`fe067aa9cac42c86f2c3ba5a48a1709b2c193fb856307d3c69f2b09ab21dc5b9`.
+Theorems 43.1–43.2 are the new ordinary-proof conclusions relative
+to that pin. The physical equations, integral lifts, marked inclusion,
+CSS support calculation, modular response and fixed counts are
+repo-derived antecedents cited above; no literature-wide priority
+claim is made.
+
+The packet's existing `replay.py`, SHA-256
+`c673102c321c65a54f61a652104921117600830be264062a2ffd22169af9324a`,
+was rerun with isolated Python and bytecode disabled. Its sole final
+receipt write was intercepted and verified in memory against the
+existing `replay-results.json`, SHA-256
+`af2614932f927b539eb1f68b8558b88fb3eefdb9a35aff51f787c639954d0056`;
+the source attempt was not modified. It passed $19\,725$ full-current
+policy transcripts, including translated nonzero integral inputs,
+characteristic two and nonunit discrepancies, and $6\,000$ checks
+of the four-candidate branch against the next physical query.
+The native maximum was $22$ distinct input-edge probes. Marked-gain
+policy checks were also included at stretches with three fresh copies.
+
+That replay additionally constructs one explicit $p=3,k=2$ member
+of the pinned mixed-relator construction: $2\,303$ vertices,
+$7\,930$ edges and $5\,628$ triangles, with the same $94$-edge
+bottom mask. Its $20$-generator presentation has determinant nine,
+rank nineteen modulo three, and Smith factors nineteen units and
+nine. It verifies all $5\,628$ face holonomies, generated group
+order $60$, and exact modular-response inverses on three witness
+currents. This generated instance is not claimed byte-identical
+to an earlier archived face list; the proofs and transfers above
+apply to the retained pinned $X$ without reconstructing or changing
+its simplices. The replay's presentation/relative-homology argument
+does not claim a numerical Smith reduction of a full ambient matrix.
+
+This is an append-only mathematical write-up using the pinned
+`theory-volume-template` skill and the supplied proof/replay, with
+no delegated or independent review, Lean/kernel compilation, build,
+worktree creation, repository write or publication. Universal inputs,
+cyclic moduli, static-word converses and randomized lower bounds are
+covered by the proofs, not inferred from the finite replay. No new
+adaptive radius-two/three cap, real-heat class decoder or quantum
+adaptive-recovery theorem is asserted.
+

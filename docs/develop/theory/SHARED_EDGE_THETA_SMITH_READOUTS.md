@@ -4470,3 +4470,410 @@ $s=4$ and $\tau=1,2,3$ remains open in this append. The fixed gap of
 two does not settle it. The largest possible nearest-fiber/class
 energy ratio as primes and precisions vary, and general weighted
 nearest-lift bit complexity, also remain unsettled. ## 追加锚（本行以下为增补区）
+## 43. Exact one-substitution adaptive current and marked-gain caps
+
+This section continues the volume at Theory commit
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`. It settles the
+one-substitution adaptive full-current and full modular-response case
+left open in §42, on the unchanged stretch-four double triangle and
+its attached trees. The sharp caps are $4m+2$ for the full current
+and $4m+1$ for a nontrivial marked gain. The fixed minima in §§40–41
+remain unchanged. The adaptive radii two and three remain open here.
+
+### 43.1. Signed physical coordinates and static errors
+
+Let $J$ be a finite simple source graph, with $m\ge1$ edges and an
+arbitrary orientation. At each source vertex $v$ put $v^+,v^-$ and
+one actual vertical $v^-\longrightarrow v^+$. A source edge $e:v\to w$
+has four internally private directed paths: $U_e,P_e$ from $v^+$ to
+$w^+$ and $L_e,Q_e$ from $v^-$ to $w^-$. Their respective lengths
+are $(s,s+1,s,s+1)$ for a fixed $s\ge1$. Every segment is a distinct
+physical coordinate; verticals at common endpoints are shared.
+Orienting an ambient simplex differently merely changes the sign
+used to normalize its reply into this convention.
+
+Fix $R=\mathbb Z/d$, $d\ge2$. The input is an integral circulation
+on this literal mask $G$, reduced modulo $d$, and extended by zero
+to any fixed finite ambient edge set. A full reply word differs on at most
+one physical coordinate, including vertical and ambient coordinates.
+The input and word are fixed before a private seed is drawn. A policy
+queries distinct physical edges and must return its target exactly.
+A randomized hard cap $K$ means pointwise almost-sure correctness
+and at most $K$ queries almost surely for each allowed input/word
+pair; the same $K$ applies to all pairs.
+
+Internal conservation makes a path coefficient constant after sign
+normalization. With head-positive source incidence $D$, write
+
+$$
+T=U+P+L+Q,\qquad S=U+P,\qquad
+DT=0,\qquad V=-DS,\qquad H=\sum_e(U_e+Q_e).
+\tag{43.1}
+$$
+
+These are necessary and sufficient physical conservation equations:
+the upper boundary is $DS+V$, the lower boundary is $D(T-S)-V$,
+and internal path vertices have zero boundary. In particular $V_v$
+is one shared physical coefficient, not a collection of row copies.
+The scalar targets below are residues of $H$, not its unrecoverable
+integer value from residue probes.
+
+Every residue solution of (43.1) is an allowed integral input.
+Choose a spanning forest of $J$ and eliminate each nonforest
+coefficient of $T$ using its integral fundamental circuit. The
+remaining forest circulation is zero by leaf deletion, over any
+cyclic ring. Lift the circuit coefficients to integers, lift
+$U,P,L$ arbitrarily, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over
+$\mathbb Z$. Thus no saturation or field assumption is implicit.
+
+### 43.2. Full-current recovery and its causal converse
+
+**Theorem 43.1 (Sharp one-substitution full-current cap).** In the
+model of §43.1, for every $s\ge1$ and $d\ge2$, the exact adaptive
+hard cap for the full residue circulation is
+
+$$
+\mathcal A_{\mathrm{cur},1}(J,s,d)=4m+2.
+\tag{43.2}
+$$
+
+A deterministic policy attains it. The lower bound also holds for
+zero-error randomized policies with the hard-cap convention above.
+
+Proof. First read one segment of every $U,P,L,Q$ path, for $4m$
+queries. Write their normalized reports as $a_U,a_P,a_L,a_Q$, set
+$F=a_U+a_P+a_L+a_Q$, and compute $b=DF$ in $R$.
+
+If $b=0$, all these reports are honest. Indeed, a nonzero discrepancy
+$\eta$ on a single initially queried path in row $e$ would give
+$b=\eta D_e\ne0$: $D_e$ has two distinct endpoints and unit entries
+$-1,1$. An error at an unqueried segment, vertical or ambient edge
+does not affect this argument. Return the reported coefficients on
+all their path segments and the verticals $-D(a_U+a_P)$.
+
+If $b\ne0$, the unique erroneous initial coordinate lies on a row
+$e$, with $b=\eta D_e$ and $\eta\ne0$. The two support vertices
+identify $e$ by simplicity of $J$, including in characteristic two.
+Either incidence entry determines $\eta$ by a sign. All initial
+reports outside $e$ are honest, and the single replacement has been
+spent, so every subsequent probe is truthful. We know
+
+$$
+T_e=F_e-\eta.
+\tag{43.3}
+$$
+
+Choose an endpoint $v$ of $e$ and compute the known outside upper
+incidence $O_v=\sum_{f\ne e}D_{vf}(a_{U,f}+a_{P,f})$. Query its
+single actual vertical. Equation (43.1) gives
+
+$$
+S_e=-D_{ve}(V_v+O_v).
+\tag{43.4}
+$$
+
+This uses $D_{ve}^2=1$, with no division by $\eta$. Every other
+incident row, including both detours and any attached trees, is
+included in $O_v$. Comparing $a_{U,e}+a_{P,e}$ with $S_e$ now
+identifies the affected layer: its difference is $\eta$ for an
+upper-path error and zero for a lower-path error. These are distinct.
+
+In the upper case read a fresh segment of $P_e$, set $P_e$ to that
+truthful reply and $U_e=S_e-P_e$. Keep the honest lower reports.
+In the lower case read a fresh segment of $Q_e$, set $Q_e$ to that
+reply and $L_e=T_e-S_e-Q_e$. Keep the honest upper reports.
+Both $P_e,Q_e$ have at least two segments, even when $s=1$.
+Recompute all verticals from (43.1). This uses exactly two more
+distinct probes in the exceptional branch and returns the full word.
+The arithmetic uses a linear number of ring operations and polynomial
+bit complexity in the graph description and $\log d$. Nonunit
+discrepancies such as $3,6$ modulo nine require no special branch.
+
+For necessity, fix a deterministic correct policy and follow its
+all-zero transcript. On every row consider the six two-path circuits:
+the upper connector $U-P$, the lower connector $L-Q$, and the four
+upper/lower pairs closed by the two actual endpoint verticals.
+For any two distinct row paths $j,k$, the corresponding circuit
+$C_{jk}$ has coefficients $+1$ on $j$, $-1$ on $k$, zero on other
+paths, and $V=-DS$. These are integral signed simple circuits.
+Other incident rows have coefficient zero even at shared vertices.
+
+Before stopping on the zero transcript the policy must hit each
+of these circuits in at least two physical coordinates: with at most
+one hit the circuit and zero both fit the replies within one error
+and have different current targets. Let $B$ be the first query at
+which all these two-hit obligations hold. The $2m$ single-layer
+connectors have pairwise disjoint horizontal supports. Each needs
+two hits, so $B\ge4m$.
+
+Suppose first that $B\ge4m+1$. Choose a circuit receiving its second
+hit at $B$. Keep replies zero through $B-1$, then answer its signed
+unit coefficient at the pending $B$-th coordinate. Zero fits with
+one discrepancy at $B$, and that circuit fits with one discrepancy
+at its sole earlier hit. The targets differ. Thus the policy must
+continue beyond $B$, forcing at least $4m+2$ queries on some input.
+
+It remains to rule out cap $4m+1$ if $B=4m$. Then all $B$ queries
+are horizontal, each layer connector has exactly two hits, and no
+vertical was queried. Let $(u,p,l,q)$ be the four path-hit counts
+on one row. The six circuit obligations imply
+
+$$
+u+p=l+q=2,\qquad u+l,u+q,p+l,p+q\ge2.
+\tag{43.5}
+$$
+
+Taking the least count in each layer gives
+$\min(u,p)+\min(l,q)\ge2$, while each minimum is at most one.
+Hence all four counts are one. Exactly one segment of every path
+has been read by query $B$.
+
+Let $j$ be the path on row $e$ receiving the pending $B$-th query.
+Answer $+1$ in its path orientation, with all earlier replies zero.
+There are four distinct compatible currents: zero and the three
+$C_{jk}$, one for each other path $k$ of row $e$. Zero uses its
+one discrepancy at $B$; $C_{jk}$ uses its one discrepancy at the
+already queried segment of $k$. They remain distinct for every
+$d\ge2$. No one additional physical query separates them:
+
+- On a fresh segment of $j$, all three circuits answer $+1$.
+- On another row-$e$ path $k$, zero and the other two circuits
+  answer zero.
+- On an endpoint vertical, zero and the same-layer connector
+  answer zero; the two cross-layer circuits share the other answer.
+- Every other physical or ambient coordinate is zero on all four.
+
+Choose a shared answer in each case. At least two distinct targets
+then fit through query $4m+1$, and this extra answer adds no
+discrepancy for either. A path without a fresh segment simply
+offers no such query. This excludes every available last query.
+
+The converse uses static whole words. For each surviving candidate,
+assign the displayed replies on the distinct queried coordinates and
+its honest values everywhere else. The resulting full word differs
+from that candidate on at most one coordinate. With the deterministic
+policy it produces exactly the constructed causal transcript.
+Constructing witnesses from a decision tree is therefore valid
+without an adversary replacing values during execution.
+
+For a randomized policy, the fixed finite ambient edge set and finite
+ring give only finitely many residue-current/full-word pairs. Choose
+one integral representative for each residue current. Intersect their
+probability-one correctness and cap events. A seed in this finite
+intersection defines a deterministic policy correct on every pair
+with the same cap, and hence obeying the proved lower bound. This
+argument fixes universal correctness of a seed; it does not allow
+the actual input or corruption to depend on the private seed. QED.
+
+### 43.3. The exact marked-gain comparison
+
+**Theorem 43.2 (Sharp marked-gain cap).** For $s\ge3$, each of
+$H\bmod d$, $H\bmod r$ for $1<r\mid d$, and their zero tests has
+exact one-substitution adaptive hard cap $4m+1$. The same holds
+for a supported label $cH[u]\in\mathbb Z/g[u]$ when
+$r=g/\gcd(g,c)>1$ and $r\mid d$. Zero-error randomization does
+not lower these caps.
+
+Proof. Read two distinct segments on every $U$ and $Q$, for $4m$
+queries. If each pair agrees, its common value is honest: corrupting
+both would require two replacements. Otherwise there is exactly one
+disagreeing pair. Read a third segment of that path; its reply is
+truthful since the disagreement has already spent the sole error.
+All other target paths were honest. Summing recovers $H\bmod d$
+within $4m+1$ queries, and reduction gives the other outputs.
+The third segment exists since $U$ has length at least three and
+$Q$ has length at least four.
+
+For necessity use the four unit-gain circuits $U-P,L-Q,U-L,P-Q$
+on every row, including the actual endpoint verticals for the latter
+two. Each has gain $\pm1$, so changes every stated target from
+zero. On the zero transcript each must receive at least two hits.
+The disjoint layer connectors force their completion time $B\ge4m$.
+At the pending last required hit, reply with the completing circuit's
+signed unit value, leaving previous replies zero. Zero and that
+circuit then each fit with one discrepancy and have different gains
+and zero status. A further query is necessary, giving $4m+1$.
+The static completion and finite-seed arguments from Theorem 43.1
+apply verbatim. Finally $c(H-H')=0$ modulo $g$ holds exactly when
+$H-H'=0$ modulo $r$, proving the label assertion. QED.
+
+### 43.4. The actual shared-edge double triangle
+
+**Corollary 43.3 (Twenty-two versus twenty-one on the native mask).**
+Take the five source edges, oriented along their $a$-to-$b$ branches,
+
+$$
+ab,\quad ac,\quad cb,\quad ad,\quad db,
+\qquad s=4.
+\tag{43.6}
+$$
+
+The literal physical graph has $94$ edges, $78$ vertices and cycle
+rank $17$. Its exact one-substitution adaptive caps are $22$ for
+the full current and $21$ for every nontrivial marked gain covered
+by Theorem 43.2. The joint task of recovering current and label has
+cap $22$. With $b$ attached rooted-tree source edges the respective
+caps are $22+4b$ and $21+4b$. The fixed full-current and nontrivial
+label minima at this stretch remain $6m+\nu(J)$ and $6m$.
+
+Proof. There are $18$ horizontal segments per source edge and one
+vertical per source vertex, giving $5\cdot18+4=94$ edges. The four
+paths contribute $14$ internal vertices per row, giving
+$2\cdot4+5\cdot14=78$ vertices. The mask is connected, so its
+rank is $94-78+1=17$. Its source totals have the actual shared-edge
+form $(-x-y,x,x,y,y)$ in the order (43.6), and zero totals on
+attached trees. No two disjoint triangles replace this geometry.
+Theorems 43.1–43.2 give the adaptive counts with $m=5+b$.
+The full current determines its label, proving the joint count.
+Theorems 40.2 and 33.1 give the fixed counts with radius one.
+On the bare source, $\{a,b\}$ is a vertex cover and no singleton
+is, so these fixed counts are $32$ and $30$. QED.
+
+The one-query difference compares the optimal tasks. It does not
+claim that every optimal $21$-query scalar policy extends to a
+current policy by just one more query. The policy in Theorem 43.1
+instead exploits one actual endpoint vertical after detecting the
+erroneous row, subtracting all other incident rows as in (43.4).
+
+### 43.5. Transfer on the retained simplicial complex
+
+**Proposition 43.4 (Same-complex modular response and CSS labels).**
+For a prime $p$ and $k,a\ge1$, keep exactly the scalar mixed-relator
+realization $X$ of Theorem 5,
+Theorem 15.1 and Proposition 30.2: the mask, off-mask survivor,
+digit-stage word discs, graph cylinder and actual oriented simplices.
+In the prime-power specialization,
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/(p^k)[u],\qquad
+i_*[z]=p^{k-1}H(z)[u].
+\tag{43.7}
+$$
+
+For physical replies modulo $p^k$, the full modular Hodge response
+of §39 has exact one-substitution adaptive cap $4m+2$. On the same
+$X$ with $p^a$-level edge qudits, the codespace dimension is
+$p^{\min(k,a)}$. The supported logical-$X$ quotient is trivial,
+and the supported logical-$Z$ label is
+$p^{k-1}H[u]\in\mathbb Z/p^{\min(k,a)}[u]$. Its classical
+adaptive readout cap is zero if $a<k$, and $4m+1$ if $a\ge k$
+and $s\ge3$. The entire mask erasure is correctable exactly when
+$a<k$.
+
+Proof. Let $B_1,B_2$ be the unchanged integer simplicial boundaries.
+On all actual ambient edges put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j
+\quad\text{over }\mathbb Z/p^k.
+\tag{43.8}
+$$
+
+The geometric-series identity proves invertibility, including $p=2$
+and $k=1$. For a cycle $x=i(z)$, the actual chain identity
+$B_1B_2=0$ gives
+
+$$
+A_px-x=B_2(pB_2^{\mathsf T}x),\qquad [A_px]=[x].
+\tag{43.9}
+$$
+
+The forward operator couples only edges sharing a vertex or triangle;
+its inverse has adjacency radius at most $k-1$, as in Theorem 39.1.
+Given the current, compute the full ambient response $A_pi(z)$;
+given that full response, apply (43.8) and restrict to the mask.
+These inverse postprocessings use no probes and preserve every
+transcript and seed. Theorem 43.1 therefore gives the exact response
+cap. Probes still read physical input edges, not response entries.
+
+For the CSS statements apply Proposition 30.2 on these same boundary
+maps with $n=p^k,c=p^{k-1},q=p^a$. Universal coefficients give
+$H_1(X;\mathbb Z/p^a)=\mathbb Z/p^{\min(k,a)}[u]$, since
+$H_0(X;\mathbb Z)$ is free. Stabilizer character counting gives
+the stated dimension. A mask-supported $Z$ centralizer is a graph
+cycle, lifts integrally, and has the class (43.7); a unit-gain
+connector realizes its generator. A mask-supported $X$ centralizer
+is a cocycle vanishing on the off-mask generator $u$, so its class
+in $\operatorname{Hom}(H_1(X;\mathbb Z),\mathbb Z/p^a)$ is zero
+and it is an ambient coboundary. Thus both supported quotients
+vanish exactly when $p^{\min(k,a)}$ divides $p^{k-1}$, namely
+$a<k$. The Pauli scalar-compression criterion then gives precisely
+the whole-mask erasure assertion. If $a\ge k$, the supported label
+has order $p$, and recovering it is equivalent to $H\bmod p$.
+Theorem 43.2 gives $4m+1$ with replies modulo $p^k$; if $a<k$
+the label is identically zero. QED.
+
+For example the unchanged $94$-edge mask at $p=3,k=2$ has adaptive
+current and full-response cap $22$ modulo nine. Its nine-level
+supported label has cap $21$, while its three-level supported label
+is zero and needs no probes. The separate quantum mixed-error/erasure
+model of Theorem 34.1 retains a fixed minimum of $30$ qudits for
+one unknown arbitrary retained-qudit error when the supported label
+is nontrivial. Adaptive classical residue queries do not establish
+a $21$- or $22$-qudit quantum recovery channel.
+
+There is a direct obstruction to replacing the full current by its
+class: zero and $C_{UQ}$ on row $ab$ have the same $H=0$, hence
+the same class, but different residue currents and, by (43.8),
+different full modular responses. Their forced endpoint verticals
+are included. Keeping the pinned flat $A_5$ connection, frames and
+conductances fixed keeps its transport and connection-heat data
+fixed across these current inputs. The mixed-word holonomies and
+surjective $A_5$ factor from Theorem 5 persist on the same $X$;
+no new face, check, independent vertical or permutation display is
+introduced. The response here is a full modular vector, not a scalar
+real heat return or an ambient harmonic projection.
+
+### 43.6. Sources, exact replay and scope
+
+The source is the supplied research packet
+`fixed-mass-petz-wu-20261209/smith/runner/ad629a6e72c89d6d7e34b88e/attempt-1`.
+Its `proof.txt` has SHA-256
+`8a6ed16140b838532884d95348d46884ed7701b9118a014756be5433b5fabef2`.
+The pinned volume was checked against the exact local Git blob at
+`07e2d05c0af925630170bef88a56b0ec126a1d9a`; its SHA-256 is
+`fe067aa9cac42c86f2c3ba5a48a1709b2c193fb856307d3c69f2b09ab21dc5b9`.
+Theorems 43.1–43.2 are the new ordinary-proof conclusions relative
+to that pin. The physical equations, integral lifts, marked inclusion,
+CSS support calculation, modular response and fixed counts are
+repo-derived antecedents cited above; no literature-wide priority
+claim is made.
+
+The packet's existing `replay.py`, SHA-256
+`c673102c321c65a54f61a652104921117600830be264062a2ffd22169af9324a`,
+was rerun with isolated Python and bytecode disabled. Its sole final
+receipt write was intercepted and verified in memory against the
+existing `replay-results.json`, SHA-256
+`af2614932f927b539eb1f68b8558b88fb3eefdb9a35aff51f787c639954d0056`;
+the source attempt was not modified. It passed $19\,725$ full-current
+policy transcripts, including translated nonzero integral inputs,
+characteristic two and nonunit discrepancies, and $6\,000$ checks
+of the four-candidate branch against the next physical query.
+The native maximum was $22$ distinct input-edge probes. Marked-gain
+policy checks were also included at stretches with three fresh copies.
+
+That replay additionally constructs one explicit $p=3,k=2$ member
+of the pinned mixed-relator construction: $2\,303$ vertices,
+$7\,930$ edges and $5\,628$ triangles, with the same $94$-edge
+bottom mask. Its $20$-generator presentation has determinant nine,
+rank nineteen modulo three, and Smith factors nineteen units and
+nine. It verifies all $5\,628$ face holonomies, generated group
+order $60$, and exact modular-response inverses on three witness
+currents. This generated instance is not claimed byte-identical
+to an earlier archived face list; the proofs and transfers above
+apply to the retained pinned $X$ without reconstructing or changing
+its simplices. The replay's presentation/relative-homology argument
+does not claim a numerical Smith reduction of a full ambient matrix.
+
+This is an append-only mathematical write-up using the pinned
+`theory-volume-template` skill and the supplied proof/replay, with
+no delegated or independent review, Lean/kernel compilation, build,
+worktree creation, repository write or publication. Universal inputs,
+cyclic moduli, static-word converses and randomized lower bounds are
+covered by the proofs, not inferred from the finite replay. No new
+adaptive radius-two/three cap, real-heat class decoder or quantum
+adaptive-recovery theorem is asserted.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,36 @@
+**Corollary 43.3 (Twenty-two versus twenty-one on the native mask).**
+Take the five source edges, oriented along their $a$-to-$b$ branches,
+
+$$
+ab,\quad ac,\quad cb,\quad ad,\quad db,
+\qquad s=4.
+\tag{43.6}
+$$
+
+The literal physical graph has $94$ edges, $78$ vertices and cycle
+rank $17$. Its exact one-substitution adaptive caps are $22$ for
+the full current and $21$ for every nontrivial marked gain covered
+by Theorem 43.2. The joint task of recovering current and label has
+cap $22$. With $b$ attached rooted-tree source edges the respective
+caps are $22+4b$ and $21+4b$. The fixed full-current and nontrivial
+label minima at this stretch remain $6m+\nu(J)$ and $6m$.
+
+Proof. There are $18$ horizontal segments per source edge and one
+vertical per source vertex, giving $5\cdot18+4=94$ edges. The four
+paths contribute $14$ internal vertices per row, giving
+$2\cdot4+5\cdot14=78$ vertices. The mask is connected, so its
+rank is $94-78+1=17$. Its source totals have the actual shared-edge
+form $(-x-y,x,x,y,y)$ in the order (43.6), and zero totals on
+attached trees. No two disjoint triangles replace this geometry.
+Theorems 43.1–43.2 give the adaptive counts with $m=5+b$.
+The full current determines its label, proving the joint count.
+Theorems 40.2 and 33.1 give the fixed counts with radius one.
+On the bare source, $\{a,b\}$ is a vertex cover and no singleton
+is, so these fixed counts are $32$ and $30$. QED.
+
+The one-query difference compares the optimal tasks. It does not
+claim that every optimal $21$-query scalar policy extends to a
+current policy by just one more query. The policy in Theorem 43.1
+instead exploits one actual endpoint vertical after detecting the
+erroneous row, subtracting all other incident rows as in (43.4).
+
