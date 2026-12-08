@@ -1,0 +1,8 @@
+## 970. Exact qubit reconstruction and the next small-signal term
+
+Use the common measure-and-prepare half-trace loss of §968. Fix
+$m\ge3$, put $\omega=e^{2\pi i/m}$, and first consider the qubit
+vectors
+$\phi_k(t)=\sqrt{1-t}|0\rangle+\sqrt t\,\omega^k|1\rangle$.
+Here $0<t<1$ and $0\le k<m$.
+
