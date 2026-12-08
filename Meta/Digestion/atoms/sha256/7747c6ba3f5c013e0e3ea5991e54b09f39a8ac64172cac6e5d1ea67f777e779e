@@ -1,0 +1,44 @@
+**Theorem 998.1 (Exact envelope and its sharp collapse).** For each $0\le\ell<q$ and $p\in[0,1]$, the smallest possible source probability in the lower eigenspace of a balanced conditional $M$ is
+$$
+V(q,\ell,p)=
+\left(\frac{c^2-b}{c\sqrt{R_0-b}+\sqrt b\,\sqrt{R_0-c^2}}\right)^2.
+\tag{998.1}
+$$
+The minimum is attained with real data. Set $delta=q-ell$. Along every sequence $qdownarrow0$, $0leell<q$,
+$$
+\min_{0\le p\le1} V(q,\ell,p)\sim 2\delta\sqrt q .
+\tag{998.2}
+$$
+Every sequence attaining the leading minimum obeys $p/(\delta\sqrt q)\to1/2$. In particular if $ell/q\to u<1$, the minimum is asymptotic to $2(1-u)q^{3/2}$. There is an absolute $C>0$ such that for all sufficiently small $q$ and every $0\le\ell<q$,
+$$
+V(q,\ell,p)\ge C\frac{(\delta+p/\sqrt q)^2}{\delta+p/q}.
+\tag{998.3}
+$$
+
+*Proof.* For the upper eigenvector $m_+$ of $M$, the balancing equation reads $|\langle z,m_+\rangle|^2=b$. The bounds $1/h\le R_0\le1/q$, $0\le\ell<q$ give $0<b<R_0$. Also $c^2\ge1/h$ and
+$$
+1/h-b\ge\frac{q-\ell}{h(1-2\ell)}>0.
+$$
+Resolve both $\psi$ and $m_+$ along the unit direction $z/\sqrt{R_0}$ and its orthogonal complement. The triangle inequality bounds their overlap in modulus by $(c\sqrt b+\sqrt{R_0-c^2}\sqrt{R_0-b})/R_0$. Aligning the two components with common phases attains the bound and can be done with real data. The complementary probability is the square of $(c\sqrt{R_0-b}-\sqrt b\sqrt{R_0-c^2})/R_0$. Rationalizing this positive difference gives (998.1).
+
+For the estimates put $g=q^{-1/2}-h^{-1/2}$ and $j=q^{-1}-h^{-1}$. Direct expansion gives
+$$
+\begin{aligned}
+c^2-b&=\frac{\delta}{h(1-2\ell)}+
+\left(2h^{-1/2}g+\frac{\ell j}{1-2\ell}\right)p+g^2p^2,\\
+R_0-b&=\frac{\delta}{h(1-2\ell)}+\frac{1-\ell}{1-2\ell}jp,\\
+R_0-c^2&=g^2p(1-p).
+\end{aligned}
+$$
+These identities show that $c^2-b$ is bounded below by a positive constant times $\delta+p/\sqrt q+p^2/q$. Also $R_0-c^2\le R_0-b=O(\delta+p/q)$ and $c+\sqrt b=O(1+p/\sqrt q)$. The constants are uniform over $\ell<q$ for small $q$. Insert these bounds in (998.1), and use $(\delta+y)(1+y)\le2(\delta+y+y^2)$ for $0<\delta<1$, $y=p/\sqrt q$. This proves (998.3).
+
+Put $p=x\delta\sqrt q$. For $x$ in a compact subinterval of $(0,\infty)$, the same identities give
+$$
+c^2-b=(1+2x+o(1))\delta,\qquad
+R_0-b=(x+o(1))\frac{\delta}{\sqrt q},\qquad
+R_0-c^2=(x+o(1))\frac{\delta}{\sqrt q},
+$$
+with errors uniform as $q\downarrow0$ and $0<\delta\le q$. Also $c,\sqrt b\to1$. Hence $V/(\delta\sqrt q)\to(1+2x)^2/(4x)$. By (998.3), this normalized quantity is at least $C(1+x)^2/(\sqrt q+x)$, which diverges if $x\to0$ or $x\to\infty$. The limiting function has a unique minimum $2$ at $x=1/2$. This proves (998.2) and the asserted location of every leading minimizer. $\square$
+
+Finite loss in a balanced pure qubit experiment forces every positive-weight conditional to be faithful. If a conditional were rank one, finite loss would force it to be $P$. Balancing would then give $|\langle z,\psi\rangle|=1$, whereas faithfulness and trace one of $Q$ give $\langle z,\psi\rangle\ge h^{-1/2}>1$.
+

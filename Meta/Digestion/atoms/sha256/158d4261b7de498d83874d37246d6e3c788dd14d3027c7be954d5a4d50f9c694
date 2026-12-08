@@ -1,0 +1,24 @@
+**Proposition 997.1 (A scalar interval for balanced real flags).** Let a real pure qubit source be $P=|\psi\rangle\langle\psi|$ with real, faithful retained reference $Q$. Let the conditional references $M_i$ be real symmetric densities with true mean $Q$ under positive weights $w_i$. Suppose every ordinary returned flag has probability $w_i$. In the retained orthonormal basis whose first vector is proportional to $Q^{-1/2}\psi$, there is an $a\in(0,1)$ with
+$$
+M_i=M(x_i),\quad Q=M(x_0),\quad
+M(x)=\begin{pmatrix}a&x\\x&1-a\end{pmatrix},\quad
+\sum_i w_i x_i=x_0,\quad |x_i|\le\sqrt{a(1-a)} .
+$$
+Every such family with faithful mean arises in this way. Set
+$$
+r(x)=\sqrt{a(1-a)-x^2},\quad
+\beta(x)=\arctan\frac{x}{a+r(x)},\quad
+\phi(x)=\frac{(a+r(x),x)^{\mathsf T}}{\sqrt{a(1+2r(x))}} .
+$$
+The source is $\psi=\phi(x_0)$. For finite entropy loss, the exact half trace distance and loss are
+$$
+\frac{\|A-R\|_1}{2}=\sum_i w_i|\sin(\beta(x_i)-\beta(x_0))|,
+\qquad
+\Delta=\sum_i w_i f(x_i)-f(x_0),\quad
+f(x)=-\langle\psi,\log M(x)\psi\rangle.
+\tag{997.1}
+$$
+The angle is strictly increasing on the open interval of faithful conditionals.
+
+*Proof.* Put $z=Q^{-1/2}\psi$. A returned flag has its original probability precisely when $z^{\mathsf T}M_i z=1$. With the specified basis the upper diagonal entry of every $M_i$ equals $a=\|z\|^{-2}$, and trace one fixes the other diagonal. Conversely start with $M(x_0)>0$ and set $\psi=\sqrt{M(x_0)}e_0/\sqrt a$. This produces $z=e_0/\sqrt a$ and balances every flag. Cayley–Hamilton gives $\sqrt{M(x)}=(M(x)+r(x)I)/\sqrt{1+2r(x)}$, so the returned vector is exactly $\phi(x)$. Direct sums of pure-state trace norms and the entropy expression give (997.1). Differentiating on the interior yields $\beta'(x)=(1+(1-a)/r(x))/(1+2r(x))>0$. $\square$
+

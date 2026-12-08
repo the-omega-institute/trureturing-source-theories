@@ -2109,3 +2109,107 @@ If $P$ and all original $M_i$ are real in a common retained basis, choose the so
 The reduction in §996 constructs a new physical flag experiment by reweighting its conditional densities. The construction preserves the retained marginal and, in the common-flag case, the normalization of each returned block. The environment of the reduced experiment carries the resulting probability law.
 
 ## 追加锚（本行以下为增补区）
+
+## 997. Exact angular coordinates for balanced real qubit flags
+
+**Proposition 997.1 (A scalar interval for balanced real flags).** Let a real pure qubit source be $P=|\psi\rangle\langle\psi|$ with real, faithful retained reference $Q$. Let the conditional references $M_i$ be real symmetric densities with true mean $Q$ under positive weights $w_i$. Suppose every ordinary returned flag has probability $w_i$. In the retained orthonormal basis whose first vector is proportional to $Q^{-1/2}\psi$, there is an $a\in(0,1)$ with
+$$
+M_i=M(x_i),\quad Q=M(x_0),\quad
+M(x)=\begin{pmatrix}a&x\\x&1-a\end{pmatrix},\quad
+\sum_i w_i x_i=x_0,\quad |x_i|\le\sqrt{a(1-a)} .
+$$
+Every such family with faithful mean arises in this way. Set
+$$
+r(x)=\sqrt{a(1-a)-x^2},\quad
+\beta(x)=\arctan\frac{x}{a+r(x)},\quad
+\phi(x)=\frac{(a+r(x),x)^{\mathsf T}}{\sqrt{a(1+2r(x))}} .
+$$
+The source is $\psi=\phi(x_0)$. For finite entropy loss, the exact half trace distance and loss are
+$$
+\frac{\|A-R\|_1}{2}=\sum_i w_i|\sin(\beta(x_i)-\beta(x_0))|,
+\qquad
+\Delta=\sum_i w_i f(x_i)-f(x_0),\quad
+f(x)=-\langle\psi,\log M(x)\psi\rangle.
+\tag{997.1}
+$$
+The angle is strictly increasing on the open interval of faithful conditionals.
+
+*Proof.* Put $z=Q^{-1/2}\psi$. A returned flag has its original probability precisely when $z^{\mathsf T}M_i z=1$. With the specified basis the upper diagonal entry of every $M_i$ equals $a=\|z\|^{-2}$, and trace one fixes the other diagonal. Conversely start with $M(x_0)>0$ and set $\psi=\sqrt{M(x_0)}e_0/\sqrt a$. This produces $z=e_0/\sqrt a$ and balances every flag. Cayley–Hamilton gives $\sqrt{M(x)}=(M(x)+r(x)I)/\sqrt{1+2r(x)}$, so the returned vector is exactly $\phi(x)$. Direct sums of pure-state trace norms and the entropy expression give (997.1). Differentiating on the interior yields $\beta'(x)=(1+(1-a)/r(x))/(1+2r(x))>0$. $\square$
+
+## 998. Sharp low-eigenvalue exposure in balanced qubit recovery
+
+Fix a faithful retained qubit density $Q=\operatorname{diag}(q,h)$, $h=1-q$, $0<q<1/2$. Let $\psi$ be a unit source vector and put $z=Q^{-1/2}\psi$. A conditional reference $M$ is balanced when $\langle z,Mz\rangle=1$. This is the exact condition of unchanged ordinary returned flag probability. Write $\ell$ for the smaller eigenvalue of $M$ and $p=|\langle e_L,\psi\rangle|^2$. When $\ell<q$, define
+$$
+R_0=\|z\|^2=p/q+(1-p)/h,\qquad c=\langle z,\psi\rangle=p/\sqrt q+(1-p)/\sqrt h,\qquad
+b=\frac{1-\ell R_0}{1-2\ell}.
+$$
+
+**Theorem 998.1 (Exact envelope and its sharp collapse).** For each $0\le\ell<q$ and $p\in[0,1]$, the smallest possible source probability in the lower eigenspace of a balanced conditional $M$ is
+$$
+V(q,\ell,p)=
+\left(\frac{c^2-b}{c\sqrt{R_0-b}+\sqrt b\,\sqrt{R_0-c^2}}\right)^2.
+\tag{998.1}
+$$
+The minimum is attained with real data. Set $delta=q-ell$. Along every sequence $qdownarrow0$, $0leell<q$,
+$$
+\min_{0\le p\le1} V(q,\ell,p)\sim 2\delta\sqrt q .
+\tag{998.2}
+$$
+Every sequence attaining the leading minimum obeys $p/(\delta\sqrt q)\to1/2$. In particular if $ell/q\to u<1$, the minimum is asymptotic to $2(1-u)q^{3/2}$. There is an absolute $C>0$ such that for all sufficiently small $q$ and every $0\le\ell<q$,
+$$
+V(q,\ell,p)\ge C\frac{(\delta+p/\sqrt q)^2}{\delta+p/q}.
+\tag{998.3}
+$$
+
+*Proof.* For the upper eigenvector $m_+$ of $M$, the balancing equation reads $|\langle z,m_+\rangle|^2=b$. The bounds $1/h\le R_0\le1/q$, $0\le\ell<q$ give $0<b<R_0$. Also $c^2\ge1/h$ and
+$$
+1/h-b\ge\frac{q-\ell}{h(1-2\ell)}>0.
+$$
+Resolve both $\psi$ and $m_+$ along the unit direction $z/\sqrt{R_0}$ and its orthogonal complement. The triangle inequality bounds their overlap in modulus by $(c\sqrt b+\sqrt{R_0-c^2}\sqrt{R_0-b})/R_0$. Aligning the two components with common phases attains the bound and can be done with real data. The complementary probability is the square of $(c\sqrt{R_0-b}-\sqrt b\sqrt{R_0-c^2})/R_0$. Rationalizing this positive difference gives (998.1).
+
+For the estimates put $g=q^{-1/2}-h^{-1/2}$ and $j=q^{-1}-h^{-1}$. Direct expansion gives
+$$
+\begin{aligned}
+c^2-b&=\frac{\delta}{h(1-2\ell)}+
+\left(2h^{-1/2}g+\frac{\ell j}{1-2\ell}\right)p+g^2p^2,\\
+R_0-b&=\frac{\delta}{h(1-2\ell)}+\frac{1-\ell}{1-2\ell}jp,\\
+R_0-c^2&=g^2p(1-p).
+\end{aligned}
+$$
+These identities show that $c^2-b$ is bounded below by a positive constant times $\delta+p/\sqrt q+p^2/q$. Also $R_0-c^2\le R_0-b=O(\delta+p/q)$ and $c+\sqrt b=O(1+p/\sqrt q)$. The constants are uniform over $\ell<q$ for small $q$. Insert these bounds in (998.1), and use $(\delta+y)(1+y)\le2(\delta+y+y^2)$ for $0<\delta<1$, $y=p/\sqrt q$. This proves (998.3).
+
+Put $p=x\delta\sqrt q$. For $x$ in a compact subinterval of $(0,\infty)$, the same identities give
+$$
+c^2-b=(1+2x+o(1))\delta,\qquad
+R_0-b=(x+o(1))\frac{\delta}{\sqrt q},\qquad
+R_0-c^2=(x+o(1))\frac{\delta}{\sqrt q},
+$$
+with errors uniform as $q\downarrow0$ and $0<\delta\le q$. Also $c,\sqrt b\to1$. Hence $V/(\delta\sqrt q)\to(1+2x)^2/(4x)$. By (998.3), this normalized quantity is at least $C(1+x)^2/(\sqrt q+x)$, which diverges if $x\to0$ or $x\to\infty$. The limiting function has a unique minimum $2$ at $x=1/2$. This proves (998.2) and the asserted location of every leading minimizer. $\square$
+
+Finite loss in a balanced pure qubit experiment forces every positive-weight conditional to be faithful. If a conditional were rank one, finite loss would force it to be $P$. Balancing would then give $|\langle z,\psi\rangle|=1$, whereas faithfulness and trace one of $Q$ give $\langle z,\psi\rangle\ge h^{-1/2}>1$.
+
+**Theorem 998.2 (Critical logarithmic loss for a nearly singular flag).** Let $0<\ell_q<q$ satisfy
+$$
+q^{3/2}\log(1/\ell_q)\longrightarrow L\in(0,\infty).
+$$
+For each $q$ minimize
+$$
+G_q(P,M)=\langle\psi,[\log Q-\log M+D(\log)_Q[M-Q]]\psi\rangle
+\tag{998.4}
+$$
+over all pure qubit sources and balanced conditionals with smaller eigenvalue exactly $\ell_q$. The minimum converges to $2L$. There are faithful two-flag realizations with both actual marginals for which the rare weight $v=q^3$ and the full entropy loss obey $\Delta/v\to 2L$.
+
+*Proof.* The positive ordered-resolvent remainder of Theorem 994.1 gives $G_q\ge0$. Positivity of the logarithm derivative and $M-Q\succeq-Q$ give $D(\log)_Q[M-Q]\succeq-I$. Writing $W$ for the actual source probability at the lower eigenvalue of $M$ yields
+$$
+G_q\ge W\log(1/\ell_q)-p\log(1/q)-(1-p)\log(1/h)-1 .
+\tag{998.5}
+$$
+Here $\ell_q/q\to0$. For any sequence along which $G_q$ is bounded above, use (998.3) in (998.5) and put $x=p/q^{3/2}$. Since $\delta/q\to1$, the contribution $W\log(1/\ell_q)$ dominates a positive constant times $(1+x)^2/(\sqrt q+x)$ for small $q$. The negative source term has magnitude at most $xq^{3/2}\log(1/q)+O(q)$. Thus boundedness forces $x$ to stay in a compact subinterval of $(0,\infty)$, first excluding $x\to\infty$ by the linear lower growth and then excluding $x\to0$. Now (998.5) also gives $W=O(q^{3/2})$. Both $\psi$ and the upper eigenline of $M$ then tend to the high retained line, and $H_{HH}\to0$ for $H=M-Q$. In the expectation of $D(\log)_Q(H)$, the low diagonal term has magnitude at most $p/q=O(\sqrt q)$, the high term tends to zero, and the off-diagonal term is $O(\sqrt p\,|\log q|)=o(1)$ by the divided difference of $\log$. Also $\langle\psi,\log Q\,\psi\rangle=o(1)$. It follows that
+$$
+G_q=W\log(1/\ell_q)+o(1)
+$$
+on every bounded sequence, since the upper conditional eigenvalue tends to one. Theorem 998.1 therefore gives $\liminf G_q\ge2L$. For the matching upper bound choose $p=q^{3/2}/2$ and attain (998.1). Then $W\sim2q^{3/2}$, and the same direct estimates of the logarithm and derivative show $G_q\to2L$.
+
+For the physical realization use this attaining $M$ in a flag of weight $v=q^3$, and use $C=(Q-vM)/(1-v)$ in the other flag. For small $q$, $C\succeq(q/2)I$ and both conditional matrices have trace one. The true retained mean is $Q$ and the environmental marginal is $\operatorname{diag}(v,1-v)$. The second flag is balanced because the first flag and the mean are balanced. After the mean cancels the logarithm derivatives, the full loss is $vG_q(P,M)+(1-v)G_q(P,C)$. The positive resolvent formula gives $G_q(P,C)=O(v^2/q^2)=o(v)$. Together these give $\Delta/v\to2L$. $\square$
+
+## 追加锚（本行以下为增补区）
