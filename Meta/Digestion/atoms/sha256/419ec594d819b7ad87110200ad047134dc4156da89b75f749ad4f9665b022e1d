@@ -1,0 +1,44 @@
+**Marginal contraction and initial budgets.** Let $\sigma=\rho_F$ and
+$\mathcal I=S(\rho_S)+S(\sigma)-S(\rho)$. Pauli twirling the whole
+prefix changes its factor in $J_F$ only by a sign. Lieb concavity of
+each mixed trace therefore gives $E_F(\rho)\ge E_F^{(1)}(\sigma)$,
+exactly as (343.3). Twirling the cap likewise gives
+$E_S(\rho)\ge E_S(\rho_S)$, since every prefix jump is trivial on it.
+The proved one-qubit Wu v1 Theorem 3.1/(3.4) inequality, extended by continuity to all ranks,
+gives $\Delta_F(\sigma):=E_F^{(1)}(\sigma)-\alpha D(\sigma\Vert d_\beta)\ge0$.
+The exact chain rule (343.1), now split once more, yields
+
+$$
+0\ge\Delta\ge\Delta_F+E_S-\alpha D_s-\alpha\mathcal I.
+\tag{380.7}
+$$
+
+Since $\alpha L_S=o(1)$, (380.6) implies
+$E_S-\alpha D_s\ge(1-\alpha L_S)E_S\ge0$ eventually. In particular
+$0\le\Delta_F\le\alpha\mathcal I$; this absorbs only the marginal
+relative entropy, not the unproved conditional LSI remainder of §343.
+
+For clarity the required initial occupation estimate does not use an
+entropy inversion. In (339.1) there is no warm block and $H=-S(\rho)$.
+For each slow site $1-t_i/\beta\ge1/2$ eventually, so Young absorption
+as in (339.2) gives $R_i\ge c w_i-Cq_i$. The single cap term is
+$O(a)$ by (339.3), and $\alpha S(\rho)\ge0$. Thus $w_i=O(A)$.
+Subadditivity and dephasing give $S(\rho_S)\le\sum_i h_2(w_i)=O(\tau A)$,
+so $\mathcal I\le2S(\rho_S)=O(\tau A)$ by Araki–Lieb. Also
+$D_s\le\sum_i t_iw_i+\sum_i\log(1+q_i)=O(TA)$. Equation (380.7) gives
+$E_S\le\alpha(D_s+\mathcal I)=o(A)$, and hence $h=o(A)$.
+The cap formula itself, uniformly over all cap states, reads
+
+$$
+\Delta_F(\sigma)=\alpha S(\sigma)+O_I(a),\qquad
+S(\sigma)\le\mathcal I+O_I(\beta a)=O(\tau A).
+\tag{380.8}
+$$
+
+Here $\beta a=o(\tau A)$ because $T=o(\beta)$ and exponents are compact
+interior. First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ gives its
+smaller eigenvalue $\ell_F\to0$. Then $S(\sigma)\ge h_2(\ell_F)$ and
+$h_2(LA)\sim L\tau A$ give $\ell_F=O(A)$ for a sufficiently large
+fixed $L$. This supplies the entropy inversion missing from (339.5)
+when its positive lower ratio is removed.
+

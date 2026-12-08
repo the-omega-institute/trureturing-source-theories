@@ -1,0 +1,77 @@
+**Theorem 380.1 (one-cap zero-ratio prefix tail).** Let $p$ range over
+any fixed compact $I\Subset(1,\infty)$. For every complex density
+$\rho\ge0$ of any rank with $\Delta(\rho)\le0$, let $\rho_H$ be its
+largest spectral component and $\rho_L=\rho-\rho_H$. Eventually that
+component is simple. There is a unit cap vector $\phi_\beta$ such that,
+with $|b_i\rangle$ the prefix word having its only empty bit at $i$,
+
+$$
+\begin{gathered}
+\left\|\rho_L-\sum_{i\in S}q_i
+ |b_i,\phi_\beta\rangle\langle b_i,\phi_\beta|\right\|_1=o(A),
+\qquad\ell:=\operatorname{Tr}\rho_L=\sum_iq_i+o(A),\\
+w_i:=\operatorname{Tr}\rho Q_i=q_i+o(A),\qquad
+S(\rho)=\tau\sum_iq_i+o(\tau A),\qquad
+\operatorname{Tr}(\rho_HQ_i)=o(A)\quad(i\in S).
+\end{gathered}
+\tag{380.2}
+$$
+
+Equivalently the model tail is $\sum_iq_i|J_i\xi_\beta\rangle
+\langle J_i\xi_\beta|+o_1(A)$, where $\xi_\beta$ is a unit top
+spectral vector of the actual state. Assertions are uniform sequentially
+over the stated schedules, signs, ranks and compact exponents. No
+condition is imposed on $\beta A$ or on the relative slow rates.
+
+**Proof: uniform signed projection.** Put
+$\mathcal L_iX=XJ_i-\sqrt{q_i}J_iX$. For every Hermitian $X$ on
+prefix tensor an arbitrary finite auxiliary space, its Hilbert–Schmidt
+projection is $PX=G\otimes V$, where
+$V=\operatorname{Tr}_S[(G\otimes I)X]$, and
+
+$$
+\|X-PX\|_2^2\le C_k\sum_{i\in S}\|\mathcal L_iX\|_2^2,
+\qquad 0\le q_i\le1.
+\tag{380.3}
+$$
+
+Here $C_k$ is independent of temperatures, signs and auxiliary dimension.
+For one site write $X=\begin{pmatrix}U&W\\W^*&V_0\end{pmatrix}$,
+$s=\sqrt q$, $g_q=\operatorname{diag}(s,1)/\sqrt{1+q}$. Directly,
+
+$$
+\|\mathcal LX\|_2^2=\|U-sV_0\|_2^2+(1+q)\|W\|_2^2,
+\quad \|X-PX\|_2^2=\frac{\|U-sV_0\|_2^2}{1+q}+2\|W\|_2^2.
+$$
+
+Thus $C_1=2$ works. For the induction first project onto
+$g_{q_1}\otimes V_1$, with error $r_1\le\sqrt2\|\mathcal L_1X\|_2$.
+For $i>1$ write $J_i=Z_1^{\eta_i}\otimes J_i'$. Since $g_{q_1}$
+commutes with $Z_1$, its projected gradient has norm exactly
+$\|V_1J_i'-\sqrt{q_i}J_i'V_1\|_2$, bounded by
+$\|\mathcal L_iX\|_2+2r_1$. Orthogonality and induction prove
+(380.3), for example with $C_k=2+16kC_{k-1}$. Successive projections
+are precisely $P$. If $X\ge0$, weighted partial trace gives $V\ge0$.
+
+For real $0<r<1$ and $x,y\ge0$, integral Cauchy–Schwarz gives
+
+$$
+(x^r-y^r)(x^{1-r}-y^{1-r})\ge4r(1-r)(\sqrt x-\sqrt y)^2.
+$$
+
+Indeed for $x>y>0$ apply it to $t^{(r-1)/2}$ and $t^{-r/2}$ on
+$[y,x]$; symmetry and limits cover equality and zero endpoints.
+In an eigenbasis of $\rho$, the exact energy (338.2) is
+$c_p/(1+q_i)$ times the sum of the left side with
+$x=\lambda_u$, $y=q_i\lambda_v$, weighted by $|(J_i)_{uv}|^2$.
+Consequently, with $X=\sqrt\rho$ and $E_S=\sum_{i\in S}E_i$,
+
+$$
+E_i\ge\frac2{1+q_i}\|XJ_i-\sqrt{q_i}J_iX\|_2^2\ge0,
+\qquad h:=\|X-G\otimes V\|_2^2\le C_kE_S.
+\tag{380.4}
+$$
+
+This is an exact square-root intertwining estimate, valid at singular
+rank, rather than a linearized or unsigned commutator replacement.
+

@@ -1,0 +1,39 @@
+**A weak entropy comparison with controlled constants.** For densities
+$R$ and $D>0$, put $M=1/\lambda_{\min}(D)$. The scalar function
+$f(x)=x\log x-x+1$ satisfies, for $0\le x\le M$,
+
+$$
+f(x)\le4(1+\log M)(\sqrt x-1)^2.
+\tag{380.5}
+$$
+
+On $[0,1]$, $\log x\le x-1$ gives $f(x)\le(x-1)^2$, whose ratio
+to $(\sqrt x-1)^2$ is at most four. On $[1,4]$ put $y=\sqrt x$:
+$[f(y^2)]'=4y\log y\le8(y-1)$, and integrate from one. For $x\ge4$,
+$(\sqrt x-1)^2\ge x/4$ and $f(x)\le x\log x$. Continuity covers zero.
+
+For eigenpairs $(\lambda_u,u)$ of $R$ and $(\mu_v,v)$ of $D$, the
+Nussbaum–Szkoła overlap laws are $P_{uv}=\lambda_u|\langle u,v\rangle|^2$
+and $Q_{uv}=\mu_v|\langle u,v\rangle|^2$. Omit common zero cells.
+Then $P/Q=\lambda_u/\mu_v\le M$, and direct summation gives
+
+$$
+D(R\Vert D)=\sum Qf(P/Q),\qquad
+\sum(\sqrt P-\sqrt Q)^2=\|\sqrt R-\sqrt D\|_2^2.
+$$
+
+Apply this to $R=\rho_S$, $D=D_S$. Its scalar projection coefficient
+$s=\operatorname{Tr}(G\sqrt{\rho_S})$ lies in $[0,1]$. By (380.3)–(380.4),
+$2(1-s)\le2(1-s^2)\le2C_kE_S(\rho_S)$. Hence
+
+$$
+D_s:=D(\rho_S\Vert D_S)\le L_SE_S(\rho_S),\qquad
+L_S=8C_k\left[1+\sum_i(t_i+\log(1+q_i))\right]=O_k(1+T).
+\tag{380.6}
+$$
+
+The reference is faithful at each finite temperature; no lower spectral
+bound on $\rho_S$ is assumed. Constants are valid for faithful and
+singular states alike. A singular reference would require support
+restriction and its smallest positive eigenvalue; none is used here.
+

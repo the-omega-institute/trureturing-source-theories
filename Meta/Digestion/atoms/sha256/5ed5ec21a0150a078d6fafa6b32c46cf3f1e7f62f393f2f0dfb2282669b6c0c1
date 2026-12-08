@@ -1,0 +1,227 @@
+**Theorem 380.1 (one-cap zero-ratio prefix tail).** Let $p$ range over
+any fixed compact $I\Subset(1,\infty)$. For every complex density
+$\rho\ge0$ of any rank with $\Delta(\rho)\le0$, let $\rho_H$ be its
+largest spectral component and $\rho_L=\rho-\rho_H$. Eventually that
+component is simple. There is a unit cap vector $\phi_\beta$ such that,
+with $|b_i\rangle$ the prefix word having its only empty bit at $i$,
+
+$$
+\begin{gathered}
+\left\|\rho_L-\sum_{i\in S}q_i
+ |b_i,\phi_\beta\rangle\langle b_i,\phi_\beta|\right\|_1=o(A),
+\qquad\ell:=\operatorname{Tr}\rho_L=\sum_iq_i+o(A),\\
+w_i:=\operatorname{Tr}\rho Q_i=q_i+o(A),\qquad
+S(\rho)=\tau\sum_iq_i+o(\tau A),\qquad
+\operatorname{Tr}(\rho_HQ_i)=o(A)\quad(i\in S).
+\end{gathered}
+\tag{380.2}
+$$
+
+Equivalently the model tail is $\sum_iq_i|J_i\xi_\beta\rangle
+\langle J_i\xi_\beta|+o_1(A)$, where $\xi_\beta$ is a unit top
+spectral vector of the actual state. Assertions are uniform sequentially
+over the stated schedules, signs, ranks and compact exponents. No
+condition is imposed on $\beta A$ or on the relative slow rates.
+
+**Proof: uniform signed projection.** Put
+$\mathcal L_iX=XJ_i-\sqrt{q_i}J_iX$. For every Hermitian $X$ on
+prefix tensor an arbitrary finite auxiliary space, its Hilbert–Schmidt
+projection is $PX=G\otimes V$, where
+$V=\operatorname{Tr}_S[(G\otimes I)X]$, and
+
+$$
+\|X-PX\|_2^2\le C_k\sum_{i\in S}\|\mathcal L_iX\|_2^2,
+\qquad 0\le q_i\le1.
+\tag{380.3}
+$$
+
+Here $C_k$ is independent of temperatures, signs and auxiliary dimension.
+For one site write $X=\begin{pmatrix}U&W\\W^*&V_0\end{pmatrix}$,
+$s=\sqrt q$, $g_q=\operatorname{diag}(s,1)/\sqrt{1+q}$. Directly,
+
+$$
+\|\mathcal LX\|_2^2=\|U-sV_0\|_2^2+(1+q)\|W\|_2^2,
+\quad \|X-PX\|_2^2=\frac{\|U-sV_0\|_2^2}{1+q}+2\|W\|_2^2.
+$$
+
+Thus $C_1=2$ works. For the induction first project onto
+$g_{q_1}\otimes V_1$, with error $r_1\le\sqrt2\|\mathcal L_1X\|_2$.
+For $i>1$ write $J_i=Z_1^{\eta_i}\otimes J_i'$. Since $g_{q_1}$
+commutes with $Z_1$, its projected gradient has norm exactly
+$\|V_1J_i'-\sqrt{q_i}J_i'V_1\|_2$, bounded by
+$\|\mathcal L_iX\|_2+2r_1$. Orthogonality and induction prove
+(380.3), for example with $C_k=2+16kC_{k-1}$. Successive projections
+are precisely $P$. If $X\ge0$, weighted partial trace gives $V\ge0$.
+
+For real $0<r<1$ and $x,y\ge0$, integral Cauchy–Schwarz gives
+
+$$
+(x^r-y^r)(x^{1-r}-y^{1-r})\ge4r(1-r)(\sqrt x-\sqrt y)^2.
+$$
+
+Indeed for $x>y>0$ apply it to $t^{(r-1)/2}$ and $t^{-r/2}$ on
+$[y,x]$; symmetry and limits cover equality and zero endpoints.
+In an eigenbasis of $\rho$, the exact energy (338.2) is
+$c_p/(1+q_i)$ times the sum of the left side with
+$x=\lambda_u$, $y=q_i\lambda_v$, weighted by $|(J_i)_{uv}|^2$.
+Consequently, with $X=\sqrt\rho$ and $E_S=\sum_{i\in S}E_i$,
+
+$$
+E_i\ge\frac2{1+q_i}\|XJ_i-\sqrt{q_i}J_iX\|_2^2\ge0,
+\qquad h:=\|X-G\otimes V\|_2^2\le C_kE_S.
+\tag{380.4}
+$$
+
+This is an exact square-root intertwining estimate, valid at singular
+rank, rather than a linearized or unsigned commutator replacement.
+
+**A weak entropy comparison with controlled constants.** For densities
+$R$ and $D>0$, put $M=1/\lambda_{\min}(D)$. The scalar function
+$f(x)=x\log x-x+1$ satisfies, for $0\le x\le M$,
+
+$$
+f(x)\le4(1+\log M)(\sqrt x-1)^2.
+\tag{380.5}
+$$
+
+On $[0,1]$, $\log x\le x-1$ gives $f(x)\le(x-1)^2$, whose ratio
+to $(\sqrt x-1)^2$ is at most four. On $[1,4]$ put $y=\sqrt x$:
+$[f(y^2)]'=4y\log y\le8(y-1)$, and integrate from one. For $x\ge4$,
+$(\sqrt x-1)^2\ge x/4$ and $f(x)\le x\log x$. Continuity covers zero.
+
+For eigenpairs $(\lambda_u,u)$ of $R$ and $(\mu_v,v)$ of $D$, the
+Nussbaum–Szkoła overlap laws are $P_{uv}=\lambda_u|\langle u,v\rangle|^2$
+and $Q_{uv}=\mu_v|\langle u,v\rangle|^2$. Omit common zero cells.
+Then $P/Q=\lambda_u/\mu_v\le M$, and direct summation gives
+
+$$
+D(R\Vert D)=\sum Qf(P/Q),\qquad
+\sum(\sqrt P-\sqrt Q)^2=\|\sqrt R-\sqrt D\|_2^2.
+$$
+
+Apply this to $R=\rho_S$, $D=D_S$. Its scalar projection coefficient
+$s=\operatorname{Tr}(G\sqrt{\rho_S})$ lies in $[0,1]$. By (380.3)–(380.4),
+$2(1-s)\le2(1-s^2)\le2C_kE_S(\rho_S)$. Hence
+
+$$
+D_s:=D(\rho_S\Vert D_S)\le L_SE_S(\rho_S),\qquad
+L_S=8C_k\left[1+\sum_i(t_i+\log(1+q_i))\right]=O_k(1+T).
+\tag{380.6}
+$$
+
+The reference is faithful at each finite temperature; no lower spectral
+bound on $\rho_S$ is assumed. Constants are valid for faithful and
+singular states alike. A singular reference would require support
+restriction and its smallest positive eigenvalue; none is used here.
+
+**Marginal contraction and initial budgets.** Let $\sigma=\rho_F$ and
+$\mathcal I=S(\rho_S)+S(\sigma)-S(\rho)$. Pauli twirling the whole
+prefix changes its factor in $J_F$ only by a sign. Lieb concavity of
+each mixed trace therefore gives $E_F(\rho)\ge E_F^{(1)}(\sigma)$,
+exactly as (343.3). Twirling the cap likewise gives
+$E_S(\rho)\ge E_S(\rho_S)$, since every prefix jump is trivial on it.
+The proved one-qubit Wu v1 Theorem 3.1/(3.4) inequality, extended by continuity to all ranks,
+gives $\Delta_F(\sigma):=E_F^{(1)}(\sigma)-\alpha D(\sigma\Vert d_\beta)\ge0$.
+The exact chain rule (343.1), now split once more, yields
+
+$$
+0\ge\Delta\ge\Delta_F+E_S-\alpha D_s-\alpha\mathcal I.
+\tag{380.7}
+$$
+
+Since $\alpha L_S=o(1)$, (380.6) implies
+$E_S-\alpha D_s\ge(1-\alpha L_S)E_S\ge0$ eventually. In particular
+$0\le\Delta_F\le\alpha\mathcal I$; this absorbs only the marginal
+relative entropy, not the unproved conditional LSI remainder of §343.
+
+For clarity the required initial occupation estimate does not use an
+entropy inversion. In (339.1) there is no warm block and $H=-S(\rho)$.
+For each slow site $1-t_i/\beta\ge1/2$ eventually, so Young absorption
+as in (339.2) gives $R_i\ge c w_i-Cq_i$. The single cap term is
+$O(a)$ by (339.3), and $\alpha S(\rho)\ge0$. Thus $w_i=O(A)$.
+Subadditivity and dephasing give $S(\rho_S)\le\sum_i h_2(w_i)=O(\tau A)$,
+so $\mathcal I\le2S(\rho_S)=O(\tau A)$ by Araki–Lieb. Also
+$D_s\le\sum_i t_iw_i+\sum_i\log(1+q_i)=O(TA)$. Equation (380.7) gives
+$E_S\le\alpha(D_s+\mathcal I)=o(A)$, and hence $h=o(A)$.
+The cap formula itself, uniformly over all cap states, reads
+
+$$
+\Delta_F(\sigma)=\alpha S(\sigma)+O_I(a),\qquad
+S(\sigma)\le\mathcal I+O_I(\beta a)=O(\tau A).
+\tag{380.8}
+$$
+
+Here $\beta a=o(\tau A)$ because $T=o(\beta)$ and exponents are compact
+interior. First $S(\sigma)\ge-\log\lambda_{\max}(\sigma)$ gives its
+smaller eigenvalue $\ell_F\to0$. Then $S(\sigma)\ge h_2(\ell_F)$ and
+$h_2(LA)\sim L\tau A$ give $\ell_F=O(A)$ for a sufficiently large
+fixed $L$. This supplies the entropy inversion missing from (339.5)
+when its positive lower ratio is removed.
+
+**Conditional entropy cancellation.** Write $X=G\otimes V+R$.
+Projection orthogonality and partial-trace cyclicity give exactly
+
+$$
+\sigma=V^2+\operatorname{Tr}_S R^2,\qquad
+\|\sigma-V^2\|_1=\operatorname{Tr}R^2=h=o(A).
+\tag{380.9}
+$$
+
+All cross terms vanish since $\operatorname{Tr}_S[(G\otimes I)R]=0$.
+The root model $Y=G\otimes V$ has one eigenvalue tending to one and
+all others $O(\sqrt A)$, since $\ell_F=O(A)$. Weyl's inequality and
+$\|X-Y\|_2=o(\sqrt A)$ show that corresponding small squared
+eigenvalues differ by $o(A)$. With $m=\sum_iq_i$, the low mass of
+$D_S$ is $m+O_k(A^2)$; (380.9) therefore gives
+$\ell=m+\ell_F+o(A)$. All low eigenvalues are $O(A)$, whence
+
+$$
+S(\rho)=\tau\ell+O_k(A),\qquad S(\sigma)=\tau\ell_F+O(A).
+\tag{380.10}
+$$
+
+Indeed $-Ax\log(Ax)=\tau Ax-Ax\log x$ with $x\log x$ bounded on
+$[0,C]$; the high entropy is $O(A)$. Furthermore
+$\|Q_iY\|_2^2=q_i\operatorname{Tr}V^2/(1+q_i)$ and
+$\|Q_i(X-Y)\|_2=o(\sqrt A)$ give $w_i=q_i+o(A)$.
+The binary Gibbs variational bound $h_2(w)\le\tau w+\log(1+A)$ now
+implies $S(\rho_S)\le\tau m+o(\tau A)$, without comparing $T$ to $\tau$.
+Substitution into $\mathcal I$ using (380.10) cancels both leading
+masses and yields $0\le\mathcal I=o(\tau A)$. Returning to (380.8)
+and repeating the binary inversion gives $\ell_F=o(A)$.
+
+**The actual spectral cut.** Both positive roots $X,Y$ now have one
+high eigenvalue tending to one, separated by a fixed gap from their
+$O(\sqrt A)$ spectra. The function equal to $x$ on the low spectral
+neighborhood and zero on the high one has a fixed-contour resolvent
+representation. The resolvent identity gives
+$\|X_{\rm low}-Y_{\rm low}\|_2\le C\|X-Y\|_2=o(\sqrt A)$.
+Since both low roots have Hilbert–Schmidt norm $O(\sqrt A)$, squaring
+costs $o(A)$ in trace norm. The low matrix of $D_S$ is
+$\sum_iq_i|b_i\rangle\langle b_i|+O_1(A^2)$; the low matrix of $V^2$
+has trace $o(A)$ by (380.9). Choosing its top unit vector $\phi_\beta$
+proves the tail formula. The same fixed-gap spectral projection estimate
+puts the actual top vector within $o(\sqrt A)$, up to phase, of
+$|1\cdots1,\phi_\beta\rangle$. This proves the high-occupation assertion
+and the literal-jump formulation: each prefix sign string is just a
+phase on that occupied prefix. Equations (380.10) finish (380.2). $\square$
+
+Provenance and scope: independently audited against read-only Theory
+`f31e3ba13fba399785bd2e1133aaa88805ed43ab`, especially §§301,303,338–339,343,358,
+and main `b67090f0c5a79c78b06f35b87160321fd1c22337` (main's cold-log Hessian was checked for library comparison).
+The supplied `wu-zero-ratio-two-site-proof-brief.txt`, especially its
+MULTISLOW PREFIX argument, supplies the proposed extension; the separate
+`wu-zero-ratio-slow-tail-research.txt` supplies complementary two-site
+slope and finite-sign evidence. No new numerical evidence is presumed.
+The overlap representation is standard Nussbaum–Szkoła mathematics;
+(380.5)–(380.6) are a weak comparison, not a sharp conditional constant.
+The fixed-temperature gap of §301 and entropy-gradient cancellation of
+§303 are antecedents; (380.3) supplies the needed temperature-uniform gap.
+§338 assumes a positive lower ratio; §358 concerns its specified labelled
+class. Neither directly proves this zero-ratio arbitrary-rank conclusion.
+The arXiv submission history lists v1, and the v1 HTML contains both equation anchors.
+There is one cap qubit, no warm factor, and no unrestricted Wu claim,
+fast-scale peeling estimate (343.5), Lean certificate or official acceptance.
+Only this append artifact was written; no repository writes, worktrees,
+builds, network calls or nested workers were used, and no temporary tree remains.
+

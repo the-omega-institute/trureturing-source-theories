@@ -1,0 +1,35 @@
+**The actual spectral cut.** Both positive roots $X,Y$ now have one
+high eigenvalue tending to one, separated by a fixed gap from their
+$O(\sqrt A)$ spectra. The function equal to $x$ on the low spectral
+neighborhood and zero on the high one has a fixed-contour resolvent
+representation. The resolvent identity gives
+$\|X_{\rm low}-Y_{\rm low}\|_2\le C\|X-Y\|_2=o(\sqrt A)$.
+Since both low roots have Hilbert–Schmidt norm $O(\sqrt A)$, squaring
+costs $o(A)$ in trace norm. The low matrix of $D_S$ is
+$\sum_iq_i|b_i\rangle\langle b_i|+O_1(A^2)$; the low matrix of $V^2$
+has trace $o(A)$ by (380.9). Choosing its top unit vector $\phi_\beta$
+proves the tail formula. The same fixed-gap spectral projection estimate
+puts the actual top vector within $o(\sqrt A)$, up to phase, of
+$|1\cdots1,\phi_\beta\rangle$. This proves the high-occupation assertion
+and the literal-jump formulation: each prefix sign string is just a
+phase on that occupied prefix. Equations (380.10) finish (380.2). $\square$
+
+Provenance and scope: independently audited against read-only Theory
+`f31e3ba13fba399785bd2e1133aaa88805ed43ab`, especially §§301,303,338–339,343,358,
+and main `b67090f0c5a79c78b06f35b87160321fd1c22337` (main's cold-log Hessian was checked for library comparison).
+The supplied `wu-zero-ratio-two-site-proof-brief.txt`, especially its
+MULTISLOW PREFIX argument, supplies the proposed extension; the separate
+`wu-zero-ratio-slow-tail-research.txt` supplies complementary two-site
+slope and finite-sign evidence. No new numerical evidence is presumed.
+The overlap representation is standard Nussbaum–Szkoła mathematics;
+(380.5)–(380.6) are a weak comparison, not a sharp conditional constant.
+The fixed-temperature gap of §301 and entropy-gradient cancellation of
+§303 are antecedents; (380.3) supplies the needed temperature-uniform gap.
+§338 assumes a positive lower ratio; §358 concerns its specified labelled
+class. Neither directly proves this zero-ratio arbitrary-rank conclusion.
+The arXiv submission history lists v1, and the v1 HTML contains both equation anchors.
+There is one cap qubit, no warm factor, and no unrestricted Wu claim,
+fast-scale peeling estimate (343.5), Lean certificate or official acceptance.
+Only this append artifact was written; no repository writes, worktrees,
+builds, network calls or nested workers were used, and no temporary tree remains.
+

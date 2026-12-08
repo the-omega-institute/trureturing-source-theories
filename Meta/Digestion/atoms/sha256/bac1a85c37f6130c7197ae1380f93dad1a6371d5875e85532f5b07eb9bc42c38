@@ -1,0 +1,32 @@
+**Conditional entropy cancellation.** Write $X=G\otimes V+R$.
+Projection orthogonality and partial-trace cyclicity give exactly
+
+$$
+\sigma=V^2+\operatorname{Tr}_S R^2,\qquad
+\|\sigma-V^2\|_1=\operatorname{Tr}R^2=h=o(A).
+\tag{380.9}
+$$
+
+All cross terms vanish since $\operatorname{Tr}_S[(G\otimes I)R]=0$.
+The root model $Y=G\otimes V$ has one eigenvalue tending to one and
+all others $O(\sqrt A)$, since $\ell_F=O(A)$. Weyl's inequality and
+$\|X-Y\|_2=o(\sqrt A)$ show that corresponding small squared
+eigenvalues differ by $o(A)$. With $m=\sum_iq_i$, the low mass of
+$D_S$ is $m+O_k(A^2)$; (380.9) therefore gives
+$\ell=m+\ell_F+o(A)$. All low eigenvalues are $O(A)$, whence
+
+$$
+S(\rho)=\tau\ell+O_k(A),\qquad S(\sigma)=\tau\ell_F+O(A).
+\tag{380.10}
+$$
+
+Indeed $-Ax\log(Ax)=\tau Ax-Ax\log x$ with $x\log x$ bounded on
+$[0,C]$; the high entropy is $O(A)$. Furthermore
+$\|Q_iY\|_2^2=q_i\operatorname{Tr}V^2/(1+q_i)$ and
+$\|Q_i(X-Y)\|_2=o(\sqrt A)$ give $w_i=q_i+o(A)$.
+The binary Gibbs variational bound $h_2(w)\le\tau w+\log(1+A)$ now
+implies $S(\rho_S)\le\tau m+o(\tau A)$, without comparing $T$ to $\tau$.
+Substitution into $\mathcal I$ using (380.10) cancels both leading
+masses and yields $0\le\mathcal I=o(\tau A)$. Returning to (380.8)
+and repeating the binary inversion gives $\ell_F=o(A)$.
+

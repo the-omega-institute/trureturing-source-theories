@@ -1,0 +1,24 @@
+## 380. Zero relative temperature ratio: the actual tail of a fixed slow prefix
+
+Wu's proved one-qubit inequality is Theorem 3.1/(3.4) of
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1); the general problem
+is Wu's Remark 3.15/(3.54)–(3.55).
+Retain exactly (338.1)–(338.2), ordinary trace and unhalved energy.
+There are $k\ge1$ initial slow sites, followed by exactly one cap qubit,
+and no warm modes; $k$ is fixed. All exchange signs are arbitrary.
+Write $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and
+$J_i=(\prod_{j<i:\varepsilon_{ji}=-1}Z_j)e_i$, $Q_i=J_iJ_i^*$.
+Set $S=\{1,\ldots,k\}$, $F=\{k+1\}$ and
+
+$$
+\begin{gathered}
+t_i\longrightarrow\infty,\quad T=\max_{i\in S}t_i=o(\beta),\quad t_F=\beta,
+\quad\tau=\min_{i\in S}t_i,\quad A=e^{-\tau},\quad q_i=e^{-t_i},\\
+D_S=\bigotimes_{i\in S}d_{t_i},\quad G=\sqrt{D_S},\quad
+\theta=1/p,\quad c_p=[2\theta(1-\theta)]^{-1},\\
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\quad\alpha=c_pg/\beta,\quad a=e^{-\theta\beta}+e^{-(1-\theta)\beta}.
+\end{gathered}
+\tag{380.1}
+$$
+
