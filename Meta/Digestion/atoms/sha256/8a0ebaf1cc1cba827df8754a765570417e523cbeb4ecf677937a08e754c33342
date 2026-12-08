@@ -1,0 +1,244 @@
+**Theorem 931.1 (Unrestricted coherence in the physical bounded-main chart).** Fix $n_0,K_0<\infty$, $c_0>0$, a compact set $\mathcal K$ of faithful qubit densities, and $m\ge1$. Let the environment be $\mathcal E_M\oplus\mathcal E_T$, with $1\le n=\dim\mathcal E_M\le n_0$, and put
+$$
+ D_s=\operatorname{diag}(1,s),\qquad Q=D_s/(1+s),\qquad
+ H=(1+s)B=\begin{pmatrix}M&V^*\\V&N\end{pmatrix}\ge0.
+ \tag{931.1}
+$$
+Assume $0<s<1$, $c=1-r\ge c_0$, $0\le r\le K_0s$, and the exact physical identities
+$$
+ \operatorname{Tr}_{\rm env}M=cD_s,\qquad
+ \operatorname{Tr}_{\rm env}N=rD_s.
+ \tag{931.2}
+$$
+Allow arbitrary retained coherence of $M$, arbitrary tail coherence, all four blocks $P_{T,\mu}VP_{M,\nu}$, exact kernels, and saturated $B$. Let $A_1,\ldots,A_m$ be any densities supported on $B$ with
+$$
+ \operatorname{Tr}(A_\ell)_M=c,\qquad
+ \operatorname{Tr}(A_\ell)_T=r,\qquad
+ \operatorname{Tr}_{\rm env}A_\ell=P_\ell\in\mathcal K.
+ \tag{931.3}
+$$
+There is no condition on their environmental cross blocks or on the loss caused by pinching them. Define
+$$
+ R_\ell=\sqrt H D_s^{-1/2}P_\ell D_s^{-1/2}\sqrt H,\qquad
+ \Delta_\ell=D(A_\ell\Vert B)-D(P_\ell\Vert Q).
+$$
+For every $a>0$ there are $j\ge1$ and $r_0,s_0>0$, depending only on $a,n_0,K_0,c_0,\mathcal K$, such that for $r\le r_0$ and $s\le s_0$ one environmental CPTP compressor $\mathcal C$ and one isometric environmental decoder $\mathcal J$ work for the whole family. Their compressed environmental dimension satisfies
+$$
+ d\le5n+14nj+4nm+1,\qquad \dim\mathcal H'=2d.
+ \tag{931.4}
+$$
+Writing $A_\ell'=\mathcal C(A_\ell)$, $B'=\mathcal C(B)$, $R_\ell'=\mathcal R_{B'}(P_\ell)$ and $\Delta_\ell'=D(A_\ell'\Vert B')-D(P_\ell\Vert Q)$, both retained marginals and the original main and tail identities and masses are exact, and
+$$
+ 0\le\Delta_\ell'\le\Delta_\ell,\qquad
+ \|(A_\ell-R_\ell)-\mathcal J(A_\ell'-R_\ell')\|_1
+       \le a\sqrt{\Delta_\ell}.
+ \tag{931.5}
+$$
+The same maps satisfy, with a uniform constant $C$,
+$$
+ \begin{aligned}
+ \|(A_\ell-R_\ell)-\mathcal J(A_\ell'-R_\ell')\|_1
+       &\le C(j^{-1}+\sqrt r),\\
+ \mathsf F(A_\ell,\mathcal J(A_\ell'))&\ge1-r,\\
+ \mathsf F(R_\ell,\mathcal J(R_\ell'))&\ge1-C(r+j^{-2}).
+ \end{aligned}
+ \tag{931.6}
+$$
+There is no lower bound on a positive reference eigenvalue, no restriction on the rate at which the actual losses vanish, and no dependence on tail dimension.
+
+*Proof.* We first construct a compressor for labels with small $b=|P_{HL}|$. Constants denoted by $C$ depend only on the fixed chart data. Constants $C_n$ may also depend on $n_0$. Fix one label for estimates and write $\Delta=\Delta_\ell$, $P=P_\ell$, $A=A_\ell$. In retained block order put
+$$
+ S=\sqrt H=\begin{pmatrix}U&Z\\Z^*&W\end{pmatrix},\qquad
+ Y=\sqrt{H_{HH}},\qquad W_0=\sqrt{H_{LL}},\qquad
+ T=W_0/\sqrt s,
+$$
+$$
+ D_H=Y^2=H_{HH},\qquad D_L=T^2=H_{LL}/s,\qquad
+ F=SD_s^{-1/2},\qquad F_0=\operatorname{diag}(Y,T).
+$$
+Both $D_H,D_L$ have trace one, and each has trace $r$ outside the original main environment. In particular $\|Y\|,\|T\|\le1$.
+
+The supported Gibbs identity gives $\Delta=D(A\Vert Z_B/\operatorname{Tr}Z_B)-\log\operatorname{Tr}Z_B$, where $Z_B$ is the supported Gibbs operator of §913. Thus its mass-one Gibbs gap is at most $\Delta$. Theorem 913.1 and the amplitude estimate of §909 give
+$$
+ \|Z\|_2\le C\sqrt{s\Delta},\qquad
+ \|\sqrt A-F\sqrt P\|_2\le C\sqrt\Delta.
+ \tag{931.7}
+$$
+For example $Y^2-U^2=ZZ^*$. Powers–Størmer gives $\|Y-U\|_2^2\le\operatorname{Tr}ZZ^*$, and similarly $\|W_0-W\|_2^2\le\operatorname{Tr}Z^*Z$. Adding the four retained blocks yields
+$$
+ \|F-F_0\|_2\le C\sqrt\Delta,\qquad
+ \|\sqrt A-F_0\sqrt P\|_2\le C\sqrt\Delta.
+ \tag{931.8}
+$$
+Comparison with the adjoint through $\sqrt A$ bounds $\|[F_0,\sqrt P]\|_2$ by $C\sqrt\Delta$. For a qubit,
+$P_{HL}=(\operatorname{Tr}\sqrt P)(\sqrt P)_{HL}$ and $\operatorname{Tr}\sqrt P\le\sqrt2$. Consequently
+$$
+ b\|Y-T\|_2\le C\sqrt\Delta.
+ \tag{931.9}
+$$
+This is an undivided inequality, including $b=0$.
+
+Let $E_H,E_L$ be reducing spectral projections onto the $n$ largest eigenvalues of $D_H,D_L$, respectively. If the environment has dimension $n$, take its identity. Degeneracies can be split within the eigenspace. Ky Fan's inequality and the original main projection imply
+$$
+ \operatorname{Tr}(1-E_H)D_H\le r,\qquad
+ \operatorname{Tr}(1-E_L)D_L\le r.
+ \tag{931.10}
+$$
+In particular the norms of $Y(1-E_H)$ and $T(1-E_L)$ are at most $\sqrt r$, both in operator norm and Hilbert–Schmidt norm.
+
+Here is the exact compression mechanism used throughout. For a kept environmental projection $\Pi$, containing the original main and all directions specified below, set
+$$
+ \mathcal C_E(X)=\Pi X\Pi+
+     \operatorname{Tr}((1-\Pi)X)|*\rangle\langle*|.
+ \tag{931.11}
+$$
+Decode the kept space by inclusion and the flag by a fixed unit vector in the discarded space. If there is no discarded space, omit the flag. Write $\iota$ for the joint isometry of this decoder. The compressor preserves retained marginals. Since $\Pi$ contains the original main, it also preserves (931.2) and (931.3). Support inclusion follows by applying the positive map to $A\le uB$ for some finite $u$, and entropy DPI proves $0\le\Delta'\le\Delta$. The compressed reference, its square root, and its return are block diagonal between kept space and flag. On that block diagonal algebra $\mathcal C\mathcal J$ is the identity. We only use this identity there.
+
+For the compressed pair define $S',Y',T',D_H',D_L',Z'$ in the same way. Here $D_X'=\mathcal C_E(D_X)$ for $X=H,L$. Since $E_X$ is kept and reduces $D_X$, it is an exact reducing piece of $D_X'$ with its original root. Its complementary positive trace is at most $r$, including the flag. Equations (931.7)–(931.10) hold for the compressed pair with the original $\Delta$ as upper bound. All subsequent estimates use this convention.
+
+We specify the rational vectors and their exactness before comparing returns. The scalar function
+$$
+ \varphi(t)=\frac{\sqrt t}{\sqrt t+\sqrt{1-t}}
+$$
+has a degree at most $j-1$ polynomial approximation with uniform error $C/j$, as proved in §921 by cosine coefficients of order $k^{-2}$. Hence $u/(\sqrt x+u)=\varphi(u^2/(u^2+x))$ has that error uniformly for every $u>0$ and $x\ge0$. If $v$ and the vectors $(u^2/(u^2+D))^kv$, $0\le k<j$, are kept, each resolvent step solves $(u^2+D)y=u^2x$. Projection gives the same compressed equation. The flag is uncoupled and its input is zero. Uniqueness proves exact matching of these rational powers. This remains true after adding any further kept directions. It also holds for joint $H$ if both retained environmental components of the vectors are kept.
+
+First compare the part of the return linear in $P_d=\operatorname{diag}(p,q)$, where $p=P_{HH}$ and $q=P_{LL}$. Put
+$$
+ R_d=S\operatorname{diag}(p,q/s)S,\qquad
+ L_d=\operatorname{diag}(pH_{HH},qH_{LL}/s).
+$$
+The latter transports exactly: $\mathcal C(L_d)=L_d'$. The diagonal blocks of $R_d-L_d$ are $(q/s-p)ZZ^*$ and $(p-q/s)Z^*Z$, of total trace norm at most $C\Delta$. Its high-low block is
+$$
+ pUZ+(q/s)ZW.
+ \tag{931.12}
+$$
+Here $\|pUZ\|_1\le C\sqrt{s\Delta}$, and replacing $W$ by $W_0$ costs $C\Delta$. The part $ZW_0(1-E_L)$ has trace norm at most $Cs\sqrt{r\Delta}$ by (931.7) and (931.10). These estimates also hold after compression.
+
+It remains to compare $ZW_0E_L$. The identity $H_{HL}=UZ+ZW$ gives
+$$
+ T_e^{\rm err}:=H_{HL}-YZ-ZW_0,\qquad
+ \|T_e^{\rm err}\|_2\le C s\Delta.
+ \tag{931.13}
+$$
+The superscript denotes one operator, independent of $e$. Indeed its two terms are $(U-Y)Z$ and $Z(W-W_0)$, each bounded by $\|Z\|_2^2$. For an orthonormal eigenbasis $e$ of $E_L$ with $W_0e=we$, $w>0$, the vector $wZe$ differs from
+$$
+ w(Y+w)^{-1}H_{HL}e
+ \tag{931.14}
+$$
+by at most $Cs\Delta$. The component of (931.14) in $E_H$ transports exactly. For its other component put $v=(1-E_H)H_{HL}e$. Using (931.13), $Y(1-E_H)$ of norm at most $\sqrt r$, $w\le\sqrt s$, and $r\le K_0s$ gives
+$$
+ \|v\|\le(\sqrt r+w)\|Ze\|+Cs\Delta
+          \le Cs\sqrt\Delta\quad(\Delta\le1).
+ \tag{931.15}
+$$
+Keep the environmental vectors
+$$
+ \left(\frac{w^2}{w^2+D_H}\right)^kv,\qquad 0\le k<j.
+ \tag{931.16}
+$$
+They lie in $1-E_H$. In particular $v$ is kept, so its compressed version is exactly $(1-E_H)H_{HL}'e$. The rational matching just proved compares (931.14) and its decoded compressed version to error at most $C\|v\|/j$. Zero $w$ contributes zero to $ZW_0E_L$ and requires no vector. Summing over at most $n$ columns and dividing by $s$, as in (931.12), proves
+$$
+ \|\mathcal C(R_d)-R_d'\|_1
+ \le C_n(j^{-1}+\sqrt s+\sqrt r+\sqrt\Delta)\sqrt\Delta
+ \quad(\Delta\le1).
+ \tag{931.17}
+$$
+To see explicitly why comparison of columns suffices, subtract the exactly transported $L_d$, discard the already bounded diagonal and off-diagonal terms, and compare the remaining kept-input finite-rank operator $ZW_0E_L$ after decoding. Contractivity of $\mathcal C$ and $\mathcal C\mathcal J=\mathrm{id}$ on the compressed block diagonal algebra give (931.17). This avoids any assertion that the original full return transports linearly.
+
+Next write $P_o=P-P_d$, $z=P_{HL}$, and $R_o=FP_oF^*$. Since $\|F\|_2=\|F_0\|_2=\sqrt2$, (931.8) gives
+$$
+ \|R_o-F_0P_oF_0\|_1\le Cb\sqrt\Delta.
+ \tag{931.18}
+$$
+The high-low block of $F_0P_oF_0$ is $zYT$. Decompose its environmental product as
+$$
+ YT=YE_HT+D_H(1-E_H)+Y(1-E_H)(T-Y).
+ \tag{931.19}
+$$
+The middle term transports exactly because $E_H$ is a kept reducing piece. The last term, multiplied by $b$, has trace norm at most $C\sqrt{r\Delta}$ by (931.9)–(931.10), also after compression.
+
+For the first term use its adjoint $TE_HY$. Take $Ye=ue$ in $E_H$, with $u>0$, and put $v_e=(D_L-u^2)e=(D_L-D_H)e$. Keep
+$$
+ \left(\frac{u^2}{u^2+D_L}\right)^kv_e,\qquad 0\le k<j.
+ \tag{931.20}
+$$
+Their compressed input is exactly $(D_L'-u^2)e$. The identity
+$$
+ u(T-u)e=u(T+u)^{-1}v_e
+$$
+and the same scalar approximation compare $uTe$ with its decoded compressed vector to error at most $C\|v_e\|/j$. If $u=0$, its weighted column of $TE_HY$ is zero. Finally
+$$
+ \|D_L-D_H\|_2
+ =\|T(T-Y)+(T-Y)Y\|_2\le2\|T-Y\|_2.
+$$
+Summing at most $n$ columns, multiplying by $b$, and using (931.9) proves from (931.18)–(931.20)
+$$
+ \|\mathcal C(R_o)-R_o'\|_1
+ \le C_n(b+j^{-1}+\sqrt r)\sqrt\Delta.
+ \tag{931.21}
+$$
+No division by $b$ has occurred. The identical proof covers $b=0$.
+
+We now control the actual residual $K=A-R$, including arbitrary source coherence. Let $P_T$ denote the original joint environmental tail projection. The exact sector identities and (931.8) imply
+$$
+ \|P_TF_0\sqrt P\|_2\le\sqrt{2r},\qquad
+ \|P_TF\sqrt P\|_2\le C(\sqrt r+\sqrt\Delta),\qquad
+ \|P_T\sqrt A\|_2=\sqrt r.
+$$
+Apply Schatten Hölder to the difference of the two tail-output Grams, using (931.7). This proves
+$$
+ \|K_{TT}\|_1\le C(\sqrt{r\Delta}+\Delta).
+ \tag{931.22}
+$$
+For each small-$b$ label keep both environmental components of $\operatorname{ran}K_{TM}$, at most $4n$ directions. The original main and the cross blocks of $K$ then survive decoding exactly. The remaining Hermitian operator is supported in the original tail, and trace contractivity gives
+$$
+ \|K-\mathcal J\mathcal C(K)\|_1\le2\|K_{TT}\|_1.
+$$
+Since $A'-R'=\mathcal C(K)+\mathcal C(R)-R'$, (931.17), (931.21) and (931.22) yield
+$$
+ E:=\|K-\mathcal J(A'-R')\|_1
+ \le C_n(b+j^{-1}+\sqrt s+\sqrt r+\sqrt\Delta)\sqrt\Delta
+ \quad(0\le\Delta\le1).
+ \tag{931.23}
+$$
+
+Add one reference-only rational family to secure an absolute estimate for these same maps. For each positive eigenpair $Me_i=\lambda_i e_i$, keep both environmental components of the tail projections of
+$$
+ \left(\frac{\lambda_i}{\lambda_i+H}\right)^kVe_i,
+ \qquad 0\le k<j.
+ \tag{931.24}
+$$
+This costs at most $4nj$ directions. Positivity gives $V\ker M=0$ and
+$$
+ \|Ve_i\|\le\sqrt{\lambda_i\|N\|},\qquad
+ \|N\|\le(1+s)r.
+$$
+The exact identity $(S-\sqrt{\lambda_i})e_i=(S+\sqrt{\lambda_i})^{-1}Ve_i$ and the matched rational powers imply
+$$
+ \|Se_i-\iota S'e_i\|\le C\sqrt r/j.
+ \tag{931.25}
+$$
+Kernel columns are zero for both roots. Thus the Hilbert–Schmidt error over all main columns is at most $C\sqrt{nr}/j$. Weighting their input by $D_s^{-1/2}\sqrt P$ costs at most $s^{-1/2}$, giving $C\sqrt{nr/s}/j\le C_n/j$. Both tail-input factors have squared norm exactly $r$: for instance
+$$
+ \|SD_s^{-1/2}\sqrt P\,P_T\|_2^2
+ =\operatorname{Tr}(PD_s^{-1/2}ND_s^{-1/2})=r.
+$$
+The compressed identity is identical. Embed its auxiliary input space by the same isometry and compare the normalized return purifications. Their squared distance is at most $C_n(r+j^{-2})$. Hence their root fidelity is at least $1-C_n(r+j^{-2})$, and their trace distance is at most $C_n(\sqrt r+j^{-1})$. The kept-projection Kraus operator has source success mass at least $c$, giving $\mathsf F(A,\mathcal J(A'))\ge c$ and source trace distance at most $2\sqrt{1-c^2}$. These facts prove (931.6) for the small-$b$ maps without a source coherence assumption.
+
+Put $d=j^{-1}+\sqrt r$. If $d\le1$, split at $\Delta=d$. Equation (931.23) below that point and the absolute bound above it give
+$$
+ E\le C_n\bigl(b+\sqrt s+j^{-1/2}+r^{1/4}\bigr)\sqrt\Delta
+ \quad(\Delta\ge0).
+ \tag{931.26}
+$$
+For $1<d\le2$, split at $\Delta=1$ and enlarge the same constant. All estimates are undivided at zero loss. The kept space so far has dimension at most
+$$
+ 3n+6nj+4nm+1.
+ \tag{931.27}
+$$
+Indeed the original main costs $n$, $E_H,E_L$ cost at most $2n$, (931.16) and (931.20) each cost at most $nj$, (931.24) costs $4nj$, and residual cross spans cost $4n$ per label. Every reference direction here depends only on $B$, its original splitting and $j$. Every comparison was proved for arbitrary extra kept directions.
+
+To finish uniformly over all retained source coherences, choose $\nu>0$ so that the $C_n b$ term in (931.26) is below $a/3$ whenever $b\le\nu$. Apply the small-$b$ construction to those labels. For labels with $b>\nu$ apply the stated §930 dependency. Use one kept environmental space containing both reference constructions and the requisite label cross spans, with a single erasure flag. For §930 the kept space contains its reference-selected main projection and the original main. Any enlargement therefore splits orthogonally into that new main and its complement, so its projected resolvent equations and estimates remain valid. The same stability was verified above for the small-$b$ construction. Counting the union by the sum of the two bounds, and using that the two label groups are disjoint, gives the safe bound (931.4).
+
+For the large-$b$ labels the error coefficient is at most $C_\nu(j^{-1/2}+r^{1/4})$. For the other labels it is bounded by (931.26). First fix $j$ sufficiently large for both coefficients, then fix $r_0,s_0$ sufficiently small. This proves (931.5) simultaneously for every label and every actual loss. The absolute proof (931.24)–(931.25), or its identical original-main family in §930, gives (931.6) on this same union. If $r=0$, positivity and (931.3) remove all original tail and cross blocks, and the identity on the original main proves the conclusions directly. All nonzero resolvent shifts above are strictly positive. Zero root weights were omitted explicitly. Gibbs and amplitude estimates were used on actual supports. This completes the proof, including exact kernels. $\square$
+
