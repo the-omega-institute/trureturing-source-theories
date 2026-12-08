@@ -3484,3 +3484,132 @@ them. The convexity bound of Theorem 956.1 then gives (969.2)
 for $P$. Corollary 967.2 gives the finite transfer. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 970. Exact qubit reconstruction and the next small-signal term
+
+Use the common measure-and-prepare half-trace loss of §968. Fix
+$m\ge3$, put $\omega=e^{2\pi i/m}$, and first consider the qubit
+vectors
+$\phi_k(t)=\sqrt{1-t}|0\rangle+\sqrt t\,\omega^k|1\rangle$.
+Here $0<t<1$ and $0\le k<m$.
+
+**Theorem 970.1 (Exact radius for the qubit phase orbit).**
+The minimum worst-case half-trace error after arbitrary common
+measurement and preparation is
+
+$$
+r_2(t)=\min_{0\le e\le1}
+ \sqrt{(e-t)^2+t(1-t)(1-\sqrt{e(1-e)})^2}.
+\tag{970.1}
+$$
+
+The minimizer is unique. A phase POVM and preparation of a pure
+phase vector with excited-state probability $e$ realize the
+corresponding objective in (970.1) for every $e$.
+
+*Proof.* The phase unitary is $U=\operatorname{diag}(1,\omega)$.
+Averaging a measure-and-prepare channel over the cyclic group
+preserves its form and can only improve its worst error. The
+covariant channel sends the two diagonal qubit matrix units to
+diagonal densities. Define their transition probabilities by
+$u=\langle1|\Phi(|0\rangle\langle0|)|1\rangle$ and
+$v=\langle0|\Phi(|1\rangle\langle1|)|0\rangle$. The character
+of $|0\rangle\langle1|$ is different from the diagonal character
+and from that of $|1\rangle\langle0|$ for $m\ge3$. Thus its
+image is $z|0\rangle\langle1|$ for a complex scalar $z$.
+
+Write the channel as measurement of effects $M_x$ followed by
+preparation of densities $\sigma_x$. The off-diagonal coefficient
+has absolute value at most
+$\sum_x\sqrt{(M_x)_{00}(M_x)_{11}(\sigma_x)_{00}(\sigma_x)_{11}}$
+by positivity of both factors. Cauchy–Schwarz applied with the
+two possible groupings of the factors gives
+
+$$
+|z|^2\le uv,qquad |z|^2\le(1-u)(1-v).
+$$
+
+The same inequalities apply to general outcomes by integration.
+The excited population of each returned state is
+$e=(1-t)u+t(1-v)$. For fixed $e$, the feasible $u$ increases
+with $v$. The product $uv$ increases and $(1-u)(1-v)$ decreases
+along this line. They cross at $(u,v)=(e,1-e)$, which is feasible
+for every $e\in[0,1]$. Hence $|z|\le\sqrt{e(1-e)}$.
+
+The trace norm of the two-by-two traceless error matrix gives the
+half-trace error $\sqrt{(e-t)^2+t(1-t)|1-z|^2}$. The bound on $z$
+gives the lower bound in (970.1). For equality at given $e$ use
+effects $(2/m)|\chi_k\rangle\langle\chi_k|$, where
+$\chi_k=(|0\rangle+\omega^k|1\rangle)/\sqrt2$, and prepare
+$\phi_k(e)$ on outcome $k$. The effects sum to identity.
+Summing the phases gives output excited probability $e$
+and coherence multiplier $\sqrt{e(1-e)}$, using that neither
+$\omega$ nor $\omega^2$ is one. This realizes the objective.
+The squared objective is strictly convex. The first squared term
+is strictly convex, and $1-\sqrt{e(1-e)}$ is nonnegative and
+convex, so its square is convex. Thus its minimizer is unique.
+$\square$
+
+**Theorem 970.2 (Sharp correction to the cyclic Petz reconstruction radius).**
+For fixed $m\ge3$ the radius $\delta_{\rm cl}(\lambda)$ of §968 satisfies
+
+$$
+\delta_{\rm cl}(\lambda)
+=\sqrt\lambda-3\,2^{-7/3}\lambda^{5/6}+O_m(\lambda)
+\qquad(\lambda\downarrow0).
+\tag{970.2}
+$$
+
+A phase POVM and preparation with excited population
+$e=(\lambda/2)^{2/3}$, transferred through the first-two-residue
+subspace, attain this expansion. Thus the first correction is
+independent of the fixed label count.
+
+*Proof.* In (970.1), constant vacuum preparation has error $\sqrt t$.
+A minimizer therefore obeys $|e-t|\le\sqrt t$. Uniformly for
+$0\le e\le t+\sqrt t$, the squared objective is
+
+$$
+t+e^2-2t\sqrt e+O(t^{3/2}).
+$$
+
+Indeed $te=O(t^{3/2})$ there, and replacing $\sqrt{e(1-e)}$ by
+$\sqrt e$ in the linear term costs $O(te^{3/2})$.
+Put $w=e/t^{2/3}$. The main correction is
+$t^{4/3}(w^2-2\sqrt w)$, with unique minimum $-3\,2^{-4/3}t^{4/3}$
+at $w=2^{-2/3}$. Evaluating there gives an upper bound and the
+uniform expansion gives the matching lower bound. This proves
+$r_2(t)^2=t-3\,2^{-4/3}t^{4/3}+O(t^{3/2})$. Taking square roots
+gives $r_2(t)=\sqrt t-3\,2^{-7/3}t^{5/6}+O(t)$, achieved to this
+order by $e=(t/2)^{2/3}$. The same squared expansion shows that
+the unique exact minimizer has ratio tending to one with this
+choice of $e$.
+
+For the states in (966.1), project onto residues zero and one
+and normalize each vector to obtain $\phi_k(t)$ with
+$t=p_1/(p_0+p_1)$. The common half-trace distance to this embedded
+qubit ensemble is $\sqrt{1-p_0-p_1}$. The Poisson tail bound
+gives $1-p_0-p_1=O(\lambda^2)$ and $t=\lambda+O_m(\lambda^2)$.
+The optimum measure-and-prepare radius changes by at most twice
+the maximum pairwise error when the ensembles are compared on
+the same space, by contractivity on the input and triangle
+inequality on the target. For an ensemble supported on a
+subspace, its optimum on the larger space agrees with the
+subspace optimum. For one direction, any larger-space channel
+can be restricted to the subspace inputs and followed by a
+compression channel fixing states on the subspace. For the
+other, precompose the qubit channel with that compression and
+embed its outputs. Both compositions preserve the
+measure-and-prepare form. This also shows that unrestricted
+preparations on all the Poisson residues are included in the
+lower bound.
+
+Thus the replacement of $r_2(t)$ by $\delta_{\rm cl}(\lambda)$
+costs $O_m(\lambda)$. The same comparison certifies the displayed
+POVM and preparation to this accuracy. The common physical
+channels from Theorem 966.1 transfer this error and the attaining
+strategy to the actual Petz returns in the iterated limit with
+$\lambda$ fixed in the copy limit and then tending to zero.
+$\square$
+
+## 追加锚（本行以下为增补区）

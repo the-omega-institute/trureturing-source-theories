@@ -1,0 +1,57 @@
+**Theorem 970.1 (Exact radius for the qubit phase orbit).**
+The minimum worst-case half-trace error after arbitrary common
+measurement and preparation is
+
+$$
+r_2(t)=\min_{0\le e\le1}
+ \sqrt{(e-t)^2+t(1-t)(1-\sqrt{e(1-e)})^2}.
+\tag{970.1}
+$$
+
+The minimizer is unique. A phase POVM and preparation of a pure
+phase vector with excited-state probability $e$ realize the
+corresponding objective in (970.1) for every $e$.
+
+*Proof.* The phase unitary is $U=\operatorname{diag}(1,\omega)$.
+Averaging a measure-and-prepare channel over the cyclic group
+preserves its form and can only improve its worst error. The
+covariant channel sends the two diagonal qubit matrix units to
+diagonal densities. Define their transition probabilities by
+$u=\langle1|\Phi(|0\rangle\langle0|)|1\rangle$ and
+$v=\langle0|\Phi(|1\rangle\langle1|)|0\rangle$. The character
+of $|0\rangle\langle1|$ is different from the diagonal character
+and from that of $|1\rangle\langle0|$ for $m\ge3$. Thus its
+image is $z|0\rangle\langle1|$ for a complex scalar $z$.
+
+Write the channel as measurement of effects $M_x$ followed by
+preparation of densities $\sigma_x$. The off-diagonal coefficient
+has absolute value at most
+$\sum_x\sqrt{(M_x)_{00}(M_x)_{11}(\sigma_x)_{00}(\sigma_x)_{11}}$
+by positivity of both factors. Cauchy–Schwarz applied with the
+two possible groupings of the factors gives
+
+$$
+|z|^2\le uv,qquad |z|^2\le(1-u)(1-v).
+$$
+
+The same inequalities apply to general outcomes by integration.
+The excited population of each returned state is
+$e=(1-t)u+t(1-v)$. For fixed $e$, the feasible $u$ increases
+with $v$. The product $uv$ increases and $(1-u)(1-v)$ decreases
+along this line. They cross at $(u,v)=(e,1-e)$, which is feasible
+for every $e\in[0,1]$. Hence $|z|\le\sqrt{e(1-e)}$.
+
+The trace norm of the two-by-two traceless error matrix gives the
+half-trace error $\sqrt{(e-t)^2+t(1-t)|1-z|^2}$. The bound on $z$
+gives the lower bound in (970.1). For equality at given $e$ use
+effects $(2/m)|\chi_k\rangle\langle\chi_k|$, where
+$\chi_k=(|0\rangle+\omega^k|1\rangle)/\sqrt2$, and prepare
+$\phi_k(e)$ on outcome $k$. The effects sum to identity.
+Summing the phases gives output excited probability $e$
+and coherence multiplier $\sqrt{e(1-e)}$, using that neither
+$\omega$ nor $\omega^2$ is one. This realizes the objective.
+The squared objective is strictly convex. The first squared term
+is strictly convex, and $1-\sqrt{e(1-e)}$ is nonnegative and
+convex, so its square is convex. Thus its minimizer is unique.
+$\square$
+

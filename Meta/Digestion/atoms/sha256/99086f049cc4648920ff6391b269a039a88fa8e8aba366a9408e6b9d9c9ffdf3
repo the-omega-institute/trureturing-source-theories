@@ -1,0 +1,62 @@
+**Theorem 970.2 (Sharp correction to the cyclic Petz reconstruction radius).**
+For fixed $m\ge3$ the radius $\delta_{\rm cl}(\lambda)$ of §968 satisfies
+
+$$
+\delta_{\rm cl}(\lambda)
+=\sqrt\lambda-3\,2^{-7/3}\lambda^{5/6}+O_m(\lambda)
+\qquad(\lambda\downarrow0).
+\tag{970.2}
+$$
+
+A phase POVM and preparation with excited population
+$e=(\lambda/2)^{2/3}$, transferred through the first-two-residue
+subspace, attain this expansion. Thus the first correction is
+independent of the fixed label count.
+
+*Proof.* In (970.1), constant vacuum preparation has error $\sqrt t$.
+A minimizer therefore obeys $|e-t|\le\sqrt t$. Uniformly for
+$0\le e\le t+\sqrt t$, the squared objective is
+
+$$
+t+e^2-2t\sqrt e+O(t^{3/2}).
+$$
+
+Indeed $te=O(t^{3/2})$ there, and replacing $\sqrt{e(1-e)}$ by
+$\sqrt e$ in the linear term costs $O(te^{3/2})$.
+Put $w=e/t^{2/3}$. The main correction is
+$t^{4/3}(w^2-2\sqrt w)$, with unique minimum $-3\,2^{-4/3}t^{4/3}$
+at $w=2^{-2/3}$. Evaluating there gives an upper bound and the
+uniform expansion gives the matching lower bound. This proves
+$r_2(t)^2=t-3\,2^{-4/3}t^{4/3}+O(t^{3/2})$. Taking square roots
+gives $r_2(t)=\sqrt t-3\,2^{-7/3}t^{5/6}+O(t)$, achieved to this
+order by $e=(t/2)^{2/3}$. The same squared expansion shows that
+the unique exact minimizer has ratio tending to one with this
+choice of $e$.
+
+For the states in (966.1), project onto residues zero and one
+and normalize each vector to obtain $\phi_k(t)$ with
+$t=p_1/(p_0+p_1)$. The common half-trace distance to this embedded
+qubit ensemble is $\sqrt{1-p_0-p_1}$. The Poisson tail bound
+gives $1-p_0-p_1=O(\lambda^2)$ and $t=\lambda+O_m(\lambda^2)$.
+The optimum measure-and-prepare radius changes by at most twice
+the maximum pairwise error when the ensembles are compared on
+the same space, by contractivity on the input and triangle
+inequality on the target. For an ensemble supported on a
+subspace, its optimum on the larger space agrees with the
+subspace optimum. For one direction, any larger-space channel
+can be restricted to the subspace inputs and followed by a
+compression channel fixing states on the subspace. For the
+other, precompose the qubit channel with that compression and
+embed its outputs. Both compositions preserve the
+measure-and-prepare form. This also shows that unrestricted
+preparations on all the Poisson residues are included in the
+lower bound.
+
+Thus the replacement of $r_2(t)$ by $\delta_{\rm cl}(\lambda)$
+costs $O_m(\lambda)$. The same comparison certifies the displayed
+POVM and preparation to this accuracy. The common physical
+channels from Theorem 966.1 transfer this error and the attaining
+strategy to the actual Petz returns in the iterated limit with
+$\lambda$ fixed in the copy limit and then tending to zero.
+$\square$
+
