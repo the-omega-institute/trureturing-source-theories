@@ -1,0 +1,502 @@
+**Theorem 443.1 (subcritical-margin true reset with independent slow temperatures).**
+Work in fixed finite qubit dimensions, with ordinary trace and natural
+logarithms. Let $S=\{1,\ldots,k\}$ be an initial physical prefix and $F$
+its nonempty suffix. The empty prefix is allowed, with $D=1$. For arbitrary
+exchange signs retain the literal operators
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{l<i:\,\varepsilon_{li}=-1}Z_l\right)e_i,
+\qquad Q_i=J_iJ_i^*.
+\tag{443.1}
+$$
+
+Fix $K\Subset(1,\infty)$, take $p\in K$, and assume
+
+$$
+\begin{gathered}
+\theta=1/p,\qquad \mu=\min(\theta,1-\theta),\qquad
+c_p=[2\theta(1-\theta)]^{-1},\\
+0\le t_i\le T=o(\beta)\quad(i\in S),\qquad
+0\le t_j\le\beta\quad(j\in F),\qquad
+\beta=\max_Ft_j\longrightarrow\infty,\\
+q_i=e^{-t_i},\qquad d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t}),\qquad
+D=\bigotimes_Sd_{t_i},\qquad D_F=\bigotimes_Fd_{t_j},\\
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\qquad
+b=\max\{a,\max_Fq_j\},\qquad R=b/a,\qquad
+b=o(\beta a),\\
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},
+\qquad \alpha=\frac{c_pg}{\beta}.
+\end{gathered}
+\tag{443.2}
+$$
+
+The assumptions $T=o(\beta)$ and $b=o(\beta a)$ are independent.
+For every density $\rho$, of any rank, use exactly
+
+$$
+\begin{aligned}
+w_i&=\operatorname{Tr}\rho Q_i,\\
+M_i&=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\qquad
+M'_i=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*),\\
+E_i(\rho)&=\frac{c_p}{1+q_i}
+ [w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i],\\
+\Delta&=\sum_iE_i(\rho)-\alpha D(\rho\Vert D\otimes D_F),
+\qquad E_S=\sum_SE_i(\rho).
+\end{aligned}
+\tag{443.3}
+$$
+
+Powers are continuous at zero and $0\log0=0$. If $\Delta\le0$, then,
+for the actual marginal $\sigma=\rho_F$ and thermal reset
+$T_S\rho=D\otimes\sigma$,
+
+$$
+\begin{gathered}
+E_S=o(a),\qquad D(\rho_S\Vert D)=o(\beta a),\qquad
+I(S:F)_\rho=o(\beta a),\\
+H_F:=\sum_F[E_j(\rho)-E_j(T_S\rho)]=o(a),\\
+\Delta_F(\sigma)=o(a),\qquad
+\mathfrak R_S:=\Delta-\Delta_F(\sigma)=o(a),\\
+\sigma\longrightarrow |1\cdots1\rangle\langle1\cdots1|
+\quad\text{in trace norm}.
+\end{gathered}
+\tag{443.4}
+$$
+
+The reduced deficit uses the literal reduced strings $J_j^F$, exactly
+$D_F$, and the same $\beta,g,\alpha$. These conclusions also hold under
+$\Delta\le\eta_\beta a$ for any $\eta_\beta\to0$. All assertions are
+sequential and uniform for fixed dimensions, compact interior exponents
+including $p=2$, every exchange sign and every rank.
+
+**Proof.** Constants depend only on the fixed dimensions and $K$.
+Choose $\epsilon>0$ with $\theta,1-\theta,\mu\ge\epsilon$ on $K$.
+Write $\kappa=ae^{\mu\beta}\in[1,2]$ and
+$L=\|\log D\|\le k(T+\log2)=o(\beta)$. The hypotheses give
+
+$$
+1\le R=o(\beta),\qquad
+b\le2\beta e^{-\epsilon\beta},\qquad
+\log(1/b)=\mu\beta-\log\kappa-\log R\asymp\beta,
+\qquad be^L\longrightarrow0.
+\tag{443.5}
+$$
+
+We prove the asserted version with upper bound $\eta_\beta a$.
+The signed projection and entropy estimates of §§441–442 apply with
+an arbitrary auxiliary factor. With
+
+$$
+X=\sqrt\rho,\quad G=\sqrt D,\quad
+Y=G\otimes V,\quad V=\operatorname{Tr}_S[(G\otimes I)X]\ge0,\quad
+h=\|X-Y\|_2^2,\quad b_0=\operatorname{Tr}V^2=1-h,\quad
+\tau=V^2/b_0,
+$$
+
+they read
+
+$$
+\begin{aligned}
+h&\le E_S,\\
+H(\rho)&:=\operatorname{Tr}\rho[\log\rho-\log(D\otimes I)]
+ \le b_0\log b_0-b_0S(\tau)+(3+L)h,\\
+D_s&:=D(\rho_S\Vert D)\le C(1+T)E_S,\\
+I&:=I(S:F)_\rho\le h_2(h)+h\log(d_S^2-1)
+ \le E_S[\log(1/E_S)+C]\quad(E_S\to0),
+\qquad d_S=2^k.
+\end{aligned}
+\tag{443.6}
+$$
+
+The products involving $\tau$ are zero when $b_0=0$; for the empty prefix
+$h=D_s=I=0$. The projection is the Hermitian orthogonal projection onto
+$G\otimes\operatorname{Herm}(F)$. Its constant-one estimate follows from
+(441.4)–(441.5), whose commuting XOR-block projections retain all literal
+signs. The entropy estimate is the trace Taylor bound for
+$x^2\log x^2$, after subtracting the $\log D$ field. The mutual-information
+estimate is for the canonical purification of the actual $X$, as in
+(441.6); it does not replace the state by a product.
+
+Put $v_j=\beta-t_j$ and $d_j=v_j/\beta$. Exact expansion of the physical
+reference entropy gives
+
+$$
+\begin{aligned}
+\Delta&=E_S-\alpha H(\rho)+\sum_FR_j,\\
+R_j/c_p&=\left[gd_j+1-g-\frac{2q_j}{1+q_j}\right]w_j
+ +\frac{q_j}{1+q_j}-\frac g\beta\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}}.
+\end{aligned}
+\tag{443.7}
+$$
+
+Compression concavity and Hölder give
+$M_j\le w_j^{1-\theta}(1-w_j)^\theta$ and
+$M'_j\le w_j^\theta(1-w_j)^{1-\theta}$. Retaining half the positive
+field and applying scalar Young gives, for $d_j>0$,
+
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}),
+\tag{443.8}
+$$
+
+where $N$ is fixed on $K$; the two absorption powers are
+$(1-\theta)/\theta$ and $\theta/(1-\theta)$. If $d_j\ge1/4$ the
+error is $O(b)$. If $v_j\ge1$ and $d_j<1/4$, it is at most
+$Ce^{-3\beta/4}(1+\beta^N)=o(a)$. For $v_j\le1$, use instead the
+bounded physical cap-offset estimate $R_j=c_pgd_jw_j+O(a)$ from
+(443.7). This last estimate is used only here. Thus
+$\sum_FR_j\ge c\sum_Fd_jw_j-Cb$.
+Since $\alpha(3+L)=o(1)$, (443.6)–(443.7) yield
+
+$$
+E_S=O(b),\qquad h=O(b),\qquad S(\tau)=O(\beta b),\qquad
+\sum_Fd_jw_j=O(b).
+\tag{443.9}
+$$
+
+Entropy inversion using (443.5) gives
+$1-\lambda_{\max}(\tau)=O(b)$: first use
+$S(\tau)\ge-\log\lambda_{\max}(\tau)$, then
+$S(\tau)\ge z_\tau\log(1/z_\tau)$ and monotonicity near zero.
+Let $P=|\xi_\beta\rangle\langle\xi_\beta|$ be this simple top line,
+and let $v$ be the top eigenvalue of $V$. Then
+
+$$
+v\to1,\qquad \|V-vP\|_2^2=O(b),\qquad
+\|X-G\otimes P\|_2\le C\sqrt b.
+\tag{443.10}
+$$
+
+Split the actual joint spectrum after its largest $d_S$ eigenvalues:
+$\rho=\rho_H+\rho_L$, $X_H=\sqrt{\rho_H}$,
+$\ell=\operatorname{Tr}\rho_L$. Best rank-$d_S$ approximation and Weyl
+applied to (443.10) give
+
+$$
+\ell\le Cb,\qquad \|\rho_L\|\le Cb,\qquad
+\lambda_{d_S}(\rho)\ge\tfrac19e^{-L}.
+\tag{443.11}
+$$
+
+In particular this is an actual spectral gap, including when $D$ collapses
+subexponentially. Zero eigenvalues belong to the low part.
+
+A sharper high-entropy bound is essential. The $d_S$ eigenvalues of
+$Y_H:=G\otimes vP$ are at least $e^{-L/2}/2$ eventually, while every
+other eigenvalue of $Y$ is $O(\sqrt b)$. Since
+$\|X-Y\|\le\sqrt h=O(\sqrt b)$, the high eigenvalues of $X$ are at least
+$e^{-L/2}/3$ and its remaining eigenvalues are $O(\sqrt b)$.
+Thus the common threshold $u=e^{-L/2}/6$ separates both spectra. Every
+low value in their union is less than half every high value, by (443.5).
+For $f_u(x)=x\mathbf1_{x\ge u}$ the divided differences on this union
+are at most $2$. Expanding in the two separate eigenbases,
+$X=\sum_mx_m|u_m\rangle\langle u_m|$ and
+$Y=\sum_ny_n|v_n\rangle\langle v_n|$, proves exactly
+
+$$
+\begin{aligned}
+\|X_H-Y_H\|_2^2
+ &=\sum_{m,n}|f_u(x_m)-f_u(y_n)|^2|\langle u_m,v_n\rangle|^2\\
+ &\le4\sum_{m,n}|x_m-y_n|^2|\langle u_m,v_n\rangle|^2
+ =4h.
+\end{aligned}
+\tag{443.12}
+$$
+
+The squared distance of $X_H/\sqrt{1-\ell}$ to the projection subspace
+is therefore at most $4h/(1-\ell)$, using
+$Y_H/\sqrt{1-\ell}$ as a competitor. Extend $H$ to subnormalized
+matrices by the same trace formula. Applying (443.6) to the normalized
+high density and then using homogeneity gives
+
+$$
+H(\rho_H)\le4(3+L)h+(1-\ell)\log(1-\ell)
+\le4(3+L)h.
+\tag{443.13}
+$$
+
+This error is absorbed into $E_S$ because $\alpha(1+L)=o(1)$; it is
+not estimated by $(1+L)b$.
+
+Choose the moving critical set
+
+$$
+\mathcal C=\{j\in F:t_j\le\mu\beta+\log\beta\}.
+\quad
+j\in\mathcal C\Longrightarrow
+ d_j\ge1/3,\quad w_j\le Cb,\quad
+ \frac a{2\beta}\le q_j\le b.
+\tag{443.14}
+$$
+
+For $j\notin\mathcal C$, $q_j\le a/\beta=o(a)$.
+By (443.10), $\langle\xi_\beta,Q_j^F\xi_\beta\rangle\le Cb$ on
+$\mathcal C$. Project $\xi_\beta$ onto the simultaneous occupied
+critical bits and normalize:
+
+$$
+\widetilde\xi=
+ \frac{\prod_{j\in\mathcal C}(I-Q_j^F)\xi_\beta}
+ {\|\prod_{j\in\mathcal C}(I-Q_j^F)\xi_\beta\|},\qquad
+\|\widetilde\xi-\xi_\beta\|\le C\sqrt b.
+$$
+
+The empty-set convention is $\widetilde\xi=\xi_\beta$. Define
+
+$$
+\zeta_j=J_j^F\widetilde\xi,\qquad
+\Pi_j=I_S\otimes|\zeta_j\rangle\langle\zeta_j|,\qquad
+\ell_j=\operatorname{Tr}\rho_L\Pi_j,\qquad
+\Pi_0=I-\sum_{j\in\mathcal C}\Pi_j,\qquad
+\ell_0=\ell-\sum_{j\in\mathcal C}\ell_j.
+\tag{443.15}
+$$
+
+The $\zeta_j$ are unit and exactly orthogonal: $\zeta_j$ has its own
+critical bit empty and all other critical bits occupied, and each sign
+string is diagonal. Hence $0\le\ell_j\le w_j$, $\ell_0\ge0$.
+This partitions the actual subnormalized low spectrum, not a surrogate
+occupation measure. Set
+$A_j=(\Pi_j\rho_L\Pi_j)/\ell_j$ on the prefix space if $\ell_j>0$,
+and take $A_j=D$ if $\ell_j=0$. Put
+
+$$
+K_j=D(A_j\Vert D),\qquad
+\mathcal A_{j,r}=\operatorname{Tr}A_j^rD^{1-r},\qquad
+B_j=q_j^\theta\ell_j^{1-\theta}(1-\mathcal A_{j,1-\theta})
+   +q_j^{1-\theta}\ell_j^\theta(1-\mathcal A_{j,\theta})\ge0.
+\tag{443.16}
+$$
+
+Pinch only $\rho_L$ by the $m=|\mathcal C|+1$ projections in (443.15).
+This pinching $\mathcal P$ commutes with $\log(D\otimes I)$ and satisfies
+$\rho_L\le m\mathcal P\rho_L$. The exact entropy identity and pinching
+order give
+
+$$
+H(\rho_L)=H(\mathcal P\rho_L)+D(\rho_L\Vert\mathcal P\rho_L),
+\qquad 0\le D(\rho_L\Vert\mathcal P\rho_L)\le\ell\log m.
+$$
+
+Here the relative entropy uses equal-trace subnormalized matrices; the
+support inclusion follows from pinching. Each active block contributes
+exactly $\ell_j\log\ell_j+\ell_jK_j$. The remainder contributes at most
+$\ell_0\log\ell_0+L\ell_0$, since its normalized conditional entropy
+is nonnegative. Consequently
+
+$$
+-\frac g\beta H(\rho_L)\ge
+ \frac g\beta\sum_{j\in\mathcal C}
+ [\ell_j\log(1/\ell_j)-\ell_jK_j]
+ +\frac g\beta\ell_0[\log(1/\ell_0)-L]
+ -\frac g\beta\ell\log m.
+\tag{443.17}
+$$
+
+The final error is $O(b/\beta)=o(a)$. The remainder payment is at least
+$c\ell_0$, by $\ell_0\le Cb$, (443.5), and $L=o(\beta)$.
+
+We retain the affinity losses in the critical mixed traces. If $r+s=1$
+and $r,s\in\{\theta,1-\theta\}$, the contribution with high spectrum
+on the empty side is at most $Ce^{sL}w_j$, by
+$\rho_H^r\le9^se^{sL}\rho_H$ and $\rho^s\le I$. The low-low term is
+at most $\ell=O(b)$. For the remaining term, (443.10)–(443.11) imply
+$\|\rho_H-D\otimes|\widetilde\xi\rangle\langle\widetilde\xi|\|
+\le C\sqrt b$. The operator Hölder bound for powers gives
+
+$$
+\|J_j\rho_H^sJ_j^*-D^s\otimes|\zeta_j\rangle\langle\zeta_j|\|
+ \le Cb^{s/2}.
+$$
+
+The prefix sign factor commutes with $D$, so the reference on the right
+is exactly $D^s$. Since $\operatorname{Tr}\rho_L^r\le Cb^r$, and
+compression concavity preserves the positive trace against $D^s$,
+
+$$
+\begin{aligned}
+q_j^s\operatorname{Tr}(\rho^rJ_j\rho^sJ_j^*)
+ &\le q_j^s\ell_j^r\mathcal A_{j,r}
+       +C[e^{sL}b^{1+s}+b^{1+s/2}],\\
+\mathcal E_{\rm mix}
+ &:=C[e^{(1-\epsilon)L}b^{1+\epsilon}+b^{1+\epsilon/2}]=o(a).
+\end{aligned}
+\tag{443.18}
+$$
+
+Indeed the compressed main term is at most
+$\operatorname{Tr}(\Pi_j\rho_L\Pi_j)^rD^s
+=\ell_j^r\mathcal A_{j,r}$. No inverse power of $D$ is used.
+Moreover $\mathcal E_{\rm mix}/a\le
+C\beta[e^{(1-\epsilon)L}b^\epsilon+b^{\epsilon/2}]\to0$.
+Removing the denominators in the negative mixed terms in (443.7),
+dropping $(1-g)w_j\ge0$, and keeping $gd_j$ exactly gives
+
+$$
+R_j/c_p\ge gd_jw_j+q_j
+ -q_j^\theta\ell_j^{1-\theta}\mathcal A_{j,1-\theta}
+ -q_j^{1-\theta}\ell_j^\theta\mathcal A_{j,\theta}
+ -\varepsilon_j,\qquad
+\sum_{\mathcal C}\varepsilon_j
+ \le C(b^2+b/\beta)+\mathcal E_{\rm mix}=o(a).
+\tag{443.19}
+$$
+
+Here $b^2/a\le\beta^2a\to0$. Formula (443.19) is uniform over the
+moving critical window; it does not apply the bounded-cap-offset estimate
+there and does not replace $d_j$ by $1-\mu$.
+
+The cancellation of the field with its own low-block entropy is exact:
+
+$$
+\begin{aligned}
+&gd_jw_j+q_j
+ -q_j^\theta\ell_j^{1-\theta}\mathcal A_{j,1-\theta}
+ -q_j^{1-\theta}\ell_j^\theta\mathcal A_{j,\theta}
+ +\frac g\beta[\ell_j\log(1/\ell_j)-\ell_jK_j]\\
+&\quad=gd_j(w_j-\ell_j)+\Phi_\theta(\ell_j,q_j)+B_j
+ +(g-1)\ell_j+\frac g\beta\ell_j\log(q_j/\ell_j)
+ -\frac g\beta\ell_jK_j,\\
+&\Phi_\theta(x,y)=(x^\theta-y^\theta)
+ (x^{1-\theta}-y^{1-\theta})\ge0.
+\end{aligned}
+\tag{443.20}
+$$
+
+Products containing $\ell_j\log\ell_j$ have their continuous values at
+zero. The term $(g-1)\ell_j$ is $O(ab)=o(a)$.
+
+We check the remaining two possible losses. For densities $A,D$ with
+$D\ge e^{-L}I$, the scalar inequalities, for $0\le x\le e^L$ and
+$r\in[\epsilon,1-\epsilon]$,
+
+$$
+x\log x-x+1\le4(1+L)(\sqrt x-1)^2,
+\qquad rx+1-r-x^r\ge r(1-r)(\sqrt x-1)^2
+$$
+
+imply
+
+$$
+D(A\Vert D)\le C_K(1+L)
+ [1-\operatorname{Tr}A^rD^{1-r}],\qquad D(A\Vert D)\le L.
+\tag{443.21}
+$$
+
+To see the noncommutative assertion directly, diagonalize $A$ and $D$
+and sum the scalar inequalities at $x=a_u/d_v$ with weights
+$d_v|\langle u,v\rangle|^2$. The sums of the weights and of their
+$x$ multiples are both one. The second scalar inequality follows by
+differentiating in $\sqrt x$ for $x\ge1$ and using
+$g_r(x)=xg_{1-r}(1/x)$ for $x\le1$, where $g_r(x)=rx+1-r-x^r$.
+Thus (443.21) includes singular $A$ without a commutativity assumption.
+
+Let $y=\ell_j/q_j$. If $1/2\le y\le2$, either coefficient
+$q_j^{1-r}\ell_j^r$ is at least $\ell_j/2$. Hence (443.21) absorbs
+$(g/\beta)\ell_jK_j$ into $o(1)B_j$, since $(1+L)/\beta\to0$.
+Outside this interval,
+$\Phi_\theta(\ell_j,q_j)\ge c\ell_j$ uniformly on $K$, for example
+by $\Phi_\theta(x,y)\ge4\theta(1-\theta)(\sqrt x-\sqrt y)^2$.
+The bound $K_j\le L$ then absorbs that cost into $o(1)\Phi_\theta$.
+The logarithmic correction in (443.20) is nonnegative for $y\le1$.
+For $1\le y\le2$ its magnitude is $O(b/\beta)=o(a)$. For $y\ge2$,
+(443.14) and $\ell_j\le Cb$ give
+$\log y\le\log(2C\beta R)=O(\log\beta)$, so its negative part is
+$o(1)\Phi_\theta$. Thus, eventually, (443.20) is bounded below by
+
+$$
+gd_j(w_j-\ell_j)+\tfrac12\Phi_\theta(\ell_j,q_j)
+ +\tfrac12B_j-O(b/\beta+ab).
+\tag{443.22}
+$$
+
+It remains to bound all noncritical sites at scale $a$. Pass along an
+arbitrary subsequence to one on which the finite critical set is fixed
+and every noncritical true offset $v_j$ either tends to zero or stays
+at least a common $\delta>0$. Denote these sets by $N_0,N_+$. For
+$j\in N_+$ with $d_j\ge1/4$, (443.8) has error $O(a/\beta)=o(a)$.
+For $d_j<1/4$, its error is at most
+$Ce^{-3\beta/4}[1+(\beta/\delta)^N]=o(a)$. Thus
+$R_j\ge cd_jw_j-o(a)$ on $N_+$.
+
+For $j\in N_0$, separate the exact positive field $c_pgd_jw_j$ in
+(443.7). By (443.10), continuity of positive powers uniformly for the
+compact exponent range gives
+$M_j,M'_j=|\langle\xi_\beta,J_j^F\xi_\beta\rangle|^2+o(1)$.
+The literal prefix factor is exactly
+$\operatorname{Tr}D^{1-\theta}P_j^SD^\theta(P_j^S)^*=1$ at each
+finite parameter value, since $P_j^S$ commutes with $D$.
+Furthermore
+
+$$
+\frac{1-g}{a}\to1,\qquad \frac{q_j}{a}\to0,\qquad
+\frac{q_j^\theta+q_j^{1-\theta}}a\to1.
+$$
+
+Consequently, with $w_j^\xi=\langle\xi_\beta,Q_j^F\xi_\beta\rangle$,
+Cauchy–Schwarz between occupied and empty sectors gives
+
+$$
+R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a),\qquad
+|\langle\xi_\beta,J_j^F\xi_\beta\rangle|^2
+ \le w_j^\xi(1-w_j^\xi).
+\tag{443.23}
+$$
+
+The split uses $v_j=\beta-t_j$ itself, not merely $d_j\to0$.
+All mixed weights divided by $a$ are bounded in this branch; plain
+convergence is therefore sufficient here.
+
+Spectral orthogonality gives $H(\rho)=H(\rho_H)+H(\rho_L)$ exactly.
+Combining (443.7), (443.13), (443.17), (443.19), (443.22) and (443.23)
+yields, along the refined subsequence,
+
+$$
+\begin{aligned}
+\Delta\ge{}&[1-4\alpha(3+L)]E_S+c\ell_0\\
+ &+c_p\sum_{j\in\mathcal C}
+ [gd_j(w_j-\ell_j)+\tfrac12\Phi_\theta(\ell_j,q_j)+\tfrac12B_j]\\
+ &+c\sum_{j\in N_+}d_jw_j
+ +c_p\sum_{j\in N_0}[gd_jw_j+a(w_j^\xi)^2]-o(a).
+\end{aligned}
+\tag{443.24}
+$$
+
+All displayed terms after the first are nonnegative. The critical and
+entropy errors are bounded by
+$C(b/\beta+b^2+ab)+\mathcal E_{\rm mix}=o(a)$; all remaining errors
+were verified in the true-offset split. The upper bound on $\Delta$
+therefore forces $E_S=o(a)$, $\ell_0=o(a)$, and every retained scalar
+gap to be $o(a)$. It also forces $w_j^\xi\to0$ on $N_0$.
+On every other site the bootstrap field budget gives
+$w_j\le C\beta b/\delta\to0$ (or $w_j=O(b)$ on $\mathcal C$), and
+$w_j^\xi-w_j=o(1)$. A finite sum of empty-bit projections then gives
+$P\to|1\cdots1\rangle\langle1\cdots1|$. Equations (443.10) and
+partial trace prove the asserted limit of $\sigma$. Every initial
+subsequence has such a refinement, so the conclusions are global.
+
+Finally use the actual reset. Prefix Pauli twirling and concavity of each
+mixed trace give $E_F(\rho)\ge E_F^{\rm red}(\sigma)$: each prefix Pauli
+conjugates the literal $P_j^S$ only by a scalar sign. Its mixed factor
+on both $I/d_S$ and $D$ is one. Thus $H_F\ge0$, and the exact entropy
+chain rule gives
+
+$$
+\mathfrak R_S=E_S-\alpha(D_s+I)+H_F.
+\tag{443.25}
+$$
+
+By (443.6), $E_S=o(a)$ and $T=o(\beta)$ imply
+$D_s,I=o(\beta a)$ and $\alpha(D_s+I)=o(a)$. For the information bound,
+write $E_S=au$, $u\to0$; division by $\beta a$ gives
+$u\log(1/a)/\beta+u\log(1/u)/\beta+O(u/\beta)\to0$.
+Hence $\Delta_F\le\Delta+\alpha(D_s+I)=o(a)$.
+Apply the lower-bound argument just established to this actual reduced
+family with empty prefix and its valid upper bound $o(a)$; it gives
+$\Delta_F\ge-o(a)$. Consequently $\Delta_F=o(a)$, and (443.25) gives
+$-o(a)\le\mathfrak R_S\le\Delta-\Delta_F=o(a)$ and $H_F=o(a)$.
+This proves (443.4). $\square$
+

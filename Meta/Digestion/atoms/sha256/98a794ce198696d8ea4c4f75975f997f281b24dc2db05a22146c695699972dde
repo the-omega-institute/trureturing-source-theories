@@ -1,0 +1,7 @@
+## 443. Local entropy compensation below critical separation and the true signed prefix reset
+
+This section extends §442 from Theory revision
+`05941498dcb87d2e34c23b376b1ccf51dbe70467`. It uses the ordinary-trace
+normalization in Wu’s Remark 3.15, equations (3.54)–(3.55).
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+
