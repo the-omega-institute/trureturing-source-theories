@@ -1,0 +1,68 @@
+**Corollary 459.6 (the physical conjugate exponent).**
+The witness, prefix-sector positivity, normalized optimized obstruction
+and occupation-extension bounds above also hold at $p=3/2$ on the same
+densities. Replace the embedded root $M$ by $M^2$ and the total root
+$Y$ by $Y^2$; keep all physical biases, rates and the cap unchanged.
+
+*Proof.* More generally the conjugate exponent $p'=p/(p-1)$ has
+embedded root $M^{p-1}$, with $(M^{p-1})^{p'}=M^p$ and the same
+density and mass. Its thermal parameter is $t_j^{p-1}$; the two mixed traces
+and their coefficients in (459.2) exchange. The product $pp'$,
+the affine term and $\alpha_p^*(B)=\alpha_{p'}^*(B)$ are unchanged.
+Thus energies, joint entropies and deficits coincide exactly, for both
+sign choices and all the original physical rates. In the occupation
+extension the square-root coordinate $X_{458}=Y^{3/2}$ is also unchanged.
+At $p=3/2$ the original observable is
+$D_{\rm tot}^{-1/3}Y^2D_{\rm tot}^{-1/3}$ in the stated frame.
+Consequently (459.7), (459.14), (459.20) and (459.24) transfer exactly.
+The fixed-root rational bounds use $M$ or $Y$ as the cubic parameter;
+no ball about $M_0^2$ with an independently asserted radius is needed.
+$\square$
+
+The distinction in quantifiers is part of the result. Proposition 459.1
+is an exact comparison identity at every real $1<p<\infty$ with simple
+two-mode Gibbs spectrum. The positive full mixed/complex sector proved
+here has the fixed two actual biases in (459.6), the explicit ball
+(459.13), and only the exponents $3$ and $3/2$. Its occupation extensions
+allow every finite suffix, every suffix bias in $[0,B]$, every cross and
+suffix sign, and every finite cap $B\ge6\log2$. This is an unconditional
+sector application of §458.5. The sign of the first sum of (458.24) for
+arbitrary two-mode blocks, other prefix temperatures or all other real
+exponents is not established by this certificate. The obstruction
+refutes the stated unitary-energy transfer, while the original Wu
+deficit is strictly positive on the displayed sector.
+
+Wu's Remark 3.15 still asks for (3.54) for every finite signed-spin
+system, every sign choice, every finite cap $B$ and
+$1\le\mu_i^4\le e^B$, every real $1<p<\infty$, and every positive
+invertible observable. Conjecture 3.14 retains $\|A\|<\infty$,
+$\beta=\log\|A\|$, all $1<p\le r<\infty$ and the exact criterion
+$e^{-2t}\le B_p(\beta)/B_r(\beta)$, where
+$B_a(\beta)=\sinh(\beta/(2a'))/\sinh(\beta/(2a))$ and
+$B_a(0)=a-1$. The paper already proves $p\le2\le r$ and the tracial
+case. Neither unrestricted assertion is proved by the present sector
+or by the failure of the transfer.
+
+This section transcribes and verifies
+<code>../wu/runner/8e369b2bcf40a1ef9a2a5e84/attempt-1/proof.txt</code>
+(SHA-256 <code>0240ead74ccf82ae70d7f9d5edeafe97bd80d74c440eee03c8b7bfb859981a4d</code>)
+and its exact companion <code>replay.py</code>
+(SHA-256 <code>ee5f390869c4c911e00b5465d9f6e67131e12b51c4368f150605e1b9f4f0f6c7</code>).
+The saved source check records the current arXiv abstract, HTML and source
+archive at 8 December 2026, 17:27 UTC; their submission history identifies
+only v1. The archive member name <code>Arakiv2_copy.tex</code> is not an
+arXiv version claim. The exact replay checks rational products, the
+radical margin, characteristic polynomial and separated Sturm counts,
+the full Laurent phase identity, the general Hermitian power-pair cross
+identity, the local commutator ranks, and all displayed continuity and
+deficit constants. Its literal-generator suffix fixtures cover all four
+cross-sign choices for one suffix and all thirty-two cross/suffix-sign
+choices for two suffixes. Those finite checks supplement the analytic
+proof of the arbitrary-suffix statement; they do not replace its
+quantifiers. The inherited Proposition 35.6 fixture is explicitly
+acknowledged in the replay. Codex prepared this append using the
+generic-v1 Theory volume template conventions. These are ordinary
+mathematical proofs with exact symbolic verification, without a claim
+of independent review, exhaustive external novelty, Lean/kernel
+verification, freezing or official acceptance.
+

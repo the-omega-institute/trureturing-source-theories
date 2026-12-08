@@ -1,0 +1,87 @@
+**Theorem 459.4 (physical occupation extensions of the fixed coherent prefix sector).**
+Fix any finite number $m\ge0$ of suffix modes, any finite cap
+$B\ge6\log2$, and any suffix biases
+$0\le\beta_{2+j}\le B$. The first two biases remain exactly
+$3\log2$ and $6\log2$, with internal prefix sign
+$\varepsilon_{12}=-1$. All prefix-suffix and suffix-suffix signs are
+arbitrary. Every mode has the literal forward jump and physical rates
+
+$$
+J_i=\left(\prod_{\ell<i:\,\varepsilon_{\ell i}=-1}Z_\ell\right)e_i,
+\qquad
+\frac2{1+e^{\beta_i}},\quad\frac{2e^{\beta_i}}{1+e^{\beta_i}}.
+\tag{459.18}
+$$
+
+Choose independently $M_z\in\mathcal B$ for
+$z\in\{0,1\}^m$ and any $\lambda_z\ge0$ with
+$\sum_z\lambda_z=1$. At exponent $p=3$ define, in suffix-block
+coordinates with the prefix tensor factor first,
+
+$$
+\begin{gathered}
+Y=\bigoplus_z\lambda_z^{1/3}M_z,\qquad
+D_{\rm tot}=D\otimes D_S,\qquad
+x=D_{\rm tot}^{-1/6}YD_{\rm tot}^{-1/6},\\
+T_z=\operatorname{Tr}M_z^3,\qquad
+N=\operatorname{Tr}Y^3=\sum_z\lambda_zT_z,\qquad
+\rho=Y^3/N,\qquad
+\mu_z=\lambda_zT_z/N.
+\end{gathered}
+\tag{459.19}
+$$
+
+Here $D_S$ is the product physical suffix Gibbs reference. Then
+
+$$
+\Phi_{-,\mathrm{tot},3}^B(Y)>\frac1{200},\qquad
+\Delta_{-,\mathrm{tot},3}^B(\rho)>\frac1{2700}.
+\tag{459.20}
+$$
+
+The law $\mu$, rather than $\lambda$, is the actual suffix marginal.
+Neither law is required to be a product, and the prefix blocks need
+not be equal. Positive $\lambda_z$ give an original positive invertible
+observable; zero weights give its continuous semidefinite extension.
+For $m=0$ the statement reduces to Theorem 459.3.
+
+*Proof.* Apply Proposition 458.5 at $k=2$ to its square-root coordinate
+
+$$
+X_{458}=Y^{3/2}=\bigoplus_z A_z,\qquad
+A_z=\lambda_z^{1/2}M_z^{3/2},\qquad
+\operatorname{Tr}A_z^2=\lambda_zT_z.
+\tag{459.21}
+$$
+
+The powers in (458.2) are $r=4/3$, $s=2/3$, so the prefix term in
+(458.24) is exactly
+
+$$
+\sum_z[\mathcal E_A(A_z)-\alpha_3^*(B)\mathcal U_A(A_z)]
+=\sum_z\lambda_z\Phi_-^B(M_z)>\frac1{200}.
+\tag{459.22}
+$$
+
+For clarity, every term remaining in that exact identity is
+
+$$
+\sum_{j,u}[\mathscr C_{j,u}-\alpha_{\beta_{2+j}/2}\mathscr U_{j,u}]
++\sum_{j,u}\mathscr H_{j,u}
++\sum_{j,u}(\alpha_{\beta_{2+j}/2}-\alpha_3^*(B))\mathscr U_{j,u}
++\alpha_3^*(B)N\mathfrak B(\mu)\ge0.
+\tag{459.23}
+$$
+
+Here $\alpha_K=\alpha_3^*(2K)$ as in §458, and the suffix edge
+conjugations are the actual
+$W_j=\prod_{i\le2:\,\varepsilon_{i,2+j}=-1}Z_i$.
+The signs, physical rates and true marginal in (459.19) are exactly
+those in Proposition 458.5. Nonnegativity follows from its scalar
+one-qubit theorem, dimension-independent Hölder inequality, coefficient
+ordering and true-marginal entropy identity. No unrestricted two-mode
+prefix theorem is invoked. Since $N\le27/2$, (459.22) proves both
+bounds in (459.20). A common scale $Y\mapsto aY$, $a>0$, multiplies
+the homogeneous deficit by $a^3$ and gives arbitrary original mass;
+the zero input has deficit zero. $\square$
+

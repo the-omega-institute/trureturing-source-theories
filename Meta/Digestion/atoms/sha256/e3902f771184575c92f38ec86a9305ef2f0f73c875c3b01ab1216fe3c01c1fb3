@@ -1,0 +1,58 @@
+**Proposition 459.1 (attained all-Gibbs-unitary comparison at every real exponent).**
+Assume that $D$ has four distinct eigenvalues. For the nonnegative
+finite biases above, this means $\beta_1,\beta_2>0$ and
+$\beta_1\ne\beta_2$. Write $A=M^{p-1}$ and define
+
+$$
+\begin{aligned}
+z_1(M)&=\gamma_1\big[t_1^{p-1}A_{10}M_{23}+t_1M_{10}A_{23}\big],\\
+z_2(M)&=\gamma_2\big[t_2^{p-1}A_{20}M_{13}+t_2M_{20}A_{13}\big].
+\end{aligned}
+\tag{459.3}
+$$
+
+For every real $p>1$ and every $M\succeq0$,
+
+$$
+\boxed{\inf_{U:\,UD=DU}
+\{\Phi_+^B(UMU^\ast)-\Phi_-^B(M)\}
+=g_p(M):=2\{\operatorname{Re}(z_1-z_2)-|z_1+z_2|\}.}
+\tag{459.4}
+$$
+
+The infimum is attained. In particular a Gibbs-preserving unitary
+satisfying $\Phi_-^B(M)\ge\Phi_+^B(UMU^\ast)$ exists exactly when
+$g_p(M)\le0$.
+
+*Proof.* Simplicity of $D$ makes every such unitary diagonal:
+$U=\operatorname{diag}(e^{i\phi_0},\ldots,e^{i\phi_3})$. For Hermitian
+$A,B$ the matrix-unit identity is
+$\operatorname{Tr}AE_{ab}BE_{dc}=A_{ca}B_{bd}$. The two cross terms
+of each two-transition jump are conjugates. Their products are
+$A_{10}B_{23}$ for the first jump and $A_{20}B_{13}$ for the second.
+Under simultaneous conjugation of $A,B$ both products acquire the same
+phase $\lambda=e^{i(\phi_1+\phi_2-\phi_0-\phi_3)}$. The negative
+exchange sign reverses just the second jump's cross term. The affine
+terms and the self terms of each transition are invariant. Consequently
+there is a common real gauge-invariant $C(M)$ such that
+
+$$
+E_-(M)=C(M)-2\operatorname{Re}(z_1-z_2),\qquad
+E_+(UMU^\ast)=C(M)-2\operatorname{Re}\{\lambda(z_1+z_2)\}.
+\tag{459.5}
+$$
+
+The entropy, Gibbs field and mass are invariant because $UD=DU$.
+Every unit-circle $\lambda$ is realized, so maximizing its real pairing
+with $z_1+z_2$ proves (459.4). If $z_1+z_2\ne0$ an optimizer is
+$U=\operatorname{diag}((z_1+z_2)/|z_1+z_2|,1,1,1)$; if the sum is
+zero every phase optimizes. No integrality of $p$ was used. $\square$
+
+This also locates the signed parity split. If
+$[M,Z\otimes Z]=0$, all four cross-parity entries occurring in (459.3)
+vanish, and $z_1=z_2=0$. General full inputs have cross-parity terms
+with no common favorable sign. Discarding those terms does not follow
+from the established parity-commuting theorem. The simplicity assumption
+on $D$ is essential to the stated optimization domain: no formula for
+the enlarged commutant at a degenerate Gibbs spectrum is asserted here.
+

@@ -1,0 +1,39 @@
+**Proposition 459.5 (exact obstruction lift with the unchanged physical suffix).**
+For the data of Theorem 459.4 change only the internal prefix sign to
+$\varepsilon_{12}=+1$. Keep all temperatures, rates, prefix-suffix
+signs and suffix-suffix signs fixed. For any common prefix unitary
+$U$ with $UD=DU$, set
+$Y_U=\bigoplus_z\lambda_z^{1/3}UM_zU^\ast$. Then
+
+$$
+\begin{aligned}
+\Phi_{+,\mathrm{tot},3}^B(Y_U)-\Phi_{-,\mathrm{tot},3}^B(Y)
+&=\sum_z\lambda_z[\Phi_+^B(UM_zU^\ast)-\Phi_-^B(M_z)]
+>\frac1{35},\\
+\Delta_{+,\mathrm{tot},3}^B(Y_U^3/N)-\Delta_{-,\mathrm{tot},3}^B(\rho)
+&>\frac2{945}.
+\end{aligned}
+\tag{459.24}
+$$
+
+*Proof.* Prefix energies add blockwise. Simplicity of $D$ makes $U$
+diagonal, hence $[U,W_j]=0$ for every physical prefix factor of a suffix
+jump. Both directed edge traces
+$\operatorname{Tr}A_0^sW_jA_1^rW_j^\ast$ and
+$\operatorname{Tr}A_0^rW_jA_1^sW_j^\ast$ are therefore invariant under
+simultaneous conjugation of all blocks by $U$. Changing
+$\varepsilon_{12}$ does not change any $W_j$ or any suffix string.
+The suffix affine terms, block masses, total Gibbs field and spectral
+entropy are invariant as well. Thus the suffix energies and all
+entropy terms cancel exactly, proving the equality in (459.24).
+Each prefix difference is at least $g_3(M_z)>1/35$ by (459.4) and
+(459.14); the weights sum to one. Division by $N\le27/2$ proves the
+second line. $\square$
+
+The lifted comparison concerns a common prefix transport $U\otimes I$.
+It does not claim minimization over every unitary commuting with the
+larger $D_{\rm tot}$, whose spectrum may have additional degeneracies,
+or over unrelated unitaries chosen separately in different suffix blocks.
+The exact cancellation, rather than an assumption of tensor independence,
+is what permits different complex blocks and correlated occupation masses.
+
