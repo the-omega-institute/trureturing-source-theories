@@ -1,0 +1,16 @@
+**Scope 935.4 (What the witness and entropy do certify).** Theorem 935.2 removes sector preservation only for the one-copy order-$p$ conclusion. Its threshold can be chosen diagonally when $p=p_N$, but no uniform preassigned $s/p$ rate is asserted. Without accessible tags an order-$p$ coherence discrepancy alone does not prove a nonvanishing $N$-copy gap at bounded $Np$. Thus (935.13) retains its sector and product assumptions; it does not cover collective encoders.
+
+The witness survives every environmental decoder at one copy because such a decoder fixes the retained marginal. The tag test also survives environmental decoders preserving the tags and their masses. No bound has been proved here for sector-mixing collective environmental decoders in (935.13), or for arbitrary joint decoders acting on retained and environmental systems. Such a joint decoder can alter the witness, and for a singleton state can simply prepare the target. These results concern specified encoded-original versus recomputed returns, not unrestricted reverse deficiency of whole experiments. No conclusion from the different two-label quantum mechanism of §932 is imported.
+
+The physical source here has no core residual: $\|A-R\|_1=p\|t-\mathcal R_b(P)\|_1\le2p$. Therefore on the stated chart
+$$
+ \frac{\|A-R\|_1^2}{\Delta}\le\frac{4p}{\delta_{m,s}}\longrightarrow0.
+$$
+A positive finite-window return-comparison gap and a positive ordinary squared Petz score are different targets; this construction achieves the former, not the latter. Moreover $\Delta$ is the actual entropy drop under discarding the full environment. For any environmental compressor, exact marginal preservation gives
+$$
+ \Delta=[D(A\|B)-D(CA\|CB)]+[D(CA\|CB)-D(P\|Q_s)].
+$$
+Both terms are nonnegative by data processing. We computed their sum, not a universal positive lower bound on either term separately; total environmental erasure makes the second zero.
+
+**Sources and verification 935.5.** This is a `repo-derived` full proof adapted from the independently reviewed derivation, *General quantum-output obstruction for an actual ordinary Petz return*, 2026-12-08, persistent artifact `nonproduct-classical-quantum-output-proof.txt`, especially its §§2–9 and 11–12. That review checked the faithful pad, supported source, arbitrary quantum outputs, singular compact limits, Schur estimate, no-sector core bound and physical entropy cancellation; its finite numerical checks are supplementary and are not premises here. The mathematical inputs are standard finite-matrix facts: the spectral theorem and continuous positive square root, operator monotonicity of that root, compactness in fixed dimension, positive block Gram matrices and Schur complements, unitary Schur triangularization, trace duality, Cauchy–Schwarz, direct-sum relative entropy and CPTP data processing. The earlier stochastic-output argument is not used to infer a quantum-output bound. This append preserves the pin's manuscript bytes and numbering, claims no external priority, and makes no claim of Lean verification, freezing or official acceptance.
+

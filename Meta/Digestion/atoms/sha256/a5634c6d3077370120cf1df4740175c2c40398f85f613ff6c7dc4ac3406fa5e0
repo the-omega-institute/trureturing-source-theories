@@ -1,0 +1,116 @@
+**Theorem 935.1 (One physical label, arbitrary quantum output).** Put
+$$
+ z=\tfrac12,\qquad c_*=z\sqrt{1-z^2}=\tfrac{\sqrt3}{4},\qquad
+ b_*=\tfrac z{\sqrt2},\qquad \gamma_*=c_*-b_*=\tfrac{\sqrt3-\sqrt2}{4}>0.
+$$
+For every integer $K\ge1$ and $0<g<\gamma_*$ there exist $m\ge2$ and $s_0>0$ such that, for all $0<s<s_0$, the faithful reference $b_{m,s}$ and supported physical source $t_m$ below, on $H\otimes\mathbb C^{m+1}$ with $H=\mathbb C^2$, have retained marginals $Q_s$ and $P=|2\rangle\langle2|$, and satisfy
+$$
+ d_{\rm tr}(C\mathcal R_b(P),\mathcal R_{Cb}(P))\ge g,\qquad
+ d_{\rm tr}(\mathcal R_b(P),D\mathcal R_{Cb}(P))\ge g
+ \tag{935.1}
+$$
+for every CPTP encoder $C_E:M_{m+1}\to M_K$ and every environmental CPTP decoder $D_E:M_K\to M_{m+1}$. The channels may depend on all parameters. Here $m$ counts reference scales, not source labels. The assertion is existential over physical charts and rules out a floor-independent output bound based only on label count and accuracy for these return comparisons.
+
+*Proof.* Fix $m\ge2$ and define
+$$
+ \eta=m^{-2},\quad w=(1-\eta)/m,\quad a_i=2^{-i-2}\ (1\le i\le m),\quad
+ \mu=w\sum_i a_i,\quad v=w\sum_i a_i^2,\quad a_0=1-v.
+$$
+Use the positive qubit effects
+$$
+ W_i=w\begin{pmatrix}a_i^2&za_i\\za_i&1\end{pmatrix}\ (i\ge1),\qquad
+ W_0=\begin{pmatrix}a_0&-z\mu\\-z\mu&\eta\end{pmatrix},\qquad
+ W_i=\begin{pmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{pmatrix}.
+ \tag{935.2}
+$$
+They sum to $I_2$. Indeed $\sum a_i<1/4$, $\sum a_i^2<1/48$, $a_0>1-1/(48m)\ge95/96$, and $\mu<1/(4m)$ imply
+$$
+ \rho_m:=\frac{z^2\mu^2}{a_0\eta}<\frac1{64a_0}\le\frac3{190}<\frac1{63}.
+$$
+Thus the pad $W_0$ is positive definite, as are the hard blocks, whose determinants are $w^2a_i^2(1-z^2)>0$. In particular $\alpha_i,d_i>0$ and $\sum\alpha_i=\sum d_i=1$. Set
+$$
+ Q_s=\frac{\operatorname{diag}(1,s)}{1+s},\quad B_i=\sqrt{Q_s}W_i\sqrt{Q_s},\quad
+ b_{m,s}=\sum_{i=0}^m B_i\otimes|i\rangle\langle i|,\quad
+ t_m=\sum_{i=0}^m d_i P\otimes|i\rangle\langle i|.
+ \tag{935.3}
+$$
+Both are densities with the stated marginals. Every $B_i$ is faithful, so $t_m$ is actually supported on $b_{m,s}$; $P$ is not an unattached test input. The reference is nonproduct because its $W_i$ are not scalar multiples of $I_2$.
+
+Put $k_i=\alpha_i d_i-\beta_i^2>0$ and $T_i=(1+s)B_i$. The positive two-by-two square-root identity gives
+$$
+ T_i=\begin{pmatrix}\alpha_i&\sqrt s\beta_i\\\sqrt s\beta_i&sd_i\end{pmatrix},\qquad
+ \sqrt{T_i}=\frac{T_i+\sqrt{s k_i}I}{\sqrt{\alpha_i+sd_i+2\sqrt{s k_i}}}.
+$$
+Squaring verifies the identity using the characteristic equation. The actual return block is $r_i=s^{-1}\sqrt{T_i}P\sqrt{T_i}$, so
+$$
+ \operatorname{Tr}r_i=d_i,\qquad
+ (r_i)_{12}=\frac{\beta_i(\sqrt s\,d_i+\sqrt{k_i})}{\alpha_i+sd_i+2\sqrt{s k_i}}
+ \longrightarrow\frac{\beta_i\sqrt{k_i}}{\alpha_i}.
+ \tag{935.4}
+$$
+Each hard block contributes $wz\sqrt{1-z^2}$ in the limit. The positive pad has trace $\eta$, hence $|(r_0)_{12}|\le\eta/2$. For the real number $c_{m,s}=(\operatorname{Tr}_E\mathcal R_b(P))_{12}$ this proves, at each fixed $m$,
+$$
+ \lim_{s\downarrow0}c_{m,s}\ge c_m:=(1-\eta)c_*-\eta/2,\qquad c_m\longrightarrow c_*.
+ \tag{935.5}
+$$
+Now let $\omega_i=C_E(|i\rangle\langle i|)$ be arbitrary $K$-dimensional densities. No commuting assumption is made; every such ensemble is realized by a measure-and-prepare channel. Define
+$$
+ (1+s)Cb=\begin{pmatrix}A&\sqrt s Z\\\sqrt s Z&sD\end{pmatrix},\qquad
+ A=\sum\alpha_i\omega_i,\quad Z=\sum\beta_i\omega_i=Z^*,\quad D=\sum d_i\omega_i.
+$$
+Writing its positive root as $\left(\begin{smallmatrix}X&\sqrt s M\\\sqrt s M^*&\sqrt s N\end{smallmatrix}\right)$, with $X,N\ge0$, and squaring gives the exact identities
+$$
+ X^2+sMM^*=A,\qquad XM+\sqrt s MN=Z,\qquad M^*M+N^2=D.
+ \tag{935.6}
+$$
+Consequently $\mathcal R_{Cb}(P)=\left(\begin{smallmatrix}MM^*&MN\\NM^*&N^2\end{smallmatrix}\right)$ and its retained off-diagonal is $\operatorname{Tr}MN$.
+
+Fix $m,K$ before taking any limit. Along any sequence $s\downarrow0$ with changing encoders, compactness gives a subsequence on which all $\omega_i$ converge. Since $\|M\|_2^2+\|N\|_2^2=\operatorname{Tr}D=1$, pass to a further subsequence for $M,N$. Positivity and (935.6) give $X\to\sqrt A$ and
+$$
+ \sqrt A M=Z,\qquad M^*M+N^2=D.
+$$
+For $S=\operatorname{supp}A$ and its projection $\Pi$, strict positivity of all $\alpha_i,d_i$ implies $\operatorname{supp}D=S=\operatorname{span}_i\operatorname{supp}\omega_i$, and $Z=\Pi Z\Pi$. Also $M=M\Pi$ and $N=\Pi N\Pi$. Inverses are now defined only on $S$, after the limit, giving
+$$
+ \Pi M=L:=A^{-1/2}Z,\qquad \operatorname{Tr}MN=\operatorname{Tr}LN.
+ \tag{935.7}
+$$
+The component $(I-\Pi)M$ may survive; only its trace contribution vanishes. Neither $\operatorname{supp}Z=S$ nor a uniform positive floor for $A$ is assumed. This handles singular encoder limits without passing an inverse through them.
+
+Split $Z=Z_h+Z_p$, where $Z_h=z\sum_{i\ge1}wa_i\omega_i\ge0$ and $Z_p=-z\mu\omega_0\le0$, and put $A_h=\sum_{i\ge1}wa_i^2\omega_i$, $D_h=\sum_{i\ge1}w\omega_i$. The Gram matrices
+$$
+ \begin{pmatrix}A_h&Z_h\\Z_h&z^2D_h\end{pmatrix}\ge0,\qquad
+ \begin{pmatrix}a_0\omega_0&Z_p\\Z_p&\eta\omega_0\end{pmatrix}\ge0
+$$
+are positive by their scalar blocks and the pad bound. Increasing their upper-left blocks to $A$ and taking Schur complements on $S$ yields $Z_hA^{-1}Z_h\le z^2D_h$, $Z_pA^{-1}Z_p\le\eta\omega_0$. Therefore
+$$
+ \|L\|_2\le h_m:=z\sqrt{1-\eta}+\sqrt\eta.
+ \tag{935.8}
+$$
+Although $L$ need not be normal, it is similar to the Hermitian matrix $A^{-1/4}ZA^{-1/4}$. Trace-norm triangle inequality thus gives
+$$
+ \sum_j|\lambda_j(L)|\le\operatorname{Tr}A^{-1/2}Z_h+\operatorname{Tr}A^{-1/2}|Z_p|.
+$$
+Choose an ordinary orthonormal eigenbasis $e_j$ of $A|_S$, with eigenvalues $\lambda_j>0$, and put $q_i=\langle e_j,\omega_i e_j\rangle\in[0,1]$, $x=\sum_{i\ge1}a_i^2q_i$. Then $\lambda_j\ge wx$. If $x>0$, splitting at $a_i=\sqrt x$ gives
+$$
+ \sum_{a_i\le\sqrt x}a_iq_i\le2\sqrt x,\qquad
+ \sum_{a_i>\sqrt x}a_iq_i\le x/\sqrt x=\sqrt x.
+$$
+For $x=0$ the hard contribution is zero. Hence $\langle e_j,Z_he_j\rangle/\sqrt{\lambda_j}\le3z\sqrt w$. For the pad, $\lambda_j\ge a_0q_0$ and $z\mu\le\sqrt{\eta a_0}$ give a bound $\sqrt\eta\sqrt{q_0}$. Since $\sum_jq_0=1$ and $\dim S\le K$, Cauchy–Schwarz proves
+$$
+ \sum_j|\lambda_j(L)|\le e_{m,K}:=3zK\sqrt w+\sqrt{K\eta}.
+ \tag{935.9}
+$$
+This estimates eigenvalues, not singular values. To control the nonnormal part, take a unitary Schur form $L=UTU^*$ and any Hermitian $V$, writing $V'=U^*VU$. The diagonal part of $\operatorname{Tr}TV'$ is bounded by $(\sum|\lambda_j(L)|)\|V\|_2$. The other part is bounded by $\|L\|_2\|\operatorname{strictlower}V'\|_2$. Hermiticity gives
+$$
+ \|\operatorname{strictlower}V'\|_2^2=\tfrac12(\|V\|_2^2-\sum_j|V'_{jj}|^2)\le\tfrac12\|V\|_2^2,
+$$
+so $|\operatorname{Tr}LV|\le(\sum|\lambda_j(L)|+\|L\|_2/\sqrt2)\|V\|_2$. Applying this to $V=N$ proves the uniform statement
+$$
+ \limsup_{s\downarrow0}\sup_{C_E:M_{m+1}\to M_K}|(\operatorname{Tr}\!{}_E\mathcal R_{Cb}(P))_{12}|
+ \le b_{m,K}:=e_{m,K}+h_m/\sqrt2.
+ \tag{935.10}
+$$
+Indeed a violation supplies a sequence of encoders whose compact subsequential limit contradicts the bound just proved. Thus for fixed $m,K$ every sufficiently small $s$ works for all encoders, including those approaching singular outputs.
+
+For fixed $K$, $b_{m,K}\to b_*$ as $m\to\infty$. Choose a sufficiently large finite $m$ so $c_m-b_{m,K}>g$, then $\varepsilon>0$ so $c_m-b_{m,K}-2\varepsilon\ge g$, and only then choose $s$ small using (935.5), (935.10). The real retained off-diagonal difference is at least $g$. Since $\|\sigma_x\|=1$, trace duality gives $d_{\rm tr}(u,v)\ge|\operatorname{Re}(u_H-v_H)_{12}|$. Every environmental encoder or decoder preserves that retained density. This proves both parts of (935.1), with the factor $1/2$ canceled by the Pauli expectation's factor two. $\square$
+

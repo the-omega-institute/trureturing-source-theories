@@ -1,0 +1,40 @@
+**Proposition 935.3 (Physical entropy drop and protected-sector finite window).** For the source in (935.3), let
+$$
+ \delta_{m,s}=D(t_m\|b_{m,s})-D(P\|Q_s).
+$$
+At fixed $m$, as $s\downarrow0$,
+$$
+ \delta_{m,s}\longrightarrow\delta_m^0=(1-\eta)[-\log(1-z^2)]+\eta[-\log(1-\rho_m)],\qquad
+ \delta_m^0\longrightarrow d_*:=\log(4/3)>0.
+ \tag{935.12}
+$$
+For a product protected core $\beta=Q_s\otimes\gamma_F$, $\alpha=P\otimes\gamma_F$, set $B=(1-p)\beta\oplus pb$, $A=(1-p)\alpha\oplus pt$, $R=\mathcal R_B(P)$. Then the actual partial-trace entropy drop is exactly $\Delta=p\delta_{m,s}$. There are diagonal parameter choices $p_N=\lambda/N$, $m_N\to\infty$, $s_N\downarrow0$, for every fixed $\lambda>0$, such that $N\Delta_N\to\lambda\log(4/3)$ and, for every fixed rare output cap $K$,
+$$
+ \liminf_N\inf_{C_1,\ldots,C_N}
+ d_{\rm tr}\!\left(\bigotimes_{j=1}^NC_jR_N,\ \bigotimes_{j=1}^N\mathcal R_{C_jB_N}(P)\right)
+ \ge\lambda e^{-\lambda}\gamma_*>0.
+ \tag{935.13}
+$$
+The infimum is over sector-preserving product environmental encoders fixing the protected core exactly and having rare output dimension at most $K$. The channels may differ across positions and depend on $N$ and the whole family.
+
+*Proof.* Write $c_i=d_i-\beta_i^2/\alpha_i>0$. The trace and determinant of $T_i$ give eigenvalues $\alpha_i+O(s)$ and $sc_i+O(s^2)$. The squared overlap of $|2\rangle$ with its high eigenspace is $O(s)$ by the eigenvector equation and the nonzero limiting gap. At fixed $m$ this proves
+$$
+ \langle2|\log B_i|2\rangle=\log s+\log c_i-\log(1+s)+o(1).
+$$
+Since $t_i=d_iP$, its relative entropy is $\sum_i d_i\log d_i-\sum_i d_i\langle2|\log B_i|2\rangle$. Subtracting $D(P\|Q_s)=-\log(s/(1+s))$ cancels the divergent term exactly and leaves $\sum_i d_i\log(d_i/c_i)$. Here $c_i=w(1-z^2)$ for hard blocks and $c_0=\eta(1-\rho_m)$ for the pad. The latter contributes between zero and $\eta\log(63/62)$, proving (935.12). Constants in the spectral expansions need not be uniform in $m$.
+
+The product core has zero entropy drop, so the direct-sum relative-entropy identity with matching weights gives $\Delta=p\delta_{m,s}$ exactly. For a general supported protected core with the same marginals the correct formula is instead
+$$
+ \Delta=(1-p)[D(\alpha\|\beta)-D(P\|Q_s)]+p\delta_{m,s}.
+ \tag{935.14}
+$$
+The marginal condition alone does not remove the core term.
+
+For the allowed encoders, direct-sum square roots give the two compared returns exactly as $(1-p)\gamma\oplus p\zeta_j$ and $(1-p)\gamma\oplus p\zeta'_j$, where $\gamma=\mathcal R_\beta(P)$, $\zeta_j=C_j\mathcal R_b(P)$ and $\zeta'_j=\mathcal R_{C_jb}(P)$. Both rare masses are exactly $p$. On each sector having exactly one rare position $j$, measure $\sigma_x$ on its retained qubit; use zero on all other sectors. This block-diagonal observable has norm at most one. Orthogonal sectors and (935.1) give
+$$
+ d_{\rm tr}\!\left(\bigotimes_j C_jR,\bigotimes_j\mathcal R_{C_jB}(P)\right)
+ \ge Np(1-p)^{N-1}g.
+ \tag{935.15}
+$$
+Choose $m_N\to\infty$. After each $m_N$ is fixed, choose $s_N<1/N$ small enough that the uniform return estimates and $|\delta_{m_N,s_N}-\delta_{m_N}^0|$ have errors tending to zero. Equation (935.10) allows this without any uniform spectral floor. If one sequence for every fixed $K$ is desired, impose the estimate at cap $K_N=\max(1,\lfloor m_N^{1/4}\rfloor)$; its bound still tends to $b_*$, and embeds every fixed smaller output cap. With $p_N=\lambda/N$ for sufficiently large $N$, (935.12) gives the entropy limit and $Np_N(1-p_N)^{N-1}\to\lambda e^{-\lambda}$. Apply (935.15) for each $g<\gamma_*$ and let $g\uparrow\gamma_*$. Alternatively, fix a sufficiently large $m$ after $K$; this gives a positive gap with loss limit $\lambda\delta_m^0$. All parameter selections use fixed finite $m$ before $s\downarrow0$, never an interchange of these limits. $\square$
+

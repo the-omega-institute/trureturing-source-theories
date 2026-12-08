@@ -1,0 +1,25 @@
+**Theorem 935.2 (One-copy core embedding without sector preservation).** Use a one-dimensional core environment and set
+$$
+ B=(1-p)Q_s\oplus pb_{m,s},\qquad A=(1-p)P\oplus pt_m,\qquad R=\mathcal R_B(P),\quad0<p<1.
+$$
+For every fixed total output cap $K$ and $0<g<\gamma_*$ choose $m$ sufficiently large. For every fixed $p$, all sufficiently small $s>0$ satisfy
+$$
+ d_{\rm tr}(CR,\mathcal R_{CB}(P))\ge pg,\qquad d_{\rm tr}(R,D\mathcal R_{CB}(P))\ge pg
+ \tag{935.11}
+$$
+for all environmental encoders on the entire environment into $M_K$, and all environmental decoders. No core, tag or sector preservation is required; the small-$s$ threshold may depend on $p$.
+
+*Proof.* Let the core output be $\omega_c$ and put $C_0=(1-p)\omega_c$. In the scaled block matrix replace $A,Z,D$ by $A_f=C_0+pA$, $Z_f=pZ$, $D_f=C_0+pD$. Repeat the compact-limit argument at fixed $m,K,p$. On $\operatorname{supp}A_f$ it gives $L_f=A_f^{-1/2}Z_f$, $\operatorname{Tr}MN=\operatorname{Tr}L_fN$. The Gram and eigenbasis arguments, using $A_f\ge pA$, give
+$$
+ \|L_f\|_2\le\sqrt p\,h_m,\qquad \sum|\lambda_j(L_f)|\le\sqrt p\,e_{m,K}.
+$$
+Before taking limits, the scaled full reference dominates $\operatorname{diag}(C_0,sC_0)$. Operator monotonicity of the positive square root, followed by its lower diagonal compression, gives $N_s\ge\sqrt{C_0}$, hence $E:=N-\sqrt{C_0}\ge0$ in the limit. Since $\operatorname{Tr}D_f=1$ and $\operatorname{Tr}C_0=1-p$,
+$$
+ \|E\|_2^2\le\operatorname{Tr}N^2-\operatorname{Tr}C_0=p-\|M\|_2^2\le p.
+$$
+Here $\operatorname{Tr}N\sqrt{C_0}\ge\operatorname{Tr}C_0$ follows from $E\ge0$. Also $C_0\le A_f$ implies $\|\sqrt{C_0}A_f^{-1/2}\|\le1$, so trace duality yields
+$$
+ |\operatorname{Tr}L_f\sqrt{C_0}|\le\|Z_f\|_1\le p(\operatorname{Tr}Z_h+\operatorname{Tr}|Z_p|)=2pz\mu.
+$$
+The Schur bound applied to $E$ gives $|\operatorname{Tr}L_fE|\le pb_{m,K}$. Compactness therefore bounds the uniform small-$s$ limsup of the full recomputed retained coherence by $p(b_{m,K}+2z\mu)$. The original coherence is $pc_{m,s}$. Choose $m$ with $c_m-b_{m,K}-2z\mu>g$, then take $s$ sufficiently small. The retained Pauli witness proves (935.11). $\square$
+
