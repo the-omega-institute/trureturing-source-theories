@@ -1,0 +1,20 @@
+### 44.5. The off-target prism is an exact physical representation
+
+Let $e:v\to w$ be the stalled row and put $\alpha=U_e$. All other
+$U_f$ and every $Q_f$ are now known. Suppress the internal vertices
+of the nuisance paths $P_f,L_f$, leaving their endpoint incidences.
+The resulting graph is
+
+$$
+K=J\mathbin{\square}K_2:
+\quad P_f\text{ in the upper layer},\quad
+L_f\text{ in the lower layer},\quad
+V_z:z^-\to z^+\text{ at each source vertex}.
+\tag{44.8}
+$$
+
+Its verticals are the original shared physical verticals. They are
+not duplicated for different incident rows. Suppression is only a
+description of coefficients and incidence, not permission to query
+abstract edges instead of physical coordinates.
+

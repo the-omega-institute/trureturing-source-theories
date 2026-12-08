@@ -1,0 +1,11 @@
+### 44.4. What a stall at the even stretch certifies
+
+Fix $t\ge1$ and $s=2t$. Use the following prescribed prefix policy.
+First query $t+1$ distinct segments on every $U_e,Q_e$, in a fixed
+order. A path is certified when one value has appeared $t+1$ times.
+Then process incomplete paths in a fixed order, querying fresh segments
+until certification or exhaustion. Each $Q_e$ has $2t+1$ segments
+and can always be certified. A short path $U_e$ is said to stall
+if all its $2t$ segments are exhausted with no value having $t+1$
+occurrences. No nuisance coordinate is queried in this prefix policy.
+

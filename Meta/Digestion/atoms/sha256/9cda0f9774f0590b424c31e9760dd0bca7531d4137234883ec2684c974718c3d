@@ -1,0 +1,31 @@
+### 44.9. Sources, attribution and verification boundary
+
+The mathematical source is the supplied owner proof
+`../marked-gain-adaptive-owner-proof.txt`, entitled *Exact long-stretch
+adaptive cap for arbitrary static substitutions*. Its SHA-256 is
+`a81f068f06a2c8c85a763e9c47485c8bf61b8e6b348d844207d52c23f38836d9`.
+Its contribution is the arbitrary-budget causal bound, the repetition
+cap, the even-stretch stall and the prism-cut continuation argument.
+This continuation supplies their complete static-word proofs, the
+affine physical lift and the explicit conditional minimax scope.
+These are owner-source and repository-derived results; no
+literature-wide priority claim is made.
+
+The predecessor was read at commit
+`4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd` only. Its Git blob is
+`9023f056310551f088962eae2d5e4aad50dba19a`, and its SHA-256 is
+`474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717`.
+Its final anchor remains in that predecessor. This new volume has its
+own empty terminal anchor, so later continuation can be appended
+without extending a previous mathematical atom.
+
+| Source | Exact use and literature status |
+| --- | --- |
+| [S1: pinned §43.1 and Theorems 43.1–43.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#431-signed-physical-coordinates-and-static-errors) | `repo-derived`: actual coordinates, all-cyclic integral lifting, static-word and randomized-cap conventions, and the one-error comparison. |
+| [S2: pinned Theorem 33.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#33-all-substitution-radii-at-a-fixed-physical-stretch) | `repo-derived`: fixed scalar counts and recoverability at a held-fixed stretch; not the new adaptive upper bound. |
+| [S3: pinned Proposition 30.2, §39 and §43.5](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#435-transfer-on-the-retained-simplicial-complex) | `repo-derived`: the same-complex CSS label and modular response; §44.8 explains which output is inherited. |
+| [S4: A. R. Calderbank and P. W. Shor, *Good Quantum Error-Correcting Codes Exist*, Phys. Rev. A 54 (1996), 1098–1105](https://doi.org/10.1103/PhysRevA.54.1098), [original preprint](https://arxiv.org/abs/quant-ph/9512032) | `literature-attested`: the CSS code construction context; it supplies no static physical-query cap claimed here. |
+| [S5: A. M. Steane, *Multiple-Particle Interference and Quantum Error Correction*, Proc. R. Soc. Lond. A 452 (1996), 2551–2577](https://doi.org/10.1098/rspa.1996.0136), [original preprint](https://arxiv.org/abs/quant-ph/9601029) | `literature-attested`: the complementary CSS construction context; composite support and the present mask use the pinned proofs. |
+| [S6: E. Knill and R. Laflamme, *Theory of quantum error-correcting codes*, Phys. Rev. A 55 (1997), 900–911](https://doi.org/10.1103/PhysRevA.55.900), [original preprint](https://arxiv.org/abs/quant-ph/9604034) | `literature-attested`: exact quantum error-correction conditions, not equivalence of adaptive classical queries and quantum recovery. |
+| [S7: D. Horak and J. Jost, *Spectra of combinatorial Laplace operators on simplicial complexes*, Adv. Math. 244 (2013), 303–336](https://doi.org/10.1016/j.aim.2013.05.007) | `literature-attested`: combinatorial up/down Laplace background. The finite-ring geometric inverse in (44.14) is the cited repository antecedent, not a claim inferred from real spectral Hodge theory. |
+| Supplied owner proof and Theorems 44.2–44.6, Corollaries 44.7–44.8 | `repo-derived`: the present ordinary proofs and their exact output/continuation scopes. No item is labeled `suspected-novel` on the basis of a literature-priority search. |

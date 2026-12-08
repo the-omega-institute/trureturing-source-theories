@@ -1,0 +1,51 @@
+**Theorem 44.3 (Sharp adaptive cap for every static budget).** Under
+§44.1, for all $t\ge0$ and $s\ge2t+1$, every stated nontrivial
+scalar output and zero test has exact cap
+
+$$
+\boxed{\mathcal A_t(F;J,s,d)=\mathcal A_t^{\rm zr}(F;J,s,d)
+       =2m(t+1)+t.}
+\tag{44.5}
+$$
+
+A deterministic policy attains this cap using comparisons and a
+linear number of elementary ring operations in its probe count.
+
+Proof. For each of the $2m$ target paths $U_e,Q_e$, query fresh
+segments until some normalized reply value has occurred $t+1$ times.
+One may first take $t+1$ segments on every target path, then finish
+the incomplete ones in any fixed order. A wrong value cannot attain
+$t+1$ occurrences because all those occurrences would be actual
+substitutions. The value certified by repetition is therefore the
+honest coefficient of that path. Among any $2t+1$ distinct segments
+there are at least $t+1$ honest ones, so certification occurs within
+the available path: $|U_e|=s\ge2t+1$ and
+$|Q_e|=s+1\ge2t+2$.
+
+For a target path $A$, let $k_A$ count the queried coordinates whose
+normalized reply actually differs from its honest coefficient. At the
+first certification exactly $t+1$ honest replies have been read,
+so its number of probes is exactly $t+1+k_A$. Distinct paths have
+disjoint physical coordinates, whence
+
+$$
+\sum_{A\in\{U_e,Q_e\}}(t+1+k_A)
+=2m(t+1)+\sum_A k_A\le2m(t+1)+t.
+\tag{44.6}
+$$
+
+Errors on unqueried target segments, nuisance paths, verticals or
+ambient edges do not invalidate the inequality. Sum the recovered
+coefficients to obtain $H\bmod d$ and apply the specified output map.
+For $t=0$ this simply reads one segment of every target path.
+Theorem 44.2 supplies the matching bound even for the binary zero
+tests. A dictionary of reply multiplicities implements certification
+without enumerating currents; signs, sums and reductions use only ring
+operations. QED.
+
+At $t=1$ this gives $4m+1$ on exactly the scalar range $s\ge3$
+of Theorem 43.2. It does not replace the different full-current cap
+$4m+2$ of Theorem 43.1. At $m=5,t=2$ the exact value $32$ is
+therefore already established at stretches $s\ge5$; the native
+$s=4$ case requires the next argument.
+

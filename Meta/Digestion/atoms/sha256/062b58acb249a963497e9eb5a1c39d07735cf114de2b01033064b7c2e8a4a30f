@@ -1,0 +1,14 @@
+### 44.6. Exact worst-case continuation after the prescribed prefix
+
+For the stalled row define the ordinary edge connectivity
+
+$$
+\kappa_e=\min\{|\delta_K(W)|:
+                  v^+\in W,\ w^+\notin W\}.
+\tag{44.10}
+$$
+
+Edges have unit query cost. Each nuisance horizontal edge represents
+one path coefficient that can be read at any fresh physical segment.
+Each vertical represents its actual single physical coordinate.
+

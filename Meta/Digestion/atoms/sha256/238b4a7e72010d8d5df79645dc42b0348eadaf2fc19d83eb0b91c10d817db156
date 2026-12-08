@@ -1,0 +1,32 @@
+**Lemma 44.4 (Exact stall accounting).** If $U_e$ stalls, all $t$
+actual substitutions lie on its queried segments. Every coordinate
+outside $U_e$, including every remaining probe coordinate, is truthful.
+Every other target coefficient is known from its initial unanimous
+reports. There is only one stalled path, and the complete prefix up to
+this stall has length exactly
+
+$$
+N_0=2m(t+1)+t-1.
+\tag{44.7}
+$$
+
+If there is no stall, the entire scalar recovery uses at most
+$2m(t+1)+t$ probes.
+
+Proof. If fewer than $t$ of the $2t$ segments of a stalled path
+were changed, its honest coefficient would appear at least $t+1$
+times. Thus exactly $t$ changed segments occur on $U_e$, spending
+the entire global budget. All other target paths had truthful initial
+reports and were immediately certified. Accordingly no other path
+received an extra probe before this stall. Beyond the initial $t+1$
+segments on $U_e$, exactly $2t-(t+1)=t-1$ additional ones were
+read. This proves (44.7), truthfulness elsewhere and uniqueness of
+the stall. In the no-stall case, the count in (44.6) applies to every
+certified path and gives the stated cap. QED.
+
+This conclusion is inferable from the reports and the budget; the
+policy is not given a separate error-location oracle. It does not
+identify the honest value of the stalled path by itself. For example,
+$t$ zero replies and $t$ unit replies leave two different values
+compatible, and both spend exactly $t$ substitutions on this path.
+

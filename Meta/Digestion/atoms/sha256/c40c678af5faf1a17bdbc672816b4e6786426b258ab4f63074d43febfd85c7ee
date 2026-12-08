@@ -1,0 +1,36 @@
+**Proposition 44.5 (Affine prism equations and their lift).** Let
+$\partial_K$ be the head-positive incidence of $K$, and let
+$b_f^\pm$ be the head-positive endpoint column of row $f$ in the
+indicated layer. The remaining feasible coefficients are exactly
+the solutions
+
+$$
+\partial_K n+\alpha b_e^++b_{\rm known}=0,\qquad
+b_{\rm known}=\sum_{f\ne e}U_f b_f^++\sum_f Q_f b_f^-,
+\quad n=(P,L,V).
+\tag{44.9}
+$$
+
+Every solution expands to a circulation on the actual physical mask,
+and every physical circulation with the specified target coefficients
+gives such a solution. A query on any segment of $P_f$ or $L_f$
+truthfully returns the corresponding coefficient of $n$; a vertical
+query returns its one actual $V_z$.
+
+Proof. Replace each coefficient $P_f,L_f$ by that constant on every
+segment of its original oriented path. At its internal vertices the
+two incident coefficients cancel. At its endpoints its entire boundary
+is exactly the column used in $\partial_K$. Do the same for the
+known target paths and the unknown constant $\alpha$ on $U_e$.
+The remaining vertex equations are precisely (44.9), which are also
+the two-layer equations (44.1). Conversely internal conservation on
+the physical mask forces these constants and those same endpoint
+equations. The residue lift of Lemma 44.1 makes every residue solution
+an allowed integral input. Finally all these nuisance coordinates are
+unqueried by the prefix and truthful by Lemma 44.4. QED.
+
+The nuisance system is affine because the known target paths supply
+the term $b_{\rm known}$; it is not an independent free circulation
+space. This distinction matters for using a prism cut to solve for
+$\alpha$.
+

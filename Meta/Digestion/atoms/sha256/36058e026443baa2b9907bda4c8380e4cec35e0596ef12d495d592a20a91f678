@@ -1,0 +1,43 @@
+**Corollary 44.7 (Even-stretch cut and endpoint bounds).** For
+$s=2t$, $t\ge1$, and every allowed nontrivial scalar output,
+
+$$
+2m(t+1)+t\ \le\ \mathcal A_t(F;J,2t,d)
+\ \le\ 2m(t+1)+t-1+\max_e\kappa_e
+\ \le\ 2m(t+1)+t+\max_{e=vw}\min\{\deg_J(v),\deg_J(w)\}.
+\tag{44.12}
+$$
+
+The middle upper bound is the exact worst-case cap of the prescribed
+repetition-prefix strategy when its stalled branches use optimal
+continuations. These statements include zero-error randomization.
+
+Proof. Theorem 44.2 gives the lower bound. In a stalled branch,
+Lemma 44.4 and Theorem 44.6 give $N_0+\kappa_e$ queries.
+In a nonstalled branch the count is at most $2m(t+1)+t$.
+For each row, its upper $P_e$ edge and the route down one endpoint
+vertical, across the lower $L_e$ edge and up the other endpoint
+vertical are two edge-disjoint prism paths. Hence $\kappa_e\ge2$,
+so the stalled-branch bound dominates the no-stall bound. A row
+maximizing $\kappa_e$ can be made to stall by the ambiguous pattern
+in Theorem 44.6; its conditional lower bound forces the middle cap
+for this strategy. Finally the cut isolating $v^+$ consists of its
+$\deg_J(v)$ upper $P$ edges and its one shared vertical. Use the
+better endpoint to obtain
+$\kappa_e\le1+\min\{\deg_J(v),\deg_J(w)\}$ and then take
+the maximum over rows. QED.
+
+The endpoint version also has a direct physical interpretation: query
+one segment of $P_f$ for every row incident to the selected endpoint
+$v$, plus $V_v$. Subtract the known $U_f$ for $f\ne e$ in
+$(D(U+P))_v+V_v=0$ and solve for $U_e$ with coefficient
+$D_{ve}\in\{-1,1\}$. It uses $\deg_J(v)+1$ fresh coordinates,
+including the nuisance path of the stalled row itself.
+
+For a source bridge $e$, the prism cut taking both copies of the
+component on one side of $J-e$ crosses just $P_e,L_e$. The two
+edge-disjoint paths above prove $\kappa_e=2$. Thus the cut formula
+strictly improves the endpoint formula on a bridge whose two source
+endpoints both have degree at least two; this improvement uses the
+source split while retaining every shared vertical.
+

@@ -1,0 +1,43 @@
+**Corollary 44.8 (Thirty-two to thirty-five on the native mask).**
+Let $J$ have the five oriented source edges
+$ab,ac,cb,ad,db$ and let $s=4,t=2$. For every modulus and every
+nontrivial scalar output allowed in §44.1,
+
+$$
+32\ \le\ \mathcal A_2(F;J,4,d)
+       =\mathcal A_2^{\rm zr}(F;J,4,d)\ \le\ 35.
+\tag{44.13}
+$$
+
+Here $\kappa_{ab}=4$ and each detour edge has connectivity three.
+The prescribed strategy has exact worst-case cap $35$. This does
+not settle whether the unrestricted optimum is $32,33,34$ or $35$.
+
+Proof. The actual prism contains four edge-disjoint $a^+$–$b^+$
+paths: the upper edge $P_{ab}$, the upper route through $c^+$,
+the upper route through $d^+$, and the route from $a^+$ down
+$V_a$, across $L_{ab}$ and up $V_b$. Every separating cut must
+meet all four. The cut isolating $a^+$ has size four, proving
+$\kappa_{ab}=4$. For a detour edge, its direct upper edge, an
+alternate upper source route, and the route using the two endpoint
+verticals and its direct lower edge are three edge-disjoint paths.
+One source endpoint has degree two, so the isolating upper cut has
+size three. Thus all those connectivities are three.
+
+With $m=5$, the lower bound is $2\cdot5\cdot3+2=32$.
+The stalled prefix has length $30+1=31$, followed by at most four
+cut probes, for $35$. A stall on $ab$ with the balanced zero/unit
+pattern forces four more probes for this prefix strategy. All these
+queries are physical segments or one of the four original verticals.
+The graph remains the same $94$-edge, $78$-vertex mask of
+[Corollary 43.3](https://github.com/the-omega-institute/trureturing-source-theories/blob/4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md#434-the-actual-shared-edge-double-triangle).
+QED.
+
+At the same native stretch, $t=3$ is recoverable and Theorem 44.2
+gives $\mathcal A_3\ge2\cdot5\cdot4+3=43$. Neither the long-
+stretch hypothesis $s\ge7$ nor the even-stretch hypothesis $s=6$
+holds there, so no matching radius-three cap follows from these
+strategies. The predecessor's fixed scalar formula supplies an upper
+bound $70$ at $t=3,s=4$, while (44.13) is the new radius-two
+improvement. No exact multi-error full-current cap is asserted.
+

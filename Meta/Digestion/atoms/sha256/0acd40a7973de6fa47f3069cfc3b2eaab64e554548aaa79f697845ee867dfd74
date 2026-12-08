@@ -1,0 +1,16 @@
+## 44. Static substitution budgets, long-stretch sharpness and a physical prism cut
+
+This continuation extends the marked-gain result of Theorem 43.2 to
+every substitution budget. For a source with $m$ edges the exact cap is
+$2m(t+1)+t$ when $s\ge 2t+1$. The same expression is a lower bound at
+every shorter recoverable stretch. At the even stretch $s=2t$, a stalled
+repetition prefix has an exact worst-case continuation cost equal to an
+edge cut in the actual shared prism. Consequently the native stretch-four
+double triangle has scalar cap between $32$ and $35$ at $t=2$.
+
+The cut converse concerns continuation after the specified prefix.
+It leaves the global native optimum inside that interval. The earlier
+one-substitution conclusions and fixed-readout formulas retain their
+stated scopes; §43's then-outstanding radius-two/three questions are
+advanced here without rewriting their historical statements.
+

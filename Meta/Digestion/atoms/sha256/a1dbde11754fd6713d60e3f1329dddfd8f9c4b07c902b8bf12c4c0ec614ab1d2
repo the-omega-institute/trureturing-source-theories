@@ -1,0 +1,38 @@
+**Lemma 44.1 (Admissible residues and static completions).** Equations
+(44.1) characterize the residue circulations on this mask, every such
+circulation lifts to an integral one, and a transcript on distinct
+coordinates is compatible with a candidate exactly when its number of
+discrepancies from that candidate on those coordinates is at most $t$.
+In addition, $\mathcal A_t^{\rm zr}=\mathcal A_t$ for each output
+specified above, including when recovery is impossible.
+
+Proof. Internal path vertices give constancy. At the upper source
+vertices the boundary is $DS+V$; at the lower vertices it is
+$D(T-S)-V$. These vanish precisely under (44.1). To lift a residue
+solution, express $T$ in the integral fundamental-circuit basis of a
+spanning forest of $J$, with coefficients in $R$. Elimination at the
+nonforest edges leaves a forest circulation, which vanishes by leaf
+deletion over $R$. Lift the circuit coefficients to integers to obtain
+an integral $T$. Lift $U,P,L$ independently, and set
+$Q=T-U-P-L$, $V=-D(U+P)$ over the integers. This realizes the
+entire specified residue solution without a field or saturation assumption.
+
+For a candidate and a transcript, assign the displayed replies on its
+queried coordinates and honest replies elsewhere. This defines a static
+whole word with exactly the observed discrepancies. Conversely every
+compatible whole word must contain those discrepancies. For a
+deterministic policy, the completed word follows that same transcript:
+induction on its successive decisions proves this even if the candidate
+was selected by examining its decision tree.
+
+There are finitely many residue circulations and whole words on the
+fixed finite ambient set. All the allowed outputs depend only on these
+residues; choose one integral representative of each residue circulation.
+For a randomized policy intersect the probability-one correctness and
+cap events for all allowed residue-current/word pairs. The intersection
+has probability one. Any seed in it defines a deterministic policy with
+the same cap correct on every pair. This proves the equality of caps.
+The reduction does not let the actual experiment choose its word after
+seeing the private seed: it uses the existence of a universally correct
+seed to contradict a purported uniform randomized cap. QED.
+

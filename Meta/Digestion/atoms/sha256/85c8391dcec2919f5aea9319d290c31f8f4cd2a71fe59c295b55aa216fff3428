@@ -1,0 +1,59 @@
+### 44.1. The physical mask, output maps and whole-word quantifiers
+
+Let $J$ be a finite simple graph with $m\ge1$ edges, an arbitrary
+orientation and head-positive incidence matrix $D$. Disconnected sources
+and attached trees are allowed. For every vertex use the two actual
+vertices $v^+,v^-$ and the single shared vertical
+$V_v:v^-\longrightarrow v^+$. For $e:v\to w$, use internally private
+paths $U_e,P_e:v^+\to w^+$ and $L_e,Q_e:v^-\to w^-$ of respective
+lengths $(s,s+1,s,s+1)$, where $s\ge1$. Write $G$ for this literal
+physical graph. Each segment is a different query coordinate.
+
+Replies are normalized by the sign comparing the physical edge
+orientation with these path orientations. No two physical segments are
+identified by that normalization. For a circulation the normalized
+coefficient is constant on each path. Its path and vertical coefficients
+satisfy
+
+$$
+T=U+P+L+Q,\qquad S=U+P,\qquad
+DT=0,\qquad V=-DS,\qquad H=\sum_{e\in E(J)}(U_e+Q_e).
+\tag{44.1}
+$$
+
+Choose $R=\mathbb Z/d$ with $d\ge2$, a nontrivial divisor $r\mid d$,
+and an integer budget $t\ge0$. An input is an integral circulation on
+$G$, reduced to an honest word $x$ on a fixed finite ambient edge set
+$E_{\rm amb}\supseteq E(G)$, with honest value zero off $G$. A corrupt
+word is one whole word $w\in R^{E_{\rm amb}}$ with
+$d_{\rm Ham}(w,x)\le t$. The integral input and $w$ are fixed before
+any private random seed. A query returns that coordinate of $w$,
+with its known orientation sign, and each physical coordinate may be
+queried at most once. Budget means at most $t$ actual changes; replacing
+a value by itself does not consume a Hamming discrepancy.
+
+The outputs considered are $H\bmod d$, $H\bmod r$, and the zero test
+of either residue. A zero test returns whether that residue is zero.
+Also allowed are $cH\in\mathbb Z/g$ and its zero test, where the
+order of $c\in\mathbb Z/g$ is
+
+$$
+r_c=\frac{g}{\gcd(g,c)}>1,\qquad r_c\mid d.
+\tag{44.2}
+$$
+
+The mark is computed from the integral input, but (44.2) makes it a
+function of its residue word. Indeed $cH=cH'$ in $\mathbb Z/g$
+exactly when $H=H'$ modulo $r_c$. Thus mark recovery and its zero
+test reduce to the corresponding residue tasks. The integer $H$ itself
+is not one of these outputs. If $r_c\nmid d$, adding $d$ times a
+unit-gain connector gives identical physical residues and different
+marks, including different zero status when compared with zero.
+
+For an allowed output $F$, let $\mathcal A_t(F;J,s,d)$ be its minimum
+deterministic adaptive hard cap, with value $+\infty$ if exact recovery
+is impossible. A zero-error randomized hard cap $K$ requires, for
+each fixed allowed input/word pair separately, correctness and at most
+$K$ queries with probability one. Both guarantees use the same $K$
+for all pairs. We denote the minimum such cap by $\mathcal A_t^{\rm zr}$.
+
