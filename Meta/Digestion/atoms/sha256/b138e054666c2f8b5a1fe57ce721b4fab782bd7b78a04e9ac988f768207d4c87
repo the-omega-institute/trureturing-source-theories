@@ -1,0 +1,111 @@
+**Theorem 967.1 (Trace remainder without a spectral floor).**
+For any faithful retained qubit $Q$, any retained source $P$, and
+any finite-dimensional faithful environment $\tau$, if
+$(1-\eta)D\preceq B\preceq(1+\eta)D$ with $0<\eta\le1/2$, then
+
+$$
+\|R-A-L_D(H)\|_1\le C\eta\sqrt\Delta
+\tag{967.1}
+$$
+
+with an absolute constant. In the range $\gamma_Q\le1/3$ of (952.2),
+one can take $C=15$.
+
+*Proof.* Diagonalize $Q=\operatorname{diag}(a^2,b^2)$, $0<a\le b$,
+and put $T=\sqrt\tau$. Let $\Pi_i$ be the two retained coordinate
+projections tensored with the environmental identity. Set
+$Z=\sqrt B-\sqrt D$, $F=S-Z$ and
+$\kappa=\eta/(2\sqrt{1-\eta})$. Equation (963.2) gives
+$0\preceq F\preceq 2\kappa^2\sqrt D$. In addition, expanding
+$(\sqrt D+Z)^2$ in the two Sylvester identities gives
+
+$$
+\sqrt D F+F\sqrt D=Z^2 .
+\tag{967.2}
+$$
+
+For $z_i=\|Z\Pi_i\|_2$, the diagonal block traces in (967.2) give
+$2a\operatorname{Tr}(T F_{11})=z_1^2$ and
+$2b\operatorname{Tr}(T F_{22})=z_2^2$. Combining these with the
+upper order bound for $F$, first on the blocks and then on the
+whole matrix, gives
+
+$$
+\|F_{ii}\|_2\le\kappa z_i,qquad
+\|F\|_2\le\kappa\|Z\|_2 .
+\tag{967.3}
+$$
+
+For instance $\operatorname{Tr}F^2\le2\kappa^2
+\operatorname{Tr}(F\sqrt D)=\kappa^2\operatorname{Tr}Z^2$.
+The environmental marginal gives $H_{22}=-H_{11}$. Both diagonal
+Sylvester equations have the same environmental square root,
+so $S_{22}=-(a/b)S_{11}$. Write the blocks of $Z$ as
+$\left(\begin{smallmatrix}U&V\\V^*&W\end{smallmatrix}\right)$.
+Using (967.3) and $z_2\le\|W\|_2+z_1$ gives
+
+$$
+\|W\|_2\le(a/b)(\|U\|_2+\kappa z_1)+\kappa z_2
+            \le(1+2\kappa)z_1+\kappa\|W\|_2 .
+$$
+
+Since $\kappa\le1/(2\sqrt2)<3/8$, this gives
+$\|W\|_2\le(14/5)z_1$. Thus $\|Z\|_2\le4z_1$, using also
+$\|V\|_2\le z_1$.
+
+For $C_i=\Pi_i(I\otimes T)$ we have $\|C_i\|_2=1$. Hölder
+and the preceding estimate give $\|F C_1\|_1\le4\kappa z_1
+\le3\eta z_1$. For the other column use the inequality for positive
+matrices $F,C$,
+
+$$
+\|FC\|_1^2
+\le \operatorname{Tr}(FC)\sup_{U_0\ {m unitary}}
+            \operatorname{Tr}(F U_0^*C U_0).
+$$
+
+Indeed, write the polar dual trace as the trace of
+$F^{1/2}C^{1/2}$ times $C^{1/2}U_0F^{1/2}$ and use Hilbert–Schmidt
+Cauchy–Schwarz. The upper order bound on $F$ bounds the supremum
+at $C=C_2$ by $2\kappa^2$ because $\|\sqrt D\|_2=\|C_2\|_2=1$.
+The diagonal trace identity in (967.2) gives
+$\|F C_2\|_1\le\kappa b^{-1/2}z_2\le\eta z_2$ since $b^2\ge1/2$.
+Thus both columns satisfy $\|F C_i\|_1\le3\eta z_i$.
+
+Put $p_i=\langle i,P i\rangle$. From $P^2\preceq P$ we have
+$\||i\rangle\langle i|P\|_{\mathrm{op}}\le\sqrt{p_i}$.
+Using $D^{-1/2}A=(Q^{-1/2}P)\otimes T$ gives
+
+$$
+\|F D^{-1/2}A\|_1\le3\eta\left(
+         \frac{\sqrt{p_1}z_1}{a}+\frac{\sqrt{p_2}z_2}{b}\right).
+\tag{967.4}
+$$
+
+The exact source sum in (952.7) with its Gram lower bound (952.8)
+gives, for distinct retained poles,
+
+$$
+\Delta\ge(1-\gamma_Q)
+             \left(\frac{p_1z_1^2}{a^2}+\frac{p_2z_2^2}{b^2}\right).
+$$
+
+Indeed the mixed Sylvester formula in §952 identifies each
+single-pole reading with $Z$ applied to the source component
+and divided by that pole. On environmental label $l$ the
+source probability $\tau_l$ cancels the $\tau_l$ in the
+squared input pole. Summing the squared source coordinates
+in a decomposition of $P$ gives the diagonal probabilities $p_i$.
+When $\gamma_Q\le1/3$, (967.4) is thus at most
+$3\sqrt3\eta\sqrt\Delta$.
+
+The exact return expansion of §963 has two adjoint linear
+remainders and the quadratic term of squared amplitude
+$\|ZD^{-1/2}\sqrt A\|_2^2$. The same two-pole Gram bound gives
+this squared amplitude at most $3\Delta$ in this range.
+By (952.5) we have $\Delta\le\eta^2/(1-\eta)\le2\eta^2$.
+Adding the three terms proves (967.1) with constant less
+than $15$. For $\gamma_Q\ge1/3$, the retained spectrum is
+in an absolute compact faithful set and Theorem 963.1 covers
+that range. $\square$
+

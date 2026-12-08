@@ -1,0 +1,11 @@
+**Corollary 967.2 (Finite transfer for every directional trace coefficient).**
+On a class of the tuples in Theorem 967.1 with
+$\|L_D(H)\|_1^2\le c\mathcal E_D(H)$, the finite coefficient is
+$c+O(\eta)$, with an absolute error constant whenever $c$ is
+bounded. This holds through simultaneous retained and environmental
+spectral collapse with arbitrary spectral multiplicities.
+
+*Proof.* Combine (967.1) and (952.5) to get
+$\|R-A\|_1\le(\sqrt{c(1+\eta)}+C\eta)\sqrt\Delta$, then square.
+$\square$
+

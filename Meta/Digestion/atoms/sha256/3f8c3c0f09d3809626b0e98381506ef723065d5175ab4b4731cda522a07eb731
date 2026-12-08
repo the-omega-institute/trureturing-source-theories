@@ -1,0 +1,5 @@
+## 967. Uniform single-copy Petz trace transfer with both actual marginals
+
+Use (952.1), write $H=B-D$, and keep both actual marginals fixed.
+Let $L_D(H)$ be the Sylvester tangent of §963.
+
