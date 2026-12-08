@@ -1,0 +1,48 @@
+### 986.3 Both near-high branches, with the diagonal symmetrization
+
+Suppose $p\le qL$ and $\Delta\le\sqrt q$; then $|b|\ge1/2$ for small $q$.
+The actual marginals give $\|S\|_2,\|K\|_2\le\sqrt q$ and the $L^1$ identities
+
+$$
+ \begin{gathered}
+ Z^2=S^2+KK^*+K^*K+H^2,\quad N_0=S^2+KK^*+K^*K,\\
+ \sqrt h(F_0Z+ZF_0)=qZ^2-N_0-F_0^2,\qquad
+ \|N_0-qZ^2\|_1\le2\sqrt q(\|E_0\|_2+\|K\|_2).
+ \end{gathered}\tag{986.16}
+$$
+
+Indeed $S^2-qZ^2=E_0S+\sqrt q ZE_0$, and the two $K$ squares have total
+$L^1$ norm $2\|K\|_2^2$. This establishes (986.16) by Hölder without commutation.
+If $|a|>q^{1/4}$, use
+$\|E_0\|_2+\|K\|_2\le\sqrt2 u_2/|a|$ and $\|F_0\|_2\le v_2/|b|$ to get
+$\|F_0Z+ZF_0\|_1\le c(q^{1/4}\sqrt\Delta+\Delta)$.
+For $G_H=(0,bF_0)^{\mathsf T}$ the exact high diagonal is
+
+$$
+ G_HU_H^*+U_HG_H^*
+ =\begin{pmatrix}0&0\\0&(|\psi_H|^2/\sqrt h)(F_0Z+ZF_0)\end{pmatrix}.
+ \tag{986.17}
+$$
+
+The coefficient is real for complex $\psi$. Split $C_H=D_H+G_H$, use (986.15),
+and bound the remaining $G_H,U_L$ pairing by $2\sqrt p\,v_2$.
+Keep the full quadratic remainder $CC^*$; this yields
+$e\le2u_2+c(L^{-1/2}+q^{1/4}+\sqrt p+\sqrt\Delta)\sqrt\Delta$.
+If $|a|\le q^{1/4}$, instead retain $C'=C_L+G_H$ in the linear term only.
+The remaining cross term is in the lower output coordinate, between $aK^*$
+and $bF_0$, so
+
+$$
+ \begin{aligned}
+ \|C'\|_2^2&\le u_2^2+v_2^2+2|ab|\|K\|_2\|F_0\|_2
+ \le u_2^2+v_2^2+2(|a|/|b|)v_2^2
+ \le\frac{1+4q^{1/4}}{1-\gamma}\Delta,\\
+ e&\le2\|C'\|_2+\delta_H+\|C\|_2^2.
+ \end{aligned}\tag{986.18}
+$$
+
+The remainder is still $CC^*$, not $C'C'^*$. Since
+$\gamma=O(L\sqrt q)$, $\sqrt p\le\sqrt{qL}$ and $\sqrt\Delta\le q^{1/4}$,
+both branches prove (986.3), with absolute constants, also at $a=0$.
+No division by $\Delta$ or lower loss cutoff occurs.
+

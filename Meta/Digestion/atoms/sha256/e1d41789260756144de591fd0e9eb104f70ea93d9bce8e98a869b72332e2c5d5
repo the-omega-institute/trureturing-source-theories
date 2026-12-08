@@ -1,0 +1,297 @@
+**Lemma 986.4 (Second root inequality in Haagerup $L^2$).**
+If $S_0,H_0\in L^2(M)_+$, $Y_0=Y_0^*\in L^2(M)$ and
+$H_0^2=S_0^2+S_0Y_0+Y_0S_0$ in $L^1(M)$, then
+$\|H_0-S_0\|_2\le2\|Y_0\|_2$.
+
+*Proof.* Put $A_0=|S_0+Y_0|$. In the measurable algebra,
+$A_0^2=H_0^2+Y_0^2$, so $A_0\ge H_0$; also $A_0\ge S_0+Y_0$.
+These elements belong to $L^2$ by homogeneity and their $L^1$ squares.
+The positive $L^2$ pairing gives
+$\operatorname{tr}(S_0A_0)\ge\operatorname{tr}(S_0(S_0+Y_0))$ and
+$\operatorname{tr}(H_0A_0)\ge\operatorname{tr}(H_0^2)$. Hence
+
+$$
+ \begin{aligned}
+ \|A_0-S_0\|_2^2
+ &=\operatorname{tr}(A_0^2+S_0^2)-2\operatorname{tr}(S_0A_0)
+ \le\operatorname{tr}(Y_0^2),\\
+ \|A_0-H_0\|_2^2
+ &\le\operatorname{tr}(A_0^2-H_0^2)=\operatorname{tr}(Y_0^2).
+ \end{aligned}\tag{986.9}
+$$
+
+Triangle inequality proves the claim using finite Haagerup pairings, without
+a core trace, inverse Sylvester map or modulus-Lipschitz assertion. $\square$
+
+### 986.1 Proof of Theorem 986.1: normalization and scalar-to-measure transfer
+
+First assume $\tau,B$ faithful and $P=|\psi\rangle\langle\psi|$.
+Identify the first right column with $L^2(M)^2$ and set
+
+$$
+ \begin{gathered}
+ B^{1/2}=\begin{pmatrix}S&K\\K^*&H\end{pmatrix},\quad
+ E_0=S-\sqrt q Z,\quad F_0=H-\sqrt h Z,\quad
+ p=|\psi_L|^2,\ a=\psi_L/\sqrt q,\ b=\psi_H/\sqrt h,\\
+ U=\binom{\psi_LZ}{\psi_HZ},\quad
+ V=B^{1/2}\binom{a1}{b1},\quad
+ C_L=a\binom{E_0}{K^*},\quad C_H=b\binom K{F_0},\quad C=C_L+C_H=V-U,\\
+ UU^*=A,\quad VV^*=R,\quad
+ \|U\|_2^2=\|V\|_2^2=\operatorname{tr}R
+ =\operatorname{tr}\bigl(B(Q^{-1/2}PQ^{-1/2}\otimes1)\bigr)=1.
+ \end{gathered}\tag{986.10}
+$$
+
+The last equality uses the first marginal and **unnormalized** retained trace;
+the same formula normalizes $R$ for arbitrary $P$.
+Pairing with a bounded joint observable identifies its adjoint as the
+$B$-Petz transpose of the retained inclusion; thus (986.2) is the ordinary
+return. Data processing for this inclusion gives $\Delta\ge0$ [H1, Thm. 4.1(iv)].
+Hölder gives $e\le2\|C\|_2$ and also
+$R-A=CU^*+UC^*+CC^*$ in $L^1(N)$.
+
+By (986.4), $C_i=\psi_i(q_i^{-1/2}T^{1/2}-1)z_i$.
+Let $d\eta_{ij}=\langle C_i,E_T(d\lambda)C_j\rangle$, $\nu=\eta_{LL}+\eta_{HH}$
+and $d\eta_{ij}=n_{ij}\,d\nu$; $\nu$ is finite and
+$n\succeq0$, $\operatorname{Tr}_2n=1$ almost everywhere (the zero measure is harmless).
+Define $\ell(t)=\log t/(t-1)$, continuously at $1$, and
+
+$$
+ \begin{gathered}
+ F(s,t)=\frac{\ell(s)-\ell(t)}{t-s}
+       =\int_0^\infty\frac{dw}{(1+w)(w+s)(w+t)},\quad J(r,t)=rtF(r,t),\\
+ I(t)=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\quad I(1)=\tfrac12,\quad
+ J(t,t)=I(t),\quad h_c(w)=c/(w+c),\quad\mathcal K=L^2(dw/(1+w)),\\
+ r=\sqrt{q/\lambda},\quad t=\sqrt{h/\lambda},\quad
+ \gamma=\frac{2rt\log(t/r)}{t^2-r^2}
+        =\frac{x}{\sinh x},\quad x=\tfrac12\log(h/q),\\
+ G(\lambda)=\begin{pmatrix}1+2I(r)&\gamma+2J(r,t)\\
+                            \gamma+2J(r,t)&1+2I(t)\end{pmatrix},\qquad
+ \Delta=\int\bigl(G_{LL}n_{LL}+G_{HH}n_{HH}
+                       +2G_{LH}\operatorname{Re}n_{LH}\bigr)\,d\nu.
+ \end{gathered}\tag{986.11}
+$$
+
+Every coefficient follows from (986.7): use
+$(\lambda-q_i)\psi_i z_i=\sqrt{q_i}(\sqrt\lambda+\sqrt{q_i})C_i$
+in spectral calculus, without dividing at $\lambda=q_i$.
+After $s=\lambda w$, the coefficient is
+$rt(1+r)(1+t)F(r^2,t^2)=\gamma+2J(r,t)$; its diagonal limit is $1+2I(r)$.
+This is exactly XV (980.5), its following coefficient calculation, and (980.7),
+with relative spectral variable $\lambda$ and all removable values continuous.
+Factor each PSD $n$ into at most two scalar Gram rows $(u,v)$.
+Their energies are
+$E=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar uv)+2\|u h_r+v h_t\|_{\mathcal K}^2$.
+Thus each scalar quadratic inequality transfers pointwise and then by integration.
+Tonelli applies to the positive resolvent remainder and Gram term; (986.7)
+proves their finite total. In particular, writing $u_2=\|C_L\|_2$, $v_2=\|C_H\|_2$,
+
+$$
+ \begin{gathered}
+ E\ge(1-\gamma)(|u|^2+|v|^2),\qquad
+ E\ge|v+\gamma u|^2+(1-\gamma^2)|u|^2,\\
+ u_2^2+v_2^2\le\Delta/(1-\gamma),\quad
+ u_2^2\le\Delta/(1-\gamma^2),\quad \|C\|_2^2\le2\Delta/(1-\gamma).
+ \end{gathered}\tag{986.12}
+$$
+
+### 986.2 Screened rows and the physical test column
+
+On $\lambda\le\sqrt q$, put $s_0=\max(1,r)$; then
+$t/s_0\ge\sqrt h\,q^{-1/4}$. For small absolute $q_0$,
+$\log((1+t)/(1+s_0))\ge L/8$, and on $[s_0,t]$ one has $h_t\ge1/2$ and
+$\int_{s_0}^\infty h_r^2\,dw/(1+w)\le r^2/(2s_0^2)\le1/2$.
+The triangle inequality squared gives the second row estimate
+
+$$
+ \frac{|v|^2}{4}\log\frac{1+t}{1+s_0}
+ \le2\|u h_r+v h_t\|_{\mathcal K}^2+|u|^2
+ \le(1+(1-\gamma)^{-1})E.
+ \tag{986.13}
+$$
+
+The PSD transfer therefore gives $\|\Pi C_H\|_2^2\le c\Delta/L$ for
+$\Pi=\mathbf1_{(0,\sqrt q]}(T)$. For a single contraction $W_0\in M$,
+take the physical column $W=(W_0Z,0)^{\mathsf T}$. It is in the Tomita core and
+
+$$
+ \|W\|_2\le1,\quad \|T^{1/2}W\|_2^2
+ =\operatorname{tr}(B_{LL}W_0W_0^*)\le q,\quad
+ \|(1-\Pi)W\|_2^2\le\sqrt q,\quad
+ \langle W,C_H\rangle=\operatorname{tr}(W_0^*bKZ).
+ \tag{986.14}
+$$
+
+Cauchy–Schwarz on $\Pi,1-\Pi$, (986.12), and $L^1/M$ duality give
+$\|bKZ\|_1\le c(L^{-1/2}+q^{1/4})\sqrt\Delta$.
+With $D_H=(bK,0)^{\mathsf T}$ and output columns $U_L,U_H$ of $U$,
+the off-diagonal $L^1$ block identity and Hölder give
+
+$$
+ \delta_H:=\|D_HU^*+UD_H^*\|_1
+ \le2|\psi_H|\|bKZ\|_1+2\sqrt p\,\|D_H\|_2
+ \le c(L^{-1/2}+q^{1/4}+\sqrt p)\sqrt\Delta.
+ \tag{986.15}
+$$
+
+### 986.3 Both near-high branches, with the diagonal symmetrization
+
+Suppose $p\le qL$ and $\Delta\le\sqrt q$; then $|b|\ge1/2$ for small $q$.
+The actual marginals give $\|S\|_2,\|K\|_2\le\sqrt q$ and the $L^1$ identities
+
+$$
+ \begin{gathered}
+ Z^2=S^2+KK^*+K^*K+H^2,\quad N_0=S^2+KK^*+K^*K,\\
+ \sqrt h(F_0Z+ZF_0)=qZ^2-N_0-F_0^2,\qquad
+ \|N_0-qZ^2\|_1\le2\sqrt q(\|E_0\|_2+\|K\|_2).
+ \end{gathered}\tag{986.16}
+$$
+
+Indeed $S^2-qZ^2=E_0S+\sqrt q ZE_0$, and the two $K$ squares have total
+$L^1$ norm $2\|K\|_2^2$. This establishes (986.16) by Hölder without commutation.
+If $|a|>q^{1/4}$, use
+$\|E_0\|_2+\|K\|_2\le\sqrt2 u_2/|a|$ and $\|F_0\|_2\le v_2/|b|$ to get
+$\|F_0Z+ZF_0\|_1\le c(q^{1/4}\sqrt\Delta+\Delta)$.
+For $G_H=(0,bF_0)^{\mathsf T}$ the exact high diagonal is
+
+$$
+ G_HU_H^*+U_HG_H^*
+ =\begin{pmatrix}0&0\\0&(|\psi_H|^2/\sqrt h)(F_0Z+ZF_0)\end{pmatrix}.
+ \tag{986.17}
+$$
+
+The coefficient is real for complex $\psi$. Split $C_H=D_H+G_H$, use (986.15),
+and bound the remaining $G_H,U_L$ pairing by $2\sqrt p\,v_2$.
+Keep the full quadratic remainder $CC^*$; this yields
+$e\le2u_2+c(L^{-1/2}+q^{1/4}+\sqrt p+\sqrt\Delta)\sqrt\Delta$.
+If $|a|\le q^{1/4}$, instead retain $C'=C_L+G_H$ in the linear term only.
+The remaining cross term is in the lower output coordinate, between $aK^*$
+and $bF_0$, so
+
+$$
+ \begin{aligned}
+ \|C'\|_2^2&\le u_2^2+v_2^2+2|ab|\|K\|_2\|F_0\|_2
+ \le u_2^2+v_2^2+2(|a|/|b|)v_2^2
+ \le\frac{1+4q^{1/4}}{1-\gamma}\Delta,\\
+ e&\le2\|C'\|_2+\delta_H+\|C\|_2^2.
+ \end{aligned}\tag{986.18}
+$$
+
+The remainder is still $CC^*$, not $C'C'^*$. Since
+$\gamma=O(L\sqrt q)$, $\sqrt p\le\sqrt{qL}$ and $\sqrt\Delta\le q^{1/4}$,
+both branches prove (986.3), with absolute constants, also at $a=0$.
+No division by $\Delta$ or lower loss cutoff occurs.
+
+### 986.4 Large loss and large low-source mass: the actual $L^1$ squares
+
+Write $k=\|K\|_2$ and $e_0=\|E_0\|_2$. First $H^2\le Z^2$ implies
+$H\le Z$, whence $\operatorname{tr}(HZ)\ge\operatorname{tr}(H^2)=h-k^2$.
+Consequently
+
+$$
+ k^2+\|F_0\|_2^2=2h-2\sqrt h\operatorname{tr}(HZ)
+ \le2h(1-\sqrt h)+2\sqrt h k^2\le3q,
+ \qquad e\le2\left[\sqrt{\frac\Delta{1-\gamma^2}}
+                         +\sqrt{\frac{3(1-p)q}{h}}\right].
+ \tag{986.19}
+$$
+
+Here $k^2\le q$ and (986.12) were used. For $\Delta>\sqrt q$ its relative
+error over $2\sqrt\Delta$ is $O(\gamma^2+q^{1/4})=O(L^{-1/2})$.
+For the remaining large-$p$ branch put $\eta=\sqrt{q/h}$ and
+
+$$
+ \begin{gathered}
+ S_0=\sqrt h Z,\quad Y_0=-\eta E_0,\qquad
+ H_0=(H^2+KK^*+K^*K+E_0^2)^{1/2},\\
+ H_0^2=Z^2-S^2+E_0^2
+       =hZ^2-\sqrt q(ZE_0+E_0Z)
+       =S_0^2+S_0Y_0+Y_0S_0.
+ \end{gathered}\tag{986.20}
+$$
+
+Each square and mixed product here is in $L^1(M)$, and every root is in
+$L^2(M)$ with the stated homogeneity. Thus Lemma 986.4 applies:
+$\|H_0-S_0\|_2\le2\eta e_0$. Also $H_0\ge H$, and the positive pairing gives
+$\|H_0-H\|_2^2\le\operatorname{tr}(H_0^2-H^2)=e_0^2+2k^2$. Therefore
+$\|F_0\|_2\le(1+2\eta)e_0+\sqrt2 k$.
+The largest eigenvalue of
+$\left(\begin{smallmatrix}(1+2\eta)^2&\sqrt2(1+2\eta)\\
+\sqrt2(1+2\eta)&3\end{smallmatrix}\right)$ is $K_\eta^2\le6+3\sqrt3$
+(the exact formula is XV (983.2)). For $0<p<1$ this proves
+$v_2\le K_\eta\eta\sqrt{(1-p)/p}\,u_2$.
+Let $c_0=\operatorname{Re}\langle C_L,C_H\rangle$. The bare transferred energy
+gives $\Delta\ge u_2^2+v_2^2+2\gamma c_0$. If $c_0\le0$, then
+$\|C\|_2^2\le\Delta$; otherwise use $c_0\le u_2v_2$ and
+$r/(1+r^2)$ increasing for $0\le r\le1$ to obtain, with
+$\beta=\min(1,K_\eta\eta\sqrt{(1-p)/p})$,
+
+$$
+ e^2\le4\frac{1+\beta^2+2\beta}{1+\beta^2+2\gamma\beta}\Delta
+ \le4(1+2\beta)\Delta.
+ \tag{986.21}
+$$
+
+For $qL<p<1$, $\beta\le\sqrt{6+3\sqrt3}/\sqrt{hL}$, proving (986.3).
+For $p=1$, $C_H=0$ and the row bound gives $e\le2\sqrt\Delta$.
+These branches exhaust pure sources and finite losses; at zero loss, (986.12)
+gives $C_L=C_H=0$ and $R=A$.
+
+### 986.5 Donald splitting, supported limit and sharpness
+
+For a mixed retained $P=\sum_jw_jP_j$ use its positive eigenvalues and
+orthogonal pure projectors. Put $A_j=P_j\otimes h_\tau$. The exact Donald identity is
+
+$$
+ \sum_jw_jD_{\rm Araki}(A_j\Vert B)
+ =D_{\rm Araki}(A\Vert B)+\sum_jw_jD_{\rm Araki}(A_j\Vert A),\qquad
+ D_{\rm Araki}(A_j\Vert A)=-\log w_j.
+ \tag{986.22}
+$$
+
+Here is a direct supported-graph verification for this use, so no finite entropy
+of $\tau$ is presumed. On the $j$th right column $\xi_A=\sqrt{w_j}\xi_{A_j}$;
+the graph (986.5) therefore gives
+$\Delta_{B,A}|_{\mathcal H P_j}=w_j^{-1}T_0|_{\mathcal H P_j}$.
+The columns reduce these operators, so the logarithmic expectation is
+$D(A\Vert B)=\sum_jw_j[D(A_j\Vert B)+\log w_j]$.
+Their positive logarithmic parts are finite by (986.6); finiteness of the
+left side forces every positively weighted component entropy finite.
+This proves (986.22) without an infinity cancellation. The retained Donald
+identity has exactly the same $-\log w_j$ terms. Subtracting gives
+$\Delta(P)=\sum_jw_j\Delta(P_j)$. Linearity of $R$ and scalar Jensen then give
+$e(P)\le\sum_jw_je(P_j)\le2(1+CL^{-1/2})\sqrt{\Delta(P)}$.
+
+For arbitrary $\tau$, let $s=s(\tau)$. Positivity and the second marginal give
+$B=(I_2\otimes s)B(I_2\otimes s)$, so first pass to $sMs$, on which $\tau$
+is faithful; this corner is $\sigma$-finite even if $M$ is not.
+For singular $B$ of finite loss take $B_\varepsilon=(1-\varepsilon)B+\varepsilon D$.
+It is faithful there, preserves both exact marginals, and convexity in the
+second argument, data processing and lower semicontinuity [H1, Thm. 4.1] give
+
+$$
+ 0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta,\qquad
+ \Delta_\varepsilon\longrightarrow\Delta,
+ \quad D_{\rm Araki}(A\Vert D)=D(P\Vert Q).
+ \tag{986.23}
+$$
+
+The standard-cone Powers–Størmer estimate [H2, Thm. 3.12, Lem. 3.15] gives
+$\|B_\varepsilon^{1/2}-B^{1/2}\|_2^2\le\|B_\varepsilon-B\|_1\to0$.
+For fixed $q$, $X=Q^{-1/2}PQ^{-1/2}\otimes1$ is bounded, and Hölder gives
+$\|R_\varepsilon-R\|_1\le2\|X\|\|B_\varepsilon^{1/2}-B^{1/2}\|_2\to0$.
+Thus (986.3) passes with unchanged constants. No continuity of modular logarithms or approximation of type III by matrices is used.
+Finally the exact two-flag family XV (985.19), equivalently (983.19)–(983.21),
+has both marginals, $q=\delta/(1+\delta)$, $t^2=\delta^r$ for any fixed $r>0$,
+$\Delta\sim\delta^r$ and $e^2/\Delta\to4$. It belongs to the present class;
+together with the uniform upper bound this proves the supremum limit. $\square$
+
+### 986.6 Literature, scope and verification boundary
+
+| Source | Precise use and status |
+| --- | --- |
+| [H1] F. Hiai, *Quantum f-divergences in von Neumann algebras I. Standard f-divergences*, [arXiv:1805.02050v1](https://arxiv.org/abs/1805.02050v1), §2.1 (2.1)–(2.2), §2.2, Thm. 4.1(i),(ii),(iv), App. A.1 | `literature-attested`: supported relative Tomita convention, entropy functional calculus, lower semicontinuity, convexity, data processing and Haagerup realization. |
+| [H2] F. Hiai, *Lectures on Selected Topics in von Neumann Algebras*, [arXiv:2004.02383](https://arxiv.org/abs/2004.02383), Thm. 3.12/Lem. 3.15; Prop. 4.10/Thm. 4.12; Def. 11.6, Prop. 11.20, Thm. 11.22, Prop. 11.24/11.29, Thm. 11.30, Rem. 11.31 | `literature-attested`: standard-cone continuity, measurable closed-product algebra, Haagerup functional/cyclicity/Hölder/duality/positive pairing/standard form/corners, respectively. |
+| H. Araki, *Relative entropy for states of von Neumann algebras II*, Publ. RIMS **13** (1977), 173–192, [DOI:10.2977/prims/1195190105](https://doi.org/10.2977/prims/1195190105), §2 | `literature-attested`: original nonfaithful relative-modular construction underlying [H1, §2.1]. |
+| XV at the displayed merged revision, (980.5)–(980.7), (981.4)–(981.9), (983.2)–(983.13), §985 | `repo-derived`: scalar coefficients and finite strategy; the actual measure transfer and Haagerup square arguments are proved here. |
+| Yang, *Quantum data processing equality*, [arXiv:2609.33815v2 §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3) | `literature-attested`: explicitly raises general von Neumann boundary-identity extension; supplies motivation, not this quantitative theorem. |

@@ -1,0 +1,56 @@
+**Lemma 986.2 (Exact supported right-column Tomita graph).**
+Assume $\tau$ and $B$ faithful, set $Z=h_\tau^{1/2}$,
+$\sigma=I_2\otimes\tau$ (mass two), $\xi_\sigma=I_2\otimes Z$ and
+$T_0=\Delta_{B,\sigma}$ on $\mathcal H=L^2(N)$. Then
+
+$$
+ \|\xi_\sigma\|_2^2=2,\quad \|\xi_B\|_2^2=1,\qquad
+ T_0^{1/2}(x\xi_\sigma)=\xi_Bx\quad(x\in N).
+ \tag{986.4}
+$$
+
+For $P=|\psi\rangle\langle\psi|$, put $r=P\otimes1$ and let $R_r$ mean
+right multiplication by $r$. The **preclosed** supported relative Tomita graph is
+
+$$
+ S_{B,A,0}(x\xi_A+\eta)=r x^*\xi_B,\qquad
+ x\in N,\quad\eta\in(1-R_r)\mathcal H.
+ \tag{986.5}
+$$
+
+Its restriction to $R_r\mathcal H$ has core
+$\mathcal K_r=\{y\xi_\sigma:y=yr\in N\}$; there $y\xi_\sigma=y\xi_A$,
+$S_{B,A,0}(y\xi_\sigma)=y^*\xi_B$ and
+$\Delta_{B,A}^{1/2}(y\xi_\sigma)=\xi_By$.
+Consequently $\Delta_{B,A}|_{R_r\mathcal H}=T_0|_{R_r\mathcal H}$.
+With $e_i=|i\rangle\langle L|\otimes1$, $z_i=e_i\xi_\sigma$ and
+$T=T_0|_{\mathcal H e_{LL}}$, the vectors $z_L,z_H$ are orthonormal and
+
+$$
+ \mu_{ij}(d\lambda)=\langle z_i,E_T(d\lambda)z_j\rangle,\qquad
+ \int d\mu_{ij}=\delta_{ij},\quad
+ \int\lambda\,d\mu_{ij}=q_i\delta_{ij},\quad(q_L,q_H)=(q,h).
+ \tag{986.6}
+$$
+
+For $z=\sum_i\psi_i z_i$,
+$D_{\rm Araki}(A\Vert B)=-\langle z,\log T\,z\rangle$.
+
+*Proof.* The faithful Tomita core sends $x\xi_\sigma$ to $x^*\xi_B$;
+its closure is $JT_0^{1/2}$, with $JX=X^*$. This proves (986.4).
+The retained matrix algebra lies in the centralizer of $\sigma$.
+For each retained matrix $c$, $(x\xi_\sigma)c=xc\xi_\sigma$, and (986.4)
+is equivariant under right $c$. Both $c$ and $c^*$ preserve this graph core;
+taking closures shows strong commutation with $T_0^{1/2}$ and its spectral
+projections. In particular $R_r$ reduces it and projects its core onto
+$\mathcal K_r$. The supported definition [H1, §2.1, (2.1)] is exactly (986.5):
+write $y=xr$ to obtain its asserted restriction. The two closed restrictions
+therefore agree by closure of the common graph core, not just by agreement
+on a dense set. Right multiplication by $v=|\psi\rangle\langle L|\otimes1$
+is an isometry from $\mathcal H r$ onto $\mathcal H e_{LL}$, sends $\xi_A$ to
+$z=v\xi_\sigma$, and intertwines the functional calculi. This proves the
+entropy formula, with supported logarithms. Finally
+$T^{1/2}z_i=\xi_Be_i$; its pairwise inner products are
+$\operatorname{tr}(e_i^*Be_j)=q_i\delta_{ij}$ by (986.1).
+Only $z_i\in\operatorname{Dom}T^{1/2}$ is used, not $\operatorname{Dom}T$. $\square$
+

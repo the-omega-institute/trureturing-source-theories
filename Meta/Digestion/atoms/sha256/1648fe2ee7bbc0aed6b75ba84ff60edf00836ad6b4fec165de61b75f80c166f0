@@ -1,0 +1,27 @@
+## Position, conventions and provenance
+
+Intended filename: `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md`.
+Continues [XV §985](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md)
+at merged Theory revision `ad897e5ec59591d8be4ed24e2fc0337ad6cd7ae3`.
+The local canonical XV bytes agree with that revision, with SHA-256
+`988c3d27c107ea0466574d1522db44c959d41181dcd943babcc6bf2e2bf89dee`.
+
+Skill context: `theory-volume-template`, NEW-volume shape. The owner supplied the finite and von Neumann strategies; the Pro audit identified
+domain, measure-transfer, root-comparison and limiting obligations, without checking
+the entire finite input. The Codex editor checked those inputs and supplies the
+closures below in a serial handoff, with no new independent seat or consensus vote.
+
+Use natural logarithms and the full predual norm. For a von Neumann algebra $M$, use Haagerup $L^p(M)$, with $h_\omega\in L^1(M)_+$ representing a normal positive
+functional, $\operatorname{tr}(h_\omega)=\omega(1)$, and
+$\langle X,Y\rangle=\operatorname{tr}(X^*Y)$ on $L^2(M)$.
+Here $\operatorname{tr}$ is the Haagerup functional, **not** the semifinite trace
+of the crossed product. Sums and products of affiliated operators mean their
+closures in its measurable $*$-algebra. Hölder makes every displayed product
+of two $L^2$ elements an $L^1$ element; distributivity there justifies the square
+expansions. Positive $L^2$ elements have nonnegative real pairing.
+For positive affiliated operators, square-root order is the closed-form
+Löwner–Heinz inequality: resolvent order and
+$t^{1/2}=\pi^{-1}\int_0^\infty t(s+t)^{-1}s^{-1/2}\,ds$ prove it by truncated
+integrals. The order of positive measurable sums agrees with this form order.
+References [H1–H2] below specify the analytic framework, including corners.
+
