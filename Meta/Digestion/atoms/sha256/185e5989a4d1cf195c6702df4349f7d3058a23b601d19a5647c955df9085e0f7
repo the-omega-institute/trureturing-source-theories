@@ -1,0 +1,79 @@
+**Theorem 963.3 (Collective comparison for the linearized physical return).**
+Fix $Q\succeq\mu I$ as in Theorem 963.1 and prescribe both actual
+marginals. Put $M_0=\sqrt A$ and $U=S D^{-1/2}\sqrt A$. Define the
+density $\widehat R=\widehat M\widehat M^*$, where
+
+$$
+\widehat M=\frac{M_0+U}{\sqrt{1+\|U\|_2^2}} .
+$$
+
+For every positive integer $N$, with $T$ the half-trace distance,
+
+$$
+T(R^{\otimes N},\widehat R^{\otimes N})
+   \le C_\mu\eta\sqrt{N\Delta}.
+\tag{963.6}
+$$
+
+The estimate holds label by label for finite families on a common
+output space. The identity comparison in both directions then bounds
+the difference in optimized collective risk, uniformly in the prior
+for losses in $[0,1]$, by the largest right-hand side in (963.6).
+
+*Proof.* We first bound $\|S\|_2^2\le C_\mu\mathcal E_D(H)$.
+In an environmental eigenbasis every retained block $W=H_{rl}$ is
+traceless. The two-block energy for normalized weights $f+g=1$ is
+(962.1). The rescaled-interval calculation of Proposition 962.1
+bounds it below by $c_\mu\|W\|_2^2$ near the two endpoints, uniformly
+in pure $P$. On the compact interior the same bound follows from the
+positive definite scalar energy in §956 and compactness. Linearity
+in $P$ extends the bound to mixed sources.
+
+For distinct labels with weights $a=\tau_r,b=\tau_l$, the actual
+pair energy is at least $c_\mu\|W\|_2^2/(a+b)$ by the scaling in
+§960. The two Sylvester blocks together have squared norm at most
+$2\|W\|_2^2/[\mu(a+b)]$ by their entrywise denominators. For a
+singleton the equal-weight auxiliary pair has $4a$ times the
+actual energy as in Theorem 960.1, while the actual Sylvester block
+has squared norm at most $\|W\|_2^2/(4a\mu)$. Summing the disjoint
+contributions proves the claim.
+
+For $F$ in (963.2), positivity gives
+$\operatorname{Tr}F^2\le\eta^2\operatorname{Tr}(F\sqrt D)/[2(1-\eta)]$.
+Bound the middle resolvent in $F$ by $(1-\eta)^{-1}G_D(s)$.
+Differentiating the two-pole Stieltjes identity in its first pole
+gives
+
+$$
+\frac1\pi\int_0^\infty
+   \frac{\sqrt{s}\sqrt a}{(s+a)^2(s+b)}\,ds
+   =\frac1{2(\sqrt a+\sqrt b)^2}.
+$$
+
+Applying this to the $D$ eigenbasis shows
+$\operatorname{Tr}(F\sqrt D)\le\|S\|_2^2/[2(1-\eta)]$.
+It follows that $\|F\|_2\le\eta\|S\|_2/[2(1-\eta)]$.
+Since $D^{-1/2}\sqrt A=(Q^{-1/2}\sqrt P)\otimes I$ has operator
+norm at most $\mu^{-1/2}$, (952.5) and the bound on $S$ give
+$\|FD^{-1/2}\sqrt A\|_2\le C_\mu\eta\sqrt\Delta$ and
+$\|U\|_2^2\le C_\mu\Delta$.
+
+The real inner product between $M_0$ and $U$ equals half of
+$\operatorname{Tr}[(Q^{-1/2}P Q^{-1/2}\otimes I)H]$ by the
+Sylvester equation. It vanishes by the actual retained marginal.
+Thus $\widehat M$ has Hilbert–Schmidt norm one, and the change
+from $M_0+U$ to $\widehat M$ has norm at most $\|U\|_2^2$.
+The same marginal gives $\|M_B\|_2=1$ for
+$M_B=\sqrt B D^{-1/2}\sqrt A$. Because $\Delta\le\eta^2/(1-\eta)$,
+the normalization change and the estimate for $F$ give
+$\|M_B-\widehat M\|_2\le C_\mu\eta\sqrt\Delta$.
+
+Vectorize the two amplitudes in the same purification space.
+The squared half-trace distance of the $N$-fold vector states is
+$1-|\langle M_B,\widehat M\rangle|^{2N}\le
+N\|M_B-\widehat M\|_2^2$. Partial trace gives (963.6). Applying any
+fixed collective measurement to each density changes the probability
+of a bounded loss by at most this half-trace distance. Taking the
+prior average and the infimum over decision rules in each experiment
+gives the claimed risk comparison. $\square$
+

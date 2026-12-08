@@ -1,0 +1,25 @@
+**Corollary 963.2 (Finite coefficient four near a tracial retained qubit).**
+Choose the retained neighborhood in Theorem 962.2 and shrink it to
+a compact faithful neighborhood if needed. In that neighborhood,
+with both actual marginals prescribed as in §960, the return in
+(952.1) obeys
+
+$$
+\|R-A\|_1^2\le (4+C\eta)\Delta
+$$
+
+uniformly over all finite-dimensional faithful environments and
+retained sources. More generally every directional bound
+$\|L_D(H)\|_1^2\le c\mathcal E_D(H)$ transfers on each compact
+faithful retained set to a finite coefficient $c+O(\eta)$,
+with a uniform constant when $c$ is uniformly bounded.
+
+*Proof.* By Theorem 963.1 and (952.5),
+
+$$
+\|R-A\|_1\le(\sqrt{c(1+\eta)}+C_\mu\eta)\sqrt\Delta.
+$$
+
+For the displayed coefficient use $c=4$ from Theorem 962.2 and
+the prescribed marginals. $\square$
+
