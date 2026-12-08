@@ -1,0 +1,5 @@
+**Sources and verification 936.4.** This repo-derived append uses §935.2's signed uniform estimate and
+§935.3's physical entropy identity at the stated pin, and the supplied proof `petz-untagged-core-filter-append.txt`.
+The additional filter, two-case measurement, constants and Hellinger tensorization were checked directly.
+This is a mathematical manuscript verification, without external priority, Lean, freezing or official-acceptance claims.
+

@@ -1,0 +1,7 @@
+**Scope 936.3.** The result concerns the specified encoded-original and recomputed returns for product channels.
+It permits arbitrary sector mixing locally and growing local output caps, with every accessible record charged.
+The filter measurement depends on the encoder; its use does not require an encoder-independent test.
+The small-$s$ choice is diagonal, with no asserted polynomial precision or condition-number bound.
+The entropy is the full physical loss before compression, not a lower bound on either stage of its decomposition.
+The collective memory comparison is treated separately in §937.
+

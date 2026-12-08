@@ -1,0 +1,11 @@
+## 936. Untagged product compression at finite true entropy loss
+
+This append extends the product comparison of §935.3 to environmental encoders that may mix every sector.
+Use the construction and notation of §935 at Theory pin `f31e3ba13fba399785bd2e1133aaa88805ed43ab`.
+In particular $H=\mathbb C^2$, $P=|2\rangle\langle2|$, $Q_s=\operatorname{diag}(1,s)/(1+s)$,
+$z=1/2$, $c_*=\sqrt3/4$, $b_*=1/(2\sqrt2)$, and $\gamma_*=c_*-b_*>0$.
+Traces are ordinary, logarithms natural, and $d_{\rm tr}(u,v)=\|u-v\|_1/2$.
+The effects $W_i=(\begin{smallmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{smallmatrix})$, rare states $b_{m,s},t_m$,
+and constants $\eta,w,\mu,c_m,h_m,e_{m,K},b_{m,K},\delta_{m,s},\delta_m^0$ are exactly those of §935.
+Thus $\mu<1/(4m)$, $e_{m,K}=3zK\sqrt w+\sqrt{K\eta}$, and $b_{m,K}=e_{m,K}+h_m/\sqrt2$.
+
