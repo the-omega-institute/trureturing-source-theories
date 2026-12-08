@@ -1,0 +1,9 @@
+## 954. Ordinary Petz with both marginals prescribed at retained dimension two
+
+Use the product-source setting of §952. Assume in addition that
+$\operatorname{Tr}_H B=\tau$, so that $B$ and $D=Q\otimes\tau$ have
+both marginals in common. Write $q_L\le q_H$ for the retained eigenvalues
+and $\delta=q_L/q_H$. The uppercase labels $L,H$ on retained indices
+refer to these eigenvalues. Environment indices below range over an
+arbitrary eigenbasis of the faithful state $\tau$.
+

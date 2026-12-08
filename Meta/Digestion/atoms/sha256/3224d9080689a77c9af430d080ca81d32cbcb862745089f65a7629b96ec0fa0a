@@ -1,0 +1,54 @@
+**Proposition 954.3 (A strict amplitude excess at finite spectra).**
+There are real two-qubit directions with both exact marginals and
+$b/\mathcal E>11/10$. In (954.1), the limit of the coefficient as
+$\delta\to0$ gives no global upper constant one for the amplitude.
+
+*Proof.* Normalize the weights $(10^{-4},1)$ and $(1,40000^2)$ to
+obtain $Q$ and $\tau$. Let $P$ project onto the normalization of
+$(1/2500,1)^{\mathsf T}$. In the environmental eigenbasis take
+$V_{00}=V_{11}=0$ and take the two off-diagonal environmental blocks
+$V_{01}=W$, $V_{10}=W^{\mathsf T}$, where
+
+$$
+W=\begin{pmatrix}-1&10/3\\-3/10&1\end{pmatrix}.
+$$
+
+The environmental placement gives $\operatorname{Tr}_E V=0$ and
+$\operatorname{Tr}W=0$ gives $\operatorname{Tr}_H V=0$.
+A positive joint reference results at sufficiently small $|t|$.
+For the computation use the unnormalized weights and vector in (954.3).
+Restoring their normalizations multiplies all coordinates by the same
+positive factor and leaves the quotient unchanged. With the raw
+coordinates, (954.4) gives
+
+$$
+\frac{7204}{10^{10}}<b_{\rm raw}<\frac{7205}{10^{10}},\qquad
+\frac{6443}{10^{10}}<\mathcal E_{\rm raw}<\frac{6444}{10^{10}}.
+\tag{954.10}
+$$
+
+These rational bounds can be computed as follows. In each of the four
+rows, write $v_i$ for the square root of its $i$-th input pole divided
+by the square root of its output eigenvalue. The Gram entry for
+$v_i=x$, $v_j=y$ is
+
+$$
+\begin{cases}
+2 & x=y=1,\\
+1-2x/(x-1)+2x^2\log(x)/(x-1)^2 & x=y\ne1,\\
+\displaystyle\frac{xy\log((y/x)^2)}{y^2-x^2}
+    +2xy\frac{F(x)-F(y)}{y-x} & x\ne y,
+\end{cases}
+\qquad F(x)=\frac{\log x}{x-1},\quad F(1)=1.
+$$
+
+Multiply by the two rational reading coordinates and sum.
+For (954.10), range-reduce each positive rational log argument by a
+power of two to $1\le x\le2$ and set $u=(x-1)/(x+1)$. Use the first
+32 terms of $2\sum_{j\ge0}u^{2j+1}/(2j+1)$ and bound the tail above by
+$2u^{65}/(65(1-u^2))$. Apply the same bound at $x=2$ to restore the
+removed powers of two. Interval addition with the signs of the rational
+coefficients gives the second interval in (954.10). The first interval
+uses the sum of squares of the rational row readings. The displayed
+intervals give the claimed strict inequality. $\square$
+
