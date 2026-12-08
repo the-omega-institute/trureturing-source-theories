@@ -1,0 +1,94 @@
+**Theorem 961.1 (All source angles at equal environmental weights).**
+For $f=g=1/2$ and every faithful retained qubit $Q$, the physical
+matrix $K$ satisfies (960.1) for every pure $P$. If the retained
+eigenvalues differ, the inequality is strict for every pure $P$.
+
+*Proof.* Scale $Q$ to $\operatorname{diag}(x^2,1)$, with
+$x=\sqrt{q_L/q_H}$. Scaling $Q$ multiplies the readout $R$ and energy
+$\mathbf E$ by reciprocal first and second powers of the scale,
+respectively, so $K$ is unchanged. Rephase its eigenbasis to write
+$\psi=(\sqrt p,\sqrt{1-p})^{\mathsf T}$. Set $k=\sqrt{p(1-p)}$ and
+write the traceless block as $W=\left(\begin{smallmatrix}d&y\\z&-d\end{smallmatrix}\right)$.
+Use input coordinates $r=(y+z)/\sqrt2$, $s=(y-z)/\sqrt2$. On output,
+keep $C_{11}$ and use $B_\pm=(C_{12}\pm C_{21})/\sqrt2$ in the
+$(\psi,\psi^\perp)$ basis with $\psi^\perp=(-\sqrt{1-p},\sqrt p)^{\mathsf T}$.
+
+Write
+
+$$
+A=p/x^2-(1-p),\quad B=\frac{p/x-(1-p)}{1+x},\quad
+B_s=\frac{p/x+(1-p)}{1+x},\quad M_0=1+1/x^2.
+$$
+
+The three readings from (956.1) are
+$Ad+\sqrt2kr/x$, $-kM_0d/\sqrt2+Br$, and $B_s s$, respectively.
+For $0<x<1$ let $\ell=-\log x$ and put
+
+$$
+J_L=\frac{x^{-2}-1-2\ell}{(1-x^2)^2},\qquad
+J_H=\frac{x^2-1+2\ell}{(1-x^2)^2}.
+$$
+
+These are the resolvent integrals with poles $(x^2,x^2,1)$ and
+$(x^2,1,1)$, respectively. The actual two-direction energy, in the
+$(d,r,s)$ coordinates, has entries
+
+$$
+\mathbf E_{dd}=2(p/x^4+1-p),\quad
+\mathbf E_{rr}=\mathbf E_{ss}=2(pJ_L+(1-p)J_H),\quad
+\mathbf E_{dr}=2\sqrt2k(J_L-J_H),\quad \mathbf E_{ds}=\mathbf E_{rs}=0.
+$$
+
+These entries follow by using the two block directions $W,W^*$ in
+(950.2). Each equal environmental weight contributes a factor two
+after rescaling its resolvent variable to remove $1/2$.
+
+Set $D_\theta=\operatorname{diag}(\theta,1/2,1/2)$ and
+$K=R\mathbf E^{-1}R^{\mathsf T}$. The Schur complement equates
+$K\preceq D_\theta$ with
+$\mathbf E-R^{\mathsf T}D_\theta^{-1}R\succeq0$. Its antisymmetric entry
+is nonnegative by convexity of the square and the one-pole estimates
+$J_L\ge1/[x^2(1+x)^2]$ and $J_H\ge1/(1+x)^2$. These follow from
+$(\sqrt t-1)^2\le t-1-\log t$ at $t=1/x^2$ and $t=x^2$, and are strict
+when $x<1$.
+
+The symmetric block has entries
+
+$$
+\begin{aligned}
+a_{11}&=(1-x^2)A^2+k^2M_0^2,\\
+a_{22}&=2\left[p\left(J_L-\frac{1}{x^2(1+x)^2}\right)
+ +(1-p)\left(J_H-\frac{1}{(1+x)^2}\right)-k^2\right],\\
+a_{12}&=\sqrt2 k\left[2(J_L-J_H)-(1+x^2)A/x+M_0 B\right].
+\end{aligned}
+\tag{961.1}
+$$
+
+In particular $a_{11}>0$ for $x<1$. The block is affine in $\ell$.
+The elementary log bounds
+$2(1-x)/(1+x)\le\ell\le(1-x^2)/(2x)$ follow by differentiation.
+It suffices to check the determinant at these two rational endpoints.
+For the lower endpoint the integral values are
+$((3x+1)/(x^2(1+x)^3),(x+3)/(1+x)^3)$, and for the upper endpoint
+they are $(1/(x^2(1+x)),1/(x(1+x)))$.
+
+Put $x=1/(1+u)$ and $p=v/(1+v)$. Multiply $\det(a_{ij})$ by
+$x^5(1+x)^6(1+u)^{11}(1+v)^3$ at the lower endpoint and by
+$x^5(1+x)^2(1+u)^7(1+v)^3$ at the upper endpoint. Substitution in
+(961.1) gives the following coefficient rows in ascending powers of
+$v$, indexed by the power of $u$. The respective multipliers simplify to
+$(u+2)^6(1+v)^3$ and $(u+2)^2(1+v)^3$. Omitted rows are zero.
+
+| Power of $u$ | Lower endpoint coefficients | Upper endpoint coefficients |
+| ---: | --- | --- |
+| 1 | 64, 128, 256, 64 | 4, 20, 4, 4 |
+| 2 | 192, 576, 1472, 512 | 6, 50, 26, 22 |
+| 3 | 224, 1136, 3728, 1824 | 2, 66, 66, 50 |
+| 4 | 128, 1128, 5592, 3808 | 0, 58, 86, 60 |
+| 5 | 36, 476, 5724, 5156 | 0, 34, 62, 40 |
+| 6 | 4, −40, 4388, 4728 | 0, 12, 24, 14 |
+| 7 | 0, −84, 2608, 2972 | 0, 2, 4, 2 |
+| 8 | 0, 0, 1148, 1264 | |
+| 9 | 0, 12, 336, 348 | |
+| 10 | 0, 2, 56, 56 | |
+| 11 | 0, 0, 4, 4 | |

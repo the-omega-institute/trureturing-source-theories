@@ -1,0 +1,67 @@
+**Proposition 961.2 (An exact nontracial test and a failed unweighted choice).**
+For the fixed spectra
+$Q=\operatorname{diag}(1,256)/257$ and
+$(f,g)=(1,262144)/262145$, (960.1) is strict for every pure retained
+source. For these spectra the replacement of $\theta$ by one fails
+at a pure source with coordinates $(1,128)/\sqrt{16385}$.
+
+*Proof.* Work with raw weights $(1,256)$ and $(1,262144)$.
+Restoring the normalizations multiplies $R$ by $257$ and
+$\mathbf E$ by $257^2\cdot262145$. Use the raw budget
+$\operatorname{diag}(\theta(f+g),\theta f+(1-\theta)g,\theta g+(1-\theta)f)$
+with $\theta=256/257$. Write $\psi=(1,w)/\sqrt{1+w^2}$, with endpoint
+$\psi=(0,1)$ by continuity. Use the real coordinate basis
+$(\operatorname{diag}(1,-1),E_{12},E_{21})$ for $W$.
+
+The quadratic energy matrix is obtained by polarization from
+
+$$
+\mathcal E_{\rm raw}(W)=\sum_{(a,b,T)\in\{(f,g,W),(g,f,W^*)\}}
+ b\sum_{i,j,k} T_{ij}\overline{T_{ik}}P_{jk}\,I(aq_i,bq_j,bq_k),
+\qquad I(u,v,z)=\int_0^\infty\frac{ds}{(s+u)(s+v)(s+z)}.
+$$
+
+For distinct poles, $I$ is the sum of $-\log u/[(u-v)(u-z)]$ and
+its two cyclic counterparts. For repeated
+poles, use the formula in §958.2. The readout is (956.1). Since the
+poles are dyadic and their square roots are rational, the matrix
+$(1+w^2)^2(\mathbf E-R^{\mathsf T}D^{-1}R)$, with $D$ the raw budget,
+has polynomial entries in $w$ and is affine in $\log2$.
+
+Place $\log2$ between $0.6931471805$ and $0.6931471806$ by summing
+10 terms of the $\operatorname{atanh}(1/3)$ series multiplied by two,
+with remainder at most $2(1/3)^{21}/[21(1-(1/3)^2)]$. At either rational
+endpoint the leading principal minors of orders one to three are
+polynomials in $w^2$. Substitution in the energy and readout formulas
+gives the following strict rational lower bounds for their coefficients,
+in ascending order.
+
+| Order | Coefficient lower bounds |
+| ---: | --- |
+| 1 | $4\cdot10^{-5},4\cdot10^{-5},6\cdot10^{-10}$ |
+| 2 | $6\cdot10^{-13},1.3\cdot10^{-12},6\cdot10^{-13},1.1\cdot10^{-14},6\cdot10^{-19}$ |
+| 3 | $1.2\cdot10^{-17},3.7\cdot10^{-17},3.8\cdot10^{-17},1.3\cdot10^{-17},2.3\cdot10^{-19},1.8\cdot10^{-22},9\cdot10^{-27}$ |
+
+Sylvester's criterion at both log endpoints and matrix affinity give
+strict positivity. The leading coefficients give the same statement
+at the omitted source endpoint $w=\infty$ after dividing each minor
+by $(1+w^2)^{2j}$, where $j$ is its order.
+
+For the failed choice $\theta=1$ use $w=128$ and
+$W=\left(\begin{smallmatrix}-2/3&1\\-1/2&2/3\end{smallmatrix}\right)$.
+It is traceless, so both physical marginal requirements hold for
+the off-diagonal environmental perturbation. The upper-right raw
+reading and its energy evaluate to
+
+$$
+b_0=\frac{52558276}{757529327115},\qquad
+\mathcal E_0=\frac{462429177}{127985098617840640}
++\frac{35259215086817658565823}{24278485610278087707032665252200}\log2.
+$$
+
+The same log enclosure and rational arithmetic give
+$b_0^2>(26/25)\mathcal E_0$. Normalization yields
+$K_{22}\ge |C_{12}|^2/\mathcal E>(26/25)f$, violating the budget with
+$\theta=1$. This comparison is a failure of that scalar certificate
+for a genuine physical direction. $\square$
+
