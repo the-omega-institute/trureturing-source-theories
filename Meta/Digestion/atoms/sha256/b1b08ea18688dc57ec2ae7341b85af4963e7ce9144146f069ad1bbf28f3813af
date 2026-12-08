@@ -1,0 +1,24 @@
+**Exact Gibbs calibration.** Take the actual density $\rho=D\otimes D_F$.
+For each literal signed jump,
+$w_i=q_i/(1+q_i)$, $M_i=q_i^{1-\theta}/(1+q_i)$ and
+$M'_i=q_i^\theta/(1+q_i)$, since all other Gibbs factors commute with its sign string.
+Thus every $E_i=0$, the reference relative entropy is zero, and $\Delta=0$ exactly.
+The actual fast marginal has
+$$
+\begin{aligned}
+S(D_F)&=\sum_F\left[\log(1+q_j)+\frac{t_jq_j}{1+q_j}\right]
+       =\sum_Ft_jq_j+O(a+\beta a^2),\\
+1-\lambda_{\max}(D_F)&=1-\prod_F(1+q_j)^{-1}=\sum_Fq_j+O(a^2).
+\end{aligned}
+$$
+With two fast sites at $t_1=\mu\beta$ and $t_2=\beta$,
+$S(D_F)=\mu\beta e^{-\mu\beta}(1+o(1))=\Theta(\beta a)$.
+At $p=2$ this is $S(D_F)\sim\beta a/4$.
+Thus the cap-scale reset does allow actual fast entropy of order $\beta a$.
+
+Continuation V §§320–322 and §327 treat the fixed warm prefix at critical
+separation. Theorem 442.1 uses the projection estimate of Continuation VI
+§441 and extends the cap-scale reset to a moving prefix with sublinear
+temperature parameters. Wu’s full finite-temperature sign and the associated
+time condition remain open.
+

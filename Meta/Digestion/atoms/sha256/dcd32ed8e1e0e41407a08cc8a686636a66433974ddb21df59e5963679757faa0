@@ -1,0 +1,51 @@
+**Corollary 442.2 (first-order low weight and entropy of the actual fast marginal).**
+Under Theorem 442.1, the actual $\sigma=\rho_F$ has an eventually simple top eigenvalue and
+$$
+z=1-\lambda_{\max}(\sigma)=\sum_{j\in F}q_j+o(a),\qquad
+S(\sigma)=\sum_{j\in F}t_jq_j+o(\beta a).                           \tag{442.17}
+$$
+
+**Proof.** Rerun (442.4)–(442.15) on the reduced density with empty prefix
+and upper bound $\Delta_F=o(a)$ in place of nonpositivity.
+The initial budgets still give $z=O(a)$ and the fully occupied limiting line.
+The actual low spectral matrix now has trace $z$.
+Retaining the unused entropy payment and (442.14) yields
+$$
+z-\sum_{\mathcal C}\ell_j=o(a),\qquad
+(\ell_j^\theta-q_j^\theta)(\ell_j^{1-\theta}-q_j^{1-\theta})=o(a).
+$$
+Both $\ell_j/a$ and $q_j/a$ are bounded.
+Compactness and strict positivity of the scalar product whenever its two arguments differ
+give $\ell_j=q_j+o(a)$, also when $q_j/a\to0$.
+Noncritical $q_j=o(a)$, so $z=\sum_Fq_j+o(a)$.
+In fixed dimension all low eigenvalues are $O(a)$, whence
+$S(\sigma)=z\log(1/a)+O(a)=\mu\beta z+O(a)$.
+Moreover
+$\sum_F(t_j-\mu\beta)q_j=O(a)$ because
+$u e^{-u}$ is bounded in absolute value on $[-C_0,\infty)$.
+This proves (442.17) for the actual fast marginal. $\square$
+
+**Exact Gibbs calibration.** Take the actual density $\rho=D\otimes D_F$.
+For each literal signed jump,
+$w_i=q_i/(1+q_i)$, $M_i=q_i^{1-\theta}/(1+q_i)$ and
+$M'_i=q_i^\theta/(1+q_i)$, since all other Gibbs factors commute with its sign string.
+Thus every $E_i=0$, the reference relative entropy is zero, and $\Delta=0$ exactly.
+The actual fast marginal has
+$$
+\begin{aligned}
+S(D_F)&=\sum_F\left[\log(1+q_j)+\frac{t_jq_j}{1+q_j}\right]
+       =\sum_Ft_jq_j+O(a+\beta a^2),\\
+1-\lambda_{\max}(D_F)&=1-\prod_F(1+q_j)^{-1}=\sum_Fq_j+O(a^2).
+\end{aligned}
+$$
+With two fast sites at $t_1=\mu\beta$ and $t_2=\beta$,
+$S(D_F)=\mu\beta e^{-\mu\beta}(1+o(1))=\Theta(\beta a)$.
+At $p=2$ this is $S(D_F)\sim\beta a/4$.
+Thus the cap-scale reset does allow actual fast entropy of order $\beta a$.
+
+Continuation V §§320–322 and §327 treat the fixed warm prefix at critical
+separation. Theorem 442.1 uses the projection estimate of Continuation VI
+§441 and extends the cap-scale reset to a moving prefix with sublinear
+temperature parameters. Wu’s full finite-temperature sign and the associated
+time condition remain open.
+
