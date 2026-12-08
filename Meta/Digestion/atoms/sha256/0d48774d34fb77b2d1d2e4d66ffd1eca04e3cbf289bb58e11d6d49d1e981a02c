@@ -1,0 +1,48 @@
+**Proposition 450.2 (Explicit signed positive-deficit neighborhood).**
+For the two-mode model of Proposition 449.1, let
+$Y=\operatorname{diag}(1,1,2,2)/\sqrt{10}$ and $p=4$. For every
+Hermitian prefix-transverse $H$ with $\|H\|_2\le1/16000$, the
+actual signed deficit in (450.2) is strictly greater than $1/20$.
+
+*Proof.* In the proof of Theorem 450.1 use $R=1/(2\sqrt{10})$
+and $r=3/4$. Then $\|\log(Y+zK)\|\le L=\log(2\sqrt{10})$.
+On the complex disks $\|Y+zK\|\le3/2$, so the physical two-mode
+energy has modulus at most
+
+$$
+M=\frac{16}{1-r^2}\left(\frac94+2e^{4L}\right)=\frac{819776}{7}.
+$$
+
+Indeed each trace is bounded by four times the operator norm of
+its integrand. The occupation weight matrix $Q_i+q_i(I-Q_i)$ is
+a contraction, and each mixed trace product has norm at most
+$e^{4L}$. There are two modes and $c_p$ has modulus at most
+$2/(1-r^2)$. The entropy has modulus at most
+$N=9(2L+\log25)+1=27\log10+1<64$ on the same $z$ disk.
+Here $|1+z^2|\le41/40$ and
+$|\log(1+z^2)|\le1/39$ bound the mass correction by one.
+
+At the reset the entropy is $\log(5/4)$ and the energy is at least
+its value $1/5$ at exponent two by the scalar power comparison
+in §447. The sharp coefficient satisfies $\alpha_4\le1/2$,
+as follows from $\coth x\ge1/x$ in its hyperbolic-sine formula.
+The reset deficit is therefore greater than $7/80$ by
+$\log(1+x)<x-x^2/2+x^3/3$ at $x=1/4$.
+The first variation is zero. Summing Cauchy's bound for all
+terms of degree at least two at $p=4$ gives a deficit loss at most
+$2(M+N/2)\|H\|_2^2/R^2$. Here $M+N/2<118000$, so for the
+stated radius the loss is less than $59/1600$ and the
+unnormalized deficit is greater than $81/1600$. Since
+$1+\|H\|_2^2<81/80$, the normalized deficit is greater than $1/20$.
+
+These directions include
+$H=s\sigma_x\otimes(I+\sigma_x)/(2\sqrt2)$, where $\sigma_x$
+is the qubit bit-flip matrix. It is transverse and has
+$\|H\|_2=|s|$. For this direction, the quadratic formula (448.2)
+gives a difference of $4s^2/[5(1+s^2)]$ between signed and unsigned
+second-mode energies at $p=2$. Indeed the signed jump replaces
+the difference $(I+\sigma_x)e-r_2 e(I+\sigma_x)$ by the corresponding
+sum after factoring the first-mode matrices, and the cross term
+of their squared norms gives this difference at $r_2=1/2$.
+$\square$
+
