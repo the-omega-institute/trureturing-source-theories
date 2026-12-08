@@ -3146,7 +3146,8 @@ matrices $F,C$,
 
 $$
 \|FC\|_1^2
-\le \operatorname{Tr}(FC)\sup_{U_0\ {m unitary}}
+\le \operatorname{Tr}(FC)\sup_{U_0\ {
+m unitary}}
             \operatorname{Tr}(F U_0^*C U_0).
 $$
 
@@ -4268,5 +4269,493 @@ $O_m(\lambda^{11/6})=o_m(\lambda^{3/2})$.
 Combining the Schur coefficient $1/4$ with $-97/768-1/2$
 gives $-289/768$, proving (973.1). Both channel comparisons
 in §972 apply with the same order of limits. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 974. The all-source weighted certificate at arbitrary mismatched ratios
+
+This section extends §971 from matched ratios to both open pole-ordering
+regions, without restricting the retained source angle. The two boundary
+inputs are Theorem 961.1 (equal environmental weights) and Theorem 971.1
+(matched ratios). All statements use the physical matrices and the full
+trace norm of §§956 and 960. The proof is an exact rational and integer
+polynomial certificate, with its complete replay below.
+
+**Theorem 974.1 (Universal weighted scalar certificate).**
+Let $Q$ be any faithful retained qubit, let $P$ be any pure retained
+source, and let $f,g>0$ with $f+g=1$. Set
+$\theta=q_H/(q_L+q_H)$ and $\lambda=1-\theta$. Then the physical
+scalar matrix of §956 satisfies
+
+$$
+K(f,g)\preceq D_{f,g}
+=\operatorname{diag}(\theta,\theta f+\lambda g,
+                                  \theta g+\lambda f).
+\tag{974.1}
+$$
+
+The inequality is strict whenever $q_L<q_H$. In particular the new
+mismatched region consists of every pair
+
+$$
+(x,y)\in(1,\infty)^2,\qquad x\ne y,\qquad
+q_H/q_L=x^2,\quad \max(f,g)/\min(f,g)=y^2,
+\tag{974.2}
+$$
+
+and every pure source, including central coherent sources.
+
+*Proof.* Interchanging the environmental labels exchanges the second
+and third readout coordinates and takes $W$ to $W^*$, so it suffices
+to use raw environmental weights $(1,y^2)$ with $y\ge1$. Scale the
+retained reference to $Q_0=\operatorname{diag}(1,x^2)$. Rephase its
+eigenbasis so that
+
+$$
+\psi=\frac{(1,w)^{\mathsf T}}{\sqrt n},\qquad
+\psi^\perp=\frac{(-w,1)^{\mathsf T}}{\sqrt n},\qquad
+n=1+w^2,\quad 0\le w<\infty.
+$$
+
+The other source endpoint is $w=\infty$. Write
+$W=\left(\begin{smallmatrix}d&z\\h&-d\end{smallmatrix}\right)$,
+with three arbitrary complex coordinates, and put $X=\log x$, $Y=\log y$.
+For positive poles define
+
+$$
+I(a,b,c)=\int_0^\infty\frac{ds}{(s+a)(s+b)(s+c)}.
+$$
+
+For distinct poles this is
+$-\sum_{\mathrm{cyc}}\log a/((a-b)(a-c))$. The repeated-pole formula is
+$I(a,a,b)=((b-a)/a-\log(b/a))/(b-a)^2$, and
+$I(a,a,a)=1/(2a^2)$. These formulas follow by partial fractions and
+continuous extension.
+
+In the coordinate order $(d,z,h)$, the raw energy matrix is $E/n$,
+where $E$ is real symmetric and
+
+$$
+\begin{aligned}
+E_{11}&=\frac{2Y}{y^2-1}\left(1+\frac{w^2}{x^4}\right),\\
+E_{12}&=w\left[y^2 I(1,y^2,x^2y^2)-I(x^2y^2,1,x^2)\right],\\
+E_{13}&=w\left[-y^2I(x^2,y^2,x^2y^2)+I(y^2,1,x^2)\right],\\
+E_{22}&=y^2w^2I(1,x^2y^2,x^2y^2)+I(x^2y^2,1,1),\\
+E_{23}&=0,\\
+E_{33}&=y^2 I(x^2,y^2,y^2)+w^2I(y^2,x^2,x^2).
+\end{aligned}
+\tag{974.3}
+$$
+
+Indeed these are obtained by expanding both actual terms of (962.1),
+with weights $(1,y^2)$ and source $(1,w)^{\mathsf T}/\sqrt n$.
+The raw readout matrix in coordinates $(11,12,21)$ of the source
+output basis is $R/n$, where the Sylvester formula (956.1) gives
+
+$$
+R=\begin{pmatrix}
+1-w^2/x^2&\dfrac{w(y+x)}{x(xy+1)}&\dfrac{w(xy+1)}{x(y+x)}\\
+-\dfrac{w(x^2+1)}{x^2(y+1)}&\dfrac1{xy+1}&-\dfrac{w^2}{x(y+x)}\\
+-\dfrac{yw(x^2+1)}{x^2(y+1)}&-\dfrac{yw^2}{x(xy+1)}&\dfrac y{y+x}
+\end{pmatrix}.
+\tag{974.4}
+$$
+
+Set
+
+$$
+D_0=\operatorname{diag}\left(
+\frac{x^2(1+y^2)}{1+x^2},\frac{x^2+y^2}{1+x^2},
+\frac{1+x^2y^2}{1+x^2}\right),\qquad
+F=nE-R^{\mathsf T}D_0^{-1}R.
+\tag{974.5}
+$$
+
+Here is the normalization explicitly. For
+$Q=Q_0/(1+x^2)$ and $(f,g)=(1,y^2)/(1+y^2)$, the physical energy,
+readout and budget matrices are respectively
+
+$$
+\mathbf E=\frac{(1+x^2)^2(1+y^2)}n E,\qquad
+R_{\mathrm{phys}}=\frac{1+x^2}{n}R,\qquad
+D_{f,g}=\frac{D_0}{1+y^2}.
+$$
+
+Their Schur difference is
+
+$$
+\mathbf E-R_{\mathrm{phys}}^{\mathsf T}D_{f,g}^{-1}R_{\mathrm{phys}}
+=\frac{(1+x^2)^2(1+y^2)}{n^2}F.
+\tag{974.6}
+$$
+
+Thus it suffices to prove $F\succ0$. This also proves positivity of
+$\mathbf E$; equivalently one may use its physical positivity from §956.
+The argument applies to complex directions because all the displayed
+real symmetric positive matrices define positive Hermitian forms.
+
+Assume now $x,y>1$ and $x\ne y$. Use the two pole-ordering charts
+
+$$
+\begin{array}{c|cccc}
+&x&y&X&Y\\ \hline
+A&t&tr&L&L+N\\
+B&tr&t&L+N&L
+\end{array}
+\qquad t>1,\quad r>1.
+\tag{974.7}
+$$
+
+Here $L=\log t$ and $N=\log r$. For example chart $A$ orders the
+four distinct product poles as $1<t^2<t^2r^2<t^4r^2$; chart $B$
+orders them as $1<t^2<t^2r^2<t^4r^2$ with the retained and
+environmental labels exchanged. The repeated input poles in
+(974.3) retain their exact repeated-pole formulas.
+
+For $a\ge1$, differentiation gives
+
+$$
+\ell_-(a)=\frac{2(a-1)}{a+1}\le\log a
+\le\frac{a^2-1}{2a}=\ell_+(a).
+\tag{974.8}
+$$
+
+In either chart $F$ is affine in the two variables $L,N$.
+Crucially the intervals are coupled through (974.7): for example
+$\log y=L+N$ in chart $A$, rather than an independently enclosed
+third logarithm. The divided differences in (974.3) therefore reduce
+(974.6) to four rational corner matrices per ordering. If each corner
+is positive definite, convex interpolation of matrices proves the
+claim at the actual logarithms.
+
+The following common positive factors clear all four corner
+matrices in the respective charts:
+
+$$
+\begin{aligned}
+H={}&(r+1)^3(r^2+1)(t+1)^2(rt-1)(rt+1)
+       (rt^2-1)^2(rt^2+1)^2(r^2t^4+1),\\
+C_A={}&rt^6(rt+1)(r^2t^2+1)H,\\
+C_B={}&r^6t^6(t^2+1)H.
+\end{aligned}
+\tag{974.9}
+$$
+
+For chart $J\in\{A,B\}$ and signs $\epsilon,\delta\in\{-,+\}$,
+put
+$B_{J,\epsilon\delta}=C_JF_J(t,r,w,\ell_\epsilon(t),\ell_\delta(r))$.
+Its entries are integer polynomials. For each of its three leading
+principal minors $p_j$, substitute $t=1+u$, $r=1+v$.
+Every nonzero coefficient is a positive integer. Each minor has only
+even powers of $w$, has degree at most $4j$ in $w$, and has the
+following two coefficients, independent of the corner signs:
+
+$$
+\begin{array}{c|cc}
+&[u^{3j+1}v^0w^0]p_j&[u^{3j+1}v^0w^{4j}]p_j\\ \hline
+A&2^{12j+2}&2^{12j+2}\\
+B&2^{11j+2}&2^{11j+2}
+\end{array}
+\tag{974.10}
+$$
+
+The exact nonzero coefficient counts are:
+
+| Chart | $L$ endpoint | $N$ endpoint | Order 1 | Order 2 | Order 3 |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | lower | lower | 1060 | 6606 | 20860 |
+| A | lower | upper | 1128 | 6940 | 21782 |
+| A | upper | lower | 1108 | 6823 | 21320 |
+| A | upper | upper | 1176 | 7159 | 22252 |
+| B | lower | lower | 1198 | 7191 | 22276 |
+| B | lower | upper | 1198 | 7269 | 22575 |
+| B | upper | lower | 1254 | 7433 | 22782 |
+| B | upper | upper | 1254 | 7513 | 23088 |
+
+The complete exact-arithmetic replay below derives (974.3) and
+(974.4) independently from the physical formulas before verifying
+all these polynomial statements. No floating-point estimate enters
+the sign proof.
+
+Since $u>0$ and $v>0$, the first coefficient in (974.10) makes every
+leading principal minor strictly positive at every finite $w$.
+For real source coordinates $[a:b]$ with $a>0$, the normalized
+matrix $F/(1+w^2)^2$ equals
+$a^4F(b/a)/(a^2+b^2)^2$. The numerator homogenizes entrywise
+to degree four since $E$ and $R$ each have degree at most two in
+$w$. The two unit output vectors and the physical Schur difference
+in (974.6) are continuous as $[a:b]\to[0:1]$. Thus the $j$-th
+minor at this endpoint is the limit after division by
+$(1+w^2)^{2j}$, up to the strictly positive scale in (974.6)
+and the corner factor. The last coefficient in (974.10) makes
+this limit strictly positive. Sylvester's criterion and
+convex interpolation give $F\succ0$ for every source in both open
+regions (974.2).
+
+The omitted cases $y=1$ and $y=x$ are exactly Theorems 961.1 and
+971.1, which are strict when $x>1$. If $x=1$, every pure $P$ commutes
+with $Q$, and Proposition 960.2 gives the non-strict certificate.
+Environmental label reversal completes all positive weight pairs.
+$\square$
+
+**Theorem 974.2 (Full trace coefficient four with both actual marginals).**
+For every faithful retained qubit $Q$, every retained source density
+$P$, every finite-dimensional faithful environmental state $\tau$,
+and every Hermitian direction $V$ satisfying
+
+$$
+\operatorname{Tr}_E V=0,\qquad \operatorname{Tr}_H V=0,
+\tag{974.11}
+$$
+
+the actual Petz tangent and actual directional loss satisfy
+
+$$
+\|L\|_1^2\le4\mathcal E.
+\tag{974.12}
+$$
+
+The constant four over all reference spectra is sharp by the tracial
+qubit environment in (954.7). For each fixed nontracial $Q$ there is $c_Q<4$, independent of
+$P,\tau$, the environmental dimension and $V$, for which the
+right side can be replaced by $c_Q\mathcal E$.
+
+*Proof.* For pure $P$, Theorem 974.1 supplies every pair in Theorem
+960.1, including the equal-weight auxiliary pairs used for singletons.
+For completeness, in an eigenbasis of $\tau$, (974.11) says
+$\operatorname{Tr}V_{rl}=0$ for every environmental block and
+$\sum_r V_{rr}=0$. Each unordered pair has $W=V_{rl}$ and its
+adjoint. Its energy scales by $1/(\tau_r+\tau_l)$ from the normalized
+pair, while its readout is unchanged. For a Hermitian trace-dual
+contraction $T$, the squared energy-dual norm of its pair reading
+is bounded by four times
+
+$$
+\theta(\tau_r+\tau_l)|T_{rl,11}|^2
+ +(\theta\tau_r+\lambda\tau_l)|T_{rl,12}|^2
+ +(\theta\tau_l+\lambda\tau_r)|T_{rl,21}|^2.
+$$
+
+The equal-weight auxiliary pair gives the corresponding singleton
+bound, exactly as in Theorem 960.1. Summing these terms and adding
+the nonnegative unused $22$ budget terms bounds the squared dual
+norm by
+$4\operatorname{Tr}((\sigma\otimes\tau)T^2)\le4$, with
+$\sigma=\theta P+\lambda(I-P)$. Cauchy--Schwarz over the physical
+energy decomposition, followed by trace duality, proves (974.12).
+For mixed $P$, the tangent and energy are linear in $P$, so triangle
+inequality and weighted Cauchy--Schwarz extend the same coefficient,
+as in Theorem 956.1.
+
+For the strict assertion, fix nontracial $Q$. Proposition 962.1
+extends $K(f,1-f)$ continuously by zero at $f=0,1$, uniformly over
+pure sources. At those endpoints $D$ has smallest entry $\lambda>0$.
+Theorem 974.1 is strict at every interior pair and pure source.
+Compactness therefore gives
+
+$$
+\delta_Q:=\min_{f\in[0,1],\ P\ \mathrm{pure}}
+\lambda_{\min}(D_{f,1-f}-K(f,1-f))>0,
+$$
+
+using the just-described extension at the endpoints. Because
+$D_{f,g}\preceq\theta I$, this implies
+$K\preceq(1-\delta_Q/\theta)D$ uniformly. The same pair-and-singleton
+argument and mixed-source convexity give
+$c_Q=4(1-\delta_Q/\theta)<4$.
+$\square$
+
+**Corollary 974.3 (Uniform finite-relative-perturbation transfer).**
+In the finite model of §967 with both actual marginals prescribed,
+let $0<\eta\le1/2$ and $(1-\eta)D\preceq B\preceq(1+\eta)D$.
+With the absolute constant $C$ of Theorem 967.1,
+
+$$
+\|R-A\|_1^2
+\le\left(2\sqrt{1+\eta}+C\eta\right)^2\Delta
+=(4+O(\eta))\Delta.
+\tag{974.13}
+$$
+
+The error constant is independent of both spectra and the
+environmental dimension, including simultaneous spectral collapse.
+For fixed nontracial $Q$, replace $2$ by $\sqrt{c_Q}$.
+
+*Proof.* Theorem 974.2 bounds the tangent by $2\sqrt{\mathcal E_D(H)}$.
+Use $\mathcal E_D(H)\le(1+\eta)\Delta$ from (952.5) and add the
+trace remainder $C\eta\sqrt\Delta$ of Theorem 967.1. Then square.
+$\square$
+
+*Physical realization and the two marginal conditions.* The scalar
+calculation above is on an actual direction, rather than an abstract
+Gram relaxation. On two environmental labels take any traceless
+complex $W$ and
+
+$$
+V=W\otimes|1\rangle\langle2|+W^*\otimes|2\rangle\langle1|.
+$$
+
+Then $V=V^*$ and explicitly
+
+$$
+\operatorname{Tr}_E V=0,\qquad
+\operatorname{Tr}_H V=(\operatorname{Tr}W)|1\rangle\langle2|
+ +\overline{\operatorname{Tr}W}|2\rangle\langle1|=0.
+$$
+
+For normalized faithful $Q,\tau$, let $D=Q\otimes\tau$ and
+$B_\varepsilon=D+\varepsilon V$. For real $\varepsilon$ with
+$|\varepsilon|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}<1$, this is
+faithful and has exactly
+$\operatorname{Tr}_E B_\varepsilon=Q$ and
+$\operatorname{Tr}_H B_\varepsilon=\tau$. Its relative perturbation
+parameter is
+$\eta=|\varepsilon|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}$.
+Thus both marginal constraints and the finite physical path hold
+without approximating the central source angle.
+
+The two-ratio calculation retains the scope of the product-source
+model of §§956 and 967. It generalizes the matched spectrum from
+§971 and gives the finite estimate within the stated relative
+order band.
+
+*Complete exact replay.* The following standalone code produced the
+counts and all assertions above. Its only dependencies are SymPy
+and python-flint. The executed versions were SymPy 1.14.0 and
+python-flint 0.6.0.
+
+```python
+"""Exact two-ordering replay for XIV §974. Python 3, SymPy, python-flint.
+
+No floating-point arithmetic is used. Run from any working directory:
+    python3 certificate-replay.py --output /absolute/path/certificate.json
+"""
+import argparse
+import json
+import time
+from itertools import product
+from pathlib import Path
+import sympy as S
+import flint
+
+x,y,w,X,Y=S.symbols('x y w X Y')
+t,r,L,N=S.symbols('t r L N')
+q=[S.Integer(1),x*x]
+basis=[S.diag(1,-1),S.Matrix([[0,1],[0,0]]),S.Matrix([[0,0],[1,0]])]
+a=S.Matrix([1,w]);b=S.Matrix([-w,1]);projector=a*a.T
+
+def logpole(p):
+    return {S.Integer(1):S.Integer(0),x*x:2*X,y*y:2*Y,x*x*y*y:2*(X+Y)}[S.sympify(p)]
+
+def integral(a,b,c):
+    if a==b==c:
+        return 1/(2*a*a)
+    if a==b:
+        return ((c-a)/a-logpole(c)+logpole(a))/(c-a)**2
+    if a==c:
+        return integral(a,a,b)
+    if b==c:
+        return integral(b,b,a)
+    return -sum(logpole(p)/((p-q)*(p-z))
+                for p,q,z in [(a,b,c),(b,a,c),(c,a,b)])
+
+# Numerators: physical raw source energy/readout are E/(1+w²), R/(1+w²).
+E=S.zeros(3)
+E[0,0]=2*Y/(y*y-1)*(1+w*w/x**4)
+E[1,1]=y*y*w*w*integral(1,x*x*y*y,x*x*y*y)+integral(x*x*y*y,1,1)
+E[2,2]=y*y*integral(x*x,y*y,y*y)+w*w*integral(y*y,x*x,x*x)
+E[0,1]=E[1,0]=w*(y*y*integral(1,y*y,x*x*y*y)-integral(x*x*y*y,1,x*x))
+E[0,2]=E[2,0]=w*(-y*y*integral(x*x,y*y,x*x*y*y)+integral(y*y,1,x*x))
+E=E.applyfunc(S.factor)
+R=S.Matrix([
+ [(x*x-w*w)/x**2,w*(y+x)/(x*(y*x+1)),w*(y*x+1)/(x*(y+x))],
+ [-w*(x*x+1)/(x**2*(y+1)),1/(y*x+1),-w*w/(x*(y+x))],
+ [-y*w*(x*x+1)/(x**2*(y+1)),-y*w*w/(x*(y*x+1)),y/(y+x)]
+])
+D=S.diag(x*x*(1+y*y)/(1+x*x),(x*x+y*y)/(1+x*x),(x*x*y*y+1)/(1+x*x))
+F=(1+w*w)*E-R.T*D.inv()*R
+
+# Independent entrywise derivation from BOTH physical integrals in (962.1).
+physical_energy=S.zeros(3)
+for output_weight,input_weight,blocks in [(S.Integer(1),y*y,basis),(y*y,S.Integer(1),[W.T for W in basis])]:
+    for j,k,i,h,z in product(range(3),range(3),range(2),range(2),range(2)):
+        physical_energy[j,k]+=(input_weight*blocks[j][i,h]*blocks[k][i,z]*a[h]*a[z]
+            *integral(output_weight*q[i],input_weight*q[h],input_weight*q[z]))
+assert (physical_energy-E).applyfunc(S.cancel)==S.zeros(3)
+
+# Independent entrywise Sylvester readout in (956.1), including output basis.
+physical_readout=S.zeros(3)
+for j,W in enumerate(basis):
+    sylvester=S.Matrix(2,2,lambda i,k:W[i,k]/(x**i+y*x**k))
+    returned=y*sylvester*S.diag(1,1/x)*projector+projector*S.diag(1,1/x)*sylvester
+    physical_readout[:,j]=S.Matrix([(a.T*returned*a)[0],(a.T*returned*b)[0],(b.T*returned*a)[0]])/(1+w*w)
+assert (physical_readout-R).applyfunc(S.cancel)==S.zeros(3)
+assert F.diff(X,2)==S.zeros(3) and F.diff(Y,2)==S.zeros(3) and F.diff(X,Y)==S.zeros(3)
+print('PASS: independent physical energy, readout and logarithm affinity.',flush=True)
+
+# FLINT is used only for exact integer polynomial arithmetic after clearing
+# denominators; SymPy derives every rational matrix before that step.
+try:
+    context=flint.fmpz_mpoly_ctx.get(['u','v','w'],ordering='lex')
+    fu,fv,fw=context.gens()
+    def const(n):return context.constant(n)
+except AttributeError:
+    fu,fv,fw=flint.fmpz_mpoly.gens(3)
+    def const(n):return flint.fmpz_mpoly(n,3)
+
+def shifted_polynomial(expr):
+    numerator,denominator=S.fraction(S.cancel(expr))
+    assert denominator==1
+    pol=S.Poly(numerator,t,r,w,domain=S.ZZ)
+    powers=[[const(1)] for _ in range(3)]
+    for j,(gen,degree) in enumerate(zip([fu+1,fv+1,fw],pol.degree_list())):
+        for k in range(int(degree)):
+            powers[j].append(powers[j][-1]*gen)
+    result=const(0)
+    for (a,b,c),coef in pol.terms():
+        result+=powers[0][a]*powers[1][b]*powers[2][c]*int(coef)
+    return result
+
+common=(r+1)**3*(r*r+1)*(t+1)**2*(r*t-1)*(r*t+1)*(r*t*t-1)**2*(r*t*t+1)**2*(r*r*t**4+1)
+scales={
+ 'A':r*t**6*(r*t+1)*(r*r*t*t+1)*common,
+ 'B':r**6*t**6*(t*t+1)*common,
+}
+charts={
+ 'A':F.subs({x:t,y:t*r,X:L,Y:L+N},simultaneous=True),
+ 'B':F.subs({x:t*r,y:t,X:L+N,Y:L},simultaneous=True),
+}
+endpoints_t=[2*(t-1)/(t+1),(t*t-1)/(2*t)]
+endpoints_r=[2*(r-1)/(r+1),(r*r-1)/(2*r)]
+records=[]
+for chart in ['A','B']:
+    for i,j in product(range(2),repeat=2):
+        started=time.monotonic()
+        matrix=charts[chart].subs({L:endpoints_t[i],N:endpoints_r[j]})
+        matrix=matrix.applyfunc(lambda e:S.cancel(scales[chart]*e))
+        aa,bb,cc,dd,ee,hh=[shifted_polynomial(matrix[h,k]) for h,k in [(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]]
+        minors=[aa,aa*dd-bb*bb,aa*dd*hh+bb*cc*ee*2-aa*ee*ee-dd*cc*cc-hh*bb*bb]
+        rows=[]
+        for order,polynomial in enumerate(minors,1):
+            coefficients={tuple(int(e) for e in polynomial.exponent_tuple(k)):int(polynomial.coefficient(k)) for k in range(len(polynomial))}
+            assert all(c>0 for c in coefficients.values())
+            assert all(m[2]%2==0 and m[2]<=4*order for m in coefficients)
+            exponent=3*order+1
+            expected=2**((12 if chart=='A' else 11)*order+2)
+            assert coefficients[(exponent,0,0)]==expected
+            assert coefficients[(exponent,0,4*order)]==expected
+            rows.append({'order':order,'terms':len(coefficients),'minimum_coefficient':min(coefficients.values()),'w0_witness':[exponent,0,0,expected],'winfinity_witness':[exponent,0,4*order,expected]})
+        record={'chart':chart,'endpoints':['lower' if i==0 else 'upper','lower' if j==0 else 'upper'],'minors':rows}
+        records.append(record)
+        print('PASS:',chart,i,j,'counts',[row['terms'] for row in rows], 'seconds',round(time.monotonic()-started,3),flush=True)
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--output',type=Path)
+args=parser.parse_args()
+result={'arithmetic':'exact integers and rational functions','physical_derivation':'passed','logarithm_affinity':'passed','corners':records,'all_24_leading_minors':'passed','all_source_angles_including_endpoints':'passed','scale_A':str(S.factor(scales['A'])),'scale_B':str(S.factor(scales['B']))}
+if args.output:
+    args.output.write_text(json.dumps(result,indent=2)+'\n')
+print('PASS: all 8 coupled-log corners and all 24 strict leading minors.',flush=True)
+```
 
 ## 追加锚（本行以下为增补区）

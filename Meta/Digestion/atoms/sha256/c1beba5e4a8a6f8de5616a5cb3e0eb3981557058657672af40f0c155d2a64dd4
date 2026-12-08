@@ -1,0 +1,190 @@
+**Theorem 974.1 (Universal weighted scalar certificate).**
+Let $Q$ be any faithful retained qubit, let $P$ be any pure retained
+source, and let $f,g>0$ with $f+g=1$. Set
+$\theta=q_H/(q_L+q_H)$ and $\lambda=1-\theta$. Then the physical
+scalar matrix of §956 satisfies
+
+$$
+K(f,g)\preceq D_{f,g}
+=\operatorname{diag}(\theta,\theta f+\lambda g,
+                                  \theta g+\lambda f).
+\tag{974.1}
+$$
+
+The inequality is strict whenever $q_L<q_H$. In particular the new
+mismatched region consists of every pair
+
+$$
+(x,y)\in(1,\infty)^2,\qquad x\ne y,\qquad
+q_H/q_L=x^2,\quad \max(f,g)/\min(f,g)=y^2,
+\tag{974.2}
+$$
+
+and every pure source, including central coherent sources.
+
+*Proof.* Interchanging the environmental labels exchanges the second
+and third readout coordinates and takes $W$ to $W^*$, so it suffices
+to use raw environmental weights $(1,y^2)$ with $y\ge1$. Scale the
+retained reference to $Q_0=\operatorname{diag}(1,x^2)$. Rephase its
+eigenbasis so that
+
+$$
+\psi=\frac{(1,w)^{\mathsf T}}{\sqrt n},\qquad
+\psi^\perp=\frac{(-w,1)^{\mathsf T}}{\sqrt n},\qquad
+n=1+w^2,\quad 0\le w<\infty.
+$$
+
+The other source endpoint is $w=\infty$. Write
+$W=\left(\begin{smallmatrix}d&z\\h&-d\end{smallmatrix}\right)$,
+with three arbitrary complex coordinates, and put $X=\log x$, $Y=\log y$.
+For positive poles define
+
+$$
+I(a,b,c)=\int_0^\infty\frac{ds}{(s+a)(s+b)(s+c)}.
+$$
+
+For distinct poles this is
+$-\sum_{\mathrm{cyc}}\log a/((a-b)(a-c))$. The repeated-pole formula is
+$I(a,a,b)=((b-a)/a-\log(b/a))/(b-a)^2$, and
+$I(a,a,a)=1/(2a^2)$. These formulas follow by partial fractions and
+continuous extension.
+
+In the coordinate order $(d,z,h)$, the raw energy matrix is $E/n$,
+where $E$ is real symmetric and
+
+$$
+\begin{aligned}
+E_{11}&=\frac{2Y}{y^2-1}\left(1+\frac{w^2}{x^4}\right),\\
+E_{12}&=w\left[y^2 I(1,y^2,x^2y^2)-I(x^2y^2,1,x^2)\right],\\
+E_{13}&=w\left[-y^2I(x^2,y^2,x^2y^2)+I(y^2,1,x^2)\right],\\
+E_{22}&=y^2w^2I(1,x^2y^2,x^2y^2)+I(x^2y^2,1,1),\\
+E_{23}&=0,\\
+E_{33}&=y^2 I(x^2,y^2,y^2)+w^2I(y^2,x^2,x^2).
+\end{aligned}
+\tag{974.3}
+$$
+
+Indeed these are obtained by expanding both actual terms of (962.1),
+with weights $(1,y^2)$ and source $(1,w)^{\mathsf T}/\sqrt n$.
+The raw readout matrix in coordinates $(11,12,21)$ of the source
+output basis is $R/n$, where the Sylvester formula (956.1) gives
+
+$$
+R=\begin{pmatrix}
+1-w^2/x^2&\dfrac{w(y+x)}{x(xy+1)}&\dfrac{w(xy+1)}{x(y+x)}\\
+-\dfrac{w(x^2+1)}{x^2(y+1)}&\dfrac1{xy+1}&-\dfrac{w^2}{x(y+x)}\\
+-\dfrac{yw(x^2+1)}{x^2(y+1)}&-\dfrac{yw^2}{x(xy+1)}&\dfrac y{y+x}
+\end{pmatrix}.
+\tag{974.4}
+$$
+
+Set
+
+$$
+D_0=\operatorname{diag}\left(
+\frac{x^2(1+y^2)}{1+x^2},\frac{x^2+y^2}{1+x^2},
+\frac{1+x^2y^2}{1+x^2}\right),\qquad
+F=nE-R^{\mathsf T}D_0^{-1}R.
+\tag{974.5}
+$$
+
+Here is the normalization explicitly. For
+$Q=Q_0/(1+x^2)$ and $(f,g)=(1,y^2)/(1+y^2)$, the physical energy,
+readout and budget matrices are respectively
+
+$$
+\mathbf E=\frac{(1+x^2)^2(1+y^2)}n E,\qquad
+R_{\mathrm{phys}}=\frac{1+x^2}{n}R,\qquad
+D_{f,g}=\frac{D_0}{1+y^2}.
+$$
+
+Their Schur difference is
+
+$$
+\mathbf E-R_{\mathrm{phys}}^{\mathsf T}D_{f,g}^{-1}R_{\mathrm{phys}}
+=\frac{(1+x^2)^2(1+y^2)}{n^2}F.
+\tag{974.6}
+$$
+
+Thus it suffices to prove $F\succ0$. This also proves positivity of
+$\mathbf E$; equivalently one may use its physical positivity from §956.
+The argument applies to complex directions because all the displayed
+real symmetric positive matrices define positive Hermitian forms.
+
+Assume now $x,y>1$ and $x\ne y$. Use the two pole-ordering charts
+
+$$
+\begin{array}{c|cccc}
+&x&y&X&Y\\ \hline
+A&t&tr&L&L+N\\
+B&tr&t&L+N&L
+\end{array}
+\qquad t>1,\quad r>1.
+\tag{974.7}
+$$
+
+Here $L=\log t$ and $N=\log r$. For example chart $A$ orders the
+four distinct product poles as $1<t^2<t^2r^2<t^4r^2$; chart $B$
+orders them as $1<t^2<t^2r^2<t^4r^2$ with the retained and
+environmental labels exchanged. The repeated input poles in
+(974.3) retain their exact repeated-pole formulas.
+
+For $a\ge1$, differentiation gives
+
+$$
+\ell_-(a)=\frac{2(a-1)}{a+1}\le\log a
+\le\frac{a^2-1}{2a}=\ell_+(a).
+\tag{974.8}
+$$
+
+In either chart $F$ is affine in the two variables $L,N$.
+Crucially the intervals are coupled through (974.7): for example
+$\log y=L+N$ in chart $A$, rather than an independently enclosed
+third logarithm. The divided differences in (974.3) therefore reduce
+(974.6) to four rational corner matrices per ordering. If each corner
+is positive definite, convex interpolation of matrices proves the
+claim at the actual logarithms.
+
+The following common positive factors clear all four corner
+matrices in the respective charts:
+
+$$
+\begin{aligned}
+H={}&(r+1)^3(r^2+1)(t+1)^2(rt-1)(rt+1)
+       (rt^2-1)^2(rt^2+1)^2(r^2t^4+1),\\
+C_A={}&rt^6(rt+1)(r^2t^2+1)H,\\
+C_B={}&r^6t^6(t^2+1)H.
+\end{aligned}
+\tag{974.9}
+$$
+
+For chart $J\in\{A,B\}$ and signs $\epsilon,\delta\in\{-,+\}$,
+put
+$B_{J,\epsilon\delta}=C_JF_J(t,r,w,\ell_\epsilon(t),\ell_\delta(r))$.
+Its entries are integer polynomials. For each of its three leading
+principal minors $p_j$, substitute $t=1+u$, $r=1+v$.
+Every nonzero coefficient is a positive integer. Each minor has only
+even powers of $w$, has degree at most $4j$ in $w$, and has the
+following two coefficients, independent of the corner signs:
+
+$$
+\begin{array}{c|cc}
+&[u^{3j+1}v^0w^0]p_j&[u^{3j+1}v^0w^{4j}]p_j\\ \hline
+A&2^{12j+2}&2^{12j+2}\\
+B&2^{11j+2}&2^{11j+2}
+\end{array}
+\tag{974.10}
+$$
+
+The exact nonzero coefficient counts are:
+
+| Chart | $L$ endpoint | $N$ endpoint | Order 1 | Order 2 | Order 3 |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | lower | lower | 1060 | 6606 | 20860 |
+| A | lower | upper | 1128 | 6940 | 21782 |
+| A | upper | lower | 1108 | 6823 | 21320 |
+| A | upper | upper | 1176 | 7159 | 22252 |
+| B | lower | lower | 1198 | 7191 | 22276 |
+| B | lower | upper | 1198 | 7269 | 22575 |
+| B | upper | lower | 1254 | 7433 | 22782 |
+| B | upper | upper | 1254 | 7513 | 23088 |

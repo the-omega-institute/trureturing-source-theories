@@ -1,0 +1,67 @@
+**Theorem 974.2 (Full trace coefficient four with both actual marginals).**
+For every faithful retained qubit $Q$, every retained source density
+$P$, every finite-dimensional faithful environmental state $\tau$,
+and every Hermitian direction $V$ satisfying
+
+$$
+\operatorname{Tr}_E V=0,\qquad \operatorname{Tr}_H V=0,
+\tag{974.11}
+$$
+
+the actual Petz tangent and actual directional loss satisfy
+
+$$
+\|L\|_1^2\le4\mathcal E.
+\tag{974.12}
+$$
+
+The constant four over all reference spectra is sharp by the tracial
+qubit environment in (954.7). For each fixed nontracial $Q$ there is $c_Q<4$, independent of
+$P,\tau$, the environmental dimension and $V$, for which the
+right side can be replaced by $c_Q\mathcal E$.
+
+*Proof.* For pure $P$, Theorem 974.1 supplies every pair in Theorem
+960.1, including the equal-weight auxiliary pairs used for singletons.
+For completeness, in an eigenbasis of $\tau$, (974.11) says
+$\operatorname{Tr}V_{rl}=0$ for every environmental block and
+$\sum_r V_{rr}=0$. Each unordered pair has $W=V_{rl}$ and its
+adjoint. Its energy scales by $1/(\tau_r+\tau_l)$ from the normalized
+pair, while its readout is unchanged. For a Hermitian trace-dual
+contraction $T$, the squared energy-dual norm of its pair reading
+is bounded by four times
+
+$$
+\theta(\tau_r+\tau_l)|T_{rl,11}|^2
+ +(\theta\tau_r+\lambda\tau_l)|T_{rl,12}|^2
+ +(\theta\tau_l+\lambda\tau_r)|T_{rl,21}|^2.
+$$
+
+The equal-weight auxiliary pair gives the corresponding singleton
+bound, exactly as in Theorem 960.1. Summing these terms and adding
+the nonnegative unused $22$ budget terms bounds the squared dual
+norm by
+$4\operatorname{Tr}((\sigma\otimes\tau)T^2)\le4$, with
+$\sigma=\theta P+\lambda(I-P)$. Cauchy--Schwarz over the physical
+energy decomposition, followed by trace duality, proves (974.12).
+For mixed $P$, the tangent and energy are linear in $P$, so triangle
+inequality and weighted Cauchy--Schwarz extend the same coefficient,
+as in Theorem 956.1.
+
+For the strict assertion, fix nontracial $Q$. Proposition 962.1
+extends $K(f,1-f)$ continuously by zero at $f=0,1$, uniformly over
+pure sources. At those endpoints $D$ has smallest entry $\lambda>0$.
+Theorem 974.1 is strict at every interior pair and pure source.
+Compactness therefore gives
+
+$$
+\delta_Q:=\min_{f\in[0,1],\ P\ \mathrm{pure}}
+\lambda_{\min}(D_{f,1-f}-K(f,1-f))>0,
+$$
+
+using the just-described extension at the endpoints. Because
+$D_{f,g}\preceq\theta I$, this implies
+$K\preceq(1-\delta_Q/\theta)D$ uniformly. The same pair-and-singleton
+argument and mixed-source convexity give
+$c_Q=4(1-\delta_Q/\theta)<4$.
+$\square$
+
