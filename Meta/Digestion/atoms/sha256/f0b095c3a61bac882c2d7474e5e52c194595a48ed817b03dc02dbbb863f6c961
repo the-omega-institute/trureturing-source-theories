@@ -1,0 +1,33 @@
+**Theorem 923.1 (A bounded-rank main block with arbitrary source correlations).** In the chart of Theorem 922.2 replace the reference main block by
+$$
+ M=c\,\operatorname{diag}(D_H,sD_L),\qquad c=1-r,
+$$
+where $D_H,D_L$ are positive definite environmental density operators on the same $n$-dimensional main environment. They may be unequal and noncommuting, and their positive eigenvalues may degenerate. The actual source main block is arbitrary of mass $c$, with arbitrary allowed main-tail coherence. All tail hypotheses, physical bridge directions and exact retained marginals are as in §922. Put $\widehat D=\operatorname{diag}(D_H,D_L)$. Suppose
+$$
+ \big\|\widehat D^{-1/2}(P\otimes I)\widehat D^{1/2}\big\|\le C_P
+$$
+uniformly on the considered sources. This condition holds if $P$ is diagonal in the retained reference basis, and also for uniformly comparable $D_H,D_L$ with arbitrary compact faithful retained $P$. Then the conclusion of Theorem 922.2 holds with the same dimension counts and with a constant depending also on $C_P$. In particular bounded-dimensional detection of strict excess holds without a uniform positive main spectral floor.
+
+*Proof.* Keep the same forward and reverse block spaces. The proof of Lemma 922.1 depends only on the physical retained and tail traces and the opposite retained endpoints of each bridge. These hypotheses remain valid, so the same weighted root and bridge estimates hold for every allowed source. Apply the lemma also after compression.
+
+For the pinched reference and source put $\bar\Delta=\Delta(A^d,\bar B)\le\Delta$. Both reference conditionals $B_M/c$ and $B_T/r$ have retained marginal $Q$, by the physical traces of $D_H,D_L$ and of the tail. With $P_M,P_T$ the actual normalized source conditionals, direct subtraction of the retained entropy gives
+$$
+ \bar\Delta
+ = c\left[D(A_M/c\Vert B_M/c)-D(P_M\Vert Q)\right]
+  +r\left[D(A_T/r\Vert B_T/r)-D(P_T\Vert Q)\right]
+  +cD(P_M\Vert P)+rD(P_T\Vert P).
+$$
+All four terms are nonnegative. The second and last terms pay the tail baseline residual $O(\sqrt{r\Delta})$ by the normalized tail Petz estimate and Pinsker as in §921. There is no need to bound the individual main baseline by this order. Compression and decoding keep the entire main environment, hence preserve the exact main source block and its pinched-reference return. These main baseline terms cancel in the decoded residual comparison.
+
+Use the kept subspace of §922, now with the forward-only arrow whose low main corner is $D_L$ and with rational columns on the two separate main spectra. Include the whole source cross span as before. For every main high or low eigenvector the same identity for its root column and its matched rational powers applies at the physical eigenvalue $m_i^\nu=c s_\nu d_i^\nu$, with $s_H=1$ and $s_L=s$. The number of columns and their preservation do not require a common eigenbasis for $D_H,D_L$.
+
+Let $U$ be the main column operator of $\sqrt H-\sqrt{H_0}$ in the physical basis. The main linear Gram term before addition of its adjoint has the form
+$$
+ U D_s^{-1/2}(P\otimes I)D_s^{-1/2}\sqrt M\,E_M^*
+ =\sqrt c\, U D_s^{-1/2}\widehat D^{1/2}
+ \left[\widehat D^{-1/2}(P\otimes I)\widehat D^{1/2}\right]E_M^* ,
+$$
+where $E_M$ includes the main joint space. Therefore the rational column comparison multiplies the high and low errors by $\sqrt{c d_i^\nu/s_\nu}$ in the respective eigenbases. This gives the same bound $(C/j)(\|V_g\|_2+\|V_f/s\|_2)\le(C/j)\sqrt\Delta$ after using the bounded bracket. If $P$ is diagonal, the bracket is just $P\otimes I$. If $b^{-1}D_H\le D_L\le bD_H$, each off-diagonal block of the bracket gains a factor at most $\sqrt b$, by the two relative orders. Both sufficient hypotheses stated in the theorem follow. The quadratic main and tail Gram estimates still cost $O(\Delta)$ and $O(\sqrt{r\Delta})$, respectively, by Lemma 922.1. This proves the small-loss relative estimate of §922 after the exact cancellation of the main baseline and the preservation of source coherence. The same facts apply to the compressed data.
+
+For completeness the absolute estimate on the same space is unchanged. Positivity pays $\operatorname{Tr}V_g^*(cD_H)^{-1}V_g\le sr$. Reverse removal by the endpoint root estimate therefore costs $O(\sqrt r)$ with the physical weight, including at saturation. With the reverse bridge removed, the main high root columns agree after decoding, and the normalized main low root columns are $\sqrt c\,\sqrt J E$. The matched forward powers give error $O(\sqrt n/j)$ by §918 and the two tail factors cost $O(\sqrt r)$. The source estimate again uses its main mass $c$ in the success Kraus operator. Splitting at $\Delta=j^{-1}+\sqrt r$ as in §922 proves the relative result. Loss monotonicity and the score transfer are independent of the main product assumption. $\square$
+
