@@ -488,3 +488,56 @@ $$
 The integrated principal forward term on this fixed window is uniformly bounded, so its relative error can be applied after restricting it to the window. Apply Lemma 914.1 to the isometric error bound with this integral estimate. On the subsequence with positive lower loss and compact faithful $P$, the root tail error divided by $\Delta$ vanishes as $\alpha\downarrow0,\omega\uparrow\infty$. Take the limits in that order after the sequence limit, then let $\varepsilon\downarrow0$ and $k\downarrow K$. This gives the sharp normalized coefficient $4g(K)$. Attainment is the family in §910, and the same product bound follows directly from the general supported amplitude comparison of §909. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 915. Allocating tail mass across several main modes
+
+**Lemma 915.1 (The sharp trace-norm bound for the linear forward block).** Let $D>0$ have trace one and eigenvalues $d_i$, and let $T\ge0$ have trace $k$ and eigenvalues $\beta_j$. Let $W$ be a matrix from the tail to the main space such that $W$ vanishes on the kernel of $T$. Write $Y$ for the solution of $\sqrt D Y+Y\sqrt T=W$ that vanishes on the kernel. With the functions $g$ and $I$ of §909, one has
+$$
+\|\sqrt D Y\|_1^2
+ \le g(k)\sum_{i,j:\,\beta_j>0}|W_{ij}|^2 I(\beta_j,d_i).
+$$
+The bound is sharp for every $D$ and every $k>0$. In particular one can attain equality with $T=kD$ and $W=uD$ for every $u\ne0$, including arbitrarily small $u$ for which the block matrix with diagonals $D,T$ and bridge $W$ is positive.
+
+*Proof.* First, $g$ is concave on the positive half-line. To see this, put $v=\sqrt x$ and use the integral Taylor formula for $-\log v$ to write
+$$
+g(x)^{-1}
+=1+2\int_0^1\frac{1-a}{(1-a+a\sqrt x)^2}\,da .
+$$
+For positive functions $f$ on a finite measure space with finite $\int 1/f$, the functional $(\int 1/f)^{-1}$ is increasing and concave in $f$. Indeed it is the infimum of $\int f h^2$ over real $h$ with $\int h=1$, by Cauchy–Schwarz and its equality case. Use the measure with one atom of weight one, where $f=1$, and density $2(1-a)$ on the interval, where $f=(1-a+a\sqrt x)^2$. The latter is concave in $x$ by expansion of the square. This proves concavity of $g$, including at zero by its continuous extension. Its monotonicity was proved in §909.
+
+By trace-norm duality, test $\sqrt D Y$ against a rectangular contraction $C$. In the two eigenbases apply Cauchy–Schwarz with the positive weights $I(\beta_j,d_i)$. The square of the trace pairing is at most the displayed quadratic energy times
+$$
+\sum_{i,j:\,\beta_j>0}d_i g(\beta_j/d_i)|C_{ij}|^2 .
+$$
+The identity for the weights is the scalar root-to-logarithm ratio of §909. The squared moduli of a contraction have row and column sums at most one. For each $i$ apply concavity to the weights $|C_{ij}|^2$ and their remaining weight at zero. Then apply concavity with weights $d_i$. The resulting bound is
+$$
+ \sum_i d_i g\!\left(\frac{\sum_j |C_{ij}|^2\beta_j}{d_i}\right)
+ \le g\!\left(\sum_{i,j}|C_{ij}|^2\beta_j\right)\le g(k).
+$$
+This proves the claim without any dimension or lower spectral bound. For the stated proportional allocation, $\sqrt D Y=uD/(1+\sqrt k)$ and the energy is $|u|^2 I(k,1)$. The scalar identity gives equality. The block is positive for $|u|^2\le k$. When $k=0$ both sides vanish. $\square$
+
+**Theorem 915.2 (The exact overlap and entropy bound for a flat main spectrum).** Let $D=dI_n$ with $d=1/n$, and let $J=\left(\begin{smallmatrix}D&W\\W^*&T\end{smallmatrix}\right)\ge0$ on a main space plus a tail, with $\operatorname{Tr}T=k$. Let $E$ be the main inclusion into this space. Add a separate copy of the main space for the retained high coordinate. Define two isometries $U_0,U$ from the retained qubit tensored with the main space to the resulting joint space. Their high components both identify the separate main copy, while their low components are respectively $E$ and $\sqrt J E/\sqrt d$. For any retained qubit density $P$, write $L$ for its low unit vector in this physical basis. Then
+$$
+\|U_0(P\otimes D)U_0^*-U(P\otimes D)U^*\|_1^2
+ \le 4\|PL\|^2 g(k)\operatorname{Tr}\big[D(\log D-E^*\log J E)\big].
+$$
+Use the extended logarithmic expectation at a singular matrix and interpret the inequality directly as zero when $W=0$. The coefficient is sharp for every $n$ and $k>0$ and any fixed faithful $P$.
+
+*Proof.* Put $S=\sqrt J$. In an orthonormal eigenbasis $e_i$ of the compression $E^*SE/\sqrt d$, write the eigenvalues as $a_i\in[0,1]$. The vectors $S E e_i/\sqrt d$ are orthonormal. Their tails have norms $b_i=\sqrt{1-a_i^2}$ and are mutually orthogonal. For $b_i>0$ denote their unit directions by $f_i$. On the span of $E e_i,f_i$ compress $S$ to the positive matrix $S_i$. The vector $S E e_i$ is already in that span. Hence the first diagonal entry of $S_i^2$ is $d$, the first diagonal entry of its square root is $\sqrt d a_i$, and its second diagonal entry is at most $\beta_i=\langle f_i,T f_i\rangle$. The last assertion follows from $\|S_i f_i\|^2\le\|S f_i\|^2$. Compression and operator concavity of the logarithm give
+$$
+ \langle E e_i,\log J\, E e_i\rangle
+ \le \langle E e_i,\log(S_i^2)\, E e_i\rangle .
+$$
+For a singular matrix apply the logarithm compression to $S+\eta I$ and pass to the extended expectations as $\eta\downarrow0$. The logarithm compression itself follows by integrating the inverse Schur order for each positive resolvent. Apply Lemma 914.1 to $S_i^2/d$. With $\ell_i=\log d-\langle E e_i,\log J\, E e_i\rangle\ge0$ this yields
+$$
+ 2(1-a_i)\le g(\beta_i/d)\ell_i .
+$$
+If $b_i=0$ the displacement is zero and $E e_i$ is an eigenvector of $S$ with eigenvalue $\sqrt d$. Set $\beta_i=0$ there. The tail directions used for positive $b_i$ are orthonormal, so $\sum_i\beta_i\le k$.
+
+Decompose the two isometric mixed states by $e_i$. The trace difference for the $i$th normalized pair is at most $2\|PL\|\sqrt{2(1-a_i)}$ by the two-vector trace calculation of §914. The triangle inequality and Cauchy–Schwarz bound the square of the total by
+$$
+ 4\|PL\|^2\left(\sum_i d g(\beta_i/d)\right)\left(\sum_i d\ell_i\right).
+$$
+Concavity and monotonicity give the desired coefficient. If a logarithmic expectation diverges the bound holds in the extended sense. To see sharpness use one tail copy with $T=kD$ and $W=uD$ for $0<u<\sqrt k$. The difference is an orthogonal sum of equal scalar blocks weighted by $d$ and each scalar loss is the same. As $u\downarrow0$, the ratio of the squared trace difference to $4\|PL\|^2\operatorname{Tr}[D(\log D-E^*\log J E)]$ tends to $g(k)$ by the scalar expansions of §§909 and 914. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,25 @@
+**Lemma 915.1 (The sharp trace-norm bound for the linear forward block).** Let $D>0$ have trace one and eigenvalues $d_i$, and let $T\ge0$ have trace $k$ and eigenvalues $\beta_j$. Let $W$ be a matrix from the tail to the main space such that $W$ vanishes on the kernel of $T$. Write $Y$ for the solution of $\sqrt D Y+Y\sqrt T=W$ that vanishes on the kernel. With the functions $g$ and $I$ of §909, one has
+$$
+\|\sqrt D Y\|_1^2
+ \le g(k)\sum_{i,j:\,\beta_j>0}|W_{ij}|^2 I(\beta_j,d_i).
+$$
+The bound is sharp for every $D$ and every $k>0$. In particular one can attain equality with $T=kD$ and $W=uD$ for every $u\ne0$, including arbitrarily small $u$ for which the block matrix with diagonals $D,T$ and bridge $W$ is positive.
+
+*Proof.* First, $g$ is concave on the positive half-line. To see this, put $v=\sqrt x$ and use the integral Taylor formula for $-\log v$ to write
+$$
+g(x)^{-1}
+=1+2\int_0^1\frac{1-a}{(1-a+a\sqrt x)^2}\,da .
+$$
+For positive functions $f$ on a finite measure space with finite $\int 1/f$, the functional $(\int 1/f)^{-1}$ is increasing and concave in $f$. Indeed it is the infimum of $\int f h^2$ over real $h$ with $\int h=1$, by Cauchy–Schwarz and its equality case. Use the measure with one atom of weight one, where $f=1$, and density $2(1-a)$ on the interval, where $f=(1-a+a\sqrt x)^2$. The latter is concave in $x$ by expansion of the square. This proves concavity of $g$, including at zero by its continuous extension. Its monotonicity was proved in §909.
+
+By trace-norm duality, test $\sqrt D Y$ against a rectangular contraction $C$. In the two eigenbases apply Cauchy–Schwarz with the positive weights $I(\beta_j,d_i)$. The square of the trace pairing is at most the displayed quadratic energy times
+$$
+\sum_{i,j:\,\beta_j>0}d_i g(\beta_j/d_i)|C_{ij}|^2 .
+$$
+The identity for the weights is the scalar root-to-logarithm ratio of §909. The squared moduli of a contraction have row and column sums at most one. For each $i$ apply concavity to the weights $|C_{ij}|^2$ and their remaining weight at zero. Then apply concavity with weights $d_i$. The resulting bound is
+$$
+ \sum_i d_i g\!\left(\frac{\sum_j |C_{ij}|^2\beta_j}{d_i}\right)
+ \le g\!\left(\sum_{i,j}|C_{ij}|^2\beta_j\right)\le g(k).
+$$
+This proves the claim without any dimension or lower spectral bound. For the stated proportional allocation, $\sqrt D Y=uD/(1+\sqrt k)$ and the energy is $|u|^2 I(k,1)$. The scalar identity gives equality. The block is positive for $|u|^2\le k$. When $k=0$ both sides vanish. $\square$
+
