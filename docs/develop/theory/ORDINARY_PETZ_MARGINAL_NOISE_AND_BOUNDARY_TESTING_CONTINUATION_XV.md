@@ -1979,12 +1979,26 @@ This proves the finite coefficient-six upper bound for the product-source
 part of [Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources).
 It covers the remaining range identified after §979,
 $0<\gamma<1/4$ and $169\gamma^2/7776<\Delta<1/2$.
-The original question allows general supported joint sources and all
-finite CPTP maps with output reference rank two. Its general bound and
-the sharpness assertion $C(2)=6$ remain open. The optimal product-source
-constant and attainment of six also remain open on this evidence.
-The single product-source weight and its cancellation in (980.16)
-specify the scope of this proof.
+**Corollary 980.3 (Sharp finite product-source constant).**
+The supremum of $\mathfrak e^2/\Delta$ over the product sources of
+Theorem 980.1 with $\Delta>0$ is exactly $6$. This is already the
+supremum for faithful $P,B$ and $E=\mathbb C^2$.
+
+*Proof.* Theorem 980.1 gives the upper bound. Proposition 944.6 of
+[Continuation XIII §944](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+provides a sequence with $A=P\otimes I_2/2$, faithful physical $B$,
+and exactly $\operatorname{Tr}_E B=Q$. Its retained spectrum collapses
+along strictly positive references, with positive finite loss at every
+point. Equation (944.23) gives $\mathfrak e^2/\Delta\to6$. The
+faithful-source approximation at the end of Proposition 944.6 keeps
+the product structure and the same reference marginal and ratio limit.
+Thus the same lower bound applies to both classes. $\square$
+
+These statements give the lower bound $C(2)\ge6$ for the
+[general Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources).
+The bound $C(2)\le6$ for arbitrary supported joint sources and all
+finite CPTP maps with output reference rank two remains open. The
+source factor $\tau_l$ in (980.16) is specific to product sources.
 
 The independent Codex CLI worker in research attempt
 `6b18297cc4a5d40eded14cc6/attempt-1` derived the complete argument in
@@ -1996,8 +2010,9 @@ The finite energy, source columns and common-contraction identity come
 from §978. The cutoff estimates come from §979 as identified above.
 The support regularization is the Theory owner's argument in §978.
 The worker derived the transformed reciprocal budget (980.10)–(980.17).
-The manuscript editor checked and transcribed that deduction and
-verified Corollary 980.2 by the same trace bound.
+The manuscript editor checked and transcribed that deduction,
+verified Corollary 980.2 by the same trace bound, and paired the bound
+with Proposition 944.6 for Corollary 980.3.
 
 These are repo-derived ordinary proofs. Running the supplied replay
 with SymPy 1.14.0 passed all 28 exact symbolic and rational checks.
