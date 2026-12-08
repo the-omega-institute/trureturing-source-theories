@@ -1,0 +1,80 @@
+**Proposition 962.1 (Uniform decay at extreme environmental weights).**
+On each compact set of faithful retained qubit matrices, the physical
+scalar matrix in (960.1) satisfies
+$\|K(f,1-f)\|_{\mathrm{op}}=O(1/\log(1/f))$ as $f\downarrow0$,
+uniformly over pure retained sources. The symmetric assertion holds
+when $g\downarrow0$. The logarithmic order is sharp at each fixed
+faithful retained spectrum.
+
+*Proof.* Lifting $W$ and its adjoint to their two physical off-diagonal
+blocks and taking the source $P=|\psi\rangle\langle\psi|$, the two
+terms of (950.2) are
+
+$$
+\begin{aligned}
+\mathcal E(W)
+={}&g\int_0^\infty
+  \|(fQ+sI)^{-1/2}W(gQ+sI)^{-1}\psi\|^2\,ds\\
+ &+f\int_0^\infty
+  \|(gQ+sI)^{-1/2}W^*(fQ+sI)^{-1}\psi\|^2\,ds.
+\end{aligned}
+\tag{962.1}
+$$
+
+Restrict both integrals to $f\le s\le2f$ and substitute $s=ft$.
+The first squared norm contributes a factor $f^{-1}$, cancelled
+by the Jacobian. The second squared norm contributes $f^{-2}$,
+cancelled by its source weight $f$ and the Jacobian.
+As $f\downarrow0$, their sum converges uniformly on the compact
+set of retained matrices, unit source vectors and traceless
+Hilbert–Schmidt unit matrices $W$ to
+
+$$
+\int_1^2\left(
+  \|(Q+tI)^{-1/2}WQ^{-1}\psi\|^2+
+  \|Q^{-1/2}W^*(Q+tI)^{-1}\psi\|^2
+\right)\,dt.
+$$
+
+If this sum vanishes, then $WQ^{-1}\psi=0$ and
+$W^*(Q+tI)^{-1}\psi=0$ throughout $[1,2]$. When $Q$ has two distinct
+eigenvalues and $\psi$ overlaps both eigenvectors, taking two distinct
+values of $t$ gives two independent resolvent vectors. Hence $W^*=0$.
+When $\psi$ is an eigenvector of $Q$, which includes scalar $Q$,
+both $W$ and its adjoint annihilate $\psi$. Tracelessness then forces
+$W=0$. Consequently the limiting sum has a positive minimum on the
+compact unit set, and $\mathcal E(W)\ge c\|W\|_2^2$ holds uniformly
+for sufficiently small $f$.
+
+In the first term of (962.1), on $f\le s\le1$ the inverse satisfies
+$(fQ+sI)^{-1}\succeq c's^{-1}I$. Also
+$(gQ+sI)^{-1}\psi=Q^{-1}\psi+O(s)$ uniformly there. Using
+$\|u+v\|^2\ge \|u\|^2/2-\|v\|^2$ gives
+
+$$
+\mathcal E(W)\ge c''\log(1/f)\|WQ^{-1}\psi\|^2-C\|W\|_2^2.
+$$
+
+The energy floor absorbs the last term, so
+$\|WQ^{-1}\psi\|^2\le C'\mathcal E(W)/\log(1/f)$.
+In (956.1) the coefficients of $\sqrt g\,S(W)$ differ from those
+of $WQ^{-1/2}$ by $O(\sqrt f)$ and those of $\sqrt f\,S(W)$
+are $O(\sqrt f)$, entrywise in the retained eigenbasis. Therefore
+
+$$
+\|C(W)-WQ^{-1}P\|_2\le C''\sqrt f\,\|W\|_2.
+$$
+
+The squared norm of $WQ^{-1}P$ is $\|WQ^{-1}\psi\|^2$, and the
+three readout coordinates have squared norm at most $\|C(W)\|_2^2$.
+The variational identity
+$\|K\|_{\mathrm{op}}=\sup_{W\ne0}\|R(W)\|^2/\mathcal E(W)$
+now gives the asserted rate. Under label exchange, the Sylvester
+solution satisfies $S_{g,f}(W^*)=S_{f,g}(W)^*$, and (956.1) gives
+$C_{g,f}(W^*)=C_{f,g}(W)^*$. The energy terms exchange places and
+the readout norm stays fixed. This gives the other endpoint. For sharpness take
+$P$ to be a retained eigenvector source. Corollary 958.2 gives
+$K_{33}=gF(fq_2/(gq_1))$. As $z\downarrow0$ we have
+$F(z)\log(1/z)\to1$, so this entry has the asserted logarithmic order.
+$\square$
+
