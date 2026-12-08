@@ -1,0 +1,34 @@
+**Theorem 64.1 (Prescribed finite heat ages and prescribed impedance shift).**
+Let $m\ge1$, let $t_1,\ldots,t_m>0$ be distinct prescribed ages, and
+let $s\ge0$ be prescribed. There exist $\varepsilon,\nu,a>0$ and a
+labelled metric star with center $0$ and $n=m+1$ leaves such that:
+every edge has length one, conductivity $\varepsilon$, and density
+$\nu$; every dynamic vertex mass is one; and the center ground is $a$.
+There are an open interval $I$ and a nonconstant real analytic curve of
+strictly positive finite leaf grounds $\gamma:I\to(0,\infty)^n$ for which
+
+$$
+\begin{aligned}
+F(\gamma(\tau))
+ &:=\bigl(K_{(a,\gamma(\tau))}(t_i;0,0)\bigr)_{i=1}^m=F_0,\\
+q(\gamma(\tau))
+ &:=Z_{(a,\gamma(\tau))}(s;0,0)=q_0+\tau .
+\end{aligned}
+\tag{64.1}
+$$
+
+These are the actual current-to-temperature heat impulses and
+collocated impedance of (63.2)–(63.3), with all distributed-edge modes.
+On a neighborhood of this curve, $DF$ on the $n$ leaf-ground coordinates
+has rank exactly $m$, and $D(F,q)$ is invertible. All lengths,
+conductivities, densities, masses, port labels, ages, and the shift are
+common along the curve. In particular the total heat capacity is the
+fixed number $n+1+n\nu$.
+
+Choose any two distinct points of the curve and let their target
+separation be $\Delta>0$. Every estimator of this impedance from the
+specified heat vector has worst-case absolute error at least
+$\Delta/2$, already at zero noise and hence at every nonnegative
+bounded-noise radius. This also holds for randomized estimators with
+expected absolute loss.
+

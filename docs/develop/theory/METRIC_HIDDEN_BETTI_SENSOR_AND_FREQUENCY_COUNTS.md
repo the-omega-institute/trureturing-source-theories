@@ -4475,3 +4475,380 @@ Primary-source context was checked in the following versions. [Post, *Spectral a
 The resolved alternative is a matching inverse modulus in the explicitly specified finite physical heat experiments. **Exact alias construction for an arbitrary prescribed fixed partial-port finite heat design, with a changed specified target on this same fixed-edge manifold, remains open here.** Neither the dimension count nor a variable-edge gauge settles it. Unknown-edge recovery, optimal physical-port placement and uniform constants across degenerating $\lambda,\varepsilon$ families are also outside these claims. The proofs are analytic; no numerical certification, new Lean/kernel verification, formal acceptance, or independent review of this new section is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 64. Exact finite-age one-port aliases on a common physical metric star
+
+This continuation uses §63 at Theory pin
+2a7dc0efbbdac101344b051f97e7da7bd1f851d3, especially the physical
+normalization (63.1)–(63.3), heat derivative (63.8), and impedance
+derivative (63.14). Section 63.7 left target-changing finite partial-port
+aliases unresolved. Here the graph is constructed after the finite age
+list and target shift are prescribed, and is then held fixed.
+
+### 64.1. The actual physical alias
+
+**Theorem 64.1 (Prescribed finite heat ages and prescribed impedance shift).**
+Let $m\ge1$, let $t_1,\ldots,t_m>0$ be distinct prescribed ages, and
+let $s\ge0$ be prescribed. There exist $\varepsilon,\nu,a>0$ and a
+labelled metric star with center $0$ and $n=m+1$ leaves such that:
+every edge has length one, conductivity $\varepsilon$, and density
+$\nu$; every dynamic vertex mass is one; and the center ground is $a$.
+There are an open interval $I$ and a nonconstant real analytic curve of
+strictly positive finite leaf grounds $\gamma:I\to(0,\infty)^n$ for which
+
+$$
+\begin{aligned}
+F(\gamma(\tau))
+ &:=\bigl(K_{(a,\gamma(\tau))}(t_i;0,0)\bigr)_{i=1}^m=F_0,\\
+q(\gamma(\tau))
+ &:=Z_{(a,\gamma(\tau))}(s;0,0)=q_0+\tau .
+\end{aligned}
+\tag{64.1}
+$$
+
+These are the actual current-to-temperature heat impulses and
+collocated impedance of (63.2)–(63.3), with all distributed-edge modes.
+On a neighborhood of this curve, $DF$ on the $n$ leaf-ground coordinates
+has rank exactly $m$, and $D(F,q)$ is invertible. All lengths,
+conductivities, densities, masses, port labels, ages, and the shift are
+common along the curve. In particular the total heat capacity is the
+fixed number $n+1+n\nu$.
+
+Choose any two distinct points of the curve and let their target
+separation be $\Delta>0$. Every estimator of this impedance from the
+specified heat vector has worst-case absolute error at least
+$\Delta/2$, already at zero noise and hence at every nonnegative
+bounded-noise radius. This also holds for randomized estimators with
+expected absolute loss.
+
+### 64.2. A finite-star joint-rank calculation
+
+**Lemma 64.2 (Independent heat and impedance derivatives).**
+For the prescribed ages and shift, a unit-mass finite star with
+generator
+
+$$
+L_\varepsilon
+ =\operatorname{diag}(a,b_1,\ldots,b_n)
+       +\varepsilon L_{\mathrm{star}}
+\tag{64.2}
+$$
+
+where $L_{\mathrm{star}}$ is the unweighted combinatorial star
+Laplacian, has an invertible joint Jacobian of its $m$ center heat readings and
+center impedance with respect to the $n=m+1$ leaf grounds, for suitable
+positive $b_j$ and sufficiently small positive $\varepsilon$.
+
+*Proof.* Fix any $a>0$. Write
+$K^d_\varepsilon(t)=e^{-tL_\varepsilon}$ and
+$Z^d_\varepsilon(r)=(rI+L_\varepsilon)^{-1}$. The bounded matrix
+perturbation formula and the resolvent identity give
+
+$$
+\begin{aligned}
+-\partial_{b_j}K^d_\varepsilon(t)_{00}
+ &=\int_0^t K^d_\varepsilon(u)_{0j}
+                K^d_\varepsilon(t-u)_{0j}\,du,\\
+-\partial_{b_j}Z^d_\varepsilon(s)_{00}
+ &=Z^d_\varepsilon(s)_{0j}^{\,2}.
+\end{aligned}
+\tag{64.3}
+$$
+
+The off-diagonal entry of $L_{\mathrm{star}}$ is $-1$. Thus, for fixed
+positive grounds and $T=\max_i t_i$, the expansion as $\varepsilon\to0$ is
+
+$$
+\begin{aligned}
+K^d_\varepsilon(t)_{0j}
+ &=\varepsilon f_{a,b_j}(t)+O(\varepsilon^2)
+                   &&(0\le t\le T),\\
+f_{a,b}(t)&=\frac{e^{-at}-e^{-bt}}{b-a},\\
+Z^d_\varepsilon(s)_{0j}
+ &=\frac{\varepsilon}{(s+a)(s+b_j)}+O(\varepsilon^2).
+\end{aligned}
+\tag{64.4}
+$$
+
+The first remainder is uniform on $[0,T]$; at $b=a$ the quotient is
+$te^{-at}$. The resolvent expansion also holds at $s=0$, since the
+positive diagonal reference is invertible. Substitution in (64.3)
+shows that the joint Jacobian divided entrywise by $-\varepsilon^2$
+has columns converging to
+
+$$
+v(b)=
+\begin{pmatrix}H_{t_1}(b)\\ \vdots\\ H_{t_m}(b)\\ T_s(b)\end{pmatrix},
+\qquad
+H_t(b)=\int_0^t f_{a,b}(u)f_{a,b}(t-u)\,du,\qquad
+T_s(b)=\frac{1}{(s+a)^2(s+b)^2}.
+\tag{64.5}
+$$
+
+The functions in this column are linearly independent on $(0,\infty)$.
+Indeed $f_{a,b}(u)=\int_0^u e^{-a(u-v)}e^{-bv}\,dv$ is entire in
+$b$, locally uniformly for $u\in[0,T]$, so each $H_t$ is entire.
+A vanishing linear combination with $T_s$ extends holomorphically
+to $\mathbb C\setminus\{-s\}$. Its double pole at $-s$, including
+$-s=0$, forces the coefficient of $T_s$ to vanish.
+
+For the remaining functions, direct integration gives
+
+$$
+H_t(b)=\frac{te^{-at}+te^{-bt}-2f_{a,b}(t)}{(b-a)^2}
+\quad(b\ne a).
+\tag{64.6}
+$$
+
+In particular, for $R\to+\infty$,
+
+$$
+H_t(-R)=
+\frac{\bigl(t-\frac{2}{R+a}\bigr)e^{Rt}
+      +\bigl(t+\frac{2}{R+a}\bigr)e^{-at}}{(R+a)^2}.
+\tag{64.7}
+$$
+
+In a nonzero relation among the $H_{t_i}$, take its largest age $t_*$
+with nonzero coefficient, evaluate at $b=-R$, and multiply by
+$(R+a)^2e^{-Rt_*}$. Formula (64.7) leaves that nonzero coefficient
+multiplied by $t_*>0$, a contradiction. Negative $b$ is used only for this
+analytic independence argument; all selected physical grounds are
+positive.
+
+Consequently the vectors $v(b)$ for positive $b$ span $\mathbb R^n$:
+otherwise a nonzero annihilating row would be a functional relation.
+Choose positive $b_1,\ldots,b_n$ giving an invertible evaluation matrix
+$E=(v(b_1),\ldots,v(b_n))$. They are necessarily distinct.
+For these fixed nodes the joint Jacobian is
+$-\varepsilon^2(E+O(\varepsilon))$; its determinant is
+$(-\varepsilon^2)^n(\det E+O(\varepsilon))$.
+Choose and fix a sufficiently small $\varepsilon>0$.
+All remainder assertions here concern these fixed ages, nodes, and
+shift; no uniform estimate over all designs is required. $\square$
+
+### 64.3. Transfer of rank with strictly positive edge density
+
+**Lemma 64.3 (Physical heat and derivative convergence, including age zero).**
+Fix the positive grounds and $\varepsilon$ from Lemma 64.2. Replace
+each finite branch by a unit interval of conductivity $\varepsilon$
+and density $\nu>0$, keeping all vertex masses one. In the physical
+space (63.1), let $A_{\nu,g}$ be the generator and $B_\nu$ its vertex
+current map. Put
+$K_{\nu,g}(t)=B_\nu^{\ast}e^{-tA_{\nu,g}}B_\nu$ and
+$Z_{\nu,g}(r)=B_\nu^{\ast}(A_{\nu,g}+r)^{-1}B_\nu$.
+At the selected ground vector, for every finite $T$,
+
+$$
+\begin{aligned}
+\sup_{0\le t\le T}\|K_{\nu,g}(t)-K^d_\varepsilon(t)\|&\longrightarrow0,\\
+\sup_{0\le t\le T}
+\left|\partial_{b_j}K_{\nu,g}(t;0,0)
+       -\partial_{b_j}K^d_\varepsilon(t)_{00}\right|
+ &\longrightarrow0 \quad(1\le j\le n).
+\end{aligned}
+\tag{64.8}
+$$
+
+The impedance and its leaf-ground derivatives converge at every fixed
+$r\ge0$, and at $r=0$ the impedance is exactly $L_\varepsilon^{-1}$
+for every $\nu>0$.
+
+*Proof.* For $r>0$, (63.3) assembles the exact vertex matrix
+
+$$
+\begin{aligned}
+Z_{\nu,g}(r)&=[rI+\operatorname{diag}(g)+D_\nu(r)]^{-1},\\
+D_{\nu,e}(r)&=\varepsilon k
+\begin{pmatrix}\coth k&-\operatorname{csch}k\\
+-\operatorname{csch}k&\coth k\end{pmatrix},
+\qquad k=\sqrt{r\nu/\varepsilon}.
+\end{aligned}
+\tag{64.9}
+$$
+
+As $\nu\downarrow0$, $k\coth k=1+k^2/3+O(k^4)$ and
+$k\operatorname{csch}k=1-k^2/6+O(k^4)$.
+Thus each edge matrix tends to
+$\varepsilon\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$,
+and $Z_{\nu,g}(r)\to(rI+L_\varepsilon)^{-1}$ for every $r>0$.
+At $r=0$ the edge solutions are exactly linear, giving
+$Z_{\nu,g}(0)=L_\varepsilon^{-1}$ once invertibility of $A_{\nu,g}$
+is established.
+
+Here is the needed positivity, without discarding edge mass.
+Orient every branch from the center. For $u$ in the continuous form
+domain,
+$\int_0^1|u_e|^2\le2|u_0|^2+2\int_0^1|u_e'|^2$.
+Writing $g_{\min}=\min_v g_v>0$, this yields
+
+$$
+\begin{aligned}
+\|u\|_{\mathcal H_\nu}^2
+ &\le(1+2n\nu)\sum_v|u_v|^2
+                   +2\nu\sum_e\int_0^1|u_e'|^2,\\
+A_{\nu,g}&\succeq\alpha_\nu I,\qquad
+\alpha_\nu=\min\left\{\frac{g_{\min}}{1+2n\nu},
+                         \frac{\varepsilon}{2\nu}\right\}>0.
+\end{aligned}
+\tag{64.10}
+$$
+
+The bound remains positive uniformly on a small positive ground
+neighborhood for fixed $\nu$. In particular the DC operator inverse
+exists and $Z_{\nu,g}(0;0,0)>0$.
+
+To pass from compressed resolvents to heat, take real vertex inputs
+$x$ and their positive scalar spectral measures
+$\mu_{\nu,x}$ for $B_\nu x$. Unit masses give
+$B_\nu^{\ast}B_\nu=I$ and
+$\mu_{\nu,x}([0,\infty))=\|x\|^2$ for every $\nu$.
+Let $\mu_{d,x}$ be the spectral measure of $x$ for $L_\varepsilon$.
+Equation (64.9) gives convergence of their Stieltjes transforms at
+every positive shift.
+
+For completeness this implies tightness, rather than merely vague
+convergence. On the compactification $[0,\infty]$, any sequence
+$\nu\downarrow0$ has a weakly convergent subsequence of these
+constant-mass measures. The tests $(\lambda+r)^{-1}$, assigned zero
+at infinity, identify the finite part of its limit with $\mu_{d,x}$.
+Indeed products at distinct shifts are linear combinations of
+resolvents; repeated shifts follow by uniform limits. The uniform
+closure of their linear span is therefore an algebra, separates finite points, and
+vanishes nowhere on $[0,\infty)$. The locally compact
+Stone–Weierstrass theorem makes it all of $C_0([0,\infty))$.
+The limiting finite measure already has total mass $\|x\|^2$,
+so the compactified limit has no mass at infinity. This proves
+weak convergence and tightness of the original family as $\nu\to0$.
+
+On a compact spectral interval the functions
+$\lambda\mapsto e^{-t\lambda}$, $0\le t\le T$, form a norm-compact
+family. A finite uniform net there, and the uniformly small tight
+tails, give
+
+$$
+\sup_{0\le t\le T}
+\left|\int e^{-t\lambda}\,d\mu_{\nu,x}
+       -\int e^{-t\lambda}\,d\mu_{d,x}\right|\longrightarrow0.
+\tag{64.11}
+$$
+
+This argument includes $t=0$; it uses constant total mass to exclude
+an initial boundary layer. Real polarization, for finitely many
+coordinate sums and differences, gives the first line of (64.8).
+The Hilbert spaces may vary with $\nu$; the argument compares only
+their physical vertex compressions and scalar spectral measures.
+
+For each positive $\nu$, the bounded ground perturbation identity
+(63.8) is exact:
+
+$$
+-\partial_{b_j}K_{\nu,g}(t;0,0)
+ =\int_0^t K_{\nu,g}(u;0,j)K_{\nu,g}(t-u;0,j)\,du.
+\tag{64.12}
+$$
+
+All compressed heat matrices have norm at most one. If $\eta_\nu$
+is the maximum entrywise heat error on $[0,T]$, the difference of
+the two integrals in (64.12) and (64.3) is bounded by
+$2T\eta_\nu\to0$, uniformly in $0\le t\le T$. This proves the
+second line of (64.8), at every prescribed age and including zero.
+By (63.14) the impedance derivative is
+$-\partial_{b_j}Z_{\nu,g}(r;0,0)=Z_{\nu,g}(r;0,j)^2$.
+Equation (64.9) proves convergence for $r>0$; the DC equality and
+(64.10) prove it for $r=0$. All interval eigenmodes are retained in
+these identities. $\square$
+
+### 64.4. Exact analytic fiber on one positive-density graph
+
+*Proof of Theorem 64.1.* First choose the positive $b_j$ and then
+$\varepsilon>0$ by Lemma 64.2. Keeping them fixed, let $\nu\downarrow0$.
+Lemma 64.3 makes the physical joint Jacobian converge to the
+invertible finite-star Jacobian. Choose and fix a strictly positive
+$\nu$ for which the physical determinant is nonzero. These two small
+parameter choices are sequential; the final experiment has neither
+zero conductivities nor zero densities.
+
+Only the leaf grounds now vary. Their perturbations are the bounded
+finite-rank operators $B_\nu\operatorname{diag}(0,h)B_\nu^{\ast}$.
+The norm-convergent Dyson expansion gives real analytic heat
+dependence at each prescribed age. The resolvent is real analytic
+near the selected positive vector, also at $s=0$ by (64.10).
+Consequently
+$\Psi=(F,q):(0,\infty)^n\to\mathbb R^n$ is real analytic there.
+The analytic inverse function theorem gives positive neighborhoods
+on which it is a diffeomorphism. Shrink so that $D\Psi$ stays
+invertible. Its first $m$ rows are independent, proving
+$\operatorname{rank}DF=m$ on this neighborhood.
+
+The open image contains a line segment $(F_0,q_0+\tau)$ for
+$\tau$ in a nonempty interval about zero. Define
+$\gamma(\tau)=\Psi^{-1}(F_0,q_0+\tau)$.
+Then (64.1) holds exactly, and
+$D\Psi(\gamma(\tau))\gamma'(\tau)=(0,\ldots,0,1)$, so the
+curve is nonconstant and its target is strictly increasing.
+Shortening the interval keeps every ground strictly positive and
+finite, with all physical coefficients fixed.
+
+Finally, at the shared noiseless reply, any deterministic estimate
+has absolute errors whose sum is at least $\Delta$. For a randomized
+estimate the same triangle inequality holds after expectation,
+because its distribution at that reply is the same for both inputs.
+The maximum risk is therefore at least $\Delta/2$.
+The zero error vector is admissible at every bounded-noise radius,
+so the same lower bound applies there. $\square$
+
+
+**Corollary 64.4 (Several prescribed center impedance shifts).**
+Fix the distinct positive heat ages and any finite list of distinct
+nonnegative impedance shifts $s_1,\ldots,s_r$, where $r\ge1$. A single
+strictly positive metric star with $m+r$ leaves has a local chart in which
+these $m+r$ physical center readings are coordinates. In particular one may
+prescribe a finite heat and impedance table and vary an additional distinct
+target impedance through a nonempty interval along its exact local fiber.
+
+*Proof.* Replace the single limit sensitivity $T_s(b)$ in the proof of
+Lemma 64.2 by the $r$ functions $T_{s_j}(b)$. Each has a double pole
+at its own point $-s_j$, with nonzero leading coefficient. The heat
+sensitivities are entire in $b$. Meromorphic continuation of any linear
+dependence forces all the impedance coefficients to vanish, one pole at a
+time. The proof of heat independence then applies to the remaining terms.
+Choose $m+r$ distinct positive leaf grounds by the same evaluation-span
+argument. Lemma 64.3 applies to each of the finitely many distinct shifts
+at the common star, including zero. The joint derivative remains invertible
+for sufficiently small positive edge density. The inverse function theorem
+gives the asserted chart and its coordinate fibers. $\square$
+
+### 64.5. Sources, attribution, and the remaining quantifiers
+
+The owner-supplied mathematical source is
+<code>normal-channel-and-partial-port-20261209/heat-single-port-finite-alias-owner-proof.txt</code>,
+“Exact finite one-port heat aliases on a fixed physical metric star,”
+9 December 2026; SHA-256
+ec6bcf5d6bfd1ac7811bba2c5b9d9d9265a4255d1d05a6f4bdbec2f9ff723a93.
+This is a repo-derived continuation of §63, independently checked
+analytically for this appendix. The finite-star rank construction,
+positive-density transfer, and exact-fiber argument are attributed
+to that source. Equations (64.7), (64.10), and (64.11) make explicit
+the parameter asymptotic, DC coercivity, and uniform-in-age transfer
+needed for its proof. Bounded perturbation calculus,
+Stone–Weierstrass, and the analytic inverse function theorem are
+standard tools; no external priority claim for them is made.
+
+The result is existential for a physical star constructed for each
+prescribed finite one-port design. It does not prove the alias for
+every preassigned graph, for arbitrary multiple ports, or on the
+specific calibrated path of Theorem 63.6 with its additional fixed
+spectral and trace constraints. Nor does it supply a single graph or
+prior uniform over all age lists, or a lower bound for arbitrary
+adaptive policies. These portions of the partial-port question in
+§63.7 remain open here. The all-vertex one-age uniqueness of
+Theorem 63.2 and the all-time endpoint boundary of Proposition 63.8
+retain their original scopes. All grounds here remain positive,
+so their supported count is unchanged; the star has ordinary
+cycle rank zero throughout. The claim concerns a continuous physical
+impedance target, not a changed topological or ground-support count.
+This is an analytic proof, with no new Lean/kernel verification or
+formal acceptance asserted.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,104 @@
+**Lemma 64.2 (Independent heat and impedance derivatives).**
+For the prescribed ages and shift, a unit-mass finite star with
+generator
+
+$$
+L_\varepsilon
+ =\operatorname{diag}(a,b_1,\ldots,b_n)
+       +\varepsilon L_{\mathrm{star}}
+\tag{64.2}
+$$
+
+where $L_{\mathrm{star}}$ is the unweighted combinatorial star
+Laplacian, has an invertible joint Jacobian of its $m$ center heat readings and
+center impedance with respect to the $n=m+1$ leaf grounds, for suitable
+positive $b_j$ and sufficiently small positive $\varepsilon$.
+
+*Proof.* Fix any $a>0$. Write
+$K^d_\varepsilon(t)=e^{-tL_\varepsilon}$ and
+$Z^d_\varepsilon(r)=(rI+L_\varepsilon)^{-1}$. The bounded matrix
+perturbation formula and the resolvent identity give
+
+$$
+\begin{aligned}
+-\partial_{b_j}K^d_\varepsilon(t)_{00}
+ &=\int_0^t K^d_\varepsilon(u)_{0j}
+                K^d_\varepsilon(t-u)_{0j}\,du,\\
+-\partial_{b_j}Z^d_\varepsilon(s)_{00}
+ &=Z^d_\varepsilon(s)_{0j}^{\,2}.
+\end{aligned}
+\tag{64.3}
+$$
+
+The off-diagonal entry of $L_{\mathrm{star}}$ is $-1$. Thus, for fixed
+positive grounds and $T=\max_i t_i$, the expansion as $\varepsilon\to0$ is
+
+$$
+\begin{aligned}
+K^d_\varepsilon(t)_{0j}
+ &=\varepsilon f_{a,b_j}(t)+O(\varepsilon^2)
+                   &&(0\le t\le T),\\
+f_{a,b}(t)&=\frac{e^{-at}-e^{-bt}}{b-a},\\
+Z^d_\varepsilon(s)_{0j}
+ &=\frac{\varepsilon}{(s+a)(s+b_j)}+O(\varepsilon^2).
+\end{aligned}
+\tag{64.4}
+$$
+
+The first remainder is uniform on $[0,T]$; at $b=a$ the quotient is
+$te^{-at}$. The resolvent expansion also holds at $s=0$, since the
+positive diagonal reference is invertible. Substitution in (64.3)
+shows that the joint Jacobian divided entrywise by $-\varepsilon^2$
+has columns converging to
+
+$$
+v(b)=
+\begin{pmatrix}H_{t_1}(b)\\ \vdots\\ H_{t_m}(b)\\ T_s(b)\end{pmatrix},
+\qquad
+H_t(b)=\int_0^t f_{a,b}(u)f_{a,b}(t-u)\,du,\qquad
+T_s(b)=\frac{1}{(s+a)^2(s+b)^2}.
+\tag{64.5}
+$$
+
+The functions in this column are linearly independent on $(0,\infty)$.
+Indeed $f_{a,b}(u)=\int_0^u e^{-a(u-v)}e^{-bv}\,dv$ is entire in
+$b$, locally uniformly for $u\in[0,T]$, so each $H_t$ is entire.
+A vanishing linear combination with $T_s$ extends holomorphically
+to $\mathbb C\setminus\{-s\}$. Its double pole at $-s$, including
+$-s=0$, forces the coefficient of $T_s$ to vanish.
+
+For the remaining functions, direct integration gives
+
+$$
+H_t(b)=\frac{te^{-at}+te^{-bt}-2f_{a,b}(t)}{(b-a)^2}
+\quad(b\ne a).
+\tag{64.6}
+$$
+
+In particular, for $R\to+\infty$,
+
+$$
+H_t(-R)=
+\frac{\bigl(t-\frac{2}{R+a}\bigr)e^{Rt}
+      +\bigl(t+\frac{2}{R+a}\bigr)e^{-at}}{(R+a)^2}.
+\tag{64.7}
+$$
+
+In a nonzero relation among the $H_{t_i}$, take its largest age $t_*$
+with nonzero coefficient, evaluate at $b=-R$, and multiply by
+$(R+a)^2e^{-Rt_*}$. Formula (64.7) leaves that nonzero coefficient
+multiplied by $t_*>0$, a contradiction. Negative $b$ is used only for this
+analytic independence argument; all selected physical grounds are
+positive.
+
+Consequently the vectors $v(b)$ for positive $b$ span $\mathbb R^n$:
+otherwise a nonzero annihilating row would be a functional relation.
+Choose positive $b_1,\ldots,b_n$ giving an invertible evaluation matrix
+$E=(v(b_1),\ldots,v(b_n))$. They are necessarily distinct.
+For these fixed nodes the joint Jacobian is
+$-\varepsilon^2(E+O(\varepsilon))$; its determinant is
+$(-\varepsilon^2)^n(\det E+O(\varepsilon))$.
+Choose and fix a sufficiently small $\varepsilon>0$.
+All remainder assertions here concern these fixed ages, nodes, and
+shift; no uniform estimate over all designs is required. $\square$
+
