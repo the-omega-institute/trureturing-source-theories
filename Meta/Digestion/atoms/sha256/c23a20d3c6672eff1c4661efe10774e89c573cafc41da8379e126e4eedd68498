@@ -1,0 +1,32 @@
+**Theorem 68.1 (Sharp causal risk on a fixed physical graph).** Use the graph, ground box and distinct pairs $(d_j,k_j)$ of §66. Choose either the instantaneous or cumulative self-heat throughout, writing its value as $F_g(t)$. A policy makes $q\ge n$ queries at ages $0<t\le T$. Each reply is $F_g(t)+\delta G$, where $G$ is a fresh independent standard normal. The policy may choose the age as a Borel function of a private seed and of the past replies. Repetitions mean independent replies at the same age. Measure risk by worst-case expected Euclidean ground error, and take its infimum $R(T,q,\delta)$ over policies and estimators.
+
+Write $D=\max_jd_j$ and let $p_*$ be the largest instantaneous or cumulative derivative power from §66 among the vertices at distance $D$. If the distances are pairwise distinct, for all sufficiently small $T>0$ and all $q\ge n,\delta>0$,
+$$
+R(T,q,\delta)\asymp
+\min\!\left(1,\frac{\delta}{\sqrt q}\,T^{-p_*}e^{D^2/T}\right),
+\tag{68.1}
+$$
+with constants independent of $T,q,\delta$. A deterministic design uses $n$ distinct ages with reciprocals $1/T+b_i$ for any fixed distinct nonnegative $b_i$, followed by equal replication up to rounding. In both modalities $p_*=1$ or $2$ at the observed vertex if $D=0$. For $D>0$, $p_*=\tfrac52+2k_*$ for instantaneous heat and $p_*=\tfrac92+2k_*$ for cumulative heat, with $k_*$ the associated number of edges.
+
+For arbitrary distinct pairs $(d_j,k_j)$, including repeated distances, let $q_T\ge n$ and $\delta_T>0$ satisfy $T\log(\delta_T/\sqrt{q_T})\to-r$ for $r\in[0,\infty]$. Then
+$$
+\lim_{T\downarrow0}T\log R(T,q_T,\delta_T)=-(r-D^2)_+.
+\tag{68.2}
+$$
+A deterministic design with $n$ distinct ages also attains this limit.
+
+*Proof.* Choose a deepest vertex with derivative power $p_*$ and vary only its ground from a fixed interior point. The uniform derivative asymptotic of §66 and monotonicity of $t^{p_*}e^{-D^2/t}$ imply
+$$
+\sup_{g,\ 0<t\le T}|\partial_{g_*}F_g(t)|\le C\,T^{p_*}e^{-D^2/T}=:C\,S_*(T).
+$$
+Choose two parameters before the seed is drawn with separation $h=c\min(1,\delta/(\sqrt q S_*(T)))$ in this coordinate. Choose the positive constant $c$ below the distance from the fixed interior point to either endpoint of its coordinate interval. At every history and seed both conditional observation laws use exactly the same policy-selected age. Their conditional KL divergence is bounded by $C^2 h^2 S_*(T)^2/(2\delta^2)$. The chain rule, with the seed included in the transcript and having the same law under both parameters, bounds its KL divergence by $1/2$ after decreasing $c$ if needed. Pinsker and the two-point loss bound in §67 give $R\gtrsim h$. The argument also applies to stopping in at most $q$ queries by using a shared dummy reply after stopping. For the upper bounds below, let each of the $n$ distinct ages be repeated $\lfloor q/n\rfloor$ times. The mean noise vector has independent components with standard deviation at most $\sqrt{2n}\delta/\sqrt q$. A measurable least-residual fit on the box has expected error at most a constant times $\min(1,\delta L_T/\sqrt q)$, where $L_T$ is the inverse Lipschitz constant of the $n$-age design.
+
+For distinct distances, take $t_i=(T^{-1}+b_i)^{-1}$ and set $S_j(T)=T^{p_j}e^{-d_j^2/T}$. The sign-reversed Jacobian, and every segment average, multiplied on the right by $\operatorname{diag}(S_j(T)^{-1})$ converges uniformly to the matrix $(C_j e^{-b_i d_j^2})_{ij}$, with $C_j$ the positive constants of §66. The limit is invertible. Indeed, a nonzero linear combination of $n$ exponentials with distinct real rates has at most $n-1$ distinct real zeros. Divide by its least-rate exponential and apply Rolle's theorem and induction to its derivative, with a nonzero constant as the one-term case. Therefore every averaged Jacobian is invertible for small $T$, with its inverse norm bounded by $C'/\min_j S_j(T)=C'/S_*(T)$. Segment integration then gives the desired global inverse estimate and the upper bound in (68.1).
+
+For distinct pairs with repeated distances, for each integer $m\ge2$ choose fixed multipliers $a_{m,i}=1-(n-i)/(mn)$ for $1\le i\le n$. They are increasing, positive, and at most one. For this fixed $m$, §66 gives injectivity for all sufficiently small $T$ and
+$$
+T\log L_T^{(m)}\longrightarrow
+B_m=d_1^2/a_{m,1}+\sum_{j=2}^n(d_j^2-d_{j-1}^2)/a_{m,j}.
+$$
+Choose a strictly decreasing sequence $\tau_m\downarrow0$ such that for all $0<T\le \tau_m$ that design is injective and $T\log L_T^{(m)}\le B_m+1/m$. For $\tau_{m+1}<T\le\tau_m$ use its ages $a_{m,i}T$. The choices depend only on the known graph, box and window. Since $B_m\to D^2$, this deterministic design has $\limsup T\log L_T\le D^2$. The preceding two-point bound and least-residual fit now give (68.2), with the extended-real value when $r=\infty$. $\square$
+

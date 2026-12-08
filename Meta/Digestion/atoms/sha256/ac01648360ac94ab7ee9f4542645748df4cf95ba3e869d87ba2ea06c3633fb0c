@@ -1,0 +1,26 @@
+**Theorem 69.1 (Ground identification on equal thermal arms).** Take a finite star with one observed centre $o$, no other edges, common positive thermal edge length $\ell$, and fixed positive conductivities, densities and vertex masses. Fix the ground at the centre. Write $a_i=\sqrt{c_i\rho_i}$, $b_i=a_i/m_i$, $w_i=a_i^2/m_i$, and $p_i=g_i/m_i$ for each leaf. For a nonnegative labelled leaf ground vector $g$ form the finite atomic measures
+$$
+\mu_b(g)=\sum_{i:\ b_i=b}w_i\delta_{p_i}.
+$$
+Any two such ground vectors have identical one-port heat curves exactly when all their $\mu_b$ are equal. The same criterion holds for cumulative heat curves and one-port positive-shift impedance curves. On the entire nonnegative orthant this experiment is injective on labelled grounds exactly when each group $\{i:b_i=b\}$ has distinct subset sums of its known weights, including the empty subset. At a given ground vector the full curve has injective ground differential exactly when the $p_i$ in each group are pairwise distinct. Thus distinct relaxation coefficients $b_i$ give exact identification and immersion even when every distance and edge count agrees.
+
+*Proof.* Write $z=\sqrt s>0$. The diagonal entry for leaf $i$ in the exact vertex current matrix is $m_i z^2+g_i+a_i z\coth(\ell z)$ and its off-diagonal coupling to $o$ is $-a_i z\operatorname{csch}(\ell z)$. At the centre put $N_{oo}=m_o z^2+g_o+\sum_i a_i z\coth(\ell z)$. Exact elimination of the leaves gives
+$$
+Z_g(s;o,o)^{-1}
+=N_{oo}-(z\operatorname{csch}(\ell z))^2
+   \sum_i \frac{w_i}{z^2+b_i z\coth(\ell z)+p_i}.
+\tag{69.1}
+$$
+The two functions $z^2$ and $z\coth(\ell z)$ satisfy no nonzero polynomial identity with real coefficients on $z>0$. In fact substitution of $X=z^2$, $Y=zC$ in a nonzero $P(X,Y)$ gives a nonzero polynomial in $z,C$ by collecting powers of $C$. Substitute $C=(1+u)/(1-u)$ and clear the denominator to get a nonzero polynomial $Q(z,u)$, since the rational substitution is invertible. If $Q(z,e^{-2\ell z})$ vanished on $z>0$, divide by the lowest exponential with nonzero polynomial coefficient. Its coefficient would be exponentially small as $z\to\infty$ while being a nonzero polynomial, which is impossible.
+
+Equality of the measured curves gives equality of their resolvents by the Laplace transform. Conversely, the positive-shift resolvent determines the continuous heat curve by uniqueness of the Laplace transform, and integrating or differentiating gives the cumulative version. By (69.1) and polynomial independence, equality of the resolvents is equivalent to an identity of rational functions in independent variables $X,Y$:
+$$
+\sum_i \frac{w_i}{X+b_iY+p_i}
+=\sum_i \frac{w_i}{X+b_iY+\widetilde p_i}.
+$$
+Group identical linear factors. On clearing denominators and restricting to the line $X+bY+p=0$, the other distinct factors restrict to nonzero polynomials. Hence the coefficient of $(X+bY+p)^{-1}$ agrees on the two sides for every pair $(b,p)$. This is exactly equality of the weighted measures and it suffices for equality of the curves. If all subset sums in a group are distinct, each mass at each location identifies its labelled subset. If two distinct subset sums coincide, delete the intersection to obtain disjoint nonempty equal-weight subsets. Assign two different positive ground rates to those two sets and exchange their rates to get an identical curve from different labelled grounds on the same graph.
+
+A directional derivative of the sum in (69.1) is a sum with denominators $(X+b_iY+p_i)^2$ and coefficients $-w_i\,\dot g_i/m_i$. The same argument after clearing squared denominators shows that its kernel consists exactly of directions whose coefficients sum to zero within each set of identical $(b_i,p_i)$. Multiplication by the nonvanishing factors when differentiating (69.1) preserves this kernel. Analyticity in the grounds and the Laplace transform transfer the derivative criterion to heat and cumulative heat. $\square$
+
+Take three arms with physical length one, $c_i=\rho_i=m_i=i$ for $i=1,2,3$, and any fixed positive centre mass and ground. The thermal lengths are all one, the $b_i$ all equal one, and the weights are $1,2,3$. The labelled ground vectors $(1,2,6)$ and $(2,4,3)$ both give $\mu_1=3\delta_1+3\delta_2$. The three arms have distinct conductivities and masses, so every physical automorphism fixing the centre also fixes each leaf. This all-time alias arises from equality of subset weights.
+
