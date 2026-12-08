@@ -4051,3 +4051,427 @@ over any parameter class containing these pairs, with a fixed $c_*>0$ depending 
 All constants except the explicit $c_Z$ and fractional coefficients may depend on the fixed rates, finite query locations, chosen high grounds, and calibration matrix $J$; they are uniform only in sufficiently small $\lambda$ (and $\eta$ in (62.11)). Exact ambiguity concerns the prescribed finite scalar list; the full-table consequence uses the stated bounded-error experiment. No distributional statistical lower bound follows without an observation law. The family approaches zero connector conductivity/density and zero central grounds as $\lambda\downarrow0$, so this is not a uniform claim on a class bounded away from those strata. Ordinary cycle rank is zero in both trees; the differing invariant is the actual grounded flux index. This is a `repo-derived` refinement of §61 from §§5--10 of `fixed-mass-petz-wu-20261209/heat/runner/6282ed695166211f314cce64/attempt-1/proof.txt`, not an external priority claim or a Lean/kernel-verified result.
 
 ## 追加锚（本行以下为增补区）
+
+## 63. Physical heat recovery on a fixed metric graph with finite Robin grounds
+
+This continuation uses Theory pin `a7b3339f93a21346679b419a6676164d15fba675`, particularly (52.1)–(52.3) and §§54, 60–62. It adds physical vertex impulse observations to the scalar-trace experiment of §61. On a fixed graph, all vertex self-responses at one positive age identify all Robin grounds; on the exact calibrated path of §61, one sufficiently early endpoint self-response suffices. Both statements have sharp deterministic inverse moduli for the actual impedance and a fractional inverse reading. The existing scalar-trace ambiguities and their quantifiers remain unchanged.
+
+### 63.1. Fixed physical model and the current-to-temperature correspondence
+
+Fix a finite connected labelled metric graph with $N$ vertices and positive edge lengths $\ell_e$, conductivities $c_e$, densities $\rho_e$, and dynamic vertex masses $m_v$. Loops retain both incidences. All these quantities, the graph and the named ports remain fixed. Only the finite Robin grounds $g\in[0,\infty)^N$ vary. Use exactly the Hilbert space and continuous-temperature form domain of (52.1):
+
+$$
+\begin{aligned}
+\mathcal H&=\bigoplus_e L^2((0,\ell_e),\rho_e\,dx)\oplus\mathbb R^V,\\
+\|u\|_{\mathcal H}^2&=\sum_e\int_0^{\ell_e}\rho_e|u_e|^2\,dx+\sum_vm_v|u_v|^2,\\
+q_g[u]&=\sum_e\int_0^{\ell_e}c_e|u_e'|^2\,dx+\sum_vg_v|u_v|^2.
+\end{aligned}
+\tag{63.1}
+$$
+
+The form domain consists of edgewise $H^1$ functions whose endpoint traces agree with their incident vertex coordinates. Let $A_g$ be its nonnegative self-adjoint generator. Write $b_v$ for the vector with vertex coordinate $1/m_v$ at $v$ and zero elsewhere, including on every edge, and let $B:\mathbb R^N\to\mathcal H$ have columns $b_v$. Thus $\langle b_v,u\rangle=u_v$, $\|b_v\|^2=1/m_v$, and
+
+$$
+A_g=A_0+B\operatorname{diag}(g)B^*,\qquad
+K_g(t)=B^*e^{-tA_g}B,\qquad K_g(0)=\operatorname{diag}(m_v^{-1}).
+\tag{63.2}
+$$
+
+Here $K_g(t;v,w)$ is the temperature at $v$ after a unit physical current impulse at $w$. These are unrenormalized physical units. Positive dynamic masses make $B$ bounded and injective; no distributional port on an edge-only $L^2$ space is being assumed. The ground term is a bounded finite-rank perturbation, so the form and operator domains are independent of $g$.
+
+**Lemma 63.1 (Actual boundary impedance).** For $s>0$, the physical current-to-temperature matrix is
+
+$$
+\begin{aligned}
+Z_g(s)&=B^*(A_g+s)^{-1}B
+       =\int_0^\infty e^{-st}K_g(t)\,dt=N_g(s)^{-1},\\
+N_g(s)&=s\operatorname{diag}(m)+\operatorname{diag}(g)
+                  +\sum_eJ_e^*D_e(s)J_e,\\
+D_e(s)&=c_ek_e
+ \begin{pmatrix}\coth(k_e\ell_e)&-\operatorname{csch}(k_e\ell_e)\\
+ -\operatorname{csch}(k_e\ell_e)&\coth(k_e\ell_e)\end{pmatrix},
+ \qquad k_e=\sqrt{s\rho_e/c_e}.
+\end{aligned}
+\tag{63.3}
+$$
+
+Here $J_e$ takes the two endpoint temperatures, including both endpoints of a loop. At $s=0$, $D_e(0)=(c_e/\ell_e)\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$; the formula for $Z_g(0)$ holds when $A_g$ has a positive spectral gap.
+
+*Proof.* A unit current vector $f$ couples to the temperature as $\langle Bf,u\rangle$. Solve $-c_eu_e''+s\rho_eu_e=0$ with prescribed endpoint temperatures. Its two conormal currents are precisely $D_e(s)$ times those temperatures. Testing the weak resolvent equation with arbitrary vertex values therefore gives $N_g(s)\theta=f$, including the terms $sm_v\theta_v+g_v\theta_v$. This proves the physical normalization and the inverse in (63.3). The spectral theorem gives the Laplace identity, also at zero when there is a gap. $\square$
+
+The edge matrix $D_e$ is a Dirichlet-to-Neumann matrix. The full $N_g$ also includes dynamic masses and grounds. At a subset $P$ of current ports, the measured impedance is $(N_g^{-1})_{PP}$; its inverse is the Schur complement over the hidden vertices. None of these frequency matrices is the impulse heat matrix $K_g(t)$. In particular, this argument never replaces the distributed-edge heat by $e^{-tN_g(0)}$, and finitely many heat values do not supply a full Dirichlet-to-Neumann function.
+
+### 63.2. The actual heat derivative, strict Schur positivity, and global recovery
+
+**Theorem 63.2 (One-age diagonal recovery and minimal scalar count).** For every fixed graph (63.1) and every $t>0$, the $N$ real readings
+
+$$
+d_t(g)=\bigl(K_g(t;v,v)\bigr)_{v\in V}
+\tag{63.4}
+$$
+
+identify every finite nonnegative ground vector $g$. On any compact ground box $C=\prod_v[\underline g_v,\overline g_v]\subset[0,\infty)^N$, put
+
+$$
+\kappa_C(t)=\min_{g\in C}\lambda_{\min}(K_g(t))>0,
+\qquad c_C=t\kappa_C(t)^2.
+\tag{63.5}
+$$
+
+Then the following global compact stability bound holds:
+
+$$
+\|g-h\|_2\le c_C^{-1}\|d_t(g)-d_t(h)\|_2\qquad(g,h\in C).
+\tag{63.6}
+$$
+
+No continuous real observation map with fewer than $N$ scalar coordinates can identify the unrestricted grounds on a nonempty open subset of $(0,\infty)^N$. Thus the scalar count in (63.4) is minimal for that parameter-identification task.
+
+*Proof.* For a real direction $h$, let $V_h=B\operatorname{diag}(h)B^*$. Bounded-perturbation differentiation gives the actual semigroup identity
+
+$$
+D_he^{-tA_g}=-\int_0^t e^{-(t-u)A_g}V_he^{-uA_g}\,du.
+\tag{63.7}
+$$
+
+For example, differentiate $e^{-(t-u)A_{g+\eta h}}e^{-uA_g}$ in $u$ on the common operator domain, integrate, extend by density, and divide the resulting difference identity by $\eta$. Bounded perturbation convergence gives (63.7). Iteration gives a norm-convergent Dyson expansion, bounded termwise by $t^j\|V_h\|^j/j!$ about a nonnegative generator, and hence the parameter smoothness used below. At boundary grounds these derivatives can be read in the bounded-perturbation extension to a neighbourhood.
+
+Real symmetry of $K_g$ now yields
+
+$$
+\begin{aligned}
+\partial_{g_w}K_g(t;v,v)
+ &=-\int_0^tK_g(t-u;v,w)K_g(u;w,v)\,du,\\
+\mathsf G_t(g)_{vw}
+ &:=\int_0^tK_g(t-u;v,w)K_g(u;v,w)\,du,\\
+Dd_t(g)&=-\mathsf G_t(g).
+\end{aligned}
+\tag{63.8}
+$$
+
+The sign and positivity needed here concern this integral, not a finite-network approximation. For $z\ne0$,
+
+$$
+z^*K_g(t)z=\|e^{-tA_g/2}Bz\|^2>0.
+\tag{63.9}
+$$
+
+Indeed $B$ is injective and the exponential has zero kernel by spectral calculus. Also $K_g(u)\succeq K_g(t)$ for $0\le u\le t$. If $C\succeq\alpha I$ and $D\succeq\beta I$ are positive definite matrices, the Schur product theorem gives
+
+$$
+C\circ D\succeq\alpha\operatorname{diag}(D)\succeq\alpha\beta I.
+\tag{63.10}
+$$
+
+The theorem follows directly by taking tensor products of Gram vectors; no entrywise sign assumption is needed. Applying (63.10) to $K_g(t-u)$ and $K_g(u)$ proves
+
+$$
+\mathsf G_t(g)\succeq t\lambda_{\min}(K_g(t))^2I\succ0.
+\tag{63.11}
+$$
+
+There is also a scalar potential for this Jacobian. The whole-space heat trace $Q_t(g)=\operatorname{Tr}e^{-tA_g}$ is finite: restricting the form to zero vertex values has codimension at most $N$ and leaves disjoint Dirichlet intervals, whose eigenvalues grow quadratically. Min–max gives the same growth after a finite shift of the counting function. In the trace differentiation, the perturbation in (63.7) is finite rank, giving uniformly bounded trace norms on the time simplex. Cyclicity therefore gives
+
+$$
+\partial_{g_v}Q_t(g)=-tK_g(t;v,v),\qquad
+\nabla^2Q_t(g)=t\mathsf G_t(g)\succ0.
+\tag{63.12}
+$$
+
+This whole-space scalar trace is an auxiliary potential; its value is not an additional measured input.
+
+For $v=g-h\ne0$, integrate (63.8) along the ground segment:
+
+$$
+-v\cdot(d_t(g)-d_t(h))
+ =\int_0^1v^*\mathsf G_t(h+av)v\,da>0.
+\tag{63.13}
+$$
+
+This proves global injectivity throughout the nonnegative orthant, including ungrounded points. Duhamel continuity and compactness make (63.5) positive. Equations (63.11)–(63.13), followed by Cauchy–Schwarz, prove (63.6).
+
+Finally, an injective continuous map from an open $U\subset\mathbb R^N$ into $\mathbb R^p$, $p<N$, padded by $N-p$ zeros, would contradict invariance of domain: its image in $\mathbb R^N$ would be open and contained in a proper linear subspace. $\square$
+
+Equality of the full all-vertex heat matrices at even one positive age implies equal diagonals, hence identical grounds, operators and boundary responses. The minimal count is a count of continuous real scalar coordinates, not a necessity of $N$ physical ports: cross responses or several ages can supply several coordinates per port. On a regular $d$-dimensional constrained chart the dimension argument gives only $d$. It alone says nothing about constancy of a specified scalar target on a partial-data fibre.
+
+### 63.3. Physical impedance and the fractional inverse target
+
+**Proposition 63.3 (Target derivatives in physical units).** Fix a named vertex $v_*$ and let
+
+$$
+q_s(g)=Z_g(s;v_*,v_*),\qquad
+(a_s(g))_v:=\partial_{g_v}q_s(g)=-Z_g(s;v_*,v)^2.
+\tag{63.14}
+$$
+
+This holds for every fixed $s>0$, and for $s=0$ on a gap-positive set. For any fixed known load $b\in\mathcal H$, define, where $A_g\succeq\alpha I$ with $\alpha>0$,
+
+$$
+\begin{aligned}
+q_{\mathrm{frac}}(g)&=\langle b,A_g^{-1/2}b\rangle
+ =\frac1\pi\int_0^\infty s^{-1/2}\langle b,(A_g+s)^{-1}b\rangle\,ds,\\
+(a_{\mathrm{frac}}(g))_v&=-\frac1\pi\int_0^\infty
+ s^{-1/2}|\langle b_v,(A_g+s)^{-1}b\rangle|^2\,ds,\\
+\|a_{\mathrm{frac}}(g)\|_2&\le\frac{\|B\|^2\|b\|^2}{2\alpha^{3/2}}.
+\end{aligned}
+\tag{63.15}
+$$
+
+For the physical endpoint load $b=b_{v_*}$ the squared integrand is $Z_g(s;v_*,v)^2$.
+
+*Proof.* Differentiate the resolvent using (63.2), equivalently the inverse $N_g(s)^{-1}$, to obtain (63.14). The spectral theorem gives the fractional integral. Differentiation under it is dominated by a constant times $s^{-1/2}(s+\alpha)^{-2}$, whose integral is $\pi/(2\alpha^{3/2})$. For the vector bound, the Euclidean norm of the vector of squared moduli is at most the sum of those squared moduli, which is bounded by $\|B\|^2\|b\|^2/(s+\alpha)^2$. This proves (63.15). $\square$
+
+These gradients are continuous and bounded on the stated compact sets. Together with (63.6) and a mean-value bound they give a Lipschitz target inverse on an enclosing gap-positive box. For compact constrained sets without such a box, the local chart argument below applies. The gap condition is required for the DC and fractional targets, not for Theorem 63.2. All interval modes remain in (63.15).
+
+### 63.4. Exact deterministic minimax modulus and its sharp local coefficient
+
+**Theorem 63.4 (Exact finite-data minimax identity).** Let $S$ be a compact parameter set, $F:S\to\mathbb R^p$ continuous, and $q:S\to\mathbb R$ continuous. Observe $y=F(\theta)+e$ with $\|e\|_2\le\delta$. With expected absolute loss if private randomization is allowed, define
+
+$$
+\begin{aligned}
+\omega_{F,q}(\epsilon)&=\max_{\substack{\theta,\eta\in S\\
+ \|F(\theta)-F(\eta)\|_2\le\epsilon}}|q(\theta)-q(\eta)|,\\
+R_{F,q}(\delta)&=\inf_{\widehat q}\sup_{\theta\in S,\ \|e\|_2\le\delta}
+ \mathbb E|\widehat q(F(\theta)+e)-q(\theta)|
+ =\tfrac12\omega_{F,q}(2\delta).
+\end{aligned}
+\tag{63.16}
+$$
+
+*Proof.* For feasible $y$, the compact set $S_y=\{\theta:\|F(\theta)-y\|_2\le\delta\}$ has target diameter at most $\omega_{F,q}(2\delta)$. Its extreme target values have a midpoint giving the upper bound. This estimator can be taken Borel: the sets expressing existence of a feasible parameter with target at least or at most a fixed level are closed projections from compact $S$, so the extrema are Borel on the closed feasible-data set. Define it arbitrarily elsewhere.
+
+Compactness also supplies a pair attaining $\omega_{F,q}(2\delta)$. Its data midpoint is feasible for both parameters. At that identical reply, any possibly random estimate $T$ satisfies
+
+$$
+\mathbb E|T-q(\theta)|+\mathbb E|T-q(\eta)|
+ \ge|q(\theta)-q(\eta)|.
+$$
+
+Its worst risk is at least half the gap, proving equality. The adversarial error vectors and parameters do not depend on the private seed. $\square$
+
+**Theorem 63.5 (Sharp coefficient on the same constrained physical manifold).** Let $U$ be a compact $d$-dimensional rectangle with nonempty interior, and let $\Gamma$ be a $C^2$ injective chart on a neighbourhood of $U$, with full-rank differential and locally Lipschitz inverse. Suppose $\Gamma(U)$ lies in a compact nonnegative ground box. The chart may preserve specified initial eigenvalues and additional exact scalar-trace constraints. Let $q$ be (63.14) or (63.15), smooth near this chart; assume a positive spectral gap there for the DC or fractional target. For $F=d_t\circ\Gamma$, $t>0$ fixed, write
+
+$$
+T=D\Gamma(u),\quad \mathsf G=\mathsf G_t(\Gamma(u)),\quad
+ a=\nabla_gq(\Gamma(u)),\quad k=T^*a.
+$$
+
+Then
+
+$$
+\begin{aligned}
+L_U&=\max_{u\in U}\sqrt{k^*(T^*\mathsf G^2T)^{-1}k},\\
+\omega_{F,q\circ\Gamma}(\epsilon)&=L_U\epsilon+o(\epsilon),\qquad
+R_{F,q\circ\Gamma}(\delta)=L_U\delta+o(\delta).
+\end{aligned}
+\tag{63.17}
+$$
+
+The expression is intrinsic: at a point it is the maximum of $|a\cdot v|/\|\mathsf Gv\|_2$ over nonzero allowed tangent vectors. For an ambient box $C$ with nonempty interior and a smooth target near it, take $\Gamma$ to be the identity to obtain
+
+$$
+L_C=\max_{g\in C}\|\mathsf G_t(g)^{-1}\nabla q(g)\|_2.
+\tag{63.18}
+$$
+
+The inverse exponent is exactly one when the displayed coefficient is positive. The exact identity (63.16) applies at every noise radius, independently of these small-noise expansions.
+
+*Proof.* The data differential is $J=-\mathsf GT$ and has full column rank by (63.11). The maximal linear target change per unit linear data change is
+
+$$
+\sup_{z\ne0}\frac{|k^*z|}{\|Jz\|_2}
+ =\sqrt{k^*(J^*J)^{-1}k}.
+$$
+
+Theorem 63.2 and compactness imply that data-close pairs have coordinate-close preimages. The locally Lipschitz inverse and finite compact covering make their coordinate distance $O(\epsilon)$. Uniform first-order expansions of $F$ and $q\circ\Gamma$ consequently give the upper bound $(L_U+o(1))\epsilon$ for the modulus. For the lower bound, choose an interior point whose displayed ratio is arbitrarily close to $L_U$; interior points approximate boundary maxima by continuity. Perturb in a maximizing coordinate direction and shorten the step by $1+o(1)$ if necessary to put its data distance below $\epsilon$. The target gap divided by $\epsilon$ approaches that ratio. First send $\epsilon$ to zero and then approximate the maximum. This proves (63.17); (63.16) transfers it to the risk. $\square$
+
+For the fixed-$\lambda$, fixed-$\varepsilon$ family of §61, the $m+1$ simple-root equations have independent derivatives in the central ground $b$ and the $m$ low leaf grounds. At the zero-incidence analytic reference this is the nonzero central derivative times nonzero diagonal leaf derivatives; it persists at sufficiently small positive $\varepsilon$. Thus these grounds solve analytically in $x$ and the $n$ high grounds, giving a regular fixed-initial-spectrum manifold of dimension $n+1$. Formula (63.17) applies on each sufficiently small compact coordinate rectangle of this very manifold. Its sharp constant uses only allowed tangents; the ambient constant (63.18) is not automatically sharp after imposing spectral constraints.
+
+### 63.5. One early physical self-response on the identical calibrated path
+
+**Theorem 63.6 (Fixed masses, fixed poles, identical scalar traces, and one-port inversion).** Fix the rates and finite query design of Theorem 61.1: $m\ge1$, $0<g_1<\cdots<g_m<d:=3/2$, distinct positive scalar heat ages $t_1,\ldots,t_k$ and distinct positive scalar trace-resolvent shifts $s_1,\ldots,s_\ell$, where $n=k+\ell\ge1$ and $r=m+n$.
+
+Choose sufficiently small $\lambda\in(0,g_1)$ and $\varepsilon>0$ as in §61 and then keep both fixed. The labelled graph is exactly one unit edge $12$ and $r$ unit edges $2v_j$. Every vertex mass is one; $c=\rho=1$ on $12$ and $c=\rho=\varepsilon$ on every leaf edge. The total heat capacity is the fixed number $r+3+r\varepsilon$. There is a sufficiently short compact interval $0\le x\le a$ of the analytic calibrated ground path
+
+$$
+\gamma(x)=(x,b(x),a_1(x),\ldots,a_r(x)),
+\qquad \gamma_1'(x)=1,
+\tag{63.19}
+$$
+
+with every other ground positive and finite. Throughout this interval the following are literal equalities:
+
+$$
+\begin{gathered}
+\text{initial simple scalar spectrum }=\lambda,g_1,\ldots,g_m,
+\qquad\text{all other scalar eigenvalues}>d,\\
+\operatorname{Tr}e^{-t_iA_{\gamma(x)}}
+ =\operatorname{Tr}e^{-t_iA_{\gamma(0)}}\quad(1\le i\le k),\\
+\operatorname{Tr}(A_{\gamma(x)}+s_u)^{-1}
+ =\operatorname{Tr}(A_{\gamma(0)}+s_u)^{-1}\quad(1\le u\le\ell).
+\end{gathered}
+\tag{63.20}
+$$
+
+In particular the prescribed low resolvent poles stay exactly at $-\lambda,-g_1,\ldots,-g_m$. The common trace values are generated by the construction; they are not arbitrary externally prescribed target values. No equality of the entire scalar heat curve or of the unprescribed spectrum is asserted.
+
+There is $t_0>0$ such that for every $0<t\le t_0$ the single actual endpoint reading
+
+$$
+h_t(x)=K_{\gamma(x)}(t;1,1)
+\tag{63.21}
+$$
+
+identifies $x$ on the entire interval, and
+
+$$
+-\tfrac32t\le h_t'(x)\le-\tfrac12t,\qquad
+|x-y|\le\frac2t|h_t(x)-h_t(y)|.
+\tag{63.22}
+$$
+
+For $q(x)=Z_{\gamma(x)}(s;1,1)$ at any fixed $s\ge0$, or $q(x)=\langle b_1,A_{\gamma(x)}^{-1/2}b_1\rangle$, define
+
+$$
+\omega_{t,q}(\epsilon)=\max_{\substack{x,y\in[0,a]\\
+ |h_t(x)-h_t(y)|\le\epsilon}}|q(x)-q(y)|.
+$$
+
+In the one-scalar bounded-error experiment $y=h_t(x)+e$, $|e|\le\delta$, the exact and first-order minimax errors are
+
+$$
+R_{t,q}(\delta)=\tfrac12\omega_{t,q}(2\delta)
+ =L_{t,q}\delta+o(\delta),\qquad
+L_{t,q}=\max_{x\in[0,a]}\frac{|q'(x)|}{|h_t'(x)|}>0.
+\tag{63.23}
+$$
+
+For the parameter $x$ itself the sharp coefficient is $\max_x|h_t'(x)|^{-1}$, lying between $2/(3t)$ and $2/t$. One scalar is minimal on this nonconstant one-dimensional path, for parameter recovery and for these nonconstant targets.
+
+*Proof.* The exact physical vertex current matrix, with $H(s)=\sqrt{s}\coth\sqrt{s}$, $K(s)=\sqrt{s}\operatorname{csch}\sqrt{s}$ and $P(s)=s+H(s)$ as in §61, is
+
+$$
+N_{\gamma(x)}(s)=
+\begin{pmatrix}
+P+x&-K&0\\
+-K&P+b+r\varepsilon H&-\varepsilon K\mathbf1^*\\
+0&-\varepsilon K\mathbf1&\operatorname{diag}(s+a_j+\varepsilon H)
+\end{pmatrix}.
+\tag{63.24}
+$$
+
+At the analytic reference $\varepsilon=0$, $x=0$, put $p=P(-\lambda)>1/2$ and $b_*=K(-\lambda)^2/p-p>0$. The central root is exactly $\lambda$. Choose $n$ distinct high grounds $h_j\in(d,d+1)$ for which the mixed evaluation matrix with rows
+
+$$
+-t_i e^{-h_jt_i},\qquad -(s_u+h_j)^{-2}
+\tag{63.25}
+$$
+
+is invertible. Such nodes exist on this interval: a vanishing linear combination of these analytic row functions has zero rational double-pole principal parts, followed by a zero combination of distinct exponentials. Hence its coefficients vanish and the evaluation vectors span $\mathbb R^n$.
+
+The root-equation block in $b$ and the low grounds is invertible, with zero high-ground columns at this reference. The remaining high-ground block is (63.25). The analytic implicit-function construction of §61 therefore solves for $b$ and all leaf grounds as $x$ varies, preserving both the low roots and all original scalar readings exactly. Its continuum heat rows are those of §§60–61: the actual scalar resolvent trace is
+
+$$
+\operatorname{Tr}(A_g+s)^{-1}
+ =(r+1)\frac{H(s)-1}{2s}+\partial_s\log\det N_g(s).
+\tag{63.26}
+$$
+
+The normally convergent difference-resolvent inversion there supplies the analytic heat-trace extension; its large-$s$ difference is $O(|s|^{-3/2})$ on a positive vertical line. All interval Dirichlet towers are retained by (63.26). Zero incidence is only the analytic reference for that construction, never a physical candidate. At the fixed positive $\varepsilon$ the original graph, masses and all edge coefficients remain unchanged. Restricting $a$ preserves positivity, the simple roots, the remaining spectral gap, and bounded compensator derivatives. This proves (63.19)–(63.20).
+
+We also need that the named targets are nonconstant on this same path. At the reference, root preservation gives
+
+$$
+b'(0)=-\kappa,\qquad
+\kappa=\frac{K(-\lambda)^2}{p^2}=1+\frac{b_*}{p}
+ <1+2b_*<(1+b_*)^2.
+$$
+
+The leaves are decoupled from port $1$ there, so (63.14) gives
+
+$$
+\left.\frac{d}{dx}Z_{\gamma(x)}(s;1,1)\right|_{x=0,\varepsilon=0}
+=-Z_{11}(s)^2\left[1-\kappa\frac{K(s)^2}{(P(s)+b_*)^2}\right]<0
+\qquad(s\ge0).
+\tag{63.27}
+$$
+
+Here $H(s)\ge1$, $K(s)\le1$ and $P(s)\ge1$. The sign persists on compact shift intervals after choosing $\varepsilon$ and $a$ small. For large $s$, let $D(s)$ be the deleted-port principal block of (63.24). Positivity of each edge conormal matrix gives $D(s)\succeq sI$. The block inverse consequently gives $|Z_{1v}/Z_{11}|\le K(s)/s$ for $v\ne1$. If $B_0$ bounds the absolute compensator derivatives, then
+
+$$
+\frac{q_s'(x)}{Z_{11}(s)^2}
+ \le-1+(r+1)B_0\frac{K(s)^2}{s^2}\le-\tfrac12
+\tag{63.28}
+$$
+
+for all sufficiently large $s$, uniformly on the shortened path. Combined with compact-shift continuity this proves $q_s'(x)<0$ for every $s\ge0$ on that fixed path. Integrating these derivatives in (63.15), justified by the fixed gap $\lambda$, gives $q_{\mathrm{frac}}'(x)<0$ for $b=b_1$ as well.
+
+Finally, strong semigroup continuity on the finite-dimensional range of $B$, together with the unit masses, gives
+
+$$
+K_{\gamma(x)}(u)\longrightarrow I_N\qquad(u\downarrow0)
+\tag{63.29}
+$$
+
+uniformly in $x$. To see the uniformity, take a finite covering of the compact ground path and use the bounded-perturbation estimate $\|e^{-uA_g}-e^{-uA_h}\|\le u\|V_g-V_h\|$ for nonnegative generators. Substituting $u=\beta t$, $0\le\beta\le1$, in (63.8) therefore gives
+
+$$
+\mathsf G_t(\gamma(x))/t\longrightarrow I_N,\qquad
+h_t'(x)=-e_1^*\mathsf G_t(\gamma(x))\gamma'(x)=-t+o(t),
+\tag{63.30}
+$$
+
+uniformly on $[0,a]$. This proves (63.22). Theorem 63.4 gives the exact risk in (63.23). Since $h_t$ is a $C^1$ diffeomorphism onto its image, the derivative of $q\circ h_t^{-1}$ is $q'/h_t'$. The mean-value upper bound and interior perturbations approaching its maximal absolute derivative give the same sharp coefficient in both directions. Strict negativity of the target derivatives makes it positive. With no reading, a nonconstant target on this compact interval has a fixed positive error floor; one reading has error tending to zero. $\square$
+
+The old scalar trace table can still be revealed, but is constant on this path and does not change its modulus. The early age is chosen after the fixed path has been specified. The theorem does not assert monotonicity of an arbitrary-age one-port reading on the unrestricted ground manifold. Nor is its constant uniform as $\lambda$ or $\varepsilon$ tend to zero: in particular it does not turn the degenerating family of §62 into a uniformly stable experiment.
+
+### 63.6. Discontinuous ground counts and the all-time endpoint boundary
+
+**Corollary 63.7 (Count obstruction and a ground-gap remedy).** On the path of Theorem 63.6, $x=0$ has $G=r+1$ positive grounds and $x>0$ has $G=r+2$. With the actual finite-ground flux complex of §54,
+
+$$
+\begin{array}{c|cc}
+ &x=0&x>0\\ \hline
+\dim\ker L_1&r&r+1\\
+\mathcal I=V-E-G&-r&-(r+1)
+\end{array}
+\tag{63.31}
+$$
+
+The ordinary cycle rank is zero throughout. For every positive bounded-noise radius, binary classification of these two ground-presence strata has minimax error exactly $1/2$ from any fixed finite vector of continuous heat entries, even if the common roots and original scalar trace table are supplied exactly. This includes the one-port reading above and finitely many full all-vertex heat matrices.
+
+Conversely, in a compact box $C$ where each ground is either zero or at least $\eta>0$, different count strata have $d_t$-data distance at least $c_C\eta$. Noise radius $\delta<c_C\eta/2$ therefore permits exact count decoding.
+
+*Proof.* Here $V=r+2$, $E=r+1$ and $G>0$, so (54.2) gives (63.31). For a fixed finite continuous heat vector $F$, continuity permits $x>0$ with $\|F(\gamma(x))-F(\gamma(0))\|_2\le2\delta$. The midpoint is admissible under both inputs, while their labels differ. Their two randomized error probabilities sum to at least one. A fair guess between these two labels attains $1/2$ on this path. For the converse, ground vectors in different count strata differ in at least one coordinate by $\eta$, and (63.6) separates their data by $c_C\eta$. The radius-$\delta$ feasible sets cannot overlap. $\square$
+
+This obstruction concerns a discontinuous count at zero. It is compatible with exact noiseless recovery of all grounds and with a vanishing error for the continuous impedance and fractional inverse targets. It is stated for a fixed finite observation vector and its specified norm; it is not an unstated theorem about every randomized causal heat-query policy.
+
+**Proposition 63.8 (No all-time endpoint alias changing the added ground).** On the fixed-edge star of Theorem 63.6, even allowing other nonnegative grounds to vary, the complete physical heat curve at port $1$ determines its own ground:
+
+$$
+\begin{aligned}
+Z_g(s;1,1)^{-1}&=s+H(s)+g_1-K(s)^2(D(s)^{-1})_{22},\\
+g_1&=\lim_{s\to\infty}\bigl[Z_g(s;1,1)^{-1}-s-H(s)\bigr].
+\end{aligned}
+\tag{63.32}
+$$
+
+*Proof.* Schur complementation of (63.24) gives the first identity. Since $D(s)\succeq sI$, its last term has absolute value at most $K(s)^2/s\to0$. Equality of endpoint heat curves for all positive ages gives equality of their Laplace transforms, hence equality of $g_1$. Equality on any open positive-age interval also suffices, since bounded-port semigroup pairings are analytic there. $\square$
+
+This is an exact all-time uniqueness boundary, not a stable recovery algorithm for the high-frequency limit from finitely many noisy samples.
+
+### 63.7. Sources, attributions, and the unresolved partial-port question
+
+The ordinary mathematical source is `coherent-flags-continuum-heat-20261209/heat/runner/6b184d327f0878b6aec850a7/attempt-1/proof.txt` (9 December 2026). This is a `repo-derived` continuation: the fixed physical form and trace identity come from §52, the flux index from §54, and the exact fixed-mass, fixed-low-spectrum, finite-trace path from §§60–61. The new delivery is the actual diagonal-heat differential, its global recovery and compact inverse, and the exact deterministic target moduli, including the one-port result on that unchanged path. The Schur product theorem, invariance of domain, bounded perturbation calculus and trace-convexity mechanism are standard tools; no external priority claim for those tools is made.
+
+The fractional target is the infinite-dimensional physical counterpart of the reading in [§65 of the heat-inversion continuation](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md#65-signed-heat-differences-with-sharp-directional-mode-counts). That section fixes collocated spectral mass $\|g\|^2=1$ in finite networks; this does not fix all physical masses and edge coefficients. Its finite-visible-mode coefficient is not asserted for the infinitely many interval modes here. Equations (63.15)–(63.23) instead use the actual physical operator and the stated positive gap.
+
+The finite-network realization ambiguity in [§6.2 of the original heat-inversion volume](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md) and `D5/S3/Combinatorics/SpectralGraph/BoundaryHeatFullVisibilityObstruction.lean`, examined at main source pin `aab1c2a8a9fb3dd95bdeb6813c0f3f41bd5364bf`, is a different antecedent. Its unit-mass weighted $K_4$ pair has identical cyclic one-port heat but changes edge conductances. Its port-preserving orthogonal gauge therefore does not supply an alias on this fixed-edge, grounds-only manifold. The main `DysonPhillipsPerturbation.lean` module, adapted from Zayn Blore’s CsdLean4 bounded-perturbation source, supplies formal bounded-perturbation context; no compiled application to the present PDE is claimed. No checkout-identity or fresh build claim is inferred from reading pinned source objects.
+
+Primary-source context was checked in the following versions. [Post, *Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), especially §§3–4 and Theorem 4.3, treats edge-only metric-graph spaces and their index correspondence; the dynamic vertex masses and mixed finite grounds here require (63.1)–(63.3). [Ławniczak, Kurasov, Bauch, Białous, Yunko and Sirko, *Hearing Euler characteristic of graphs*, arXiv:2007.10654v1](https://arxiv.org/abs/2007.10654v1), concerns the edge-only standard Kirchhoff Laplacian and ordinary $V-E$, not the changing grounded flux index in (63.31). Its low-eigenenergy result is not used to invert this Robin heat experiment.
+
+[Avdonin, Mikhaylov and Nurtazina, *On inverse dynamical and spectral problems for the wave and Schrödinger equations on finite trees. The leaf peeling method*, arXiv:2505.07466v1](https://arxiv.org/html/2505.07466v1), introduction and §2, distinguishes reduced Titchmarsh–Weyl data from a dynamical Dirichlet-to-Neumann response over an exact-controllability time interval. Those prescribed-value-to-derivative data are not finitely many current-to-temperature Robin heat impulses. No tree-reconstruction theorem is transferred without its observation and vertex hypotheses. Likewise the edge-only Kirchhoff lift in [*Passive metric-graph diffusion*, §1](PASSIVE_METRIC_GRAPH_DIFFUSION.md) supplies correspondence context, not the bounded dynamic-mass port assertion proved here.
+
+The resolved alternative is a matching inverse modulus in the explicitly specified finite physical heat experiments. **Exact alias construction for an arbitrary prescribed fixed partial-port finite heat design, with a changed specified target on this same fixed-edge manifold, remains open here.** Neither the dimension count nor a variable-edge gauge settles it. Unknown-edge recovery, optimal physical-port placement and uniform constants across degenerating $\lambda,\varepsilon$ families are also outside these claims. The proofs are analytic; no numerical certification, new Lean/kernel verification, formal acceptance, or independent review of this new section is asserted.
+
+## 追加锚（本行以下为增补区）

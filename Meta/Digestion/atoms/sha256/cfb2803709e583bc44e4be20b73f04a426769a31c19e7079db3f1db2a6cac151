@@ -1,0 +1,38 @@
+**Theorem 63.5 (Sharp coefficient on the same constrained physical manifold).** Let $U$ be a compact $d$-dimensional rectangle with nonempty interior, and let $\Gamma$ be a $C^2$ injective chart on a neighbourhood of $U$, with full-rank differential and locally Lipschitz inverse. Suppose $\Gamma(U)$ lies in a compact nonnegative ground box. The chart may preserve specified initial eigenvalues and additional exact scalar-trace constraints. Let $q$ be (63.14) or (63.15), smooth near this chart; assume a positive spectral gap there for the DC or fractional target. For $F=d_t\circ\Gamma$, $t>0$ fixed, write
+
+$$
+T=D\Gamma(u),\quad \mathsf G=\mathsf G_t(\Gamma(u)),\quad
+ a=\nabla_gq(\Gamma(u)),\quad k=T^*a.
+$$
+
+Then
+
+$$
+\begin{aligned}
+L_U&=\max_{u\in U}\sqrt{k^*(T^*\mathsf G^2T)^{-1}k},\\
+\omega_{F,q\circ\Gamma}(\epsilon)&=L_U\epsilon+o(\epsilon),\qquad
+R_{F,q\circ\Gamma}(\delta)=L_U\delta+o(\delta).
+\end{aligned}
+\tag{63.17}
+$$
+
+The expression is intrinsic: at a point it is the maximum of $|a\cdot v|/\|\mathsf Gv\|_2$ over nonzero allowed tangent vectors. For an ambient box $C$ with nonempty interior and a smooth target near it, take $\Gamma$ to be the identity to obtain
+
+$$
+L_C=\max_{g\in C}\|\mathsf G_t(g)^{-1}\nabla q(g)\|_2.
+\tag{63.18}
+$$
+
+The inverse exponent is exactly one when the displayed coefficient is positive. The exact identity (63.16) applies at every noise radius, independently of these small-noise expansions.
+
+*Proof.* The data differential is $J=-\mathsf GT$ and has full column rank by (63.11). The maximal linear target change per unit linear data change is
+
+$$
+\sup_{z\ne0}\frac{|k^*z|}{\|Jz\|_2}
+ =\sqrt{k^*(J^*J)^{-1}k}.
+$$
+
+Theorem 63.2 and compactness imply that data-close pairs have coordinate-close preimages. The locally Lipschitz inverse and finite compact covering make their coordinate distance $O(\epsilon)$. Uniform first-order expansions of $F$ and $q\circ\Gamma$ consequently give the upper bound $(L_U+o(1))\epsilon$ for the modulus. For the lower bound, choose an interior point whose displayed ratio is arbitrarily close to $L_U$; interior points approximate boundary maxima by continuity. Perturb in a maximizing coordinate direction and shorten the step by $1+o(1)$ if necessary to put its data distance below $\epsilon$. The target gap divided by $\epsilon$ approaches that ratio. First send $\epsilon$ to zero and then approximate the maximum. This proves (63.17); (63.16) transfers it to the risk. $\square$
+
+For the fixed-$\lambda$, fixed-$\varepsilon$ family of §61, the $m+1$ simple-root equations have independent derivatives in the central ground $b$ and the $m$ low leaf grounds. At the zero-incidence analytic reference this is the nonzero central derivative times nonzero diagonal leaf derivatives; it persists at sufficiently small positive $\varepsilon$. Thus these grounds solve analytically in $x$ and the $n$ high grounds, giving a regular fixed-initial-spectrum manifold of dimension $n+1$. Formula (63.17) applies on each sufficiently small compact coordinate rectangle of this very manifold. Its sharp constant uses only allowed tangents; the ambient constant (63.18) is not automatically sharp after imposing spectral constraints.
+

@@ -1,0 +1,91 @@
+**Theorem 63.2 (One-age diagonal recovery and minimal scalar count).** For every fixed graph (63.1) and every $t>0$, the $N$ real readings
+
+$$
+d_t(g)=\bigl(K_g(t;v,v)\bigr)_{v\in V}
+\tag{63.4}
+$$
+
+identify every finite nonnegative ground vector $g$. On any compact ground box $C=\prod_v[\underline g_v,\overline g_v]\subset[0,\infty)^N$, put
+
+$$
+\kappa_C(t)=\min_{g\in C}\lambda_{\min}(K_g(t))>0,
+\qquad c_C=t\kappa_C(t)^2.
+\tag{63.5}
+$$
+
+Then the following global compact stability bound holds:
+
+$$
+\|g-h\|_2\le c_C^{-1}\|d_t(g)-d_t(h)\|_2\qquad(g,h\in C).
+\tag{63.6}
+$$
+
+No continuous real observation map with fewer than $N$ scalar coordinates can identify the unrestricted grounds on a nonempty open subset of $(0,\infty)^N$. Thus the scalar count in (63.4) is minimal for that parameter-identification task.
+
+*Proof.* For a real direction $h$, let $V_h=B\operatorname{diag}(h)B^*$. Bounded-perturbation differentiation gives the actual semigroup identity
+
+$$
+D_he^{-tA_g}=-\int_0^t e^{-(t-u)A_g}V_he^{-uA_g}\,du.
+\tag{63.7}
+$$
+
+For example, differentiate $e^{-(t-u)A_{g+\eta h}}e^{-uA_g}$ in $u$ on the common operator domain, integrate, extend by density, and divide the resulting difference identity by $\eta$. Bounded perturbation convergence gives (63.7). Iteration gives a norm-convergent Dyson expansion, bounded termwise by $t^j\|V_h\|^j/j!$ about a nonnegative generator, and hence the parameter smoothness used below. At boundary grounds these derivatives can be read in the bounded-perturbation extension to a neighbourhood.
+
+Real symmetry of $K_g$ now yields
+
+$$
+\begin{aligned}
+\partial_{g_w}K_g(t;v,v)
+ &=-\int_0^tK_g(t-u;v,w)K_g(u;w,v)\,du,\\
+\mathsf G_t(g)_{vw}
+ &:=\int_0^tK_g(t-u;v,w)K_g(u;v,w)\,du,\\
+Dd_t(g)&=-\mathsf G_t(g).
+\end{aligned}
+\tag{63.8}
+$$
+
+The sign and positivity needed here concern this integral, not a finite-network approximation. For $z\ne0$,
+
+$$
+z^*K_g(t)z=\|e^{-tA_g/2}Bz\|^2>0.
+\tag{63.9}
+$$
+
+Indeed $B$ is injective and the exponential has zero kernel by spectral calculus. Also $K_g(u)\succeq K_g(t)$ for $0\le u\le t$. If $C\succeq\alpha I$ and $D\succeq\beta I$ are positive definite matrices, the Schur product theorem gives
+
+$$
+C\circ D\succeq\alpha\operatorname{diag}(D)\succeq\alpha\beta I.
+\tag{63.10}
+$$
+
+The theorem follows directly by taking tensor products of Gram vectors; no entrywise sign assumption is needed. Applying (63.10) to $K_g(t-u)$ and $K_g(u)$ proves
+
+$$
+\mathsf G_t(g)\succeq t\lambda_{\min}(K_g(t))^2I\succ0.
+\tag{63.11}
+$$
+
+There is also a scalar potential for this Jacobian. The whole-space heat trace $Q_t(g)=\operatorname{Tr}e^{-tA_g}$ is finite: restricting the form to zero vertex values has codimension at most $N$ and leaves disjoint Dirichlet intervals, whose eigenvalues grow quadratically. Min–max gives the same growth after a finite shift of the counting function. In the trace differentiation, the perturbation in (63.7) is finite rank, giving uniformly bounded trace norms on the time simplex. Cyclicity therefore gives
+
+$$
+\partial_{g_v}Q_t(g)=-tK_g(t;v,v),\qquad
+\nabla^2Q_t(g)=t\mathsf G_t(g)\succ0.
+\tag{63.12}
+$$
+
+This whole-space scalar trace is an auxiliary potential; its value is not an additional measured input.
+
+For $v=g-h\ne0$, integrate (63.8) along the ground segment:
+
+$$
+-v\cdot(d_t(g)-d_t(h))
+ =\int_0^1v^*\mathsf G_t(h+av)v\,da>0.
+\tag{63.13}
+$$
+
+This proves global injectivity throughout the nonnegative orthant, including ungrounded points. Duhamel continuity and compactness make (63.5) positive. Equations (63.11)–(63.13), followed by Cauchy–Schwarz, prove (63.6).
+
+Finally, an injective continuous map from an open $U\subset\mathbb R^N$ into $\mathbb R^p$, $p<N$, padded by $N-p$ zeros, would contradict invariance of domain: its image in $\mathbb R^N$ would be open and contained in a proper linear subspace. $\square$
+
+Equality of the full all-vertex heat matrices at even one positive age implies equal diagonals, hence identical grounds, operators and boundary responses. The minimal count is a count of continuous real scalar coordinates, not a necessity of $N$ physical ports: cross responses or several ages can supply several coordinates per port. On a regular $d$-dimensional constrained chart the dimension argument gives only $d$. It alone says nothing about constancy of a specified scalar target on a partial-data fibre.
+

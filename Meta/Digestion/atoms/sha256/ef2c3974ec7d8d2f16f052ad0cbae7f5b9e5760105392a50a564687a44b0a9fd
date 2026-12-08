@@ -1,0 +1,23 @@
+### 63.1. Fixed physical model and the current-to-temperature correspondence
+
+Fix a finite connected labelled metric graph with $N$ vertices and positive edge lengths $\ell_e$, conductivities $c_e$, densities $\rho_e$, and dynamic vertex masses $m_v$. Loops retain both incidences. All these quantities, the graph and the named ports remain fixed. Only the finite Robin grounds $g\in[0,\infty)^N$ vary. Use exactly the Hilbert space and continuous-temperature form domain of (52.1):
+
+$$
+\begin{aligned}
+\mathcal H&=\bigoplus_e L^2((0,\ell_e),\rho_e\,dx)\oplus\mathbb R^V,\\
+\|u\|_{\mathcal H}^2&=\sum_e\int_0^{\ell_e}\rho_e|u_e|^2\,dx+\sum_vm_v|u_v|^2,\\
+q_g[u]&=\sum_e\int_0^{\ell_e}c_e|u_e'|^2\,dx+\sum_vg_v|u_v|^2.
+\end{aligned}
+\tag{63.1}
+$$
+
+The form domain consists of edgewise $H^1$ functions whose endpoint traces agree with their incident vertex coordinates. Let $A_g$ be its nonnegative self-adjoint generator. Write $b_v$ for the vector with vertex coordinate $1/m_v$ at $v$ and zero elsewhere, including on every edge, and let $B:\mathbb R^N\to\mathcal H$ have columns $b_v$. Thus $\langle b_v,u\rangle=u_v$, $\|b_v\|^2=1/m_v$, and
+
+$$
+A_g=A_0+B\operatorname{diag}(g)B^*,\qquad
+K_g(t)=B^*e^{-tA_g}B,\qquad K_g(0)=\operatorname{diag}(m_v^{-1}).
+\tag{63.2}
+$$
+
+Here $K_g(t;v,w)$ is the temperature at $v$ after a unit physical current impulse at $w$. These are unrenormalized physical units. Positive dynamic masses make $B$ bounded and injective; no distributional port on an edge-only $L^2$ space is being assumed. The ground term is a bounded finite-rank perturbation, so the form and operator domains are independent of $g$.
+
