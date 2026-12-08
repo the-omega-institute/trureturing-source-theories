@@ -846,3 +846,70 @@ Write each compressed source as a common main and active part plus $r(1-a)\tau_x
 For the particular physical degree-one projection in §919, the only retained tail environment vector is the active flag. The active reference block and its entire Petz factor survive unchanged. Each erased inactive source block has the same retained marginal, so all compressed sources are identical. The original and decoded residuals differ only in the inactive contribution, whose trace norm is $O(r)=o(\sqrt{\Delta_x})$. This exact compression meets the relative residual requirement while the stated multiple-copy lower bound applies. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 921. Relative compression with a degenerating main spectrum
+
+**Theorem 921.1 (A dimension bound independent of the main spectral floor).** Use the product main reference and source blocks of Theorem 916.1, with arbitrary faithful main environment state $D$ of rank $n$. Allow its positive eigenvalues to tend to zero without a uniform lower bound. Assume the actual source is block diagonal between the main and tail environments, with arbitrary supported tail of trace $r$. Keep both physical reference bridges, $r,s\to0$, $r/s\le K_0<\infty$, and the compact faithful retained source set. For each $j\ge1$ there is a reference-dependent environmental CPTP compression $\mathcal C$ and isometric environmental decoder $\mathcal J$ of compressed environment dimension at most $n+6nj+1$. They preserve both retained marginals and satisfy $\Delta'\le\Delta$. For every positive loss,
+$$
+ \frac{\|(A-R)-\mathcal J(A'-R')\|_1}{\sqrt\Delta}
+ \le C\left(j^{-1/2}+\sqrt{jr}\right),
+$$
+where $C$ depends only on a bound for $n$, on $K_0$ and on the retained source set. The loss and the least positive main eigenvalue may go to zero together. A saturated reference is allowed when the actual source is supported on it.
+
+*Proof.* Write $c=1-r$, $D_s=\operatorname{diag}(1,s)$, and $H=(1+s)B$. Remove both bridges to obtain $H_0=M\oplus N$ with $M=c D_s\otimes D$. Write $d_i$ for the eigenvalues of $D$. In the physical main basis the eigenvalues of $M$ are $m_i^H=c d_i$ and $m_i^L=cs d_i$, and let $v_i^H,v_i^L$ be the tail columns from the respective main basis vectors. The Petz factors below are written with output on the left, so their Gram states are given by multiplication by their adjoints on the right.
+
+Let $\bar B=H_0/(1+s)$ and let $\bar\Delta$ be the pinched-reference loss. Since the source is block diagonal, the logarithm compression inequality gives $\bar\Delta\le\Delta$. On the main block the actual source satisfies $A_M=cP_M\otimes D\ge p_* c I\otimes D$ for some fixed $p_*>0$, because $P_M=P+O(r)$ by the retained mass identity. The principal Schur resolvent term in §871, paired with this lower bound, gives
+$$
+ \Delta-\bar\Delta
+ \ge p_*\sum_{i,\nu\in\{H,L\}} c d_i\|v_i^\nu\|^2
+       \int_0^\infty\frac{d\xi}{(m_i^\nu+\xi)^2(\|N\|+\xi)} .
+$$
+Indeed the top inverse increment dominates the principal term and the tail increment is positive. There is no source cross pairing. On $0\le\xi\le m_i^\nu$ the contribution of one column is bounded below by $p_*c d_i\|v_i^\nu\|^2/[4 m_i^\nu(\|N\|+m_i^\nu)]$. Since $\|N\|\le (1+s)r=O(s)$, this proves
+$$
+ \|V_f/s\|_2^2+\|V_g\|_2^2\le C_1\Delta .
+$$
+The same estimate holds in the compressed chart. To treat a saturated reference one can use the fixed-data mixture with the pinched reference and pass to the supported entropy limit as in §914.
+
+The pinched loss decomposes as in §907 with source tail marginal $P_T=\operatorname{Tr}_{\rm env}(A_T)/r$. Its terms are $cD(P_M\Vert P)$, $rD(P_T\Vert P)$ and $r$ times the data processing loss of $(A_T/r,\bar B_T/r)$ with retained pair $(P_T,Q)$. The common environmental factor $D$ cancels in the main entropy calculation. Thus $\|A-\bar R\|_1\le C\sqrt{r\Delta}$ for the actual pinched Petz return $\bar R$. In fact the main part follows from $c(P_M-P)=-r(P_T-P)$ and Pinsker. On the tail use the ordinary amplitude estimate of §909 for the normalized tail pair, and then replace $P_T$ by $P$ in that tail Petz channel using trace-norm contractivity and Pinsker. The amplitude estimate applies also for a singular $P_T$ by support approximation. Put
+$$
+ G=\sqrt H\,D_s^{-1/2}\sqrt P,\qquad
+ \bar G=\sqrt{H_0}\,D_s^{-1/2}\sqrt P
+$$
+with all retained operators lifted. The ordinary amplitude estimate at both references and $\bar\Delta\le\Delta$ give $\|G-\bar G\|_2\le C\sqrt\Delta$. Neither fact uses a joint spectral floor.
+
+We describe the kept tail subspace. First include the two physical environmental components of the tail columns of $J^a E$, $1\le a\le j$, with the forward-only arrow $J$ of §918. This uses at most $2nj$ directions. For every main basis vector $e_i^\nu$ put $q_i^\nu(x)=m_i^\nu/(m_i^\nu+x)$. Also include the two environmental components of the tail projection of
+$$
+ (q_i^\nu(H))^b v_i^\nu,\qquad 0\le b\le j-1 .
+$$
+The input $v_i^\nu$ is here embedded as a tail column of $H$. This adds at most $4nj$ directions. Keep the entire main environment and compress the rest using the erasure flag and isometric decoder of §918. All retained marginals, the main blocks and the source block structure survive compression. Entropy data processing gives $\Delta'\le\Delta$. Denote by $\iota$ the corresponding inclusion of the decoded joint subspace. The included powers lift exactly from the compressed reference. For the rational powers, each step solves $(m_i^\nu+H)y=m_i^\nu x$. The source and solution columns are in the kept subspace, so projection gives the compressed equation and positivity gives uniqueness. The discarded flag is uncoupled and has zero component in these equations.
+
+The scale-adapted function for main columns is
+$$
+ \frac{\sqrt m}{\sqrt m+\sqrt x}=\varphi\!\left(\frac{m}{m+x}\right),
+ \qquad
+ \varphi(z)=\frac{\sqrt z}{\sqrt z+\sqrt{1-z}}.
+$$
+There are polynomials of degree at most $j-1$ approximating $\varphi$ uniformly on $[0,1]$ to error $C/j$. For example substitute $z=(1+\cos\theta)/2$. On $[0,\pi]$ the function is $\cos(\theta/2)/(\cos(\theta/2)+\sin(\theta/2))$. Its second derivative is bounded there, and the one-sided first derivatives are finite. The cosine coefficients are $O(k^{-2})$ by two integrations by parts. Truncation and the polynomial identity for $\cos(k\theta)$ give the estimate, including $j=1$ after adjusting the constant. The exact root identity
+$$
+  (\sqrt H-\sqrt{m_i^\nu})e_i^\nu
+   =(\sqrt H+\sqrt{m_i^\nu})^{-1}v_i^\nu
+$$
+and the rational column preservation now show that the original and decoded compressed main columns differ by at most $C\|v_i^\nu\|/(j\sqrt{m_i^\nu})$. A small $m_i^\nu$ is allowed in this estimate.
+
+For the trace residual, split the Petz factors by main and tail input columns. Both original tail factors for $B,\bar B$ have squared norm $r$, and the difference of their Gram states costs $O(\sqrt{r\Delta})$ by the amplitude bounds. On the main columns put $Z=G_M-\bar G_M$. The quadratic term $ZZ^*$ costs $O(\Delta)$, and the linear term is $Z\bar G_M^*$ plus its adjoint. Before multiplication by the retained $P$, its column weights are $\sqrt{c d_i}$ on main high and $\sqrt{c d_i/s}$ on main low. They come from $\bar G_M$ and $D_s^{-1/2}$, which commute with the environmental factor. Therefore the decoded difference of the two actual linear terms is bounded by
+$$
+ (C/j)(\|V_g\|_2+\|V_f/s\|_2)\le (C/j)\sqrt\Delta.
+$$
+Here the column factors cancel $\sqrt{m_i^\nu}$, and the trace norm costs only a bounded factor from the $2n$ main columns. The compressed baseline, tail and quadratic errors satisfy the same bounds with $\Delta'$ in place of $\Delta$. This proves a relative error of $C(j^{-1}+\sqrt r+\sqrt\Delta)$, including the case $\Delta'=0$ by the same nonnegative estimates.
+
+For larger loss we give an absolute bound for the very same compression. Removing the reverse bridge in $H$ leaves the direct sum of the main high block and the positive forward arrow. Positivity of the original reference gives the supported Schur bound
+$$
+ \operatorname{Tr} V_g^*(cD)^{-1}V_g\le sr
+$$
+by tracing on the physical low tail. Thus the Hilbert–Schmidt norm squared of the linear root perturbation about the reference without the reverse bridge is at most $2sr$. Each Sylvester denominator in row $i$ is at least $\sqrt{c d_i}$ because the other endpoint is in the forward-arrow block. The endpoint root estimate of §909 then gives a normalized Petz factor change $O(\sqrt r)$, independent of the main floor. Adding a scalar to both unnormalized references and taking its value to zero justifies the estimate at a singular arrow, since the same denominator lower bounds persist. The compressed pair satisfies the same estimate. The main forward-only low Petz columns before multiplication by $\sqrt P$ are exactly $\sqrt c\,\sqrt J E$. Thus the inverse main weight of the isometry cancels in its actual Gram factor. The high columns agree exactly. The ordinary square-root polynomial of §918 and the preserved $J$ columns give a Hilbert–Schmidt main-factor difference at most $C\sqrt n/j$. The forward-only tail factors each have norm $\sqrt r$. This yields an absolute decoded return error $C(\sqrt r+\sqrt n/j)$ and, in fact, root fidelity at least $1-C(r+n/j^2)$ by comparing the resulting purifications. The source error is $O(\sqrt r)$ by the success Kraus operator of §918. Divide the absolute residual error by $\sqrt\Delta$ when $\Delta\ge1/j$. When $\Delta<1/j$ use the relative error from the preceding calculation. With bounded $n$, these two estimates give the claimed formula. $\square$
+
+**Corollary 921.2 (Strict score excess at jointly degenerating loss and main spectrum).** In the bounded-rank, block-diagonal-source class of Theorem 921.1, fixed-dimensional physical environment compression transfers any fixed strict squared-score margin $q+\eta$ to a margin above $q+\eta/2$ for small $r,s$, uniformly in the least main eigenvalue and every positive loss.
+
+*Proof.* Choose $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. First choose a fixed degree making $Cj^{-1/2}<a/2$, then take $r$ small enough to have $C\sqrt{jr}<a/2$. Isometric decoding and the triangle inequality give a compressed residual at least $\|A-R\|_1-a\sqrt\Delta>0$. Hence $\Delta'>0$ by Petz equality. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,4 @@
+**Corollary 921.2 (Strict score excess at jointly degenerating loss and main spectrum).** In the bounded-rank, block-diagonal-source class of Theorem 921.1, fixed-dimensional physical environment compression transfers any fixed strict squared-score margin $q+\eta$ to a margin above $q+\eta/2$ for small $r,s$, uniformly in the least main eigenvalue and every positive loss.
+
+*Proof.* Choose $a>0$ with $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. First choose a fixed degree making $Cj^{-1/2}<a/2$, then take $r$ small enough to have $C\sqrt{jr}<a/2$. Isometric decoding and the triangle inequality give a compressed residual at least $\|A-R\|_1-a\sqrt\Delta>0$. Hence $\Delta'>0$ by Petz equality. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. $\square$
+
