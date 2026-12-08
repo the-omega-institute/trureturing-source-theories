@@ -1,0 +1,170 @@
+**Lemma 445.1 (floor-free logarithmic pinching from combined defects).**
+Fix a finite-dimensional Hilbert space, an orthogonal resolution
+$I=\sum_{j=0}^n\Pi_j$, and its pinching $\mathcal P$. Let $M\ge0$,
+$A_j=\Pi_jM\Pi_j$, $m_j=\operatorname{Tr}A_j$, and let $D_j$ be any
+density on $\operatorname{ran}\Pi_j$ for $j\ge1$, with no lower spectral
+bound. Zero projection ranges may be omitted. Choose
+$r+s=1$, $1/2\le r\le1-\epsilon$, $s\ge\epsilon>0$, and $u_j\ge0$.
+On each nonresidual range define
+
+$$
+\begin{aligned}
+W_j&=\Pi_jM^r\Pi_j,\\
+\mathcal B_{j,r}&=u_j^s[m_j^r-\operatorname{Tr}D_j^s A_j^r],\\
+\mathcal C_{j,r}&=u_j^s\operatorname{Tr}D_j^s(A_j^r-W_j),\\
+\Phi_r(x,y)&=(x^r-y^r)(x^s-y^s),\\
+t&=m_0+\sum_{j=1}^n
+ [\Phi_r(m_j,u_j)+\mathcal B_{j,r}+\mathcal C_{j,r}].
+\end{aligned}
+\tag{445.1}
+$$
+
+All these debts are nonnegative. Powers and products at zero have their
+continuous values. For fixed dimension and $\epsilon$, there is a constant
+$C$ such that
+
+$$
+\begin{aligned}
+\operatorname{Tr}M-\operatorname{Tr}M^r(\mathcal PM)^s&\le Ct,\\
+\operatorname{Tr}M-\operatorname{Tr}\sqrt M\sqrt{\mathcal PM}&\le Ct.
+\end{aligned}
+\tag{445.2}
+$$
+
+If $\operatorname{Tr}M\le C_0 b$ for $b>0$, then, with constants also
+depending on $C_0$,
+
+$$
+0\le D(M\Vert\mathcal PM)
+\le C F_b(t),\qquad
+F_b(t)=t[1+\log_+(b/t)],\quad F_b(0)=0.
+\tag{445.3}
+$$
+
+Here the relative entropy is for equal-trace, possibly subnormalized
+matrices and $\log_+x=\max(0,\log x)$. The case of one nonzero pinching
+range is trivial. The conclusion also holds if $t$ is enlarged by other
+nonnegative debts, in particular by the second original mixed-power debts.
+
+**Proof.** Compression concavity gives $0\le W_j\le A_j^r$.
+Schatten Hölder gives $\operatorname{Tr}D_j^s A_j^r\le m_j^r$;
+thus both $\mathcal B$ and $\mathcal C$ are nonnegative. Write
+$N_j=W_j^{1/r}$. Since $s/r\in[0,1]$, operator monotonicity gives
+
+$$
+A_j^s=(A_j^r)^{s/r}\ge W_j^{s/r},\qquad
+\operatorname{Tr}N_j\le\operatorname{Tr}A_j^sW_j\le m_j.
+\tag{445.4}
+$$
+
+The first trace inequality follows by multiplying the operator inequality
+by $W_j\ge0$ and taking trace. It does not assume that $A_j$ and $W_j$
+commute, and does not claim the generally unavailable inequality $N_j\le A_j$.
+Set $d_j=m_j-\operatorname{Tr}A_j^sW_j\in[0,m_j]$. Hölder and the tangent
+inequality for the concave function $x^r$, with $m_j>0$, imply
+
+$$
+\begin{aligned}
+\mathcal B_{j,r}+\mathcal C_{j,r}
+ &=u_j^s[m_j^r-\operatorname{Tr}D_j^sW_j]\\
+ &\ge u_j^s[m_j^r-(\operatorname{Tr}N_j)^r]\\
+ &\ge r(u_j/m_j)^s[m_j-\operatorname{Tr}N_j]
+ \ge r(u_j/m_j)^s d_j.
+\end{aligned}
+\tag{445.5}
+$$
+
+If $u_j\ge m_j/2$, the final coefficient is bounded below uniformly.
+If $u_j<m_j/2$, then
+
+$$
+\Phi_r(m_j,u_j)
+=m_j[1-(u_j/m_j)^r][1-(u_j/m_j)^s]
+\ge (1-2^{-\epsilon})^2m_j\ge(1-2^{-\epsilon})^2d_j.
+$$
+
+If $m_j=0$, positivity annihilates the range $\Pi_j$ and its offblocks,
+so $d_j=0$ without division. The residual $d_0$ is between zero and $m_0$.
+The block trace identity now proves the first line of (445.2):
+
+$$
+\operatorname{Tr}M-\operatorname{Tr}M^r(\mathcal PM)^s=\sum_{j=0}^n d_j.
+\tag{445.6}
+$$
+
+For positive scalars, continuity at zero and weighted AM–GM show
+
+$$
+rx+sy-x^ry^s\ge rs(\sqrt x-\sqrt y)^2.
+\tag{445.7}
+$$
+
+For example after setting $y=1$, the difference between the two sides
+is $(r\sqrt x+s)^2-x^r\ge0$. Expand $M$ and $\mathcal PM$ in their
+separate eigenbases and sum with squared overlap weights. Their traces
+are equal, so (445.7) gives
+
+$$
+\operatorname{Tr}M-\operatorname{Tr}M^r(\mathcal PM)^s
+\ge 2rs[\operatorname{Tr}M-\operatorname{Tr}\sqrt M\sqrt{\mathcal PM}].
+\tag{445.8}
+$$
+
+This proves the second line, with no reference density in the constant.
+
+Here is the entropy step, independently of (445.4)–(445.8). Suppose first
+that $\rho$ is a density and $\sigma=\mathcal P\rho$, with $m\ge2$
+nonzero pinching ranges. Let $\omega=e^{2\pi i/m}$ and
+$U_z=\sum_{j=0}^{m-1}\omega^{zj}\Pi_j$. Then
+$\sigma=m^{-1}\sum_z U_z\rho U_z^*$ exactly. Purify
+$\rho_z=U_z\rho U_z^*$ by the unit vectors
+$\psi_z=\operatorname{vec}\sqrt{\rho_z}$ and put
+$\phi=\operatorname{vec}\sqrt\sigma$. Since every $U_z$ commutes with
+$\sigma$, every overlap is the same real number
+
+$$
+\langle\phi,\psi_z\rangle
+=q:=\operatorname{Tr}\sqrt\rho\sqrt\sigma\in[0,1].
+$$
+
+The average $\Omega=m^{-1}\sum_z|\psi_z\rangle\langle\psi_z|$ has rank
+at most $m$ and largest eigenvalue at least
+$\langle\phi,\Omega\phi\rangle=q^2$. Partial trace and Holevo data
+processing give
+
+$$
+D(\rho\Vert\sigma)=S(\sigma)-S(\rho)
+\le S(\Omega).
+\tag{445.9}
+$$
+
+Indeed the input pure-state ensemble has Holevo information $S(\Omega)$;
+the output ensemble consists of the $\rho_z$, all with entropy $S(\rho)$
+and average $\sigma$. If $\delta=1-q^2\le1-1/m$, the maximal entropy
+with this largest-eigenvalue bound and rank at most $m$ is at most
+$h_2(\delta)+\delta\log(m-1)$. For larger $\delta$ use $\log m$.
+Both branches imply
+
+$$
+D(\rho\Vert\mathcal P\rho)
+\le C_m(1-q)[1+\log_+(1/(1-q))].
+\tag{445.10}
+$$
+
+For subnormalized $M$ let $v=\operatorname{Tr}M$. If $v=0$ then $M=0$.
+Otherwise set $\rho=M/v$ and $\sigma=\mathcal PM/v$. Equal traces cancel
+the scalar logarithm exactly:
+
+$$
+D(M\Vert\mathcal PM)
+=vD(\rho\Vert\sigma),\qquad
+v(1-q)=\operatorname{Tr}M-\operatorname{Tr}\sqrt M\sqrt{\mathcal PM}.
+\tag{445.11}
+$$
+
+Thus (445.10) is at most
+$C d[1+\log_+(v/d)]$, where $d=v(1-q)$. Using $v\le C_0b$ and
+$d\le Ct$ proves (445.3): the function $x[1+\log_+(b/x)]$ is
+nondecreasing on $[0,\infty)$, and constant factors in its arguments
+are absorbed into $C$. It is continuous at zero. $\square$
+
