@@ -1,0 +1,36 @@
+### 65.4. Positive physical intervals and an absolutely convergent Bromwich limit
+
+Attach the $n$ unit leaves $cw_j$ with conductivity and density
+$\varepsilon>0$ to the core. Choose disjoint open intervals about
+the nodes $h_j^0$, with closures in $(1,2)$, and let $Q$ be their
+product. Superscripts $\varepsilon$ denote responses on this actual
+physical graph. The leaf diagonal and coupling in (65.7) are
+
+$$
+C_j(s)=s+h_j+\varepsilon H_1(s),\qquad
+N^\varepsilon(s;c,w_j)=-\varepsilon J_1(s);
+\tag{65.18}
+$$
+
+the hub acquires $n\varepsilon H_1(s)$ on its diagonal.
+For fixed $\varepsilon>0$ ground variation is a bounded perturbation
+on one fixed Hilbert space. Duhamel differentiation and resolvent
+differentiation give
+
+$$
+\begin{aligned}
+\partial_{h_j}K_h^\varepsilon(t;v_r,v_q)
+ &=-\int_0^tK_h^\varepsilon(t-u;v_r,w_j)
+                   K_h^\varepsilon(u;w_j,v_q)\,du,\\
+\partial_{h_j}Z_h^\varepsilon(s;v_r,v_q)
+ &=-Z_h^\varepsilon(s;v_r,w_j)Z_h^\varepsilon(s;w_j,v_q).
+\end{aligned}
+\tag{65.19}
+$$
+
+These follow from the bounded rank-one ground operator
+$b_{w_j}\langle b_{w_j},\cdot\rangle$. Iterating the bounded
+perturbation formula gives locally convergent Dyson terms bounded
+by $(t\|V\|)^k/k!$, and hence real analytic dependence on $h$.
+This analyticity assertion concerns fixed positive $\varepsilon$.
+

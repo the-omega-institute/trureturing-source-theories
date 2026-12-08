@@ -1,0 +1,58 @@
+**Theorem 65.1 (Full finite heat matrices with a changing named impedance).**
+For every $p,m\ge1$, every list of distinct ages
+$t_1,\ldots,t_m>0$, every named port index $r_\star\in\{1,\ldots,p\}$
+and every shift $s_\star\ge0$, there exist a single positive physical
+tree $\mathcal G$, a base vector $h^0\in(1,2)^n$, and $\eta>0$,
+where
+
+$$
+d_p=\frac{p(p+1)}2,\qquad M=md_p,\qquad n=M+1,
+\tag{65.3}
+$$
+
+with the following properties. The tree has a hub $c$, observed
+degree-one vertices $v_1,\ldots,v_p$, and hidden degree-one vertices
+$w_1,\ldots,w_n$. Its edges $cv_r$ have length $L_r=3^{r-1}$ and
+conductivity and density one. Its edges $cw_j$ have length one
+and conductivity and density equal to one fixed number
+$\varepsilon>0$. Every vertex mass is one. Every core ground,
+at $c,v_1,\ldots,v_p$, is one. Only the hidden grounds
+$h_j=g_{w_j}$ vary.
+There is a real analytic curve
+$h:(-\eta,\eta)\to(1,2)^n$, with $h(0)=h^0$, such that
+
+$$
+\begin{aligned}
+K_{h(z)}(t_i)\big|_{P\times P}
+ &=K_{h^0}(t_i)\big|_{P\times P}
+ &&(i=1,\ldots,m),\\
+Z_{h(z)}(s_\star;v_{r_\star},v_{r_\star})
+ &=Z_{h^0}(s_\star;v_{r_\star},v_{r_\star})+z,
+ &&|z|<\eta,
+\end{aligned}
+\qquad P=\{v_1,\ldots,v_p\}.
+\tag{65.4}
+$$
+
+The upper-triangle heat map $F:(1,2)^n\to\mathbb R^M$ has rank $M$
+near $h^0$, and the joint map $(F,q)$, with
+$q(h)=Z_h(s_\star;v_{r_\star},v_{r_\star})$, has an invertible
+Jacobian there. Shrinking $\eta$ keeps the curve in that neighborhood.
+The topology, labels, lengths, conductivities, densities, dynamic
+masses, core grounds and port set are literally identical along the
+curve. All grounds remain finite and positive, and the total physical
+heat capacity is the fixed number
+
+$$
+p+1+n+\sum_{r=1}^pL_r+n\varepsilon .
+\tag{65.5}
+$$
+
+The quantifiers are
+$\forall(p,m,\mathbf t,r_\star,s_\star)\ \exists(\mathcal G,h^0,\eta,h)$.
+In particular $\varepsilon$ and the base grounds may depend on the
+design. The theorem does not assert the alias for every preassigned
+graph or for every age list on a single graph chosen in advance.
+
+We prove the theorem in §§65.2–65.5.
+

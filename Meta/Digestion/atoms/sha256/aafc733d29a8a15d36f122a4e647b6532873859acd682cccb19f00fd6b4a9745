@@ -1,0 +1,17 @@
+### 65.3. Independent heat rows together with the prescribed target
+
+Relabel the ages so $0<t_1<\cdots<t_m$, and keep the notation (65.3).
+For a scalar hidden ground $h>0$ define
+
+$$
+\begin{aligned}
+f_{i,rq}(h)&=\int_0^{t_i}(t_i-u)e^{-h(t_i-u)}a_{rq}(u)\,du,\\
+\psi(h)&=\frac{A_{r_\star r_\star}(s_\star)}{(s_\star+h)^2}.
+\end{aligned}
+\tag{65.15}
+$$
+
+The first line is the inverse Laplace-in-$s$ transform of
+$A_{rq}(s)/(s+h)^2$ at $t_i$. It defines an entire function of $h$
+by integration over a finite interval.
+

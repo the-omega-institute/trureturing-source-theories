@@ -1,0 +1,12 @@
+## 65. Full finite partial-port heat aliases and complementary fixed-interval recovery
+
+This section extends the existential one-port result of §64 to every
+prescribed finite full $p\times p$ heat experiment, with a prescribed
+named-port impedance target. The new ingredient is independence of
+distributed-edge derivative rows, proved using distinct travel lengths
+and an absolutely convergent Bromwich integral. The graph is selected
+after the finite experimental design and then kept fixed. Theorem 65.7
+also proves local two-age recovery on an already fixed interval.
+These results refine the unresolved quantifiers in §63.7 without
+changing Theorems 63.2, 63.6 or 64.1.
+

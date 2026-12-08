@@ -1,0 +1,38 @@
+### 65.1. Physical normalization and the exact alias statement
+
+Use the dynamic-mass model of (63.1)–(63.3). For a finite connected
+labelled compact metric graph with positive lengths $\ell_e$,
+conductivities $c_e$, densities $\rho_e$ and vertex masses $m_v$, set
+
+$$
+\begin{aligned}
+\mathcal H&=\bigoplus_eL^2((0,\ell_e),\rho_e\,dx)\oplus\mathbb R^V,\\
+\|u\|_{\mathcal H}^2
+ &=\sum_e\int_0^{\ell_e}\rho_e|u_e|^2\,dx+\sum_vm_v|u_v|^2,\\
+\mathfrak q_g[u]
+ &=\sum_e\int_0^{\ell_e}c_e|u'_e|^2\,dx+\sum_vg_v|u_v|^2 .
+\end{aligned}
+\tag{65.1}
+$$
+
+The form domain comprises edgewise $H^1$ functions whose traces at
+each vertex equal that vertex coordinate. Write $A_g$ for its
+nonnegative self-adjoint generator, and $b_v$ for the vector with
+vertex coordinate $1/m_v$ at $v$ and zero elsewhere. In physical,
+unrenormalized current-to-temperature units,
+
+$$
+\begin{aligned}
+K_g(t;v,w)&=\langle b_v,e^{-tA_g}b_w\rangle,\\
+Z_g(s;v,w)&=\langle b_v,(A_g+s)^{-1}b_w\rangle
+           =\int_0^\infty e^{-st}K_g(t;v,w)\,dt .
+\end{aligned}
+\tag{65.2}
+$$
+
+The integral holds for $\operatorname{Re}s>0$, and at $s=0$ when
+there is a positive spectral gap. The finite vertex matrix used below
+is an exact frequency-domain elimination of the interval equations;
+its inverse is $Z_g(s)$, not a finite-dimensional heat semigroup.
+Every interval mode remains present in $K_g$.
+

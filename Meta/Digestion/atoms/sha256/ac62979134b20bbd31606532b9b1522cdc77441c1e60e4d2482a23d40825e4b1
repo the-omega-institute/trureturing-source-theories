@@ -1,0 +1,81 @@
+**Lemma 65.2 (Independence on every initial time interval).**
+There exist continuous integrable causal kernels $a_{rq}$ with
+Laplace transforms $A_{rq}$. For every $\delta>0$, their restrictions
+to $(0,\delta)$ are linearly independent, including modulo
+almost-everywhere equality.
+
+*Proof.* First realize $J_1$ by the actual interval heat equation.
+Its inverse kernel is
+
+$$
+\begin{aligned}
+j(t)&=2\pi^2\sum_{k=1}^\infty(-1)^{k+1}k^2e^{-\pi^2k^2t}\\
+&=\sum_{\ell=0}^\infty
+\left(\frac{(2\ell+1)^2}{2\sqrt\pi\,t^{5/2}}
+             -\frac1{\sqrt\pi\,t^{3/2}}\right)
+                    e^{-(2\ell+1)^2/(4t)},\qquad t>0 .
+\end{aligned}
+\tag{65.11}
+$$
+
+The first line follows by differentiating the unit-interval Dirichlet
+heat kernel
+$2\sum_{k\ge1}\sin(k\pi x)\sin(k\pi y)e^{-\pi^2k^2t}$
+at $y=0$, then taking the opposite-end outward flux
+$-\partial_x$ at $x=1$. This is the response to boundary temperature
+at one end, observed as outward heat flux at the other.
+The interval image formula gives the second line. Equivalently,
+expand
+$J_1(s)=2\sqrt s\sum_{\ell\ge0}e^{-(2\ell+1)\sqrt s}$
+and differentiate in $a$ the elementary transform pair
+
+$$
+\mathcal L^{-1}[e^{-a\sqrt s}](t)
+  =\frac{a}{2\sqrt\pi\,t^{3/2}}e^{-a^2/(4t)} .
+\tag{65.12}
+$$
+
+Both series in (65.11) converge locally normally for $t>0$.
+The image series is
+$O(t^{-5/2}e^{-1/(4t)})$ near zero, whereas the eigenfunction
+series decays exponentially at infinity. Thus $j$ extends
+continuously by $j(0)=0$ and belongs to $L^1\cap L^\infty$.
+Its Laplace transform is $J_1$: for a smooth causal boundary
+temperature, Laplace transformation of the interval heat equation
+solves $-u''+su=0$, $u(0)=1$, $u(1)=0$, whose opposite-end
+flux is $\sqrt s/\sinh\sqrt s$. The kernel representation gives
+the same transfer. This argument avoids termwise integration of
+the alternating eigenfunction series at zero.
+
+Put $R_r(t)=K_C(t;v_r,c)$. The core form has compact embedding
+and zero kernel: zero gradient energy gives a common constant,
+and its positive vertex grounds force that constant to vanish.
+Hence $A_C\succeq\alpha I$ for some $\alpha>0$. Unit-mass
+vertex vectors have norm one, so $|R_r(t)|\le e^{-\alpha t}$.
+Each $R_r$ is bounded, continuous and integrable. Define causal
+convolution by $(f*g)(t)=\int_0^tf(t-u)g(u)\,du$, and set
+
+$$
+a_{rq}=j*j*R_r*R_q .
+\tag{65.13}
+$$
+
+These are continuous integrable kernels, and convolution and (65.2)
+give $\mathcal L a_{rq}=A_{rq}$.
+
+Suppose $a=\sum_{r\le q}\gamma_{rq}a_{rq}$ vanishes almost everywhere
+on $(0,\delta)$. For real $s>0$,
+
+$$
+\left|\sum_{r\le q}\gamma_{rq}A_{rq}(s)\right|
+ \le e^{-\delta s}\|a\|_1 .
+\tag{65.14}
+$$
+
+If any coefficient is nonzero, take its unique smallest $D_{rq}$.
+Divide the sum by $16s^{-2}e^{-D_{rq}\sqrt s}$ and use (65.10).
+Its limit is that nonzero coefficient. The bound (65.14), divided
+by the same quantity, tends to zero, a contradiction. This proves
+short-support independence directly from exact distributed-edge
+travel lengths. $\square$
+

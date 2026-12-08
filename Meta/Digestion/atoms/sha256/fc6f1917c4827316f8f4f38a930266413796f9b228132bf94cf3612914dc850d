@@ -1,0 +1,91 @@
+### 65.5. Proof of the exact fiber and its fixed-coefficient properties
+
+*Proof of Theorem 65.1.* On the positive graph just constructed set
+
+$$
+\begin{aligned}
+F_\varepsilon(h)
+  &=\bigl(K_h^\varepsilon(t_i;v_r,v_q)\bigr)_{i,\ r\le q}
+       \in\mathbb R^M,\\
+q_\varepsilon(h)
+  &=Z_h^\varepsilon(s_\star;v_{r_\star},v_{r_\star}),\\
+\Phi_\varepsilon(h)&=(F_\varepsilon(h),q_\varepsilon(h))
+       \in\mathbb R^n .
+\end{aligned}
+\tag{65.27}
+$$
+
+At $h^0$, Lemma 65.4 gives
+$\varepsilon^{-2}D\Phi_\varepsilon(h^0)\to-E$.
+Thus
+
+$$
+\varepsilon^{-2n}\det D\Phi_\varepsilon(h^0)
+                    \longrightarrow\det(-E)\ne0.
+\tag{65.28}
+$$
+
+There is $\varepsilon_0>0$ such that this determinant is nonzero
+for every $0<\varepsilon<\varepsilon_0$. Reduce $\varepsilon_0$
+below $1/2$, select one such positive $\varepsilon$, and freeze
+every edge and mass coefficient from this point onward.
+For this fixed physical graph, (65.19) gives real analyticity in
+$h$. The impedance is analytic as well, including DC on the
+positive box. The analytic inverse function theorem supplies a
+local inverse of $\Phi_\varepsilon$ about $h^0$. Define
+
+$$
+h(z)=\Phi_\varepsilon^{-1}
+       \bigl(F_\varepsilon(h^0),q_\varepsilon(h^0)+z\bigr).
+\tag{65.29}
+$$
+
+For sufficiently small $\eta>0$ this remains in $Q$.
+It satisfies (65.4), and its target derivative with respect to
+$z$ is exactly one. Invertibility persists on a neighborhood,
+where the first $M$ rows remain independent. Symmetry of the
+physical heat matrix means that fixing its upper triangle fixes
+every one of its $p^2$ entries. Counting all unit vertex masses
+and the distributed edge densities gives (65.5). $\square$
+
+The proof also describes a convergent local implicit construction.
+Let $J_0=D\Phi_\varepsilon(h^0)$ and choose a closed ball
+$\overline B_R(h^0)\subset Q$ such that
+$\|I-J_0^{-1}D\Phi_\varepsilon(h)\|\le1/2$ on the ball.
+For $|z|\|J_0^{-1}e_n\|\le R/2$, the map
+
+$$
+T_z(h)=h-J_0^{-1}
+  \left[\Phi_\varepsilon(h)-
+       \bigl(F_\varepsilon(h^0),q_\varepsilon(h^0)+z\bigr)\right]
+\tag{65.30}
+$$
+
+maps the ball into itself and contracts by at most $1/2$.
+Its iterates converge to (65.29). Neither this description nor
+the rational-node existence proof reports a numerically certified
+$\varepsilon$, determinant or radius. Such constants can be
+small for an ill-conditioned design.
+
+This alias is not explained by a relabelling. The observed arms
+have distinct lengths; the hidden edge coefficients differ from
+the observed ones because $\varepsilon<1/2$. The base hidden
+grounds are distinct and their node intervals disjoint, ruling
+out a nonidentity hidden-leaf permutation within this local curve.
+More directly, every port-preserving physical equivalence preserves
+the named impedance, whereas (65.4) changes it for $z\ne0$.
+
+The tree has ordinary cycle rank zero throughout. Every ground
+remains positive, so neither ground-support count nor the grounded
+flux index changes. In contrast to a ground-count discontinuity,
+the ambiguity here changes a continuous physical impedance.
+Nor do the complete observed heat curves agree: integrating
+their named self-entry against $e^{-s_\star t}$ would contradict
+the target difference. At zero shift the fixed positive gap
+justifies the same argument. For $p=1$ the construction has
+$m+1$ variable hidden grounds and $m+3$ vertices, with its
+observed degree-one port joined to the hub by a unit core edge.
+Section 64 uses a different one-port star, observed at its center;
+neither one-port construction is identified with the constrained
+calibrated curve of §63.5.
+

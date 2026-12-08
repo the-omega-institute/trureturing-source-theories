@@ -1,0 +1,113 @@
+**Lemma 65.4 (Continuum derivative limit).** For every $h\in Q$,
+every prescribed age and every $r\le q$,
+
+$$
+\begin{aligned}
+\varepsilon^{-2}\partial_{h_j}
+ K_h^\varepsilon(t_i;v_r,v_q)&\longrightarrow-f_{i,rq}(h_j),\\
+\varepsilon^{-2}\partial_{h_j}
+ Z_h^\varepsilon(s_\star;v_{r_\star},v_{r_\star})
+ &\longrightarrow-\psi(h_j)
+\end{aligned}
+\qquad(\varepsilon\downarrow0).
+\tag{65.20}
+$$
+
+The first limit is an inversion of the actual interval PDE
+resolvent. No analyticity of the full operator through zero edge
+density is assumed.
+
+*Proof.* The leaf row of the exact inverse gives
+
+$$
+\begin{aligned}
+Z_h^\varepsilon(s;v_r,w_j)
+ &=\frac{\varepsilon J_1(s)Z_h^\varepsilon(s;v_r,c)}{C_j(s)},\\
+G^\varepsilon_{rq,j}(s,h)
+ &:=\varepsilon^{-2}\partial_{h_j}Z_h^\varepsilon(s;v_r,v_q)\\
+ &=-\frac{J_1(s)^2Z_h^\varepsilon(s;v_r,c)
+                     Z_h^\varepsilon(s;v_q,c)}{C_j(s)^2}.
+\end{aligned}
+\tag{65.21}
+$$
+
+For each $\operatorname{Re}s>0$, the finite matrix
+$N_h^\varepsilon(s)$ tends to
+$N_C(s)\oplus\operatorname{diag}(s+h_j)$, an invertible matrix.
+Consequently
+
+$$
+G^\varepsilon_{rq,j}(s,h)\longrightarrow
+                  -\frac{A_{rq}(s)}{(s+h_j)^2}.
+\tag{65.22}
+$$
+
+To justify inversion, fix $\sigma>0$ and
+$h_{\min}=\min_{\overline Q,j}h_j>0$. The energy identity (65.8)
+implies, uniformly for $h\in\overline Q$ and $\varepsilon>0$,
+
+$$
+|Z_h^\varepsilon(\sigma+i\tau;v_r,c)|\le\sigma^{-1},\qquad
+|C_j(\sigma+i\tau)|\ge\sigma+h_{\min}.
+\tag{65.23}
+$$
+
+For large $|\tau|$ the exact interval transfer satisfies
+
+$$
+|J_1(\sigma+i\tau)|
+ \le C_\sigma|\sigma+i\tau|^{1/2}
+             e^{-\operatorname{Re}\sqrt{\sigma+i\tau}},
+\qquad
+\operatorname{Re}\sqrt{\sigma+i\tau}\asymp\sqrt{|\tau|}.
+\tag{65.24}
+$$
+
+On bounded $\tau$ it is continuous. In particular
+$|J_1(\sigma+i\tau)|^2\in L^1(d\tau)$, and
+
+$$
+|G^\varepsilon_{rq,j}(\sigma+i\tau,h)|
+ \le \frac{|J_1(\sigma+i\tau)|^2}
+              {\sigma^2(\sigma+h_{\min})^2}.
+\tag{65.25}
+$$
+
+For each positive $\varepsilon$, the first line of (65.19) is a
+continuous time function of absolute value at most $t$, since
+every vertex vector has norm one and the semigroup is contractive.
+Its causal extension multiplied by $e^{-\sigma t}$ is integrable;
+its Fourier transform is the corresponding resolvent derivative.
+After scaling by $\varepsilon^{-2}$, that transform is exactly
+$G^\varepsilon_{rq,j}$, integrable by (65.25).
+Fourier inversion at every positive time therefore gives the
+genuine, absolutely convergent Bromwich formula
+
+$$
+\varepsilon^{-2}\partial_{h_j}K_h^\varepsilon(t;v_r,v_q)
+ =\frac{e^{\sigma t}}{2\pi}
+    \int_{\mathbb R}e^{i\tau t}
+                  G^\varepsilon_{rq,j}(\sigma+i\tau,h)\,d\tau .
+\tag{65.26}
+$$
+
+The limit transform in (65.22) is the Laplace transform of
+$-a_{rq}*(t e^{-h_jt})$, a continuous integrable causal function,
+and satisfies the same integrable-line bound. Dominated convergence
+in (65.26) proves the first line of (65.20), with (65.15)
+identifying its value. This step retains the complete interval
+transfer $J_1$ and all the physical heat modes.
+
+For $s_\star>0$, the target limit follows directly from
+(65.21)–(65.22) at the real point $s_\star$. At $s_\star=0$,
+every ground in the node box is at least one and every edge
+conormal matrix is positive semidefinite, so
+$N_h^\varepsilon(0)\succeq I$. Its limit is
+$N_C(0)\oplus\operatorname{diag}(h_j)\succeq I$.
+Finite-matrix inversion is continuous there, proving the DC limit.
+For each fixed positive $\varepsilon$, compactness of the physical
+form embedding and the positive grounds also give a positive gap,
+so this DC inverse is the actual impedance in (65.2).
+The zero-density matrix has been used only as a limiting calculation;
+it is never a physical member of the alias family. $\square$
+

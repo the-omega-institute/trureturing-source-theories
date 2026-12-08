@@ -1,0 +1,124 @@
+**Theorem 65.7 (Two-age recovery with a discrete exceptional set).**
+Fix a physical unit interval with conductivity and density one,
+unit dynamic masses at its two endpoints, positive base grounds
+$(a,b)$, and the proper port subset consisting of the left endpoint.
+For any fixed $t_1>0$, there is a discrete exceptional set
+$\mathcal E_{a,b,t_1}\subset(t_1,\infty)$ such that, for each
+$t_2\notin\mathcal E_{a,b,t_1}$, the map
+
+$$
+F(a',b')=
+\bigl(K_{a',b'}(t_1;1,1),K_{a',b'}(t_2;1,1)\bigr)
+\tag{65.32}
+$$
+
+has an analytic local inverse at $(a,b)$. It has a Lipschitz inverse
+on a sufficiently small closed positive ground ball. In particular,
+finite partial-port heat data can recover all grounds locally on a
+preassigned graph of this same physical model.
+
+*Proof.* At the fixed base pair write
+
+$$
+\mathbf d(t)=
+\bigl(\partial_a K_{a,b}(t;1,1),
+      \partial_b K_{a,b}(t;1,1)\bigr).
+\tag{65.33}
+$$
+
+Both components are real analytic for $t>0$. To see this without
+assuming a finite-mode expansion, write the bounded-perturbation
+derivative with complex time $\operatorname{Re}t>0$ as
+$-t\int_0^1e^{-(1-\theta)tA}V e^{-\theta tA}\,d\theta$,
+paired with the endpoint vectors. Holomorphy of the self-adjoint
+heat semigroup on the right half-plane and its local uniform norm
+bound give a dominated holomorphic integral, equal on the positive
+axis to (65.19). The first component of $\mathbf d(t)$ is strictly
+negative: its negative is the integral of two strictly positive
+diagonal heat pairings. Such pairings are positive by the spectral
+theorem for a nonzero endpoint vector.
+
+The exact current matrix of this already fixed interval is
+
+$$
+N(s)=
+\begin{pmatrix}
+s+a+H_1(s)&-J_1(s)\\
+-J_1(s)&s+b+H_1(s)
+\end{pmatrix}.
+\tag{65.34}
+$$
+
+If a fixed vector $(\gamma_1,\gamma_2)$ annihilated
+$\mathbf d(t)$ for every $t>0$, Laplace transformation of (65.19)
+would give, for every real $s>0$,
+
+$$
+\begin{aligned}
+\gamma_1Z_{11}(s)^2+\gamma_2Z_{12}(s)^2&=0,\\
+\gamma_1+\gamma_2
+ \left(\frac{J_1(s)}{s+b+H_1(s)}\right)^2&=0.
+\end{aligned}
+\tag{65.35}
+$$
+
+Here $Z_{11}>0$ and the displayed ratio is strictly positive.
+It tends to zero as $s\to\infty$. Taking that limit gives
+$\gamma_1=0$, and any finite positive $s$ gives $\gamma_2=0$.
+Thus the row vectors $\mathbf d(t)$ span $\mathbb R^2$.
+
+For the specified $t_1$, the real analytic function
+$\Delta(t)=\det[\mathbf d(t_1);\mathbf d(t)]$ cannot vanish
+identically on $(t_1,\infty)$. If it did, analytic continuation
+would make it zero for all $t>0$, contradicting the spanning result
+and $\mathbf d(t_1)\ne0$. Its zeros in $(t_1,\infty)$ form a
+discrete set. Outside it, the two-by-two data Jacobian is invertible.
+Parameter analyticity from bounded ground perturbations then proves
+the analytic inverse assertion.
+
+For the quantitative statement put $J=DF(a,b)$ and
+$\sigma_{\min}=\sigma_{\min}(J)>0$. Choose a small convex closed
+ball $B$ centered at $(a,b)$, lying in the positive orthant, such
+that $\|DF(u)-J\|\le\sigma_{\min}/2$ for $u\in B$.
+Integrating $DF$ along the segment between $u,v\in B$ and subtracting
+the frozen linear map $J(u-v)$ gives
+
+$$
+\|F(u)-F(v)\|\ge\frac{\sigma_{\min}}2\|u-v\| .
+\tag{65.36}
+$$
+
+The frozen-J Newton map is a contraction for data sufficiently near
+$F(a,b)$, so it also supplies a convergent local recovery procedure.
+For any smooth physical impedance $q$ on $B$, put
+$L=\sup_B\|Dq\|<\infty$. Then
+
+$$
+|q(u)-q(v)|
+ \le\frac{2L}{\sigma_{\min}}\|F(u)-F(v)\|.
+\tag{65.37}
+$$
+
+In the bounded-noise experiment $y=F(u)+e$, $\|e\|\le\delta$,
+let $\widehat u$ minimize $\|F(v)-y\|$ on $B$. Such a minimizer
+exists by compactness and its residual is at most $\delta$.
+Equations (65.36)–(65.37) yield
+
+$$
+\|\widehat u-u\|\le\frac{4\delta}{\sigma_{\min}},
+\qquad
+|q(\widehat u)-q(u)|\le\frac{4L\delta}{\sigma_{\min}} .
+\tag{65.38}
+$$
+
+These are bounds on this fixed physical interval, with both grounds
+as unknowns and no graph degeneration. $\square$
+
+The exceptional set depends on the base pair and the first age.
+The theorem neither guarantees every prescribed second age nor
+gives a uniform inverse constant near an exceptional age. It is a
+local result, not global recovery on the full positive quadrant.
+It nevertheless excludes a blanket assertion of target-changing
+aliases for every proper port subset on every already fixed graph
+and every finite distinct-age design.
+

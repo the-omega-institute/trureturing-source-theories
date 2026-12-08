@@ -1,0 +1,42 @@
+### 65.10. Sources, attribution, and verification boundary
+
+The owner-designated mathematical source is *Finite partial-port
+heat aliases with a changed named impedance*, 9 December 2026,
+<code>normal-channel-and-partial-port-20261209/heat/runner/6b18564288fd0c2952a0ba5a/attempt-1/proof.txt</code>,
+SHA-256
+<code>48fc1f995db8c995339a04f6e5846ebd3ec2953e8870d3cbdaa0e9e3ce88793e</code>.
+Its §§2–5 supply the distributed-edge multiport construction and
+joint independence; its §9 supplies the fixed-interval recovery.
+The construction and those results are attributed to that source,
+not to the publication editor. This continuation independently
+checks their analytic arguments and makes the inversion formula,
+first-order qualification and scope explicit.
+
+The original manuscript at Theory pin
+<code>2a7dc0efbbdac101344b051f97e7da7bd1f851d3</code> has Git blob
+<code>191b7473e07b721e13fe78231c002a99fa8aefaa</code> and SHA-256
+<code>c17a1c6a26aea5e565fbaaa0d97427b1b25fd9f6192af533211d37a90dfa5b3a</code>.
+Section 63 supplies the dynamic-mass physical normalization,
+bounded ground derivatives and existing recovery boundaries.
+Section 64 was checked separately at the full merged commit
+<code>c336e667e393eeeb36774a72297f92e44f579c3c</code>. It proves a
+one-port existential alias, with its own finite-star rank argument
+and positive-density transfer. The present short-support and
+Bromwich argument establishes the additional multiport result;
+it does not retrospectively change §64's proof or quantifiers.
+The separate <code>source-evidence.json</code> records exact blob and
+byte hashes, including the merged antecedent and local template.
+
+The following source distinctions were checked against the retained
+originals and pinned repository sources:
+
+| Source and version | Exact role and limits |
+| --- | --- |
+| This volume, Theorem 65.1 and Lemmas 65.2–65.4 | <code>repo-derived</code>: the actual full-matrix finite-design alias, with all physical coefficients except the designated hidden Robin grounds fixed on the fiber. The proof is given here; no external priority claim is made. |
+| This volume, Corollary 65.5, Proposition 65.6 and Theorem 65.7 | <code>repo-derived</code>: finite-list two-input consequence, qualified regular-fiber criterion and complementary fixed-interval recovery. Elementary inverse-function, constant-rank, Laplace-uniqueness and Fourier-inversion tools are standard. |
+| [Zayn Blore, bounded-perturbation source](https://github.com/zblore/csd-lean4/blob/ca3edfd7a5576d6c4e188501f9abb7c3f38ccd7f/CsdLean4/Mathlib/Analysis/Semigroup/BoundedPerturbation.lean), commit <code>ca3edfd7a5576d6c4e188501f9abb7c3f38ccd7f</code>; main <code>D5/S3/Quantum/Analysis/DysonPhillipsPerturbation.lean</code> at <code>1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7</code> | <code>literature-attested</code> bounded-perturbation context: a strongly continuous contraction semigroup and a bounded perturbation, with factorial Dyson bounds and Volterra uniqueness. The main adaptation attributes Blore and preserves the Apache 2.0 source header. No formal application to this graph is inferred, and no perturbation theorem through vanishing density is invoked. |
+| [Olaf Post, *Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3, Example 3.10, Remark 3.11, Theorem 4.3 | <code>literature-attested</code> context for edge-only metric-graph operators and their index. The Hilbert space and vertex hypotheses differ from the positive dynamic masses in (65.1); its index theorem is not used to prove the present alias or recovery. |
+| [M. Ławniczak, P. Kurasov, S. Bauch, M. Białous, V. Yunko and L. Sirko, *Hearing Euler characteristic of graphs*, arXiv:2007.10654v1](https://arxiv.org/abs/2007.10654v1), §I, PDF pp. 2–3 | <code>literature-attested</code> context: standard edge-only Kirchhoff Laplacians, a simple zero mode and ordinary Euler characteristic. These spectral observations do not imply identifiability of positive-ground dynamic-mass impulse heat from finitely many times. |
+| [S. Avdonin, V. Mikhaylov and K. Nurtazina, *On inverse dynamical and spectral problems for the wave and Schrödinger equations on finite trees. The leaf peeling method*, arXiv:2505.07466v1](https://arxiv.org/html/2505.07466v1), introduction and §2, equations (2.1)–(2.12) | <code>literature-attested</code> context: edge-only spaces, internal Kirchhoff balance, Dirichlet spectral data, the prescribed-temperature-to-derivative Titchmarsh–Weyl matrix, and a full dynamical Dirichlet-to-Neumann response. Those data and hypotheses are not the finite Robin current-to-temperature heat experiment proved here. |
+| [*Zero-net control and heat spectral inversion*, §6.2](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md), and main <code>D5/S3/Combinatorics/SpectralGraph/BoundaryHeatFullVisibilityObstruction.lean</code> at <code>1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7</code> | Earlier variable-edge realization context. The weighted unit-mass $K_4$ construction changes conductances; its respective maximum conductances are $11/6$ and $16/9$. Such a finite-network gauge does not establish a fixed-edge grounds-only PDE fiber. |
+| [*Passive metric-graph diffusion*, §§1–2](PASSIVE_METRIC_GRAPH_DIFFUSION.md), and [§65 of the heat-inversion continuation](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md#65-signed-heat-differences-with-sharp-directional-mode-counts), at Theory pin <code>2a7dc0efbbdac101344b051f97e7da7bd1f851d3</code> | Exact interval-transfer and finite-visible-mode comparison context. The former's Kirchhoff lift varies edge coefficients across its aliases; the latter fixes finite collocated spectral mass. Neither supplies the fixed distributed coefficients or infinitely many interval modes required here. |
