@@ -1,0 +1,57 @@
+**Corollary 980.2 (Source-eigenvalue refinement).**
+Under Theorem 980.1, set $p_{\max}=\lambda_{\max}(P)$. If $0<\gamma<1/3$,
+then
+
+$$
+\mathfrak e^2\le
+\left[6-\frac{4\gamma}{9}
+       +\frac{p_{\max}/q_2-1}{3}\right]\Delta.
+\tag{980.19}
+$$
+
+For full-rank $P$, this lowers the first coefficient in (980.2) by
+$(1-p_{\max})/(3q_2)>0$.
+
+*Proof.* The same Hermitian contraction satisfies
+$T(P\otimes I_E)T\preceq p_{\max}T^2\preceq p_{\max}I$.
+Hence $\operatorname{Tr}[BT(P\otimes I_E)T]\le p_{\max}$.
+Keeping this value in (980.16) gives
+$J_U\le8/9-4\gamma/27+p_{\max}/(9q_2)$.
+Equation (980.15) yields
+$D_T\le17/3-4\gamma/9+p_{\max}/(3q_2)$, which equals the coefficient
+in (980.19). Apply (980.8) and trace-norm duality.
+Regularization (980.18) fixes $P,Q$ and passes this bound to singular
+data. Subtracting this coefficient from the first one in (980.2) gives
+$(1-p_{\max})/(3q_2)$. $\square$
+
+This proves the finite coefficient-six upper bound for the product-source
+part of [Question 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources).
+It covers the remaining range identified after §979,
+$0<\gamma<1/4$ and $169\gamma^2/7776<\Delta<1/2$.
+The original question allows general supported joint sources and all
+finite CPTP maps with output reference rank two. Its general bound and
+the sharpness assertion $C(2)=6$ remain open. The optimal product-source
+constant and attainment of six also remain open on this evidence.
+The single product-source weight and its cancellation in (980.16)
+specify the scope of this proof.
+
+The independent Codex CLI worker in research attempt
+`6b18297cc4a5d40eded14cc6/attempt-1` derived the complete argument in
+`finite-six-proof.txt`. Its SHA-256 is
+`1e4adada156addb5d98080e306f9c719fd5e7f7830d290aff95b6b7694238570`.
+The exact replay `verify_finite_six.py` has SHA-256
+`1a70ff5c9dc6e5801f9c0cf5abf4326c9c86c59ad89a7305f2b48dbaaa196f31`.
+The finite energy, source columns and common-contraction identity come
+from §978. The cutoff estimates come from §979 as identified above.
+The support regularization is the Theory owner's argument in §978.
+The worker derived the transformed reciprocal budget (980.10)–(980.17).
+The manuscript editor checked and transcribed that deduction and
+verified Corollary 980.2 by the same trace bound.
+
+These are repo-derived ordinary proofs. Running the supplied replay
+with SymPy 1.14.0 passed all 28 exact symbolic and rational checks.
+They cover the inverse Gram algebra, reciprocal differential identities,
+tangent values, complex square identity and rational cutoff constants.
+An additional exact symbolic check verified the refined coefficient and
+its improvement. The integral, trace and support arguments appear above.
+

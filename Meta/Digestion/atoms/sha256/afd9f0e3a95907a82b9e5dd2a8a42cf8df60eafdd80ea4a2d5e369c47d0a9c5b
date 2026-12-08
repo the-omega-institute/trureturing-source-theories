@@ -1,0 +1,9 @@
+## 980. Finite six for every retained-qubit product source
+
+This append extends §§978–979 at immutable Theory revision
+`ae912559a7a808f56e0dc03987463bad9c9728a0`.
+Use ordinary traces, natural logarithms and the full trace norm.
+The argument retains the exact finite energy and one common Hermitian
+contraction. A reciprocal transform of the row coefficient supplies the
+new source budget.
+
