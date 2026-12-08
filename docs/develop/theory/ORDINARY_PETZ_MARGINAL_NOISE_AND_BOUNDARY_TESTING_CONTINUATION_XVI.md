@@ -3350,3 +3350,89 @@ Conditional spectra, probabilities and loss may vary arbitrarily with $a$ and $N
 *Proof.* For the real two-flag range, take a fixed small central neighborhood from Theorem 1004.3, a fixed boundary neighborhood from Theorem 1004.4, and the intervening compact annulus from Theorem 1004.1. Take the minimum of their three positive $a$ thresholds. This excludes every real two-flag violation. Theorem 1004.2 excludes a strict violation on the complex disk at the same $a$. Theorem 995.1 then gives the stated collective trace bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1005. The half-diagonal boundary of the exact balanced profile
+
+Use the balanced pure-qubit ordinary Petz experiments of §999. Write $a$ for their first diagonal entry, $b=1-a$, $c=\sqrt{ab}$, $d=1-2a$, and $\rho_0=\sqrt{a/b}$. For a real mean $u$ and real flag $x$, use $S=\sqrt{1-u^2}$ and $T=\sqrt{1-x^2}$. Keep the notation $G_a,J_a,m_1$ and $D_N$ from §§995 and 999. The condition for the exact inequality at every copy number is $H=\Delta+\log m_1\ge0$.
+
+**Theorem 1005.1 (The profile at and immediately below one half).** There is an absolute $\eta>0$ such that every finite balanced experiment with $1/2-\eta<a\le1/2$, an arbitrary complex mean in the open disk and finite loss obeys $m_1\ge e^{-\Delta}$. In addition, there is an absolute $u_*<1$ such that the same inequality holds for every $0<a\le1/2$ whenever $u_*<|u|<1$. In both regions $D_N\le\sqrt{1-e^{-N\Delta}}$ holds for all $N\ge1$ even when the law and loss vary with $N$.
+
+**Theorem 1005.2 (Faithful violations at every diagonal above one half).** For each fixed $1/2<a<1$ there are faithful real two-flag experiments with exact mean and identical source and return flag probabilities for which $H<0$. More precisely, take $T\downarrow0$, $S=T^3$, $x=\sqrt{1-T^2}$, $u=\sqrt{1-S^2}$ and $y=u+S^4$. Set the weight of $x$ to $w=(y-u)/(y-x)$. Then
+$$
+\frac{H}{wT^3}\longrightarrow b^2d\rho_0<0,\qquad
+\frac{\Delta}{wT^2}\longrightarrow b^2 .\tag{1005.1}
+$$
+Thus the supremum of the intervals of the form $(0,a_0)$ on which the exact profile holds universally is at most $1/2$.
+
+**Theorem 1005.3 (Critical sign and the full collective deficit).** Keep $T,S,x,u$ as in the two-flag construction, with $0<S$ and $S/T^3\to\beta\in[0,\infty)$. Choose a positive rare weight $w$ with $w/S^2\to\kappa\in[0,\infty)$, and set $y=(u-wx)/(1-w)$ to preserve the actual mean. Allow $a\to1/2$ with $(2a-1)/T\to\lambda\in\mathbb R$. Then
+$$
+\frac{H}{wT^4}\longrightarrow \Gamma:=\frac1{32}+\frac\beta2+\frac\kappa{16}-\frac\lambda4,\qquad
+\frac{\Delta}{wT^2}\longrightarrow\frac14 .\tag{1005.2}
+$$
+For $\lambda<2\beta+\kappa/4+1/8$ the sign is eventually positive, and for $\lambda>2\beta+\kappa/4+1/8$ it is eventually negative. At equality the quartic coefficient vanishes. In this regime, for $NwT^4\to z\in(0,\infty)$ the actual collective deficit satisfies
+$$
+\frac{1-D_N}{1-\sqrt{1-e^{-N\Delta}}}\longrightarrow e^{z\Gamma}.\tag{1005.3}
+$$
+For the fixed-$a$ family of Theorem 1005.2, the same ratio tends to $\exp(z b^2d\rho_0)$ whenever $NwT^3\to z\in(0,\infty)$.
+
+*Proof of Theorems 1005.1–1005.3.* At $a=1/2$ and for real flags the reference matrices commute. In the eigenbasis of the bit flip, their diagonal probability vectors are $q(t)=((1+t)/2,(1-t)/2)$. The source and return vectors have entries $\sqrt{q_j(u)}$ and $\sqrt{q_j(t)}$. The conditional loss relative to the actual mean is $D(q(u)\Vert q(t))$, and $1-J_{1/2}$ is the square of $\sum_j\sqrt{q_j(u)q_j(t)}$. Jensen applied first to the logarithm against $q(u)$ gives $-\log(1-J_{1/2})\le D(q(u)\Vert q(t))$, strictly for $t\ne u$ in the open interval. A second Jensen step over flags gives $m_1\ge e^{-\Delta}$. Theorem 1004.2 transfers the conclusion to arbitrary complex flags.
+
+For $a\to1/2$ with $u$ in a compact interior subinterval, $G_a\ge(1+\kappa)J_a$ for some $\kappa>0$ uniformly in the real flag coordinate. To see this, the pointwise gap at one half follows from the same classical inequality because $G_{1/2}=D(q(u)\Vert q(t))$ as its affine derivative at $u$ vanishes. Near the diagonal the two quadratic coefficients are $1/(2(1-u^2))$ and $1/(4(1-u^2))$. Both jets vary continuously since matrix logarithm and square root are smooth at every positive definite matrix, including a repeated eigenvalue. On compact sets away from the diagonal the gap is strict. Near either conditional endpoint $t=\pm1$ the smaller eigenvalue tends to zero and its weight tends to the corresponding positive component of $q(u)$, uniformly bounded below for compact means. Thus $G_a$ diverges there uniformly, while $J_a\le1$. The pointwise estimate gives the exact profile for small losses by $1-e^{-\Delta}\ge\Delta-\Delta^2/2$. For large losses use the uniform lower bound on $m_1$ from the overlap at one half, where each real flag has overlap at least $\sqrt{\min_j q_j(u)}$. For intermediate losses, any sequence of strict violations reduces to two real flags by Theorem 1004.2. Pass to limits of the mean, flag weights, coordinates and loss. The overlap moment converges by the explicit continuous vector chart, and the limiting classical loss is at most the limiting true loss. Indeed the positive logarithmic term in the spectral formula (1004.B3) gives lower semicontinuity at the conditional endpoints, and interior terms converge. A vanishing weight contributes a nonnegative $f_a$ term. A nontrivial limiting law has the strict classical inequality, and a trivial law has $m_1=1$. Both exclude a violation with limiting positive loss. This proves uniform exactness on compact interior mean intervals near one half.
+
+We now consider $u\to1$. All formulas (1004.B3)–(1004.B8) used below are identities for real flags whenever the relevant eigengaps are nonzero. Use $W_t$, $h_t$, $K_t$, $\mathcal F(t)$ and $\mathcal R_t$ as there. In this regime the base formulas give
+$$
+W_u=(b^2+O(S^2))S^2,\qquad W'_u=O(|d|S),
+$$
+with constants uniform for $a$ on compact subintervals of $(0,1)$. If $a\to1/2$ and $u\to1$, then $f_a(u)\to0$ and $f'_a(u)\to0$, the derivative holding the source vector fixed. In fact $W'_uK_u\to0$, $W_uK'_u\to1/2$, and $\mathcal F'(u)\to-1/2$. The last limit follows from $h'_u=2c^2u/g_u$ and $W_u,W'_u\to0$. If a flag $t$ tends to an interior $t_0<1$, then $G_a(t,u)$ tends to $-\log((1+t_0)/2)$ and $J_a(t,u)$ tends to $(1-t_0)/2$. This follows by continuity of the matrix logarithm at interior flags even when the eigenvalues coincide. The limiting gap is positive. If $t\to-1$, then $W_t\to1$, so $f_a(t)\to\infty$ and the bounded base terms cannot cancel its divergence. These limits give a strictly positive relative gap on such subsequences.
+
+For $a\uparrow1/2$ from below and both $u,t\to1$, $W''_z\ge0$ on the interval joining $t,u$. To verify it, the source components obey
+$$
+\psi_1^2-\psi_0^2=\frac{d-2cS-2bS^2}{1+2cS}\le d .
+$$
+Thus $\ell=d(\psi_1^2-\psi_0^2)\le d^2$, while $k=4c\psi_0\psi_1\to1$. In (1004.B4), the coefficient $d^2-8c^2z^2$ of $\ell$ is negative near $z=1$. The bracket is bounded below by $d^2(d^2+3kz-8c^2z^2)\ge0$ there, since the second factor tends to one. Hence $\mathcal R_tK_t\ge0$ even at arbitrarily fast conditional collapse. When $r=\sqrt{1-t^2}/S$ is bounded by some $M$, the factored angle formula in §1004 gives
+$$
+G_a-J_a=2b^2 S^2(r-1-\log r)+\mathcal R_tK_t+o\bigl(S^2(r-1-\log r)\bigr).
+\tag{1005.4}
+$$
+The exact angle numerator before the factor $b$ is $(r-1)S[u+(S+\rho_0)S(r+1)/(t+u)]$, and its bracket and two normalizers tend uniformly to one for $r\le M$. This bounds the error in $J_a$ relative to $S^2(r-1)^2$. Also $(t-u)^2=O_M(S^4(r-1)^2)$, and the cross logarithm costs $O_M(|d|S^3|r^2-1||\log r|)$. The smooth spectral term costs $O((t-u)^2)$ because $h_t$ is bounded away from zero on this segment and its factors are smooth. The two elementary inequalities following (1004.B9) then give the stated uniform relative error. As $J_a=b^2 S^2(r-1)^2(1+o(1))$, this gives a relative gap bounded below at bounded $r$, except on the diagonal where both are zero.
+
+The remaining regime has $t\to1$, $T=\sqrt{1-t^2}\to0$, and $S/T\to0$. For $a$ in a compact subinterval of $(0,1)$ the numerator before the factor $b$ in (1004.B8) is
+$$
+T-S+\tfrac12\rho_0 T^2+O(S^2T+ST^2+S^2+T^4).
+$$
+The inverse product of its denominators is $1-2cT+4c^2T^2+O(S+T^3)$. Expanding their product, with $\delta=t-u$, yields
+$$
+\begin{aligned}
+J_a(t,u)&=b^2\bigl[T^2-2ST-d\rho_0T^3+C_4(a)T^4\bigr]
+                 +O(S^2+ST^2+T^5),\\
+C_4(a)&=\rho_0^2/4-2c\rho_0+4c^2,\qquad \delta^2=T^4/4+o(T^4).
+\end{aligned}\tag{1005.5}
+$$
+Here any squared or product error containing $S$ is bounded by $O(S^2+ST^2)$, and the printed cubic coefficient is $\rho_0-2c=-d\rho_0$. In (1004.B7) the two logarithmic terms are bounded in absolute value by $CS^2\log(T/S)$ and $C|d| ST^2\log(T/S)$ respectively. These are $o(ST)$ and $o(|d|T^3)$ because $(1+\log r)/r\to0$. Replacing $\alpha$ by $b^2$ in the polynomial bracket costs $O(S^2T^2)$.
+
+If additionally $a\to1/2$, then $C_4(a)\to1/4$. At $a=1/2,S=0$ and $t$ near one, $W_t=0$ and $\mathcal F(t)=-\log((1+t)/2)$. Consequently $\mathcal F''(t)\to1/4$ uniformly on the shrinking segment between the two flags as $a\to1/2,S,T\to0$. It follows that $G_{\mathcal F}(t,u)=(1/32+o(1))T^4$. Subtracting (1005.5) from (1004.B7) gives
+$$
+G_a(t,u)-J_a(t,u)=2b^2ST+b^2d\rho_0 T^3+	frac1{32}T^4+\mathcal R_tK_t
+                 +o(ST+|d|T^3+T^4).\tag{1005.6}
+$$
+The polynomial quartic terms before taking the limit are $b^2T^4/4$ from the $(t-u)^2$ contribution in (1004.B7) and $-b^2C_4(a)T^4$ from the angle. They cancel to $o(T^4)$ at one half, leaving the $T^4/32$ from $G_{\mathcal F}$.
+
+For $a\uparrow1/2$, all leading terms in (1005.6) are nonnegative and the first and third have strictly positive coefficients. They give a uniform bound $G_a-J_a\ge c_1(ST+T^4)$ in this last regime. Since $J_a\le C T^2$, dividing proves $G_a-J_a\ge c_2 S^{2/3}J_a$, using $S/T+T^2\ge S^{2/3}$. The other two regimes above already have strictly positive relative gaps, so a sequential contradiction gives this pointwise bound throughout a fixed joint neighborhood of $a=1/2$ from below and $u=1$, for every real flag. The exact mean and the endpoint vector estimate (1004.B14), valid also for these $a$, give $j=1-m_1\le8S^2$. Hence $\Delta+\log(1-j)\ge c_2 S^{2/3}j-j^2\ge0$ after shrinking the neighborhood. Combining this with the compact interior mean argument and Theorem 1004.2 proves Theorem 1005.1. Reflection of all real coordinates permits the choice $u\ge0$.
+
+For the additional region with $|u|$ close to one it suffices by Theorem 1004.4 to take $a$ in a fixed compact subinterval of $(0,1/2]$. In any sequence $u\to1$ pass to a diagonal limit $a_0$ in this interval. The case $a_0=1/2$ is already covered. For $a_0<1/2$, the same base calculation now gives $f_a(u)\to0$ and $f_a'(u)\to2b_0d_0$, where $b_0=1-a_0$ and $d_0=1-2a_0>0$. For a flag tending to $t_0\in(-1,1)$, the limiting loss remainder is
+$$
+-\langle v_0,\log M_{a_0}(t_0)v_0\rangle+2b_0d_0(1-t_0),\qquad v_0=(\sqrt{a_0},\sqrt{b_0})^{\mathsf T}.
+$$
+The operator inequality $-\log M\ge I-M$ bounds this below by $2b_0^2(1-t_0)$, since the expectation of $I-M_{a_0}(t_0)$ on $v_0$ is $2a_0b_0(1-t_0)$. The limiting angle is strictly below this lower bound. In fact, writing $\delta_0=1-t_0$, $T_0=\sqrt{1-t_0^2}$, $c_0=\sqrt{a_0b_0}$ and $\rho_*=\sqrt{a_0/b_0}$, its numerator comparison is
+$$
+(T_0+\rho_*\delta_0)^2-2\delta_0(1+2c_0T_0)=-d_0\delta_0^2/b_0-2d_0\rho_*\delta_0T_0<0.
+$$
+At $t_0=-1$ the lower spectral weight tends to $4a_0b_0>0$ and the loss diverges. If $t\to1$, the bracket in (1004.B4) tends to $d_0^2>0$ uniformly between $t$ and $u$, so the logarithmic remainder is nonnegative. For bounded $T/S$, (1005.4) still applies with any such fixed diagonal limit. For $T/S\to\infty$, (1005.5) and (1004.B7) give $G_a-J_a\ge c(ST+T^3)$ for some $c>0$ eventually. Indeed $b^2 d\rho_0$ now has positive limit, the smooth and quartic terms are $O(T^4)$, and the logarithmic errors are $o(ST+T^3)$. Dividing by $J_a=O(T^2)$ uses $S/T+T\ge2\sqrt S$. These cases yield $G_a-J_a\ge c S^{2/3}J_a$ uniformly on the compact band for sufficiently small $S$ by the same sequential argument. Then $j\le8S^2$ gives exactness. Theorem 1004.2 gives the same region for all complex means.
+
+For Theorems 1005.2–1005.3, all coordinates lie in the open interval and $x<u<y<1$ for small $T$. The prescribed weights have exact mean. In Theorem 1005.2, $w\sim2S^4/T^2$. In Theorem 1005.3, $w=O(S^2)$ and $y-u=w(u-x)/(1-w)\sim wT^2/2$, so $y<1$ eventually. The returned vectors of §999 are unit vectors, so the copy formula uses the actual equal flag laws. On the common segment between $u$ and $y$, the smaller eigenvalue is comparable to $S^2$, $W_t=O(S^2)$, $W'_t=O(S)$ and $W''_t=O(1)$ by the base identities and smoothness of the eigenprojection near one. Differentiating (1004.B3) twice gives $|f''_a(t)|=O(S^{-2})$, since $|K_t'|=O(S^{-2})$, $|K_t''|=O(S^{-4})$, and $|\log S|=o(S^{-2})$. The angle formula on that segment likewise gives $J_a(y,u)=O((y-u)^2/S^2)$. Thus $G_a(y,u)$ and $J_a(y,u)$ are $O((y-u)^2/S^2)$. This is $O(S^6)=o(wT^4)$ in Theorem 1005.2. In Theorem 1005.3, $y-u=o(S^2)$. Write $r_y=\sqrt{1-y^2}/S$ so that $r_y-1\sim-(y-u)/S^2$. The calculation (1005.4) holds without a sign condition on $d$ if the exact term $\mathcal R_yK_y$ is retained. That term is $O((y-u)^2(1+|\log S|))=o((y-u)^2/S^2)$ by smoothness of $W$ near one. Since $2(r_y-1-\log r_y)\sim(r_y-1)^2$, we obtain $G_a(y,u)-J_a(y,u)\sim (y-u)^2/(4S^2)$. Dividing by $wT^4$ gives $\kappa/16$, and the common loss divided by $wT^2$ tends to zero.
+
+For fixed $a>1/2$, (1004.B4) gives $\mathcal R_xK_x=O_a(T^4(1+|\log T|))$, and $G_{\mathcal F}=O_a(T^4)$. With $S=T^3$ and (1005.5), the leading rare-flag gap is $b^2d\rho_0 T^3+o(T^3)$. The loss itself is $b^2 T^2+o(T^2)$ on this flag by (1004.B7). In the critical regime, $d=O(T)$ and $\ell=O(d^2+|d| S)$. Thus (1004.B4) bounds $|W''|$ on the rare segment by $O(d^2+|d| S)$, giving $\mathcal R_xK_x=o(T^4)$ even for the decreasing case. Substitute $d/T\to-\lambda$ and $S/T^3\to\beta$ in (1005.6). The rare-flag gap divided by $T^4$ tends to $1/32+\beta/2-\lambda/4$, and its loss divided by $T^2$ tends to $1/4$. The common gap contributes the term $\kappa/16$ to the critical coefficient. In either family $j=O(wT^2)$, so $\log(1-j)=-j+O(j^2)$ has residual $o(wT^4)$. Exact mean cancellation now gives (1005.1) and (1005.2).
+
+Finally, in either family $\max J_a=O(T^2)$ and $j\sim\Delta$. The second overlap moment is $m_2=1-2j+\mathbb E J_a^2$ with $\mathbb E J_a^2=O(T^2j)$, so $m_2/m_1=1-j+o(j)$. At the stated copy scales $Nj\to\infty$ and $N\Delta\to\infty$. The exact series (995.1) bounds the sum of all terms with index at least two by $m_2^N/2$. Their ratio to $m_1^N/2$ tends to zero since $(m_2/m_1)^N\le e^{-Nj/2}$ eventually. This gives $1-D_N\sim m_1^N/2$, while the scalar square-root formula gives $1-\sqrt{1-e^{-N\Delta}}\sim e^{-N\Delta}/2$. Their quotient is asymptotic to $e^{NH}$, giving both deficit limits. $\square$
+
+## 追加锚（本行以下为增补区）

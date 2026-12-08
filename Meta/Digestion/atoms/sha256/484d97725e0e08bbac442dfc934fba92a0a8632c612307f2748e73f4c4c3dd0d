@@ -1,0 +1,4 @@
+## 1005. The half-diagonal boundary of the exact balanced profile
+
+Use the balanced pure-qubit ordinary Petz experiments of §999. Write $a$ for their first diagonal entry, $b=1-a$, $c=\sqrt{ab}$, $d=1-2a$, and $\rho_0=\sqrt{a/b}$. For a real mean $u$ and real flag $x$, use $S=\sqrt{1-u^2}$ and $T=\sqrt{1-x^2}$. Keep the notation $G_a,J_a,m_1$ and $D_N$ from §§995 and 999. The condition for the exact inequality at every copy number is $H=\Delta+\log m_1\ge0$.
+

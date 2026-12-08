@@ -1,0 +1,7 @@
+**Theorem 1005.2 (Faithful violations at every diagonal above one half).** For each fixed $1/2<a<1$ there are faithful real two-flag experiments with exact mean and identical source and return flag probabilities for which $H<0$. More precisely, take $T\downarrow0$, $S=T^3$, $x=\sqrt{1-T^2}$, $u=\sqrt{1-S^2}$ and $y=u+S^4$. Set the weight of $x$ to $w=(y-u)/(y-x)$. Then
+$$
+\frac{H}{wT^3}\longrightarrow b^2d\rho_0<0,\qquad
+\frac{\Delta}{wT^2}\longrightarrow b^2 .\tag{1005.1}
+$$
+Thus the supremum of the intervals of the form $(0,a_0)$ on which the exact profile holds universally is at most $1/2$.
+

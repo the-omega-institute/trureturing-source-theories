@@ -1,0 +1,2 @@
+**Theorem 1005.1 (The profile at and immediately below one half).** There is an absolute $\eta>0$ such that every finite balanced experiment with $1/2-\eta<a\le1/2$, an arbitrary complex mean in the open disk and finite loss obeys $m_1\ge e^{-\Delta}$. In addition, there is an absolute $u_*<1$ such that the same inequality holds for every $0<a\le1/2$ whenever $u_*<|u|<1$. In both regions $D_N\le\sqrt{1-e^{-N\Delta}}$ holds for all $N\ge1$ even when the law and loss vary with $N$.
+
