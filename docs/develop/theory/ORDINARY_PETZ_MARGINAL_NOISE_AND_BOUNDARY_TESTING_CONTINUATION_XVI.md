@@ -2451,4 +2451,57 @@ In particular the single-copy coefficient four holds at sufficiently small $a$ u
 
 *Proof.* Theorem 1000.1 implies the existence of $a_0,\kappa>0$ such that $0<a<a_0$ and $1-\kappa<|u|<1$ give quotient at most three. Otherwise taking $a,\kappa$ successively below $1/n$ would contradict (1000.1). On the remaining compact subdisk Theorem 999.2 gives the sharp expansion, including lower witnesses at $u=0$ whose quotients tend to four. For all sufficiently small $a$ the supremum over the compact subdisk is above three and equals the full-disk supremum. $\square$
 
+**Theorem 1000.3 (Coefficient two after accounting for the returned environment).** Let $P=|\psi\rangle\langle\psi|$ be pure on the retained qubit, and let $B$ be a reference on the retained qubit and an arbitrary finite quantum environment with actual marginals $Q=\operatorname{diag}(q,h)$ and $\tau$. Use the product source $A=P\otimes\tau$, its ordinary return $R$, and the loss $\Delta$ of (985.1). Put $p=|\langle e_L,\psi\rangle|^2$ and $d_E=\|\operatorname{Tr}_{\mathsf H}(R-A)\|_1$. Along every sequence with $p\to0$, $q/p\to0$ and $0<\Delta<\infty$,
+$$
+\limsup \frac{(\|A-R\|_1-d_E)^2}{\Delta}\le 2.
+\tag{1000.5}
+$$
+The constant is sharp with $d_E=0$ on a qubit environment and a faithful reference with scalar environmental commutant.
+
+*Proof.* Restrict to the support of $\tau$. First take $B$ faithful there. With $Z=\sqrt\tau$, write the source amplitude as $S=\psi\otimes Z$ and the return amplitude as $S+C$, where
+$$
+C=L+H,\qquad
+L=\frac{\psi_L}{\sqrt q}(\sqrt B-\sqrt Q\otimes Z)(e_L\otimes I),\qquad
+H=\frac{\psi_H}{\sqrt h}(\sqrt B-\sqrt Q\otimes Z)(e_H\otimes I).
+$$
+The Hilbert–Schmidt norms $U=\|L\|_2$, $V=\|H\|_2$ satisfy $V=O(\sqrt{q/p})\,U$ by (983.9). Also $U\le2\sqrt p$. Each of the two amplitude terms forming $L$ has squared Hilbert–Schmidt norm $p$ by the actual retained marginal of $B$. The two-pole energy (985.5) gives $U^2+V^2\le\Delta/(1-\gamma)$. In particular $\|C\|_2^2=O(\sqrt p\,\sqrt\Delta)$ along the sequence, by using the absolute bound for one factor and the loss bound for the other.
+
+Take the complete joint reference eigenbasis $Bv_y=\lambda_yv_y$ and the environmental eigenbasis $\tau|l\rangle=\tau_l|l\rangle$. Put $s_{yl}=\sqrt{\lambda_y/(q\tau_l)}$. Write $L_{yl},H_{yl}$ for the actual entries of the amplitude operators in these bases, which include the environmental weights as specified in (985.5). The same truncated integral argument as in (1000.2), now on every row, gives
+$$
+F_T=\sum_{y,l}A_T(s_{yl})|L_{yl}|^2,\qquad
+\Delta\ge(1-\eta-\gamma-O_{T,\eta}(q/p)) F_T
+$$
+for fixed $T>0$ and $\eta\in(0,1)$. Here the high column contribution costs at most $2\eta^{-1}\log(1+T)V^2$ and $U^2\le F_T$.
+
+Let $L^{(L)}=(\langle e_L|\otimes I)L$ denote the low retained output of $L$. For any contraction $T_0$ on the environment use the test operator $W=(e_L\otimes T_0)Z$. Then $\operatorname{Tr}(W^\dagger L)=\operatorname{Tr}(T_0^\dagger L^{(L)}Z)$. The tests obey the two moment bounds
+$$
+\begin{aligned}
+\sum_{y,l}|W_{yl}|^2&=\|T_0 Z\|_2^2\le1,\\
+\sum_{y,l}s_{yl}^2|W_{yl}|^2
+ &=q^{-1}\sum_y\lambda_y\,\|T_0^\dagger(\langle e_L|\otimes I)v_y\|^2
+ \le q^{-1}\operatorname{Tr}[(|e_L\rangle\langle e_L|\otimes I)B]=1 .
+\end{aligned}
+$$
+The second identity uses the factor $\sqrt{\tau_l}$ in $W_{yl}$ and its cancellation with the denominator of $s_{yl}^2$. The uniform scalar majorant used for (1000.4) gives $\sum_{y,l}|W_{yl}|^2/A_T(s_{yl})\le1/2+\epsilon_T$. Weighted Cauchy–Schwarz and trace-norm duality therefore prove
+$$
+\|L^{(L)}Z\|_1\le\sqrt{(1/2+\epsilon_T)F_T}.
+\tag{1000.6}
+$$
+
+Write $X=R-A=CS^\dagger+SC^\dagger+CC^\dagger$ in retained output blocks. The diagonal identity $X_{HH}=\operatorname{Tr}_{\mathsf H}X-X_{LL}$ yields $\|X\|_1-d_E\le2\|X_{LL}\|_1+2\|X_{LH}\|_1$. In $X_{LH}$ the linear term containing $C^{(L)}Z$ has coefficient $\overline{\psi_H}$. The other linear term is bounded in trace norm by $\sqrt p\,\|C\|_2$. Replacing $C^{(L)}$ by $L^{(L)}$ costs at most $V$, since $\|Z\|_2=1$. The two linear terms of $X_{LL}$ cost at most $2\sqrt p\,\|C\|_2$, and each quadratic block costs at most $\|C\|_2^2$. These Hölder bounds prove
+$$
+\frac{\|X\|_1-d_E}{2}\le
+\|L^{(L)}Z\|_1+O\!\left((\sqrt p+\sqrt{q/p})\sqrt\Delta\right).
+$$
+The difference on the left is nonnegative by trace-norm contractivity. Use (1000.6), then let $T$ grow and $\eta$ decrease to obtain (1000.5). For finite-loss singular $B$, apply the finite estimates to $(1-\epsilon)B+\epsilon Q\otimes\tau$ and send $\epsilon$ to zero at fixed data. Both actual reference marginals are fixed. The return and its environmental error are continuous by the square root formula. Convexity in the second entropy argument and lower semicontinuity give convergence of the loss. This extends the same estimates with no positive spectral floor.
+
+For sharpness start with any real two-flag attaining sequence from Theorem 1000.1. Work in its balanced basis $e_0,e_1$ and the two flag coordinates. Its positive reference square root has diagonal environmental blocks $A_0,D_0$ and real diagonal off-diagonal block $K=K^\dagger$. The two entries of $K$ are distinct, since for positive coordinate $z$ the quantity $z/\sqrt{1+2\sqrt{a(1-a)}s(z)}$ strictly increases. The two-flag witnesses can be chosen with $z_\pm>0$. Replace $\tau=I/2$ by $\tau_\epsilon=I/2+\epsilon X_E$ where $X_E$ interchanges the two flag coordinates, and form
+$$
+Y_\epsilon=\begin{pmatrix}
+(a\tau_\epsilon-K^2)^{1/2}&K\\
+K&((1-a)\tau_\epsilon-K^2)^{1/2}
+\end{pmatrix},\qquad B_\epsilon=Y_\epsilon^2 .
+$$
+For each member the two square-root arguments and $Y_\epsilon$ remain positive definite at sufficiently small $\epsilon$ by continuity from the original faithful experiment. The environmental marginal is exactly $\tau_\epsilon$ and the upper retained diagonal of $Q_\epsilon=\operatorname{Tr}_E B_\epsilon$ is $a$. Choose $\psi_\epsilon=\sqrt{Q_\epsilon}e_0/\sqrt a$. The ordinary return is $Y_\epsilon(|e_0\rangle\langle e_0|\otimes I)Y_\epsilon/a$. Taking its environmental marginal gives $((a\tau_\epsilon-K^2)+K^2)/a=\tau_\epsilon$. An environmental operator commuting with $B_\epsilon$ also commutes with its square root and with $\tau_\epsilon$. It must commute with diagonal $K$ of distinct entries, and then commutation with $\tau_\epsilon$ for $\epsilon>0$ forces it to be scalar. For each member choose $\epsilon>0$ sufficiently small that the changes in $q,p,q/p$ and the finite positive-loss trace quotient tend to zero along the sequence. This is possible by continuity at that member with $q>0$, $p>0$, $\Delta>0$. The resulting faithful quantum environment family attains two and has $d_E=0$ exactly. $\square$
+
 ## 追加锚（本行以下为增补区）
