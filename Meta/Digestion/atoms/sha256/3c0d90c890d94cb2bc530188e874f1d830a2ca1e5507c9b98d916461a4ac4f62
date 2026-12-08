@@ -1,0 +1,42 @@
+**Theorem 999.1 (Uniform estimate including conditional spectra approaching zero).** For every $\kappa\in(0,1)$ there are constants $a_\kappa>0$ and $C_\kappa<\infty$ such that, whenever $0<a<a_\kappa$, $|u|\le1-\kappa$ and $|z|<1$,
+$$
+J_a(z,u)\le (1+C_\kappa\epsilon_a)G_a(z,u).
+\tag{999.1}
+$$
+Consequently every such physical flag experiment satisfies $\|A-R\|_1^2\le4(1+C_\kappa\epsilon_a)\Delta$. The bound is uniform over flag laws, flag counts, and the rate of collapse of the conditional spectra and of $\Delta$. The asymptotic coefficient four is sharp.
+
+*Proof.* Define the limiting tangent remainder using the weight of the first component of $\phi_0(u)$:
+$$
+G_0(z,u)
+= s(u)^2\log\frac{s(u)^2}{s(z)^2}
+ -2\operatorname{Re}(\bar u(z-u)).
+$$
+Put $t=s(z)/s(u)$. Direct expansion gives
+$$
+G_0(z,u)-\|\phi_0(z)-\phi_0(u)\|^2
+ =2s(u)^2(t-1-\log t)\ge0 .
+\tag{999.2}
+$$
+For two unit complex vectors $\xi,\eta$, $\|\xi-\eta\|^2-(1-|\langle\xi,\eta\rangle|^2)=|1-\langle\xi,\eta\rangle|^2$. Hence $G_0(z,u)\ge J_0(z,u)$ and $G_0(z,u)\ge|z-u|^2$.
+
+For uniform passage to the finite matrix, write $\lambda_\pm(z)$ for its eigenvalues and $W_a(z,u)=\langle\phi_a(u),\Pi_-(z)\phi_a(u)\rangle$ for its lower spectral weight. Take $a<1/4$ so the eigengap is positive throughout the closed disk. The formulas
+$$
+\lambda_-=\frac{a(1-a)s(z)^2}{\lambda_+},
+\qquad \Pi_-=\frac{\lambda_+ I-M_a(z)}{\lambda_+-\lambda_-}
+$$
+give $\lambda_+=1+O(a)$ and $\Pi_-=|e_0\rangle\langle e_0|+O(\sqrt a)$ uniformly on the disk. The same estimates hold through second derivatives after subtracting the indicated constants. Indeed $\lambda_+=(1+\sqrt{1-4a(1-a)s(z)^2})/2$. Its derivatives are $O(a)$ since $s(z)^2$ is polynomial and the discriminant is bounded away from zero for all sufficiently small $a$. The nonconstant off-diagonal entries in $M_a$ and their first derivatives are $O(\sqrt a)$, and its second derivatives are zero. The formula for $\phi_a(u)$ gives $\phi_a(u)=\phi_0(u)+O(\sqrt a)$ uniformly. Thus $W_a(z,u)=s(u)^2+O(\sqrt a)$ through second derivatives in $z$, uniformly in $u$.
+
+The spectral logarithm gives the exact renormalized expression
+$$
+f_a(z)+s(u)^2\log a
+= -(W_a-s(u)^2)\log a-W_a\log s(z)^2
+-W_a\log(1-a)+(2W_a-1)\log\lambda_+ .
+$$
+On each closed disk $|z|\le r<1$, this expression differs from $-s(u)^2\log s(z)^2$ by $O_r(\epsilon_a)$ in the norm controlling all derivatives in $z$ of orders zero to two. For the singular boundary use $W_a\ge s(u)^2/2$ uniformly, owing to the lower bound on $s(u)$. Away from the explicit term $-W_a\log s(z)^2$, all terms on the right stay uniformly bounded on the full disk. The base value and its gradient stay bounded at $|u|\le1-\kappa$ by the derivative estimate in the smaller disk. As the added constant cancels out of the tangent remainder, this proves
+$$
+G_a(z,u)\ge \tfrac12 s(u)^2[-\log s(z)^2]-C'_\kappa .
+$$
+Choose $r\in(1-\kappa,1)$ sufficiently close to one so that $|z|>r$ implies $G_a(z,u)\ge1$. That region satisfies (999.1) by $J_a\le1$.
+
+On the disk $|z|\le r$, the line segment from $u$ to $z$ stays in the same disk. Integrating the Hessian difference along it gives $|G_a-G_0|\le C_r\epsilon_a|z-u|^2$. The explicit vector formula gives $\phi_a=\phi_0+O_r(\sqrt a)$ with the same two derivatives. The functions $J_a$ and $J_0$ and their first derivatives in $z$ vanish at $z=u$ because the squared overlap of unit vectors has a maximum there. Their second derivatives differ by $O_r(\sqrt a)$ uniformly in $u$, so $|J_a-J_0|\le C_r\sqrt a|z-u|^2$. Using (999.2) and taking $a_\kappa$ smaller if needed now gives (999.1). Cauchy–Schwarz over the true flag law gives the trace bound. For sharpness take $u=0$, $\psi=e_0$, and two equal weights with $z=\pm t$. First take $a\downarrow0$ at fixed $0<t<1$. The half trace distance tends to $t$ and the loss to $-\log(1-t^2)$. Then take $t\downarrow0$, giving a squared full trace quotient tending to four. $\square$
+
