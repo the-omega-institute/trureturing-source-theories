@@ -3207,3 +3207,133 @@ $\|R-A\|_1\le(\sqrt{c(1+\eta)}+C\eta)\sqrt\Delta$, then square.
 $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 968. Trace reconstruction from a classical record of the cyclic Petz experiment
+
+Use the ensemble (966.1) for fixed $m\ge3$ and $\lambda>0$. Write
+$\rho_k=|\psi_k\rangle\langle\psi_k|$. A reconstruction through a
+classical record is any channel of the form
+$\Phi(\rho)=\sum_x\operatorname{Tr}(M_x\rho)\sigma_x$, with a POVM
+$(M_x)$ and output densities $(\sigma_x)$. The measurement may be
+collective. Integrals give the same model for general outcome spaces.
+Write $\delta_{\rm cl}=\inf_\Phi\max_k T(\Phi(\rho_k),\rho_k)$.
+We use the pure-state posterior operator from accessible fidelity
+with a worst-case half-trace loss. [Fuchs and Sasaki, §3](https://arxiv.org/abs/quant-ph/0302092v3)
+
+**Theorem 968.1 (Sharp limiting cost of classical reconstruction).**
+Set $t=1-p_0$, $s=\exp[-\lambda(1-\cos(2\pi/m))]$ and
+$e=1-(\sum_r\sqrt{p_r})^2/m$. Then
+
+$$
+ (1-s)e\le\delta_{\rm cl}\le\min\{\sqrt t,e\},
+ \qquad
+ \delta_{\rm cl}\ge\sqrt{t(1-t)}-2\sqrt{t(t+\delta_{\rm cl})}-t/2.
+\tag{968.1}
+$$
+
+In particular, for every finite positive $\lambda$ the error is positive.
+For fixed $m$ its two limiting equivalents are
+
+$$
+\delta_{\rm cl}\sim\sqrt\lambda\quad(\lambda\downarrow0),
+\qquad
+\delta_{\rm cl}\sim\tfrac12\exp[-2\lambda(1-\cos(2\pi/m))]
+                                      \quad(\lambda\to\infty).
+\tag{968.2}
+$$
+
+The optimum worst-case half-trace error after an arbitrary classical
+record and common preparation for the physical $N$-copy Petz
+experiment of Theorem 966.1 tends to $\delta_{\rm cl}$ for fixed $\lambda$.
+
+*Proof.* The constant vacuum preparation has error $\sqrt t$.
+Use the covariant optimal classification POVM of Corollary 966.2
+and prepare its selected label state to achieve error at most $e$.
+The probability of misclassification is $e$ for every label by
+covariance and each erroneous preparation costs at most one.
+
+For a general measurement and the uniform prior, condition on a
+classical outcome with posterior probabilities $w_k$. The
+conditional expected overlap with the true pure state is at most
+the largest eigenvalue of $M(w)=\sum_k w_k\rho_k$. Its nonzero
+spectrum is the spectrum off zero of the Gram matrix with entries
+$\sqrt{w_kw_l}\langle\psi_k,\psi_l\rangle$. Every off-diagonal
+overlap has modulus at most $s$ by the Gram formula of Theorem
+966.1. For a unit vector $v$ its weighted Gram form is at most
+
+$$
+(1-s)\sum_k w_k |v_k|^2+s\left(\sum_k\sqrt{w_k}|v_k|\right)^2
+\le (1-s)\max_k w_k+s.
+$$
+
+Testing the target projector bounds the half-trace error
+below by one minus the returned overlap. Average over outcomes
+and labels. The mean of $1-\max_k w_k$ is the classification
+error when this measurement is followed by the maximum-posterior
+decision. It is at least $e$. This proves the first lower bound.
+
+For the second lower bound average a channel over the cyclic
+unitary group from Corollary 966.2. This preserves the
+measurement and preparation form and can only reduce its worst
+error. Let $d$ be that error and put
+$\beta=\operatorname{Tr}[(I-|0\rangle\langle0|)
+                         \Phi(|0\rangle\langle0|)]$.
+The averaged input is the diagonal density with weights $p_r$.
+Its true mass outside coordinate zero is $t$. Testing that
+complement and using positivity on all the other input terms
+gives $(1-t)\beta\le t+d$. Covariance makes
+$\Phi(|0\rangle\langle0|)$ diagonal. Write
+$\psi_0=\sqrt{1-t}|0\rangle+\sqrt t|h\rangle$, with $h$ a
+unit vector orthogonal to $|0\rangle$. For each outcome set
+$a_x=\langle0|M_x|0\rangle$ and $b_x=\langle h|M_x|h\rangle$.
+Positivity of the POVM effect gives
+$|\langle0|M_x|h\rangle|\le\sqrt{a_xb_x}$.
+For a prepared density, positivity and trace one give
+
+$$
+|\langle h|\sigma_x|0\rangle|\le
+\min\{1/2,\sqrt{1-\langle0|\sigma_x|0\rangle}\}.
+$$
+
+The baseline contributes zero to this coherence. The input cross
+terms contribute at most
+$2\sqrt{t(1-t)}\sqrt\beta$ by Cauchy–Schwarz using
+$\sum_xa_x(1-\langle0|\sigma_x|0\rangle)=\beta$ and $\sum_xb_x=1$.
+The remaining input term contributes at most $t/2$. Testing the
+difference against the norm-one Hermitian operator supported
+on the two off-diagonal entries $0,h$ bounds its half-trace norm
+below by the modulus of that coherence difference. Thus
+$d\ge\sqrt{t(1-t)}-2\sqrt{t(t+d)}-t/2$. Taking the infimum
+proves the second bound in (968.1). The proof with general
+outcome spaces uses an outcome measure dominating the finite
+matrix-entry measures of the POVM and the corresponding
+integral Cauchy–Schwarz inequality.
+
+As $\lambda\downarrow0$, $t\sim\lambda$ by the Poisson formula.
+Use $\delta_{\rm cl}\le\sqrt t$ in the second lower bound to get
+the first equivalent in (968.2). At large $\lambda$, $s\to0$, so
+the first two bounds give $\delta_{\rm cl}\sim e$. Put
+$x_r=mp_r-1$. Fourier inversion of the Poisson characteristic
+function gives $\max_r|x_r|\le(m-1)s$ and
+
+$$
+\frac1m\sum_r x_r^2
+=\sum_{j=1}^{m-1}\exp[-2\lambda(1-\cos(2\pi j/m))].
+$$
+
+The Taylor expansion of the square root in the success formula
+gives $e=(4m)^{-1}\sum_r x_r^2+O_m(s^3)$. The two extremal
+frequencies $j=1,m-1$ give the large-$\lambda$ equivalent.
+For finite positive $\lambda$ the limiting pure states are
+nonorthogonal and the classification error is positive.
+
+Finally the common channels in Theorem 966.1 compare the
+actual $N$-copy states and the pure-state experiment in both
+directions. Composing a classical reconstruction with the two
+comparison channels on its input and output preserves its
+measurement and preparation form. By contractivity and the
+triangle inequality the respective optimal errors differ by at
+most the sum of the two comparison errors. This proves the
+physical transfer. $\square$
+
+## 追加锚（本行以下为增补区）
