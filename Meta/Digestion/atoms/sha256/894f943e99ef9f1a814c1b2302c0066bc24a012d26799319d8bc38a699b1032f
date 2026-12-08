@@ -1,0 +1,104 @@
+## 456. A suffix-floor-free exponent interval for the exact correlated transverse Hessian
+
+All traces are ordinary matrix traces, and all logarithms are natural.
+Fix $n=m+1\ge2$, positive finite half-biases $L,M_1,\ldots,M_m$, and a
+finite cap $\beta=2C\ge2\max(L,M_1,\ldots,M_m)$. Thus the actual physical
+biases are $2L,2M_j$, while $\beta$ is retained as the cap, including when
+it is strictly larger than all actual biases. Fix arbitrary symmetric
+exchange signs $\varepsilon_{ik}\in\{-1,1\}$, and put
+
+$$
+\begin{gathered}
+t=e^L,\quad v_j=e^{M_j},\quad T=\operatorname{diag}(1,t),\quad
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\\
+q_j(0)=\frac1{1+v_j^2},\quad q_j(1)=\frac{v_j^2}{1+v_j^2},\quad
+q_z=\prod_{j=1}^m q_j(z_j),\quad
+D=d_{2L}\otimes\operatorname{diag}(q_z).
+\end{gathered}
+\tag{456.1}
+$$
+
+In the literal forward Jordan–Wigner frame use
+$e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$,
+$J_i=(\prod_{k<i:\,\varepsilon_{ki}=-1}Z_k)e_i$ and
+$Q_i=J_iJ_i^\ast$. Write $a_1=t^{-2}$ and $a_{j+1}=v_j^{-2}$ for the
+thermal rate ratios; these scalars are distinct from the suffix law $q$.
+For $1<p<\infty$ set
+
+$$
+\begin{gathered}
+p'=\frac p{p-1},\quad h=|2/p-1|,\quad r=1+h,\quad s=1-h,\quad
+c=\frac2{1-h^2},\\
+\alpha_h=\alpha_p^*(2C)
+=\frac{pp'}{2C}
+  \frac{\sinh(C/p)\sinh(C/p')}{\sinh C},\\
+\mathcal E_p(X)=\sum_{i=1}^n\frac c{1+a_i}
+\left[\operatorname{Tr}X^2\{Q_i+a_i(I-Q_i)\}
+-a_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^\ast
+-a_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^\ast\right],\\
+\mathcal U(X)=\operatorname{Tr}X^2(\log X^2-\log D)
+-n_X\log n_X,\qquad n_X=\operatorname{Tr}X^2,\qquad
+\Phi_h(X)=\mathcal E_p(X)-\alpha_h\mathcal U(X).
+\end{gathered}
+\tag{456.2}
+$$
+
+The replacement of $2/p-1$ by its absolute value only exchanges the two
+mixed traces. Both functionals in (456.2) are homogeneous of degree two.
+In particular the mass-normalization term in $\mathcal U$ is part of the
+functional throughout.
+
+Let $\pi=(\pi_z)_{z\in\{0,1\}^m}$ be any faithful probability, with no
+product assumption. In suffix-block order define
+
+$$
+\begin{gathered}
+B_\pi=\bigoplus_z\sqrt{\pi_z}\,T,\quad
+K(w)=\begin{pmatrix}0&w\\\overline w&0\end{pmatrix},\quad
+H(w)=\bigoplus_z K(w_z),\quad R_w=\sum_z|w_z|^2,\\
+N=1+t^2,\qquad N_w=N+2R_w,\qquad
+\rho_{\pi,w}=\frac{(B_\pi+H(w))^2}{N_w}.
+\end{gathered}
+\tag{456.3}
+$$
+
+The complex numbers $w_z$ are independent. For example,
+$\max_z|w_z|<\min_z\sqrt{\pi_z}$ ensures a positive root. This sufficient
+amplitude condition is imposed only at a fixed faithful base, and is not
+a lower-bound hypothesis on the suffix laws in the curvature assertion.
+
+For $K>0$ introduce
+
+$$
+\Gamma_K=2K\coth(K/2),\quad
+k_K(h)=\frac{\cosh(hK)-1}{\cosh K-1},\quad
+S_K(h)=1-k_K(h),\quad
+P_L(h)=\frac{2S_L(h)}{1-h^2},\quad
+u_h=\frac{\alpha_h}{P_L(h)}
+=\frac{S_C(h)}{S_L(h)\Gamma_C}.
+\tag{456.4}
+$$
+
+For an edge in direction $j$, fix all other bits $u$ and denote its
+endpoints by $z_0=(u,j=0)$ and $z_1=(u,j=1)$. Its parameters are
+
+$$
+\begin{gathered}
+x_{j,u}=M_j+\frac12\log\frac{\pi_{z_0}}{\pi_{z_1}},\qquad
+W_{0j}=\frac2{1+v_j^{-2}}=2q_j(1),\quad
+W_{1j}=\frac{2v_j^{-2}}{1+v_j^{-2}}=2q_j(0),\\
+F_h(x)=\frac{1-e^{-x}[k_L(h)\cosh(hx)+h\sinh(hx)]}{S_L(h)},\\
+G_{h,j}(x)=
+\begin{pmatrix}
+F_h(x)&-\varepsilon_{1,j+1}\cosh(hx)\\
+-\varepsilon_{1,j+1}\cosh(hx)&F_h(-x)
+\end{pmatrix},\qquad
+D_j^{\rm edge}=\operatorname{diag}(\sqrt{W_{0j}},\sqrt{W_{1j}}).
+\end{gathered}
+\tag{456.5}
+$$
+
+The row index $u$ in $x_{j,u}$ is essential for a correlated $\pi$.
+The weights $W_{0j},W_{1j}$ are the actual physical weights, and will not
+be replaced by a scalar multiple of the identity in the exact matrix.
+
