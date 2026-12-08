@@ -1,0 +1,17 @@
+**Theorem 995.1 (Tensor formula and the test for all copy numbers).** Let $a_k=(-1)^{k+1}\binom{1/2}{k}$ for $k\ge1$. Then
+$$
+1-D_N=\sum_{k\ge1}a_k m_k^N,\qquad
+\frac12 m_1^N\le 1-D_N\le m_1^N,\qquad
+0\le 1-D_N-\frac12m_1^N\le\frac12m_2^N.
+\tag{995.1}
+$$
+For every finite entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$, the inequality $D_N\le\sqrt{1-e^{-N\Delta}}$ holds for every integer $N\ge1$ if and only if $m_1\ge e^{-\Delta}$. If $m_1<e^{-\Delta}$, it fails whenever $(m_1e^\Delta)^N<1/2$. The complete sequence $(D_N)_{N\ge1}$ determines the probability law assigning weight $w_i$ to $X_i$.
+
+*Proof.* In each flag word both states are pure and have the same word probability. The full trace distance sums the conditional pure-state distances, which are attained by the Helstrom effects in the corresponding blocks. Thus
+$$
+D_N=\mathbb E\sqrt{1-X^{(1)}\cdots X^{(N)}}
+$$
+for independent samples from the single-flag law. The scalar binomial series on $[0,1]$ is $1-\sqrt{1-x}=\sum_{k\ge1}a_k x^k$ with $a_k>0$, $a_1=1/2$ and $\sum_{k\ge1}a_k=1$. The sum identity at $x=1$ follows by monotone convergence from $x<1$. Taking expectations yields (995.1) since $0\le m_{k+1}\le m_k\le1$.
+
+Concavity of $x\mapsto\sqrt{1-x}$ gives $D_N\le\sqrt{1-m_1^N}$. If $m_1<e^{-\Delta}$, (995.1) and $1-\sqrt{1-e^{-N\Delta}}\ge e^{-N\Delta}/2$ give the stated failure criterion. These arguments include $m_1=0$ or $m_1=1$. To recover the law, define the residual $S_k(N)=1-D_N-\sum_{j<k}a_jm_j^N$ recursively from the already recovered moments. Its $N$th root converges to $m_k$ because $a_km_k^N\le S_k(N)\le m_k^N$. If $m_k=0$ all these residuals are zero and so are the subsequent moments. Repeated positive moments are recovered by the same bounds. The moments determine a probability measure on $[0,1]$ by polynomial approximation of continuous functions. $\square$
+

@@ -2040,3 +2040,72 @@ For $N$ copies, let $K$ count the rare flags. It has the same $\operatorname{Bin
 The construction refines the four-value flag obstruction of XV Theorems 983.4–983.5 by fixing the two ordinary return probabilities to their source values. The normalized reference has four spectral values because the rare conditional spectrum is fixed in $(0,1)$ and the common conditional spectrum tends to $\{0,1\}$. Two flags and four normalized spectral values are minimal for this obstruction within classical flag experiments on a retained qubit. One flag gives $B=Q$, and Corollary 992.2 applies through three normalized spectral values.
 
 ## 追加锚（本行以下为增补区）
+
+## 995. Exact tensor criteria for common flag probabilities
+
+Let the retained dimension be finite. Consider positive semidefinite trace-one conditional reference matrices $M_i$ with positive flag probabilities $w_i$, true retained mean $Q=\sum_iw_iM_i>0$, and environment $\tau=\operatorname{diag}(w_i)$. The full reference is $B=\bigoplus_iw_iM_i$. Take a pure retained source $P=|\psi\rangle\langle\psi|$, the product source $A=P\otimes\tau$, and the ordinary return $R=\bigoplus_iw_i|\phi_i\rangle\langle\phi_i|$, where $\phi_i=\sqrt{M_i}Q^{-1/2}\psi$. Suppose $\|\phi_i\|=1$ for all $i$, so $A$ and $R$ have the same actual flag distribution. This normalization and the support condition for finite relative entropy are separate. Finite entropy requires $\psi\in\operatorname{supp}M_i$ in each flag of positive probability. Put $X_i=|\langle\psi,\phi_i\rangle|^2\in[0,1]$, $m_k=\sum_iw_i X_i^k$, and $D_N=\|A^{\otimes N}-R^{\otimes N}\|_1/2$.
+
+**Theorem 995.1 (Tensor formula and the test for all copy numbers).** Let $a_k=(-1)^{k+1}\binom{1/2}{k}$ for $k\ge1$. Then
+$$
+1-D_N=\sum_{k\ge1}a_k m_k^N,\qquad
+\frac12 m_1^N\le 1-D_N\le m_1^N,\qquad
+0\le 1-D_N-\frac12m_1^N\le\frac12m_2^N.
+\tag{995.1}
+$$
+For every finite entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$, the inequality $D_N\le\sqrt{1-e^{-N\Delta}}$ holds for every integer $N\ge1$ if and only if $m_1\ge e^{-\Delta}$. If $m_1<e^{-\Delta}$, it fails whenever $(m_1e^\Delta)^N<1/2$. The complete sequence $(D_N)_{N\ge1}$ determines the probability law assigning weight $w_i$ to $X_i$.
+
+*Proof.* In each flag word both states are pure and have the same word probability. The full trace distance sums the conditional pure-state distances, which are attained by the Helstrom effects in the corresponding blocks. Thus
+$$
+D_N=\mathbb E\sqrt{1-X^{(1)}\cdots X^{(N)}}
+$$
+for independent samples from the single-flag law. The scalar binomial series on $[0,1]$ is $1-\sqrt{1-x}=\sum_{k\ge1}a_k x^k$ with $a_k>0$, $a_1=1/2$ and $\sum_{k\ge1}a_k=1$. The sum identity at $x=1$ follows by monotone convergence from $x<1$. Taking expectations yields (995.1) since $0\le m_{k+1}\le m_k\le1$.
+
+Concavity of $x\mapsto\sqrt{1-x}$ gives $D_N\le\sqrt{1-m_1^N}$. If $m_1<e^{-\Delta}$, (995.1) and $1-\sqrt{1-e^{-N\Delta}}\ge e^{-N\Delta}/2$ give the stated failure criterion. These arguments include $m_1=0$ or $m_1=1$. To recover the law, define the residual $S_k(N)=1-D_N-\sum_{j<k}a_jm_j^N$ recursively from the already recovered moments. Its $N$th root converges to $m_k$ because $a_km_k^N\le S_k(N)\le m_k^N$. If $m_k=0$ all these residuals are zero and so are the subsequent moments. Repeated positive moments are recovered by the same bounds. The moments determine a probability measure on $[0,1]$ by polynomial approximation of continuous functions. $\square$
+
+**Proposition 995.2 (Sharp bounds at prescribed single-copy distance).** Put $\delta=D_1$. Then for every $N\ge1$,
+$$
+\sqrt{1-(1-\delta^2)^N}\le D_N\le 1-(1-\delta)^N.
+\tag{995.2}
+$$
+For each prescribed $0<\delta<1$ and each $N$, the lower bound is attained by a faithful two-flag qubit experiment and the upper bound is approached by faithful three-flag qubit experiments with exactly that $\delta$. Both statements can use a pure source that fails to commute with the retained reference.
+
+*Proof.* Use $U=\sqrt{1-X}$ so that $\mathbb E U=\delta$. With the other coordinates fixed, the function
+$$
+(u_1,\ldots,u_N)\longmapsto\sqrt{1-\prod_j(1-u_j^2)}
+$$
+is a convex function of each $u_j\in[0,1]$. Indeed it has the form $\sqrt{c+d u_j^2}$ with $c,d\ge0$. Successive conditional Jensen steps give the lower bound. Successive use of the chord joining the endpoints in each variable replaces $U$ by a Bernoulli variable on $\{0,1\}$ of mean $\delta$ and gives the upper bound.
+
+For attainment use $Q=\operatorname{diag}(q,h)$ with $h=1-q$ and conditional references
+$$
+M_\pm=Q\pm t\sqrt{qh}\,X,\qquad 0\le t<1,
+$$
+where $X$ interchanges the retained coordinate vectors. Equal weights on opposite signs give mean $Q$. First use $\psi=e_0$. By Proposition 992.4 both flags have the same angle, with sine $b_q(t)=t\sqrt h/(\sqrt{\lambda_+}+\sqrt{\lambda_-})$, where $\lambda_\pm$ are the two eigenvalues of either conditional. This is continuous, starts at zero, and tends to $\sqrt h$ as $t\uparrow1$. Choose $q$ with $\sqrt h>\delta$, then choose $t<1$ giving $b_q(t)=\delta$. For a coherent source take $\psi=(\sqrt{1-\varepsilon},i\sqrt\varepsilon)^{\mathsf T}$ for small positive $\varepsilon$. Its prewhitened vector has pure imaginary relative coherence, hence both returned vectors remain normalized. Conjugation followed by $\operatorname{diag}(1,-1)$ fixes $\psi$, preserves $Q$ and interchanges $M_+$ and $M_-$. It gives equal angles on the two flags. By continuity a fixed $t<1$ with angle above $\delta$ keeps that strict inequality at sufficiently small $\varepsilon$, while the angle is zero at $t=0$. This gives exact lower attainment with a noncommuting source.
+
+For the upper bound take a sequence of faithful pairs as above with common sine $b\to1$, obtainable by $q\downarrow0$, $t\uparrow1$ and, if desired, a sufficiently small positive $\varepsilon$ at each pair. Add a third flag with conditional $Q$ and probability $1-\delta/b$, and give each opposite sign flag probability $\delta/(2b)$. Its actual mean is $Q$ and the returned flag probabilities are preserved. The law of $U$ has exact mean $\delta$ and converges to the Bernoulli law of that mean. The tensor formula then gives the upper limiting value. $\square$
+
+## 996. Finite flag reduction for the ordinary Petz trace score
+
+**Theorem 996.1 (Few flags suffice for a strict score).** In the finite classical flag product-source setting at retained dimension $d$ with $Q>0$ and finite entropy loss, any strict single-copy bound violation
+$$
+\|A-R\|_1^2>c\Delta,\qquad c\ge0,
+\tag{996.1}
+$$
+can be realized with the same $Q$, a pure source, and at most $d^2$ of the original conditional reference densities. The new flag weights have mean $Q$. If the original source is pure and all flag probabilities agree with those of its ordinary return, at most $d^2-1$ densities suffice, with that same source and the same flag probability agreement. On this common-flag class, any failure of the bound $D_N\le\sqrt{1-e^{-N\Delta}}$ for some copy number also yields a witness with at most $d^2-1$ flag densities failing the bound for some copy number. In particular the qubit bounds are four and three flags, respectively.
+
+*Proof.* First consider the general trace statement. Both the loss and the matrix $A-R$ depend linearly on $P$. In a pure-state decomposition, convexity of the squared trace norm gives a violation by at least one pure component. Finite loss passes to every component of positive weight because the joint source support is contained in the reference support. The classical flag formulas at fixed $P,Q$ are
+$$
+\begin{aligned}
+e(w)&=\|A-R\|_1
+ =\sum_i w_i\bigl\|P-\sqrt{M_i}Q^{-1/2}P Q^{-1/2}\sqrt{M_i}\bigr\|_1,\\
+\Delta(w)&=\sum_i w_i\operatorname{Tr}P(\log Q-\log_+ M_i).
+\end{aligned}
+$$
+Finite entropy requires $\operatorname{supp}P\subseteq\operatorname{supp}M_i$ for every retained flag. The logarithm $\log_+M_i$ acts as the logarithm on that support, where its pairing with $P$ is evaluated. This support condition is preserved because the construction uses a subset of the original flags. Here only weights vary and the environment of each new product-source experiment is its own flag law. These two functions are affine on the finite polytope of weights $w_i\ge0$, $\sum_iw_i=1$, $\sum_iw_iM_i=Q$. Zero-weight flags are removed. If $e(w)^2-c\Delta(w)>0$, convexity of this function gives a vertex with positive value by expressing $w$ as a convex combination of vertices. Every vertex has affinely independent conditional densities on its support. Indeed an affine dependence $\sum_i b_iM_i=0$ with $\sum_i b_i=0$ would allow both signs of a sufficiently small perturbation $w_i\mapsto w_i\pm s b_i$ on its positive support. The real affine dimension of the trace-one Hermitian matrices is $d^2-1$, giving the first bound.
+
+For a pure common-flag source set $z=Q^{-1/2}\psi$. Its allowed conditional densities lie in the extra affine hyperplane $\langle z,M_i z\rangle=1$. At $d\ge2$ the rank-one functional is independent of the trace functional, so the affine dimension is at most $d^2-2$. Dimension one has zero trace error and no strict witness. The same vertex argument therefore gives at most $d^2-1$ flags for the trace violation, and the normalization of each returned vector is preserved. In this class $m_1(w)$ is affine in the weights. By Theorem 995.1, failure at some copy number implies $e^{-\Delta(w)}-m_1(w)>0$. This function is convex on the same polytope, so a vertex gives positive value and Theorem 995.1 supplies a finite copy number witnessing failure there. $\square$
+
+If $P$ and all original $M_i$ are real in a common retained basis, choose the source eigenvectors real in the first reduction. The same proof takes place in the real symmetric trace-one affine space. Its dimension is $d(d+1)/2-1$, and the common-probability constraint lowers it by one for a real pure source and $d\ge2$. Thus the two flag bounds are $d(d+1)/2$ and $d(d+1)/2-1$ in this real setting, which give three and two for a qubit.
+
+The reduction in §996 constructs a new physical flag experiment by reweighting its conditional densities. The construction preserves the retained marginal and, in the common-flag case, the normalization of each returned block. The environment of the reduced experiment carries the resulting probability law.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,23 @@
+**Theorem 996.1 (Few flags suffice for a strict score).** In the finite classical flag product-source setting at retained dimension $d$ with $Q>0$ and finite entropy loss, any strict single-copy bound violation
+$$
+\|A-R\|_1^2>c\Delta,\qquad c\ge0,
+\tag{996.1}
+$$
+can be realized with the same $Q$, a pure source, and at most $d^2$ of the original conditional reference densities. The new flag weights have mean $Q$. If the original source is pure and all flag probabilities agree with those of its ordinary return, at most $d^2-1$ densities suffice, with that same source and the same flag probability agreement. On this common-flag class, any failure of the bound $D_N\le\sqrt{1-e^{-N\Delta}}$ for some copy number also yields a witness with at most $d^2-1$ flag densities failing the bound for some copy number. In particular the qubit bounds are four and three flags, respectively.
+
+*Proof.* First consider the general trace statement. Both the loss and the matrix $A-R$ depend linearly on $P$. In a pure-state decomposition, convexity of the squared trace norm gives a violation by at least one pure component. Finite loss passes to every component of positive weight because the joint source support is contained in the reference support. The classical flag formulas at fixed $P,Q$ are
+$$
+\begin{aligned}
+e(w)&=\|A-R\|_1
+ =\sum_i w_i\bigl\|P-\sqrt{M_i}Q^{-1/2}P Q^{-1/2}\sqrt{M_i}\bigr\|_1,\\
+\Delta(w)&=\sum_i w_i\operatorname{Tr}P(\log Q-\log_+ M_i).
+\end{aligned}
+$$
+Finite entropy requires $\operatorname{supp}P\subseteq\operatorname{supp}M_i$ for every retained flag. The logarithm $\log_+M_i$ acts as the logarithm on that support, where its pairing with $P$ is evaluated. This support condition is preserved because the construction uses a subset of the original flags. Here only weights vary and the environment of each new product-source experiment is its own flag law. These two functions are affine on the finite polytope of weights $w_i\ge0$, $\sum_iw_i=1$, $\sum_iw_iM_i=Q$. Zero-weight flags are removed. If $e(w)^2-c\Delta(w)>0$, convexity of this function gives a vertex with positive value by expressing $w$ as a convex combination of vertices. Every vertex has affinely independent conditional densities on its support. Indeed an affine dependence $\sum_i b_iM_i=0$ with $\sum_i b_i=0$ would allow both signs of a sufficiently small perturbation $w_i\mapsto w_i\pm s b_i$ on its positive support. The real affine dimension of the trace-one Hermitian matrices is $d^2-1$, giving the first bound.
+
+For a pure common-flag source set $z=Q^{-1/2}\psi$. Its allowed conditional densities lie in the extra affine hyperplane $\langle z,M_i z\rangle=1$. At $d\ge2$ the rank-one functional is independent of the trace functional, so the affine dimension is at most $d^2-2$. Dimension one has zero trace error and no strict witness. The same vertex argument therefore gives at most $d^2-1$ flags for the trace violation, and the normalization of each returned vector is preserved. In this class $m_1(w)$ is affine in the weights. By Theorem 995.1, failure at some copy number implies $e^{-\Delta(w)}-m_1(w)>0$. This function is convex on the same polytope, so a vertex gives positive value and Theorem 995.1 supplies a finite copy number witnessing failure there. $\square$
+
+If $P$ and all original $M_i$ are real in a common retained basis, choose the source eigenvectors real in the first reduction. The same proof takes place in the real symmetric trace-one affine space. Its dimension is $d(d+1)/2-1$, and the common-probability constraint lowers it by one for a real pure source and $d\ge2$. Thus the two flag bounds are $d(d+1)/2$ and $d(d+1)/2-1$ in this real setting, which give three and two for a qubit.
+
+The reduction in §996 constructs a new physical flag experiment by reweighting its conditional densities. The construction preserves the retained marginal and, in the common-flag case, the normalization of each returned block. The environment of the reduced experiment carries the resulting probability law.
+
