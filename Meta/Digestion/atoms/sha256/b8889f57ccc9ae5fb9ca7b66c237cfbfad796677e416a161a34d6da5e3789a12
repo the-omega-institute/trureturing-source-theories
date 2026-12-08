@@ -1,0 +1,77 @@
+**Theorem 964.2 (Trace and collective transfer with spectral cardinality).**
+Let $Q$ be any faithful retained qubit density, $P$ any retained source
+density, and let $(1-\eta)D\preceq B\preceq(1+\eta)D$ with
+$0<\eta\le1/2$. With $H=B-D$ and the two actual partial traces of $H$
+zero, an absolute constant $C$ gives
+
+$$
+\begin{aligned}
+\|R-A-L_D(H)\|_1&\le C\eta\ell_m\sqrt\Delta,\\
+\|M_B-\widehat M\|_2&\le C\eta\ell_m\sqrt\Delta,\\
+T(R^{\otimes N},\widehat R^{\otimes N})&\le
+   C\eta\ell_m\sqrt{N\Delta}.
+\end{aligned}
+\tag{964.1}
+$$
+
+Here $M_B=\sqrt B D^{-1/2}\sqrt A$ and $\widehat M$ is defined in
+Theorem 963.3. The constants admit collapsing retained and
+environmental spectra, arbitrary environmental multiplicities,
+and source rank loss.
+
+*Proof.* First suppose $\gamma_Q<1/3$. Let $x$ and $y$ run over
+the eigenvalues of $\sqrt B$ and $\sqrt D$, respectively, with
+spectral projections $E_x,F_y$. Set $Z=\sqrt B-\sqrt D$ and
+$T_0=B^{-1/2}HD^{-1/2}$, so $\|T_0\|\le\eta/\sqrt{1-\eta}$ by
+the relative sandwich. The mixed Sylvester identity in §952 gives
+
+$$
+ E_x ZF_y=\frac{xy}{x+y} E_xT_0F_y.
+$$
+
+For either input pole $t$ of a source column in (952.6), the
+first inverse identity gives
+
+$$
+ c_t^B-c_t^D=-(\sqrt B+t)^{-1}Zc_t^D.
+$$
+
+The operator on the right has symbol
+$[x/(x+t)][y/(x+y)]$ on $T_0$. The first factor is a row contraction.
+The second is controlled by Lemma 964.1 with at most $2m$ column
+representatives. Indeed $y=\sqrt{q_i}\sqrt{\tau_l}$ has representative
+$\sqrt{q_i}e^k$ when $\log\sqrt{\tau_l}\in[k,k+1)$.
+Thus the error for each input pole is
+at most $C\eta\ell_m\|c_t^D\|$ in vector norm. The energy estimate
+(952.9) bounds the sum of squared input-pole norms by
+$3\mathcal E_D(v)/2$. Apply the triangle inequality in each column
+and sum squared errors with the exact weights $p_\alpha\tau_l$
+in (952.7). This yields
+
+$$
+\|(Z-S)D^{-1/2}\sqrt A\|_2\le
+ C\eta\ell_m\sqrt{\mathcal E_D(H)}.
+\tag{964.2}
+$$
+
+When $\gamma_Q\ge1/3$, the retained eigenvalues have an absolute
+positive lower bound since the function in (952.2) tends to zero
+as their ratio tends to infinity. The amplitude estimate in the
+proof of Theorem 963.3 applies on this compact retained spectrum
+with the same two marginals. Combining the two ranges and using
+(952.5) gives the bound in (964.2) with $\sqrt\Delta$ on the right.
+
+Equations (952.7)–(952.9) and Theorem 952.1 bound
+$\|SD^{-1/2}\sqrt A\|_2^2$ and $\|ZD^{-1/2}\sqrt A\|_2^2$ by
+$C\Delta$. For the first bound at $\gamma_Q\ge1/3$ use the
+positive Gram in (952.8), combining repeated poles as prescribed
+there. The norm-one correction for the Sylvester amplitude uses
+the real first variation and estimate in Theorem 963.3.
+It costs at most $C\Delta\le C'\eta\sqrt\Delta$ by (952.5) and
+$\Delta\le\eta^2/(1-\eta)$. The two linear terms in the trace
+remainder each have norm at most the left side of (964.2), by
+Schatten Hölder and $\|\sqrt A\|_2=1$. Its quadratic term has
+norm $\|ZD^{-1/2}\sqrt A\|_2^2$. This proves the first two bounds
+in (964.1). Vectorization and partial trace of the $N$-fold
+purifications, as in Theorem 963.3, give the third. $\square$
+

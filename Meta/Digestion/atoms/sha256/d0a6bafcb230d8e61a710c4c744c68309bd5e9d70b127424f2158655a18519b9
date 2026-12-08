@@ -1,0 +1,9 @@
+## 964. Collective Petz comparison across a collapsing retained spectrum
+
+Use (952.1) with both actual marginals fixed. Let $m$ be the number
+of occupied unit intervals $[k,k+1)$, $k\in\mathbb Z$, in the spectrum
+of $\log\sqrt\tau$. One can instead use the number of distinct
+eigenvalues of $\tau$. Multiplicities are arbitrary. Write
+$\ell_m=1+\log(2m)$ and use the Sylvester matrices $S,L_D(H)$ and the
+normalized density $\widehat R$ of §963.
+

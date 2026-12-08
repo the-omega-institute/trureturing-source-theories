@@ -2539,3 +2539,166 @@ prior average and the infimum over decision rules in each experiment
 gives the claimed risk comparison. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 964. Collective Petz comparison across a collapsing retained spectrum
+
+Use (952.1) with both actual marginals fixed. Let $m$ be the number
+of occupied unit intervals $[k,k+1)$, $k\in\mathbb Z$, in the spectrum
+of $\log\sqrt\tau$. One can instead use the number of distinct
+eigenvalues of $\tau$. Multiplicities are arbitrary. Write
+$\ell_m=1+\log(2m)$ and use the Sylvester matrices $S,L_D(H)$ and the
+normalized density $\widehat R$ of §963.
+
+**Lemma 964.1 (Rectangular Schur estimate from the column spectrum).**
+Let $E_x,F_y$ be spectral decompositions with positive parameters
+and suppose that each column parameter can be written
+$y=y_0e^\epsilon$ with $0\le\epsilon\le1$ and with $y_0$ taking at most
+$r$ values. The map
+
+$$
+T\longmapsto \sum_{x,y}\frac{y}{x+y} E_x T F_y
+$$
+
+has operator norm at most $C(1+\log r)$ with an absolute $C$.
+
+*Proof.* For a real threshold $u$ order the columns as
+$y_1<\cdots<y_r$. Assign a row $x$ to the cutoff
+$k=\#\{j:\log y_j-\log x<u\}$. The symbol of the threshold
+$\log y_j-\log x\ge u$ is then $1_{j>k}$. On the cyclic group
+of length $n=2r+1$, let $a$ be the indicator of the residues
+$1,\ldots,r$. As $1-r\le j-k\le r$, the symbol is exactly
+$a(j-k)$. The normalized Fourier coefficients obey
+$|\widehat a(0)|=r/n$ and
+
+$$
+ |\widehat a(h)|\le
+     \min\left(\frac r n,\frac1{n|\sin(\pi h/n)|}\right),
+ \qquad 1\le h\le n-1.
+$$
+
+The bound follows from the finite geometric sum. Summing these
+bounds gives $C(1+\log r)$ because
+$|\sin(\pi h/n)|\ge2\min(h,n-h)/n$. Each Fourier mode acts by
+multiplication by unitaries on the left and right, using the row
+classes and sorted column projections. The same bound holds for
+every threshold. For $\sigma(v)=(1+e^{-v})^{-1}$, integrate these
+threshold symbols against the probability density $\sigma'(u)$.
+The integrated symbol is $\sigma(\log y-\log x)=y/(x+y)$.
+
+This proves the bound for the representative parameters $y_0$.
+To pass to the actual parameters, write the correction as
+
+$$
+\int_0^1 \mathbf 1_{\{t\le\epsilon\}}
+                 \sigma'(\log y_0-\log x+t)\,dt.
+$$
+
+The indicator is a column projection. The other factor has Schur
+norm bounded by $(2\pi)^{-1}\|\widehat{\sigma'}\|_1$ by Fourier
+inversion, since each exponential in the difference is a product
+of a left and a right unitary. This integral of the Fourier transform
+is finite because $\sigma'$ and its second derivative are integrable.
+Integration over $t$ costs an absolute constant. Repeated
+representatives are grouped as spectral projections when applying
+the threshold estimate.
+$\square$
+
+**Theorem 964.2 (Trace and collective transfer with spectral cardinality).**
+Let $Q$ be any faithful retained qubit density, $P$ any retained source
+density, and let $(1-\eta)D\preceq B\preceq(1+\eta)D$ with
+$0<\eta\le1/2$. With $H=B-D$ and the two actual partial traces of $H$
+zero, an absolute constant $C$ gives
+
+$$
+\begin{aligned}
+\|R-A-L_D(H)\|_1&\le C\eta\ell_m\sqrt\Delta,\\
+\|M_B-\widehat M\|_2&\le C\eta\ell_m\sqrt\Delta,\\
+T(R^{\otimes N},\widehat R^{\otimes N})&\le
+   C\eta\ell_m\sqrt{N\Delta}.
+\end{aligned}
+\tag{964.1}
+$$
+
+Here $M_B=\sqrt B D^{-1/2}\sqrt A$ and $\widehat M$ is defined in
+Theorem 963.3. The constants admit collapsing retained and
+environmental spectra, arbitrary environmental multiplicities,
+and source rank loss.
+
+*Proof.* First suppose $\gamma_Q<1/3$. Let $x$ and $y$ run over
+the eigenvalues of $\sqrt B$ and $\sqrt D$, respectively, with
+spectral projections $E_x,F_y$. Set $Z=\sqrt B-\sqrt D$ and
+$T_0=B^{-1/2}HD^{-1/2}$, so $\|T_0\|\le\eta/\sqrt{1-\eta}$ by
+the relative sandwich. The mixed Sylvester identity in §952 gives
+
+$$
+ E_x ZF_y=\frac{xy}{x+y} E_xT_0F_y.
+$$
+
+For either input pole $t$ of a source column in (952.6), the
+first inverse identity gives
+
+$$
+ c_t^B-c_t^D=-(\sqrt B+t)^{-1}Zc_t^D.
+$$
+
+The operator on the right has symbol
+$[x/(x+t)][y/(x+y)]$ on $T_0$. The first factor is a row contraction.
+The second is controlled by Lemma 964.1 with at most $2m$ column
+representatives. Indeed $y=\sqrt{q_i}\sqrt{\tau_l}$ has representative
+$\sqrt{q_i}e^k$ when $\log\sqrt{\tau_l}\in[k,k+1)$.
+Thus the error for each input pole is
+at most $C\eta\ell_m\|c_t^D\|$ in vector norm. The energy estimate
+(952.9) bounds the sum of squared input-pole norms by
+$3\mathcal E_D(v)/2$. Apply the triangle inequality in each column
+and sum squared errors with the exact weights $p_\alpha\tau_l$
+in (952.7). This yields
+
+$$
+\|(Z-S)D^{-1/2}\sqrt A\|_2\le
+ C\eta\ell_m\sqrt{\mathcal E_D(H)}.
+\tag{964.2}
+$$
+
+When $\gamma_Q\ge1/3$, the retained eigenvalues have an absolute
+positive lower bound since the function in (952.2) tends to zero
+as their ratio tends to infinity. The amplitude estimate in the
+proof of Theorem 963.3 applies on this compact retained spectrum
+with the same two marginals. Combining the two ranges and using
+(952.5) gives the bound in (964.2) with $\sqrt\Delta$ on the right.
+
+Equations (952.7)–(952.9) and Theorem 952.1 bound
+$\|SD^{-1/2}\sqrt A\|_2^2$ and $\|ZD^{-1/2}\sqrt A\|_2^2$ by
+$C\Delta$. For the first bound at $\gamma_Q\ge1/3$ use the
+positive Gram in (952.8), combining repeated poles as prescribed
+there. The norm-one correction for the Sylvester amplitude uses
+the real first variation and estimate in Theorem 963.3.
+It costs at most $C\Delta\le C'\eta\sqrt\Delta$ by (952.5) and
+$\Delta\le\eta^2/(1-\eta)$. The two linear terms in the trace
+remainder each have norm at most the left side of (964.2), by
+Schatten Hölder and $\|\sqrt A\|_2=1$. Its quadratic term has
+norm $\|ZD^{-1/2}\sqrt A\|_2^2$. This proves the first two bounds
+in (964.1). Vectorization and partial trace of the $N$-fold
+purifications, as in Theorem 963.3, give the third. $\square$
+
+**Corollary 964.3 (Directional trace and critical-copy consequences).**
+On any class of these tuples with a uniform directional bound
+$\|L_D(H)\|_1^2\le c\mathcal E_D(H)$, the finite coefficient is
+$c+O(\eta\ell_m)$ when $\eta\ell_m\le1$. Its error constant depends
+only on an upper bound on $c$. For finite families on a common
+output space, the decision risk of every bounded-loss collective
+experiment is approximated by the normalized Sylvester experiment
+whenever $\max(\eta\ell_m\sqrt{N\Delta})$ over the labels tends to zero.
+This includes bounded $N\Delta$ with $\eta\log(2m)\to0$, while the
+minimum retained and environmental eigenvalues may both tend to zero.
+In terms of the environmental condition number $\kappa_\tau$, the
+same estimate holds with $\ell_m$ replaced by a constant times
+$1+\log(1+\log\kappa_\tau)$.
+
+*Proof.* The trace triangle inequality and (952.5) give the
+coefficient bound by squaring
+$\sqrt{c(1+\eta)}+C\eta\ell_m$. The common identity map compares the
+reduced states in both directions using the last line of (964.1).
+Taking a prior average and optimizing the decision rule gives the
+risk estimate, as in Theorem 963.3. $\square$
+
+## 追加锚（本行以下为增补区）
