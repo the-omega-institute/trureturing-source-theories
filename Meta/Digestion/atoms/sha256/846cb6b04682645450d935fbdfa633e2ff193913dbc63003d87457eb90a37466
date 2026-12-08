@@ -1,0 +1,13 @@
+**Proposition 1009.1 (A trace-weighted fidelity certificate).** Set $b_*=\mathbb E(\ell_z\alpha_z)$. This number is real and positive, and
+$$
+\Delta\ge -2\log b_*+2\mathbb E\log \ell_z .
+\tag{1009.1}
+$$
+In particular $m_1\ge e^{-\Delta}$ if
+$$
+b_*^2\le m_1\exp(2\mathbb E\log\ell_z).
+\tag{1009.2}
+$$
+
+*Proof.* For a trace-one qubit matrix, with $d_z=\sqrt{\det M_a(z)}$, the square-root formula gives $\ell_z=\sqrt{1+2d_z}$ and $\ell_z R_z=M_a(z)+d_z I$. Hence the trace-weighted matrix average is $K_*=\mathbb E(\ell_z R_z)=Q+(\mathbb E d_z)I$, where $Q=M_a(u)$. In particular $K_*$ commutes with $L=\sqrt{Q}$. The canonical amplitude is $b_*=\langle\psi,K_*L^{-1}\psi\rangle>0$. Operator log Jensen gives $\mathbb E\log R_z\preceq\log K_*-(\mathbb E\log\ell_z)I$. Since $K_*$ and $L$ commute, scalar log Jensen against the spectral weights of $\psi$ gives $\langle\psi,(\log K_*-\log L)\psi\rangle\le\log b_*$. Combine these two bounds with the actual loss $2\langle\psi,(\log L-\mathbb E\log R_z)\psi\rangle$ to get (1009.1), which gives (1009.2). $\square$
+
