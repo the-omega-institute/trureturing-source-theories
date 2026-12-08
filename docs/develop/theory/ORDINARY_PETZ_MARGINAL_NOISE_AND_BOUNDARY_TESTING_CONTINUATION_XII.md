@@ -4474,3 +4474,171 @@ Both terms are nonnegative by data processing. We computed their sum, not a univ
 **Sources and verification 935.5.** This is a `repo-derived` full proof adapted from the independently reviewed derivation, *General quantum-output obstruction for an actual ordinary Petz return*, 2026-12-08, persistent artifact `nonproduct-classical-quantum-output-proof.txt`, especially its §§2–9 and 11–12. That review checked the faithful pad, supported source, arbitrary quantum outputs, singular compact limits, Schur estimate, no-sector core bound and physical entropy cancellation; its finite numerical checks are supplementary and are not premises here. The mathematical inputs are standard finite-matrix facts: the spectral theorem and continuous positive square root, operator monotonicity of that root, compactness in fixed dimension, positive block Gram matrices and Schur complements, unitary Schur triangularization, trace duality, Cauchy–Schwarz, direct-sum relative entropy and CPTP data processing. The earlier stochastic-output argument is not used to infer a quantum-output bound. This append preserves the pin's manuscript bytes and numbering, claims no external priority, and makes no claim of Lean verification, freezing or official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 936. Untagged product compression at finite true entropy loss
+
+This append extends the product comparison of §935.3 to environmental encoders that may mix every sector.
+Use the construction and notation of §935 at Theory pin `f31e3ba13fba399785bd2e1133aaa88805ed43ab`.
+In particular $H=\mathbb C^2$, $P=|2\rangle\langle2|$, $Q_s=\operatorname{diag}(1,s)/(1+s)$,
+$z=1/2$, $c_*=\sqrt3/4$, $b_*=1/(2\sqrt2)$, and $\gamma_*=c_*-b_*>0$.
+Traces are ordinary, logarithms natural, and $d_{\rm tr}(u,v)=\|u-v\|_1/2$.
+The effects $W_i=(\begin{smallmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{smallmatrix})$, rare states $b_{m,s},t_m$,
+and constants $\eta,w,\mu,c_m,h_m,e_{m,K},b_{m,K},\delta_{m,s},\delta_m^0$ are exactly those of §935.
+Thus $\mu<1/(4m)$, $e_{m,K}=3zK\sqrt w+\sqrt{K\eta}$, and $b_{m,K}=e_{m,K}+h_m/\sqrt2$.
+
+**Theorem 936.1 (Untagged finite-window product obstruction).** Fix $\lambda>0$ and $0<g<\gamma_*$.
+For any prescribed finite integer caps $K_N\ge1$, set, for all sufficiently large $N$,
+$$
+ p_N=\lambda/N,\qquad m_N=\max\{2,\lceil(K_N+1)^4/p_N^2\rceil\}.
+$$
+There are encoder-independent $s_N\downarrow0$ for which the faithful reference and supported physical source
+$$
+ B_N=(1-p_N)Q_{s_N}\otimes|c\rangle\langle c|\oplus p_Nb_{m_N,s_N},\qquad
+ A_N=(1-p_N)P\otimes|c\rangle\langle c|\oplus p_Nt_{m_N}
+$$
+have marginals $Q_{s_N},P$. Put $R_N=\mathcal R_{B_N}(P)$.
+For every product of environmental CPTP maps $\mathcal C_N=\bigotimes_{j=1}^NC_{N,j}$,
+where each output has dimension at most $K_N$, the actual trace-one states satisfy
+$$
+ d_{\rm tr}\!\left(\mathcal C_N(R_N^{\otimes N}),
+ \mathcal R_{\mathcal C_N(B_N^{\otimes N})}(P^{\otimes N})\right)
+ \ge1-(1-\kappa_gp_N)^N\ge1-e^{-\kappa_g\lambda},\qquad
+ \kappa_g=g^4/40960.
+$$
+All output records count toward the cap. The channels may vary with position and all physical parameters,
+and their outputs may be noncommuting or singular. Their action on $H$ is the identity.
+The true entropy drop under discarding the entire environment is
+$$
+ \Delta_N=D(A_N\|B_N)-D(P\|Q_{s_N})=p_N\delta_{m_N,s_N},\qquad
+ N\Delta_N\longrightarrow\lambda\log(4/3).
+$$
+
+*Proof.* Fix finite $p,m,K,s$, and abbreviate the encoded original and recomputed returns by
+$S=C(R)$ and $T=\mathcal R_{C(B)}(P)$. Write $\omega_c=C_E(|c\rangle\langle c|)$,
+$\omega_i=C_E(|i\rangle\langle i|)$, and set
+$$
+ C_0=(1-p)\omega_c,\quad A=\sum_i\alpha_i\omega_i,\quad
+ Z=\sum_i\beta_i\omega_i=Z^*,\quad D=\sum_i d_i\omega_i.
+$$
+Only these density matrices enter the cq inputs; no dephasing assumption on the channel is required.
+The full positive square root, rather than separate roots of overlapping outputs, gives
+$$
+ F=(1+s)C(B)=\begin{pmatrix}A_f&\sqrt s Z_f\\\sqrt s Z_f&sD_f\end{pmatrix},\quad
+ (A_f,Z_f,D_f)=(C_0+pA,pZ,C_0+pD),\quad
+ \sqrt F=\begin{pmatrix}X&\sqrt s M\\\sqrt s M^*&\sqrt s N\end{pmatrix},\quad X,N\ge0.
+$$
+Consequently, at every positive $s$,
+$$
+ X^2+sMM^*=A_f,\quad XM+\sqrt s MN=Z_f,\quad M^*M+N^2=D_f,
+ \qquad T=\begin{pmatrix}MM^*&MN\\NM^*&N^2\end{pmatrix}.
+$$
+Also $S=P\otimes C_0+pU$, where $U=C(\mathcal R_b(P))\ge0$ has trace one.
+Both $S,T$ have trace exactly one: the retained reference marginal is still $Q_s$,
+and cyclicity gives $\operatorname{Tr}\mathcal R_{C(B)}(P)=\operatorname{Tr}P=1$.
+The signed coherence estimate in the proof of §935.2 states uniformly over these encoders that
+$$
+ \operatorname{Re}\operatorname{Tr}(S_{12}-T_{12})\ge pg
+ \quad\text{for sufficiently small }s,
+ \quad\text{provided }c_m-b_{m,K}-2z\mu>g.
+$$
+This is the fixed-$(p,m,K)$ compactness assertion of §935.2, including singular output limits.
+Its support argument and entropy cancellation need not be repeated here.
+
+The new ingredient is a finite-$s$ output-core energy estimate.
+Since $F\ge\operatorname{diag}(C_0,sC_0)$, square-root monotonicity gives $N\ge\sqrt{C_0}$.
+It follows that $\operatorname{Tr}N^2\ge\operatorname{Tr}C_0=1-p$, hence
+$$
+ \|M\|_2^2\le p,\qquad N^2\le C_0+pD,\qquad\|N\|\le1.
+$$
+Only the trace inequality is used; $N^2\ge C_0$ is not needed.
+As $\|Z\|_2\le\|Z\|_1\le2z\mu$, the root identities imply
+$$
+ \begin{aligned}
+ \|\sqrt{C_0}M\|_2^2
+ &\le\operatorname{Tr}M^*A_fM
+ =\|XM\|_2^2+s\|M^*M\|_2^2\\
+ &\le(2pz\mu+\sqrt{sp})^2+sp^2=:E_{p,m,s}.
+ \end{aligned}
+$$
+Take the spectral filter $\Pi=1_{[0,p/K]}(C_0)$ and $Q=I-\Pi$.
+It has $\operatorname{Tr}\Pi C_0\le p$, while the complementary leakage obeys
+$$
+ b:=\operatorname{Tr}QMM^*\le(K/p)E_{p,m,s}.
+$$
+Let $a=(g/4)^2$, and suppose $b\le ap/2$ and $\sqrt b\le gp/4$.
+There are two cases, each giving a measurement whose informative outcomes have mass $O(p)$.
+
+If $u:=\operatorname{Tr}QS_{11}\ge ap$, use the binary measurement with event
+$|1\rangle\langle1|\otimes Q$. Its probabilities are $u,b\le p$, with $u-b\ge ap/2$.
+If $u<ap$, positive-block Cauchy–Schwarz instead gives
+$$
+ |\operatorname{Tr}QS_{12}|\le\sqrt{up}\le gp/4,\qquad
+ |\operatorname{Tr}QT_{12}|\le\sqrt b\le gp/4.
+$$
+The signed coherence gap therefore leaves
+$\operatorname{Re}\operatorname{Tr}\Pi(S_{12}-T_{12})\ge gp/2$.
+Use the three-outcome measurement
+$$
+ |+\rangle\langle+|\otimes\Pi,\quad|-\rangle\langle-|\otimes\Pi,\quad I_H\otimes Q,
+ \qquad |\pm\rangle=(|1\rangle\pm|2\rangle)/\sqrt2.
+$$
+The first two outcomes have total mass at most $2p$ in $S$ and $3p$ in $T$.
+Their signed differences $d_+,d_-$ satisfy $d_+-d_-\ge gp$.
+Thus, in either case, outcome distributions $u_i,v_i$ and an informative set $J$ satisfy
+$$
+ \sum_{i\in J}(u_i+v_i)\le5p,\qquad
+ \sum_{i\in J}|u_i-v_i|\ge ap/2.
+$$
+This measurement uses the actual output and retained qubit, with no supplied sector tag.
+Cauchy–Schwarz yields the classical Hellinger estimate
+$$
+ \left(\sum_{J}|u_i-v_i|\right)^2
+ \le2\sum_J(u_i+v_i)\sum_i(\sqrt{u_i}-\sqrt{v_i})^2,
+ \qquad 1-\sum_i\sqrt{u_iv_i}\ge a^2p/80\ge\kappa_gp.
+$$
+Zero probabilities cause no difficulty. Choose this measurement separately for each channel.
+Bhattacharyya coefficients multiply on product distributions, and their total variation is at least
+one minus that coefficient. Measurement contraction proves the asserted trace bound.
+Positive roots and marginal factors tensor exactly, so the second compared state really equals
+$\bigotimes_j\mathcal R_{C_{N,j}(B_N)}(P)$.
+
+It remains to choose all parameters simultaneously. More generally it suffices to have
+$$
+ m_N\to\infty,\qquad K_N/\sqrt{m_N}\to0,\qquad K_N/(m_N^2p_N)\to0.
+$$
+These conditions give $c_m-b_{m,K}-2z\mu\to\gamma_*$.
+After fixing each finite $(p_N,m_N,K_N)$, choose $s_N$ below its uniform coherence threshold,
+with $|\delta_{m_N,s_N}-\delta_{m_N}^0|\le1/N$, $s_N<s_{N-1}/2$, and
+$$
+ 0<s_N<1/N,\qquad s_N\le p_N^4/(K_N+1).
+$$
+Indeed the finite-$s$ estimate gives, uniformly over encoders,
+$$
+ \frac b{p^2}\le\frac{8Kz^2\mu^2}{p}+\frac{(2+p)Ks}{p^2}
+ \le\frac{Kz^2}{2m^2p}+\frac{3Ks}{p^2}\longrightarrow0.
+$$
+This supplies both leakage conditions. The explicit $m_N$ in the theorem satisfies all requirements.
+By §935.3 the physical direct-sum identity is exactly $\Delta=p\delta_{m,s}$,
+and $\delta_{m,s}\to\delta_m^0\to\log(4/3)$ in the stipulated diagonal order.
+This proves the true entropy limit, without a proxy loss or an interchange of limits. $\square$
+
+**Corollary 936.2 (Linear scale count at fixed local memory).** For every fixed integer local cap $k\ge1$,
+one may instead take $K_N=k$ and $m_N=N$, with the same conclusions and a suitable diagonal $s_N$.
+Indeed $k/\sqrt N\to0$ and $k/(N^2p_N)\to0$.
+The filter requirement is $m_N\gg\sqrt{K_N/p_N}$, together with the coherence requirement
+$K_N/\sqrt{m_N}\to0$; both hold here. In particular $k=1$ is included.
+The thresholds for any finite list of additional fixed-$m$ limits may be imposed on the same $s_N$.
+
+**Scope 936.3.** The result concerns the specified encoded-original and recomputed returns for product channels.
+It permits arbitrary sector mixing locally and growing local output caps, with every accessible record charged.
+The filter measurement depends on the encoder; its use does not require an encoder-independent test.
+The small-$s$ choice is diagonal, with no asserted polynomial precision or condition-number bound.
+The entropy is the full physical loss before compression, not a lower bound on either stage of its decomposition.
+The collective memory comparison is treated separately in §937.
+
+**Sources and verification 936.4.** This repo-derived append uses §935.2's signed uniform estimate and
+§935.3's physical entropy identity at the stated pin, and the supplied proof `petz-untagged-core-filter-append.txt`.
+The additional filter, two-case measurement, constants and Hellinger tensorization were checked directly.
+This is a mathematical manuscript verification, without external priority, Lean, freezing or official-acceptance claims.
+
+## 追加锚（本行以下为增补区）

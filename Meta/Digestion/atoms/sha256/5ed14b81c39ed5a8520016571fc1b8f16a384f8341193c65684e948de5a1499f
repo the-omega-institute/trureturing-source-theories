@@ -1,0 +1,7 @@
+**Corollary 936.2 (Linear scale count at fixed local memory).** For every fixed integer local cap $k\ge1$,
+one may instead take $K_N=k$ and $m_N=N$, with the same conclusions and a suitable diagonal $s_N$.
+Indeed $k/\sqrt N\to0$ and $k/(N^2p_N)\to0$.
+The filter requirement is $m_N\gg\sqrt{K_N/p_N}$, together with the coherence requirement
+$K_N/\sqrt{m_N}\to0$; both hold here. In particular $k=1$ is included.
+The thresholds for any finite list of additional fixed-$m$ limits may be imposed on the same $s_N$.
+
