@@ -1,0 +1,62 @@
+**Lemma 939.1 (Actual finite-$s$ population bound and original limit).**
+Let $W=(\begin{smallmatrix}A&Z\\Z^*&D_0\end{smallmatrix})>0$ on
+$(H_+\oplus\mathbb CP_N)\otimes S$, with finite environmental space $S$.
+Let $D_H$ be the diagonal operator whose retained entries are $s^{d/2}$,
+where $d<N$ counts low bits, and put $d_s=s^{N/2}$.
+For $F=\operatorname{diag}(D_H,d_s)W\operatorname{diag}(D_H,d_s)$, the
+actual return is $d_s^{-2}\sqrt F(P_N\otimes I_S)\sqrt F$ and satisfies
+$$
+\operatorname{Tr}(H_+\otimes I_S)d_s^{-2}\sqrt F(P_N\otimes I_S)\sqrt F
+\le\operatorname{Tr} Z^*A^{-1}Z. \tag{939.1}
+$$
+For scalar environmental cells write $L(W)=Z^*A^{-1}Z$, and set $L(0)=0$.
+For each fixed faithful scalar $W$, the left side tends to $L(W)$ as $s\downarrow0$.
+
+Proof. Write $A_s=D_HAD_H$, $Z_s=D_HZ$ and
+$\sqrt F=(\begin{smallmatrix}X&d_sM\\d_sM^*&d_sN_0\end{smallmatrix})$.
+Here $X>0$, and positivity gives $B_0=N_0-d_sM^*X^{-1}M\ge0$.
+The quadratic-form minimum defining the bottom Schur complement of $F$,
+tested on the top column $Y=-d_sX^{-1}M$, gives
+$$
+d_s^2(D_0-Z_s^*A_s^{-1}Z_s)\le (Y,I)^*F(Y,I)=d_s^2B_0^2.
+$$
+Since $0\le B_0\le N_0$, trace monotonicity of squares yields
+$\operatorname{Tr}(D_0-Z^*A^{-1}Z)\le\operatorname{Tr}N_0^2$.
+The bottom block of $(\sqrt F)^2$ says $D_0=M^*M+N_0^2$, proving (939.1).
+Only traces of squares are compared; operator squaring is not order monotone.
+For a possibly singular quantum output, restrict to its common support $S$:
+a sum of faithful word matrices tensored with positive output densities is
+faithful on the retained space tensored with that support. Zero cells vanish.
+
+For the limit, set $D_s=\operatorname{diag}(D_H,d_s)$ and
+$S_s=\sqrt{D_sWD_s}D_s^{-1}$. Then $S_s^*S_s=W$, so $S_s$ is bounded.
+Hermitian symmetry gives $(S_s)_{ba}=s^{(b-a)/2}(S_s)_{ab}^*$ across low-bit
+degrees $a<b$. Every subsequential limit is upper block triangular.
+In the split $H_+\oplus\mathbb CP_N$, write it as
+$T=(\begin{smallmatrix}U&v\\0&n\end{smallmatrix})$.
+Then $U^*U=A>0$ and $U^*v=Z$, whence $\|v\|^2=L(W)$.
+All subsequential population limits agree; this proves the limit assertion.
+
+For physical words define $V_c=(1-p)I$, $V_i=pW_i$ and
+$W_e=\bigotimes_{\ell=1}^N V_{e_\ell}$, including their scalar weights.
+They are faithful, sum to $I$, and their scaled references have exactly the
+form in Lemma 939.1, with normalization $(1+s)^{-N}$ cancelling from the return.
+Let $H_{
+m orig}(s)=\operatorname{Tr}(H_+\otimes I)R^{\otimes N}$.
+At each finite $N,m,p$, Lemma 939.1 gives
+$H_{
+m orig}(s)\to\sum_eL(W_e)$.
+For $p_N=\lambda/N$, $\lambda>0$, $N>\lambda$, and arbitrary $m_N\to\infty$, choose
+$0<s_N<1/N$ decreasing, before choosing any encoder, so that
+$$
+\left|H_{
+m orig}(s_N)-\sum_eL(W_e)\right|\le1/N,\quad
+|h_{m_N,s_N}-\theta_{m_N}|\le1/N,\quad
+|\delta_{m_N,s_N}-\delta_{m_N}^0|\le1/N. \tag{939.2}
+$$
+Here $h_{m,s}=\sum_i\beta_i^2/(\alpha_i+sd_i+2\sqrt{s(\alpha_id_i-\beta_i^2)})$
+and $\theta_m=(1-\eta)z^2+\eta\rho_m$. These are compatible finite-stage
+choices, independent of $K$, $j$ and all encoders, requiring no uniform rate in $m$.
+Exactly $N\Delta_N\to\lambda\log(4/3)$;
+equivalently the actual $N$-copy relative-entropy drop has that finite limit.
+

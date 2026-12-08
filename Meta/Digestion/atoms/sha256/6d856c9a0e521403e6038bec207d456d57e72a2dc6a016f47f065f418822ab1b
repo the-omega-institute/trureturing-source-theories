@@ -1,0 +1,58 @@
+**Proposition 940.1 (Two output dimensions retain hard-scale population).**
+For each fixed $m\ge2$, the original rare reference and source of §938 admit
+physical two-dimensional, noncommuting-output environmental CPTP encoders,
+varying with $s\downarrow0$, whose recomputed retained high population tends to
+$\theta_m>0$, although factoring the limiting compressed reference only on its
+limiting environmental support predicts zero. Hence the measured population
+scale converse cannot be inferred for arbitrary quantum outputs.
+
+Proof. Put $t_i=\beta_i/\alpha_i$ and $\theta=\sum_i\alpha_it_i^2=\theta_m$.
+Measure the physical label and prepare
+$\omega_i(\varepsilon)=|v_i\rangle\langle v_i|$,
+$v_i=(|0\rangle+\sqrt\varepsilon t_i|1\rangle)/\sqrt{1+\varepsilon t_i^2}$.
+This is CPTP, with no modification of the input source or reference.
+Write its whitened blocks $A_\varepsilon=\sum\alpha_i\omega_i$,
+$Z_\varepsilon=\sum\beta_i\omega_i$, $D_\varepsilon=\sum d_i\omega_i$.
+At fixed $\varepsilon>0$ the common support is two-dimensional and $A_\varepsilon>0$.
+The fixed-support small-$s$ factor has upper-right and bottom blocks
+$M_\varepsilon=A_\varepsilon^{-1/2}Z_\varepsilon$ and
+$N_\varepsilon=(D_\varepsilon-M_\varepsilon^*M_\varepsilon)^{1/2}$.
+Indeed the bounded root factors have upper triangular limits with positive
+diagonal blocks; their Gram equations uniquely force these formulas on this
+fixed faithful support. Also $0<\theta<1$ by the strictly positive word Schur complements.
+Using $\sum\alpha_i=1$, $\sum\alpha_it_i=0$, $\sum\beta_it_i=\theta$, obtain
+$$
+A_{00}=1-\varepsilon\theta+O(\varepsilon^2),\quad
+A_{01}=O(\varepsilon^{3/2}),\quad A_{11}=\varepsilon\theta+O(\varepsilon^2),
+\quad Z_{01}=\sqrt\varepsilon\theta+O(\varepsilon^{3/2}),\quad
+Z_{00},Z_{11}=O(\varepsilon),\quad D_\varepsilon\to|0\rangle\langle0|.
+$$
+The small eigenvector of $A_\varepsilon$ differs from $|1\rangle$ by
+$O(\varepsilon^{3/2})$, giving
+$M_\varepsilon\to\sqrt\theta|1\rangle\langle0|$ and
+$N_\varepsilon\to\sqrt{1-\theta}|0\rangle\langle0|$.
+For each $\varepsilon_l\downarrow0$, choose $s_l\downarrow0$ so the actual
+root factor is within $1/l$ of its fixed-$\varepsilon_l$ limit. Its limiting return
+is the pure state with vector
+$\sqrt\theta|1\rangle_H|1\rangle_E+\sqrt{1-\theta}|2\rangle_H|0\rangle_E$.
+Its high population is $\theta$, matching the original population limit
+$h_{m,s}\to\theta$; its retained coherence is zero.
+Yet $W_\varepsilon\to I_H\otimes|0\rangle\langle0|$, whose support-restricted
+factor would return $P\otimes|0\rangle\langle0|$. Explicitly the actual limit is
+$T=(\begin{smallmatrix}|0\rangle\langle0|&\sqrt\theta|1\rangle\langle0|\\
+0&\sqrt{1-\theta}|0\rangle\langle0|\end{smallmatrix})$;
+$T^*T=I_H\otimes|0\rangle\langle0|$, but its strict upper block has rows
+outside the limiting support. Since $\theta_m\to1/4$, diagonal choices in $m$
+retain a nonzero population with only two quantum output dimensions.
+For comparison, a measured rare encoder with $L$ symbols has high population
+at most $3z^2wL+\eta\rho_m$. Indeed $Z_y=Z_{h,y}+Z_{0,y}$ has opposite-sign
+hard and pad parts, so $Z_y^2\le Z_{h,y}^2+Z_{0,y}^2$; use
+$(\sum a_iq_i)^2\le3\sum a_i^2q_i$ for $0\le q_i\le1$, obtained by expanding
+the square and using $\sum_{k>i}a_k\le a_i$. Division by the corresponding
+hard and pad contributions to $A_y$, then summation, gives that bound.
+For $L=2$ it tends to zero as $m\to\infty$, unlike the quantum population.
+This does not violate Lemma 939.1, nor prove small full comparison error.
+It invalidates dropping those support defects or treating quantum outputs as
+shared scalar trials. General quantum scale necessity remains outstanding;
+XII §937.2's $\log K/\log N\to\infty$ necessity and §937.3's upper bound remain valid.
+

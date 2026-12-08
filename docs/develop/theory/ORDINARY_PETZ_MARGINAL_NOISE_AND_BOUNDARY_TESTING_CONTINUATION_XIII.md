@@ -1,0 +1,310 @@
+# Ordinary Petz Marginal Noise and Boundary Testing — Continuation XIII
+
+> Machine contract: `generic-v1`; locators derive from these manuscript bytes.
+> After publication, preserve existing bytes and numbering; put corrections and
+> additions after the terminal append anchor, beginning with a new heading.
+
+## Physical chart and provenance
+
+This volume continues [XII §§935–937](https://github.com/the-omega-institute/trureturing-source-theories/blob/01d6d8dc17f71160079e846aca001581b36615e3/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#935-nonproduct-cq-references-quantum-output-obstruction-to-ordinary-petz-recomputation).
+The exact read-only source pin is `01d6d8dc17f71160079e846aca001581b36615e3`.
+Theorem 939.2 strengthens the collective classification to MATCHED necessity
+and sufficiency for commuting-output joint environmental CPTP encoders,
+at arbitrary relative growth of $m_N$ and $N$, without sector or location flags.
+It does not assert that classification for general noncommuting outputs.
+
+This is mathematical reference input, not the formal truth ledger. Proofs below
+are finite-dimensional mathematical proofs, not Lean verification, freezing or
+official acceptance. The proofs were derived against the supplied matched-threshold
+and untagged-width briefs and pinned XII, with supplementary exact/numerical tests.
+
+Use natural logarithms, ordinary traces and $T(u,v)=\|u-v\|_1/2$.
+On $H=\mathbb C^2$, with high/low basis $(|1\rangle,|2\rangle)$, set
+$P=|2\rangle\langle2|$, $Q_s=\operatorname{diag}(1,s)/(1+s)$, $z=1/2$.
+For every finite integer $m\ge2$ and $s>0$, define exactly as in XII §935:
+$$
+\eta=m^{-2},\quad w=(1-\eta)/m,\quad a_i=2^{-i-2},\quad
+\mu=w\sum_{i=1}^m a_i,\quad v=w\sum_{i=1}^m a_i^2,\quad a_0=1-v,
+$$
+$$
+W_i=w\begin{pmatrix}a_i^2&za_i\\za_i&1\end{pmatrix}\ (1\le i\le m),\qquad
+W_0=\begin{pmatrix}a_0&-z\mu\\-z\mu&\eta\end{pmatrix}
+ =:\begin{pmatrix}\alpha_0&\beta_0\\\beta_0&d_0\end{pmatrix}.
+$$
+Write $W_i=(\begin{smallmatrix}\alpha_i&\beta_i\\\beta_i&d_i\end{smallmatrix})$ for every $i$.
+All effects are positive definite and sum to $I$: indeed $a_0\ge95/96$ and
+$\rho_m=z^2\mu^2/(a_0\eta)<1/63$, so the pad determinant is positive too.
+Put $b_i=\sqrt{Q_s}W_i\sqrt{Q_s}$,
+$b=\bigoplus_{i=0}^m b_i$, $t=\bigoplus_{i=0}^m d_iP$.
+For $0<p<1$, the actual one-copy reference, source and return are
+$$
+B=(1-p)Q_s\oplus pb,\qquad A=(1-p)P\oplus pt,\qquad R=\mathcal R_B(P),
+\quad \mathcal R_b(u)=\sqrt b\,(q^{-1/2}u q^{-1/2}\otimes I)\sqrt b,
+$$
+where $q=\operatorname{Tr}_E b$ in the last definition. Thus $A,B$ are densities,
+$A$ is supported on $B$, and their marginals are $P,Q_s$. The source is fixed;
+no auxiliary label experiment or altered entropy replaces it.
+
+The true one-copy entropy loss, with $T_i=\operatorname{diag}(1,\sqrt s)W_i
+\operatorname{diag}(1,\sqrt s)$, is exactly
+$$
+\Delta=D(A\|B)-D(P\|Q_s)=p\delta_{m,s},\qquad
+\delta_{m,s}=\sum_i d_i\log d_i-\sum_i d_i\langle2|\log T_i|2\rangle+\log s.
+$$
+At fixed $m$, its limit is
+$\delta_m^0=(1-\eta)\log(4/3)+\eta[-\log(1-\rho_m)]$.
+Indeed the small eigenvalue of $T_i$ is
+$s(d_i-\beta_i^2/\alpha_i)+O(s^2)$, and its high-eigenvector overlap with
+$|2\rangle$ is $O(s)$; hence the displayed $\log s$ cancels exactly.
+This also proves the cited fixed-$m$ entropy limit without uniform spectral floors.
+
+For $N$ copies put $P_N=P^{\otimes N}$ and $H_+=P_N^\perp$.
+Every encoder $C=\operatorname{id}_{H^{\otimes N}}\otimes C_E$ has output
+dimension at most $K\ge1$; every decoder $D$ below acts on the environment only.
+Define the exact, trace-one comparisons
+$$
+E_N(C)=T(C(R^{\otimes N}),\mathcal R_{C(B^{\otimes N})}(P_N)),\qquad
+F_N(C,D)=T(R^{\otimes N},D\mathcal R_{C(B^{\otimes N})}(P_N)).
+$$
+The recomputation uses marginal $Q_s^{\otimes N}$, also for singular compressed
+references. Decoders may mix all sectors and return into the full original
+environment $(\mathbb C^{m+2})^{\otimes N}$; they cannot change retained marginals.
+“Measured” means that the output densities $C_E(|e\rangle\langle e|)$ for all
+environmental words commute. Simultaneous diagonalization gives probabilities
+$q_{ye}\ge0$, $\sum_yq_{ye}=1$, with at most $K$ symbols. All records count in $K$.
+There is no preserved subset, singleton location, or external classical record.
+
+## 939. Square-root Schur trial and the matched measured threshold
+
+**Lemma 939.1 (Actual finite-$s$ population bound and original limit).**
+Let $W=(\begin{smallmatrix}A&Z\\Z^*&D_0\end{smallmatrix})>0$ on
+$(H_+\oplus\mathbb CP_N)\otimes S$, with finite environmental space $S$.
+Let $D_H$ be the diagonal operator whose retained entries are $s^{d/2}$,
+where $d<N$ counts low bits, and put $d_s=s^{N/2}$.
+For $F=\operatorname{diag}(D_H,d_s)W\operatorname{diag}(D_H,d_s)$, the
+actual return is $d_s^{-2}\sqrt F(P_N\otimes I_S)\sqrt F$ and satisfies
+$$
+\operatorname{Tr}(H_+\otimes I_S)d_s^{-2}\sqrt F(P_N\otimes I_S)\sqrt F
+\le\operatorname{Tr} Z^*A^{-1}Z. \tag{939.1}
+$$
+For scalar environmental cells write $L(W)=Z^*A^{-1}Z$, and set $L(0)=0$.
+For each fixed faithful scalar $W$, the left side tends to $L(W)$ as $s\downarrow0$.
+
+Proof. Write $A_s=D_HAD_H$, $Z_s=D_HZ$ and
+$\sqrt F=(\begin{smallmatrix}X&d_sM\\d_sM^*&d_sN_0\end{smallmatrix})$.
+Here $X>0$, and positivity gives $B_0=N_0-d_sM^*X^{-1}M\ge0$.
+The quadratic-form minimum defining the bottom Schur complement of $F$,
+tested on the top column $Y=-d_sX^{-1}M$, gives
+$$
+d_s^2(D_0-Z_s^*A_s^{-1}Z_s)\le (Y,I)^*F(Y,I)=d_s^2B_0^2.
+$$
+Since $0\le B_0\le N_0$, trace monotonicity of squares yields
+$\operatorname{Tr}(D_0-Z^*A^{-1}Z)\le\operatorname{Tr}N_0^2$.
+The bottom block of $(\sqrt F)^2$ says $D_0=M^*M+N_0^2$, proving (939.1).
+Only traces of squares are compared; operator squaring is not order monotone.
+For a possibly singular quantum output, restrict to its common support $S$:
+a sum of faithful word matrices tensored with positive output densities is
+faithful on the retained space tensored with that support. Zero cells vanish.
+
+For the limit, set $D_s=\operatorname{diag}(D_H,d_s)$ and
+$S_s=\sqrt{D_sWD_s}D_s^{-1}$. Then $S_s^*S_s=W$, so $S_s$ is bounded.
+Hermitian symmetry gives $(S_s)_{ba}=s^{(b-a)/2}(S_s)_{ab}^*$ across low-bit
+degrees $a<b$. Every subsequential limit is upper block triangular.
+In the split $H_+\oplus\mathbb CP_N$, write it as
+$T=(\begin{smallmatrix}U&v\\0&n\end{smallmatrix})$.
+Then $U^*U=A>0$ and $U^*v=Z$, whence $\|v\|^2=L(W)$.
+All subsequential population limits agree; this proves the limit assertion.
+
+For physical words define $V_c=(1-p)I$, $V_i=pW_i$ and
+$W_e=\bigotimes_{\ell=1}^N V_{e_\ell}$, including their scalar weights.
+They are faithful, sum to $I$, and their scaled references have exactly the
+form in Lemma 939.1, with normalization $(1+s)^{-N}$ cancelling from the return.
+Let $H_{
+m orig}(s)=\operatorname{Tr}(H_+\otimes I)R^{\otimes N}$.
+At each finite $N,m,p$, Lemma 939.1 gives
+$H_{
+m orig}(s)\to\sum_eL(W_e)$.
+For $p_N=\lambda/N$, $\lambda>0$, $N>\lambda$, and arbitrary $m_N\to\infty$, choose
+$0<s_N<1/N$ decreasing, before choosing any encoder, so that
+$$
+\left|H_{
+m orig}(s_N)-\sum_eL(W_e)\right|\le1/N,\quad
+|h_{m_N,s_N}-\theta_{m_N}|\le1/N,\quad
+|\delta_{m_N,s_N}-\delta_{m_N}^0|\le1/N. \tag{939.2}
+$$
+Here $h_{m,s}=\sum_i\beta_i^2/(\alpha_i+sd_i+2\sqrt{s(\alpha_id_i-\beta_i^2)})$
+and $\theta_m=(1-\eta)z^2+\eta\rho_m$. These are compatible finite-stage
+choices, independent of $K$, $j$ and all encoders, requiring no uniform rate in $m$.
+Exactly $N\Delta_N\to\lambda\log(4/3)$;
+equivalently the actual $N$-copy relative-entropy drop has that finite limit.
+
+**Theorem 939.2 (MATCHED unflagged commuting-output collective memory).**
+On the physical chart (939.2), for every integer cap sequence $K_N\ge1$,
+each of the two optimized errors $\inf_{C\ {
+m measured}}E_N(C)$ and
+$\inf_{C\ {
+m measured},D\ {
+m environmental}}F_N(C,D)$ tends to zero
+if and only if
+$$
+\frac{\log K_N}{\log[N(m_N+1)]}\longrightarrow\infty. \tag{939.3}
+$$
+More precisely, for every $1\le j\le N$, every measured joint encoder and every
+environmental decoder obey, with $M_j=\binom Nj m^j$ and $\delta_j=(1-z)^jz^2/16$,
+$$
+E_N(C),F_N(C,D)\ge
+\left[\delta_j\Pr\{\operatorname{Bin}(N,p)=j\}(1-\eta)^j
+       (1-K/M_j)_+-1/N\right]_+. \tag{939.4}
+$$
+Proof. For a scalar cell,
+$L(W)=\sup_\xi\{2\operatorname{Re}\xi^*Z-\xi^*A\xi\}$.
+Thus $L$ is positively homogeneous and subadditive. Completing the square
+shows that the loss at any trial $\xi$ is $(\xi-\xi_e)^*A_e(\xi-\xi_e)$,
+where $\xi_e=A_e^{-1}Z_e$ is the unique maximizer for word $e$.
+
+Let $\mathcal H_j$ consist of exactly $j$ hard symbols $i\ge1$, with core $c$
+elsewhere; pad symbols are outside this set. It contains $M_j$ words.
+For each such word $D_{0,e}=u_j=p^j(1-p)^{N-j}w^j$ and
+$$
+W_e=u_jD_e^{(a)}\left[\bigotimes_{\ell\in J}
+ \begin{pmatrix}1&z\\z&1\end{pmatrix}\otimes I_{J^c}\right]D_e^{(a)}
+\ge u_j(1-z)^j(D_e^{(a)})^2,
+$$
+where $D_e^{(a)}$ multiplies a high bit at $\ell\in J$ by $a_{i_\ell}$.
+The notation for the tensor factors includes their original site order.
+Inverting the one-site matrices gives
+$(-\xi_e,1)=W_e^{-1}|P_N\rangle/\langle P_N|W_e^{-1}|P_N\rangle$.
+Consequently its singleton-high coordinate is
+$(\xi_e)_\ell=z/a_{i_\ell}$ on $J$, and zero off $J$.
+For a nonempty high set $I\subseteq J$ it is
+$(-1)^{|I|+1}\prod_{\ell\in I}z/a_{i_\ell}$; other coordinates vanish.
+In particular $L(W_e)=u_j[1-(1-z^2)^j]$, consistent with the tensor return.
+
+Restricting the quadratic loss to singleton-high coordinates bounds it below by
+$u_j(1-z)^j\sum_\ell|b_{e,\ell}(\xi_\ell-(\xi_e)_\ell)|^2$,
+where $b_{e,\ell}=a_{i_\ell}$ on $J$ and $1$ off $J$.
+Loss $<\delta_ju_j$ forces $|a_{i_\ell}\xi_\ell-z|<z/4$ on $J$
+and $|\xi_\ell|<z/4$ elsewhere. A fixed complex $\xi$ can satisfy these
+conditions for at most one word: different locations conflict since $a_i\le1/8$;
+different scales conflict since the intervals
+$(3z/(4a_i),5z/(4a_i))$ for $\operatorname{Re}\xi_\ell$ are disjoint.
+
+In output cell $y$, apply this loss estimate to $\sum_{e\in\mathcal H_j}q_{ye}W_e$.
+All but at most one word have loss at least $\delta_ju_j$, so optimizing the
+common trial vector gives deficit at least
+$\delta_ju_j(\sum_{e\in\mathcal H_j}q_{ye}-\max_{e\in\mathcal H_j}q_{ye})$.
+Every nonzero hard cell is faithful; an empty hard cell has both terms zero.
+Subadditivity separates all outside words, regardless of how they mix into $y$.
+Summing cells, using $\max_eq_{ye}\le1$, gives
+$$
+\sum_e L(W_e)-\sum_yL\left(\sum_e q_{ye}W_e\right)
+\ge\delta_ju_j(M_j-K)_+.
+$$
+Lemma 939.1 bounds the actual recomputed high population by the second sum;
+(939.2) bounds the original high population below by the first sum minus $1/N$.
+The single retained effect $H_+$ proves (939.4) for both comparisons. Every
+environmental decoder preserves that effect, even when it mixes all sectors.
+
+If (939.3) fails, on a subsequence $K_N\le[N(m_N+1)]^L$ for some finite $L$.
+Choose a fixed integer $j>L$. Then $K_N/M_j\to0$, whereas
+$\Pr\{\operatorname{Bin}(N,\lambda/N)=j\}\to e^{-\lambda}\lambda^j/j!>0$
+and $(1-\eta)^j\to1$. The strictly positive bound contradicts vanishing error.
+There is no restriction on relative growth: $m/(m+1)\ge2/3$ suffices in this step.
+
+Conversely, keep each word with at most $r$ non-core symbols as a separate
+classical output and combine the rest into one overflow symbol, as in
+[XII Theorem 937.3 and Corollary 937.4](https://github.com/the-omega-institute/trureturing-source-theories/blob/01d6d8dc17f71160079e846aca001581b36615e3/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#937-collective-environmental-memory-retained-spectrum-and-exact-overflow-storage).
+Its charged dimension is exactly $K(r)=\sum_{j=0}^r\binom Nj(m+1)^j+
+\mathbf1_{r<N}$. Every kept reference block and its actual recomputed return
+are unchanged. Both overflow returns have trace
+$t_r=\Pr\{\operatorname{Bin}(N,p)>r\}$, so their half trace distance is at most
+$t_r\le\lambda/(r+1)$. Decode kept words exactly and overflow to any fixed word:
+the remaining positive remainders still have that same trace, proving the $F$ bound.
+For $1\le r<N$, $K(r)\le3[N(m+1)]^r$. Under (939.3), take for example
+$r=\min(N,\lfloor\tfrac12\log K/\log[N(m+1)]\rfloor)$ eventually.
+Then $r\to\infty$ and the construction fits the cap; when $r=N$ all words fit.
+The zero-cutoff and full-storage endpoints have $K(0)=2$ and $K(N)=(m+2)^N$.
+This proves sufficiency at the actual positive $s_N$, completing the equivalence.
+
+## 940. A physical moving-support quantum obstruction to this population proof
+
+**Proposition 940.1 (Two output dimensions retain hard-scale population).**
+For each fixed $m\ge2$, the original rare reference and source of §938 admit
+physical two-dimensional, noncommuting-output environmental CPTP encoders,
+varying with $s\downarrow0$, whose recomputed retained high population tends to
+$\theta_m>0$, although factoring the limiting compressed reference only on its
+limiting environmental support predicts zero. Hence the measured population
+scale converse cannot be inferred for arbitrary quantum outputs.
+
+Proof. Put $t_i=\beta_i/\alpha_i$ and $\theta=\sum_i\alpha_it_i^2=\theta_m$.
+Measure the physical label and prepare
+$\omega_i(\varepsilon)=|v_i\rangle\langle v_i|$,
+$v_i=(|0\rangle+\sqrt\varepsilon t_i|1\rangle)/\sqrt{1+\varepsilon t_i^2}$.
+This is CPTP, with no modification of the input source or reference.
+Write its whitened blocks $A_\varepsilon=\sum\alpha_i\omega_i$,
+$Z_\varepsilon=\sum\beta_i\omega_i$, $D_\varepsilon=\sum d_i\omega_i$.
+At fixed $\varepsilon>0$ the common support is two-dimensional and $A_\varepsilon>0$.
+The fixed-support small-$s$ factor has upper-right and bottom blocks
+$M_\varepsilon=A_\varepsilon^{-1/2}Z_\varepsilon$ and
+$N_\varepsilon=(D_\varepsilon-M_\varepsilon^*M_\varepsilon)^{1/2}$.
+Indeed the bounded root factors have upper triangular limits with positive
+diagonal blocks; their Gram equations uniquely force these formulas on this
+fixed faithful support. Also $0<\theta<1$ by the strictly positive word Schur complements.
+Using $\sum\alpha_i=1$, $\sum\alpha_it_i=0$, $\sum\beta_it_i=\theta$, obtain
+$$
+A_{00}=1-\varepsilon\theta+O(\varepsilon^2),\quad
+A_{01}=O(\varepsilon^{3/2}),\quad A_{11}=\varepsilon\theta+O(\varepsilon^2),
+\quad Z_{01}=\sqrt\varepsilon\theta+O(\varepsilon^{3/2}),\quad
+Z_{00},Z_{11}=O(\varepsilon),\quad D_\varepsilon\to|0\rangle\langle0|.
+$$
+The small eigenvector of $A_\varepsilon$ differs from $|1\rangle$ by
+$O(\varepsilon^{3/2})$, giving
+$M_\varepsilon\to\sqrt\theta|1\rangle\langle0|$ and
+$N_\varepsilon\to\sqrt{1-\theta}|0\rangle\langle0|$.
+For each $\varepsilon_l\downarrow0$, choose $s_l\downarrow0$ so the actual
+root factor is within $1/l$ of its fixed-$\varepsilon_l$ limit. Its limiting return
+is the pure state with vector
+$\sqrt\theta|1\rangle_H|1\rangle_E+\sqrt{1-\theta}|2\rangle_H|0\rangle_E$.
+Its high population is $\theta$, matching the original population limit
+$h_{m,s}\to\theta$; its retained coherence is zero.
+Yet $W_\varepsilon\to I_H\otimes|0\rangle\langle0|$, whose support-restricted
+factor would return $P\otimes|0\rangle\langle0|$. Explicitly the actual limit is
+$T=(\begin{smallmatrix}|0\rangle\langle0|&\sqrt\theta|1\rangle\langle0|\\
+0&\sqrt{1-\theta}|0\rangle\langle0|\end{smallmatrix})$;
+$T^*T=I_H\otimes|0\rangle\langle0|$, but its strict upper block has rows
+outside the limiting support. Since $\theta_m\to1/4$, diagonal choices in $m$
+retain a nonzero population with only two quantum output dimensions.
+For comparison, a measured rare encoder with $L$ symbols has high population
+at most $3z^2wL+\eta\rho_m$. Indeed $Z_y=Z_{h,y}+Z_{0,y}$ has opposite-sign
+hard and pad parts, so $Z_y^2\le Z_{h,y}^2+Z_{0,y}^2$; use
+$(\sum a_iq_i)^2\le3\sum a_i^2q_i$ for $0\le q_i\le1$, obtained by expanding
+the square and using $\sum_{k>i}a_k\le a_i$. Division by the corresponding
+hard and pad contributions to $A_y$, then summation, gives that bound.
+For $L=2$ it tends to zero as $m\to\infty$, unlike the quantum population.
+This does not violate Lemma 939.1, nor prove small full comparison error.
+It invalidates dropping those support defects or treating quantum outputs as
+shared scalar trials. General quantum scale necessity remains outstanding;
+XII §937.2's $\log K/\log N\to\infty$ necessity and §937.3's upper bound remain valid.
+
+## 941. Sources and verification boundary
+
+All new claims are `repo-derived`: the matched-threshold brief supplied the
+multi-hit separation route, the untagged-width brief the finite-$s$ Schur trial,
+and `petz-collective-superpoly-scale-proof.txt` the physical support-defect example.
+The singleton manuscript `petz-collective-measured-width-volume.txt` was also read
+for its shared physical, Schur-trial and quantum-comparator scaffolding;
+this volume incorporates the stronger matched-threshold derivation.
+XII §§935–937 supply the unchanged CQ family, entropy, spectrum and overflow method;
+[XII §936](https://github.com/the-omega-institute/trureturing-source-theories/blob/01d6d8dc17f71160079e846aca001581b36615e3/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#936-untagged-product-compression-at-finite-true-entropy-loss)
+concerns product encoders and is not used as an unflagged collective converse.
+No external priority is claimed. Exact rational checks verified the inverse-column
+and leverage identities for $j=1,2,3$; 45 positive-matrix tests checked the quantum
+finite-$s$ inequality. For the physical $m=3$ example, $\theta=0.22327888295865006$;
+at $\varepsilon=10^{-6},10^{-8}$ the fixed-$\varepsilon$ high populations were
+$0.22327331058784702,0.22327882722610712$. Actual positive-$s$ roots computed
+at 65-digit precision, respectively at $s=10^{-30},10^{-38}$, gave
+$0.22327331058701415382,0.22327882722610632191$. XII's read bytes were checked
+equal to the exact pinned Git blob. These checks supplement the proofs,
+not their universal quantifiers.
+
+## 追加锚（本行以下为增补区）

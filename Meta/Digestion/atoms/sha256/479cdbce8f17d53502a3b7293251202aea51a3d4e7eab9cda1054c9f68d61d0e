@@ -1,0 +1,88 @@
+**Theorem 939.2 (MATCHED unflagged commuting-output collective memory).**
+On the physical chart (939.2), for every integer cap sequence $K_N\ge1$,
+each of the two optimized errors $\inf_{C\ {
+m measured}}E_N(C)$ and
+$\inf_{C\ {
+m measured},D\ {
+m environmental}}F_N(C,D)$ tends to zero
+if and only if
+$$
+\frac{\log K_N}{\log[N(m_N+1)]}\longrightarrow\infty. \tag{939.3}
+$$
+More precisely, for every $1\le j\le N$, every measured joint encoder and every
+environmental decoder obey, with $M_j=\binom Nj m^j$ and $\delta_j=(1-z)^jz^2/16$,
+$$
+E_N(C),F_N(C,D)\ge
+\left[\delta_j\Pr\{\operatorname{Bin}(N,p)=j\}(1-\eta)^j
+       (1-K/M_j)_+-1/N\right]_+. \tag{939.4}
+$$
+Proof. For a scalar cell,
+$L(W)=\sup_\xi\{2\operatorname{Re}\xi^*Z-\xi^*A\xi\}$.
+Thus $L$ is positively homogeneous and subadditive. Completing the square
+shows that the loss at any trial $\xi$ is $(\xi-\xi_e)^*A_e(\xi-\xi_e)$,
+where $\xi_e=A_e^{-1}Z_e$ is the unique maximizer for word $e$.
+
+Let $\mathcal H_j$ consist of exactly $j$ hard symbols $i\ge1$, with core $c$
+elsewhere; pad symbols are outside this set. It contains $M_j$ words.
+For each such word $D_{0,e}=u_j=p^j(1-p)^{N-j}w^j$ and
+$$
+W_e=u_jD_e^{(a)}\left[\bigotimes_{\ell\in J}
+ \begin{pmatrix}1&z\\z&1\end{pmatrix}\otimes I_{J^c}\right]D_e^{(a)}
+\ge u_j(1-z)^j(D_e^{(a)})^2,
+$$
+where $D_e^{(a)}$ multiplies a high bit at $\ell\in J$ by $a_{i_\ell}$.
+The notation for the tensor factors includes their original site order.
+Inverting the one-site matrices gives
+$(-\xi_e,1)=W_e^{-1}|P_N\rangle/\langle P_N|W_e^{-1}|P_N\rangle$.
+Consequently its singleton-high coordinate is
+$(\xi_e)_\ell=z/a_{i_\ell}$ on $J$, and zero off $J$.
+For a nonempty high set $I\subseteq J$ it is
+$(-1)^{|I|+1}\prod_{\ell\in I}z/a_{i_\ell}$; other coordinates vanish.
+In particular $L(W_e)=u_j[1-(1-z^2)^j]$, consistent with the tensor return.
+
+Restricting the quadratic loss to singleton-high coordinates bounds it below by
+$u_j(1-z)^j\sum_\ell|b_{e,\ell}(\xi_\ell-(\xi_e)_\ell)|^2$,
+where $b_{e,\ell}=a_{i_\ell}$ on $J$ and $1$ off $J$.
+Loss $<\delta_ju_j$ forces $|a_{i_\ell}\xi_\ell-z|<z/4$ on $J$
+and $|\xi_\ell|<z/4$ elsewhere. A fixed complex $\xi$ can satisfy these
+conditions for at most one word: different locations conflict since $a_i\le1/8$;
+different scales conflict since the intervals
+$(3z/(4a_i),5z/(4a_i))$ for $\operatorname{Re}\xi_\ell$ are disjoint.
+
+In output cell $y$, apply this loss estimate to $\sum_{e\in\mathcal H_j}q_{ye}W_e$.
+All but at most one word have loss at least $\delta_ju_j$, so optimizing the
+common trial vector gives deficit at least
+$\delta_ju_j(\sum_{e\in\mathcal H_j}q_{ye}-\max_{e\in\mathcal H_j}q_{ye})$.
+Every nonzero hard cell is faithful; an empty hard cell has both terms zero.
+Subadditivity separates all outside words, regardless of how they mix into $y$.
+Summing cells, using $\max_eq_{ye}\le1$, gives
+$$
+\sum_e L(W_e)-\sum_yL\left(\sum_e q_{ye}W_e\right)
+\ge\delta_ju_j(M_j-K)_+.
+$$
+Lemma 939.1 bounds the actual recomputed high population by the second sum;
+(939.2) bounds the original high population below by the first sum minus $1/N$.
+The single retained effect $H_+$ proves (939.4) for both comparisons. Every
+environmental decoder preserves that effect, even when it mixes all sectors.
+
+If (939.3) fails, on a subsequence $K_N\le[N(m_N+1)]^L$ for some finite $L$.
+Choose a fixed integer $j>L$. Then $K_N/M_j\to0$, whereas
+$\Pr\{\operatorname{Bin}(N,\lambda/N)=j\}\to e^{-\lambda}\lambda^j/j!>0$
+and $(1-\eta)^j\to1$. The strictly positive bound contradicts vanishing error.
+There is no restriction on relative growth: $m/(m+1)\ge2/3$ suffices in this step.
+
+Conversely, keep each word with at most $r$ non-core symbols as a separate
+classical output and combine the rest into one overflow symbol, as in
+[XII Theorem 937.3 and Corollary 937.4](https://github.com/the-omega-institute/trureturing-source-theories/blob/01d6d8dc17f71160079e846aca001581b36615e3/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#937-collective-environmental-memory-retained-spectrum-and-exact-overflow-storage).
+Its charged dimension is exactly $K(r)=\sum_{j=0}^r\binom Nj(m+1)^j+
+\mathbf1_{r<N}$. Every kept reference block and its actual recomputed return
+are unchanged. Both overflow returns have trace
+$t_r=\Pr\{\operatorname{Bin}(N,p)>r\}$, so their half trace distance is at most
+$t_r\le\lambda/(r+1)$. Decode kept words exactly and overflow to any fixed word:
+the remaining positive remainders still have that same trace, proving the $F$ bound.
+For $1\le r<N$, $K(r)\le3[N(m+1)]^r$. Under (939.3), take for example
+$r=\min(N,\lfloor\tfrac12\log K/\log[N(m+1)]\rfloor)$ eventually.
+Then $r\to\infty$ and the construction fits the cap; when $r=N$ all words fit.
+The zero-cutoff and full-storage endpoints have $K(0)=2$ and $K(N)=(m+2)^N$.
+This proves sufficiency at the actual positive $s_N$, completing the equivalence.
+
