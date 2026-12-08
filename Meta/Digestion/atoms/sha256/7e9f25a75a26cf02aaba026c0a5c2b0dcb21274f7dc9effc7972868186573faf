@@ -1,0 +1,94 @@
+**Lemma 950.2 (Uniform localization of a nearly extremal scalar row).**
+For $p_1,p_2>0$ and $z=(z_1,z_2)\in\mathbb C^2$, set
+$$
+\begin{aligned}
+E(p,z)&=\int_0^\infty\left|\sum_{j=1}^2\frac{z_j}{s+p_j}\right|^2
+                            \frac{ds}{s+1},\\
+B(p,z)&=\left|\sum_{j=1}^2
+              \frac{z_j}{\sqrt{p_j}(1+\sqrt{p_j})}\right|^2,
+\qquad u_j=z_j/\sqrt{p_j}.
+\end{aligned}
+\tag{950.6}
+$$
+For $E(p,z)>0$, $B(p,z)/E(p,z)\le2$. Along every sequence with
+$B/E\to2$, after interchanging the two pole labels as necessary,
+$$
+p_1/p_2\to0,\qquad p_2\to0,\qquad
+ \frac{|u_1|^2}{E(p,z)}\to\frac12,\qquad
+ \frac{|u_2|^2}{E(p,z)}\to\frac12.
+\tag{950.7}
+$$
+These assertions are uniform in the following precise sense: for every
+$\theta>0$ there is $\delta_\theta>0$ such that $B/E>2-\delta_\theta$
+forces $\max p_j<\theta$, $\min p_j/\max p_j<\theta$, and
+$\big||u_j|^2/E-1/2\big|<\theta$ for both $j$. Equal physical poles
+are grouped; no derivative direction is artificially added to an actual
+row with equal eigenvalues.
+
+*Proof by contradiction and exhaustive localization.* The free
+multiplier comparison in Corollary 948.6 says that the weighted Gram of
+$\sqrt{p_j}/(s+p_j)$ dominates
+$$
+D_v\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}D_v,
+\quad v_j=(1+\sqrt{p_j})^{-1},\quad D_v=\operatorname{diag}(v_1,v_2),
+\quad
+\rho=\frac{\sqrt{p_1p_2}\log(p_2/p_1)}{p_2-p_1},
+\tag{950.8}
+$$
+where $\rho=1$ at equality of the poles. The reading is $v_1u_1+v_2u_2$.
+The exact unweighted two-pole calculation therefore yields
+$$
+\frac{B}{E}\le\frac{2}{1+\rho}.
+\tag{950.9}
+$$
+Indeed the matrix in (950.8) is
+$\frac{1+\rho}{2}(1,1)^T(1,1)+
+ \frac{1-\rho}{2}(1,-1)^T(1,-1)$ before conjugation by $D_v$.
+This proves (950.9), also for complex coefficients and the grouped
+one-pole case. Since $\rho$ is positive and depends only on the pole
+ratio, $B/E\to2$ requires $\min p_j/\max p_j\to0$.
+
+Order the poles $p_1\le p_2$ and pass to a subsequence for the limit
+of $p_2$ in $[0,\infty]$. If $p_2\to q\in(0,\infty)$, then
+$p_1\to0$. The weighted Gram in the normalized basis
+$\sqrt{p_1}f_{p_1},\sqrt{p_2}f_{p_2}$ tends to
+$\operatorname{diag}(1,qh(q))$, and its reading tends to
+$(1,(1+\sqrt q)^{-1})$. Here
+$$
+h(q)=\frac{\log q-1+1/q}{(q-1)^2},\quad h(1)=\frac12,
+\qquad \ell(q)=\frac1{\sqrt q(1+\sqrt q)}.
+$$
+The limiting optimal quotient is $1+\ell(q)^2/h(q)<2$. Strictness
+at each positive $q\ne1$ follows from the exact identity
+$$
+(q-1)^2\bigl[h(q)-\ell(q)^2\bigr]
+ =\log q-2+\frac2{\sqrt q}
+ =2(r-1-\log r)>0,\qquad r=q^{-1/2}\ne1.
+\tag{950.10}
+$$
+At $q=1$, $h(1)=1/2$ and $\ell(1)^2=1/4$. Vanishing of the
+small-to-finite cross Gram follows directly from (948.19).
+
+If $p_2\to\infty$, enlarge the free two-pole span to the anchored
+space $V(p_1,p_2)$ of Theorem 946.1, whose additional pole is one.
+Theorem 946.2 bounds every such limiting dual norm: the limits are
+$3/2$ if $p_1\to0$, at most $C_2^*(q)\le3/2$ if
+$p_1\to q\in(0,\infty)$, and $1/2$ if $p_1\to\infty$.
+These include arbitrary relative escape rates and finite confluent
+strata. The smaller free span cannot have a larger norm. This also
+contradicts $B/E\to2$. Thus $p_2\to0$ is necessary.
+
+At separated small poles the normalized weighted Gram tends to $I_2$:
+its diagonal entries are $p_jh(p_j)\to1$, and its off-diagonal is
+bounded above by $\rho\to0$. The reading tends to $(1,1)$.
+Normalize $E=1$. The vectors $u$ are bounded, $\|u\|^2\to1$, and
+$|u_1+u_2|^2\to2$. Hence $|u_1-u_2|\to0$ and
+$|u_1|^2,|u_2|^2\to1/2$, proving (950.7).
+
+If any asserted uniform implication failed, one could choose rows
+with $B/E>2-1/n$ violating that fixed implication. The preceding
+subsequence analysis contradicts such a sequence. This supplies a
+single window $\delta_\theta$ for all pole sizes and coefficients,
+rather than using pointwise one-pole strictness as a uniform bound.
+$\square$
+

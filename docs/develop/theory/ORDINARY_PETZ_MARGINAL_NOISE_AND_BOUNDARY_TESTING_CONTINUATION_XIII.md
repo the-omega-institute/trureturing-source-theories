@@ -4028,3 +4028,602 @@ in the searched local Theory and main sources. This is a manuscript
 proof, without a new Lean verification or an external novelty claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 950. A uniform directional amplitude gap at retained dimension two and the sharp rectangular Gram-to-trace factor
+
+This supplement continues §§946–949 at Theory source commit
+`74ce0542b5644cf5670c26d982d7bce27a9f8c1b`. All spaces are finite
+dimensional, logarithms are natural, and every trace norm is the full trace
+norm. The retained space in the physical results is genuinely
+$H=\mathbb C^2$; real symmetric data are included. No extra retained
+multiplicities or source-orthogonal padding directions are introduced.
+
+There is an absolute, unevaluated constant $c_2<2$ such that the squared
+ordinary-Petz amplitude derivative is at most $c_2$ times the actual
+quadratic loss coefficient, uniformly over every faithful environmental
+state and every environmental dimension. Hermiticity couples the two
+actual directional rows and prevents saturation of the free two-pole
+constant two. Independently, a rectangular Gram tangent has an exact
+trace conversion factor given by two Ky Fan eigenvalue sums. Combining
+the results gives the physical rectangular trace bound $4c_2\kappa$.
+The constant $c_2$ is not identified as optimal or assigned the value
+$3/2$; no equality $C(2)=6$ is established.
+
+**Theorem 950.1 (Uniform directional gap, actual marginals, and zero loss).**
+Let $P$ be any density on $H=\mathbb C^2$, let $Q>0$ be a density on
+$H$, and let $\tau>0$ be any density on an arbitrary finite-dimensional
+environment $E$. Let $V=V^*$ satisfy $\operatorname{Tr}_E V=0$, and put
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad B_t=D+tV,\\
+R_t=\sqrt{B_t}\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt{B_t},\\
+\Delta_t=D(A\Vert B_t)-D(P\Vert Q)
+        =\operatorname{Tr}A(\log D-\log B_t),\\
+M_0=\sqrt A,\qquad M_t=\sqrt{B_t}D^{-1/2}\sqrt A,\qquad
+ a_t^2=\|M_t-M_0\|_2^2,\qquad e_t=\|A-R_t\|_1.
+\end{gathered}
+\tag{950.1}
+$$
+Throughout, $t$ is real and sufficiently small that $B_t>0$; for example
+$|t|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}<1$ suffices. Then $B_t$ is
+a density with the exact retained marginal $Q$. If additionally
+$\operatorname{Tr}_H V=0$, its environmental marginal is exactly $\tau$
+for every such $t$. The conclusions hold throughout the larger class
+with only the retained marginal prescribed, and hence with both exact
+marginals prescribed simultaneously.
+
+Let $S=S^*$ solve the Sylvester equation
+$\sqrt D S+S\sqrt D=V$, and define
+$$
+\begin{aligned}
+U&=S D^{-1/2}\sqrt A
+  =S(Q^{-1/2}\sqrt P\otimes I_E),\qquad b=\|U\|_2^2,\\
+\mathcal E&=\int_0^\infty
+ \operatorname{Tr}A G_D(s)V G_D(s)V G_D(s)\,ds,\qquad
+ G_D(s)=(s+D)^{-1},\\
+L&=U\sqrt A+\sqrt A U^*.
+\end{aligned}
+\tag{950.2}
+$$
+There is an absolute $\varepsilon_0>0$, independent of $P,Q,\tau,V$
+and $\dim E$, for which, with $c_2=2-\varepsilon_0$,
+$$
+\boxed{\quad b\le c_2\mathcal E,\qquad
+             \|L\|_1^2\le4c_2\mathcal E<8\mathcal E
+             \quad(\mathcal E>0).\quad}
+\tag{950.3}
+$$
+At each fixed tuple,
+$$
+\begin{gathered}
+\Delta_t=t^2\mathcal E+O(t^3),\qquad
+ a_t^2=t^2b+O(t^3),\qquad R_t=A+tL+O(t^2),\\
+\lim_{t\to0,\ t\ne0}\frac{a_t^2}{\Delta_t}
+ =\frac b{\mathcal E}\le c_2,\qquad
+\lim_{t\to0,\ t\ne0}\frac{e_t^2}{\Delta_t}
+ =\frac{\|L\|_1^2}{\mathcal E}\le4c_2\quad(\mathcal E>0).
+\end{gathered}
+\tag{950.4}
+$$
+In this case $\Delta_t>0$ for all sufficiently small nonzero $t$.
+Singular $P$, arbitrary retained/environmental coherences, and
+noncommuting $P,Q$ are allowed.
+
+The first derivative $\Delta'_0$ is zero for every admissible $V$;
+it is $\mathcal E=\Delta''_0/2$ that controls these ratios. If
+$\mathcal E=0$, then $\Delta_t=a_t=e_t=0$ for every $t$ on the line
+for which $B_t>0$. No quotient $0/0$ is assigned a value. With both
+marginals prescribed, $\mathcal E=0$ forces $V=0$ in retained dimension
+two. Thus every nonzero direction in that subclass has positive
+quadratic loss.
+
+*Directional identities and exact zero coefficient.* The integrated
+linear cancellation (949.4), with $X=tV$, uses
+$\operatorname{Tr}_E V=0$ and is valid for arbitrary faithful $\tau$;
+its integrand need not vanish pointwise. The exact identity (949.5) is
+$$
+\Delta_t=t^2\int_0^\infty
+ \operatorname{Tr}A G_D(s)V G_{B_t}(s)V G_D(s)\,ds.
+\tag{950.5}
+$$
+At a fixed faithful $D$, the integrals and matrix derivatives are
+well defined. For $|t|\|D^{-1/2}VD^{-1/2}\|\le\theta<1$,
+$G_{B_t}(s)\preceq(1-\theta)^{-1}G_D(s)$ for every $s\ge0$.
+Dominated convergence gives the coefficient $\mathcal E$ in (950.2).
+Analyticity at this fixed tuple gives the expansions in (950.4).
+The Sylvester derivative gives $U=M'_0$ with the displayed factor
+order; no commutation of $P,Q$ is used.
+
+The nonnegative integrand for $\mathcal E$ is
+$\|G_D(s)^{1/2}VG_D(s)\sqrt A\|_2^2$. If its integral vanishes,
+continuity gives $VG_D(s)\sqrt A=0$ for every $s>0$. Substitution
+in the exact identity (950.5) gives $\Delta_t=0$ along the whole
+positive line. The finite-loss estimate $a_t^2\le2\Delta_t$ in
+Theorem 949.1 then gives $M_t=M_0$ and $R_t=A$. In particular $U=L=0$.
+This argument does not assume that a zero Hessian is generally enough
+for exact recovery; it uses the specific positive resolvent identity.
+
+For the additional claim under both marginals, the large-$s$ limit
+also gives $V\sqrt A=0$. Faithfulness of $\tau$ implies that $V$
+annihilates $\operatorname{supp}P\otimes E$. If $P$ has rank two,
+then $V=0$. If $P$ has rank one, Hermiticity and $\dim H=2$ force
+$V=P^\perp\otimes T$ for a Hermitian $T$; now
+$\operatorname{Tr}_H V=T=0$. Without that second marginal a nonzero
+zero-loss direction can exist, so strict positivity is not asserted in
+the larger class. The amplitude gap is proved below.
+
+**Lemma 950.2 (Uniform localization of a nearly extremal scalar row).**
+For $p_1,p_2>0$ and $z=(z_1,z_2)\in\mathbb C^2$, set
+$$
+\begin{aligned}
+E(p,z)&=\int_0^\infty\left|\sum_{j=1}^2\frac{z_j}{s+p_j}\right|^2
+                            \frac{ds}{s+1},\\
+B(p,z)&=\left|\sum_{j=1}^2
+              \frac{z_j}{\sqrt{p_j}(1+\sqrt{p_j})}\right|^2,
+\qquad u_j=z_j/\sqrt{p_j}.
+\end{aligned}
+\tag{950.6}
+$$
+For $E(p,z)>0$, $B(p,z)/E(p,z)\le2$. Along every sequence with
+$B/E\to2$, after interchanging the two pole labels as necessary,
+$$
+p_1/p_2\to0,\qquad p_2\to0,\qquad
+ \frac{|u_1|^2}{E(p,z)}\to\frac12,\qquad
+ \frac{|u_2|^2}{E(p,z)}\to\frac12.
+\tag{950.7}
+$$
+These assertions are uniform in the following precise sense: for every
+$\theta>0$ there is $\delta_\theta>0$ such that $B/E>2-\delta_\theta$
+forces $\max p_j<\theta$, $\min p_j/\max p_j<\theta$, and
+$\big||u_j|^2/E-1/2\big|<\theta$ for both $j$. Equal physical poles
+are grouped; no derivative direction is artificially added to an actual
+row with equal eigenvalues.
+
+*Proof by contradiction and exhaustive localization.* The free
+multiplier comparison in Corollary 948.6 says that the weighted Gram of
+$\sqrt{p_j}/(s+p_j)$ dominates
+$$
+D_v\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}D_v,
+\quad v_j=(1+\sqrt{p_j})^{-1},\quad D_v=\operatorname{diag}(v_1,v_2),
+\quad
+\rho=\frac{\sqrt{p_1p_2}\log(p_2/p_1)}{p_2-p_1},
+\tag{950.8}
+$$
+where $\rho=1$ at equality of the poles. The reading is $v_1u_1+v_2u_2$.
+The exact unweighted two-pole calculation therefore yields
+$$
+\frac{B}{E}\le\frac{2}{1+\rho}.
+\tag{950.9}
+$$
+Indeed the matrix in (950.8) is
+$\frac{1+\rho}{2}(1,1)^T(1,1)+
+ \frac{1-\rho}{2}(1,-1)^T(1,-1)$ before conjugation by $D_v$.
+This proves (950.9), also for complex coefficients and the grouped
+one-pole case. Since $\rho$ is positive and depends only on the pole
+ratio, $B/E\to2$ requires $\min p_j/\max p_j\to0$.
+
+Order the poles $p_1\le p_2$ and pass to a subsequence for the limit
+of $p_2$ in $[0,\infty]$. If $p_2\to q\in(0,\infty)$, then
+$p_1\to0$. The weighted Gram in the normalized basis
+$\sqrt{p_1}f_{p_1},\sqrt{p_2}f_{p_2}$ tends to
+$\operatorname{diag}(1,qh(q))$, and its reading tends to
+$(1,(1+\sqrt q)^{-1})$. Here
+$$
+h(q)=\frac{\log q-1+1/q}{(q-1)^2},\quad h(1)=\frac12,
+\qquad \ell(q)=\frac1{\sqrt q(1+\sqrt q)}.
+$$
+The limiting optimal quotient is $1+\ell(q)^2/h(q)<2$. Strictness
+at each positive $q\ne1$ follows from the exact identity
+$$
+(q-1)^2\bigl[h(q)-\ell(q)^2\bigr]
+ =\log q-2+\frac2{\sqrt q}
+ =2(r-1-\log r)>0,\qquad r=q^{-1/2}\ne1.
+\tag{950.10}
+$$
+At $q=1$, $h(1)=1/2$ and $\ell(1)^2=1/4$. Vanishing of the
+small-to-finite cross Gram follows directly from (948.19).
+
+If $p_2\to\infty$, enlarge the free two-pole span to the anchored
+space $V(p_1,p_2)$ of Theorem 946.1, whose additional pole is one.
+Theorem 946.2 bounds every such limiting dual norm: the limits are
+$3/2$ if $p_1\to0$, at most $C_2^*(q)\le3/2$ if
+$p_1\to q\in(0,\infty)$, and $1/2$ if $p_1\to\infty$.
+These include arbitrary relative escape rates and finite confluent
+strata. The smaller free span cannot have a larger norm. This also
+contradicts $B/E\to2$. Thus $p_2\to0$ is necessary.
+
+At separated small poles the normalized weighted Gram tends to $I_2$:
+its diagonal entries are $p_jh(p_j)\to1$, and its off-diagonal is
+bounded above by $\rho\to0$. The reading tends to $(1,1)$.
+Normalize $E=1$. The vectors $u$ are bounded, $\|u\|^2\to1$, and
+$|u_1+u_2|^2\to2$. Hence $|u_1-u_2|\to0$ and
+$|u_1|^2,|u_2|^2\to1/2$, proving (950.7).
+
+If any asserted uniform implication failed, one could choose rows
+with $B/E>2-1/n$ violating that fixed implication. The preceding
+subsequence analysis contradicts such a sequence. This supplies a
+single window $\delta_\theta$ for all pole sizes and coefficients,
+rather than using pointwise one-pole strictness as a uniform bound.
+$\square$
+
+**Lemma 950.3 (Both actual physical rows and their reverse escape cost).**
+Choose eigenvectors $Qe_j=q_je_j$, $j=1,2$, and
+$\tau f_l=\tau_l f_l$, retaining every environmental multiplicity.
+Write $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$
+and $\psi_{\alpha j}=\langle e_j,\psi_\alpha\rangle$.
+Only indices with $p_\alpha>0$ need be retained. In the product
+basis $e_j\otimes f_l$, write $V_{ar;jl}$ for the corresponding
+matrix entry and put
+$$
+i=(\alpha,l,r,a),\quad
+ d_{jl}=q_j\tau_l,\quad \lambda=q_a\tau_r,\quad
+ z_j=V_{ar;jl}\psi_{\alpha j}.
+$$
+The exact contributions to the directional coefficients in (950.2) are
+$$
+\begin{aligned}
+\mathcal E_i&=p_\alpha\tau_l\int_0^\infty
+ \left|\sum_{j=1}^2\frac{z_j}{s+d_{jl}}\right|^2
+                                      \frac{ds}{s+q_a\tau_r},\\
+b_i&=p_\alpha\tau_l\left|\sum_{j=1}^2
+ \frac{z_j}{\sqrt{d_{jl}}(\sqrt{q_a\tau_r}+\sqrt{d_{jl}})}\right|^2,
+\qquad \mathcal E=\sum_i\mathcal E_i,\quad b=\sum_i b_i.
+\end{aligned}
+\tag{950.11}
+$$
+They follow by expanding the integral defining $\mathcal E$ and the
+Sylvester derivative in the product eigenbasis of $D$. Equivalently,
+first take $t\to0$ in (950.5), and then expand at $D$. No eigenbasis
+of $B_t$, continuous or otherwise, is involved. There is no factor
+$\tau_l$ in $z_j$; that source factor is already outside both rows.
+
+Let $b$ in the following row formulas denote the retained index other
+than $a$ (not the scalar amplitude coefficient in (950.2)), and set
+$$
+y=\tau_l/\tau_r,\qquad x=q_b/q_a,\qquad
+\widetilde z_j=V_{al;jr}\psi_{\alpha j},\qquad
+\iota(i)=(\alpha,r,l,a).
+$$
+After rescaling the physical integration variable by $\lambda$, BOTH
+forward and reverse rows are exactly
+$$
+\begin{aligned}
+\mathcal E_i
+ &=\frac{p_\alpha\tau_l}{\lambda^2}
+   \int_0^\infty\left|\frac{z_a}{s+y}+\frac{z_b}{s+xy}\right|^2
+                                              \frac{ds}{s+1},\\
+b_i
+ &=\frac{p_\alpha\tau_l}{\lambda^2}
+   \left|\frac{z_a}{\sqrt y(1+\sqrt y)}
+        +\frac{z_b}{\sqrt{xy}(1+\sqrt{xy})}\right|^2,\\
+\mathcal E_{\iota(i)}
+ &=\frac{p_\alpha\tau_r}{\lambda^2}
+   \int_0^\infty\left|\frac{\widetilde z_a}{s+1}
+                     +\frac{\widetilde z_b}{s+x}\right|^2
+                                              \frac{ds}{s+y},\\
+b_{\iota(i)}
+ &=\frac{p_\alpha\tau_r}{\lambda^2}
+   \left|\frac{\widetilde z_a}{1+\sqrt y}
+       +\frac{\widetilde z_b}{\sqrt x(\sqrt y+\sqrt x)}\right|^2.
+\end{aligned}
+\tag{950.12}
+$$
+In particular, the reverse output eigenvalue is $q_a\tau_l=\lambda y$,
+and its two input poles are $q_a\tau_r=\lambda$ and
+$q_b\tau_r=\lambda x$. The Jacobian in the reverse measure cancels:
+$d(\lambda s)/(\lambda s+\lambda y)=ds/(s+y)$; the squared
+resolvent sum supplies precisely $\lambda^{-2}$.
+
+Hermiticity gives
+$\widetilde z_a=\overline{V_{ar;al}}\psi_{\alpha a}$, so
+$|\widetilde z_a|=|z_a|$, even for complex source coordinates.
+If that coordinate vanishes both entries vanish. When it is nonzero,
+the remaining reverse coefficient is exactly the single scalar
+$w=\widetilde z_b/\widetilde z_a$. Minimizing over all complex $w$
+only enlarges the physical choices and gives the rigorous lower bound
+$$
+\begin{gathered}
+\mathcal E_{\iota(i)}\ge
+ \frac{p_\alpha\tau_r|z_a|^2}{\lambda^2}I(y,x),\\
+I(y,x)=\inf_{w\in\mathbb C}\int_0^\infty
+ \left|\frac1{1+s}+\frac{w}{x+s}\right|^2\frac{ds}{s+y}.
+\end{gathered}
+\tag{950.13}
+$$
+The reverse coefficient need not be independently realizable for every
+$w$; an infimum over the larger set is a valid lower bound. There are
+no additional source poles in dimension two.
+
+Both reverse regimes satisfy
+$$
+ I(y,x)\longrightarrow\infty
+ \quad\text{if }y\to0\text{ and either }x\to0\text{ or }x\to\infty.
+\tag{950.14}
+$$
+For $x\to0$, put $u=\max(x,y)<1/4$ and restrict the Gram integral
+to $J=[u,1/2]$. Its entries for $(1+s)^{-1},(x+s)^{-1}$ satisfy
+$$
+G_{11}^J\ge\frac29\log\frac1{2u},\qquad
+ |G_{12}^J|\le\frac1u,\qquad G_{22}^J\ge\frac1{27u^2}.
+$$
+The last estimate uses $[u,2u]\subset J$. Schur minimization, valid
+also over complex $w$, gives
+$$
+ I(y,x)\ge G_{11}^J-\frac{|G_{12}^J|^2}{G_{22}^J}
+          \ge\frac29\log\frac1{2u}-27\longrightarrow\infty.
+\tag{950.15}
+$$
+This is uniform in $x/y$, which is unrestricted.
+
+For $x\to\infty$, write $w'=w/x$, so the second summand is
+$w'/(1+s/x)$. If $|w'|\le1/2$, on $[y,1/4]$ the absolute value
+of the sum is at least $4/5-1/2=3/10$. If $|w'|>1/2$, on
+$[8,x]$ it is at least $1/4-1/9=5/36$. Thus, for
+$y<1/4$ and $x>8$,
+$$
+ I(y,x)\ge\min\left\{
+ \frac9{100}\log\frac{1/4+y}{2y},\quad
+ \frac{25}{1296}\log\frac{x+y}{8+y}\right\}\longrightarrow\infty.
+\tag{950.16}
+$$
+These two alternatives use the same rescaled variable $w'$, including
+in the small-coefficient case. They are uniform over the optimizing
+complex coefficient and all relative escape rates.
+
+The map $\iota$ is an involution on the full finite row-label set;
+in particular it is injective. The source label $\alpha$ and its weight
+$p_\alpha$ are identical in the two rows. Degeneracies cause no problem:
+choose a product eigenbasis of $D$ once, retaining each label. Fixed
+points $l=r$ are also included, but cannot be nearly extremal, since
+their same-level normalized input pole equals one. This proves the
+actual reverse-row identification, including the weights and integration
+measure required to connect the scalar obstruction with physical loss.
+$\square$
+
+*Completion of the proof of Theorem 950.1: a uniform epsilon window.*
+Every row in (950.11) obeys $b_i\le2\mathcal E_i$ by (949.7).
+Rows with $\mathcal E_i=0$ have $b_i=0$ and may be omitted.
+We claim that there is an absolute $\delta\in(0,1]$ such that
+$$
+ b_i>(2-\delta)\mathcal E_i
+ \quad\Longrightarrow\quad
+ \mathcal E_{\iota(i)}\ge2\mathcal E_i.
+\tag{950.17}
+$$
+If no such window existed, choose a sequence of physical rows with
+$b_i/\mathcal E_i\to2$ and
+$\mathcal E_{\iota(i)}<2\mathcal E_i$. For their forward normalized
+scalar row in (950.12), the two poles are $y,xy$. Lemma 950.2 forces
+both to zero, their ratio to separate, and
+$$
+ \frac{|z_a|^2}{y\,E((y,xy),z)}\longrightarrow\frac12.
+$$
+In particular $z_a\ne0$ eventually. Along a subsequence,
+$x\to0$ or $x\to\infty$. Dividing (950.13) by the exact forward
+energy gives
+$$
+\frac{\mathcal E_{\iota(i)}}{\mathcal E_i}
+ \ge\frac{|z_a|^2}{y\,E((y,xy),z)}I(y,x)
+ \longrightarrow\infty,
+\tag{950.18}
+$$
+a contradiction in either reverse regime. The environmental prefactor
+cancels exactly because $\tau_l/y=\tau_r$; the source weight cancels
+as well. The window in (950.17) is therefore independent of every
+physical dimension, spectral floor and source weight.
+
+For completeness, a contradiction proof at the level of the total
+quotient now requires no compactness of physical matrices. If total
+quotients approached two, rescale $V$ to normalize each total
+$\mathcal E=1$. For the fixed window $\delta$, the loss mass outside
+$\mathcal N=\{i:b_i>(2-\delta)\mathcal E_i\}$ would tend to zero.
+But injectivity of $\iota$ and (950.17) give
+$$
+ 2\sum_{i\in\mathcal N}\mathcal E_i
+ \le\sum_{i\in\mathcal N}\mathcal E_{\iota(i)}
+ \le\mathcal E,
+$$
+so that at least half the loss mass lies outside $\mathcal N$, a
+contradiction. Quantitatively the same argument gives
+$$
+\begin{aligned}
+b&\le2\sum_{\mathcal N}\mathcal E_i
+ +(2-\delta)\left(\mathcal E-\sum_{\mathcal N}\mathcal E_i\right)\\
+ &\le(2-\delta/2)\mathcal E.
+\end{aligned}
+\tag{950.19}
+$$
+Take $\varepsilon_0=\delta/2$ and $c_2=2-\delta/2$. If $Q$ is scalar,
+every actual row has only one pole and already satisfies
+$b_i\le\mathcal E_i$; this case is included. Finally
+$\|L\|_1\le2\|U\|_2\|\sqrt A\|_2=2\sqrt b$ by Schatten Hölder.
+This proves (950.3)–(950.4). $\square$
+
+**Corollary 950.4 (Fidelity and common processing, with the same physical scope).**
+Use root fidelity
+$F_{\mathrm r}(C,D)=\|\sqrt C\sqrt D\|_1$ and squared fidelity
+$F(C,D)=F_{\mathrm r}(C,D)^2$. The actual retained marginal gives
+$M_tM_t^*=R_t$ and $\|M_0\|_2=\|M_t\|_2=1$. Hence their normalized
+purifications have overlap
+$\zeta_t=\operatorname{Tr}(M_0^*M_t)$ and
+$$
+ \operatorname{Re}\zeta_t=1-a_t^2/2,\qquad
+ F_{\mathrm r}(A,R_t)\ge|\zeta_t|\ge\max\{0,1-a_t^2/2\}.
+\tag{950.20}
+$$
+If $\mathcal E>0$, it follows that
+$$
+ \limsup_{t\to0}\frac{1-F_{\mathrm r}(A,R_t)}{\Delta_t}
+ \le\frac{c_2}{2},\qquad
+ \limsup_{t\to0}\frac{1-F(A,R_t)}{\Delta_t}\le c_2.
+\tag{950.21}
+$$
+More explicitly, for every $\sigma>0$ and each fixed faithful tuple
+there is $t_0>0$ such that $0<|t|<t_0$ implies
+$a_t^2\le(c_2+\sigma)\Delta_t$. With
+$\gamma_t=\max\{0,1-(c_2+\sigma)\Delta_t/2\}$, for every
+integer $N\ge1$ and every common CPTP map $\Lambda_N$,
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R_t^{\otimes N})\|_1
+ &\le2\sqrt{1-\gamma_t^{2N}}\\
+ &\le\min\{2,2\sqrt{N(c_2+\sigma)\Delta_t}\}.
+\end{aligned}
+\tag{950.22}
+$$
+The purification argument uses $|\zeta_t|^N$, not
+$\operatorname{Re}(\zeta_t^N)$. If $\mathcal E=0$, both fidelities
+are exactly one and all these distances vanish. Neither faithfulness
+of $P$ nor the optional second marginal changes the conclusions.
+
+*Proof.* Equation (950.20) follows from normalized Gram factors and
+Uhlmann's variational formula. For small $t$, it gives
+$1-F_{\mathrm r}\le a_t^2/2$ and
+$1-F\le a_t^2-a_t^4/4\le a_t^2$. Use (950.4), then compare the
+normalized tensor purifications and apply partial trace and the common
+CPTP map. The elementary power bound gives the second line of (950.22).
+$\square$
+
+**Theorem 950.5 (Exact abstract rectangular Gram-to-trace constant).**
+For positive semidefinite matrices $C_F,C_G$ on spaces of dimensions
+$h,g$, let $r=\min(h,g)$ and let $\mathrm{KF}_r(C)$ be the sum of its
+largest $r$ eigenvalues, appending zeros if necessary. Define
+$$
+ \kappa=\mathrm{KF}_r(C_F)+\mathrm{KF}_r(C_G).
+$$
+For arbitrary $U_0:G\to F$ and $U_1:F\to G$,
+$$
+\boxed{\quad
+ \|U_0\sqrt{C_G}+\sqrt{C_F}U_1^*\|_1^2
+ \le\kappa\bigl(\|U_0\|_2^2+\|U_1\|_2^2\bigr).
+ \quad}
+\tag{950.23}
+$$
+The coefficient $\kappa$ is exact and sharp for this abstract linear
+map, including singular $C_F,C_G$.
+
+*Proof.* Trace duality tests the left-hand matrix against contractions
+$T:G\to F$. Cauchy–Schwarz on the direct sum of the two
+Hilbert–Schmidt spaces bounds the squared absolute pairing by
+$$
+ (\|U_0\|_2^2+\|U_1\|_2^2)
+ \left(\|T\sqrt{C_G}\|_2^2+\|T^*\sqrt{C_F}\|_2^2\right).
+$$
+The second factor is
+$\operatorname{Tr}C_G T^*T+\operatorname{Tr}C_F TT^*\le\kappa$:
+both positive contractions have rank at most $r$. Supremizing proves
+the bound. To prove sharpness, choose $T$ to map the top-$r$
+eigenvectors of $C_G$ isometrically onto the top-$r$ eigenvectors of
+$C_F$, and vanish on the complementary input subspace. Set
+$U_0=T\sqrt{C_G}$ and $U_1=T^*\sqrt{C_F}$. Their total squared
+Hilbert–Schmidt norm is $\kappa$, and the trace pairing of their
+output with $T$ equals $\kappa$. The upper bound already proved
+forces its trace norm to equal $\kappa$. If $\kappa=0$, the map is
+zero and the assertion is immediate. $\square$
+
+**Corollary 950.6 (Improved physical rectangular trace bound with both marginals).**
+Let $E=F\oplus G$ be an orthogonal $\tau$-reducing splitting,
+$\dim F=m\ge1$, $\dim G=n\ge1$, and write $\tau_F,\tau_G$ for the
+positive, unnormalized compressions. Take the full physical rectangle
+$$
+ V=\begin{pmatrix}0&W\\W^*&0\end{pmatrix},\qquad
+ W:H\otimes G\longrightarrow H\otimes F,\qquad
+ \operatorname{Tr}_H W=0.
+\tag{950.24}
+$$
+In any retained basis the last condition is exactly
+$W=\left(\begin{smallmatrix}X&Y\\Z&-X\end{smallmatrix}\right)$,
+with arbitrary $X,Y,Z:G\to F$. In particular it allows retained
+diagonal blocks and all their coherences. Environmental off-diagonal
+placement gives $\operatorname{Tr}_E V=0$, and retained tracelessness
+gives $\operatorname{Tr}_H V=0$. Thus $B_t$ has both exact marginals
+$Q,\tau$. Put
+$$
+\begin{gathered}
+ A_F=P\otimes\tau_F,\qquad A_G=P\otimes\tau_G,\qquad
+ r=2\min(m,n),\\
+ \kappa(P,\tau;F,G)=\mathrm{KF}_r(A_F)+\mathrm{KF}_r(A_G)\le1.
+\end{gathered}
+\tag{950.25}
+$$
+For every nonzero $W$, $\mathcal E>0$, and
+$$
+\boxed{\quad
+ \lim_{t\to0,\ t\ne0}\frac{e_t^2}{\Delta_t}
+ \le4\kappa\frac b{\mathcal E}
+ \le4c_2\kappa=(8-4\varepsilon_0)\kappa.
+ \quad}
+\tag{950.26}
+$$
+The constant $4\kappa$ converting the squared abstract Gram tangent
+norm to the squared full trace norm is sharp. Equality for unrestricted
+abstract tangents is not a claim of physical attainability by a
+Sylvester derivative generated by a retained-traceless $W$.
+
+*Proof.* The derivative $S$, and hence $U$, have only the two
+environmental off-diagonal blocks. Write $U_{FG}=U_0$,
+$U_{GF}=U_1$. Then
+$$
+ b=\|U_0\|_2^2+\|U_1\|_2^2,\qquad
+ L_{FG}=U_0\sqrt{A_G}+\sqrt{A_F}U_1^*,\qquad
+ \|L\|_1=2\|L_{FG}\|_1.
+$$
+Theorem 950.5 gives $\|L\|_1^2\le4\kappa b$, and Theorem 950.1
+gives (950.26). Positivity of $\mathcal E$ for nonzero $W$ follows
+from the both-marginal zero-coefficient assertion. $\square$
+
+The improved sufficient directional threshold for a trace coefficient
+at most six is $\kappa\le3/(2c_2)$, which is strictly greater than
+$3/4$. In particular $\kappa\le3/4$ now gives the strict directional
+bound $4c_2\kappa\le3c_2<6$. Whenever $4c_2\kappa<6$, every fixed
+nonzero physical rectangle has $e_t^2/\Delta_t<6$ for all sufficiently
+small nonzero $t$. This last neighborhood can depend on the tuple.
+
+The capacity also has a source-uniform expression. If $m\le n$,
+$$
+ \sup_P\kappa(P,\tau;F,G)
+ =\operatorname{Tr}\tau_F+\mathrm{KF}_{2m}(\tau_G).
+\tag{950.27}
+$$
+Indeed $\mathrm{KF}_{2m}(A_F)=\operatorname{Tr}\tau_F$, while the
+other Ky Fan sum is convex in $P$ and, at each pure $P$, equals
+$\mathrm{KF}_{2m}(\tau_G)$. A pure-state decomposition proves the
+upper bound and a pure state attains it. Interchange $F,G$ when
+$n\le m$. For example, if
+$\tau_F=(\epsilon/m)I_m$ and
+$\tau_G=((1-\epsilon)/n)I_n$ with $n\ge2m$, then
+$$
+ \kappa(P)=\epsilon+\frac{2m}{n}(1-\epsilon)\lambda_{\max}(P)
+ \le\epsilon+\frac{2m}{n}(1-\epsilon).
+\tag{950.28}
+$$
+For $m=1,n=M$, (950.26) is at most
+$4c_2[\epsilon+2(1-\epsilon)/M]$, tending to zero as
+$\epsilon\downarrow0$ and $M\to\infty$, uniformly over $P$ and all
+coherent retained-traceless rectangles. This explains a concrete
+fixed-qubit obstruction to importing the many-padding-direction
+mechanism of (949.9); it is not a conclusion about every qubit family.
+
+**Provenance.** The scalar localization uses Corollary 948.6, the
+normalized correlation (948.19), and the large-pole limits of Theorem
+946.2. Independent Codex CLI and GPT Pro reviews checked the reverse
+integral estimates. The exact product-basis pairing is given in
+(950.11)–(950.18). The independent CLI proof also supplies the
+rectangular trace estimate.
+
+The new uniform statement is about directional coefficients:
+$\sup b/\mathcal E\le c_2<2$ over genuine retained qubits. Each
+Taylor expansion and the small-$t$ consequences are at a fixed faithful
+tuple. A common finite-$t$ radius over collapsing spectra, an improved
+uniform finite-relative-perturbation theorem for varying tuples, and
+sharpness of the physical qubit constant are not proved here. The
+finite-loss bounds of Theorem 949.1, including singular finite-loss
+$B$ and exact recovery at zero actual loss, remain available with
+coefficients two and eight. The sharpness in Theorem 949.2 allows
+retained dimension $k+M\to\infty$ and therefore is consistent with
+this gap. The fidelity and tensor conclusions above concern the
+actual ordinary return and common processing, with no tensor-sharpness
+claim. These are manuscript proofs, without a Lean verification,
+freezing, official acceptance, or an external priority claim.
+
+## 追加锚（本行以下为增补区）
