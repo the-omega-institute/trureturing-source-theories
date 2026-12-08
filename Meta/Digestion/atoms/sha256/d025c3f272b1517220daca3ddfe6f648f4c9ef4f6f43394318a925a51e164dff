@@ -1,0 +1,27 @@
+**Sharp physical attainment.** For every even integer $2\le k\le2d$, the minimum decoded actual-residual error over environmental CPTP compressors of output dimension at most $k$ and isometric environmental decoders is exactly
+$$
+ \inf_{\mathcal C,V}\|K_d-(I_2\otimes V)K'(I_2\otimes V^*)\|_1
+ =ct\left(1-\frac{k}{2d}\right).
+ \tag{928.8}
+$$
+To attain it, label the main environmental coordinates by $(a,j)$, with $a\in\{0,1\}$ and $1\le j\le d$, and the tail coordinates by $(T,j)$. Retain a set $S$ containing exactly $k/2$ coordinates of each main flag $a$. Choose one $u_*\in S$. The classical environmental channel measures in this basis, sends each $u\in S$ to its own output coordinate, and sends every erased coordinate to $u_*$. Its Kraus operators are $|f(u)\rangle\langle u|$, where $f(u)=u$ on $S$ and $f(u)=u_*$ otherwise; their adjoint products sum to the environmental identity. Decode by the isometry $V|u\rangle=|u\rangle$ into the selected original coordinates.
+
+Put $\alpha=ct/(4d)$ and $Z=\operatorname{diag}(1,-1)$. The residual on each coordinate $(0,j)$ is $\alpha Z$, on each $(1,j)$ it is $-\alpha Z$, and on each tail coordinate it is zero. At an output coordinate $u$, the contribution of erased residuals is therefore
+$$
+ \alpha Z\bigl(n_0(u)-n_1(u)\bigr)=0,
+$$
+where $n_a(u)$ counts erased main coordinates of flag $a$ sent to $u$. At $u_*$ both counts equal $d-k/2$; at every other retained coordinate both counts are zero. Thus cancellation holds exactly on each retained coordinate, while its selected original residual is preserved.
+
+This is also the actual compressed Petz residual. Indeed,
+$$
+ B_d=Q\otimes D_E,\qquad
+ D_E=\frac{c}{2d}I_{2d}\oplus\frac{r}{d}I_d,
+ \qquad R_d=P\otimes D_E.
+$$
+Consequently $B'=Q\otimes\mathcal C(D_E)$ stays product, and its actual ordinary-Petz return is $R'=P\otimes\mathcal C(D_E)=\mathcal C(R_d)$. Hence $K'=\mathcal C(K_d)$, and the decoded actual residual is precisely the restriction of $K_d$ to $S$. Each erased main coordinate contributes $2\alpha$ to the trace error, giving $(2d-k)2\alpha=ct(1-k/(2d))$. This attains (928.7) and proves (928.8). It asserts residual reconstruction, without asserting exact pair recovery by this isometric decoder.
+For this witness, marginalizing the spectator has compressed environment dimension three and preserves its actual score exactly. Appending $I_d/d$ reconstructs its actual residual exactly. Since $h''(t)=1/(1-t^2)\ge1$, $h(0)=h'(0)=0$ gives $h(t)\ge t^2/2$. Its squared score is therefore $ct^2/h(t)\le2c$. The witness establishes an unconditional isometric reconstruction obstruction in the chart.
+
+For the strict class, fix $\eta>0$ and $a<\sqrt{6+\eta}$. If a physical seed in the inherited chart has $e_0^2/\Delta_0>6+\eta$, all its spectator amplifications remain in that strict class. Equation (928.3) excludes any dimension bound independent of main rank for decoded residual error at most $a\sqrt\Delta$. At fixed seed parameters, taking $d\to\infty$ already proves this conditional assertion. If such strict seeds occur along $r,s\to0$, the same argument applies along that sequence by choosing the spectator dimensions to dominate any proposed rank-independent bound. It also excludes an asymptotic error allowance tending to a value below $\sqrt{6+\eta}$ on that strict class.
+
+The downstream requirement must specify the decoder class. Section 926 constructs isometric environmental decoders and proves a decoded residual estimate with constants depending on bounded main dimension. Proposition 928.1 obstructs removal of that dimension dependence for isometric residual reconstruction. General CPTP decoders can append a mixed spectator and increase rank. The construction above admits exact reconstruction by such a decoder. The general CPTP strict-score question remains open under this argument. The conditional strict-class statement supplies no strict-excess seed and no strictly improved bound for $C(2)$.
+

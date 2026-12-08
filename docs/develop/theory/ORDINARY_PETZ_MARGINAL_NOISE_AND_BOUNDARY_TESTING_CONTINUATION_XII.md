@@ -2153,3 +2153,122 @@ Its ratio to $\sqrt\Delta$ diverges as $s^{-1/2}$. Since $c$ stays bounded away 
 The failure scope is the individual weighted-column estimate and the proof strategy that uses it for each main eigenvector. This family has environmental dimension three. The identity environmental channel and decoder give exact compression at dimension three and physical joint dimension six, preserve the actual returns, and have zero residual-comparison error for every $s$. A general compression obstruction would require a separate argument involving growing environmental dimension or a restriction on allowable channels. The arbitrary-bridge problem with coherent $M$ and arbitrarily small positive high spectrum remains open. The third class supplies the direct-method conclusion under a positive high support bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 928. An unbounded-main-rank obstruction for isometric environmental decoding
+
+Use the actual ordinary-Petz chart of §§918–926 of Continuation XII at Theory revision `0167435fb8dd93cbc20a44742a73ab8fd3662614`. The retained system is a qubit. All logarithms are natural and every norm below is unnormalized. An output dimension bound counts the entire compressed environment, including classical flags. Every environmental map is lifted by the retained identity.
+
+**Proposition 928.1 (Spectator amplification and the decoder rank requirement).** Let $(A_0,B_0)$ be any actual finite physical pair in that chart, with retained marginals $P,Q$, finite loss
+$$
+ \Delta_0=D(A_0\Vert B_0)-D(P\Vert Q)>0,
+ \qquad R_0=\sqrt{B_0}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{B_0},
+ \qquad K_0=A_0-R_0,
+$$
+and $e_0=\|K_0\|_1>0$. For $d\ge1$ tensor both states with the common environmental spectator $\tau_d=I_d/d$, and denote the resulting pair by $(A_d,B_d)$. Then
+$$
+ \Delta_d=\Delta_0,\qquad R_d=R_0\otimes\tau_d,
+ \qquad K_d=K_0\otimes\tau_d,\qquad \|K_d\|_1=e_0.
+ \tag{928.1}
+$$
+The retained marginals, $r,s$, sector masses, bridge orientations and support relations remain those of the seed. Each joint main rank is multiplied by $d$.
+
+Let $\mathcal C$ be any environmental CPTP compressor with output dimension $\ell\le k$. Recompute the actual ordinary-Petz return $R'$ from $B'=\mathcal C(B_d)$ and its retained marginal $Q$, and put $K'=\mathcal C(A_d)-R'$. For any isometry $V$ from this output environment to the original environment, put $\mathcal J(Z)=VZV^*$ and $D=\mathcal J(K')$. The decoded operator is supported by the retained-lifted projection $P_V=I_2\otimes VV^*$, of rank $2\ell\le2k$. In particular $\operatorname{rank}D\le2k$. Uniformly over these maps,
+$$
+ \begin{aligned}
+ \|K_d-D\|_1
+ &\ge \sum_{j>2k}\sigma_j(K_d)\\
+ &\ge \left(e_0-\frac{2k}{d}\|K_0\|_{\mathrm{op}}\right)_+ .
+ \end{aligned}
+ \tag{928.2}
+$$
+Here $\sigma_j$ are the decreasing singular values, padded by zeros. The first bound is sharp over all matrices of rank at most $2k$. Attainment within decoded physical residuals is a separate constraint.
+
+Consequently, a decoded error at most $a\sqrt{\Delta_0}$ with $0\le a<e_0/\sqrt{\Delta_0}$ requires
+$$
+ k\ge \frac{d\big(e_0-a\sqrt{\Delta_0}\big)}{2\|K_0\|_{\mathrm{op}}}.
+ \tag{928.3}
+$$
+For relative error at most $b e_0$ with fixed $b<1$, this is $k\ge d(1-b)e_0/(2\|K_0\|_{\mathrm{op}})$. These are linear requirements in $d$ for each fixed seed. They impose no hypothesis on $\Delta'$ beyond its being the actual compressed loss. They apply also when $\Delta'=0$.
+
+The same amplified pair has an environmental CPTP compressor and an environmental CPTP decoder of output dimension independent of $d$ that preserve the score and reconstruct the actual residual exactly. They are spectator marginalization $\mathcal C_0=\operatorname{Tr}_{\mathbb C^d}$ and $\mathcal T_d(Z)=Z\otimes\tau_d$. The latter is nonisometric for $d>1$.
+
+*Proof.* The original main-tail splitting lifts to $(E_M\otimes\mathbb C^d)\oplus(E_T\otimes\mathbb C^d)$. Its physical blocks are $M_0\otimes\tau_d$, $N_0\otimes\tau_d$ and $V_0\otimes\tau_d$. Taking their environmental traces proves the same physical marginal identities and masses. The bridges still have their original retained endpoints. The support projection of each state is its original support projection tensored with $I_d$, so support inclusion and any exact kernels lift directly. Positive main ranks multiply by $d$.
+
+Relative entropy is additive under a common tensor density, giving $D(A_d\Vert B_d)=D(A_0\Vert B_0)$. Both retained marginals are unchanged. The actual positive square root is $\sqrt{B_d}=\sqrt{B_0}\otimes I_d/\sqrt d$. Substitution in the ordinary-Petz formula proves (928.1). The singular values of $K_d$ are those of $K_0$ divided by $d$, each repeated $d$ times. Thus $\|K_d\|_{\mathrm{op}}=\|K_0\|_{\mathrm{op}}/d$.
+
+Environmental trace preservation gives the exact retained marginals $P,Q$ after any $\mathcal C$. Finite seed support implies $A_d\le t B_d$ for some finite $t$, hence $A'\le t B'$ and the compressed loss is finite. Data processing gives $0\le\Delta'\le\Delta_0$. The actual $K'$ acts on a joint space of dimension $2\ell$. Its isometric image satisfies $P_VDP_V=D$.
+
+Let $\Pi$ be the orthogonal projection onto $\operatorname{ran}D$. Then $\Pi\le P_V$, $\operatorname{rank}\Pi\le2k$ and $(I-\Pi)D=0$. The trace norm ideal property and the triangle inequality give
+$$
+ \begin{aligned}
+ \|K_d-D\|_1
+ &\ge\|(I-\Pi)K_d\|_1\\
+ &\ge\|K_d\|_1-\|\Pi K_d\|_1\\
+ &\ge e_0-2k\|K_0\|_{\mathrm{op}}/d.
+ \end{aligned}
+ \tag{928.4}
+$$
+For the stronger bound, the Ky Fan variational principle gives $\|\Pi K_d\|_1\le\sum_{j\le2k}\sigma_j(K_d)$. Combining this with the same two inequalities yields the first line of (928.2). Truncating a singular value decomposition at $2k$ attains that tail sum among arbitrary rank-at-most-$2k$ matrices. Equation (928.3) follows directly. If $\Delta'=0$, Petz equality gives $K'=0$ and the decoded error is exactly $e_0$.
+
+Finally $\mathcal C_0(A_d)=A_0$ and $\mathcal C_0(B_d)=B_0$. Its actual compressed return is exactly $R_0$, so its loss and score equal the amplified loss and score. The decoder $\mathcal T_d$ reconstructs $A_d,B_d,R_d,K_d$ exactly. It is CPTP, for example with Kraus maps $W_jx=x\otimes|j\rangle/\sqrt d$ for $1\le j\le d$. It sends a pure input state to a rank-$d$ state for $d>1$. This proves its nonisometric character and completes the proof. $\square$
+
+An unconditional witness lies in the same small-$r,s$, bounded-$r/s$ chart. Fix $t\in(0,1)$ and, for every sufficiently small $r=s>0$, put
+$$
+ c=1-r,\qquad P=I_2/2,\qquad Q=\operatorname{diag}(1,s)/(1+s).
+$$
+Use two main environment flags and one tail flag. In the order $(H,0),(H,1),(L,0),(L,1)$ put
+$$
+ \rho_t=\frac14\operatorname{diag}(1+t,1-t,1-t,1+t),
+ \qquad
+ B_0=c(Q\otimes I_2/2)\oplus rQ,
+ \qquad A_0=c\rho_t\oplus rP.
+ \tag{928.5}
+$$
+Both marginals of $\rho_t$ are $I_2/2$. Hence $\operatorname{Tr}_E A_0=P$ and $\operatorname{Tr}_E B_0=Q$, with the required common main and tail masses. In physical unnormalized coordinates the main block is $M=c\operatorname{diag}(I_2/2,sI_2/2)$, so both main reference conditionals are exactly $I_2/2$. The tail is $N=r\operatorname{diag}(1,s)$ and both bridges vanish. All joint states have full support. The retained source stays in the fixed compact faithful singleton $\{I_2/2\}$ throughout $s\to0$.
+
+The actual return and loss are
+$$
+ \begin{aligned}
+ R_0&=c(P\otimes I_2/2)\oplus rP,\\
+ \Delta_0&=c h(t)>0,\qquad
+ h(t)=\frac{1+t}{2}\log(1+t)+\frac{1-t}{2}\log(1-t),\\
+ K_0&=\frac{ct}{4}\operatorname{diag}(1,-1,-1,1)\oplus0_2,\\
+ e_0&=ct,\qquad \|K_0\|_{\mathrm{op}}=ct/4.
+ \end{aligned}
+ \tag{928.6}
+$$
+Indeed the product reference has return $P$ tensored with its environmental density. Direct-sum entropy cancels the common sector masses. The main contribution obeys $D(\rho_t\Vert Q\otimes I_2/2)-D(P\Vert Q)=D(\rho_t\Vert P\otimes I_2/2)=h(t)$, and the matched tail contributes zero loss. These observations prove every identity in (928.6).
+
+After amplification the joint main reference rank is $4d$, and $K_d$ has exactly $4d$ nonzero singular values, all equal to $ct/(4d)$. Thus (928.2) specializes to
+$$
+ \|K_d-D\|_1\ge ct\left(1-\frac{k}{2d}\right)_+ .
+ \tag{928.7}
+$$
+
+**Sharp physical attainment.** For every even integer $2\le k\le2d$, the minimum decoded actual-residual error over environmental CPTP compressors of output dimension at most $k$ and isometric environmental decoders is exactly
+$$
+ \inf_{\mathcal C,V}\|K_d-(I_2\otimes V)K'(I_2\otimes V^*)\|_1
+ =ct\left(1-\frac{k}{2d}\right).
+ \tag{928.8}
+$$
+To attain it, label the main environmental coordinates by $(a,j)$, with $a\in\{0,1\}$ and $1\le j\le d$, and the tail coordinates by $(T,j)$. Retain a set $S$ containing exactly $k/2$ coordinates of each main flag $a$. Choose one $u_*\in S$. The classical environmental channel measures in this basis, sends each $u\in S$ to its own output coordinate, and sends every erased coordinate to $u_*$. Its Kraus operators are $|f(u)\rangle\langle u|$, where $f(u)=u$ on $S$ and $f(u)=u_*$ otherwise; their adjoint products sum to the environmental identity. Decode by the isometry $V|u\rangle=|u\rangle$ into the selected original coordinates.
+
+Put $\alpha=ct/(4d)$ and $Z=\operatorname{diag}(1,-1)$. The residual on each coordinate $(0,j)$ is $\alpha Z$, on each $(1,j)$ it is $-\alpha Z$, and on each tail coordinate it is zero. At an output coordinate $u$, the contribution of erased residuals is therefore
+$$
+ \alpha Z\bigl(n_0(u)-n_1(u)\bigr)=0,
+$$
+where $n_a(u)$ counts erased main coordinates of flag $a$ sent to $u$. At $u_*$ both counts equal $d-k/2$; at every other retained coordinate both counts are zero. Thus cancellation holds exactly on each retained coordinate, while its selected original residual is preserved.
+
+This is also the actual compressed Petz residual. Indeed,
+$$
+ B_d=Q\otimes D_E,\qquad
+ D_E=\frac{c}{2d}I_{2d}\oplus\frac{r}{d}I_d,
+ \qquad R_d=P\otimes D_E.
+$$
+Consequently $B'=Q\otimes\mathcal C(D_E)$ stays product, and its actual ordinary-Petz return is $R'=P\otimes\mathcal C(D_E)=\mathcal C(R_d)$. Hence $K'=\mathcal C(K_d)$, and the decoded actual residual is precisely the restriction of $K_d$ to $S$. Each erased main coordinate contributes $2\alpha$ to the trace error, giving $(2d-k)2\alpha=ct(1-k/(2d))$. This attains (928.7) and proves (928.8). It asserts residual reconstruction, without asserting exact pair recovery by this isometric decoder.
+For this witness, marginalizing the spectator has compressed environment dimension three and preserves its actual score exactly. Appending $I_d/d$ reconstructs its actual residual exactly. Since $h''(t)=1/(1-t^2)\ge1$, $h(0)=h'(0)=0$ gives $h(t)\ge t^2/2$. Its squared score is therefore $ct^2/h(t)\le2c$. The witness establishes an unconditional isometric reconstruction obstruction in the chart.
+
+For the strict class, fix $\eta>0$ and $a<\sqrt{6+\eta}$. If a physical seed in the inherited chart has $e_0^2/\Delta_0>6+\eta$, all its spectator amplifications remain in that strict class. Equation (928.3) excludes any dimension bound independent of main rank for decoded residual error at most $a\sqrt\Delta$. At fixed seed parameters, taking $d\to\infty$ already proves this conditional assertion. If such strict seeds occur along $r,s\to0$, the same argument applies along that sequence by choosing the spectator dimensions to dominate any proposed rank-independent bound. It also excludes an asymptotic error allowance tending to a value below $\sqrt{6+\eta}$ on that strict class.
+
+The downstream requirement must specify the decoder class. Section 926 constructs isometric environmental decoders and proves a decoded residual estimate with constants depending on bounded main dimension. Proposition 928.1 obstructs removal of that dimension dependence for isometric residual reconstruction. General CPTP decoders can append a mixed spectator and increase rank. The construction above admits exact reconstruction by such a decoder. The general CPTP strict-score question remains open under this argument. The conditional strict-class statement supplies no strict-excess seed and no strictly improved bound for $C(2)$.
+
+## 追加锚（本行以下为增补区）
