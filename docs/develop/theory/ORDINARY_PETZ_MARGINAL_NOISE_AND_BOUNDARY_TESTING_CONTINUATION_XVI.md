@@ -2002,7 +2002,12 @@ $$
 \Delta=v\langle\psi_q,G_Q(M)\psi_q\rangle
  +(1-v)\langle\psi_q,G_Q(C_q)\psi_q\rangle .
 $$
-The resolvent remainder as in XV (983.27) bounds the common term by $O(v^2/q^2)=o(v)$. In the rare term $\langle\psi_q,\log Q\,\psi_q\rangle\to0$ and the diagonal log-derivative terms tend to $x/4$ and $-x$. Its off-diagonal term is $O(\sqrt q\,|\log q|)$ by the divided difference of the logarithm. Thus
+To bound the common term, write $H=D-Q$ and $R_X(s)=(X+sI)^{-1}$. The logarithm integral gives
+$$
+G_Q(D)=\int_0^\infty \left[R_D(s)-R_Q(s)+R_Q(s)H R_Q(s)\right]ds
+      =\int_0^\infty R_Q(s)H R_D(s)H R_Q(s)\,ds.
+$$
+Indeed the first resolvent identity gives both $R_D-R_Q=-R_Q H R_D$ and $R_Q-R_D=R_D H R_Q$. Substituting these in that order proves the positive remainder in XV (983.27). For $D=C_q$, its norm is bounded by $|C_q-Q|^2\int_0^\infty (s+q)^{-2}(s+q/2)^{-1}\,ds=O(v^2/q^2)=o(v)$. In the rare term $\langle\psi_q,\log Q\,\psi_q\rangle\to0$ and the diagonal log-derivative terms tend to $x/4$ and $-x$. Its off-diagonal term is $O(\sqrt q\,|\log q|)$ by the divided difference of the logarithm. Thus
 $$
 d=-\langle e_H,\log M\,e_H\rangle-\frac{6}{73}>0.
 $$
