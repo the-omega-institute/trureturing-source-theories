@@ -1,0 +1,204 @@
+**Replay 457.6 (self-contained rational sign and finite spectral intervals).**
+The following Python 3 block uses <code>fractions.Fraction</code>
+and the interval arithmetic in mpmath 1.3.0. It creates no files.
+The first block verifies the integer cross-multiplication
+certificates in (457.19)–(457.20) and (457.27)–(457.28).
+The logarithmic implications of its rational premises were proved
+above. The second block evaluates the exact physical trace expressions
+using (457.29), with outward interval arithmetic, rather than
+extrapolating a Taylor coefficient to $\eta=1/2$.
+The suffix integer order is $00,10,01,11$, with each prefix pair
+stored consecutively.
+
+~~~python
+from fractions import Fraction as F
+import mpmath as mp
+
+# Pure rational sign and baseline certificates.
+u = F(6, 5)
+t, v = u**6, u**60
+c = F(72, 11)
+k = u * (u**5 - 1)**2 / (u**6 - 1)**2
+S = 1 - k
+R = (v + 1/v - u**50 - u**-50) / (v - 1/v)
+C = (t + 1) / (10 * (t - 1))
+T = (v**4 + 1 - u**220 - u**20) / (1 + v*v)**2
+N = 2 * (1 + t*t) * (1 + v*v)
+
+assert k == F(648954030, 962922961)
+assert S == F(313968931, 962922961)
+assert C == F(62281, 310310)
+assert u**4 > 2
+assert S < F(49, 150) and R > F(67, 80) and C > F(1, 5)
+q_upper = c * (5*S - R*(C + F(29, 15)))
+assert q_upper < -1
+assert c * (F(49, 30) - F(67, 80)*F(32, 15)) == F(-276, 275)
+
+assert u**7 < 4 and (u - 1)/u == F(1, 6) and v*v > 12
+assert T > F(73, 75) and R < F(21, 25)
+gap_lower = c * (T - F(39, 40)*R)
+assert gap_lower > F(51, 50)
+simple_gap = c * (F(73, 75) - F(39, 40)*F(21, 25))
+assert simple_gap == F(1389, 1375)
+assert N > 100
+assert (N*simple_gap - F(1, 4))/(N + F(1, 2)) > 1
+print("rational certificates passed")
+
+# Exact spectral formulas evaluated with outward intervals.
+# Every input below is an integer or an enclosed exact rational.
+iv = mp.iv
+iv.dps = 100
+u = iv.mpf(6)/5
+t, v = u**6, u**60
+c = iv.mpf(72)/11
+r, s = iv.mpf(11)/6, iv.mpf(1)/6
+M = 60*iv.log(u)
+alpha = c * (v + 1/v - u**50 - u**-50) / (v - 1/v) / (2*M)
+ds = [iv.mpf(1), v, v, iv.mpf(1)]
+N = 2*(1 + t*t)*(1 + v*v)
+
+# Row-major two-by-two matrices.
+def tr(A):
+    return A[0] + A[3]
+
+def mul(A, B):
+    return [A[0]*B[0] + A[1]*B[2],
+            A[0]*B[1] + A[1]*B[3],
+            A[2]*B[0] + A[3]*B[2],
+            A[2]*B[1] + A[3]*B[3]]
+
+def block(d, w):
+    disc = iv.sqrt(d*d*(t - 1)**2 + 4*w*w)
+    lo = (d*(1 + t) - disc)/2
+    hi = (d*(1 + t) + disc)/2
+    assert lo.a > 0
+
+    def power(a):
+        flo, fhi = lo**a, hi**a
+        b = (fhi - flo)/disc
+        return [flo + b*(d - lo), b*w,
+                b*w, flo + b*(t*d - lo)]
+
+    X = [d, w, w, t*d]
+    ent = lo*lo*iv.log(lo*lo) + hi*hi*iv.log(hi*hi)
+    return mul(X, X), power(r), power(s), ent
+
+def phi(eta):
+    blocks = [block(d, eta if z == 0 else iv.mpf(0))
+              for z, d in enumerate(ds)]
+    E, U, mass = iv.mpf(0), iv.mpf(0), iv.mpf(0)
+
+    # Prefix jump J_1 and exact global Gibbs reference.
+    for z, (X2, Xr, Xs, ent) in enumerate(blocks):
+        E += c/(1 + t**-2) * (
+            X2[0] + t**-2*X2[3]
+            - u**-11*Xs[0]*Xr[3]
+            - u**-1*Xr[0]*Xs[3])
+        weight = (z & 1) + ((z >> 1) & 1)
+        qz = v**(2*weight)/(1 + v*v)**2
+        D0 = qz/(1 + t*t)
+        D1 = t*t*D0
+        U += ent - X2[0]*iv.log(D0) - X2[3]*iv.log(D1)
+        mass += tr(X2)
+
+    # All four physical suffix edges, including spectator traces.
+    # On this one-support family the signs and phase cancel exactly.
+    for j in (0, 1):
+        for z in range(4):
+            if (z >> j) & 1:
+                continue
+            X02, X0r, X0s, _ = blocks[z]
+            X12, X1r, X1s, _ = blocks[z | (1 << j)]
+            E += c/(1 + v**-2) * (
+                tr(X02) + v**-2*tr(X12)
+                - u**-110*tr(mul(X0s, X1r))
+                - u**-10*tr(mul(X0r, X1s)))
+
+    U -= mass*iv.log(mass)
+    return E - alpha*U
+
+base = phi(iv.mpf(0))
+for denominator in (2, 4, 16):
+    eta = iv.mpf(1)/denominator
+    value = phi(eta)
+    change = value - base
+    global_gap = value/(N + 2*eta*eta)
+    assert change.b < 0
+    assert global_gap.a > 1
+    if denominator == 2:
+        assert change.a > iv.mpf("-0.245060168532852233")
+        assert change.b < iv.mpf("-0.245060168532852232")
+        assert change.a > -iv.mpf(1)/4
+        assert global_gap.a > iv.mpf("1.060274091228875506")
+        assert global_gap.b < iv.mpf("1.060274091228875507")
+    print("eta = 1/" + str(denominator))
+    print("Phi(X_eta) - Phi(B):", change)
+    print("global Wu deficit:", global_gap)
+~~~
+
+At $\eta=1/4$ and $1/16$ the same replay encloses the compression
+changes respectively in
+
+$$
+\begin{gathered}
+(-0.065030729958912968,\,-0.065030729958912967),\\
+(-0.004133872388717827,\,-0.004133872388717826),
+\end{gathered}
+$$
+
+with global deficits above $1$ at both amplitudes. These are finite
+original-functional checks. Separately, the shipped eight-by-eight
+matrix certificate was replayed at 100 decimal digits for every
+three-mode sign pattern, both real and imaginary coherences, and
+$\eta=2^{-4},2^{-8},2^{-12}$; its difference quotients converge to
+$Q_{00}$. Those convergence checks support the derived Hessian formula;
+the rational argument (457.20) proves its negative sign.
+
+**Scope and provenance of §457.**
+The exact correlated coefficient, obstruction family, rational witness,
+compression identity and finite certificate are derived from the
+supplied <code>wu-correlated-obstruction-proof.txt</code> and
+<code>wu-correlated-obstruction-replay.py</code>, using the pinned
+Theory §§453–455. Proposition 457.3 incorporates the owner's
+<code>wu-cold-threshold-boundary.txt</code> sharpening at equality.
+The replay is included here so the finite assertion needs no additional
+repository script. Wu retains credit for the model, functionals,
+coefficient and original question; this appendix concerns a proof-route
+obstruction and does not assert exhaustive literature priority.
+
+For clarity, at any fixed faithful base the local global expansion is
+
+$$
+N_\eta\Delta_p(\rho_\eta)
+=\Phi(B)+Q_{00}\eta^2+O(\eta^4).
+\tag{457.32}
+$$
+
+If $\Phi(B)=0$, negative $Q_{00}$ would imply a negative global
+deficit for sufficiently small nonzero $\eta$. A positive baseline
+instead persists for sufficiently small $\eta$. A finite global
+counterexample would require an admissible amplitude and control of
+the full remainder strong enough to overcome that baseline.
+For example, with $|\operatorname{Rem}(\eta)|\le C_4\eta^4$, the
+inequality
+$(-Q_{00})\eta^2>\Phi(B)+C_4\eta^4$ would suffice.
+The present witness goes in the other direction: (457.30) proves
+global positivity at exactly the finite amplitude where compression
+monotonicity fails. Normalizing also changes the quadratic coefficient:
+in $\Delta_p(\rho_\eta)$ it is
+$(Q_{00}-2\Delta_p^{\rm suf}(\tau))/N$, rather than $Q_{00}/N$.
+
+The product-suffix all-exponent theorem of §455 and its correlated
+$p=2$ result remain intact. So does §456's uniform-over-suffix-laws
+exponent interval for each fixed finite set of physical data: the
+family (457.14) changes dimension or temperature as needed, while
+(457.15) varies both temperatures and approaches a fixed-dimension
+sufficient boundary. These sufficient sectors do not classify every
+fixed $(n,p)$ outside them, and they do not assert negative curvature
+at every nonproduct suffix. The universal all-observable inequality
+(3.54), hence the unrestricted Conjecture 3.14, is not settled here.
+The evidence reported is exact rational arithmetic and outward
+interval replay together with the analytic derivations above; it
+does not claim Lean/kernel verification, freezing or official
+acceptance.
+

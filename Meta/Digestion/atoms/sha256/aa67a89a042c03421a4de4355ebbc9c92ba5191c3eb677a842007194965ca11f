@@ -1,0 +1,181 @@
+**Theorem 457.5 (finite compression decrease with an operative positive global deficit).**
+Use the physical data (457.16). For
+$w_{00}=\eta e^{i\theta}$, all other $w_z=0$, set
+
+$$
+X_\eta=B+H(w),\qquad
+N_\eta=N+2\eta^2,\qquad
+\rho_\eta=\frac{X_\eta^2}{N_\eta},\qquad
+N=2(1+t^2)(1+v^2).
+\tag{457.21}
+$$
+
+At the finite admissible amplitude $\eta=1/2$, for every real $\theta$
+and every exchange-sign pattern,
+
+$$
+-\frac14
+<-0.245060168532852233
+<\Phi(X_{1/2})-\Phi(B)
+<-0.245060168532852232<0.
+\tag{457.22}
+$$
+
+Let $G=T/\sqrt{1+t^2}$ and use the actual weighted root compression
+
+$$
+\begin{gathered}
+V_\eta=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_\eta}]
+=\frac{\sqrt{1+t^2}}{\sqrt{N_\eta}}\operatorname{diag}(d_z),\\
+G\otimes V_\eta=\frac B{\sqrt{N_\eta}},\qquad
+m_\eta=\operatorname{Tr}V_\eta^2=\frac N{N_\eta},\qquad
+\tau=\frac{V_\eta^2}{m_\eta}=\operatorname{diag}(\pi).
+\end{gathered}
+\tag{457.23}
+$$
+
+Writing $\Delta_p^{\rm suf}$ for the suffix functional with its
+actual restricted jumps, Gibbs reference and the same $\alpha$,
+one has simultaneously
+
+$$
+\Delta_p(\rho_{1/2})
+-m_{1/2}\Delta_p^{\rm suf}(\tau)<0,\qquad
+\Delta_p(\rho_{1/2})>1.
+\tag{457.24}
+$$
+
+Thus finite compression monotonicity fails at an original-functional,
+faithful physical witness whose global sign is strictly positive.
+
+*Proof.* Root positivity is exact: the perturbed $00$ block has
+determinant $t-\eta^2>0$ at $\eta=1/2$, and the other blocks are positive
+diagonal. The weighted trace kills $H(w)$, proving (457.23).
+In particular $\tau$ is the compressed root suffix. The actual suffix
+marginal instead has probabilities
+$[(1+t^2)d_z^2+2|w_z|^2]/N_\eta$.
+
+The Gibbs prefix contributes zero to energy. On a diagonal suffix all
+parity factors commute and cancel in the energy traces, and the prefix
+trace factors out. Relative entropy is additive at this tensor base.
+Degree-two homogeneity therefore gives the exact identities
+
+$$
+\begin{aligned}
+\Phi(B)&=N\Delta_p^{\rm suf}(\tau),\\
+N_\eta\{\Delta_p(\rho_\eta)
+       -m_\eta\Delta_p^{\rm suf}(\tau)\}
+ &=\Phi(X_\eta)-\Phi(B),\\
+N_\eta\Delta_p(\rho_\eta)
+ &=\Phi(B)+\{\Phi(X_\eta)-\Phi(B)\}.
+\end{aligned}
+\tag{457.25}
+$$
+
+They do not require a product suffix or any conjectural suffix
+inequality.
+
+The baseline suffix deficit can be evaluated directly from its
+commuting diagonal powers:
+
+$$
+\begin{gathered}
+\mathcal E_p^{\rm suf}(\sqrt\tau)=cT_{\rm suf},\qquad
+T_{\rm suf}=\frac{v^4+1-u^{220}-u^{20}}{(1+v^2)^2},\\
+D_{\rm rel}(\tau\Vert\operatorname{diag}q)
+=\log\frac{1+v^2}{2}-\frac{2M}{1+v^2},\\
+\Delta_p^{\rm suf}(\tau)
+=cT_{\rm suf}
+-\alpha\left[\log\frac{1+v^2}{2}-\frac{2M}{1+v^2}\right].
+\end{gathered}
+\tag{457.26}
+$$
+
+Indeed, the two edges through $00$ are Gibbs rows and contribute zero.
+The other two edges have roots $(v,1)$, giving the displayed
+$u^{220}$ and $u^{20}$ mixed powers after including their physical
+rates and normalization.
+
+There is an elementary rational certificate of a substantial positive
+baseline. First $u^7<4$ implies $\log2>(7/2)\log u$.
+Also $\log u>(u-1)/u=1/6$, by integrating $1/x$ on $(1,u)$, and
+$v^2>12$ implies
+$\log(1+v^{-2})<1/12<(1/2)\log u$.
+Thus the relative entropy in (457.26) is strictly less than
+$117\log u$. With (457.18),
+
+$$
+\Delta_p^{\rm suf}(\tau)
+>c\left[T_{\rm suf}-\frac{39}{40}R_\beta\right].
+\tag{457.27}
+$$
+
+The exact rational inequalities
+$T_{\rm suf}>73/75$ and $R_\beta<21/25$ yield
+
+$$
+\Delta_p^{\rm suf}(\tau)
+>\frac{72}{11}
+ \left[\frac{73}{75}-\frac{39}{40}\frac{21}{25}\right]
+=\frac{1389}{1375}>1.
+\tag{457.28}
+$$
+
+This baseline bound is independent of the interval computation.
+Numerically it is
+$1.0602740912411864617344152716075732\ldots$.
+
+For the finite decrease, evaluate (457.2) itself by the exact
+two-by-two spectral formula in the replay below. If
+$A=dT+K(w)$, its two eigenvalues are
+
+$$
+\lambda_\pm
+=\frac{d(1+t)\pm\sqrt{d^2(t-1)^2+4|w|^2}}2,\qquad
+f(A)=f(\lambda_-)I+
+ \frac{f(\lambda_+)-f(\lambda_-)}
+      {\lambda_+-\lambda_-}(A-\lambda_-I).
+\tag{457.29}
+$$
+
+Use $f(y)=y^r,y^s$ for energy and
+$\sum_\pm\lambda_\pm^2\log(\lambda_\pm^2)$ for the block entropy.
+The reference trace and the mass term are those of (457.2).
+Outward interval operations at 100 decimal digits give (457.22).
+
+This computation can use real $w_{00}=\eta$ and all positive signs
+without losing any of the stated quantifiers. In a power $f(A)$ its
+diagonal depends only on $|w|$, while its off-diagonal is a scalar
+multiple of $w$. The prefix mixed traces in (457.2) use only diagonal
+entries of the two powers. On every suffix edge at least one of the
+two blocks is diagonal, so its mixed trace in (457.8) also uses only
+diagonal entries, independent of $E_j$ and of the phase of $w$.
+The earlier suffix signs already cancel in (457.8). The squared-root
+diagonal, entropy and reference trace have the same phase independence.
+Consequently $\Phi(X_\eta)$ is exactly independent of all signs and
+of $\theta$ on this one-support family. This proves that (457.22)
+holds in particular for both real and imaginary coherences.
+
+Finally $N>100$ by rational arithmetic. Combining (457.22), (457.25)
+and (457.28), at the same finite witness,
+
+$$
+\Delta_p(\rho_{1/2})
+>\frac{N(1389/1375)-1/4}{N+1/2}>1.
+\tag{457.30}
+$$
+
+For the last inequality it suffices that
+$N(14/1375)>3/4$, which already follows from $N>100$.
+An outward interval evaluation also gives the sharper enclosure
+
+$$
+1.060274091228875506
+<\Delta_p(\rho_{1/2})
+<1.060274091228875507.
+\tag{457.31}
+$$
+
+The negative difference in (457.25) proves the first assertion in
+(457.24), and (457.30) proves the second. $\square$
+

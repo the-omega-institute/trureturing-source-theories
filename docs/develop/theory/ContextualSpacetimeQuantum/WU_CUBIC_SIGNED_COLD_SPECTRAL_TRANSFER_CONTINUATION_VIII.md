@@ -756,3 +756,841 @@ no claim of independent review, exhaustive literature priority,
 Lean/kernel verification, frozen membership or official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 457. Faithful correlated transverse obstructions at every nonquadratic exponent
+
+This append complements §456, using §§453–455 of
+[Continuation VII](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VII.md)
+at immutable Theory revision
+<code>8776ef3814c8e4e5b57ff87e72a6e88e82af4915</code>.
+The uniform Loewner comparison in §456 gives, for each fixed finite
+system, an exponent interval about $p=2$ valid for every faithful
+correlated diagonal suffix, without a suffix spectral floor.
+The interval may depend on the dimension, actual temperatures and cap.
+Here every fixed $p\ne2$ admits a negative transverse coefficient in
+sufficiently many modes at suitably chosen positive temperatures and finite inverse-temperature cap.
+
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54),
+supplies the signed-spin model, original functionals, prescribed
+coefficient and author-open question. Our obstruction concerns monotonicity
+under the weighted root compression used in the transverse proof route.
+The finite witness below has a strictly positive original global deficit,
+so it supplies no counterexample to (3.54).
+
+Use ordinary trace and natural logarithms. Fix $n=m+1$, positive finite
+half-temperatures $L,M_1,\ldots,M_m$, arbitrary exchange signs
+$\varepsilon_{ik}\in\{-1,1\}$, and exactly the physical common cap
+
+$$
+\begin{gathered}
+t=e^L,\qquad v_j=e^{M_j},\qquad
+\beta=2\max(L,M_1,\ldots,M_m),\\
+1<p<\infty,\quad p'=\frac p{p-1},\quad h=|2/p-1|,\quad
+r=1+h,\quad s=1-h,\quad c=\frac2{1-h^2},\\
+\alpha=\alpha_p^*(\beta)
+=\frac{pp'}{\beta}
+ \frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\\
+T=\operatorname{diag}(1,t),\qquad
+q_z=\prod_{j=1}^m\frac{v_j^{2z_j}}{1+v_j^2},\qquad
+D=\frac{T^2}{1+t^2}\otimes\operatorname{diag}(q_z).
+\end{gathered}
+\tag{457.1}
+$$
+
+Thus the actual biases are $2L,2M_j$ and the model parameters obey
+$\mu_1^4=e^{2L}$, $\mu_{j+1}^4=e^{2M_j}$, all in $[1,e^\beta]$.
+In the literal forward Jordan–Wigner frame set
+$e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$,
+$J_i=(\prod_{k<i:\,\varepsilon_{ki}=-1}Z_k)e_i$,
+$Q_i=J_iJ_i^\ast$, $a_1=t^{-2}$ and $a_{j+1}=v_j^{-2}$.
+The scalar rate ratios $a_i$ are distinct from the Gibbs law $q$.
+Retain the original positive-root functionals, including the mass term:
+
+$$
+\begin{aligned}
+\mathcal E_p(X)
+ &=\sum_{i=1}^n\frac c{1+a_i}
+ \left[\operatorname{Tr}X^2\{Q_i+a_i(I-Q_i)\}
+ -a_i^{r/2}\operatorname{Tr}X^sJ_iX^rJ_i^\ast
+ -a_i^{s/2}\operatorname{Tr}X^rJ_iX^sJ_i^\ast\right],\\
+\mathcal U(X)
+ &=\operatorname{Tr}X^2(\log X^2-\log D)-n_X\log n_X,
+ \qquad n_X=\operatorname{Tr}X^2,\\
+\Phi(X)&=\mathcal E_p(X)-\alpha\mathcal U(X),\qquad
+\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)
+                  -\alpha D_{\rm rel}(\rho\Vert D)
+ =\frac{\Phi(X)}{n_X}\quad
+ \left(\rho=\frac{X^2}{n_X}\right).
+\end{aligned}
+\tag{457.2}
+$$
+
+Replacing $2/p-1$ by its absolute value exchanges the two mixed traces.
+Every power and logarithm in (457.2) is the exact spectral function;
+neither the finite functional nor its normalization is replaced by a
+Taylor polynomial.
+For the corresponding original positive observable, write
+
+$$
+C_\varepsilon|b\rangle
+=(-1)^{\sum_{i<k:\,\varepsilon_{ik}=-1}b_ib_k}|b\rangle,
+\qquad
+x_\rho=C_\varepsilon D^{-1/(2p)}\rho^{1/p}
+                    D^{-1/(2p)}C_\varepsilon>0.
+$$
+
+The diagonal Wick-frame conjugation commutes with $D$.
+The physical change of variables in (455.15), with an optional positive
+scalar normalization, identifies the sign of $\Delta_p(\rho)$ with
+Wu's original deficit in (3.54). In particular a faithful density in
+this section gives a positive invertible observable of the original
+signed-spin model.
+
+Allow arbitrary $d_z>0$, without a product assumption, and write
+
+$$
+\begin{gathered}
+S_d=\sum_zd_z^2,\quad \pi_z=\frac{d_z^2}{S_d},\quad
+B=\bigoplus_zd_zT,\quad
+K(w)=\begin{pmatrix}0&w\\\overline w&0\end{pmatrix},\quad
+H(w)=\bigoplus_zK(w_z),\\
+R_w=\sum_z|w_z|^2,\qquad N=(1+t^2)S_d,\qquad N_w=N+2R_w.
+\end{gathered}
+\tag{457.3}
+$$
+
+The entries $w_z$ are independent complex variables.
+The exact root-positivity condition is
+$|w_z|^2<t d_z^2$ for every $z$.
+
+**Lemma 457.1 (the actual correlated coefficient and its global entropy field).**
+Put
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=cS,\quad
+\Gamma=2L\coth(L/2),\\
+W_{0j}=\frac2{1+v_j^{-2}},\quad
+W_{1j}=\frac{2v_j^{-2}}{1+v_j^{-2}},\quad
+F(x)=\frac{1-e^{-x}\{k\cosh(hx)+h\sinh(hx)\}}{S}.
+\end{gathered}
+\tag{457.4}
+$$
+
+On a suffix edge in direction $j$, with other bits $u$, let
+$z_0=(u,j=0)$ and $z_1=(u,j=1)$, and define
+
+$$
+\begin{gathered}
+\delta_j(u)=\frac{d_{z_0}}{d_{z_1}}
+          =\sqrt{\frac{\pi_{z_0}}{\pi_{z_1}}},
+\qquad x_j(u)=\log(v_j\delta_j(u)),\qquad
+w_{u,j}=(w_{z_0},w_{z_1})^{\mathsf T},\\
+A_j(u)=P
+\begin{pmatrix}
+W_{0j}F(x_j(u))&
+-\varepsilon_{1,j+1}\sqrt{W_{0j}W_{1j}}\cosh(hx_j(u))\\
+-\varepsilon_{1,j+1}\sqrt{W_{0j}W_{1j}}\cosh(hx_j(u))&
+W_{1j}F(-x_j(u))
+\end{pmatrix}.
+\end{gathered}
+\tag{457.5}
+$$
+
+At every fixed faithful base,
+
+$$
+\begin{aligned}
+\Phi(B+H(w))-\Phi(B)
+ &=\mathcal Q_\pi(w)+O(R_w^2),\\
+\mathcal Q_\pi(w)
+ &=(P-\alpha\Gamma)R_w
+ +\sum_{j,u}w_{u,j}^\ast A_j(u)w_{u,j}
+ -2\alpha\sum_z|w_z|^2\log\frac{\pi_z}{q_z}.
+\end{aligned}
+\tag{457.6}
+$$
+
+The real Hessian is twice this Hermitian coefficient, with identical
+real and imaginary quadratic forms. In particular the last potential
+in (457.6) is the global $\log(\pi_z/q_z)$, even when each edge through
+a given vertex has its Gibbs conditional odds.
+
+*Proof.* For $a\in\mathbb R$, the off-diagonal linear and diagonal
+quadratic terms of $(dT+K(w))^a$ are respectively
+$d^{a-1}\ell_aK(w)$ and
+$d^{a-2}|w|^2\operatorname{diag}(U_a,V_a)$, where
+
+$$
+\begin{gathered}
+\ell_a=\frac{t^a-1}{t-1},\qquad
+U_a=\frac{t^a-1-a(t-1)}{(t-1)^2},\qquad
+V_a=\frac{1-t^a+at^{a-1}(t-1)}{(t-1)^2},\\
+\ell_r\ell_s=S,\qquad U_r+t^sV_r=k+h,\qquad
+U_s+t^rV_s=k-h,\\
+U_r+U_s+t^{-r}V_r+t^{-s}V_s=(1+t^{-2})k.
+\end{gathered}
+\tag{457.7}
+$$
+
+The formulas follow by expanding the two exact eigenvalues
+$d-|w|^2/[d(t-1)]+O(|w|^4)$ and
+$td+|w|^2/[d(t-1)]+O(|w|^4)$ and their spectral projections.
+Substitution in the prefix jump gives coefficient $P$ on every block.
+
+For a suffix edge take $X_0=d_{z_0}T+K(w_{z_0})$,
+$X_1=d_{z_1}T+K(w_{z_1})$ and
+$E_j=\operatorname{diag}(1,\varepsilon_{1,j+1})$.
+Earlier suffix parity strings are scalar on this edge and cancel
+between its jump and adjoint. Its exact energy is
+
+$$
+\frac c{1+v_j^{-2}}
+\left[\operatorname{Tr}X_0^2+v_j^{-2}\operatorname{Tr}X_1^2
+-v_j^{-r}\operatorname{Tr}X_0^sE_jX_1^rE_j
+-v_j^{-s}\operatorname{Tr}X_0^rE_jX_1^sE_j\right].
+\tag{457.8}
+$$
+
+Common scaling of $d_{z_0},d_{z_1}$ cancels from every quadratic
+coefficient, since $r+s=2$. The identities (457.7) then give
+(457.5), using the actual ratio $\delta_j(u)$ separately on each
+edge. The mixed term is proportional to
+$\operatorname{Re}(\overline w_{z_0}w_{z_1})$, with the displayed
+sign; no complex quadrature or spectator factor has been discarded.
+
+For $f(y)=y^2\log y^2$, the trace coefficient in block $z$ is
+
+$$
+\frac{f'(td_z)-f'(d_z)}{d_z(t-1)}
+=4\log d_z+\frac{4tL}{t-1}+2.
+$$
+
+The reference-field coefficient is
+$2\log q_z+2L-2\log(1+t^2)$, and the mass term subtracts
+$2(\log N+1)$. Hence the entropy coefficient is exactly
+
+$$
+4\log d_z+\frac{4tL}{t-1}+2
+-\{2\log q_z+2L-2\log(1+t^2)\}
+-2(\log N+1)
+=\Gamma+2\log\frac{\pi_z}{q_z}.
+\tag{457.9}
+$$
+
+This proves (457.6). Analyticity at $B>0$ and conjugation by the prefix
+$Z$, which preserves (457.2) and sends $H$ to $-H$, remove odd degrees
+and give the stated quartic remainder. $\square$
+
+**Theorem 457.2 (an analytic obstruction for every $p\ne2$).**
+For every fixed real $p>1$, $p\ne2$, there are finite
+$n\ge3$, strictly positive finite temperatures, the exact cap (457.1),
+and a faithful nonproduct diagonal suffix for which the transverse
+Hessian has at least two negative real directions, for every choice of
+exchange signs. More quantitatively, at any fixed $n=m+1\ge3$ the
+sufficient open sector
+
+$$
+|2/p-1|^2>\frac3{2n-1}
+\tag{457.10}
+$$
+
+contains such examples. In particular, for three modes it suffices that
+$p>5+\sqrt{15}$ or $1<p<5-\sqrt{15}$.
+
+*Proof.* Fix $h>0$. Choose an integer $m\ge2$ with
+$(2m+1)h^2>3$. Since $k\to h^2$ as $L\downarrow0$, one can fix a
+strictly positive $L$ with $k>3/(2m+1)$. Give every suffix mode the
+same half-temperature $M>L$, write $v=e^M$, and retain $\beta=2M$.
+Choose the star-of-origin root weights
+
+$$
+d_{\mathbf0}=1,\qquad
+d_z=v\quad(|z|=1),\qquad
+d_z=1\quad(|z|\ge2),\qquad
+S_d=mv^2+2^m-m.
+\tag{457.11}
+$$
+
+They are faithful at every finite $M$. A square through the origin
+and two weight-one vertices has opposite-corner products $1$ and
+$v^2$, so the suffix is nonproduct.
+
+Take only $w_{\mathbf0}$ nonzero. Every edge incident to $\mathbf0$
+has $\delta=1/v$, $x=0$ and $F(0)=1$. Also
+
+$$
+\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=\frac{(1+v^2)^m}{mv^2+2^m-m}.
+$$
+
+Consequently, independently of all signs, its exact coefficient is
+
+$$
+\mathcal Q_\pi(w)=Q_{\mathbf0\mathbf0}(M)|w_{\mathbf0}|^2,
+\qquad
+Q_{\mathbf0\mathbf0}(M)
+=P\left(1+\frac{2mv^2}{1+v^2}\right)
+-\alpha_p^*(2M)
+ \left[\Gamma+
+ 2\log\frac{(1+v^2)^m}{mv^2+2^m-m}\right].
+\tag{457.12}
+$$
+
+The exact cap coefficient satisfies
+
+$$
+\alpha_p^*(2M)
+=\frac c{2M}
+ \frac{\cosh M-\cosh(hM)}{\sinh M}
+\sim\frac c{2M},
+\qquad
+\log\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=2(m-1)M-\log m+o(1).
+\tag{457.13}
+$$
+
+At fixed $p,L,m$, therefore,
+
+$$
+\lim_{M\to\infty}Q_{\mathbf0\mathbf0}(M)
+=c\{(2m+1)S-2(m-1)\}
+=c\{3-(2m+1)k\}<0.
+\tag{457.14}
+$$
+
+The coefficient is strictly negative at all sufficiently large finite
+$M$. Thus both $\operatorname{Re}w_{\mathbf0}$ and
+$\operatorname{Im}w_{\mathbf0}$ have Hessian value
+$2Q_{\mathbf0\mathbf0}(M)<0$. The strict inequality persists under
+small perturbations of the physical temperatures, $p$ and positive
+root weights, always recomputing the exact cap as in (457.1).
+Continuity of the maximum suffices when several modes tie for the largest inverse temperature.
+This gives an open analytic negative sector. For each fixed $p\ne2$,
+any integer $n>(1+3/h^2)/2$ permits this construction. Solving (457.10)
+at $n=3$ gives the displayed intervals. $\square$
+
+**Proposition 457.3 (the cold sufficient boundary, including equality).**
+Fix $m\ge2$ and $h^2=3/(2m+1)$. Use (457.11), but let
+$L=M^{-1}$ and take $M>1$, so that the exact cap is still $\beta=2M$.
+Then
+
+$$
+\lim_{M\to\infty}\frac{M Q_{\mathbf0\mathbf0}(M)}c=\log m-2.
+\tag{457.15}
+$$
+
+For $2\le m\le7$, equivalently $3\le n\le8$, this coefficient is
+negative at all sufficiently large finite $M$, so the equality
+$|2/p-1|^2=3/(2n-1)$ also yields obstructions. For $m\ge8$ this
+particular equality scaling is eventually positive.
+
+*Proof.* Along this path,
+
+$$
+\begin{gathered}
+k=h^2+O(M^{-2}),\qquad \Gamma=4+O(M^{-2}),\\
+\alpha_p^*(2M)=\frac c{2M}
+ \{1+O(e^{-(1-h)M})\},\qquad
+1+\frac{2mv^2}{1+v^2}=2m+1+O(e^{-2M}),\\
+\log\frac{\pi_{\mathbf0}}{q_{\mathbf0}}
+=2(m-1)M-\log m+O(e^{-2M}).
+\end{gathered}
+$$
+
+In (457.12) the constant
+$c\{3-(2m+1)h^2\}$ vanishes. The surviving order $M^{-1}$ term is
+$c(\log m-2)/M$, and all remaining terms are $o(M^{-1})$.
+This proves (457.15). The elementary bounds $8/3<e<11/4$ imply
+$7<e^2<8$. For completeness, the exponential series gives
+$e>1+1+1/2+1/6=8/3$ and
+$e<8/3+(1/24)/(1-1/5)=87/32<11/4$.
+Thus $\log m-2$ has exactly the stated signs for integer $m\ge2$.
+The positive case classifies this scaling only; it is no necessity
+statement about other families on the equality boundary. $\square$
+
+**Proposition 457.4 (an exact rational three-mode witness).**
+Take
+
+$$
+\begin{gathered}
+u=\frac65,\quad p=12,\quad p'=\frac{12}{11},\quad
+h=\frac56,\quad r=\frac{11}6,\quad s=\frac16,\quad c=\frac{72}{11},\\
+t=u^6,\quad v_1=v_2=v=u^{60},\quad
+L=6\log u,\quad M_1=M_2=M=60\log u,\quad
+\beta=120\log u,\\
+(d_{00},d_{10},d_{01},d_{11})=(1,v,v,1),\\
+\pi=\frac{(1,v^2,v^2,1)}{2(1+v^2)},\qquad
+q=\frac{(1,v^2,v^2,v^4)}{(1+v^2)^2}.
+\end{gathered}
+\tag{457.16}
+$$
+
+The actual $\mu_i^4$ are $u^{12},u^{120},u^{120}$; the latter two
+equal $e^\beta$. The data are strictly positive-temperature, faithful
+and nonproduct. For every one of the eight three-mode sign patterns,
+the coefficient of $|w_{00}|^2$ satisfies
+
+$$
+Q_{00}
+=P\left(1+\frac{4v^2}{1+v^2}\right)
+-\alpha\left[\Gamma+2\log\frac{1+v^2}{2}\right]
+<-\frac{276}{275}<-1.
+\tag{457.17}
+$$
+
+The same example works at the conjugate exponent $p=12/11$.
+The real Hessian is less than $-2$ on each of the two coordinate
+directions $\operatorname{Re}w_{00}$ and $\operatorname{Im}w_{00}$.
+
+*Proof.* The two edges through $00$ have $x=0$. Their actual
+conditional probabilities at $00$ agree with their Gibbs conditional
+probabilities, so both conditional log-ratios there are zero.
+Nevertheless $\pi_{00}/q_{00}=(1+v^2)/2>1$. This is a concrete
+correlation potential missed by replacing the global log-ratio with
+a sum of conditional log-ratios.
+
+All quantities in the following display are rational:
+
+$$
+\begin{gathered}
+k=\frac{u(u^5-1)^2}{(u^6-1)^2}
+ =\frac{648954030}{962922961},\qquad
+S=\frac{313968931}{962922961},\\
+R_\beta=\frac{v+v^{-1}-u^{50}-u^{-50}}{v-v^{-1}},\qquad
+C=\frac{t+1}{10(t-1)}=\frac{62281}{310310},\\
+\alpha=\frac{cR_\beta}{120\log u},\qquad
+\Gamma=12\log u\,\frac{t+1}{t-1}.
+\end{gathered}
+\tag{457.18}
+$$
+
+Here $C$ is only the displayed rational scalar, not the cap
+half-temperature used in §456. Since $u^4>2$,
+
+$$
+\log\frac{1+v^2}{2}
+>120\log u-\log2>116\log u.
+$$
+
+Using also $1+4v^2/(1+v^2)<5$ in (457.17) gives
+
+$$
+Q_{00}<c\left[5S-R_\beta\left(C+\frac{29}{15}\right)\right].
+\tag{457.19}
+$$
+
+Integer cross multiplication verifies
+
+$$
+S<\frac{49}{150},\qquad R_\beta>\frac{67}{80},\qquad C>\frac15.
+$$
+
+It follows, entirely with rational arithmetic, that
+
+$$
+Q_{00}
+<c\left[\frac{49}{30}
+ -\frac{67}{80}\left(\frac15+\frac{29}{15}\right)\right]
+=\frac{72}{11}\left(-\frac{23}{150}\right)
+=-\frac{276}{275}.
+\tag{457.20}
+$$
+
+No floating-point eigenvalue or transcendental numerical bound enters
+this sign proof. The more precise rational upper bound (457.19) is
+approximately $-1.041308719838038$; evaluation of the actual coefficient
+gives $Q_{00}=-1.0594399584941745209563764236024467\ldots$.
+The two mixed energy traces exchange under $p\leftrightarrow p'$,
+and each sign-dependent edge off-diagonal term vanishes when only
+$w_{00}$ is nonzero. This proves all the assertions. $\square$
+
+
+**Theorem 457.5 (finite compression decrease with an operative positive global deficit).**
+Use the physical data (457.16). For
+$w_{00}=\eta e^{i\theta}$, all other $w_z=0$, set
+
+$$
+X_\eta=B+H(w),\qquad
+N_\eta=N+2\eta^2,\qquad
+\rho_\eta=\frac{X_\eta^2}{N_\eta},\qquad
+N=2(1+t^2)(1+v^2).
+\tag{457.21}
+$$
+
+At the finite admissible amplitude $\eta=1/2$, for every real $\theta$
+and every exchange-sign pattern,
+
+$$
+-\frac14
+<-0.245060168532852233
+<\Phi(X_{1/2})-\Phi(B)
+<-0.245060168532852232<0.
+\tag{457.22}
+$$
+
+Let $G=T/\sqrt{1+t^2}$ and use the actual weighted root compression
+
+$$
+\begin{gathered}
+V_\eta=\operatorname{Tr}_1[(G\otimes I)\sqrt{\rho_\eta}]
+=\frac{\sqrt{1+t^2}}{\sqrt{N_\eta}}\operatorname{diag}(d_z),\\
+G\otimes V_\eta=\frac B{\sqrt{N_\eta}},\qquad
+m_\eta=\operatorname{Tr}V_\eta^2=\frac N{N_\eta},\qquad
+\tau=\frac{V_\eta^2}{m_\eta}=\operatorname{diag}(\pi).
+\end{gathered}
+\tag{457.23}
+$$
+
+Writing $\Delta_p^{\rm suf}$ for the suffix functional with its
+actual restricted jumps, Gibbs reference and the same $\alpha$,
+one has simultaneously
+
+$$
+\Delta_p(\rho_{1/2})
+-m_{1/2}\Delta_p^{\rm suf}(\tau)<0,\qquad
+\Delta_p(\rho_{1/2})>1.
+\tag{457.24}
+$$
+
+Thus finite compression monotonicity fails at an original-functional,
+faithful physical witness whose global sign is strictly positive.
+
+*Proof.* Root positivity is exact: the perturbed $00$ block has
+determinant $t-\eta^2>0$ at $\eta=1/2$, and the other blocks are positive
+diagonal. The weighted trace kills $H(w)$, proving (457.23).
+In particular $\tau$ is the compressed root suffix. The actual suffix
+marginal instead has probabilities
+$[(1+t^2)d_z^2+2|w_z|^2]/N_\eta$.
+
+The Gibbs prefix contributes zero to energy. On a diagonal suffix all
+parity factors commute and cancel in the energy traces, and the prefix
+trace factors out. Relative entropy is additive at this tensor base.
+Degree-two homogeneity therefore gives the exact identities
+
+$$
+\begin{aligned}
+\Phi(B)&=N\Delta_p^{\rm suf}(\tau),\\
+N_\eta\{\Delta_p(\rho_\eta)
+       -m_\eta\Delta_p^{\rm suf}(\tau)\}
+ &=\Phi(X_\eta)-\Phi(B),\\
+N_\eta\Delta_p(\rho_\eta)
+ &=\Phi(B)+\{\Phi(X_\eta)-\Phi(B)\}.
+\end{aligned}
+\tag{457.25}
+$$
+
+They do not require a product suffix or any conjectural suffix
+inequality.
+
+The baseline suffix deficit can be evaluated directly from its
+commuting diagonal powers:
+
+$$
+\begin{gathered}
+\mathcal E_p^{\rm suf}(\sqrt\tau)=cT_{\rm suf},\qquad
+T_{\rm suf}=\frac{v^4+1-u^{220}-u^{20}}{(1+v^2)^2},\\
+D_{\rm rel}(\tau\Vert\operatorname{diag}q)
+=\log\frac{1+v^2}{2}-\frac{2M}{1+v^2},\\
+\Delta_p^{\rm suf}(\tau)
+=cT_{\rm suf}
+-\alpha\left[\log\frac{1+v^2}{2}-\frac{2M}{1+v^2}\right].
+\end{gathered}
+\tag{457.26}
+$$
+
+Indeed, the two edges through $00$ are Gibbs rows and contribute zero.
+The other two edges have roots $(v,1)$, giving the displayed
+$u^{220}$ and $u^{20}$ mixed powers after including their physical
+rates and normalization.
+
+There is an elementary rational certificate of a substantial positive
+baseline. First $u^7<4$ implies $\log2>(7/2)\log u$.
+Also $\log u>(u-1)/u=1/6$, by integrating $1/x$ on $(1,u)$, and
+$v^2>12$ implies
+$\log(1+v^{-2})<1/12<(1/2)\log u$.
+Thus the relative entropy in (457.26) is strictly less than
+$117\log u$. With (457.18),
+
+$$
+\Delta_p^{\rm suf}(\tau)
+>c\left[T_{\rm suf}-\frac{39}{40}R_\beta\right].
+\tag{457.27}
+$$
+
+The exact rational inequalities
+$T_{\rm suf}>73/75$ and $R_\beta<21/25$ yield
+
+$$
+\Delta_p^{\rm suf}(\tau)
+>\frac{72}{11}
+ \left[\frac{73}{75}-\frac{39}{40}\frac{21}{25}\right]
+=\frac{1389}{1375}>1.
+\tag{457.28}
+$$
+
+This baseline bound is independent of the interval computation.
+Numerically it is
+$1.0602740912411864617344152716075732\ldots$.
+
+For the finite decrease, evaluate (457.2) itself by the exact
+two-by-two spectral formula in the replay below. If
+$A=dT+K(w)$, its two eigenvalues are
+
+$$
+\lambda_\pm
+=\frac{d(1+t)\pm\sqrt{d^2(t-1)^2+4|w|^2}}2,\qquad
+f(A)=f(\lambda_-)I+
+ \frac{f(\lambda_+)-f(\lambda_-)}
+      {\lambda_+-\lambda_-}(A-\lambda_-I).
+\tag{457.29}
+$$
+
+Use $f(y)=y^r,y^s$ for energy and
+$\sum_\pm\lambda_\pm^2\log(\lambda_\pm^2)$ for the block entropy.
+The reference trace and the mass term are those of (457.2).
+Outward interval operations at 100 decimal digits give (457.22).
+
+This computation can use real $w_{00}=\eta$ and all positive signs
+without losing any of the stated quantifiers. In a power $f(A)$ its
+diagonal depends only on $|w|$, while its off-diagonal is a scalar
+multiple of $w$. The prefix mixed traces in (457.2) use only diagonal
+entries of the two powers. On every suffix edge at least one of the
+two blocks is diagonal, so its mixed trace in (457.8) also uses only
+diagonal entries, independent of $E_j$ and of the phase of $w$.
+The earlier suffix signs already cancel in (457.8). The squared-root
+diagonal, entropy and reference trace have the same phase independence.
+Consequently $\Phi(X_\eta)$ is exactly independent of all signs and
+of $\theta$ on this one-support family. This proves that (457.22)
+holds in particular for both real and imaginary coherences.
+
+Finally $N>100$ by rational arithmetic. Combining (457.22), (457.25)
+and (457.28), at the same finite witness,
+
+$$
+\Delta_p(\rho_{1/2})
+>\frac{N(1389/1375)-1/4}{N+1/2}>1.
+\tag{457.30}
+$$
+
+For the last inequality it suffices that
+$N(14/1375)>3/4$, which already follows from $N>100$.
+An outward interval evaluation also gives the sharper enclosure
+
+$$
+1.060274091228875506
+<\Delta_p(\rho_{1/2})
+<1.060274091228875507.
+\tag{457.31}
+$$
+
+The negative difference in (457.25) proves the first assertion in
+(457.24), and (457.30) proves the second. $\square$
+
+**Replay 457.6 (self-contained rational sign and finite spectral intervals).**
+The following Python 3 block uses <code>fractions.Fraction</code>
+and the interval arithmetic in mpmath 1.3.0. It creates no files.
+The first block verifies the integer cross-multiplication
+certificates in (457.19)–(457.20) and (457.27)–(457.28).
+The logarithmic implications of its rational premises were proved
+above. The second block evaluates the exact physical trace expressions
+using (457.29), with outward interval arithmetic, rather than
+extrapolating a Taylor coefficient to $\eta=1/2$.
+The suffix integer order is $00,10,01,11$, with each prefix pair
+stored consecutively.
+
+~~~python
+from fractions import Fraction as F
+import mpmath as mp
+
+# Pure rational sign and baseline certificates.
+u = F(6, 5)
+t, v = u**6, u**60
+c = F(72, 11)
+k = u * (u**5 - 1)**2 / (u**6 - 1)**2
+S = 1 - k
+R = (v + 1/v - u**50 - u**-50) / (v - 1/v)
+C = (t + 1) / (10 * (t - 1))
+T = (v**4 + 1 - u**220 - u**20) / (1 + v*v)**2
+N = 2 * (1 + t*t) * (1 + v*v)
+
+assert k == F(648954030, 962922961)
+assert S == F(313968931, 962922961)
+assert C == F(62281, 310310)
+assert u**4 > 2
+assert S < F(49, 150) and R > F(67, 80) and C > F(1, 5)
+q_upper = c * (5*S - R*(C + F(29, 15)))
+assert q_upper < -1
+assert c * (F(49, 30) - F(67, 80)*F(32, 15)) == F(-276, 275)
+
+assert u**7 < 4 and (u - 1)/u == F(1, 6) and v*v > 12
+assert T > F(73, 75) and R < F(21, 25)
+gap_lower = c * (T - F(39, 40)*R)
+assert gap_lower > F(51, 50)
+simple_gap = c * (F(73, 75) - F(39, 40)*F(21, 25))
+assert simple_gap == F(1389, 1375)
+assert N > 100
+assert (N*simple_gap - F(1, 4))/(N + F(1, 2)) > 1
+print("rational certificates passed")
+
+# Exact spectral formulas evaluated with outward intervals.
+# Every input below is an integer or an enclosed exact rational.
+iv = mp.iv
+iv.dps = 100
+u = iv.mpf(6)/5
+t, v = u**6, u**60
+c = iv.mpf(72)/11
+r, s = iv.mpf(11)/6, iv.mpf(1)/6
+M = 60*iv.log(u)
+alpha = c * (v + 1/v - u**50 - u**-50) / (v - 1/v) / (2*M)
+ds = [iv.mpf(1), v, v, iv.mpf(1)]
+N = 2*(1 + t*t)*(1 + v*v)
+
+# Row-major two-by-two matrices.
+def tr(A):
+    return A[0] + A[3]
+
+def mul(A, B):
+    return [A[0]*B[0] + A[1]*B[2],
+            A[0]*B[1] + A[1]*B[3],
+            A[2]*B[0] + A[3]*B[2],
+            A[2]*B[1] + A[3]*B[3]]
+
+def block(d, w):
+    disc = iv.sqrt(d*d*(t - 1)**2 + 4*w*w)
+    lo = (d*(1 + t) - disc)/2
+    hi = (d*(1 + t) + disc)/2
+    assert lo.a > 0
+
+    def power(a):
+        flo, fhi = lo**a, hi**a
+        b = (fhi - flo)/disc
+        return [flo + b*(d - lo), b*w,
+                b*w, flo + b*(t*d - lo)]
+
+    X = [d, w, w, t*d]
+    ent = lo*lo*iv.log(lo*lo) + hi*hi*iv.log(hi*hi)
+    return mul(X, X), power(r), power(s), ent
+
+def phi(eta):
+    blocks = [block(d, eta if z == 0 else iv.mpf(0))
+              for z, d in enumerate(ds)]
+    E, U, mass = iv.mpf(0), iv.mpf(0), iv.mpf(0)
+
+    # Prefix jump J_1 and exact global Gibbs reference.
+    for z, (X2, Xr, Xs, ent) in enumerate(blocks):
+        E += c/(1 + t**-2) * (
+            X2[0] + t**-2*X2[3]
+            - u**-11*Xs[0]*Xr[3]
+            - u**-1*Xr[0]*Xs[3])
+        weight = (z & 1) + ((z >> 1) & 1)
+        qz = v**(2*weight)/(1 + v*v)**2
+        D0 = qz/(1 + t*t)
+        D1 = t*t*D0
+        U += ent - X2[0]*iv.log(D0) - X2[3]*iv.log(D1)
+        mass += tr(X2)
+
+    # All four physical suffix edges, including spectator traces.
+    # On this one-support family the signs and phase cancel exactly.
+    for j in (0, 1):
+        for z in range(4):
+            if (z >> j) & 1:
+                continue
+            X02, X0r, X0s, _ = blocks[z]
+            X12, X1r, X1s, _ = blocks[z | (1 << j)]
+            E += c/(1 + v**-2) * (
+                tr(X02) + v**-2*tr(X12)
+                - u**-110*tr(mul(X0s, X1r))
+                - u**-10*tr(mul(X0r, X1s)))
+
+    U -= mass*iv.log(mass)
+    return E - alpha*U
+
+base = phi(iv.mpf(0))
+for denominator in (2, 4, 16):
+    eta = iv.mpf(1)/denominator
+    value = phi(eta)
+    change = value - base
+    global_gap = value/(N + 2*eta*eta)
+    assert change.b < 0
+    assert global_gap.a > 1
+    if denominator == 2:
+        assert change.a > iv.mpf("-0.245060168532852233")
+        assert change.b < iv.mpf("-0.245060168532852232")
+        assert change.a > -iv.mpf(1)/4
+        assert global_gap.a > iv.mpf("1.060274091228875506")
+        assert global_gap.b < iv.mpf("1.060274091228875507")
+    print("eta = 1/" + str(denominator))
+    print("Phi(X_eta) - Phi(B):", change)
+    print("global Wu deficit:", global_gap)
+~~~
+
+At $\eta=1/4$ and $1/16$ the same replay encloses the compression
+changes respectively in
+
+$$
+\begin{gathered}
+(-0.065030729958912968,\,-0.065030729958912967),\\
+(-0.004133872388717827,\,-0.004133872388717826),
+\end{gathered}
+$$
+
+with global deficits above $1$ at both amplitudes. These are finite
+original-functional checks. Separately, the shipped eight-by-eight
+matrix certificate was replayed at 100 decimal digits for every
+three-mode sign pattern, both real and imaginary coherences, and
+$\eta=2^{-4},2^{-8},2^{-12}$; its difference quotients converge to
+$Q_{00}$. Those convergence checks support the derived Hessian formula;
+the rational argument (457.20) proves its negative sign.
+
+**Scope and provenance of §457.**
+The exact correlated coefficient, obstruction family, rational witness,
+compression identity and finite certificate are derived from the
+supplied <code>wu-correlated-obstruction-proof.txt</code> and
+<code>wu-correlated-obstruction-replay.py</code>, using the pinned
+Theory §§453–455. Proposition 457.3 incorporates the owner's
+<code>wu-cold-threshold-boundary.txt</code> sharpening at equality.
+The replay is included here so the finite assertion needs no additional
+repository script. Wu retains credit for the model, functionals,
+coefficient and original question; this appendix concerns a proof-route
+obstruction and does not assert exhaustive literature priority.
+
+For clarity, at any fixed faithful base the local global expansion is
+
+$$
+N_\eta\Delta_p(\rho_\eta)
+=\Phi(B)+Q_{00}\eta^2+O(\eta^4).
+\tag{457.32}
+$$
+
+If $\Phi(B)=0$, negative $Q_{00}$ would imply a negative global
+deficit for sufficiently small nonzero $\eta$. A positive baseline
+instead persists for sufficiently small $\eta$. A finite global
+counterexample would require an admissible amplitude and control of
+the full remainder strong enough to overcome that baseline.
+For example, with $|\operatorname{Rem}(\eta)|\le C_4\eta^4$, the
+inequality
+$(-Q_{00})\eta^2>\Phi(B)+C_4\eta^4$ would suffice.
+The present witness goes in the other direction: (457.30) proves
+global positivity at exactly the finite amplitude where compression
+monotonicity fails. Normalizing also changes the quadratic coefficient:
+in $\Delta_p(\rho_\eta)$ it is
+$(Q_{00}-2\Delta_p^{\rm suf}(\tau))/N$, rather than $Q_{00}/N$.
+
+The product-suffix all-exponent theorem of §455 and its correlated
+$p=2$ result remain intact. So does §456's uniform-over-suffix-laws
+exponent interval for each fixed finite set of physical data: the
+family (457.14) changes dimension or temperature as needed, while
+(457.15) varies both temperatures and approaches a fixed-dimension
+sufficient boundary. These sufficient sectors do not classify every
+fixed $(n,p)$ outside them, and they do not assert negative curvature
+at every nonproduct suffix. The universal all-observable inequality
+(3.54), hence the unrestricted Conjecture 3.14, is not settled here.
+The evidence reported is exact rational arithmetic and outward
+interval replay together with the analytic derivations above; it
+does not claim Lean/kernel verification, freezing or official
+acceptance.
+
+## 追加锚（本行以下为增补区）
