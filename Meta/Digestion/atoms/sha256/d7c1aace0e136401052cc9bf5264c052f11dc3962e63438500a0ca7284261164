@@ -1,0 +1,80 @@
+**Theorem 958.1 (Exact reduction when $n\ge2m$).** Define $S(K)$ as the
+maximum of $\sum_{i,j}K_{ij}G_{ij}$ over Hermitian matrices with
+
+$$
+G\succeq0,\qquad G_{11}+G_{22}=1,\qquad
+H(G)=\begin{pmatrix}G_{22}&-G_{13}\\-G_{31}&1-G_{33}\end{pmatrix}\succeq0.
+\tag{958.1}
+$$
+
+Then for all $m\le n$,
+
+$$
+\sup_{W\ne0}\frac{\|L\|_1^2}{\mathcal E}\le\frac{4m}{mf+ng}S(K).
+\tag{958.2}
+$$
+
+Equality holds for every $n\ge2m$. At fixed $f,g,P,Q$, the largest
+optimum among these more unequal multiplicities is attained at
+$(m,n)=(1,2)$. The same reduction of the multiplicities holds after
+optimizing over all source densities.
+
+*Proof.* In the three coefficient matrices $X_j$ of $W$, the squared
+energy becomes $Z\sum_{i,j}\mathbf E_{ij}\operatorname{Tr}(X_i^*X_j)$
+and $L_{FG}=\sum_j C_j\otimes X_j$. This is the same normalization
+calculation as (956.2), with $Z$ in place of $k$. By rectangular polar
+factorization the trace pairing of the latter matrix may be maximized
+against $U$ with $UU^*=I_{2m}$. Indeed the singular vectors of a matrix
+of size $2m$ by $2n$ can be extended to orthonormal families of length
+$2m$ on both sides. Cauchy–Schwarz in the positive energy ellipsoid as
+in (956.3) therefore gives the quotient supremum as
+
+$$
+\frac4Z\sup_{UU^*=I_{2m}}\sum_{a,b}K_{ab}\operatorname{Tr}(U_a^*U_b),
+\tag{958.3}
+$$
+
+where $U_a$ runs over the $(11,12,21)$ blocks. Write
+$U=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ with
+blocks of size $m$ by $n$. Its normalized row Gram on $(A,B,C)$ has
+entries $G_{ab}=\operatorname{Tr}(U_aU_b^*)/m$. It is positive
+semidefinite and $G_{11}+G_{22}=1$ by the first block-row normalization.
+The second block-row normalization gives
+$\operatorname{Tr}(DD^*)/m=1-G_{33}$. Orthogonality of the block rows
+is $AC^*+BD^*=0$, so $H(G)$ in (958.1) is exactly the normalized row
+Gram on $(B,D)$. Since $K$ is real symmetric, its objective also equals
+the normalized pairing in (958.3), proving (958.2).
+
+The set in (958.1) is compact. Its diagonal entries are in $[0,1]$ and
+its off-diagonal entries are bounded by the Gram Cauchy–Schwarz
+inequality. Choose an extreme maximizer. It has rank at most two. If
+it had rank three, one could perturb the $(1,2)$ and $(2,1)$ entries
+by small opposite pairs of real increments, preserving the diagonal
+and $H(G)$ and keeping positive definiteness. This would contradict
+extremality.
+
+Realize such an optimal $G$ as the row Gram of $a,b,c\in\mathbb C^2$.
+Realize $H(G)$ as the row Gram of $b',d'\in\mathbb C^2$. The norms of
+$b,b'$ are equal. A common right unitary on the latter two vectors
+maps $b'$ to $b$, with the zero case included. Denote the transformed
+second vector by $d$. The resulting two rows $[a\ b]$ and $[c\ d]$
+are orthonormal by (958.1). This gives a $2$ by $4$ matrix with
+orthonormal rows, which realizes the optimal $G$ in (958.3) for
+$(m,n)=(1,2)$. Tensor its blocks by $I_m$ and pad each block with zero
+columns when $n\ge2m$. The resulting matrix has the required orthonormal
+rows and the same normalized Gram. An attaining direction can be obtained by taking
+$X_j=\sum_a(\mathbf E^{-1}R^{\mathsf T})_{ja}U_a$. The bare energy
+and the trace pairing against $U$ both equal
+$\sum_{a,b} K_{ab}\operatorname{Tr}(U_a^*U_b)=mS(K)$. If this value is
+zero, the upper bound gives zero for every nonzero direction. Otherwise
+the displayed direction attains (958.2). Its retained trace vanishes
+by the choice of coefficient matrices $W_j$.
+
+For $n\ge2m$ the formula depends on $n/m$ only through
+$4S(K)/(f+(n/m)g)$, which is nonincreasing in $n/m$. For a mixed source,
+the squared-trace-over-energy inequality for a pure-state decomposition
+from Theorem 956.1 again reduces the joint source optimum to pure
+sources. This proves both claims about the multiplicities. Interchanging
+the two environmental spaces gives the corresponding statement for
+$m\ge2n$, with their associated weights interchanged. $\square$
+

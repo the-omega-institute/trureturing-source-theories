@@ -1,0 +1,72 @@
+**Corollary 958.2 (Exact multiplicity formula for an eigenvector source).**
+Let $P$ project onto the first retained eigenvector of $Q$, with its
+positive eigenvalue denoted by $q_1$ and the other by $q_2$. Define
+
+$$
+\begin{gathered}
+F(t)=\frac{(\sqrt t-1)^2}{t-1-\log t},\qquad F(1)=\tfrac12,\\
+k_A=\frac{g-f}{\log(g/f)},\qquad
+k_B=fF\!\left(\frac{gq_2}{fq_1}\right),\qquad
+k_C=gF\!\left(\frac{fq_2}{gq_1}\right),
+\end{gathered}
+$$
+
+with $k_A=1/2$ at $f=g$. The exact quotient supremum is $4\nu_{m,n}/Z$,
+where
+
+$$
+\nu_{m,n}=\begin{cases}
+\max\{m(k_B+k_C),\ (n-m)k_A+(2m-n)k_B+mk_C,\
+                 mk_A+(n-m)k_C\},&m\le n\le2m,\\
+m\bigl(\max\{k_A,k_B\}+k_C\bigr),&n\ge2m.
+\end{cases}
+\tag{958.4}
+$$
+
+In particular the full-trace coefficient is at most four for every
+multiplicity in this rectangle class and every source commuting with
+$Q$. The coefficient four is sharp over the class, by the tracial
+qubit environment in (954.7).
+
+*Proof.* Take the output basis of (956.1) to be the retained
+eigenbasis. Its first source coordinate is one and the second is zero.
+The $11,12,21$ entries of $C$ then involve the diagonal, upper
+off-diagonal and lower off-diagonal coefficients of $W$ separately.
+The energy also has no cross terms because only one input pole
+contributes in each row. For $a,c>0$, the integral
+
+$$
+\int_0^\infty\frac{ds}{(s+a)^2(s+c)}
+=\frac{(c-a)/a-\log(c/a)}{(c-a)^2}
+$$
+
+follows by differentiating the two-resolvent integral in $a$.
+Use its continuous value at $c=a$. For the diagonal coefficient of
+$W$, the tangent entry in (956.1) is $W_{11}/q_1$. The corresponding
+energy coefficient is $q_1^{-2}\log(g/f)/(g-f)$ after summing the two
+environmental directions. For $C_{12}$ the reading is
+$\sqrt f W_{12}/[\sqrt{q_1}(\sqrt{fq_1}+\sqrt{gq_2})]$. Its energy
+coefficient is $f$ times the displayed integral at
+$(a,c)=(fq_1,gq_2)$. The $21$ entry gives the same calculation with
+$f,g$ interchanged. Thus $K=\operatorname{diag}(k_A,k_B,k_C)$.
+
+For the coisometry in (958.3) put $a_0=\|A\|_2^2$ and $c_0=\|C\|_2^2$.
+The objective is $k_Aa_0+k_B(m-a_0)+k_Cc_0$. Both norms squared are
+between zero and $m$, and $a_0+c_0\le n$ because the first block
+column is a contraction. At each $a_0$, maximize over $c_0$ by
+choosing $c_0=\min(m,n-a_0)$. For $n\le2m$ the piecewise linear upper
+bound is maximized at $a_0\in\{0,n-m,m\}$. For $n\ge2m$ the two
+endpoints suffice. All these corner pairs are attained by a partial
+permutation coisometry. Assign $a_0$ of the first $m$ rows and $c_0$
+of the last $m$ rows to distinct columns in the first block column,
+and assign the remaining rows to distinct columns in the other block
+column. The number assigned to either block column is at most $n$
+for these corners. This proves (958.4).
+
+The scalar inequality $\sqrt t-1\ge\log\sqrt t$ gives $F(t)\le1$,
+and the logarithmic mean $k_A=\int_0^1 f^u g^{1-u}\,du$ is at most
+$(f+g)/2$. Hence the dual objective is at most
+$a_0+f(m-a_0)+gc_0\le fm+gn$. Decompose a commuting density $P$ into
+retained eigenvector sources and apply the convexity bound of Theorem
+956.1. The case $m>n$ follows by swapping the two spaces. $\square$
+
