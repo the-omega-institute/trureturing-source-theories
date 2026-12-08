@@ -1,0 +1,7 @@
+## 953. Sharp collective testing at a finite accumulated Petz loss
+
+Use the finite product-source setting of Theorem 952.1 and write
+$T(U,V)=\|U-V\|_1/2$. The sample size is $N$, and all one-copy states
+and spectra may depend on $N$. The relative radius is
+$\eta=\|D^{-1/2}(B-D)D^{-1/2}\|_{\mathrm{op}}$.
+

@@ -1,0 +1,24 @@
+**Corollary 953.2 (Loss of testing power under either register trace).**
+The attaining sequence can be chosen so that the environmental-only
+half-trace distance tends to zero and the retained-only half-trace
+distance tends to $1-e^{-3\lambda/2}$. Both are strictly smaller than
+the joint distance for every $\lambda>0$.
+
+*Proof.* The environmental distance is $\frac12\mathbb E|1-L_N|$.
+In the same ordered limits the lognormal likelihood converges to one in
+$L^2$. The retained-only one-copy comparison is $P$ versus
+$S_t=(u(t)u(t)^{\mathsf T}+u(-t)u(-t)^{\mathsf T})/2$. At fixed parameters,
+$S_t=P+O(t^2)$, the orthogonal diagonal is $h_{\delta,p}t^2+O(|t|^3)$,
+and the off-diagonal is $O(t^2)$ by cancellation of the linear term.
+The smaller eigenvalue is $h_{\delta,p}t^2+O(|t|^3)$ and a diagonalization
+in the $P$ basis uses a unitary $U_t=I+O(t^2)$ by the unit spectral gap.
+For the diagonal state $D_t$ in that basis, the vectorized square root
+of $D_t$ and its rotation by $U_t$ have overlap with real part
+$1-\frac12\operatorname{Tr}D_t(U_t-I)^*(U_t-I)\ge1-O(t^4)$.
+Thus the $N$-copy half-trace distance between $S_t$ and $D_t$ tends to zero
+at fixed $\delta,p$ since $Nt^4\to0$. Comparing $P^{\otimes N}$ to
+$D_t^{\otimes N}$ exactly gives $1-(1-\lambda_{\min}(S_t))^N$, which tends
+to $1-e^{-\lambda h_{\delta,p}/E_{\delta,p}}$. Take the limits in (953.2)
+and (953.3). The threshold choices can include the two reduced distances
+alongside the joint distance. $\square$
+
