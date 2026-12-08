@@ -1,0 +1,78 @@
+**Theorem 960.1 (A sufficient certificate at arbitrary environment dimension).**
+Suppose the physical scalar matrices for these $P,Q$ satisfy
+
+$$
+K(f,g)\preceq
+\operatorname{diag}\bigl(\theta,
+\theta f+(1-\theta)g,\theta g+(1-\theta)f\bigr)
+\tag{960.1}
+$$
+
+for every $f,g>0$ with $f+g=1$. Then $\|L\|_1^2\le4\mathcal E$ for
+all faithful environmental densities and every Hermitian direction
+with both partial traces zero. If (960.1) holds for every pure $P$ at
+that $Q$, the same conclusion holds for every retained density $P$.
+
+*Proof.* Diagonalize the environmental state $\tau$ and keep the basis
+labels $r,l$, also at degeneracy. The energy from (950.2) is a sum of
+nonnegative energies over unordered pairs of distinct labels and
+singletons. This follows by inserting the environmental basis into the
+three resolvents and using the product form of the source. The block
+$V_{rl}$ is retained-traceless for every pair and every singleton.
+Let $T=T^*$ be a trace-dual contraction. Write its $rl$ block as
+$\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ in the
+retained output basis above.
+
+For an unordered pair with $r<l$, set $F=\tau_r+\tau_l$ and
+$(f,g)=(\tau_r,\tau_l)/F$. The tangent block is $C(V_{rl})$ from
+(956.1), since the Sylvester factor and the source square-root factor
+cancel under multiplication of the two weights by $F$. The pair
+energy scales by $1/F$, using the three resolvents, the source and
+the integration variable as in (956.2). The trace pairing from the
+two off-diagonal blocks is $2\operatorname{Re}\operatorname{Tr}
+(T_{rl}^*C(V_{rl}))$. Its squared dual norm in the pair energy is
+therefore $4F$ times the quadratic form of $K(f,g)$ on $(A,B,C)$.
+Under (960.1), this is at most four times
+
+$$
+\theta(\tau_r+\tau_l)|A|^2
+ +(\theta\tau_r+(1-\theta)\tau_l)|B|^2
+ +(\theta\tau_l+(1-\theta)\tau_r)|C|^2.
+\tag{960.2}
+$$
+
+For a singleton, use the Hermitian $V_{rr}$ as the off-diagonal
+rectangle between two auxiliary labels with bare weights $f=g=1/2$.
+Write $a=\tau_r$ and $W=V_{rr}$. For an environmental weight $b$ let
+$S_b$ solve $\sqrt{bQ}S_b+S_b\sqrt{bQ}=W$. Then
+$S_{1/2}=\sqrt{2a}\,S_a$, and multiplication by the source factor
+$1/\sqrt2$ exactly gives the singleton tangent with factor $\sqrt a$.
+Its one-direction energy at weight $b$ is
+
+$$
+ b\int_0^\infty\operatorname{Tr}P(bQ+sI)^{-1}W
+ (bQ+sI)^{-1}W(bQ+sI)^{-1}\,ds.
+$$
+
+With $s=bz$ it is $1/b$ times the same expression at weight one.
+Each auxiliary direction at weight $1/2$ therefore has $2a$ times
+the singleton energy. The auxiliary pair has twice that energy,
+as both directions use the same Hermitian $W$. The actual singleton
+pairing has no factor two.
+Thus its squared energy-dual norm is bounded by
+$4\tau_r[\theta|A|^2+(|B|^2+|C|^2)/2]$. The block $T_{rr}$ is Hermitian,
+so $|B|=|C|$.
+
+Summing all these upper bounds gives at most
+$4\operatorname{Tr}((\sigma\otimes\tau)T^2)\le4$. Indeed the two
+retained source rows for $r<l$ contribute
+$\theta\tau_r(|A|^2+|B|^2)+\theta\tau_l(|A|^2+|C|^2)$ after using
+$T_{lr}=T_{rl}^*$. The complementary rows contribute
+$(1-\theta)\tau_r(|C|^2+|D|^2)+(1-\theta)\tau_l(|B|^2+|D|^2)$.
+This gives (960.2) together with an extra nonnegative $D$ term.
+The singleton contributions satisfy the same comparison. Now
+Cauchy–Schwarz over the energy decomposition gives
+$|\operatorname{Tr}(TL)|^2\le4\mathcal E$. Optimize the trace-dual
+contraction and use the pure-source decomposition from Theorem 956.1
+for the last assertion. $\square$
+

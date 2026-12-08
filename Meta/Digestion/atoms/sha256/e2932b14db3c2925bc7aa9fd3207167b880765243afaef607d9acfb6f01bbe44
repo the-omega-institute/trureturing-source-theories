@@ -1,0 +1,28 @@
+**Corollary 960.3 (A sharper quantitative separation for the abstract objective).**
+For $K_0$ in Corollary 959.3, the physical objective in the
+intermediate regime is at most $22-(2m-n)/(16m)$. In its stated
+range of multiplicities this improves the gap to the relaxed optimum.
+
+*Proof.* In the proof of Proposition 959.2 group the three defects
+controlled by $V$ before adding the term involving $W-sX$. These
+are in orthogonal Hilbert–Schmidt blocks. The coefficient $\alpha$
+in (959.2) can therefore be replaced by
+
+$$
+\alpha_*=\sqrt{1+2/p+s^4/p^2}.
+$$
+
+At the specific $s=3/4$, $p=7/16$ of Corollary 959.3, this is
+$\sqrt{354}/7$. With the same notation $P_1,P_2$ and $\beta=4$, the
+bound becomes
+
+$$
+\sqrt{2m-n}\le\sqrt m\left[
+\tfrac{3\sqrt2}{2}\sqrt{P_1}
++\bigl(2+\tfrac{\sqrt{354}}{14}\bigr)\sqrt{2P_2}\right].
+$$
+
+The sum of the squared coefficients is
+$(505+14\sqrt{354})/49<16$. Cauchy–Schwarz combined with the objective
+identity $22-P_1-2P_2$ proves the stated improvement. $\square$
+

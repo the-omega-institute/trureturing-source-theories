@@ -1,0 +1,9 @@
+## 960. From a two-eigenvalue trace certificate to the full environment
+
+Use the both-marginal directional setting of Theorem 954.1. Fix a pure
+retained source $P$ and a faithful retained qubit $Q$. Write
+$\theta=q_H/(q_H+q_L)$ and $\sigma=\theta P+(1-\theta)(I-P)$.
+For each pair of positive bare environmental weights $f+g=1$, let
+$K(f,g)=R\mathbf E^{-1}R^{\mathsf T}$ from §956 in its retained output
+basis $(\psi,\psi^\perp)$. Its coordinates are ordered $(11,12,21)$.
+
