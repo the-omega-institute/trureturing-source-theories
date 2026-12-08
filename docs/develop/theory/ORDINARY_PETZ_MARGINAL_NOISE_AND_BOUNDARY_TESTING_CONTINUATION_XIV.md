@@ -2129,3 +2129,152 @@ again Theorem 960.1 includes arbitrary directions and mixed retained
 sources. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 962. A full environmental spectrum theorem near a tracial retained qubit
+
+Use the both-marginal setting of §960. The retained qubit $Q$ may be
+scaled to trace two because this leaves $K$ and the budget in (960.1)
+invariant.
+
+*Clarification to Corollary 961.3.* For a fixed environment the proof
+of Theorem 960.1 uses (960.1) at the normalized weights of the actual
+unordered label pairs and also at $(1/2,1/2)$ for the auxiliary pair
+of each singleton. Theorem 961.1 supplies every singleton and every
+equal-weight pair. The strictness and compactness in §961 give the
+needed bounds for the occurring unequal-weight pairs, including the
+reversed order by the adjoint transformation. With these inputs the
+pair-and-singleton summation in the proof of Theorem 960.1 applies
+to each stated environment.
+
+**Proposition 962.1 (Uniform decay at extreme environmental weights).**
+On each compact set of faithful retained qubit matrices, the physical
+scalar matrix in (960.1) satisfies
+$\|K(f,1-f)\|_{\mathrm{op}}=O(1/\log(1/f))$ as $f\downarrow0$,
+uniformly over pure retained sources. The symmetric assertion holds
+when $g\downarrow0$. The logarithmic order is sharp at each fixed
+faithful retained spectrum.
+
+*Proof.* Lifting $W$ and its adjoint to their two physical off-diagonal
+blocks and taking the source $P=|\psi\rangle\langle\psi|$, the two
+terms of (950.2) are
+
+$$
+\begin{aligned}
+\mathcal E(W)
+={}&g\int_0^\infty
+  \|(fQ+sI)^{-1/2}W(gQ+sI)^{-1}\psi\|^2\,ds\\
+ &+f\int_0^\infty
+  \|(gQ+sI)^{-1/2}W^*(fQ+sI)^{-1}\psi\|^2\,ds.
+\end{aligned}
+\tag{962.1}
+$$
+
+Restrict both integrals to $f\le s\le2f$ and substitute $s=ft$.
+The first squared norm contributes a factor $f^{-1}$, cancelled
+by the Jacobian. The second squared norm contributes $f^{-2}$,
+cancelled by its source weight $f$ and the Jacobian.
+As $f\downarrow0$, their sum converges uniformly on the compact
+set of retained matrices, unit source vectors and traceless
+Hilbert–Schmidt unit matrices $W$ to
+
+$$
+\int_1^2\left(
+  \|(Q+tI)^{-1/2}WQ^{-1}\psi\|^2+
+  \|Q^{-1/2}W^*(Q+tI)^{-1}\psi\|^2
+\right)\,dt.
+$$
+
+If this sum vanishes, then $WQ^{-1}\psi=0$ and
+$W^*(Q+tI)^{-1}\psi=0$ throughout $[1,2]$. When $Q$ has two distinct
+eigenvalues and $\psi$ overlaps both eigenvectors, taking two distinct
+values of $t$ gives two independent resolvent vectors. Hence $W^*=0$.
+When $\psi$ is an eigenvector of $Q$, which includes scalar $Q$,
+both $W$ and its adjoint annihilate $\psi$. Tracelessness then forces
+$W=0$. Consequently the limiting sum has a positive minimum on the
+compact unit set, and $\mathcal E(W)\ge c\|W\|_2^2$ holds uniformly
+for sufficiently small $f$.
+
+In the first term of (962.1), on $f\le s\le1$ the inverse satisfies
+$(fQ+sI)^{-1}\succeq c's^{-1}I$. Also
+$(gQ+sI)^{-1}\psi=Q^{-1}\psi+O(s)$ uniformly there. Using
+$\|u+v\|^2\ge \|u\|^2/2-\|v\|^2$ gives
+
+$$
+\mathcal E(W)\ge c''\log(1/f)\|WQ^{-1}\psi\|^2-C\|W\|_2^2.
+$$
+
+The energy floor absorbs the last term, so
+$\|WQ^{-1}\psi\|^2\le C'\mathcal E(W)/\log(1/f)$.
+In (956.1) the coefficients of $\sqrt g\,S(W)$ differ from those
+of $WQ^{-1/2}$ by $O(\sqrt f)$ and those of $\sqrt f\,S(W)$
+are $O(\sqrt f)$, entrywise in the retained eigenbasis. Therefore
+
+$$
+\|C(W)-WQ^{-1}P\|_2\le C''\sqrt f\,\|W\|_2.
+$$
+
+The squared norm of $WQ^{-1}P$ is $\|WQ^{-1}\psi\|^2$, and the
+three readout coordinates have squared norm at most $\|C(W)\|_2^2$.
+The variational identity
+$\|K\|_{\mathrm{op}}=\sup_{W\ne0}\|R(W)\|^2/\mathcal E(W)$
+now gives the asserted rate. Under label exchange, the Sylvester
+solution satisfies $S_{g,f}(W^*)=S_{f,g}(W)^*$, and (956.1) gives
+$C_{g,f}(W^*)=C_{f,g}(W)^*$. The energy terms exchange places and
+the readout norm stays fixed. This gives the other endpoint. For sharpness take
+$P$ to be a retained eigenvector source. Corollary 958.2 gives
+$K_{33}=gF(fq_2/(gq_1))$. As $z\downarrow0$ we have
+$F(z)\log(1/z)\to1$, so this entry has the asserted logarithmic order.
+$\square$
+
+**Theorem 962.2 (A neighborhood of the tracial retained qubit with no environmental spectral restriction).**
+There is $\varepsilon>0$ such that if a retained faithful qubit $Q$
+has trace two and $\|Q-I\|_{\mathrm{op}}\le\varepsilon$, then (960.1)
+holds for every pure retained source and every $f,g>0$ with $f+g=1$.
+In particular $\|L\|_1^2\le4\mathcal E$ in the both-marginal product
+directional setting for every retained density $P$ and every
+finite-dimensional faithful environment.
+
+*Proof.* Near $Q=I$, every diagonal entry of the budget $D$ in
+(960.1) is bounded below by a fixed positive constant. Proposition
+962.1 proves the inequality for $\min(f,g)<\delta$ for some
+$\delta>0$ independent of $Q$ near $I$ and of $P$.
+
+Now restrict to $f\in[\delta,1-\delta]$. At $Q=I$ choose the
+retained eigenbasis with first vector $\psi$. By Corollary 958.2 the
+matrix $K$ is diagonal, with $K_{11}=a_0=(g-f)/\log(g/f)\le1/2$
+and with the other two entries strictly less than $1/2$.
+In fact $k_B=fF(g/f)<1/2$ because $F\le1$ when $f<g$ and
+$F\le1/2$ when $f\ge g$. The same argument with $f,g$ interchanged
+bounds $k_C$. The lower $2\times2$ block of $D-K$ thus has a
+uniform positive lower bound at $I$, by compactness of the weight
+interval. It retains a uniform positive lower bound near $I$.
+
+The physical read and energy vary smoothly in $Q$ near $I$,
+uniformly over the compact weight interval and pure source vectors.
+For the read this follows by inverting the positive Sylvester map.
+For the energy it follows by differentiating the resolvents in
+(962.1), whose integrands and derivatives have uniform integrable
+bounds. Positive definiteness and compactness give a uniform
+bound on the inverse energy. Use the fixed output basis
+$(\psi,\psi^\perp)$ for each source throughout.
+
+The scalar $K_{11}$ is invariant under conjugating $Q$ by a vector
+space unitary preserving $P$. Indeed the same conjugation on $W$
+preserves its constraint, the physical energy and the $11$ reading.
+Its differential at $Q=I$ vanishes on Hermitian directions with
+zero diagonal in the source basis. Conjugation by
+$\operatorname{diag}(1,-1)$ reverses the sign of the entire complex
+off-diagonal part. The differential also vanishes
+on the diagonal directions because Corollary 958.2 gives $K_{11}=a_0$
+for all such commuting $Q$. Consequently, for $d=\|Q-I\|_{\mathrm{op}}$,
+the first diagonal entry is $a_0+O(d^2)$ and the first two off-diagonal
+entries are $O(d)$. These bounds are uniform in $f,\psi$.
+
+The trace normalization gives $\theta=1/2+d/2$. Taking the Schur
+complement of the bottom two budget coordinates in $D-K$ therefore
+gives the lower bound $1/2-a_0+d/2-O(d^2)$. It is nonnegative for
+all sufficiently small $d$. This proves (960.1) on the compact
+weight interval, and the tail argument covers the remaining weights.
+Theorem 960.1 gives the asserted physical trace conclusion. $\square$
+
+## 追加锚（本行以下为增补区）

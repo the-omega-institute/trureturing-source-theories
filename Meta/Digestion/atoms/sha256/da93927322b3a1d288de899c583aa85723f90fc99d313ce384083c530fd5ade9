@@ -1,0 +1,16 @@
+## 962. A full environmental spectrum theorem near a tracial retained qubit
+
+Use the both-marginal setting of §960. The retained qubit $Q$ may be
+scaled to trace two because this leaves $K$ and the budget in (960.1)
+invariant.
+
+*Clarification to Corollary 961.3.* For a fixed environment the proof
+of Theorem 960.1 uses (960.1) at the normalized weights of the actual
+unordered label pairs and also at $(1/2,1/2)$ for the auxiliary pair
+of each singleton. Theorem 961.1 supplies every singleton and every
+equal-weight pair. The strictness and compactness in §961 give the
+needed bounds for the occurring unequal-weight pairs, including the
+reversed order by the adjoint transformation. With these inputs the
+pair-and-singleton summation in the proof of Theorem 960.1 applies
+to each stated environment.
+
