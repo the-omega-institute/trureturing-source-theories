@@ -1,0 +1,25 @@
+**Actual mutual information, without replacing the density.** Vectorize
+$X$ as its normalized canonical purification on $SS'FF'$.
+Projection of $SS'$ onto $\operatorname{vec}G$ has probability $1-h$.
+Pinching by this rank-one projection increases entropy; maximizing entropy
+on its orthogonal support gives
+$S(SS')\le h_2(h)+h\log(d_S^2-1)$, with the evident zero-dimensional
+interpretation if $d_S=1$. The unprimed and primed marginals of the canonical
+purification have the same spectra. Purity consequently gives
+$I(S:FF')=S(S)+S(FF')-S(SFF')=S(SS')$.
+Data processing now proves, for the actual physical $I=I(S:F)$,
+
+$$
+ I\le h_2(h)+h\log(d_S^2-1)\le E_S[\log(1/E_S)+C]
+ \quad(E_S\hbox{ sufficiently small}).                 \tag{441.6}
+$$
+
+The last step uses monotonicity near zero and (441.5), not a continuity
+bound for an independently chosen product state. The weak marginal entropy
+estimate of §380, (380.5)–(380.6), together with (441.5) on $\rho_S$, gives
+$D_s\le L_SE_S$, $L_S=O_k(1+T)$. For completeness its scalar input is
+$f(x)=x\log x-x+1\le4(1+\log M)(\sqrt x-1)^2$ on $[0,M]$;
+summing over the eigenbasis overlap laws for $\rho_S,D_S$ and using
+$\|\sqrt{\rho_S}-G\|_2^2\le2E_S(\rho_S)$ proves this bound.
+Here $\log M\le\sum_S(t_i+\log2)$, so $\alpha L_S=o(1)$.
+

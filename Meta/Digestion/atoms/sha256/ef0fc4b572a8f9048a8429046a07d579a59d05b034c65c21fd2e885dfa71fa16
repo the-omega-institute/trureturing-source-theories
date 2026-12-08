@@ -1,0 +1,68 @@
+**Exact fast coefficients and the entropy half.** Literal Pauli twirling
+on $S$, followed by Lieb concavity of each mixed trace, proves
+$E_F(\rho)\ge E_F^{\rm red}(\sigma)$; twirling $F$ proves
+$E_S(\rho)\ge E_S^{\rm red}(\rho_S)$. A prefix sign factor changes only
+by a scalar sign under the first twirl, and its mixed-trace factor on
+$D_S$ is one. No ancillary sharp LSI is used. Set $b_j=\beta-t_j$,
+$d_j=b_j/\beta$, $w_j=\operatorname{Tr}\sigma Q_j$ and
+$M_j=\operatorname{Tr}(\sigma^{1-\theta}J_j^F\sigma^\theta(J_j^F)^*)$,
+with $M'_j$ interchanging the powers. The exact reduced identity is
+
+$$
+\begin{aligned}
+ \Delta_F&=\alpha S(\sigma)+\sum_FR_j,\\
+ R_j/c_p&=[gd_j+(1-g)-2q_j/(1+q_j)]w_j
+ +q_j/(1+q_j)-(g/\beta)\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+ 1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}},\qquad
+ 0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,\quad
+ 0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+\end{aligned}                                                     \tag{441.7}
+$$
+
+The mixed bounds follow by compression concavity and Schatten Hölder,
+as in (339.2). They imply $\sum R_j\ge c_1\sum d_jw_j-CB$ by
+retaining, say, half of $gd_jw_j$ and bounding the mixed terms by $CB$;
+all $q_j$ normalization and logarithmic errors are $O(\sum q_j)=o(B)$.
+The exact entropy chain and Araki–Lieb, $I\le2S(\sigma)$, give
+
+$$
+ \Delta\ge(1-\alpha L_S)E_S+\alpha S(\sigma)-\alpha I+\sum R_j
+ \ge(1-\alpha L_S)E_S-\tfrac\alpha2 I+\sum R_j.       \tag{441.8}
+$$
+
+Initially $I$ is dimension-bounded, so $E_S=O(\beta^{-1}+B)=o(1)$.
+If $E_S\ge B$, (441.6) and
+$\log(1/B)=\mu t_*+O(1)$ imply
+$(\alpha/2)I/E_S\le c_pg\mu t_*/(2\beta)+o(1)\le1/2+o(1)$,
+because $c_p\mu/2=1/[4\max(\theta,1-\theta)]\le1/2$.
+Thus (441.8) yields $E_S=O(B)$; $E_S<B$ is automatic.
+Consequently $I=O(\beta B)$. The first inequality in (441.8), retaining
+the fields in (441.7), gives $S(\sigma)=O(\beta B)$ and
+$\sum b_jw_j=O(\beta B)$. Entropy inversion gives $z=O(B)$:
+first $S\ge-\log\lambda_{\max}$ implies $z\to0$, and then
+$S\ge z\log(1/z)$ and $\log(1/B)\asymp\beta$ give the asserted bound.
+In particular $\sigma$ approaches a pure line along every subsequence.
+
+Pass to a further subsequence so every $b_j\to0$ or $b_j\ge b_0>0$.
+In the latter case $w_j\to0$ by the field budget, so $M_j,M'_j=o(1)$
+and $R_j\ge-o(B)$. In the former case $q_j^\theta+q_j^{1-\theta}
+=a(1+o(1))$, and continuity of positive powers, uniformly for compact
+exponents even at zero eigenvalues, gives
+$M_j,M'_j=|\langle\xi_\beta,J_j^F\xi_\beta\rangle|^2+o(1)$.
+With $w_j^\xi=\langle\xi_\beta,Q_j\xi_\beta\rangle$,
+$|\langle\xi,J_j^F\xi\rangle|^2\le w_j^\xi(1-w_j^\xi)$, since the
+jump is an isometry between its occupied and empty sectors. Hence
+
+$$
+ R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a)\quad(b_j\to0).
+\tag{441.9}
+$$
+
+This uses the exact $1-g$ in (441.7); $e^{-\beta}=o(a)$ and $q_j=o(a)$.
+Thus $\sum R_j\ge-o(B)$. Testing (441.8) on $E_S\ge\epsilon B$
+uses the same half-margin to force $E_S=o(B)$. Equation (441.6) gives
+$I=o(\beta B)$ (the increasing function $x\log(1/x)$ also handles
+$E_S/B\to0$). The first inequality gives $S(\sigma)=o(\beta B)$.
+This completes the $B$-scale concentration, without assuming $\Delta_F\ge0$.
+

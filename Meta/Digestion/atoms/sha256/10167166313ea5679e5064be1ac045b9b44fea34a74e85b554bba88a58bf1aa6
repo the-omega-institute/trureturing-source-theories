@@ -1,0 +1,239 @@
+**Theorem 441.1 (fast-scale and high-band true prefix removal).**
+Along every such family with $\Delta(\rho)\le0$, put $\sigma=\rho_F$,
+$D_s=D(\rho_S\Vert D_S)$ and $I=S(\rho_S)+S(\sigma)-S(\rho)$.
+Then $E_S=o(B)$, $I=o(\beta B)$ and $S(\sigma)=o(\beta B)$.
+The reduced fast deficit $\Delta_F(\sigma)$, with its literal reduced sign
+strings and the same $\alpha$, is $o(B)$. The genuine prefix-reset
+remainder $\mathfrak R_S=\Delta-\Delta_F$ is also $o(B)$, in absolute value.
+If, in addition,
+
+$$
+ t_*-\mu\beta\longrightarrow+\infty,                         \tag{441.2}
+$$
+
+all these assertions hold with $a$ replacing $B$. This includes bounded
+fast offsets and the exact cap, for all compact interior exponents including
+$p=2$. At either asserted scale $r\in\{B,a\}$ the actual fast marginal has
+an eventually simple top eigenline $P_\beta=|\xi_\beta\rangle\langle\xi_\beta|$,
+with residual weight $z=1-\lambda_{\max}(\sigma)=o(r)$, and
+
+$$
+ \|\sigma-P_\beta\|_1=2z=o(r),\qquad
+ \|\sqrt\rho-G\otimes P_\beta\|_2=o(\sqrt r),\qquad
+ \|\rho-D_S\otimes P_\beta\|_1=o(\sqrt r).       \tag{441.3}
+$$
+
+Under (441.2), $P_\beta\to|1\cdots1\rangle\langle1\cdots1|$:
+every fast mode is occupied in the actual limiting state. At general
+$B$ scale this occupation conclusion holds for every fast mode whose
+offset $\beta-t_j$ stays bounded below by a positive constant.
+
+**Proof: the sharp auxiliary-uniform projection.** On the real Hilbert
+space of Hermitian matrices, let $P_i$ project onto
+$\ker(X\mapsto XJ_i-\sqrt{q_i}J_iX)$. Writing the bit-$i$ blocks as
+$X=\left(\begin{smallmatrix}U_0&W\\W^*&V\end{smallmatrix}\right)$ and
+$J_i=\left(\begin{smallmatrix}0&U\\0&0\end{smallmatrix}\right)$, where
+$U=U^*=U^{-1}$ is its preceding sign string, direct multiplication gives
+
+$$
+ \|(1-P_i)X\|_2^2=\frac{\|U_0-\sqrt{q_i}UVU\|_2^2}{1+q_i}+2\|W\|_2^2,
+\quad
+ \frac{2\|XJ_i-\sqrt{q_i}J_iX\|_2^2}{1+q_i}
+ =\frac{2\|U_0-\sqrt{q_i}UVU\|_2^2}{1+q_i}+2\|W\|_2^2.
+\tag{441.4}
+$$
+
+These projections commute, including with any auxiliary matrix factor.
+Indeed complexify the displayed real subspaces, and group matrix units
+$|x\rangle\langle y|$ by $\delta=x\oplus y$. If $\delta_i=1$, $P_i=0$.
+If $\delta_i=0$, it projects the common bit onto the normalized vector
+$(\sqrt{q_i}\chi_i(\delta),1)$, where
+$\chi_i(\delta)=(-1)^{\sum_{l<i:\varepsilon_{li}=-1}\delta_l}$.
+The XOR is preserved; different surviving projections act on distinct common
+bits. Each complex projection preserves adjoints, so its restriction really
+is the Hermitian orthogonal projection, not the full non-Hermitian kernel.
+For a prefix their joint range is $G\otimes\operatorname{Herm}(F)$:
+all prefix XOR bits vanish, making every surviving $\chi_i=1$.
+Thus $P=\prod_SP_i$, $PX=G\otimes V$ with
+$V=\operatorname{Tr}_S[(G\otimes1)X]$, and $1-P\le\sum_S(1-P_i)$.
+For $X\ge0$, $V\ge0$ by weighted partial trace.
+
+Integral Cauchy–Schwarz on $[y,x]$ gives
+$(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})
+\ge4\theta(1-\theta)(\sqrt x-\sqrt y)^2$ for $x,y\ge0$.
+The eigenbasis formula for $E_i$ uses $x=\lambda_u$, $y=q_i\lambda_v$
+and weight $|(J_i)_{uv}|^2$; it therefore gives $E_i\ge E_{2,i}$,
+where $E_{2,i}=2\|XJ_i-\sqrt{q_i}J_iX\|_2^2/(1+q_i)$.
+With $X=\sqrt\rho$, (441.4) proves the sharp constant-one estimate
+
+$$
+ h:=\|X-G\otimes V\|_2^2\le E_S,\qquad \operatorname{Tr}V^2=1-h.
+\tag{441.5}
+$$
+
+Sharpness already holds for a one-bit Hermitian off-diagonal matrix at $p=2$.
+All these computations allow an arbitrary finite auxiliary dimension.
+
+**Actual mutual information, without replacing the density.** Vectorize
+$X$ as its normalized canonical purification on $SS'FF'$.
+Projection of $SS'$ onto $\operatorname{vec}G$ has probability $1-h$.
+Pinching by this rank-one projection increases entropy; maximizing entropy
+on its orthogonal support gives
+$S(SS')\le h_2(h)+h\log(d_S^2-1)$, with the evident zero-dimensional
+interpretation if $d_S=1$. The unprimed and primed marginals of the canonical
+purification have the same spectra. Purity consequently gives
+$I(S:FF')=S(S)+S(FF')-S(SFF')=S(SS')$.
+Data processing now proves, for the actual physical $I=I(S:F)$,
+
+$$
+ I\le h_2(h)+h\log(d_S^2-1)\le E_S[\log(1/E_S)+C]
+ \quad(E_S\hbox{ sufficiently small}).                 \tag{441.6}
+$$
+
+The last step uses monotonicity near zero and (441.5), not a continuity
+bound for an independently chosen product state. The weak marginal entropy
+estimate of §380, (380.5)–(380.6), together with (441.5) on $\rho_S$, gives
+$D_s\le L_SE_S$, $L_S=O_k(1+T)$. For completeness its scalar input is
+$f(x)=x\log x-x+1\le4(1+\log M)(\sqrt x-1)^2$ on $[0,M]$;
+summing over the eigenbasis overlap laws for $\rho_S,D_S$ and using
+$\|\sqrt{\rho_S}-G\|_2^2\le2E_S(\rho_S)$ proves this bound.
+Here $\log M\le\sum_S(t_i+\log2)$, so $\alpha L_S=o(1)$.
+
+**Exact fast coefficients and the entropy half.** Literal Pauli twirling
+on $S$, followed by Lieb concavity of each mixed trace, proves
+$E_F(\rho)\ge E_F^{\rm red}(\sigma)$; twirling $F$ proves
+$E_S(\rho)\ge E_S^{\rm red}(\rho_S)$. A prefix sign factor changes only
+by a scalar sign under the first twirl, and its mixed-trace factor on
+$D_S$ is one. No ancillary sharp LSI is used. Set $b_j=\beta-t_j$,
+$d_j=b_j/\beta$, $w_j=\operatorname{Tr}\sigma Q_j$ and
+$M_j=\operatorname{Tr}(\sigma^{1-\theta}J_j^F\sigma^\theta(J_j^F)^*)$,
+with $M'_j$ interchanging the powers. The exact reduced identity is
+
+$$
+\begin{aligned}
+ \Delta_F&=\alpha S(\sigma)+\sum_FR_j,\\
+ R_j/c_p&=[gd_j+(1-g)-2q_j/(1+q_j)]w_j
+ +q_j/(1+q_j)-(g/\beta)\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+ 1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}},\qquad
+ 0\le M_j\le w_j^{1-\theta}(1-w_j)^\theta,\quad
+ 0\le M'_j\le w_j^\theta(1-w_j)^{1-\theta}.
+\end{aligned}                                                     \tag{441.7}
+$$
+
+The mixed bounds follow by compression concavity and Schatten Hölder,
+as in (339.2). They imply $\sum R_j\ge c_1\sum d_jw_j-CB$ by
+retaining, say, half of $gd_jw_j$ and bounding the mixed terms by $CB$;
+all $q_j$ normalization and logarithmic errors are $O(\sum q_j)=o(B)$.
+The exact entropy chain and Araki–Lieb, $I\le2S(\sigma)$, give
+
+$$
+ \Delta\ge(1-\alpha L_S)E_S+\alpha S(\sigma)-\alpha I+\sum R_j
+ \ge(1-\alpha L_S)E_S-\tfrac\alpha2 I+\sum R_j.       \tag{441.8}
+$$
+
+Initially $I$ is dimension-bounded, so $E_S=O(\beta^{-1}+B)=o(1)$.
+If $E_S\ge B$, (441.6) and
+$\log(1/B)=\mu t_*+O(1)$ imply
+$(\alpha/2)I/E_S\le c_pg\mu t_*/(2\beta)+o(1)\le1/2+o(1)$,
+because $c_p\mu/2=1/[4\max(\theta,1-\theta)]\le1/2$.
+Thus (441.8) yields $E_S=O(B)$; $E_S<B$ is automatic.
+Consequently $I=O(\beta B)$. The first inequality in (441.8), retaining
+the fields in (441.7), gives $S(\sigma)=O(\beta B)$ and
+$\sum b_jw_j=O(\beta B)$. Entropy inversion gives $z=O(B)$:
+first $S\ge-\log\lambda_{\max}$ implies $z\to0$, and then
+$S\ge z\log(1/z)$ and $\log(1/B)\asymp\beta$ give the asserted bound.
+In particular $\sigma$ approaches a pure line along every subsequence.
+
+Pass to a further subsequence so every $b_j\to0$ or $b_j\ge b_0>0$.
+In the latter case $w_j\to0$ by the field budget, so $M_j,M'_j=o(1)$
+and $R_j\ge-o(B)$. In the former case $q_j^\theta+q_j^{1-\theta}
+=a(1+o(1))$, and continuity of positive powers, uniformly for compact
+exponents even at zero eigenvalues, gives
+$M_j,M'_j=|\langle\xi_\beta,J_j^F\xi_\beta\rangle|^2+o(1)$.
+With $w_j^\xi=\langle\xi_\beta,Q_j\xi_\beta\rangle$,
+$|\langle\xi,J_j^F\xi\rangle|^2\le w_j^\xi(1-w_j^\xi)$, since the
+jump is an isometry between its occupied and empty sectors. Hence
+
+$$
+ R_j\ge c_pgd_jw_j+c_pa(w_j^\xi)^2-o(a)\quad(b_j\to0).
+\tag{441.9}
+$$
+
+This uses the exact $1-g$ in (441.7); $e^{-\beta}=o(a)$ and $q_j=o(a)$.
+Thus $\sum R_j\ge-o(B)$. Testing (441.8) on $E_S\ge\epsilon B$
+uses the same half-margin to force $E_S=o(B)$. Equation (441.6) gives
+$I=o(\beta B)$ (the increasing function $x\log(1/x)$ also handles
+$E_S/B\to0$). The first inequality gives $S(\sigma)=o(\beta B)$.
+This completes the $B$-scale concentration, without assuming $\Delta_F\ge0$.
+
+**High band: the true cap scale.** For $b_j\ge b_0$, scalar Young
+absorbs each mixed term in (441.7) into half the positive field, with
+costs $Cq_jd_j^{-(1-\theta)/\theta}$ and
+$Cq_jd_j^{-\theta/(1-\theta)}$. Uniformly on $K$, for a finite $N$,
+
+$$
+ R_j\ge c_2d_jw_j-Cq_j(1+d_j^{-N}).                  \tag{441.10}
+$$
+
+If $d_j\ge1/4$, this error is $O(q_j)=o(a)$ by (441.2), since
+$q_j/a\le e^{-(t_*-\mu\beta)}$. If $d_j<1/4$, then $t_j>3\beta/4$
+and $d_j^{-N}\le(\beta/b_0)^N$, so the error is $o(a)$ because
+$a\ge e^{-\mu\beta}$ and $\mu\le1/2$. For $b_j\to0$, retain (441.9),
+already justified by $B$-scale purity. Hence $\sum R_j\ge-o(a)$,
+retaining all the nonnegative terms $c_pa(w_j^\xi)^2$ in (441.9).
+Testing (441.8) on $E_S\ge\epsilon a$ now uses
+$\log(1/a)=\mu\beta+O(1)$ and the identical half-margin, proving
+$E_S=o(a)$ and then $I,S(\sigma)=o(\beta a)$. Retaining (441.9) in
+(441.8) forces $w_j^\xi\to0$ at every zero-offset mode. Other modes
+already have $w_j\to0$. A finite sum of empty-bit projections bounds
+the complement of $|1\cdots1\rangle$, proving full fast occupation.
+These ratio estimates remain valid for varying $p\in K$; no fixed-$p$
+limit or strict separation from $2$ has been inserted.
+
+**True reset and actual spectral statements.** At either proved scale $r$,
+(343.4) is the literal identity
+$\mathfrak R_S=E_S-\alpha(D_s+I)+H_F$, $H_F\ge0$.
+Thus $\mathfrak R_S\ge-o(r)$ and $\Delta_F\le\alpha I=o(r)$.
+Also (441.7) gives $\Delta_F\ge-o(r)$, so $\Delta_F=o(r)$ and
+$\mathfrak R_S\le-\Delta_F=o(r)$: the full remainder is $o(r)$,
+not merely a bound on a replacement model. In fact $H_F=o(r)$ and
+$E_S-\alpha(D_s+I)=o(r)$. Initial-prefix removal requires no sign
+conjugation. This is conditional on $\Delta\le0$, not a universal
+nonnegative conditional LSI, which §344 correctly rules out.
+
+Entropy inversion now improves $z$ to $o(r)$: otherwise $z\ge\epsilon r$
+would contradict $z\log(1/z)=o(\beta r)$ and $\log(1/r)\asymp\beta$.
+To verify (441.3) for the actual top line, projection $P$ in (441.5)
+commutes with right multiplication by $1\otimes(1-P_\beta)$, so
+$\|V(1-P_\beta)\|_2^2\le\|X(1\otimes(1-P_\beta))\|_2^2=z$.
+Hermiticity gives $\|V-vP_\beta\|_2^2\le2z$, $v=\langle\xi,V\xi\rangle\ge0$.
+Since $\operatorname{Tr}V^2=1-h$, $(1-v)^2=O((h+z)^2)$.
+Orthogonality gives $\|X-G\otimes P_\beta\|_2^2\le h+2z+O((h+z)^2)$;
+$\|A^2-C^2\|_1\le(\|A\|_2+\|C\|_2)\|A-C\|_2$ finishes the proof.
+
+If $S=W\cup L$ consists of a fixed warm head $W$ followed by diverging
+slow sites $L$, put $A_L=e^{-\min_Lt_i}$. The actual low spectral part
+after the top $d_W$ eigenvalues equals
+$D_W\otimes(D_L-\lambda_{\max}(D_L)|1_L\rangle\langle1_L|)
+\otimes P_\beta+o_1(A_L)$. Indeed (441.3) has error $o(\sqrt r)=o(A_L)$;
+the model top-$d_W$ cluster has a fixed positive spectral gap, so its
+spectral cut is trace-norm Lipschitz locally. Expanding $D_L$ yields the
+single-empty-bit tail $D_W\otimes\sum_{i\in L}q_i|b_i\rangle\langle b_i|
+\otimes P_\beta+o_1(A_L)$. With no such $L$ this tail assertion is omitted.
+
+**Sources and remaining scope.** The supplied strengthened brief is the
+source of the proposed repair and high-band argument; the computations
+above independently check them. The optional exponential-prefix proof was
+not used. The canonical-purification entropy bound, Araki–Lieb and Lieb
+concavity are established inputs. The narrow main comparison at
+`b57250fab8bd99522dce0288ab9278322e916ae5` inspected
+`WuConjugateExponentEnergy.lean`, `WuTracialSpectatorSqrtEnergy.lean`,
+`PartialTraceMutualInformation.lean` and `Library/SpinModels/wu2026sharp.md`.
+They supply related energy, spectator and marginal infrastructure, not this
+all-sign warm-prefix cap-scale theorem. No Lean or external verification
+was run. No gap remains in the stated sequential result; unrestricted
+signed Wu positivity, endpoint exponents, growing dimensions and cap-scale
+reset outside (441.2) remain unproved here. $o(B)$ alone is not $o(a)$
+when $B/a$ diverges. This draft is an ordinary proof, not official acceptance.
+
