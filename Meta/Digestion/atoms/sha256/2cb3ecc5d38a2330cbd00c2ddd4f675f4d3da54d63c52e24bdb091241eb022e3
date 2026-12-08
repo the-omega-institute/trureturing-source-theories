@@ -1,0 +1,213 @@
+**Theorem 934.2 (Storage and matching logarithmic criterion).** For
+$0\le q\le N$ there is one binary environmental encoder and decoder with
+$$
+ K_q=1+\sum_{j=0}^q{N\choose j}d^j,\qquad
+ \eta_N\le t_q:=\Pr\{\operatorname{Bin}(N,p)>q\}.          \tag{934.4}
+$$
+For $r\downarrow0$, $Nr\to\lambda\in(0,\infty)$ and available $d\to\infty$,
+with NO restriction on their relative growth, the optimal binary error obeys
+$$
+ \inf_{\Lambda:\,\dim\mathrm{out}\le K}\eta_N(\Lambda)\to0
+ \quad\Longleftrightarrow\quad \frac{\log K}{\log(Nd)}\to\infty
+ \quad\Longleftrightarrow\quad
+ \left\{\frac{\log K}{\log N}\to\infty,\quad
+         \frac{\log K}{\log d}\to\infty\right\}.             \tag{934.5}
+$$
+The identical criterion holds for the maximum reconstruction error over
+any family containing both sources and either or both ORIGINAL labels
+$R^{\otimes N},B^{\otimes N}$. The encoder and decoder are common to the family.
+
+Proof of binary upper bound. Measure only the environmental $F/E_d$
+pattern $J$. For $|J|\le q$, discard the $F$ factors and isometrically
+store the ordered rare environments in a separate block labelled $J$;
+otherwise trace to one overflow flag. This defines a CPTP map on every
+input. The decoder inserts known $\omega$ at all non-hit positions
+and returns each stored environment to its original position. It
+preserves $H^N$, including every rare retained–environment correlation.
+Each good branch is exact; the two overflow remainders have trace
+$t_q$, proving (934.4). The empty-pattern block and overflow flag are
+distinct; when $q=N$ the unused overflow flag can be omitted.
+For bounded $Np$, $t_q\le Np/(q+1)$. Also $K_q\le3(Nd)^q$ for
+$q\ge1$. Choose $q\to\infty$ slowly within the allowed dimension,
+or store the entire binary carrier if it already fits. This proves
+sufficiency. Positions are charged; §933.2's full-state count reduction
+does not authorize this restricted encoder to move retained sites.
+
+Proof of the $\log d$ necessity. Here the finite estimates of
+[VI §§516–518](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#516-a-commutator-gap-on-the-retained-traceless-blocks)
+are essential. Write $g_0=\gamma/40000$. For fixed $j\ge1$, any
+CPTP $M:M_{d^j}\to M_K$ and any output POVM give a classical outcome
+$Y$ from the joint spectral signs under normalized trace. With
+$L=\sum_{i=1}^j\mathrm{sign}_i$, there is $b\in[0,1]$ such that
+$$
+ \frac{\log K}{j\log d}\ge b-\frac{h_2(b)}{\log d},\qquad
+ \mathbb E\operatorname{Var}(L\mid Y)\ge\frac{g_0j}{4}(1-b),
+                                                               \tag{934.6}
+$$
+where $h_2$ is binary entropy. To specify this application: put $G=M(I)$.
+The supported tracial-transpose composite has Kraus matrices $V_\ell$
+of rank at most $K$, with $\sum_\ell\|V_\ell\|_2^2=d^j$.
+The SLD Cauchy–Schwarz bound of VI §518 and the commutator identity
+bound conditional variance below by
+$g_0(4d^j)^{-1}\sum_{\ell,i}(\|V_\ell\|_2^2-\|P_iV_\ell\|_2^2)$,
+where $P_iV=I_i/d\otimes\operatorname{Tr}_iV$. The retained-traceless
+terms at distinct sites are orthogonal; VI §516 applies with spectators.
+Define $b$ by the weighted mean of these Bell overlaps. VI §517 gives
+$e^{tj b}\le K[1+(e^t-1)/d]^j$ for $t\ge0$; optimization proves
+(934.6), also when $b\le1/d$. No small-$\varepsilon$ limit is used.
+
+Set $s=\operatorname{atanh}\varepsilon$ and
+$z_j=(1-\varepsilon^2)^{j/2}$. The two likelihoods are
+$z_j e^{sL}$ and $z_j e^{-sL}$; their input root fidelity is $z_j$.
+For any output POVM its classical root fidelity is
+$z_j\mathbb E\sqrt{\mathbb E(e^{sL}\mid Y)\mathbb E(e^{-sL}\mid Y)}$.
+For conditionally independent $L,L'$ the product under the root is
+$\mathbb E(\cosh(s(L-L'))\mid Y)\ge1+s^2\operatorname{Var}(L\mid Y)$
+and is at most $e^{2sj}$. Consequently, minimizing over output POVMs,
+$$
+ f_{\rm out}-z_j\ge
+ \frac{z_js^2}{e^{sj}+1}\mathbb E\operatorname{Var}(L\mid Y).
+                                                               \tag{934.7}
+$$
+If $K\le d^{j/2}$, (934.6) forces $b\le1-\delta$ with $\delta=1/16$:
+$\delta+h_2(\delta)/\log2<1/2$, and entropy is decreasing above $1/2$.
+Thus (934.7) is at least
+$c_j=z_js^2g_0j\delta/[4(e^{sj}+1)]>0$, uniformly in $d,M$.
+Apply this to each $|J|=j$ branch using the product-core factorization.
+Other branches use monotonicity; erasing the analytic $J$ gives
+$$
+ f_{\rm out}-f_{\rm in}\ge {N\choose j}p^j(1-p)^{N-j}c_j,
+ \qquad
+ \eta_N\ge\frac1{16}\left[{N\choose j}p^j(1-p)^{N-j}c_j\right]^2.
+                                                               \tag{934.8}
+$$
+For the second bound use the Bures metric $\sqrt{2-2f}$: reconstruction
+error $\eta$ gives $f_{\rm out}-f_{\rm in}\le4\sqrt\eta$ by its triangle
+inequality and contraction. If $\log K/\log d$ is bounded by $L_0$
+on a subsequence, choose fixed $j>2L_0$. Its binomial weight tends to
+$e^{-\mu}\mu^j/j!>0$, contradicting vanishing error. This proves
+necessity, without applying VI §519's small-perturbation theorem.
+
+Proof of the $\log N$ necessity (count conditioning without revealing $J$).
+Fix $j\ge1$. Let $v_J={N\choose j}^{-1}$ for $|J|=j$, and let $\nu_J$
+put $I_d/d$ at $J$ and $\omega$ elsewhere. Write $P_N=I_{2^N}/2^N$,
+$\sigma_J=P_N\otimes\nu_J$, $T_J=\sum_{i\in J}S_{d,i}$, and
+$\sigma_j=\sum_Jv_J\sigma_J$ (extend $S_{d,i}$ by zero outside $E_d$). Condition on
+COUNT $j$; its reference is $\sigma_j$. The orthogonal $J$ blocks have
+independent fair spectral signs, $L=\sum_{i\in J}\mathrm{sign}_i$,
+$\mathbb EL=0$, $\mathbb EL^2=j$. The binary conditional likelihoods
+are exactly $z_je^{\pm sL}$ and their input root fidelity is $z_j$.
+No position subset is furnished as output or side information.
+Put
+$$
+ G_J=\Lambda(\nu_J),\quad G=\sum_Jv_JG_J,\quad X=P_N\otimes G,\quad
+ W=\sum_Jv_J\Phi(\sigma_JT_J),\quad
+ M_i=\sum_{J\ni i}v_JG_J.                                  \tag{934.9}
+$$
+All inverse powers below act on supports. The conditional outputs are
+between $(1-\varepsilon)^jX$ and $(1+\varepsilon)^jX$; thus they share
+$\operatorname{supp}X$, even when $G$ is singular. For any output POVM,
+$\Pr(Y=y)=\operatorname{Tr}F_yX$ and
+$\mathbb E[L;Y=y]=\operatorname{Tr}F_yW$. SLD Cauchy–Schwarz gives
+$$
+ \mathbb E(\mathbb E[L\mid Y]^2)\le J_{\rm SLD,X}(W)
+ \le J_{\rm geo,X}(W):=\operatorname{Tr}(WX^{-1/2}WX^{-1/2})
+ \le J_{\rm RLD,X}(W):=\operatorname{Tr}(WX^{-1}W).           \tag{934.10}
+$$
+Indeed the respective symmetric eigenvalue weights are $2/(x+y)$,
+$1/\sqrt{xy}$ and $(1/x+1/y)/2$. We use the LAST bound only on the
+purely environmental component; replacing the whole argument by RLD
+would lose the geometric PGM overlap estimate needed below.
+Decompose $S_d=I_2\otimes B+S_d^\circ$ as in
+[VI §516](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#516-a-commutator-gap-on-the-retained-traceless-blocks),
+where $B=\operatorname{Tr}_H S_d/2=(D-U^*DU)/2$ is centered.
+Here $d$ denotes the full available dimension, called $n$ in IV §367.
+Its off-diagonal block is $R_0U$ with $R_0^2\ge7I/16$. Therefore
+$$
+ \theta:=\operatorname{Tr}B^2/d\le9/16,\qquad
+ \|S_d^\circ\|\le2,\qquad \operatorname{Tr}_H S_d^\circ=0.   \tag{934.11}
+$$
+For the first inequality, orthogonality in $S_d^2=I$ gives
+$1=\theta+\operatorname{Tr}(S_d^\circ)^2/(2d)$, and the two off-diagonal
+blocks alone contribute $\operatorname{Tr}R_0^2/d\ge7/16$.
+Correspondingly write $W=W_{\rm env}+\sum_iW_i$. Since $X$ is retained
+tracial, these components are pairwise orthogonal for $J_{\rm geo,X}$:
+$W_i$ is traceless only on $H_i$ and identity on all other retained sites.
+For $T_{B,J}=\sum_{i\in J}B_i$, the block matrix
+$\left(\begin{smallmatrix}\sigma_J&\sigma_JT_{B,J}\\
+\sigma_JT_{B,J}&\sigma_JT_{B,J}^2\end{smallmatrix}\right)$ is positive.
+Average it and apply $\Phi$ entrywise. Its upper-left block is $X$,
+off-diagonal block $W_{\rm env}$, and lower-right block $V$ has
+$\operatorname{Tr}V=j\theta$: cross terms vanish since $B$ is centered.
+The supported Schur complement gives $W_{\rm env}X^{-1}W_{\rm env}\le V$.
+Also $-2P_N\otimes M_i\le W_i\le2P_N\otimes M_i$. Consequently
+$$
+ J_{\rm geo,X}(W)\le j\theta+
+ 4\sum_i\operatorname{Tr}(M_iG^{-1/2}M_iG^{-1/2}).          \tag{934.12}
+$$
+For the latter step conjugate the order inequality by $X^{-1/4}$ and
+use $\operatorname{Tr}Y^2\le\operatorname{Tr}D^2$ when $-D\le Y\le D$;
+this follows from $\operatorname{Tr}(D-Y)(D+Y)\ge0$.
+The sum in (934.12) is exactly $\mathbb E|J\cap\widehat J|$ for the
+PGM $E_{\widehat J}=G^{-1/2}v_{\widehat J}G_{\widehat J}G^{-1/2}$.
+Complete it arbitrarily off $\operatorname{supp}G$, using guesses of size $j$.
+For ANY such guessing POVM, $G_J\le I$ and its effects have total trace $K$.
+For $1\le t\le j$, $N\ge2j$, counting subsets gives
+$$
+ \Pr\{|J\cap\widehat J|\ge t\}
+ \le K\frac{\sum_{\ell=t}^j{j\choose\ell}{N-j\choose j-\ell}}
+                  {{N\choose j}}
+ \le C_jKN^{-t},\qquad C_j=4^j j!.                        \tag{934.13}
+$$
+Indeed the numerator is at most $2^jN^{j-t}$ and the denominator at
+least $(N/2)^j/j!$. Hence (934.10)–(934.13) imply, for every output POVM,
+$$
+ \mathbb E\operatorname{Var}(L\mid Y)
+ \ge j(1-\theta)-4(t-1)-4jC_jKN^{-t}.                     \tag{934.14}
+$$
+If $K\le N^{L_0}$, choose fixed integer $t>L_0$ and then fixed $j\ge t$
+with $7j/16>4(t-1)$. Eventually (934.14) is at least
+$D_j=[7j/16-4(t-1)]/2>0$. Formula (934.7), now for the whole count-$j$
+mixture, bounds its quantum fidelity gain below by
+$c_j^{\rm loc}=z_js^2D_j/(e^{sj}+1)>0$, since the bound holds for
+EVERY POVM, including a fidelity-minimizing one.
+Finally lift the encoded experiment by the COUNT alone, apply the direct-sum
+fidelity rule, then erase that count. All other counts use monotonicity:
+$$
+ f_{\rm out}-f_{\rm in}\ge {N\choose j}p^j(1-p)^{N-j}c_j^{\rm loc},
+ \qquad \eta_N\ge\frac1{16}
+ \left[{N\choose j}p^j(1-p)^{N-j}c_j^{\rm loc}\right]^2.    \tag{934.15}
+$$
+Its binomial weight tends to $e^{-\mu}\mu^j/j!>0$. A bounded subsequence
+of $\log K/\log N$ therefore precludes vanishing error. Revealing $J$
+in this lift would invalidate the location proof. Together with the
+$\log d$ converse, this proves (934.5), since
+$\log(Nd)=\log N+\log d$ and both terms are positive.
+
+Proof of the enlarged upper bound. Count every non-main environmental
+direction, including $b$ and $E_d$, as an excitation. Let $\Pi_q$ project
+onto at most $q$ excitations. Keep its WHOLE subspace isometrically,
+erasing its complement to one flag. Inclusion decodes the kept part;
+on overflow prepare any fixed environment while retaining $H^N$.
+Both channels are CPTP on the full algebras, common to all four labels,
+and use
+$$
+ K_q^{\rm all}=1+\sum_{j=0}^q{N\choose j}(d+1)^j,\qquad
+ T(\rho,\mathcal D\Phi\rho)\le\sqrt{t_\rho}+t_\rho/2,
+ \quad t_\rho=\operatorname{Tr}\rho(I\otimes(I-\Pi_q)).       \tag{934.16}
+$$
+The gentle projection bound gives the $\sqrt{t_\rho}$ term and the
+positive overflow output has trace $t_\rho$. Do not measure exact
+excitation subsets or counts within the kept subspace: the protected
+main/active coherences, including cross-pattern coherences, survive.
+Write $\sqrt{C_r}=\left(\begin{smallmatrix}\alpha&\beta\\\beta&\delta_r\end{smallmatrix}\right)$,
+where $C_r$ is (932.15) and
+$\beta=\sqrt{ra}/\sqrt{c+a+2\sqrt{a(c-r)}}$.
+The non-main probabilities are $r$ for $A_\pm,B$ and
+$r_R=r+(1-r)\beta^2/2$ for $R$. Tensor products therefore give exact
+binomial excitation counts and $t_\rho\le\Pr\{\operatorname{Bin}(N,r_R)>q\}$.
+Here $r_R/r\to1+a/[2(1+\sqrt a)^2]$, so $Nr_R$ is bounded.
+Here $K_q^{\rm all}\le3[N(d+1)]^q$ for $q\ge1$, and
+$\log[N(d+1)]/\log(Nd)\to1$; choose $q\to\infty$ slowly, capped at $N$.
+This proves sufficiency for all four labels. Restriction to the two source labels proves necessity. $\square$
+

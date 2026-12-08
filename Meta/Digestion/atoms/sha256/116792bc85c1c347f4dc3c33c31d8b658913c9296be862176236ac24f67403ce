@@ -1,0 +1,28 @@
+**Return-marginal correction and discard-core limitation.** In retained
+order $H,L$, the actual return has active block
+$\sqrt{C_r}\operatorname{diag}(1/2,r/2)\sqrt{C_r}$. Relative to the
+source it transfers $z=(1-r)\beta^2/2$ from $(L,m)$ to $(H,b)$.
+Both off-diagonal entries connect different environment flags and
+vanish under environmental partial trace. For the normalized $F$ core
+$C_R$ of $R$, the exact result is
+$$
+ \operatorname{Tr}_F C_R=P+\operatorname{diag}(e_r,-e_r),\qquad
+ e_r=\frac{(1-r)\beta^2}{2(1-p)}=O(r).                    \tag{934.17}
+$$
+In particular neither this core nor the full return has exactly retained
+marginal $P$; the full marginal is $P+\operatorname{diag}(z,-z)$.
+For the binary discard-core encoder, the corrected empty-pattern
+contribution to its $A_+/R$ root-fidelity gain is
+$$
+ (1-p)^N\left[f(P,\operatorname{Tr}_F C_R)^N-f(C,C_R)^N\right].
+                                                               \tag{934.18}
+$$
+Other pattern contributions are nonnegative. Now
+$f(P,P+\operatorname{diag}(e_r,-e_r))=1-O(e_r^2)$, hence its $N$th
+power tends to one because $Nr$ is bounded. Meanwhile
+$T(C,C_R)\ge h_r=\beta(\alpha+r\delta_r)/[2(1-p)]$ and
+$h_r^2/r\to a/[4(1+\sqrt a)^2]$. Thus (934.18) has lower limit at least
+$e^{-\mu}[1-e^{-\lambda a/[8(1+\sqrt a)^2]}]>0$.
+This particular discard-core encoder fails for the enlarged experiment;
+(934.16) supplies the coherent replacement.
+

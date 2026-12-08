@@ -1,0 +1,35 @@
+**Theorem 934.1 (Single-hit joint obstruction).** For every such encoder,
+$$
+ K\le d/2\quad\Longrightarrow\quad
+ \eta_N(\Lambda)\ge\frac18[Np(1-p)^{N-1}(u-v)]^2.          \tag{934.2}
+$$
+In the window $r\downarrow0$, $Nr\to\lambda\in(0,\infty)$, put
+$\mu=(1-a)\lambda$. The uniform lower limit is
+$[\mu e^{-\mu}(u-v)]^2/8>0$.
+
+Proof. The supported square-root calculation (932.8)–(932.13) gives
+$\operatorname{Aff}((\mathrm{id}_2\otimes M)\tau_+,
+(\mathrm{id}_2\otimes M)\tau_-)\ge1-v$ for every CPTP
+$M:M_d\to M_K$ with $K\le d/2$, including singular output references.
+Its input affinity is $1-u$. This is a finite bound, not an expansion
+requiring a uniform output spectral floor.
+For $J\subseteq\{1,\ldots,N\}$ let $\rho_{\theta,J}$ have rare marks
+at $J$ and cores $C$ elsewhere, with weight
+$w_J=p^{|J|}(1-p)^{N-|J|}$. The input is their orthogonal direct sum.
+Lift the encoded pair by retaining $J$ analytically, then erase this
+register to obtain the physical output. For $J=\{i\}$, inserting
+$\omega$ at the other environmental sites defines a CPTP map $M_i$;
+the branch output factors as $P^{\otimes(N-1)}\otimes
+(\mathrm{id}_{H_i}\otimes M_i)\tau_\theta$ after reordering.
+This uses the PRODUCT core in (934.1). Other branches use monotonicity.
+The weighted-sum rule and erasure monotonicity give
+$$
+ \operatorname{Aff}_{\rm out}-\operatorname{Aff}_{\rm in}
+ \ge Np(1-p)^{N-1}(u-v),\quad
+ \operatorname{Aff}_{\rm in}=(1-pu)^N.                    \tag{934.3}
+$$
+For reconstruction error at most $\eta$, Powers–Størmer bounds each
+square-root Hilbert–Schmidt displacement by $\sqrt{2\eta}$.
+Changing both affinity arguments costs at most $2\sqrt{2\eta}$.
+Decoder monotonicity proves (934.2), then take the infimum. $\square$
+

@@ -1,0 +1,40 @@
+## 934. Joint environmental memory in the physical binary rare window
+
+This append uses Theory `c74608b3da549dba3c7b74fedf172ca4422c2811`,
+read without checkout or mutation: XII §932, IV §367 and VI §§516–518.
+This new draft sharpens the correct partial-scope original
+`petz-joint-rare-window-append.txt`, retaining its corrected return marginal.
+It integrates and independently checks `joint-rare-window-location-width-brief.txt`;
+no completed location audit was available when read. All logarithms are natural; traces are ordinary.
+Write $T(\rho,\sigma)=\|\rho-\sigma\|_1/2$,
+$\operatorname{Aff}(\rho,\sigma)=\operatorname{Tr}\sqrt\rho\sqrt\sigma$
+and $f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$ (root fidelity).
+
+Use exactly the physical sources, reference and actual return of
+[(932.14)–(932.17)](#932-two-rare-quantum-labels-in-the-bounded-main-physical-chart).
+With $F=\operatorname{span}\{m,b\}$, $E=F\oplus E_d$, $\dim E_d=d$,
+$0<a<1$, $c=1-r$, $p=(1-a)r$, and $P=I_2/2$, these sources are
+$$
+ A_\theta=(1-p)C\oplus p\tau_\theta,\quad
+ C=P\otimes\omega,\quad
+ \omega=\frac{c|m\rangle\langle m|+ar|b\rangle\langle b|}{1-p},\quad
+ \tau_\pm=\frac{I\pm\varepsilon S_d}{2d}.                 \tag{934.1}
+$$
+Here $d$ runs through the available unbounded dimensions of IV §367;
+$S_d$ is its Hermitian involution, $\operatorname{Tr}_E S_d=0$.
+Use its complex block gap $\gamma$, $\kappa=\gamma/8<1$ and fixed
+$0<\varepsilon<\kappa$. Put
+$$
+ u=1-\sqrt{1-\varepsilon^2},\qquad
+ v=\frac{\varepsilon^2(1-\kappa)}{2(1-\varepsilon)},\qquad 0<v<u.
+$$
+For $0<r<1/2$ all original labels $A_\pm,B,R$ are faithful: the active
+block has $\det C_r=a(c-r)>0$, and the Petz multiplier is positive.
+The encoder is $\Phi=\mathrm{id}_{H^N}\otimes\Lambda$, with joint
+CPTP $\Lambda:M_{(d+2)^N}\to M_K$. Unless explicitly stated otherwise,
+$K$ counts total output dimension, including classical records.
+The decoder is arbitrary joint CPTP and may change $H^N$; it is common
+to all labels. No preshared resource or uncharged side channel is allowed.
+Let $\eta_N(\Lambda)=\inf_{\mathcal D}\max_{\theta=\pm}
+T(A_\theta^{\otimes N},\mathcal D\Phi(A_\theta^{\otimes N}))$.
+
