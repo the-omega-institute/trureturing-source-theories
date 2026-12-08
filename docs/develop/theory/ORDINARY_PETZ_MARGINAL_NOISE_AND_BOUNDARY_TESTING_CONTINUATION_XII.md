@@ -743,3 +743,55 @@ For the source, the composition of compression and the decoder has a success Kra
 *Proof.* Choose $a>0$ with $(\sqrt{q+\eta}-a)^2>q+\eta/2$ and $a<\sqrt{q+\eta}$. Fix $j$ sufficiently large that $C j^{-1}<a\sqrt\delta/2$. Then for sufficiently small $r$ the additional $C\sqrt r$ also costs at most $a\sqrt\delta/2$. Apply Theorem 918.1 and use $n\le\lfloor1/\kappa\rfloor$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 919. Relative environment compression at arbitrary positive loss
+
+**Theorem 919.1 (Relative preservation of the actual Petz residual).** Use the uniformly faithful product main chart of Theorem 916.1 with $n=\dim D$, $D\ge\kappa I$, $r/s\le K_0$ and retained sources in a fixed compact faithful set. Let $\mathcal C_j,\mathcal J_j$ be exactly the environmental maps of Theorem 918.1 with degree $j\ge1$. For the actual compressed and original Petz returns $R',R$, there are a constant $C$ and a function $u(r,s)\to0$ as $r,s\to0$, uniform over the tail dimension and the allowed sources, such that at every positive loss
+$$
+ \big\|(A-R)-\mathcal J_j(A'-R')\big\|_1
+ \le \big(C/j+u(r,s)\big)\sqrt\Delta.
+$$
+The compressed dimension remains at most $n+2nj+1$, both retained marginals are exact, and $\Delta'\le\Delta$. The bound holds at a saturated reference with supported source.
+
+*Proof.* Write $c=1-r$, $m=cs$, and use the scaled arrow $J=\left(\begin{smallmatrix}D&W\\W^*&T\end{smallmatrix}\right)$ with $T=N/m$ and $W=V_f/m$. The proof of §916 pays the shallow forward energy and the growing deep forward budget with fixed positive coefficients. It follows that
+$$
+ \|W\|_2\le C\sqrt\Delta .
+$$
+In fact $\|A_M^{1/2}M^{-1}V_f E_+\|_2\le C\sqrt{T_{f,+}}$ by its proof, and its deep counterpart is bounded by the square root of the paid deep budget. The source floor and the fixed upper and lower bounds on $D$ make the norm of $A_M^{1/2}M^{-1}V_f$ equivalent to $\|W\|_2$ on the forward rows. These are entropy estimates and apply without a small-loss hypothesis. The proof gives the same estimates in the compressed chart with $\Delta'$. If $\Delta'=0$, the entropy estimates force the paid terms to vanish. Petz equality also gives $A'=R'$ in this case.
+
+Let $\iota$ identify the compressed arrow space with its decoded subspace. As in §918, $(J')^aE$ lifts to $J^aE$ through degree $j$. In the kept tail space write $T'$ for the compression of $T$ together with the uncoupled flag. It follows also that $(T')^b(W')^*$ lifts to $T^bW^*$ for $0\le b\le j-1$. Indeed the tail block of $J^{b+1}E$ is $T^bW^*$ plus terms of the form $T^a W^*B_a$ with $a<b$ and main matrices $B_a$. This follows by multiplying the two block rows of $J$. Induction then shows that every $T^bW^*$ for the stated degrees lies in the kept space, and multiplication by the compressed $T'$ gives the exact lifted columns. The uncoupled flag contributes zero. In particular every $W^*v_i$ for a main eigenvector $v_i$ is kept. The same finite span identifies $(J')^b(W')^*v_i$ with $J^bW^*v_i$ through degree $j-1$, since $W^*v_i=(J-d_i)Ev_i$.
+
+For every $\sqrt\kappa\le a\le1$, the function $x\mapsto (a+\sqrt x)^{-1}$ on a common interval $[0,L]$ containing the four spectra has a polynomial of degree at most $j-1$ with uniform error $C/j$. To verify this, substitute $x=L(1+\cos\theta)/2$. On $-\pi\le\theta\le\pi$ the corresponding even function is $(a+\sqrt L\cos(\theta/2))^{-1}$. Its first and second derivatives in the open interval are bounded uniformly, and its endpoint values agree. Two integrations by parts bound the cosine coefficients by $C/k^2$ for index $k\ge1$, including the endpoint derivative terms. Sum the tail of the absolutely convergent cosine series and use the polynomial identity for $\cos(k\theta)$. This works also for degree zero by enlarging $C$.
+
+We record the resulting two estimates. Let $Y$ be the full forward linear Sylvester matrix, whose adjoint column in the $i$th main eigenvector equals $(\sqrt{d_i}+\sqrt T)^{-1}W^*v_i$. Applying the polynomial approximation to each row and using the exact $T$ columns gives
+$$
+ \|Y^*-\iota(Y')^*\|_2\le (C/j)\|W\|_2 .
+$$
+Here and below an embedding on a tail block is the restriction of the same decoder to that block. For the true forward root use the identity
+$$
+ (\sqrt J-\sqrt{d_i})Ev_i=(\sqrt J+\sqrt{d_i})^{-1}W^*v_i .
+$$
+It follows by multiplying by $\sqrt J+\sqrt{d_i}$ and using the exact main block. The same identity holds for $J'$. The preserved $J$ columns now give
+$$
+ \|\sqrt J E-\iota\sqrt{J'} E\|_2\le (C/j)\|W\|_2 .
+$$
+Both estimates hold on the full positive and zero spectra with actual roots. They do not use a lower bound on a tail eigenvalue.
+
+First suppose $\Delta\le\sqrt r$. By the small-loss proof of §916 the full residual differs from the leading Hermitian off-diagonal block
+$$
+ -c\big((PL)\otimes(\sqrt D\,Y)\big)
+$$
+and its adjoint by a trace norm bounded by
+$$
+ \big[C\sqrt\Delta+u_0(r,s)\big]\sqrt\Delta
+\qquad\text{with }u_0(r,s)\to0.
+$$
+The displayed rectangular block maps the physical tail to the joint main space, and $PL$ is regarded as a retained column. For this quantitative form use the entropy completion in §916 to bound the source cross term by $o(\sqrt\Delta)$, the pinched baseline error and tail-factor product by $O(\sqrt{r\Delta})$, the deep forward term by $o(\sqrt\Delta)$ and the reverse main-high columns by $O(\sqrt{s\Delta})$. The retained constants are uniform in the stated compact chart. The main-column linearization remainder is $O(\Delta)$ by the mixed Sylvester identity and the endpoint root estimate there. The quadratic Gram term is $O(\Delta)$ as well. Using the full $Y$ in the leading term costs another $o(\sqrt\Delta)$ because its deep part already has this bound. The compressed expansion has the same coefficient and remainder with $\Delta'$ in place of $\Delta$, by the fixed floors and exact preservation of the physical chart. A zero compressed loss is covered by the preceding vanishing observation. After decoding the two leading blocks differ by at most $(C/j)\sqrt\Delta$ in trace norm, since the main rank is bounded and the first polynomial estimate bounds their column differences. Also $\sqrt{\Delta'}\le\sqrt\Delta$ and $\Delta'\le\Delta$. Since $\sqrt\Delta\le r^{1/4}$ in this regime, these inequalities give the desired bound.
+
+For $\Delta>\sqrt r$, use the exact forward-only physical description in §918. The original and decoded compressed sources differ by $O(\sqrt r)$ by their fidelity estimate. On both references, deleting the reverse bridge changes the ordinary return by $O(\sqrt r)$ in trace norm by the endpoint bound in §918. The full forward-only tail contributions have trace $r$. The main contributions are $cU(P\otimes D)U^*$ and its compressed analogue, with identical high components. Their difference after decoding costs $(C/j)\|W\|_2$ by the second polynomial estimate and the floor on $D$ in the low isometries. Thus the residual difference is at most $C\sqrt r+(C/j)\sqrt\Delta$. Here $\sqrt r/\sqrt\Delta<r^{1/4}$. Combining the two cases proves the theorem with $u=u_0+C r^{1/4}$. All endpoint estimates are the supported ones of §§916 and 918. $\square$
+
+**Corollary 919.2 (A common dimension bound for strict score excess).** Fix $\eta>0$ and a nonnegative score level $q$, and keep the uniform chart constants of Theorem 919.1. Suppose positive-loss data along $r,s\to0$ have squared score $\|A-R\|_1^2/\Delta\ge q+\eta$. There are reference-dependent physical compressions of uniformly bounded dimension with $\|A'-R'\|_1^2/\Delta'>q+\eta/2$ eventually. The dimension bound depends only on $q,\eta$ and the uniform chart constants. One choice of degree works uniformly whether $\Delta$ tends to zero, remains positive, or varies between these regimes.
+
+*Proof.* Choose $a>0$ such that $\sqrt{q+\eta}-a>\sqrt{q+\eta/2}$. Pick $j$ with $C/j<a/2$ and take $r,s$ small enough to have $u(r,s)<a/2$. The decoder is isometric and the theorem gives $\|A'-R'\|_1\ge\|A-R\|_1-a\sqrt\Delta>0$. In particular $\Delta'\ne0$ by Petz equality. Divide by $\sqrt{\Delta'}\le\sqrt\Delta$ and square. The common dimension bound is $(1+2j)\lfloor1/\kappa\rfloor+1$. $\square$
+
+## 追加锚（本行以下为增补区）
