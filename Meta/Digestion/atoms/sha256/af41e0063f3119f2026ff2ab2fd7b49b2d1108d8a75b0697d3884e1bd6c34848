@@ -1,0 +1,33 @@
+## Physical chart, conventions and attribution
+
+This volume continues [XIV §§952–975](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md).
+The analytic worker read Theory revision
+`03a180946e56065fd99164c6b631ee71c1e634be`; its XIV source snapshot has
+SHA-256 `57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8`.
+XIV has 4,992 lines and is preserved byte for byte. The present §§976–977
+are a new continuation, rather than an alteration of §975.
+
+Use natural logarithms, ordinary traces and the full trace norm
+$\|C\|_1=\operatorname{Tr}|C|$. Every entropy loss below is the actual
+finite loss of a physical joint density. The retained space has dimension
+two; the environment is any finite-dimensional space. Its dimension and
+spectrum may vary. A retained density $P$ may be mixed, singular, complex
+Hermitian and noncommuting with $Q$.
+
+The environmental-column theorem, its general retained-spectrum version,
+the physical example and the exact interval certificate are due to the
+analytic Codex worker in attempt `6b18124f7bc9a46d2a278aba/attempt-1`.
+Its complete proof `bound-proof.txt` has SHA-256
+`e1817e5b69569c29127fbd943bc4b39ca8d0923c787bfefa94a167b220bc9d80`;
+the original certificate replay `certify_bad_sector.py` has SHA-256
+`03177d09c804d172453fa2fc829bc47161c3fa17c497c75bdc8b955fc8df7943`.
+The Theory owner supplied the all-faithful-qubit medium-loss extension
+and the tensor consequence in Corollaries 976.3–976.4. The manuscript
+editor transcribes and checks these arguments and reformats the worker's
+certificate into the self-contained executable appendix in §977.
+This is a serial handoff, not a claim of independent multi-seat approval.
+The applicable writing and intake skills are `theory-volume-template`
+and `codex-theory-ingest`. The results are ordinary mathematical proofs
+with exact finite arithmetic; no Lean verification or frozen declaration
+is asserted.
+

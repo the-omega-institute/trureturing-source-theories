@@ -1,0 +1,50 @@
+**Corollary 976.4 (Tensor transfer with vanishing physical tail cost).**
+In the retained interval of Theorem 976.1 define
+
+$$
+U=\min\left(K\Delta,\,\Delta+\frac7{32}m\right),\qquad
+\mathfrak e_N=\|A^{\otimes N}-R^{\otimes N}\|_1.
+$$
+
+For every integer $N\ge1$,
+
+$$
+\boxed{\quad
+\mathfrak e_N\le2\sqrt{1-\max(0,1-U/2)^{2N}}.
+\quad}
+\tag{976.26}
+$$
+
+For any sequence of these physical tuples with $N\to\infty$, if
+$L:=\limsup NU<\infty$ and $Nm\to0$, then
+
+$$
+\limsup N\Delta=L,\qquad
+\limsup\mathfrak e_N\le2\sqrt{1-e^{-L}}<2.
+\tag{976.27}
+$$
+
+In particular $N\Delta\to\lambda<\infty$ and $Nm\to0$ imply the
+upper bound $2\sqrt{1-e^{-\lambda}}$ on the limiting upper trace
+distance; $N\Delta\to0$ and $Nm\to0$ imply $\mathfrak e_N\to0$.
+These are upper bounds on the actual collective experiment, not
+assertions of equality or optimal testing constants.
+
+*Proof.* T2 and (976.23) give $\mathfrak a^2\le U$.
+For $U\le2$ the real purification overlap is at least $1-U/2\ge0$.
+Tensoring the same purifications gives modulus of overlap at least
+$(1-U/2)^N$. The pure-state trace formula and contraction under the
+partial trace prove (976.26). For $U>2$, its right side is $2$ and the
+trace-distance bound for densities suffices.
+As $K\ge1$,
+
+$$
+0\le U-\Delta\le\frac7{32}m.
+$$
+
+Thus $N(U-\Delta)\to0$ under the tail hypothesis. If $NU$ is bounded,
+then $U\to0$, $NU^2\to0$, and
+$2N\log(1-U/2)=-NU+o(1)$. Therefore the limiting upper value of the
+right side of (976.26) is $2\sqrt{1-e^{-\limsup NU}}$.
+This proves (976.27) and its stated consequences. $\square$
+

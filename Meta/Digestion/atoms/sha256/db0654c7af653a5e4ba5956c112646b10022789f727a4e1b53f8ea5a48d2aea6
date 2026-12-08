@@ -1,0 +1,30 @@
+**Corollary 978.2 (Optimizing the two column masses).** In the setting of
+Theorem 976.1, the coefficient of (T4) obeys
+
+$$
+c_g+Kc_b\le4+\frac{2(1-\gamma)}{\gamma}\min(m,r)
+\le4+\frac{m}{9}.
+$$
+
+Proof. Arithmetic and geometric mean comparison on the good masses
+gives $c_g+Kc_b\le4+(K-2)(m+r)+2K\sqrt{mr}$. For
+$z=\sqrt r$, complete the square in the last two terms:
+
+$$
+(K-2)(m+z^2)+2K\sqrt m\,z
+=\frac{4(K-1)}{2-K}m
+ -(2-K)\left(z-\frac{K\sqrt m}{2-K}\right)^2.
+$$
+
+Symmetry allows the smaller mass. The exact bound
+$1-\gamma<243/5000$ implies $2(1-\gamma)/\gamma<486/4757<1/9$.
+$\square$
+
+Theorem 978.1 covers the small-loss sector described at the end of §977.
+Its exact finite trace-dual proof is due to the independent Codex CLI
+research flight `6b1816c51895e85dc8cc8ed6`. The audit confirmed the
+energy weights, common contraction, affine coefficient and exact
+environmental cancellation. The simultaneous support regularization
+and Corollary 978.2 are subsequent calculations by the Theory owner.
+The unrestricted ordinary CPTP coefficient and sharpness remain open.
+

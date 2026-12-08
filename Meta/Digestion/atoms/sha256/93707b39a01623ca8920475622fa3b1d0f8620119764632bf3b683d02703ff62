@@ -1,0 +1,219 @@
+**Theorem 978.1 (A uniform finite trace bound on a retained spectral interval).**
+Let $H=\mathbb C^2$, let $Q>0$ and $\tau\succeq0$ be densities on $H$ and a
+finite-dimensional environment $E$, and let $P$ be any density on $H$.
+Suppose $\operatorname{spec}(Q)\subset[1/4,3/4]$ and let $B\succeq0$
+be a joint density with actual retained marginal $\operatorname{Tr}_E B=Q$.
+Put
+
+$$
+\begin{gathered}
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1,\\
+\gamma=\frac{\sqrt{q_1q_2}\log(q_2/q_1)}{q_2-q_1},\qquad
+K=\frac2{1+\gamma},\qquad
+c(Q)=\left(\sqrt K+\sqrt{\frac{K+3/4}{2}}\right)^2,
+\end{gathered}
+\tag{978.1}
+$$
+
+where $q_1\le q_2$ are the eigenvalues of $Q$ and $\gamma=1$ at equality.
+Then
+
+$$
+\mathfrak e^2\le c(Q)\Delta
+\le(3K+3/4)\Delta
+\le\frac{153}{40}\Delta.
+\tag{978.2}
+$$
+
+Thus $\mathfrak e^2<4\Delta$ for $\Delta>0$, and $\mathfrak e=0$ at
+zero loss. There is no relative-radius assumption, bound on
+$\operatorname{cond}(\tau)$, tail-mass condition, environmental dimension
+bound, or positive joint spectral floor. Mixed, singular, complex and
+noncommuting sources $P$ are allowed. In particular the result applies
+when both actual marginals are prescribed, $\operatorname{Tr}_H B=\tau$.
+Singular $\tau$ is allowed. The displayed coefficients are upper bounds.
+
+*Proof.* First take $B>0$, $\tau>0$ and $q_1<q_2$. Resolve
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$,
+$\tau=\sum_l\tau_l|l\rangle\langle l|$ and
+$B=\sum_y\lambda_y|v_y\rangle\langle v_y|$, retaining every orthonormal
+label at repeated eigenvalues. Set $X=B-D$, $a_l=\sqrt{q_1\tau_l}$,
+$b_l=\sqrt{q_2\tau_l}$, $y=\sqrt{\lambda_y}$, and
+$z_i=X((\Pi_i\psi_\alpha)\otimes|l\rangle)$, where $\Pi_i$ are the
+retained eigenprojections. In each row $(y,\alpha,l)$ write
+
+$$
+u=\frac{\langle v_y,z_1\rangle}{a_l(y+a_l)},\qquad
+v=\frac{\langle v_y,z_2\rangle}{b_l(y+b_l)},\qquad
+r=a_l/y,\quad t=b_l/y.
+$$
+
+With $h_s(w)=s/(w+s)$ and
+$\mathcal H=L^2((0,\infty),dw/(1+w))$, the exact row energy is
+
+$$
+E_{y,\alpha,l}=|u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
+                 +2\|u h_r+v h_t\|_{\mathcal H}^2.
+\tag{978.3}
+$$
+
+Define rectangular amplitudes with the same source-column labels:
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt B
+                    (Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U,\qquad W=U+V.
+\end{gathered}
+$$
+
+Equations (952.7)–(952.8) and (975.6)–(975.7) give exactly
+
+$$
+\begin{gathered}
+\Delta=\sum_{y,\alpha,l}p_\alpha\tau_l E_{y,\alpha,l},\qquad
+C_{y,\alpha,l}=\sqrt{p_\alpha\tau_l}(u+v),\\
+UU^\dagger=A,\quad VV^\dagger=R,\qquad
+\|U\|_2^2=\|V\|_2^2=1.
+\end{gathered}
+\tag{978.4}
+$$
+
+The last equality uses the actual retained marginal. In particular the
+weight $p_\alpha\tau_l$ occurs once. The energy identity is
+
+$$
+\Delta=\int_0^\infty\operatorname{Tr}
+A(s+D)^{-1}X(s+B)^{-1}X(s+D)^{-1}\,ds.
+$$
+
+Its integrated linear term vanishes by $\operatorname{Tr}_E X=0$ after
+the substitution $s=\tau_l w$; no pointwise cancellation is assumed.
+The mixed Sylvester identity
+$\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=X$
+gives the reading in (978.4), with the indicated factor order.
+
+Let $I(s)=\|h_s\|_{\mathcal H}^2$ and
+$J(r,t)=\langle h_r,h_t\rangle_{\mathcal H}$. The positive definite
+row Gram and its reading coefficient are
+
+$$
+G_{y,l}=\begin{pmatrix}
+1+2I(r)&\gamma+2J(r,t)\\
+\gamma+2J(r,t)&1+2I(t)
+\end{pmatrix},\qquad
+k_{y,l}=(1,1)G_{y,l}^{-1}(1,1)^{\mathsf T}.
+\tag{978.5}
+$$
+
+Thus $|u+v|^2\le k_{y,l}E_{y,\alpha,l}$. The bare Gram is
+$\frac{1+\gamma}{2}|u+v|^2+\frac{1-\gamma}{2}|u-v|^2$, so
+
+$$
+k_{y,l}\le K,\qquad
+\lambda_y\le2\tau_l\ \Longrightarrow\ k_{y,l}\le\frac34.
+\tag{978.6}
+$$
+
+For the second implication, put
+$r_0=\sqrt{q_1/2}$, $t_0=\sqrt{q_2/2}$. Then
+$(r,t)=c(r_0,t_0)$ with $c=\sqrt{2\tau_l/\lambda_y}\ge1$.
+Substitution $w=cz$ in the debt gives the increasing measure
+$c\,dz/(1+cz)$. The explicit scalar calculation proving (975.5), at
+$(r_0,t_0)$, gives $E\ge4|u+v|^2/3$ for every complex $u,v$.
+This is an individual row test: it requires only
+$\lambda_y\le2\tau_l$ for that pair $(y,l)$, and assumes neither a
+tracial environment nor commutation of $B$ with $I_H\otimes\tau$.
+
+Fix one Hermitian contraction $T$. The exact full trace pairing and
+energy-dual Cauchy–Schwarz give
+
+$$
+\begin{aligned}
+\operatorname{Tr}T(R-A)&=\operatorname{Re}\operatorname{Tr}C^\dagger TW,\\
+|\operatorname{Tr}T(R-A)|^2&\le\Delta D_T,\qquad
+D_T=\sum_{y,\alpha,l}k_{y,l}|(TW)_{y,\alpha,l}|^2.
+\end{aligned}
+\tag{978.7}
+$$
+
+The same $T$ acts on every row and every source column. Weighted
+Minkowski gives $\sqrt{D_T}\le\sqrt{S_U}+\sqrt{S_V}$, where
+$S_Z=\sum_{y,\alpha,l}k_{y,l}|(TZ)_{y,\alpha,l}|^2$ for $Z=U,V$.
+For the returned amplitude,
+
+$$
+S_V\le K\|TV\|_2^2\le K.
+\tag{978.8}
+$$
+
+For the source amplitude, put $a_0=3/4$ and $\beta=(K-a_0)/2$.
+The two bounds in (978.6) imply the affine majorant
+
+$$
+k_{y,l}\le a_0+\beta\frac{\lambda_y}{\tau_l}.
+\tag{978.9}
+$$
+
+Indeed its right side is at least $a_0$ below the threshold $2$ and
+at least $K$ above it. Substituting into the exact source sum yields
+
+$$
+\begin{aligned}
+S_U&\le a_0\sum_{\alpha,l}p_\alpha\tau_l
+             \|T(\psi_\alpha\otimes|l\rangle)\|^2\\
+&\quad+\beta\sum_y\lambda_y\sum_{\alpha,l}p_\alpha
+       |\langle v_y,T(\psi_\alpha\otimes|l\rangle)\rangle|^2\\
+&=a_0\operatorname{Tr}(AT^2)
+  +\beta\operatorname{Tr}\bigl(BT(P\otimes I_E)T\bigr)\\
+&\le a_0+\beta=\frac{K+3/4}{2}.
+\end{aligned}
+\tag{978.10}
+$$
+
+Here $T^2\preceq I$, $P\preceq I$, and
+$T(P\otimes I_E)T\preceq T^2\preceq I$, while
+$\operatorname{Tr}A=\operatorname{Tr}B=1$. The source factor $\tau_l$
+cancels the denominator in (978.9); the common contraction spends a
+total $B$-row budget of one. No inverse environmental eigenvalue,
+dimension factor, discarded row, or sign assumption on a column deficit
+remains. Optimizing this same Hermitian contraction in (978.7) proves
+the first inequality of (978.2). The inequality
+$(\sqrt a+\sqrt b)^2\le2(a+b)$ proves the second. The exact bound
+$1-\gamma<243/5000$ from the pinned §975 gives
+$K<10000/9757<41/40$, proving the rational bound. At $\Delta=0$,
+(978.7) makes every trace pairing zero.
+
+If $q_1=q_2$, combine the coincident poles: (978.3) becomes
+$E=(1+2I(r))|u+v|^2$, and set
+$k_{y,l}=(1+2I(r))^{-1}$ and $K=1$. The same scalar calculation and
+budgets apply. Zero eigenvalues of $P$ contribute zero source weight.
+All repeated spectral labels remain in the sums.
+
+For general $B,\tau$ of finite loss, let $\sigma=\operatorname{Tr}_H B$.
+Positivity places $B$ in $H\otimes\operatorname{supp}\sigma$, and finite
+loss places $P\otimes\tau$ in the support of $B$. Since $P$ has trace one,
+$\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$.
+On this environmental support set
+
+$$
+\tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,
+\qquad
+B_\varepsilon=(1-\varepsilon)B+\varepsilon(Q\otimes\sigma).
+$$
+
+Both $\tau_\varepsilon$ and $B_\varepsilon$ are faithful, and the actual
+marginals of $B_\varepsilon$ are still $Q,\sigma$. In the case
+$\sigma=\tau$, the environmental source stays fixed as well.
+Joint convexity of Umegaki relative entropy and
+$D(P\otimes\sigma\Vert Q\otimes\sigma)=D(P\Vert Q)$ give
+$0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta$. Joint lower
+semicontinuity gives the converse bound on the limit inferior.
+Square-root continuity gives $R_\varepsilon\to R$, so (978.2) passes to
+the limit. $\square$
+
