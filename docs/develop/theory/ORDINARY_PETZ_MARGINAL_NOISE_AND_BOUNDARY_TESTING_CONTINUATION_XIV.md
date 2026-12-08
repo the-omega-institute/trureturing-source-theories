@@ -1380,3 +1380,168 @@ $\|L\|_1\le2\sqrt b$. Apply the uniform additive comparison in §952
 with $V=B-D$ for the finite bounds. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 958. A finite semidefinite problem for rectangular environmental multiplicities
+
+Keep the retained qubit and the two scalar weights $f,g$ from §956. For
+this section the respective environmental multiplicities are $m,n$ with
+$1\le m\le n$. Use the normalized state
+$\tau=\operatorname{diag}(fI_m,gI_n)/Z$, where $Z=mf+ng$. The direction
+has only an off-diagonal block $W$ from $H\otimes G$ to $H\otimes F$ and
+its adjoint, with $\operatorname{Tr}_H W=0$ as in §956. Fix pure $P$ and
+use the real symmetric matrix $K=R\mathbf E^{-1}R^{\mathsf T}$ computed
+from the scalar data $f,g,P,Q$ in that section.
+
+**Theorem 958.1 (Exact reduction when $n\ge2m$).** Define $S(K)$ as the
+maximum of $\sum_{i,j}K_{ij}G_{ij}$ over Hermitian matrices with
+
+$$
+G\succeq0,\qquad G_{11}+G_{22}=1,\qquad
+H(G)=\begin{pmatrix}G_{22}&-G_{13}\\-G_{31}&1-G_{33}\end{pmatrix}\succeq0.
+\tag{958.1}
+$$
+
+Then for all $m\le n$,
+
+$$
+\sup_{W\ne0}\frac{\|L\|_1^2}{\mathcal E}\le\frac{4m}{mf+ng}S(K).
+\tag{958.2}
+$$
+
+Equality holds for every $n\ge2m$. At fixed $f,g,P,Q$, the largest
+optimum among these more unequal multiplicities is attained at
+$(m,n)=(1,2)$. The same reduction of the multiplicities holds after
+optimizing over all source densities.
+
+*Proof.* In the three coefficient matrices $X_j$ of $W$, the squared
+energy becomes $Z\sum_{i,j}\mathbf E_{ij}\operatorname{Tr}(X_i^*X_j)$
+and $L_{FG}=\sum_j C_j\otimes X_j$. This is the same normalization
+calculation as (956.2), with $Z$ in place of $k$. By rectangular polar
+factorization the trace pairing of the latter matrix may be maximized
+against $U$ with $UU^*=I_{2m}$. Indeed the singular vectors of a matrix
+of size $2m$ by $2n$ can be extended to orthonormal families of length
+$2m$ on both sides. Cauchy–Schwarz in the positive energy ellipsoid as
+in (956.3) therefore gives the quotient supremum as
+
+$$
+\frac4Z\sup_{UU^*=I_{2m}}\sum_{a,b}K_{ab}\operatorname{Tr}(U_a^*U_b),
+\tag{958.3}
+$$
+
+where $U_a$ runs over the $(11,12,21)$ blocks. Write
+$U=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ with
+blocks of size $m$ by $n$. Its normalized row Gram on $(A,B,C)$ has
+entries $G_{ab}=\operatorname{Tr}(U_aU_b^*)/m$. It is positive
+semidefinite and $G_{11}+G_{22}=1$ by the first block-row normalization.
+The second block-row normalization gives
+$\operatorname{Tr}(DD^*)/m=1-G_{33}$. Orthogonality of the block rows
+is $AC^*+BD^*=0$, so $H(G)$ in (958.1) is exactly the normalized row
+Gram on $(B,D)$. Since $K$ is real symmetric, its objective also equals
+the normalized pairing in (958.3), proving (958.2).
+
+The set in (958.1) is compact. Its diagonal entries are in $[0,1]$ and
+its off-diagonal entries are bounded by the Gram Cauchy–Schwarz
+inequality. Choose an extreme maximizer. It has rank at most two. If
+it had rank three, one could perturb the $(1,2)$ and $(2,1)$ entries
+by small opposite pairs of real increments, preserving the diagonal
+and $H(G)$ and keeping positive definiteness. This would contradict
+extremality.
+
+Realize such an optimal $G$ as the row Gram of $a,b,c\in\mathbb C^2$.
+Realize $H(G)$ as the row Gram of $b',d'\in\mathbb C^2$. The norms of
+$b,b'$ are equal. A common right unitary on the latter two vectors
+maps $b'$ to $b$, with the zero case included. Denote the transformed
+second vector by $d$. The resulting two rows $[a\ b]$ and $[c\ d]$
+are orthonormal by (958.1). This gives a $2$ by $4$ matrix with
+orthonormal rows, which realizes the optimal $G$ in (958.3) for
+$(m,n)=(1,2)$. Tensor its blocks by $I_m$ and pad each block with zero
+columns when $n\ge2m$. The resulting matrix has the required orthonormal
+rows and the same normalized Gram. An attaining direction can be obtained by taking
+$X_j=\sum_a(\mathbf E^{-1}R^{\mathsf T})_{ja}U_a$. The bare energy
+and the trace pairing against $U$ both equal
+$\sum_{a,b} K_{ab}\operatorname{Tr}(U_a^*U_b)=mS(K)$. If this value is
+zero, the upper bound gives zero for every nonzero direction. Otherwise
+the displayed direction attains (958.2). Its retained trace vanishes
+by the choice of coefficient matrices $W_j$.
+
+For $n\ge2m$ the formula depends on $n/m$ only through
+$4S(K)/(f+(n/m)g)$, which is nonincreasing in $n/m$. For a mixed source,
+the squared-trace-over-energy inequality for a pure-state decomposition
+from Theorem 956.1 again reduces the joint source optimum to pure
+sources. This proves both claims about the multiplicities. Interchanging
+the two environmental spaces gives the corresponding statement for
+$m\ge2n$, with their associated weights interchanged. $\square$
+
+**Corollary 958.2 (Exact multiplicity formula for an eigenvector source).**
+Let $P$ project onto the first retained eigenvector of $Q$, with its
+positive eigenvalue denoted by $q_1$ and the other by $q_2$. Define
+
+$$
+\begin{gathered}
+F(t)=\frac{(\sqrt t-1)^2}{t-1-\log t},\qquad F(1)=\tfrac12,\\
+k_A=\frac{g-f}{\log(g/f)},\qquad
+k_B=fF\!\left(\frac{gq_2}{fq_1}\right),\qquad
+k_C=gF\!\left(\frac{fq_2}{gq_1}\right),
+\end{gathered}
+$$
+
+with $k_A=1/2$ at $f=g$. The exact quotient supremum is $4\nu_{m,n}/Z$,
+where
+
+$$
+\nu_{m,n}=\begin{cases}
+\max\{m(k_B+k_C),\ (n-m)k_A+(2m-n)k_B+mk_C,\
+                 mk_A+(n-m)k_C\},&m\le n\le2m,\\
+m\bigl(\max\{k_A,k_B\}+k_C\bigr),&n\ge2m.
+\end{cases}
+\tag{958.4}
+$$
+
+In particular the full-trace coefficient is at most four for every
+multiplicity in this rectangle class and every source commuting with
+$Q$. The coefficient four is sharp over the class, by the tracial
+qubit environment in (954.7).
+
+*Proof.* Take the output basis of (956.1) to be the retained
+eigenbasis. Its first source coordinate is one and the second is zero.
+The $11,12,21$ entries of $C$ then involve the diagonal, upper
+off-diagonal and lower off-diagonal coefficients of $W$ separately.
+The energy also has no cross terms because only one input pole
+contributes in each row. For $a,c>0$, the integral
+
+$$
+\int_0^\infty\frac{ds}{(s+a)^2(s+c)}
+=\frac{(c-a)/a-\log(c/a)}{(c-a)^2}
+$$
+
+follows by differentiating the two-resolvent integral in $a$.
+Use its continuous value at $c=a$. For the diagonal coefficient of
+$W$, the tangent entry in (956.1) is $W_{11}/q_1$. The corresponding
+energy coefficient is $q_1^{-2}\log(g/f)/(g-f)$ after summing the two
+environmental directions. For $C_{12}$ the reading is
+$\sqrt f W_{12}/[\sqrt{q_1}(\sqrt{fq_1}+\sqrt{gq_2})]$. Its energy
+coefficient is $f$ times the displayed integral at
+$(a,c)=(fq_1,gq_2)$. The $21$ entry gives the same calculation with
+$f,g$ interchanged. Thus $K=\operatorname{diag}(k_A,k_B,k_C)$.
+
+For the coisometry in (958.3) put $a_0=\|A\|_2^2$ and $c_0=\|C\|_2^2$.
+The objective is $k_Aa_0+k_B(m-a_0)+k_Cc_0$. Both norms squared are
+between zero and $m$, and $a_0+c_0\le n$ because the first block
+column is a contraction. At each $a_0$, maximize over $c_0$ by
+choosing $c_0=\min(m,n-a_0)$. For $n\le2m$ the piecewise linear upper
+bound is maximized at $a_0\in\{0,n-m,m\}$. For $n\ge2m$ the two
+endpoints suffice. All these corner pairs are attained by a partial
+permutation coisometry. Assign $a_0$ of the first $m$ rows and $c_0$
+of the last $m$ rows to distinct columns in the first block column,
+and assign the remaining rows to distinct columns in the other block
+column. The number assigned to either block column is at most $n$
+for these corners. This proves (958.4).
+
+The scalar inequality $\sqrt t-1\ge\log\sqrt t$ gives $F(t)\le1$,
+and the logarithmic mean $k_A=\int_0^1 f^u g^{1-u}\,du$ is at most
+$(f+g)/2$. Hence the dual objective is at most
+$a_0+f(m-a_0)+gc_0\le fm+gn$. Decompose a commuting density $P$ into
+retained eigenvector sources and apply the convexity bound of Theorem
+956.1. The case $m>n$ follows by swapping the two spaces. $\square$
+
+## 追加锚（本行以下为增补区）

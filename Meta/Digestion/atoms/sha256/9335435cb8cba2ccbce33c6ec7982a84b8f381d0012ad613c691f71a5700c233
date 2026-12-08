@@ -1,0 +1,11 @@
+## 958. A finite semidefinite problem for rectangular environmental multiplicities
+
+Keep the retained qubit and the two scalar weights $f,g$ from §956. For
+this section the respective environmental multiplicities are $m,n$ with
+$1\le m\le n$. Use the normalized state
+$\tau=\operatorname{diag}(fI_m,gI_n)/Z$, where $Z=mf+ng$. The direction
+has only an off-diagonal block $W$ from $H\otimes G$ to $H\otimes F$ and
+its adjoint, with $\operatorname{Tr}_H W=0$ as in §956. Fix pure $P$ and
+use the real symmetric matrix $K=R\mathbf E^{-1}R^{\mathsf T}$ computed
+from the scalar data $f,g,P,Q$ in that section.
+
