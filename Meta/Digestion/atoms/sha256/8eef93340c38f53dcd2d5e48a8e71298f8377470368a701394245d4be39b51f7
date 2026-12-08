@@ -1,0 +1,193 @@
+**Corollary 974.3 (Uniform finite-relative-perturbation transfer).**
+In the finite model of §967 with both actual marginals prescribed,
+let $0<\eta\le1/2$ and $(1-\eta)D\preceq B\preceq(1+\eta)D$.
+With the absolute constant $C$ of Theorem 967.1,
+
+$$
+\|R-A\|_1^2
+\le\left(2\sqrt{1+\eta}+C\eta\right)^2\Delta
+=(4+O(\eta))\Delta.
+\tag{974.13}
+$$
+
+The error constant is independent of both spectra and the
+environmental dimension, including simultaneous spectral collapse.
+For fixed nontracial $Q$, replace $2$ by $\sqrt{c_Q}$.
+
+*Proof.* Theorem 974.2 bounds the tangent by $2\sqrt{\mathcal E_D(H)}$.
+Use $\mathcal E_D(H)\le(1+\eta)\Delta$ from (952.5) and add the
+trace remainder $C\eta\sqrt\Delta$ of Theorem 967.1. Then square.
+$\square$
+
+*Physical realization and the two marginal conditions.* The scalar
+calculation above is on an actual direction, rather than an abstract
+Gram relaxation. On two environmental labels take any traceless
+complex $W$ and
+
+$$
+V=W\otimes|1\rangle\langle2|+W^*\otimes|2\rangle\langle1|.
+$$
+
+Then $V=V^*$ and explicitly
+
+$$
+\operatorname{Tr}_E V=0,\qquad
+\operatorname{Tr}_H V=(\operatorname{Tr}W)|1\rangle\langle2|
+ +\overline{\operatorname{Tr}W}|2\rangle\langle1|=0.
+$$
+
+For normalized faithful $Q,\tau$, let $D=Q\otimes\tau$ and
+$B_\varepsilon=D+\varepsilon V$. For real $\varepsilon$ with
+$|\varepsilon|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}<1$, this is
+faithful and has exactly
+$\operatorname{Tr}_E B_\varepsilon=Q$ and
+$\operatorname{Tr}_H B_\varepsilon=\tau$. Its relative perturbation
+parameter is
+$\eta=|\varepsilon|\|D^{-1/2}VD^{-1/2}\|_{\mathrm{op}}$.
+Thus both marginal constraints and the finite physical path hold
+without approximating the central source angle.
+
+The two-ratio calculation retains the scope of the product-source
+model of §§956 and 967. It generalizes the matched spectrum from
+§971 and gives the finite estimate within the stated relative
+order band.
+
+*Complete exact replay.* The following standalone code produced the
+counts and all assertions above. Its only dependencies are SymPy
+and python-flint. The executed versions were SymPy 1.14.0 and
+python-flint 0.6.0.
+
+```python
+"""Exact two-ordering replay for XIV §974. Python 3, SymPy, python-flint.
+
+No floating-point arithmetic is used. Run from any working directory:
+    python3 certificate-replay.py --output /absolute/path/certificate.json
+"""
+import argparse
+import json
+import time
+from itertools import product
+from pathlib import Path
+import sympy as S
+import flint
+
+x,y,w,X,Y=S.symbols('x y w X Y')
+t,r,L,N=S.symbols('t r L N')
+q=[S.Integer(1),x*x]
+basis=[S.diag(1,-1),S.Matrix([[0,1],[0,0]]),S.Matrix([[0,0],[1,0]])]
+a=S.Matrix([1,w]);b=S.Matrix([-w,1]);projector=a*a.T
+
+def logpole(p):
+    return {S.Integer(1):S.Integer(0),x*x:2*X,y*y:2*Y,x*x*y*y:2*(X+Y)}[S.sympify(p)]
+
+def integral(a,b,c):
+    if a==b==c:
+        return 1/(2*a*a)
+    if a==b:
+        return ((c-a)/a-logpole(c)+logpole(a))/(c-a)**2
+    if a==c:
+        return integral(a,a,b)
+    if b==c:
+        return integral(b,b,a)
+    return -sum(logpole(p)/((p-q)*(p-z))
+                for p,q,z in [(a,b,c),(b,a,c),(c,a,b)])
+
+# Numerators: physical raw source energy/readout are E/(1+w²), R/(1+w²).
+E=S.zeros(3)
+E[0,0]=2*Y/(y*y-1)*(1+w*w/x**4)
+E[1,1]=y*y*w*w*integral(1,x*x*y*y,x*x*y*y)+integral(x*x*y*y,1,1)
+E[2,2]=y*y*integral(x*x,y*y,y*y)+w*w*integral(y*y,x*x,x*x)
+E[0,1]=E[1,0]=w*(y*y*integral(1,y*y,x*x*y*y)-integral(x*x*y*y,1,x*x))
+E[0,2]=E[2,0]=w*(-y*y*integral(x*x,y*y,x*x*y*y)+integral(y*y,1,x*x))
+E=E.applyfunc(S.factor)
+R=S.Matrix([
+ [(x*x-w*w)/x**2,w*(y+x)/(x*(y*x+1)),w*(y*x+1)/(x*(y+x))],
+ [-w*(x*x+1)/(x**2*(y+1)),1/(y*x+1),-w*w/(x*(y+x))],
+ [-y*w*(x*x+1)/(x**2*(y+1)),-y*w*w/(x*(y*x+1)),y/(y+x)]
+])
+D=S.diag(x*x*(1+y*y)/(1+x*x),(x*x+y*y)/(1+x*x),(x*x*y*y+1)/(1+x*x))
+F=(1+w*w)*E-R.T*D.inv()*R
+
+# Independent entrywise derivation from BOTH physical integrals in (962.1).
+physical_energy=S.zeros(3)
+for output_weight,input_weight,blocks in [(S.Integer(1),y*y,basis),(y*y,S.Integer(1),[W.T for W in basis])]:
+    for j,k,i,h,z in product(range(3),range(3),range(2),range(2),range(2)):
+        physical_energy[j,k]+=(input_weight*blocks[j][i,h]*blocks[k][i,z]*a[h]*a[z]
+            *integral(output_weight*q[i],input_weight*q[h],input_weight*q[z]))
+assert (physical_energy-E).applyfunc(S.cancel)==S.zeros(3)
+
+# Independent entrywise Sylvester readout in (956.1), including output basis.
+physical_readout=S.zeros(3)
+for j,W in enumerate(basis):
+    sylvester=S.Matrix(2,2,lambda i,k:W[i,k]/(x**i+y*x**k))
+    returned=y*sylvester*S.diag(1,1/x)*projector+projector*S.diag(1,1/x)*sylvester
+    physical_readout[:,j]=S.Matrix([(a.T*returned*a)[0],(a.T*returned*b)[0],(b.T*returned*a)[0]])/(1+w*w)
+assert (physical_readout-R).applyfunc(S.cancel)==S.zeros(3)
+assert F.diff(X,2)==S.zeros(3) and F.diff(Y,2)==S.zeros(3) and F.diff(X,Y)==S.zeros(3)
+print('PASS: independent physical energy, readout and logarithm affinity.',flush=True)
+
+# FLINT is used only for exact integer polynomial arithmetic after clearing
+# denominators; SymPy derives every rational matrix before that step.
+try:
+    context=flint.fmpz_mpoly_ctx.get(['u','v','w'],ordering='lex')
+    fu,fv,fw=context.gens()
+    def const(n):return context.constant(n)
+except AttributeError:
+    fu,fv,fw=flint.fmpz_mpoly.gens(3)
+    def const(n):return flint.fmpz_mpoly(n,3)
+
+def shifted_polynomial(expr):
+    numerator,denominator=S.fraction(S.cancel(expr))
+    assert denominator==1
+    pol=S.Poly(numerator,t,r,w,domain=S.ZZ)
+    powers=[[const(1)] for _ in range(3)]
+    for j,(gen,degree) in enumerate(zip([fu+1,fv+1,fw],pol.degree_list())):
+        for k in range(int(degree)):
+            powers[j].append(powers[j][-1]*gen)
+    result=const(0)
+    for (a,b,c),coef in pol.terms():
+        result+=powers[0][a]*powers[1][b]*powers[2][c]*int(coef)
+    return result
+
+common=(r+1)**3*(r*r+1)*(t+1)**2*(r*t-1)*(r*t+1)*(r*t*t-1)**2*(r*t*t+1)**2*(r*r*t**4+1)
+scales={
+ 'A':r*t**6*(r*t+1)*(r*r*t*t+1)*common,
+ 'B':r**6*t**6*(t*t+1)*common,
+}
+charts={
+ 'A':F.subs({x:t,y:t*r,X:L,Y:L+N},simultaneous=True),
+ 'B':F.subs({x:t*r,y:t,X:L+N,Y:L},simultaneous=True),
+}
+endpoints_t=[2*(t-1)/(t+1),(t*t-1)/(2*t)]
+endpoints_r=[2*(r-1)/(r+1),(r*r-1)/(2*r)]
+records=[]
+for chart in ['A','B']:
+    for i,j in product(range(2),repeat=2):
+        started=time.monotonic()
+        matrix=charts[chart].subs({L:endpoints_t[i],N:endpoints_r[j]})
+        matrix=matrix.applyfunc(lambda e:S.cancel(scales[chart]*e))
+        aa,bb,cc,dd,ee,hh=[shifted_polynomial(matrix[h,k]) for h,k in [(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]]
+        minors=[aa,aa*dd-bb*bb,aa*dd*hh+bb*cc*ee*2-aa*ee*ee-dd*cc*cc-hh*bb*bb]
+        rows=[]
+        for order,polynomial in enumerate(minors,1):
+            coefficients={tuple(int(e) for e in polynomial.exponent_tuple(k)):int(polynomial.coefficient(k)) for k in range(len(polynomial))}
+            assert all(c>0 for c in coefficients.values())
+            assert all(m[2]%2==0 and m[2]<=4*order for m in coefficients)
+            exponent=3*order+1
+            expected=2**((12 if chart=='A' else 11)*order+2)
+            assert coefficients[(exponent,0,0)]==expected
+            assert coefficients[(exponent,0,4*order)]==expected
+            rows.append({'order':order,'terms':len(coefficients),'minimum_coefficient':min(coefficients.values()),'w0_witness':[exponent,0,0,expected],'winfinity_witness':[exponent,0,4*order,expected]})
+        record={'chart':chart,'endpoints':['lower' if i==0 else 'upper','lower' if j==0 else 'upper'],'minors':rows}
+        records.append(record)
+        print('PASS:',chart,i,j,'counts',[row['terms'] for row in rows], 'seconds',round(time.monotonic()-started,3),flush=True)
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--output',type=Path)
+args=parser.parse_args()
+result={'arithmetic':'exact integers and rational functions','physical_derivation':'passed','logarithm_affinity':'passed','corners':records,'all_24_leading_minors':'passed','all_source_angles_including_endpoints':'passed','scale_A':str(S.factor(scales['A'])),'scale_B':str(S.factor(scales['B']))}
+if args.output:
+    args.output.write_text(json.dumps(result,indent=2)+'\n')
+print('PASS: all 8 coupled-log corners and all 24 strict leading minors.',flush=True)
+```
+

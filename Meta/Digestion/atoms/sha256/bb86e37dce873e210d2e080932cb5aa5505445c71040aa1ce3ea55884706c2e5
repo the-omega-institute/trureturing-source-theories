@@ -1,0 +1,9 @@
+## 974. The all-source weighted certificate at arbitrary mismatched ratios
+
+This section extends §971 from matched ratios to both open pole-ordering
+regions, without restricting the retained source angle. The two boundary
+inputs are Theorem 961.1 (equal environmental weights) and Theorem 971.1
+(matched ratios). All statements use the physical matrices and the full
+trace norm of §§956 and 960. The proof is an exact rational and integer
+polynomial certificate, with its complete replay below.
+
