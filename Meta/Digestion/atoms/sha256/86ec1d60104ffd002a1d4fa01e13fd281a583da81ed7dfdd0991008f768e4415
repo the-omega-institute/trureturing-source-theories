@@ -1,0 +1,64 @@
+**Lemma 948.3 (Explicit displacement for all anchored pole spaces).**
+For $f\in V(\mathbf d)$ and $p>0$, use the definitions of (946.19),
+$$
+\mathcal L_p(f)=\frac p\pi\int_0^\infty
+                 \frac{f(s)}{\sqrt s(s+p^2)}\,ds,
+\qquad E_p(f)=\int_0^\infty\frac{|f(s)|^2}{s+p^2}\,ds.
+$$
+Then
+$$
+|\mathcal L_p(f)|^2\le
+\frac{\max\{1,p^2\}}{p^2}
+\left[\sqrt{k-\tfrac12}
+ +\frac{\sqrt{p^2-1-\log(p^2)}}\pi\right]^2E_p(f).
+\tag{948.29}
+$$
+In particular, for $0\le\eta<1$ and $p^2\in[1-\eta,1+\eta]$,
+one may use the uniform coefficient
+$$
+\begin{gathered}
+L_k(\eta)=\frac1{1-\eta}
+ \left[\sqrt{k-\tfrac12}
+       +\frac{\sqrt{-\eta-\log(1-\eta)}}\pi\right]^2,\\
+L_k(0)=k-\tfrac12,\qquad
+L_k(\eta)=k-\tfrac12+
+ \left(k-\tfrac12+\frac{\sqrt{2k-1}}\pi\right)\eta
+ +O_k(\eta^2).
+\end{gathered}
+\tag{948.30}
+$$
+
+*Proof.* Subtract the singular part of the functional, as in
+Corollary 947.6:
+$$
+\mathcal L_p(f)-p^{-1}\mathcal L_1(f)
+=\frac{p^2-1}{\pi p}\int_0^\infty
+       \frac{\sqrt s\,f(s)}{(s+p^2)(s+1)}\,ds.
+\tag{948.31}
+$$
+For $x>0$, elementary partial fractions give
+$$
+\int_0^\infty\frac{s\,ds}{(s+x)^2(s+1)}
+=\frac{x-1-\log x}{(x-1)^2},
+\tag{948.32}
+$$
+with value $1/2$ at $x=1$. Weighted Cauchy–Schwarz in $E_1$ therefore
+bounds (948.31) by
+$\sqrt{p^2-1-\log(p^2)}\sqrt{E_1(f)}/(\pi p)$ in absolute value.
+Combine Theorem 948.2 with
+$E_1(f)\le\max\{1,p^2\}E_p(f)$ to obtain (948.29), also at $p=1$.
+The subtraction is essential: the original singular integral kernel
+alone has infinite dual norm on the full space with energy $E_1$.
+
+For $x\in[1-\eta,1+\eta]$, the factor
+$\max\{1,x\}/x$ is largest at $1-\eta$. The function
+$x-1-\log x$ decreases up to one and increases thereafter, and
+$$
+(1-\eta)-1-\log(1-\eta)
+-[(1+\eta)-1-\log(1+\eta)]
+=\log\frac{1+\eta}{1-\eta}-2\eta\ge0.
+$$
+Thus its maximum also occurs at $1-\eta$. This proves (948.30).
+Expansion of $-\eta-\log(1-\eta)=\eta^2/2+O(\eta^3)$ gives
+the stated one-sided expansion. $\square$
+

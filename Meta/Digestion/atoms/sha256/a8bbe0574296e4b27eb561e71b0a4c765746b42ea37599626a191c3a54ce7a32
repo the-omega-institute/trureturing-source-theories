@@ -1,0 +1,17 @@
+## 948. Exact all-pole reading bounds and sharp ordinary Petz coefficients
+
+This append continues §§945–946 at Theory source commit
+`84512e41320a005bab0ef86a57c2313c35bf60d3`, the analytic contraction
+of §947, and its explicit displacement estimate, Corollary 947.6.
+An explicit positive Cauchy-transform interpolant handles an arbitrary
+finite multiset of poles.
+It proves the sharp unweighted bound needed to extend the anchored
+argument to every fixed number of distinct retained eigenvalues.
+
+All poles are strictly positive, all spaces in the physical statements
+are finite dimensional, logarithms are natural, traces are ordinary,
+and the trace norm is the full trace norm. Spectral multiplicities are
+arbitrary. Coincident scalar interpolation nodes are treated as
+confluent directions; an eigenvalue of a physical matrix is counted
+only once among its distinct poles, regardless of its multiplicity.
+

@@ -1,0 +1,241 @@
+**Theorem 948.1 (The exact universal unweighted reading bound).**
+For a positive multiset $\mathbf b=(b_1,\ldots,b_n)$, $n\ge1$, set
+$$
+\begin{gathered}
+f_b(s)=(s+b)^{-1},\qquad
+W(\mathbf b)=\left\{\frac{p(s)}{\prod_{j=1}^n(s+b_j)}:
+                                      \deg p\le n-1\right\},\\
+\mathcal U(f)=\frac1\pi\int_0^\infty\frac{f(s)}{\sqrt s}\,ds,
+\qquad \|f\|_0^2=\int_0^\infty |f(s)|^2\,ds.
+\end{gathered}
+\tag{948.1}
+$$
+Both integrals are well defined on $W(\mathbf b)$. There exists a real
+nonnegative $u_{\mathbf b}\in L^2(0,\infty)$ such that
+$$
+\mathcal U(f)=\int_0^\infty u_{\mathbf b}(s)f(s)\,ds
+\quad(f\in W(\mathbf b)),\qquad
+\|u_{\mathbf b}\|_0^2\le n.
+\tag{948.2}
+$$
+For every finite positive multiset with $n\ge2$ the last inequality is
+strict. Consequently, including complex coefficients and repeated-node
+derivative directions,
+$$
+\|\mathcal U|_{W(\mathbf b)}\|_*^2
+\le\|u_{\mathbf b}\|_0^2\le n,
+\qquad
+\|\mathcal U|_{W(\mathbf b)}\|_*^2<n\quad(n\ge2).
+\tag{948.3}
+$$
+For distinct nodes, if $K_0$ is the $L^2(ds)$ Gram matrix of the $f_{b_j}$
+and $d_j=b_j^{-1/2}$, this says
+$$
+\begin{gathered}
+(K_0)_{ij}=\begin{cases}
+\displaystyle\frac{\log(b_j/b_i)}{b_j-b_i},&i\ne j,\\
+b_i^{-1},&i=j,
+\end{cases}\qquad
+\|\mathcal U|_{W(\mathbf b)}\|_*^2=d^T K_0^{-1}d\le n.
+\end{gathered}
+\tag{948.4}
+$$
+The supremum over distinct positive $n$-tuples is exactly $n$.
+For $n=1$ every node attains the value one. For $n\ge2$ the sharp
+value is a supremum approached through separating logarithmic scales;
+it is not attained at a finite positive multiset.
+
+*Proof: the analytic interpolant and its branches.* Write $r_j=\sqrt{b_j}$
+and define, for $\operatorname{Re}w>0$,
+$$
+\mathcal B(w)=\prod_{j=1}^n\frac{w-r_j}{w+r_j},\qquad
+\Phi(v)=\frac{1-v^2}{2v}\operatorname{Log}\frac{1+v}{1-v},
+\qquad \Phi(0)=1.
+\tag{948.5}
+$$
+Each factor of $\mathcal B$ has modulus strictly less than one in
+this half-plane. For $|v|<1$ the Cayley quotient $(1+v)/(1-v)$ has
+positive real part, so its principal logarithm is analytic there.
+The apparent singularity at zero is removable, and expansion gives
+$$
+\Phi(v)=1-\frac23v^2+O(v^4).
+\tag{948.6}
+$$
+On $\Omega=\mathbb C\setminus(-\infty,0]$ use the principal square
+root and put
+$$
+\mathscr H(z)=\frac{\Phi(\mathcal B(\sqrt z))}{\sqrt z}.
+\tag{948.7}
+$$
+It is holomorphic on $\Omega$ and satisfies Schwarz reflection.
+These choices introduce no branch cut inside $\Omega$.
+At any positive node $b$ of multiplicity $h$ in $\mathbf b$,
+$\mathcal B(\sqrt z)$ has a zero of order $h$. Hence
+$$
+\mathscr H(z)-z^{-1/2}=O((z-b)^{2h}).
+\tag{948.8}
+$$
+In particular, $\mathscr H(b_j)=b_j^{-1/2}$.
+
+*Proof: the two banks of the cut.* For $y>0$ define the continuous,
+unwrapped phase
+$$
+\theta_j(y)=2\arctan(r_j/y)\in(0,\pi),\qquad
+\varphi(y)=\sum_{j=1}^n\theta_j(y).
+\tag{948.9}
+$$
+The identity
+$(iy-r_j)/(iy+r_j)=\exp(i\theta_j(y))$ gives
+$\mathcal B(iy)=\exp(i\varphi(y))$. This uses the continuous phase
+from $n\pi$ to zero, not the principal argument of the product.
+For $v=e^{i\varphi}\ne\pm1$,
+$$
+\frac{1-v^2}{2v}=-i\sin\varphi,\qquad
+\frac{1+v}{1-v}=i\cot(\varphi/2).
+\tag{948.10}
+$$
+The boundary argument of the principal logarithm of the last quotient
+is $\pi/2$ or $-\pi/2$ according to the sign of $\cot(\varphi/2)$.
+Since this sign is the sign of $\sin\varphi$,
+$$
+\operatorname{Re}\Phi(e^{i\varphi})=\frac\pi2|\sin\varphi|.
+\tag{948.11}
+$$
+As $v\to\pm1$ from the closed disk, the function $\Phi$ tends to
+zero: its possible singularities have the form $\delta\log\delta$.
+Thus it has continuous traces also at these points. Because
+$\sqrt{-s+i0}=i\sqrt s$, the upper-cut imaginary part in (948.7) is
+$-\operatorname{Re}\Phi(\mathcal B(i\sqrt s))/\sqrt s$.
+Define
+$$
+u_{\mathbf b}(s):=-\frac1\pi\operatorname{Im}\mathscr H(-s+i0)
+=\frac{|\sin\varphi(\sqrt s)|}{2\sqrt s}\ge0.
+\tag{948.12}
+$$
+The lower trace is its Schwarz conjugate. In particular the sign in
+(948.12) is the sign for a Cauchy transform with denominator $s+z$.
+
+*Proof: endpoint estimates and the Cauchy representation.* Uniformly
+in the closed right half-plane at the respective endpoints,
+$$
+\begin{aligned}
+\mathcal B(w)&=(-1)^n\left(1-2w\sum_jr_j^{-1}+O(w^2)\right)
+                                  &&(w\to0),\\
+\mathcal B(w)&=1-\frac{2\sum_jr_j}{w}+O(w^{-2})
+                                  &&(|w|\to\infty).
+\end{aligned}
+\tag{948.13}
+$$
+Near either $\sigma\in\{1,-1\}$, within the disk,
+$$
+|\Phi(v)|\le C|v-\sigma|(1+|\log|v-\sigma||).
+$$
+Indeed the logarithm's argument has argument bounded by $\pi/2$;
+only its modulus produces the displayed logarithmic growth. The
+nonzero leading coefficients in (948.13) also give comparability of
+$|\mathcal B(w)-(-1)^n|$ with $|w|$ near zero and of
+$|\mathcal B(w)-1|$ with $|w|^{-1}$ near infinity. Consequently,
+uniformly up to either bank of the slit,
+$$
+\begin{aligned}
+\mathscr H(z)&=O(1+|\log|z||)&& (z\to0),\\
+\mathscr H(z)&=O((1+\log|z|)/|z|)&& (|z|\to\infty).
+\end{aligned}
+\tag{948.14}
+$$
+For fixed $d>0$, apply Cauchy's formula to
+$\mathscr H(z)/(z-d)$ around the slit, with inner radius
+$\varepsilon<d/2$ and outer radius $R>2d$. The inner circular integral
+is $O(\varepsilon(1+|\log\varepsilon|))$ and the outer one is
+$O((1+\log R)/R)$, so both vanish. The open-cut traces are continuous,
+including the finitely many points where $\mathcal B(i\sqrt s)=\pm1$.
+Such points therefore contribute no extra term; optional indentations
+there have vanishing integrals because the traces are locally bounded.
+On compact cut intervals the two banks can be taken to their limits
+under the integral. The endpoint bounds in (948.14) dominate the
+remaining integrals by an integrable logarithm near zero and by
+$O((1+\log s)/s^2)$ at infinity. Taking the jump, with the sign in
+(948.12), proves
+$$
+\mathscr H(d)=\int_0^\infty\frac{u_{\mathbf b}(s)}{s+d}\,ds
+\quad(d>0).
+\tag{948.15}
+$$
+Equivalently this holds throughout $\Omega$ by analytic continuation.
+No polynomial or branch-endpoint term remains. Directly from
+(948.9), $\varphi(y)=n\pi-2y\sum_jr_j^{-1}+O(y^3)$ near zero and
+$\varphi(y)=2\sum_jr_j/y+O(y^{-3})$ near infinity. Thus the density
+in (948.12) is $O(1)$ at zero and $O(s^{-1})$ at infinity.
+These bounds also establish its square integrability and the absolute
+convergence of (948.15).
+
+*Proof: phase energy and strictness.* Differentiating the unwrapped
+phase gives the positive function
+$$
+q(y):=-\frac{d\varphi}{d\log y}
+=\sum_{j=1}^n\frac{2r_jy}{r_j^2+y^2}
+=\sum_{j=1}^n\sin\theta_j(y)>0.
+\tag{948.16}
+$$
+For real $A,B$, $|\sin(A+B)|\le|\sin A|+|\sin B|$.
+It follows inductively that $|\sin\varphi(y)|\le q(y)$.
+For $n\ge2$ this inequality is strict at every $y>0$: already for
+$A,B\in(0,\pi)$,
+$$
+|\sin(A+B)|\le\sin A|\cos B|+\sin B|\cos A|
+<\sin A+\sin B,
+$$
+and adding further angles preserves strictness by the preceding sine
+inequality. This proof allows repeated $r_j$.
+
+The map $y\mapsto\varphi(y)$ is a smooth strictly decreasing
+bijection from $(0,\infty)$ to $(0,n\pi)$. With
+$y(v)=\varphi^{-1}(v)$, substitution $s=y^2$ and then $v=\varphi(y)$
+gives
+$$
+\begin{aligned}
+\|u_{\mathbf b}\|_0^2
+&=\frac12\int_0^\infty\sin^2\varphi(y)\,\frac{dy}{y}\\
+&=\frac12\int_0^{n\pi}\frac{\sin^2v}{q(y(v))}\,dv
+\le\frac12\int_0^{n\pi}|\sin v|\,dv=n.
+\end{aligned}
+\tag{948.17}
+$$
+For $n\ge2$ the integrand inequality is strict except at the finitely
+many zeros of $\sin v$, giving strict inequality for the integral.
+For $n=1$ it is an equality, and $u_b(s)=\sqrt b/(s+b)$ has squared
+norm one.
+
+*Proof: confluent interpolation and sharpness.* Differentiate
+(948.15) at a positive node $b$ of multiplicity $h$. Differentiation
+under the integral is justified by the bounds just established and a
+fixed positive neighborhood of $b$. Equation (948.8) yields, for
+$1\le a\le h$,
+$$
+\int_0^\infty\frac{u_{\mathbf b}(s)}{(s+b)^a}\,ds
+=\frac{(-1)^{a-1}}{(a-1)!}
+       \left.\frac{d^{a-1}}{dz^{a-1}}z^{-1/2}\right|_{z=b}
+=\mathcal U((s+b)^{-a}).
+\tag{948.18}
+$$
+The last equality follows either by differentiating
+$\mathcal U(f_b)=b^{-1/2}$ or by its beta integral. For example the
+first three readings are $b^{-1/2}$, $\tfrac12b^{-3/2}$,
+$\tfrac38b^{-5/2}$. Partial fractions show that these jets span
+$W(\mathbf b)$ with its full dimension $n$. This proves (948.2),
+including all repeated nodes. Cauchy–Schwarz proves (948.3) for real or
+complex $f$. For distinct nodes the Gram is positive definite, giving
+(948.4).
+
+Finally the functions $\sqrt{b_j}f_{b_j}$ have unit unweighted norm,
+reading one, and off-diagonal Grams
+$$
+\frac{\sqrt{b_ib_j}\log(b_j/b_i)}{b_j-b_i}.
+\tag{948.19}
+$$
+Take $b_j=\varepsilon^j$, $1\le j\le n$, and
+$\varepsilon\downarrow0$. Every off-diagonal entry tends to zero,
+so the Gram tends to $I_n$ and the squared dual norm tends to $n$.
+Together with (948.3) this proves the exact supremum and its
+nonattainment for $n\ge2$. $\square$
+

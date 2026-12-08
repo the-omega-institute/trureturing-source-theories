@@ -1,0 +1,122 @@
+**Theorem 948.4 (Actual finite-loss ordinary Petz bounds for every fixed
+spectral count).** Let $k\ge1$. Let $P$ be any retained density and
+$Q>0$ a retained density with at most $k$ distinct eigenvalues. On an
+environment $E$ of dimension $m\ge1$ let $B$ be a joint density and set
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1,\\
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+a^2=\|M_1-M_0\|_2^2,\qquad e=\|A-R\|_1.
+\end{gathered}
+\tag{948.33}
+$$
+Then
+$$
+\boxed{a^2\le L_k(\eta)\Delta,\qquad
+       e^2\le4L_k(\eta)\Delta.}
+\tag{948.34}
+$$
+In particular the bounding coefficients tend to $k-1/2$ and $4k-2$
+as $\eta\downarrow0$, uniformly in dimensions, multiplicities, joint
+coherence, $P$, and the spectral floor of $Q$. Singular $P$ is allowed;
+no commutation or pinching is assumed. At zero loss $R=A$.
+
+With $\gamma=\max\{0,1-L_k(\eta)\Delta/2\}$, every integer $N\ge1$
+and every common CPTP map $\Lambda_N$ also satisfy
+$$
+\begin{aligned}
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+&\le2\sqrt{1-\gamma^{2N}}\\
+&\le\min\{2,2\sqrt{N L_k(\eta)\Delta}\}.
+\end{aligned}
+\tag{948.35}
+$$
+The return $R^{\otimes N}$ is the ordinary return for the tensor
+reference under the tensor partial trace.
+
+*Proof: marginal normalization and true entropy loss.* The marginal
+equality implies $\operatorname{Tr}R=1$. The factor order in (948.33)
+gives $M_0M_0^*=A$, $M_1M_1^*=R$, and
+$\|M_0\|_2=\|M_1\|_2=1$. It does not commute $P$ with $Q$.
+Since $B\ge(1-\eta)D>0$, product logarithms give, also for singular $P$,
+$\Delta=\operatorname{Tr}A(\log D-\log B)$.
+Put $G_D(s)=(D+sI)^{-1}$, $G_B(s)=(B+sI)^{-1}$ and
+$g_s=(Q/m+sI_H)^{-1}$. The exact resolvent identity gives
+$$
+\begin{gathered}
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+=\frac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,\\
+\Delta=\int_0^\infty
+       \operatorname{Tr}A G_DH_BG_BH_BG_D\,ds\ge0.
+\end{gathered}
+\tag{948.36}
+$$
+This is the actual finite loss, not a quadratic replacement. Each
+finite tuple has a positive spectral floor, sufficient for convergence
+near zero; the integrand is $O(s^{-3})$ at infinity. No uniform floor
+is needed.
+
+*Proof: the exact coherent rows and their anchors.* Let $d_j$ be the
+$q\le k$ distinct eigenvalues of $D$, and $\Pi_j$ their full spectral
+projections. Take an independent eigenbasis $v_\ell$ of $B$, with
+eigenvalues $\lambda_\ell>0$, and write
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For an environment basis vector $e_\beta$, set
+$u=\psi_\alpha\otimes e_\beta$ and
+$z_j=\langle v_\ell,H_B\Pi_j u\rangle$ for that row. The identity
+$$
+\sqrt B(\sqrt B-\sqrt D)+(\sqrt B-\sqrt D)\sqrt D=H_B
+$$
+and (948.36) give, exactly as in (946.34),
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,\beta,\ell}\frac{p_\alpha}{m}
+ \left|\sum_{j=1}^q
+ \frac{z_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,\beta,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+             \left|\sum_{j=1}^q\frac{z_j}{s+d_j}\right|^2\,ds.
+\end{aligned}
+\tag{948.37}
+$$
+The coefficients $z_j$ include the entire multiplicity at each input
+pole, and retain every coherence inside that row.
+
+Order the eigenvalues of $D$ and $B$ increasingly, with multiplicity.
+Min–max and $(1-\eta)D\le B\le(1+\eta)D$ imply
+$$
+(1-\eta)d_\ell^\uparrow\le\lambda_\ell^\uparrow
+                      \le(1+\eta)d_\ell^\uparrow.
+\tag{948.38}
+$$
+Pair the row with the input pole $a=d_\ell^\uparrow$. This pairs
+ordered eigenvalues and does not align their eigenvectors.
+Scale $s=ax$, $d_j=a\widetilde d_j$ and put
+$p^2=\lambda_\ell/a\in[1-\eta,1+\eta]$. The input poles
+$\widetilde d_j$ now include one. The squared row functional and the
+row energy in (948.37) are respectively $a^{-2}|\mathcal L_p(f)|^2$
+and $a^{-2}E_p(f)$ for
+$f(x)=\sum_jz_j/(x+\widetilde d_j)$.
+Lemma 948.3 bounds the former by $L_q(\eta)$ times the latter.
+Since $L_q(\eta)\le L_k(\eta)$, summation proves the amplitude bound
+in (948.34). No separation assumption entered this comparison.
+Schatten Hölder applied to
+$$
+R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*
+$$
+gives $e\le2a$ and the second bound, including the zero-loss assertion.
+
+Finally let $c=\operatorname{Tr}(M_0^*M_1)$. Unit normalization gives
+$\operatorname{Re}c=1-a^2/2$ and hence $|c|\ge\gamma$.
+Vectorizing the two factors gives normalized purifications with tensor
+overlap of modulus $|c|^N$. Their pure-state trace distance, followed
+by partial trace and $\Lambda_N$, gives the first line of (948.35).
+The bound $1-(1-x)^{2N}\le2Nx$ for $0\le x\le1$, together with the
+trivial distance bound two, gives the second. This uses the modulus
+of the tensor overlap, without assuming it real. $\square$
+
