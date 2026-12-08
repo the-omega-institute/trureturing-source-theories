@@ -1,0 +1,7 @@
+## 949. Nontracial product sources and the sharp spectral-count coefficient
+
+This section continues §§945, 946 and 948 at Theory source commit
+`01fd7e78072581217084fc8e8f194e0451bec7eb`. All spaces are finite
+dimensional, logarithms are natural, and the trace norm is the full trace
+norm. The channel is the actual partial trace throughout.
+
