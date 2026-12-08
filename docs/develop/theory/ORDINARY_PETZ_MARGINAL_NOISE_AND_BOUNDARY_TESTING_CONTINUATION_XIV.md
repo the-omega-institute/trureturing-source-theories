@@ -1719,3 +1719,205 @@ the exact intermediate-multiplicity optimum for the specific physical
 Petz matrices $R\mathbf E^{-1}R^{\mathsf T}$.
 
 ## 追加锚（本行以下为增补区）
+
+## 960. From a two-eigenvalue trace certificate to the full environment
+
+Use the both-marginal directional setting of Theorem 954.1. Fix a pure
+retained source $P$ and a faithful retained qubit $Q$. Write
+$\theta=q_H/(q_H+q_L)$ and $\sigma=\theta P+(1-\theta)(I-P)$.
+For each pair of positive bare environmental weights $f+g=1$, let
+$K(f,g)=R\mathbf E^{-1}R^{\mathsf T}$ from §956 in its retained output
+basis $(\psi,\psi^\perp)$. Its coordinates are ordered $(11,12,21)$.
+
+**Theorem 960.1 (A sufficient certificate at arbitrary environment dimension).**
+Suppose the physical scalar matrices for these $P,Q$ satisfy
+
+$$
+K(f,g)\preceq
+\operatorname{diag}\bigl(\theta,
+\theta f+(1-\theta)g,\theta g+(1-\theta)f\bigr)
+\tag{960.1}
+$$
+
+for every $f,g>0$ with $f+g=1$. Then $\|L\|_1^2\le4\mathcal E$ for
+all faithful environmental densities and every Hermitian direction
+with both partial traces zero. If (960.1) holds for every pure $P$ at
+that $Q$, the same conclusion holds for every retained density $P$.
+
+*Proof.* Diagonalize the environmental state $\tau$ and keep the basis
+labels $r,l$, also at degeneracy. The energy from (950.2) is a sum of
+nonnegative energies over unordered pairs of distinct labels and
+singletons. This follows by inserting the environmental basis into the
+three resolvents and using the product form of the source. The block
+$V_{rl}$ is retained-traceless for every pair and every singleton.
+Let $T=T^*$ be a trace-dual contraction. Write its $rl$ block as
+$\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ in the
+retained output basis above.
+
+For an unordered pair with $r<l$, set $F=\tau_r+\tau_l$ and
+$(f,g)=(\tau_r,\tau_l)/F$. The tangent block is $C(V_{rl})$ from
+(956.1), since the Sylvester factor and the source square-root factor
+cancel under multiplication of the two weights by $F$. The pair
+energy scales by $1/F$, using the three resolvents, the source and
+the integration variable as in (956.2). The trace pairing from the
+two off-diagonal blocks is $2\operatorname{Re}\operatorname{Tr}
+(T_{rl}^*C(V_{rl}))$. Its squared dual norm in the pair energy is
+therefore $4F$ times the quadratic form of $K(f,g)$ on $(A,B,C)$.
+Under (960.1), this is at most four times
+
+$$
+\theta(\tau_r+\tau_l)|A|^2
+ +(\theta\tau_r+(1-\theta)\tau_l)|B|^2
+ +(\theta\tau_l+(1-\theta)\tau_r)|C|^2.
+\tag{960.2}
+$$
+
+For a singleton, use the Hermitian $V_{rr}$ as the off-diagonal
+rectangle between two auxiliary labels with bare weights $f=g=1/2$.
+Write $a=\tau_r$ and $W=V_{rr}$. For an environmental weight $b$ let
+$S_b$ solve $\sqrt{bQ}S_b+S_b\sqrt{bQ}=W$. Then
+$S_{1/2}=\sqrt{2a}\,S_a$, and multiplication by the source factor
+$1/\sqrt2$ exactly gives the singleton tangent with factor $\sqrt a$.
+Its one-direction energy at weight $b$ is
+
+$$
+ b\int_0^\infty\operatorname{Tr}P(bQ+sI)^{-1}W
+ (bQ+sI)^{-1}W(bQ+sI)^{-1}\,ds.
+$$
+
+With $s=bz$ it is $1/b$ times the same expression at weight one.
+Each auxiliary direction at weight $1/2$ therefore has $2a$ times
+the singleton energy. The auxiliary pair has twice that energy,
+as both directions use the same Hermitian $W$. The actual singleton
+pairing has no factor two.
+Thus its squared energy-dual norm is bounded by
+$4\tau_r[\theta|A|^2+(|B|^2+|C|^2)/2]$. The block $T_{rr}$ is Hermitian,
+so $|B|=|C|$.
+
+Summing all these upper bounds gives at most
+$4\operatorname{Tr}((\sigma\otimes\tau)T^2)\le4$. Indeed the two
+retained source rows for $r<l$ contribute
+$\theta\tau_r(|A|^2+|B|^2)+\theta\tau_l(|A|^2+|C|^2)$ after using
+$T_{lr}=T_{rl}^*$. The complementary rows contribute
+$(1-\theta)\tau_r(|C|^2+|D|^2)+(1-\theta)\tau_l(|B|^2+|D|^2)$.
+This gives (960.2) together with an extra nonnegative $D$ term.
+The singleton contributions satisfy the same comparison. Now
+Cauchy–Schwarz over the energy decomposition gives
+$|\operatorname{Tr}(TL)|^2\le4\mathcal E$. Optimize the trace-dual
+contraction and use the pure-source decomposition from Theorem 956.1
+for the last assertion. $\square$
+
+**Proposition 960.2 (Verification on retained eigenvector sources).**
+The matrix inequality (960.1) holds whenever a pure $P$ commutes
+with $Q$.
+
+*Proof.* Use the diagonal matrix $K=\operatorname{diag}(k_A,k_B,k_C)$
+from Corollary 958.2. Its first entry satisfies $k_A\le1/2\le\theta$.
+For the scalar function $F_0$ denoted $F$ in that corollary, with
+$u=\sqrt t$, the elementary estimates
+
+$$
+ F_0(t)\le\tfrac12\quad(0<t\le1),\qquad
+ F_0(t)\le\frac{\sqrt t}{1+\sqrt t}\quad(t\ge1)
+$$
+
+follow from $-u^2+4u-3-2\log u\ge0$ below one and
+$u^2-1-2u\log u\ge0$ above one. Both expressions vanish at one.
+The first has derivative $-2(u-1)^2/u$ and the second has derivative
+$2(u-1-\log u)$. If $f\le g$, then
+$k_B=fF_0(gq_2/(fq_1))\le f\le\theta f+(1-\theta)g$.
+If $f>g$, its argument is at most $q_H/q_L$, so
+$F_0(gq_2/(fq_1))\le\sqrt{q_H/q_L}/(1+\sqrt{q_H/q_L})\le\theta$.
+This gives the same bound for $k_B$. Interchange $f,g$ for $k_C$.
+This calculation covers either retained eigenvector. $\square$
+
+The inequality (960.1) for pure sources that fail to commute with $Q$
+remains a scalar matrix question. The implication in Theorem 960.1
+concerns the directional full trace. Its transfer to finite relative
+perturbations would also require control of the trace tangent through
+that limit.
+
+**Corollary 960.3 (A sharper quantitative separation for the abstract objective).**
+For $K_0$ in Corollary 959.3, the physical objective in the
+intermediate regime is at most $22-(2m-n)/(16m)$. In its stated
+range of multiplicities this improves the gap to the relaxed optimum.
+
+*Proof.* In the proof of Proposition 959.2 group the three defects
+controlled by $V$ before adding the term involving $W-sX$. These
+are in orthogonal Hilbert–Schmidt blocks. The coefficient $\alpha$
+in (959.2) can therefore be replaced by
+
+$$
+\alpha_*=\sqrt{1+2/p+s^4/p^2}.
+$$
+
+At the specific $s=3/4$, $p=7/16$ of Corollary 959.3, this is
+$\sqrt{354}/7$. With the same notation $P_1,P_2$ and $\beta=4$, the
+bound becomes
+
+$$
+\sqrt{2m-n}\le\sqrt m\left[
+\tfrac{3\sqrt2}{2}\sqrt{P_1}
++\bigl(2+\tfrac{\sqrt{354}}{14}\bigr)\sqrt{2P_2}\right].
+$$
+
+The sum of the squared coefficients is
+$(505+14\sqrt{354})/49<16$. Cauchy–Schwarz combined with the objective
+identity $22-P_1-2P_2$ proves the stated improvement. $\square$
+
+**Corollary 960.4 (A physical Petz objective exceeds the endpoint chord in the marginal relaxation).**
+There are fixed genuine Petz data for which the full-Gram SDP value at
+$n/m=3/2$ exceeds the arithmetic mean of the two physical endpoint
+values at ratios one and two, in the normalization of (958.3) before
+multiplication by $4m/(mf+ng)$.
+
+*Proof.* Take $f=g=1/2$, $Q=\operatorname{diag}(1/5,4/5)$ and
+$P=|\psi\rangle\langle\psi|$ for $\psi=(1,1)^{\mathsf T}/\sqrt2$.
+In the coordinate basis $\operatorname{diag}(1,-1),E_{12},E_{21}$,
+(956.1) and the resolvent energy give
+
+$$
+R=\begin{pmatrix}15/8&5/4&5/4\\-25/16&5/6&-5/12\\-25/16&-5/12&5/6\end{pmatrix},\quad
+\mathbf E=\begin{pmatrix}425/16&h&h\\h&25/4&0\\h&0&25/4\end{pmatrix},\quad
+h=125/12-(50/9)\log4.
+$$
+
+Let $x,y$ be orthonormal row vectors in $\mathbb R^2$. The four rows
+$(x/\sqrt2,y/\sqrt2,y,0)$ give a Gram with row marginal $I_2$ and
+column marginal $\operatorname{diag}(3/2,1/2)$. Rotate its retained
+rows by $\left(\begin{smallmatrix}4/5&3/5\\-3/5&4/5\end{smallmatrix}\right)$.
+The full Gram remains feasible in (959.1) at ratio $3/2$. Its first
+three rows and columns give
+
+$$
+G=\begin{pmatrix}17/25&6\sqrt2/25&6/25\\6\sqrt2/25&8/25&8\sqrt2/25\\6/25&8\sqrt2/25&41/50\end{pmatrix}.
+$$
+
+For $K=R\mathbf E^{-1}R^{\mathsf T}$ the pairing $\langle K,G\rangle$
+exceeds $702/1000$. Denote the normalized physical endpoint objectives
+by $S_1,S_2$. At ratio one the two scalar unitary pencils for $K$ have
+entries $(K_{11},K_{12}\pm K_{13},K_{22}+K_{33}\pm2K_{23})$ in upper
+triangular order. Both largest eigenvalues are below $598/1000$.
+For ratio two, use the relaxation with row marginal $I_2$ and the dual
+matrix $Y=\left(\begin{smallmatrix}529&28\\28&266\end{smallmatrix}\right)/1000$.
+The strict inequality $Y\otimes I_2-\operatorname{diag}(K,0)\succ0$
+gives $S_2\le795/1000$.
+
+For exact interval checks, enclose $\log4$ in
+$(1.38629436111989,1.38629436111990)$ by the first 42 terms of the
+$\operatorname{atanh}(3/5)$ series multiplied by two, with tail bounded
+by $2(3/5)^{85}/[85(1-(3/5)^2)]$. Enclose $\sqrt2$ in
+$(1.41421356237309,1.41421356237310)$ by squaring the endpoints.
+Schur inversion of $\mathbf E$ gives the strict lower pairing and the
+two $2$ by $2$ endpoint bounds by rational interval substitution.
+Rounding $K$ to six decimals gives the integer numerator matrix
+$\left(\begin{smallmatrix}525719&26499&26499\\26499&264481&14481\\26499&14481&264481\end{smallmatrix}\right)$
+over $10^6$, with operator error below $3\cdot10^{-6}$. For the rounded
+matrix all leading principal minors of
+$Y\otimes I_2-\operatorname{diag}(\widehat K,0)-I_4/2000$
+are positive by rational arithmetic, giving the dual bound above.
+Thus the relaxed value exceeds $0.702>(S_1+S_2)/2$ since the latter
+is below $0.6965$. The physical objective at the intermediate ratio
+requires the coisometry constraint. $\square$
+
+## 追加锚（本行以下为增补区）

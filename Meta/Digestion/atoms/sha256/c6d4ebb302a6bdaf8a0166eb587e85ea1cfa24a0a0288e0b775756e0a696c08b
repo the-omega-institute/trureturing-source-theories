@@ -1,0 +1,30 @@
+**Proposition 960.2 (Verification on retained eigenvector sources).**
+The matrix inequality (960.1) holds whenever a pure $P$ commutes
+with $Q$.
+
+*Proof.* Use the diagonal matrix $K=\operatorname{diag}(k_A,k_B,k_C)$
+from Corollary 958.2. Its first entry satisfies $k_A\le1/2\le\theta$.
+For the scalar function $F_0$ denoted $F$ in that corollary, with
+$u=\sqrt t$, the elementary estimates
+
+$$
+ F_0(t)\le\tfrac12\quad(0<t\le1),\qquad
+ F_0(t)\le\frac{\sqrt t}{1+\sqrt t}\quad(t\ge1)
+$$
+
+follow from $-u^2+4u-3-2\log u\ge0$ below one and
+$u^2-1-2u\log u\ge0$ above one. Both expressions vanish at one.
+The first has derivative $-2(u-1)^2/u$ and the second has derivative
+$2(u-1-\log u)$. If $f\le g$, then
+$k_B=fF_0(gq_2/(fq_1))\le f\le\theta f+(1-\theta)g$.
+If $f>g$, its argument is at most $q_H/q_L$, so
+$F_0(gq_2/(fq_1))\le\sqrt{q_H/q_L}/(1+\sqrt{q_H/q_L})\le\theta$.
+This gives the same bound for $k_B$. Interchange $f,g$ for $k_C$.
+This calculation covers either retained eigenvector. $\square$
+
+The inequality (960.1) for pure sources that fail to commute with $Q$
+remains a scalar matrix question. The implication in Theorem 960.1
+concerns the directional full trace. Its transfer to finite relative
+perturbations would also require control of the trace tangent through
+that limit.
+
