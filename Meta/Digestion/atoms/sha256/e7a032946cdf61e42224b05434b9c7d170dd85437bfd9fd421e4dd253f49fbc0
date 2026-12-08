@@ -1,0 +1,20 @@
+**Corollary 1003.2 (Correlation necessary for a strict ordinary-Petz score).** In (1003.1), write $e=\|\rho-R\|_1$ and $v=\|\rho-\pi\|_1$. Then
+$$
+e\le v+\sqrt{6(\Delta-I+m)}\le \sqrt{2I}+\sqrt{6(\Delta-I+M(I))} .\tag{1003.4}
+$$
+For $c>6$ and $\Delta>0$, a strict score $e^2>c\Delta$ requires
+$$
+I>\frac{(c-6)^2\Delta^2}{2(6K+2\sqrt{c\Delta})^2} .\tag{1003.5}
+$$
+Under $\rho\le b\pi$ it also requires
+$$
+I>\frac{(c-6)^2\Delta^2}{2(6\sqrt{V/(2\kappa(b))}+2\sqrt{c\Delta})^2} .\tag{1003.6}
+$$
+The statements apply with unmatched environmental marginals and preserve the original physical output qubit and true loss.
+
+*Proof.* Apply XV Theorem 980.1 to $(\pi,B)$, which uses its actual $P,Q$ and permits arbitrary environmental state $\tau$. This gives $\|\pi-R\|_1\le\sqrt{6\Delta_0}$. Triangle inequality and (1003.1) give (1003.4). The local subtraction gives $m\le Kv\le K\sqrt{2I}$ by Pinsker. In the order-relative case (1003.3) instead gives $m\le\sqrt{V/(2\kappa(b))}\sqrt{2I}$. In either case write $k$ for the corresponding upper coefficient. If $\sqrt{2I}<\sqrt{c\Delta}$, square the resulting strict inequality $\sqrt{c\Delta}-\sqrt{2I}<\sqrt{6(\Delta-I+k\sqrt{2I})}$ to obtain
+$$
+(c-6)\Delta<(6k+2\sqrt{c\Delta})\sqrt{2I}-8I.
+$$
+Discarding the final nonpositive term gives the stated thresholds. If $\sqrt{2I}\ge\sqrt{c\Delta}$ the same strict lower bound on $\sqrt{2I}$ already follows from $(c-6)\Delta<2c\Delta\le(6k+2\sqrt{c\Delta})\sqrt{2I}$. This proves both implications. Tensoring with a common faithful environmental spectator preserves (1003.1), $K$ and the observables' optimal response. In fact the compressions of the local Hamiltonian certificate in the two directions use addition of the spectator logarithm and conditional expectation in its state, respectively. The marginal on the original pair has entropy no larger than the full correlation budget by data processing, and a product spectator lift attains the same response. $\square$
+
