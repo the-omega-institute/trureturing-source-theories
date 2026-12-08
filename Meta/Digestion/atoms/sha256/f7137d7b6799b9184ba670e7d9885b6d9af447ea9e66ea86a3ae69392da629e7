@@ -1,0 +1,72 @@
+**Theorem 65.1 (Separate signed observation constants).** The actual
+heat difference has Carleman energy
+
+$$
+\begin{aligned}
+\mathcal E(H)&=\int_0^\infty |F(s)|^2\,ds
+ =\int_0^\infty\!\int_0^\infty
+       \frac{H(t)H(u)}{t+u}\,dt\,du,\\
+I&=\frac1{\sqrt\pi}\int_0^\infty\frac{H(t)}{\sqrt t}\,dt,
+\qquad
+(I_+)^2\le n_+\mathcal E(H),\qquad
+((-I)_+)^2\le n_-\mathcal E(H).
+\tag{65.1}
+\end{aligned}
+$$
+
+Consequently, for networks with $k_1,k_2$ visible modes,
+
+$$
+-\sqrt{n_-\mathcal E(H)}\le I\le\sqrt{n_+\mathcal E(H)},
+\qquad
+|I|^2\le\max\{k_1,k_2\}\mathcal E(H).
+\tag{65.2}
+$$
+
+In particular two $k$-mode positive spectra have coefficient $k$.
+The sharper residual counts in (65.1) can be smaller than $k_1,k_2$.
+
+*Proof.* The Laplace identity $F(s)=\int_0^\infty e^{-st}H(t)\,dt$
+gives the first equality in (65.1), and the gamma integral gives the
+reading formula. These exchanges are absolutely convergent: for some
+$M,c>0$, $|H(t)|\le Me^{-ct}$, and
+$\int\!\int e^{-c(t+u)}(t+u)^{-1}\,dt\,du=1/c$.
+Thus this is the Carleman energy of the physical heat data, including
+their signs.
+
+If $n_+>0$, form the witness $u_+$ of (948.5)–(948.17) using just
+the positive residual poles, and write
+
+$$
+B_+(w)=\prod_{c_j>0}\frac{w-\sqrt{b_j}}{w+\sqrt{b_j}},\qquad
+h_+(b)=\int_0^\infty\frac{u_+(s)}{s+b}\,ds
+       =\frac{\Phi(B_+(\sqrt b))}{\sqrt b}.
+$$
+
+For real $|v|<1$,
+
+$$
+\Phi(v)=(1-v^2)\frac{\operatorname{atanh}v}{v}
+       =\int_0^1\frac{1-v^2}{1-v^2x^2}\,dx\in(0,1],
+\tag{65.3}
+$$
+
+with the continuous value at zero; equality to one occurs only at
+$v=0$. Hence $h_+(b_j)=b_j^{-1/2}$ on the positive support and
+$h_+(b)\le b^{-1/2}$ at every positive $b$. Multiplication by the
+negative residues reverses that last inequality, so
+
+$$
+I\le\sum_jc_jh_+(b_j)
+ =\int_0^\infty u_+(s)F(s)\,ds
+ \le\|u_+\|_2\|F\|_2\le\sqrt{n_+}\|F\|_2.
+$$
+
+If $n_+=0$, then $I\le0$ directly. Apply the same argument to
+$-\sigma$ for the other direction. Also $n_+\le k_1$ and
+$n_-\le k_2$. If both signs occur and $I\ne0$, the applicable
+directional inequality is strict at every fixed finite configuration:
+the witness norm is strictly below $n_+$ when $n_+\ge2$, and when
+$n_+=1$ the negative support makes the first inequality strict.
+The opposite direction is identical. $\square$
+

@@ -1,0 +1,30 @@
+**Proposition 65.3 (Fixed age windows have no uniform inverse modulus).**
+Fix $0\le a<T<\infty$ and $s_0>0$. Even with one visible mode
+per network, connected interiors and unit spectral masses, heat
+differences can tend uniformly to zero on $[a,T]$, and resolvent
+differences can tend to zero in $L^2([s_0,\infty),ds)$, while
+$|I|\to\infty$.
+
+*Proof.* Use $\mu_\varepsilon=\delta_\varepsilon$ and
+$\nu_\varepsilon=\delta_{4\varepsilon}$, each a single
+unit-capacitance vertex connected to ground. Then
+
+$$
+\|H\|_{L^\infty[a,T]}\le3\varepsilon T,\qquad
+\|F\|_{L^2[s_0,\infty)}\le
+       \frac{\sqrt3\,\varepsilon}{s_0^{3/2}},\qquad
+I=\frac1{2\sqrt\varepsilon}.
+\tag{65.5}
+$$
+
+The bounds follow from the mean value theorem and
+$F(s)=3\varepsilon/((s+\varepsilon)(s+4\varepsilon))$.
+For any larger prescribed exact orders, assign total mass
+$O(\varepsilon)$ to the additional distinct fixed poles in each
+network and subtract it from that network's slow-pole mass. The
+heat and resolvent errors still vanish and the reading still diverges.
+The path perturbation of Proposition 65.2 can be chosen small enough
+to retain these conclusions with connected interiors. Exact heat
+data on an open age interval still give uniqueness by analyticity;
+(65.5) rules out uniform stability, not exact uniqueness. $\square$
+

@@ -1,0 +1,29 @@
+## 65. Signed heat differences with sharp directional mode counts
+
+This section uses [Theorem 948.1 and its interpolation witness](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#948-exact-all-pole-reading-bounds-and-sharp-ordinary-petz-coefficients)
+at Theory pin `759004930894358f7b799a8da32bb5acc0196d0c`.
+The unsigned grounded-heat bound follows directly from that theorem.
+The refinement here counts the two signs of a spectral difference
+separately and retains sharpness under equal mass and physical connectivity.
+
+Let $A_i>0$ be the mass-normalized grounded conductance generators
+of two finite networks, with real collocated ports $g_i$. Put
+
+$$
+\begin{gathered}
+\mu_i=\sum_b\|P_{i,b}g_i\|^2\delta_b,\qquad
+H_i(t)=g_i^Te^{-tA_i}g_i,\qquad
+R_i(s)=g_i^T(sI+A_i)^{-1}g_i,\\
+\sigma=\mu_1-\mu_2=\sum_{j=1}^q c_j\delta_{b_j},\qquad
+n_+=\#\{j:c_j>0\},\quad n_-=\#\{j:c_j<0\},\\
+F=R_1-R_2,\qquad H=H_1-H_2,\qquad
+I=g_1^TA_1^{-1/2}g_1-g_2^TA_2^{-1/2}g_2
+  =\sum_j c_jb_j^{-1/2}.
+\end{gathered}
+$$
+
+Here the $b_j>0$ are distinct and zero residual coefficients have
+been deleted after combining common poles. A visible mode means a
+distinct eigenvalue with nonzero port residue, irrespective of its
+eigenspace dimension. Write $x_+=\max(x,0)$.
+

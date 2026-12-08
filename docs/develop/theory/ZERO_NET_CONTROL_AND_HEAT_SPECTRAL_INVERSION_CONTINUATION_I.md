@@ -175,3 +175,271 @@ the critical lower bound at each fixed $c$ and let $c$
 grow. The Poisson modal mass tends to zero. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 65. Signed heat differences with sharp directional mode counts
+
+This section uses [Theorem 948.1 and its interpolation witness](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#948-exact-all-pole-reading-bounds-and-sharp-ordinary-petz-coefficients)
+at Theory pin `759004930894358f7b799a8da32bb5acc0196d0c`.
+The unsigned grounded-heat bound follows directly from that theorem.
+The refinement here counts the two signs of a spectral difference
+separately and retains sharpness under equal mass and physical connectivity.
+
+Let $A_i>0$ be the mass-normalized grounded conductance generators
+of two finite networks, with real collocated ports $g_i$. Put
+
+$$
+\begin{gathered}
+\mu_i=\sum_b\|P_{i,b}g_i\|^2\delta_b,\qquad
+H_i(t)=g_i^Te^{-tA_i}g_i,\qquad
+R_i(s)=g_i^T(sI+A_i)^{-1}g_i,\\
+\sigma=\mu_1-\mu_2=\sum_{j=1}^q c_j\delta_{b_j},\qquad
+n_+=\#\{j:c_j>0\},\quad n_-=\#\{j:c_j<0\},\\
+F=R_1-R_2,\qquad H=H_1-H_2,\qquad
+I=g_1^TA_1^{-1/2}g_1-g_2^TA_2^{-1/2}g_2
+  =\sum_j c_jb_j^{-1/2}.
+\end{gathered}
+$$
+
+Here the $b_j>0$ are distinct and zero residual coefficients have
+been deleted after combining common poles. A visible mode means a
+distinct eigenvalue with nonzero port residue, irrespective of its
+eigenspace dimension. Write $x_+=\max(x,0)$.
+
+**Theorem 65.1 (Separate signed observation constants).** The actual
+heat difference has Carleman energy
+
+$$
+\begin{aligned}
+\mathcal E(H)&=\int_0^\infty |F(s)|^2\,ds
+ =\int_0^\infty\!\int_0^\infty
+       \frac{H(t)H(u)}{t+u}\,dt\,du,\\
+I&=\frac1{\sqrt\pi}\int_0^\infty\frac{H(t)}{\sqrt t}\,dt,
+\qquad
+(I_+)^2\le n_+\mathcal E(H),\qquad
+((-I)_+)^2\le n_-\mathcal E(H).
+\tag{65.1}
+\end{aligned}
+$$
+
+Consequently, for networks with $k_1,k_2$ visible modes,
+
+$$
+-\sqrt{n_-\mathcal E(H)}\le I\le\sqrt{n_+\mathcal E(H)},
+\qquad
+|I|^2\le\max\{k_1,k_2\}\mathcal E(H).
+\tag{65.2}
+$$
+
+In particular two $k$-mode positive spectra have coefficient $k$.
+The sharper residual counts in (65.1) can be smaller than $k_1,k_2$.
+
+*Proof.* The Laplace identity $F(s)=\int_0^\infty e^{-st}H(t)\,dt$
+gives the first equality in (65.1), and the gamma integral gives the
+reading formula. These exchanges are absolutely convergent: for some
+$M,c>0$, $|H(t)|\le Me^{-ct}$, and
+$\int\!\int e^{-c(t+u)}(t+u)^{-1}\,dt\,du=1/c$.
+Thus this is the Carleman energy of the physical heat data, including
+their signs.
+
+If $n_+>0$, form the witness $u_+$ of (948.5)–(948.17) using just
+the positive residual poles, and write
+
+$$
+B_+(w)=\prod_{c_j>0}\frac{w-\sqrt{b_j}}{w+\sqrt{b_j}},\qquad
+h_+(b)=\int_0^\infty\frac{u_+(s)}{s+b}\,ds
+       =\frac{\Phi(B_+(\sqrt b))}{\sqrt b}.
+$$
+
+For real $|v|<1$,
+
+$$
+\Phi(v)=(1-v^2)\frac{\operatorname{atanh}v}{v}
+       =\int_0^1\frac{1-v^2}{1-v^2x^2}\,dx\in(0,1],
+\tag{65.3}
+$$
+
+with the continuous value at zero; equality to one occurs only at
+$v=0$. Hence $h_+(b_j)=b_j^{-1/2}$ on the positive support and
+$h_+(b)\le b^{-1/2}$ at every positive $b$. Multiplication by the
+negative residues reverses that last inequality, so
+
+$$
+I\le\sum_jc_jh_+(b_j)
+ =\int_0^\infty u_+(s)F(s)\,ds
+ \le\|u_+\|_2\|F\|_2\le\sqrt{n_+}\|F\|_2.
+$$
+
+If $n_+=0$, then $I\le0$ directly. Apply the same argument to
+$-\sigma$ for the other direction. Also $n_+\le k_1$ and
+$n_-\le k_2$. If both signs occur and $I\ne0$, the applicable
+directional inequality is strict at every fixed finite configuration:
+the witness norm is strictly below $n_+$ when $n_+\ge2$, and when
+$n_+=1$ the negative support makes the first inequality strict.
+The opposite direction is identical. $\square$
+
+**Proposition 65.2 (Sharpness at every exact pair of physical orders).**
+For every prescribed $m,n\ge1$, the best positive and negative
+directional coefficients are respectively $m,n$, even when the two
+networks have exactly $m,n$ visible modes, strictly positive port
+coordinates, unit collocated spectral mass
+$H_1(0)=H_2(0)=\|g_1\|^2=\|g_2\|^2=1$, and connected induced
+interior graphs. Thus the best absolute coefficient at these orders
+is $\max(m,n)$.
+
+*Proof.* For $\varepsilon\downarrow0$ take $b_j=\varepsilon^j$,
+$1\le j\le m$, choose distinct fixed $\beta_i>1$ and positive
+$a_i$ with $\sum_{i=1}^n a_i=1$, and set
+
+$$
+W_\varepsilon=\sum_{j=1}^m\sqrt{b_j},\qquad
+\mu_\varepsilon=W_\varepsilon^{-1}
+                  \sum_{j=1}^m\sqrt{b_j}\,\delta_{b_j},\qquad
+\nu_\varepsilon=\sum_{i=1}^n a_i\delta_{\beta_i}.
+\tag{65.4}
+$$
+
+Before the common normalization by $W_\varepsilon$, the reading
+difference tends to $m$. The resolvent of the negative part has
+$L^2(ds)$ norm $O(W_\varepsilon)$, whereas (948.19) gives
+
+$$
+\left\|\sum_{j=1}^m\frac{\sqrt{b_j}}{s+b_j}\right\|_2^2
+ \longrightarrow m.
+$$
+
+Thus $I^2/\mathcal E\to m$ with $I>0$. Common normalization
+preserves this quotient and makes both masses exactly one. Interchange
+the roles, using $n$ separated slow poles in the second network, to
+obtain the negative coefficient $n$ at the same prescribed orders.
+
+Realize either probability law by unit-capacitance interior vertices,
+each joined to a common Dirichlet ground with conductance equal to
+its pole; the port coordinates are the positive square roots of its
+weights. To connect the interiors, add conductance $\delta>0$ along
+an interior spanning path, keeping each unit port unchanged. At each
+fixed $\varepsilon$, sufficiently small $\delta$ preserves simplicity,
+visibility and disjointness of the two spectra. Fractional powers and
+spectral projections are continuous there. The squared resolvent
+difference is dominated by $4/(s+c_\varepsilon)^2$ for a common
+$c_\varepsilon>0$, so the energy is continuous too. Choosing $\delta$
+small at each $\varepsilon$ preserves the limiting quotient. The
+residual counts remain exactly $m,n$. $\square$
+
+**Proposition 65.3 (Fixed age windows have no uniform inverse modulus).**
+Fix $0\le a<T<\infty$ and $s_0>0$. Even with one visible mode
+per network, connected interiors and unit spectral masses, heat
+differences can tend uniformly to zero on $[a,T]$, and resolvent
+differences can tend to zero in $L^2([s_0,\infty),ds)$, while
+$|I|\to\infty$.
+
+*Proof.* Use $\mu_\varepsilon=\delta_\varepsilon$ and
+$\nu_\varepsilon=\delta_{4\varepsilon}$, each a single
+unit-capacitance vertex connected to ground. Then
+
+$$
+\|H\|_{L^\infty[a,T]}\le3\varepsilon T,\qquad
+\|F\|_{L^2[s_0,\infty)}\le
+       \frac{\sqrt3\,\varepsilon}{s_0^{3/2}},\qquad
+I=\frac1{2\sqrt\varepsilon}.
+\tag{65.5}
+$$
+
+The bounds follow from the mean value theorem and
+$F(s)=3\varepsilon/((s+\varepsilon)(s+4\varepsilon))$.
+For any larger prescribed exact orders, assign total mass
+$O(\varepsilon)$ to the additional distinct fixed poles in each
+network and subtract it from that network's slow-pole mass. The
+heat and resolvent errors still vanish and the reading still diverges.
+The path perturbation of Proposition 65.2 can be chosen small enough
+to retain these conclusions with connected interiors. Exact heat
+data on an open age interval still give uniqueness by analyticity;
+(65.5) rules out uniform stability, not exact uniqueness. $\square$
+
+**Proposition 65.4 (Exact conditional constant on a finite age window).**
+If the distinct candidate residual poles $b_1,\ldots,b_q>0$ are
+known, define $d_j=b_j^{-1/2}$, $\mathbf1=(1,\ldots,1)^T$ and
+
+$$
+Q_{ij}=\int_a^T e^{-(b_i+b_j)t}\,dt
+ =\frac{e^{-(b_i+b_j)a}-e^{-(b_i+b_j)T}}{b_i+b_j}.
+$$
+
+For arbitrary real residual coefficients on this support, the exact
+constant in $|I|^2\le C\int_a^T|H(t)|^2\,dt$ is
+$C=d^TQ^{-1}d$. Under the equal-mass constraint
+$\sum_jc_j=0$, it improves to the exact constant
+
+$$
+C_0=d^TQ^{-1}d
+ -\frac{(\mathbf1^TQ^{-1}d)^2}{\mathbf1^TQ^{-1}\mathbf1}.
+\tag{65.6}
+$$
+
+Exactness here is on the indicated real coefficient space; an
+additional prescribed sign pattern may reduce its optimum.
+
+*Proof.* Distinct exponentials are linearly independent on every
+nondegenerate interval, so $Q$ is positive definite. The energy is
+$c^TQc$ and the reading is $d^Tc$. Cauchy–Schwarz in this Gram
+inner product gives $C$ with equality at $c=Q^{-1}d$. On
+$\mathbf1^Tc=0$, subtract $\gamma\mathbf1$ from $d$, where
+$\gamma=(\mathbf1^TQ^{-1}d)/(\mathbf1^TQ^{-1}\mathbf1)$.
+The vector $Q^{-1}(d-\gamma\mathbf1)$ satisfies the constraint
+and attains (65.6). For $q=1$ this constrained space is zero and
+$C_0=0$. For $q\ge2$ any nonzero constrained extremizer has both
+signs; dividing its Jordan parts by their common mass realizes it
+as a difference of unit positive spectral laws. In the two-pole
+example (65.5),
+
+$$
+C_0=\frac{(\varepsilon^{-1/2}-(4\varepsilon)^{-1/2})^2}
+ {\int_a^T(e^{-\varepsilon t}-e^{-4\varepsilon t})^2\,dt}
+ \sim\frac1{12(T^3-a^3)\varepsilon^3}.
+$$
+
+Thus the exact conditional constant is consistent with the absence
+of a uniform window bound. $\square$
+
+The earlier [exact spectral recovery and heat-alias results](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#5-finite-spectral-and-path-recovery)
+concern identification and finite observations; the
+[window Gramian estimate](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#4-sharp-stability-on-a-positive-time-window)
+controls an anchored heat response. The target here is instead the
+fractional inverse reading of a signed difference. The interpolation
+witness and separated-scale Gram limit remain attributed to §948;
+the signed comparison, equal-mass sharpness at exact physical orders,
+and conditional window constant are the additions above.
+
+**Corollary 65.5 (Sharp deterministic recovery from the full resolvent).**
+Fix $k\ge1$ and consider the physical networks with exactly $k$ visible
+poles and unit collocated port. Given $Y=F+e$ with
+$\|e\|_{L^2(ds)}\le\delta$, the minimax absolute error for
+$I=\langle g,A^{-1/2}g\rangle$ is exactly $\sqrt{k}\,\delta$. This
+constant also holds when the induced interior graph is connected.
+
+**Proof.** At any $Y$ compatible with a network, the responses of two
+compatible networks have $L^2$ distance at most $2\delta$. The signed
+inequality gives a target diameter of at most $2\sqrt{k}\,\delta$.
+The midpoint of the infimum and supremum of compatible targets has
+error at most $\sqrt{k}\,\delta$. For a Borel estimator one can use the
+spectral class with exactly $k$ distinct positive poles and positive
+unit-sum residues. It is exhausted by compact sets with frequencies
+in $[1/n,n]$, consecutive gaps at least $1/n$, and residues at least
+$1/n$. The response and target are continuous on each compact set.
+Closed-ball feasibility on these compact sets gives Borel infima and
+suprema, and their countable union gives the stated estimator.
+Every network in the more restricted interior class belongs to this
+spectral class.
+
+For $\delta>0$ take the sharp unit-mass physical pairs above, each
+with exactly $k$ visible poles and connected interiors. If the
+response distance in one pair is $D_0>0$, multiply every conductance
+in both networks by $c=(D_0/(2\delta))^2$, with the ports fixed.
+The responses become $c^{-1}F(s/c)$, so response distance and target
+difference both scale by $c^{-1/2}$. The new response distance is
+$2\delta$. The midpoint response is compatible with both networks
+and forces half their target difference as error on one of them.
+The ratios from the sharpness construction make this half-gap
+approach $\sqrt{k}\,\delta$. At $\delta=0$ the response uniquely
+determines the target. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,33 @@
+**Corollary 65.5 (Sharp deterministic recovery from the full resolvent).**
+Fix $k\ge1$ and consider the physical networks with exactly $k$ visible
+poles and unit collocated port. Given $Y=F+e$ with
+$\|e\|_{L^2(ds)}\le\delta$, the minimax absolute error for
+$I=\langle g,A^{-1/2}g\rangle$ is exactly $\sqrt{k}\,\delta$. This
+constant also holds when the induced interior graph is connected.
+
+**Proof.** At any $Y$ compatible with a network, the responses of two
+compatible networks have $L^2$ distance at most $2\delta$. The signed
+inequality gives a target diameter of at most $2\sqrt{k}\,\delta$.
+The midpoint of the infimum and supremum of compatible targets has
+error at most $\sqrt{k}\,\delta$. For a Borel estimator one can use the
+spectral class with exactly $k$ distinct positive poles and positive
+unit-sum residues. It is exhausted by compact sets with frequencies
+in $[1/n,n]$, consecutive gaps at least $1/n$, and residues at least
+$1/n$. The response and target are continuous on each compact set.
+Closed-ball feasibility on these compact sets gives Borel infima and
+suprema, and their countable union gives the stated estimator.
+Every network in the more restricted interior class belongs to this
+spectral class.
+
+For $\delta>0$ take the sharp unit-mass physical pairs above, each
+with exactly $k$ visible poles and connected interiors. If the
+response distance in one pair is $D_0>0$, multiply every conductance
+in both networks by $c=(D_0/(2\delta))^2$, with the ports fixed.
+The responses become $c^{-1}F(s/c)$, so response distance and target
+difference both scale by $c^{-1/2}$. The new response distance is
+$2\delta$. The midpoint response is compatible with both networks
+and forces half their target difference as error on one of them.
+The ratios from the sharpness construction make this half-gap
+approach $\sqrt{k}\,\delta$. At $\delta=0$ the response uniquely
+determines the target. $\square$
+
