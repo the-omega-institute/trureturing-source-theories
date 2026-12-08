@@ -1,0 +1,30 @@
+**Lemma 937.1 (Exact physical one-copy spectrum).** Put $k_i=\alpha_i d_i-\beta_i^2$ and
+$$
+ h_{m,s}=\sum_{i=0}^m\frac{\beta_i^2}{\alpha_i+sd_i+2\sqrt{s k_i}},\qquad
+ \theta_m=\sum_i\beta_i^2/\alpha_i=(1-\eta)z^2+\eta\rho_m\longrightarrow1/4.
+$$
+The retained rare return is $(\begin{smallmatrix}h_{m,s}&c_{m,s}\\c_{m,s}&1-h_{m,s}\end{smallmatrix})$,
+where $c_{m,s}$ is real and $|c_{m,s}|\le1/2$.
+Choose $s_N\downarrow0$, after each finite $m_N$ is fixed, so that
+$$
+ |h_{m_N,s_N}-\theta_{m_N}|\le1/N,\qquad
+ |\delta_{m_N,s_N}-\delta_{m_N}^0|\le1/N.
+$$
+Then $N\Delta_N\to\lambda\log(4/3)$, and the original retained return has exact form and spectrum
+$$
+ \rho_N:=\operatorname{Tr}_E R_N=
+ \begin{pmatrix}p_Nh_N&p_Nc_N\\p_Nc_N&1-p_Nh_N\end{pmatrix},\qquad
+ \operatorname{spec}(\rho_N)=\{q_N,1-q_N\},\qquad
+ q_N=\frac{1-\sqrt{(1-2p_Nh_N)^2+4p_N^2c_N^2}}2.
+$$
+In particular $q_N=p_Nh_N+O(p_N^2)$ and $Nq_N\to\nu:=\lambda/4$.
+The exact $N$-copy eigenvalues are $q_N^j(1-q_N)^{N-j}$ with multiplicity $\binom Nj$.
+
+*Proof.* The expression for $h$ follows from the square root in (935.4); its fixed-$m$ limit is $\theta_m$.
+The original core return is $P$, giving the stated $\rho_N$.
+The eigenvalue formula is exact; for $p<1/4$, its eigenvalue equation gives the uniform estimate
+$$
+ 0\le ph-q=\frac{p^2c^2}{1-ph-q}\le\frac{p^2}{4(1-2p)}.
+$$
+The diagonal choices and the entropy identity of §935.3 prove the limits. $\square$
+

@@ -1,0 +1,50 @@
+**Theorem 937.2 (Pure-input rank and Ky Fan converse).** For every joint encoder of cap $K_N$,
+both $E_N$ and, for every allowed decoder, $F_N$ are at least
+$$
+ 1-\sum_{\ell=1}^{\min(K_N^2,2^N)}\lambda_\ell(\rho_N^{\otimes N}),
+$$
+where eigenvalues are decreasingly ordered. In particular, for every integer $1\le j\le N$,
+$$
+ E_N,\ F_N\ \ge\Pr\{\operatorname{Bin}(N,q_N)\ge j\}
+       -K_N^2q_N^j(1-q_N)^{N-j}.
+$$
+Consequently vanishing error in either optimized comparison requires
+$\log K_N/\log N\to\infty$. For the first comparison the sharp small-memory value is
+$$
+ \inf_{\mathcal C_N}E_N(\mathcal C_N)=1-e^{-\lambda/4}+o(1)
+ \quad\text{whenever }K_N=o(\sqrt N),\quad K_N\ge1.
+$$
+
+*Proof.* For any density $b$ on $V\otimes\mathbb C^K$ with faithful retained marginal $Q$
+and any pure input $u$, the operator $Q^{-1/2}uQ^{-1/2}\otimes I_K$ has rank $K$.
+Sandwiching by $\sqrt b$ proves $\operatorname{rank}\mathcal R_b(u)\le K$.
+Each of its at most $K$ pure summands has retained Schmidt rank at most $K$; hence
+$$
+ \operatorname{rank}\operatorname{Tr}_{\rm out}\mathcal R_b(u)\le K^2.
+$$
+Apply this to $b=\mathcal C_N(B_N^{\otimes N})$ and $u=P_N$.
+Let $H_\sigma$ project onto the support of its recomputed retained return $\sigma$.
+The encoded original retained return is exactly $\rho_N^{\otimes N}$.
+Partial-trace contraction and the test $I-H_\sigma$, followed by the Ky Fan inequality, give the first bound.
+An environmental decoder preserves $\sigma$, proving the identical bound for $F_N$.
+
+For the second bound, include all eigenvalues at levels below $j$ and bound every selected remaining
+one by $q_N^j(1-q_N)^{N-j}$; eventually $q_N<1/2$.
+For fixed $j$, if $K_N^2=o(N^j)$, the lower limit is $\Pr\{\operatorname{Pois}(\nu)\ge j\}$.
+If $K_N\le N^L$ on a subsequence, take an integer $j>2L$ to obtain a strictly positive lower bound.
+This proves the necessity. Taking $j=1$ gives the claimed small-memory lower limit.
+
+For the matching upper bound, erase the entire environment, using output dimension exactly one.
+The first comparison becomes $d_{\rm tr}(\rho_N^{\otimes N},P_N)$.
+Diagonalize $\rho_N=U_ND_NU_N^*$ with $D_N=\operatorname{diag}(q_N,1-q_N)$.
+The diagonal gap and off-diagonal entry give a real rotation $U_N$ with angle $\varphi_N=O(p_N)$.
+Root fidelity is at least $|\operatorname{Tr}(D_NU_N)|=\cos\varphi_N$, so
+$$
+ d_{\rm tr}(\rho_N^{\otimes N},D_N^{\otimes N})
+ \le\sqrt{1-\cos(\varphi_N)^{2N}}=O(\sqrt Np_N)\longrightarrow0.
+$$
+Exactly $d_{\rm tr}(D_N^{\otimes N},P_N)=1-(1-q_N)^N\to1-e^{-\nu}$.
+The triangle inequality proves the matching value. This also handles the boundary $K_N=1$:
+erasure is then the only environmental channel, and the finite-$N$ first error is exactly
+$d_{\rm tr}(\rho_N^{\otimes N},P_N)$. No matching small-memory value for $F_N$ is needed here. $\square$
+

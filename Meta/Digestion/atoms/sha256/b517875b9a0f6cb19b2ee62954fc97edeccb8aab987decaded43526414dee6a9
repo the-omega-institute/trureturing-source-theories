@@ -1,0 +1,25 @@
+**Corollary 937.4 (Polynomial scales and simultaneous product separation).** Since $Np_N=\lambda$,
+$t_r\le\lambda/(r+1)$, and for $1\le r<N$, $K(r)\le3[N(m_N+1)]^r$.
+Thus $\log K_N/\log[N(m_N+1)]\to\infty$ suffices for vanishing error in both optimized comparisons:
+choose an integer cutoff tending slowly to infinity within the cap, or store all words if they fit.
+When $\log(m_N+1)=O(\log N)$, this and Theorem 937.2 give the exact criterion
+$$
+ \text{optimal error tends to zero}\quad\Longleftrightarrow\quad
+ \frac{\log K_N}{\log N}\longrightarrow\infty
+$$
+for each specified comparison, optimizing the decoder as well in the second.
+For $m_N=N$ and any fixed integer $k\ge2$, take $r_N=\lfloor\sqrt N\rfloor$.
+Storage costs $\exp(O(\sqrt N\log N))\le k^N$ eventually, and its error tends to zero.
+On the very same physical sequence, impose also the fixed-local-$k$ thresholds of §936.2 on $s_N$.
+Every product encoder with per-copy output cap $k$ then has the positive lower bound of §936.1,
+while a collective encoder of total cap $k^N$ succeeds. All thresholds are compatible finite-stage choices.
+For $k=1$, total cap is one and Theorem 937.2 instead gives the positive limit $1-e^{-\lambda/4}$.
+These statements distinguish total memory from the smaller class of products with fixed local memory.
+
+**Scope and sources 937.5.** These are the two stated return comparisons on a physical chart with
+$N\Delta_N\to\lambda\log(4/3)$, and environmental channels fixing the retained system throughout.
+The polynomial-scale criterion is complete in its stated regime; no classification at general relative scales is asserted.
+The spectrum, rank/Ky Fan proof, matching erasure calculation and exact overflow recomputation were checked
+from §935 and the supplied `petz-untagged-collective-probe.txt`; §934's different converse is not required.
+This repo-derived manuscript makes no external-priority, Lean-verification, freezing or official-acceptance claim.
+

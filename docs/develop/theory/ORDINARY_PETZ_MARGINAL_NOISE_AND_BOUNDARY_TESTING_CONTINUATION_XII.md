@@ -4642,3 +4642,166 @@ The additional filter, two-case measurement, constants and Hellinger tensorizati
 This is a mathematical manuscript verification, without external priority, Lean, freezing or official-acceptance claims.
 
 ## 追加锚（本行以下为增补区）
+
+## 937. Collective environmental memory: retained spectrum and exact overflow storage
+
+Continue the physical one-core chart of §§935–936 at Theory pin `f31e3ba13fba399785bd2e1133aaa88805ed43ab`.
+Here memory means the total dimension $K_N\ge1$ of a joint environmental output, including all records.
+Every encoder and decoder in this section fixes the entire retained space $H^{\otimes N}$.
+Write $P_N=P^{\otimes N}$, $p_N=\lambda/N$ for large $N$, and choose any integers $m_N\to\infty$.
+The reference, source and return are exactly $B_N,A_N,R_N$ of §936.1, not approximations.
+For an environmental CPTP encoder $\mathcal C_N$ of cap $K_N$, define the first comparison
+$$
+ E_N(\mathcal C_N)=d_{\rm tr}\!\left(\mathcal C_N(R_N^{\otimes N}),
+ \mathcal R_{\mathcal C_N(B_N^{\otimes N})}(P_N)\right).
+$$
+The second comparison, with environmental CPTP decoder $\mathcal D_N$, is
+$$
+ F_N(\mathcal C_N,\mathcal D_N)=d_{\rm tr}\!\left(R_N^{\otimes N},
+ \mathcal D_N\mathcal R_{\mathcal C_N(B_N^{\otimes N})}(P_N)\right).
+$$
+All compared states have trace one, even when the compressed reference is singular.
+
+**Lemma 937.1 (Exact physical one-copy spectrum).** Put $k_i=\alpha_i d_i-\beta_i^2$ and
+$$
+ h_{m,s}=\sum_{i=0}^m\frac{\beta_i^2}{\alpha_i+sd_i+2\sqrt{s k_i}},\qquad
+ \theta_m=\sum_i\beta_i^2/\alpha_i=(1-\eta)z^2+\eta\rho_m\longrightarrow1/4.
+$$
+The retained rare return is $(\begin{smallmatrix}h_{m,s}&c_{m,s}\\c_{m,s}&1-h_{m,s}\end{smallmatrix})$,
+where $c_{m,s}$ is real and $|c_{m,s}|\le1/2$.
+Choose $s_N\downarrow0$, after each finite $m_N$ is fixed, so that
+$$
+ |h_{m_N,s_N}-\theta_{m_N}|\le1/N,\qquad
+ |\delta_{m_N,s_N}-\delta_{m_N}^0|\le1/N.
+$$
+Then $N\Delta_N\to\lambda\log(4/3)$, and the original retained return has exact form and spectrum
+$$
+ \rho_N:=\operatorname{Tr}_E R_N=
+ \begin{pmatrix}p_Nh_N&p_Nc_N\\p_Nc_N&1-p_Nh_N\end{pmatrix},\qquad
+ \operatorname{spec}(\rho_N)=\{q_N,1-q_N\},\qquad
+ q_N=\frac{1-\sqrt{(1-2p_Nh_N)^2+4p_N^2c_N^2}}2.
+$$
+In particular $q_N=p_Nh_N+O(p_N^2)$ and $Nq_N\to\nu:=\lambda/4$.
+The exact $N$-copy eigenvalues are $q_N^j(1-q_N)^{N-j}$ with multiplicity $\binom Nj$.
+
+*Proof.* The expression for $h$ follows from the square root in (935.4); its fixed-$m$ limit is $\theta_m$.
+The original core return is $P$, giving the stated $\rho_N$.
+The eigenvalue formula is exact; for $p<1/4$, its eigenvalue equation gives the uniform estimate
+$$
+ 0\le ph-q=\frac{p^2c^2}{1-ph-q}\le\frac{p^2}{4(1-2p)}.
+$$
+The diagonal choices and the entropy identity of §935.3 prove the limits. $\square$
+
+**Theorem 937.2 (Pure-input rank and Ky Fan converse).** For every joint encoder of cap $K_N$,
+both $E_N$ and, for every allowed decoder, $F_N$ are at least
+$$
+ 1-\sum_{\ell=1}^{\min(K_N^2,2^N)}\lambda_\ell(\rho_N^{\otimes N}),
+$$
+where eigenvalues are decreasingly ordered. In particular, for every integer $1\le j\le N$,
+$$
+ E_N,\ F_N\ \ge\Pr\{\operatorname{Bin}(N,q_N)\ge j\}
+       -K_N^2q_N^j(1-q_N)^{N-j}.
+$$
+Consequently vanishing error in either optimized comparison requires
+$\log K_N/\log N\to\infty$. For the first comparison the sharp small-memory value is
+$$
+ \inf_{\mathcal C_N}E_N(\mathcal C_N)=1-e^{-\lambda/4}+o(1)
+ \quad\text{whenever }K_N=o(\sqrt N),\quad K_N\ge1.
+$$
+
+*Proof.* For any density $b$ on $V\otimes\mathbb C^K$ with faithful retained marginal $Q$
+and any pure input $u$, the operator $Q^{-1/2}uQ^{-1/2}\otimes I_K$ has rank $K$.
+Sandwiching by $\sqrt b$ proves $\operatorname{rank}\mathcal R_b(u)\le K$.
+Each of its at most $K$ pure summands has retained Schmidt rank at most $K$; hence
+$$
+ \operatorname{rank}\operatorname{Tr}_{\rm out}\mathcal R_b(u)\le K^2.
+$$
+Apply this to $b=\mathcal C_N(B_N^{\otimes N})$ and $u=P_N$.
+Let $H_\sigma$ project onto the support of its recomputed retained return $\sigma$.
+The encoded original retained return is exactly $\rho_N^{\otimes N}$.
+Partial-trace contraction and the test $I-H_\sigma$, followed by the Ky Fan inequality, give the first bound.
+An environmental decoder preserves $\sigma$, proving the identical bound for $F_N$.
+
+For the second bound, include all eigenvalues at levels below $j$ and bound every selected remaining
+one by $q_N^j(1-q_N)^{N-j}$; eventually $q_N<1/2$.
+For fixed $j$, if $K_N^2=o(N^j)$, the lower limit is $\Pr\{\operatorname{Pois}(\nu)\ge j\}$.
+If $K_N\le N^L$ on a subsequence, take an integer $j>2L$ to obtain a strictly positive lower bound.
+This proves the necessity. Taking $j=1$ gives the claimed small-memory lower limit.
+
+For the matching upper bound, erase the entire environment, using output dimension exactly one.
+The first comparison becomes $d_{\rm tr}(\rho_N^{\otimes N},P_N)$.
+Diagonalize $\rho_N=U_ND_NU_N^*$ with $D_N=\operatorname{diag}(q_N,1-q_N)$.
+The diagonal gap and off-diagonal entry give a real rotation $U_N$ with angle $\varphi_N=O(p_N)$.
+Root fidelity is at least $|\operatorname{Tr}(D_NU_N)|=\cos\varphi_N$, so
+$$
+ d_{\rm tr}(\rho_N^{\otimes N},D_N^{\otimes N})
+ \le\sqrt{1-\cos(\varphi_N)^{2N}}=O(\sqrt Np_N)\longrightarrow0.
+$$
+Exactly $d_{\rm tr}(D_N^{\otimes N},P_N)=1-(1-q_N)^N\to1-e^{-\nu}$.
+The triangle inequality proves the matching value. This also handles the boundary $K_N=1$:
+erasure is then the only environmental channel, and the finite-$N$ first error is exactly
+$d_{\rm tr}(\rho_N^{\otimes N},P_N)$. No matching small-memory value for $F_N$ is needed here. $\square$
+
+**Theorem 937.3 (Exact overflow storage).** For every integer $0\le r\le N$, there is a collective
+encoder, and an environmental decoder for the second comparison, with both errors at most
+$$
+ t_r=\Pr\{\operatorname{Bin}(N,p_N)>r\}
+$$
+and exact charged output dimension
+$$
+ K(r)=\sum_{j=0}^r\binom Nj(m_N+1)^j+\mathbf1_{\{r<N\}}.
+$$
+This construction holds at every positive $s_N$, with no inverse-continuity estimate.
+
+*Proof.* Keep each environmental basis word with at most $r$ non-core positions as its own orthogonal
+symbol; send every remaining word to one overflow symbol, and dephase off-diagonal matrix units.
+The overflow symbol is used exactly when $r<N$; in particular $K(0)=2$ for $N\ge1$ and
+$K(N)=(m_N+2)^N$. This storage construction is separate from the one-dimensional erasure channel.
+Write the unnormalized cq blocks as $B_N^{\otimes N}=\sum_eB_e\otimes|e\rangle\langle e|$ and
+$R_N^{\otimes N}=\sum_eR_e\otimes|e\rangle\langle e|$, and set
+$$
+ L=(Q_{s_N}^{\otimes N})^{-1/2}P_N(Q_{s_N}^{\otimes N})^{-1/2},\qquad
+ R_e=\sqrt{B_e}L\sqrt{B_e}.
+$$
+By (935.4) and the core identity,
+$$
+ \operatorname{Tr}R_e=\operatorname{Tr}LB_e=\prod_{\ell=1}^Nv(e_\ell),\qquad
+ v(c)=1-p_N,\quad v(i)=p_Nd_i.
+$$
+Thus the number of non-core positions has exactly the binomial law used in $t_r$.
+Every kept block $B_e$ is unchanged, so recomputation gives its original $R_e$ exactly.
+On overflow, the two blocks are $\sum_{e\ {
+m bad}}R_e$ and
+$\sqrt{\sum_{e\ {
+m bad}}B_e}\,L\sqrt{\sum_{e\ {
+m bad}}B_e}$.
+Each is positive of trace exactly $t_r$, so half their trace-norm difference is at most $t_r$.
+Decoding kept symbols to their words and overflow to any fixed word leaves the same good blocks;
+the two remaining positive remainders still have trace $t_r$. This proves both bounds. $\square$
+
+**Corollary 937.4 (Polynomial scales and simultaneous product separation).** Since $Np_N=\lambda$,
+$t_r\le\lambda/(r+1)$, and for $1\le r<N$, $K(r)\le3[N(m_N+1)]^r$.
+Thus $\log K_N/\log[N(m_N+1)]\to\infty$ suffices for vanishing error in both optimized comparisons:
+choose an integer cutoff tending slowly to infinity within the cap, or store all words if they fit.
+When $\log(m_N+1)=O(\log N)$, this and Theorem 937.2 give the exact criterion
+$$
+ \text{optimal error tends to zero}\quad\Longleftrightarrow\quad
+ \frac{\log K_N}{\log N}\longrightarrow\infty
+$$
+for each specified comparison, optimizing the decoder as well in the second.
+For $m_N=N$ and any fixed integer $k\ge2$, take $r_N=\lfloor\sqrt N\rfloor$.
+Storage costs $\exp(O(\sqrt N\log N))\le k^N$ eventually, and its error tends to zero.
+On the very same physical sequence, impose also the fixed-local-$k$ thresholds of §936.2 on $s_N$.
+Every product encoder with per-copy output cap $k$ then has the positive lower bound of §936.1,
+while a collective encoder of total cap $k^N$ succeeds. All thresholds are compatible finite-stage choices.
+For $k=1$, total cap is one and Theorem 937.2 instead gives the positive limit $1-e^{-\lambda/4}$.
+These statements distinguish total memory from the smaller class of products with fixed local memory.
+
+**Scope and sources 937.5.** These are the two stated return comparisons on a physical chart with
+$N\Delta_N\to\lambda\log(4/3)$, and environmental channels fixing the retained system throughout.
+The polynomial-scale criterion is complete in its stated regime; no classification at general relative scales is asserted.
+The spectrum, rank/Ky Fan proof, matching erasure calculation and exact overflow recomputation were checked
+from §935 and the supplied `petz-untagged-collective-probe.txt`; §934's different converse is not required.
+This repo-derived manuscript makes no external-priority, Lean-verification, freezing or official-acceptance claim.
+
+## 追加锚（本行以下为增补区）
