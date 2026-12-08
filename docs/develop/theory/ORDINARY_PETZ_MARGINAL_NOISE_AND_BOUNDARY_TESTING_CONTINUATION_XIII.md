@@ -524,3 +524,183 @@ identifiers locate the earlier asymptotic, transverse-fibre, centralizer and
 return-recomputation results in the Theory repository.
 
 ## 追加锚（本行以下为增补区）
+
+## 943. A commuting-source bridge and a nonresonant symmetric obstruction
+
+Read against Theory `05941498dcb87d2e34c23b376b1ccf51dbe70467`, verified as
+the shared checkout's HEAD. Keep the finite-dimensional, natural-logarithm,
+full-trace-norm conventions of §942. The spectral Jensen method is inherited
+from I §38 and IV §351; the following statements concern its precise scope.
+
+**Theorem 943.1 (Source commutation and supported references).** Let
+$\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+$A=\mathcal E(A)$ a density, and $B\ge0$ a density with
+$B_0=\mathcal E(B)=Q\otimes\tau>0$. Assume
+$\operatorname{supp}A\subseteq\operatorname{supp}B$ and $[A,B_0]=0$.
+Set
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E A,\quad R_0=P\otimes\tau,\quad
+K=\sqrt B B_0^{-1/2},\quad \Phi(X)=K\mathcal E(X)K^*,\\
+x=D(A\Vert R_0),\quad J=\operatorname{Tr}A(\log B_0-\log B),\quad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+R=\sqrt B(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B,\quad e=\|A-R\|_1.
+\end{gathered}
+$$
+The logarithm of $B$ is evaluated on its support. Then $\Phi$ is CPTP,
+$R=\Phi(R_0)$, $\Delta=x+J$, and $x,J\ge0$. Moreover
+$$
+e\le\min\{2,\,2\sqrt{1-e^{-J}}+\sqrt{2x}\}\le\sqrt{6\Delta}.
+\tag{943.1}
+$$
+For every $N\ge1$ and common CPTP map $\Lambda_N$,
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+\le\min\{2,\,2\sqrt{1-e^{-NJ}}+\sqrt{2Nx}\}
+\le\sqrt{6N\Delta}.
+\tag{943.2}
+$$
+The same supported-singular-$B$ extension holds for Theorem 942.1 under its
+alternative hypothesis $[B,B_0]=0$, without requiring $[A,B_0]=0$.
+
+*Proof.* Bimodularity gives
+$\mathcal E(K^*K)=B_0^{-1/2}\mathcal E(B)B_0^{-1/2}=I$, proving trace
+preservation. The conjugation and pinching both act completely positively. Since $R_0$ is pinched,
+$KR_0K^*=R$. Tensor logarithms give
+$D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert R_0)=x$, hence $\Delta=x+J$.
+These factorization and split identities need neither commutation assumption.
+Positivity gives $\operatorname{supp}A\subseteq\operatorname{supp}P\otimes H_E$,
+so $x$ is finite, also for singular $P$.
+
+Choose common eigenvectors $u_i$ of $A,B_0$, with eigenvalues $a_i,b_i$,
+and eigenvectors $v_j$ of $B$, with eigenvalues $\lambda_j$. On nonzero weights put
+$$
+w_{ij}=a_i|\langle u_i,v_j\rangle|^2,\qquad L_{ij}=\lambda_j/b_i.
+$$
+Zero-$a_i$ rows are omitted. Support inclusion makes every $\lambda_j=0$
+weight zero, so all logarithms below have positive arguments. The law satisfies
+$$
+\sum w_{ij}=1,\qquad
+\sum w_{ij}L_{ij}=\operatorname{Tr}(AB_0^{-1}B)
+=\operatorname{Tr}(AB_0^{-1}\mathcal E(B))=1,\qquad
+\sum w_{ij}\log L_{ij}=-J.
+\tag{943.3}
+$$
+Here $AB_0^{-1}$ lies in the pinching's fixed algebra. Thus logarithmic
+Jensen gives $J\ge0$, while exponential Jensen and Cauchy--Schwarz give
+$$
+q:=\operatorname{Tr}AK=\sum w_{ij}\sqrt{L_{ij}}
+\ge e^{-J/2},\qquad q\le1.
+\tag{943.4}
+$$
+Vectorizing $\sqrt A$ and $K\sqrt A$ gives unit purifications of $A$ and
+$\Phi(A)$ with overlap $q$. Therefore
+$\|A-\Phi(A)\|_1\le2\sqrt{1-e^{-J}}$.
+Contraction and Pinsker bound the remaining leg to $\Phi(R_0)$ by $\sqrt{2x}$.
+The triangle inequality and scalar Cauchy--Schwarz prove (943.1).
+The tensor purifications have overlap $q^N$, the Pinsker budget is $Nx$,
+and the ordinary return tensorizes, proving (943.2), including zero loss.
+For $[B,B_0]=0$ instead, use §942's spectral law of
+$T=B_0^{-1/2}BB_0^{-1/2}$; it still has mean one, and support inclusion
+annihilates its zero-eigenvalue weights. The rest of that proof is unchanged.
+$\square$
+
+**Proposition 943.2 (The resonance hypothesis cannot simply be deleted).**
+On two qubits let $0<t<1/4$, $0<\delta<1$, and set
+$$
+\begin{gathered}
+D=\operatorname{diag}(\delta,1),\quad Q=D/(1+\delta),\quad \tau=I_2/2,\quad
+\psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\quad A=P\otimes\tau,\\
+H=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+B=\tfrac12(Q^{1/2}\otimes I)(I+tH\otimes X)(Q^{1/2}\otimes I).
+\end{gathered}
+$$
+Pinch the environment in its computational basis. Then $B>0$ is a density,
+$\mathcal E(B)=B_0=Q\otimes\tau$, and $U=tH\otimes X$ obeys
+$\|U\|<1$, $\mathcal E(U)=0$, $\mathcal E(U^2)=U^2$.
+Both $[B,B_0]$ and $[A,B_0]$ are nonzero. With the actual return and loss,
+there is a sequence of these faithful references for which
+$$
+\Delta=J>0,\qquad e^2/J\longrightarrow6,\qquad
+\frac{1-q^2}{J}\longrightarrow\frac32,
+\qquad q=\operatorname{Re}\operatorname{Tr}A\sqrt B B_0^{-1/2}.
+\tag{943.5}
+$$
+Consequently $e^2\le4\Delta$ and $q\ge e^{-J/2}$ both fail for all
+sufficiently late members of that sequence, although every other symmetric
+hypothesis of Theorem 942.2 holds and the source is a product.
+
+*Proof.* Positivity follows from $t\|H\|<1$; pinching proves normalization
+and the retained marginal $Q$. In the environmental $X$ basis put
+$$
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+\pm t\sqrt\delta&1\pm t\end{pmatrix},\qquad
+K_\pm=\sqrt{M_\pm}D^{-1/2},\qquad v_\pm=K_\pm\psi.
+$$
+The actual source and return are respectively $\frac12(P\oplus P)$ and
+$R=\frac12(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)$.
+Here $x=0$, and cancellation of the common scalar normalization gives exactly
+$$
+J=\langle\psi,[\log D-\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\tag{943.6}
+$$
+Write $a_\pm=1\pm t$, $c_\pm=1-t^2/a_\pm$. The identity
+$\sqrt M=(M+\sqrt{\det M}I)/\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}$
+gives, as $\delta\downarrow0$ at fixed $t$,
+$$
+K_\pm\longrightarrow L_\pm=
+\begin{pmatrix}\sqrt{c_\pm}&0\\\pm t/\sqrt{a_\pm}&\sqrt{a_\pm}\end{pmatrix}.
+\tag{943.7}
+$$
+The small and large eigenvalues of $M_\pm$ are
+$\delta c_\pm+O(\delta^2)$ and $a_\pm+O(\delta)$.
+Their eigenprojections rotate by $O(\sqrt\delta)$, so
+$$
+\log M_\pm-\log D\longrightarrow
+\operatorname{diag}(\log c_\pm,\log a_\pm).
+$$
+The off-diagonal error is $O(\sqrt\delta(1+|\log\delta|))$; the diagonal
+errors are $O(\delta(1+|\log\delta|))$. It follows that
+$$
+J_0(t):=\lim_{\delta\downarrow0}J
+=-\tfrac14\log[(a_+c_+)(a_-c_-)]
+=-\tfrac14\log(1-3t^2+t^4)=\tfrac34t^2+O(t^4).
+\tag{943.8}
+$$
+Also $L_\pm\psi=\psi\pm th+O(t^2)$, where
+$h=(0,3/(2\sqrt2))^T$. For these real vectors,
+$\||\psi\rangle\langle h|+|h\rangle\langle\psi|\|_1=2\|h\|$.
+Thus $e_0(t):=\lim_{\delta\downarrow0}e$ satisfies
+$e_0(t)/t\to3/\sqrt2$ and $e_0(t)^2/t^2\to9/2$.
+The equally weighted squared norms of $v_\pm$ sum to one because $(K_+^*K_++K_-^*K_-)/2=I$.
+The purification overlap is therefore normalized, and its limiting series is
+$$
+q_0(t)=\tfrac14\sum_{s=\pm1}
+\left[\sqrt{1-\frac{t^2}{1+st}}+\sqrt{1+st}
++\frac{st}{\sqrt{1+st}}\right]
+=1-\tfrac9{16}t^2+O(t^4).
+\tag{943.9}
+$$
+Equations (943.8)–(943.9) give
+$1-q_0^2=9t^2/8+O(t^4)$, whereas
+$e^{-J_0/2}=1-3t^2/8+O(t^4)$, proving both strict separations in the limit.
+
+Take the finite diagonal sequence
+$t_n=1/(n+4)$, $\delta_n=t_n^8$, $n\ge1$.
+Uniformly for $0\le t\le1/4$ and small $\delta$, (943.7)'s root error is
+$O(\sqrt\delta)$ and the logarithm error above is
+$O(\sqrt\delta(1+|\log\delta|))$.
+Consequently $e-e_0=O(t_n^4)$, $q-q_0=O(t_n^4)$ and
+$J-J_0=O(t_n^4(1+|\log t_n|))$ on this sequence.
+These are $o(t_n)$, $o(t_n^2)$ and $o(t_n^2)$ in the respective comparisons,
+so (943.5), eventual positive loss and the strict failures follow for actual
+finite faithful references. No entropy is evaluated at $\delta=0$. $\square$
+
+I §38 supplies the product-source spectral moment method. IV §351 supplies a
+fixed-faithful opposite-pure boundary jet, and I §77 and IV §§350, 361 already
+give limiting-six results. Theorem 943.1 allows pinched, correlated sources
+and supported singular references. Proposition 943.2 realizes the failure of
+the two §942 estimates with a product source and a symmetric nonresonant bridge
+on two qubits. The unrestricted rank-two upper bound remains open.
+
+## 追加锚（本行以下为增补区）

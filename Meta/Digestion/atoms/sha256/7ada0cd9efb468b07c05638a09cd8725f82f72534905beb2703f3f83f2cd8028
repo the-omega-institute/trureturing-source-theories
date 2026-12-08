@@ -1,0 +1,7 @@
+## 943. A commuting-source bridge and a nonresonant symmetric obstruction
+
+Read against Theory `05941498dcb87d2e34c23b376b1ccf51dbe70467`, verified as
+the shared checkout's HEAD. Keep the finite-dimensional, natural-logarithm,
+full-trace-norm conventions of §942. The spectral Jensen method is inherited
+from I §38 and IV §351; the following statements concern its precise scope.
+

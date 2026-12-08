@@ -1,0 +1,98 @@
+**Proposition 943.2 (The resonance hypothesis cannot simply be deleted).**
+On two qubits let $0<t<1/4$, $0<\delta<1$, and set
+$$
+\begin{gathered}
+D=\operatorname{diag}(\delta,1),\quad Q=D/(1+\delta),\quad \tau=I_2/2,\quad
+\psi=(1,1)^T/\sqrt2,\quad P=|\psi\rangle\langle\psi|,\quad A=P\otimes\tau,\\
+H=\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad X=\sigma_x,\quad
+B=\tfrac12(Q^{1/2}\otimes I)(I+tH\otimes X)(Q^{1/2}\otimes I).
+\end{gathered}
+$$
+Pinch the environment in its computational basis. Then $B>0$ is a density,
+$\mathcal E(B)=B_0=Q\otimes\tau$, and $U=tH\otimes X$ obeys
+$\|U\|<1$, $\mathcal E(U)=0$, $\mathcal E(U^2)=U^2$.
+Both $[B,B_0]$ and $[A,B_0]$ are nonzero. With the actual return and loss,
+there is a sequence of these faithful references for which
+$$
+\Delta=J>0,\qquad e^2/J\longrightarrow6,\qquad
+\frac{1-q^2}{J}\longrightarrow\frac32,
+\qquad q=\operatorname{Re}\operatorname{Tr}A\sqrt B B_0^{-1/2}.
+\tag{943.5}
+$$
+Consequently $e^2\le4\Delta$ and $q\ge e^{-J/2}$ both fail for all
+sufficiently late members of that sequence, although every other symmetric
+hypothesis of Theorem 942.2 holds and the source is a product.
+
+*Proof.* Positivity follows from $t\|H\|<1$; pinching proves normalization
+and the retained marginal $Q$. In the environmental $X$ basis put
+$$
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+\pm t\sqrt\delta&1\pm t\end{pmatrix},\qquad
+K_\pm=\sqrt{M_\pm}D^{-1/2},\qquad v_\pm=K_\pm\psi.
+$$
+The actual source and return are respectively $\frac12(P\oplus P)$ and
+$R=\frac12(|v_+\rangle\langle v_+|\oplus|v_-\rangle\langle v_-|)$.
+Here $x=0$, and cancellation of the common scalar normalization gives exactly
+$$
+J=\langle\psi,[\log D-\tfrac12(\log M_++\log M_-)]\psi\rangle.
+\tag{943.6}
+$$
+Write $a_\pm=1\pm t$, $c_\pm=1-t^2/a_\pm$. The identity
+$\sqrt M=(M+\sqrt{\det M}I)/\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}$
+gives, as $\delta\downarrow0$ at fixed $t$,
+$$
+K_\pm\longrightarrow L_\pm=
+\begin{pmatrix}\sqrt{c_\pm}&0\\\pm t/\sqrt{a_\pm}&\sqrt{a_\pm}\end{pmatrix}.
+\tag{943.7}
+$$
+The small and large eigenvalues of $M_\pm$ are
+$\delta c_\pm+O(\delta^2)$ and $a_\pm+O(\delta)$.
+Their eigenprojections rotate by $O(\sqrt\delta)$, so
+$$
+\log M_\pm-\log D\longrightarrow
+\operatorname{diag}(\log c_\pm,\log a_\pm).
+$$
+The off-diagonal error is $O(\sqrt\delta(1+|\log\delta|))$; the diagonal
+errors are $O(\delta(1+|\log\delta|))$. It follows that
+$$
+J_0(t):=\lim_{\delta\downarrow0}J
+=-\tfrac14\log[(a_+c_+)(a_-c_-)]
+=-\tfrac14\log(1-3t^2+t^4)=\tfrac34t^2+O(t^4).
+\tag{943.8}
+$$
+Also $L_\pm\psi=\psi\pm th+O(t^2)$, where
+$h=(0,3/(2\sqrt2))^T$. For these real vectors,
+$\||\psi\rangle\langle h|+|h\rangle\langle\psi|\|_1=2\|h\|$.
+Thus $e_0(t):=\lim_{\delta\downarrow0}e$ satisfies
+$e_0(t)/t\to3/\sqrt2$ and $e_0(t)^2/t^2\to9/2$.
+The equally weighted squared norms of $v_\pm$ sum to one because $(K_+^*K_++K_-^*K_-)/2=I$.
+The purification overlap is therefore normalized, and its limiting series is
+$$
+q_0(t)=\tfrac14\sum_{s=\pm1}
+\left[\sqrt{1-\frac{t^2}{1+st}}+\sqrt{1+st}
++\frac{st}{\sqrt{1+st}}\right]
+=1-\tfrac9{16}t^2+O(t^4).
+\tag{943.9}
+$$
+Equations (943.8)–(943.9) give
+$1-q_0^2=9t^2/8+O(t^4)$, whereas
+$e^{-J_0/2}=1-3t^2/8+O(t^4)$, proving both strict separations in the limit.
+
+Take the finite diagonal sequence
+$t_n=1/(n+4)$, $\delta_n=t_n^8$, $n\ge1$.
+Uniformly for $0\le t\le1/4$ and small $\delta$, (943.7)'s root error is
+$O(\sqrt\delta)$ and the logarithm error above is
+$O(\sqrt\delta(1+|\log\delta|))$.
+Consequently $e-e_0=O(t_n^4)$, $q-q_0=O(t_n^4)$ and
+$J-J_0=O(t_n^4(1+|\log t_n|))$ on this sequence.
+These are $o(t_n)$, $o(t_n^2)$ and $o(t_n^2)$ in the respective comparisons,
+so (943.5), eventual positive loss and the strict failures follow for actual
+finite faithful references. No entropy is evaluated at $\delta=0$. $\square$
+
+I §38 supplies the product-source spectral moment method. IV §351 supplies a
+fixed-faithful opposite-pure boundary jet, and I §77 and IV §§350, 361 already
+give limiting-six results. Theorem 943.1 allows pinched, correlated sources
+and supported singular references. Proposition 943.2 realizes the failure of
+the two §942 estimates with a product source and a symmetric nonresonant bridge
+on two qubits. The unrestricted rank-two upper bound remains open.
+

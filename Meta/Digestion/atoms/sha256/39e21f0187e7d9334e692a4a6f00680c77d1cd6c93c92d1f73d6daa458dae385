@@ -1,0 +1,73 @@
+**Theorem 943.1 (Source commutation and supported references).** Let
+$\mathcal E=\mathrm{id}_H\otimes\mathcal E_E$ be an environmental pinching,
+$A=\mathcal E(A)$ a density, and $B\ge0$ a density with
+$B_0=\mathcal E(B)=Q\otimes\tau>0$. Assume
+$\operatorname{supp}A\subseteq\operatorname{supp}B$ and $[A,B_0]=0$.
+Set
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E A,\quad R_0=P\otimes\tau,\quad
+K=\sqrt B B_0^{-1/2},\quad \Phi(X)=K\mathcal E(X)K^*,\\
+x=D(A\Vert R_0),\quad J=\operatorname{Tr}A(\log B_0-\log B),\quad
+\Delta=D(A\Vert B)-D(P\Vert Q),\\
+R=\sqrt B(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt B,\quad e=\|A-R\|_1.
+\end{gathered}
+$$
+The logarithm of $B$ is evaluated on its support. Then $\Phi$ is CPTP,
+$R=\Phi(R_0)$, $\Delta=x+J$, and $x,J\ge0$. Moreover
+$$
+e\le\min\{2,\,2\sqrt{1-e^{-J}}+\sqrt{2x}\}\le\sqrt{6\Delta}.
+\tag{943.1}
+$$
+For every $N\ge1$ and common CPTP map $\Lambda_N$,
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+\le\min\{2,\,2\sqrt{1-e^{-NJ}}+\sqrt{2Nx}\}
+\le\sqrt{6N\Delta}.
+\tag{943.2}
+$$
+The same supported-singular-$B$ extension holds for Theorem 942.1 under its
+alternative hypothesis $[B,B_0]=0$, without requiring $[A,B_0]=0$.
+
+*Proof.* Bimodularity gives
+$\mathcal E(K^*K)=B_0^{-1/2}\mathcal E(B)B_0^{-1/2}=I$, proving trace
+preservation. The conjugation and pinching both act completely positively. Since $R_0$ is pinched,
+$KR_0K^*=R$. Tensor logarithms give
+$D(A\Vert B_0)-D(P\Vert Q)=D(A\Vert R_0)=x$, hence $\Delta=x+J$.
+These factorization and split identities need neither commutation assumption.
+Positivity gives $\operatorname{supp}A\subseteq\operatorname{supp}P\otimes H_E$,
+so $x$ is finite, also for singular $P$.
+
+Choose common eigenvectors $u_i$ of $A,B_0$, with eigenvalues $a_i,b_i$,
+and eigenvectors $v_j$ of $B$, with eigenvalues $\lambda_j$. On nonzero weights put
+$$
+w_{ij}=a_i|\langle u_i,v_j\rangle|^2,\qquad L_{ij}=\lambda_j/b_i.
+$$
+Zero-$a_i$ rows are omitted. Support inclusion makes every $\lambda_j=0$
+weight zero, so all logarithms below have positive arguments. The law satisfies
+$$
+\sum w_{ij}=1,\qquad
+\sum w_{ij}L_{ij}=\operatorname{Tr}(AB_0^{-1}B)
+=\operatorname{Tr}(AB_0^{-1}\mathcal E(B))=1,\qquad
+\sum w_{ij}\log L_{ij}=-J.
+\tag{943.3}
+$$
+Here $AB_0^{-1}$ lies in the pinching's fixed algebra. Thus logarithmic
+Jensen gives $J\ge0$, while exponential Jensen and Cauchy--Schwarz give
+$$
+q:=\operatorname{Tr}AK=\sum w_{ij}\sqrt{L_{ij}}
+\ge e^{-J/2},\qquad q\le1.
+\tag{943.4}
+$$
+Vectorizing $\sqrt A$ and $K\sqrt A$ gives unit purifications of $A$ and
+$\Phi(A)$ with overlap $q$. Therefore
+$\|A-\Phi(A)\|_1\le2\sqrt{1-e^{-J}}$.
+Contraction and Pinsker bound the remaining leg to $\Phi(R_0)$ by $\sqrt{2x}$.
+The triangle inequality and scalar Cauchy--Schwarz prove (943.1).
+The tensor purifications have overlap $q^N$, the Pinsker budget is $Nx$,
+and the ordinary return tensorizes, proving (943.2), including zero loss.
+For $[B,B_0]=0$ instead, use §942's spectral law of
+$T=B_0^{-1/2}BB_0^{-1/2}$; it still has mean one, and support inclusion
+annihilates its zero-eigenvalue weights. The rest of that proof is unchanged.
+$\square$
+
