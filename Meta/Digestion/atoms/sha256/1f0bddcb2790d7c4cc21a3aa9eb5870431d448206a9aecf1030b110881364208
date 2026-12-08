@@ -1,0 +1,117 @@
+**Lemma 946.3 (Uniform displacement of the physical row).** For $p>0$ put
+$$
+\begin{gathered}
+\ell_p(d)=\frac1{\sqrt d(p+\sqrt d)},\qquad
+\mathcal L_p(f)=\frac p\pi\int_0^\infty
+                  \frac{f(s)}{\sqrt s(s+p^2)}\,ds,\\
+E_p(f)=\int_0^\infty\frac{|f(s)|^2}{s+p^2}\,ds.
+\end{gathered}
+\tag{946.19}
+$$
+Thus $\mathcal L_p(f_d)=\ell_p(d)$, including the confluent coordinates
+obtained by differentiating in $d$. For every compact interval
+$J\subset(0,\infty)$ define
+$$
+B_3(J)=\sup_{p\in J,\ b,c>0}
+ \|\partial_p\mathcal L_p\|_{(V(b,c),E_1)^*}<\infty.
+\tag{946.20}
+$$
+For $0\le\eta<1$ let
+$$
+\begin{gathered}
+J_\eta=[\sqrt{1-\eta},\sqrt{1+\eta}],\\
+L_3(\eta)=\max_{p\in J_\eta}\max(1,p^2)
+ \left[\sqrt{K_3}+B_3(J_\eta)|p-1|\right]^2.
+\end{gathered}
+\tag{946.21}
+$$
+This is finite, $L_3(0)=K_3$, and $L_3(\eta)=K_3+O(\eta)$ as
+$\eta\downarrow0$, with an absolute but unevaluated constant.
+For $f\in V(b,c)$ and $p\in J_\eta$,
+$$
+|\mathcal L_p(f)|^2\le L_3(\eta) E_p(f).
+\tag{946.22}
+$$
+
+*Proof.* Finiteness of (946.20) requires uniform control of the
+functional derivatives at collapsing and confluent spectra; continuity
+of a nonconfluent inverse Gram alone would not suffice. Use the bases in
+Theorem 946.2, whose normalized Grams are uniformly nondegenerate in
+each limiting regime. Their functional and derivative coordinates have
+the following uniform limits for $p\in J$.
+
+For one small pole,
+$$
+\sqrt d\,\ell_p(d)=\frac1{p+\sqrt d}\to\frac1p,\qquad
+\sqrt d\,\partial_p\ell_p(d)
+ =-\frac1{(p+\sqrt d)^2}\to-\frac1{p^2}.
+\tag{946.23}
+$$
+For comparable small poles in (946.12), write $x=\sqrt c$ and
+$y=\sqrt{b/c}$. The exact cancellation-free formula is
+$$
+\mathcal L_p(w)
+ =\frac{p+x(1+y)}{y(1+y)(p+xy)(p+x)}
+ \longrightarrow\frac1{p\,y(1+y)}.
+\tag{946.24}
+$$
+This formula and its $p$ derivative converge uniformly when $y$ is
+bounded away from zero, including $y=1$; the derivative limit is
+$-1/[p^2y(1+y)]$. If $y\to0$, (946.23) in the decoupled basis
+(946.13) applies instead. Finite-pole coordinates and their derivatives
+are smooth on compact positive sets, including the divided-difference
+basis (946.14).
+
+For a single large pole,
+$$
+d\ell_p(d)=\frac{\sqrt d}{p+\sqrt d},\qquad
+d\partial_p\ell_p(d)=-\frac{\sqrt d}{(p+\sqrt d)^2};
+\tag{946.25}
+$$
+both vanish after division by $\sqrt{\log d}$. For the uniform two-large
+contrast in (946.16), write $x=\sqrt c\ge y=\sqrt b$. Exactly,
+$$
+\begin{aligned}
+\mathcal L_p(w)&=\frac{cp}{(x+y)(p+x)(p+y)},\\
+\partial_p\mathcal L_p(w)
+ &=\frac{c(xy-p^2)}{(x+y)(p+x)^2(p+y)^2}.
+\end{aligned}
+\tag{946.26}
+$$
+If $M=\max J$ and $b\ge1$, then
+$|\mathcal L_p(w)|\le M/\sqrt b$ and
+$|\partial_p\mathcal L_p(w)|\le(1+2M)/\sqrt b$.
+For example differentiating the product in the first line bounds the
+second by
+$$
+\frac{c}{(x+y)(p+x)(p+y)}
+ \left(1+\frac p{p+x}+\frac p{p+y}\right)
+ \le\frac{1+2M}{y}.
+$$
+Together with the norm lower bound (946.17), these estimates remain
+uniform when $c/b\to1$ or $c/b\to\infty$. The mixed small-large regime
+uses (946.15), (946.23) and (946.25). On compact positive parameter
+sets, differentiating (946.19) in the polynomial basis (946.4) gives
+continuous coordinates and a positive definite Gram, uniformly in
+$p\in J$. The same subsequence argument as in Theorem 946.2 therefore
+bounds the derivative dual norms globally. It also bounds the
+undifferentiated functionals. This proves (946.20).
+
+For $J$ containing $1$, the fundamental theorem of calculus in the
+finite-dimensional dual space gives
+$$
+\|\mathcal L_p\|_{E_1^*}
+ \le\sqrt{K_3}+B_3(J)|p-1|.
+\tag{946.27}
+$$
+Pointwise $E_p(f)\ge E_1(f)/\max(1,p^2)$, proving (946.22).
+For $0\le\eta\le3/4$, the fixed interval $J=[1/2,3/2]$ contains
+$J_\eta$ and $|p-1|\le\eta$. In particular
+$$
+K_3\le L_3(\eta)
+ \le(1+\eta)[\sqrt{K_3}+B_3([1/2,3/2])\eta]^2,
+\tag{946.28}
+$$
+which proves the asserted expansion. These formulas do not evaluate
+$B_3$ or $K_3$ numerically. $\square$
+

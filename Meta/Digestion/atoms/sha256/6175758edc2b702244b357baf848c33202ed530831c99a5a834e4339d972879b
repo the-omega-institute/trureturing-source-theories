@@ -1,0 +1,113 @@
+**Theorem 946.4 (Uniform finite-loss estimate for arbitrary three-pole spectra).**
+Let $P$ be any retained density, including a singular one, and $Q>0$ a
+retained density with at most three distinct eigenvalues, with arbitrary
+multiplicities. For an environment of dimension $m\ge1$ set
+$$
+\begin{gathered}
+A=P\otimes I_E/m,\qquad D=Q\otimes I_E/m,\qquad H_B=B-D,\\
+\operatorname{Tr}_E B=Q,\qquad
+\eta=\|D^{-1/2}H_BD^{-1/2}\|_{\mathrm{op}}<1.
+\end{gathered}
+\tag{946.29}
+$$
+Here $B$ is a joint density, with arbitrary coherence. Define the actual
+ordinary partial-trace Petz return and actual loss by
+$$
+\begin{gathered}
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad e=\|A-R\|_1,\\
+M_0=\sqrt A,\qquad M_1=\sqrt B D^{-1/2}\sqrt A,\qquad
+ a^2=\|M_1-M_0\|_2^2.
+\end{gathered}
+\tag{946.30}
+$$
+Then
+$$
+a^2\le L_3(\eta)\Delta,\qquad
+e^2\le4L_3(\eta)\Delta
+       =[4K_3+O(\eta)]\Delta\quad(\eta\downarrow0).
+\tag{946.31}
+$$
+The last equality describes the bounding coefficient. The estimate is
+uniform in all dimensions, multiplicities, $P,B$, and the spectral floor
+of $Q$. At zero loss the return is exact. No commutation, pinching or
+classical-flag assumption is needed.
+
+*Proof.* The actual retained marginal ensures $R$ is a density and
+$$
+M_0M_0^*=A,\quad M_1M_1^*=R,\quad
+\|M_0\|_2=\|M_1\|_2=1.
+\tag{946.32}
+$$
+The right-factor order $D^{-1/2}\sqrt A$ is retained even when $P,Q$
+do not commute. Product logarithms give
+$\Delta=\operatorname{Tr}A(\log D-\log B)$, also for singular $P$.
+With $G_D(s)=(D+sI)^{-1}$ and $G_B(s)=(B+sI)^{-1}$, the exact second
+resolvent identity and the marginal cancel the linear term:
+$$
+\begin{gathered}
+G_B-G_D=-G_DH_BG_D+G_DH_BG_BH_BG_D,\\
+\operatorname{Tr}A G_DH_BG_D
+ =\tfrac1m\operatorname{Tr}_H[g_sPg_s\operatorname{Tr}_E H_B]=0,
+ \qquad g_s=(Q/m+sI_H)^{-1},\\
+\Delta=\int_0^\infty
+ \operatorname{Tr}A G_DH_BG_BH_BG_D\,ds\ge0.
+\end{gathered}
+\tag{946.33}
+$$
+This is the actual finite loss, not its Hessian. Positivity and finite
+spectral floors at each tuple justify the integral; no uniform lower
+spectral floor is used.
+
+Let $\Pi_j$ be the spectral projections of $D$, with distinct eigenvalues
+$d_j$, and choose an independent eigenbasis $v_\ell$ of $B$, with
+$\lambda_\ell>0$. Write
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$.
+For each $u=\psi_\alpha\otimes e_k$ set
+$z_j=\langle v_\ell,H_B\Pi_j u\rangle$. These coefficients collect the
+whole multiplicity of each pole and all coherences. The mixed Sylvester
+equation for $S=\sqrt B-\sqrt D$ gives
+$$
+\sqrt B S+S\sqrt D=H_B,\qquad
+\langle v_\ell,S\Pi_j u\rangle
+ =\frac{z_j}{\sqrt{\lambda_\ell}+\sqrt{d_j}}.
+$$
+Consequently the exact row formulas are
+$$
+\begin{aligned}
+a^2&=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \left|\sum_j\frac{z_j}{\sqrt{d_j}(\sqrt{\lambda_\ell}+\sqrt{d_j})}\right|^2,\\
+\Delta&=\sum_{\alpha,k,\ell}\frac{p_\alpha}{m}
+ \int_0^\infty\frac1{s+\lambda_\ell}
+                \left|\sum_j\frac{z_j}{s+d_j}\right|^2ds.
+\end{aligned}
+\tag{946.34}
+$$
+The order bounds $(1-\eta)D\le B\le(1+\eta)D$ pair each increasingly
+ordered $\lambda_\ell$, by min--max and with multiplicity, with an input
+pole $a$ satisfying $(1-\eta)a\le\lambda_\ell\le(1+\eta)a$.
+Scale all input poles and $s$ by $a$ and put
+$p=\sqrt{\lambda_\ell/a}\in J_\eta$. One input pole is now one.
+Both the squared functional and energy acquire the same factor $a^{-2}$.
+Lemma 946.3 thus compares every actual row in (946.34). With fewer
+than three poles, embed the span into a three-pole space with zero extra
+coefficients. Summing proves the bound for $a^2$.
+Finally Schatten Hölder in
+$R-A=(M_1-M_0)M_1^*+M_0(M_1-M_0)^*$ gives $e\le2a$ and proves
+(946.31), including its zero-loss assertion. $\square$
+
+The normalized-purification consequence of §944.5 applies with
+$L_3(\eta)$: if $c=\operatorname{Tr}(M_0^*M_1)$, then
+$\operatorname{Re}c=1-a^2/2$, and with
+$\gamma=\max\{0,1-L_3(\eta)\Delta/2\}$, for every $N\ge1$ and common
+CPTP map $\Lambda_N$,
+$$
+\|\Lambda_N(A^{\otimes N})-\Lambda_N(R^{\otimes N})\|_1
+ \le2\sqrt{1-\gamma^{2N}}
+ \le\min\{2,2\sqrt{N L_3(\eta)\Delta}\}.
+\tag{946.35}
+$$
+The tensor argument uses $|c|^N$, not $\operatorname{Re}(c^N)$.
+The sharpness assertion below concerns the one-copy quotient; (946.35)
+does not supply tensor sharpness at nonvanishing total loss.
+
