@@ -1,0 +1,40 @@
+## 454. All-temperature transverse curvature from a positive weighted primitive
+
+This append extends §453 at Theory commit `e3feb77e5f65f068eb29814ec1868886c777dcd0`, removing $\cosh M\le2$
+while preserving all earlier bytes and their original scope. The original full conjecture,
+signed-spin model, physical functionals and sharp coefficient belong to Jinsong Wu,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1).
+
+Use ordinary trace, natural logarithms, real exponents and the exact mass-corrected deficit
+$\mathcal E_p,\mathcal U,\Phi=\mathcal E_p-\alpha\mathcal U$ in (453.2). Throughout,
+
+$$
+\begin{gathered}
+1<p<\infty,\quad p'=p/(p-1),\quad L,M>0,\quad t=e^L,\quad v=e^M,\quad
+h=|2/p-1|<1,\quad a=1-h,\quad d=1+h,\quad A=ad,\quad c=2/A,\\
+\beta=2\max(L,M),\qquad
+\alpha=\alpha_p^*(\beta)=\frac{pp'}{\beta}
+\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\\
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\quad D=d_{2L}\otimes d_{2M},\quad
+e=|0\rangle\langle1|,\quad J_1=e\otimes I,\quad
+J_2=\operatorname{diag}(1,\varepsilon)\otimes e,\quad \varepsilon\in\{-1,1\}.
+\end{gathered}\tag{454.1}
+$$
+
+Thus the powers $r,s$ in (453.2) are $d,a$; the actual inverse temperatures are $2L,2M$.
+The sign $\varepsilon=-1$ remains literal CAR. For every $\delta>0$ and independent $w_0,w_1\in\mathbb C$, retain (453.3)–(453.4):
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,t\delta,t),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R_w=|w_0|^2+|w_1|^2,\quad N=(1+t^2)(1+\delta^2),\quad N_w=N+2R_w,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w,\\
+m_w=N/N_w,\qquad \tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}\tag{454.2}
+$$
+
+For $\sqrt{R_w}<\min(\delta,1)$ the root is positive. Here $\tau_\delta$ is the suffix obtained
+by the physical weighted root compression (453.4), with mass $m_w$, not an assumed marginal.
+

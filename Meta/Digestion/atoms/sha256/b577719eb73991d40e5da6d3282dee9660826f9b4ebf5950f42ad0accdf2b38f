@@ -1,0 +1,59 @@
+**Corollary 454.2 (finite local excess and the Gibbs neighborhood at every finite temperature).**
+For each fixed $p,L,M,\delta$ in (454.1)–(454.2), there exists
+$0<\epsilon<\min(\delta,1)/2$ such that $\Delta_p(\rho_{\delta,w})\ge0$ for
+$R_w<\epsilon^2$, with equality exactly when $\delta=v^{-1}$ and $w=0$.
+Here $\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha D_{\rm rel}(\rho\Vert D)$.
+If $\lambda=\lambda_{\min}(\mathbf Q)>0$, the sharper physical compression comparison is
+
+$$
+\Delta_p(\rho_{\delta,w})\ge m_w\Delta_p^W(\tau_\delta)
++\frac{\lambda R_w}{2N_w}>m_w\Delta_p^W(\tau_\delta)\qquad(0<R_w<\epsilon^2),
+\tag{454.13}
+$$
+
+where $\Delta_p^W$ uses the literal one-mode jump $e$, actual bias $2M$ and the same
+coefficient $\alpha$. At each fixed $p,L,M$, a full neighborhood of faithful densities
+around $D$ also has nonnegative deficit, strictly positive away from $D$.
+
+*Proof.* The weighted compression (453.4) and homogeneity give the exact identity
+
+$$
+N_w[\Delta_p(\rho_{\delta,w})-m_w\Delta_p^W(\tau_\delta)]
+=\Phi(B_\delta+H(w))-\Phi(B_\delta),\qquad
+\Phi(B_\delta)=N\Delta_p^W(\tau_\delta).
+\tag{454.14}
+$$
+
+The quartic remainder proves (454.13). Wu v1 Theorem 3.1, coefficient ordering and the
+strict one-mode equality criterion in [Continuation III, (153.3)](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#153-true-cold-marginals-after-the-parity-interpolation)
+give $\Delta_p^W(\tau_\delta)\ge0$, with equality exactly at $\delta=v^{-1}$.
+This proves the assertion at every positive definite base, including $w=0$.
+
+For the remaining Gibbs base, check all hypotheses of the existing
+[Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes).
+Take $n=2$, its finite cap bound $B=\beta=2\max(L,M)$, exponent interval $s_-=s_+=p$,
+and actual biases $\beta_1=2L,\beta_2=2M\in[0,\beta]$. For any faithful density near $D$, set
+
+$$
+X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)},\quad c_\rho=\operatorname{Tr}(DX_\rho)>0,
+\quad C=\operatorname{diag}(1,1,1,\varepsilon),\quad Y_\rho=CX_\rho C/c_\rho.
+\tag{454.15}
+$$
+
+Then $Y_\rho>0$, $\operatorname{Tr}(DY_\rho)=1$, and $\|Y_\rho-I\|_{\rm op}\to0$ as $\rho\to D$.
+The conjugation (15.2) transports the literal signed jumps to that theorem's original Wick
+frame; $C$ commutes with $D$. Its coefficient is $A_p(\beta)=\alpha$, and its exact deficit
+(15.3) at $Y_\rho$ is $c_\rho^{-p}\Delta_p(\rho)$, because the sandwiched $p$th power is
+$c_\rho^{-p}C\rho C$. Thus Theorem 15.1 supplies a finite neighborhood and strictness
+unless $Y_\rho=I$, equivalently $\rho=D$ after trace normalization. At $\delta=v^{-1}$,
+$\rho_{\delta,w}\to D$; a nonzero $w$ gives a nondiagonal positive root and cannot give $D$.
+The Gibbs deficit itself is zero. This also proves the stated full Gibbs neighborhood. $\square$
+
+The positive-primitive extension and determinant argument are repo-derived from the owner proof
+`wu-global-cold-integrated-proof.txt`; §453 supplies the physical expansion and Theorem 15.1 the finite Gibbs input.
+GPT Pro independently checked the primitive comparison and the determinant identities. Wu retains authorship of the original full conjecture.
+The transverse result covers all $p>1$, $L,M>0$, either physical sign, both complex coherences and every faithful diagonal suffix ratio,
+with the exact rate above. Global finite amplitudes, curvature in other directions and the universal all-mode, all-sign,
+all-observable inequality (3.54) with $1\le\mu_j^4\le e^\beta$ and coefficient (3.55), hence the unrestricted exact-time
+Conjecture 3.14, remain outstanding here. No radius uniform at unbounded temperatures is claimed.
+
