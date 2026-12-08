@@ -1,0 +1,139 @@
+**Corollary 445.3 (actual reduced low weight and entropy relative to the true Gibbs entropy).**
+Under Theorem 445.2, the actual $\sigma=\rho_F$ has an eventually simple
+top eigenvalue. Put $z=1-\lambda_{\max}(\sigma)$,
+$Q=\sum_{j\in F}q_j$, and
+$z_F=1-\lambda_{\max}(D_F)=1-\prod_{j\in F}(1+q_j)^{-1}$. Then
+
+$$
+z=Q+o(\sqrt{ab})=z_F+o(\sqrt{ab}),\qquad
+S(\sigma)=S(D_F)+o(\beta\sqrt{ab}).
+\tag{445.35}
+$$
+
+The reference entropy in this statement is the exact value
+
+$$
+S(D_F)=\sum_{j\in F}
+ \left[\frac{t_jq_j}{1+q_j}+\log(1+q_j)\right].
+\tag{445.36}
+$$
+
+**Proof.** Use the empty-prefix rerun on $\sigma$ from the theorem.
+Its actual spectral split is $\sigma_H=(1-z)P$, $\sigma_L=M$,
+with $z=O(b)$, $D=1$ and $h=L=0$. The active pinching ranges are now
+one dimensional; their masses are the actual compressions $\ell_j$.
+Equation (445.33) gives
+
+$$
+\ell_0=z-\sum_{j\in\mathcal C}\ell_j=o(a),\quad
+\sum_{j\in\mathcal C}\Phi_\theta(\ell_j,q_j)=o(a),\quad
+L_{\rm pin}=o(\beta a).
+\tag{445.37}
+$$
+
+The density-affinity terms vanish on these one-dimensional ranges, but
+the compression defects must still be retained in deriving (445.37).
+The elementary derivative bound, including its continuous zero cases, is
+
+$$
+\Phi_\theta(x,y)\ge\theta(1-\theta)
+ \frac{(x-y)^2}{\max(x,y)}.
+$$
+
+Cauchy–Schwarz therefore gives both the unweighted and temperature-weighted
+estimates without dividing by any block mass:
+
+$$
+\begin{aligned}
+\sum_{j\in\mathcal C}|\ell_j-q_j|
+ &\le\left[C(z+Q)\sum_{j\in\mathcal C}
+                \Phi_\theta(\ell_j,q_j)\right]^{1/2}
+ =o(\sqrt{ab}),\\
+\left|\sum_{j\in\mathcal C}t_j(\ell_j-q_j)\right|
+ &\le\beta\sum_{j\in\mathcal C}|\ell_j-q_j|
+ =o(\beta\sqrt{ab}).
+\end{aligned}
+\tag{445.38}
+$$
+
+Since $\sum_{F\setminus\mathcal C}q_j=O(a/\beta)=o(a)$ and
+$a\le\sqrt{ab}$, (445.37)–(445.38) prove $z=Q+o(\sqrt{ab})$.
+Also $z_F=Q+O(b^2)$, and (445.19) proves the comparison to $z_F$.
+
+For entropy one must preserve more than the rough $O(b)$ error from
+(444.37). Let $M_0=\Pi_0M\Pi_0$, of trace $\ell_0$, and use
+$S(M_0)=-\operatorname{Tr}M_0\log M_0$ without normalization.
+The exact pinching identity, spectral orthogonality and the scalar
+identity defining $f$ give
+
+$$
+\begin{aligned}
+S(\sigma)
+&=-(1-z)\log(1-z)
+ +\sum_{j\in\mathcal C}\ell_j\log(1/\ell_j)
+ +S(M_0)-L_{\rm pin}\\
+&=\sum_{j\in\mathcal C}
+ [t_j\ell_j+q_j-q_jf(\ell_j/q_j)]
+ +\ell_0+S(M_0)-L_{\rm pin}+O(b^2).
+\end{aligned}
+\tag{445.39}
+$$
+
+Indeed $-(1-z)\log(1-z)=z+O(z^2)$ and
+$q_j-q_jf(\ell_j/q_j)=\ell_j-\ell_j\log(\ell_j/q_j)$.
+This is the same high-mass normalization retained in (445.27).
+By (445.28), $\ell_j\le Cb$, $q_j\ge a/(2\beta)$ and (445.37),
+
+$$
+\sum_{j\in\mathcal C}q_jf(\ell_j/q_j)
+ \le C[1+\log(C\beta R)]\sum_{j\in\mathcal C}
+                   \Phi_\theta(\ell_j,q_j)
+ =o(\beta a).
+\tag{445.40}
+$$
+
+In fixed dimension $d_F$, for sufficiently large $\beta$,
+$0\le S(M_0)\le\ell_0\log(d_F/\ell_0)$.
+Writing $\ell_0=au$, $u\to0$, and using $\log(1/a)=O(\beta)$ gives
+$\ell_0+S(M_0)=o(\beta a)$, including $\ell_0=0$ by continuity.
+The pinching loss is $o(\beta a)$ by (445.37).
+The exact Gibbs formula (445.36) satisfies
+
+$$
+S(D_F)=\sum_{j\in F}(t_jq_j+q_j)+O((1+\beta)b^2).
+\tag{445.41}
+$$
+
+This remainder is $o(\beta a)$ by (445.19), and nonactive Gibbs terms
+sum to $O(a)=o(\beta a)$. Subtract (445.41) from (445.39) and use
+(445.38)–(445.40), together with $\beta a\le\beta\sqrt{ab}$.
+This proves the true entropy comparison in (445.35). $\square$
+
+The rough identity $S(\sigma)-\sum_Ft_jq_j
+=\log(1/b)(z-Q)+O(b)$ remains valid in finite dimension, but in the
+present band $b/(\beta\sqrt{ab})=\sqrt R/\beta$ need not tend to zero.
+Thus replacing $S(D_F)$ by $\sum_Ft_jq_j$ in (445.35) is not justified.
+For the exact Gibbs family itself the omitted positive term
+$\sum_Fq_j$ can already exceed the claimed error scale. At Gibbs every
+literal signed energy and $\Delta$ are exactly zero, which also checks
+(445.14), (445.21) and the reset normalization directly.
+
+The logarithm in Lemma 445.1 is necessary in order, even with a fixed
+reference of rank one on each block. For computational dephasing of
+$M=|\psi\rangle\langle\psi|$,
+$\psi=\sqrt{1-v}|0\rangle+\sqrt v|1\rangle$, take $\Pi_0=0$,
+$D_j=1$ and $u_j=m_j$. Scalar and density-affinity debts vanish, and
+for the selected exponent
+
+$$
+\sum_j\mathcal C_{j,r}
+=1-(1-v)^{1+s}-v^{1+s}\sim(1+s)v,
+\qquad D(M\Vert\mathcal PM)=h_2(v)\sim v\log(1/v).
+$$
+
+Retaining both original powers instead gives total compression debt
+asymptotic to $3v$, with the same logarithmic necessity. This is an
+abstract modulus witness; it does not claim optimality of the physical
+band constant $\kappa_*$. The full finite-temperature signed Wu positivity
+problem and associated time condition remain open.
+

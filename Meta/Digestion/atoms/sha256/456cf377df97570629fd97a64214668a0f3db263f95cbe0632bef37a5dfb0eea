@@ -1,0 +1,16 @@
+## 445. Affinity, Holevo pinching, and a fixed linear extension below the critical slope
+
+This append reads VI §443 and VII §444 at Theory revision
+`401f768e02f0efc2d8e9cce8f4e2f06bde0dee94`. It preserves their physical
+normalization, literal exchange signs, actual cap and independent slow-prefix
+condition. The functional and sharp coefficient remain those attributed there
+to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, Remark 3.15, (3.54)–(3.55),
+[arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1).
+The extension proved here is repo-derived from those sections and the supplied
+`wu-affinity-pinching.txt`; it does not assert a new literature search or Lean
+verification. The additional ingredients are finite-dimensional Schatten
+Hölder, operator monotonicity of powers in $[0,1]$, and data processing for
+Holevo information. Their applications, including the normalization and
+singular cases, are given below.
+
