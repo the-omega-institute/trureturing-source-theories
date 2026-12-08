@@ -2512,3 +2512,658 @@ amplitudes, row energy and support regularization of §980.
 The arguments use the exact amplitudes and the finite physical states. The collective spectral calculation was checked independently.
 
 ## 追加锚（本行以下为增补区）
+
+## 982. A uniform paired-marginal gap below six at every finite displacement
+
+This append follows §981 at Theory revision
+`cb1a1dbbe5ab3fe3a1e04e74035e975b396826fe`.
+Use ordinary traces, natural logarithms and the full trace norm.
+The second actual marginal supplies an exact constraint on the square-root
+blocks. Combined with the equality defects in the finite row calculation
+of §980, it excludes every sequence approaching six, even when dimensions,
+source ranks and both spectral floors vary. The sharp lower sequence is
+Proposition 981.2; the unrestricted coefficient four remains open.
+
+**Theorem 982.1 (Strict uniform finite paired-marginal gap).**
+Let $H=\mathbb C^2$ and let $E$ be any finite-dimensional environment.
+Let $Q>0$, $P\succeq0$ and $\tau\succeq0$ be density matrices on their
+respective spaces, and let $B\succeq0$ be a joint density with both
+actual marginals
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau,\\
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1.
+\end{gathered}
+\tag{982.1}
+$$
+
+There is one absolute constant $\varepsilon_*>0$, independent of all
+these data, such that
+
+$$
+\mathfrak e^2\le(6-\varepsilon_*)\Delta.
+\tag{982.2}
+$$
+
+Equivalently, the supremum over all the finite instances (982.1) with
+$\Delta>0$ satisfies
+
+$$
+C_{\rm pair}:=\sup\frac{\mathfrak e^2}{\Delta},\qquad
+4\le C_{\rm pair}<6.
+\tag{982.3}
+$$
+
+The result includes singular $B,\tau$, singular or mixed complex
+Hermitian $P$, noncommuting sources, and zero loss. It imposes no
+relative-order band, lower bound on $\Delta$, spectral floor or bound
+on $\dim E$. It asserts existence of a uniform gap and supplies no
+numerical value of $\varepsilon_*$. It does not decide whether
+$C_{\rm pair}=4$. The free-environment class of Corollary 980.3 still
+has supremum six.
+
+*Proof.* Initially restrict to $\operatorname{supp}\tau$ and assume
+$B,\tau>0$ there. Write the retained eigenvalues as $0<q_L\le q_H$,
+$q_L+q_H=1$, and let $\Pi_L,\Pi_H$ be their projections, tensored
+with $I_E$ when acting on the joint space. The case $q_L=q_H$ has
+$\mathfrak e^2\le4\Delta$ by the coincident-pole argument of §980.
+In the row calculation below take $q_L<q_H$ and set
+
+$$
+x=\tfrac12\log(q_H/q_L),\qquad
+\eta=\sqrt{q_L/q_H}=e^{-x},\qquad
+\rho=q_L/q_H,\qquad \gamma=x/\sinh x.
+\tag{982.4}
+$$
+
+*An exact inverse Sylvester estimate.* Write the positive square root
+of $B$ in the physical retained basis and put
+
+$$
+\begin{gathered}
+\sqrt B=\begin{pmatrix}S&K\\K^\dagger&L\end{pmatrix},\qquad
+Z=\sqrt\tau,\quad S_0=\sqrt{q_L}Z,\quad L_0=\sqrt{q_H}Z,\\
+E_0=S-S_0,\qquad F_0=L-L_0,\qquad k_0=\|K\|_2,\\
+S^2+KK^\dagger+K^\dagger K+L^2=Z^2.
+\end{gathered}
+\tag{982.5}
+$$
+
+The last operator identity is exactly $\operatorname{Tr}_H B=\tau$.
+All block norms are Hilbert--Schmidt norms on the same environment.
+Let
+
+$$
+H_0=(L^2+KK^\dagger+K^\dagger K+E_0^2)^{1/2},\qquad
+G_0=H_0-L_0.
+$$
+
+Expansion, using $S_0=\eta L_0$, gives
+$H_0^2-L_0^2=-(S_0E_0+E_0S_0)$. For the Sylvester map
+$\mathcal S(X)=L_0X+XL_0$, its inverse is positivity preserving:
+
+$$
+\mathcal S^{-1}(X)=\int_0^\infty e^{-tL_0}Xe^{-tL_0}\,dt,
+\qquad
+-\eta E_0=G_0+\mathcal S^{-1}(G_0^2).
+\tag{982.6}
+$$
+
+This inverse exists since $L_0>0$ on the chosen support. Put
+$X_0=\mathcal S^{-1}(G_0^2)\succeq0$. Since $G_0\succeq-L_0$,
+positivity and the trace of $\mathcal S(X_0)=G_0^2$ give
+
+$$
+\operatorname{Tr}(G_0X_0)\ge-\operatorname{Tr}(L_0X_0)
+=-\tfrac12\|G_0\|_2^2.
+$$
+
+Taking the Hilbert--Schmidt inner product of (982.6) with $G_0$ yields
+$\|G_0\|_2^2/2\le-\eta\operatorname{Tr}(G_0E_0)
+\le\eta\|G_0\|_2\|E_0\|_2$, hence
+$\|G_0\|_2\le2\eta\|E_0\|_2$, also when $G_0=0$.
+Moreover $H_0^2\succeq L^2$, so square-root monotonicity gives
+$H_0\succeq L$. Thus
+
+$$
+\begin{aligned}
+\|H_0-L\|_2^2
+&\le\operatorname{Tr}(H_0^2-L^2)
+=2k_0^2+\|E_0\|_2^2,\\
+\|F_0\|_2
+&\le(1+2\eta)\|E_0\|_2+\sqrt2\,k_0.
+\end{aligned}
+\tag{982.7}
+$$
+
+The first inequality follows by subtracting its left side from its
+right side: the difference is $2\operatorname{Tr}[L(H_0-L)]\ge0$.
+No operators in these trace comparisons need commute. In particular,
+(982.7) does not use a norm bound on $\mathcal S^{-1}$ or a spectral
+floor for $\tau$, and $1+2\eta\le3$ under our retained labeling.
+
+The separate complement identity in the research proof can also be
+checked directly. With $s=\sqrt{q_L}$, $c=\sqrt{q_H}$ and
+$N=Z-sS-cL$, one has
+
+$$
+\begin{gathered}
+(sS+cL)^2+(cS-sL)^2=S^2+L^2\preceq Z^2,\qquad N\succeq0,\\
+\|E_0\|_2^2+2c^2k_0^2-\|N\|_2^2
+=2c\operatorname{Tr}(LN)\ge0,\qquad N=-sE_0-cF_0.
+\end{gathered}
+\tag{982.8}
+$$
+
+Here $sS+cL\succeq0$, so the first line implies $sS+cL\preceq Z$.
+The second line follows by expanding the traces and using (982.5).
+It gives the alternative bound
+$\|F_0\|_2\le((1+s)/c)\|E_0\|_2+\sqrt2k_0
+\le(1+\sqrt2)\|E_0\|_2+\sqrt2k_0$.
+Either estimate will obstruct the same limiting block pattern below;
+we use (982.7).
+
+*The original finite rows and one physical trace sign.* Resolve
+$P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$,
+$\tau=\sum_l\tau_l|l\rangle\langle l|$ and
+$B=\sum_y\lambda_y|v_y\rangle\langle v_y|$.
+Keep all source columns and environmental labels, including bases of
+repeated eigenspaces. Use the normalized amplitudes of (980.3) and
+(981.6), and the retained input splits of (981.7):
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt B
+ (Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+C=V-U=C_L+C_H,\qquad W=U+V,\qquad
+UU^\dagger=A,\quad VV^\dagger=R,\quad
+\|U\|_2=\|V\|_2=1,\\
+(C_j)_{\alpha,l}=\sqrt{p_\alpha}(\sqrt B-\sqrt D)
+ (q_j^{-1/2}\Pi_j\psi_\alpha\otimes|l\rangle),\quad j=L,H.
+\end{gathered}
+\tag{982.9}
+$$
+
+These input splits are not asserted to be orthogonal. For row
+$i=(y,\alpha,l)$ put $a_l=\sqrt{q_L\tau_l}$,
+$b_l=\sqrt{q_H\tau_l}$, $Y_y=\sqrt{\lambda_y}$ and $X=B-D$, and define
+
+$$
+\begin{gathered}
+u_i=\frac{\langle v_y,X(\Pi_L\psi_\alpha\otimes|l\rangle)\rangle}
+ {a_l(Y_y+a_l)},\qquad
+v_i=\frac{\langle v_y,X(\Pi_H\psi_\alpha\otimes|l\rangle)\rangle}
+ {b_l(Y_y+b_l)},\\
+\xi_i=\frac{\lambda_y}{q_H\tau_l},\quad
+r_i=\eta\xi_i^{-1/2},\quad t_i=\xi_i^{-1/2},\quad
+h_t(w)=\frac{t}{w+t},\\
+I(t)=\int_0^\infty\frac{h_t(w)^2}{1+w}\,dw
+=\frac{t}{1-t}+\frac{t^2\log t}{(1-t)^2},\quad I(1)=\tfrac12,\\
+J(r,t)=\int_0^\infty\frac{h_r(w)h_t(w)}{1+w}\,dw,\qquad
+G_i=\begin{pmatrix}1+2I(r_i)&\gamma+2J(r_i,t_i)\\
+\gamma+2J(r_i,t_i)&1+2I(t_i)\end{pmatrix},\\
+\boldsymbol 1=(1,1)^{\mathsf T},\quad
+k_i=\boldsymbol 1^{\mathsf T}G_i^{-1}\boldsymbol 1,\quad
+G_i\succeq\begin{pmatrix}1&\gamma\\\gamma&1\end{pmatrix},\quad
+0<k_i\le\frac2{1+\gamma}\le2.
+\end{gathered}
+\tag{982.10}
+$$
+
+The exact finite identities (980.4)--(980.7) say
+
+$$
+\begin{gathered}
+\Delta=\sum_i p_\alpha\tau_l
+ (\overline{u_i},\overline{v_i})G_i(u_i,v_i)^{\mathsf T},\\
+(C_L)_i=\sqrt{p_\alpha\tau_l}\,u_i,\qquad
+(C_H)_i=\sqrt{p_\alpha\tau_l}\,v_i.
+\end{gathered}
+\tag{982.11}
+$$
+
+In particular these are the finite displacement coordinates, with the
+same single source weight, rather than directional replacements.
+The integrated linear resolvent term vanishes by
+$\operatorname{Tr}_E(B-D)=0$ as in (980.4); no rowwise sign assumption
+is being made.
+
+Choose a Hermitian unitary trace sign $T$ for $R-A$, assigning $+1$ or
+$-1$ on its zero eigenspace. Then $T^2=I$ and the same $T$ acts on
+every row, source column and physical output. Equation (980.8) gives
+
+$$
+\mathfrak e=\operatorname{Re}\operatorname{Tr}(C^\dagger TW),\qquad
+\mathfrak e^2\le\Delta D_T,\qquad
+D_T=\sum_i k_i|(TW)_i|^2
+\le\frac8{1+\gamma}.
+\tag{982.12}
+$$
+
+The last bound uses $\|TW\|_2\le2$ and $\|TU\|_2=\|TV\|_2=1$.
+
+*A cutoff strictly beyond $\gamma=1/3$.* The estimate (980.2) alone
+leaves a possible junction at $\gamma=1/3$. We therefore extend the
+small-$\gamma$ row estimate to $\gamma_0=17/50>1/3$.
+For $0<\gamma\le\gamma_0$, monotonicity of $x/\sinh x$ and
+
+$$
+\frac{\log16}{\sinh(\log16)}
+=\frac{128\log2}{255}
+>\frac{128}{255}\frac{56}{81}>\frac{17}{50}
+$$
+
+imply $\eta<1/16$. The bound $\log2>56/81$ uses the first two
+positive terms of the series for $2\operatorname{atanh}(1/3)$.
+When $\xi\ge1/9$, $t\le3$, $r<3/16$, and the exact scalar integral gives
+
+$$
+J(r,t)\le J(3/16,3)
+=\frac15\left[\frac{16}{13}\log(16/3)-\frac12\log3\right]
+<\frac{207}{650},\qquad \frac34<I(3)<1.
+$$
+
+For these inequalities use $\log(16/3)<17/10$ and
+$1<\log3<10/9$. The upper logarithm bounds follow, respectively,
+by summing the exponential series through degrees five and four;
+the lower one follows from $e<3$.
+Write $G=\left(\begin{smallmatrix}a&c\\c&b\end{smallmatrix}\right)$.
+Then $a\ge1$, $1<b<3$, and
+$\gamma\le c<17/50+2(207/650)=1-3/130<1$.
+For $k=(a+b-2c)/(ab-c^2)$, lowering $a$ to $1$ increases $k$:
+$\partial_a k=-(b-c)^2/(ab-c^2)^2\le0$.
+Along this change positive definiteness persists, since $b-c^2>0$.
+At $a=1$, lowering $c$ to $\gamma$ also increases $k$, since
+$\partial_c k=-2(1-c)(b-c)/(b-c^2)^2\le0$. Moreover
+
+$$
+1+\frac1b-k(1,b,\gamma)
+=\frac{2\gamma-(1+1/b)\gamma^2}{b-\gamma^2}
+\ge\frac{5\gamma}{4b}\ge\frac{5\gamma}{12},
+$$
+
+because $2-2\gamma\ge5/4$ on this interval. Consequently
+
+$$
+\begin{aligned}
+\xi\ge\tfrac19&\quad\Longrightarrow\quad
+k\le1+f(\xi)-\frac{5\gamma}{12},
+\qquad f(\xi)=\frac1{1+2I(\xi^{-1/2})},\\
+0<\xi<\tfrac19&\quad\Longrightarrow\quad
+k<\frac75-\frac{5\gamma}{12}.
+\end{aligned}
+\tag{982.13}
+$$
+
+For the second line, $I(3)>3/4$ gives $f(1/9)<2/5$.
+Decreasing $\xi$ from $1/9$ scales both poles up by the same $d\ge1$.
+In the debt Gram substitute $w=du$; the measure becomes
+$d\,du/(1+du)$, increasing in $d$. Thus the Gram increases in
+operator order and $k(\xi)\le k(1/9)$, proving the claim.
+
+*Strict tangent defect and exact source moment.* Set
+
+$$
+\begin{gathered}
+j(k)=\frac{k}{3-k},\qquad
+\Phi(\xi)=j(1+f(\xi))
+=\frac12+\frac{3/2}{1+4I(\xi^{-1/2})},\\
+d(\xi)=\begin{cases}
+\frac89+\frac\xi9-\Phi(\xi),&\xi\ge1/9,\\
+\frac1{72}+\frac\xi9,&0<\xi<1/9.
+\end{cases}
+\end{gathered}
+\tag{982.14}
+$$
+
+The concavity in (980.11) is strict. Indeed, for
+$H_w(\xi)=(1+w\sqrt\xi)^{-2}$ and $w>0$,
+
+$$
+H_w H_w''-2(H_w')^2
+=\frac{wH_w^3}{2\xi^{3/2}}>0.
+$$
+
+For $g=1+4\int H_w\,dw/(1+w)$, include the constant as an extra
+positive atom. Integrating this strict inequality and applying
+Cauchy--Schwarz gives $g''>2(g')^2/g$, hence $(1/g)''<0$.
+On compact positive $\xi$ intervals the integrands and their first
+two derivatives have integrable tails, justifying differentiation.
+The values $I(1)=1/2$ and $I'(1)=1/3$ therefore give
+$\Phi(1)=1$, $\Phi'(1)=1/9$, and
+$\Phi(\xi)<8/9+\xi/9$ for $\xi\ne1$.
+It follows that $d\ge0$, its only zero is $1$, and
+
+$$
+\inf_{|\xi-1|\ge\epsilon}d(\xi)>0\quad(\epsilon>0),\qquad
+\frac{d(\xi)}\xi\longrightarrow\frac19\quad(\xi\to\infty).
+$$
+
+The infimum is over positive $\xi$; the explicit low-$\xi$ definition
+controls the endpoint at zero, and $1/2\le\Phi\le2$ controls infinity.
+Since $j'(k)\ge1/3$ on $[0,2]$ and $j(7/5)=7/8$, (982.13) implies
+for every physical row
+
+$$
+j(k_i)\le A_0+\frac{\xi_i}{9}-d(\xi_i),\qquad
+A_0=\frac89-\frac{5\gamma}{36}.
+\tag{982.15}
+$$
+
+Let $w_i=|(TU)_i|^2$. The full source columns give the probability
+mass and its exact first moment:
+
+$$
+\sum_iw_i=1,\qquad
+\sum_i\xi_iw_i=\frac{M}{q_H},\qquad
+M=\operatorname{Tr}[BT(P\otimes I_E)T]\le1.
+\tag{982.16}
+$$
+
+Here the single factor $\tau_l$ in $U$ cancels the denominator
+$\tau_l$ in $\xi_i$; summing all $\alpha,l$ leaves $P\otimes I_E$.
+The bound uses $P\preceq I$ and the same unitary $T$. No source
+weight, environmental tail mass or trace normalization is discarded.
+
+For arbitrary complex $a,b$, the exact Young identity is
+
+$$
+3j(k)|a|^2+3|b|^2-k|a+b|^2
+=(3-k)|b-j(k)a|^2.
+$$
+
+Apply it with $a=(TU)_i$, $b=(TV)_i$, and denote the sum of the
+right sides by $S_Y\ge0$. Equations (982.15)--(982.16) yield
+
+$$
+\begin{gathered}
+L_\gamma-D_T\ge
+\frac{1-M}{3q_H}+3\sum_i d(\xi_i)w_i+S_Y\ge0,\\
+L_\gamma=6-\frac{5\gamma}{12}+\frac\rho3,\qquad
+S_Y=\sum_i(3-k_i)|(TV)_i-j(k_i)(TU)_i|^2.
+\end{gathered}
+\tag{982.17}
+$$
+
+Indeed $D_T=3\sum_i j(k_i)w_i+3-S_Y$ and
+$3A_0+3+1/(3q_H)=L_\gamma$. Since
+$\rho=e^{-2x}\le e^{-x}\le x/\sinh x=\gamma$, we have
+
+$$
+\begin{aligned}
+0<\gamma\le17/50&\quad\Longrightarrow\quad
+D_T\le6-\gamma/12,\\
+\gamma\ge17/50&\quad\Longrightarrow\quad
+\mathfrak e^2/\Delta\le\frac8{1+\gamma}
+\le\frac{400}{67}=6-\frac2{67}\quad(\Delta>0).
+\end{aligned}
+\tag{982.18}
+$$
+
+Thus a faithful sequence with $\mathfrak e^2/\Delta\to6$ must have
+$\gamma\to0$, $\eta,\rho\to0$, $q_H\to1$, $D_T\to6$ and
+$L_\gamma\to6$. In what follows all matrices, dimensions, bases and
+trace signs may vary along this hypothetical sequence. Each norm and
+row sum is taken in its own finite instance.
+
+*Concentration and Young equality in the same rows.* Equation (982.17)
+forces
+
+$$
+\sum_i d(\xi_i)w_i\longrightarrow0,\qquad S_Y\longrightarrow0.
+\tag{982.19}
+$$
+
+By the positive infima in (982.14), the probability weights $w_i$
+concentrate at $\xi=1$. On every fixed compact neighborhood of one,
+$G_i$ converges uniformly, as $\eta,\gamma\to0$, to
+$\operatorname{diag}(1,1+2I(\xi_i^{-1/2}))$.
+For the off-diagonal term use
+$|J(r,t)|\le\sqrt{I(r)I(t)}$ and $I(r)\to0$ uniformly there.
+Consequently $k_i\to1+f(\xi_i)$ uniformly on that neighborhood.
+First using (982.19) outside it and then shrinking it, with
+$0\le j(k_i)\le2$, gives
+
+$$
+\sum_i|j(k_i)-1|^2w_i\longrightarrow0,\qquad
+\|TV-TU\|_2\longrightarrow0,
+\qquad TW=2TU+o_{\|\cdot\|_2}(1).
+\tag{982.20}
+$$
+
+For the middle limit use $3-k_i\ge1$ in $S_Y$. As $T$ is unitary,
+$\|V-U\|_2\to0$ as well, so $\mathfrak e\to0$ and $\Delta\to0$.
+This does not assume the collapse-window hypothesis of Theorem 981.1.
+
+*Individual finite input coordinates.* Put $h=\sqrt\Delta>0$ and
+$\boldsymbol c_i=((C_L)_i,(C_H)_i)^{\mathsf T}$.
+The energy vector $(G_i^{1/2}\boldsymbol c_i)_i$ has norm $h$.
+Its dual vector $(G_i^{-1/2}\boldsymbol1(TW)_i)_i$ has norm
+$\sqrt{D_T}$ and real scalar product $\mathfrak e$ with it.
+Since $\mathfrak e/(h\sqrt{D_T})\to1$, their normalized difference
+has squared norm $2-2\mathfrak e/(h\sqrt{D_T})\to0$.
+Multiplication rowwise by $G_i^{-1/2}$ preserves this convergence:
+$G_i\succeq(1-\gamma)I$, so the operator norms are uniformly bounded
+along the sequence. Hence
+
+$$
+\sum_i\left\|\frac{\boldsymbol c_i}{h}
+ -\frac{G_i^{-1}\boldsymbol1(TW)_i}{\sqrt{D_T}}\right\|^2
+\longrightarrow0.
+\tag{982.21}
+$$
+
+Also $\|G_i^{-1}\boldsymbol1\|\le\sqrt2/(1-\gamma)$ globally.
+The same concentration and local Gram convergence show
+
+$$
+\sum_i\left\|
+ \left[G_i^{-1}\boldsymbol1-(1,1/2)^{\mathsf T}\right](TU)_i
+ \right\|^2\longrightarrow0.
+$$
+
+Here one first fixes a neighborhood of one, uses the uniform limit
+there, controls its complement by the global inverse bound and its
+vanishing $w_i$ mass, and then shrinks the neighborhood.
+Combining with (982.20)--(982.21) and $D_T\to6$ proves in the
+original physical source matrices
+
+$$
+\left\|\frac{C_L}{h}-\frac2{\sqrt6}TU\right\|_2\longrightarrow0,
+\qquad
+\left\|\frac{C_H}{h}-\frac1{\sqrt6}TU\right\|_2\longrightarrow0.
+\tag{982.22}
+$$
+
+These are the individual finite row ratios, with all complex phases
+and mixed-source columns intact.
+
+*Physical output localization with the same trace sign.* Let
+$F$ have columns $F_{\alpha,l}=\sqrt{p_\alpha}\psi_\alpha\otimes|l\rangle$,
+so $FF^\dagger=P\otimes I_E\preceq I$ and
+$U_{\alpha,l}=\sqrt{\tau_l}F_{\alpha,l}$.
+In the physical $B$ eigenbasis the following row identity is exact:
+
+$$
+\left(\frac{\sqrt B\,TF}{\sqrt{q_H}}\right)_i
+=\sqrt{\xi_i}(TU)_i.
+\tag{982.23}
+$$
+
+Concentration at one gives lower limits at least one for both
+$\sum_i\xi_iw_i$ and $\sum_i\sqrt{\xi_i}w_i$.
+By (982.16) the first is at most $1/q_H\to1$, while
+Cauchy--Schwarz bounds the second by the square root of the first.
+Both moments therefore tend to one, and
+
+$$
+\sum_i(1-\sqrt{\xi_i})^2w_i
+=1+\sum_i\xi_iw_i-2\sum_i\sqrt{\xi_i}w_i\longrightarrow0.
+\tag{982.24}
+$$
+
+This controls the complete environmental tail without changing the
+source rows. On the other hand, $TFF^\dagger T\preceq I$ and the
+actual retained marginal give
+
+$$
+\left\|\Pi_L\frac{\sqrt B\,TF}{\sqrt{q_H}}\right\|_2^2
+\le\frac{\operatorname{Tr}(\Pi_L B)}{q_H}
+=\frac{q_L}{q_H}\longrightarrow0.
+\tag{982.25}
+$$
+
+Equations (982.23)--(982.25), by unitary invariance of the
+Hilbert--Schmidt norm, imply $\|\Pi_L TU\|_2\to0$ in the original
+retained output basis. Since $\|TU\|_2=1$, (982.22) now gives
+
+$$
+\begin{gathered}
+\frac{\|\Pi_L C_L\|_2}{h}\longrightarrow0,\qquad
+\frac{\|\Pi_L C_H\|_2}{h}\longrightarrow0,\\
+\frac{\|\Pi_H C_L\|_2}{h}\longrightarrow\frac2{\sqrt6},\qquad
+\frac{\|\Pi_H C_H\|_2}{h}\longrightarrow\frac1{\sqrt6}.
+\end{gathered}
+\tag{982.26}
+$$
+
+The same $T$ supplies the energy dual, the moment identity and this
+physical localization. No independent row signs, compressed source
+states or dimension-dependent compactness are used.
+
+*The paired-marginal obstruction.* Put
+$a_P=\sqrt{\operatorname{Tr}(P\Pi_L)/q_L}$ and
+$b_P=\sqrt{\operatorname{Tr}(P\Pi_H)/q_H}$.
+The actual columns (982.9), summed over the complete environmental
+basis, give the exact four norms
+
+$$
+\begin{gathered}
+x_0=\|\Pi_L C_L\|_2=a_P\|E_0\|_2,\qquad
+y_0=\|\Pi_H C_L\|_2=a_Pk_0,\\
+z_0=\|\Pi_L C_H\|_2=b_Pk_0,\qquad
+w_0=\|\Pi_H C_H\|_2=b_P\|F_0\|_2.
+\end{gathered}
+\tag{982.27}
+$$
+
+For example, the two blocks of a $C_L$ column are
+$\sqrt{p_\alpha}\psi_{\alpha,L}(E_0,K^\dagger)^{\mathsf T}|l\rangle/
+\sqrt{q_L}$. Summing their squared norms gives (982.27), including
+mixed and complex $P$. Multiply (982.7) by $a_Pb_Pk_0$ to obtain
+without division, even if some factor is zero,
+
+$$
+y_0w_0\le(1+2\eta)x_0z_0+\sqrt2\,y_0z_0.
+\tag{982.28}
+$$
+
+After division by $h^2$, (982.26) makes the left side tend to $1/3$
+and the right side to zero, since $1+2\eta\le3$.
+This is impossible. The alternative estimate (982.8) yields the same
+contradiction with coefficient $1+\sqrt2$ in place of $1+2\eta$.
+Thus both exact block estimates exclude the same putative near-six
+pattern. No orthogonality between $C_L$ and $C_H$ was required.
+
+*Uniformity, finite supports and the lower bound.* Theorem 980.1
+bounds the supremum over faithful instances by six. If that supremum
+were six, its definition would furnish one finite instance for each
+$n$ with $\mathfrak e^2/\Delta>6-1/n$. The preceding contradiction
+rules this out with no common dimension or spectral floor. Therefore
+there is one $C_*<6$ for every faithful instance. This supremum
+argument establishes a uniform gap, rather than merely strictness for
+each fixed tuple.
+
+For singular $\tau$, positivity and $\operatorname{Tr}_H B=\tau$
+support $B$ on $H\otimes\operatorname{supp}\tau$; restrict there.
+For finite-loss singular $B$ put
+
+$$
+B_\epsilon=(1-\epsilon)B+\epsilon(Q\otimes\tau),\qquad
+A_\epsilon=A,\qquad
+0\le\Delta_\epsilon\le(1-\epsilon)\Delta,\qquad
+\Delta_\epsilon\longrightarrow\Delta.
+\tag{982.29}
+$$
+
+Both actual marginals and the complete source state remain fixed.
+Faithfulness holds on this support. Joint convexity gives the displayed
+upper bound, data processing gives nonnegativity, and lower
+semicontinuity gives convergence, as in (980.18).
+Square-root continuity gives $R_\epsilon\to R$ and
+$\mathfrak e_\epsilon\to\mathfrak e$.
+The bound with the same $C_*$ passes to every such instance.
+Zero loss gives zero error already by Theorem 980.1.
+Zero source eigenvalues have simply carried zero column weight;
+$P$ never needed regularization. In particular the full supremum equals
+the faithful supremum and remains strictly below six.
+
+If a singular retained density $Q$ is included using the inverse on
+its support, impose $\operatorname{supp}P\subseteq\operatorname{supp}Q$
+and require the relative entropies defining the loss to be finite.
+For a qubit its only additional case is rank one. Then $P=Q$ and
+positivity with the two actual marginals forces
+$B=Q\otimes\tau=A=R$, so the assertion is trivial with $\Delta=0$.
+There is no subtraction of two infinite relative entropies.
+
+Finally Proposition 981.2 supplies the normalized two-flag family
+$Q=\operatorname{diag}(\delta,1)/(1+\delta)$, $\tau=I_2/2$,
+$P=|L\rangle\langle L|$ and
+$B=(M_+\oplus M_-)/(2(1+\delta))$, with
+$M_\pm=\left(\begin{smallmatrix}\delta&\pm t\sqrt\delta\\
+\pm t\sqrt\delta&1\end{smallmatrix}\right)$.
+Both marginals are actual. Along $\delta=t^4$ and $t\downarrow0$,
+(981.11)--(981.14) give
+
+$$
+\Delta/t^2\longrightarrow1,\qquad
+\mathfrak e^2=\frac{4t^2}{1+\delta+2\sqrt{\delta(1-t^2)}},\qquad
+\mathfrak e^2/\Delta\longrightarrow4.
+$$
+
+Thus $C_{\rm pair}\ge4$, proving (982.3). Set
+$\varepsilon_*=6-C_{\rm pair}>0$ in (982.2). $\square$
+
+*Scope and provenance.* This resolves the uniform gap question left
+open after §981, including its residual region $\Delta=O(q_L)$.
+The sharp value in $[4,6)$, and in particular the proposed global four,
+remain unresolved here. The statement concerns the ordinary Petz return
+of physical product sources with a retained qubit and both actual
+marginals; it does not extend the gap to general joint sources,
+arbitrary channels or the varying-environment family attaining six.
+
+The complete near-six argument and the complement identity (982.8)
+come from research attempt `12a504b76387cd8c023d29cd/attempt-1`,
+`petz/runner/12a504b76387cd8c023d29cd/attempt-1/proof.txt`
+(SHA-256 `096d6dae1f57f3dce0ec167dbd3e9cc7be6cafef524df69a753c711e5ec61380`).
+That attempt rederives the cutoff, concentration, individual finite
+coordinates and physical localization from §§978--980 and the supplied
+near-six checkpoint. The independently derived inverse Sylvester
+estimate (982.5)--(982.7) is the Theory owner's argument in
+`petz-both-marginal-uniform-gap-owner-proof.txt`
+(SHA-256 `65aa67fd5c806b97414fe5d2692310fe556085d684c01d5e78465f434dc99782`).
+This append checks both estimates and supplies the full common-sign,
+source-weight and varying-dimension argument in one place. The lower
+bound four is reused from Proposition 981.2.
+
+The supplied independent ChatGPT Pro review `petz-gap-pro-review.txt`
+(SHA-256 `159ca35642b66b2328f10924f971d8d4500259d7ff7f7951f725c43067692327`)
+audited the noncommutative Sylvester block step and its contradiction
+conditional on the stipulated finite row limits. It did not independently
+establish the cutoff extension or those limits. Its stated sufficient
+uniform-bound qualification is automatic here because
+$0<q_L/q_H\le1$; the support passage is proved above. It is not an
+independent review of the entire theorem.
+
+The research attempt's 24 exact symbolic checks were rerun successfully;
+they check algebra, not the analytic concentration and support arguments.
+This delivery is a mathematical manuscript append. No Lean/kernel
+verification, freezing, ingestion or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,11 @@
+## 982. A uniform paired-marginal gap below six at every finite displacement
+
+This append follows §981 at Theory revision
+`cb1a1dbbe5ab3fe3a1e04e74035e975b396826fe`.
+Use ordinary traces, natural logarithms and the full trace norm.
+The second actual marginal supplies an exact constraint on the square-root
+blocks. Combined with the equality defects in the finite row calculation
+of §980, it excludes every sequence approaching six, even when dimensions,
+source ranks and both spectral floors vary. The sharp lower sequence is
+Proposition 981.2; the unrestricted coefficient four remains open.
+
