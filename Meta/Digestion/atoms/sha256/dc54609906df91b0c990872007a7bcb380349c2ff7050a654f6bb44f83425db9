@@ -1,0 +1,8 @@
+## 981. Sharp four in the two-marginal collapse window and collective decoder separation
+
+This append uses Theory revision
+`4b076e62638806427e76296759b81d5bb6be1a1b`.
+Use natural logarithms, ordinary traces and the full trace norm.
+Both actual marginals are prescribed throughout. The finite estimate
+below uses the row energy of §980 and requires no relative-order band.
+

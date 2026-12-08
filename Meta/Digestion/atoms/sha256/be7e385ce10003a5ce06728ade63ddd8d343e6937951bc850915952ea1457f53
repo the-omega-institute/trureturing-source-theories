@@ -1,0 +1,68 @@
+**Theorem 981.3 (Sharp tensor modulus for ordinary return).**
+Under Theorem 981.1, every positive integer $N$ satisfies
+
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1
+\le2\sqrt{1-(1-\Lambda/2)_+^{\,2N}},
+\qquad (s)_+=\max\{s,0\}.
+\tag{981.15}
+$$
+
+If $0<\Delta\to0$, $q_L=o(\Delta)$ and $N\Delta\to\ell\in[0,\infty)$,
+then
+
+$$
+\limsup\|A^{\otimes N}-R^{\otimes N}\|_1
+\le2\sqrt{1-e^{-\ell}}.
+\tag{981.16}
+$$
+
+The family (981.10) with $\delta=t^4$ attains this limit. In fact its
+ordinary-return error is exactly
+
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1
+=2\sqrt{1-(1-\kappa_{t,\delta})^N}.
+\tag{981.17}
+$$
+
+*Proof.* Vectorize the normalized amplitudes $U,V$ of (981.6).
+They purify $A,R$ and have overlap $z=\operatorname{Tr}(U^\dagger V)$.
+The actual displacement satisfies
+
+$$
+\operatorname{Re}z=1-\tfrac12\|V-U\|_2^2
+\ge1-\Lambda/2,\qquad |z|\ge(1-\Lambda/2)_+.
+\tag{981.18}
+$$
+
+Tensor the purifications, apply the pure-state trace formula with
+$|z|^{2N}$, and contract by partial trace. This proves (981.15),
+including complex overlaps and singular physical states.
+Moreover
+
+$$
+\Lambda/\Delta
+=\left[(1-\gamma^2)^{-1/2}
+ +\sqrt{3p_Hq_L/(q_H\Delta)}\right]^2\longrightarrow1.
+\tag{981.19}
+$$
+
+This convergence is uniform over variable $P,\tau,E$ because $p_H\le1$.
+Thus $(1-\Lambda/2)^{2N}\to e^{-\ell}$, proving (981.16).
+For (981.10), each flag string has the same weight $2^{-N}$ in
+$A^{\otimes N}$ and $R^{\otimes N}$. Its two unit vectors have squared
+overlap $(1-\kappa_{t,\delta})^N$. Summing their pure-state trace norms
+proves (981.17). With $\delta=t^4$, (981.12) gives
+$\kappa_{t,t^4}/\Delta\to1$, so (981.17) attains (981.16).
+
+For common $B,Q,\tau$ and any family of source densities $P_\theta$,
+the physical channel
+$\mathcal R(X)=\sqrt B(Q^{-1/2}XQ^{-1/2}\otimes I_E)\sqrt B$
+is one CPTP decoder, independent of $\theta$.
+Its tensor power sends $P_\theta^{\otimes N}$ to
+$R_\theta^{\otimes N}$, while $\mathcal R^{\otimes N}(Q^{\otimes N})
+=B^{\otimes N}$. Taking the supremum of (981.15) over source labels
+bounds its uniform simulation error. Partial trace gives exact forward
+simulation. $\square$
+

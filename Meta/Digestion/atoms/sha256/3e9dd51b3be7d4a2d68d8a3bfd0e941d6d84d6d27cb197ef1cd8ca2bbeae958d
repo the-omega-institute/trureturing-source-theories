@@ -1,0 +1,89 @@
+**Theorem 981.5 (Sharp optimized reverse deficiency and Bayes gap).**
+For the flagged family of Proposition 981.2 take $delta=t^4$,
+$tdownarrow0$ and $NDelta	oellin(0,infty)$. Use half trace norm
+as state-simulation error. Let $arepsilon_N$ be the optimal reverse
+deficiency for the two experiments $(P^{otimes N},Q^{otimes N})$ and
+$(A^{otimes N},B^{otimes N})$. Let $g_N$ be the supremum over priors
+of the difference between their optimal binary testing errors, in the
+same order. Then, with $lambda=q_L^N$,
+
+$$
+ arepsilon_Nsim lambda(1-e^{-ell}),qquad
+ g_Nsim lambda(1-e^{-ell}).
+$$
+
+*Proof.* A controlled retained sign flip on the environment flags makes
+both targets products with the same uniform flag. Let the remaining
+target densities be $a=|L^{otimes N}
+anglelangle L^{otimes N}|$
+and $b=[M_+/(1+delta)]^{otimes N}$. Appending and discarding the
+common flag preserve reverse deficiency and testing errors. The
+retained inputs commute. Their probabilities on the all-low event
+are $1$ and $lambda$. Any channel on these inputs has effective
+outputs $sigma_0$ on the source label and
+$lambdasigma_0+(1-lambda)sigma_1$ on the reference label.
+Measuring the all-low event and preparing the densities realizes every
+such pair.
+
+Put $D=b-lambda a$ and $mu=operatorname{Tr}D_-$. A channel with
+worst error $arepsilon$ has
+$|D-(1-lambda)sigma_1|_1le2(1+lambda)arepsilon$.
+Since $|D|_1=1-lambda+2mu$, it follows that
+$arepsilongemu/(1+lambda)$. Choosing
+$sigma_0=a$ and $sigma_1=D_+/(1-lambda+mu)$ gives reference error
+exactly $mu$, by orthogonality of $D_+$ and $D_-$. This decoder also
+bounds the testing gap by $mu$ for every prior. At prior
+$lambda/(1+lambda)$ on the source, the retained and full
+Helstrom formulas give the gap $mu/(1+lambda)$, since the
+retained signed difference $Q^{otimes N}-lambda P^{otimes N}$
+is positive and has trace $1-lambda$. Thus both $arepsilon_N$
+and $g_N$ lie in $[mu/(1+lambda),mu]$.
+
+For $t>0$, $D$ has a single negative eigenvalue $-mu$. Indeed
+the one-copy inverse low diagonal entry is $[q_L(1-t^2)]^{-1}$.
+Thus $lambdalangle L^{otimes N},b^{-1}L^{otimes N}
+angle
+=(1-t^2)^{-N}>1$. Conjugation by $b^{-1/2}$ gives a rank-one
+negative perturbation of the identity with one negative eigenvalue,
+so Sylvester inertia gives the asserted count for $D$.
+Its eigenvector equation gives
+
+$$
+ 1=lambdalangle L^{otimes N},(b+mu I)^{-1}L^{otimes N}
+angle .
+$$
+
+Let $lambda_+$ be the high eigenvalue of $M_+$ and $w$ its weight
+on $L$. The smallest eigenvalue of $b$, divided by $lambda$, is
+$d_N=[(1-t^2)/lambda_+]^N$, with weight $m_N=(1-w)^N$ on $L^{otimes N}$.
+Writing $x=mu/lambda$ in the last display gives
+$m_N/(d_N+x)le1le1/(d_N+x)$. Hence
+$m_N-d_Nle xle1-d_N$. Proposition 981.2 gives
+$d_N	o e^{-ell}$ and $1-m_Nle Nwle4Ndelta t^2	o0$.
+As $lambda	o0$, the bounds yield both claimed limits. $square$
+
+*Connections, scope and provenance.* Theorem 981.1 adds a finite collapse
+estimate to the directional coefficient four and relative-band transfer
+of [XIV §974](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#974-the-all-source-weighted-certificate-at-arbitrary-mismatched-ratios).
+The coefficient-six family in
+[XIII Proposition 944.6](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+has a varying environmental marginal: its flag weights are
+$(1+\delta\pm t)/(2(1+\delta))$. The family (981.10) keeps the
+off-diagonal flag coupling, removes the diagonal flag defect and uses
+the low eigenstate as source.
+The new bound excludes approaching six with both actual marginals
+when $q_L\to0$ and $q_L=o(\Delta)$. It leaves the region
+$\Delta=O(q_L)$ and the unrestricted finite two-marginal optimum open.
+All upper statements retain the physical product-source model;
+tensor sharpness concerns the fixed ordinary decoder.
+
+The supplied notes `petz-both-marginal-large-loss-collapse-proof.txt`
+and `petz-both-marginal-collective-transfer-proof.txt` provide,
+respectively, the finite collapse proof and flagged example, and the
+tensor transfer and optimal-deficiency asymptotics. Their SHA-256 hashes
+are `c89e65354231bd524e3113960f32ca5f7af3833531d628828d0678c0796eecc2`
+and `47bb445dd576677cc3922d8919b5fdad2482dca0f958c2cf4451f1938ab4b7e5`.
+This section checks and transcribes those proofs using the exact
+amplitudes, row energy and support regularization of §980.
+The arguments use the exact amplitudes and the finite physical states. The collective spectral calculation was checked independently.
+
