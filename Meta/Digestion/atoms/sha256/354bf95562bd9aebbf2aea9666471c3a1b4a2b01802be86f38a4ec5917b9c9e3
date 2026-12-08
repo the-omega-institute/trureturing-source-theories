@@ -1,0 +1,85 @@
+**Theorem 1000.1 (Sharp boundary coefficient two).** Along every sequence of these experiments with $a\downarrow0$, $|u|\to1$ and $\Delta>0$,
+$$
+\limsup \frac{\|A-R\|_1^2}{\Delta}\le2 .
+\tag{1000.1}
+$$
+Real two-flag families realize the limit two. All rates of approach to the boundary, conditional spectral collapse and vanishing loss are allowed.
+
+*Proof.* Change to an eigenbasis $e_L,e_H$ of $Q$ with eigenvalues $q\le h$, and write $p=|\langle e_L,\psi\rangle|^2$. Since $\psi=\sqrt Q e_0/\sqrt a$ and $\det Q=a(1-a)(1-|u|^2)$,
+$$
+q\le 2a(1-|u|^2),\qquad p\le q/a,\qquad
+\frac{p}{q}=\frac{|\langle e_L,e_0\rangle|^2}{a}\ge\frac{1-a/h}{a}.
+$$
+The last inequality uses $a=\langle e_0,Qe_0\rangle\ge h|\langle e_H,e_0\rangle|^2$. In particular $q,p\to0$ and $p>0$ for small $a$.
+
+For each flag split $\phi_i-\psi=L_i+H_i$ where
+$$
+L_i=\frac{\psi_L}{\sqrt q}(\sqrt{M_i}-\sqrt Q)e_L,\qquad
+H_i=\frac{\psi_H}{\sqrt h}(\sqrt{M_i}-\sqrt Q)e_H .
+$$
+Write $U^2=\sum_iw_i\|L_i\|^2$ and $V^2=\sum_iw_i\|H_i\|^2$. The root-column comparison (983.9) gives
+$$
+V^2\le K_{\sqrt{q/h}}^2\,\frac{q(1-p)}{hp}\,U^2=O(a)U^2 .
+$$
+The constant is absolute as $q\downarrow0$. The comparison uses both actual marginals of the block reference as in (983.5)–(983.9).
+
+Let $\ell_i\le h_i$ be the eigenvalues of $M_i$ with unit eigenvectors $m_{i,-},m_{i,+}$. Put $s_i=\sqrt{\ell_i/q}$. In the physical row identity (983.10), the two poles in the lower row of the $i$th flag are $r_i=1/s_i$ and $t_i=\sqrt{h/\ell_i}$. Indeed the full joint eigenvalue of that row is $w_i\ell_i$ and the actual environmental eigenvalue is $w_i$. The raw displacement entries in that row are $\langle m_{i,-},L_i\rangle$ and $\langle m_{i,-},H_i\rangle$, with weight $w_i$ outside the energy. The quadratic term without the integral bounds the two column norms below by $(1-\gamma)(U^2+V^2)$, where $\gamma=x/\sinh x$ and $x=\frac12\log(h/q)$. For $T>0$ set
+$$
+I_T(s)=\int_0^T\frac{dw}{(1+w)(1+sw)^2},\qquad A_T(s)=1+2I_T(s),
+$$
+and fix $0<\eta<1$. Restrict the nonnegative integral term to the lower row of each flag and to $0\le w\le T$. Use $|\alpha+\beta|^2\ge(1-\eta)|\alpha|^2-\eta^{-1}|\beta|^2$, and bound the high-pole function by one. It follows that
+$$
+\begin{aligned}
+F_T&=\sum_iw_i\bigl[A_T(s_i)|\langle m_{i,-},L_i\rangle|^2+
+                            |\langle m_{i,+},L_i\rangle|^2\bigr],\\
+\Delta&\ge (1-\eta-\gamma)F_T-\frac{2}{\eta}\log(1+T)V^2
+ \ge (1-\eta-\gamma-O_{T,\eta}(a))F_T.
+\end{aligned}
+\tag{1000.2}
+$$
+Here $U^2\le F_T$. This estimate compares errors relative to the actual loss at any positive scale.
+
+Both returned and source vectors in each flag are unit vectors. Their half trace distance is $\|(I-P)\phi_i\|$. The unique orthogonal source direction has high-coordinate modulus $\sqrt p$ in the retained eigenbasis. Therefore
+$$
+D_1\le \sum_iw_i|\langle e_L,L_i\rangle|+\sqrt p\, U+V .
+$$
+Resolve the first term in the conditional eigenbases and use weighted Cauchy–Schwarz with the weights of $F_T$. Since $|\langle m_{i,-},e_L\rangle|\le1$ and $h_i\ge1/2$, the exact mean gives
+$$
+\begin{aligned}
+\sum_iw_i|\langle e_L,L_i\rangle|
+&\le \sqrt{F_T}\left(\sum_iw_i\frac1{A_T(s_i)}
+                  +\sum_iw_i|\langle m_{i,+},e_L\rangle|^2\right)^{1/2},\\
+\sum_iw_i|\langle m_{i,+},e_L\rangle|^2
+&\le 2\sum_iw_i\langle e_L,M_i e_L\rangle=2q,\qquad
+\sum_iw_i s_i^2\le1 .
+\end{aligned}
+\tag{1000.3}
+$$
+The last relation uses $\ell_i\le\langle e_L,M_i e_L\rangle$ before taking the mean.
+
+For $s>0$ the substitution $r=w/(1+w)$ gives
+$$
+I_\infty(s)=\int_0^1\frac{1-r}{(1+(s-1)r)^2}\,dr
+\ge\frac{9}{2(s+2)^2}.
+$$
+The inequality is Jensen against the probability density $2(1-r)$ of mean $1/3$. It proves
+$$
+\frac1{1+2I_\infty(s)}
+ \le \frac{(s+2)^2}{(s+2)^2+9}
+ \le \frac{s^2+5}{12}.
+$$
+The second step follows from $(s^2+5)((s+2)^2+9)-12(s+2)^2=(s-1)^2(s^2+6s+17)$. At $s=0$ the integral diverges and the inequality extends by zero on the left. The decreasing continuous functions $1/A_T$ converge uniformly to $1/(1+2I_\infty)$ on $[0,\sqrt7]$ by monotone compact convergence to a continuous limit. Continuity at zero follows from divergence of $I_\infty(s)$ as $s\downarrow0$, by monotone convergence in the integral. For $s\ge\sqrt7$ the bound $(s^2+5)/12\ge1$ already applies at finite $T$. Thus for a scalar error $\epsilon_T\downarrow0$,
+$$
+\sum_iw_i\frac1{A_T(s_i)}\le \frac12+\epsilon_T .
+\tag{1000.4}
+$$
+This estimate remains uniform for arbitrary flag counts and spectra.
+
+Combine (1000.2)–(1000.4) and $V=O(\sqrt a)U$. Along the sequence in the theorem, for each fixed $T,\eta$,
+$$
+\limsup \frac{D_1^2}{\Delta}\le\frac{1/2+\epsilon_T}{1-\eta}.
+$$
+Let $T$ tend to infinity and $\eta$ tend to zero. The full trace norm is $2D_1$, proving (1000.1).
+
+For sharpness take a real mean $0<u<1$ and two equal flags $z_\pm=u\pm t$ with $0<t<1-u$. For each such $u,t$, the vector and log expansions in §999 give convergence of $D_1$ and $\Delta$ as $a\downarrow0$ to their $J_0,G_0$ expressions. Next take $t\downarrow0$. The squared angle derivative of $\phi_0$ in this real direction is $1/(1-u^2)$ and the quadratic coefficient of $G_0$ is $(1+u^2)/(1-u^2)$. The limiting quotient with the full trace norm is $4/(1+u^2)$. Choosing $u\uparrow1$ and then choosing $t,a$ at each $u$ so that the two preceding limits are approximated with errors tending to zero constructs the required simultaneous sequence. The retained mean is exact and both conditional coordinates are strictly inside the disk for every member. $\square$
+

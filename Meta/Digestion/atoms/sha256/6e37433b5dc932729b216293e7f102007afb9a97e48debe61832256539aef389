@@ -1,0 +1,8 @@
+**Corollary 1000.2 (Sharp full-disk coefficient).** At each fixed $a$, let $C(a)$ be the supremum of $\|A-R\|_1^2/\Delta$ over the same balanced flag experiments with $\Delta>0$ and all $|u|<1$. Then
+$$
+C(a)=4-8\sqrt a+o(\sqrt a)\qquad(a\downarrow0).
+$$
+In particular the single-copy coefficient four holds at sufficiently small $a$ uniformly over the entire complex disk of means.
+
+*Proof.* Theorem 1000.1 implies the existence of $a_0,\kappa>0$ such that $0<a<a_0$ and $1-\kappa<|u|<1$ give quotient at most three. Otherwise taking $a,\kappa$ successively below $1/n$ would contradict (1000.1). On the remaining compact subdisk Theorem 999.2 gives the sharp expansion, including lower witnesses at $u=0$ whose quotients tend to four. For all sufficiently small $a$ the supremum over the compact subdisk is above three and equals the full-disk supremum. $\square$
+
