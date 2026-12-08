@@ -1,0 +1,4 @@
+## 928. An unbounded-main-rank obstruction for isometric environmental decoding
+
+Use the actual ordinary-Petz chart of §§918–926 of Continuation XII at Theory revision `0167435fb8dd93cbc20a44742a73ab8fd3662614`. The retained system is a qubit. All logarithms are natural and every norm below is unnormalized. An output dimension bound counts the entire compressed environment, including classical flags. Every environmental map is lifted by the retained identity.
+
