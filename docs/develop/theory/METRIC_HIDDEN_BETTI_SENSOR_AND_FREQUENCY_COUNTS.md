@@ -2233,3 +2233,242 @@ by the positive first term and exponential decay of the higher sine modes. The s
 A Codex CLI worker derived the edge conormal recovery on the actual Proposition 47.2 family. The orthogonal form splitting identifies the additional local heat inverse and the complete Dirichlet sector that the aggregate vertex experiment cannot excite. The geometry, dynamic masses and diffusivity are those of the original physical alias. General incidence recovery on arbitrary topologies remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 52. Scalar spectral recovery with mixed finite grounds
+
+Extend the physical model of §34 by finite conductances $g_v\ge0$ to ground, allowing zero and positive grounds on the same graph. Every vertex retains its positive dynamic mass. The graph is connected and has at least one edge; loops retain both incidences and parallel edges remain separate. In the physical heat Hilbert space and on its continuous-temperature form domain, put
+
+$$
+\begin{aligned}
+H_0&=\bigoplus_eL^2((0,\ell_e),\rho_e\,dr)
+          \oplus\mathbb C^V,\qquad
+\|u\|_{H_0}^2=\sum_e\int_0^{\ell_e}\rho_e|u_e|^2\,dr
+                        +\sum_vm_v|u_v|^2,\\
+q_g(u)&=\sum_e\int_0^{\ell_e}c_e|u_e'|^2\,dr
+                         +\sum_vg_v|u_v|^2,\\
+A_e&=\ell_e\sqrt{\rho_e/c_e},\qquad
+ d_{e,v}=\sqrt{c_e\rho_e}/m_v,\qquad
+ h_v=\sum_{e\ni v}d_{e,v},\qquad j_v=g_v/m_v,\\
+G&=\#\{v:g_v>0\},\qquad V_0=V-G.
+\end{aligned} \tag{52.1}
+$$
+
+Here $c_e,\rho_e,\ell_e,m_v$ are positive, and $L_g$ is the nonnegative self-adjoint operator associated with $q_g$. Thus $h_v>0$ at every physical vertex. The count $G$ refers to finite grounds, not to Dirichlet clamps.
+
+**Theorem 52.1 (Exact invariants for mixed finite grounds).** The full scalar spectrum of $L_g$, including multiplicities, determines the multiset of effective lengths $\{A_e\}$, $E,V,\beta_1=E-V+1$, $G$, and the unpaired multiset of all roots of
+
+$$
+P_v(x)=x^2+h_vx+j_v\qquad(v\in V). \tag{52.2}
+$$
+
+The root multiset includes repeated, coincident and nonreal roots. The assertion does not identify their pairing into vertex polynomials. Equality of the extended responses below also determines $E,V$ and both multisets when some incidences vanish; the ground-count assertion holds there whenever every $h_v>0$.
+
+Proof. Use the endpoint blocks $B_e(x)$ and endpoint maps $J_e$ of (43.2), and define
+
+$$
+\begin{aligned}
+M_p(x)&=x^2I+\operatorname{diag}(j_v)
+                         +x\sum_eJ_e^{\mathsf T}B_e(x)J_e,\\
+T_p(x)&=\operatorname{Tr}(x^2+L_g)^{-1},\qquad F_p(x)=2xT_p(x)\\
+&=\sum_e[A_e\coth(A_ex)-1/x]
+                         +\operatorname{Tr}(M_p(x)^{-1}M_p'(x)).
+\end{aligned} \tag{52.3}
+$$
+
+For physical parameters this is Lemma 18.1 with the finite ground diagonal retained. Indeed the unnormalized current matrix acquires $\operatorname{diag}(g_v)$. Its derivative in $s=x^2$ is still $P_s^*P_s$: derivatives of the homogeneous extension have zero vertex values, and the constant ground form contributes no derivative. Normalization by $D^{-1/2}$, $D=\operatorname{diag}(m_v)$, gives $M_p(x)$ and changes the determinant only by an $x$-independent factor. The Dirichlet edge traces are unchanged.
+
+For formal nonnegative incidences and $j_v\ge0$, the last line of (52.3) defines the extended response. The positivity calculation of §37.2 gives $M_p(x)\succeq x^2I$ for real $x>0$. Hence this response is continuous in all parameters there, also at zero incidence. Its entries, determinant and logarithmic derivative have meromorphic continuations in $x$; the determinant is not identically zero because it is positive on the positive real axis. Equal responses there are consequently identical as meromorphic functions. At physical points (52.3) also agrees with the continued spectral trace in $\operatorname{Re}x>0$. The edge Dirichlet denominators have no zeros in that half-plane; a kernel of the physical current matrix there would produce an eigenfunction at $-x^2$, outside the nonnegative spectrum.
+
+Fix $\sigma>0$. Along $x=\sigma+it$ each hyperbolic entry and its $x$ derivative is bounded: in particular $|\sinh(A_ex)|\ge\sinh(A_e\sigma)>0$. Thus, as $|t|\to\infty$,
+
+$$
+M_p(x)=x^2(I+O(|t|^{-1})),\qquad M_p(x)^{-1}=O(|t|^{-2}),\qquad
+M_p'(x)=O(|t|),\qquad
+F_p(\sigma+it)=\sum_eA_e\coth(A_e(\sigma+it))+O(|t|^{-1}).
+\tag{52.4}
+$$
+
+These estimates apply to each fixed surrogate point as well. Suppose two responses agree. Let $H(t)$ be the difference of their hyperbolic sums in (52.4); then $H(t)=O(t^{-1})$ as $t\to+\infty$. Each sum has the uniformly absolutely convergent expansion
+
+$$
+\sum_eA_e\coth(A_e(\sigma+it))
+ =\sum_eA_e+2\sum_e\sum_{n\ge1}A_e e^{-2nA_e\sigma}e^{-2inA_et}.
+\tag{52.5}
+$$
+
+For every real $\omega$, $T^{-1}\int_0^T H(t)e^{i\omega t}\,dt\to0$, since $H$ is locally bounded and tends to zero. Uniform absolute convergence permits taking this mean term by term in (52.5). At $\omega>0$ it gives equality of the Bohr coefficients
+
+$$
+2e^{-\sigma\omega}\sum_{e,n\ge1:\,2nA_e=\omega}A_e.
+\tag{52.6}
+$$
+
+If the length multisets differ, choose their smallest length $A_*$ with different multiplicities. At $\omega=2A_*$ all shorter-length contributions cancel and longer lengths cannot contribute. The remaining coefficient difference is $2A_*e^{-2\sigma A_*}$ times that nonzero multiplicity difference, a contradiction. This recovers the entire length multiset and $E$, including all harmonic collisions.
+
+For the vertex information return to the positive real axis. Put $A_{\rm tot}=\sum_eA_e$ and $M_0(x)=\operatorname{diag}(P_v(x))$. The difference $M_p-M_0$ and its derivative are exponentially small times a polynomial in $x$, whereas $M_0^{-1}=O(x^{-2})$. The inverse identity and determinant differentiation give, for some $b>0$,
+
+$$
+\begin{aligned}
+F_p(x)&=q_p(x)+O(e^{-bx}),\\
+q_p(x)&=A_{\rm tot}-\frac Ex+\sum_v\frac{2x+h_v}{x^2+h_vx+j_v},\\
+q_p(x)&=A_{\rm tot}+\frac{2V-E}{x}+O(x^{-2})\qquad(x\to+\infty).
+\end{aligned} \tag{52.7}
+$$
+
+A nonzero rational function cannot be exponentially small at positive infinity. Thus equal full responses have identical rational parts $q_p$. Since $E$ is already known, their $x^{-1}$ coefficient at infinity gives $V$. Moreover
+
+$$
+q_p(x)-A_{\rm tot}+E/x=\sum_vP_v'(x)/P_v(x)
+\tag{52.8}
+$$
+
+has at each root a simple pole whose residue is its total root multiplicity, including multiplicity two within a quadratic. These positive integer residues cannot cancel, so unique partial fractions recover the unpaired root multiset. If $h_v>0$, $j_v=0$ gives exactly one zero root and $j_v>0$ gives none. Consequently
+
+$$
+V_0=\operatorname*{Res}_{x=0}(q_p(x)+E/x),\qquad G=V-V_0.
+\tag{52.9}
+$$
+
+This completes the proof. $\square$
+
+The residue in (52.9) belongs to the rational component, not to the full spectral trace near zero. A formal vertex with $h_v=j_v=0$ contributes two zero roots, so the same formula does not count its zero ground once. The vertical-line argument is an exact uniqueness proof; the finite noisy design below neither measures complex frequencies nor continues noisy observations analytically.
+
+## 53. The same universal finite design and compact noise separation
+
+**Theorem 53.1 (Finite exact samples and uniform noisy counts).** Keep the count bounds of §43 and the unchanged bound
+
+$$
+L_*=(2V_{\max}+3)^{2E_{\max}},\qquad
+M_*=(4V_{\max}+2)L_*.
+\tag{53.1}
+$$
+
+Any $M_*$ distinct positive raw scalar resolvent readings, at shifts $s_i=x_i^2$, determine the exact invariants of Theorem 52.1 on physical graphs with arbitrary finite mixed grounds. This exact assertion requires no class-wide upper bounds on lengths, incidences or grounds. On the compact surrogate of (43.1) with $0\le j_v\le j_{\max}<\infty$, every such fixed design has a Borel decoder and a positive uniform additive error tolerance for $E,V,\beta_1$, including the zero-incidence closure. If in addition
+
+$$
+h_v\ge h_{\min}>0,\qquad
+j_v\in\{0\}\cup[j_{\min},j_{\max}],\qquad j_{\min}>0,
+\tag{53.2}
+$$
+
+the same assertion holds jointly for $G$. The gap is in $j_v=g_v/m_v$. No lower bound on individual conductivities, masses or incidences is imposed.
+
+Proof. Define $S,N,P$ exactly as in (44.1), now using $M_p$ from (52.3). The added term in $N$ is $S\operatorname{diag}(j_v)$. It has polynomial degree zero in $x$ and exponents already in (44.3). Hence the entry degree remains at most two, the determinant degree at most $2V$, and (44.2) holds verbatim:
+
+$$
+F=P'/P-(V-1)S'/S-E/x.
+\tag{53.3}
+$$
+
+Here $S,P>0$ on $x>0$. The exact comparison numerator (44.5), with these grounded determinants, therefore still has polynomial degree at most $4V_{\max}+1$ and at most $L_*$ distinct real exponents. Lemma 45.1 bounds its real zeros by $M_*-1$ unless it vanishes identically. Agreement at $M_*$ distinct positive nodes forces full-response equality, and Theorem 52.1 supplies the invariants. Both loop incidences and every parallel-edge factor in $S$ are retained. Thus neither the bound nor the real-zero argument in §§43–45 needs enlargement.
+
+For noise, let $K^g$ be the finite disjoint union of the compact parameter sets of §37.2 with $j\in[0,j_{\max}]^V$. The raw sample map
+
+$$
+\Phi(p)=(F_p(x_i)/(2x_i))_{i=1}^{M_*}
+\tag{53.4}
+$$
+
+is continuous by $M_p(x_i)\succeq x_i^2I$. For each nonempty count class $c=(V,E)$, its image $Y_c$ is compact. The exact implication just proved and Theorem 52.1 on the entire surrogate make distinct count images disjoint. There are finitely many, so, if at least two occur,
+
+$$
+\delta=\min_{c\ne c'}\operatorname{dist}_\infty(Y_c,Y_{c'})>0.
+\tag{53.5}
+$$
+
+Return the first nearest image in a fixed ordering. Distance to each compact image is continuous, so this finite rule is Borel. If each raw reading error is at most $\delta/4$, the true image is within $\delta/4$ and any other count image is at least $3\delta/4$ away. This gives the claimed counts and their connected-topology value $\beta_1=E-V+1$. A single possible count class needs only the constant decoder.
+
+Under (53.2), restrict $K^g$ by those closed conditions and instead label its compact classes by $c=(V,E,G)$. A fixed ground pattern is closed because of the gap in $j$; a fixed ground count is a finite union of such sets. Every $h_v$ stays positive, so (52.9) separates differing $G$ labels even at zero individual incidences. The same compact-image and nearest-image proof applies. $\square$
+
+The labels at zero incidence are the original topology labels, as in §37.2; no limiting physical operator is asserted. The tolerance depends on the compact bounds and chosen nodes and is not quantified here. The design has only positive real shifts. The count bound is sufficient, not asserted minimal, and no exact pairing of roots or bounded-error recovery of individual physical coefficients follows.
+
+## 54. Physical grounded flux Hodge pairing and the hard-clamp boundary
+
+**Theorem 54.1 (The flux complex with finite ground currents).** For the actual physical model (52.1), let $\Gamma=\{v:g_v>0\}$ and
+
+$$
+H_1^g=\bigoplus_eL^2((0,\ell_e),c_e\,dr)\oplus\mathbb C^{\Gamma},\qquad
+d_gu=((u_e')_e,(\sqrt{g_v}u_v)_{v\in\Gamma})
+\tag{54.1}
+$$
+
+with domain the continuous-temperature form domain in $H_0$. Then $L_g=d_g^*d_g$ and, writing $L_1^g=d_gd_g^*$,
+
+$$
+\begin{aligned}
+\dim\ker L_g&=\mathbf1_{\{G=0\}},\\
+\dim\ker L_1^g&=E+G-V+\mathbf1_{\{G=0\}},\\
+\operatorname{Tr}e^{-tL_g}-\operatorname{Tr}e^{-tL_1^g}
+ &=V-E-G\qquad(t>0).
+\end{aligned} \tag{54.2}
+$$
+
+All positive spectral multiplicities pair. Therefore the scalar spectrum determines the entire degree-one spectrum for this flux complex, including its zero multiplicity.
+
+Proof. Density follows by edge-interior approximation and arbitrarily narrow endpoint interpolations realizing independent vertex values. The squared graph norm of $d_g$ is the closed form norm squared $\|u\|_{H_0}^2+q_g(u)$, so $d_g$ is closed and densely defined and its squared norm is $q_g$. Orient each edge and let $n_{e,v}$ be $-1$ at its initial endpoint and $+1$ at its terminal endpoint. For $\zeta_e\in H^1(0,\ell_e)$ put $b_v(\zeta)=\sum_{e\ni v}n_{e,v}c_e\zeta_e(v)$, summing both incidences of a loop. Integration by parts gives
+
+$$
+\begin{aligned}
+\mathcal D(d_g^*)&=\bigoplus_eH^1(0,\ell_e)\oplus\mathbb C^{\Gamma},\\
+(d_g^*(\zeta,z))_e&=-(c_e/\rho_e)\zeta_e',\\
+(d_g^*(\zeta,z))_v&=
+ \bigl(b_v(\zeta)+\mathbf1_{\{v\in\Gamma\}}\sqrt{g_v}z_v\bigr)/m_v.
+\end{aligned} \tag{54.3}
+$$
+
+There is no incidence-balance condition on the full adjoint domain; it is a kernel condition. Interior tests in $\ker d_g^*$ make each $\zeta_e$ constant. Independent vertex values then impose
+
+$$
+B J+I=0,\qquad J_e=c_e\zeta_e,\qquad
+I_v=\sqrt{g_v}z_v\ (v\in\Gamma),\quad I_v=0\ (v\notin\Gamma),
+\tag{54.4}
+$$
+
+where $B$ is the oriented vertex-edge incidence matrix. These are actual edge and ground current variables. Since the graph is connected, $\operatorname{rank}B=V-1$ and $\operatorname{ran}B$ is the zero-sum subspace. Adding one or more ground columns $\sqrt{g_v}\mathbf e_v$ raises the rank to $V$. The kernel dimension of this $V$ by $(E+G)$ matrix is precisely the second line of (54.2). The kernel of $d_g$ consists of constants on the connected graph that vanish at every positive ground, giving its first line. Polar decomposition pairs the positive spectra with multiplicities. The scalar resolvent is trace class by the grounded version of Lemma 18.1, and its heat trace is finite for $t>0$. Pairing and the finite kernels give the supertrace and the spectral assertion, using the recovered $E,V,G$. $\square$
+
+The ground coordinates in (54.1) are essential: omitting them changes the factorization of the finite-ground form. At $G=0$, this reduces to §19. This theorem concerns actual physical parameters, not arbitrary surrogate points.
+
+**Proposition 54.2 (An explicit four-edge hard-clamp unitary).** In a different boundary model, hard-clamped vertices have value zero and have no dynamic coordinate. Consider the path
+
+$$
+p_0\xrightarrow{e_1}p_1\xrightarrow{e_2}p_2
+       \xrightarrow{e_3}p_3\xrightarrow{e_4}p_4
+\tag{54.5}
+$$
+
+with $p_0,p_4$ clamped. Give all four edges length, conductivity and density one, and the three internal vertices dynamic mass one and zero finite ground. Identify $p_0,p_4$ to one clamped vertex $q_0$, obtaining the simple cycle with oriented edges $q_0\to q_1\to q_2\to q_3\to q_0$. The scalar operators are unitarily equivalent, although their underlying cycle counts are $0$ and $1$, and their clamp counts are $2$ and $1$.
+
+Proof. Both scalar Hilbert spaces are explicitly $L^2(0,1)^4\oplus\mathbb C^3$. With the displayed orientations the unitary is
+
+$$
+U(u_1,u_2,u_3,u_4;a_1,a_2,a_3)
+       =(u_1,u_2,u_3,u_4;a_1,a_2,a_3),
+\tag{54.6}
+$$
+
+where edge $e_i$ of the path maps to edge $q_{i-1}\to q_i$ of the cycle, with $q_4=q_0$. Its inverse is the same coordinate identification. In both graphs the form domain is exactly the edgewise $H^1$ vectors with
+
+$$
+u_1(0)=u_4(1)=0,\qquad
+u_1(1)=u_2(0)=a_1,\qquad
+u_2(1)=u_3(0)=a_2,\qquad
+u_3(1)=u_4(0)=a_3,
+\tag{54.7}
+$$
+
+and the form is $\sum_{i=1}^4\int_0^1|u_i'|^2\,dr$. Hence $U$ preserves the Hilbert inner product and form, and $L_{\rm cycle}U=UL_{\rm path}$ with the corresponding operator domains. For the relative derivative $d_Du=(u_i')_{i=1}^4$, the identity unitary on $L^2(0,1)^4$ also intertwines $d_D$. Its scalar kernel is zero. Edgewise constant fluxes satisfy only the three internal balances, whose matrix in both models is
+
+$$
+B_{\rm dyn}=\begin{pmatrix}
+1&-1&0&0\\0&1&-1&0\\0&0&1&-1
+\end{pmatrix}.
+\tag{54.8}
+$$
+
+Thus each relative flux kernel is $\mathbb C(1,1,1,1)$, of dimension one. This preserves the relative Hodge invariant, as unitary equivalence requires, while the original underlying counts differ. The hard-clamp pair is outside (52.1), where every vertex has positive dynamic mass and every ground is finite. $\square$
+
+The proof source for §§52–54 is `metric-mixed-ground-trace-proof.txt` from the author pipeline. This continuation was independently checked and written by a Codex CLI worker against Theory revision `af95dc92348afb8c70e6ce55fbb279529a04cea3`, especially Lemma 18.1 and §§34,37–47,49–51. The vertical-line means supply the mixed-ground length argument; §§43–45 supply the unchanged finite-sample bound. Sections 49–51 concern additional local observations on a specific parallel-edge family and make no general individual-incidence inverse claim.
+
+For external background, Olaf Post, [*Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3 and Theorem 4.3, treats edgewise metric-graph Laplacians and their cohomological index. Michał Ławniczak, Pavel Kurasov, Szymon Bauch, Małgorzata Białous, Vitalii Yunko and Leszek Sirko, [*Hearing Euler characteristic of graphs*, arXiv:2007.10654v1](https://arxiv.org/abs/2007.10654v1), §I and the Appendix, treats standard Kirchhoff quantum graphs and Euler-characteristic recovery using finitely many low eigenenergies. These original texts were checked; their arXiv histories list v2 and v1, respectively, as the latest versions at that check. Their scalar Hilbert spaces are edge-only, whereas (52.1) includes dynamic vertex masses and mixed finite grounds; their results are background rather than proofs of this extension. No external priority, minimal sample count, effective noise modulus, graph-isomorphism recovery or Lean/kernel verification is asserted.
+
+## 追加锚（本行以下为增补区）

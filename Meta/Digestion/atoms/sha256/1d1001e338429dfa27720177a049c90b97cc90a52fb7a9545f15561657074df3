@@ -1,0 +1,78 @@
+**Theorem 52.1 (Exact invariants for mixed finite grounds).** The full scalar spectrum of $L_g$, including multiplicities, determines the multiset of effective lengths $\{A_e\}$, $E,V,\beta_1=E-V+1$, $G$, and the unpaired multiset of all roots of
+
+$$
+P_v(x)=x^2+h_vx+j_v\qquad(v\in V). \tag{52.2}
+$$
+
+The root multiset includes repeated, coincident and nonreal roots. The assertion does not identify their pairing into vertex polynomials. Equality of the extended responses below also determines $E,V$ and both multisets when some incidences vanish; the ground-count assertion holds there whenever every $h_v>0$.
+
+Proof. Use the endpoint blocks $B_e(x)$ and endpoint maps $J_e$ of (43.2), and define
+
+$$
+\begin{aligned}
+M_p(x)&=x^2I+\operatorname{diag}(j_v)
+                         +x\sum_eJ_e^{\mathsf T}B_e(x)J_e,\\
+T_p(x)&=\operatorname{Tr}(x^2+L_g)^{-1},\qquad F_p(x)=2xT_p(x)\\
+&=\sum_e[A_e\coth(A_ex)-1/x]
+                         +\operatorname{Tr}(M_p(x)^{-1}M_p'(x)).
+\end{aligned} \tag{52.3}
+$$
+
+For physical parameters this is Lemma 18.1 with the finite ground diagonal retained. Indeed the unnormalized current matrix acquires $\operatorname{diag}(g_v)$. Its derivative in $s=x^2$ is still $P_s^*P_s$: derivatives of the homogeneous extension have zero vertex values, and the constant ground form contributes no derivative. Normalization by $D^{-1/2}$, $D=\operatorname{diag}(m_v)$, gives $M_p(x)$ and changes the determinant only by an $x$-independent factor. The Dirichlet edge traces are unchanged.
+
+For formal nonnegative incidences and $j_v\ge0$, the last line of (52.3) defines the extended response. The positivity calculation of §37.2 gives $M_p(x)\succeq x^2I$ for real $x>0$. Hence this response is continuous in all parameters there, also at zero incidence. Its entries, determinant and logarithmic derivative have meromorphic continuations in $x$; the determinant is not identically zero because it is positive on the positive real axis. Equal responses there are consequently identical as meromorphic functions. At physical points (52.3) also agrees with the continued spectral trace in $\operatorname{Re}x>0$. The edge Dirichlet denominators have no zeros in that half-plane; a kernel of the physical current matrix there would produce an eigenfunction at $-x^2$, outside the nonnegative spectrum.
+
+Fix $\sigma>0$. Along $x=\sigma+it$ each hyperbolic entry and its $x$ derivative is bounded: in particular $|\sinh(A_ex)|\ge\sinh(A_e\sigma)>0$. Thus, as $|t|\to\infty$,
+
+$$
+M_p(x)=x^2(I+O(|t|^{-1})),\qquad M_p(x)^{-1}=O(|t|^{-2}),\qquad
+M_p'(x)=O(|t|),\qquad
+F_p(\sigma+it)=\sum_eA_e\coth(A_e(\sigma+it))+O(|t|^{-1}).
+\tag{52.4}
+$$
+
+These estimates apply to each fixed surrogate point as well. Suppose two responses agree. Let $H(t)$ be the difference of their hyperbolic sums in (52.4); then $H(t)=O(t^{-1})$ as $t\to+\infty$. Each sum has the uniformly absolutely convergent expansion
+
+$$
+\sum_eA_e\coth(A_e(\sigma+it))
+ =\sum_eA_e+2\sum_e\sum_{n\ge1}A_e e^{-2nA_e\sigma}e^{-2inA_et}.
+\tag{52.5}
+$$
+
+For every real $\omega$, $T^{-1}\int_0^T H(t)e^{i\omega t}\,dt\to0$, since $H$ is locally bounded and tends to zero. Uniform absolute convergence permits taking this mean term by term in (52.5). At $\omega>0$ it gives equality of the Bohr coefficients
+
+$$
+2e^{-\sigma\omega}\sum_{e,n\ge1:\,2nA_e=\omega}A_e.
+\tag{52.6}
+$$
+
+If the length multisets differ, choose their smallest length $A_*$ with different multiplicities. At $\omega=2A_*$ all shorter-length contributions cancel and longer lengths cannot contribute. The remaining coefficient difference is $2A_*e^{-2\sigma A_*}$ times that nonzero multiplicity difference, a contradiction. This recovers the entire length multiset and $E$, including all harmonic collisions.
+
+For the vertex information return to the positive real axis. Put $A_{\rm tot}=\sum_eA_e$ and $M_0(x)=\operatorname{diag}(P_v(x))$. The difference $M_p-M_0$ and its derivative are exponentially small times a polynomial in $x$, whereas $M_0^{-1}=O(x^{-2})$. The inverse identity and determinant differentiation give, for some $b>0$,
+
+$$
+\begin{aligned}
+F_p(x)&=q_p(x)+O(e^{-bx}),\\
+q_p(x)&=A_{\rm tot}-\frac Ex+\sum_v\frac{2x+h_v}{x^2+h_vx+j_v},\\
+q_p(x)&=A_{\rm tot}+\frac{2V-E}{x}+O(x^{-2})\qquad(x\to+\infty).
+\end{aligned} \tag{52.7}
+$$
+
+A nonzero rational function cannot be exponentially small at positive infinity. Thus equal full responses have identical rational parts $q_p$. Since $E$ is already known, their $x^{-1}$ coefficient at infinity gives $V$. Moreover
+
+$$
+q_p(x)-A_{\rm tot}+E/x=\sum_vP_v'(x)/P_v(x)
+\tag{52.8}
+$$
+
+has at each root a simple pole whose residue is its total root multiplicity, including multiplicity two within a quadratic. These positive integer residues cannot cancel, so unique partial fractions recover the unpaired root multiset. If $h_v>0$, $j_v=0$ gives exactly one zero root and $j_v>0$ gives none. Consequently
+
+$$
+V_0=\operatorname*{Res}_{x=0}(q_p(x)+E/x),\qquad G=V-V_0.
+\tag{52.9}
+$$
+
+This completes the proof. $\square$
+
+The residue in (52.9) belongs to the rational component, not to the full spectral trace near zero. A formal vertex with $h_v=j_v=0$ contributes two zero roots, so the same formula does not count its zero ground once. The vertical-line argument is an exact uniqueness proof; the finite noisy design below neither measures complex frequencies nor continues noisy observations analytically.
+
