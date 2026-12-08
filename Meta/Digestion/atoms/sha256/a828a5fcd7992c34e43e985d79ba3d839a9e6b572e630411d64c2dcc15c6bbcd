@@ -1,0 +1,8 @@
+**Corollary 61.2 (Fixed finite scalar-query risk).** Under the experiment that reveals the exact vector (61.1) and only the fixed finite scalar readings (61.2), the minimax error for identifying $G$, $\dim\ker L_1$, or $\mathcal I$ is exactly $1/2$. This remains true with private randomness, adaptive ordering within the prescribed finite list, repeated queries, or stopping.
+
+*Proof.* Every allowed scalar reply is identical under $A$ and $B$. Coupling the private seeds makes the complete transcript identical. The two binary error probabilities therefore sum to at least one, and a fair guess attains the bound. The boundary observation is a different target: (61.5) separates it at every shift, but (61.6) shows that its gap vanishes linearly with the added ground.
+
+### 61.3. Scope and source
+
+This is a `repo-derived` continuation from the supplied `heat-fixed-masses-owner-proof.txt`, using the determinant and analytic inversion framework of §60 and the grounded flux identity of §54. An independent Pro review confirmed the spectral calibration and the uniform derivative bound, including the resulting admittance gap. The finite-query statement concerns the fixed design chosen before the pair is constructed. Constants in (61.6), the admissible $\lambda$, and the neighbourhood in $x$ may depend on the rates, query locations, and selected high grounds. No positive lower bound for the boundary gap independent of the design or of $x$ is claimed. No Lean or kernel verification is asserted.
+

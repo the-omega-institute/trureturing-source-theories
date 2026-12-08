@@ -1,0 +1,4 @@
+## 61. Fixed masses, an added ground, and an all-shift boundary order
+
+This continuation uses the `generic-v1` atomizer and starts after the append anchor of the immutable Theory base `07e2d05c0af925630170bef88a56b0ec126a1d9a`. It extends §§54, 58, and 60. The new ground changes only ground conductances; every mass and every edge parameter is conserved.
+
