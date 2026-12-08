@@ -255,3 +255,60 @@ For attainment keep the two flags, $r=Ks$, $t=s$, and the source of §909 with i
 *Proof.* The vector $G^*/\|G\|$ is in the physical low space and in the support of $N$. Test the projected resolvent against this vector. Its scalar value is a nonnegative sum of the functions $\sqrt\beta/(\beta+\xi)$ with weights given by its spectral masses. In the square keep only pairs in the same band. For such a pair $\beta,\gamma$, integration on $[0,\min(\beta,\gamma)]\subset[0,1]$ gives at least $\min(\beta,\gamma)/(4\sqrt{\beta\gamma})\ge1/(4\exp(1/2))$. Sum the weights and apply Cauchy–Schwarz to the occupied bands. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 911. A geometric reverse tail with a compensating Gibbs gap
+
+**Theorem 911.1 (Separation of the bottom Schur and Gibbs contributions).** For every $K>0$ there is a physical single-main-flag reference as in §909 with $r=Ks$, $s=1/n$, and both reference rows nonzero. For its actual reverse row, $a_G\asymp s$ and $\eta_{\rm op}\to0$. In the normalization of §910, the reverse contribution to the bottom Schur quadratic evaluated on the baseline Petz factor has order $t^2s\|G\|^2$, while the negative reverse contribution after fitting the principal source square has magnitude of order $t^2s\log(1/s)\|G\|^2$. On the same family the physical Gibbs partition gap is bounded below by a fixed positive multiple of $r/n$, uniformly for $P$ in any fixed compact set of faithful retained qubit densities. In particular, uniformly over actual sources of the chart with those marginals and tail trace $r$, the true loss satisfies $\Delta\gtrsim r/n$ and the ordinary recovery error obeys $e^2/\Delta\to0$. The sources may have nonzero main-to-tail coherence.
+
+*Proof.* Let $D_n=\operatorname{diag}(0,\dots,n-1)$, $v=n^{-1/2}(1,\dots,1)^T$, $S_n=\sum_{j=0}^{n-1}e^{-j}$ and $\alpha=r/(8n)$. On an $n$-dimensional core put $N_{\rm core}=\alpha e^{-D_n}$ in its spectral coordinates. Declare $\mathbb Cv$ the physical low space of the core and $v^\perp$ its physical high space. Place the high core coordinates on a set $X$ of $n-1$ environment labels and the low core coordinate on a label $y$ outside $X$. There is an additional label $*$. The high conditional mass of the core is $\alpha S_n(1-1/n)$. Its low conditional mass is $\alpha S_n$, since the actual low mass is $\alpha S_n/n$ and $s=1/n$. Give the high $y$ coordinate conditional mass $r/8$ and the low $X$ coordinates total conditional mass $r/4$ split equally. Fill the remaining positive conditional masses on the two star coordinates, denoted $a_*,b_*$. These satisfy $a_*/r\to7/8$ and $b_*/r\to3/4$. All fillers are diagonal in the physical retained basis. The disjoint core labels make the retained coherence of the tail vanish. Its physical marginal is exactly $rQ$ after normalization by $1+s$.
+
+Use $t=e^{-n}$, the main block $M=(1-r)\operatorname{diag}(1,s)$, and the rows $F=\sqrt{a_*}\langle H_*|$ and $G=\sqrt{\alpha S_n}\,v^*$, where $H_*$ is the star high coordinate. Both are physical conjugate rows of the reference with factor $t\sqrt s$ as in §909. The bridges connect different environment labels and hence preserve the retained marginal. The relative squared norm of the forward edge is $t^2/(1-r)$. For the reverse edge use
+$
+\langle v,N_{\rm core}^{-1}v\rangle=\frac1{\alpha n}\sum_{j=0}^{n-1}e^j .
+$
+Thus $\eta_{\rm op}=O(t+t e^{n/2}/n)$, and the full physical reference is positive and faithful for large $n$.
+
+The projected resolvent acting on $G^*/\|G\|$ has only its low $v$ component. Upon integrating over $[0,\infty)$, its squared norm is $n^{-2}\sum_{i,j=0}^{n-1}\phi(i-j)$ where $\phi(x)=x/(2\sinh(x/2))$ and $\phi(0)=1$, by §895. This has order $1/n$ since $\phi$ is positive and summable on integers. The contribution of $\xi>1$ is at most $\|N_{\rm core}\|=\alpha=o(1/n)$, proving $a_G\asymp s$. Denote the actual bottom Schur factor by $W_\xi=S_\xi^{-1/2}V(N+\xi I)^{-1}$ as in §910 and the baseline Petz factor of the tail by $G_T=\sqrt P Q^{-1/2}\sqrt{N/(1+s)}$. On the core the only incoming bridge is the reverse edge. On the main flag the Schur complement $S_\xi$ is diagonal because the two bridge inputs are in different invariant summands of $N$. The integrated core part of $\|W_\xi G_T^*\|_2^2$ lies between fixed multiples of $t^2\|G\|^2 a_G$ and $t^2\|G\|^2(a_G+s+\alpha)$. For the lower bound use the main high inverse on $[0,1]$ and the physical low part of $Q^{-1/2}$. For the upper bound use the uniform relative Schur estimate, the uncompressed identity $\int_0^\infty N(N+\xi I)^{-2}d\xi=I$ on the support, and the $\alpha$ bound on the projected tail integral beyond one. This proves the assertion for the reverse bottom quadratic.
+
+For the corresponding principal fit consider only the reverse row on the core. This sector is entirely deep at the threshold $s e^{-\sqrt{\log(1/r)}}$ because $\alpha/s=K/(8n)$. Write $\Lambda=\log(1/s)$, $\ell=\log(1/r)$, $U_b=A_M^{1/2}M^{-1}V_b$ and $L_0=-\log N-\Lambda P_L-C_0I$ on the core, with $C_0$ bounded as in §909. The floor of $L_0$ is $\ell-O(1)$. For $K_N=-\log N$ its reverse leading terms are $T_0=\operatorname{Tr} U_b K_N U_b^*$ and $k_0=U_b K_N$. The actual reverse profile $c/(c+\xi)$ changes them by $O(\|U_b\|_2^2)$ and $O_2(\|U_b\|_2)$, respectively, since $c=1-r$ is bounded away from zero. As $U_bP_L=U_b$, one has $k_0=U_bL_0+(\Lambda+C_0)U_b$ and exactly
+$
+ T_0-\|k_0L_0^{-1/2}\|_2^2
+ =-(\Lambda+C_0)\|U_b\|_2^2
+   -(\Lambda+C_0)^2\|U_bL_0^{-1/2}\|_2^2.
+$
+The centre $k_0 L_0^{-1}$ has norm $O(\|U_b\|_2)$ since $\ell=\Lambda+O(1)$. Hence the profile errors leave a negative contribution of magnitude $\asymp \Lambda\|U_b\|_2^2$. The uniform main source floor gives $\|U_b\|_2^2\asymp t^2s\|G\|^2$. This identifies the logarithmic size discrepancy between these two terms.
+
+Now let $Z=\exp(\log B_T+\log P-\log Q)$ with $B_T=N/(1+s)$, and all retained operators lifted to the tail. For diagonal $P$ with populations $p_H,p_L$ the pads contribute exactly their conditional masses weighted by $p_H,p_L$. On the core the trace of $Z$ is
+$
+ \alpha p_H\operatorname{Tr} e^{-D_n+\lambda vv^*},
+ \qquad \lambda=\log\!\big(p_L/(sp_H)\big).
+$
+The physical weighted core mass is $\alpha p_H S_n[1+(e^\lambda-1)/n]$. Since $\lambda=O(\log n)$ and
+$\lambda vv^*\le\vartheta(I+D_n)$ with
+$\vartheta=\lambda\langle v,(I+D_n)^{-1}v\rangle=O(\log^2(n)/n)$, comparison of eigenvalues gives
+$
+ S_n\le \operatorname{Tr}e^{-D_n+\lambda vv^*}
+ \le e^\vartheta\sum_{j=0}^{n-1}e^{-(1-\vartheta)j}
+ =S_n+O(\vartheta).
+$
+Here $\lambda$ is positive eventually, uniformly on the diagonal compact set. The last error follows from the uniform geometric sum of $(1+j)e^{-j/2}$. As $ns=1$, this gives the diagonal limit
+$
+ \frac{r-\operatorname{Tr}Z}{\alpha}
+ \longrightarrow \frac{p_L}{1-e^{-1}}
+$
+uniformly on compact faithful diagonal sets.
+
+For general $P$ the star and its complement are invariant under the two reference and retained logarithms in $Z$. Each contributes a nonnegative gap relative to its physical weighted mass. Indeed, on either group the Gibbs variational principle and data processing bound the logarithm of its partition function above by $\log\operatorname{Tr}\exp(\log Q_g+\log P-\log Q)$, where $Q_g$ is the unnormalized physical reference marginal on that group. Its normalizing trace cancels when applying data processing to an unnormalized reference. Since $Q_g,Q$ are diagonal, Golden–Thompson bounds that trace by the physical weighted mass $\operatorname{Tr}(P Q_g Q^{-1})$.
+
+Write $A=\log P$ on the retained space and $E=A-\operatorname{diag}(A)$. On the complement of the star, first replace $A$ by its retained diagonal. Its exponential diagonal entries satisfy $e^{A_{ii}}\le P_{ii}$ by scalar Jensen on eigenvector weights. The preceding diagonal argument on this group then gives a gap at least $c\alpha$ relative to its physical weighted mass. Passing from $\operatorname{diag}(A)$ to $A$ increases the trace there by at most $Cr\|E\|^2$. In fact, the off-diagonal retained operator exchanges each core coordinate with its paired pad, while the initial exponential preserves the core and pad spaces. Its first trace derivative therefore vanishes. At interpolation parameter $u$ the second trace derivative is
+$
+ \int_0^1\operatorname{Tr}\big(e^{(1-v)H_u}E e^{vH_u}E\big)\,dv,
+ \qquad H_u=H_0+uE
+$
+with the lifted $E$ on the group. In spectral coordinates of $H_u$, weighted arithmetic-geometric mean bounds the derivative by $\|E\|^2\operatorname{Tr}e^{H_u}$. The trace here is $O(r)$ by the diagonal comparison and the bounded operator shift. This proves the stated quadratic cost.
+
+The star gap is at least $c' r\|E\|^2$. To prove that, write the traceless parts of $A$ and $\log\operatorname{diag}(a_*,b_*)$ as $d\sigma_z+E$ and $k\sigma_z$, where $k=\tfrac12\log(a_*/b_*)$ and $\sigma_z=\operatorname{diag}(1,-1)$. Put $b=(d^2+\|E\|^2)^{1/2}$. After removing the common scalar exponential and the trace factor two, the Golden–Thompson gap is the chord gap of $f(x)=\cosh\sqrt{x}$ between $(k-b)^2$ and $(k+b)^2$, with weights $(1-d/b)/2,(1+d/b)/2$. This is obtained by multiplying the two Pauli exponentials and taking the trace. The weighted argument is $k^2+b^2+2kd$. The case $b=0$ is immediate. As $f''\ge1/12$ on $[0,\infty)$ by its power series, the chord gap is at least one twenty-fourth the weighted variance of the two endpoints, which is $4k^2\|E\|^2$. The scalar exponential is comparable to $r$ and $|k|$ has a fixed positive lower bound. If $Cr\|E\|^2\le c\alpha/2$, the complement already supplies the bound. Otherwise the star supplies it. This proves $r-\operatorname{Tr}Z\gtrsim\alpha$ uniformly on the whole compact set.
+
+Finally consider the physical pinched reference $\bar B=(M\oplus N)/(1+s)$ and the same source $A$ with arbitrary allowed cross block $X$. The baseline loss $\bar\Delta$ obeys $\bar\Delta\ge\mathcal H+(\ell-O(1))\mu$ by §889 and the main marginal identity from §909. In particular $\mathcal H\ge r-\operatorname{Tr}Z$. The relative reference comparison gives $|\Delta-\bar\Delta|\le-\log(1-\eta_{\rm op})=o(\alpha)$ by log monotonicity and exact retained marginals, so $\bar\Delta/\Delta\to1$ uniformly. Section 889 bounds the trace residual of $A^d,\bar B$ by $C\sqrt{r(\mathcal H+\mu)}$. The discarded source cross block has trace norm $O(\sqrt\mu)$ by its fixed main rank. Both terms are $o(\sqrt\Delta)$. The amplification in $Q^{-1/2}$ is at most $O(s^{-1/2})$, whereas $\|B-\bar B\|_1=O(ts)$ by its two rows. Powers–Størmer and the Gram product inequality give $\|\mathcal R_B(P)-\mathcal R_{\bar B}(P)\|_1=O(\sqrt t)=o(\sqrt\alpha)$. This proves the claimed uniform ratio. As an explicit coherent source take $A_T=B_T$, $A_M=P-rQ$ and $X=t\sqrt{s}\,|H_M\rangle G$. The exact marginal follows since the main and tail labels differ. The relative source cross norm tends to zero by the floor $\alpha e^{-(n-1)}/(1+s)$ of its tail for large $n$, so this source is positive as well. $\square$
+
+## 追加锚（本行以下为增补区）
