@@ -1,0 +1,53 @@
+## 442. Critical-separation cap-scale true slow-prefix reset
+
+This append is based on Theory pin `2bbcd39261082ca86fc1d13e2209f2e6c96fdf47`.
+It extends Continuation VI §441 from its strictly separated high band to critical separation.
+The antecedents are Continuation V §303, Projection entropy control, including singular cold factors,
+§§320–322, Occupation and spectral budgets down to critical separation and its completion,
+§327, First-order rigidity of the actual low spectral tail, and §343,
+Exact physical thermal replacement and the signed energy deficit remainder.
+The physical normalization is that of Wu’s Remark 3.15 and equations
+(3.54)–(3.55). [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+
+Let $S=\{1,\ldots,k\}$ be an initial physical prefix and $F$ its nonempty fast suffix.
+Their dimensions are fixed. The empty prefix is allowed with $D=1$.
+Keep every exchange sign in the literal forward strings
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{l<i,\,\varepsilon_{li}=-1}Z_l\right)e_i,\qquad Q_i=J_iJ_i^*.
+$$
+Fix $K\Subset(1,\infty)$ and $C_0<\infty$. Assume
+$$
+\begin{gathered}
+p\in K,\qquad \theta=1/p,\qquad \mu=\min(\theta,1-\theta),\qquad
+0\le t_i\le T=o(\beta)\quad(i\in S),\\
+\mu\beta-C_0\le t_j\le\beta\quad(j\in F),\qquad \max_Ft_j=\beta\longrightarrow\infty,\\
+q_i=e^{-t_i},\qquad d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t}),\qquad
+D=\bigotimes_Sd_{t_i},\qquad D_F=\bigotimes_Fd_{t_j},\\
+c_p=[2\theta(1-\theta)]^{-1},\qquad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\qquad
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},\qquad
+\alpha=c_pg/\beta.
+\end{gathered}                                                    \tag{442.1}
+$$
+For an ordinary-trace density $\rho$ of any rank, the actual physical energy is
+$$
+\begin{gathered}
+w_i=\operatorname{Tr}\rho Q_i,\qquad
+M_i=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\qquad
+M'_i=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*),\\
+E_i=\frac{c_p}{1+q_i}
+ \big[w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i\big],\qquad
+E_S=\sum_SE_i,\qquad
+\Delta=\sum_iE_i-\alpha D(\rho\Vert D\otimes D_F).
+\end{gathered}                                                    \tag{442.2}
+$$
+All powers include zero eigenvalues by continuity. Put $\sigma=\rho_F$ and
+$T_S\rho=D\otimes\sigma$. The reduced jumps $J_j^F$ retain every sign on $F$.
+Their deficit $\Delta_F(\sigma)$ uses exactly $D_F$, $\alpha$ and the retained actual cap $\beta$.
+Define the actual fast energy gap and true reset remainder by
+$$
+H_F=\sum_F\big[E_j(\rho)-E_j(T_S\rho)\big],\qquad
+\mathfrak R_S=\Delta-\Delta_F(\sigma).
+$$
+

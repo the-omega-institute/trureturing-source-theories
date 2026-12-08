@@ -3961,3 +3961,312 @@ reset outside (441.2) remain unproved here. $o(B)$ alone is not $o(a)$
 when $B/a$ diverges. This draft is an ordinary proof, not official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 442. Critical-separation cap-scale true slow-prefix reset
+
+This append is based on Theory pin `2bbcd39261082ca86fc1d13e2209f2e6c96fdf47`.
+It extends Continuation VI §441 from its strictly separated high band to critical separation.
+The antecedents are Continuation V §303, Projection entropy control, including singular cold factors,
+§§320–322, Occupation and spectral budgets down to critical separation and its completion,
+§327, First-order rigidity of the actual low spectral tail, and §343,
+Exact physical thermal replacement and the signed energy deficit remainder.
+The physical normalization is that of Wu’s Remark 3.15 and equations
+(3.54)–(3.55). [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1)
+
+Let $S=\{1,\ldots,k\}$ be an initial physical prefix and $F$ its nonempty fast suffix.
+Their dimensions are fixed. The empty prefix is allowed with $D=1$.
+Keep every exchange sign in the literal forward strings
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_i=\left(\prod_{l<i,\,\varepsilon_{li}=-1}Z_l\right)e_i,\qquad Q_i=J_iJ_i^*.
+$$
+Fix $K\Subset(1,\infty)$ and $C_0<\infty$. Assume
+$$
+\begin{gathered}
+p\in K,\qquad \theta=1/p,\qquad \mu=\min(\theta,1-\theta),\qquad
+0\le t_i\le T=o(\beta)\quad(i\in S),\\
+\mu\beta-C_0\le t_j\le\beta\quad(j\in F),\qquad \max_Ft_j=\beta\longrightarrow\infty,\\
+q_i=e^{-t_i},\qquad d_t=\operatorname{diag}(e^{-t},1)/(1+e^{-t}),\qquad
+D=\bigotimes_Sd_{t_i},\qquad D_F=\bigotimes_Fd_{t_j},\\
+c_p=[2\theta(1-\theta)]^{-1},\qquad
+a=e^{-\theta\beta}+e^{-(1-\theta)\beta},\qquad
+g=\frac{(1-e^{-\theta\beta})(1-e^{-(1-\theta)\beta})}{1-e^{-\beta}},\qquad
+\alpha=c_pg/\beta.
+\end{gathered}                                                    \tag{442.1}
+$$
+For an ordinary-trace density $\rho$ of any rank, the actual physical energy is
+$$
+\begin{gathered}
+w_i=\operatorname{Tr}\rho Q_i,\qquad
+M_i=\operatorname{Tr}(\rho^{1-\theta}J_i\rho^\theta J_i^*),\qquad
+M'_i=\operatorname{Tr}(\rho^\theta J_i\rho^{1-\theta}J_i^*),\\
+E_i=\frac{c_p}{1+q_i}
+ \big[w_i+q_i(1-w_i)-q_i^\theta M_i-q_i^{1-\theta}M'_i\big],\qquad
+E_S=\sum_SE_i,\qquad
+\Delta=\sum_iE_i-\alpha D(\rho\Vert D\otimes D_F).
+\end{gathered}                                                    \tag{442.2}
+$$
+All powers include zero eigenvalues by continuity. Put $\sigma=\rho_F$ and
+$T_S\rho=D\otimes\sigma$. The reduced jumps $J_j^F$ retain every sign on $F$.
+Their deficit $\Delta_F(\sigma)$ uses exactly $D_F$, $\alpha$ and the retained actual cap $\beta$.
+Define the actual fast energy gap and true reset remainder by
+$$
+H_F=\sum_F\big[E_j(\rho)-E_j(T_S\rho)\big],\qquad
+\mathfrak R_S=\Delta-\Delta_F(\sigma).
+$$
+
+**Theorem 442.1 (critical-separation true prefix reset).**
+Along every family satisfying (442.1) and $\Delta\le0$,
+$$
+E_S=o(a),\qquad H_F=o(a),\qquad \mathfrak R_S=o(a),\qquad
+\Delta_F(\sigma)=o(a).                                           \tag{442.3}
+$$
+In addition, $\sigma\to|1\cdots1\rangle\langle1\cdots1|$.
+The statements are sequential for every moving weak reference $D$ as above,
+all exchange signs and ranks, and compact interior exponents including $p=2$.
+
+**Proof.** Write $G=\sqrt D$, $X=\sqrt\rho$ and
+$$
+V=\operatorname{Tr}_S[(G\otimes I)X]\ge0,\qquad
+h=\|X-G\otimes V\|_2^2,\qquad b=\operatorname{Tr}V^2=1-h,\qquad
+\tau=V^2/b.
+$$
+The signed prefix projection estimate in Theorem 441.1, fast-scale and high-band true prefix removal,
+gives $h\le E_S$.
+Lemma 303.1, the projection entropy bound, applies at each finite $\beta$ and gives
+$$
+H(\rho):=\operatorname{Tr}\rho\big(\log\rho-\log(D\otimes I)\big)
+ \le b\log b-bS(\tau)+(3+L)h,\qquad
+L=\|\log D\|\le k(T+\log2)=o(\beta).                              \tag{442.4}
+$$
+For clarity, its trace Taylor inequality uses $f(x)=x^2\log x^2$ and $f''\le6$.
+After subtracting the reference field, the gradient at $G\otimes V$ is
+$2G\otimes V(\log V^2+1)$, continuously extended at zero.
+It is orthogonal to $X-G\otimes V$. Thus the only reference-dependent error is $(3+L)h$.
+
+Set $b_j=\beta-t_j$ and $d_j=b_j/\beta$ on $F$.
+Expansion of the actual reference entropy gives exactly
+$$
+\begin{aligned}
+\Delta&=E_S-\alpha H(\rho)+\sum_FR_j,\\
+R_j/c_p&=\left[gd_j+1-g-\frac{2q_j}{1+q_j}\right]w_j
+ +\frac{q_j}{1+q_j}-\frac g\beta\log(1+q_j)
+ -\frac{q_j^\theta M_j+q_j^{1-\theta}M'_j}{1+q_j},\\
+1-g&=\frac{a-2e^{-\beta}}{1-e^{-\beta}}.
+\end{aligned}                                                    \tag{442.5}
+$$
+Compression concavity and Schatten Hölder give
+$M_j\le w_j^{1-\theta}(1-w_j)^\theta$ and
+$M'_j\le w_j^\theta(1-w_j)^{1-\theta}$.
+For $d_j>0$, retaining half the field and applying scalar Young gives
+$$
+R_j\ge c d_jw_j-Cq_j(1+d_j^{-N}),                                 \tag{442.6}
+$$
+where $N$ dominates $(1-\theta)/\theta$ and $\theta/(1-\theta)$ on $K$.
+The two absorption costs are respectively
+$Cq_jd_j^{-(1-\theta)/\theta}$ and $Cq_jd_j^{-\theta/(1-\theta)}$.
+For $b_j\le1$, (442.5) gives $R_j=c_pgd_jw_j+O(a)$.
+The total Young error is $O(a)$.
+Indeed $q_j\le e^{C_0}a$ when $d_j\ge1/4$, while
+$1\le b_j\le\beta/4$ gives an error bounded by
+$Ce^{-3\beta/4}(1+\beta^N)=o(a)$.
+Since $\alpha(3+L)=o(1)$, (442.4)–(442.6) and $\Delta\le0$ imply
+$$
+E_S=O(a),\qquad h=O(a),\qquad S(\tau)=O(\beta a),\qquad
+\sum_Fd_jw_j=O(a).                                                \tag{442.7}
+$$
+Entropy inversion gives $1-\lambda_{\max}(\tau)=O(a)$.
+Writing $z_\tau=1-\lambda_{\max}(\tau)$,
+$S(\tau)\ge-\log\lambda_{\max}(\tau)$ first makes $z_\tau$ small,
+and $S(\tau)\ge z_\tau\log(1/z_\tau)$ then applies with
+$\log(1/a)=\mu\beta+O(1)\asymp\beta$.
+For the top eigenline $P_\beta$ of $\tau$ this yields
+$$
+\|\sqrt\rho-G\otimes P_\beta\|_2=O(\sqrt a).                       \tag{442.8}
+$$
+
+Split the actual joint spectrum after its largest $d_S=\dim\mathcal H_S=2^k$ eigenvalues,
+writing $\rho=\rho_H+\rho_L$ and $\ell=\operatorname{Tr}\rho_L$.
+Best rank-$d_S$ approximation in (442.8) gives $\ell=O(a)$.
+Weyl's inequality applied to the roots gives the explicit moving high floor
+$$
+\lambda_{\min}(\rho_H|_{\operatorname{supp}\rho_H})\ge\tfrac14e^{-L},
+\qquad \|\rho_L\|\le Ca,\qquad ae^L\longrightarrow0.               \tag{442.9}
+$$
+Indeed the $d_S$ positive model root eigenvalues are at least $e^{-L/2}$,
+and $O(\sqrt a)=o(e^{-L/2})$.
+Thus this spectral cut is unambiguous even when $D$ collapses subexponentially.
+Removing $\sqrt{\rho_L}$ and normalizing the high part preserves root proximity
+$O(\sqrt a)$ to $G\otimes P_\beta$.
+Extend $H$ to subnormalized matrices by the same trace formula.
+Apply (442.4) to $\rho_H/(1-\ell)$, dropping its nonpositive projection term.
+Spectral orthogonality gives $H(\rho)=H(\rho_H)+H(\rho_L)$ exactly, so
+$$
+H(\rho_H)\le C(1+L)a,\qquad
+H(\rho_L)\le\ell\log a+C(1+L)a,\qquad
+-\alpha H(\rho)\ge c_p\mu\ell-o(a).                               \tag{442.10}
+$$
+The low bound uses each low eigenvalue at most $Ca$ and the reference field at most $L\ell$.
+Its error after multiplication by $\alpha$ is $O((1+L)a/\beta)=o(a)$.
+The compensation uses the entropy of the actual joint low spectrum.
+
+Take an arbitrary subsequence and refine so signs are fixed,
+$p\to p_*$, $P_\beta\to|\xi\rangle\langle\xi|$, $D\to D_\infty$,
+all $t_j/\beta$ converge, and each $b_j\to0$ or $b_j\ge b_0>0$.
+Every latter site has $w_j\le C\beta a/b_0\to0$ by (442.7).
+Let $\mathcal C$ consist of the sites with $t_j/\beta\to\mu_{p_*}$.
+They have $w_j=O(a)$ and their bits in $\xi$ are occupied.
+For $j\in\mathcal C$, put
+$$
+\zeta_j=J_j^F\xi,\qquad S_j=I_S\otimes|\zeta_j\rangle\langle\zeta_j|,
+\qquad \ell_j=\operatorname{Tr}\rho_LS_j.
+$$
+These are unit flipped vectors. Distinct such vectors are orthogonal because
+one is empty at $j$ while the other remains occupied there, and every sign string is diagonal.
+Consequently $\sum_{\mathcal C}\ell_j\le\ell$ and $0\le\ell_j\le w_j$.
+
+We check the mixed traces with the moving floor explicitly.
+Choose $\epsilon>0$ so $\theta,1-\theta,\mu\ge\epsilon$ on $K$.
+For $r+s=1$ with $r,s\in\{\theta,1-\theta\}$,
+the terms with the high spectrum on the empty side obey
+$$
+\operatorname{Tr}(\rho_H^rJ_j\rho^sJ_j^*)
+ \le4^{1-r}e^{(1-r)L}w_j,
+\qquad
+\frac{e^{(1-r)L}a}{a^r}
+ \le C\exp[-\epsilon(\epsilon\beta-L-\log2)]\longrightarrow0.       \tag{442.11}
+$$
+The first bound follows from $\rho_H^r\le4^{1-r}e^{(1-r)L}\rho_H$.
+The low-low term is at most $\ell=O(a)=o(a^r)$ by Hölder.
+For the remaining low-high term, (442.8) implies
+$\|\rho_H-D\otimes P_\beta\|=O(\sqrt a)$.
+The positive-power estimate $\|A^s-B^s\|\le\|A-B\|^s$ gives
+$$
+\left\|J_j\rho_H^sJ_j^*-D^s\otimes|\zeta_j\rangle\langle\zeta_j|\right\|
+ \le C a^{\epsilon/2}+2\|P_\beta-|\xi\rangle\langle\xi|\|=o(1).      \tag{442.12}
+$$
+Here the literal prefix sign unitary commutes with $D$.
+Since $\operatorname{Tr}\rho_L^r\le C a^r$, the replacement costs $o(a^r)$.
+Compression concavity and Hölder on $S_j$ then give
+$$
+\operatorname{Tr}(S_j\rho_L^rS_jD^s)\le
+ \operatorname{Tr}((S_j\rho_LS_j)^rD^s)\le\ell_j^r,
+\qquad
+M_j\le\ell_j^{1-\theta}+o(a^{1-\theta}),\qquad
+M'_j\le\ell_j^\theta+o(a^\theta).                                 \tag{442.13}
+$$
+The notation identifies the range of $S_j$ with the prefix space.
+No inverse power of $D$ appears in this compression bound.
+Multiplication by $q_j^s=O(a^s)$ makes all the displayed mixed-trace errors $o(a)$.
+Thus for critical sites
+$$
+R_j/c_p\ge(1-\mu)w_j+q_j
+ -q_j^\theta\ell_j^{1-\theta}-q_j^{1-\theta}\ell_j^\theta-o(a).
+$$
+Distribute the payment $c_p\mu\ell_j$ from (442.10) once to each site.
+The retained scalar expression is exactly
+$$
+(1-\mu)(w_j-\ell_j)
+ +(\ell_j^\theta-q_j^\theta)(\ell_j^{1-\theta}-q_j^{1-\theta})\ge0.  \tag{442.14}
+$$
+The unused payment is $c_p\mu(\ell-\sum_{\mathcal C}\ell_j)\ge0$.
+
+For noncritical sites with $b_j\ge b_0$, (442.6) has negative error $o(a)$.
+If their limiting ratio is below one, it exceeds $\mu_{p_*}$ and $q_j/a$ decays exponentially.
+If the ratio is one, $q_j(1+d_j^{-N})\le Ce^{-3\beta/4}(1+(\beta/b_0)^N)=o(a)$.
+For $b_j\to0$, separate the nonnegative field $c_pgd_jw_j$ in (442.5).
+The remaining term divided by $c_pa$ converges to
+$$
+w_j^\infty-|\langle\xi,J_j^F\xi\rangle|^2\ge(w_j^\infty)^2,
+\qquad w_j^\infty=\langle\xi,Q_j^F\xi\rangle.                       \tag{442.15}
+$$
+Indeed $(1-g)/a\to1$, $q_j/a\to0$ and
+$(q_j^\theta+q_j^{1-\theta})/a\to1$.
+The actual limiting mixed traces both equal the displayed squared overlap.
+Even for singular $D_\infty$ their prefix factor is
+$\operatorname{Tr}(D_\infty^{1-\theta_*}P_j^SD_\infty^{\theta_*}(P_j^S)^*)=1$.
+The inequality is Cauchy–Schwarz between the empty and occupied sectors.
+
+Equations (442.10) and (442.14)–(442.15) in (442.5) prove
+$\Delta\ge E_S-o(a)$, retaining every nonnegative scalar gap in (442.14)
+and the unused payment, as well as
+$c_pa\sum_{b_j\to0}(w_j^\infty)^2$.
+Nonpositivity forces $E_S=o(a)$ and every zero-offset limiting bit to be occupied.
+All other bits were already occupied. This proves the claimed fast limit.
+The subsequence was arbitrary.
+
+The true reset follows from the exact identity for the physical marginal.
+The exact physical thermal replacement identity of §343 and the entropy bounds of §441 give
+$$
+\begin{gathered}
+\mathfrak R_S=E_S-\alpha(D_s+I)+H_F,\qquad H_F\ge0,\\
+D_s=D(\rho_S\Vert D)\le C(1+T)E_S,\qquad
+I=I(S:F)_\rho\le E_S[\log(1/E_S)+C],\qquad
+\alpha(D_s+I)=o(a).                                               \tag{442.16}
+\end{gathered}
+$$
+For $E_S=a u$ with $u\to0$, the normalized information bound is controlled
+by $u\log(1/a)/\beta+u\log(1/u)/\beta=o(1)$, including $u=0$ by continuity.
+The energy inequality follows from literal Pauli twirling and Lieb concavity,
+with $J_j=P_j^S\otimes J_j^F$ and $P_j^S$ commuting with $D$.
+Initial-prefix replacement is the genuine equilibrium reset.
+Apply the already proved lower bound with empty prefix to any subsequence
+on which a reduced deficit is negative. It gives $\Delta_F\ge-o(a)$ for every reduced family.
+On the other hand (442.16) and $\Delta\le0$ give
+$\Delta_F\le\alpha(D_s+I)=o(a)$.
+Therefore $\Delta_F=o(a)$, and
+$-o(a)\le\mathfrak R_S\le-\Delta_F=o(a)$.
+Finally (442.16) gives $H_F=o(a)$. $\square$
+
+**Corollary 442.2 (first-order low weight and entropy of the actual fast marginal).**
+Under Theorem 442.1, the actual $\sigma=\rho_F$ has an eventually simple top eigenvalue and
+$$
+z=1-\lambda_{\max}(\sigma)=\sum_{j\in F}q_j+o(a),\qquad
+S(\sigma)=\sum_{j\in F}t_jq_j+o(\beta a).                           \tag{442.17}
+$$
+
+**Proof.** Rerun (442.4)–(442.15) on the reduced density with empty prefix
+and upper bound $\Delta_F=o(a)$ in place of nonpositivity.
+The initial budgets still give $z=O(a)$ and the fully occupied limiting line.
+The actual low spectral matrix now has trace $z$.
+Retaining the unused entropy payment and (442.14) yields
+$$
+z-\sum_{\mathcal C}\ell_j=o(a),\qquad
+(\ell_j^\theta-q_j^\theta)(\ell_j^{1-\theta}-q_j^{1-\theta})=o(a).
+$$
+Both $\ell_j/a$ and $q_j/a$ are bounded.
+Compactness and strict positivity of the scalar product whenever its two arguments differ
+give $\ell_j=q_j+o(a)$, also when $q_j/a\to0$.
+Noncritical $q_j=o(a)$, so $z=\sum_Fq_j+o(a)$.
+In fixed dimension all low eigenvalues are $O(a)$, whence
+$S(\sigma)=z\log(1/a)+O(a)=\mu\beta z+O(a)$.
+Moreover
+$\sum_F(t_j-\mu\beta)q_j=O(a)$ because
+$u e^{-u}$ is bounded in absolute value on $[-C_0,\infty)$.
+This proves (442.17) for the actual fast marginal. $\square$
+
+**Exact Gibbs calibration.** Take the actual density $\rho=D\otimes D_F$.
+For each literal signed jump,
+$w_i=q_i/(1+q_i)$, $M_i=q_i^{1-\theta}/(1+q_i)$ and
+$M'_i=q_i^\theta/(1+q_i)$, since all other Gibbs factors commute with its sign string.
+Thus every $E_i=0$, the reference relative entropy is zero, and $\Delta=0$ exactly.
+The actual fast marginal has
+$$
+\begin{aligned}
+S(D_F)&=\sum_F\left[\log(1+q_j)+\frac{t_jq_j}{1+q_j}\right]
+       =\sum_Ft_jq_j+O(a+\beta a^2),\\
+1-\lambda_{\max}(D_F)&=1-\prod_F(1+q_j)^{-1}=\sum_Fq_j+O(a^2).
+\end{aligned}
+$$
+With two fast sites at $t_1=\mu\beta$ and $t_2=\beta$,
+$S(D_F)=\mu\beta e^{-\mu\beta}(1+o(1))=\Theta(\beta a)$.
+At $p=2$ this is $S(D_F)\sim\beta a/4$.
+Thus the cap-scale reset does allow actual fast entropy of order $\beta a$.
+
+Continuation V §§320–322 and §327 treat the fixed warm prefix at critical
+separation. Theorem 442.1 uses the projection estimate of Continuation VI
+§441 and extends the cap-scale reset to a moving prefix with sublinear
+temperature parameters. Wu’s full finite-temperature sign and the associated
+time condition remain open.
+
+## 追加锚（本行以下为增补区）
