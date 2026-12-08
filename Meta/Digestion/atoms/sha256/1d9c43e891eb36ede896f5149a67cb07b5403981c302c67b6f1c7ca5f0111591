@@ -1,0 +1,8 @@
+## 972. The first three-label correction to cyclic reconstruction
+
+Fix $m\ge3$, use the Poisson residue probabilities $p_r$ of (966.1),
+and write $\delta_m(\lambda)$ for the common measure-and-prepare
+half-trace reconstruction radius of §968. The labels and the common
+preparation channel have the same meanings as there. All asymptotic
+statements below are for fixed $m$ as $\lambda\downarrow0$.
+
