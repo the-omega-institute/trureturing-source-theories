@@ -1,0 +1,4 @@
+## 1004. Exact fidelity profile on compact annuli and the two-real-flag criterion
+
+Use the balanced pure retained qubit chart of §999, with normalized conditional coordinate $z$, actual mean $u=\mathbb E z$, and $X_a(z,u)=|\langle\phi_a(u),\phi_a(z)\rangle|^2=1-J_a(z,u)$. Put $m_1=\mathbb E X_a(z,u)$. Theorem 995.1 identifies $m_1\ge e^{-\Delta}$ as the condition for the exact Helstrom profile at all copy numbers. At $a=0$, $m_{1,0}$ and $\Delta_0$ will mean the expressions obtained from the explicit limiting functions in §999.
+
