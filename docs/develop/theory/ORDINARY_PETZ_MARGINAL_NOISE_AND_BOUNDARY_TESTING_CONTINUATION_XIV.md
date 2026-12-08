@@ -2278,3 +2278,264 @@ weight interval, and the tail argument covers the remaining weights.
 Theorem 960.1 gives the asserted physical trace conclusion. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 963. Finite trace transfer for the ordinary Petz return
+
+Use the physical product-source setting of (952.1). Write $H=B-D$,
+$\Delta=D(A\Vert B)-D(P\Vert Q)$, and let $S$ solve
+$\sqrt D S+S\sqrt D=H$. The first derivative of the return is
+
+$$
+L_D(H)=S D^{-1/2}A+A D^{-1/2}S.
+$$
+
+Here $A=P\otimes\tau$, $D=Q\otimes\tau$, and $Q$ is a faithful
+qubit density. Write $\|\cdot\|_p$ for the Schatten $p$-norm.
+
+**Theorem 963.1 (Uniform trace remainder on compact retained spectra).**
+Fix $\mu>0$. If $Q\succeq\mu I$, the actual retained marginal of
+$B$ is $Q$, and $(1-\eta)D\preceq B\preceq(1+\eta)D$ with
+$0<\eta\le1/2$, then
+
+$$
+\|R-A-L_D(H)\|_1\le C_\mu\eta\sqrt\Delta .
+\tag{963.1}
+$$
+
+The constant is uniform in the dimension and spectrum of the
+faithful environment and in the retained source $P$, including
+singular sources.
+
+*Proof.* Write $G_X(s)=(sI+X)^{-1}$ and put $Z=\sqrt B-\sqrt D$.
+The Stieltjes representation
+$\sqrt X=\pi^{-1}\int_0^\infty s^{-1/2}XG_X(s)\,ds$
+and the second resolvent
+identity give the positive remainder
+
+$$
+\begin{aligned}
+F&=S-Z
+ =\frac1\pi\int_0^\infty\sqrt{s}\,G_D(s)H G_B(s)H G_D(s)\,ds,\\
+0&\preceq F\preceq \frac{\eta^2}{2(1-\eta)}\sqrt D .
+\end{aligned}
+\tag{963.2}
+$$
+
+Indeed $G_B(s)\preceq (1-\eta)^{-1}D^{-1}$ and
+$HD^{-1}H\preceq\eta^2D$. Integration of
+$\pi^{-1}\sqrt{s}G_D(s)DG_D(s)$ gives $\sqrt D/2$ by the scalar
+square-root derivative. In the $D$ eigenbasis with eigenvalues
+$d_i$, the linear Stieltjes integral multiplies $H_{ij}$ by
+$(\sqrt{d_i}+\sqrt{d_j})^{-1}$. This follows by partial fractions in
+$\pi^{-1}\int_0^\infty\sqrt{s}/[(s+d_i)(s+d_j)]\,ds$ and by
+continuity at equal values. These are the Sylvester coefficients of $S$.
+
+Set $J=D^{-1/4}F D^{-1/4}$. Factoring the relevant linear term as
+
+$$
+FD^{-1/2}A=(D^{1/4}J^{1/2})
+        (J^{1/2}D^{-1/4}A^{3/4})A^{1/4}
+$$
+
+and using Schatten Hölder with exponents $(4,2,4)$ gives
+
+$$
+\|FD^{-1/2}A\|_1
+ \le \sqrt{\|J\|_{\mathrm{op}}}
+   \left[\operatorname{Tr}(A^{3/2}D^{-1/2}FD^{-1/2})\right]^{1/2}.
+\tag{963.3}
+$$
+
+Here $\|D^{1/4}J^{1/2}\|_4\le\|D^{1/4}\|_4\|J^{1/2}\|_{\mathrm{op}}$
+and $\|D^{1/4}\|_4=\|A^{1/4}\|_4=1$ since $D$ and $A$ are densities.
+We bound the trace inside
+the square root by $C_\mu\Delta$.
+
+Use the positive weights in $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle\langle\psi_\alpha|$,
+an eigenbasis $e_l$ of $\tau$ with eigenvalues $b_l$, and retained
+spectral projections $\Pi_i$ for the two eigenvalues $q_i$ of $Q$.
+Combine a repeated retained eigenvalue into a single summand.
+For $v=\psi_\alpha\otimes e_l$, put $z_i=H(\Pi_i\otimes I)v$.
+The contribution to the trace in (963.3) from this source vector is
+
+$$
+\frac{p_\alpha^{3/2}b_l^{1/2}}\pi
+ \int_0^\infty \sqrt{s}\,
+ \left\|G_B(s)^{1/2}\sum_i\frac{q_i^{-1/2}z_i}{s+b_lq_i}\right\|^2ds .
+\tag{963.4}
+$$
+
+The contribution to the exact loss in (952.5) is
+
+$$
+p_\alpha b_l \int_0^\infty
+ \left\|G_B(s)^{1/2}\sum_i\frac{z_i}{s+b_lq_i}\right\|^2ds .
+\tag{963.5}
+$$
+
+After substituting $s=b_l u$, the output resolvent contributes $b_l^{-1}$
+to both squared integrands and the squared input denominators contribute
+$b_l^{-2}$. Together with $ds=b_l\,du$, the respective prefactors
+$b_l^{1/2}\sqrt{s}=b_l\sqrt u$ and $b_l$ leave a common $b_l^{-1}$.
+Since
+$p_\alpha^{3/2}\le p_\alpha$, it suffices to compare the two
+scalar integrals after diagonalizing the exact $B$. For each
+output eigenvalue $b_l y$ of $B$, write $z_i$ also for its scalar
+coordinates in one orthonormal output vector and put
+$a=z_1+z_2$, $c=q_2z_1+q_1z_2$. The unweighted-source numerator is
+$a u+c$ over the denominator $(u+q_1)(u+q_2)$.
+
+Let $\alpha_0+\beta_0 t$ be the affine interpolant taking the
+values $q_1^{-1/2}$ at $t=q_2$ and $q_2^{-1/2}$ at $t=q_1$.
+Its coefficients are bounded by a constant depending only on
+$\mu$ because the derivative of $t^{-1/2}$ is bounded on
+$[\mu,1]$. The modified numerator is $a'u+c'$, where
+
+$$
+ a'=\alpha_0 a+\beta_0 c,\qquad
+ c'=-\beta_0 q_1q_2 a+
+       (\alpha_0+\beta_0(q_1+q_2))c .
+$$
+
+At a repeated pole choose $\beta_0=0$ and $\alpha_0=q_1^{-1/2}$
+and use the same formula with the cancelled common factor. Thus the
+new coefficients are bounded by $C_\mu(|a|+|c|)$ even when the
+poles coalesce.
+
+On $u\in[1,2]$ we have
+
+$$
+\int_0^\infty
+ \frac{|a u+c|^2}{(u+y)(u+q_1)^2(u+q_2)^2}\,du
+ \ge \frac{c_0}{1+y}(|a|^2+|c|^2)
+$$
+
+by the positive definite Gram matrix of $u,1$ on that interval.
+On $(0,\infty)$, the inequality
+$(u+y)^{-1}\le (1+y)^{-1}\max(1,u^{-1})$ gives
+
+$$
+\int_0^\infty
+ \frac{\sqrt u\,|a'u+c'|^2}{(u+y)(u+q_1)^2(u+q_2)^2}\,du
+ \le \frac{C_\mu}{1+y}(|a|^2+|c|^2).
+$$
+
+The integrability follows from $u^{-1/2}$ at zero and $u^{-3/2}$
+at infinity. These estimates compare (963.4) and (963.5) in each
+output vector uniformly in $y$, hence after summation. Equations
+(963.2) and (963.3) now bound $\|FD^{-1/2}A\|_1$ by
+$C_\mu\eta\sqrt\Delta$.
+
+Finally let $X=Z D^{-1/2}\sqrt A$. The exact return has
+$R-A=Z D^{-1/2}A+A D^{-1/2}Z+XX^*$. Theorem 952.1 bounds
+$\|XX^*\|_1\le C\Delta$. By (952.5) and $H G_D(s)H\preceq\eta^2D$,
+we have $\Delta\le\eta^2/(1-\eta)$ since
+$\int_0^\infty G_D(s)D G_D(s)\,ds=I$. Consequently
+$C\Delta\le C'\eta\sqrt\Delta$. This and the two adjoint linear
+remainder terms prove (963.1). $\square$
+
+**Corollary 963.2 (Finite coefficient four near a tracial retained qubit).**
+Choose the retained neighborhood in Theorem 962.2 and shrink it to
+a compact faithful neighborhood if needed. In that neighborhood,
+with both actual marginals prescribed as in §960, the return in
+(952.1) obeys
+
+$$
+\|R-A\|_1^2\le (4+C\eta)\Delta
+$$
+
+uniformly over all finite-dimensional faithful environments and
+retained sources. More generally every directional bound
+$\|L_D(H)\|_1^2\le c\mathcal E_D(H)$ transfers on each compact
+faithful retained set to a finite coefficient $c+O(\eta)$,
+with a uniform constant when $c$ is uniformly bounded.
+
+*Proof.* By Theorem 963.1 and (952.5),
+
+$$
+\|R-A\|_1\le(\sqrt{c(1+\eta)}+C_\mu\eta)\sqrt\Delta.
+$$
+
+For the displayed coefficient use $c=4$ from Theorem 962.2 and
+the prescribed marginals. $\square$
+
+**Theorem 963.3 (Collective comparison for the linearized physical return).**
+Fix $Q\succeq\mu I$ as in Theorem 963.1 and prescribe both actual
+marginals. Put $M_0=\sqrt A$ and $U=S D^{-1/2}\sqrt A$. Define the
+density $\widehat R=\widehat M\widehat M^*$, where
+
+$$
+\widehat M=\frac{M_0+U}{\sqrt{1+\|U\|_2^2}} .
+$$
+
+For every positive integer $N$, with $T$ the half-trace distance,
+
+$$
+T(R^{\otimes N},\widehat R^{\otimes N})
+   \le C_\mu\eta\sqrt{N\Delta}.
+\tag{963.6}
+$$
+
+The estimate holds label by label for finite families on a common
+output space. The identity comparison in both directions then bounds
+the difference in optimized collective risk, uniformly in the prior
+for losses in $[0,1]$, by the largest right-hand side in (963.6).
+
+*Proof.* We first bound $\|S\|_2^2\le C_\mu\mathcal E_D(H)$.
+In an environmental eigenbasis every retained block $W=H_{rl}$ is
+traceless. The two-block energy for normalized weights $f+g=1$ is
+(962.1). The rescaled-interval calculation of Proposition 962.1
+bounds it below by $c_\mu\|W\|_2^2$ near the two endpoints, uniformly
+in pure $P$. On the compact interior the same bound follows from the
+positive definite scalar energy in §956 and compactness. Linearity
+in $P$ extends the bound to mixed sources.
+
+For distinct labels with weights $a=\tau_r,b=\tau_l$, the actual
+pair energy is at least $c_\mu\|W\|_2^2/(a+b)$ by the scaling in
+§960. The two Sylvester blocks together have squared norm at most
+$2\|W\|_2^2/[\mu(a+b)]$ by their entrywise denominators. For a
+singleton the equal-weight auxiliary pair has $4a$ times the
+actual energy as in Theorem 960.1, while the actual Sylvester block
+has squared norm at most $\|W\|_2^2/(4a\mu)$. Summing the disjoint
+contributions proves the claim.
+
+For $F$ in (963.2), positivity gives
+$\operatorname{Tr}F^2\le\eta^2\operatorname{Tr}(F\sqrt D)/[2(1-\eta)]$.
+Bound the middle resolvent in $F$ by $(1-\eta)^{-1}G_D(s)$.
+Differentiating the two-pole Stieltjes identity in its first pole
+gives
+
+$$
+\frac1\pi\int_0^\infty
+   \frac{\sqrt{s}\sqrt a}{(s+a)^2(s+b)}\,ds
+   =\frac1{2(\sqrt a+\sqrt b)^2}.
+$$
+
+Applying this to the $D$ eigenbasis shows
+$\operatorname{Tr}(F\sqrt D)\le\|S\|_2^2/[2(1-\eta)]$.
+It follows that $\|F\|_2\le\eta\|S\|_2/[2(1-\eta)]$.
+Since $D^{-1/2}\sqrt A=(Q^{-1/2}\sqrt P)\otimes I$ has operator
+norm at most $\mu^{-1/2}$, (952.5) and the bound on $S$ give
+$\|FD^{-1/2}\sqrt A\|_2\le C_\mu\eta\sqrt\Delta$ and
+$\|U\|_2^2\le C_\mu\Delta$.
+
+The real inner product between $M_0$ and $U$ equals half of
+$\operatorname{Tr}[(Q^{-1/2}P Q^{-1/2}\otimes I)H]$ by the
+Sylvester equation. It vanishes by the actual retained marginal.
+Thus $\widehat M$ has Hilbert–Schmidt norm one, and the change
+from $M_0+U$ to $\widehat M$ has norm at most $\|U\|_2^2$.
+The same marginal gives $\|M_B\|_2=1$ for
+$M_B=\sqrt B D^{-1/2}\sqrt A$. Because $\Delta\le\eta^2/(1-\eta)$,
+the normalization change and the estimate for $F$ give
+$\|M_B-\widehat M\|_2\le C_\mu\eta\sqrt\Delta$.
+
+Vectorize the two amplitudes in the same purification space.
+The squared half-trace distance of the $N$-fold vector states is
+$1-|\langle M_B,\widehat M\rangle|^{2N}\le
+N\|M_B-\widehat M\|_2^2$. Partial trace gives (963.6). Applying any
+fixed collective measurement to each density changes the probability
+of a bounded loss by at most this half-trace distance. Taking the
+prior average and the infimum over decision rules in each experiment
+gives the claimed risk comparison. $\square$
+
+## 追加锚（本行以下为增补区）

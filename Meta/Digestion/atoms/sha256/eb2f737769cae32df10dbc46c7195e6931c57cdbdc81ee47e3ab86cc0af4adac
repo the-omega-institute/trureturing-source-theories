@@ -1,0 +1,13 @@
+## 963. Finite trace transfer for the ordinary Petz return
+
+Use the physical product-source setting of (952.1). Write $H=B-D$,
+$\Delta=D(A\Vert B)-D(P\Vert Q)$, and let $S$ solve
+$\sqrt D S+S\sqrt D=H$. The first derivative of the return is
+
+$$
+L_D(H)=S D^{-1/2}A+A D^{-1/2}S.
+$$
+
+Here $A=P\otimes\tau$, $D=Q\otimes\tau$, and $Q$ is a faithful
+qubit density. Write $\|\cdot\|_p$ for the Schatten $p$-norm.
+
