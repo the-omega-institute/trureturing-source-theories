@@ -1,0 +1,52 @@
+### 84.6. Consequences for the original floor and the open fixed-Borel band
+
+For the original quantities (84.3),
+
+$$
+F_{A,C}(q)\le\frac q4K_{A,C}.
+\tag{84.24}
+$$
+
+Indeed, for $x=\lambda+\mu>0$, $(x+q)^2\ge4xq$; apply this termwise. Proposition 83.5 supplies the actual grouped real binary POVM, with $S=A+C$ and $\Pi$ the support projection of $S$,
+
+$$
+\begin{gathered}
+P_0=S^{-1/2}AS^{-1/2}+(I-\Pi),\qquad P_1=S^{-1/2}CS^{-1/2},\\
+\tfrac12K_{A,C}\le R_{\rm Bayes}^*(A,C)
+\le R_{\rm Bayes}(P_0,P_1)\le4K_{A,C},
+\end{gathered}
+\tag{84.25}
+$$
+
+where the inverse is zero on the kernel. Consequently an upper bound of exponent $E$ for physical Bayes risk would imply the requested floor upper bound through $K\le2R_{\rm Bayes}^*$ and (84.24). The present approximation and Gram theorems establish neither that energy/risk estimate nor its physical attainment for a general fixed-Haar pair.
+
+For fixed independent priors with exact compact supports $K_0,K_1$, put $e_K=\min_{K_0\times K_1}e$. The Perron lower bound of Lemma 83.6, integrated over fixed positive-mass relative neighborhoods of an attaining pair, gives, for every $\xi>0$,
+
+$$
+\operatorname{Tr}(A_TC_T)\ge c_\xi\kappa_0^B e^{-(e_K+\xi)T},
+\qquad c_\xi>0,\qquad \kappa_0=\frac{a^4}{9b^2}.
+\tag{84.26}
+$$
+
+Positivity and independence justify this integral of physical pair overlaps. Since the original eigenvalues are at most one, their floor denominators are at most $9$ when $q\le1$. Thus
+
+$$
+F_{A_T,C_T}(e^{-sT})\ge\frac{c_\xi\kappa_0^B}{9}
+e^{-(e_K+\xi+2s)T}\qquad(s\ge0).
+\tag{84.27}
+$$
+
+For $B=o(T)$ this implies the lower exponent $F\ge e^{-(e_K+2s)T-o(T)}$ in the sense of (81.6), first taking $T\to\infty$ and then $\xi\downarrow0$. It is compatible with every result above and supplies no missing upper estimate.
+
+The original question remains whether, for every prescribed fixed $h\in(0,1]$, every pair of fixed independent allowed Borel priors and every true-supply sequence with $B=o(T)$,
+
+$$
+F_{A_T,C_T}(e^{-sT})\le
+\exp[-(E_{\rm pair}(h)+s)T+o(T)],\qquad 0<s<E_{\rm pair}(h),
+\tag{84.28}
+$$
+
+with the required uniform remainder and physical attainment. Theorem 84.2 resolves the positive approximation problem uniformly in the supply, while (84.12) transfers any suitable approximant bound. The remaining task is control of the retained weighted physical cross spectrum with the original denominators.
+
+The exact compression of §83.3 has $d_T\le9^B\binom{T+8}{8}$ and $\log d_T=o(T)$ when $B=o(T)$. Its cutoff at $\eta=e^{-(E+\zeta)T}$ discards total trace at most $2d_T\eta$, with floor cost at most $q/4$ times that trace. Corollary 84.5 shows that genuinely weighted linear rank can remain; Theorem 84.6 does not estimate its cross-hypothesis overlaps. The small-contrast theorem, the other resolved subintervals, §§68–81 under their stated quantitative hypotheses, and Theorem 83.7 for $T$-dependent full-support priors retain their scopes. Neither fixed Haar in general nor the remaining fixed-Borel band is settled or refuted here. No count pinching, frame resampling, assumed unitary covariance, or sector renormalization replaces this problem.
+

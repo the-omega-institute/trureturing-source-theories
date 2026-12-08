@@ -1,0 +1,53 @@
+**Theorem 84.1 (Physical strip estimate).** Define
+
+$$
+k_\delta=\frac{r^2(1+\delta)^2\sinh(2)^2}{2a}.
+$$
+
+The positive-real entry square roots extend holomorphically to a neighborhood of $|\operatorname{Im}t|\le1$. In the holomorphic extension use transpose, not adjoint, in $\rho_\delta$. For real $t$ and $|y|\le1$,
+
+$$
+\sum_z\|v_z(t+iy)\|^2\le e^{k_\delta Ty^2},\qquad
+\|\rho_\delta(t+iy)\|_1\le e^{k_\delta Ty^2}.
+\tag{84.4}
+$$
+
+**Proof.** Set $S_t=u_tv_t^{\mathsf T}+v_tu_t^{\mathsf T}$ and $D_t=v_tv_t^{\mathsf T}-u_tu_t^{\mathsf T}$ for real $t$. Both satisfy $S_t^{\mathsf T}S_t=D_t^{\mathsf T}D_t=Q$, so their squared column norms are $2/3$. The symmetric rotating and constant skew parts give exactly
+
+$$
+\begin{aligned}
+\operatorname{Re}M_\delta(t+iy)
+&=M_\delta(t)+\frac{r(1+\delta)}2(\cosh(2y)-1)S_t,\\
+\operatorname{Im}M_\delta(t+iy)
+&=\frac{r(1+\delta)}2\sinh(2y)D_t.
+\end{aligned}
+\tag{84.5}
+$$
+
+Every entry of $S_t$ has absolute value at most $2/3$. Since $\cosh(2)<4$ and $\delta\le1$, the real displacement is less than $2r<a/6$. Hence $\operatorname{Re}M_{ij}\ge a/6$ on the strip. The principal entry square roots are therefore holomorphic and $\pi$-periodic, agreeing with the positive physical roots on the real line. Column sums of $M$, and hence of its real part, are one.
+
+For $x>0$, $\sqrt{x^2+z^2}\le x+z^2/(2x)$. Consequently every column satisfies
+
+$$
+\begin{aligned}
+\sum_i|M_\delta(t+iy)_{ij}|
+&\le1+\frac3a\sum_i(\operatorname{Im}M_\delta(t+iy)_{ij})^2\\
+&=1+\frac{r^2(1+\delta)^2\sinh(2y)^2}{2a}
+\le e^{k_\delta y^2},
+\end{aligned}
+\tag{84.6}
+$$
+
+using $\sinh(2|y|)\le |y|\sinh(2)$ for $|y|\le1$. For the entrywise modulus $R=|M_\delta(t+iy)|$, exact summation over all legal paths and all true endpoints yields
+
+$$
+\sum_z\|v_z(t+iy)\|^2
+=\prod_b\left[\frac13\mathbf1^{\mathsf T}R^{\ell_b}\mathbf1\right]
+\le e^{k_\delta Ty^2}.
+\tag{84.7}
+$$
+
+For a complex vector $w$, the nuclear norm of $ww^{\mathsf T}$ is $\|w\|^2$. Applying this to the direct sum proves the second inequality in (84.4). No endpoint sector was normalized. $\square$
+
+Column stochasticity cancels the first-order complex displacement. The resulting constant is proportional to $r^2$, with no linear $|y|$ term; optimality of $k_\delta$ is not asserted.
+

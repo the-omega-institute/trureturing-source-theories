@@ -1,0 +1,52 @@
+**Theorem 84.6 (Full node-Gram barrier at linear node count).** Fix any original endpoint tuple $z$, a physical orientation circle, and $m\ge2$ real node angles $t_1,\ldots,t_m$ with arbitrary placement. Put
+
+$$
+u_j=\frac{v_z(t_j)}{\sqrt{p_z(t_j)}},\qquad
+H_{ij}=\langle u_i,u_j\rangle,\qquad n=\lfloor(m-2)/2\rfloor.
+$$
+
+These normalizations serve only to define the node Gram. No mixture spectrum or floor denominator is renormalized. For every $0<y\le1$,
+
+$$
+\lambda_{\min}(H)\le
+\frac{4m(9/a)^B}{(1-e^{-2y})^2}
+\exp\{k_\delta Ty^2-4(n+1)y\}.
+\tag{84.21}
+$$
+
+In particular, if $m/T\to c>0$, $m=O(T)$ and $B=o(T)$, then
+
+$$
+\lambda_{\min}(H)\le e^{-J_\delta(c)T+o(T)},\qquad
+J_\delta(c)=
+\begin{cases}
+c^2/k_\delta,&0<c\le k_\delta,\\
+2c-k_\delta,&c\ge k_\delta.
+\end{cases}
+\tag{84.22}
+$$
+
+A zero eigenvalue satisfies the bound and has infinite inverse-Gram cost.
+
+**Proof.** From (84.4), the vector Fourier coefficients of $v_z$ are bounded using half the quadratic exponent. The same contour and geometric-series argument as in (84.9) gives its degree-$n$ partial sum $w_n$ with
+
+$$
+\sup_t\|v_z(t)-w_n(t)\|
+\le\frac2{1-e^{-2y}}e^{k_\delta Ty^2/2-2(n+1)y}.
+\tag{84.23}
+$$
+
+All $w_n(t)$ lie in a fixed span of dimension at most $2n+1<m$. This holds over the real field: write conjugate Fourier coefficients as real sine/cosine pairs.
+
+Let $U$ have columns $u_j$ and $V$ have columns $w_n(t_j)/\sqrt{p_z(t_j)}$. Since $\operatorname{rank}V<m$, choose a real unit vector $c$ with $Vc=0$. Then
+
+$$
+\lambda_{\min}(H)\le\|Uc\|^2
+\le\|U-V\|_{\rm HS}^2
+\le m(9/a)^B\left(\sup_t\|v_z(t)-w_n(t)\|\right)^2.
+$$
+
+Here the last inequality is precisely the original mass lower bound (84.2). Equation (84.23) proves (84.21). Since $4(n+1)=2m+O(1)$, choose $y=\min(c/k_\delta,1)$ to obtain (84.22). If merely $\liminf m/T>0$ and $m=O(T)$, a sufficiently small fixed $y>0$ similarly gives a strictly negative exponential rate. $\square$
+
+For total $m=\Theta(T)$ nodes on two physical orientation circles, one circle contains linearly many nodes. Its Gram is a principal submatrix, and the least eigenvalue of the full Gram is no greater. Thus the same exponential obstruction holds. Merge duplicate physical labels first at $h=1$. Superlinear node counts do not help: select a linear-size principal submatrix and apply interlacing, or use exact singularity when present.
+

@@ -1,0 +1,6 @@
+**Corollary 84.5 (Linearly many genuinely weighted modes survive cutoff).** For every fixed $\beta>0$ and $B=o(T)$, the same original Haar sector has at least $c_\beta T$ eigenvalues at least $e^{-\beta T}$ eventually, for some $c_\beta>0$.
+
+**Proof.** Choose $0<c_\beta<1/6$ sufficiently small that $Cc_\beta\log(\mathrm e/c_\beta)<\beta/2$ in (84.15), and take $m$ of order $c_\beta T$. The terms $B/T$ and $\log(T+1)/T$ vanish; reducing $c_\beta$ if necessary absorbs integer rounding. $\square$
+
+In particular the cutoff $e^{-(E+\zeta)T}$ of Proposition 83.3 cannot reduce even this actual sector to $o(T)$ rank. This assertion includes genuine lower spectral weights. It gives no cross-hypothesis overlap estimate for the retained modes.
+

@@ -1,0 +1,11 @@
+**Corollary 84.4 (Necessary linear complexity for physical Haar approximation).** Suppose $B=o(T)$. If operators $R_T$ have compression of rank at most $m_T=o(T)$ in the sector of Theorem 84.3, then
+
+$$
+\|A_\delta-R_T\|_1\ge e^{-o(T)}.
+\tag{84.20}
+$$
+
+For each fixed $\alpha>0$, an actual positive physical atomic approximation with trace error at most $e^{-\alpha T+o(T)}$ therefore needs at least $c_\alpha T$ nodes eventually, for some $c_\alpha>0$. With Theorem 84.2 this gives matching order $\Theta_\alpha(T)$ for the fixed physical Haar prior, not optimal leading constants or the full error curve.
+
+**Proof.** Compression is trace-norm contractive. A rank-$m$ approximation to a positive operator is at operator-norm distance at least its $(m+1)$st eigenvalue: its restriction to the top $(m+1)$-eigenspace has a nonzero kernel vector. The positive operator sends a unit such vector to a vector of norm at least $\lambda_{m+1}$. Apply (84.15), since $x\log(\mathrm e/x)\to0$ as $x\downarrow0$. This proves (84.20), where the nonnegative $o(T)$ exponent does not assert that the error tends to one. Every mixture of $m_T$ physical atoms has rank at most $m_T$ in each original sector, regardless of weights, spacing or orientation. Failure of an eventual positive linear lower bound would give a subsequence with $m_T/T\to0$, contradicting (84.20). $\square$
+

@@ -2137,3 +2137,466 @@ The accompanying `replay.py` and `verification.json` in the originating attempt 
 [83-li-doi]: https://doi.org/10.1214/16-AOS1436
 
 ## 追加锚（本行以下为增补区）
+
+## 84. Positive physical analytic quadrature and the unavoidable full-Gram barrier
+
+This append extends the approximation and conditioning discussion of §83.6 at Theory commit [`a7b3339f93a21346679b419a6676164d15fba675`][84-pin]. It proves quadratic complex growth with an $r^2$ constant, positive exponentially accurate physical quadrature with $O(T)$ nodes for every Borel prior, a matching linear node requirement for fixed physical Haar priors, and exponential ill-conditioning of actual linear-size node Grams. The Haar lower bound concerns unnormalized eigenvalues with their original physical weights. The obstruction concerns a method requiring the inverse of the full node Gram; it is not a physical counterexample to the original floor assertion. Existing statements retain their hypotheses. The general fixed-Borel intermediate band, including general fixed Haar at prescribed contrast, remains open. All proofs below are ordinary mathematical proofs.
+
+### 84.1. Physical quantities and exact scope
+
+Retain [base §1][84-base] and (83.1)–(83.4). Put
+
+$$
+\begin{gathered}
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\\
+u_t=u\cos t+v\sin t,\qquad v_t=-u\sin t+v\cos t,\\
+M_\delta(t)=P+rQ+r(u_tv_t^{\mathsf T}+\delta v_tu_t^{\mathsf T}),
+\qquad 0\le\delta\le1.
+\end{gathered}
+\tag{84.1}
+$$
+
+Here $(u,v)$ is an ordered orthonormal frame of $\mathbf1^\perp$. A physical orientation circle is a circle of distinct matrices, of angular period $\pi$. Both orientations are allowed; at $\delta=1$ merge duplicate orientation labels before defining physical measures. The two hypotheses have $\delta=0,h$ for fixed $h\in(0,1]$. All entries are in $[a/3,b/3]$. The tensors remain $\sqrt{M_{ij}}\,|i\rangle\langle j|$ with column transitions. Their length-one injectivity and parent-gap lower bound $41/81$ are reused physical inputs from base §1, valid for every node below.
+
+A true supply has positive integer lengths $\ell_1,\ldots,\ell_B$, total $T$. One frame is shared throughout all its blocks; the two hypothesis priors are independent. For the original endpoint tuple $z=((i_b,j_b))_b$, write
+
+$$
+\begin{aligned}
+v_z(t)[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}
+\sqrt{M_\delta(t)_{x_kx_{k-1}}},
+&\rho_\delta(t)&=\bigoplus_zv_z(t)v_z(t)^{\mathsf T},\\
+p_z(t)&=\|v_z(t)\|^2=3^{-B}\prod_b(M_\delta(t)^{\ell_b})_{i_bj_b},
+&\sum_zp_z(t)&=1,\qquad p_z(t)\ge(a/9)^B.
+\end{aligned}
+\tag{84.2}
+$$
+
+Indeed every positive power of a column-stochastic matrix with entries at least $a/3$ again has entries at least $a/3$. There is exactly one stationary factor $1/3$ per true block. No artificial window boundary is a new preparation.
+
+For $A=\int\rho_0\,d\pi_0$ and $C=\int\rho_h\,d\pi_1$, retain the original positive eigenpairs $(\lambda_{z,i},a_{z,i})$, $(\mu_{z,j},c_{z,j})$, including endpoint masses and prior weights. Thus
+
+$$
+\begin{aligned}
+F_{A,C}(q)&=\sum_{z,i,j}\frac{q^2\lambda_{z,i}\mu_{z,j}
+|\langle a_{z,i},c_{z,j}\rangle|^2}{(\lambda_{z,i}+\mu_{z,j}+q)^2},\\
+K_{A,C}&=\sum_{z,i,j}\frac{\lambda_{z,i}\mu_{z,j}
+|\langle a_{z,i},c_{z,j}\rangle|^2}{\lambda_{z,i}+\mu_{z,j}},\\
+G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}},\qquad
+e(M,N)=-2\log\rho(G(M,N)),\qquad
+E=E_{\rm pair}(h)=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0.
+\end{aligned}
+\tag{84.3}
+$$
+
+The scalar $q>0$ is common to all sectors; zero eigenvalues contribute zero. Here $\rho(G)$ denotes the Perron root. Every auxiliary atomic mixture uses the same tensors and true blocks, with one frame per entire supplied state. Logarithms are natural.
+
+### 84.2. Quadratic complex growth with the stationary normalization
+
+**Theorem 84.1 (Physical strip estimate).** Define
+
+$$
+k_\delta=\frac{r^2(1+\delta)^2\sinh(2)^2}{2a}.
+$$
+
+The positive-real entry square roots extend holomorphically to a neighborhood of $|\operatorname{Im}t|\le1$. In the holomorphic extension use transpose, not adjoint, in $\rho_\delta$. For real $t$ and $|y|\le1$,
+
+$$
+\sum_z\|v_z(t+iy)\|^2\le e^{k_\delta Ty^2},\qquad
+\|\rho_\delta(t+iy)\|_1\le e^{k_\delta Ty^2}.
+\tag{84.4}
+$$
+
+**Proof.** Set $S_t=u_tv_t^{\mathsf T}+v_tu_t^{\mathsf T}$ and $D_t=v_tv_t^{\mathsf T}-u_tu_t^{\mathsf T}$ for real $t$. Both satisfy $S_t^{\mathsf T}S_t=D_t^{\mathsf T}D_t=Q$, so their squared column norms are $2/3$. The symmetric rotating and constant skew parts give exactly
+
+$$
+\begin{aligned}
+\operatorname{Re}M_\delta(t+iy)
+&=M_\delta(t)+\frac{r(1+\delta)}2(\cosh(2y)-1)S_t,\\
+\operatorname{Im}M_\delta(t+iy)
+&=\frac{r(1+\delta)}2\sinh(2y)D_t.
+\end{aligned}
+\tag{84.5}
+$$
+
+Every entry of $S_t$ has absolute value at most $2/3$. Since $\cosh(2)<4$ and $\delta\le1$, the real displacement is less than $2r<a/6$. Hence $\operatorname{Re}M_{ij}\ge a/6$ on the strip. The principal entry square roots are therefore holomorphic and $\pi$-periodic, agreeing with the positive physical roots on the real line. Column sums of $M$, and hence of its real part, are one.
+
+For $x>0$, $\sqrt{x^2+z^2}\le x+z^2/(2x)$. Consequently every column satisfies
+
+$$
+\begin{aligned}
+\sum_i|M_\delta(t+iy)_{ij}|
+&\le1+\frac3a\sum_i(\operatorname{Im}M_\delta(t+iy)_{ij})^2\\
+&=1+\frac{r^2(1+\delta)^2\sinh(2y)^2}{2a}
+\le e^{k_\delta y^2},
+\end{aligned}
+\tag{84.6}
+$$
+
+using $\sinh(2|y|)\le |y|\sinh(2)$ for $|y|\le1$. For the entrywise modulus $R=|M_\delta(t+iy)|$, exact summation over all legal paths and all true endpoints yields
+
+$$
+\sum_z\|v_z(t+iy)\|^2
+=\prod_b\left[\frac13\mathbf1^{\mathsf T}R^{\ell_b}\mathbf1\right]
+\le e^{k_\delta Ty^2}.
+\tag{84.7}
+$$
+
+For a complex vector $w$, the nuclear norm of $ww^{\mathsf T}$ is $\|w\|^2$. Applying this to the direct sum proves the second inequality in (84.4). No endpoint sector was normalized. $\square$
+
+Column stochasticity cancels the first-order complex displacement. The resulting constant is proportional to $r^2$, with no linear $|y|$ term; optimality of $k_\delta$ is not asserted.
+
+### 84.3. Positive physical quadrature for every Borel prior
+
+**Theorem 84.2 (Exponential trace accuracy with linearly many nodes).** Let $\pi$ be any Borel probability measure on one physical circle. For every integer $n\ge0$, there are at most $2n+1$ nodes in $\operatorname{supp}\pi$ and strictly positive weights summing to one, after deleting zero weights, whose actual physical mixture $A_n$ satisfies, simultaneously for every $0<y\le1$,
+
+$$
+\left\|\int\rho_\delta(t)\,d\pi(t)-A_n\right\|_1
+\le\frac{4e^{k_\delta Ty^2-2(n+1)y}}{1-e^{-2y}}.
+\tag{84.8}
+$$
+
+For both physical orientations, construct the quadratures conditionally on each component of positive mass and restore its original mass. There are at most $2(2n+1)$ nodes per hypothesis and the same error bound. At $\delta=1$ work on the merged physical circle. The estimate is uniform in every true supply: it requires no restriction on $B$, the longest block, prior density, or support entropy.
+
+**Proof.** The operator Fourier coefficients on the period-$\pi$ circle are
+
+$$
+R_k=\frac1\pi\int_0^\pi\rho_\delta(t)e^{-2ikt}\,dt.
+$$
+
+For $k>0$ shift the contour downward, and for $k<0$ upward. Holomorphy, periodicity and (84.4) give $\|R_k\|_1\le e^{k_\delta Ty^2-2|k|y}$. Absolute convergence then gives, for $P_n(t)=\sum_{|k|\le n}R_ke^{2ikt}$,
+
+$$
+\sup_t\|\rho_\delta(t)-P_n(t)\|_1
+\le\frac{2e^{k_\delta Ty^2-2(n+1)y}}{1-e^{-2y}}.
+\tag{84.9}
+$$
+
+The mean of the moment curve $(\cos2t,\sin2t,\ldots,\cos2nt,\sin2nt)\in\mathbb R^{2n}$ belongs to the convex hull of its compact support image. Carathéodory's theorem gives at most $2n+1$ support nodes with nonnegative weights summing to one and matching all these moments. For $n=0$, any support point suffices. Delete zero weights. The integrals of $P_n$ cancel exactly. The original probability measure and the positive atomic probability measure each contribute one remainder (84.9), proving (84.8). Restoring the original component masses cannot increase this error. $\square$
+
+For every fixed $\alpha>0$ and fixed $y\in(0,1]$, it suffices to take
+
+$$
+n+1\ge\frac{\alpha+k_\delta y^2}{2y}T
++\frac1{2y}\log\frac4{1-e^{-2y}}
+\tag{84.10}
+$$
+
+to make the trace error at most $e^{-\alpha T}$. The choice $y=\min(1,\sqrt{\alpha/k_\delta})$ gives the following sufficient leading coefficient of $T$ in $n$:
+
+$$
+\begin{cases}
+\sqrt{k_\delta\alpha},&0<\alpha\le k_\delta,\\
+(\alpha+k_\delta)/2,&\alpha\ge k_\delta.
+\end{cases}
+\tag{84.11}
+$$
+
+The original prior is neither shrunk nor moved. Its auxiliary quadrature may depend on $T$ and can be chosen by its moment conditions independently of the individual block lengths. For independent hypothesis priors use their independent quadratures. If both trace errors are at most $e^{-\alpha T}$, Theorem 83.2 gives for the original common floor
+
+$$
+|F_{A,C}(q)-F_{A_n,C_n}(q)|\le\frac2{\mathrm e}q e^{-\alpha T}.
+\tag{84.12}
+$$
+
+Thus $\alpha=E$ suffices to transfer a suitable approximating floor upper bound to the target exponent $E+s$. Theorem 84.2 supplies the accuracy, not the missing weighted cross-spectrum estimate.
+
+### 84.4. Actual Haar-sector eigenvalues with their original weights
+
+Use physical vertices $0,1,2$ and the genuine frame
+
+$$
+u=\frac{(1,-1,0)}{\sqrt2},\qquad v=\frac{(1,1,-2)}{\sqrt6}.
+$$
+
+The legal three-edge $0$-to-$0$ loops $w_0=(0,0,0,0)$ and $w_1=(0,1,0,0)$ have amplitude ratio
+
+$$
+g_\delta(t)=\frac{\sqrt{M_\delta(t)_{10}M_\delta(t)_{01}}}{M_\delta(t)_{00}}.
+$$
+
+At zero, $M'_{00}=-r(1+\delta)/3$ and $M'_{10}=M'_{01}=2r(1+\delta)/3$, whence
+
+$$
+(\log g_\delta)'(0)=\frac{r(1+\delta)}3
+\left(\frac1{M_{10}}+\frac1{M_{01}}+\frac1{M_{00}}\right)>0.
+\tag{84.13}
+$$
+
+By continuity and compactness in $\delta\in[0,1]$, choose uniform $\tau_0>0$ and $0<c_g\le L_g<\infty$ with $c_g\le g_\delta'(t)\le L_g$ on $|t|\le\tau_0$. Also $0<g_\delta(t)\le b/a$ on the real circle. For $0<\tau\le\tau_0$ write
+
+$$
+I_\tau=g_\delta([-\tau,\tau])=[x_c-d,x_c+d],\qquad
+c_g\tau\le d\le L_g\tau,\qquad |x_c|\le b/a.
+\tag{84.14}
+$$
+
+**Theorem 84.3 (Weighted lower bound in an original endpoint sector).** Let $H_\delta$ be uniform angular probability on this circle, or the full physical Haar prior obtained from normalized Haar on $O(2)$ and pushed to distinct matrices. Let $A_\delta=\int\rho_\delta\,dH_\delta$. In the original endpoint sector $z=((0,0),\ldots,(0,0))$, for $B\le T/12$ and integer $0\le m\le T/6$,
+
+$$
+\lambda_{m+1}(A_{\delta,z})
+\ge\exp\left[-C\left\{B+(m+1)\log\frac{\mathrm eT}{m+1}+\log(T+1)\right\}\right].
+\tag{84.15}
+$$
+
+Eigenvalues are in decreasing order. These are the unnormalized original sector eigenvalues, including the actual stationary and prior masses. The constant $C$ is independent of the supply, $T,B,m$, and can be uniform over $\delta\in[0,1]$. For a fixed mixture of uniform component measures with arbitrary positive component weights, the same conclusion holds with $C$ allowed to depend on those weights.
+
+**Proof.** First allocate only actual windows. Since
+
+$$
+\sum_b\lfloor\ell_b/3\rfloor\ge(T-2B)/3\ge5T/18,
+$$
+
+choose integers $k_b\ge0$ with $3k_b\le\ell_b$ and $\sum_bk_b=m$. Place these $m$ consecutive three-edge windows at the starts of the corresponding true blocks. The remaining suffix lengths are $L_b=\ell_b-3k_b$.
+
+Fix a global order of the selected windows. For $j=0,\ldots,m$, let $\Omega_j$ consist of paths using $w_1$ in the first $j$ windows and $w_0$ in the others; all suffix paths from $0$ to $0$ are free. These path sets are disjoint. Put
+
+$$
+M_*=M_\delta(0),\qquad Z_*=\prod_b(M_*^{L_b})_{00}>0.
+$$
+
+On $\Omega_j$, take the vector $b_j$ whose coordinates are the reference suffix amplitude products divided by $\sqrt{Z_*}$. Copy the same suffix vector between the different $\Omega_j$. Thus the $b_j$ are nonnegative orthonormal vectors in this actual endpoint sector. Direct legal-path summation gives exactly
+
+$$
+\begin{aligned}
+\langle b_j,v_z(t)\rangle&=S(t)g_\delta(t)^j,\\
+S(t)&=3^{-B/2}M_\delta(t)_{00}^{3m/2}
+\frac{\prod_b(G(M_\delta(t),M_*)^{L_b})_{00}}{\sqrt{Z_*}}.
+\end{aligned}
+\tag{84.16}
+$$
+
+Zeroth powers are the identity, so the formula includes $L_b=0$ and $m=0$. In particular no stationary factor is introduced or removed at a selected window boundary.
+
+Next bound the positive weight. For scalar entries $p,q\in[a/3,b/3]$, set $x=(p-q)/(p+q)$. Then $|x|<1/2$ and
+
+$$
+-\log\frac{2\sqrt{pq}}{p+q}
+=-\tfrac12\log(1-x^2)\le x^2
+\le\frac9{4a^2}(p-q)^2.
+$$
+
+Writing $C_F=9/(4a^2)$ and $\overline M=(M+M_*)/2$, we obtain entrywise
+
+$$
+G(M,M_*)\ge e^{-C_F\|M-M_*\|_F^2}\overline M.
+$$
+
+The matrix $\overline M$ is column stochastic with entries at least $a/3$. Its positive powers have $00$ entry at least $a/3$, while the zeroth power has that entry one. Also $Z_*\le1$. Positivity of multiplication and (84.16) therefore give, for $|t|\le\tau$,
+
+$$
+\begin{aligned}
+S(t)^2&\ge3^{-B}(a/3)^{3m+2B}
+ e^{-2C_FT\|M_\delta(t)-M_*\|_F^2}\\
+&\ge3^{-B}(a/3)^{3m+2B}e^{-D_\delta T\tau^2},
+\qquad D_\delta=\frac{9r^2(1+\delta)^2}{a^2}.
+\end{aligned}
+\tag{84.17}
+$$
+
+The last step uses $\|M_\delta'(t)\|_F=\sqrt2r(1+\delta)$. This pays $O(m)$ for selected windows, $O(B)$ for true endpoints and $O(T\tau^2)$ for displacement, without fixing every suffix path.
+
+We need a scalar moment estimate, with its conditioning dependence. For $I=[x_c-d,x_c+d]$, $d>0$, set $H=3\max(1,(1+|x_c|)/d)$. For real or complex coefficients,
+
+$$
+\int_I\left|\sum_{j=0}^mc_jx^j\right|^2dx
+\ge\frac{2d}{(m+1)(2m+1)}H^{-2m}\sum_{j=0}^m|c_j|^2.
+\tag{84.18}
+$$
+
+To prove this, use Legendre polynomials $P_j$ with squared $L^2(-1,1)$ norm $2/(2j+1)$. Their recurrence bounds the sum of absolute coefficients by $3^j$: with bases $j=0,1$, the next sum is at most $2\cdot3^j+3^{j-1}\le3^{j+1}$. Thus the coefficient $\ell^1$ norm of the orthonormal polynomial
+
+$$
+q_j(x)=\sqrt{\frac{2j+1}{2d}}\,P_j((x-x_c)/d)
+$$
+
+is at most $\sqrt{(2j+1)/(2d)}H^j$. Expand the polynomial in the $q_j$ basis. Cauchy–Schwarz bounds its coefficient $\ell^2$ norm squared by its $L^2(I)$ norm squared times
+
+$$
+\sum_{j=0}^m\frac{2j+1}{2d}H^{2j}
+\le\frac{(m+1)(2m+1)}{2d}H^{2m},
+$$
+
+proving (84.18). The Legendre orthogonality and norm follow from Rodrigues' formula by integration by parts; no physical Gram bound is assumed here.
+
+Finally restore the actual prior density. The chosen chart has angular density $w/\pi$. For single-circle Haar $w=1$; for full physical Haar $w=1/2$ before merging and $w=1$ after merging at $\delta=1$. Other components add positive operators. For any unit coefficient vector $c$, let $b(c)=\sum_{j=0}^mc_jb_j$. Equations (84.14), (84.16)–(84.18) and $dt\ge dx/L_g$ give
+
+$$
+\begin{aligned}
+\langle b(c),A_{\delta,z}b(c)\rangle
+&\ge\frac{w}{\pi L_g}\,3^{-B}(a/3)^{3m+2B}
+ e^{-D_\delta T\tau^2}
+ \frac{2d}{(m+1)(2m+1)}H^{-2m}.
+\end{aligned}
+\tag{84.19}
+$$
+
+This bounds the least eigenvalue of an $(m+1)$-dimensional compression of the original positive operator. Min–max therefore lower-bounds $\lambda_{m+1}(A_{\delta,z})$ by the same expression.
+
+Decrease $\tau_0$ to at most $1/4$ and choose $\tau=\tau_0\sqrt{(m+1)/T}\le\tau_0$. Then $d$ is bounded above and below by fixed positive multiples of $\sqrt{(m+1)/T}$, $H\le C_0\sqrt{T/(m+1)}$, and $T\tau^2=\tau_0^2(m+1)$. Take logarithms of (84.19) and absorb the fixed chart constants, $r$, the polynomial factors and $d$ to obtain (84.15). Uniformity follows from the uniform chart constants and $w\in\{1/2,1\}$. For arbitrary fixed $w>0$, absorb $|\log w|$ into $C$. $\square$
+
+**Corollary 84.4 (Necessary linear complexity for physical Haar approximation).** Suppose $B=o(T)$. If operators $R_T$ have compression of rank at most $m_T=o(T)$ in the sector of Theorem 84.3, then
+
+$$
+\|A_\delta-R_T\|_1\ge e^{-o(T)}.
+\tag{84.20}
+$$
+
+For each fixed $\alpha>0$, an actual positive physical atomic approximation with trace error at most $e^{-\alpha T+o(T)}$ therefore needs at least $c_\alpha T$ nodes eventually, for some $c_\alpha>0$. With Theorem 84.2 this gives matching order $\Theta_\alpha(T)$ for the fixed physical Haar prior, not optimal leading constants or the full error curve.
+
+**Proof.** Compression is trace-norm contractive. A rank-$m$ approximation to a positive operator is at operator-norm distance at least its $(m+1)$st eigenvalue: its restriction to the top $(m+1)$-eigenspace has a nonzero kernel vector. The positive operator sends a unit such vector to a vector of norm at least $\lambda_{m+1}$. Apply (84.15), since $x\log(\mathrm e/x)\to0$ as $x\downarrow0$. This proves (84.20), where the nonnegative $o(T)$ exponent does not assert that the error tends to one. Every mixture of $m_T$ physical atoms has rank at most $m_T$ in each original sector, regardless of weights, spacing or orientation. Failure of an eventual positive linear lower bound would give a subsequence with $m_T/T\to0$, contradicting (84.20). $\square$
+
+**Corollary 84.5 (Linearly many genuinely weighted modes survive cutoff).** For every fixed $\beta>0$ and $B=o(T)$, the same original Haar sector has at least $c_\beta T$ eigenvalues at least $e^{-\beta T}$ eventually, for some $c_\beta>0$.
+
+**Proof.** Choose $0<c_\beta<1/6$ sufficiently small that $Cc_\beta\log(\mathrm e/c_\beta)<\beta/2$ in (84.15), and take $m$ of order $c_\beta T$. The terms $B/T$ and $\log(T+1)/T$ vanish; reducing $c_\beta$ if necessary absorbs integer rounding. $\square$
+
+In particular the cutoff $e^{-(E+\zeta)T}$ of Proposition 83.3 cannot reduce even this actual sector to $o(T)$ rank. This assertion includes genuine lower spectral weights. It gives no cross-hypothesis overlap estimate for the retained modes.
+
+### 84.5. Exponential upper bounds for actual node-Gram eigenvalues
+
+**Theorem 84.6 (Full node-Gram barrier at linear node count).** Fix any original endpoint tuple $z$, a physical orientation circle, and $m\ge2$ real node angles $t_1,\ldots,t_m$ with arbitrary placement. Put
+
+$$
+u_j=\frac{v_z(t_j)}{\sqrt{p_z(t_j)}},\qquad
+H_{ij}=\langle u_i,u_j\rangle,\qquad n=\lfloor(m-2)/2\rfloor.
+$$
+
+These normalizations serve only to define the node Gram. No mixture spectrum or floor denominator is renormalized. For every $0<y\le1$,
+
+$$
+\lambda_{\min}(H)\le
+\frac{4m(9/a)^B}{(1-e^{-2y})^2}
+\exp\{k_\delta Ty^2-4(n+1)y\}.
+\tag{84.21}
+$$
+
+In particular, if $m/T\to c>0$, $m=O(T)$ and $B=o(T)$, then
+
+$$
+\lambda_{\min}(H)\le e^{-J_\delta(c)T+o(T)},\qquad
+J_\delta(c)=
+\begin{cases}
+c^2/k_\delta,&0<c\le k_\delta,\\
+2c-k_\delta,&c\ge k_\delta.
+\end{cases}
+\tag{84.22}
+$$
+
+A zero eigenvalue satisfies the bound and has infinite inverse-Gram cost.
+
+**Proof.** From (84.4), the vector Fourier coefficients of $v_z$ are bounded using half the quadratic exponent. The same contour and geometric-series argument as in (84.9) gives its degree-$n$ partial sum $w_n$ with
+
+$$
+\sup_t\|v_z(t)-w_n(t)\|
+\le\frac2{1-e^{-2y}}e^{k_\delta Ty^2/2-2(n+1)y}.
+\tag{84.23}
+$$
+
+All $w_n(t)$ lie in a fixed span of dimension at most $2n+1<m$. This holds over the real field: write conjugate Fourier coefficients as real sine/cosine pairs.
+
+Let $U$ have columns $u_j$ and $V$ have columns $w_n(t_j)/\sqrt{p_z(t_j)}$. Since $\operatorname{rank}V<m$, choose a real unit vector $c$ with $Vc=0$. Then
+
+$$
+\lambda_{\min}(H)\le\|Uc\|^2
+\le\|U-V\|_{\rm HS}^2
+\le m(9/a)^B\left(\sup_t\|v_z(t)-w_n(t)\|\right)^2.
+$$
+
+Here the last inequality is precisely the original mass lower bound (84.2). Equation (84.23) proves (84.21). Since $4(n+1)=2m+O(1)$, choose $y=\min(c/k_\delta,1)$ to obtain (84.22). If merely $\liminf m/T>0$ and $m=O(T)$, a sufficiently small fixed $y>0$ similarly gives a strictly negative exponential rate. $\square$
+
+For total $m=\Theta(T)$ nodes on two physical orientation circles, one circle contains linearly many nodes. Its Gram is a principal submatrix, and the least eigenvalue of the full Gram is no greater. Thus the same exponential obstruction holds. Merge duplicate physical labels first at $h=1$. Superlinear node counts do not help: select a linear-size principal submatrix and apply interlacing, or use exact singularity when present.
+
+**Corollary 84.7 (Scope of the inverse-Gram obstruction).** For fixed physical Haar, $B=o(T)$ and every fixed $\alpha>0$, no positive physical atomic approximation can simultaneously have trace error at most $e^{-\alpha T+o(T)}$ and a subexponential inverse of its full normalized path Gram in an original endpoint sector.
+
+**Proof.** Corollary 84.4 forces a positive linear node count. Restrict to one orientation and, if necessary, a linear-size subset, and apply Theorem 84.6 and principal-submatrix interlacing. The least Gram eigenvalue is exponentially small, or zero. $\square$
+
+The obstruction uses actual uniformly gapped physical states, shared frames and true blocks. It strengthens a rank-only abstract diagnostic by combining weighted eigenvalue lower bounds in an actual sector with a conditioning upper bound for actual path vectors. It excludes this full inverse-Gram route. A weighted or regularized argument may still work: spectral weights can compensate small Gram modes, and Corollary 84.5 alone does not identify cross-hypothesis overlap of the surviving modes. No harmful common weighted mode has been constructed.
+
+### 84.6. Consequences for the original floor and the open fixed-Borel band
+
+For the original quantities (84.3),
+
+$$
+F_{A,C}(q)\le\frac q4K_{A,C}.
+\tag{84.24}
+$$
+
+Indeed, for $x=\lambda+\mu>0$, $(x+q)^2\ge4xq$; apply this termwise. Proposition 83.5 supplies the actual grouped real binary POVM, with $S=A+C$ and $\Pi$ the support projection of $S$,
+
+$$
+\begin{gathered}
+P_0=S^{-1/2}AS^{-1/2}+(I-\Pi),\qquad P_1=S^{-1/2}CS^{-1/2},\\
+\tfrac12K_{A,C}\le R_{\rm Bayes}^*(A,C)
+\le R_{\rm Bayes}(P_0,P_1)\le4K_{A,C},
+\end{gathered}
+\tag{84.25}
+$$
+
+where the inverse is zero on the kernel. Consequently an upper bound of exponent $E$ for physical Bayes risk would imply the requested floor upper bound through $K\le2R_{\rm Bayes}^*$ and (84.24). The present approximation and Gram theorems establish neither that energy/risk estimate nor its physical attainment for a general fixed-Haar pair.
+
+For fixed independent priors with exact compact supports $K_0,K_1$, put $e_K=\min_{K_0\times K_1}e$. The Perron lower bound of Lemma 83.6, integrated over fixed positive-mass relative neighborhoods of an attaining pair, gives, for every $\xi>0$,
+
+$$
+\operatorname{Tr}(A_TC_T)\ge c_\xi\kappa_0^B e^{-(e_K+\xi)T},
+\qquad c_\xi>0,\qquad \kappa_0=\frac{a^4}{9b^2}.
+\tag{84.26}
+$$
+
+Positivity and independence justify this integral of physical pair overlaps. Since the original eigenvalues are at most one, their floor denominators are at most $9$ when $q\le1$. Thus
+
+$$
+F_{A_T,C_T}(e^{-sT})\ge\frac{c_\xi\kappa_0^B}{9}
+e^{-(e_K+\xi+2s)T}\qquad(s\ge0).
+\tag{84.27}
+$$
+
+For $B=o(T)$ this implies the lower exponent $F\ge e^{-(e_K+2s)T-o(T)}$ in the sense of (81.6), first taking $T\to\infty$ and then $\xi\downarrow0$. It is compatible with every result above and supplies no missing upper estimate.
+
+The original question remains whether, for every prescribed fixed $h\in(0,1]$, every pair of fixed independent allowed Borel priors and every true-supply sequence with $B=o(T)$,
+
+$$
+F_{A_T,C_T}(e^{-sT})\le
+\exp[-(E_{\rm pair}(h)+s)T+o(T)],\qquad 0<s<E_{\rm pair}(h),
+\tag{84.28}
+$$
+
+with the required uniform remainder and physical attainment. Theorem 84.2 resolves the positive approximation problem uniformly in the supply, while (84.12) transfers any suitable approximant bound. The remaining task is control of the retained weighted physical cross spectrum with the original denominators.
+
+The exact compression of §83.3 has $d_T\le9^B\binom{T+8}{8}$ and $\log d_T=o(T)$ when $B=o(T)$. Its cutoff at $\eta=e^{-(E+\zeta)T}$ discards total trace at most $2d_T\eta$, with floor cost at most $q/4$ times that trace. Corollary 84.5 shows that genuinely weighted linear rank can remain; Theorem 84.6 does not estimate its cross-hypothesis overlaps. The small-contrast theorem, the other resolved subintervals, §§68–81 under their stated quantitative hypotheses, and Theorem 83.7 for $T$-dependent full-support priors retain their scopes. Neither fixed Haar in general nor the remaining fixed-Borel band is settled or refuted here. No count pinching, frame resampling, assumed unitary covariance, or sector renormalization replaces this problem.
+
+### 84.7. Literature, attribution and verification boundary
+
+The quantitative derivations above are recorded in the 9 December 2026 proof *Physical analytic quadrature and its unavoidable Gram barrier*, research-workspace path `mps/runner/6b184d3203cdb57e9e19f9a9/attempt-1/proof.txt`, SHA-256 `3ab5dd2ddf3d1c2f352f604400d5f9abc215946211cb04bad7409f3d8d34096b`. This section is its publication exposition. The physical model, gap and original spectral quantities are reused from the pinned volumes; Theorems 84.1–84.3 and 84.6 and their consequences are classified as `repo-derived` relative to those definitions and standard Fourier, convexity and orthogonal-polynomial facts. No worldwide novelty or literature-priority claim is made.
+
+| Source | Precise use and application boundary |
+| --- | --- |
+| [Pinned base volume][84-base], especially §§1, 13–15 and 45; [pinned Continuation I][84-cont], §§74, 78–83 | `repo-derived`: physical tensors, uniform parent-gap input, shared-frame true supply, original stationary factors and floor denominators; Theorem 83.2 transfers trace error, Proposition 83.3 deletes weighted tails, and Proposition 83.5 constructs the actual collective POVM. These inputs do not supply the new Haar-sector lower bound or close (84.28). |
+| Christian Bayer and Josef Teichmann, *The proof of Tchakaloff's theorem*, Proc. Amer. Math. Soc. **134** (2006), 3035–3040, [arXiv:math/0502473v2, Corollary 2 and Remark 2, pp. 3–4][84-bt], [DOI:10.1090/S0002-9939-06-08249-9][84-bt-doi] | `literature-attested`: positive finite moment representation using actual point evaluations, including mass as a constant moment. The explicit $2n+1$ support bound here follows directly from Carathéodory in $\mathbb R^{2n}$. This source does not prove physical strip growth, linear node necessity or node-Gram conditioning for this experiment. |
+| Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner, *On the error exponents of binary state discrimination with composite hypotheses*, [arXiv:2011.04645v2, Theorem IV.15 and proof][84-msw], [DOI:10.1109/TIT.2021.3125683][84-msw-doi] | `literature-attested`: finite collections of pure states in the tensor-power setting. Its fixed finite within-class tensor-power Gram tends to the identity, with smallest eigenvalue eventually above $1/2$. That conditioning step is not uniform for refining physical quadratures; Theorem 84.6 proves an obstruction to that extension, without contradicting the cited theorem. |
+| Ke Li, *Discriminating quantum states: the multiple Chernoff distance*, [arXiv:1508.06624v2, Theorem 2, equation (4)][84-li], [DOI:10.1214/16-AOS1436][84-li-doi] | `literature-attested`: for finite positive matrices $A_i=\sum_k\lambda_{ik}Q_{ik}$, a discrimination bound involving $\sum\min(\lambda_{ik},\lambda_{jl})\operatorname{Tr}(Q_{ik}Q_{jl})$. Its prefactor is less than $10(R-1)^2T_{\rm eig}^2$, where $R$ is the number of hypotheses and $T_{\rm eig}$ the maximum number of distinct eigenvalues per hypothesis, not the supplied edge count $T$. It uses weighted overlaps and does not estimate them for these circle mixtures. |
+| Chenghua Liu and Qisheng Wang, *Quantum Composite Hypothesis Testing with Small Error*, [arXiv:2611.39646v1, posted 29 November 2026, Theorem 1.1 and trigonometric-query-family discussion][84-lw] | `literature-attested` only within its stated quantum-query model: specified trigonometrically linear one-parameter unitary oracle families and measurable parameter sets, including the alternative-set measure condition. No reduction of stationary-MPS angle shifts to that oracle action was established. This is polynomial/Remez background, not evidence of a counterexample to (84.28). |
+
+The originating attempt records read-only retrieval of these primary sources on 2026-12-09 in `literature-evidence.txt`, SHA-256 `f0798b0a79caf89a5190b3f0c2a69a74cd12c0f6417a3a67a766acfce66582d7`. That file retains URLs, retrieved-content hashes and bounded excerpts. Its limited arXiv query and relevance checks are not an exhaustive search. This publication preparation read that evidence; it does not claim fresh retrieval of those primary sources.
+
+The originating library search inspected `D5/S3/Analytic/Convexity/MeasurableFiniteMoments.lean`: `integral_mem_convexHull` and `finite_moments_probability` supply finite positive moment representations, but their interface does not itself assert the numerical $2n+1$ bound. It also inspected `stationary_gram_rank_lower_bound` in `D5/S3/Quantum/Algebra/StationaryGramRank.lean` (a rank result under its occupation recurrence), `conditional_fisher_stationary_remainder` in `D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean` (a two-state conditional-law Fisher decomposition), and `same_law_iff_chernoff_information_zero` in `D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean` (a finite classical-law criterion). None is a compiled application proving the present weighted MPS estimate. The Bayer–Teichmann and Ashley Montanaro citation notes were background; Montanaro's *On the Distinguishability of Random Quantum States*, [§2.2, equation (8)][84-mont], [DOI:10.1007/s00220-007-0221-7][84-mont-doi], concerns square-root-measurement bounds, not the Haar-sector or full-Gram theorems here.
+
+At source intake, Theory HEAD was directly verified at the requested pin. The shared checkouts subsequently advanced during this read-only preparation; the manuscript, repository instructions and writing-skill inputs were rechecked directly against the exact pinned Git objects and remained byte-identical. No checkout change was made by this worker. The base and continuation file blobs are respectively `2e0f0df8a056cc830d4134b79f863ba555f81efd` and `3b25a016d99fae9b68243d230cbc1262838c6736`, equal to that commit. The originating `source_manifest.json`, SHA-256 `59aed151ebe77a82ee773355a8d7a85b69103f4f197580bdc2cf4cd0e60cfbaa`, separately records a main-library checkout limitation: requested main pin `aab1c2a8a9fb3dd95bdeb6813c0f3f41bd5364bf`, observed main HEAD `5cc46f8a76a46d47594d764a08d39e86d133ae53`. Its exact diff comprised five added PackingExpansion-related files, excluded from use; directly used main files had current blobs equal to the requested pin. This is pinned content evidence, not a claim that the two main HEADs matched.
+
+The originating `verify.py` and `verification.json` report 152 small floating-point check groups for complex column bounds and stationary path trace identities, the exact legal-loop probe on two small supplies, low-degree Legendre bounds and a small physical node-Gram bound. The largest true supply had $T=6$; the largest path-coordinate count was 243, the maximum column-bound excess was zero, and the maximum loop-probe relative error was $6.205509110785911\times10^{-16}$. These corroborate algebra and normalization, without certifying asymptotic estimates or computing the continuum floor exponent. The all-$T$ conclusions rest on the proofs. This publication preparation read the record and checked the displayed constants and scopes; it does not claim a new numerical replay, Lean/kernel verification, independent multi-agent audit, Pro participation or official acceptance.
+
+The originating proof and this exposition were prepared sequentially by Codex workers. The writing context is the pinned `theory-volume-template` skill, blob `5b5d7b02ae0065c773c58d8dc74e3e038002e88e`, with its append skeleton, blob `9a01d6cc526aa46e1fb8c01050ccd02049d08049`. Only this runner attempt's append artifact and completion metadata are written. No published manuscript or ledger is modified, and no ingestion, repository integration, build or new worktree is claimed. No worktree or download scratch was created for this publication preparation; the durable append and completion evidence are retained in its attempt directory.
+
+[84-pin]: https://github.com/the-omega-institute/trureturing-source-theories/tree/a7b3339f93a21346679b419a6676164d15fba675
+[84-base]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a7b3339f93a21346679b419a6676164d15fba675/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+[84-cont]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a7b3339f93a21346679b419a6676164d15fba675/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md
+[84-bt]: https://arxiv.org/pdf/math/0502473v2
+[84-bt-doi]: https://doi.org/10.1090/S0002-9939-06-08249-9
+[84-msw]: https://arxiv.org/html/2011.04645v2
+[84-msw-doi]: https://doi.org/10.1109/TIT.2021.3125683
+[84-li]: https://arxiv.org/html/1508.06624v2
+[84-li-doi]: https://doi.org/10.1214/16-AOS1436
+[84-lw]: https://arxiv.org/html/2611.39646v1
+[84-mont]: https://arxiv.org/abs/quant-ph/0607011
+[84-mont-doi]: https://doi.org/10.1007/s00220-007-0221-7
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,49 @@
+### 84.1. Physical quantities and exact scope
+
+Retain [base §1][84-base] and (83.1)–(83.4). Put
+
+$$
+\begin{gathered}
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\\
+u_t=u\cos t+v\sin t,\qquad v_t=-u\sin t+v\cos t,\\
+M_\delta(t)=P+rQ+r(u_tv_t^{\mathsf T}+\delta v_tu_t^{\mathsf T}),
+\qquad 0\le\delta\le1.
+\end{gathered}
+\tag{84.1}
+$$
+
+Here $(u,v)$ is an ordered orthonormal frame of $\mathbf1^\perp$. A physical orientation circle is a circle of distinct matrices, of angular period $\pi$. Both orientations are allowed; at $\delta=1$ merge duplicate orientation labels before defining physical measures. The two hypotheses have $\delta=0,h$ for fixed $h\in(0,1]$. All entries are in $[a/3,b/3]$. The tensors remain $\sqrt{M_{ij}}\,|i\rangle\langle j|$ with column transitions. Their length-one injectivity and parent-gap lower bound $41/81$ are reused physical inputs from base §1, valid for every node below.
+
+A true supply has positive integer lengths $\ell_1,\ldots,\ell_B$, total $T$. One frame is shared throughout all its blocks; the two hypothesis priors are independent. For the original endpoint tuple $z=((i_b,j_b))_b$, write
+
+$$
+\begin{aligned}
+v_z(t)[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}
+\sqrt{M_\delta(t)_{x_kx_{k-1}}},
+&\rho_\delta(t)&=\bigoplus_zv_z(t)v_z(t)^{\mathsf T},\\
+p_z(t)&=\|v_z(t)\|^2=3^{-B}\prod_b(M_\delta(t)^{\ell_b})_{i_bj_b},
+&\sum_zp_z(t)&=1,\qquad p_z(t)\ge(a/9)^B.
+\end{aligned}
+\tag{84.2}
+$$
+
+Indeed every positive power of a column-stochastic matrix with entries at least $a/3$ again has entries at least $a/3$. There is exactly one stationary factor $1/3$ per true block. No artificial window boundary is a new preparation.
+
+For $A=\int\rho_0\,d\pi_0$ and $C=\int\rho_h\,d\pi_1$, retain the original positive eigenpairs $(\lambda_{z,i},a_{z,i})$, $(\mu_{z,j},c_{z,j})$, including endpoint masses and prior weights. Thus
+
+$$
+\begin{aligned}
+F_{A,C}(q)&=\sum_{z,i,j}\frac{q^2\lambda_{z,i}\mu_{z,j}
+|\langle a_{z,i},c_{z,j}\rangle|^2}{(\lambda_{z,i}+\mu_{z,j}+q)^2},\\
+K_{A,C}&=\sum_{z,i,j}\frac{\lambda_{z,i}\mu_{z,j}
+|\langle a_{z,i},c_{z,j}\rangle|^2}{\lambda_{z,i}+\mu_{z,j}},\\
+G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}},\qquad
+e(M,N)=-2\log\rho(G(M,N)),\qquad
+E=E_{\rm pair}(h)=\min_{\mathcal M_0\times\mathcal M_h}e(M,N)>0.
+\end{aligned}
+\tag{84.3}
+$$
+
+The scalar $q>0$ is common to all sectors; zero eigenvalues contribute zero. Here $\rho(G)$ denotes the Perron root. Every auxiliary atomic mixture uses the same tensors and true blocks, with one frame per entire supplied state. Logarithms are natural.
+
