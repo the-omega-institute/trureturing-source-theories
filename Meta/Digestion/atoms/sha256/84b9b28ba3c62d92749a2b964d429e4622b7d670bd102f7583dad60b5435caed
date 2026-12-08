@@ -1,0 +1,32 @@
+### 64.5. Sources, attribution, and the remaining quantifiers
+
+The owner-supplied mathematical source is
+<code>normal-channel-and-partial-port-20261209/heat-single-port-finite-alias-owner-proof.txt</code>,
+“Exact finite one-port heat aliases on a fixed physical metric star,”
+9 December 2026; SHA-256
+ec6bcf5d6bfd1ac7811bba2c5b9d9d9265a4255d1d05a6f4bdbec2f9ff723a93.
+This is a repo-derived continuation of §63, independently checked
+analytically for this appendix. The finite-star rank construction,
+positive-density transfer, and exact-fiber argument are attributed
+to that source. Equations (64.7), (64.10), and (64.11) make explicit
+the parameter asymptotic, DC coercivity, and uniform-in-age transfer
+needed for its proof. Bounded perturbation calculus,
+Stone–Weierstrass, and the analytic inverse function theorem are
+standard tools; no external priority claim for them is made.
+
+The result is existential for a physical star constructed for each
+prescribed finite one-port design. It does not prove the alias for
+every preassigned graph, for arbitrary multiple ports, or on the
+specific calibrated path of Theorem 63.6 with its additional fixed
+spectral and trace constraints. Nor does it supply a single graph or
+prior uniform over all age lists, or a lower bound for arbitrary
+adaptive policies. These portions of the partial-port question in
+§63.7 remain open here. The all-vertex one-age uniqueness of
+Theorem 63.2 and the all-time endpoint boundary of Proposition 63.8
+retain their original scopes. All grounds here remain positive,
+so their supported count is unchanged; the star has ordinary
+cycle rank zero throughout. The claim concerns a continuous physical
+impedance target, not a changed topological or ground-support count.
+This is an analytic proof, with no new Lean/kernel verification or
+formal acceptance asserted.
+

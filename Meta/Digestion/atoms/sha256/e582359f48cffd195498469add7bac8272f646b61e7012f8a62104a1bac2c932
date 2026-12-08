@@ -1,0 +1,40 @@
+### 64.4. Exact analytic fiber on one positive-density graph
+
+*Proof of Theorem 64.1.* First choose the positive $b_j$ and then
+$\varepsilon>0$ by Lemma 64.2. Keeping them fixed, let $\nu\downarrow0$.
+Lemma 64.3 makes the physical joint Jacobian converge to the
+invertible finite-star Jacobian. Choose and fix a strictly positive
+$\nu$ for which the physical determinant is nonzero. These two small
+parameter choices are sequential; the final experiment has neither
+zero conductivities nor zero densities.
+
+Only the leaf grounds now vary. Their perturbations are the bounded
+finite-rank operators $B_\nu\operatorname{diag}(0,h)B_\nu^{\ast}$.
+The norm-convergent Dyson expansion gives real analytic heat
+dependence at each prescribed age. The resolvent is real analytic
+near the selected positive vector, also at $s=0$ by (64.10).
+Consequently
+$\Psi=(F,q):(0,\infty)^n\to\mathbb R^n$ is real analytic there.
+The analytic inverse function theorem gives positive neighborhoods
+on which it is a diffeomorphism. Shrink so that $D\Psi$ stays
+invertible. Its first $m$ rows are independent, proving
+$\operatorname{rank}DF=m$ on this neighborhood.
+
+The open image contains a line segment $(F_0,q_0+\tau)$ for
+$\tau$ in a nonempty interval about zero. Define
+$\gamma(\tau)=\Psi^{-1}(F_0,q_0+\tau)$.
+Then (64.1) holds exactly, and
+$D\Psi(\gamma(\tau))\gamma'(\tau)=(0,\ldots,0,1)$, so the
+curve is nonconstant and its target is strictly increasing.
+Shortening the interval keeps every ground strictly positive and
+finite, with all physical coefficients fixed.
+
+Finally, at the shared noiseless reply, any deterministic estimate
+has absolute errors whose sum is at least $\Delta$. For a randomized
+estimate the same triangle inequality holds after expectation,
+because its distribution at that reply is the same for both inputs.
+The maximum risk is therefore at least $\Delta/2$.
+The zero error vector is admissible at every bounded-noise radius,
+so the same lower bound applies there. $\square$
+
+

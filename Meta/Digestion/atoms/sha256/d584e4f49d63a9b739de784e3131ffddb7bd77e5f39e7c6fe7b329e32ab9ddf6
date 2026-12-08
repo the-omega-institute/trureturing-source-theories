@@ -1,0 +1,20 @@
+**Corollary 64.4 (Several prescribed center impedance shifts).**
+Fix the distinct positive heat ages and any finite list of distinct
+nonnegative impedance shifts $s_1,\ldots,s_r$, where $r\ge1$. A single
+strictly positive metric star with $m+r$ leaves has a local chart in which
+these $m+r$ physical center readings are coordinates. In particular one may
+prescribe a finite heat and impedance table and vary an additional distinct
+target impedance through a nonempty interval along its exact local fiber.
+
+*Proof.* Replace the single limit sensitivity $T_s(b)$ in the proof of
+Lemma 64.2 by the $r$ functions $T_{s_j}(b)$. Each has a double pole
+at its own point $-s_j$, with nonzero leading coefficient. The heat
+sensitivities are entire in $b$. Meromorphic continuation of any linear
+dependence forces all the impedance coefficients to vanish, one pole at a
+time. The proof of heat independence then applies to the remaining terms.
+Choose $m+r$ distinct positive leaf grounds by the same evaluation-span
+argument. Lemma 64.3 applies to each of the finitely many distinct shifts
+at the common star, including zero. The joint derivative remains invertible
+for sufficiently small positive edge density. The inverse function theorem
+gives the asserted chart and its coordinate fibers. $\square$
+

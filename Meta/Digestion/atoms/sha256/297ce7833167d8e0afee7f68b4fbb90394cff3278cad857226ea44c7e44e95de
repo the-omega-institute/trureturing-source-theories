@@ -1,0 +1,9 @@
+## 64. Exact finite-age one-port aliases on a common physical metric star
+
+This continuation uses §63 at Theory pin
+2a7dc0efbbdac101344b051f97e7da7bd1f851d3, especially the physical
+normalization (63.1)–(63.3), heat derivative (63.8), and impedance
+derivative (63.14). Section 63.7 left target-changing finite partial-port
+aliases unresolved. Here the graph is constructed after the finite age
+list and target shift are prescribed, and is then held fixed.
+

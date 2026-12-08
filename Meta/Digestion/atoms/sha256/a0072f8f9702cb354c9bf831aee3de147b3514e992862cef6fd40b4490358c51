@@ -1,0 +1,130 @@
+**Lemma 64.3 (Physical heat and derivative convergence, including age zero).**
+Fix the positive grounds and $\varepsilon$ from Lemma 64.2. Replace
+each finite branch by a unit interval of conductivity $\varepsilon$
+and density $\nu>0$, keeping all vertex masses one. In the physical
+space (63.1), let $A_{\nu,g}$ be the generator and $B_\nu$ its vertex
+current map. Put
+$K_{\nu,g}(t)=B_\nu^{\ast}e^{-tA_{\nu,g}}B_\nu$ and
+$Z_{\nu,g}(r)=B_\nu^{\ast}(A_{\nu,g}+r)^{-1}B_\nu$.
+At the selected ground vector, for every finite $T$,
+
+$$
+\begin{aligned}
+\sup_{0\le t\le T}\|K_{\nu,g}(t)-K^d_\varepsilon(t)\|&\longrightarrow0,\\
+\sup_{0\le t\le T}
+\left|\partial_{b_j}K_{\nu,g}(t;0,0)
+       -\partial_{b_j}K^d_\varepsilon(t)_{00}\right|
+ &\longrightarrow0 \quad(1\le j\le n).
+\end{aligned}
+\tag{64.8}
+$$
+
+The impedance and its leaf-ground derivatives converge at every fixed
+$r\ge0$, and at $r=0$ the impedance is exactly $L_\varepsilon^{-1}$
+for every $\nu>0$.
+
+*Proof.* For $r>0$, (63.3) assembles the exact vertex matrix
+
+$$
+\begin{aligned}
+Z_{\nu,g}(r)&=[rI+\operatorname{diag}(g)+D_\nu(r)]^{-1},\\
+D_{\nu,e}(r)&=\varepsilon k
+\begin{pmatrix}\coth k&-\operatorname{csch}k\\
+-\operatorname{csch}k&\coth k\end{pmatrix},
+\qquad k=\sqrt{r\nu/\varepsilon}.
+\end{aligned}
+\tag{64.9}
+$$
+
+As $\nu\downarrow0$, $k\coth k=1+k^2/3+O(k^4)$ and
+$k\operatorname{csch}k=1-k^2/6+O(k^4)$.
+Thus each edge matrix tends to
+$\varepsilon\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$,
+and $Z_{\nu,g}(r)\to(rI+L_\varepsilon)^{-1}$ for every $r>0$.
+At $r=0$ the edge solutions are exactly linear, giving
+$Z_{\nu,g}(0)=L_\varepsilon^{-1}$ once invertibility of $A_{\nu,g}$
+is established.
+
+Here is the needed positivity, without discarding edge mass.
+Orient every branch from the center. For $u$ in the continuous form
+domain,
+$\int_0^1|u_e|^2\le2|u_0|^2+2\int_0^1|u_e'|^2$.
+Writing $g_{\min}=\min_v g_v>0$, this yields
+
+$$
+\begin{aligned}
+\|u\|_{\mathcal H_\nu}^2
+ &\le(1+2n\nu)\sum_v|u_v|^2
+                   +2\nu\sum_e\int_0^1|u_e'|^2,\\
+A_{\nu,g}&\succeq\alpha_\nu I,\qquad
+\alpha_\nu=\min\left\{\frac{g_{\min}}{1+2n\nu},
+                         \frac{\varepsilon}{2\nu}\right\}>0.
+\end{aligned}
+\tag{64.10}
+$$
+
+The bound remains positive uniformly on a small positive ground
+neighborhood for fixed $\nu$. In particular the DC operator inverse
+exists and $Z_{\nu,g}(0;0,0)>0$.
+
+To pass from compressed resolvents to heat, take real vertex inputs
+$x$ and their positive scalar spectral measures
+$\mu_{\nu,x}$ for $B_\nu x$. Unit masses give
+$B_\nu^{\ast}B_\nu=I$ and
+$\mu_{\nu,x}([0,\infty))=\|x\|^2$ for every $\nu$.
+Let $\mu_{d,x}$ be the spectral measure of $x$ for $L_\varepsilon$.
+Equation (64.9) gives convergence of their Stieltjes transforms at
+every positive shift.
+
+For completeness this implies tightness, rather than merely vague
+convergence. On the compactification $[0,\infty]$, any sequence
+$\nu\downarrow0$ has a weakly convergent subsequence of these
+constant-mass measures. The tests $(\lambda+r)^{-1}$, assigned zero
+at infinity, identify the finite part of its limit with $\mu_{d,x}$.
+Indeed products at distinct shifts are linear combinations of
+resolvents; repeated shifts follow by uniform limits. The uniform
+closure of their linear span is therefore an algebra, separates finite points, and
+vanishes nowhere on $[0,\infty)$. The locally compact
+Stone–Weierstrass theorem makes it all of $C_0([0,\infty))$.
+The limiting finite measure already has total mass $\|x\|^2$,
+so the compactified limit has no mass at infinity. This proves
+weak convergence and tightness of the original family as $\nu\to0$.
+
+On a compact spectral interval the functions
+$\lambda\mapsto e^{-t\lambda}$, $0\le t\le T$, form a norm-compact
+family. A finite uniform net there, and the uniformly small tight
+tails, give
+
+$$
+\sup_{0\le t\le T}
+\left|\int e^{-t\lambda}\,d\mu_{\nu,x}
+       -\int e^{-t\lambda}\,d\mu_{d,x}\right|\longrightarrow0.
+\tag{64.11}
+$$
+
+This argument includes $t=0$; it uses constant total mass to exclude
+an initial boundary layer. Real polarization, for finitely many
+coordinate sums and differences, gives the first line of (64.8).
+The Hilbert spaces may vary with $\nu$; the argument compares only
+their physical vertex compressions and scalar spectral measures.
+
+For each positive $\nu$, the bounded ground perturbation identity
+(63.8) is exact:
+
+$$
+-\partial_{b_j}K_{\nu,g}(t;0,0)
+ =\int_0^t K_{\nu,g}(u;0,j)K_{\nu,g}(t-u;0,j)\,du.
+\tag{64.12}
+$$
+
+All compressed heat matrices have norm at most one. If $\eta_\nu$
+is the maximum entrywise heat error on $[0,T]$, the difference of
+the two integrals in (64.12) and (64.3) is bounded by
+$2T\eta_\nu\to0$, uniformly in $0\le t\le T$. This proves the
+second line of (64.8), at every prescribed age and including zero.
+By (63.14) the impedance derivative is
+$-\partial_{b_j}Z_{\nu,g}(r;0,0)=Z_{\nu,g}(r;0,j)^2$.
+Equation (64.9) proves convergence for $r>0$; the DC equality and
+(64.10) prove it for $r=0$. All interval eigenmodes are retained in
+these identities. $\square$
+
