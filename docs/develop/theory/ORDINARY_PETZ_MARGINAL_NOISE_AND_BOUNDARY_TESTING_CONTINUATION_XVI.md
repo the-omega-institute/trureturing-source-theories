@@ -2510,3 +2510,38 @@ $$
 In the eigenbasis of $Q_\epsilon$ the product source and ordinary return are conjugated by the same retained unitary tensored with $I_E$. The return formula has this covariance because positive square roots and inverse square roots commute with unitary conjugation. The two relative entropies and the joint trace norm are unitarily invariant, and the environmental marginal and scalar environmental commutant are invariant under retained conjugation. For each witness choose $\epsilon>0$ so small that the changes in $q,p,q/p$ and the finite positive-loss trace quotient tend to zero along the sequence. Continuity at that witness follows from $q_0,p_0,\Delta_0>0$, the simple retained eigenvalues and faithfulness of the reference. The resulting faithful quantum environment family attains two and has $d_E=0$ exactly. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1001. The collective testing window at the balanced boundary
+
+**Theorem 1001.1 (Sharp collective bound at bounded total loss).** Use the physical product source, faithful or finite-loss reference, and ordinary Petz return from Theorem 1000.3. The retained qubit source may be mixed. Write $p=\langle e_L,P e_L\rangle$ in the eigenbasis of the actual retained marginal. Along any sequence with $p\to0$, $q/p\to0$, and $N\Delta\to t\in[0,\infty)$,
+$$
+\limsup \frac12\|A^{\otimes N}-R^{\otimes N}\|_1\le\sqrt{1-e^{-t}} .
+$$
+For every $t>0$ a balanced two-flag family attains the right-hand side as $a\to0$ and $u\to1$, with $\|A-R\|_1^2/\Delta\to0$. It also admits a faithful two-dimensional quantum-environment realization with equal environmental marginals and scalar environmental commutant.
+
+*Proof of the upper bound.* For a pure source use the amplitudes $S$ and $S+C$ of Theorem 1000.3. They have unit Hilbert–Schmidt norm. The column comparison and the row energy give
+$$
+\|C\|_2^2\le\frac{(1+K_{\sqrt{q/h}}\sqrt{q(1-p)/(hp)})^2}{1-\gamma}\Delta = b(q,p)\Delta,
+\qquad b(q,p)\longrightarrow1 .
+$$
+They also give $\|C\|_2^2\le4p(1+K_{\sqrt{q/h}}\sqrt{q(1-p)/(hp)})^2$. The real overlap of the vectorized amplitudes is $1-\|C\|_2^2/2$, so root fidelity $F(A,R)=\|\sqrt A\sqrt R\|_1$ satisfies $2(1-F(A,R))\le b(q,p)\Delta$. The second estimate implies $F(A,R)\to1$ uniformly in the environment. For a mixed qubit, take a convex decomposition into pure qubits with the same low population $p$. Such decompositions follow by expressing the off-diagonal entry divided by $\sqrt{p(1-p)}$ as a convex combination of unit phases. $A,R$ are both linear in the source. At a faithful reference $\Delta$ is linear in the source because the source entropy cancels between the two relative entropies. Joint concavity of root fidelity gives both estimates for mixed sources. For a singular finite-loss reference use $(1-\epsilon)B+\epsilon Q\otimes\tau$ as in Theorem 1000.3. In the limit it keeps $q,p$ and $b(q,p)$ and yields the same bounds by continuity. Thus $F(A,R)^{2N}\ge\exp[-(1+o(1))N\Delta]$ by $-\log F=(1+o(1))(1-F)$, uniformly even when $\Delta\to0$ arbitrarily fast. Tensor product fidelity and the trace-distance bound by fidelity give the claimed estimate. The environmental marginal of $R$ is arbitrary in this upper bound.
+
+*Attaining family.* Let $\epsilon\downarrow0$, $u=1-\epsilon^4$, rare weight $w=\epsilon^4$, and rare point $z_r=1-\epsilon^2$. Use the common point $z_c=u+w(u-z_r)/(1-w)$, so the true mean is $u$ and both points are in the open disk for small $\epsilon$. First use the $a=0$ expressions of §999. Write $s_j=\sqrt{1-z_j^2}$ for each point and $s_u=\sqrt{1-u^2}$. Then $s_r\sim\sqrt2\epsilon$, $s_u\sim\sqrt2\epsilon^2$, and $z_c-u=O(\epsilon^6)$, $s_c-s_u=O(\epsilon^4)$. The exact real squared angle is $J_0(z,u)=(u s(z)-z s_u)^2$. At the rare point, $J_0(z_r,u)\sim 2\epsilon^2$ and $G_0(z_r,u)\sim 2\epsilon^2$ because $s_u^2\log(s_u^2/s_r^2)=O(\epsilon^4|\log\epsilon|)$. At the common point, $J_0(z_c,u)=O(\epsilon^8)$. The identity (999.2) gives $G_0(z_c,u)=O(\epsilon^8)$ because $s_c/s_u=1+O(\epsilon^2)$ and $r-1-\log r=O((r-1)^2)$ there. For each $\epsilon$ choose $a>0$ sufficiently small that each of these four entries at positive $a$ differs from its value at zero by at most $\epsilon^{10}$, using the fixed-interior pointwise limits of §999. Choose also $a\le\epsilon$.
+
+For the actual positive-$a$ experiment we now have $\Delta\sim\mathbb E J_a\sim2\epsilon^6$ and $\max J_a=O(\epsilon^2)$ on its two outcomes. Its half trace error at one copy is $\mathbb E\sqrt{J_a}=O(\epsilon^4)$. Take integers $N$ with $N\Delta\to t$. For $Y=-\log(1-J_a)$ we have $\mathbb E Y\sim\Delta$ and $\mathbb E Y^2=O(\epsilon^2\Delta)$. Therefore the sum of $N$ independent copies of $Y$ tends to $t$ in probability by its mean and variance. The exact conditional Helstrom formula of Theorem 995.1 gives $D_N=\mathbb E\sqrt{1-\exp(-\sum Y)}\to\sqrt{1-e^{-t}}$ by boundedness and continuity. The estimates in Theorem 1000.1 give $p\to0$ and $q/p\to0$ throughout this family. Its single-copy squared trace quotient tends to zero by the preceding orders.
+
+For the quantum realization use the square-root construction of Theorem 1000.3 with the present unequal flag weights. Write $w_r=w$, $w_c=1-w$ and $\tau=\operatorname{diag}(w_r,w_c)$. The off-diagonal retained block $K$ in the positive square root of the reference is diagonal in the flag basis. Its two entries are
+$$
+K_{jj}=\frac{\sqrt{w_j a(1-a)}\,z_j}{\sqrt{1+2\sqrt{a(1-a)}\,s_j}},\qquad j\in\{r,c\}.
+$$
+After dividing by $\sqrt{a(1-a)}$, the rare entry tends to zero and the common entry tends to one. In particular they are distinct for small $\epsilon$. Let $\tau_\delta=\tau+\delta X_E$ for the flag interchange $X_E$. Keep $K$ and set the diagonal blocks of $Y_\delta$ to $(a\tau_\delta-K^2)^{1/2}$ and $((1-a)\tau_\delta-K^2)^{1/2}$. These blocks and $Y_\delta$ are positive definite for sufficiently small $\delta>0$ by continuity from the faithful unperturbed reference. For $B_\delta=Y_\delta^2$ the two diagonal retained blocks are $a\tau_\delta$ and $(1-a)\tau_\delta$. Thus its environmental marginal is $\tau_\delta$, and its retained marginal $Q_\delta$ has first diagonal entry $a$. With $\psi_\delta=\sqrt{Q_\delta}e_0/\sqrt a$ the ordinary return is $Y_\delta(|e_0\rangle\langle e_0|\otimes I)Y_\delta/a$. Its environmental marginal is $((a\tau_\delta-K^2)+K^2)/a=\tau_\delta$. An environmental operator commuting with $B_\delta$ commutes with $K$ and $\tau_\delta$, hence is scalar. At each member with fixed $N$ use continuity, including the moving retained projection from Theorem 1000.3, to keep the one-copy quotient within $\epsilon$, $\Delta$ within $\epsilon\Delta$ of its original value, the collective trace distance within $\epsilon$, and the two population parameters $p,q/p$ within $\epsilon$. This retains all limits. $\square$
+
+**Corollary 1001.2 (The sharp small-loss profile on the full balanced disk).** In the balanced flag class of §999, let $a\to0$, $\Delta\to0$, and $N\Delta\to t\in[0,\infty)$. The retained mean may vary anywhere in the open complex disk. Then
+$$
+\limsup \frac12\|A^{\otimes N}-R^{\otimes N}\|_1\le \sqrt{1-e^{-t}}.
+$$
+For every $t>0$ the family in Theorem 1001.1 attains this profile.
+
+*Proof.* On a subsequence with $|u|\to1$, Theorem 1000.1 gives $p\to0$ and $q/p\to0$ by its preliminary marginal identities, so Theorem 1001.1 applies. On a subsequence contained in a fixed compact subdisk, Theorem 999.1 gives $1-m_1=\sum_iw_iJ_a(z_i,u)\le(1+o(1))\Delta$. Since $\Delta\to0$, this yields $m_1^N\ge\exp[-(1+o(1))N\Delta]$. Theorem 995.1 gives $D_N\le\sqrt{1-m_1^N}$. Any subsequence approaching a limsup has a further subsequence on which $|u|$ converges. The two arguments exhaust the possible limits. $\square$
+
+## 追加锚（本行以下为增补区）

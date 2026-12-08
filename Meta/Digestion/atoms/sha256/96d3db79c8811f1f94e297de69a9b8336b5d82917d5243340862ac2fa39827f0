@@ -1,0 +1,8 @@
+**Corollary 1001.2 (The sharp small-loss profile on the full balanced disk).** In the balanced flag class of §999, let $a\to0$, $\Delta\to0$, and $N\Delta\to t\in[0,\infty)$. The retained mean may vary anywhere in the open complex disk. Then
+$$
+\limsup \frac12\|A^{\otimes N}-R^{\otimes N}\|_1\le \sqrt{1-e^{-t}}.
+$$
+For every $t>0$ the family in Theorem 1001.1 attains this profile.
+
+*Proof.* On a subsequence with $|u|\to1$, Theorem 1000.1 gives $p\to0$ and $q/p\to0$ by its preliminary marginal identities, so Theorem 1001.1 applies. On a subsequence contained in a fixed compact subdisk, Theorem 999.1 gives $1-m_1=\sum_iw_iJ_a(z_i,u)\le(1+o(1))\Delta$. Since $\Delta\to0$, this yields $m_1^N\ge\exp[-(1+o(1))N\Delta]$. Theorem 995.1 gives $D_N\le\sqrt{1-m_1^N}$. Any subsequence approaching a limsup has a further subsequence on which $|u|$ converges. The two arguments exhaust the possible limits. $\square$
+
