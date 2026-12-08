@@ -4046,3 +4046,457 @@ repository edits, builds, worktrees, ingestion, Lean/kernel
 verification, freezing or official acceptance are claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 984. Exact physical Schur duality and the critical classical-flag boundary
+
+This section extends XV §§980–983 at Theory pin
+`4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`, without changing earlier claims.
+Theorem 982.1 gives $4\le C_{\rm pair}<6$. Corollary 983.2 confines
+a persistent excess above four in retained spectral collapse to coherent
+sources with $p_L=O(q_L)$ and loss $\Delta=O(q_L)$; it does not decide
+that boundary. We give an exact finite certificate equivalence, an
+obstruction to its symmetric specialization, and a coefficient-four
+theorem on a specified classical-flag part of the boundary.
+
+Use natural logarithms, ordinary traces and the full trace norm. Set
+$H=\mathbb C^2$, $q=q_L\in(0,1/2)$, $h=1-q$ and $Q=\operatorname{diag}(q,h)$.
+For a finite-dimensional environment $E$, initially take $B,\tau>0$ with
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau,\qquad
+A=P\otimes\tau,\quad Y=\sqrt B,\\
+R=Y(Q^{-1/2}PQ^{-1/2}\otimes I_E)Y,\qquad
+\Delta(P)=D(A\Vert B)-D(P\Vert Q),\quad
+\mathfrak e(P)=\|R-A\|_1.
+\end{gathered}
+\tag{984.1}
+$$
+
+Here $P$ is any retained density and $p_j=\langle j|P|j\rangle$ for $j=L,H$.
+Both marginals are actual; in particular
+$\operatorname{Tr}R=\operatorname{Tr}A=1$.
+
+**Proposition 984.1 (Same-source finite trace and logarithmic moments).**
+Choose an orthonormal eigenbasis $(|l\rangle)$ of $\tau$, with weights
+$\tau_l>0$, retaining separate labels for repeated eigenvalues. Let $V_a$
+be the spectral projections of $B$ at its distinct eigenvalues $\lambda_a>0$,
+let $J_lx=x\otimes|l\rangle$, and set $`C_{a,l}=J_l^*V_aJ_l`$. Then
+
+$$
+\begin{gathered}
+C_{a,l}\succeq0,\quad \sum_a C_{a,l}=I_H,\qquad
+\sum_{a,l}\lambda_a C_{a,l}=Q,\qquad
+\sum_a\lambda_a\operatorname{Tr}_H V_a=\tau,\\
+s_\tau=\sum_l\tau_l\log\tau_l,\qquad
+H_{\rm loss}=\log Q+s_\tau I_H
+ -\sum_{a,l}\tau_l\log\lambda_a\,C_{a,l}\succeq0,\qquad
+\Delta(P)=\operatorname{Tr}(PH_{\rm loss}).
+\end{gathered}
+\tag{984.2}
+$$
+
+For one physical Hermitian contraction $T$ on $H\otimes E$, put
+
+$$
+\begin{gathered}
+\mathcal E_\tau(T)=\sum_l\tau_lJ_l^*TJ_l,\qquad
+F_T=Q^{-1/2}\operatorname{Tr}_E(YTY)Q^{-1/2}-\mathcal E_\tau(T),\\
+Z=Q^{-1/2}PQ^{-1/2},\quad L=\sqrt Q H_{\rm loss}\sqrt Q,\quad
+K_T=\operatorname{Tr}_E(YTY)-\sqrt Q\mathcal E_\tau(T)\sqrt Q.
+\end{gathered}
+\tag{984.3}
+$$
+
+The exact tested trace and loss identities are
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E(YTY)=\sum_{a,b}\sqrt{\lambda_a\lambda_b}
+                       \operatorname{Tr}_E(V_aTV_b),\\
+\operatorname{Tr}T(R-A)=\operatorname{Tr}(PF_T)=\operatorname{Tr}(ZK_T),
+\qquad \Delta(P)=\operatorname{Tr}(ZL),\qquad
+Z\succeq0,\quad\operatorname{Tr}(ZQ)=1.
+\end{gathered}
+\tag{984.4}
+$$
+
+*Proof.* The resolutions of the identity and both partial traces of
+$B=\sum_a\lambda_aV_a$ give the first line of (984.2). Expansion of the
+product logarithms cancels $\operatorname{Tr}(P\log P)$ and gives its
+second line. Data processing under $\operatorname{Tr}_E$ makes this loss
+nonnegative for every pure $P$, proving $H_{\rm loss}\succeq0$.
+Expanding both copies of $Y$ and cycling the trace proves (984.4).
+This is the linear loss (983.18) in exact spectral cohorts.
+The unweighted finite trace moment and the $\tau_l$-weighted log
+moment use the same spectral projections. For $P=|\psi\rangle\langle\psi|$,
+both use the same $z=Q^{-1/2}\psi$, with $`z^*Qz=1`$; if $p_L\le Cq$,
+then $|z_L|^2\le C$. Neither source phases nor output trace signs may
+be optimized separately on individual spectral or environmental labels.
+No environmental inverse occurs. $\square$
+
+**Theorem 984.2 (Coefficient four and exact block moment duality).**
+For a fixed faithful reference in (984.1), the following are equivalent:
+
+1. $\mathfrak e(P)^2\le4\Delta(P)$ for every retained density $P$.
+2. For every physical Hermitian contraction $T$ and every $t\in\mathbb R$,
+   $M_T(t):=L-tK_T+t^2Q\succeq0$.
+3. For every such $T$ there is a complex matrix $\Gamma_T$ such that
+
+$$
+\Gamma_T+\Gamma_T^*=K_T,\qquad
+\begin{pmatrix}L&\Gamma_T\\\Gamma_T^*&Q\end{pmatrix}\succeq0.
+\tag{984.5}
+$$
+
+The certificate is allowed a skew-Hermitian part. In particular,
+$\Gamma_T=K_T/2$ is an additional requirement, not a consequence.
+
+*Proof.* For nonzero $z$, the corresponding physical pure source is
+
+$$
+P_z=\frac{\sqrt Q\,zz^*\sqrt Q}{z^*Qz},\qquad
+\operatorname{Tr}T(R_z-A_z)=\frac{z^*K_Tz}{z^*Qz},\qquad
+\Delta(P_z)=\frac{z^*Lz}{z^*Qz}.
+\tag{984.6}
+$$
+
+Nonnegativity of $`z^*M_T(t)z`$ for every real $t$ is equivalent to
+$`(z^*K_Tz)^2\le4(z^*Lz)(z^*Qz)`$. Trace-norm duality over the single
+physical contraction $T$ proves equivalence of 1 and 2 for pure sources.
+For $P=\sum_jr_jP_j$, linearity and convexity give
+$\mathfrak e(P)^2\le\sum_jr_j\mathfrak e(P_j)^2$ and
+$\Delta(P)=\sum_jr_j\Delta(P_j)$, proving the mixed-source statement.
+
+We prove the block equivalence in every finite matrix size, allowing
+singular endpoint coefficients. Let $\mathcal C$ be the cone of Hermitian
+triples $(L,K,Q)$ admitting a positive block as in (984.5).
+It is convex and closed: for a convergent sequence of triples, block
+positivity gives
+$`|u^*\Gamma v|^2\le(u^*Lu)(v^*Qv)`$ for all unit $u,v$.
+The certificates are therefore bounded, and a convergent subsequence
+has a feasible limit. Under the real trace pairing its dual cone is exactly
+
+$$
+\mathcal C^*=\left\{(X,Y_0,Z_0):
+X,Y_0,Z_0\text{ Hermitian},\quad
+\begin{pmatrix}X&Y_0\\Y_0&Z_0\end{pmatrix}\succeq0\right\}.
+\tag{984.7}
+$$
+
+Indeed the pairing is the trace pairing of this block with
+$`\bigl(\begin{smallmatrix}L&\Gamma\\\Gamma^*&Q\end{smallmatrix}\bigr)`$;
+self-duality of the positive cone proves the assertion.
+Suppose $L-tK+t^2Q\succeq0$ for all real $t$; in particular $Q\succeq0$.
+For a dual triple with $X>0$, spectrally decompose
+$X^{-1/2}Y_0X^{-1/2}=\sum_j a_jE_j$ and put
+$W_j=X^{1/2}E_jX^{1/2}\succeq0$. The exact moment identities are
+
+$$
+X=\sum_jW_j,\qquad Y_0=\sum_ja_jW_j,\qquad
+Y_0X^{-1}Y_0=\sum_ja_j^2W_j,\qquad
+Z_0\succeq Y_0X^{-1}Y_0.
+\tag{984.8}
+$$
+
+Consequently the dual pairing equals
+
+$$
+\sum_j\operatorname{Tr}\!\left[W_j(L+a_jK+a_j^2Q)\right]
++\operatorname{Tr}\!\left[Q(Z_0-Y_0X^{-1}Y_0)\right]\ge0.
+\tag{984.9}
+$$
+
+For singular $X$, replace it by $X+\epsilon I$, keeping $Y_0,Z_0$ fixed.
+The dual block stays positive; the pairing converges as $\epsilon\downarrow0$.
+Finite-dimensional separation of the closed cone $\mathcal C$ now gives
+the certificate. Conversely test its positive block on $(z,-tz)$.
+This proves 2 equivalent to 3. Since the physical $Q>0$, equivalently
+
+$$
+\begin{aligned}
+M_T(t)&=L-\Gamma_TQ^{-1}\Gamma_T^*
+ +(\Gamma_T-tQ)Q^{-1}(\Gamma_T^*-tQ),\\
+L-\Gamma_TQ^{-1}\Gamma_T^*&\succeq0.
+\end{aligned}
+\tag{984.10}
+$$
+
+A certified infeasibility for one physical $T$ thus yields a negative
+form $`z^*M_T(t)z<0`$ and the actual source (984.6) with trace quotient
+above four. Explicitly, a strictly separating dual triple remains negative
+after sufficiently small positive regularization of $X$; (984.9) then
+has a negative atomic term, furnishing such a direction at $t=-a_j$.
+This inference uses the full certificate problem, not one chosen
+$\Gamma_T$. $\square$
+
+At a normalized source and the actual trace sign, choose
+$t=\mathfrak e/2=\sqrt q\,s$. Then exactly
+
+$$
+z^*\left[L/q-sK_T/\sqrt q+s^2Q\right]z
+=\frac{\Delta-\mathfrak e^2/4}{q}.
+\tag{984.11}
+$$
+
+By the pinned bound $\mathfrak e^2\le6\Delta$, $s$ stays bounded when
+$\Delta=O(q)$. An additive $o(1)$ lower bound in (984.11) does not
+settle $\Delta=o(q)$: that requires error $o(\Delta/q)$ or suitable
+multiplicative control. The exact equivalence has not proved feasibility
+for every physical reference.
+
+**Proposition 984.3 (A rational obstruction to the symmetric choice).**
+In retained-first order take
+
+$$
+q=1/100,\quad \tau=I_E/2,\quad E=\mathbb C^2,\qquad
+B=\operatorname{diag}(3,1,197,199)/400,\qquad
+T=\sigma_x\otimes\operatorname{diag}(1,-1).
+\tag{984.12}
+$$
+
+These are faithful physical reference data with both actual marginals
+in (984.1), and $`T=T^*`$, $T^2=I$. Direct calculation gives
+
+$$
+\begin{gathered}
+H_{\rm loss}=\operatorname{diag}(d_L,d_H),\quad
+F_T=\begin{pmatrix}0&f\\f&0\end{pmatrix},\\
+d_L=\tfrac12\log(4/3),\quad
+d_H=\tfrac12\log(39204/39203),\quad
+f=\frac{\sqrt{591}-\sqrt{199}}{12\sqrt{11}}.
+\end{gathered}
+\tag{984.13}
+$$
+
+The symmetric specialization of (984.5) is equivalent to
+$H_{\rm loss}\succeq F_T^2/4$ and fails here. Nevertheless coefficient
+four holds for every source in this same reference, and an admissible
+nonsymmetric certificate exists for the displayed $T$.
+
+*Proof.* The actual marginal sums in (984.12) are immediate. The
+conditional environmental densities are
+$C_L=\operatorname{diag}(3,1)/4$ and
+$C_H=\operatorname{diag}(197,199)/396$; these give (984.13).
+The sign failure has the rational certificates
+
+$$
+\sqrt{591}>24,\quad\sqrt{199}<15,\quad\sqrt{11}<10/3,
+\quad f>9/40>1/5,\qquad
+d_H<\frac1{2\cdot39203}<\frac1{10000}<\frac{f^2}{4}.
+\tag{984.14}
+$$
+
+Here $\log(1+x)<x$ proves the logarithmic bound. In contrast, take
+$\Gamma_T=\bigl(\begin{smallmatrix}0&\sqrt{qh}f\\0&0\end{smallmatrix}\bigr)$.
+Its Schur complement is $\operatorname{diag}(q(d_L-f^2),h d_H)>0$:
+$\log(1+x)>x/(1+x)$ gives $d_L>1/8$, while
+$\sqrt{591}<25$, $\sqrt{199}>14$ give $f^2<121/1584<1/8$.
+
+To certify coefficient four for all sources here, it suffices to prove
+the following retained-block diagonal fact. If $[B,Q\otimes I_E]=0$,
+write $B=\operatorname{diag}(qC_L,hC_H)$, where both $C_j$ are densities
+and $\tau=qC_L+hC_H$. For arbitrary, possibly coherent mixed $P$, put
+$U=\sqrt P\otimes\sqrt\tau$ and
+$V=\sqrt B(Q^{-1/2}\sqrt P\otimes I_E)$. Then $`UU^*=A`$, $`VV^*=R`$,
+both Hilbert–Schmidt norms are one, and direct multiplication yields
+
+$$
+\Delta=\sum_{j=L,H}p_jD(\tau\Vert C_j),\qquad
+\|V-U\|_2^2=\sum_{j=L,H}p_j\|\sqrt{C_j}-\sqrt\tau\|_2^2,
+\qquad \mathfrak e^2\le4\|V-U\|_2^2\le4\Delta.
+\tag{984.15}
+$$
+
+For the last inequality, spectral probabilities
+$r_a|\langle u_a,v_b\rangle|^2$ and Jensen's inequality give
+$D(\rho\Vert\sigma)\ge-2\log\operatorname{Tr}(\sqrt\rho\sqrt\sigma)
+\ge\|\sqrt\rho-\sqrt\sigma\|_2^2$.
+Schatten Hölder gives $\mathfrak e\le2\|V-U\|_2$.
+Restriction and limits cover supported singular data of finite loss.
+This subclass proof permits coherent $P$ and certifies the obstruction
+in its own family. The unrestricted upper endpoint in Theorem 982.1
+remains open; no reduction of a general off-diagonal $B$ is supplied.
+$\square$
+
+The obstruction also persists in the critical coherent window. Indeed,
+for $q\downarrow0$ take
+
+$$
+B_q=\operatorname{diag}(3q/4,q/4,1/2-3q/4,1/2-q/4),\quad
+p=\frac{4q}{1+4q},\quad\psi=(\sqrt p,\sqrt{1-p})^{\mathsf T}.
+\tag{984.16}
+$$
+
+The marginals are $Q,I_E/2$. With $d_L$ as above,
+$d_H(q)=-\tfrac12\log(1-q^2/(4h^2))\sim q^2/8$ and
+$\Delta=p d_L+(1-p)d_H(q)\sim4qd_L$.
+For the same $T$, the off-diagonal entry of $F_T$ tends to
+$f_0=(\sqrt6-\sqrt2)/4>0$, so the symmetric requirement still fails.
+In each environmental flag the
+trace residual has off-diagonal entry
+$\sqrt{p(1-p)}(\sqrt{(C_L)_l(C_H)_l}-1/2)$ and diagonal entries $O(q)$.
+The two limiting off-diagonal coefficients have absolute sum $f_0$;
+hence $\mathfrak e\sim2\sqrt p f_0$ and
+$\mathfrak e^2/\Delta\to(2-\sqrt3)/d_L<4$.
+The strict inequality also follows from $2-\sqrt3<1/2<4d_L$.
+Tensoring all environmental data with any finite density preserves
+loss and trace error, allowing arbitrarily small positive spectator
+eigenvalues. This is a failure of a stronger certificate choice, not
+a physical trace witness above four. Unlike Proposition 983.3,
+whose source is $\Pi_L$, (984.16) has $p_L\sim4q$ and a coherent source.
+
+**Theorem 984.4 (Common classical flags and rare faithful flags at loss scale $q$).**
+Let $q\downarrow0$, let
+$\psi_q=(a_q\sqrt q,1)^{\mathsf T}/\sqrt{1+q|a_q|^2}$ with bounded complex
+$a_q$, and let $P_q=|\psi_q\rangle\langle\psi_q|$.
+Take finitely many common weights $w_j>0$, $\sum_jw_j=1$, and finitely
+many rare weights $b_i>0$, $b=\sum_i b_i$, all fixed. Rare states $X_i$
+are fixed faithful qubit densities. Common states are
+
+$$
+M_j=\begin{pmatrix}qu_j&\sqrt q\,z_j\\
+             \sqrt q\,\overline z_j&1-qu_j\end{pmatrix},\qquad
+0<c\le v_j:=u_j-|z_j|^2\le u_j\le C,
+\quad
+(1-qb)\sum_jw_jM_j+q\sum_i b_iX_i=Q.
+\tag{984.17}
+$$
+
+Parameters $u_j,z_j$ may depend on $q$. Let $B$ be the direct sum of
+$(1-qb)w_jM_j$ and $qb_iX_i$, and let $\tau$ be this actual flag law.
+Use $A=P_q\otimes\tau$ and the ordinary return (984.1). If
+$0<\liminf\Delta/q\le\limsup\Delta/q<\infty$, then
+$\limsup\mathfrak e^2/\Delta\le4$. In particular this holds when
+$\Delta\sim dq$ for $0<d<\infty$.
+The rescaled common conditional Schur complements are uniformly
+bounded above and away from zero: $u_j-|z_j|^2/(1-qu_j)=v_j+O(q)$.
+
+*Proof.* Write $g=\sum_i b_i(X_i)_{LL}$. The exact marginal equations give
+
+$$
+\sum_jw_ju_j=\frac{1-g}{1-qb},\qquad
+\sum_jw_jz_j=-\frac{\sqrt q}{1-qb}\sum_i b_i(X_i)_{LH},
+\qquad 0\le g<1.
+\tag{984.18}
+$$
+
+The last inequality follows from $u_j\ge c$ as $q\to0$.
+Uniformly in the finitely many common flags,
+$\lambda_-=qv_j+O(q^2)$, $\lambda_+=1-qv_j+O(q^2)$.
+The low eigenvector is proportional to
+$(1,-\sqrt q\,\overline z_j/(1-qu_j-\lambda_-))^{\mathsf T}$.
+Its squared overlap with $\psi_q$ is $q|a_q-z_j|^2+O(q^2)$, giving
+
+$$
+\langle\psi_q,\log M_j\,\psi_q\rangle
+=q|a_q-z_j|^2(\log q+\log v_j)-qv_j
+ +O(q^2(1+|\log q|)).
+\tag{984.19}
+$$
+
+The matching flag weights cancel from the entropy loss exactly.
+Also $\langle\psi_q,\log Q\,\psi_q\rangle
+=q|a_q|^2\log q-q+O(q^2(1+|\log q|))$ and, by faithfulness,
+$\langle\psi_q,\log X_i\,\psi_q\rangle\to(\log X_i)_{HH}$.
+Using (984.18) to control the cross term gives the uniform expansion
+
+$$
+\frac\Delta q=|\log q|\sum_jw_j|z_j|^2+\sum_jw_jv_j-1
+ -\sum_jw_j|a_q-z_j|^2\log v_j
+ -\sum_i b_i(\log X_i)_{HH}+o(1).
+\tag{984.20}
+$$
+
+In particular the cross term is $O(\sqrt q|\log q|)=o(1)$.
+All terms except the first are bounded, so $\Delta/q=O(1)$ forces
+$\sum_jw_j|z_j|^2=O(1/|\log q|)$ and every $z_j\to0$.
+Along any subsequence, extract further so that $a_q\to a$,
+$`u_j\to u_j^*>0`$, and $|\log q|\sum_jw_j|z_j|^2\to k\ge0$.
+Then the exact limiting loss is
+
+$$
+\begin{gathered}
+\Delta/q\longrightarrow
+d=k+|a|^2\sum_jw_j(-\log u_j^*)+L_{\rm rare},\qquad
+\sum_jw_ju_j^*=1-g,\\
+L_{\rm rare}=\sum_i b_i[-(X_i)_{LL}-(\log X_i)_{HH}]\ge0.
+\end{gathered}
+\tag{984.21}
+$$
+
+Indeed spectral Jensen gives $(\log X_i)_{HH}\le\log(1-(X_i)_{LL})$,
+and $-\log(1-x)\ge x$. The scalar inequality
+$u-1-\log u\ge(1-\sqrt u)^2$ follows from
+$\sqrt u-1\ge\log\sqrt u$ for $u>0$. Thus (984.21) implies
+
+$$
+d\ge |a|^2\sum_jw_j(1-\sqrt{u_j^*})^2
+       +|a|^2g+k+L_{\rm rare}.
+\tag{984.22}
+$$
+
+For the actual return amplitude in each flag set
+$\phi_M=\sqrt M Q^{-1/2}\psi_q$. The trace-one qubit identity
+$\sqrt M=(M+\sqrt{\det M}\,I)/\sqrt{1+2\sqrt{\det M}}$ gives, uniformly,
+
+$$
+\frac{\phi_{M_j}-\psi_q}{\sqrt q}
+=\bigl(a_q(\sqrt{v_j}-1)+z_j,\ a_q\overline z_j\bigr)^{\mathsf T}+o(1).
+\tag{984.23}
+$$
+
+Expanding $|\phi\rangle\langle\phi|-P_q$ leaves a quadratic remainder
+$O(q)$. Since $z_j\to0$, its common-flag residual divided by $\sqrt q$
+converges to the Hermitian off-diagonal matrix with upper entry
+$`a(\sqrt{u_j^*}-1)`$ and trace norm $`2|a||1-\sqrt{u_j^*}|`$.
+For rare flags, $Q^{-1/2}\psi_q$ is bounded, so their total trace-error
+contribution is $O(q)$. Additivity over orthogonal flags therefore gives
+
+$$
+\frac{\mathfrak e}{\sqrt q}\longrightarrow
+2|a|\sum_jw_j|1-\sqrt{u_j^*}|,\qquad
+\lim\frac{\mathfrak e^2}{\Delta}
+=\frac{4|a|^2(\sum_jw_j|1-\sqrt{u_j^*}|)^2}{d}\le4.
+\tag{984.24}
+$$
+
+The last step is weighted Cauchy–Schwarz and (984.22), with $d>0$.
+Every subsequence admits such an extraction, proving the limsup claim.
+The source satisfies $p_L/q=|a_q|^2/(1+q|a_q|^2)$, allowing a nonzero
+finite limit in the coherent boundary. $\square$
+
+*Scope, support and attribution.* Theorem 984.4 permits retained
+off-diagonal common states but assumes a fixed finite classical flag
+algebra, fixed faithful rare states and the bounds (984.17). It does
+not cover arbitrary noncommuting environments, collapsing common
+Schur complements or growing flag support. Arbitrary environments
+and the finer coherent regime $\Delta=o(q)$ remain open. In particular,
+the pin's root-fidelity obstruction (Theorem 983.4), whose single-copy
+trace quotient tends to zero, and the symmetric-certificate obstruction
+above are distinct from a physical trace quotient above four.
+No such single-copy physical witness is established here.
+
+For singular $\tau$, positivity restricts $B$ to $H\otimes\operatorname{supp}\tau$.
+For finite-loss singular $B$, the regularization
+$B_\epsilon=(1-\epsilon)B+\epsilon(Q\otimes\tau)$ preserves both marginals;
+the pinned support argument (983.14) gives convergence of loss and return.
+Thus any uniform physical upper theorem passes to those supports; assigning
+$\log0=0$ on an unsupported source is not a permissible replacement.
+
+Proposition 984.1, the physical polynomial reduction and rational obstruction
+come from `petz/runner/ed32890f2435f8403e01deae/attempt-1/proof.txt`
+(SHA-256 `252c71b6ef36921e0cf5e2407e4179a013fc881e1970c0ec4685cdf17be6e884`).
+The exact necessity proof in Theorem 984.2 is the owner's supplied
+`petz-schur-exact-owner-proof.txt`
+(SHA-256 `492e29c885aa811d7197b8ae123fd137ec7e09853578566f4cc7477ec00a0794`);
+Theorem 984.4 is the owner's `petz-critical-classical-flags-owner-proof.txt`
+(SHA-256 `2267f9b232eb55165407fe3dee6c9b21d485fe27b72e42c3abfce58c8d2e9c2e`).
+The editor checks and presents these proofs as a serial source handoff,
+without a new literature-priority or independent-review claim.
+The pinned XV bytes have SHA-256
+`9a0920ad72646d7940e01e4c6eff48c04f6eeb59c451fa2b9ae82e5829865ad9`.
+This is a manuscript append under `theory-volume-template`; no ingestion,
+build, Lean/kernel verification, freezing or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

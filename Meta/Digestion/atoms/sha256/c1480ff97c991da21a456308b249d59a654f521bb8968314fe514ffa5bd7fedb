@@ -1,0 +1,8 @@
+**Theorem 984.2 (Coefficient four and exact block moment duality).**
+For a fixed faithful reference in (984.1), the following are equivalent:
+
+1. $\mathfrak e(P)^2\le4\Delta(P)$ for every retained density $P$.
+2. For every physical Hermitian contraction $T$ and every $t\in\mathbb R$,
+   $M_T(t):=L-tK_T+t^2Q\succeq0$.
+3. For every such $T$ there is a complex matrix $\Gamma_T$ such that
+

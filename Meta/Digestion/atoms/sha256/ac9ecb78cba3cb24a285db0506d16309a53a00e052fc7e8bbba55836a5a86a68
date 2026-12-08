@@ -1,0 +1,153 @@
+**Theorem 984.4 (Common classical flags and rare faithful flags at loss scale $q$).**
+Let $q\downarrow0$, let
+$\psi_q=(a_q\sqrt q,1)^{\mathsf T}/\sqrt{1+q|a_q|^2}$ with bounded complex
+$a_q$, and let $P_q=|\psi_q\rangle\langle\psi_q|$.
+Take finitely many common weights $w_j>0$, $\sum_jw_j=1$, and finitely
+many rare weights $b_i>0$, $b=\sum_i b_i$, all fixed. Rare states $X_i$
+are fixed faithful qubit densities. Common states are
+
+$$
+M_j=\begin{pmatrix}qu_j&\sqrt q\,z_j\\
+             \sqrt q\,\overline z_j&1-qu_j\end{pmatrix},\qquad
+0<c\le v_j:=u_j-|z_j|^2\le u_j\le C,
+\quad
+(1-qb)\sum_jw_jM_j+q\sum_i b_iX_i=Q.
+\tag{984.17}
+$$
+
+Parameters $u_j,z_j$ may depend on $q$. Let $B$ be the direct sum of
+$(1-qb)w_jM_j$ and $qb_iX_i$, and let $\tau$ be this actual flag law.
+Use $A=P_q\otimes\tau$ and the ordinary return (984.1). If
+$0<\liminf\Delta/q\le\limsup\Delta/q<\infty$, then
+$\limsup\mathfrak e^2/\Delta\le4$. In particular this holds when
+$\Delta\sim dq$ for $0<d<\infty$.
+The rescaled common conditional Schur complements are uniformly
+bounded above and away from zero: $u_j-|z_j|^2/(1-qu_j)=v_j+O(q)$.
+
+*Proof.* Write $g=\sum_i b_i(X_i)_{LL}$. The exact marginal equations give
+
+$$
+\sum_jw_ju_j=\frac{1-g}{1-qb},\qquad
+\sum_jw_jz_j=-\frac{\sqrt q}{1-qb}\sum_i b_i(X_i)_{LH},
+\qquad 0\le g<1.
+\tag{984.18}
+$$
+
+The last inequality follows from $u_j\ge c$ as $q\to0$.
+Uniformly in the finitely many common flags,
+$\lambda_-=qv_j+O(q^2)$, $\lambda_+=1-qv_j+O(q^2)$.
+The low eigenvector is proportional to
+$(1,-\sqrt q\,\overline z_j/(1-qu_j-\lambda_-))^{\mathsf T}$.
+Its squared overlap with $\psi_q$ is $q|a_q-z_j|^2+O(q^2)$, giving
+
+$$
+\langle\psi_q,\log M_j\,\psi_q\rangle
+=q|a_q-z_j|^2(\log q+\log v_j)-qv_j
+ +O(q^2(1+|\log q|)).
+\tag{984.19}
+$$
+
+The matching flag weights cancel from the entropy loss exactly.
+Also $\langle\psi_q,\log Q\,\psi_q\rangle
+=q|a_q|^2\log q-q+O(q^2(1+|\log q|))$ and, by faithfulness,
+$\langle\psi_q,\log X_i\,\psi_q\rangle\to(\log X_i)_{HH}$.
+Using (984.18) to control the cross term gives the uniform expansion
+
+$$
+\frac\Delta q=|\log q|\sum_jw_j|z_j|^2+\sum_jw_jv_j-1
+ -\sum_jw_j|a_q-z_j|^2\log v_j
+ -\sum_i b_i(\log X_i)_{HH}+o(1).
+\tag{984.20}
+$$
+
+In particular the cross term is $O(\sqrt q|\log q|)=o(1)$.
+All terms except the first are bounded, so $\Delta/q=O(1)$ forces
+$\sum_jw_j|z_j|^2=O(1/|\log q|)$ and every $z_j\to0$.
+Along any subsequence, extract further so that $a_q\to a$,
+$`u_j\to u_j^*>0`$, and $|\log q|\sum_jw_j|z_j|^2\to k\ge0$.
+Then the exact limiting loss is
+
+$$
+\begin{gathered}
+\Delta/q\longrightarrow
+d=k+|a|^2\sum_jw_j(-\log u_j^*)+L_{\rm rare},\qquad
+\sum_jw_ju_j^*=1-g,\\
+L_{\rm rare}=\sum_i b_i[-(X_i)_{LL}-(\log X_i)_{HH}]\ge0.
+\end{gathered}
+\tag{984.21}
+$$
+
+Indeed spectral Jensen gives $(\log X_i)_{HH}\le\log(1-(X_i)_{LL})$,
+and $-\log(1-x)\ge x$. The scalar inequality
+$u-1-\log u\ge(1-\sqrt u)^2$ follows from
+$\sqrt u-1\ge\log\sqrt u$ for $u>0$. Thus (984.21) implies
+
+$$
+d\ge |a|^2\sum_jw_j(1-\sqrt{u_j^*})^2
+       +|a|^2g+k+L_{\rm rare}.
+\tag{984.22}
+$$
+
+For the actual return amplitude in each flag set
+$\phi_M=\sqrt M Q^{-1/2}\psi_q$. The trace-one qubit identity
+$\sqrt M=(M+\sqrt{\det M}\,I)/\sqrt{1+2\sqrt{\det M}}$ gives, uniformly,
+
+$$
+\frac{\phi_{M_j}-\psi_q}{\sqrt q}
+=\bigl(a_q(\sqrt{v_j}-1)+z_j,\ a_q\overline z_j\bigr)^{\mathsf T}+o(1).
+\tag{984.23}
+$$
+
+Expanding $|\phi\rangle\langle\phi|-P_q$ leaves a quadratic remainder
+$O(q)$. Since $z_j\to0$, its common-flag residual divided by $\sqrt q$
+converges to the Hermitian off-diagonal matrix with upper entry
+$`a(\sqrt{u_j^*}-1)`$ and trace norm $`2|a||1-\sqrt{u_j^*}|`$.
+For rare flags, $Q^{-1/2}\psi_q$ is bounded, so their total trace-error
+contribution is $O(q)$. Additivity over orthogonal flags therefore gives
+
+$$
+\frac{\mathfrak e}{\sqrt q}\longrightarrow
+2|a|\sum_jw_j|1-\sqrt{u_j^*}|,\qquad
+\lim\frac{\mathfrak e^2}{\Delta}
+=\frac{4|a|^2(\sum_jw_j|1-\sqrt{u_j^*}|)^2}{d}\le4.
+\tag{984.24}
+$$
+
+The last step is weighted Cauchy–Schwarz and (984.22), with $d>0$.
+Every subsequence admits such an extraction, proving the limsup claim.
+The source satisfies $p_L/q=|a_q|^2/(1+q|a_q|^2)$, allowing a nonzero
+finite limit in the coherent boundary. $\square$
+
+*Scope, support and attribution.* Theorem 984.4 permits retained
+off-diagonal common states but assumes a fixed finite classical flag
+algebra, fixed faithful rare states and the bounds (984.17). It does
+not cover arbitrary noncommuting environments, collapsing common
+Schur complements or growing flag support. Arbitrary environments
+and the finer coherent regime $\Delta=o(q)$ remain open. In particular,
+the pin's root-fidelity obstruction (Theorem 983.4), whose single-copy
+trace quotient tends to zero, and the symmetric-certificate obstruction
+above are distinct from a physical trace quotient above four.
+No such single-copy physical witness is established here.
+
+For singular $\tau$, positivity restricts $B$ to $H\otimes\operatorname{supp}\tau$.
+For finite-loss singular $B$, the regularization
+$B_\epsilon=(1-\epsilon)B+\epsilon(Q\otimes\tau)$ preserves both marginals;
+the pinned support argument (983.14) gives convergence of loss and return.
+Thus any uniform physical upper theorem passes to those supports; assigning
+$\log0=0$ on an unsupported source is not a permissible replacement.
+
+Proposition 984.1, the physical polynomial reduction and rational obstruction
+come from `petz/runner/ed32890f2435f8403e01deae/attempt-1/proof.txt`
+(SHA-256 `252c71b6ef36921e0cf5e2407e4179a013fc881e1970c0ec4685cdf17be6e884`).
+The exact necessity proof in Theorem 984.2 is the owner's supplied
+`petz-schur-exact-owner-proof.txt`
+(SHA-256 `492e29c885aa811d7197b8ae123fd137ec7e09853578566f4cc7477ec00a0794`);
+Theorem 984.4 is the owner's `petz-critical-classical-flags-owner-proof.txt`
+(SHA-256 `2267f9b232eb55165407fe3dee6c9b21d485fe27b72e42c3abfce58c8d2e9c2e`).
+The editor checks and presents these proofs as a serial source handoff,
+without a new literature-priority or independent-review claim.
+The pinned XV bytes have SHA-256
+`9a0920ad72646d7940e01e4c6eff48c04f6eeb59c451fa2b9ae82e5829865ad9`.
+This is a manuscript append under `theory-volume-template`; no ingestion,
+build, Lean/kernel verification, freezing or official acceptance is claimed.
+
