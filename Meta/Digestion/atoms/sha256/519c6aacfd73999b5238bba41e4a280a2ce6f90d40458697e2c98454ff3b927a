@@ -1,0 +1,11 @@
+## 956. The exact effect of equal environmental multiplicities on the trace quotient
+
+In the directional product-source setting of §954, let the environmental
+space be $F\oplus G$ with $\dim F=\dim G=k$, where $k\ge1$. Fix positive
+weights $f,g$ with $f+g=1$, and set
+$\tau=\operatorname{diag}(fI_F,gI_G)/k$. The directions in this section
+have a single off-diagonal environmental rectangle $W$ and its adjoint.
+Precisely, $V_{FF}=V_{GG}=0$, $V_{FG}=W$, and $V_{GF}=W^*$, with
+$\operatorname{Tr}_H W=0$. These conditions give both vanishing partial
+traces of $V$.
+
