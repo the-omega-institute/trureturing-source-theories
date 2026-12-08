@@ -3,7 +3,7 @@ $$
 t^2m_0-t^3m_1+\frac{t^4m_2}{1+r}
 \le\mathcal L_\Phi(\rho,\sigma_t)
 \le t^2m_0-t^3m_1+\frac{t^4m_2}{1-r},\qquad
-m_1^2\le m_0m_2\le\kappa^2m_0^2.
+m_1^2\le m_0m_2,\qquad m_2\le\kappa^2 m_0.
 \tag{990.3}
 $$
 Suppose two such experiments are related by a fixed normal Schwarz coarsening, with the same final output and zero loss at the same baseline. Write $m_j$ and $\widehat m_j$ for their moments before and after coarsening. Then $m_0\ge\widehat m_0$, and equality implies $m_1=\widehat m_1$ and $m_2\ge\widehat m_2$.
