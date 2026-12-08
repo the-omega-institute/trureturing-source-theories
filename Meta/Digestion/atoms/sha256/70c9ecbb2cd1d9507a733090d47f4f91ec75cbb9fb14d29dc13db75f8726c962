@@ -1,0 +1,30 @@
+**Lemma 952.4 (Uniform diagonal comparison).** For any $t>0$,
+$f_t(\lambda)=(\sqrt\lambda+t)^{-2}$ is operator monotone decreasing,
+and
+$$
+\frac1{1+\eta}\|c_t^D\|^2\le\|c_t^B\|^2
+\le\frac1{1-\eta}\|c_t^D\|^2.
+\tag{952.10}
+$$
+In the regime of Lemma 952.3,
+$$
+\sum_{t=a,b}\left|\|c_t^B\|^2-\|c_t^D\|^2\right|
+\le3\eta E_v,\qquad \|c_a^B\|^2\le3E_v.
+\tag{952.11}
+$$
+
+*Proof.* The positive Stieltjes representation is
+$$
+f_t(\lambda)=\int_0^\infty
+ \frac{2t\sqrt s}{\pi(s+t^2)^2}\frac{ds}{s+\lambda}.
+$$
+It follows either by an elementary integral or by its negative imaginary
+boundary value on the cut. Thus $f_t((1+\eta)D)\preceq f_t(B)
+\preceq f_t((1-\eta)D)$. For each scalar $\lambda>0$ the two
+scaled functions are respectively at least $(1+\eta)^{-1}f_t(\lambda)$
+and at most $(1-\eta)^{-1}f_t(\lambda)$. Apply these inequalities
+to $z_t/t$. Their absolute error is at most
+$\eta\|c_t^D\|^2/(1-\eta)$. Equations (952.9) and
+$\eta\le1/2$ give (952.11). No comparison of the full cancelling
+two-pole Gram form follows from this diagonal argument alone. $\square$
+

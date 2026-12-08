@@ -1,0 +1,65 @@
+**Corollary 952.9 (Uniform spectral refinement through pole coalescence).**
+Under (952.1), there is an absolute constant $C$ such that
+$$
+\mathfrak a^2\le\left(\frac3{2+\gamma_Q}+C\eta\right)\Delta,
+\qquad
+\mathfrak e^2\le\left(\frac{12}{2+\gamma_Q}+4C\eta\right)\Delta.
+\tag{952.20}
+$$
+For any faithful $B$ with the retained marginal $Q$, the actual-row
+identity also gives the bound $\mathfrak e^2\le 8\Delta/(1+\gamma_Q)$
+without the relative-order hypothesis. In particular the coefficient
+six holds at arbitrary loss whenever $\gamma_Q\ge1/3$.
+
+*Proof.* Theorem 952.1 proves (952.20) for $\gamma_Q<1/3$. Write
+$\gamma=\gamma_Q$ and consider $1/3\le\gamma<1$. Fix a source vector
+from (952.6) and let $E$ denote its contribution before multiplication
+by the source weight to the energy $\mathcal E_D$. For its ordered
+positive input square roots $a<b$, let $c_i^X=(\sqrt X+i)^{-1}z_i/i$,
+$i\in\{a,b\}$, and $C_i=(\sqrt B+i)^{-1}(\sqrt D+i)$. Formula (952.8)
+with $X=D$ gives
+$$
+\|c_a^D+c_b^D\|^2\le\frac{2E}{1+\gamma},
+\qquad (1-\gamma)\|c_b^D\|^2\le E.
+$$
+Since $\gamma=\log(b/a)/\sinh(\log(b/a))\ge1/3$, the ratio $b/a$ stays
+in an absolute bounded interval. On that interval
+$(b-a)/a\le C\sqrt{1-\gamma}$, by continuity and
+$1-u/\sinh u=u^2/6+O(u^4)$ at $u=0$. By the Stieltjes
+representation in Lemma 952.4, congruence by $\sqrt D+i$ gives
+$\|C_i\|^2\le(1-\eta)^{-1}$.
+
+Put $K=\sqrt B-\sqrt D$ and $T=B^{-1/2}(B-D)D^{-1/2}$.
+Relative order yields $\|T\|\le\eta/\sqrt{1-\eta}$. The exact
+mixed Sylvester equation gives $K_{xy}=xyT_{xy}/(x+y)$ in the
+rectangular eigenbases of $\sqrt B$ and $\sqrt D$ at $x,y>0$.
+Since $C_i=I-(\sqrt B+i)^{-1}K$, the matrix of $C_b-C_a$ is the
+entrywise product of $T$ with
+$$
+(b-a)\frac{x}{(x+a)(x+b)}\frac{y}{x+y}.
+$$
+Decompose $y/(x+y)=1-x/(x+y)$. The part independent of $y$ has
+operator Schur norm at most $(b-a)/a$. In the other part, use
+$(x+y)^{-1}=\int_0^\infty e^{-tx}e^{-ty}\,dt$. The resulting bound
+on the operator Schur norm is
+$$
+(b-a)\int_0^\infty\min\left(1,\frac{1}{e^2a^2t^2}\right)dt
+\le C\frac{b-a}{a},
+$$
+by $x^2/((x+a)(x+b))\le\min(1,x^2/a^2)$ and
+$\sup_{x>0} x e^{-tx}=1/(et)$. Hence
+$\|(C_b-C_a)c_b^D\|\le C\eta\sqrt E$ with an absolute constant.
+Using $c_i^B=C_i c_i^D$ and the bounds above gives
+$$
+\|c_a^B+c_b^B\|^2
+\le\left((1-\eta)^{-1/2}\|c_a^D+c_b^D\|
+            +C\eta\sqrt E\right)^2
+\le\|c_a^D+c_b^D\|^2+C'\eta E.
+$$
+Summing the source weights and applying §951.2 and (952.5) proves
+(952.20). At $\gamma=1$ the poles coincide. Combine them before the
+same single-pole comparison or use the stronger direct bound from one
+actual row. The last assertion follows from (952.8) evaluated in the
+actual $B$-eigenbasis and the exact loss (949.5), which hold for every
+faithful $B$ with the retained marginal specified above. $\square$
+

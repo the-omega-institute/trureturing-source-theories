@@ -1,0 +1,22 @@
+## Physical chart and provenance
+
+This volume continues [XIII §§949–951](https://github.com/the-omega-institute/trureturing-source-theories/blob/759004930894358f7b799a8da32bb5acc0196d0c/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#951-exact-paired-rows-and-the-sharp-directional-coefficient-six-for-retained-qubits).
+The exact read-only Theory source pin is
+`759004930894358f7b799a8da32bb5acc0196d0c`. The retained space stays
+two dimensional. The environmental dimension, both faithful spectra,
+the source, and all joint coherences may vary with the relative perturbation.
+No lower spectral floor, common Taylor neighborhood, or fixed environmental
+dimension is assumed. Real symmetric data are included; the upper proof also
+works for complex Hermitian data.
+
+The proofs use the exact physical loss of §949 and the sharp paired
+row bound of §951. Independent Codex CLI review checked the physical
+weights, the loss-weighted spectral estimate, and the scope of the
+sharpness construction. A separate GPT Pro review checked the actual
+output row identity and the bound through pole coalescence.
+
+Use natural logarithms, ordinary traces and the full trace norm
+$\|C\|_1=\operatorname{Tr}|C|$. The coefficient six concerns the
+square of this norm. Both marginal constraints are permitted for the
+upper bound. The lower family prescribes the retained marginal.
+

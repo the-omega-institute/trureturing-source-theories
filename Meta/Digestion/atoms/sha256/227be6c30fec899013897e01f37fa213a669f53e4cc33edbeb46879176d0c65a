@@ -1,0 +1,49 @@
+**Lemma 952.6 (The uniformly weighted cross symbol).** For $0<a\le b$,
+let $L_b$ be as in Lemma 952.3, $W(y)=L_b(y)^{-1/2}$, and set
+$$
+M(x,y)=\frac{x}{x+b}\frac{y}{y+a}
+             \left(1+\frac{a+b}{x+y}\right).
+$$
+There is an absolute $C_S<\infty$ such that
+$$
+\|\mathscr S_{M(x,y)W(y)}\|\le C_S
+\tag{952.13}
+$$
+for every finite pair of spectral decompositions and every $a,b$.
+
+*Proof.* The summand from the one in parentheses factors into a row
+function and a column function, each of norm at most one. On columns
+$y\ge b$, $W=1$. The other summand has the integral factorization
+$$
+\frac{x}{x+b}\frac{y}{y+a}\frac{a+b}{x+y}
+=\int_0^\infty
+ \left((a+b)\frac{x}{x+b}e^{-tx}\right)
+ \left(\frac{y}{y+a}e^{-ty}\right)dt.
+$$
+The product of the two supremum norms is at most $2b e^{-tb}$, so
+this column restriction has Schur norm at most two.
+
+For $y<b$, put $j=\log(b/y)>0$ and $M_0=\log(b/a)$. Factor the
+remaining symbol as
+$$
+\frac{a+b}{b}\frac{b}{x+b}\frac{x}{x+y}v(y),\qquad
+v(y)=\frac{y}{y+a}W(y).
+$$
+The first two factors have norm at most two and one. If $y\ge a$,
+$|v(y)|\le(1+j)^{-1/2}$. If $y<a$, writing $r=j-M_0>0$ gives
+$$
+|v(y)|\le\frac{e^{-r}}{\sqrt{1+M_0}}
+\le\frac1{\sqrt{1+j}},
+$$
+because $e^{-r}\sqrt{1+r/(1+M_0)}\le1$.
+
+Partition these columns into $0<j<1$ and
+$2^k\le j<2^{k+1}$ for $k\ge0$. The first band has log-length at
+most one and bounded norm by Lemma 952.5. On band $k$ the log-length
+is at most $2^k$ and $\sup|v|\le2^{-k/2}$. Its Schur norm is at most
+$C(k+1)2^{-k/2}$. Each column restriction is an orthogonal spectral
+projection, so the triangle inequality and
+$\sum_{k\ge0}(k+1)2^{-k/2}<\infty$ prove (952.13). Empty bands
+contribute zero. No count of eigenvalues, dimension factor or lower
+bound on $a,y$ occurs. $\square$
+

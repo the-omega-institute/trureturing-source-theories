@@ -1,0 +1,113 @@
+**Lemma 952.7 (Exact noncommuting cross comparison).** Suppose
+$\gamma_Q<1/3$. For every source vector in (952.6),
+$$
+\left|\|c_a^B+c_b^B\|^2-\|c_a^D+c_b^D\|^2\right|
+\le C_0\eta E_v
+\tag{952.14}
+$$
+with the same absolute $C_0$ as in Theorem 952.1.
+
+*Proof.* Put $g(\lambda)=((\sqrt\lambda+a)(\sqrt\lambda+b))^{-1}$.
+For $x,y>0$ its divided difference, continuously extended when $x=y$, is
+$$
+\frac{g(x^2)-g(y^2)}{x^2-y^2}
+=-\frac{x+y+a+b}{(x+y)(x+a)(x+b)(y+a)(y+b)}.
+\tag{952.15}
+$$
+Let $E_x^B,F_y^D$ denote the spectral projections of $\sqrt B,\sqrt D$.
+The finite spectral identity is
+$$
+g(B)-g(D)=\sum_{x,y}
+ \frac{g(x^2)-g(y^2)}{x^2-y^2}E_x^BH_0F_y^D.
+$$
+Indeed $E_x^BH_0F_y^D=(x^2-y^2)E_x^BF_y^D$. Coincident terms
+vanish, including with distinct eigenbases. There is no derivative-pole
+contribution.
+
+Define $T=B^{-1/2}H_0D^{-1/2}$. The relative sandwich gives
+$\|T\|\le\eta/\sqrt{1-\eta}$. Since
+$E_x^BH_0F_y^D=xyE_x^BTF_y^D$, removing the factors
+$(x+a)^{-1}/a$ and $(y+b)^{-1}/b$ into the two endpoint vectors gives
+the exact identity, with its minus sign,
+$$
+\begin{aligned}
+\delta&:=\langle c_a^B,c_b^B\rangle-
+             \langle c_a^D,c_b^D\rangle\\
+&=\frac1{ab}\langle z_a,(g(B)-g(D))z_b\rangle\\
+&=-\langle c_a^B,\mathscr S_M(T)c_b^D\rangle\\
+&=-\langle c_a^B,
+ \mathscr S_{MW}(T)L_b(\sqrt D)^{1/2}c_b^D\rangle.
+\end{aligned}
+\tag{952.16}
+$$
+Lemma 952.6 concerns exactly these two different output eigenbases.
+By (952.9), (952.11), and $\eta\le1/2$,
+$$
+|\delta|\le C_S\frac\eta{\sqrt{1-\eta}}
+                 \sqrt{3E_v}\sqrt{10E_v}
+\le\sqrt{60}C_S\eta E_v.
+$$
+The diagonal error in (952.11), and the factor two multiplying the real
+part of the cross term, prove (952.14), for example with
+$C_0=3+2\sqrt{60}C_S$. This is an additive error controlled by the
+positive loss energy, not a multiplicative comparison with a possibly
+vanishing amplitude. $\square$
+
+*Completion of the proof of Theorem 952.1.* If $\gamma_Q\ge1/3$, apply
+(952.8) to the actual $B$ output rows. Dropping the debt gives
+$$
+\mathcal E_{B,y}(v)\ge
+\frac{1+\gamma_Q}{2}|u_a+u_b|^2
+ +\frac{1-\gamma_Q}{2}|u_a-u_b|^2.
+$$
+Summation proves the second case of (952.3). This estimate needs no
+relative-order assumption. For scalar $Q$ it gives
+$\mathfrak a^2\le\Delta$ by the combined single-pole interpretation.
+
+If $\gamma_Q<1/3$, multiply (952.14) by the exact nonnegative source
+weight $p_\alpha\tau_l$ and sum:
+$$
+|\mathfrak a^2-\mathcal B_D|\le C_0\eta\mathcal E_D.
+\tag{952.17}
+$$
+Theorem 951.2 applies to the Hermitian direction $H_0$, since
+$\operatorname{Tr}_E H_0=0$, and gives
+$\mathcal B_D\le\beta_Q\mathcal E_D$. Its physical pairing can also
+be checked directly here. For output $(j,r)$ and source $(\alpha,l)$,
+the weighted same-retained-level reading is
+$$
+\frac{\sqrt{p_\alpha\tau_l}\,
+       (H_0)_{jr;jl}\psi_{\alpha j}}
+ {\sqrt{q_j\tau_l}(\sqrt{q_j\tau_r}+\sqrt{q_j\tau_l})}
+=\frac{\sqrt{p_\alpha}\,(H_0)_{jr;jl}\psi_{\alpha j}}
+ {q_j(\sqrt{\tau_r}+\sqrt{\tau_l})}.
+\tag{952.18}
+$$
+The row with $l,r$ exchanged has exactly the same magnitude by
+Hermiticity. Their normalized same-level poles are $\tau_l/\tau_r$
+and its reciprocal, with the same other-to-same retained ratio
+$q_{j'}/q_j$. These are precisely the two rows of Lemma 951.1.
+The equality is of the weighted readings, not merely the raw entries of
+$H_0$. The involution retains $\alpha,j$ and includes all repeated
+environmental labels and all fixed points $l=r$. Summing both paired
+inequalities and dividing by two counts every row correctly.
+
+Equations (952.5) and (952.17) now give
+$\mathfrak a^2\le(\beta_Q+C_0\eta)(1+\eta)\Delta$.
+In this regime $\beta_Q\le3/2$. In the other regime
+$2/(1+\gamma_Q)\le3/2$. Enlarging an absolute constant proves the
+amplitude part of (952.4).
+
+Finally, the actual retained marginal and the displayed factor order give
+$$
+M_BM_B^*=R,\quad M_0M_0^*=A,\quad
+\|M_B\|_2^2=\operatorname{Tr}
+ B(Q^{-1/2}PQ^{-1/2}\otimes I_E)=1=\|M_0\|_2^2.
+$$
+Schatten Hölder applied to
+$(M_B-M_0)M_B^*+M_0(M_B^*-M_0^*)$ yields
+$\mathfrak e\le2\mathfrak a$, with no commutation of $P,Q$.
+If $\Delta=0$, the same inequalities imply $\mathfrak a=\mathfrak e=0$.
+The same upper estimates hold with the environmental marginal also prescribed.
+$\square$
+

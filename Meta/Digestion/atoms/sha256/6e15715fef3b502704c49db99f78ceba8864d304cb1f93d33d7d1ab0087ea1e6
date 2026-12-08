@@ -1,0 +1,49 @@
+**Lemma 952.5 (A logarithmic-band Schur bound).** Let $E_x,F_y$ be
+arbitrary finite orthogonal spectral decompositions on two possibly
+different Hilbert spaces, with $x,y>0$. For a scalar symbol $m$, write
+$$
+\mathscr S_m(T)=\sum_{x,y}m(x,y)E_xTF_y.
+$$
+The norm here is the operator norm of this map on the operator norm of
+$T$, not its Hilbert–Schmidt norm. If all column parameters obey
+$\log y\in[u,v]$, $L=v-u\ge0$, then
+$$
+\|\mathscr S_{x/(x+y)}\|\le C_1(1+\log(L+2))
+\tag{952.12}
+$$
+for an absolute $C_1$, without a restriction on the row parameters.
+
+*Proof.* Split the rows into $\log x<u-1$, $\log x\in[u-1,v+1]$
+and $\log x>v+1$. On the first band use
+$x/(x+y)=\sum_{n\ge1}(-1)^{n-1}(x/y)^n$. Each summand is a
+product of a row function and a column function with norm at most
+$e^{-n}$. On the last band use
+$x/(x+y)=\sum_{n\ge0}(-1)^n(y/x)^n$. Its norm is at most
+$1+\sum_{n\ge1}e^{-n}$. These series converge in Schur operator
+norm on the respective rectangular bands.
+
+For the middle band put $\sigma(t)=(1+e^{-t})^{-1}$ and choose once
+and for all a smooth compactly supported $\chi$ that is one on
+$[-1,1]$. With $R=L+2$, $f_R(t)=\chi(t/R)\sigma(t)$ agrees with
+$\sigma$ on every required difference $t=\log x-\log y$. The product
+rule and integrability of $\sigma',\sigma''$ give
+$$
+\|f_R\|_{L^1}\le C R,\qquad
+\|f_R'\|_{L^1}+\|f_R''\|_{L^1}\le C.
+$$
+With $\widehat f(\xi)=\int f(t)e^{-i\xi t}dt$, integration by parts gives
+$$
+|\widehat f_R(\xi)|\le C\min(R,|\xi|^{-1},|\xi|^{-2}),\qquad
+\|\widehat f_R\|_{L^1}\le C(1+\log R).
+$$
+Split the last integral at $1/R$ and one. Fourier inversion represents
+the Schur map as the integral, divided by $2\pi$, of
+$$
+T\longmapsto
+ \left(\sum_x x^{i\xi}E_x\right)T
+ \left(\sum_y y^{-i\xi}F_y\right).
+$$
+Both factors have norm one. Adding the three row restrictions proves
+(952.12). The argument uses separate left and right unitaries and
+therefore does not require a common output eigenbasis. $\square$
+
