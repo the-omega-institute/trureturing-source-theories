@@ -1,0 +1,47 @@
+**Corollary 45.7 (Achieved native bounds with distinct output scopes).**
+For every $d\ge2$ on the same native $94$-edge mask,
+
+$$
+34\le\mathcal A_2^{\rm cur}\le36,\qquad
+44\le\mathcal A_3^{\rm cur}\le45.
+\tag{45.17}
+$$
+
+For each nontrivial scalar output $F$ of §45.1, separately,
+
+$$
+32\le\mathcal A_2(F)\le33,\qquad
+43\le\mathcal A_3(F)\le45.
+\tag{45.18}
+$$
+
+All caps equal their randomized counterparts. At four substitutions,
+
+$$
+\mathcal A_4^{\rm cur}\ge56,
+\tag{45.19}
+$$
+
+whereas the antecedent native nontrivial scalar cap is exactly $55$.
+Neither (45.17) nor (45.19) is an assertion of an exact unrestricted
+full-current optimum.
+
+Proof. The native source has $m=5$ and $\nu(J)=2$: the pair
+$\{a,b\}$ covers all rows and no single vertex does. Equation
+(45.3) gives $30+2+2=34$, $40+3+1=44$, and $50+2+4=56$.
+Equation (45.4) gives $32$ and $43$. Theorems 45.3, 45.5 and 45.6
+give the displayed achieved upper bounds, with the radius-three
+scalar upper bound obtained by computing its output from the recovered
+current. The four-error scalar equality is the all-cyclic result of
+[Theorem 14.1 and §19's precision reduction](SHARED_EDGE_THETA_SMITH_READOUTS.md#14-exact-adaptive-current-readout-over-every-finite-cyclic-modulus)
+on this same source, including every nontrivial allowed quotient and
+zero test. Lemma 45.1 gives equality with randomized caps. QED.
+
+The architectural equalities proved above are respectively $33$ after
+the specified thirty-probe scalar stage, $36$ after the specified
+thirty-two-probe current stage, and $45$ after the specified forty-probe
+current stage. They do not rule out a different first-stage policy
+improving an upper endpoint in (45.17)–(45.18). In particular the
+unrestricted two-error scalar choice $32$ versus $33$, and three-error
+full-current choice $44$ versus $45$, remain open here.
+

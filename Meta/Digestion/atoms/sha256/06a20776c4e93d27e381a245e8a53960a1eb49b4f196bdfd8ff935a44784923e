@@ -1,0 +1,48 @@
+### 45.1. The same physical inputs and the two output tasks
+
+Let $J$ be a finite nonempty simple source graph, with $m$ edges,
+head-positive oriented incidence matrix $D$, and minimum vertex-cover
+size $\nu(J)$. For $e:v\to w$, retain the internally private paths
+$U_e,P_e:v^+\to w^+$ and $L_e,Q_e:v^-\to w^-$ of lengths
+$(s,s+1,s,s+1)$. At each source vertex there is one actual shared
+vertical $V_v:v^-\to v^+$. Every segment is a distinct physical
+coordinate, queried at most once. Normalize replies by the known
+orientation signs. Path coefficients of a circulation then satisfy
+
+$$
+T=U+P+L+Q,\qquad S=U+P,\qquad
+DT=0,\qquad V=-DS,\qquad H=\sum_e(U_e+Q_e).
+\tag{45.1}
+$$
+
+Work over $R=\mathbb Z/d$, $d\ge2$. An honest input is the reduction
+of an integral circulation on this literal mask, extended by zero on
+a fixed finite ambient edge set. A substituted word on that ambient
+set differs from the honest word at at most $t$ coordinates. Both
+the input and the whole substituted word are fixed before any private
+seed. Errors outside the mask consume the same budget.
+
+Write $\mathcal A_t^{\rm cur}(J,s,d)$ for the minimum adaptive hard
+cap for recovering the full residue current. For a scalar output
+$F$, write $\mathcal A_t(F;J,s,d)$. The allowed nontrivial scalar
+outputs are $H\bmod d$, $H\bmod r$ for $1<r\mid d$, and the zero
+test of either. More generally, the mark $cH\in\mathbb Z/g$ and its
+zero test are included when
+
+$$
+r_c=\frac{g}{\gcd(g,c)}>1,\qquad r_c\mid d.
+\tag{45.2}
+$$
+
+Indeed its values are in bijection with $H\bmod r_c$, and its zero
+status is exactly that of this residue. A constant mark has cap zero.
+If its actual order does not divide $d$, the integral inputs zero
+and $d$ times a unit-gain connector have identical honest replies
+and different marks, including different zero status. Such an output
+is not identifiable even at budget zero.
+
+The native source has oriented rows $ab,ac,cb,ad,db$ and $s=4$.
+It has $90$ horizontal segments, four shared verticals, $78$ vertices
+and cycle rank $17$. Its source totals have the form
+$(-x-y,x,x,y,y)$. We omit $(J,4,d)$ from the native cap notation.
+

@@ -668,3 +668,805 @@ result is the lower bound $43$, not an exact cap. The full-current
 and full modular-response tasks retain their separate scopes.
 
 ## 追加锚（本行以下为增补区）
+
+## 45. Native two- and three-substitution readouts: achieved caps and current obstructions
+
+This append continues §44 at Theory commit
+`d35b75551d6312643ee33402403211bdfb457d6a`. It improves the native
+two-substitution marked-gain upper bound from $35$ to $33$ and gives
+full-current strategies at both native budgets. On the unchanged
+stretch-four double triangle, the resulting unrestricted intervals are
+
+| Static substitutions $t$ | Full residue current | Each nontrivial marked gain or scalar zero test specified below |
+| --- | --- | --- |
+| $2$ | $34\le\mathcal A^{\rm cur}_2\le36$ | $32\le\mathcal A_2(F)\le33$ |
+| $3$ | $44\le\mathcal A^{\rm cur}_3\le45$ | $43\le\mathcal A_3(F)\le45$ |
+
+Every upper endpoint is achieved by a deterministic physical-query
+policy. The lower endpoints hold also for private randomized,
+pointwise zero-error policies with a uniform almost-sure hard cap.
+The fixed-first-stage caps $33$, $36$ and $45$ proved here are exact
+within their respective architectures; they are not asserted to be
+unrestricted optima. A separate arbitrary-budget converse gives the
+full-current parity and vertex-cover obstructions. No conclusion of
+§44 is retracted: its $35$-probe prescribed strategy retains its
+conditional optimality, and its historical open intervals are advanced
+by a different first stage here.
+
+### 45.1. The same physical inputs and the two output tasks
+
+Let $J$ be a finite nonempty simple source graph, with $m$ edges,
+head-positive oriented incidence matrix $D$, and minimum vertex-cover
+size $\nu(J)$. For $e:v\to w$, retain the internally private paths
+$U_e,P_e:v^+\to w^+$ and $L_e,Q_e:v^-\to w^-$ of lengths
+$(s,s+1,s,s+1)$. At each source vertex there is one actual shared
+vertical $V_v:v^-\to v^+$. Every segment is a distinct physical
+coordinate, queried at most once. Normalize replies by the known
+orientation signs. Path coefficients of a circulation then satisfy
+
+$$
+T=U+P+L+Q,\qquad S=U+P,\qquad
+DT=0,\qquad V=-DS,\qquad H=\sum_e(U_e+Q_e).
+\tag{45.1}
+$$
+
+Work over $R=\mathbb Z/d$, $d\ge2$. An honest input is the reduction
+of an integral circulation on this literal mask, extended by zero on
+a fixed finite ambient edge set. A substituted word on that ambient
+set differs from the honest word at at most $t$ coordinates. Both
+the input and the whole substituted word are fixed before any private
+seed. Errors outside the mask consume the same budget.
+
+Write $\mathcal A_t^{\rm cur}(J,s,d)$ for the minimum adaptive hard
+cap for recovering the full residue current. For a scalar output
+$F$, write $\mathcal A_t(F;J,s,d)$. The allowed nontrivial scalar
+outputs are $H\bmod d$, $H\bmod r$ for $1<r\mid d$, and the zero
+test of either. More generally, the mark $cH\in\mathbb Z/g$ and its
+zero test are included when
+
+$$
+r_c=\frac{g}{\gcd(g,c)}>1,\qquad r_c\mid d.
+\tag{45.2}
+$$
+
+Indeed its values are in bijection with $H\bmod r_c$, and its zero
+status is exactly that of this residue. A constant mark has cap zero.
+If its actual order does not divide $d$, the integral inputs zero
+and $d$ times a unit-gain connector have identical honest replies
+and different marks, including different zero status. Such an output
+is not identifiable even at budget zero.
+
+The native source has oriented rows $ab,ac,cb,ad,db$ and $s=4$.
+It has $90$ horizontal segments, four shared verticals, $78$ vertices
+and cycle rank $17$. Its source totals have the form
+$(-x-y,x,x,y,y)$. We omit $(J,4,d)$ from the native cap notation.
+
+**Lemma 45.1 (Legality, distance and fixed-word reduction).** Equations
+(45.1) describe exactly the allowed residue circulations, and every
+solution lifts integrally. The full physical code has minimum distance
+$2s+1$. Thus the full-current and allowed nontrivial scalar tasks are
+identifiable exactly when $t\le s$. For each of these tasks, the
+deterministic and zero-error randomized hard caps coincide. A partial
+transcript on distinct coordinates is compatible with a candidate
+precisely when its discrepancy count on that transcript is at most $t$.
+
+Proof. Path-internal conservation gives constant coefficients; upper
+and lower source conservation give $DS+V=0$ and $D(T-S)-V=0$.
+For lifting, express $T\in\ker D$ in the fundamental-circuit basis
+of a source spanning forest. This works over $R$: after eliminating
+the nonforest coefficients, a remaining forest circulation vanishes
+by leaf deletion. Lift those circuit coefficients to integers, lift
+$U,P,L$ freely, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over the
+integers. No division by a nonunit is involved.
+
+A simple physical circuit uses whole horizontal paths. It cannot use
+only verticals, which form a matching, or only one horizontal path,
+which joins distinct source vertices. With two horizontal paths,
+source simplicity forces the same row. In one layer their total
+length is $2s+1$; across layers they also use both endpoint verticals
+and have length at least $2s+2$. With at least three horizontal paths
+the length is at least $3s\ge2s+1$. Every nonzero residue circulation
+has a circuit in its nonzero support, since a forest support vanishes
+by leaf deletion. Its weight is therefore at least $2s+1$, attained
+by $U_e-P_e$, a unit-gain connector. Full-word nearest-current
+decoding is unique when $2t<2s+1$. When $t>s$, split that connector's
+support into two sets of size at most $t$ to obtain one word within
+budget of both it and zero. These inputs differ for every stated
+nontrivial scalar output as well as for full current.
+
+To complete a compatible transcript, use its displayed replies on
+queried coordinates and the candidate's honest values elsewhere.
+This is a fixed whole word with exactly the displayed discrepancies.
+For a deterministic policy it follows the same transcript by induction
+on the successive queries. Consequently a decision-tree converse may
+select a finite branch and then complete a static word; it need not
+assume an adversary changing the word during an experiment.
+
+Finally, the finite ambient set and finite ring give finitely many
+residue-current/whole-word pairs. Choose one integral representative
+per residue current. Intersect the probability-one correctness and
+uniform-cap events for all legal pairs. Any seed in this intersection
+gives a deterministic policy correct on all pairs with the same cap.
+All specified outputs are functions of the residue current. This
+proves the equality of caps, without allowing an actual word to depend
+on the experiment's private seed. QED.
+
+### 45.2. Arbitrary-budget parity and vertex-cover lower bounds
+
+**Theorem 45.2 (Current obstructions at every identifiable budget).**
+For every $J,s,d$ above and $1\le t\le s$,
+
+$$
+\mathcal A_t^{\rm cur}(J,s,d)\ge
+\begin{cases}
+2m(t+1)+t+1,&t\text{ odd},\\
+2m(t+1)+\nu(J)+t,&t\text{ even}.
+\end{cases}
+\tag{45.3}
+$$
+
+For each allowed nontrivial scalar output,
+
+$$
+\mathcal A_t(F;J,s,d)\ge2m(t+1)+t.
+\tag{45.4}
+$$
+
+The same statements hold for the randomized hard caps. They are
+conditional on identifiability; at $t>s$ the caps are infinite.
+
+Proof. Put $K=t+1$. On each row use the two layer connectors
+$U-P,L-Q$ and the four cross-layer path-pair rectangles, the latter
+closed by the two actual endpoint verticals prescribed by (45.1).
+All six are integral physical circuits with coefficients $\pm1$ on
+their supports and zero on other rows. For full current all six
+distinguish their input from zero. For scalar output use just
+$U-P,L-Q,U-L,P-Q$; each has gain $1$ or $-1$.
+
+Follow zero replies under a correct deterministic policy. It cannot
+stop before each relevant witness has at least $K$ support hits:
+otherwise that circuit and zero both fit, using at most $t$ changes.
+Let $B$ be the first query at which all these obligations hold. The
+$2m$ layer connectors have pairwise disjoint horizontal supports, so
+$B\ge2mK$.
+
+We first record the delayed-witness argument. Choose a witness $C$
+receiving its $K$-th hit at the pending query $B$. Give zero replies
+before $B$, then the honest values of $C$ from $B$ onward. The
+resulting fixed word for $C$ has exactly $K-1=t$ discrepancies.
+Through query $B+t-1$, zero also fits: at most $t$ replies since
+$B$ can be nonzero. Completing that prefix honestly for zero makes
+a second legal static word. Hence at least $B+t$ queries are needed.
+This already proves (45.4), including the zero tests and every
+nontrivial quotient, because the witness gain is a signed unit.
+
+For full current suppose first that $K$ is odd. Let $W$ be the source
+vertices whose verticals have been queried by $B$, and let $u(W)$
+count the source rows with neither endpoint in $W$. Every row has
+at least $K$ upper-connector and $K$ lower-connector horizontal hits.
+An uncovered row cannot have exactly $2K$ horizontal hits. If it
+did, each connector count would be exactly $K$, so its smaller upper
+path count and smaller lower path count would each be at most
+$(K-1)/2$. The rectangle between these two paths, with neither
+endpoint vertical queried, would have at most $K-1$ hits. Thus
+
+$$
+B\ge2mK+|W|+u(W)\ge2mK+\nu(J).
+\tag{45.5}
+$$
+
+For the second inequality, add one endpoint of every uncovered row
+to $W$ to obtain a vertex cover. Applying the delayed witness proves
+the even-$t$ line of (45.3).
+
+Now suppose $K$ is even. If $B>2mK$, the delayed witness gives
+$2mK+t+1$ immediately. If $B=2mK$, there are no vertical or ambient
+queries by $B$, and every layer connector has exactly $K$ hits.
+For one row write its four path counts as $(u,p,l,q)$. All cross
+rectangles have at least $K$ hits, so
+
+$$
+\min\{u,p\}+\min\{l,q\}\ge K,\qquad
+u+p=l+q=K.
+\tag{45.6}
+$$
+
+Each minimum is at most $K/2$, forcing
+$u=p=l=q=h=K/2$ on every row.
+
+Let $j$ be the path receiving the pending query $B$, on row $e$.
+Reply $+1$ there in path orientation, with earlier replies zero.
+For each of the other three paths $k$ in that row there is a circuit
+$C_{jk}$ with coefficient $+1$ on $j$, $-1$ on $k$, and its forced
+verticals. Its discrepancy count before $B$ is
+$(h-1)+h=K-1=t$. Among these circuits take the same-layer partner
+and one cross-layer partner. Their supports outside $j$ are disjoint:
+the former uses only its other horizontal path, and the latter uses
+a different path and the two endpoint verticals.
+
+For the next $t$ queries answer $+1$ while the query remains on $j$.
+At the first query outside $j$, if there is one, select one of these
+two circuits that is zero there and follow it thereafter. Through
+$B+t$ this circuit still has cost $t$, while zero has cost at most
+$t$, since at least one of the $t+1$ replies beginning at $B$ was
+zero. Their full currents differ. If all $t$ subsequent queries stay
+on $j$, all three circuits $C_{jk}$ remain compatible and distinct
+through $B+t$. If too few unused segments of $j$ exist, the first
+alternative is forced. In either case ambiguity persists through
+$B+t$, proving the odd-$t$ line. Each finite branch just constructed
+has the static completions of Lemma 45.1. That lemma also transfers
+all these converses to randomized policies. QED.
+
+### 45.3. A thirty-three-probe two-substitution marked-gain policy
+
+**Theorem 45.3 (Native scalar cap with a fixed thirty-probe stage).**
+At $s=4,t=2$, query $(U,P,L,Q)=(2,1,1,2)$ distinct segments on
+each native row. This thirty-probe first stage admits a continuation
+of at most three physical probes that recovers $H\bmod d$, hence
+every allowed scalar output. For each nontrivial scalar output and
+its zero test, the minimum worst-case total cap with this exact first
+stage is $33$, including zero-error randomization.
+
+Proof of the upper bound. Retain every residue current with initial
+discrepancy cost at most two. The set is finite and contains the
+honest current. A flag is a disagreement between the two samples of
+one $U$ or $Q$ path. There are at most two flags.
+
+The initial projection has gain distance at least three. A circulation
+difference with at most two nonzero queried coordinates can change
+only singly sampled $P,L$ paths, which have gain zero, or exactly one
+twice-sampled $U,Q$ path. The latter changes just one row total,
+contradicting $DT=0$ because an incidence column has unit entries.
+Thus any two candidates with different gains have combined initial
+discrepancy cost at least three.
+
+With two flags, every candidate spends one error at each and has no
+remaining budget. All other path coefficients are honest. A flagged
+coefficient must be one of its two replies; a third value costs two
+at that flag. If the flags lie on distinct rows, their two source
+incidence columns are independent over $R$: two distinct edges of a
+simple graph form a forest, and leaf elimination applies. Conservation
+fixes both flagged coefficients. If the flags lie on one row, its
+total is fixed by the other rows, and hence the sum of the two flagged
+coefficients is fixed. That sum is their contribution to $H$. No
+further probe is needed.
+
+With one flag on path $j$, every other gain path has its unanimous
+coefficient in all candidates: changing its two samples would cost
+two in addition to the flag's one. Distinct gains therefore have
+distinct $j$ coefficients. Query two fresh segments of $j$, stopping
+earlier if the gain becomes unique. A distinct-gain pair differs on
+both new coordinates, so its combined new discrepancy cost is at
+least two. With the initial distance three this exceeds the combined
+budget four. The gain is unique by probe $32$. A short $U$ has the
+two unused segments required; a long $Q$ has three.
+
+With no flags, write the $U,Q$ consensuses as $u_e,q_e$, the $P,L$
+single replies as $p_e,l_e$, and put
+
+$$
+F_e=u_e+p_e+l_e+q_e,\qquad H_0=\sum_e(u_e+q_e).
+\tag{45.7}
+$$
+
+A candidate whose gain differs from $H_0$ changes exactly one gain
+path, spending both errors on its two old samples and changing no
+other reported path. Consequently, for a row $e$ and $\delta\ne0$,
+
+$$
+DF=\delta D_e,\qquad H=H_0-\delta,
+\quad\text{with the changed path }U_e\text{ or }Q_e.
+\tag{45.8}
+$$
+
+The two nonzero divergence positions identify at most one row by
+source simplicity, and their signed entries determine $\delta$.
+If no such row exists, return $H_0$. Otherwise the only possible
+gains are $H_0$ and $H_0-\delta$. Every candidate of the latter
+gain has spent both errors. Every candidate of gain $H_0$ keeps all
+$U,Q$ consensuses and has initial cost at least one, since $DF\ne0$.
+
+Query a fresh $U_e$ segment. An answer different from $u_e$
+eliminates the changed-$Q$ candidate and saturates every surviving
+$H_0$ candidate. A second fresh $U_e$ is then truthful for all
+survivors and distinguishes the gains. If instead the first answer
+is $u_e$, the changed-$U$ candidate is eliminated. Query fresh $Q_e$.
+Answer $q_e$ leaves only $H_0$. Any other answer saturates every
+surviving $H_0$ candidate, so a second fresh $Q_e$ truthfully
+distinguishes the gains. This uses at most three additional probes.
+Each short $U$ uses at most four segments and each long $Q$ at most
+four. The argument works for arbitrary nonzero $\delta$, including
+nonunits and elements of order two.
+
+Proof of fixed-stage necessity. Give the first stage the single
+nonzero reply $P_{ab}=1$, all other replies being zero. Four compatible
+currents are
+
+$$
+\begin{array}{c|c|c}
+\text{current}&\text{initial cost}&H\\ \hline
+Z=0&1&0\\
+C=P_{ab}-L_{ab}&1&0\\
+A=P_{ab}-U_{ab}&2&-1\\
+B=P_{ab}-Q_{ab}&2&-1.
+\end{array}
+\tag{45.9}
+$$
+
+All include their actual forced verticals. On a first additional
+$U$ query in that row, answer zero, retaining $Z,B$. On a $Q$ or
+$L$ query, answer zero, retaining $Z,A$. On a $P$ query, answer one,
+retaining $C,A$. At either endpoint vertical, $Z,A$ have common value
+zero; answer that value. At any other coordinate answer zero, again
+retaining such a pair. In each case a gain-zero candidate still has
+cost one and a gain-minus-one candidate has cost two. On any second
+additional query, answer according to the latter. The former then
+has cost at most two, so both fit. Their residues and zero statuses
+differ for every nontrivial allowed scalar mark. Two additional
+queries cannot suffice. Static completion and the finite-seed argument
+give the claimed deterministic and randomized architectural equality.
+QED.
+
+### 45.4. Physical list continuation and forest bookkeeping
+
+**Lemma 45.4 (Weighted continuation on actual coordinates).** Suppose
+the full physical code has distance greater than $2t$. After an
+initial transcript let its compatible current list have costs $c_i$
+and weight sum
+
+$$
+W=\sum_i(t-c_i+1).
+\tag{45.10}
+$$
+
+There is a deterministic continuation recovering the full current
+in at most $W-1$ further physical probes. Moreover, if the unqueried
+mask edges form a forest, contraction of just that forest gives a
+graph $H_S$ in which the list can be enumerated as the error vectors
+$E$ of weight at most $t$ satisfying
+$\partial_{H_S}E=\partial_{H_S}r$, where $r$ is the initial reply
+vector on the selected edges $S$.
+
+Proof. Retain exactly the candidates of current accumulated cost at
+most $t$, with weight $t-c_i+1$. If two distinct candidates remain,
+they differ at an unqueried actual coordinate. Otherwise their entire
+distance would be at most their combined discrepancy cost on queried
+coordinates, at most $2t$. Query such a coordinate, choosing the first
+in a fixed ordering. For every reply at least one of the two candidates
+incurs a discrepancy. The total weight drops by at least one, deleting
+any candidate when its weight reaches zero. On a legal branch the
+honest candidate remains with weight at least one. Hence $W-1$
+queries suffice to leave a unique current.
+
+For the contraction assertion, the restriction of a circulation to
+$S$ is a circulation on $H_S$. Conversely, the latter lifts uniquely
+over the omitted forest: in each forest component the total required
+boundary is zero, and successive leaf equations determine all omitted
+edge values. Thus restriction is an isomorphism of circulation modules
+over $R$. With $E=r-x|_S$, its boundary equation is precisely the one
+stated, and its weight is the candidate's initial discrepancy cost.
+This contraction only enumerates candidates. Every subsequent query
+in the continuation is still an unused original physical coordinate;
+neither a contracted edge sum nor a copied vertical is queried. QED.
+
+### 45.5. Thirty-six probes for two-substitution full current
+
+**Theorem 45.5 (Native current cap with a fixed thirty-two-probe stage).**
+At $s=4,t=2$, take $(U,P,L,Q)=(1,2,1,2)$ samples per native row
+and query the two actual verticals $V_a,V_b$. This thirty-two-probe
+stage admits a full-current continuation of at most four physical
+probes. Its exact worst-case total cap is $36$, also for zero-error
+randomization.
+
+Proof of the upper bound. The omitted mask edges form a forest.
+Contracting them leaves core vertices $a^+,a^-,b^+,b^-,c,d$,
+where only the unqueried verticals at $c,d$ have been contracted.
+The ten selected $U,L$ edges and the two queried verticals form the
+octahedron $K_{2,2,2}$, with nonadjacent pairs
+$(a^+,b^-),(a^-,b^+),(c,d)$. Alongside each of its ten horizontal
+core edges is a private two-edge $P$ or $Q$ path. The contracted
+graph $H_S$ therefore has $16$ vertices and $32$ edges. In particular
+it is simple; neither $a^+$ and $a^-$ nor $b^+$ and $b^-$ have
+been identified.
+
+Let $\beta=\partial r$. Any error of weight at most two is supported
+on a forest. If $\beta$ has exactly two nonzero vertices $v,w$,
+the error is their single edge, if present, or a two-edge path through
+a common neighbor. Once the support is fixed, the coefficients are
+unique by leaf equations, even over a composite modulus. A single
+edge has weight two in (45.10); a two-edge error has weight one.
+An adjacent horizontal core pair has three common neighbors, an
+adjacent vertical core pair has two, and a nonadjacent core pair
+has four. If an endpoint is a private middle vertex there are at
+most two common neighbors. It follows that in this case
+
+$$
+W=2\,\mathbf1_{\{vw\in E(H_S)\}}+|N(v)\cap N(w)|\le5,
+\tag{45.11}
+$$
+
+and the list has at most four currents. If $\beta$ has three nonzero
+vertices, an error must be a two-edge path on those vertices, with
+at most three choices of center. If it has four, there are at most
+three matchings. All these errors cost two and have weight one.
+If $\beta=0$, only the empty error occurs: a nonempty forest-supported
+flow cannot have zero boundary. Its weight is three. No error of
+size at most two has any other boundary support. This includes the
+case where two nonunit edge values cancel at a path's middle vertex.
+Thus $W\le5$ for every legal initial word. Native full distance is
+nine, greater than four, so Lemma 45.4 supplies at most four further
+physical probes.
+
+Proof of fixed-stage necessity. Give the stage the single nonzero
+reply $U_{ab}=1$. The following four currents are compatible:
+
+$$
+\begin{array}{c|c}
+\text{current}&\text{initial cost}\\ \hline
+Z=0&1\\
+A=U_{ab}-P_{ab}&2\\
+B=U_{ab}-U_{ac}-U_{cb}&2\\
+C=U_{ab}-U_{ad}-U_{db}&2.
+\end{array}
+\tag{45.12}
+$$
+
+Their actual verticals are all zero. The three nonzero currents have
+coefficient one on $U_{ab}$ and pairwise disjoint supports outside
+that path. Consequently every informative additional coordinate
+either separates $Z$ from the other three or singles out one of
+$A,B,C$. After its fixed sign normalization the query is binary.
+
+If the first further query separates $Z$, answer one. All four
+candidates now have cost two. Two remaining queries cannot identify
+four saturated states using only one-versus-three partitions: a
+worst first branch leaves three states for one binary query. If the
+first query singles out one of $A,B,C$, answer zero. This leaves
+$Z$ of cost one and two saturated alternatives. A next $U_{ab}$
+query answered one leaves three saturated states for one query.
+A query singling out one of the saturated alternatives, answered
+zero, leaves $Z$ of cost one and the other alternative of cost two;
+no final single query can separate them, since answering according
+to the latter raises the former's cost by at most one. A constant
+query supplies no information. Thus three additional queries fail,
+whereas four suffice by the upper bound. The completions and
+randomized reduction are those of Lemma 45.1. QED.
+
+### 45.6. Forty-five probes for three-substitution full current
+
+**Theorem 45.6 (Native current cap with a fixed forty-probe stage).**
+At $s=4,t=3$, query two distinct segments of each of the twenty
+horizontal paths, and no vertical. This forty-probe stage admits
+a full-current continuation of at most five physical probes. Its
+exact worst-case total cap is $45$, also for zero-error randomization.
+The upper-bound construction works on every finite simple source
+at stretch $s\ge4$, with total cap $8m+5$.
+
+Proof of the upper bound. The omitted edges form a forest: removing
+two segments from each horizontal path leaves only path fragments
+attached to the source copies and their vertical matching. After
+contraction, each source row has four private two-edge paths between
+its source endpoints. Upper and lower copies are identified here
+only because their original, still unqueried verticals were contracted.
+
+Orient a selected two-edge path as $v\to i\to w$, and write its
+error values as $A_i,B_i$. Its middle-vertex syndrome is the known
+value $b_i=A_i-B_i$. Call the path marked if $b_i\ne0$, and let
+$k$ count marked paths. An unmarked path is either error-free or
+balanced, with $A_i=B_i=\delta\ne0$, at cost two. On a marked
+path with $b_i=b\ne0$, the possibilities are
+
+$$
+\begin{array}{c|c}
+(A_i,B_i)&\text{cost}\\ \hline
+(b,0)\text{ or }(0,-b)&1\quad\text{(singleton)}\\
+(x,x-b),\ x\notin\{0,b\}&2\quad\text{(split)}.
+\end{array}
+\tag{45.13}
+$$
+
+These equalities are in $R$, with no unit assumption on $b$.
+For clarity, the source syndrome equation can also be written
+explicitly. If $\beta_v$ is the boundary of the reply vector at a
+source vertex, then a path $i$ in row $e:v\to w$ contributes
+$D_eA_i-b_i\mathbf e_w$ to that boundary. Consequently
+
+$$
+\gamma:=\beta_{\rm source}+\sum_i b_i\mathbf e_{w(i)}
+=\sum_iD_{e(i)}A_i.
+\tag{45.14}
+$$
+
+The right side includes a balanced path with $A_i=\delta$. All
+quantities on the left are known. Equations (45.13)–(45.14), with
+total cost at most three, exhaust the list. We treat each possible $k$.
+
+Case $k=0$. The error is empty or consists of one balanced path.
+When $\gamma\ne0$, simplicity identifies a unique row $e$ and
+nonzero $\delta$ with $\gamma=\delta D_e$. There are four candidate
+balanced paths in that row, each of initial cost two. Outside the row
+all candidates have the same horizontal coefficients. At either
+endpoint $v$ normalize its actual vertical reply using the common
+outside upper incidence $O_v$:
+
+$$
+-D_{ve}(\text{reply on }V_v+O_v)
+\quad\text{has honest value }S_e.
+\tag{45.15}
+$$
+
+The upper-error and lower-error candidates give two $S_e$ values
+separated by $\delta\ne0$. Each candidate has at most one remaining
+discrepancy. Query both endpoint verticals. If the normalized answers
+agree, at least one is honest, so their common value is honest and
+fixes the layer. In the upper layer read three fresh $P_e$ segments;
+in the lower layer read three fresh $Q_e$ segments. The two candidates
+in that layer have distinct coefficients there. Majority among the
+three replies identifies the path despite one possible error. These
+long paths have at least three unused segments. The excess is five.
+If the vertical answers disagree, every survivor has spent its last
+error. At most four saturated candidates remain, requiring at most
+three separating probes by Lemma 45.4, again excess at most five.
+For $\gamma=0$ the empty error is unique.
+
+Case $k=1$. Let the marked path $i$ lie in row $e:v\to w$ with
+syndrome $b\ne0$. There is either that marked path alone, or a
+singleton there and one balanced unmarked path. Suppose first that
+$\gamma$ is supported on $v,w$. Any additional balanced path must
+lie in the same row, since otherwise its other endpoint would give
+a nonzero coordinate outside $v,w$. The equation fixes a value
+$C=A_i+\delta$, where $\delta=0$ for no extra balanced path.
+There are three other paths available in the row.
+
+If $C\in\{0,b\}$, there is one singleton-alone candidate of cost
+one and at most three singleton-plus-balanced candidates of cost
+three. Their weight sum for budget three is at most $3+3=6$;
+Lemma 45.4 gives at most five extra probes.
+
+If $C\notin\{0,b\}$, there is one split-alone candidate of cost
+two and at most six cost-three candidates: two singleton choices,
+each with three balanced-path choices. Query one fresh segment of
+$i$. The split candidate's honest coefficient differs from both
+singleton coefficients. A reply equal to neither singleton coefficient
+leaves only the split candidate. A reply equal to one singleton
+coefficient leaves at most three candidates of that singleton type
+and the split candidate. The latter has now incurred its third error.
+All survivors are saturated, so at most three separating probes
+finish. The excess is at most four.
+
+If $\gamma$ has a nonzero coordinate outside $v,w$, all candidates
+are singleton-plus-balanced and cost three. For each of the two
+singleton choices, (45.14) identifies at most one other row $f$ and
+its balanced coefficient, by simplicity and the two nonzero incidence
+entries. There are at most four path choices in $f$, and $f\ne e$.
+A fresh $i$ segment truthfully fixes its singleton choice. The
+remaining candidates agree outside $f$. One unused actual endpoint
+vertical of $f$, normalized as in (45.15), truthfully fixes the layer;
+one fresh $P_f$ or $Q_f$ segment fixes the path within that layer.
+The excess is at most three.
+
+Case $k=2$. There is no room for an unmarked balanced path. Each
+marked path is a singleton, except that at most one may be split.
+If the two source rows differ, their incidence columns are independent
+by two-edge forest elimination. Equation (45.14) fixes both $A$
+values, hence the error vector uniquely.
+
+If their row is the same, write the equation as $A_i+A_j=C$.
+There are $n\le2$ singleton/singleton solutions, each of cost two:
+each of the two choices for $A_i$ permits at most one for $A_j$.
+For a solution with one split, choose which path is split and one
+of the other path's two singleton values, giving four possibilities
+before excluding invalid splits. Each singleton/singleton solution
+makes exactly two of those possibilities invalid. Thus at most
+$4-2n$ cost-three solutions remain. Their total weight is at most
+$2n+(4-2n)=4$, so three further probes suffice.
+
+Case $k=3$. All three marked paths are singletons; every candidate
+costs three. Read one fresh segment of each marked path. These replies
+are truthful and determine all three singleton choices, hence the
+full current, using three additional probes. Case $k>3$ is infeasible.
+
+The cases exhaust every legal initial word and give excess at most
+five. Short paths have two unused segments at $s=4$, long paths
+have three, and the only threefold repetition used above is on a
+long path. Native distance nine, and more generally distance
+$2s+1\ge9$, justifies every use of Lemma 45.4. Normalization of a
+shared vertical is used only after the outside coefficients agree
+across all surviving candidates. It never assumes an unknown report
+truthful or supplies an independent copy of a vertical.
+
+Proof of fixed-stage necessity. Give both sampled $U_{ab}$ segments
+reply one and all other first-stage coordinates reply zero. Four
+compatible currents, each of initial cost two, are
+
+$$
+Z=0,\qquad A=U_{ab}-P_{ab},\qquad
+B=U_{ab}-L_{ab},\qquad C=U_{ab}-Q_{ab}.
+\tag{45.16}
+$$
+
+Each has one remaining discrepancy, and all four full-current targets
+are distinct. At any physical or ambient coordinate their honest
+values have at most two possibilities: zero and a fixed signed unit,
+or just one common value. A putative four-query continuation can
+therefore be restricted to a binary reply tree. At a node with two
+honest values use those two replies; if all four currents agree, use
+that common reply and any distinct residue as the two branches.
+
+For each candidate, its honest continuation and the four continuations
+obtained by flipping exactly one of the four binary replies and then
+answering honestly give five distinct depth-four binary strings.
+Distinctness follows from their first flipped position, even though
+later queries are adaptive. Each string has a fixed whole-word
+extension with at most one additional error, because coordinates
+are not repeated. A policy stopping earlier may be padded to depth
+four by unused physical queries, retaining its answer. Correctness
+would require disjoint sets of at least five strings for the four
+different currents. But $4\cdot5=20>2^4=16$. Thus four additional
+queries cannot suffice. This restriction to legal binary replies is
+valid for every $d\ge2$, regardless of the other available residues.
+Lemma 45.1 gives the randomized assertion. The upper bound supplies
+five, establishing the exact architectural cap. This packing argument
+concerns four full currents, not their two-valued gain partition. QED.
+
+### 45.7. The native intervals and the four-error separation
+
+**Corollary 45.7 (Achieved native bounds with distinct output scopes).**
+For every $d\ge2$ on the same native $94$-edge mask,
+
+$$
+34\le\mathcal A_2^{\rm cur}\le36,\qquad
+44\le\mathcal A_3^{\rm cur}\le45.
+\tag{45.17}
+$$
+
+For each nontrivial scalar output $F$ of §45.1, separately,
+
+$$
+32\le\mathcal A_2(F)\le33,\qquad
+43\le\mathcal A_3(F)\le45.
+\tag{45.18}
+$$
+
+All caps equal their randomized counterparts. At four substitutions,
+
+$$
+\mathcal A_4^{\rm cur}\ge56,
+\tag{45.19}
+$$
+
+whereas the antecedent native nontrivial scalar cap is exactly $55$.
+Neither (45.17) nor (45.19) is an assertion of an exact unrestricted
+full-current optimum.
+
+Proof. The native source has $m=5$ and $\nu(J)=2$: the pair
+$\{a,b\}$ covers all rows and no single vertex does. Equation
+(45.3) gives $30+2+2=34$, $40+3+1=44$, and $50+2+4=56$.
+Equation (45.4) gives $32$ and $43$. Theorems 45.3, 45.5 and 45.6
+give the displayed achieved upper bounds, with the radius-three
+scalar upper bound obtained by computing its output from the recovered
+current. The four-error scalar equality is the all-cyclic result of
+[Theorem 14.1 and §19's precision reduction](SHARED_EDGE_THETA_SMITH_READOUTS.md#14-exact-adaptive-current-readout-over-every-finite-cyclic-modulus)
+on this same source, including every nontrivial allowed quotient and
+zero test. Lemma 45.1 gives equality with randomized caps. QED.
+
+The architectural equalities proved above are respectively $33$ after
+the specified thirty-probe scalar stage, $36$ after the specified
+thirty-two-probe current stage, and $45$ after the specified forty-probe
+current stage. They do not rule out a different first-stage policy
+improving an upper endpoint in (45.17)–(45.18). In particular the
+unrestricted two-error scalar choice $32$ versus $33$, and three-error
+full-current choice $44$ versus $45$, remain open here.
+
+### 45.8. The actual supported mark and the full modular Hodge response
+
+**Proposition 45.8 (Transfers on the same inputs).** Keep the retained
+simplicial complex $X$ and mask inclusion of §§30, 39 and 43.5. If
+$H_1(X;\mathbb Z)=\mathbb Z/n[u]$ and $i_*[z]=cH(z)[u]$, then
+with $q$-level edge qudits the actual supported logical-$Z$ label has
+order
+
+$$
+g=\gcd(n,q),\qquad r_c=\frac{g}{\gcd(g,c)}.
+\tag{45.20}
+$$
+
+When $1<r_c\mid d$, its classical readout and zero test satisfy
+(45.18), and the thirty-probe first-stage cap is exactly $33$.
+For $r_c=1$ they have cap zero; for $r_c\nmid d$ they are not
+identifiable even without substitutions.
+
+For physical replies modulo $p^k$, with $p$ prime and $k\ge1$,
+the full modular response $A_pi(z)$ on this same $X$ has exactly
+the full-current adaptive cap, unrestricted or with any prescribed
+first stage. Thus (45.3), (45.17), (45.19), and the architectural
+equalities $36$ and $45$ apply to that full response on the same
+input/word pairs.
+
+Proof. The supported label is precisely the antecedent inclusion
+label in $\mathbb Z/g[u]$, with order (45.20). Multiplication by
+$c$ identifies its possible values with $H\bmod r_c$ and preserves
+zero status. This is (45.2); the unit-gain circuits used in the
+converses remain nontrivial in every such supported quotient. The
+constant and insufficient-precision cases follow from §45.1.
+
+For the response, use the existing integer simplicial boundaries:
+
+$$
+B_1B_2=0,\qquad
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j
+\quad\text{over }\mathbb Z/p^k.
+\tag{45.21}
+$$
+
+Multiplication of the finite geometric series gives the identity
+modulo $p^k$. For a cycle $x=i(z)$,
+$A_px-x=B_2(pB_2^{\mathsf T}x)$ is an actual boundary. In particular
+this is the same class-preserving operator as in Theorem 39.1, using
+the same vertices, edges, triangles and matrices. From the full
+current compute $A_pi(z)$ without queries. From the full ambient
+response apply the inverse in (45.21) and restrict to the mask to
+recover $z$, again without queries. These operations apply to each
+fixed input/word pair and each seed, preserving the exact transcript
+and first stage. They prove equality of the two readout tasks, not
+only a transfer of one upper bound. QED.
+
+For example, on the unchanged nine-level specialization of §43.5,
+the supported label $3H[u]$ has order three. With physical replies
+modulo nine it has the scalar intervals (45.18), while the full
+current and full response have (45.17). Its three-level supported
+label is constant and is excluded from positive lower bounds. Gain
+alone does not determine the full response: zero and $U_{ab}-Q_{ab}$
+with its forced verticals have equal gain zero but different currents,
+hence different responses by invertibility. No scalar real heat
+observation, harmonic projection, or adaptive quantum recovery
+channel is inferred from these classical static-word policies.
+
+### 45.9. Sources, editorial review and verification boundary
+
+The mathematical source is the supplied ordinary proof *Two- and
+three-substitution adaptive readouts on the native double triangle*,
+at `../smith/runner/5c0f73a480b10a553e161ae4/attempt-1/proof.txt`
+relative to the publication task directory. Its SHA-256 is
+`2988af43f0b47a377aa97874bb1aeb2603b03379008530b76789242c381f33a0`.
+It supplies the new parity/vertex-cover converse, the three achieved
+native strategies, and the fixed-first-stage converses. The proof's
+original Theory pin is `4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`;
+this append additionally incorporates the already merged §44 at
+`d35b75551d6312643ee33402403211bdfb457d6a`, whose continuation-volume
+blob is `2f0fc87b3378bf0844a0fe99b83c4d13e9d00ca2`.
+
+| Source | Exact use and attribution |
+| --- | --- |
+| Supplied ordinary proof and its saved provenance | Research worker derivation of the results in §§45.2–45.7; edited here into self-contained ordinary proofs. |
+| Merged §44, especially Lemma 44.1, Theorem 44.2 and Corollary 44.8 | `repo-derived`: same physical model, fixed-word/private-seed quantifiers, arbitrary-budget scalar antecedent and the earlier native $[32,35]$ interval. The $33$-probe scalar policy uses a different first stage. |
+| Preceding volume, §§14–15, 19, 30, 32–33, 39–43 | `repo-derived`: the all-cyclic four-error scalar comparison, actual supported mark, fixed-distance antecedents, full response and one-error comparison. No fixed-readout optimum is substituted for an adaptive one. |
+| §§45.2–45.8 above | `repo-derived` ordinary extensions and transfers. No literature-wide priority claim or new literature attribution is made. |
+
+Production followed the
+[`theory-volume-template` skill](https://github.com/the-omega-institute/trureturing-source-theories/blob/d35b75551d6312643ee33402403211bdfb457d6a/skills/theory-volume-template/SKILL.md)
+and its append skeleton. One Codex worker reviewed and edited the
+supplied proof against the local pinned canonical manuscript. There
+was no delegated review, independent review seat or Pro consensus.
+The edit makes the source-syndrome equation and the arbitrary-alphabet
+binary packing restriction explicit. The review found no essential
+gap in the ordinary proofs with the stated scopes. The outstanding
+mathematical gap is the unrestricted equality question inside each
+interval (45.17)–(45.18), not the exactness of the three prescribed
+architectures.
+
+The source attempt's saved finite replay constructs the literal
+physical mask, checks the forest contractions and contracted graphs,
+tests cyclic-ring syndrome families and the scalar continuation,
+and checks finite architectural games with their residual budgets.
+Those are finite corroborations of the source proof. They were not
+rerun for this editorial append; the universal assertions above rest
+on the ordinary arguments. No new replay, Lean/kernel verification,
+repository build, atom intake, repository edit, worktree creation or
+publication is claimed for this artifact. The existing manuscript
+bytes, §44 and its terminal anchor are retained; this block is intended
+for append-only placement after that anchor.
+
+## 追加锚（本行以下为增补区）

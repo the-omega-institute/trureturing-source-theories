@@ -1,0 +1,20 @@
+### 45.9. Sources, editorial review and verification boundary
+
+The mathematical source is the supplied ordinary proof *Two- and
+three-substitution adaptive readouts on the native double triangle*,
+at `../smith/runner/5c0f73a480b10a553e161ae4/attempt-1/proof.txt`
+relative to the publication task directory. Its SHA-256 is
+`2988af43f0b47a377aa97874bb1aeb2603b03379008530b76789242c381f33a0`.
+It supplies the new parity/vertex-cover converse, the three achieved
+native strategies, and the fixed-first-stage converses. The proof's
+original Theory pin is `4ac33f90dc6e7f317649cd1e5aa228f3fd7e11cd`;
+this append additionally incorporates the already merged §44 at
+`d35b75551d6312643ee33402403211bdfb457d6a`, whose continuation-volume
+blob is `2f0fc87b3378bf0844a0fe99b83c4d13e9d00ca2`.
+
+| Source | Exact use and attribution |
+| --- | --- |
+| Supplied ordinary proof and its saved provenance | Research worker derivation of the results in §§45.2–45.7; edited here into self-contained ordinary proofs. |
+| Merged §44, especially Lemma 44.1, Theorem 44.2 and Corollary 44.8 | `repo-derived`: same physical model, fixed-word/private-seed quantifiers, arbitrary-budget scalar antecedent and the earlier native $[32,35]$ interval. The $33$-probe scalar policy uses a different first stage. |
+| Preceding volume, §§14–15, 19, 30, 32–33, 39–43 | `repo-derived`: the all-cyclic four-error scalar comparison, actual supported mark, fixed-distance antecedents, full response and one-error comparison. No fixed-readout optimum is substituted for an adaptive one. |
+| §§45.2–45.8 above | `repo-derived` ordinary extensions and transfers. No literature-wide priority claim or new literature attribution is made. |

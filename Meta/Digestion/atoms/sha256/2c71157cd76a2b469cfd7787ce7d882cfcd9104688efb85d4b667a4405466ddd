@@ -1,0 +1,24 @@
+## 45. Native two- and three-substitution readouts: achieved caps and current obstructions
+
+This append continues §44 at Theory commit
+`d35b75551d6312643ee33402403211bdfb457d6a`. It improves the native
+two-substitution marked-gain upper bound from $35$ to $33$ and gives
+full-current strategies at both native budgets. On the unchanged
+stretch-four double triangle, the resulting unrestricted intervals are
+
+| Static substitutions $t$ | Full residue current | Each nontrivial marked gain or scalar zero test specified below |
+| --- | --- | --- |
+| $2$ | $34\le\mathcal A^{\rm cur}_2\le36$ | $32\le\mathcal A_2(F)\le33$ |
+| $3$ | $44\le\mathcal A^{\rm cur}_3\le45$ | $43\le\mathcal A_3(F)\le45$ |
+
+Every upper endpoint is achieved by a deterministic physical-query
+policy. The lower endpoints hold also for private randomized,
+pointwise zero-error policies with a uniform almost-sure hard cap.
+The fixed-first-stage caps $33$, $36$ and $45$ proved here are exact
+within their respective architectures; they are not asserted to be
+unrestricted optima. A separate arbitrary-budget converse gives the
+full-current parity and vertex-cover obstructions. No conclusion of
+§44 is retracted: its $35$-probe prescribed strategy retains its
+conditional optimality, and its historical open intervals are advanced
+by a different first stage here.
+

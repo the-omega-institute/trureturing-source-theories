@@ -1,0 +1,50 @@
+**Lemma 45.1 (Legality, distance and fixed-word reduction).** Equations
+(45.1) describe exactly the allowed residue circulations, and every
+solution lifts integrally. The full physical code has minimum distance
+$2s+1$. Thus the full-current and allowed nontrivial scalar tasks are
+identifiable exactly when $t\le s$. For each of these tasks, the
+deterministic and zero-error randomized hard caps coincide. A partial
+transcript on distinct coordinates is compatible with a candidate
+precisely when its discrepancy count on that transcript is at most $t$.
+
+Proof. Path-internal conservation gives constant coefficients; upper
+and lower source conservation give $DS+V=0$ and $D(T-S)-V=0$.
+For lifting, express $T\in\ker D$ in the fundamental-circuit basis
+of a source spanning forest. This works over $R$: after eliminating
+the nonforest coefficients, a remaining forest circulation vanishes
+by leaf deletion. Lift those circuit coefficients to integers, lift
+$U,P,L$ freely, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over the
+integers. No division by a nonunit is involved.
+
+A simple physical circuit uses whole horizontal paths. It cannot use
+only verticals, which form a matching, or only one horizontal path,
+which joins distinct source vertices. With two horizontal paths,
+source simplicity forces the same row. In one layer their total
+length is $2s+1$; across layers they also use both endpoint verticals
+and have length at least $2s+2$. With at least three horizontal paths
+the length is at least $3s\ge2s+1$. Every nonzero residue circulation
+has a circuit in its nonzero support, since a forest support vanishes
+by leaf deletion. Its weight is therefore at least $2s+1$, attained
+by $U_e-P_e$, a unit-gain connector. Full-word nearest-current
+decoding is unique when $2t<2s+1$. When $t>s$, split that connector's
+support into two sets of size at most $t$ to obtain one word within
+budget of both it and zero. These inputs differ for every stated
+nontrivial scalar output as well as for full current.
+
+To complete a compatible transcript, use its displayed replies on
+queried coordinates and the candidate's honest values elsewhere.
+This is a fixed whole word with exactly the displayed discrepancies.
+For a deterministic policy it follows the same transcript by induction
+on the successive queries. Consequently a decision-tree converse may
+select a finite branch and then complete a static word; it need not
+assume an adversary changing the word during an experiment.
+
+Finally, the finite ambient set and finite ring give finitely many
+residue-current/whole-word pairs. Choose one integral representative
+per residue current. Intersect the probability-one correctness and
+uniform-cap events for all legal pairs. Any seed in this intersection
+gives a deterministic policy correct on all pairs with the same cap.
+All specified outputs are functions of the residue current. This
+proves the equality of caps, without allowing an actual word to depend
+on the experiment's private seed. QED.
+

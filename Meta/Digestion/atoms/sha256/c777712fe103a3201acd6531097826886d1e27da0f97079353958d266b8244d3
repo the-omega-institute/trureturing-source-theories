@@ -1,0 +1,104 @@
+**Theorem 45.2 (Current obstructions at every identifiable budget).**
+For every $J,s,d$ above and $1\le t\le s$,
+
+$$
+\mathcal A_t^{\rm cur}(J,s,d)\ge
+\begin{cases}
+2m(t+1)+t+1,&t\text{ odd},\\
+2m(t+1)+\nu(J)+t,&t\text{ even}.
+\end{cases}
+\tag{45.3}
+$$
+
+For each allowed nontrivial scalar output,
+
+$$
+\mathcal A_t(F;J,s,d)\ge2m(t+1)+t.
+\tag{45.4}
+$$
+
+The same statements hold for the randomized hard caps. They are
+conditional on identifiability; at $t>s$ the caps are infinite.
+
+Proof. Put $K=t+1$. On each row use the two layer connectors
+$U-P,L-Q$ and the four cross-layer path-pair rectangles, the latter
+closed by the two actual endpoint verticals prescribed by (45.1).
+All six are integral physical circuits with coefficients $\pm1$ on
+their supports and zero on other rows. For full current all six
+distinguish their input from zero. For scalar output use just
+$U-P,L-Q,U-L,P-Q$; each has gain $1$ or $-1$.
+
+Follow zero replies under a correct deterministic policy. It cannot
+stop before each relevant witness has at least $K$ support hits:
+otherwise that circuit and zero both fit, using at most $t$ changes.
+Let $B$ be the first query at which all these obligations hold. The
+$2m$ layer connectors have pairwise disjoint horizontal supports, so
+$B\ge2mK$.
+
+We first record the delayed-witness argument. Choose a witness $C$
+receiving its $K$-th hit at the pending query $B$. Give zero replies
+before $B$, then the honest values of $C$ from $B$ onward. The
+resulting fixed word for $C$ has exactly $K-1=t$ discrepancies.
+Through query $B+t-1$, zero also fits: at most $t$ replies since
+$B$ can be nonzero. Completing that prefix honestly for zero makes
+a second legal static word. Hence at least $B+t$ queries are needed.
+This already proves (45.4), including the zero tests and every
+nontrivial quotient, because the witness gain is a signed unit.
+
+For full current suppose first that $K$ is odd. Let $W$ be the source
+vertices whose verticals have been queried by $B$, and let $u(W)$
+count the source rows with neither endpoint in $W$. Every row has
+at least $K$ upper-connector and $K$ lower-connector horizontal hits.
+An uncovered row cannot have exactly $2K$ horizontal hits. If it
+did, each connector count would be exactly $K$, so its smaller upper
+path count and smaller lower path count would each be at most
+$(K-1)/2$. The rectangle between these two paths, with neither
+endpoint vertical queried, would have at most $K-1$ hits. Thus
+
+$$
+B\ge2mK+|W|+u(W)\ge2mK+\nu(J).
+\tag{45.5}
+$$
+
+For the second inequality, add one endpoint of every uncovered row
+to $W$ to obtain a vertex cover. Applying the delayed witness proves
+the even-$t$ line of (45.3).
+
+Now suppose $K$ is even. If $B>2mK$, the delayed witness gives
+$2mK+t+1$ immediately. If $B=2mK$, there are no vertical or ambient
+queries by $B$, and every layer connector has exactly $K$ hits.
+For one row write its four path counts as $(u,p,l,q)$. All cross
+rectangles have at least $K$ hits, so
+
+$$
+\min\{u,p\}+\min\{l,q\}\ge K,\qquad
+u+p=l+q=K.
+\tag{45.6}
+$$
+
+Each minimum is at most $K/2$, forcing
+$u=p=l=q=h=K/2$ on every row.
+
+Let $j$ be the path receiving the pending query $B$, on row $e$.
+Reply $+1$ there in path orientation, with earlier replies zero.
+For each of the other three paths $k$ in that row there is a circuit
+$C_{jk}$ with coefficient $+1$ on $j$, $-1$ on $k$, and its forced
+verticals. Its discrepancy count before $B$ is
+$(h-1)+h=K-1=t$. Among these circuits take the same-layer partner
+and one cross-layer partner. Their supports outside $j$ are disjoint:
+the former uses only its other horizontal path, and the latter uses
+a different path and the two endpoint verticals.
+
+For the next $t$ queries answer $+1$ while the query remains on $j$.
+At the first query outside $j$, if there is one, select one of these
+two circuits that is zero there and follow it thereafter. Through
+$B+t$ this circuit still has cost $t$, while zero has cost at most
+$t$, since at least one of the $t+1$ replies beginning at $B$ was
+zero. Their full currents differ. If all $t$ subsequent queries stay
+on $j$, all three circuits $C_{jk}$ remain compatible and distinct
+through $B+t$. If too few unused segments of $j$ exist, the first
+alternative is forced. In either case ambiguity persists through
+$B+t$, proving the odd-$t$ line. Each finite branch just constructed
+has the static completions of Lemma 45.1. That lemma also transfers
+all these converses to randomized policies. QED.
+
