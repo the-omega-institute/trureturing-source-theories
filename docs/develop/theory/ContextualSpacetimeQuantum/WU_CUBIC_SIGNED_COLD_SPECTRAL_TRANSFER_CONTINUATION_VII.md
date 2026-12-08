@@ -4193,3 +4193,252 @@ outside this proof; that universal inequality and Conjecture 3.14's general exac
 remain outstanding here. The crossing-two and tracial cases already proved in v1 retain their scope.
 
 ## 追加锚（本行以下为增补区）
+
+## 454. All-temperature transverse curvature from a positive weighted primitive
+
+This append extends §453 at Theory commit `e3feb77e5f65f068eb29814ec1868886c777dcd0`, removing $\cosh M\le2$
+while preserving all earlier bytes and their original scope. The original full conjecture,
+signed-spin model, physical functionals and sharp coefficient belong to Jinsong Wu,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, (3.54)–(3.55)](https://arxiv.org/abs/2610.33686v1).
+
+Use ordinary trace, natural logarithms, real exponents and the exact mass-corrected deficit
+$\mathcal E_p,\mathcal U,\Phi=\mathcal E_p-\alpha\mathcal U$ in (453.2). Throughout,
+
+$$
+\begin{gathered}
+1<p<\infty,\quad p'=p/(p-1),\quad L,M>0,\quad t=e^L,\quad v=e^M,\quad
+h=|2/p-1|<1,\quad a=1-h,\quad d=1+h,\quad A=ad,\quad c=2/A,\\
+\beta=2\max(L,M),\qquad
+\alpha=\alpha_p^*(\beta)=\frac{pp'}{\beta}
+\frac{\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\sinh(\beta/2)},\\
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\quad D=d_{2L}\otimes d_{2M},\quad
+e=|0\rangle\langle1|,\quad J_1=e\otimes I,\quad
+J_2=\operatorname{diag}(1,\varepsilon)\otimes e,\quad \varepsilon\in\{-1,1\}.
+\end{gathered}\tag{454.1}
+$$
+
+Thus the powers $r,s$ in (453.2) are $d,a$; the actual inverse temperatures are $2L,2M$.
+The sign $\varepsilon=-1$ remains literal CAR. For every $\delta>0$ and independent $w_0,w_1\in\mathbb C$, retain (453.3)–(453.4):
+
+$$
+\begin{gathered}
+B_\delta=\operatorname{diag}(\delta,1,t\delta,t),\qquad
+H(w)=\begin{pmatrix}0&0&w_0&0\\0&0&0&w_1\\\overline w_0&0&0&0\\0&\overline w_1&0&0\end{pmatrix},\\
+R_w=|w_0|^2+|w_1|^2,\quad N=(1+t^2)(1+\delta^2),\quad N_w=N+2R_w,\quad
+\rho_{\delta,w}=(B_\delta+H(w))^2/N_w,\\
+m_w=N/N_w,\qquad \tau_\delta=\operatorname{diag}(\delta^2,1)/(1+\delta^2).
+\end{gathered}\tag{454.2}
+$$
+
+For $\sqrt{R_w}<\min(\delta,1)$ the root is positive. Here $\tau_\delta$ is the suffix obtained
+by the physical weighted root compression (453.4), with mass $m_w$, not an assumed marginal.
+
+**Theorem 454.1 (all real exponents, positive temperatures, suffix ratios and both complex coherences).**
+For every parameter choice in (454.1)–(454.2), the exact quadratic coefficient satisfies
+
+$$
+\Phi(B_\delta+H(w))-\Phi(B_\delta)=w^*\mathbf Qw+O_{p,L,M,\delta}(R_w^2).
+\tag{454.3}
+$$
+
+The matrix $\mathbf Q$ is positive semidefinite, and is positive definite unless
+$\delta=v^{-1}$ and $L\ge M$. In that exceptional case it has complex rank one and kernel
+$w_1=\varepsilon v w_0$. The real transverse Hessian is twice this quadratic form, so both
+real quadratures of each independent complex coherence are included, with the same strictness.
+
+*Proof.* Write $\mathcal F$ for the function denoted $F$ in (453.5), and set
+
+$$
+\begin{gathered}
+k=\frac{\cosh(hL)-1}{\cosh L-1},\quad S=1-k,\quad P=2S/A,\quad
+\Gamma=2L\coth(L/2),\quad W_0=\frac2{1+v^{-2}},\quad W_1=\frac{2v^{-2}}{1+v^{-2}},\\
+x=\log(v\delta),\quad z=\frac{e^{2x}}{v^2+e^{2x}},\quad z_0=\frac1{1+v^2},\quad
+\mathcal F(x)=\frac{1-e^{-x}[k\cosh(hx)+h\sinh(hx)]}{S},\\
+U=\mathcal F(x)-\frac{2\alpha}{PW_0}\log(z/z_0),\quad
+V=\mathcal F(-x)-\frac{2\alpha}{PW_1}\log((1-z)/(1-z_0)),\quad R=\cosh(hx).
+\end{gathered}\tag{454.4}
+$$
+
+The physical expansion (453.6)–(453.10) uses no bound on $M$. In particular, with
+$D_W=\operatorname{diag}(\sqrt{W_0},\sqrt{W_1})$, it gives exactly
+
+$$
+\mathbf Q=P D_W\left[
+\begin{pmatrix}U&-\varepsilon R\\-\varepsilon R&V\end{pmatrix}
++\kappa\operatorname{diag}(W_0^{-1},W_1^{-1})\right]D_W,\qquad
+\kappa=1-\frac{\alpha\Gamma}{P}\ge0.
+\tag{454.5}
+$$
+
+Indeed $\alpha_p^*(2L)=P/\Gamma$, and $\alpha_p^*(b)$ is strictly decreasing for $b>0$
+by the reciprocal coth formula in (453.8). Thus $\kappa=0$ exactly when $L\ge M$.
+The quartic remainder in (454.3) follows from analyticity at the faithful root and the
+conjugation sending $H$ to $-H$, uniformly in the complex unit direction, as in §453.
+
+Put $\sigma=h\sinh(hx)$ and
+
+$$
+\ell=\frac{h^2-k}{S},\quad
+g=\frac{4\alpha}{PW_0}\frac{e^x}{1+e^{2x}/v^2},\quad
+b=\ell R+g,\quad f=R-b.
+\qquad
+U'=e^{-x}(\sigma-b),\quad V'=e^x(\sigma+b),\quad R'=\sigma.
+\tag{454.6}
+$$
+
+Here $U(0)=V(0)=R(0)=1$, $b>0$, and (453.10)'s convexity estimate gives
+$0\le\ell<1-4/\Gamma$. For $x\le0$, the factor in $g$ increases up to $x=M$, so
+$g(x)\le g(0)=2\alpha/P\le2/\Gamma$. Hence
+$f(x)\ge(4R(x)-2)/\Gamma>0$ on this half-line.
+With $\mathscr T=e^xU+e^{-x}V-2R$, $\mathscr D=e^xU-e^{-x}V$ and $J=UV-R^2$,
+(453.11)–(453.12) give
+
+$$
+\mathscr T=2\int_0^x\sinh(x-u)f(u)\,du,\quad
+\mathscr D=2\int_0^x\cosh(x-u)f(u)\,du,\quad
+J'=\sigma\mathscr T+b\mathscr D,\quad J(0)=0.
+\tag{454.7}
+$$
+
+Oriented integration gives $\mathscr T>0$, $\mathscr D<0$, $J'<0$ and therefore $J>0$
+for $x<0$. Continuity gives $U,V>0$ there. If $0<M<\log2$, §453 already covers all $x$,
+since $\cosh M<2$. It remains to prove positivity for $x>0$ and $M\ge\log2$.
+
+Define the weighted primitives
+
+$$
+F(x)=\int_0^x e^{-u}f(u)\,du,\qquad G(x)=\int_0^x e^u f(u)\,du.
+$$
+
+We first prove $F(x)>0$ for every $x>0$, without requiring pointwise positivity of $f$.
+Since $S(1-\ell)=A$, exact integration gives
+
+$$
+\begin{aligned}
+Sf&=AR-\frac{2\alpha A}{W_0}\frac{e^x}{1+e^{2x}/v^2},\qquad SF=F_R-F_g,\\
+F_R(x)&=1-e^{-x}(R+\sigma)
+=\frac d2(1-e^{-ax})+\frac a2(1-e^{-dx}),\qquad
+F_g(x)=\frac{\alpha A}{W_0}\log(z/z_0).
+\end{aligned}\tag{454.8}
+$$
+
+Let $\xi=e^{-aM}$, $\eta=e^{-dM}$, $q=\xi\eta=e^{-2M}$ and
+$E=(1-\xi)(1-\eta)/(1-q)>0$. The actual rate satisfies
+
+$$
+\alpha A\le\alpha_p^*(2M)A=E/M,
+\qquad \coth(aM/2)+\coth(dM/2)=\frac{2(1-q)}{(1-\xi)(1-\eta)}.
+\tag{454.9}
+$$
+
+For $x\ge0$, $(\log z)'=2(1-z)\le2(1-z_0)=W_0$, so $F_g(x)\le Ex/M$.
+The function $y/(1-e^{-My})=y/2+(y/2)\coth(My/2)$ is convex on $y>0$:
+$(u\coth u)''=2\operatorname{csch}^2u\,(u\coth u-1)\ge0$. Since $(a+d)/2=1$,
+
+$$
+\frac{F_R(M)}E=\frac{1-q}{2}
+\left[\frac d{1-\eta}+\frac a{1-\xi}\right]
+\ge\frac{1-q}{1-e^{-M}}=1+e^{-M}>1.
+\tag{454.10}
+$$
+
+The increasing function $F_R$ is concave and $F_R(0)=0$. Thus for $0<x\le M$,
+$F_R(x)\ge xF_R(M)/M>Ex/M\ge F_g(x)$.
+For $x\ge M$, put $w=e^{-M}\le1/2$. Using $z\le1$, (454.9),
+$\log(1+w^2)\le w^2$ and $\log2>2/3$ gives
+
+$$
+\begin{aligned}
+\frac{F_g(x)}E&\le\frac{\log(1+e^{2M})}{MW_0}
+=1+w^2+\frac{(1+w^2)\log(1+w^2)}{2M}\\
+&\le1+w^2\left[1+\frac{1+w^2}{2M}\right]
+\le1+\frac{31}{32}w<1+w\le\frac{F_R(M)}E\le\frac{F_R(x)}E.
+\end{aligned}\tag{454.11}
+$$
+
+The rational bound uses
+$w[1+(1+w^2)/(2M)]\le\tfrac12[1+\tfrac54\tfrac34]=31/32$.
+Together these estimates prove the exact positive weighted primitive $F>0$ on $(0,\infty)$.
+
+Integrating (454.6) and then integrating by parts, using $G'=e^{2x}F'$, gives
+
+$$
+\begin{gathered}
+U=Re^{-x}+F,\qquad V=Re^x-G,\\
+\mathscr T=e^xF-e^{-x}G
+=2e^{-x}\int_0^x e^{2u}F(u)\,du>0,\qquad
+\mathscr D=e^xF+e^{-x}G,\\
+J=R\mathscr T-FG,\qquad J'=\sigma\mathscr T+b\mathscr D.
+\end{gathered}\tag{454.12}
+$$
+
+If $G(x)\le0$, the determinant decomposition gives $J(x)>0$ directly.
+On each open component of $\{x>0:G(x)>0\}$, one has $\mathscr D>0$, $b>0$ and
+$\sigma\ge0$, so $J'>0$. Its left endpoint is either zero, where $J=0$, or a positive
+point where $G=0$ and $J>0$. Hence $J>0$ everywhere on $(0,\infty)$.
+Since $U=Re^{-x}+F>0$, also $V>0$. This proves positive definiteness off zero.
+At zero the unshifted matrix in (454.5) has eigenvalues $0,2$; the added diagonal is
+positive definite if $\kappa>0$. If $\kappa=0$, undoing the congruence gives precisely
+$\sqrt{W_0}w_0=\varepsilon\sqrt{W_1}w_1$, or $w_1=\varepsilon v w_0$. $\square$
+
+**Corollary 454.2 (finite local excess and the Gibbs neighborhood at every finite temperature).**
+For each fixed $p,L,M,\delta$ in (454.1)–(454.2), there exists
+$0<\epsilon<\min(\delta,1)/2$ such that $\Delta_p(\rho_{\delta,w})\ge0$ for
+$R_w<\epsilon^2$, with equality exactly when $\delta=v^{-1}$ and $w=0$.
+Here $\Delta_p(\rho)=\mathcal E_p(\sqrt\rho)-\alpha D_{\rm rel}(\rho\Vert D)$.
+If $\lambda=\lambda_{\min}(\mathbf Q)>0$, the sharper physical compression comparison is
+
+$$
+\Delta_p(\rho_{\delta,w})\ge m_w\Delta_p^W(\tau_\delta)
++\frac{\lambda R_w}{2N_w}>m_w\Delta_p^W(\tau_\delta)\qquad(0<R_w<\epsilon^2),
+\tag{454.13}
+$$
+
+where $\Delta_p^W$ uses the literal one-mode jump $e$, actual bias $2M$ and the same
+coefficient $\alpha$. At each fixed $p,L,M$, a full neighborhood of faithful densities
+around $D$ also has nonnegative deficit, strictly positive away from $D$.
+
+*Proof.* The weighted compression (453.4) and homogeneity give the exact identity
+
+$$
+N_w[\Delta_p(\rho_{\delta,w})-m_w\Delta_p^W(\tau_\delta)]
+=\Phi(B_\delta+H(w))-\Phi(B_\delta),\qquad
+\Phi(B_\delta)=N\Delta_p^W(\tau_\delta).
+\tag{454.14}
+$$
+
+The quartic remainder proves (454.13). Wu v1 Theorem 3.1, coefficient ordering and the
+strict one-mode equality criterion in [Continuation III, (153.3)](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#153-true-cold-marginals-after-the-parity-interpolation)
+give $\Delta_p^W(\tau_\delta)\ge0$, with equality exactly at $\delta=v^{-1}$.
+This proves the assertion at every positive definite base, including $w=0$.
+
+For the remaining Gibbs base, check all hypotheses of the existing
+[Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes).
+Take $n=2$, its finite cap bound $B=\beta=2\max(L,M)$, exponent interval $s_-=s_+=p$,
+and actual biases $\beta_1=2L,\beta_2=2M\in[0,\beta]$. For any faithful density near $D$, set
+
+$$
+X_\rho=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)},\quad c_\rho=\operatorname{Tr}(DX_\rho)>0,
+\quad C=\operatorname{diag}(1,1,1,\varepsilon),\quad Y_\rho=CX_\rho C/c_\rho.
+\tag{454.15}
+$$
+
+Then $Y_\rho>0$, $\operatorname{Tr}(DY_\rho)=1$, and $\|Y_\rho-I\|_{\rm op}\to0$ as $\rho\to D$.
+The conjugation (15.2) transports the literal signed jumps to that theorem's original Wick
+frame; $C$ commutes with $D$. Its coefficient is $A_p(\beta)=\alpha$, and its exact deficit
+(15.3) at $Y_\rho$ is $c_\rho^{-p}\Delta_p(\rho)$, because the sandwiched $p$th power is
+$c_\rho^{-p}C\rho C$. Thus Theorem 15.1 supplies a finite neighborhood and strictness
+unless $Y_\rho=I$, equivalently $\rho=D$ after trace normalization. At $\delta=v^{-1}$,
+$\rho_{\delta,w}\to D$; a nonzero $w$ gives a nondiagonal positive root and cannot give $D$.
+The Gibbs deficit itself is zero. This also proves the stated full Gibbs neighborhood. $\square$
+
+The positive-primitive extension and determinant argument are repo-derived from the owner proof
+`wu-global-cold-integrated-proof.txt`; §453 supplies the physical expansion and Theorem 15.1 the finite Gibbs input.
+GPT Pro independently checked the primitive comparison and the determinant identities. Wu retains authorship of the original full conjecture.
+The transverse result covers all $p>1$, $L,M>0$, either physical sign, both complex coherences and every faithful diagonal suffix ratio,
+with the exact rate above. Global finite amplitudes, curvature in other directions and the universal all-mode, all-sign,
+all-observable inequality (3.54) with $1\le\mu_j^4\le e^\beta$ and coefficient (3.55), hence the unrestricted exact-time
+Conjecture 3.14, remain outstanding here. No radius uniform at unbounded temperatures is claimed.
+
+## 追加锚（本行以下为增补区）
