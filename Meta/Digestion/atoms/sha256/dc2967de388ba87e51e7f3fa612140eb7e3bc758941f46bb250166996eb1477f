@@ -1,0 +1,97 @@
+**Proposition 981.2 (A normalized two-flag family attains four).**
+Take $E=\mathbb C^2$, $0<t\le1/2$, and initially $0<\delta\le1/2$.
+In an orthonormal environmental flag basis put
+
+$$
+\begin{gathered}
+Q=\frac{\operatorname{diag}(\delta,1)}{1+\delta},\qquad
+\tau=I_2/2,\qquad P=|L\rangle\langle L|,\\
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+                         \pm t\sqrt\delta&1\end{pmatrix},\qquad
+B=\frac{M_+\oplus M_-}{2(1+\delta)},\qquad
+A=\tfrac12(P\oplus P),\\
+d_{t,\delta}=1+\delta+2\sqrt{\delta(1-t^2)},\qquad
+\kappa_{t,\delta}=t^2/d_{t,\delta}.
+\end{gathered}
+\tag{981.10}
+$$
+
+These are physical states with both actual marginals in (981.1).
+The ordinary return and its full trace error are exactly
+
+$$
+\begin{gathered}
+R=\tfrac12\bigl(|v_+\rangle\langle v_+|
+                    \oplus|v_-\rangle\langle v_-|\bigr),\qquad
+v_\pm=\frac{\sqrt{M_\pm}|L\rangle}{\sqrt\delta}
+=\frac{(\sqrt\delta+\sqrt{1-t^2},\ \pm t)^{\mathsf T}}
+       {\sqrt{d_{t,\delta}}},\\
+\|v_\pm\|=1,\qquad
+\mathfrak e=2\sqrt{\kappa_{t,\delta}},\qquad
+\Delta=\log\delta-\langle L,\log M_+\,L\rangle.
+\end{gathered}
+\tag{981.11}
+$$
+
+Along $\delta=t^4$ and $t\downarrow0$,
+
+$$
+\Delta/t^2\to1,\qquad q_L/\Delta\to0,\qquad
+\mathfrak e^2/\Delta\to4.
+\tag{981.12}
+$$
+
+*Proof.* The determinants $\delta(1-t^2)>0$ make both blocks faithful.
+Their sum is $2\operatorname{diag}(\delta,1)$ and their traces are
+both $1+\delta$. Thus $\operatorname{Tr}_E B=Q$,
+$\operatorname{Tr}_H B=I_2/2$ and $\operatorname{Tr}B=1$ exactly.
+The Petz factors cancel to give the vectors in (981.11);
+the low diagonal entry of $M_\pm$ gives their unit norms.
+Cayley–Hamilton gives
+
+$$
+\sqrt{M_\pm}
+=\frac{M_\pm+\sqrt{\delta(1-t^2)}I_2}{\sqrt{d_{t,\delta}}}.
+\tag{981.13}
+$$
+
+In each flag, $|\langle L,v_\pm\rangle|^2=1-\kappa_{t,\delta}$.
+The pure-state trace formula and direct-sum norm addition give the
+stated $\mathfrak e$. For the entropy, the factors $2(1+\delta)$
+in $B$ cancel against the source and retained normalizations.
+The two signs are unitarily equivalent by a unitary fixing $|L\rangle$,
+which proves the exact loss formula in (981.11).
+
+Let $\lambda_+$ be the larger eigenvalue of $M_+$, let $\lambda_-$
+be the smaller one, and let $w$ be the squared low-coordinate weight
+of its larger-eigenvalue eigenvector. The characteristic equation gives
+
+$$
+\begin{gathered}
+1\le\lambda_+\le1+\delta,\qquad
+\lambda_+-1=\frac{\delta t^2}{\lambda_+-\delta},\qquad
+\lambda_-=\frac{\delta(1-t^2)}{\lambda_+},\\
+w=\frac{\delta t^2}{\delta t^2+(\lambda_+-\delta)^2}
+\le4\delta t^2,\\
+\Delta=-\log(1-t^2)+\log\lambda_+
+             -w\log(\lambda_+/\lambda_-)\\
+\hphantom{\Delta}
+=-\log(1-t^2)+O\bigl(\delta t^2(1+|\log\delta|)\bigr).
+\end{gathered}
+\tag{981.14}
+$$
+
+The error constant is absolute on the stated parameter range:
+$\lambda_+-\delta\ge1/2$ gives
+$0\le\log\lambda_+\le2\delta t^2$, while
+$\log(\lambda_+/\lambda_-)
+=2\log\lambda_+-\log\delta-\log(1-t^2)
+\le C+|\log\delta|$ for an absolute $C$.
+Putting $\delta=t^4$ proves $\Delta/t^2\to1$, hence positive finite
+loss for all sufficiently small $t$. Also $d_{t,t^4}\to1$ and
+$q_L=t^4/(1+t^4)$, proving (981.12).
+At each finite instance, continuity permits a faithful approximation
+$P_\varepsilon=(1-\varepsilon)P+\varepsilon I_2/2$;
+choosing $\varepsilon$ sufficiently small along the sequence preserves
+all three limits and both actual marginals. $\square$
+

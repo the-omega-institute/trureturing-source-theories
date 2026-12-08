@@ -1,0 +1,76 @@
+**Proposition 981.4 (Actual collective reverse decoder separation).**
+On the family (981.10), compare the binary original and retained
+experiments
+
+$$
+\mathsf E_N=(A^{\otimes N},B^{\otimes N}),\qquad
+\mathsf F_N=(P^{\otimes N},Q^{\otimes N}).
+\tag{981.20}
+$$
+
+Use half trace norm for state-simulation error and define
+
+$$
+\delta_{\rm rev}(\mathsf F_N,\mathsf E_N)
+=\inf_{\mathcal D\ {\rm CPTP}}\max_{\theta\in\{0,1\}}
+\tfrac12\|\mathcal D(\sigma_\theta)-\rho_\theta\|_1,
+\tag{981.21}
+$$
+
+where $\rho_0=A^{\otimes N}$, $\rho_1=B^{\otimes N}$ and
+$\sigma_0=P^{\otimes N}$, $\sigma_1=Q^{\otimes N}$.
+Forward deficiency is zero. The optimized reverse deficiency obeys
+
+$$
+0\le\delta_{\rm rev}(\mathsf F_N,\mathsf E_N)\le q_L^N,
+\tag{981.22}
+$$
+
+whereas the exact maximum error of the tensor ordinary Petz decoder is
+
+$$
+\varepsilon_{{\rm Petz},N}
+=\sqrt{1-(1-\kappa_{t,\delta})^N}.
+\tag{981.23}
+$$
+
+Hence along $\delta=t^4$, $t\downarrow0$ and
+$N\Delta\to\ell\in(0,\infty)$, the optimized reverse deficiency tends
+to zero, while the ordinary decoder error tends to
+$\sqrt{1-e^{-\ell}}>0$.
+For every prior $\pi$ and binary zero-one Bayes risks,
+
+$$
+0\le r^*_{\mathsf F_N}(\pi)-r^*_{\mathsf E_N}(\pi)\le q_L^N.
+\tag{981.24}
+$$
+
+*Proof.* Partial trace sends the two original states exactly to their
+retained states. On the retained tensor space let $F=P^{\otimes N}$,
+a projector, and use the single physical measure-and-prepare decoder
+
+$$
+\mathcal D_N(X)=\operatorname{Tr}(FX)A^{\otimes N}
+ +\operatorname{Tr}((I-F)X)B^{\otimes N}.
+\tag{981.25}
+$$
+
+It sends $P^{\otimes N}$ exactly to $A^{\otimes N}$. Since
+$\operatorname{Tr}(FQ^{\otimes N})=q_L^N$, its other output is
+$q_L^NA^{\otimes N}+(1-q_L^N)B^{\otimes N}$. Its maximum error is
+exactly $q_L^N\|A^{\otimes N}-B^{\otimes N}\|_1/2\le q_L^N$.
+Taking an infimum proves (981.22). By contrast the ordinary tensor
+channel fixes the reference label exactly, and (981.17) gives its
+source-label error, proving the equality (981.23).
+Thus (981.22) is an upper bound on the optimized deficiency;
+(981.23) is the exact error of a specified decoder.
+
+Every collective binary POVM on the original tensor space pulls back
+through $\mathcal D_N$ to an actual retained collective POVM.
+Trace-distance contraction bounds the change in each label's outcome
+probabilities by its simulation error, hence the change in prior-weighted
+risk by $q_L^N$, uniformly over priors. Optimizing the POVM and using
+exact forward simulation proves (981.24). Since $q_L^N\le q_L\to0$,
+the experiments are asymptotically equivalent despite the positive
+ordinary-decoder limit. $\square$
+

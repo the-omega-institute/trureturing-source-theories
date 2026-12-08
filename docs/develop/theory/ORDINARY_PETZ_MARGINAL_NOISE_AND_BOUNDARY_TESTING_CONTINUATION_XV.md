@@ -2022,3 +2022,493 @@ An additional exact symbolic check verified the refined coefficient and
 its improvement. The integral, trace and support arguments appear above.
 
 ## 追加锚（本行以下为增补区）
+
+## 981. Sharp four in the two-marginal collapse window and collective decoder separation
+
+This append uses Theory revision
+`4b076e62638806427e76296759b81d5bb6be1a1b`.
+Use natural logarithms, ordinary traces and the full trace norm.
+Both actual marginals are prescribed throughout. The finite estimate
+below uses the row energy of §980 and requires no relative-order band.
+
+**Theorem 981.1 (Finite two-marginal collapse bound).**
+Let $H=\mathbb C^2$, let $E$ be any finite-dimensional environment,
+and let $Q>0$, $P\succeq0$ and $\tau\succeq0$ be densities on their
+respective spaces. Let $B\succeq0$ be a joint density satisfying
+
+$$
+\begin{gathered}
+\operatorname{Tr}_E B=Q,\qquad \operatorname{Tr}_H B=\tau,\\
+A=P\otimes\tau,\qquad D=Q\otimes\tau,\qquad
+R=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,\\
+\Delta=D(A\Vert B)-D(P\Vert Q)<\infty,\qquad
+\mathfrak e=\|R-A\|_1,\\
+0<q_L<q_H,\quad q_L+q_H=1,\qquad
+x=\tfrac12\log(q_H/q_L),\quad \gamma=x/\sinh x,\quad
+p_H=\operatorname{Tr}(P\Pi_H).
+\end{gathered}
+\tag{981.1}
+$$
+
+Here $q_L,q_H$ are the eigenvalues of $Q$, with eigenprojections
+$\Pi_L,\Pi_H$. Set
+
+$$
+\Lambda=\left[
+ \sqrt{\frac{\Delta}{1-\gamma^2}}
+ +\sqrt{\frac{3p_Hq_L}{q_H}}\right]^2.
+\tag{981.2}
+$$
+
+Then $\mathfrak e^2\le\min\{6\Delta,4\Lambda\}$. In particular,
+for $\Delta>0$,
+
+$$
+\frac{\mathfrak e^2}{\Delta}
+\le\min\left\{6,
+4\left[(1-\gamma^2)^{-1/2}
+ +\sqrt{\frac{3p_Hq_L}{q_H\Delta}}\right]^2\right\}.
+\tag{981.3}
+$$
+
+Thus every sequence with $q_L\to0$, $\Delta>0$ and
+$q_L/\Delta\to0$ satisfies
+$\limsup\mathfrak e^2/\Delta\le4$.
+The bound is uniform in environmental dimension and spectrum and in
+source rank. It allows singular $B,\tau$ and arbitrary mixed, complex
+Hermitian, noncommuting $P$. At $\Delta=0$, Theorem 980.1 gives $R=A$.
+
+*Proof.* First restrict to $\operatorname{supp}\tau$ and assume $B>0$
+there. Write $Y=\sqrt B$ in retained low/high blocks and put
+$b=\|Y_{LH}\|_2^2$. Since $B=Y^2$ and both marginals are actual,
+
+$$
+\begin{gathered}
+0\le b\le\operatorname{Tr}B_{LL}=q_L,\qquad
+Y_{HH}^2=B_{HH}-Y_{HL}Y_{LH}\preceq B_{HH}
+=\tau-B_{LL}\preceq\tau,\\
+0\preceq Y_{HH}\preceq\sqrt\tau,\qquad
+\operatorname{Tr}(Y_{HH}\sqrt\tau)
+\ge\operatorname{Tr}Y_{HH}^2=q_H-b.
+\end{gathered}
+\tag{981.4}
+$$
+
+The square-root order follows from operator monotonicity. The trace
+comparison uses positivity of both factors in
+$\operatorname{Tr}[Y_{HH}(\sqrt\tau-Y_{HH})]$ and needs no commutativity.
+With projections tensored by $I_E$, define
+$K=(Y-\sqrt D)\Pi_H$. Its exact norm expansion gives
+
+$$
+\begin{aligned}
+\|K\|_2^2
+ &=2q_H-2\sqrt{q_H}\operatorname{Tr}(Y_{HH}\sqrt\tau)\\
+ &\le2q_H(1-\sqrt{q_H})+2\sqrt{q_H}\,b
+ \le3q_L.
+\end{aligned}
+\tag{981.5}
+$$
+
+Indeed $2q_H/(1+\sqrt{q_H})\le1$ and $\sqrt{q_H}\le1$.
+
+Resolve $P=\sum_\alpha p_\alpha|\psi_\alpha\rangle
+\langle\psi_\alpha|$ and
+$\tau=\sum_l\tau_l|l\rangle\langle l|$ on its support.
+Use the actual amplitudes from (980.3):
+
+$$
+\begin{gathered}
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt B
+ (Q^{-1/2}\psi_\alpha\otimes|l\rangle),\\
+UU^\dagger=A,\quad VV^\dagger=R,\qquad
+\|U\|_2^2=\|V\|_2^2=1,\\
+\|V\|_2^2
+=\operatorname{Tr}[B(Q^{-1/2}PQ^{-1/2}\otimes I_E)]
+=\operatorname{Tr}P=1.
+\end{gathered}
+\tag{981.6}
+$$
+
+Split $C=V-U=C_L+C_H$ by inserting $\Pi_L,\Pi_H$ before the
+square-root displacement. Explicitly,
+
+$$
+(C_i)_{\alpha,l}
+=\sqrt{p_\alpha}(\sqrt B-\sqrt D)
+ (q_i^{-1/2}\Pi_i\psi_\alpha\otimes|l\rangle).
+\tag{981.7}
+$$
+
+Since $\Pi_H$ has rank one, summing over the complete environmental
+basis and all source columns yields
+
+$$
+\|C_H\|_2^2=\frac{p_H}{q_H}\|K\|_2^2
+\le\frac{3p_Hq_L}{q_H}.
+\tag{981.8}
+$$
+
+For each physical row of (980.5)–(980.6), the low-column reading is
+$\sqrt{p_\alpha\tau_l}\,u$ and its exact energy satisfies
+
+$$
+E_{y,\alpha,l}
+\ge |u|^2+|v|^2+2\gamma\operatorname{Re}(\bar u v)
+=|v+\gamma u|^2+(1-\gamma^2)|u|^2.
+\tag{981.9}
+$$
+
+Summing with the same weights $p_\alpha\tau_l$ gives
+$\|C_L\|_2^2\le\Delta/(1-\gamma^2)$. Hence
+$\|C\|_2^2\le\Lambda$. Schatten Hölder and (981.6) give
+$\mathfrak e\le(\|U\|_2+\|V\|_2)\|C\|_2=2\|C\|_2$.
+Combine this with Theorem 980.1 to obtain (981.3).
+No phase or source-purity restriction entered these inequalities.
+
+For singular data, positivity and the second marginal support $B$ on
+$H\otimes\operatorname{supp}\tau$. There replace
+$B$ by $B_\varepsilon=(1-\varepsilon)B+\varepsilon D$.
+Both actual marginals stay $Q,\tau$, and $A$ stays fixed.
+The argument of (980.18) gives
+$0\le\Delta_\varepsilon\le(1-\varepsilon)\Delta$ and
+$\Delta_\varepsilon\to\Delta$. Choose the same environmental and
+source column bases throughout. Square-root continuity then gives
+$V_\varepsilon\to V$ and $(C_i)_\varepsilon\to C_i$, so the
+amplitude and trace bounds pass to the limit. Zero source eigenvalues
+carry zero weight. Finally $q_L\to0$ implies $\gamma\to0$ and
+$q_H\to1$, proving the asserted upper limit. $\square$
+
+**Proposition 981.2 (A normalized two-flag family attains four).**
+Take $E=\mathbb C^2$, $0<t\le1/2$, and initially $0<\delta\le1/2$.
+In an orthonormal environmental flag basis put
+
+$$
+\begin{gathered}
+Q=\frac{\operatorname{diag}(\delta,1)}{1+\delta},\qquad
+\tau=I_2/2,\qquad P=|L\rangle\langle L|,\\
+M_\pm=\begin{pmatrix}\delta&\pm t\sqrt\delta\\
+                         \pm t\sqrt\delta&1\end{pmatrix},\qquad
+B=\frac{M_+\oplus M_-}{2(1+\delta)},\qquad
+A=\tfrac12(P\oplus P),\\
+d_{t,\delta}=1+\delta+2\sqrt{\delta(1-t^2)},\qquad
+\kappa_{t,\delta}=t^2/d_{t,\delta}.
+\end{gathered}
+\tag{981.10}
+$$
+
+These are physical states with both actual marginals in (981.1).
+The ordinary return and its full trace error are exactly
+
+$$
+\begin{gathered}
+R=\tfrac12\bigl(|v_+\rangle\langle v_+|
+                    \oplus|v_-\rangle\langle v_-|\bigr),\qquad
+v_\pm=\frac{\sqrt{M_\pm}|L\rangle}{\sqrt\delta}
+=\frac{(\sqrt\delta+\sqrt{1-t^2},\ \pm t)^{\mathsf T}}
+       {\sqrt{d_{t,\delta}}},\\
+\|v_\pm\|=1,\qquad
+\mathfrak e=2\sqrt{\kappa_{t,\delta}},\qquad
+\Delta=\log\delta-\langle L,\log M_+\,L\rangle.
+\end{gathered}
+\tag{981.11}
+$$
+
+Along $\delta=t^4$ and $t\downarrow0$,
+
+$$
+\Delta/t^2\to1,\qquad q_L/\Delta\to0,\qquad
+\mathfrak e^2/\Delta\to4.
+\tag{981.12}
+$$
+
+*Proof.* The determinants $\delta(1-t^2)>0$ make both blocks faithful.
+Their sum is $2\operatorname{diag}(\delta,1)$ and their traces are
+both $1+\delta$. Thus $\operatorname{Tr}_E B=Q$,
+$\operatorname{Tr}_H B=I_2/2$ and $\operatorname{Tr}B=1$ exactly.
+The Petz factors cancel to give the vectors in (981.11);
+the low diagonal entry of $M_\pm$ gives their unit norms.
+Cayley–Hamilton gives
+
+$$
+\sqrt{M_\pm}
+=\frac{M_\pm+\sqrt{\delta(1-t^2)}I_2}{\sqrt{d_{t,\delta}}}.
+\tag{981.13}
+$$
+
+In each flag, $|\langle L,v_\pm\rangle|^2=1-\kappa_{t,\delta}$.
+The pure-state trace formula and direct-sum norm addition give the
+stated $\mathfrak e$. For the entropy, the factors $2(1+\delta)$
+in $B$ cancel against the source and retained normalizations.
+The two signs are unitarily equivalent by a unitary fixing $|L\rangle$,
+which proves the exact loss formula in (981.11).
+
+Let $\lambda_+$ be the larger eigenvalue of $M_+$, let $\lambda_-$
+be the smaller one, and let $w$ be the squared low-coordinate weight
+of its larger-eigenvalue eigenvector. The characteristic equation gives
+
+$$
+\begin{gathered}
+1\le\lambda_+\le1+\delta,\qquad
+\lambda_+-1=\frac{\delta t^2}{\lambda_+-\delta},\qquad
+\lambda_-=\frac{\delta(1-t^2)}{\lambda_+},\\
+w=\frac{\delta t^2}{\delta t^2+(\lambda_+-\delta)^2}
+\le4\delta t^2,\\
+\Delta=-\log(1-t^2)+\log\lambda_+
+             -w\log(\lambda_+/\lambda_-)\\
+\hphantom{\Delta}
+=-\log(1-t^2)+O\bigl(\delta t^2(1+|\log\delta|)\bigr).
+\end{gathered}
+\tag{981.14}
+$$
+
+The error constant is absolute on the stated parameter range:
+$\lambda_+-\delta\ge1/2$ gives
+$0\le\log\lambda_+\le2\delta t^2$, while
+$\log(\lambda_+/\lambda_-)
+=2\log\lambda_+-\log\delta-\log(1-t^2)
+\le C+|\log\delta|$ for an absolute $C$.
+Putting $\delta=t^4$ proves $\Delta/t^2\to1$, hence positive finite
+loss for all sufficiently small $t$. Also $d_{t,t^4}\to1$ and
+$q_L=t^4/(1+t^4)$, proving (981.12).
+At each finite instance, continuity permits a faithful approximation
+$P_\varepsilon=(1-\varepsilon)P+\varepsilon I_2/2$;
+choosing $\varepsilon$ sufficiently small along the sequence preserves
+all three limits and both actual marginals. $\square$
+
+**Theorem 981.3 (Sharp tensor modulus for ordinary return).**
+Under Theorem 981.1, every positive integer $N$ satisfies
+
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1
+\le2\sqrt{1-(1-\Lambda/2)_+^{\,2N}},
+\qquad (s)_+=\max\{s,0\}.
+\tag{981.15}
+$$
+
+If $0<\Delta\to0$, $q_L=o(\Delta)$ and $N\Delta\to\ell\in[0,\infty)$,
+then
+
+$$
+\limsup\|A^{\otimes N}-R^{\otimes N}\|_1
+\le2\sqrt{1-e^{-\ell}}.
+\tag{981.16}
+$$
+
+The family (981.10) with $\delta=t^4$ attains this limit. In fact its
+ordinary-return error is exactly
+
+$$
+\|A^{\otimes N}-R^{\otimes N}\|_1
+=2\sqrt{1-(1-\kappa_{t,\delta})^N}.
+\tag{981.17}
+$$
+
+*Proof.* Vectorize the normalized amplitudes $U,V$ of (981.6).
+They purify $A,R$ and have overlap $z=\operatorname{Tr}(U^\dagger V)$.
+The actual displacement satisfies
+
+$$
+\operatorname{Re}z=1-\tfrac12\|V-U\|_2^2
+\ge1-\Lambda/2,\qquad |z|\ge(1-\Lambda/2)_+.
+\tag{981.18}
+$$
+
+Tensor the purifications, apply the pure-state trace formula with
+$|z|^{2N}$, and contract by partial trace. This proves (981.15),
+including complex overlaps and singular physical states.
+Moreover
+
+$$
+\Lambda/\Delta
+=\left[(1-\gamma^2)^{-1/2}
+ +\sqrt{3p_Hq_L/(q_H\Delta)}\right]^2\longrightarrow1.
+\tag{981.19}
+$$
+
+This convergence is uniform over variable $P,\tau,E$ because $p_H\le1$.
+Thus $(1-\Lambda/2)^{2N}\to e^{-\ell}$, proving (981.16).
+For (981.10), each flag string has the same weight $2^{-N}$ in
+$A^{\otimes N}$ and $R^{\otimes N}$. Its two unit vectors have squared
+overlap $(1-\kappa_{t,\delta})^N$. Summing their pure-state trace norms
+proves (981.17). With $\delta=t^4$, (981.12) gives
+$\kappa_{t,t^4}/\Delta\to1$, so (981.17) attains (981.16).
+
+For common $B,Q,\tau$ and any family of source densities $P_\theta$,
+the physical channel
+$\mathcal R(X)=\sqrt B(Q^{-1/2}XQ^{-1/2}\otimes I_E)\sqrt B$
+is one CPTP decoder, independent of $\theta$.
+Its tensor power sends $P_\theta^{\otimes N}$ to
+$R_\theta^{\otimes N}$, while $\mathcal R^{\otimes N}(Q^{\otimes N})
+=B^{\otimes N}$. Taking the supremum of (981.15) over source labels
+bounds its uniform simulation error. Partial trace gives exact forward
+simulation. $\square$
+
+**Proposition 981.4 (Actual collective reverse decoder separation).**
+On the family (981.10), compare the binary original and retained
+experiments
+
+$$
+\mathsf E_N=(A^{\otimes N},B^{\otimes N}),\qquad
+\mathsf F_N=(P^{\otimes N},Q^{\otimes N}).
+\tag{981.20}
+$$
+
+Use half trace norm for state-simulation error and define
+
+$$
+\delta_{\rm rev}(\mathsf F_N,\mathsf E_N)
+=\inf_{\mathcal D\ {\rm CPTP}}\max_{\theta\in\{0,1\}}
+\tfrac12\|\mathcal D(\sigma_\theta)-\rho_\theta\|_1,
+\tag{981.21}
+$$
+
+where $\rho_0=A^{\otimes N}$, $\rho_1=B^{\otimes N}$ and
+$\sigma_0=P^{\otimes N}$, $\sigma_1=Q^{\otimes N}$.
+Forward deficiency is zero. The optimized reverse deficiency obeys
+
+$$
+0\le\delta_{\rm rev}(\mathsf F_N,\mathsf E_N)\le q_L^N,
+\tag{981.22}
+$$
+
+whereas the exact maximum error of the tensor ordinary Petz decoder is
+
+$$
+\varepsilon_{{\rm Petz},N}
+=\sqrt{1-(1-\kappa_{t,\delta})^N}.
+\tag{981.23}
+$$
+
+Hence along $\delta=t^4$, $t\downarrow0$ and
+$N\Delta\to\ell\in(0,\infty)$, the optimized reverse deficiency tends
+to zero, while the ordinary decoder error tends to
+$\sqrt{1-e^{-\ell}}>0$.
+For every prior $\pi$ and binary zero-one Bayes risks,
+
+$$
+0\le r^*_{\mathsf F_N}(\pi)-r^*_{\mathsf E_N}(\pi)\le q_L^N.
+\tag{981.24}
+$$
+
+*Proof.* Partial trace sends the two original states exactly to their
+retained states. On the retained tensor space let $F=P^{\otimes N}$,
+a projector, and use the single physical measure-and-prepare decoder
+
+$$
+\mathcal D_N(X)=\operatorname{Tr}(FX)A^{\otimes N}
+ +\operatorname{Tr}((I-F)X)B^{\otimes N}.
+\tag{981.25}
+$$
+
+It sends $P^{\otimes N}$ exactly to $A^{\otimes N}$. Since
+$\operatorname{Tr}(FQ^{\otimes N})=q_L^N$, its other output is
+$q_L^NA^{\otimes N}+(1-q_L^N)B^{\otimes N}$. Its maximum error is
+exactly $q_L^N\|A^{\otimes N}-B^{\otimes N}\|_1/2\le q_L^N$.
+Taking an infimum proves (981.22). By contrast the ordinary tensor
+channel fixes the reference label exactly, and (981.17) gives its
+source-label error, proving the equality (981.23).
+Thus (981.22) is an upper bound on the optimized deficiency;
+(981.23) is the exact error of a specified decoder.
+
+Every collective binary POVM on the original tensor space pulls back
+through $\mathcal D_N$ to an actual retained collective POVM.
+Trace-distance contraction bounds the change in each label's outcome
+probabilities by its simulation error, hence the change in prior-weighted
+risk by $q_L^N$, uniformly over priors. Optimizing the POVM and using
+exact forward simulation proves (981.24). Since $q_L^N\le q_L\to0$,
+the experiments are asymptotically equivalent despite the positive
+ordinary-decoder limit. $\square$
+
+**Theorem 981.5 (Sharp optimized reverse deficiency and Bayes gap).**
+For the flagged family of Proposition 981.2 take $delta=t^4$,
+$tdownarrow0$ and $NDelta	oellin(0,infty)$. Use half trace norm
+as state-simulation error. Let $arepsilon_N$ be the optimal reverse
+deficiency for the two experiments $(P^{otimes N},Q^{otimes N})$ and
+$(A^{otimes N},B^{otimes N})$. Let $g_N$ be the supremum over priors
+of the difference between their optimal binary testing errors, in the
+same order. Then, with $lambda=q_L^N$,
+
+$$
+ arepsilon_Nsim lambda(1-e^{-ell}),qquad
+ g_Nsim lambda(1-e^{-ell}).
+$$
+
+*Proof.* A controlled retained sign flip on the environment flags makes
+both targets products with the same uniform flag. Let the remaining
+target densities be $a=|L^{otimes N}
+anglelangle L^{otimes N}|$
+and $b=[M_+/(1+delta)]^{otimes N}$. Appending and discarding the
+common flag preserve reverse deficiency and testing errors. The
+retained inputs commute. Their probabilities on the all-low event
+are $1$ and $lambda$. Any channel on these inputs has effective
+outputs $sigma_0$ on the source label and
+$lambdasigma_0+(1-lambda)sigma_1$ on the reference label.
+Measuring the all-low event and preparing the densities realizes every
+such pair.
+
+Put $D=b-lambda a$ and $mu=operatorname{Tr}D_-$. A channel with
+worst error $arepsilon$ has
+$|D-(1-lambda)sigma_1|_1le2(1+lambda)arepsilon$.
+Since $|D|_1=1-lambda+2mu$, it follows that
+$arepsilongemu/(1+lambda)$. Choosing
+$sigma_0=a$ and $sigma_1=D_+/(1-lambda+mu)$ gives reference error
+exactly $mu$, by orthogonality of $D_+$ and $D_-$. This decoder also
+bounds the testing gap by $mu$ for every prior. At prior
+$lambda/(1+lambda)$ on the source, the retained and full
+Helstrom formulas give the gap $mu/(1+lambda)$, since the
+retained signed difference $Q^{otimes N}-lambda P^{otimes N}$
+is positive and has trace $1-lambda$. Thus both $arepsilon_N$
+and $g_N$ lie in $[mu/(1+lambda),mu]$.
+
+For $t>0$, $D$ has a single negative eigenvalue $-mu$. Indeed
+the one-copy inverse low diagonal entry is $[q_L(1-t^2)]^{-1}$.
+Thus $lambdalangle L^{otimes N},b^{-1}L^{otimes N}
+angle
+=(1-t^2)^{-N}>1$. Conjugation by $b^{-1/2}$ gives a rank-one
+negative perturbation of the identity with one negative eigenvalue,
+so Sylvester inertia gives the asserted count for $D$.
+Its eigenvector equation gives
+
+$$
+ 1=lambdalangle L^{otimes N},(b+mu I)^{-1}L^{otimes N}
+angle .
+$$
+
+Let $lambda_+$ be the high eigenvalue of $M_+$ and $w$ its weight
+on $L$. The smallest eigenvalue of $b$, divided by $lambda$, is
+$d_N=[(1-t^2)/lambda_+]^N$, with weight $m_N=(1-w)^N$ on $L^{otimes N}$.
+Writing $x=mu/lambda$ in the last display gives
+$m_N/(d_N+x)le1le1/(d_N+x)$. Hence
+$m_N-d_Nle xle1-d_N$. Proposition 981.2 gives
+$d_N	o e^{-ell}$ and $1-m_Nle Nwle4Ndelta t^2	o0$.
+As $lambda	o0$, the bounds yield both claimed limits. $square$
+
+*Connections, scope and provenance.* Theorem 981.1 adds a finite collapse
+estimate to the directional coefficient four and relative-band transfer
+of [XIV §974](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md#974-the-all-source-weighted-certificate-at-arbitrary-mismatched-ratios).
+The coefficient-six family in
+[XIII Proposition 944.6](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#944-a-sharp-two-pole-row-theorem-and-finite-loss-ordinary-petz-recovery)
+has a varying environmental marginal: its flag weights are
+$(1+\delta\pm t)/(2(1+\delta))$. The family (981.10) keeps the
+off-diagonal flag coupling, removes the diagonal flag defect and uses
+the low eigenstate as source.
+The new bound excludes approaching six with both actual marginals
+when $q_L\to0$ and $q_L=o(\Delta)$. It leaves the region
+$\Delta=O(q_L)$ and the unrestricted finite two-marginal optimum open.
+All upper statements retain the physical product-source model;
+tensor sharpness concerns the fixed ordinary decoder.
+
+The supplied notes `petz-both-marginal-large-loss-collapse-proof.txt`
+and `petz-both-marginal-collective-transfer-proof.txt` provide,
+respectively, the finite collapse proof and flagged example, and the
+tensor transfer and optimal-deficiency asymptotics. Their SHA-256 hashes
+are `c89e65354231bd524e3113960f32ca5f7af3833531d628828d0678c0796eecc2`
+and `47bb445dd576677cc3922d8919b5fdad2482dca0f958c2cf4451f1938ab4b7e5`.
+This section checks and transcribes those proofs using the exact
+amplitudes, row energy and support regularization of §980.
+The arguments use the exact amplitudes and the finite physical states. The collective spectral calculation was checked independently.
+
+## 追加锚（本行以下为增补区）
