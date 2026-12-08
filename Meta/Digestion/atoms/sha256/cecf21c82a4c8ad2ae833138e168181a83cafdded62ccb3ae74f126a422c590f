@@ -1,0 +1,4 @@
+## 85. Weighted physical Fourier ridge tests with squared amplitude tails
+
+This section extends §84 at Theory commit [`2a7dc0efbbdac101344b051f97e7da7bd1f851d3`][85-pin]. It constructs a real collective effect on the original preparation and gives a sufficient, explicitly weighted criterion for attaining the pair exponent. It does not establish that criterion for general fixed priors or settle (84.28). Existing statements retain their hypotheses.
+

@@ -2600,3 +2600,261 @@ The originating proof and this exposition were prepared sequentially by Codex wo
 [84-mont-doi]: https://doi.org/10.1007/s00220-007-0221-7
 
 ## 追加锚（本行以下为增补区）
+
+## 85. Weighted physical Fourier ridge tests with squared amplitude tails
+
+This section extends §84 at Theory commit [`2a7dc0efbbdac101344b051f97e7da7bd1f851d3`][85-pin]. It constructs a real collective effect on the original preparation and gives a sufficient, explicitly weighted criterion for attaining the pair exponent. It does not establish that criterion for general fixed priors or settle (84.28). Existing statements retain their hypotheses.
+
+### 85.1. Physical Fourier columns with the original prior weights
+
+Retain (84.1)–(84.3): $\delta_0=0$, $\delta_1=h\in(0,1]$, both physical orientations, and the merged alternative circle at $h=1$. The tensors are $\sqrt{M_{ij}}\,|i\rangle\langle j|$ with column transitions; the length-one injectivity and parent-gap lower bound $41/81$ remain the inputs of [base §1][85-base]. Every true block length is positive, $T=\sum_b\ell_b$, and one frame is shared throughout the true supply. Let $\nu_{i,o}$ be the restriction of the original class-$i$ prior to component $o$, with mass $w_{i,o}$ and $\sum_o w_{i,o}=1$. Atoms, singular measures and zero component masses are allowed. In the original endpoint sector $z=((i_b,j_b))_b$,
+
+$$
+\begin{aligned}
+v_{i,o,z}(t)[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}
+\sqrt{M_{\delta_i,o}(t)_{x_kx_{k-1}}},\\
+\|v_{i,o,z}(t)\|^2&=3^{-B}\prod_b
+\bigl(M_{\delta_i,o}(t)^{\ell_b}\bigr)_{i_bj_b},\\
+A_i&=\bigoplus_z\sum_o\int v_{i,o,z}(t)v_{i,o,z}(t)^{\mathsf T}\,d\nu_{i,o}(t).
+\end{aligned}
+\tag{85.1}
+$$
+
+Thus $\operatorname{Tr}A_i=1$. No bridge or endpoint sector is normalized. For integers $n_i\ge0$, define the physical vector coefficients and their partial sums by
+
+$$
+\widehat v_{i,o,z,k}=\frac1\pi\int_0^\pi v_{i,o,z}(t)e^{-2ikt}\,dt,
+\qquad
+w_{i,o,z}(t)=\sum_{|k|\le n_i}\widehat v_{i,o,z,k}e^{2ikt},
+\qquad
+\varepsilon_i^2=\sum_{o,z}\int\|v_{i,o,z}(t)-w_{i,o,z}(t)\|^2\,d\nu_{i,o}(t).
+\tag{85.2}
+$$
+
+The vectors $w(t)$ are real for real $t$. Set $\kappa_i=r^2(1+\delta_i)^2\sinh(2)^2/(2a)$, as in Theorem 84.1.
+
+**Lemma 85.1 (Squared physical amplitude tails).** For every $0<y\le1$ and every allowed Borel prior,
+
+$$
+\varepsilon_i^2\le
+\frac{4\exp\{\kappa_iTy^2-4(n_i+1)y\}}{(1-e^{-2y})^2}.
+\tag{85.3}
+$$
+
+If each positive-mass component has uniform angular measure, with its original mass, then Parseval gives the exact identity and sharper bound
+
+$$
+\varepsilon_i^2
+=\sum_o w_{i,o}\sum_{|k|>n_i}\sum_z\|\widehat v_{i,o,z,k}\|^2
+\le\frac{2\exp\{\kappa_iTy^2-4(n_i+1)y\}}{1-e^{-4y}}.
+\tag{85.4}
+$$
+
+Both bounds are uniform in the number and lengths of true blocks, without an endpoint-count factor.
+
+**Proof.** Apply (84.4) to $V_{i,o}(t)=\bigoplus_zv_{i,o,z}(t)$, whose holomorphic norm is at most $e^{\kappa_iTy^2/2}$. For $k>0$ shift its coefficient contour downward, and for $k<0$ upward. The period-$\pi$ holomorphic roots checked in Theorem 84.1 give
+
+$$
+\sum_z\|\widehat v_{i,o,z,k}\|^2
+\le e^{\kappa_iTy^2-4|k|y}.
+$$
+
+The triangle inequality and two geometric tails bound the uniform remainder norm by $2e^{\kappa_iTy^2/2-2(n_i+1)y}/(1-e^{-2y})$. Integrate its square against each original subprobability measure and sum their masses to obtain (85.3). For uniform angular measures use Parseval before summing the geometric tails, obtaining (85.4). $\square$
+
+Use the real orthonormal trigonometric vector
+
+$$
+c_n(t)=(1,\sqrt2\cos2t,\sqrt2\sin2t,\ldots,
+\sqrt2\cos2nt,\sqrt2\sin2nt)^{\mathsf T}.
+$$
+
+Let $V_{i,o,z}$ have columns $\widehat v_0$, $\sqrt2\operatorname{Re}\widehat v_k$, $-\sqrt2\operatorname{Im}\widehat v_k$ for $1\le k\le n_i$, so $w_{i,o,z}=V_{i,o,z}c_{n_i}$. Concatenate these matrices over $o$ to form $V_{i,z}$, and put
+
+$$
+S_i=\bigoplus_o\int c_{n_i}(t)c_{n_i}(t)^{\mathsf T}\,d\nu_{i,o}(t),
+\qquad L_iL_i^{\mathsf T}=S_i,\qquad Q_{i,z}=V_{i,z}L_i.
+\tag{85.5}
+$$
+
+Any real factor is allowed, including a rectangular factor deleting exact zero eigenvalues. No inverse moment matrix is needed. Exactly,
+
+$$
+A_i^{(n)}:=\bigoplus_zQ_{i,z}Q_{i,z}^{\mathsf T}
+=\bigoplus_z\sum_o\int w_{i,o,z}(t)w_{i,o,z}(t)^{\mathsf T}\,d\nu_{i,o}(t).
+\tag{85.6}
+$$
+
+For component-Haar priors $S_i=\bigoplus_o w_{i,o}I$, retaining the orientation masses $1/2$ before merging. The physical cross kernel is exactly
+
+$$
+\langle v_{0,o,z}(t),v_{1,o',z}(u)\rangle
+=3^{-B}\prod_b
+\bigl(G(M_{0,o}(t),M_{h,o'}(u))^{\ell_b}\bigr)_{i_bj_b},
+\qquad G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{85.7}
+$$
+
+Integrating this kernel against the real Fourier basis, and multiplying by $L_0^{\mathsf T},L_1$, gives $Q_{0,z}^{\mathsf T}Q_{1,z}$; the same-class kernel gives $Q_{i,z}^{\mathsf T}Q_{i,z}$. These are weighted physical integrals with their endpoint masses.
+
+### 85.2. A weighted ridge certificate and an actual collective effect
+
+Choose in each nonempty sector a positive diagonal ridge $R_z=\operatorname{diag}(\eta_{z,k})$ on the columns of $Q_{0,z}$. Define
+
+$$
+\begin{gathered}
+G_z=Q_{0,z}^{\mathsf T}Q_{0,z},\qquad
+Z_z=Q_{0,z}^{\mathsf T}Q_{1,z},\qquad H_z=G_z+R_z,\\
+d_{z,k}=(G_z)_{kk}+\eta_{z,k},\qquad D_z=\operatorname{diag}(d_{z,k}),\\
+\rho_z=\max_k\sum_{l\ne k}
+\frac{|(G_z)_{kl}|a_{z,l}}{a_{z,k}\sqrt{d_{z,k}d_{z,l}}},
+\qquad a_{z,k}>0,\\
+U=\sum_{z,k}\min\{(G_z)_{kk},\eta_{z,k}\},\qquad
+X=\sum_z\frac1{1-\rho_z}\sum_{k,l}\frac{|(Z_z)_{kl}|^2}{d_{z,k}}.
+\end{gathered}
+\tag{85.8}
+$$
+
+**Theorem 85.2 (Weighted physical Fourier ridge test).** Suppose $\rho_z<1$ in every nonempty sector. On the original supplied-edge Hilbert space define
+
+$$
+\mathsf P_z=Q_{0,z}H_z^{-1}Q_{0,z}^{\mathsf T},\qquad
+\mathsf P=\bigoplus_z\mathsf P_z,
+\tag{85.9}
+$$
+
+with $\mathsf P=0$ on unused subspaces and empty sectors. Then $\{\mathsf P,I-\mathsf P\}$ is a real binary POVM, with $\mathsf P$ deciding the null. Let
+
+$$
+\begin{aligned}
+b_0&=\sum_z\operatorname{Tr}(G_z-G_zH_z^{-1}G_z),& b_0&\le U,\\
+t_1&=\sum_z\operatorname{Tr}(Z_z^{\mathsf T}H_z^{-1}Z_z),& t_1&\le X.
+\end{aligned}
+\tag{85.10}
+$$
+
+These are the exact errors evaluated on the auxiliary operators (85.6). The actual errors on (85.1) obey
+
+$$
+\begin{aligned}
+\alpha(\mathsf P):=\operatorname{Tr}A_0(I-\mathsf P)
+&\le(\sqrt{b_0}+\varepsilon_0)^2
+\le(\sqrt U+\varepsilon_0)^2,\\
+\beta(\mathsf P):=\operatorname{Tr}A_1\mathsf P
+&\le(\sqrt{t_1}+\varepsilon_1)^2
+\le(\sqrt X+\varepsilon_1)^2.
+\end{aligned}
+\tag{85.11}
+$$
+
+In particular, setting $\mathcal D=(\sqrt U+\varepsilon_0)^2+(\sqrt X+\varepsilon_1)^2$, the original quantities (84.3), for every common $q>0$, satisfy
+
+$$
+K_{A_0,A_1}\le\mathcal D,\qquad
+F_{A_0,A_1}(q)\le\frac q4\mathcal D,\qquad
+\sum_{\substack{z,i,j:\lambda_{z,i}+\mu_{z,j}\le q}}
+\lambda_{z,i}\mu_{z,j}|\langle a_{z,i},c_{z,j}\rangle|^2
+\le q\mathcal D.
+\tag{85.12}
+$$
+
+**Proof.** Since $H_z>0$ and $H_z\ge Q_{0,z}^{\mathsf T}Q_{0,z}$, the matrix $Q_{0,z}H_z^{-1/2}$ is a contraction. Therefore $0\le\mathsf P_z\le I$. Its entries are real and the complement completes a physical binary measurement. Cyclicity of trace proves the auxiliary error identities (85.10). The positive matrix
+
+$$
+B_z=G_z-G_zH_z^{-1}G_z
+=R_z-R_zH_z^{-1}R_z
+$$
+
+satisfies $0\le B_z\le G_z$ and $B_z\le R_z$. Each diagonal entry is consequently at most $\min\{(G_z)_{kk},\eta_{z,k}\}$, proving $b_0\le U$ without an unregularized Gram inverse.
+
+For the Schur estimate let $E_z=D_z^{-1/2}(G_z-\operatorname{diag}G_z)D_z^{-1/2}$. Its entrywise absolute value $J_z$ is symmetric and $\sum_l(J_z)_{kl}a_{z,l}\le\rho_z a_{z,k}$. The inequality
+
+$$
+2|x_k||x_l|\le\frac{a_{z,l}}{a_{z,k}}|x_k|^2
++\frac{a_{z,k}}{a_{z,l}}|x_l|^2
+$$
+
+and symmetry give $|x^{\mathsf T}E_zx|\le\rho_z\|x\|^2$. Thus
+
+$$
+H_z\ge(1-\rho_z)D_z,\qquad
+H_z^{-1}\le(1-\rho_z)^{-1}D_z^{-1},
+$$
+
+which gives $t_1\le X$. Finally use the triangle inequality in the Hilbert direct integral over $(o,t,z)$ with the original measures. Applying $(I-\mathsf P_z)^{1/2}$ to $v=w+(v-w)$ gives $\sqrt\alpha\le\sqrt{b_0}+\varepsilon_0$; applying $\mathsf P_z^{1/2}$ gives $\sqrt\beta\le\sqrt{t_1}+\varepsilon_1$. Both operators are contractions. This proves the squared remainder bounds (85.11) directly on the actual preparation, without a trace-approximation loss. The any-effect lower bound of [base Proposition 14.1][85-base] gives $K\le\alpha+\beta$; use (84.24) for $F$. For the last sum, each retained term with $x=\lambda+\mu\le q$ is at most $q$ times its contribution divided by $x$. $\square$
+
+A finite certificate always exists, without implying a small $U$ or $X$. Delete exact zero columns of $Q_{0,z}$, whose cross rows vanish; on remaining columns choose $\eta_{z,k}=\sum_{l\ne k}|(G_z)_{kl}|+(G_z)_{kk}$ and $a_{z,k}=\sqrt{d_{z,k}}$. Then $\rho_z=\max_k\sum_{l\ne k}|(G_z)_{kl}|/d_{z,k}<1$. Large ridges on a selected set $J$ have the useful budget
+
+$$
+U\le\sum_{(z,k)\in J}(G_z)_{kk}
++\sum_{(z,k)\notin J}\eta_{z,k}.
+\tag{85.13}
+$$
+
+For Haar priors choose the Fourier factor $L_i=\bigoplus_o\sqrt{w_{i,o}}I$. If $J$ comprises frequencies $|k|>m$ within the cutoff, its first sum is bounded by (85.4) with cutoff $m$. Thus weak high-frequency columns are charged at their actual weights, already summed over all endpoints. This observation does not control the cross quantity $X$.
+
+### 85.3. Sufficient asymptotic criterion and the unresolved quantifiers
+
+**Corollary 85.3 (Conditional pair-exponent attainment).** Fix $h\in(0,1]$, fixed independent allowed Borel priors, and any true-supply sequence with $B=o(T)$. If the choices in (85.5) and (85.8) satisfy
+
+$$
+\varepsilon_0^2,\ \varepsilon_1^2,\ U,\ X
+\le e^{-ET+o(T)},\qquad E=E_{\rm pair}(h),
+\tag{85.14}
+$$
+
+then the actual test (85.9) has equal-weight Bayes error at most $e^{-ET+o(T)}$, and
+
+$$
+F_{A_0,A_1}(e^{-sT})\le e^{-(E+s)T+o(T)}
+\qquad(s\ge0),
+\tag{85.15}
+$$
+
+with a remainder independent of $s$.
+
+**Proof.** Equations (85.11)–(85.12) give both conclusions; the fixed number of summed terms costs only $O(1)$ in the logarithm. $\square$
+
+For any fixed $\gamma>0$, either tail bound supplies $\varepsilon_i^2\le e^{-\gamma T+O(1)}$ if, eventually with fixed positive slack,
+
+$$
+\frac{n_i+1}{T}>
+\min_{0<y\le1}\frac{\gamma+\kappa_i y^2}{4y}
+=\begin{cases}
+\frac12\sqrt{\kappa_i\gamma},&\gamma\le\kappa_i,\\
+(\gamma+\kappa_i)/4,&\gamma\ge\kappa_i.
+\end{cases}
+\tag{85.16}
+$$
+
+Thus $\gamma=E$ ensures the amplitude conditions in (85.14). The ridge budget $U$ and weighted physical cross sum $X$, including every $(1-\rho_z)^{-1}$ penalty, remain to be controlled. The amplitude cutoff (85.16) is not a claim about the node count needed for trace-accurate positive quadrature in Theorem 84.2.
+
+For both full physical Haar priors, if (85.14) is established, the Loewner comparison in base §14 transfers the same effect's errors to worst conditional error at most $C_h(T+1)\mathcal D$. Conversely (84.26), $K\ge\operatorname{Tr}(A_0A_1)/2$, and $R_{\rm Bayes}^*\ge K/2$ give the matching lower exponent $E$ when $B=o(T)$. Hence exact Haar Bayes and full-family minimax exponent $E$ would follow conditionally; no such general equality is proved here.
+
+In particular, (85.14) has not been established for **every** prescribed fixed $h\in(0,1]$, **every** pair of fixed independent allowed Borel priors, and **every** positive-length true-supply sequence with $B=o(T)$. The universal band (84.28), for every $0<s<E_{\rm pair}(h)$ with its required uniform remainder and physical attainment, remains unresolved, including general fixed full Haar. A sequence-specific certificate yields only its corresponding remainder; stronger uniformity requires uniform bounds in (85.14). Singular fixed priors need not have a density lower bound. The finite theorem also allows moving priors and positive-density block counts, but supplies no universal asymptotic conclusion for them. No counterexample or harmful weighted common mode has been produced. The genuinely weighted linear-rank obstruction of Theorem 84.3 and Corollary 84.5, and the full node-Gram obstruction of Theorem 84.6, retain their force; they do not estimate $X$. Small rank, linear-size quadrature, or entrywise pair overlaps alone do not establish (85.14).
+
+### 85.4. Exact sources, attribution and verification scope
+
+This exposition independently checks and condenses the 9 December 2026 proof *Weighted regularized Schur certificates for the original stationary MPS*, research-workspace path `mps/runner/6b185642b1cebb2996199151/attempt-1/proof.txt`, SHA-256 `6f41322b6514b90ea8d5750873025185b00aa71dbc474069d4d1d835e405d1d0`. The tail lemma reuses Theorem 84.1; the ridge budget, Schur bound and squared amplitude transfer are elementary derivations relative to the pinned physical definitions, classified as `repo-derived`. No worldwide novelty claim is made.
+
+| Source | Exact use and boundary |
+| --- | --- |
+| [Theory base][85-base], §§1, 13–15, 45–47 and 60; [Continuation I][85-cont], (83.2)–(83.4), Proposition 83.5, Theorems 84.1, 84.3 and 84.6, (84.24)–(84.28), all at `2a7dc0efbbdac101344b051f97e7da7bd1f851d3` | Original tensors, gap input, true supplies, endpoint weights, exact kernels and original spectral denominators; the any-effect inequality and Haar Loewner comparison apply to the new effect. These inputs do not prove (85.14). |
+| Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner, *On the error exponents of binary state discrimination with composite hypotheses*, [arXiv:2011.04645v2, Theorem IV.15 and proof][85-msw], DOI:10.1109/TIT.2021.3125683 | `literature-attested`: fixed finite pure-state collections in the tensor-power setting. Their within-class Gram converges to the identity, with least eigenvalue eventually above $1/2$. This is not a uniform conditioning theorem for growing physical Fourier or quadrature systems. |
+| Ke Li, *Discriminating quantum states: the multiple Chernoff distance*, [arXiv:1508.06624v2, Theorem 2, equation (4)][85-li], DOI:10.1214/16-AOS1436 | `literature-attested`: a finite-matrix discrimination bound by spectral overlaps weighted with $\min(\lambda,\mu)$; its prefactor is less than $10(R-1)^2T_{\rm eig}^2$, where $T_{\rm eig}$ counts distinct eigenspaces, not supplied edges. It does not estimate $X$; its achievability theorem is not used in the proof above. |
+| [Main library `StationaryGramRank.lean`][85-rank], `D5.S3.Quantum.Algebra.StationaryGramRank.stationary_gram_rank_lower_bound`, at `1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7`; [ConditionalBornFisher Blueprint][85-born], Theorem 1.17, `conditional_fisher_stationary_remainder`, at the same pin | Neighboring library sources directly checked: respectively a finite-box occupation-recurrence rank theorem and a two-state conditional Born/Fisher boundary decomposition. Neither is an imported proof of the present continuous stationary-MPS weighted estimate. |
+| [Pinned known-null weighted-band proof][85-known] | A different known-null singleton/long-block experiment and row-sum majorant; it does not furnish the two-unknown-prior estimate (85.14). |
+
+The primary originals were read from the shared archived arXiv HTML (MSW) and original TeX (Li, label `thm:one-shot-achi`), without new downloads or an exhaustive literature search. The originating finite checker reports 60 physical cases and 39,480 floating-point checks, with largest positive residual $2.70\times10^{-15}$; these are corroboration, not exact integration or evidence of asymptotic separation. This publication check separately verifies the formulas and source scopes. All-$T$ claims rest on the proofs above. No angle-shift unitary covariance, query oracle, count pinching or frame resampling is assumed.
+
+The originating proof and this exposition were prepared sequentially by Codex workers, with independent mathematical and pinned-source checking in this publication pass; no external reviewer or Pro participation is claimed. The writing context is the local `theory-volume-template` skill and `APPEND.md`, pinned blobs `5b5d7b02ae0065c773c58d8dc74e3e038002e88e` and `9a01d6cc526aa46e1fb8c01050ccd02049d08049`. The Theory base and continuation were checked against exact pinned blobs `2e0f0df8a056cc830d4134b79f863ba555f81efd` and `6a04db250f13c2c49cd602778a5323eef743f9d7`. This worker writes only its durable append and completion evidence; no repository edit, ingestion, build, checkout, external comment, Lean/kernel verification or official acceptance is claimed. No worktree or download scratch was created.
+
+[85-pin]: https://github.com/the-omega-institute/trureturing-source-theories/tree/2a7dc0efbbdac101344b051f97e7da7bd1f851d3
+[85-base]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2a7dc0efbbdac101344b051f97e7da7bd1f851d3/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+[85-cont]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2a7dc0efbbdac101344b051f97e7da7bd1f851d3/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md
+[85-msw]: https://arxiv.org/html/2011.04645v2
+[85-li]: https://arxiv.org/html/1508.06624v2
+[85-rank]: https://github.com/the-omega-institute/trureturing/blob/1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7/D5/S3/Quantum/Algebra/StationaryGramRank.lean
+[85-born]: https://github.com/the-omega-institute/trureturing/blob/1f2bd0d0c5f0ac9b3bdff0ddc54c5ba1b625cfc7/Blueprint/D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.md
+[85-known]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2a7dc0efbbdac101344b051f97e7da7bd1f851d3/docs/develop/mps-null-weighted-spectral-bands-20261204/proof.txt
+
+## 追加锚（本行以下为增补区）

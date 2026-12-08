@@ -1,0 +1,18 @@
+### 85.2. A weighted ridge certificate and an actual collective effect
+
+Choose in each nonempty sector a positive diagonal ridge $R_z=\operatorname{diag}(\eta_{z,k})$ on the columns of $Q_{0,z}$. Define
+
+$$
+\begin{gathered}
+G_z=Q_{0,z}^{\mathsf T}Q_{0,z},\qquad
+Z_z=Q_{0,z}^{\mathsf T}Q_{1,z},\qquad H_z=G_z+R_z,\\
+d_{z,k}=(G_z)_{kk}+\eta_{z,k},\qquad D_z=\operatorname{diag}(d_{z,k}),\\
+\rho_z=\max_k\sum_{l\ne k}
+\frac{|(G_z)_{kl}|a_{z,l}}{a_{z,k}\sqrt{d_{z,k}d_{z,l}}},
+\qquad a_{z,k}>0,\\
+U=\sum_{z,k}\min\{(G_z)_{kk},\eta_{z,k}\},\qquad
+X=\sum_z\frac1{1-\rho_z}\sum_{k,l}\frac{|(Z_z)_{kl}|^2}{d_{z,k}}.
+\end{gathered}
+\tag{85.8}
+$$
+
