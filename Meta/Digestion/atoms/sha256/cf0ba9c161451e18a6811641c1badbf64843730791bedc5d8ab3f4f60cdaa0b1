@@ -1,0 +1,226 @@
+**Theorem 973.1 (The coefficient of order three halves).**
+Under Theorem 972.1, for each fixed $m\ge3$ as $\lambda\downarrow0$,
+
+$$
+\delta_m(\lambda)=\sqrt\lambda
+ -3\,2^{-7/3}\lambda^{5/6}-25\,2^{-17/3}\lambda^{7/6}
+ -\mathbf{1}_{\{m=3\}}\,2^{-5/6}\lambda^{4/3}
+ -\frac{289}{768}\lambda^{3/2}+o_m(\lambda^{3/2}).
+\tag{973.1}
+$$
+
+A full residue Fourier measurement followed by qubit preparation
+with the exact minimizer of (970.1) attains the expansion. The
+infimum allows preparations on the entire residue space. The physical
+Petz limit is taken first at fixed $\lambda$ in the copy limit of
+Theorem 966.1, and then $\lambda\downarrow0$, as in §972.
+
+*Proof.* Retain the notation of §972 and let $e_*$ minimize $F_t$,
+with $w_*=e_*/t^{2/3}$. On a compact positive neighborhood of
+$w_0$, expand one order beyond (972.2) to obtain
+
+$$
+F_t(t^{2/3}w)
+=t+t^{4/3}\big(f(w)-t^{1/3}w+t^{2/3}w^{3/2}+O(t)\big).
+\tag{973.2}
+$$
+
+The remainder and its first $w$ derivative are uniform there, by
+expanding $\sqrt{1-t^{2/3}w}$. Since $f''(w_0)=3$ and $w_*\to w_0$,
+the stationarity equation gives
+$w_*=w_0+t^{1/3}/3+O(t^{2/3})$. The minimized coefficient at order
+$t^2$ is $w_0^{3/2}-1/6=1/3$. In the square-root expansion the
+coefficient at $t^{3/2}$ is
+$1/6-3/16-27/256=-97/768$. The Poisson series gives
+$t=\lambda-\lambda^2+O_m(\lambda^3)$, which contributes a further
+$-\lambda^{3/2}/2$ through $\sqrt t$.
+
+We first improve the compressed lower estimate (972.7). As there,
+take, for each $\lambda$, a channel within $\lambda^2$ of the
+infimum, twirl it to obtain $\Phi$, and compress its output to
+obtain $\Psi$. The tolerance satisfies
+$\lambda^2=o(\lambda^{3/2})$; the twirled worst-case error $L$
+obeys $\delta_m(\lambda)\le L\le\delta_m(\lambda)+\lambda^2$.
+Denote the distance after compression by $r_C$, and put
+$z=\langle0|\Psi(|0\rangle\langle1|)|1\rangle$.
+Use exactly the transition convention of §970:
+
+$$
+u=\langle1|\Psi(|0\rangle\langle0|)|1\rangle,\qquad
+v=\langle0|\Psi(|1\rangle\langle1|)|0\rangle,\qquad
+e=(1-t)u+t(1-v).
+$$
+
+Thus $v$ is the vacuum population on input $1$, and $1-v$ is
+its excited population. The localization in §972 gives
+$w=e/t^{2/3}\to w_0$. The coherence estimate leading to (972.7)
+also gives
+
+$$
+\sqrt{(e-t)^2+t(1-t)(1-|z|)^2}
+ \le r_C+b_m\sqrt u+O_m(\lambda^{3/2}).
+\tag{973.3}
+$$
+
+The right side is $r_2(t)+O_m(\lambda^{4/3})$ by (972.5) and
+$u\le e/(1-t)$. After squaring, the excess above $r_2(t)^2$
+is $O_m(\lambda^{11/6})$. Since $|z|\le s(e)$ and
+$F_t(e)\ge r_2(t)^2$, the left square exceeds $r_2(t)^2$ by at
+least $t(1-t)(s(e)-|z|)(2-s(e)-|z|)$. It follows that
+$|z|/s(e)\to1$. In the notation of §970, $|z|^2\le uv$ and
+$u\le e/(1-t)$ imply $v\to1$.
+
+For the input pair $(1,2)$, write the measure-and-prepare
+representation as
+$\Psi(X)=\sum_x\operatorname{Tr}(M_xX)\sigma_x$.
+For $i,j$ indexing input residues and $0,1$ indexing output
+coordinates, positivity and the opposite Cauchy–Schwarz grouping
+to (972.6) give
+
+$$
+\begin{aligned}
+\big|\langle0|\Psi(|i\rangle\langle j|)|1\rangle\big|
+&\le\sum_x
+ \sqrt{(M_x)_{ii}(M_x)_{jj}(\sigma_x)_{00}(\sigma_x)_{11}}\\
+&\le
+ \left(\sum_x(M_x)_{ii}(\sigma_x)_{11}\right)^{1/2}
+ \left(\sum_x(M_x)_{jj}(\sigma_x)_{00}\right)^{1/2}.
+\end{aligned}
+$$
+
+These sums may also be integrals. For $(i,j)=(1,2)$, the first
+squared factor is the excited population on input $1$, namely
+$1-v$, and the second is the vacuum population on input $2$,
+which is at most one. Explicitly,
+
+$$
+\big|\langle0|\Psi(|1\rangle\langle2|)|1\rangle\big|
+\le\sqrt{1-v}\,
+ \sqrt{\langle0|\Psi(|2\rangle\langle2|)|0\rangle}
+\le\sqrt{1-v}=o(1).
+$$
+
+Its Poisson amplitude is $\sqrt{p_1p_2}=O_m(\lambda^{3/2})$,
+so this pair contributes $o_m(\lambda^{3/2})$.
+The directed pairs are precisely $j-i=1\pmod m$, as in §972;
+in particular $(1,2)$ and the wrap pair $(m-1,0)$ are distinct
+for every $m\ge3$, and the wrap pair is counted once.
+All other nonwrap omitted pairs have total amplitude
+$O_m(\lambda^2)$. The normalization and diagonal errors still
+cost $O_m(\lambda^2)$. Thus
+
+$$
+ r_C\ge \sqrt{F_t(e)}-\frac{b_m}{\sqrt{1-t}}\,t^{1/3}\sqrt w
+         -o_m(\lambda^{3/2}).
+\tag{973.4}
+$$
+
+On the compact positive range for $w,w_*$, the strong convexity
+of $F_t$ from (970.1) gives
+$F_t(e)-F_t(e_*)\ge(e-e_*)^2$. As both square roots are
+$O_m(\sqrt t)$, their difference is at least
+$c\,t^{5/6}(w-w_*)^2$ for a positive constant $c$.
+The linear bound for $\sqrt w-\sqrt{w_*}$ on this compact
+interval lets us minimize the quadratic loss minus
+$O(b_m t^{1/3})|w-w_*|$. The total cost is
+$O(b_m^2t^{-1/6})=O_m(t^{11/6})$. Replacing $w_*$ by $w_0$
+and $(1-t)^{-1/2}$ by one costs $O_m(t^{5/3})$. Consequently
+
+$$
+ r_C\ge r_2(t)-b_m t^{1/3}\sqrt{w_0}-o_m(\lambda^{3/2}).
+\tag{973.5}
+$$
+
+For the upper bound the Fourier strategy with $e_*$ has
+qubit error $r_2(t)-b_m t^{1/3}\sqrt{w_0}+o_m(\lambda^{3/2})$
+by the calculation of (972.4). The derivative differs from
+one by $O_m(t^{1/3})$, so its effect on the $O_m(t^{4/3})$
+wrap contribution is $o_m(\lambda^{3/2})$.
+
+To track the full output in the lower bound write
+$\sigma=\Phi(\rho_0)$, and let $h$ be its mass on the tail.
+In the block decomposition of $\rho_0-\sigma$ write $A$ for the
+qubit block on $\operatorname{span}\{|0\rangle,|1\rangle\}$,
+$D$ for the tail block on residues $2,\ldots,m-1$, and $B$ for
+the block mapping the tail into the qubit. The trace-zero
+compressed difference $C=R(\rho_0)-R(\sigma)$ obeys
+$A=C+(h-\varepsilon)|0\rangle\langle0|$.
+One has $C/\sqrt\lambda\to
+\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+because its diagonal is $O_m(\lambda^{2/3})$ and the output
+$01$ coherence is $O_m(\lambda^{5/6})$. The latter follows from
+$|z|\le s(e)$ and the omitted-input bounds. In particular a
+normalized top eigenvector of $C$ has vacuum probability
+$1/2+o(1)$. Its Rayleigh quotient in $A$ implies
+$\lambda_{\max}(A)\ge r_C+(h-\varepsilon)(1/2+o(1))$.
+But the full error is at least $\lambda_{\max}(A)$ and, by
+(972.5) and the near-optimality, at most
+$r_2(t)-b_m t^{1/3}\sqrt{w_0}+O_m(\lambda^{3/2})$.
+Together with (973.5) this implies $h=O_m(\lambda^{3/2})$.
+
+For any output tail index $j$, its population on vacuum input
+is at most $h/p_0$ by covariance and nonnegative diagonal
+populations. An output cross entry of a nontrivial character
+receives no diagonal input contribution. For any off-diagonal
+input pair involving the vacuum, group the measure-and-prepare
+Cauchy–Schwarz bound so the vacuum input is coupled with the
+output tail index. This bounds the multiplier by
+$\sqrt{h/p_0}$. Its Poisson amplitude is $O_m(\sqrt\lambda)$.
+Off-diagonal pairs with both input indices nonzero have
+amplitude $O_m(\lambda^{3/2})$ and multiplier at most one.
+Thus the output cross block is $o_m(\lambda)$ in operator norm.
+The target cross block is
+$(\lambda/\sqrt2)|0\rangle\langle2|+o_m(\lambda)$, so $B$
+has this same leading term, and
+$\|D\|\le\varepsilon+h=O_m(\lambda^{3/2})$.
+
+Let $\mu$ be the top eigenvalue of the full difference.
+It is its half-trace loss as in §972 and
+$\mu/\sqrt\lambda\to1$ from (972.1) or the compression bound.
+The matrix $A+B(\mu I-D)^{-1}B^*$ has top eigenvalue $\mu$
+by the Schur complement for the positive semidefinite singular
+matrix $\mu I-(\rho_0-\sigma)$. Here
+
+$$
+ B(\mu I-D)^{-1}B^*
+ =\tfrac12\lambda^{3/2}|0\rangle\langle0|+o_m(\lambda^{3/2}).
+\tag{973.6}
+$$
+
+A top eigenvector of $A$ also has vacuum probability
+$1/2+o(1)$ since $A-C=O_m(\lambda^{3/2})$. Its Rayleigh
+quotient yields
+$\mu\ge\lambda_{\max}(A)+\lambda^{3/2}/4+o_m(\lambda^{3/2})$.
+Using $\lambda_{\max}(A)\ge r_C-\varepsilon$ proves the lower
+bound with this added coefficient. Since
+$L-\delta_m(\lambda)\le\lambda^2=o(\lambda^{3/2})$, the same
+lower bound holds for the infimum.
+
+For the Fourier strategy $h=0$, so the same Schur expansion
+holds with the target cross block exactly. The top eigenvector
+of the Schur matrix has vacuum probability $1/2+o(1)$ since
+the same normalized qubit limit holds. Its Rayleigh quotient
+bounds $\mu$ from above by
+$\lambda_{\max}(A)+\lambda^{3/2}/4+o_m(\lambda^{3/2})$.
+The latter qubit eigenvalue differs by at most $\varepsilon$
+from the normalized qubit estimate already proved for the
+Fourier strategy. Hence the coefficient $1/4$ is attained.
+For $m=3$, the expansions $t=\lambda+O(\lambda^2)$ and
+$b_3=\lambda/\sqrt2+O(\lambda^2)$ give
+$t^{1/3}=\lambda^{1/3}+O(\lambda^{4/3})$. Hence
+
+$$
+\begin{aligned}
+b_3t^{1/3}\sqrt{w_0}
+&=\left(\frac{\lambda}{\sqrt2}+O(\lambda^2)\right)
+  \left(\lambda^{1/3}+O(\lambda^{4/3})\right)2^{-1/3}\\
+&=2^{-5/6}\lambda^{4/3}+O(\lambda^{7/3}).
+\end{aligned}
+$$
+
+For $m\ge4$, the corresponding product is
+$O_m(\lambda^{11/6})=o_m(\lambda^{3/2})$.
+Combining the Schur coefficient $1/4$ with $-97/768-1/2$
+gives $-289/768$, proving (973.1). Both channel comparisons
+in §972 apply with the same order of limits. $\square$
+
