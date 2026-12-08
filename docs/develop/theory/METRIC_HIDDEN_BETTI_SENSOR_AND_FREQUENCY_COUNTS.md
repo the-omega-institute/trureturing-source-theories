@@ -2472,3 +2472,261 @@ The proof source for §§52–54 is `metric-mixed-ground-trace-proof.txt` from t
 For external background, Olaf Post, [*Spectral analysis of metric graphs and related spaces*, arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2), §3 and Theorem 4.3, treats edgewise metric-graph Laplacians and their cohomological index. Michał Ławniczak, Pavel Kurasov, Szymon Bauch, Małgorzata Białous, Vitalii Yunko and Leszek Sirko, [*Hearing Euler characteristic of graphs*, arXiv:2007.10654v1](https://arxiv.org/abs/2007.10654v1), §I and the Appendix, treats standard Kirchhoff quantum graphs and Euler-characteristic recovery using finitely many low eigenenergies. These original texts were checked; their arXiv histories list v2 and v1, respectively, as the latest versions at that check. Their scalar Hilbert spaces are edge-only, whereas (52.1) includes dynamic vertex masses and mixed finite grounds; their results are background rather than proofs of this extension. No external priority, minimal sample count, effective noise modulus, graph-isomorphism recovery or Lean/kernel verification is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 55. A ground gap alone does not give uniform noisy ground-count recovery
+
+All observations in this section are of the raw scalar resolvent trace $T(s)=\operatorname{Tr}(s+L_g)^{-1}$ at positive real shifts $s$. The physical masses and ground conductances are unknown parameters, not additional observed data. We construct a family on one fixed unit interval with conductivity and heat-capacity density both one. Its two endpoints have positive finite dynamic masses $m_1,m_2$ and finite ground conductances $g_1,g_2\ge0$. Thus
+
+$$
+\begin{aligned}
+H_0&=L^2(0,1)\oplus\mathbb C^2,\qquad
+\|u\|_{H_0}^2=\int_0^1|u(r)|^2\,dr+m_1|u_1|^2+m_2|u_2|^2,\\
+\mathcal D(q_g)&=\{(u,u_1,u_2):u\in H^1(0,1),\ u(0)=u_1,\ u(1)=u_2\},\\
+q_g(u)&=\int_0^1|u'(r)|^2\,dr+g_1|u_1|^2+g_2|u_2|^2.
+\end{aligned} \tag{55.1}
+$$
+
+The associated nonnegative self-adjoint operator is $L_g$. Every graph here has $(V,E,\beta_1)=(2,1,0)$; the binary label to be recovered is $G=\#\{i:g_i>0\}$. The proof below uses the physical trace identity of Lemma 18.1 and supplies the remaining calculations, including the flux index, within this section.
+
+### Proposition 55.1. Exact physical determinant and signed trace separation
+
+Put $\alpha=1/m_1$, $\beta=1/m_2$, $j_i=g_i/m_i$ and $x=\sqrt s>0$. If $D(x)$ denotes the determinant of the mass-normalized physical current matrix, then
+
+$$
+\begin{aligned}
+\widetilde M(x)&=
+\begin{pmatrix}
+x^2+j_1+\alpha x\coth x&-\sqrt{\alpha\beta}\,x\operatorname{csch}x\\
+-\sqrt{\alpha\beta}\,x\operatorname{csch}x&x^2+j_2+\beta x\coth x
+\end{pmatrix},\\
+D(x)&=x^4+(\alpha+\beta)x^3\coth x
++(\alpha\beta+j_1+j_2)x^2
++(\alpha j_2+\beta j_1)x\coth x+j_1j_2.
+\end{aligned} \tag{55.2}
+$$
+
+Let $A$ have $m_1=m_2=1$ and $g_1=g_2=0$. For $0<\varepsilon<1/2$, let $B_\varepsilon$ have the actual physical parameters
+
+$$
+m_1=\varepsilon^{-1},\qquad m_2=(2-\varepsilon)^{-1},\qquad
+g_1=0,\qquad g_2=\frac{(1-\varepsilon)^2}{2-\varepsilon}.
+\tag{55.3}
+$$
+
+Writing $a_\varepsilon=\varepsilon(1-\varepsilon)^2$, their determinants satisfy
+
+$$
+\begin{aligned}
+D_A(x)&=x^2(x^2+2x\coth x+1),\\
+D_{B_\varepsilon}(x)&=D_A(x)+a_\varepsilon x\coth x.
+\end{aligned} \tag{55.4}
+$$
+
+Define
+
+$$
+\begin{aligned}
+H(x)&=x\bigl((x^2+1)\tanh x+2x\bigr),\qquad f(x)=H(x)^{-1},\\
+\Delta_\varepsilon(s)&=T_{B_\varepsilon}(s)-T_A(s).
+\end{aligned}
+$$
+
+Then at every $s=x^2>0$,
+
+$$
+\Delta_\varepsilon(x^2)
+=\frac{a_\varepsilon f'(x)}{2x(1+a_\varepsilon f(x))}
+=-\frac{a_\varepsilon H'(x)}{2xH(x)(H(x)+a_\varepsilon)}<0.
+\tag{55.5}
+$$
+
+For each $s_*>0$ there is a finite constant $C_{s_*}$ independent of $\varepsilon$ such that
+
+$$
+\sup_{s\ge s_*}|\Delta_\varepsilon(s)|\le C_{s_*}\varepsilon.
+\tag{55.6}
+$$
+
+In fact $\Delta_\varepsilon(s)/\varepsilon$ converges uniformly on that entire half-line to $f'(\sqrt s)/(2\sqrt s)$. On each compact band $[s_*,s^*]\subset(0,\infty)$ there are $c,C>0$ such that, for all sufficiently small $\varepsilon$,
+
+$$
+c\varepsilon\le T_A(s)-T_{B_\varepsilon}(s)\le C\varepsilon
+\qquad(s_*\le s\le s^*).
+\tag{55.7}
+$$
+
+Proof. The unnormalized current matrix is
+
+$$
+M(s)=\begin{pmatrix}sm_1+g_1+x\coth x&-x\operatorname{csch}x\\
+-x\operatorname{csch}x&sm_2+g_2+x\coth x\end{pmatrix}.
+$$
+
+Conjugating by $\operatorname{diag}(m_1,m_2)^{-1/2}$ gives (55.2), and $\det M=m_1m_2D$. Expanding its determinant and using $\coth^2x-\operatorname{csch}^2x=1$ proves (55.2). For (55.3), $\alpha=\varepsilon$, $\beta=2-\varepsilon$, $j_1=0$, $j_2=(1-\varepsilon)^2$. In particular $\alpha+\beta=2$ and $\alpha\beta+j_2=1$, which proves (55.4). Both masses are positive and finite at every member of the family. Its only positive normalized leakage satisfies $j_2\ge1/4$, its positive physical conductance satisfies $g_2\ge1/8$, and both incident totals $h_1=\alpha$, $h_2=\beta$ are at most two. Edge parameters and graph counts remain fixed. The incident total $h_1=\varepsilon$ has no positive uniform lower bound.
+
+Lemma 18.1 applies to (55.1): the constant ground term does not change $M'(s)=P_s^*P_s$, because derivatives of the harmonic extension have zero endpoint values. The common edge Dirichlet trace is
+
+$$
+r_D(s)=\sum_{n\ge1}(s+\pi^2n^2)^{-1}
+=\frac{x\coth x-1}{2x^2}.
+$$
+
+The mass factor $m_1m_2$ has zero logarithmic derivative in $s$, even though it varies between graphs. Consequently
+
+$$
+T_g(s)=r_D(s)+\frac{d}{ds}\log D(\sqrt s),\qquad
+\Delta_\varepsilon(s)=\frac{d}{ds}\log\frac{D_{B_\varepsilon}(\sqrt s)}{D_A(\sqrt s)}.
+\tag{55.8}
+$$
+
+The determinant ratio is $1+a_\varepsilon f(x)$, giving (55.5), since
+
+$$
+H'(x)=(3x^2+1)\tanh x+(x^3+x)\operatorname{sech}^2x+4x>0.
+$$
+
+For an explicit bound, $H(x)\ge2x^2$ and $H'(x)\le x^3+3x^2+5x+1$. Hence, with $x_*=\sqrt{s_*}$, one may take
+
+$$
+C_{s_*}=\frac18\bigl(x_*^{-2}+3x_*^{-3}+5x_*^{-4}+x_*^{-5}\bigr),
+\qquad
+\sup_{x\ge x_*}\frac{H'(x)}{2xH(x)^2}\le C_{s_*}.
+\tag{55.9}
+$$
+
+Now $a_\varepsilon\le\varepsilon$, $f(x)\le1/(2x_*^2)$ on this half-line, and $a_\varepsilon/\varepsilon\to1$. These facts prove (55.6) and the uniform normalized limit in (55.5). Its limiting negative function is continuous and strictly negative on every compact positive band, proving (55.7). $\square$
+
+### Theorem 55.2. Fixed-band noise and arbitrary finite adaptive positive queries
+
+An admissible error table is a deterministic Borel function $\eta:(0,\infty)\to\mathbb R$ with $|\eta(s)|\le\delta$, where $\delta>0$ is fixed. A query returns $T_g(s)+\eta(s)$. Thus a repeated query reads the same table entry. A procedure may choose its positive shifts and stopping decision adaptively from its observed history and an independent private seed. Assume the procedure is measurable.
+
+On every prescribed band $s\ge s_*>0$, for sufficiently small single $\varepsilon>0$ the two candidates $A,B_\varepsilon$ admit one common response function within error $\delta$ of each trace. Their worst binary ground-count error is therefore at least $1/2$, even if arbitrarily many band queries are allowed.
+
+With no prescribed frequency floor, let $\Pi$ be any such procedure which stops after finitely many positive queries almost surely on the noiseless $A$ transcript. For every $0<\kappa<1$, there are a single $B_\varepsilon$ and an admissible error table $\eta_B$, both chosen before the private seed is drawn, such that
+
+$$
+\mathbb P_{A,0}\{\widehat G\ne0\}
++\mathbb P_{B_\varepsilon,\eta_B}\{\widehat G\ne1\}\ge1-\kappa.
+\tag{55.10}
+$$
+
+In particular, over the physical family $\mathcal C=\{A\}\cup\{B_\varepsilon:0<\varepsilon<1/2\}$, the minimax binary error is
+
+$$
+\inf_{\Pi}\ \sup_{p\in\mathcal C}\ \sup_{\substack{\eta\ \mathrm{Borel}\\|\eta(s)|\le\delta\ \forall s>0}}
+\mathbb P_{p,\eta}\{\widehat G\ne G(p)\}=\frac12,
+\tag{55.11}
+$$
+
+where the infimum may be restricted to procedures stopping almost surely under every admissible input and table. No positive uniform bounded-error tolerance gives reliable binary recovery on this family by almost surely finite adaptive positive queries.
+
+Proof. For the fixed band choose $\varepsilon$ so that $C_{s_*}\varepsilon\le2\delta$. On that band use the common response
+
+$$
+Y(s)=\tfrac12\bigl(T_A(s)+T_{B_\varepsilon}(s)\bigr).
+$$
+
+The two error tables $Y-T_A$ and $Y-T_{B_\varepsilon}$ have magnitude at most $\delta$ there; extend each by zero below $s_*$. They are fixed functions, and the same seed produces identical full band transcripts and outputs. The sum of the two binary error probabilities is at least one. This proves the fixed-band assertion, independently of the number of readings.
+
+For unrestricted positive queries, run $\Pi$ conceptually against the exact $A$ oracle. If its finite query list is $s_1,\ldots,s_N$, put $S_{\min}=\min_i s_i$, and put $S_{\min}=+\infty$ if $N=0$. Since $N<\infty$ and every queried shift is positive almost surely, $S_{\min}>0$ almost surely. Thus one can choose a deterministic $s_*>0$, depending on $\Pi$ and $\kappa$ but not on its realized seed, such that
+
+$$
+\mathbb P_{A,0}(\mathcal E)\ge1-\kappa,\qquad
+\mathcal E=\{S_{\min}\ge s_*\}.
+\tag{55.12}
+$$
+
+Next choose one $0<\varepsilon<1/2$ with $C_{s_*}\varepsilon\le\delta$, and fix
+
+$$
+\eta_A(s)=0,\qquad
+\eta_B(s)=\begin{cases}
+T_A(s)-T_{B_\varepsilon}(s),&s\ge s_*,\\
+0,&0<s<s_*.
+\end{cases} \tag{55.13}
+$$
+
+These are admissible Borel tables, chosen once for all seeds. Couple the two runs with the same private seed. On $\mathcal E$, induction on the noiseless $A$ transcript shows that each next query, its reply, and the stopping decision agree: the query remains at or above $s_*$ and (55.13) makes its $B_\varepsilon$ reply exactly $T_A(s)$. This includes $N=0$. Hence the final outputs agree on $\mathcal E$, although the true labels are different. Their two error indicators sum to at least one there. Integrating over the common seed proves (55.10). For procedures not terminating on some other transcript, count nontermination as failure; the same lower bound still holds.
+
+For every procedure and every $\kappa>0$, its supremum error over $\mathcal C$ and the admissible tables is at least $(1-\kappa)/2$. Taking $\kappa\downarrow0$ proves the lower bound $1/2$ in (55.11). A fair private coin guessing $G=0$ or $G=1$, without queries, attains the upper bound. The alternative $\varepsilon$ may depend on the procedure, $\delta$ and $\kappa$; it never depends on the realized private seed. This is a uniform minimax assertion over the family, not a claim that every fixed known pair remains indistinguishable when arbitrarily small shifts are available. $\square$
+
+### Proposition 55.3. The small positive eigenvalue and its critical scale
+
+For sufficiently small $\varepsilon>0$, $L_{B_\varepsilon}$ has a simple positive eigenvalue
+
+$$
+\lambda_\varepsilon=\frac{\varepsilon}{3}+O(\varepsilon^2).
+\tag{55.14}
+$$
+
+The scalar trace has a simple pole of residue one at the negative shift $s=-\lambda_\varepsilon$. At the missing positive observation scale $s=u\varepsilon$,
+
+$$
+\varepsilon\bigl[T_{B_\varepsilon}(u\varepsilon)-T_A(u\varepsilon)\bigr]
+\longrightarrow\frac1{u+1/3}-\frac1u,
+\tag{55.15}
+$$
+
+uniformly for $u$ in any compact subinterval of $(0,\infty)$.
+
+Proof. Write $k(s)=\sqrt s\coth\sqrt s$ for its single-valued analytic continuation near $s=0$. Its series is $k(s)=1+s/3+O(s^2)$. Put $\mathscr D_p(s)=D_p(\sqrt s)$. The exact formulas (55.4) give analytic expansions, with their differentiated remainders,
+
+$$
+\begin{aligned}
+\mathscr D_A(s)&=s^2+2sk(s)+s=3s+O(s^2),
+&\mathscr D_A'(s)&=3+O(|s|),\\
+\mathscr D_{B_\varepsilon}(s)&=\mathscr D_A(s)+a_\varepsilon k(s)
+=3s+\varepsilon+O(s^2+\varepsilon|s|+\varepsilon^2),
+&\mathscr D_{B_\varepsilon}'(s)&=3+O(|s|+\varepsilon).
+\end{aligned} \tag{55.16}
+$$
+
+At $(s,\varepsilon)=(0,0)$ the $s$ derivative is three. The analytic implicit function theorem therefore gives a unique nearby simple zero $s_\varepsilon=-\varepsilon/3+O(\varepsilon^2)$, real for real $\varepsilon$. Although $\varepsilon=0$ is not a physical member, the displayed determinant is analytic there, which is all the theorem requires.
+
+The interval Dirichlet problem is invertible near zero: its first Dirichlet eigenvalue is $\pi^2$. At $s_\varepsilon$ a nonzero current-matrix null vector consequently extends to a nonzero homogeneous edge solution satisfying the dynamic endpoint equations. It is a genuine eigenfunction at $\lambda_\varepsilon=-s_\varepsilon>0$. Equivalently, the meromorphic continuation of (55.8) near zero has the logarithmic-derivative pole of this simple determinant zero; $r_D$ is analytic there. Its residue one gives eigenvalue multiplicity one. The form (55.1) has no scalar kernel when $g_2>0$, whereas $A$ has one constant zero mode.
+
+For $s=u\varepsilon$, (55.16) yields, uniformly on compact positive $u$ intervals,
+
+$$
+\mathscr D_A(u\varepsilon)=3u\varepsilon+O(\varepsilon^2),\qquad
+\mathscr D_{B_\varepsilon}(u\varepsilon)=(3u+1)\varepsilon+O(\varepsilon^2),\qquad
+\mathscr D_A',\mathscr D_{B_\varepsilon}'=3+O(\varepsilon).
+$$
+
+Substitution in (55.8) proves (55.15). In particular the limiting scaled gap at $u=1$ is $-1/4$. The positive eigenvalue gives a pole at a negative shift; the positive queries in (55.15) read its effect without crossing a pole. $\square$
+
+### Corollary 55.4. The physical grounded flux index has the same obstruction
+
+On these same physical graphs, include one ground-current coordinate for each positive finite ground. More precisely put
+
+$$
+H_1^g=L^2(0,1)\oplus\mathbb C^{\{i:g_i>0\}},\qquad
+d_gu=\bigl(u',(\sqrt{g_i}u_i)_{g_i>0}\bigr),\qquad
+L_1^g=d_gd_g^*.
+\tag{55.17}
+$$
+
+The domain of $d_g$ is that in (55.1), $L_g=d_g^*d_g$, and for every $t>0$ the actual heat supertrace is
+
+$$
+\operatorname{Tr}e^{-tL_g}-\operatorname{Tr}e^{-tL_1^g}
+=\begin{cases}1,&p=A,\\0,&p=B_\varepsilon.
+\end{cases} \tag{55.18}
+$$
+
+Theorem 55.2 therefore also forbids uniform bounded-error recovery of this binary index from the scalar resolvent queries specified there. The positive eigenvalue in Proposition 55.3 is paired in the scalar and grounded flux spectra.
+
+Proof. The form domain is dense, and its form norm is exactly the graph norm of the closed operator $d_g$. Thus $d_g^*d_g=L_g$. Integration by parts shows that an adjoint kernel vector has constant edge field $\zeta$ and endpoint balances
+
+$$
+-\zeta+\mathbf1_{\{g_1>0\}}\sqrt{g_1}z_1=0,\qquad
+\zeta+\mathbf1_{\{g_2>0\}}\sqrt{g_2}z_2=0.
+$$
+
+For $A$ these force $\zeta=0$. For $B_\varepsilon$ the ungrounded left endpoint first forces $\zeta=0$, and the right balance then forces $z_2=0$. Thus both flux kernels are zero. The scalar kernels have dimensions one and zero, respectively, as noted above. Polar decomposition pairs all positive eigenvalues with multiplicities. Lemma 18.1 gives a trace-class scalar resolvent and hence a finite scalar heat trace for $t>0$; pairing and the finite kernels give the same property for the flux heat trace. Their difference is precisely the kernel-dimension difference (55.18). The two index labels are $1-G$ on this family, so (55.10) transfers by relabelling. $\square$
+
+The proof source for this section is the author-pipeline note `metric-ground-noise-obstruction.txt`, with its companion `metric-ground-noise-replay.txt`. This append was audited and written by a Codex CLI worker against Theory revision `af95dc92348afb8c70e6ce55fbb279529a04cea3`. The audit checked the physical determinant, the sign and half-line estimate, the eigenvalue and critical-scale expansions, and the seed-independent adaptive coupling; a separate symbolic and high-precision replay supports the algebra and asymptotics. The replay is numerical evidence, not a substitute for the proofs above. No Lean/kernel verification or external priority claim is made.
+
+The family retains a uniform positive gap in every nonzero $j_i$, and even in every nonzero physical $g_i$, but loses the lower bound on $h_1$. It therefore explains why that ground gap alone cannot replace all additional restrictions in a uniform noisy ground-count theorem. It leaves exact spectral recovery intact: (55.5) separates each actual pair at every positive shift, while (55.15) identifies the nonuniform near-zero scale. The observation model here consists of scalar trace queries with arbitrary bounded additive tables; it does not include separate mass measurements or direct observations of the flux heat supertrace.
+
+## 追加锚（本行以下为增补区）

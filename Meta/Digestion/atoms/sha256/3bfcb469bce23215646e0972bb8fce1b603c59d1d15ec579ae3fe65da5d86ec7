@@ -1,0 +1,45 @@
+### Proposition 55.3. The small positive eigenvalue and its critical scale
+
+For sufficiently small $\varepsilon>0$, $L_{B_\varepsilon}$ has a simple positive eigenvalue
+
+$$
+\lambda_\varepsilon=\frac{\varepsilon}{3}+O(\varepsilon^2).
+\tag{55.14}
+$$
+
+The scalar trace has a simple pole of residue one at the negative shift $s=-\lambda_\varepsilon$. At the missing positive observation scale $s=u\varepsilon$,
+
+$$
+\varepsilon\bigl[T_{B_\varepsilon}(u\varepsilon)-T_A(u\varepsilon)\bigr]
+\longrightarrow\frac1{u+1/3}-\frac1u,
+\tag{55.15}
+$$
+
+uniformly for $u$ in any compact subinterval of $(0,\infty)$.
+
+Proof. Write $k(s)=\sqrt s\coth\sqrt s$ for its single-valued analytic continuation near $s=0$. Its series is $k(s)=1+s/3+O(s^2)$. Put $\mathscr D_p(s)=D_p(\sqrt s)$. The exact formulas (55.4) give analytic expansions, with their differentiated remainders,
+
+$$
+\begin{aligned}
+\mathscr D_A(s)&=s^2+2sk(s)+s=3s+O(s^2),
+&\mathscr D_A'(s)&=3+O(|s|),\\
+\mathscr D_{B_\varepsilon}(s)&=\mathscr D_A(s)+a_\varepsilon k(s)
+=3s+\varepsilon+O(s^2+\varepsilon|s|+\varepsilon^2),
+&\mathscr D_{B_\varepsilon}'(s)&=3+O(|s|+\varepsilon).
+\end{aligned} \tag{55.16}
+$$
+
+At $(s,\varepsilon)=(0,0)$ the $s$ derivative is three. The analytic implicit function theorem therefore gives a unique nearby simple zero $s_\varepsilon=-\varepsilon/3+O(\varepsilon^2)$, real for real $\varepsilon$. Although $\varepsilon=0$ is not a physical member, the displayed determinant is analytic there, which is all the theorem requires.
+
+The interval Dirichlet problem is invertible near zero: its first Dirichlet eigenvalue is $\pi^2$. At $s_\varepsilon$ a nonzero current-matrix null vector consequently extends to a nonzero homogeneous edge solution satisfying the dynamic endpoint equations. It is a genuine eigenfunction at $\lambda_\varepsilon=-s_\varepsilon>0$. Equivalently, the meromorphic continuation of (55.8) near zero has the logarithmic-derivative pole of this simple determinant zero; $r_D$ is analytic there. Its residue one gives eigenvalue multiplicity one. The form (55.1) has no scalar kernel when $g_2>0$, whereas $A$ has one constant zero mode.
+
+For $s=u\varepsilon$, (55.16) yields, uniformly on compact positive $u$ intervals,
+
+$$
+\mathscr D_A(u\varepsilon)=3u\varepsilon+O(\varepsilon^2),\qquad
+\mathscr D_{B_\varepsilon}(u\varepsilon)=(3u+1)\varepsilon+O(\varepsilon^2),\qquad
+\mathscr D_A',\mathscr D_{B_\varepsilon}'=3+O(\varepsilon).
+$$
+
+Substitution in (55.8) proves (55.15). In particular the limiting scaled gap at $u=1$ is $-1/4$. The positive eigenvalue gives a pole at a negative shift; the positive queries in (55.15) read its effect without crossing a pole. $\square$
+

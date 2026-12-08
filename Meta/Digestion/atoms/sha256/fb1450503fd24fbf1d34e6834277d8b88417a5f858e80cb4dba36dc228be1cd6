@@ -1,0 +1,108 @@
+### Proposition 55.1. Exact physical determinant and signed trace separation
+
+Put $\alpha=1/m_1$, $\beta=1/m_2$, $j_i=g_i/m_i$ and $x=\sqrt s>0$. If $D(x)$ denotes the determinant of the mass-normalized physical current matrix, then
+
+$$
+\begin{aligned}
+\widetilde M(x)&=
+\begin{pmatrix}
+x^2+j_1+\alpha x\coth x&-\sqrt{\alpha\beta}\,x\operatorname{csch}x\\
+-\sqrt{\alpha\beta}\,x\operatorname{csch}x&x^2+j_2+\beta x\coth x
+\end{pmatrix},\\
+D(x)&=x^4+(\alpha+\beta)x^3\coth x
++(\alpha\beta+j_1+j_2)x^2
++(\alpha j_2+\beta j_1)x\coth x+j_1j_2.
+\end{aligned} \tag{55.2}
+$$
+
+Let $A$ have $m_1=m_2=1$ and $g_1=g_2=0$. For $0<\varepsilon<1/2$, let $B_\varepsilon$ have the actual physical parameters
+
+$$
+m_1=\varepsilon^{-1},\qquad m_2=(2-\varepsilon)^{-1},\qquad
+g_1=0,\qquad g_2=\frac{(1-\varepsilon)^2}{2-\varepsilon}.
+\tag{55.3}
+$$
+
+Writing $a_\varepsilon=\varepsilon(1-\varepsilon)^2$, their determinants satisfy
+
+$$
+\begin{aligned}
+D_A(x)&=x^2(x^2+2x\coth x+1),\\
+D_{B_\varepsilon}(x)&=D_A(x)+a_\varepsilon x\coth x.
+\end{aligned} \tag{55.4}
+$$
+
+Define
+
+$$
+\begin{aligned}
+H(x)&=x\bigl((x^2+1)\tanh x+2x\bigr),\qquad f(x)=H(x)^{-1},\\
+\Delta_\varepsilon(s)&=T_{B_\varepsilon}(s)-T_A(s).
+\end{aligned}
+$$
+
+Then at every $s=x^2>0$,
+
+$$
+\Delta_\varepsilon(x^2)
+=\frac{a_\varepsilon f'(x)}{2x(1+a_\varepsilon f(x))}
+=-\frac{a_\varepsilon H'(x)}{2xH(x)(H(x)+a_\varepsilon)}<0.
+\tag{55.5}
+$$
+
+For each $s_*>0$ there is a finite constant $C_{s_*}$ independent of $\varepsilon$ such that
+
+$$
+\sup_{s\ge s_*}|\Delta_\varepsilon(s)|\le C_{s_*}\varepsilon.
+\tag{55.6}
+$$
+
+In fact $\Delta_\varepsilon(s)/\varepsilon$ converges uniformly on that entire half-line to $f'(\sqrt s)/(2\sqrt s)$. On each compact band $[s_*,s^*]\subset(0,\infty)$ there are $c,C>0$ such that, for all sufficiently small $\varepsilon$,
+
+$$
+c\varepsilon\le T_A(s)-T_{B_\varepsilon}(s)\le C\varepsilon
+\qquad(s_*\le s\le s^*).
+\tag{55.7}
+$$
+
+Proof. The unnormalized current matrix is
+
+$$
+M(s)=\begin{pmatrix}sm_1+g_1+x\coth x&-x\operatorname{csch}x\\
+-x\operatorname{csch}x&sm_2+g_2+x\coth x\end{pmatrix}.
+$$
+
+Conjugating by $\operatorname{diag}(m_1,m_2)^{-1/2}$ gives (55.2), and $\det M=m_1m_2D$. Expanding its determinant and using $\coth^2x-\operatorname{csch}^2x=1$ proves (55.2). For (55.3), $\alpha=\varepsilon$, $\beta=2-\varepsilon$, $j_1=0$, $j_2=(1-\varepsilon)^2$. In particular $\alpha+\beta=2$ and $\alpha\beta+j_2=1$, which proves (55.4). Both masses are positive and finite at every member of the family. Its only positive normalized leakage satisfies $j_2\ge1/4$, its positive physical conductance satisfies $g_2\ge1/8$, and both incident totals $h_1=\alpha$, $h_2=\beta$ are at most two. Edge parameters and graph counts remain fixed. The incident total $h_1=\varepsilon$ has no positive uniform lower bound.
+
+Lemma 18.1 applies to (55.1): the constant ground term does not change $M'(s)=P_s^*P_s$, because derivatives of the harmonic extension have zero endpoint values. The common edge Dirichlet trace is
+
+$$
+r_D(s)=\sum_{n\ge1}(s+\pi^2n^2)^{-1}
+=\frac{x\coth x-1}{2x^2}.
+$$
+
+The mass factor $m_1m_2$ has zero logarithmic derivative in $s$, even though it varies between graphs. Consequently
+
+$$
+T_g(s)=r_D(s)+\frac{d}{ds}\log D(\sqrt s),\qquad
+\Delta_\varepsilon(s)=\frac{d}{ds}\log\frac{D_{B_\varepsilon}(\sqrt s)}{D_A(\sqrt s)}.
+\tag{55.8}
+$$
+
+The determinant ratio is $1+a_\varepsilon f(x)$, giving (55.5), since
+
+$$
+H'(x)=(3x^2+1)\tanh x+(x^3+x)\operatorname{sech}^2x+4x>0.
+$$
+
+For an explicit bound, $H(x)\ge2x^2$ and $H'(x)\le x^3+3x^2+5x+1$. Hence, with $x_*=\sqrt{s_*}$, one may take
+
+$$
+C_{s_*}=\frac18\bigl(x_*^{-2}+3x_*^{-3}+5x_*^{-4}+x_*^{-5}\bigr),
+\qquad
+\sup_{x\ge x_*}\frac{H'(x)}{2xH(x)^2}\le C_{s_*}.
+\tag{55.9}
+$$
+
+Now $a_\varepsilon\le\varepsilon$, $f(x)\le1/(2x_*^2)$ on this half-line, and $a_\varepsilon/\varepsilon\to1$. These facts prove (55.6) and the uniform normalized limit in (55.5). Its limiting negative function is continuous and strictly negative on every compact positive band, proving (55.7). $\square$
+
