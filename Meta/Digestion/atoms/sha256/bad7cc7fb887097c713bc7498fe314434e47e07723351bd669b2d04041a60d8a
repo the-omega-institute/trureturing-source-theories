@@ -1,0 +1,54 @@
+**Lemma 964.1 (Rectangular Schur estimate from the column spectrum).**
+Let $E_x,F_y$ be spectral decompositions with positive parameters
+and suppose that each column parameter can be written
+$y=y_0e^\epsilon$ with $0\le\epsilon\le1$ and with $y_0$ taking at most
+$r$ values. The map
+
+$$
+T\longmapsto \sum_{x,y}\frac{y}{x+y} E_x T F_y
+$$
+
+has operator norm at most $C(1+\log r)$ with an absolute $C$.
+
+*Proof.* For a real threshold $u$ order the columns as
+$y_1<\cdots<y_r$. Assign a row $x$ to the cutoff
+$k=\#\{j:\log y_j-\log x<u\}$. The symbol of the threshold
+$\log y_j-\log x\ge u$ is then $1_{j>k}$. On the cyclic group
+of length $n=2r+1$, let $a$ be the indicator of the residues
+$1,\ldots,r$. As $1-r\le j-k\le r$, the symbol is exactly
+$a(j-k)$. The normalized Fourier coefficients obey
+$|\widehat a(0)|=r/n$ and
+
+$$
+ |\widehat a(h)|\le
+     \min\left(\frac r n,\frac1{n|\sin(\pi h/n)|}\right),
+ \qquad 1\le h\le n-1.
+$$
+
+The bound follows from the finite geometric sum. Summing these
+bounds gives $C(1+\log r)$ because
+$|\sin(\pi h/n)|\ge2\min(h,n-h)/n$. Each Fourier mode acts by
+multiplication by unitaries on the left and right, using the row
+classes and sorted column projections. The same bound holds for
+every threshold. For $\sigma(v)=(1+e^{-v})^{-1}$, integrate these
+threshold symbols against the probability density $\sigma'(u)$.
+The integrated symbol is $\sigma(\log y-\log x)=y/(x+y)$.
+
+This proves the bound for the representative parameters $y_0$.
+To pass to the actual parameters, write the correction as
+
+$$
+\int_0^1 \mathbf 1_{\{t\le\epsilon\}}
+                 \sigma'(\log y_0-\log x+t)\,dt.
+$$
+
+The indicator is a column projection. The other factor has Schur
+norm bounded by $(2\pi)^{-1}\|\widehat{\sigma'}\|_1$ by Fourier
+inversion, since each exponential in the difference is a product
+of a left and a right unitary. This integral of the Fourier transform
+is finite because $\sigma'$ and its second derivative are integrable.
+Integration over $t$ costs an absolute constant. Repeated
+representatives are grouped as spectral projections when applying
+the threshold estimate.
+$\square$
+

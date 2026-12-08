@@ -1,0 +1,21 @@
+**Corollary 964.3 (Directional trace and critical-copy consequences).**
+On any class of these tuples with a uniform directional bound
+$\|L_D(H)\|_1^2\le c\mathcal E_D(H)$, the finite coefficient is
+$c+O(\eta\ell_m)$ when $\eta\ell_m\le1$. Its error constant depends
+only on an upper bound on $c$. For finite families on a common
+output space, the decision risk of every bounded-loss collective
+experiment is approximated by the normalized Sylvester experiment
+whenever $\max(\eta\ell_m\sqrt{N\Delta})$ over the labels tends to zero.
+This includes bounded $N\Delta$ with $\eta\log(2m)\to0$, while the
+minimum retained and environmental eigenvalues may both tend to zero.
+In terms of the environmental condition number $\kappa_\tau$, the
+same estimate holds with $\ell_m$ replaced by a constant times
+$1+\log(1+\log\kappa_\tau)$.
+
+*Proof.* The trace triangle inequality and (952.5) give the
+coefficient bound by squaring
+$\sqrt{c(1+\eta)}+C\eta\ell_m$. The common identity map compares the
+reduced states in both directions using the last line of (964.1).
+Taking a prior average and optimizing the decision rule gives the
+risk estimate, as in Theorem 963.3. $\square$
+
