@@ -1,0 +1,21 @@
+## 467. Strict signed deficit on root neighborhoods containing the cusp
+
+Keep the literal cold and warm CAR jumps, the physical normalized
+energies and the coefficients of (459.1)–(459.2). Thus for a faithful
+root $S$ and $T=\operatorname{Tr}S^p$ put $\rho=S^p/T$,
+$D=d_{\beta_c}\otimes d_{\beta_w}$ and
+$\Delta_p=E_c+E_w-\alpha_p(\beta_c)D_{\rm rel}(\rho\Vert D)$.
+Write $q=\operatorname{Tr}\Pi_0\rho$, $H=S_{\rm vN}(P_c\rho)-S_{\rm vN}(\rho)$,
+$g=E_w(\rho)-E_w(P_c\rho)$ and
+$\theta=1-\alpha_p(\beta_c)/\alpha_p(\beta_w)$. The single-mode inequality
+and exact entropy decomposition of §462 give
+$$
+ \Delta_p\ge F_p+\theta E_w+(1-\theta)g,\qquad
+ F_p=E_c-\alpha_p(\beta_c)(k_{\beta_c}(q)+H).
+$$
+
+Here $P_c$ pinches the two cold sectors and $k_{\beta_c}$ is their
+binary relative entropy. The monotonicity of $\alpha_p$ gives
+$\theta\ge0$ at warm subcap fields. The terms $E_c,E_w,g$ are nonnegative
+by the signed energy and parity estimates of §462. [Wu, arXiv:2610.33686v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3.E54)
+

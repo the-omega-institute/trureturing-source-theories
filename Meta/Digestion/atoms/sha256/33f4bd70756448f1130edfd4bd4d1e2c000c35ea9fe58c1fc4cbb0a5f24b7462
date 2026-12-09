@@ -1,0 +1,56 @@
+**Theorem 467.2 (The physical cold-field cusp at every warm subcap field).**
+Set $\beta_c=12\log2$ and $0\le\beta_w\le\beta_c$.
+For $3\le p\le3+10^{-12}$ and every Hermitian $S$ within
+operator distance $10^{-6}$ of the complex cold-block orbit of
+$R_* = R(4/5,2/5,\pi)$, one has
+$\Delta_p>1/50000+\theta E_w+(1-\theta)g$.
+The tube contains the moving cusp roots with phases
+$|\phi-\pi|\le10^{-6}$ for this full exponent interval.
+
+**Proof.** At $p=3$ the attained joint-trace formula of §464 applies
+to $R_*$. Its high transverse Gram determinant is zero and its
+value uses the same rotation in both directed traces. The exact
+Sturm and logarithm replay gives the homogeneous cold minimum
+$f_3>9/10$, $T_*<37000$, and root spectrum in $(9/10,33)$,
+where $f_p=T F_p$.
+On any segment from a physical center to $S$, the spectrum lies in
+$[1/3,33]$ and $1/125<q<13/1000$ at exponent three. The cubic
+trace derivatives are bounded by $13068\|dS\|_{\rm op}$, and the
+rank-two cold trace derivative by half this bound. For
+$K=T(k_{\beta_c}(q)+H)$, its input-density gradient is the sum
+of the binary population logarithms and
+$\log(S^3)-\log(P_cS^3)$, of norm less than $18$.
+Consequently $|df_3|<92000\|dS\|_{\rm op}$ by the energy product
+rule and $\alpha_3<253/1000$.
+
+For $3\le p\le4$ put $n=33^4$. The density trace is at most $4n$
+and the trace norm of its exponent derivative at most $16n$.
+The two mixed-trace coefficients are bounded by $512$ and $16$,
+and their absolute derivatives obey the same respective bounds. The energy prefactor and its derivative
+are bounded by $1/1000$ and $1/8000$. Their product rule bounds
+the energy derivative by $93000000$. For $K$ at these exponents,
+both occupations are at least $1/(162n)$, so the gradient norm
+is below $60$ using the interval $[1/3,33]$. Also $K<40n$ by the
+pinching entropy estimate, $\alpha_p\le1/2$ and
+$|\partial_p\alpha_p|<3/2$ from its hyperbolic expression at the
+fixed field. Thus the entropy product derivative is at most
+$(3/2)40n+(1/2)60\cdot16n$. In total $|\partial_pf_p|<10^9$.
+The root and exponent perturbations therefore give
+$f_p>807/1000$, while $T<40000$. The signed split gives the margin.
+
+At $\phi=\pi$ the imaginary part of the high crossed entry of
+$R^{p-1}$ at $x=4/5$ is nonnegative by the divided-difference
+formula of §466. At $p=3$ the same entry's imaginary part is
+$-d(x-4/5)$. The exponent derivative of the power has norm
+less than $4\cdot33^3$, so at $x=4/5+200000(p-3)$ this
+imaginary part is strictly negative for $p>3$. The intermediate
+value theorem finds the cusp amplitude within $2\cdot10^{-7}$
+of $4/5$. The two perturbed entries of $R$ lie in disjoint
+Hermitian pairs, so a phase displacement of at most $10^{-6}$
+keeps the new root within $4\cdot10^{-7}$ of $R_*$. This proves
+the claimed neighborhood inclusion. $\square$
+
+For both theorems the homogeneous deficit for Wu's physical
+observable $D^{-1/(2p)}SD^{-1/(2p)}$ is exactly $T\Delta_p$.
+[Exact cusp and constants replay](../../wu-cubic-cusp-467/replay.py)
+
