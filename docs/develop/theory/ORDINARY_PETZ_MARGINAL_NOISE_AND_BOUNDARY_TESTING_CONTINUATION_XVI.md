@@ -4409,7 +4409,7 @@ For (1019.3), telescoping bounds the tensor error by $N$ times the one-copy erro
 
 ## 1020. Resolvent rigidity and finite compression for noncommuting retained qubit flags
 
-All spaces are finite dimensional. Use the actual retained qubit marginals $P,Q$ of the source $\rho$ and reference $\sigma$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Fix $\kappa,\omega>0$ and impose
+All spaces are finite dimensional. Use the actual retained qubit marginals $P,Q$ of the source $\rho$ and reference $\sigma$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $Y=\sqrt{\sigma}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{\sigma}$ for its ordinary Petz return. The score at positive loss is $\|\rho-Y\|_1^2/\Delta$. Fix $\kappa,\omega>0$ and impose
 $$
  Q\ge\kappa I,\qquad \|[P,Q]\|_2\ge\omega .
 \tag{1020.1}
@@ -4448,7 +4448,7 @@ $$
 \tag{1020.5}
 $$
 
-For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The lifted adjoint is multiplication by the environmental identity, so its Schwarz defects vanish. These supported formulas apply to singular reference matrices because $E_u$ lies in the range of $M_u$ on the ambient Hilbert–Schmidt space.
+For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The full-space identity of Theorem 209.1 applies when $\sigma$ is singular. On the ambient Hilbert–Schmidt space $\rho$ belongs to the range of $M_u$, and hence so does $E_u$. The two off-diagonal blocks relative to the reference support supply the two Schwarz terms of the adjoint restricted to that support.
 
 The positive block estimate $\rho\le 2I_R\otimes\rho_E$, and the same estimate for $\sigma$, follow by applying Cauchy–Schwarz to the two positive block rows in a retained orthonormal basis. Thus $M_u\le 4\max(1,u)\mathcal J$. The variational formula for the supported inverse then gives
 $$
@@ -4465,7 +4465,7 @@ $$
 $$
 Here $M$ is the grouping acting with the retained identity, $D_M$ is the supported ordinary reference Petz decoder completed off its support, and $Y_M$ is the recomputed ordinary return. No positive lower bound on a conditional eigenvalue or flag probability enters $k$. For a strict input score above $6+\eta$, $\eta>0$, one may take $D_*=2/3$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ to obtain a compressed score above $6+\eta/2$.
 
-*Proof.* For any cell $b$ use averages $\bar S_b,\bar T_b$ under $\lambda_i=w_i/\sum_{j\in b} w_j$. Its normalized decoder branches are $\sqrt{\lambda_i}V_i$ with $V_i=\sqrt{T_i}\,\bar T_b^{-1/2}$ on the support. They satisfy $\sum_{i\in b}\lambda_i V_i^*V_i=\Pi_{\bar T_b}$. The conditional decoder therefore contracts the trace norm of supported Hermitian input. Its decoded source block is $w_i V_i\bar S_b V_i^*$ and the same identity gives the exact benchmark transport by substituting the recomputed return. The grouping is environmental, so it preserves both marginals and makes the true loss nonincreasing by data processing.
+*Proof.* For any cell $b$ use averages $\bar S_b,\bar T_b$ under $\lambda_i=w_i/\sum_{j\in b} w_j$. Its normalized decoder branches are $\sqrt{\lambda_i}V_i$ with $V_i=\sqrt{T_i}\,\bar T_b^{-1/2}$ on the support. We have $\operatorname{supp}S_i\subseteq\operatorname{supp}T_i\subseteq\operatorname{supp}\bar T_b$. They satisfy $\sum_{i\in b}\lambda_i V_i^*V_i=\Pi_{\bar T_b}$. The conditional decoder therefore contracts the trace norm of supported Hermitian input. Its decoded source block is $w_i V_i\bar S_b V_i^*$ and the same identity gives the exact benchmark transport by substituting the recomputed return. The grouping is environmental, so it preserves both marginals and makes the true loss nonincreasing by data processing.
 
 For small losses put $r_i=(\|S_i-P\|_2^2+\|T_i-Q\|_2^2)^{1/2}$ and use (1020.3). Group the labels with $\|T_i-Q\|_2>\kappa/2$ into one cell. Their total $w_i$ mass is at most $8C\Delta/\kappa^2$. The decoded source and original source on that cell both have the original cell source mass, at most twice its $w_i$ mass. The contribution to the source error is therefore $O_{\kappa,\omega}(\Delta)$.
 
@@ -4480,7 +4480,7 @@ $$
  \sum_i w_i\operatorname{Tr}S_i(\log S_i-\log T_i)
    =D(\rho\Vert\sigma)\le D_*+\log(1/\kappa)
 $$
-bounds the small-reference source mass $\sum_i w_i\operatorname{Tr}S_i(I-H_i)$ by $C(\kappa,D_*)/|\log\tau|$. To see this, $\sum_i w_i\operatorname{Tr} S_i\log S_i$ is bounded above since $0\le S_i\le 2I$, and the negative part of $-\log T_i$ is bounded by $\log 2$ on its support. The state support inclusion removes all zero reference terms. Splitting the off-diagonal parts of $S_i$ by the two projections and applying Hilbert–Schmidt Cauchy–Schwarz therefore gives
+bounds the small-reference source mass $\sum_i w_i\operatorname{Tr}S_i(I-H_i)$ by $C(\kappa,D_*)/|\log\tau|$. Convexity of $x\log x$ and $\sum_i w_i\operatorname{Tr}S_i=1$ give $\sum_i w_i\operatorname{Tr} S_i\log S_i\ge-\log 2$. On the reference support, $-\log T_i\ge |\log\tau|(I-H_i)-(\log 2)I$ since $T_i\le2I$. The state support inclusion removes all zero reference terms. Splitting the off-diagonal parts of $S_i$ by the two projections and applying Hilbert–Schmidt Cauchy–Schwarz therefore gives
 $$
  \sum_i w_i\|S_i-S_i^+\|_1\le C'|\log\tau|^{-1/2}.
 $$

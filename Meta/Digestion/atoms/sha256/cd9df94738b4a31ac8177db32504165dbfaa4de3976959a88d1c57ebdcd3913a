@@ -1,9 +1,0 @@
-## 1020. Resolvent rigidity and finite compression for noncommuting retained qubit flags
-
-All spaces are finite dimensional. Use the actual retained qubit marginals $P,Q$ of the source $\rho$ and reference $\sigma$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Fix $\kappa,\omega>0$ and impose
-$$
- Q\ge\kappa I,\qquad \|[P,Q]\|_2\ge\omega .
-\tag{1020.1}
-$$
-Here $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The source marginal $P$ may be singular. All logarithms are natural and all trace norms are unhalved.
-

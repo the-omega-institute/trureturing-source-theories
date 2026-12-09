@@ -30,7 +30,7 @@ $$
 \tag{1020.5}
 $$
 
-For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The lifted adjoint is multiplication by the environmental identity, so its Schwarz defects vanish. These supported formulas apply to singular reference matrices because $E_u$ lies in the range of $M_u$ on the ambient Hilbert–Schmidt space.
+For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The full-space identity of Theorem 209.1 applies when $\sigma$ is singular. On the ambient Hilbert–Schmidt space $\rho$ belongs to the range of $M_u$, and hence so does $E_u$. The two off-diagonal blocks relative to the reference support supply the two Schwarz terms of the adjoint restricted to that support.
 
 The positive block estimate $\rho\le 2I_R\otimes\rho_E$, and the same estimate for $\sigma$, follow by applying Cauchy–Schwarz to the two positive block rows in a retained orthonormal basis. Thus $M_u\le 4\max(1,u)\mathcal J$. The variational formula for the supported inverse then gives
 $$
