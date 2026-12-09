@@ -1,0 +1,41 @@
+### 89.8. Why the present estimates stop here
+
+Apply Theorem 88.1 at the inner degree $m$ and compress its tails to the middle/middle rectangle. With $c_0=12r^2$, $c_1=12r^2(1+h)^2$ and the same $\Lambda_c$ as in §88,
+
+$$
+\begin{aligned}
+\|\mathsf M_0D\mathsf M_1\|_{\rm HS}^2
+ &\le4R^{2B}\exp\left\{-ET
+ -T\Lambda_{c_0}\left(\frac{m+1}{T}\right)
+ -T\Lambda_{c_1}\left(\frac{m+1}{T}\right)\right\},\\
+T\Lambda_{c_0}\left(\frac{m+1}{T}\right)
+ +T\Lambda_{c_1}\left(\frac{m+1}{T}\right)
+ &=2\left(\frac1{c_0}+\frac1{c_1}\right)\frac{(m+1)^2}{T}=o(T)
+ \quad\text{eventually}.
+\end{aligned}
+\tag{89.36}
+$$
+
+Thus this gain is nonnegative but sublinear, and gives only an upper bound $e^{-ET+o(T)}$, not a matching asymptotic value or the squared residual rate in (89.34).
+
+The exact Gram positivity gives an equally explicit limitation for the feedback. Write $G_i^I=I_iJ_iI_i$ on the inner space and $t_i=\|C_i^M\|_{\rm op}\le1$. By its Gram Schur inequality,
+
+$$
+L_i^*(G_i^I)^{-1}L_i\le C_i^M,\qquad
+\|L_0^*(x_W)_{01}+(x_W)_{10}L_1\|_{\rm HS}^2
+ \le(t_0+t_1)e_W.
+\tag{89.37}
+$$
+
+For the second bound, put
+$a_0=\|(G_0^I)^{1/2}(x_W)_{01}\|_{\rm HS}$ and
+$a_1=\|(x_W)_{10}(G_1^I)^{1/2}\|_{\rm HS}$. The first inequality bounds the two feedback norms by $\sqrt{t_0}a_0$ and $\sqrt{t_1}a_1$. The separate column and row contributions used in the proof of (89.26) give $a_0^2+a_1^2\le e_W$. Cauchy--Schwarz proves (89.37).
+
+Equations (89.27), (89.36) and (89.37), combined by absolute values, give only $\|r_M\|_{\rm HS}^2\le e^{-ET+o(T)}$. They do not give (89.34), which needs a further $E$ in the squared residual exponent. Cancellation of the actual cross source against its two same-class Gram feedback terms, or adequate control of the weaker exact energy (89.33), remains missing. Taking an inner cutoff proportional to $T$ makes the additive Fourier gain extensive, but also makes the imported coercivity inverse loss extensive. No estimate here proves that those losses compensate.
+
+Relative to the assigned chapters, §85 supplies the exact physical amplitude tails; (89.6) makes their exponent exceed $3E$. This settles the mixed blocks left unestimated after §88, as well as the outer Schur feedback. Section 86 supplies the exact ridge and prior-scope equivalences; (89.18) reduces its open energy to the exact retained Gram problem. Section 87 supplies sublinear-degree coercivity; Lemma 89.4 controls the interaction of its two low strips. Section 88's additive gain still does not settle the dressed middle/middle source. None of these steps removes endpoint masses, assumes Toeplitz Grams or angle-shift covariance, resamples frames, or substitutes an arbitrary positive-semidefinite pair for the stationary experiment.
+
+The fixed-small-contrast theorem of base §§45--47 retains its exact scope: there is an unspecified $h_*>0$ such that its conclusions hold for every fixed $0<h<h_*$, with uniform original-prior upper bounds and the stated Haar/minimax conclusions. It does not resolve every prescribed $h\in(0,1]$, including $h=1$. Section 89 neither extends that interval nor asserts a full-band counterexample, a harmful common weighted physical mode, or an all-contrast minimax equality. Its unconditional results are the mixed residual estimates, exact compression error, and union-of-strips energy bound; (89.33) is the remaining physical question.
+
+This standalone addition derives from the complete independent Codex CLI proof *Mixed Fourier residuals for the genuine stationary MPS Haar experiment*, 9 December 2026, `independent-proof.txt`. Its Theory inputs are Continuation I §§84.1--84.2, 85--88 and base (15.5), §§45--47 at commit `4ac9427cdbce5cee90e742e4b6963e0508081bf9`; read-only comparison confirmed both relevant source files agree with that pin. The new deductions are source-derived proofs, with exact rational checks of the constants in (89.6) and (89.10). No worldwide novelty, Pro review, Lean/kernel verification, or official acceptance is claimed.
+

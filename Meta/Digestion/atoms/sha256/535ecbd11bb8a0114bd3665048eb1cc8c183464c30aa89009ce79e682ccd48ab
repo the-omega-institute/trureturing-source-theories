@@ -1,0 +1,47 @@
+**Lemma 89.4 (Union coercivity including interaction).** Suppose $I_iJ_iI_i\ge\kappa_i I_i$, with $0<\kappa_i\le1$. Put $\widehat U_i=U_iP_i$. For every $X\in W$ and every $p>0$,
+
+$$
+e_p(X):=\|\widehat U_0X\|_{\rm HS}^2+
+\|X\widehat U_1^*\|_{\rm HS}^2+p\|X\|_{\rm HS}^2
+ \ge\frac{\kappa_0\kappa_1}{6}\|X\|_{\rm HS}^2.
+\tag{89.25}
+$$
+
+*Proof.* The middle-1 columns of $\widehat U_0X$ and the middle-0 rows of $X\widehat U_1^*$ give, as separate terms in the two squared norms,
+
+$$
+\kappa_0\|X_{01}\|_{\rm HS}^2+
+\kappa_1\|X_{10}\|_{\rm HS}^2\le e_p(X).
+\tag{89.26}
+$$
+
+The inner-1 columns of the first norm, together with $\|U_0\mathsf M_0\|_{\rm op}\le1$, also imply
+
+$$
+\begin{aligned}
+\sqrt{\kappa_0}\|X_{00}\|_{\rm HS}
+&\le\|U_0I_0X_{00}\|_{\rm HS}\\
+&\le\|U_0I_0X_{00}+U_0\mathsf M_0X_{10}\|_{\rm HS}
+       +\|U_0\mathsf M_0X_{10}\|_{\rm HS}\\
+&\le\sqrt{e_p(X)}+\|X_{10}\|_{\rm HS}
+ \le(1+\kappa_1^{-1/2})\sqrt{e_p(X)}.
+\end{aligned}
+$$
+
+Hence $\|X_{00}\|^2\le4e_p(X)/(\kappa_0\kappa_1)$, while (89.26) bounds the other two blocks. Their sum is at most $6e_p(X)/(\kappa_0\kappa_1)$. This proof includes the exact coupling between the strips; it assumes no invariance or diagonal approximation of the three rectangles. $\square$
+
+For the actual stationary supplies, Theorem 87.1 gives
+$\kappa_i=e^{-C_i(m+B+\log(T+1))}$ uniformly over all original sectors, with the actual Haar masses and the merged circle when $h=1$. Its hypotheses hold eventually: $\max_b\ell_b\ge T/B\to\infty$ and $T\ge5m+9+6B$ when $m,B=o(T)$.
+
+Let $\widehat{\mathcal L}_p$ be the exact compressed Sylvester operator of (89.14), $d=D_{00}$, $d_W$ its projection to $W$, and $\mathcal A_W=W\widehat{\mathcal L}_pW$. Define $x_W=\mathcal A_W^{-1}d_W$. Lemma 89.4 gives the physical energy bound on the entire union,
+
+$$
+e_W:=\langle d_W,\mathcal A_W^{-1}d_W\rangle=e_p(x_W)
+ \le\frac{6}{\kappa_0\kappa_1}\|d_W\|_{\rm HS}^2
+ \le\frac{6R^{2B}}{\kappa_0\kappa_1}e^{-ET}
+ \le e^{-ET+o(T)}.
+\tag{89.27}
+$$
+
+The last inequality holds for $B=o(T)$ and $m=o(T)$, in particular at $p=p_*$. It controls arbitrary interaction of the two strips rather than just a trial supported wholly in either one.
+

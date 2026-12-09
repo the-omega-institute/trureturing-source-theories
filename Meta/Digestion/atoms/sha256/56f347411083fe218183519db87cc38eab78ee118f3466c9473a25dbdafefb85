@@ -1,0 +1,37 @@
+### 89.5. The outer Schur feedback is controlled
+
+Split the full Hilbert--Schmidt space into the retained low/low rectangle $L$ and its orthogonal complement $N$, and write
+
+$$
+\mathcal L_p=
+\begin{pmatrix}\mathcal A_p&\mathcal B_p\\\mathcal B_p^*&\mathcal C_p\end{pmatrix},
+\qquad \mathcal A_p,\mathcal C_p\ge pI,
+\qquad b_T=\sqrt{\tau_0}+\sqrt{\tau_1}.
+\tag{89.21}
+$$
+
+Here $\mathcal A_p$ is exactly the operator in (89.14). By (89.13), $\|\mathcal B_p\|\le b_T$, whence
+
+$$
+\begin{aligned}
+\big\|\mathcal A_p^{-1/2}\mathcal B_p\mathcal C_p^{-1}
+\mathcal B_p^*\mathcal A_p^{-1/2}\big\|
+ &\le b_T^2/p^2,\\
+\frac{b_T^2}{p_*^2}
+ &\le2(c_{h,0}+c_{h,1})e^{-(\gamma_h-2E)T}=o(1).
+\end{aligned}
+\tag{89.22}
+$$
+
+Therefore, whenever $b_T^2/p^2<1$, the exact outer Schur complement satisfies
+
+$$
+\mathcal A_p-\mathcal B_p\mathcal C_p^{-1}\mathcal B_p^*
+ \ge(1-b_T^2/p^2)\mathcal A_p.
+\tag{89.23}
+$$
+
+There is no remaining uncontrolled outer low/high feedback at (89.5). Theorem 88.1's additive estimate for high/high remains valid; at these cutoffs its $4R^{2B}e^{-2ET}$ bound is weaker than the physical amplitude-product bound in (89.13).
+
+This does not bound the energy within $\mathcal A_p$. Applying Theorem 87.1 at the linear degrees $n_i$ yields only $A_i^L\ge e^{-C_i(n_i+B+\log(T+1))}P_i$, with a potentially extensive inverse loss. Its allocation hypotheses hold eventually for these cutoffs and $B=o(T)$, but the resulting $O_h(T)$ loss cannot be called $o(T)$.
+

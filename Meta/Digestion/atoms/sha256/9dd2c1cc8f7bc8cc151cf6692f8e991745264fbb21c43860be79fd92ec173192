@@ -1,0 +1,4 @@
+## 89. Physical mixed Fourier residuals and the remaining middle/middle energy
+
+At the exact cutoffs of Corollary 88.2, the squared physical Haar amplitude tails decay faster than three copies of the true pair rate. This controls both outer mixed Sylvester residuals, including the within-class off-diagonal Gram terms, and makes the full physical ridge energy equivalent to its exact finite Fourier compression. Inside that compression, the union of two sublinear Fourier strips has the required energy bound even with their interaction included. The energy still unestimated is an explicit middle/middle Schur expression. The all-contrast full-band assertion remains open.
+

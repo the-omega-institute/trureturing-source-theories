@@ -1,0 +1,57 @@
+### 89.1. Original preparation, Haar masses and spectral quantities
+
+Fix $h\in(0,1]$, put $\delta_0=0$, $\delta_1=h$, and retain the physical transitions of (84.1):
+
+$$
+\begin{gathered}
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad R=\frac ba=\frac{79}{72},\\
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\\
+u_t=u\cos t+v\sin t,\qquad v_t=-u\sin t+v\cos t,\\
+M_\delta(t)=P+rQ+r(u_tv_t^{\mathsf T}+\delta v_tu_t^{\mathsf T}).
+\end{gathered}
+\tag{89.1}
+$$
+
+Here $(u,v)$ ranges over ordered orthonormal frames of $\mathbf1^\perp$. All entries lie in $[a/3,b/3]$. The tensors are $\sqrt{M_{ij}}\,|i\rangle\langle j|$ in the column-transition convention. Each distinct physical orientation circle has period $\pi$. The original probability Haar measure $H_\delta$ gives each of the two circles mass $1/2$ for $\delta<1$; at $\delta=1$ duplicate circles are merged and the single physical circle has mass one. On a component of mass $w$, the orthonormal complex Fourier functions are $w^{-1/2}e^{2ikt}$ supported on that component. The real sine/cosine basis gives the same projections.
+
+A legal supply has positive integer block lengths $\ell_b$ and $T=\sum_{b=1}^B\ell_b$. One frame is shared across all true blocks under each hypothesis; the two hypothesis frames are independent. For every original endpoint tuple $z=((i_b,j_b))_{b=1}^B$, keep exactly
+
+$$
+\begin{aligned}
+v_{i,z}(M)[\omega]
+ &=3^{-B/2}\prod_{\text{edges of }\omega}\sqrt{M_{x_kx_{k-1}}},\\
+\|v_{i,z}(M)\|^2
+ &=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\\
+\langle v_{0,z}(M),v_{1,z}(N)\rangle
+ &=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},\qquad
+G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{89.2}
+$$
+
+Here $\omega$ ranges over legal path tuples with those endpoints. Different original endpoint tuples are orthogonal sectors. The amplitude has one stationary factor per true block, with no bridge normalization or new preparation at an artificial boundary. Let $U_i$ be synthesis by these vectors on $\mathscr H_i=\bigoplus_z L^2(H_{\delta_i})$. Then
+
+$$
+A_i=U_iU_i^*,\qquad J_i=U_i^*U_i,\qquad D=U_0^*U_1,\qquad
+\operatorname{Tr}A_i=\operatorname{Tr}J_i=\|U_i\|_{\rm HS}^2=1,
+\qquad \|U_i\|_{\rm op}\le1.
+\tag{89.3}
+$$
+
+All operator spaces below consist of sector-preserving Hilbert--Schmidt maps; each formula is the direct sum over the genuine $z$. Every Gram entry is its exact Haar integral of (89.2), including the original orientation and endpoint weights. The global trace-one bound in (89.3) does not normalize any individual sector.
+
+Write $E=E_{\rm pair}(h)=\min_{M\in\mathcal M_0,N\in\mathcal M_h}-2\log\rho(G(M,N))>0$. For a common $p>0$, Proposition 86.3 gives
+
+$$
+\begin{gathered}
+\mathcal L_pX=J_0X+XJ_1+pX,\qquad
+K_p=\langle D,\mathcal L_p^{-1}D\rangle,
+\qquad F(p)=p^2\|\mathcal L_p^{-1}D\|_{\rm HS}^2,\\
+d_T:=\|D\|_{\rm HS}^2=\operatorname{Tr}(A_0A_1)
+ \le R^{2B}e^{-ET}.
+\end{gathered}
+\tag{89.4}
+$$
+
+Thus $K_p$ is the sum of the original weights $\lambda_{z,j}\mu_{z,k}|\langle a_{z,j},c_{z,k}\rangle|^2$ divided by $\lambda_{z,j}+\mu_{z,k}+p$; $F(p)$ uses the same weights times $p^2/(\lambda_{z,j}+\mu_{z,k}+p)^2$. Zero eigenvalues contribute zero. These denominators and the common ridge are never replaced by sector-dependent ones.
+

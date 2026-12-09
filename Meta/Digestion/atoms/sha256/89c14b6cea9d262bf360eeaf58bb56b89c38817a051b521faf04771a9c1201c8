@@ -1,0 +1,23 @@
+### 89.3. Exact mixed residuals and compression error
+
+Use the exact within-class blocks
+
+$$
+A_i^L=P_iJ_iP_i,\qquad B_i=P_iJ_iQ_i,\qquad C_i^H=Q_iJ_iQ_i,
+\qquad D_{ab}=P_{0,a}DP_{1,b},\quad P_{i,0}=P_i,\ P_{i,1}=Q_i.
+\tag{89.12}
+$$
+
+Here $A_i^L$ is a label Gram, not a trace-renormalized physical state. The synthesis factorization (89.3) proves
+
+$$
+\|B_i\|_{\rm op}^2\le\tau_i,\qquad
+\|D_{01}\|_{\rm HS}^2\le\tau_1,\qquad
+\|D_{10}\|_{\rm HS}^2\le\tau_0,\qquad
+\|D_{11}\|_{\rm HS}^2\le\tau_0\tau_1.
+\tag{89.13}
+$$
+
+For example $B_i=(U_iP_i)^*U_iQ_i$, with $\|U_iP_i\|_{\rm op}\le1$ and $\|U_iQ_i\|_{\rm op}^2\le\tau_i$. For the last inequality use
+$\|(U_0Q_0)^*U_1Q_1\|_{\rm HS}^2\le\|U_0Q_0\|_{\rm op}^2\|U_1Q_1\|_{\rm HS}^2$. These are bounds on the whole sector direct sum, without a factor $9^B$.
+

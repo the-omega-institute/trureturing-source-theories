@@ -1,0 +1,11 @@
+### 89.6. Coercivity on the union of two sublinear Fourier strips
+
+Fix an integer $m=m(T)=o(T)$, for example $\lfloor T^{2/3}\rfloor$, eventually smaller than both $n_i$. Let $I_i\le P_i$ project onto degrees $|k|\le m$, and put $\mathsf M_i=P_i-I_i$. The symbols $\mathsf M_i$ denote label projections, not physical transition matrices. The union of the two inner strips is the subspace
+
+$$
+W=\{X=P_0XP_1:\mathsf M_0X\mathsf M_1=0\},\qquad
+X=\begin{pmatrix}X_{00}&X_{01}\\X_{10}&0\end{pmatrix}
+\quad\text{in the }(I_i,\mathsf M_i)\text{ decomposition}.
+\tag{89.24}
+$$
+

@@ -1,0 +1,42 @@
+**Corollary 89.3 (Equivalent retained energy).** Fix $h\in(0,1]$ and any sequence of legal supplies with $B=o(T)$. Then
+
+$$
+K_{H,p_*}\le e^{-ET+o(T)}
+\quad\Longleftrightarrow\quad
+k_{p_*}\le e^{-ET+o(T)}.
+\tag{89.18}
+$$
+
+Here the subscript $H$ emphasizes the pair of full physical Haar priors. By Theorem 86.2, either side is equivalent to
+
+$$
+F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}
+$$
+
+for **every fixed pair of allowed independent Borel priors and every fixed $0<s<E$**, and also to the full-family minimax upper bound $e^{-ET+o(T)}$ for genuine collective binary measurements. If this bound is proved, the minimax exponent is exactly $E$; the resulting floor upper bound holds uniformly over all allowed priors, including supply-dependent, atomic and singular priors, and all $s\ge0$. No assertion of exact Bayes exponent for each singular prior pair follows.
+
+*Proof.* The nonnegative error in (89.16) has an exponent strictly better than $E$ because $\eta_h>0$ and $B=o(T)$, proving (89.18). To retain the precise scope of §86, let $N_T=9^B\binom{T+8}{8}$ and let $1\le L_T\le C_h^{\rm dom}(T+1)$ be its Haar domination constant. Lemma 86.1 and Theorem 86.2 give, for every allowed prior pair $\pi$ and every common $q>0$,
+
+$$
+\begin{aligned}
+R_{\rm minimax}^*
+ &\le8L_T(K_{H,p_*}+N_Tp_*/4),\\
+F_\pi(q)&\le4L_Tq(K_{H,p_*}+N_Tp_*/4).
+\end{aligned}
+\tag{89.19}
+$$
+
+Since $\log N_T=o(T)$, the proposed estimate on $k_{p_*}$ would give the claimed uniform upper bounds via (89.16). These are uniform in the priors and $s$ on the stated supply sequence. No new uniform rate over all supply sequences is assumed. Conversely §86 supplies the Haar energy bound from its fixed-prior, fixed-$s$ band. $\square$
+
+There is also an exact comparison with the retained floor:
+
+$$
+\big|\sqrt{F(p)}-\sqrt{f_p}\big|
+ \le\|R_p\|_{\rm HS},\qquad
+\sup_{0\le s\le E}\|R_{e^{-sT}}\|_{\rm HS}^2
+ \le C_hR^{2B}e^{-(2E+\eta_h)T}.
+\tag{89.20}
+$$
+
+Indeed $\mathcal L_p^{-1}D=X_p+\mathcal L_p^{-1}R_p$ and $\|p\mathcal L_p^{-1}\|\le1$; the bound in (89.15) is no larger for $p\ge p_*$. Thus the desired floor rate on $[0,E]$ is equivalent to that for $f_{e^{-sT}}$. The compressed eigenvalues have not been relabeled as the original ones: (89.15) and (89.20) are the actual transfer statements. In particular a small residual does not bound $k_{p_*}$; its energy remains to be proved.
+
