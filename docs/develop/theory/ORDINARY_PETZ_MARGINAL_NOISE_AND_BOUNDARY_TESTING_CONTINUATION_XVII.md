@@ -1524,3 +1524,653 @@ Here each $a_i$ is its likelihood ratio and $\varepsilon(a)=O(\log\log a/\log a)
 *Proof.* At fixed data the theorem gives $2(1-F_i)\le(K_a+o(1))\Delta_i$. A label with zero Hessian has an exact return in this chart. The maximum over finitely many labels preserves the small-error term. Since root fidelity multiplies over copies, $\liminf F_i^{2N}\ge\exp(-K_a b)$ uniformly over the label set. The Fuchs–van de Graaf inequality gives the claimed half-trace comparison. The reverse channel is the ordinary return for the same actual reference for every label. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1045. Uniform finite-displacement sharp bounds for the diagonal-retained ordinary return
+
+The all-spectral differential bounds of §§1043–1044 extend to actual
+finite displacements with a uniform loss-relative remainder. The
+smallness condition is relative operator smallness at the physical
+source and reference centers. No fixed spectral bounds on the
+environmental densities, dimension bound, or lower bound on either
+retained population is imposed. All logarithms are natural. The
+one-copy trace norm is unhalved; fidelity means root fidelity.
+
+**Theorem 1045.1 (Uniform finite trace and fidelity bounds).** Let
+$B,F>0$ be density matrices on any finite-dimensional environment,
+and let $p,q,h,l>0$, $p+q=h+l=1$. On the retained qubit and environment
+put
+$$
+\begin{gathered}
+ P=\operatorname{diag}(p,q),\qquad Q=\operatorname{diag}(h,l),\qquad
+ R_0=\operatorname{diag}(pB,qF),\qquad A=\operatorname{diag}(hB,lF),\\
+ \rho=R_0+D,\qquad \sigma=A+Z,\qquad
+ Z=\sqrt{hl}\begin{pmatrix}0&W\\W^*&0\end{pmatrix},\\
+ D=D^*,\qquad \operatorname{Tr}_E D=0,\qquad
+ \operatorname{Tr}_E W=0,\\
+ \lambda=p/h,\qquad \mu=q/l,\qquad
+ T=\operatorname{diag}(\lambda,\mu)\otimes I_E,\qquad
+ a=\mu/\lambda\ge2,\\
+ \alpha=\max\{\|R_0^{-1/2}DR_0^{-1/2}\|,
+                 \|A^{-1/2}ZA^{-1/2}\|\}\le\tfrac12.
+\end{gathered}
+\tag{1045.1}
+$$
+The real displacement has been absorbed into $D,Z$. The states are
+faithful and their actual retained marginals are exactly $P,Q$.
+Define the true loss and the actual ordinary Petz return by
+$$
+\begin{gathered}
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+ Y=\sqrt\sigma\,T\sqrt\sigma,\qquad e=\|\rho-Y\|_1,\\
+ \mathrm F(\rho,Y)=\|\sqrt\rho\sqrt Y\|_1,\qquad
+ C(p,q)=4[q+M(\min(p,q),q)],\qquad
+ M(x,y)=\int_0^1x^v y^{1-v}\,dv,\\
+ K_*=\max_{s>0}\frac{M(1,s)+s}{1+s}
+       =1.264422869\ldots .
+\end{gathered}
+\tag{1045.2}
+$$
+Let $H$ be the Hessian at zero of the true loss along
+$(R_0+uD,A+uZ)$, as in (1043.5), and use exactly the scalar upper
+error $\varepsilon(a)$ of (1043.22). There is a universal constant
+$c$, independent of all the data in (1045.1), such that
+$$
+\begin{gathered}
+ \frac{H}{2(1+\alpha)}\le\Delta\le\frac{H}{2(1-\alpha)},\\
+ e^2\le[C(p,q)+4\varepsilon(a)+c\alpha]\Delta,\\
+ 2[1-\mathrm F(\rho,Y)]
+       \le[K_*+\varepsilon(a)+c\alpha]\Delta.
+\end{gathered}
+\tag{1045.3}
+$$
+Enlarging the same universal constant if necessary, for
+$\alpha\le1/4$ one also has
+$$
+ -2\log\mathrm F(\rho,Y)
+       \le[K_*+\varepsilon(a)+c\alpha]\Delta.
+\tag{1045.4}
+$$
+Here $\varepsilon(a)\ge0$ is bounded on $[2,\infty)$ and tends to
+zero, with the rate $O(\log\log a/\log a)$ proved in §1043. Thus
+$a\ge2$ suffices for uniform nonlinear control; a large likelihood
+ratio gives the stated small spectral error. Neither collapse of
+$l$ alone nor a bound on the separate populations replaces this
+likelihood condition. If $H=0$, then $D=Z=0$ and $\rho=Y=R_0$.
+The limiting coefficients $C(p,q)$, for every fixed positive $p,q$,
+and $K_*$ are sharp as $a\to\infty$, $\alpha\to0$.
+
+*Proof.* We retain ordinary physical traces and the full finite
+Hessian throughout.
+
+*Exact loss, including the whole resolvent integral.* On the
+Hilbert–Schmidt space use $\langle X,Y\rangle=\operatorname{Tr}X^*Y$
+and
+$$
+ \mathsf A_t(u)=L_{A+uZ}+tR_{R_0+uD},\qquad
+ X_t=X_t^{\rm ret}\otimes I_E,\qquad
+ X_t^{\rm ret}=(L_Q+tR_P)^{-1}P.
+$$
+For any faithful states $\eta,\xi$, the scalar integral for
+$-\log$ applied to $L_\xi R_\eta^{-1}$ gives
+$$
+ D(\eta\Vert\xi)=\int_0^\infty
+ \left[\langle\eta,(L_\xi+tR_\eta)^{-1}\eta\rangle
+                      -\frac{\operatorname{Tr}\eta}{1+t}\right]dt.
+\tag{1045.5}
+$$
+Indeed the test vector is $\eta^{1/2}=R_\eta^{-1/2}\eta$, and
+$(L_\xi R_\eta^{-1}+tI)^{-1}
+=R_\eta^{1/2}(L_\xi+tR_\eta)^{-1}R_\eta^{1/2}$.
+The marginal identities imply
+$$
+ \langle R_0+uD,X_t\rangle
+ =\langle P,X_t^{\rm ret}\rangle
+ =\langle X_t,\mathsf A_t(u)X_t\rangle.
+$$
+For the last equality, the two terms are
+$\operatorname{Tr}QX_t^{\rm ret}(X_t^{\rm ret})^*$ and
+$t\operatorname{Tr}P(X_t^{\rm ret})^*X_t^{\rm ret}$;
+only the actual marginals are used. Completing the Hilbert–Schmidt
+square in the difference of (1045.5) and its marginal version yields
+the exact identity
+$$
+ \Delta(u)=\int_0^\infty
+   \langle b_t(u),\mathsf A_t(u)^{-1}b_t(u)\rangle\,dt,\qquad
+ b_t(u)=R_0+uD-(A+uZ)X_t-tX_t(R_0+uD).
+\tag{1045.6}
+$$
+Here $X_t^{\rm ret}=\operatorname{diag}(p/(h+tp),q/(l+tq))$.
+Each central block has $b_t(0)=0$, so
+$b_t(u)=u b'_t$, where $b'_t=D-ZX_t-tX_tD$. Positive superoperator
+order gives, for $|u|\alpha<1$,
+$$
+ (1-|u|\alpha)\mathsf A_t(0)
+ \le\mathsf A_t(u)\le(1+|u|\alpha)\mathsf A_t(0).
+$$
+Inverse order and (1045.6) therefore imply
+$$
+ \frac{u^2\mathcal E}{1+|u|\alpha}
+ \le\Delta(u)\le\frac{u^2\mathcal E}{1-|u|\alpha},\qquad
+ \mathcal E=\int_0^\infty
+       \langle b'_t,\mathsf A_t(0)^{-1}b'_t\rangle\,dt.
+\tag{1045.7}
+$$
+The lower comparison at any nonzero physical $u$ proves
+$\mathcal E<\infty$ from finiteness of the exact entropy gap.
+At fixed data $\Delta(u)=u^2H/2+o(u^2)$ by (1043.5); sending
+$u\to0$ in (1045.7) identifies $\mathcal E=H/2$. Taking $u=1$
+proves the loss sandwich. This controls the completed Hessian,
+including cancellation between source and reference variations,
+without a tail truncation or separate large-log estimates.
+
+*A positive square-root defect and its weighted size.* Put
+$$
+ C=\sqrt A,\qquad K=\sqrt{A+Z}-C,\qquad
+ K_1=(L_C+R_C)^{-1}Z,\qquad \mathcal M=K_1-K.
+$$
+With $R_s=(A+sI)^{-1}$, resolvent subtraction in the square-root
+integral gives
+$$
+ \begin{aligned}
+ \mathcal M&=\frac1\pi\int_0^\infty s^{1/2}
+   R_s Z(A+Z+sI)^{-1}Z R_s\,ds\ge0,\\
+ \mathcal M_2&=\frac1\pi\int_0^\infty s^{1/2}
+                       R_s ZR_s ZR_s\,ds,\qquad
+ 0\le\mathcal M\le\frac{\mathcal M_2}{1-\alpha}.
+ \end{aligned}
+\tag{1045.8}
+$$
+Writing $Z=A^{1/2}VA^{1/2}$ with $\|V\|\le\alpha$ shows
+$ZR_sZ\le\alpha^2A$. Consequently
+$$
+ \mathcal M_2\le\frac{\alpha^2}{2}C,\qquad
+ C\mathcal M_2+\mathcal M_2C=K_1^2.
+\tag{1045.9}
+$$
+The integral constant follows from
+$\pi^{-1}\int_0^\infty s^{1/2}a/(a+s)^2\,ds=\sqrt a/2$.
+For the second identity expand
+$\sqrt{A+uZ}=C+uK_1-u^2\mathcal M_2+O(u^3)$ at the fixed
+faithful $A$, square it, and compare the coefficient of $u^2$.
+In particular $2\operatorname{Tr}C\mathcal M_2=\|K_1\|_2^2$.
+Positivity and (1045.8)–(1045.9) give
+$$
+ \begin{aligned}
+ \|\mathcal M\|_2^2
+ &\le\frac{\alpha^2}{2(1-\alpha)}\operatorname{Tr}C\mathcal M
+ \le\frac{\alpha^2}{4(1-\alpha)^2}\|K_1\|_2^2.
+ \end{aligned}
+\tag{1045.10}
+$$
+$K_1$ is entirely off diagonal between the two retained blocks.
+Since $T$ has scalar blocks, if $r=\|K_1T^{1/2}\|_2$, then
+$$
+ r^2=\frac{\lambda+\mu}{2}\|K_1\|_2^2,\qquad
+ \|\mathcal MT^{1/2}\|_2
+ \le\sqrt{\max(\lambda,\mu)}\|\mathcal M\|_2
+ \le\frac{\alpha}{\sqrt2(1-\alpha)}r
+ \le\sqrt2\alpha r.
+\tag{1045.11}
+$$
+Thus no block-diagonality of the full defect $\mathcal M$ is needed.
+The quadratic $\mathcal M_2$ is block diagonal, whereas the full
+defect can contain higher odd-order off-diagonal terms.
+
+The column weights also give $r\le\alpha$. In a joint eigenbasis
+of $A,T$, with reference eigenvalues $a_j$, one has
+$$
+ (K_1)_{ij}=\frac{\sqrt{a_i a_j}}{\sqrt{a_i}+\sqrt{a_j}}V_{ij},
+ \qquad
+ \sum_i|(K_1)_{ij}|^2\le a_j\sum_i|V_{ij}|^2\le a_j\alpha^2.
+$$
+Multiply by $T_j$ and sum, using $\operatorname{Tr}AT=1$.
+The actual return has linear term $J=K_1TC+CTK_1$, and exactly
+$$
+ Y-R_0-J=-\mathcal MTC-CT\mathcal M+KTK.
+$$
+Schatten Cauchy–Schwarz, $\|CT^{1/2}\|_2=1$, (1045.11), and
+$r\le\alpha\le1/2$ show
+$$
+ \|Y-R_0-J\|_1
+ \le2\sqrt2\alpha r+(1+\sqrt2\alpha)^2r^2
+ \le6\alpha r.
+\tag{1045.12}
+$$
+
+*The Hessian pays uniformly for the root cost.* On a cross link
+use the notation of (1043.6)–(1043.13): source eigenvalues $x,y$,
+reference eigenvalues $c,d$, $x/c=\lambda$, $y/d=\mu$,
+$k=d/c$, $s=y/x=ak$, and $z=Z_{01,ij}$. The exact completed form is
+$$
+ H_{ij}=2\left[\frac{|v-M(x,y)L(c,d)z|^2}{M(x,y)}+V|z|^2\right],
+ \quad V=A_{xy;cd}-M(x,y)L(c,d)^2>0.
+\tag{1045.13}
+$$
+The contribution to $r^2$ is
+$w|z|^2$, where $w=(\lambda+\mu)/(\sqrt c+\sqrt d)^2$.
+Put $L(k)=\log k/(k-1)$,
+$f_a(k)=M(1,ak)/M(1,a)$, and $\Phi_a(k)=f_a(k)L(k)$. The exact
+scalar formula for $V$ gives
+$$
+ \frac Vw=\mathcal R_a(k)
+ :=\frac{a-1}{a+1}\frac{1+\sqrt k}{1-\sqrt k}
+                      [1-\Phi_a(k)],\qquad
+ \Phi_a(k)=\frac{M(1,ak)}{M(1,a)M(1,k)}.
+\tag{1045.14}
+$$
+The ratio $\Phi_a(k)$ is $\mathbb E_a[k^v]/\mathbb E_1[k^v]$,
+where $\mathbb E_a$ has density $a^v/M(1,a)$ on $[0,1]$.
+Its derivative with respect to $\log a$ is
+$\operatorname{Cov}_a(v,k^v)/\mathbb E_1[k^v]$. This is negative
+for $k<1$ and positive for $k>1$. At $a=1$, $\Phi_1(k)=1$.
+Thus the positive expression $\mathcal R_a(k)$ is nondecreasing
+in $a>1$ on either side of $k=1$: both its positive prefactor and
+the appropriate magnitude of $1-\Phi_a(k)$ increase. In particular
+$\mathcal R_a(k)\ge\mathcal R_2(k)$ for $a\ge2$.
+
+All three potentially singular values are explicit:
+$$
+ \begin{gathered}
+ \Phi_2(0)=\log2,\qquad \Phi_2(\infty)=2\log2,\\
+ \mathcal R_2(0)=\frac{1-\log2}{3}>0,\qquad
+ \mathcal R_2(\infty)=\frac{2\log2-1}{3}>0,\\
+ f'_2(1)=2-\frac1{\log2}>\frac12,\qquad
+ \Phi'_2(1)=f'_2(1)-\frac12=\frac32-\frac1{\log2}>0,\\
+ \mathcal R_2(1)=\frac43\left(\frac32-\frac1{\log2}\right)>0.
+ \end{gathered}
+\tag{1045.15}
+$$
+Endpoint values mean limits. The derivative identities follow
+from $f_a'(1)=\mathbb E_a[v]$ and $L'(1)=-1/2$; positivity is
+strict covariance with the increasing tilt. At resonance the
+factor $(1+\sqrt k)/(1-\sqrt k)$ is asymptotic to $-4/(k-1)$,
+giving the last limit. Away from resonance strict covariance gives
+$\mathcal R_2(k)>0$. It extends continuously and positively to the
+compactified interval $[0,\infty]$. Hence
+$$
+ r_0:=\min_{k\in[0,\infty]}\mathcal R_2(k)>0,\qquad
+ r^2\le\frac{H}{2r_0}\quad(a\ge2).
+\tag{1045.16}
+$$
+The last inequality follows by summing (1045.13); the diagonal
+retained-block Hessian is nonnegative. If $H=0$, (1045.16) forces
+$Z=0$, and the positive source BKM form then forces $D=0$.
+
+*The trace bound.* Write $E=D-J$. The physical sign test of
+(1043.24)–(1043.26) gives
+$$
+ \|E\|_1^2\le[C(p,q)/2+2\varepsilon(a)]H.
+\tag{1045.17}
+$$
+In particular this uses one contraction $\operatorname{sign}E$ on
+the whole physical environment. Recall that its cross-link dual
+cost is $2\sum_{ij}[M(x_i,y_j)+g_{ij}]|X_{ij}|^2$, with
+$X=(\operatorname{sign}E)_{01}$ and
+$g_{ij}\le y_j+\varepsilon(a)(x_i+y_j)$. Its diagonal cost is at
+most $1-x_*-y_*$, where
+$x_*=\sum_{ij}x_i|X_{ij}|^2\le p$ and
+$y_*=\sum_{ij}y_j|X_{ij}|^2\le q$. Weighted Hölder
+under the logarithmic-mean integral bounds the total by
+$1+2M(x_*,y_*)-x_*+y_*+2\varepsilon(a)$. Maximizing first in $y_*$
+and then in $x_*$ gives $C(p,q)/2+2\varepsilon(a)$, as in §1043.
+Thus no independent signs on links have been used.
+
+By (1045.12), (1045.16), and (1045.17),
+$$
+ e\le\sqrt H\left[\sqrt{C(p,q)/2+2\varepsilon(a)}
+                          +\frac{6\alpha}{\sqrt{2r_0}}\right].
+\tag{1045.18}
+$$
+For completeness $\varepsilon$ is bounded uniformly for $a\ge2$.
+Its scalar definition (1043.22) is locally bounded in $a>1$:
+the resonance formula is continuous, while
+$[g_a(s)-s]/(1+s)$ tends uniformly to $0$ at $s=0$ and to $-1$
+at $s=\infty$ when $a$ lies in a compact subinterval of $(1,\infty)$.
+These statements follow directly from (1043.11), with
+$f_a(k)=M(1,ak)/M(1,a)$. Combine this with
+$\varepsilon(a)\to0$ from §1043. Since $C(p,q)\le6$,
+squaring (1045.18) and using $H\le2(1+\alpha)\Delta$ proves
+the trace inequality with a universal coefficient of $\alpha$.
+
+*Fidelity: a least-squares gauge with a uniform operator bound.*
+Let
+$$
+ S=\sqrt{R_0}=CT^{1/2},\qquad
+ \mathscr A=\sqrt\rho=S+L+E_A,\qquad
+ \mathscr B=\sqrt\sigma\,T^{1/2}=S+G+E_B,
+$$
+where $L=(L_S+R_S)^{-1}D$, $G=K_1T^{1/2}$,
+$E_B=-\mathcal MT^{1/2}$. These are amplitudes of $\rho,Y$:
+$\mathscr A\mathscr A^*=\rho$ and
+$\mathscr B\mathscr B^*=Y$. Both have Hilbert–Schmidt norm one,
+since $\operatorname{Tr}Y=\operatorname{Tr}T\sigma
+=\operatorname{Tr}[(Q^{-1/2}PQ^{-1/2})Q]=1$.
+Applying (1045.8)–(1045.10) to the source root, and (1045.11) to
+the reference root, gives
+$$
+ \|E_A\|_2\le\frac{\alpha}{2(1-\alpha)}\|L\|_2,
+ \qquad \|E_B\|_2\le\sqrt2\alpha\|G\|_2.
+\tag{1045.19}
+$$
+In an eigenbasis of $S$ with eigenvalues $s_i>0$, put
+$\mathcal B(V)=\sum_{ij}|V_{ij}|^2/(s_i^2+s_j^2)$.
+The link calculation of §1044, using the same exact
+$g_{ij}\le y_j+\varepsilon(a)(x_i+y_j)$, says
+$$
+ \mathcal B(E)\le[K_*+\varepsilon(a)]H.
+\tag{1045.20}
+$$
+Indeed the factor on a cross link is
+$[M(x,y)+g_{ij}]/(x+y)$, and on a diagonal retained block it is
+$M(x,y)/(x+y)\le1/2$. Also
+$$
+ \|L\|_2^2\le\mathcal B(D),\qquad
+ \mathcal B(J)\le2\|G\|_2^2,\qquad
+ \|L\|_2+\|G\|_2\le c_0\sqrt H.
+\tag{1045.21}
+$$
+The first inequality uses $(s_i+s_j)^2\ge s_i^2+s_j^2$.
+For the second, $J=GS+SG^*$ and scalar Cauchy–Schwarz bounds each
+$|G_{ij}s_j+s_i\overline{G_{ji}}|^2/(s_i^2+s_j^2)$ by
+$|G_{ij}|^2+|G_{ji}|^2$. The third follows from
+$\mathcal B(D)\le2\mathcal B(E)+2\mathcal B(J)$,
+(1045.16), and boundedness of $\varepsilon$.
+
+Put $V_0=G-L$ and choose the skew-adjoint matrix
+$$
+ U_{ij}=-\frac{s_i(V_0)_{ij}-s_j\overline{(V_0)_{ji}}}
+                       {s_i^2+s_j^2}.
+\tag{1045.22}
+$$
+This is the orthogonal least-squares solution over the real
+Hilbert space of skew-adjoint matrices:
+$$
+ \min_{U^*=-U}\|V_0+SU\|_2^2
+       =\frac{\mathcal B(E)}2,\qquad
+ \|SU\|_2\le\|V_0\|_2.
+\tag{1045.23}
+$$
+To verify the normalization, for $i<j$ minimize
+$|w+s_i u|^2+|w'-s_j\overline u|^2$; its minimum is
+$|s_jw+s_i\overline{w'}|^2/(s_i^2+s_j^2)$.
+Since $E=-(V_0S+SV_0^*)$, this is precisely half the two-index
+contribution to $\mathcal B(E)$. On a diagonal index the residual
+is $\operatorname{Re}(V_0)_{ii}$ and gives the same factor $1/2$.
+Orthogonality to $SU$ proves the projection bound.
+
+An entrywise bound would not control $\|U\|$ in moving dimensions.
+Here there is instead a dimension-free Fourier multiplier bound.
+For the $L$ contribution in (1045.22), the kernel on the relative
+matrix $R_0^{-1/2}DR_0^{-1/2}$, up to its sign, is
+$$
+ \frac{s_i s_j}{s_i^2+s_j^2}\frac{s_i-s_j}{s_i+s_j}.
+$$
+For the $G$ contribution, write $x_i=\sqrt{a_i}$ for reference
+root eigenvalues, so $s_i=\sqrt{T_i}x_i$. Its kernel on
+$A^{-1/2}ZA^{-1/2}$ is, again up to sign,
+$$
+ \frac{s_i s_j}{s_i^2+s_j^2}\frac{x_i-x_j}{x_i+x_j}.
+$$
+On each of the four retained block pairs both have the form
+$g_b(\log s_i-\log s_j)$, with
+$$
+ g_b(t)=\frac{\tanh((t-b)/2)}{2\cosh t},\qquad
+ b=0\ \hbox{or}\ \tfrac12(\log T_i-\log T_j).
+$$
+The functions $\tanh((t-b)/2)$ and their first two derivatives
+are uniformly bounded in $t,b$. The function
+$(2\cosh t)^{-1}$ and its first two derivatives are integrable.
+The product rule therefore proves
+$\sup_b(\|g_b\|_{L^1}+\|g_b''\|_{L^1})<\infty$.
+With $\widehat g(\xi)=\int g(t)e^{-i\xi t}\,dt$, the bounds
+$|\widehat g_b(\xi)|\le\|g_b\|_1$ and
+$|\widehat g_b(\xi)|\le\|g_b''\|_1/\xi^2$ imply
+$\sup_b\|\widehat g_b\|_1<\infty$. Fourier inversion represents
+the Schur map on a block as
+$$
+ X\longmapsto\frac1{2\pi}\int_{\mathbb R}\widehat g_b(\xi)
+    \operatorname{diag}(s_i^{i\xi})X
+    \operatorname{diag}(s_j^{-i\xi})\,d\xi.
+$$
+Each integrand preserves the operator norm. The four block
+projections are contractions; summing their bounds for the two
+relative perturbations proves
+$$
+ \|U\|\le c_1\alpha.
+\tag{1045.24}
+$$
+In particular the bound is independent of the shift $b$, hence of
+the ratio of the two populations and reference weights.
+
+Now use the actual unitary $e^U$. Subtracting its linear part gives
+$$
+ \mathscr B e^U-\mathscr A
+ =V_0+SU+(E_B-E_A)+S(e^U-I-U)
+                         +(\mathscr B-S)(e^U-I).
+$$
+The power series and (1045.24) bound
+$\|S(e^U-I-U)\|_2$ by
+$c\|SU\|_2\|U\|$. Also $\|e^U-I\|\le\|U\|$ because $U$
+is skew-adjoint. Equations (1045.19), (1045.21), and (1045.23)
+therefore prove
+$$
+ \|\mathscr B e^U-\mathscr A\|_2
+ \le\sqrt{\mathcal B(E)/2}+c_2\alpha\sqrt H.
+\tag{1045.25}
+$$
+The amplitude variational identity gives
+$2(1-\mathrm F(\rho,Y))\le\|\mathscr B e^U-\mathscr A\|_2^2$.
+Use (1045.20), then $H\le2(1+\alpha)\Delta$, to obtain the
+fidelity inequality in (1045.3). All constants are universal.
+
+For (1045.4), the column argument used above, now at $R_0$,
+also gives $\|L\|_2\le\alpha$, while $\|G\|_2\le\alpha$.
+Equations (1045.19) imply
+$\|\mathscr A-S\|_2\le2\alpha$ and
+$\|\mathscr B-S\|_2\le2\alpha$. Thus the identity gauge gives
+$1-\mathrm F\le8\alpha^2$. For $\alpha\le1/4$ it follows that
+$$
+ -2\log\mathrm F
+ \le\frac{2(1-\mathrm F)}{1-8\alpha^2}
+ \le\frac{K_*+\varepsilon(a)+c\alpha}{1-8\alpha^2}\Delta.
+$$
+Boundedness of $\varepsilon$ absorbs the extra factor into a
+universal multiple of $\alpha$, proving (1045.4).
+
+*Sharpness.* At each fixed faithful datum one may scale $(D,Z)$
+by an arbitrarily small nonzero real number, making $\alpha\to0$.
+The true-loss and fidelity expansions then give exactly the
+differential ratios of §§1043–1044. Their physical witnesses
+therefore supply lower bounds for the present finite-displacement
+suprema. For $p\le q$, the trace witness has $B=F=I_2/2$ and the
+signed retained-swap directions of §1043. For $p>q$, its faithful
+four-dimensional witness has the limiting score $2G_\delta$ of
+(1043.28), tending to $2+4q=C(p,q)$ as $\delta\downarrow0$.
+Take the displacement limit at each datum, then $a\to\infty$,
+and finally $\delta\downarrow0$ when needed. Equivalently choose
+a diagonal sequence of nonzero finite displacements tending to
+zero sufficiently fast at each datum. The upper bound (1045.3)
+then proves sharpness of $C(p,q)$.
+
+For fidelity the single cross-link witness of §1044 has
+$y/x=s_*$, where $s_*=10.02019932\ldots$ maximizes
+$[M(1,s)+s]/(1+s)$. Choose distinct environmental indices so
+the perturbation has zero environmental trace, and choose the
+completed-square coordinates
+$v-M(x,y)L(c,d)z=M(x,y)$ and
+$z=-(j-M(x,y)L(c,d))/V$.
+Since $g_{ij}/x\to s_*$ at fixed $s_*$, these faithful physical
+witnesses give limiting ratio $K_*$. The same lower coefficient
+applies to $-2\log\mathrm F$, since
+$-\log\mathrm F\sim1-\mathrm F$ at each fixed datum.
+This proves the asserted sharpness. $\square$
+
+**Corollary 1045.2 (One common return for moving label sets).** At
+each stage $n$ let $I_n$ be any nonempty finite label set, whose
+cardinality may increase. The labels share the same actual reference
+$$
+ \sigma_n=\operatorname{diag}(h_nB_n,l_nF_n)+Z_n
+$$
+and have sources
+$\rho_{n,i}=\operatorname{diag}(p_{n,i}B_n,q_{n,i}F_n)+D_{n,i}$
+as in (1045.1). All dimensions, densities, populations and
+perturbations may move. Define
+$$
+ \begin{gathered}
+ a_{n,i}=\frac{q_{n,i}/l_n}{p_{n,i}/h_n}\ge2,\qquad
+ \alpha_{n,i}=\max\{\|R_{0,n,i}^{-1/2}D_{n,i}R_{0,n,i}^{-1/2}\|,
+                         \|A_n^{-1/2}Z_nA_n^{-1/2}\|\},\\
+ \alpha_n=\max_{i\in I_n}\alpha_{n,i}\le\tfrac14,\qquad
+ \varepsilon_n=\max_{i\in I_n}\varepsilon(a_{n,i}),\qquad
+ d_n=\max_{i\in I_n}\Delta_{n,i},\qquad
+ \kappa_n=K_*+\varepsilon_n+c\alpha_n.
+ \end{gathered}
+$$
+The single CPTP channel
+$$
+ \mathcal R_n(X)=\sqrt{\sigma_n}
+       (Q_n^{-1/2}XQ_n^{-1/2}\otimes I_E)\sqrt{\sigma_n}
+\tag{1045.26}
+$$
+is the ordinary return for every label. Write
+$Y_{n,i}=\mathcal R_n(P_{n,i})$. Individually,
+$$
+ \begin{gathered}
+ \|\rho_{n,i}-Y_{n,i}\|_1^2
+ \le[C(p_{n,i},q_{n,i})+4\varepsilon(a_{n,i})
+                                  +c\alpha_{n,i}]\Delta_{n,i},\\
+ \mathrm F(\rho_{n,i},Y_{n,i})
+ \ge\exp\!\left[-\tfrac12
+    (K_*+\varepsilon(a_{n,i})+c\alpha_{n,i})\Delta_{n,i}\right].
+ \end{gathered}
+\tag{1045.27}
+$$
+For every positive integer $N$ the same decoder on each copy gives
+$$
+ \begin{aligned}
+ \|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ &\le2\sqrt{1-\exp[-(K_*+\varepsilon(a_{n,i})
+                              +c\alpha_{n,i})N\Delta_{n,i}]},\\
+ \max_{i\in I_n}
+       \|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ &\le2\sqrt{1-\exp(-\kappa_nNd_n)}.
+ \end{aligned}
+\tag{1045.28}
+$$
+Consequently, if $\alpha_n\to0$,
+$\min_{i\in I_n}a_{n,i}\to\infty$, and
+$\limsup_n N_nd_n\le b<\infty$, then
+$$
+ \limsup_n\max_{i\in I_n}
+       \|\rho_{n,i}^{\otimes N_n}-Y_{n,i}^{\otimes N_n}\|_1
+ \le2\sqrt{1-\exp(-K_*b)}.
+\tag{1045.29}
+$$
+There is no cardinality factor or requirement that $d_n\to0$.
+For uniform separation $a_{n,i}\ge A_0\ge2$ one can instead
+use $\sup_{a\ge A_0}\varepsilon(a)$; it tends to zero as
+$A_0\to\infty$. Dividing these full trace errors by two gives the
+half-trace convention of Corollary 1044.2. The forward channel,
+physical partial trace on every copy, has exactly zero comparison
+error.
+
+*Proof.* Complete positivity of (1045.26) is immediate from its
+form. Trace preservation follows from
+$\operatorname{Tr}_E\sigma_n=Q_n$:
+$\operatorname{Tr}\mathcal R_n(X)=\operatorname{Tr}X$ for every
+$X$. In particular it is one channel, independent of $i$.
+Theorem 1045.1 gives (1045.27) with universal constants, even
+when the label set changes. On products, the actual true loss is
+$N\Delta_{n,i}$ by additivity of relative entropy, the ordinary
+return is exactly $\mathcal R_n^{\otimes N}$, and root fidelity
+is $\mathrm F(\rho_{n,i},Y_{n,i})^N$. The
+Fuchs–van de Graaf inequality therefore gives (1045.28).
+Uniform vanishing of $\varepsilon_n$ and $\alpha_n$ proves
+(1045.29). The logarithmic one-copy bound is why bounded
+$N_nd_n$ suffices without a separate small-loss expansion.
+Labels of zero loss have exact returns by the positive Hessian
+and loss sandwich, so need no exception in these formulas.
+$\square$
+
+The mathematical inputs are the physical finite Hessian,
+completed-square scalar coefficient, whole-environment trace
+test and sharp physical witnesses of §§1043–1044 at Theory
+revision 5af30f80d0da3c09de237c12d40e94a3a84157c7. The finite
+resolvent loss argument is supplied in `petz-affine-loss-owner.txt`;
+the square-root and fidelity-gauge arguments are supplied in
+`petz-root-owner.txt`, both in the parent research directory.
+The weighted defect proof, explicit distinction between $f'_2(1)$
+and $(f_2L)'(1)$, and logarithmic fidelity transfer are written
+out here. The amplitude variational identity and
+Fuchs–van de Graaf inequality are standard inputs. This is an
+ordinary proof extending the diagonal-retained chart; arbitrary
+coherent retained marginals are outside its hypotheses. The
+separate exact symbolic replay verifies the least-squares
+identity only. No Lean formalization, repository build, official
+acceptance, or external publication-priority claim is made.
+
+## 追加锚（本行以下为增补区）
+
+## 1046. Finite loss at equality for a general physical channel
+
+**Proposition 1046.1 (Finite relative loss with fixed channel outputs).**
+Let $\Phi$ be a finite-dimensional CPTP map and let $\rho_0,\sigma_0$
+be density matrices satisfying $\operatorname{supp}\rho_0\subseteq
+\operatorname{supp}\sigma_0$ and equality in Umegaki data processing.
+Let $D,Z$ be Hermitian directions with $\Phi(D)=\Phi(Z)=0$ and
+
+$$
+-\alpha\rho_0\le D\le\alpha\rho_0,\qquad
+-\alpha\sigma_0\le Z\le\alpha\sigma_0,\qquad 0\le\alpha<1.
+$$
+
+For $\Delta(u)=D(\rho_0+uD\Vert\sigma_0+uZ)
+-D(\Phi(\rho_0)\Vert\Phi(\sigma_0))$, put $H=\Delta''(0)$.
+Then for $|u|\alpha<1$ one has
+
+$$
+\frac{u^2H}{2(1+|u|\alpha)}
+\le \Delta(u)
+\le \frac{u^2H}{2(1-|u|\alpha)}.
+$$
+
+The constants apply to every finite dimension and every spectrum,
+including a singular source with fixed support.
+
+*Proof.* Restrict to the input support of $\sigma_0$ and the output
+support of $Q=\Phi(\sigma_0)$ as in Continuation II, Theorem 180.1.
+Let $P=\Phi(\rho_0)$, $K_t=(L_Q+tR_P)^{-1}P$, and
+$X_t=\Phi^*(K_t)$ on the restricted spaces. Both output states are
+fixed along the physical path, so $X_t$ is fixed for each $t>0$.
+The general-channel resolvent loss identity in that theorem has
+three nonnegative terms at each $t$. The first is the quadratic
+in the residual $\rho_u-(L_{\sigma_u}+tR_{\rho_u})X_t$, and the other
+two are traces of positive Schwarz defects of $\Phi^*$ against
+$\sigma_u$ and $t\rho_u$.
+
+At $u=0$, continuity and equality of the total loss to zero force
+every term to vanish at every $t>0$. The two Schwarz traces also
+vanish for the displaced pair by the upper Loewner comparisons
+against their respective initial states. Thus the actual loss is
+the integral of the quadratic in the residual
+$u[D-(L_Z+tR_D)X_t]$. Set $A_t=L_{\sigma_0}+tR_{\rho_0}$. The comparison
+
+$$
+(1-|u|\alpha)A_t\le L_{\sigma_u}+tR_{\rho_u}
+                      \le(1+|u|\alpha)A_t
+$$
+
+gives the stated factors applied to the integral with the inverse
+$A_t^{-1}$ and the factor $u^2$. The eigenvalue assumptions keep both
+supports fixed. The entropy on the fixed source support and the log
+of the reference on its support are analytic near $u=0$. The integral
+with the initial inverse is finite by the lower comparison at any
+admissible nonzero $u$. Dividing by $u^2$ and sending $u$ to zero
+identifies it with $H/2$. $\square$
+
+The proposition uses the exact physical channel identity of
+[Continuation II, §180](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md).
+The finite ordinary-return estimates in §1045 use the stronger
+structure of the diagonal-marginal chart there.
+
+## 追加锚（本行以下为增补区）

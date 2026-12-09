@@ -1,0 +1,60 @@
+**Proposition 1046.1 (Finite relative loss with fixed channel outputs).**
+Let $\Phi$ be a finite-dimensional CPTP map and let $\rho_0,\sigma_0$
+be density matrices satisfying $\operatorname{supp}\rho_0\subseteq
+\operatorname{supp}\sigma_0$ and equality in Umegaki data processing.
+Let $D,Z$ be Hermitian directions with $\Phi(D)=\Phi(Z)=0$ and
+
+$$
+-\alpha\rho_0\le D\le\alpha\rho_0,\qquad
+-\alpha\sigma_0\le Z\le\alpha\sigma_0,\qquad 0\le\alpha<1.
+$$
+
+For $\Delta(u)=D(\rho_0+uD\Vert\sigma_0+uZ)
+-D(\Phi(\rho_0)\Vert\Phi(\sigma_0))$, put $H=\Delta''(0)$.
+Then for $|u|\alpha<1$ one has
+
+$$
+\frac{u^2H}{2(1+|u|\alpha)}
+\le \Delta(u)
+\le \frac{u^2H}{2(1-|u|\alpha)}.
+$$
+
+The constants apply to every finite dimension and every spectrum,
+including a singular source with fixed support.
+
+*Proof.* Restrict to the input support of $\sigma_0$ and the output
+support of $Q=\Phi(\sigma_0)$ as in Continuation II, Theorem 180.1.
+Let $P=\Phi(\rho_0)$, $K_t=(L_Q+tR_P)^{-1}P$, and
+$X_t=\Phi^*(K_t)$ on the restricted spaces. Both output states are
+fixed along the physical path, so $X_t$ is fixed for each $t>0$.
+The general-channel resolvent loss identity in that theorem has
+three nonnegative terms at each $t$. The first is the quadratic
+in the residual $\rho_u-(L_{\sigma_u}+tR_{\rho_u})X_t$, and the other
+two are traces of positive Schwarz defects of $\Phi^*$ against
+$\sigma_u$ and $t\rho_u$.
+
+At $u=0$, continuity and equality of the total loss to zero force
+every term to vanish at every $t>0$. The two Schwarz traces also
+vanish for the displaced pair by the upper Loewner comparisons
+against their respective initial states. Thus the actual loss is
+the integral of the quadratic in the residual
+$u[D-(L_Z+tR_D)X_t]$. Set $A_t=L_{\sigma_0}+tR_{\rho_0}$. The comparison
+
+$$
+(1-|u|\alpha)A_t\le L_{\sigma_u}+tR_{\rho_u}
+                      \le(1+|u|\alpha)A_t
+$$
+
+gives the stated factors applied to the integral with the inverse
+$A_t^{-1}$ and the factor $u^2$. The eigenvalue assumptions keep both
+supports fixed. The entropy on the fixed source support and the log
+of the reference on its support are analytic near $u=0$. The integral
+with the initial inverse is finite by the lower comparison at any
+admissible nonzero $u$. Dividing by $u^2$ and sending $u$ to zero
+identifies it with $H/2$. $\square$
+
+The proposition uses the exact physical channel identity of
+[Continuation II, §180](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md).
+The finite ordinary-return estimates in §1045 use the stronger
+structure of the diagonal-marginal chart there.
+
