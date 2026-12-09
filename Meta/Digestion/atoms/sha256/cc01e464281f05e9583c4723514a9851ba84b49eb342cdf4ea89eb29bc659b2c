@@ -1,0 +1,22 @@
+**Theorem 1076.4 (Exact critical deficiency of the actual triple).** On the $\tau_p$ path of Proposition 1076.3 let $N\Delta\to\lambda\in(0,\infty)$. Write $O_N=(\rho^{\otimes N},\sigma^{\otimes N},Y^{\otimes N})$, $C_N=(\rho_C^{\otimes N},\sigma_C^{\otimes N},Y_C^{\otimes N})$, and define $\delta(O_N\to C_N)=\inf_K\max_j\tfrac12\|K(O_{N,j})-C_{N,j}\|_1$, over common CPTP maps. Then
+$$
+ \delta(C_N\to O_N)=0\quad\text{for every }N,\qquad
+ \lim\delta(O_N\to C_N)=\frac12-\Phi(-\sqrt\lambda).
+$$
+*Proof.* First use pure $\tau=v_0v_0^*$. Undoing $W$ gives the original source and return as $A,S_0$ tensored with that pure state, where $S_0=B+tmkX/2$. For qubit Bloch vectors $a,b$, squared root fidelity obeys $1-F_2=(|a-b|^2+[\sqrt{1-|a|^2}-\sqrt{1-|b|^2}]^2)/4$. Here $a=(t,-r,0)$, $b=(tmk,-r,0)$, and $1-F_2(A,S_0)=O(\theta^6)$. Since $N=\Theta(\theta^{-5})$, tensor fidelity implies $d(\rho^{\otimes N},Y^{\otimes N})\to0$, where $d$ denotes half trace distance.
+
+Undo $V_i$ on compressed flag $i$, write $z_i=e^{\mathrm{i}\phi_i}$ and $\zeta_i=cr\sin\phi_i$. The source has flag law $w_i$ and conditional state $A$; the return has law $w_i(1+\zeta_i)$ and conditional state $T_i/(1+\zeta_i)$. In particular
+$$
+ \sum_iw_i\zeta_i=0,\quad \max_i|\zeta_i|=O(\theta^{5/2}),\quad
+ J=\sum_iw_i\zeta_i^2\sim\theta^5,\quad J/\Delta\to4.
+$$
+The conditional return Bloch vector is $(tk\cos\phi_i,-r-c\sin\phi_i,0)/(1+\zeta_i)$. Its differences from $A$ are $O(\theta^3)$ and $O(\theta^{7/2})$ in the two coordinates. Its determinant gap is exactly $1-|b_i|^2=\theta(1-c^2)/(1+\zeta_i)^2$, while $1-|a|^2=\theta-t^2$; their square roots differ by $O(\theta^3)$. The same fidelity identity therefore gives $1-F_2(A,T_i/(1+\zeta_i))=O(\theta^6)$ uniformly. Replacing every conditional return qubit by $A$ changes the $N$-copy state by $o(1)$ in half trace norm.
+
+The full compressed binary experiment consequently has the flag-only limit. Its log-likelihood increments $\log(1+\zeta_i)$ have means $\mp J/2+o(J)$ and variance $J+o(J)$ under source and return. Bounded triangular increments satisfy Lindeberg, and $NJ\max_i|\zeta_i|\to0$ controls the cubic remainder. The equal-prior risk tends to $\Phi(-\sqrt\lambda)$, so $d(\rho_C^{\otimes N},Y_C^{\otimes N})\to1-2\Phi(-\sqrt\lambda)$. Restoring $\tau_p$ leaves the compressed states unchanged and changes each original state or return by $O(\sqrt\kappa)$ per copy, because $L=I+cX$ stays bounded. Since $N\sqrt\kappa\to0$, all these limits hold for the faithful physical path.
+
+For the matching upper bound, the original source and reference, after undoing $W$ and tracing $E$, are exactly $A,B$, even for $\tau_p$. Independently measure $X$ on every retained qubit and compare its sample mean with $t/2$. The means are $t$ and $0$ and the variance of each sample mean is at most $1/N$; Chebyshev bounds each error by $4/(Nt^2)=o(1)$ since $Nt^2\to\infty$. The original return is $o(1)$ from the source, so the same measurement groups source/return against reference with vanishing error. On the reference outcome prepare the actual $\sigma_C^{\otimes N}$, and on the other outcome prepare $(\rho_C^{\otimes N}+Y_C^{\otimes N})/2$. This global measure-and-prepare channel has reference error $o(1)$ and both other errors at most $\tfrac12d(\rho_C^{\otimes N},Y_C^{\otimes N})+o(1)$.
+
+Conversely, half-norm triangle and contraction give $d(\rho_C^{\otimes N},Y_C^{\otimes N})\le2\varepsilon+d(\rho^{\otimes N},Y^{\otimes N})$ for every simulator with maximum triple error $\varepsilon$. This matches the upper limit. Theorem 1076.1 tensorizes to give the exact opposite direction, including the actual reference label. $\square$
+
+The controlled-involution mechanism of §1073 is reused; the finite-four comparison and triple limit above concern the stated perpendicular-source family. Arbitrary joint-source coefficient-six bounds, arbitrary-$A,B$ multiphase score bounds and dimension-uniform strict-excess compression remain open.
+

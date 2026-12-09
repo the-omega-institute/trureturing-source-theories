@@ -1,0 +1,53 @@
+**Theorem 1076.2 (Sharp finite constants with the physical shared marginal).** Assume $\mu=m\in[0,1)$ is real. For $q\in(0,1)$, $h_0=1-q$, $0\le r<1$ and real $t$ with $r^2+t^2<1$, put
+$$
+ B=\begin{pmatrix}q&\mathrm{i}r\sqrt{qh_0}\\-\mathrm{i}r\sqrt{qh_0}&h_0\end{pmatrix},\qquad
+ A=B+t\sqrt{qh_0}X,\qquad s=m^2,\quad v=r^2,\quad a=\sqrt{\frac{1-v}{1-sv}},\quad k=ma,\quad c=\frac{tm}{\sqrt{1-sv}}.
+$$
+Then $e^2\le e_C^2\le4\Delta$ and $d_F^2\le4\Delta$. Each ratio has supremum four, already among faithful coherent three-phase examples. Both actual environmental marginals are exactly $\nu=q\tau+h_0U\tau U^*$, and $C(\nu)$ has weights $w_j$.
+
+*Proof.* Put $G_{ij}=\operatorname{Tr}(\Pi_i\sqrt\tau\Pi_j\sqrt\tau)=\|\Pi_i\sqrt\tau\Pi_j\|_2^2$, $D_w=\operatorname{diag}(w)$ and $H=D_w-G$. These retain the full environmental coherence. The Gram representation by $\tau^{1/4}\Pi_j\tau^{1/4}$ and projection onto their sum $\sqrt\tau$ give $G\succeq ww^{\mathsf T}$; the Laplacian identity gives $G\preceq D_w$. Hence, for $h=Gz-D_wz$,
+$$
+ G\mathbf1=w,\qquad ww^{\mathsf T}\preceq G\preceq D_w,\qquad
+ HD_w^{-1}H\preceq H\preceq D_w-ww^{\mathsf T},\qquad
+ \left(\sum_i|h_i|\right)^2\le\sum_i\frac{|h_i|^2}{w_i}\le z^*Hz\le1-s.
+$$
+Indeed $x^*Hx=\tfrac12\sum_{ij}G_{ij}|x_i-x_j|^2$. Pure $\tau$ gives $G=ww^{\mathsf T}$, whereas phase-diagonal $\tau$ gives $G=D_w$; neither substitution is made in the estimates. After undoing $V_i$, the measured original return has block $\sum_jG_{ij}T_j$, while recomputation has block $w_iT_i$.
+
+Anticommutation of $X$ with the traceless parts of $B,Q$ gives $L=I+cX$, $T_j=B+c\sqrt B Z(z_j)\sqrt B$, where $Z(u)=\left(\begin{smallmatrix}0&u\\\bar u&0\end{smallmatrix}\right)$. Determinant and trace give
+$$
+ \sqrt B X\sqrt B=\sqrt{qh_0(1-v)}X,\qquad
+ \|\sqrt B Z(u)\sqrt B\|_1=2\sqrt{qh_0}\sqrt{(1-v)(\operatorname{Re}u)^2+(\operatorname{Im}u)^2}.
+$$
+Consequently the exact, genuinely recomputed quantities are
+$$
+ \begin{aligned}
+ e_C&=2|t|\sqrt{qh_0}\sum_jw_j\sqrt{(1-k\operatorname{Re}z_j)^2+\frac{k^2(\operatorname{Im}z_j)^2}{1-v}},\\
+ W^*(\rho-Y)W&=\frac{t}{\sqrt{1-v}}(\sqrt B\otimes\sqrt\tau)
+       \begin{pmatrix}0&I-kU\\I-kU^*&0\end{pmatrix}(\sqrt B\otimes\sqrt\tau),\\
+ d_F&=\frac{2|tm|\sqrt{qh_0}}{\sqrt{1-sv}}
+       \sum_i\sqrt{(1-v)(\operatorname{Re}h_i)^2+(\operatorname{Im}h_i)^2}.
+ \end{aligned}
+$$
+The covariance bound and weighted Cauchy--Schwarz imply, with $N(v,s)=1+s-2sa$,
+$$
+ d_F^2\le\frac{4t^2qh_0s(1-s)}{1-sv},\qquad
+ e^2\le e_C^2\le4t^2qh_0N(v,s).
+$$
+For the second bound, the mean of the squared summand is $1-2sa+s[1-v\mathbb E(\operatorname{Re}z)^2]/(1-sv)\le N(v,s)$, since $\mathbb E\operatorname{Re}z=m$. Both envelopes are attained at fixed $m,v$ by equal weights at $m\pm\mathrm{i}\sqrt{1-m^2}$, with pure $\tau$ for drift and phase-diagonal $\tau$ for $e=e_C$.
+
+Let $\ell(x)=\log((1+x)/(1-x))/x$, $\ell(0)=2$, $R_q(u)=\sqrt{(1-2q)^2+4qh_0u}$, and $F_q(u,s)=\ell(R_q(u))-s\ell(R_q(su))$. Perpendicularity gives $\operatorname{Tr}((A-B)\log B)=0$ and its retained analogue. Differentiating the two qubit entropies therefore gives the true finite loss
+$$
+ \Delta=qh_0\int_v^{v+t^2}F_q(u,s)\,du\ge qh_0t^2F_q(v,s).
+$$
+The inequality follows from the positive power series for $\ell$: each coefficient of $u^j$ in $F_q$ contains $1-s^{j+1}\ge0$. To pay the two envelopes, set $g(u)=u\ell(R_q(u))$ and $\beta=(1-2q)^2$. Direct differentiation, interpreted continuously at $R=0$, gives
+$$
+ g'(u)-\frac1{1-u}=\frac{R^2+\beta}{R^3}\operatorname{atanh}R-\frac\beta{R^2}\ge1,\qquad R=R_q(u).
+$$
+For $v>0$, integrate from $sv$ to $v$ and use $-\log a\ge1-a$, $sv\le1$ to obtain
+$$
+ F_q(v,s)\ge(1-s)-\frac{2\log a}{v}\ge N(v,s),\qquad
+ F_q(v,s)\ge(1-s)\left(1+\frac1{1-sv}\right),\qquad
+ \frac{d_F^2}{\Delta}\le\frac{4s}{2-sv}\le4.
+$$
+At $v=0$, $F_q(0,s)=(1-s)\ell(|1-2q|)\ge2(1-s)$ proves the same conclusions. If $t=0$ all quantities vanish; otherwise $\Delta>0$. Equal diagonals of $A,B$ prove the asserted physical marginal identity. No rank, eigenvalue, phase-spacing or finite-loss floor was imposed. $\square$
+
