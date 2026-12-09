@@ -1,0 +1,8 @@
+## 70. Three equal thermal arms need four early ages
+
+Use the physical finite-mass metric star of Theorem 69.1 with three length-one edges, $c_i=\rho_i=i$, leaf masses $m_i=1$ for $i=1,2,3$, and centre mass $m_o=6$ and ground $g_o=1$. Its common thermal length is one and its leaf relaxation coefficients are $b=(1,2,3)$. Write $p_i=g_i$ and take the fixed box
+$$
+\mathcal B=(1,1,4)+[-1/100,1/100]^3.
+$$
+The complete centre curve determines $p$ by Theorem 69.1. Let $G(p,t)$ denote either the instantaneous centre heat or its integral over ages from zero to $t$. The convention for the centre input and output is that of §66.
+
