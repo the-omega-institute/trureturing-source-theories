@@ -1,0 +1,4 @@
+**Corollary 72.6 (Sharp noise rate at the simultaneous collision).** On the displayed quartic family with $t\in[0,t_0]$ for sufficiently small $t_0>0$, the minimax physical-tuple error is $\Theta(\varepsilon^{1/4})$. One fixed positive shift suffices to attain the rate. The same lower bound holds for observations on the whole positive axis with uniform error at most $\varepsilon$.
+
+*Proof.* The denominator changes only by $t^4/64$, and it remains bounded below by $z^4+P_0$ with $P_0=1/16$. The response difference divided by $t^4/64$ is therefore uniformly bounded on $z>0$, by $z\operatorname{csch}z\le1$ and positivity. The midpoint construction of Theorem 72.4 with a predetermined pair $0,t$ gives the lower bound. At a fixed shift invert the response for $P$, clip to the observed family and use $|t^4-v^4|\ge|t-v|^4$ for $t,v\ge0$ to obtain the upper bound. $\square$
+

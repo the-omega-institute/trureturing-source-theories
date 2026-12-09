@@ -4019,3 +4019,89 @@ These fibres concern aggregate thermal data. Equal-length parallel cables remain
 A known ratio $r=\mu/\kappa>0$ instead fixes $L=b/\sqrt r$, $\kappa=a/\sqrt r$, $\mu=a\sqrt r$; the sharp example already has known ratio and physical length. Theorem 71.1 transfers both two-vertex classifications to finite exact cross samples whenever the stated length bound is available.
 
 ## 追加锚（本行以下为增补区）
+
+## 72. Sharp local stability, cubic cusps, and collisions in the single-length inverse
+
+Use the two-vertex aggregate thermal model of §71.2. Write $p=(b,w,m_1,m_2,u_1,u_2)$ with $b,w,m_i>0$ and $u_i\ge0$. The cable effusivity is $A=wm_1m_2$ and the grounds are $g_i=m_i u_i$.
+These coordinates are smoothly equivalent to $(b,A,m_1,m_2,g_1,g_2)$. Individual cable material/length gauges and parallel splittings remain outside this inverse.
+Put $k=w^2$, $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $L=U+kX$, $J=m_1u_1+m_2u_2$, $P=u_1u_2$ and $q=(b,w,M,L,J,P)$. Then
+$$ Z_q(z)=\frac{zw\operatorname{csch}(bz)}{D_q(z)},\qquad D_q=z^4+wMz^3\coth(bz)+Lz^2+wJz\coth(bz)+P. $$
+
+**Theorem 72.1 (Six samples give locally Lipschitz invariant recovery).** At every physical reference q0, fix distinct ti>0. For all sufficiently large fixed R,
+the six samples Y(q)=(log Z_q(Rti))i have nonsingular q-Jacobian and give a local analytic inverse. Thus ||q-q0|| is comparable to ||Y(q)-Y(q0)||.
+Proof. In column order b,w,M,L,J,P the exact logarithmic derivatives are, with c=coth(bz), s=csch(bz),
+$$ -zc+\frac{w(Mz^4+Jz^2)s^2}{D},\quad \frac1w-\frac{(Mz^3+Jz)c}{D},\quad-\frac{wz^3c}{D},\quad-\frac{z^2}{D},\quad-\frac{wzc}{D},\quad-\frac1D. $$
+Their respective leading terms at infinity are -z, 1/w, -w/z, -1/z², -w/z³, -1/z⁴, all with nonzero constants.
+Multiply the six Jacobian columns by R^-1,1,R,R²,R³,R⁴. The limit has rows (-ti,1/w,-w/ti,-ti^-2,-w ti^-3,-ti^-4).
+Multiplying row i by ti^4 gives a reversed monomial Vandermonde; consequently
+$$ \det D_qY=R^{-9}\left(w\prod_i t_i^{-4}\prod_{i<j}(t_j-t_i)+O(R^{-1})\right)\ne0. $$
+The inverse function theorem applies in an open q-neighborhood, even when the physical image has a boundary. Constants depend on the fixed shifts.
+The six derivative functions are analytic and linearly independent on every open positive interval: an identity extends to all z>0 and their distinct leading orders eliminate coefficients successively.
+Hence some six shifts inside any nondegenerate band I=[z-,z+] subset (0,infinity) also work. On such a band raw Z and log Z errors are locally equivalent. $\square$
+
+**Theorem 72.2 (Complete sharp stability classification at a physical reference).** Set d=m1-m2, e=u1-u2, and let d0,e0 denote their reference values.
+For p near p0 define delta=||Y(p)-Y(p0)||, with any six shifts from 72.1. The largest exponent alpha for which ||p-p0||<=C delta^alpha holds is:
+(i) d0 e0!=0: alpha=1/r, where r in {1,2,3} is the multiplicity of X0 in the cubic F_q0 below;
+(ii) exactly one of d0,e0 is zero: alpha=1;
+(iii) d0=e0=0, m1=m2=m, u1=u2=u: alpha=1/2 if u!=k0 m²/4, and alpha=1/4 if u=k0 m²/4.
+The same sharp exponents hold with delta replaced by sup_I |Z_p-Z_p0| on any such band. Each bound is centered at the fixed reference.
+Proof of (i). Section 71.2 gives the exact cubic
+$$ F_q(X)=X((L-kX)^2-4P)-MJ(L-kX)+J^2+M^2P=0,\qquad [X^3]F=k^2>0. $$
+Factor F_q0(X)=(X-X0)^r H(X), H(X0)!=0. For a nearby physical p, F_q(X)=0 implies |F_q0(X)|<=C||q-q0||, so |X-X0|<=C delta^(1/r).
+Recover U=L-kX, masses from M,X, and normalized grounds from U,P. Both discriminants are nonzero at p0, so choose their signs locally and recover p with the same bound.
+Sharpness also holds for r=2,3: at a physical point F_X+k F_L=e², so F_L=e0²/k0>0 at a multiple root.
+Fix b,w,M,J,P and solve F(X,L(X))=0 near X0. Then L(X)-L0=c(X-X0)^r+O((X-X0)^(r+1)), c!=0, while ||p(X)-p0|| is comparable to |X-X0|.
+The recovered masses/grounds stay physical; if P0=0, the zero ground stays zero and the other stays positive. This path proves sharpness; a regular direction proves it for r=1.
+Proof of (ii). If d0=0,e0!=0, F_X=e0²>0 gives X,U with error O(delta), then e is smooth and d=(2J-MU)/e has error O(delta).
+If e0=0,d0!=0 and U0>0, F_X=k0 d0²U0/2>0; recover d smoothly and e=(2J-MU)/d with error O(delta).
+If e0=U0=0, physical nonnegativity gives U<=J/min(mi)=O(delta), hence X=(L-U)/k and then both masses have error O(delta). Grounds do also. Regular physical paths show sharpness.
+If "equal grounds" instead means g1=g2 with unequal masses, F_X=e²+k d(g1-g2)=e² gives Lipschitz recovery when the common ground is positive; the zero-ground boundary was just covered.
+Proof of (iii). Since M,w have error O(delta), their variations can be absorbed into O(delta) below. Set h=U-2u and B=k0 m/2. Directly from L,J,P,
+$$ h=k_0d^2/4+O(\delta),\quad d(e+Bd)=O(\delta),\quad e^2=k_0u d^2+k_0^2d^4/16+O(\delta). $$
+If B²!=k0u, the quadratic pair (d(e+Bd), e²-k0u d²) has no common nonzero real zero. Compactness of the unit circle gives
+d²+e²<=C(delta+d^4), and smallness absorbs d^4. Thus ||p-p0||=O(delta^1/2). Taking d=t,e=0,U=2u gives L-L0=-k0t²/4 and proves sharpness, including u=0.
+If B²=k0u, put v=e+Bd. Then dv=O(delta) and k0²d^4/16=-2Bdv+v²+O(delta).
+When d²>=delta>0, v²=O(delta²/d²)=O(delta), hence d^4=O(delta); when d²<delta the preceding equation for e² suffices. Thus d,e=O(delta^1/4), h=O(delta^1/2).
+At delta=0 the same identities force d=e=h=0. Sharpness follows from the exact physical path
+$$ d=t,\quad e=-Bt,\quad U=2u+k_0t^2/4,\quad M=2m,\quad b=b_0,\ w=w_0: \quad L=L_0,\ J=J_0,\ P=P_0+k_0^2t^4/64. $$
+Here u=k0m²/4>0, so both grounds stay strictly positive. Sharpness for the band norm follows because all displayed paths change the response by O(t^(1/alpha)) uniformly on I; 72.1 proves the upper bounds. QED.
+
+**Corollary 72.3 (An exact physical cubic cusp).** Fix b,w,a0>0 and M=3a0, J=w²a0³, P=0. For a near a0 put
+$$ m_1=a,\quad m_2=M-a,\quad u_1=J/a,\quad u_2=0,\quad A=wa(M-a),\quad g_1=J,\quad g_2=0. $$
+Then L(a)=J/a+w²a(M-a), and the exact identity is
+$$ L(a)-L(a_0)=-\frac{w^2(a-a_0)^3}{a},\qquad L(a_0)=3w^2a_0^2. $$
+At the reference X0=2a0² and F_q0(X)=w^4(X-2a0²)^3. Both mass and ground pairs are unequal, so 72.2(i) gives the sharp O(delta^1/3) bound with all six invariants unknown.
+In particular b=w=a0=1 gives p0=(1,1,1,2,1,0), q0=(1,1,3,3,1,0), and L(1+t)=3-t³/(1+t).
+Strict positivity does not remove the cubic cusp: b=w=1, (m1,m2)=(1,2), (u1,u2)=(3/4,1/4) give (M,L,J,P)=(3,3,5/4,3/16) and F=(X-2)^3.
+Both gi are positive. The fixed-b,w,M,J,P path in 72.2 has L-L0=-4(X-2)^3+O((X-2)^4), proving the same sharp exponent inside the positive cone.
+
+**Theorem 72.4 (Deterministic noise, including choices made after previous observations).** On the cusp slice in 72.3 with b,w,M,J fixed and P=0,
+restricted to a sufficiently small fixed closed a-interval containing a0, the minimax physical-tuple error under absolute noise <=epsilon is Theta(epsilon^1/3).
+One fixed positive-shift sample suffices for the upper bound; the lower bound holds even if the entire response on all z>0 is supplied with uniform error <=epsilon.
+Proof of the lower bound. Choose $p_0$ and $p_t$ from 72.3 at $a_0$ and $a_0+t$, with $t>0$ small, before any shift is selected. Their tuple distance is at least t, and exactly
+$$
+ Z_t(z)-Z_0(z)=-\frac{wz^3\operatorname{csch}(bz)\,[L(a_0+t)-L(a_0)]}{D_t(z)D_0(z)}.
+$$
+All denominator coefficients are nonnegative. Since $z\coth(bz)\ge1/b$, each denominator is at least $wJ/b$ and at least $z^4$. Also $\operatorname{csch}(bz)\le1/(bz)$. The multiplier of $|L(a_0+t)-L(a_0)|$ is therefore bounded uniformly on all $z>0$, using the first denominator bound for $z\le1$ and the second for $z\ge1$. Thus $\sup_{z>0}|Z_t(z)-Z_0(z)|\le C t^3$. Choose $t=(2\varepsilon/C)^{1/3}$. The single midpoint response $(Z_t+Z_0)/2$ is admissible for either fixed tuple.
+Every adaptive schedule receives the same transcript; the triangle inequality forces worst-case error at least t/2, also in expectation for randomized procedures. No pair depends on the chosen sample locations.
+For the upper bound, a fixed-shift response has a nonzero L derivative and hence estimates L to O(epsilon). Moreover |L'(a0+h)| is comparable to h² locally.
+Integrating h² over an interval of length s gives at least s³/12, so |a-a'|³<=C|L(a)-L(a')|. Clipping to the physical slice gives the asserted minimax upper bound. QED.
+
+**Proposition 72.5 (What fails when all six invariants are free).** At the cubic reference, restrict to a fixed small neighborhood of p0. The radius of the local physical feasible set for data within delta of its exact data is Theta(delta^1/3).
+This follows from 72.2 and the same predetermined pair; its uniform all-positive-shift bound also supplies an Omega(epsilon^1/3) noise lower bound in the full model.
+However no fixed full physical neighborhood admits a consistent tuple estimator, even modulo simultaneous label swap, because exact three-orbit aliases occur arbitrarily near p0.
+Indeed set b=w=1, M=3, J=1, L=3+ell, P=-ell-2ell², with ell<0 sufficiently small, and write X=2+y. Then exactly
+$$ F_q(2+y)=y\bigl(y^2-2\ell y+2\ell+9\ell^2\bigr). $$
+Its three distinct real roots are y=0 and y=ell +/- sqrt(-2ell-8ell²). Each satisfies the physical tests of §71.2 for small |ell|: X near 2, U near 1, and P>0.
+Choose m1 near 1, m2 near 2 and u1 near 1, u2 near 0 with the prescribed alignment; positivity follows from U>0,P>0 and the nonzero discriminants. All three tuples have the identical full curve.
+Any fixed neighborhood contains one such separated pair, forcing a positive error floor at arbitrarily small noise. Thus a full-model Theta(epsilon^1/3) minimax assertion would be false.
+The valid conclusions are the sharp reference-centered modulus, the sharp minimax theorem on the specified injective cusp slice, and finite-fibre recovery as in §71.2.
+
+The simultaneous-collision example $b=w=m=1$, $u=1/4$ has $(M,L,J,P)=(2,3/2,1/2,1/16)$ and $F=(X-1)^3$. Its physical exponent is $1/4$ by Theorem 72.2(iii).
+Its sharp path is mi=1+/-t/2, (u1,u2)=(1/4-t/4+t²/8,1/4+t/4+t²/8), with only P changing, by t^4/64. The shift derivative with respect to $P$ is nonzero at each fixed positive shift.
+
+**Corollary 72.6 (Sharp noise rate at the simultaneous collision).** On the displayed quartic family with $t\in[0,t_0]$ for sufficiently small $t_0>0$, the minimax physical-tuple error is $\Theta(\varepsilon^{1/4})$. One fixed positive shift suffices to attain the rate. The same lower bound holds for observations on the whole positive axis with uniform error at most $\varepsilon$.
+
+*Proof.* The denominator changes only by $t^4/64$, and it remains bounded below by $z^4+P_0$ with $P_0=1/16$. The response difference divided by $t^4/64$ is therefore uniformly bounded on $z>0$, by $z\operatorname{csch}z\le1$ and positivity. The midpoint construction of Theorem 72.4 with a predetermined pair $0,t$ gives the lower bound. At a fixed shift invert the response for $P$, clip to the observed family and use $|t^4-v^4|\ge|t-v|^4$ for $t,v\ge0$ to obtain the upper bound. $\square$
+
+## 追加锚（本行以下为增补区）

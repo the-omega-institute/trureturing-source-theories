@@ -1,0 +1,27 @@
+**Theorem 72.2 (Complete sharp stability classification at a physical reference).** Set d=m1-m2, e=u1-u2, and let d0,e0 denote their reference values.
+For p near p0 define delta=||Y(p)-Y(p0)||, with any six shifts from 72.1. The largest exponent alpha for which ||p-p0||<=C delta^alpha holds is:
+(i) d0 e0!=0: alpha=1/r, where r in {1,2,3} is the multiplicity of X0 in the cubic F_q0 below;
+(ii) exactly one of d0,e0 is zero: alpha=1;
+(iii) d0=e0=0, m1=m2=m, u1=u2=u: alpha=1/2 if u!=k0 m²/4, and alpha=1/4 if u=k0 m²/4.
+The same sharp exponents hold with delta replaced by sup_I |Z_p-Z_p0| on any such band. Each bound is centered at the fixed reference.
+Proof of (i). Section 71.2 gives the exact cubic
+$$ F_q(X)=X((L-kX)^2-4P)-MJ(L-kX)+J^2+M^2P=0,\qquad [X^3]F=k^2>0. $$
+Factor F_q0(X)=(X-X0)^r H(X), H(X0)!=0. For a nearby physical p, F_q(X)=0 implies |F_q0(X)|<=C||q-q0||, so |X-X0|<=C delta^(1/r).
+Recover U=L-kX, masses from M,X, and normalized grounds from U,P. Both discriminants are nonzero at p0, so choose their signs locally and recover p with the same bound.
+Sharpness also holds for r=2,3: at a physical point F_X+k F_L=e², so F_L=e0²/k0>0 at a multiple root.
+Fix b,w,M,J,P and solve F(X,L(X))=0 near X0. Then L(X)-L0=c(X-X0)^r+O((X-X0)^(r+1)), c!=0, while ||p(X)-p0|| is comparable to |X-X0|.
+The recovered masses/grounds stay physical; if P0=0, the zero ground stays zero and the other stays positive. This path proves sharpness; a regular direction proves it for r=1.
+Proof of (ii). If d0=0,e0!=0, F_X=e0²>0 gives X,U with error O(delta), then e is smooth and d=(2J-MU)/e has error O(delta).
+If e0=0,d0!=0 and U0>0, F_X=k0 d0²U0/2>0; recover d smoothly and e=(2J-MU)/d with error O(delta).
+If e0=U0=0, physical nonnegativity gives U<=J/min(mi)=O(delta), hence X=(L-U)/k and then both masses have error O(delta). Grounds do also. Regular physical paths show sharpness.
+If "equal grounds" instead means g1=g2 with unequal masses, F_X=e²+k d(g1-g2)=e² gives Lipschitz recovery when the common ground is positive; the zero-ground boundary was just covered.
+Proof of (iii). Since M,w have error O(delta), their variations can be absorbed into O(delta) below. Set h=U-2u and B=k0 m/2. Directly from L,J,P,
+$$ h=k_0d^2/4+O(\delta),\quad d(e+Bd)=O(\delta),\quad e^2=k_0u d^2+k_0^2d^4/16+O(\delta). $$
+If B²!=k0u, the quadratic pair (d(e+Bd), e²-k0u d²) has no common nonzero real zero. Compactness of the unit circle gives
+d²+e²<=C(delta+d^4), and smallness absorbs d^4. Thus ||p-p0||=O(delta^1/2). Taking d=t,e=0,U=2u gives L-L0=-k0t²/4 and proves sharpness, including u=0.
+If B²=k0u, put v=e+Bd. Then dv=O(delta) and k0²d^4/16=-2Bdv+v²+O(delta).
+When d²>=delta>0, v²=O(delta²/d²)=O(delta), hence d^4=O(delta); when d²<delta the preceding equation for e² suffices. Thus d,e=O(delta^1/4), h=O(delta^1/2).
+At delta=0 the same identities force d=e=h=0. Sharpness follows from the exact physical path
+$$ d=t,\quad e=-Bt,\quad U=2u+k_0t^2/4,\quad M=2m,\quad b=b_0,\ w=w_0: \quad L=L_0,\ J=J_0,\ P=P_0+k_0^2t^4/64. $$
+Here u=k0m²/4>0, so both grounds stay strictly positive. Sharpness for the band norm follows because all displayed paths change the response by O(t^(1/alpha)) uniformly on I; 72.1 proves the upper bounds. QED.
+
