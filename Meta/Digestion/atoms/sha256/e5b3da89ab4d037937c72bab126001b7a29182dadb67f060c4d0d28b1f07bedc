@@ -1,0 +1,13 @@
+**Lemma 93.1 (One transfer estimate for both hypotheses and orientations).** For $\delta\in\{0,h\}$ set $b=1+\delta$. For $Y>0$ with $a_Y=a-rb(\cosh Y-1)>0$, define $g_\delta(Y)=r^2b^2\sinh^2Y/(4a_Y)$. If $D_{\delta,n}$ is the positive sum of exactly the column outer products with $|k|>n$, including their original weights, then for every legal supply and integer $n\ge0$,
+$$
+ \operatorname{Tr}D_{\delta,n}\le2(a/a_Y)^9
+       \exp\{T\log(1+g_\delta(Y))-2(n+1)Y\}.
+$$
+*Proof.* In each physical column of $q(\theta+\mathrm{i}Y)$ the real parts sum to one and each is at least $a_Y/3$. The three evenly spaced phases give $\sum_i(\operatorname{Im}q_{ij})^2=r^2b^2\sinh^2Y/6$, independently of the orientation sign. The inequality $\sqrt{x^2+y^2}\le x+y^2/(2x)$ for $x>0$ therefore gives $\max_j\sum_iX_{ij}\le1+g_\delta(Y)$ for $X=|q(\theta+\mathrm{i}Y)|$. Genuine path summation yields
+$$
+ 3^{-B}\sum_{z,n}N_z(n)\prod_eX_e^{n_e}
+ =\prod_{j=1}^B\left[\tfrac13\mathbf1^{\mathsf T}X^{\ell_j}\mathbf1\right]
+ \le(1+g_\delta(Y))^T.
+$$
+Since $X_e\ge a_Y/3$ and $|\epsilon|\le9$, the squared shifted polynomial norm, summed with weights $\alpha_\epsilon$, is at most $(a/a_Y)^9(1+g_\delta(Y))^T$. Indeed its summand equals $3^{-B}N_z(n)\prod_eX_e^{n_e}\prod_e(a/(3X_e))^{\epsilon_e}$. Integrate in $\theta$ and use shifted Parseval for the finite Laurent polynomials. The two signs of the shift bound $\sum_{\sigma,z,\epsilon,k}w_{\delta,\sigma}\alpha_\epsilon\|a_{\delta,\sigma,z,\epsilon,k}\|^2e^{\pm2kY}$ by that same quantity. Each tail then costs $e^{-2(n+1)Y}$. There is no endpoint-count or geometric-series factor, and the stationary factor is exactly one $1/3$ per true block. $\square$
+

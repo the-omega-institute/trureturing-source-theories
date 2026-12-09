@@ -1,0 +1,11 @@
+**Proposition 93.5 (Scope of the sublinear positive-rank obstruction).** Fix a legal sequence $B=o(T)$ and integers $n(T)\ge0$ with $n=o(T)$. In an original endpoint sector, let $S_{0,z}=\bigoplus_\epsilon S_{0,z,\epsilon}$. Every $0\preceq L_z\preceq S_{0,z}$ of rank at most $r_n=128(2n+1)$ has $\operatorname{Tr}(S_{0,z}-L_z)\ge e^{-o(T)}$. The same conclusion holds with $S_{0,z}$ replaced by $R_{0,z}$. In particular a positive null-column truncation to $|k|\le n=o(T)$ cannot have trace cost $e^{-ET+o(T)}$.
+
+*Proof.* If $A_{0,z}$ is the actual null Haar substate and $A_{0,z}^\Pi$ its physical parity output, pinching and the full-degree moment sandwich give $A_{0,z}\preceq64A_{0,z}^\Pi\preceq64R^9S_{0,z}$. Set $m=64n+32=o(T)$. The null Haar Fourier space through degree $m$ has dimension $d_m=2(2m+1)=256n+130>r_n$. Theorem 87.1 applies eventually since $\max_j\ell_j\ge T/B\to\infty$ and $T\ge5m+9+6B$, so min-max gives
+$$
+ \lambda_{r_n+1}(S_{0,z})\ge(64R^9)^{-1}
+       e^{-C_0(m+B+\log(T+1))}=e^{-o(T)}.
+$$
+Ky Fan's inequality bounds $\operatorname{Tr}L_z$ by the sum of the top $r_n$ eigenvalues, proving the trace remainder. There are at most 64 parity masks, two null orientations and $2n+1$ retained columns, so the stated truncation has that rank bound. For $L_z\preceq R_{0,z}$ subtract at most $\tau_{92}$ from the same lower bound. Endpoint masses remain unnormalized, and the bound is uniform over the original endpoint tuples. This is a positive trace-approximation obstruction only: it gives no lower bound of this size for $K_p$, a Bayes risk or a testing error. Opposite-class overlaps can still suppress the remaining energy. $\square$
+
+The argument reuses the physical transfer, parity and energy mechanisms of §§87, 89, 91 and 92. It strengthens the deletion on both hypotheses while leaving the original positive-real small-$s$ problem open.
+

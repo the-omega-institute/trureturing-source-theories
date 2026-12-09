@@ -1,0 +1,17 @@
+## 93. Two-sided coefficient tails beyond the true pair rate
+
+Keep the original positive-real experiment, coefficient pair $S_0,S_h$ of §91 and positive deletion $R_0,R_h$ of §92. Fix $0<h\le1$, $r=1/75$, $a=24/25$, $R=79/72$ and the actual rate $E=E_{\rm pair}(h)$. A legal supply has positive integer lengths $\ell_1,\ldots,\ell_B$ and total $T$. One physical frame is shared throughout each supply, and the two hypothesis frames are independent. Every original endpoint tuple, realizable count parity and physical orientation retains its original mass; at $h=1$ the duplicate alternative circle is merged.
+
+In the exact doubled-angle chart of §92, put $\omega=e^{2\pi\mathrm{i}/3}$, $C=P+rQ$, $\mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2$, $A_{ij}=r\omega^{i+j}/6$, and
+$$
+ q_{\delta,\sigma,ij}(\theta)=C_{ij}+\sigma(1-\delta)\mathsf B_{ij}
+       +(1+\delta)(A_{ij}e^{\mathrm{i}\theta}+\bar A_{ij}e^{-\mathrm{i}\theta}),\qquad \delta\in\{0,h\}.
+$$
+Here $P=\mathbf1\mathbf1^{\mathsf T}/3$, $Q=I-P$ and $u,v$ are the frame of §92. The index convention is a transition from $j$ to $i$. The Laurent index $k$ is the same index as in (90.10), since $\theta$ is twice that formula's period-$\pi$ angle. For an original endpoint tuple $z$ and realizable mask $\epsilon$, write $n=2m+\epsilon$, $d_\epsilon=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$, and
+$$
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]
+ =3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}
+ =\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,\sigma,z,\epsilon,k}[n]e^{\mathrm{i}k\theta}.
+$$
+The scalar parity root is accounted for by §91's full-degree moment sandwich. In particular $S_\delta=\bigoplus_{z,\epsilon}\alpha_\epsilon\sum_\sigma w_{\delta,\sigma}\sum_k a_{\delta,\sigma,z,\epsilon,k}a_{\delta,\sigma,z,\epsilon,k}^*$, with $w_{\delta,\sigma}=1/2$ for the two circles when $\delta<1$, and one merged circle of mass one when $\delta=1$. Orientations act in the same physical sector.
+

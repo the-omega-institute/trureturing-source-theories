@@ -1,0 +1,15 @@
+**Lemma 93.3 (Symmetric rank-controlled energy deletion).** For finite-dimensional $A\succeq A'\succeq0$, $C\succeq0$ and every $p\ge0$, the spectral functional of §91 satisfies
+$$
+ 0\le K_p(A,C)-K_p(A',C)\le\operatorname{rank}(C)\operatorname{Tr}(A-A').
+$$
+The same assertion holds with the arguments exchanged. Consequently, for $T\ge10$, with $\tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T}$ exactly as in §92,
+$$
+ 0\le K_p(S_0,S_h)-K_p(Q_0,Q_h)
+ \le2(T+1)(\tau_{92}+2\tau_*)\qquad(p\ge0).
+$$
+*Proof.* For positive eigenpairs $(\mu_j,c_j)$ of $C$, write $A_t=A'+tD$, $D=A-A'$. Then $K_p(A_t,C)=\sum_j\mu_j\langle c_j,A_t(A_t+(\mu_j+p)I)^{-1}c_j\rangle$. Its derivative is
+$$
+ \sum_j\mu_j(\mu_j+p)\langle c_j,(A_t+(\mu_j+p)I)^{-1}D(A_t+(\mu_j+p)I)^{-1}c_j\rangle.
+$$
+Each positive rank-one coefficient paired with $D$ has norm at most $\mu_j/(\mu_j+p)\le1$. Integration proves the first claim, also at $p=0$; symmetry gives the other argument. Apply this separately in every original $(z,\epsilon)$ sector, changing one argument at a time. Every opposite operator has rank at most $c_\delta(2d_\epsilon+1)\le2(T+1)$, where $c_0=2$, $c_h=2$ for $h<1$ and $c_1=1$. Summing the actual trace deletions gives the displayed bound. More precisely the new step alone costs at most $(c_h+2)(T+1)\tau_*$. No orthogonality between orientation ranges or inverse of a synthesis Gram is assumed. All within-class and cross-orientation interactions are included in $K_p$. $\square$
+

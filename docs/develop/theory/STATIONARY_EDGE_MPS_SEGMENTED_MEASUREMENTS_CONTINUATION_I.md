@@ -4215,3 +4215,92 @@ For one true length-eight block from vertex zero to zero and parity zero, the si
 The reduction retains the two linear-degree middle blocks. Their rate bound and the corresponding original small-tail testing question remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 93. Two-sided coefficient tails beyond the true pair rate
+
+Keep the original positive-real experiment, coefficient pair $S_0,S_h$ of §91 and positive deletion $R_0,R_h$ of §92. Fix $0<h\le1$, $r=1/75$, $a=24/25$, $R=79/72$ and the actual rate $E=E_{\rm pair}(h)$. A legal supply has positive integer lengths $\ell_1,\ldots,\ell_B$ and total $T$. One physical frame is shared throughout each supply, and the two hypothesis frames are independent. Every original endpoint tuple, realizable count parity and physical orientation retains its original mass; at $h=1$ the duplicate alternative circle is merged.
+
+In the exact doubled-angle chart of §92, put $\omega=e^{2\pi\mathrm{i}/3}$, $C=P+rQ$, $\mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2$, $A_{ij}=r\omega^{i+j}/6$, and
+$$
+ q_{\delta,\sigma,ij}(\theta)=C_{ij}+\sigma(1-\delta)\mathsf B_{ij}
+       +(1+\delta)(A_{ij}e^{\mathrm{i}\theta}+\bar A_{ij}e^{-\mathrm{i}\theta}),\qquad \delta\in\{0,h\}.
+$$
+Here $P=\mathbf1\mathbf1^{\mathsf T}/3$, $Q=I-P$ and $u,v$ are the frame of §92. The index convention is a transition from $j$ to $i$. The Laurent index $k$ is the same index as in (90.10), since $\theta$ is twice that formula's period-$\pi$ angle. For an original endpoint tuple $z$ and realizable mask $\epsilon$, write $n=2m+\epsilon$, $d_\epsilon=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$, and
+$$
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]
+ =3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}
+ =\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,\sigma,z,\epsilon,k}[n]e^{\mathrm{i}k\theta}.
+$$
+The scalar parity root is accounted for by §91's full-degree moment sandwich. In particular $S_\delta=\bigoplus_{z,\epsilon}\alpha_\epsilon\sum_\sigma w_{\delta,\sigma}\sum_k a_{\delta,\sigma,z,\epsilon,k}a_{\delta,\sigma,z,\epsilon,k}^*$, with $w_{\delta,\sigma}=1/2$ for the two circles when $\delta<1$, and one merged circle of mass one when $\delta=1$. Orientations act in the same physical sector.
+
+**Lemma 93.1 (One transfer estimate for both hypotheses and orientations).** For $\delta\in\{0,h\}$ set $b=1+\delta$. For $Y>0$ with $a_Y=a-rb(\cosh Y-1)>0$, define $g_\delta(Y)=r^2b^2\sinh^2Y/(4a_Y)$. If $D_{\delta,n}$ is the positive sum of exactly the column outer products with $|k|>n$, including their original weights, then for every legal supply and integer $n\ge0$,
+$$
+ \operatorname{Tr}D_{\delta,n}\le2(a/a_Y)^9
+       \exp\{T\log(1+g_\delta(Y))-2(n+1)Y\}.
+$$
+*Proof.* In each physical column of $q(\theta+\mathrm{i}Y)$ the real parts sum to one and each is at least $a_Y/3$. The three evenly spaced phases give $\sum_i(\operatorname{Im}q_{ij})^2=r^2b^2\sinh^2Y/6$, independently of the orientation sign. The inequality $\sqrt{x^2+y^2}\le x+y^2/(2x)$ for $x>0$ therefore gives $\max_j\sum_iX_{ij}\le1+g_\delta(Y)$ for $X=|q(\theta+\mathrm{i}Y)|$. Genuine path summation yields
+$$
+ 3^{-B}\sum_{z,n}N_z(n)\prod_eX_e^{n_e}
+ =\prod_{j=1}^B\left[\tfrac13\mathbf1^{\mathsf T}X^{\ell_j}\mathbf1\right]
+ \le(1+g_\delta(Y))^T.
+$$
+Since $X_e\ge a_Y/3$ and $|\epsilon|\le9$, the squared shifted polynomial norm, summed with weights $\alpha_\epsilon$, is at most $(a/a_Y)^9(1+g_\delta(Y))^T$. Indeed its summand equals $3^{-B}N_z(n)\prod_eX_e^{n_e}\prod_e(a/(3X_e))^{\epsilon_e}$. Integrate in $\theta$ and use shifted Parseval for the finite Laurent polynomials. The two signs of the shift bound $\sum_{\sigma,z,\epsilon,k}w_{\delta,\sigma}\alpha_\epsilon\|a_{\delta,\sigma,z,\epsilon,k}\|^2e^{\pm2kY}$ by that same quantity. Each tail then costs $e^{-2(n+1)Y}$. There is no endpoint-count or geometric-series factor, and the stationary factor is exactly one $1/3$ per true block. $\square$
+
+**Theorem 93.2 (Simultaneous positive deletion strictly beyond rate $E$).** Let
+$$
+ n_\delta=\left\lceil\frac{h(1+\delta)T}{18000}\right\rceil,\qquad
+ a_*=\frac{597}{625},\qquad \gamma=\frac{917}{17910000},\qquad
+ \tau_*=2(200/199)^9e^{-\gamma h^2T}.
+$$
+From each $R_\delta$ retain just its surviving columns with $|k|\le n_\delta$, and call the resulting operator $Q_\delta$. Then $0\preceq Q_\delta\preceq R_\delta\preceq S_\delta$ and $\operatorname{Tr}(R_\delta-Q_\delta)\le\tau_*$ for both hypotheses, on every legal supply. The same bound holds when deleting $|k|>n_\delta$ directly from $S_\delta$.
+
+*Proof.* In Lemma 93.1 take $b=1+\delta$ and $Y=4h/(5b)\le4/5$. Series bounds give $\sinh Y\le(9/8)Y$ and $\cosh Y-1\le(9/16)Y^2$: the respective majorants are $1/(1-Y^2/6)\le75/67<9/8$ and $1/[2(1-Y^2/12)]\le75/142<9/16$. Since $bY^2\le(4h/5)^2$ and $bY=4h/5$,
+$$
+ a_Y\ge a-\frac9{25}r=a_*,\qquad \frac a{a_*}=\frac{200}{199},\qquad
+ g_\delta(Y)\le\frac{81r^2h^2}{400a_*},\qquad
+ 2(n_\delta+1)Y\ge\frac{h^2T}{11250}.
+$$
+Use $\log(1+x)\le x$ and $1/11250-81r^2/(400a_*)=\gamma$. Deleting a subset of these positive summands from $R_\delta$ cannot cost more. Lemma 89.1 compares this with the actual pair exponent:
+$$
+ E\le\frac{158}{3110321}h^2,\qquad
+ \gamma-\frac{158}{3110321}=\frac{22384357}{55705849110000}>0.
+$$
+Thus both tails have the same strict margin above $E$, for each fixed $h>0$, without any assumption on $B$. The coefficient cutoffs are $2/9$ times the unrounded physical-amplitude cutoff slopes in §89. Their coordinate spaces are different because the scalar parity root mixes Fourier coefficients; the $>3E$ physical-amplitude estimate of §89 is not replaced by this $>E$ coefficient estimate. $\square$
+
+**Lemma 93.3 (Symmetric rank-controlled energy deletion).** For finite-dimensional $A\succeq A'\succeq0$, $C\succeq0$ and every $p\ge0$, the spectral functional of §91 satisfies
+$$
+ 0\le K_p(A,C)-K_p(A',C)\le\operatorname{rank}(C)\operatorname{Tr}(A-A').
+$$
+The same assertion holds with the arguments exchanged. Consequently, for $T\ge10$, with $\tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T}$ exactly as in §92,
+$$
+ 0\le K_p(S_0,S_h)-K_p(Q_0,Q_h)
+ \le2(T+1)(\tau_{92}+2\tau_*)\qquad(p\ge0).
+$$
+*Proof.* For positive eigenpairs $(\mu_j,c_j)$ of $C$, write $A_t=A'+tD$, $D=A-A'$. Then $K_p(A_t,C)=\sum_j\mu_j\langle c_j,A_t(A_t+(\mu_j+p)I)^{-1}c_j\rangle$. Its derivative is
+$$
+ \sum_j\mu_j(\mu_j+p)\langle c_j,(A_t+(\mu_j+p)I)^{-1}D(A_t+(\mu_j+p)I)^{-1}c_j\rangle.
+$$
+Each positive rank-one coefficient paired with $D$ has norm at most $\mu_j/(\mu_j+p)\le1$. Integration proves the first claim, also at $p=0$; symmetry gives the other argument. Apply this separately in every original $(z,\epsilon)$ sector, changing one argument at a time. Every opposite operator has rank at most $c_\delta(2d_\epsilon+1)\le2(T+1)$, where $c_0=2$, $c_h=2$ for $h<1$ and $c_1=1$. Summing the actual trace deletions gives the displayed bound. More precisely the new step alone costs at most $(c_h+2)(T+1)\tau_*$. No orthogonality between orientation ranges or inverse of a synthesis Gram is assumed. All within-class and cross-orientation interactions are included in $K_p$. $\square$
+
+**Corollary 93.4 (Physical POVM and the exact remaining energy).** Measure the original 64-outcome parity instrument. In every original sector use the effect $D=(Q_0+Q_h)^{-1/2}Q_0(Q_0+Q_h)^{-1/2}$ on its supported range, with any positive-contraction completion on the complement, and its complement $I-D$. These give a collective binary POVM on the original supplied edges. Conjugate column indices are retained together, so the operators and effects may be real. Its worst conditional error in either original frame class is at most
+$$
+ L_T R^9[8K(Q_0,Q_h)+\tau_{92}+2\tau_*],\qquad L_T\le C_h(T+1),\qquad K=K_0.
+$$
+For fixed $h$ and legal $B=o(T)$ sequences, the missing original Haar ridge upper rate of §91 is therefore equivalent to $K(Q_0,Q_h)\le e^{-ET+o(T)}$.
+
+*Proof.* The homogeneous square-root measurement bound gives sum error at most $8K(Q_0,Q_h)$ on the coefficient substates. Both effects are contractions, so evaluation on $S_0,S_h$ adds at most $\tau_{92}+2\tau_*$. The full-degree moment sandwich bounds the actual parity outputs above by $R^9S_\delta$. Pointwise Haar domination transfers the same test to either original class and hence to all allowed independent priors. Lemma 93.3 and the strict margins imply $K(S_0,S_h)-K(Q_0,Q_h)=o(e^{-ET})$; apply Theorem 91.1. No Haar Fourier projection is applied to a singular prior. $\square$
+
+The two remaining central coefficient intervals are $|k|\le\lceil hT/18000\rceil$ for the null and $|k|\le\lceil h(1+h)T/18000\rceil$ for the alternative, intersected with each sector's actual surviving §92 index set. For degree $d_\epsilon\ge2$ that set is $[-d_\epsilon+2,d_\epsilon-2]\cap\mathbb Z$; coincident low-degree deletions retain their §92 convention. Both central energies and their full interaction are still unevaluated. No full rate-$E$ bound or new original small-$s$ conclusion follows yet.
+
+**Proposition 93.5 (Scope of the sublinear positive-rank obstruction).** Fix a legal sequence $B=o(T)$ and integers $n(T)\ge0$ with $n=o(T)$. In an original endpoint sector, let $S_{0,z}=\bigoplus_\epsilon S_{0,z,\epsilon}$. Every $0\preceq L_z\preceq S_{0,z}$ of rank at most $r_n=128(2n+1)$ has $\operatorname{Tr}(S_{0,z}-L_z)\ge e^{-o(T)}$. The same conclusion holds with $S_{0,z}$ replaced by $R_{0,z}$. In particular a positive null-column truncation to $|k|\le n=o(T)$ cannot have trace cost $e^{-ET+o(T)}$.
+
+*Proof.* If $A_{0,z}$ is the actual null Haar substate and $A_{0,z}^\Pi$ its physical parity output, pinching and the full-degree moment sandwich give $A_{0,z}\preceq64A_{0,z}^\Pi\preceq64R^9S_{0,z}$. Set $m=64n+32=o(T)$. The null Haar Fourier space through degree $m$ has dimension $d_m=2(2m+1)=256n+130>r_n$. Theorem 87.1 applies eventually since $\max_j\ell_j\ge T/B\to\infty$ and $T\ge5m+9+6B$, so min-max gives
+$$
+ \lambda_{r_n+1}(S_{0,z})\ge(64R^9)^{-1}
+       e^{-C_0(m+B+\log(T+1))}=e^{-o(T)}.
+$$
+Ky Fan's inequality bounds $\operatorname{Tr}L_z$ by the sum of the top $r_n$ eigenvalues, proving the trace remainder. There are at most 64 parity masks, two null orientations and $2n+1$ retained columns, so the stated truncation has that rank bound. For $L_z\preceq R_{0,z}$ subtract at most $\tau_{92}$ from the same lower bound. Endpoint masses remain unnormalized, and the bound is uniform over the original endpoint tuples. This is a positive trace-approximation obstruction only: it gives no lower bound of this size for $K_p$, a Bayes risk or a testing error. Opposite-class overlaps can still suppress the remaining energy. $\square$
+
+The argument reuses the physical transfer, parity and energy mechanisms of §§87, 89, 91 and 92. It strengthens the deletion on both hypotheses while leaving the original positive-real small-$s$ problem open.
+
+## 追加锚（本行以下为增补区）
