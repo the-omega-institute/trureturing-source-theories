@@ -1,0 +1,36 @@
+**Theorem 1078.1 (Actual two-square Bregman loss).** Write $A=(I+a\cdot\boldsymbol\sigma)/2$, $B=(I+b\cdot\boldsymbol\sigma)/2$, so $|a|\le1$, $|b|<1$.
+Put $m=|\mu|$, $s=m^2$, $M=\operatorname{diag}(m,m,1)$ and
+$$
+ f(r)=\tfrac12[(1+r)\log((1+r)/2)+(1-r)\log((1-r)/2)],\quad
+ h(r)=\operatorname{atanh}(r)/r,\quad h(0)=1,\qquad F_m(x)=f(|x|)-f(|Mx|).
+$$
+Write $x=(u_x,z_x)\in\mathbb R^2\times\mathbb R$, $d=a-b$, $d_v=(\sqrt v\,d_u,d_z)$ and $k_x(t,v)=1-t^2(z_x^2+v|u_x|^2)$. For $m<1$,
+$$
+ \Delta=F_m(a)-F_m(b)-\nabla F_m(b)\cdot(a-b),\qquad
+ \nabla F_m(b)=h(|b|)b-h(|Mb|)M^2b,
+$$
+$$
+ \boxed{\displaystyle\Delta=\frac12\int_s^1\!\int_0^1
+ \left[\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}
+       +\frac{t^2|u_b|^2|d_v|^2}{k_b^2}\right]dt\,dv.}
+$$
+The integrand is nonnegative, interpreted by its improper integral at $k_a=0$; throughout $k_b\ge1-|b|^2>0$.
+
+*Proof.* The common output diagonal unitary removing $\arg\mu$ leaves relative entropy unchanged, so the output Bloch vectors can be taken as $Ma,Mb$.
+Since $\operatorname{Tr}X\log X=f(|x|)$ and $\nabla_x f(|x|)=h(|x|)x$, direct expansion of both relative entropies gives the displayed Bregman identity at the original $b$.
+Using $h(r)=\int_0^1(1-t^2r^2)^{-1}dt$ and differentiating in the transverse attenuation parameter gives
+$$
+ F_m(x)=\frac12\int_s^1\!\int_0^1\frac{|u_x|^2}{k_x(t,v)}dt\,dv.
+$$
+For fixed $t,v$, set $g(x)=|u_x|^2/k_x$ and $Dk_b[d]=-2t^2(\sqrt v\,u_b,z_b)\cdot d_v$. Expansion of one square gives the exact identity
+$$
+ g(a)-g(b)-Dg(b)[d]
+ =\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}
+  +\frac{|u_b|^2}{k_b^2}\bigl(k_b-k_a+Dk_b[d]\bigr)
+ =\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}+\frac{t^2|u_b|^2|d_v|^2}{k_b^2}.
+$$
+The last equality uses the exact quadratic remainder of $k$. Integrating proves the formula for $|a|<1$.
+For $|a|=1$, first integrate over $0\le t\le r<1$, then let $r\uparrow1$. The nonnegative right side increases, while the integral for $F_m(a)$ converges to its finite endpoint value, with $0\log0=0$.
+The reference integral and its first derivative converge uniformly by $k_b\ge1-|b|^2$. This proves the same identity for every source rank.
+For $s<1$, equality holds precisely when $a=b$ if $u_b\ne0$, and precisely when $u_a=0$ if $u_b=0$, directly from the two nonnegative terms. $\square$
+

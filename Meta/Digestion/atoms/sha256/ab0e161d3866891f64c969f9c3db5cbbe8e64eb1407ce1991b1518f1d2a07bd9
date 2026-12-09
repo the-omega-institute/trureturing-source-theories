@@ -1,0 +1,15 @@
+## 1078. Positive entropy loss, the zero-mean six bound and a sharp reference boundary
+
+The source pin is 54cde85e6bbeea98d80cc894fffa660b81076cee, at docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md; the physical reduction is Theorem 1076.1.
+All logarithms are natural, all trace norms are unhalved, and $A\ge0$, $B>0$ are arbitrary qubit densities. Source faithfulness is not assumed.
+Let $U=\sum_jz_j\Pi_j$ be a finite-dimensional unitary, $\tau$ any environment density, $w_j=\operatorname{Tr}(\tau\Pi_j)$ and $\mu=\sum_jw_jz_j$. Omit zero weights.
+Set $W=\operatorname{diag}(I,U)$, $\rho=W(A\otimes\tau)W^*$, $\sigma=W(B\otimes\tau)W^*$ and $\Phi_\mu(X)_{01}=\bar\mu X_{01}$, with diagonal entries preserved. Thus
+$$
+ P=\operatorname{Tr}_E\rho=\Phi_\mu(A),\quad Q=\operatorname{Tr}_E\sigma=\Phi_\mu(B)>0,\quad
+ L=Q^{-1/2}PQ^{-1/2},\quad Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad e=\|\rho-Y\|_1.
+$$
+Unitary/product cancellation gives the actual loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(A\Vert B)-D(P\Vert Q)$, also when $\tau$ is singular.
+The decoder of Theorem 1076.1 gives $e\le e_C:=\sum_jw_j\|A-T_j\|_1$, where $T_j=\sqrt B\,V_j^*LV_j\sqrt B$ and $V_j=\operatorname{diag}(1,z_j)$.
+These are the actual returns; individual $T_j$ need not have trace one. The phase-law extremization and diagonal-reference coefficient two are treated in §1077.
+If $|\mu|=1$, $\sum_jw_j|z_j-\mu|^2=0$ forces every retained phase to equal $\mu$; then $T_j=A$ and $\Delta=e=e_C=0$.
+

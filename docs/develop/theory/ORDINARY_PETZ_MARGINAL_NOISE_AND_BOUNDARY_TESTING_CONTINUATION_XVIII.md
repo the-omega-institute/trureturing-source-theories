@@ -4235,3 +4235,192 @@ The three-flag result concerns maximization over phase laws at fixed $A,B,m$. Th
 For arbitrary non-diagonal $B$, the controlled-family coefficient-six inequality remains unresolved; the extremal reduction and SDP do not prove it. General original-state score-preserving compression also remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1078. Positive entropy loss, the zero-mean six bound and a sharp reference boundary
+
+The source pin is 54cde85e6bbeea98d80cc894fffa660b81076cee, at docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md; the physical reduction is Theorem 1076.1.
+All logarithms are natural, all trace norms are unhalved, and $A\ge0$, $B>0$ are arbitrary qubit densities. Source faithfulness is not assumed.
+Let $U=\sum_jz_j\Pi_j$ be a finite-dimensional unitary, $\tau$ any environment density, $w_j=\operatorname{Tr}(\tau\Pi_j)$ and $\mu=\sum_jw_jz_j$. Omit zero weights.
+Set $W=\operatorname{diag}(I,U)$, $\rho=W(A\otimes\tau)W^*$, $\sigma=W(B\otimes\tau)W^*$ and $\Phi_\mu(X)_{01}=\bar\mu X_{01}$, with diagonal entries preserved. Thus
+$$
+ P=\operatorname{Tr}_E\rho=\Phi_\mu(A),\quad Q=\operatorname{Tr}_E\sigma=\Phi_\mu(B)>0,\quad
+ L=Q^{-1/2}PQ^{-1/2},\quad Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad e=\|\rho-Y\|_1.
+$$
+Unitary/product cancellation gives the actual loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(A\Vert B)-D(P\Vert Q)$, also when $\tau$ is singular.
+The decoder of Theorem 1076.1 gives $e\le e_C:=\sum_jw_j\|A-T_j\|_1$, where $T_j=\sqrt B\,V_j^*LV_j\sqrt B$ and $V_j=\operatorname{diag}(1,z_j)$.
+These are the actual returns; individual $T_j$ need not have trace one. The phase-law extremization and diagonal-reference coefficient two are treated in §1077.
+If $|\mu|=1$, $\sum_jw_j|z_j-\mu|^2=0$ forces every retained phase to equal $\mu$; then $T_j=A$ and $\Delta=e=e_C=0$.
+
+**Theorem 1078.1 (Actual two-square Bregman loss).** Write $A=(I+a\cdot\boldsymbol\sigma)/2$, $B=(I+b\cdot\boldsymbol\sigma)/2$, so $|a|\le1$, $|b|<1$.
+Put $m=|\mu|$, $s=m^2$, $M=\operatorname{diag}(m,m,1)$ and
+$$
+ f(r)=\tfrac12[(1+r)\log((1+r)/2)+(1-r)\log((1-r)/2)],\quad
+ h(r)=\operatorname{atanh}(r)/r,\quad h(0)=1,\qquad F_m(x)=f(|x|)-f(|Mx|).
+$$
+Write $x=(u_x,z_x)\in\mathbb R^2\times\mathbb R$, $d=a-b$, $d_v=(\sqrt v\,d_u,d_z)$ and $k_x(t,v)=1-t^2(z_x^2+v|u_x|^2)$. For $m<1$,
+$$
+ \Delta=F_m(a)-F_m(b)-\nabla F_m(b)\cdot(a-b),\qquad
+ \nabla F_m(b)=h(|b|)b-h(|Mb|)M^2b,
+$$
+$$
+ \boxed{\displaystyle\Delta=\frac12\int_s^1\!\int_0^1
+ \left[\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}
+       +\frac{t^2|u_b|^2|d_v|^2}{k_b^2}\right]dt\,dv.}
+$$
+The integrand is nonnegative, interpreted by its improper integral at $k_a=0$; throughout $k_b\ge1-|b|^2>0$.
+
+*Proof.* The common output diagonal unitary removing $\arg\mu$ leaves relative entropy unchanged, so the output Bloch vectors can be taken as $Ma,Mb$.
+Since $\operatorname{Tr}X\log X=f(|x|)$ and $\nabla_x f(|x|)=h(|x|)x$, direct expansion of both relative entropies gives the displayed Bregman identity at the original $b$.
+Using $h(r)=\int_0^1(1-t^2r^2)^{-1}dt$ and differentiating in the transverse attenuation parameter gives
+$$
+ F_m(x)=\frac12\int_s^1\!\int_0^1\frac{|u_x|^2}{k_x(t,v)}dt\,dv.
+$$
+For fixed $t,v$, set $g(x)=|u_x|^2/k_x$ and $Dk_b[d]=-2t^2(\sqrt v\,u_b,z_b)\cdot d_v$. Expansion of one square gives the exact identity
+$$
+ g(a)-g(b)-Dg(b)[d]
+ =\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}
+  +\frac{|u_b|^2}{k_b^2}\bigl(k_b-k_a+Dk_b[d]\bigr)
+ =\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}+\frac{t^2|u_b|^2|d_v|^2}{k_b^2}.
+$$
+The last equality uses the exact quadratic remainder of $k$. Integrating proves the formula for $|a|<1$.
+For $|a|=1$, first integrate over $0\le t\le r<1$, then let $r\uparrow1$. The nonnegative right side increases, while the integral for $F_m(a)$ converges to its finite endpoint value, with $0\log0=0$.
+The reference integral and its first derivative converge uniformly by $k_b\ge1-|b|^2$. This proves the same identity for every source rank.
+For $s<1$, equality holds precisely when $a=b$ if $u_b\ne0$, and precisely when $u_a=0$ if $u_b=0$, directly from the two nonnegative terms. $\square$
+
+**Theorem 1078.2 (Uniform six at zero complex mean).** If $\operatorname{Tr}(\tau U)=0$, every physical pair above satisfies $e^2=e_C^2\le6\Delta$, with arbitrary coherent or singular $\tau$.
+For $0<p=A_{00}<1$, let $\Omega$ minimize $D(X\Vert B)$ over densities with diagonal $(p,1-p)$, and put
+$$
+ d_*=D(A\Vert\Omega),\qquad \delta_*=D(\Omega\Vert B)-D(\operatorname{diag}A\Vert\operatorname{diag}B).
+$$
+Then $\Delta=d_*+\delta_*$, and the stronger comparison is
+$$
+ e_C\le\sqrt{\frac{2d_*}{h(|2p-1|)}}+2\sqrt{1-e^{-\delta_*}},\qquad
+ e_C^2\le\left(4+\frac2{h(|2p-1|)}\right)\Delta\le6\Delta.
+$$
+
+*Proof.* Here $P=\operatorname{diag}A$, $Q=\operatorname{diag}B$ and $L$ is diagonal. Hence every $T_j$ equals the density $T=\sqrt B L\sqrt B$.
+Moreover $[W,L\otimes I]=0$, so $Y=W(T\otimes\tau)W^*$ and $e=e_C=\|A-T\|_1$ exactly. This preserves the original $A,B,\tau$, including environment coherence.
+The constraint set for $\Omega$ is compact, and strict convexity of $\operatorname{Tr}X\log X$ gives uniqueness. The minimizer is faithful: mixing a singular candidate with $\operatorname{diag}(p,1-p)>0$ creates an eigenvalue of order $\varepsilon$.
+Its entropy derivative is $-\infty$, whereas $-\operatorname{Tr}X\log B$ has bounded derivative, excluding a singular minimum. Off-diagonal first variation therefore gives
+$$
+ (\log\Omega)_{01}=(\log B)_{01}.
+$$
+Thus $\log\Omega-\log B$ is diagonal and $\operatorname{Tr}(A-\Omega)(\log\Omega-\log B)=0$. Expanding relative entropies proves $\Delta=d_*+\delta_*$, and $\delta_*\ge0$ by dephasing monotonicity.
+We use Wilde, *Recoverability in quantum information theory*, arXiv:1505.04661v5, Theorem 4, (3.18)–(3.20), https://arxiv.org/html/1505.04661v5:
+$$
+ D(X\Vert B)-D(\mathcal NX\Vert\mathcal NB)
+ \ge-\log\!\sup_{\theta\in\mathbb R}F_2\bigl(X,\mathcal R_{B,\mathcal N}^{P,\theta}(\mathcal NX)\bigr),\qquad
+ F_2(X,Z)=\|\sqrt X\sqrt Z\|_1^2.
+$$
+This $F_2$ is precisely Wilde's $F$, the squared fidelity. The rotated maps are $\mathcal R^{P,\theta}=\operatorname{Ad}_{B^{i\theta}}\circ\mathcal R^P\circ\operatorname{Ad}_{(\mathcal NB)^{-i\theta}}$, where $\operatorname{Ad}_K(X)=KXK^*$.
+For complete dephasing, the input $P$ commutes with $Q$, so these returns are exactly $B^{i\theta}TB^{-i\theta}$ for all real $\theta$.
+
+We show that the ordinary angle zero maximizes their fidelity to $\Omega$. A diagonal unitary permits $b=(x,0,z)$, $x\ge0$. If $x=0$, $\Omega=T=P$, and the assertion follows immediately.
+Otherwise put $g=\sqrt{1-|b|^2}$, $z'=2p-1$ and let $t,\omega$ be the Bloch vectors of $T,\Omega$. The identity $\sqrt B=(B+gI/2)/\sqrt{1+g}$ gives
+$$
+ t=b+(z'-z)v,\qquad v=\frac g{1-z^2}\left(e_z-\frac{zb}{1+g}\right).
+$$
+The logarithmic constraint gives $h(|\omega|)\omega_x=h(|b|)x=:k>0$, $\omega_y=0$. Parameterize this fixed transverse logarithmic field by
+$$
+ (\omega_x,\omega_z)=\frac{\tanh R}{R}(k,l),\quad R=\sqrt{k^2+l^2},\qquad
+ \frac{d\omega_z}{dl}=\frac{k^2\tanh R}{R^3}+\frac{l^2\operatorname{sech}^2R}{R^2}>0.
+$$
+Consequently $l_\Omega-l_B$ has the sign of $z'-z$, where $l_B=h(|b|)z$. For $C(y)=zy_x-xy_z$, the preceding formulas give
+$$
+ C(t)=-\frac{(z'-z)gx}{1-z^2},\qquad C(\omega)=\frac{x}{h(|\omega|)}(l_B-l_\Omega),\qquad C(t)C(\omega)\ge0.
+$$
+Both vectors lie in the $xz$ plane. Their components perpendicular to $b$ therefore point in the same direction or vanish; rotating $t$ about $b$ maximizes $\omega\cdot t$ at angle zero.
+Conjugation by $B^{i\theta}$ gives precisely such rotations, and the exact qubit fidelity is
+$$
+ F_2(\Omega,T)=\tfrac12\left(1+\omega\cdot t+\sqrt{1-|\omega|^2}\sqrt{1-|t|^2}\right).
+$$
+The determinant term is rotation invariant. Thus the supremum over every real $\theta$ equals $F_2(\Omega,T)$.
+Applying Wilde to $\Omega$ gives $F_2(\Omega,T)\ge e^{-\delta_*}$; the fidelity/trace-distance inequality yields $\|\Omega-T\|_1\le2\sqrt{1-e^{-\delta_*}}$.
+On the fixed diagonal, write $X_{01}=c\in\mathbb C\simeq\mathbb R^2$. For $r=\sqrt{z'^2+4|c|^2}$ the entropy function $\varphi(c)=f(r)$ satisfies
+$$
+ \nabla\varphi(c)=4h(r)c,\qquad \nabla^2\varphi(c)=4h(r)I+\frac{16h'(r)}r cc^{\mathsf T}\succeq4h(|z'|)I.
+$$
+Here $h$ is increasing by its positive integral representation, and the formula at $r=0$ is continuous. The Bregman divergence of $\varphi$ based at $\Omega_{01}$ equals $D(A\Vert\Omega)$.
+The Hessian bound therefore gives $\|A-\Omega\|_1^2=4|A_{01}-\Omega_{01}|^2\le2d_*/h(|z'|)$, also for singular $A$ by continuity.
+Triangle inequality proves the stronger comparison. With $\alpha=2/h(|z'|)$, use $1-e^{-\delta_*}\le\delta_*$ and $(\sqrt{\alpha d_*}+2\sqrt{\delta_*})^2\le(\alpha+4)(d_*+\delta_*)$ to obtain the squared bound.
+Finally, when $p=0$ or $1$, apply the uniform bound to $(1-\varepsilon)A+\varepsilon I/2$ at fixed faithful $B$ and pass to the limit in $e,\Delta$. No eigenvalue floor uniform across tuples is used. $\square$
+
+**Theorem 1078.3 (Sharp opposite-pure-reference limiting chart).** Fix $0<p<1$, $|c|^2\le p(1-p)$, $\beta\ge0$, and define, for $\varepsilon>0$,
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad
+ B_\varepsilon=\frac1S\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\quad S=1+\beta^2+\varepsilon^2,
+ \qquad\rho=\tfrac12(A\oplus ZAZ),\quad\sigma=\tfrac12(B_\varepsilon\oplus ZB_\varepsilon Z),\quad Z=\operatorname{diag}(1,-1).
+$$
+These are actual fair two-phase states, with marginals $\operatorname{diag}A,\operatorname{diag}B_\varepsilon$ and $\det B_\varepsilon=\varepsilon^2/S^2>0$.
+Put $z=2p-1$ and $C_p(c)=f(\sqrt{z^2+4|c|^2})-f(|z|)$. The limits of the actual loss and squared residual are
+$$
+ \Delta_0=C_p(c)+p\log(1+\beta^2),\qquad
+ E_0=4\left(|c|^2-\frac{2p\beta\operatorname{Re}c}{1+\beta^2}+\frac{p^2\beta^2}{1+\beta^2}\right).
+$$
+For $\Delta_0>0$ their sharp bound, including arbitrary allowed complex $c$ and every finite $\beta$, is
+$$
+ \frac{E_0}{\Delta_0}\le K(p):=4p+\frac2{h(|2p-1|)},\qquad
+ \sup_{p,c,\beta}\frac{E_0}{\Delta_0}=K_*:=\max_{-1\le z\le1}\left(2+2z+\frac{2z}{\operatorname{atanh}z}\right).
+$$
+
+*Proof.* The small eigenvalue of $B_\varepsilon$ is $\varepsilon^2/S^2(1+O(\varepsilon^2))$, while its small marginal entry is $\varepsilon^2/S$.
+Indeed, with $R=\sqrt{1-4\varepsilon^2/S^2}$, $\lambda_\pm=(1\pm R)/2$ and $\Pi_-=(\lambda_+I-B_\varepsilon)/R$, one has
+$$
+ \log B_\varepsilon=(\log\lambda_+)I+\log(\lambda_-/\lambda_+)\Pi_-,\quad
+ (\Pi_-)_{01}=-\frac{\beta\varepsilon}{SR},\quad
+ (\Pi_-)_{11}=1-(\Pi_-)_{00}=O(\beta^2\varepsilon^2).
+$$
+Spectral projectors give $(\log B_\varepsilon)_{01}=O(\beta\varepsilon|\log\varepsilon|)$, $\log Q_{00}-(\log B_\varepsilon)_{00}\to\log(1+\beta^2)$ and $\log Q_{11}-(\log B_\varepsilon)_{11}\to0$.
+Substituting these differences in $\Delta=C_p(c)+\operatorname{Tr}A(\log Q-\log B_\varepsilon)$ proves the limit directly from faithful tuples.
+The square-root identity gives $T_{00}\to p/(1+\beta^2)$, $T_{01}\to p\beta/(1+\beta^2)$, and $\operatorname{Tr}T=1$, proving $E_0$.
+More quantitatively, uniformly on bounded $\beta$, these spectral formulas give $\Delta-\Delta_0=O(\varepsilon^2|\log\varepsilon|+|c|\beta\varepsilon|\log\varepsilon|)$, and the rational return gives $e^2-E_0=O(\varepsilon)$.
+For the upper bound set $x=\beta/\sqrt{1+\beta^2}$ and $H=h(|z|)$. Integration of $f'$ gives $C_p(c)\ge2H|c|^2$, and $\log(1+\beta^2)\ge x^2$. Hence
+$$
+ E_0/4\le(|c|+px)^2\le\left(\frac1{2H}+p\right)(2H|c|^2+px^2)
+ \le\left(\frac1{2H}+p\right)\Delta_0.
+$$
+For sharpness at each fixed $p$, let $\beta\downarrow0$ and $c=-\beta/(2H)$, which is admissible with $A>0$ for small $\beta$. Taylor expansion gives
+$$
+ \Delta_0=\beta^2\left(p+\frac1{2H}\right)+O(\beta^4),\qquad
+ E_0=4\beta^2\left(p+\frac1{2H}\right)^2+O(\beta^4).
+$$
+The faithful physical path $\varepsilon=\beta^4$ has the same leading terms by the explicit error bounds. Thus $K(p)$ is approached by actual faithful states with their actual finite losses.
+For $z>0$, $J(z)=z/\operatorname{atanh}z$ satisfies $J''(z)=2(z-\operatorname{atanh}z)/[(1-z^2)^2\operatorname{atanh}(z)^3]<0$.
+Thus $2+2z+2J(z)$ is strictly concave, with derivative $2$ at $0+$ and derivative tending to $-\infty$ at $1-$. Its unique maximum solves
+$$
+ \operatorname{atanh}(z_*)^2+\operatorname{atanh}(z_*)=\frac{z_*}{1-z_*^2},\qquad
+ z_*=0.81851507927815725887\ldots,\quad K_*=5.05769147617487649477\ldots .
+$$
+For $z\le0$, $J(z)\le1$ gives $K(z)\le4$, so this is the global maximum, with continuous values at $0,\pm1$. This sharpness concerns exactly the specified limiting chart. $\square$
+
+**Corollary 1078.4 (Certified faithful rational score above five).** In Theorem 1078.3 take $p=9/10$, $c=-1/275$, $\beta=1/100$ and $\varepsilon=1/10^8$.
+Every joint and marginal entry is rational. Since $p(1-p)>c^2$ and $\det B_\varepsilon>0$, both four-dimensional states are faithful.
+Here the following are exact finite formulas, with $R=\sqrt{1-4\varepsilon^2/S^2}$, $r_A=\sqrt{(2p-1)^2+4c^2}$ and $q=[4c\beta\varepsilon+(2p-1)(\varepsilon^2-1-\beta^2)]/S$:
+$$
+ \Delta=f(r_A)-f(2p-1)+(2p-1)\log\varepsilon+(1-p)\log(1+\beta^2)-\frac{\operatorname{atanh}R}{R}q,
+$$
+$$
+ T_{00}=\frac{p(1+\varepsilon)^2+(1-p)\beta^2\varepsilon^2/(1+\beta^2)}{S+2\varepsilon},\quad
+ T_{01}=\frac{\beta[p(1+\varepsilon)+(1-p)\varepsilon(1+\beta^2+\varepsilon)/(1+\beta^2)]}{S+2\varepsilon},\quad
+ e^2=e_C^2=4[(p-T_{00})^2+(c-T_{01})^2].
+$$
+They follow from $\log B_\varepsilon=\log(\varepsilon/S)I+h(R)b\cdot\boldsymbol\sigma$ and $\sqrt B_\varepsilon=(B_\varepsilon+\varepsilon I/S)/\sqrt{1+2\varepsilon/S}$. Directed interval evaluation gives
+$$
+ 0.00012631405618335216<\Delta<0.00012631405618335218,\qquad
+ 0.00063865215975570257<e^2<0.00063865215975570258,\qquad
+ 5.05606564346775<e^2/\Delta<5.05606564346776.
+$$
+For an entirely rational certificate, round every arithmetic endpoint outwards to multiples of $10^{-100}$ and bracket square roots by integer square roots at that scale.
+Reduce each positive logarithm argument to $2^k y$, $1\le y\le2$, and use $w=(y-1)/(y+1)$ and
+$$
+ \log y=2\sum_{j=0}^{119}\frac{w^{2j+1}}{2j+1}+r,\qquad
+ 0\le r\le\frac{2w^{241}}{241(1-w^2)}\le\frac9{4\cdot241\cdot3^{241}};
+$$
+apply the same formula to $\log2$. This directed rational calculation yields the displayed enclosures.
+It also gives opposite signs for $G(z)=\operatorname{atanh}(z)^2+\operatorname{atanh}(z)-z/(1-z^2)$ at the rational decimals
+$0.8185150792781572588757806477845102522943126038348164223171912611400768649447947$ and $0.8185150792781572588757806477845102522943126038348164223171912611400768649447949$, respectively positive and negative.
+Together with uniqueness, substitution brackets $K_*$ strictly between $5.05769147617487649477$ and $5.05769147617487649478$. The finite example in particular disproves coefficient four for arbitrary $A,B$ in the controlled model. $\square$
+
+The uniform six theorem is restricted to zero complex phase mean. A coefficient-six bound for arbitrary nonzero means, the optimum over the full controlled family, unrestricted $C(2)=6$, and environment-only compression of an arbitrary original joint input remain unresolved.
+
+## 追加锚（本行以下为增补区）
