@@ -1,0 +1,45 @@
+### 90.8. Physical moment error and a full-ridge cutoff certificate
+
+An optional finite certificate makes the remaining scope quantitative. Suppose positive approximate moments $\widetilde H_i$ in the exact compression (90.36) give trace-one physical mixtures $\widetilde A,\widetilde C$. Their physical trace error is exactly
+
+$$
+\delta_{\rm phys}
+=\sum_z\left\{
+\|S_z^{1/2}(H_0-\widetilde H_0)^{\rm emb}S_z^{1/2}\|_1
++\|S_z^{1/2}(H_1-\widetilde H_1)^{\rm emb}S_z^{1/2}\|_1
+\right\}.
+\tag{90.38}
+$$
+
+The equality follows from the common polar isometry. Unweighted moment error alone is not substituted for (90.38); if $S_z$ is also approximated its additional physical error must be bounded.
+
+For $0<p\le1$, Theorem 83.2 and $K_p=\int_p^\infty F(q)\,dq/q^2$ imply
+
+$$
+|K_p(A,C)-K_p(\widetilde A,\widetilde C)|
+\le\frac{2+\log(1/p)}{\mathrm e}\,\delta_{\rm phys}.
+\tag{90.39}
+$$
+
+Indeed integrate $\min(q/\mathrm e,1)\delta_{\rm phys}/q^2$, splitting at $q=\mathrm e$. The two integrals sum to $(2+\log(1/p))\delta_{\rm phys}/\mathrm e$. This treats singular and noncommuting states with their actual spectral weights.
+
+Let $\widetilde A_{\ge\eta},\widetilde C_{\ge\eta}$ keep only actual physical eigenvalues at least $\eta$, without renormalization, and let $\tau$ be their total discarded trace. Retained spectral terms form a literal subsum, and $\lambda\mu/(\lambda+\mu+p)\le\lambda$ and its symmetric version give
+
+$$
+0\le K_p(\widetilde A,\widetilde C)
+-K_p(\widetilde A_{\ge\eta},\widetilde C_{\ge\eta})\le\tau.
+\tag{90.40}
+$$
+
+Consequently, at $p_*=e^{-ET}$, writing $K_{\rm hi}=K_{p_*}(\widetilde A_{\ge\eta},\widetilde C_{\ge\eta})$,
+
+$$
+K_{\rm hi}-\frac{ET+2}{\mathrm e}\delta_{\rm phys}
+\le K_{p_*}(A,C)
+\le K_{\rm hi}+\tau+\frac{ET+2}{\mathrm e}\delta_{\rm phys},
+\qquad \tau\le2d_T^{\rm lin}\eta.
+\tag{90.41}
+$$
+
+Actual discarded traces give the sharper error. The same certificate holds for the parity outputs with all their sectors included. It evaluates the full finite pair, hence includes all wide-sector interactions. Exact quadrature sets the moment error to zero, but neither exactness nor (90.30) bounds $K_{\rm hi}$ at rate $E$.
+

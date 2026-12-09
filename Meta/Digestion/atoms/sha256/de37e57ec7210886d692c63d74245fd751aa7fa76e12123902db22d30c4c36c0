@@ -1,0 +1,4 @@
+### 90.3. A genuine 64-outcome measurement and the signed four-step gap
+
+Choose a fixed bijection $s\mapsto\epsilon_z(s)$ from $\{1,\ldots,64\}$ to $\mathcal E_z(T)$ for each original endpoint tuple. Let $\Pi_s$ be the direct sum over $z$ of the projectors onto all legal physical words whose aggregate parity is $\epsilon_z(s)$. These real projectors are orthogonal and sum to the identity on the legal path space. If effects are required on the entire ambient edge space, add its unused orthogonal complement to one $\Pi_s$. There are still 64 outcomes. The measurement preserves coherence between all counts of a given parity; it does not read all counts or resample any frame.
+

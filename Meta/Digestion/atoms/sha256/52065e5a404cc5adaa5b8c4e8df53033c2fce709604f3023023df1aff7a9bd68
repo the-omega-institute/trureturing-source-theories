@@ -1,0 +1,4 @@
+## 90. Physical count parity and exact linear-degree Haar moments
+
+There is a genuine 64-outcome projective measurement on the original supplied paths whose full physical ridge is equivalent, at the pair exponent, to the unmeasured ridge of §86. After this measurement each orientation has exact polynomial columns of linear degree, with Haar moment matrices of bandwidth at most nine and condition number at most $(79/72)^9$. The proof controls the full Sylvester inverse, including every within-class and cross-orientation interaction. It does not prove the unrestricted Haar ridge bound. Exact positive physical quadrature and an inverse-free common compression give a second finite formulation of the remaining synthesis-Gram problem.
+

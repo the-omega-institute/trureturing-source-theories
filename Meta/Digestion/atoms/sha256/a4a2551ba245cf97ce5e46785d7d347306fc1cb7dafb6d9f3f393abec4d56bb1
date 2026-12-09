@@ -1,0 +1,23 @@
+### 90.7. A common physical compression with no Gram inverse
+
+The remaining problem can be written as a finite pair without confusing a moment matrix with a physical spectrum. In each original sector, collect all coefficient columns in (90.10), for every admissible parity and original orientation, into $V_i$. Let $\phi_i(M)$ have entries $b_{\delta_i,\epsilon}(t)e^{2ikt}$ on the component containing $M$ and zero on the other orientations. With the original prior probabilities put
+
+$$
+H_i=\int\phi_i(M)\phi_i(M)^*\,d\pi_i(M),\qquad
+A_z=V_0H_0V_0^*,\qquad C_z=V_1H_1V_1^*.
+\tag{90.35}
+$$
+
+Before parity measurement $H_i$ includes the moments between different parity features. They are not discarded. To retain both classes in the same physical coordinates, set
+
+$$
+\begin{gathered}
+V=[V_0\ V_1],\qquad S_z=V^*V,\qquad
+H_0^{\rm emb}=\operatorname{diag}(H_0,0),\quad
+H_1^{\rm emb}=\operatorname{diag}(0,H_1),\\
+\widehat A_z=S_z^{1/2}H_0^{\rm emb}S_z^{1/2},\qquad
+\widehat C_z=S_z^{1/2}H_1^{\rm emb}S_z^{1/2}.
+\end{gathered}
+\tag{90.36}
+$$
+

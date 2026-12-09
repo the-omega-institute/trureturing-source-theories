@@ -1,0 +1,21 @@
+### 90.4. The full ridge comparison and its precise exponent equivalence
+
+Let $A^\Pi=\bigoplus_s\Pi_sA\Pi_s$ and $C^\Pi=\bigoplus_s\Pi_sC\Pi_s$ denote the actual measurement outputs, retaining their classical outcome. Identify each outcome's synthesis label space with the original $\bigoplus_zL^2(\pi_i)$, using $\epsilon_z(s)$ in sector $z$. Write $J_{i,s}$ and $D_s$ for these actual Gram operators, and put
+
+$$
+\Delta_T=R^B\kappa^{T-3B}.
+\tag{90.20}
+$$
+
+Squaring (90.18), integrating against the original probability priors and summing over $9^B$ endpoint tuples cancels $3^{-2B}$. For same-class kernels use $\rho\le1$; for cross-class kernels use $\rho^T\le e^{-ET/2}$. Thus, for every $s$,
+
+$$
+\|J_{i,s}-J_i/64\|_{\rm op}
+\le\|J_{i,s}-J_i/64\|_{\rm HS}\le\Delta_T,
+\qquad
+\|D_s-D/64\|_{\rm HS}\le\Delta_Te^{-ET/2}.
+\tag{90.21}
+$$
+
+This includes all original endpoint sectors, arbitrary singular priors and the original component masses.
+

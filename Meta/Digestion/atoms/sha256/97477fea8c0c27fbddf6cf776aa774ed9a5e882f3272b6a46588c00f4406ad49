@@ -1,0 +1,71 @@
+### 90.2. Count parity, exact columns and a linear span
+
+For a legal path tuple let $n=(n_e)_{e\in\{0,1,2\}^2}$ be its aggregate nine directed-transition counts. If $N_z(n)$ is the number of such path tuples in sector $z$, then
+
+$$
+\prod_{b=1}^B(X^{\ell_b})_{i_bj_b}=\sum_nN_z(n)x^n,
+\qquad X=(x_{ij}).
+\tag{90.5}
+$$
+
+The normalized sums of the physical words in each nonempty count group are orthonormal. All supplied vectors lie in their span, where their coordinates are exactly
+
+$$
+v_{\delta,z}(t)[n]=3^{-B/2}\sqrt{N_z(n)}\prod_eq_{\delta,e}(t)^{n_e/2}.
+\tag{90.6}
+$$
+
+This is an isometric coordinate identification on a common physical support, not a measurement of the full count vector.
+
+For $\epsilon\in\mathbb F_2^9$, define $\partial\epsilon\in\mathbb F_2^3$ by letting a nonloop edge $(i,j)$ contribute at both vertices and a loop contribute zero. Put $\beta_z=\sum_b(e_{i_b}+e_{j_b})$. Every legal count vector obeys
+
+$$
+\partial(n\bmod2)=\beta_z,\qquad
+\sum_e(n_e\bmod2)=T\bmod2.
+\tag{90.7}
+$$
+
+The incidence map has rank two, with image the even-sum vertex vectors. The total-parity functional is independent of it, since a loop changes total parity without changing incidence. Consequently
+
+$$
+\mathcal E_z(T)=\{\epsilon:\partial\epsilon=\beta_z,
+\ |\epsilon|\equiv T\pmod2\},\qquad |\mathcal E_z(T)|=2^{9-3}=64.
+\tag{90.8}
+$$
+
+Some masks have no legal realization for small $T$; their physical subspaces are zero. For a realizable mask write $n=2m+\epsilon$ and define
+
+$$
+b_{\delta,\epsilon}(t)=\prod_eq_{\delta,e}(t)^{\epsilon_e/2},
+\qquad d_\epsilon=\frac{T-|\epsilon|}{2}.
+\tag{90.9}
+$$
+
+The parity constraints make $d_\epsilon$ an integer, and $|\epsilon|\le T$ makes it nonnegative. Since $\sum_em_e=d_\epsilon$, factoring (90.6) gives the exact physical column
+
+$$
+v_{\delta,z,\epsilon}(t)
+=b_{\delta,\epsilon}(t)
+\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,z,\epsilon,k}e^{2ikt}.
+\tag{90.10}
+$$
+
+The vectors $a_{\delta,z,\epsilon,k}$ include the factor $3^{-B/2}\sqrt{N_z(n)}$. Different masks have disjoint count support. Thus one orientation in one original sector has span dimension at most
+
+$$
+\sum_{\substack{\epsilon\in\mathcal E_z(T)\\|\epsilon|\le T}}
+(2d_\epsilon+1)
+=\sum_{\substack{\epsilon\in\mathcal E_z(T)\\|\epsilon|\le T}}
+(T-|\epsilon|+1)\le64(T+1).
+\tag{90.11}
+$$
+
+In particular both the original states and all their parity components lie in a common physical space of dimension at most
+
+$$
+d_T^{\rm lin}=64(c_0+c_h)9^B(T+1),\qquad c_0=2.
+\tag{90.12}
+$$
+
+This includes the full circle span, independent of either prior, and is subexponential when $B=o(T)$.
+

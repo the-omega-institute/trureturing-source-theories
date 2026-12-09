@@ -3503,3 +3503,505 @@ The fixed-small-contrast theorem of base §§45--47 retains its exact scope: the
 This standalone addition derives from the complete independent Codex CLI proof *Mixed Fourier residuals for the genuine stationary MPS Haar experiment*, 9 December 2026, `independent-proof.txt`. Its Theory inputs are Continuation I §§84.1--84.2, 85--88 and base (15.5), §§45--47 at commit `4ac9427cdbce5cee90e742e4b6963e0508081bf9`; read-only comparison confirmed both relevant source files agree with that pin. The new deductions are source-derived proofs, with exact rational checks of the constants in (89.6) and (89.10). No worldwide novelty, Pro review, Lean/kernel verification, or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 90. Physical count parity and exact linear-degree Haar moments
+
+There is a genuine 64-outcome projective measurement on the original supplied paths whose full physical ridge is equivalent, at the pair exponent, to the unmeasured ridge of §86. After this measurement each orientation has exact polynomial columns of linear degree, with Haar moment matrices of bandwidth at most nine and condition number at most $(79/72)^9$. The proof controls the full Sylvester inverse, including every within-class and cross-orientation interaction. It does not prove the unrestricted Haar ridge bound. Exact positive physical quadrature and an inverse-free common compression give a second finite formulation of the remaining synthesis-Gram problem.
+
+### 90.1. Original physical experiment and conventions
+
+Use the real stationary transitions of (84.1) and (89.1), with $\delta_0=0$, $\delta_1=h$, fixed $0<h\le1$, and
+
+$$
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad
+R=\frac ba=\frac{79}{72}.
+\tag{90.1}
+$$
+
+Write $q_{\delta,e}(t)=M_\delta(t)_{ij}$ for $e=(i,j)$ on a fixed physical orientation. Each $q_{\delta,e}$ is a real trigonometric polynomial of degree at most one in $e^{2it}$, and $a/3\le q_{\delta,e}\le b/3$. Both real orientation circles are retained for $\delta<1$. At $\delta=1$ merge the duplicate physical labels first. Thus $c_\delta=2$ for $\delta<1$ and $c_1=1$. Physical probability Haar assigns angular probability $dt/\pi$ within each circle and component mass $1/c_\delta$.
+
+A true supply has positive integer lengths $\ell_1,\ldots,\ell_B$ and $T=\sum_b\ell_b$. One frame is shared throughout the supply under each hypothesis. The two frame priors $\pi_0,\pi_1$ are independent Borel probabilities on the distinct physical matrices. The finite statements allow supply-dependent priors; no density is assumed. Every asymptotic statement fixes $h$ and a legal supply sequence with $B=o(T)$. Its remainder is not asserted uniform over all such sequences.
+
+Keep all original endpoint tuples $z=((i_b,j_b))_{b=1}^B$ and their unnormalized vectors:
+
+$$
+\begin{aligned}
+v_{M,z}[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}\sqrt{M_{x_kx_{k-1}}},
+&\rho_{M,\mathcal S}&=\bigoplus_z v_{M,z}v_{M,z}^{\mathsf T},\\
+\|v_{M,z}\|^2&=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},
+&\operatorname{Tr}\rho_{M,\mathcal S}&=1,\\
+H_z(M,N)&:=\langle v_{M,z},v_{N,z}\rangle
+=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},
+&G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{90.2}
+$$
+
+The index $(i,j)$ denotes the column transition $j\to i$. There is exactly one stationary factor $1/3$ per true block. No new preparation is made at any internal boundary. The original tensors $\sqrt{M_{ij}}\,|i\rangle\langle j|$ retain length-one injectivity and the uniform ground-state spectral-gap lower bound $41/81$ for the parent Hamiltonian of base §1, with its stated open or periodic boundary convention. The transfer gap proved below is a separate estimate. No parent-gap claim is made for a newly constructed postmeasurement Hamiltonian.
+
+Set $A=\int\rho_{M,\mathcal S}\,d\pi_0(M)$, $C=\int\rho_{N,\mathcal S}\,d\pi_1(N)$ and
+
+$$
+E=E_{\rm pair}(h)=\min_{M\in\mathcal M_0,N\in\mathcal M_h}-2\log\rho(G(M,N))>0.
+\tag{90.3}
+$$
+
+For synthesis $U_i$ on $\bigoplus_zL^2(\pi_i)$ put $J_i=U_i^*U_i$ and $D=U_0^*U_1$. On sector-preserving Hilbert--Schmidt maps use
+
+$$
+\mathcal L_pX=J_0X+XJ_1+pX,\qquad
+K_p=\langle D,\mathcal L_p^{-1}D\rangle,
+\qquad \|D\|_{\rm HS}\le R^B e^{-ET/2}.
+\tag{90.4}
+$$
+
+These are the actual spectral quantities of Proposition 86.3: $K_p$ has weights $\lambda\mu|\langle a,c\rangle|^2$ and denominator $\lambda+\mu+p$, and $F(q)$ has the same weights times $q^2/(\lambda+\mu+q)^2$. Endpoint masses and prior weights remain in $\lambda,\mu$; $p$ and $q$ are common to every sector. The last bound is Lemma 86.1, obtained by summing over all $9^B$ endpoint tuples. All logarithms are natural.
+
+### 90.2. Count parity, exact columns and a linear span
+
+For a legal path tuple let $n=(n_e)_{e\in\{0,1,2\}^2}$ be its aggregate nine directed-transition counts. If $N_z(n)$ is the number of such path tuples in sector $z$, then
+
+$$
+\prod_{b=1}^B(X^{\ell_b})_{i_bj_b}=\sum_nN_z(n)x^n,
+\qquad X=(x_{ij}).
+\tag{90.5}
+$$
+
+The normalized sums of the physical words in each nonempty count group are orthonormal. All supplied vectors lie in their span, where their coordinates are exactly
+
+$$
+v_{\delta,z}(t)[n]=3^{-B/2}\sqrt{N_z(n)}\prod_eq_{\delta,e}(t)^{n_e/2}.
+\tag{90.6}
+$$
+
+This is an isometric coordinate identification on a common physical support, not a measurement of the full count vector.
+
+For $\epsilon\in\mathbb F_2^9$, define $\partial\epsilon\in\mathbb F_2^3$ by letting a nonloop edge $(i,j)$ contribute at both vertices and a loop contribute zero. Put $\beta_z=\sum_b(e_{i_b}+e_{j_b})$. Every legal count vector obeys
+
+$$
+\partial(n\bmod2)=\beta_z,\qquad
+\sum_e(n_e\bmod2)=T\bmod2.
+\tag{90.7}
+$$
+
+The incidence map has rank two, with image the even-sum vertex vectors. The total-parity functional is independent of it, since a loop changes total parity without changing incidence. Consequently
+
+$$
+\mathcal E_z(T)=\{\epsilon:\partial\epsilon=\beta_z,
+\ |\epsilon|\equiv T\pmod2\},\qquad |\mathcal E_z(T)|=2^{9-3}=64.
+\tag{90.8}
+$$
+
+Some masks have no legal realization for small $T$; their physical subspaces are zero. For a realizable mask write $n=2m+\epsilon$ and define
+
+$$
+b_{\delta,\epsilon}(t)=\prod_eq_{\delta,e}(t)^{\epsilon_e/2},
+\qquad d_\epsilon=\frac{T-|\epsilon|}{2}.
+\tag{90.9}
+$$
+
+The parity constraints make $d_\epsilon$ an integer, and $|\epsilon|\le T$ makes it nonnegative. Since $\sum_em_e=d_\epsilon$, factoring (90.6) gives the exact physical column
+
+$$
+v_{\delta,z,\epsilon}(t)
+=b_{\delta,\epsilon}(t)
+\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,z,\epsilon,k}e^{2ikt}.
+\tag{90.10}
+$$
+
+The vectors $a_{\delta,z,\epsilon,k}$ include the factor $3^{-B/2}\sqrt{N_z(n)}$. Different masks have disjoint count support. Thus one orientation in one original sector has span dimension at most
+
+$$
+\sum_{\substack{\epsilon\in\mathcal E_z(T)\\|\epsilon|\le T}}
+(2d_\epsilon+1)
+=\sum_{\substack{\epsilon\in\mathcal E_z(T)\\|\epsilon|\le T}}
+(T-|\epsilon|+1)\le64(T+1).
+\tag{90.11}
+$$
+
+In particular both the original states and all their parity components lie in a common physical space of dimension at most
+
+$$
+d_T^{\rm lin}=64(c_0+c_h)9^B(T+1),\qquad c_0=2.
+\tag{90.12}
+$$
+
+This includes the full circle span, independent of either prior, and is subexponential when $B=o(T)$.
+
+### 90.3. A genuine 64-outcome measurement and the signed four-step gap
+
+Choose a fixed bijection $s\mapsto\epsilon_z(s)$ from $\{1,\ldots,64\}$ to $\mathcal E_z(T)$ for each original endpoint tuple. Let $\Pi_s$ be the direct sum over $z$ of the projectors onto all legal physical words whose aggregate parity is $\epsilon_z(s)$. These real projectors are orthogonal and sum to the identity on the legal path space. If effects are required on the entire ambient edge space, add its unused orthogonal complement to one $\Pi_s$. There are still 64 outcomes. The measurement preserves coherence between all counts of a given parity; it does not read all counts or resample any frame.
+
+**Lemma 90.1 (Uniform signed transfer gap).** For every actual transfer $G(M,N)$ with $M,N$ from either physical class, write $\rho=\rho(G)$ and put
+
+$$
+\kappa=(125/128)^{1/4},\qquad
+\alpha=-\log\kappa=\tfrac14\log(128/125).
+\tag{90.13}
+$$
+
+For any sign matrix $s\in\{\pm1\}^{3\times3}$ outside the eight matrices
+$s_{ij}=\gamma\eta_i\eta_j$, $\gamma,\eta_i\in\{\pm1\}$, and every integer $\ell\ge1$,
+
+$$
+\big|((s\circ G)^\ell)_{ij}\big|
+\le R\rho^\ell\kappa^{\ell-3}.
+\tag{90.14}
+$$
+
+*Proof.* The entry band gives $a\le\rho\le1$: the lower bound follows from the minimum row sum, and the upper bound from column Cauchy--Schwarz. A positive right Perron vector $\xi$ satisfies $\max_i\xi_i/\min_i\xi_i\le R$ by comparing rows of $G$. Hence the auxiliary matrix
+
+$$
+P^G_{ij}=\frac{G_{ij}\xi_j}{\rho\xi_i}
+\quad\hbox{is row stochastic},\qquad
+P^G_{ij}\ge\frac{a}{3R}>\frac14,
+\tag{90.15}
+$$
+
+where $4a^2-3b=329/625>0$. This row-stochastic conjugate is used only for the estimate; it does not alter the column-transition convention in (90.2).
+
+We first prove the sign classification needed for cancellation. If the products $s_{ik}s_{kj}$ are independent of $k$ for every $i,j$, comparison of $k=i$ and $k=j$ makes all diagonal signs a common $\gamma$. Comparison with $k=0$ gives $s_{i0}s_{0j}=\gamma s_{ij}$. At endpoints $(0,0)$ one also gets $s_{0k}s_{k0}=1$, so $s_{0k}=s_{k0}$. Setting $\eta_i=s_{i0}$ proves $s_{ij}=\gamma\eta_i\eta_j$. There are eight distinct such matrices, since the eight choices of $\eta$ are identified in pairs by $\eta\mapsto-\eta$, for each of the two $\gamma$'s. By contraposition, every other one of the $512-8=504$ sign matrices has endpoints $i,j$ and distinct $k,k'$ with
+
+$$
+s_{ik}s_{kj}=-s_{ik'}s_{k'j}.
+\tag{90.16}
+$$
+
+For every ordered outer endpoint pair $(u,v)$, append the factors $P^G_{ui}$ and $P^G_{jv}$ to these two two-step paths. The resulting four-step paths have opposite signs and each has weight at least $4^{-4}$. If positive and negative path weights are summed separately, their cancellation gives, entrywise,
+
+$$
+\big|((s\circ P^G)^4)_{uv}\big|
+\le((P^G)^4)_{uv}-2\,4^{-4},\qquad
+\|(s\circ P^G)^4\|_\infty\le1-6\,4^{-4}=\frac{125}{128}.
+\tag{90.17}
+$$
+
+The absolute value here is taken after the signed matrix power. Powers of length at most three have row norm at most one, since $|s\circ P^G|=P^G$. Writing $\ell=4q+r_0$, $0\le r_0\le3$, submultiplicativity gives $\|(s\circ P^G)^\ell\|_\infty\le\kappa^{\ell-r_0}\le\kappa^{\ell-3}$. Finally
+$s\circ G=\rho\,\operatorname{diag}(\xi)(s\circ P^G)\operatorname{diag}(\xi)^{-1}$, which proves (90.14). $\square$
+
+**Proposition 90.2 (Exact parity filter and its physical error).** With
+$H_{z,\epsilon}(M,N)=\langle\Pi_\epsilon v_{M,z},\Pi_\epsilon v_{N,z}\rangle$, for every $\epsilon\in\mathcal E_z(T)$,
+
+$$
+\left|H_{z,\epsilon}(M,N)-\frac{H_z(M,N)}{64}\right|
+\le3^{-B}R^B\kappa^{T-3B}\rho(G(M,N))^T.
+\tag{90.18}
+$$
+
+*Proof.* For $\chi_s(\epsilon)=\prod_es_e^{\epsilon_e}$, the exact character identity is
+
+$$
+\mathbf1_{\{n\bmod2=\epsilon\}}
+=2^{-9}\sum_{s\in\{\pm1\}^9}\prod_es_e^{n_e+\epsilon_e},\qquad
+H_{z,\epsilon}
+=\frac{3^{-B}}{512}\sum_s\chi_s(\epsilon)
+\prod_b((s\circ G)^{\ell_b})_{i_bj_b}.
+\tag{90.19}
+$$
+
+The same sign matrix is used in every true block, just as the same pair of frames is used throughout. For a gauge sign $s_{ij}=\gamma\eta_i\eta_j$, the product of the signed powers equals $\gamma^T\prod_b\eta_{i_b}\eta_{j_b}$ times the unsigned product. By (90.7), $\chi_s(\epsilon)$ is that very sign. Each of the eight gauge contributions therefore becomes the original kernel, and their filtered sum is $H_z/64$. Apply (90.14) in every block to each of the other 504 contributions; $504/512\le1$ proves (90.18). No individual sector has been trace normalized. $\square$
+
+### 90.4. The full ridge comparison and its precise exponent equivalence
+
+Let $A^\Pi=\bigoplus_s\Pi_sA\Pi_s$ and $C^\Pi=\bigoplus_s\Pi_sC\Pi_s$ denote the actual measurement outputs, retaining their classical outcome. Identify each outcome's synthesis label space with the original $\bigoplus_zL^2(\pi_i)$, using $\epsilon_z(s)$ in sector $z$. Write $J_{i,s}$ and $D_s$ for these actual Gram operators, and put
+
+$$
+\Delta_T=R^B\kappa^{T-3B}.
+\tag{90.20}
+$$
+
+Squaring (90.18), integrating against the original probability priors and summing over $9^B$ endpoint tuples cancels $3^{-2B}$. For same-class kernels use $\rho\le1$; for cross-class kernels use $\rho^T\le e^{-ET/2}$. Thus, for every $s$,
+
+$$
+\|J_{i,s}-J_i/64\|_{\rm op}
+\le\|J_{i,s}-J_i/64\|_{\rm HS}\le\Delta_T,
+\qquad
+\|D_s-D/64\|_{\rm HS}\le\Delta_Te^{-ET/2}.
+\tag{90.21}
+$$
+
+This includes all original endpoint sectors, arbitrary singular priors and the original component masses.
+
+**Theorem 90.3 (Full physical ridge survives parity measurement).** For a common $p>0$ in every endpoint and outcome sector,
+
+$$
+\begin{aligned}
+K_p^\Pi
+&=\sum_{s=1}^{64}
+\left\langle D_s,
+\big(\mathcal L_{J_{0,s}}+\mathcal R_{J_{1,s}}+pI\big)^{-1}D_s\right\rangle,\\
+|K_p^\Pi-K_{64p}|
+&\le e^{-ET}\left[
+\frac{2R^B\Delta_T+64\Delta_T^2}{p}
++\frac{R^{2B}\Delta_T}{32p^2}\right].
+\end{aligned}
+\tag{90.22}
+$$
+
+Here $\mathcal L_JX=JX$ and $\mathcal R_JX=XJ$. In particular, for $p_*=e^{-ET}$ and $B=o(T)$,
+
+$$
+|K_{p_*}^\Pi-K_{64p_*}|
+\le e^{-(\alpha-E)T+o(T)}=o(e^{-ET}),
+\qquad
+K_{p_*}\le e^{-ET+o(T)}
+\ \Longleftrightarrow\
+K_{p_*}^\Pi\le e^{-ET+o(T)}.
+\tag{90.23}
+$$
+
+The equivalence holds for any sequence of allowed independent prior pairs, and hence for the fixed physical Haar pair. It is an equivalence of the target upper bounds, not a proof of either bound.
+
+*Proof.* Set $d=D/64$, $f_s=D_s-d$, and compare the actual operator in (90.22) with
+$\mathcal B_p=\mathcal L_{J_0/64}+\mathcal R_{J_1/64}+pI=\mathcal L_{64p}/64$. Their difference has norm at most $2\Delta_T$ by (90.21). Both operators are at least $pI$, so their inverses have norm at most $1/p$, and the resolvent identity bounds the inverse difference by $2\Delta_T/p^2$. Changing the source in the actual inverse costs at most
+
+$$
+\frac{2\|d\|_{\rm HS}\|f_s\|_{\rm HS}+\|f_s\|_{\rm HS}^2}{p},
+\qquad
+\|d\|_{\rm HS}\le\frac{R^Be^{-ET/2}}{64},\quad
+\|f_s\|_{\rm HS}\le\Delta_Te^{-ET/2}.
+\tag{90.24}
+$$
+
+Changing the inverse at source $d$ costs at most $2\Delta_T\|d\|_{\rm HS}^2/p^2$. The 64 ideal energies sum exactly to $K_{64p}$, because each is $K_{64p}/64$. Summing these source and resolvent estimates gives (90.22). In particular, no low-mode, wide-mode, same-class or orientation block has been deleted from either inverse.
+
+At $p_*$ the right side of (90.22) is
+
+$$
+2R^B\Delta_T+64\Delta_T^2
++\frac{R^{2B}\Delta_Te^{ET}}{32}.
+\tag{90.25}
+$$
+
+Equation (89.8) supplies $E\le C_Eh^2$, $C_E=158/3110321$. Since $\log(1+x)\ge x/(1+x)$ for $x\ge0$,
+
+$$
+\alpha\ge\frac3{512}>2C_E\ge2E,
+\qquad \frac3{512}-2C_E=\frac{9169171}{1592484352}>0.
+\tag{90.26}
+$$
+
+Together with $\log\Delta_T=-\alpha T+B(\log R+3\alpha)$, this proves the first part of (90.23).
+
+For the necessary ridge rescaling, keep the original physical eigenpairs and range projections $P_A,P_C$. Termwise,
+
+$$
+0\le K_p-K_{64p}
+=\sum_{z,j,k}
+\frac{63p\lambda_{z,j}\mu_{z,k}|\langle a_{z,j},c_{z,k}\rangle|^2}
+{(\lambda_{z,j}+\mu_{z,k}+p)(\lambda_{z,j}+\mu_{z,k}+64p)}
+\le\frac{63p}{4}\operatorname{Tr}(P_AP_C)
+\le\frac{63p}{4}d_T^{\rm lin}.
+\tag{90.27}
+$$
+
+This uses $\lambda\mu\le(\lambda+\mu)^2/4$ and (90.12). If $\varepsilon_T$ denotes the right side of (90.22), the finite implications are
+
+$$
+K_p^\Pi\le K_p+\varepsilon_T,\qquad
+K_p\le K_p^\Pi+\varepsilon_T+63pd_T^{\rm lin}/4.
+\tag{90.28}
+$$
+
+At $p_*$ the last term is $e^{-ET+o(T)}$ and $\varepsilon_T=o(e^{-ET})$. This proves both directions in (90.23), uniformly in the priors on the stated supply sequence. It does not claim $K_{p_*}^\Pi-K_{p_*}=o(e^{-ET})$; the comparison with that stronger accuracy is to $K_{64p_*}$. $\square$
+
+The conclusion concerns a full weighted ridge, rather than trace-norm closeness of $A$ to its parity pinching. No such trace-norm closeness is asserted or needed.
+
+### 90.5. Actual Haar moments at the entire linear degree
+
+**Theorem 90.4 (Bounded-bandwidth Haar moment matrices).** Fix an original $z$, a nonempty parity component $\epsilon$, and one real physical orientation. Let $V_{\delta,z,\epsilon}$ have columns $a_{\delta,z,\epsilon,k}$ from (90.10), indexed by all $-d_\epsilon\le k\le d_\epsilon$. Its conditional-circle Haar output is exactly
+
+$$
+\begin{aligned}
+\int_0^\pi v_{\delta,z,\epsilon}(t)v_{\delta,z,\epsilon}(t)^*\,\frac{dt}{\pi}
+&=V_{\delta,z,\epsilon}\,T_{\delta,\epsilon}\,V_{\delta,z,\epsilon}^*,\\
+(T_{\delta,\epsilon})_{kl}
+&=\int_0^\pi b_{\delta,\epsilon}(t)^2e^{2i(k-l)t}\,\frac{dt}{\pi}.
+\end{aligned}
+\tag{90.29}
+$$
+
+These matrices are Toeplitz, with $(T_{\delta,\epsilon})_{kl}=0$ for $|k-l|>|\epsilon|$, and
+
+$$
+(a/3)^{|\epsilon|}I\le T_{\delta,\epsilon}\le(b/3)^{|\epsilon|}I,
+\qquad \operatorname{cond}_2(T_{\delta,\epsilon})
+\le R^{|\epsilon|}\le(79/72)^9.
+\tag{90.30}
+$$
+
+The estimates hold on the entire coefficient space of dimension $2d_\epsilon+1=T-|\epsilon|+1$, including $d_\epsilon=\Theta(T)$.
+
+*Proof.* Expanding (90.10) proves (90.29), with exactly the exponent $k-l$ from the outer product. The symbol $b_{\delta,\epsilon}^2=\prod_eq_{\delta,e}^{\epsilon_e}$ has trigonometric degree at most $|\epsilon|\le9$, proving the bandwidth. With this matrix convention the quadratic form is
+
+$$
+x^*T_{\delta,\epsilon}x
+=\int_0^\pi b_{\delta,\epsilon}(t)^2
+\left|\sum_{k=-d_\epsilon}^{d_\epsilon}x_ke^{-2ikt}\right|^2\frac{dt}{\pi}.
+\tag{90.31}
+$$
+
+The physical entry band and Parseval give (90.30), without a degree-dependent loss. $\square$
+
+For full physical Haar, sum the matrices $V_\sigma T_\sigma V_\sigma^*$ over the original orientation circles with weights $1/c_\delta$. Equivalently put the square roots of those weights in the respective $V_\sigma$. At $\delta=1$ use the merged circle of mass one. The orientations need not have orthogonal physical ranges; their actual interaction remains in the resulting mixture and its ridge. The same applies to all Fourier columns within a parity component.
+
+For a general Borel prior the moment identity is still exact with its original component measure replacing $dt/\pi$ (and its component mass included). The Haar bandwidth and uniform lower bound need not survive. No unweighted Fourier projection on a singular measure is invoked. All complex exponentials here are coordinate notation for the original real experiment; conjugate Fourier pairs can be replaced by real sine/cosine columns. Neither the physical measure nor the admissible effects is changed to a complex Haar experiment.
+
+The Toeplitz and conditioning assertions are specifically about the scalar moment matrices $T$ in (90.29). They are not assertions about $J_i$, $V_i^*V_i$, or a node Gram. Equations (90.22)--(90.30) preserve the full physical ridge while providing exact polynomial columns and uniformly conditioned full-degree Haar moments; they do not control the cross-hypothesis geometry of those columns.
+
+### 90.6. Exact positive moment quadrature before any parity measurement
+
+**Proposition 90.5 (Exact positive physical quadrature).** For any Borel prior on $\mathcal M_\delta$ and integer $T\ge1$, there is a positive atomic prior on its original physical support, with at most $64c_\delta(2T+1)$ nodes, which reproduces the entire original mixture exactly, simultaneously for every legal supply of total length $T$ and every original endpoint sector. Component probabilities are retained. The nodes and weights may depend on $T$ and on the prior.
+
+*Proof.* Take two counts $n,n'$ from the same original sector, each of total $T$. Then
+
+$$
+\eta=(n+n')\bmod2,\qquad
+\partial\eta=0,\quad |\eta|\equiv0\pmod2,\qquad
+L_\eta=T-|\eta|/2.
+\tag{90.32}
+$$
+
+There are exactly 64 masks satisfying these incidence and even-total constraints. For a realizable pair $|\eta|\le2T$ and $L_\eta$ is a nonnegative integer. Factoring the product of the two coordinates in (90.6) shows that each entry of the unpinched outer product is a real scalar multiple of
+
+$$
+b_{\delta,\eta}(t)\,P_{n,n'}(t),\qquad
+\deg P_{n,n'}\le L_\eta.
+\tag{90.33}
+$$
+
+Indeed $n+n'=2m+\eta$ and $\sum_em_e=L_\eta$. Notice the different degree indices: the column degree in (90.9) is $(T-|\epsilon|)/2$, whereas the outer-product degree here is $T-|\eta|/2$.
+
+On one orientation the requisite real continuous moment functions are $b_{\delta,\eta}$ and $b_{\delta,\eta}\cos(2kt)$, $b_{\delta,\eta}\sin(2kt)$ for $1\le k\le L_\eta$. Their number is at most
+
+$$
+Q_T:=\sum_{\substack{\partial\eta=0,
+\ |\eta|\ {m even}\\|\eta|\le2T}}(2L_\eta+1)
+=\sum_{\substack{\partial\eta=0,
+\ |\eta|\ {m even}\\|\eta|\le2T}}(2T-|\eta|+1)
+\le64(2T+1).
+\tag{90.34}
+$$
+
+The constant function $1$ is present for $\eta=0,k=0$. For the disjoint physical orientation circles take these functions separately, extending by zero to other components. There are at most $c_\delta Q_T$ coordinates and the sum of their component-constant coordinates is one. Their moment map is continuous on the compact physical support of the prior. Its integral lies in the convex hull of its image: approximate the map by finite sums, and use compactness of a finite-dimensional convex hull. In the affine hyperplane specified by the constant coordinate, the dimension is at most $c_\delta Q_T-1$. Linear-dependence elimination of a convex representation therefore gives at most $c_\delta Q_T$ support points with nonnegative weights summing to one. Deleting zero weights makes every retained weight positive. The component indicators ensure the original component probabilities are reproduced as well.
+
+Matching these moments matches (90.33), hence every physical matrix entry, with its original $3^{-B}$ and count multiplicities. The functions depend on $T$ but not on $z$ or on the particular legal segmentation, so the same quadrature works simultaneously for all such supplies. At $\delta=1$ the orientation labels are merged before applying the argument. Every node is an actual real physical matrix in the prior's support, with the original parent-gap guarantee. Apply the construction separately to the two independent priors. $\square$
+
+This is an exact finite-$T$ representation, rather than one fixed finite prior valid for all $T$. It also reproduces all parity outputs, by linearity of the physical measurement. It does not supply a subexponential inverse of a full normalized node Gram: the linear-size barrier of Theorem 84.6 remains compatible with this quadrature.
+
+### 90.7. A common physical compression with no Gram inverse
+
+The remaining problem can be written as a finite pair without confusing a moment matrix with a physical spectrum. In each original sector, collect all coefficient columns in (90.10), for every admissible parity and original orientation, into $V_i$. Let $\phi_i(M)$ have entries $b_{\delta_i,\epsilon}(t)e^{2ikt}$ on the component containing $M$ and zero on the other orientations. With the original prior probabilities put
+
+$$
+H_i=\int\phi_i(M)\phi_i(M)^*\,d\pi_i(M),\qquad
+A_z=V_0H_0V_0^*,\qquad C_z=V_1H_1V_1^*.
+\tag{90.35}
+$$
+
+Before parity measurement $H_i$ includes the moments between different parity features. They are not discarded. To retain both classes in the same physical coordinates, set
+
+$$
+\begin{gathered}
+V=[V_0\ V_1],\qquad S_z=V^*V,\qquad
+H_0^{\rm emb}=\operatorname{diag}(H_0,0),\quad
+H_1^{\rm emb}=\operatorname{diag}(0,H_1),\\
+\widehat A_z=S_z^{1/2}H_0^{\rm emb}S_z^{1/2},\qquad
+\widehat C_z=S_z^{1/2}H_1^{\rm emb}S_z^{1/2}.
+\end{gathered}
+\tag{90.36}
+$$
+
+**Proposition 90.6 (Exact joint spectral preservation).** The pair $(\widehat A_z,\widehat C_z)$ preserves the original nonzero spectra, mutual eigenvector overlaps, $K_p$ and $F(q)$, after direct summation over the original $z$. Its size per sector is at most $64(c_0+c_h)(T+1)$; it requires no inverse of $S_z$.
+
+*Proof.* The polar decomposition is $V=W S_z^{1/2}$, with $W$ an isometry on $\operatorname{supp}S_z$. Both matrices in (90.36) are supported there, and $W\widehat A_zW^*=A_z$, $W\widehat C_zW^*=C_z$. The same isometry acts on both classes, so it preserves their spectral overlaps as well as eigenvalues. Zero coefficient modes can be retained without effect. The dimension bound follows from (90.11). $\square$
+
+For completeness these synthesis Grams are finite count-coefficient matrices. If $c_{i,n,\xi}$ is the coefficient of the appropriate $e^{2ikt}$ in $\prod_eq_{\delta_i,e}^{(n_e-\epsilon_e)/2}$, with $\xi=(\sigma,\epsilon,k)$ and value zero when the count parity does not match, then
+
+$$
+(V_i^*V_j)_{\xi\zeta}
+=3^{-B}\sum_nN_z(n)\overline{c_{i,n,\xi}}\,c_{j,n,\zeta}.
+\tag{90.37}
+$$
+
+This includes the cross-class and cross-orientation entries. Coefficient columns of distinct count parities are physically orthogonal. Formula (90.36) still keeps the off-parity moments of (90.35) in the unmeasured experiment. The same construction applied within each parity gives the exact measured states of (90.29). In all cases the eigenvalues to be cut off, if desired, are those of $\widehat A_z,\widehat C_z$, not those of an unweighted moment matrix.
+
+### 90.8. Physical moment error and a full-ridge cutoff certificate
+
+An optional finite certificate makes the remaining scope quantitative. Suppose positive approximate moments $\widetilde H_i$ in the exact compression (90.36) give trace-one physical mixtures $\widetilde A,\widetilde C$. Their physical trace error is exactly
+
+$$
+\delta_{\rm phys}
+=\sum_z\left\{
+\|S_z^{1/2}(H_0-\widetilde H_0)^{\rm emb}S_z^{1/2}\|_1
++\|S_z^{1/2}(H_1-\widetilde H_1)^{\rm emb}S_z^{1/2}\|_1
+\right\}.
+\tag{90.38}
+$$
+
+The equality follows from the common polar isometry. Unweighted moment error alone is not substituted for (90.38); if $S_z$ is also approximated its additional physical error must be bounded.
+
+For $0<p\le1$, Theorem 83.2 and $K_p=\int_p^\infty F(q)\,dq/q^2$ imply
+
+$$
+|K_p(A,C)-K_p(\widetilde A,\widetilde C)|
+\le\frac{2+\log(1/p)}{\mathrm e}\,\delta_{\rm phys}.
+\tag{90.39}
+$$
+
+Indeed integrate $\min(q/\mathrm e,1)\delta_{\rm phys}/q^2$, splitting at $q=\mathrm e$. The two integrals sum to $(2+\log(1/p))\delta_{\rm phys}/\mathrm e$. This treats singular and noncommuting states with their actual spectral weights.
+
+Let $\widetilde A_{\ge\eta},\widetilde C_{\ge\eta}$ keep only actual physical eigenvalues at least $\eta$, without renormalization, and let $\tau$ be their total discarded trace. Retained spectral terms form a literal subsum, and $\lambda\mu/(\lambda+\mu+p)\le\lambda$ and its symmetric version give
+
+$$
+0\le K_p(\widetilde A,\widetilde C)
+-K_p(\widetilde A_{\ge\eta},\widetilde C_{\ge\eta})\le\tau.
+\tag{90.40}
+$$
+
+Consequently, at $p_*=e^{-ET}$, writing $K_{\rm hi}=K_{p_*}(\widetilde A_{\ge\eta},\widetilde C_{\ge\eta})$,
+
+$$
+K_{\rm hi}-\frac{ET+2}{\mathrm e}\delta_{\rm phys}
+\le K_{p_*}(A,C)
+\le K_{\rm hi}+\tau+\frac{ET+2}{\mathrm e}\delta_{\rm phys},
+\qquad \tau\le2d_T^{\rm lin}\eta.
+\tag{90.41}
+$$
+
+Actual discarded traces give the sharper error. The same certificate holds for the parity outputs with all their sectors included. It evaluates the full finite pair, hence includes all wide-sector interactions. Exact quadrature sets the moment error to zero, but neither exactness nor (90.30) bounds $K_{\rm hi}$ at rate $E$.
+
+### 90.9. The unrestricted bound still missing
+
+For the full physical Haar pair, Theorem 86.2 and (90.23) identify the following equivalent targets on each stated supply sequence:
+
+$$
+K_{H,e^{-ET}}\le e^{-ET+o(T)}
+\quad\Longleftrightarrow\quad
+K^\Pi_{H,e^{-ET}}\le e^{-ET+o(T)}.
+\tag{90.42}
+$$
+
+Either target would give the unrestricted collective minimax exponent $E$ and the original floor upper bound $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$, uniformly over allowed independent priors, including moving ones, and $s\ge0$, as specified in §86. Conversely the fixed-Haar intermediate band already implies this target. The Haar moment theorem is used only for Haar; this transfer does not assign angular densities to arbitrary Borel priors or claim a matching Bayes exponent for every fixed singular prior.
+
+The projectors $\Pi_s$ followed by a real binary effect in each resulting block compose to an actual collective binary POVM on the original supply: the effect is $\sum_s\Pi_sD_s\Pi_s$. In particular Proposition 83.5 applies to the actual parity output states. The dimension-controlled ridge tail of Lemma 86.1, now also bounded by (90.12), connects a putative ridge estimate to their unregularized energy. Thus the physical measurement reduction is compatible with the original testing problem.
+
+For direct comparison with §89, its exact identity at any admissible fixed choice $m=o(T)$ is
+
+$$
+K_{H,p_*}=e_W+\mathcal E_M(p_*)+\varepsilon_{\rm out},\qquad
+e_W\le e^{-ET+o(T)},\qquad
+0\le\varepsilon_{\rm out}\le C_hR^{2B}e^{-(E+\eta_h)T}.
+\tag{90.43}
+$$
+
+The energy $\mathcal E_M=\langle r_M,\mathcal S_M^{-1}r_M\rangle$ includes both feedback terms
+$r_M=\mathsf M_0D\mathsf M_1-L_0^*(x_W)_{01}-(x_W)_{10}L_1$ and the Schur correction in (89.30). Its rate-$E$ upper bound in (89.33) remains necessary and sufficient. The present parity/moment formulation keeps that full interaction through (90.22) and (90.36); it does not estimate the missing middle/middle energy by a strip calculation.
+
+What is still needed is a bound on the cross-hypothesis geometry of the actual coefficient columns, with both original orientations and every endpoint mass, strong enough for the full inverse energy in (90.42). The bounded condition number of $T_{\delta,\epsilon}$ neither lower-bounds the physical synthesis Gram $V_i^*V_i$ nor controls the overlap of the two classes' surviving directions. Those Grams may have exponentially small directions or exact dependencies. Replacing a synthesis Gram by the identity, treating it as Toeplitz, or bounding a cross source while omitting its same-class feedback would not prove the target. The exact positive quadrature also makes no claim of a well-conditioned full node Gram.
+
+The fixed-small-contrast theorem of base §§45--47 retains its original interval and hypotheses; this section does not extend it to every prescribed $h$, including $h=1$. No asymptotic physical counterexample, harmful common weighted mode, or unrestricted all-contrast ridge bound is established here.
+
+This addition is derived from the 9 December 2026 independent proof *Physical count parity, exact wide moment matrices, and the stationary Haar ridge*, retained as `../mps/independent-proof.txt` in the research workspace. The Theory inputs are base §1 and Continuation I §§83--89 at `b4af1eba906373a6141c6fbb729091044919488b`; read-only comparison confirmed both source files agree with that pin. The new deductions are source-derived mathematical proofs. The indexing distinguishes nine directed edges, the 64 affine parity masks, eight gauge characters and 504 nongauge characters, the column degree $(T-|\epsilon|)/2$, and the outer-product degree $T-|\eta|/2$. The moment convention in (90.29) uses the negative-exponent quadratic form (90.31). Finite combinatorial or floating-point replays are corroboration, not proofs of the unrestricted target. No literature-priority claim, independent multi-agent or Pro review, Lean/kernel verification, or official acceptance is asserted. No repository write, build or GitHub operation is part of this manuscript implementation.
+
+## 追加锚（本行以下为增补区）
