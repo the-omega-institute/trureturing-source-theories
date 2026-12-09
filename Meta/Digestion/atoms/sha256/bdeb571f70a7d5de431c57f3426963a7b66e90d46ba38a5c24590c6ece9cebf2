@@ -1,0 +1,13 @@
+## 71. Exact finite sampling and the full two-vertex cross fibre
+
+Work in the physical model of §§67–69: a finite connected labelled bipartite cable multigraph with parts $\mathsf P,\mathsf Q$, $n\ge2$ vertices, at least one edge, and every vertex measured with absolute calibration.
+Each vertex has unknown mass $m_i>0$ and Robin ground $g_i\ge0$, with $u_i=g_i/m_i$; each cable has constant $\kappa_e,\mu_e,L_e>0$, effusivity $a_e=\sqrt{\kappa_e\mu_e}$ and thermal length $b_e=L_e\sqrt{\mu_e/\kappa_e}>0$.
+Combine parallel cables with the same endpoints and thermal length by summing $a_e$, writing $a_{ij}(b)$; absent coefficients are zero. At $z=\sqrt{s}>0$, the physical impedance is $Z(z)=K(z)^{-1}$, where
+
+$$
+K_{ii}=m_i z^2+g_i+z\sum_{j,b}a_{ij}(b)\coth(bz),\qquad K_{ij}=-z\sum_b a_{ij}(b)\operatorname{csch}(bz)
+$$
+
+for opposite-part vertices, with zero off-diagonal entries within a part. Each cable conormal block has eigenvalues $a_ez\tanh(b_ez/2)>0$ and $a_ez\coth(b_ez/2)>0$; together with $\operatorname{diag}(m_i z^2)$ and nonnegative grounds this makes $K(z)$ positive definite, even if all grounds vanish.
+All data below are exact, and a cross sample means the entire block $Z_{\mathsf P\mathsf Q}(z)$ at that shift. Distinct positive shifts $s$ correspond to distinct positive $z$.
+

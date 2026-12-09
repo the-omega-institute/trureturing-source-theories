@@ -3915,3 +3915,107 @@ Within the one-group $|\mathsf P|=2$ class with fixed $\alpha$ and distinct colu
 
 
 ## 追加锚（本行以下为增补区）
+
+## 71. Exact finite sampling and the full two-vertex cross fibre
+
+Work in the physical model of §§67–69: a finite connected labelled bipartite cable multigraph with parts $\mathsf P,\mathsf Q$, $n\ge2$ vertices, at least one edge, and every vertex measured with absolute calibration.
+Each vertex has unknown mass $m_i>0$ and Robin ground $g_i\ge0$, with $u_i=g_i/m_i$; each cable has constant $\kappa_e,\mu_e,L_e>0$, effusivity $a_e=\sqrt{\kappa_e\mu_e}$ and thermal length $b_e=L_e\sqrt{\mu_e/\kappa_e}>0$.
+Combine parallel cables with the same endpoints and thermal length by summing $a_e$, writing $a_{ij}(b)$; absent coefficients are zero. At $z=\sqrt{s}>0$, the physical impedance is $Z(z)=K(z)^{-1}$, where
+
+$$
+K_{ii}=m_i z^2+g_i+z\sum_{j,b}a_{ij}(b)\coth(bz),\qquad K_{ij}=-z\sum_b a_{ij}(b)\operatorname{csch}(bz)
+$$
+
+for opposite-part vertices, with zero off-diagonal entries within a part. Each cable conormal block has eigenvalues $a_ez\tanh(b_ez/2)>0$ and $a_ez\coth(b_ez/2)>0$; together with $\operatorname{diag}(m_i z^2)$ and nonnegative grounds this makes $K(z)$ positive definite, even if all grounds vanish.
+All data below are exact, and a cross sample means the entire block $Z_{\mathsf P\mathsf Q}(z)$ at that shift. Distinct positive shifts $s$ correspond to distinct positive $z$.
+
+**Theorem 71.1 (Universal finite-shift determination of the cross curve).** Compare two such systems on the same vertex labels and bipartition; their topology, lengths, masses and grounds may differ.
+If the union of their represented thermal lengths has cardinality $q$, agreement at any $(4n-1)^{q+1}$ distinct positive shifts implies equality of all cross curves on $z>0$.
+Consequently, in a class with at most $B$ distinct lengths per system, any $(4n-1)^{2B+1}$ distinct positive shifts determine the complete cross-curve equivalence class.
+
+Proof. Introduce $x_b=e^{-bz}$ for every length in the union, put $d=\prod_b(1-x_b^2)>0$, and set $A=dK$, $A'=dK'$.
+Using $\coth(bz)=(1+x_b^2)/(1-x_b^2)$ and $\operatorname{csch}(bz)=2x_b/(1-x_b^2)$ shows that every entry of either matrix is a real polynomial of degree at most two in each separate variable $z,x_b$.
+Thus, for each cross entry, Cramer's rule gives
+
+$$
+Z_{ij}-Z'_{ij}=\frac{d\,N_{ij}}{\det A\det A'},\qquad N_{ij}=(\operatorname{adj}A)_{ij}\det A'-(\operatorname{adj}A')_{ij}\det A.
+$$
+
+The polynomial $N_{ij}$ has degree at most $4n-2$ in every separate variable. After substitution and collection of coincident scales it is
+
+$$
+F(z)=\sum_{\lambda}P_\lambda(z)e^{-\lambda z},\qquad \lambda=\sum_b k_b b,\quad k_b\in\{0,\ldots,4n-2\},\quad \deg P_\lambda\le4n-2.
+$$
+
+There are at most $(4n-1)^q$ distinct scales; arbitrary length collisions or resonances only reduce that number.
+For completeness, a sum of $N$ distinct real exponential scales with nonzero polynomial coefficients of degrees $d_1,\ldots,d_N$ is nonzero and has at most $\sum_j(d_j+1)-1$ distinct zeros on any real interval.
+Induct on $N$, the one-term assertion being the polynomial zero bound. Multiply by $e^{\lambda_1 z}$ and differentiate $r=d_1+1$ times.
+The first term disappears; each other coefficient becomes $(\partial_z+\lambda_1-\lambda_j)^rP_j$, still nonzero of degree $d_j$, since $\lambda_1\ne\lambda_j$.
+The induction hypothesis bounds the zeros of this nonzero derivative. Repeated Rolle's theorem, applied to any finite set of original zeros, adds at most $r$ and gives the asserted bound.
+Hence a nonzero $F$ has at most $(4n-1)^{q+1}-1$ zeros. Positive definiteness makes both determinants nonzero, so the stated samples force every cross difference to vanish identically. $\square$
+
+Attach one fixed known positive cable from each core vertex to its own named measured degree-one tip. The same result applies to cross Dirichlet-to-Neumann curves, with all lead lengths included in $q$.
+Indeed $\Lambda_{ij}=-c_i(K_L^{-1})_{ij}c_j$, where $c_i=\ell_i z\operatorname{csch}(\beta_i z)>0$, $K_L=K+\operatorname{diag}(\ell_i z\coth(\beta_i z))$ and the lead effusivities $\ell_i$ and lengths $\beta_i$ are known and positive. Dividing by $-c_ic_j$ reduces to the same polynomial argument.
+The bound is an exact uniqueness bound; it asserts neither optimal sample count nor numerical stability, and it does not remove cross-curve nonuniqueness.
+
+**Theorem 71.2 (One represented length: exact fibre and sharp sixfold bound).** Take precisely two labelled vertices, one in each part, joined by at least one cable, with no observation leads.
+The complete cross curve fixes the lengths and $w_b=a_{12}(b)/(m_1m_2)>0$ by Theorem 69.1. Define
+
+$$
+C=\sum_b w_b\coth(bz),\quad S=\sum_b w_b\operatorname{csch}(bz),\quad c=\sum_b w_b,\quad T=C^2-S^2.
+$$
+
+Put $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $P=u_1u_2$ and $J=m_1u_1+m_2u_2$. The cross entry is strictly positive and determines
+
+$$
+D(z)=\frac{zS(z)}{Z_{12}(z)}=z^4+Mz^3C(z)+z^2\bigl(U+XT(z)\bigr)+JzC(z)+P.
+$$
+
+Indeed $K_{ii}=m_i(z^2+u_i)+XzC$ and $K_{12}=-XzS$, so $D=\det K/X$ by direct inversion.
+Since $C-c$ and $T-c^2$ decay exponentially at infinity, the polynomial asymptote $z^4+cMz^3+\mathcal L z^2+cJz+P$ uniquely fixes $M,\mathcal L=U+c^2X,J,P$.
+When there is only one represented length $b$, write $w=w_b=c$; then $T\equiv w^2$. The entire labelled aggregate thermal fibre is given by the following finite prescription.
+Retain exactly the real roots $X$ satisfying
+
+$$
+(2J-MU(X))^2=(M^2-4X)\bigl(U(X)^2-4P\bigr),\qquad U(X)=\mathcal L-w^2X,
+$$
+
+and $0<X\le M^2/4$, $U(X)\ge0$, $U(X)^2\ge4P$.
+For each retained root, assign to $(m_1,m_2)$ the roots of $y^2-My+X$, and to $(u_1,u_2)$ the roots of $y^2-U(X)y+P$, in exactly those orders for which
+
+$$
+(m_1-m_2)(u_1-u_2)=2J-MU(X);\qquad a_{12}(b)=Xw,\quad g_i=m_i u_i.
+$$
+
+These tests ensure positive masses and nonnegative grounds. The ordering identity is equivalent to $m_1u_1+m_2u_2=J$, so every listed configuration gives the prescribed $D$ and cross curve, and every configuration in the fibre is listed.
+Each root contributes one simultaneous label-swap orbit of size at most two, also when either quadratic has a repeated root.
+After division by four, the scalar equation is $X\bigl((\mathcal L-w^2X)^2-4P\bigr)-MJ(\mathcal L-w^2X)+J^2+M^2P=0$, a cubic with leading coefficient $w^4>0$. Thus there are at most six labelled aggregate thermal configurations.
+
+This bound is attained with $b=w=1$, $M=4$, $\mathcal L=19/4$, $J=3/2$, $P=0$. For each $t\in\{1/2,3/2,2\}$ take
+
+$$
+(m_1,m_2)=(t,4-t),\qquad (u_1,u_2)=\left(\frac{3}{2t},0\right),\qquad a_{12}(1)=t(4-t).
+$$
+
+Here $U+X=19/4$ and $J=3/2$ in all three cases, while $X$ takes the distinct values $7/4,15/4,4$.
+Their simultaneous label swaps give six distinct configurations, including two at $X=4$ because the grounds differ. All have the same full cross curve and are realized by one physical cable with $L=1$, $\kappa=\mu=a_{12}(1)$ and $g_i=m_i u_i\ge0$. $\square$
+
+**Theorem 71.3 (Multiple lengths: recovery up to simultaneous label swap).** In the same two-vertex model, if at least two represented thermal lengths are distinct, the cross curve determines the aggregate thermal parameters up to simultaneous exchange of the two vertex labels.
+
+Proof. The preceding extraction still fixes $M,\mathcal L,J,P$ and all $b,w_b$. For distinct positive $b,d$,
+
+$$
+\coth(bz)\coth(dz)-\operatorname{csch}(bz)\operatorname{csch}(dz)-1=\frac{\cosh((b-d)z)-1}{\sinh(bz)\sinh(dz)}>0.
+$$
+
+The equal-length terms vanish, so summing with the positive weights $w_bw_d$ gives $T(z)>c^2$ for every $z>0$.
+Consequently $D-z^4-Mz^3C-\mathcal L z^2-JzC-P=Xz^2(T-c^2)$ determines $X$ at any positive $z$, and then $U=\mathcal L-c^2X$.
+The two quadratics above recover the unordered mass and ground pairs; the ordering identity fixes their alignment. This leaves precisely one simultaneous swap orbit, possibly a singleton, with $a_{12}(b)=Xw_b$ and $g_i=m_i u_i$. $\square$
+
+Within that orbit, self data separate the labels according to $Z_{11}-Z_{22}=\bigl((m_2-m_1)z^2+m_2u_2-m_1u_1\bigr)/\det K$.
+A full self curve at one named vertex distinguishes every nontrivial swap; so do two distinct positive-shift self readings there. If the masses coincide, one self reading at any positive shift suffices; if they differ, at most one positive shift can fail.
+
+These fibres concern aggregate thermal data. Equal-length parallel cables remain free to split effusivity positively; each individual $(a,b)$ has all physical realizations $L>0$, $\kappa=aL/b$, $\mu=ab/L$.
+A known ratio $r=\mu/\kappa>0$ instead fixes $L=b/\sqrt r$, $\kappa=a/\sqrt r$, $\mu=a\sqrt r$; the sharp example already has known ratio and physical length. Theorem 71.1 transfers both two-vertex classifications to finite exact cross samples whenever the stated length bound is available.
+
+## 追加锚（本行以下为增补区）

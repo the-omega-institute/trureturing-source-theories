@@ -1,0 +1,42 @@
+**Theorem 71.2 (One represented length: exact fibre and sharp sixfold bound).** Take precisely two labelled vertices, one in each part, joined by at least one cable, with no observation leads.
+The complete cross curve fixes the lengths and $w_b=a_{12}(b)/(m_1m_2)>0$ by Theorem 69.1. Define
+
+$$
+C=\sum_b w_b\coth(bz),\quad S=\sum_b w_b\operatorname{csch}(bz),\quad c=\sum_b w_b,\quad T=C^2-S^2.
+$$
+
+Put $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $P=u_1u_2$ and $J=m_1u_1+m_2u_2$. The cross entry is strictly positive and determines
+
+$$
+D(z)=\frac{zS(z)}{Z_{12}(z)}=z^4+Mz^3C(z)+z^2\bigl(U+XT(z)\bigr)+JzC(z)+P.
+$$
+
+Indeed $K_{ii}=m_i(z^2+u_i)+XzC$ and $K_{12}=-XzS$, so $D=\det K/X$ by direct inversion.
+Since $C-c$ and $T-c^2$ decay exponentially at infinity, the polynomial asymptote $z^4+cMz^3+\mathcal L z^2+cJz+P$ uniquely fixes $M,\mathcal L=U+c^2X,J,P$.
+When there is only one represented length $b$, write $w=w_b=c$; then $T\equiv w^2$. The entire labelled aggregate thermal fibre is given by the following finite prescription.
+Retain exactly the real roots $X$ satisfying
+
+$$
+(2J-MU(X))^2=(M^2-4X)\bigl(U(X)^2-4P\bigr),\qquad U(X)=\mathcal L-w^2X,
+$$
+
+and $0<X\le M^2/4$, $U(X)\ge0$, $U(X)^2\ge4P$.
+For each retained root, assign to $(m_1,m_2)$ the roots of $y^2-My+X$, and to $(u_1,u_2)$ the roots of $y^2-U(X)y+P$, in exactly those orders for which
+
+$$
+(m_1-m_2)(u_1-u_2)=2J-MU(X);\qquad a_{12}(b)=Xw,\quad g_i=m_i u_i.
+$$
+
+These tests ensure positive masses and nonnegative grounds. The ordering identity is equivalent to $m_1u_1+m_2u_2=J$, so every listed configuration gives the prescribed $D$ and cross curve, and every configuration in the fibre is listed.
+Each root contributes one simultaneous label-swap orbit of size at most two, also when either quadratic has a repeated root.
+After division by four, the scalar equation is $X\bigl((\mathcal L-w^2X)^2-4P\bigr)-MJ(\mathcal L-w^2X)+J^2+M^2P=0$, a cubic with leading coefficient $w^4>0$. Thus there are at most six labelled aggregate thermal configurations.
+
+This bound is attained with $b=w=1$, $M=4$, $\mathcal L=19/4$, $J=3/2$, $P=0$. For each $t\in\{1/2,3/2,2\}$ take
+
+$$
+(m_1,m_2)=(t,4-t),\qquad (u_1,u_2)=\left(\frac{3}{2t},0\right),\qquad a_{12}(1)=t(4-t).
+$$
+
+Here $U+X=19/4$ and $J=3/2$ in all three cases, while $X$ takes the distinct values $7/4,15/4,4$.
+Their simultaneous label swaps give six distinct configurations, including two at $X=4$ because the grounds differ. All have the same full cross curve and are realized by one physical cable with $L=1$, $\kappa=\mu=a_{12}(1)$ and $g_i=m_i u_i\ge0$. $\square$
+
