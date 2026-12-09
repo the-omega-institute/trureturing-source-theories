@@ -4539,3 +4539,106 @@ Then $X=(M(t)^2-t^2)/4$ and $M(t)+cX=\mathcal E$ exactly. Lift with (75.1). The 
 The physical reductions use §§72 and 74. They apply with material ratio one by taking $L_j=b_j$ and $\kappa_j=\mu_j=a_j$. The independent exact checks cover the collapsed Jacobians, positive witnesses and capacity lift.
 
 ## 追加锚（本行以下为增补区）
+
+## 76. Heat star cross fibres and sharp finite readout
+
+Use the labelled aggregate heat model of §§67–75 with a centre $0$ and $k\ge2$ leaves. All masses are positive and all grounds are nonnegative. The data consist of the $k$ absolutely calibrated centre-to-leaf curves $Z_{0j}(z)$ with $z>0$, zero currents at the unused vertices, and zero initial state. Put $a=m_0$ and $w_j(b)=a_{0j}(b)/(a m_j)$. Each $w_j$ is a nonzero finite positive-length profile. Define
+$$
+ F_j=z\sum_b w_j(b)\coth(bz),\quad
+ G_j=z\sum_b w_j(b)\operatorname{csch}(bz),\quad
+ h_j=z^2+u_j+aF_j,\quad
+ S=a\bigl[z^2+u_0+\sum_j m_jF_j-a\sum_j m_jG_j^2/h_j\bigr].
+$$
+The actual star matrix has centre diagonal $a(z^2+u_0+\sum_jm_jF_j)$, leaf diagonals $m_j h_j$, and off-diagonal entries $-a m_jG_j$ only on the star edges. Its positive Schur complement and inverse satisfy
+$$
+ S>0,\qquad Z_{00}=S^{-1},\qquad
+ Z_{0j}=\frac{aG_j}{h_jS},\qquad
+ Z_{jj}=\frac1{m_jh_j}+\frac{(aG_j/h_j)^2}{S}.
+ \tag{76.1}
+$$
+
+**Theorem 76.1 (Complete reduction for arbitrary star profiles).** The full cross data recover all profiles $w_j$ and decide whether all pairs $(w_j,u_j)$ coincide. When they do not all coincide, the data recover $a$ and every $u_i$. The entire remaining fibre is the intersection of the positive mass orthant with the linear system
+$$
+ \sum_j m_j w_j(b)=E_b\quad\text{for each }b,\qquad
+ \sum_j m_j G_j(z)^2/h_j(z)=V(z)\quad(z>0),
+ \tag{76.2}
+$$
+where $E_b$ and $V(z)$ are determined by the cross data. This is the relative interior of a bounded convex polytope in its affine solution space. The functional equation reduces to a finite linear system by clearing the explicit denominators and grouping equal exponential scales. When all pairs coincide, replacing all leaves by one with their total mass gives the entire two-vertex cross curve and retains $Z_{00}$. The fibre is exactly the union of positive split simplices over the two-vertex fibre of Theorems 71.2–71.3.
+
+*Proof.* The layer extraction in Theorem 69.1 applies because the partition is the centre and all leaves. In the notation above it recovers all $w_j$ and
+$$
+ \sigma_{0j}(b)=a w_j(b)+E_b,\qquad E_b=\sum_i m_iw_i(b).
+$$
+The ratios with known cable factors give $Z_{0i}G_j/(Z_{0j}G_i)=h_j/h_i$. If some profiles differ then the $\sigma$ differences determine $a$. Compare two candidates and write $\delta_j=u'_j-u_j$. Equality of each ratio gives $\delta_j h_i-\delta_i h_j=0$. Because $h_i=z^2+O(z)$, all $\delta_j$ agree. If the common value is nonzero, all $h_j$ agree. Independence of $1$ and the finitely many $z\coth(bz)$, proved by the smallest nonzero exponential scale as in §74, excludes this when profiles differ.
+
+If the profiles all agree, write $F$ for the common function. All ratios are one exactly when all leaf grounds agree. Otherwise compare candidates with centre change $\delta a$ and leaf changes $\delta_j$. After cross multiplication the $z^2$ coefficient again gives common $\delta_j=\delta$. An unequal pair then gives $(u_i-u_j)(\delta a F+\delta)=0$, so $\delta a=\delta=0$. This also recovers $E_b$ from the known centre. In either case, (76.1) gives $S$ and
+$$
+ u_0=\lim_{z\to\infty}(S/a-z^2-z\sum_b E_b),\qquad
+ V(z)=a^{-1}\bigl[z^2+u_0+\sum_b E_b z\coth(bz)-S/a\bigr].
+$$
+The limit uses exponential decay of $G_j^2/h_j$ and of the remainders of $\coth(bz)$. Equations (76.2) are necessary and sufficient by (76.1). The first equations imply boundedness because each leaf has a positive profile entry. To see finite reduction of the second, fix any physical reference in the fibre and take mass differences. Clear the finitely many $h_j$ and hyperbolic denominators from the homogeneous identity. One obtains a finite exponential polynomial in $z$, linear in the mass differences. Different exponential scales multiplied by polynomials in $z$ are independent by successive extraction of their leading scales. This proves finite reduction without restrictions on resonant lengths.
+
+In the common-pair case put $T=\sum_jm_j$ and let $(w,u)$ be the common pair. The expression $S/a=z^2+u_0+TF-aTG^2/h$ depends on the split only through $T$, and gives exactly the centre Schur complement of the collapsed two-vertex matrix. Also $Z_{0j}=aG/(hS)$ for every leaf. Every competing candidate has the same common profiles and ratios one, so it likewise collapses. Any positive splitting of any collapsed base realizes the given cross data. $\square$
+
+**Theorem 76.2 (Exact proportional-profile fibre and self readings).** Suppose $w_j=c_j w$ for $c_j>0$ and one common nonzero positive profile $w$ of arbitrary finite length support. Outside the all-common case, the cross data determine exactly the centre mass, all normalized grounds and profiles, and the total mass in each group of identical pairs $(c_j,u_j)$. If there are $r$ such groups, the remaining fibre is the product of their positive fixed-total simplices. Its dimension is $k-r$. Precisely $k-r$ self readings suffice there, one at an arbitrary positive shift on each of all but one leaf in each group. Fewer measured leaf labels cannot suffice even with their entire self curves and the centre self curve.
+
+In the all-common case use one self shift at the centre chosen after determining the finite collapsed cross fibre, and $k-1$ distinct leaf self readings. This recovers the labelled parameters with $k$ scalar self values. Every preassigned design with at most $k-1$ scalar self values has positive physical aliases somewhere in this class.
+
+*Proof.* Take $F=z\sum_b w(b)\coth(bz)$ and $G=z\sum_b w(b)\operatorname{csch}(bz)$. Then $F_j=c_jF$, $G_j=c_jG$, so (76.2) includes
+$$
+ \sum_j \frac{m_j c_j^2}{z^2+u_j+a c_j F}=V/G^2.
+$$
+The meromorphic function $F(z)$ is transcendental over $\mathbb R(z)$. Indeed it has a pole at each nonzero pole of any component $\coth(bz)$. At any such imaginary point $z_*$ the residue is $z_*\sum_{b:\,bz_*\in i\pi\mathbb Z} w(b)/b$, which is nonzero. A polynomial relation with rational function coefficients would force every pole outside the finite poles of the coefficients to lie among the finite zeros of its highest nonzero coefficient, by dividing by the highest power of $F$. This contradicts infinitely many poles. Thus the mass difference identity lifts to an identity of rational functions in a formal variable $X$ over $\mathbb R(z)$. The linear poles $X=-(z^2+u_j)/(a c_j)$ agree exactly for equal pairs. Their residues are the corresponding mass differences summed over the group and multiplied by $c_j/a$. They must vanish separately. Conversely, these sums alone enter both equations (76.2). The first self assertion follows from solving (76.1) for $m_j$, since its other terms are fixed across the fibre. Two unread leaves in a group can exchange a small positive mass without altering any read.
+
+For a collapsed base in the all-common case let $D=hS/a$. The cross data determine $D=G/Z_{0j}$ and, by §§71.2–71.3, the collapsed invariants $M=a+T$ and $J=a u_0+T u$. Equation (76.1) gives
+$$
+ D Z_{00}-F=(z^2+u)/a .
+$$
+Distinct collapsed bases give distinct affine lines in $z^2$: equality of their slopes and intercepts would give $a,u$ and then $T,u_0$ from the invariants. Choose a positive shift off the finitely many intersections. The subsequent $k-1$ leaf reads recover the split using (76.1).
+
+For the fixed-design lower bound, at least $k-1$ different leaves must be read on the split simplex. With at most $k-1$ prescribed scalar reads this forces one at each of $k-1$ distinct leaves. Use equal positive normalized grounds at the centre and all leaves, one positive common length, and collapsed masses $(a,T)=(1+\tau,1)$ and $(a',T')=(1,1+\tau)$ for small $\tau>0$. These are a simultaneous swap pair with equal cross data. In the first choose the equal split. In the second solve (76.1) separately for the $k-1$ read masses with their prescribed self values from the first. At $\tau=0$ both solutions coincide and the remaining mass is positive. By continuity these values and the remaining mass stay positive for sufficiently small $\tau>0$. The distinct centre masses preserve the separation. $\square$
+
+**Theorem 76.3 (Pole separation for nonproportional profiles).** Outside the all-common case, group leaves with identical $(w_j,u_j)$. For each group use one representative $j$. Given $z_0>0$, put $C_j^0=F_j(z_0)/z_0$, $G_j^0=G_j(z_0)/z_0$ and consider the real monic polynomials
+$$
+ Q_j(X)=
+ \begin{cases}
+ X^2+a C_j^0 X+u_j & u_j>0,\\
+ X+a C_j^0 & u_j=0.
+ \end{cases}
+$$
+If these polynomials are pairwise coprime at some $z_0$, then the exact fibre is the product of positive fixed-total group simplices, with the same sharp self-read count as in Theorem 76.2. This holds in particular when all leaf grounds have a common normalized value, for arbitrary profiles with distinct types. For fixed unequal profiles and centre mass, distinct leaf types have pairwise coprime polynomials at any fixed $z_0$ for an open dense set of strictly positive leaf grounds.
+
+*Proof.* Clear denominators in the mass-difference identity in (76.2) with the formal variables $X$ in place of $z$ in its polynomial factors and $t_b$ in place of $e^{-bz}$ in its hyperbolic factors. Substitution $X=z,t_b=e^{-bz}$ gave zero for all $z>0$. The grouped exponential independence in Theorem 76.1 shows that the numerator is a finite sum whose coefficients vanish as polynomials in $X$ after grouping identical scales. Consequently it also vanishes when $X$ is independent and $t_b=e^{-bz_0}$ for any $z_0>0$. Canceling the common factor $X^2$ gives the rational identity
+$$
+ \sum_{j:\,u_j>0} \frac{\delta m_j (G_j^0)^2}{Q_j(X)}
+ +\sum_{j:\,u_j=0}\frac{\delta m_j(G_j^0)^2}{X Q_j(X)}=0,
+$$
+where $\delta m_j$ denotes the group total difference. Each numerator coefficient is nonzero unless $\delta m_j=0$. All $G_j^0$ are positive and no $Q_j$ has zero constant term, so multiplication by $X\prod_j Q_j$ and reduction modulo $Q_j$ isolates $\delta m_j$. Pairwise coprimality proves it is zero. The converse and read counts follow as before.
+
+For a common normalized ground, analytic independence of the profiles implies that some $z_0>0$ makes all $C_j^0$ distinct. If the common ground is zero the linear polynomials have distinct nonzero roots. If it is positive, any common root of a pair of quadratics would be a root of $a(C_i^0-C_j^0)X$, which is impossible. For generic positive grounds each pairwise resultant is a polynomial in the grounds that is not identically zero. With one ground fixed there are only finitely many possible values of the other that yield a common root. The complements of the resultant zero sets are simultaneously open and dense. $\square$
+
+**Theorem 76.4 (Full four-vertex star classification).** For $k=3$, every star outside the all-common case has exactly the product of simplices described in Theorem 76.2, with groups defined by identical $(w_j,u_j)$. Neither proportionality nor pole separation is required. In particular, three pairwise distinct types give global labelled recovery.
+
+*Proof.* The frozen-variable argument of Theorem 76.3 does not require its coprimality hypothesis to give the identity $\sum_j \delta m_j(G_j^0)^2/(X^2+a C_j^0X+u_j)=0$ for every $z_0$. Multiplying by $X^2$ and letting $X$ tend to infinity yields an additional functional moment
+$$
+ \sum_j\delta m_j [G_j(z)/z]^2=0\qquad(z>0).
+$$
+The first equations of (76.2) already give $\sum_j\delta m_jw_j=0$ as a vector identity. If the three profiles are independent this proves the claim directly. If they span one dimension, apply Theorem 76.2. If they span two dimensions and a pair is proportional, the independently directed third mass difference vanishes in the vector identity. The remaining two terms in the functional equation have proportional profiles. The residue argument of Theorem 76.2 applied just to them gives the claimed group sums.
+
+It remains to consider three pairwise nonproportional profiles spanning a plane. Any nonzero relation has all three coefficients nonzero. Since their entries are nonnegative and each profile is nonzero, the coefficients have both signs. After relabelling write $w_3=\lambda w_1+\mu w_2$ with $\lambda,\mu>0$. Thus $G_3=\lambda G_1+\mu G_2$. A nonzero homogeneous mass kernel must be a multiple of $(\lambda,\mu,-1)$. The functional moment would then give
+$$
+ (\lambda^2-\lambda)(G_1/G_2)^2+2\lambda\mu(G_1/G_2)+(\mu^2-\mu)=0
+$$
+identically. But $G_1/G_2$ is nonconstant by independence of the finite family $z\operatorname{csch}(bz)$. This independence follows from the smallest nonzero exponential scale, since the shortest length has a nonzero leading term. The nonzero cross coefficient rules out the polynomial identity. The two mass identities therefore give the claimed exact fibre in every case. $\square$
+
+**Theorem 76.5 (Sharp scalar count and local Lipschitz recovery).** At a reference with at least two distinct types and strictly positive grounds, satisfying the assumptions of Theorem 76.2, 76.3 or 76.4, use a labelled length slot for each distinct represented length within each leaf. Vary the lengths and normalized weights independently in those slots, including coincident reference lengths on different leaves. Write $D=2\sum_j \#\operatorname{supp}w_j+2(k+1)$ for the local coordinate dimension. Then $D-k+r$ scalar cross readings in any prescribed nondegenerate positive band give reference-centred Lipschitz distance to the exact local cross fibre. Adding the $k-r$ self readings of Theorem 76.2 gives a full local analytic inverse. Both scalar counts are minimal in their respective settings for fixed smooth observation maps with the stated Lipschitz estimates.
+
+*Proof.* First compute the kernel of the full cross derivative. Use the first layers of (74.3) with the leaf-slot lengths as independent coordinates and $t=1/z$. Varying a length sends its variable $x_b=e^{-bz}$ to $-z x_b$ times the length variation. The lowest power of $t$ in the differentiated cross layer is therefore zero, coming exclusively from length derivatives of $t W_{0j}$. For any fixed leaf, the leading exponential at the first slot with nonzero length variation has a nonzero coefficient because its weight is positive and shorter slots have zero variation. Grouping coincident exponentials as in §74 with this finite-order differentiation forces all length variations to vanish if the cross derivative is zero. With lengths fixed in the derivative, the first and second layers force all weight and $\sigma$ variations to vanish. The grouped asymptotic proof applies to the derivatives because the normalized inverse remains analytic in $t,x$ after multiplication by at most one power of $t^{-1}$.
+
+If some profiles differ, the differentiated $\sigma$ differences give zero centre variation. The derivative of the corrected ratios then gives a common ground variation which vanishes as in Theorem 76.1. If all profiles agree but grounds differ, the same ratio derivative gives common ground variation $\delta$ and then $(u_i-u_j)(\delta a F+\delta)=0$. In both cases the derivative of $S$ is zero and its large-shift limit gives zero centre ground variation. Equation (76.2) now reduces the remaining tangent to the mass kernel with zero group sums, by applying the appropriate mass-kernel argument of Theorems 76.2–76.4 to the linearized relation. Conversely these tangent directions preserve the exact cross data. The kernel has dimension $k-r$.
+
+Take local coordinates $(\eta,\xi)$ with $\xi$ the internal group mass variables and the exact cross fibre given by $\eta=0$. The cross derivative in $\eta$ is injective. Its analytic coordinate functions are separated by finitely many scalar evaluations in the specified band, since a linear combination vanishing for every leaf and shift in an open band vanishes identically. Select $D-k+r$ linearly independent evaluations. The resulting normal Jacobian remains invertible near the reference, and the observation map is constant on $\eta=0$. Taylor expansion in $\eta$, with its derivative at $(0,\xi)$ and a uniform quadratic remainder, now gives the reference-centred distance bound. The chosen self reads have injective derivative on internal group mass variables using (76.1), so the combined square Jacobian is invertible. The local analytic inverse gives pairwise Lipschitz recovery. Finally the centred Lipschitz estimate forces an injective derivative on the $D-k+r$ normal directions, by taking straight parameter increments. Pairwise Lipschitz recovery forces injection on all $D$ directions. These give the two lower bounds. $\square$
+
+The exact classifications transfer to finitely many cross shifts with the length-count bound in Theorem 71.1. The single-length results include genuine stars of any degree. The scalar count of Theorem 76.5 is local and concerns the slot coordinates, with each thermal profile aggregated at equal lengths.
+
+## 追加锚（本行以下为增补区）

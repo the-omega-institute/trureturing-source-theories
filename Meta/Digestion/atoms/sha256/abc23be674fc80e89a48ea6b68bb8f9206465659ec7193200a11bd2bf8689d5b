@@ -1,0 +1,18 @@
+**Theorem 76.2 (Exact proportional-profile fibre and self readings).** Suppose $w_j=c_j w$ for $c_j>0$ and one common nonzero positive profile $w$ of arbitrary finite length support. Outside the all-common case, the cross data determine exactly the centre mass, all normalized grounds and profiles, and the total mass in each group of identical pairs $(c_j,u_j)$. If there are $r$ such groups, the remaining fibre is the product of their positive fixed-total simplices. Its dimension is $k-r$. Precisely $k-r$ self readings suffice there, one at an arbitrary positive shift on each of all but one leaf in each group. Fewer measured leaf labels cannot suffice even with their entire self curves and the centre self curve.
+
+In the all-common case use one self shift at the centre chosen after determining the finite collapsed cross fibre, and $k-1$ distinct leaf self readings. This recovers the labelled parameters with $k$ scalar self values. Every preassigned design with at most $k-1$ scalar self values has positive physical aliases somewhere in this class.
+
+*Proof.* Take $F=z\sum_b w(b)\coth(bz)$ and $G=z\sum_b w(b)\operatorname{csch}(bz)$. Then $F_j=c_jF$, $G_j=c_jG$, so (76.2) includes
+$$
+ \sum_j \frac{m_j c_j^2}{z^2+u_j+a c_j F}=V/G^2.
+$$
+The meromorphic function $F(z)$ is transcendental over $\mathbb R(z)$. Indeed it has a pole at each nonzero pole of any component $\coth(bz)$. At any such imaginary point $z_*$ the residue is $z_*\sum_{b:\,bz_*\in i\pi\mathbb Z} w(b)/b$, which is nonzero. A polynomial relation with rational function coefficients would force every pole outside the finite poles of the coefficients to lie among the finite zeros of its highest nonzero coefficient, by dividing by the highest power of $F$. This contradicts infinitely many poles. Thus the mass difference identity lifts to an identity of rational functions in a formal variable $X$ over $\mathbb R(z)$. The linear poles $X=-(z^2+u_j)/(a c_j)$ agree exactly for equal pairs. Their residues are the corresponding mass differences summed over the group and multiplied by $c_j/a$. They must vanish separately. Conversely, these sums alone enter both equations (76.2). The first self assertion follows from solving (76.1) for $m_j$, since its other terms are fixed across the fibre. Two unread leaves in a group can exchange a small positive mass without altering any read.
+
+For a collapsed base in the all-common case let $D=hS/a$. The cross data determine $D=G/Z_{0j}$ and, by §§71.2–71.3, the collapsed invariants $M=a+T$ and $J=a u_0+T u$. Equation (76.1) gives
+$$
+ D Z_{00}-F=(z^2+u)/a .
+$$
+Distinct collapsed bases give distinct affine lines in $z^2$: equality of their slopes and intercepts would give $a,u$ and then $T,u_0$ from the invariants. Choose a positive shift off the finitely many intersections. The subsequent $k-1$ leaf reads recover the split using (76.1).
+
+For the fixed-design lower bound, at least $k-1$ different leaves must be read on the split simplex. With at most $k-1$ prescribed scalar reads this forces one at each of $k-1$ distinct leaves. Use equal positive normalized grounds at the centre and all leaves, one positive common length, and collapsed masses $(a,T)=(1+\tau,1)$ and $(a',T')=(1,1+\tau)$ for small $\tau>0$. These are a simultaneous swap pair with equal cross data. In the first choose the equal split. In the second solve (76.1) separately for the $k-1$ read masses with their prescribed self values from the first. At $\tau=0$ both solutions coincide and the remaining mass is positive. By continuity these values and the remaining mass stay positive for sufficiently small $\tau>0$. The distinct centre masses preserve the separation. $\square$
+

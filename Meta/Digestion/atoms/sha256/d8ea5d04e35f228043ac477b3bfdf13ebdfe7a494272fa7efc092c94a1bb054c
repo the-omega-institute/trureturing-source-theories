@@ -1,0 +1,17 @@
+## 76. Heat star cross fibres and sharp finite readout
+
+Use the labelled aggregate heat model of §§67–75 with a centre $0$ and $k\ge2$ leaves. All masses are positive and all grounds are nonnegative. The data consist of the $k$ absolutely calibrated centre-to-leaf curves $Z_{0j}(z)$ with $z>0$, zero currents at the unused vertices, and zero initial state. Put $a=m_0$ and $w_j(b)=a_{0j}(b)/(a m_j)$. Each $w_j$ is a nonzero finite positive-length profile. Define
+$$
+ F_j=z\sum_b w_j(b)\coth(bz),\quad
+ G_j=z\sum_b w_j(b)\operatorname{csch}(bz),\quad
+ h_j=z^2+u_j+aF_j,\quad
+ S=a\bigl[z^2+u_0+\sum_j m_jF_j-a\sum_j m_jG_j^2/h_j\bigr].
+$$
+The actual star matrix has centre diagonal $a(z^2+u_0+\sum_jm_jF_j)$, leaf diagonals $m_j h_j$, and off-diagonal entries $-a m_jG_j$ only on the star edges. Its positive Schur complement and inverse satisfy
+$$
+ S>0,\qquad Z_{00}=S^{-1},\qquad
+ Z_{0j}=\frac{aG_j}{h_jS},\qquad
+ Z_{jj}=\frac1{m_jh_j}+\frac{(aG_j/h_j)^2}{S}.
+ \tag{76.1}
+$$
+

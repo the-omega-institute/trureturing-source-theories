@@ -1,0 +1,23 @@
+**Theorem 76.1 (Complete reduction for arbitrary star profiles).** The full cross data recover all profiles $w_j$ and decide whether all pairs $(w_j,u_j)$ coincide. When they do not all coincide, the data recover $a$ and every $u_i$. The entire remaining fibre is the intersection of the positive mass orthant with the linear system
+$$
+ \sum_j m_j w_j(b)=E_b\quad\text{for each }b,\qquad
+ \sum_j m_j G_j(z)^2/h_j(z)=V(z)\quad(z>0),
+ \tag{76.2}
+$$
+where $E_b$ and $V(z)$ are determined by the cross data. This is the relative interior of a bounded convex polytope in its affine solution space. The functional equation reduces to a finite linear system by clearing the explicit denominators and grouping equal exponential scales. When all pairs coincide, replacing all leaves by one with their total mass gives the entire two-vertex cross curve and retains $Z_{00}$. The fibre is exactly the union of positive split simplices over the two-vertex fibre of Theorems 71.2–71.3.
+
+*Proof.* The layer extraction in Theorem 69.1 applies because the partition is the centre and all leaves. In the notation above it recovers all $w_j$ and
+$$
+ \sigma_{0j}(b)=a w_j(b)+E_b,\qquad E_b=\sum_i m_iw_i(b).
+$$
+The ratios with known cable factors give $Z_{0i}G_j/(Z_{0j}G_i)=h_j/h_i$. If some profiles differ then the $\sigma$ differences determine $a$. Compare two candidates and write $\delta_j=u'_j-u_j$. Equality of each ratio gives $\delta_j h_i-\delta_i h_j=0$. Because $h_i=z^2+O(z)$, all $\delta_j$ agree. If the common value is nonzero, all $h_j$ agree. Independence of $1$ and the finitely many $z\coth(bz)$, proved by the smallest nonzero exponential scale as in §74, excludes this when profiles differ.
+
+If the profiles all agree, write $F$ for the common function. All ratios are one exactly when all leaf grounds agree. Otherwise compare candidates with centre change $\delta a$ and leaf changes $\delta_j$. After cross multiplication the $z^2$ coefficient again gives common $\delta_j=\delta$. An unequal pair then gives $(u_i-u_j)(\delta a F+\delta)=0$, so $\delta a=\delta=0$. This also recovers $E_b$ from the known centre. In either case, (76.1) gives $S$ and
+$$
+ u_0=\lim_{z\to\infty}(S/a-z^2-z\sum_b E_b),\qquad
+ V(z)=a^{-1}\bigl[z^2+u_0+\sum_b E_b z\coth(bz)-S/a\bigr].
+$$
+The limit uses exponential decay of $G_j^2/h_j$ and of the remainders of $\coth(bz)$. Equations (76.2) are necessary and sufficient by (76.1). The first equations imply boundedness because each leaf has a positive profile entry. To see finite reduction of the second, fix any physical reference in the fibre and take mass differences. Clear the finitely many $h_j$ and hyperbolic denominators from the homogeneous identity. One obtains a finite exponential polynomial in $z$, linear in the mass differences. Different exponential scales multiplied by polynomials in $z$ are independent by successive extraction of their leading scales. This proves finite reduction without restrictions on resonant lengths.
+
+In the common-pair case put $T=\sum_jm_j$ and let $(w,u)$ be the common pair. The expression $S/a=z^2+u_0+TF-aTG^2/h$ depends on the split only through $T$, and gives exactly the centre Schur complement of the collapsed two-vertex matrix. Also $Z_{0j}=aG/(hS)$ for every leaf. Every competing candidate has the same common profiles and ratios one, so it likewise collapses. Any positive splitting of any collapsed base realizes the given cross data. $\square$
+
