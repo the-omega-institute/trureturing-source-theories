@@ -1,0 +1,6 @@
+**Corollary 1028.2 (Separated-spectrum testing law).** Set $L=d-1/2$. After the bounded-loss limit in Theorem 1028.1, sending $r\downarrow0$ gives the same expectation with normal variance $4\lambda L/d$, normal mean $-2\lambda L/d$, and $e^{-\lambda L(1-1/d)}$ in place of $e^{-\lambda b/E(r)}$.
+
+*Proof.* Formula (948.43) gives $E(r)\to L$ in the displayed scaling and $\|Jv\|^2\to L^2$. Direct summation gives $\zeta=(2d-1)/\sqrt d$. Substitute in Theorem 1028.1. The normal variables may be coupled by the same centered standard normal, and their lognormal likelihoods have uniformly bounded second moments at fixed $\lambda$. Thus the expectations converge. $\square$
+
+In the retained-rank-three product-source class, the spectral-count upper bound of §949 is twelve. The exact value remains open. [Finite upper bound](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#949-nontracial-product-sources-and-the-sharp-spectral-count-coefficient)
+
