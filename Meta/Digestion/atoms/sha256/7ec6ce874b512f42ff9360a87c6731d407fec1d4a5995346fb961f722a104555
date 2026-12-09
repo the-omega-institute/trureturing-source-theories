@@ -1,0 +1,7 @@
+## 72. Sharp local stability, cubic cusps, and collisions in the single-length inverse
+
+Use the two-vertex aggregate thermal model of §71.2. Write $p=(b,w,m_1,m_2,u_1,u_2)$ with $b,w,m_i>0$ and $u_i\ge0$. The cable effusivity is $A=wm_1m_2$ and the grounds are $g_i=m_i u_i$.
+These coordinates are smoothly equivalent to $(b,A,m_1,m_2,g_1,g_2)$. Individual cable material/length gauges and parallel splittings remain outside this inverse.
+Put $k=w^2$, $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $L=U+kX$, $J=m_1u_1+m_2u_2$, $P=u_1u_2$ and $q=(b,w,M,L,J,P)$. Then
+$$ Z_q(z)=\frac{zw\operatorname{csch}(bz)}{D_q(z)},\qquad D_q=z^4+wMz^3\coth(bz)+Lz^2+wJz\coth(bz)+P. $$
+

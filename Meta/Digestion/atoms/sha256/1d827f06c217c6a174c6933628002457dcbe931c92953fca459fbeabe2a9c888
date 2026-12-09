@@ -1,0 +1,9 @@
+**Corollary 72.3 (An exact physical cubic cusp).** Fix b,w,a0>0 and M=3a0, J=w²a0³, P=0. For a near a0 put
+$$ m_1=a,\quad m_2=M-a,\quad u_1=J/a,\quad u_2=0,\quad A=wa(M-a),\quad g_1=J,\quad g_2=0. $$
+Then L(a)=J/a+w²a(M-a), and the exact identity is
+$$ L(a)-L(a_0)=-\frac{w^2(a-a_0)^3}{a},\qquad L(a_0)=3w^2a_0^2. $$
+At the reference X0=2a0² and F_q0(X)=w^4(X-2a0²)^3. Both mass and ground pairs are unequal, so 72.2(i) gives the sharp O(delta^1/3) bound with all six invariants unknown.
+In particular b=w=a0=1 gives p0=(1,1,1,2,1,0), q0=(1,1,3,3,1,0), and L(1+t)=3-t³/(1+t).
+Strict positivity does not remove the cubic cusp: b=w=1, (m1,m2)=(1,2), (u1,u2)=(3/4,1/4) give (M,L,J,P)=(3,3,5/4,3/16) and F=(X-2)^3.
+Both gi are positive. The fixed-b,w,M,J,P path in 72.2 has L-L0=-4(X-2)^3+O((X-2)^4), proving the same sharp exponent inside the positive cone.
+

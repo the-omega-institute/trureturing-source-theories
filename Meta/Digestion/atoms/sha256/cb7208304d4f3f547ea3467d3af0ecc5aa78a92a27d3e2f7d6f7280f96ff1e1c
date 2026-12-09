@@ -1,0 +1,12 @@
+**Theorem 72.1 (Six samples give locally Lipschitz invariant recovery).** At every physical reference q0, fix distinct ti>0. For all sufficiently large fixed R,
+the six samples Y(q)=(log Z_q(Rti))i have nonsingular q-Jacobian and give a local analytic inverse. Thus ||q-q0|| is comparable to ||Y(q)-Y(q0)||.
+Proof. In column order b,w,M,L,J,P the exact logarithmic derivatives are, with c=coth(bz), s=csch(bz),
+$$ -zc+\frac{w(Mz^4+Jz^2)s^2}{D},\quad \frac1w-\frac{(Mz^3+Jz)c}{D},\quad-\frac{wz^3c}{D},\quad-\frac{z^2}{D},\quad-\frac{wzc}{D},\quad-\frac1D. $$
+Their respective leading terms at infinity are -z, 1/w, -w/z, -1/z², -w/z³, -1/z⁴, all with nonzero constants.
+Multiply the six Jacobian columns by R^-1,1,R,R²,R³,R⁴. The limit has rows (-ti,1/w,-w/ti,-ti^-2,-w ti^-3,-ti^-4).
+Multiplying row i by ti^4 gives a reversed monomial Vandermonde; consequently
+$$ \det D_qY=R^{-9}\left(w\prod_i t_i^{-4}\prod_{i<j}(t_j-t_i)+O(R^{-1})\right)\ne0. $$
+The inverse function theorem applies in an open q-neighborhood, even when the physical image has a boundary. Constants depend on the fixed shifts.
+The six derivative functions are analytic and linearly independent on every open positive interval: an identity extends to all z>0 and their distinct leading orders eliminate coefficients successively.
+Hence some six shifts inside any nondegenerate band I=[z-,z+] subset (0,infinity) also work. On such a band raw Z and log Z errors are locally equivalent. $\square$
+
