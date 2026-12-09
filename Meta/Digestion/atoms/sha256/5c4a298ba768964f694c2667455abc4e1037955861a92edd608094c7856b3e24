@@ -1,0 +1,112 @@
+**Theorem 87.1 (Physical noncommuting preparations with exact binary equivalence).**
+
+In orbital order $(+,-)$, put
+$$
+\begin{aligned}
+K&=\operatorname{diag}(p,1-p),\\
+L_{1,m}&=\operatorname{diag}\bigl(\ell(\theta+a_m),1-p\bigr),\\
+q_{1,m}^s&=\ell(\theta+s b_m),\qquad
+q_{2,m}^s=\ell(-\theta+s b_m),\\
+L_{2,m}^s(h)&=
+\begin{pmatrix}
+q_{1,m}^s&h\\
+h&q_{2,m}^s
+\end{pmatrix},
+\qquad s\in\{+1,-1\}.
+\end{aligned}
+$$
+For all sufficiently small real $h$, these pairs are realized by the same physical inverse chart:
+$$
+W_{1,m}=\mathcal F^{-1}(K,L_{1,m}),
+\qquad
+W_{2,m}^s(h)=\mathcal F^{-1}(K,L_{2,m}^s(h)).
+$$
+Their uncut observed Gibbs nulls are exactly the common state $\rho=\rho_K$, and their alternatives are the actual ordinary Petz returns
+$$
+\tau_{1,m}=\rho_{L_{1,m}},
+\qquad
+\tau_{2,m}^s(h)=\rho_{L_{2,m}^s(h)}.
+$$
+
+In Fock order $(00,10,01,11)$,
+$$
+\rho=\operatorname{diag}\bigl(V,p^2,(1-p)^2,V\bigr).
+$$
+For $q=(q_1,q_2)\in(0,1)^2$, define
+$$
+u=(1-q_1)(1-q_2),\quad
+v=q_1q_2,\quad
+A=q_1(1-q_2),\quad
+B=(1-q_1)q_2,\quad z=h^2.
+$$
+The exact quasi-free density associated with
+$\left(\begin{smallmatrix}q_1&h\\h&q_2\end{smallmatrix}\right)$ is
+$$
+\tau_q(h)
+=(u-z)\ \oplus\
+\begin{pmatrix}
+A+z&h\\
+h&B+z
+\end{pmatrix}
+\ \oplus\ (v-z).
+\tag{87.1}
+$$
+It is strictly positive precisely when
+$$
+0\le z<\min(u,v).
+\tag{87.2}
+$$
+The inverse chart may impose a smaller neighborhood.
+
+For every sufficiently small $h\ne0$, label 2 fails to commute with the common null and with label 1. The states remain nonproduct on the physical sites. Nevertheless, for each label separately, the uncut binary experiments under the two signs have identical optimal ROC curves at every copy count.
+
+**Proof.** The pairs $(K,L_{1,m})$ and $(K,L_{2,m}^s(h))$ remain in the fixed open chart when the tilts and $h$ are sufficiently small. Applying its inverse gives actual preparation parameters with the prescribed Gibbs and recovered symbols. The reference and recovery map are those already fixed in §86.
+
+For a faithful two-mode symbol $L$, the quasi-free density is
+$$
+\rho_L=\det(I-L)\,\Gamma\!\bigl(L(I-L)^{-1}\bigr),
+$$
+where $\Gamma$ denotes fermionic second quantization. Its one-particle block is $L-\det(L)I$. This gives (87.1). Since $AB=uv$,
+$$
+\det
+\begin{pmatrix}
+A+z&h\\
+h&B+z
+\end{pmatrix}
+=(u-z)(v-z).
+$$
+Together with the two scalar blocks and the positive trace of the middle block, this proves (87.2). The density has trace one.
+
+The relevant commutator entry is
+$$
+[\rho,\tau_q(h)]_{10,01}
+=\bigl(p^2-(1-p)^2\bigr)h
+=(2p-1)h\ne0.
+$$
+Writing $A_{1,m},B_{1,m}$ for the one-particle Fock masses of $\tau_{1,m}$ gives
+$$
+[\tau_{1,m},\tau_q(h)]_{10,01}
+=(A_{1,m}-B_{1,m})h
+=\bigl(\ell(\theta+a_m)-(1-p)\bigr)h\ne0
+$$
+for the chosen small tilts.
+
+In physical-site coordinates, the off-diagonal entry of $L_{2,m}^s(h)$ is
+$$
+\frac{q_{1,m}^s-q_{2,m}^s}{2},
+$$
+independently of real $h$, and is nonzero. The corresponding entries for $K$ and $L_{1,m}$ are also nonzero. Their nonzero physical-site hopping expectations imply nonproductness. Faithfulness and strictly positive pre-deletion bonds persist inside the chart.
+
+For binary equivalence, observe that
+$$
+(q_{1,m}^-,q_{2,m}^-)
+=(1-q_{2,m}^+,1-q_{1,m}^+).
+$$
+This swaps $u,v$ and leaves $A,B$ unchanged. Let $U$ exchange $00$ and $11$ while fixing $10$ and $01$. Then
+$$
+U\rho U^\dagger=\rho,
+\qquad
+U\tau_{2,m}^+(h)U^\dagger=\tau_{2,m}^-(h).
+$$
+Tensor powers of $U$ establish exact equality of the binary ROC curves for label 2. Label 1 is identical under the two signs. This is a statistical unitary equivalence; $U$ need not be a physical Gaussian operation and does not simultaneously preserve label 1. The physical experiments themselves were constructed through $\mathcal F^{-1}$. $\square$
+

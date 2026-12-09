@@ -134,3 +134,639 @@ ordinary quasi-free recovery chart from that volume and its
 [fermionic Gaussian Petz formula](https://arxiv.org/abs/1811.04956).
 
 ## 追加锚（本行以下为增补区）
+
+## 87. Noncommuting physical preparations and an exact robustness radius
+
+This section extends the sign-pair construction of §86 within the same physical preparation chart. The source baseline is Theory commit `e37d731e8449a505792a125e4c0d7a7f3ddb88c5`. The ordinary Petz formula, physical inverse chart and uniform cutoff estimates are inherited from the preceding volume, as used in §86.
+
+Keep the connected positive-hopping Jacobi half-line, reference Hamiltonian $H_0$, inverse temperature one, erased site, observed first two sites and fixed orbitals $u_+,u_-$. Write
+$$
+\mathcal F:W\longmapsto(K_W,L_W)
+$$
+for the same six-parameter physical preparation chart: four onsite coordinates and changes to the first two bonds. Here $K_W$ is the observed Gibbs symbol and $L_W$ is its actual ordinary Petz-return symbol. Work in a compact neighborhood strictly inside the faithful, positive-bond inverse-chart domain.
+
+Use the notation of §86:
+$$
+V=p(1-p),\qquad
+\theta=\log\frac p{1-p},\qquad
+\ell(y)=\frac1{1+e^{-y}},
+\qquad p<\frac12.
+$$
+Choose sufficiently small positive $a,b$ with
+$$
+\begin{aligned}
+I_1(a)&=\log(1-p+pe^a)-pa=I,\\
+I_2(b)&=\log\!\bigl(1+2V(\cosh b-1)\bigr)=I>0.
+\end{aligned}
+$$
+For a fixed finite $\lambda\in\mathbb R$, choose the nearby positive parameters $a_m,b_m$ by
+$$
+I_1(a_m)=I+\frac{\lambda}{2\sqrt m},
+\qquad
+I_2(b_m)=I-\frac{\lambda}{2\sqrt m}.
+$$
+All statements involving these moving parameters concern sufficiently large $m$.
+
+**Theorem 87.1 (Physical noncommuting preparations with exact binary equivalence).**
+
+In orbital order $(+,-)$, put
+$$
+\begin{aligned}
+K&=\operatorname{diag}(p,1-p),\\
+L_{1,m}&=\operatorname{diag}\bigl(\ell(\theta+a_m),1-p\bigr),\\
+q_{1,m}^s&=\ell(\theta+s b_m),\qquad
+q_{2,m}^s=\ell(-\theta+s b_m),\\
+L_{2,m}^s(h)&=
+\begin{pmatrix}
+q_{1,m}^s&h\\
+h&q_{2,m}^s
+\end{pmatrix},
+\qquad s\in\{+1,-1\}.
+\end{aligned}
+$$
+For all sufficiently small real $h$, these pairs are realized by the same physical inverse chart:
+$$
+W_{1,m}=\mathcal F^{-1}(K,L_{1,m}),
+\qquad
+W_{2,m}^s(h)=\mathcal F^{-1}(K,L_{2,m}^s(h)).
+$$
+Their uncut observed Gibbs nulls are exactly the common state $\rho=\rho_K$, and their alternatives are the actual ordinary Petz returns
+$$
+\tau_{1,m}=\rho_{L_{1,m}},
+\qquad
+\tau_{2,m}^s(h)=\rho_{L_{2,m}^s(h)}.
+$$
+
+In Fock order $(00,10,01,11)$,
+$$
+\rho=\operatorname{diag}\bigl(V,p^2,(1-p)^2,V\bigr).
+$$
+For $q=(q_1,q_2)\in(0,1)^2$, define
+$$
+u=(1-q_1)(1-q_2),\quad
+v=q_1q_2,\quad
+A=q_1(1-q_2),\quad
+B=(1-q_1)q_2,\quad z=h^2.
+$$
+The exact quasi-free density associated with
+$\left(\begin{smallmatrix}q_1&h\\h&q_2\end{smallmatrix}\right)$ is
+$$
+\tau_q(h)
+=(u-z)\ \oplus\
+\begin{pmatrix}
+A+z&h\\
+h&B+z
+\end{pmatrix}
+\ \oplus\ (v-z).
+\tag{87.1}
+$$
+It is strictly positive precisely when
+$$
+0\le z<\min(u,v).
+\tag{87.2}
+$$
+The inverse chart may impose a smaller neighborhood.
+
+For every sufficiently small $h\ne0$, label 2 fails to commute with the common null and with label 1. The states remain nonproduct on the physical sites. Nevertheless, for each label separately, the uncut binary experiments under the two signs have identical optimal ROC curves at every copy count.
+
+**Proof.** The pairs $(K,L_{1,m})$ and $(K,L_{2,m}^s(h))$ remain in the fixed open chart when the tilts and $h$ are sufficiently small. Applying its inverse gives actual preparation parameters with the prescribed Gibbs and recovered symbols. The reference and recovery map are those already fixed in §86.
+
+For a faithful two-mode symbol $L$, the quasi-free density is
+$$
+\rho_L=\det(I-L)\,\Gamma\!\bigl(L(I-L)^{-1}\bigr),
+$$
+where $\Gamma$ denotes fermionic second quantization. Its one-particle block is $L-\det(L)I$. This gives (87.1). Since $AB=uv$,
+$$
+\det
+\begin{pmatrix}
+A+z&h\\
+h&B+z
+\end{pmatrix}
+=(u-z)(v-z).
+$$
+Together with the two scalar blocks and the positive trace of the middle block, this proves (87.2). The density has trace one.
+
+The relevant commutator entry is
+$$
+[\rho,\tau_q(h)]_{10,01}
+=\bigl(p^2-(1-p)^2\bigr)h
+=(2p-1)h\ne0.
+$$
+Writing $A_{1,m},B_{1,m}$ for the one-particle Fock masses of $\tau_{1,m}$ gives
+$$
+[\tau_{1,m},\tau_q(h)]_{10,01}
+=(A_{1,m}-B_{1,m})h
+=\bigl(\ell(\theta+a_m)-(1-p)\bigr)h\ne0
+$$
+for the chosen small tilts.
+
+In physical-site coordinates, the off-diagonal entry of $L_{2,m}^s(h)$ is
+$$
+\frac{q_{1,m}^s-q_{2,m}^s}{2},
+$$
+independently of real $h$, and is nonzero. The corresponding entries for $K$ and $L_{1,m}$ are also nonzero. Their nonzero physical-site hopping expectations imply nonproductness. Faithfulness and strictly positive pre-deletion bonds persist inside the chart.
+
+For binary equivalence, observe that
+$$
+(q_{1,m}^-,q_{2,m}^-)
+=(1-q_{2,m}^+,1-q_{1,m}^+).
+$$
+This swaps $u,v$ and leaves $A,B$ unchanged. Let $U$ exchange $00$ and $11$ while fixing $10$ and $01$. Then
+$$
+U\rho U^\dagger=\rho,
+\qquad
+U\tau_{2,m}^+(h)U^\dagger=\tau_{2,m}^-(h).
+$$
+Tensor powers of $U$ establish exact equality of the binary ROC curves for label 2. Label 1 is identical under the two signs. This is a statistical unitary equivalence; $U$ need not be a physical Gaussian operation and does not simultaneously preserve label 1. The physical experiments themselves were constructed through $\mathcal F^{-1}$. $\square$
+
+**Theorem 87.2 (Exact finite-copy comparison for every collective effect).**
+
+Let $P$ be the diagonal law of $\rho$, and let $Q_{1,m}$ and $Q_{2,m}^s$ be the diagonal alternative laws at $h=0$. For an occupation word $w^m$, define the base scores
+$$
+L_{j,m}^s(w^m)
+=\sum_{n=1}^m
+\log\frac{P(w_n)}{Q_{j,m}^s(w_n)},
+$$
+with $Q_{1,m}^s=Q_{1,m}$.
+
+For a fixed row, abbreviate the masses of $Q_{2,m}^s$ by $u,v,A,B$, and define
+$$
+\begin{aligned}
+d(z)&=\log\left(1+\frac z{\min(A,B)}\right),\\
+r(z)&=\log\frac{uv+\max(A,B)z}{(u-z)(v-z)}\\
+&=d(z)-\log(1-z/u)-\log(1-z/v).
+\end{aligned}
+\tag{87.3}
+$$
+On the faithful domain (87.2), these constants satisfy $0\le d(z)\le r(z)$ and are identical under the two signs.
+
+Let $T$ denote acceptance of the null, and define
+$$
+\pi_{s,h,m}(R)=
+\min_{\substack{0\le T\le I\\
+\operatorname{Tr}(T\tau_{1,m}^{\otimes m})\le e^{-R}\\
+\operatorname{Tr}(T(\tau_{2,m}^s(h))^{\otimes m})\le e^{-R}}}
+\operatorname{Tr}\bigl((I-T)\rho^{\otimes m}\bigr).
+$$
+The minimization is over the full $m$-copy Fock matrix algebra. For every real $R$ and every $g>0$,
+$$
+\begin{aligned}
+&P^{\otimes m}\!\left\{
+L_{1,m}\le R-g
+\ \text{or}\
+L_{2,m}^s\le R-mr(z)-g
+\right\}
+-2e^{-g/2}\\
+&\hspace{2cm}\le \pi_{s,h,m}(R)\\
+&\hspace{2cm}\le
+P^{\otimes m}\!\left\{
+L_{1,m}<R
+\ \text{or}\
+L_{2,m}^s<R+md(z)
+\right\}.
+\end{aligned}
+\tag{87.4}
+$$
+
+**Proof.** Formula (87.1) gives the exact one-copy identities
+$$
+\begin{aligned}
+e^{d(z)}
+&=\max_w\frac{(\tau_{2,m}^s(h))_{ww}}{Q_{2,m}^s(w)},\\
+e^{r(z)}
+&=\max_w Q_{2,m}^s(w)
+\bigl((\tau_{2,m}^s(h))^{-1}\bigr)_{ww}.
+\end{aligned}
+\tag{87.5}
+$$
+For the second identity, the middle inverse block has diagonal entries
+$$
+\frac{B+z}{(u-z)(v-z)},
+\qquad
+\frac{A+z}{(u-z)(v-z)}.
+$$
+After multiplication by $A$ and $B$, their maximum is
+$$
+\frac{uv+\max(A,B)z}{(u-z)(v-z)}.
+$$
+It dominates the vacuum and double-occupation ratios. The first identity follows directly from the diagonal entries in (87.1). Both constants are sign invariant because only $u,v$ interchange.
+
+For achievability, take the diagonal projection accepting exactly on
+$$
+L_{1,m}\ge R,\qquad
+L_{2,m}^s\ge R+md(z).
+$$
+Change of measure bounds its base costs by $e^{-R}$ and $e^{-R-md(z)}$, respectively. The diagonal entries of a tensor power tensorize in the fixed occupation basis. The first identity in (87.5) therefore bounds its actual label-2 cost by $e^{-R}$. Its null rejection is the probability on the right of (87.4).
+
+For the converse, let $T$ be any feasible collective effect. Let $B_1,B_2$ be the diagonal projections onto
+$$
+L_{1,m}\le R-g,
+\qquad
+L_{2,m}^s\le R-mr(z)-g,
+$$
+respectively, and put $Y_j=B_j\rho^{\otimes m}B_j$. Hilbert–Schmidt Cauchy–Schwarz gives, with $\tau_j^{\otimes m}$ denoting the corresponding actual alternative,
+$$
+\begin{aligned}
+\bigl(\operatorname{Tr}(TY_j)\bigr)^2
+&\le
+\operatorname{Tr}(T\tau_j^{\otimes m})\,
+\operatorname{Tr}\!\left(
+T Y_j(\tau_j^{\otimes m})^{-1}Y_j
+\right)\\
+&\le e^{-R}
+\operatorname{Tr}\!\left(
+Y_j(\tau_j^{\otimes m})^{-1}Y_j
+\right).
+\end{aligned}
+$$
+For label 2, the second identity in (87.5) yields
+$$
+\begin{aligned}
+\operatorname{Tr}\!\left(
+Y_2((\tau_{2,m}^s(h))^{\otimes m})^{-1}Y_2
+\right)
+&\le e^{mr(z)}
+\sum_{w^m\in B_2}
+\frac{P^{\otimes m}(w^m)^2}
+{(Q_{2,m}^s)^{\otimes m}(w^m)}\\
+&\le e^{R-g}.
+\end{aligned}
+$$
+For label 1 the same estimate holds with $r=0$. Hence
+$\operatorname{Tr}(TY_j)\le e^{-g/2}$ for both labels.
+
+Let $B$ be the union projection of $B_1,B_2$. Since $\rho^{\otimes m}$ and these projections are diagonal,
+$$
+B\rho^{\otimes m}B
+\le B_1\rho^{\otimes m}B_1+B_2\rho^{\otimes m}B_2.
+$$
+There are no cross-block terms in the null acceptance. Acceptance off $B$ is at most $1-P^{\otimes m}(B)$, so
+$$
+\operatorname{Tr}(T\rho^{\otimes m})
+\le 1-P^{\otimes m}(B)+2e^{-g/2}.
+$$
+This proves the lower bound. No dephasing or commuting assumption was imposed on $T$ or on the actual label-2 alternative. $\square$
+
+**Theorem 87.3 (Full transfer below the transverse critical scale).**
+
+Put $\sigma_1=a\sqrt V$ and $\sigma_2=b\sqrt{2V}$, and define
+$$
+\begin{aligned}
+G_s(x_1,x_2;\lambda)
+&=\Phi\!\left(\frac{x_1-\lambda/2}{\sigma_1}\right)
++\Phi\!\left(\frac{x_2+\lambda/2}{\sigma_2}\right)\\
+&\quad-
+\Phi_2\!\left(
+\frac{x_1-\lambda/2}{\sigma_1},
+\frac{x_2+\lambda/2}{\sigma_2};
+\frac{s}{\sqrt2}
+\right).
+\end{aligned}
+\tag{87.6}
+$$
+Thus $G_s(x,x;\lambda)=F_s(x;\lambda)$ from §86. For $\varepsilon\in(0,1)$, let $x_s=x_s(\varepsilon;\lambda)$ be its unique crossing
+$F_s(x_s;\lambda)=\varepsilon$, and define
+$$
+H_{s,h,m}(\varepsilon)
+=\sup\{R:\pi_{s,h,m}(R)\le\varepsilon\}.
+$$
+
+If $h_m=o(m^{-1/4})$, then for every finite $x$,
+$$
+\begin{aligned}
+\pi_{s,h_m,m}(mI+\sqrt m\,x)
+&\longrightarrow F_s(x;\lambda),\\
+H_{s,h_m,m}(\varepsilon)
+&=mI+\sqrt m\,x_s(\varepsilon;\lambda)+o(\sqrt m).
+\end{aligned}
+\tag{87.7}
+$$
+The optimization remains over every collective effect. Exact uncut binary ROC equivalence across signs holds simultaneously.
+
+**Proof.** On the fixed compact faithful neighborhood, (87.3) gives
+$d(z)=O(z)$ and $r(z)=O(z)$ uniformly. Hence
+$$
+\sqrt m\,d(h_m^2)\longrightarrow0,
+\qquad
+\sqrt m\,r(h_m^2)\longrightarrow0.
+$$
+Choose $g_m\to\infty$ with $g_m=o(\sqrt m)$ and apply (87.4) at
+$R=mI+\sqrt m\,x$.
+
+The bounded triangular-array central limit theorem for the base scores gives
+$$
+\left(
+\frac{L_{1,m}-mI}{\sqrt m},
+\frac{L_{2,m}^s-mI}{\sqrt m}
+\right)
+\ \Longrightarrow\
+\left(\frac\lambda2+Z_1,-\frac\lambda2+Z_2\right),
+$$
+where $(Z_1,Z_2)$ is centered Gaussian with standard deviations
+$\sigma_1,\sigma_2$ and correlation $s/\sqrt2$. This is the classical base-score limit established in §86. Its covariance is positive definite, so threshold boundaries have zero limiting mass. Both sides of (87.4) converge to $F_s(x;\lambda)$.
+
+Continuity and strict monotonicity of $F_s$ give the exponent expansion by testing thresholds on either side of $x_s$. The binary equivalence follows from Theorem 87.1. For example, $h_m=m^{-3/8}$ eventually lies in the chart, gives noncommuting uncut alternatives at every sufficiently large row, and satisfies (87.7). $\square$
+
+**Theorem 87.4 (Exact certified radius and persistence of strict separation).**
+
+Fix $\eta>0$. At each admissible row, use the masses $u_m,v_m,A_m,B_m$ of $Q_{2,m}^+$ and set
+$$
+E_m=e^{\eta/\sqrt m},
+\qquad
+M_m=\max(A_m,B_m),
+\qquad
+\alpha_m=E_m(u_m+v_m)+M_m.
+$$
+Define
+$$
+z_m(\eta)=
+\frac{2(E_m-1)u_mv_m}
+{\alpha_m+
+\sqrt{\alpha_m^2-4E_m(E_m-1)u_mv_m}}.
+\tag{87.8}
+$$
+This is the unique solution in $(0,\min(u_m,v_m))$ of
+$r_m(z)=\eta/\sqrt m$. Consequently, within the faithful density domain,
+$$
+|h_m|\le\sqrt{z_m(\eta)}
+\quad\Longleftrightarrow\quad
+\sqrt m\,r_m(h_m^2)\le\eta.
+\tag{87.9}
+$$
+The same radius applies to both signs.
+
+Let stars denote the limiting masses at $b$, and put
+$$
+C=\frac1{\min(A_*,B_*)}+\frac1{u_*}+\frac1{v_*}.
+$$
+Then
+$$
+\sqrt{z_m(\eta)}
+=\sqrt{\frac{\eta}{C}}\,
+m^{-1/4}(1+o(1)).
+\tag{87.10}
+$$
+Every row sequence satisfying (87.9) and lying in the physical chart obeys
+$$
+x_s-\eta
+\le
+\liminf_m\frac{H_{s,h_m,m}(\varepsilon)-mI}{\sqrt m}
+\le
+\limsup_m\frac{H_{s,h_m,m}(\varepsilon)-mI}{\sqrt m}
+\le x_s+\eta.
+\tag{87.11}
+$$
+
+In particular, let
+$$
+\Delta=x_+(\varepsilon;\lambda)-x_-(\varepsilon;\lambda)>0
+$$
+be the strict gap of §86. For $0<\eta<\Delta/2$, using the same nonzero $h_m$ under both signs gives
+$$
+\liminf_m
+\frac{H_{+,h_m,m}(\varepsilon)-H_{-,h_m,m}(\varepsilon)}
+{\sqrt m}
+\ge\Delta-2\eta>0.
+\tag{87.12}
+$$
+Thus the strict compound separation survives for an explicit positive multiple of $m^{-1/4}$ while the uncut binary ROC curves still agree exactly across signs.
+
+**Proof.** The equation $e^{r_m(z)}=E_m$ is
+$$
+E_m z^2-\alpha_m z+(E_m-1)u_mv_m=0.
+$$
+Its polynomial is positive at zero and negative at $\min(u_m,v_m)$, so it has a simple root in that interval and a positive discriminant. Formula (87.8) is the smaller root, written in rationalized form.
+
+Moreover,
+$$
+r_m'(z)=
+\frac1{\min(A_m,B_m)+z}
++\frac1{u_m-z}+\frac1{v_m-z}>0.
+$$
+The function increases from zero to infinity on its domain. This proves uniqueness and (87.9). Its derivative at zero converges to $C$, giving (87.10). Since the radius tends to zero, the original chart restriction holds automatically for all sufficiently large rows.
+
+By $d_m\le r_m$, (87.9) implies
+$$
+\sqrt m\,d_m(h_m^2)\le\eta,
+\qquad
+\sqrt m\,r_m(h_m^2)\le\eta.
+$$
+If $x<x_s-\eta$, the upper bound in (87.4), the base-score CLT and monotonicity give a limiting upper bound at most
+$F_s(x+\eta;\lambda)<\varepsilon$. If $x>x_s+\eta$, the lower bound gives a limiting lower bound at least
+$F_s(x-\eta;\lambda)>\varepsilon$. Letting these thresholds approach
+$x_s-\eta$ and $x_s+\eta$ proves (87.11) without assuming that a perturbed second-order coefficient exists.
+
+Subtracting the upper bound for the minus sign from the lower bound for the plus sign proves (87.12). One may, for example, choose $\eta=\Delta/4$ and $h_m=\sqrt{z_m(\eta)}$. The radius is a certified operational radius; no optimal-radius assertion is needed. $\square$
+
+**Theorem 87.5 (Transfer through one common physical cutoff).**
+
+At each row choose one cutoff position $N_m$ for the reference and every preparation under both signs. Delete the same bond $(N_m,N_m+1)$, and compute ordinary Petz recovery using that cut reference. Assume the uniform cutoff error satisfies
+$$
+B_m=o(m^{-1/2}).
+$$
+Let $\rho_{j,N_m}$ and $\tau_{j,N_m}$ denote the actual cut Gibbs nulls and their actual cut Petz returns, with sign and coherence dependence understood. Define $\widehat\pi_{s,h,m}(R)$ by imposing the actual cut alternative costs and minimizing
+$$
+\max_{j=1,2}
+\operatorname{Tr}\bigl((I-T)\rho_{j,N_m}^{\otimes m}\bigr)
+$$
+over every collective effect. Define $\widehat H_{s,h,m}(\varepsilon)$ from this risk as above.
+
+There are constants $C_0,C_1$, uniform on the compact chart, such that, with
+$$
+\delta_m=C_0mB_m=o(\sqrt m),
+\qquad
+e_m=C_1\sqrt m\,B_m=o(1),
+$$
+one has
+$$
+\pi_{s,h,m}(R-\delta_m)-e_m
+\le
+\widehat\pi_{s,h,m}(R)
+\le
+\pi_{s,h,m}(R+\delta_m)+e_m.
+\tag{87.13}
+$$
+Consequently (87.7), (87.11) and (87.12) hold for the actual common cuts.
+
+For $h_m=m^{-3/8}$, or for nonzero $h_m$ comparable to the radius in (87.10), the actual cut alternatives remain noncommuting with each other, and label 2 remains noncommuting with each actual cut null, at every sufficiently large row.
+
+**Proof.** The inherited uniform cutoff estimates apply to all preparations in the fixed compact chart. Smoothness of the finite-dimensional faithful Fock map gives one-copy norm errors $O(B_m)$.
+
+For each cut null, relative entropy from the common uncut null is $O(B_m^2)$. The linear term vanishes on trace-one perturbations, and faithfulness gives a uniform quadratic remainder. Tensorization and Pinsker therefore bound every null-risk difference by $C_1\sqrt m\,B_m$.
+
+Uniform faithfulness also gives
+$$
+e^{-C_0B_m}\tau_{j,m}
+\le\tau_{j,N_m}
+\le e^{C_0B_m}\tau_{j,m}.
+$$
+Tensoring shifts every alternative cost threshold by at most $\delta_m$. A cut-feasible effect at threshold $R$ is uncut-feasible at $R-\delta_m$; an uncut-feasible effect at $R+\delta_m$ is cut-feasible at $R$. Combining these inclusions with the uniform null-risk comparison proves (87.13).
+
+The risk limit in (87.7) transfers because $\delta_m=o(\sqrt m)$ and $e_m=o(1)$. For fixed $\varepsilon$, use levels $\varepsilon\pm\zeta$ and then let $\zeta\downarrow0$. Continuity of the Gaussian crossings transfers the exponent expansion and the bounds in (87.11), hence also the separation in (87.12). The same sufficiently deep shared logarithmic cutoff supplied by the preceding uniform estimates can be used throughout.
+
+The commutator entries in Theorem 87.1 change by $O(B_m)$ under cutting. In the stated examples $B_m=o(|h_m|)$, so their nonzero leading terms persist. The physical-site hopping expectations have nonzero limits, preserving nonproductness; faithfulness and positive pre-deletion bonds persist as well.
+
+This construction uses actual cut preparations and actual recovery. Exact finite-copy binary ROC equivalence was proved for the uncut experiments. The cut experiments have the operational comparisons above; no exact cut symmetry is asserted. $\square$
+
+**Theorem 87.6 (Critical transverse window bounds).**
+
+Suppose
+$$
+\sqrt m\,h_m^2\longrightarrow k>0.
+$$
+Set
+$$
+D_0=\frac1{\min(A_*,B_*)},
+\qquad
+C=D_0+\frac1{u_*}+\frac1{v_*}.
+$$
+For every finite $x$,
+$$
+\begin{aligned}
+G_s(x,x-Ck;\lambda)
+&\le
+\liminf_m\pi_{s,h_m,m}(mI+\sqrt m\,x)\\
+&\le
+\limsup_m\pi_{s,h_m,m}(mI+\sqrt m\,x)\\
+&\le
+G_s(x,x+D_0k;\lambda).
+\end{aligned}
+\tag{87.14}
+$$
+The same bounds hold for $\widehat\pi$ under the common-cut hypothesis of Theorem 87.5.
+
+**Proof.** Uniform Taylor expansion of the exact constants gives
+$$
+\sqrt m\,d_m(h_m^2)\longrightarrow D_0k,
+\qquad
+\sqrt m\,r_m(h_m^2)\longrightarrow Ck.
+$$
+Apply (87.4) with $R=mI+\sqrt m\,x$ and
+$g_m\to\infty$, $g_m=o(\sqrt m)$. The base-score CLT gives the two Gaussian union probabilities in (87.14). Equation (87.13) transfers them to the actual cuts. $\square$
+
+For $k>0$, the two comparison functions in (87.14) are distinct. These bounds therefore retain a nonzero critical-width interval. They do not evaluate the full critical optimal compound coefficient or supply a joint quantum likelihood law.
+
+**Theorem 87.7 (Strict quantum-versus-readout entropy correction).**
+
+Let $\Pi$ denote pinching in the fixed occupation basis. At fixed $q$, as $z=h^2\downarrow0$,
+$$
+\begin{aligned}
+D(\rho\Vert\Pi\tau_q(h))
+&=D(P\Vert Q_q)+z\,t_{\mathrm{diag}}(q)+O(z^2),\\
+D(\rho\Vert\tau_q(h))
+&=D(P\Vert Q_q)
++z\bigl(t_{\mathrm{diag}}(q)+J(q)\bigr)+O(z^2),
+\end{aligned}
+\tag{87.15}
+$$
+uniformly on the compact faithful neighborhood, where
+$$
+t_{\mathrm{diag}}(q)
+=\frac Vu+\frac Vv-\frac{p^2}{A}-\frac{(1-p)^2}{B}
+$$
+and
+$$
+\begin{aligned}
+J(q)
+&=
+p^2\frac{(B-A)/A-\log(B/A)}{(B-A)^2}\\
+&\quad+
+(1-p)^2\frac{(A-B)/B-\log(A/B)}{(A-B)^2}>0.
+\end{aligned}
+\tag{87.16}
+$$
+At $A=B$, the continuous value is
+$$
+J(q)=\frac{p^2+(1-p)^2}{2A^2}.
+$$
+
+Let $q_*=(\ell(\theta+b),\ell(-\theta+b))$, and abbreviate
+$$
+t_{\mathrm{diag}}=t_{\mathrm{diag}}(q_*),
+\qquad
+t_{\mathrm{quant}}=t_{\mathrm{diag}}+J(q_*).
+$$
+If $\sqrt m\,h_m^2\to k>0$, then, under either sign,
+$$
+\begin{aligned}
+\sqrt m\left[D(\rho\Vert\tau_{2,m}^s(h_m))-I\right]
+&\longrightarrow-\frac\lambda2+k\,t_{\mathrm{quant}},\\
+\sqrt m\left[D(\rho\Vert\Pi\tau_{2,m}^s(h_m))-I\right]
+&\longrightarrow-\frac\lambda2+k\,t_{\mathrm{diag}}.
+\end{aligned}
+\tag{87.17}
+$$
+Thus their $m$-copy relative-entropy centers differ by
+$$
+m\left[
+D(\rho\Vert\tau_{2,m}^s(h_m))
+-D(\rho\Vert\Pi\tau_{2,m}^s(h_m))
+\right]
+=kJ(q_*)\sqrt m+o(\sqrt m),
+\qquad J(q_*)>0.
+\tag{87.18}
+$$
+These limits also hold for the actual common cuts, using the actual cut null and return for the quantum divergence and their pinched states for the readout divergence.
+
+**Proof.** The scalar vacuum and double-occupation blocks contribute $zV/u$ and $zV/v$ to either relative entropy. Pinching leaves middle diagonal entries $A+z,B+z$, whose contributions are
+$-zp^2/A$ and $-z(1-p)^2/B$. This proves the first expansion.
+
+For the quantum middle block, the second-order diagonal coefficients of its logarithm arising from the off-diagonal entries $h$ are
+$$
+c_A=\frac{\log(B/A)-(B-A)/A}{(B-A)^2},
+\qquad
+c_B=\frac{\log(A/B)-(A-B)/B}{(A-B)^2}.
+$$
+They follow by expanding the inverse in
+$$
+\log M=\int_0^\infty
+\left(\frac1{1+t}I-(M+tI)^{-1}\right)\,dt
+$$
+through order $h^2$. The additional relative-entropy coefficient is
+$-p^2c_A-(1-p)^2c_B=J(q)$. Equivalently,
+$$
+J(q)=\int_0^\infty
+\left[
+\frac{p^2}{(A+t)^2(B+t)}
++\frac{(1-p)^2}{(B+t)^2(A+t)}
+\right]\,dt>0.
+\tag{87.19}
+$$
+This integral also gives the continuous value at $A=B$.
+
+Conjugation by the diagonal unitary that changes the sign of one middle-block basis vector sends $h$ to $-h$ and preserves $\rho$. Both relative entropies are therefore even analytic functions of $h$. Uniform faithfulness makes the remainders $O(h^4)=O(z^2)$ uniformly on the compact neighborhood, proving (87.15).
+
+Apply these expansions at $q_m^s$. Their coefficients are the same under the two signs, since $u,v$ interchange and $A,B$ remain fixed. Since
+$$
+D(P\Vert Q_{2,m}^s)=I-\frac{\lambda}{2\sqrt m},
+$$
+the scaling hypothesis gives (87.17) and (87.18).
+
+Under the common cuts, smoothness of relative entropy on uniformly faithful states changes each one-copy divergence by $O(B_m)$. Pinching preserves the corresponding norm bound. Hence the normalized centers change by
+$O(\sqrt m\,B_m)=o(1)$, proving the cut versions. $\square$
+
+At $b=0$, one has $u=v=V$, $A=p^2$, $B=(1-p)^2$, and
+$$
+t_{\mathrm{diag}}=0,
+\qquad
+t_{\mathrm{quant}}=J
+=\frac{\log(p^2/(1-p)^2)}{p^2-(1-p)^2}
+=\frac{2\theta}{2p-1}>0.
+\tag{87.20}
+$$
+By continuity, $t_{\mathrm{quant}}>0$ for sufficiently small positive tied tilts. Label 1 has relative entropy
+$I+\lambda/(2\sqrt m)$, so at the level of the $m^{-1/2}$ relative-entropy expansions the quantum columns tie at
+$$
+\lambda=k\,t_{\mathrm{quant}}.
+$$
+The corresponding readout tie is at $\lambda=k\,t_{\mathrm{diag}}$. The positive difference in (87.18) shows that the measured entropy center cannot replace the quantum center at the critical scale. These entropy ties do not identify the finite-$\varepsilon$ compound testing switch; the critical compound risk remains bounded by (87.14).
+
+### 87.8. Source, replay and outstanding scope
+
+The additional derivations come from the supplied 10 December 2026 research proof. The physical realization and half-line cutoff control use the existing chart and estimates; this section does not reconstruct those inputs.
+
+The accompanying [exact rational replay](../jacobi-noncommuting-radius-87/replay.py) checks the Fock density and positivity identities, the direct and inverse-diagonal maxima, sign-unitary binary equivalence, nonzero commutators, selected two-copy inequalities on rational non-diagonal effects, and a 90-step rational enclosure of the algebraic radius root. Its sample tilts do not certify the physical inverse-chart neighborhood or the entropy tie. The universal all-effects statement follows from Theorem 87.2, and the asymptotic statements follow from the proofs above.
+
+The resulting robustness statement concerns the operational scale $\sqrt m\,h_m^2$. It does not claim trace-norm convergence of entire alternative tensor powers, whose usual sufficient smallness condition $\sqrt m\,|h_m|\to0$ is stronger. Nor does it identify the largest possible robustness radius, evaluate the unrestricted critical transverse compound law, or transfer the §86 coefficient to larger or fixed coherence. No formal or official verification is asserted.
+
+## 追加锚（本行以下为增补区）

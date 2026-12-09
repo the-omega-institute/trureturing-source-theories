@@ -1,0 +1,123 @@
+**Theorem 87.7 (Strict quantum-versus-readout entropy correction).**
+
+Let $\Pi$ denote pinching in the fixed occupation basis. At fixed $q$, as $z=h^2\downarrow0$,
+$$
+\begin{aligned}
+D(\rho\Vert\Pi\tau_q(h))
+&=D(P\Vert Q_q)+z\,t_{\mathrm{diag}}(q)+O(z^2),\\
+D(\rho\Vert\tau_q(h))
+&=D(P\Vert Q_q)
++z\bigl(t_{\mathrm{diag}}(q)+J(q)\bigr)+O(z^2),
+\end{aligned}
+\tag{87.15}
+$$
+uniformly on the compact faithful neighborhood, where
+$$
+t_{\mathrm{diag}}(q)
+=\frac Vu+\frac Vv-\frac{p^2}{A}-\frac{(1-p)^2}{B}
+$$
+and
+$$
+\begin{aligned}
+J(q)
+&=
+p^2\frac{(B-A)/A-\log(B/A)}{(B-A)^2}\\
+&\quad+
+(1-p)^2\frac{(A-B)/B-\log(A/B)}{(A-B)^2}>0.
+\end{aligned}
+\tag{87.16}
+$$
+At $A=B$, the continuous value is
+$$
+J(q)=\frac{p^2+(1-p)^2}{2A^2}.
+$$
+
+Let $q_*=(\ell(\theta+b),\ell(-\theta+b))$, and abbreviate
+$$
+t_{\mathrm{diag}}=t_{\mathrm{diag}}(q_*),
+\qquad
+t_{\mathrm{quant}}=t_{\mathrm{diag}}+J(q_*).
+$$
+If $\sqrt m\,h_m^2\to k>0$, then, under either sign,
+$$
+\begin{aligned}
+\sqrt m\left[D(\rho\Vert\tau_{2,m}^s(h_m))-I\right]
+&\longrightarrow-\frac\lambda2+k\,t_{\mathrm{quant}},\\
+\sqrt m\left[D(\rho\Vert\Pi\tau_{2,m}^s(h_m))-I\right]
+&\longrightarrow-\frac\lambda2+k\,t_{\mathrm{diag}}.
+\end{aligned}
+\tag{87.17}
+$$
+Thus their $m$-copy relative-entropy centers differ by
+$$
+m\left[
+D(\rho\Vert\tau_{2,m}^s(h_m))
+-D(\rho\Vert\Pi\tau_{2,m}^s(h_m))
+\right]
+=kJ(q_*)\sqrt m+o(\sqrt m),
+\qquad J(q_*)>0.
+\tag{87.18}
+$$
+These limits also hold for the actual common cuts, using the actual cut null and return for the quantum divergence and their pinched states for the readout divergence.
+
+**Proof.** The scalar vacuum and double-occupation blocks contribute $zV/u$ and $zV/v$ to either relative entropy. Pinching leaves middle diagonal entries $A+z,B+z$, whose contributions are
+$-zp^2/A$ and $-z(1-p)^2/B$. This proves the first expansion.
+
+For the quantum middle block, the second-order diagonal coefficients of its logarithm arising from the off-diagonal entries $h$ are
+$$
+c_A=\frac{\log(B/A)-(B-A)/A}{(B-A)^2},
+\qquad
+c_B=\frac{\log(A/B)-(A-B)/B}{(A-B)^2}.
+$$
+They follow by expanding the inverse in
+$$
+\log M=\int_0^\infty
+\left(\frac1{1+t}I-(M+tI)^{-1}\right)\,dt
+$$
+through order $h^2$. The additional relative-entropy coefficient is
+$-p^2c_A-(1-p)^2c_B=J(q)$. Equivalently,
+$$
+J(q)=\int_0^\infty
+\left[
+\frac{p^2}{(A+t)^2(B+t)}
++\frac{(1-p)^2}{(B+t)^2(A+t)}
+\right]\,dt>0.
+\tag{87.19}
+$$
+This integral also gives the continuous value at $A=B$.
+
+Conjugation by the diagonal unitary that changes the sign of one middle-block basis vector sends $h$ to $-h$ and preserves $\rho$. Both relative entropies are therefore even analytic functions of $h$. Uniform faithfulness makes the remainders $O(h^4)=O(z^2)$ uniformly on the compact neighborhood, proving (87.15).
+
+Apply these expansions at $q_m^s$. Their coefficients are the same under the two signs, since $u,v$ interchange and $A,B$ remain fixed. Since
+$$
+D(P\Vert Q_{2,m}^s)=I-\frac{\lambda}{2\sqrt m},
+$$
+the scaling hypothesis gives (87.17) and (87.18).
+
+Under the common cuts, smoothness of relative entropy on uniformly faithful states changes each one-copy divergence by $O(B_m)$. Pinching preserves the corresponding norm bound. Hence the normalized centers change by
+$O(\sqrt m\,B_m)=o(1)$, proving the cut versions. $\square$
+
+At $b=0$, one has $u=v=V$, $A=p^2$, $B=(1-p)^2$, and
+$$
+t_{\mathrm{diag}}=0,
+\qquad
+t_{\mathrm{quant}}=J
+=\frac{\log(p^2/(1-p)^2)}{p^2-(1-p)^2}
+=\frac{2\theta}{2p-1}>0.
+\tag{87.20}
+$$
+By continuity, $t_{\mathrm{quant}}>0$ for sufficiently small positive tied tilts. Label 1 has relative entropy
+$I+\lambda/(2\sqrt m)$, so at the level of the $m^{-1/2}$ relative-entropy expansions the quantum columns tie at
+$$
+\lambda=k\,t_{\mathrm{quant}}.
+$$
+The corresponding readout tie is at $\lambda=k\,t_{\mathrm{diag}}$. The positive difference in (87.18) shows that the measured entropy center cannot replace the quantum center at the critical scale. These entropy ties do not identify the finite-$\varepsilon$ compound testing switch; the critical compound risk remains bounded by (87.14).
+
+### 87.8. Source, replay and outstanding scope
+
+The additional derivations come from the supplied 10 December 2026 research proof. The physical realization and half-line cutoff control use the existing chart and estimates; this section does not reconstruct those inputs.
+
+The accompanying [exact rational replay](../jacobi-noncommuting-radius-87/replay.py) checks the Fock density and positivity identities, the direct and inverse-diagonal maxima, sign-unitary binary equivalence, nonzero commutators, selected two-copy inequalities on rational non-diagonal effects, and a 90-step rational enclosure of the algebraic radius root. Its sample tilts do not certify the physical inverse-chart neighborhood or the entropy tie. The universal all-effects statement follows from Theorem 87.2, and the asymptotic statements follow from the proofs above.
+
+The resulting robustness statement concerns the operational scale $\sqrt m\,h_m^2$. It does not claim trace-norm convergence of entire alternative tensor powers, whose usual sufficient smallness condition $\sqrt m\,|h_m|\to0$ is stronger. Nor does it identify the largest possible robustness radius, evaluate the unrestricted critical transverse compound law, or transfer the §86 coefficient to larger or fixed coherence. No formal or official verification is asserted.
+

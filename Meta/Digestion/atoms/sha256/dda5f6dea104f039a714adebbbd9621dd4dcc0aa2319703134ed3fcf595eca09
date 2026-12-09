@@ -1,0 +1,8 @@
+### 87.8. Source, replay and outstanding scope
+
+The additional derivations come from the supplied 10 December 2026 research proof. The physical realization and half-line cutoff control use the existing chart and estimates; this section does not reconstruct those inputs.
+
+The accompanying [exact rational replay](../jacobi-noncommuting-radius-87/replay.py) checks the Fock density and positivity identities, the direct and inverse-diagonal maxima, sign-unitary binary equivalence, nonzero commutators, selected two-copy inequalities on rational non-diagonal effects, and a 90-step rational enclosure of the algebraic radius root. Its sample tilts do not certify the physical inverse-chart neighborhood or the entropy tie. The universal all-effects statement follows from Theorem 87.2, and the asymptotic statements follow from the proofs above.
+
+The resulting robustness statement concerns the operational scale $\sqrt m\,h_m^2$. It does not claim trace-norm convergence of entire alternative tensor powers, whose usual sufficient smallness condition $\sqrt m\,|h_m|\to0$ is stronger. Nor does it identify the largest possible robustness radius, evaluate the unrestricted critical transverse compound law, or transfer the §86 coefficient to larger or fixed coherence. No formal or official verification is asserted.
+
