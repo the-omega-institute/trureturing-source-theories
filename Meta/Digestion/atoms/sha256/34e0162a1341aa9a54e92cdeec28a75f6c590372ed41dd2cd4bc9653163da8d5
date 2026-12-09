@@ -1,0 +1,119 @@
+**Theorem 26.1 (Joint sharp rates for the reflected pair).** The two
+coefficient models $\{x^B,-x^B\}$ have common complete labelled boundary
+data, including the harmonic preparations and their release. Let
+$R_{\rm sq}^{\pm}(t,h)$ and $R_{\rm dist}^{\pm}(t,h)$ be their minimax
+expected absolute errors for the centered squared distance and distance.
+As $(t,h)\to(0,0)$ with $th\ne0$,
+$$
+ \frac{R_{\rm sq}^{\pm}(t,h)}{h^2|t|}
+    =\kappa+O(t^2+\sqrt{|h|}),\qquad
+ \frac{R_{\rm dist}^{\pm}(t,h)}{|h|\,|t|}
+    =\frac{\kappa}{2\sqrt{g_0}}+O(t^2+\sqrt{|h|}).
+$$
+
+These bounds are uniform over the relative sizes of $t$ and $h$.
+Over the whole circle, the centered antisymmetric squared-distance
+contrast $h^2(F_{x,h}(t)-F_{x,h}(-t))/2$ has minimax error
+$\kappa h^2|t|+O(h^2|t|(t^2+\sqrt{|h|}))$.
+
+**Proof.** First sharpen the uniform norm estimate to
+$$
+ F_{x,h}(t)=g_x(t)+O(|h|)
+$$
+
+on any compact center interval in $(-1,1)$ with sufficiently small $h$.
+The path that linearly interpolates the preparation parameter, with
+the minimizing flux of §25 at each parameter, gives an upper bound
+by the average of $g_x$ over the parameter interval. The energy-space
+formula $g_x(t)=a_0((I+tT_x)^{-1}\phi_0,\phi_0)/M$ and $\|T_x\|\le1$
+give uniform bounds for all fixed orders of derivatives on compact
+center intervals. In particular the upper error is $O(h^2)$.
+
+For the lower bound use the thermal length $\ell$ with
+$d\ell=\sqrt{\rho_e/c_e}\,dz$, and write $\mu=m\,d\ell$. A probability
+flux satisfies $\partial_r m+\partial_\ell J=0$ and the action is
+$\int J^2/m\,d\ell\,dr$, since $m=\rho_e u_e/(d\ell/dz)$.
+The weak equation with continuous tests is the metric-graph continuity
+equation. The action hence bounds the square of the static $W_2$
+distance for the thermal path metric $d$, by the converse in Erbar,
+Forkert, Maas and Mugnolo, Theorem 3.8(ii). Loops may be subdivided
+without changing the metric or the weak equation. The bound survives
+the action completion by lower semicontinuity on the compact graph.
+[Metric-graph continuity equation, arXiv:2105.05677v2](https://arxiv.org/html/2105.05677v2#S3.Thmtheorem8)
+
+Let $\phi_t$ be the energy-space potential of §25. It is globally
+Lipschitz and edgewise $C^{1,1}$ in thermal length with common bounds.
+Indeed $c_e(1+tq_x)\partial_z\phi_t$ has derivative $-\rho_e q_x$ and
+uniformly bounded $L^2$ norm by coercivity. This bounds its supremum
+on each fixed interval. Division by the uniformly positive Lipschitz
+coefficient bounds both the size and the Lipschitz constant of
+$\partial_z\phi_t$. Let $L$ be a common bound on the thermal
+Lipschitz norm and put
+$$
+ Q(h\phi_t)(y)=\inf_z\left(h\phi_t(z)+d(z,y)^2/2\right).
+$$
+
+Any minimizer is at distance at most $2L|h|$ from $y$, by comparing
+with $z=y$. At points farther than $2L|h|$ from the vertices, such a
+minimizer can be reached in the same open edge. Taylor's inequality
+bounds the infimum there by
+$$
+ Q(h\phi_t)(y)\ \ge\ h\phi_t(y)
+      -\tfrac12 h^2|\partial_\ell\phi_t(y)|^2-O(|h|^3).
+$$
+
+Indeed on the minimizing interval the linear term plus half the
+squared displacement is bounded below by minus half the squared
+linear coefficient. On the vertex neighborhoods, the global
+Lipschitz bound gives $Q(h\phi_t)(y)\ge h\phi_t(y)-L^2h^2/2$.
+These neighborhoods have upper-endpoint probability mass $O(|h|)$
+uniformly. Integrating the two bounds gives the same integrated
+third-order error as on the open edges. Write
+$\mu_\pm=\mu_{x,t\pm h/2}$. For every endpoint coupling the definition
+of $Q$ gives the lower bound
+$$
+ \begin{aligned}
+ \tfrac12 W_x^2
+ &\ge \int Q(h\phi_t)\,d\mu_+-\int h\phi_t\,d\mu_-\\
+ &\ge h^2 g_x(t)-\tfrac12h^2\int|\partial_\ell\phi_t|^2\,d\mu_+
+                                  -O(|h|^3)\\
+ &=\tfrac12h^2g_x(t)-O(|h|^3).
+ \end{aligned}
+$$
+
+Here the endpoint measure difference is $h\rho_e q_x\,dz/M$ and
+the derivative-squared integral at center $t$ is $g_x(t)$. Its change
+from using $\mu_+$ is $O(|h|)$. This proves the sharpened estimate.
+
+For fixed $x,h$, $F_{x,h}$ is a convex function of $t$ because the
+endpoint laws are affine and admissible paths can be mixed using the
+joint convexity of the perspective action. If $f$ is convex with
+$\sup |f-g|\le C|h|$ and $g$ has uniformly bounded second derivative,
+every subgradient at an interior center differs from $g'$ there by
+$O(\sqrt{|h|})$. Compare the subgradient to the two chord slopes
+at spacing $\sqrt{|h|}$ and use Taylor's inequality for the chords
+of $g$. Apply this to $F_{x,h}$ and integrate the slope estimate
+from $-t$ to $t$. The analytic formula for $g_x$ gives
+$$
+ \tfrac12(F_{x,h}(t)-F_{x,h}(-t))
+     =t g_x'(0)+O(|t|^3+|t|\sqrt{|h|})
+$$
+
+uniformly on the fibre. The range of $g_x'(0)$ is $[-\kappa,\kappa]$
+by Theorem 25.1. All boundary transcript laws are identical, so
+the minimax absolute error is half the range of the target, attained
+by its midrange. This proves the contrast claim.
+
+Exchanging the ports and the two leads of the fibre, while fixing
+the hubs, is an isometry from the $x$ coefficients to the $-x$
+coefficients. It carries $\mu_{x,s}$ to $\mu_{-x,-s}$, since the
+tip values defining the harmonic functions change sign. Thus
+$F_{-x,h}(t)=F_{x,h}(-t)$. For $x=x^B$ the absolute difference
+of the two models' squared distances is consequently twice the
+absolute contrast, with $|g_x'(0)|=\kappa$. The two-model midrange
+attains half this gap. For distances, divide the squared-distance
+gap by the sum of the two distances. That sum is
+$|h|(2\sqrt{g_0}+O(t^2+|h|))$ by the uniform estimate and the
+cancellation of the linear terms at opposite centers. This yields
+the second joint rate. $\square$
+
