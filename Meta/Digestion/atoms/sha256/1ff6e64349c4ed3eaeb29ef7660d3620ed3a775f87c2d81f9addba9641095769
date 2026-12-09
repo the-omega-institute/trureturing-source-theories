@@ -1,0 +1,18 @@
+**Corollary 1092.2 (Arbitrary-support compression in the logarithmically dominated regime).** Along any family of the preceding experiments, let $L=\log(1/\lambda)$ and assume
+
+$$
+m\to1,\qquad \lambda\to0,\qquad bL\to\infty,\qquad
+D(P\Vert Q)=o(bL).
+$$
+
+Then this same-input adaptive qubit compression has $\Delta'/\Delta\to1$, with the bound independent of the number of phases and of the environmental rank. In particular take $B=(I+(1-2\lambda)X)/2$, $b$ bounded below, and $L/[1+\log(1/(1-m^2))]\to\infty$ with $m<1$.
+
+*Proof.* The entropy identity gives $D(A\Vert B)=bL+O(1)$ uniformly in $A$. Also $d_{\rm bin}(bH\Vert\lambda H)\ge bHL-\log2$. By (1092.1),
+
+$$
+\frac{\Delta-\Delta'}{\Delta}
+\le\frac{(1-H)bL+\log2+\log(1/(1-\lambda))}{\Delta}.
+$$
+
+The assumed scales give $\Delta\sim bL$ and the bound on $H$ gives $H\to1$. For the transverse reference the determinant formula in Theorem 1091.1 gives $D(P\Vert Q)\le\log(1/\lambda_{\min}(Q))=O(1+\log(1/(1-m^2)))$ as $\lambda\downarrow0$. This proves the stated case. In the equal-weight coalescing example of Theorem 1091.1 with $A=I/2$ and $\lambda=e^{-1/\theta^2}$, the fixed-width classical optimum is $(k-1)/n$, while the adaptive qubit attains fraction one in the limit. $\square$
+

@@ -1,0 +1,4 @@
+## 1092. An adaptive qubit program for arbitrary phase support
+
+In the actual experiment of Theorem 1089.1 let $A$ be an arbitrary qubit density and $B=(1-\lambda)|h\rangle\langle h|+\lambda|l\rangle\langle l|$ with $0<\lambda\le1/2$. Let $\mu=\sum_j w_jz_j$, $m=|\mu|$, and $b=\langle l|A|l\rangle$. The environment may be coherent in the phase basis, and its rank and finite phase support are arbitrary.
+
