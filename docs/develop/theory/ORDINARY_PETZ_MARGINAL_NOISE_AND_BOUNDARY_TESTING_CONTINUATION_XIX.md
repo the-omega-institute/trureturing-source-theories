@@ -857,3 +857,64 @@ Both go to zero because $u\sim K\theta^2$ and $t/\theta^2\to\infty$. $\square$
 The spectral crossover in Theorem 1090.2 occurs when the reference determinant is on the phase variance scale. Theorems 1090.1 and 1090.2 concern the true source–reference relative entropy loss of actual compressors. The high-precision replay checks all three regimes and exact orthogonal-program retention. [Matrix replay](../petz-clock-co-collapse-1090/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 1091. Sharp separation between classical records and weighted phase programs
+
+Use the actual controlled-phase experiment of Theorem 1089.1 with $n$ distinct phases $z_j$ of fixed positive weights $w_j$, source $A=I/2$ and faithful reference $B_\lambda=(I+(1-2\lambda)X)/2$, $0<\lambda<1/4$. The phases may vary with $\lambda$. Write $d=\min_{i\ne j}|z_i-z_j|$ and assume $\log(1/\min\{d,1\})=o(\log(1/\lambda))$ as $\lambda\downarrow0$. Both the original and compressed losses use their actual source–reference relative entropies and the same retained marginals. One family with coalescing phases is $z_j=e^{ij\theta/n}$ and $\lambda=e^{-1/\theta^2}$.
+
+**Theorem 1091.1 (Sharp classical record width).** For any $1\le k<n$, the best retained loss fraction over $k$-dimensional commuting phase-program encoders tends to the sum of the $k-1$ largest weights. This holds for all stochastic encoders, including choices depending on the phase law and on $\lambda$. The fraction is attained in the limit by recording the $k-1$ largest-weight phases separately and pooling the others. With an original environment diagonal in the phase basis, this covers every environmental CPTP map with a classical $k$-label output.
+
+*Proof.* Simultaneously diagonalize the commuting program densities. The encoder is then a stochastic law from phase labels to at most $k$ output records. It is a convex combination of deterministic maps, for example by sampling the image of each input label independently with its assigned output distribution. The joint source and reference depend linearly on this law. Joint convexity of relative entropy bounds the loss by the largest deterministic loss because the subtracted retained divergence is independent of the encoder.
+
+On a nonempty record of a deterministic map, the conditional source is $I/2$ and the conditional reference is the phase average of $B_\lambda$ over that record. For a singleton its divergence is $D(I/2\Vert B_\lambda)=L/2+O(1)$, where $L=\log(1/\lambda)$. For any record with two or more phases, the conditional law $\pi$ has two weights bounded below by $\min_jw_j$. Its phase mean $\nu$ satisfies $1-|\nu|^2=\sum_{i<j}\pi_i\pi_j|z_i-z_j|^2$. Hence its reference determinant
+
+$$
+\lambda(1-\lambda)+(1-2\lambda)^2(1-|\nu|^2)/4
+$$
+
+is at least a positive constant times $d^2$. Its divergence against $I/2$ is $o(L)$, uniformly over the record partitions. The unconditional retained reference satisfies the same determinant bound. The original loss is $L/2+o(L)$. Therefore the exact limiting fraction for a deterministic map is the weight of its singleton records. There are at most $k-1$, since $k<n$. Maximizing their weight proves the assertion. $\square$
+
+**Theorem 1091.2 (Exact weighted-clock fraction and quadratic accuracy).** Fix $2\le k<n$ and positive numbers $p_0,\ldots,p_{k-1}$ summing to one. The phase-measurement encoder that prepares $\sum_{r=0}^{k-1}\sqrt{p_r}z_j^r|r\rangle$ on phase $z_j$ has limiting retained loss fraction
+
+$$
+H(p)=\sum_{r=1}^{k-1}\frac{2p_r p_{r-1}}{p_r+p_{r-1}}.
+\tag{1091.1}
+$$
+
+With $H_k^\ast=\sup_p H(p)$, the sharp order of the error over weighted clocks is given by
+
+$$
+1-\cos\frac{\pi}{k+1}\ \le\ 1-H_k^\ast\ \le\
+2\left(1-\cos\frac{\pi}{k+1}\right).
+\tag{1091.2}
+$$
+
+The displayed upper bound on the error follows by taking $p_r$ proportional to $\sin^2((r+1)\pi/(k+1))$. In particular for equal $w_j$ the optimal classical fraction is $(k-1)/n$, the uniformly weighted clock gives $(k-1)/k$, and the sine-square clock has error at most $\pi^2/(k+1)^2$.
+
+*Proof.* Write $v_j$ for the program and $\Omega=\sum_j w_j|v_j\rangle\langle v_j|$. The encoded source is $I/2\otimes\Omega$. The encoded reference is $\sigma'=(1-2\lambda)S+\lambda I\otimes\Omega$, with
+
+$$
+S=\sum_j w_j|\psi_j\rangle\langle\psi_j|,\qquad
+\psi_j=(|0\rangle+z_j|1\rangle)\otimes v_j/\sqrt2.
+$$
+
+The $k+1$ coefficient vectors of the powers $z_j^r$ in $\psi_j$ are pairwise orthogonal. The outer two each occupy one basis slot. The interior coefficient with index $r$ has entries $\sqrt{p_r/2}$ on $|0,r\rangle$ and $\sqrt{p_{r-1}/2}$ on $|1,r-1\rangle$. The Vandermonde determinant shows that these vectors span the range of $S$. Its kernel projection $\Pi$ is the sum of the complementary line projections in the interior two-dimensional sectors.
+
+The positive spectrum of $S$ is bounded below by a constant times $\min(d,1)^{k(k+1)}$. Indeed, choose $k+1$ phase vectors and express them in the orthonormal coefficient basis. The resulting square matrix is a Vandermonde matrix with row norms and column weights given by fixed positive factors. Its determinant has modulus bounded below by a constant times $\min(d,1)^{k(k+1)/2}$, and its operator norm is bounded. The square of its least singular value gives the claim. The same argument with $k$ phase vectors gives a lower bound on $\Omega$ proportional to $\min(d,1)^{k(k-1)}$.
+
+By min-max, $\sigma'$ has $k+1$ eigenvalues at least $\exp(-o(L))$ and $k-1$ low eigenvalues between $\lambda\lambda_{\min}(\Omega)$ and $\lambda$. Thus their respective log scales are $o(L)$ and $-L+o(L)$. The projector onto the low eigenvalues converges to $\Pi$ in norm. In fact for each unit low eigenvector $x$, the eigenvalue equation gives $\|Sx\|\le2\lambda/(1-2\lambda)$. The smallest positive eigenvalue of $S$ is $\exp(-o(L))$, so each such vector has vanishing projection onto the range of $S$. The low projector and $\Pi$ have the same fixed rank.
+
+The encoded source entropy is bounded by $\log(2k)$. Its divergence divided by $L$ is therefore $\operatorname{Tr}[(I/2\otimes\Omega)\Pi]+o(1)$. In the interior sector the diagonal of $\Pi$ is $(p_{r-1},p_r)/(p_{r-1}+p_r)$, and the corresponding source diagonal is $(p_r,p_{r-1})/2$. The off-diagonal of $\Pi$ couples different retained labels and hence contributes zero to the trace. This gives $H(p)/2$. The retained divergence is $o(L)$ by the determinant bound in Theorem 1091.1, while the original joint divergence is $L/2+O(1)$. The ratio of the losses proves (1091.1).
+
+Finally, write $a_r=\sqrt{p_r}$ and $a_{-1}=a_k=0$. The exact identity
+
+$$
+1-H(p)=\frac{p_0+p_{k-1}}2+
+\sum_{r=1}^{k-1}\frac{(p_r-p_{r-1})^2}{2(p_r+p_{r-1})}
+$$
+
+bounds $1-H(p)$ between half and all of $\sum_{r=0}^k(a_r-a_{r-1})^2$, using $1\le(a+b)^2/(a^2+b^2)\le2$. The smallest eigenvalue of this Dirichlet difference form on unit vectors is $2(1-\cos(\pi/(k+1)))$, with positive eigenvector proportional to $\sin((r+1)\pi/(k+1))$. Substitution yields (1091.2). $\square$
+
+The bounds compare the true entropy loss in the fast reference-collapse sector. The weighted programs need only the actual phase measurement and a $k$-dimensional environment output. [Exact coefficient replay](../petz-weighted-clock-1091/replay.py)
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,12 @@
+**Theorem 1091.1 (Sharp classical record width).** For any $1\le k<n$, the best retained loss fraction over $k$-dimensional commuting phase-program encoders tends to the sum of the $k-1$ largest weights. This holds for all stochastic encoders, including choices depending on the phase law and on $\lambda$. The fraction is attained in the limit by recording the $k-1$ largest-weight phases separately and pooling the others. With an original environment diagonal in the phase basis, this covers every environmental CPTP map with a classical $k$-label output.
+
+*Proof.* Simultaneously diagonalize the commuting program densities. The encoder is then a stochastic law from phase labels to at most $k$ output records. It is a convex combination of deterministic maps, for example by sampling the image of each input label independently with its assigned output distribution. The joint source and reference depend linearly on this law. Joint convexity of relative entropy bounds the loss by the largest deterministic loss because the subtracted retained divergence is independent of the encoder.
+
+On a nonempty record of a deterministic map, the conditional source is $I/2$ and the conditional reference is the phase average of $B_\lambda$ over that record. For a singleton its divergence is $D(I/2\Vert B_\lambda)=L/2+O(1)$, where $L=\log(1/\lambda)$. For any record with two or more phases, the conditional law $\pi$ has two weights bounded below by $\min_jw_j$. Its phase mean $\nu$ satisfies $1-|\nu|^2=\sum_{i<j}\pi_i\pi_j|z_i-z_j|^2$. Hence its reference determinant
+
+$$
+\lambda(1-\lambda)+(1-2\lambda)^2(1-|\nu|^2)/4
+$$
+
+is at least a positive constant times $d^2$. Its divergence against $I/2$ is $o(L)$, uniformly over the record partitions. The unconditional retained reference satisfies the same determinant bound. The original loss is $L/2+o(L)$. Therefore the exact limiting fraction for a deterministic map is the weight of its singleton records. There are at most $k-1$, since $k<n$. Maximizing their weight proves the assertion. $\square$
+
