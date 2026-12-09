@@ -3715,3 +3715,86 @@ For global identification let $p$ consist of two distinct physical parameters th
 The inverse function theorem applied to a square Jacobian minor gives a Lipschitz inverse on a small neighborhood. On a compact physical set, finitely many such neighborhoods handle all sufficiently close pairs. Separated pairs are controlled by compactness and injectivity, since their image differences have a strictly positive minimum. The finite union over supports obeys the same assertion when represented as a disjoint union of compact physical parameter sets. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 69. Unknown vertex masses and exact twin fibres
+
+
+Work on a finite connected labelled bipartite cable multigraph with parts $\mathsf P,\mathsf Q$ and at least one edge. Every vertex is observed and its mass $m_i>0$ is unknown. The data are the absolutely calibrated physical cross impedances $Z_{ij}(z)$ for every $z=\sqrt{s}>0$, $i\in\mathsf P,j\in\mathsf Q$. Set $a_e=\sqrt{\kappa_e\mu_e}>0$, $b_e=L_e\sqrt{\mu_e/\kappa_e}>0$, and $u_i=g_i/m_i\ge0$. Combine parallel cables with equal endpoint pair and thermal length into $a_{ij}(b)$; absent coefficients are zero.
+
+**Theorem 69.1 (The first two recoverable layers).** The data determine all represented lengths and weighted coefficients $w_{ij}(b)=a_{ij}(b)/(m_i m_j)$, hence the labelled support. They also determine $\sigma_{ij}(b)=r_i(b)+r_j(b)$ on every supported pair $ij$ and at every represented length, where $r_i(b)=\sum_v w_{iv}(b)m_v$. Consequently the masses are unique whenever the following known linear system has trivial homogeneous kernel:
+
+$$
+ \sum_v\bigl(w_{iv}(b)+w_{jv}(b)\bigr)m_v=\sigma_{ij}(b)\qquad(ij\text{ supported},\ b\text{ represented}).
+$$
+
+Proof. Write $M=\operatorname{diag}(m_i)$, $U=\operatorname{diag}(u_i)$, $t=z^{-1}$, and
+
+$$
+ R_i(z)=\sum_b r_i(b)\coth(bz),\qquad W_{ij}(z)=\sum_b w_{ij}(b)\operatorname{csch}(bz).
+$$
+
+The interval conormal map gives the physical inverse impedance $K=Z^{-1}$: $K_{ii}=m_i z^2+g_i+z\sum_{j,b}a_{ij}(b)\coth(bz)$, $K_{ij}=-z\sum_b a_{ij}(b)\operatorname{csch}(bz)$ across the parts, and zero off-diagonal entries within a part. Thus, with the exponential variables $x_b=e^{-bz}$ treated independently of $t$,
+
+$$
+ \begin{aligned}
+ K&=M^{1/2}z^2(I+tD+t^2U)M^{1/2},&D_{ii}&=R_i,&D_{ij}&=-\sqrt{m_i m_j}\,W_{ij},\\
+ z^2Z&=M^{-1/2}\bigl(I-tD+t^2(D^2-U)+O(t^3)\bigr)M^{-1/2},\\
+ (z^2Z)_{ij}&=tW_{ij}-t^2W_{ij}(R_i+R_j)+O(t^3).&&&
+ \end{aligned}
+$$
+
+Indeed $U$ is diagonal and, by bipartiteness, $(D^2)_{ij}=D_{ij}(R_i+R_j)$ across the parts. This audits both the negative second-layer sign and the two physical factors $m_i^{-1/2},m_j^{-1/2}$: the first coefficient is $a_{ij}/(m_i m_j)$, not $a_{ij}/\sqrt{m_i m_j}$.
+
+For any two candidate systems, apply §67's analytic-germ extraction to the finite union of their lengths. Equality of the observed curves gives equality of each power of $t$ at every grouped exponential scale, hence equality of the convergent first and second layer functions for large $z$. In the first layer, the smallest length at which $w_{ij}$ differs contributes $2\Delta w_{ij}(b)e^{-bz}$; all shorter cable terms already cancel and all longer ones decay faster. This proves recovery of every $b,w_{ij}(b)$, including resonances with other lengths or path lengths.
+
+On a supported pair $W_{ij}(z)>0$, so the negative ratio of second to first layer is $R_i+R_j$. Its finite expansion is $\sum_b\sigma_{ij}(b)\coth(bz)$. For uniqueness of its coefficients, a zero difference first has zero constant limit $\sum_b\Delta\sigma_{ij}(b)$ at infinity. Subtract that limit and use $\coth(bz)-1=2\sum_{n\ge1}e^{-2nbz}$: the smallest length with nonzero coefficient has an uncancelled leading term $2\Delta\sigma_{ij}(b)e^{-2bz}$. Thus all coefficients agree. Analyticity extends the recovered layer functions to $z>0$. The displayed linear system now proves the kernel criterion. $\square$
+
+**Corollary 69.2 (Isolated-length edge cover).** Suppose there are at least three vertices. Call a length isolated if it occurs at exactly one endpoint pair. If the pairs carrying an isolated length cover all vertices, the masses and all aggregate cable parameters are recovered.
+
+Proof. If $b$ occurs only at $ij$, write $w=w_{ij}(b)>0$. Connectedness and the existence of a third vertex imply that one endpoint has another neighbor; after interchanging $i,j$, take $ik$ with $k\ne j$. The recovered coefficients satisfy
+
+$$
+ \sigma_{ij}(b)=w(m_i+m_j),\qquad \sigma_{ik}(b)=wm_j,\qquad m_j=\frac{\sigma_{ik}(b)}w,\quad m_i=\frac{\sigma_{ij}(b)-\sigma_{ik}(b)}w.
+$$
+
+The edge-cover assumption therefore recovers every mass, and $a_{ij}(b)=m_i m_jw_{ij}(b)$. This includes simple graphs with distinct edge lengths and allows arbitrary other length collisions. With masses fixed, §67.1 gives exactly its possible exchange of two distinct partwise constant normalized grounds under lengthwise balance; one calibrated self datum at any vertex and positive shift separates that exchange. $\square$
+
+**Theorem 69.3 (Well-separated known tip leads).** Attach a known cable of effusivity $\ell_i>0$ and thermal length $\beta_i>0$ from each core vertex $i$ to its named tip. Assume the $\beta_i$ are pairwise distinct and none is a core cable length. Complete cross Dirichlet-to-Neumann data between opposite tip sets determine every core mass, aggregate cable and ground. No exclusion of integer-multiple resonances is needed.
+
+Proof. Set $c_i(z)=\ell_i z\operatorname{csch}(\beta_i z)>0$ and $K_L=K+\operatorname{diag}(\ell_i z\coth(\beta_i z))$. Eliminating core values in the physical conormal matrix gives, for opposite tips,
+
+$$
+ \Lambda_{ij}(z)=-c_i(z)(K_L^{-1})_{ij}(z)c_j(z),\qquad (K_L^{-1})_{ij}=-\frac{\Lambda_{ij}}{c_i c_j}.
+$$
+
+Tip storage and tip ground enter only the diagonal tip block. This fixes the Schur-complement minus sign and recovers the calibrated loaded cross impedance. Theorem 69.1 applies with the same $W$ and with $R_i$ replaced by $\widetilde R_i=R_i+(\ell_i/m_i)\coth(\beta_i z)$. At the length $\beta_i$, the coefficient of $\widetilde R_i+\widetilde R_j$ on any incident core edge $ij$ is exactly $\ell_i/m_i$: no core length or other lead contributes there. Every core vertex has such an edge, so all masses and then all $a_{ij}(b)$ follow. For fixed masses and leads, §67.2 gives the ground classification using total normalized incident coefficients. At $\beta_i$ that coefficient is positive only at vertex $i$, so it cannot be constant over all vertices. The balance required for a nontrivial exchange is impossible, and all grounds are unique. $\square$
+
+**Theorem 69.4 (Exact twin-mass fibre and sharp self-read count).** Let $J$ consist of $k\ge2$ labelled vertices in one part. Fix the rest of the network, nonnegative finite coefficients $A_v(b)$ with at least one positive term, and a common $u\ge0$. Vary only $m_j>0$, $a_{jv}(b)=m_jA_v(b)$ and $g_j=m_ju$ for $j\in J$; here $v$ ranges over the opposite-part vertices outside $J$. In this family the complete cross-data fibre is exactly the positive simplex $\sum_{j\in J}m_j=T$. Inside that fibre exactly $k-1$ scalar self-readings suffice, one at each of $k-1$ distinct twins at arbitrary positive shifts. Fewer distinct twins cannot suffice, even with their full self curves and all self curves outside $J$.
+
+Proof. Put $R=V\setminus J$, $\mathbf m=(m_j)_{j\in J}$, $T=\sum_jm_j$, and, extending $h_v,f_v$ by zero to the other vertices of $R$, set
+
+$$
+ h_v=z\sum_b A_v(b)\coth(bz),\qquad f_v=-z\sum_b A_v(b)\operatorname{csch}(bz),\qquad d=z^2+u+\sum_vh_v>0.
+$$
+
+Let $K_R^0$ be the fixed physical matrix of the network after deleting $J$ and its incident cables. In the order $(R,J)$ the physical matrix and its Schur complement are
+
+$$
+ K=\begin{pmatrix}K_R^0+T\operatorname{diag}(h)&f\mathbf m^{\mathsf T}\\ \mathbf m f^{\mathsf T}&d\operatorname{diag}(\mathbf m)\end{pmatrix},\qquad S_T=K_R^0+T\operatorname{diag}(h)-\frac{T}{d}ff^{\mathsf T}.
+$$
+
+Positive shift makes $K$ and $S_T$ positive definite. Direct block inversion gives the physical, unnormalized formulas
+
+$$
+ Z_{RR}=S_T^{-1},\qquad Z_{RJ}=-\frac{S_T^{-1}f}{d}\mathbf1^{\mathsf T},\qquad Z_{JJ}=\operatorname{diag}\left(\frac1{m_jd}\right)+c_T\mathbf1\mathbf1^{\mathsf T},\qquad c_T=\frac{f^{\mathsf T}S_T^{-1}f}{d^2}\ge0.
+$$
+
+All cross entries are contained in the first two blocks and their transposes, since $J$ lies in one part. Hence fixed $T$ preserves every cross curve and every self curve outside $J$. Conversely, $r_j(b)=\sum_v A_v(b)$ and $r_v(b)=r_v^0(b)+TA_v(b)/m_v$, with $r_v^0$ fixed. Choose $v,b$ with $A_v(b)>0$. The recovered $\sigma_{jv}(b)$ from Theorem 69.1 then determines $T$ uniquely. This fixes the simplex from the cross data.
+
+Once $T$ is known, $d,c_T$ are known, and one physical self datum gives $m_j=[d(z)(Z_{jj}(z)-c_T(z))]^{-1}$. Reading $k-1$ distinct twins recovers their masses and the remaining mass by the total. If fewer are read, at least two twins remain unread; change their masses by $+\varepsilon,-\varepsilon$ with $\varepsilon\ne0$ small enough to preserve positivity. Every cross datum and every self datum at any read vertex, at any shift, remains identical by the formulas above. Repeated readings at an already read twin cannot remove this ambiguity. $\square$
+
+For an explicit labelled example, use a three-vertex star with central mass $1$, leaf masses $(1,3)$ or $(2,2)$, all grounds zero, thermal length $1$ on both edges and edge effusivity equal to its leaf mass. These are different points of the exact $T=4$ fibre. They are realized by physical lengths $1$ and $\kappa_e=\mu_e=m_{\text{leaf}}$, so even a known common material ratio does not remove this mass ambiguity.
+
+As in §67, equal-length parallel effusivity splittings remain invisible. Separately, at fixed $a,b$ the transformation $(L,\kappa,\mu)\mapsto(xL,x\kappa,\mu/x)$ preserves the endpoint transfer and total cable capacity for every $x>0$; a known local ratio $\mu/\kappa$ removes this material ambiguity. The theorem uses exact full curves on a finite labelled cable network with absolute calibration.
+
+## 追加锚（本行以下为增补区）

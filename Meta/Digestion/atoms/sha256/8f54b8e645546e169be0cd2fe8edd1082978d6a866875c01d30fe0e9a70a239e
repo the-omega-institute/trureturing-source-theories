@@ -1,0 +1,10 @@
+**Corollary 69.2 (Isolated-length edge cover).** Suppose there are at least three vertices. Call a length isolated if it occurs at exactly one endpoint pair. If the pairs carrying an isolated length cover all vertices, the masses and all aggregate cable parameters are recovered.
+
+Proof. If $b$ occurs only at $ij$, write $w=w_{ij}(b)>0$. Connectedness and the existence of a third vertex imply that one endpoint has another neighbor; after interchanging $i,j$, take $ik$ with $k\ne j$. The recovered coefficients satisfy
+
+$$
+ \sigma_{ij}(b)=w(m_i+m_j),\qquad \sigma_{ik}(b)=wm_j,\qquad m_j=\frac{\sigma_{ik}(b)}w,\quad m_i=\frac{\sigma_{ij}(b)-\sigma_{ik}(b)}w.
+$$
+
+The edge-cover assumption therefore recovers every mass, and $a_{ij}(b)=m_i m_jw_{ij}(b)$. This includes simple graphs with distinct edge lengths and allows arbitrary other length collisions. With masses fixed, §67.1 gives exactly its possible exchange of two distinct partwise constant normalized grounds under lengthwise balance; one calibrated self datum at any vertex and positive shift separates that exchange. $\square$
+
