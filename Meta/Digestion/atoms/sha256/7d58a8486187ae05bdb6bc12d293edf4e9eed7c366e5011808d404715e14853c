@@ -1,0 +1,21 @@
+**Theorem 93.2 (Simultaneous positive deletion strictly beyond rate $E$).** Let
+$$
+ n_\delta=\left\lceil\frac{h(1+\delta)T}{18000}\right\rceil,\qquad
+ a_*=\frac{597}{625},\qquad \gamma=\frac{917}{17910000},\qquad
+ \tau_*=2(200/199)^9e^{-\gamma h^2T}.
+$$
+From each $R_\delta$ retain just its surviving columns with $|k|\le n_\delta$, and call the resulting operator $Q_\delta$. Then $0\preceq Q_\delta\preceq R_\delta\preceq S_\delta$ and $\operatorname{Tr}(R_\delta-Q_\delta)\le\tau_*$ for both hypotheses, on every legal supply. The same bound holds when deleting $|k|>n_\delta$ directly from $S_\delta$.
+
+*Proof.* In Lemma 93.1 take $b=1+\delta$ and $Y=4h/(5b)\le4/5$. Series bounds give $\sinh Y\le(9/8)Y$ and $\cosh Y-1\le(9/16)Y^2$: the respective majorants are $1/(1-Y^2/6)\le75/67<9/8$ and $1/[2(1-Y^2/12)]\le75/142<9/16$. Since $bY^2\le(4h/5)^2$ and $bY=4h/5$,
+$$
+ a_Y\ge a-\frac9{25}r=a_*,\qquad \frac a{a_*}=\frac{200}{199},\qquad
+ g_\delta(Y)\le\frac{81r^2h^2}{400a_*},\qquad
+ 2(n_\delta+1)Y\ge\frac{h^2T}{11250}.
+$$
+Use $\log(1+x)\le x$ and $1/11250-81r^2/(400a_*)=\gamma$. Deleting a subset of these positive summands from $R_\delta$ cannot cost more. Lemma 89.1 compares this with the actual pair exponent:
+$$
+ E\le\frac{158}{3110321}h^2,\qquad
+ \gamma-\frac{158}{3110321}=\frac{22384357}{55705849110000}>0.
+$$
+Thus both tails have the same strict margin above $E$, for each fixed $h>0$, without any assumption on $B$. The coefficient cutoffs are $2/9$ times the unrounded physical-amplitude cutoff slopes in §89. Their coordinate spaces are different because the scalar parity root mixes Fourier coefficients; the $>3E$ physical-amplitude estimate of §89 is not replaced by this $>E$ coefficient estimate. $\square$
+

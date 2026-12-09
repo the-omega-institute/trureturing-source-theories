@@ -1,0 +1,10 @@
+**Corollary 93.4 (Physical POVM and the exact remaining energy).** Measure the original 64-outcome parity instrument. In every original sector use the effect $D=(Q_0+Q_h)^{-1/2}Q_0(Q_0+Q_h)^{-1/2}$ on its supported range, with any positive-contraction completion on the complement, and its complement $I-D$. These give a collective binary POVM on the original supplied edges. Conjugate column indices are retained together, so the operators and effects may be real. Its worst conditional error in either original frame class is at most
+$$
+ L_T R^9[8K(Q_0,Q_h)+\tau_{92}+2\tau_*],\qquad L_T\le C_h(T+1),\qquad K=K_0.
+$$
+For fixed $h$ and legal $B=o(T)$ sequences, the missing original Haar ridge upper rate of §91 is therefore equivalent to $K(Q_0,Q_h)\le e^{-ET+o(T)}$.
+
+*Proof.* The homogeneous square-root measurement bound gives sum error at most $8K(Q_0,Q_h)$ on the coefficient substates. Both effects are contractions, so evaluation on $S_0,S_h$ adds at most $\tau_{92}+2\tau_*$. The full-degree moment sandwich bounds the actual parity outputs above by $R^9S_\delta$. Pointwise Haar domination transfers the same test to either original class and hence to all allowed independent priors. Lemma 93.3 and the strict margins imply $K(S_0,S_h)-K(Q_0,Q_h)=o(e^{-ET})$; apply Theorem 91.1. No Haar Fourier projection is applied to a singular prior. $\square$
+
+The two remaining central coefficient intervals are $|k|\le\lceil hT/18000\rceil$ for the null and $|k|\le\lceil h(1+h)T/18000\rceil$ for the alternative, intersected with each sector's actual surviving §92 index set. For degree $d_\epsilon\ge2$ that set is $[-d_\epsilon+2,d_\epsilon-2]\cap\mathbb Z$; coincident low-degree deletions retain their §92 convention. Both central energies and their full interaction are still unevaluated. No full rate-$E$ bound or new original small-$s$ conclusion follows yet.
+
