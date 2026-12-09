@@ -1,0 +1,160 @@
+**Theorem 184.1 (A three-matrix family below its optimal cycle cap).**
+Let $K=\mathbb Q(\sqrt2)$ in its positive embedding, and choose
+$p,w,t\in K$ with $0<p<1$, $p\notin\mathbb Q$, $0<w<1/2$ and
+$t>1-2w$. Put $q=1-p$. Alice has one prescribed vertex with three
+duration-one loops $+,-,c$; Bob has the complete two-state graph,
+including both loops. With Bob source as row and destination as column,
+the actual payoff matrices are
+
+$$
+Q_+=\begin{pmatrix}p/2&-p/2\\1-p/2&-p/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-q/2&-q/2\\1-q/2&q/2\end{pmatrix},\qquad
+Q_c=\begin{pmatrix}t+1/2&t-1/2\\t+1/2&t-1/2+w\end{pmatrix}.
+\tag{184.1}
+$$
+
+Alice chooses the whole word before Bob minimizes, with both Bob
+endpoints free and literal initial row $(0,0)$. Set
+
+$$
+a=\tfrac12-w,\qquad r=t-a,\qquad
+\delta=r-t/2=t/2-a>0.
+$$
+
+If $M_n$ is the largest physical score at horizon $n$, then
+
+$$
+nr-w\le M_n\le nr+a\quad(n\ge1),\qquad
+V=r<t=\Lambda_*.
+\tag{184.2}
+$$
+
+Here $\Lambda_*$ is the optimal orientation-cycle cap (182.18).
+The actual projective graph and free-terminal score set reachable
+from zero are infinite. Every uncut path, from every real input in
+$[0,1]$, has upper rate at most $t/2<V$. For each ordered pair of
+physical strict-reset seeds $Y=\{0,1,1-w\}$, the weighted first-reset
+supremum at price $r$ is an attained, effectively computable element
+of $K$.
+
+*Proof.* Actual column minima give
+
+$$
+A'_j=\min_i(A_i+Q_e(i,j)),\qquad
+x=A_0-A_1,\quad m=(A_0+A_1)/2,\quad F=m-|x|/2.
+$$
+
+Splitting an actual Bob walk at its last edge proves the offline
+minimum with both endpoints free. Write $g_e=m'-m$. Direct substitution
+in (184.1), including every endpoint tie, gives
+
+| Letter $e$ | Closed uncut guard $I_e$ | Physical map $f_e(x)$ | Mean gain $g_e(x)$ |
+| --- | --- | --- | --- |
+| $+$ | $[0,q]$ | $\operatorname{clip}_{[0,q]}(x)+p$ | $-\operatorname{dist}(x,[0,q])/2$ |
+| $-$ | $[q,1]$ | $\operatorname{clip}_{[q,1]}(x)-q$ | $-\operatorname{dist}(x,[q,1])/2$ |
+| $c$ | $[0,w]$ | $1-\operatorname{clip}_{[0,w]}(x)$ | $t-\operatorname{dist}(x,[0,w])/2$ |
+
+All maps act on every input and preserve $X=[0,1]$, which contains
+zero. A guard describes zero clipping loss, not legality. A strict
+reset requires input strictly outside the closed guard. Its output
+is respectively $1,0,1-w$, and each is reachable from zero by repeated
+$+$, by $-$, and by $cc$. The accumulated mean is retained at a reset;
+Bob's minimization is never restarted.
+
+Every translation has nonpositive mean gain. In a run of $k\ge1$
+letters $c$, the first gain is at most $t$; subsequent inputs lie in
+$[1-w,1]$ and give gain at most $t-a=r$. Thus that run gains at most
+$rk+a$. A word with $k$ reflections and $l$ translations has at most
+$l+1$ reflection runs, so, for $n=k+l$,
+
+$$
+G\le rk+a(l+1)=rn-(t-2a)l+a\le rn+a.
+\tag{184.3}
+$$
+
+The terminal score is at most $G$. Conversely, the predetermined word
+$c^\infty$ has $x_1=1$ and $x_n=1-w$ for $n\ge2$. Its first two
+mean gains are $t$ and $t-(1-w)/2$, and all subsequent gains are $r$.
+The actual free-terminal correction gives $F(c^n)=nr-w$ for $n\ge2$;
+also $F(c)=t-1/2=r-w$. This proves (184.2) at every physical horizon
+and proves convergence to $r$.
+
+On the orientation lift $y=ox$, the translation loops have
+displacements $p,-q$ on the positive sheet and $-p,q$ on the negative
+sheet, all with reward zero. The two $c$ edges switch sheets, have
+displacements $-1,+1$, and reward $t$ each. These four loops and the
+$cc$ two-cycle are all simple lifted cycles. Consequently
+
+$$
+\Lambda(h)=\max\{t,|h|\max(p,q)\},\quad |h|\le1/2,
+\qquad \Lambda_*=t.
+\tag{184.4}
+$$
+
+At $h=0$ only $c$ is critical, and two consecutive $c$ edges cannot
+both be uncut, since $[0,w]$ and $[1-w,1]$ are disjoint. This is the
+strict branch of §182, with an exact lower value supplied here.
+
+Using only $+,-$, choose $+$ at $x<q$ and $-$ at $x\ge q$. From the
+literal zero row this is a predetermined, entirely uncut itinerary
+with
+
+$$
+x_n=\{np\},\qquad m_n=0,\qquad F_n=-\{np\}/2.
+\tag{184.5}
+$$
+
+Irrationality makes these differences and scores distinct, and the
+rotation is dense. All three loops remain available at the same
+physical vertex. Thus the infinite graph is genuinely reachable;
+the finite branch of Theorem 183.1 does not apply. The uncut lift
+retains the bounded-jump quadratic rotation graph (182.7)–(182.9),
+with its literal singleton contacts and strict reset edges.
+
+For a uniform bound on all uncut paths, define $H(x)=0$ for $x<1/2$
+and $H(x)=t/2$ for $x\ge1/2$. On an uncut translation $g_e=0$ and
+$H(x')-H(x)\ge-t/2$. On an uncut reflection $g_c=t$ and
+$H(x')-H(x)=t/2$. Hence, including all closed contacts,
+
+$$
+r+H(x')-H(x)-g_e(x)\ge\delta>0,\qquad
+G_{\rm uncut}\le\tfrac t2 n+H(x_n)-H(x_0)
+\le\tfrac t2 n+\tfrac t2.
+\tag{184.6}
+$$
+
+This holds from every real $x_0\in X$, so it controls every recurrent
+uncut tail as well. The specified discontinuous potential needs no
+continuity or compactness argument.
+
+For $A,B\in Y$, let a first-reset return be a nonempty physical word
+from difference $A$, uncut before its last edge, whose last edge is
+a strict reset to exactly $B$. Its duration $L$ includes that edge,
+and $G$ is its additive mean gain. Define
+
+$$
+E_r(A,B)=\sup(G-rL).
+$$
+
+All pairs are feasible: from any seed the uncut two-translation
+rotation reaches each open exit domain $x>q$, $x<q$, $x>w$, for a
+last letter $+,-,c$, respectively. Apply (184.6) to the prefix and
+bound the last gain by $t$. Every such return satisfies
+
+$$
+G-rL\le t-\delta L.
+\tag{184.7}
+$$
+
+Enumerate one witness for each pair and let $W\in K$ be the least
+of their centered gains. With $D=\lfloor(t-W)/\delta\rfloor$, every
+$L>D$ has centered gain strictly below $W$. Exact enumeration through
+$D$, using closed prefix guards and a strict final test, therefore
+computes all nine attained suprema in $K$. This is the inherited
+weighted reset cutoff of the [assignment-threshold volume, §16 and
+Theorem 37.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md),
+specialized using the separated-loss idea of [variable positive
+advances, (61)–(62) and §19.5](MEYEROVITCH_YOUNG_VARIABLE_POSITIVE_ADVANCES.md).
+No weighted-optimization conclusion is inferred from unweighted MSO
+decidability alone. $\square$
+
