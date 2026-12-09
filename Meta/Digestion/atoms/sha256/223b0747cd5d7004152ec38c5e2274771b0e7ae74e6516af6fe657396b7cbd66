@@ -1,0 +1,79 @@
+**Theorem 1011.1 (Uniform loss and copy scales).** For all sufficiently small $a>0$ and every $\delta>0$,
+$$
+B_{a,N}(\pi,\delta)=r_\pi(X_a(\delta)^N),
+\qquad
+|E_a(\delta)-\Phi_a(\delta)|
+\le C a(1+|\log a|)\min(\delta,1)
+\tag{1011.1}
+$$
+with an absolute $C$. The faithful pair with equal probabilities at opposite real coordinates from Theorem 1007.1 attains the minimum for all priors and copy numbers simultaneously. In particular $E_a(\delta)/\Phi_a(\delta)\to1$ uniformly over $\delta>0$.
+
+Along any sequence with $a\downarrow0$, arbitrary $\delta>0$ and arbitrary integers $N\ge1$, if $N\Phi_a(\delta)\to\tau\in[0,\infty)$ then
+$$
+\frac{B_{a,N}(\pi,\delta)}{r_\pi(e^{-N\delta})}\longrightarrow e^\tau
+\tag{1011.2}
+$$
+uniformly over $0<\pi<1$. If $N\Phi_a(\delta)\to\infty$, the logarithm of this ratio divided by $N\Phi_a(\delta)$ tends uniformly to one. The absolute difference of the two risks is $O(\sqrt a)$ uniformly over $\delta>0$, $N\ge1$ and all $\pi\in[0,1]$, with this order attained. The three loss ranges give
+$$
+\Phi_a(\delta)\sim
+\begin{cases}
+2\sqrt a\,\delta,&\delta\to0,\\
+4\sqrt a\,\sinh(\delta_0/2),&\delta\to\delta_0\in(0,\infty),\\
+2\log(1+\sqrt a\,e^{\delta/2}),&\delta\to\infty .
+\end{cases}
+\tag{1011.3}
+$$
+
+*Proof.* The exact blockwise Bayes formula of Corollary 1010.2 and Jensen give risk at least $r_\pi(m_1^N)$. The central envelope gives $m_1\ge X_a(\delta)$. The equal opposite pair has constant squared overlap $X_a(\delta)$ at each flag and has loss exactly $\delta$, so both comparisons are attained.
+
+Write $b=1-a$, $\epsilon=\sqrt a$, $c=\sqrt{ab}$ and $L=1+|\log a|$. Let the radius of the exact-loss pair be $t$, put $s=\sqrt{1-t^2}$, $\zeta=-\log s^2$ and $j=1-s^2$. The conditional eigenvalues $\ell,h$ have sum one and product $ab s^2$, with $\ell\le a$ and $h\ge b$. In the source $e_0$, the spectral weight of $h$ is $v=(a-\ell)/(h-\ell)$. Thus
+$$
+\delta=\log(a/\ell)-v\log(h/\ell)
+      =\zeta+\log(h/b)-v\log(h/\ell).
+\tag{1011.4}
+$$
+The characteristic polynomial at $a$ gives $a-\ell=ab j/(h-a)$, so $a-\ell=O(aj)$, $v=O(aj)$ and $\log(h/b)=O(aj)$ for $a\le1/4$. Also $\log(h/\ell)=\zeta+\log(1/a)+2\log h-\log b$. Consequently
+$$
+|\delta-\zeta|\le C a j(\zeta+L).
+\tag{1011.5}
+$$
+Since $j\le\min(\zeta,1)$, the quantities $\delta,\zeta$ differ by a relative factor $O(aL)$ uniformly, and $j=O(\min(\delta,1))$.
+
+The squared overlap of a radius with coordinate $\zeta$ is
+$$
+W_a(s)=\frac{(\epsilon+\sqrt b\,s)^2}{1+2cs}.
+$$
+For $s=e^{-q/2}$ the negative derivative of $\log W_a(s)$ with respect to $q$ equals
+$$
+\frac{\sqrt b\,s}{\epsilon+\sqrt b\,s}-\frac{cs}{1+2cs},
+$$
+which lies between zero and $\min(1,e^{-q/2}/\epsilon)$. All points between $\delta$ and $\zeta$ have $q\ge\delta/2$ for small enough $a$. Using (1011.5) therefore gives
+$$
+|\log X_a(\delta)-\log W_a(e^{-\delta/2})|
+\le C a L\min(\delta,1).
+\tag{1011.6}
+$$
+For this estimate one uses the uniform bound $(\delta+L)\min(1,e^{-\delta/4}/\epsilon)=O(L)$. On $\delta\le 4L$ it follows directly, and on $\delta>4L$ the exponential factor bounds the product by its value at $4L$.
+
+For the algebraic comparison set $s_0=e^{-\delta/2}$ and $j_0=1-s_0^2$. The exact identity
+$$
+W_a(s_0)=s_0^2+j_0\frac{a+2cs_0}{1+2cs_0}
+$$
+gives $W_a(s_0)/s_0^2=1+\eta A_0$, where $A_0=j_0(a+2\epsilon s_0)/s_0^2$ and
+$$
+\eta=\frac{a+2cs_0}{(a+2\epsilon s_0)(1+2cs_0)}.
+$$
+Here $\eta$ is bounded below by a positive absolute constant, $\eta\le1$, and $1-\eta=O(a+\epsilon s_0)$. Integrating the derivative of $\log(1+\eta A_0)$ in $\eta$ bounds the difference from $\log(1+A_0)$ by $C(a+\epsilon s_0)\min(1,A_0)$. For $s_0\ge\epsilon$, this bound is at most $C a j_0$ by expanding $(a+\epsilon s_0)A_0$. For $s_0<\epsilon$, it is $O(a)$ and $j_0\ge1-a$. Together with (1011.6), this proves (1011.1) because $\log(1+A_0)=\Phi_a(\delta)$. Moreover $A_0\ge2\epsilon(1-e^{-\delta})$, so $\Phi_a(\delta)\ge c_0\epsilon\min(\delta,1)$ with an absolute $c_0>0$. This gives the uniform relative estimate. Formula (1011.3) follows from the same expression for $A_0$. In its large-loss case, putting $k=\epsilon e^{\delta/2}$ gives $A_0=(1-e^{-\delta})(2k+k^2)$, and $\log(1+A_0)/(2\log(1+k))\to1$, since concavity bounds this ratio between $1-e^{-\delta}$ and one.
+
+Rationalization gives the exact risk ratio for $0<\pi<1$,
+$$
+\frac{B_{a,N}(\pi,\delta)}{r_\pi(e^{-N\delta})}
+=e^{N E_a(\delta)}
+ \frac{1+\sqrt{1-4\pi(1-\pi)e^{-N\delta}}}
+      {1+\sqrt{1-4\pi(1-\pi)X_a(\delta)^N}} .
+\tag{1011.7}
+$$
+If $N\Phi_a\to0$, the two overlap powers differ by $o(1)$, so the square-root factor tends uniformly to one. If $N\Phi_a$ has a positive finite limit, then both overlap powers tend to zero. Indeed on bounded loss sequences $E_a(\delta)/\delta$ and $\Phi_a(\delta)/\delta$ tend uniformly to zero, so $N\delta\to\infty$ and $N(\delta-E_a(\delta))\to\infty$. On sequences with $\delta\to\infty$, (1011.5) gives $\zeta\to\infty$ and the overlap formula gives $X_a(\delta)\to0$. These cases prove (1011.2) by subsequences. If $N\Phi_a\to\infty$, the logarithm of the square-root factor is bounded by $\log2$.
+
+Finally the algebraic identity for $W_a(s_0)$ and (1011.6) imply $0\le X_a(\delta)-e^{-\delta}\le C\epsilon\min(\delta,1)$, using Theorem 1010.1 for the lower bound. For $\delta\le1$, $X_a(\delta)\le e^{-c_1\delta}$ with some $c_1>0$. The power difference is then at most $C\epsilon N\delta e^{-c_1(N-1)\delta}\le C'\epsilon\min(N\delta,1)$, while $1-X_a(\delta)^N\ge c_2\min(N\delta,1)$. Rationalizing the difference of the two square roots in the definition of $r_\pi$ gives an absolute risk gap at most $C''\epsilon$. For $\delta\ge1$, both overlap arguments are uniformly bounded below one and the same result follows from $N X_a(\delta)^{N-1}=O(1)$ and the bounded derivative of $r_\pi$ there, uniformly in $\pi$. At any fixed $\delta>0$, $N=1$ and $\pi=1/2$, (1011.1) yields $X_a(\delta)-e^{-\delta}\sim 4 e^{-\delta}\sinh(\delta/2)\sqrt a$. The derivative of $r_{1/2}$ at that overlap is positive, giving the matching order. $\square$
+
