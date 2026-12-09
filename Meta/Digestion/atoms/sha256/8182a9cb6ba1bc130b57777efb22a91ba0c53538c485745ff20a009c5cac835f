@@ -1,0 +1,19 @@
+**Theorem 98.2 (A weighted source bound and improved exponent).** The exponent of the original Haar ridge functional, the central $K_p$ at the physical ridge, the dyadic energy of §94 and the original minimax error is at least
+$$
+ a_0=\sup_{0<t<p_{\rm inf}}\min\{E,d(t),(E+g(t))/2\}
+ \ \ge E/2+\frac{10146213}{111733425896555500}.
+$$
+Using the positive remainder exponent $c$ from base Theorem 15.1 gives the stronger bound
+$$
+ a_{\rm opt}=\sup_{0<t<p_{\rm inf}}\min\{E,d(t),(E+c+g(t))/2\}.
+$$
+For the same filter and the same $c$, this strictly improves base Proposition 20.1 whenever its bound is below $E$. The original unpinched Haar bound may use the smaller accepted cosine of base §19 in $g(t)$.
+
+*Proof.* For any positive sectorwise substates $A,C$ and complementary orthogonal projections $P_\pm$ preserving sectors, set $B_0=\operatorname{Tr}(AP_-)$, $B_1=\operatorname{Tr}(CP_-)$, and $Z=\operatorname{Tr}(AC)$. Suppose the good overlap operator between the class spans has norm at most $k$. In the eigenbases write $Y_{\pm,ab}=\langle p_a,P_\pm q_b\rangle$ and $D_{\pm,ab}=\sqrt{\lambda_a\mu_b}Y_{\pm,ab}$. The smaller ranks sum to $r_T$. Factoring through the bad projection gives $\|D_-\|_{\rm F}\le\sqrt{B_0B_1}$ and then $\|D_+\|_{\rm F}\le\sqrt{Z}+\sqrt{B_0B_1}$. Also $\|Y_+\|_{\rm F}\le\sqrt{r_T}k$. For the energy $K(Y)=\sum\lambda_a\mu_b|Y_{ab}|^2/(\lambda_a+\mu_b+p)$, the scalar inequality $\lambda\mu/(\lambda+\mu)\le\sqrt{\lambda\mu}/2$ and Cauchy–Schwarz give $K(Y_+)\le\|D_+\|_{\rm F}\|Y_+\|_{\rm F}/2$. Bessel's inequality gives $\sum\lambda_a|Y_{-,ab}|^2\le B_0$ and $\sum\mu_b|Y_{-,ab}|^2\le B_1$, so $K(Y_-)\le\sqrt{B_0B_1}/2$. Hence
+$$
+ K_p(A,C)\le \sqrt{r_T Z}\,k+(1+\sqrt{r_T}k)\sqrt{B_0B_1}.
+$$
+Taking $k=\kappa^{tN}$, $B_\delta\le b_T$ and $Z\le (79/72)^2 e^{-ET}$ gives the first bound, with the rate transfers of §§90–94. For its explicit constant let $t=9/250$. Integrating the Bernoulli relative entropy second derivative between $t$ and $p_{\rm inf}<1/2$ gives $d(t)\ge(p_{\rm inf}-t)^2/[14p_{\rm inf}(1-p_{\rm inf})]$. This rational bound exceeds $(158/3110321)/2+t\beta_{\rm pl}/14$, and $g(t)/2\ge t\beta_{\rm pl}/14$. Also $(2/49375)/2>t\beta_{\rm pl}/14$. The base §55 brackets for $E$ now prove the explicit gain.
+
+For the stronger bound use the unpinched Haar $F(q)$ of Proposition 86.3. The base §§15 and 19 give $F(q)\le Aq+B$ and $F(q)\le Lq^2+Mq$, where $A=e^{-ET+O(\log T)}$, $B=Ae^{-cT}$, $L=(D_T/2)\kappa^{2tN}$ and $M=b_T/2$, with $D_T$ the original polynomial rank bound. Then $F(q)\le(A+M)q+\min(B,Lq^2)$. The integral of the latter minimum against $dq/q^2$ on the positive axis is $2\sqrt{BL}$. Integrate on $[e^{-ET},1]$, using the physical small-ridge rank bound below it and the bare overlap above it. The result has exponent at least $\min\{E,d(t),(E+c+g(t))/2\}$. If $t_E$ solves $d(t_E)=E$ and the old lower bound is below $E$, then at $t_E$ the increasing term $(E+c+g(t_E))/2$ is strictly below $d(t_E)$. Increasing $t$ slightly improves the minimum because $d$ is continuous. The functions intersect uniquely in $(t_E,p_{\rm inf})$. The equality criterion for the new bound to reach $E$ is still $c+g(t_E)\ge E$. $\square$
+
