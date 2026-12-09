@@ -1,0 +1,13 @@
+**Corollary 74.9 (Disjoint Dirichlet-to-current data separate the scaled branches).** In the degree-one example of this section impose unit temperature at the input tip $p_o$ and zero temperature at the two output tips $p_1,p_2$. At each positive shift the vector of applied currents at the two output tips determines the split of the known total branch scale $T$.
+
+*Proof.* Use the centre block $C$, common leaf block $B$, coupling $f$, and lead coefficient $c$ in the boundary construction above. The two leaf interior equations give $V_{v_j}=-f V_o/B_{11}$ because the positive factor $t_j$ cancels. The centre interior equation then gives
+$$
+ V_o=\frac{c}{C_{11}-T f^2/B_{11}}>0.
+$$
+The denominator is positive by the Schur complement of the positive definite matrix restricted to the three interior vertices. Each output current is
+$$
+ I_{p_j}=-t_j c V_{v_j}
+        =\frac{c f V_o}{B_{11}}t_j .
+$$
+The common coefficient is nonzero at every positive shift because $c>0$ and $f<0$. Consequently $t_j=T I_{p_j}/(I_{p_1}+I_{p_2})$. The pair of Neumann-to-Dirichlet aliases from the preceding theorem is separated by these disjoint Dirichlet-to-current data. $\square$
+

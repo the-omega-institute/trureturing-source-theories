@@ -1,0 +1,12 @@
+**Theorem 74.6 (Self augmentation of the exceptional fibre).** The full cross curves, two centre self readings at distinct positive shifts, and one leaf self reading at any positive shift determine the entire labelled twin configuration. Within a fixed collapsed component, one leaf self reading is necessary and sufficient; no number of centre self readings identifies its leaf split.
+
+*Proof.* With $D=G/Z_{01}$ from (74.8), direct inversion gives
+$$
+DZ_{00}-F=\frac{z^2+u}{m_0}.
+$$
+Two shifts recover the slope $1/m_0$ and intercept $u/m_0$. The cross invariants $M,J$ give $T=M-m_0$ and $u_0=(J-Tu)/m_0$. Thus $h,S$ are known, and (74.1) gives
+$$
+m_1=\left\{h\left[Z_{11}-\frac{(m_0G/h)^2}{S}\right]\right\}^{-1},\qquad m_2=T-m_1.
+$$
+The bracket is positive. The centre self $S^{-1}$ is independent of the split, proving necessity within a component. No optimal global count is asserted. $\square$
+

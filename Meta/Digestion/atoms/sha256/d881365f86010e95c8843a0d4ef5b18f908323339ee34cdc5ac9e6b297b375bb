@@ -1,0 +1,9 @@
+**Theorem 74.5 (Finite exact acquisition).** In the class where each three-vertex candidate has at most $B$ distinct thermal lengths, cross blocks at any $11^{2B+1}$ distinct positive shifts determine exactly the fibre classified above. This inherited bound is neither an optimality nor a stability assertion.
+
+*Proof.* This is Theorem 71.1 with $n=3$; its zero-count argument is short. For two candidates with $q\le2B$ lengths in their union, put $x_b=e^{-bz}$, $d=\prod_b(1-x_b^2)$, $A=dK$ and $A'=dK'$. Every matrix entry has degree at most two separately in $z$ and each $x_b$. Cramer's rule writes each cross difference as
+$$
+\frac{dN}{\det A\det A'},\qquad
+N=(\operatorname{adj}A)_{ij}\det A'-(\operatorname{adj}A')_{ij}\det A.
+$$
+The separate degrees of $N$ are at most ten. After substitution it is a sum of at most $11^q$ distinct real exponential scales, with polynomial coefficients of degree at most ten. A nonzero sum $\sum_{\lambda}P_\lambda(z)e^{-\lambda z}$ has at most $\sum_\lambda(\deg P_\lambda+1)-1$ distinct zeros on an interval: multiply by one exponential, differentiate one more time than its polynomial degree, and apply induction and repeated Rolle's theorem. The other polynomial coefficients retain their degrees and remain nonzero because their exponential rates differ. Thus $11^{q+1}$ zeros force identity. Positive definiteness excludes denominator zeros. Apply Theorems 74.2–74.3. $\square$
+

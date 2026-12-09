@@ -1,0 +1,17 @@
+## 74. Complete three-vertex cross fibres and a degree-one boundary alias
+
+This section continues §§67–73 at source revision `8c20818deaa895b12abf943b6530a199cd12a163` of `trureturing-source-theories`, using their physical, absolutely calibrated impedance convention. The extraction and two-vertex arguments needed below are recalled explicitly. The classification concerns precisely three labelled core vertices $0,1,2$, with bipartition $\{0\}\mid\{1,2\}$, at least one cable from $0$ to each leaf, and no other edges, loops or observation leads. All masses, grounds, cable counts and cable parameters are unknown. The separate boundary construction below includes unknown observation leads and has a different observation model.
+
+On each cable, conductivity $\kappa_e$, heat capacity density $\mu_e$ and physical length $L_e$ are positive constants. Vertex masses satisfy $m_i>0$ and Robin grounds satisfy $g_i\ge0$. Write
+$$
+a_e=\sqrt{\kappa_e\mu_e},\qquad b_e=L_e\sqrt{\mu_e/\kappa_e},\qquad u_i=g_i/m_i.
+$$
+Aggregate equal-length parallel cables at each pair into $a_{0j}(b)$, and put
+$$
+w_j(b)=\frac{a_{0j}(b)}{m_0m_j},\quad
+F_j(z)=z\sum_b w_j(b)\coth(bz),\quad
+G_j(z)=z\sum_b w_j(b)\operatorname{csch}(bz),\quad
+h_j=z^2+u_j+m_0F_j,\qquad j=1,2.
+$$
+Each $w_j$ is a nonzero, nonnegative function of finite positive-length support; missing coefficients are zero. Data are the two full curves $Z_{01}(z),Z_{02}(z)$ for $z=\sqrt{s}>0$, where inputs are total vertex heat currents and outputs are temperatures, with zero applied current at unused vertices and zero initial state.
+

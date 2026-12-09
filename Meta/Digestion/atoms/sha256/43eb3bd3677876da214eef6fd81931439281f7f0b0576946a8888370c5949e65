@@ -1,0 +1,11 @@
+**Theorem 74.8 (Exact mass-estimation obstruction).** For the two systems of Theorem 74.7, estimation of $(m_{v_1},m_{v_2})$ under squared Euclidean loss, using only the two boundary cross channels, has minimax risk exactly $1/2$. This holds with noiseless full curves or arbitrary adaptive acquisition using parameter-independent observation noise with the same mechanism in both systems. One $p_1$ self sample removes this particular alias in the exact experiment.
+
+*Proof.* Couple private randomization and observation-noise innovations across the two systems. Identical cross response operators give identical observations, and inductively identical subsequent choices and transcript laws, at any budget. The same reasoning applies to causal waveform experiments. The target vectors $a=(1,3)$ and $b=(2,2)$ satisfy $\|a-b\|^2=2$. For any estimate $Y$ with their common transcript law,
+$$
+\frac12\mathbb E\bigl(\|Y-a\|^2+\|Y-b\|^2\bigr)
+=\mathbb E\left\|Y-\frac{a+b}{2}\right\|^2+\frac{\|a-b\|^2}{4}\ge\frac12.
+$$
+The constant midpoint $(3/2,5/2)$ attains this bound in both systems. The self separation follows from (74.11). $\square$
+
+The component counts concern aggregate thermal configurations only: positive effusivity splittings among equal-length parallel cables and individual material gauges are excluded. At fixed $(a,b)$, all physical realizations are $L>0$, $\kappa=aL/b$, $\mu=ab/L$; a known ratio fixes this gauge. The existence of a fixed-base twin interval is the antecedent §69.4; the new classification permits all three masses and all grounds to vary. Known, separated, calibrated leads as in §69.3 are a different inverse problem and may restore uniqueness. The boundary construction uses unknown scaled leads, current input, temperature output, and zero current at unused tips. Equality of its cross inverse entries implies neither equality of partial Dirichlet-to-Neumann maps nor equality of full boundary operators. In particular it transfers no conclusion to the smooth-manifold, fixed-frequency, disjoint Dirichlet/Neumann problem of [Daudé–Kamran–Nicoleau](https://arxiv.org/abs/1701.09056v2). No pairwise stability assertion on an aliased neighborhood, general-tree classification, or formal kernel certification is claimed.
+

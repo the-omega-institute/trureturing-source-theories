@@ -4174,3 +4174,290 @@ For the lower bound choose a pair $d,-d$ before the observations. The difference
 When (73.6) holds and $u<km^2/4$, $B-A\ne0$. Both components in (73.5) then depend on a single scalar of the form $a_2d^2+a_3d^3$, with $a_2a_3\ne0$. On opposite sides of zero its local ranges overlap with equal nonzero data at two distinct $d$ values. These values have different absolute magnitudes, since the cubic term is odd and nonzero. Their masses consequently differ even as unordered pairs, proving the alias claim. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 74. Complete three-vertex cross fibres and a degree-one boundary alias
+
+This section continues §§67–73 at source revision `8c20818deaa895b12abf943b6530a199cd12a163` of `trureturing-source-theories`, using their physical, absolutely calibrated impedance convention. The extraction and two-vertex arguments needed below are recalled explicitly. The classification concerns precisely three labelled core vertices $0,1,2$, with bipartition $\{0\}\mid\{1,2\}$, at least one cable from $0$ to each leaf, and no other edges, loops or observation leads. All masses, grounds, cable counts and cable parameters are unknown. The separate boundary construction below includes unknown observation leads and has a different observation model.
+
+On each cable, conductivity $\kappa_e$, heat capacity density $\mu_e$ and physical length $L_e$ are positive constants. Vertex masses satisfy $m_i>0$ and Robin grounds satisfy $g_i\ge0$. Write
+$$
+a_e=\sqrt{\kappa_e\mu_e},\qquad b_e=L_e\sqrt{\mu_e/\kappa_e},\qquad u_i=g_i/m_i.
+$$
+Aggregate equal-length parallel cables at each pair into $a_{0j}(b)$, and put
+$$
+w_j(b)=\frac{a_{0j}(b)}{m_0m_j},\quad
+F_j(z)=z\sum_b w_j(b)\coth(bz),\quad
+G_j(z)=z\sum_b w_j(b)\operatorname{csch}(bz),\quad
+h_j=z^2+u_j+m_0F_j,\qquad j=1,2.
+$$
+Each $w_j$ is a nonzero, nonnegative function of finite positive-length support; missing coefficients are zero. Data are the two full curves $Z_{01}(z),Z_{02}(z)$ for $z=\sqrt{s}>0$, where inputs are total vertex heat currents and outputs are temperatures, with zero applied current at unused vertices and zero initial state.
+
+**Theorem 74.1 (Physical reduction and recoverable layers).** The physical impedance is $Z=K^{-1}$, where
+$$
+\begin{aligned}
+A_0&=m_0(z^2+u_0+m_1F_1+m_2F_2),\\
+K&=\begin{pmatrix}
+A_0&-m_0m_1G_1&-m_0m_2G_2\\
+-m_0m_1G_1&m_1h_1&0\\
+-m_0m_2G_2&0&m_2h_2
+\end{pmatrix},\\
+S&=A_0-m_0^2\sum_{j=1}^2\frac{m_jG_j^2}{h_j}>0.
+\end{aligned}
+$$
+In particular,
+$$
+Z_{00}=S^{-1},\qquad Z_{0j}=\frac{m_0G_j}{h_jS}>0,\qquad
+Z_{jj}=\frac1{m_jh_j}+\frac{(m_0G_j/h_j)^2}{S}. \tag{74.1}
+$$
+The cross curves determine every length and coefficient $w_j(b)$ and, at every represented length,
+$$
+\begin{aligned}
+\sigma_{01}(b)&=(m_0+m_1)w_1(b)+m_2w_2(b),\\
+\sigma_{02}(b)&=m_1w_1(b)+(m_0+m_2)w_2(b).
+\end{aligned} \tag{74.2}
+$$
+No rational independence of lengths is required.
+
+*Proof.* The interval equation $\kappa v''=z^2\mu v$ has outward conormal block
+$$
+az\begin{pmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{pmatrix}.
+$$
+Its eigenvalues are $az\tanh(bz/2)$ and $az\coth(bz/2)$, both positive. Summing cable blocks and adding $\operatorname{diag}(m_i z^2+g_i)$ proves $K>0$, and block inversion gives (74.1).
+
+Here is the layer extraction of §69.1 with its normalization. Extend $w$ symmetrically by $w_{0j}=w_{j0}=w_j$ and set all other $w_{iv}$ to zero. Let $M=\operatorname{diag}(m_i)$, $U=\operatorname{diag}(u_i)$, $t=z^{-1}$, and
+$$
+r_i(b)=\sum_v m_vw_{iv}(b),\quad R_i=\sum_b r_i(b)\coth(bz),\quad
+W_{ij}=\sum_b w_{ij}(b)\operatorname{csch}(bz).
+$$
+Then $K=M^{1/2}z^2(I+tD+t^2U)M^{1/2}$, with $D_{ii}=R_i$ and $D_{ij}=-\sqrt{m_im_j}W_{ij}$. Bipartiteness gives, across the parts,
+$$
+(z^2Z)_{ij}=tW_{ij}-t^2W_{ij}(R_i+R_j)+O(t^3). \tag{74.3}
+$$
+To separate these coefficients, take the finite union of two candidates' lengths and introduce $x_b=e^{-bz}$. The rational formulas for $\coth$ and $\operatorname{csch}$ make the normalized inverse analytic near $(t,x)=(0,0)$. Group its convergent power series by exponential scale $\lambda=\sum_b n_bb$. These scales are locally finite and each grouped coefficient is analytic in $t$. If the evaluated difference vanishes and a grouped coefficient is nonzero, choose its least scale. After multiplication by $e^{\lambda z}$, all later scales are exponentially small, whereas that coefficient at $t=1/z$ has a nonzero polynomial leading order. This is impossible. The tail estimate follows from absolute convergence on a common polydisc, evaluated at one sufficiently large fixed $z_0$, and the gap to the next scale. Thus every grouped coefficient vanishes, including each of its $t$ coefficients.
+
+In the first layer, the smallest length at which $w_{ij}$ differs has an uncancelled contribution $2\Delta w_{ij}(b)e^{-bz}$; shorter odd-multiple contributions already cancel. Hence all $w_{ij}$ agree. Divide the negative second layer by the positive first layer $W_{ij}$ to recover $R_i+R_j$. In a finite sum of $\coth(bz)$, first subtract its constant limit at infinity and then take the smallest length with a nonzero coefficient. Its term $2e^{-2bz}$ cannot cancel. This recovers all $r_i(b)+r_j(b)$ and gives (74.2). Coincident exponential scales were grouped throughout. $\square$
+
+We shall also use independence of $1$ and the finitely many functions $z\coth(bz)$ at distinct positive lengths. A vanishing linear combination first has zero linear and constant asymptotes. The smallest remaining length then has a nonzero leading term $2cz e^{-2bz}$, a contradiction. In particular, $F_1-F_2$ is constant only if $w_1=w_2$.
+
+**Theorem 74.2 (Uniqueness outside the twin locus).** If $w_1\ne w_2$ or $u_1\ne u_2$, the two cross curves determine the entire labelled aggregate configuration uniquely, including all masses and grounds. This conclusion does not require full rank of the second-layer mass system.
+
+*Proof.* Suppose first $w_1\ne w_2$. From (74.2),
+$$
+\sigma_{01}-\sigma_{02}=m_0(w_1-w_2),\qquad
+E_b=m_1w_1(b)+m_2w_2(b)
+$$
+determine $m_0$ and $E$. The data also give
+$$
+R(z)=\frac{Z_{01}G_2}{Z_{02}G_1}=\frac{h_2}{h_1}.
+$$
+For any second candidate, let $\delta_j=u'_j-u_j$. Equality of $R$ implies $\delta_2h_1-\delta_1h_2=0$. Since $F_j=O(z)$, division by $z^2$ and passage to infinity give $\delta_1=\delta_2=\delta$. Thus
+$$
+\delta\bigl[u_1-u_2+m_0(F_1-F_2)\bigr]=0.
+$$
+Independence forces $\delta=0$. Both $h_j$ are known, and hence so is $S=m_0G_1/(h_1Z_{01})$. Moreover,
+$$
+u_0=\lim_{z\to\infty}\left(\frac{S(z)}{m_0}-z^2-z\sum_b E_b\right). \tag{74.4}
+$$
+Indeed the errors in the $F_j$ asymptotes and the terms $G_j^2/h_j$ decay exponentially up to polynomial factors.
+
+If $w_1,w_2$ are linearly independent, $E$ fixes both leaf masses. Otherwise $w_2=cw_1$ for some $c>0$, $c\ne1$. Then $E$ fixes $T_c=m_1+cm_2$. Put
+$$
+B_j=F_j-\frac{m_0G_j^2}{h_j},\qquad
+V=\frac S{m_0}-z^2-u_0=m_1B_1+m_2B_2.
+$$
+Direct subtraction gives
+$$
+B_1-B_2/c=\frac{m_0G_1^2\bigl((c-1)z^2+cu_1-u_2\bigr)}{h_1h_2}. \tag{74.5}
+$$
+This is nonzero except at possibly one positive shift. At any other shift,
+$$
+m_1=\frac{V-T_cB_2/c}{B_1-B_2/c},\qquad m_2=(T_c-m_1)/c.
+$$
+
+Now suppose $w_1=w_2=w$ but $u_1\ne u_2$, and write $F,G$ for the common functions. Equation (74.2) determines $M=m_0+m_1+m_2$. Comparing another candidate, put $d=m'_0-m_0$ and $\delta_j=u'_j-u_j$. Equality of $h_2/h_1$ gives
+$$
+dF(u_1-u_2)+(\delta_2-\delta_1)(z^2+m_0F)+\delta_2u_1-\delta_1u_2=0.
+$$
+The $z^2$ term gives $\delta_1=\delta_2=\delta$, and the remaining identity gives $dF+\delta=0$. Independence yields $d=\delta=0$. Consequently $T=m_1+m_2=M-m_0$, both $h_j$, and $S$ are known; (74.4), with $E_b=Tw(b)$, fixes $u_0$. Finally,
+$$
+B_1-B_2=\frac{m_0G^2(u_1-u_2)}{h_1h_2}\ne0
+$$
+and, with $B_j,V$ defined as above, $V=m_1B_1+m_2B_2$ together with the known sum $T$ fixes both masses. Recover $a_{0j}(b)=m_0m_jw_j(b)$ and $g_i=m_iu_i$. $\square$
+
+**Theorem 74.3 (Complete exceptional fibre).** The only non-singleton fibres occur on the twin locus
+$$
+w_1=w_2=w,\qquad u_1=u_2=u. \tag{74.6}
+$$
+Collapse the leaves into mass $T=m_1+m_2$ and normalized ground $u$. For each tuple $(m_0,T,u_0,u,w)$ in the resulting two-vertex cross fibre, the complete three-vertex fibre contains exactly the interval
+$$
+\begin{gathered}
+0<t<T,\qquad m_1=t,\quad m_2=T-t,\quad u_1=u_2=u,\\
+a_{01}(b)=m_0tw(b),\quad a_{02}(b)=m_0(T-t)w(b),\\
+g_0=m_0u_0,\quad g_1=tu,\quad g_2=(T-t)u.
+\end{gathered} \tag{74.7}
+$$
+There are at most six such connected components at one represented length, and at most two at two or more distinct lengths. In the latter case the bases are precisely a simultaneous centre/total-leaf swap orbit; there is one component exactly when that orbit is a singleton. The alternatives are detectable: the first layer gives the profiles, and when they agree, $Z_{01}/Z_{02}\equiv1$ holds exactly when $u_1=u_2$.
+
+*Proof.* In (74.6), put $h=z^2+u+m_0F$. Formula (74.1) becomes
+$$
+Z_{01}=Z_{02}=\frac G D,\qquad
+D=(z^2+u_0+TF)(z^2+u+m_0F)-m_0TG^2. \tag{74.8}
+$$
+This is exactly the cross inverse of
+$$
+\begin{pmatrix}m_0(z^2+u_0)+m_0TF&-m_0TG\\-m_0TG&T(z^2+u)+m_0TF\end{pmatrix},
+$$
+whose determinant is $m_0TD$. Conversely every candidate with these data has the same $w$ and ratio one, so is itself twin. Collapse and positive splitting therefore give precisely (74.7).
+
+For completeness the finite collapsed fibre can be solved explicitly, as in §§71.2–71.3. Set
+$$
+\begin{gathered}
+C=F/z,\quad Q=G/z,\quad c=\sum_b w(b),\quad \Theta=C^2-Q^2,\\
+M=m_0+T,\quad X=m_0T,\quad U=u_0+u,\quad J=m_0u_0+Tu,\quad P=u_0u.
+\end{gathered}
+$$
+Then
+$$
+D=z^4+Mz^3C+z^2(U+X\Theta)+JzC+P.
+$$
+Its polynomial asymptote fixes $M,\mathcal L=U+c^2X,J,P$, since $C-c$ and $\Theta-c^2$ decay exponentially. At one length, write $k=w^2$; then $\Theta=k$. Retain exactly the real roots of
+$$
+\Phi(X)=X\bigl((\mathcal L-kX)^2-4P\bigr)-MJ(\mathcal L-kX)+J^2+M^2P=0 \tag{74.9}
+$$
+with $0<X\le M^2/4$, $U=\mathcal L-kX\ge0$, and $U^2\ge4P$. For each, take masses as the roots of $y^2-My+X$ and grounds as the roots of $y^2-Uy+P$, retaining exactly the orders satisfying
+$$
+(m_0-T)(u_0-u)=2J-MU. \tag{74.10}
+$$
+Here $P\ge0$ because the data are physical. These tests give positive masses, nonnegative grounds, and exactly the prescribed invariants. Equation (74.9) is equivalent to the square of (74.10), using the two discriminants. Each root contributes one simultaneous swap orbit of size at most two, including repeated-discriminant cases. The cubic has leading coefficient $k^2>0$, proving the six-base bound.
+
+At multiple lengths, for $b\ne d$,
+$$
+\coth(bz)\coth(dz)-\operatorname{csch}(bz)\operatorname{csch}(dz)-1
+=\frac{\cosh((b-d)z)-1}{\sinh(bz)\sinh(dz)}>0.
+$$
+Equal-length terms vanish, so $\Theta>c^2$. Thus
+$$
+X=\frac{D-z^4-Mz^3C-\mathcal Lz^2-JzC-P}{z^2(\Theta-c^2)}
+$$
+is determined at any positive shift. Recover $U=\mathcal L-c^2X$ and use the same quadratics and alignment identity. Exactly one swap orbit remains. Finally projection to the finite set of collapsed tuples separates the intervals (74.7); each interval is connected and is therefore exactly one connected component. $\square$
+
+**Theorem 74.4 (Sharp six and two components with positive grounds).** Both component bounds in Theorem 74.3 are attained with strictly positive masses, grounds, conductivities and densities, even with known material ratio $\mu/\kappa=1$.
+
+*Proof.* For six components take one length $b=1$, $w=1$, and
+$$
+M=3,\qquad \mathcal L=\frac{611}{204},\qquad J=1,\qquad P=\frac{101}{20808}.
+$$
+The cubic factors exactly as
+$$
+\Phi(X)=\frac{(X-2)(68X-129)(204X-427)}{13872}.
+$$
+For $X\in\{2,129/68,427/204\}$ put
+$$
+U=\mathcal L-X,\quad d=\sqrt{M^2-4X},\quad e=\frac{2J-MU}{d},\qquad
+(m_0,T)=\left(\frac{M+d}{2},\frac{M-d}{2}\right),\quad
+(u_0,u)=\left(\frac{U+e}{2},\frac{U-e}{2}\right).
+$$
+The respective values are
+$$
+U=\frac{203}{204},\frac{56}{51},\frac{46}{51};\qquad
+M^2-4X=1,\frac{24}{17},\frac{32}{51};\qquad
+U^2-4P=\frac{4489}{4624},\frac{121}{102},\frac{27}{34}.
+$$
+In each case $(M^2-4X)(U^2-4P)=(2J-MU)^2$. Hence $e^2=U^2-4P<U^2$, so both normalized grounds are positive. Include each simultaneous swap. The distinct products $X$ and nonzero mass discriminants give six distinct bases, hence six full intervals (74.7). Realize each edge by $L=1$ and $\kappa=\mu=m_0m_j$.
+
+For two components take $w(1)=w(2)=1$ and collapsed tuples
+$$
+(m_0,T,u_0,u)=(1,4,2,3),\qquad (4,1,3,2).
+$$
+They are distinct swaps and, by Theorem 74.3, exhaust the bases. Split each $T$ positively. At each pair use cables with $L=1,2$ and $\kappa=\mu=m_0m_j$. All parameters and grounds are positive. Multiple lengths remove additional collapsed aliases, but not the twin split. $\square$
+
+**Theorem 74.5 (Finite exact acquisition).** In the class where each three-vertex candidate has at most $B$ distinct thermal lengths, cross blocks at any $11^{2B+1}$ distinct positive shifts determine exactly the fibre classified above. This inherited bound is neither an optimality nor a stability assertion.
+
+*Proof.* This is Theorem 71.1 with $n=3$; its zero-count argument is short. For two candidates with $q\le2B$ lengths in their union, put $x_b=e^{-bz}$, $d=\prod_b(1-x_b^2)$, $A=dK$ and $A'=dK'$. Every matrix entry has degree at most two separately in $z$ and each $x_b$. Cramer's rule writes each cross difference as
+$$
+\frac{dN}{\det A\det A'},\qquad
+N=(\operatorname{adj}A)_{ij}\det A'-(\operatorname{adj}A')_{ij}\det A.
+$$
+The separate degrees of $N$ are at most ten. After substitution it is a sum of at most $11^q$ distinct real exponential scales, with polynomial coefficients of degree at most ten. A nonzero sum $\sum_{\lambda}P_\lambda(z)e^{-\lambda z}$ has at most $\sum_\lambda(\deg P_\lambda+1)-1$ distinct zeros on an interval: multiply by one exponential, differentiate one more time than its polynomial degree, and apply induction and repeated Rolle's theorem. The other polynomial coefficients retain their degrees and remain nonzero because their exponential rates differ. Thus $11^{q+1}$ zeros force identity. Positive definiteness excludes denominator zeros. Apply Theorems 74.2–74.3. $\square$
+
+**Theorem 74.6 (Self augmentation of the exceptional fibre).** The full cross curves, two centre self readings at distinct positive shifts, and one leaf self reading at any positive shift determine the entire labelled twin configuration. Within a fixed collapsed component, one leaf self reading is necessary and sufficient; no number of centre self readings identifies its leaf split.
+
+*Proof.* With $D=G/Z_{01}$ from (74.8), direct inversion gives
+$$
+DZ_{00}-F=\frac{z^2+u}{m_0}.
+$$
+Two shifts recover the slope $1/m_0$ and intercept $u/m_0$. The cross invariants $M,J$ give $T=M-m_0$ and $u_0=(J-Tu)/m_0$. Thus $h,S$ are known, and (74.1) gives
+$$
+m_1=\left\{h\left[Z_{11}-\frac{(m_0G/h)^2}{S}\right]\right\}^{-1},\qquad m_2=T-m_1.
+$$
+The bracket is positive. The centre self $S^{-1}$ is independent of the split, proving necessity within a component. No optimal global count is asserted. $\square$
+
+**Theorem 74.7 (An exact degree-one boundary alias).** There are two positive heat-cable systems on the same labelled metric tree with exactly three degree-one tips, identical edge lengths, known common ratio $\mu/\kappa=1$, positive vertex masses and grounds, and common total heat capacity $47/3$, whose complete cross impedances from one tip to the other two coincide. Their unordered leaf core mass pairs differ. Equality holds at all positive Laplace shifts and heat ages, and for all locally integrable causal current inputs at the source tip. A parallel-core-edge version has two represented core lengths and common total capacity $71/3$. In either version one receiving-tip self reading separates the displayed pair at every positive shift.
+
+*Proof.* Start with centre $o$ and leaves $v_1,v_2$; attach a tip $p_i$ to each core vertex $i$. Set the mass and ground at both $o,p_o$ equal to one, and
+$$
+(t_1,t_2)=(1,3)\text{ in system I},\qquad (t_1,t_2)=(2,2)\text{ in system II},\qquad
+m_{v_j}=g_{v_j}=m_{p_j}=g_{p_j}=t_j.
+$$
+The edge $o v_j$ has $L=1$ and $\kappa=\mu=t_j$. All tip leads have length $\beta=1/3$; their $\kappa=\mu$ equal one on $op_o$ and $t_j$ on $v_jp_j$. These tips are precisely the degree-one vertices. For the two-core-length version add, at each pair $ov_j$, an edge with $L=2$ and $\kappa=\mu=t_j$. That version has cycles and is not asserted to be a tree.
+
+Put $T=t_1+t_2=4$ and
+$$
+F=z\coth z,\quad G=z\operatorname{csch}z,\quad
+\ell=z\coth(\beta z),\quad c=z\operatorname{csch}(\beta z),\quad f=-G,
+$$
+replacing $F,G$ by $z(\coth z+\coth(2z)),z(\operatorname{csch}z+\operatorname{csch}(2z))$ in the second version. In the order $(o,p_o),(v_1,p_1),(v_2,p_2)$, the centre block and unscaled leaf block are
+$$
+C=\begin{pmatrix}z^2+1+TF+\ell&-c\\-c&z^2+1+\ell\end{pmatrix},\qquad
+B=\begin{pmatrix}z^2+1+F+\ell&-c\\-c&z^2+1+\ell\end{pmatrix}.
+$$
+The leaf blocks are $t_jB$, and the centre/leaf blocks are $t_jf ee^{\mathsf T}$ with $e=(1,0)^{\mathsf T}$. These are the exact interval conormal matrices, so the full matrix is positive definite. Write $B^{-1}=(b_{kl})$ and
+$$
+A=C-Tf^2b_{11}ee^{\mathsf T}>0.
+$$
+Unit current at $p_o$, with zero current elsewhere, gives
+$$
+x=\binom{V_o}{V_{p_o}}=A^{-1}\binom{0}{1},\qquad
+\binom{V_{v_j}}{V_{p_j}}=-fB^{-1}eV_o.
+$$
+The factor $t_j$ cancels in each branch, and the centre depends on the split only through $T$. In particular,
+$$
+Z_{p_op_j}=-fb_{21}(A^{-1})_{12},\qquad
+Z_{p_jp_j}=\frac{b_{22}}{t_j}+f^2b_{12}^2(A^{-1})_{11}. \tag{74.11}
+$$
+The cross entries are identical for both systems. Since $b_{22}>0$, their $p_1$ self difference, system I minus system II, is $b_{22}/2>0$. Thus their full boundary matrices do differ.
+
+The vertex capacities sum to $2+2T=10$, the core cable capacities to $T=4$ (or $3T=12$), and the lead capacities to $\beta(1+T)=5/3$. This proves the stated totals. The pairs $(1,3)$ and $(2,2)$ remain distinct after receiver interchange.
+
+For the time statement, use the heat Hilbert norm and energy
+$$
+\|v\|_H^2=\sum_e\int_e\mu_e|v_e|^2+\sum_i m_i|v_i|^2,\qquad
+\mathfrak a(v,v)=\sum_e\int_e\kappa_e|v'_e|^2+\sum_i g_i|v_i|^2
+$$
+on continuous edgewise $H^1$ functions. Trace continuity makes this a densely defined closed nonnegative form, with compact embedding on the finite compact graph. Let $A_H$ be its self-adjoint generator. The current injection map $J_B$ into the boundary atoms is bounded: current $I_i$ gives atom coordinate $I_i/m_i$, and $J_B^*$ reads temperature. Hence the continuous bounded impulse kernel is $J_B^*e^{-tA_H}J_B$, whose Laplace transform is the boundary block of $K(\sqrt{s})^{-1}$. Equality in (74.11) for all $s>0$ and Laplace uniqueness imply equality of the cross kernels for every $t>0$. Convolution gives the causal waveform assertion with zero currents at receiving tips; reciprocity gives the reversed orientation as well. $\square$
+
+**Theorem 74.8 (Exact mass-estimation obstruction).** For the two systems of Theorem 74.7, estimation of $(m_{v_1},m_{v_2})$ under squared Euclidean loss, using only the two boundary cross channels, has minimax risk exactly $1/2$. This holds with noiseless full curves or arbitrary adaptive acquisition using parameter-independent observation noise with the same mechanism in both systems. One $p_1$ self sample removes this particular alias in the exact experiment.
+
+*Proof.* Couple private randomization and observation-noise innovations across the two systems. Identical cross response operators give identical observations, and inductively identical subsequent choices and transcript laws, at any budget. The same reasoning applies to causal waveform experiments. The target vectors $a=(1,3)$ and $b=(2,2)$ satisfy $\|a-b\|^2=2$. For any estimate $Y$ with their common transcript law,
+$$
+\frac12\mathbb E\bigl(\|Y-a\|^2+\|Y-b\|^2\bigr)
+=\mathbb E\left\|Y-\frac{a+b}{2}\right\|^2+\frac{\|a-b\|^2}{4}\ge\frac12.
+$$
+The constant midpoint $(3/2,5/2)$ attains this bound in both systems. The self separation follows from (74.11). $\square$
+
+The component counts concern aggregate thermal configurations only: positive effusivity splittings among equal-length parallel cables and individual material gauges are excluded. At fixed $(a,b)$, all physical realizations are $L>0$, $\kappa=aL/b$, $\mu=ab/L$; a known ratio fixes this gauge. The existence of a fixed-base twin interval is the antecedent §69.4; the new classification permits all three masses and all grounds to vary. Known, separated, calibrated leads as in §69.3 are a different inverse problem and may restore uniqueness. The boundary construction uses unknown scaled leads, current input, temperature output, and zero current at unused tips. Equality of its cross inverse entries implies neither equality of partial Dirichlet-to-Neumann maps nor equality of full boundary operators. In particular it transfers no conclusion to the smooth-manifold, fixed-frequency, disjoint Dirichlet/Neumann problem of [Daudé–Kamran–Nicoleau](https://arxiv.org/abs/1701.09056v2). No pairwise stability assertion on an aliased neighborhood, general-tree classification, or formal kernel certification is claimed.
+
+**Corollary 74.9 (Disjoint Dirichlet-to-current data separate the scaled branches).** In the degree-one example of this section impose unit temperature at the input tip $p_o$ and zero temperature at the two output tips $p_1,p_2$. At each positive shift the vector of applied currents at the two output tips determines the split of the known total branch scale $T$.
+
+*Proof.* Use the centre block $C$, common leaf block $B$, coupling $f$, and lead coefficient $c$ in the boundary construction above. The two leaf interior equations give $V_{v_j}=-f V_o/B_{11}$ because the positive factor $t_j$ cancels. The centre interior equation then gives
+$$
+ V_o=\frac{c}{C_{11}-T f^2/B_{11}}>0.
+$$
+The denominator is positive by the Schur complement of the positive definite matrix restricted to the three interior vertices. Each output current is
+$$
+ I_{p_j}=-t_j c V_{v_j}
+        =\frac{c f V_o}{B_{11}}t_j .
+$$
+The common coefficient is nonzero at every positive shift because $c>0$ and $f<0$. Consequently $t_j=T I_{p_j}/(I_{p_1}+I_{p_2})$. The pair of Neumann-to-Dirichlet aliases from the preceding theorem is separated by these disjoint Dirichlet-to-current data. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,44 @@
+**Theorem 74.7 (An exact degree-one boundary alias).** There are two positive heat-cable systems on the same labelled metric tree with exactly three degree-one tips, identical edge lengths, known common ratio $\mu/\kappa=1$, positive vertex masses and grounds, and common total heat capacity $47/3$, whose complete cross impedances from one tip to the other two coincide. Their unordered leaf core mass pairs differ. Equality holds at all positive Laplace shifts and heat ages, and for all locally integrable causal current inputs at the source tip. A parallel-core-edge version has two represented core lengths and common total capacity $71/3$. In either version one receiving-tip self reading separates the displayed pair at every positive shift.
+
+*Proof.* Start with centre $o$ and leaves $v_1,v_2$; attach a tip $p_i$ to each core vertex $i$. Set the mass and ground at both $o,p_o$ equal to one, and
+$$
+(t_1,t_2)=(1,3)\text{ in system I},\qquad (t_1,t_2)=(2,2)\text{ in system II},\qquad
+m_{v_j}=g_{v_j}=m_{p_j}=g_{p_j}=t_j.
+$$
+The edge $o v_j$ has $L=1$ and $\kappa=\mu=t_j$. All tip leads have length $\beta=1/3$; their $\kappa=\mu$ equal one on $op_o$ and $t_j$ on $v_jp_j$. These tips are precisely the degree-one vertices. For the two-core-length version add, at each pair $ov_j$, an edge with $L=2$ and $\kappa=\mu=t_j$. That version has cycles and is not asserted to be a tree.
+
+Put $T=t_1+t_2=4$ and
+$$
+F=z\coth z,\quad G=z\operatorname{csch}z,\quad
+\ell=z\coth(\beta z),\quad c=z\operatorname{csch}(\beta z),\quad f=-G,
+$$
+replacing $F,G$ by $z(\coth z+\coth(2z)),z(\operatorname{csch}z+\operatorname{csch}(2z))$ in the second version. In the order $(o,p_o),(v_1,p_1),(v_2,p_2)$, the centre block and unscaled leaf block are
+$$
+C=\begin{pmatrix}z^2+1+TF+\ell&-c\\-c&z^2+1+\ell\end{pmatrix},\qquad
+B=\begin{pmatrix}z^2+1+F+\ell&-c\\-c&z^2+1+\ell\end{pmatrix}.
+$$
+The leaf blocks are $t_jB$, and the centre/leaf blocks are $t_jf ee^{\mathsf T}$ with $e=(1,0)^{\mathsf T}$. These are the exact interval conormal matrices, so the full matrix is positive definite. Write $B^{-1}=(b_{kl})$ and
+$$
+A=C-Tf^2b_{11}ee^{\mathsf T}>0.
+$$
+Unit current at $p_o$, with zero current elsewhere, gives
+$$
+x=\binom{V_o}{V_{p_o}}=A^{-1}\binom{0}{1},\qquad
+\binom{V_{v_j}}{V_{p_j}}=-fB^{-1}eV_o.
+$$
+The factor $t_j$ cancels in each branch, and the centre depends on the split only through $T$. In particular,
+$$
+Z_{p_op_j}=-fb_{21}(A^{-1})_{12},\qquad
+Z_{p_jp_j}=\frac{b_{22}}{t_j}+f^2b_{12}^2(A^{-1})_{11}. \tag{74.11}
+$$
+The cross entries are identical for both systems. Since $b_{22}>0$, their $p_1$ self difference, system I minus system II, is $b_{22}/2>0$. Thus their full boundary matrices do differ.
+
+The vertex capacities sum to $2+2T=10$, the core cable capacities to $T=4$ (or $3T=12$), and the lead capacities to $\beta(1+T)=5/3$. This proves the stated totals. The pairs $(1,3)$ and $(2,2)$ remain distinct after receiver interchange.
+
+For the time statement, use the heat Hilbert norm and energy
+$$
+\|v\|_H^2=\sum_e\int_e\mu_e|v_e|^2+\sum_i m_i|v_i|^2,\qquad
+\mathfrak a(v,v)=\sum_e\int_e\kappa_e|v'_e|^2+\sum_i g_i|v_i|^2
+$$
+on continuous edgewise $H^1$ functions. Trace continuity makes this a densely defined closed nonnegative form, with compact embedding on the finite compact graph. Let $A_H$ be its self-adjoint generator. The current injection map $J_B$ into the boundary atoms is bounded: current $I_i$ gives atom coordinate $I_i/m_i$, and $J_B^*$ reads temperature. Hence the continuous bounded impulse kernel is $J_B^*e^{-tA_H}J_B$, whose Laplace transform is the boundary block of $K(\sqrt{s})^{-1}$. Equality in (74.11) for all $s>0$ and Laplace uniqueness imply equality of the cross kernels for every $t>0$. Convolution gives the causal waveform assertion with zero currents at receiving tips; reciprocity gives the reversed orientation as well. $\square$
+
