@@ -1942,3 +1942,43 @@ $$
 *Proof.* Run the protocol at $p^*=(1,1,4)$ and freeze the three ratios it chooses there. Restrict the model to the physical level set of the first two frozen readings equal to their values at $p^*$. On this set the same first two ratios and readings occur and the protocol chooses the same third ratio. Use the two-age transformation to make the first two readings into domain coordinates. Their leading Jacobian rows are the first two rows in Theorem 70.1. For the third reading, subtract the unique bounded combination of the first two normalized readings matching the profiles $k=0,1$. Divide the residual by its coefficient on profile $k=2$, which has order $T^2$ by the separated Vandermonde limit. Remove the remaining common centre coefficients by a bounded row operation. On the pinned level set, this transformed third coordinate differs from the third physical reading by an invertible affine change. The resulting three-coordinate map converges in $C^2$ to the same coefficient map as before. The convergence and the coordinate chart in the fold proof are uniform over the compact separated triples. Holding the first two coordinates at their values at $p^*$, the third coordinate has a strict interior maximum with equal-value points on either side. These points produce the same three readings and all the same causal query times. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 71. Complete cancellation of the first heat return
+
+**Theorem 71.1 (An exact first-return alias with distinct centre curves).** In the physical star of Theorem 69.1 take common unit thermal lengths, relaxation coefficients $(b_1,b_2,b_3)=(5,6,7)$, and weights $(w_1,w_2,w_3)=(1/2,2/3,1/2)$. For example take length-one edges with $c_i=\rho_i=w_i/b_i$, leaf masses $m_i=w_i/b_i^2$, centre mass one and centre ground one. Let the two leaf vectors of ground divided by mass be $p^+=(4,8,10)$ and $p^-=(6,5,12)$. They have different complete one-port curves, yet the two first-return expansions agree to every algebraic order. In terms of the actual instantaneous kernels, as $t\downarrow0$,
+$$
+K_+(t;o,o)-K_-(t;o,o)\sim
+  \frac{96}{\sqrt{2\pi}}(t/2)^{13/2}e^{-4/t}.
+$$
+For cumulative heat the equivalent is $96(t/2)^{17/2}e^{-4/t}/\sqrt{2\pi}$.
+
+*Proof.* Write $Z_\pm$ for the centre resolvents. Put
+$$
+H(z,Y)=\sum_i w_i\left[
+\frac1{z^2+b_iY+p_i^+}-\frac1{z^2+b_iY+p_i^-}
+\right].
+$$
+At $Y=z$, the three summands factor over the positive roots $1,\dots,5$ with respective four-element denominator sets $\{1,2,3,4\}$, $\{1,2,4,5\}$ and $\{2,3,4,5\}$ in factors $z+j$. Their numerators are $1,-2,1$. With common denominator $\prod_{j=1}^5(z+j)$ the numerator is $(z+5)-2(z+3)+(z+1)=0$. Thus $H(z,z)$ vanishes identically. Since the physical first-return coefficients in the centre resolvent are obtained by replacing $\coth z$ by one in the leaf sum, its full algebraic series agrees. More explicitly, the exact identity in §69 gives
+$$
+Z_+-Z_-=Z_+Z_-z^2\operatorname{csch}^2 z\,H(z,z\coth z).
+$$
+The derivative $\partial_Y H(z,z)$, for large $z$ on the contours of §66, has expansion
+$$
+\sum_{i=1}^3 c_i'\big[-2b_i z^{-6}+6 b_i^2 z^{-7}+O(|z|^{-8})\big]
+     =12z^{-7}+O(|z|^{-8}),\qquad c'=(1,-2,1).
+$$
+This is obtained by differentiating each two-factor denominator, and uses $\sum c_i'b_i=0$ and $\sum c_i'b_i^2=2$. The second $Y$ derivative is uniformly $O(|z|^{-8})$ on the segment between $z$ and $z\coth z$. Since $z\coth z-z=2z e^{-2z}(1+O(e^{-2\operatorname{Re}z}))$, substitution gives $H(z,z\coth z)=24z^{-6}e^{-2z}+O(|z|^{-7}e^{-2\operatorname{Re}z})$. Use $Z_+Z_-=z^{-4}(1+O(|z|^{-1}))$ and $z^2\operatorname{csch}^2z=4z^2e^{-2z}(1+O(e^{-2\operatorname{Re}z}))$. Thus the actual resolvent difference is
+$$
+96\,s^{-4}e^{-4\sqrt{s}}+O(|s|^{-9/2}e^{-4\operatorname{Re}\sqrt{s}}).
+$$
+The large positive-shift estimates are uniform in the right half-plane for large $|s|$. The saddle in §66 with distance two inverts the leading term and bounds the remainder by $O(t)$ relative to its equivalent, just as in the weighted estimate of Theorem 70.1. An extra division by $s$ gives the cumulative case. All coefficients and masses are positive in the physical model. The nonzero equivalent proves that the full curves differ, in agreement with distinct $b_i$ in Theorem 69.1. $\square$
+
+**Corollary 71.2 (The statistical cost of the next return).** For the two models of Theorem 71.1 suppose one has $N$ queries at ages in $(0,T]$ with independent real Gaussian noises of standard deviation $\delta>0$. The ages may be chosen using earlier responses and private randomness. The smallest possible equal-prior error equals $\mathsf\Phi(-\sqrt{N}\,M_T/(2\delta))$, where $\mathsf\Phi$ is the standard normal distribution function and $M_T$ is the supremum of the absolute difference of the noiseless means in this age interval. In either observation convention $M_T$ is asymptotic to the corresponding equivalent in Theorem 71.1 evaluated at $T$.
+
+*Proof.* Let $\mu_+(t),\mu_-(t)$ be the known pair and write $m(t)$ and $d(t)$ for their midpoint and signed difference. The absolute difference extends continuously to zero at age zero and is nonzero for sufficiently small positive ages, so its maximum is attained at some $t_*\in(0,T]$. An independent observation $Z$ at that age can simulate a query at any age $t$ by returning
+$$
+m(t)+\frac{d(t)}{d(t_*)}\big(Z-m(t_*)\big)
+    +\sqrt{1-\big(d(t)/d(t_*)\big)^2}\,\delta W,
+$$
+with an independent standard normal $W$. Under each label this has the correct mean and variance. Apply the same transformation to each fresh $Z$ in order, conditioning on the past simulated responses and the private seed. The resulting entire transcript has the required law under both labels. Thus the fixed repeated age weakly dominates every causal policy, and its equal-prior error has the stated standard Gaussian formula. Finally, for either equivalent $C t^a e^{-4/t}$ from Theorem 71.1 the comparison is uniform for all $0<t\le T$ as $T\downarrow0$ by the definition of asymptotic equivalence. That function is increasing, giving the claim about $M_T$. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,9 @@
+**Corollary 71.2 (The statistical cost of the next return).** For the two models of Theorem 71.1 suppose one has $N$ queries at ages in $(0,T]$ with independent real Gaussian noises of standard deviation $\delta>0$. The ages may be chosen using earlier responses and private randomness. The smallest possible equal-prior error equals $\mathsf\Phi(-\sqrt{N}\,M_T/(2\delta))$, where $\mathsf\Phi$ is the standard normal distribution function and $M_T$ is the supremum of the absolute difference of the noiseless means in this age interval. In either observation convention $M_T$ is asymptotic to the corresponding equivalent in Theorem 71.1 evaluated at $T$.
+
+*Proof.* Let $\mu_+(t),\mu_-(t)$ be the known pair and write $m(t)$ and $d(t)$ for their midpoint and signed difference. The absolute difference extends continuously to zero at age zero and is nonzero for sufficiently small positive ages, so its maximum is attained at some $t_*\in(0,T]$. An independent observation $Z$ at that age can simulate a query at any age $t$ by returning
+$$
+m(t)+\frac{d(t)}{d(t_*)}\big(Z-m(t_*)\big)
+    +\sqrt{1-\big(d(t)/d(t_*)\big)^2}\,\delta W,
+$$
+with an independent standard normal $W$. Under each label this has the correct mean and variance. Apply the same transformation to each fresh $Z$ in order, conditioning on the past simulated responses and the private seed. The resulting entire transcript has the required law under both labels. Thus the fixed repeated age weakly dominates every causal policy, and its equal-prior error has the stated standard Gaussian formula. Finally, for either equivalent $C t^a e^{-4/t}$ from Theorem 71.1 the comparison is uniform for all $0<t\le T$ as $T\downarrow0$ by the definition of asymptotic equivalence. That function is increasing, giving the claim about $M_T$. $\square$
+
