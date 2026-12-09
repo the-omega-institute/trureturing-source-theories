@@ -1,0 +1,4 @@
+# Ordinary Petz marginal noise and boundary testing, continuation XVII
+
+This volume continues the actual finite-dimensional ordinary Petz problem from [§§1025–1027](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md#1025-schur-complement-variance-and-the-entropy-removed-by-flag-grouping). It uses natural logarithms and full trace norms. The proofs are repository-derived ordinary mathematics. Codex derived the physical construction and collective consequence. The numerical replay uses the actual marginal pair and is supplementary.
+
