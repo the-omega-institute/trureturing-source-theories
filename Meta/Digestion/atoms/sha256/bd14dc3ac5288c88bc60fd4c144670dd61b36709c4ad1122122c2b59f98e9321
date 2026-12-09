@@ -1,0 +1,14 @@
+**Corollary 1059.2 (Three labels exceed every binary restriction).**
+For $m=3$ and $N\delta\to\lambda>0$ the above family has limiting
+error $1-\sqrt{(1+2b)/3}$, where $b=e^{-3\lambda/4}$. Every
+two-label restriction has limiting error
+$1-\sqrt{(1+b)/2}$, which is strictly smaller. Its common
+optimal center uses the full three-label mixture of amplitudes.
+
+*Proof.* The product Gram matrix is equilateral. The same
+classical amplitude argument for two of the labels gives
+the binary value. The difference between the squared
+optimal worst-label fidelities is $(1-b)/6>0$.
+Each center is the square of the corresponding normalized
+amplitude average. $\square$
+
