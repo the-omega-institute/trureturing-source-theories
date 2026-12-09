@@ -1,0 +1,8 @@
+**Corollary 65.3 (Attained cross-only minimax floor).**
+For the pair in Proposition 65.2, cross-only causal protocols with common observation noise have identical transcript laws, even for arbitrary observation budgets and full noiseless cross curves. Exact minimax squared error for the ground-count estimate is $1/4$, and for the ground vector it is $37/2$. For the grounded steady-flux nullity it is $1/4$.
+
+**Proof.**
+The two typed waveform responses coincide because their calibrated cross kernels coincide. Shared private randomness and observation-noise innovations therefore couple the entire causal transcript, since each next probe depends on the same recorded data. The two ground counts are three and two. For the steady-flux space, the tipped graph has $11$ edges and $10$ vertices and the extended incidence matrix adds one column at each positive ground. The connected edge incidence has rank nine and any ground column raises it to ten. Its kernel dimension is $11+k-10=1+k$, for ground count $k$, hence four and three. Under identical laws, squared-error risk for two possible target vectors is at least one quarter of their squared separation by the parallelogram identity, and the midpoint attains it. The ground-vector squared separation is $74$. $\square$
+
+The cable form is the distributed positive heat model of this volume. The same exact matrices connect its off-diagonal boundary data to the ground counts and the steady-flux sector. The source comparisons for smooth manifolds with disjoint patches use different geometric hypotheses. [Daudé–Kamran–Nicoleau, arXiv:1701.09056v2](https://arxiv.org/abs/1701.09056v2) · [Daudé–Enciso–Helffer–Kamran–Nicoleau, arXiv:2606.29233v2](https://arxiv.org/abs/2606.29233v2)
+

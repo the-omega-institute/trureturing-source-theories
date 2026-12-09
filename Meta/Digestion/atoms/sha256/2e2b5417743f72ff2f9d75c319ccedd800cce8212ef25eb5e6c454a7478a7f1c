@@ -1,0 +1,4 @@
+## 65. Exact ground exchange in complete bipartite cross data
+
+Let a connected labelled bipartite graph have vertex parts $\mathsf P,\mathsf Q$ and conductance block $C$. Each actual edge is a unit interval with conductivity $c_e>0$ and heat capacity density $\tau c_e$ for a common known $\tau>0$. Set the known vertex heat capacities to $M=\operatorname{diag}(m_i)>0$ and let $G=\operatorname{diag}(g_i)\succeq0$ be the unknown Robin grounds. Put $D=\operatorname{diag}(\sum_j c_{ij})$ and $T=\left(\begin{smallmatrix}0&C\\C^{\mathsf T}&0\end{smallmatrix}\right)$. Apply currents at one part and observe temperatures at the other with zero current on unused vertices.
+

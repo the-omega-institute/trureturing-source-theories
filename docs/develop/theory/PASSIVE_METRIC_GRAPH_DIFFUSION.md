@@ -3542,3 +3542,41 @@ The estimates and causal simulation above establish the stated
 continuum and policy quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 65. Exact ground exchange in complete bipartite cross data
+
+Let a connected labelled bipartite graph have vertex parts $\mathsf P,\mathsf Q$ and conductance block $C$. Each actual edge is a unit interval with conductivity $c_e>0$ and heat capacity density $\tau c_e$ for a common known $\tau>0$. Set the known vertex heat capacities to $M=\operatorname{diag}(m_i)>0$ and let $G=\operatorname{diag}(g_i)\succeq0$ be the unknown Robin grounds. Put $D=\operatorname{diag}(\sum_j c_{ij})$ and $T=\left(\begin{smallmatrix}0&C\\C^{\mathsf T}&0\end{smallmatrix}\right)$. Apply currents at one part and observe temperatures at the other with zero current on unused vertices.
+
+**Theorem 65.1 (Classification of all-frequency cross fibres).**
+The full calibrated cross impedance at positive shifts determines $C$. At fixed $C$ it determines $G$ except for exchanges of two distinct nonnegative normalized ground levels $a,b$ that are constant on the two parts, respectively. At fixed conductance and capacity, an exchange fibre exists exactly when $D=rM$ for some $r>0$. On the exchange fibre a calibrated diagonal measurement at any single vertex and any single positive shift separates the two profiles.
+
+**Proof.**
+The quadratic form on continuous edgewise $H^1$ functions is $\sum_e c_e\int|u_e'|^2+\sum_i g_i|u_i|^2$, in the heat norm given by the edge densities and vertex atoms. The domain is dense by interior approximations and narrow ramps at vertices. Trace continuity makes the form closed, and the embedding is compact. Its contraction under truncation gives positivity and passivity. With $z=\sqrt{\tau s}$, solving the positive-shift equation on each edge gives the conormal matrix $c_e\left(\begin{smallmatrix}\alpha&-\beta\\-\beta&\alpha\end{smallmatrix}\right)$ for $\alpha=z\coth z$ and $\beta=z\operatorname{csch}z$. Vertex balance therefore gives the exact resolvent on current and temperature ports,
+$$
+ R_g(s)=[sM+\alpha D+G-\beta T]^{-1}.
+$$
+Normalize by $M^{1/2}$ on both sides. Set $W=M_{\mathsf P}^{-1/2} C M_{\mathsf Q}^{-1/2}$ and $x_i=s+\alpha d_i/m_i+g_i/m_i$. On the cross block the leading term of the convergent Neumann series is $\beta W_{ij}/(x_ix_j)$, and the tail is $O(\beta^3s^{-4})$ as $s\to\infty$. Even-length terms vanish by bipartiteness. Thus $s^2/\beta$ times the normalized cross block converges to $W$, fixing $C$ and every degree $d_i$.
+
+For two grounds giving identical data, let $r_i=d_i/m_i$, $u_i=g_i/m_i$, and $v_i=(g_i'-g_i)/m_i$. On each actual edge the same expansion gives $x_i'x_j'-x_ix_j=O(\beta^2)$. Its exact expression is
+$$
+ s(v_i+v_j)+\alpha(r_iv_j+r_jv_i)+u_iv_j+u_jv_i+v_iv_j .
+$$
+First division by $s$ gives $v_i=-v_j$, so connectedness makes $v_i=\xi$ on $\mathsf P$ and $v_j=-\xi$ on $\mathsf Q$. If $\xi\ne0$, division by $\alpha$ gives $r_i=r_j$, hence $D=rM$. The constant term then gives $u_j-u_i=\xi$ on every edge. Connectedness gives the two constant levels and their exchange.
+
+Conversely set $h=s+r\alpha$ when the two levels are constant. The normalized cross inverse is $\beta Z^{-1}W$ with $Z=(h+a)(h+b)I-\beta^2WW^{\mathsf T}$, so exchanging $a,b$ preserves it. Positive definiteness follows from the resolvent form at $s>0$. The normalized self-block difference on $\mathsf P$ is $(b-a)Z^{-1}$, with the corresponding opposite-sign expression on $\mathsf Q$. Every inverse diagonal is strictly positive. Restoring the known capacity scaling gives the single-reading assertion. $\square$
+
+**Proposition 65.2 (The same rank-two fixture at physical boundary tips).**
+Take $C=\left(\begin{smallmatrix}1&1&1\\1&2&3\end{smallmatrix}\right)$, $M=\operatorname{diag}(3,6,2,3,4)$ and $g_+=(0,0,2,3,4)$, $g_-=(3,6,0,0,0)$. Attach one unit lead of conductivity $m_i$ from each core vertex to a named tip of capacity $m_i$, preserving the core capacity and ground and keeping all tip grounds zero. These two compact metric graphs have equal full cross heat, impedance and Dirichlet-to-Neumann data on the two sets of degree-one tips. The cross impedance has rank two at every positive shift. Either boundary experiment separates the pair with one self-entry at any chosen positive shift.
+
+**Proof.**
+Here $D=M$ and $WW^{\mathsf T}$ is similar to $M_{\mathsf P}^{-1}CM_{\mathsf Q}^{-1}C^{\mathsf T}$, whose trace is $25/24$ and determinant is $1/24$, giving its two positive eigenvalues $1,1/24$. Let $H_\pm(h)=hM+G_\pm-\beta T$. The full tipped matrix, in core and tip order, has diagonal blocks $H_\pm(s+2\alpha)$ and $kM$ for $k=s+\alpha$, and off-diagonal block $-\beta M$. The Dirichlet-to-Neumann matrix is $kM-\beta^2MH_\pm(s+2\alpha)^{-1}M$. If the convention excludes vertex storage, subtract the known shift term $sM$. The tip impedance is $k^{-1}M^{-1}+(\beta^2/k^2)H_\pm(s+2\alpha-\beta^2/k)^{-1}$. The algebraic cross formula and the self-block difference from Theorem 65.1 apply to both expressions. All positive-shift Schur complements are positive definite by the actual tipped form. At zero shift coercivity follows from the positive grounds and connectedness. With the positive tip masses the current injection map into the heat space is bounded. The impedance is the Laplace transform of its continuous semigroup kernel, so uniqueness also gives equality at all positive heat ages. $\square$
+
+**Corollary 65.3 (Attained cross-only minimax floor).**
+For the pair in Proposition 65.2, cross-only causal protocols with common observation noise have identical transcript laws, even for arbitrary observation budgets and full noiseless cross curves. Exact minimax squared error for the ground-count estimate is $1/4$, and for the ground vector it is $37/2$. For the grounded steady-flux nullity it is $1/4$.
+
+**Proof.**
+The two typed waveform responses coincide because their calibrated cross kernels coincide. Shared private randomness and observation-noise innovations therefore couple the entire causal transcript, since each next probe depends on the same recorded data. The two ground counts are three and two. For the steady-flux space, the tipped graph has $11$ edges and $10$ vertices and the extended incidence matrix adds one column at each positive ground. The connected edge incidence has rank nine and any ground column raises it to ten. Its kernel dimension is $11+k-10=1+k$, for ground count $k$, hence four and three. Under identical laws, squared-error risk for two possible target vectors is at least one quarter of their squared separation by the parallelogram identity, and the midpoint attains it. The ground-vector squared separation is $74$. $\square$
+
+The cable form is the distributed positive heat model of this volume. The same exact matrices connect its off-diagonal boundary data to the ground counts and the steady-flux sector. The source comparisons for smooth manifolds with disjoint patches use different geometric hypotheses. [Daudé–Kamran–Nicoleau, arXiv:1701.09056v2](https://arxiv.org/abs/1701.09056v2) · [Daudé–Enciso–Helffer–Kamran–Nicoleau, arXiv:2606.29233v2](https://arxiv.org/abs/2606.29233v2)
+
+## 追加锚（本行以下为增补区）
