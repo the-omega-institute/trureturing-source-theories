@@ -1,0 +1,6 @@
+**Example 77.2 (Positive four-vertex systems of equal capacity).** Take three length-one cables with $\kappa_j=\mu_j=a_j$, centre mass one, centre normalized ground two, $w=(1,1,2)$ and leaf normalized grounds $(3,3,4)$. Take leaf masses $(1,3,2)$ and $(2,2,2)$. The respective effusivities are $(1,3,4)$ and $(2,2,4)$, and the total capacities are both $15$. All off-diagonal heat responses and the centre and third-leaf self curves agree exactly. The difference of first-leaf self curves is
+$$
+ \frac{1}{2[z^2+3+z\coth z]}>0
+$$
+at every positive shift, by (76.1). On this exact two-system subfamily the squared minimax risk before any group self access is $1/2$ for the first two masses, from the common-transcript midpoint lower bound and its constant midpoint estimator.
+

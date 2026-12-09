@@ -1,0 +1,4 @@
+## 77. Sharp mass risk for partial self access
+
+Use a fixed component of a heat-star cross fibre from Theorems 76.2–76.4. Hold all leaf groups except one fixed. The remaining group has $k\ge2$ labelled leaves of identical profile $w$ and normalized ground $u$, with unknown masses $m_i>0$ and known total $T$. All thermal capacities, conductivities and grounds use the original physical model. The group split changes each incident effusivity to $a m_i w(b)$ and each ground to $m_i u$. Its total heat capacity is independent of the split because the vertex contributions sum to $T$ and the cable capacities sum to $aT\sum_b b w(b)$.
+
