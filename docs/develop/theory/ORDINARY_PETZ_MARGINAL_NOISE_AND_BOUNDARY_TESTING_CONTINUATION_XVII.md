@@ -3728,3 +3728,277 @@ profile with explicit closed formulas for the selected physical
 subspace.
 
 ## 追加锚（本行以下为增补区）
+
+## 1053. The full balanced transverse profile and its optimal environment ratio
+
+Consider the ordered balanced transverse limit of §1051, first
+at a fixed faithful retained reference $Q=\operatorname{diag}(q,p)$
+with $q=1-p>p>0$ and $C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$.
+The retained source is $P_e=Q+eC$, and the transverse limit is
+$e\to0$. Let $\kappa_*(p,r)$ be the resulting paired profile at
+environment eigenvalue ratio $r>0$. A phase and scale change in a
+nonzero Hermitian off-diagonal $C$ gives the same optimization by
+unitary covariance and a change of scaled normal coordinate.
+
+**Theorem 1053.1 (Full equal-ratio optimum and exact two-block formulas).**
+At $r=1$, the full seven-complex-coordinate value of
+$\kappa_*(p,1)$ is exactly $K_{\rm sub}$ from (1052.1). The same
+physical subspace attains the sharp full trace score $4\kappa_*(p,1)$.
+For all $r>0$ there are two orthogonal sectors for the loss and
+return forms. Their optima are given by (1053.4) and (1053.5) below.
+
+*Proof.* Put $w=eW$ and use the adjoint-compatible coordinate
+$M=X-W-S(w)$, where $S(w)=(wQ^{-1}C+CQ^{-1}w)/2$.
+This is an invertible change from $(V,w)$ in §1051. Write
+$u=t/(1+t)$, $d_{ij}=q_i(1-u)+q_j u$ with $(q_0,q_1)=(q,p)$,
+and $(T_u)_{ij}=C_{ij}/d_{ij}$. The first limiting residual
+divided by $1-u$ is
+$$
+L_u=M+S(w)-uT_uw-(1-u)wT_u .
+\tag{1053.1}
+$$
+Indeed the first $e$ derivative of $K_t$ at equality is
+$(L_Q+tR_Q)^{-1}C/(1+t)$. On the adjoint pair
+$L_u(M^*,w^*)=L_{1-u}(M,w)^*$. In the second physical integral
+exchange the indices and substitute $1-u$ for $u$. Its weight
+$u$ adds to the forward weight $1-u$, giving the exact ordered
+loss formula
+$$
+H_*/2=\int_0^1\sum_{i,j}
+\frac{|(L_u)_{ij}|^2}{r q_i(1-u)+q_j u}\,du .
+\tag{1053.2}
+$$
+With $k=\sqrt r$ and $U_r=(kL_{\sqrt Q}+R_{\sqrt Q})^{-1}w$, the
+return form is
+$$
+D_r=M+S(w)-U_rQ^{-1/2}C-k C Q^{-1/2}U_r,\qquad
+B_*/2=\sum_{i,j}\frac{|(D_r)_{ij}|^2}{r q_i+q_j}.
+\tag{1053.3}
+$$
+Thus the diagonal sector has $M$ diagonal and $w$ off diagonal.
+The off-diagonal sector has $M$ off diagonal and $w$ diagonal
+traceless. Each produces disjoint entries in both forms.
+
+At $r=1$, real and imaginary parts split because the forms
+have real coefficients. On real coordinates transpose is a
+symmetry, so each sector further separates into symmetric and
+antisymmetric directions. In the diagonal symmetric sector,
+$w=\omega C$ gives $M=V$ and exactly the calculation of §1052.
+The diagonal antisymmetric sector has $M=0$ and $S(w)=0$.
+The two terms subtracted in (1053.3) cancel, giving $D_r=0$
+at $r=1$. In the off-diagonal antisymmetric sector $w=0$, and
+the quotient is $1/J$, where
+$J=\log(q/p)/(q-p)\ge2$.
+
+For the remaining sector put $M=xC$ and
+$w=s_0\operatorname{diag}(1,-1)$. At $r=1$ the return is $D_r=M$.
+The loss entries are $x+s_0 g(u)$ and $x+s_0g(1-u)$, with
+$\delta=q-p$ and $g(u)=(d_{01}^{-1}-(2pq)^{-1})/\delta$.
+In the weight $1/d_{01}$, the constant moment is $J$, the
+cross moment is $(2-J)/(2\delta pq)$, and the square moment is
+$(J-2)/(4\delta^2p^2q^2)$. These follow by integrating the first
+three powers of $d_{01}^{-1}$. Eliminating $s_0$ leaves the exact
+Schur complement $J-(J-2)=2$. Hence this sector has maximum
+$1/2$. Since (1052.1) exceeds $1/2$, the diagonal symmetric
+sector gives the full optimum. The physical fidelity-to-trace
+inequality bounds the squared full trace score by four times
+the fidelity score in the tangent limit, and the direction
+in §1052 attains the bound. For a uniform environmental
+product center the same upper bound applies to every finite
+environment dimension, by summing the equal-ratio link forms
+of §1050. A diagonal environment term is half of the corresponding
+equal-weight pair with a Hermitian retained link. Dimension two
+already gives the attaining example.
+
+For all $r$, set $f(u)=p/(p+\delta u)$, $g(u)=f(1-u)$
+for the next calculation, $s=\sqrt{p/q}$ and
+$$
+d=\left(\frac{s(1+ks)}{s+k},\frac{s(k+s)}{1+ks}\right),\qquad
+w_r(u)=\frac1{r+(1-r)u},\qquad J_r=\int_0^1 w_r(u)\,du .
+$$
+Let $m$ be the vector of means of $(f,g)$ in the probability
+weight $w_r/J_r$, and let $\Sigma$ be their unnormalized
+centered covariance in weight $w_r$. Directly from (1053.1)
+and (1053.3), the whitened diagonal entries
+$(L_{ii}/\sqrt{q_i})_i$ and $(D_{ii}/\sqrt{q_i})_i$ are
+$n+l(\alpha f+\beta g)$ and $n+l(\alpha d_0+\beta d_1)$, where
+$l=(\sqrt q,-\sqrt p)$, $\alpha=-w_{01}/(p\delta)$,
+$\beta=-w_{10}/(p\delta)$ and $n$ is an independent constant
+two-vector. For example its first component is
+$[M_{00}+(w_{01}+w_{10})(1/(2p)+1/\delta)]/\sqrt q$, and its
+second has the corresponding factor $1/(2q)-1/\delta$.
+Absorb the weighted means into $n$ and optimize the evaluation
+by Cauchy–Schwarz. Since $1,f,g$ are independent, $\Sigma>0$
+and the exact diagonal maximum is
+$$
+K_{\rm d}(p,r)=\frac1{1+r}\left[\frac1{J_r}
+             +(d-m)^{\mathsf T}\Sigma^{-1}(d-m)\right].
+\tag{1053.4}
+$$
+The optimum lives in the direction $l$. The orthogonal constant
+direction has quotient $1/[(1+r)J_r]$.
+
+For the other sector take $z=w_{00}/(2\delta pq)$ and independent
+constants $X=M_{01}-z$, $Y=M_{10}-z$. Its loss entries are
+$X+zh_0$, $Y+zh_1$ with $h_i=2pq/d_{i,1-i}$.
+The corresponding return entries are $X+zA_0$, $Y+zA_1$ where
+$A_0=2(p+kq)/(1+k)$ and $A_1=2(q+kp)/(1+k)$.
+Write $W_i(u)=[r q_i(1-u)+q_{1-i}u]^{-1}$,
+$I_i=\int W_i$, $m_i=\int W_ih_i/I_i$, and
+$\mathcal V=\sum_i\int W_i(h_i-m_i)^2$. Put $e_i=rq_i+q_{1-i}$.
+Subtract the independent weighted means in the loss and whiten
+the three remaining coordinates. The output Gram is diagonal
+plus a rank-one term, giving
+$$
+K_{\rm o}(p,r)=\lambda_{\max}\!\left(
+\operatorname{diag}\left(\frac1{e_iI_i}\right)+vv^{\mathsf T}
+\right),\qquad v_i=\frac{A_i-m_i}{\sqrt{e_i\mathcal V}} .
+\tag{1053.5}
+$$
+These real coefficient formulas optimize the complex forms as
+well. The full $\kappa_*$ is the maximum of the two values.
+$\square$
+
+**Theorem 1053.2 (Exact maximizing ratio near the pure reference).**
+For all sufficiently small $p>0$, the unique maximizing ratio
+of the full balanced transverse profile is $r=1$. Its sharp
+root-fidelity coefficient is $K_{\rm sub}$ from (1052.1) and
+the sharp squared full trace coefficient is $4K_{\rm sub}<6$.
+The latter tends to $6$ with the deficit (1052.2).
+The coefficients describe the ordered transverse limit with
+the subsequent pure-reference limit.
+
+*Proof.* First keep $r$ in a positive compact interval. In these
+ranges $w_r$ and its first two $r$ derivatives are uniformly
+bounded and equicontinuous as functions of $u$. Scaling $u=pv$
+for $f^2$ and $1-u=pv$ for $g^2$ proves that
+$f^2\,du/p$ and $g^2\,du/p$ converge respectively to unit
+point masses at $0$ and $1$. In (1053.4) the means and their
+first two $r$ derivatives are $O(p\log(1/p))$. The mixed
+unnormalized moment and its derivatives are
+$O(p^2\log(1/p))$ by $fg=p(f+g)$. Thus
+$\Sigma/p\to\operatorname{diag}(1/r,1)$ in $C^2$ on the compact
+interval. The explicit $d$ gives
+$(d-m)/\sqrt p\to(1/\sqrt r,\sqrt r)$ in the same norm. It follows
+that
+$$
+K_{\rm d}(p,r)\ \longrightarrow\ 1+\frac1{(1+r)J_r}
+\quad\text{in }C^2.
+\tag{1053.6}
+$$
+For the off-diagonal block, the weights $I_i$ diverge uniformly.
+Scale $1-u=pv$ in the $01$ second moment, and $u=pv$ in the
+$10$ second moment. They converge respectively to
+$4\mathcal I(r)$ and $4\mathcal I(1/r)/r$, where
+$\mathcal I(r)=\int_0^\infty [(1+v)^2(1+rv)]^{-1}\,dv$.
+The first moments are uniformly bounded by the same endpoint
+scaling. Thus $m_i\to0$ and $\mathcal V\to4J_r$, by
+$\mathcal I(r)=(1-r+r\log r)/(1-r)^2$ and
+$\mathcal I(r)+\mathcal I(1/r)/r=J_r$ with the confluent limits.
+This gives
+$$
+K_{\rm o}(p,r)\longrightarrow
+\frac{2}{(1+\sqrt r)^2J_r}\le\frac12
+\tag{1053.7}
+$$
+uniformly on the compact interval. The inequality is the
+logarithmic mean bound
+$J_r^{-1}\le(1+\sqrt r)^2/4$, which follows from
+$\log x\ge 2(x-1)/(x+1)$ at $x\ge1$ and reciprocity.
+
+It remains to control sequences with $p\to0$ and escaping $r$.
+It suffices to take $r\to0$ by reciprocal symmetry. In the
+diagonal sector replace $g$ by $\widetilde g=g-g(0)$, preserving
+its centered covariance. Since
+$0\le\widetilde g\le C p u/(1-u+p)$ and $w_r\le1/u$,
+its unnormalized first moment is $O(p\log(1/p))$.
+The second moment is asymptotic to $p$ by scaling at $u=1$,
+with the pointwise bound $C p^2u/(1-u+p)^2$ for its weighted
+square. Hence $\Sigma_{11}\sim p$ and the centered evaluation
+of this coordinate is $o(\sqrt p)$ since $d_1=O(p+\sqrt{pr})$.
+The raw mixed moment of $f$ and $\widetilde g$ is
+$O(p^2\log(1/p))$ from the product bound
+$C p^2/[(u+p)(1-u+p)]$.
+
+If $r/p\to\infty$, scaling $u=pv$ gives
+$\int w_rf^2\sim p/r$. Splitting at $p$ and $r$ gives
+$\int w_r f=O((p/r)(1+\log(r/p)))$, so centering has negligible
+cost and $\Sigma_{00}\sim p/r$. Its normalized evaluation tends
+to one in squared magnitude since $d_0\sim\sqrt{p/r}$ and the
+mean is $o(\sqrt{p/r})$. If $r/p\to c\in(0,\infty)$, the same
+scaling gives
+$$
+\Sigma_{00}\longrightarrow
+\int_0^\infty\frac{dv}{(1+v)^2(c+v)}
+=\frac{c-1-\log c}{(c-1)^2},
+\qquad d_0\longrightarrow\frac1{1+\sqrt c}.
+$$
+The mean tends to zero. The resulting quotient is at most one
+because $c-1-\log c\ge(\sqrt c-1)^2$, with the confluent case
+at $c=1$. If $r/p\to0$, use the two windows
+$[2r,p/8]$ and $[8p,1/2]$. They have $w_r$ masses comparable to
+$\log(p/r)$ and $\log(1/p)$, and $f$ differs by a fixed positive
+amount between them. The weighted pairwise formula for variance
+shows that $\Sigma_{00}$ grows at least as the product of these
+logs divided by their sum. It diverges, so the normalized
+evaluation tends to zero.
+
+In all three cases the centered mixed moment is
+$o(\sqrt{p\Sigma_{00}})$. For the last two cases the crude
+bound $O(p\log(1/p))$ suffices. In the first case use the more
+precise first moment of $f$ just given in the centering term
+$-(\int w_r f)(\int w_r\widetilde g)/J_r$. Dividing by
+$\sqrt{p\Sigma_{00}}\sim p/\sqrt r$ bounds that term by
+$C(p/\sqrt r)(1+\log(r/p))\log(1/p)/J_r$, which tends to zero.
+Consequently (1053.4) gives the escaping upper limit one
+for the diagonal block. More precisely the three limits are
+respectively $1$, $(\sqrt c-1)^2/(c-1-\log c)$, and zero,
+where the middle confluent value is $1/2$.
+
+For (1053.5), the unnormalized centered variance of $h_1$
+diverges by the same two-window argument, now using
+$[2rp,p/8]$ and $[8p,1/2]$ in the weight $W_1$. Their
+masses are comparable to $\log(1/r)$ and $\log(1/p)$ and
+the total weight is comparable to their sum. To bound the
+rank-one term, note that $A_0=O(\sqrt{r+p})$ and
+$A_1,m_1=O(1)$. If $r\le2p$, subtract $h_0(0)=2p$,
+use $W_0\le1/(pu)$ and
+$h_0-2p\le C p u/(1-u+p)$. Since $I_0\ge c_0/p$,
+this gives $m_0=O(p\log(1/p))$. If $r\ge2p$, set $v=1-u$,
+use $h_0\le Cp/(p+v)$, and split the first moment at
+$p,p/r,1/2$. The weight denominator is at least
+$c_0(p+rv)$ below $1/2$ and $c_0r$ above $1/2$.
+The first moment is $O(1+\log(1/r))$, while $I_0\ge c_0/r$,
+so $m_0=O(r(1+\log(1/r)))$. These estimates bound
+$(A_0-m_0)^2/e_0$ uniformly. Since $\mathcal V\to\infty$,
+the rank-one term vanishes. The first diagonal term tends
+to zero when $r/p\to0$ or $\infty$, and to
+$(c-1)/[(c+1)\log c]\le1/2$ when $r/p\to c>0$.
+The second diagonal term tends to zero throughout. This
+proves the escaping upper limit $1/2$ for the off-diagonal
+block, with the same confluent convention. The cases exhaust
+arbitrary escaping sequences after taking subsequences.
+
+The limiting diagonal function (1053.6) has its unique global
+maximum $3/2$ at $r=1$. The joint escape estimates and the
+compact uniform limits imply that all maximizers approach
+$1$ as $p\to0$. Near $x=\log r=0$ the limiting diagonal
+function is $1+\tanh(x/2)/x$ with second derivative $-1/12$
+at zero. By $C^2$ convergence it is strictly concave on a
+fixed neighborhood of zero for all small $p$. The off-diagonal
+block lies strictly below it there by (1053.7). Exchange of
+the two environment positions with adjoints preserves the
+diagonal sector, so its profile is even in $x$. Therefore
+the unique global maximizer is $x=0$ for all sufficiently small
+$p$. The full exact trace conclusion follows from Theorem 1053.1
+and the physical dimension-two attaining witness of §1052.
+$\square$
+
+The paired resolvents and transverse scaling are those of
+§§1050–1051. The equal-ratio optimal subspace and its sharp
+pure-reference deficit were computed in §1052. The all-ratio
+argument above provides a matching upper bound throughout this
+ordered balanced tangent regime. The unrestricted ordinary
+Petz value $C(2)$ still has an open upper-bound problem.
+
+## 追加锚（本行以下为增补区）
