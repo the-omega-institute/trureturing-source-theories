@@ -1,0 +1,4 @@
+## 1095. Sharp logarithmic program cutoff in an actual controlled-phase BKM normal slice
+
+This section concerns a diagonal reference in the phase-control basis and transverse source perturbations, with moving reference spectrum and arbitrarily coalescing phases. Section 1094 established positive critical-$N\Delta$ deficiency for a different, transverse-reference family; the present family instead has vanishing deficiency at bounded $N\Delta$ and a positive obstruction at a larger copy scale. The uncompressed imaginary-coherence mechanism is the $x=0$ specialization of Theorem 1085.1. The additions here are the nonorthogonal-program retention coefficient with a uniform finite remainder, the encoded ordinary-score bound, and the two copy scales.
+

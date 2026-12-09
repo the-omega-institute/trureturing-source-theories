@@ -1,0 +1,32 @@
+**Theorem 1095.4 (Sharp logarithmic cutoff).** As $\lambda\to0$,
+$$
+\begin{array}{ll}
+E/\lambda\to r\in(0,\infty):&G_{\lambda,E}\sim g(r)/L_\lambda,
+\quad g(r)=r\log r/(r-1),\quad g(1)=1;\\
+E/\lambda\to0:&G_{\lambda,E}\sim(E/\lambda)\log(\lambda/E)/L_\lambda;\\
+\lambda\ll E\to0:&G_{\lambda,E}\sim\log(E/\lambda)/L_\lambda;\\
+\liminf E>0:&G_{\lambda,E}\to1.
+\end{array}
+$$
+Under $t^2/\lambda\to0$ these give the exact criterion, also for oscillating programs,
+$$
+\frac{\Delta'}{\Delta}\to1
+\quad\Longleftrightarrow\quad
+\log(1/E)=o(\log(1/\lambda)).
+$$
+In particular, for $E=\lambda^b$ with fixed $b>0$,
+$$
+\frac{\Delta'}{\Delta}\longrightarrow1-b\quad(0<b<1),\qquad
+\frac{\Delta'}{\Delta}\sim L_\lambda^{-1}\quad(b=1),\qquad
+\frac{\Delta'}{\Delta}\sim(b-1)\lambda^{b-1}\quad(b>1).
+$$
+To verify the regimes write $\ell=\log((1-\lambda)/\lambda)$ and $v=\log(R/E)$. Exactly,
+
+$$
+c_{01}=(\ell+v)/(R-\lambda),\qquad c_{10}=(\ell-v)/(E-\lambda).
+$$
+
+Substitution proves the first two regimes. In the third, $h=\log(E/\lambda)\to\infty$ gives $REc_{10}\sim h$ and $REc_{01}=o(h)$: split into $h\ge\ell/2$, where the relative error is $O(E)$, and $h<\ell/2$, where it is $O(\sqrt\lambda\ell/h)$. If $E$ stays bounded below, the leading coefficient of $\ell$ is $R+E=1$. Subsequence application proves the criterion.
+
+At $E/\lambda\to r$ the earlier transverse-reference $A=I/2$ family retains a nonzero fraction $F(r)$, whereas this normal slice retains only $g(r)/L_\lambda\to0$. Thus a population cutoff $E\asymp\lambda$ is not universal across the two slices. Here $E=1/2$ gives orthogonal programs and exactly preserves the binary phase experiment. This cutoff lies outside Theorem 1092.1's logarithmically dominated regime.
+

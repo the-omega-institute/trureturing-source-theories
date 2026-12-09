@@ -1,0 +1,45 @@
+**Theorem 1095.3 (Finite entropy bounds and uniform retention coefficient).** Set
+$$
+a=\frac{|t|}{2\sqrt{\lambda(1-\lambda)}}<1,\quad
+L_\lambda=\frac{\log((1-\lambda)/\lambda)}{1-2\lambda},\quad
+D_0=\frac{t^2sL_\lambda}{4},
+$$
+$$
+c_{01}=\frac{\log((1-\lambda)R/(\lambda E))}{(1-\lambda)R-\lambda E},\qquad
+c_{10}=\frac{\log((1-\lambda)E/(\lambda R))}{(1-\lambda)E-\lambda R},\qquad
+G_{\lambda,E}=\frac{RE(c_{01}+c_{10})}{L_\lambda}.
+$$
+Every equal-argument divided difference has its continuous value $1/x$; in particular $c_{10}=1/[\lambda(1-\lambda)]$ when $E=\lambda$. At every finite admissible point,
+$$
+D_0\le\Delta\le\frac{D_0}{1-a^2},\qquad
+\frac{D_0G_{\lambda,E}}{(1+a)^2}\le\Delta'
+\le\frac{D_0G_{\lambda,E}}{(1-a)^2},
+$$
+$$
+G_{\lambda,E}\frac{1-a}{1+a}\le\frac{\Delta'}{\Delta}
+\le\min\left\{1,\frac{G_{\lambda,E}}{(1-a)^2}\right\},\qquad
+0<G_{\lambda,E}\le1.
+$$
+Consequently, whenever $\lambda\to0$ and $t^2/\lambda\to0$,
+$$
+\Delta\sim D_0,\qquad \frac{\Delta'}{\Delta}=G_{\lambda,E}(1+o(1)),
+$$
+uniformly over all $0<\theta<\pi/2$ and $0<E\le1/2$, including $G_{\lambda,E}\to0$.
+
+For the uncompressed bound let $f(v)=-S(B+\sqrt vY/2)$. Qubit spectral calculus gives
+$$
+f'(v)=\frac12h\left(\sqrt{(1-2\lambda)^2+v}\right),\qquad
+h(r)=\frac{\operatorname{atanh}r}{r}=\int_0^1\frac{du}{1-r^2u^2}.
+$$
+For $0\le v\le t^2$ this derivative lies between $L_\lambda/4$ and $L_\lambda/[4(1-a^2)]$, by comparing the integral denominators. Integrate from $m^2t^2$ to $t^2$. For the encoded bound apply Lemma 1095.2 with $S=P\otimes\Omega$ and $H=-qX\otimes X$, using
+$$
+\|(B\otimes\Omega)^{-1/2}(S-B\otimes\Omega)(B\otimes\Omega)^{-1/2}\|_{\mathrm{op}}=am\le a,
+$$
+$$
+\|S^{-1/2}HS^{-1/2}\|_{\mathrm{op}}
+=\frac{a\sqrt s}{\sqrt{1-a^2m^2}}\le a,
+\qquad \frac12g_{B\otimes\Omega}(H,H)
+=\frac{t^2sRE}{4}(c_{01}+c_{10}).
+$$
+The norm identity uses $P^{-1/2}XP^{-1/2}=X/\sqrt{\det P}$. The diagonal BKM calculation has exactly two coupled pairs, $00\leftrightarrow11$ and $01\leftrightarrow10$. This proves the bounds; actual data processing supplies the upper bound one. Letting $t\to0$ at fixed other parameters proves $G\le1$.
+

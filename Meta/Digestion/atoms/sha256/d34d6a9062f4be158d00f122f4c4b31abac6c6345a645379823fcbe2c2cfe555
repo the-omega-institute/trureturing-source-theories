@@ -1,0 +1,25 @@
+**Lemma 1095.2 (Finite noncommuting BKM comparison).** Define
+$$
+g_S(H,H)=\int_0^\infty\operatorname{Tr}\bigl[H(S+uI)^{-1}H(S+uI)^{-1}\bigr]\,du.
+$$
+If $(1-a)S_0\le S\le(1+a)S_0$ with $0\le a<1$, then
+$$
+\frac{g_{S_0}(H,H)}{1+a}\le g_S(H,H)\le\frac{g_{S_0}(H,H)}{1-a}.
+$$
+For densities $S,S+H$ and $\beta=\|S^{-1/2}HS^{-1/2}\|_{\mathrm{op}}<1$,
+$$
+\frac{g_S(H,H)}{2(1+\beta)}\le D(S+H\Vert S)
+\le\frac{g_S(H,H)}{2(1-\beta)}.
+$$
+For the first assertion, vectorization gives the positive kernel
+
+$$
+ (S+uI)^{-T}\otimes(S+uI)^{-1}.
+$$
+
+Inverse Loewner order compares both tensor factors; integration and $g_{cS_0}=g_{S_0}/c$ finish the comparison, without assuming commutation. The second follows from the exact Taylor integral
+$$
+D(S+H\Vert S)=\int_0^1(1-v)g_{S+vH}(H,H),dv.
+$$
+Both actual residuals have zero partial traces. At a product return $P\otimes\omega$, the logarithmic derivative along $J\otimes\omega$ is $D\log_P(J)\otimes I$, whose pairing with either residual vanishes. Thus these are actual BKM normal directions to the retained family.
+

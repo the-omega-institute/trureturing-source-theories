@@ -1,0 +1,21 @@
+**Theorem 1095.7 (Bounded-loss copy scale: common reverse simulation).** Let $d(T,S)=\|T-S\|_1/2$ and let $F$ denote root fidelity. With
+$$
+\alpha=\det P=\lambda(1-\lambda)-m^2t^2/4,\qquad
+d_0=t^2s/4,\qquad \det A=\alpha-d_0,
+$$
+direct conditional-qubit fidelity gives the exact identity
+$$
+F(\rho,Y_o)^2=1-2\alpha+2\sqrt{\alpha(\alpha-d_0)},\qquad
+1-F^2=d_0+(\sqrt\alpha-\sqrt{\alpha-d_0})^2\in[d_0,2d_0].
+$$
+Consequently for every integer $N\ge1$,
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})
+\le\sqrt{1-F^{2N}}\le\sqrt{Nt^2s/2}.
+$$
+The common channel $\mathcal K(T)=\operatorname{Tr}_{\rm program}(T)\otimes I_2/2$, independent of $t,\lambda,E$, maps $\sigma'$ to $\sigma$ and both $\rho',Y_c$ to $Y_o$. Its tensor power therefore has maximum half-trace error for the actual source/reference/ordinary-return triple at most the displayed bound. The forward compressor maps all three labels exactly. If $N\Delta\le M$, then
+$$
+\operatorname{err}(\mathcal K^{\otimes N})\le\sqrt{2M/L_\lambda}\longrightarrow0.
+$$
+No assumption $t^2/\lambda\to0$ is needed. The same decoder works uniformly over any finite composite family of source amplitudes sharing the experiment and satisfying $\sup_jN\Delta_j\le M$, independently of cardinality. Thus even $\Delta'/\Delta\to0$ does not imply a positive critical-$N\Delta$ reverse deficiency here; it does not contradict Section 1094's different family.
+

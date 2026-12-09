@@ -1,0 +1,36 @@
+**Theorem 1095.8 (Larger testable copy scale: positive reverse obstruction).** Suppose
+$$
+\lambda\to0,\qquad t^2/\lambda\to0,\qquad Nt^2\sin^2\theta\to c\in(0,\infty),\qquad E/\lambda\to0.
+$$
+Then
+$$
+N\Delta'\to0,\qquad N\Delta\sim(c/4)L_\lambda\to\infty,
+$$
+because $G_{\lambda,E}L_\lambda\sim(E/\lambda)\log(\lambda/E)\to0$. Pinsker gives
+$$
+d((\rho')^{\otimes N},Y_c^{\otimes N})\le\sqrt{N\Delta'/2}\to0.
+$$
+In the original experiment, measure the flag and then $\mp X$ in flag $\pm$, choosing the global sign according to $t$. The resulting Bernoulli probabilities are $(1+\delta)/2$ under $\rho$ and $1/2$ under $Y_o$, where $\delta=|t|\sin\theta$. At $N\delta^2\to c$, Taylor expansion of the log likelihood and the bounded-increment central limit theorem give limiting means $\pm c/2$ and variance $c$. Thus the optimal equal-prior risk of this physical test tends to $\Phi(-\sqrt c/2)$, and
+$$
+\liminf d(\rho^{\otimes N},Y_o^{\otimes N})\ge1-2\Phi(-\sqrt c/2).
+$$
+For every common reverse simulator $\mathcal K_N$, contraction and the triangle inequality imply
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})
+\le2\max_{\ell\in\{\rho,Y_o\}}d(\mathcal K_N(\ell'^{\otimes N}),\ell^{\otimes N})
++d((\rho')^{\otimes N},Y_c^{\otimes N}).
+$$
+Therefore the binary reverse deficiency, and hence that of the actual triple, satisfies
+$$
+\liminf\delta_{\rm reverse}\ge\frac12-\Phi(-\sqrt c/2)>0.
+$$
+Forward simulation remains exact. On the concrete faithful path
+$$
+\lambda=x,\quad t=x,\quad\theta=x,\quad E=x^2,\quad x\downarrow0,
+\qquad \Delta\sim x^4\log(1/x)/4,\quad \Delta'/\Delta\sim x,
+$$
+the scale $N=\lfloor c/x^4\rfloor$ has this positive obstruction, whereas
+$N=\lfloor4M/[x^4\log(1/x)]\rfloor$ has $N\Delta\sim M$ and vanishing common reverse error. These are two distinct operational scales on the same actual matrices.
+
+Uniform strict score-excess compression remains open.
+
