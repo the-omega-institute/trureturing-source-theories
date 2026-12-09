@@ -1,0 +1,7 @@
+## 463. Two independent compression parameters at cubic odds $(2,16)$
+
+Use the cold-first occupation basis, physical CAR jumps, normalized
+deficit $\Delta$, and signed warm gain $g$ from (462.1)–(462.3).
+The exponent and generator are those of the cubic instance of Wu's
+Conjecture 3.14 and (3.54)–(3.55). [Original source](https://arxiv.org/html/2610.33686v1#S3.E54)
+

@@ -1,0 +1,137 @@
+**Theorem 463.1 (A complex orbit rectangle and its full Hermitian tube).**
+Set $(a,b,d)=(184801,2548816,239400)/160801$ and
+
+$$
+ R(t,l)=
+ \begin{pmatrix}
+ a&0&id&t\\
+ 0&la&it/2&-ild\\
+ -id&-it/2&b&0\\
+ t&ild&0&lb
+ \end{pmatrix},\qquad
+ (t,l)\in[1/5,3/5]\times[99/50,101/50].
+$$
+
+Take any complex $U_0,U_1\in U(2)$ and put
+$U=\operatorname{diag}(U_0,U_1)$. For every Hermitian $R$ with
+$\|R-UR(t,l)U^*\|_{\mathrm{op}}\le10^{-6}$, $R$ is positive definite,
+$\rho=R^3/\operatorname{Tr}R^3$ is faithful, and
+
+$$
+ \Delta(\rho)>
+ \frac1{100000}
+ +\frac{71}{156}E_w(\rho)+\frac{85}{156}g(\rho).
+$$
+
+Equation (462.8) transfers this bound to the original observable
+$X=D^{-1/6}RD^{-1/6}$ with multiplier $\operatorname{Tr}R^3$.
+
+*Proof.* The spectrum at $t=0$ is $1,16,l,16l$, since
+$a+b=17$ and $ab-d^2=16$. The coupling has norm $t$.
+Weyl's inequality places the whole tube in the operator interval
+$[I/3,33I]$. For a raw root $S$ on this domain put $A=S^3$,
+$T=\operatorname{Tr}A$, $Q=\operatorname{Tr}(\Pi_0 A)$ and $q=Q/T$.
+Define the homogeneous remainder
+
+$$
+ K(A)=T k(q)+\operatorname{Tr}(A\log A)-
+       \operatorname{Tr}[(P_c A)\log(P_c A)],\qquad
+ f(S)=T E_c(A/T)-\alpha K(A).
+$$
+
+The signed split (462.10) gives the desired bound from $f(S)>T/100000$.
+The expanded cube gives the orbit masses, independent of $U$,
+
+$$
+ \begin{aligned}
+ Q&=(1+l^3)[a^3+(2a+b)d^2]+t^2[(2a+lb)+(2la+b)/4],\\
+ T&=4097(1+l^3)+3t^2[(a+lb)+(la+b)/4].
+ \end{aligned}
+$$
+
+All terms increase in both parameters, so the two coordinate corners
+enclose each mass. In particular $T>35000$ and
+$9/1000<q<3/250$. The replay checks these comparisons by exact rational
+arithmetic.
+
+At each grid vertex, $K(A)$ is independent of $U$. Lemmas 462.3
+and 462.4 minimize $f(UR(t,l)U^*)$ by subtracting the attained
+maximum of the two weighted cold traces for the **same** relative
+$SO(3)$ rotation. In the notation of (462.12)–(462.15), the
+contribution beyond the scalar block-trace terms is
+$2\sqrt{N+8192\sqrt{C_a C_b}}$, with $C_a,C_b$ the two Bloch Gram
+determinants. The rank at most two of the cross matrix allows a
+determinant-one optimizer, and the $SU(2)$ adjoint action realizes it.
+The replay computes these invariants by cubing and squaring the one
+Gaussian rational root. It uses Sturm isolation of the four root
+eigenvalues $r_i$ and the exact quadratic spectra $p_j$ of
+the two blocks of $P_c A$. The true entropy contribution from
+pinching has raw value $3\sum_i r_i^3\log r_i-\sum_j p_j\log p_j$.
+Integer interval arithmetic rounds outwards when enclosing radicals
+and logarithms. On all 861 grid vertices the certified lower bound
+for $\min_U(f(UR(t,l)U^*)-T/100000)$ exceeds $171/500$.
+The meshes are $1/100$ and $1/500$ in $t$ and $l$.
+
+For the interpolation, fix $U$ and let $W$ be one coordinate
+derivative of the affine root $S=UR(t,l)U^*$. The function $K(A)$
+is convex. The term $T k(q)$ is a binary relative entropy
+perspective, and the remaining term is the joint convex relative
+entropy $D_{\mathrm{rel}}(A\Vert P_c A)$ of equal-trace matrices.
+The gradient is
+
+$$
+ \nabla K=\log(4097q)\Pi_0+
+     \log\!\left(\frac{4097}{4096}(1-q)\right)\Pi_1+\log A-\log(P_c A).
+$$
+
+The population part has operator norm less than $4$. The logarithms
+lie in the same operator interval of width $3\log99<14$, giving
+$\|\nabla K\|_{\mathrm{op}}<18$. By the product rule,
+$\|(S^3)''\|_1\le6\cdot33\|W\|_{\mathrm{HS}}^2$ and
+$T''=6\operatorname{Tr}(SW^2)\ge0$. The nonnegative Hessian of
+$K$ in $A$ and the gradient bound give an upper curvature of
+$18\cdot6\cdot33\|W\|_{\mathrm{HS}}^2$ for $-K(S^3)$.
+The field term and each of the two mixed cold cubics obey the
+same product-rule bound on the second derivative before their
+respective coefficients. The two mixed cubics use jumps of norm one.
+With $\alpha<253/1000$, the upper curvature of $f(S)-T/100000$
+is at most
+
+$$
+ 6\cdot33[\gamma(4096+256+16)+18(253/1000)]\|W\|_{\mathrm{HS}}^2.
+$$
+
+Since the two squared Hilbert–Schmidt norms are $5/2$ and $257$,
+we may use upper curvatures $3500$ and $360000$. For second
+derivative bounded above by $C$, the linear interpolation lower
+bound on an interval of length $\delta$ loses at most $C\delta^2/8$,
+by concavity after subtracting a quadratic. Apply it in each
+coordinate for the same fixed $U$. All four vertex bounds hold
+uniformly over $U$, so the raw surplus in the whole rectangle is
+greater than
+
+$$
+ \frac{171}{500}-\frac{3500}{8\cdot100^2}-\frac{360000}{8\cdot500^2}
+ =\frac{473}{4000}>\frac{11}{100}.
+$$
+
+For the tube take an additive Hermitian direction $W$ with
+$\|W\|_{\mathrm{op}}\le10^{-6}$. The estimates in (462.19) give
+$|T'|\le13068\|W\|_{\mathrm{op}}$ and
+$|Q'|\le6534\|W\|_{\mathrm{op}}$ along the segment.
+Since $T>35000$ at the center, $q$ changes by less than $1/1000$.
+The resulting interval $1/125<q<13/1000$ still bounds the
+population gradient by $4$. For the upper endpoint use
+$\sum_{j=0}^{10}4^j/j!>4097\cdot13/1000$. The product rule
+and the entropy-gradient bound imply
+
+$$
+ \left|(f-T/100000)'\right|\le
+ 13068[\gamma(4096+256+16)+18(253/1000)+1/100000]\|W\|_{\mathrm{op}}
+ \le92000\|W\|_{\mathrm{op}} .
+$$
+
+The full closed tube loses at most $92/1000$, which is smaller
+than the established raw surplus. This gives the claimed deficit
+via (462.10). $\square$
+
