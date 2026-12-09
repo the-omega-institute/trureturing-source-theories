@@ -1,0 +1,105 @@
+**Theorem 1060.2 (Sharp near-pure endpoint with bounded environmental ratios).**
+Suppose $p\to0$, $h\to1$, $\alpha\to0$ in the chart (1057.2),
+and every eigenvalue ratio of $B'$ belongs to $[\eta,\eta^{-1}]$
+for fixed $\eta>0$. Along positive losses the limiting upper
+coefficients of $-2\log \mathrm F/\Delta$ and
+$\|\rho-Y\|_1^2/\Delta$ are respectively $1/2$ and $2$.
+Both are attained by faithful states of environmental dimension two.
+
+*Proof.* It suffices to prove the upper Hessian fidelity quotient
+$1/2+o_\eta(1)$ uniformly on $\eta\le r\le1$ for (1057.6).
+Consider a sequence of normalized links with
+$\mathcal H_{e,r}=1$, take $r\to r_0\in[\eta,1]$, and put
+$s=\sqrt p$. The comparison $H_{0,r}\le(1+h)H_{e,r}$
+and (1056.7) give the compact-ratio bounds
+$z_{00}=pd,\ z_{11}=-pd,\ z_{01}=sa,\ z_{10}=sb$ with
+$a,b,d$ bounded. The same comparison and (1057.10) on a fixed
+middle interval give $J_{00}=O(1)$ and $J_{11}=O(s)$.
+Moreover $J_{01}, J_{10}\to0$. For instance near $v=0$ the
+remainder to $J_{01}$ in (1057.10) is $O(v+p)$, with bounded
+weighted square in the baseline form. The weight
+$1/(rqv+pu)$ has divergent mass there. The same argument near
+$u=0$ applies to $J_{10}$.
+
+The endpoint intervals force $a,b\to0$. Along any subsequence
+where $a,b,d$ converge, at $u=pt$ with fixed $t>0$,
+(1057.10) and $\sin\theta/s\to1$ give
+$Z'_{10}\to r_0 b/(r_0+t)$. The corresponding denominator divided
+by $p$ tends to $t$, since $\lambda_1/p\to0$.
+Fatou's lemma on each compact subinterval of $t>0$ bounds
+$|b|^2\int r_0^2/(t(r_0+t)^2)\,dt$ by one. This integral
+diverges at zero, giving $b=0$. At $v=pt$ the analogous
+$Z'_{01}\to a/(1+r_0t)$ and its denominator divided by $p$
+tends to $r_0t$, so $a=0$.
+
+In the interior of $u\in(0,1)$, the high and mixed residual
+entries of (1057.10) therefore tend to $x= \lim J_{00}$,
+$d r_0v/(r_0v+u)$ and $d u/(r_0v+u)$. To keep the scale of the
+low diagonal without dividing an error by $\sqrt{1-h^2}$, write
+the exact identity
+
+$$
+ Z=X-(rvL_P+uR_P)(rvL_Q+uR_Q)^{-1}W .
+$$
+
+In the rotated low diagonal the second term divided by
+$\sqrt{\lambda_1}$ is $\sqrt{\lambda_1}(rv+u)$ times the
+rotated $11$ entry of $(rvL_Q+uR_Q)^{-1}W$. On any compact
+subinterval of $(0,1)$ this entry is $O_\eta(p^{-1/2})$, by
+the explicit four denominators and $W=z/e$. The scaled term
+is thus $O_\eta(\sqrt{1-h^2})$. The normalization of the
+integral now bounds $X'_{11}/\sqrt{\lambda_1}$, from which
+extract a subsequential limit $f$. Fatou on compact interior
+intervals and then exhaustion give
+
+$$
+ 1\ge J_{r_0}(|x|^2+|d|^2+|f|^2),
+ \qquad J_r=\int_0^1\frac{du}{rv+u}.
+$$
+
+The two mixed costs sum to $|d|^2/(r_0v+u)$ before integration.
+
+For the return, the forward block of the reference root
+derivative $K_1$ in the $Q$ basis tends to the matrix with
+sole entry $-d/(1+\sqrt{r_0})$ in position $11$, by the
+Sylvester denominators. This also specifies the adjoint block.
+In the $P$ basis the forward amplitude derivative is
+$O^*K_1 Q^{-1/2} O\sqrt{\Lambda}$, with $O$ the real
+rotation taking the $P$ eigenvectors as columns. The columns
+of $Q^{-1/2}O\sqrt{\Lambda}$ tend respectively to $(1,1)^{\mathsf T}$
+and zero. The second has norm $O(\sqrt{1-h^2})$.
+Thus the high diagonal derivative of the return tends to zero.
+Its scaled low diagonal derivative also tends to zero, since
+dividing the derivative of $GS+SG^*$ there by $\sqrt{\lambda_1}$
+leaves only the low-column entries of these amplitude derivatives.
+In the mixed entries the return derivatives tend to
+$-\sqrt{r_0}d/(1+\sqrt{r_0})$ and $-d/(1+\sqrt{r_0})$,
+with the first term from the adjoint amplitude multiplied by
+the high root $\sqrt{r_0\lambda_0}$. The source mixed entries
+tend to zero. Hence the normalized numerator tends to
+
+$$
+ \frac{|x|^2+|f|^2}{1+r_0}
+ +\frac{2|d|^2}{(1+\sqrt{r_0})^2}
+ \ \le\ \frac12 J_{r_0}(|x|^2+|d|^2+|f|^2)\ \le\ \frac12
+$$
+
+by the two logarithmic-mean inequalities of §1057. This proves
+the uniform upper bound by subsequences. Global summation
+preserves it, including diagonal environmental blocks from the
+equal-weight formula. Theorem 1060.1 gives the finite fidelity
+bound. The fidelity upper bound on squared full trace distance
+then gives the coefficient $2$.
+
+For attainment take $\sigma=Q\otimes I_2/2$ and
+$\rho=P\otimes\operatorname{diag}((1+t)/2,(1-t)/2)$, with
+$t\to0$. The return is $P\otimes I_2/2$, the true loss is
+$t^2/2+O(t^4)$, the squared full trace distance is $t^2$, and
+the root fidelity is $1-t^2/8+O(t^4)$. The retained parameters
+may approach their endpoint at arbitrary rates within these
+faithful data. $\square$
+
+The reduction (1060.1) is uniform even for escaping environmental
+ratios. A sharp bound for the remaining directional Hessian with
+$h\to1$ and environmental ratios escaping jointly is outstanding.
+
