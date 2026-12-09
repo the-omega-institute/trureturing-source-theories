@@ -386,3 +386,66 @@ For clarity this estimate remains valid at arbitrary mean. Near $m=1$ use the re
 These results use the controlled phase construction of §1076. The arbitrary-input coefficient six problem remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1088. Same-input environmental qubit compression at collapsing support
+
+Let $w_j>0$, $\sum_jw_j=1$, and let the real $x_j$ have a symmetric law under $w_j$, with $\sum_jw_jx_j^2=1$ and $|x_j|\le L$. In the retained computational basis use the Pauli matrix $X$, put $B_\theta=[I+(1-2c\theta^2)X]/2$ for $c>0$, and set $V_j=\operatorname{diag}(1,e^{i\theta x_j})$. For a source qubit density $A$ take the source and reference
+$$
+\rho_\theta=\bigoplus_j w_j V_j A V_j^\ast,\qquad
+\sigma_\theta=\bigoplus_j w_j V_j B_\theta V_j^\ast.
+$$
+Write $P_\theta,Q_\theta$ for the actual retained marginals and $Y_\theta=\sqrt{\sigma_\theta}(Q_\theta^{-1/2}P_\theta Q_\theta^{-1/2}\otimes I)\sqrt{\sigma_\theta}$. The loss is $\Delta_\theta=D(\rho_\theta\Vert\sigma_\theta)-D(P_\theta\Vert Q_\theta)$. A prime denotes the actual output of the encoder, or its recomputed return or loss. All trace norms here are unhalved. Write $h,l$ for the $+1,-1$ eigenvectors of $X$, $b=\langle l,Al\rangle>0$, $d=c+1/4$, and $t=\sqrt{c/d}$.
+
+**Theorem 1088.1 (A physical compression into one qubit).** For $0<\varepsilon<1/L$ let the environment channel measure the old flag $j$ and prepare the unit vector $\sqrt{1-\varepsilon^2x_j^2}\,|0\rangle+\varepsilon x_j|1\rangle$. It preserves $P_\theta,Q_\theta$ exactly. In the ordered limits $\theta\downarrow0$ followed by $\varepsilon\downarrow0$, the actual compressed loss tends to $b\log(d/c)$, the original limiting loss. The compressed source and return tend to $JAJ^\ast,KAK^\ast$, where
+$$
+Jh=Kh=|h,0\rangle,\qquad Jl=|l,0\rangle,\qquad
+Kl=t|l,0\rangle+\frac{i}{2\sqrt d}|h,1\rangle.
+$$
+One environmental decoder sends this pair to the limiting original source and return. Thus the limiting compressed trace residual is at least the limiting original trace residual. The supremum of the compressed limiting score over this chart is four. The limits apply to $A_\theta=A+O(\theta^2)$ through faithful qubit states, including when $A$ is pure and does not commute with the limiting reference marginal.
+
+*Proof.* Symmetry gives the original retained marginal channel $\Phi_{\mu_\theta}$, which scales the off-diagonal entries in the computational basis by $\mu_\theta=\sum_jw_j\cos(\theta x_j)=1-\theta^2/2+O_L(\theta^4)$. In the $X$-eigenbasis the smaller reference eigenvalues before and after the partial trace are $c\theta^2$ and $d\theta^2+O_L(\theta^4)$. Cancellation of the source entropy terms in the relative entropy difference gives $\Delta_\theta\to b\log(d/c)$. The two columns of $\sqrt{V_jB_\theta V_j^\ast}Q_\theta^{-1/2}$ converge to $h$ and $i x_jh/(2\sqrt d)+t l$, respectively. The old flag blocks of the source and return therefore converge to $w_jA,w_j K_j A K_j^\ast$, with $K_j h=h$, $K_j l=i x_jh/(2\sqrt d)+t l$.
+
+Let $\omega_j$ be the prepared rank-one state and set
+$$
+\Omega=\sum_jw_j\omega_j,\quad Z=\sum_jw_jx_j\omega_j,\quad T=\sum_jw_jx_j^2\omega_j,\quad
+C_0=\frac i2\Omega^{-1/2}Z,\quad S=c\Omega+\frac{T-Z\Omega^{-1}Z}{4}.
+$$
+The positive moment matrix with blocks $\Omega,Z,Z,T$ gives $S\ge c\Omega>0$. At fixed $\varepsilon$, the encoded reference in the retained basis has high block $\Omega+O(\theta^2)$, upper right block $i\theta Z/2+O(\theta^3)$, and low block $\theta^2(c\Omega+T/4)+O(\theta^4)$. The near-identity orthonormal graph basis for the high spectral space block diagonalizes it, with high block $\Omega+O(\theta^2)$ and low block $\theta^2(S+O(\theta^2))$. Indeed the leading graph map is the lower left block multiplied by $\Omega^{-1}$, and multiplying out the change of basis subtracts $Z\Omega^{-1}Z/4$ from the low coefficient. Its basis error contributes $O(\theta|\log\theta|)$ to the log expectation. The encoded source tends to $A\otimes\Omega$. The entropy term tends to $\operatorname{Tr}A\log A+\operatorname{Tr}\Omega\log\Omega$, and the reference log expectation has limiting constant terms $(1-b)\operatorname{Tr}\Omega\log\Omega+b\operatorname{Tr}\Omega\log S$ in addition to $2b\log\theta$. Thus the removed loss tends to $b[\operatorname{Tr}\Omega(\log S-\log\Omega)-\log c]$. Writing $o_0=1-\varepsilon^2,o_1=\varepsilon^2,m_4=\sum_jw_jx_j^4$ and $s=\sum_jw_jx_j^2\sqrt{1-\varepsilon^2x_j^2}$, one has
+$$
+\Omega=\operatorname{diag}(o_0,o_1),\quad
+S=\operatorname{diag}\left(c o_0+\frac{1-\varepsilon^2m_4-s^2}{4},
+c o_1+\frac{\varepsilon^2(m_4-s^2/o_0)}4\right).
+$$
+Since $s=1-m_4\varepsilon^2/2+O_L(\varepsilon^4)$, the removed loss is $O_{c,L}(\varepsilon^2)$ in this ordered limit.
+
+The positive root of the encoded reference has high block $\sqrt\Omega+o(1)$, upper right block $\theta C_0+o(\theta)$ and low block $\theta\sqrt S+o(\theta)$. These leading coefficients follow by squaring, since $\sqrt\Omega C_0=iZ/2$ and $C_0^\ast C_0+S=c\Omega+T/4$. The spectral graph decomposition also gives these expansions directly. Define the block matrix
+$$
+\mathcal K_\varepsilon=
+\begin{pmatrix}\sqrt\Omega&C_0/\sqrt d\\0&\sqrt S/\sqrt d\end{pmatrix}.
+$$
+Using the two marginal reference eigenvalues in the recomputed return gives the fixed-$\varepsilon$ limit $Y_\theta'\to\mathcal K_\varepsilon(A\otimes I)\mathcal K_\varepsilon^\ast$. This multiplication retains the off-diagonal entries of $A$. As $\varepsilon\downarrow0$, $\Omega\to|0\rangle\langle0|$, $C_0\to i|1\rangle\langle0|/2$, and $S\to c|0\rangle\langle0|$, proving the two asserted state limits. The errors for $A_\theta=A+O(\theta^2)$ vanish by the same expansions and entropy continuity.
+
+The decoder measures the environment POVM with elements $w_j(1,x_j)^\mathsf{T}(1,x_j)$. These elements sum to $I$. Its two output block families are exactly $w_j A,w_jK_j A K_j^\ast$. Trace contraction gives the residual comparison. The overlap $J^\ast K=\operatorname{diag}(1,t)$ gives overlap $1-b+bt$ between the two images of any purification of $A$. Consequently the squared trace residual of the compressed pair is at most $4[1-(1-b+bt)^2]$. The loss is $-2b\log t$ and the ratio is at most $4(1-t)/(-\log t)<4$. Pure sources attain the purification bound, and $t\uparrow1$ makes the supremum four. $\square$
+
+**Theorem 1088.2 (Exact entropy-loss preservation requires the entire flag dimension).** In the same chart take $A=I/2$, with $n$ distinct phase coordinates. At sufficiently small fixed positive $\theta$, every environmental CPTP encoder preserving $\Delta_\theta$ exactly has output dimension at least $n$, even with arbitrary noncommuting output program states. Dimension $n$ is attained.
+
+*Proof.* Such a channel sends the flag projectors to densities $\omega_j$ with mean $\Omega$. Restrict to $\operatorname{supp}\Omega$, where the encoded source is $I/2\otimes\Omega$. Loss preservation is equality in the original relative entropy under this channel because the retained marginals are unchanged. Petz equality gives a common reverse for source and reference, hence also equality in the opposite relative entropy. The source-reference Petz map for that opposite equality recovers the reference. In particular define $H_j=2V_jB_\theta V_j^\ast$, $H'=\sum_jw_j H_j\otimes\Omega^{-1/2}\omega_j\Omega^{-1/2}$, and $\Psi_j(F)=(\operatorname{id}\otimes\omega_j)(F)$. The explicit reverse formula gives $\Psi_j(H')=H_j$. Both $\Psi$ and the map from $H$ to $H'$ are unital CP and preserve the corresponding weighted source expectations. The two Schwarz inequalities force equality in every block variance $\Psi_j(H'^2)-\Psi_j(H')^2$, by taking their positive weighted traces. Writing $\omega_j$ in an eigenbasis gives $H'(u\otimes v)=H_j u\otimes v$ for every $v\in\operatorname{supp}\omega_j$, by expanding the sum of squared differences weighted by the positive eigenvalues. Self-adjointness of $H'$ therefore gives $\langle v,z\rangle(H_i-H_j)=0$ when $v,z$ lie in the two corresponding supports. For small $\theta$ all $H_j$ are distinct, so the supports are pairwise orthogonal. Taking the identity encoder proves attainment. $\square$
+
+**Theorem 1088.3 (The same physical encoder can double the testing exponent).** For the limiting encoded pair in Theorem 1088.1 the quantum Chernoff exponent is
+$$
+-\log\operatorname{Tr}[A^{1/2}L_0 A^{1/2}L_0],\qquad L_0=J^\ast K.
+$$
+Take $x=\pm1$ with equal weights and the pure source vector $(h+l)/\sqrt2$. Write $h_0=(1+t)/2$. The exact optimal equal-prior risks for $N$ copies of the original and encoded limiting pairs are respectively
+$$
+\frac{1-\sqrt{1-h_0^N}}2,\qquad
+\frac{1-\sqrt{1-h_0^{2N}}}2.
+$$
+The exponents are $-\log h_0$ and $-2\log h_0$. At finite $\varepsilon,\theta>0$, faithful sources attain exponents arbitrarily close to these values with the same construction and exactly preserved retained marginals.
+
+*Proof.* For an interior Chernoff parameter $s$ the encoded trace is $\operatorname{Tr}[A^sL_0 A^{1-s}L_0]$. In the eigenbasis of $A$, each pair of off-diagonal summands is minimized by $s=1/2$ by AM–GM, and the diagonal summands are constant. The support convention gives the limits at the endpoints. For the specified pure source the two original flags have identical probabilities under both hypotheses, and their conditional return vectors $K_{\pm1}(h+l)/\sqrt2$ are unit vectors with squared overlap $h_0$ against the source. Measuring the flags leaves every achievable error pair unchanged because both states are flag diagonal. The conditional pure-state Helstrom formula gives the first risk. The encoded pair is pure with overlap $h_0$, giving the second risk. Any reverse channel on the limiting $N$-copy experiment must have mean half-trace simulation error at least the risk difference, by pulling the optimal encoded test back through the channel.
+
+For the finite-parameter conclusion the Chernoff coefficient is continuous on pairs of fixed-dimensional densities, including at their support boundaries. For the upper limit use a fixed interior $s$ arbitrarily close in value to the optimum. For the lower limit take convergent subsequences of the minimizing parameters and of both spectral resolutions. Keep the nonnegative terms with both limiting eigenvalues positive in the double spectral sum. They converge to the supported trace at the limiting parameter, which is at least the minimum. Taking a faithful approximation $A_\theta=(1-\theta^2)A+\theta^2I/2$ in Theorem 1088.1 and using the quantum Chernoff theorem gives the claimed exponents. [Audenaert et al.](https://arxiv.org/abs/quant-ph/0610027) · [Nussbaum and Szkoła](https://arxiv.org/abs/quant-ph/0607216) $\square$
+
+The finite calculations can be replayed with the adjacent [direct matrix replay](../petz-environment-qubit-1088/replay.py). The arbitrary-input coefficient-six problem and the uniform compression problem in the strict-above-six class remain open.
+
+## 追加锚（本行以下为增补区）

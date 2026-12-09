@@ -1,0 +1,9 @@
+## 1088. Same-input environmental qubit compression at collapsing support
+
+Let $w_j>0$, $\sum_jw_j=1$, and let the real $x_j$ have a symmetric law under $w_j$, with $\sum_jw_jx_j^2=1$ and $|x_j|\le L$. In the retained computational basis use the Pauli matrix $X$, put $B_\theta=[I+(1-2c\theta^2)X]/2$ for $c>0$, and set $V_j=\operatorname{diag}(1,e^{i\theta x_j})$. For a source qubit density $A$ take the source and reference
+$$
+\rho_\theta=\bigoplus_j w_j V_j A V_j^\ast,\qquad
+\sigma_\theta=\bigoplus_j w_j V_j B_\theta V_j^\ast.
+$$
+Write $P_\theta,Q_\theta$ for the actual retained marginals and $Y_\theta=\sqrt{\sigma_\theta}(Q_\theta^{-1/2}P_\theta Q_\theta^{-1/2}\otimes I)\sqrt{\sigma_\theta}$. The loss is $\Delta_\theta=D(\rho_\theta\Vert\sigma_\theta)-D(P_\theta\Vert Q_\theta)$. A prime denotes the actual output of the encoder, or its recomputed return or loss. All trace norms here are unhalved. Write $h,l$ for the $+1,-1$ eigenvectors of $X$, $b=\langle l,Al\rangle>0$, $d=c+1/4$, and $t=\sqrt{c/d}$.
+

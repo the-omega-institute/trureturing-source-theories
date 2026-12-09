@@ -1,0 +1,17 @@
+**Theorem 1088.3 (The same physical encoder can double the testing exponent).** For the limiting encoded pair in Theorem 1088.1 the quantum Chernoff exponent is
+$$
+-\log\operatorname{Tr}[A^{1/2}L_0 A^{1/2}L_0],\qquad L_0=J^\ast K.
+$$
+Take $x=\pm1$ with equal weights and the pure source vector $(h+l)/\sqrt2$. Write $h_0=(1+t)/2$. The exact optimal equal-prior risks for $N$ copies of the original and encoded limiting pairs are respectively
+$$
+\frac{1-\sqrt{1-h_0^N}}2,\qquad
+\frac{1-\sqrt{1-h_0^{2N}}}2.
+$$
+The exponents are $-\log h_0$ and $-2\log h_0$. At finite $\varepsilon,\theta>0$, faithful sources attain exponents arbitrarily close to these values with the same construction and exactly preserved retained marginals.
+
+*Proof.* For an interior Chernoff parameter $s$ the encoded trace is $\operatorname{Tr}[A^sL_0 A^{1-s}L_0]$. In the eigenbasis of $A$, each pair of off-diagonal summands is minimized by $s=1/2$ by AM–GM, and the diagonal summands are constant. The support convention gives the limits at the endpoints. For the specified pure source the two original flags have identical probabilities under both hypotheses, and their conditional return vectors $K_{\pm1}(h+l)/\sqrt2$ are unit vectors with squared overlap $h_0$ against the source. Measuring the flags leaves every achievable error pair unchanged because both states are flag diagonal. The conditional pure-state Helstrom formula gives the first risk. The encoded pair is pure with overlap $h_0$, giving the second risk. Any reverse channel on the limiting $N$-copy experiment must have mean half-trace simulation error at least the risk difference, by pulling the optimal encoded test back through the channel.
+
+For the finite-parameter conclusion the Chernoff coefficient is continuous on pairs of fixed-dimensional densities, including at their support boundaries. For the upper limit use a fixed interior $s$ arbitrarily close in value to the optimum. For the lower limit take convergent subsequences of the minimizing parameters and of both spectral resolutions. Keep the nonnegative terms with both limiting eigenvalues positive in the double spectral sum. They converge to the supported trace at the limiting parameter, which is at least the minimum. Taking a faithful approximation $A_\theta=(1-\theta^2)A+\theta^2I/2$ in Theorem 1088.1 and using the quantum Chernoff theorem gives the claimed exponents. [Audenaert et al.](https://arxiv.org/abs/quant-ph/0610027) · [Nussbaum and Szkoła](https://arxiv.org/abs/quant-ph/0607216) $\square$
+
+The finite calculations can be replayed with the adjacent [direct matrix replay](../petz-environment-qubit-1088/replay.py). The arbitrary-input coefficient-six problem and the uniform compression problem in the strict-above-six class remain open.
+
