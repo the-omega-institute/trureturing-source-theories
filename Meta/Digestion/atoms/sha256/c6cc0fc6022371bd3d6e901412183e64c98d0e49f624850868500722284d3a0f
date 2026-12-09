@@ -1,0 +1,45 @@
+**Lemma 1024.1 (Commutator-weighted reference dispersion).** Put $\beta_i=\operatorname{Tr}B_i$ and $\tau_i=B_i/\beta_i$ after removing zero reference blocks. Then
+$$
+ \chi^2\sum_i\beta_i\|\tau_i-Q\|_2^2\le C_\kappa\Delta .
+\tag{1024.1}
+$$
+There is no positive eigenvalue assumption on $P$ or on the normalized conditional references.
+
+*Proof.* Set $K_u=(L_Q+uR_P)^{-1}P$ and $E_i(u)=A_i-B_iK_u-uK_u A_i$. Let $w_i=(\operatorname{Tr} A_i+\beta_i)/2$. The full-space loss identity of Theorem 209.1 and the four-sample bound of Theorem 180.1 give
+$$
+ \sum_{u\in\{1,2,3,4\}}\sum_i \|E_i(u)\|_2^2/w_i\le C\Delta.
+$$
+Indeed $L_{B_i}+uR_{A_i}\le2(1+u)w_i I$ on the Hilbert–Schmidt space, and $E_i$ belongs to its range. Let $b$ run over the distinct active ratios $q_l/p_k$ and put $d(u)=\prod_b(1+u/b)$. Each active ratio is at least $\kappa$. Then $d(u)E_i(u)$ is a polynomial of degree at most three. The possible top-degree term cancels since $uK_u$ tends to the support projection of $P$, and $\operatorname{supp}A_i\subseteq\operatorname{supp}P$. The polynomial and its derivative at zero are bounded in norm by a constant times their four sample norms. Since $d(0)=1$, $d'(0)\le4/\kappa$, and $d(u)$ is bounded at the four shifts in terms of $\kappa$, this proves
+$$
+ \sum_i\bigl(\|E_i(0)\|_2^2+\|E_i'(0)\|_2^2\bigr)/w_i
+ \le C_\kappa\Delta .
+\tag{1024.2}
+$$
+
+Work on one block and omit its label. Write $C=BQ^{-1}$, $H=Q^{-1}P$, $T=Q^{-1/2}BQ^{-1/2}$ and $L=Q^{-1/2}PQ^{-1/2}$. The Sylvester equation gives $K_0=H$, $K'_0=-Q^{-2}P^2$. Thus
+$$
+ A=CP+E(0),\qquad
+ [C,H]P=E'(0)+H E(0).
+\tag{1024.3}
+$$
+Hermiticity of $A,B$ gives $CP-PC^*=E(0)^*-E(0)$ and $C^*=Q^{-1}C Q$. Consequently
+$$
+ [T,L]=Q^{-1/2}(CP-PC^*)Q^{-1/2},
+ \qquad
+ [T,Q^{-1}L Q]L=Q^{-1/2}[C,H]P Q^{-1/2}.
+\tag{1024.4}
+$$
+Their norms are bounded by $C_\kappa e_0$, where $e_0=\|E(0)\|_2+\|E'(0)\|_2$.
+
+In an eigenbasis of $L$ let $\lambda_+\ge\lambda_-\ge0$ be its eigenvalues and $g=\lambda_+-\lambda_-$. We have $\lambda_+\ge1$ since $\operatorname{Tr}(QL)=1$. If $g=0$, $\chi=0$ and the required estimate is trivial. Otherwise the first identity in (1024.4) bounds $g|T_{-+}|$. Put $J=Q^{-1}LQ$. Direct two-by-two multiplication in this basis gives
+$$
+ |J_{-+}|=g\,Q_{++}|Q_{-+}|/\det Q,\qquad |J_{++}-J_{--}|\le C_\kappa g.
+$$
+Since $\chi=\|\sqrt Q[L,Q]\sqrt Q\|_2\le\sqrt2\,g|Q_{-+}|$, we have $\chi\le C_\kappa |J_{-+}|$. In the $-+$ entry of the second identity in (1024.4), divide by $\lambda_+\ge1$. The entry of $[T,J]$ is $(T_{--}-T_{++})J_{-+}+(J_{++}-J_{--})T_{-+}$. Its second term is bounded by $C_\kappa e_0$ by the first identity. This proves
+$$
+ \chi\|T-(\operatorname{Tr}T/2)I\|_2\le C_\kappa e_0.
+$$
+Conjugating by $\sqrt Q$ and replacing the scalar by $\beta=\operatorname{Tr}B$ yields $\chi\|B-\beta Q\|_2\le C_\kappa e_0$, since the replacement size is bounded by the trace deviation from the scalar product. By the first relation in (1024.3) it also gives $\chi\|A-\beta P\|_2\le C_\kappa e_0$. These estimates use only the larger eigenvalue of $L$.
+
+For labels with $\beta_i\ge w_i/2$, divide the squared reference estimate by $\beta_i$ and sum using (1024.2). For the other labels $\operatorname{Tr}A_i=2w_i-\beta_i$, so $\operatorname{Tr}(A_i-\beta_i P)=2(w_i-\beta_i)\ge w_i$. The source estimate and (1024.2) bound their total $\chi^2 w_i$ mass by $C_\kappa\Delta$. Since $\|\tau_i-Q\|_2\le2$ and $\beta_i\le w_i$, this part also satisfies (1024.1). $\square$
+
