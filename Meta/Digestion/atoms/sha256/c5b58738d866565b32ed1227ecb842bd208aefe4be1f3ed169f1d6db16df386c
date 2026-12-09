@@ -1,0 +1,96 @@
+**Theorem 1015.1 (Sharp copy and prior scale).** For each $\tau>0$ and $0<\rho<1/2$, there are positive constants $C_1,C_2,h_0$, depending only on the flag law, $\tau$ and $\rho$, such that for $0<h<h_0$, $Nh\ge\tau$ and $\rho\le\pi\le1-\rho$,
+$$
+ C_1 h\left(1+\log\frac{1}{(2\pi-1)^2+h}\right)
+ \le \frac{R_N^{\mathrm{bit}}(\pi)}{R_N^*(\pi)}-1
+ \le C_2 h\left(1+\log\frac{1}{(2\pi-1)^2+h}\right).
+\tag{1015.1}
+$$
+The upper bound uses the strategy of Theorem 1013.1. At equal prior this gives order $h\log(1/h)$, including along unbounded $Nh$. For a fixed interior prior different from $1/2$ the order is $h$. The same bounds hold on the faithful central ordinary-Petz realization of Theorem 1014.1.
+
+*Proof.* Write $b=2\pi-1$, $q_0=1-b^2$, $\bar c=\mathbb E c_i$, $m=\mathbb E X_i=1-h\bar c$ and $U=\max_i X_i$. The risk at fixed squared overlap $x$ is $g(q_0x)$, where $g(t)=(1-\sqrt{1-t})/2$. In particular
+$$
+\frac{q_0m^N}{4}\le R_N^*(\pi)\le \frac{q_0m^N}{2}
+\tag{1015.2}
+$$
+by the wordwise formula and rationalization.
+
+For the upper bound, use (1014.4) and $q_n\le q_0 U^n$. The logarithm of the ratio of the strategy's final parameter to $q_0 m^N$ is at most
+$$
+ \frac{3\operatorname{Var}(X)}{4m}
+ \sum_{n=0}^{N-1}\frac{q_0 U^n}{1-q_0U^{n+1}} .
+$$
+Here $\operatorname{Var}(X)=h^2\operatorname{Var}(c_i)$. For $n+1\le1/h$ the denominator is at least $b^2+C h(n+1)$ with $C>0$ uniform in the stated priors. Comparison with the integral of $(b^2+Ct)^{-1}$ bounds this initial sum by $C'h^{-1}(1+\log(1/(b^2+h)))$. The remaining denominator is bounded below and the remaining geometric sum is $O(1/h)$. The elasticity $t g'(t)/g(t)$ is uniformly bounded on $0<t\le U^N\le e^{-\tau\min_i c_i}$. Apply it to the two risk parameters and use $R_N^*(\pi)\ge g(q_0 m^N)$ by Jensen. Exponentiating proves the upper bound for small $h$.
+
+For the converse fix any two-state strategy. Write the hypothesis as $\Theta\in\{-1,1\}$ with $\mathbb E\Theta=b$. After $n$ copies let $S_n$ be the retained state and $z_n=\mathbb E[\Theta\mid S_n]$ its posterior bias. Set
+$$
+A_n=1-q_0m^n-\mathbb E z_n^2.
+$$
+Let $\widetilde z_n$ be the posterior bias when the entire prefix flag word is also retained, and $B_n^2=1-q_0\prod_{j=1}^n X_{I_j}$ the exact squared Helstrom bias for that word. Conditional on the word, the distribution of $S_n$ is the output of a POVM on a pure pair. The posterior overlap inequality (1012.3) therefore gives
+$$
+\mathbb E[\sqrt{1-\widetilde z_n^2}\mid I_1,\ldots,I_n]\ge\sqrt{1-B_n^2}.
+\tag{1015.3}
+$$
+Jensen implies $\mathbb E[\widetilde z_n^2\mid I_1,\ldots,I_n]\le B_n^2$. Pooling the words yields $A_n\ge0$ and
+$$
+A_n=\mathbb E(B_n^2-\widetilde z_n^2)+\mathbb E(\widetilde z_n-z_n)^2 .
+\tag{1015.4}
+$$
+
+Choose a fixed $\lambda>0$ smaller than $\tau/2$ and put $n_0=\lfloor\lambda/h\rfloor$. For $n\le n_0$, the suffix length $k=N-n$ has $kh\ge\tau/2$. If $Y$ is its independent squared overlap product, its optimal risk at bias $z$ is $V_k(z)=F_k(z^2)$ where
+$$
+F_k(t)=\mathbb E(1-\sqrt{1-Y+Yt})/2.
+$$
+We have $-F'_k(t)\ge m^k/4$, $F_k$ is convex, and $-V_k''(z)\ge m^k(1-U^k)/2$. These follow by differentiation, using $\mathbb E Y=m^k$ and $Y\le U^k$. The continuation of the given strategy has error at least $\mathbb E V_k(z_n)$, and the unrestricted error is $\mathbb E F_k(B_n^2)$ by multiplication of the word overlaps. Compare $z_n$ first to $\widetilde z_n$ by strong concavity of $V_k$, then compare $\widetilde z_n^2$ to $B_n^2$ by conditional convexity of $F_k$ and (1015.3). This proves, for a uniform positive $c$,
+$$
+R_N(\pi)-R_N^*(\pi)\ge c\,m^{N-n} A_n,\qquad n\le n_0 .
+\tag{1015.5}
+$$
+Here $R_N(\pi)$ denotes the error of the fixed strategy, and $1-U^k$ is uniformly bounded away from zero on this suffix range.
+
+We will also use a bound on the fourth moment of the prefix bias. The map $t\mapsto\sqrt{1-t}$ has second derivative at most $-1/4$ on $[0,1)$, and the quadratic tangent bound extends to $t=1$. At $B_n^2$ its derivative is bounded in absolute value uniformly over the prefix words for $n\le n_0$, because $1-B_n^2=q_0\prod_{j\le n}X_{I_j}$ is bounded below. Applying the quadratic tangent bound in (1015.3) gives $\mathbb E(\widetilde z_n^2-B_n^2)^2\le C A_n$. Since $B_n^2\le b^2+Cnh$ and conditional averaging decreases fourth moments, we have
+$$
+\mathbb E z_n^4\le C\big((b^2+nh)^2+A_n\big),
+\qquad
+\operatorname{Var}(z_n)=q_0(1-m^n)-A_n .
+\tag{1015.6}
+$$
+
+For a step from $n$ to $n+1$, write $i$ for the new flag, $t$ for the output state, and $Z=\mathbb E[\Theta\mid S_n,i,t]$. The flag has its common law independently of $S_n$, and $\mathbb E[Z\mid S_n,i]=z_n$. Define
+$$
+B_{n,i}^2=z_n^2+h c_i(1-z_n^2),
+\qquad
+M_{n,i}=B_{n,i}^2-\mathbb E[Z^2\mid S_n,i]\ge0 .
+$$
+The inequality again follows from (1015.3) for the current pure pair with prior determined by $z_n$. Put $e=Z-z_{n+1}$, $V_n=\mathbb E e^2$ and $L_n=\mathbb E M_{n,i}+V_n$. Since $z_{n+1}$ is the mean of $Z$ given $t$,
+$$
+A_{n+1}=mA_n+L_n .
+\tag{1015.7}
+$$
+
+Let $z_+,z_-$ be the two possible values of $z_{n+1}$ and $d_n=|z_+-z_-|$. If there is only one state of positive probability, repeat its value. Write $s=z_++z_-$ and $p=z_+z_-$. The two-state identity $z_{n+1}^2=sz_{n+1}-p$, followed by $\mathbb E[Z\mid S_n,i]=z_n$, gives
+$$
+\mathbb E[Z^2\mid S_n,i]
+=sz_n-p+\mathbb E[(2z_{n+1}-s)e+e^2\mid S_n,i].
+$$
+Multiply by $c_i-\bar c$ and average. The flag is independent of $S_n$, so the affine term vanishes. The remaining covariance of $B_{n,i}^2$ is $h\operatorname{Var}(c_i)\mathbb E(1-z_n^2)$. As $|2z_{n+1}-s|=d_n$, it follows that
+$$
+h\operatorname{Var}(c_i)\mathbb E(1-z_n^2)
+\le C(L_n+d_n\sqrt{L_n}) .
+\tag{1015.8}
+$$
+The constant uses the maximum of $|c_i-\bar c|$. For $n<n_0$ we have $\mathbb E(1-z_n^2)\ge q_0 m^n\ge c'>0$. Also $d_n\le2$, so (1015.8) implies $L_n\ge c''h^2$. Using (1015.7) and (1015.5) at $n_0$, this already gives relative regret at least a positive multiple of $h$ by (1015.2).
+
+For the logarithmic improvement, we may suppose the relative regret is at most $h(1+\log(1/h))$. Otherwise the bound in (1015.1) follows immediately. Equations (1015.2) and (1015.5) then give $A_n\le C h(1+\log(1/h))$ throughout the prefix range. For $n\ge h^{-3/4}$ this is $o((nh)^2)$ uniformly. If also $nh\ge b^2$, (1015.6) gives $\operatorname{Var}(z_n)\ge c nh$ and $\mathbb E(z_n-b)^4\le C(nh)^2$. For any two-valued real random variable of positive variance, the squared distance between its two values is at most four times its centered fourth moment divided by its variance. Indeed with centered values $r,-t$ it is $(r+t)^2\le4(r^2-rt+t^2)$, and the latter quadratic equals the centered moment ratio. Thus $d_n^2\le Cnh$ whenever $n+1$ is in this prefix range with both restrictions. In (1015.8) this gives
+$$
+L_n\ge c\,\frac{h^2}{nh}
+$$
+throughout the corresponding range of steps. To see this, either the term $C L_n$ is already at least half the left side, or one can square the bound from $C d_n\sqrt{L_n}$.
+
+The sum over $\lceil\max(h^{-3/4},b^2/h)\rceil\le n<n_0$ therefore adds a harmonic lower bound to the scale $h$ already proved. Equation (1015.7) discounts these terms by at most a fixed factor since $m^{n_0}$ is bounded below. Equations (1015.5) and (1015.2) preserve the resulting scale in relative error. More explicitly, the harmonic sum from this range plus one is bounded below by
+$$
+c_\lambda\big(1+\log(1/(b^2+h))\big).
+$$
+If $b^2$ is bounded away from zero, the added one suffices. Otherwise the sum is at least the positive part of $\log(\lambda/[C\max(h^{1/4},b^2)])$, and $\log(1/\max(h^{1/4},b^2))\ge \frac14\log(1/(b^2+h))$. This proves (1015.1) uniformly for every strategy. Any shared randomness chosen before sampling only averages such risks, so it cannot improve the lower bound.
+
+The physical realization is the common flag law with two opposite signs at each chosen radius from Theorem 1014.1. Local actions may depend on the sign as well as the radius. The proof conditions on the actual flag, so the calculation of $\operatorname{Var}(c_i)$ is unchanged by adding the two signs at each radius. $\square$
+
