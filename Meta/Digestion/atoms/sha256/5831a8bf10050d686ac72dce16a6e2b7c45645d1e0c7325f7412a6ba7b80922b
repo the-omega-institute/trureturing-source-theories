@@ -1,0 +1,11 @@
+**Corollary 88.2 (Critical rate for the bilateral high-frequency block).** Choose $n_0=\lceil hT/4000\rceil$, $n_1=\lceil h(1+h)T/4000\rceil$ and $p=e^{-ET}$. Every trial $X=P_0 X P_1$ has
+$$
+ \|Q_0[D-\mathcal L_pX]Q_1\|_{\rm HS}^2
+    =\|Q_0D Q_1\|_{\rm HS}^2\le4R^{2B}e^{-2ET}.
+$$
+For $B=o(T)$ this meets the critical residual scale of Proposition 86.3. Every trial supported wholly in $Q_0$ and $Q_1$ has variational objective at most $4R^{2B}e^{-ET}$.
+
+*Proof.* A pair with the same genuine frame under the two classes has difference $rh\,v_tu_t^{\mathsf T}$. The row-sum deficit of its cross transfer is half the row sum of the squared root differences. Since the original entries are at least $a/3$ and each coordinate of $v_t$ has modulus at most $\sqrt{2/3}$, this deficit is at most $r^2h^2/(4a)=h^2/21600$. Therefore $E\le\bar E=-2\log(1-h^2/21600)\le2h^2/21599$. Both chosen $n_i+1$ are at least $T\sqrt{c_i\bar E}/2$, using $32{,}000{,}000<40{,}498{,}125$. The shifts $\sqrt{\bar E/(4c_i)}$ are at most one. Substituting them in the Fourier bound from Theorem 88.1 gives $4R^{2B}e^{-(E+\bar E)T}$. The bilateral residual equality follows because each of $J_0X$ and $XJ_1$ is killed on one side. For a trial lying wholly in the bilateral tail use $\mathcal L_p\ge pI$ and maximize the scalar quadratic with linear term bounded by $2\|Q_0DQ_1\|_{\rm HS}\|X\|_{\rm HS}$. $\square$
+
+The other three residual blocks in Proposition 86.3 still require estimation. This new physical estimate comes from the independent Codex CLI proof *Actual Markov cross-transfer control of the bilateral Fourier residual*, with all endpoint sums and exact contrasts retained. The true supplies, Gram operators and variational identity are those in §§85–87.
+
