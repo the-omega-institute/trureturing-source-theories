@@ -1,0 +1,13 @@
+**Proposition 1070.2 (Reference contribution to the optimal perturbation).**
+If $p=R\epsilon^2$ with $R$ in a positive compact interval, and $f$ is the mean-zero vector of §1069, then the optimal gain above $S_t(0)$ is
+$$
+ \frac{1}{L}\mathbb E\left|\epsilon f+\tfrac23r(s-\mathbb Es)\right|^2
+       +o((\epsilon^2+r^2)/L).
+$$
+The negative of $\epsilon/(2L)$ times the vector inside the modulus gives an attaining physical perturbation to this precision.
+
+**Proof.**
+Section 1069 gives $g_0=\epsilon^2f+o(\epsilon^2)$. The projected loss gradient change from the reference pairing is $-2r\epsilon(s-\mathbb Es)+o(r\epsilon)$. The norm and its gradient change by $O(t\epsilon)$ and $O(t)$ respectively. In $2n_t(0)Dn_t(0)/S_b$, the change from $1/S_b-1/S_0(0)=(2/9)r+o(r)$ contributes $-(8/3)r\epsilon(s-\mathbb Es)+o(r\epsilon)$. Hence $g_t=\epsilon^2f+\frac23r\epsilon(s-\mathbb Es)+o(\epsilon^2+r\epsilon)$. Completing the square as above confines improving points to $\|\delta\|_a=O(\|g_t\|_a/L)$ and gives the optimal gain $(1+o(1))\|g_t\|_a^2/(\epsilon^2L)$. This also covers $g_t=0$, when the quadratic bound is nonnegative throughout the ball. Substitution of the approximate gradient gives the absolute error and the claimed perturbation. $\square$
+
+The ordinary proof extends §§1067–1069 for the same faithful classical-flag family. It retains both physical marginals and the actual complex reference projection. The unrestricted retained-qubit optimum remains open.
+

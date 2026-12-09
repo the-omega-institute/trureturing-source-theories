@@ -1,0 +1,60 @@
+**Theorem 1070.1 (Uniform sign and critical source penalty).**
+On the mean-zero ball $\max_i|\delta_i|\le K\epsilon$ for fixed $K>0$, the faithful ordinary Petz score satisfies
+$$
+ S_t(0)=6-\epsilon^2B_0-4(1-k^2)p-8r+o(d),
+ \qquad
+ 0\le\sup_\delta S_t(\delta)-S_t(0)\le O(b^2/L)=o(d).
+$$
+The score is therefore strictly below six throughout the ball for sufficiently small parameters. For bounded mean-zero $Z$ the perturbation $\delta=\epsilon\sqrt{d/L}\,Z$ adds the sharp term $-4d\,\mathbb E|Z|^2+o(d)$ to $S_t(0)$. All estimates are uniform over the stated bounds, including moving positive flag laws.
+
+**Proof.**
+Keep $w=1+u$, $j=G+\epsilon^2W$, $z=1+\eta$, and the other flag coordinates from §1068. Put $F=1-k^2p|j|^2/w$ and let $x$ denote $X_i/a_i$. The Schur complement proof of faithfulness in §1068 is uniform in these parameters. The physical reference matrix after removing $a_i(1-\tau)$ is
+$$
+ H_t=\begin{pmatrix}w&-k\sqrt p\,jt\\-k\sqrt p\,\bar jt&t^2\end{pmatrix}.
+$$
+Its two-dimensional root formula gives the continuous Kraus limit in §1068. At positive $t$, its normalized Kraus matrix is
+$$
+ \frac{1}{\sqrt{w+t^2+2t\sqrt{wF}}}
+ \begin{pmatrix} w+t\sqrt{wF}&-k\sqrt p\,j\\
+                 -k\sqrt p\,\bar jt&t+\sqrt{wF}\end{pmatrix}.
+$$
+Write $n_t=\|\rho-Y\|_1/(k\sqrt p)$ and $l_t=\Delta/(k^2p)$, with $n_0,l_0$ their limits as $t\to0$. The scalar block logarithms cancel by the exact marginals.
+
+We first expand the aligned tilt at $t=0$. In the baseline $W=T=C=0$ use Theorem 1066.1, and write $(n_a,l_a)$ for the corresponding scaled norm and loss. Let $dn_W,dl_W$ be the exact $p=0$ differences from changing $j=G$ to $j=G+\epsilon^2W$ in the two boundary expressions of §1068. Direct expansion yields
+$$
+\begin{aligned}
+ n_0(0)-n_a
+ &=dn_W-k\sqrt p\,\epsilon^2\mathbb E[sT]+\epsilon^3\mathbb E T^2/6
+       +O(\epsilon^4+p\epsilon^2+\sqrt p\,\epsilon^3),\\
+ l_0(0)-l_a
+ &=dl_W-k\sqrt p\,\epsilon^3\mathbb E[sT]+\epsilon^4\mathbb E T^2/2
+             +\ell\epsilon^4\mathbb E C^2/(2k^2)
+       +O(\epsilon^5+p\epsilon^3+\sqrt p\,\epsilon^4+p^2(1+L)\epsilon^2).
+\end{aligned}
+$$
+For the first line, the two real off-diagonal coordinates and the diagonal difference have aligned values $(-3\epsilon s+O(\epsilon^2+p\epsilon),0,-3k\sqrt p\,\epsilon s+O(\sqrt p\,\epsilon^2+p^{3/2}\epsilon))$. The $T$ shift adds $2\sqrt q\,\eta$ to the real coordinate and $-\epsilon^2T+O(p\epsilon^2)$ to the last one. The $C$ shift adds $O(\sqrt p\,\epsilon^2)$ to the last one. Expanding the Euclidean norm on residuals of length comparable to $\epsilon$ gives the displayed linear pairing and transverse square. The finite-$p$ correction to the $W$ difference is $O(p\epsilon^2)$ by the coordinate derivatives in §1068.
+
+For the second line, the two roots are $\lambda v+p^3zR(p,v/z-1)$ and $(1-\ell p)z+(\ell p-\lambda)v-p^3 zR(p,v/z-1)$, with the analytic bounded $R$ of §1068. Average the entropy expansions against the flag law. The affine terms in the $p^3(1+L)$ remainder cancel by the means, leaving $O(p^3(1+L)\epsilon^2)$ in the unscaled loss. The high-root variation starts with $\mathbb E\eta^2/2$. The low-root and reference pivot variation starts with $\ell p\,\mathbb E[v\log(v/w)]$, with correction $O(p^2\epsilon^3)$ from replacing $\lambda$ by $\ell p$. The remaining source pivot contributes $-k^2p\,\mathbb E(\eta u)$ at first order, and the $\log F$ pivot gives $dl_W$ in the scaled loss up to $O(p\epsilon^3+\sqrt p\,\epsilon^4)$. These bounds use derivatives on compact intervals for both the low root divided by $p$ and the high root.
+
+The boundary optimizer cancels the first $W$ variations exactly. The two linear $T$ terms also cancel at leading order in $n^2-S_a l$, where $S_a=n_a^2/l_a$. The quadratic terms give exactly the penalties of §1068. The resulting score error is $O(\epsilon^3+p\epsilon+\sqrt p\,\epsilon^2+p^2(1+L))=o(\epsilon^2+p)$. Thus $S_0(0)=6-\epsilon^2B_0-4\ell p+o(\epsilon^2+p)$, with $n_0(0)/\epsilon\to3$ and $l_0(0)/\epsilon^2\to3/2$.
+
+For the signed reference correction, write $\gamma=\sqrt{(w-t^2)^2+4k^2p|j|^2t^2}$ and $\Pi_-$ for the projection on the small eigenvalue of $H_t$. Its actual complex pairing is
+$$
+ \operatorname{Tr}[x(\Pi_--E_{11})]
+ =\frac{2k^2p\sqrt q\,t\,\operatorname{Re}[(z+\delta)\bar j]}{\gamma}
+ +\frac{2k^2p|j|^2t^2(x_{00}-x_{11})}{\gamma(\gamma+w-t^2)} .
+$$
+The first term includes the product $(\operatorname{Im}\delta)(\operatorname{Im}j)$. After splitting off $(\log t^2)\Pi_-$ in the spectral logarithm as in §1067, the remaining analytic pairing has mean $O(pt\epsilon^2)$ at $\delta=0$. It factors $pt$ and its linear flag variations cancel by the means. Its derivative in the direction $H$ of the complex source is $O(pt\epsilon)\|H\|_a$ by the off-diagonal factor $\sqrt p\,j$. The diagonal term in the displayed equation contributes $O(tr\epsilon^2)$ after scaling. Since $\mathbb E j=0$ and $j=-\epsilon s+O(\epsilon^2)$, the averaged leading off-diagonal pairing at zero has $\mathbb E\operatorname{Re}(z\bar j)/\gamma=\epsilon^2(1+O(\epsilon+t^2+\sqrt p\,\epsilon))$. It follows that
+$$
+ l_t(0)-l_0(0)=2r\epsilon^2(1+o(1)),\qquad n_t(0)-n_0(0)=O(t\epsilon).
+$$
+The norm estimate follows by differentiating the displayed Kraus matrix. The scaled residual vector at zero has coordinates varying by $O(t\epsilon)$, since the variation vanishes at the zero flag jets. As $t=o(r)$, the loss increases the denominator by the stated relative amount and the score changes by $-8r+o(r)$.
+
+For $\delta$ in the full ball the shift in loss from the reference logarithm is affine. The true source entropy Hessian estimate in §1068 therefore holds with no change of coefficient, $D^2l_t=(2L+O(1+pL))I$ in the weighted real quadratic form. In its spectral proof the roots are comparable to $p$ and one, the rotation angle is $O(\sqrt p)$, and the error $pL$ stays bounded at arbitrary rates. With $S_b=S_t(0)$, put $G_t(\delta)=l_t(\delta)-n_t(\delta)^2/S_b$. The squared norm has the two-sided global tangent remainder $O(\|\delta\|_a^2)$ by the indefinite-block estimate and the triangle inequality of §1068. Those estimates are uniform because the baseline scaled contrast is comparable to $\epsilon$. Thus
+$$
+ G_t(\delta)=\langle g_t,\delta\rangle_a+L\|\delta\|_a^2+O(\|\delta\|_a^2),
+$$
+where $g_t$ is the projected gradient at zero. The loss-gradient argument in §1068 yields $Dl_0=-2\epsilon\mathbb E[s\operatorname{Re}H]+O(\epsilon^2+p(1+L)\epsilon)\|H\|_a$. Its reference change is $O(r\epsilon)\|H\|_a$ by the complex pairing. The norm gradient has $Dn_t=-2\mathbb E[s\operatorname{Re}H]+O(\epsilon+p+t)\|H\|_a$, by the same residual unit vector and the $O(t)$ change of its tangent. These estimates also hold pointwise for the coefficients of the weighted pairings. Since $2n_t(0)/S_b=\epsilon+O(\epsilon b)$, the leading gradients cancel and $\|g_t\|_\infty=O(\epsilon b)$.
+
+The loss itself satisfies $l_t(\delta)\ge l_t(0)-O(\epsilon^2/L)\gtrsim\epsilon^2$ by its gradient bound and the entropy Hessian. Completing the square in $G_t$ and using $S_t(\delta)-S_b=-S_b G_t(\delta)/l_t(\delta)$ yields the asserted bound because $b^2/L=o(d)$. The positive constant part of $B_0$, the positive population coefficient, and the signed $8r$ coefficient give strict exclusion. At the critical scale the linear term in $G_t$ is $o(\epsilon^2d)$ and its Hessian contributes $L\|\delta\|_a^2$. There $l_t(\delta)\sim3\epsilon^2/2$, giving the stated coefficient. $\square$
+
