@@ -617,3 +617,64 @@ Thus the Gram matrix with entries $\int \beta_0(t)e^{i(\omega_i-\omega_j)t}\,dt$
 This consequence gives a bound without an input inverse for every fixed finite dimension. The constant in the displayed proof depends on the number of actual frequencies. Uniformity over arbitrary dimensions remains a separate question. [Finite-frequency evaluation in Lean](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Analytic/PetzLogisticEvaluation.lean)
 
 ## 追加锚（本行以下为增补区）
+
+## 1039. Exact loss decomposition for retained-classical sources
+
+**Theorem 1039.1 (Sharp ordinary recovery with classical retained correlation).** Let $H=\mathbb C^2$, let $E$ be any finite-dimensional environment, and let $B$ be a joint density with faithful retained marginal $Q=\operatorname{Tr}_E B$. Suppose the source is supported by $B$ and has the form
+$$
+ \rho=\sum_{j=0}^1 \lambda_j |u_j\rangle\langle u_j|\otimes T_j
+$$
+in an orthonormal retained basis, with probability weights $\lambda_j$ and environmental densities $T_j$. Write $P=\operatorname{Tr}_E\rho$, $\Delta=D(\rho\Vert B)-D(P\Vert Q)$, and $R_B(Z)=\sqrt B(Q^{-1/2}ZQ^{-1/2}\otimes I)\sqrt B$. Then $\|\rho-R_B(P)\|_1^2\le c_Q\Delta\le6\Delta$, with the coefficient $c_Q$ of (980.2). The supremum over positive loss is six even within faithful, genuinely correlated sources. When the environment is a shared classical flag, the condition on $\rho$ is precisely pairwise commutativity of its retained source blocks.
+
+*Proof.* Set $\rho_j=|u_j\rangle\langle u_j|\otimes T_j$ and $P_j=|u_j\rangle\langle u_j|$ for the positive weights. Both $\rho=\sum_j\lambda_j\rho_j$ and $P=\sum_j\lambda_jP_j$ are orthogonal mixtures. The mixing entropy appears equally in $\operatorname{Tr}\rho\log\rho$ and $\operatorname{Tr}P\log P$, and the other two entropy terms are linear. Thus
+$$
+ \Delta=\sum_j\lambda_j\bigl[D(\rho_j\Vert B)-D(P_j\Vert Q)\bigr]=\sum_j\lambda_j\Delta_j .
+$$
+Each branch is supported by $B$ and has nonnegative loss by data processing. Apply the product-source Theorem 980.1 to each branch with the same $B$. Linearity of $R_B$, the triangle inequality and weighted Cauchy–Schwarz now give
+$$
+ \|\rho-R_B(P)\|_1\le\sqrt{c_Q}\sum_j\lambda_j\sqrt{\Delta_j}\le\sqrt{c_Q\Delta}.
+$$
+For a shared classical flag, simultaneous diagonalization proves the claimed equivalence. For sharpness, in each faithful near-six reference from §951 take the pure retained projector $V$ of that example and perturb the source from $V\otimes I_E/2$ to $(1-\lambda)V\otimes I_E/2+\lambda(I-V)\otimes T_1$ with faithful $T_1\ne I_E/2$. The source is faithful and correlated for $0<\lambda<1$. At each fixed reference the positive loss and score are continuous at $\lambda=0$. Choosing a sufficiently small positive weight for each reference preserves convergence to six. $\square$
+
+**Corollary 1039.2 (Coherence cost at fixed source marginals).** Assume $B>0$. For any source $\rho$, pinch the retained system in a rank-one basis diagonalizing its actual marginal $P$, and call the resulting source $\chi$. Put $d=D(\rho\Vert\chi)$ and $m=\operatorname{Tr}[(\rho-\chi)\log B]$. Then
+$$
+ \|\rho-R_B(P)\|_1
+ \le \sqrt{2d}+\sqrt{c_Q(\Delta-d+m)}.
+$$
+The two source marginals of $\chi$ agree with those of $\rho$. Consequently $m$ is invariant under subtracting any local sum $U\otimes I+I\otimes V$ from $\log B$.
+
+*Proof.* Pinching gives $\operatorname{Tr}\rho\log\chi=\operatorname{Tr}\chi\log\chi$ on the relevant support, so the true loss of $\chi$ is $\Delta-d+m$. The marginal $P$ and hence its ordinary return stay fixed. Apply quantum Pinsker to $\rho,\chi$ and Theorem 1039.1 to $\chi$. The invariance of $m$ follows by partial traces. $\square$
+
+## 1040. Joint collapse with noncommuting tracial environmental perturbations
+
+**Theorem 1040.1 (Collapse and perturbation at independent rates).** Keep the physical states and notation of Theorem 655.1. In particular $P$ is a fixed faithful coherent qubit, $\omega$ is faithful, and the four coefficient operators $U,V,W,D$ belong to the indicated tracial environmental algebra, with vanishing environmental means. Take $\tau\downarrow0$ and $t\to0$ along any joint path with $t\ne0$. For $\mathcal Q>0$, the actual squared full trace error divided by the actual Umegaki loss tends to
+$$
+ 2(\varphi\operatorname{Tr}_R|E_1|)^2/\mathcal Q
+ \le C_P=6-4\det(P)/P_{11},
+$$
+where $P_{11}$ is the retained population at the collapsing coordinate, indexed from zero. The difference between the score and this quadratic ratio tends to zero uniformly at bounded coefficient norms and $\mathcal Q$ bounded away from zero, including varying environmental dimensions and faithful tracial base densities. The same value $C_P$ is sharp by the faithful noncommuting directions of §658.
+
+*Proof.* In this proof write $A=Q_\tau\otimes I$, $K=\left(\begin{smallmatrix}U&W\\W^*&V\end{smallmatrix}\right)$, $Z=A^{1/2}KA^{1/2}$ and $F=P+tD$. Commutation with $\omega$ cancels every environmental logarithm from the true relative entropy. The other reference base logarithm cancels by $\varphi(D_{ij})=0$. Thus the true loss is
+$$
+ \Delta=\varphi\operatorname{Tr}_R[F\log F-P\log P-F\{\log(A+tZ)-\log A\}].
+$$
+For $u>0$ put $R=(A+uI)^{-1}$, $C=R^{1/2}AR^{1/2}$ and $J=R^{1/2}ZR^{1/2}$. With $k=\|K\|$, one has $0\le C\le I$, $J=C^{1/2}KC^{1/2}$, and $J^2\le k^2 C$. For integers $n\ge2$, the spectral inequalities for the Hermitian $J$ give $-k^{n-2}J^2\le J^n\le k^{n-2}J^2$, and hence $-k^nC\le J^n\le k^nC$. The latter holds for $n=1$ directly. Since $\int_0^\infty RAR\,du=I$, each coefficient of the Neumann expansion of the logarithm difference has norm at most $k^n$. This gives a quadratic Taylor expansion with a uniform $O(|t|^3)$ remainder for $|t|k\le1/2$. The expansion of $F\log F$ has a uniform traced remainder since $P$ is fixed faithful, $\|D\|$ is bounded and $\varphi$ is normalized. The environmental means cancel the linear term, giving
+$$
+ \Delta=\frac{t^2}{2}\left[
+ \langle D,\mathcal T_P D\rangle-2\varphi\operatorname{Tr}_R(D\,D\log_A[Z])
+ -\varphi\operatorname{Tr}_R(P\,D^2\log_A[Z,Z])
+ \right]+O(|t|^3).
+$$
+The first log derivative tends in norm to $\operatorname{diag}(U,V)$. For the second derivative use $-D^2\log_A[Z,Z]=2\int_0^\infty RZRZR\,du$. To see the coefficients, write $h=1-\tau$, $l=\tau$, $L=(\log h-\log l)/(h-l)$ and put $I_{hhl}=(L-1/h)/(h-l)$ and $I_{hll}=(1/l-L)/(h-l)$. These are the integrals with denominators $(h+u)^2(l+u)$ and $(h+u)(l+u)^2$. The two diagonal blocks are $U^2+2hl I_{hhl}WW^*$ and $V^2+2hl I_{hll}W^*W$. The upper cross block is $2\sqrt{hl}(h I_{hhl}UW+l I_{hll}WV)$. Thus the limit of the negative second derivative is $\operatorname{diag}(U^2,V^2+2W^*W)$, uniformly at bounded operator norms. The bracket tends to $\mathcal Q$.
+
+For the actual return take $S(t)=\sqrt{A+tZ}\,A^{-1/2}$. Its square-root resolvent expansion is obtained from
+$$
+ \sqrt{A+tZ}-\sqrt A=\pi^{-1}\int_0^\infty u^{1/2}\left[(A+uI)^{-1}-(A+tZ+uI)^{-1}\right]du.
+$$
+After the right normalization, the $(i,j)$ block in the $n$th coefficient has integrand bounded by $u^{1/2} k^n \sqrt{a_i}/[(a_i+u)(a_j+u)]$, where $a_0=h$, $a_1=l$. Indeed the two endpoint factors are $\sqrt{a_i}/(a_i+u)$ and $1/(a_j+u)$, and each intervening $AR$ is a contraction. The scalar integral without $\sqrt{a_i}$ and $k^n$ is $\pi/(\sqrt{a_i}+\sqrt{a_j})$, also for equal arguments by continuity. Each block coefficient therefore has norm at most $k^n$, so the full coefficient has norm at most $2k^n$. For $n=1$ the block is exactly $\sqrt{a_i}K_{ij}/(\sqrt{a_i}+\sqrt{a_j})$, which tends to the $(i,j)$ block of $L$ in §655. This yields $S(t)=I+tL_\tau+O(t^2)$ uniformly in $\tau$, with $L_\tau\to L$.
+
+The trace residual is $\varphi\operatorname{Tr}_R|F-S(t)P S(t)^*|$ because all operators inside the absolute value commute with the environmental density. The operator-norm remainder controls this trace with factor at most two. Therefore $e=|t|(\varphi\operatorname{Tr}_R|E_1|+o(1))$, while $\Delta=t^2(\mathcal Q+o(1))/2$. These errors are uniform in the stated range. Taking the ratio and applying (655.1) proves the bound. The same uniform expansions give attainment in §658 without a restriction on the relative rates. $\square$
+
+Theorem 1039.1 uses the product-source bound of Continuation XV and the physical near-six family of Continuation XIII. Section 1040 reuses the tracial quadratic inequality of Continuation VIII. The uniform relative-log coefficient estimate comes from the independent Codex CLI derivation for classical environmental flags. The square-root resolvent bound on two retained spectral blocks extends the joint limit to the noncommuting tracial model. A 100-digit replay of the states of §658 evaluated the actual loss and return on both sides of the previous rate condition. The unrestricted retained-rank-two constant and the loss-relative regime with a degenerating quadratic coefficient remain open. [Theorem 980.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md) · [Proposition 951.3](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md) · [Theorem 655.1 and §658](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VIII.md)
+
+## 追加锚（本行以下为增补区）

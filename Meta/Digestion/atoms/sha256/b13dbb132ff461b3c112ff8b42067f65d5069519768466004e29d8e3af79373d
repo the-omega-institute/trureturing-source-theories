@@ -1,0 +1,9 @@
+**Corollary 1039.2 (Coherence cost at fixed source marginals).** Assume $B>0$. For any source $\rho$, pinch the retained system in a rank-one basis diagonalizing its actual marginal $P$, and call the resulting source $\chi$. Put $d=D(\rho\Vert\chi)$ and $m=\operatorname{Tr}[(\rho-\chi)\log B]$. Then
+$$
+ \|\rho-R_B(P)\|_1
+ \le \sqrt{2d}+\sqrt{c_Q(\Delta-d+m)}.
+$$
+The two source marginals of $\chi$ agree with those of $\rho$. Consequently $m$ is invariant under subtracting any local sum $U\otimes I+I\otimes V$ from $\log B$.
+
+*Proof.* Pinching gives $\operatorname{Tr}\rho\log\chi=\operatorname{Tr}\chi\log\chi$ on the relevant support, so the true loss of $\chi$ is $\Delta-d+m$. The marginal $P$ and hence its ordinary return stay fixed. Apply quantum Pinsker to $\rho,\chi$ and Theorem 1039.1 to $\chi$. The invariance of $m$ follows by partial traces. $\square$
+
