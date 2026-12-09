@@ -1,0 +1,34 @@
+**Theorem 1019.2 (Finite output with exact discarded contrast).** Use any selector decomposition from §1018 or Theorem 1019.1. Let $V_0$ be a finite set of kept selectors, $t=\sum_{v\notin V_0}p_v$, and set
+$$
+ e_{\rm tail}=\sum_{v\notin V_0}p_v e_v,\qquad
+ \Delta_{\rm tail}=\sum_{v\notin V_0}p_v\Delta_v.
+$$
+Copy the kept selector blocks and erase all other selectors to one environment flag. The resulting environmental CPTP map $M$ has output dimension at most $1+\sum_{v\in V_0}\sum_{j:w_j^{(v)}>0}\dim\mathcal H_j$. With actual recomputation its loss and contrast are
+$$
+ \Delta_M=\Delta-\Delta_{\rm tail},\qquad e_M=e-e_{\rm tail}.
+\tag{1019.1}
+$$
+Its ordinary reference Petz decoder $D_M$ returns $Y$ exactly and satisfies
+$$
+ \|\rho-D_M(M\rho)\|_1=e_{\rm tail},\qquad
+ \|MY-Y_M\|_1\le e_{\rm tail}.
+\tag{1019.2}
+$$
+At any copy number $N$ the resulting two simulations of the binary experiments have maximum label error at most
+$$
+ \min\{Ne_{\rm tail},\,2[1-(1-t)^N]\}
+\tag{1019.3}
+$$
+in full trace norm. Fix $\eta>0$. Then $e_{\rm tail}\le a\sqrt{\Delta}$ with $a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ preserves a strict score above $6+\eta$ at level $6+\eta/2$. The stronger $e_{\rm tail}=o(\Delta)$ suffices for convergence of both experiment errors along bounded $N\Delta$. If the possible conditional scores are bounded by $C$, then $e_{\rm tail}^2\le Ct\Delta_{\rm tail}$.
+
+*Proof.* Put $s_j=\sum_{v\in V_0}p_vw_j^{(v)}$. The selector channel has kept weights $p_vw_j^{(v)}$ and failure effect $(1-s_j)I$ on block $j$. Each normalized branch has actual marginals $P,Q$. The failure source and reference are therefore $tP,tQ$, and the actual failure return is $tP$. This block contributes zero to the contrast and contributes $tD(P\Vert Q)$ to the joint relative entropy. The kept blocks have exact homogeneity, proving (1019.1).
+
+On each supported kept block the reference-root factors and the copy Kraus factor give exactly the merging inclusion in $D_M$. For a failure input $X$ supported on $Q$, the decoded block $j$ is
+$$
+ \frac{1-s_j}{t}\sqrt{B_j}
+      \bigl(Q^{-1/2}XQ^{-1/2}\otimes I_j\bigr)\sqrt{B_j}.
+$$
+Omit this branch if $t=0$. The sum of the failure reference marginals is $tQ$, so the displayed formula preserves the trace on that support. Together with the kept inclusions and a reset from the orthogonal compressed reference kernel, it gives the completed ordinary reference decoder. In particular $tP$ decodes to $\bigoplus_j(1-s_j)Y_j$. Hence $D_M(Y_M)=Y$, while the decoded source has blocks $s_j A_j+(1-s_j)Y_j$. The latter identity gives the exact first error in (1019.2). For the second, the only possible difference is in the failure flag and equals the retained partial trace of $\bigoplus_j(1-s_j)(Y_j-A_j)$. Trace-norm contraction proves the bound.
+
+For (1019.3), telescoping bounds the tensor error by $N$ times the one-copy error. Also each relevant pair of compared states contains the same positive kept contribution of mass $1-t$ and each failure contribution has trace $t$. Their tensor powers contain the same positive all-kept contribution of mass $(1-t)^N$, which gives the other bound. For strict-score transfer use $e_M=e-e_{\rm tail}>\sqrt{6+\eta/2}\sqrt\Delta$ and $\Delta_M\le\Delta$. The finite output and residual positivity rule out $\Delta_M=0$ by equality in relative-entropy data processing. Finally Cauchy–Schwarz on the discarded weights gives $e_{\rm tail}^2\le t\sum_{v\notin V_0}p_v e_v^2\le Ct\Delta_{\rm tail}$. $\square$
+
