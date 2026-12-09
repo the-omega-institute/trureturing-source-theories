@@ -1,0 +1,31 @@
+**Corollary 1033.3 (A faithful conditional-mutual-information violation at arbitrarily small loss).** Use the same $A,B$, and add a classical two-valued label $L$. For every $0<\epsilon\le10^{-6}$, take the joint source
+$$
+\Omega_{LRE}=\epsilon |1\rangle\langle1|_L\otimes A+
+(1-\epsilon)|0\rangle\langle0|_L\otimes B_\epsilon,\qquad
+B_\epsilon=\frac{B-\epsilon A}{1-\epsilon}.
+$$
+Here $R$ is the retained qubit and $E$ is the discarded classical flag. This is a faithful three-qubit state, classical on both $L$ and $E$. Its actual ordinary Petz recovery of $E$ from $R$ satisfies
+$$
+2\bigl(1-F(\Omega,(\operatorname{id}_L\otimes\mathcal R_B)(\Omega_{LR}))\bigr)
+> I(L:E\mid R)_\Omega>0 .
+$$
+In particular the ordinary exponential fidelity bound fails along a sequence with conditional mutual information tending to zero and a fixed faithful diagonal reference $B$.
+
+*Proof.* The $RE$ marginal is exactly $B$, whose least eigenvalue is $49/10000$. Since $A\le I$, $B_\epsilon$ is a faithful density matrix in the indicated range. Expanding the relative entropy on the two labels before and after the trace gives
+$$
+I(L:E\mid R)_\Omega=\epsilon\Delta+(1-\epsilon)\Delta_\epsilon,
+$$
+where $\Delta_\epsilon$ is the genuine relative-entropy loss of the pair $(B_\epsilon,B)$. Thus it is positive. Put $Y_\epsilon=\mathcal R_B(\operatorname{Tr}_E B_\epsilon)$. The joint root fidelity is exactly $\epsilon F(A,Y)+(1-\epsilon)F(B_\epsilon,Y_\epsilon)$. Its linear deficit is bounded below by $2\epsilon(1-F(A,Y))$.
+
+For two faithful density matrices $M,B$, scalar Jensen gives $D(M\Vert B)\le\log\operatorname{Tr}(M^2 B^{-1})$. Apply Jensen to $\log(m_i/b_j)$ with weights $m_i|\langle u_i,v_j\rangle|^2$ from the two eigenbases. Using $\log(1+x)\le x$ and expanding the trace at $M=B$, we obtain $D(M\Vert B)\le\operatorname{Tr}((M-B)^2 B^{-1})$. Therefore
+$$
+(1-\epsilon)\Delta_\epsilon
+\le\frac{\epsilon^2}{1-\epsilon}
+  \frac{\operatorname{Tr}((B-A)^2)}{\lambda_{\min}(B)}
+\le\frac{2\epsilon^2}{(1-\epsilon)(49/10000)}
+<\epsilon\,\frac{409}{10^6}.
+$$
+The first inequality also uses nonnegativity of the retained relative entropy. The second uses $\operatorname{Tr}(A^2),\operatorname{Tr}(B^2)\le1$ and $\operatorname{Tr}(AB)\ge0$. The last bound follows by substituting $\epsilon=10^{-6}$ in the increasing coefficient. Compare with the gap $695/10^6$ of Theorem 1033.2. The same estimate gives $I(L:E\mid R)\to0$.
+
+Theorem 983.4 already gives a two-flag violation for a product source with coherent reference blocks. Theorem 1033.2 locates the loss of the phase condition when the full reference is diagonal and the fine source carries opposite phases. The conditional-mutual-information conclusion uses two classical ends and an actual fixed diagonal $RE$ marginal. Bhattacharya's general ordinary recovery counterexample in §3 of the published version uses diagonal pinching with an off-diagonal reference. [Theory §983](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md#983-source-sensitive-finite-recovery-and-a-flagged-obstruction-beyond-the-collapse-window) · [Bhattacharya, arXiv:2309.02074v4](https://arxiv.org/abs/2309.02074v4)
+

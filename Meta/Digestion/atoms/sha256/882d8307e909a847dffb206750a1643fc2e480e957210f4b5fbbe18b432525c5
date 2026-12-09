@@ -1,0 +1,4 @@
+## 1033. Ordinary Petz recovery with diagonal flag references
+
+Use natural logarithms and root fidelity $F(A,Y)=\|\sqrt A\sqrt Y\|_1$. Let $A=\bigoplus_i A_i$ be a qubit with classical environment flags and let the faithful reference be $B=\bigoplus_i\operatorname{diag}(q_0a_i,q_1b_i)$, where $(a_i)_i,(b_i)_i$ are positive probability vectors and $q_0+q_1=1$. Write $P=\sum_i A_i$, $z_i=(A_i)_{01}$, $z=P_{01}$, and let $\Delta=D(A\Vert B)-D(P\Vert\operatorname{diag}(q_0,q_1))$. The channel is the partial trace of the flag. The ordinary Petz return is $Y=\bigoplus_i Y_i$ with $Y_i=D_iPD_i$ and $D_i=\operatorname{diag}(\sqrt{a_i},\sqrt{b_i})$. The map is CPTP because $\sum_i D_i^2=I$.
+
