@@ -1,0 +1,4 @@
+## 23. A positive full-data fibre with different leaf-profile transport
+
+This continuation strengthens the hub-endpoint example of Proposition 21.1 in a different family: the sharp transport coefficient between matched positive leaf profiles varies along a continuum with identical complete boundary heat and dynamic Dirichlet-to-Neumann data. Proposition 21.1, including the independence of its symmetric leaf-face distances from the bridge, retains its stated scope. The observation obstruction also has an exact passive interval-PDE realization. The target inferred from that PDE is the physical logarithmic-mean distance on its calibrated design graph; no identification with the PDE's intrinsic nonlinear transport is used.
+

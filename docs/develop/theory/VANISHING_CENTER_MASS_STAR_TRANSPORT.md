@@ -1051,3 +1051,291 @@ Gladbach–Kopfer–Maas Theorems 1.1 and 1.4 concern spatial mesh refinement. G
 The critical-rate derivation and the sharp-switch derivation were independently audited before this append. Their source SHA-256 digests are respectively 6304013b4caf3dcda011a352bfdaeca5ab4bb0c6e433410d6319f19711a49981 and e27a21573e91d7dcc34f2355c5608775d6003c3eb24390d08ef1d0d27fb0bb7c. The quantitative argument in §19 supplies the sharp power for the upper estimate from the critical-rate derivation.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. A positive full-data fibre with different leaf-profile transport
+
+This continuation strengthens the hub-endpoint example of Proposition 21.1 in a different family: the sharp transport coefficient between matched positive leaf profiles varies along a continuum with identical complete boundary heat and dynamic Dirichlet-to-Neumann data. Proposition 21.1, including the independence of its symmetric leaf-face distances from the bridge, retains its stated scope. The observation obstruction also has an exact passive interval-PDE realization. The target inferred from that PDE is the physical logarithmic-mean distance on its calibrated design graph; no identification with the PDE's intrinsic nonlinear transport is used.
+
+### 23.1. Physical models, harmonic preparations and exact data
+
+Let $\theta\in\mathbb R/(2\pi\mathbb Z)$ and set
+
+$$
+x_h=\frac45\cos\left(\theta+\frac{2\pi(h-1)}3\right),\qquad
+a_h=1+x_h,\quad b_h=1-x_h,\qquad h=1,2,3.
+$$
+
+The design graph has leaves $a,b$, hubs $1,2,3$, and exactly the six edges $ah,bh$ with conductances $a_h,b_h$. Here “leaf” denotes the class of §6, not degree one. All conductances lie in $[1/5,9/5]$, and every model has the same connected $K_{2,3}$ topology, no grounds and physical mass matrix $M_\varepsilon=\operatorname{diag}(1,1,\varepsilon,\varepsilon,\varepsilon)$, $0<\varepsilon<1$. For probabilities $P=(p_a,p_b,z_1,z_2,z_3)$ use precisely the action of §6:
+
+$$
+\mathcal A_{\varepsilon,\theta}(P,J)
+=\int_0^1\sum_{h=1}^3\left[
+\frac{J_{ah}^2}{a_h\Lambda(p_a,z_h/\varepsilon)}
++\frac{J_{bh}^2}{b_h\Lambda(p_b,z_h/\varepsilon)}\right]dt,
+\qquad
+\dot p_i=\sum_hJ_{ih},\quad \dot z_h=-J_{ah}-J_{bh}.
+\tag{23.1}
+$$
+
+Each undirected edge is counted once; the zero-mobility perspective convention is that of §6. This is the physical reversible-chain normalization, with no further mass or time rescaling.
+
+Fix $f^0=(2/5,3/5)$ and $f^1=(3/5,2/5)$. For $f_a+f_b=1$ put
+
+$$
+H_h^\theta(f)=\frac{a_hf_a+b_hf_b}{2},\qquad
+N_\varepsilon=1+\frac32\varepsilon,\qquad
+P_\varepsilon^\theta(f)
+=\frac{(f_a,f_b,\varepsilon H_1^\theta(f),\varepsilon H_2^\theta(f),\varepsilon H_3^\theta(f))}{N_\varepsilon}.
+\tag{23.2}
+$$
+
+Since $\sum_hx_h=0$, one has $\sum_hH_h^\theta(f)=3/2$. Thus these are strictly positive probability vectors. At both endpoints the leaf densities $f/N_\varepsilon$ and total hidden probability $3\varepsilon/(2N_\varepsilon)$ agree across the entire family. The individual hidden coordinates may differ. They are determined by harmonic extension of the clamped leaf densities, a physical zero-interior-source preparation rule; they are not extra observed interior data. Each harmonic effective leaf mass is $1+3\varepsilon/2$. Harmonicity is imposed on the endpoints, not on the intervening transport paths.
+
+Write $d_\varepsilon(\theta)$ for the distance defined by (23.1) between the two preparations (23.2), and $L=\log(1/\varepsilon)$.
+
+**Proposition 23.1 (Complete graph boundary-data collision).** With zero initial temperature, the full two-input, two-output boundary response at $a,b$ is independent of $\theta$, at every $\varepsilon$ and every positive Laplace frequency, and so is the entire boundary heat impulse matrix at all positive ages. The static response is also common.
+
+**Proof.** If $C_\theta$ has rows $(a_h)_h,(b_h)_h$, then
+
+$$
+\sum_hx_h^2=\frac{24}{25},\qquad
+C_\theta C_\theta^\top=G=\frac1{25}
+\begin{pmatrix}99&51\\51&99\end{pmatrix},\qquad
+K_\theta=\begin{pmatrix}3I_2&-C_\theta\\-C_\theta^\top&2I_3\end{pmatrix}.
+$$
+
+Eliminating the hub block of $K_\theta+sM_\varepsilon$ gives the Dirichlet-to-Neumann matrix
+
+$$
+S_\varepsilon(s)=(3+s)I_2-\frac{G}{2+\varepsilon s},\qquad
+S_\varepsilon(0)=\frac{51}{50}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\tag{23.3}
+$$
+
+For $s>0$ the full pencil and its Schur complement are positive definite. If $J_B$ is boundary inclusion, the boundary current-to-temperature transfer of $M_\varepsilon\dot u+K_\theta u=J_BI$ is
+
+$$
+J_B^\top(K_\theta+sM_\varepsilon)^{-1}J_B=S_\varepsilon(s)^{-1}.
+$$
+
+Spectral calculus and uniqueness of the Laplace transform give equality of the full heat matrices at every positive age. Equivalently all sufficiently regular boundary current histories give the same boundary temperatures, and all compatible clamped boundary temperature histories give the same currents. These are zero-initial-state experiments; arbitrary independent hidden initial sources and interior sensors are not supplied. The collision is of complete self and cross data, not merely DC or a finite menu. All six conductances realizing it are positive.
+
+### 23.2. Sharp coefficient and physical recovery for both alternatives
+
+**Theorem 23.2 (Uniform sharp transport on the same-data circle).** Define
+
+$$
+t(\theta)=\min_h|x_h(\theta)|,\qquad
+k_h=\frac{1-x_h^2}{2},\quad k_*=\max_hk_h=\frac{1-t(\theta)^2}{2},\qquad
+D(\theta)=2\sqrt{\frac\pi5}\,[1-t(\theta)^2]^{-1/4}.
+$$
+
+Then
+
+$$
+\sup_\theta\left|\frac{d_\varepsilon(\theta)}{\sqrt{\varepsilon L}}-D(\theta)\right|\longrightarrow0.
+\tag{23.4}
+$$
+
+In particular this holds for moving $\theta=\theta_\varepsilon$. Both fixed models
+
+$$
+\theta_A=\frac\pi6,\quad x^A=(2\sqrt3/5,-2\sqrt3/5,0),\qquad
+\theta_B=0,\quad x^B=(4/5,-2/5,-2/5)
+$$
+
+have recovery paths with the actual endpoints (23.2), positive in every coordinate at every time, and with physical actions $\varepsilon L(D_A^2+o(1))$ and $\varepsilon L(D_B^2+o(1))$, respectively, where
+
+$$
+D_A=2\sqrt{\pi/5},\quad D_B=2\sqrt{\pi/5}(25/21)^{1/4},\qquad
+D_A^2=\frac{4\pi}{5},\quad D_B^2=\frac{4\pi}{\sqrt{21}}.
+\tag{23.5}
+$$
+
+These alternatives are not permutations of the hidden labels.
+
+**Proof.** The limiting mobilities of the scaled action $\mathcal A_{\varepsilon,\theta}/(\varepsilon L)$ are $c_{ih}z_h$. The following calculation and recovery verify the needed instance of Theorem 6.1 uniformly in this conductance family.
+
+Put $w_h=a_h/2$, $Z=\sum_hz_h$ and $S=p_a+\sum_hw_hz_h$. Write
+
+$$
+J_{ah}=-w_h\dot z_h+I_h,\qquad
+J_{bh}=-(1-w_h)\dot z_h-I_h,\qquad \sum_hI_h=\dot S.
+$$
+
+Expanding and minimizing the remaining quadratic by Cauchy–Schwarz gives the exact squared speed
+
+$$
+F_\theta(P,\dot P)
+=\sum_h\frac{\dot z_h^2}{2z_h}
++\frac{\dot S^2}{\sum_hk_hz_h}
+\ \ge\ \frac{\dot Z^2}{2Z}+\frac{\dot S^2}{k_*Z}.
+\tag{23.6}
+$$
+
+When $Z>0$, the minimizing currents have $I_h=k_hz_h\dot S/(\sum_lk_lz_l)$; the perspective convention covers the zero set. In particular finite cost on $Z=0$ forces all these currents and velocities to vanish almost everywhere there.
+
+The limiting endpoints are $X=(2/5,3/5,0,0,0)$ and $Y=(3/5,2/5,0,0,0)$. Set $d=1/5$, $q=2$, $k=k_*$, $H=Z/\sqrt q$ and $\xi=(S-2/5)/\sqrt k$. The speed in the pooled problem is $q^{-1/4}\sqrt{(\dot\xi^2+\dot H^2)/H}$, with horizontal displacement $\ell=d/\sqrt k$. For any candidate of finite energy and maximum height $A>0$, Cauchy–Schwarz yields, on $H>0$,
+
+$$
+\sqrt{\frac{\dot\xi^2+\dot H^2}{H}}
+\ge\frac{\dot\xi}{\sqrt A}
++\sqrt{\frac1H-\frac1A}\,|\dot H|.
+$$
+
+The vertical integral on the two sides of a maximum is at least $2\int_0^A\sqrt{1/H-1/A}\,dH=\pi\sqrt A$. This follows first for bounded truncations of the vertical weight by the absolutely continuous chain rule and then by monotone convergence; it allows repeated crossings and nonmonotone horizontal paths. Derivatives vanish almost everywhere on $H=0$ for a finite-energy candidate. Hence its length is at least $q^{-1/4}(\ell/\sqrt A+\pi\sqrt A)\ge2\sqrt\pi(qk)^{-1/4}\sqrt d$. The case $A=0$ cannot join the endpoints. Unit-time energy is at least length squared, giving $4\pi d/\sqrt{2k_*}$.
+
+Choose any $h_*$ attaining $k_*$ and let $r=d/(2\pi\sqrt{k_*})$. Equality is realized by the cycloid, $0\le\phi\le2\pi$,
+
+$$
+\begin{aligned}
+S&=\frac25+\frac{d}{2\pi}(\phi-\sin\phi),&
+z_{h_*}=Z&=\sqrt2\,r(1-\cos\phi),&z_h&=0\quad(h\ne h_*),\\
+p_a&=S-w_{h_*}Z,&p_b&=1-S-(1-w_{h_*})Z.
+\end{aligned}
+\tag{23.7}
+$$
+
+It is feasible in the actual simplex. Indeed, if no $x_h$ vanishes, two have the same sign, with magnitudes $u,v\ge t$ and third magnitude $u+v$. Thus $24/25=u^2+v^2+(u+v)^2\ge6t^2$; the zero case is immediate. Therefore $t\le2/5$, $k_*\ge21/50$, and $\max Z\le2/(\pi\sqrt{21})<2/5$. Since $S\in[2/5,3/5]$ and $0<w_h<1$, both leaf probabilities stay strictly positive. Taking $\phi=2\pi t_{\rm path}$ gives constant speed, since $\xi_\phi^2+H_\phi^2=2rH$. Currents from (23.6), with $I_h=0$ off $h_*$, realize equality. The limiting minimum is consequently
+
+$$
+E(\theta)=\frac{4\pi}{5\sqrt{2k_*}}=D(\theta)^2.
+\tag{23.8}
+$$
+
+For the physical lower bound, let $B_{ih}^\varepsilon=\varepsilon Lc_{ih}\Lambda(p_i,z_h/\varepsilon)$, $\sigma=e^{-\sqrt L}$ and $\beta=(1-L^{-1/2})^{-1}$. Monotonicity of the logarithmic mean and $p_i\le1$ give, for sufficiently small $\varepsilon$,
+
+$$
+B_{ih}^\varepsilon(P)\le\beta c_{ih}(z_h+\sigma).
+\tag{23.9}
+$$
+
+For $z_h\ge\sigma$, use $\varepsilon L\Lambda(1,z_h/\varepsilon)=L(z_h-\varepsilon)/(L+\log z_h)\le\beta z_h$; below $\sigma$ use monotonicity at $\sigma$. The constants are uniform in $\theta$. Along $\varepsilon_n\downarrow0$, $\theta_n\to\theta$, bounded scaled actions therefore bound currents and probability derivatives in $L^2$. After extraction, probabilities converge uniformly, currents converge weakly, and endpoints and incidence persist. For any bounded measurable edge field $v$, the dual inequality $J^2/B\ge2vJ-Bv^2$, together with (23.9), passes to the limit and gives the integral of $2vJ-c_{ih}(\theta)z_hv^2$. Its supremum over bounded $v$ is the limiting perspective action, including on zero mobilities. Thus the lower limit is at least (23.8).
+
+For the upper bound and exact physical endpoints, let $(P_\theta,J_\theta)$ be (23.7) and its realizing current. Take $Q=(1,1,1,1,1)/5$, $\delta=1/L$, $\eta=\sqrt\delta$, and
+
+$$
+P_\theta^\delta=(1-\delta)P_\theta+\delta Q,\qquad
+J_\theta^\delta=(1-\delta)J_\theta.
+$$
+
+Every coordinate is at least $\delta/5$, and the limiting action is at most $(1-\delta)E(\theta)$. On this mixed path the exact formula
+
+$$
+\frac{B_{ih}^\varepsilon}{c_{ih}}
+=\frac{z_h-\varepsilon p_i}{1+(\log z_h-\log p_i)/L}
+$$
+
+shows $B_{ih}^\varepsilon/(c_{ih}z_h)=1+o(1)$ uniformly: the logarithmic ratio is $O(\log L)$ and $\varepsilon p_i/z_h\le5\varepsilon L$. Run the mixed path on $[\eta,1-\eta]$ with currents divided by $1-2\eta$.
+
+Both endpoint connectors are physical. Their respective differences from $P_\varepsilon^\theta(f^0)$ and $P_\varepsilon^\theta(f^1)$ are $O(\delta)$ uniformly. On the fixed $K_{2,3}$, a spanning-tree right inverse $T$ of incidence on zero-sum vectors has bounded norm. For the initial connector let $V=T(P_\theta^\delta(0)-P_\varepsilon^\theta(f^0))$, and on $[0,\eta]$ use
+
+$$
+P(t)=(1-r_t)P_\varepsilon^\theta(f^0)+r_tP_\theta^\delta(0),\qquad
+J(t)=r_t'V,\qquad r_t=(t/\eta)^2.
+\tag{23.10}
+$$
+
+Then $P(t)\ge r_t\delta Q$ and $B_{ih}^\varepsilon(P(t))\ge r_t\delta B_{ih}^\varepsilon(Q)$, with $B_{ih}^\varepsilon(Q)\to c_{ih}/5$ uniformly and bounded below. Its scaled action is at most
+
+$$
+C\frac{\|V\|^2}{\delta}\int_0^\eta\frac{(r_t')^2}{r_t}\,dt
+\le C\frac{\delta}{\eta}\longrightarrow0.
+$$
+
+For the final connector apply the same construction from $P_\varepsilon^\theta(f^1)$ to $P_\theta^\delta(1)$ and reverse time and current. All coordinates, including those at the actual endpoints, remain positive. The concatenated path satisfies the continuity equation and has scaled action $E(\theta)+o(1)$ uniformly. In particular (23.7) with $h_*=3$ for model $A$, and $h_*=2$ for model $B$, followed by this mixing and these two connectors gives the two asserted physical recovery sequences. The uniform lower bound forces their actions to converge to the corresponding minimum, not just to bound it from above.
+
+Finally, a failure of uniform lower convergence would give a violating sequence $\theta_\varepsilon$ with a convergent subsequence on the compact circle. The preceding lower bound and continuity of $E$ contradict that failure. The upper construction is already uniform. Taking square roots proves (23.4), and the two explicit $k_*$ values $1/2$ and $21/50$ give (23.5).
+
+### 23.3. Matched uniform inverse minimax constant
+
+**Proposition 23.3 (Exact-data inverse risk).** Give the observer $\varepsilon$, the calibrated family and its preparation rule, and the entire boundary experiment of Proposition 23.1. Allow arbitrary private randomization, causal choices, repetitions and stopping, with no interior measurements. For absolute loss let
+
+$$
+R_\varepsilon=\inf_{\widehat d}\sup_\theta
+\mathbb E_\theta|\widehat d-d_\varepsilon(\theta)|.
+$$
+
+Then, writing $m_\varepsilon=\inf_\theta d_\varepsilon(\theta)$ and $M_\varepsilon=\sup_\theta d_\varepsilon(\theta)$,
+
+$$
+R_\varepsilon=\frac{M_\varepsilon-m_\varepsilon}{2},\qquad
+\frac{R_\varepsilon}{\sqrt{\varepsilon\log(1/\varepsilon)}}
+\longrightarrow\sqrt{\frac\pi5}\left[(25/21)^{1/4}-1\right]>0.
+\tag{23.11}
+$$
+
+**Proof.** All observations, and hence the distribution of every estimate produced from them, are independent of $\theta$. For any two fixed labels, the triangle inequality gives worst expected error at least half their target gap; taking infimum and supremum gives the lower bound in the first identity. The deterministic midpoint gives equality. Labels may be fixed before the private seed is drawn. The same argument applies under any common conditional noise law for the allowed boundary experiments, since the entire adaptive transcript law is common.
+
+The bound $0\le t(\theta)\le2/5$ is attained at $\theta_A,\theta_B$, so the coefficient range is exactly $[D_A,D_B]$. Uniform convergence in (23.4) gives $m_\varepsilon/\sqrt{\varepsilon L}\to D_A$ and $M_\varepsilon/\sqrt{\varepsilon L}\to D_B$. The explicit estimate $\sqrt{\varepsilon L}(D_A+D_B)/2$ attains the leading constant without knowledge of finite-$\varepsilon$ extrema. For estimating $D$ itself the exact minimax absolute risk is $(D_B-D_A)/2$; for the squared physical distance the leading absolute risk is $(D_B^2-D_A^2)\varepsilon L/2$. In particular $d_\varepsilon(\theta_B)/d_\varepsilon(\theta_A)\to(25/21)^{1/4}>1$. No boundary-data modulus tending to zero can recover $D$ on this class, even from complete exact data.
+
+### 23.4. Exact passive edge-only PDE realization at the full external boundary
+
+**Theorem 23.4 (Full degree-one boundary collision for an interval PDE).** Every model above has a passive heat realization on a common compact metric graph, with strictly positive edge conductivities and distributed capacities, no vertex point capacities, and exactly two degree-one vertices. Its complete Dirichlet-to-Neumann maps and boundary heat matrices at these two vertices are independent of $\theta$. If these PDE data are used to estimate the design-graph target $d_\varepsilon(\theta)$, the same matched minimax conclusion (23.11) holds.
+
+**Proof.** Use the interval assembly mechanism of [*Passive metric-graph diffusion*, Theorem 1.1](PASSIVE_METRIC_GRAPH_DIFFUSION.md), with
+
+$$
+D_{\rm lift}=\frac4\varepsilon,\qquad \tau=\frac\varepsilon2.
+$$
+
+Replace each design edge by a unit interval with conductivity $c_e$ and density $\rho_e=\tau c_e$. Add one unit loop at each design vertex, with conductivity and density
+
+$$
+\ell_a=\ell_b=\frac{4/\varepsilon-3}{2},\qquad
+\ell_h=1,\qquad \rho_{\rm loop,v}=\tau\ell_v.
+\tag{23.12}
+$$
+
+Every coefficient is strictly positive for $0<\varepsilon<1$. A loop can be subdivided into three length-$1/3$ intervals with the same coefficients and ordinary degree-two Kirchhoff gluing. The companion's sufficient hypothesis $D>4\Lambda$ for its spectrally capped class is not invoked at this explicit $D_{\rm lift}$; positivity and the exact response identity are verified directly below.
+
+On $\bigoplus_eL^2(\rho_e\,dx)$ take the form $\sum_e\int c_e|u_e'|^2dx$ on continuous edgewise $H^1$ functions. Interior approximation gives density; interval trace bounds give closedness. Integration by parts yields $\rho_e\partial_tu_e=c_e\partial_x^2u_e$ on actual open intervals, continuity of temperature and conductivity-weighted Kirchhoff balance at unforced vertices. Truncation decreases energy and constants have zero energy, so the unforced Neumann flow is positive, passive and conservative. There are no point-mass summands in this Hilbert space. The core total heat capacity is
+
+$$
+\tau\left(\sum_{\rm design\ edges}c_e+\sum_v\ell_v\right)
+=\frac\varepsilon2\left(6+\frac4\varepsilon\right)=2+3\varepsilon.
+$$
+
+For Laplace frequency $s>0$ put $\zeta=\sqrt{\tau s}$, $F=\zeta/\sinh\zeta$, and $h=D_{\rm lift}(\cosh\zeta-1)$. An interval with endpoint temperatures $U,V$ has temperature $[U\sinh(\zeta(1-x))+V\sinh(\zeta x)]/\sinh\zeta$ and its physical input conormal currents are
+
+$$
+c_eF\begin{pmatrix}\cosh\zeta&-1\\-1&\cosh\zeta\end{pmatrix}
+\begin{pmatrix}U\\V\end{pmatrix}.
+$$
+
+A loop contributes $2\ell_vF(\cosh\zeta-1)$ to the vertex diagonal. Since $K_{\theta,vv}+2\ell_v=D_{\rm lift}m_v$, assembly gives exactly $F[K_\theta+hM_\varepsilon]$, not an asymptotic approximation. Eliminate the hubs to obtain the two-port core admittance
+
+$$
+K_{{\rm core},\varepsilon}(s)=F S_\varepsilon(h).
+\tag{23.13}
+$$
+
+Attach to each old port $a,b$ a common unit lead of conductivity one and density one. All old vertices obey Kirchhoff balance; the two free lead tips are the only degree-one vertices. Set $A_s=\sqrt s\coth\sqrt s$ and $B_s=\sqrt s/\sinh\sqrt s$. Eliminating the old ports gives the actual tip Dirichlet-to-Neumann matrix
+
+$$
+K_{{\rm tip},\varepsilon}(s)
+=A_sI_2-B_s^2[K_{{\rm core},\varepsilon}(s)+A_sI_2]^{-1}.
+\tag{23.14}
+$$
+
+The inverted matrix and the tip admittance are positive definite for $s>0$ by the positive loaded form. Equations (23.13)–(23.14) are independent of $\theta$ at every positive frequency, with common DC limits. The leads add capacity two, so the total is $4+3\varepsilon$, independent of $\theta$.
+
+Equality of the complete heat matrices follows at these same tips. Let $\mathscr A$ be the nonnegative unforced Neumann/Kirchhoff operator and $C$ the two-tip trace. The trace inequality makes $U=C(\mathscr A+1)^{-1/2}$ bounded. The physical impulse matrix is
+
+$$
+H_{\rm tip}(t)=U(\mathscr A+1)e^{-t\mathscr A}U^\ast,\qquad t>0.
+$$
+
+Spectral calculus makes this continuous at positive times. Diagonal Tonelli and polarization give its Laplace transform $U(\mathscr A+1)(\mathscr A+s)^{-1}U^\ast$, the loaded-form Neumann-to-Dirichlet matrix $K_{{\rm tip},\varepsilon}(s)^{-1}$. Uniqueness of the transform proves equality at every positive age. Thus every compatible smooth prescribed tip-temperature history with zero initial state has the same tip currents, and every smooth tip-current history has the same tip temperatures. The proof of Proposition 23.3 now applies unchanged to these PDE observations and the same design-graph target.
+
+### 23.5. Attribution, inherited context and scope
+
+The owner-supplied ordinary derivation is `petz-ratio-critical-q61-breadth-20261209/kron/independent-proof.txt` (9 December 2026; SHA-256 `a7777e40257046f4445dcc5ce52c55053dbe3c7f14311a628a12134bd9d31ad1`). This appendix is an audited and edited, repo-derived continuation of that derivation at Theory source pin `626389f5459cfcad21da74083523389a33c36d7d`, not a new attribution of its general tools. Theorem 6.1 supplies the closed-simplex and moving-endpoint framework, Proposition 7.1 the current minimum, §§3 and 8 the cycloid method, and §21 the earlier all-frequency hub-endpoint alias. The new conjunction is the strictly positive three-hub full-data fibre, its matched leaf preparations and varying sharp coefficient, the uniform matched inverse constant, and their exact edge-only full-tip PDE data realization.
+
+The physical logarithmic-mean action and its length formulation come from [Maas, arXiv:1102.5238v2, §1 and Lemmas 3.6 and 3.9](https://arxiv.org/abs/1102.5238v2) and [Erbar–Maas, arXiv:1111.2687v2, Definition 2.3 and Lemmas 2.9 and 3.1](https://arxiv.org/abs/1111.2687v2). Electrical reduction is credited to [Dörfler–Bullo, arXiv:1102.2950v1, §2.1](https://arxiv.org/abs/1102.2950v1). The exact interval lift, lead transformation and edge-only form are inherited from [*Passive metric-graph diffusion*, §§1–2](PASSIVE_METRIC_GRAPH_DIFFUSION.md); its §4 distinguishes steady equilibrium dissipation from a nonlinear transport distance. Its §5 records the equilateral Weyl-function context of Post, arXiv:0712.1501v2, and the tree inverse-problem context of Avdonin–Mikhaylov–Nurtazina, arXiv:2505.07466v1. Those external versions and priority were not freshly audited here.
+
+“Full boundary” here means every degree-one vertex under the metric-graph external-boundary convention: precisely the two tips. It does not mean all internal vertices or all edge interiors. The core and its augmentation have cycles, so tree uniqueness from full or reduced leaf data does not apply. The all-time tip equality above follows from the full-frequency identity, rather than from the finite-menu lead statements of the companion. [*Metric hidden Betti sensor and frequency counts*, §§1–2](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md) provides physical response context with positive vertex capacities; its sensor counts are not transferred to this edge-only transport problem.
+
+The PDE lift transports an observation obstruction, not nonlinear path lengths. No isometry with (23.1), no distinct intrinsic PDE transport distances and no Wasserstein identification are asserted. The coefficients are positive at each fixed $\varepsilon$ and uniformly positive over $\theta$ at that $\varepsilon$; they are not uniformly elliptic as $\varepsilon\downarrow0$. Boundary-loop conductivities grow and some distributed densities vanish. [*Scalar Euclidean Neumann finite-data aliases*, §§1–2](SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md) concerns finite averaged smooth-domain data; it supplies no all-data smooth Euclidean analogue of this result. Recovery of intrinsic nonlinear PDE transport on a fixed uniformly elliptic smooth domain remains outside this appendix. The proofs here are ordinary mathematics, with exact algebra checked separately; no Lean/kernel certification, ledger coverage or exhaustive literature-priority claim is made.
+
+## 追加锚（本行以下为增补区）
