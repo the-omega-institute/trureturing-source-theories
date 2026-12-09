@@ -1,0 +1,67 @@
+**Corollary 1065.2 (Faithful finite transfer).**
+Fix $0<k<1$, set $\ell=1-k^2$, and let $c$ be a positive law
+with $c_i/a_i$ in a fixed compact subinterval of $(0,\infty)$.
+For $|g_i|/a_i+|v_i|/a_i=O(\epsilon)$ with both sums zero, take
+$q=1-p$, $h=k\sqrt{pq}$, $t_i=a_i+k\sqrt p\,v_i$ and the
+actual blocks
+$$
+ \begin{aligned}
+ P&=\begin{pmatrix}p&h\\h&q\end{pmatrix},&
+ Q_\tau&=\operatorname{diag}(1-\tau,\tau),\\
+ X_i&=\begin{pmatrix}p(k^2t_i+\ell c_i)&h t_i\\h t_i&q t_i\end{pmatrix},&
+ M_i&=\begin{pmatrix}b_i&-k\sqrt p\,g_i\\
+             -k\sqrt p\,\overline{g_i}&a_i\end{pmatrix},\quad
+ B_i=Q_\tau^{1/2}M_iQ_\tau^{1/2}.
+ \end{aligned}
+$$
+
+The joint block states are faithful for sufficiently small positive
+parameters and have retained states $P,Q_\tau$. If
+$\sqrt p(1+|\log p|)=o(\epsilon^4)$ and
+$\sqrt\tau(1+|\log\tau|)=o(p\epsilon^4)$, their actual ordinary
+Petz scores are bounded above by the expansion in Theorem 1065.1
+plus $o(\epsilon^2)$. Choosing $c=b$ and its optimizer attains the
+sharp coefficient within the specified scales.
+
+**Proof.** The blocks sum to $P$ and $Q_\tau$, and the block
+determinants are positive by $c_i,t_i>0$ and the coherence bound.
+The physical return is $Y_i=K_i P K_i^*$ with
+$K_i=\sqrt{B_i}Q_\tau^{-1/2}$. At fixed $p$, write
+$f_i=a_i-k^2p|g_i|^2/b_i$. Then $K_i$ tends to
+$\left(\begin{smallmatrix}\sqrt{b_i}&-k\sqrt p\,g_i/\sqrt{b_i}\\0&\sqrt{f_i}\end{smallmatrix}\right)$.
+The two-by-two square-root formula gives a norm error
+$O(\sqrt\tau)$ for the total return. The two eigenvalues of
+$B_i$ and their eigenvectors give entropy error
+$O(\sqrt\tau(1+|\log\tau|))$ after subtracting the retained loss.
+Indeed, first divide the blocks by $a_i$ so their pivots and
+Schur complements have uniform bounds. The $\log a_i$ factors
+cancel in each block loss, and the common $\log\tau$ cancels
+against the retained contribution. The errors then sum with
+weights $a_i$.
+
+At $\tau\downarrow0$ the limiting residual is
+$k\sqrt p\,N+O(p)$ by expanding the two-by-two return blocks.
+For the loss the limit is
+$$
+ k^2p\left[L+\frac{\ell}{k^2}D(c\Vert b)\right]
+       +O\bigl(p^{3/2}(1+|\log p|)\bigr).
+$$
+
+To obtain the latter, the two eigenvalues of $X_i$ are
+$\ell p c_i+O(a_i p^2)$ and $(1-\ell p)t_i+O(a_i p^2)$.
+Use their entropy, subtract the retained eigenvalues, and subtract
+the log-pivot terms $(X_i)_{11}\log b_i+(X_i)_{22}\log f_i$.
+The $p\log p$ terms cancel, and the remaining scalar input loss
+$D(t\Vert a)$ expands as $k^2p\sum_i v_i^2/(2a_i)+O(p^{3/2})$.
+Also $\log f_i-\log a_i=-k^2p|g_i|^2/(a_i b_i)+O(p^2)$.
+The estimates are uniform because all entries are first normalized
+by their flag weights. Since $L\ge D\sim\epsilon^2/2$, the two
+scale assumptions make the quotient errors $o(\epsilon^2)$.
+Dropping the nonnegative $D(c\Vert b)$ gives the bound. The stated
+choices make that term zero and attain the boundary optimum.
+$\square$
+
+The sharp deficit controls this aligned moving-weight boundary and its
+faithful finite realization. The coefficient-six problem with general
+joint source coherences and competing population scales remains open.
+

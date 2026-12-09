@@ -3111,3 +3111,172 @@ reference spectrum and loss vanish together. The compression problem
 restricted to actual scores exceeding six remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1065. The sharp moving-weight deficit on the aligned ordinary Petz boundary
+
+Use the opposite-pure aligned classical-flag boundary of
+[Volume IV §351](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#351-arbitrary-coherent-environments-at-the-opposite-pure-boundary).
+Let $a,b$ be positive probability laws on any finite flag set,
+$r_i=\sqrt{b_i/a_i}$, $D=D(a\Vert b)>0$, and use $\mathbb E$ for
+expectation under $a$. For complex $g_i$ and real $v_i$ with both
+sums zero, define
+$$
+ \begin{aligned}
+ d_i&=a_i(1-r_i)+g_i/r_i,\qquad N=\sum_i\sqrt{4|d_i|^2+v_i^2},\\
+ L&=D+\sum_i |g_i|^2/b_i+\sum_i v_i^2/(2a_i),\qquad
+ C(a,b)=\sup_{g,v}N^2/L .
+ \end{aligned}
+$$
+
+**Theorem 1065.1 (Sharp quadratic deficit with moving flag weights).**
+Take $s_i\in\{-1,1\}$ and let $u_i=b_i/a_i-1
+=\epsilon s_i+\epsilon^2 V_i$, where $\epsilon>0$,
+$|V_i|\le K$ and $\mathbb E(su)=\epsilon$. Put
+$\theta=\mathbb E s/\epsilon=-\mathbb E V$. Uniformly as
+$\epsilon\downarrow0$ with fixed $K$,
+$$
+ C(a,b)=6-\epsilon^2\left[
+  2\operatorname{Var}_a(V)+6(\theta+17/36)^2+35/216
+ \right]+O_K(\epsilon^3).
+$$
+
+The optimal contrast permits all complex coherence directions subject
+to the exact marginal sums. The number of flags and their positive
+weights can vary with $\epsilon$. The universal coefficient $35/216$
+within this class is attained in the limit by two sign groups, which
+may have arbitrarily many individual flags.
+
+**Proof.** For each block, write its trace norm as the maximum pairing
+with $(x_i,z_i)$ where $x_i$ is complex, $z_i$ is real, and
+$|x_i|^2+z_i^2\le1$. The pairing is
+$2\operatorname{Re}(\overline{x_i}d_i)+z_i v_i$.
+Projecting the linear coefficients onto the constraints
+$\sum_i g_i=\sum_i v_i=0$ in the two quadratic metrics in $L$,
+and maximizing the resulting linear functional plus its constant
+over $g,v$, gives
+$$
+ C(a,b)=\max\left\{
+ \frac{4(\operatorname{Re}\mathbb E[(1-r)x])^2}{D}
+ +4(\mathbb E|x|^2-|\mathbb E(rx)|^2)
+ +2(\mathbb E z^2-(\mathbb E z)^2)\right\}
+$$
+
+over these block contractions. The maximization uses the identity
+$\sup_h(c+\langle \ell,h\rangle)^2/(D+\|h\|^2)=c^2/D+\|\ell\|^2$.
+The case $c=0$ follows by increasing the scale of $h$. Sign reversal of
+the block contractions supplies the absolute pairing. In particular
+$$
+ C(a,b)\le4+4\max_{|X_i|\le1}q(X),\qquad
+ q(X)=\frac{(\mathbb E[(1-r)X])^2}{D}-(\mathbb E(rX))^2 .
+$$
+
+Here $X=\operatorname{Re}x$. The omitted terms are nonpositive since
+$|x|^2+z^2\le1$. Write $A=\mathbb E[(1-r)s]$ and $B=\mathbb E(rs)$.
+The amplitude conditions give $\mathbb E(sV)=0$ and
+$\mathbb E s=-\epsilon\mathbb E V$. Uniform Taylor expansions yield
+$D/\epsilon^2\to1/2$, $\mathbb E(1-r)^2/\epsilon^2\to1/4$,
+$A/\epsilon\to-1/2$ and $B\to0$.
+For any maximizer $X$, Cauchy–Schwarz bounds $q(X)$ by
+$\mathbb E(1-r)^2/D$, while $q(X)\ge q(s)\to1/2$.
+After a possible sign reversal,
+$\mathbb E[(1-r)X]/D=-\epsilon^{-1}(1+o_K(1))$ and
+$\mathbb E(rX)=o_K(1)$. The derivative of $q$ in coordinate $i$,
+divided by $2a_i$ and multiplied by $s_i$, is therefore
+$1/2+o_K(1)$ uniformly. It is strictly positive, which forces
+$X_i=s_i$ by the optimality inequalities on the cube. The bound
+is attained by the contraction $x=s,z=0$. Equivalently the
+optimizing physical coherence is
+$g_i=(D/A)b_i(s_i/r_i-B)$ with $v_i=0$. Thus $C=4+4A^2/D-4B^2$.
+
+Expanding the three scalar functions gives
+$$
+ \begin{aligned}
+ D&=\epsilon^2/2+\epsilon^4\bigl(\mathbb E V^2/2+2\theta/3+1/4\bigr)
+                +O_K(\epsilon^5),\\
+ A&=-\epsilon/2-\epsilon^3(\theta/8+1/16)+O_K(\epsilon^4),\\
+ B&=\epsilon(\theta+1/2)+O_K(\epsilon^3).
+ \end{aligned}
+$$
+
+For instance the exact normalization and amplitude conditions give
+$\mathbb E u^2=\epsilon^2+\epsilon^4\mathbb E V^2$ and
+$\mathbb E u^3=-2\epsilon^4\theta+O_K(\epsilon^5)$.
+Substituting gives the deficit coefficient
+$2\mathbb E V^2+4\theta^2+17\theta/3+3/2$, which completes
+to the displayed square. For sharpness choose the two sign masses
+$a_\pm=(1\pm m)/2$ with $m=-17\epsilon/36$, and
+$b_\pm=a_\pm\pm\epsilon/2$. Then
+$u_i=\epsilon(s_i-m)/(1-m^2)$ and
+$V_i=(17/36)(1-m s_i)/(1-m^2)$, so that
+$\operatorname{Var}(V)=O(\epsilon^2)$. Splitting either sign group
+into proportional flags leaves all the moments unchanged.
+$\square$
+
+**Corollary 1065.2 (Faithful finite transfer).**
+Fix $0<k<1$, set $\ell=1-k^2$, and let $c$ be a positive law
+with $c_i/a_i$ in a fixed compact subinterval of $(0,\infty)$.
+For $|g_i|/a_i+|v_i|/a_i=O(\epsilon)$ with both sums zero, take
+$q=1-p$, $h=k\sqrt{pq}$, $t_i=a_i+k\sqrt p\,v_i$ and the
+actual blocks
+$$
+ \begin{aligned}
+ P&=\begin{pmatrix}p&h\\h&q\end{pmatrix},&
+ Q_\tau&=\operatorname{diag}(1-\tau,\tau),\\
+ X_i&=\begin{pmatrix}p(k^2t_i+\ell c_i)&h t_i\\h t_i&q t_i\end{pmatrix},&
+ M_i&=\begin{pmatrix}b_i&-k\sqrt p\,g_i\\
+             -k\sqrt p\,\overline{g_i}&a_i\end{pmatrix},\quad
+ B_i=Q_\tau^{1/2}M_iQ_\tau^{1/2}.
+ \end{aligned}
+$$
+
+The joint block states are faithful for sufficiently small positive
+parameters and have retained states $P,Q_\tau$. If
+$\sqrt p(1+|\log p|)=o(\epsilon^4)$ and
+$\sqrt\tau(1+|\log\tau|)=o(p\epsilon^4)$, their actual ordinary
+Petz scores are bounded above by the expansion in Theorem 1065.1
+plus $o(\epsilon^2)$. Choosing $c=b$ and its optimizer attains the
+sharp coefficient within the specified scales.
+
+**Proof.** The blocks sum to $P$ and $Q_\tau$, and the block
+determinants are positive by $c_i,t_i>0$ and the coherence bound.
+The physical return is $Y_i=K_i P K_i^*$ with
+$K_i=\sqrt{B_i}Q_\tau^{-1/2}$. At fixed $p$, write
+$f_i=a_i-k^2p|g_i|^2/b_i$. Then $K_i$ tends to
+$\left(\begin{smallmatrix}\sqrt{b_i}&-k\sqrt p\,g_i/\sqrt{b_i}\\0&\sqrt{f_i}\end{smallmatrix}\right)$.
+The two-by-two square-root formula gives a norm error
+$O(\sqrt\tau)$ for the total return. The two eigenvalues of
+$B_i$ and their eigenvectors give entropy error
+$O(\sqrt\tau(1+|\log\tau|))$ after subtracting the retained loss.
+Indeed, first divide the blocks by $a_i$ so their pivots and
+Schur complements have uniform bounds. The $\log a_i$ factors
+cancel in each block loss, and the common $\log\tau$ cancels
+against the retained contribution. The errors then sum with
+weights $a_i$.
+
+At $\tau\downarrow0$ the limiting residual is
+$k\sqrt p\,N+O(p)$ by expanding the two-by-two return blocks.
+For the loss the limit is
+$$
+ k^2p\left[L+\frac{\ell}{k^2}D(c\Vert b)\right]
+       +O\bigl(p^{3/2}(1+|\log p|)\bigr).
+$$
+
+To obtain the latter, the two eigenvalues of $X_i$ are
+$\ell p c_i+O(a_i p^2)$ and $(1-\ell p)t_i+O(a_i p^2)$.
+Use their entropy, subtract the retained eigenvalues, and subtract
+the log-pivot terms $(X_i)_{11}\log b_i+(X_i)_{22}\log f_i$.
+The $p\log p$ terms cancel, and the remaining scalar input loss
+$D(t\Vert a)$ expands as $k^2p\sum_i v_i^2/(2a_i)+O(p^{3/2})$.
+Also $\log f_i-\log a_i=-k^2p|g_i|^2/(a_i b_i)+O(p^2)$.
+The estimates are uniform because all entries are first normalized
+by their flag weights. Since $L\ge D\sim\epsilon^2/2$, the two
+scale assumptions make the quotient errors $o(\epsilon^2)$.
+Dropping the nonnegative $D(c\Vert b)$ gives the bound. The stated
+choices make that term zero and attain the boundary optimum.
+$\square$
+
+The sharp deficit controls this aligned moving-weight boundary and its
+faithful finite realization. The coefficient-six problem with general
+joint source coherences and competing population scales remains open.
+
+## 追加锚（本行以下为增补区）
