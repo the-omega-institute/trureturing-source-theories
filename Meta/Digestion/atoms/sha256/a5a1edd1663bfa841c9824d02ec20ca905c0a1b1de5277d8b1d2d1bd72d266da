@@ -1,0 +1,7 @@
+**Theorem 86.2 (The full band is equivalent to one physical Haar ridge).** Fix $0<h\le1$ and any sequence of legal supplies with $B=o(T)$. The following conditions are equivalent.
+
+1. For every fixed pair of allowed independent Borel priors and every fixed $0<s<E$, $F(e^{-sT})\le e^{-(E+s)T+o(T)}$.
+2. The same pointwise statement holds for the single fixed physical Haar pair.
+3. $K_{H,e^{-ET}}\le e^{-ET+o(T)}$.
+4. The full-family minimax error over genuine collective binary measurements is at most $e^{-ET+o(T)}$.
+

@@ -2858,3 +2858,69 @@ The originating proof and this exposition were prepared sequentially by Codex wo
 [85-known]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2a7dc0efbbdac101344b051f97e7da7bd1f851d3/docs/develop/mps-null-weighted-spectral-bands-20261204/proof.txt
 
 ## 追加锚（本行以下为增补区）
+## 86. An equivalent single Haar energy for the full weighted band
+
+Use the genuine stationary edge supply in (85.1) and its original endpoint and prior masses. Let $A,C$ be the two actual mixtures. Use their positive eigenpairs and write $x_{ij}=\lambda_i+\mu_j$ and $w_{ij}=\lambda_i\mu_j|\langle a_i,c_j\rangle|^2$, with sums over all original sectors. Put
+$$
+K=\sum_{ij}\frac{w_{ij}}{x_{ij}},\qquad
+K_p=\sum_{ij}\frac{w_{ij}}{x_{ij}+p},\qquad
+F(q)=\sum_{ij}\frac{w_{ij}q^2}{(x_{ij}+q)^2}.
+$$
+The ridge $p$ and the floor $q$ are common to all sectors. For a frame $M$ and endpoint tuple $z=((i_b,j_b))_b$, the vector $v_{M,z}$ has one coordinate for each legal path tuple with those endpoints. Its amplitude is $3^{-B/2}$ times the product of the edge square roots. The supplied state is the direct sum of the outer products of these vectors, since original endpoint tuples are orthogonal physical sectors. For a fixed frame the squared amplitude sum is one, by column stochasticity within each truly stationary block and the initial factor $3^{-B}$ in the squared amplitudes. In particular the same trace holds after averaging over either original probability prior. Write $H$ for the pair of full physical Haar priors and $E=E_{\rm pair}(h)>0$, the fixed-contrast least-favorable pair exponent.
+
+**Lemma 86.1 (A dimension-controlled ridge tail).** The actual states are supported in a common physical subspace of dimension at most $D_T=9^B\binom{T+8}{8}$. For arbitrary priors and $p,q>0$,
+$$
+0\le K-K_p\le \tfrac p4\operatorname{Tr}(P_A P_C)\le D_Tp/4,\qquad
+K_p=\int_p^\infty F(q)\frac{dq}{q^2},
+$$
+where $P_A,P_C$ are the range projections. Also
+$$
+ F(q)\le \min\{qK/4,\operatorname{Tr}(AC),D_Tq^2/4\},
+ \qquad \operatorname{Tr}(AC)\le (b/a)^{2B}e^{-ET},
+ \quad a=24/25,\quad b=79/75 .
+$$
+
+*Proof.* In each original endpoint tuple, the amplitudes on legal words with the same aggregate nine directed-transition counts are constant. The normalized group sums form an orthonormal physical coordinate basis. The number of nonnegative count vectors of total $T$ is $\binom{T+8}{8}$ and there are $9^B$ endpoint tuples. For the ridge tail each summand is $p w_{ij}/[x_{ij}(x_{ij}+p)]\le (p/4)|\langle a_i,c_j\rangle|^2$ by $\lambda_i\mu_j\le x_{ij}^2/4$. Summing gives the trace of the two range projections. The integral follows termwise. The three bounds on $F$ use $(x+q)^2\ge4xq$, $q\le x+q$, and $\lambda_i\mu_j\le x_{ij}^2/4$, respectively.
+
+For the final bound let $\rho$ and $v>0$ be the Perron eigenvalue and vector of the actual cross transfer $G(M,N)$. Comparing its rows gives $\max v_i/\min v_i\le b/a$. Since $e_j\le v/v_j$, its length-$\ell$ entry is at most $(b/a)\rho^\ell$. Square the actual overlap in (85.7) and sum over endpoint tuples. The factor $3^{-2B}$ cancels their number, and $\rho^{2T}\le e^{-ET}$. Integration over the original independent priors proves the bound. $\square$
+
+**Theorem 86.2 (The full band is equivalent to one physical Haar ridge).** Fix $0<h\le1$ and any sequence of legal supplies with $B=o(T)$. The following conditions are equivalent.
+
+1. For every fixed pair of allowed independent Borel priors and every fixed $0<s<E$, $F(e^{-sT})\le e^{-(E+s)T+o(T)}$.
+2. The same pointwise statement holds for the single fixed physical Haar pair.
+3. $K_{H,e^{-ET}}\le e^{-ET+o(T)}$.
+4. The full-family minimax error over genuine collective binary measurements is at most $e^{-ET+o(T)}$.
+
+If any condition holds, the minimax exponent is exactly $E$ and the bound on $F$ holds uniformly over all priors, including supply-dependent ones, and all $s\ge0$.
+
+*Proof.* Condition 1 implies condition 2. For Haar put $J_T(s)=e^{sT}F_H(e^{-sT})$. The function $T^{-1}\log J_T(s)$ is $1$-Lipschitz because each summand of $F_H(q)/q$ has logarithmic derivative $1-2q/(x_{ij}+q)$ in $\log q$, in $[-1,1]$, and the derivative of the logarithm of the sum is a positive weighted average. The sum is positive for the actual Haar pair by the strictly positive legal-path overlaps. At $s=0$ the trace bound in Lemma 86.1 gives $J_T(0)\le e^{-ET+o(T)}$. At $s=E$ the dimension bound gives $J_T(E)\le D_Te^{-ET}/4=e^{-ET+o(T)}$. Condition 2 then yields the same upper rate uniformly for $s\in[0,E]$, by taking a finite mesh at each fixed precision and using the uniform Lipschitz constant. In the ridge identity at $p=e^{-ET}$, the integral on $[p,1]$ becomes $T\int_0^E J_T(s)\,ds\le e^{-ET+o(T)}$. The tail on $[1,\infty)$ is bounded by $\operatorname{Tr}(A_HC_H)$. This proves condition 3.
+
+By Proposition 83.5 and base Proposition 14.1, there is a grouped real binary POVM for the Haar pair with Bayes error at most $4K_H$. The Haar domination in base §14 provides a constant $C_h$ independent of the legal block supply. It compares each state with the full Haar average of its own class as $\rho_M\le L_T A_H$ or $\rho_N\le L_T C_H$, with $1\le L_T\le C_h(T+1)$. The common bound uses the same $T$ in all sectors, and both orientations retain their actual Haar masses. Hence this same actual measurement has worst conditional error at most $8L_TK_H$. Lemma 86.1 upgrades condition 3 to $K_H\le e^{-ET+o(T)}$ and proves condition 4. For any prior pair the any-effect estimate in base Proposition 14.1 gives $K\le 2R_{\rm Bayes}^*\le 2R_{\rm minimax}^*$. Lemma 86.1 now gives condition 1 and the uniform conclusion. More explicitly, for arbitrary $p,q>0$, the finite inequalities are
+$$
+ R_{\rm minimax}^*\le 8L_T(K_{H,p}+D_Tp/4),
+ \qquad F_{\pi}(q)\le4L_T q(K_{H,p}+D_Tp/4).
+$$
+
+For the converse exponent choose a fixed pair attaining $E$. With $\sum_i v_i=1$ its Perron vector satisfies $a/(3\rho)\le v_i\le b/(3\rho)$, so $G e_j\ge (a\rho/b)v$ and therefore $G^\ell e_j\ge(a\rho^\ell/b)v$ by applying the positive operator $G^{\ell-1}$. In particular each entry is at least $(a^2/(3b))\rho^{\ell-1}\ge(a^2/(3b))\rho^\ell$ for $\ell\ge1$. Here $\rho\le1$ by the column Cauchy--Schwarz bound. The original overlaps then give
+$\operatorname{Tr}(\rho_M\rho_N)\ge (a^4/(9b^2))^B e^{-ET}$.
+The pair has Bayes error at least $K/2$ and $K\ge\operatorname{Tr}(\rho_M\rho_N)/2$, since the sum of two trace-one eigenvalues is at most two. Thus the minimax error is at least $e^{-ET-o(T)}$. $\square$
+
+**Proposition 86.3 (A physical variational certificate).** For each original endpoint tuple let $U_z,V_z$ be synthesis by the actual physical path vectors in (85.1), integrated against the two original priors. Put $J_0=U^*U$, $J_1=V^*V$, $D=U^*V$ on the sector direct sums and let $\mathcal L_p X=J_0X+XJ_1+pX$ on the sector-preserving Hilbert--Schmidt maps. Then
+$$
+ K_p=\langle D,\mathcal L_p^{-1}D\rangle,\qquad
+ F(p)=p^2\|\mathcal L_p^{-1}D\|_{\rm HS}^2 .
+$$
+For every trial $X$, setting $R=D-\mathcal L_pX$, one has
+$$
+2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle
+ \ \le K_p\ \le
+ 2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle+\|R\|_{\rm HS}^2/p .
+$$
+
+*Proof.* The positive singular bases of the finite-rank synthesis operators give $D_{ij}=\sqrt{\lambda_i\mu_j}\langle a_i,c_j\rangle$ and $\mathcal L_p$ acts at that coordinate by $x_{ij}+p$. For clarity the full synthesis operators are direct sums over $z$. Their summands take $L^2$ of the original prior into the physical sector $z$. Thus $U_z^*V_{z'}=0$ for $z\ne z'$ by the orthogonality of different endpoint sectors. The within-class Gram operators are block diagonal for the same reason. This makes the sector-preserving Hilbert--Schmidt space invariant for $\mathcal L_p$ and places $D$ in it. All zero label modes of $D$ vanish. The estimates follow by completing the square and using $\mathcal L_p\ge pI$. $\square$
+
+At $p=e^{-ET}$ a Haar trial with $\langle X,\mathcal L_pX\rangle\le e^{-ET+o(T)}$ and squared residual at most $e^{-2ET+o(T)}$ proves the full band. This follows from $K_p\le2\langle X,\mathcal L_pX\rangle+2\|R\|_{\rm HS}^2/p$. Conversely, a trial with variational lower value at least $e^{-a_0 T-o(T)}$ for some $a_0<E$ on an infinite subsequence would yield a fixed failing $s\in[E-a_0,a_0]$. Indeed the integral of $J_T$ on $[0,E]$ must carry that rate, as the outside tails are bounded by Lemma 86.1. Choose maximizing $s_T$, pass to a subsequential limit, and use the Lipschitz bound from Theorem 86.2 to hold the exponent at the limiting $s$. The interval follows from $J_T(s)\le \min(e^{sT}\operatorname{Tr}(A_HC_H),D_Te^{-sT}/4)$.
+
+This reduction and its physical certificates originate in the independent Codex CLI study *Single-ridge criteria for the actual segmented MPS weighted spectrum*, 9 December 2026. It uses the actual Haar Loewner and risk suppliers in base §14 and the allowed supplies and physical floor of §§83–85. The all-contrast estimate at the single ridge remains open.
+
+## 追加锚（本行以下为增补区）
