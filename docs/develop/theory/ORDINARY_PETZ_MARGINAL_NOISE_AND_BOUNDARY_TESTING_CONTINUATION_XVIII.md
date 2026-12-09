@@ -4140,3 +4140,98 @@ Conversely, half-norm triangle and contraction give $d(\rho_C^{\otimes N},Y_C^{\
 The controlled-involution mechanism of §1073 is reused; the finite-four comparison and triple limit above concern the stated perpendicular-source family. Arbitrary joint-source coefficient-six bounds, arbitrary-$A,B$ multiphase score bounds and dimension-uniform strict-excess compression remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1077. Exact three-phase extremization, affine certificates and a sharp diagonal-reference bound
+
+All logarithms are natural and all residual norms are unhalved. Fix qubit densities $A\ge0$, $B>0$ and a physical phase mean $m\in\mathbb C$, $|m|\le1$.
+For $|z|=1$ put $V_z=\operatorname{diag}(1,z)$, and let $\Phi_m$ preserve diagonal entries and multiply the upper-right entry by $\bar m$. Define
+
+$$
+ P=\Phi_m(A),\qquad Q=\Phi_m(B)>0,\qquad L=Q^{-1/2}PQ^{-1/2},\qquad
+ T_z=\sqrt B\,V_z^*LV_z\sqrt B,\qquad f(z)=\|A-T_z\|_1 .
+$$
+
+**Theorem 1077.1 (Exact maximum over actual phase laws).** Let $\mathcal P_m$ be the probability measures $\pi$ on the unit circle satisfying $\int z\,d\pi(z)=m$. Then
+
+$$
+ E(A,B,m):=\max_{\pi\in\mathcal P_m}\int f(z)\,d\pi(z)
+ =\max_{\substack{1\le n\le3,\ w_j\ge0,\ |z_j|=1\\
+                         \sum_jw_j=1,\ \sum_jw_jz_j=m}}\sum_jw_jf(z_j).
+$$
+
+This is also the exact maximum physical ordinary-Petz residual over all finite controlled-unitary models of §1076.1 with these $A,B,m$.
+Every such model has the same actual entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$. If $|m|<1$, its affine dual is attained:
+
+$$
+ E(A,B,m)=\min_{\substack{a\in\mathbb R,\ h\in\mathbb R^2\\
+ a+h_1\operatorname{Re}z+h_2\operatorname{Im}z\ge f(z)\ (|z|=1)}}
+                 \bigl(a+h_1\operatorname{Re}m+h_2\operatorname{Im}m\bigr).
+$$
+
+*Proof.* The function $f$ is continuous. The convex hull $K$ of $(\operatorname{Re}z,\operatorname{Im}z,f(z))$ is compact in $\mathbb R^3$.
+Every probability-law barycenter belongs to $K$, by approximation or separation; conversely every point of $K$ is a finite such barycenter.
+Thus the top height $F(x)$ of $K$ above each point $x$ of the closed unit disk exists, is finite and concave, and $E=F((\operatorname{Re}m,\operatorname{Im}m))$.
+Its hypograph is closed and convex. At an interior $m$, a supporting plane at $(m,F(m))$ has normal $(u,\beta)$ with $\beta\ge0$, since the hypograph extends downwards.
+If $\beta=0$, the supporting inequality on the entire disk and interiority of $m$ force $u=0$, impossible for a supporting normal. Hence $\beta>0$.
+Dividing by $\beta$ produces an affine function $g(x)=a+h\cdot x$ with $F(x)\le g(x)$ on the disk and $F(m)=g(m)$.
+In particular $g(z)\ge f(z)$ on the circle. In any finite representation of $(m,F(m))$, the nonnegative slacks $g(z)-f(z)$ have weighted sum zero.
+All positive-weight points therefore lie on its contact plane. Carathéodory's theorem within that plane, of affine dimension at most two, reduces the representation to at most three actual circle points.
+Every affine majorant bounds every phase-law integral by $g(m)$, while this contact representation attains that bound; this proves the maximum and the attained dual.
+
+For the physical assertion, take any finite $U=\sum_jz_j\Pi_j$, density $\tau$, weights $w_j=\operatorname{Tr}\tau\Pi_j$ and $\operatorname{Tr}\tau U=m$.
+Set $W=\operatorname{diag}(I,U)$, $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. These are the actual joint states, with retained marginals $P,Q$.
+Theorem 1076.1 gives spectral-measurement blocks $\rho_{C,j}=w_jV_jAV_j^*$, $Y_{C,j}=w_jV_jT_jV_j^*$ and a global CPTP decoder recovering $\rho,\sigma,Y$ exactly.
+Consequently $e=\|\rho-Y\|_1\le e_C=\sum_jw_jf(z_j)\le E$, and unitary/product and direct-sum entropy cancellation give the stated $\Delta$.
+Conversely use an attaining law with at most three positive weights, $U=\operatorname{diag}(z_j)$ and $\tau=\operatorname{diag}(w_j)$. The joint states and their actual return are already flag diagonal, so $e=e_C=E$.
+For $|m|=1$, $\int|z-m|^2\,d\pi=0$ forces $\pi=\delta_m$; then $P=V_mAV_m^*$, $Q=V_mBV_m^*$ and $T_m=A$, so $E=\Delta=0$. $\square$
+
+**Theorem 1077.2 (A finite semidefinite certificate).** For $|m|<1$ the dual above is an exact finite SDP, without a spectral floor on $B$.
+Write $A-T_z=(s(z)I+r(z)\cdot\boldsymbol\sigma)/2$, where $\boldsymbol\sigma$ is the Pauli triple. The real scalar $s$ and real vector $r$ are affine in $\operatorname{Re}z,\operatorname{Im}z$.
+For a variable real affine $g(z)=a+h_1\operatorname{Re}z+h_2\operatorname{Im}z$, form $M(z)=g(z)I+r(z)\cdot\boldsymbol\sigma=M_0+M_1z+M_1^*z^{-1}$.
+Expand $g\pm s=c_\pm+u_\pm\operatorname{Re}z+v_\pm\operatorname{Im}z$. Minimize $g(m)$ subject to
+
+$$
+ \begin{pmatrix}c_\pm+u_\pm&v_\pm\\v_\pm&c_\pm-u_\pm\end{pmatrix}\succeq0,\qquad
+ G=\begin{pmatrix}G_{00}&G_{01}\\G_{01}^*&G_{11}\end{pmatrix}\succeq0,\qquad
+ G_{00}+G_{11}=M_0,\quad G_{01}=M_1 ,
+$$
+
+where $G_{00},G_{11}$ are Hermitian $2\times2$ matrices. Complex Hermitian constraints may equivalently be written as real symmetric constraints.
+
+*Proof.* The two eigenvalues of $A-T_z$ are $(s\pm\|r\|_2)/2$, so $f(z)=\max\{|s(z)|,\|r(z)\|_2\}$.
+Thus $g\ge f$ is equivalent to $g+s\ge0$, $g-s\ge0$ and $M(z)\succeq0$ on the circle. This uses no assertion that each $T_z$ has trace one.
+A real affine scalar $c+u\operatorname{Re}z+v\operatorname{Im}z$ is nonnegative there exactly when $c\ge\sqrt{u^2+v^2}$, which is precisely its displayed $2\times2$ LMI.
+For the matrix condition, the degree-one matrix Fejér–Riesz theorem factors a strictly positive $M$ as $(F_0+zF_1)^*(F_0+zF_1)$.
+Its coefficient Gram matrix $G_{ij}=F_i^*F_j$ satisfies the displayed constraints. For a merely positive semidefinite $M$, factor $M+\varepsilon I$ instead.
+The resulting positive Grams have $\operatorname{Tr}G=\operatorname{Tr}M_0+2\varepsilon$, hence are bounded; along $\varepsilon\downarrow0$ a convergent subsequence supplies the required Gram for $M$.
+Conversely $[I\ \bar z I]G[I\ zI]^{\mathsf T}=M(z)\succeq0$ for every $|z|=1$, where the column has blocks $I,zI$.
+All coefficient equalities and matrix inequalities are affine in the decision variables, so this is a finite SDP; Theorem 1077.1 proves its exact value and attainment.
+At $|m|=1$ the physical maximum is instead the singleton value already proved; attainment of the affine dual is not asserted at that boundary. $\square$
+
+**Theorem 1077.3 (Diagonal reference, arbitrary source rank, sharp constant two).** If $B=\operatorname{diag}(\beta,1-\beta)$, $0<\beta<1$, every model of Theorem 1077.1 satisfies $e^2\le e_C^2\le2\Delta$.
+The constant two is sharp over this class, already with faithful sources and references.
+
+*Proof.* Here $Q=B$ and $T_z=V_z^*PV_z$. Put $x=2|A_{01}|$, $b=A_{00}-A_{11}$ and $\eta=|m|^2$. Then
+
+$$
+ f(z)=x|1-\bar m z|,\qquad e_C^2\le x^2\int|1-\bar m z|^2\,d\pi=x^2(1-\eta).
+$$
+
+Since $\log B$ is diagonal and $A,P$ have equal diagonals, $\Delta=S(P)-S(A)$. For $H(R)=h((1-R)/2)$, binary entropy in natural units, $H'(R)=-\operatorname{atanh}R$.
+For faithful $A$, the exact Bloch radii are $\sqrt{b^2+x^2}$ and $\sqrt{b^2+\eta x^2}$, and differentiation gives
+
+$$
+ \Delta=\frac{x^2}{2}\int_\eta^1
+ \frac{\operatorname{atanh}\sqrt{b^2+t x^2}}{\sqrt{b^2+t x^2}}\,dt
+ \ge\frac{x^2}{2}(1-\eta).
+$$
+
+The integrand has value one at zero and is at least one elsewhere. For singular $A$, apply the inequality to $(1-\varepsilon)A+\varepsilon I/2$ and pass to the limit.
+Entropy and $e_C$ are continuous at fixed $B>0$, so the result holds at every source rank, with no uniform lower eigenvalue bound; the decoder gives the assertion for coherent $\tau$ as well.
+For sharpness take $B=I/2$, $m=0$, phases $1,-1$ with equal weights, diagonal $\tau$, and $A_\epsilon=(I+\epsilon X)/2$.
+Then $e=e_C=\epsilon$ and $\Delta=\log2-h((1-\epsilon)/2)=\epsilon^2/2+O(\epsilon^4)$, giving $e^2/\Delta\to2$. $\square$
+
+The three-flag result concerns maximization over phase laws at fixed $A,B,m$. The original-state compression problem fixes the input and asks for a channel acting only on its environment.
+For arbitrary non-diagonal $B$, the controlled-family coefficient-six inequality remains unresolved; the extremal reduction and SDP do not prove it. General original-state score-preserving compression also remains open.
+
+## 追加锚（本行以下为增补区）
