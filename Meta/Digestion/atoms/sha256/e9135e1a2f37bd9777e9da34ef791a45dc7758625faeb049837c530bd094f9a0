@@ -1,0 +1,42 @@
+**Proposition 1063.3 (Attainment at any coherence fraction).**
+For every $\theta\in[0,1]$, the bound (1063.3) with $K=3/2$ is
+attained by physical retained-qubit pairs with four one-dimensional
+environmental blocks. The displayed limiting value is
+$6(1-\theta)+2\theta$.
+
+*Proof.* Take the equal-weight sharp-six physical family of
+§1056, using its two diagonal environmental flag positions.
+Denote its source, reference, loss and residual by
+$\rho_6,\sigma_6,\delta_6,e_6$. Thus $\delta_6\to0$,
+$e_6^2/\delta_6\to6$ and its ordinary fidelity loss ratio tends
+to $3/2$. Use its actual varying retained marginals $P,Q$ on
+another two-position environment with reference $Q\otimes I_2/2$
+and source $P\otimes(I_2+tX_2)/2$, where $X_2$ is the off-diagonal
+Pauli matrix on the new positions. Their retained states are
+exactly the same $P,Q$. Pinching the two new positions gives
+source and ordinary return both equal to $P\otimes I_2/2$.
+The coherence loss there is
+$\delta_2(t)=[(1+t)\log(1+t)+(1-t)\log(1-t)]/2$ and the full
+trace residual is $|t|$, giving $t^2/\delta_2\to2$.
+Both components are faithful at small amplitudes.
+
+Take the common direct-sum weight
+$\lambda=6(1-\theta)/(6(1-\theta)+2\theta)$ on the first
+experiment and $1-\lambda$ on the second. The blocks of the
+ordinary return scale with those exact weights because the
+retained likelihood is shared. For $0<\theta<1$ choose $t>0$
+so that $\delta_2(t)=\theta\lambda\delta_6/
+[(1-\theta)(1-\lambda)]$. This is possible by monotonicity near
+zero. The total loss is $\lambda\delta_6+(1-\lambda)\delta_2$
+and the pinching loses precisely $(1-\lambda)\delta_2$.
+The pinched-label fidelity is the weighted sum of the original
+first-block fidelity and one. Its logarithmic ratio tends to
+$3/2$ against $\Delta_0=\lambda\delta_6$. The full residual
+is $\lambda e_6+(1-\lambda)|t|$. Dividing by the square root
+of the total loss gives the limit
+$\sqrt{6\lambda(1-\theta)}+\sqrt{2(1-\lambda)\theta}$.
+Our choice of $\lambda$ makes its square equal to the claimed
+value. At the endpoints use the respective component and,
+if needed, split either position into positive identical
+copies to keep the four-position description. $\square$
+

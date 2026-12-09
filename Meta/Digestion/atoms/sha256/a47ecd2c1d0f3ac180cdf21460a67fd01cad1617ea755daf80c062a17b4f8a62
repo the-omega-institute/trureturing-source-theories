@@ -1,0 +1,20 @@
+## 1063. A sharp coherence contribution for block-diagonal references
+
+Let $\mathcal P$ be an environmental pinching (tensored with the retained
+identity), let $\mathcal P\sigma=\sigma$, and let
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Define
+$\rho_0=\mathcal P\rho$ and use the actual retained output pair $P,Q$ and
+ordinary return $Y=\sqrt{\sigma}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{\sigma}$.
+Supported inverses are understood. Both the retained outputs and $Y$
+are the same for the pair with source $\rho_0$. In particular
+$\mathcal P Y=Y$. Write
+
+$$
+ \chi=D(\rho\Vert\rho_0),\qquad
+ \Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q),\qquad
+ e=\|\rho-Y\|_1,\quad e_0=\|\rho_0-Y\|_1,\quad F_0=\mathrm F(\rho_0,Y).
+$$
+
+The actual loss is $\Delta=\Delta_0+\chi$ by the entropy identity
+in Proposition 1018.2. All trace norms here are unhalved.
+
