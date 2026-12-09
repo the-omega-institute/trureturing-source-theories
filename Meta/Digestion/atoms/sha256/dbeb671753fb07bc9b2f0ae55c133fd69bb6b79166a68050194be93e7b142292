@@ -1,0 +1,23 @@
+**Theorem 1027.2 (Optimal finite matrix comparison).** For all $0<C\le c$ in $M_k$,
+$$
+2\big(I-\operatorname{Re}(C^{1/2}c^{-1/2})\big)
+\le k(\log c-\log C).
+$$
+The coefficient $k$ is optimal. For a coarse block of mass $m>0$, the two actual limiting decoded states have normalized root fidelity at least $\max(0,1-ky/(2m))$ and squared full trace error at most $4kmy$. The latter coefficient is optimal for physical two-band bridges.
+
+*Proof.* Let $H=c-C$ and $D_0=\sqrt c-\sqrt C$. If $R_t=(c+tI)^{-1}$ and $S_t=(C+tI)^{-1}$, the resolvent identity gives
+$$
+Y=\log c-\log C
+=\mathrm D\log_c[H]+\int_0^\infty R_t H S_t H R_t\,dt .
+$$
+Indeed $S_t-R_t=R_t H R_t+R_t H S_t H R_t$. The normalized logistic Gram matrix of Lemma 1027.1 and Schur multiplication by $c^{-1/2}Hc^{-1/2}\succeq0$ give $c^{-1/2}Hc^{-1/2}\le k\,\mathrm D\log_c[H]$ in an eigenbasis of $c$.
+
+The Sylvester equation $\sqrt C D_0+D_0\sqrt c=H$ gives
+$$
+\langle i_C,D_0c^{-1/2}v\rangle =
+\sum_j\frac{\langle i_C,H j_c\rangle v_j}{\sqrt{x_j}(\sqrt{b_i}+\sqrt{x_j})},
+$$
+where $b_i,x_j$ are the eigenvalues of $C,c$ and $v_j=\langle j_c,v\rangle$. Apply Lemma 1027.1 to each row. Summing proves $c^{-1/2}D_0^2c^{-1/2}\le k\int_0^\infty R_t H S_t H R_t\,dt$. The left side of the theorem equals $c^{-1/2}(H+D_0^2)c^{-1/2}$, so adding the two estimates proves it.
+
+For the state comparison, apply $V,L$ to a common purification of $F/m$. Its overlap has real part at least $1-ky/(2m)$ by the matrix comparison, so the root fidelity has the claimed bound. For any overlap $z$ of unit purifications, $1-|z|^2\le2(1-\operatorname{Re}z)$. Contracting the pure-state distance and restoring mass $m$ gives the squared trace bound. For sharpness use the physical two signed flags of §1026 with $C=c-\varepsilon ww^*$ and $w_i=\sqrt{c_i}$. At fixed $c$, the ratio of the two matrix quadratic forms before the coefficient is $k/L_c$ to leading order on the uniform unit vector, by the Sylvester and logarithmic derivatives. The signed flags give actual squared trace ratio $4k/L_c$. Separating the $c_i$ gives $L_c\to1$. $\square$
+
