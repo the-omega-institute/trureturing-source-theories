@@ -1,0 +1,4 @@
+## 473. Exact exclusion of an interior warm-field minimum
+
+Use the original two-mode CAR normalization of §470 at exponent three, with cold root odds $R\ge1$ attaining the common cap and warm root odds $1\le u\le R$. Fix an actual trace-one positive semidefinite density $\rho$. Write $a=\alpha(R)$, $q=q_w$, $A=A_w$ and $B=B_w$ for its actual warm invariants. In this section $B$ is the directed mixed trace of (470.5). As in (470.6), varying $u$ at fixed $\rho$ transports the observable by the actual Gibbs embedding. The derivative has the sign of $P(v)$ in (470.7) at $v=u$.
+

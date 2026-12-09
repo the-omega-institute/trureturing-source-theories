@@ -1,0 +1,18 @@
+**Theorem 473.1 (Endpoint localization).** If $q\ge1/2$ and $B\ge A$, then the physical deficit at every interior $1<u<R$ is strictly greater than its smaller endpoint value at $u=1$ and $u=R$. The same conclusion holds at $R=1$ with the interval consisting of the single endpoint.
+
+*Proof.* Set $d=q-1/2$ and $b=B-A$. The constant coefficient of $P(1+x)$ is $3b+(18-16a)d$. For degrees one through six, divide the coefficients by $12,30,40,30,12,2$ respectively. The resulting coefficients are
+
+$$
+\begin{aligned}
+&-a+2A+7b/4+(9/2-4a)d,\\
+&-a+2A+6b/5+(9/5-14a/5)d,\\
+&-a+27A/20+3b/5+(9/20-11a/5)d,\\
+&-a+7A/10+b/5-2ad,\\
+&-a+A/4-2ad,\qquad -a-2ad .
+\end{aligned}
+$$
+
+Each of the $A,b,d$ columns is nonincreasing from top to bottom because $0<a\le1/2$. Thus the constant coefficient is nonnegative and the higher coefficients have at most one change of sign, from positive to negative. The leading coefficient is strictly negative. Descartes' rule implies at most one positive zero. If it occurs after a positive sign, the derivative then turns negative. If the derivative is negative throughout, the deficit strictly decreases. The derivative is analytic and cannot vanish identically. The claimed endpoint comparison follows. $\square$
+
+The equal-field endpoint is nonnegative by Theorem 33.1 of the rank-two and unequal-temperature volume. At the tracial-spectator endpoint use a proved tracial sector, for instance its Corollary 23.2 when $\log R\ge10^{21}$.
+

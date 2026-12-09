@@ -1,0 +1,32 @@
+**Theorem 473.2 (A complex physical sector for separated fields).** For $12\le R\le20$, assume
+
+$$
+2/25\le q\le9/100,\qquad 0\le A,B\le1/20.
+$$
+
+Then at every $1\le u\le R$,
+
+$$
+\delta(\rho;R,u,R)\ \ge\
+\delta(\rho;R,R,R)+\frac1{1500}\log\frac R{\max(u,2)}
+\ >\ 0.
+$$
+
+In particular the deficit exceeds $1/1500$ on $1\le u\le4$ and exceeds $1/750$ at $(R,u)=(16,2)$. The condition is on the actual signed invariants, with arbitrary rank and arbitrary cold invariants.
+
+*Proof.* The coefficient $a$ lies in $[9/40,1/2]$. Indeed $(R^2-1)/(R^2+R+1)\ge143/157>9/10$ and $\log R\le\log20<3$. At degrees zero through six the coefficients of $P(1+x)$ are
+
+$$
+\begin{aligned}
+&3(B-A)+(9-8a)(2q-1),\\
+&3A+21B+(54-48a)q+12a-27,\\
+&24A+36B+(54-84a)q+12a-27,\\
+&30A+24B+(18-88a)q+4a-9,\\
+&15A+6B-60aq,\qquad 3A-24aq,\qquad -4aq.
+\end{aligned}
+$$
+
+On the stated box their respective upper bounds are $-79/20,-171/10,-423/25,-693/125,-3/100,-141/500,-9/125$. Each follows by evaluating the multi-affine expression at the box vertices. Hence the polynomial is negative for all $v\ge1$. At $v\ge2$ the last term alone gives $P(v)\le-aqv^6/16$. Using $1+v^3\le(9/8)v^3$ in (470.7) gives $f_w'(v)\le-aq/(27v)\le-1/(1500v)$. Integrate between $u$ and $R$, using monotonicity below $2$. The equal-field endpoint is strictly positive by Theorem 33.1, since its Gibbs equality case has warm occupation $1/(1+R^3)<2/25$. For $u\le4$ use $\log3>1$, and at $(16,2)$ use $\log8>2$. $\square$
+
+The same seven coefficients give a simple all-cap sufficient condition. When all are nonpositive and at least one is negative, the derivative is negative on $(1,R)$ and the known equal-field endpoint bounds the full physical interval. This includes the symmetric invariant sector $q=1/2$ and $A=B\le a/2$.
+

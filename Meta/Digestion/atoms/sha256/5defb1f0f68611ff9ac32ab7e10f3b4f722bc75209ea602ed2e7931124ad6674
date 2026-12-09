@@ -1,0 +1,13 @@
+**Example 473.3 (Faithful four-spectrum density in the open sector).** For $i<j$ let $V_{ij}(c,s;z)$ be the identity outside the indicated coordinates and the block $\left(\begin{smallmatrix}c&-\bar z s\\zs&c\end{smallmatrix}\right)$ on them. Put
+
+$$
+\begin{aligned}
+W&=\tfrac1{101}\begin{pmatrix}99&-20\\20&99\end{pmatrix},\\
+U&=(I\otimes W)V_{03}(40/41,9/41;i)V_{01}(3/5,4/5;1)
+V_{12}(5/13,12/13;1)V_{02}(15/17,8/17;i),\\
+M&=U\operatorname{diag}(1,2,4,200)U^\ast,\qquad \rho=M^3/8000073.
+\end{aligned}
+$$
+
+The actual warm invariants obey $0.08362<q<0.08363$, $0.03832<A<0.03834$ and $0.04737<B<0.04738$. The occupation cycle $\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})$ is nonzero. It is invariant under diagonal occupation rephasing and vanishes for a product density. The parity commutator is nonzero. Thus the theorem applies to this faithful nonproduct complex input and to an open neighborhood in the physical density space. [Exact coefficient and matrix replay](../../wu-warm-field-polynomial-473/replay.py)
+
