@@ -2801,3 +2801,55 @@ noninjective projective regions and controllers without bounded
 invariant domains. [Original offline game, arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 191. A primitive pair with no optimal executable scalar cycle
+
+**Theorem 191.1 (An aperiodic optimum with a sharp periodic gap).**
+There is a pair of primitive three-vertex graphs with literal edge payoffs in $\frac13\mathbb Z[\sqrt2]$ and value zero for the original offline max-min problem of Meyerovitch–Young. The value also equals zero from every prescribed combination of start vertices with free ends. The four projective updates preserve one common bounded open convex domain, and actual reachable inputs exhibit noninjectivity. A single optimal Alice play has a complete square of projective accumulation points at its starting vertex. Every eventually periodic Alice play of physical period $P$ has upper payoff rate at most $-(2-\sqrt2)/(3P^2)$, and explicit periodic plays approach zero at order $P^{-2}$.
+
+**Proof.**
+Set $\theta=\sqrt2-1$ and allow $\delta\in\{\theta,\theta-1\}$. Alice has vertices $A,B,C$. The edge $A\to B$ has two choices $X_\delta$, and each of $B\to A$, $B\to C$, $C\to A$ has two choices $Y_\delta$. Cycles of lengths two and three in this strongly connected graph give primitivity. Bob has all nine ordered edges on three vertices, including loops. For each $X_\delta$ use the cost matrix
+$$
+ M_X(\delta)=
+ \begin{pmatrix}
+ 0&\min(1,1-\delta)&1\\
+ -\max(0,-\delta)&0&2\\
+ 0&2&0
+ \end{pmatrix}
+ +{\boldsymbol 1}(-\delta,2\delta,-\delta)/3 .
+$$
+For $Y_\delta$ swap the last two indices in both rows and columns. Every matrix entry is the payoff on an available Bob edge.
+
+For a finite row of partial Bob costs $s$, the exact update is $s'_j=\min_i(s_i+M(i,j))$. This follows by splitting each legal Bob walk at the last edge. The final minimum over columns gives the free-terminal optimum. The initial row is zero for free start and has zero at the prescribed vertex and infinity elsewhere for a fixed Bob start. All entries after the first edge are finite.
+
+Write $x=s_1-s_0$, $y=s_2-s_0$ and $\mu(s)=(s_0+s_1+s_2)/3$. The three diagonal candidates imply $\mu(s')\le\mu(s)$ since the sum of diagonal costs is zero. For $X_\delta$, all diagonal candidates minimize exactly when
+$$
+ \max(0,-\delta)\le x\le\min(1,1-\delta),\qquad 0\le y\le1 .
+$$
+The additional comparisons $|x-y|\le2$ follow from these bounds. Thus equality keeps the phase in the closed square and updates it by $(x,y)\mapsto(x+\delta,y)$. For $Y_\delta$ the roles of the coordinates reverse. All equality cases include the endpoints.
+
+Under centering by the mean, the open domain $\max s_i-\min s_i<5$ is invariant. Indeed every output difference is bounded by the largest within-row difference of the matrix, which is less than four. The updates are already noninjective on reachable points. The two reachable phases $(2\theta,4\theta-1)$ and $(4\theta-1,4\theta-1)$ at $A$ have first coordinate exceeding $1-\theta$. The literal $X_\theta$ update takes both to $(1,4\theta-1)$, by a direct column minimum. Reachability follows from the rotation counts below.
+
+From mean-zero phase zero, at every step choose the sign of the indicated rotation to keep the phase in $[0,1)^2$. With $k$ first-coordinate and $l$ second-coordinate moves, the phase is $(\{k\theta\},\{l\theta\})$ and the mean remains zero. From $A$, walks returning to $A$ after $k$ rounds have exactly the range $k\le l\le2k$. A round uses either one or two second-coordinate moves. From any such point, $r$ further rounds give indices $k+r$ and every integer in $[l+r,l+2r]$. For any open rectangle in the square, choose arbitrarily large $r$ with the first rotation in its required interval. Visits of an irrational rotation to the second interval have bounded gaps, by the finite subcover of the circle by reverse translates of that interval. One can therefore enter any open rectangle in a later round. Iterating over a countable basis gives one tight infinite path with the whole closed square as its accumulation set. The exact tight closed-word displacement group at reachable starting phases is $\mathbb Z[\theta]^2$. It contains $(\theta,\theta)$ and $(\theta,2\theta)$ from the positive two- and three-edge rounds and the two integer unit vectors as differences of signed two-edge rounds. Those choices have strict guards on nonempty rectangles. All atomic displacements already belong to the stated group.
+
+Every Alice word from the free Bob start has payoff at most zero by the mean inequality. Sign choices of a tight path keep the minimum above $-2/3$ at every physical prefix, from any Alice start. Min-plus updates are sup-norm nonexpansive on finite rows. The difference between the fixed-start and free-start score after the first edge is bounded by four uniformly, and so is the difference in final payoff. These bounds show that the limiting value is zero with either endpoint convention at the start and free terminal vertices.
+
+For any closed physical period of length $P$, write $a$ for the number of $X$ moves and $c$ for the number of $Y$ moves. Then $1\le a\le c\le2a$ and $P=a+c$. With negative-sign counts $b,d$, the cumulative displacements are $u=a\theta-b$ and $v=c\theta-d$. A legal Bob walk that stays at one of his three vertices has period cost respectively $-(u+v)/3$, $(2u-v)/3$, or $(2v-u)/3$. Their sum is zero and the first two differ by $u\ne0$. Put $t$ for the negative of their minimum. Then $3t\ge|u|$. The conjugate of the nonzero algebraic integer $u$ has absolute value at most $(2+\sqrt2)a$. Its integral norm therefore gives
+$$
+ t\ge\frac{1}{3(2+\sqrt2)a}\ge\frac{2-\sqrt2}{3P}.
+$$
+Repeating the constant-state response over all periods gives the claimed upper rate. A finite initial prefix and a single transition from a prescribed Bob start contribute bounded cost.
+
+Take convergents $p_n/q_n$ with $p_0=0,q_0=1,p_1=1,q_1=2$, both sequences following $h_{n+2}=2h_{n+1}+h_n$. For even $n$ one has $q_n\theta-p_n=\epsilon_n=\theta^{n+1}$. Run $q_n$ tight $XY$ rounds from phase zero with the same wrap signs in both coordinates. The final mean is zero and both phases equal $\epsilon_n$, so the exact free-start payoff is $-2\epsilon_n/3$. On repetition, a legal constant-state Bob response upper bounds the per-period payoff by this same number. The sum of separate free-start minima lower bounds the cost of any whole Bob response across the copies, giving equality. Thus at $P=2q_n$ the exact rate is $-\epsilon_n/(3q_n)$. Solving the denominator recurrence gives $q_n\epsilon_n=(1+\epsilon_n^2)/(2\sqrt2)$, proving sharpness of the quadratic order. $\square$
+
+**Corollary 191.2 (Failure of the finite executable cycle reduction).**
+For this pair, a finite scalar graph with $N$ states whose edges carry fixed executable Alice words of lengths at most $D$ cannot preserve the closed optimal threshold $V\ge0$ through an exact maximum cycle ratio. This includes models allowing bounded terminal corrections along repetitions. The four physical matrices also lie outside target-side switching-toll form under row and column offsets and arbitrary row and column permutations.
+
+**Proof.**
+On a reachable cycle, repeat the assigned executable physical word. A bounded error on repetitions forces the cycle ratio to equal its actual limiting rate. A maximizing reachable simple cycle has physical period at most $ND$. Hence its ratio is at most $-(2-\sqrt2)/(3(ND)^2)$ by Theorem 191.1, while the actual value is zero.
+
+The six assignment sums of $M_X(\theta)$ in increasing order are $0,1-\theta,1,3-\theta,3,4$. For $M_X(\theta-1)$ they are $0,\theta,1,2+\theta,3,4$. Both $Y$ matrices have the corresponding lists. Row and column offsets shift every assignment sum by the same constant, and row and column permutations permute the lists. A target-side toll matrix $r_i+s_j+t_j\,1_{i\ne j}$ has equal sums for the two cyclic derangements, which use each toll once. These four lists have distinct entries. $\square$
+
+The construction extends the guarded rotations of §188 to complete physical Bob graphs with no periodic optimum. This gives a counterexample to dropping injectivity from the executable finite-quotient mechanism of §190. The general exact-value and field-membership questions of Meyerovitch–Young remain open. [Meyerovitch–Young, arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6) · [Exact quadratic-field replay](../q61-primitive-quadratic-gap-191/replay.py)
+
+## 追加锚（本行以下为增补区）
