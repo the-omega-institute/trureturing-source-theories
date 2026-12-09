@@ -1059,3 +1059,145 @@ For the matching order, record $k-1$ individual labels and give the other labels
 The matrix replay evaluates the actual finite output losses for noncommuting programs and checks the cancellation in the integrated first variation, including program spectra with very small positive eigenvalues. [Matrix replay](../petz-small-loss-width-1093/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 1094. Critical testing and reverse deficiency for geometric phase compression
+
+**Theorem 1094.1 (Sharp order of environmental width for critical testing of the actual ordinary return).** Fix $0<b<1$, put $g=\sqrt{1-b^2}$, and take the diagonal geometric phase family of Theory XIX §1093. For $j=1,\ldots,n$, set
+
+$$
+Z_n=\sum_{j=1}^n4^{-j},\qquad w_{j,\pm}=\frac{4^{-j}}{2Z_n},\qquad \theta_n=4^{-n},\qquad \phi_{j,\pm}=\pm\theta_n2^j,\qquad z_\phi=e^{i\phi}.
+$$
+
+Write $X,Y$ for the Pauli matrices, and define
+
+$$
+B=\frac{I+bX}{2},\qquad B_\phi=\operatorname{diag}(1,z_\phi)B\operatorname{diag}(1,z_\phi)^*,\qquad m_2=\mathbb E\phi^2=\frac{\theta_n^2n}{Z_n},\qquad \mu=\mathbb E\cos\phi.
+$$
+
+The original source and reference are respectively $\rho=(I/2)\otimes\operatorname{diag}(w_\phi)$ and $\sigma=\bigoplus_\phi w_\phi B_\phi$, with retained marginals $P=I/2$ and $Q=(I+b\mu X)/2$. The relative-entropy loss means original source-versus-reference relative entropy minus retained source-versus-reference relative entropy.
+
+$$
+\Delta=D(\rho\|\sigma)-D(P\|Q)=\frac12\log\left(1+\frac{b^2(1-\mu^2)}{g^2}\right)\sim\frac{b^2}{2g^2}m_2.
+$$
+
+Let integer copy numbers $N=N_n$ satisfy $N\Delta\to\lambda\in(0,\infty)$. Use trace distance $d(U,V)=\|U-V\|_1/2$ and root fidelity $f(U,V)=\|\sqrt U\sqrt V\|_1$. If $\mathcal T$ is the actual ordinary return of $P$ with reference $\sigma$, then
+
+$$
+d(\rho^{\otimes N},\mathcal T^{\otimes N})\longrightarrow d_\lambda:=1-2\Phi\left(-\sqrt{\lambda/2}\right).
+$$
+
+Reading the physical phase label and measuring $Y$ on every retained qubit achieves this limit. Uniformly over all environment CPTP encoders with output dimension $k=o(n)$, the distance between the encoded source and its recomputed ordinary return, each taken to $N$ copies, tends to zero. The reverse deficiency of this encoded binary experiment to the full original binary experiment tends to $d_\lambda/2$, where deficiency is the infimum, over common CPTP simulations, of the maximum of the two trace-distance errors. There are classical encoders of dimensions $k_n$ with $k_n/(2n)\to\alpha\in(0,1]$ for which the encoded distance tends to $d_{\alpha\lambda}$. Thus linear environmental width is necessary and sufficient for a fixed positive asymptotic testing advantage. The upper bound includes source-dependent encoders, because it quantifies over every CPTP map on this given pair.
+
+**Proof.** First control the ordinary return recomputed after an arbitrary quantum compression. Let $\tau_\phi$ be the output density of the input phase label and put $\Omega=\mathbb E\tau_\phi$. The encoded source, reference, and product reference are
+
+$$
+A=\frac I2\otimes\Omega,\qquad \Sigma=\mathbb E(B_\phi\otimes\tau_\phi),\qquad D=Q\otimes\Omega.
+$$
+
+Restrict throughout to $\mathbb C^2\otimes\operatorname{supp}\Omega$. On this space all three operators are invertible, since $B_\phi\ge(1-b)I/2$. Write $K=\Sigma-D$; then $\operatorname{Tr}_E K=0$. The retained source and reference remain exactly $I/2$ and $Q$. In particular, the encoded loss is
+
+$$
+\Delta'=D(A\|\Sigma)-D(I/2\|Q)=\operatorname{Tr}A(\log D-\log\Sigma).
+$$
+
+For $R_u=(D+uI)^{-1}$, the exact resolvent identity is
+
+$$
+(\Sigma+uI)^{-1}-R_u=-R_uKR_u+R_uK(\Sigma+uI)^{-1}KR_u.
+$$
+
+The linear term cancels after integration over $u$. Since $A$ and $D$ commute, its integral against $A$ is $-\operatorname{Tr}AD^{-1}K=0$, because $AD^{-1}=(Q^{-1}/2)\otimes I$ and $\operatorname{Tr}_E K=0$. Its integral against $D$ is $-\operatorname{Tr}K=0$. The remainder is positive for each $u$. The integral representation of the logarithm and $A\ge D/(1+b)$ therefore give the dimension-independent comparison
+
+$$
+D(D\|\Sigma)\le(1+b)\Delta'.
+$$
+
+Set $L=(Q^{-1/2}/\sqrt2)\otimes I$. The actual recomputed ordinary return is $T=\sqrt\Sigma L^2\sqrt\Sigma$. Its trace is one because $\operatorname{Tr}_E\Sigma=Q$. Hilbert–Schmidt amplitudes for $T$ and $A$ are $\sqrt\Sigma L$ and $\sqrt D L=\sqrt A$, both of norm one. Their particular overlap is a fidelity candidate, so
+
+$$
+2(1-f(A,T))\le\|(\sqrt\Sigma-\sqrt D)L\|_2^2\le\frac{\|\sqrt\Sigma-\sqrt D\|_2^2}{1-b}\le\frac{1+b}{1-b}\Delta'.
+$$
+
+For the last inequality, put $h=\operatorname{Tr}\sqrt D\sqrt\Sigma>0$. Then $\|\sqrt\Sigma-\sqrt D\|_2^2=2(1-h)\le-2\log h\le D(D\|\Sigma)$. To verify the entropy inequality directly, use eigenvalues $d_i,s_j$ and their eigenbases. The weights $d_i|\langle i|j\rangle|^2$ sum to one, and Jensen applied to $\exp[-\tfrac12\log(d_i/s_j)]$ gives $h\ge\exp[-D(D\|\Sigma)/2]$.
+
+The ordinary return tensorizes. The product reference has square root $(\sqrt\Sigma)^{\otimes N}$ and the retained inverse and source also tensorize, hence the return recomputed on the $N$-copy product reference is exactly $T^{\otimes N}$. Fidelity tensorization and the fidelity bound on trace distance now yield
+
+$$
+d(A^{\otimes N},T^{\otimes N})\le\sqrt{1-f(A,T)^{2N}}\le\sqrt{\frac{N(1+b)}{1-b}\Delta'}.
+$$
+
+The all-CPTP geometric loss theorem of §1093, increasing its constant if necessary, gives $\Delta'/\Delta\le C_b\min(1,k/n)$. Consequently the encoded distance is $O_b(\sqrt{N\Delta\,k/n})$ for $k=o(n)$, uniformly over the maps. No lower bound on the eigenvalues of $\Omega$ is required.
+
+Next compute the exact critical limit of the original pair. Its ordinary return has phase block $w_\phi T_\phi$, where
+
+$$
+T_\phi=\frac12\sqrt{B_\phi}Q^{-1}\sqrt{B_\phi}.
+$$
+
+The phase marginal of the return need not equal $w_\phi$. Uniformly in the phase labels,
+
+$$
+2T_\phi-I=\frac bg\phi Y+O_b(\phi^2+m_2).
+$$
+
+Here the sign of $Y$ follows the phase convention. Indeed, $Q=B+O_b(m_2)$. If $S$ is the derivative of $\sqrt{B_\phi}$ at zero, differentiation gives $\sqrt B S+S\sqrt B=(b/2)Y$. Write $s_+,s_-$ for the square roots of the eigenvalues of $B$. Since $Y$ anticommutes with $X$, one has $S=(b/2)Y/(s_++s_-)$ and
+
+$$
+SB^{-1/2}+B^{-1/2}S=\frac{b}{2s_+s_-}Y=\frac bgY.
+$$
+
+The second derivatives of the square root and inverse are bounded here, because $b$ is fixed and all relevant qubit eigenvalues have a fixed positive floor.
+
+The source is scalar on each phase block, so it commutes with the ordinary return. Under the source distribution, the one-copy likelihood ratio of the return is $1+x$, where, conditionally on $\phi$, $x$ is an equally sampled eigenvalue of $2T_\phi-I$. For the physical phase readout followed by the fixed $Y$ measurement, use instead its two diagonal entries in the $Y$ basis, again sampled equally. In both cases $\mathbb E x=0$ exactly by the global trace normalization of the return, and $\max|x|=o(1)$. Moreover, in both cases
+
+$$
+V:=\mathbb E x^2=\frac{b^2}{g^2}m_2(1+o(1))\sim2\Delta.
+$$
+
+Indeed $\max|\phi|\le2^{-n}$ implies $\mathbb E(\phi^2+m_2)^2=o(m_2)$, and Cauchy–Schwarz makes the cross error $o(m_2)$. Expanding $\log(1+x)$, its one-copy mean under the source is $-V/2+o(V)$. Under the return, weighting by $1+x$ gives $V/2+o(V)$. Both variances are $V(1+o(1))$. The centered increments are uniformly $o(1)$, so the triangular-array Lindeberg theorem yields the respective $N$-copy log-likelihood limits
+
+$$
+\mathcal N(-\lambda,2\lambda)\qquad\text{and}\qquad\mathcal N(\lambda,2\lambda).
+$$
+
+Threshold zero has limiting equal-prior error $\Phi(-\sqrt{\lambda/2})$. In the block eigenbasis this is the exact optimal quantum test; the physical phase and fixed $Y$ measurement attain the same limit. This proves the asserted distance limit.
+
+For reverse simulation, write $d_{\rm full,n}$ and $d_{\rm enc,n}$ for the two $N$-copy distances. Contractivity and the triangle inequality show that any common CPTP simulation has maximum error at least $(d_{\rm full,n}-d_{\rm enc,n})/2$. Conversely, preparing the midpoint of the two original $N$-copy states independently of the input gives maximum error $d_{\rm full,n}/2$. The established uniform collapse therefore sandwiches the reverse deficiency at $d_\lambda/2$, uniformly for $k=o(n)$.
+
+Finally, let $k/(2n)\to\alpha\in(0,1]$. Record both signs of $m=\min(n,\lfloor(k-1)/2\rfloor)$ chosen scales and pool the other scales in one classical record; at $k=2n$ retain all labels instead. This uses at most $k$ records, and unused dimensions may be padded. For a cell of probability $p_c$, put $B_c=\mathbb E(B_\phi\mid c)$. Its reference and actual ordinary-return blocks are $p_cB_c$ and $p_cT_c$, with $T_c=\tfrac12\sqrt{B_c}Q^{-1}\sqrt{B_c}$. The same derivative calculation at the actual preserved $Q$ gives
+
+$$
+2T_c-I=\frac bg\mathbb E(\phi\mid c)Y+O_b\bigl(\mathbb E(\phi^2\mid c)+m_2\bigr).
+$$
+
+The pooled cell has zero conditional mean phase because signs are paired. Jensen's inequality and $\max|\phi|\to0$ show that the probability-weighted squared remainders are $o(m_2)$. Every original scale contributes exactly $\theta_n^2/Z_n$ to $m_2$, so
+
+$$
+\sum_c p_c\bigl[\mathbb E(\phi\mid c)\bigr]^2=\frac mn m_2.
+$$
+
+The likelihood proof just given thus applies with limiting variance $2\alpha\lambda$, proving distance $d_{\alpha\lambda}$ both optimally and with the retained $Y$ readout. This proves the matching width order for the actual ordinary return.
+
+By §1093 this family's score is $O_b(1/n)$. The strict score-excess compression question remains open. The quantum upper bound and the exact critical-window reverse-deficiency limit proved here concern the diagonal geometric phase family with fixed $b$. $\square$
+
+**Theorem 1094.2 (Exact reverse deficiency for the sign-paired encoders).** Under the critical scaling of Theorem 1094.1, suppose the classical encoder records both signs at a fraction of scales tending to $\gamma\in[0,1]$ and pools the remaining scales. Then the reverse deficiency of its encoded source–return experiment converges to
+
+$$
+\Phi(-\sqrt{\gamma\lambda/2})-\Phi(-\sqrt{\lambda/2}).
+$$
+
+Here reverse deficiency is the infimum over common channels of the maximum trace distance between the two simulated states and their respective targets.
+
+*Proof.* The original and the encoded binary pairs both commute within their own experiment. Reading their joint eigenbasis and preparing its basis states realize equivalence with the associated classical laws. Write $L_n$ for the ordinary-return likelihood relative to the source law. The log likelihood under that source converges to a normal variable of mean $-\lambda$ and variance $2\lambda$ for the original experiment. The corresponding parameters for the encoded experiment are $-\gamma\lambda$ and $2\gamma\lambda$. When $\gamma=0$, the encoded one-copy likelihood variance is $o(m_2)$. Independence of copies gives $\mathbb E(L_n-1)^2=(1+o(m_2))^N-1\to0$, and the log likelihood converges in probability to zero. These laws agree with the log likelihood of the Gaussian shift experiments $\mathcal G_{\sqrt{\lambda/2}}$ and $\mathcal G_{\sqrt{\gamma\lambda/2}}$, where $\mathcal G_a$ consists of the two laws $N(a,1)$ and $N(-a,1)$.
+
+The likelihood is sufficient for a binary experiment. Its original observation can be regenerated by sampling the conditional source law on each likelihood fibre. Let $L$ denote the limit likelihood, including $L=1$ at zero variance. Under their respective source laws $L_n$ and $L$ are nonnegative with expectation one. Their quantile coupling gives almost sure convergence and $\mathbb E|L_n-L|\to0$ by dominated convergence applied to $\min(L_n,L)$. In both directions the conditional kernels of this coupling carry the source law exactly. The error on the return law is at most $\mathbb E|L_n-L|/2$ by marginalizing the coupled laws weighted by $L_n$ and $L$. Thus each of the two physical experiments converges in both directions in deficiency to its Gaussian shift experiment. Composition and contraction reduce the limiting comparison to the reverse deficiency from $\mathcal G_a$ to $\mathcal G_c$ for $0\le a\le c$, where $a=\sqrt{\gamma\lambda/2}$ and $c=\sqrt{\lambda/2}$.
+
+For $F_a$ the cumulative distribution of $|N(a,1)|$, the sign-preserving map
+
+$$
+x\longmapsto y=\operatorname{sgn}(x)F_c^{-1}(F_a(|x|))
+$$
+
+carries the equal-prior mixture of $\mathcal G_a$ to that of $\mathcal G_c$. Indeed the signs are symmetric and independent of the magnitudes in each mixture. Also $F_a(u)\ge F_c(u)$ for $u\ge0$ since its derivative in $a$ is $\varphi(u+a)-\varphi(u-a)\le0$ with $\varphi$ the standard normal density. Hence $|y|\ge|x|$. Under the common output mixture, the posterior probability of the plus label for the target is $(1+e^{-2cy})^{-1}$. For the simulated law it is $(1+e^{-2ax})^{-1}$, with $x$ the inverse image. Their difference has the sign of $y$ whenever nonzero. The distance of the target plus law from its simulation is therefore the excess mass on $y>0$, equal to $\Phi(c)-\Phi(a)$. Reflection gives the same distance for the minus label. The input and target interlabel distances are $2\Phi(a)-1$ and $2\Phi(c)-1$. The triangle inequality and contraction bound the maximum simulation error of every common channel below by half their difference. This equals the achieved error $\Phi(c)-\Phi(a)$ and proves the asserted limit. $\square$
+
+## 追加锚（本行以下为增补区）
