@@ -742,3 +742,68 @@ Thus $F$ has at most three positive zeros counted with multiplicity. Its sign is
 Compactness gives the field minimum and separability gives the product envelope. The attained-cap domain is a union of faces with one coordinate fixed at $R$. Its candidates lie in the subset of the tagged three-choice product having at least one $R$; this subset has cardinality $3^m-2^m$. For $m=2,p=3$, multiplying $F$ by $4/3$ gives Theorem 470.1's cubic critical equation. The remaining sign problem must control the actual $q,A,B$ and entropy of every fixed $\rho$ at the candidate fields. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 472. A conditional product decomposition for arbitrary signed systems
+
+Use the forward signed jumps of §299 and (459.1). Write the last mode separately, so that the earlier jumps are $J_i^{<}\otimes I$ and the last jump is $V\otimes e$. The operator $V$ is the product of the earlier $Z$ factors prescribed by the negative exchange signs with the last mode, where $e=|0\rangle\langle1|$. In particular $V$ is unitary. The reference is $D=D_{<}\otimes d_n$ with $d_i=\operatorname{diag}(1,e^{\beta_i})/(1+e^{\beta_i})$. Let $1<p<\infty$, let $B\ge\max_i\beta_i$ be finite, and use the cap coefficient $\alpha_p^*(B)$ of (459.2). Here all fields satisfy $\beta_i\ge0$.
+
+**Theorem 472.1 (Comparison across a last-mode classical decomposition).** Suppose the actual density has the form
+
+$$
+\rho=\sum_{b=0}^1 \pi_b \sigma_b\otimes |\xi_b\rangle\langle\xi_b|,
+\qquad \tau=\sum_{b=0}^1\pi_b |\xi_b\rangle\langle\xi_b|,
+$$
+
+where $(\xi_0,\xi_1)$ is any orthonormal basis of the last qubit, $\pi_b$ are probabilities, and $\sigma_b$ are arbitrary conditional densities on the earlier spins. Then the physical normalized deficit satisfies
+
+$$
+\Delta_{n,p}^B(\rho)\ \ge\
+\sum_{b=0}^1\pi_b\Delta_{n-1,p}^B(\sigma_b)
++\Delta_{1,p}^B(\tau).
+\tag{472.1}
+$$
+
+The one-mode term uses the actual last field and the earlier terms use their actual earlier fields. All use the same cap $B$. The result allows complex matrices, arbitrary exchange signs, and singular conditionals.
+
+*Proof.* In the density coordinates of (459.2) the energy of each jump is the affine trace involving $JJ^\ast$ and $J^\ast J$ minus positive multiples of the two mixed traces with exponents $(1-1/p,1/p)$ and $(1/p,1-1/p)$. Each earlier jump preserves the two $\xi_b$ blocks. Its affine trace and its mixed traces are exactly the $\pi_b$-weighted sum of their conditional values, using that the two exponents add to one.
+
+For the last jump set $e_{bc}=\langle\xi_b,e\xi_c\rangle$. For $s=1-1/p$ or $1/p$, its mixed trace equals
+
+$$
+\operatorname{Tr}(\rho^s(V\otimes e)\rho^{1-s}(V\otimes e)^\ast)
+=\sum_{b,c}|e_{bc}|^2\pi_b^s\pi_c^{1-s}
+\operatorname{Tr}(\sigma_b^s V\sigma_c^{1-s}V^\ast).
+$$
+
+Schatten Hölder gives each conditional factor at most one, since the respective $(1/s)$ and $(1/(1-s))$ norms are one. Each factor is nonnegative by positivity of the two matrices in the trace. Thus both mixed traces are at most the corresponding one-mode traces of $\tau$ with jump $e$. The affine trace agrees exactly with its one-mode counterpart, since the last jump's source and target projections act only on that mode. The physical last energy is therefore at least the one-mode energy. Finally the direct sum entropy and the log of the product Gibbs state give
+
+$$
+D_{\rm rel}(\rho\Vert D)
+=\sum_b\pi_bD_{\rm rel}(\sigma_b\Vert D_{<})
++D_{\rm rel}(\tau\Vert d_n).
+$$
+
+Zero-weight terms vanish, with the positive powers and entropy defined by continuity. Substituting proves (472.1). $\square$
+
+**Corollary 472.2 (All real exponents on a recursively decomposed physical class).** Wu's (3.54) holds on two-mode densities classical in any basis of the last qubit in these forward coordinates, with arbitrary complex conditional matrices on the first qubit. More generally, it holds for any finite signed system on densities obtained by repeating the decomposition of Theorem 472.1 at the last mode of each conditional density down to one mode. The chosen orthonormal bases may depend on the outcomes already fixed by this decomposition. The inequalities use every finite common cap and every real $p>1$.
+
+*Proof.* Wu v1 Theorem 3.1, equation (3.4), gives $\Delta_{1,p}^B(\tau)\ge0$ first at the actual cap and then at any larger cap by coefficient monotonicity and nonnegativity of relative entropy. For $B>0$ the coefficient can be written as
+
+$$
+\alpha_p^*(B)=\frac{pp'}{B\coth(B/(2p))+B\coth(B/(2p'))},
+\qquad p'=\frac{p}{p-1}.
+$$
+
+Each denominator summand increases, by $\sinh y\cosh y>y$ for $y>0$. The continuous value at zero is $1/2$. Apply (472.1) inductively, using this one-mode theorem at every terminal density. The corresponding original observables are exactly $X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$ and their positive scalings. This includes arbitrary ranks by continuity. $\square$
+
+**Corollary 472.3 (Sharp constant when the last field attains the cap).** If $\beta_n=B=\max_i\beta_i$, the coefficient of (3.54) on the recursive class of Corollary 472.2 is sharp.
+
+*Proof.* Take $\rho=D_{<}\otimes\tau$ with arbitrary last-mode $\tau$. It has the recursive decomposition, starting with an eigenbasis of $\tau$. The earlier energies equal zero since their physical densities are Gibbs. Every conditional factor in the last mixed trace equals one because $D_{<}$ commutes with the sign string. The entropy is the last-mode entropy. The deficit is therefore exactly the one-mode deficit at its actual cap, whose coefficient is sharp by Wu v1 Theorem 3.1. $\square$
+
+The sign string in Theorem 472.1 lies on the earlier tensor factors. In the warm-first formulation of §246, an arbitrary rotation of the first qubit also rotates the earlier sign factors appearing in the cold jump. Formula (246.4) gives the corresponding cold-rotation remainder. The block comparison here uses the last-qubit basis in (459.1).
+
+**Example 472.4 (The two physical orders give different classicality tests).** Use two CAR modes, and let $(\xi_0,\xi_1)$ be the columns of the real orthogonal matrix with first row $(3/5,-4/5)$ and second row $(4/5,3/5)$. Put $\pi_0=1/28$, $\pi_1=27/28$, $\sigma_0=\operatorname{diag}(1,8)/9$, and $\sigma_1=U\sigma_0U^\ast$, where $U=2^{-1/2}\left(\begin{smallmatrix}1&i\\ i&1\end{smallmatrix}\right)$. These conditionals are faithful, have a nonzero commutator, and give four distinct joint eigenvalues. Theorem 472.1 applies with the jumps of (459.1).
+
+To compare with §246, use the same cold-first tensor coordinates for both jump pairs. The pair with the warm jump before its cold sign string is $(e\otimes Z,I\otimes e)$. The pair in (459.1) is $(e\otimes I,Z\otimes e)$. Conjugation by $\operatorname{diag}(1,1,1,-1)$ interchanges the two pairs and fixes the product Gibbs density. Write the example density as $A\otimes I+C\otimes(cZ+s\sigma_x)$, with $c=-7/25$, $s=24/25$ and $C=(\pi_0\sigma_0-\pi_1\sigma_1)/2$. Its two cold occupation diagonal blocks after conjugation have warm traceless parts $C_{00}(cZ+s\sigma_x)$ and $C_{11}(cZ-s\sigma_x)$. Both coefficients are nonzero. These two traceless parts do not commute because $cs\ne0$. Thus they have no common warm eigenbasis and the transported state does not have a warm-classical decomposition in the coordinates of §246.
+
+## 追加锚（本行以下为增补区）

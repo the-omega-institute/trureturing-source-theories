@@ -1,0 +1,4 @@
+## 472. A conditional product decomposition for arbitrary signed systems
+
+Use the forward signed jumps of §299 and (459.1). Write the last mode separately, so that the earlier jumps are $J_i^{<}\otimes I$ and the last jump is $V\otimes e$. The operator $V$ is the product of the earlier $Z$ factors prescribed by the negative exchange signs with the last mode, where $e=|0\rangle\langle1|$. In particular $V$ is unitary. The reference is $D=D_{<}\otimes d_n$ with $d_i=\operatorname{diag}(1,e^{\beta_i})/(1+e^{\beta_i})$. Let $1<p<\infty$, let $B\ge\max_i\beta_i$ be finite, and use the cap coefficient $\alpha_p^*(B)$ of (459.2). Here all fields satisfy $\beta_i\ge0$.
+

@@ -1,0 +1,11 @@
+**Corollary 472.2 (All real exponents on a recursively decomposed physical class).** Wu's (3.54) holds on two-mode densities classical in any basis of the last qubit in these forward coordinates, with arbitrary complex conditional matrices on the first qubit. More generally, it holds for any finite signed system on densities obtained by repeating the decomposition of Theorem 472.1 at the last mode of each conditional density down to one mode. The chosen orthonormal bases may depend on the outcomes already fixed by this decomposition. The inequalities use every finite common cap and every real $p>1$.
+
+*Proof.* Wu v1 Theorem 3.1, equation (3.4), gives $\Delta_{1,p}^B(\tau)\ge0$ first at the actual cap and then at any larger cap by coefficient monotonicity and nonnegativity of relative entropy. For $B>0$ the coefficient can be written as
+
+$$
+\alpha_p^*(B)=\frac{pp'}{B\coth(B/(2p))+B\coth(B/(2p'))},
+\qquad p'=\frac{p}{p-1}.
+$$
+
+Each denominator summand increases, by $\sinh y\cosh y>y$ for $y>0$. The continuous value at zero is $1/2$. Apply (472.1) inductively, using this one-mode theorem at every terminal density. The corresponding original observables are exactly $X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}$ and their positive scalings. This includes arbitrary ranks by continuity. $\square$
+
