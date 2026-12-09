@@ -1,0 +1,43 @@
+**Theorem 75.1 (Ten raw readings and sharp reference-centred recovery).** Fix any positive self shift $z_*$ and any nondegenerate compact positive band. There exist six distinct shifts $z_i$ in the band whose six $Z_{02}$ readings, three $Z_{01}(z_i)$ readings for $i\le3$, and single $Z_{11}(z_*)$ reading form a measurement map $Y$. For every sufficiently nearby physical parameter tuple $\theta$,
+$$
+ \|\theta-\theta_0\|\le C\|Y(\theta)-Y(\theta_0)\|^\alpha.
+$$
+If $de\ne0$ at the reference and $X$ has multiplicity $r$ as a root of $\Phi$, then $\alpha=1/r$. If exactly one of $d,e$ vanishes then $\alpha=1$. If both vanish then $\alpha=1/2$ for $u\ne ka^2/4$ and $\alpha=1/4$ for $u=ka^2/4$. These exponents are sharp with both complete cross curves and the same prescribed self shift.
+
+*Proof.* Let $\eta=(b_1-b_2,w_1-w_2,u_1-u_2)$ and denote by $\bar\theta$ the tuple obtained by setting $\eta=0$ while keeping the other seven coordinates. At each twin tuple the derivatives of $\log(Z_{01}/Z_{02})$ in $\eta$ are, with $h=z^2+u+aF$,
+$$
+ -z\coth(bz)+awz^2\operatorname{csch}^2(bz)/h,\qquad
+ 1/w-az\coth(bz)/h,\qquad -1/h .
+$$
+Their leading orders at infinity are $-z,1/w,-z^{-2}$, so they are linearly independent. The six derivatives of the collapsed $\log(G/D)$ in $(b,w,M,L,J,P)$ have leading orders $-z,1/w,-w/z,-1/z^2,-w/z^3,-1/z^4$. They too are independent. Each evaluation determinant is analytic in the shifts and is nonzero for some shifts in the band by independence and analytic continuation. Indeed, if the evaluation vectors span a proper subspace, a nonzero functional annihilates the functions on the whole band. The two nonzero loci, for the three and six evaluations, are open dense in the sixfold interior of the band. Choose the shifts at their intersection and away from repeats.
+
+The log cross ratio vanishes identically along the twins. Its transverse Jacobian for the three chosen shifts is uniformly invertible near the reference, so Taylor expansion in $\eta$ gives $|\eta|\le C\|Y(\theta)-Y(\theta_0)\|$. Raw and logarithmic errors are comparable at the positive finite readings. Replacing $\theta$ by $\bar\theta$ costs at most a constant times $|\eta|$. The inverse function theorem for the six collapsed evaluations now gives the same Lipschitz error for the six invariants. Denote this error scale by $\delta$.
+
+At nonzero $d,e$, $\Phi_{\theta_0}(x)$ factors as $(x-X_0)^r$ times a function nonzero near $X_0$. Since $\Phi_\theta(X)=0$ and the coefficients vary by $O(\delta)$, $|X-X_0|=O(\delta^{1/r})$. The nonzero local signs and the identities
+$$
+ U=L-kX,\qquad d^2=M^2-4X,\qquad e^2=U^2-4P,\qquad de=2J-MU
+$$
+give the rest of the collapsed bound. If exactly one difference vanishes, the identity
+$$
+ \Phi_X(X)=e^2+\tfrac{k}{2}d^2U+\tfrac{k}{2}Mde
+$$
+is strictly positive. Recover $X$ smoothly, the nonzero signed difference smoothly, and the other difference from the alignment $de$.
+
+At a simultaneous collision use the reference $m=a=T$, $B=km/2$, and reference $k,u$. The same invariant identities give
+$$
+ U-2u=kd^2/4+O(\delta),\quad d(e+Bd)=O(\delta),\quad
+ e^2=ku d^2+k^2d^4/16+O(\delta).
+$$
+If $B^2\ne ku$, the quadratic forms $d(e+Bd)$ and $e^2-ku d^2$ have no common nonzero real zero. Their absolute sum bounds $d^2+e^2$ below up to a positive constant, and the fourth-order term is absorbed locally. If $B^2=ku$, set $w'=e+Bd$. When $d^2\ge\delta>0$, we have $(w')^2=O(\delta)$ and $d w'=O(\delta)$. Thus $k^2 d^4/16=-2Bd w'+(w')^2+O(\delta)=O(\delta)$. When $d^2<\delta$ the third invariant estimate already controls $e$. The same identities give the zero-error conclusion. This proves the stated collapsed moduli.
+
+At a twin base, $Z_{11}(z_*)=1/(h m_1)+aG^2/(hD)$. In particular the exact lift
+$$
+ m_1=\big[h\,y_0-aG^2/D\big]^{-1},\qquad m_2=T-m_1,
+ \tag{75.1}
+$$
+evaluated at $z_*$, keeps the raw self read fixed at its reference value $y_0$. The denominator is positive at the reference and the split stays strictly interior. The same formula with measured $y$ in place of $y_0$ controls the split analytically from the collapsed base and its self data. This proves the full upper bound.
+
+For sharpness at a multiple root with nonzero differences, $\Phi_X+k\Phi_L=e^2$ gives $\Phi_L>0$. Keep $b,w,M,J,P$ fixed and solve for $L(x)$ near $X_0$. The leading variation $L(x)-L_0$ is nonzero of order $r$. The local signed discriminants reconstruct positive bases, and (75.1) lifts them with constant raw self. Strictly positive fold and cusp examples with $b=w=1$ and $(a,T)=(1,2)$ have $(v,u)=(7/16,3/16)$ and $(3/4,1/4)$ respectively. Their cubics are $(x-2)^2(x-5/4)$ and $(x-2)^3$.
+
+At the simultaneous nonresonant collision fix $M=2m,U=2u,e=0$ and take $d=t\ge0$, varying only $L$ by $-kt^2/4$. At the resonant collision take $d=t\ge0$, $M=2m$, $U=2u+kt^2/4$ and $e=-kmt/2$. Exactly $L=L_0$, $J=J_0$ and $P=P_0+k^2t^4/64$. Again lift with (75.1). Along all these paths the raw cross change is bounded uniformly on $z>0$ by $C(|L-L_0|+|P-P_0|)$, since $0<G\le w/b$ and $D\ge c+z^4$ on the positive local families. Parameter displacement is bounded below by a constant times $|x-X_0|$ or $t$ as applicable. At a regular reference, a split-only path changes the self regularly with the full cross curves fixed. $\square$
+

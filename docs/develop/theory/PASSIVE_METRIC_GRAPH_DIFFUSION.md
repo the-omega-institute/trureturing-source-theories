@@ -4461,3 +4461,81 @@ $$
 The common coefficient is nonzero at every positive shift because $c>0$ and $f<0$. Consequently $t_j=T I_{p_j}/(I_{p_1}+I_{p_2})$. The pair of Neumann-to-Dirichlet aliases from the preceding theorem is separated by these disjoint Dirichlet-to-current data. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 75. Sharp finite recovery at a labelled three-vertex twin star
+
+Use the actual heat impedances of Theorem 74.1. There is one cable on each of $01$ and $02$, with independent positive thermal lengths $b_j$ and normalized weights $w_j$. The three masses and normalized grounds are strictly positive. The ten labelled parameters are $(b_1,b_2,w_1,w_2,m_0,m_1,m_2,u_0,u_1,u_2)$, with actual effusivities $a_j=m_0m_jw_j$ and grounds $g_i=m_i u_i$. At a twin reference write $b_j=b$, $w_j=w$, $u_1=u_2=u$, $m_0=a$, $T=m_1+m_2$ and $u_0=v$. Define the collapsed invariants and differences
+$$
+ k=w^2,\quad M=a+T,\quad X=aT,\quad U=v+u,\quad
+ L=U+kX,\quad J=av+Tu,\quad P=vu,\quad d=a-T,\quad e=v-u.
+$$
+Use $\Phi(X)=0$ with
+$$
+ \Phi(x)=x[(L-kx)^2-4P]-MJ(L-kx)+J^2+M^2P .
+$$
+The common twin cross curve is $G/D$ with $G=zw\,\operatorname{csch}(bz)$, $F=zw\coth(bz)$ and $D=z^4+Mz^2F+Lz^2+JF+P$.
+
+**Theorem 75.1 (Ten raw readings and sharp reference-centred recovery).** Fix any positive self shift $z_*$ and any nondegenerate compact positive band. There exist six distinct shifts $z_i$ in the band whose six $Z_{02}$ readings, three $Z_{01}(z_i)$ readings for $i\le3$, and single $Z_{11}(z_*)$ reading form a measurement map $Y$. For every sufficiently nearby physical parameter tuple $\theta$,
+$$
+ \|\theta-\theta_0\|\le C\|Y(\theta)-Y(\theta_0)\|^\alpha.
+$$
+If $de\ne0$ at the reference and $X$ has multiplicity $r$ as a root of $\Phi$, then $\alpha=1/r$. If exactly one of $d,e$ vanishes then $\alpha=1$. If both vanish then $\alpha=1/2$ for $u\ne ka^2/4$ and $\alpha=1/4$ for $u=ka^2/4$. These exponents are sharp with both complete cross curves and the same prescribed self shift.
+
+*Proof.* Let $\eta=(b_1-b_2,w_1-w_2,u_1-u_2)$ and denote by $\bar\theta$ the tuple obtained by setting $\eta=0$ while keeping the other seven coordinates. At each twin tuple the derivatives of $\log(Z_{01}/Z_{02})$ in $\eta$ are, with $h=z^2+u+aF$,
+$$
+ -z\coth(bz)+awz^2\operatorname{csch}^2(bz)/h,\qquad
+ 1/w-az\coth(bz)/h,\qquad -1/h .
+$$
+Their leading orders at infinity are $-z,1/w,-z^{-2}$, so they are linearly independent. The six derivatives of the collapsed $\log(G/D)$ in $(b,w,M,L,J,P)$ have leading orders $-z,1/w,-w/z,-1/z^2,-w/z^3,-1/z^4$. They too are independent. Each evaluation determinant is analytic in the shifts and is nonzero for some shifts in the band by independence and analytic continuation. Indeed, if the evaluation vectors span a proper subspace, a nonzero functional annihilates the functions on the whole band. The two nonzero loci, for the three and six evaluations, are open dense in the sixfold interior of the band. Choose the shifts at their intersection and away from repeats.
+
+The log cross ratio vanishes identically along the twins. Its transverse Jacobian for the three chosen shifts is uniformly invertible near the reference, so Taylor expansion in $\eta$ gives $|\eta|\le C\|Y(\theta)-Y(\theta_0)\|$. Raw and logarithmic errors are comparable at the positive finite readings. Replacing $\theta$ by $\bar\theta$ costs at most a constant times $|\eta|$. The inverse function theorem for the six collapsed evaluations now gives the same Lipschitz error for the six invariants. Denote this error scale by $\delta$.
+
+At nonzero $d,e$, $\Phi_{\theta_0}(x)$ factors as $(x-X_0)^r$ times a function nonzero near $X_0$. Since $\Phi_\theta(X)=0$ and the coefficients vary by $O(\delta)$, $|X-X_0|=O(\delta^{1/r})$. The nonzero local signs and the identities
+$$
+ U=L-kX,\qquad d^2=M^2-4X,\qquad e^2=U^2-4P,\qquad de=2J-MU
+$$
+give the rest of the collapsed bound. If exactly one difference vanishes, the identity
+$$
+ \Phi_X(X)=e^2+\tfrac{k}{2}d^2U+\tfrac{k}{2}Mde
+$$
+is strictly positive. Recover $X$ smoothly, the nonzero signed difference smoothly, and the other difference from the alignment $de$.
+
+At a simultaneous collision use the reference $m=a=T$, $B=km/2$, and reference $k,u$. The same invariant identities give
+$$
+ U-2u=kd^2/4+O(\delta),\quad d(e+Bd)=O(\delta),\quad
+ e^2=ku d^2+k^2d^4/16+O(\delta).
+$$
+If $B^2\ne ku$, the quadratic forms $d(e+Bd)$ and $e^2-ku d^2$ have no common nonzero real zero. Their absolute sum bounds $d^2+e^2$ below up to a positive constant, and the fourth-order term is absorbed locally. If $B^2=ku$, set $w'=e+Bd$. When $d^2\ge\delta>0$, we have $(w')^2=O(\delta)$ and $d w'=O(\delta)$. Thus $k^2 d^4/16=-2Bd w'+(w')^2+O(\delta)=O(\delta)$. When $d^2<\delta$ the third invariant estimate already controls $e$. The same identities give the zero-error conclusion. This proves the stated collapsed moduli.
+
+At a twin base, $Z_{11}(z_*)=1/(h m_1)+aG^2/(hD)$. In particular the exact lift
+$$
+ m_1=\big[h\,y_0-aG^2/D\big]^{-1},\qquad m_2=T-m_1,
+ \tag{75.1}
+$$
+evaluated at $z_*$, keeps the raw self read fixed at its reference value $y_0$. The denominator is positive at the reference and the split stays strictly interior. The same formula with measured $y$ in place of $y_0$ controls the split analytically from the collapsed base and its self data. This proves the full upper bound.
+
+For sharpness at a multiple root with nonzero differences, $\Phi_X+k\Phi_L=e^2$ gives $\Phi_L>0$. Keep $b,w,M,J,P$ fixed and solve for $L(x)$ near $X_0$. The leading variation $L(x)-L_0$ is nonzero of order $r$. The local signed discriminants reconstruct positive bases, and (75.1) lifts them with constant raw self. Strictly positive fold and cusp examples with $b=w=1$ and $(a,T)=(1,2)$ have $(v,u)=(7/16,3/16)$ and $(3/4,1/4)$ respectively. Their cubics are $(x-2)^2(x-5/4)$ and $(x-2)^3$.
+
+At the simultaneous nonresonant collision fix $M=2m,U=2u,e=0$ and take $d=t\ge0$, varying only $L$ by $-kt^2/4$. At the resonant collision take $d=t\ge0$, $M=2m$, $U=2u+kt^2/4$ and $e=-kmt/2$. Exactly $L=L_0$, $J=J_0$ and $P=P_0+k^2t^4/64$. Again lift with (75.1). Along all these paths the raw cross change is bounded uniformly on $z>0$ by $C(|L-L_0|+|P-P_0|)$, since $0<G\le w/b$ and $D\ge c+z^4$ on the positive local families. Parameter displacement is bounded below by a constant times $|x-X_0|$ or $t$ as applicable. At a regular reference, a split-only path changes the self regularly with the full cross curves fixed. $\square$
+
+**Theorem 75.2 (Local minimax rates and exact aliases).** A reference is regular precisely when $\Phi_X(X)\ne0$. At regular references the ten-reading map has a local analytic inverse and a smaller fixed closed neighborhood has minimax norm error $\Theta(\epsilon)$ under deterministic additive errors of magnitude at most $\epsilon$ per reading. Ten scalar readings are necessary for a fixed smooth observation map with a locally Lipschitz inverse on the ten-dimensional open stratum. At every singular reference, every fixed physical neighborhood contains distinct exact aliases for both full cross curves and the prescribed leaf self. Its minimax error has a strictly positive lower bound even with arbitrary causal and privately randomized cross sampling. On the one-sided paths used for sharpness in Theorem 75.1 the minimax norm error is $\Theta(\epsilon^\alpha)$, and the squared error rate is $\Theta(\epsilon^{2\alpha})$.
+
+*Proof.* The determinant of the Jacobian of $(a,T,v,u)\mapsto(M,L,J,P)$ is $\Phi_X(X)$. Order the local coordinates by transverse deviations, collapsed base, and split. In the transformed data use the three cross ratios first, then the six collapsed evaluations, and the self last. The measurement Jacobian is block triangular there. Its split derivative is $-1/(h m_1^2)$, so all blocks are invertible at regular references. The inverse gives the stated upper bound and the split path the lower bound. A Lipschitz inverse forces an injective derivative, proving the scalar count.
+
+At a double root with nonzero differences, $L(x)$ has a nondegenerate extremum and takes common values at distinct points arbitrarily close to the reference. At a triple root use the coefficient map from $(L,J,P)$ to the lower coefficients of $\Phi$ at fixed $M,k$. Its determinant is $-2k(kM^3-4ML+8J)=-2kd(kMd+4e)$. It is nonzero at a triple root. Indeed $\Phi_{XX}=0$ gives $U=kX/2$, and $kMd+4e=0$ would then give $\Phi_X=-k^2d^4/16\ne0$. Thus the nearby cubics $k^2[(x-X_0)^3-\rho^2(x-X_0)]$ occur for $\rho>0$ small. Their nearby distinct roots reconstruct positive bases with the same invariants. At simultaneous collisions the labelled simultaneous centre/total-leaf swaps of nearby unequal masses approach the reference and preserve all six invariants. In every case (75.1) lifts the aliases with the same raw self data. Two such fixed tuples force a risk at least half their parameter distance, since their entire observations coincide.
+
+On an explicit one-sided multiple-root path $|L'(X_0+t)|\ge c t^{r-1}$ with fixed sign. Integrating gives a pairwise inverse exponent $1/r$. The power paths have the corresponding pairwise estimate directly. One fixed positive cross shift determines the only changing invariant with Lipschitz inverse, since its $L$ or $P$ derivative is nonzero. The analytic lift then supplies the upper rate on the slice. For the lower rate choose two fixed parameters before any private sampling seed, at the reference and at displacement of order $\epsilon^\alpha$. The preceding whole-curve estimate makes their common midpoint data admissible under both systems at every shift. It also preserves the exact self value. This gives the same transcript for every causal rule and yields the claimed norm and squared-loss lower bounds. $\square$
+
+**Theorem 75.3 (Known total heat capacity).** Suppose the actual total heat capacity $\mathcal E=m_0+m_1+m_2+\sum_{j=1}^2 b_j a_j$ is fixed exactly. The sharp reference-centred exponents become one if $(d,e)\ne(0,0)$ and one-half at the simultaneous collision. The first case has local Lipschitz pairwise recovery on the capacity level. The second retains exact aliases in every fixed neighborhood.
+
+*Proof.* On the twin locus the capacity is $M+bwX$, independent of the split. Projection to the twin locus changes capacity by $O(\delta)$, so the fixed-capacity condition and recovered invariants determine $X$ to $O(\delta)$. The difference and alignment formulas prove the upper exponents. At a noncollision reference the measurement derivative restricted to the capacity tangent is injective. A zero-data tangent has zero transverse variation and zero invariant variation, then zero $X$ by capacity, zero differences by the discriminants and alignment, and zero split by the self. The capacity level is smooth since the capacity derivative in a mass coordinate is positive. A square submatrix in a local chart gives a Lipschitz inverse. The split-only path proves sharpness and keeps capacity fixed.
+
+At a simultaneous collision take the two normalized grounds equal to reference $u$, fix $b,w$, and vary $d=t\ge0$. Let $c=bw$ and
+$$
+ M(t)=\frac{2}{c}\{\sqrt{1+c\mathcal E+c^2t^2/4}-1\}.
+$$
+Then $X=(M(t)^2-t^2)/4$ and $M(t)+cX=\mathcal E$ exactly. Lift with (75.1). The denominator changes by $(M(t)-M(0))[F(z)(z^2+u)-(k/c)z^2]$. The bracket is strictly positive for $z>0$ since $F(z)>w/b=k/c$. The raw cross variation is $O(t^2)$ uniformly on $z>0$, while $|d|=t$ gives first-order parameter separation. At a fixed positive shift the varying denominator recovers $M(t)$ with Lipschitz error, and $M(t)-M(0)$ is analytic in $t^2$ with nonzero derivative. This proves sharpness and the square-root minimax rate on this slice. The swapped base has the same capacity and cross data and also lifts with the same self, proving the neighborhood claim. $\square$
+
+The physical reductions use §§72 and 74. They apply with material ratio one by taking $L_j=b_j$ and $\kappa_j=\mu_j=a_j$. The independent exact checks cover the collapsed Jacobians, positive witnesses and capacity lift.
+
+## 追加锚（本行以下为增补区）

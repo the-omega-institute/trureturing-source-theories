@@ -1,0 +1,13 @@
+## 75. Sharp finite recovery at a labelled three-vertex twin star
+
+Use the actual heat impedances of Theorem 74.1. There is one cable on each of $01$ and $02$, with independent positive thermal lengths $b_j$ and normalized weights $w_j$. The three masses and normalized grounds are strictly positive. The ten labelled parameters are $(b_1,b_2,w_1,w_2,m_0,m_1,m_2,u_0,u_1,u_2)$, with actual effusivities $a_j=m_0m_jw_j$ and grounds $g_i=m_i u_i$. At a twin reference write $b_j=b$, $w_j=w$, $u_1=u_2=u$, $m_0=a$, $T=m_1+m_2$ and $u_0=v$. Define the collapsed invariants and differences
+$$
+ k=w^2,\quad M=a+T,\quad X=aT,\quad U=v+u,\quad
+ L=U+kX,\quad J=av+Tu,\quad P=vu,\quad d=a-T,\quad e=v-u.
+$$
+Use $\Phi(X)=0$ with
+$$
+ \Phi(x)=x[(L-kx)^2-4P]-MJ(L-kx)+J^2+M^2P .
+$$
+The common twin cross curve is $G/D$ with $G=zw\,\operatorname{csch}(bz)$, $F=zw\coth(bz)$ and $D=z^4+Mz^2F+Lz^2+JF+P$.
+
