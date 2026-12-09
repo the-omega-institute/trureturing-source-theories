@@ -1,0 +1,25 @@
+**Corollary 1058.2 (Sharp fidelity and its testing consequence).**
+Under the hypotheses of Theorem 1057.1, the limiting optimal
+coefficient of $-2\log\mathrm F/\Delta$ over all finite environmental
+dimensions and spectra is precisely $C_h$. When $N\Delta\to\lambda$,
+the sharp lower limit of product root fidelity is
+$\exp(-C_h\lambda/2)$. For every such sequence of source and
+ordinary-return states the equal-prior collective testing error
+satisfies
+
+$$
+ \liminf P_{\mathrm{err},N}
+ \ \ge\ \tfrac12\left(1-\sqrt{1-e^{-C_h\lambda}}\right).
+$$
+
+*Proof.* Substitute Theorem 1058.1 in Corollary 1057.2. Its
+compact-ratio lower construction in (1057.25) uses two equal
+environmental weights and attains $C_h$ for actual finite states.
+Multiplicativity of root fidelity gives the product value with
+the same attaining sequence. Helstrom's formula and the upper
+Fuchs–van de Graaf bound on trace distance give the error lower
+bound. Corollary 1057.3 supplies a separate attained Gaussian
+error on the equal-weight family. The scope is the fixed-interior
+fraction regime of §1057, including varying fractions in a
+compact subset of $(0,1)$. $\square$
+

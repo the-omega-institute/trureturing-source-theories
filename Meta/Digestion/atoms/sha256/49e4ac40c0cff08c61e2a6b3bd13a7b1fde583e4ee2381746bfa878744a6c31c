@@ -1,0 +1,33 @@
+**Corollary 1058.3 (Exact reverse randomization for the collapsed pair).**
+Consider the genuine binary experiment with labels $\rho^{\otimes N}$
+and $Y^{\otimes N}$. Both labels have the same retained marginal
+$P^{\otimes N}$. Measure the error of a reverse channel $\mathcal D$ by
+the worst-label root infidelity to its decoded state,
+
+$$
+ \varepsilon_N=\inf_{\mathcal D\ {\rm CPTP}}
+ \max_{S\in\{\rho,Y\}}
+ \big[1-\mathrm F(S^{\otimes N},\mathcal D(P^{\otimes N}))\big].
+$$
+
+Then $\varepsilon_N=1-\sqrt{(1+\mathrm F(\rho,Y)^N)/2}$ exactly.
+In the critical window of Corollary 1058.2 the largest possible
+limiting value is $1-\sqrt{(1+e^{-C_h\lambda/2})/2}$, attained by
+the same equal-weight family.
+
+*Proof.* Every reverse channel sends both labels to one common state,
+and a constant preparation channel realizes any such state. The Bures
+angle $\arccos\mathrm F$ obeys the triangle inequality, so every common
+state has worst-label angle at least half the angle between the labels.
+Choose purifications $\psi,\phi$ of the product states with overlap
+equal to their root fidelity, real and nonnegative. The normalized
+sum of these purifications has overlap
+$\sqrt{(1+\mathrm F(\rho,Y)^N)/2}$ with each of them. Its reduced
+state attains the half-angle bound by Uhlmann's theorem. Now apply
+the attained product fidelity from Corollary 1058.2. $\square$
+
+The scalar inequality and its fixed-fraction application are
+repository-derived from §1057. The proof uses the Schur-complement
+form, analytic tail estimates and a standalone rational replay
+for the remaining bounded region.
+
