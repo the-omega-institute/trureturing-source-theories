@@ -1,0 +1,16 @@
+**Remark 100.8 (Remaining rate gaps and replay evidence).** The source estimates (100.2) and (100.18), the two energy bounds (100.6)–(100.7), and the literal floor bound (100.20) are additional admissible bounds. They are to be maximized with the previously accepted bounds.
+
+The numerical condition (100.16) has not been verified for the unknown accepted $c$; at fixed $h$ the corresponding comparison with $c_h$ is likewise unproved. Thus these estimates do not establish the full rate $E$ for the original minimax problem, and they do not establish a slower subsequence.
+
+For the literal floor, (100.22) supplies a sufficient range of fixed scales. It does not prove that this range joins all scales already controlled by the accepted remainder estimate. Base Theorem 15.1 retains its original hypotheses and conclusions: arbitrary independent priors have the linear small-floor bound, Haar alternative priors have the quadratic bound, and for both Haar priors the exact rate $E+2s$ is already known on
+
+$$
+ 0\le s\le s_0(h)=\min\{E/3,c_h/2\}.
+$$
+
+No new comparison closing every remaining positive small-$s$ scale is supplied here. At $s=0$, the bare overlap bound already gives rate $E$ for $F(1)$, although the first term of this particular filter estimate has only rate $g_h(t)$. That limitation of the displayed filter bound does not remove the accepted boundary estimate.
+
+The bandwidth-two multiplication operators of §99 still require control in the actual shortened-covariance seminorm. Ordinary Euclidean bounds on their coefficients or operator norms do not prove that missing covariance bound. The present weighted-source estimate preserves the original experiment and introduces neither Fourier diagonalization nor an extra preparation or full-count measurement.
+
+The derivation and separate audit are dated 10 December 2026 at Theory pin `364c86a4a837c3310f64ba1da35d90b0bdace64f`. The [exact replay](../mps-weighted-cross-source-100/replay.py) checks every local endpoint/parity cell and the rational transfer, entropy and gain comparisons. The [independent replay](../mps-weighted-cross-source-100/independent-replay.py) reconstructs the actual profile-average vectors over all $6561$ vertex words, verifies all $36$ planes and their exact projector entry sums, and obtains the universal complementary-transfer ratio $556913360598611/643631001108480<1$. The recorded audit reports a successful exact replay and independently verifies the weighted-source and integration arguments. These are mathematical and finite exact-arithmetic checks; they do not constitute Lean/kernel verification or official acceptance.
+

@@ -1,0 +1,105 @@
+**Corollary 100.5 (Explicit gain and comparison for the same witness cosine).** At $h=1$,
+
+$$
+ a_{\rm basic}\ge\frac E2+\eta_{\rm new},\qquad
+ \eta_{\rm new}=\frac{1989}{50000}\frac{\beta_{\rm pl}}{14}
+              =1.00342\ldots\times10^{-10}.
+ \tag{100.13}
+$$
+
+This exceeds the previous explicit gain $9.08073\ldots\times10^{-11}$. For the same witness-plane cosine and the same accepted $c$, (100.7) strictly improves the optimized bound of Theorem 98.2 whenever that bound is below $E$.
+
+*Proof.* Take $t=1989/50000$. Exact rational arithmetic gives $0<t<p_\times<1/2$ and
+
+$$
+ \frac{(p_\times-t)^2}{14p_\times(1-p_\times)}
+ >\frac{t\beta_{\rm pl}}{14}.
+ \tag{100.14}
+$$
+
+Integrating the Bernoulli entropy second derivative gives
+
+$$
+ d_\times(t)\ge
+ \frac{(p_\times-t)^2}{14p_\times(1-p_\times)}
+ >\frac{t\beta_{\rm pl}}{14}.
+$$
+
+Also,
+
+$$
+ \frac{g(t)}2
+ =-\frac{t}{14}\log(1-\beta_{\rm pl})
+ \ge\frac{t\beta_{\rm pl}}{14}.
+$$
+
+The original bracket
+
+$$
+ E_{\min}=\frac2{49375}\le E\le\frac{158}{3110321}
+$$
+
+satisfies $E_{\min}/2>t\beta_{\rm pl}/14$. Substitution in (100.6) proves (100.13). The exact comparison with the old gain is
+
+$$
+ \frac{t\beta_{\rm pl}}{14}
+ >\frac{10146213}{111733425896555500};
+$$
+
+the decimal values are not used to establish strictness.
+
+For the optimized comparison, put
+
+$$
+ d(t)=\frac17D_{\rm Bern}(t\Vert p),\qquad
+ \Delta_\times=\frac{p-p_\times}{7(1-p)}.
+$$
+
+For $0\le t\le p_\times$,
+
+$$
+\begin{aligned}
+ d(t)-d_\times(t)
+ &=\frac17\left[
+ t\log\frac{p_\times}{p}
+ +(1-t)\log\frac{1-p_\times}{1-p}\right]\\
+ &\le\Delta_\times.
+\end{aligned}
+\tag{100.15}
+$$
+
+The first logarithmic term is nonpositive; the second is bounded using $\log(1+x)\le x$. Exact arithmetic gives
+
+$$
+ \Delta_\times<E_{\min}/2,\qquad
+ d(p_\times)\le\Delta_\times<E_{\min}/2.
+$$
+
+Suppose the old optimized value for this same cosine and $c$ is below $E$. Its unique crossing $t_{\rm old}$ satisfies
+
+$$
+ d(t_{\rm old})
+ =\frac{E+c+g(t_{\rm old})}{2}\ge E/2.
+$$
+
+Since $d$ decreases and $d(p_\times)<E/2$, one has $t_{\rm old}<p_\times$. At that crossing,
+
+$$
+ \frac E2+d_\times(t_{\rm old})
+ \ge d(t_{\rm old})+\frac E2-\Delta_\times
+ >d(t_{\rm old}).
+$$
+
+Thus the new decreasing term lies strictly above the common increasing term there. Increasing $t$ slightly strictly improves the new minimum, provided the old value is below its cap $E$.
+
+There is a unique $t_\times\in(0,p_\times)$ with $d_\times(t_\times)=E/2$. Consequently the lower bound (100.7) reaches $E$ if and only if
+
+$$
+ c+g(t_\times)\ge E.
+ \tag{100.16}
+$$
+
+Equivalently, a sufficient threshold $t$ must satisfy both $d_\times(t)\ge E/2$ and $c+g(t)\ge E$.
+
+This comparison uses the same witness-plane filter on both sides. A potentially smaller accepted intersection-projector cosine from base §19 cannot replace the plane cosine here without proving the corresponding positive local and parity-resolved cross transfers. The safe combined result is the maximum of the previously accepted bounds and the new witness-plane bound. $\square$
+

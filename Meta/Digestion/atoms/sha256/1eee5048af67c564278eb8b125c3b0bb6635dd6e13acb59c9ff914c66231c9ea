@@ -1,0 +1,47 @@
+**Theorem 100.7 (Literal common-floor bound).** For the original unpinched physical floor, any fixed $0<h\le1$, every finite original segmented supply, every $0<t<p_\times$ and every common $q>0$,
+
+$$
+ F(q)\le
+ \frac{r_T}{2}q^2\kappa_{\rm plane}(h)^{2tN}
+ +2c_\times^{-2B}
+       \exp\!\left[-ET-2ND_{\rm Bern}(t\Vert p_\times)\right],
+ \qquad
+ r_T\le9^B\binom{T+8}{8}.
+ \tag{100.20}
+$$
+
+This holds for arbitrary independent original Borel frame priors, including singular, atomic and supply-dependent priors. For each specified $B=o(T)$ sequence and fixed $s\ge0$,
+
+$$
+ F(e^{-sT})
+ \le\exp\!\left[
+ -T\min\{2s+g_h(t),E+2d_\times(t)\}+o(T)\right].
+ \tag{100.21}
+$$
+
+In particular, the target upper rate $E+s$ follows at any fixed $s$ for which some $0<t<p_\times$ satisfies
+
+$$
+ s+g_h(t)\ge E,\qquad 2d_\times(t)\ge s.
+ \tag{100.22}
+$$
+
+The original cumulative weight satisfies $W(q)\le4F(q)$.
+
+*Proof.* Keep the original eigenbases and the literal common denominator $\lambda+\mu+q$ in (100.8). The good-angle estimate and $\lambda\mu/(\lambda+\mu+q)^2\le1/4$ give
+
+$$
+ F_+(q)\le\frac{r_Tq^2}{4}
+                \kappa_{\rm plane}(h)^{2tN}.
+$$
+
+The floor factor is at most one on the bad cross source, so $F_-(q)\le Z_-$. The weighted triangle inequality squared gives
+
+$$
+ F(q)\le2F_+(q)+2F_-(q).
+$$
+
+Substituting (100.18) proves the exact constants in (100.20). Every local positivity, cross-transfer and angle estimate holds before prior integration, uniformly for each original frame pair. Thus the proof permits arbitrary independent Borel priors and retains their actual physical masses.
+
+Now use $N=T/7+O(B)$ and the subexponential rank and Perron prefactors to obtain (100.21). The two terms have rate at least $E+s$ precisely under the sufficient inequalities (100.22). Finally, on $\lambda+\mu\le q$, the floor multiplier $q^2/(\lambda+\mu+q)^2$ is at least $1/4$, proving $W(q)\le4F(q)$. $\square$
+
