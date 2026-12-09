@@ -1,0 +1,47 @@
+**Theorem 74.1 (Physical reduction and recoverable layers).** The physical impedance is $Z=K^{-1}$, where
+$$
+\begin{aligned}
+A_0&=m_0(z^2+u_0+m_1F_1+m_2F_2),\\
+K&=\begin{pmatrix}
+A_0&-m_0m_1G_1&-m_0m_2G_2\\
+-m_0m_1G_1&m_1h_1&0\\
+-m_0m_2G_2&0&m_2h_2
+\end{pmatrix},\\
+S&=A_0-m_0^2\sum_{j=1}^2\frac{m_jG_j^2}{h_j}>0.
+\end{aligned}
+$$
+In particular,
+$$
+Z_{00}=S^{-1},\qquad Z_{0j}=\frac{m_0G_j}{h_jS}>0,\qquad
+Z_{jj}=\frac1{m_jh_j}+\frac{(m_0G_j/h_j)^2}{S}. \tag{74.1}
+$$
+The cross curves determine every length and coefficient $w_j(b)$ and, at every represented length,
+$$
+\begin{aligned}
+\sigma_{01}(b)&=(m_0+m_1)w_1(b)+m_2w_2(b),\\
+\sigma_{02}(b)&=m_1w_1(b)+(m_0+m_2)w_2(b).
+\end{aligned} \tag{74.2}
+$$
+No rational independence of lengths is required.
+
+*Proof.* The interval equation $\kappa v''=z^2\mu v$ has outward conormal block
+$$
+az\begin{pmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{pmatrix}.
+$$
+Its eigenvalues are $az\tanh(bz/2)$ and $az\coth(bz/2)$, both positive. Summing cable blocks and adding $\operatorname{diag}(m_i z^2+g_i)$ proves $K>0$, and block inversion gives (74.1).
+
+Here is the layer extraction of §69.1 with its normalization. Extend $w$ symmetrically by $w_{0j}=w_{j0}=w_j$ and set all other $w_{iv}$ to zero. Let $M=\operatorname{diag}(m_i)$, $U=\operatorname{diag}(u_i)$, $t=z^{-1}$, and
+$$
+r_i(b)=\sum_v m_vw_{iv}(b),\quad R_i=\sum_b r_i(b)\coth(bz),\quad
+W_{ij}=\sum_b w_{ij}(b)\operatorname{csch}(bz).
+$$
+Then $K=M^{1/2}z^2(I+tD+t^2U)M^{1/2}$, with $D_{ii}=R_i$ and $D_{ij}=-\sqrt{m_im_j}W_{ij}$. Bipartiteness gives, across the parts,
+$$
+(z^2Z)_{ij}=tW_{ij}-t^2W_{ij}(R_i+R_j)+O(t^3). \tag{74.3}
+$$
+To separate these coefficients, take the finite union of two candidates' lengths and introduce $x_b=e^{-bz}$. The rational formulas for $\coth$ and $\operatorname{csch}$ make the normalized inverse analytic near $(t,x)=(0,0)$. Group its convergent power series by exponential scale $\lambda=\sum_b n_bb$. These scales are locally finite and each grouped coefficient is analytic in $t$. If the evaluated difference vanishes and a grouped coefficient is nonzero, choose its least scale. After multiplication by $e^{\lambda z}$, all later scales are exponentially small, whereas that coefficient at $t=1/z$ has a nonzero polynomial leading order. This is impossible. The tail estimate follows from absolute convergence on a common polydisc, evaluated at one sufficiently large fixed $z_0$, and the gap to the next scale. Thus every grouped coefficient vanishes, including each of its $t$ coefficients.
+
+In the first layer, the smallest length at which $w_{ij}$ differs has an uncancelled contribution $2\Delta w_{ij}(b)e^{-bz}$; shorter odd-multiple contributions already cancel. Hence all $w_{ij}$ agree. Divide the negative second layer by the positive first layer $W_{ij}$ to recover $R_i+R_j$. In a finite sum of $\coth(bz)$, first subtract its constant limit at infinity and then take the smallest length with a nonzero coefficient. Its term $2e^{-2bz}$ cannot cancel. This recovers all $r_i(b)+r_j(b)$ and gives (74.2). Coincident exponential scales were grouped throughout. $\square$
+
+We shall also use independence of $1$ and the finitely many functions $z\coth(bz)$ at distinct positive lengths. A vanishing linear combination first has zero linear and constant asymptotes. The smallest remaining length then has a nonzero leading term $2cz e^{-2bz}$, a contradiction. In particular, $F_1-F_2$ is constant only if $w_1=w_2$.
+

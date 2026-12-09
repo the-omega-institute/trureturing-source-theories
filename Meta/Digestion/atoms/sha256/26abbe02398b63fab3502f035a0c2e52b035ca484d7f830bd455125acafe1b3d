@@ -1,0 +1,57 @@
+**Theorem 74.3 (Complete exceptional fibre).** The only non-singleton fibres occur on the twin locus
+$$
+w_1=w_2=w,\qquad u_1=u_2=u. \tag{74.6}
+$$
+Collapse the leaves into mass $T=m_1+m_2$ and normalized ground $u$. For each tuple $(m_0,T,u_0,u,w)$ in the resulting two-vertex cross fibre, the complete three-vertex fibre contains exactly the interval
+$$
+\begin{gathered}
+0<t<T,\qquad m_1=t,\quad m_2=T-t,\quad u_1=u_2=u,\\
+a_{01}(b)=m_0tw(b),\quad a_{02}(b)=m_0(T-t)w(b),\\
+g_0=m_0u_0,\quad g_1=tu,\quad g_2=(T-t)u.
+\end{gathered} \tag{74.7}
+$$
+There are at most six such connected components at one represented length, and at most two at two or more distinct lengths. In the latter case the bases are precisely a simultaneous centre/total-leaf swap orbit; there is one component exactly when that orbit is a singleton. The alternatives are detectable: the first layer gives the profiles, and when they agree, $Z_{01}/Z_{02}\equiv1$ holds exactly when $u_1=u_2$.
+
+*Proof.* In (74.6), put $h=z^2+u+m_0F$. Formula (74.1) becomes
+$$
+Z_{01}=Z_{02}=\frac G D,\qquad
+D=(z^2+u_0+TF)(z^2+u+m_0F)-m_0TG^2. \tag{74.8}
+$$
+This is exactly the cross inverse of
+$$
+\begin{pmatrix}m_0(z^2+u_0)+m_0TF&-m_0TG\\-m_0TG&T(z^2+u)+m_0TF\end{pmatrix},
+$$
+whose determinant is $m_0TD$. Conversely every candidate with these data has the same $w$ and ratio one, so is itself twin. Collapse and positive splitting therefore give precisely (74.7).
+
+For completeness the finite collapsed fibre can be solved explicitly, as in §§71.2–71.3. Set
+$$
+\begin{gathered}
+C=F/z,\quad Q=G/z,\quad c=\sum_b w(b),\quad \Theta=C^2-Q^2,\\
+M=m_0+T,\quad X=m_0T,\quad U=u_0+u,\quad J=m_0u_0+Tu,\quad P=u_0u.
+\end{gathered}
+$$
+Then
+$$
+D=z^4+Mz^3C+z^2(U+X\Theta)+JzC+P.
+$$
+Its polynomial asymptote fixes $M,\mathcal L=U+c^2X,J,P$, since $C-c$ and $\Theta-c^2$ decay exponentially. At one length, write $k=w^2$; then $\Theta=k$. Retain exactly the real roots of
+$$
+\Phi(X)=X\bigl((\mathcal L-kX)^2-4P\bigr)-MJ(\mathcal L-kX)+J^2+M^2P=0 \tag{74.9}
+$$
+with $0<X\le M^2/4$, $U=\mathcal L-kX\ge0$, and $U^2\ge4P$. For each, take masses as the roots of $y^2-My+X$ and grounds as the roots of $y^2-Uy+P$, retaining exactly the orders satisfying
+$$
+(m_0-T)(u_0-u)=2J-MU. \tag{74.10}
+$$
+Here $P\ge0$ because the data are physical. These tests give positive masses, nonnegative grounds, and exactly the prescribed invariants. Equation (74.9) is equivalent to the square of (74.10), using the two discriminants. Each root contributes one simultaneous swap orbit of size at most two, including repeated-discriminant cases. The cubic has leading coefficient $k^2>0$, proving the six-base bound.
+
+At multiple lengths, for $b\ne d$,
+$$
+\coth(bz)\coth(dz)-\operatorname{csch}(bz)\operatorname{csch}(dz)-1
+=\frac{\cosh((b-d)z)-1}{\sinh(bz)\sinh(dz)}>0.
+$$
+Equal-length terms vanish, so $\Theta>c^2$. Thus
+$$
+X=\frac{D-z^4-Mz^3C-\mathcal Lz^2-JzC-P}{z^2(\Theta-c^2)}
+$$
+is determined at any positive shift. Recover $U=\mathcal L-c^2X$ and use the same quadratics and alignment identity. Exactly one swap orbit remains. Finally projection to the finite set of collapsed tuples separates the intervals (74.7); each interval is connected and is therefore exactly one connected component. $\square$
+

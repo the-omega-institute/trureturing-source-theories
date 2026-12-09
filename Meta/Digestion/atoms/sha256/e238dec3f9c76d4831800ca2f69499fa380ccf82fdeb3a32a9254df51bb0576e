@@ -1,0 +1,45 @@
+**Theorem 74.2 (Uniqueness outside the twin locus).** If $w_1\ne w_2$ or $u_1\ne u_2$, the two cross curves determine the entire labelled aggregate configuration uniquely, including all masses and grounds. This conclusion does not require full rank of the second-layer mass system.
+
+*Proof.* Suppose first $w_1\ne w_2$. From (74.2),
+$$
+\sigma_{01}-\sigma_{02}=m_0(w_1-w_2),\qquad
+E_b=m_1w_1(b)+m_2w_2(b)
+$$
+determine $m_0$ and $E$. The data also give
+$$
+R(z)=\frac{Z_{01}G_2}{Z_{02}G_1}=\frac{h_2}{h_1}.
+$$
+For any second candidate, let $\delta_j=u'_j-u_j$. Equality of $R$ implies $\delta_2h_1-\delta_1h_2=0$. Since $F_j=O(z)$, division by $z^2$ and passage to infinity give $\delta_1=\delta_2=\delta$. Thus
+$$
+\delta\bigl[u_1-u_2+m_0(F_1-F_2)\bigr]=0.
+$$
+Independence forces $\delta=0$. Both $h_j$ are known, and hence so is $S=m_0G_1/(h_1Z_{01})$. Moreover,
+$$
+u_0=\lim_{z\to\infty}\left(\frac{S(z)}{m_0}-z^2-z\sum_b E_b\right). \tag{74.4}
+$$
+Indeed the errors in the $F_j$ asymptotes and the terms $G_j^2/h_j$ decay exponentially up to polynomial factors.
+
+If $w_1,w_2$ are linearly independent, $E$ fixes both leaf masses. Otherwise $w_2=cw_1$ for some $c>0$, $c\ne1$. Then $E$ fixes $T_c=m_1+cm_2$. Put
+$$
+B_j=F_j-\frac{m_0G_j^2}{h_j},\qquad
+V=\frac S{m_0}-z^2-u_0=m_1B_1+m_2B_2.
+$$
+Direct subtraction gives
+$$
+B_1-B_2/c=\frac{m_0G_1^2\bigl((c-1)z^2+cu_1-u_2\bigr)}{h_1h_2}. \tag{74.5}
+$$
+This is nonzero except at possibly one positive shift. At any other shift,
+$$
+m_1=\frac{V-T_cB_2/c}{B_1-B_2/c},\qquad m_2=(T_c-m_1)/c.
+$$
+
+Now suppose $w_1=w_2=w$ but $u_1\ne u_2$, and write $F,G$ for the common functions. Equation (74.2) determines $M=m_0+m_1+m_2$. Comparing another candidate, put $d=m'_0-m_0$ and $\delta_j=u'_j-u_j$. Equality of $h_2/h_1$ gives
+$$
+dF(u_1-u_2)+(\delta_2-\delta_1)(z^2+m_0F)+\delta_2u_1-\delta_1u_2=0.
+$$
+The $z^2$ term gives $\delta_1=\delta_2=\delta$, and the remaining identity gives $dF+\delta=0$. Independence yields $d=\delta=0$. Consequently $T=m_1+m_2=M-m_0$, both $h_j$, and $S$ are known; (74.4), with $E_b=Tw(b)$, fixes $u_0$. Finally,
+$$
+B_1-B_2=\frac{m_0G^2(u_1-u_2)}{h_1h_2}\ne0
+$$
+and, with $B_j,V$ defined as above, $V=m_1B_1+m_2B_2$ together with the known sum $T$ fixes both masses. Recover $a_{0j}(b)=m_0m_jw_j(b)$ and $g_i=m_iu_i$. $\square$
+

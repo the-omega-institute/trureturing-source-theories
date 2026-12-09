@@ -1,0 +1,30 @@
+**Theorem 74.4 (Sharp six and two components with positive grounds).** Both component bounds in Theorem 74.3 are attained with strictly positive masses, grounds, conductivities and densities, even with known material ratio $\mu/\kappa=1$.
+
+*Proof.* For six components take one length $b=1$, $w=1$, and
+$$
+M=3,\qquad \mathcal L=\frac{611}{204},\qquad J=1,\qquad P=\frac{101}{20808}.
+$$
+The cubic factors exactly as
+$$
+\Phi(X)=\frac{(X-2)(68X-129)(204X-427)}{13872}.
+$$
+For $X\in\{2,129/68,427/204\}$ put
+$$
+U=\mathcal L-X,\quad d=\sqrt{M^2-4X},\quad e=\frac{2J-MU}{d},\qquad
+(m_0,T)=\left(\frac{M+d}{2},\frac{M-d}{2}\right),\quad
+(u_0,u)=\left(\frac{U+e}{2},\frac{U-e}{2}\right).
+$$
+The respective values are
+$$
+U=\frac{203}{204},\frac{56}{51},\frac{46}{51};\qquad
+M^2-4X=1,\frac{24}{17},\frac{32}{51};\qquad
+U^2-4P=\frac{4489}{4624},\frac{121}{102},\frac{27}{34}.
+$$
+In each case $(M^2-4X)(U^2-4P)=(2J-MU)^2$. Hence $e^2=U^2-4P<U^2$, so both normalized grounds are positive. Include each simultaneous swap. The distinct products $X$ and nonzero mass discriminants give six distinct bases, hence six full intervals (74.7). Realize each edge by $L=1$ and $\kappa=\mu=m_0m_j$.
+
+For two components take $w(1)=w(2)=1$ and collapsed tuples
+$$
+(m_0,T,u_0,u)=(1,4,2,3),\qquad (4,1,3,2).
+$$
+They are distinct swaps and, by Theorem 74.3, exhaust the bases. Split each $T$ positively. At each pair use cables with $L=1,2$ and $\kappa=\mu=m_0m_j$. All parameters and grounds are positive. Multiple lengths remove additional collapsed aliases, but not the twin split. $\square$
+
