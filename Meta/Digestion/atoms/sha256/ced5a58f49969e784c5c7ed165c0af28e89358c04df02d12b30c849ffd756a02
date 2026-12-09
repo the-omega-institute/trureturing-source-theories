@@ -1,0 +1,6 @@
+## 1061. The full simultaneous near-pure boundary
+
+Use the finite chart (1057.2) and the notation of §1060.
+In particular $k=1-h^2$, $p$ is the smaller eigenvalue of $Q$,
+and the actual loss is $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$.
+
