@@ -1,0 +1,5 @@
+source_id = "jacobi-kms-active-label-cutoff-continuation-i"
+path = "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
