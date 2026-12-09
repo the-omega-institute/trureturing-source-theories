@@ -1,0 +1,16 @@
+## 189. A sparse primitive exact value from the two projective coordinates
+
+Use $\theta=\sqrt2-1$ and the same three-state Bob graph as §188,
+with three loops and both directions between $0$ and each of
+$1,2$. Keep the letters $I,Z,X_d,Y_d$ of §188 and add $J$,
+whose costs are $-1$ on every legal Bob edge, and the two letters
+$$
+ S=\begin{pmatrix}2&0&2\\0&2&*\\2&*&0\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}0&2&0\\2&0&*\\2&*&0\end{pmatrix}.
+$$
+
+Stars are absent edges. All costs are in $K=\mathbb Q(\sqrt2)$.
+Use the offline maximum over Alice walks of the minimum cost of a
+whole legal Bob response with free terminal vertex. [Meyerovitch and Young, arXiv:2603.21449v1, §4 and Question 6.1](https://arxiv.org/html/2603.21449v1)
+

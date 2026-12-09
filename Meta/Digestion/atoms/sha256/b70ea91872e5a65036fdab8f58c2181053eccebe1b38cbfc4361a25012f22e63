@@ -1,0 +1,49 @@
+**Theorem 189.2 (Exact criterion for a fixed word to preserve both coordinates).**
+Let $P_{ij}$ be the fixed-endpoint minimum costs for a fixed legal
+word on any three-state Bob graph, with $+\infty$ when the relevant
+paths are absent. Suppose its output is finite on the rows
+$A=(0,x,y)$ of the square $0\le x,y\le1$. If the word preserves
+both differences on a dense subset of this square, it has
+$F_w(A)=A+c\mathbf1$ throughout. This happens exactly when
+$$
+ P_{00}=P_{11}=P_{22}=c,\quad P_{10},P_{20}\ge c,\quad
+ P_{01},P_{02},P_{12},P_{21}\ge c+1 .
+$$
+
+For $K$-valued costs the gain $c$ is in $K$. A finite controller
+whose macros meet this test on the same square reduces to the
+scalar maximum cycle-ratio problem with each macro's actual
+duration.
+
+**Proof.** The endpoint scores are continuous minima of the
+finite affine candidates $P_{0j},x+P_{1j},y+P_{2j}$.
+Consequently the two differences are preserved on the full
+square. On a full-dimensional cell their gradients
+$v_0,v_1,v_2$ belong to $\{0,e_x,e_y\}$ and obey
+$v_1-v_0=e_x$, $v_2-v_0=e_y$. The only triple is
+$(0,e_x,e_y)$. Thus the common scalar increment is constant on
+every such cell and, by continuity, on the square. The three
+diagonal predecessor costs equal this constant. Comparing every
+candidate with the corresponding diagonal over the square gives
+the stated constraints by maximizing $A_j-A_i$. Conversely these
+constraints make the diagonal candidates minima throughout the
+closed square. The value $c=P_{00}$ is an attained legal path
+minimum.
+
+At macro boundaries the row now changes by the sum of the scalar
+gains and stays in the same projective square. Maximizing this
+sum at each completed-macro horizon preserves the optimized
+payoff exactly. For a finite controller with positive macro
+durations and a reachable cycle, extracting cycles bounds the
+asymptotic gain per original step by the maximum reachable
+cycle ratio. Repeating a maximizing cycle and taking an actual
+bounded-length final prefix attains the ratio with free endpoints.
+$\square$
+
+The exact replay checks physical path costs through short words,
+the two-coordinate comparison and literal equality, and the
+finite-horizon value on small Alice graphs. Theorems 189.1–189.2
+concern a specified family and a fixed-word rigidity condition.
+Exact computation and $K$-membership for arbitrary primitive
+graph pairs remain open. [Exact rational replay](../q61-sparse-hinge-189/replay.py)
+
