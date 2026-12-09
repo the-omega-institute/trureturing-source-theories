@@ -1,0 +1,104 @@
+**Corollary 1045.2 (One common return for moving label sets).** At
+each stage $n$ let $I_n$ be any nonempty finite label set, whose
+cardinality may increase. The labels share the same actual reference
+$$
+ \sigma_n=\operatorname{diag}(h_nB_n,l_nF_n)+Z_n
+$$
+and have sources
+$\rho_{n,i}=\operatorname{diag}(p_{n,i}B_n,q_{n,i}F_n)+D_{n,i}$
+as in (1045.1). All dimensions, densities, populations and
+perturbations may move. Define
+$$
+ \begin{gathered}
+ a_{n,i}=\frac{q_{n,i}/l_n}{p_{n,i}/h_n}\ge2,\qquad
+ \alpha_{n,i}=\max\{\|R_{0,n,i}^{-1/2}D_{n,i}R_{0,n,i}^{-1/2}\|,
+                         \|A_n^{-1/2}Z_nA_n^{-1/2}\|\},\\
+ \alpha_n=\max_{i\in I_n}\alpha_{n,i}\le\tfrac14,\qquad
+ \varepsilon_n=\max_{i\in I_n}\varepsilon(a_{n,i}),\qquad
+ d_n=\max_{i\in I_n}\Delta_{n,i},\qquad
+ \kappa_n=K_*+\varepsilon_n+c\alpha_n.
+ \end{gathered}
+$$
+The single CPTP channel
+$$
+ \mathcal R_n(X)=\sqrt{\sigma_n}
+       (Q_n^{-1/2}XQ_n^{-1/2}\otimes I_E)\sqrt{\sigma_n}
+\tag{1045.26}
+$$
+is the ordinary return for every label. Write
+$Y_{n,i}=\mathcal R_n(P_{n,i})$. Individually,
+$$
+ \begin{gathered}
+ \|\rho_{n,i}-Y_{n,i}\|_1^2
+ \le[C(p_{n,i},q_{n,i})+4\varepsilon(a_{n,i})
+                                  +c\alpha_{n,i}]\Delta_{n,i},\\
+ \mathrm F(\rho_{n,i},Y_{n,i})
+ \ge\exp\!\left[-\tfrac12
+    (K_*+\varepsilon(a_{n,i})+c\alpha_{n,i})\Delta_{n,i}\right].
+ \end{gathered}
+\tag{1045.27}
+$$
+For every positive integer $N$ the same decoder on each copy gives
+$$
+ \begin{aligned}
+ \|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ &\le2\sqrt{1-\exp[-(K_*+\varepsilon(a_{n,i})
+                              +c\alpha_{n,i})N\Delta_{n,i}]},\\
+ \max_{i\in I_n}
+       \|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ &\le2\sqrt{1-\exp(-\kappa_nNd_n)}.
+ \end{aligned}
+\tag{1045.28}
+$$
+Consequently, if $\alpha_n\to0$,
+$\min_{i\in I_n}a_{n,i}\to\infty$, and
+$\limsup_n N_nd_n\le b<\infty$, then
+$$
+ \limsup_n\max_{i\in I_n}
+       \|\rho_{n,i}^{\otimes N_n}-Y_{n,i}^{\otimes N_n}\|_1
+ \le2\sqrt{1-\exp(-K_*b)}.
+\tag{1045.29}
+$$
+There is no cardinality factor or requirement that $d_n\to0$.
+For uniform separation $a_{n,i}\ge A_0\ge2$ one can instead
+use $\sup_{a\ge A_0}\varepsilon(a)$; it tends to zero as
+$A_0\to\infty$. Dividing these full trace errors by two gives the
+half-trace convention of Corollary 1044.2. The forward channel,
+physical partial trace on every copy, has exactly zero comparison
+error.
+
+*Proof.* Complete positivity of (1045.26) is immediate from its
+form. Trace preservation follows from
+$\operatorname{Tr}_E\sigma_n=Q_n$:
+$\operatorname{Tr}\mathcal R_n(X)=\operatorname{Tr}X$ for every
+$X$. In particular it is one channel, independent of $i$.
+Theorem 1045.1 gives (1045.27) with universal constants, even
+when the label set changes. On products, the actual true loss is
+$N\Delta_{n,i}$ by additivity of relative entropy, the ordinary
+return is exactly $\mathcal R_n^{\otimes N}$, and root fidelity
+is $\mathrm F(\rho_{n,i},Y_{n,i})^N$. The
+Fuchs–van de Graaf inequality therefore gives (1045.28).
+Uniform vanishing of $\varepsilon_n$ and $\alpha_n$ proves
+(1045.29). The logarithmic one-copy bound is why bounded
+$N_nd_n$ suffices without a separate small-loss expansion.
+Labels of zero loss have exact returns by the positive Hessian
+and loss sandwich, so need no exception in these formulas.
+$\square$
+
+The mathematical inputs are the physical finite Hessian,
+completed-square scalar coefficient, whole-environment trace
+test and sharp physical witnesses of §§1043–1044 at Theory
+revision 5af30f80d0da3c09de237c12d40e94a3a84157c7. The finite
+resolvent loss argument is supplied in `petz-affine-loss-owner.txt`;
+the square-root and fidelity-gauge arguments are supplied in
+`petz-root-owner.txt`, both in the parent research directory.
+The weighted defect proof, explicit distinction between $f'_2(1)$
+and $(f_2L)'(1)$, and logarithmic fidelity transfer are written
+out here. The amplitude variational identity and
+Fuchs–van de Graaf inequality are standard inputs. This is an
+ordinary proof extending the diagonal-retained chart; arbitrary
+coherent retained marginals are outside its hypotheses. The
+separate exact symbolic replay verifies the least-squares
+identity only. No Lean formalization, repository build, official
+acceptance, or external publication-priority claim is made.
+

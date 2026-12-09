@@ -1,0 +1,10 @@
+## 1045. Uniform finite-displacement sharp bounds for the diagonal-retained ordinary return
+
+The all-spectral differential bounds of §§1043–1044 extend to actual
+finite displacements with a uniform loss-relative remainder. The
+smallness condition is relative operator smallness at the physical
+source and reference centers. No fixed spectral bounds on the
+environmental densities, dimension bound, or lower bound on either
+retained population is imposed. All logarithms are natural. The
+one-copy trace norm is unhalved; fidelity means root fidelity.
+
