@@ -1,0 +1,29 @@
+## 91. Coefficient-only ridge energy and a physical phase extension
+
+Use the stationary supplies and exact physical parity sectors of §90.
+The two original frame classes have $\delta_0=0,\delta_1=h$ for
+$0<h\le1$, entry bounds $[a/3,b/3]$ and $R=b/a=79/72$.
+Keep both orientation weights when $\delta<1$ and the merged circle
+when $\delta=1$. Let $E=E_{\rm pair}(h)$ and $p_*=\exp(-ET)$.
+
+In an actual endpoint and count-parity sector $(z,\varepsilon)$, let
+$V_{i,o}$ be the physical coefficient matrix from (90.27) for class $i$
+and orientation $o$, with Haar probability weight $w_{i,o}$.
+It includes the original endpoint mass and the count multiplicities.
+Set
+$$
+ S_i=\bigoplus_{z,\varepsilon}S_{i,z,\varepsilon},\qquad
+ S_{i,z,\varepsilon}=(a/3)^{|\varepsilon|}
+                 \sum_o w_{i,o}V_{i,o}V_{i,o}^* .
+$$
+
+The orientation matrices are on the same physical sector. Let $A_i^\Pi$
+be the actual parity output and write, on any physical pair,
+$$
+ K_p(A,C)=\sum_{j,k}
+ \frac{\lambda_j\mu_k|\langle a_j,c_k\rangle|^2}{\lambda_j+\mu_k+p},
+ \qquad K=K_0 ,
+$$
+
+using only positive eigenvalues.
+

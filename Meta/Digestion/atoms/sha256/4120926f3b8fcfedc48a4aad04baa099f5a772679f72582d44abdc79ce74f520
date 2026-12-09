@@ -1,0 +1,83 @@
+**Theorem 91.2 (Equal parent gap and pair exponent with a smaller composite exponent).**
+Enlarge each physical class by one shared onsite diagonal phase unitary
+$U_\omega|ij\rangle=e^{i\omega_{ij}}|ij\rangle$ applied to all supplied
+edges. The tensors remain injective with the same parent gap bound
+$41/81$. On every legal sequence $B=o(T)$ the least favorable
+fixed-pair exponent is still $E$. The full composite minimax exponent
+is $C_{\rm edge}(h)\le (3900625/6219852)E<E$. There are fixed independent
+phase-Haar priors for which the weighted floor at all sufficiently small
+fixed $s>0$ has logarithmic rate $-E$ at $\exp(-sT)$.
+
+**Proof.** The tensors are the original tensors multiplied by their
+onsite phases. The transfer channel is unchanged. The physical
+parent support on each neighboring pair is conjugated by the same
+two-site product unitary, so the whole parent Hamiltonian is unitarily
+conjugate to the original one. For fixed phases in the two classes,
+the cross transfer has entries of modulus $\sqrt{M_{ij}N_{ij}}$.
+Every matrix power's entry is dominated by the positive transfer
+power. The original sector masses and the rank-one Helstrom formula
+of §86 therefore bound the error by $\exp(-ET+O(B))$. Equal phases
+and an original pair attaining $E$ attain that exponent.
+
+Take the same phase across all true blocks and average it with Haar
+measure, independently for each class. A path tuple acquires a phase
+character indexed by its aggregate directed count vector $n$.
+Averaging retains precisely equal aggregate counts. At fixed original
+$M,N$ the two commuting mixtures have common normalized count vectors
+and physical eigenvalues
+$$
+ \lambda_{z,n}=3^{-B}N_z(n)\prod_e M_e^{n_e},\qquad
+ \mu_{z,n}=3^{-B}N_z(n)\prod_e N_e^{n_e}.
+$$
+
+Their optimal quantum test equals the classical complete-edge likelihood
+test, since the likelihood is a function of the aggregate counts.
+For $H_t=(M_{ij}^tN_{ij}^{1-t})_{ij}$, the classical Chernoff coefficient
+is the product of the stationary block sums with transfer $H_t$.
+The Perron entry comparison gives
+$\exp(T\log\rho(H_t)+O(B))$ uniformly in $t$. Under the normalized
+finite optimizing tilt the log likelihood has mean zero and variance
+$O(T)$. The positive entry bounds give common minorization for every
+tilted conditional transition, yielding the covariance bound within
+each block. Thus the Chernoff upper estimate and the lower estimate
+on the $O(\sqrt T)$ likelihood window give the exact exponent
+$C(M,N)=-\min_{0\le t\le1}\log\rho(H_t)$.
+A pair attaining its minimum gives the composite converse by phase
+averaging. Conversely, complete edges are an available phase-independent
+measurement. A polynomial grid of frames and the uniform $O(T)$
+log-likelihood derivative give the matching composite upper bound,
+as in base §24. The comparison of base Proposition 24.3 is
+$C(M,N)\le(3900625/6219852)[-2\log\rho(H_{1/2})]$.
+Apply it to a pair attaining $E$ to get the claimed gap.
+
+For the weighted statement fix this last pair and let
+$\psi(t)=\log\rho(H_t)$.
+The half-tilt has normalization $\exp(-ET/2+O(B))$ and log likelihood
+mean $T\psi'(1/2)+O(B)$ with variance $O(T)$. The mean estimate follows by
+differentiating each positive block transfer sum. In its Perron
+decomposition the normalized remainder and its first derivative decay
+geometrically with the block length, leaving a bounded derivative
+error in each block.
+The rates $a_M=(E-\psi'(1/2))/2$ and
+$a_N=(E+\psi'(1/2))/2$ are positive. They are the relative
+entropy rates of the half-tilted Perron–Doob chain with respect to
+the two positive chains. Equality with either chain would make the
+two stochastic matrices diagonally similar after positive scalar
+rescaling. Their Perron roots force the rescaling to be one, and
+the uniqueness of the positive stochastic harmonic vector then
+forces $M=N$, which is excluded.
+
+The half-tilted likelihood window covers positive probability and
+is a union of at most $9^B\binom{T+8}{8}=\exp(o(T))$ cells.
+At least one actual common cell therefore has
+$\lambda=\exp(-a_MT+o(T))$ and $\mu=\exp(-a_NT+o(T))$.
+For $0<s<\min(a_M,a_N)$ its term
+$\lambda\mu e^{-2sT}/(\lambda+\mu+e^{-sT})^2$ has rate $-E$.
+The entire floor is bounded above by
+$\sum\lambda\mu\le(\sum\sqrt{\lambda\mu})^2=\exp(-ET+O(B))$.
+This proves the exact logarithmic rate. $\square$
+
+The phase extension gives a fixed-parent-gap separation on physical
+tensors with additional continuous parameters. The original positive-real
+$O(2)$ problem is captured by the coefficient functional in Theorem 91.1.
+

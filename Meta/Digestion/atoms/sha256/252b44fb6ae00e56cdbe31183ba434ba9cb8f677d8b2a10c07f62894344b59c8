@@ -1,0 +1,50 @@
+**Theorem 91.1 (Uniform removal of scalar Haar moments).**
+Let $c=R^9$ and $d_{\rm lin}=64(c_0+c_h)9^B(T+1)$, where $c_\delta$
+counts the physical circles. Then
+$$
+ \begin{aligned}
+ K(S_0,S_1)&\le K(A_0^\Pi,A_1^\Pi)\le cK(S_0,S_1),\\
+ K_p(S_0,S_1)&\le K_p(A_0^\Pi,A_1^\Pi)
+ \le cK_p(S_0,S_1)+(c-1)p d_{\rm lin}/4.
+ \end{aligned}
+$$
+
+For legal supplies with $B=o(T)$ the missing original Haar ridge upper
+rate is equivalent to $K(S_0,S_1)\le \exp(-ET+o(T))$. The full coefficient
+pair includes every frequency and both physical synthesis Grams.
+
+**Proof.** For fixed $C$, operator monotonicity of
+$A(A+(\mu_k+p)I)^{-1}$ in $A$ gives monotonicity of $K_p$ in the
+first argument. Symmetry gives the second. Scaling both arguments by
+$d>0$ multiplies $K_{p/d}$ by $d$. On a common support of dimension
+at most $n$,
+$$
+ 0\le K_{p'}-K_p\le (p-p')n/4
+ \qquad(0\le p'\le p).
+$$
+
+Indeed the denominator difference is bounded per eigenpair by
+$(p-p')|\langle a_j,c_k\rangle|^2/4$, using
+$\lambda_j\mu_k\le(\lambda_j+\mu_k)^2/4$ and summing the overlaps.
+The full-degree moment bound of Theorem 90.4 sandwiches each actual
+parity sector between $S_{i,z,\varepsilon}$ and
+$R^{|\varepsilon|}S_{i,z,\varepsilon}$. Apply monotonicity and scaling
+sector by sector and sum. There are at most $64\cdot9^B$ sectors,
+each of joint rank at most $(c_0+c_h)(T+1)$. This proves the bounds.
+Theorem 90.3 transfers the unchanged ridge $p_*$ between the original
+Haar pair and its parity output with error $\exp(-ET+o(T))$.
+Removing the ridge on the coefficient pair costs at most
+$p_*d_{\rm lin}/4$. Thus these comparisons preserve the target upper
+exponent in both directions. $\square$
+
+The coefficient functional has a physical test. Measure the actual
+parity and in each sector use the effect
+$(S_0+S_1)^{-1/2}S_0(S_0+S_1)^{-1/2}$ on its supported range.
+The square-root measurement estimate of base Proposition 14.1 bounds
+the sum of its two errors on the coefficient substates by $8K(S_0,S_1)$.
+Their Loewner upper comparison with the actual parity pair bounds the
+actual Haar sum by $8cK(S_0,S_1)$. The pointwise Haar domination from
+§86, of order $O_h(T+1)$, transfers the same test to the worst original
+conditional error. The rate of this full coefficient functional
+remains the analytic question.
+
