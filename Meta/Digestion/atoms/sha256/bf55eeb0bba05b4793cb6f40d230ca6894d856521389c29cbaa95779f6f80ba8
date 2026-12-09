@@ -1,0 +1,14 @@
+**Proposition 1029.5 (Perfect distinguishability at finite entropy).** A physical two-flag bridge with one upper and two lower directions can have orthogonal diagonal and ordinary outputs, including at finite positive band parameter with a faithful reference. Thus a strictly positive exponential lower bound in the bridge entropy cannot hold on the full loss range.
+
+*Proof.* Take $c=\operatorname{diag}(1,4)$ and $G=\left(\begin{smallmatrix}1&7/5\\7/5&2\end{smallmatrix}\right)>0$. Scale $G$ by $\nu=\|c^{-1/2}G^2c^{-1/2}\|^{-1/2}$ and put $C=\nu^2G^2$. Then $0<C\le c$ and $c-C=hh^*$ has rank one. Indeed the largest eigenvalue reaches one after scaling, while the two eigenvalues differ by the nonzero off-diagonal. The real symmetric part of $G c^{-1/2}$ has both diagonal entries equal to one and off-diagonal $21/20$, hence is indefinite. It remains indefinite after scaling.
+
+Use the faithful reference blocks
+$$
+B_\pm(s)=\frac{1}{2(1+s\operatorname{Tr}c)}
+\begin{pmatrix}
+1&\pm\sqrt s\,h^*\\
+\pm\sqrt s\,h&sc
+\end{pmatrix}.
+$$
+Their exact retained marginal is $\operatorname{diag}(1,sc)/(1+s\operatorname{Tr}c)$. On a real unit vector $v$ supported in the lower band the diagonal decoder appends the equal flag weights and leaves $v$ unchanged. The overlap of each conditionally normalized ordinary vector with $v$ is the same real quadratic form for the two flags, by upper sign symmetry. The matrix of this form converges to $\operatorname{Re}(\sqrt Cc^{-1/2})$ by the root calculation of §1025. At every sufficiently small positive $s$ the form remains indefinite. Choose a real unit lower-band vector $v_s$ on its zero level set. The two flags of the faithful reference have positive conditional weight one half under the ordinary return because their lower principal blocks are equal. Both returned pure states are orthogonal to the source on their flags. The source is supported by the faithful reference and the true loss is finite. This construction also gives zero overlap in the limiting bridge by using the zero level set of the limiting form. $\square$
+

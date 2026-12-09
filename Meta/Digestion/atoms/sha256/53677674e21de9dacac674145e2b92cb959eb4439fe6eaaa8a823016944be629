@@ -1,0 +1,12 @@
+**Theorem 1029.3 (Additive entropy control for entangled coarse inputs).** Let two local decoder isometries $V_j,L_j$ have the Schur overlap $V_j^*L_j=I_h\oplus T_j$ at each site $j$, with lower penalty $Y_j$ extended by zero on the upper band. Direct sums over physical flags are permitted, with $\alpha_j$ the largest $\alpha(c)$ among the site's cells. For any joint coarse density $F$, write $y_j=\operatorname{Tr}(F Y_j)$ with $Y_j$ lifted to its site, and $u=\sum_j\alpha_j y_j$. The two joint decoded states obtained by tracing out the isometry ancillas satisfy
+$$
+F(\rho_V,\rho_L)\ge(1-u)_+,\qquad
+\|\rho_V-\rho_L\|_1^2\le4\big(1-(1-u)_+^2\big)\le 8u .
+\tag{1029.2}
+$$
+For physical product flag-grouping channels on fixed faithful two-band reference profiles, the true removed entropy tends to $x+\sum_j y_j$, with $x$ a joint data-processing loss for the diagonal Schur references and $x\ge0$.
+
+*Proof.* Use $T_j$ here for the full local overlap, including its upper identity. Equation (1029.1) gives $I-T_j=Y_j^{1/2}B_jY_j^{1/2}$ with $\|B_j\|\le\alpha_j$ by inversion on the support of $Y_j$. Tensor telescoping expresses $I-\bigotimes_j T_j$ as a sum of local defects each multiplied by preceding overlap contractions on disjoint sites. Each summand pairs against $F$ with modulus at most $\alpha_j\operatorname{Tr}(FY_j)$ by moving $Y_j^{1/2}$ to both sides of $F$ and using norm duality. The overlap of two purifications made from one purification of $F$ is $\operatorname{Tr}(F\bigotimes_jT_j)$. The estimate on its real part, the pure-state trace formula, and partial trace give (1029.2).
+
+For the entropy assertion, apply the local expansions of §1025 to the logarithms of the fine and coarse product references. The logarithm of a product is a sum of lifted logarithms. Each divergent $\log s_j$ term cancels since its local retained projection is preserved by the physical grouping. The terms with $A,S$ before grouping and $a,C$ after grouping give a single data-processing loss $x$ for the joint source, which permits correlations. These diagonal references may be normalized by the common trace before applying data processing. The remaining terms are the expectations of $\log c_j-\log C_j$ in the lower coarse blocks. This proves the stated split with arbitrary entangled sources. $\square$
+

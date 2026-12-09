@@ -1,0 +1,4 @@
+## 1029. Complex Schur comparison and entangled product decoding
+
+Write $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$ for root fidelity. Use the two-band bridge of §§1025 and 1027, with $0<C\le c$, $T=C^{1/2}c^{-1/2}$ and $Y=\log c-\log C$. The full bridge overlap acts as $I$ on the upper band and $T$ on the lower band. A coarse source may be entangled across all retained sites. The logarithms are natural and the trace norm is unhalved. [Schur entropy split and decoder](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md#1025-schur-complement-variance-and-the-entropy-removed-by-flag-grouping) · [Uniform finite matrix comparison](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md#1027-sharp-finite-entropy-bound-for-the-matrix-schur-decoder)
+
