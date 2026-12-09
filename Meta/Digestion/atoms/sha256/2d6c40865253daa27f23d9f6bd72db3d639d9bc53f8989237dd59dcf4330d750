@@ -1,0 +1,61 @@
+### 462.1. Physical normalization and the strict orbit and tube statements
+
+Use ordinary trace, natural logarithms, and the cold-first occupation
+basis $00,01,10,11$, indexed $0,1,2,3$. Put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_c=e\otimes I=E_{02}+E_{13},\qquad J_w=Z\otimes e=E_{01}-E_{23},\\
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad \gamma=\gamma_{16}=\frac9{16388},\\
+\alpha=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\alpha_w=\frac9{28\log2}=\alpha_3^*(3\log2),\qquad
+\theta=\frac{71}{156},\quad 1-\theta=\frac{\alpha}{\alpha_w}=\frac{85}{156}.
+\end{gathered}
+\tag{462.1}
+$$
+
+Thus $(2,16)$ means the warm and cold **cube-root Gibbs odds**, with
+physical fields $3\log2$ and $12\log2$. Both literal jumps, their CAR
+signs, and their physical rates remain fixed throughout. For $S\succeq0$,
+
+$$
+E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^*)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^*)\right\}.
+\tag{462.2}
+$$
+
+Write $E_c=E_{16}(\,\cdot\,;J_c)$, $E_w=E_2(\,\cdot\,;J_w)$ and, for
+a complex trace-one PSD density, define
+
+$$
+\begin{gathered}
+\Delta(\rho)=E_c(\rho)+E_w(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D,\\
+q=\rho_{00}+\rho_{11},\qquad b=1-q,\qquad w=\rho_{00}+\rho_{22},\qquad
+P=P_c\rho,\\
+g(\rho)=E_w(\rho;Z\otimes e)-E_w(P;Z\otimes e).
+\end{gathered}
+\tag{462.3}
+$$
+
+Here $P_c$ deletes entries between different cold bits. The two energies
+in $g$ use the same signed warm jump. Positive spectral powers and
+$0\log0=0$ apply at singular ranks. The occupations $q,w$ are actual
+diagonal masses in the named physical basis.
+
+Take the integer root from (460.5), with the explicit raw-root scale
+
+$$
+Y_0=\begin{pmatrix}
+184801&0&239400i&48000\\
+0&369602&24000i&-478800i\\
+-239400i&-24000i&2548816&0\\
+48000&478800i&0&5097632
+\end{pmatrix},\qquad R_0=\frac{Y_0}{160801},\qquad T_0=\operatorname{Tr}R_0^3.
+\tag{462.4}
+$$
+

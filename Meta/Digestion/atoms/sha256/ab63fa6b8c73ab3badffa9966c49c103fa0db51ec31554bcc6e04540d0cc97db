@@ -1,0 +1,74 @@
+### 462.4. Exact seed constants and proof of the entire-orbit bound
+
+Deleting just the disjoint Hermitian pairs $(03)$ and $(12)$ from $Y_0$
+leaves two warm-labeled blocks $S$ and $2ZSZ$, where
+$S=\left(\begin{smallmatrix}184801&239400i\\-239400i&2548816\end{smallmatrix}\right)$.
+Its trace and determinant are $17\cdot160801$ and $16\cdot160801^2$.
+The resulting four eigenvalues are $160801(1,2,16,32)$. The deleted
+matrix has operator norm $48000$, so Weyl's inequality gives
+
+$$
+\frac{112801}{160801}I\preceq R_0
+\preceq\left(32+\frac{48000}{160801}\right)I.
+\tag{462.16}
+$$
+
+In particular every orbit member is faithful of density rank four.
+Also $\operatorname{Im}(Y_{02}Y_{21}Y_{13}Y_{30})
+=-132047677440000000000\ne0$, so diagonal occupation rephasing cannot
+make this seed real. Arbitrary complex block unitaries are allowed
+regardless of this additional property.
+
+Exact cubing and rational polynomial energy evaluation give
+
+$$
+\begin{gathered}
+T_0=\frac{153353046841223732073}{4157825282402401},\qquad
+q_0=\frac{175182682876154401}{17039227426802636897},\qquad
+w_0=\frac{17050355815922636897}{153353046841223732073},\\
+E_c(\rho_0)=\frac{86704665651942570000}{4106453809859435492177},\qquad
+E_w(\rho_0)=\frac{3462933600000000}{17039227426802636897},\qquad
+\rho_0=R_0^3/T_0.
+\end{gathered}
+\tag{462.17}
+$$
+
+For the invariants of (462.12), the exact replay records
+
+$$
+\begin{gathered}
+c_a=\frac{4791465214058802545280000000000}{17287511078984605626766090564801},\qquad
+c_b=\frac{428921425484987604664320000000000}{17287511078984605626766090564801},\\
+N=\frac{3542267929096154468096452484178968641536}{17287511078984605626766090564801},\qquad
+C_0=\frac{595767562121739517440}{4157825282402401}.
+\end{gathered}
+\tag{462.18}
+$$
+
+Both Gram determinants are positive, so the auxiliary rotation cost in
+this fixture has rank exactly two. The density still has rank four.
+
+The following endpoints are exact rationals displayed as decimals with
+denominator $10^{12}$; they are outward enclosures, not floating-point
+sign tests. Here $F_{\rm sep}$ replaces the joint maximum by
+$[C_0+512\|a_2\|\|b_1\|+32\|a_1\|\|b_2\|]/T_0$.
+
+| Quantity at the seed | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: |
+| Exact orbit minimum $F_*(R_0)$ | 0.000026200415 | 0.000026200416 |
+| Separate-rearrangement bound $F_{\rm sep}$ | 0.000025058431 | 0.000025058432 |
+| Actual cold remainder $F(\rho_0)$ | 0.000029832258 | 0.000029832259 |
+| Joint directed-trace maximum $\mathcal U_*(R_0)$ | 4.661190152059 | 4.661190152060 |
+| Separate directed-trace upper bound | 4.663269578228 | 4.663269578229 |
+| True cold pinching entropy $H$ | 0.054975723199 | 0.054975723200 |
+| Binary cold Gibbs entropy $k(q_0)$ | 0.028470778355 | 0.028470778356 |
+| Actual signed warm gain $g(\rho_0)$ | 0.000113194808 | 0.000113194809 |
+| Right side of (462.15) at $\rho_0$ | 0.000180374152 | 0.000180374153 |
+| Actual original deficit $\Delta(\rho_0)$ | 0.000184190729 | 0.000184190730 |
+| §460 measured/full-warm/signed-gain bound $B_E$ | −0.001058349180 | −0.001058349179 |
+| Measured entropy excess $h(q_0)-I_{q_0}(v)-H$ | 0.001650139462 | 0.001650139463 |
+| Physical cold marginal least eigenvalue $s$ | 0.000336643783 | 0.000336643784 |
+| True-marginal displacement $s-(\lambda_3+\lambda_4)$ | 0.000093097339 | 0.000093097340 |
+| Descending joint-root ratio $r$ | 1.999993915213 | 1.999993915214 |
+| Descending joint-root ratio $c$ | 0.124959234492 | 0.124959234493 |
+| Descending low-root ratio $d/c$ | 0.498160249409 | 0.498160249410 |

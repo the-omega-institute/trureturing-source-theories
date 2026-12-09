@@ -1,0 +1,34 @@
+### 462.3. Exact simultaneous optimization of the two directed cold traces
+
+Let $0\ne R\succeq0$, $T=\operatorname{Tr}R^3$, and, for $j=1,2$, set
+$A_j=(R^j)_{00}$ and $B_j=(R^j)_{11}$ in $2\times2$ cold blocks. Write
+
+$$
+A_j=\frac{\operatorname{Tr}A_j}{2}I+a_j\cdot\sigma,\qquad
+B_j=\frac{\operatorname{Tr}B_j}{2}I+b_j\cdot\sigma.
+\tag{462.11}
+$$
+
+All Bloch vectors are real because the blocks are Hermitian. Explicitly,
+$a=(\operatorname{Re}A_{01},-\operatorname{Im}A_{01},(A_{00}-A_{11})/2)$
+in the usual Pauli convention. This parametrizes general complex Hermitian
+blocks and places no real-matrix restriction on physical states.
+
+Define the Gram determinants and joint cost invariants
+
+$$
+\begin{aligned}
+c_a&=\|a_1\|^2\|a_2\|^2-(a_1\cdot a_2)^2\ge0,\\
+c_b&=\|b_1\|^2\|b_2\|^2-(b_1\cdot b_2)^2\ge0,\\
+N&=256^2\|a_2\|^2\|b_1\|^2+16^2\|a_1\|^2\|b_2\|^2
++8192(a_1\cdot a_2)(b_1\cdot b_2),\\
+C_0&=128\operatorname{Tr}(A_2)\operatorname{Tr}(B_1)
++8\operatorname{Tr}(A_1)\operatorname{Tr}(B_2),\\
+\mathcal U_*(R)&=\frac{C_0+2\sqrt{N+8192\sqrt{c_ac_b}}}{T}.
+\end{aligned}
+\tag{462.12}
+$$
+
+Here $N\ge0$ is a squared Frobenius norm. Every square root has its
+nonnegative meaning, including degenerate cases.
+

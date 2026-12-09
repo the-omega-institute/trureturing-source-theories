@@ -1,0 +1,47 @@
+### 462.2. The true cold remainder and the inherited signed split
+
+Define the true pinching entropy and binary cold Gibbs entropy by
+
+$$
+\begin{gathered}
+H=S(P_c\rho)-S(\rho)
+=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}(P_c\rho)\log(P_c\rho),\\
+k(q)=q\log(4097q)+b\log\left(\frac{4097}{4096}b\right),\qquad
+F(\rho)=E_c(\rho)-\alpha[k(q)+H].
+\end{gathered}
+\tag{462.9}
+$$
+
+The exact inherited conditional split (461.8) is
+
+$$
+\Delta(\rho)\ge F(\rho)+\theta E_w(\rho)+(1-\theta)g(\rho),
+\qquad E_w(\rho)\ge0,\quad g(\rho)\ge0.
+\tag{462.10}
+$$
+
+For completeness, write $P_c\rho=\operatorname{diag}(m_0\sigma_0,
+m_1\sigma_1)$, where $m_0=q,m_1=b$, and omit zero-mass blocks.
+The entropy chain rule gives $\Delta=F+C(P)+g$, with
+
+$$
+C(P)=\sum_{m_i>0}m_i
+\{E_2(\sigma_i;e)-\alpha D_{\rm rel}(\sigma_i\Vert d_2)\}.
+$$
+
+Wu's one-qubit inequality gives $C(P)\ge\theta E_w(P)$. Joint trace
+concavity of the mixed positive powers [Lieb][462-lieb] makes $E_t$
+convex. Cold parity $Z\otimes I$ preserves $J_w$; averaging this parity
+therefore gives $E_w(P)\le E_w(\rho)$ and $g\ge0$. Thus
+$C(P)+g\ge\theta E_w(\rho)+(1-\theta)g$. Energy nonnegativity also follows
+directly from
+
+$$
+E_t(S;J)=\gamma_t\sum_{i,k}(t x_i-x_k)^2(t x_i+x_k)|J_{ik}|^2,
+$$
+
+in an eigenbasis of $S^{1/3}$ with eigenvalues $x_i$. Support inclusion
+$\rho\preceq2P_c\rho$ and continuity justify singular boundary cases.
+This is the true entropy split, not the measured entropy relaxation in
+§460. No monotonicity of the full deficit under warm pinching is assumed.
+

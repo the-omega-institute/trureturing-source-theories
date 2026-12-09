@@ -1,0 +1,34 @@
+**Lemma 462.4 (exact cold-orbit minimum).** For $\rho=R^3/T$, put
+
+$$
+F_*(R)=\gamma[1+4095q-\mathcal U_*(R)]
+-\alpha[k(q)+S(P_c\rho)-S(\rho)].
+\tag{462.14}
+$$
+
+Then $F_*(R)=\min_U F(U\rho U^*)$, with the minimum attained. Every
+member of this orbit satisfies
+
+$$
+\Delta(U\rho U^*)\ge F_*(R)+\frac{71}{156}E_w(U\rho U^*)
++\frac{85}{156}g(U\rho U^*).
+\tag{462.15}
+$$
+
+*Proof.* Expansion of the literal $J_c=e\otimes I$ gives
+
+$$
+E_c(\rho)=\gamma\left[4096q+b
+-\frac{256\operatorname{Tr}(A_2B_1)+16\operatorname{Tr}(A_1B_2)}{T}\right].
+$$
+
+The occupation $q$, the joint spectrum, and the spectra of the two actual
+diagonal blocks of $\rho$ are invariant under cold-block conjugation.
+Thus $k(q)$ and the true entropy $H$ are invariant. Lemma 462.3 minimizes
+the energy exactly, and (462.10) supplies the rest. $\square$
+
+All four compression matrices in these formulas come from **one** root
+$R$. The exact attainment statement does not optimize independently
+chosen, possibly incompatible spectral or marginal data. It uses the
+actual common physical eigenframe and the whole complex unitary group.
+

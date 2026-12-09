@@ -1,0 +1,23 @@
+## 462. Exact complex cold-block unitary orbit and a full matrix tube at cubic odds $(2,16)$
+
+Theory · 9 December 2026
+
+This section continues §§460–461 of [signed-transfer VIII][462-viii] at
+Theory revision `22967a32c7237606910e58d86f7d4eba12d104c0`. It proves an
+exact joint optimization of the **two directed cold traces**, and uses the
+true cold pinching entropy to exclude the entire complex cold-block unitary
+orbit of (460.5), together with a full matrix tube of explicit radius.
+The densities in this application have **rank four**. The auxiliary
+rotation cost has rank at most two; this does not restrict density rank.
+The rank-at-most-three exclusions of [continuation III, §§124–135][462-iii]
+are already available and are not new conclusions here.
+
+The original model, conjecture, coefficient and one-qubit inequality are
+Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][462-wu], Theorem 3.1,
+Conjecture 3.14 and Remark 3.15, especially (3.54)–(3.55). The supplied
+9 December 2026 original-source comparison identifies v1; no later version
+or exhaustive external priority claim is used. The new statements concern
+this fixed two-mode cubic system and do not settle the remaining central
+window or Wu's general conjecture.
+

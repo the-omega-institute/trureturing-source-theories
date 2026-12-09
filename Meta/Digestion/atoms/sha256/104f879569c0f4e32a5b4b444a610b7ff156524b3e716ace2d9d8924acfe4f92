@@ -1,0 +1,48 @@
+**Lemma 462.3 (attained joint two-directed-trace formula).** Over all
+$U=\operatorname{diag}(U_0,U_1)$, with arbitrary $U_0,U_1\in U(2)$,
+
+$$
+\max_U\frac{
+256\operatorname{Tr}[(UR^2U^*)_{00}(URU^*)_{11}]
++16\operatorname{Tr}[(URU^*)_{00}(UR^2U^*)_{11}]}{T}
+=\mathcal U_*(R).
+\tag{462.13}
+$$
+
+This is the maximum of the sum with its two distinct coefficients, rather
+than the sum of separately optimized traces.
+
+*Proof.* The two $A$ Bloch vectors rotate by the same rotation under
+$U_0$, and the two $B$ vectors by the same rotation under $U_1$. The
+$SU(2)$ adjoint representation realizes every relative rotation in
+$SO(3)$. Using $\operatorname{Tr}(AB)=\operatorname{Tr}A\operatorname{Tr}B/2
++2a\cdot b$, the numerator is $C_0+2\operatorname{Tr}(MO)$, up to
+transposing the relative rotation, where
+
+$$
+M=256a_2b_1^{\mathsf T}+16a_1b_2^{\mathsf T},\qquad
+\operatorname{rank}M\le2.
+$$
+
+Let $s_1,s_2$ be its two possibly nonzero singular values. The
+singular-vector trace bound gives
+$\operatorname{Tr}(MO)\le s_1+s_2$. To attain the bound, use the singular
+vectors to align the two nonzero directions; choose the sign on the null
+direction to make the attaining orthogonal matrix have determinant $+1$.
+This costs nothing in the trace. Hence the maximum over $SO(3)$ is exactly
+$s_1+s_2$, and it is physically attained by qubit unitaries.
+
+Direct expansion gives $s_1^2+s_2^2=\|M\|_F^2=N$. For independent vector
+pairs, the two-column factorization of $M$ and the two-by-two
+Cauchy–Binet formula give
+$s_1s_2=256\cdot16\sqrt{c_ac_b}$. If a pair is dependent, both sides
+vanish, or equivalently the identity follows by continuity. Therefore
+
+$$
+s_1+s_2=\sqrt{N+8192\sqrt{c_ac_b}}.
+$$
+
+This proves (462.12)–(462.13), including degeneracies and every density
+rank. The null singular direction ensures that no nonphysical reflection
+has been substituted for a qubit unitary. $\square$
+
