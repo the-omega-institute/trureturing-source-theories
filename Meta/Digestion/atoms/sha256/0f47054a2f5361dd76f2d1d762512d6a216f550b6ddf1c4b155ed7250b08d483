@@ -1,0 +1,28 @@
+## 25. Identical boundary heat and different continuum transport
+
+Use the circle $x_i=(4/5)\cos(\vartheta+2\pi(i-1)/3)$ from §23. Write
+$c_{ai}=1+x_i$, $c_{bi}=1-x_i$, with $\sum_i x_i=0$ and
+$\sum_i x_i^2=24/25$. Take the edge-only lift of §23.4 at
+$\varepsilon=1/2$. Each design edge is a unit interval with conductivity
+$c_e$ and capacity density $\rho_e=c_e/4$. Add unit loops of conductivity
+$5/2$ at $a,b$ and conductivity $1$ at each of the three hubs, also with
+$\rho_e=c_e/4$. Add unit leads with $c_e=\rho_e=1$ ending at tips
+$t_a,t_b$. The tips are the only degree-one vertices. The total capacity
+is $M=11/2$, with $1/5\le c_e\le5/2$ and $1/20\le\rho_e\le1$
+throughout the family.
+
+Let $q_x$ be harmonic with tip values $(1,-1)$, using conductivity-weighted
+Kirchhoff balance. Set $\mu_{x,t}=\rho_e(1+tq_x)\,dz/M$ for $|t|<1$.
+These probability states are prepared by clamping the tips at
+$((1+t)/M,(1-t)/M)$ and waiting for equilibrium. Let $W_x$ be the continuum
+distance of the conservative action
+$$
+ W_x^2=\inf\int_0^1\sum_e\int_e \frac{J_e(r,z)^2}{c_e u_e(r,z)}\,dz\,dr.
+$$
+
+The infimum uses the continuity equation $\partial_r(\rho_e u_e)+\partial_zJ_e=0$,
+unit total mass, balanced vertex fluxes, and reflecting tips. Use the
+lower-semicontinuous completion of the action. The mobility $c_eu_e$
+gives the physical heat equation as the entropy gradient flow, since the
+entropy first variation $\log u_e+1$ gives flux $-c_eu_e'$.
+
