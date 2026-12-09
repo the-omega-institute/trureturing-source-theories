@@ -1,0 +1,6 @@
+**Proposition 1093.3 (Ordinary score on the diagonal-input case).** At fixed $b$ the uncompressed ordinary Petz score of the diagonal-environment construction in Theorem 1093.1 is $O_b(1/n)$.
+
+*Proof.* On each actual phase block, with rotated reference $B_z$, the conditional ordinary return is $R_z=\sqrt{B_z}Q^{-1}\sqrt{B_z}/2$. Subtract $I/2$ inside the same block using $B_z^{-1}$. The two reference floors are at least $q_\ast$, and the resolvent identity gives $\|R_z-I/2\|_1\le O_b(\|B_z-Q\|_1)$. This last norm is at most $b\theta(|L|+\mathbb E|L|)$. Averaging over the original labels and using (1093.1) gives ordinary residual $O_b(\theta)$, while $\Delta\ge b^2\theta^2 n/(8Z_n)$. $\square$
+
+The matrix replay evaluates the actual finite output losses for noncommuting programs and checks the cancellation in the integrated first variation, including program spectra with very small positive eigenvalues. [Matrix replay](../petz-small-loss-width-1093/replay.py)
+

@@ -1,0 +1,49 @@
+**Theorem 1093.1 (Sharp order of the loss fraction for arbitrary quantum outputs).** In this experiment every environmental CPTP map to dimension $k$ preserves both actual retained marginals and has actual loss fraction $\Delta'/\Delta\le C_b k/n$. One may choose $C_b$ to grow at most as $(1-b)^{-3}$ as $b\uparrow1$. For every $2\le k\le 2n$ a physical $k$-label encoder on these inputs retains a fraction at least $(1-b^2)(k-1)/(8n)$. Exact retention is achieved at $k=2n$. Thus for fixed $b$ the optimum has order $\min(1,k/n)$ for $k\ge2$.
+
+*Proof.* Set $C_0=16/3$. The geometric tail gives $\Pr(|L|>t)\le C_0/t^2$ for all $t>0$, since $Z_n\ge1/4$. Therefore for any function $g$ of the labels with $0\le g\le1$,
+
+$$
+\mathbb E(|L|g)
+\le \int_0^\infty\min\{\mathbb E g,C_0/t^2\}\,dt
+=2\sqrt{C_0\mathbb E g}.
+\tag{1093.1}
+$$
+
+The mean of $L$ is zero and its second moment is $n/Z_n$.
+
+Every environmental map on these two actual inputs is described by its output densities $\tau_L$ on the diagonal label projectors. The programs can be arbitrary noncommuting densities. Write $\Omega=\mathbb E\tau_L$. The compressed source is $\rho'=I/2\otimes\Omega$. The compressed reference is $D+K$ with
+
+$$
+D=Q\otimes\Omega,\qquad
+K=\frac b2(X\otimes C+Y\otimes S),\qquad
+C=\mathbb E[(\cos(\theta L)-\mu)\tau_L],\qquad
+S=\mathbb E[\sin(\theta L)\tau_L].
+$$
+
+The sign of $Y$ can be changed by the phase convention. Here $\Delta'=\operatorname{Tr}\rho'(\log D-\log(D+K))$. All matrix logarithms can be taken on the supported output. Since each rotated reference qubit lies between $(1-b)I/2$ and $(1+b)I/2$, $D+K\ge (1-b)D/(1+b)$.
+
+Let $R_t=(D+tI)^{-1}$. The exact resolvent difference is $-R_t K R_t+R_tK(D+K+tI)^{-1}K R_t$. In the eigenbasis of $X$ and $\Omega$, write $p_i>0$ for the supported eigenvalues of $\Omega$ and $a_\epsilon=(1+\epsilon b\mu)/2$. The first term integrated against the compressed source gives $-\sum_{\epsilon,i} K_{\epsilon i,\epsilon i}/(2a_\epsilon)=0$, since the diagonal block traces of $K$ are $\pm(b/2)\operatorname{Tr}C=0$. It follows from the integral identity for the logarithm that
+
+$$
+\Delta'\le\frac{1+b}{1-b}
+\sum_{\epsilon i,\delta j}\frac{p_i}{2}
+|K_{\epsilon i,\delta j}|^2G(a_\epsilon p_i,a_\delta p_j),
+\qquad
+G(x,y)=\int_0^\infty\frac{dt}{(x+t)^2(y+t)}.
+\tag{1093.2}
+$$
+
+Group the eigenvalues into intervals $(P_m/2,P_m]$ with $P_m=2^{-m}$, and let $d_m$ be their multiplicities in each interval. For unit vectors $u,v$ in the respective spectral subspaces of indices $m,\ell$, positivity gives $g=|\langle u,\tau_L v\rangle|\le1$ and $\mathbb E g\le\sqrt{P_mP_\ell}$. By (1093.1) and $|\sin(\theta L)|\le\theta|L|$, the corresponding block of $S$ has operator norm at most $2\sqrt{C_0}\theta(P_mP_\ell)^{1/4}$. Since $|\cos(\theta L)-\mu|\le\theta(|L|+\mathbb E|L|)$, the bound for the corresponding block of $C$ is $4\sqrt{C_0}\theta(P_mP_\ell)^{1/4}$. Its squared Hilbert–Schmidt norm is bounded by its squared operator norm times $\min(d_m,d_\ell)$, and likewise for $S$.
+
+Put $q_\ast=(1-b)/2$. Monotonicity and homogeneity of $G$ imply $G(a_\epsilon p_i,a_\delta p_j)\le q_\ast^{-2}G(p_i,p_j)$. For $y\ge x$, $xG(x,y)\le1/y$. For $0<y\le x$, splitting the integral defining $G(1,y/x)$ at one gives $xG(x,y)\le[\log(2x/y)+1/2]/x$. Thus, for the two intervals above, $p_iG(p_i,p_j)\le 10(1+|m-\ell|)/\max(P_m,P_\ell)$. In the $X$ basis the two Pauli terms of $K$ occupy distinct diagonal and off-diagonal blocks. Substitution of the Hilbert–Schmidt bounds in (1093.2) gives
+
+$$
+\Delta'\le
+\frac{80b^2C_0(1+b)}{q_\ast^2(1-b)}\theta^2
+\sum_{m,\ell}\min(d_m,d_\ell)(1+|m-\ell|)\,2^{-|m-\ell|/2}.
+$$
+
+The sum is at most $k\sum_{z\in\mathbb Z}(1+|z|)2^{-|z|/2}$. The original loss is at least $b^2\theta^2 n/(8Z_n)$, using $1-\cos(\theta L)\ge\theta^2L^2/4$ and $\log(1+y)\ge y/(1+y)$. This yields the upper bound with the stated dependence on $b$.
+
+For the matching order, record $k-1$ individual labels and give the other labels one common record. With $\nu$ the conditional phase mean for a record, the actual compressed loss is the Jensen gap $\mathbb E F(\nu)-F(\mu)$ for $F(x)=-\frac12\log(1-b^2|x|^2)$ on the unit disk. Its Hessian is at least $b^2 I$ in real coordinates. The gap is therefore at least $(b^2/2)\mathbb E|\nu-\mu|^2$. For each singleton with $|L|=2^j$, $|\nu-\mu|\ge|\sin(\theta L)|\ge\theta2^j/2$ because $\mu$ is real. Each selected singleton contributes at least $\theta^2/(8Z_n)$ to the variance. The upper bound $\Delta\le b^2\theta^2 n/[2(1-b^2)Z_n]$ then gives the stated fraction. Recording all labels reproduces the original joint divergence. $\square$
+

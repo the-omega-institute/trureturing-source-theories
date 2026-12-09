@@ -1,0 +1,8 @@
+## 1093. Sharp environment width for retaining loss at small phases
+
+Use the controlled-phase model of Theorem 1089.1 with retained source $A=I/2$ and transverse reference $B=(I+bX)/2$, $0<b<1$. Let $L$ be a sign-symmetric variable with total probability $4^{-j}/Z_n$ at absolute value $2^j$, for $1\le j\le n$, where $Z_n=\sum_{j=1}^n4^{-j}$. Give its $2n$ labels the phases $z_L=e^{i\theta L}$ with $0<\theta 2^n\le1/4$. Let $\tau_0$ be the faithful diagonal environmental density with these weights. The retained marginals are $P=I/2$ and $Q=(I+b\mu X)/2$ with $\mu=\mathbb E\cos(\theta L)$. The original relative entropy loss is
+
+$$
+\Delta=\frac12\log\left(1+\frac{b^2(1-\mu^2)}{1-b^2}\right)>0.
+$$
+
