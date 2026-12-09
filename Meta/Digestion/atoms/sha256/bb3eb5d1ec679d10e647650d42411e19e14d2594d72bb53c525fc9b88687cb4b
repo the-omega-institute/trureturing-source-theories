@@ -1,0 +1,72 @@
+**Corollary 1048.1 (One sufficient family for fixed retained states).**
+Let $\sigma$ and $\rho_1,\ldots,\rho_m$ be bipartite density matrices.
+Suppose the retained states $Q,P_1,\ldots,P_m$ are fixed and faithful.
+Write $\Delta_i=D(\rho_i\Vert\sigma)-D(P_i\Vert Q)$. There is a single
+reference $\sigma_*$ and a family $\rho_{*,i}$ with the same retained
+states and $D(\rho_{*,i}\Vert\sigma_*)=D(P_i\Vert Q)$ for every $i$.
+Their squared Hilbert–Schmidt distances between the positive square
+roots satisfy
+
+$$
+\|\sqrt\sigma-\sqrt{\sigma_*}\|_2^2
++\sum_i\|\sqrt{\rho_i}-\sqrt{\rho_{*,i}}\|_2^2
+\le C(Q,P_1,\ldots,P_m)\sum_i\Delta_i .
+$$
+
+The construction and constant apply to every finite-dimensional
+environment and to every separable type-I environment with normal
+trace-class states.
+
+*Proof.* Use the output algebra of §1047 generated jointly by the
+operators $F_{i,t}$ for all labels, with $S_i=Q^{-1/2}P_iQ^{-1/2}$.
+Let $Z_0=Q^{-1/2}\sigma Q^{-1/2}$ and
+$U_{0,i}=S_i^{-1/2}Q^{-1/2}\rho_iQ^{-1/2}S_i^{-1/2}$.
+Use the trace-preserving expectation onto the commutant to form
+$G=\mathcal E((Z_0+\sum_i U_{0,i})/(m+1))$. The center formulas replace
+all $m+1$ normalized inputs by this same $G$. Each retained marginal
+is preserved, since the retained marginal of $G$ is the identity.
+The residual of every center pair vanishes because $G$ commutes
+with $F_{i,t}$ and $S_i$.
+
+For the quantitative bound, put $Z=Z_0-G$ and $U_i=U_{0,i}-G$.
+On each pair of eigenpositions of the commutant blocks of $G$, sum
+the signed-adjoint paired Gram forms of §1047 over the labels.
+At a null vector, the $t=0$ identities and their paired adjoints
+reduce the residual equations to intertwiners for every $F_{i,t}$
+and $F_{i,t}^*$. Thus $Z$ intertwines the full joint algebra on that
+pair. Across distinct irreducible summands it vanishes. Within a
+summand it is scalar on the irreducible factor, and every $U_i$
+then equals the same scalar matrix at that pair. The conditional
+expectation constraint $\mathcal E(Z+\sum_i U_i)=0$ sets it to zero.
+This yields strict positivity on the finite complement for each
+summand pair. The lower Gram constant depends only on the fixed
+output family. There are finitely many summand pairs.
+
+The order bound of §1047 now reads
+$Z_0,U_{0,i}\le(m+1)d^3G$, with $d$ the retained dimension.
+The congruence and inverse order bound the positive loss integrals
+below by the sum of the Gram energies weighted by $1/(g_j+g_k)$.
+These weights control the sum of the centered inverse Sylvester
+energies for all $m+1$ states by the same centered lower order
+comparison as in §1047. Integrating the square-root differential
+proves the claimed estimate. For singular finite states, first mix
+each state with a faithful product with the same retained state
+and one shared environment density. Joint convexity bounds each
+regularized loss by its original value times the unregularized
+mixture weight. Continuity of the center formulas gives the limit.
+
+For a separable environment choose finite-rank projections $E_n$
+increasing strongly to the identity. Preserve the part in $E_n$
+and send the trace outside it to one fixed unit vector in the
+complement at that stage. This is an environmental CPTP map with
+finite-dimensional range. Applied to each joint state, the
+compression converges in trace norm and preserves the full retained
+state. Data processing bounds its true loss by the original loss
+for each label. The center formula is a bounded linear map on the
+tuple of trace-class inputs, so the finite centers converge in trace
+norm to its value on the original tuple. Lower semicontinuity of
+relative entropy and data processing give exact equality of loss
+for every limiting center pair. Powers–Størmer continuity gives
+Hilbert–Schmidt convergence of their positive square roots and
+passes the quantitative bound to the limit. $\square$
+

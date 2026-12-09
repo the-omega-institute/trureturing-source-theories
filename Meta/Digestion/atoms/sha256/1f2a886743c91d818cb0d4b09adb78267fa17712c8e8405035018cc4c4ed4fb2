@@ -1,0 +1,91 @@
+**Proposition 1049.1 (Inverse-square growth at a transverse crossing).**
+Let $P_0=\operatorname{diag}(p_0,p_1)$ and
+$Q=\operatorname{diag}(q_0,q_1)$ be faithful qubit states with
+$P_0\ne Q$ and $q_0\ne q_1$. Set $P_\varepsilon=P_0+\varepsilon C$
+for a fixed nonzero Hermitian off-diagonal $C$. For sufficiently
+small nonzero real $\varepsilon$, consider approximation by an
+exactly sufficient pair with unchanged retained states
+$P_\varepsilon,Q$. The least uniform coefficient of the true loss
+in the sum of squared square-root Hilbert–Schmidt distances is
+$\Theta(|\varepsilon|^{-2})$. The same order holds for the sum of
+squared full trace distances.
+
+*Proof.* In the noncommuting qubit case the exact residual
+commutant is scalar on the retained qubit. Indeed, for
+$A_t=K_tP^{-1}Q$ the residues at the two extreme poles
+$-q_{\min}/p_{\max}$ and $-q_{\max}/p_{\min}$ have ranges the two
+distinct eigenspaces of $Q$. Each residue has a nonzero off-diagonal
+entry in that eigenbasis. Commutation with both residues forces
+a scalar. Thus a sufficient pair with these outputs is of the
+form $(P_\varepsilon\otimes B,Q\otimes B)$ by the exact residual
+identity, and the product construction gives the converse.
+
+For the upper estimate set $B=(\operatorname{Tr}_R\rho+
+\operatorname{Tr}_R\sigma)/2$ and use perturbations $X,W$ about
+$(P_\varepsilon\otimes B,Q\otimes B)$.
+On each environment matrix entry, $\operatorname{Tr}(X+W)=0$.
+All order and root estimates in §1047 then have constants bounded
+as $\varepsilon\to0$, apart from the least Gram eigenvalue for
+
+$$
+\mathscr E_{\varepsilon,t}(X,W)
+=(I-tK_{\varepsilon,t})X-WK_{\varepsilon,t},
+\qquad 1\le t\le2.
+$$
+
+At $\varepsilon=0$ its kernel on the indicated complex complement
+consists of $(P_0U,QU)$, with $U$ diagonal and
+$\operatorname{Tr}[(P_0+Q)U]=0$. This is one complex dimension.
+Indeed the exact $t=0$ identity gives $X=WK_{0,0}$ and converts
+the remaining identity to commutation of $Q^{-1}W$ with
+$A_{0,t}=K_{0,t}P_0^{-1}Q$. Its diagonal entries
+$q_i/(q_i+tp_i)$ are distinct at $t>0$.
+
+If the derivative of the residual on a nonzero kernel vector
+could be canceled by a first-order correction, rationality in
+$t$ would give the cancellation at every $t\ge0$. The identity
+at zero, followed by the commutator equations, would give
+$[A_{0,t},U_1]+[\partial_\varepsilon A_{0,t},U_0]=0$ for one
+constant matrix $U_1$. For $i\ne j$ direct Sylvester differentiation
+yields
+
+$$
+\begin{aligned}
+(\partial_\varepsilon A_{0,t})_{ij}
+&=-\frac{tq_j C_{ij}}{(q_i+tp_i)(q_i+tp_j)},\\
+(A_{0,t})_{ii}-(A_{0,t})_{jj}
+&=\frac{t(q_i p_j-q_j p_i)}{(q_i+tp_i)(q_j+tp_j)}.
+\end{aligned}
+$$
+
+Their quotient is a nonzero constant times
+$(q_j+tp_j)/(q_i+tp_j)$, which varies with $t$.
+Since $U_0$ is non-scalar and diagonal, this rules out cancellation.
+A finite-dimensional perturbation argument gives a smallest
+singular value bounded below by $c|\varepsilon|$ for the residual
+map into $L^2([1,2])$. Explicitly, a sequence of unit vectors with
+residual $o(|\varepsilon|)$ has an orthogonal complement to the
+zero-parameter kernel of size $O(|\varepsilon|)$. A subsequence
+converges to a unit kernel vector, and its complement divided by
+$\varepsilon$ converges after a further subsequence. Dividing the
+residual by $\varepsilon$ would give the excluded correction.
+The Gram lower bound is thus $c^2\varepsilon^2$, and the weighted
+root argument of §1047 gives the upper estimates.
+
+For the lower bound, fix two different faithful environment
+densities $B_0,B_1$ and an additional faithful density $B'$.
+Use $\sigma=\operatorname{diag}(q_iB_i)$ and
+$\rho_\varepsilon=\operatorname{diag}(p_iB_i)+\varepsilon C\otimes B'$.
+Their actual outputs are $P_\varepsilon,Q$. Both are faithful for
+small $|\varepsilon|$. Their loss is analytic and nonnegative, and
+vanishes at zero, hence is $O(\varepsilon^2)$. The trace distance
+from $\sigma$ to every sufficient reference $Q\otimes B$ is at
+least $\min(q_0,q_1)\|B_0-B_1\|_1$. The square-root Hilbert–Schmidt
+distance is at least half as large. This proves both lower bounds.
+$\square$
+
+The physical lower family specializes to the discontinuity in
+[Continuation III, Proposition 206.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md).
+The weighted residual estimate supplies the matching rate of
+deterioration of fixed-output approximate sufficiency.
+
