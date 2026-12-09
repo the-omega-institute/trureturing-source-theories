@@ -1,0 +1,20 @@
+## 86. Mixed cumulants across a physical binary label switch
+
+Use the connected positive-hopping Jacobi half-line at inverse temperature one,
+the erased site and the observed first two sites of Proposition 2.1 of the
+preceding volume. Keep its interaction, observation orbitals, ordinary Petz
+map and finite collar of admissible preparation perturbations. Denote the
+preceding proposition's open preparation chart by $W\mapsto(K_W,L_W)$,
+where $K_W$ is the observed Gibbs symbol and $L_W$ its actual ordinary
+Petz-return symbol.
+
+Fix a $p<1/2$ sufficiently near the reference symmetric-orbital occupation
+and put $V=p(1-p)$ and $\theta=\log(p/(1-p))$. For a logit $y$ let
+$\ell(y)=(1+e^{-y})^{-1}$. In the fixed orbitals the common observed null
+is the occupation law $P=\mathrm{Bern}(p)\otimes\mathrm{Bern}(1-p)$.
+For small positive $a,b$ let alternative $Q_1(a)$ have occupations
+$(\ell(\theta+a),1-p)$, and define $Q_2^s(b)$ by occupations
+$(\ell(\theta+s b),\ell(-\theta+s b))$, with $s=\pm1$.
+Choose $a$ small and $b>0$ so that the pairwise relative entropies to
+the common null coincide at $I>0$.
+
