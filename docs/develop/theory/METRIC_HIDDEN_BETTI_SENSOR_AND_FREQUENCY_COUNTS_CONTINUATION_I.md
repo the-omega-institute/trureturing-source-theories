@@ -2990,3 +2990,489 @@ replacing the inherited results or their attribution.
 The complete-return data are exact limiting data. Finite-noise stability for extracting those coefficients remains open. The statistical statements concern the separate finite experiment with independent Gaussian readouts and one fixed nuisance polynomial.
 
 ## 追加锚（本行以下为增补区）
+
+## 75. The sharp return count and grounded-flux index obstruction
+
+This append-only section sharpens the sufficient count in Theorem 73.1.
+It uses the notation and the exact physical return filtration of §73,
+and the known-pair composite experiment of §74. All new results here
+are **repo-derived**: they follow from those repository results and
+the ordinary algebraic arguments below. The sharper count is
+
+$$
+K_B^\sharp=\left\lfloor\frac{B+1}{4}\right\rfloor+1,\qquad B\ge1.
+\tag{75.1}
+$$
+
+### 75.1. The uniform statement and its quantifiers
+
+**Theorem 75.1 (Sharp uniform completeness, repo-derived).**
+Fix one physical star as in §73.1, with positive fixed edge
+conductivities, densities, vertex masses, centre ground, and common
+thermal length $\ell>0$. Let $B$ be the total number of distinct
+positive leaf relaxation coefficients $b_i=a_i/m_i$ on this star.
+The first $K_B^\sharp$ complete nontrivial returns determine precisely
+the full one-port fibre on the entire nonnegative leaf-ground orthant:
+their equality is equivalent to equality of every weighted measure
+$\mu_{b,p}$, of all complete returns, and of the full centre impedance,
+instantaneous heat, or cumulative heat curve.
+
+More precisely, for every $k\ge1$, two assignments which have different
+full curves but equal returns $1,\ldots,k$ have at least $4k-1$
+active relaxation classes after cancellation of identical signed
+atoms in (73.5). For every $k\ge1$ there exists a single fixed physical
+star with exactly $4k-1$ classes and a pair of strictly positive
+leaf-ground assignments whose first unequal return is $k+1$.
+There also exists such a star and a nonnegative pair whose grounded
+flux indices differ, even though that star's full curve determines
+the index on its whole nonnegative orthant.
+
+Consequently (75.1) is the smallest sufficient count uniformly over
+all physical stars having $B$ distinct relaxation classes. For every
+$B$ some fixed star attains this worst case. For an individual star, the masses and weights may permit an earlier
+complete prefix. The statement concerns recovery of the full fibre;
+labelled recovery and index recovery additionally have exactly the
+weight criteria of Corollary 73.2.
+
+*Proof.* Lemmas 75.2 and 75.3 below give $B'\ge4k-1$ for any
+nonalias pair with $k$ equal returns, where $B'\le B$ counts its
+active classes. If $K_B^\sharp$ returns agree for a nonalias pair,
+they would require
+$B\ge4K_B^\sharp-1>B$, a contradiction. The full-fibre equivalences
+then follow from Theorem 73.1. The constructions in §§75.4–75.5
+attain first disagreement $k+1$ with $B'=4k-1$. For arbitrary
+$B\ge3$ take $k=\lfloor(B+1)/4\rfloor$ and add identical positive
+leaves at $B-(4k-1)$ new relaxation values, as described below.
+For $B=1,2$, one return suffices by the same bound. Zero nontrivial
+returns never suffice uniformly: $R_{p,0}$ is ground independent,
+whereas changing one leaf from rate zero to a positive rate changes
+its weighted measure and full curve. With one leaf in each class
+and the fixed positive centre this also changes the grounded flux
+index. Thus the count one is sharp for $B=1,2$. $\square$
+
+### 75.2. Normal coordinates and all principal parts, including zero
+
+Retain $H,D,P,Q$ and the physical coefficients $H_j$ of (73.6).
+Here $H_j$ denotes the coefficient of $v^j$ in $H(z^2,z+v)$,
+so it includes the factor $(-b_a)^j$. Introduce a different,
+normal-to-$Q$ coordinate system
+
+$$
+X=z^2+t,\qquad Y=z,\qquad
+H(z^2+t,z)=\sum_{j\ge0}F_j(z)t^j.
+\tag{75.2}
+$$
+
+This distinction is necessary: $F_j$ and $H_j$ are generally
+different rational functions. Since $D(z^2,z)\ne0$ in
+$\mathbb R(z)$, it is a unit in $\mathbb R(z)[[t]]$.
+Moreover $Q(z^2+t,z)=t$. Polynomial division by the monic
+polynomial $Q=X-Y^2$ shows that
+
+$$
+Q^k\mid P
+\quad\Longleftrightarrow\quad
+F_0=\cdots=F_{k-1}=0.
+\tag{75.3}
+$$
+
+Indeed, writing $P=Q^\kappa U$ with $Q\nmid U$ gives
+$U(z^2,z)\ne0$, and hence order exactly $\kappa$ in $t$.
+The zero polynomial case has all coefficients zero. This is an
+equivalence of formal series over a rational-function field; no
+pointwise nonvanishing at $z=0$ is being assumed. By Theorem 73.1,
+(75.3) is also equivalent to equality of physical returns $1,\ldots,k$.
+
+**Lemma 75.2 (Exact inverse-power moment criterion, repo-derived).**
+Let $k\ge1$. If a nonempty surviving signed atom set has $k$ equal
+returns, every surviving quadratic factors uniquely as
+
+$$
+z^2+bz+p=(z+u)(z+v),\qquad
+0\le u<v,\qquad b=u+v>0,\qquad p=uv.
+\tag{75.4}
+$$
+
+Write its nonzero signed coefficient as $c_{uv}$, and set it to zero
+for absent unordered pairs. At each active root $u$, let $N(u)$
+be the distinct neighbors joined to it by surviving pairs. Then
+equality of the first $k$ returns is equivalent to
+
+$$
+\sum_{v\in N(u)}\frac{c_{\{u,v\}}}{(v-u)^m}=0,
+\qquad m=1,\ldots,2k-1,\quad\text{for every active }u,
+\tag{75.5}
+$$
+
+where $c_{\{u,v\}}$ is the same coefficient at either endpoint.
+The difference $v-u$ is negative when $v<u$. Equivalently, equality
+of the first $k$ returns is characterized by the factorization (75.4)
+and the moment equations (75.5).
+
+*Proof.* By §73 and (75.3), the zeroth coefficient is zero:
+$F_0=H_0=\sum_a\gamma_a/(z^2+b_a z+p_a)=0$.
+A repeated quadratic root would give a double pole that no other
+distinct monic quadratic can cancel: another quadratic with that
+double root would be the same already combined atom, and all
+other terms have at most simple poles there. A nonreal root
+likewise belongs to only one distinct real monic quadratic, since
+its conjugate must be the other root. Its simple pole could not
+cancel. Thus all quadratic roots are real and simple. Since
+$b>0$ and $p\ge0$, both roots are nonpositive, giving (75.4).
+There is only one atom for each unordered pair.
+
+The first $k$ coefficients in the normal coordinates are now
+
+$$
+F_j(z)=(-1)^j\sum_{\{u,v\}}
+          \frac{c_{uv}}{[(z+u)(z+v)]^{j+1}},
+\qquad 0\le j<k.
+\tag{75.6}
+$$
+
+Fix an active $u$ and put $x=z+u$, $d=v-u\ne0$ at an incident
+edge. The local expansion is
+
+$$
+\frac{1}{[x(x+d)]^{j+1}}
+=\sum_{r\ge0}(-1)^r\binom{j+r}{r}
+              \frac{x^{r-j-1}}{d^{j+r+1}}.
+\tag{75.7}
+$$
+
+For $0\le r\le j$ its contribution to the coefficient of
+$x^{-(j+1-r)}$ in $F_j$ is therefore
+
+$$
+(-1)^{j+r}\binom{j+r}{r}
+\sum_{v\in N(u)}\frac{c_{\{u,v\}}}{(v-u)^{j+1+r}}.
+\tag{75.8}
+$$
+
+The binomial constants are nonzero. Thus the principal parts for
+this $j$ give precisely exponents $m=j+1,\ldots,2j+1$.
+Their union over $0\le j<k$ is exactly
+$m=1,\ldots,2k-1$. Necessity of (75.5) follows. Conversely these
+moments annihilate all principal parts of every $F_j$, $j<k$.
+Those rational functions have no other poles and decay at infinity,
+so they vanish identically. Equations (75.3) and Theorem 73.1
+give sufficiency. No translation of roots is needed anywhere in
+this proof, including at $u=0$. $\square$
+
+### 75.3. Endpoint counting and rigidity at equality
+
+**Lemma 75.3 (Active-class lower bound and extremal moments, repo-derived).**
+In Lemma 75.2 every active root has at least $2k$ distinct neighbors.
+The number $B'$ of active relaxation classes is at least $4k-1$.
+If $B'=4k-1$, the smallest and largest active roots each have
+exactly $2k$ neighbors and are joined to each other. At the
+smallest root $u_-$ one has
+
+$$
+S_0=\sum_{v\in N(u_-)}c_{\{u_-,v\}}\ne0.
+\tag{75.9}
+$$
+
+*Proof.* At a root of degree $s\le2k-1$, use the first $s$
+equations in (75.5). The nodes $x_v=1/(v-u)$ are nonzero and
+distinct. The matrix $(x_v^m)_{1\le m\le s}$ is an ordinary
+Vandermonde matrix times an invertible diagonal matrix. It forces
+all incident $c_{\{u,v\}}$ to be zero, a contradiction. Hence
+every active degree is at least $2k$.
+
+Let $u_-,u_+$ be the extreme active roots, with degrees $d_-,d_+$.
+The $d_-$ sums $u_-+v$ are distinct and at most $u_-+u_+$;
+the $d_+$ sums $u_++v$ are distinct and at least $u_-+u_+$.
+Their only possible shared class is that one sum, and sharing it
+requires the edge $\{u_-,u_+\}$. Consequently
+
+$$
+B'\ge d_-+d_+-1\ge4k-1.
+\tag{75.10}
+$$
+
+When $B'=4k-1$, equality holds throughout: both degrees equal
+$2k$, the extreme edge is present, and every active class belongs
+to the union just counted. If (75.9) were zero, the $2k$ incident
+coefficients at $u_-$ would annihilate powers $m=0,\ldots,2k-1$
+at $2k$ distinct nodes $x_v$. The invertible Vandermonde matrix
+would force every one to vanish. This contradiction proves
+$S_0\ne0$. The same assertion holds at the largest root. $\square$
+
+### 75.4. A rational construction attaining the bound
+
+**Theorem 75.4 (Matching positive physical fixtures, repo-derived).**
+For every $k\ge1$, a finite rational construction realizes exactly
+$4k-1$ active classes, equal complete returns $1,\ldots,k$,
+and unequal return $k+1$, with strictly positive grounds on both
+assignments of one fixed star.
+
+*Proof.* Set
+
+$$
+n=4k^2+10k-2,\qquad
+\mathcal E=\{\{u,v\}:1\le u<v\le n,\
+                    u+v=n+1+h,\ |h|\le2k-1\}.
+\tag{75.11}
+$$
+
+There are $4k-1$ possible sums. For each $h$ their number of
+unordered distinct pairs is $\lfloor(n-|h|)/2\rfloor$.
+For a half-integer or integer $x$, $\lfloor x\rfloor\ge x-1/2$.
+It follows that
+
+$$
+\begin{aligned}
+|\mathcal E|
+&=\sum_{h=-(2k-1)}^{2k-1}
+                 \left\lfloor\frac{n-|h|}{2}\right\rfloor\\
+&\ge \frac{(4k-1)(n-1)}2-k(2k-1)\\
+&=(2k-1)n+(4k-1)+\frac12
+ >(2k-1)n+(4k-1).
+\end{aligned}
+\tag{75.12}
+$$
+
+Use a variable $c_{uv}$ for every pair in $\mathcal E$.
+Impose all $(2k-1)n$ equations (75.5), counting even the
+redundant ones, and one zero-total-mass equation per possible class:
+
+$$
+\sum_{\{u,v\}\in\mathcal E:\ u+v=b}c_{uv}=0.
+\tag{75.13}
+$$
+
+This homogeneous rational system has fewer rows than columns by
+(75.12), so has a nonzero rational null vector. Discard its zero
+edges and isolated roots. Lemma 75.2 gives $k$ equal returns.
+The signed rational function is nonzero: its distinct linear
+denominators $X+(u+v)Y+uv$ are independent by the line-restriction
+argument in §73.2. Equivalently its nonempty signed weighted
+measure has not canceled. Thus it is a nonalias candidate.
+Lemma 75.3 forces at least $4k-1$ active sums, and there were only
+that many possible sums: every class is active. An additional equal
+return would require at least $4(k+1)-1=4k+3$ active classes.
+Therefore its first difference is exactly $k+1$; both $F_k$ and
+the physical $H_k$ are nonzero.
+
+For physical realization fix a class $b$. Its positive coefficients
+and absolute negative coefficients have a common total $M_b>0$
+by (75.13). Couple each positive atom $e$ to each negative atom $f$
+with positive weight
+
+$$
+w_{ef}=\frac{c_e(-c_f)}{M_b}.
+\tag{75.14}
+$$
+
+Its row sums are $c_e$ and its column sums are $-c_f$.
+Use one labelled leaf for each such coupling, with the same
+parameters in the two assignments:
+
+$$
+m=\frac{w_{ef}}{b^2},\qquad
+a=\frac{w_{ef}}b,\qquad
+c=\rho=a,\qquad
+\text{physical length}=\ell.
+\tag{75.15}
+$$
+
+Then $\sqrt{c\rho}=a$, $a/m=b$, $a^2/m=w_{ef}$ and the
+thermal length is $\ell$. The two grounds on that leaf are
+$g^+=m u_e v_e$ and $g^-=m u_f v_f$. They are strictly positive,
+since the original roots lie in $\{1,\ldots,n\}$.
+Take independently $m_o=g_o=1$ at the centre.
+All physical parameters except leaf grounds are fixed, and the
+signed leaf measure is exactly the constructed vector. Hence the
+physical return conclusions follow from §73.
+
+For any larger specified total class count $B$, append one leaf
+at each required new positive $b$, avoiding the existing finite
+class set. Give it any positive weight, use (75.15), and give it
+the same positive rate on both assignments. These neutral leaves
+contribute no signed atom; the changed common centre denominator
+is still a unit in the exact filtration. Thus they preserve the
+first unequal return while bringing the total class count to $B$.
+$\square$
+
+### 75.5. The same sharpness for a full-curve-identifiable flux index
+
+**Corollary 75.5 (Finite returns can miss the grounded-flux index,
+repo-derived).** For every $k\ge1$ a fixed star with exactly
+$4k-1$ relaxation classes satisfies the full-curve index criterion
+of Corollary 73.2 on its whole nonnegative orthant, yet has two
+assignments with equal first $k$ returns and different numbers $G$
+of positive vertex grounds. Their actual grounded flux kernel
+dimensions $G-1$ and paired heat supertraces $1-G$ differ.
+Their first unequal return is $k+1$.
+
+*Proof.* Start with the rational vector of Theorem 75.4 and let
+$u_-$ be its smallest active root. By Lemma 75.3 it has exactly
+$2k$ neighbors and the nonzero zeroth moment $S_0$ in (75.9).
+Translate every active root by $-u_-$. This preserves all
+differences, all equations (75.5), and all class mass equations;
+each class sum becomes $b-2u_-$, still strictly positive because
+every edge has distinct nonnegative translated endpoints.
+Classes stay distinct. Products are now nonnegative, and an edge
+has product zero if and only if it is incident to the translated
+minimum zero. The signed total at those zero-product atoms is
+still $S_0\ne0$. This translation is for the index construction,
+not for proving Lemma 75.2.
+
+Multiply all coefficients by a common positive denominator and
+if desired divide by their common integer gcd. Thus all signed
+coefficients are integers, and $S_0$ remains nonzero. In each
+class match the individual positive units to the negative units
+in any order. Use one leaf of weight $w=1$ per matched unit,
+with (75.15) at its translated $b$, and use the products of the
+two matched atoms as its two ground-to-mass ratios. Multiplicity
+blocks are merely a compact description of these finitely many
+unit leaves, not a replacement by heavier leaves.
+
+The star is common to both assignments; its centre again has
+$m_o=g_o=1$. Every class consists entirely of weight-one leaves.
+Consequently any two subsets of equal total weight have equal
+cardinality, so Corollary 73.2 makes the grounded-flux index
+recoverable from the full curve on the whole orthant.
+Let $U_+,U_-$ denote the counts of zero-ground leaves on the
+two assignments, and let $L$ be their common total leaf count.
+The signed zero mass equals the difference in counts:
+
+$$
+U_+-U_-=S_0\ne0,\qquad
+G_+-G_-=(1+L-U_+)-(1+L-U_-)=-S_0\ne0.
+\tag{75.16}
+$$
+
+Since the centre has positive ground, $G_\pm>0$. The physical
+ground-current complex cited in Corollary 73.2 therefore has
+kernel dimensions $G_\pm-1$ and supertraces $1-G_\pm$.
+They differ, while (75.5), (75.13), and the exact filtration give
+the same first $k$ returns and first difference $k+1$.
+
+Neutral padding can preserve this stronger example too: take
+one weight-one leaf in each new class and choose an identical
+positive ground on both assignments. It increases both $G$'s
+equally and leaves their difference nonzero; every class still
+has the full-curve equal-cardinality property. Combined with the
+$B=1,2$ observation in Theorem 75.1, this proves worst-case
+sharpness of (75.1) also for index recovery within the class of
+stars on which the index is full-curve identifiable. Arbitrary
+weights which violate that criterion can instead have all-time
+index aliases, as already described in Corollary 73.2. $\square$
+
+### 75.6. Physical short-age and composite-statistical transfer
+
+**Corollary 75.6 (The first unequal return fixes the testing
+exponent, repo-derived).** Fix any one of the nonalias pairs
+above, with $\ell$ fixed before the observation window. For
+instantaneous or cumulative physical heat, fixed nonzero Gaussian
+noise $\delta$, fixed maximum binary error
+$\varepsilon\in(0,1/2)$, and one arbitrary fixed-degree polynomial
+sensor nuisance as in §74, the least known-pair composite budget
+satisfies
+
+$$
+\log N_\varepsilon^{(m)}(T)
+\sim \frac{2((k+1)\ell)^2}{T}
+\qquad(T\downarrow0,\ m\ge0\text{ fixed}).
+\tag{75.17}
+$$
+
+*Proof.* The exact filtration gives
+$\kappa=\operatorname{ord}_Q P=k$. Section 73.4 therefore applies
+with $D_*=(k+1)\ell$ and a nonzero leading physical coefficient.
+Its contour estimate gives
+$|h(t)|\sim A_*t^\beta e^{-D_*^2/t}$ after orienting the pair,
+with $A_*>0$ and fixed $\beta$. Corollary 74.2 and (74.27) give
+
+$$
+N_\varepsilon^{(m)}(T)
+\sim \frac{16\delta^2[\Phi^{-1}(1-\varepsilon)]^2}{A_*^2}
+          T^{-2\beta}e^{2D_*^2/T}.
+\tag{75.18}
+$$
+
+Taking logarithms proves (75.17); changing from instantaneous to
+cumulative heat changes the power $\beta$ and not this exponent.
+All nuisance coefficients are selected before the private random
+seed, exactly as in §74. $\square$
+
+This transfer is a statement about testing a fixed known pair in
+the specified composite experiment. It does not assert a method
+for generally extracting complete-return coefficients from noisy
+data, nor stability of that limiting extraction.
+
+### 75.7. Exact replay and attribution boundary
+
+The exact rational replay builds the rational
+moment-and-class-mass matrix in (75.11)–(75.13), with roots and
+edges in increasing order, and computes its exact nullspace using
+SymPy DomainMatrix. It chooses the first basis row, clears
+denominators, divides by the integer gcd, and fixes the first
+nonzero coefficient to be positive. Python Fraction arithmetic
+independently checks every root moment, class mass, unit-leaf
+physical normalization, and signed-atom reconstruction.
+
+For each of the positive and translated fixtures it also directly
+checks every principal-part coefficient of the actual physical
+$H_j(z)=\sum c_{uv}[-(u+v)]^j/[(z+u)(z+v)]^{j+1}$ for $j<k$,
+and exhibits a nonzero principal part of $H_k$. The normal-coordinate
+$F_j$ checks are separate. Thus the replay tests the physical
+filtration, not just the normal-coordinate equations. The
+individual rational functions decay at infinity, so checking all
+their possible principal parts is an exact identity certificate.
+For $k=1,2$, it obtained respectively $3,7$ active classes with
+$7,30$ signed atoms. The differences in positive-ground count
+$G_+-G_-$ were $4$ and $702$, respectively.
+
+Actual replays with Python 3.9.6 and SymPy 1.14.0 gave the following
+results. The matrix includes every imposed row, including dependent
+ones; nullity is computed exactly, not inferred from row count.
+
+| $k$ | $n$ | Matrix rows by columns | Nullity | Active atoms | Active roots | Active classes | Extreme degrees | $S_0$ | First unequal return |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 12 | $15\times16$ | 4 | 7 | 6 | 3 | $(2,2)$ | $-4$ | 2 |
+| 2 | 34 | $109\times111$ | 13 | 30 | 12 | 7 | $(4,4)$ | $-702$ | 3 |
+
+In both replays the smallest original active root is one, and the
+index construction translates by minus one. Direct physical
+evaluations, independently of the nonzero principal-part witnesses,
+were
+
+$$
+\begin{array}{c|cc}
+k&H_k(1)\text{ before translation}&H_k(1)\text{ after translation}\\ \hline
+1&9335/2944656&221/7260\\
+2&-179712507/870958144000&-6915537447/2494850716160 .
+\end{array}
+\tag{75.19}
+$$
+
+The translated class sums for $k=1$ are $10,11,12$, with common
+positive/negative coefficient masses $40,44,40$. For $k=2$ the
+class sums are $30,\ldots,36$, with common masses
+$5707520,17253516,34113408,45921232,34113408,17253516,5707520$.
+Unit matching gives, respectively,
+
+| $k$ | $(G_+,G_-)$ | Flux kernel dimensions | Heat supertraces |
+| --- | --- | --- | --- |
+| 1 | $(85,81)$ | $(84,80)$ | $(-84,-80)$ |
+| 2 | $(145409553,145408851)$ | $(145409552,145408850)$ | $(-145409552,-145408850)$ |
+
+All assertions passed, including the vanishing physical principal
+parts for every $j<k$ and the nonzero minimum-root zeroth moment.
+The large leaf count in the second fixture is represented by exact
+integer multiplicities; no claim of a minimal arm count is made.
+
+The mathematical inputs and their attribution are those of §§73–74:
+the exact dynamic-mass star resolvent and filtration, weighted
+full-curve fibre, grounded-flux index criterion and physical
+inverse-transform estimates, and fixed-polynomial-nuisance
+known-pair Gaussian experiment. The sharper active-class bound,
+matching rational construction, and downstream index sharpness
+proved here are repo-derived. No external novelty, Lean
+formalization, repository build, or official acceptance is claimed
+by this prose and rational replay.
+
+## 追加锚（本行以下为增补区）

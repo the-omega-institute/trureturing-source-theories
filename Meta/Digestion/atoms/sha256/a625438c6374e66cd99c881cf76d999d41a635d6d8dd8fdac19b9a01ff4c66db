@@ -1,0 +1,38 @@
+**Lemma 75.3 (Active-class lower bound and extremal moments, repo-derived).**
+In Lemma 75.2 every active root has at least $2k$ distinct neighbors.
+The number $B'$ of active relaxation classes is at least $4k-1$.
+If $B'=4k-1$, the smallest and largest active roots each have
+exactly $2k$ neighbors and are joined to each other. At the
+smallest root $u_-$ one has
+
+$$
+S_0=\sum_{v\in N(u_-)}c_{\{u_-,v\}}\ne0.
+\tag{75.9}
+$$
+
+*Proof.* At a root of degree $s\le2k-1$, use the first $s$
+equations in (75.5). The nodes $x_v=1/(v-u)$ are nonzero and
+distinct. The matrix $(x_v^m)_{1\le m\le s}$ is an ordinary
+Vandermonde matrix times an invertible diagonal matrix. It forces
+all incident $c_{\{u,v\}}$ to be zero, a contradiction. Hence
+every active degree is at least $2k$.
+
+Let $u_-,u_+$ be the extreme active roots, with degrees $d_-,d_+$.
+The $d_-$ sums $u_-+v$ are distinct and at most $u_-+u_+$;
+the $d_+$ sums $u_++v$ are distinct and at least $u_-+u_+$.
+Their only possible shared class is that one sum, and sharing it
+requires the edge $\{u_-,u_+\}$. Consequently
+
+$$
+B'\ge d_-+d_+-1\ge4k-1.
+\tag{75.10}
+$$
+
+When $B'=4k-1$, equality holds throughout: both degrees equal
+$2k$, the extreme edge is present, and every active class belongs
+to the union just counted. If (75.9) were zero, the $2k$ incident
+coefficients at $u_-$ would annihilate powers $m=0,\ldots,2k-1$
+at $2k$ distinct nodes $x_v$. The invertible Vandermonde matrix
+would force every one to vanish. This contradiction proves
+$S_0\ne0$. The same assertion holds at the largest root. $\square$
+

@@ -1,0 +1,13 @@
+## 75. The sharp return count and grounded-flux index obstruction
+
+This append-only section sharpens the sufficient count in Theorem 73.1.
+It uses the notation and the exact physical return filtration of §73,
+and the known-pair composite experiment of §74. All new results here
+are **repo-derived**: they follow from those repository results and
+the ordinary algebraic arguments below. The sharper count is
+
+$$
+K_B^\sharp=\left\lfloor\frac{B+1}{4}\right\rfloor+1,\qquad B\ge1.
+\tag{75.1}
+$$
+

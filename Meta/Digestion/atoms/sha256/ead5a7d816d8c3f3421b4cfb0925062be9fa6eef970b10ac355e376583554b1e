@@ -1,0 +1,44 @@
+**Theorem 75.1 (Sharp uniform completeness, repo-derived).**
+Fix one physical star as in §73.1, with positive fixed edge
+conductivities, densities, vertex masses, centre ground, and common
+thermal length $\ell>0$. Let $B$ be the total number of distinct
+positive leaf relaxation coefficients $b_i=a_i/m_i$ on this star.
+The first $K_B^\sharp$ complete nontrivial returns determine precisely
+the full one-port fibre on the entire nonnegative leaf-ground orthant:
+their equality is equivalent to equality of every weighted measure
+$\mu_{b,p}$, of all complete returns, and of the full centre impedance,
+instantaneous heat, or cumulative heat curve.
+
+More precisely, for every $k\ge1$, two assignments which have different
+full curves but equal returns $1,\ldots,k$ have at least $4k-1$
+active relaxation classes after cancellation of identical signed
+atoms in (73.5). For every $k\ge1$ there exists a single fixed physical
+star with exactly $4k-1$ classes and a pair of strictly positive
+leaf-ground assignments whose first unequal return is $k+1$.
+There also exists such a star and a nonnegative pair whose grounded
+flux indices differ, even though that star's full curve determines
+the index on its whole nonnegative orthant.
+
+Consequently (75.1) is the smallest sufficient count uniformly over
+all physical stars having $B$ distinct relaxation classes. For every
+$B$ some fixed star attains this worst case. For an individual star, the masses and weights may permit an earlier
+complete prefix. The statement concerns recovery of the full fibre;
+labelled recovery and index recovery additionally have exactly the
+weight criteria of Corollary 73.2.
+
+*Proof.* Lemmas 75.2 and 75.3 below give $B'\ge4k-1$ for any
+nonalias pair with $k$ equal returns, where $B'\le B$ counts its
+active classes. If $K_B^\sharp$ returns agree for a nonalias pair,
+they would require
+$B\ge4K_B^\sharp-1>B$, a contradiction. The full-fibre equivalences
+then follow from Theorem 73.1. The constructions in §§75.4–75.5
+attain first disagreement $k+1$ with $B'=4k-1$. For arbitrary
+$B\ge3$ take $k=\lfloor(B+1)/4\rfloor$ and add identical positive
+leaves at $B-(4k-1)$ new relaxation values, as described below.
+For $B=1,2$, one return suffices by the same bound. Zero nontrivial
+returns never suffice uniformly: $R_{p,0}$ is ground independent,
+whereas changing one leaf from rate zero to a positive rate changes
+its weighted measure and full curve. With one leaf in each class
+and the fixed positive centre this also changes the grounded flux
+index. Thus the count one is sharp for $B=1,2$. $\square$
+
