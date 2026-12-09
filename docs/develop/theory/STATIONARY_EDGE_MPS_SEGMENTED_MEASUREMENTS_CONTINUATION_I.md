@@ -4453,3 +4453,194 @@ Both subtraction terms are negligible relative to the assumed slower rate. On th
 No such slower lower estimate, or rate-$E$ upper estimate for $\Xi_T(M_T)$, is established here. The unresolved task is joint covariance control for the actual central polynomials in (94.1). Small bare overlaps, bounded scalar moment condition numbers and the phase-extended obstruction of Theorem 91.2 do not supply that control or a counterexample for this original positive-real experiment.
 
 ## 追加锚（本行以下为增补区）
+
+## 95. Full-rank central covariances below the physical ridge
+
+This section develops the 10 December 2026 note *Central MPS covariances are full rank but have positive eigenvalues below the physical ridge*, independently checked against base §1, (61.4), and Continuation I §§87, 89–94 at Theory pin `40c890084f4f2ef06300df433d8934bde7a7361e`. It concerns the original positive-real experiment. The conclusion limits single-class coercivity; the joint rate question of §94 remains open.
+
+Fix $h=1$, $r=1/75$, $a=24/25$, $R=79/72$, and $E=E_{\rm pair}(1)>0$. Take one true block of length $T$. For its original ordered endpoints $z=(i,j)$, with transition convention $j\to i$, retain every mask
+$$
+ \epsilon\in\mathcal E_z(T)
+ =\{\epsilon\in\mathbb F_2^9:\partial\epsilon=e_i+e_j,
+                                  \ |\epsilon|\equiv T\pmod2\}.
+$$
+There are 64 such masks. Use precisely Definition 94.1: $q_{\delta,\sigma,e}$ is its actual transition polynomial, $\delta\in\{0,1\}$, $n=2m+\epsilon$, $d=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$, and
+$$
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]
+ =3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}
+ =\sum_{k=-d}^d a_{\delta,\sigma,z,\epsilon,k}[n]e^{ik\theta}.
+ \tag{95.1}
+$$
+The null retains both orientations with $w_{0,\sigma}=1/2$; the alternative has one merged circle of mass one. Their physical ranges are not made orthogonal. Write $\nu=(z,\epsilon)$ and
+$$
+ n_0=\lceil T/18000\rceil,\qquad n_1=\lceil T/9000\rceil,
+ \qquad G_{\delta,\nu}=W_{\delta,\nu}^*W_{\delta,\nu},
+ \qquad Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*.
+$$
+Here $W$ has the original columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}\,a_{\delta,\sigma,z,\epsilon,k}$, restricted both by $|k|\le n_\delta$ and by the §92 deletion.
+
+**Theorem 95.1 (Invertible central Grams with sub-ridge spectrum).** For every integer $T\ge32$, every original endpoint pair and all its 64 masks are realized, and all indices $|k|\le n_\delta$ survive the §92 deletion. Both class Grams are positive definite, of dimensions
+$$
+ m_0=2(2n_0+1),\qquad m_1=2n_1+1.
+$$
+Uniformly over these sectors and both classes,
+$$
+ \begin{gathered}
+ 0<\lambda_{\min}(G_{\delta,\nu})
+   =\lambda_{\min}^{+}(Q_{\delta,\nu})
+   \le C_*e^{-\gamma T},\qquad
+ C_*=(200/199)^9,\qquad \gamma=\frac{917}{17910000},\\
+ E\le C_E=\frac{158}{3110321}<\gamma,\qquad
+ \eta:=\gamma-C_E=\frac{22384357}{55705849110000}>0.
+ \end{gathered}\tag{95.2}
+$$
+Thus $Q_{\delta,\nu}$ has rank $m_\delta$; no invertibility on the entire physical sector is asserted. At the unchanged physical ridge $p_*=e^{-ET}$,
+$$
+ \frac1{1+C_*e^{-\eta T}}
+ \le p_*\|(G_{\delta,\nu}+p_*I)^{-1}\|_{\rm op}\le1.
+ \tag{95.3}
+$$
+Moreover, for all sufficiently large $T$, with $c=a/(2304R^9)$,
+$$
+ \operatorname{Tr}Q_{\delta,\nu}\ge c,\qquad
+ \operatorname{cond}_2(G_{\delta,\nu})
+ \ge\frac{c\,e^{\gamma T}}{C_*m_\delta}
+ =e^{\gamma T-O(\log(T+1))}.
+ \tag{95.4}
+$$
+
+*Proof.* We first prove rank using legal paths, including the interaction between the two null orientations. For a directed count vector let $\operatorname{div}$ mean incoming minus outgoing counts, with loops contributing zero, and put $\beta=e_i-e_j$. The parity constraint makes
+$$
+ b=(\beta-\operatorname{div}\epsilon)/2\in\mathbb Z^3,
+ \qquad \sum_v b_v=0,\qquad b_v\in\{-1,0,1\}.
+$$
+Indeed a nonendpoint has even divergence in $\{-2,0,2\}$; a distinct endpoint has odd divergence in $\{-1,1\}$. For closed endpoints all divergences are even. Hence $b$ is zero or has one positive and one negative component. Correct it by at most one directed edge from the negative vertex to the positive vertex. Add the four edges of the bidirectional star centered at vertex zero, once each, to obtain a nonnegative integer vector $m^{\rm b}$ with
+$$
+ 4\le|m^{\rm b}|\le5,\quad
+ n^{\rm b}=\epsilon+2m^{\rm b},\quad
+ \operatorname{div}n^{\rm b}=\beta,\quad |n^{\rm b}|\le19.
+$$
+The support is strongly connected, so the directed Euler-trail criterion realizes these counts from $j$ to $i$. Adding doubled loops or doubled directed triangles preserves the endpoints, connectivity and mask. In particular every mask is realized at length $T\ge32$ by filling with doubled loops.
+
+Set $D=d-|m^{\rm b}|$ and $F_\sigma=\prod_e q_{\delta,\sigma,e}^{m^{\rm b}_e}>0$ on the real circle. Dividing the corresponding rows of (95.1) by their nonzero multiplicity constants gives all rows
+$$
+ F_\sigma\prod_{v=0}^2 d_v^{s_v},\qquad
+ d_v=q_{\delta,\sigma,vv},\qquad \sum_v s_v=D.
+$$
+With $\omega=e^{2\pi i/3}$ the exact chart of §94 gives
+$$
+ \sum_v d_v=1+2r,\qquad
+ \sum_v\omega^vd_v=\frac{(1+\delta)r}{2}e^{i\theta},\qquad
+ \sum_v\omega^{-v}d_v=\frac{(1+\delta)r}{2}e^{-i\theta}.
+ \tag{95.5}
+$$
+Consequently every Laurent polynomial of degree at most $s$ is a homogeneous degree-$s$ polynomial in the diagonals, padding lower degrees by $\sum_vd_v/(1+2r)=1$. The coefficients may be complex; no bound on their sizes is needed.
+
+For the null, let $C_+,C_-$ be the two directed triangle products. The original circulation identity (61.4), with the cycle names chosen consistently, is
+$$
+ C_+-C_-=\sigma\Delta_0,\qquad
+ \Delta_0=\frac{r(1-r)^2}{3\sqrt3}\ne0.
+$$
+A doubled triangle uses three units of $m$, hence six physical edges. Combining its rows with the loop rows therefore spans
+$$
+ F_\sigma(P_{\rm even}+\sigma P_{\rm odd})
+ \quad\text{for arbitrary }\deg P_{\rm even},\deg P_{\rm odd}\le D-3.
+ \tag{95.6}
+$$
+The even term is padded to diagonal degree $D$, while the odd term uses the cubic circulation difference and diagonal degree $D-3$. Both have exactly the original length $T$ and mask $\epsilon$. For the merged alternative the loop rows alone span $F P$ for $\deg P\le D$.
+
+For $T\ge32$,
+$$
+ D\ge(T-19)/2\ge\lceil T/9000\rceil+3,
+ \qquad D\le d-4.
+$$
+The second inequality in the first chain follows from $\lceil T/9000\rceil+3\le T/9000+4$ and $(1/2-1/9000)T\ge27/2$. Thus all central indices belong to the surviving interval $[-d+2,d-2]$.
+
+Suppose $W_{\delta,\nu}x=0$, and put $X_\sigma(\theta)=\sum_{|k|\le n_\delta}x_{\sigma,k}e^{-ik\theta}$. After removing the common nonzero row factors, the synthesis equation pairs $X_\sigma$ with each legal row, summing with $\sqrt{w_{\delta,\sigma}}$. In the alternative choose $P=\overline X$. In the null, (95.6) permits the separate prescriptions $P_\sigma=\sqrt{w_{0,\sigma}}\,\overline{X_\sigma}$, by taking their half-sum and half-difference. In either case the resulting identity is
+$$
+ \sum_\sigma w_{\delta,\sigma}
+       \int_0^{2\pi}F_\sigma(\theta)|X_\sigma(\theta)|^2
+                                     \frac{d\theta}{2\pi}=0.
+$$
+Strict positivity of $F_\sigma$ and of the original weights gives $x=0$. This proves positive definiteness for the combined null Gram, not merely for its two orientation principal blocks.
+
+Next use the shifted Parseval estimate in the proof of Lemma 93.1. With $b_\delta=1+\delta$, $a_Y=a-rb_\delta(\cosh Y-1)>0$ and $g_\delta(Y)=r^2b_\delta^2\sinh^2Y/(4a_Y)$, it states, before any column deletion,
+$$
+ \sum_{z,\epsilon,\sigma,k}\alpha_\epsilon w_{\delta,\sigma}
+       \|a_{\delta,\sigma,z,\epsilon,k}\|^2e^{2kY}
+ \le(a/a_Y)^9(1+g_\delta(Y))^T.
+ \tag{95.7}
+$$
+This estimate retains $3^{-1}$ and the legal multiplicities: the complex-shift transfer $|q(\theta+iY)|$ has column sums at most $1+g_\delta(Y)$, and restoring the parity factors costs at most $(a/a_Y)^9$. Summing genuine paths and applying Parseval, with the appropriate sign of the shift, proves (95.7).
+
+Take $Y=4/[5(1+\delta)]$. The rational bounds of Theorem 93.2 give
+$$
+ a_Y\ge597/625,\quad a/a_Y\le200/199,\quad
+ g_\delta(Y)\le\frac{81r^2}{400(597/625)},\quad
+ 2n_\delta Y\ge T/11250.
+$$
+Since $1/11250-81r^2/[400(597/625)]=\gamma$, each individual diagonal entry of $G_{\delta,\nu}$ at $(\sigma,n_\delta)$ is at most $C_*e^{-\gamma T}$. There is no factor two: we select one signed coefficient in (95.7). Rayleigh's principle and the proved positive definiteness give (95.2). The equality of positive spectra follows from $W^*W$ and $WW^*$. Lemma 89.1 supplies the bound on the actual $E$ using a genuine same-frame pair. Dividing by $p_*$ and using the reciprocal smallest eigenvalue proves (95.3).
+
+Finally Proposition 90.2 with $M=N$, $B=1$ and $\rho(M)=1$ gives, for the actual Haar parity substate,
+$$
+ \operatorname{Tr}A^\Pi_{\delta,\nu}
+ \ge a/576-(R/3)\kappa^{T-3},\qquad \kappa=(125/128)^{1/4}<1,
+$$
+because $(M^T)_{ij}\ge a/3$ and the stationary endpoint mass is $(M^T)_{ij}/3$. The full-degree sandwich is $S_{\delta,\nu}\preceq A^\Pi_{\delta,\nu}\preceq R^9S_{\delta,\nu}$. Sections 92–93 bound $\operatorname{Tr}(S_{\delta,\nu}-Q_{\delta,\nu})$ by $\tau_{92}+2\tau_*\to0$. Eventually the parity trace is at least $a/1152$ and this deletion is at most $a/(2304R^9)$, yielding the asserted trace lower bound. Since $\lambda_{\max}(G)\ge\operatorname{Tr}(G)/m_\delta$, (95.2) gives (95.4). $\square$
+
+**Corollary 95.2 (Positive eigenvalues before parity measurement).** Let $A_{\delta,z}=U_{\delta,z}U_{\delta,z}^*$ be the original, unpinched Haar endpoint substate for the same one-block supply, with its original stationary and orientation masses. Order eigenvalues decreasingly. Put
+$$
+ \begin{gathered}
+ N_\delta=\lceil(1+\delta)T/4000\rceil,\quad
+ r_\delta=c_\delta(2N_\delta+1),\quad c_0=2,\ c_1=1,\\
+ y_\delta=\frac{48}{125(1+\delta)},\quad
+ C^{\rm phys}_\delta=\frac2{1-e^{-4y_\delta}},\quad
+ g_{\rm phys}=\frac3{15625}>3C_E\ge3E.
+ \end{gathered}
+$$
+There are finite constants $C_\delta$ such that, for $T\ge32$ and every original endpoint pair,
+$$
+ e^{-C_\delta(N_\delta+2+\log(T+1))}
+ \le\lambda_{r_\delta+1}(A_{\delta,z})
+ \le C^{\rm phys}_\delta e^{-g_{\rm phys}T}.
+ \tag{95.8}
+$$
+In particular these are genuinely positive eigenvalues exponentially below $p_*$. The index $r_\delta+1$ identifies these eigenvalues in the decreasing order.
+
+*Proof.* Let $P_N$ project in the original Haar label space onto degree at most $N=N_\delta$, on both null components or the single alternative component. Haar orthogonality and Lemma 89.1 give the exact positive decomposition
+$$
+ A_{\delta,z}=U_{\delta,z}P_NU_{\delta,z}^*
+              +U_{\delta,z}(I-P_N)U_{\delta,z}^*,
+$$
+whose first term has rank at most $r_\delta$ and whose second has trace at most $C^{\rm phys}_\delta e^{-g_{\rm phys}T}$. The global tail bound also bounds each endpoint term. Min-max proves the upper inequality in (95.8).
+
+Apply Theorem 87.1 to this same $U_{\delta,z}$ at degree $N_\delta+1$. Its Fourier space has dimension $c_\delta(2N_\delta+3)>r_\delta$. The length hypotheses hold: $T\ge11$ and, since $N_\delta\le T/2000+1$, $5(N_\delta+1)+15\le T/400+25\le T$ for $T\ge32$. Its quadratic lower bound and min-max give the lower inequality, including strict positivity. The gap $g_{\rm phys}-3C_E=1924713/48598765625>0$ proves the ridge comparison. Both estimates use the original unpinched synthesis. $\square$
+
+**Precise limitation and the remaining joint question.** Theorem 95.1 disproves a uniform bound $\lambda_{\min}(G_{\delta,\nu})\ge e^{-ET-o(T)}$ on the retained central class spaces, even for the allowed sequence $B=1$. It also disproves subexponential unregularized inverse norms. Equation (95.3) says exactly
+$$
+ \|(G_{\delta,\nu}+p_*I)^{-1}\|_{\rm op}
+       =p_*^{-1}(1+o(1)),
+$$
+uniformly over the stated sectors: even an improvement of the elementary $p_*^{-1}$ norm bound by a factor tending to infinity is impossible. The retained degrees are proportional to $T$, where the constant in §87 permits an extensive exponential loss.
+
+The exact cross block still is
+$$
+ H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}
+   =-(G_{0,\nu}+tI)^{-1}D_\nu[(G_\nu+tI)^{-1}]_{11},
+ \qquad
+ G_\nu=\begin{pmatrix}G_{0,\nu}&D_\nu\\D_\nu^*&G_{1,\nu}\end{pmatrix}.
+$$
+Estimating this cross block requires control of the cross source $D_\nu$ on small-eigenvalue directions and the lower-right block of the full joint resolvent.
+
+Thus for $h=1$, on each specified legal $B=o(T)$ sequence, the §94 target remains
+$$
+ \begin{gathered}
+ \Xi_T(M_T)=\sum_\nu\sum_{j=1}^{M_T}t_j^3\|H_\nu(t_j)\|_{\rm F}^2
+                  \le e^{-ET+o(T)},\qquad t_j=2^{-j},\\
+ \bar d_T=192\cdot9^B(T+1),\qquad
+ M_T=\max\left\{1,\left\lceil\frac{ET+\log\bar d_T}{\log2}\right\rceil\right\}.
+ \end{gathered}
+$$
+By Corollary 94.5 this is equivalent to the rate-$E$ upper bounds for $K_{p_*}(Q_0,Q_1)$, $K(Q_0,Q_1)$ and the original Haar ridge $K_{H,p_*}$. The rate of this joint expression remains open, including the one-block supply at $h=1$.
+
+## 追加锚（本行以下为增补区）

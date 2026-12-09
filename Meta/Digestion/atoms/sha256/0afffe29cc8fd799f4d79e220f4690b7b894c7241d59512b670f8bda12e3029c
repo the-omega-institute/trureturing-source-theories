@@ -1,0 +1,55 @@
+**Corollary 95.2 (Positive eigenvalues before parity measurement).** Let $A_{\delta,z}=U_{\delta,z}U_{\delta,z}^*$ be the original, unpinched Haar endpoint substate for the same one-block supply, with its original stationary and orientation masses. Order eigenvalues decreasingly. Put
+$$
+ \begin{gathered}
+ N_\delta=\lceil(1+\delta)T/4000\rceil,\quad
+ r_\delta=c_\delta(2N_\delta+1),\quad c_0=2,\ c_1=1,\\
+ y_\delta=\frac{48}{125(1+\delta)},\quad
+ C^{\rm phys}_\delta=\frac2{1-e^{-4y_\delta}},\quad
+ g_{\rm phys}=\frac3{15625}>3C_E\ge3E.
+ \end{gathered}
+$$
+There are finite constants $C_\delta$ such that, for $T\ge32$ and every original endpoint pair,
+$$
+ e^{-C_\delta(N_\delta+2+\log(T+1))}
+ \le\lambda_{r_\delta+1}(A_{\delta,z})
+ \le C^{\rm phys}_\delta e^{-g_{\rm phys}T}.
+ \tag{95.8}
+$$
+In particular these are genuinely positive eigenvalues exponentially below $p_*$. The index $r_\delta+1$ identifies these eigenvalues in the decreasing order.
+
+*Proof.* Let $P_N$ project in the original Haar label space onto degree at most $N=N_\delta$, on both null components or the single alternative component. Haar orthogonality and Lemma 89.1 give the exact positive decomposition
+$$
+ A_{\delta,z}=U_{\delta,z}P_NU_{\delta,z}^*
+              +U_{\delta,z}(I-P_N)U_{\delta,z}^*,
+$$
+whose first term has rank at most $r_\delta$ and whose second has trace at most $C^{\rm phys}_\delta e^{-g_{\rm phys}T}$. The global tail bound also bounds each endpoint term. Min-max proves the upper inequality in (95.8).
+
+Apply Theorem 87.1 to this same $U_{\delta,z}$ at degree $N_\delta+1$. Its Fourier space has dimension $c_\delta(2N_\delta+3)>r_\delta$. The length hypotheses hold: $T\ge11$ and, since $N_\delta\le T/2000+1$, $5(N_\delta+1)+15\le T/400+25\le T$ for $T\ge32$. Its quadratic lower bound and min-max give the lower inequality, including strict positivity. The gap $g_{\rm phys}-3C_E=1924713/48598765625>0$ proves the ridge comparison. Both estimates use the original unpinched synthesis. $\square$
+
+**Precise limitation and the remaining joint question.** Theorem 95.1 disproves a uniform bound $\lambda_{\min}(G_{\delta,\nu})\ge e^{-ET-o(T)}$ on the retained central class spaces, even for the allowed sequence $B=1$. It also disproves subexponential unregularized inverse norms. Equation (95.3) says exactly
+$$
+ \|(G_{\delta,\nu}+p_*I)^{-1}\|_{\rm op}
+       =p_*^{-1}(1+o(1)),
+$$
+uniformly over the stated sectors: even an improvement of the elementary $p_*^{-1}$ norm bound by a factor tending to infinity is impossible. The retained degrees are proportional to $T$, where the constant in §87 permits an extensive exponential loss.
+
+The exact cross block still is
+$$
+ H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}
+   =-(G_{0,\nu}+tI)^{-1}D_\nu[(G_\nu+tI)^{-1}]_{11},
+ \qquad
+ G_\nu=\begin{pmatrix}G_{0,\nu}&D_\nu\\D_\nu^*&G_{1,\nu}\end{pmatrix}.
+$$
+Estimating this cross block requires control of the cross source $D_\nu$ on small-eigenvalue directions and the lower-right block of the full joint resolvent.
+
+Thus for $h=1$, on each specified legal $B=o(T)$ sequence, the §94 target remains
+$$
+ \begin{gathered}
+ \Xi_T(M_T)=\sum_\nu\sum_{j=1}^{M_T}t_j^3\|H_\nu(t_j)\|_{\rm F}^2
+                  \le e^{-ET+o(T)},\qquad t_j=2^{-j},\\
+ \bar d_T=192\cdot9^B(T+1),\qquad
+ M_T=\max\left\{1,\left\lceil\frac{ET+\log\bar d_T}{\log2}\right\rceil\right\}.
+ \end{gathered}
+$$
+By Corollary 94.5 this is equivalent to the rate-$E$ upper bounds for $K_{p_*}(Q_0,Q_1)$, $K(Q_0,Q_1)$ and the original Haar ridge $K_{H,p_*}$. The rate of this joint expression remains open, including the one-block supply at $h=1$.
+

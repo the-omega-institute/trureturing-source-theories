@@ -1,0 +1,25 @@
+## 95. Full-rank central covariances below the physical ridge
+
+This section develops the 10 December 2026 note *Central MPS covariances are full rank but have positive eigenvalues below the physical ridge*, independently checked against base §1, (61.4), and Continuation I §§87, 89–94 at Theory pin `40c890084f4f2ef06300df433d8934bde7a7361e`. It concerns the original positive-real experiment. The conclusion limits single-class coercivity; the joint rate question of §94 remains open.
+
+Fix $h=1$, $r=1/75$, $a=24/25$, $R=79/72$, and $E=E_{\rm pair}(1)>0$. Take one true block of length $T$. For its original ordered endpoints $z=(i,j)$, with transition convention $j\to i$, retain every mask
+$$
+ \epsilon\in\mathcal E_z(T)
+ =\{\epsilon\in\mathbb F_2^9:\partial\epsilon=e_i+e_j,
+                                  \ |\epsilon|\equiv T\pmod2\}.
+$$
+There are 64 such masks. Use precisely Definition 94.1: $q_{\delta,\sigma,e}$ is its actual transition polynomial, $\delta\in\{0,1\}$, $n=2m+\epsilon$, $d=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$, and
+$$
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]
+ =3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}
+ =\sum_{k=-d}^d a_{\delta,\sigma,z,\epsilon,k}[n]e^{ik\theta}.
+ \tag{95.1}
+$$
+The null retains both orientations with $w_{0,\sigma}=1/2$; the alternative has one merged circle of mass one. Their physical ranges are not made orthogonal. Write $\nu=(z,\epsilon)$ and
+$$
+ n_0=\lceil T/18000\rceil,\qquad n_1=\lceil T/9000\rceil,
+ \qquad G_{\delta,\nu}=W_{\delta,\nu}^*W_{\delta,\nu},
+ \qquad Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*.
+$$
+Here $W$ has the original columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}\,a_{\delta,\sigma,z,\epsilon,k}$, restricted both by $|k|\le n_\delta$ and by the §92 deletion.
+
