@@ -1,0 +1,7 @@
+## 66. Ground exchange for arbitrary known cable lengths
+
+Fix a finite simple connected labelled bipartite graph with a positive conductance $c_e$ and length $L_e$ on each actual edge. Keep the common $\tau>0$ and fixed positive vertex capacities $m_i$ of §65. The heat capacity density along edge $e$ is $\tau c_e$. Define the normalized incident conductance at each represented length by
+$$
+ r_i(L)=\frac1{m_i}\sum_{\substack{e\ni i\\L_e=L}}c_e .
+$$
+

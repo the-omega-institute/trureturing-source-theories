@@ -1,0 +1,28 @@
+**Theorem 66.1 (Exact classification at fixed geometry and conductance).**
+Two nonnegative ground profiles give identical complete calibrated cross impedance at positive shifts if and only if they agree, or the following conditions hold. For every length $L$, $r_i(L)$ is independent of the vertex. The normalized ground levels of the first profile are distinct constants $a,b$ on the two parts, and the second profile exchanges those constants. On every exchange fibre, a calibrated self-response at any fixed vertex and positive shift separates the profiles.
+
+**Proof.**
+With $z=\sqrt{\tau s}$, exact interval elimination and capacity normalization give the matrix
+$$
+ H(s)=\begin{pmatrix}A(s)&-W(s)\\-W(s)^{\mathsf T}&B(s)\end{pmatrix}.
+$$
+Its diagonal entry at $i$ is $s+g_i/m_i+\sum_L r_i(L)z\coth(zL)$. On each cross edge $ij$ the entry of $W$ is $c_{ij}z\operatorname{csch}(zL_{ij})/\sqrt{m_im_j}$. The normalized port resolvent is $H(s)^{-1}$.
+
+Let a minimum spanning tree use the physical lengths. Every tree edge is strictly shorter than any distinct path connecting its endpoints. Indeed removing the edge gives a cut and every other edge crossing that cut has length at least that of the removed edge by minimality. A distinct simple path has such a crossing and at least one further edge of positive length. Any non-direct walk between those endpoints either contains a distinct simple path or contains a detour from the direct edge. Consequently every non-direct walk is longer than the direct edge by at least a positive number depending on that edge and the finite graph.
+
+For the endpoints of a spanning-tree edge, the Neumann series of the inverse has leading cross term $W_{ij}/(A_iB_j)$, where $A_i,B_j$ are the diagonal entries. The remaining cross walks have at least three steps and their sum is $O(s^{-5/2}e^{-z(L_{ij}+\epsilon_{ij})})$ for some $\epsilon_{ij}>0$. Each step brings a factor bounded by a constant times $s^{-1/2}$ after one diagonal inverse, and its exponential factor is the heat attenuation for that edge. A geometric sum over the finitely branching graph proves the stated bound. Since the two profiles have the same $W$, equality of the cross entries implies $A_i'B_j'-A_iB_j=o(1)$ on every tree edge after division by the nonzero leading edge weight and clearing denominators. Each diagonal is $s+O(\sqrt s)$, so division by $s$ gives $v_i+v_j=0$ for the changes $v_i$ in normalized grounds. The tree is connected, hence the changes are a common $\delta$ on the first part and $-\delta$ on the second.
+
+For nonzero $\delta$ put $J=\operatorname{diag}(I,-I)$ and $K=JH$. The shifted matrix is $JH'=K+\delta I$ and
+$$
+ (K^{-1}-(K+\delta I)^{-1})^{-1}=\delta^{-1}(K^2+\delta K).
+$$
+Both normalized impedances are symmetric, so equality of one cross block of $H^{-1},H'^{-1}$ gives equality of both. Since $K^{-1}=H^{-1}J$, the equality is equivalent to block diagonality of the left side of the displayed identity. The off-diagonal blocks of $K^2+\delta K$ are $-AW+WB-\delta W$ and its negative transpose. Thus at every positive shift and for every edge the equality is exactly $B_j-A_i=\delta$ once the opposite shifts are known.
+
+The difference of the diagonal entries on an edge has the form
+$$
+ \sum_L(r_j(L)-r_i(L))z\coth(zL)+g_j/m_j-g_i/m_i .
+$$
+Dividing its equality to $\delta$ by $z$ at infinity first shows the sum of the length coefficients is zero. Letting $z$ tend to infinity then shows the constant ground difference is $\delta$. If some length coefficient remains nonzero, take the smallest such $L$. Subtracting the common value one of $\coth(zL)$ and multiplying by $e^{2zL}$ forces twice that coefficient to vanish. The other terms vanish because their lengths are larger. Thus all length coefficients agree across every edge, and the normalized grounds are constant on each part with the indicated exchange. Conversely, these conditions give $B_j-A_i=\delta$ on every edge at every shift. The same block identity proves cross equality. The diagonal shifts are now $h(s)+a$ and $h(s)+b$ for a common scalar $h(s)$, so the positive self-block difference of §65 applies. $\square$
+
+For instance, give the three perfect matchings of $K_{3,3}$ lengths $1,4/3,5/3$ with unit vertex capacities and conductances. Each vertex has normalized incident conductance one at each of those lengths. Distinct partwise positive grounds therefore give two physical systems with exactly identical complete cross data. The result uses the known distributed cable geometry and conductance. Section 65 separately recovers conductance from the data in its equal-length setting.
+
