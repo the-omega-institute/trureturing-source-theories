@@ -3617,3 +3617,51 @@ Dividing its equality to $\delta$ by $z$ at infinity first shows the sum of the 
 For instance, give the three perfect matchings of $K_{3,3}$ lengths $1,4/3,5/3$ with unit vertex capacities and conductances. Each vertex has normalized incident conductance one at each of those lengths. Distinct partwise positive grounds therefore give two physical systems with exactly identical complete cross data. The result uses the known distributed cable geometry and conductance. Section 65 separately recovers conductance from the data in its equal-length setting.
 
 ## 追加锚（本行以下为增补区）
+
+## 67. Recovering distributed cross cables with unknown thermal lengths
+
+Let every vertex of a finite connected labelled bipartite multigraph belong to a measured part, denoted $\mathsf P$ or $\mathsf Q$. The vertex heat capacities $m_i>0$ and absolute port calibrations are given. On an edge $e$ of positive physical length $L_e$, take positive constant conductivity $\kappa_e$ and heat capacity density $\mu_e$. Set
+$$
+ a_e=\sqrt{\kappa_e\mu_e},\qquad b_e=L_e\sqrt{\mu_e/\kappa_e}.
+$$
+Here $a_e$ is thermal effusivity in the one-dimensional cable model and $b_e$ is thermal length. At each endpoint pair, combine parallel edges of equal thermal length by summing their effusivities. Write $a_{ij}(b)$ for the resulting sum at length $b$, with value zero when absent, and $u_i=g_i/m_i$ for the normalized nonnegative Robin ground.
+
+**Theorem 67.1 (Full calibrated cross identification and exact ambiguity).**
+The complete calibrated cross impedance at positive shifts determines all the nonzero aggregate coefficients $a_{ij}(b)$ and their lengths, including the support on named endpoint pairs. At fixed aggregate data the only nontrivial ground ambiguity is exchange of two distinct constant levels of $u_i$ between the parts, and it occurs precisely when
+$$
+ r_i(b)=m_i^{-1}\sum_{j}a_{ij}(b)
+$$
+is independent of the vertex for every represented thermal length $b$. A single calibrated self-response at any fixed vertex and any fixed positive shift separates the two grounds. In the simple graph with a known common ratio $\mu_e/\kappa_e$, the cross data recover both physical length and conductivity on each edge. Parallel cables of the same thermal length are determined up to their positive effusivity splitting.
+
+**Proof.**
+The form and bounded vertex injection maps of §65 apply with these edge densities and lengths. Put $z=\sqrt{s}$ and normalize the vertex impedance by multiplication by $M^{1/2}$ on both sides. The section equation $\kappa_e u''=s\mu_e u$ yields the exact normalized inverse-impedance matrix $H(z)$ with diagonal
+$$
+ z^2+u_i+z\sum_b r_i(b)\coth(bz)
+$$
+and off-diagonal, on the cross part,
+$$
+ -\frac{z}{\sqrt{m_i m_j}}\sum_b a_{ij}(b)\operatorname{csch}(bz).
+$$
+These coefficients follow from the actual interval conormal map, so the positive-shift matrices are positive definite even when all grounds vanish.
+
+To compare two systems, take the finite union of their represented lengths and introduce one variable $x_b$ for each. Use $t=1/z$ and the rational forms $\coth(bz)=(1+x_b^2)/(1-x_b^2)$ and $\operatorname{csch}(bz)=2x_b/(1-x_b^2)$. Dividing $H$ by $z^2$ gives $I+tD(x)+t^2U$ with $D(x)$ analytic near the origin and $U=\operatorname{diag}(u_i)$. Thus $z^2H^{-1}$ is the evaluation at $t=1/z$, $x_b=e^{-bz}$ of a matrix analytic in $(t,x)$ near the origin. In the cross entries its coefficient of $t$ is
+$$
+ -D_{ij}(x)=\frac{2}{\sqrt{m_i m_j}}\sum_b
+                           \frac{a_{ij}(b)x_b}{1-x_b^2}.
+$$
+
+For an analytic germ $F(t,x)=\sum_{\boldsymbol n} F_{\boldsymbol n}(t)x^{\boldsymbol n}$, group its Taylor terms by the scale $L=\sum_b n_b b$. That scale set is locally finite because every $b>0$ and only finitely many appear. The grouped analytic coefficient $F_L(t)$ is a finite sum. Choose a fixed $z_0$ sufficiently large that the absolute sums from a common polydisc bound converge at $x_b=e^{-bz_0}$, uniformly for small $t$. If the evaluated germ vanishes for all sufficiently large $z$ and some $F_L$ is nonzero, take the least such $L$. The sum of terms at larger scales after multiplying by $e^{Lz}$ is exponentially small in $z$ by the gap to the next scale and the absolutely convergent bound at $z_0$. But the nonzero analytic $F_L(1/z)$ has polynomial leading order in $1/z$. This contradiction proves equality of all grouped coefficients. Incommensurate lengths and coincident sums both satisfy this argument.
+
+Apply this comparison to the difference of the observed cross entries. The coefficient of $t$ at scale $L$ is the sum of the direct endpoint coefficients at lengths $b$ whose positive odd multiple is $L$. If at a fixed pair some aggregate differs between the two systems, take the smallest length with that property. At its scale, the direct term is nonzero and every shorter contribution already cancels. Hence equality is impossible. This also accounts for direct edges longer than a multi-edge path between the same endpoints.
+
+After recovering the aggregate data, consider the graph whose edge length at each supported pair is the smallest recovered $b$ there. Every edge of a minimum spanning tree is strictly shorter than any distinct simple path between its endpoints. Thus in each of those cross entries the non-direct terms of the Neumann series are exponentially smaller than the direct term, by the same walk estimate as in §66. The two diagonal denominators therefore have products agreeing up to an exponentially small error for those entries. Dividing their differences by $z^2$ gives $v_i+v_j=0$ on the tree, where $v_i=u_i'-u_i$. Connectedness gives uniform opposite shifts on the two parts. The exact block-inverse identity of §66 then says that a nonzero opposite shift $\delta$ preserves the cross block at a given $z$ exactly when the two neighboring diagonal entries differ by $\delta$ at every edge. The functions $z\coth(bz)$ and the constant function are linearly independent on $z>0$. As in §66, separate their leading polynomial term, then use the smallest nonzero exponential scale in $\coth(bz)-1$. This gives the stated lengthwise balance and ground exchange. The converse and the single self-response follow by the Schur formula in §65. Finally, the source interval matrices depend on $a_e,b_e$ only, so equal-length splittings really are invisible. $\square$
+
+**Corollary 67.2 (Known observation leads at degree-one ports).**
+Attach one known positive cable to each core vertex, terminating in an individually named boundary port. If the core capacities and the lead thermal data are given, the complete cross Dirichlet-to-Neumann data between opposite sets of tips determine the same unknown core aggregate cables. For the ground classification, use the incident coefficients above with the known lead's effusivity and thermal length added on its core vertex.
+
+**Proof.**
+The physical Schur complement over core vertices has off-diagonal tip block equal to the negative of the loaded core cross impedance multiplied on both sides by known diagonal conormal couplings. Each coupling is positive in absolute value at every positive shift. Tip grounds and tip storage contribute diagonal terms only. Thus one reads the loaded core cross block exactly, with the core diagonal load $a_{\rm lead} z\coth(b_{\rm lead}z)$ added before normalization at each vertex. This additive term fits the same analytic expansion. The direct cross coefficient and the ground-shift argument are unchanged, while the independence argument reads the total lengthwise diagonal coefficients. The same Schur inverse shows that a single tip self-response breaks any remaining exchange. $\square$
+
+The reconstruction concerns the physical metric-graph cable model. Smooth-manifold disjoint-boundary inverse problems have separate geometry and observation hypotheses. [Daudé–Kamran–Nicoleau](https://arxiv.org/abs/1701.09056v2) · [Daudé–Enciso–Helffer–Kamran–Nicoleau](https://arxiv.org/abs/2606.29233v2)
+
+## 追加锚（本行以下为增补区）
