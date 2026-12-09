@@ -1,0 +1,33 @@
+**Theorem 1083.1 (Sharp logarithmic decay).** Use Theorem 1082.1 with the fixed source $A=|1\rangle\langle1|$ and fixed finite $\beta>0$. Along any joint limit $\varepsilon,s\downarrow0$,
+$$
+ \Delta=\tfrac12 s\beta^2g^2\log(1/g)(1+o(1)),\qquad
+ \sup_{\mathbb E z=m}\frac{e_C^2}{\Delta}
+   =\frac{2+o(1)}{\log(1/g)} .
+$$
+The same supremum holds for the actual controlled-unitary model, including arbitrary coherent environments. Equal weights on the phases $m\pm i\sqrt{s}$ attain the asymptotic coefficient.
+
+*Proof.* The loss integral in Theorem 1082.1 now has $u_a=0$ and $z_a=-1$. Put $R=R_v(\mathbf b)$ and $z_b=-\sqrt{1-(1+\beta^2)g^2}$ for small $g$. Its integrand is
+$$
+ G(v)=\frac{\beta^2g^2}{2}\left[
+ \frac{1+z_b/R^2}{1-R^2}-\frac{z_b h(R)}{R^2}\right].
+$$
+Here $1-R^2=g^2[1+(1-v)\beta^2]$ and $1+z_b/R^2=O_\beta(g^2)$. Uniformly on $v\in[1-s,1]$ the first term in brackets is bounded and the second is $\log(1/g)+O_\beta(1)$. Integrating gives the stated loss for all paths.
+
+The canceled $K_{\varepsilon,z}$ of Theorem 1082.1 is smooth in $(\varepsilon,m,\operatorname{Re}z,\operatorname{Im}z)$. For this $A$, $\Phi_m(A)=A$. Write $R_{\varepsilon,m,z}=A-K_{\varepsilon,z}A K_{\varepsilon,z}^*$. At $\varepsilon=0$ the second column of $K_{0,z}$ is $(0,\bar z)^{\mathsf T}$, so $R_{0,m,z}=0$ on the unit circle. Consequently the extended smooth difference $R_{\varepsilon,m,z}-R_{0,m,z}$ agrees with $R_{\varepsilon,m,z}$ on physical phases and has derivatives in $(m,\operatorname{Re}z,\operatorname{Im}z)$ of order $O_\beta(\varepsilon)$ on the compact phase disk near $m=1$. This follows by integrating the bounded mixed derivatives in $\varepsilon$. The difference vanishes at $m=1,z=1$. Taylor expansion in real coordinates gives
+$$
+ R_{\varepsilon,m,z}=y H_\varepsilon+
+ O_\beta\bigl(\varepsilon(s+1-x+y^2)\bigr),\qquad z=x+iy,
+$$
+where the $y$-derivative of $R_{0,1,z}$ at $z=1$ is zero.
+
+At $m=1$, let $D=\operatorname{diag}(0,1)$ and $M=\sqrt{B_\varepsilon}$. Differentiating $K_{\varepsilon,z}=M\operatorname{diag}(1,\bar z)M^{-1}$ gives $-iMDM^{-1}$. Since $M$ is real symmetric, $H_\varepsilon$ has zero diagonal and off-diagonal modulus $M_{01}(M^{-1})_{11}$. The two-by-two square-root formula thus gives
+$$
+ \|H_\varepsilon\|_1=2 M_{01}M_{00}/\det M
+   =\beta g\,\frac{1+\varepsilon}{1+g}.
+$$
+Taking expected trace norms in the expansion gives
+$e_C=\|H_\varepsilon\|_1 \mathbb E|y|+O_\beta(\varepsilon s)$.
+As $\varepsilon/g\to (1+\beta^2)/2$, the error is $o(g\sqrt{s})$. Cauchy–Schwarz and the fair phases give the sharp coefficient in the squared residual. Apply the decoder of Theorem 1076.1 and the diagonal-environment attainment to recover the same supremum for the whole controlled-unitary model. $\square$
+
+Together with Theorem 1082.1 this decides every fixed source at finite fixed tilt in the simultaneous limit. At $\beta=0$ and diagonal $A$ the loss and residual vanish at every parameter. The normalized behavior for a moving near-pole source still requires estimates uniform in its population and coherence.
+
