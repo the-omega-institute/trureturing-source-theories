@@ -1,0 +1,8 @@
+**Lemma 70.3 (One-length edge products).** If all cables have one thermal length and $x=e^{-bz}$, put $p_i(t)=1+r_it+u_it^2$. For every actual edge,
+
+$$
+ [x]F_{ij}(t,x)=\frac{2tw_{ij}}{p_i(t)p_j(t)}.
+$$
+
+Proof. At $x=0$ the matrix $B$ is diagonal with entries $m_ip_i$; its first $x$ derivative has cross entry $-2tm_i m_jw_{ij}$ and zero diagonal. Differentiating the inverse gives the formula. Thus the full curves extract the polynomial products $p_ip_j$ exactly, including all their real factor ambiguities; factor allocation alone is not asserted to characterize the full fibre. $\square$
+

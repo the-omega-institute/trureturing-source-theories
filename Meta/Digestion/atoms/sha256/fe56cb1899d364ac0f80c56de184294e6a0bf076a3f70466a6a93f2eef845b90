@@ -1,0 +1,21 @@
+**Theorem 70.1 (Finite polynomial description of the entire physical fibre).** Fix the first-layer data and a physical reference $(m^*,u^*)$. Equality of all cross curves is equivalent to finitely many polynomial equalities in $(m,u)$, together with $m>0,u\ge0$. Equivalently, it suffices that the cross Taylor coefficients $[t^k]\mathcal F(t,z)$ agree as functions of the independent variable $z$ for $0\le k\le N=4n-2$. Arbitrary additive collisions among thermal lengths are allowed.
+
+Proof. The germs $F(t,x)$ are analytic at $(0,0)$ because $B(0,x)=M$ is invertible. Expand first in $x$, grouping monomials by $\lambda=\sum_b\alpha_b b$, and then in $t$. These scales are locally finite. Section 67's least-scale argument shows that equality after $t=1/z,x_b=e^{-bz}$ forces equality of every grouped analytic coefficient, hence of every $[t^k]\mathcal F(t,z)$ for all sufficiently large independent $z$.
+For fixed such $z$, each cross entry has denominator $d(t,z)=\det B(t,e^{-bz})$ of degree at most $2n$, nonzero at $t=0$, and numerator $[\operatorname{adj}B]_{ij}$ of degree at most $2n-2$. Consequently the difference of two entries has numerator of degree at most $4n-2$ over denominator $dd^*$, a Taylor unit. Vanishing through order $N$ forces that numerator to be zero. This proves the stated finite truncation; its index refers to $F=z^2Z$, whose cross block starts at order $t$, not to the raw curve with its additional factor $t^2$.
+Here is an explicit finite polynomial construction. Put $h(x)=\prod_{b\in\mathcal B}(1-x_b^2)$, $\widetilde B=hB$, and, for each $i\in\mathsf P,j\in\mathsf Q$, form
+
+$$
+ Q_{ij}(t,x)=[\operatorname{adj}\widetilde B]_{ij}\det\widetilde B^*-[\operatorname{adj}\widetilde B^*]_{ij}\det\widetilde B
+ =\sum_{k=0}^{N}\sum_\alpha q_{ij,k,\alpha}(m,u)t^kx^\alpha .
+$$
+
+The entries of $\widetilde B$ and every $q$ are polynomials in the physical variables; the displayed operation clears $h^{2n-1}$ from the cross numerator difference. Impose precisely
+
+$$
+ \sum_{\alpha:\,\sum_b\alpha_b b=\lambda}q_{ij,k,\alpha}(m,u)=0
+ \qquad(i\in\mathsf P,j\in\mathsf Q,\ 0\le k\le N,\ \lambda\text{ occurring in }Q_{ij}).
+$$
+
+Necessity follows from the preceding independent-$t$ identity and independence of finitely many distinct exponentials in $z$ (remove the least exponent successively). Conversely these equations give $Q_{ij}(t,e^{-bz})=0$ for every $t,z$. At $t=1/z$, $h>0$ and $B=z^{-2}K$ is positive definite, so all physical cross entries agree. Thus no extraneous physical points were introduced by clearing denominators. $\square$
+For implementation, use polynomial determinants/cofactors, collect by $t$ degree and exact keys $\sum_b\alpha_b b$, and sum coefficients at identical keys before solving over $m>0,u\ge0$. This finite construction requires certified length-collision information for its finite support; numerical rounding is not a certificate. It does not impose coefficientwise equality in independent $x_b$ when their evaluated scales collide.
+

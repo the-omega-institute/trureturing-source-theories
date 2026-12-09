@@ -1,0 +1,4 @@
+**Corollary 70.2 (Full mass rank also eliminates ground exchange).** Let $L$ be the known linear map with rows $m\mapsto r_i(b)+r_j(b)$ for each supported pair $ij$ and represented $b$, as in §69.1. If $L$ has full column rank on all $n$ mass coordinates, the complete cross curves globally determine every mass, aggregate cable, and ground, without a self-readout.
+
+Proof. The second layer determines $Lm$, so full rank determines $m$, hence $a$. By §67.1 a remaining ground exchange would require $r_i(b)=\rho_b$ at every vertex for each $b$. Set $v_i=m_i$ on $\mathsf P$ and $v_i=-m_i$ on $\mathsf Q$. Then $\dot r_i(b)=-r_i(b)$ on $\mathsf P$ and $\dot r_j(b)=r_j(b)$ on $\mathsf Q$, so $(Lv)_{ij,b}=-\rho_b+\rho_b=0$. Since $v\ne0$, this contradicts full column rank. Therefore the grounds also are unique. This is a rank criterion for all masses, not a criterion obtained merely by deleting already known mass columns. $\square$
+

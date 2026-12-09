@@ -1,0 +1,11 @@
+**Corollary 70.5 (Exact self-read separation).** In Theorem 70.4, one self-readout at any specified $j\in\mathsf Q$ and any positive shift determines its own mass within the cross fibre. Exactly $d=\dim\ker\mathcal L$ suitably chosen distinct $\mathsf Q$ vertices suffice to separate the whole fibre. Fewer than $d$ distinct $\mathsf Q$ vertices cannot suffice, even with their full self curves and all self curves on $\mathsf P$.
+
+Proof. The complement $S_\beta$ is common to, and determined by, the cross fibre by the necessity proof. At a physical shift use $t=1/z,x=e^{-bz}$, and set
+
+$$
+ \gamma_j(z)=\frac{\ell}{A_j^2}(V^{\mathsf T}S_\beta^{-1}V)_{jj},\qquad
+ \beta_j=\left[A_j\bigl(z^2Z_{jj}(z)-\gamma_j(z)\bigr)\right]^{-1}.
+$$
+
+Thus readings on a set $J$ separate exactly when the coordinate restriction $v\mapsto(v_j)_{j\in J}$ is injective on $\ker\mathcal L$. A $d$-dimensional subspace has $d$ coordinate functionals forming a dual basis, while fewer leave a nonzero kernel vector. A sufficiently small multiple of that vector preserves positivity at any point of the fibre and leaves all read self curves unchanged. Repetition at an already read vertex supplies no further coordinate. $\square$
+

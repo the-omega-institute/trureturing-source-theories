@@ -1,0 +1,12 @@
+## 70. Finite global cross fibres and non-twin mass ambiguity at one thermal length
+
+Use the physical model of §§67–69. All vertices are labelled, the bipartite support is connected, and $n=|V|\ge2$. The data are the absolutely calibrated physical cross impedances at every $z=\sqrt{s}>0$.
+Write $w_{ij}(b)=a_{ij}(b)/(m_i m_j)$, $r_i(b)=\sum_jw_{ij}(b)m_j$, and $u_i=g_i/m_i$. The first-layer data $w,b$ are known by §69.1; masses $m_i>0$ and normalized grounds $u_i\ge0$ remain physical unknowns, with $a_{ij}(b)=m_i m_jw_{ij}(b)$ and $g_i=m_i u_i$. Any separately known mass is retained as an equality constraint.
+For a comparison take the finite union $\mathcal B$ of represented lengths, padding absent coefficients by zero. Introduce independent variables $t,x_b$, and put
+
+$$
+ c_b(x)=\frac{1+x_b^2}{1-x_b^2},\quad s_b(x)=\frac{2x_b}{1-x_b^2},\quad M=\operatorname{diag}(m_i),\quad U=\operatorname{diag}(u_i),\quad B(t,x)=M+tC(x)+t^2MU,
+$$
+
+where $C_{ii}=m_i\sum_{j,b}m_jw_{ij}(b)c_b$, $C_{ij}=-m_i m_j\sum_bw_{ij}(b)s_b$ across the parts, and other off-diagonal entries are zero. Set $F=B^{-1}$ and, with $t,z$ still independent, $\mathcal F(t,z)=F(t,(e^{-bz})_b)$. Only afterwards is the physical curve obtained as $Z(z)=z^{-2}\mathcal F(1/z,z)$.
+
