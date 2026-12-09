@@ -1,0 +1,48 @@
+**Theorem 1078.3 (Sharp opposite-pure-reference limiting chart).** Fix $0<p<1$, $|c|^2\le p(1-p)$, $\beta\ge0$, and define, for $\varepsilon>0$,
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad
+ B_\varepsilon=\frac1S\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\quad S=1+\beta^2+\varepsilon^2,
+ \qquad\rho=\tfrac12(A\oplus ZAZ),\quad\sigma=\tfrac12(B_\varepsilon\oplus ZB_\varepsilon Z),\quad Z=\operatorname{diag}(1,-1).
+$$
+These are actual fair two-phase states, with marginals $\operatorname{diag}A,\operatorname{diag}B_\varepsilon$ and $\det B_\varepsilon=\varepsilon^2/S^2>0$.
+Put $z=2p-1$ and $C_p(c)=f(\sqrt{z^2+4|c|^2})-f(|z|)$. The limits of the actual loss and squared residual are
+$$
+ \Delta_0=C_p(c)+p\log(1+\beta^2),\qquad
+ E_0=4\left(|c|^2-\frac{2p\beta\operatorname{Re}c}{1+\beta^2}+\frac{p^2\beta^2}{1+\beta^2}\right).
+$$
+For $\Delta_0>0$ their sharp bound, including arbitrary allowed complex $c$ and every finite $\beta$, is
+$$
+ \frac{E_0}{\Delta_0}\le K(p):=4p+\frac2{h(|2p-1|)},\qquad
+ \sup_{p,c,\beta}\frac{E_0}{\Delta_0}=K_*:=\max_{-1\le z\le1}\left(2+2z+\frac{2z}{\operatorname{atanh}z}\right).
+$$
+
+*Proof.* The small eigenvalue of $B_\varepsilon$ is $\varepsilon^2/S^2(1+O(\varepsilon^2))$, while its small marginal entry is $\varepsilon^2/S$.
+Indeed, with $R=\sqrt{1-4\varepsilon^2/S^2}$, $\lambda_\pm=(1\pm R)/2$ and $\Pi_-=(\lambda_+I-B_\varepsilon)/R$, one has
+$$
+ \log B_\varepsilon=(\log\lambda_+)I+\log(\lambda_-/\lambda_+)\Pi_-,\quad
+ (\Pi_-)_{01}=-\frac{\beta\varepsilon}{SR},\quad
+ (\Pi_-)_{11}=1-(\Pi_-)_{00}=O(\beta^2\varepsilon^2).
+$$
+Spectral projectors give $(\log B_\varepsilon)_{01}=O(\beta\varepsilon|\log\varepsilon|)$, $\log Q_{00}-(\log B_\varepsilon)_{00}\to\log(1+\beta^2)$ and $\log Q_{11}-(\log B_\varepsilon)_{11}\to0$.
+Substituting these differences in $\Delta=C_p(c)+\operatorname{Tr}A(\log Q-\log B_\varepsilon)$ proves the limit directly from faithful tuples.
+The square-root identity gives $T_{00}\to p/(1+\beta^2)$, $T_{01}\to p\beta/(1+\beta^2)$, and $\operatorname{Tr}T=1$, proving $E_0$.
+More quantitatively, uniformly on bounded $\beta$, these spectral formulas give $\Delta-\Delta_0=O(\varepsilon^2|\log\varepsilon|+|c|\beta\varepsilon|\log\varepsilon|)$, and the rational return gives $e^2-E_0=O(\varepsilon)$.
+For the upper bound set $x=\beta/\sqrt{1+\beta^2}$ and $H=h(|z|)$. Integration of $f'$ gives $C_p(c)\ge2H|c|^2$, and $\log(1+\beta^2)\ge x^2$. Hence
+$$
+ E_0/4\le(|c|+px)^2\le\left(\frac1{2H}+p\right)(2H|c|^2+px^2)
+ \le\left(\frac1{2H}+p\right)\Delta_0.
+$$
+For sharpness at each fixed $p$, let $\beta\downarrow0$ and $c=-\beta/(2H)$, which is admissible with $A>0$ for small $\beta$. Taylor expansion gives
+$$
+ \Delta_0=\beta^2\left(p+\frac1{2H}\right)+O(\beta^4),\qquad
+ E_0=4\beta^2\left(p+\frac1{2H}\right)^2+O(\beta^4).
+$$
+The faithful physical path $\varepsilon=\beta^4$ has the same leading terms by the explicit error bounds. Thus $K(p)$ is approached by actual faithful states with their actual finite losses.
+For $z>0$, $J(z)=z/\operatorname{atanh}z$ satisfies $J''(z)=2(z-\operatorname{atanh}z)/[(1-z^2)^2\operatorname{atanh}(z)^3]<0$.
+Thus $2+2z+2J(z)$ is strictly concave, with derivative $2$ at $0+$ and derivative tending to $-\infty$ at $1-$. Its unique maximum solves
+$$
+ \operatorname{atanh}(z_*)^2+\operatorname{atanh}(z_*)=\frac{z_*}{1-z_*^2},\qquad
+ z_*=0.81851507927815725887\ldots,\quad K_*=5.05769147617487649477\ldots .
+$$
+For $z\le0$, $J(z)\le1$ gives $K(z)\le4$, so this is the global maximum, with continuous values at $0,\pm1$. This sharpness concerns exactly the specified limiting chart. $\square$
+

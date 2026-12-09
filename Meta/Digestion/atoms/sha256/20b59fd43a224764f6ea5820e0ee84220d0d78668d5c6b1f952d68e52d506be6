@@ -1,0 +1,30 @@
+**Corollary 1078.4 (Certified faithful rational score above five).** In Theorem 1078.3 take $p=9/10$, $c=-1/275$, $\beta=1/100$ and $\varepsilon=1/10^8$.
+Every joint and marginal entry is rational. Since $p(1-p)>c^2$ and $\det B_\varepsilon>0$, both four-dimensional states are faithful.
+Here the following are exact finite formulas, with $R=\sqrt{1-4\varepsilon^2/S^2}$, $r_A=\sqrt{(2p-1)^2+4c^2}$ and $q=[4c\beta\varepsilon+(2p-1)(\varepsilon^2-1-\beta^2)]/S$:
+$$
+ \Delta=f(r_A)-f(2p-1)+(2p-1)\log\varepsilon+(1-p)\log(1+\beta^2)-\frac{\operatorname{atanh}R}{R}q,
+$$
+$$
+ T_{00}=\frac{p(1+\varepsilon)^2+(1-p)\beta^2\varepsilon^2/(1+\beta^2)}{S+2\varepsilon},\quad
+ T_{01}=\frac{\beta[p(1+\varepsilon)+(1-p)\varepsilon(1+\beta^2+\varepsilon)/(1+\beta^2)]}{S+2\varepsilon},\quad
+ e^2=e_C^2=4[(p-T_{00})^2+(c-T_{01})^2].
+$$
+They follow from $\log B_\varepsilon=\log(\varepsilon/S)I+h(R)b\cdot\boldsymbol\sigma$ and $\sqrt B_\varepsilon=(B_\varepsilon+\varepsilon I/S)/\sqrt{1+2\varepsilon/S}$. Directed interval evaluation gives
+$$
+ 0.00012631405618335216<\Delta<0.00012631405618335218,\qquad
+ 0.00063865215975570257<e^2<0.00063865215975570258,\qquad
+ 5.05606564346775<e^2/\Delta<5.05606564346776.
+$$
+For an entirely rational certificate, round every arithmetic endpoint outwards to multiples of $10^{-100}$ and bracket square roots by integer square roots at that scale.
+Reduce each positive logarithm argument to $2^k y$, $1\le y\le2$, and use $w=(y-1)/(y+1)$ and
+$$
+ \log y=2\sum_{j=0}^{119}\frac{w^{2j+1}}{2j+1}+r,\qquad
+ 0\le r\le\frac{2w^{241}}{241(1-w^2)}\le\frac9{4\cdot241\cdot3^{241}};
+$$
+apply the same formula to $\log2$. This directed rational calculation yields the displayed enclosures.
+It also gives opposite signs for $G(z)=\operatorname{atanh}(z)^2+\operatorname{atanh}(z)-z/(1-z^2)$ at the rational decimals
+$0.8185150792781572588757806477845102522943126038348164223171912611400768649447947$ and $0.8185150792781572588757806477845102522943126038348164223171912611400768649447949$, respectively positive and negative.
+Together with uniqueness, substitution brackets $K_*$ strictly between $5.05769147617487649477$ and $5.05769147617487649478$. The finite example in particular disproves coefficient four for arbitrary $A,B$ in the controlled model. $\square$
+
+The uniform six theorem is restricted to zero complex phase mean. A coefficient-six bound for arbitrary nonzero means, the optimum over the full controlled family, unrestricted $C(2)=6$, and environment-only compression of an arbitrary original joint input remain unresolved.
+

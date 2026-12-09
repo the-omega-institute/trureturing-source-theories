@@ -1,0 +1,58 @@
+**Theorem 1078.2 (Uniform six at zero complex mean).** If $\operatorname{Tr}(\tau U)=0$, every physical pair above satisfies $e^2=e_C^2\le6\Delta$, with arbitrary coherent or singular $\tau$.
+For $0<p=A_{00}<1$, let $\Omega$ minimize $D(X\Vert B)$ over densities with diagonal $(p,1-p)$, and put
+$$
+ d_*=D(A\Vert\Omega),\qquad \delta_*=D(\Omega\Vert B)-D(\operatorname{diag}A\Vert\operatorname{diag}B).
+$$
+Then $\Delta=d_*+\delta_*$, and the stronger comparison is
+$$
+ e_C\le\sqrt{\frac{2d_*}{h(|2p-1|)}}+2\sqrt{1-e^{-\delta_*}},\qquad
+ e_C^2\le\left(4+\frac2{h(|2p-1|)}\right)\Delta\le6\Delta.
+$$
+
+*Proof.* Here $P=\operatorname{diag}A$, $Q=\operatorname{diag}B$ and $L$ is diagonal. Hence every $T_j$ equals the density $T=\sqrt B L\sqrt B$.
+Moreover $[W,L\otimes I]=0$, so $Y=W(T\otimes\tau)W^*$ and $e=e_C=\|A-T\|_1$ exactly. This preserves the original $A,B,\tau$, including environment coherence.
+The constraint set for $\Omega$ is compact, and strict convexity of $\operatorname{Tr}X\log X$ gives uniqueness. The minimizer is faithful: mixing a singular candidate with $\operatorname{diag}(p,1-p)>0$ creates an eigenvalue of order $\varepsilon$.
+Its entropy derivative is $-\infty$, whereas $-\operatorname{Tr}X\log B$ has bounded derivative, excluding a singular minimum. Off-diagonal first variation therefore gives
+$$
+ (\log\Omega)_{01}=(\log B)_{01}.
+$$
+Thus $\log\Omega-\log B$ is diagonal and $\operatorname{Tr}(A-\Omega)(\log\Omega-\log B)=0$. Expanding relative entropies proves $\Delta=d_*+\delta_*$, and $\delta_*\ge0$ by dephasing monotonicity.
+We use Wilde, *Recoverability in quantum information theory*, arXiv:1505.04661v5, Theorem 4, (3.18)–(3.20), https://arxiv.org/html/1505.04661v5:
+$$
+ D(X\Vert B)-D(\mathcal NX\Vert\mathcal NB)
+ \ge-\log\!\sup_{\theta\in\mathbb R}F_2\bigl(X,\mathcal R_{B,\mathcal N}^{P,\theta}(\mathcal NX)\bigr),\qquad
+ F_2(X,Z)=\|\sqrt X\sqrt Z\|_1^2.
+$$
+This $F_2$ is precisely Wilde's $F$, the squared fidelity. The rotated maps are $\mathcal R^{P,\theta}=\operatorname{Ad}_{B^{i\theta}}\circ\mathcal R^P\circ\operatorname{Ad}_{(\mathcal NB)^{-i\theta}}$, where $\operatorname{Ad}_K(X)=KXK^*$.
+For complete dephasing, the input $P$ commutes with $Q$, so these returns are exactly $B^{i\theta}TB^{-i\theta}$ for all real $\theta$.
+
+We show that the ordinary angle zero maximizes their fidelity to $\Omega$. A diagonal unitary permits $b=(x,0,z)$, $x\ge0$. If $x=0$, $\Omega=T=P$, and the assertion follows immediately.
+Otherwise put $g=\sqrt{1-|b|^2}$, $z'=2p-1$ and let $t,\omega$ be the Bloch vectors of $T,\Omega$. The identity $\sqrt B=(B+gI/2)/\sqrt{1+g}$ gives
+$$
+ t=b+(z'-z)v,\qquad v=\frac g{1-z^2}\left(e_z-\frac{zb}{1+g}\right).
+$$
+The logarithmic constraint gives $h(|\omega|)\omega_x=h(|b|)x=:k>0$, $\omega_y=0$. Parameterize this fixed transverse logarithmic field by
+$$
+ (\omega_x,\omega_z)=\frac{\tanh R}{R}(k,l),\quad R=\sqrt{k^2+l^2},\qquad
+ \frac{d\omega_z}{dl}=\frac{k^2\tanh R}{R^3}+\frac{l^2\operatorname{sech}^2R}{R^2}>0.
+$$
+Consequently $l_\Omega-l_B$ has the sign of $z'-z$, where $l_B=h(|b|)z$. For $C(y)=zy_x-xy_z$, the preceding formulas give
+$$
+ C(t)=-\frac{(z'-z)gx}{1-z^2},\qquad C(\omega)=\frac{x}{h(|\omega|)}(l_B-l_\Omega),\qquad C(t)C(\omega)\ge0.
+$$
+Both vectors lie in the $xz$ plane. Their components perpendicular to $b$ therefore point in the same direction or vanish; rotating $t$ about $b$ maximizes $\omega\cdot t$ at angle zero.
+Conjugation by $B^{i\theta}$ gives precisely such rotations, and the exact qubit fidelity is
+$$
+ F_2(\Omega,T)=\tfrac12\left(1+\omega\cdot t+\sqrt{1-|\omega|^2}\sqrt{1-|t|^2}\right).
+$$
+The determinant term is rotation invariant. Thus the supremum over every real $\theta$ equals $F_2(\Omega,T)$.
+Applying Wilde to $\Omega$ gives $F_2(\Omega,T)\ge e^{-\delta_*}$; the fidelity/trace-distance inequality yields $\|\Omega-T\|_1\le2\sqrt{1-e^{-\delta_*}}$.
+On the fixed diagonal, write $X_{01}=c\in\mathbb C\simeq\mathbb R^2$. For $r=\sqrt{z'^2+4|c|^2}$ the entropy function $\varphi(c)=f(r)$ satisfies
+$$
+ \nabla\varphi(c)=4h(r)c,\qquad \nabla^2\varphi(c)=4h(r)I+\frac{16h'(r)}r cc^{\mathsf T}\succeq4h(|z'|)I.
+$$
+Here $h$ is increasing by its positive integral representation, and the formula at $r=0$ is continuous. The Bregman divergence of $\varphi$ based at $\Omega_{01}$ equals $D(A\Vert\Omega)$.
+The Hessian bound therefore gives $\|A-\Omega\|_1^2=4|A_{01}-\Omega_{01}|^2\le2d_*/h(|z'|)$, also for singular $A$ by continuity.
+Triangle inequality proves the stronger comparison. With $\alpha=2/h(|z'|)$, use $1-e^{-\delta_*}\le\delta_*$ and $(\sqrt{\alpha d_*}+2\sqrt{\delta_*})^2\le(\alpha+4)(d_*+\delta_*)$ to obtain the squared bound.
+Finally, when $p=0$ or $1$, apply the uniform bound to $(1-\varepsilon)A+\varepsilon I/2$ at fixed faithful $B$ and pass to the limit in $e,\Delta$. No eigenvalue floor uniform across tuples is used. $\square$
+
