@@ -1,0 +1,15 @@
+**Proposition 1071.2 (Exact reverse simulation after a one-sided projection).**
+Consider two pure states with squared overlap $g\in(0,1)$ and a classical two-outcome experiment whose null law is $(1,0)$ and whose alternative law is $(g,1-g)$. The reverse state-simulation deficiency and the largest binary Bayes gap over priors both equal
+$$
+ d(g)=\frac{\sqrt{(1-g)(1+3g)}-(1-g)}{2(1+g)}.
+$$
+
+**Proof.**
+Compress any proposed output channel to the two-dimensional span by a trace-preserving projection with a replacement state there. This fixes the targets and weakly improves both errors. Write $a,b$ for their unit Bloch vectors, so $a\cdot b=2g-1$. Classical input makes the two output vectors $u,gu+(1-g)v$ with $|u|,|v|\le1$. If the maximum error is $e$, triangle inequalities give
+$$
+ |b-ga|\le 2(1+g)e+1-g,\qquad |b-ga|=\sqrt{(1-g)(1+3g)}.
+$$
+Let $H=|b-ga|$, $e=d(g)$ and take $u=a+2e(b-ga)/H$. This vector belongs to the unit ball because $a\cdot(b-ga)=-(1-g)$ and $2e\le 2(1-g)/H$. The latter inequality is equivalent to $g-1\le H$. Take $v=(b-gu)/|b-gu|$. Then $|b-gu|=H-2ge=1-g+2e$, so both errors equal $e$. Measuring the classical bit and preparing these two densities attains the bound.
+
+For the Bayes gap choose null prior $g/(1+g)$. In the retained classical comparison the weighted alternative minus the weighted null is positive. For the pure pair, the corresponding signed matrix has trace $(1-g)/(1+g)$ and Bloch part $(b-ga)/(1+g)$, so the gap by the Helstrom formula equals the negative trace mass $d(g)$. The attaining simulator bounds the gap from above for all priors. $\square$
+

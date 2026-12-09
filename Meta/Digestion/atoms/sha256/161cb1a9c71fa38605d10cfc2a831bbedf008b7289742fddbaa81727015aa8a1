@@ -1,0 +1,4 @@
+## 1071. Sharp testing with an exactly matched environmental record
+
+Write $T(A,C)=\|A-C\|_1/2$ for the simulation error, and use the product-source notation of [Volume XIV §§952–954](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md). Denote the physical source, reference and ordinary Petz return by $A,B,Y$. Put $S=\operatorname{Tr}_E Y$ and write $\Delta$ for the actual loss of relative entropy from $A$ to $B$ under environmental erasure.
+

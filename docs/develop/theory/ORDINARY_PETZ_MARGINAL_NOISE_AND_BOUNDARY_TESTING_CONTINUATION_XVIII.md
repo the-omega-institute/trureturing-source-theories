@@ -3797,3 +3797,73 @@ Section 1069 gives $g_0=\epsilon^2f+o(\epsilon^2)$. The projected loss gradient 
 The ordinary proof extends §§1067–1069 for the same faithful classical-flag family. It retains both physical marginals and the actual complex reference projection. The unrestricted retained-qubit optimum remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1071. Sharp testing with an exactly matched environmental record
+
+Write $T(A,C)=\|A-C\|_1/2$ for the simulation error, and use the product-source notation of [Volume XIV §§952–954](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md). Denote the physical source, reference and ordinary Petz return by $A,B,Y$. Put $S=\operatorname{Tr}_E Y$ and write $\Delta$ for the actual loss of relative entropy from $A$ to $B$ under environmental erasure.
+
+**Theorem 1071.1 (Critical curve with exact equality of source and return environment).**
+For each $\lambda>0$ there are real two-qubit physical tuples with $\operatorname{Tr}_E A=P$, $\operatorname{Tr}_E B=Q$, and $\operatorname{Tr}_H A=\operatorname{Tr}_H Y=I/2$ at every step. Along a sequence of $N$ copies the relative radius tends to zero and $N\Delta\to\lambda$. They attain the sharp upper curve of Theorem 953.1,
+$$
+ T(A^{\otimes N},Y^{\otimes N})\longrightarrow \sqrt{1-g},\qquad
+ T(P^{\otimes N},S^{\otimes N})\longrightarrow 1-g,\qquad
+ g=\exp(-3\lambda/2).
+$$
+The upper curve therefore stays sharp with exact equality of the two environmental records, even for faithful sources.
+
+**Proof.**
+In the real two-qubit construction of §953 use $\psi=(\sqrt{1-p},\sqrt p)^{\mathsf T}$, $P=\psi\psi^{\mathsf T}$, $Q=\operatorname{diag}(\delta,1)/(1+\delta)$, $\tau=I/2$, and replace the relative direction by
+$$
+ W=\begin{pmatrix}
+ -3\sqrt p/(1-p)&(1-p)^{-1/2}\\
+ (1-p)^{-1/2}&p^{-1/2}
+ \end{pmatrix}.
+$$
+For $B=Q\otimes\tau+(t/2)Q^{1/2}WQ^{1/2}\otimes\sigma_x$ the true retained reference marginal is $Q$. In the environmental sign basis the two return blocks are $u(st)u(st)^{\mathsf T}/2$, where
+$u(a)=\sqrt{Q+a Q^{1/2}WQ^{1/2}}\,Q^{-1/2}\psi$.
+The identity $\psi^{\mathsf T}W\psi=0$ gives $\|u(a)\|^2=1$ exactly. The flag weights of the source and of the actual return are therefore both fair.
+
+At fixed $p,\delta$, the mixed Sylvester derivative is
+$$
+ u'(0)=\frac{K_\delta}{\sqrt{1-p}}(-\sqrt p,\sqrt{1-p})^{\mathsf T},
+ \qquad K_\delta=(1+\sqrt\delta)^{-1}+\tfrac12 .
+$$
+Write $h=\|u'(0)\|^2$. The loss energy $\mathcal E$ is the quadratic form of (952.5) evaluated on the physical direction. For the old direction in §953 its value $\mathcal E_{\rm old}$ tends to $3/2$ as $\delta\downarrow0$ at fixed $p$. For the added diagonal direction its value is $(1-p)W_{00}^2/2=9p/(2(1-p))$. This follows in the small retained row by integrating the scalar kernel $\delta^2/(s+\delta)^3$ with integral $1/2$, after the common normalization of (953.3). The triangle inequality for the square root of the positive quadratic form therefore gives
+$$
+ |\sqrt{\mathcal E}-\sqrt{\mathcal E_{\rm old}}|
+ \le 3\sqrt{p/(2(1-p))}.
+$$
+Consequently $h/\mathcal E\to3/2$ in the successive limits $\delta\downarrow0$, $p\downarrow0$. For fixed parameters with $\mathcal E>0$ take $t_N=\sqrt{\lambda/(N\mathcal E)}$. The true loss satisfies $N\Delta\to\lambda$ by the relative-order comparison in §952. In every sign string the squared conditional overlap tends uniformly to $g_{p,\delta}=\exp(-\lambda h/\mathcal E)$ by $|\psi^{\mathsf T}u(\pm t)|^2=1-h t^2+O_{p,\delta}(|t|^3)$. The exact direct-sum Helstrom formula with equal weights yields the first distance at fixed parameters. The retained return
+$S=(u(t)u(t)^{\mathsf T}+u(-t)u(-t)^{\mathsf T})/2$
+has the smaller eigenvalue $h t^2+O(t^3)$ and an eigenbasis differing from the $P$ basis by $O(t^2)$. On $N$ copies its trace distance to its dephased-spectrum version in that basis is $O(\sqrt N\,t^2)$ by the square-root purification comparison of Corollary 953.2. The resulting commuting distance tends to $1-g_{p,\delta}$. The threshold construction in §953 permits both limits together and gives the stated $g$.
+
+For faithfulness replace $P$ at each chosen finite tuple by its strictly positive mixture with $I/2$. Adjust only $W_{00}$ to solve $\operatorname{Tr}(PW)=0$ for the new $P$. Its coefficient in this equation is $P_{00}>0$, and both changes tend to zero with the mixing weight. The marginals, including the equality of source and return environments, follow from the same exact traces. Finite-dimensional continuity of the physical states, roots and relative entropy at the faithful reference permits the weights so small that the sum of the $N$-copy state errors and $N$ times the loss error tends to zero. $\square$
+
+**Proposition 1071.2 (Exact reverse simulation after a one-sided projection).**
+Consider two pure states with squared overlap $g\in(0,1)$ and a classical two-outcome experiment whose null law is $(1,0)$ and whose alternative law is $(g,1-g)$. The reverse state-simulation deficiency and the largest binary Bayes gap over priors both equal
+$$
+ d(g)=\frac{\sqrt{(1-g)(1+3g)}-(1-g)}{2(1+g)}.
+$$
+
+**Proof.**
+Compress any proposed output channel to the two-dimensional span by a trace-preserving projection with a replacement state there. This fixes the targets and weakly improves both errors. Write $a,b$ for their unit Bloch vectors, so $a\cdot b=2g-1$. Classical input makes the two output vectors $u,gu+(1-g)v$ with $|u|,|v|\le1$. If the maximum error is $e$, triangle inequalities give
+$$
+ |b-ga|\le 2(1+g)e+1-g,\qquad |b-ga|=\sqrt{(1-g)(1+3g)}.
+$$
+Let $H=|b-ga|$, $e=d(g)$ and take $u=a+2e(b-ga)/H$. This vector belongs to the unit ball because $a\cdot(b-ga)=-(1-g)$ and $2e\le 2(1-g)/H$. The latter inequality is equivalent to $g-1\le H$. Take $v=(b-gu)/|b-gu|$. Then $|b-gu|=H-2ge=1-g+2e$, so both errors equal $e$. Measuring the classical bit and preparing these two densities attains the bound.
+
+For the Bayes gap choose null prior $g/(1+g)$. In the retained classical comparison the weighted alternative minus the weighted null is positive. For the pure pair, the corresponding signed matrix has trace $(1-g)/(1+g)$ and Bloch part $(b-ga)/(1+g)$, so the gap by the Helstrom formula equals the negative trace mass $d(g)$. The attaining simulator bounds the gap from above for all priors. $\square$
+
+**Theorem 1071.3 (Common reverse deficiency with the actual reference label).**
+For the physical sequence in Theorem 1071.1 the three-label experiment $(A^{\otimes N},Y^{\otimes N},B^{\otimes N})$ and its retained partial-trace experiment have optimized reverse deficiency tending to $d(g)$. The binary source-return comparison has the same limiting deficiency and largest Bayes gap. The same conclusions hold for the all-marginals-matched family of (954.7) with $g=\exp(-\lambda)$, and its binary reverse deficiency equals $d(|\langle L,u(t)\rangle|^{2N})$ exactly at finite $N$.
+
+**Proof.**
+For the supported construction of Theorem 1071.1 first use fixed $p,\delta$. On every negative flag apply the retained reflection $2P-I$. It fixes $\psi$ and sends $u(-t)$ to a vector differing by $O(t^2)$ from $u(t)$ because the derivative is orthogonal to $\psi$. Unit-vector overlaps and the tensor product formula bound the resulting joint return error from replacing every block by $u(t)^{\otimes N}$ by $O(\sqrt N\,t^2)$, uniformly over the sign strings. Discarding and inserting the common fair flag now gives channels in both directions to the pure binary experiment. On the retained side the spectral-basis comparison in Theorem 1071.1 produces a commuting pair. Projecting onto the all-$P$ event reduces it to the classical one-sided experiment. A reverse classical channel inserts the exact conditional alternative law on the complementary event. The squared overlap of the pure pair and the classical alternative mass of the all-$P$ event both tend to $g_{p,\delta}$. A vanishing difference of these two parameters changes the classical state-simulation error by a vanishing amount. Composition and the trace triangle inequality transfer Proposition 1071.2 to the physical binary comparison, including its prior-uniform risk bound and the matching prior.
+
+For the reference label use a third outcome on the retained space. Define $F=P^{\otimes N}$ and let $M$ project onto strings with at most $N/2$ sites in $I-P$. The three effects are $F,M-F,I-M$. Under the return, the expected proportion of $I-P$ sites is $O(t^2)$ and hence the third outcome has probability $O(t^2)$. Its probability is zero under the source. Under $Q^{\otimes N}$ the third outcome has probability tending to one whenever $\operatorname{Tr}(PQ)<1/2$, by the binomial variance bound. This spectral condition holds along the small-$p,\delta$ sequence. On the first two outcomes use the two preparations from Proposition 1071.2, insert the fair flag and undo the controlled reflection in the output. On the third prepare $B^{\otimes N}$. The null and return errors have the binary bound up to a vanishing term. The reference error vanishes. Restriction to the binary labels proves the converse for a single common decoder. Diagonal thresholds can include these errors and the maximizing Bayes gap, and faithful approximation transfers all conclusions by state-simulation contraction.
+
+For (954.7) the two conditional pure vectors are related exactly by the retained sign reflection, and the retained return is diagonal in the $P$ basis. Its all-$P$ alternative mass equals the squared pure-pair overlap at every finite $N$. Proposition 1071.2 therefore applies without binary approximation. The critical overlap tends to $\exp(-\lambda)$ by Corollary 954.2 and the same three-outcome decoder treats its reference label. The environment is exactly the fair tensor flag on all three labels. $\square$
+
+The physical inputs derive from Volume XIV §§953–954. The comparison uses the Helstrom formula and the state-simulation convention of Volume XV §981. It identifies the additional reverse cost of keeping the ordinary return as an actual comparison label.
+
+## 追加锚（本行以下为增补区）
