@@ -1,0 +1,20 @@
+### A uniform error rate in the likelihood ratio
+
+The upper error $\varepsilon(a)$ can be taken to be $O(\log\log a/\log a)$ as $a\to\infty$. Here is a direct estimate for the scalar coefficient $g_a(s)$ of this section. Use $t=\log a$, $k=s/a$, $f=M(1,s)/M(1,a)$, and $L(k)=\log k/(k-1)$. The limiting scalar function
+$$
+ R(k)=\frac{(1-\sqrt{k})^2}{1-k+k\log k},\qquad R(1)=\frac12
+$$
+is at most one. Its denominator exceeds its numerator away from resonance by $2r(1-r+r\log r)$ with $r=\sqrt{k}$.
+
+If $s<1$, then $k<1/a$, $f\le t/(a-1)$ and $fL\le t(t+1)/[(a-1)(1-1/a)]$. The bound follows from $M(1,s)\le1$ and $M(1,s)(-\log s)=1-s$. Since $(\sqrt{k}-f)^2\le k+f^2$, the positive part of $[g_a(s)-s]/(1+s)$ is $O(t^2/a)$ on this interval.
+
+If $1\le s<a$, then $k\le f\le\sqrt{k}$. The first inequality follows from the integral formula of $f$ as a weighted average of $k^v$ on $[0,1]$. The other follows because $f/\sqrt{k}$ is the ratio of $M(1,s)/\sqrt{s}$ to $M(1,a)/\sqrt{a}$, and $M(1,z)/\sqrt z$ increases with $|\log z|$. The function $b\mapsto(\sqrt{k}-b)^2/(1-bL(k))$ decreases on $[k,\sqrt{k}]$, since its derivative has the sign of $-2+(\sqrt{k}+b)L(k)\le0$. The last inequality uses the logarithmic mean lower bound by the geometric mean. Evaluating at $b=k$ gives $g_a(s)/s\le R(k)$.
+
+If $s>a$, put $w=\log k>0$. Then $\sqrt{k}\le f\le k$ by the same integral and monotonicity arguments. Also $f/k\ge t/(t+w)$. For $0<w\le2\log t$ this implies
+$$
+ \frac{(k-f)L(k)}{kL(k)-1}
+ \le\frac{w^2}{t(w-1+e^{-w})}
+ \le \frac{3\max(1,w)}{t}.
+$$
+For $w\le1$ use $e^{-w}\ge1-w+w^2/3$. For $w\ge1$, the inequality $w-1+e^{-w}\ge w/3$ follows from its value and derivative at and after one. Since $(f-\sqrt{k})^2\le(k-\sqrt{k})^2$, it follows that $g_a(s)/s\le R(k)[1-3\max(1,w)/t]^{-1}$ for sufficiently large $t$. The continuous resonance value obeys the same bound. For $w\ge2\log t$, the explicit formula gives $fL(k)\ge tw/(t+w)\ge\log t$ for large $t$. Then $g_a(s)/s\le k/[(k-1)(fL(k)-1)]<1$. These estimates give the stated uniform upper error.
+

@@ -1,0 +1,33 @@
+**Theorem 1044.1 (An all-spectral fidelity coefficient for diagonal retained marginals).** Keep the faithful reference and source directions of §1043 and let $Y_u$ denote the ordinary return from the actual reference $\sigma_u$. Use root fidelity $F(\rho,Y)=\|\sqrt\rho\sqrt Y\|_1$. Define
+$$
+ K_*=\max_{s>0}\frac{M(1,s)+s}{1+s},
+ \qquad M(1,s)=\int_0^1 s^v\,dv .
+$$
+As the larger retained likelihood divided by the smaller one tends to infinity, the sharp supremum of the differential ratios
+$$
+ \lim_{u\to0,\ u\ne0}\frac{2[1-F(\rho_u,Y_u)]}{\Delta(u)}
+$$
+is $K_*$. The upper estimate before the likelihood separation is $K_*+O(\log\log a/\log a)$ as $a=(q/l)/(p/h)\to\infty$. The estimate is uniform over environmental dimensions and spectra at the level of these differential ratios. In particular $1<K_*<3/2$.
+
+*Proof.* Let $R_0$ be the faithful common state at $u=0$. Write $D=\rho'_0$, $J=Y'_0$, and $E=D-J$. In an eigenbasis of $R_0$ with eigenvalues $\zeta_i$ put
+$$
+ B(E)=\sum_{i,j}\frac{|E_{ij}|^2}{\zeta_i+\zeta_j}.
+$$
+The root fidelity has the expansion $1-F(\rho_u,Y_u)=u^2 B(E)/4+o(u^2)$. To prove it, use the positive minimizer $H_u$ of $\operatorname{Tr}(\rho_u H+Y_u H^{-1})/2$. It is the unique positive solution of $H_u\rho_u H_u=Y_u$, explicitly $\rho_u^{-1/2}(\rho_u^{1/2}Y_u\rho_u^{1/2})^{1/2}\rho_u^{-1/2}$. At this solution both trace terms equal the root fidelity. In fact the substitution $H=H_u^{1/2} K H_u^{1/2}$ reduces the sum of the two terms to the trace against one positive matrix of $K+K^{-1}\ge2I$, which also proves minimality. Differentiate the equation to obtain $R_0 H'_0+H'_0 R_0=-E$. The expansion of the two trace terms, each state having trace one, gives
+$$
+ F(\rho_u,Y_u)
+ =1+\frac{u^2}{2}\operatorname{Tr}[E H'_0+R_0(H'_0)^2]+o(u^2)
+ =1-\frac{u^2}{4}B(E)+o(u^2).
+$$
+
+Let $\mathcal H$ be the finite-reference entropy Hessian of §1043, so $\Delta(u)=u^2\mathcal H/2+o(u^2)$. Each off-diagonal retained link between eigenvalues $x,y$ of $R_0$ contributes $2|v-jz|^2/(x+y)$ to $B(E)$. Completing its entropy square gives
+$$
+ \frac{2|v-jz|^2}{x+y}
+ \le \frac{M(x,y)+g_{\rm link}}{x+y}\mathcal H_{\rm link}.
+$$
+The scalar estimate of §1043 bounds this factor by $(M(x,y)+y)/(x+y)+O(\log\log a/\log a)$. In each diagonal retained block $J=0$. Its corresponding factor is $M(x,y)/(x+y)\le1/2$, where the identical-index value is $1/2$. Summing these nonnegative energies bounds $B(E)/\mathcal H$ by $K_*+O(\log\log a/\log a)$. The maximum defining $K_*$ is attained in $(1,\infty)$ because the objective there is $1+(M(1,s)-1)/(1+s)>1$, is at most one for $s\le1$, and tends to one as $s\to\infty$. Its value is strictly below $3/2$ by the arithmetic-mean bound and finiteness of the maximizer.
+
+The maximizer is unique. With $r=(s-1)/(s+1)\in(0,1)$ and $A=\operatorname{atanh}r$, the objective is $(1+r)/2+r/(2A)$. The second derivative of $r/A$ is $2(r-A)/[(1-r^2)^2 A^3]<0$. The unique interior stationarity equation is $A^2+A=r/(1-r^2)$. Numerical evaluation gives $s\approx10.02019932$ and $K_*\approx1.264422869$.
+
+To attain the supremum, fix this $s$, any faithful diagonal $P$, and choose two-dimensional diagonal $B,F$ so that one cross link with distinct environmental indices has positive source eigenvalues $x,y$ with $y/x=s$. Both conditional blocks can be chosen faithful by first taking $x$ small enough. Place the perturbations on just this retained cross link. The environmental trace of the link vanishes because its indices are distinct. In the exact completed-square coordinates choose $v-M(x,y)L(c,d)z=M(x,y)$ and $z=-(j-M(x,y)L(c,d))/V$, using the notation of §1043. Then the dual inequality for this link is attained. For each finite $a>1$ sufficiently small real movement gives faithful states. Since $g_{\rm link}/x\to s$ for fixed $s$, their differential ratio tends to $K_*$. $\square$
+
