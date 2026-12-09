@@ -1,0 +1,41 @@
+**Theorem 183.1 (Exact reachability and the finite score branch).**
+In the same physical two-state setting, it is decidable whether
+a given phase and field-valued projective score are reachable
+from the literal zero row. It is also decidable whether the
+reachable projective graph is finite. On the finite branch the
+literal value and an attaining period are computable exactly.
+The branch includes every instance in which the all-edge
+closed-guard test gives a bound on entirely uncut word length.
+
+*Proof.* Use the lattice and rotation-word representation of
+§182 with every physical edge. All states reached from zero stay
+in that lattice. An uncut edge uses the bounded successor offset
+of §182. A strict clip is a reset to one of the fixed outputs
+$l_e+d_e$ or $u_e+d_e$ in lifted coordinates. Its domain is a
+strict cut comparison and its target track and lattice position
+are fixed and computable. This is another first-order edge
+relation over the same rotation word. Add a finite position
+mark for every reset target and for the literal zero state.
+Reachability of a specified field point first tests lattice
+membership, then applies the monadic reachability formula.
+Finiteness of that reachable set is the assertion that its word
+positions are bounded, since the number of tracks is finite.
+Enumerating a finite reachable graph by breadth-first search
+now terminates. Its edge weight is the true mean increment in
+(180.12). The free-terminal correction is bounded, so its maximum
+reachable cycle mean equals the literal value. A path from zero
+followed by repetitions of an attaining cycle gives the rate.
+
+The saturation test uses guards and translations, so it also
+tests uncut viability with every edge included. If it excludes
+arbitrarily long entirely uncut words, exact closed-interval
+feasibility finds a forbidden length $N$. Every reachable state
+then comes from zero or from one of the finitely many last reset
+outputs, followed by fewer than $N$ uncut edges. This supplies
+the claimed sufficient condition for a finite graph. $\square$
+
+The finite-state step extends the reset argument of
+[Continuation I, Corollary 63.2 and Theorem 64.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md)
+from the specified two-translation setting to arbitrary finitely many
+signed translations in the lifted system.
+

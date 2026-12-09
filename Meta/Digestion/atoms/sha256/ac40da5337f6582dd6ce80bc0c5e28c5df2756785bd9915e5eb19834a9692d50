@@ -1,0 +1,21 @@
+### 182.6. Exact minimization of the cycle cap, including endpoints
+
+On the full finite orientation lift reachable from $(v_0,1)$, enumerate all directed simple cycles, with their actual edge identities. For a cycle $C$ put $T_C=\sum_{e\in C}t_e$ and $D_C=\sum_{e\in C}d_e$. Define
+
+$$
+\Lambda(h)=\max_C\frac{T_C-hD_C}{|C|},\qquad
+\Lambda_*=\min_{-1/2\le h\le1/2}\Lambda(h).
+\tag{182.18}
+$$
+
+Every closed walk decomposes into simple cycles, so no other cycle means are needed. There are finitely many affine lines with coefficients in $K$. Evaluate their maximum at the two endpoints and at all intersections of unequal-slope lines lying in the interval. These finitely many exact candidates determine the minimum; a flat minimizing interval is included by its endpoints. Thus $\Lambda_*\in K$ and a minimizing $h_*\in K$ are computable exactly. If a boundary point is minimizing, choose it. Otherwise a minimizing candidate lies strictly inside the interval.
+
+For the chosen slope give every lifted edge weight $a_e=t_e-h_*d_e-\Lambda_*$. No cycle has positive weight. Add an auxiliary root with zero-weight arcs to every vertex and take $U(\nu)$ to be the maximum weight of a path to $\nu$. Deleting nonpositive cycles leaves a simple path, so these are finite maxima in $K$. Then
+
+$$
+c_e=U(\omega)-U(\nu)-a_e\ge0,
+\tag{182.19}
+$$
+
+which gives the exact potential data (182.14). The root is only a device for computing the potential; it is not a physical move. The reachable lift is strongly connected by Proposition 180.3, and the construction also makes sense without that property.
+

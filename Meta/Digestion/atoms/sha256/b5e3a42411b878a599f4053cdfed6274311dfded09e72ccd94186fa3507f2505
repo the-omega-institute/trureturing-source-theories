@@ -1,0 +1,16 @@
+### 182.3. The effective generalized almost-periodicity input
+
+For clarity, the effectiveness required in this reuse is the one already proved in Theorem 6.1, not a bare appeal to irrational density. All cuts and all fixed marks here are effective. If a cut $\beta\in[0,1)$ is written uniquely as $r+s\alpha$ with $r,s\in\mathbb Q$, the equation $\{m\alpha\}=\beta$ implies $s=m$ and $r=-\lfloor m\alpha\rfloor$. Thus a cut is hit at at most one nonnegative integer index, and that index or its nonexistence is decidable by exact coefficients and order. In particular the cut zero is hit just at zero. The reflected cuts have the same property.
+
+Choose a computable prefix ending after all cut hits and fixed marks. On its tail the coding uses only open cells. For a specified factor length $r$, pull the cuts back by the shifts $0,\alpha,\ldots,(r-1)\alpha$ on the circle. Their finitely many nonempty open itinerary cells give exactly the tail factors: every such cell is visited arbitrarily late by irrational rotation, and tail factors cannot start on a pulled-back cut. For each open cell $C$, search for $N$ such that
+
+$$
+\bigcup_{k=0}^{N} R^{-k}C=\mathbb R/\mathbb Z,
+\qquad R(t)=t+\alpha\pmod1.
+\tag{182.10}
+$$
+
+Each finite cover test is decidable by exact interval comparisons over $K$, retaining open endpoints in the cover test. Minimality gives an open cover by all these backward translates, and compactness gives a finite subcover, so the search terminates. The maximum of the resulting gap bounds controls all tail factors of length $r$. Factors not in that tail list start only in the computed finite prefix, where their occurrences can be inspected directly. Together with computability of the word, this gives a computable generalized almost-periodicity regulator, including the disappearance bounds for factors with only finitely many occurrences.
+
+Consequently the monadic second-order theory of this word is decidable by An. A. Muchnik, Yu. L. Pritykin and A. L. Semenov, *Sequences close to periodic*, [arXiv:0903.5316v1, Theorem 3.1.6](https://arxiv.org/html/0903.5316v1#S3.SS1.Thmtheorem6), exactly the external criterion cited as [4] in the assignment-threshold volume. Finite-track first-order interpretations reduce the graph sentences below to that word theory.
+

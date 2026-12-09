@@ -1,0 +1,20 @@
+### 182.1. The arbitrary-mode closed translation graph
+
+Put $K=\mathbb Q(\sqrt2)$ in its positive real embedding. Let $\mathcal G=(\mathcal V,\mathcal E)$ be any finite directed multigraph. Keep each edge identity as its label and give every edge length one. Supply $B\in K$, $B>0$, and for every $e:v\to w$ supply
+
+$$
+I_e=[l_e,u_e],\qquad l_e,u_e,d_e\in K,\qquad l_e\le u_e.
+\tag{182.1}
+$$
+
+The real graph has vertices $(v,y)$ with $-B\le y\le B$, and has the labelled edge
+
+$$
+(v,y)\xrightarrow{e}(w,y+d_e)
+\quad\Longleftrightarrow\quad
+y\in I_e,\quad y+d_e\in[-B,B].
+\tag{182.2}
+$$
+
+Empty intersections with the bounded domain simply enable no edge. No connectivity, sign, nonzero-drift or positive-guard-width assumption is made on $\mathcal G$.
+

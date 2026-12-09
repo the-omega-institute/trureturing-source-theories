@@ -564,3 +564,393 @@ The source basis for this addition is `independent-proof.txt` and `exact-replay.
 The family decides equality and strictness at one specified cap, while leaving the exact subthreshold values undetermined. The tight-language result concerns this example and is distinct from Q6.2. No universal exact-recovery or field-membership conclusion for [Meyerovitch–Young Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), and no general resolution of Q6.2, follows. The new obstruction is to the inherited endpoint certificate's interior extension, rather than to every finite certificate or every exact algorithm.
 
 ## 追加锚（本行以下为增补区）
+
+## 182. Lattice saturation and closed equality at the optimal two-state cycle cap
+
+This addition completes the equality decision left as guarded-translation viability in Proposition 181.2, for the full single real coordinate on the reachable orientation lift. The finite critical mode graph is arbitrary; its guards need not share a rotation atlas, its increments may have either sign or be zero, and its closed guards may be singletons. The decisive observation is a label- and length-preserving lattice witness for every feasible finite word. The decision then reuses the rotation-word interpretation, effective generalized almost-periodicity and monadic visit-to-$J$ test in the [assignment-threshold volume, Theorem 6.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#6-增补一decidability-under-a-coefficient-line-certificate). It does not give a finite automaton recognizing all feasible words.
+
+The physical conclusion is equality or strictness at the best cycle cap for arbitrary finite matrices with complete two-state Bob, with an exact value on equality and a computable rational gap on strictness. Exact values strictly below this cap and arbitrary Bob graphs remain outside the conclusion. Sections 180–181 retain their statements and proofs; the unresolved equality qualification at the end of §181.7 is resolved here in the stated one-coordinate setting.
+
+### 182.1. The arbitrary-mode closed translation graph
+
+Put $K=\mathbb Q(\sqrt2)$ in its positive real embedding. Let $\mathcal G=(\mathcal V,\mathcal E)$ be any finite directed multigraph. Keep each edge identity as its label and give every edge length one. Supply $B\in K$, $B>0$, and for every $e:v\to w$ supply
+
+$$
+I_e=[l_e,u_e],\qquad l_e,u_e,d_e\in K,\qquad l_e\le u_e.
+\tag{182.1}
+$$
+
+The real graph has vertices $(v,y)$ with $-B\le y\le B$, and has the labelled edge
+
+$$
+(v,y)\xrightarrow{e}(w,y+d_e)
+\quad\Longleftrightarrow\quad
+y\in I_e,\quad y+d_e\in[-B,B].
+\tag{182.2}
+$$
+
+Empty intersections with the bounded domain simply enable no edge. No connectivity, sign, nonzero-drift or positive-guard-width assumption is made on $\mathcal G$.
+
+**Theorem 182.1 (One-coordinate closed viability).** For the data (182.1), existence of real paths of arbitrarily large finite length in (182.2) is decidable. It is equivalent to existence of an infinite real path from some mode and some real input in $[-B,B]$. There is a computable positive integer scale $S$ and a finite set $J$ of phase-labelled endpoints such that every feasible finite edge word has a witness in the scaled lattice, with exactly the same edge labels, modes and length, visiting $J$. The decision uses the monadic second-order theory of an effectively generalized almost-periodic rotation word.
+
+Proof. We first prove the saturation assertion, then give the effective graph interpretation and decision.
+
+Fix a legal mode word $w=e_0\cdots e_{n-1}$ with visited modes $v_0,\ldots,v_n$, and put
+
+$$
+D_0=0,\qquad D_j=\sum_{i<j}d_{e_i}.
+$$
+
+Its complete feasible-input set is precisely
+
+$$
+F_w=
+\bigcap_{0\le j\le n}([-B,B]-D_j)
+\ \cap\!
+\bigcap_{0\le j<n}(I_{e_j}-D_j).
+\tag{182.3}
+$$
+
+This is a closed bounded interval, possibly empty or a singleton. If it is nonempty, choose its least element $a_w$. All endpoints in (182.3) belong to $K$, so $a_w\in K$. Since the lower endpoint is a maximum of a finite nonempty list of lower bounds, some active lower bound gives
+
+$$
+a_w+D_j=-B\quad(0\le j\le n),
+\qquad\hbox{or}\qquad
+a_w+D_j=l_{e_j}\quad(0\le j<n).
+\tag{182.4}
+$$
+
+At each mode $v$, let $J$ contain $(v,-B)$ and $(v,B)$, and the endpoints of outgoing guards at $v$ that lie in $[-B,B]$. Thus (182.4) is a visit to $J$ at its actual mode, possibly only at the terminal time. All constraints of the original word still hold. In particular, an isolated feasible input or a point guard is retained exactly; no perturbation into an open guard is used.
+
+Choose one positive integer $S$ clearing the rational coefficients of $B,l_e,u_e,d_e$ in the basis $1,\sqrt2$. Set $\alpha=\sqrt2-1$ and $\mathcal L=\mathbb Z+\alpha\mathbb Z=\mathbb Z+\sqrt2\mathbb Z$. Every scaled datum lies in $\mathcal L$. The formula for the active bound gives $Sa_w\in\mathcal L$, and hence
+
+$$
+S(a_w+D_j)\in\mathcal L\qquad(0\le j\le n).
+\tag{182.5}
+$$
+
+Use the entire bounded lattice fibre, rather than a proposed invariant subset of it. Let $G_{\mathcal L}$ be the graph (182.2) restricted to these scaled lattice states, and let $J_S$ be the scaled set $J$. We have proved the exact finite-word identity
+
+$$
+\begin{aligned}
+w\text{ is feasible over the reals}
+\quad\Longleftrightarrow\quad
+&w\text{ has a witness in }G_{\mathcal L}\\
+&\text{visiting }J_S\text{ with the same labels and length}.
+\end{aligned}
+\tag{182.6}
+$$
+
+The reverse implication is immediate. This full-domain wordwise assertion is specific to the one-coordinate translation calculation (182.3). It does not assert the analogous transfer into a prescribed three-state coefficient-line fibre, which fails in Proposition 6.3 of the assignment-threshold volume. Nor does it assert that an infinite real path has a lattice initial point.
+
+### 182.2. Exact lattice coordinates, the fold and singleton cuts
+
+Write $b=SB$ and $z=Sy$. Every $z\in\mathcal L$ has a unique expression
+
+$$
+z=i+\{n\alpha\},\qquad i,n\in\mathbb Z,
+\qquad z=(i-\lfloor n\alpha\rfloor)+n\alpha.
+\tag{182.7}
+$$
+
+Uniqueness follows from irrationality. Here $i=\lfloor z\rfloor$ lies in the computable finite range $\lfloor-b\rfloor\le i\le\lfloor b\rfloor$. A track consists of a mode $v$ and such an integer $i$; the remaining coordinate is $n\in\mathbb Z$. Retain only representatives with $-b\le i+\{n\alpha\}\le b$.
+
+For an edge write $Sd_e=p_e+q_e\alpha$ with integers $p_e,q_e$. With $t=\{n\alpha\}$ its exact target coordinates satisfy
+
+$$
+n'=n+q_e,\qquad
+i'=i+p_e+\lfloor t+q_e\alpha\rfloor.
+\tag{182.8}
+$$
+
+The source guard, source and target bounds, and the finitely many possibilities for the floor in (182.8) are comparisons of $t$ with finitely many cuts in $K$. For example the target bound can be tested directly on $i+t+Sd_e$. Split at every floor discontinuity and every guard or bound cut. Keep each cut in $[0,1)$ as its own singleton cell with its exact comparison, in addition to the complementary open cells. A singleton guard is therefore an equality test, not a discarded cell. Negative $p_e,q_e,d_e$ and zero increments require the same finite tests.
+
+Fold $n$ to the one-sided position $m=|n|$, retaining its sign as finite control. Use only the positive sign at $m=0$. For $m>0$, if $t_m=\{m\alpha\}$, the positive track uses $t_m$ and the negative track uses $1-t_m$; at zero the phase is exactly zero. Add the reflected cuts $1-\beta$ needed for the negative tracks. If $Q=\max_e|q_e|$, then for $m>Q$ the update $n'=n+q_e$ keeps its sign $\sigma\in\{1,-1\}$ and becomes
+
+$$
+m'=m+\sigma q_e.
+\tag{182.9}
+$$
+
+For $m\le Q$ compute the source sign, target sign and target position in a finite exact table. This handles crossings of zero, arrival at zero and departure from its unique representative. A fixed positive or negative position displacement is first-order definable by a fixed number of successor steps. The finite table uses named positions in the one-sided order.
+
+Label position $m\ge0$ by the open or singleton cell of $t_m$ for this finite cut set. Add finitely many fixed-position marks for the coordinates of $J_S$ and, if desired, for the finite fold table. Every point of $J_S$ has computable integer coefficients, hence a computable position and track. Equations (182.7)–(182.9) and the exact tests give a finite-track first-order interpretation of $G_{\mathcal L}$, retaining a separate edge relation for each original label, in this labelled one-sided word.
+
+This is the $P=1$, no-copy-multiplication specialization of the construction headed “Interpretation over one rotation word” in the [assignment-threshold volume, proof of Theorem 6.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#6-增补一decidability-under-a-coefficient-line-certificate). It has finitely many tracks but still infinitely many possible positions. It supplies no finite-state presentation of the full feasible-word language.
+
+### 182.3. The effective generalized almost-periodicity input
+
+For clarity, the effectiveness required in this reuse is the one already proved in Theorem 6.1, not a bare appeal to irrational density. All cuts and all fixed marks here are effective. If a cut $\beta\in[0,1)$ is written uniquely as $r+s\alpha$ with $r,s\in\mathbb Q$, the equation $\{m\alpha\}=\beta$ implies $s=m$ and $r=-\lfloor m\alpha\rfloor$. Thus a cut is hit at at most one nonnegative integer index, and that index or its nonexistence is decidable by exact coefficients and order. In particular the cut zero is hit just at zero. The reflected cuts have the same property.
+
+Choose a computable prefix ending after all cut hits and fixed marks. On its tail the coding uses only open cells. For a specified factor length $r$, pull the cuts back by the shifts $0,\alpha,\ldots,(r-1)\alpha$ on the circle. Their finitely many nonempty open itinerary cells give exactly the tail factors: every such cell is visited arbitrarily late by irrational rotation, and tail factors cannot start on a pulled-back cut. For each open cell $C$, search for $N$ such that
+
+$$
+\bigcup_{k=0}^{N} R^{-k}C=\mathbb R/\mathbb Z,
+\qquad R(t)=t+\alpha\pmod1.
+\tag{182.10}
+$$
+
+Each finite cover test is decidable by exact interval comparisons over $K$, retaining open endpoints in the cover test. Minimality gives an open cover by all these backward translates, and compactness gives a finite subcover, so the search terminates. The maximum of the resulting gap bounds controls all tail factors of length $r$. Factors not in that tail list start only in the computed finite prefix, where their occurrences can be inspected directly. Together with computability of the word, this gives a computable generalized almost-periodicity regulator, including the disappearance bounds for factors with only finitely many occurrences.
+
+Consequently the monadic second-order theory of this word is decidable by An. A. Muchnik, Yu. L. Pritykin and A. L. Semenov, *Sequences close to periodic*, [arXiv:0903.5316v1, Theorem 3.1.6](https://arxiv.org/html/0903.5316v1#S3.SS1.Thmtheorem6), exactly the external criterion cited as [4] in the assignment-threshold volume. Finite-track first-order interpretations reduce the graph sentences below to that word theory.
+
+### 182.4. The two orientations of reachability and the visit-to-$J$ test
+
+Every edge label in (182.2) is injective on its domain. The lattice graph therefore has finite outdegree both in the forward direction and in the true reverse direction. For the reverse of $e:v\to w$, the increment is $-d_e$ and the input guard is $I_e+d_e$, with both endpoint bounds still imposed; it is not obtained by negating the increment while leaving the old guard unchanged. Point guards and zero increments preserve finite degree in both directions.
+
+For $D=+$ or $D=-$, let $R_D(J_S)$ be the vertices reachable by a finite path from $J_S$ in that direction, allowing length zero. Use the following test, exactly as in the “Finite boundary witnesses” part of the proof of Theorem 6.1:
+
+$$
+\exists D\in\{+,-\}:\quad
+R_D(J_S)\text{ is infinite, or contains a positive-length directed cycle}.
+\tag{182.11}
+$$
+
+If a reachable set is infinite, finite outdegree makes path lengths from the finite set $J_S$ unbounded: only finitely many vertices can be reached within any fixed number of steps. If it contains a cycle, reach that cycle and repeat it. In the reverse case, reverse each resulting finite walk to obtain a forward walk ending in $J_S$. Thus either case gives arbitrarily long forward walks visiting $J_S$.
+
+Conversely, split any forward walk at one of its visits to $J_S$. Its suffix is contained in $R_+(J_S)$, and its prefix, read backwards, is contained in $R_-(J_S)$. If both reachable sets are finite and acyclic, each portion has a uniform length bound; for nonempty reachable sets their sum is at most $|R_+(J_S)|+|R_-(J_S)|-2$. This excludes arbitrarily long walks visiting $J_S$. Both the infinite-reach case and the finite-but-cyclic case are necessary in (182.11); a zero-increment loop is already a positive-length cycle.
+
+Here are the monadic tests explicitly. Use one monadic set per track. A vertex is reachable from a specified start set precisely when it belongs to every tuple of vertex sets containing those starts and closed under the directed edge relations. The finite-path reachable set itself is such a closed tuple, proving this definition in both directions. Infinitude is unboundedness of the representative position, because there are only finitely many tracks. A reachable cycle is expressed by a reachable vertex $x$, an edge $x\to y$, and reachability of $x$ from $y$; the return may have length zero, so self-loops are included. Reachability with a variable singleton start is expressed by the same closure formula. The finite set $J_S$, valid tracks, forward edges and reverse edges are all definable in the word interpretation. Hence (182.11) is an effective monadic second-order decision.
+
+By (182.6), (182.11) is equivalent to arbitrarily long real paths in (182.2). Finally, such real paths yield an infinite real path by finite branching in the edge labels, a diagonal choice of fixed finite prefixes, and compactness of the initial interval. Each prefix feasibility set is closed, including all guard contacts, so the limiting input realizes every chosen prefix. Conversely an infinite path has all its finite prefixes. This proves Theorem 182.1. The infinite path obtained by compactness need not start at a lattice point or at $J$; the algorithm only used lattice saturation on finite words. $\square$
+
+### 182.5. Actual two-state matrices and the physical fixed start
+
+Retain exactly the physical hypotheses of §180 and Proposition 181.2. Alice has a finite primitive directed multigraph with prescribed start $v_0$, free terminal vertex and labelled duration-one edges. Bob has the complete two-state graph, including both loops, with both endpoints free. Every physical payoff matrix is finite and $K$-valued. Alice chooses her entire legal word before Bob minimizes over all responding walks. Starting with the literal row $A=(0,0)$, the terminal score is
+
+$$
+A'_j=\min_{i=0,1}(A_i+Q_e(i,j)),\qquad
+x=A_0-A_1,\quad m=(A_0+A_1)/2,\qquad F=\min_j A_j=m-|x|/2.
+\tag{182.12}
+$$
+
+Splitting at Bob's last transition verifies that this is the minimum over actual complete Bob walks, with their edge identities and free endpoints. No choice of minimizing parent, assignment or virtual row changes that physical minimum.
+
+Use the exact normal form (180.12). At a reachable lifted vertex $\nu=(v,o)$ set $y=ox$. For an edge with physical uncut sign $s_e$, offset $k_e$ and guard $[l_e,u_e]$, set $o'=os_e$. On the lift,
+
+$$
+y'=\operatorname{clip}_{I_{e,o}}(y)+d_{e,o},\qquad
+d_{e,o}=o'k_e,\qquad
+m'-m=t_e-\tfrac12\operatorname{dist}(y,I_{e,o}).
+\tag{182.13}
+$$
+
+Here $I_{e,1}=[l_e,u_e]$ and $I_{e,-1}=[-u_e,-l_e]$. For a constant projective map use the sign convention $s_e=1$ and its exact singleton guard, as in Proposition 180.3. All parameters are effective in $K$. Choose $B>0$ in $K$ containing zero and every projective output in absolute value, for example one plus the maximum of the absolute endpoints of all lifted output intervals. All physical trajectories then remain in $[-B,B]$ after lifting.
+
+**Theorem 182.2 (Closed interior equality for the full lifted critical graph).** Supply exact data $h,\Lambda,U(\nu),c_e\in K$ on the reachable orientation lift satisfying
+
+$$
+|h|<1/2,\qquad c_e\ge0,\qquad
+t_e-hd_e=\Lambda+U(\omega)-U(\nu)-c_e
+\quad(e:\nu\to\omega).
+\tag{182.14}
+$$
+
+Equality $V=\Lambda$ is decidable. On equality its exact value is the field element $\Lambda$, and a predetermined legal physical infinite word attains this rate from the prescribed start and literal zero row. On strictness an exact terminating search computes a rational $\epsilon>0$ with $V\le\Lambda-\epsilon$.
+
+Proof. Put $z=y-\operatorname{clip}_{I_e}(y)$. The physical identity (181.28) is
+
+$$
+\begin{aligned}
+m'-m&=\Lambda+U(\omega)-U(\nu)+h(y'-y)-\ell_e(y),\\
+\ell_e(y)&=c_e+|z|/2-hz
+\ \ge\ c_e+(1/2-|h|)|z|.
+\end{aligned}
+\tag{182.15}
+$$
+
+Since $|h|<1/2$, zero loss means exactly $c_e=0$ and $y\in I_e$, including equality at either endpoint and singleton guards. Thus the zero-loss graph is precisely (182.2) on the critical edges, with an arbitrary finite critical mode graph and arbitrary signed increments. Theorem 182.1 decides arbitrarily long tight lengths. Proposition 181.2 identifies this with $V=\Lambda$, and (182.15) gives the uniform cap.
+
+We spell out why the virtual input in that decision gives the actual physical fixed-start result. Take an infinite tight real path beginning at a reachable lift vertex $\nu=(v,o)$ and $y_0\in[-B,B]$. Its virtual physical row of mean zero has difference $x_0=oy_0$. Summation of (182.15) gives its free-terminal suffix scores $n\Lambda+O(1)$, since $U$, $hy$ and $-|y|/2$ are bounded. Reachability of $\nu$ supplies a fixed physical connector from $(v_0,1)$ ending at exactly that lift orientation. Let $A^{\mathrm c}$ be the actual finite row produced by that connector from zero, and let $C$ be the virtual physical row just chosen.
+
+For every suffix word $w$, monotonicity and common-scalar equivariance of column minima give
+
+$$
+\|T_w(A^{\mathrm c})-T_w(C)\|_\infty
+\le\|A^{\mathrm c}-C\|_\infty.
+\tag{182.16}
+$$
+
+Indeed the coordinatewise bounds $C-r\mathbf1\le A^{\mathrm c}\le C+r\mathbf1$ persist through each actual matrix. Taking the minimum terminal coordinate preserves the same bound. The connector followed by the projected tight word therefore has actual scores $n\Lambda+O(1)$; its fixed extra length does not change the rate. The actual post-connector row need not be tight and is not asserted to equal the virtual row. Edge choices are predetermined from the mathematical word, with no observation of Bob's chosen path. This is the physical transfer of (180.10) and Proposition 181.2, applied with the correct reachable orientation.
+
+If the viability test is negative, compactness gives a common length $N$ without any tight word from any reachable mode and input in $[-B,B]$. For each legal physical lifted word of length $N$, propagate the actual clipping maps and the loss (182.15), subdividing the input interval at all pulled-back clipping cuts. On each resulting closed piece the accumulated loss is affine over $K$; constant pieces cause no difficulty. Endpoint evaluation computes its exact minimum. The minimum $\delta_N$ over the finite word family and compact initial domains is strictly positive, by continuity and absence of a zero-loss word. Enumerating $N$ until $\delta_N>0$ terminates on this branch. Block summation yields
+
+$$
+V\le\Lambda-\delta_N/N,
+\qquad 0<\epsilon<\delta_N/N,\quad\epsilon\in\mathbb Q.
+\tag{182.17}
+$$
+
+Exact order comparisons find such an $\epsilon$. This is the strict-loss search of Proposition 181.2, now preceded by a terminating equality decision. The existence and prescribed-start convention for the literal limiting value are unchanged from §§180–181; the bounded spread and primitive physical connectors used there still apply. The orientation lift and the critical graph themselves need not be primitive. $\square$
+
+### 182.6. Exact minimization of the cycle cap, including endpoints
+
+On the full finite orientation lift reachable from $(v_0,1)$, enumerate all directed simple cycles, with their actual edge identities. For a cycle $C$ put $T_C=\sum_{e\in C}t_e$ and $D_C=\sum_{e\in C}d_e$. Define
+
+$$
+\Lambda(h)=\max_C\frac{T_C-hD_C}{|C|},\qquad
+\Lambda_*=\min_{-1/2\le h\le1/2}\Lambda(h).
+\tag{182.18}
+$$
+
+Every closed walk decomposes into simple cycles, so no other cycle means are needed. There are finitely many affine lines with coefficients in $K$. Evaluate their maximum at the two endpoints and at all intersections of unequal-slope lines lying in the interval. These finitely many exact candidates determine the minimum; a flat minimizing interval is included by its endpoints. Thus $\Lambda_*\in K$ and a minimizing $h_*\in K$ are computable exactly. If a boundary point is minimizing, choose it. Otherwise a minimizing candidate lies strictly inside the interval.
+
+For the chosen slope give every lifted edge weight $a_e=t_e-h_*d_e-\Lambda_*$. No cycle has positive weight. Add an auxiliary root with zero-weight arcs to every vertex and take $U(\nu)$ to be the maximum weight of a path to $\nu$. Deleting nonpositive cycles leaves a simple path, so these are finite maxima in $K$. Then
+
+$$
+c_e=U(\omega)-U(\nu)-a_e\ge0,
+\tag{182.19}
+$$
+
+which gives the exact potential data (182.14). The root is only a device for computing the potential; it is not a physical move. The reachable lift is strongly connected by Proposition 180.3, and the construction also makes sense without that property.
+
+**Corollary 182.3 (Equality at the optimal cycle cap).** For every physical input of §182.5, an algorithm computes $\Lambda_*\in K$ and decides exactly between $V=\Lambda_*$ and $V<\Lambda_*$. On equality it returns $V=\Lambda_*$ exactly. On strictness it returns a positive rational $\epsilon$ with $V\le\Lambda_*-\epsilon$.
+
+Proof. If the selected minimizer is interior, use Theorem 182.2 with (182.19). If it is $1/2$ or $-1/2$, use the closed simple-cycle/difference-constraint criterion of Theorem 180.1 on the reachable orientation lift, exactly as in Proposition 180.3. That endpoint result also supplies physical fixed-start transfer and the terminating rational-gap search. At an endpoint one clipping direction has zero loss coefficient, so one must use its one-sided zero-loss condition, rather than impose the two-sided tight graph of Theorem 182.2. This covers all minimizers, including a flat minimum touching an endpoint. $\square$
+
+The word “optimal” here refers to the family of cycle caps (182.18). It does not identify that cap with the value before equality is tested. If the strict branch occurs, this procedure has not computed the exact lower value or proved its membership in $K$.
+
+### 182.7. Singleton guards and the strictly interior three-reflection threshold
+
+A constant projective map is covered without deleting its physical letter. In the chosen lift its point guard permits exactly one tight input, and on that input its update is still the translation $y\mapsto y+d_e$. The saturation formula, exact singleton letters in the rotation coding and the finite-degree argument all apply. In the physical strict-loss search the same matrix continues to act on every input, with positive loss away from its point guard when the slope is interior. Likewise a zero increment may give a tight loop; the cycle alternative in (182.11) detects it even when the reachable set is finite. Arbitrary positive and negative increments, and mixtures of them within a single critical component, are already admitted by (182.8)–(182.9).
+
+For a nonperiodic application, retain the actual three-reflection matrices (181.6), with $q=\sqrt2$, $L=1+q$, $M=4$ and $W>q$. Their uncut physical maps are $x'=-x+k_s$ on the guards
+
+$$
+\begin{array}{c|c|c}
+s&I_s&k_s\\ \hline
+a&[0,W]&-4\\
+b&[-4-q,-4]&-3\\
+c&[-4-W,-4-q]&-4-q
+\end{array}
+\tag{182.20}
+$$
+
+and all have mean reward $\lambda$ before clipping. On sheet $o$ each lifted step has increment $-ok_s$ and guard $oI_s$, with the reflected interval put in increasing order. Formula (181.10) gives
+
+$$
+\Lambda(h)=\lambda+\frac L2|h|,\qquad
+h_*=0,\qquad \Lambda_*=\lambda.
+\tag{182.21}
+$$
+
+This minimizer is strictly interior and unique; the endpoint caps are larger by $L/4$. All lifted edges are critical at zero. Theorem 182.2 applies to their full guarded graph, and Theorem 181.1 supplies the explicit outcome
+
+$$
+V_W=\lambda\ \Longleftrightarrow\ W\ge L,
+\qquad W>q.
+\tag{182.22}
+$$
+
+In particular the closed contact $W=L$ is accepted. The actual zero-start pairs $ab$ below the return phase $q$ and $ac$ at or above it give the irrational rotation (181.11), with its literal free-terminal scores (181.12). For $q<W<L$ the strict branch returns a rational gap; the earlier exact $W=2$ certificate gives $V_2\le\lambda-1/660$. At $W=L$ no simple lifted cycle persists tightly and no eventually periodic physical word attains $\lambda$, by §181.5–181.6. The present decision therefore covers this threshold without substituting a periodic witness or a finite automaton for its nonregular tight language.
+
+### 182.8. Attribution, scope and evidence
+
+Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4, Equations (6)–(7)](https://arxiv.org/html/2603.21449v1#S4.E6), supply the primitive-graph offline objective and free Bob endpoints. Their [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) asks for finite-time exact recovery for arbitrary primitive inputs with $K$-valued payoffs and asks whether the value always lies in $K$. Those are the literature version and conventions used here.
+
+The one-sided rotation-word interpretation with a sign fold, exact cut-hit tests, effective generalized almost-periodicity regulator, monadic reachability and two-orientation visit-to-$J$ criterion are reused from the assignment-threshold volume, Theorem 6.1 and its proof. That volume credits the earlier two-state rotation-word argument and cites Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6, for the external monadic decision criterion. The present deduction does not claim those methods as new. The two-state normal form, orientation bookkeeping and affine cycle-cap calculation are inherited from Continuation I §97 and §180; the interior compactness/loss equivalence and actual-row transfer are Proposition 181.2. The reflection threshold, its nonperiodicity and its finite-state obstruction are Theorem 181.1 and §181.6. The added step is the direct full-domain, label-preserving least-input saturation (182.3)–(182.6), which permits that existing decision machinery to cover every bounded one-coordinate critical translation graph. No broad literature novelty or solution of general Q6.1 is claimed.
+
+The research input for this addition is `q61-lattice-saturation-owner.txt`, read together with the above volumes at Theory checkout `5af30f80d0da3c09de237c12d40e94a3a84157c7`. The separately developed `q61/independent-proof.txt` treats a narrower synchronized rotation atlas with arbitrary finite mode constraints; no atlas hypothesis or substitution-language assertion from that subclass is needed for Theorem 182.1. The accompanying local exact replay checks finite label-preserving lattice witnesses, including singleton feasibility, signed and zero increments, a terminal endpoint visit and the folded coordinate identities. It is finite arithmetic evidence for those identities, not an implementation or experimental verification of the MSO decision theorem. The unbounded-length decision and its physical consequence are established by the proofs and the cited external criterion. No formal/kernel or Lean verification is asserted.
+
+The remaining Q6.1 branches include exact recovery and field membership when $V<\Lambda_*$, even for complete two-state Bob, and the general problem for arbitrary Bob graphs. Missing transitions are not finite entries of a complete two-state matrix and are not covered by (182.13). No conclusion about those graphs, all higher-dimensional projective dynamics or the separate Q6.2 follows from this one-coordinate equality decision.
+
+## 追加锚（本行以下为增补区）
+
+## 183. Exact values for finite physical score graphs
+
+**Theorem 183.1 (Exact reachability and the finite score branch).**
+In the same physical two-state setting, it is decidable whether
+a given phase and field-valued projective score are reachable
+from the literal zero row. It is also decidable whether the
+reachable projective graph is finite. On the finite branch the
+literal value and an attaining period are computable exactly.
+The branch includes every instance in which the all-edge
+closed-guard test gives a bound on entirely uncut word length.
+
+*Proof.* Use the lattice and rotation-word representation of
+§182 with every physical edge. All states reached from zero stay
+in that lattice. An uncut edge uses the bounded successor offset
+of §182. A strict clip is a reset to one of the fixed outputs
+$l_e+d_e$ or $u_e+d_e$ in lifted coordinates. Its domain is a
+strict cut comparison and its target track and lattice position
+are fixed and computable. This is another first-order edge
+relation over the same rotation word. Add a finite position
+mark for every reset target and for the literal zero state.
+Reachability of a specified field point first tests lattice
+membership, then applies the monadic reachability formula.
+Finiteness of that reachable set is the assertion that its word
+positions are bounded, since the number of tracks is finite.
+Enumerating a finite reachable graph by breadth-first search
+now terminates. Its edge weight is the true mean increment in
+(180.12). The free-terminal correction is bounded, so its maximum
+reachable cycle mean equals the literal value. A path from zero
+followed by repetitions of an attaining cycle gives the rate.
+
+The saturation test uses guards and translations, so it also
+tests uncut viability with every edge included. If it excludes
+arbitrarily long entirely uncut words, exact closed-interval
+feasibility finds a forbidden length $N$. Every reachable state
+then comes from zero or from one of the finitely many last reset
+outputs, followed by fewer than $N$ uncut edges. This supplies
+the claimed sufficient condition for a finite graph. $\square$
+
+The finite-state step extends the reset argument of
+[Continuation I, Corollary 63.2 and Theorem 64.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md)
+from the specified two-translation setting to arbitrary finitely many
+signed translations in the lifted system.
+
+**Corollary 183.2 (Exact computation at every three-reflection width).**
+For the physical family (181.6) over $\mathbb Q(\sqrt2)$, the exact
+value is computable throughout $W>\sqrt2$. At $W=2$ it is
+
+$$
+V_2=\lambda+\frac{2\sqrt2-3}{20}.
+$$
+
+*Proof.* For $W\ge1+\sqrt2$ use the actual word of Theorem 181.1.
+For $\sqrt2<W<1+\sqrt2$, the impossibility of an infinite uncut
+path in §181.3 gives the finite branch of Theorem 183.1. This
+yields the exact value for each field-valued width in that interval.
+
+For $W=2$ the following table is a direct certificate on the
+actual difference $x$ of (181.2). Write $(a,b)=a+b\sqrt2$ and
+$c_*=3-2\sqrt2>0$. The potential is $H(x)=j c_*$ for the
+listed integer $j$. Each final column gives the successor row
+for the corresponding physical letter.
+
+| Row | $x$ | $j$ | $a$ | $b$ | $c$ |
+| --- | --- | --- | --- | --- | --- |
+| 0 | $(0,0)$ | 0 | 1 | 2 | 0 |
+| 1 | $(-4,0)$ | 1 | 1 | 2 | 0 |
+| 2 | $(1,0)$ | 2 | 3 | 2 | 0 |
+| 3 | $(-5,0)$ | 3 | 1 | 4 | 0 |
+| 4 | $(2,0)$ | 4 | 5 | 2 | 0 |
+| 5 | $(-6,0)$ | 5 | 1 | 6 | 7 |
+| 6 | $(1,1)$ | 0 | 5 | 2 | 0 |
+| 7 | $(2,-1)$ | 6 | 8 | 2 | 0 |
+| 8 | $(-6,1)$ | 7 | 1 | 9 | 0 |
+| 9 | $(3,-1)$ | 8 | 10 | 2 | 0 |
+| 10 | $(-7,1)$ | 9 | 1 | 6 | 11 |
+| 11 | $(3,-2)$ | 10 | 12 | 2 | 0 |
+| 12 | $(-7,2)$ | 11 | 1 | 13 | 0 |
+| 13 | $(4,-2)$ | 12 | 14 | 2 | 0 |
+| 14 | $(-8,2)$ | 13 | 1 | 15 | 0 |
+| 15 | $(5,-2)$ | 14 | 5 | 2 | 0 |
+
+Substitution into the three clipping maps of (181.4)–(181.5)
+verifies the successor columns and, for each edge, the inequality
+
+$$
+-10\operatorname{dist}(x,I_s)\le -c_*+H(x')-H(x).
+$$
+
+All 48 comparisons can be performed with integer signs and squares
+in the displayed basis. The word starting at row 0 stays in the
+table, so summation and the bounded endpoint correction give
+$V_2\le\lambda-c_*/20$. From row 0 the physical connector
+`babacabacaba` reaches row 14. The period `bacabacaba` returns
+row 14 to itself and has total guard distance $c_*$. Its repeated
+mean is $\lambda-c_*/20$ with both Bob endpoints free, proving
+attainment. $\square$
+
+## 追加锚（本行以下为增补区）

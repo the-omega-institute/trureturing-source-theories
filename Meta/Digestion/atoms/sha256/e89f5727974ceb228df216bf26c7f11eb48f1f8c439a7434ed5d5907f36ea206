@@ -1,0 +1,23 @@
+### 182.5. Actual two-state matrices and the physical fixed start
+
+Retain exactly the physical hypotheses of §180 and Proposition 181.2. Alice has a finite primitive directed multigraph with prescribed start $v_0$, free terminal vertex and labelled duration-one edges. Bob has the complete two-state graph, including both loops, with both endpoints free. Every physical payoff matrix is finite and $K$-valued. Alice chooses her entire legal word before Bob minimizes over all responding walks. Starting with the literal row $A=(0,0)$, the terminal score is
+
+$$
+A'_j=\min_{i=0,1}(A_i+Q_e(i,j)),\qquad
+x=A_0-A_1,\quad m=(A_0+A_1)/2,\qquad F=\min_j A_j=m-|x|/2.
+\tag{182.12}
+$$
+
+Splitting at Bob's last transition verifies that this is the minimum over actual complete Bob walks, with their edge identities and free endpoints. No choice of minimizing parent, assignment or virtual row changes that physical minimum.
+
+Use the exact normal form (180.12). At a reachable lifted vertex $\nu=(v,o)$ set $y=ox$. For an edge with physical uncut sign $s_e$, offset $k_e$ and guard $[l_e,u_e]$, set $o'=os_e$. On the lift,
+
+$$
+y'=\operatorname{clip}_{I_{e,o}}(y)+d_{e,o},\qquad
+d_{e,o}=o'k_e,\qquad
+m'-m=t_e-\tfrac12\operatorname{dist}(y,I_{e,o}).
+\tag{182.13}
+$$
+
+Here $I_{e,1}=[l_e,u_e]$ and $I_{e,-1}=[-u_e,-l_e]$. For a constant projective map use the sign convention $s_e=1$ and its exact singleton guard, as in Proposition 180.3. All parameters are effective in $K$. Choose $B>0$ in $K$ containing zero and every projective output in absolute value, for example one plus the maximum of the absolute endpoints of all lifted output intervals. All physical trajectories then remain in $[-B,B]$ after lifting.
+

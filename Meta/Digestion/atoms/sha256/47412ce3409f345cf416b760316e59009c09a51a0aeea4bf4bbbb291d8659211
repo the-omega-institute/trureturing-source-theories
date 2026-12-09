@@ -1,0 +1,34 @@
+### 182.7. Singleton guards and the strictly interior three-reflection threshold
+
+A constant projective map is covered without deleting its physical letter. In the chosen lift its point guard permits exactly one tight input, and on that input its update is still the translation $y\mapsto y+d_e$. The saturation formula, exact singleton letters in the rotation coding and the finite-degree argument all apply. In the physical strict-loss search the same matrix continues to act on every input, with positive loss away from its point guard when the slope is interior. Likewise a zero increment may give a tight loop; the cycle alternative in (182.11) detects it even when the reachable set is finite. Arbitrary positive and negative increments, and mixtures of them within a single critical component, are already admitted by (182.8)–(182.9).
+
+For a nonperiodic application, retain the actual three-reflection matrices (181.6), with $q=\sqrt2$, $L=1+q$, $M=4$ and $W>q$. Their uncut physical maps are $x'=-x+k_s$ on the guards
+
+$$
+\begin{array}{c|c|c}
+s&I_s&k_s\\ \hline
+a&[0,W]&-4\\
+b&[-4-q,-4]&-3\\
+c&[-4-W,-4-q]&-4-q
+\end{array}
+\tag{182.20}
+$$
+
+and all have mean reward $\lambda$ before clipping. On sheet $o$ each lifted step has increment $-ok_s$ and guard $oI_s$, with the reflected interval put in increasing order. Formula (181.10) gives
+
+$$
+\Lambda(h)=\lambda+\frac L2|h|,\qquad
+h_*=0,\qquad \Lambda_*=\lambda.
+\tag{182.21}
+$$
+
+This minimizer is strictly interior and unique; the endpoint caps are larger by $L/4$. All lifted edges are critical at zero. Theorem 182.2 applies to their full guarded graph, and Theorem 181.1 supplies the explicit outcome
+
+$$
+V_W=\lambda\ \Longleftrightarrow\ W\ge L,
+\qquad W>q.
+\tag{182.22}
+$$
+
+In particular the closed contact $W=L$ is accepted. The actual zero-start pairs $ab$ below the return phase $q$ and $ac$ at or above it give the irrational rotation (181.11), with its literal free-terminal scores (181.12). For $q<W<L$ the strict branch returns a rational gap; the earlier exact $W=2$ certificate gives $V_2\le\lambda-1/660$. At $W=L$ no simple lifted cycle persists tightly and no eventually periodic physical word attains $\lambda$, by §181.5–181.6. The present decision therefore covers this threshold without substituting a periodic witness or a finite automaton for its nonregular tight language.
+
