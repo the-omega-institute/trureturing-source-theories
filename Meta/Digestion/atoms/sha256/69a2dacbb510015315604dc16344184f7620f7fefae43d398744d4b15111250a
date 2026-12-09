@@ -1,0 +1,6 @@
+**Corollary 182.3 (Equality at the optimal cycle cap).** For every physical input of §182.5, an algorithm computes $\Lambda_*\in K$ and decides exactly between $V=\Lambda_*$ and $V<\Lambda_*$. On equality it returns $V=\Lambda_*$ exactly. On strictness it returns a positive rational $\epsilon$ with $V\le\Lambda_*-\epsilon$.
+
+Proof. If the selected minimizer is interior, use Theorem 182.2 with (182.19). If it is $1/2$ or $-1/2$, use the closed simple-cycle/difference-constraint criterion of Theorem 180.1 on the reachable orientation lift, exactly as in Proposition 180.3. That endpoint result also supplies physical fixed-start transfer and the terminating rational-gap search. At an endpoint one clipping direction has zero loss coefficient, so one must use its one-sided zero-loss condition, rather than impose the two-sided tight graph of Theorem 182.2. This covers all minimizers, including a flat minimum touching an endpoint. $\square$
+
+The word “optimal” here refers to the family of cycle caps (182.18). It does not identify that cap with the value before equality is tested. If the strict branch occurs, this procedure has not computed the exact lower value or proved its membership in $K$.
+

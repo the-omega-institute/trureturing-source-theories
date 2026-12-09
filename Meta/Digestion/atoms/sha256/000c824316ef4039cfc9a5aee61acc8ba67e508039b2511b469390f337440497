@@ -1,0 +1,37 @@
+**Corollary 183.2 (Exact computation at every three-reflection width).**
+For the physical family (181.6) over $\mathbb Q(\sqrt2)$, the exact
+value is computable throughout $W>\sqrt2$. At $W=2$ it is
+
+$$
+V_2=\lambda+\frac{2\sqrt2-3}{20}.
+$$
+
+*Proof.* For $W\ge1+\sqrt2$ use the actual word of Theorem 181.1.
+For $\sqrt2<W<1+\sqrt2$, the impossibility of an infinite uncut
+path in §181.3 gives the finite branch of Theorem 183.1. This
+yields the exact value for each field-valued width in that interval.
+
+For $W=2$ the following table is a direct certificate on the
+actual difference $x$ of (181.2). Write $(a,b)=a+b\sqrt2$ and
+$c_*=3-2\sqrt2>0$. The potential is $H(x)=j c_*$ for the
+listed integer $j$. Each final column gives the successor row
+for the corresponding physical letter.
+
+| Row | $x$ | $j$ | $a$ | $b$ | $c$ |
+| --- | --- | --- | --- | --- | --- |
+| 0 | $(0,0)$ | 0 | 1 | 2 | 0 |
+| 1 | $(-4,0)$ | 1 | 1 | 2 | 0 |
+| 2 | $(1,0)$ | 2 | 3 | 2 | 0 |
+| 3 | $(-5,0)$ | 3 | 1 | 4 | 0 |
+| 4 | $(2,0)$ | 4 | 5 | 2 | 0 |
+| 5 | $(-6,0)$ | 5 | 1 | 6 | 7 |
+| 6 | $(1,1)$ | 0 | 5 | 2 | 0 |
+| 7 | $(2,-1)$ | 6 | 8 | 2 | 0 |
+| 8 | $(-6,1)$ | 7 | 1 | 9 | 0 |
+| 9 | $(3,-1)$ | 8 | 10 | 2 | 0 |
+| 10 | $(-7,1)$ | 9 | 1 | 6 | 11 |
+| 11 | $(3,-2)$ | 10 | 12 | 2 | 0 |
+| 12 | $(-7,2)$ | 11 | 1 | 13 | 0 |
+| 13 | $(4,-2)$ | 12 | 14 | 2 | 0 |
+| 14 | $(-8,2)$ | 13 | 1 | 15 | 0 |
+| 15 | $(5,-2)$ | 14 | 5 | 2 | 0 |

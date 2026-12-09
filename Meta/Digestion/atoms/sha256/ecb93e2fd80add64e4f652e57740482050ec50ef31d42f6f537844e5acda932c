@@ -1,0 +1,35 @@
+### 182.2. Exact lattice coordinates, the fold and singleton cuts
+
+Write $b=SB$ and $z=Sy$. Every $z\in\mathcal L$ has a unique expression
+
+$$
+z=i+\{n\alpha\},\qquad i,n\in\mathbb Z,
+\qquad z=(i-\lfloor n\alpha\rfloor)+n\alpha.
+\tag{182.7}
+$$
+
+Uniqueness follows from irrationality. Here $i=\lfloor z\rfloor$ lies in the computable finite range $\lfloor-b\rfloor\le i\le\lfloor b\rfloor$. A track consists of a mode $v$ and such an integer $i$; the remaining coordinate is $n\in\mathbb Z$. Retain only representatives with $-b\le i+\{n\alpha\}\le b$.
+
+For an edge write $Sd_e=p_e+q_e\alpha$ with integers $p_e,q_e$. With $t=\{n\alpha\}$ its exact target coordinates satisfy
+
+$$
+n'=n+q_e,\qquad
+i'=i+p_e+\lfloor t+q_e\alpha\rfloor.
+\tag{182.8}
+$$
+
+The source guard, source and target bounds, and the finitely many possibilities for the floor in (182.8) are comparisons of $t$ with finitely many cuts in $K$. For example the target bound can be tested directly on $i+t+Sd_e$. Split at every floor discontinuity and every guard or bound cut. Keep each cut in $[0,1)$ as its own singleton cell with its exact comparison, in addition to the complementary open cells. A singleton guard is therefore an equality test, not a discarded cell. Negative $p_e,q_e,d_e$ and zero increments require the same finite tests.
+
+Fold $n$ to the one-sided position $m=|n|$, retaining its sign as finite control. Use only the positive sign at $m=0$. For $m>0$, if $t_m=\{m\alpha\}$, the positive track uses $t_m$ and the negative track uses $1-t_m$; at zero the phase is exactly zero. Add the reflected cuts $1-\beta$ needed for the negative tracks. If $Q=\max_e|q_e|$, then for $m>Q$ the update $n'=n+q_e$ keeps its sign $\sigma\in\{1,-1\}$ and becomes
+
+$$
+m'=m+\sigma q_e.
+\tag{182.9}
+$$
+
+For $m\le Q$ compute the source sign, target sign and target position in a finite exact table. This handles crossings of zero, arrival at zero and departure from its unique representative. A fixed positive or negative position displacement is first-order definable by a fixed number of successor steps. The finite table uses named positions in the one-sided order.
+
+Label position $m\ge0$ by the open or singleton cell of $t_m$ for this finite cut set. Add finitely many fixed-position marks for the coordinates of $J_S$ and, if desired, for the finite fold table. Every point of $J_S$ has computable integer coefficients, hence a computable position and track. Equations (182.7)–(182.9) and the exact tests give a finite-track first-order interpretation of $G_{\mathcal L}$, retaining a separate edge relation for each original label, in this labelled one-sided word.
+
+This is the $P=1$, no-copy-multiplication specialization of the construction headed “Interpretation over one rotation word” in the [assignment-threshold volume, proof of Theorem 6.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#6-增补一decidability-under-a-coefficient-line-certificate). It has finitely many tracks but still infinitely many possible positions. It supplies no finite-state presentation of the full feasible-word language.
+

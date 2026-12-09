@@ -1,0 +1,46 @@
+**Theorem 182.2 (Closed interior equality for the full lifted critical graph).** Supply exact data $h,\Lambda,U(\nu),c_e\in K$ on the reachable orientation lift satisfying
+
+$$
+|h|<1/2,\qquad c_e\ge0,\qquad
+t_e-hd_e=\Lambda+U(\omega)-U(\nu)-c_e
+\quad(e:\nu\to\omega).
+\tag{182.14}
+$$
+
+Equality $V=\Lambda$ is decidable. On equality its exact value is the field element $\Lambda$, and a predetermined legal physical infinite word attains this rate from the prescribed start and literal zero row. On strictness an exact terminating search computes a rational $\epsilon>0$ with $V\le\Lambda-\epsilon$.
+
+Proof. Put $z=y-\operatorname{clip}_{I_e}(y)$. The physical identity (181.28) is
+
+$$
+\begin{aligned}
+m'-m&=\Lambda+U(\omega)-U(\nu)+h(y'-y)-\ell_e(y),\\
+\ell_e(y)&=c_e+|z|/2-hz
+\ \ge\ c_e+(1/2-|h|)|z|.
+\end{aligned}
+\tag{182.15}
+$$
+
+Since $|h|<1/2$, zero loss means exactly $c_e=0$ and $y\in I_e$, including equality at either endpoint and singleton guards. Thus the zero-loss graph is precisely (182.2) on the critical edges, with an arbitrary finite critical mode graph and arbitrary signed increments. Theorem 182.1 decides arbitrarily long tight lengths. Proposition 181.2 identifies this with $V=\Lambda$, and (182.15) gives the uniform cap.
+
+We spell out why the virtual input in that decision gives the actual physical fixed-start result. Take an infinite tight real path beginning at a reachable lift vertex $\nu=(v,o)$ and $y_0\in[-B,B]$. Its virtual physical row of mean zero has difference $x_0=oy_0$. Summation of (182.15) gives its free-terminal suffix scores $n\Lambda+O(1)$, since $U$, $hy$ and $-|y|/2$ are bounded. Reachability of $\nu$ supplies a fixed physical connector from $(v_0,1)$ ending at exactly that lift orientation. Let $A^{\mathrm c}$ be the actual finite row produced by that connector from zero, and let $C$ be the virtual physical row just chosen.
+
+For every suffix word $w$, monotonicity and common-scalar equivariance of column minima give
+
+$$
+\|T_w(A^{\mathrm c})-T_w(C)\|_\infty
+\le\|A^{\mathrm c}-C\|_\infty.
+\tag{182.16}
+$$
+
+Indeed the coordinatewise bounds $C-r\mathbf1\le A^{\mathrm c}\le C+r\mathbf1$ persist through each actual matrix. Taking the minimum terminal coordinate preserves the same bound. The connector followed by the projected tight word therefore has actual scores $n\Lambda+O(1)$; its fixed extra length does not change the rate. The actual post-connector row need not be tight and is not asserted to equal the virtual row. Edge choices are predetermined from the mathematical word, with no observation of Bob's chosen path. This is the physical transfer of (180.10) and Proposition 181.2, applied with the correct reachable orientation.
+
+If the viability test is negative, compactness gives a common length $N$ without any tight word from any reachable mode and input in $[-B,B]$. For each legal physical lifted word of length $N$, propagate the actual clipping maps and the loss (182.15), subdividing the input interval at all pulled-back clipping cuts. On each resulting closed piece the accumulated loss is affine over $K$; constant pieces cause no difficulty. Endpoint evaluation computes its exact minimum. The minimum $\delta_N$ over the finite word family and compact initial domains is strictly positive, by continuity and absence of a zero-loss word. Enumerating $N$ until $\delta_N>0$ terminates on this branch. Block summation yields
+
+$$
+V\le\Lambda-\delta_N/N,
+\qquad 0<\epsilon<\delta_N/N,\quad\epsilon\in\mathbb Q.
+\tag{182.17}
+$$
+
+Exact order comparisons find such an $\epsilon$. This is the strict-loss search of Proposition 181.2, now preceded by a terminating equality decision. The existence and prescribed-start convention for the literal limiting value are unchanged from §§180–181; the bounded spread and primitive physical connectors used there still apply. The orientation lift and the critical graph themselves need not be primitive. $\square$
+

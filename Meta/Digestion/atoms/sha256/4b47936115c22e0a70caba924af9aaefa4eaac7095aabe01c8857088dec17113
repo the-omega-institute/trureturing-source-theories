@@ -1,0 +1,20 @@
+### 182.4. The two orientations of reachability and the visit-to-$J$ test
+
+Every edge label in (182.2) is injective on its domain. The lattice graph therefore has finite outdegree both in the forward direction and in the true reverse direction. For the reverse of $e:v\to w$, the increment is $-d_e$ and the input guard is $I_e+d_e$, with both endpoint bounds still imposed; it is not obtained by negating the increment while leaving the old guard unchanged. Point guards and zero increments preserve finite degree in both directions.
+
+For $D=+$ or $D=-$, let $R_D(J_S)$ be the vertices reachable by a finite path from $J_S$ in that direction, allowing length zero. Use the following test, exactly as in the “Finite boundary witnesses” part of the proof of Theorem 6.1:
+
+$$
+\exists D\in\{+,-\}:\quad
+R_D(J_S)\text{ is infinite, or contains a positive-length directed cycle}.
+\tag{182.11}
+$$
+
+If a reachable set is infinite, finite outdegree makes path lengths from the finite set $J_S$ unbounded: only finitely many vertices can be reached within any fixed number of steps. If it contains a cycle, reach that cycle and repeat it. In the reverse case, reverse each resulting finite walk to obtain a forward walk ending in $J_S$. Thus either case gives arbitrarily long forward walks visiting $J_S$.
+
+Conversely, split any forward walk at one of its visits to $J_S$. Its suffix is contained in $R_+(J_S)$, and its prefix, read backwards, is contained in $R_-(J_S)$. If both reachable sets are finite and acyclic, each portion has a uniform length bound; for nonempty reachable sets their sum is at most $|R_+(J_S)|+|R_-(J_S)|-2$. This excludes arbitrarily long walks visiting $J_S$. Both the infinite-reach case and the finite-but-cyclic case are necessary in (182.11); a zero-increment loop is already a positive-length cycle.
+
+Here are the monadic tests explicitly. Use one monadic set per track. A vertex is reachable from a specified start set precisely when it belongs to every tuple of vertex sets containing those starts and closed under the directed edge relations. The finite-path reachable set itself is such a closed tuple, proving this definition in both directions. Infinitude is unboundedness of the representative position, because there are only finitely many tracks. A reachable cycle is expressed by a reachable vertex $x$, an edge $x\to y$, and reachability of $x$ from $y$; the return may have length zero, so self-loops are included. Reachability with a variable singleton start is expressed by the same closure formula. The finite set $J_S$, valid tracks, forward edges and reverse edges are all definable in the word interpretation. Hence (182.11) is an effective monadic second-order decision.
+
+By (182.6), (182.11) is equivalent to arbitrarily long real paths in (182.2). Finally, such real paths yield an infinite real path by finite branching in the edge labels, a diagonal choice of fixed finite prefixes, and compactness of the initial interval. Each prefix feasibility set is closed, including all guard contacts, so the limiting input realizes every chosen prefix. Conversely an infinite path has all its finite prefixes. This proves Theorem 182.1. The infinite path obtained by compactness need not start at a lattice point or at $J$; the algorithm only used lattice saturation on finite words. $\square$
+

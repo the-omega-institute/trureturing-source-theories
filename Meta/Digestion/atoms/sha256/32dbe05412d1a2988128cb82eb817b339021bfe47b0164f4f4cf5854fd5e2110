@@ -1,0 +1,52 @@
+**Theorem 182.1 (One-coordinate closed viability).** For the data (182.1), existence of real paths of arbitrarily large finite length in (182.2) is decidable. It is equivalent to existence of an infinite real path from some mode and some real input in $[-B,B]$. There is a computable positive integer scale $S$ and a finite set $J$ of phase-labelled endpoints such that every feasible finite edge word has a witness in the scaled lattice, with exactly the same edge labels, modes and length, visiting $J$. The decision uses the monadic second-order theory of an effectively generalized almost-periodic rotation word.
+
+Proof. We first prove the saturation assertion, then give the effective graph interpretation and decision.
+
+Fix a legal mode word $w=e_0\cdots e_{n-1}$ with visited modes $v_0,\ldots,v_n$, and put
+
+$$
+D_0=0,\qquad D_j=\sum_{i<j}d_{e_i}.
+$$
+
+Its complete feasible-input set is precisely
+
+$$
+F_w=
+\bigcap_{0\le j\le n}([-B,B]-D_j)
+\ \cap\!
+\bigcap_{0\le j<n}(I_{e_j}-D_j).
+\tag{182.3}
+$$
+
+This is a closed bounded interval, possibly empty or a singleton. If it is nonempty, choose its least element $a_w$. All endpoints in (182.3) belong to $K$, so $a_w\in K$. Since the lower endpoint is a maximum of a finite nonempty list of lower bounds, some active lower bound gives
+
+$$
+a_w+D_j=-B\quad(0\le j\le n),
+\qquad\hbox{or}\qquad
+a_w+D_j=l_{e_j}\quad(0\le j<n).
+\tag{182.4}
+$$
+
+At each mode $v$, let $J$ contain $(v,-B)$ and $(v,B)$, and the endpoints of outgoing guards at $v$ that lie in $[-B,B]$. Thus (182.4) is a visit to $J$ at its actual mode, possibly only at the terminal time. All constraints of the original word still hold. In particular, an isolated feasible input or a point guard is retained exactly; no perturbation into an open guard is used.
+
+Choose one positive integer $S$ clearing the rational coefficients of $B,l_e,u_e,d_e$ in the basis $1,\sqrt2$. Set $\alpha=\sqrt2-1$ and $\mathcal L=\mathbb Z+\alpha\mathbb Z=\mathbb Z+\sqrt2\mathbb Z$. Every scaled datum lies in $\mathcal L$. The formula for the active bound gives $Sa_w\in\mathcal L$, and hence
+
+$$
+S(a_w+D_j)\in\mathcal L\qquad(0\le j\le n).
+\tag{182.5}
+$$
+
+Use the entire bounded lattice fibre, rather than a proposed invariant subset of it. Let $G_{\mathcal L}$ be the graph (182.2) restricted to these scaled lattice states, and let $J_S$ be the scaled set $J$. We have proved the exact finite-word identity
+
+$$
+\begin{aligned}
+w\text{ is feasible over the reals}
+\quad\Longleftrightarrow\quad
+&w\text{ has a witness in }G_{\mathcal L}\\
+&\text{visiting }J_S\text{ with the same labels and length}.
+\end{aligned}
+\tag{182.6}
+$$
+
+The reverse implication is immediate. This full-domain wordwise assertion is specific to the one-coordinate translation calculation (182.3). It does not assert the analogous transfer into a prescribed three-state coefficient-line fibre, which fails in Proposition 6.3 of the assignment-threshold volume. Nor does it assert that an infinite real path has a lattice initial point.
+
