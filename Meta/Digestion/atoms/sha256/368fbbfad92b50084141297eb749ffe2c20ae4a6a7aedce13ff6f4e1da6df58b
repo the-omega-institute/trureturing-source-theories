@@ -1,0 +1,53 @@
+## 1054. Uniform finite recovery in the balanced transverse limit
+
+This append-only section continues §§1045–1046 and §§1050–1053 of
+Continuation XVII at Theory commit
+`0cd6f40dc043790c27854980f4bb573d8d1a5866`. The channel is the physical
+partial trace over a finite environment. All traces are physical,
+logarithms are natural, and the conventions are
+
+```math
+D(\eta\Vert\xi)=\operatorname{Tr}\eta(\log\eta-\log\xi),\qquad
+\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1.
+```
+
+Thus fidelity is root fidelity and $\|\cdot\|_1$ is the full trace norm;
+$\|\cdot\|_2$ denotes the Hilbert–Schmidt norm and $\|\cdot\|$ the
+operator norm.
+For a positive matrix $A$, write $L_A(U)=AU$, $R_A(U)=UA$, and
+
+```math
+\langle U,V\rangle=\operatorname{Tr}U^*V,\qquad
+\mathcal N_A(U)^2=\langle U,(L_A+R_A)^{-1}U\rangle.
+```
+
+The coefficient $K_\star(Q)$ below is the balanced transverse coefficient
+of §1051. Fix a faithful nonscalar qubit density $Q$ and
+a nonzero Hermitian matrix $C$ with zero diagonal in a $Q$ eigenbasis.
+Put $P_e=Q+eC$. For $e\ne0$ sufficiently small, let
+$H^{(e)}_r(x,w),B^{(e)}_r(x,w)$ be the physical paired forms (1050.10),
+with retained outputs $P_e,Q$, and define
+
+```math
+\begin{aligned}
+\widehat H_{e,r}(v,z)
+ &=H^{(e)}_r(v+e^{-1}zQ^{-1}P_e,e^{-1}z),\\
+\widehat B_{e,r}(v,z)
+ &=B^{(e)}_r(v+e^{-1}zQ^{-1}P_e,e^{-1}z),\\
+K_\star(Q)
+ &=\max_{r>0}\ \max_{\substack{v,z\in M_2(\mathbb C),\ \operatorname{Tr}z=0,\\
+                              (v,z)\ne(0,0)}}
+           \frac{\widehat B_{0,r}(v,z)}{\widehat H_{0,r}(v,z)}.
+\end{aligned}
+```
+
+The zero subscripts mean the analytic extensions proved in Theorem
+1051.1. The denominator is positive definite, the maximum over $r$ is
+attained in a positive compact interval, and
+$K(P_e,Q)=K_\star(Q)+O_{Q,C}(|e|)$. These are maxima over all seven
+complex coordinates: there is no trace restriction on $v$ or on the
+source link $x$. Phase covariance in the $Q$ eigenbasis and rescaling
+the normal coordinate $z$ show that $K_\star(Q)$ is independent of the
+phase and nonzero magnitude of $C$. In particular, it depends only on
+the two eigenvalues of $Q$.
+
