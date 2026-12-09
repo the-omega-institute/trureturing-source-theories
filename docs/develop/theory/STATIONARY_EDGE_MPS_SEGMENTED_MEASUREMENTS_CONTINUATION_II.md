@@ -921,3 +921,95 @@ The old expression of §101 has the same dual formula with $f_{\rm old}(t)=p_0+(
 At unit contrast the rational cosine deficits are $\beta_1=7891499/223466851793111$ and $\beta_2=35153041/976590160348405$. The improvement in the basic moment gain is at least $p_2(\beta_2-\beta_1)/14>0$. The full small-$s$ rate remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 103. Perron pressure of the actual marked witness transfer
+
+Use the original contrast $0<h\le1$, true stationary blocks, endpoint and parity conventions, and physical two-type witness constants of §102. Write $E=E_{\rm pair}(h)$ and, for an actual physical frame pair, let $H_{ij}=\sqrt{M_{ij}N_{ij}}$. Split $H^7=U+I_1+I_2$ into the complementary transfer and the transfers of the two original witness types. Define
+
+$$
+J_a=U+k_1^a I_1+k_2^a I_2,\qquad
+\Theta_h(a)=\max_{\text{physical frame pairs}}\rho(J_a),\qquad
+\Psi_h(a)=-\frac27\log\Theta_h(a),\qquad a\ge0 .
+$$
+
+The frame maximum ranges over the original two $O(2)$ frames, and $\rho$ is the Perron root of the three-by-three transfer. The weights omit the stationary factor inside a window as in Definition 100.1. In particular $\Psi_h(0)=E$.
+
+**Theorem 103.1 (Physical marked pressure and a strict explicit improvement).** Set
+
+$$
+D_h=\frac{77}{75}-\frac{(2+h)^2}{16\cdot75^2},
+\qquad
+f_+(a)=1-p_1(1-k_1^a)-D_h p_2(1-k_2^a).
+$$
+
+For every fixed $a>0$,
+
+$$
+\Psi_h(a)\ge E-\frac27\log f_+(a)>E-\frac27\log f(a)
+$$
+
+where $f$ is the moment from Theorem 102.2. For every specified $B=o(T)$ true supply the original floor satisfies
+
+$$
+\liminf_T -T^{-1}\log F(e^{-sT})
+\ge \sup_{0<t<1}
+\bigl[2(1-t)s+t\Psi_h(1/t-1)\bigr].
+\tag{103.1}
+$$
+
+The estimate applies to independent Borel frame priors, and to the genuine parity and central substates with their actual sector masses.
+
+*Proof.* In the type-2 contribution of Lemma 100.2 each fixed two-edge backbone has three padding choices. Their exact factors sum to $\sum_v H_{vv}$. The diagonal vectors $d_v=M_{vv}$ and $e_v=N_{vv}$ have common sum $77/75$. They lie on the two diagonal cosine orbits of radii $r/3$ and $r(1+h)/3$ in the three coordinates, with $r=1/75$. The three cosine squares sum to $3/2$, so $\sum_v(d_v-e_v)^2\le r^2(2+h)^2/6$. Both diagonal vectors have entries at least $1/3$. Consequently
+
+$$
+\frac{77}{75}-\sum_v H_{vv}
+=\frac12\sum_v(\sqrt{d_v}-\sqrt{e_v})^2
+\le \frac38\sum_v(d_v-e_v)^2
+\le \frac{r^2(2+h)^2}{16}.
+$$
+
+This replaces the old padding sum lower bound $1$ by $D_h>1$. All the other type-2 column estimates of Lemma 100.2 remain valid. After the same Perron transform by the positive vector of $H$, the transformed marked column masses are therefore at least $p_1,D_h p_2$ for the two types. The sum with the unmarked contribution is column stochastic after division by $\rho(H)^7$. Weighting the types by $k_i^a$ gives $\rho(J_a)\le\rho(H)^7 f_+(a)$. Maximizing over the same physical frames gives the asserted comparison since $\max\rho(H)^7=e^{-7E/2}$ and $f_+(a)<f(a)$.
+
+To keep the true block supply, expand its seven-edge windows and the at most six residual edges in each block. The nonnegative weighted sum of physical cross amplitudes uses the transfer $J_a$ in each window and $H$ on remaining edges. It retains the original stationary factor once per true block. Summing endpoints and parity gives the full positive transfer contraction. For fixed $a$, $J_a\ge \min_i k_i^a H^7$ entrywise by local positivity, so its Perron eigenvector has uniformly bounded coordinate ratio over the compact physical frame pairs. Thus the total amplitude is bounded by $\exp(O_{h,a}(B))\,\Theta_h(a)^{T/7}$. Here the total residual length is $O(B)$ and the Perron roots of $J_a$ are bounded below for fixed $a$. Arbitrary complex phases on the physical layers can only reduce the absolute value, by the local parity positivity of Lemma 100.2.
+
+Squaring, summing sectors and integrating the original independent priors bounds the weighted cross-source squared Hilbert–Schmidt norm by $\exp(-T\Psi_h(a)+O_{h,a}(B))$. The same positive trace comparisons as in Theorem 102.1 apply to the central substates as well. Interpolate as in that theorem with layer angles $k_1^{j_1}k_2^{j_2}$ and parameter $a=1/t-1$. This yields
+
+$$
+F(q)\le 4^{t-1}t^{2t}(1-t)^{2-2t}
+q^{2-2t}r_T^{1-t}\exp[-tT\Psi_h(1/t-1)+O_{h,t}(B)].
+\tag{103.2}
+$$
+
+All multipliers here use the original eigenvalues and the original denominator. The bound $r_T\le9^B\binom{T+8}{8}$ is subexponential on the stated supplies. Taking $q=e^{-sT}$ proves (103.1). $\square$
+
+**Theorem 103.2 (Strict improvement for the original collective test).** Suppose the unpinched original pair has the accepted remainder
+$F(q)\le A_T q^m+A_T e^{-cT}$ on $[e^{-ET},1]$, with $m=1$ or $2$, $A_T=e^{-ET+o(T)}$ and $c>0$. Then the original energy exponent and the real supported grouped square-root test have guaranteed exponent at least
+
+$$
+\min\left\{E,\ \sup_{a\ge1}\frac{(a-1)(E+c)+\Psi_h(a)}{2a}\right\}.
+\tag{103.3}
+$$
+
+Inserting the explicit pressure bound gives the rate $\min\{E,E/2+\Gamma_{+,h}(c)\}$ with
+
+$$
+\Gamma_{+,h}(c)=\sup_{a\ge1}\left[\frac{(1-1/a)c}{2}-\frac{\log f_+(a)}{7a}\right].
+$$
+
+This explicit rate strictly improves the corresponding §102 rate whenever that rate is below $E$.
+
+*Proof.* Fix $a>1$ and set $t=1/(a+1)$. Then (103.2) gives $F(q)\le L_Tq^\gamma$ with $\gamma=2a/(a+1)>1$ and $L_T=\exp[-T\Psi_h(a)/(a+1)+o(T)]$. On the accepted remainder interval, combine the estimates as
+
+$$
+F(q)\le A_Tq^m+\min\{A_Te^{-cT},L_Tq^\gamma\}.
+$$
+
+The floor integral $\int_0^\infty F(q)\,dq/q^2$ is precisely $K_0$, by integration termwise at its original denominators. The first term contributes with exponent $E$. Below the interval use the original rank bound and above it use the original source overlap, so those pieces have exponent at least $E$. The scalar identity
+$\int_0^\infty\min\{b,Lq^\gamma\}\,dq/q^2=\gamma b^{1-1/\gamma}L^{1/\gamma}/(\gamma-1)$
+gives the exponent in (103.3), first for $a>1$ and then for $a=1$ by continuity. The original real grouped square-root effect has average error at most $4K_0$, and the Haar Loewner comparison from §101 has subexponential cost for worst conditional error on these supplies.
+
+The previous dual expression (102.5) is the displayed formula for $\Gamma_{+,h}$ with $f$ in place of $f_+$. If its capped rate is below $E$ then $c<E$, and $-\log p_0>7E/2>7c/2$ by the pair bound and constants of §102. Its primal minimizer has value strictly greater than $7c/2$ before division by seven. At score zero the entropy cost is $-\log p_0$, and every positive score adds a strictly positive term. Thus the old dual optimum is attained at finite $a$, since its limit at infinity is $c/2$. Evaluation at this same $a$ gives a strict gain from $f_+(a)<f(a)$. $\square$
+
+The full small-$s$ floor rate $E+s$ remains open.
+
+## 追加锚（本行以下为增补区）

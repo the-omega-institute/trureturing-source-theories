@@ -1,0 +1,12 @@
+## 103. Perron pressure of the actual marked witness transfer
+
+Use the original contrast $0<h\le1$, true stationary blocks, endpoint and parity conventions, and physical two-type witness constants of §102. Write $E=E_{\rm pair}(h)$ and, for an actual physical frame pair, let $H_{ij}=\sqrt{M_{ij}N_{ij}}$. Split $H^7=U+I_1+I_2$ into the complementary transfer and the transfers of the two original witness types. Define
+
+$$
+J_a=U+k_1^a I_1+k_2^a I_2,\qquad
+\Theta_h(a)=\max_{\text{physical frame pairs}}\rho(J_a),\qquad
+\Psi_h(a)=-\frac27\log\Theta_h(a),\qquad a\ge0 .
+$$
+
+The frame maximum ranges over the original two $O(2)$ frames, and $\rho$ is the Perron root of the three-by-three transfer. The weights omit the stationary factor inside a window as in Definition 100.1. In particular $\Psi_h(0)=E$.
+
