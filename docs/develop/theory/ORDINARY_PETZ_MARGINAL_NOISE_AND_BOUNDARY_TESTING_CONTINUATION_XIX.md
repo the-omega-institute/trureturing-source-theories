@@ -449,3 +449,320 @@ For the finite-parameter conclusion the Chernoff coefficient is continuous on pa
 The finite calculations can be replayed with the adjacent [direct matrix replay](../petz-environment-qubit-1088/replay.py). The arbitrary-input coefficient-six problem and the uniform compression problem in the strict-above-six class remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1089. Finite phase clocks and unbounded coherent testing amplification
+
+The controlled-phase experiment and its exact decoder come from Theorem 1076.1 of [Continuation XVIII](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md). The fixed-parameter root and logarithm limits come from §1088. All logarithms are natural and all trace norms are unhalved.
+
+For a retained qubit and environment write
+$$
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma>0,\qquad
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,
+\qquad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+For an environmental CPTP map $\mathcal C$, a prime denotes the actual encoded states $\rho'=(\operatorname{id}\otimes\mathcal C)(\rho)$ and $\sigma'=(\operatorname{id}\otimes\mathcal C)(\sigma)$, their loss $\Delta'$, and their recomputed ordinary return
+$$
+Y'=\sqrt{\sigma'}\,(Q^{-1/2}PQ^{-1/2}\otimes I_{E'})\sqrt{\sigma'}.
+$$
+Both actual retained marginals remain exactly $P,Q$. Each return is a density, since $\operatorname{Tr}Y=\operatorname{Tr}(Q^{-1/2}PQ^{-1/2}Q)=1$, and likewise for $Y'$. Put $e=\|\rho-Y\|_1$ and $e'=\|\rho'-Y'\|_1$. The physical channel acts on the same original source and reference; it need not send $Y$ to $Y'$. Thus comparison of $(\rho,\sigma)$ under compression and comparison of the testing pairs $(\rho,Y)$ and $(\rho',Y')$ are different assertions.
+
+**Theorem 1089.1 (Exact finite clock entropy-defect bound).** Let $U=\sum_jz_j\Pi_j$ be a finite-spectrum environmental unitary, $|z_j|=1$, and let $\tau$ be any environmental density with $w_j=\operatorname{Tr}(\tau\Pi_j)>0$. Set $\mu=\sum_jw_jz_j$, $W=\operatorname{diag}(I_E,U)$, and, for arbitrary qubit densities $A,B$ with $B>0$, take
+$$
+\rho=W(A\otimes\tau)W^\ast,\qquad
+\sigma=W(B\otimes\tau)W^\ast.
+$$
+Here $P=\Phi_\mu(A)$ and $Q=\Phi_\mu(B)$, where $\Phi_\mu$ preserves the diagonal and multiplies the upper-right entry by $\bar\mu$. For an integer $k\ge1$ define the environment-only channel on the entire environmental algebra by
+$$
+v_z=\frac1{\sqrt k}\sum_{r=0}^{k-1}z^r|r\rangle,\qquad
+\mathcal C_k(X)=\sum_j\operatorname{Tr}(\Pi_jX)|v_{z_j}\rangle\langle v_{z_j}|.
+$$
+Let $\Delta_k'$ be the actual encoded loss, and put
+$$
+\mu_{[k]}=\sum_jw_jz_j^k,\qquad
+\Lambda_k=D(A\Vert B)-D(\Phi_{\mu_{[k]}}(A)\Vert\Phi_{\mu_{[k]}}(B)).
+$$
+Then, at the finite parameters,
+$$
+0\le\Delta-\Delta_k'\le\frac{\Lambda_k}{k}.
+\tag{1089.1}
+$$
+If $|\mu|<1$, also
+$$
+0\le\Delta-\Delta_k'\le\frac{\Delta}{k(1-|\mu|)}.
+\tag{1089.2}
+$$
+Consequently, for $0<\alpha<1$, any integer $k\ge1/[\alpha(1-|\mu|)]$ retains at least the fraction $1-\alpha$ of the true loss. This dimension bound is uniform in the number of phases, the rank and coherence of $\tau$, and the spectral floors of $B,Q$. It applies to moving inputs and collapsing supports, with its displayed dependence on the original phase mean.
+
+*Proof.* A projective measurement followed by preparation of normalized vectors is CPTP on all environmental inputs. For $a,b\in\{0,1\}$,
+$$
+\operatorname{Tr}(\Pi_jU^a\tau U^{-b})=w_jz_j^{a-b}.
+$$
+Thus even when $\tau$ is coherent or singular, the actual output is
+$$
+\rho_k=\sum_jw_jV_{z_j}AV_{z_j}^\ast\otimes|v_{z_j}\rangle\langle v_{z_j}|,
+\qquad V_z=\operatorname{diag}(1,z),
+$$
+and the reference has the same formula with $B$. Partial tracing the clock gives exactly $P,Q$. Unitary invariance and the product identity for relative entropy give $D(\rho\Vert\sigma)=D(A\Vert B)$, also for singular $\tau$: the support of $A\otimes\tau$ lies in that of $B\otimes\tau$.
+
+As a proof instrument, measure the orthogonal sectors labeled by $q=a+r$ modulo $k$ on retained-qubit/clock basis vectors $|a,r\rangle$. The sector $q$ has ordered basis $|0,q\rangle,|1,q-1\bmod k\rangle$. Relabel this basis as a qubit and keep $q$ as a classical flag. For $1\le q\le k-1$ the two phase amplitudes are both $z^q$, so the source block is $A/k$. For $q=0$ they are $1,z^k$, so its block is $\Phi_{\mu_{[k]}}(A)/k$. The corresponding reference blocks are $B/k$ and $\Phi_{\mu_{[k]}}(B)/k$. Every block has trace $1/k$. Data processing and the direct-sum entropy identity therefore give
+$$
+\begin{aligned}
+D(A\Vert B)&\ge D(\rho_k\Vert\sigma_k)\\
+&\ge\left(1-\frac1k\right)D(A\Vert B)
++\frac1kD(\Phi_{\mu_{[k]}}(A)\Vert\Phi_{\mu_{[k]}}(B)).
+\end{aligned}
+$$
+Subtracting the same $D(P\Vert Q)$ proves (1089.1). The auxiliary joint measurement supplies a lower bound on the encoded source–reference relative entropy.
+
+Let $G$ be complete dephasing in the retained computational basis and set $\Lambda_G=D(A\Vert B)-D(GA\Vert GB)$. Since $G\Phi_\nu=G$, data processing gives $\Lambda_k\le\Lambda_G$. Up to a common output diagonal unitary, $\Phi_\mu=\Phi_m$ with $m=|\mu|$, and $\Phi_m=m\operatorname{id}+(1-m)G$. Joint convexity gives
+$$
+D(P\Vert Q)\le mD(A\Vert B)+(1-m)D(GA\Vert GB),
+\qquad \Delta\ge(1-m)\Lambda_G.
+$$
+This proves (1089.2). If $m=1$, the phase channel is unitary and $\Delta=0$; the loss inequality is then immediate. $\square$
+
+The clock programs and the encoded source and reference can be noncommuting. Theorem 1088.2 gives the corresponding width obstruction for exact loss preservation.
+
+For densities $R,S$ define the Chernoff coefficient and exponent by
+$$
+\mathcal Q(R,S)=\min_{0\le s\le1}\operatorname{Tr}(R^sS^{1-s}),
+\qquad \xi(R,S)=-\log\mathcal Q(R,S).
+$$
+At an endpoint, $R^0$ means the projection onto $\operatorname{supp}R$ and similarly for $S^0$. By the quantum Chernoff theorem this exponent is the asymptotic optimal equal-prior collective testing exponent. The attribution is the same as in §1088.3. [Audenaert et al.](https://arxiv.org/abs/quant-ph/0610027) · [Nussbaum and Szkoła](https://arxiv.org/abs/quant-ph/0607216)
+
+**Theorem 1089.2 (Exact fixed-parameter coherent Chernoff interpolation).** On an environmental qubit with basis $|+\rangle,|-\rangle$, put
+$$
+H=\operatorname{diag}(1,-1),\qquad
+\chi=\frac{|+\rangle+|-\rangle}{\sqrt2},\qquad
+\tau=|\chi\rangle\langle\chi|,\qquad U_\theta=e^{i\theta H}.
+$$
+On the retained qubit let $h,l$ be the $+1,-1$ eigenvectors of $X$ and fix
+$$
+\begin{gathered}
+0<b<1,\quad c>0,\quad
+\psi_b=\sqrt{1-b}\,h+\sqrt b\,l,\quad A=|\psi_b\rangle\langle\psi_b|,\\
+B_\theta=(1-c\theta^2)|h\rangle\langle h|+c\theta^2|l\rangle\langle l|,\quad
+d=c+\tfrac14,\quad t=\sqrt{c/d},\quad u=\sqrt{1-t^2}.
+\end{gathered}
+$$
+For $0<c\theta^2<1$, use the actual $\rho_\theta,\sigma_\theta$ of Theorem 1089.1 with $W_\theta=\operatorname{diag}(I,U_\theta)$. Fix $0<\varepsilon<1$, put $r=\sqrt{1-\varepsilon^2}$, and let $\mathcal C_\varepsilon$ measure $H$ and prepare
+$$
+v_\pm=r|0\rangle\pm\varepsilon|1\rangle.
+$$
+This is a same-input environment-only CPTP map and, at every finite $\theta$, preserves exactly
+$$
+P_\theta=\Phi_{\cos\theta}(A),\qquad
+Q_\theta=\Phi_{\cos\theta}(B_\theta).
+$$
+The original environment is genuinely coherent: $[\tau,U_\theta]\ne0$ for sufficiently small positive $\theta$.
+
+At fixed $b,c,\varepsilon$, as $\theta\downarrow0$, the original source/ordinary-return pair, after undoing their common $W_\theta$, converges to $(A\otimes\tau,\operatorname{AD}_t(A)\otimes\tau)$, where in the $h,l$ basis
+$$
+\operatorname{AD}_t(A)=
+\begin{pmatrix}
+1-b+b(1-t^2)&t\sqrt{b(1-b)}\\
+t\sqrt{b(1-b)}&bt^2
+\end{pmatrix}.
+\tag{1089.3}
+$$
+The actual encoded source and recomputed return converge to
+$$
+R_\varepsilon=r^2|p_0\rangle\langle p_0|+\varepsilon^2|p_1\rangle\langle p_1|,
+\qquad
+S_\varepsilon=r^2|q_0\rangle\langle q_0|+\varepsilon^2|q_1\rangle\langle q_1|,
+\tag{1089.4}
+$$
+with orthonormal pairs $p_0,p_1$ and $q_0,q_1$ given by
+$$
+\begin{aligned}
+p_0&=\sqrt{1-b}|h,0\rangle+\sqrt b|l,0\rangle,\\
+p_1&=\sqrt{1-b}|h,1\rangle+\sqrt b|l,1\rangle,\\
+q_0&=\sqrt{1-b}|h,0\rangle+iu\sqrt b|h,1\rangle+t\sqrt b|l,0\rangle,\\
+q_1&=\sqrt{1-b}|h,1\rangle+iu\sqrt b|h,0\rangle+t\sqrt b|l,1\rangle.
+\end{aligned}
+$$
+Both actual losses tend to the same positive value $\Delta_0=-2b\log t$. Set
+$$
+q=1-b+bt,\qquad v^2=b(1-b)(1-t^2).
+$$
+The exact exponents of the limiting testing pairs are
+$$
+\xi_o=-\log(q^2+v^2),\qquad
+\xi_\varepsilon=-\log(q^2+2\varepsilon\sqrt{1-\varepsilon^2}\,v^2),
+\tag{1089.5}
+$$
+and
+$$
+\xi_o\le\xi_\varepsilon\le-2\log q\le\Delta_0.
+$$
+At $\varepsilon=1/\sqrt2$ the exponents coincide; as $\varepsilon\downarrow0$, the encoded exponent tends to $-2\log q$. The state, loss and exponent limits also hold for $A_\theta=A+O(\theta^2)$ through faithful qubit densities.
+
+*Proof.* Spectral measurement gives the fair phase law $x=\pm1$ regardless of the off-diagonal entries of $\tau$. Thus both retained marginals have the displayed exact form. Write $L_\theta=Q_\theta^{-1/2}P_\theta Q_\theta^{-1/2}$ and $V_\pm=\operatorname{diag}(1,e^{\pm i\theta})$. Since $\tau$ is pure, direct multiplication of the original return gives the exact identity
+$$
+W_\theta^\ast Y_\theta W_\theta
+=\left(\frac12\sum_{j=\pm}\sqrt{B_\theta}V_j^\ast L_\theta V_j\sqrt{B_\theta}\right)\otimes\tau.
+$$
+The fixed-parameter column limit in §1088.1 is
+$$
+K_\pm h=h,\qquad K_\pm l=\pm iu h+t l.
+$$
+Indeed $\sqrt{V_jB_\theta V_j^\ast}Q_\theta^{-1/2}\to K_j$; also $P_\theta\to A$ and $V_j\to I$. The matrix in parentheses therefore tends to $\tfrac12\sum_jK_jAK_j^\ast=\operatorname{AD}_t(A)$, proving (1089.3). This computes the original ordinary return from its actual reference.
+
+For the encoded reference, the moment matrices of §1088.1 are exactly
+$$
+\begin{gathered}
+\Omega=\begin{pmatrix}r^2&0\\0&\varepsilon^2\end{pmatrix},\qquad
+Z=\begin{pmatrix}0&r\varepsilon\\r\varepsilon&0\end{pmatrix},\qquad T=\Omega,\\
+Z\Omega^{-1}Z=\Omega,\qquad
+S=c\Omega+\tfrac14(T-Z\Omega^{-1}Z)=c\Omega,\qquad
+C_0=\frac i2\Omega^{-1/2}Z=\frac i2\begin{pmatrix}0&\varepsilon\\r&0\end{pmatrix}.
+\end{gathered}
+$$
+The original loss tends to $b\log(d/c)=-2b\log t$. The fixed-$\varepsilon$ removed-loss formula from §1088.1 gives
+$$
+\lim_{\theta\downarrow0}(\Delta_\theta-\Delta_\theta')
+=b\{\operatorname{Tr}[\Omega(\log S-\log\Omega)]-\log c\}=0.
+$$
+This gives equality of the limits for every fixed $\varepsilon$. The same fixed-parameter root calculation gives
+$$
+\rho_\theta'\longrightarrow A\otimes\Omega,\qquad
+Y_\theta'\longrightarrow
+\mathcal K_\varepsilon(A\otimes I)\mathcal K_\varepsilon^\ast,
+\qquad
+\mathcal K_\varepsilon=
+\begin{pmatrix}\sqrt\Omega&C_0/\sqrt d\\0&\sqrt S/\sqrt d\end{pmatrix}.
+$$
+Multiplication gives precisely (1089.4), including its weights and normalization. The §1088 expansions apply equally to $A_\theta=A+O(\theta^2)$; entropy continuity handles its source entropy term.
+
+Scalar products give $\langle p_i,q_i\rangle=q$ and $|\langle p_0,q_1\rangle|^2=|\langle p_1,q_0\rangle|^2=v^2$. For $0<s<1$ the encoded Chernoff trace is
+$$
+q^2+v^2\{(r^2)^s(\varepsilon^2)^{1-s}+(\varepsilon^2)^s(r^2)^{1-s}\}.
+$$
+AM–GM minimizes this expression at $s=1/2$, giving $q^2+2r\varepsilon v^2$. Its supported endpoint values are $q^2+v^2$, in agreement with the interior limits at the endpoints. For the original limiting pair the tensor factor $\tau$ contributes one. Because $A$ is pure, its trace is $\langle\psi_b,\operatorname{AD}_t(A)^{1-s}\psi_b\rangle$. Every eigenvalue of a density lies in $[0,1]$, so this is minimized at $s=0$ and equals $\langle\psi_b,\operatorname{AD}_t(A)\psi_b\rangle=q^2+v^2$. Finally $2r\varepsilon\le1$ and $\log(1-b+bt)\ge b\log t$ prove the inequalities. Continuity of the coefficient, including at rank changes, is proved in the next proof and transfers these exponents to the finite-parameter limits just stated. $\square$
+
+**Theorem 1089.3 (A faithful simultaneous family with unbounded amplification and score four).** Let $\delta\downarrow0$ and put
+$$
+b=\delta^2,\qquad t=1-\delta,\qquad
+c=\frac{t^2}{4(1-t^2)},\qquad \varepsilon=\delta^{12}.
+\tag{1089.6}
+$$
+There are choices $\theta=\theta(\delta)>0$ and $\kappa=\kappa(\delta)\in(0,1)$ tending to zero for which the experiment of Theorem 1089.2, with
+$$
+A_{\delta,\theta}=(1-\theta^2)|\psi_b\rangle\langle\psi_b|+\frac{\theta^2}2I,
+\qquad
+\tau_\kappa=(1-\kappa)|\chi\rangle\langle\chi|+\frac\kappa2I,
+\tag{1089.7}
+$$
+has faithful original and encoded source, reference and ordinary return, and faithful actual retained marginals of rank two. The environment is coherent and both retained marginals tend to $|h\rangle\langle h|$. At every finite parameter the same-input channel $\mathcal C_\varepsilon$ preserves both actual retained marginals exactly. For the actual finite testing exponents $\xi_o=\xi(\rho,Y)$ and $\xi_e=\xi(\rho',Y')$,
+$$
+\begin{gathered}
+\Delta=2\delta^3(1+O(\delta)),\qquad \frac{\Delta'}\Delta\longrightarrow1,\\
+\xi_o=\delta^4(1+O(\delta)),\qquad
+\xi_e=2\delta^3(1+O(\delta)),\\
+\frac{\xi_e}{\xi_o}\sim\frac2\delta,\qquad
+\frac{\xi_e}{\Delta'}\longrightarrow1,\qquad
+\frac{e^2}{\Delta}\longrightarrow0,\qquad
+\frac{(e')^2}{\Delta'}\longrightarrow4.
+\end{gathered}
+\tag{1089.8}
+$$
+The proof makes the choices at each fixed $\delta$ by convergence and continuity.
+
+*Proof.* First establish the continuity fact needed at the collapsing supports. In any fixed finite dimension, $\mathcal Q(R,S)$ is continuous on pairs of densities. To prove this, let $R_n\to R$, $S_n\to S$. For a fixed pair, its spectral formula is
+$$
+f(s)=\sum_{i,j}\lambda_i^s\mu_j^{1-s}|\langle a_i,b_j\rangle|^2.
+$$
+With supported endpoint powers, only indices with $\lambda_i,\mu_j>0$ contribute, at endpoints as well as in the interior. Hence $f$ is continuous on $[0,1]$ and has a minimum; its infimum over $0<s<1$ is the same minimum. At fixed interior $s$, the matrix powers are continuous, so
+$$
+\limsup_n\mathcal Q(R_n,S_n)\le f(s).
+$$
+Taking the infimum over interior $s$ proves the upper bound by $\mathcal Q(R,S)$.
+
+For the lower bound, pass to a subsequence realizing the lower limit of the coefficients. Choose minimizing parameters $s_n$ and pass further so $s_n\to s_\ast\in[0,1]$ and both spectral resolutions converge. This is possible because the eigenvalue lists and unitary eigenbases are compact in fixed dimension. Discard all nonnegative spectral summands except those with both limiting eigenvalues positive. Each retained summand converges, including when $s_\ast=0$ or $1$, and their sum is exactly the supported trace $f(s_\ast)$. Thus
+$$
+\liminf_n\mathcal Q(R_n,S_n)\ge f(s_\ast)\ge\mathcal Q(R,S).
+$$
+This proves continuity, with endpoint support included. Consequently $\xi$ is continuous wherever $\mathcal Q>0$. Trace residuals and their squares are continuous as well.
+
+Now hold each $\delta>0$ fixed while taking the limits in Theorem 1089.2. Use a superscript $0$ for its limiting quantities at the $b,c,\varepsilon$ of (1089.6). Exact algebra gives
+$$
+\begin{gathered}
+q=1-\delta^3,\qquad
+q^2+v^2=1-\delta^4-2\delta^5+2\delta^6,\\
+\Delta_0=-2\delta^2\log(1-\delta)=2\delta^3(1+O(\delta)),\\
+\mathcal Q_o^0=q^2+v^2,\qquad
+\mathcal Q_e^0=q^2+2\delta^{12}\sqrt{1-\delta^{24}}\,v^2.
+\end{gathered}
+\tag{1089.9}
+$$
+Here $v^2=O(\delta^3)$, so
+$$
+-\log\mathcal Q_o^0=\delta^4(1+O(\delta)),\qquad
+-\log\mathcal Q_e^0=2\delta^3(1+O(\delta)).
+$$
+The exact original limiting residual is
+$$
+(e_o^0)^2=4b(1-t)^2[1+b(2t+t^2)]
+=4\delta^4(1+O(\delta^2)).
+\tag{1089.10}
+$$
+Indeed $A-\operatorname{AD}_t(A)$ is traceless Hermitian, with diagonal entries $\mp b(1-t^2)$ and off-diagonal entry $(1-t)\sqrt{b(1-b)}$, so its two eigenvalues are opposite and give this identity.
+
+For the encoded residual compare (1089.4) to its pure pair $|p_0\rangle\langle p_0|,|q_0\rangle\langle q_0|$. Each state differs from its pure comparison by trace norm $2\varepsilon^2$, because the respective two vectors are orthonormal. Thus
+$$
+|e_e^0-e_\ast|\le4\varepsilon^2,\qquad
+e_\ast^2=4(1-q^2)=8\delta^3-4\delta^6,
+\qquad
+(e_e^0)^2=8\delta^3-4\delta^6+O(\delta^{24}).
+\tag{1089.11}
+$$
+The last estimate uses $e_e^0,e_\ast\le2$. These are exact limiting identities and controlled estimates before any choice of $\theta$.
+
+For completeness, the following diagonal selection keeps the different small scales separate. For each sufficiently small fixed $\delta$, take first the pure environmental input $\tau$ and the faithful source $A_{\delta,\theta}$. By §1088.1 and Theorem 1089.2, both actual losses tend to $\Delta_0$, both actual testing pairs tend to the displayed limiting pairs, and all their Chernoff coefficients and squared residuals converge by the continuity just proved. Choose $\theta(\delta)$ small enough that $0<\theta<\delta^2$, $c\theta^2<1/2$, and each of the six errors
+$$
+\begin{gathered}
+|\Delta-\Delta_0|,\quad |\Delta'-\Delta_0|,\quad
+|\mathcal Q(\rho,Y)-\mathcal Q_o^0|,\quad
+|\mathcal Q(\rho',Y')-\mathcal Q_e^0|,\\
+|e^2-(e_o^0)^2|,\quad |(e')^2-(e_e^0)^2|
+\end{gathered}
+$$
+is less than $\delta^6/2$. There are only finitely many requirements, and each is a convergence statement at fixed positive $b,c,\varepsilon$. Thus such a choice exists without any estimate uniform in their later variation.
+
+At this fixed finite point, replace $\tau$ by $\tau_\kappa$ from (1089.7). Its two phase weights remain exactly $1/2$. Hence $P,Q,\Delta$ and both encoded states are exactly unchanged; so are the encoded loss and recomputed return. The original source and return are continuous in $\kappa$, since the return uses the continuous positive square root of $\sigma$ and the unchanged invertible $Q$. The Chernoff continuity already proved applies even at $\kappa=0$. Choose $0<\kappa(\delta)<\delta$ so small that the changes in the original coefficient and squared residual are less than $\delta^6/2$. All six errors are then less than $\delta^6$ in the fully faithful experiment.
+
+Faithfulness follows directly: $A_{\delta,\theta},B_\theta,\tau_\kappa>0$, so the original source and reference are positive definite, as are $P,Q$ and the original return. The two program vectors $v_+,v_-$ span the environmental output. Each encoded state is a positive weighted sum of positive definite retained states tensored with these program projections, and is therefore positive definite on the full output space. The recomputed encoded return is then positive definite too. Also $\kappa<1$ and sufficiently small positive $\theta$ ensure $[\tau_\kappa,U_\theta]\ne0$. Finally $b\to0$, $c=O(\delta^{-1})$ and $\theta<\delta^2$ imply $A_{\delta,\theta},B_\theta\to|h\rangle\langle h|$; their actual phase-averaged retained marginals have the same limit.
+
+The selected errors are $O(\delta^6)$, smaller than both the $\delta^3$ loss and encoded-exponent scale and the $\delta^4$ original-exponent scale. Since the coefficients in (1089.9) tend to one, $-\log$ has a bounded derivative on their neighborhood, and their finite exponents have errors $O(\delta^6)$ as well. Equations (1089.9)–(1089.11) now give all assertions in (1089.8). Data processing also gives $0\le\Delta-\Delta'\le2\delta^6$, so loss retention is a statement about positive actual finite losses. $\square$
+
+In particular, given $R>0$ and $0<\alpha<1$, some finite faithful experiment in Theorem 1089.3 simultaneously satisfies
+$$
+\Delta'\ge(1-\alpha)\Delta>0,\qquad
+\xi_e>R\xi_o,\qquad \xi_e>(1-\alpha)\Delta',\qquad
+\frac{(e')^2}{\Delta'}>4-\alpha,\qquad
+\frac{e^2}{\Delta}<\alpha.
+$$
+These are statements about the actual ordinary returns, with their full normalization and trace imbalance included before taking limits. The physical encoder compresses the original source and reference; the testing amplification concerns the return recomputed after that compression. The arbitrary-input coefficient-six problem and the compression of a strict score excess above six remain open.
+
+**Corollary 1089.4 (Two-sided comparison of the clock and original experiments).** Write $\mathcal N_k=\operatorname{id}\otimes\mathcal C_k$ for the physical encoder, $\rho_k=\mathcal N_k(\rho)$ and $\sigma_k=\mathcal N_k(\sigma)$. There is a channel $\mathcal D_k$ from the compressed experiment to the original one with $\mathcal D_k(\sigma_k)=\sigma$. For each integer $N\ge1$,
+
+$$
+\left\|\mathcal D_k^{\otimes N}(\rho_k^{\otimes N})-\rho^{\otimes N}\right\|_1
+\le 2\sqrt{1-\exp(-N\Lambda_k/k)}.
+$$
+
+The forward comparison and the reverse reference comparison are exact. In particular, if $|\mu|\le1-\zeta$ for some $\zeta>0$ and $N\Delta\le M$, the same clock dimension $k$ gives reverse trace-norm error at most $2\sqrt{M/(k\zeta)}$, uniformly in $N$, the environment rank, and the reference spectral floor. The same decoder works for every source $A$ with the fixed reference $B$ and fixed phase experiment. A uniform loss bound over a finite family therefore gives the same reverse comparison bound for the entire family.
+
+*Proof.* Let $F$ denote root fidelity. Apply the universal recovery theorem of Junge, Renner, Sutter, Wilde and Winter to $\rho,\sigma$ and $\mathcal N_k$. Its recovery depends only on the reference and the channel. It gives a channel recovering $\sigma$ exactly with
+
+$$
+-2\log F(\rho,\mathcal D_k(\rho_k))
+\le D(\rho\Vert\sigma)-D(\rho_k\Vert\sigma_k)
+\le \Lambda_k/k.
+$$
+
+The last inequality is the clock entropy estimate. The theorem applies on the joint reference support and its recovery has a trace-preserving extension on the whole compressed space. Tensor-product fidelity and the trace-norm bound $\|R-S\|_1\le2\sqrt{1-F(R,S)^2}$ give the stated $N$-copy estimate. The last claim uses $\Lambda_k\le\Delta/(1-|\mu|)$ and $1-e^{-x}\le x$ for $x\ge0$. The reverse channel can act jointly on the retained and compressed systems. [Universal recovery theorem](https://arxiv.org/abs/1509.07127)
+
+A direct matrix replay checks the physical clock identities and gives finite numerical examples of the testing amplification. The finite numerical values use high-precision arithmetic. [Direct matrix replay](../petz-phase-clock-1089/replay.py)
+
+## 追加锚（本行以下为增补区）
