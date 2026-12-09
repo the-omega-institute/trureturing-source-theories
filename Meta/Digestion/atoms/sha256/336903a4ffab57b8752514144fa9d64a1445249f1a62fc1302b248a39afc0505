@@ -1,0 +1,7 @@
+## 79. All centre-to-leaf cross fibres of physical heat stars
+
+Use the calibrated centre-to-leaf experiment and notation of §76. Let $C_j=F_j/z$ and $B_j=G_j/z$. The profile identity $\coth(t/2)-\coth(t)=\operatorname{csch}(t)$ gives
+$$
+B_j(z)=C_j(z/2)-C_j(z).
+$$
+

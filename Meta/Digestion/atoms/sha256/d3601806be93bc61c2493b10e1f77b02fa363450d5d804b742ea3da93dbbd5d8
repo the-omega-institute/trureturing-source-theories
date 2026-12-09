@@ -1,0 +1,6 @@
+**Example 79.2 (Permanent root coincidence on a four-leaf star).** Take $a=1$, thermal lengths 1 and 2, and four types indexed by $k_i\in\{3,4\}$ and $t_\ell\in\{1,2\}$. Put $w_{i\ell}(1)=k_i-t_\ell$, $w_{i\ell}(2)=2t_\ell$, and $u_{i\ell}=k_i t_\ell$. All weights and grounds are positive. Since $2\coth(2z)-\coth z=\tanh z$, the frozen denominator factors as
+$$
+(X+k_i\coth z)(X+t_\ell\tanh z).
+$$
+Each pair sharing a row or column has a common root for every positive $z$. Theorem 79.1 recovers all four masses. The exact rational replay checks full residue rank using two frozen evaluations, also after adding two zero-ground leaves. [Exact replay](../heat-star-exact-fibres-79/replay.py)
+
