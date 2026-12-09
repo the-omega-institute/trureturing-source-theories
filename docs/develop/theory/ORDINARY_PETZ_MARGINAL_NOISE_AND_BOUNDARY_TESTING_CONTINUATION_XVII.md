@@ -3312,3 +3312,299 @@ certificate does not locate the global maximizing ratio or claim its
 exact value. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1051. Transverse limits of the paired recovery profile
+
+Use the paired physical partial-trace forms $H_r,B_r$ of (1050.10).
+Let $Q=\operatorname{diag}(q_0,q_1)$ and $P_0=\operatorname{diag}(p_0,p_1)$
+be faithful qubit densities with $q_0\ne q_1$, and set
+$P_e=P_0+eC$ for a nonzero Hermitian off-diagonal matrix $C$ and
+small real $e$.
+
+**Theorem 1051.1 (Uniform transverse profile and compact optimization).**
+For $e\ne0$ define normal coordinates
+$$
+V=X-WQ^{-1}P_e,\qquad W=W_\perp+e^{-1}W_0 .
+\tag{1051.1}
+$$
+When $P_0\ne Q$, $W_0$ is diagonal traceless and $W_\perp$ is
+off-diagonal. When $P_0=Q$, $W_0$ is arbitrary traceless and
+$W_\perp=0$. The coordinates and forms are complex. In these
+coordinates the paired forms extend analytically in $e$ at zero
+for every $r>0$. The extended loss form is positive definite.
+Throughout a fixed sufficiently small interval in $e$, including
+zero, the extended Rayleigh profile satisfies
+$$
+\kappa_e(r)=\frac1{|\log r|}+O(|\log r|^{-2})
+\quad(r\to0\text{ or }\infty)
+\tag{1051.2}
+$$
+with uniform constants. All maximizing $r$ lie in a fixed positive
+compact interval. In particular $K(P_e,Q)=K_*+O(|e|)$, where
+$K_*=\max_{r>0}\kappa_0(r)$ for the extended forms. For algebraic
+input, $K_*$ is computable to any prescribed absolute accuracy.
+
+*Proof.* Set $A_t=K_tP_e^{-1}Q$ with $K_t$ from §1050. The Sylvester
+equation gives $(I-tK_t)P_e=QK_t$. Consequently
+$$
+I-tK_t=QA_tQ^{-1}=(L_Q+tR_{P_e})^{-1}Q,\quad
+E_t(X,W)=(I-tK_t)V+Q[A_t,Q^{-1}W]Q^{-1}P_e.
+\tag{1051.3}
+$$
+For the kernel columns in (1051.1), at $e=0$ both ordered residuals
+vanish. Indeed $W_0$ and $W_0Q^{-1}P_0$ are diagonal in the first
+case. In the second $P_0=Q$, $K_t=(1+t)^{-1}I$, and the unscaled
+kernel has $X=W_0$. The adjoint direction has the same property.
+
+For small $e$, the inverses $(L_Q+tR_{P_e})^{-1}$ have norm
+$O((1+t)^{-1})$. Their derivatives in $e$ satisfy the same estimate,
+since each derivative inserts factors of
+$tR_C(L_Q+tR_{P_e})^{-1}$ of bounded norm. The same decay holds
+for $K_t$, $I-tK_t$, $A_t$ and their derivatives. The removed
+kernel terms, divided by $e$, therefore have the same decay by
+the integral of their first derivative. This proof applies to
+$E_t(X,W)$ and separately to $E_t(X^*,W^*)$. In the scaled
+coordinates the two residuals have norm $O(N/(1+t))$, where
+$N^2=\|V\|_2^2+\|W_\perp\|_2^2+\|W_0\|_2^2$. Their first
+$t$ derivatives on $[0,1]$ are uniformly bounded by $CN$.
+The forward residual at zero is exactly $V$.
+Dominated integration gives the extension of the loss coefficients
+and their first derivatives on compact positive $r$ intervals.
+Analyticity follows from the same domination for the Neumann
+series in a disk about $e=0$ with convergence radius uniform in
+$t$. Conjugate coefficients on the real axis are extended by
+conjugating their Taylor coefficients.
+
+To prove coercivity, suppose the extended forward residual vanishes
+on $[1,2]$ at $e=0$. As a rational function of $t$ it then vanishes
+at every nonnegative $t$, including zero, so $V=0$.
+The remaining condition is
+$$
+[A_{0,t},Q^{-1}W_\perp]+[\partial_e A_{0,t},Q^{-1}W_0]=0 .
+\tag{1051.4}
+$$
+Direct Sylvester differentiation gives off-diagonal entries
+$$
+(\partial_e A_{0,t})_{ij}
+=-\frac{tq_j C_{ij}}{(q_i+tp_i)(q_i+tp_j)} .
+\tag{1051.5}
+$$
+If $P_0\ne Q$, the diagonal entries of $A_{0,t}$ are
+$q_i/(q_i+tp_i)$ and their differences at $t>0$ are nonzero.
+For each off-diagonal pair, dividing (1051.5) by the diagonal
+difference gives a nonzero constant times
+$(q_j+tp_j)/(q_i+tp_j)$, which varies with $t$. Thus no fixed
+off-diagonal entry of $Q^{-1}W_\perp$ can cancel the nonzero
+commutator of a nonscalar diagonal $Q^{-1}W_0$. The scalar
+option forces $W_0=0$ by its trace, and then $W_\perp=0$.
+If $P_0=Q$, $A_{0,t}$ is scalar. The two off-diagonal entries in
+(1051.5) have a varying ratio, so two such matrices span both
+off-diagonal matrix units. Their common commutant consists of
+scalars. Tracelessness again forces $W_0=0$. The integrated
+forward Gram on $[1,2]$ is therefore positive and uniformly so
+for small $e$ by continuity. For $0<r\le1$ the inverse in the
+forward loss form is uniformly bounded below on this window,
+yielding $H_{e,r}\ge cN^2$. For any other fixed positive $r$ the
+same reasoning gives positivity.
+
+For the numerator let
+$U_r=(\sqrt r L_{\sqrt Q}+R_{\sqrt Q})^{-1}W$.
+The exact rearrangement of the physical square-root derivative is
+$$
+X-J_r=V+\sqrt r\,(\sqrt Q\,U_r Q^{-1}P_e-P_e Q^{-1/2}U_r).
+\tag{1051.6}
+$$
+The bracket vanishes at $e=0$ on an unscaled kernel column. For
+$P_0=Q$ the two terms agree for every $W$. For $P_0\ne Q$ the
+kernel column is diagonal. The bracket is linear in $P_e$, so
+the scaled column has no singularity and is given by its
+coefficient at $C$. The Sylvester inverse is bounded for
+$0<r\le1$, giving $X-J_r=V+O(\sqrt r N)$ and analytic extension.
+
+Put $L=\log(1/r)$ and $A_e(V)=\langle V,R_{P_e}^{-1}V\rangle$.
+In the mixed $Q$-left, $P_e$-right basis, integrating the constant
+forward residual $V$ on $[0,1]$ gives $2L A_e(V)+O(N^2)$.
+Replacing it by the actual residual costs $O(N^2)$ because the
+difference is $O(tN)$ and the forward denominators dominate a
+fixed multiple of $r+t$. The forward tail and all of the reverse
+integral also cost $O(N^2)$ by their residual decay and positive
+denominator bounds. Thus $H=2L A_e(V)+O(N^2)$ uniformly.
+On $V=0$ the remainder has a uniform positive lower bound by
+the forward Gram. Absorbing the bounded cross terms by Young's
+inequality gives $H\ge 2(L-C_1)A_e(V)+c_1(N^2-\|V\|_2^2)$.
+By (1051.6), $B=2A_e(V)+O(\sqrt r N^2)$. These inequalities bound
+the quotient by $1/(L-C_1)+O(\sqrt r)$. Fixing $V\ne0$ with the
+other coordinates zero gives the matching estimate
+$1/(L+C_2)-O(\sqrt r)$. Reciprocity at nonzero $e$ extends
+pointwise to zero, proving (1051.2).
+
+The $r=1$ quotient with $X=P_e,W=0$ is $1/2$ for every $e$.
+The uniform tails confine every maximizer to a common compact
+interval. On it, the positive loss form and bounded derivatives
+give an $O(|e|)$ change in the Rayleigh quotient uniformly over
+unit coordinate vectors and over $r$. This proves the assertion
+for the maximum. For algebraic data the positive Gram lower
+bound can be certified by convergent interval integration on
+$[1,2]$. Resolvent estimates give effective upper constants for
+the tails and derivative bounds on the compact interval. Finite
+interval refinement as in §1050 computes the limit. $\square$
+
+**Proposition 1051.2 (A strict jump at equal faithful outputs).**
+At the exactly equal retained pair $(Q,Q)$ the sharp paired
+tangent coefficient of $-2\log\mathrm F$ is $1/2$. For every
+transverse family of Theorem 1051.1 with $P_0=Q$, its limit $K_*$
+is strictly above $1/2$.
+
+*Proof.* On equality the return derivative is $W$ and the loss
+Hessian is the paired logarithmic divided-difference form of
+$X-W$ about the product reference. In the physical eigenbasis
+its weights are $2(\log(rq_i)-\log q_j)/(rq_i-q_j)$, with the
+confluent values. The Bures weights are $2/(rq_i+q_j)$.
+The logarithmic mean is at most the arithmetic mean, and at
+$r=1$ a diagonal direction attains $1/2$.
+
+Now fix $r=1$ and $V=P_e$, and put $W=sZ/e$ where
+$Z=D\log_Q[C]-Q^{-1/2}CQ^{-1/2}$. This is a nonzero Hermitian
+traceless matrix by strict inequality of the logarithmic and
+geometric means of the distinct eigenvalues. In $B_1-H_1/2$
+the derivative at $s=0$ of the source direction cancels, since at
+$X=P_e,W=0$ both linear source terms are twice the real trace
+of the source derivative. The $W$ derivatives are respectively
+$-2\operatorname{Re}\operatorname{Tr}(Q^{-1/2}P_eQ^{-1/2}\,dW)$
+and $-2\operatorname{Re}\operatorname{Tr}(D\log_Q[P_e]\,dW)$.
+These follow from the physical paired square-root derivative and
+the entropy cross Hessian. Their difference is $2\operatorname{Tr} Z^2$
+for $dW=Z/e$. The constant difference is zero. The extended forms
+have the same linear coefficient, hence some small $s>0$ yields
+a quotient greater than $1/2$. $\square$
+
+**Proposition 1051.3 (Exact scores and simultaneous physical realization).**
+For $Q=\operatorname{diag}(4/5,1/5)$,
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, $P_0=Q$ and $r=1$,
+take $V=P_e$ and $W_0=\omega C$. The limiting coefficients satisfy
+$$
+\begin{aligned}
+H_*/2&=1+\left(\frac{25}2-\frac{40}3\log2\right)\omega
+       +\left(\frac{6875}{48}-\frac{1750}9\log2\right)\omega^2,\\
+B_*&=1+\frac52\omega+\frac{625}{144}\omega^2,\qquad
+D=Q+\omega\operatorname{diag}(5/3,-5/12).
+\end{aligned}
+\tag{1051.7}
+$$
+The first two are the paired loss and Bures forms, and $D$ is the
+return difference link. With $\omega=-1/10$ the root-fidelity
+score $B_*/H_*$ exceeds $13/25$. With $\omega=-1/16$ the squared
+full trace score $4\|D\|_1^2/H_*$ exceeds $51/25$. These are actual
+partial-trace lower scores in a simultaneous two-parameter limit,
+as described below. At the exactly equal retained pair the full
+trace score is at most $2$ by Pinsker, with equality approached
+by balanced commuting changes on the environment.
+
+*Proof.* In (1051.3) set $u=t/(1+t)$ and
+$d_i=q_i(1-u)+q_j u$ for $j=1-i$. For this direction the two
+limiting residuals agree and have diagonal entries
+$(1-u)[q_i+\omega u(-1/d_i+(q_i/q_j)/d_j)]$.
+Inserting them into (1050.10) gives $H_*/2$ as the integral of
+$2(1-u)\sum_i [q_i+\omega u(-1/d_i+(q_i/q_j)/d_j)]^2/q_i$
+on $[0,1]$. Rational partial fractions give (1051.7).
+Equation (1051.6) gives $D$ directly and $B_*=\sum_i D_i^2/q_i$.
+The geometric-tail bound for the atanh expansion at $1/3$
+encloses $\log2$ between $693147180559/10^{12}$ and
+$693147180560/10^{12}$. Substitution yields the two strict rational
+inequalities. At the trace witness both entries of $D$ are positive.
+
+For any fixed $r>0$ and fixed scaled direction, introduce a second
+small real parameter $\beta$ and take the physical link displacement
+$u=e\beta$ of (1050.11). After cancellation of $e$ in the coordinates,
+the reference and source links are
+$$
+\frac{\beta(W_0+eW_\perp)}{1+r},\qquad
+\frac{\beta[(W_0+eW_\perp)Q^{-1}P_e+eV]}{1+r}
+$$
+respectively, with their physical adjoints in the reverse entries.
+The diagonal products are $Q\otimes\operatorname{diag}(r,1)/(1+r)$
+and $P_e\otimes\operatorname{diag}(r,1)/(1+r)$. The states are
+faithful near $(e,\beta)=(0,0)$ and have precisely the required
+retained outputs. Both axes give sufficient pairs. For $\beta=0$
+they are products. For $e=0$ and $P_0\ne Q$, the retained diagonal
+blocks are $p_i B_i$ and $q_i B_i$ with the same faithful conditional
+environment $B_i$ for each $i$. For $P_0=Q$ the two states agree
+on that axis.
+
+The true loss and $-2\log\mathrm F$ are nonnegative analytic
+functions in the faithful neighborhood. They vanish on both axes,
+and so do their first transverse derivatives by nonnegativity
+on both sides. Both functions therefore factor as $e^2\beta^2$
+times analytic functions, whose leading coefficients are respectively
+$H_{0,r}/[2(1+r)]$ and $B_{0,r}/[2(1+r)]$ by their physical
+$\beta$ Hessians at nonzero $e$ and continuity. The matrix residual
+also vanishes on both axes and factors as $e\beta$ times an
+analytic matrix with leading link $D/(1+r)$ and its adjoint.
+This proves simultaneous convergence along every path with both
+parameters nonzero. For a nonzero scaled direction the loss has
+a positive leading coefficient by Theorem 1051.1. At $r=1$ this
+gives the stated full trace quotient. $\square$
+
+**Corollary 1051.4 (An attained collective risk on the same states).**
+Consider the explicit fixture of the preceding proposition, with
+$r=1$, $V=P_e$, $W_0=\omega C$, and $\omega=-1/10$ or $-1/16$.
+Let $\rho,Y$ be the physical source and its ordinary return along
+the simultaneous two-parameter realization. Write $H_*,B_*$ for
+the limiting forms on this direction. Along any sequence with
+$e,\beta\to0$ and $N\Delta\to\lambda\in(0,\infty)$, the optimal
+equal-prior error for distinguishing $\rho^{\otimes N}$ and
+$Y^{\otimes N}$ tends to
+$$
+\Phi\!\left(-\sqrt{\lambda B_*/H_*}\right),
+$$
+where $\Phi$ is the standard normal distribution function. A
+four-outcome projective measurement on each copy and a classical
+likelihood test attain this limit.
+
+*Proof.* The actual link matrices in the fixture are Hermitian,
+since $CQ^{-1}C$ is real diagonal. Thus the source, reference and
+return are block diagonal in the eigenbasis of the environmental
+Pauli $S_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Put $h=e\beta$. The physical residual and loss have the expansions
+$$
+\rho-Y=(h/2)D\otimes S_x+o(|h|),\qquad
+\Delta=(h^2/4)H_*+o(h^2),
+$$
+where $D$ is the diagonal return residual of the fixture. In each
+environment block measure in the eigenbasis of the actual $Y$.
+Each of those two bases tends to the retained $Q$ basis because the
+blocks tend to $Q/2$, which has distinct eigenvalues. If $\mathcal D$
+denotes dephasing in this joint measured basis, then $\mathcal D Y=Y$
+and $\|\rho-\mathcal D\rho\|_2=o(|h|)$ by the leading diagonal
+residual. Uniform spectral positivity gives
+$\|\sqrt{\rho}-\sqrt{\mathcal D\rho}\|_2
+\le C\|\rho-\mathcal D\rho\|_2$ by the square-root Sylvester formula.
+The overlap of these canonical amplitudes then yields
+$1-\mathrm F(\rho,\mathcal D\rho)=o(h^2)$. By multiplicativity
+of root fidelity and the fidelity-to-trace bound, replacing
+$\rho^{\otimes N}$ by $(\mathcal D\rho)^{\otimes N}$ costs $o(1)$
+in full trace distance when $Nh^2$ is bounded. Consequently the
+measured likelihood test attains the collective optimum to $o(1)$.
+
+For the four classical outcomes the probabilities under $Y$ tend
+to $q_i/2$ at both environment signs, and the differences under
+$\rho$ are $\pm hD_i/2+o(|h|)$. If $J=4\lambda B_*/H_*$, expansion
+of the logarithm of the probability ratio gives respective
+limiting means $-J/2$ and $J/2$ and limiting variance $J$ for the
+$N$-copy log likelihood. The information is
+$J=\lim Nh^2\sum_i D_i^2/q_i$ because $B_*=\sum_i D_i^2/q_i$.
+The exactly vanishing sum of the probability differences removes
+the first-order mean term. Each log increment is $O(|h|)$ and the
+sum of third absolute centered moments is $O(N|h|^3)\to0$.
+The triangular-array central limit theorem at the zero threshold
+gives error $\Phi(-\sqrt J/2)$ under both labels. $\square$
+
+The paired exponential, resolvent and square-root calculations use
+the physical conventions of §§1047–1050. The analytic transverse
+extension reuses the Sylvester identity and the coercivity argument
+behind §1049, with a separate calculation at the equal-output
+pair. The rational example uses exact partial fractions and
+a certified logarithm enclosure. The collective risk result uses
+the same finite-state witness and its actual return.
+
+## 追加锚（本行以下为增补区）

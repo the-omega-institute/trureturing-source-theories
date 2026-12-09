@@ -1,0 +1,29 @@
+**Proposition 1051.2 (A strict jump at equal faithful outputs).**
+At the exactly equal retained pair $(Q,Q)$ the sharp paired
+tangent coefficient of $-2\log\mathrm F$ is $1/2$. For every
+transverse family of Theorem 1051.1 with $P_0=Q$, its limit $K_*$
+is strictly above $1/2$.
+
+*Proof.* On equality the return derivative is $W$ and the loss
+Hessian is the paired logarithmic divided-difference form of
+$X-W$ about the product reference. In the physical eigenbasis
+its weights are $2(\log(rq_i)-\log q_j)/(rq_i-q_j)$, with the
+confluent values. The Bures weights are $2/(rq_i+q_j)$.
+The logarithmic mean is at most the arithmetic mean, and at
+$r=1$ a diagonal direction attains $1/2$.
+
+Now fix $r=1$ and $V=P_e$, and put $W=sZ/e$ where
+$Z=D\log_Q[C]-Q^{-1/2}CQ^{-1/2}$. This is a nonzero Hermitian
+traceless matrix by strict inequality of the logarithmic and
+geometric means of the distinct eigenvalues. In $B_1-H_1/2$
+the derivative at $s=0$ of the source direction cancels, since at
+$X=P_e,W=0$ both linear source terms are twice the real trace
+of the source derivative. The $W$ derivatives are respectively
+$-2\operatorname{Re}\operatorname{Tr}(Q^{-1/2}P_eQ^{-1/2}\,dW)$
+and $-2\operatorname{Re}\operatorname{Tr}(D\log_Q[P_e]\,dW)$.
+These follow from the physical paired square-root derivative and
+the entropy cross Hessian. Their difference is $2\operatorname{Tr} Z^2$
+for $dW=Z/e$. The constant difference is zero. The extended forms
+have the same linear coefficient, hence some small $s>0$ yields
+a quotient greater than $1/2$. $\square$
+

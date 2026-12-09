@@ -1,0 +1,8 @@
+## 1051. Transverse limits of the paired recovery profile
+
+Use the paired physical partial-trace forms $H_r,B_r$ of (1050.10).
+Let $Q=\operatorname{diag}(q_0,q_1)$ and $P_0=\operatorname{diag}(p_0,p_1)$
+be faithful qubit densities with $q_0\ne q_1$, and set
+$P_e=P_0+eC$ for a nonzero Hermitian off-diagonal matrix $C$ and
+small real $e$.
+
