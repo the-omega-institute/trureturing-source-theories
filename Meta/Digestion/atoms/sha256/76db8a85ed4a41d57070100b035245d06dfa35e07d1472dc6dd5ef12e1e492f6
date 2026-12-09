@@ -1,0 +1,110 @@
+**Theorem 1089.2 (Exact fixed-parameter coherent Chernoff interpolation).** On an environmental qubit with basis $|+\rangle,|-\rangle$, put
+$$
+H=\operatorname{diag}(1,-1),\qquad
+\chi=\frac{|+\rangle+|-\rangle}{\sqrt2},\qquad
+\tau=|\chi\rangle\langle\chi|,\qquad U_\theta=e^{i\theta H}.
+$$
+On the retained qubit let $h,l$ be the $+1,-1$ eigenvectors of $X$ and fix
+$$
+\begin{gathered}
+0<b<1,\quad c>0,\quad
+\psi_b=\sqrt{1-b}\,h+\sqrt b\,l,\quad A=|\psi_b\rangle\langle\psi_b|,\\
+B_\theta=(1-c\theta^2)|h\rangle\langle h|+c\theta^2|l\rangle\langle l|,\quad
+d=c+\tfrac14,\quad t=\sqrt{c/d},\quad u=\sqrt{1-t^2}.
+\end{gathered}
+$$
+For $0<c\theta^2<1$, use the actual $\rho_\theta,\sigma_\theta$ of Theorem 1089.1 with $W_\theta=\operatorname{diag}(I,U_\theta)$. Fix $0<\varepsilon<1$, put $r=\sqrt{1-\varepsilon^2}$, and let $\mathcal C_\varepsilon$ measure $H$ and prepare
+$$
+v_\pm=r|0\rangle\pm\varepsilon|1\rangle.
+$$
+This is a same-input environment-only CPTP map and, at every finite $\theta$, preserves exactly
+$$
+P_\theta=\Phi_{\cos\theta}(A),\qquad
+Q_\theta=\Phi_{\cos\theta}(B_\theta).
+$$
+The original environment is genuinely coherent: $[\tau,U_\theta]\ne0$ for sufficiently small positive $\theta$.
+
+At fixed $b,c,\varepsilon$, as $\theta\downarrow0$, the original source/ordinary-return pair, after undoing their common $W_\theta$, converges to $(A\otimes\tau,\operatorname{AD}_t(A)\otimes\tau)$, where in the $h,l$ basis
+$$
+\operatorname{AD}_t(A)=
+\begin{pmatrix}
+1-b+b(1-t^2)&t\sqrt{b(1-b)}\\
+t\sqrt{b(1-b)}&bt^2
+\end{pmatrix}.
+\tag{1089.3}
+$$
+The actual encoded source and recomputed return converge to
+$$
+R_\varepsilon=r^2|p_0\rangle\langle p_0|+\varepsilon^2|p_1\rangle\langle p_1|,
+\qquad
+S_\varepsilon=r^2|q_0\rangle\langle q_0|+\varepsilon^2|q_1\rangle\langle q_1|,
+\tag{1089.4}
+$$
+with orthonormal pairs $p_0,p_1$ and $q_0,q_1$ given by
+$$
+\begin{aligned}
+p_0&=\sqrt{1-b}|h,0\rangle+\sqrt b|l,0\rangle,\\
+p_1&=\sqrt{1-b}|h,1\rangle+\sqrt b|l,1\rangle,\\
+q_0&=\sqrt{1-b}|h,0\rangle+iu\sqrt b|h,1\rangle+t\sqrt b|l,0\rangle,\\
+q_1&=\sqrt{1-b}|h,1\rangle+iu\sqrt b|h,0\rangle+t\sqrt b|l,1\rangle.
+\end{aligned}
+$$
+Both actual losses tend to the same positive value $\Delta_0=-2b\log t$. Set
+$$
+q=1-b+bt,\qquad v^2=b(1-b)(1-t^2).
+$$
+The exact exponents of the limiting testing pairs are
+$$
+\xi_o=-\log(q^2+v^2),\qquad
+\xi_\varepsilon=-\log(q^2+2\varepsilon\sqrt{1-\varepsilon^2}\,v^2),
+\tag{1089.5}
+$$
+and
+$$
+\xi_o\le\xi_\varepsilon\le-2\log q\le\Delta_0.
+$$
+At $\varepsilon=1/\sqrt2$ the exponents coincide; as $\varepsilon\downarrow0$, the encoded exponent tends to $-2\log q$. The state, loss and exponent limits also hold for $A_\theta=A+O(\theta^2)$ through faithful qubit densities.
+
+*Proof.* Spectral measurement gives the fair phase law $x=\pm1$ regardless of the off-diagonal entries of $\tau$. Thus both retained marginals have the displayed exact form. Write $L_\theta=Q_\theta^{-1/2}P_\theta Q_\theta^{-1/2}$ and $V_\pm=\operatorname{diag}(1,e^{\pm i\theta})$. Since $\tau$ is pure, direct multiplication of the original return gives the exact identity
+$$
+W_\theta^\ast Y_\theta W_\theta
+=\left(\frac12\sum_{j=\pm}\sqrt{B_\theta}V_j^\ast L_\theta V_j\sqrt{B_\theta}\right)\otimes\tau.
+$$
+The fixed-parameter column limit in §1088.1 is
+$$
+K_\pm h=h,\qquad K_\pm l=\pm iu h+t l.
+$$
+Indeed $\sqrt{V_jB_\theta V_j^\ast}Q_\theta^{-1/2}\to K_j$; also $P_\theta\to A$ and $V_j\to I$. The matrix in parentheses therefore tends to $\tfrac12\sum_jK_jAK_j^\ast=\operatorname{AD}_t(A)$, proving (1089.3). This computes the original ordinary return from its actual reference.
+
+For the encoded reference, the moment matrices of §1088.1 are exactly
+$$
+\begin{gathered}
+\Omega=\begin{pmatrix}r^2&0\\0&\varepsilon^2\end{pmatrix},\qquad
+Z=\begin{pmatrix}0&r\varepsilon\\r\varepsilon&0\end{pmatrix},\qquad T=\Omega,\\
+Z\Omega^{-1}Z=\Omega,\qquad
+S=c\Omega+\tfrac14(T-Z\Omega^{-1}Z)=c\Omega,\qquad
+C_0=\frac i2\Omega^{-1/2}Z=\frac i2\begin{pmatrix}0&\varepsilon\\r&0\end{pmatrix}.
+\end{gathered}
+$$
+The original loss tends to $b\log(d/c)=-2b\log t$. The fixed-$\varepsilon$ removed-loss formula from §1088.1 gives
+$$
+\lim_{\theta\downarrow0}(\Delta_\theta-\Delta_\theta')
+=b\{\operatorname{Tr}[\Omega(\log S-\log\Omega)]-\log c\}=0.
+$$
+This gives equality of the limits for every fixed $\varepsilon$. The same fixed-parameter root calculation gives
+$$
+\rho_\theta'\longrightarrow A\otimes\Omega,\qquad
+Y_\theta'\longrightarrow
+\mathcal K_\varepsilon(A\otimes I)\mathcal K_\varepsilon^\ast,
+\qquad
+\mathcal K_\varepsilon=
+\begin{pmatrix}\sqrt\Omega&C_0/\sqrt d\\0&\sqrt S/\sqrt d\end{pmatrix}.
+$$
+Multiplication gives precisely (1089.4), including its weights and normalization. The §1088 expansions apply equally to $A_\theta=A+O(\theta^2)$; entropy continuity handles its source entropy term.
+
+Scalar products give $\langle p_i,q_i\rangle=q$ and $|\langle p_0,q_1\rangle|^2=|\langle p_1,q_0\rangle|^2=v^2$. For $0<s<1$ the encoded Chernoff trace is
+$$
+q^2+v^2\{(r^2)^s(\varepsilon^2)^{1-s}+(\varepsilon^2)^s(r^2)^{1-s}\}.
+$$
+AM–GM minimizes this expression at $s=1/2$, giving $q^2+2r\varepsilon v^2$. Its supported endpoint values are $q^2+v^2$, in agreement with the interior limits at the endpoints. For the original limiting pair the tensor factor $\tau$ contributes one. Because $A$ is pure, its trace is $\langle\psi_b,\operatorname{AD}_t(A)^{1-s}\psi_b\rangle$. Every eigenvalue of a density lies in $[0,1]$, so this is minimized at $s=0$ and equals $\langle\psi_b,\operatorname{AD}_t(A)\psi_b\rangle=q^2+v^2$. Finally $2r\varepsilon\le1$ and $\log(1-b+bt)\ge b\log t$ prove the inequalities. Continuity of the coefficient, including at rank changes, is proved in the next proof and transfers these exponents to the finite-parameter limits just stated. $\square$
+

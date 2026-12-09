@@ -1,0 +1,16 @@
+## 1089. Finite phase clocks and unbounded coherent testing amplification
+
+The controlled-phase experiment and its exact decoder come from Theorem 1076.1 of [Continuation XVIII](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md). The fixed-parameter root and logarithm limits come from §1088. All logarithms are natural and all trace norms are unhalved.
+
+For a retained qubit and environment write
+$$
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma>0,\qquad
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,
+\qquad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+For an environmental CPTP map $\mathcal C$, a prime denotes the actual encoded states $\rho'=(\operatorname{id}\otimes\mathcal C)(\rho)$ and $\sigma'=(\operatorname{id}\otimes\mathcal C)(\sigma)$, their loss $\Delta'$, and their recomputed ordinary return
+$$
+Y'=\sqrt{\sigma'}\,(Q^{-1/2}PQ^{-1/2}\otimes I_{E'})\sqrt{\sigma'}.
+$$
+Both actual retained marginals remain exactly $P,Q$. Each return is a density, since $\operatorname{Tr}Y=\operatorname{Tr}(Q^{-1/2}PQ^{-1/2}Q)=1$, and likewise for $Y'$. Put $e=\|\rho-Y\|_1$ and $e'=\|\rho'-Y'\|_1$. The physical channel acts on the same original source and reference; it need not send $Y$ to $Y'$. Thus comparison of $(\rho,\sigma)$ under compression and comparison of the testing pairs $(\rho,Y)$ and $(\rho',Y')$ are different assertions.
+

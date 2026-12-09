@@ -1,0 +1,64 @@
+**Theorem 1089.1 (Exact finite clock entropy-defect bound).** Let $U=\sum_jz_j\Pi_j$ be a finite-spectrum environmental unitary, $|z_j|=1$, and let $\tau$ be any environmental density with $w_j=\operatorname{Tr}(\tau\Pi_j)>0$. Set $\mu=\sum_jw_jz_j$, $W=\operatorname{diag}(I_E,U)$, and, for arbitrary qubit densities $A,B$ with $B>0$, take
+$$
+\rho=W(A\otimes\tau)W^\ast,\qquad
+\sigma=W(B\otimes\tau)W^\ast.
+$$
+Here $P=\Phi_\mu(A)$ and $Q=\Phi_\mu(B)$, where $\Phi_\mu$ preserves the diagonal and multiplies the upper-right entry by $\bar\mu$. For an integer $k\ge1$ define the environment-only channel on the entire environmental algebra by
+$$
+v_z=\frac1{\sqrt k}\sum_{r=0}^{k-1}z^r|r\rangle,\qquad
+\mathcal C_k(X)=\sum_j\operatorname{Tr}(\Pi_jX)|v_{z_j}\rangle\langle v_{z_j}|.
+$$
+Let $\Delta_k'$ be the actual encoded loss, and put
+$$
+\mu_{[k]}=\sum_jw_jz_j^k,\qquad
+\Lambda_k=D(A\Vert B)-D(\Phi_{\mu_{[k]}}(A)\Vert\Phi_{\mu_{[k]}}(B)).
+$$
+Then, at the finite parameters,
+$$
+0\le\Delta-\Delta_k'\le\frac{\Lambda_k}{k}.
+\tag{1089.1}
+$$
+If $|\mu|<1$, also
+$$
+0\le\Delta-\Delta_k'\le\frac{\Delta}{k(1-|\mu|)}.
+\tag{1089.2}
+$$
+Consequently, for $0<\alpha<1$, any integer $k\ge1/[\alpha(1-|\mu|)]$ retains at least the fraction $1-\alpha$ of the true loss. This dimension bound is uniform in the number of phases, the rank and coherence of $\tau$, and the spectral floors of $B,Q$. It applies to moving inputs and collapsing supports, with its displayed dependence on the original phase mean.
+
+*Proof.* A projective measurement followed by preparation of normalized vectors is CPTP on all environmental inputs. For $a,b\in\{0,1\}$,
+$$
+\operatorname{Tr}(\Pi_jU^a\tau U^{-b})=w_jz_j^{a-b}.
+$$
+Thus even when $\tau$ is coherent or singular, the actual output is
+$$
+\rho_k=\sum_jw_jV_{z_j}AV_{z_j}^\ast\otimes|v_{z_j}\rangle\langle v_{z_j}|,
+\qquad V_z=\operatorname{diag}(1,z),
+$$
+and the reference has the same formula with $B$. Partial tracing the clock gives exactly $P,Q$. Unitary invariance and the product identity for relative entropy give $D(\rho\Vert\sigma)=D(A\Vert B)$, also for singular $\tau$: the support of $A\otimes\tau$ lies in that of $B\otimes\tau$.
+
+As a proof instrument, measure the orthogonal sectors labeled by $q=a+r$ modulo $k$ on retained-qubit/clock basis vectors $|a,r\rangle$. The sector $q$ has ordered basis $|0,q\rangle,|1,q-1\bmod k\rangle$. Relabel this basis as a qubit and keep $q$ as a classical flag. For $1\le q\le k-1$ the two phase amplitudes are both $z^q$, so the source block is $A/k$. For $q=0$ they are $1,z^k$, so its block is $\Phi_{\mu_{[k]}}(A)/k$. The corresponding reference blocks are $B/k$ and $\Phi_{\mu_{[k]}}(B)/k$. Every block has trace $1/k$. Data processing and the direct-sum entropy identity therefore give
+$$
+\begin{aligned}
+D(A\Vert B)&\ge D(\rho_k\Vert\sigma_k)\\
+&\ge\left(1-\frac1k\right)D(A\Vert B)
++\frac1kD(\Phi_{\mu_{[k]}}(A)\Vert\Phi_{\mu_{[k]}}(B)).
+\end{aligned}
+$$
+Subtracting the same $D(P\Vert Q)$ proves (1089.1). The auxiliary joint measurement supplies a lower bound on the encoded source–reference relative entropy.
+
+Let $G$ be complete dephasing in the retained computational basis and set $\Lambda_G=D(A\Vert B)-D(GA\Vert GB)$. Since $G\Phi_\nu=G$, data processing gives $\Lambda_k\le\Lambda_G$. Up to a common output diagonal unitary, $\Phi_\mu=\Phi_m$ with $m=|\mu|$, and $\Phi_m=m\operatorname{id}+(1-m)G$. Joint convexity gives
+$$
+D(P\Vert Q)\le mD(A\Vert B)+(1-m)D(GA\Vert GB),
+\qquad \Delta\ge(1-m)\Lambda_G.
+$$
+This proves (1089.2). If $m=1$, the phase channel is unitary and $\Delta=0$; the loss inequality is then immediate. $\square$
+
+The clock programs and the encoded source and reference can be noncommuting. Theorem 1088.2 gives the corresponding width obstruction for exact loss preservation.
+
+For densities $R,S$ define the Chernoff coefficient and exponent by
+$$
+\mathcal Q(R,S)=\min_{0\le s\le1}\operatorname{Tr}(R^sS^{1-s}),
+\qquad \xi(R,S)=-\log\mathcal Q(R,S).
+$$
+At an endpoint, $R^0$ means the projection onto $\operatorname{supp}R$ and similarly for $S^0$. By the quantum Chernoff theorem this exponent is the asymptotic optimal equal-prior collective testing exponent. The attribution is the same as in §1088.3. [Audenaert et al.](https://arxiv.org/abs/quant-ph/0610027) · [Nussbaum and Szkoła](https://arxiv.org/abs/quant-ph/0607216)
+

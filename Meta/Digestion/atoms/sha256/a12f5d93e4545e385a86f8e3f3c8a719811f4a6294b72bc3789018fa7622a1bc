@@ -1,0 +1,21 @@
+**Corollary 1089.4 (Two-sided comparison of the clock and original experiments).** Write $\mathcal N_k=\operatorname{id}\otimes\mathcal C_k$ for the physical encoder, $\rho_k=\mathcal N_k(\rho)$ and $\sigma_k=\mathcal N_k(\sigma)$. There is a channel $\mathcal D_k$ from the compressed experiment to the original one with $\mathcal D_k(\sigma_k)=\sigma$. For each integer $N\ge1$,
+
+$$
+\left\|\mathcal D_k^{\otimes N}(\rho_k^{\otimes N})-\rho^{\otimes N}\right\|_1
+\le 2\sqrt{1-\exp(-N\Lambda_k/k)}.
+$$
+
+The forward comparison and the reverse reference comparison are exact. In particular, if $|\mu|\le1-\zeta$ for some $\zeta>0$ and $N\Delta\le M$, the same clock dimension $k$ gives reverse trace-norm error at most $2\sqrt{M/(k\zeta)}$, uniformly in $N$, the environment rank, and the reference spectral floor. The same decoder works for every source $A$ with the fixed reference $B$ and fixed phase experiment. A uniform loss bound over a finite family therefore gives the same reverse comparison bound for the entire family.
+
+*Proof.* Let $F$ denote root fidelity. Apply the universal recovery theorem of Junge, Renner, Sutter, Wilde and Winter to $\rho,\sigma$ and $\mathcal N_k$. Its recovery depends only on the reference and the channel. It gives a channel recovering $\sigma$ exactly with
+
+$$
+-2\log F(\rho,\mathcal D_k(\rho_k))
+\le D(\rho\Vert\sigma)-D(\rho_k\Vert\sigma_k)
+\le \Lambda_k/k.
+$$
+
+The last inequality is the clock entropy estimate. The theorem applies on the joint reference support and its recovery has a trace-preserving extension on the whole compressed space. Tensor-product fidelity and the trace-norm bound $\|R-S\|_1\le2\sqrt{1-F(R,S)^2}$ give the stated $N$-copy estimate. The last claim uses $\Lambda_k\le\Delta/(1-|\mu|)$ and $1-e^{-x}\le x$ for $x\ge0$. The reverse channel can act jointly on the retained and compressed systems. [Universal recovery theorem](https://arxiv.org/abs/1509.07127)
+
+A direct matrix replay checks the physical clock identities and gives finite numerical examples of the testing amplification. The finite numerical values use high-precision arithmetic. [Direct matrix replay](../petz-phase-clock-1089/replay.py)
+

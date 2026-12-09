@@ -1,0 +1,104 @@
+**Theorem 1089.3 (A faithful simultaneous family with unbounded amplification and score four).** Let $\delta\downarrow0$ and put
+$$
+b=\delta^2,\qquad t=1-\delta,\qquad
+c=\frac{t^2}{4(1-t^2)},\qquad \varepsilon=\delta^{12}.
+\tag{1089.6}
+$$
+There are choices $\theta=\theta(\delta)>0$ and $\kappa=\kappa(\delta)\in(0,1)$ tending to zero for which the experiment of Theorem 1089.2, with
+$$
+A_{\delta,\theta}=(1-\theta^2)|\psi_b\rangle\langle\psi_b|+\frac{\theta^2}2I,
+\qquad
+\tau_\kappa=(1-\kappa)|\chi\rangle\langle\chi|+\frac\kappa2I,
+\tag{1089.7}
+$$
+has faithful original and encoded source, reference and ordinary return, and faithful actual retained marginals of rank two. The environment is coherent and both retained marginals tend to $|h\rangle\langle h|$. At every finite parameter the same-input channel $\mathcal C_\varepsilon$ preserves both actual retained marginals exactly. For the actual finite testing exponents $\xi_o=\xi(\rho,Y)$ and $\xi_e=\xi(\rho',Y')$,
+$$
+\begin{gathered}
+\Delta=2\delta^3(1+O(\delta)),\qquad \frac{\Delta'}\Delta\longrightarrow1,\\
+\xi_o=\delta^4(1+O(\delta)),\qquad
+\xi_e=2\delta^3(1+O(\delta)),\\
+\frac{\xi_e}{\xi_o}\sim\frac2\delta,\qquad
+\frac{\xi_e}{\Delta'}\longrightarrow1,\qquad
+\frac{e^2}{\Delta}\longrightarrow0,\qquad
+\frac{(e')^2}{\Delta'}\longrightarrow4.
+\end{gathered}
+\tag{1089.8}
+$$
+The proof makes the choices at each fixed $\delta$ by convergence and continuity.
+
+*Proof.* First establish the continuity fact needed at the collapsing supports. In any fixed finite dimension, $\mathcal Q(R,S)$ is continuous on pairs of densities. To prove this, let $R_n\to R$, $S_n\to S$. For a fixed pair, its spectral formula is
+$$
+f(s)=\sum_{i,j}\lambda_i^s\mu_j^{1-s}|\langle a_i,b_j\rangle|^2.
+$$
+With supported endpoint powers, only indices with $\lambda_i,\mu_j>0$ contribute, at endpoints as well as in the interior. Hence $f$ is continuous on $[0,1]$ and has a minimum; its infimum over $0<s<1$ is the same minimum. At fixed interior $s$, the matrix powers are continuous, so
+$$
+\limsup_n\mathcal Q(R_n,S_n)\le f(s).
+$$
+Taking the infimum over interior $s$ proves the upper bound by $\mathcal Q(R,S)$.
+
+For the lower bound, pass to a subsequence realizing the lower limit of the coefficients. Choose minimizing parameters $s_n$ and pass further so $s_n\to s_\ast\in[0,1]$ and both spectral resolutions converge. This is possible because the eigenvalue lists and unitary eigenbases are compact in fixed dimension. Discard all nonnegative spectral summands except those with both limiting eigenvalues positive. Each retained summand converges, including when $s_\ast=0$ or $1$, and their sum is exactly the supported trace $f(s_\ast)$. Thus
+$$
+\liminf_n\mathcal Q(R_n,S_n)\ge f(s_\ast)\ge\mathcal Q(R,S).
+$$
+This proves continuity, with endpoint support included. Consequently $\xi$ is continuous wherever $\mathcal Q>0$. Trace residuals and their squares are continuous as well.
+
+Now hold each $\delta>0$ fixed while taking the limits in Theorem 1089.2. Use a superscript $0$ for its limiting quantities at the $b,c,\varepsilon$ of (1089.6). Exact algebra gives
+$$
+\begin{gathered}
+q=1-\delta^3,\qquad
+q^2+v^2=1-\delta^4-2\delta^5+2\delta^6,\\
+\Delta_0=-2\delta^2\log(1-\delta)=2\delta^3(1+O(\delta)),\\
+\mathcal Q_o^0=q^2+v^2,\qquad
+\mathcal Q_e^0=q^2+2\delta^{12}\sqrt{1-\delta^{24}}\,v^2.
+\end{gathered}
+\tag{1089.9}
+$$
+Here $v^2=O(\delta^3)$, so
+$$
+-\log\mathcal Q_o^0=\delta^4(1+O(\delta)),\qquad
+-\log\mathcal Q_e^0=2\delta^3(1+O(\delta)).
+$$
+The exact original limiting residual is
+$$
+(e_o^0)^2=4b(1-t)^2[1+b(2t+t^2)]
+=4\delta^4(1+O(\delta^2)).
+\tag{1089.10}
+$$
+Indeed $A-\operatorname{AD}_t(A)$ is traceless Hermitian, with diagonal entries $\mp b(1-t^2)$ and off-diagonal entry $(1-t)\sqrt{b(1-b)}$, so its two eigenvalues are opposite and give this identity.
+
+For the encoded residual compare (1089.4) to its pure pair $|p_0\rangle\langle p_0|,|q_0\rangle\langle q_0|$. Each state differs from its pure comparison by trace norm $2\varepsilon^2$, because the respective two vectors are orthonormal. Thus
+$$
+|e_e^0-e_\ast|\le4\varepsilon^2,\qquad
+e_\ast^2=4(1-q^2)=8\delta^3-4\delta^6,
+\qquad
+(e_e^0)^2=8\delta^3-4\delta^6+O(\delta^{24}).
+\tag{1089.11}
+$$
+The last estimate uses $e_e^0,e_\ast\le2$. These are exact limiting identities and controlled estimates before any choice of $\theta$.
+
+For completeness, the following diagonal selection keeps the different small scales separate. For each sufficiently small fixed $\delta$, take first the pure environmental input $\tau$ and the faithful source $A_{\delta,\theta}$. By §1088.1 and Theorem 1089.2, both actual losses tend to $\Delta_0$, both actual testing pairs tend to the displayed limiting pairs, and all their Chernoff coefficients and squared residuals converge by the continuity just proved. Choose $\theta(\delta)$ small enough that $0<\theta<\delta^2$, $c\theta^2<1/2$, and each of the six errors
+$$
+\begin{gathered}
+|\Delta-\Delta_0|,\quad |\Delta'-\Delta_0|,\quad
+|\mathcal Q(\rho,Y)-\mathcal Q_o^0|,\quad
+|\mathcal Q(\rho',Y')-\mathcal Q_e^0|,\\
+|e^2-(e_o^0)^2|,\quad |(e')^2-(e_e^0)^2|
+\end{gathered}
+$$
+is less than $\delta^6/2$. There are only finitely many requirements, and each is a convergence statement at fixed positive $b,c,\varepsilon$. Thus such a choice exists without any estimate uniform in their later variation.
+
+At this fixed finite point, replace $\tau$ by $\tau_\kappa$ from (1089.7). Its two phase weights remain exactly $1/2$. Hence $P,Q,\Delta$ and both encoded states are exactly unchanged; so are the encoded loss and recomputed return. The original source and return are continuous in $\kappa$, since the return uses the continuous positive square root of $\sigma$ and the unchanged invertible $Q$. The Chernoff continuity already proved applies even at $\kappa=0$. Choose $0<\kappa(\delta)<\delta$ so small that the changes in the original coefficient and squared residual are less than $\delta^6/2$. All six errors are then less than $\delta^6$ in the fully faithful experiment.
+
+Faithfulness follows directly: $A_{\delta,\theta},B_\theta,\tau_\kappa>0$, so the original source and reference are positive definite, as are $P,Q$ and the original return. The two program vectors $v_+,v_-$ span the environmental output. Each encoded state is a positive weighted sum of positive definite retained states tensored with these program projections, and is therefore positive definite on the full output space. The recomputed encoded return is then positive definite too. Also $\kappa<1$ and sufficiently small positive $\theta$ ensure $[\tau_\kappa,U_\theta]\ne0$. Finally $b\to0$, $c=O(\delta^{-1})$ and $\theta<\delta^2$ imply $A_{\delta,\theta},B_\theta\to|h\rangle\langle h|$; their actual phase-averaged retained marginals have the same limit.
+
+The selected errors are $O(\delta^6)$, smaller than both the $\delta^3$ loss and encoded-exponent scale and the $\delta^4$ original-exponent scale. Since the coefficients in (1089.9) tend to one, $-\log$ has a bounded derivative on their neighborhood, and their finite exponents have errors $O(\delta^6)$ as well. Equations (1089.9)–(1089.11) now give all assertions in (1089.8). Data processing also gives $0\le\Delta-\Delta'\le2\delta^6$, so loss retention is a statement about positive actual finite losses. $\square$
+
+In particular, given $R>0$ and $0<\alpha<1$, some finite faithful experiment in Theorem 1089.3 simultaneously satisfies
+$$
+\Delta'\ge(1-\alpha)\Delta>0,\qquad
+\xi_e>R\xi_o,\qquad \xi_e>(1-\alpha)\Delta',\qquad
+\frac{(e')^2}{\Delta'}>4-\alpha,\qquad
+\frac{e^2}{\Delta}<\alpha.
+$$
+These are statements about the actual ordinary returns, with their full normalization and trace imbalance included before taking limits. The physical encoder compresses the original source and reference; the testing amplification concerns the return recomputed after that compression. The arbitrary-input coefficient-six problem and the compression of a strict score excess above six remain open.
+
