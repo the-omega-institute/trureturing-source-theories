@@ -1,0 +1,19 @@
+### 30.5. The original masked order-$p$ class and the readout boundary
+
+Set $j=k-1$. The literal three-edge circle $x_{k-1}$ and every gain-one mask connector have integral class $p^{k-1}[u]$. At edge-qudit modulus $p^t$ this class vanishes for $t<k$ and has order $p$ for $t\ge k$, exactly the original $94$-edge erasure threshold of Theorem 24.1. The valid cocycle $a_t$ pairs with either support by $e^{2\pi i/p}$ for $t\ge k$. Every lower-conductor character kills the entire masked subgroup, while conductor $p^k$ is its first detector and its faithful one-character readout, even though the output on that subgroup has only $p$ values.
+
+The faithful three-dimensional source of Theorem 30.3 at $a=k$ has circle holonomy $e^{2\pi i/p}I_3$. One scalar return at the original off-mask port $o$ separates it from every flat $U(3)$ zero-circle-flux connection for
+
+$$
+\delta=1-\cos(2\pi/p),\qquad
+0<\tau\le\min\{1/132,\delta/(e\,132^4)\},\qquad
+\epsilon\le\delta\tau^3/12.
+\tag{30.14}
+$$
+
+These constants are independent of $k$ and include $p=2$, when $\delta=2$. The same edges thus carry the integer Smith class, its supported CSS logical and actual commutator, its dual loop phase, and the connection heat response. On a mask connector the **cyclic factor** is that same phase; its full augmented holonomy also includes its prescribed $A_5$ matrix and need not be scalar. The heat port is on the existing homologous circle, not asserted to lie in $G$.
+
+Full oriented recovery remains stronger than this decision. For odd $p$, a line character and its conjugate have identical scalar heat returns at every vertex and time, since $L_{\overline U}=\overline{L_U}$ and diagonal heat entries are real. The same equality holds for normalized traces after tensoring either character with the real $\rho(P)$. Their nontrivial oriented phases can differ. Thus even all these scalar returns need not recover the oriented supported label; the primitive oriented Wilson evaluation of (30.3) supplies the stronger readout of Proposition 30.1.
+
+Finally, these heat queries vary the connection, not just an unknown current. Holding a connection fixed while changing the current leaves its heat kernel fixed. The original substituted-coordinate oracle is unchanged: its four-substitution cap $55$ is Proposition 24.3, and the one-substitution transfers are [Shared-edge theta Smith readouts](SHARED_EDGE_THETA_SMITH_READOUTS.md), Section 43.5, Proposition 43.4. The later current/label bounds are [Continuation I](SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md), Proposition 45.8 and Corollary 46.2. The aggregate Wilson cap one does not implement these measurements from that oracle. Nor is the present scalar connection heat the full modular Hodge response of that volume's Theorem 39.1. In particular $H_1(X;\mathbb R)=0$ by (30.1); no nonzero real harmonic representative or quantum erasure-recovery channel follows from the torsion heat decision.
+

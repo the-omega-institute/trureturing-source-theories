@@ -1,0 +1,28 @@
+**Theorem 30.3 (Conductor, minimum unitary dimension and attainment).** Retain the prescribed flat $A_5$ factor $P$. Append a central character of exact order $p^a$, $0\le a\le k$, with $a=0$ denoting the trivial character. Its $x_j$ flux is nonidentity exactly when $a>j$, so the first detecting conductor is $p^{j+1}$. For $a\ge1$ the group $A_5\times C_{p^a}$ has minimum faithful complex unitary dimension exactly three; a cyclic-only probe needs dimension one.
+
+For $a>j$, put $n=p^{a-j}$ and $\delta=1-\cos(2\pi/n)$. All nonzero-flux sources formed from $P$ and central characters of order at most $p^a$ are separated from **every** flat $U(3)$ connection with identity $x_j$ holonomy by one return at $o$, provided
+
+$$
+0<\tau\le\tau_a:=\min\{B_0^{-1},\delta/(eB_0^4)\},\qquad
+|r-y_U(\tau)|\le\delta\tau^3/12.
+\tag{30.10}
+$$
+
+The rule is identity iff $r>Q_o(\tau)-\delta\tau^3/6$, and its exact noiseless hard cap is one, including pointwise zero-error private randomization. It also attains cap one under (30.10).
+
+*Proof.* The even-permutation action of $A_5$ on $V=\{x\in\mathbb R^5:\sum x_i=0\}$ lies in $SO(4)$. Its action on the three-dimensional self-dual space $\Lambda^2_+V$ gives $\rho:A_5\to SO(3)$. A $3$-cycle rotates a two-plane in $V$ by $2\pi/3$ and fixes the orthogonal two-plane; on self-dual forms it fixes one line and rotates a two-plane nontrivially. Hence $\rho$ is nontrivial and, by simplicity of $A_5$, faithful. Simplicity follows also from its class sizes $1,15,20,12,12$ and Lagrange's theorem. No scalar except $I$ lies in $\rho(A_5)$: a real orthogonal scalar in dimension three is $\pm I$, and $-I$ has determinant $-1$. Therefore
+
+$$
+\Phi_a(g,b)=\zeta^b\rho(g)\in U(3),\qquad
+\zeta=e^{2\pi i/p^a},
+\tag{30.11}
+$$
+
+is faithful. Conversely a faithful representation in $U(2)$ would restrict faithfully to $A_5$ and, since $A_5$ is perfect, have determinant one. The only nonidentity involution of $SU(2)$ is $-I$. The three involutions in a Klein four subgroup of $A_5$ cannot all map injectively to it. Dimension one likewise cannot faithfully represent $A_5$. This proves the minimum; $C_{p^a}$ embeds in $U(1)$.
+
+Theorem 25.1 realizes the product representation on the actual edges: $u\mapsto(1,1)$, $s\mapsto(S,m)$, $v\mapsto(T,m)$ and $\gamma_\ell\mapsto(1,a_\ell m)$, where $m=p^{k-1}\pmod{p^a}$, $a_\ell=H(\gamma_\ell)$ and $S,T,ST$ have orders $3,5,2$. The two mixed words have cyclic sums $(-1+2-1)m$ and $(3-5+2)m$, both zero; the arithmetic and terminal words close since $a\le k$. Cancelling the cyclic components of $s,v$ and using $u$ shows surjectivity onto both factors. Spanning-tree realization gives flat matrices on the original simplices. Their $x_j$ holonomy is $\zeta^{p^j}I_3$, giving the conductor cutoff. An exact-order character can replace $\zeta$ by any primitive power, with the same cutoff.
+
+For every allowed nonzero central phase, $\eta_U\ge\delta$ in (30.9), whereas every null connection has $\eta_U=0$. The proof of Theorem 30.2 applies with $\eta=\delta$, proving (30.10), the separator and the cap. If $a\le j$, flux decision is constant on this family and costs zero queries; its cochains already extend across $f_j$, so transport-only observations cannot tell whether that satisfied relation was imposed. QED.
+
+These dimensions concern a unitary fiber, independently of the CSS qudit dimension. Theorem 25.1 and the [product-action supplement](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-supplement.txt), Sections 1–3, give the different minimum $5p^a$ for faithful **transitive permutation** displays, with the modulus qualifications of [its audit](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-audit.txt). Pure $A_5$ blindness is inherited from Theorem 25.1: every image of $u$ in $A_5$ has order dividing $p$, so every $x_j$, $j\ge1$, is identity and the actual flat-cochain sets on $X,X^+$ coincide.
+

@@ -1,0 +1,20 @@
+### 30.2. One fixed scalar return, uniformly over all flat sources
+
+Fix a known finite fiber dimension $d\ge1$. Give every edge conductance one and every vertex mass one; these specify the heat experiment independently of the descending Hamming weights of Section 23. Write $U_{yx}$ for unitary transport $x\to y$, $U_{xy}=U_{yx}^*$, and define
+
+$$
+L_U(x,x)=\deg(x)I_d,\quad L_U(y,x)=-U_{yx}\ (x\sim y),\qquad
+y_U(s)=d^{-1}\operatorname{tr}(e^{-sL_U})_{oo}.
+\tag{30.5}
+$$
+
+The return is real and invariant under arbitrary vertex gauges. Frames under the two hypotheses may be unrelated. Let $L_0$ be the ordinary scalar graph Laplacian on the same graph, and let the known local calibration be
+
+$$
+Q_o(s)=\sum_{m=0}^3\frac{(-L_0)^m_{oo}s^m}{m!},\qquad
+D=66,\quad B_0=2D=132,\quad N=p^{k-j},\quad
+\eta=\frac{1-\cos(2\pi/N)}d,\quad
+\tau_d=\min\left\{B_0^{-1},\frac{\eta}{eB_0^4}\right\}.
+\tag{30.6}
+$$
+

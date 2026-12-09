@@ -1,0 +1,6 @@
+**Proposition 30.1 (Exact cyclic conductor criterion).** For $0\le j<h$, let $S_j=p^jB$. For any finite family of characters of $B$, let $p^{a_\ell}$ be their exact orders and $A=\max_\ell a_\ell$, with $A=0$ for an empty family. Their joint readings distinguish $p^j[u]$ from zero exactly when $A>j$. They recover every element of $S_j$, or correctly test zero on every element of $S_j$, exactly when $A=h$.
+
+*Proof.* A character of order $p^a$ has kernel $p^aB$. The joint kernel intersects $S_j$ in $p^{\max(A,j)}B$. It contains the specified generator exactly when $A\le j$, and is zero exactly when $A=h$. Otherwise zero and a nonzero supported class have identical readings. This proves both converses and attainment. QED.
+
+A single primitive character therefore suffices for full oriented class readout; any family of lower-conductor characters fails. If one query is **defined to return the entire clean oriented Wilson evaluation on the unknown cycle**, its minimum exact hard cap for this nonconstant class target is one, also for private randomized policies correct with probability one for each fixed input. Zero queries cannot separate zero and a nonzero class. Constant targets have cap zero. This aggregate measurement is an additional supplied observable, not one substituted edge-coordinate query.
+
