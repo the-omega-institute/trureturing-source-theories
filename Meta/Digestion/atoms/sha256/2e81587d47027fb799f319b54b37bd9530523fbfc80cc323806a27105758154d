@@ -1,0 +1,4 @@
+## 1016. Exact leading coefficient for one-bit regret at equal prior
+
+Use the common-flag pure-state experiment from §1015. Let $\mu=\mathbb E c_i$, $v=\operatorname{Var}(c_i)$, $m=1-h\mu$, and $g(t)=(1-\sqrt{1-t})/2$. The flag law and its positive coefficients are fixed, with $v>0$.
+
