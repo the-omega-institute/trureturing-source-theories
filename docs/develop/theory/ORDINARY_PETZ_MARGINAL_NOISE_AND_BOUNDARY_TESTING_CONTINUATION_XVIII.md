@@ -3903,3 +3903,60 @@ The controlled flag reflection in §1071 aligns the source and return exactly to
 This measurement has the same optimal equal-prior binary risk as the joint Petz experiment. The reverse simulation criterion probes whether the two quantum states can be re-prepared together from the classical output. The result uses the same physical pair as §954 and a different collective measurement from the one-sided projection of §1071.
 
 ## 追加锚（本行以下为增补区）
+
+## 1073. Two-output compression with exact loss and a changed testing experiment
+
+**Theorem 1073.1 (Controlled physical compression).**
+Let $U$ be a Hermitian involution on a finite environment, with spectral projections $\Pi_s$ for $s\in\{+1,-1\}$. Let $\tau$ be an environmental density and $w_s=\operatorname{Tr}\tau\Pi_s>0$, with $m=w_+-w_-$. On the retained qubit put $V_+=I$, $V_-=Z$, and let $W$ be the controlled unitary $\operatorname{diag}(I,U)$. For qubit densities $A,B$ with $B>0$, take the actual pair $\rho=W(A\otimes\tau)W^*$, $\sigma=W(B\otimes\tau)W^*$. The environment-only channel $C(X)=\sum_s\operatorname{Tr}(\Pi_s X)|s\rangle\langle s|$ preserves the true loss exactly and weakly increases the recomputed residual. It therefore preserves every strict ordinary-Petz score margin present in this family.
+
+**Proof.**
+The retained marginals are $P=\Phi_m(A)$ and $Q=\Phi_m(B)$ for the qubit dephasing map multiplying off-diagonals by $m$. The compressed pair has blocks $w_sV_s A V_s^*$ and $w_sV_s B V_s^*$. Direct-sum entropy cancellation shows that before and after compression the joint relative entropy is $D(A\Vert B)$. Thus the loss is $\Delta=D(A\Vert B)-D(P\Vert Q)$ on both sides. Write $L=Q^{-1/2}P Q^{-1/2}$ and $T_s=\sqrt B V_s^* L V_s\sqrt B$. The actual compressed return has blocks $w_s V_s T_s V_s^*$. Define a common decoder on the diagonal blocks $X_s$ by
+$$
+ \mathcal D(X)=W\left[\sum_s V_s^* X_s V_s\otimes
+                     \frac{\sqrt\tau\Pi_s\sqrt\tau}{w_s}\right]W^* .
+$$
+It measures the flag and prepares the indicated normalized environmental state, so it is CPTP. It recovers the source and reference by summing the two environmental numerators. Since $W^*(L\otimes I)W=\sum_s V_s^*LV_s\otimes\Pi_s$, it also recovers the actual ordinary return from the compressed one. Contractivity gives the claimed score control. $\square$
+
+**Proposition 1073.2 (Sharp finite recomputation drift with equal residuals).**
+Write $h=1-q$ for $0<q<1$. Use the subfamily
+$$
+ B=\begin{pmatrix}q&\mathrm{i}r\sqrt{qh}\\-\mathrm{i}r\sqrt{qh}&h\end{pmatrix},
+ \qquad A=B+t\sqrt{qh}\,X,\qquad r^2+t^2<1.
+$$
+Let $\beta=\|\Pi_+\sqrt\tau\Pi_-\|_2^2$ and $k=m\sqrt{(1-r^2)/(1-m^2r^2)}$. With unhalved trace norms, the original and recomputed compressed residuals both equal $2|t|\sqrt{qh}(1-mk)$. The forward recomputation drift is $d_F=8\beta|tk|\sqrt{qh}$. For positive loss,
+$$
+ d_F^2/\Delta\le 1/\ell(|1-2q|)\le\tfrac12,\qquad
+ \ell(x)=\log((1+x)/(1-x))/x,\quad \ell(0)=2 .
+$$
+The constant $1/2$ is sharp. The source and reference environmental marginals are exactly the common density $q\tau+hU\tau U$.
+
+**Proof.**
+The traceless parts of $B$ and $Q$ anticommute with $X$, so $\sqrt B X\sqrt B=\sqrt{\det B}X$ and $Q^{-1/2}XQ^{-1/2}=X/\sqrt{\det Q}$. It follows that $T_s=B+stk\sqrt{qh}\,X$. The output residuals after undoing $V_s$ are $w_st\sqrt{qh}(1-sk)X$. The input residual is the unitary conjugate of $t\sqrt{qh}\,X\otimes\sqrt\tau(I-kU)\sqrt\tau$. Positivity of the environmental factor and $|k|<1$ give equal trace norms. Forward measurement of the decoded return changes each undone diagonal block from $w_s T_s$ to $(w_s-\beta)T_s+\beta T_{-s}$, giving the exact drift. Positivity of $\operatorname{Tr}[\sqrt\tau(\Pi_+-w_+I)\sqrt\tau(\Pi_+-w_+I)]$ gives $\beta\le(1-m^2)/4$.
+
+The expectation of the perturbation against $\log B$ vanishes by the same anticommutation, as does its retained counterpart against $\log Q$. With $R_q(v)=\sqrt{(1-2q)^2+4qhv}$, differentiating the qubit entropy with respect to $v$ gives the exact loss
+$$
+ \Delta=qh\int_{r^2}^{r^2+t^2}\bigl(\ell(R_q(v))-m^2\ell(R_q(m^2v))\bigr)\,dv .
+$$
+By the positive series $\ell(x)=2\sum_{n\ge0}x^{2n}/(2n+1)$, the integrand is at least $(1-m^2)\ell(|1-2q|)$. Now $|k|\le |m|$ and $4m^2(1-m^2)\le1$ give the bound. At $q=1/2$, $m^2=1/2$, and $\tau$ pure with the stated weights, $\beta=(1-m^2)/4$. Sending $r,t\to0$ gives $\Delta/t^2\to(1-m^2)/2$ and $k\to m$, yielding equality in the limit. Faithful approaching values of $\tau$ preserve the same limit by continuity. The marginal identity follows from the equal diagonal populations of $A,B$. $\square$
+
+**Corollary 1073.3 (Strict critical-copy experiment separation).**
+There are faithful entangled pairs in Proposition 1073.2 with noncommuting actual retained marginals and scalar environmental commutants. The loss and residual agree exactly on the two sides of compression. The compressed source-return experiment simulates the original at every copy number. Along $N\Delta\to\lambda\in(0,\infty)$, the original and compressed equal-prior risks converge respectively to
+$$
+ \Phi\!\left(-\sqrt{\lambda(1-m^2)/2}\right),\qquad
+ \Phi\!\left(-\sqrt{\lambda/2}\right)
+$$
+for a fixed $0<|m|<1$, where $\Phi$ is the standard normal distribution function. State simulation in the other direction has strictly positive limiting lower error.
+
+**Proof.**
+Take $q=1/2$, $r=t^4$ and $U=Z$ on an environmental qubit. Give $\tau$ diagonal weights $w_\pm$ and real off-diagonal $(1-\varepsilon)\sqrt{w_+w_-}$ with $\varepsilon=t^{24}$. The two environmental blocks $\tau,U\tau U$ have opposite nonzero transverse components and the same nonzero diagonal imbalance, hence scalar common commutant. The two retained Bloch vectors have a nonzero common $Y$ component and differ in $X$. For a retained off-diagonal of modulus $a>0$, direct partial transposition gives determinant
+$$
+ \frac{w_+^2w_-^2}{16}(2a\varepsilon-4a-\varepsilon)(2a\varepsilon-4a+\varepsilon)
+               (2a\varepsilon-\varepsilon+2)(2a\varepsilon+\varepsilon-2).
+$$
+The four factors have signs $-,-,+,-$ for both $a=t^4/2$ and $a=\sqrt{t^8+t^2}/2$ when $0<t<1/4$. The two actual states are faithful and NPT.
+
+The integral gives $\Delta/t^2\to(1-m^2)/2$. Replace $\tau$ by the pure state with the same two weights for the testing calculation. The source and return change by $O(\sqrt\varepsilon)$ per copy, using the two-dimensional square-root formula and the bounded $L$, so the total changes vanish. The compressed pair is independent of the off-diagonal of $\tau$. In the pure-factor model undo $W$ in the original pair, and undo $V_s$ on the compressed flag. The original retained pair has states $A$ and $\sum_s w_s T_s$, while the compressed conditional pair has $A,T_s$. Replace $B$ by $I/2$ and $k$ by $m$, with total tensor error $O(Nt^4)=o(1)$. The two pairs now commute. In the original record the $X$ means are $t,m^2t$. In the compressed record the flag has the two weights $w_s$ and the conditional means are $t,sm t$. The likelihood increment has variance $I t^2+O(t^3)$ and means $\pm I t^2/2+O(t^3)$ under the two hypotheses, with $I=(1-m^2)^2$ or $I=1-m^2$, respectively. This follows by the Taylor expansion of the two Bernoulli log ratios, conditional on the flag where applicable. Bounded triangular increments give the Gaussian likelihood limits and the displayed equal-prior risks. The decoder of Theorem 1073.1 simulates the ordered experiment exactly. In the other direction, pulling back the compressed optimal test shows that every maximum half-trace simulation error is at least the difference of the two optimal risks. This difference has a strictly positive limit. $\square$
+
+The family supplies a finite-width physical compression and tests of its recomputed return. General strict-excess compression remains open.
+
+## 追加锚（本行以下为增补区）
