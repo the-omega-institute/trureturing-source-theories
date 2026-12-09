@@ -1,0 +1,17 @@
+**Proposition 1018.2 (Coherence required to avoid a finite block witness).** Suppose only the reference is block diagonal in the given partition and the source is supported on the reference. Let $\rho_0$ be the source pinched in those environment blocks and let $\chi=D(\rho\Vert\rho_0)$. Its retained marginal is still $P$, the ordinary return is the same $Y$, and the pinched loss is $\Delta-\chi$. For $0\le\chi<\Delta$ the pinched score is at least
+$$
+ \frac{(\|\rho-Y\|_1-\sqrt{2\chi})_+^2}{\Delta-\chi}.
+\tag{1018.3}
+$$
+Fix $\eta>0$ and put $\theta=\chi/\Delta$ at positive loss. A score above $6+\eta$ has a physical block witness of score above $6+\eta/2$ using at most $l$ original blocks whenever
+$$
+ \sqrt{2\theta}+\sqrt{(6+\eta/2)(1-\theta)}\le\sqrt{6+\eta}.
+\tag{1018.4}
+$$
+The allowed $\theta$ include neighborhoods of both $0$ and $1$. If $\eta\ge4$, (1018.4) holds throughout $[0,1]$ by Cauchy–Schwarz. Both actual retained marginals carry through the pinching and the witness reduction.
+
+*Proof.* The logarithms of $\rho_0$ and $\sigma$ are block diagonal. The corresponding trace terms in the entropy at $\rho$ can be evaluated at $\rho_0$, giving the Pythagorean identity $D(\rho\Vert\sigma)=D(\rho_0\Vert\sigma)+\chi$. Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$. Pinsker's inequality gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. The trace triangle inequality proves (1018.3). The strict score and (1018.4) give $\|
+ho_0-Y\|_1>\sqrt{(6+\eta/2)(\Delta-\chi)}$. A positive pinched residual rules out zero pinched loss by equality in data processing. Theorem 1018.1 then gives the smaller witness. $\square$
+
+Theorem 1018.1 extends the finite selection in §996 to correlated conditional sources and to simultaneous preservation of two distinct retained marginals. The bound on the selected branch concerns the existence of a smaller physical witness. A deterministic bounded-dimension CPTP map on the original data must also account for the selector in assertion 2. The exact carrier-width and total-dimension distinctions in §§528–533 apply to that question.
+
