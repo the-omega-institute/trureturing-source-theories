@@ -1,0 +1,50 @@
+**Theorem 1085.1 (An exact all-mean imaginary-coherence slice).** Use the controlled ordinary Petz experiment of Theorem 1076.1 with any faithful qubit reference $B=(I+x\sigma_x+z_b\sigma_z)/2$, after using a diagonal unitary to arrange $x\ge0$. Take $A=B+y\sigma_y/2$, where $0<|y|\le g=\sqrt{1-x^2-z_b^2}$. Set $s=1-m^2>0$ at any physical real phase mean $m\in[0,1)$, $\beta=x/g$, and $d=\sqrt{1+s\beta^2}$. Write $r_B=\sqrt{x^2+z_b^2}$, $r_Q=\sqrt{m^2x^2+z_b^2}$ and $h(r)=\operatorname{atanh}(r)/r$, with $h(0)=1$. The maximum squared actual compressed residual at the prescribed mean is
+$$
+  \max e_C^2=y^2\bigl[1+m^2-2m^2/d\bigr].
+$$
+The fair phases $m\pm i\sqrt{s}$ attain it and also realize the maximum original physical residual with a diagonal environment. The exact supremum of the actual squared-residual score over admissible sources of this form and phase laws is
+$$
+ \sup_{0<|y|\le g,\ \mathbb Ez=m} \frac{e_C^2}{\Delta}
+ =\frac{2[1+m^2-2m^2/d]}{h(r_B)-m^2h(r_Q)}
+ \le4.
+$$
+The supremum over references and means equals four. It can be approached with faithful source and reference both collapsing to the same pole, $g\to0$, $m\to1$, and $\beta\to\infty$.
+
+*Proof.* Let $M=\sqrt B$, $Q=\Phi_m(B)$ and $V_Z=\operatorname{diag}(1,Z)$ for a phase $Z=X+iY$. The branch residual vanishes at $A=B$, hence at $A=B+D$ it is $D-M V_Z^*Q^{-1/2}\Phi_m(D)Q^{-1/2}V_Z M$. Here $D=y\sigma_y/2$ and $\Phi_m(D)=mD$. For a real symmetric $2\times2$ matrix $H$, $H\sigma_yH=(\det H)\sigma_y$. Use this for $Q^{-1/2}$ and $M$, whose determinants are $2/(gd)$ and $g/2$. Conjugation by $V_Z$ sends $\sigma_y$ to $X\sigma_y+Y\sigma_x$. With $N=(2/g)M\sigma_x M$, the residual is therefore
+$$
+ \frac y2\bigl[(1-mX/d)\sigma_y-(mY/d)N\bigr].
+$$
+The real symmetric matrix $N$ has trace $2\beta$ and determinant $-1$. For real $a,b$, $\det(a\sigma_y+bN)=-a^2-b^2$, by multiplying the two-by-two entries. Hence $\|a\sigma_y+bN\|_1^2=4[a^2+(1+\beta^2)b^2]$. The squared branch trace norm divided by $y^2$ is
+$$
+ (1-mX/d)^2+(m^2/d^2)(1+\beta^2)Y^2 .
+$$
+The phase law satisfies $\mathbb EX=m$, $\mathbb EY=0$, and $\operatorname{Var}(X)+\mathbb EY^2=s$. Its expected squared branch norm divided by $y^2$ is at most
+$$
+ (1-m^2/d)^2+(m^2/d^2)(1+\beta^2)s=1+m^2-2m^2/d.
+$$
+The fair phases make $X=m$ and $Y^2=s$ in both branches. Their branch norms coincide, so Cauchy–Schwarz from mean norm to mean square is sharp. The same-pair decoder of Theorem 1076.1 bounds every original coherent-environment score by its compressed score. A diagonal environment with the two fair phases attains equality.
+
+For the actual loss use the Bregman identity of Theorem 1078.1. Its linear term vanishes because the difference of Bloch vectors is perpendicular to the real $xz$ plane containing the entropy gradients at $B$. Thus, for every source rank,
+$$
+ \Delta=\frac12\int_0^{y^2}
+ \left[h\!\left(\sqrt{r_B^2+u}\right)
+       -m^2 h\!\left(\sqrt{r_Q^2+m^2u}\right)\right]du.
+$$
+At a pure endpoint the integral is improper. The bracket is nondecreasing in $u$. Its derivative in the interior is $(j(\sqrt{r_B^2+u})-m^4 j(\sqrt{r_Q^2+m^2u}))/2\ge0$, where $j(r)=h'(r)/r$ is extended continuously at zero and is nonnegative increasing by its power series. Since $s>0$, its value at zero is strictly positive. The loss divided by $y^2$ is therefore minimized in the limit $y\to0$. This proves the exact ratio formula.
+
+For the uniform bound use $t=1-r^2$. Differentiating $h$ with respect to $\log(1/\sqrt t)$ gives
+$$
+ 1-t\,\frac{h(r)-1}{r^2},
+$$
+with the endpoint at $r=0$ defined by continuity. The function $(h(r)-1)/r^2$ is increasing on $[0,1)$ by its power series. Since $g^2d^2-g^2=s x^2$, integration between the reference determinant parameters yields
+$$
+ h(r_B)-h(r_Q)=\log d-\frac12\int_{g^2}^{g^2d^2}
+       \frac{h(\sqrt{1-t})-1}{1-t}\,dt
+ \ \ge\ \log d-\frac s2[h(r_B)-1].
+$$
+For the last step use $x^2\le r_B^2$, and take the continuous limit if $r_B=0$. The denominator in the exact ratio is at least $s+m^2\log d$. Its numerator is $2s+4m^2(1-1/d)$, at most $4(s+m^2\log d)$. This proves four uniformly.
+
+For sharpness let $\tau\downarrow0$ and set $g=\tau^2$, $x=\tau$, $z_b=-\sqrt{1-\tau^2-\tau^4}$, $s=\tau^4$, $y=\tau^4$. Then $B,A$ are faithful for small $\tau$, $d=\sqrt{1+\tau^2}$, and $r_B,r_Q\to1$. The previous integral and $h(r_B)=O(\log(1/\tau))$ show that the denominator of the ratio formula is $\tau^2/2+o(\tau^2)$. The numerator is $2\tau^2+o(\tau^2)$. In the actual loss integral the bracket differs from its value at zero by $O(y^2/g^2)=O(\tau^4)$ uniformly. Indeed the derivative of $h(\sqrt r)$ with respect to $r$ is $j(\sqrt r)/2=O(g^{-2})$ on the two norm ranges used there. Thus the physical score for the stated moving $y$ and the fair phases tends to four. $\square$
+
+The independent Pro calculation also gives the exact displacement cancellation. The proof of §1084 uses the positive-square loss formula of §1078.1 to control arbitrary moving sources and arbitrarily small displacements. The high-precision matrix replay for §1085 evaluates the actual return on the stated escaping-tilt family. Both proofs are repository-derived.
+
