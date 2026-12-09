@@ -1,4 +1,0 @@
-## 1028. Two flags attain the retained-dimension lower bound of four times dimension minus two
-
-Let $C(d)$ denote the supremum of the squared full trace error of ordinary Petz recovery divided by the true data-processing loss for retained reference rank $d$.
-
