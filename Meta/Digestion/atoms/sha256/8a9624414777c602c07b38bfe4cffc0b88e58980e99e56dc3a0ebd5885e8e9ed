@@ -1,0 +1,29 @@
+**Theorem 71.1 (Universal finite-shift determination of the cross curve).** Compare two such systems on the same vertex labels and bipartition; their topology, lengths, masses and grounds may differ.
+If the union of their represented thermal lengths has cardinality $q$, agreement at any $(4n-1)^{q+1}$ distinct positive shifts implies equality of all cross curves on $z>0$.
+Consequently, in a class with at most $B$ distinct lengths per system, any $(4n-1)^{2B+1}$ distinct positive shifts determine the complete cross-curve equivalence class.
+
+Proof. Introduce $x_b=e^{-bz}$ for every length in the union, put $d=\prod_b(1-x_b^2)>0$, and set $A=dK$, $A'=dK'$.
+Using $\coth(bz)=(1+x_b^2)/(1-x_b^2)$ and $\operatorname{csch}(bz)=2x_b/(1-x_b^2)$ shows that every entry of either matrix is a real polynomial of degree at most two in each separate variable $z,x_b$.
+Thus, for each cross entry, Cramer's rule gives
+
+$$
+Z_{ij}-Z'_{ij}=\frac{d\,N_{ij}}{\det A\det A'},\qquad N_{ij}=(\operatorname{adj}A)_{ij}\det A'-(\operatorname{adj}A')_{ij}\det A.
+$$
+
+The polynomial $N_{ij}$ has degree at most $4n-2$ in every separate variable. After substitution and collection of coincident scales it is
+
+$$
+F(z)=\sum_{\lambda}P_\lambda(z)e^{-\lambda z},\qquad \lambda=\sum_b k_b b,\quad k_b\in\{0,\ldots,4n-2\},\quad \deg P_\lambda\le4n-2.
+$$
+
+There are at most $(4n-1)^q$ distinct scales; arbitrary length collisions or resonances only reduce that number.
+For completeness, a sum of $N$ distinct real exponential scales with nonzero polynomial coefficients of degrees $d_1,\ldots,d_N$ is nonzero and has at most $\sum_j(d_j+1)-1$ distinct zeros on any real interval.
+Induct on $N$, the one-term assertion being the polynomial zero bound. Multiply by $e^{\lambda_1 z}$ and differentiate $r=d_1+1$ times.
+The first term disappears; each other coefficient becomes $(\partial_z+\lambda_1-\lambda_j)^rP_j$, still nonzero of degree $d_j$, since $\lambda_1\ne\lambda_j$.
+The induction hypothesis bounds the zeros of this nonzero derivative. Repeated Rolle's theorem, applied to any finite set of original zeros, adds at most $r$ and gives the asserted bound.
+Hence a nonzero $F$ has at most $(4n-1)^{q+1}-1$ zeros. Positive definiteness makes both determinants nonzero, so the stated samples force every cross difference to vanish identically. $\square$
+
+Attach one fixed known positive cable from each core vertex to its own named measured degree-one tip. The same result applies to cross Dirichlet-to-Neumann curves, with all lead lengths included in $q$.
+Indeed $\Lambda_{ij}=-c_i(K_L^{-1})_{ij}c_j$, where $c_i=\ell_i z\operatorname{csch}(\beta_i z)>0$, $K_L=K+\operatorname{diag}(\ell_i z\coth(\beta_i z))$ and the lead effusivities $\ell_i$ and lengths $\beta_i$ are known and positive. Dividing by $-c_ic_j$ reduces to the same polynomial argument.
+The bound is an exact uniqueness bound; it asserts neither optimal sample count nor numerical stability, and it does not remove cross-curve nonuniqueness.
+

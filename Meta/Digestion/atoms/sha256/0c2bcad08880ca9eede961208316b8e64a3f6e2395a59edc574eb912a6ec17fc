@@ -1,0 +1,18 @@
+**Theorem 71.3 (Multiple lengths: recovery up to simultaneous label swap).** In the same two-vertex model, if at least two represented thermal lengths are distinct, the cross curve determines the aggregate thermal parameters up to simultaneous exchange of the two vertex labels.
+
+Proof. The preceding extraction still fixes $M,\mathcal L,J,P$ and all $b,w_b$. For distinct positive $b,d$,
+
+$$
+\coth(bz)\coth(dz)-\operatorname{csch}(bz)\operatorname{csch}(dz)-1=\frac{\cosh((b-d)z)-1}{\sinh(bz)\sinh(dz)}>0.
+$$
+
+The equal-length terms vanish, so summing with the positive weights $w_bw_d$ gives $T(z)>c^2$ for every $z>0$.
+Consequently $D-z^4-Mz^3C-\mathcal L z^2-JzC-P=Xz^2(T-c^2)$ determines $X$ at any positive $z$, and then $U=\mathcal L-c^2X$.
+The two quadratics above recover the unordered mass and ground pairs; the ordering identity fixes their alignment. This leaves precisely one simultaneous swap orbit, possibly a singleton, with $a_{12}(b)=Xw_b$ and $g_i=m_i u_i$. $\square$
+
+Within that orbit, self data separate the labels according to $Z_{11}-Z_{22}=\bigl((m_2-m_1)z^2+m_2u_2-m_1u_1\bigr)/\det K$.
+A full self curve at one named vertex distinguishes every nontrivial swap; so do two distinct positive-shift self readings there. If the masses coincide, one self reading at any positive shift suffices; if they differ, at most one positive shift can fail.
+
+These fibres concern aggregate thermal data. Equal-length parallel cables remain free to split effusivity positively; each individual $(a,b)$ has all physical realizations $L>0$, $\kappa=aL/b$, $\mu=ab/L$.
+A known ratio $r=\mu/\kappa>0$ instead fixes $L=b/\sqrt r$, $\kappa=a/\sqrt r$, $\mu=a\sqrt r$; the sharp example already has known ratio and physical length. Theorem 71.1 transfers both two-vertex classifications to finite exact cross samples whenever the stated length bound is available.
+
