@@ -4005,3 +4005,167 @@ The fixed-small-contrast theorem of base §§45--47 retains its original interva
 This addition is derived from the 9 December 2026 independent proof *Physical count parity, exact wide moment matrices, and the stationary Haar ridge*, retained as `../mps/independent-proof.txt` in the research workspace. The Theory inputs are base §1 and Continuation I §§83--89 at `b4af1eba906373a6141c6fbb729091044919488b`; read-only comparison confirmed both source files agree with that pin. The new deductions are source-derived mathematical proofs. The indexing distinguishes nine directed edges, the 64 affine parity masks, eight gauge characters and 504 nongauge characters, the column degree $(T-|\epsilon|)/2$, and the outer-product degree $T-|\eta|/2$. The moment convention in (90.29) uses the negative-exponent quadratic form (90.31). Finite combinatorial or floating-point replays are corroboration, not proofs of the unrestricted target. No literature-priority claim, independent multi-agent or Pro review, Lean/kernel verification, or official acceptance is asserted. No repository write, build or GitHub operation is part of this manuscript implementation.
 
 ## 追加锚（本行以下为增补区）
+
+## 91. Coefficient-only ridge energy and a physical phase extension
+
+Use the stationary supplies and exact physical parity sectors of §90.
+The two original frame classes have $\delta_0=0,\delta_1=h$ for
+$0<h\le1$, entry bounds $[a/3,b/3]$ and $R=b/a=79/72$.
+Keep both orientation weights when $\delta<1$ and the merged circle
+when $\delta=1$. Let $E=E_{\rm pair}(h)$ and $p_*=\exp(-ET)$.
+
+In an actual endpoint and count-parity sector $(z,\varepsilon)$, let
+$V_{i,o}$ be the physical coefficient matrix from (90.27) for class $i$
+and orientation $o$, with Haar probability weight $w_{i,o}$.
+It includes the original endpoint mass and the count multiplicities.
+Set
+$$
+ S_i=\bigoplus_{z,\varepsilon}S_{i,z,\varepsilon},\qquad
+ S_{i,z,\varepsilon}=(a/3)^{|\varepsilon|}
+                 \sum_o w_{i,o}V_{i,o}V_{i,o}^* .
+$$
+
+The orientation matrices are on the same physical sector. Let $A_i^\Pi$
+be the actual parity output and write, on any physical pair,
+$$
+ K_p(A,C)=\sum_{j,k}
+ \frac{\lambda_j\mu_k|\langle a_j,c_k\rangle|^2}{\lambda_j+\mu_k+p},
+ \qquad K=K_0 ,
+$$
+
+using only positive eigenvalues.
+
+**Theorem 91.1 (Uniform removal of scalar Haar moments).**
+Let $c=R^9$ and $d_{\rm lin}=64(c_0+c_h)9^B(T+1)$, where $c_\delta$
+counts the physical circles. Then
+$$
+ \begin{aligned}
+ K(S_0,S_1)&\le K(A_0^\Pi,A_1^\Pi)\le cK(S_0,S_1),\\
+ K_p(S_0,S_1)&\le K_p(A_0^\Pi,A_1^\Pi)
+ \le cK_p(S_0,S_1)+(c-1)p d_{\rm lin}/4.
+ \end{aligned}
+$$
+
+For legal supplies with $B=o(T)$ the missing original Haar ridge upper
+rate is equivalent to $K(S_0,S_1)\le \exp(-ET+o(T))$. The full coefficient
+pair includes every frequency and both physical synthesis Grams.
+
+**Proof.** For fixed $C$, operator monotonicity of
+$A(A+(\mu_k+p)I)^{-1}$ in $A$ gives monotonicity of $K_p$ in the
+first argument. Symmetry gives the second. Scaling both arguments by
+$d>0$ multiplies $K_{p/d}$ by $d$. On a common support of dimension
+at most $n$,
+$$
+ 0\le K_{p'}-K_p\le (p-p')n/4
+ \qquad(0\le p'\le p).
+$$
+
+Indeed the denominator difference is bounded per eigenpair by
+$(p-p')|\langle a_j,c_k\rangle|^2/4$, using
+$\lambda_j\mu_k\le(\lambda_j+\mu_k)^2/4$ and summing the overlaps.
+The full-degree moment bound of Theorem 90.4 sandwiches each actual
+parity sector between $S_{i,z,\varepsilon}$ and
+$R^{|\varepsilon|}S_{i,z,\varepsilon}$. Apply monotonicity and scaling
+sector by sector and sum. There are at most $64\cdot9^B$ sectors,
+each of joint rank at most $(c_0+c_h)(T+1)$. This proves the bounds.
+Theorem 90.3 transfers the unchanged ridge $p_*$ between the original
+Haar pair and its parity output with error $\exp(-ET+o(T))$.
+Removing the ridge on the coefficient pair costs at most
+$p_*d_{\rm lin}/4$. Thus these comparisons preserve the target upper
+exponent in both directions. $\square$
+
+The coefficient functional has a physical test. Measure the actual
+parity and in each sector use the effect
+$(S_0+S_1)^{-1/2}S_0(S_0+S_1)^{-1/2}$ on its supported range.
+The square-root measurement estimate of base Proposition 14.1 bounds
+the sum of its two errors on the coefficient substates by $8K(S_0,S_1)$.
+Their Loewner upper comparison with the actual parity pair bounds the
+actual Haar sum by $8cK(S_0,S_1)$. The pointwise Haar domination from
+§86, of order $O_h(T+1)$, transfers the same test to the worst original
+conditional error. The rate of this full coefficient functional
+remains the analytic question.
+
+**Theorem 91.2 (Equal parent gap and pair exponent with a smaller composite exponent).**
+Enlarge each physical class by one shared onsite diagonal phase unitary
+$U_\omega|ij\rangle=e^{i\omega_{ij}}|ij\rangle$ applied to all supplied
+edges. The tensors remain injective with the same parent gap bound
+$41/81$. On every legal sequence $B=o(T)$ the least favorable
+fixed-pair exponent is still $E$. The full composite minimax exponent
+is $C_{\rm edge}(h)\le (3900625/6219852)E<E$. There are fixed independent
+phase-Haar priors for which the weighted floor at all sufficiently small
+fixed $s>0$ has logarithmic rate $-E$ at $\exp(-sT)$.
+
+**Proof.** The tensors are the original tensors multiplied by their
+onsite phases. The transfer channel is unchanged. The physical
+parent support on each neighboring pair is conjugated by the same
+two-site product unitary, so the whole parent Hamiltonian is unitarily
+conjugate to the original one. For fixed phases in the two classes,
+the cross transfer has entries of modulus $\sqrt{M_{ij}N_{ij}}$.
+Every matrix power's entry is dominated by the positive transfer
+power. The original sector masses and the rank-one Helstrom formula
+of §86 therefore bound the error by $\exp(-ET+O(B))$. Equal phases
+and an original pair attaining $E$ attain that exponent.
+
+Take the same phase across all true blocks and average it with Haar
+measure, independently for each class. A path tuple acquires a phase
+character indexed by its aggregate directed count vector $n$.
+Averaging retains precisely equal aggregate counts. At fixed original
+$M,N$ the two commuting mixtures have common normalized count vectors
+and physical eigenvalues
+$$
+ \lambda_{z,n}=3^{-B}N_z(n)\prod_e M_e^{n_e},\qquad
+ \mu_{z,n}=3^{-B}N_z(n)\prod_e N_e^{n_e}.
+$$
+
+Their optimal quantum test equals the classical complete-edge likelihood
+test, since the likelihood is a function of the aggregate counts.
+For $H_t=(M_{ij}^tN_{ij}^{1-t})_{ij}$, the classical Chernoff coefficient
+is the product of the stationary block sums with transfer $H_t$.
+The Perron entry comparison gives
+$\exp(T\log\rho(H_t)+O(B))$ uniformly in $t$. Under the normalized
+finite optimizing tilt the log likelihood has mean zero and variance
+$O(T)$. The positive entry bounds give common minorization for every
+tilted conditional transition, yielding the covariance bound within
+each block. Thus the Chernoff upper estimate and the lower estimate
+on the $O(\sqrt T)$ likelihood window give the exact exponent
+$C(M,N)=-\min_{0\le t\le1}\log\rho(H_t)$.
+A pair attaining its minimum gives the composite converse by phase
+averaging. Conversely, complete edges are an available phase-independent
+measurement. A polynomial grid of frames and the uniform $O(T)$
+log-likelihood derivative give the matching composite upper bound,
+as in base §24. The comparison of base Proposition 24.3 is
+$C(M,N)\le(3900625/6219852)[-2\log\rho(H_{1/2})]$.
+Apply it to a pair attaining $E$ to get the claimed gap.
+
+For the weighted statement fix this last pair and let
+$\psi(t)=\log\rho(H_t)$.
+The half-tilt has normalization $\exp(-ET/2+O(B))$ and log likelihood
+mean $T\psi'(1/2)+O(B)$ with variance $O(T)$. The mean estimate follows by
+differentiating each positive block transfer sum. In its Perron
+decomposition the normalized remainder and its first derivative decay
+geometrically with the block length, leaving a bounded derivative
+error in each block.
+The rates $a_M=(E-\psi'(1/2))/2$ and
+$a_N=(E+\psi'(1/2))/2$ are positive. They are the relative
+entropy rates of the half-tilted Perron–Doob chain with respect to
+the two positive chains. Equality with either chain would make the
+two stochastic matrices diagonally similar after positive scalar
+rescaling. Their Perron roots force the rescaling to be one, and
+the uniqueness of the positive stochastic harmonic vector then
+forces $M=N$, which is excluded.
+
+The half-tilted likelihood window covers positive probability and
+is a union of at most $9^B\binom{T+8}{8}=\exp(o(T))$ cells.
+At least one actual common cell therefore has
+$\lambda=\exp(-a_MT+o(T))$ and $\mu=\exp(-a_NT+o(T))$.
+For $0<s<\min(a_M,a_N)$ its term
+$\lambda\mu e^{-2sT}/(\lambda+\mu+e^{-sT})^2$ has rate $-E$.
+The entire floor is bounded above by
+$\sum\lambda\mu\le(\sum\sqrt{\lambda\mu})^2=\exp(-ET+O(B))$.
+This proves the exact logarithmic rate. $\square$
+
+The phase extension gives a fixed-parent-gap separation on physical
+tensors with additional continuous parameters. The original positive-real
+$O(2)$ problem is captured by the coefficient functional in Theorem 91.1.
+
+## 追加锚（本行以下为增补区）
