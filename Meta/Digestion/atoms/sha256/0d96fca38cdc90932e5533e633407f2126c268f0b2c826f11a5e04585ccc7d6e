@@ -1,0 +1,12 @@
+### Exact replay for §463
+
+The replay implements Gaussian rational invariants, Newton identities
+and rational Sturm sequences. It encloses scalar logs with sixty terms
+of the atanh series after reduction to $[1,2]$, with a geometric tail
+bound. It needs only the Python standard library and can be run with
+<code>python3 -B replay.py</code>. [Exact replay](../../wu-cubic-orbit-463/replay.py)
+
+The continuum estimate and tube use the original entropy, the fixed
+signed CAR generators and the joint directed-trace formula of §462.
+The new region concerns these fixed odds and the cubic exponent.
+

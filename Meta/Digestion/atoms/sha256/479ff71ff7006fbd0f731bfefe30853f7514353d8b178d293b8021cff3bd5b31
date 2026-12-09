@@ -1,0 +1,26 @@
+**Proposition 463.2 (Two invariant parameters and a new central point).**
+The two-parameter family of densities in Theorem 463.1 has two
+locally independent invariants under cold-block conjugation.
+At $t=1/2,\ l=101/50$ and $U=I$, the density lies in the full-rank
+central box of §461, beyond the closed tube of Theorem 462.2.
+
+*Proof.* Its population $q$ and normalized root invariant
+$\phi=\operatorname{Tr}R^2/(\operatorname{Tr}R)^2$ are invariant
+under both cold-block unitaries and scalar rescaling of the root.
+Here $\phi=[257(1+l^2)+(5/2)t^2]/[289(1+l)^2]$. The replay checks
+that the exact rational Jacobian of $(q,\phi)$ is nonzero at the
+stated point and hence also at neighboring interior points.
+
+The physical cold mass is $474835533562/45473597224889$ at the
+fixture. It strictly exceeds
+$(T_0 q_0+6534\cdot10^{-6})/(T_0-13068\cdot10^{-6})$, the upper
+enclosure for all of the old tube from (462.19).
+The replay checks the true physical marginal eigenvalues, both
+occupations, and the three joint root ratios in the applicable
+central window. It uses the actual cold coherence $\rho_{02}-\rho_{13}$.
+The original signed warm jump and true entropy give
+$0.000312000489<g<0.000312000490$ and
+$0.000515486967<\Delta<0.000515486968$.
+The product of root entries around $0,2,1,3,0$ has nonzero imaginary
+part, invariant under diagonal rephasing. $\square$
+
