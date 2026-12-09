@@ -1,0 +1,148 @@
+**Theorem 188.1 (Sparse primitive separation at all cuts).**
+There is a primitive one-vertex Alice graph with 14 letters and a
+primitive three-vertex Bob graph with seven edges, with all costs in
+$\Gamma=\frac13\mathbb Z[\sqrt2]$, having the following properties.
+Write $W(w)$ for the minimum total cost of a legal Bob walk responding
+to the whole Alice word $w$, with free terminal vertex.
+
+- The closure of reachable projective endpoint scores contains
+  $[0,1]^2$. The attainable total costs are exactly $\Gamma$.
+- For every real $\tau$, both languages $W(w)\ge\tau$ and $W(w)>\tau$
+  are nonregular. The equality language $W(w)=\tau$ is nonregular
+  for $\tau\in\Gamma$ and empty otherwise.
+- At time $2+2k$ the separation requires at least $(k+1)^2$ states
+  even for a Boolean observer with a free exact clock. For any
+  fixed $\tau$ the witnesses for the cuts have length at most
+  $1156k+\lceil3|\tau|\rceil+5$. At a lattice threshold the closed
+  witness can attain equality with length $2+4k+\ell_\tau$ for a
+  constant $\ell_\tau$.
+- The asymptotic normalized maximum payoff is $1/3$.
+
+All assertions hold with free Bob start and separately with each
+prescribed Bob start. The construction gives an obstruction to finite
+Boolean quotients preserving literal word continuations.
+
+*Proof.* Put $\theta=\sqrt2-1$ and use source rows and destination
+columns. Bob has all three loops and both edges between $0$ and each
+of $1,2$. Every ordered pair is connected by a two-edge walk. Alice
+has loops $I,Z,X_\delta,Y_\delta$ and $S_r$, where
+$\delta\in\{\theta,\theta-1,-\theta,1-\theta\}$ and
+$r\in\{1/3,-1/3,\theta/3,-\theta/3\}$. The matrix of $Z$ is zero
+on the legal support. The matrix of $I$ has all entries zero
+except the two forward edges $0\to1,2$ of cost one. The matrix
+of $S_r$ is that of $I$ with $r$ added on every edge. For $X_\delta$
+put $a=\max(0,-\delta)$, $b=\min(1,1-\delta)$ and take
+
+$$
+ \begin{pmatrix}0&b&1\\-a&0&*\\0&*&0\end{pmatrix}
+        +\text{column shifts }(-\delta,2\delta,-\delta)/3.
+$$
+
+Stars indicate absent edges and receive no shifts.
+For $Y_\delta$ interchange indices $1$ and $2$ on both sides.
+The coefficient bounds in this specification are
+$|M_e(i,j)|\le4/3$ and $\| (A,B)\|_\infty\le4$ if
+$3M_e(i,j)=A+B\theta$.
+
+For any letter the endpoint recurrence is
+$F_e(R)_j=\min_{i\to j}[R_i+M_e(i,j)]$. It gives the actual
+minimum for the whole word by induction on the last edge, and
+$W(w)=\min_jR_j$. Free start uses the zero vector and a prescribed
+start uses a zero at that vertex and $+\infty$ elsewhere.
+Two $Z$ letters send every initial vector to zero, because
+every initial vertex connects to every endpoint in two edges.
+
+Write $\mu(R)=(R_0+R_1+R_2)/3$, $x=R_1-R_0$ and $y=R_2-R_0$.
+For $X_\delta$ the diagonal costs sum to zero, and each column
+minimum is bounded above by its diagonal candidate. Equality of
+the means holds precisely when the two comparisons in column
+zero and the comparisons in columns one and two give
+$a\le x\le b$ and $0\le y\le1$. This is the closed guard
+$(x,y),(x+\delta,y)\in[0,1]^2$. There the entire row changes by
+$(-\delta,2\delta,-\delta)/3$, preserving its mean. The $Y$ guard
+is the exchanged version, and $I$ has the box as its identity
+guard. Outside the respective guard the mean decreases strictly.
+A guarded step is reversed by the opposite increment on the
+same axis.
+
+Starting after $ZZ$, apply $i$ positive rotation moves on the first
+coordinate and $j$ on the second, using increments $\theta$ or
+$\theta-1$ to stay in $[0,1]$. The actual phases are
+$x_i=\{i\theta\}$ and $x_j=\{j\theta\}$. For $0\le i,j\le k$,
+pad each axis with copies of $I$ to make a word $u_{ij}$ of length
+$2k$. The exact resulting row is
+
+$$
+ (-x_i-x_j,\,2x_i-x_j,\,2x_j-x_i)/3.
+$$
+
+It has mean zero. These $(k+1)^2$ rows are distinct by irrationality.
+Irrational rotations are dense, with the quantitative covering
+argument below, so the closure contains the full square.
+
+Let $v_{ij}$ be the word that undoes $u_{ij}$ by reversing all letters
+and replacing each rotation by its inverse. On its intended row
+it produces zero. On any other grid row it either induces a strict
+mean loss, so the final minimum is negative, or all diagonal
+increments are taken exactly, leaving a nonzero vector of mean
+zero whose minimum is again negative. This argument follows
+the actual minima even for a competitor leaving the guard.
+
+For a scalar word of total increment $g$ one has
+$F_s(R)\le R+g\mathbf1$ componentwise by the self-loops of $I$,
+and equality holds on constant rows. Every $g=(a+b\theta)/3$ in
+$\Gamma$ is realized by $|a|+|b|$ scalar letters with signs as
+needed. Thus $ZZ$ followed by that scalar word attains $g$.
+Conversely each payoff is an attained minimum of path sums in
+$\Gamma$. For $\tau\in\Gamma$, append the scalar word of total
+increment $\tau$ after $v_{ij}$. The intended word has payoff
+exactly $\tau$, and all other grid prefixes followed by this
+same suffix have payoff strictly below it. This gives both the
+closed and equality separations at the lattice cut.
+
+For the general cut, in a grid row the coefficients of three times
+any entry in the basis $(1,\theta)$ have magnitude at most $3k$.
+Along a minimizing path on a suffix $v_{ij}$ the coefficients
+of three times the terminal payoff are therefore at most $11k$.
+A nonzero number $a+b\theta$ with these coefficient bounds has
+quadratic norm $a^2-2ab-b^2$, a nonzero integer, and its conjugate
+has absolute value less than $44k$. Thus every negative
+off-diagonal payoff is less than $-1/(144k)$. Choose a scalar
+increment $g$ with $\tau<g<\tau+1/(144k)$. Appending its word
+puts the intended payoff above $\tau$ and the rest below.
+
+For the length bound, the continued fraction of $\theta$ is
+$[0;2,2,\ldots]$. The coprime convergents $p/q$ obey
+$|\theta-p/q|<1/q^2$ and their next denominator is less than $3q$.
+The residues $(b\theta)_{b=0}^{q-1}$ are within $1/q$ of the
+equally spaced residues $(bp/q)_{b=0}^{q-1}$. They have covering
+radius less than $3/(2q)$ on the circle. This proves density and,
+with the first denominator $q\ge192k$, gives some $b<q<576k$
+and integer $a$ with
+$3\tau<a+b\theta<3\tau+1/(48k)$. Such $a$ has
+$|a|\le3|\tau|+q+1$. The scalar word therefore has length less
+than $3|\tau|+1152k+2$, and adding the two resets and the two
+words of length $2k$ gives the claimed bound. For field cuts
+the choice of $a,b$ can be made by exact comparison, including
+when the starting endpoint is a lattice point.
+
+At the common split time each intended prefix has an accepting
+suffix which rejects every other prefix in the family. A finite
+deterministic observer would have to assign distinct states
+to all these prefixes. Even for a nondeterministic observer,
+an accepting run from each intended prefix and suffix must use
+distinct split states, since otherwise concatenation would
+accept an off-diagonal pair. This proves the state lower bound
+with or without time-dependent transitions. For attainable
+strict cuts use the general shifted construction as well.
+
+For the value, on a finite row every nonscalar letter has
+diagonal sum zero, including $Z$, and a scalar letter increases
+the mean by at most $1/3$. Starting freely gives $W(w)\le|w|/3$.
+The repeated letter $S_{1/3}$ attains it, since every edge costs
+at least $1/3$ and each loop has this cost. From a prescribed
+start all endpoints are reachable after any two letters, with
+scores in $[-8/3,8/3]$. The same bound on the remaining mean
+gives $W(w)\le |w|/3+2$ and $S_{1/3}$ still attains $|w|/3$.
+This gives value $1/3$ in every start convention. $\square$
+

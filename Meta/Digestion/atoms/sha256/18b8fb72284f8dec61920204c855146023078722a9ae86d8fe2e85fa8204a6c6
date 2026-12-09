@@ -1,0 +1,19 @@
+**Proposition 188.2 (Unequal switching costs on the same legal support).**
+The physical matrix $X_\theta$ cannot be made a common-switching-toll
+matrix on its legal support by row and column offsets and simultaneous
+relabelling.
+
+*Proof.* The two pair invariants $M_{0i}+M_{i0}-M_{00}-M_{ii}$ for
+$i=1,2$ are respectively $1-\theta$ and $1$. Row and column offsets
+cancel from each invariant. A common toll on the nonloop edges gives
+the same value for both, and relabelling only permutes the two
+invariants. $\square$
+
+The exact replay compares all legal offline paths through length
+three, including every prescribed start, and verifies the finite
+grid cases using rational pairs in $\mathbb Q(\sqrt2)$. The proof
+supplies the arbitrary-length separation and all-threshold
+quantifiers. The open question of exact values for general
+primitive graph pairs remains beyond this wordwise obstruction.
+[Exact replay](../q61-sparse-closed-cuts-188/replay.py)
+
