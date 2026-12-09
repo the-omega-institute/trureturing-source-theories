@@ -1,0 +1,12 @@
+**Theorem 75.3 (Known total heat capacity).** Suppose the actual total heat capacity $\mathcal E=m_0+m_1+m_2+\sum_{j=1}^2 b_j a_j$ is fixed exactly. The sharp reference-centred exponents become one if $(d,e)\ne(0,0)$ and one-half at the simultaneous collision. The first case has local Lipschitz pairwise recovery on the capacity level. The second retains exact aliases in every fixed neighborhood.
+
+*Proof.* On the twin locus the capacity is $M+bwX$, independent of the split. Projection to the twin locus changes capacity by $O(\delta)$, so the fixed-capacity condition and recovered invariants determine $X$ to $O(\delta)$. The difference and alignment formulas prove the upper exponents. At a noncollision reference the measurement derivative restricted to the capacity tangent is injective. A zero-data tangent has zero transverse variation and zero invariant variation, then zero $X$ by capacity, zero differences by the discriminants and alignment, and zero split by the self. The capacity level is smooth since the capacity derivative in a mass coordinate is positive. A square submatrix in a local chart gives a Lipschitz inverse. The split-only path proves sharpness and keeps capacity fixed.
+
+At a simultaneous collision take the two normalized grounds equal to reference $u$, fix $b,w$, and vary $d=t\ge0$. Let $c=bw$ and
+$$
+ M(t)=\frac{2}{c}\{\sqrt{1+c\mathcal E+c^2t^2/4}-1\}.
+$$
+Then $X=(M(t)^2-t^2)/4$ and $M(t)+cX=\mathcal E$ exactly. Lift with (75.1). The denominator changes by $(M(t)-M(0))[F(z)(z^2+u)-(k/c)z^2]$. The bracket is strictly positive for $z>0$ since $F(z)>w/b=k/c$. The raw cross variation is $O(t^2)$ uniformly on $z>0$, while $|d|=t$ gives first-order parameter separation. At a fixed positive shift the varying denominator recovers $M(t)$ with Lipschitz error, and $M(t)-M(0)$ is analytic in $t^2$ with nonzero derivative. This proves sharpness and the square-root minimax rate on this slice. The swapped base has the same capacity and cross data and also lifts with the same self, proving the neighborhood claim. $\square$
+
+The physical reductions use §§72 and 74. They apply with material ratio one by taking $L_j=b_j$ and $\kappa_j=\mu_j=a_j$. The independent exact checks cover the collapsed Jacobians, positive witnesses and capacity lift.
+
