@@ -1,0 +1,58 @@
+**Example 73.3 (Sharp completeness for $B=3$).** Use exactly the
+strictly positive fixture of Theorem 71.1:
+
+$$
+\begin{gathered}
+\ell=1,\quad (b_1,b_2,b_3)=(5,6,7),\quad
+(w_1,w_2,w_3)=(1/2,2/3,1/2),\\
+c_i=\rho_i=w_i/b_i,\qquad m_i=w_i/b_i^2,\qquad
+m_o=g_o=1,\\
+p^+=(4,8,10),\qquad p^-=(6,5,12),\qquad
+g_i^\pm=m_i p_i^\pm .
+\end{gathered}
+\tag{73.16}
+$$
+
+Every physical edge has length one. Its signed first normal coefficient is
+
+$$
+\begin{aligned}
+H_0(z)
+={}&\frac{1}{(z+1)(z+2)(z+3)(z+4)}
+ -\frac{2}{(z+1)(z+2)(z+4)(z+5)}\\
+&+\frac{1}{(z+2)(z+3)(z+4)(z+5)}
+=0.
+\end{aligned}
+\tag{73.17}
+$$
+
+Over the common denominator $\prod_{j=1}^5(z+j)$, its numerator is
+$(z+5)-2(z+3)+(z+1)=0$. The surviving signed atoms are nonzero.
+Theorem 73.1 therefore forces disagreement at the second return, and
+the calculation of Theorem 71.1 gives
+
+$$
+\begin{aligned}
+H_1(z)&=12z^{-7}+O(|z|^{-8}),\\
+Z_+(s)-Z_-(s)
+ &=96s^{-4}e^{-4\sqrt{s}}
+       +O(|s|^{-9/2}e^{-4\operatorname{Re}\sqrt{s}}),\\
+K_+(t)-K_-(t)
+ &\sim\frac{96}{\sqrt{2\pi}}(t/2)^{13/2}e^{-4/t}.
+\end{aligned}
+\tag{73.18}
+$$
+
+For cumulative heat the power is $17/2$. Thus two complete returns
+suffice for every nonnegative assignment on this fixed star, and one
+can fail even at strictly positive grounds.
+
+For $B=1,2$, one complete return suffices, whereas the ground-independent
+zeroth return does not. The bound $K_B$ is therefore sharp for
+$B\le3$. No optimality claim for every larger $B$ is needed or made.
+In particular, two different curves agreeing through $k\ge1$ complete
+returns require $B\ge k+2$. Adding arms within a fixed set of
+relaxation classes cannot produce arbitrarily delayed first
+disagreement. The fixtures of Theorem 72.1 increase the physical star
+with the requested delay and are consistent with this bound.
+

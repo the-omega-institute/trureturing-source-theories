@@ -1,0 +1,101 @@
+### 74.4. Exact leading sample counts for the physical pairs
+
+Fix $\delta>0$, $\varepsilon\in(0,1/2)$, and
+$z_\varepsilon=\Phi^{-1}(1-\varepsilon)>0$. Let
+$N_\varepsilon^{\mathrm{aff}}(T)$ be the smallest integer budget
+whose minimax risk (74.3) is at most $\varepsilon$. For all
+sufficiently small $T$, the finite inequalities give
+
+$$
+\left\lceil
+ \frac{16\delta^2z_\varepsilon^2}{M_T^2}
+\right\rceil
+\le N_\varepsilon^{\mathrm{aff}}(T)
+\le
+3+\left\lceil
+ \frac{4\delta^2L_T^2z_\varepsilon^2}{H_T^2}
+\right\rceil.
+\tag{74.25}
+$$
+
+For fixed polynomial degree $m\ge0$, the same lower bound holds for
+$N_\varepsilon^{(m)}(T)$, and its corresponding upper bound is
+
+$$
+N_\varepsilon^{(m)}(T)
+\le m+2+
+\left\lceil
+ \frac{4\delta^2L_{m,T}^2z_\varepsilon^2}{H_{m,T}^2}
+\right\rceil.
+\tag{74.26}
+$$
+
+The contrasts in these expressions are nonzero for small $T$.
+Since $M_T\to0$, integer rounding and the fixed additive budget
+are negligible. Both brackets yield the sharp equivalence
+
+$$
+N_\varepsilon^{\mathrm{aff}}(T)
+\sim N_\varepsilon^{(m)}(T)
+\sim \frac{16\delta^2z_\varepsilon^2}{M_T^2}
+\sim \frac{16\delta^2z_\varepsilon^2}{A_*^2}
+       T^{-2\beta}e^{2D_*^2/T}.
+\tag{74.27}
+$$
+
+For the corresponding known pair without sensor nuisance, Corollaries
+71.2 and 72.2 give leading constant $4\delta^2z_\varepsilon^2$
+instead of $16\delta^2z_\varepsilon^2$. An arbitrary fixed
+intercept therefore already forces a factor four in the leading
+sample budget; any fixed additional polynomial degree costs no
+further leading factor.
+
+For the strictly positive three-arm pair (73.16), the instantaneous
+heat formulas are
+
+$$
+\begin{aligned}
+M_T&\sim\frac{96}{\sqrt{2\pi}}(T/2)^{13/2}e^{-4/T},\\
+N_\varepsilon^{(m)}(T)
+&\sim N_\varepsilon^{\mathrm{aff}}(T)
+\sim
+\frac{\pi\delta^2z_\varepsilon^2}{288}
+      (2/T)^{13}e^{8/T}.
+\end{aligned}
+\tag{74.28}
+$$
+
+For its cumulative heat, replace $13/2$ by $17/2$ in the first
+line and $13$ by $17$ in the second; the other constants are
+unchanged.
+
+For a fixed pair from Theorem 72.1, with its inherited constants
+$C\ne0$, integer $d\ge1$ and $\alpha$, instantaneous heat gives
+
+$$
+\begin{aligned}
+M_T&\sim
+\frac{|C|}{\sqrt{\pi d}}(T/d)^{2\alpha-3/2}e^{-d^2/T},\\
+N_\varepsilon^{(m)}(T)
+&\sim N_\varepsilon^{\mathrm{aff}}(T)
+\sim
+\frac{16\pi d\,\delta^2z_\varepsilon^2}{C^2}
+       (d/T)^{4\alpha-3}e^{2d^2/T}.
+\end{aligned}
+\tag{74.29}
+$$
+
+Cumulative heat replaces $\alpha$ by $\alpha+1$. In particular,
+Example 72.3 has $C=-33177600$, $d=3$, $\alpha=5$, so its
+instantaneous sample equivalent is
+
+$$
+\frac{48\pi\delta^2z_\varepsilon^2}{33177600^2}
+       (3/T)^{17}e^{18/T}.
+\tag{74.30}
+$$
+
+The positive physical coefficients and the two ground vectors in
+every one of these formulas are fixed before the window, policy and
+private seed are chosen.
+

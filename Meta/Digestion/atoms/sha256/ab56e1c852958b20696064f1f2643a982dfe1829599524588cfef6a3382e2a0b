@@ -1,0 +1,9 @@
+## 73. Finite completeness of the physical return filtration
+
+This section closes the complete-return hierarchy on each already fixed
+equal-thermal-length star. The number of distinct relaxation coefficients,
+rather than the number of arms, bounds the return order needed to recover
+the full one-port fibre. The bound includes zero leaf grounds. Section 74
+then treats finite noisy heat measurements with an arbitrary fixed sensor
+intercept and drift, and with any fixed degree of polynomial sensor nuisance.
+

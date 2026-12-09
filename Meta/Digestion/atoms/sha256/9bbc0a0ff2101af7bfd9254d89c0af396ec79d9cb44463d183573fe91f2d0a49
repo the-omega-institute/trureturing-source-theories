@@ -1,0 +1,31 @@
+### 73.2. Exact filtration and a uniform bound on the first unequal return
+
+For two assignments $p,p'$ on this same fixed star, combine and cancel
+identical atoms in the signed measure
+
+$$
+\sum_i w_i\delta_{(b_i,p_i)}
+   -\sum_i w_i\delta_{(b_i,p_i')}
+   =\sum_{a\in\mathcal A}\gamma_a\delta_{(b_a,p_a)} .
+\tag{73.5}
+$$
+
+Thus the surviving $(b_a,p_a)$ are distinct and
+$\gamma_a\ne0$. Define
+
+$$
+\begin{aligned}
+H(X,Y)&=\sum_{a\in\mathcal A}
+                         \frac{\gamma_a}{X+b_aY+p_a},\\
+D(X,Y)&=\prod_{a\in\mathcal A}(X+b_aY+p_a),\qquad
+P(X,Y)=D(X,Y)H(X,Y),\\
+Q(X,Y)&=X-Y^2,\\
+H_j(z)&=\sum_{a\in\mathcal A}
+       \frac{\gamma_a(-b_a)^j}{(z^2+b_a z+p_a)^{j+1}}
+       \quad(j\ge0).
+\end{aligned}
+\tag{73.6}
+$$
+
+Empty sums give $H=P=0$ and $D=1$.
+

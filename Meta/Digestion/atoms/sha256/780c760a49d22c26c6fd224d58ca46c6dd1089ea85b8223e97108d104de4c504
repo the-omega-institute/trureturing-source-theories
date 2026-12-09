@@ -1,0 +1,74 @@
+### 73.1. The physical star and complete exponential returns
+
+Fix a labelled star with centre $o$ and $n\ge1$ leaves. Its
+conductivities $c_i$, densities $\rho_i$, leaf masses $m_i$, centre
+mass $m_o$, centre ground $g_o$, and common thermal length $\ell$
+are strictly positive and fixed. The physical length of arm $i$ is
+$\ell\sqrt{c_i/\rho_i}$. Only its leaf grounds may vary. Set
+
+$$
+a_i=\sqrt{c_i\rho_i},\qquad
+b_i=\frac{a_i}{m_i},\qquad
+w_i=\frac{a_i^2}{m_i},\qquad
+p_i=\frac{g_i}{m_i}\ge0,\qquad
+B=\#\{b_i:1\le i\le n\}.
+\tag{73.1}
+$$
+
+Use exactly the distributed-edge dynamic-mass operator $A_g$ of
+(65.1), on the Hilbert space with edge densities and vertex masses
+specified there. The input vector $b_o$ has centre coordinate
+$1/m_o$, and the physical observations are
+
+$$
+K_p(t)=\langle b_o,e^{-tA_g}b_o\rangle,\qquad
+Z_p(s)=\langle b_o,(A_g+s)^{-1}b_o\rangle.
+\tag{73.2}
+$$
+
+In particular, finite vertex elimination in the following resolvent
+formula retains every interval mode of the actual heat kernel.
+For $z=\sqrt{s}>0$, let $q=e^{-2\ell z}$ and $A=\sum_i a_i$.
+With $q$ also allowed to be an independent variable, put
+
+$$
+\begin{aligned}
+L_{i,p}(z,q)&=z^2+b_i z\frac{1+q}{1-q}+p_i,\\
+N_o(z,q)&=m_o z^2+g_o+A z\frac{1+q}{1-q},\\
+Z_p(z^2;q)&=
+\left[
+N_o(z,q)-\frac{4z^2q}{(1-q)^2}
+                 \sum_i\frac{w_i}{L_{i,p}(z,q)}
+\right]^{-1}
+=\sum_{r\ge0}R_{p,r}(z)q^r .
+\end{aligned}
+\tag{73.3}
+$$
+
+This is the exact physical resolvent after the substitution
+$q=e^{-2\ell z}$; its power-series coefficients belong to
+$\mathbb R(z)$. The known coefficient
+
+$$
+R_{p,0}(z)=(m_o z^2+g_o+A z)^{-1}
+\tag{73.4}
+$$
+
+does not depend on the leaf grounds. A *complete return of order $r$*
+means the entire rational function $R_{p,r}$, equivalently its entire
+Laurent series at infinity. The first $k$ returns mean the nontrivial
+orders $1,\ldots,k$.
+
+These are exact limiting observations of the physical positive-shift
+impedance. From its noiseless values at arbitrarily large positive $z$,
+the Laurent coefficients of $R_{p,1}$ are successively recovered from
+$e^{2\ell z}[Z_p(z^2)-R_{p,0}(z)]$. Later returns are exponentially
+smaller than every Laurent term. A rational function is uniquely
+determined by its Laurent series, so its exact recovered value can be
+subtracted. The same procedure then extracts $R_{p,2}$, and so on.
+Formula (73.3) ensures convergence of the return expansion after the
+physical substitution for sufficiently large $z$. A full heat curve
+also supplies this resolvent by Laplace transform. This ideal limiting
+experiment does not identify one return with one scalar measurement or
+assert stability of return extraction under finite noise.
+

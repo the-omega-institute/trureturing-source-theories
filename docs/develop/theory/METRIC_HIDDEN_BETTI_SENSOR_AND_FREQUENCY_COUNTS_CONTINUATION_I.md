@@ -2053,3 +2053,940 @@ H_2(z)=-\frac{414720 z^2(5z^4+90z^3+515z^2+990z+616)}{\prod_{i=1}^8(z+i)^2}.
 $$
 
 ## 追加锚（本行以下为增补区）
+
+## 73. Finite completeness of the physical return filtration
+
+This section closes the complete-return hierarchy on each already fixed
+equal-thermal-length star. The number of distinct relaxation coefficients,
+rather than the number of arms, bounds the return order needed to recover
+the full one-port fibre. The bound includes zero leaf grounds. Section 74
+then treats finite noisy heat measurements with an arbitrary fixed sensor
+intercept and drift, and with any fixed degree of polynomial sensor nuisance.
+
+### 73.1. The physical star and complete exponential returns
+
+Fix a labelled star with centre $o$ and $n\ge1$ leaves. Its
+conductivities $c_i$, densities $\rho_i$, leaf masses $m_i$, centre
+mass $m_o$, centre ground $g_o$, and common thermal length $\ell$
+are strictly positive and fixed. The physical length of arm $i$ is
+$\ell\sqrt{c_i/\rho_i}$. Only its leaf grounds may vary. Set
+
+$$
+a_i=\sqrt{c_i\rho_i},\qquad
+b_i=\frac{a_i}{m_i},\qquad
+w_i=\frac{a_i^2}{m_i},\qquad
+p_i=\frac{g_i}{m_i}\ge0,\qquad
+B=\#\{b_i:1\le i\le n\}.
+\tag{73.1}
+$$
+
+Use exactly the distributed-edge dynamic-mass operator $A_g$ of
+(65.1), on the Hilbert space with edge densities and vertex masses
+specified there. The input vector $b_o$ has centre coordinate
+$1/m_o$, and the physical observations are
+
+$$
+K_p(t)=\langle b_o,e^{-tA_g}b_o\rangle,\qquad
+Z_p(s)=\langle b_o,(A_g+s)^{-1}b_o\rangle.
+\tag{73.2}
+$$
+
+In particular, finite vertex elimination in the following resolvent
+formula retains every interval mode of the actual heat kernel.
+For $z=\sqrt{s}>0$, let $q=e^{-2\ell z}$ and $A=\sum_i a_i$.
+With $q$ also allowed to be an independent variable, put
+
+$$
+\begin{aligned}
+L_{i,p}(z,q)&=z^2+b_i z\frac{1+q}{1-q}+p_i,\\
+N_o(z,q)&=m_o z^2+g_o+A z\frac{1+q}{1-q},\\
+Z_p(z^2;q)&=
+\left[
+N_o(z,q)-\frac{4z^2q}{(1-q)^2}
+                 \sum_i\frac{w_i}{L_{i,p}(z,q)}
+\right]^{-1}
+=\sum_{r\ge0}R_{p,r}(z)q^r .
+\end{aligned}
+\tag{73.3}
+$$
+
+This is the exact physical resolvent after the substitution
+$q=e^{-2\ell z}$; its power-series coefficients belong to
+$\mathbb R(z)$. The known coefficient
+
+$$
+R_{p,0}(z)=(m_o z^2+g_o+A z)^{-1}
+\tag{73.4}
+$$
+
+does not depend on the leaf grounds. A *complete return of order $r$*
+means the entire rational function $R_{p,r}$, equivalently its entire
+Laurent series at infinity. The first $k$ returns mean the nontrivial
+orders $1,\ldots,k$.
+
+These are exact limiting observations of the physical positive-shift
+impedance. From its noiseless values at arbitrarily large positive $z$,
+the Laurent coefficients of $R_{p,1}$ are successively recovered from
+$e^{2\ell z}[Z_p(z^2)-R_{p,0}(z)]$. Later returns are exponentially
+smaller than every Laurent term. A rational function is uniquely
+determined by its Laurent series, so its exact recovered value can be
+subtracted. The same procedure then extracts $R_{p,2}$, and so on.
+Formula (73.3) ensures convergence of the return expansion after the
+physical substitution for sufficiently large $z$. A full heat curve
+also supplies this resolvent by Laplace transform. This ideal limiting
+experiment does not identify one return with one scalar measurement or
+assert stability of return extraction under finite noise.
+
+### 73.2. Exact filtration and a uniform bound on the first unequal return
+
+For two assignments $p,p'$ on this same fixed star, combine and cancel
+identical atoms in the signed measure
+
+$$
+\sum_i w_i\delta_{(b_i,p_i)}
+   -\sum_i w_i\delta_{(b_i,p_i')}
+   =\sum_{a\in\mathcal A}\gamma_a\delta_{(b_a,p_a)} .
+\tag{73.5}
+$$
+
+Thus the surviving $(b_a,p_a)$ are distinct and
+$\gamma_a\ne0$. Define
+
+$$
+\begin{aligned}
+H(X,Y)&=\sum_{a\in\mathcal A}
+                         \frac{\gamma_a}{X+b_aY+p_a},\\
+D(X,Y)&=\prod_{a\in\mathcal A}(X+b_aY+p_a),\qquad
+P(X,Y)=D(X,Y)H(X,Y),\\
+Q(X,Y)&=X-Y^2,\\
+H_j(z)&=\sum_{a\in\mathcal A}
+       \frac{\gamma_a(-b_a)^j}{(z^2+b_a z+p_a)^{j+1}}
+       \quad(j\ge0).
+\end{aligned}
+\tag{73.6}
+$$
+
+Empty sums give $H=P=0$ and $D=1$.
+
+**Theorem 73.1 (Exact return filtration and finite completeness).**
+For every integer $k\ge1$, the following conditions are equivalent:
+
+1. $R_{p,r}=R_{p',r}$ for $1\le r\le k$.
+2. $H_0=\cdots=H_{k-1}=0$ as rational functions.
+3. $Q^k$ divides $P$ in $\mathbb R[X,Y]$, allowing $P=0$.
+
+Let
+
+$$
+K_B=\max\{1,B-1\},\qquad
+\mu_{b,p}=\sum_{i:b_i=b}w_i\delta_{p_i}.
+\tag{73.7}
+$$
+
+For every pair $p,p'\in[0,\infty)^n$, the following are equivalent:
+agreement of the first $K_B$ complete returns; agreement of all
+complete returns; equality $\mu_{b,p}=\mu_{b,p'}$ for every $b$;
+equality of the complete physical centre resolvents; and equality of the
+complete physical centre heat curves. The same equivalence holds with
+cumulative heat curves. In particular a nonalias pair first differs at
+some return $r\le K_B$, without genericity assumptions on any parameters.
+
+*Proof of the exact filtration.* Subtract the two exact formulas (73.3):
+
+$$
+Z_p(z^2;q)-Z_{p'}(z^2;q)
+=Z_p(z^2;q)Z_{p'}(z^2;q)
+ \frac{4z^2q}{(1-q)^2}
+ H\!\left(z^2,z\frac{1+q}{1-q}\right).
+\tag{73.8}
+$$
+
+After removal of the displayed $q$, the prefactor is a unit in
+$\mathbb R(z)[[q]]$, with constant term
+$4z^2/(m_o z^2+g_o+A z)^2$. Moreover
+
+$$
+H(z^2,z+v)=\sum_{j\ge0}H_j(z)v^j,\qquad
+v=\frac{2zq}{1-q}.
+\tag{73.9}
+$$
+
+The change of variable has nonzero linear coefficient $2z$, so it
+preserves order of vanishing. Equality of returns $1,\ldots,k$
+is therefore exactly the vanishing of $H_0,\ldots,H_{k-1}$.
+
+To identify this order algebraically, $D(z^2,z)\ne0$, and hence the
+denominator is a Taylor unit over $\mathbb R(z)$ at $Y=z$.
+If $P\ne0$, write $P=Q^\kappa U$, where $Q\nmid U$.
+Polynomial division in $X$ shows that the kernel of
+$U(X,Y)\mapsto U(Y^2,Y)$ is $(Q)$; consequently
+$U(z^2,z)\ne0$. Since
+$Q(z^2,Y)=-(Y-z)(Y+z)$ has order one at $Y=z$, the Taylor order in
+(73.9) is precisely $\kappa$. If $P=0$, every coefficient vanishes.
+This proves the three-way equivalence, including its indexing: a
+nonzero $P$ of $Q$-multiplicity $\kappa$ gives $\kappa$
+equal nontrivial returns and first disagreement at return $\kappa+1$.
+
+For later use, distinct linear denominators in (73.6) are independent.
+Indeed multiply by $D$ and restrict to the zero line of any one
+factor. All terms except its own vanish; the product of the other
+distinct linear factors restricts to a nonzero polynomial on that line.
+Thus $P=0$ forces every surviving coefficient $\gamma_a$ to be
+zero. In particular a nonempty surviving set gives a nonzero $P$.
+
+*Proof of finite completeness.* Suppose a nonempty surviving set has
+$H_j=0$ for $0\le j<K_B$, and let $B'\le B$ be its number of
+active relaxation groups. If $B'=1$, then
+
+$$
+H_0(z)=F(z^2+bz),\qquad
+F(u)=\sum_{a:b_a=b}\frac{\gamma_a}{u+p_a}.
+\tag{73.10}
+$$
+
+The distinct simple fractions make $F\ne0$, and substitution of the
+nonconstant polynomial $z^2+bz$ preserves nonzeroness. This
+contradicts $H_0=0$.
+
+Suppose now $B'\ge2$. The assumptions include $H_j=0$ for
+$0\le j\le B'-2$. Write $q_a(z)=z^2+b_a z+p_a$.
+No $q_a$ has a repeated root: its order-two pole in $H_0$
+could only be canceled by another monic quadratic with that same
+double root, which would be the identical, already combined atom.
+Simple poles from other quadratics cannot cancel it.
+
+Let $r\ne0$ be a root of a surviving quadratic, and let $I_r$
+be the atoms with $q_a(r)=0$. At most one atom in each relaxation
+group lies in $I_r$, since $p_a=-r^2-b_a r$. Put $s=|I_r|\le B'$.
+The coefficient of $(z-r)^{-j-1}$ in the identity $H_j=0$ is
+
+$$
+\sum_{a\in I_r}\frac{\gamma_a}{2r+b_a}
+          \left(\frac{-b_a}{2r+b_a}\right)^j=0.
+\tag{73.11}
+$$
+
+Every denominator is nonzero by simplicity of the roots. The nodes
+$-b_a/(2r+b_a)$ are distinct: equality of two of them implies
+$2r(b_a-b_{a'})=0$. If $s\le B'-1$, the equations
+$j=0,\ldots,s-1$ form an invertible Vandermonde system and force
+all $\gamma_a/(2r+b_a)$ to vanish. Therefore every nonzero root
+occurs in all $B'$ active relaxation groups.
+
+If all surviving $p_a>0$, zero is not a root. The finite nonempty
+root set is invariant under each reflection $r\mapsto-b-r$, because
+the other root in a group-$b$ quadratic must belong to it. Two
+distinct active $b$'s compose to a nonzero translation, which cannot
+preserve a finite nonempty subset of $\mathbb C$.
+
+The zero-ground boundary requires one additional step. Choose two
+distinct active groups $b,b'$. On the finite set of all roots, join
+the two roots of every group-$b$ or group-$b'$ quadratic by an edge
+of the corresponding colour. There are no loops, by the simple-root
+conclusion, and at each vertex there is at most one edge of either
+colour. Every nonzero vertex has one of each colour, hence degree two.
+Zero is the only possible exceptional vertex and has degree zero,
+one or two. The handshake lemma excludes degree one there. Discard
+zero if it is isolated. The remaining graph is nonempty, since a
+quadratic with $b>0$ has a nonzero root, and every vertex has degree
+two. Its components are alternating cycles. Two consecutive coloured
+edges apply the translation $r\mapsto r+b-b'$, or its inverse,
+consistently around a cycle. Closing the cycle would make a positive
+integer multiple of $b-b'$ equal to zero, a contradiction.
+
+Thus the assumed prefix cannot vanish for a nonzero signed
+$H$. Equality of the first $K_B$ returns forces $P=0$,
+equivalently equality of all the weighted measures in (73.7). This
+identity gives equal resolvents directly in (73.3), hence equal heat
+curves by Laplace uniqueness. Conversely equal physical resolvents
+have equal recursively extracted returns, so the argument just given
+again identifies the measures. Laplace transformation gives the
+converse from heat, and integration and differentiation give the
+equivalence for cumulative heat. $\square$
+
+### 73.3. Weighted fibres, labelled recovery and the grounded flux index
+
+**Corollary 73.2 (Transfer of the full-curve fibre and index criterion).**
+The first $K_B$ complete returns identify the labelled leaf grounds
+on the entire nonnegative orthant if and only if, within each equal-$b$
+group, all subset sums of the known weights $w_i$, including the empty
+sum, are distinct. They determine the grounded flux index on that
+orthant if and only if, within each such group, any two subsets with
+equal total weight have equal cardinality. Under the latter condition
+they determine the number $G$ of positive vertex grounds, the flux
+kernel dimension $G-1$, and the paired heat supertrace $1-G$.
+
+*Proof.* Theorem 73.1 identifies exactly the weighted measures of
+Theorem 69.1. Each atomic mass in $\mu_{b,p}$ is a subset sum of
+the known weights, so distinct subset sums identify the labels carrying
+that rate. If distinct subsets have equal weight, remove their common
+part. The remaining disjoint nonempty subsets can be assigned two
+distinct positive rates and then have their rates exchanged, preserving
+the weighted measure while changing labelled grounds. This gives the
+necessity of the first criterion.
+
+For the second criterion, the mass at zero in each $\mu_{b,p}$
+is the total weight of the ungrounded leaves in that group. The
+equal-cardinality property determines how many leaves it represents.
+The centre has positive ground, so this determines $G>0$. By the
+actual grounded-flux complex of Theorem 54.1 and Corollary 69.3, the
+tree's flux kernel dimension is $G-1$ and its paired heat supertrace
+is $1-G$ at every positive age. Conversely, disjoint equal-weight
+subsets of unequal cardinality can be given rates zero and one and then
+have those rates exchanged. The weighted measures and complete heat
+curves agree, but $G$, the flux kernel dimension and the supertrace
+differ. These are all-time aliases and remain obstructions with every
+return available. $\square$
+
+Thus every full-curve-identifiable quantity transfers to this finite
+return prefix. The index assertion concerns the physical grounded-flux
+complex, rather than the ordinary Betti number of the underlying tree.
+
+### 73.4. The first unequal physical return and sharpness at three groups
+
+The algebraic order in Theorem 73.1 also specifies the actual
+short-age separation. For a nonalias pair let
+$\kappa=\operatorname{ord}_Q P$, and write
+
+$$
+\begin{gathered}
+H_\kappa(z)=a z^{-\nu}+O(|z|^{-\nu-1}),\qquad a\ne0,\\
+r=\kappa+1\le K_B,\qquad D_*=r\ell,\qquad
+\alpha=\frac{\nu-\kappa+2}{2},\qquad
+C=\frac{2^{\kappa+2}a}{m_o^2}.
+\end{gathered}
+\tag{73.12}
+$$
+
+The total signed mass in every $b$ group in (73.5) is zero.
+Consequently the leading two Laurent powers of $H_\kappa$
+cancel, and $\nu\ge2\kappa+4$. On the principal square-root branch,
+uniformly for large $|s|$ in $\operatorname{Re}s>0$, the physical
+resolvent difference satisfies
+
+$$
+Z_p(s)-Z_{p'}(s)
+=C s^{-\alpha}e^{-2D_*\sqrt{s}}
+ +O\!\left(|s|^{-\alpha-1/2}
+                e^{-2D_*\operatorname{Re}\sqrt{s}}\right).
+\tag{73.13}
+$$
+
+Indeed (73.9) has its first nonzero term at $\kappa$, while
+
+$$
+z\bigl(\coth(\ell z)-1\bigr)
+ =2z e^{-2\ell z}\bigl(1+O(e^{-2\ell\operatorname{Re}z})\bigr).
+$$
+
+In (73.8) the remaining leading factors are
+$Z_pZ_{p'}=m_o^{-2}z^{-4}(1+O(|z|^{-1}))$ and
+$4z^2e^{-2\ell z}(1+O(e^{-2\ell\operatorname{Re}z}))$.
+The finite geometric expansion of each leaf denominator bounds the
+Taylor remainder in (73.9) by
+$O(|v|^{\kappa+1}|z|^{-2\kappa-4})$. The denominators are uniformly
+of order $|z|^2$, and
+$\operatorname{Re}z\ge |z|/\sqrt2$ on this half-plane. Hence the
+later exponential terms are smaller than every fixed additional
+inverse power relative to the displayed leading term. These facts
+prove the uniform error in (73.13).
+
+The physical Bromwich estimate of §§66 and 72 now gives
+
+$$
+K_p(t)-K_{p'}(t)
+\sim \frac{C}{\sqrt{\pi D_*}}
+       \left(\frac{t}{D_*}\right)^{2\alpha-3/2}
+       e^{-D_*^2/t}.
+\tag{73.14}
+$$
+
+For completeness, take the contour
+$s=x^2+i x^{3/2}u$, with $x=D_*/t$. The absolute inverse integral
+of the remainder in (73.13), including the contour measure, is bounded
+by a constant times
+
+$$
+\left(\frac{t}{D_*}\right)^{2\alpha-1/2} e^{-D_*^2/t}
+\int_{\mathbb R}
+       \bigl(e^{-c u^2}+e^{-c\sqrt{|u|}}\bigr)\,du .
+\tag{73.15}
+$$
+
+Here the homogeneous real-part gap (66.17) controls the central contour
+and its tails, and $|s|\ge x^2$. This is $O(t)$ of the nonzero
+leading saddle scale. The inverse of
+$s^{-\alpha}e^{-2D_*\sqrt{s}}$ has the constant
+$1/\sqrt{\pi D_*}$ in (73.14). Dividing the actual resolvent
+difference by $s$ gives cumulative heat with $\alpha$ replaced
+by $\alpha+1$. Thus this conclusion uses the physical inverse
+transform, not a finite-dimensional heat surrogate.
+
+**Example 73.3 (Sharp completeness for $B=3$).** Use exactly the
+strictly positive fixture of Theorem 71.1:
+
+$$
+\begin{gathered}
+\ell=1,\quad (b_1,b_2,b_3)=(5,6,7),\quad
+(w_1,w_2,w_3)=(1/2,2/3,1/2),\\
+c_i=\rho_i=w_i/b_i,\qquad m_i=w_i/b_i^2,\qquad
+m_o=g_o=1,\\
+p^+=(4,8,10),\qquad p^-=(6,5,12),\qquad
+g_i^\pm=m_i p_i^\pm .
+\end{gathered}
+\tag{73.16}
+$$
+
+Every physical edge has length one. Its signed first normal coefficient is
+
+$$
+\begin{aligned}
+H_0(z)
+={}&\frac{1}{(z+1)(z+2)(z+3)(z+4)}
+ -\frac{2}{(z+1)(z+2)(z+4)(z+5)}\\
+&+\frac{1}{(z+2)(z+3)(z+4)(z+5)}
+=0.
+\end{aligned}
+\tag{73.17}
+$$
+
+Over the common denominator $\prod_{j=1}^5(z+j)$, its numerator is
+$(z+5)-2(z+3)+(z+1)=0$. The surviving signed atoms are nonzero.
+Theorem 73.1 therefore forces disagreement at the second return, and
+the calculation of Theorem 71.1 gives
+
+$$
+\begin{aligned}
+H_1(z)&=12z^{-7}+O(|z|^{-8}),\\
+Z_+(s)-Z_-(s)
+ &=96s^{-4}e^{-4\sqrt{s}}
+       +O(|s|^{-9/2}e^{-4\operatorname{Re}\sqrt{s}}),\\
+K_+(t)-K_-(t)
+ &\sim\frac{96}{\sqrt{2\pi}}(t/2)^{13/2}e^{-4/t}.
+\end{aligned}
+\tag{73.18}
+$$
+
+For cumulative heat the power is $17/2$. Thus two complete returns
+suffice for every nonnegative assignment on this fixed star, and one
+can fail even at strictly positive grounds.
+
+For $B=1,2$, one complete return suffices, whereas the ground-independent
+zeroth return does not. The bound $K_B$ is therefore sharp for
+$B\le3$. No optimality claim for every larger $B$ is needed or made.
+In particular, two different curves agreeing through $k\ge1$ complete
+returns require $B\ge k+2$. Adding arms within a fixed set of
+relaxation classes cannot produce arbitrarily delayed first
+disagreement. The fixtures of Theorem 72.1 increase the physical star
+with the requested delay and are consistent with this bound.
+
+## 追加锚（本行以下为增补区）
+## 74. Sharp causal heat testing with fixed sensor nuisance
+
+### 74.1. The actual composite experiment
+
+Fix once and for all either the positive pair in Theorem 71.1 or a
+particular positive pair furnished by Theorem 72.1, including Example
+72.3. More generally, any fixed nonalias pair of §73 has the required
+physical equivalent. Fix either instantaneous heat or cumulative heat
+as the observation convention. Let $\mu_+(t),\mu_-(t)$ be its two
+known physical mean functions. Relabel them if necessary so that
+$h(t)=\mu_+(t)-\mu_-(t)>0$ for sufficiently small positive $t$.
+The physical inverse-transform result gives constants
+$A_*>0$, $D_*>0$ and $\beta\in\mathbb R$, fixed independently
+of the observation window, such that
+
+$$
+h(t)\sim A_*t^\beta e^{-D_*^2/t},\qquad
+M_T=\max_{0<t\le T}h(t)
+   \sim h(T)\sim A_*T^\beta e^{-D_*^2/T}.
+\tag{74.1}
+$$
+
+For small $T$, this maximum exists: $h$ extends continuously by
+$h(0)=0$ and is positive away from zero. The second equivalence
+does not require monotonicity of the actual heat difference. The
+relative asymptotic bounds for $h$ hold uniformly on $0<t\le T$,
+and $t^\beta e^{-D_*^2/t}$ is increasing there when $T$ is small.
+
+Given $T>0$, an integer budget $N\ge1$, and $\delta>0$, nature
+chooses one deterministic triple
+$(\theta,a,b)\in\{+,-\}\times\mathbb R^2$. It is fixed before the
+private random seed and all observations. A policy makes at most $N$
+queries. Its $j$-th age $t_j\in(0,T]$ is measurable from its private
+seed $U$ and previous replies, and its observation is
+
+$$
+Y_j=\mu_\theta(t_j)+a+b t_j+\delta G_j,
+\qquad G_j\ \text{independent standard real normals}.
+\tag{74.2}
+$$
+
+The seed is independent of nature and of the noises. The policy may
+randomize, stop early, and repeat ages. These are repeated physical
+impulse experiments on the same graph and ground assignment, with
+independent readout noise. The nuisance is a single arbitrary affine
+function of heat age, with no calibration data; its coefficients do
+not change in response to the realized queries. Define maximum binary
+error by
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+=\inf_{\pi,\psi}\
+  \sup_{\theta\in\{+,-\},\,a,b\in\mathbb R}
+       \mathbb P_{\theta,a,b}^{\pi}\{\psi\ne\theta\}.
+\tag{74.3}
+$$
+
+The infimum is over such causal policies and terminal tests. Nature
+knows the policy but not its realized private seed. Its two hypothetical
+parameter points may have different nuisance coefficients, as is
+required by the stated composite parameter space. The nuisance values
+may depend on the known window when taking the supremum for each
+experiment; the physical star and its two ground vectors remain fixed
+as $T\downarrow0$.
+
+### 74.2. Finite affine-nuisance bounds and the sharp minimax limit
+
+Write $\Phi$ for the standard normal distribution function.
+
+**Theorem 74.1 (Sharp causal minimax risk with fixed affine nuisance).**
+For all sufficiently small $T$, every $N\ge1$, and every
+$\delta>0$,
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+\ge \Phi\!\left(-\frac{\sqrt N\,M_T}{4\delta}\right).
+\tag{74.4}
+$$
+
+For $0<T<1/4$, define the three ages and contrast coefficients
+
+$$
+\begin{gathered}
+t_0=T/2,\qquad t_1=T-T^{3/2},\qquad t_2=T,\\
+c_2=1,\qquad
+c_1=-\frac{t_2-t_0}{t_1-t_0}
+    =-\frac{1}{1-2\sqrt T},\qquad
+c_0=\frac{t_2-t_1}{t_1-t_0}
+    =\frac{2\sqrt T}{1-2\sqrt T},\\
+L_T=\sum_{j=0}^2|c_j|=\frac{2}{1-2\sqrt T},\qquad
+H_T=\sum_{j=0}^2c_jh(t_j).
+\end{gathered}
+\tag{74.5}
+$$
+
+For every $N\ge4$, an explicit fixed design gives the finite bound
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+\le \Phi\!\left(
+ -\frac{\sqrt{N-3}\,|H_T|}{2\delta L_T}
+\right).
+\tag{74.6}
+$$
+
+Furthermore $H_T/M_T\to1$ and $L_T\to2$. Hence for every sequence
+$T\downarrow0$, $N=N(T)\to\infty$, $\delta_T>0$ such that
+$\sqrt N\,M_T/\delta_T\to\lambda\in[0,\infty]$,
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta_T)
+\longrightarrow \Phi(-\lambda/4),
+\qquad \Phi(-\infty)=0.
+\tag{74.7}
+$$
+
+This includes all private randomized causal policies and stopping rules
+with at most $N$ observations. No condition on $N\sqrt T$ is imposed.
+
+*Proof of the lower bound.* Restrict nature to the two deterministic
+parameter points
+
+$$
+(\theta,a,b)=(+,-M_T/4,0),\qquad
+(\theta,a,b)=(-,+M_T/4,0).
+\tag{74.8}
+$$
+
+Their mean difference is $d(t)=h(t)-M_T/2$. Since
+$0<h(t)\le M_T$ for small $T$,
+$\sup_{0<t\le T}|d(t)|=M_T/2$, with positive equality at a
+maximizing age $t_*$. Their mean midpoint is the known physical
+midpoint $m_0(t)=(\mu_+(t)+\mu_-(t))/2$.
+
+The exact Gaussian comparison of Corollary 71.2 applies to this
+two-point subexperiment, including causal designs. Explicitly, from
+a fresh observation $Z$ at $t_*$, and a fresh independent
+standard normal $W$, simulate a query at the chosen age $t$ by
+
+$$
+m_0(t)+\frac{d(t)}{d(t_*)}\bigl[Z-m_0(t_*)\bigr]
+ +\delta\sqrt{1-\bigl(d(t)/d(t_*)\bigr)^2}\,W.
+\tag{74.9}
+$$
+
+Under each label this has the correct mean and variance. Condition
+successively on the policy's private seed and its preceding simulated
+replies, using a new independent $Z,W$ at each step. This reproduces
+the entire causal transcript under both fixed parameter points,
+including a stopped transcript. Thus $N$ independent observations
+at $t_*$ dominate any permitted transcript. Their optimal
+equal-prior error is
+$\Phi(-\sqrt N\,M_T/(4\delta))$. Maximum error in the composite
+problem is at least equal-prior average error on this subexperiment,
+which proves (74.4). The two intercepts in (74.8) were chosen before
+the seed and observations; no nuisance has been adapted to a realized
+query.
+
+*Proof of the upper bound.* The contrast coefficients obey the exact
+identities
+
+$$
+\sum_{j=0}^2c_j=0,\qquad \sum_{j=0}^2c_jt_j=0.
+\tag{74.10}
+$$
+
+For $N\ge4$, make
+
+$$
+n_j=\left\lfloor
+       \frac{(N-3)|c_j|}{L_T}
+     \right\rfloor+1,\qquad j=0,1,2,
+\tag{74.11}
+$$
+
+independent queries at age $t_j$. Each allocation is at least one,
+and $\sum_j n_j\le N$; any unused budget may be ignored. Let
+$\overline Y_j$ be its sample mean and set
+
+$$
+S=\sum_{j=0}^2c_j[\overline Y_j-m_0(t_j)],\qquad
+V=\delta^2\sum_{j=0}^2\frac{c_j^2}{n_j}
+ \le\frac{\delta^2L_T^2}{N-3}.
+\tag{74.12}
+$$
+
+The inequality follows from
+$n_j\ge (N-3)|c_j|/L_T$, term by term. The intercept and drift
+cancel exactly by (74.10), so $S$ has means $H_T/2$ and
+$-H_T/2$ and the same variance $V$, for every fixed $a,b$.
+Deciding by the sign of $H_TS$ has the exact common error
+
+$$
+\Phi\!\left(
+ -\frac{|H_T|}
+        {2\delta\sqrt{\sum_{j=0}^2c_j^2/n_j}}
+\right)
+\le
+\Phi\!\left(-\frac{\sqrt{N-3}|H_T|}{2\delta L_T}\right).
+\tag{74.13}
+$$
+
+If $H_T=0$, use a fair guess. This proves the nuisance-uniform
+upper bound. All repeats can be made in nondecreasing age order.
+
+Finally, $c_0\to0$, $c_1\to-1$, $c_2=1$, and $L_T\to2$.
+The actual physical equivalent (74.1) yields
+
+$$
+\frac{h(T/2)}{h(T)}\longrightarrow0,\qquad
+\frac{h(T-T^{3/2})}{h(T)}\longrightarrow0.
+\tag{74.14}
+$$
+
+For the second ratio the exponential logarithm is exactly
+
+$$
+-D_*^2\left(\frac1{T-T^{3/2}}-\frac1T\right)
+=-\frac{D_*^2}{\sqrt T(1-\sqrt T)}
+\longrightarrow-\infty,
+\tag{74.15}
+$$
+
+while its polynomial factor tends to one. The first ratio has an
+exponential factor $e^{-D_*^2/T}$. Relative errors from the actual
+heat equivalent tend to zero at both ages. Consequently
+$H_T\sim h(T)\sim M_T$. Combining the two finite bounds and
+$N\to\infty$ proves (74.7), also at $\lambda=0,\infty$.
+The allocation (74.11) remains valid even when $N|c_0|$ is small;
+this explains the absence of any condition such as $N\sqrt T\to\infty$.
+$\square$
+
+The close control age differs from $T$ by a vanishing fraction of
+$T$, but by much more than the $T^2$ scale on which the physical
+exponential changes by a fixed factor. Its signal is therefore
+negligible, although its interpolation weight tends to one. The
+remaining control has vanishing weight. This yields total absolute
+contrast weight two while canceling an arbitrarily large fixed
+intercept and drift exactly.
+
+### 74.3. Fixed-degree polynomial nuisance
+
+**Corollary 74.2 (The same sharp constant for every fixed degree).**
+Fix an integer $m\ge0$. Replace the sensor term in (74.2) by one
+arbitrary deterministic polynomial
+$q_{\boldsymbol a}(t)=\sum_{r=0}^m a_rt^r$, chosen before the
+private seed and all observations, and take the supremum over
+$\boldsymbol a\in\mathbb R^{m+1}$. Denote the resulting minimax
+maximum error by $\mathcal R_N^{(m)}(T,\delta)$.
+For all sufficiently small $T$ and every $N\ge1$,
+
+$$
+\mathcal R_N^{(m)}(T,\delta)
+\ge\Phi\!\left(-\frac{\sqrt N\,M_T}{4\delta}\right).
+\tag{74.16}
+$$
+
+For $m\ge1$, choose $m$ distinct fixed normalized ages
+$0<\xi_0<\cdots<\xi_{m-1}\le1/2$. Define the $m+1$ controls
+and final measurement location by
+
+$$
+\tau_j=\xi_jT\ (0\le j<m),\qquad
+\tau_m=T-T^{3/2},\qquad \tau_{m+1}=T.
+\tag{74.17}
+$$
+
+Let the weights for evaluating the degree-$m$ Lagrange interpolant
+through the controls at $T$ be
+
+$$
+\omega_j(T)=
+\prod_{\substack{0\le k\le m\\k\ne j}}
+      \frac{T-\tau_k}{\tau_j-\tau_k}
+\quad(0\le j\le m),
+\qquad
+c_j=-\omega_j\ (j\le m),\quad c_{m+1}=1.
+\tag{74.18}
+$$
+
+Set $L_{m,T}=\sum_{j=0}^{m+1}|c_j|$ and
+$H_{m,T}=\sum_{j=0}^{m+1}c_jh(\tau_j)$.
+For $m=0$, use only the close control
+$\tau_0=T-T^{3/2}$, the final location $\tau_1=T$, and
+$(c_0,c_1)=(-1,1)$, so $L_{0,T}=2$.
+For every $m\ge0$ and $N\ge m+3$, the explicit allocation
+
+$$
+n_j=\left\lfloor
+       \frac{(N-m-2)|c_j|}{\sum_{k=0}^{m+1}|c_k|}
+     \right\rfloor+1,\qquad 0\le j\le m+1,
+\tag{74.19}
+$$
+
+uses at most $N$ observations and yields
+
+$$
+\mathcal R_N^{(m)}(T,\delta)
+\le\Phi\!\left(
+ -\frac{\sqrt{N-m-2}\,|H_{m,T}|}{2\delta L_{m,T}}
+\right).
+\tag{74.20}
+$$
+
+For fixed $m$, $L_{m,T}\to2$ and $H_{m,T}/M_T\to1$.
+Thus the limit (74.7) and its sample constant hold unchanged for
+$\mathcal R_N^{(m)}$. The assertion is for fixed degree, not for
+a degree increasing with the observation budget or shrinking window.
+
+*Proof.* The lower bound uses exactly the same two intercept choices
+(74.8), with all higher polynomial coefficients zero.
+For the upper bound, Lagrange interpolation gives the exact identities
+
+$$
+\sum_{j=0}^{m+1}c_j\tau_j^r=0,\qquad 0\le r\le m.
+\tag{74.21}
+$$
+
+Subtract the interpolated control means from the final mean, centering
+each at $m_0$ as in (74.12). The resulting Gaussian statistic has
+means $\pm H_{m,T}/2$, independently of all nuisance coefficients,
+and variance
+
+$$
+\delta^2\sum_{j=0}^{m+1}\frac{c_j^2}{n_j}
+\le\frac{\delta^2L_{m,T}^2}{N-m-2}.
+\tag{74.22}
+$$
+
+Formula (74.19) ensures $n_j\ge1$ and $\sum_jn_j\le N$;
+the variance bound follows term by term exactly as in (74.12).
+Thresholding the centered contrast gives (74.20), with a fair guess
+if its mean contrast is zero.
+
+For $j<m$, the factor corresponding to the close control in
+(74.18) is
+$\sqrt T/(\xi_j-1+\sqrt T)$. The remaining factors are fixed,
+so $\omega_j=O(\sqrt T)$. The close-control weight satisfies
+
+$$
+\omega_m(T)=
+\prod_{k=0}^{m-1}
+       \frac{1-\xi_k}{1-\sqrt T-\xi_k}
+\longrightarrow1.
+\tag{74.23}
+$$
+
+Hence the full contrast coefficients have absolute sum tending to
+two. Every fixed-age control has exponentially negligible signal,
+since
+
+$$
+\frac{h(\xi_jT)}{h(T)}
+\sim \xi_j^\beta
+       \exp\!\left[-\frac{D_*^2(\xi_j^{-1}-1)}{T}\right]
+\longrightarrow0,
+\tag{74.24}
+$$
+
+and the close control has negligible signal by (74.15). The finitely
+many control weights are bounded. Therefore
+$H_{m,T}\sim h(T)\sim M_T$. For degree zero the same conclusion
+follows directly from (74.15). Squeezing between (74.16) and (74.20)
+proves the claimed limit. $\square$
+
+### 74.4. Exact leading sample counts for the physical pairs
+
+Fix $\delta>0$, $\varepsilon\in(0,1/2)$, and
+$z_\varepsilon=\Phi^{-1}(1-\varepsilon)>0$. Let
+$N_\varepsilon^{\mathrm{aff}}(T)$ be the smallest integer budget
+whose minimax risk (74.3) is at most $\varepsilon$. For all
+sufficiently small $T$, the finite inequalities give
+
+$$
+\left\lceil
+ \frac{16\delta^2z_\varepsilon^2}{M_T^2}
+\right\rceil
+\le N_\varepsilon^{\mathrm{aff}}(T)
+\le
+3+\left\lceil
+ \frac{4\delta^2L_T^2z_\varepsilon^2}{H_T^2}
+\right\rceil.
+\tag{74.25}
+$$
+
+For fixed polynomial degree $m\ge0$, the same lower bound holds for
+$N_\varepsilon^{(m)}(T)$, and its corresponding upper bound is
+
+$$
+N_\varepsilon^{(m)}(T)
+\le m+2+
+\left\lceil
+ \frac{4\delta^2L_{m,T}^2z_\varepsilon^2}{H_{m,T}^2}
+\right\rceil.
+\tag{74.26}
+$$
+
+The contrasts in these expressions are nonzero for small $T$.
+Since $M_T\to0$, integer rounding and the fixed additive budget
+are negligible. Both brackets yield the sharp equivalence
+
+$$
+N_\varepsilon^{\mathrm{aff}}(T)
+\sim N_\varepsilon^{(m)}(T)
+\sim \frac{16\delta^2z_\varepsilon^2}{M_T^2}
+\sim \frac{16\delta^2z_\varepsilon^2}{A_*^2}
+       T^{-2\beta}e^{2D_*^2/T}.
+\tag{74.27}
+$$
+
+For the corresponding known pair without sensor nuisance, Corollaries
+71.2 and 72.2 give leading constant $4\delta^2z_\varepsilon^2$
+instead of $16\delta^2z_\varepsilon^2$. An arbitrary fixed
+intercept therefore already forces a factor four in the leading
+sample budget; any fixed additional polynomial degree costs no
+further leading factor.
+
+For the strictly positive three-arm pair (73.16), the instantaneous
+heat formulas are
+
+$$
+\begin{aligned}
+M_T&\sim\frac{96}{\sqrt{2\pi}}(T/2)^{13/2}e^{-4/T},\\
+N_\varepsilon^{(m)}(T)
+&\sim N_\varepsilon^{\mathrm{aff}}(T)
+\sim
+\frac{\pi\delta^2z_\varepsilon^2}{288}
+      (2/T)^{13}e^{8/T}.
+\end{aligned}
+\tag{74.28}
+$$
+
+For its cumulative heat, replace $13/2$ by $17/2$ in the first
+line and $13$ by $17$ in the second; the other constants are
+unchanged.
+
+For a fixed pair from Theorem 72.1, with its inherited constants
+$C\ne0$, integer $d\ge1$ and $\alpha$, instantaneous heat gives
+
+$$
+\begin{aligned}
+M_T&\sim
+\frac{|C|}{\sqrt{\pi d}}(T/d)^{2\alpha-3/2}e^{-d^2/T},\\
+N_\varepsilon^{(m)}(T)
+&\sim N_\varepsilon^{\mathrm{aff}}(T)
+\sim
+\frac{16\pi d\,\delta^2z_\varepsilon^2}{C^2}
+       (d/T)^{4\alpha-3}e^{2d^2/T}.
+\end{aligned}
+\tag{74.29}
+$$
+
+Cumulative heat replaces $\alpha$ by $\alpha+1$. In particular,
+Example 72.3 has $C=-33177600$, $d=3$, $\alpha=5$, so its
+instantaneous sample equivalent is
+
+$$
+\frac{48\pi\delta^2z_\varepsilon^2}{33177600^2}
+       (3/T)^{17}e^{18/T}.
+\tag{74.30}
+$$
+
+The positive physical coefficients and the two ground vectors in
+every one of these formulas are fixed before the window, policy and
+private seed are chosen.
+
+### 74.5. A finite-window characterization by uniform approximation
+
+**Proposition 74.3 (Uniform approximation determines the Gaussian testing scale).** In the polynomial-nuisance experiment, fix $T>0$, independent Gaussian noise of standard deviation $\delta>0$, and nuisance degree $m\ge0$. Suppose the known physical mean difference $h$ extends continuously to $[0,T]$. Let $\mathcal P_m$ be the polynomials of degree at most $m$ and set
+$$
+ d_m(T)=\inf_{p\in\mathcal P_m}\|h-p\|_{C([0,T])}.
+$$
+The causal minimax maximum error satisfies
+$$
+ \Phi\!\left(-\frac{\sqrt{N}\,d_m(T)}{2\delta}\right)
+ \le R_{N,m}(T,\delta)
+ \le
+ \Phi\!\left(-\frac{\sqrt{N-m-2}\,d_m(T)}{2\delta}\right)
+$$
+for $N>m+2$. The upper bound uses deterministic repeated ages. In particular the asymptotic statement applies whenever $m$ is fixed, $N\to\infty$, and $\sqrt N\,d_m(T)/\delta$ has a limit, even when $T$ and $\delta$ vary.
+
+*Proof.* The best approximating polynomial $p_*$ exists by finite dimensionality. If $d_m(T)=0$, choose opposing nuisance shifts to make the two means identical, which gives error $1/2$. For positive distance, use the two fixed parameter points with nuisance polynomials $-p_*/2$ for the plus label and $p_*/2$ for the minus label. Their difference is $h-p_*$, with magnitude bounded by $d_m(T)$ on every legal age. From an independent scalar Gaussian of variance $\delta^2$ and means $\pm d_m(T)/2$ simulate any query at the conditional chosen age by multiplying its centered observation by $(h-p_*)/d_m(T)$ and adding independent Gaussian noise of the remaining variance and the common midpoint. Iterating this kernel produces the entire causal transcript, including the private seed and stopped trials. The two parameter points are fixed before the seed. Their Gaussian comparison gives the displayed lower bound.
+
+For the upper bound use the Chebyshev alternation theorem for polynomials. At $m+2$ ordered distinct ages $t_0,\ldots,t_{m+1}$ in $[0,T]$, the values of $h-p_*$ alternate between $\pm d_m(T)$. Take the weights $c_j=1/\prod_{k\ne j}(t_j-t_k)$. They alternate in sign and annihilate every polynomial of degree at most $m$, by the Lagrange formula for the coefficient of degree $m+1$. Therefore
+$$
+ \left|\sum_j c_j h(t_j)\right|=d_m(T)\sum_j|c_j|.
+$$
+If the first age is zero, approach it by positive ages and recompute the weights, maintaining exact moment cancellation and taking the limit of the displayed ratio. For any such legal ages let $L=\sum_j|c_j|$ and allocate $\lfloor (N-m-2)|c_j|/L\rfloor+1$ repetitions to age $t_j$. The total count is at most $N$. In the weighted contrast of the sample means, the nuisance polynomial cancels and the noise variance is at most $\delta^2L^2/(N-m-2)$. Subtract the known midpoint and use the sign matching the physical contrast. This gives the same error at every fixed nuisance under both labels. Taking the infimum over designs also allows the approximation of a zero age described above. $\square$
+
+For the early heat pairs of §74, $d_m(T)\sim M_T/2$ for each fixed $m$. The constant polynomial $M_T/2$ gives the upper estimate once the physical contrast is positive at all sufficiently short ages. The interpolation contrast of the polynomial-nuisance construction gives the lower estimate by pairing it with $h-p$ for any $p\in\mathcal P_m$. Its absolute coefficient sum tends to two and its signal is asymptotic to $M_T$. This gives the same factor four in the sharp sample count.
+
+### 74.6. Attribution and verification boundary
+
+The full-curve weighted-measure classification and its grounded-flux
+criterion are inherited from Theorem 69.1 and Corollary 69.3. The
+strictly positive cancellation fixtures, their physical short-age
+equivalents, and the known-pair causal Gaussian comparison are inherited
+from §§71–72. The physical normalization and contour estimates are
+those of §§65–66. The new implications proved here are finite
+completeness of the return filtration, including the zero-ground
+boundary, and matching nuisance-uniform composite minimax bounds with
+their sharp sampling constant. The fixed-degree corollary uses the
+explicit Lagrange-control construction and integer allocation above.
+These proofs develop the supplied independent ordinary proof without
+replacing the inherited results or their attribution.
+
+The complete-return data are exact limiting data. Finite-noise stability for extracting those coefficients remains open. The statistical statements concern the separate finite experiment with independent Gaussian readouts and one fixed nuisance polynomial.
+
+## 追加锚（本行以下为增补区）

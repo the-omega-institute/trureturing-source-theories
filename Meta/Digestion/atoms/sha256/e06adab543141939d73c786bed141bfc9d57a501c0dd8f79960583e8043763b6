@@ -1,0 +1,123 @@
+**Corollary 74.2 (The same sharp constant for every fixed degree).**
+Fix an integer $m\ge0$. Replace the sensor term in (74.2) by one
+arbitrary deterministic polynomial
+$q_{\boldsymbol a}(t)=\sum_{r=0}^m a_rt^r$, chosen before the
+private seed and all observations, and take the supremum over
+$\boldsymbol a\in\mathbb R^{m+1}$. Denote the resulting minimax
+maximum error by $\mathcal R_N^{(m)}(T,\delta)$.
+For all sufficiently small $T$ and every $N\ge1$,
+
+$$
+\mathcal R_N^{(m)}(T,\delta)
+\ge\Phi\!\left(-\frac{\sqrt N\,M_T}{4\delta}\right).
+\tag{74.16}
+$$
+
+For $m\ge1$, choose $m$ distinct fixed normalized ages
+$0<\xi_0<\cdots<\xi_{m-1}\le1/2$. Define the $m+1$ controls
+and final measurement location by
+
+$$
+\tau_j=\xi_jT\ (0\le j<m),\qquad
+\tau_m=T-T^{3/2},\qquad \tau_{m+1}=T.
+\tag{74.17}
+$$
+
+Let the weights for evaluating the degree-$m$ Lagrange interpolant
+through the controls at $T$ be
+
+$$
+\omega_j(T)=
+\prod_{\substack{0\le k\le m\\k\ne j}}
+      \frac{T-\tau_k}{\tau_j-\tau_k}
+\quad(0\le j\le m),
+\qquad
+c_j=-\omega_j\ (j\le m),\quad c_{m+1}=1.
+\tag{74.18}
+$$
+
+Set $L_{m,T}=\sum_{j=0}^{m+1}|c_j|$ and
+$H_{m,T}=\sum_{j=0}^{m+1}c_jh(\tau_j)$.
+For $m=0$, use only the close control
+$\tau_0=T-T^{3/2}$, the final location $\tau_1=T$, and
+$(c_0,c_1)=(-1,1)$, so $L_{0,T}=2$.
+For every $m\ge0$ and $N\ge m+3$, the explicit allocation
+
+$$
+n_j=\left\lfloor
+       \frac{(N-m-2)|c_j|}{\sum_{k=0}^{m+1}|c_k|}
+     \right\rfloor+1,\qquad 0\le j\le m+1,
+\tag{74.19}
+$$
+
+uses at most $N$ observations and yields
+
+$$
+\mathcal R_N^{(m)}(T,\delta)
+\le\Phi\!\left(
+ -\frac{\sqrt{N-m-2}\,|H_{m,T}|}{2\delta L_{m,T}}
+\right).
+\tag{74.20}
+$$
+
+For fixed $m$, $L_{m,T}\to2$ and $H_{m,T}/M_T\to1$.
+Thus the limit (74.7) and its sample constant hold unchanged for
+$\mathcal R_N^{(m)}$. The assertion is for fixed degree, not for
+a degree increasing with the observation budget or shrinking window.
+
+*Proof.* The lower bound uses exactly the same two intercept choices
+(74.8), with all higher polynomial coefficients zero.
+For the upper bound, Lagrange interpolation gives the exact identities
+
+$$
+\sum_{j=0}^{m+1}c_j\tau_j^r=0,\qquad 0\le r\le m.
+\tag{74.21}
+$$
+
+Subtract the interpolated control means from the final mean, centering
+each at $m_0$ as in (74.12). The resulting Gaussian statistic has
+means $\pm H_{m,T}/2$, independently of all nuisance coefficients,
+and variance
+
+$$
+\delta^2\sum_{j=0}^{m+1}\frac{c_j^2}{n_j}
+\le\frac{\delta^2L_{m,T}^2}{N-m-2}.
+\tag{74.22}
+$$
+
+Formula (74.19) ensures $n_j\ge1$ and $\sum_jn_j\le N$;
+the variance bound follows term by term exactly as in (74.12).
+Thresholding the centered contrast gives (74.20), with a fair guess
+if its mean contrast is zero.
+
+For $j<m$, the factor corresponding to the close control in
+(74.18) is
+$\sqrt T/(\xi_j-1+\sqrt T)$. The remaining factors are fixed,
+so $\omega_j=O(\sqrt T)$. The close-control weight satisfies
+
+$$
+\omega_m(T)=
+\prod_{k=0}^{m-1}
+       \frac{1-\xi_k}{1-\sqrt T-\xi_k}
+\longrightarrow1.
+\tag{74.23}
+$$
+
+Hence the full contrast coefficients have absolute sum tending to
+two. Every fixed-age control has exponentially negligible signal,
+since
+
+$$
+\frac{h(\xi_jT)}{h(T)}
+\sim \xi_j^\beta
+       \exp\!\left[-\frac{D_*^2(\xi_j^{-1}-1)}{T}\right]
+\longrightarrow0,
+\tag{74.24}
+$$
+
+and the close control has negligible signal by (74.15). The finitely
+many control weights are bounded. Therefore
+$H_{m,T}\sim h(T)\sim M_T$. For degree zero the same conclusion
+follows directly from (74.15). Squeezing between (74.16) and (74.20)
+proves the claimed limit. $\square$
+

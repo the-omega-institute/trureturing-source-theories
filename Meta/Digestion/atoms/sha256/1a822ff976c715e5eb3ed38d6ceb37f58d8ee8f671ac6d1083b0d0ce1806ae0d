@@ -1,0 +1,171 @@
+**Theorem 74.1 (Sharp causal minimax risk with fixed affine nuisance).**
+For all sufficiently small $T$, every $N\ge1$, and every
+$\delta>0$,
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+\ge \Phi\!\left(-\frac{\sqrt N\,M_T}{4\delta}\right).
+\tag{74.4}
+$$
+
+For $0<T<1/4$, define the three ages and contrast coefficients
+
+$$
+\begin{gathered}
+t_0=T/2,\qquad t_1=T-T^{3/2},\qquad t_2=T,\\
+c_2=1,\qquad
+c_1=-\frac{t_2-t_0}{t_1-t_0}
+    =-\frac{1}{1-2\sqrt T},\qquad
+c_0=\frac{t_2-t_1}{t_1-t_0}
+    =\frac{2\sqrt T}{1-2\sqrt T},\\
+L_T=\sum_{j=0}^2|c_j|=\frac{2}{1-2\sqrt T},\qquad
+H_T=\sum_{j=0}^2c_jh(t_j).
+\end{gathered}
+\tag{74.5}
+$$
+
+For every $N\ge4$, an explicit fixed design gives the finite bound
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+\le \Phi\!\left(
+ -\frac{\sqrt{N-3}\,|H_T|}{2\delta L_T}
+\right).
+\tag{74.6}
+$$
+
+Furthermore $H_T/M_T\to1$ and $L_T\to2$. Hence for every sequence
+$T\downarrow0$, $N=N(T)\to\infty$, $\delta_T>0$ such that
+$\sqrt N\,M_T/\delta_T\to\lambda\in[0,\infty]$,
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta_T)
+\longrightarrow \Phi(-\lambda/4),
+\qquad \Phi(-\infty)=0.
+\tag{74.7}
+$$
+
+This includes all private randomized causal policies and stopping rules
+with at most $N$ observations. No condition on $N\sqrt T$ is imposed.
+
+*Proof of the lower bound.* Restrict nature to the two deterministic
+parameter points
+
+$$
+(\theta,a,b)=(+,-M_T/4,0),\qquad
+(\theta,a,b)=(-,+M_T/4,0).
+\tag{74.8}
+$$
+
+Their mean difference is $d(t)=h(t)-M_T/2$. Since
+$0<h(t)\le M_T$ for small $T$,
+$\sup_{0<t\le T}|d(t)|=M_T/2$, with positive equality at a
+maximizing age $t_*$. Their mean midpoint is the known physical
+midpoint $m_0(t)=(\mu_+(t)+\mu_-(t))/2$.
+
+The exact Gaussian comparison of Corollary 71.2 applies to this
+two-point subexperiment, including causal designs. Explicitly, from
+a fresh observation $Z$ at $t_*$, and a fresh independent
+standard normal $W$, simulate a query at the chosen age $t$ by
+
+$$
+m_0(t)+\frac{d(t)}{d(t_*)}\bigl[Z-m_0(t_*)\bigr]
+ +\delta\sqrt{1-\bigl(d(t)/d(t_*)\bigr)^2}\,W.
+\tag{74.9}
+$$
+
+Under each label this has the correct mean and variance. Condition
+successively on the policy's private seed and its preceding simulated
+replies, using a new independent $Z,W$ at each step. This reproduces
+the entire causal transcript under both fixed parameter points,
+including a stopped transcript. Thus $N$ independent observations
+at $t_*$ dominate any permitted transcript. Their optimal
+equal-prior error is
+$\Phi(-\sqrt N\,M_T/(4\delta))$. Maximum error in the composite
+problem is at least equal-prior average error on this subexperiment,
+which proves (74.4). The two intercepts in (74.8) were chosen before
+the seed and observations; no nuisance has been adapted to a realized
+query.
+
+*Proof of the upper bound.* The contrast coefficients obey the exact
+identities
+
+$$
+\sum_{j=0}^2c_j=0,\qquad \sum_{j=0}^2c_jt_j=0.
+\tag{74.10}
+$$
+
+For $N\ge4$, make
+
+$$
+n_j=\left\lfloor
+       \frac{(N-3)|c_j|}{L_T}
+     \right\rfloor+1,\qquad j=0,1,2,
+\tag{74.11}
+$$
+
+independent queries at age $t_j$. Each allocation is at least one,
+and $\sum_j n_j\le N$; any unused budget may be ignored. Let
+$\overline Y_j$ be its sample mean and set
+
+$$
+S=\sum_{j=0}^2c_j[\overline Y_j-m_0(t_j)],\qquad
+V=\delta^2\sum_{j=0}^2\frac{c_j^2}{n_j}
+ \le\frac{\delta^2L_T^2}{N-3}.
+\tag{74.12}
+$$
+
+The inequality follows from
+$n_j\ge (N-3)|c_j|/L_T$, term by term. The intercept and drift
+cancel exactly by (74.10), so $S$ has means $H_T/2$ and
+$-H_T/2$ and the same variance $V$, for every fixed $a,b$.
+Deciding by the sign of $H_TS$ has the exact common error
+
+$$
+\Phi\!\left(
+ -\frac{|H_T|}
+        {2\delta\sqrt{\sum_{j=0}^2c_j^2/n_j}}
+\right)
+\le
+\Phi\!\left(-\frac{\sqrt{N-3}|H_T|}{2\delta L_T}\right).
+\tag{74.13}
+$$
+
+If $H_T=0$, use a fair guess. This proves the nuisance-uniform
+upper bound. All repeats can be made in nondecreasing age order.
+
+Finally, $c_0\to0$, $c_1\to-1$, $c_2=1$, and $L_T\to2$.
+The actual physical equivalent (74.1) yields
+
+$$
+\frac{h(T/2)}{h(T)}\longrightarrow0,\qquad
+\frac{h(T-T^{3/2})}{h(T)}\longrightarrow0.
+\tag{74.14}
+$$
+
+For the second ratio the exponential logarithm is exactly
+
+$$
+-D_*^2\left(\frac1{T-T^{3/2}}-\frac1T\right)
+=-\frac{D_*^2}{\sqrt T(1-\sqrt T)}
+\longrightarrow-\infty,
+\tag{74.15}
+$$
+
+while its polynomial factor tends to one. The first ratio has an
+exponential factor $e^{-D_*^2/T}$. Relative errors from the actual
+heat equivalent tend to zero at both ages. Consequently
+$H_T\sim h(T)\sim M_T$. Combining the two finite bounds and
+$N\to\infty$ proves (74.7), also at $\lambda=0,\infty$.
+The allocation (74.11) remains valid even when $N|c_0|$ is small;
+this explains the absence of any condition such as $N\sqrt T\to\infty$.
+$\square$
+
+The close control age differs from $T$ by a vanishing fraction of
+$T$, but by much more than the $T^2$ scale on which the physical
+exponential changes by a fixed factor. Its signal is therefore
+negligible, although its interpolation weight tends to one. The
+remaining control has vanishing weight. This yields total absolute
+contrast weight two while canceling an arbitrarily large fixed
+intercept and drift exactly.
+

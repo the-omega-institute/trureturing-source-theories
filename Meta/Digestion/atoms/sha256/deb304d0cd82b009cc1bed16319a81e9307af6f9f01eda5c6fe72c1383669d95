@@ -1,0 +1,36 @@
+**Corollary 73.2 (Transfer of the full-curve fibre and index criterion).**
+The first $K_B$ complete returns identify the labelled leaf grounds
+on the entire nonnegative orthant if and only if, within each equal-$b$
+group, all subset sums of the known weights $w_i$, including the empty
+sum, are distinct. They determine the grounded flux index on that
+orthant if and only if, within each such group, any two subsets with
+equal total weight have equal cardinality. Under the latter condition
+they determine the number $G$ of positive vertex grounds, the flux
+kernel dimension $G-1$, and the paired heat supertrace $1-G$.
+
+*Proof.* Theorem 73.1 identifies exactly the weighted measures of
+Theorem 69.1. Each atomic mass in $\mu_{b,p}$ is a subset sum of
+the known weights, so distinct subset sums identify the labels carrying
+that rate. If distinct subsets have equal weight, remove their common
+part. The remaining disjoint nonempty subsets can be assigned two
+distinct positive rates and then have their rates exchanged, preserving
+the weighted measure while changing labelled grounds. This gives the
+necessity of the first criterion.
+
+For the second criterion, the mass at zero in each $\mu_{b,p}$
+is the total weight of the ungrounded leaves in that group. The
+equal-cardinality property determines how many leaves it represents.
+The centre has positive ground, so this determines $G>0$. By the
+actual grounded-flux complex of Theorem 54.1 and Corollary 69.3, the
+tree's flux kernel dimension is $G-1$ and its paired heat supertrace
+is $1-G$ at every positive age. Conversely, disjoint equal-weight
+subsets of unequal cardinality can be given rates zero and one and then
+have those rates exchanged. The weighted measures and complete heat
+curves agree, but $G$, the flux kernel dimension and the supertrace
+differ. These are all-time aliases and remain obstructions with every
+return available. $\square$
+
+Thus every full-curve-identifiable quantity transfers to this finite
+return prefix. The index assertion concerns the physical grounded-flux
+complex, rather than the ordinary Betti number of the underlying tree.
+
