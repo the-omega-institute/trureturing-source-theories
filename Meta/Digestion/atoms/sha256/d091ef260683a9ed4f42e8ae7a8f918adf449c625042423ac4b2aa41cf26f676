@@ -1,0 +1,4 @@
+## 46. An unrestricted converse on short physical rows
+
+Use the literal mask of §45.1 for a nonempty simple source graph with $m$ rows. Each oriented source edge has four private horizontal paths $U,P,L,Q$ of lengths $s,s+1,s,s+1$ and the two layers share one physical vertical per source vertex. The corruption budget $t$ counts static coordinate substitutions. Query caps count distinct original coordinates.
+
