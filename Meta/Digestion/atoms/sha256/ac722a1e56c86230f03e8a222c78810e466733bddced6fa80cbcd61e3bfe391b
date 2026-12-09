@@ -1,0 +1,37 @@
+**Theorem 1033.2 (Faithful two-flag violation with a diagonal reference).** Take $q_0=q_1=1/2$, $(a_1,b_1)=(2925,98)/10000$, $(a_2,b_2)=(1-a_1,1-b_1)$, and
+$$
+A_1=\frac1{100000}\begin{pmatrix}220&281\\281&359\end{pmatrix},
+\qquad
+A_2=\frac1{100000}\begin{pmatrix}3109&-12857\\-12857&96312\end{pmatrix}.
+$$
+These faithful density inputs to the actual rational partial-trace experiment satisfy
+$$
+0<\Delta<\frac{16403}{10^6},
+\qquad F(A,Y)<\frac{991451}{10^6},
+\qquad
+2(1-F(A,Y))-\Delta>\frac{695}{10^6}.
+$$
+Consequently $F(A,Y)<e^{-\Delta/2}$ and the weighted phase sum of Proposition 1033.1 is strictly negative.
+
+*Proof.* The source traces sum to one and the determinants of the two integer matrices are $19$ and $134131559$. The four diagonal entries of $B$ are positive and their sum is one. The physical retained reference is $I/2$. Write $(x_i,y_i,z_i)$ for the three independent entries of $A_i$ and $(p,q,z)$ for those of $P$. Cancellation of the common $\log(1/2)$ terms gives
+$$
+\Delta=\sum_i\operatorname{Tr}(A_i\log A_i)-\operatorname{Tr}(P\log P)
+-\sum_i(x_i\log a_i+y_i\log b_i).
+$$
+The two exact fidelity terms are the positive roots of
+$$
+f_i^2=x_i p a_i+y_i q b_i+2 z_i z\sqrt{a_i b_i}
++2\sqrt{\det A_i\,\det P\,a_i b_i}.
+$$
+For the entropy trace of a block with entries $(x,y,z)$ use the two eigenvalues $(x+y\pm\sqrt{(x-y)^2+4z^2})/2$. All square-root bounds can be evaluated using rational bisection or integer square root on a fixed denominator. For logarithms, reduce the argument to $u$ in $[1,2]$ by powers of two. With $w=(u-1)/(u+1)$ use
+$$
+0\le\log u-2\sum_{j=0}^{m-1}\frac{w^{2j+1}}{2j+1}
+\le\frac{2w^{2m+1}}{(2m+1)(1-w^2)}.
+$$
+Use $m=40$ and the same series for $\log 2$. For a nonnegative rational endpoint $a$, take $n=\lfloor\sqrt{\lfloor 2^{160}a\rfloor}\rfloor$ and bound its square root by $n/2^{80}$ and $(n+1)/2^{80}$. Round each interval operation outward on the $2^{-80}$ grid. Use the endpoint minima and maxima for interval products and use the appropriate endpoints for each monotone function. The resulting intervals, rounded outward to denominator $10^{12}$, are
+
+| Quantity | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: |
+| $\Delta$ | $0.016402126213$ | $0.016402126214$ |
+| $F(A,Y)$ | $0.991450249510$ | $0.991450249511$ |
+| $\Delta+2\log F(A,Y)$ | $-0.000770892336$ | $-0.000770892335$ |

@@ -280,3 +280,89 @@ The exponent $1/2$ is optimal, including with faithful references.
 The finite comparison here uses the physical marginal identity before the conditional Schur bound. It covers arbitrary changes of those spectra per site, as well as correlations across sites that obey the stated local condition. The signed interaction term identifies the remaining issue for arbitrary locally correlated states. [One-site spectral-count bound](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#949-nontracial-product-sources-and-the-sharp-spectral-count-coefficient) · [Complex Schur comparison](#1029-complex-schur-comparison-and-entangled-product-decoding)
 
 ## 追加锚（本行以下为增补区）
+## 1033. Ordinary Petz recovery with diagonal flag references
+
+Use natural logarithms and root fidelity $F(A,Y)=\|\sqrt A\sqrt Y\|_1$. Let $A=\bigoplus_i A_i$ be a qubit with classical environment flags and let the faithful reference be $B=\bigoplus_i\operatorname{diag}(q_0a_i,q_1b_i)$, where $(a_i)_i,(b_i)_i$ are positive probability vectors and $q_0+q_1=1$. Write $P=\sum_i A_i$, $z_i=(A_i)_{01}$, $z=P_{01}$, and let $\Delta=D(A\Vert B)-D(P\Vert\operatorname{diag}(q_0,q_1))$. The channel is the partial trace of the flag. The ordinary Petz return is $Y=\bigoplus_i Y_i$ with $Y_i=D_iPD_i$ and $D_i=\operatorname{diag}(\sqrt{a_i},\sqrt{b_i})$. The map is CPTP because $\sum_i D_i^2=I$.
+
+**Proposition 1033.1 (A phase condition for ordinary recovery).** Assume $P>0$ and omit zero $A_i$ in the following sum. Set $f_i=F(A_i,Y_i)$ and $\theta_i=\tfrac12\log(a_i/b_i)$. Then
+$$
+F(A,Y)\ge e^{-\Delta/2}
++\sum_i \frac{1-\phi(\theta_i)}{f_i}\sqrt{a_i b_i}\,\operatorname{Re}(z\overline{z_i}),
+\qquad \phi(x)=\frac{x}{\sinh x},\qquad \phi(0)=1.
+$$
+In particular, a nonnegative weighted sum suffices for the ordinary recovery inequality. Each contribution is nonnegative when the fine-block coherence has nonnegative real inner product with the retained coherence.
+
+*Proof.* Theorem 2.1 of Junge, Renner, Sutter, Wilde and Winter and scalar Jensen give $e^{-\Delta/2}\le\int\beta_0(t)F(A,Y(t))\,dt$ for the actual rotated return at parameter $t/2$. Here $\beta_0(t)=\pi/[2(\cosh(\pi t)+1)]$. Its even Fourier transform is $\phi$ by substituting $u=e^{\pi t}$ and evaluating the resulting beta integral $\int_0^\infty u^{ix/\pi}(1+u)^{-2}\,du$. On each flag the modular phases of $\operatorname{diag}(q_0,q_1)$ cancel and the return coherence is multiplied by $e^{\pm i\theta_i t}$, with a common sign depending on the rotation convention. For positive two-by-two matrices $X,Z$, $F(X,Z)^2=\operatorname{Tr}(XZ)+2\sqrt{\det X\det Z}$ by the trace and determinant of $\sqrt X Z\sqrt X$. Rotation leaves the determinant and diagonal unchanged. Thus the squared block fidelity changes by $2\operatorname{Re}[(e^{\pm i\theta_i t}-1)\sqrt{a_i b_i}\,z\overline{z_i}]$. Faithfulness of $Y_i$ gives $f_i>0$ whenever $A_i\ne0$. Apply the upper square-root tangent at $f_i^2$, integrate using the even Fourier transform, and sum the block fidelities. [Junge–Renner–Sutter–Wilde–Winter, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
+**Theorem 1033.2 (Faithful two-flag violation with a diagonal reference).** Take $q_0=q_1=1/2$, $(a_1,b_1)=(2925,98)/10000$, $(a_2,b_2)=(1-a_1,1-b_1)$, and
+$$
+A_1=\frac1{100000}\begin{pmatrix}220&281\\281&359\end{pmatrix},
+\qquad
+A_2=\frac1{100000}\begin{pmatrix}3109&-12857\\-12857&96312\end{pmatrix}.
+$$
+These faithful density inputs to the actual rational partial-trace experiment satisfy
+$$
+0<\Delta<\frac{16403}{10^6},
+\qquad F(A,Y)<\frac{991451}{10^6},
+\qquad
+2(1-F(A,Y))-\Delta>\frac{695}{10^6}.
+$$
+Consequently $F(A,Y)<e^{-\Delta/2}$ and the weighted phase sum of Proposition 1033.1 is strictly negative.
+
+*Proof.* The source traces sum to one and the determinants of the two integer matrices are $19$ and $134131559$. The four diagonal entries of $B$ are positive and their sum is one. The physical retained reference is $I/2$. Write $(x_i,y_i,z_i)$ for the three independent entries of $A_i$ and $(p,q,z)$ for those of $P$. Cancellation of the common $\log(1/2)$ terms gives
+$$
+\Delta=\sum_i\operatorname{Tr}(A_i\log A_i)-\operatorname{Tr}(P\log P)
+-\sum_i(x_i\log a_i+y_i\log b_i).
+$$
+The two exact fidelity terms are the positive roots of
+$$
+f_i^2=x_i p a_i+y_i q b_i+2 z_i z\sqrt{a_i b_i}
++2\sqrt{\det A_i\,\det P\,a_i b_i}.
+$$
+For the entropy trace of a block with entries $(x,y,z)$ use the two eigenvalues $(x+y\pm\sqrt{(x-y)^2+4z^2})/2$. All square-root bounds can be evaluated using rational bisection or integer square root on a fixed denominator. For logarithms, reduce the argument to $u$ in $[1,2]$ by powers of two. With $w=(u-1)/(u+1)$ use
+$$
+0\le\log u-2\sum_{j=0}^{m-1}\frac{w^{2j+1}}{2j+1}
+\le\frac{2w^{2m+1}}{(2m+1)(1-w^2)}.
+$$
+Use $m=40$ and the same series for $\log 2$. For a nonnegative rational endpoint $a$, take $n=\lfloor\sqrt{\lfloor 2^{160}a\rfloor}\rfloor$ and bound its square root by $n/2^{80}$ and $(n+1)/2^{80}$. Round each interval operation outward on the $2^{-80}$ grid. Use the endpoint minima and maxima for interval products and use the appropriate endpoints for each monotone function. The resulting intervals, rounded outward to denominator $10^{12}$, are
+
+| Quantity | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: |
+| $\Delta$ | $0.016402126213$ | $0.016402126214$ |
+| $F(A,Y)$ | $0.991450249510$ | $0.991450249511$ |
+| $\Delta+2\log F(A,Y)$ | $-0.000770892336$ | $-0.000770892335$ |
+
+The two one-sided bounds give the claimed rational gap. The inequality $1-\Delta/2\le e^{-\Delta/2}$ now yields the exponential violation.
+
+**Corollary 1033.3 (A faithful conditional-mutual-information violation at arbitrarily small loss).** Use the same $A,B$, and add a classical two-valued label $L$. For every $0<\epsilon\le10^{-6}$, take the joint source
+$$
+\Omega_{LRE}=\epsilon |1\rangle\langle1|_L\otimes A+
+(1-\epsilon)|0\rangle\langle0|_L\otimes B_\epsilon,\qquad
+B_\epsilon=\frac{B-\epsilon A}{1-\epsilon}.
+$$
+Here $R$ is the retained qubit and $E$ is the discarded classical flag. This is a faithful three-qubit state, classical on both $L$ and $E$. Its actual ordinary Petz recovery of $E$ from $R$ satisfies
+$$
+2\bigl(1-F(\Omega,(\operatorname{id}_L\otimes\mathcal R_B)(\Omega_{LR}))\bigr)
+> I(L:E\mid R)_\Omega>0 .
+$$
+In particular the ordinary exponential fidelity bound fails along a sequence with conditional mutual information tending to zero and a fixed faithful diagonal reference $B$.
+
+*Proof.* The $RE$ marginal is exactly $B$, whose least eigenvalue is $49/10000$. Since $A\le I$, $B_\epsilon$ is a faithful density matrix in the indicated range. Expanding the relative entropy on the two labels before and after the trace gives
+$$
+I(L:E\mid R)_\Omega=\epsilon\Delta+(1-\epsilon)\Delta_\epsilon,
+$$
+where $\Delta_\epsilon$ is the genuine relative-entropy loss of the pair $(B_\epsilon,B)$. Thus it is positive. Put $Y_\epsilon=\mathcal R_B(\operatorname{Tr}_E B_\epsilon)$. The joint root fidelity is exactly $\epsilon F(A,Y)+(1-\epsilon)F(B_\epsilon,Y_\epsilon)$. Its linear deficit is bounded below by $2\epsilon(1-F(A,Y))$.
+
+For two faithful density matrices $M,B$, scalar Jensen gives $D(M\Vert B)\le\log\operatorname{Tr}(M^2 B^{-1})$. Apply Jensen to $\log(m_i/b_j)$ with weights $m_i|\langle u_i,v_j\rangle|^2$ from the two eigenbases. Using $\log(1+x)\le x$ and expanding the trace at $M=B$, we obtain $D(M\Vert B)\le\operatorname{Tr}((M-B)^2 B^{-1})$. Therefore
+$$
+(1-\epsilon)\Delta_\epsilon
+\le\frac{\epsilon^2}{1-\epsilon}
+  \frac{\operatorname{Tr}((B-A)^2)}{\lambda_{\min}(B)}
+\le\frac{2\epsilon^2}{(1-\epsilon)(49/10000)}
+<\epsilon\,\frac{409}{10^6}.
+$$
+The first inequality also uses nonnegativity of the retained relative entropy. The second uses $\operatorname{Tr}(A^2),\operatorname{Tr}(B^2)\le1$ and $\operatorname{Tr}(AB)\ge0$. The last bound follows by substituting $\epsilon=10^{-6}$ in the increasing coefficient. Compare with the gap $695/10^6$ of Theorem 1033.2. The same estimate gives $I(L:E\mid R)\to0$.
+
+Theorem 983.4 already gives a two-flag violation for a product source with coherent reference blocks. Theorem 1033.2 locates the loss of the phase condition when the full reference is diagonal and the fine source carries opposite phases. The conditional-mutual-information conclusion uses two classical ends and an actual fixed diagonal $RE$ marginal. Bhattacharya's general ordinary recovery counterexample in §3 of the published version uses diagonal pinching with an off-diagonal reference. [Theory §983](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md#983-source-sensitive-finite-recovery-and-a-flagged-obstruction-beyond-the-collapse-window) · [Bhattacharya, arXiv:2309.02074v4](https://arxiv.org/abs/2309.02074v4)
+
+## 追加锚（本行以下为增补区）

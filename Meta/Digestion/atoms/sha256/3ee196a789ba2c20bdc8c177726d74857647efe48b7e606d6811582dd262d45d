@@ -1,0 +1,10 @@
+**Proposition 1033.1 (A phase condition for ordinary recovery).** Assume $P>0$ and omit zero $A_i$ in the following sum. Set $f_i=F(A_i,Y_i)$ and $\theta_i=\tfrac12\log(a_i/b_i)$. Then
+$$
+F(A,Y)\ge e^{-\Delta/2}
++\sum_i \frac{1-\phi(\theta_i)}{f_i}\sqrt{a_i b_i}\,\operatorname{Re}(z\overline{z_i}),
+\qquad \phi(x)=\frac{x}{\sinh x},\qquad \phi(0)=1.
+$$
+In particular, a nonnegative weighted sum suffices for the ordinary recovery inequality. Each contribution is nonnegative when the fine-block coherence has nonnegative real inner product with the retained coherence.
+
+*Proof.* Theorem 2.1 of Junge, Renner, Sutter, Wilde and Winter and scalar Jensen give $e^{-\Delta/2}\le\int\beta_0(t)F(A,Y(t))\,dt$ for the actual rotated return at parameter $t/2$. Here $\beta_0(t)=\pi/[2(\cosh(\pi t)+1)]$. Its even Fourier transform is $\phi$ by substituting $u=e^{\pi t}$ and evaluating the resulting beta integral $\int_0^\infty u^{ix/\pi}(1+u)^{-2}\,du$. On each flag the modular phases of $\operatorname{diag}(q_0,q_1)$ cancel and the return coherence is multiplied by $e^{\pm i\theta_i t}$, with a common sign depending on the rotation convention. For positive two-by-two matrices $X,Z$, $F(X,Z)^2=\operatorname{Tr}(XZ)+2\sqrt{\det X\det Z}$ by the trace and determinant of $\sqrt X Z\sqrt X$. Rotation leaves the determinant and diagonal unchanged. Thus the squared block fidelity changes by $2\operatorname{Re}[(e^{\pm i\theta_i t}-1)\sqrt{a_i b_i}\,z\overline{z_i}]$. Faithfulness of $Y_i$ gives $f_i>0$ whenever $A_i\ne0$. Apply the upper square-root tangent at $f_i^2$, integrate using the even Fourier transform, and sum the block fidelities. [Junge–Renner–Sutter–Wilde–Winter, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
