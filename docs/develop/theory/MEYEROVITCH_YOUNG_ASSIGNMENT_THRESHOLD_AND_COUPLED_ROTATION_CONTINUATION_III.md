@@ -2625,3 +2625,179 @@ Exact computation and $K$-membership for arbitrary primitive
 graph pairs remain open. [Exact rational replay](../q61-sparse-hinge-189/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 190. Injective projective words and finite exact values
+
+For a fixed legal Alice word on a Bob graph with $q\ge2$ states,
+let $M_{ij}$ be the minimum cost of a legal Bob response from $i$
+to $j$, or $+\infty$ if the response does not exist. Assume each
+column has some finite cost. The exact score-row map has
+$F(z)_j=\min_i(z_i+M_{ij})$. Write $\overline z=q^{-1}\sum_i z_i$,
+$H=\{z:\overline z=0\}$, and $\pi z=z-\overline z\mathbf 1$.
+After the macro, the projective row updates by $\pi F$ and the
+scalar mean increases by $\overline{F(\pi z)}$.
+
+**Theorem 190.1 (Rigidity of an injective projective word).**
+On any nonempty connected open subset $U\subset H$, if $\pi F$
+is injective, a single permutation $\tau$ satisfies
+$$
+ F(z)_j=z_{\tau(j)}+M_{\tau(j),j}\qquad(z\in U,\ 1\le j\le q).
+$$
+
+The same formula holds on the closure of $U$ by continuity.
+In particular the mean increment is a constant. Conversely, an
+assignment $\tau$ gives an injective word on $U$ exactly when its
+entries are finite and the inequalities
+$$
+ M_{ij}-M_{\tau(j),j}
+       \ \ge\ \sup_{z\in U}(z_{\tau(j)}-z_i)
+$$
+
+hold for all finite competing entries. For an open polytope with
+vertices in the cost field, this test uses only finite field
+comparisons.
+
+**Proof.** Partition $H$ by the finitely many equality hyperplanes
+of pairs of affine candidates in the same column. On an open cell
+each column has a fixed minimizing predecessor. If some predecessor
+is used more than once, an input index is unused. Change only that
+unused input, and subtract the mean to stay in $H$. In a sufficiently
+small ball within the cell, this nonzero change adds only a common
+scalar to all the outputs, contradicting projective injectivity.
+Thus each cell meeting $U$ uses a permutation. Its projective map
+is an affine Euclidean isometry of $H$.
+
+Consider a common facet between two such cells in $U$. By continuity
+the two affine isometries agree on the facet. Their relative isometry
+fixes the containing hyperplane pointwise. It is either the identity
+or the reflection in that hyperplane. In the reflection case, take
+two distinct reflected points in a small ball on either side of an
+interior point of the facet in $U$. Their projective outputs coincide.
+Thus the two affine isometries agree. This also forces their
+permutations to agree, since a coordinate permutation restricts
+faithfully to $H$.
+
+Any two cell interiors in $U$ can be joined in $U$ by a polygonal path
+that crosses hyperplanes only through facets, crossing one distinct
+hyperplane at a time. To obtain such a path, start with a polygonal
+path in the connected open set and perturb its finitely many vertices
+locally. In dimension one the distinct hyperplanes are ordered
+points. Propagating the previous conclusion along the path gives a
+single assignment on the union of the cell interiors in $U$.
+Continuity supplies the formula throughout $U$ and on its closure.
+The inequalities in the theorem are precisely the condition that
+each selected candidate wins against every competing candidate.
+The supremum over an open polytope is the maximum over the vertices
+of its closure. $\square$
+
+**Theorem 190.2 (Finite quotient for bounded injective macro controllers).**
+Let a finite strongly connected controller with at least one directed
+cycle specify executable Alice words, one of positive actual duration
+$d_e$ for each transition $e:u\to v$. The physical words and any
+intermediate vertices are part of the realization. At each controller
+vertex $u$ let $U_u\subset H$ be nonempty, bounded, connected and open.
+Suppose every projective word map takes $U_u$ into $U_v$ and is
+injective there. From any calibrated projective starting row in
+$U_{u_0}$, at each controller vertex there are at most $q!$ reachable
+projective rows at macro boundaries. The exact free-terminal
+max-min value at each finite horizon can therefore be evaluated using
+a finite state graph with actual durations and physical terminal
+prefixes. Its asymptotic value is
+$$
+ \max_{\text{controller cycles }\gamma}
+      \frac{\sum_{e\in\gamma} c_e}{\sum_{e\in\gamma}d_e},
+ \qquad
+ c_e=\frac1q\sum_{j=1}^q M^e_{\tau_e(j),j}.
+$$
+
+Here $\tau_e$ is the permutation in Theorem 190.1 and $M^e$ is the
+actual fixed-endpoint cost matrix of the executable word. If all
+physical costs are in $\mathbb Q(\sqrt2)$, so is the value.
+For primitive Bob graphs the same asymptotic value holds at every
+prescribed Bob start, and at every prescribed Alice start in an
+expanded macro controller with disjoint internal path vertices. For
+polytope domains with vertices in $\mathbb Q(\sqrt2)$, the witness
+hypotheses and the exact closed threshold admit finite field tests.
+
+**Proof.** Write the projective map of each transition as an affine
+isometry with permutation linear part. It satisfies the raw score
+identity of Theorem 190.1, so the scalar mean increment is $c_e$.
+A closed controller walk acts on its starting domain by another
+affine isometry with permutation linear part. Some positive power has
+identity linear part. This power is a translation that sends the
+bounded domain into itself, and iteration forces its translation
+vector to vanish. Hence each closed-walk map has finite order as a
+global affine isometry. Its inverse is a nonnegative power of the
+same map and is realized by a repeated closed walk at that vertex.
+
+For two controller paths from $u_0$ to $v$ with the same permutation
+linear part, append one fixed return path from $v$ to $u_0$ to both.
+The two resulting closed walks have the same linear part. Compose
+one map with the inverse of the other. The result is a translation
+realized by a closed walk and so it is the identity. Cancelling the
+fixed return path gives equality of the original projective maps.
+There are at most $q!$ permutations, which proves the finite bound
+and gives the phase component of the exact finite-horizon evaluator.
+At intermediate word vertices one uses the fixed legal prefix
+matrix, and at the terminal vertex one takes the minimum of the
+actual score row. The mean update and the phase uniquely determine
+that quantity.
+
+For the limit, the phase correction to the mean is uniformly bounded
+at all macro boundaries and at each of the finitely many terminal
+prefixes. Cycle extraction bounds the mean gain of any path by the
+maximum cycle ratio times its actual duration plus a bounded
+remainder. A fixed path to a maximizing cycle and arbitrary
+repetitions, followed by a physical prefix of that cycle, attain the
+ratio along every large physical horizon. This uses the original
+free end. If a finite score row starts outside the calibrated domain,
+compare it to a calibrated finite row at the same controller
+vertex. The min-plus recurrence is sup-norm nonexpansive, so this
+changes every word's payoff by at most the initial sup-norm
+difference. For a prescribed Bob vertex and primitive Bob graph,
+a fixed number of physical steps suffices to reach every Bob
+endpoint, uniformly over Alice words because Bob's support is
+fixed. The prescribed and free rows at that time have a common
+finite bound depending only on this length and the physical costs.
+Nonexpansiveness gives the same asymptotic value. An internal
+Alice start adds an initial path fragment of bounded length.
+
+For polytopes, solve the assignment inequalities of Theorem 190.1
+and check each affine image vertex of the input closure against
+the target's closed inequalities. An isometry takes the open input
+to an open subset of the target closure, hence inside the target
+interior. Thus these closed comparisons establish the required open
+inclusions. Each fixed-endpoint word matrix is a finite min-plus
+product on the actual Bob graph. The cycle ratio is a maximum of
+finitely many simple-cycle ratios and can be evaluated using exact
+field operations, including equality at the threshold. $\square$
+
+**Proposition 190.3 (The phase count is attained by primitive graphs).**
+For every $q\ge2$ there are primitive Alice and Bob graphs with
+rational physical costs satisfying Theorem 190.2 for which the free
+initial score row reaches exactly $q!$ projective rows at one vertex.
+
+**Proof.** Let Bob have all ordered edges including loops. Choose
+$a\in H\cap\mathbb Q^q$ with distinct entries and
+$\max a_i-\min a_i<1$. Use a one-vertex Alice graph with a letter
+for each adjacent transposition $\tau$. Set the cost of the
+selected Bob edge $\tau(j)\to j$ to $a_j-a_{\tau(j)}$ and the
+cost of every other edge to four. On
+$U=\{z\in H:\max_i(z_i-a_i)-\min_i(z_i-a_i)<1\}$ the selected
+candidate always wins. Indeed the spread of $z$ is less than two
+and the selected cost is less than one, so its sum is strictly
+less than any competing sum. The row map is
+$z\mapsto a+\tau(z-a)$, which permutes the centered offsets and
+preserves $U$. The zero row lies in $U$ and reaches precisely
+the distinct vectors $a-\tau a$ for all permutations, since the
+adjacent transpositions generate them. Both graphs are primitive,
+and every move uses the stated physical edge. $\square$
+
+The fixed-word condition in Theorem 189.2 is the identity-permutation,
+zero-projective-displacement case on its square. Theorem 190.2
+allows varying displacements and permuted coordinates along
+different macro transitions. General Q6.1 includes words with
+noninjective projective regions and controllers without bounded
+invariant domains. [Original offline game, arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1)
+
+## 追加锚（本行以下为增补区）
