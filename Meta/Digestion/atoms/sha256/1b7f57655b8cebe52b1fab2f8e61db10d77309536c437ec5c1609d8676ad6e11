@@ -1,0 +1,9 @@
+## 1084. Sharp relative ordinary Petz bound at a moving source pole
+
+Use the physical experiment of Theorems 1076.1 and 1082.1. The qubit source is $A=\left(\begin{smallmatrix}p&c\\\bar c&1-p\end{smallmatrix}\right)$, and
+$$
+ B=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},
+ \quad S=1+\beta^2+\varepsilon^2,\quad g=2\varepsilon/S .
+$$
+The real phase mean is $m\in[0,1)$, $s=1-m^2$, and all phase laws use unit-circle phases. Write $\Delta=D(A\Vert B)-D(\Phi_m A\Vert\Phi_m B)$ and $e_C=\mathbb E\|A-K_z\Phi_m(A)K_z^*\|_1$ for the actual quantities. Use unhalved trace norm.
+
