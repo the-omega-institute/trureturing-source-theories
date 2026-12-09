@@ -1,0 +1,4 @@
+## 102. Simultaneous interpolation of the original witness layers
+
+Use the physical stationary blocks, actual endpoint sectors, original independent frame priors, and when present the genuine parity sectors of §101. Keep $N$, $E$, $p=p_\times$, $\kappa=\kappa_{\rm plane}(h)$, $c_\times$, and $r_T$ as there. In each sector the eigenvalues $\lambda_a,\mu_b$ and overlaps $Y_{ab}$ are those of the actual pair. Set $C=c_\times^{-2B}e^{-ET}$.
+

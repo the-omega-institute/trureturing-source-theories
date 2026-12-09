@@ -1,0 +1,37 @@
+**Theorem 102.2 (Strict gain from the two physical witness geometries).** Retain the two original plane types of Lemma 100.2. Their geometry pairs are $(S_1,V_1)=(11/5,20/3)$ and $(S_2,V_2)=(3,12)$. With $r=1/75$, $L=77/75$, $m=8/25$, and $C_\delta=1/3+r^2(1+\delta)^2/(6L^2)$, put
+
+$$
+\begin{aligned}
+\beta_i&=\frac{S_iV_i(C_h-C_0)^2}
+ {((1-C_0)^2S_i+C_0^2V_i)((1-C_h)^2S_i+C_h^2V_i)},\qquad
+k_i=\sqrt{1-\beta_i},\\
+p_1&=c_\times L^4(90/133)m^3,\qquad p_2=c_\times L^4(2/15)m^2,\qquad
+p_0=1-p_1-p_2,\qquad f(t)=p_0+p_1k_1^t+p_2k_2^t .
+\end{aligned}
+$$
+
+Here $p_1+p_2=p_\times$ and $0<k_2<k_1=\kappa<1$ for every fixed $0<h\le1$. The estimates (102.1) and (102.2) hold with their moment factors replaced respectively by $f(1)^N$ and $f(1/t-1)^{2Nt}$. At fixed contrast on $B=o(T)$ supplies, the energy exponent improvement above $E/2$ is at least $-\log f(1)/7$, subject to the same cap $E$.
+
+If the unpinched pair obeys the accepted remainder bound $F(q)\le A_Tq+A_Te^{-cT}$ on $[e^{-ET},1]$ with $A_T=e^{-ET+o(T)}$, then the capped energy rate is at least $\min\{E,E/2+\Gamma_{2,h}(c)\}$, where
+
+$$
+\Gamma_{2,h}(c)=\frac17\max_{0\le\eta\le1}
+ \left[\eta(7c/2)-(1-\eta)\log f\!\left(\frac1{1-\eta}\right)\right].
+\tag{102.5}
+$$
+
+The term at $\eta=1$ is defined by its limit. This strictly improves the corresponding capped rate of §101 whenever that rate is below $E$.
+
+*Proof.* Separate the physical informative transfer of Lemma 100.2 into two transfers $I_1,I_2$ and the same complementary transfer $U$. The proof of that lemma gives untransformed column lower masses $L^4(90/133)m^3$ and $L^4(2/15)m^2$. The first uses two three-edge backbones for each of three terminal vertices, with $1/(S_1+V_1)=15/133$. The second uses the two unequal final vertices with three padding choices and the loop bound $H_{vv}\ge1/3$, with $1/(S_2+V_2)=1/15$. All transfers are nonnegative in the same actual endpoint and parity cells. The Perron transform of §100 gives transformed column masses at least $p_i$ in $I_i$, so the joint attenuated moment per column is bounded by $p_0+p_1\xi_1+p_2\xi_2$ for $0\le\xi_i\le1$.
+
+Refine the witness projection to layers indexed by the counts $j_1,j_2$ of the two types. The original angle of each projected span is bounded by $k_1^{j_1}k_2^{j_2}$ from its physical tensor factors. The proof of Theorem 102.1 applies with these layer weights and the two-variable moment at $\xi_i=k_i^t$. For the strict ordering, set $x_i=S_i/V_i$, so $x_1=33/100$ and $x_2=1/4$. Apart from the common squared difference, the deficit is $x/[(Ax+B)(Cx+D)]$, with $A=(1-C_0)^2$, $B=C_0^2$, $C=(1-C_h)^2$, $D=C_h^2$. The value at $x_2$ minus that at $x_1$ has sign $(x_1-x_2)(AC x_1 x_2-BD)$. Since $C_\delta<167/500$ and $(167/333)^4<33/400=x_1x_2$, it is positive.
+
+For the remainder estimate put $\alpha_i=-\log k_i$, $z_j=(\alpha_1 j_1+\alpha_2 j_2)/N$ and $\mathcal I(z)=\sup_{s\ge0}[-sz-\log f(s)]$. The two-variable moment gives weighted squared cross-source norm at most $C e^{-2N\mathcal I(z_j)}$ on the $(j_1,j_2)$ layer, by Markov's inequality on nonnegative original amplitudes before squaring and integrating the priors. For the floor norm the other bound on the squared layer norm is $(r_T/4)e^{-2Nz_j}q^2$ by the angle estimate. The triangle inequality followed by Cauchy–Schwarz bounds the original $F(q)$ by a sum of these minima times the layer count $(N+1)(N+2)/2$. Combining this envelope with the accepted remainder as in Theorem 101.2 bounds the remainder term in the floor integral by a sum of layer minima with the additional cap $A_Te^{-cT}$. Integrating each by $\int_0^\infty\min(U,Vq^2)dq/q^2=2\sqrt{UV}$ yields the improvement
+$\frac17\inf_{z\ge0}[z+\max(7c/2,\mathcal I(z))]$. The pieces outside $[e^{-ET},1]$ have exponent at least $E$ by the original rank and source bounds. The number of layers has subexponential growth.
+
+For $\alpha_0=0$, elementary exponential tilting gives $\mathcal I(z)=\min_{v:\,\alpha\cdot v\le z}D(v\Vert p)$ on the three-point probability simplex. For $z$ below the mean use $v_i\propto p_i e^{-s\alpha_i}$, and at or above the mean use $v=p$. The zero endpoint follows as $s\to\infty$. Thus the infimum is the minimum of $\alpha\cdot v+\max(7c/2,D(v\Vert p))$. Express the maximum as $\max_{0\le\eta\le1}[\eta(7c/2)+(1-\eta)D(v\Vert p)]$. Convex minimax followed by Gibbs minimization gives (102.5).
+
+The old expression of §101 has the same dual formula with $f_{\rm old}(t)=p_0+(p_1+p_2)k_1^t$. For every $t>0$, $f(t)<f_{\rm old}(t)$. When the old capped rate is below $E$, $7c/2<7E/2<p_\times<-\log p_0$ using the estimates of §100. The old primal minimum strictly exceeds $7c/2$, since a positive score adds a positive term and score zero has entropy cost $-\log p_0$. Hence its maximizing $\eta$ is below one. Evaluate the new formula at that same $\eta$ for a strict improvement. The Haar minimax and genuine parity transfers of §101 apply to the original energies here. $\square$
+
+At unit contrast the rational cosine deficits are $\beta_1=7891499/223466851793111$ and $\beta_2=35153041/976590160348405$. The improvement in the basic moment gain is at least $p_2(\beta_2-\beta_1)/14>0$. The full small-$s$ rate remains open.
+
