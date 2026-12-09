@@ -918,3 +918,75 @@ bounds $1-H(p)$ between half and all of $\sum_{r=0}^k(a_r-a_{r-1})^2$, using $1\
 The bounds compare the true entropy loss in the fast reference-collapse sector. The weighted programs need only the actual phase measurement and a $k$-dimensional environment output. [Exact coefficient replay](../petz-weighted-clock-1091/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 1092. An adaptive qubit program for arbitrary phase support
+
+In the actual experiment of Theorem 1089.1 let $A$ be an arbitrary qubit density and $B=(1-\lambda)|h\rangle\langle h|+\lambda|l\rangle\langle l|$ with $0<\lambda\le1/2$. Let $\mu=\sum_j w_jz_j$, $m=|\mu|$, and $b=\langle l|A|l\rangle$. The environment may be coherent in the phase basis, and its rank and finite phase support are arbitrary.
+
+**Theorem 1092.1 (Finite two-dimensional entropy comparison).** There is an actual environment-only CPTP compression to a qubit, preserving both retained marginals $P,Q$, for which the encoded source and reference admit a single binary test with event probabilities $bH,\lambda H$, respectively. The construction has
+
+$$
+H\ge\frac1{1+\sqrt{1-m^2}}.
+$$
+
+With $d_{\rm bin}$ the binary relative entropy, the actual compressed loss satisfies
+
+$$
+0\le\Delta-\Delta'\le D(A\Vert B)-d_{\rm bin}(bH\Vert\lambda H).
+\tag{1092.1}
+$$
+
+*Proof.* Choose $z_0=\mu/|\mu|$ when $\mu\ne0$ and an arbitrary unit phase otherwise. Put $(h_0,l_0)=(V_{z_0}h,V_{z_0}l)$, where $V_z=\operatorname{diag}(1,z)$. Define $a_j=\langle h_0,V_{z_j}h\rangle$ and $f_j=\langle l_0,V_{z_j}h\rangle$. Directly,
+
+$$
+\eta=\sum_jw_j|f_j|^2
+=2|\langle0,h\rangle|^2|\langle1,h\rangle|^2(1-m)\le(1-m)/2 .
+$$
+
+If $\eta=0$, all occupied rotated high eigendirections coincide. Discard the environment and test its retained orthogonal eigendirection for $H=1$. Otherwise put $t=\sqrt{(1-\eta)/\eta}$ and measure the actual environment in its phase projections. On result $j$ prepare
+
+$$
+v_j=\frac{a_j|0\rangle+\sqrt t f_j|1\rangle}{\sqrt{|a_j|^2+t|f_j|^2}} .
+$$
+
+The map is CPTP and acts only on the environment. This yields the actual joint mixture of $V_{z_j}A V_{z_j}^\ast$ or $V_{z_j}B V_{z_j}^\ast$ with the program $v_j$, as in the phase-measurement calculation of Theorem 1089.1. The rank-one test vector is
+
+$$
+N=\frac{\sqrt t\,|l_0,0\rangle-|h_0,1\rangle}{\sqrt{1+t}} .
+$$
+
+Its row functional applied with the program $v_j$ annihilates $V_{z_j}h$ by cancellation of $a_j f_j$. The modulus squared of its value on $V_{z_j}l$ is $t/[(1+t)(|a_j|^2+t|f_j|^2)]$, using the unit modulus determinant of the two-dimensional change of orthonormal basis. Thus its two probabilities are $bH,\lambda H$ with
+
+$$
+H=\frac{t}{1+t}\sum_j\frac{w_j}{|a_j|^2+t|f_j|^2}
+\ \ge\ \frac{t}{(1+t)(1-\eta+t\eta)}
+=\frac1{1+2\sqrt{\eta(1-\eta)}} .
+$$
+
+The inequality is Jensen's. The estimate on $\eta$ gives the asserted bound. The original joint divergence equals $D(A\Vert B)$. Data processing under compression and then under this test gives (1092.1) after cancellation of the common retained divergence. $\square$
+
+**Corollary 1092.2 (Arbitrary-support compression in the logarithmically dominated regime).** Along any family of the preceding experiments, let $L=\log(1/\lambda)$ and assume
+
+$$
+m\to1,\qquad \lambda\to0,\qquad bL\to\infty,\qquad
+D(P\Vert Q)=o(bL).
+$$
+
+Then this same-input adaptive qubit compression has $\Delta'/\Delta\to1$, with the bound independent of the number of phases and of the environmental rank. In particular take $B=(I+(1-2\lambda)X)/2$, $b$ bounded below, and $L/[1+\log(1/(1-m^2))]\to\infty$ with $m<1$.
+
+*Proof.* The entropy identity gives $D(A\Vert B)=bL+O(1)$ uniformly in $A$. Also $d_{\rm bin}(bH\Vert\lambda H)\ge bHL-\log2$. By (1092.1),
+
+$$
+\frac{\Delta-\Delta'}{\Delta}
+\le\frac{(1-H)bL+\log2+\log(1/(1-\lambda))}{\Delta}.
+$$
+
+The assumed scales give $\Delta\sim bL$ and the bound on $H$ gives $H\to1$. For the transverse reference the determinant formula in Theorem 1091.1 gives $D(P\Vert Q)\le\log(1/\lambda_{\min}(Q))=O(1+\log(1/(1-m^2)))$ as $\lambda\downarrow0$. This proves the stated case. In the equal-weight coalescing example of Theorem 1091.1 with $A=I/2$ and $\lambda=e^{-1/\theta^2}$, the fixed-width classical optimum is $(k-1)/n$, while the adaptive qubit attains fraction one in the limit. $\square$
+
+**Corollary 1092.3 (A binary local measurement attains the leading Stein exponent).** In the regime of Corollary 1092.2, repeat the same rank-one test independently on the encoded copies. For each fixed member of the family, its optimal classical test at any fixed type-I error in $(0,1)$ has per-copy Stein exponent $d_{m bin}(bH\Vert\lambda H)$. The ratio to the original optimal collective Stein exponent tends to one along the family.
+
+*Proof.* Apply the classical Stein lemma to the actual Bernoulli outcomes. The quantum Stein lemma gives the original collective exponent $D(ho\Vert\sigma)=D(A\Vert B)$. The binary divergence is at most this value by data processing and at least $bHL-\log 2$. The ratio tends to one since $H	o1$ and $bL	o\infty$. The many-copy limit is taken at each fixed experiment before comparing the exponents along the family. $\square$
+
+The loss and testing claims use the source–reference experiment. Uniform compression in the strict ordinary Petz score-excess class remains open.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,42 @@
+**Theorem 1092.1 (Finite two-dimensional entropy comparison).** There is an actual environment-only CPTP compression to a qubit, preserving both retained marginals $P,Q$, for which the encoded source and reference admit a single binary test with event probabilities $bH,\lambda H$, respectively. The construction has
+
+$$
+H\ge\frac1{1+\sqrt{1-m^2}}.
+$$
+
+With $d_{\rm bin}$ the binary relative entropy, the actual compressed loss satisfies
+
+$$
+0\le\Delta-\Delta'\le D(A\Vert B)-d_{\rm bin}(bH\Vert\lambda H).
+\tag{1092.1}
+$$
+
+*Proof.* Choose $z_0=\mu/|\mu|$ when $\mu\ne0$ and an arbitrary unit phase otherwise. Put $(h_0,l_0)=(V_{z_0}h,V_{z_0}l)$, where $V_z=\operatorname{diag}(1,z)$. Define $a_j=\langle h_0,V_{z_j}h\rangle$ and $f_j=\langle l_0,V_{z_j}h\rangle$. Directly,
+
+$$
+\eta=\sum_jw_j|f_j|^2
+=2|\langle0,h\rangle|^2|\langle1,h\rangle|^2(1-m)\le(1-m)/2 .
+$$
+
+If $\eta=0$, all occupied rotated high eigendirections coincide. Discard the environment and test its retained orthogonal eigendirection for $H=1$. Otherwise put $t=\sqrt{(1-\eta)/\eta}$ and measure the actual environment in its phase projections. On result $j$ prepare
+
+$$
+v_j=\frac{a_j|0\rangle+\sqrt t f_j|1\rangle}{\sqrt{|a_j|^2+t|f_j|^2}} .
+$$
+
+The map is CPTP and acts only on the environment. This yields the actual joint mixture of $V_{z_j}A V_{z_j}^\ast$ or $V_{z_j}B V_{z_j}^\ast$ with the program $v_j$, as in the phase-measurement calculation of Theorem 1089.1. The rank-one test vector is
+
+$$
+N=\frac{\sqrt t\,|l_0,0\rangle-|h_0,1\rangle}{\sqrt{1+t}} .
+$$
+
+Its row functional applied with the program $v_j$ annihilates $V_{z_j}h$ by cancellation of $a_j f_j$. The modulus squared of its value on $V_{z_j}l$ is $t/[(1+t)(|a_j|^2+t|f_j|^2)]$, using the unit modulus determinant of the two-dimensional change of orthonormal basis. Thus its two probabilities are $bH,\lambda H$ with
+
+$$
+H=\frac{t}{1+t}\sum_j\frac{w_j}{|a_j|^2+t|f_j|^2}
+\ \ge\ \frac{t}{(1+t)(1-\eta+t\eta)}
+=\frac1{1+2\sqrt{\eta(1-\eta)}} .
+$$
+
+The inequality is Jensen's. The estimate on $\eta$ gives the asserted bound. The original joint divergence equals $D(A\Vert B)$. Data processing under compression and then under this test gives (1092.1) after cancellation of the common retained divergence. $\square$
+

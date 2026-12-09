@@ -1,0 +1,6 @@
+**Corollary 1092.3 (A binary local measurement attains the leading Stein exponent).** In the regime of Corollary 1092.2, repeat the same rank-one test independently on the encoded copies. For each fixed member of the family, its optimal classical test at any fixed type-I error in $(0,1)$ has per-copy Stein exponent $d_{m bin}(bH\Vert\lambda H)$. The ratio to the original optimal collective Stein exponent tends to one along the family.
+
+*Proof.* Apply the classical Stein lemma to the actual Bernoulli outcomes. The quantum Stein lemma gives the original collective exponent $D(ho\Vert\sigma)=D(A\Vert B)$. The binary divergence is at most this value by data processing and at least $bHL-\log 2$. The ratio tends to one since $H	o1$ and $bL	o\infty$. The many-copy limit is taken at each fixed experiment before comparing the exponents along the family. $\square$
+
+The loss and testing claims use the source–reference experiment. Uniform compression in the strict ordinary Petz score-excess class remains open.
+
