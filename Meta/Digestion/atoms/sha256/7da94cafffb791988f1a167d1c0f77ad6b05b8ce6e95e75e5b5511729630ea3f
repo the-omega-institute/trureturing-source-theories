@@ -1,0 +1,4 @@
+## 1019. Countable block witnesses and finite selector erasure
+
+Keep the notation of §1018, allowing the environment to be a countable direct sum of finite-dimensional blocks. The retained space is finite dimensional, and the normal source and reference have finite joint relative entropy. Write $l=\operatorname{rank}(P)^2+\operatorname{rank}(Q)^2$. The ordinary return $Y$ is defined by the supported reference root and the actual retained marginal as in §1018.
+

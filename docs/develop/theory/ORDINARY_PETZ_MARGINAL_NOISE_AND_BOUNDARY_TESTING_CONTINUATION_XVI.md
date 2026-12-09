@@ -4352,3 +4352,57 @@ ho_0-Y\|_1>\sqrt{(6+\eta/2)(\Delta-\chi)}$. A positive pinched residual rules ou
 Theorem 1018.1 extends the finite selection in §996 to correlated conditional sources and to simultaneous preservation of two distinct retained marginals. The bound on the selected branch concerns the existence of a smaller physical witness. A deterministic bounded-dimension CPTP map on the original data must also account for the selector in assertion 2. The exact carrier-width and total-dimension distinctions in §§528–533 apply to that question.
 
 ## 追加锚（本行以下为增补区）
+
+## 1019. Countable block witnesses and finite selector erasure
+
+Keep the notation of §1018, allowing the environment to be a countable direct sum of finite-dimensional blocks. The retained space is finite dimensional, and the normal source and reference have finite joint relative entropy. Write $l=\operatorname{rank}(P)^2+\operatorname{rank}(Q)^2$. The ordinary return $Y$ is defined by the supported reference root and the actual retained marginal as in §1018.
+
+**Theorem 1019.1 (Countable exact refinement).** Every assertion of Theorem 1018.1 holds with a countable common selector. Each conditional experiment uses at most $l$ original blocks, at most $l+1$ if the loss is prescribed, and at most $l+2m$ when matching the loss and the prior knots of that theorem.
+
+*Proof.* Set $\beta_j=\operatorname{Tr}B_j>0$ after deleting zero reference blocks, and use the moment vector $x_j=(P_j,Q_j)/\beta_j$, with any specified scalar moments of §1018 appended in the same normalization. These have finite absolute expectation under $\beta$. For the entropy coordinate, put $\alpha_j=\operatorname{Tr}A_j$. Its unnormalized block contribution is
+$$
+ b_j=\alpha_j D(A_j/\alpha_j\Vert B_j/\beta_j)+\alpha_j\log(\alpha_j/\beta_j)
+$$
+when $\alpha_j>0$, and zero otherwise. The negative part is bounded by $\beta_j/\mathrm e$ by $s\log s\ge-1/\mathrm e$. Finite joint relative entropy and the direct-sum entropy formula therefore give absolute summability.
+
+For a countably supported probability with finite moment expectation in a real affine space, the mean lies in the closed convex hull of its positively weighted points by separation. It lies in the relative interior of that hull. Any supporting hyperplane through the mean within the affine hull would give a nonnegative affine functional of expectation zero, placing every positively weighted point in that hyperplane. This contradicts the affine hull of the support. The relative interior of a convex set agrees with that of its closure, so Carathéodory's theorem gives a distribution with that mean on at most one more point than the affine dimension. Since the trace of the $Q$ coordinate is constantly one, the count is at most $l$ plus the number of scalar moments.
+
+To get a decomposition rather than just one matching mean, apply the preceding assertion to the current nonzero residual mass after normalization. A finite matching distribution can be scaled to a positive subprobability dominated coordinatewise by that residual. Let $s$ be the supremum of such masses with the stated support bound, and remove one of mass at least $s/2$. Each removal preserves the mean of the normalized residual. If a positive residual persisted in the limit, dominated convergence for the integrable moments would give it the same mean. That residual would then dominate one positive finite subprobability of the specified form. It was feasible at every earlier stage, forcing every removal to have mass at least half its positive mass. This contradicts the finite initial total mass. The removals therefore sum to $\beta$.
+
+Write the resulting mixture as $\beta_j=\sum_v p_v\gamma_j^{(v)}$ and set $w_j^{(v)}=\gamma_j^{(v)}/\beta_j$. The conditional pairs and their returns have the same homogeneous formulas as in §1018. The losses and contrasts average to the original values. In the score reduction, positive-loss branches suffice since a zero-loss branch is finite dimensional and obeys Petz equality. If all positive-loss branches had score strictly less than the original positive score, summing $e_v<e\sqrt{\Delta_v/\Delta}$ and applying Cauchy–Schwarz would contradict $\sum_v p_v e_v=e$. The zero-contrast case follows by nonnegativity. The fixed-loss and prior arguments use the same scalar moments as §1018. The selector channels have the same block inclusion and merging Kraus operators. Their adjoint products sum strongly to the identity, giving normal CPTP maps on the trace class. They transport the source, reference and recomputed return exactly. $\square$
+
+**Theorem 1019.2 (Finite output with exact discarded contrast).** Use any selector decomposition from §1018 or Theorem 1019.1. Let $V_0$ be a finite set of kept selectors, $t=\sum_{v\notin V_0}p_v$, and set
+$$
+ e_{\rm tail}=\sum_{v\notin V_0}p_v e_v,\qquad
+ \Delta_{\rm tail}=\sum_{v\notin V_0}p_v\Delta_v.
+$$
+Copy the kept selector blocks and erase all other selectors to one environment flag. The resulting environmental CPTP map $M$ has output dimension at most $1+\sum_{v\in V_0}\sum_{j:w_j^{(v)}>0}\dim\mathcal H_j$. With actual recomputation its loss and contrast are
+$$
+ \Delta_M=\Delta-\Delta_{\rm tail},\qquad e_M=e-e_{\rm tail}.
+\tag{1019.1}
+$$
+Its ordinary reference Petz decoder $D_M$ returns $Y$ exactly and satisfies
+$$
+ \|\rho-D_M(M\rho)\|_1=e_{\rm tail},\qquad
+ \|MY-Y_M\|_1\le e_{\rm tail}.
+\tag{1019.2}
+$$
+At any copy number $N$ the resulting two simulations of the binary experiments have maximum label error at most
+$$
+ \min\{Ne_{\rm tail},\,2[1-(1-t)^N]\}
+\tag{1019.3}
+$$
+in full trace norm. Fix $\eta>0$. Then $e_{\rm tail}\le a\sqrt{\Delta}$ with $a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ preserves a strict score above $6+\eta$ at level $6+\eta/2$. The stronger $e_{\rm tail}=o(\Delta)$ suffices for convergence of both experiment errors along bounded $N\Delta$. If the possible conditional scores are bounded by $C$, then $e_{\rm tail}^2\le Ct\Delta_{\rm tail}$.
+
+*Proof.* Put $s_j=\sum_{v\in V_0}p_vw_j^{(v)}$. The selector channel has kept weights $p_vw_j^{(v)}$ and failure effect $(1-s_j)I$ on block $j$. Each normalized branch has actual marginals $P,Q$. The failure source and reference are therefore $tP,tQ$, and the actual failure return is $tP$. This block contributes zero to the contrast and contributes $tD(P\Vert Q)$ to the joint relative entropy. The kept blocks have exact homogeneity, proving (1019.1).
+
+On each supported kept block the reference-root factors and the copy Kraus factor give exactly the merging inclusion in $D_M$. For a failure input $X$ supported on $Q$, the decoded block $j$ is
+$$
+ \frac{1-s_j}{t}\sqrt{B_j}
+      \bigl(Q^{-1/2}XQ^{-1/2}\otimes I_j\bigr)\sqrt{B_j}.
+$$
+Omit this branch if $t=0$. The sum of the failure reference marginals is $tQ$, so the displayed formula preserves the trace on that support. Together with the kept inclusions and a reset from the orthogonal compressed reference kernel, it gives the completed ordinary reference decoder. In particular $tP$ decodes to $\bigoplus_j(1-s_j)Y_j$. Hence $D_M(Y_M)=Y$, while the decoded source has blocks $s_j A_j+(1-s_j)Y_j$. The latter identity gives the exact first error in (1019.2). For the second, the only possible difference is in the failure flag and equals the retained partial trace of $\bigoplus_j(1-s_j)(Y_j-A_j)$. Trace-norm contraction proves the bound.
+
+For (1019.3), telescoping bounds the tensor error by $N$ times the one-copy error. Also each relevant pair of compared states contains the same positive kept contribution of mass $1-t$ and each failure contribution has trace $t$. Their tensor powers contain the same positive all-kept contribution of mass $(1-t)^N$, which gives the other bound. For strict-score transfer use $e_M=e-e_{\rm tail}>\sqrt{6+\eta/2}\sqrt\Delta$ and $\Delta_M\le\Delta$. The finite output and residual positivity rule out $\Delta_M=0$ by equality in relative-entropy data processing. Finally Cauchy–Schwarz on the discarded weights gives $e_{\rm tail}^2\le t\sum_{v\notin V_0}p_v e_v^2\le Ct\Delta_{\rm tail}$. $\square$
+
+## 追加锚（本行以下为增补区）
