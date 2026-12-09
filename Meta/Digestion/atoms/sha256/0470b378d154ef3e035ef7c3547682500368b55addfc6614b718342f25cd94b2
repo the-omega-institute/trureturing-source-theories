@@ -1,0 +1,88 @@
+### 181.4. A self-contained exact certificate at $W=2$
+
+Set $\eta=1/10$. Enlarge each input guard by $[-\eta,\eta]$, and on it consider the uncut affine reflection $y'=-y+k_s$. This is an auxiliary test; the physical matrices and their losses remain unchanged. Let $J_n$ be the set of real initial states admitting $n$ consecutive enlarged-affine steps. Then, with all intervals closed,
+
+$$
+J_1=\bigcup_s(I_s+[-\eta,\eta]),\qquad
+J_{n+1}=\bigcup_s\left((I_s+[-\eta,\eta])\cap(k_s-J_n)\right).
+\tag{181.16}
+$$
+
+This recursion is exact, by conditioning on the first letter. Interval reflection, intersection and union suffice. Its last nonempty set and its next set are
+
+$$
+J_{32}=\left[-\frac{21}{10}+2q,-\frac{49}{10}+4q\right],
+\qquad J_{33}=\varnothing.
+\tag{181.17}
+$$
+
+Here is a compact self-contained replay of the whole certificate. A pair $(a,b)$ represents $(a+b\sqrt2)/10$; all stored coefficients are integers. The comparison uses only integer signs and squares. In its opposite-sign case, $a^2-2b^2$ is nonzero unless $a=b=0$, already handled. No floating-point approximation or external algebra package is used.
+
+```python
+from functools import cmp_to_key
+
+def sub(x, y):
+    return (x[0]-y[0], x[1]-y[1])
+
+def sign(x):
+    a, b = x
+    if not a:
+        return (b > 0)-(b < 0)
+    if not b or a*b > 0:
+        return (a > 0)-(a < 0)
+    d = a*a-2*b*b
+    return ((a > 0)-(a < 0))*((d > 0)-(d < 0))
+
+def cmp(x, y):
+    return sign(sub(x, y))
+
+key = cmp_to_key(cmp)
+
+def merge(intervals):
+    out = []
+    for l, u in sorted(intervals, key=lambda z: key(z[0])):
+        if cmp(l, u) > 0:
+            continue
+        if out and cmp(l, out[-1][1]) <= 0:
+            out[-1] = (out[-1][0], max(out[-1][1], u, key=key))
+        else:
+            out.append((l, u))
+    return out
+
+# Enlarged lower endpoint, enlarged upper endpoint, reflection offset k_s.
+G = [((-1, 0), (21, 0), (-40, 0)),
+     ((-41, -10), (-39, 0), (-30, 0)),
+     ((-61, 0), (-39, -10), (-40, -10))]
+J = merge((l, u) for l, u, k in G)
+counts = [len(J)]
+for n in range(2, 34):
+    J = merge((max(l, sub(k, b), key=key),
+               min(u, sub(k, a), key=key))
+              for l, u, k in G for a, b in J)
+    counts.append(len(J))
+    if n == 32:
+        assert J == [((-21, 20), (-49, 40))]
+assert J == []
+assert counts == list(range(2, 11))+[10]*14+list(range(9, -1, -1))
+print("J_33 empty; certified gap = 1/660")
+```
+
+For example, the last emptiness check can also be inspected directly. The smallest point of $k_b-J_{32}$ is $19/10-4q>-39/10$, the upper endpoint of the enlarged $b$ guard. The largest point of $k_c-J_{32}$ is $-19/10-3q<-61/10$, the lower endpoint of the enlarged $c$ guard. For $a$, the largest point of $k_a-J_{32}$ is $-19/10-2q<-1/10$, below its enlarged guard. These comparisons follow from $7/5<q<29/20$, verified by squaring. All three intersections are therefore empty. The replay verifies all earlier sets as well, rather than assuming (181.17).
+
+To transfer this auxiliary certificate to a physical loss, take any physical $T$-step trajectory $x_j$, put $S=\sum_{j<T}r_j$, and run its uncut affine reflections from $y_0=x_0$. Since each uncut branch is an isometry, (181.4) gives inductively
+
+$$
+|y_j-x_j|\le\sum_{i<j}r_i,\qquad
+\operatorname{dist}(y_j,I_{s_j})\le\sum_{i\le j}r_i\le S.
+\tag{181.18}
+$$
+
+If $T=33$ and $S\le\eta$, this would be an enlarged-affine trajectory, contradicting $J_{33}=\varnothing$. Thus every physical block of length $33$, from every real initial row, has $S>1/10$. Equation (181.8) and block summation prove
+
+$$
+\boxed{\displaystyle V_2\le\lambda-\frac{1}{660}.}
+\tag{181.19}
+$$
+
+In particular this improves the elementary $34$-step bound $\lambda-1/680$ recorded in the independent proof. The sharper statement rests on the fully specified finite interval certificate above.
+

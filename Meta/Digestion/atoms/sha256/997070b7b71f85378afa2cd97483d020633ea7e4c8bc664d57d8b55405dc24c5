@@ -1,0 +1,52 @@
+### 181.5. A quantitative gap for every eventual period
+
+Fix $W=L$ and a nonempty physical period $w$ of length $P$. Each letter maps the compact interval $X=[-M-L,L]$ into itself, continuously. The period map therefore has a fixed difference $x_*$. Starting the virtual row $C=(x_*/2,-x_*/2)$, one period returns it to $C+G\mathbf1$, where $G$ is its total mean gain. Repetition has rate $G/P$.
+
+For every min-plus word map $T_u$ and finite rows $A,C$,
+
+$$
+\|T_u(A)-T_u(C)\|_\infty\le\|A-C\|_\infty.
+\tag{181.20}
+$$
+
+Indeed the coordinatewise bounds $C-D\mathbf1\le A\le C+D\mathbf1$ are preserved by column minima and common scalar translation. Taking terminal minima preserves the bound as well. Consequently the periodic suffix has rate $G/P$ from every finite incoming physical row, including the row after any finite zero-start prefix. Bounded incomplete-period corrections do not change that rate. The virtual fixed row is not asserted to be physically reached.
+
+In this normalized periodic trajectory, an $a$ output lies in $P_-=[-M-L,-M]$ and a $b$ or $c$ output in $P_+=[0,L]$. Consider cyclic adjacency of the two letter classes $\{a\}$ and $\{b,c\}$. If the classes fail to alternate, the second edge of some same-class adjacency has input at distance at least $M$ from its guard. This includes adjacency across the period boundary. The period thus loses at least $M/2$ in mean, and
+
+$$
+\frac GP\le\lambda-\frac{M}{2P}
+\le\lambda-\frac{1}{qP^2}.
+\tag{181.21}
+$$
+
+Otherwise $P=2K$, and a cyclic shift of the period is $ad_1\cdots ad_K$ with $d_i\in\{b,c\}$. Every $a$ input lies in $[0,L]$, so those edges are uncut. If $r$ of the $d_i$ are $b$ and $s$ are $c$, then $r+s=K$ and the sum of the uncut two-step displacements is
+
+$$
+D=rp-sq=r-sq\ne0.
+$$
+
+Closure of the actual projective period requires its signed clipping corrections to cancel $D$. Their total absolute size, the total guard-distance in that period, is at least $|D|$. Since $r^2-2s^2$ is a nonzero integer,
+
+$$
+|D|=\frac{|r^2-2s^2|}{r+sq}\ge\frac1{qK}.
+\tag{181.22}
+$$
+
+Summing (181.4) around the period, whose terminal difference returns to its initial value, now gives
+
+$$
+\frac GP\le\lambda-\frac{|D|}{2P}
+\le\lambda-\frac1{qP^2}.
+\tag{181.23}
+$$
+
+Both cases prove, for every eventually $P$-periodic actual legal word from the literal zero start,
+
+$$
+\boxed{\displaystyle
+\operatorname{rate}(w)\le\lambda-\frac{1}{\sqrt2 P^2}<\lambda.}
+\tag{181.24}
+$$
+
+This is not a period-independent gap and is not asserted to have the optimal constant.
+

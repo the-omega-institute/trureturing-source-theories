@@ -1,0 +1,9 @@
+**Theorem 181.1 (Closed interior threshold).** For the physical game (181.6):
+
+1. The orientation-lift cycle cap is $\Lambda_h=\lambda+(L/2)|h|$ for $-1/2\le h\le1/2$. Its unique minimizing slope is $h=0$, and every lifted edge is critical there.
+2. For $W>q$, one has $V_W=\lambda$ if and only if $W\ge L$. Equality includes $W=L$ and is attained in rate by an actual predetermined infinite word from the zero row, with dense visits to two disjoint physical projective bands.
+3. For $q<W<L$, an exact search over finite words and compact initial differences terminates with a positive rational $\epsilon$ such that $V_W\le\lambda-\epsilon$. At $W=2$ one has the explicit stronger bound $V_2\le\lambda-1/660$.
+4. At $W=L$, every eventually $P$-periodic legal physical word, for any nonempty period of length $P$, has rate at most $\lambda-1/(\sqrt2 P^2)$. No simple cycle of the critical orientation lift admits persistent zero-loss execution.
+
+We prove the assertions in turn.
+

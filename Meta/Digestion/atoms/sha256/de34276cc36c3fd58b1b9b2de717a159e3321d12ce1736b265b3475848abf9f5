@@ -1,0 +1,6 @@
+Here $v,w$ are lifted vertices. Then $V\le\Lambda$, and the following are equivalent:
+
+1. The literal limiting value is $\Lambda$.
+2. From some reachable lifted vertex and some virtual difference in $[-B,B]$, there is an infinite critical lifted path with every input in its two-sided closed uncut guard.
+3. There are such tight finite paths of arbitrarily large length.
+
