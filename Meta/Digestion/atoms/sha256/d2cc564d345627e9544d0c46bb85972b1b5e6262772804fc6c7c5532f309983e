@@ -1,0 +1,50 @@
+**Theorem 87.5 (Transfer through one common physical cutoff).**
+
+At each row choose one cutoff position $N_m$ for the reference and every preparation under both signs. Delete the same bond $(N_m,N_m+1)$, and compute ordinary Petz recovery using that cut reference. Assume the uniform cutoff error satisfies
+$$
+B_m=o(m^{-1/2}).
+$$
+Let $\rho_{j,N_m}$ and $\tau_{j,N_m}$ denote the actual cut Gibbs nulls and their actual cut Petz returns, with sign and coherence dependence understood. Define $\widehat\pi_{s,h,m}(R)$ by imposing the actual cut alternative costs and minimizing
+$$
+\max_{j=1,2}
+\operatorname{Tr}\bigl((I-T)\rho_{j,N_m}^{\otimes m}\bigr)
+$$
+over every collective effect. Define $\widehat H_{s,h,m}(\varepsilon)$ from this risk as above.
+
+There are constants $C_0,C_1$, uniform on the compact chart, such that, with
+$$
+\delta_m=C_0mB_m=o(\sqrt m),
+\qquad
+e_m=C_1\sqrt m\,B_m=o(1),
+$$
+one has
+$$
+\pi_{s,h,m}(R-\delta_m)-e_m
+\le
+\widehat\pi_{s,h,m}(R)
+\le
+\pi_{s,h,m}(R+\delta_m)+e_m.
+\tag{87.13}
+$$
+Consequently (87.7), (87.11) and (87.12) hold for the actual common cuts.
+
+For $h_m=m^{-3/8}$, or for nonzero $h_m$ comparable to the radius in (87.10), the actual cut alternatives remain noncommuting with each other, and label 2 remains noncommuting with each actual cut null, at every sufficiently large row.
+
+**Proof.** The inherited uniform cutoff estimates apply to all preparations in the fixed compact chart. Smoothness of the finite-dimensional faithful Fock map gives one-copy norm errors $O(B_m)$.
+
+For each cut null, relative entropy from the common uncut null is $O(B_m^2)$. The linear term vanishes on trace-one perturbations, and faithfulness gives a uniform quadratic remainder. Tensorization and Pinsker therefore bound every null-risk difference by $C_1\sqrt m\,B_m$.
+
+Uniform faithfulness also gives
+$$
+e^{-C_0B_m}\tau_{j,m}
+\le\tau_{j,N_m}
+\le e^{C_0B_m}\tau_{j,m}.
+$$
+Tensoring shifts every alternative cost threshold by at most $\delta_m$. A cut-feasible effect at threshold $R$ is uncut-feasible at $R-\delta_m$; an uncut-feasible effect at $R+\delta_m$ is cut-feasible at $R$. Combining these inclusions with the uniform null-risk comparison proves (87.13).
+
+The risk limit in (87.7) transfers because $\delta_m=o(\sqrt m)$ and $e_m=o(1)$. For fixed $\varepsilon$, use levels $\varepsilon\pm\zeta$ and then let $\zeta\downarrow0$. Continuity of the Gaussian crossings transfers the exponent expansion and the bounds in (87.11), hence also the separation in (87.12). The same sufficiently deep shared logarithmic cutoff supplied by the preceding uniform estimates can be used throughout.
+
+The commutator entries in Theorem 87.1 change by $O(B_m)$ under cutting. In the stated examples $B_m=o(|h_m|)$, so their nonzero leading terms persist. The physical-site hopping expectations have nonzero limits, preserving nonproductness; faithfulness and positive pre-deletion bonds persist as well.
+
+This construction uses actual cut preparations and actual recovery. Exact finite-copy binary ROC equivalence was proved for the uncut experiments. The cut experiments have the operational comparisons above; no exact cut symmetry is asserted. $\square$
+

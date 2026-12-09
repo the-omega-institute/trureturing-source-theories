@@ -1,0 +1,128 @@
+**Theorem 87.2 (Exact finite-copy comparison for every collective effect).**
+
+Let $P$ be the diagonal law of $\rho$, and let $Q_{1,m}$ and $Q_{2,m}^s$ be the diagonal alternative laws at $h=0$. For an occupation word $w^m$, define the base scores
+$$
+L_{j,m}^s(w^m)
+=\sum_{n=1}^m
+\log\frac{P(w_n)}{Q_{j,m}^s(w_n)},
+$$
+with $Q_{1,m}^s=Q_{1,m}$.
+
+For a fixed row, abbreviate the masses of $Q_{2,m}^s$ by $u,v,A,B$, and define
+$$
+\begin{aligned}
+d(z)&=\log\left(1+\frac z{\min(A,B)}\right),\\
+r(z)&=\log\frac{uv+\max(A,B)z}{(u-z)(v-z)}\\
+&=d(z)-\log(1-z/u)-\log(1-z/v).
+\end{aligned}
+\tag{87.3}
+$$
+On the faithful domain (87.2), these constants satisfy $0\le d(z)\le r(z)$ and are identical under the two signs.
+
+Let $T$ denote acceptance of the null, and define
+$$
+\pi_{s,h,m}(R)=
+\min_{\substack{0\le T\le I\\
+\operatorname{Tr}(T\tau_{1,m}^{\otimes m})\le e^{-R}\\
+\operatorname{Tr}(T(\tau_{2,m}^s(h))^{\otimes m})\le e^{-R}}}
+\operatorname{Tr}\bigl((I-T)\rho^{\otimes m}\bigr).
+$$
+The minimization is over the full $m$-copy Fock matrix algebra. For every real $R$ and every $g>0$,
+$$
+\begin{aligned}
+&P^{\otimes m}\!\left\{
+L_{1,m}\le R-g
+\ \text{or}\
+L_{2,m}^s\le R-mr(z)-g
+\right\}
+-2e^{-g/2}\\
+&\hspace{2cm}\le \pi_{s,h,m}(R)\\
+&\hspace{2cm}\le
+P^{\otimes m}\!\left\{
+L_{1,m}<R
+\ \text{or}\
+L_{2,m}^s<R+md(z)
+\right\}.
+\end{aligned}
+\tag{87.4}
+$$
+
+**Proof.** Formula (87.1) gives the exact one-copy identities
+$$
+\begin{aligned}
+e^{d(z)}
+&=\max_w\frac{(\tau_{2,m}^s(h))_{ww}}{Q_{2,m}^s(w)},\\
+e^{r(z)}
+&=\max_w Q_{2,m}^s(w)
+\bigl((\tau_{2,m}^s(h))^{-1}\bigr)_{ww}.
+\end{aligned}
+\tag{87.5}
+$$
+For the second identity, the middle inverse block has diagonal entries
+$$
+\frac{B+z}{(u-z)(v-z)},
+\qquad
+\frac{A+z}{(u-z)(v-z)}.
+$$
+After multiplication by $A$ and $B$, their maximum is
+$$
+\frac{uv+\max(A,B)z}{(u-z)(v-z)}.
+$$
+It dominates the vacuum and double-occupation ratios. The first identity follows directly from the diagonal entries in (87.1). Both constants are sign invariant because only $u,v$ interchange.
+
+For achievability, take the diagonal projection accepting exactly on
+$$
+L_{1,m}\ge R,\qquad
+L_{2,m}^s\ge R+md(z).
+$$
+Change of measure bounds its base costs by $e^{-R}$ and $e^{-R-md(z)}$, respectively. The diagonal entries of a tensor power tensorize in the fixed occupation basis. The first identity in (87.5) therefore bounds its actual label-2 cost by $e^{-R}$. Its null rejection is the probability on the right of (87.4).
+
+For the converse, let $T$ be any feasible collective effect. Let $B_1,B_2$ be the diagonal projections onto
+$$
+L_{1,m}\le R-g,
+\qquad
+L_{2,m}^s\le R-mr(z)-g,
+$$
+respectively, and put $Y_j=B_j\rho^{\otimes m}B_j$. Hilbert–Schmidt Cauchy–Schwarz gives, with $\tau_j^{\otimes m}$ denoting the corresponding actual alternative,
+$$
+\begin{aligned}
+\bigl(\operatorname{Tr}(TY_j)\bigr)^2
+&\le
+\operatorname{Tr}(T\tau_j^{\otimes m})\,
+\operatorname{Tr}\!\left(
+T Y_j(\tau_j^{\otimes m})^{-1}Y_j
+\right)\\
+&\le e^{-R}
+\operatorname{Tr}\!\left(
+Y_j(\tau_j^{\otimes m})^{-1}Y_j
+\right).
+\end{aligned}
+$$
+For label 2, the second identity in (87.5) yields
+$$
+\begin{aligned}
+\operatorname{Tr}\!\left(
+Y_2((\tau_{2,m}^s(h))^{\otimes m})^{-1}Y_2
+\right)
+&\le e^{mr(z)}
+\sum_{w^m\in B_2}
+\frac{P^{\otimes m}(w^m)^2}
+{(Q_{2,m}^s)^{\otimes m}(w^m)}\\
+&\le e^{R-g}.
+\end{aligned}
+$$
+For label 1 the same estimate holds with $r=0$. Hence
+$\operatorname{Tr}(TY_j)\le e^{-g/2}$ for both labels.
+
+Let $B$ be the union projection of $B_1,B_2$. Since $\rho^{\otimes m}$ and these projections are diagonal,
+$$
+B\rho^{\otimes m}B
+\le B_1\rho^{\otimes m}B_1+B_2\rho^{\otimes m}B_2.
+$$
+There are no cross-block terms in the null acceptance. Acceptance off $B$ is at most $1-P^{\otimes m}(B)$, so
+$$
+\operatorname{Tr}(T\rho^{\otimes m})
+\le 1-P^{\otimes m}(B)+2e^{-g/2}.
+$$
+This proves the lower bound. No dephasing or commuting assumption was imposed on $T$ or on the actual label-2 alternative. $\square$
+

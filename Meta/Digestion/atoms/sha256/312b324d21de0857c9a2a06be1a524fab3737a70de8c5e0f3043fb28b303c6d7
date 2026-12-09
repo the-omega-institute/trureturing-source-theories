@@ -1,0 +1,91 @@
+**Theorem 87.4 (Exact certified radius and persistence of strict separation).**
+
+Fix $\eta>0$. At each admissible row, use the masses $u_m,v_m,A_m,B_m$ of $Q_{2,m}^+$ and set
+$$
+E_m=e^{\eta/\sqrt m},
+\qquad
+M_m=\max(A_m,B_m),
+\qquad
+\alpha_m=E_m(u_m+v_m)+M_m.
+$$
+Define
+$$
+z_m(\eta)=
+\frac{2(E_m-1)u_mv_m}
+{\alpha_m+
+\sqrt{\alpha_m^2-4E_m(E_m-1)u_mv_m}}.
+\tag{87.8}
+$$
+This is the unique solution in $(0,\min(u_m,v_m))$ of
+$r_m(z)=\eta/\sqrt m$. Consequently, within the faithful density domain,
+$$
+|h_m|\le\sqrt{z_m(\eta)}
+\quad\Longleftrightarrow\quad
+\sqrt m\,r_m(h_m^2)\le\eta.
+\tag{87.9}
+$$
+The same radius applies to both signs.
+
+Let stars denote the limiting masses at $b$, and put
+$$
+C=\frac1{\min(A_*,B_*)}+\frac1{u_*}+\frac1{v_*}.
+$$
+Then
+$$
+\sqrt{z_m(\eta)}
+=\sqrt{\frac{\eta}{C}}\,
+m^{-1/4}(1+o(1)).
+\tag{87.10}
+$$
+Every row sequence satisfying (87.9) and lying in the physical chart obeys
+$$
+x_s-\eta
+\le
+\liminf_m\frac{H_{s,h_m,m}(\varepsilon)-mI}{\sqrt m}
+\le
+\limsup_m\frac{H_{s,h_m,m}(\varepsilon)-mI}{\sqrt m}
+\le x_s+\eta.
+\tag{87.11}
+$$
+
+In particular, let
+$$
+\Delta=x_+(\varepsilon;\lambda)-x_-(\varepsilon;\lambda)>0
+$$
+be the strict gap of §86. For $0<\eta<\Delta/2$, using the same nonzero $h_m$ under both signs gives
+$$
+\liminf_m
+\frac{H_{+,h_m,m}(\varepsilon)-H_{-,h_m,m}(\varepsilon)}
+{\sqrt m}
+\ge\Delta-2\eta>0.
+\tag{87.12}
+$$
+Thus the strict compound separation survives for an explicit positive multiple of $m^{-1/4}$ while the uncut binary ROC curves still agree exactly across signs.
+
+**Proof.** The equation $e^{r_m(z)}=E_m$ is
+$$
+E_m z^2-\alpha_m z+(E_m-1)u_mv_m=0.
+$$
+Its polynomial is positive at zero and negative at $\min(u_m,v_m)$, so it has a simple root in that interval and a positive discriminant. Formula (87.8) is the smaller root, written in rationalized form.
+
+Moreover,
+$$
+r_m'(z)=
+\frac1{\min(A_m,B_m)+z}
++\frac1{u_m-z}+\frac1{v_m-z}>0.
+$$
+The function increases from zero to infinity on its domain. This proves uniqueness and (87.9). Its derivative at zero converges to $C$, giving (87.10). Since the radius tends to zero, the original chart restriction holds automatically for all sufficiently large rows.
+
+By $d_m\le r_m$, (87.9) implies
+$$
+\sqrt m\,d_m(h_m^2)\le\eta,
+\qquad
+\sqrt m\,r_m(h_m^2)\le\eta.
+$$
+If $x<x_s-\eta$, the upper bound in (87.4), the base-score CLT and monotonicity give a limiting upper bound at most
+$F_s(x+\eta;\lambda)<\varepsilon$. If $x>x_s+\eta$, the lower bound gives a limiting lower bound at least
+$F_s(x-\eta;\lambda)>\varepsilon$. Letting these thresholds approach
+$x_s-\eta$ and $x_s+\eta$ proves (87.11) without assuming that a perturbed second-order coefficient exists.
+
+Subtracting the upper bound for the minus sign from the lower bound for the plus sign proves (87.12). One may, for example, choose $\eta=\Delta/4$ and $h_m=\sqrt{z_m(\eta)}$. The radius is a certified operational radius; no optimal-radius assertion is needed. $\square$
+

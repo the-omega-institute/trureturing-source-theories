@@ -1,0 +1,38 @@
+**Theorem 87.6 (Critical transverse window bounds).**
+
+Suppose
+$$
+\sqrt m\,h_m^2\longrightarrow k>0.
+$$
+Set
+$$
+D_0=\frac1{\min(A_*,B_*)},
+\qquad
+C=D_0+\frac1{u_*}+\frac1{v_*}.
+$$
+For every finite $x$,
+$$
+\begin{aligned}
+G_s(x,x-Ck;\lambda)
+&\le
+\liminf_m\pi_{s,h_m,m}(mI+\sqrt m\,x)\\
+&\le
+\limsup_m\pi_{s,h_m,m}(mI+\sqrt m\,x)\\
+&\le
+G_s(x,x+D_0k;\lambda).
+\end{aligned}
+\tag{87.14}
+$$
+The same bounds hold for $\widehat\pi$ under the common-cut hypothesis of Theorem 87.5.
+
+**Proof.** Uniform Taylor expansion of the exact constants gives
+$$
+\sqrt m\,d_m(h_m^2)\longrightarrow D_0k,
+\qquad
+\sqrt m\,r_m(h_m^2)\longrightarrow Ck.
+$$
+Apply (87.4) with $R=mI+\sqrt m\,x$ and
+$g_m\to\infty$, $g_m=o(\sqrt m)$. The base-score CLT gives the two Gaussian union probabilities in (87.14). Equation (87.13) transfers them to the actual cuts. $\square$
+
+For $k>0$, the two comparison functions in (87.14) are distinct. These bounds therefore retain a nonzero critical-width interval. They do not evaluate the full critical optimal compound coefficient or supply a joint quantum likelihood law.
+

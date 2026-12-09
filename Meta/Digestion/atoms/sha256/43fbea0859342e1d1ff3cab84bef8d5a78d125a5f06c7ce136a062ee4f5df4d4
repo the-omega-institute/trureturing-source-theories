@@ -1,0 +1,60 @@
+**Theorem 87.3 (Full transfer below the transverse critical scale).**
+
+Put $\sigma_1=a\sqrt V$ and $\sigma_2=b\sqrt{2V}$, and define
+$$
+\begin{aligned}
+G_s(x_1,x_2;\lambda)
+&=\Phi\!\left(\frac{x_1-\lambda/2}{\sigma_1}\right)
++\Phi\!\left(\frac{x_2+\lambda/2}{\sigma_2}\right)\\
+&\quad-
+\Phi_2\!\left(
+\frac{x_1-\lambda/2}{\sigma_1},
+\frac{x_2+\lambda/2}{\sigma_2};
+\frac{s}{\sqrt2}
+\right).
+\end{aligned}
+\tag{87.6}
+$$
+Thus $G_s(x,x;\lambda)=F_s(x;\lambda)$ from §86. For $\varepsilon\in(0,1)$, let $x_s=x_s(\varepsilon;\lambda)$ be its unique crossing
+$F_s(x_s;\lambda)=\varepsilon$, and define
+$$
+H_{s,h,m}(\varepsilon)
+=\sup\{R:\pi_{s,h,m}(R)\le\varepsilon\}.
+$$
+
+If $h_m=o(m^{-1/4})$, then for every finite $x$,
+$$
+\begin{aligned}
+\pi_{s,h_m,m}(mI+\sqrt m\,x)
+&\longrightarrow F_s(x;\lambda),\\
+H_{s,h_m,m}(\varepsilon)
+&=mI+\sqrt m\,x_s(\varepsilon;\lambda)+o(\sqrt m).
+\end{aligned}
+\tag{87.7}
+$$
+The optimization remains over every collective effect. Exact uncut binary ROC equivalence across signs holds simultaneously.
+
+**Proof.** On the fixed compact faithful neighborhood, (87.3) gives
+$d(z)=O(z)$ and $r(z)=O(z)$ uniformly. Hence
+$$
+\sqrt m\,d(h_m^2)\longrightarrow0,
+\qquad
+\sqrt m\,r(h_m^2)\longrightarrow0.
+$$
+Choose $g_m\to\infty$ with $g_m=o(\sqrt m)$ and apply (87.4) at
+$R=mI+\sqrt m\,x$.
+
+The bounded triangular-array central limit theorem for the base scores gives
+$$
+\left(
+\frac{L_{1,m}-mI}{\sqrt m},
+\frac{L_{2,m}^s-mI}{\sqrt m}
+\right)
+\ \Longrightarrow\
+\left(\frac\lambda2+Z_1,-\frac\lambda2+Z_2\right),
+$$
+where $(Z_1,Z_2)$ is centered Gaussian with standard deviations
+$\sigma_1,\sigma_2$ and correlation $s/\sqrt2$. This is the classical base-score limit established in §86. Its covariance is positive definite, so threshold boundaries have zero limiting mass. Both sides of (87.4) converge to $F_s(x;\lambda)$.
+
+Continuity and strict monotonicity of $F_s$ give the exponent expansion by testing thresholds on either side of $x_s$. The binary equivalence follows from Theorem 87.1. For example, $h_m=m^{-3/8}$ eventually lies in the chart, gives noncommuting uncut alternatives at every sufficiently large row, and satisfies (87.7). $\square$
+

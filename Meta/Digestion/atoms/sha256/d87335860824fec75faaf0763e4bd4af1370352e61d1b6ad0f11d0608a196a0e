@@ -1,0 +1,32 @@
+## 87. Noncommuting physical preparations and an exact robustness radius
+
+This section extends the sign-pair construction of §86 within the same physical preparation chart. The source baseline is Theory commit `e37d731e8449a505792a125e4c0d7a7f3ddb88c5`. The ordinary Petz formula, physical inverse chart and uniform cutoff estimates are inherited from the preceding volume, as used in §86.
+
+Keep the connected positive-hopping Jacobi half-line, reference Hamiltonian $H_0$, inverse temperature one, erased site, observed first two sites and fixed orbitals $u_+,u_-$. Write
+$$
+\mathcal F:W\longmapsto(K_W,L_W)
+$$
+for the same six-parameter physical preparation chart: four onsite coordinates and changes to the first two bonds. Here $K_W$ is the observed Gibbs symbol and $L_W$ is its actual ordinary Petz-return symbol. Work in a compact neighborhood strictly inside the faithful, positive-bond inverse-chart domain.
+
+Use the notation of §86:
+$$
+V=p(1-p),\qquad
+\theta=\log\frac p{1-p},\qquad
+\ell(y)=\frac1{1+e^{-y}},
+\qquad p<\frac12.
+$$
+Choose sufficiently small positive $a,b$ with
+$$
+\begin{aligned}
+I_1(a)&=\log(1-p+pe^a)-pa=I,\\
+I_2(b)&=\log\!\bigl(1+2V(\cosh b-1)\bigr)=I>0.
+\end{aligned}
+$$
+For a fixed finite $\lambda\in\mathbb R$, choose the nearby positive parameters $a_m,b_m$ by
+$$
+I_1(a_m)=I+\frac{\lambda}{2\sqrt m},
+\qquad
+I_2(b_m)=I-\frac{\lambda}{2\sqrt m}.
+$$
+All statements involving these moving parameters concern sufficiently large $m$.
+
