@@ -1,0 +1,11 @@
+## 101. Informative layers improve the optimized physical energy bound
+
+Keep the fixed contrast $0<h\le1$, true segmented supply, original priors, and witness planes of §100. Use the original eigenvalues $\lambda_a,\mu_b$ and normalized eigenvectors $a_a,b_b$ sector by sector, with all endpoint and parity masses included. Put $x_{ab}=\lambda_a+\mu_b$, $Y_{ab}=\langle a_a,b_b\rangle$, and
+
+$$
+F(q)=\sum_{ab}\frac{\lambda_a\mu_b|Y_{ab}|^2q^2}{(x_{ab}+q)^2},
+\qquad K_u=\sum_{ab}\frac{\lambda_a\mu_b|Y_{ab}|^2}{x_{ab}+u}.
+$$
+
+Terms with zero eigenvalue product contribute zero. Set $N=\sum_b\lfloor\ell_b/7\rfloor$, $J=N+1$, $p=p_\times$, $E=E_{\rm pair}(h)$, and $\kappa=\kappa_{\rm plane}(h)$ as in §100. Use $r_T$ for the sum, over sectors, of the smaller class rank. This is bounded by $9^B\binom{T+8}{8}$ as in Theorem 100.6. The finite estimates below permit every supply of true stationary blocks and arbitrary independent Borel frame priors.
+
