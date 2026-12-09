@@ -1,0 +1,12 @@
+**Corollary 1087.2 (Sharp score at a common pole for arbitrary phase means).** In the controlled ordinary Petz model, let $A,B$ tend to the same pure pole in the dephasing basis, with $B>0$ and $\Delta>0$ at every step. The limsup of the score $e^2/\Delta$ is at most $4$, with equality along the physical family of Theorem 1085.1. This holds for arbitrary physical finite phase laws and coherent environments, including sequences whose means approach one.
+
+*Proof.* By diagonal unitaries, a common phase rotation and interchange of the two basis vectors, use a nonnegative real reference coherence and the negative pole. Any sequence of tilts has a subsequence on which the tilt is bounded or tends to infinity. In the latter case Theorem 1087.1 applies, taking a further subsequence with $d$ bounded or tending to infinity.
+
+For bounded tilt $\beta\le M$ the proof of Theorem 1084.1 gives
+$$
+ e_C\le C_M\sqrt{s}(|\delta u|+\beta|\delta z|).
+$$
+For clarity this estimate remains valid at arbitrary mean. Near $m=1$ use the relative expansion in that theorem. For $m$ bounded away from one, the same canceled return is bounded and smooth in $\beta$ on the compact ranges $0\le m\le1$, $|Z|=1$. On a diagonal displacement its matrix residual vanishes identically when $\beta=0$, since both the reference and displacement are then diagonal. The mean value bound in $\beta$ gives the same estimate, using the positive lower bound for $\sqrt s$ there. The two loss lower bounds in Theorem 1084.1 are uniform in $v\in[0,1]$ because $g^2\le G_v\le(1+M^2)g^2$. Their proofs therefore apply to every $s\in(0,1]$. The transverse estimate gives $\Delta\ge s|\delta u|^2[\log(1/\sqrt{g^2+p})-C_M]/2$. When $\beta|\delta z|\ge(g^2+p)^{1/8}|\delta u|$ and $\beta|\delta z|>0$, the radial estimate instead gives $\Delta\ge c_M s\beta^2|\delta z|^2/(g^2+p)$. As in that theorem these bounds make the score tend to zero at bounded tilt. The same-pair decoder of Theorem 1076.1 transfers both limits to $e$. $\square$
+
+These results use the controlled phase construction of §1076. The arbitrary-input coefficient six problem remains open.
+
