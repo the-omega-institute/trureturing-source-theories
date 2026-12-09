@@ -1,0 +1,18 @@
+**Theorem 65.1 (Classification of all-frequency cross fibres).**
+The full calibrated cross impedance at positive shifts determines $C$. At fixed $C$ it determines $G$ except for exchanges of two distinct nonnegative normalized ground levels $a,b$ that are constant on the two parts, respectively. At fixed conductance and capacity, an exchange fibre exists exactly when $D=rM$ for some $r>0$. On the exchange fibre a calibrated diagonal measurement at any single vertex and any single positive shift separates the two profiles.
+
+**Proof.**
+The quadratic form on continuous edgewise $H^1$ functions is $\sum_e c_e\int|u_e'|^2+\sum_i g_i|u_i|^2$, in the heat norm given by the edge densities and vertex atoms. The domain is dense by interior approximations and narrow ramps at vertices. Trace continuity makes the form closed, and the embedding is compact. Its contraction under truncation gives positivity and passivity. With $z=\sqrt{\tau s}$, solving the positive-shift equation on each edge gives the conormal matrix $c_e\left(\begin{smallmatrix}\alpha&-\beta\\-\beta&\alpha\end{smallmatrix}\right)$ for $\alpha=z\coth z$ and $\beta=z\operatorname{csch}z$. Vertex balance therefore gives the exact resolvent on current and temperature ports,
+$$
+ R_g(s)=[sM+\alpha D+G-\beta T]^{-1}.
+$$
+Normalize by $M^{1/2}$ on both sides. Set $W=M_{\mathsf P}^{-1/2} C M_{\mathsf Q}^{-1/2}$ and $x_i=s+\alpha d_i/m_i+g_i/m_i$. On the cross block the leading term of the convergent Neumann series is $\beta W_{ij}/(x_ix_j)$, and the tail is $O(\beta^3s^{-4})$ as $s\to\infty$. Even-length terms vanish by bipartiteness. Thus $s^2/\beta$ times the normalized cross block converges to $W$, fixing $C$ and every degree $d_i$.
+
+For two grounds giving identical data, let $r_i=d_i/m_i$, $u_i=g_i/m_i$, and $v_i=(g_i'-g_i)/m_i$. On each actual edge the same expansion gives $x_i'x_j'-x_ix_j=O(\beta^2)$. Its exact expression is
+$$
+ s(v_i+v_j)+\alpha(r_iv_j+r_jv_i)+u_iv_j+u_jv_i+v_iv_j .
+$$
+First division by $s$ gives $v_i=-v_j$, so connectedness makes $v_i=\xi$ on $\mathsf P$ and $v_j=-\xi$ on $\mathsf Q$. If $\xi\ne0$, division by $\alpha$ gives $r_i=r_j$, hence $D=rM$. The constant term then gives $u_j-u_i=\xi$ on every edge. Connectedness gives the two constant levels and their exchange.
+
+Conversely set $h=s+r\alpha$ when the two levels are constant. The normalized cross inverse is $\beta Z^{-1}W$ with $Z=(h+a)(h+b)I-\beta^2WW^{\mathsf T}$, so exchanging $a,b$ preserves it. Positive definiteness follows from the resolvent form at $s>0$. The normalized self-block difference on $\mathsf P$ is $(b-a)Z^{-1}$, with the corresponding opposite-sign expression on $\mathsf Q$. Every inverse diagonal is strictly positive. Restoring the known capacity scaling gives the single-reading assertion. $\square$
+
