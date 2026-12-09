@@ -1,0 +1,108 @@
+**Theorem 1067.1 (Signed reference and source corrections at all relative rates).**
+The actual normalized faithful score satisfies
+$$
+ \frac{\|\rho-Y\|_1^2}{\Delta}=
+ 6-\epsilon^2\left[
+  2\operatorname{Var}_a(V)+6(\theta+17/36)^2+35/216\right]
+    -4(1-k^2)p-8t|\log t^2|
+    +o(\epsilon^2+p+t|\log t^2|).
+$$
+
+The remainder is uniform over the fixed bound on the second jets.
+In particular, both populations can contribute on the same scale
+as the moving-weight deficit with explicit signs. The result concerns
+the physical optimizer with $c=b$ and $v=0$ of Theorem 1066.1.
+
+**Proof.** Use the normalized flag variables $u,j$ of §1066 and write
+$w=1+u$, $f=1-k^2p j^2/w$ and $q=1-p$.
+After removing the scalar $a_i(1-\tau)$ from the reference block,
+the matrix under its square root is
+$$
+ H_t=\begin{pmatrix}w&-k\sqrt p\,j t\\-k\sqrt p\,j t&t^2\end{pmatrix}.
+$$
+
+The physical Kraus matrix after division by $\sqrt{a_i}$ is
+$$
+ K_t=
+ \frac{1}{\sqrt{w+t^2+2t\sqrt{wf}}}
+ \begin{pmatrix}
+ w+t\sqrt{wf}&-k\sqrt p\,j\\
+ -k\sqrt p\,jt&t+\sqrt{wf}
+ \end{pmatrix}.
+$$
+
+The root formula is exact at every positive $t$.
+For $R_t=X-K_t P K_t^*$, the functions
+$(R_t)_{00}/p$, $(R_t)_{11}/p$ and $(R_t)_{01}/\sqrt p$
+are analytic in $(p,t,u,j)$ near the origin. The diagonal
+divisibility follows by evaluation at $p=0$ after using the common
+$\sqrt p$ factor from the off-diagonal terms. Each function vanishes
+at $u=j=0$ for every $p,t$. Substituting $u=\epsilon U$ and
+$j=\epsilon J$, their versions divided by $\epsilon$ have uniformly
+bounded first $t$ derivatives. The scaled off-diagonal stays
+bounded away from zero for $U=s_i+O(\epsilon)$ and
+$J=-s_i+O(\epsilon)$ near $p=t=0$. The negative-determinant
+trace-norm formula in §1066 gives
+$$
+ \frac{e_t^2-e_0^2}{p\epsilon^2}=O(t)
+$$
+
+uniformly, including after summing over the moving weights.
+
+Let $\mu_\pm$ be the large and small eigenvalues of $H_t$ in that
+order. The large eigenvalue stays positive and
+$\mu_-/t^2=wf/\mu_+$ is positive and analytic.
+The small eigenprojection is $\Pi_-=(\mu_+I-H_t)/(\mu_+-\mu_-)$.
+Write
+$$
+ \log H_t=(\log\mu_+)I+
+       \bigl(\log(\mu_-/t^2)-\log\mu_+\bigr)\Pi_-
+       +(\log t^2)\Pi_- .
+$$
+
+The scalar $\log(a_i)$ cancels within each flag. The common
+$\log(1-\tau)$ and the retained lower-coordinate logarithm cancel
+in the true difference. Thus the change of loss from the controlled
+$t=0$ expression in §1066 is the negative averaged pairing of $X$
+with $\log H_t-\operatorname{diag}(\log w,\log f)-(\log t^2)E_{11}$,
+where $E_{11}$ is the second coordinate projection.
+
+The pairing with its analytic part is $O(pt\epsilon^2)$.
+Indeed it is analytic in $(p,t,u,j)$ after multiplication of the
+off-diagonal terms by the source entry $k\sqrt{pq}$.
+It vanishes at $p=0$ because $H_t$ is then diagonal, and
+at $t=0$ by the displayed diagonal subtraction. After factoring
+$pt$, the result vanishes at $u=j=0$. Its first-order terms in
+$u,j$ cancel under $\mathbb E u=\mathbb E j=0$, and its
+bounded second derivatives give the claimed estimate.
+
+For the logarithmic part the diagonal change in $\Pi_-$ costs
+$O(pt^2j^2)$, by the gap-bounded two-by-two spectral projection.
+Its off-diagonal contribution to the source pairing is
+$2k^2p\sqrt q\,t j/(\mu_+-\mu_-)$.
+The gap and its derivatives in $u,j$ differ from those of $w$
+by $O(t^2)$. Thus
+$$
+ \mathbb E\frac{j}{\mu_+-\mu_-}
+  =\mathbb E\frac{j}{w}+O(t^2\epsilon^2)
+  =-\mathbb E\frac{ju}{w}+O(t^2\epsilon^2)
+  =\epsilon^2(1+O(\epsilon+t^2)).
+$$
+
+In the first equality the part linear in $j$ at $u=j=0$
+cancels on averaging. The last equality uses the actual optimizer
+directions and is independent of the number of flags.
+Consequently
+$$
+ \frac{\Delta_t-\Delta_0}{p\epsilon^2}
+  =2k^2t|\log t^2|(1+O(p+\epsilon+t))+O(t).
+$$
+
+The loss remains comparable to $p\epsilon^2$.
+Combine this correction and the $O(t)$ contrast correction with
+the scaled $p$ expansions in §1066. The limiting scaled numerator
+is $9k^2$, and the scaled denominator tends to $3k^2/2$, so its
+positive logarithmic correction lowers the score by
+$8t|\log t^2|+o(t|\log t^2|)$. The other terms give the claimed
+joint expansion. $\square$
+

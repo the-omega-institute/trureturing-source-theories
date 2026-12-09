@@ -1,0 +1,5 @@
+## 1067. The simultaneous finite reference correction on the moving optimizer
+
+Keep the physical states and moving optimizer of Theorem 1066.1. Put
+$t=\sqrt{\tau/(1-\tau)}$ and take any joint limit $\epsilon,p,t\downarrow0$.
+
