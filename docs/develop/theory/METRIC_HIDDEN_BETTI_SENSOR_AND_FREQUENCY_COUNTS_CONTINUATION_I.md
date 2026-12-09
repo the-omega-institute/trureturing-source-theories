@@ -3476,3 +3476,141 @@ formalization, repository build, or official acceptance is claimed
 by this prose and rational replay.
 
 ## 追加锚（本行以下为增补区）
+
+## 76. Exact adaptive classification on a calibrated grounded-flux path
+
+Use the connected physical star and ground path $\gamma(x)$ of
+[Theorem 63.6](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#63-physical-heat-recovery-on-a-fixed-metric-graph-with-finite-robin-grounds),
+with the path shortened to $0\le x\le a$ as needed. All physical masses,
+edges and the specified low spectrum and scalar calibration readings
+are common. The missing endpoint ground is $\gamma_1(x)=x$.
+The actual grounded flux index differs by one between $x=0$ and $x>0$,
+as in Corollary 63.7 of that volume.
+
+Let $A_x$ be the scalar generator and let $B$ include the
+finite-dimensional unit-mass vertex space. Allow full vertex heat
+matrix readings $B^*e^{-tA_x}B$ at $t>0$ and full vertex impedance
+matrix readings $B^*(A_x+s)^{-1}B$ at $s\ge0$. Each query returns one
+matrix with independent additive Gaussian noise of standard deviation
+$\sigma_H>0$ or $\sigma_R>0$ in its listed entries. The variance and
+entry convention are held fixed under both labels. Equivalently the
+mean $f_x(q)$ is the vectorized matrix divided by that standard
+deviation and the observation has identity noise covariance. The same
+conclusions hold if queries are restricted to individual entries
+and the allowed heat entries include $(1,1)$.
+
+**Theorem 76.1 (The nearest grounded alternative is least favorable).**
+There is a fixed $a>0$ such that for each $0<\eta\le a$ and each
+integer $N\ge0$, testing $x=0$ against all $x\in[\eta,a]$ has exact
+minimax worst error
+$$
+ R_N(\eta)=\Phi\!\left(-\frac{\sqrt N\,M(\eta)}2\right),\qquad
+ M(\eta)=\max_q\|f_\eta(q)-f_0(q)\|_2 .
+$$
+
+The minimax infimum includes randomized causal query selection,
+early stopping and arbitrary measurable decisions. Nature fixes
+$x$ before the private seed. Repeating a best query for the pair
+$(0,\eta)$ attains the risk for the whole composite alternative.
+If the alternative includes all $x\in(0,a]$, the minimax error is
+$1/2$ for every finite $N$. As $\eta\downarrow0$,
+$$
+ M(\eta)=\eta M_0+O(\eta^2),\qquad
+ M_0=\max_q\|\partial_x f_0(q)\|_2>0.
+$$
+
+Thus $N\eta^2\to\rho\in[0,\infty]$ gives limit
+$\Phi(-M_0\sqrt{\rho}/2)$, with the limiting conventions at zero
+and infinity.
+
+**Proof.** The physical potential derivative $V_x=\partial_xA_x$
+is bounded and supported on the vertices. Its derivative is bounded
+on a closed interval by the analytic calibration construction.
+The entire scalar family has common positive spectral floor $\lambda$.
+For heat the derivative is
+$$
+ \partial_x B^*e^{-tA_x}B
+ =-\int_0^t B^*e^{-(t-u)A_x}V_x e^{-uA_x}B\,du .
+$$
+
+It is bounded by $C t e^{-\lambda t}$ in the finite matrix norm.
+Differentiating again gives norm at most $C(t+t^2)e^{-\lambda t}$.
+For impedance the derivative is
+$-B^*(A_x+s)^{-1}V_x(A_x+s)^{-1}B$. Its first and second
+derivatives are bounded by
+$C[(\lambda+s)^{-2}+(\lambda+s)^{-3}]$.
+These estimates use the bounded vertices-only perturbation and
+uniform spectral floor, and survive all the stated entry conventions.
+The differences and first derivatives extend continuously to the
+compactified age and shift ranges. At the added heat endpoints
+and the infinite impedance shift their values vanish.
+The $(1,1)$ heat derivative divided by $t$ tends to
+$-\gamma_1'(0)=-1$ before standardization as $t\downarrow0$,
+by strong semigroup continuity on the vertex subspace. Hence
+$M_0>0$. Uniform Taylor bounds give the expansion of $M(\eta)$.
+After shortening $a$, both maxima occur at actual queries.
+
+For fixed $\eta$ choose a maximizing query $q_\eta$ and put
+$u_\eta=(f_\eta(q_\eta)-f_0(q_\eta))/M(\eta)$.
+Uniform Taylor bounds give
+$$
+ u_\eta^{\mathsf T}\partial_x f_0(q_\eta)\ge M_0-O(\eta).
+$$
+
+The uniform second-derivative bound then makes
+$u_\eta^{\mathsf T}\partial_x f_x(q_\eta)>0$
+for every $0\le x\le a$ and every $0<\eta\le a$, by one choice
+of smaller positive $a$. Consequently the projected mean
+displacement from the null is at least $M(\eta)$ for the entire
+alternative. The midpoint Gaussian test using $N$ copies
+of this projection has maximum error at most the formula.
+
+For the matching lower bound restrict to the pair $(0,\eta)$.
+At a query $q$ center its observation at the pair midpoint and put
+$d(q)=f_\eta(q)-f_0(q)$. Starting with independent scalar master
+observations $X_k\sim N(\pm M(\eta)/2,1)$, simulate the centered
+response at the selected query by
+$$
+ \frac{d(q_k)}{M(\eta)}X_k+U_k,\qquad
+ U_k\sim N\!\left(0,I-\frac{d(q_k)d(q_k)^{\mathsf T}}{M(\eta)^2}\right).
+$$
+
+The positive covariance is allowed to be singular. The auxiliary
+normal is conditionally independent of the current master reading
+and all past noises. This model-independent simulation has the
+right Gaussian mean and covariance at every step, so it reproduces
+any adaptive transcript including its private seed and stop.
+The symmetric likelihood test of the scalar master experiment
+has error $\Phi(-\sqrt N M(\eta)/2)$, and data processing gives
+the lower bound. This is the vector-response extension of the
+known-pair argument in §59 of the preceding volume. Both fixed
+parameters are chosen before any randomization. Letting
+$\eta\downarrow0$ proves the no-gap result and the scale limit.
+$\square$
+
+**Corollary 76.2 (Exact bounded-noise threshold).** On the same
+calibrated path suppose each standardized vector has error in the
+Euclidean ball of radius $\delta$. For $N\ge1$ and $\eta>0$
+there is exact worst-case classification if $2\delta<M(\eta)$,
+and the minimax randomized error is $1/2$ if $2\delta\ge M(\eta)$.
+For the unrestricted positive stratum the latter holds at
+every $\delta>0$.
+
+**Proof.** The projected midpoint test at $q_\eta$ succeeds below
+the threshold because the projected means are separated by
+at least $M(\eta)$. At and above the threshold, the midpoint
+response map for the pair $(0,\eta)$ is admissible at every query.
+The two underlying error maps can be fixed before the private seed.
+Both models then have identical transcripts even under adaptive
+queries and repetition. A fair guess attains the lower bound.
+For the unrestricted stratum choose $\eta$ small enough that its
+pair meets the threshold. $\square$
+
+The exact scalar calibration is the one in Theorem 63.6, including
+arbitrary prescribed finite families of scalar ages and shifts from
+its hypotheses. The new minimax statement uses one physical
+ground-presence stratum on that same calibration path and permits
+all adaptive queries in the stated vertex instruments. The full
+two-arm model away from the path is a larger composite experiment.
+
+## 追加锚（本行以下为增补区）
