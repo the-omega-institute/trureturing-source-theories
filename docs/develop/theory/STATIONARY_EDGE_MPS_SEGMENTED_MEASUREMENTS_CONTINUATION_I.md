@@ -2962,3 +2962,42 @@ For a common lower bound, select a pair attaining $E$. In one fixed original end
 The result restricts the negative variational route of Proposition 86.3 to signed or complex structure with genuinely high modes on both sides. The bound on the unrestricted minimax error at all fixed contrasts remains open. This section is derived from the independent Codex CLI note *Physical Haar ridge trials*, 9 December 2026, using the actual path and circulation identities in the cited base volume.
 
 ## 追加锚（本行以下为增补区）
+## 88. Bilateral Fourier control at the physical pair exponent
+
+Keep the actual stationary supplies and original Haar masses from §86. Write $E=E_{\rm pair}(h)$, $r=1/75$, $a=24/25$, $b=79/75$ and $R=b/a$. Let $P_i$ project onto the actual Haar Fourier label space of degree at most $n_i$ in class $i$, $Q_i=I-P_i$, and $c_0=12r^2$, $c_1=12r^2(1+h)^2$.
+
+**Theorem 88.1 (Additive physical Fourier decay).** The actual cross synthesis $D=U^*V$ of Proposition 86.3 satisfies
+$$
+ \|Q_0 D Q_1\|_{\rm HS}^2
+ \le4R^{2B}e^{-ET-T\Lambda_{c_0}((n_0+1)/T)-T\Lambda_{c_1}((n_1+1)/T)},
+$$
+where $\Lambda_c(\alpha)=2\alpha^2/c$ for $0\le\alpha\le c$ and $\Lambda_c(\alpha)=4\alpha-2c$ for $\alpha\ge c$. The estimate holds for every legal supply, with one common frame throughout the true blocks.
+
+*Proof.* For closure $\delta$ let $M=M_\delta(t)$ be the real physical transition. On the angular strip $|y|\le1$, put $s=1+\delta$, $S_t=u_tv_t^{\mathsf T}+v_tu_t^{\mathsf T}$ and $D_t=v_tv_t^{\mathsf T}-u_tu_t^{\mathsf T}$. The physical sine and cosine formulas in (84.1) give $\operatorname{Re}M_\delta(t+iy)=M+H$ with $H=(rs/2)(\cosh(2y)-1)S_t$ and $\operatorname{Im}M_\delta(t+iy)=(rs/2)\sinh(2y)D_t$. Both matrices $S_t,D_t$ have squared row norm $2/3$ because their squares are the zero-sum-plane projection. They have zero row sums. Their entries have modulus at most $2/3$ by representing them between projected coordinate vectors in that plane. Since $\cosh(2y)-1\le3y^2$ and $|\sinh(2y)|\le(15/4)|y|$, the real part of every complex entry is at least $a_*/3$ with $a_*=a-6r=22/25$. Principal square roots therefore remain holomorphic and period $\pi$ on the strip.
+
+Write the entrywise absolute value of the complex matrix as $M+H+Z$, $Z\ge0$. The square-root tangent inequality gives
+$$
+ \sum_j Z_{ij}\le r^2s^2\sinh(2y)^2/(4a_*),\qquad
+ \sum_j|H_{ij}|\le(rs/\sqrt2)(\cosh(2y)-1).
+$$
+For a second real frame $N=M_\epsilon(u)$ use its analogous quantities with imaginary shift $v$. Let $\rho=\rho(G(M,N))$ and normalize its positive right vector $\xi$ by $\min \xi_i=1$. Each row of $G$ lies entrywise between $a/3$ and $b/3$, so comparing $(G\xi)_i$ for two rows gives $1\le\xi_i\le R$. The minimum row sum bounds $\rho$ below by $a$, and the maximum row sum is at most one by Cauchy--Schwarz on the two stochastic rows. The complex absolute cross transfer is bounded by the tangent of the scalar jointly concave geometric mean at $(M_{ij},N_{ij})$. Thus its addition on $\xi$, from the first matrix and divided by $\xi_i$, is at most the sum of
+$$
+ \tfrac14(R^{3/2}-R^{-1/2})\sum_j |H_{ij}|,
+ \qquad \tfrac12 R^{3/2}\sum_j Z_{ij}.
+$$
+For the signed $H$ term subtract the midpoint of the allowed coefficient interval $[R^{-1/2},R^{3/2}]$ from $\sqrt{N_{ij}/M_{ij}}\,\xi_j$ and use the zero row sum. The second term is nonnegative. Since $R^{3/2}-R^{-1/2}\le R^2-1<16r$ and $R^{3/2}<6/5$, the sum is at most $[6\sqrt2\,s+(5/2)s^2]r^2 y^2<12a r^2s^2 y^2$. The same estimate holds for the other matrix. Thus the absolute cross transfer on the real Perron vector is bounded by $\rho\exp(c_\delta y^2+c_\epsilon v^2)$ times that vector, with $c_\delta=12r^2(1+\delta)^2$. The triangle inequality for each matrix-product entry gives $|(G_{\rm complex}^{\ell_b})_{ij}|\le (|G_{\rm complex}|^{\ell_b})_{ij}$. Starting from $e_j\le\xi/\xi_j$ and iterating on each positive-length true block bounds its complex matrix entry by $R\rho^{\ell_b}\exp(\ell_b(c_\delta y^2+c_\epsilon v^2))$.
+
+The true sector kernel is $3^{-B}\prod_b(G_{\rm complex}^{\ell_b})_{i_bj_b}$ by legal-path summation, in the fixed genuine endpoint tuple $((i_b,j_b))_b$. There is one common frame in each class, so the same real Perron vector estimate applies in every block. Squaring and summing the $9^B$ original endpoint tuples cancels $3^{-2B}$ exactly. Accordingly the squared norm of the shifted sector kernel, integrated over the original independent Haar probability measures, is at most $R^{2B}\exp[-ET+2T(c_0 y^2+c_1 v^2)]$. On an orientation component of mass $w$ the orthonormal Fourier basis is $w^{-1/2}$ times the ordinary exponentials supported there. The shifted Parseval identity thus retains exactly those original masses. In each quadrant of the Fourier indices choose signs of the shifts to multiply its squared coefficients by $e^{4|k|y+4|\ell|v}$. Retaining only $|k|>n_0$, $|\ell|>n_1$ and summing the four quadrants gives the upper bound with exponent $-ET+2T(c_0y^2+c_1v^2)-4(n_0+1)y-4(n_1+1)v$. Optimization over $y,v\in[0,1]$ gives the claimed functions. $\square$
+
+**Corollary 88.2 (Critical rate for the bilateral high-frequency block).** Choose $n_0=\lceil hT/4000\rceil$, $n_1=\lceil h(1+h)T/4000\rceil$ and $p=e^{-ET}$. Every trial $X=P_0 X P_1$ has
+$$
+ \|Q_0[D-\mathcal L_pX]Q_1\|_{\rm HS}^2
+    =\|Q_0D Q_1\|_{\rm HS}^2\le4R^{2B}e^{-2ET}.
+$$
+For $B=o(T)$ this meets the critical residual scale of Proposition 86.3. Every trial supported wholly in $Q_0$ and $Q_1$ has variational objective at most $4R^{2B}e^{-ET}$.
+
+*Proof.* A pair with the same genuine frame under the two classes has difference $rh\,v_tu_t^{\mathsf T}$. The row-sum deficit of its cross transfer is half the row sum of the squared root differences. Since the original entries are at least $a/3$ and each coordinate of $v_t$ has modulus at most $\sqrt{2/3}$, this deficit is at most $r^2h^2/(4a)=h^2/21600$. Therefore $E\le\bar E=-2\log(1-h^2/21600)\le2h^2/21599$. Both chosen $n_i+1$ are at least $T\sqrt{c_i\bar E}/2$, using $32{,}000{,}000<40{,}498{,}125$. The shifts $\sqrt{\bar E/(4c_i)}$ are at most one. Substituting them in the Fourier bound from Theorem 88.1 gives $4R^{2B}e^{-(E+\bar E)T}$. The bilateral residual equality follows because each of $J_0X$ and $XJ_1$ is killed on one side. For a trial lying wholly in the bilateral tail use $\mathcal L_p\ge pI$ and maximize the scalar quadratic with linear term bounded by $2\|Q_0DQ_1\|_{\rm HS}\|X\|_{\rm HS}$. $\square$
+
+The other three residual blocks in Proposition 86.3 still require estimation. This new physical estimate comes from the independent Codex CLI proof *Actual Markov cross-transfer control of the bilateral Fourier residual*, with all endpoint sums and exact contrasts retained. The true supplies, Gram operators and variational identity are those in §§85–87.
+
+## 追加锚（本行以下为增补区）
