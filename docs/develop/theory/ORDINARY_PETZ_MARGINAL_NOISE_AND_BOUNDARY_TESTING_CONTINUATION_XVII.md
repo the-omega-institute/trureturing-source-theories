@@ -366,3 +366,44 @@ The first inequality also uses nonnegativity of the retained relative entropy. T
 Theorem 983.4 already gives a two-flag violation for a product source with coherent reference blocks. Theorem 1033.2 locates the loss of the phase condition when the full reference is diagonal and the fine source carries opposite phases. The conditional-mutual-information conclusion uses two classical ends and an actual fixed diagonal $RE$ marginal. Bhattacharya's general ordinary recovery counterexample in §3 of the published version uses diagonal pinching with an off-diagonal reference. [Theory §983](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md#983-source-sensitive-finite-recovery-and-a-flagged-obstruction-beyond-the-collapse-window) · [Bhattacharya, arXiv:2309.02074v4](https://arxiv.org/abs/2309.02074v4)
 
 ## 追加锚（本行以下为增补区）
+## 1034. A half-area ordinary Petz guarantee for pure qubits
+
+Bhattacharya's question following Theorem 4 asks for a lower bound on the Bloch-sphere measure of pure inputs satisfying equation (4) for computational-basis pinching and a fixed faithful qubit reference. The same question for any orthonormal pinching basis is unitarily equivalent. Use natural logarithms, root fidelity, and area normalized to one. [Bhattacharya, arXiv:2309.02074v4, §3](https://arxiv.org/abs/2309.02074v4)
+
+**Theorem 1034.1 (At least half the pure inputs satisfy the ordinary recovery bound).** Let $B$ be any faithful qubit state and fix any orthonormal basis for diagonal pinching $\Phi$. Let $\mathcal R$ be the ordinary Petz map for $B,\Phi$. The pure qubit states $A$ with
+$$
+-2\log F(A,\mathcal R(\Phi(A)))\le D(A\Vert B)-D(\Phi(A)\Vert\Phi(B))
+$$
+have normalized Bloch-sphere area at least $1/2$. If $B$ is scalar or commutes with the pinching basis projections, the area is one. Otherwise let $u_3$ be the component of the first pinching projection's Bloch vector along the reference eigenaxis. The area is at least $1-|u_3|/2$.
+
+*Proof.* Write $J$ for the first pinching projection, $p=\operatorname{Tr}(AJ)$ and $a=\operatorname{Tr}(BJ)$. The actual ordinary return is
+$$
+Y=B^{1/2}\left[\frac pa J+\frac{1-p}{1-a}(I-J)\right]B^{1/2}.
+$$
+The two pinched matrices commute, so the rotated return is $Y(t)=B^{\pm it/2}Y B^{\mp it/2}$ at the parameter used in the averaged recovery theorem. Let $\lambda_\pm$ denote the reference eigenvalues in decreasing order, and put $\omega=\frac12\log(\lambda_+/\lambda_-)$. For pure $A$, $F(A,Y(t))^2=\operatorname{Tr}(A Y(t))$. In the reference eigenbasis the change in the squared root fidelity is therefore
+$$
+F(A,Y(t))^2-F(A,Y)^2
+=2\operatorname{Re}[(e^{\pm i\omega t}-1)Y_{+-}\overline{A_{+-}}].
+$$
+Let $\Delta=D(A\Vert B)-D(\Phi(A)\Vert\Phi(B))$. Theorem 2.1 of Junge, Renner, Sutter, Wilde and Winter and Jensen give $e^{-\Delta/2}\le\int \beta_0(t)F(A,Y(t))\,dt$. Cauchy–Schwarz bounds the last integral by $\bigl(\int\beta_0(t)F(A,Y(t))^2\,dt\bigr)^{1/2}$. The even Fourier transform $\phi(\omega)=\omega/\sinh\omega$ from Proposition 1033.1 lies in $(0,1]$. Thus $\operatorname{Re}(Y_{+-}\overline{A_{+-}})\ge0$ suffices for the ordinary bound. When $B$ is scalar, rotation is the identity. [Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1](https://arxiv.org/abs/1509.07127v3)
+
+For the remaining references write $B=(I+r\sigma_3)/2$, $J=(I+u\cdot\sigma)/2$ and $A=(I+n\cdot\sigma)/2$ in the reference eigenbasis, with $0<r<1$, $|u|=|n|=1$, and $\sigma$ the Pauli matrices. Set $v=(u_1,u_2,0)$ and $h=r u_3$. From the formula for $Y$,
+$$
+Y_{+-}=\sqrt{\lambda_+\lambda_-}\frac{p-a}{a(1-a)}J_{+-},\qquad
+4\operatorname{Re}(J_{+-}\overline{A_{+-}})=n\cdot v,\qquad
+2(p-a)=u\cdot n-h.
+$$
+Thus all $n$ with $(u\cdot n-h)(v\cdot n)\ge0$ satisfy the ordinary bound. If $v=0$, the condition holds everywhere and the pinching basis diagonalizes $B$.
+
+For $v\ne0$ let $X=u\cdot n$ and $Z=v\cdot n$ for uniform $n$ on the sphere. The coordinate $X$ is uniform on $[-1,1]$. Conditional on $X=x$, the latitude is a uniformly measured circle and
+$$
+Z=|v|^2x+|v|\,|u_3|\sqrt{1-x^2}\cos\vartheta,
+\qquad \vartheta\ \text{uniform on }[0,2\pi).
+$$
+In particular at $x>0$ at least half the points have $Z\ge0$. The antipodal map reverses both $X$ and $Z$. Pair the latitudes $x,-x$ for $0<x<1$. If $x>|h|$, the two signs of $X-h$ are positive and negative, respectively, and at least half of each paired latitude qualifies. If $x<|h|$, the signs agree, so each antipodal pair contains a qualifying point. Threshold latitudes have measure zero. Integration yields area at least $1/2$.
+
+When $x>|u_3|$, the displayed formula gives $Z>0$ at every point of the positive latitude. Since $|h|\le |u_3|$, both paired latitudes qualify everywhere. This band has area $1-|u_3|$, and the remainder contributes at least half its area. This proves $1-|u_3|/2$. $\square$
+
+The proof uses the actual ordinary Petz return throughout and the ensemble of all pure qubits in the original question. The lower bound allows arbitrarily ill-conditioned faithful references. The optimal universal area and publication priority remain open here.
+
+## 追加锚（本行以下为增补区）

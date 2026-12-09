@@ -1,0 +1,4 @@
+## 1034. A half-area ordinary Petz guarantee for pure qubits
+
+Bhattacharya's question following Theorem 4 asks for a lower bound on the Bloch-sphere measure of pure inputs satisfying equation (4) for computational-basis pinching and a fixed faithful qubit reference. The same question for any orthonormal pinching basis is unitarily equivalent. Use natural logarithms, root fidelity, and area normalized to one. [Bhattacharya, arXiv:2309.02074v4, §3](https://arxiv.org/abs/2309.02074v4)
+
