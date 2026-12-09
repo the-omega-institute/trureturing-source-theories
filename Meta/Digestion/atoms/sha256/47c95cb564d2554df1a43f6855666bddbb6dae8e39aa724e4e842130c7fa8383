@@ -1,0 +1,86 @@
+**Theorem 468.1 (The complete cusp strip at all warm subcap fields).**
+Set the physical cold field to $12\log2$. For every $p\in[3,4]$,
+$x\in[4/5,21/25]$, $y=2/5$, real $\phi$ and complex cold-block unitary
+$U\in U(2)\oplus U(2)$, take
+$\rho=UR(x,y,\phi)^pU^*/\operatorname{Tr}R^p$.
+Then $F_p(\rho)>1/100000$. Therefore at every physical warm field
+$0\le\beta_w\le12\log2$,
+$$
+ \Delta_p(\rho)>1/100000+\theta E_w(\rho)+(1-\theta)g(\rho).
+$$
+
+In particular this includes $\beta_w=3\log2$ and the whole moving cusp
+of Theorem 466.1. [Wu, arXiv:2610.33686v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**Proof.** Set $M=R/32$, $A=M^{p-1}$, $Z=M^p$,
+$T=\operatorname{Tr}Z$, $Q=\operatorname{Tr}Z_{00}$ and $B=T-Q$.
+This scalar scaling preserves $\rho$. Put
+$l=e^{\beta_c(p-1)/p}$, $k=e^{\beta_c/p}$, and
+$\gamma_c=pp'/[2(1+e^{\beta_c})]$.
+Let $u,v$ be the Bloch vectors of the cold blocks of $A$ and
+$a_z=-a/64,b_z=-b/64$ the longitudinal coordinates of the blocks
+of $M$. The attained maximum of the two directed mixed traces is
+$$
+ \begin{aligned}
+ W&=lb_z u_z+ka_z v_z,\\
+ V&=l|b_z||u_\perp|+k|a_z||v_\perp|,\\
+ J_*&=\tfrac l2\operatorname{Tr}(A_{00})\operatorname{Tr}(M_{11})
+      +\tfrac k2\operatorname{Tr}(M_{00})\operatorname{Tr}(A_{11})
+      +2\sqrt{W^2+V^2}.
+ \end{aligned}
+$$
+
+Indeed the vector pairing with a single $SO(3)$ rotation has coefficient
+matrix $lb_z u e_z^{\mathsf T}+ka_z e_z v^{\mathsf T}$ of rank at most two.
+The squared sum of its singular values is $W^2+V^2$.
+An oriented maximizing singular frame exists because the third
+singular value is zero. This also applies at transverse cancellation.
+
+Let $z_i$ be the four eigenvalues of $M$ and let $\lambda_j$ be the
+eigenvalues of the two actual blocks of $P_cZ$. The exact cold-orbit
+minimum is
+$$
+ \begin{aligned}
+ K&=\beta_c Q+T\log(4097/4096)+Q\log(Q/T)+B\log(B/T)
+       +\sum_i z_i^p\log(z_i^p)-\sum_j\lambda_j\log\lambda_j,\\
+ F_*&=\bigl[\gamma_c(4096Q+B-J_*)-\alpha_p(\beta_c)K\bigr]/T .
+ \end{aligned}
+$$
+
+The characteristic coefficients of $R$ are $e_1=51$,
+$e_2=658-x^2-y^2$, $e_3=1632-(2a+b)x^2-(a+2b)y^2$, and
+$e_4=1024-2ab(x^2+y^2)+x^2y^2-4d^2xy\cos\phi$.
+The replay checks opposite endpoint signs on four separated root
+intervals. Their total degree gives one simple positive root in each.
+Interval Newton localizes them on each parameter box. Newton divided
+differences interpolate each real power of $M$ at its four eigenvalues.
+The block entries therefore follow by substituting the polynomial into
+$I,M,M^2,M^3$. For the actual pinched blocks, half trace plus or minus
+Bloch length gives their two eigenvalues.
+
+All scalar expressions depend on phase through $\cos\phi$, so the
+domain $[3,4]\times[4/5,21/25]\times[0,1]$ in $(p,x,\phi/\pi)$ covers
+all phases. The outward Arb replay evaluates this whole closed box.
+It obtains interval derivatives using the implicit root formula
+$dr_i/dv=-(\partial_vP)(r_i)/P'(r_i)$ and interval chain rules.
+For a transverse norm $\nu=\|(a,b)\|_2$, the derivative is bounded
+in absolute value by $\|(\partial_v a,\partial_v b)\|_2$.
+The replay uses the exact norm derivative where the interval is away
+from zero and the symmetric bound at all possible zeros.
+Thus the bounds apply along each coordinate, including across
+the cusp by absolute continuity.
+
+For every admitted subbox with exact rational center $m$, half widths
+$h_i$ and outward derivative bounds $L_i$, the comparison is
+$F_*(v)\ge F_*(m)-\sum_i L_i h_i>1/100000$.
+Inconclusive boxes are bisected at rational points. The complete run
+admitted 62,271 boxes without a residual region and the least admitted
+bound exceeds $1.0000211480\cdot 10^{-5}$.
+The signed conditional split of §467 gives the theorem with the
+actual warm gain. $\square$
+
+The accompanying replay requires Python with python-flint. Its interval
+comparisons use 128-bit Arb arithmetic. Refinement decisions affect
+the subdivision and the strict outward comparisons determine admission.
+[Continuum replay](../../wu-cubic-cusp-468/replay.py)
+
