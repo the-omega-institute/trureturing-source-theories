@@ -1339,3 +1339,236 @@ The physical logarithmic-mean action and its length formulation come from [Maas,
 The PDE lift transports an observation obstruction, not nonlinear path lengths. No isometry with (23.1), no distinct intrinsic PDE transport distances and no Wasserstein identification are asserted. The coefficients are positive at each fixed $\varepsilon$ and uniformly positive over $\theta$ at that $\varepsilon$; they are not uniformly elliptic as $\varepsilon\downarrow0$. Boundary-loop conductivities grow and some distributed densities vanish. [*Scalar Euclidean Neumann finite-data aliases*, §§1–2](SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md) concerns finite averaged smooth-domain data; it supplies no all-data smooth Euclidean analogue of this result. Recovery of intrinsic nonlinear PDE transport on a fixed uniformly elliptic smooth domain remains outside this appendix. The proofs here are ordinary mathematics, with exact algebra checked separately; no Lean/kernel certification, ledger coverage or exhaustive literature-priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 24. Exact supplementary hub readout and its sharp noise modulus
+
+Use the graph transport action and the actual harmonic endpoint
+preparation of §23. For fixed $m\ge3$ and $0<Q<m/(m-1)$, allow the
+full moment fibre
+$$
+\mathcal F_m(Q)=\{x\in\mathbb R^m:\ \sum_i x_i=0,\ \sum_i x_i^2=Q\}.
+$$
+The graph is $K_{2,m}$, with edges $c_{ai}=1+x_i$, $c_{bi}=1-x_i$,
+boundary masses one and hub masses $\varepsilon\in(0,1)$. For each
+coordinate Cauchy–Schwarz on the remaining $m-1$ entries gives
+$|x_i|\le\sqrt{Q(m-1)/m}<1$. Use the leaf profiles $(2/5,3/5)$
+and $(3/5,2/5)$, harmonically extended and normalized as in §23
+with denominator $1+m\varepsilon/2$. Let $d_\varepsilon(x)$
+denote their physical graph transport distance.
+
+**Theorem 24.1 (Full moment fibre and an interior PDE sensor).**
+The complete boundary heat and dynamic Dirichlet-to-Neumann data are
+common to the fibre, both on the graph and in its edge-only metric
+graph lift with two degree-one boundary tips. On that lift, clamp
+the two tips at temperatures $1,0$ and measure one old hub temperature
+at equilibrium. Its value is
+$$
+Y_i=\frac12+\frac{x_i}{2(1+m-Q)} .
+\tag{24.1}
+$$
+The uniform limiting transport coefficient is
+$$
+D_m(x)=2\sqrt{\pi/5}\,(1-\min_i|x_i|^2)^{-1/4}.
+\tag{24.2}
+$$
+Here the estimated distance remains the graph transport target and
+the PDE supplies its physical observation.
+
+*Proof.* With $C$ the two-by-$m$ matrix of conductances, the moment
+identities give
+$$
+CC^{\mathsf T}=
+\begin{pmatrix}m+Q&m-Q\\ m-Q&m+Q\end{pmatrix},\qquad
+S_\varepsilon(s)=(m+s)I-\frac{CC^{\mathsf T}}{2+\varepsilon s}.
+$$
+The graph DC response is $s_0\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$
+with $s_0=(m-Q)/2$. Apply the edge-only lift of §23, replacing its
+global coefficient by $D_{\rm lift}=2m/\varepsilon$ and keeping
+$\tau=\varepsilon/2$. Add a unit loop at each original vertex $v$
+of conductivity $(D_{\rm lift}m_v-\deg_c v)/2$ and capacity density
+$\tau$ times its conductivity. These are positive since the old
+weighted degrees are $m$ and two. Every original unit edge also has
+capacity density $\tau$ times its conductivity. The same interval
+identity gives the core resolvent conormal matrix
+$F(s)[K+h(s)M_\varepsilon]$ before eliminating internal hubs, with
+$F(s)=\sqrt{\tau s}/\sinh\sqrt{\tau s}$ and
+$h(s)=D_{\rm lift}(\cosh\sqrt{\tau s}-1)$.
+The two identical unit leads preserve common boundary data by
+elimination. As in §23, inversion and uniqueness of the Laplace
+transform give common full tip heat data. At DC the loops are
+constant. The old port temperatures $U_a,U_b$ satisfy
+$U_a+U_b=1$ and $U_a-U_b=1/(1+2s_0)$ by the unit lead balance.
+The old hub is an interior vertex and its Kirchhoff balance gives
+$Y_i=((1+x_i)U_a+(1-x_i)U_b)/2$, which proves (24.1).
+
+For the transport limit the current minimization of §23 applies
+with all $m$ hubs. Set $k_i=(1-x_i^2)/2$, $k_*=\max_i k_i$,
+$Z=\sum_i z_i$, and $S_\ell=p_a+\sum_i(1+x_i)z_i/2$.
+The minimized limiting action density is
+$\sum_i\dot z_i^2/(2z_i)+\dot S_\ell^2/\sum_i k_i z_i$.
+Radial pooling gives the lower density
+$\dot Z^2/(2Z)+\dot S_\ell^2/(k_*Z)$ and a cycloid into a
+maximizing hub attains it. This path fits the simplex. In fact
+$\min_i|x_i|^2\le Q/m<1/(m-1)\le1/2$, so its maximum hidden
+mass is bounded above by $2\sqrt2/(5\pi)<2/5$. Since $S_\ell$
+stays in $[2/5,3/5]$, both leaf probabilities remain positive.
+The cycloid energy is $4\pi/(5\sqrt{2k_*})$. Apply the
+uniform mobility bound and true-endpoint recovery of §23 with
+the fixed incidence right inverse and the uniform mixture on
+the $m+2$ vertices. This yields uniform convergence of
+$d_\varepsilon/\sqrt{\varepsilon\log(1/\varepsilon)}$ to
+(24.2). $\square$
+
+**Theorem 24.2 (Sharp one-sensor noise loss).**
+For $m=3,Q=24/25$, put $A=4/5$, $u=A/2$,
+$C_*=2\sqrt{\pi/5}$ and
+$$
+\kappa=\frac{C_*u\sqrt{6A}}{4(1-u^2)^{5/4}} .
+\tag{24.3}
+$$
+One exact labelled hub reading determines $d_\varepsilon$ for every
+$\varepsilon$ and $D_3$. In normalized coordinate units, for error
+at most $\eta$ and absolute loss, the minimax risk for $D_3$ at
+one predetermined hub is $\kappa\sqrt{\eta/2}+O(\eta)$.
+If a private seed chooses the single queried label and the bounded
+three-coordinate error vector is fixed before that seed, the
+minimax risk is $\kappa\sqrt{\eta/2}/3+O(\eta)$.
+
+*Proof.* Given one coordinate $x$, the other two coordinates are
+$(-x\pm\sqrt{2Q-3x^2})/2$. Permuting two hubs acts isometrically
+on the graph action with the actual prepared endpoints, so this
+solves the exact recovery assertion. Write $\Phi(x)$ for (24.2)
+under that reconstruction. It is even and locally Lipschitz in
+$(-A,A)$. At $x=A-h$ for small $h\ge0$, the minimum absolute
+coordinate is $(A-h-\sqrt{6Ah-3h^2})/2$. Hence
+$$
+\Phi(A-h)=\Phi(A)-\kappa\sqrt h+R(h)
+$$
+where $R$ is Lipschitz near zero. Indeed the expression is analytic
+in $\sqrt h$, and removing its constant and linear terms leaves
+$h$ times an analytic function of $\sqrt h$, with bounded derivative
+in $h$. Together with the interior Lipschitz bounds and the other
+endpoint by symmetry, this gives the uniform oscillation at distance
+$\delta$ as $\kappa\sqrt\delta+O(\delta)$, using
+$|\sqrt h-\sqrt{h'}|\le\sqrt{|h-h'|}$. The endpoint pair attains
+the leading constant. The midrange of feasible target values
+at each reply attains half of the oscillation at distance
+$2\eta$. A pair with the same midpoint reply proves the matching
+lower bound, also for arbitrary randomized estimates.
+
+For a private choice of one label, query uniformly and use that
+same midrange. At most one coordinate can have absolute value
+larger than any fixed $A_0\in(\sqrt{Q/2},A)$, so at least two
+labels give uniformly $O(\eta)$ errors and the exceptional label
+contributes at most one third of the fixed-hub risk.
+For the lower bound, choose uniformly a hidden label $j$ before
+the seed and use equally likely endpoint alternatives $x_j=A$
+and $x_j=A-2\eta$, with the other coordinates filled by the
+quadratic formula. In the two experiments prescribe the same
+reply $A-\eta$ at $j$ and the exact readings at other hubs.
+The independent seed queries $j$ with probability $1/3$
+after averaging over this prior. On that event the estimator
+has the same output in the two experiments. The triangle
+inequality yields one third of the fixed-hub two-point lower
+bound. Equation (24.1) gives the conversion from physical
+temperature error to $\eta$. $\square$
+
+**Theorem 24.3 (Optimal number of exact supplementary readings).**
+For the full positive moment fibre, $m-2$ distinct exact hub
+readings suffice to recover the unordered parameters and
+$d_\varepsilon$ for every $\varepsilon$, as well as $D_m$. For
+any adaptive privately randomized rule with hard cap $k\le m-3$,
+there is a fixed input where the probability of wrong recovery
+of $D_m$ is at least
+$$
+\frac12\frac{\binom{m-k}{3}}{\binom m3}.
+\tag{24.4}
+$$
+This also holds for the unordered parameters and for the finite
+graph distance at all sufficiently small $\varepsilon>0$.
+
+*Proof.* The unobserved two roots are determined up to interchange
+by their remaining sum and sum of squares. For the lower bound
+let $c=\sqrt{Q/[m(m-1)]}$ and choose an unordered triple $J$
+uniformly before the private seed. In both alternatives put
+$c$ on every label outside $J$. In the first put the values
+$(c,c,-(m-1)c)$ on the triple. In the second rotate its centered
+vector in the plane of zero triple sum by a common small positive
+angle, toward the direction $(1,-1,0)$. The initial centered
+vector is a positive multiple of $(1,1,-2)$, orthogonal to that
+direction. Thus for sufficiently small nonzero angle the second
+of the two initially equal positive entries decreases to a
+value strictly between zero and $c$, the first increases, and
+the last entry stays below $-c$. The triple's first and second
+moments are preserved. The target $D_m$ changes by a fixed
+positive amount, independent of the label triple. The moment
+bound in the theorem's setup guarantees physical positivity.
+
+For each seed, run the rule on the common transcript returning
+$c$, padding its distinct queries to $k$ if it stops early.
+Such prefixes have physical completions from an untouched triple.
+With probability $\binom{m-k}{3}/\binom m3$ over the triple, the
+entire queried list avoids it. On that event the two alternatives
+have identical transcripts. A fair independent choice of the
+alternative then gives the error-probability lower bound (24.4)
+after averaging over the seed and triple. The same argument
+gives an absolute-loss floor of (24.4) times the target gap.
+All alternatives are chosen before the private seed. Uniform
+transport convergence and permutation symmetry transfer the
+distinct target values to the finite graph distances for
+sufficiently small $\varepsilon$. $\square$
+
+**Proposition 24.4 (Joint small-mass and small-noise transfer).**
+On the calibrated fixed-$m$ fibre, the approximation of the scaled
+physical graph distance by its limiting coefficient has uniform
+error $O(\log(1/\varepsilon)^{-1/2})$. For the single labelled
+$K_{2,3}$ measurement, the same leading minimax constant as for the
+limiting coefficient applies to the scaled finite-mass distance if
+the normalized observation error $\eta\to0$ and
+$\eta\log(1/\varepsilon)\to\infty$.
+
+*Proof.* Let $L=\log(1/\varepsilon)$,
+$\sigma=\exp(-\sqrt L)$, and $\beta=(1-L^{-1/2})^{-1}$.
+The uniform mobility upper bound of §23 is
+$B_e^\varepsilon(P)\le\beta c_e(z_h+\sigma)$.
+For an arbitrary physical path $P$, add $\sigma$ to each hub mass
+and divide its new mass and current by $1+m\sigma$. This preserves
+the continuity equation. The limiting path action is at most
+$\beta/(1+m\sigma)$ times the scaled physical action. Each new
+endpoint differs from its pure-leaf limit by $O(\sigma)$ and has
+hub masses at least $\sigma/(1+m\sigma)$.
+Join each pure-leaf endpoint to the new endpoint by the
+squared-parameter interpolation of §23. A fixed incidence right
+inverse gives a current proportional to the interpolation derivative
+with vector size $O(\sigma)$. The limiting mobility on its support
+is bounded below by a constant times the interpolation parameter
+times $\sigma$. Its limiting action is therefore $O(\sigma)$.
+The triangle inequality for the limiting length, obtained by
+rescaling concatenated path actions, bounds the endpoint error
+by $O(\sqrt\sigma)$. This proves the uniform lower bound
+on the scaled physical distance with error $O(L^{-1/2})$.
+
+For the upper bound, the mixed cycloid recovery of §23 with mixing
+$1/L$ and connector times $L^{-1/2}$ has scaled connector actions
+$O(L^{-1/2})$. The central mobility differs by relative
+$O(\log L/L)$, and rescaling the central time interval costs
+relative $O(L^{-1/2})$. The limit distance is uniformly
+bounded away from zero, so taking square roots gives the stated
+uniform absolute error.
+
+For any estimate, the two worst absolute losses for the finite
+scaled target and the limiting target differ by at most their
+uniform distance. Taking the two infima proves the same bound
+on the minimax risks. Under the displayed joint scale, that bound
+is $o(\sqrt\eta)$, which transfers the exact leading constant.
+$\square$
+
+The physical lift and endpoint action are inherited from §23.
+For the hidden-triple query method on a different spectral target,
+see [Metric hidden Betti sensor and frequency counts](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md).
+The DC computation, the sharp single-coordinate noise constants
+and the positive-moment transport inversion are supplied by an
+independent ordinary proof and exact algebraic replay. The joint
+finite-mass transfer uses the uniform path comparison above.
+
+## 追加锚（本行以下为增补区）

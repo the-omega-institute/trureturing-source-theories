@@ -1,0 +1,63 @@
+**Theorem 24.1 (Full moment fibre and an interior PDE sensor).**
+The complete boundary heat and dynamic Dirichlet-to-Neumann data are
+common to the fibre, both on the graph and in its edge-only metric
+graph lift with two degree-one boundary tips. On that lift, clamp
+the two tips at temperatures $1,0$ and measure one old hub temperature
+at equilibrium. Its value is
+$$
+Y_i=\frac12+\frac{x_i}{2(1+m-Q)} .
+\tag{24.1}
+$$
+The uniform limiting transport coefficient is
+$$
+D_m(x)=2\sqrt{\pi/5}\,(1-\min_i|x_i|^2)^{-1/4}.
+\tag{24.2}
+$$
+Here the estimated distance remains the graph transport target and
+the PDE supplies its physical observation.
+
+*Proof.* With $C$ the two-by-$m$ matrix of conductances, the moment
+identities give
+$$
+CC^{\mathsf T}=
+\begin{pmatrix}m+Q&m-Q\\ m-Q&m+Q\end{pmatrix},\qquad
+S_\varepsilon(s)=(m+s)I-\frac{CC^{\mathsf T}}{2+\varepsilon s}.
+$$
+The graph DC response is $s_0\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$
+with $s_0=(m-Q)/2$. Apply the edge-only lift of §23, replacing its
+global coefficient by $D_{\rm lift}=2m/\varepsilon$ and keeping
+$\tau=\varepsilon/2$. Add a unit loop at each original vertex $v$
+of conductivity $(D_{\rm lift}m_v-\deg_c v)/2$ and capacity density
+$\tau$ times its conductivity. These are positive since the old
+weighted degrees are $m$ and two. Every original unit edge also has
+capacity density $\tau$ times its conductivity. The same interval
+identity gives the core resolvent conormal matrix
+$F(s)[K+h(s)M_\varepsilon]$ before eliminating internal hubs, with
+$F(s)=\sqrt{\tau s}/\sinh\sqrt{\tau s}$ and
+$h(s)=D_{\rm lift}(\cosh\sqrt{\tau s}-1)$.
+The two identical unit leads preserve common boundary data by
+elimination. As in §23, inversion and uniqueness of the Laplace
+transform give common full tip heat data. At DC the loops are
+constant. The old port temperatures $U_a,U_b$ satisfy
+$U_a+U_b=1$ and $U_a-U_b=1/(1+2s_0)$ by the unit lead balance.
+The old hub is an interior vertex and its Kirchhoff balance gives
+$Y_i=((1+x_i)U_a+(1-x_i)U_b)/2$, which proves (24.1).
+
+For the transport limit the current minimization of §23 applies
+with all $m$ hubs. Set $k_i=(1-x_i^2)/2$, $k_*=\max_i k_i$,
+$Z=\sum_i z_i$, and $S_\ell=p_a+\sum_i(1+x_i)z_i/2$.
+The minimized limiting action density is
+$\sum_i\dot z_i^2/(2z_i)+\dot S_\ell^2/\sum_i k_i z_i$.
+Radial pooling gives the lower density
+$\dot Z^2/(2Z)+\dot S_\ell^2/(k_*Z)$ and a cycloid into a
+maximizing hub attains it. This path fits the simplex. In fact
+$\min_i|x_i|^2\le Q/m<1/(m-1)\le1/2$, so its maximum hidden
+mass is bounded above by $2\sqrt2/(5\pi)<2/5$. Since $S_\ell$
+stays in $[2/5,3/5]$, both leaf probabilities remain positive.
+The cycloid energy is $4\pi/(5\sqrt{2k_*})$. Apply the
+uniform mobility bound and true-endpoint recovery of §23 with
+the fixed incidence right inverse and the uniform mixture on
+the $m+2$ vertices. This yields uniform convergence of
+$d_\varepsilon/\sqrt{\varepsilon\log(1/\varepsilon)}$ to
+(24.2). $\square$
+
