@@ -1,0 +1,37 @@
+**Theorem 1031.1 (Bounded total loss and vanishing recovery fidelity).** There are product references and product flag groupings, with faithful finite local references, for which the maximum local removed entropy tends to zero, the true total removed entropy tends to $3\pi$, and the exact ordinary decode of the coarse source has root fidelity tending to zero with the original fine source. The full trace distance tends to two.
+
+*Proof.* On the two-dimensional lower band set
+$$
+M=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+A_0=\begin{pmatrix}1&1\\0&2\end{pmatrix},\qquad
+N_\varepsilon=(I-\varepsilon A_0)M.
+$$
+For $0<\varepsilon<1/2$, $N_\varepsilon$ is real symmetric with determinant $(1-\varepsilon)(1-2\varepsilon)$ and trace $3-5\varepsilon$. It is positive definite. The matrix $T_\varepsilon=I-\varepsilon A_0$ is a strict contraction. Indeed $A_0+A_0^*-\tfrac12 A_0^*A_0=\left(\begin{smallmatrix}3/2&1/2\\1/2&3/2\end{smallmatrix}\right)>0$. Thus $c=M^2$, $C=N_\varepsilon^2$ satisfy $0<C<c$ and $\sqrt Cc^{-1/2}=T_\varepsilon$.
+
+Take a two-dimensional upper band and the two faithful signed reference flags
+$$
+ B_\pm(s)=\frac1{2(2+s\operatorname{Tr}c)}
+ \begin{pmatrix}I_2&\pm\sqrt{s}\sqrt{c-C}\\
+ \pm\sqrt{s}\sqrt{c-C}&sc\end{pmatrix}.
+$$
+Their Schur complements are $sC$ before normalization, and their actual retained marginal is $\operatorname{diag}(I_2,sc)/(2+s\operatorname{Tr}c)$. Erase the sign flag at each site. In the lower band the diagonal-reference decoder appends the uniform flag and preserves the input. The limiting ordinary decoder has the same flag weights and conditional isometries whose overlap with the diagonal decoder is $T_\varepsilon$ for either sign.
+
+For $n\ge2$ sites use
+$$
+v_\pm=(1,\pm i)/\sqrt2,\qquad
+\psi_n=(v_+^{\otimes n}+v_-^{\otimes n})/\sqrt2 .
+$$
+The fine source is the pure retained state $|\psi_n\rangle\langle\psi_n|$ with independent uniform environmental flags. The diagonal decoder exactly returns it. Every one-site marginal of the retained source is $I_2/2$ on the lower band. Thus the diagonal loss in §1029 is zero and each site contributes
+$$
+ y=-\log[(1-\varepsilon)(1-2\varepsilon)]
+$$
+to the limiting removed entropy, by the determinants of $M,N_\varepsilon$. The full collective root fidelity in the limiting model is $|z_n|$. Each flag string has the same weight under both states, and the conditional pure-state overlap is
+$$
+z_n=\langle\psi_n,T_\varepsilon^{\otimes n}\psi_n\rangle
+ =\operatorname{Re}\bigl[(1-(3+i)\varepsilon/2)^n\bigr]
+  +\operatorname{Re}\bigl[((1+i)\varepsilon/2)^n\bigr].
+$$
+The equality follows by evaluating the two diagonal and two cross matrix elements of $T_\varepsilon$ in the orthonormal pair $v_+,v_-$. Choose $\varepsilon=\pi/n$ for $n>2\pi$. Then $ny\to3\pi$, $y\to0$, and $z_n\to e^{-3\pi/2}\cos(\pi/2)=0$. The pure-state formula on each flag string gives full trace distance $2\sqrt{1-|z_n|^2}$.
+
+At each finite $n$ choose a positive $s_n$ small enough that the physical errors in each site log expansion and decoder action are less than $n^{-2}$. Such a choice exists by the fixed-profile convergence and its finite-dimensional isometry representation. Tensor telescoping and the product log formula then make both total errors tend to zero. The true removed entropy of the finite physical experiment has the same limit. The local true losses differ from $y$ by at most the chosen log errors. The exact ordinary decode has the same limiting trace distance, hence its root fidelity tends to zero by the trace-distance and fidelity inequalities. $\square$
+
