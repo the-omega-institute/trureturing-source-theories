@@ -1,0 +1,12 @@
+## 26. Centered preparations and the joint inverse limit
+
+Keep the positive continuum fibre and the harmonic probability states of
+§25. For a center $t$ and separation $h\ne0$ with $|t|+|h|/2<1$, set
+$$
+ F_{x,h}(t)=h^{-2}W_x(\mu_{x,t-h/2},\mu_{x,t+h/2})^2 .
+$$
+
+Write $g_0=137966227/518453760$ and $\kappa=8375/3731296$ as in
+Theorem 25.1. Two particular coefficients of the fibre are
+$x^B=(4/5,-2/5,-2/5)$ and its negative.
+
