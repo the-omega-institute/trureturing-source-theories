@@ -1,0 +1,32 @@
+**Lemma 1032.1 (A conditional complex comparison at finite spectra).** For one site and an environment state $\tau$, let $\mathcal V(P)=P\otimes\tau$ and $\mathcal R_B$ be its exact ordinary decoder. For faithful $B,\tau,q$, there are fixed isometry lifts $V,L$ of these channels with overlap
+$$
+T=V^*L=\mathbb E_\tau[B^{1/2}(q\otimes\tau)^{-1/2}],
+\qquad
+Y=\mathbb E_\tau[\log(q\otimes\tau)-\log B],
+\quad
+\mathbb E_\tau(Z)=\operatorname{Tr}_E[(I\otimes\tau)Z].
+$$
+The matrix $Y$ is positive. For all complex retained vectors $v,w$,
+$$
+|v^*(I-T)w|\le\alpha(q)\sqrt{v^*Yv}\sqrt{w^*Yw},
+\qquad
+2(I-\operatorname{Re}T)\le\kappa(q)Y ,
+\tag{1032.1}
+$$
+with the exact spectral expressions $\alpha,\kappa$ of §1029 available as constants. If the vectors are supported on a union of eigenspaces of $q$, only their distinct eigenvalues are used in the two constants. Moreover $\operatorname{Tr}(P Y)$ is the true local loss for the physical pair $P\otimes\tau,B$.
+
+*Proof.* Diagonalize $\tau$ with eigenvectors $|\ell\rangle$ and weights $\tau_\ell$. The appending isometry uses the environment purification $\sum_\ell\sqrt{\tau_\ell}|\ell,\ell\rangle$. On the same added ancilla the ordinary recovery isometry uses Kraus matrices $B^{1/2}(q^{-1/2}\otimes|\ell\rangle)$. Summing their cross-products gives $T$ as stated. Both maps are isometries because $\operatorname{Tr}_E B=q$ and $\tau$ has trace one. Hence $\|T\|\le1$.
+
+Write $D=q\otimes\tau$, $M=\sqrt D$, $N=\sqrt B$, and $G=M-N$. The second resolvent identity for the log difference gives
+$$
+\log D-\log B
+= \mathrm D\log_D[MG+GM]
++2\int_0^\infty(M+tI)^{-1}G(N+tI)^{-1}G(M+tI)^{-1}\,dt .
+$$
+Indeed the derivative of $\log((M+tG)^2)=2\log(M+tG)$ identifies the linear term. The integral is positive even when $G$ is indefinite. Also $MG+GM=D-B+G^2$, and
+$$
+\mathbb E_\tau[D^{-1/2}(D-B)D^{-1/2}]
+=q^{-1/2}(\operatorname{Tr}_E D-\operatorname{Tr}_E B)q^{-1/2}=0 .
+$$
+Consequently $X=\mathbb E_\tau[D^{-1/2}(MG+GM)D^{-1/2}]\ge0$. In the product eigenbasis of $q$ and $\tau$, the conditional expectation uses the same environment eigenvector on both sides of each entry. The eigenvalue ratios in the logarithmic and Sylvester divided differences reduce to the ratios of eigenvalues of $q$. This gives $Y\ge K(q)\circ X$ and $I-T=S(q)\circ X$ with the symbols of §1029. The positive rank-one decomposition and the complex matrix norm argument of that section yield (1032.1). For the restricted version take the principal matrices on the selected spectral groups. Finally the product logarithm and $\operatorname{Tr}_E(P\otimes\tau)=P$ give $\operatorname{Tr}(PY)=D(P\otimes\tau\Vert B)-D(P\Vert q)$. $\square$
+

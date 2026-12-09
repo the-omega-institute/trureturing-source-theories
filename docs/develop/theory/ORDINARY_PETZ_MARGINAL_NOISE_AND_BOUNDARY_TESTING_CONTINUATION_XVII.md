@@ -198,3 +198,85 @@ The equality follows by evaluating the two diagonal and two cross matrix element
 At each finite $n$ choose a positive $s_n$ small enough that the physical errors in each site log expansion and decoder action are less than $n^{-2}$. Such a choice exists by the fixed-profile convergence and its finite-dimensional isometry representation. Tensor telescoping and the product log formula then make both total errors tend to zero. The true removed entropy of the finite physical experiment has the same limit. The local true losses differ from $y$ by at most the chosen log errors. The exact ordinary decode has the same limiting trace distance, hence its root fidelity tends to zero by the trace-distance and fidelity inequalities. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1032. Finite ordinary reconstruction for entangled retained inputs
+
+Use natural logarithms and full trace norm. The partial trace at site $j$ discards $E_j$ from $R_j\otimes E_j$. The faithful or supported reference is $B_j$, with actual retained reference $q_j=\operatorname{Tr}_{E_j}B_j$. All inverses use the retained support. The full reference and channel are the products of the physical local references and partial traces. The product ordinary decoder is denoted by $\mathcal R$. The source on the retained systems can be entangled, and its state is denoted by $F$ with one-site marginals $F_j$. Root fidelity is denoted by $\mathsf F$.
+
+**Lemma 1032.1 (A conditional complex comparison at finite spectra).** For one site and an environment state $\tau$, let $\mathcal V(P)=P\otimes\tau$ and $\mathcal R_B$ be its exact ordinary decoder. For faithful $B,\tau,q$, there are fixed isometry lifts $V,L$ of these channels with overlap
+$$
+T=V^*L=\mathbb E_\tau[B^{1/2}(q\otimes\tau)^{-1/2}],
+\qquad
+Y=\mathbb E_\tau[\log(q\otimes\tau)-\log B],
+\quad
+\mathbb E_\tau(Z)=\operatorname{Tr}_E[(I\otimes\tau)Z].
+$$
+The matrix $Y$ is positive. For all complex retained vectors $v,w$,
+$$
+|v^*(I-T)w|\le\alpha(q)\sqrt{v^*Yv}\sqrt{w^*Yw},
+\qquad
+2(I-\operatorname{Re}T)\le\kappa(q)Y ,
+\tag{1032.1}
+$$
+with the exact spectral expressions $\alpha,\kappa$ of §1029 available as constants. If the vectors are supported on a union of eigenspaces of $q$, only their distinct eigenvalues are used in the two constants. Moreover $\operatorname{Tr}(P Y)$ is the true local loss for the physical pair $P\otimes\tau,B$.
+
+*Proof.* Diagonalize $\tau$ with eigenvectors $|\ell\rangle$ and weights $\tau_\ell$. The appending isometry uses the environment purification $\sum_\ell\sqrt{\tau_\ell}|\ell,\ell\rangle$. On the same added ancilla the ordinary recovery isometry uses Kraus matrices $B^{1/2}(q^{-1/2}\otimes|\ell\rangle)$. Summing their cross-products gives $T$ as stated. Both maps are isometries because $\operatorname{Tr}_E B=q$ and $\tau$ has trace one. Hence $\|T\|\le1$.
+
+Write $D=q\otimes\tau$, $M=\sqrt D$, $N=\sqrt B$, and $G=M-N$. The second resolvent identity for the log difference gives
+$$
+\log D-\log B
+= \mathrm D\log_D[MG+GM]
++2\int_0^\infty(M+tI)^{-1}G(N+tI)^{-1}G(M+tI)^{-1}\,dt .
+$$
+Indeed the derivative of $\log((M+tG)^2)=2\log(M+tG)$ identifies the linear term. The integral is positive even when $G$ is indefinite. Also $MG+GM=D-B+G^2$, and
+$$
+\mathbb E_\tau[D^{-1/2}(D-B)D^{-1/2}]
+=q^{-1/2}(\operatorname{Tr}_E D-\operatorname{Tr}_E B)q^{-1/2}=0 .
+$$
+Consequently $X=\mathbb E_\tau[D^{-1/2}(MG+GM)D^{-1/2}]\ge0$. In the product eigenbasis of $q$ and $\tau$, the conditional expectation uses the same environment eigenvector on both sides of each entry. The eigenvalue ratios in the logarithmic and Sylvester divided differences reduce to the ratios of eigenvalues of $q$. This gives $Y\ge K(q)\circ X$ and $I-T=S(q)\circ X$ with the symbols of §1029. The positive rank-one decomposition and the complex matrix norm argument of that section yield (1032.1). For the restricted version take the principal matrices on the selected spectral groups. Finally the product logarithm and $\operatorname{Tr}_E(P\otimes\tau)=P$ give $\operatorname{Tr}(PY)=D(P\otimes\tau\Vert B)-D(P\Vert q)$. $\square$
+
+**Theorem 1032.2 (Actual finite reconstruction with entangled retained input).** Put $\widetilde\rho=F\otimes\bigotimes_j\tau_j$ and define
+$$
+d_j=D(F_j\otimes\tau_j\Vert B_j)-D(F_j\Vert q_j),
+\qquad u=\sum_j\alpha(q_j)d_j.
+$$
+Assume the local relative entropies are finite. The true loss of $\widetilde\rho$ against the product reference is exactly $\sum_j d_j$. For the ordinary return there is the bound
+$$
+\mathsf F(\widetilde\rho,\mathcal R(F))\ge(1-u)_+,\qquad
+\|\widetilde\rho-\mathcal R(F)\|_1^2
+\le4(1-(1-u)_+^2)\le8u.
+\tag{1032.2}
+$$
+There is no assumption on the eigenvalues of the reference or on the number of sites. A common untouched quantum reference for the retained input is allowed. In one site the bound $\|\widetilde\rho-\mathcal R(F)\|_1^2\le4\kappa(q)d_1$ also holds.
+
+*Proof.* The entropy identity follows by cancelling the entropy of $F$ in the two relative entropies and expanding the logarithms of the product references. For the overlap of purifications of the two states use $\operatorname{Tr}(F\bigotimes_jT_j)$ with the isometries of Lemma 1032.1. The bilinear estimate factors the local $I-T_j$ through $Y_j^{1/2}$ on both sides with intervening norm at most $\alpha(q_j)$. Tensor telescoping uses contractions on the remaining sites. Thus the deficit of the complex overlap has modulus at most $\sum_j\alpha(q_j)\operatorname{Tr}(F_jY_j)=u$. The pure-state trace formula and partial trace give (1032.2). The one-site real-part estimate instead gives $1-\operatorname{Re}\operatorname{Tr}(FT)\le\kappa(q)d_1/2$. The same estimates apply when an identity factor is present in the overlap. The entropy identity also cancels the joint entropy of the retained systems and untouched reference if the reference state for this factor is kept the same.
+
+For singular data, restrict $q_j$ to its support and take a faithful environment state $\omega_j$. Smooth $B_j$ by mixing with $q_j\otimes\omega_j$ and smooth $\tau_j$ by the same proportion with $\omega_j$. This keeps $q_j$ fixed. The local fine entropies converge by joint convexity for the upper limit and lower semicontinuity for the lower limit. All ordinary decoders converge by square-root continuity and fixed retained inverse. Root fidelity and trace norm pass to the limit. $\square$
+
+**Corollary 1032.3 (Global source correlations with product site marginals).** Let the actual fine source $\rho$ be arbitrary across all sites and suppose its one-site fine marginals obey $\rho_j=F_j\otimes\tau_j$. Here $F$ is its actual retained state. Put $b=D(\rho\Vert F\otimes\bigotimes_j\tau_j)$. Then its true loss decomposes as
+$$
+\Delta=b+\sum_j d_j,\qquad
+\|\rho-\mathcal R(F)\|_1\le \sqrt{2b}+\sqrt{8\sum_j\alpha(q_j)d_j}.
+\tag{1032.3}
+$$
+In particular, if each $q_j$ has at most $k$ distinct positive eigenvalues, the squared trace error is at most $(2+8A_k)\Delta$, with $A_k$ from §1029. The same conclusion holds when the local product pairs and the physical pairs have finite loss and $\sum_j\operatorname{Tr}[(\rho_j-F_j\otimes\tau_j)\log B_j]\le0$, with logs taken on the supports.
+
+*Proof.* The product logs give the exact identity for arbitrary $\rho$
+$$
+\Delta=b+\sum_j d_j
+-\sum_j\operatorname{Tr}[(\rho_j-F_j\otimes\tau_j)\log B_j].
+$$
+Indeed the relative entropy $b$ adds the entropy difference between $\rho$ and its product of the retained and separate environment marginals. The remaining terms read only the site marginals against the reference log. Under the first hypothesis the final sum vanishes, and under the second it has the sign needed to bound $b+\sum_j d_j$ by $\Delta$. Apply quantum Pinsker to $\rho$ and $\widetilde\rho$ and Theorem 1032.2 to $\widetilde\rho$ and $\mathcal R(F)$. Scalar Cauchy–Schwarz gives the squared estimate. All comparisons use the actual ordinary map for the product reference. $\square$
+
+
+**Corollary 1032.4 (Sharp exponential comparison on scalar spectral sectors).** Suppose the support of each $F_j$ lies in one eigenspace of $q_j$. In the product-environment setting of Theorem 1032.2 one has
+$$
+\mathsf F(\widetilde\rho,\mathcal R(F))\ge \exp\!\left(-\tfrac12\sum_j d_j\right).
+$$
+The exponent $1/2$ is optimal, including with faithful references.
+
+*Proof.* First use faithful $\tau,B$. Compress the local $T$ of Lemma 1032.1 to the active eigenspace of $q$ with eigenvalue $q_*>0$. This compression is $\widehat T=\sum_\ell \tau_\ell (q_*\tau_\ell)^{-1/2}P_*\langle\ell|\sqrt B|\ell\rangle P_*$ on that sector. It is positive definite there. Jensen's operator logarithm inequality for the weighted sum, then for the compression of $\sqrt B$ to the retained sector and fixed environment eigenvector, gives $\log\widehat T\ge-\widehat Y/2$ for the corresponding compression of $Y$. The source is supported on the tensor product of the sectors. Its purification overlap is $\operatorname{Tr}(F\bigotimes_j\widehat T_j)$, which is positive. Scalar Jensen for the spectral measure of the product gives a lower bound by $\exp(\sum_j\operatorname{Tr}(F_j\log\widehat T_j))\ge\exp(-\sum_j d_j/2)$. Smoothing as in Theorem 1032.2 extends the bound to the supported cases. For sharpness use a product reference $q\otimes\omega$ and an environment source pure in an eigenvector of $\omega$ of eigenvalue $\lambda>0$. The ordinary decoder appends $\omega$, the loss is $-\log\lambda$, and root fidelity is $\sqrt{\lambda}$. $\square$
+
+The finite comparison here uses the physical marginal identity before the conditional Schur bound. It covers arbitrary changes of those spectra per site, as well as correlations across sites that obey the stated local condition. The signed interaction term identifies the remaining issue for arbitrary locally correlated states. [One-site spectral-count bound](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#949-nontracial-product-sources-and-the-sharp-spectral-count-coefficient) · [Complex Schur comparison](#1029-complex-schur-comparison-and-entangled-product-decoding)
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,10 @@
+**Corollary 1032.4 (Sharp exponential comparison on scalar spectral sectors).** Suppose the support of each $F_j$ lies in one eigenspace of $q_j$. In the product-environment setting of Theorem 1032.2 one has
+$$
+\mathsf F(\widetilde\rho,\mathcal R(F))\ge \exp\!\left(-\tfrac12\sum_j d_j\right).
+$$
+The exponent $1/2$ is optimal, including with faithful references.
+
+*Proof.* First use faithful $\tau,B$. Compress the local $T$ of Lemma 1032.1 to the active eigenspace of $q$ with eigenvalue $q_*>0$. This compression is $\widehat T=\sum_\ell \tau_\ell (q_*\tau_\ell)^{-1/2}P_*\langle\ell|\sqrt B|\ell\rangle P_*$ on that sector. It is positive definite there. Jensen's operator logarithm inequality for the weighted sum, then for the compression of $\sqrt B$ to the retained sector and fixed environment eigenvector, gives $\log\widehat T\ge-\widehat Y/2$ for the corresponding compression of $Y$. The source is supported on the tensor product of the sectors. Its purification overlap is $\operatorname{Tr}(F\bigotimes_j\widehat T_j)$, which is positive. Scalar Jensen for the spectral measure of the product gives a lower bound by $\exp(\sum_j\operatorname{Tr}(F_j\log\widehat T_j))\ge\exp(-\sum_j d_j/2)$. Smoothing as in Theorem 1032.2 extends the bound to the supported cases. For sharpness use a product reference $q\otimes\omega$ and an environment source pure in an eigenvector of $\omega$ of eigenvalue $\lambda>0$. The ordinary decoder appends $\omega$, the loss is $-\log\lambda$, and root fidelity is $\sqrt{\lambda}$. $\square$
+
+The finite comparison here uses the physical marginal identity before the conditional Schur bound. It covers arbitrary changes of those spectra per site, as well as correlations across sites that obey the stated local condition. The signed interaction term identifies the remaining issue for arbitrary locally correlated states. [One-site spectral-count bound](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#949-nontracial-product-sources-and-the-sharp-spectral-count-coefficient) · [Complex Schur comparison](#1029-complex-schur-comparison-and-entangled-product-decoding)
+

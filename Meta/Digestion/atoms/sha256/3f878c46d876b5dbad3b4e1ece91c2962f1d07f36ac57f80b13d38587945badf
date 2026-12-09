@@ -1,0 +1,18 @@
+**Theorem 1032.2 (Actual finite reconstruction with entangled retained input).** Put $\widetilde\rho=F\otimes\bigotimes_j\tau_j$ and define
+$$
+d_j=D(F_j\otimes\tau_j\Vert B_j)-D(F_j\Vert q_j),
+\qquad u=\sum_j\alpha(q_j)d_j.
+$$
+Assume the local relative entropies are finite. The true loss of $\widetilde\rho$ against the product reference is exactly $\sum_j d_j$. For the ordinary return there is the bound
+$$
+\mathsf F(\widetilde\rho,\mathcal R(F))\ge(1-u)_+,\qquad
+\|\widetilde\rho-\mathcal R(F)\|_1^2
+\le4(1-(1-u)_+^2)\le8u.
+\tag{1032.2}
+$$
+There is no assumption on the eigenvalues of the reference or on the number of sites. A common untouched quantum reference for the retained input is allowed. In one site the bound $\|\widetilde\rho-\mathcal R(F)\|_1^2\le4\kappa(q)d_1$ also holds.
+
+*Proof.* The entropy identity follows by cancelling the entropy of $F$ in the two relative entropies and expanding the logarithms of the product references. For the overlap of purifications of the two states use $\operatorname{Tr}(F\bigotimes_jT_j)$ with the isometries of Lemma 1032.1. The bilinear estimate factors the local $I-T_j$ through $Y_j^{1/2}$ on both sides with intervening norm at most $\alpha(q_j)$. Tensor telescoping uses contractions on the remaining sites. Thus the deficit of the complex overlap has modulus at most $\sum_j\alpha(q_j)\operatorname{Tr}(F_jY_j)=u$. The pure-state trace formula and partial trace give (1032.2). The one-site real-part estimate instead gives $1-\operatorname{Re}\operatorname{Tr}(FT)\le\kappa(q)d_1/2$. The same estimates apply when an identity factor is present in the overlap. The entropy identity also cancels the joint entropy of the retained systems and untouched reference if the reference state for this factor is kept the same.
+
+For singular data, restrict $q_j$ to its support and take a faithful environment state $\omega_j$. Smooth $B_j$ by mixing with $q_j\otimes\omega_j$ and smooth $\tau_j$ by the same proportion with $\omega_j$. This keeps $q_j$ fixed. The local fine entropies converge by joint convexity for the upper limit and lower semicontinuity for the lower limit. All ordinary decoders converge by square-root continuity and fixed retained inverse. Root fidelity and trace norm pass to the limit. $\square$
+
