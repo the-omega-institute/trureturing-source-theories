@@ -1,0 +1,71 @@
+### 65.1. Physical normalization, hypotheses, and statement
+
+Use the cold-first occupation basis $00,01,10,11$, ordinary matrix trace, and natural logarithms. Let
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},
+$$
+$$
+D=d_R\otimes d_r,\qquad G=D^{1/6},\qquad
+J_R=e\otimes I,\qquad J_r=Z\otimes e,
+$$
+$$
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\qquad
+\alpha(1)=\frac12.
+\tag{65.1}
+$$
+Here $r$ and $R$ are the warm and cold **cube-root Gibbs odds**. Throughout the new sector theorem,
+$$
+2\le r\le4,\qquad 16\le R<\infty.
+\tag{65.2}
+$$
+The physical inverse-temperature parameters are $3\log r$ and $3\log R$, and the cubic coefficient is exactly $\alpha(R)=\alpha_3^\ast(3\log R)$.
+
+The jumps satisfy $\{J_i,J_j\}=0$ and $\{J_i,J_j^\ast\}=\delta_{ij}I$. In particular the relative minus sign in $J_r$ is part of the problem. For
+$$
+K_J(X)=\frac12\{J^\ast J,X\}-J^\ast XJ,
+$$
+the positive mode generator, using its own physical jump $J_t$, is
+$$
+L_t(X)=\frac2{1+t^3}K_{J_t}(X)
+       +\frac{2t^3}{1+t^3}K_{J_t^\ast}(X),\qquad L=L_R+L_r.
+\tag{65.3}
+$$
+
+For any complex Hermitian positive semidefinite matrix $S$, define
+$$
+\begin{aligned}
+E_t(S;J)=\gamma_t\bigl\{&\operatorname{Tr}S(t^3JJ^\ast+J^\ast J)\\
+&-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^\ast)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^\ast)\bigr\}.
+\end{aligned}
+\tag{65.4}
+$$
+Write $E_R(S)=E_R(S;J_R)$ and $E_r(S)=E_r(S;J_r)$. In an eigenbasis of $S^{1/3}$ with eigenvalues $x_i\ge0$,
+$$
+E_t(S;J)=\gamma_t\sum_{i,k}(t x_i-x_k)^2(t x_i+x_k)|J_{ik}|^2,
+\tag{65.5}
+$$
+where the first index is the target and the second the source. This identity also shows nonnegativity. The trace expression (65.4) is convex in $S$ by joint trace concavity of the two mixed powers and is homogeneous of degree one.
+
+For a trace-one PSD density $\rho$ let
+$$
+D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D,
+\qquad
+\Delta(\rho)=E_R(\rho)+E_r(\rho)-\alpha(R)D_{\rm rel}(\rho\Vert D),
+\tag{65.6}
+$$
+with $0\log0=0$. Define the actual empty occupations
+$$
+q=\rho_{00,00}+\rho_{01,01},\qquad
+w=\rho_{00,00}+\rho_{10,10}.
+\tag{65.7}
+$$
+Let $P$ denote the cold occupation pinch of $\rho$ and define its signed warm energy gain by
+$$
+J_r^{\rm gain}(\rho)=E_r(\rho;Z\otimes e)-E_r(P;Z\otimes e).
+\tag{65.8}
+$$
+The superscript distinguishes this scalar gain from the jump $J_r$. Both energies in (65.8) use the physical signed jump.
+

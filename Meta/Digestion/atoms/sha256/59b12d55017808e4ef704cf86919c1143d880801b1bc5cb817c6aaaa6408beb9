@@ -1,0 +1,28 @@
+### 65.8. Comparison with §§44 and 64
+
+[Theorem 44.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#442-warm-bounds-and-the-remaining-window), on $q\le1/5$, proved
+$$
+w\le1/500\ \text{or}\ w\ge4/25
+\quad\Longrightarrow\quad
+\Delta>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}+\frac1{2000},
+$$
+with the lower threshold $1/14$ at $r=2$. It had already superseded §41's upper threshold $1/5$. The present comparison is
+
+| Uniform occupation boundary | Previous §44.2 | Theorem 65.1 |
+| --- | --- | --- |
+| Upper warm sector | $w\ge4/25$ | $w\ge3/20$ |
+| Lower warm sector, $2\le r\le4$ | $w\le1/500$ | $w\le1/300$ |
+| Lower warm sector, $r=2$ | $w\le1/14$ | $w\le1/13$ |
+| Common certified normalized margin | $1/2000$ on its domain | $1/10000$ on the enlarged domain |
+
+The newly included sectors relative to those explicit cuts are $[3/20,4/25)$, $(1/500,1/300]$, and, at $r=2$, $(1/14,1/13]$. The new theorem has no cold-occupation restriction. The larger old margin remains available on its own domain. Some individual states in the added sectors can also satisfy older state-dependent certificates; no claim that each such state was previously unproved is needed.
+
+At exactly $(r,R)=(2,16)$, [Theorem 64.2 and its combined coverage](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#642-combined-coverage) already leave the complete cold-fiber window
+$$
+\frac1{10240}<q<\frac{271}{4000}.
+\tag{65.42}
+$$
+The upper endpoint is $271/4000$, rather than the historical $1/5$ or $683/10000$. Theorem 65.1 does not move this complete-fiber endpoint. It cuts the warm range inside that remaining cold window and does so uniformly over the full odds bracket (65.2).
+
+No equal-odds, repeated-middle-root, middle-root-gap, near-equal-cap, cold-Gibbs-marginal, real-frame, or local-Gibbs hypothesis enters the new theorem. Earlier results on those families retain their own scope and attribution.
+

@@ -1,0 +1,342 @@
+### 65.10. Exact Python replay and confirmed arithmetic
+
+The following Python block is byte-for-byte `certificate.py`, including its final newline. Run it as `python3 -B certificate.py`; it uses the standard library and writes JSON to stdout. Its source SHA-256 is `4cb402553e07631631aa4373486ec4206c93391e8dc8001f1c33b2b110f248c8`. The replay was executed successfully for this manuscript and its parsed result matched `certificate-confirmed.json` in every field except `elapsed_seconds_display_only`. The complete confirmed result is reproduced after the source, omitting only that elapsed-time field. The certificate supplies exact rational continuum verification for the stated analytic reduction; no Lean or kernel verification is claimed.
+
+```python
+"""Exact continuum certificate for a strengthened Wu warm-occupation sector.
+
+Standard library only. No network, subprocesses, builds or repository writes.
+Floating point chooses tangent locations only; every admission is rational.
+Run with python3 -B certificate.py; JSON is written only to stdout.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import comb, log1p
+import hashlib
+import json
+from pathlib import Path
+import time
+
+ROOT_SCALE = 10**15
+LOG_SCALE = 10**20
+K = Q(29, 10000)
+ENTROPY = Q(179, 100)
+
+
+def icbrt(n):
+    if n == 0:
+        return 0
+    x = 1 << ((n.bit_length() + 2) // 3)
+    while True:
+        y = (2*x+n//(x*x))//3
+        if y >= x:
+            break
+        x = y
+    assert x**3 <= n < (x+1)**3
+    return x
+
+
+@lru_cache(maxsize=4096)
+def roots(x):
+    assert x >= 0
+    n = icbrt(x.numerator*ROOT_SCALE**3//x.denominator)
+    lo, hi = Q(n, ROOT_SCALE), Q(n+1, ROOT_SCALE)
+    assert lo**3 <= x <= hi**3
+    return lo, hi
+
+
+def log_unit(x):
+    assert 1 <= x <= 2
+    z = (x-1)/(x+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(24):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(49*(1-z2))
+
+
+LN2 = log_unit(Q(2))
+
+
+@lru_cache(maxsize=4096)
+def logs(x):
+    assert x > 0
+    y, n = x, 0
+    while y > 2:
+        y /= 2
+        n += 1
+    while y < 1:
+        y *= 2
+        n -= 1
+    lo, hi = log_unit(y)
+    if n >= 0:
+        lo, hi = lo+n*LN2[0], hi+n*LN2[1]
+    else:
+        lo, hi = lo+n*LN2[1], hi+n*LN2[0]
+    # Outward rounding keeps subsequent rational denominators short.
+    ilo = lo.numerator*LOG_SCALE//lo.denominator
+    ihi = -((-hi.numerator*LOG_SCALE)//hi.denominator)
+    ans = Q(ilo, LOG_SCALE), Q(ihi, LOG_SCALE)
+    assert ans[0] <= lo <= hi <= ans[1]
+    return ans
+
+
+def alpha_bounds(t):
+    coefficient = 3*(t*t-1)/(4*(t*t+t+1))
+    lo, hi = logs(t)
+    assert lo > 0
+    return coefficient/hi, coefficient/lo
+
+
+def bernstein_floor(coefficients, lo, hi):
+    """Convex-hull bound for a cubic on an entire closed interval."""
+    power = [sum(coefficients[i]*comb(i, j)*lo**(i-j)*(hi-lo)**j
+                 for i in range(j, 4)) for j in range(4)]
+    bernstein = [sum(power[j]*Q(comb(i, j), comb(3, j))
+                     for j in range(i+1)) for i in range(4)]
+    return min(bernstein)
+
+
+def tangent_seed(l, u, zl, zu):
+    # This is merely a proposal for the tangent. No float certifies a sign.
+    lf, uf, z = float(l), float(u), float((zl+zu)/2)
+    b = 1-lf
+    omega = (b/lf)**(1/3)
+    left, right = 0.0, b
+    for _ in range(45):
+        d = (left+right)/2
+        aa = ((1+d/lf)*(b*b+lf*d))**(1/3)
+        ap = (b*b/lf+lf+2*d)/(3*aa*aa)
+        up = log1p(d/uf)-2*log1p(-d/b)+(lf/uf)*log1p(uf*d/(b*b))
+        slope = -(1+z*omega)*ap+float(ENTROPY)*up
+        if slope < 0:
+            left = d
+        else:
+            right = d
+    d = Q(round((left+right)*0.5*10**9), 10**9)
+    assert 0 < d < 1-l
+    return d
+
+
+def tangent_data(l, u, d):
+    b = 1-l
+    al, au = roots((1+d/l)*(b*b+l*d))
+    numerator = b*b/l+l+2*d
+    apl, apu = numerator/(3*au*au), numerator/(3*al*al)
+    p, m, t = logs(1+d/u), logs(1-d/b), logs(1+u*d/(b*b))
+    ul = ((u+d)*p[0]-d + 2*((b-d)*m[0]+d)
+          +(l/u)*((b*b/u+d)*t[0]-d))
+    upl = p[0]-2*m[1]+(l/u)*t[0]
+    upu = p[1]-2*m[0]+(l/u)*t[1]
+    omega_upper = roots(b/l)[1]
+    values = []
+    for endpoint in (Q(0), b):
+        shift = endpoint-d
+        a_upper = au+(apl if shift < 0 else apu)*shift
+        u_lower = ul+(upu if shift < 0 else upl)*shift
+        assert a_upper > 0
+        values.append((a_upper, u_lower, omega_upper))
+    return values
+
+
+def certify_cell(l, u, zl, zu):
+    d = tangent_seed(l, u, zl, zu)
+    values = tangent_data(l, u, d)
+    floors = []
+    for a_upper, u_lower, omega_upper in values:
+        for qe in (l, u):
+            aa = qe*(1-a_upper+ENTROPY*u_lower)
+            bb = qe*(1-omega_upper*a_upper)
+            cc = Q(887, 1000)-4*qe
+            assert cc > 0
+            coefficients = (K, Q(9, 4)*aa, Q(9, 4)*bb,
+                            K+Q(9, 4)*cc)
+            floors.append(bernstein_floor(coefficients, zl, zu))
+    return min(floors), d
+
+
+def cold_certificate():
+    # Prior bulk floor handles R>=21. A direct small-q estimate handles q<=.001.
+    assert Q(27, 1000)*Q(9, 4*21) < K
+    assert Q(9, 64)*(Q(1, 100)+Q(1, 160)) < K
+    # Every node represents its whole closed rectangle. Splits are exact unions.
+    stack = [(Q(1, 1000), Q(1, 5), Q(1, 21), Q(1, 16), 0)]
+    leaves = tested = maximum_depth = 0
+    area = Q(0)
+    minimum = None
+    digest = hashlib.sha256()
+    worst = None
+    while stack:
+        l, u, zl, zu, depth = stack.pop()
+        tested += 1
+        floor, d = certify_cell(l, u, zl, zu)
+        if floor > 0:
+            leaves += 1
+            maximum_depth = max(maximum_depth, depth)
+            area += (u-l)*(zu-zl)
+            digest.update((str((l,u,zl,zu,d,floor))+'\n').encode())
+            if minimum is None or floor < minimum:
+                minimum, worst = floor, (l,u,zl,zu,d)
+        else:
+            assert depth < 26, (l,u,zl,zu,floor)
+            assert tested < 200000
+            if u-l > 4*(zu-zl):
+                m = (l+u)/2
+                stack.extend([(m,u,zl,zu,depth+1), (l,m,zl,zu,depth+1)])
+            else:
+                m = (zl+zu)/2
+                stack.extend([(l,u,m,zu,depth+1), (l,u,zl,m,depth+1)])
+    assert tested == 2*leaves-1
+    assert area == (Q(1,5)-Q(1,1000))*(Q(1,16)-Q(1,21))
+    assert minimum > 0
+    return {'strict_cold_remainder_floor': '-29/10000',
+            'q_rectangle': ['1/1000','1/5'],
+            'inverse_R_rectangle': ['1/21','1/16'],
+            'accepted_closed_rectangles':leaves, 'tested_rectangles':tested,
+            'maximum_bisection_depth':maximum_depth,
+            'total_area_exact':str(area),
+            'minimum_positive_Bernstein_coefficient_exact':str(minimum),
+            'worst_cell_and_tangent':list(map(str,worst)),
+            'accepted_rectangles_sha256':digest.hexdigest(),
+            'R_at_least_21': 'inherited -27*gamma_R*R^2/1000 > -29/10000',
+            'q_at_most_1_over_1000': 'direct bound >= -117/51200 > -29/10000'}
+
+
+def energy_lower(t, w, upper_side):
+    xl, xu = roots(w)
+    yl, yu = roots(1-w)
+    if upper_side:
+        gap = t*xl-yu
+    else:
+        gap = yl-t*xu
+    assert gap > 0
+    return Q(9,4*(1+t**3))*gap*gap*(t*xl+yl)
+
+
+def warm_certificate():
+    a16u = alpha_bounds(Q(16))[1]
+    minimum = None
+    worst = None
+    for i in range(256):
+        l, u = Q(2)+Q(i,128), Q(2)+Q(i+1,128)
+        theta_lower = 1-a16u/alpha_bounds(u)[0]
+        floor = theta_lower*energy_lower(l,Q(3,20),True)
+        assert floor > Q(3,1000)
+        if minimum is None or floor < minimum:
+            minimum, worst = floor, (l,u)
+    low = Q(9,26)*energy_lower(Q(4),Q(1,300),False)
+    r2low = Q(71,156)*energy_lower(Q(2),Q(1,13),False)
+    assert low > Q(3,1000)
+    assert r2low > Q(3,1000)
+    assert Q(3,1000)-K == Q(1,10000)
+    return {'upper_w_cut':'3/20','uniform_lower_w_cut':'1/300',
+            'r_equals_2_lower_w_cut':'1/13',
+            'warm_odds_closed_cells':256,
+            'minimum_upper_cut_energy_surplus_exact':str(minimum),
+            'minimum_upper_cut_energy_surplus_display':float(minimum),
+            'worst_warm_odds_cell':list(map(str,worst)),
+            'lower_cut_energy_surplus_exact':str(low),
+            'r2_lower_cut_energy_surplus_exact':str(r2low),
+            'strict_warm_energy_surplus_floor':'3/1000',
+            'strict_full_deficit_floor':'1/10000',
+            'retained_signed_warm_gain_coefficient':'alpha(R)/alpha(r)'}
+
+
+def primitives_audit():
+    assert LN2[0] > Q(842,1215)
+    assert LN2[1] < Q(7,10)
+    assert alpha_bounds(Q(16))[1] < Q(253,1000)
+    assert Q(1)-Q(4,9)*Q(253,1000)*(1+Q(1,4096)) > Q(887,1000)
+    # alpha/(gamma R^2) >= (85/91) R/(3 log R), and R/log R increases.
+    assert Q(85,91)*Q(16)/(12*LN2[1]) > ENTROPY
+    assert 1-Q(255,1456)/Q(15,56) == Q(9,26)
+    assert 1-Q(255,1456)/Q(9,28) == Q(71,156)
+    # A_l(d) is concave: it is the geometric mean of two positive affine
+    # functions and the constant one, with exponents 1/3,1/3,1/3.
+    # U_lower is convex since its second derivative is a positive sum.
+    return {'log_series_terms':24,'root_grid_scale':ROOT_SCALE,
+            'outward_log_grid_scale':LOG_SCALE,
+            'cold_c_lower':'887/1000','cold_lambda_upper':'4',
+            'alpha_over_gamma_R_squared_lower':'179/100',
+            'analytic_coefficients':'PASS'}
+
+
+def main():
+    start = time.monotonic()
+    audit = primitives_audit()
+    cold = cold_certificate()
+    warm = warm_certificate()
+    result = {'status':'PASS','theory_commit':'4ac9427cdbce5cee90e742e4b6963e0508081bf9',
+              'verification':'exact rational continuum certificate; no builds or Lean',
+              'cold':cold,'warm':warm,'primitives':audit,
+              'certificate_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'elapsed_seconds_display_only':time.monotonic()-start}
+    print(json.dumps(result,indent=2))
+
+
+if __name__ == '__main__':
+    main()
+```
+
+```json
+{
+  "status": "PASS",
+  "theory_commit": "4ac9427cdbce5cee90e742e4b6963e0508081bf9",
+  "verification": "exact rational continuum certificate; no builds or Lean",
+  "cold": {
+    "strict_cold_remainder_floor": "-29/10000",
+    "q_rectangle": [
+      "1/1000",
+      "1/5"
+    ],
+    "inverse_R_rectangle": [
+      "1/21",
+      "1/16"
+    ],
+    "accepted_closed_rectangles": 798,
+    "tested_rectangles": 1595,
+    "maximum_bisection_depth": 16,
+    "total_area_exact": "199/67200",
+    "minimum_positive_Bernstein_coefficient_exact": "113337562422265230770847728089422867744497209559632761924721352105697233/2613918212023898894825530099341265022046699520000000000000000000000000000000000",
+    "worst_cell_and_tangent": [
+      "1011/16000",
+      "4243/64000",
+      "79/1344",
+      "107/1792",
+      "143396889/1000000000"
+    ],
+    "accepted_rectangles_sha256": "4027512ede199b20997519abd5ff4dc3b1b2600c602d781e85b38495164c5daa",
+    "R_at_least_21": "inherited -27*gamma_R*R^2/1000 > -29/10000",
+    "q_at_most_1_over_1000": "direct bound >= -117/51200 > -29/10000"
+  },
+  "warm": {
+    "upper_w_cut": "3/20",
+    "uniform_lower_w_cut": "1/300",
+    "r_equals_2_lower_w_cut": "1/13",
+    "warm_odds_closed_cells": 256,
+    "minimum_upper_cut_energy_surplus_exact": "50826813048334179458463636761208715743068248180047664929146864691/16707675091991366533763913200000000000000000000000000000000000000000",
+    "minimum_upper_cut_energy_surplus_display": 0.003042123620939782,
+    "worst_warm_odds_cell": [
+      "2",
+      "257/128"
+    ],
+    "lower_cut_energy_surplus_exact": "166648859194127383567646751916754258494925061/54080000000000000000000000000000000000000000000",
+    "r2_lower_cut_energy_surplus_exact": "98279378830667748625687210018998431665981/31250000000000000000000000000000000000000000",
+    "strict_warm_energy_surplus_floor": "3/1000",
+    "strict_full_deficit_floor": "1/10000",
+    "retained_signed_warm_gain_coefficient": "alpha(R)/alpha(r)"
+  },
+  "primitives": {
+    "log_series_terms": 24,
+    "root_grid_scale": 1000000000000000,
+    "outward_log_grid_scale": 100000000000000000000,
+    "cold_c_lower": "887/1000",
+    "cold_lambda_upper": "4",
+    "alpha_over_gamma_R_squared_lower": "179/100",
+    "analytic_coefficients": "PASS"
+  },
+  "certificate_sha256": "4cb402553e07631631aa4373486ec4206c93391e8dc8001f1c33b2b110f248c8"
+}
+
+```
+

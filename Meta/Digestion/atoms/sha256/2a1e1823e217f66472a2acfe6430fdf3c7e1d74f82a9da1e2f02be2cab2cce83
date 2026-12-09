@@ -1,0 +1,12 @@
+### 65.7. Homogeneous observables and allowed finite caps
+
+For every nonzero PSD $X$ whose powered density (65.11) satisfies a sector of Theorem 65.1, the physical conclusion is
+$$
+\mathcal D(X)>T\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}(\rho)
+                       +\frac{T}{10000}.
+\tag{65.41}
+$$
+Thus the normalization retains the mass $T$, the $9/8$ prefactor, the cubic embedding, the actual rates, and both physical CAR jumps. At $X=0$ the homogeneous deficit is zero; a strict positive margin is asserted only for nonzero $X$.
+
+If a larger allowed finite cap $\beta\ge3\log R$ is prescribed, then $\alpha_3^\ast(\beta)\le\alpha(R)$ and $D_{\rm rel}(\rho\Vert D)\ge0$. Replacing the entropy coefficient in (65.12) by that prescribed coefficient therefore preserves (65.41), with its displayed gain coefficient still $\alpha(R)/\alpha(r)$. The theorem already holds at the original sharp candidate coefficient. No infinite-cap statement is inferred.
+

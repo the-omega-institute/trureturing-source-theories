@@ -1,0 +1,43 @@
+### 65.9. Precise remaining scope
+
+The unrestricted unequal-odds two-CAR cubic inequality remains open. This sector theorem does not resolve Wu's Conjecture 3.14 with its original full mode, sign, exponent, and time quantifiers. It gives neither a global non-cubic theorem nor a global time inequality by integration: an interpolation trajectory need not remain in the certified occupation sectors. Prior sharp local time results remain separate inherited results.
+
+Within (65.2), the new theorem combined with the inherited cold cuts implies that any negative physical density must satisfy
+$$
+\frac2{5R^3}<q<\frac{91}{500},\qquad
+\frac1{300}<w<\frac3{20},
+\tag{65.43}
+$$
+with $1/13<w<3/20$ when $r=2$. Its actual signed quantities must also satisfy
+$$
+\begin{aligned}
+C_r(P)+J_r^{\rm gain}&<\min\left\{\frac{29}{10000},\frac{27}{1000}\gamma_RR^2\right\},\\
+\theta E_r(\rho)+(1-\theta)J_r^{\rm gain}
+&<\min\left\{\frac{29}{10000},\frac{27}{1000}\gamma_RR^2\right\}.
+\end{aligned}
+\tag{65.44}
+$$
+Indeed $\Delta<0$ and (65.14) force $C_r(P)+J_r^{\rm gain}<-F_R$, and (65.15) bounds the second expression by the first. Lemma 65.2 and the inherited bulk floor yield (65.44). More precisely, (65.40) proves strict positivity whenever $\theta e_r(w)\ge29/10000$, even outside the simple rational sectors.
+
+At exactly $(2,16)$, intersecting with (65.42) gives the necessary window
+$$
+\frac1{10240}<q<\frac{271}{4000},\qquad
+\frac1{13}<w<\frac3{20}.
+\tag{65.45}
+$$
+Every applicable prior local, marginal, matched, ray, spectral, and purity exclusion still applies. In particular, writing $s=\lambda_{\min}(\operatorname{Tr}_{\rm warm}\rho)$, the inherited §§45 and 58.6 exclusions additionally require
+$$
+\max\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}<s<\frac{23}{1000},
+\qquad s\le q,
+$$
+$$
+E_2(\rho)\le\frac{\alpha(16)h(s)}{71/156}<\frac13,
+\qquad 1-\lambda_{\max}(\rho)>10^{-6}.
+\tag{65.46}
+$$
+The last purity restriction is inherited from §43. At larger $R$, the additional marginal floors and occupation cuts of §45.3 retain their stated half-line domains. Equations (65.43)–(65.46) are necessary exclusions, not assertions that all states in these windows remain unproved, or that arbitrary choices of their summaries are jointly realizable.
+
+The earlier faithful-global-minimizer reduction is also distinct from this theorem: for a hypothetical unrestricted global negative minimizer, the inherited Corollary 34.5 gives faithfulness and, after largest-weighted-root normalization, smallest weighted root at least $(3/(224R^2))^7$. The sector theorem itself assumes no faithfulness, and a general possible failing state is not declared faithful by that minimizer result.
+
+The physical Gibbs density $\rho=D$ lies in (65.45), with $q=1/4097$ and $w=1/9$, and has $\Delta=0$. Consequently strict positivity on every fiber of the residual window would be false. The outstanding target is nonnegativity with the correct Gibbs equality and coefficient. No negative physical density or obstruction to Wu's inequality is produced here.
+
