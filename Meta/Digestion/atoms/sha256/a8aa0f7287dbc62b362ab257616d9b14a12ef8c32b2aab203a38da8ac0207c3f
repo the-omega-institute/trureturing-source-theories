@@ -6,7 +6,7 @@ $$
  +o(h\log(1/h)).
 \tag{1016.1}
 $$
-The strategy with symmetric retained posteriors from Theorem 1013.1 attains the coefficient. If $Nh\to T\in(0,\infty]$, the factor multiplying $v/(4\mu)$ in the limit is
+A strategy that retains the sign of each conditional Helstrom measurement attains the coefficient. If $Nh\to T\in(0,\infty]$, the factor multiplying $v/(4\mu)$ in the limit is
 $$
  \frac{1+\sqrt{1-e^{-\mu T}}}{2\sqrt{1-e^{-\mu T}}},
 $$
@@ -21,7 +21,7 @@ $$
 $$
 For $k\ge1$ this follows by factoring the difference of powers, since $\mathbb E X_i^2\le Um$ and $m^2\le Um$. In particular $\operatorname{Var}(Y_k)/m^k=O(h)$ uniformly in $k\ge1$, using $U^{k-1}\le e^{-h(k-1)\min_i c_i}$. Also $\operatorname{Var}(Y_k)\le k h^2v$. Taylor's theorem on $[0,U^N]$ gives $R_N^*(1/2)=g(m^N)+O(hm^N)$, since $U^N$ is uniformly bounded away from $1$.
 
-For the symmetric strategy let $q_n=1-z_n^2$ be deterministic, with $q_0=1$. The recursion is $q_{n+1}=mq_n+\operatorname{Var}(\sqrt{1-q_nX_i})$. We have $m^n\le q_n\le U^n$. Put $r_n=\operatorname{Var}(\sqrt{1-q_nX_i})/(mq_n)$. The pairwise formula for variance gives
+At each step measure the pure pair by the Helstrom measurement for the incoming posterior and the visible flag. Retain its raw sign and use the final sign for the decision. Let $q_n=1-z_n^2$ be deterministic, with $q_0=1$. If the retained biases are $\pm\sqrt{1-q_n}$ with equal probabilities, the conditional new biases for flag $i$ are $\pm\sqrt{1-q_nX_i}$, with the probabilities determined by the incoming posterior mean. Averaging over the incoming sign makes the new sign equiprobable for every flag, so after forgetting the flag the new biases are $\pm\mathbb E\sqrt{1-q_nX_i}$. The same argument applies at $n=0$ with incoming bias zero. This proves the recursion $q_{n+1}=mq_n+\operatorname{Var}(\sqrt{1-q_nX_i})$. We have $m^n\le q_n\le U^n$. Put $r_n=\operatorname{Var}(\sqrt{1-q_nX_i})/(mq_n)$. The pairwise formula for variance gives
 $$
  r_n=\frac{h^2q_n}{2m}\sum_{i,j}w_iw_j
  \frac{(c_i-c_j)^2}{(\sqrt{1-q_nX_i}+\sqrt{1-q_nX_j})^2}
