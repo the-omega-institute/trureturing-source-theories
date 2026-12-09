@@ -1,0 +1,91 @@
+**Lemma 65.2 (Uniform cold remainder).** Under (65.2), every complex trace-one PSD density, at every cold occupation and rank, satisfies
+$$
+\boxed{F_R(\rho)>-\frac{29}{10000}.}
+\tag{65.26}
+$$
+
+**Proof.** Three regions are covered analytically. First, for $q\ge1/5$ the inherited positive cold bounds of Theorems 42.2 and 40.1 give $F_R>0$. Second, for $0\le q\le1/1000$, (65.19) has $c_R-4q>0$, $M_1\le q^{2/3}$, $M_2\le q^{1/3}$, and $I_q\ge0$, so
+$$
+F_R\ge-\gamma_RR^2(q^{2/3}+q^{1/3}/R)
+\ge-\frac9{64}\left(\frac1{100}+\frac1{160}\right)
+=-\frac{117}{51200}>-\frac{29}{10000}.
+\tag{65.27}
+$$
+The zero endpoint follows directly or by continuity. Third, for $R\ge21$ and $q\le1/5$, the inherited Theorem 44.1 gives
+$$
+F_R>-\frac{27}{1000}\gamma_RR^2
+>-\frac{243}{4000R}\ge-\frac{81}{28000}>-\frac{29}{10000}.
+\tag{65.28}
+$$
+Thus only the single closed rectangle
+$$
+\frac1{1000}\le q\le\frac15,\qquad
+\frac1{21}\le z\le\frac1{16}
+\tag{65.29}
+$$
+remains.
+
+Put $K=29/10000$. For a subrectangle $[l,u]\times[z_-,z_+]$, choose any rational $d_0\in(0,B)$ and form the tangents
+$$
+a(d)=A_l(d_0)+A_l'(d_0)(d-d_0),\qquad
+\tau(d)=\mathcal U_{l,u}(d_0)+\mathcal U_{l,u}'(d_0)(d-d_0).
+$$
+Concavity gives $A_l(d)\le a(d)$, and convexity gives $\mathcal U_{l,u}(d)\ge\tau(d)$. Moreover $a(d)\ge A_l(d)>0$, so enlarging $\omega_l$ to a rational upper enclosure is safe. Substitution in (65.25) gives a lower bound affine separately in $q$ and in $d$. For each fixed $z$, it suffices to check the four corners $q_e\in\{l,u\}$, $d_e\in\{0,B\}$.
+
+The code obtains rational upper bounds $a_e\ge a(d_e)$, lower bounds $\tau_e\le\tau(d_e)$, and $\omega^+\ge\omega_l$. The signs of $d_e-d_0$ determine which derivative enclosure is used. At each corner put
+$$
+a_0=q_e[1-a_e+(179/100)\tau_e],\qquad
+a_1=q_e[1-\omega^+a_e],\qquad
+a_2=887/1000-4q_e>0.
+$$
+It suffices to prove strict positivity of the cubic
+$$
+p(z)=K+\frac94a_0z+\frac94a_1z^2+\left(K+\frac94a_2\right)z^3
+\tag{65.30}
+$$
+on the entire closed $z$ interval. This polynomial is the lower numerator of $F_R+K$ after multiplication by $1+z^3>0$.
+
+For $p(z)=\sum_{i=0}^3p_i z^i$ and $z=z_-+(z_+-z_-)t$, define
+$$
+c_j=\sum_{i=j}^3p_i\binom ijz_-^{i-j}(z_+-z_-)^j,\qquad
+\beta_i=\sum_{j=0}^ic_j\frac{\binom ij}{\binom3j}.
+$$
+Then
+$$
+p(z)=\sum_{i=0}^3\beta_i\binom3i t^i(1-t)^{3-i}.
+\tag{65.31}
+$$
+The basis functions are nonnegative and sum to one for $0\le t\le1$. Positivity of all four rational Bernstein coefficients therefore proves positivity on the whole closed interval.
+
+The exact replay in §65.10 starts with (65.29). If a node is not admitted, it bisects one interval at its exact rational midpoint and retains both children. An accepted node certifies the full closed rectangle, including every physical depth. No branch is discarded. The replay terminates with an empty stack, proving coverage; it also checks
+$$
+\sum\text{accepted rectangle areas}
+=\left(\frac15-\frac1{1000}\right)\left(\frac1{16}-\frac1{21}\right)
+=\frac{199}{67200}.
+\tag{65.32}
+$$
+Its confirmed result is 798 accepted closed rectangles, 1595 tested nodes, maximum depth 16, and every admitted coefficient strictly positive. The accepted rectangle stream has SHA-256
+`4027512ede199b20997519abd5ff4dc3b1b2600c602d781e85b38495164c5daa`.
+
+The least admitted coefficient is exactly
+$$
+\frac{113337562422265230770847728089422867744497209559632761924721352105697233}
+{2613918212023898894825530099341265022046699520000000000000000000000000000000000}>0.
+\tag{65.33}
+$$
+It occurs at the recorded cell and tangent
+$$
+(l,u,z_-,z_+,d_0)=
+\left(\frac{1011}{16000},\frac{4243}{64000},\frac{79}{1344},
+\frac{107}{1792},\frac{143396889}{10^9}\right).
+$$
+
+All root enclosures are checked by exact integer cubing on a $10^{15}$ grid. Each logarithm is reduced by powers of two to $x\in[1,2]$ and bounded using 24 terms of
+$$
+\log x=2\sum_{j\ge0}\frac{\zeta^{2j+1}}{2j+1},\qquad
+\zeta=\frac{x-1}{x+1},
+$$
+whose remaining positive tail is at most $2\zeta^{49}/[49(1-\zeta^2)]$. Outward rational rounding on a $10^{20}$ grid bounds denominator growth. Floating point proposes only $d_0$; roots, logarithm enclosures, slopes, polynomial coefficients, signs, and admissions are rational. A poor proposal can cause further splitting or an assertion failure, not a false positive admission.
+
+Equations (65.27)–(65.33), together with the inherited positive high-$q$ cuts, prove (65.26). The strict margins include all cell boundaries. The compression and entropy estimates apply to singular PSD densities directly; no positive spectral floor is assumed. $\square$
+

@@ -1,0 +1,55 @@
+### 65.2. Inherited lemmas and the exact signed conditional split
+
+We reuse the following established statements of the previous volume, in their stated physical normalization. They are the inherited mathematical inputs to the proof.
+
+1. Wu's one-qubit cubic inequality is $E_t(\sigma;e)\ge\alpha(t)D_{\rm rel}(\sigma\Vert d_t)$ for every qubit density and $t\ge1$; $\alpha$ is nonincreasing. The conditional use is recorded in the previous volume's §41.
+2. [Theorem 44.1](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#441-cold-bounds) gives
+   $$F_R>-(27/1000)\gamma_RR^2\qquad(0\le q\le1/5,\ R\ge16).$$
+   We use this bulk floor for $R\ge21$ only. Its cold cuts, used later to state the remaining scope, give $F_R>0$ on $q\le2/(5R^3)$ and $91/500\le q\le1/5$.
+3. Theorems 42.2 and 40.1 of the previous volume give $F_R>0$ for $q\ge1/5$, $R\ge16$, at every warm occupation and rank.
+
+Here $F_R$ is defined next, so these inherited premises have unambiguous content. The measured estimate of Theorem 42.1 is rederived in §65.3. The later complete-fiber results, especially §64, enter the comparison and exclusion windows only; they are not inputs to the finite-rectangle certificate.
+
+Write the cold pinch as $P=\operatorname{diag}(A,B)$, put $b=1-q$, and let $m_0=q$, $m_1=b$. For $m_i>0$ set $\sigma_i=P_{ii}/m_i$. Define
+$$
+\begin{aligned}
+H&=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P
+  =D_{\rm rel}(\rho\Vert P),\\
+k_R(q)&=D_{\rm KL}((q,b)\Vert\operatorname{diag}d_R),\\
+C_r(P)&=\sum_{m_i>0}m_i\bigl[E_r(\sigma_i;e)
+                  -\alpha(R)D_{\rm rel}(\sigma_i\Vert d_r)\bigr],\\
+F_R(\rho)&=E_R(\rho)-\alpha(R)[k_R(q)+H].
+\end{aligned}
+\tag{65.13}
+$$
+A block of mass zero contributes zero. The pinching inequality $\rho\preceq2P$ ensures the required support inclusion even for singular $\rho$.
+
+The product/block entropy identity reads
+$$
+D_{\rm rel}(\rho\Vert D)=H+k_R(q)
+   +\sum_{m_i>0}m_iD_{\rm rel}(\sigma_i\Vert d_r).
+$$
+At $P$, the sign of the warm jump cancels within each diagonal cold block, so $E_r(P)=\sum m_iE_r(\sigma_i;e)$. Consequently
+$$
+\boxed{\Delta=F_R+C_r(P)+J_r^{\rm gain}.}
+\tag{65.14}
+$$
+Cold parity $Z\otimes I$ changes the cold jump by a sign and preserves the warm jump. Convexity of $E_r$ therefore gives $E_r(P)\le E_r(\rho)$, proving $J_r^{\rm gain}\ge0$.
+
+Set
+$$
+\theta=1-\frac{\alpha(R)}{\alpha(r)}\in[0,1).
+$$
+The inherited one-qubit inequality yields
+$$
+\alpha(r)\sum m_iD_{\rm rel}(\sigma_i\Vert d_r)\le E_r(P),
+\qquad C_r(P)\ge\theta E_r(P)\ge0.
+$$
+Using $E_r(P)=E_r(\rho)-J_r^{\rm gain}$ gives the sharper conditional bound
+$$
+C_r(P)+J_r^{\rm gain}
+\ge\theta E_r(\rho)+(1-\theta)J_r^{\rm gain}.
+\tag{65.15}
+$$
+Only the block-diagonal calculation cancels the sign; the full-state energy and gain retain $Z\otimes e$.
+

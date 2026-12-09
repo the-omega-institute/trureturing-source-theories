@@ -1,0 +1,16 @@
+### 65.8. Comparison with §§44 and 64
+
+[Theorem 44.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#442-warm-bounds-and-the-remaining-window), on $q\le1/5$, proved
+$$
+w\le1/500\ \text{or}\ w\ge4/25
+\quad\Longrightarrow\quad
+\Delta>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}+\frac1{2000},
+$$
+with the lower threshold $1/14$ at $r=2$. It had already superseded §41's upper threshold $1/5$. The present comparison is
+
+| Uniform occupation boundary | Previous §44.2 | Theorem 65.1 |
+| --- | --- | --- |
+| Upper warm sector | $w\ge4/25$ | $w\ge3/20$ |
+| Lower warm sector, $2\le r\le4$ | $w\le1/500$ | $w\le1/300$ |
+| Lower warm sector, $r=2$ | $w\le1/14$ | $w\le1/13$ |
+| Common certified normalized margin | $1/2000$ on its domain | $1/10000$ on the enlarged domain |

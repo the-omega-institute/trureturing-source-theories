@@ -1,0 +1,75 @@
+### 65.6. Warm energy on the new sectors and proof of Theorem 65.1
+
+The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ puts the warm mode first, transporting the jumps to $J_r=e\otimes I$, $J_R=Z\otimes e$, and transporting $D$ and the occupations by the same unitary. This is a change of CAR coordinates. Pinching warm occupation in that convention, convexity and Schatten Hölder give
+$$
+E_r(\rho)\ge e_r(w),\qquad
+e_t(w)=\gamma_t\bigl[t w^{1/3}-(1-w)^{1/3}\bigr]^2
+                      \bigl[t w^{1/3}+(1-w)^{1/3}\bigr].
+\tag{65.34}
+$$
+Indeed the pinched diagonal blocks have masses $w$ and $1-w$. The mixed traces are bounded above by $w^{2/3}(1-w)^{1/3}$ and $w^{1/3}(1-w)^{2/3}$, respectively, and substituting these in (65.4) gives (65.34). Continuity includes $w=0,1$.
+
+For fixed $t$, $e_t$ is convex in $w$, being affine minus positive weighted geometric means. Its zero minimum is at $w=(1+t^3)^{-1}$; it decreases below that occupation and increases above. For fixed interior $w$, put $\omega=((1-w)/w)^{1/3}$. Then
+$$
+e_t(w)=\frac94w\frac{(t-\omega)^2(t+\omega)}{1+t^3}.
+$$
+The numerator of the $t$ derivative, after removing positive factors, is
+$$
+(t-\omega)[\omega t^3+3\omega^2t^2+3t+\omega].
+\tag{65.35}
+$$
+Thus $e_t(w)$ decreases for $t<\omega$ and increases for $t>\omega$.
+
+For $w\ge3/20$ and $r\ge2$, we are above the Gibbs occupation. Partition $[2,4]$ into the 256 closed cells
+$$
+l_i=2+i/128\le r\le u_i=2+(i+1)/128,\qquad 0\le i\le255.
+$$
+Monotonicity of $\alpha$, (65.34), and (65.35) imply
+$$
+\theta e_r(w)\ge
+\left[1-\frac{\alpha(16)}{\alpha(u_i)}\right]e_{l_i}(3/20).
+\tag{65.36}
+$$
+The replay bounds $\alpha(16)$ above, $\alpha(u_i)$ below, and the roots in the positive energy factors in the correct directions. All 256 bounds are strictly greater than $3/1000$. The least, on $[2,257/128]$, is exactly
+$$
+\frac{50826813048334179458463636761208715743068248180047664929146864691}
+{16707675091991366533763913200000000000000000000000000000000000000000}
+>\frac3{1000}.
+\tag{65.37}
+$$
+Its display decimal is $0.003042123620939782$; the comparison is rational.
+
+For $w\le1/300$, we are below even the $r=4$ Gibbs occupation $1/65$. The lower-side monotonicities give
+$$
+\theta e_r(w)\ge\frac9{26}e_4(1/300)>\frac3{1000},
+\qquad 1-\frac{\alpha(16)}{\alpha(4)}=\frac9{26}.
+\tag{65.38}
+$$
+The certified lower bound for its right-hand energy expression is
+$$
+\frac{166648859194127383567646751916754258494925061}
+{54080000000000000000000000000000000000000000000}>\frac3{1000}.
+$$
+At $r=2$, $1/13<1/9$ and
+$$
+\theta e_2(w)\ge\frac{71}{156}e_2(1/13)>\frac3{1000}
+\quad(w\le1/13),\qquad
+1-\frac{\alpha(16)}{\alpha(2)}=\frac{71}{156}.
+\tag{65.39}
+$$
+The corresponding certified lower bound is
+$$
+\frac{98279378830667748625687210018998431665981}
+{31250000000000000000000000000000000000000000}>\frac3{1000}.
+$$
+The replay verifies these endpoint bounds by rational root enclosures. They certify continuous sectors, not sampled parameter values.
+
+Combining the signed split (65.14), conditional bound (65.15), Lemma 65.2, and (65.34) gives, for every $q$,
+$$
+\Delta(\rho)>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}
+                   +\theta e_r(w)-\frac{29}{10000}.
+\tag{65.40}
+$$
+Each of (65.36)–(65.39) makes the last two terms strictly greater than
+$3/1000-29/10000=1/10000$. This proves Theorem 65.1, including its closed endpoints and singular states. $\square$
+

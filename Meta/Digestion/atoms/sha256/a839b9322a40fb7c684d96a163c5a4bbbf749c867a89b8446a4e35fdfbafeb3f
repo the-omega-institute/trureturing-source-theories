@@ -1,0 +1,60 @@
+### 65.4. Retaining the curvature integral
+
+For $0<q\le1/5$, a value $v>qb$ in the right side of (65.19) may be replaced by $qb$: the $M_i$ decrease with $v$, while $I_q(v)\ge0=I_q(qb)$. For the resulting $v\le qb$, put
+$$
+v=q(b-d),\quad0\le d\le b,\qquad
+A_q(d)=[(1+d/q)(b^2+qd)]^{1/3},\qquad U_q(d)=I_q(q(b-d))/q.
+$$
+Then $M_1=qA_q(d)$ and $M_2=q(b/q)^{1/3}A_q(d)$. Direct differentiation of (65.16) gives
+$$
+U_q(0)=U_q'(0)=0,\qquad
+U_q''(d)=\frac1{q+d}+\frac2{b-d}+\frac{q}{b^2+qd}.
+\tag{65.21}
+$$
+
+Fix a closed cell $[l,u]\subset[1/1000,1/5]$ and put $B=1-l$. On the actual range $0\le d\le1-q$, each summand in (65.21) has the corresponding lower bound
+$$
+U_q''(d)\ge\frac1{u+d}+\frac2{B-d}+\frac{l}{B^2+ud}.
+$$
+Define
+$$
+\begin{aligned}
+\mathcal J_+(c,d)&=(c+d)\log(1+d/c)-d,\\
+\mathcal J_-(c,d)&=(c-d)\log(1-d/c)+d,\\
+\mathcal U_{l,u}(d)&=\mathcal J_+(u,d)+2\mathcal J_-(B,d)
+                       +(l/u)\mathcal J_+(B^2/u,d).
+\end{aligned}
+\tag{65.22}
+$$
+Twice integrating from zero proves $U_q(d)\ge\mathcal U_{l,u}(d)\ge0$. The lower function is convex on $[0,B]$, with its continuous value at $B$ defined by $0\log0=0$, and
+$$
+\mathcal U_{l,u}'(d)=\log(1+d/u)-2\log(1-d/B)
+                         +(l/u)\log(1+ud/B^2)
+\tag{65.23}
+$$
+in the interior.
+
+For fixed $d\le B$, both factors in $A_q(d)$ decrease with $q$ on the cell: the derivative of $(1-q)^2+qd$ is $d-2(1-q)<0$. Hence
+$$
+A_q(d)\le A_l(d),\qquad (b/q)^{1/3}\le(B/l)^{1/3}=\omega_l.
+$$
+The function
+$$
+A_l(d)=[(1+d/l)(B^2+ld)]^{1/3}
+$$
+is concave, as the three-factor geometric mean of two positive affine functions and the constant one. Its derivative is
+$$
+A_l'(d)=\frac{B^2/l+l+2d}{3A_l(d)^2}.
+\tag{65.24}
+$$
+With $z=1/R$, (65.19)–(65.24) imply
+$$
+\begin{aligned}
+F_R&\ge\frac94\frac{z}{1+z^3}\,\mathcal G(q,d,z),\\
+\mathcal G(q,d,z)&=\left(\frac{887}{1000}-4q\right)z^2
++q\left[1+z-(1+\omega_lz)A_l(d)+\frac{179}{100}\mathcal U_{l,u}(d)\right].
+\end{aligned}
+\tag{65.25}
+$$
+Reducing the entropy coefficient is legitimate because $I_q\ge0$. Certification below uses the enlarged depth interval $[0,B]$; the physical depth belongs to its subset $[0,1-q]$. The improvement over §44.1 is (65.22): that section used a Jensen bound with $d/3$ after integrating the reciprocal curvature terms. Here their logarithmic integrals, the positive field in $z^2$, and the inverse cold odds are retained.
+

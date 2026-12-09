@@ -1,0 +1,30 @@
+**Theorem 65.1 (Stronger uniform warm boundaries).** For every finite pair (65.2) and every complex trace-one PSD two-mode CAR density $\rho$, of any rank, if
+$$
+0\le w\le\frac1{300}\qquad\text{or}\qquad\frac3{20}\le w\le1,
+\tag{65.9}
+$$
+then
+$$
+\boxed{\displaystyle
+\Delta(\rho)>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}(\rho)+\frac1{10000}.}
+\tag{65.10}
+$$
+At $r=2$ the lower sector extends to $0\le w\le1/13$ for every finite $R\ge16$, with the same conclusion. There is no additional hypothesis on $q$, either marginal spectrum, the joint spectrum, coherence amplitude, the complex eigenframe, or rank. Thus ranks one through four, including four distinct positive weighted roots, are included. The gain is nonnegative as proved below.
+
+For clarity about the connection to Wu's observable, take any nonzero complex Hermitian PSD $X$ and put
+$$
+Y=GXG,\qquad T=\operatorname{Tr}Y^3>0,\qquad\rho=Y^3/T.
+\tag{65.11}
+$$
+Since $GJ_tG^{-1}=t^{-1/2}J_t$, contraction of the transported generator with $(9/8)Y^2$ gives precisely the two coefficients $t^2,t$ in (65.4). Wu's original homogeneous cubic deficit is
+$$
+\begin{aligned}
+\mathcal D(X)={}&\frac98\operatorname{Tr}\bigl[Y^2GL(X)G\bigr]\\
+&-\alpha(R)\bigl\{\operatorname{Tr}(Y^3\log Y^3)-T\log T
+-\operatorname{Tr}(Y^3\log D)\bigr\}
+=T\Delta(\rho).
+\end{aligned}
+\tag{65.12}
+$$
+Every density in Theorem 65.1 is realized by $X=G^{-1}\rho^{1/3}G^{-1}$, with $T=1$ and the same rank. No restriction to real matrices is involved.
+
