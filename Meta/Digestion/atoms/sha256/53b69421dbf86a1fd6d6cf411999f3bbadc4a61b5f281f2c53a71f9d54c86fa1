@@ -1,0 +1,146 @@
+**Theorem 185.1 (The complete finite value formula).**
+Let $K=\mathbb Q(\sqrt2)$ in its positive embedding, with
+$p,w,t\in K$, $0<p<1$, $p\notin\mathbb Q$, $0<w<1/2$ and $t>0$.
+Put
+
+$$
+q=1-p,\qquad a=\tfrac12-w,\qquad
+\theta_k=\{kp\},\qquad
+n=\min\{k\ge1:\theta_k\le2w\}.
+\tag{185.1}
+$$
+
+The minimum is finite and effectively computable. For exactly the
+three physical matrices (184.1), the actual fixed-start value is
+
+$$
+\begin{split}
+V=\max\Bigg(&\{t-a,\ t/(n+1)\}\ \\
+ &\cup\left\{\frac{t-(\theta_k-2w)/2}{k+1}:1\le k<n\right\}\ \\
+ &\cup\left\{\frac{t-(1-\theta_k)/2}{k+1}:
+       1\le k<n,\ kq>1,\ \theta_k>p\right\}\Bigg).
+\end{split}
+\tag{185.2}
+$$
+
+Every displayed rate has a repeated physical-word realization from
+the literal zero row in the limiting sense. A maximizing word has
+bounded additive deficit at every horizon. In particular $V\in K$,
+$0<V<t=\Lambda_*$, and the actual reachable score graph and
+free-terminal score set are infinite. The largest uncut asymptotic
+rate, allowing arbitrary real initial difference in $[0,1]$, is
+exactly $t/(n+1)$.
+
+*Proof.* The physical maps and gains in §184 remain valid for every
+$t>0$. Thus $+$ adds $p$ and $-$ subtracts $q$, followed by clipping
+to $[0,1]$; each loses half its clipping distance. The letter $c$
+sends $x$ to $1-\min(x,w)$ with gain $t-(x-w)_+/2$. All guards
+are closed, and only a strict violation is a reset.
+
+Consider a block of $k$ translations followed by $c$, starting just
+after a preceding $c$. Let $x,y$ be those two $c$ inputs, let
+$x'=\min(x,w)$, $y'=\min(y,w)$, and let $j$ count the minus
+letters among the $k$ translations. If $C$ is the algebraic sum of
+their signed clipping corrections, direct displacement gives
+
+$$
+x'+y'=s+C-(y-w)_+,\qquad s=1+kp-j.
+\tag{185.3}
+$$
+
+Indeed the translation segment starts at $1-x'$ and ends at $y$.
+Its total clipping distance, plus $(y-w)_+$, is at least
+$\operatorname{dist}(s,[0,2w])$, because $x'+y'\in[0,2w]$.
+The block therefore has duration $k+1$ and mean gain at most
+
+$$
+t-\tfrac12\operatorname{dist}(s,[0,2w]).
+\tag{185.4}
+$$
+
+For $k=0$ this is $t-a$. For $k\ge n$, its rate is at most
+$t/(k+1)\le t/(n+1)$. For $1\le k<n$, one has
+$\theta_k>2w$, and $s$ is $\theta_k$ plus an integer. A positive
+$s$ has distance at least $\theta_k-2w$; a negative $s$ has
+distance at least $1-\theta_k$. The latter case requires
+$j\ge\lfloor kp\rfloor+2$. Since $j\le k$, it is possible
+only if $kq>1$.
+
+It remains to justify the last restriction in (185.2). If
+$\theta_k<p$ and $kq>1$, then
+$\theta_{k-1}=\theta_k+q>\theta_k$ and
+$\lceil(k-1)q\rceil=\lceil kq\rceil\ge2$. Hence
+$(k-1)q>1$. Iterate backwards while the phase is below $p$.
+This cannot reach index $1$, where $q<1$; nor can the resulting
+phase equal $p$, since irrationality makes that equality possible
+only at index $1$. Thus an earlier index $j<k$ has
+$\theta_j>p$, $jq>1$, a smaller clipping cost and a smaller
+duration. It strictly dominates any positive rate removed this
+way. Nonpositive rates cannot maximize, since $t/(n+1)>0$.
+
+Let $R$ denote the right side of (185.2). A word without $c$ has
+nonpositive gain. Any other word consists of a nonpositive initial
+translation segment, the first $c$ with gain at most $t$, the
+blocks just bounded, and a nonpositive terminal translation segment.
+Because $R>0$, its total mean gain at length $L$ is at most
+$RL+t$. The actual terminal score is $G-|x_L|/2\le G$.
+Consequently $M_L\le RL+t$ for the literal game.
+
+Each rate has a physical lower realization. For $t-a$, start the
+period $c$ at difference $1-w$; §184 also gives its eventual
+constant difference from zero. For the uncut rate, put
+$u=\theta_n/2\le w$. Starting just before $c$ at $u$, that
+letter sends the difference to $1-u$. Follow $n$ translations
+by choosing $+$ below $q$ and $-$ at or above $q$. These are
+actual uncut maps, including equality, and their final difference
+is $u$. The period has gain $t$ and duration $n+1$.
+
+For a positive-$s$ candidate at $k<n$, start just before $c$ at
+$u=\theta_k-w>w$. The $c$ strictly resets to $1-w$ and loses
+$(\theta_k-2w)/2$. The next $k$ uncut rotation translations
+return to $u$. This realizes exactly its numerator in (185.2).
+
+For a negative-$s$ candidate, start at $u=0$, apply the uncut $c$
+to reach $1$, and take $k-1$ uncut rotation translations. The
+first is minus and reaches $p$. Since $\theta_k>p$, the phase
+after $k-1$ translations is $\theta_{k-1}=\theta_k-p<q$.
+A final minus strictly clips to $0$, losing
+$(q-(\theta_k-p))/2=(1-\theta_k)/2$. This is an exact physical
+cycle from zero, with the negative clipping cost in (185.2).
+
+A virtual input in these constructions need not be reached exactly
+from zero. For any fixed word, actual min-plus row propagation is
+nonexpansive in the sup norm: monotonicity and common additive
+equivariance preserve a bound between two rows. Taking the free
+terminal minimum preserves the same bound. Compare the virtual
+initial row $(u/2,-u/2)$ with $(0,0)$ and repeat the same physical
+period. Their terminal scores differ by at most $|u|/2$, uniformly
+in the number of letters. The virtual cycle gains its stated rate
+per period. There are only finitely many partial-period gains and
+terminal differences, so a maximizing period gives
+$M_L\ge RL-C$ for one finite constant $C$ and every horizon.
+Together with the upper bound this proves (185.2) and actual
+fixed-start attainment.
+
+In an uncut block, (185.3) has $C=0$ and $(y-w)_+=0$, so
+$s\in[0,2w]$. Thus $k\ne0$ and $\theta_k\le2w$:
+successive uncut $c$ letters have at least $n$ intervening
+translations. Only $c$ pays positive uncut gain. Counting those
+letters bounds every uncut asymptotic rate by $t/(n+1)$, and
+the displayed cycle attains it, including $\theta_n=2w$.
+
+The cap calculation (184.4) does not use $t>1-2w$, and gives
+$\Lambda_*=t$ here. Every candidate except $t-a$ has duration
+at least two and numerator at most $t$; also $a>0$. Hence
+$0<V<t$. The exact zero-start rotation (184.5) is unchanged,
+so actual reachability and the free-terminal score set remain
+infinite. Density of this irrational rotation proves finiteness
+of $n$; exact field comparisons and floors make its search
+effective. $\square$
+
+For $t>1-2w=2a$, one has $t-a>t/2$, and (185.2) recovers
+Theorem 184.1. If $p\le2w$, then $n=1$ and the formula is simply
+$V=\max\{t/2,t-a\}$ for every positive reward. The finite
+formula is for this literal three-matrix family, not for arbitrary
+complete two-state games in Q6.1.
+
