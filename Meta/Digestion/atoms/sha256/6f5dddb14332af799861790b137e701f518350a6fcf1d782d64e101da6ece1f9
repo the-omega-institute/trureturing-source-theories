@@ -1,4 +1,0 @@
-## 1018. A finite witness reduction for common environmental blocks
-
-Let $\mathcal H_R$ be the retained space and let $\mathcal H_E=\bigoplus_{j\in J}\mathcal H_j$. Suppose the actual joint source and reference are $\rho=\bigoplus_j A_j$ and $\sigma=\bigoplus_j B_j$, with $A_j,B_j\ge0$ and $\operatorname{supp}A_j\subseteq\operatorname{supp}B_j$. Their traces separately sum to one. Their conditional retained states, weights, likelihood ratios and within-block coherences may vary. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $r=\operatorname{rank}P$, $d=\operatorname{rank}Q$, and $l=r^2+d^2$. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and use the full trace norm $e=\|\rho-Y\|_1$ for the ordinary Petz return $Y$. Zero reference blocks may be deleted.
-

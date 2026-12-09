@@ -4295,7 +4295,7 @@ Use the same suffix Jensen argument with $t_0=1-q_0m^b$. The derivative is $-F'_
 
 ## 1018. A finite witness reduction for common environmental blocks
 
-Let $\mathcal H_R$ be the retained space and let $\mathcal H_E=\bigoplus_{j\in J}\mathcal H_j$. Suppose the actual joint source and reference are $\rho=\bigoplus_j A_j$ and $\sigma=\bigoplus_j B_j$, with $A_j,B_j\ge0$ and $\operatorname{supp}A_j\subseteq\operatorname{supp}B_j$. Their traces separately sum to one. Their conditional retained states, weights, likelihood ratios and within-block coherences may vary. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $r=\operatorname{rank}P$, $d=\operatorname{rank}Q$, and $l=r^2+d^2$. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and use the full trace norm $e=\|\rho-Y\|_1$ for the ordinary Petz return $Y$. Zero reference blocks may be deleted.
+All spaces are finite dimensional. Let $\mathcal H_R$ be the retained space and let $\mathcal H_E=\bigoplus_{j\in J}\mathcal H_j$. Suppose the actual joint source and reference are $\rho=\bigoplus_j A_j$ and $\sigma=\bigoplus_j B_j$, with $A_j,B_j\ge0$ and $\operatorname{supp}A_j\subseteq\operatorname{supp}B_j$. Their traces separately sum to one. Their conditional retained states, weights, likelihood ratios and within-block coherences may vary. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $r=\operatorname{rank}P$, $d=\operatorname{rank}Q$, and $l=r^2+d^2$. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and use the full trace norm $e=\|\rho-Y\|_1$ for the ordinary Petz return $Y$. Zero reference blocks may be deleted.
 
 **Theorem 1018.1 (Finite witness and exact experiment decomposition).** The retained pair, including its spectra and supports, can be fixed exactly in each of the following statements.
 
@@ -4339,14 +4339,15 @@ $$
  \frac{(\|\rho-Y\|_1-\sqrt{2\chi})_+^2}{\Delta-\chi}.
 \tag{1018.3}
 $$
-Put $\theta=\chi/\Delta$ at positive loss. A score above $6+\eta$ has a physical block witness of score above $6+\eta/2$ using at most $l$ original blocks whenever
+Fix $\eta>0$ and put $\theta=\chi/\Delta$ at positive loss. A score above $6+\eta$ has a physical block witness of score above $6+\eta/2$ using at most $l$ original blocks whenever
 $$
  \sqrt{2\theta}+\sqrt{(6+\eta/2)(1-\theta)}\le\sqrt{6+\eta}.
 \tag{1018.4}
 $$
 The allowed $\theta$ include neighborhoods of both $0$ and $1$. If $\eta\ge4$, (1018.4) holds throughout $[0,1]$ by Cauchy–Schwarz. Both actual retained marginals carry through the pinching and the witness reduction.
 
-*Proof.* The logarithms of $\rho_0$ and $\sigma$ are block diagonal. The corresponding trace terms in the entropy at $\rho$ can be evaluated at $\rho_0$, giving the Pythagorean identity $D(\rho\Vert\sigma)=D(\rho_0\Vert\sigma)+\chi$. Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$. Pinsker's inequality gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. The trace triangle inequality proves (1018.3). The strict score and (1018.4) give $\|ho_0-Y\|_1>\sqrt{(6+\eta/2)(\Delta-\chi)}$. A positive pinched residual rules out zero pinched loss by equality in data processing. Theorem 1018.1 then gives the smaller witness. $\square$
+*Proof.* The logarithms of $\rho_0$ and $\sigma$ are block diagonal. The corresponding trace terms in the entropy at $\rho$ can be evaluated at $\rho_0$, giving the Pythagorean identity $D(\rho\Vert\sigma)=D(\rho_0\Vert\sigma)+\chi$. Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$. Pinsker's inequality gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. The trace triangle inequality proves (1018.3). The strict score and (1018.4) give $\|
+ho_0-Y\|_1>\sqrt{(6+\eta/2)(\Delta-\chi)}$. A positive pinched residual rules out zero pinched loss by equality in data processing. Theorem 1018.1 then gives the smaller witness. $\square$
 
 Theorem 1018.1 extends the finite selection in §996 to correlated conditional sources and to simultaneous preservation of two distinct retained marginals. The bound on the selected branch concerns the existence of a smaller physical witness. A deterministic bounded-dimension CPTP map on the original data must also account for the selector in assertion 2. The exact carrier-width and total-dimension distinctions in §§528–533 apply to that question.
 
