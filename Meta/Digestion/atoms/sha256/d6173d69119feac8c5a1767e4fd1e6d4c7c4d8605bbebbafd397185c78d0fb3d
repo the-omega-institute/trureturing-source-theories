@@ -1,0 +1,12 @@
+**Proposition 1076.3 (Faithful coherent three-phase sharpness).** Let $\theta\downarrow0$, $w=(1/2,1/4,1/4)$ and take raw phases $e^{-\mathrm{i}\theta},e^{\mathrm{i}\theta},e^{\mathrm{i}(\theta+\theta^2)}$. Rotate all three by the conjugate phase of their mean, so their new mean is $m>0$. Put $q=1/2$, $r^2=1-\theta$, $t=\theta^2$, $v_0=(\sqrt{w_j})_j$, $D_0=\operatorname{diag}(w)$ and $\kappa=\theta^{40}$. Then $\tau_d=(1-\kappa)D_0+\kappa v_0v_0^*$ attains $e^2/\Delta,e_C^2/\Delta\to4$, while $\tau_p=(1-\kappa)v_0v_0^*+\kappa D_0$ attains $d_F^2/\Delta,e_C^2/\Delta\to4$. On the latter path both physical states are faithful and entangled and $[P,Q]\ne0$.
+
+*Proof.* The three phases are distinct, have arguments $-\theta+O(\theta^2),\theta+O(\theta^2),\theta+O(\theta^2)$, and satisfy
+$$
+ 1-s\sim\theta^2,\quad 1-sv\sim\theta,\quad k=1-\theta/2+O(\theta^2),\quad
+ F_{1/2}(u,s)\sim\theta\ \text{uniformly on }[v,v+t^2],\quad
+ \Delta\sim\theta^5/4,\quad e_C\sim\theta^{5/2}.
+$$
+The uniform estimate follows from $g'(u)=1/(1-u)+\operatorname{atanh}(\sqrt u)/\sqrt u$ and the mean value theorem. At $\tau=D_0$, $e=e_C$; square-root Lipschitz continuity near $D_0$ changes the original residual by $O(|t|\kappa/\sqrt\theta)=o(\theta^{5/2})$. At $\tau=v_0v_0^*$, $h_i=w_i(m-z_i)$ and $\sum_i|\operatorname{Im}h_i|\sim\theta$, giving $d_F\sim\theta^{5/2}$. Passing to $\tau_p$ changes $G$ by $O(\sqrt\kappa)$ and the drift by $O(\theta^{3/2}\sqrt\kappa)=o(\theta^{5/2})$. On this pure endpoint, however, $e=|t|(1-mk)=O(\theta^3)$; the two original-score and drift sharpness paths are distinct.
+
+Both environmental densities are faithful, have exactly the prescribed diagonal $w$, and have nonzero coherence. Their square roots have strictly positive off-diagonal entries: apply the resolvent integral for the square root and the rank-one inverse formula to a positive diagonal matrix plus a positive rank-one matrix. Thus every $G_{ij}>0$, and $H$ has kernel $\operatorname{span}(\mathbf1)$ and rank two. The actual shared marginal is always $(\tau+U\tau U^*)/2$. At the pure endpoint put $u_0=Uv_0$, $x=(u_0-mv_0)/\sqrt{1-s}$ and $y=v_0$. The retained partial transpose of $\sigma$, compressed to $|0\rangle x,|1\rangle y$, has diagonal $0,s/2$ and determinant $-|B_{01}|^2(1-s)\sim-\theta^2/4$. The source has the same calculation with $A_{01}$. Perturbation by $O(\kappa)$ preserves negativity for $\tau_p$; faithfulness and $mrt\ne0$ give the remaining assertions. $\square$
+

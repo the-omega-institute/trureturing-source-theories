@@ -4029,3 +4029,114 @@ Thus $1-e_q\sim p_*$. The bound for every preparation and the attaining order of
 Both asymptotic laws use the common reverse channel criterion of §1074 and therefore retain the full physical phase orbit.
 
 ## 追加锚（本行以下为增补区）
+
+## 1076. Multiphase physical compression, sharp finite four and exact three-label deficiency
+
+All logarithms are natural. For the retained qubit and erased environment write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $L=Q^{-1/2}PQ^{-1/2}$, $Y=\sqrt\sigma(L\otimes I)\sqrt\sigma$, and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. For an environment channel $C$, put $M=\operatorname{id}\otimes C$ and recompute $Y_C$ from $\sigma_C=M\sigma$ and the same $P,Q$. The residuals $e=\|\rho-Y\|_1$, $e_C=\|\rho_C-Y_C\|_1$ and forward drift $d_F=\|M(Y)-Y_C\|_1$ use unhalved trace norm; simulation distances below use half trace norm.
+
+**Theorem 1076.1 (Global decoder for every finite phase spectrum).** Let $U=\sum_jz_j\Pi_j$ be unitary, $|z_j|=1$, let $\tau$ be a density with $w_j=\operatorname{Tr}\tau\Pi_j>0$, and set $\mu=\operatorname{Tr}\tau U$, $V_j=\operatorname{diag}(1,z_j)$, $W=\operatorname{diag}(I,U)$. For arbitrary qubit densities $A,B$ with $B>0$, take $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. Spectral measurement $C(X)=\sum_j\operatorname{Tr}(\Pi_jX)|j\rangle\langle j|$ has a common global CPTP decoder recovering $\rho,\sigma,Y$ exactly from $\rho_C,\sigma_C,Y_C$. Moreover $\Delta_C=\Delta$ and $e\le e_C$.
+
+*Proof.* The true retained marginals are $P=\Phi_\mu(A)$, $Q=\Phi_\mu(B)>0$, where $\Phi_\mu$ multiplies the upper-right entry by $\bar\mu$. The output blocks and recomputed return are
+$$
+ \rho_{C,j}=w_jV_jAV_j^*,\qquad \sigma_{C,j}=w_jV_jBV_j^*,\qquad
+ T_j=\sqrt B V_j^*LV_j\sqrt B,\qquad Y_{C,j}=w_jV_jT_jV_j^*.
+$$
+For every operator $X$ on the entire retained-qubit/flag space, let $X_j=(I\otimes\langle j|)X(I\otimes|j\rangle)$ and define
+$$
+ \mathcal D(X)=W\left[\sum_j V_j^*X_jV_j\otimes\frac{\sqrt\tau\Pi_j\sqrt\tau}{w_j}\right]W^* .
+$$
+This measures the flag, applies a conditional unitary and prepares a trace-one environmental density; it is CPTP on all inputs, including inputs with flag coherences. Summing the environmental numerators recovers $\rho,\sigma$. The identity $W^*(L\otimes I)W=\sum_jV_j^*LV_j\otimes\Pi_j$ also gives $\mathcal D(Y_C)=Y$. Zero-weight outcomes, if present, may be retained with arbitrary trace-one preparations: positivity of $\tau$ makes all their target blocks zero. Unitary/product and direct-sum relative entropy identities give
+$$
+ D(\rho\Vert\sigma)=D(A\Vert B)=D(\rho_C\Vert\sigma_C),\qquad
+ \Delta_C=\Delta=D(A\Vert B)-D(P\Vert Q).
+$$
+Trace-norm contraction proves the assertion. The decoder acts jointly on the retained qubit and flag; only the compressor is environment-only. Its output width is the number of phases. $\square$
+
+**Theorem 1076.2 (Sharp finite constants with the physical shared marginal).** Assume $\mu=m\in[0,1)$ is real. For $q\in(0,1)$, $h_0=1-q$, $0\le r<1$ and real $t$ with $r^2+t^2<1$, put
+$$
+ B=\begin{pmatrix}q&\mathrm{i}r\sqrt{qh_0}\\-\mathrm{i}r\sqrt{qh_0}&h_0\end{pmatrix},\qquad
+ A=B+t\sqrt{qh_0}X,\qquad s=m^2,\quad v=r^2,\quad a=\sqrt{\frac{1-v}{1-sv}},\quad k=ma,\quad c=\frac{tm}{\sqrt{1-sv}}.
+$$
+Then $e^2\le e_C^2\le4\Delta$ and $d_F^2\le4\Delta$. Each ratio has supremum four, already among faithful coherent three-phase examples. Both actual environmental marginals are exactly $\nu=q\tau+h_0U\tau U^*$, and $C(\nu)$ has weights $w_j$.
+
+*Proof.* Put $G_{ij}=\operatorname{Tr}(\Pi_i\sqrt\tau\Pi_j\sqrt\tau)=\|\Pi_i\sqrt\tau\Pi_j\|_2^2$, $D_w=\operatorname{diag}(w)$ and $H=D_w-G$. These retain the full environmental coherence. The Gram representation by $\tau^{1/4}\Pi_j\tau^{1/4}$ and projection onto their sum $\sqrt\tau$ give $G\succeq ww^{\mathsf T}$; the Laplacian identity gives $G\preceq D_w$. Hence, for $h=Gz-D_wz$,
+$$
+ G\mathbf1=w,\qquad ww^{\mathsf T}\preceq G\preceq D_w,\qquad
+ HD_w^{-1}H\preceq H\preceq D_w-ww^{\mathsf T},\qquad
+ \left(\sum_i|h_i|\right)^2\le\sum_i\frac{|h_i|^2}{w_i}\le z^*Hz\le1-s.
+$$
+Indeed $x^*Hx=\tfrac12\sum_{ij}G_{ij}|x_i-x_j|^2$. Pure $\tau$ gives $G=ww^{\mathsf T}$, whereas phase-diagonal $\tau$ gives $G=D_w$; neither substitution is made in the estimates. After undoing $V_i$, the measured original return has block $\sum_jG_{ij}T_j$, while recomputation has block $w_iT_i$.
+
+Anticommutation of $X$ with the traceless parts of $B,Q$ gives $L=I+cX$, $T_j=B+c\sqrt B Z(z_j)\sqrt B$, where $Z(u)=\left(\begin{smallmatrix}0&u\\\bar u&0\end{smallmatrix}\right)$. Determinant and trace give
+$$
+ \sqrt B X\sqrt B=\sqrt{qh_0(1-v)}X,\qquad
+ \|\sqrt B Z(u)\sqrt B\|_1=2\sqrt{qh_0}\sqrt{(1-v)(\operatorname{Re}u)^2+(\operatorname{Im}u)^2}.
+$$
+Consequently the exact, genuinely recomputed quantities are
+$$
+ \begin{aligned}
+ e_C&=2|t|\sqrt{qh_0}\sum_jw_j\sqrt{(1-k\operatorname{Re}z_j)^2+\frac{k^2(\operatorname{Im}z_j)^2}{1-v}},\\
+ W^*(\rho-Y)W&=\frac{t}{\sqrt{1-v}}(\sqrt B\otimes\sqrt\tau)
+       \begin{pmatrix}0&I-kU\\I-kU^*&0\end{pmatrix}(\sqrt B\otimes\sqrt\tau),\\
+ d_F&=\frac{2|tm|\sqrt{qh_0}}{\sqrt{1-sv}}
+       \sum_i\sqrt{(1-v)(\operatorname{Re}h_i)^2+(\operatorname{Im}h_i)^2}.
+ \end{aligned}
+$$
+The covariance bound and weighted Cauchy--Schwarz imply, with $N(v,s)=1+s-2sa$,
+$$
+ d_F^2\le\frac{4t^2qh_0s(1-s)}{1-sv},\qquad
+ e^2\le e_C^2\le4t^2qh_0N(v,s).
+$$
+For the second bound, the mean of the squared summand is $1-2sa+s[1-v\mathbb E(\operatorname{Re}z)^2]/(1-sv)\le N(v,s)$, since $\mathbb E\operatorname{Re}z=m$. Both envelopes are attained at fixed $m,v$ by equal weights at $m\pm\mathrm{i}\sqrt{1-m^2}$, with pure $\tau$ for drift and phase-diagonal $\tau$ for $e=e_C$.
+
+Let $\ell(x)=\log((1+x)/(1-x))/x$, $\ell(0)=2$, $R_q(u)=\sqrt{(1-2q)^2+4qh_0u}$, and $F_q(u,s)=\ell(R_q(u))-s\ell(R_q(su))$. Perpendicularity gives $\operatorname{Tr}((A-B)\log B)=0$ and its retained analogue. Differentiating the two qubit entropies therefore gives the true finite loss
+$$
+ \Delta=qh_0\int_v^{v+t^2}F_q(u,s)\,du\ge qh_0t^2F_q(v,s).
+$$
+The inequality follows from the positive power series for $\ell$: each coefficient of $u^j$ in $F_q$ contains $1-s^{j+1}\ge0$. To pay the two envelopes, set $g(u)=u\ell(R_q(u))$ and $\beta=(1-2q)^2$. Direct differentiation, interpreted continuously at $R=0$, gives
+$$
+ g'(u)-\frac1{1-u}=\frac{R^2+\beta}{R^3}\operatorname{atanh}R-\frac\beta{R^2}\ge1,\qquad R=R_q(u).
+$$
+For $v>0$, integrate from $sv$ to $v$ and use $-\log a\ge1-a$, $sv\le1$ to obtain
+$$
+ F_q(v,s)\ge(1-s)-\frac{2\log a}{v}\ge N(v,s),\qquad
+ F_q(v,s)\ge(1-s)\left(1+\frac1{1-sv}\right),\qquad
+ \frac{d_F^2}{\Delta}\le\frac{4s}{2-sv}\le4.
+$$
+At $v=0$, $F_q(0,s)=(1-s)\ell(|1-2q|)\ge2(1-s)$ proves the same conclusions. If $t=0$ all quantities vanish; otherwise $\Delta>0$. Equal diagonals of $A,B$ prove the asserted physical marginal identity. No rank, eigenvalue, phase-spacing or finite-loss floor was imposed. $\square$
+
+**Proposition 1076.3 (Faithful coherent three-phase sharpness).** Let $\theta\downarrow0$, $w=(1/2,1/4,1/4)$ and take raw phases $e^{-\mathrm{i}\theta},e^{\mathrm{i}\theta},e^{\mathrm{i}(\theta+\theta^2)}$. Rotate all three by the conjugate phase of their mean, so their new mean is $m>0$. Put $q=1/2$, $r^2=1-\theta$, $t=\theta^2$, $v_0=(\sqrt{w_j})_j$, $D_0=\operatorname{diag}(w)$ and $\kappa=\theta^{40}$. Then $\tau_d=(1-\kappa)D_0+\kappa v_0v_0^*$ attains $e^2/\Delta,e_C^2/\Delta\to4$, while $\tau_p=(1-\kappa)v_0v_0^*+\kappa D_0$ attains $d_F^2/\Delta,e_C^2/\Delta\to4$. On the latter path both physical states are faithful and entangled and $[P,Q]\ne0$.
+
+*Proof.* The three phases are distinct, have arguments $-\theta+O(\theta^2),\theta+O(\theta^2),\theta+O(\theta^2)$, and satisfy
+$$
+ 1-s\sim\theta^2,\quad 1-sv\sim\theta,\quad k=1-\theta/2+O(\theta^2),\quad
+ F_{1/2}(u,s)\sim\theta\ \text{uniformly on }[v,v+t^2],\quad
+ \Delta\sim\theta^5/4,\quad e_C\sim\theta^{5/2}.
+$$
+The uniform estimate follows from $g'(u)=1/(1-u)+\operatorname{atanh}(\sqrt u)/\sqrt u$ and the mean value theorem. At $\tau=D_0$, $e=e_C$; square-root Lipschitz continuity near $D_0$ changes the original residual by $O(|t|\kappa/\sqrt\theta)=o(\theta^{5/2})$. At $\tau=v_0v_0^*$, $h_i=w_i(m-z_i)$ and $\sum_i|\operatorname{Im}h_i|\sim\theta$, giving $d_F\sim\theta^{5/2}$. Passing to $\tau_p$ changes $G$ by $O(\sqrt\kappa)$ and the drift by $O(\theta^{3/2}\sqrt\kappa)=o(\theta^{5/2})$. On this pure endpoint, however, $e=|t|(1-mk)=O(\theta^3)$; the two original-score and drift sharpness paths are distinct.
+
+Both environmental densities are faithful, have exactly the prescribed diagonal $w$, and have nonzero coherence. Their square roots have strictly positive off-diagonal entries: apply the resolvent integral for the square root and the rank-one inverse formula to a positive diagonal matrix plus a positive rank-one matrix. Thus every $G_{ij}>0$, and $H$ has kernel $\operatorname{span}(\mathbf1)$ and rank two. The actual shared marginal is always $(\tau+U\tau U^*)/2$. At the pure endpoint put $u_0=Uv_0$, $x=(u_0-mv_0)/\sqrt{1-s}$ and $y=v_0$. The retained partial transpose of $\sigma$, compressed to $|0\rangle x,|1\rangle y$, has diagonal $0,s/2$ and determinant $-|B_{01}|^2(1-s)\sim-\theta^2/4$. The source has the same calculation with $A_{01}$. Perturbation by $O(\kappa)$ preserves negativity for $\tau_p$; faithfulness and $mrt\ne0$ give the remaining assertions. $\square$
+
+**Theorem 1076.4 (Exact critical deficiency of the actual triple).** On the $\tau_p$ path of Proposition 1076.3 let $N\Delta\to\lambda\in(0,\infty)$. Write $O_N=(\rho^{\otimes N},\sigma^{\otimes N},Y^{\otimes N})$, $C_N=(\rho_C^{\otimes N},\sigma_C^{\otimes N},Y_C^{\otimes N})$, and define $\delta(O_N\to C_N)=\inf_K\max_j\tfrac12\|K(O_{N,j})-C_{N,j}\|_1$, over common CPTP maps. Then
+$$
+ \delta(C_N\to O_N)=0\quad\text{for every }N,\qquad
+ \lim\delta(O_N\to C_N)=\frac12-\Phi(-\sqrt\lambda).
+$$
+*Proof.* First use pure $\tau=v_0v_0^*$. Undoing $W$ gives the original source and return as $A,S_0$ tensored with that pure state, where $S_0=B+tmkX/2$. For qubit Bloch vectors $a,b$, squared root fidelity obeys $1-F_2=(|a-b|^2+[\sqrt{1-|a|^2}-\sqrt{1-|b|^2}]^2)/4$. Here $a=(t,-r,0)$, $b=(tmk,-r,0)$, and $1-F_2(A,S_0)=O(\theta^6)$. Since $N=\Theta(\theta^{-5})$, tensor fidelity implies $d(\rho^{\otimes N},Y^{\otimes N})\to0$, where $d$ denotes half trace distance.
+
+Undo $V_i$ on compressed flag $i$, write $z_i=e^{\mathrm{i}\phi_i}$ and $\zeta_i=cr\sin\phi_i$. The source has flag law $w_i$ and conditional state $A$; the return has law $w_i(1+\zeta_i)$ and conditional state $T_i/(1+\zeta_i)$. In particular
+$$
+ \sum_iw_i\zeta_i=0,\quad \max_i|\zeta_i|=O(\theta^{5/2}),\quad
+ J=\sum_iw_i\zeta_i^2\sim\theta^5,\quad J/\Delta\to4.
+$$
+The conditional return Bloch vector is $(tk\cos\phi_i,-r-c\sin\phi_i,0)/(1+\zeta_i)$. Its differences from $A$ are $O(\theta^3)$ and $O(\theta^{7/2})$ in the two coordinates. Its determinant gap is exactly $1-|b_i|^2=\theta(1-c^2)/(1+\zeta_i)^2$, while $1-|a|^2=\theta-t^2$; their square roots differ by $O(\theta^3)$. The same fidelity identity therefore gives $1-F_2(A,T_i/(1+\zeta_i))=O(\theta^6)$ uniformly. Replacing every conditional return qubit by $A$ changes the $N$-copy state by $o(1)$ in half trace norm.
+
+The full compressed binary experiment consequently has the flag-only limit. Its log-likelihood increments $\log(1+\zeta_i)$ have means $\mp J/2+o(J)$ and variance $J+o(J)$ under source and return. Bounded triangular increments satisfy Lindeberg, and $NJ\max_i|\zeta_i|\to0$ controls the cubic remainder. The equal-prior risk tends to $\Phi(-\sqrt\lambda)$, so $d(\rho_C^{\otimes N},Y_C^{\otimes N})\to1-2\Phi(-\sqrt\lambda)$. Restoring $\tau_p$ leaves the compressed states unchanged and changes each original state or return by $O(\sqrt\kappa)$ per copy, because $L=I+cX$ stays bounded. Since $N\sqrt\kappa\to0$, all these limits hold for the faithful physical path.
+
+For the matching upper bound, the original source and reference, after undoing $W$ and tracing $E$, are exactly $A,B$, even for $\tau_p$. Independently measure $X$ on every retained qubit and compare its sample mean with $t/2$. The means are $t$ and $0$ and the variance of each sample mean is at most $1/N$; Chebyshev bounds each error by $4/(Nt^2)=o(1)$ since $Nt^2\to\infty$. The original return is $o(1)$ from the source, so the same measurement groups source/return against reference with vanishing error. On the reference outcome prepare the actual $\sigma_C^{\otimes N}$, and on the other outcome prepare $(\rho_C^{\otimes N}+Y_C^{\otimes N})/2$. This global measure-and-prepare channel has reference error $o(1)$ and both other errors at most $\tfrac12d(\rho_C^{\otimes N},Y_C^{\otimes N})+o(1)$.
+
+Conversely, half-norm triangle and contraction give $d(\rho_C^{\otimes N},Y_C^{\otimes N})\le2\varepsilon+d(\rho^{\otimes N},Y^{\otimes N})$ for every simulator with maximum triple error $\varepsilon$. This matches the upper limit. Theorem 1076.1 tensorizes to give the exact opposite direction, including the actual reference label. $\square$
+
+The controlled-involution mechanism of §1073 is reused; the finite-four comparison and triple limit above concern the stated perpendicular-source family. Arbitrary joint-source coefficient-six bounds, arbitrary-$A,B$ multiphase score bounds and dimension-uniform strict-excess compression remain open.
+
+## 追加锚（本行以下为增补区）

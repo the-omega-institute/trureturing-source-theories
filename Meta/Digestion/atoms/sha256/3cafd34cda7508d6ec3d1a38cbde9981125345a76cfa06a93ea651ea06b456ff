@@ -1,0 +1,18 @@
+**Theorem 1076.1 (Global decoder for every finite phase spectrum).** Let $U=\sum_jz_j\Pi_j$ be unitary, $|z_j|=1$, let $\tau$ be a density with $w_j=\operatorname{Tr}\tau\Pi_j>0$, and set $\mu=\operatorname{Tr}\tau U$, $V_j=\operatorname{diag}(1,z_j)$, $W=\operatorname{diag}(I,U)$. For arbitrary qubit densities $A,B$ with $B>0$, take $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. Spectral measurement $C(X)=\sum_j\operatorname{Tr}(\Pi_jX)|j\rangle\langle j|$ has a common global CPTP decoder recovering $\rho,\sigma,Y$ exactly from $\rho_C,\sigma_C,Y_C$. Moreover $\Delta_C=\Delta$ and $e\le e_C$.
+
+*Proof.* The true retained marginals are $P=\Phi_\mu(A)$, $Q=\Phi_\mu(B)>0$, where $\Phi_\mu$ multiplies the upper-right entry by $\bar\mu$. The output blocks and recomputed return are
+$$
+ \rho_{C,j}=w_jV_jAV_j^*,\qquad \sigma_{C,j}=w_jV_jBV_j^*,\qquad
+ T_j=\sqrt B V_j^*LV_j\sqrt B,\qquad Y_{C,j}=w_jV_jT_jV_j^*.
+$$
+For every operator $X$ on the entire retained-qubit/flag space, let $X_j=(I\otimes\langle j|)X(I\otimes|j\rangle)$ and define
+$$
+ \mathcal D(X)=W\left[\sum_j V_j^*X_jV_j\otimes\frac{\sqrt\tau\Pi_j\sqrt\tau}{w_j}\right]W^* .
+$$
+This measures the flag, applies a conditional unitary and prepares a trace-one environmental density; it is CPTP on all inputs, including inputs with flag coherences. Summing the environmental numerators recovers $\rho,\sigma$. The identity $W^*(L\otimes I)W=\sum_jV_j^*LV_j\otimes\Pi_j$ also gives $\mathcal D(Y_C)=Y$. Zero-weight outcomes, if present, may be retained with arbitrary trace-one preparations: positivity of $\tau$ makes all their target blocks zero. Unitary/product and direct-sum relative entropy identities give
+$$
+ D(\rho\Vert\sigma)=D(A\Vert B)=D(\rho_C\Vert\sigma_C),\qquad
+ \Delta_C=\Delta=D(A\Vert B)-D(P\Vert Q).
+$$
+Trace-norm contraction proves the assertion. The decoder acts jointly on the retained qubit and flag; only the compressor is environment-only. Its output width is the number of phases. $\square$
+

@@ -1,0 +1,4 @@
+## 1076. Multiphase physical compression, sharp finite four and exact three-label deficiency
+
+All logarithms are natural. For the retained qubit and erased environment write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $L=Q^{-1/2}PQ^{-1/2}$, $Y=\sqrt\sigma(L\otimes I)\sqrt\sigma$, and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. For an environment channel $C$, put $M=\operatorname{id}\otimes C$ and recompute $Y_C$ from $\sigma_C=M\sigma$ and the same $P,Q$. The residuals $e=\|\rho-Y\|_1$, $e_C=\|\rho_C-Y_C\|_1$ and forward drift $d_F=\|M(Y)-Y_C\|_1$ use unhalved trace norm; simulation distances below use half trace norm.
+
