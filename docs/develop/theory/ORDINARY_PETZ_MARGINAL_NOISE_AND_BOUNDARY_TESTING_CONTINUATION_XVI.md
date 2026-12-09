@@ -4292,3 +4292,62 @@ In the proof of (1016.9) multiply (1016.8) by $x-\beta$ and use $\mathbb E[e\mid
 Use the same suffix Jensen argument with $t_0=1-q_0m^b$. The derivative is $-F'_k(t_0)=m^k(g'(q_0m^N)+O(h))$ and the prefix Taylor error divided by $m^k$ is $O(bh^2)=O(h/L)$. Since $m^b\to1$ and $q_0\to1$, this gives the lower bound in (1017.1). The proof conditions on the actual visible flag and so applies to the realization in §1014. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1018. A finite witness reduction for common environmental blocks
+
+Let $\mathcal H_R$ be the retained space and let $\mathcal H_E=\bigoplus_{j\in J}\mathcal H_j$. Suppose the actual joint source and reference are $\rho=\bigoplus_j A_j$ and $\sigma=\bigoplus_j B_j$, with $A_j,B_j\ge0$ and $\operatorname{supp}A_j\subseteq\operatorname{supp}B_j$. Their traces separately sum to one. Their conditional retained states, weights, likelihood ratios and within-block coherences may vary. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, $r=\operatorname{rank}P$, $d=\operatorname{rank}Q$, and $l=r^2+d^2$. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and use the full trace norm $e=\|\rho-Y\|_1$ for the ordinary Petz return $Y$. Zero reference blocks may be deleted.
+
+**Theorem 1018.1 (Finite witness and exact experiment decomposition).** The retained pair, including its spectra and supports, can be fixed exactly in each of the following statements.
+
+1. If $\Delta>0$, there is a physical pair on a direct sum of at most $l$ of the original environment blocks with score at least $e^2/\Delta$. Each surviving source and reference block is multiplied by the same nonnegative scalar. If the original loss must also be kept exactly, at most $l+1$ blocks suffice with contrast at least $e$.
+2. For either version the original experiment on the source, reference and actual return admits an exact reversible realization with a common classical selector. The selector law is the same for all three states, and conditional on a selector value the experiment has at most the corresponding number of blocks. From the original states to the realization and back, the channels act only on the environment. The ordinary return is recomputed on the realized experiment.
+3. For every integer $m\ge1$, there is a physical pair on at most $l+2m$ original blocks which preserves $\Delta$ and $e$ exactly. Its one-copy optimal Bayes error for testing the source against its actual ordinary return differs from that of the original experiment by at most $e/(4m)$ simultaneously for all priors.
+
+If $\dim\mathcal H_j\le k$ for all $j$, the environment dimension of a selected pair is at most $k$ times the corresponding block count. For a retained qubit and one-dimensional environment blocks, the first statement gives a reduction to eight flags, or nine with fixed loss. Assertion 2 bounds the number of blocks conditional on the selector. The total physical output dimension there includes the selector.
+
+*Proof.* Put $P_j=\operatorname{Tr}_j A_j$, $Q_j=\operatorname{Tr}_j B_j$, $L=Q^{-1/2}P Q^{-1/2}$ on $\operatorname{supp}Q$, and $Y_j=\sqrt{B_j}(L\otimes I_j)\sqrt{B_j}$. Set
+$$
+ h_j=\|A_j-Y_j\|_1,\qquad
+ b_j=\operatorname{Tr}A_j(\log A_j-\log B_j)
+$$
+with the usual supported logarithms. Consider the set of weights
+$$
+ \mathcal W=\{w\ge0:\ \sum_j w_jP_j=P,\ \sum_j w_jQ_j=Q\}.
+\tag{1018.1}
+$$
+It contains the original weight vector $\mathbf 1$. It is compact since $\operatorname{Tr}B_j>0$ on each remaining block and $\sum_j w_j\operatorname{Tr}B_j=1$. Positivity implies $P_j$ and $Q_j$ are supported on the actual respective retained supports. Each weight vector therefore defines a physical pair with the two specified marginals and with recomputed return $\bigoplus_j w_jY_j$. Its contrast is $e(w)=\sum_j w_jh_j$ and its loss is $\Delta(w)=\sum_j w_jb_j-D(P\Vert Q)$. For the latter identity the logarithm of $w_j$ cancels at every positive weight, and a zero block contributes zero.
+
+Every vertex of (1018.1) uses at most $l$ blocks. Indeed a real linear dependence among the active columns $(P_j,Q_j)$ gives displacements of both signs that preserve all the constraints while keeping the active weights positive. The column space is contained in the direct sum of the two supported Hermitian spaces of dimensions $r^2,d^2$. Adding $s$ scalar affine equalities raises the vertex bound by at most $s$. In particular the original loss can be imposed with one scalar equality.
+
+Express $\mathbf1$ as a convex combination $\sum_v\alpha_v w^{(v)}$ of vertices of the chosen set, where all $\alpha_v>0$. If $\Delta_v=\Delta(w^{(v)})=0$, equality in relative-entropy data processing for the partial trace gives $e_v=e(w^{(v)})=0$. On the remaining vertices, Cauchy–Schwarz gives
+$$
+ e^2\le \Delta\sum_{\Delta_v>0}\alpha_v e_v^2/\Delta_v.
+\tag{1018.2}
+$$
+The sum of their weights is at most one. Some vertex of positive loss thus has score at least the original score. On the fixed-loss slice all vertex losses are $\Delta$, and one has $e_v\ge e$ by averaging.
+
+For each original block $j$, map its environment isometrically into the copy indexed by $(v,j)$ with probability $\alpha_v w_j^{(v)}$. The probabilities sum to one. Kraus operators are the corresponding inclusions composed with the original block projection and multiplied by $\sqrt{\alpha_v w_j^{(v)}}$. The reverse channel merges the copies isometrically into their original blocks and sums over $v$. These channels are CPTP and their composition is the identity on the original block-diagonal algebra. They send the original source and reference to $\bigoplus_v\alpha_v\rho_v,\bigoplus_v\alpha_v\sigma_v$. The retained marginals of each normalized pair are $P,Q$. The common factor $\alpha_v$ carries through the actual ordinary Petz formula, so the realized return is $\bigoplus_v\alpha_vY_v$. The same forward and reverse maps transport all three states. At every copy number their tensor powers give exact equality of achievable collective decision risks on the original and realized experiments. Conditional on the selector word the test is over the corresponding product of vertex pairs.
+
+For the last assertion let $R_w(\pi)$ denote the single-copy Helstrom error at prior $\pi$ for the source and the recomputed return. It equals
+$$
+ R_w(\pi)=\tfrac12\left(1-\sum_jw_j\|\pi A_j-(1-\pi)Y_j\|_1\right).
+$$
+At each fixed prior this is affine in the weights. Write $G_w(\pi)=\min(\pi,1-\pi)-R_w(\pi)$. It is nonnegative, vanishes at both endpoints, and is convex on each half of the prior interval because optimal Bayes error is concave. These properties make it nondecreasing on the left half and nonincreasing on the right. Its value at the center is $e(w)/4$. When $e>0$, choose knots on each half where $G_{\mathbf1}$ attains the successive levels $j e/(4m)$ for $1\le j<m$, and include the center. Continuity and monotonicity give ordered knots. On the fixed-loss slice impose the equalities for $R_w$ at all these $2m-1$ knots. A vertex uses at most $l+2m$ blocks. Between adjacent knots, the two monotone gains lie between the same levels, so their difference is at most $e/(4m)$. The same argument applies at the ends by including $0,1$ as known zero levels. If $e=0$, imposing the center alone gives $G_w=0$ at every prior and the required block count follows. $\square$
+
+**Proposition 1018.2 (Coherence required to avoid a finite block witness).** Suppose only the reference is block diagonal in the given partition and the source is supported on the reference. Let $\rho_0$ be the source pinched in those environment blocks and let $\chi=D(\rho\Vert\rho_0)$. Its retained marginal is still $P$, the ordinary return is the same $Y$, and the pinched loss is $\Delta-\chi$. For $0\le\chi<\Delta$ the pinched score is at least
+$$
+ \frac{(\|\rho-Y\|_1-\sqrt{2\chi})_+^2}{\Delta-\chi}.
+\tag{1018.3}
+$$
+Put $\theta=\chi/\Delta$ at positive loss. A score above $6+\eta$ has a physical block witness of score above $6+\eta/2$ using at most $l$ original blocks whenever
+$$
+ \sqrt{2\theta}+\sqrt{(6+\eta/2)(1-\theta)}\le\sqrt{6+\eta}.
+\tag{1018.4}
+$$
+The allowed $\theta$ include neighborhoods of both $0$ and $1$. If $\eta\ge4$, (1018.4) holds throughout $[0,1]$ by Cauchy–Schwarz. Both actual retained marginals carry through the pinching and the witness reduction.
+
+*Proof.* The logarithms of $\rho_0$ and $\sigma$ are block diagonal. The corresponding trace terms in the entropy at $\rho$ can be evaluated at $\rho_0$, giving the Pythagorean identity $D(\rho\Vert\sigma)=D(\rho_0\Vert\sigma)+\chi$. Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$. Pinsker's inequality gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. The trace triangle inequality proves (1018.3). The strict score and (1018.4) give $\|ho_0-Y\|_1>\sqrt{(6+\eta/2)(\Delta-\chi)}$. A positive pinched residual rules out zero pinched loss by equality in data processing. Theorem 1018.1 then gives the smaller witness. $\square$
+
+Theorem 1018.1 extends the finite selection in §996 to correlated conditional sources and to simultaneous preservation of two distinct retained marginals. The bound on the selected branch concerns the existence of a smaller physical witness. A deterministic bounded-dimension CPTP map on the original data must also account for the selector in assertion 2. The exact carrier-width and total-dimension distinctions in §§528–533 apply to that question.
+
+## 追加锚（本行以下为增补区）

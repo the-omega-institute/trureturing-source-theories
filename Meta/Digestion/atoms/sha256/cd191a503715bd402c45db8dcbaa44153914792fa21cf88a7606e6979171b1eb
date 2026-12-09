@@ -1,0 +1,6 @@
+**Theorem 1018.1 (Finite witness and exact experiment decomposition).** The retained pair, including its spectra and supports, can be fixed exactly in each of the following statements.
+
+1. If $\Delta>0$, there is a physical pair on a direct sum of at most $l$ of the original environment blocks with score at least $e^2/\Delta$. Each surviving source and reference block is multiplied by the same nonnegative scalar. If the original loss must also be kept exactly, at most $l+1$ blocks suffice with contrast at least $e$.
+2. For either version the original experiment on the source, reference and actual return admits an exact reversible realization with a common classical selector. The selector law is the same for all three states, and conditional on a selector value the experiment has at most the corresponding number of blocks. From the original states to the realization and back, the channels act only on the environment. The ordinary return is recomputed on the realized experiment.
+3. For every integer $m\ge1$, there is a physical pair on at most $l+2m$ original blocks which preserves $\Delta$ and $e$ exactly. Its one-copy optimal Bayes error for testing the source against its actual ordinary return differs from that of the original experiment by at most $e/(4m)$ simultaneously for all priors.
+
