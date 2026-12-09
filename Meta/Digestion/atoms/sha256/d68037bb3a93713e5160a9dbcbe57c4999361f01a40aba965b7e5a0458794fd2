@@ -1,0 +1,28 @@
+**Theorem 69.1 (The first two recoverable layers).** The data determine all represented lengths and weighted coefficients $w_{ij}(b)=a_{ij}(b)/(m_i m_j)$, hence the labelled support. They also determine $\sigma_{ij}(b)=r_i(b)+r_j(b)$ on every supported pair $ij$ and at every represented length, where $r_i(b)=\sum_v w_{iv}(b)m_v$. Consequently the masses are unique whenever the following known linear system has trivial homogeneous kernel:
+
+$$
+ \sum_v\bigl(w_{iv}(b)+w_{jv}(b)\bigr)m_v=\sigma_{ij}(b)\qquad(ij\text{ supported},\ b\text{ represented}).
+$$
+
+Proof. Write $M=\operatorname{diag}(m_i)$, $U=\operatorname{diag}(u_i)$, $t=z^{-1}$, and
+
+$$
+ R_i(z)=\sum_b r_i(b)\coth(bz),\qquad W_{ij}(z)=\sum_b w_{ij}(b)\operatorname{csch}(bz).
+$$
+
+The interval conormal map gives the physical inverse impedance $K=Z^{-1}$: $K_{ii}=m_i z^2+g_i+z\sum_{j,b}a_{ij}(b)\coth(bz)$, $K_{ij}=-z\sum_b a_{ij}(b)\operatorname{csch}(bz)$ across the parts, and zero off-diagonal entries within a part. Thus, with the exponential variables $x_b=e^{-bz}$ treated independently of $t$,
+
+$$
+ \begin{aligned}
+ K&=M^{1/2}z^2(I+tD+t^2U)M^{1/2},&D_{ii}&=R_i,&D_{ij}&=-\sqrt{m_i m_j}\,W_{ij},\\
+ z^2Z&=M^{-1/2}\bigl(I-tD+t^2(D^2-U)+O(t^3)\bigr)M^{-1/2},\\
+ (z^2Z)_{ij}&=tW_{ij}-t^2W_{ij}(R_i+R_j)+O(t^3).&&&
+ \end{aligned}
+$$
+
+Indeed $U$ is diagonal and, by bipartiteness, $(D^2)_{ij}=D_{ij}(R_i+R_j)$ across the parts. This audits both the negative second-layer sign and the two physical factors $m_i^{-1/2},m_j^{-1/2}$: the first coefficient is $a_{ij}/(m_i m_j)$, not $a_{ij}/\sqrt{m_i m_j}$.
+
+For any two candidate systems, apply §67's analytic-germ extraction to the finite union of their lengths. Equality of the observed curves gives equality of each power of $t$ at every grouped exponential scale, hence equality of the convergent first and second layer functions for large $z$. In the first layer, the smallest length at which $w_{ij}$ differs contributes $2\Delta w_{ij}(b)e^{-bz}$; all shorter cable terms already cancel and all longer ones decay faster. This proves recovery of every $b,w_{ij}(b)$, including resonances with other lengths or path lengths.
+
+On a supported pair $W_{ij}(z)>0$, so the negative ratio of second to first layer is $R_i+R_j$. Its finite expansion is $\sum_b\sigma_{ij}(b)\coth(bz)$. For uniqueness of its coefficients, a zero difference first has zero constant limit $\sum_b\Delta\sigma_{ij}(b)$ at infinity. Subtract that limit and use $\coth(bz)-1=2\sum_{n\ge1}e^{-2nbz}$: the smallest length with nonzero coefficient has an uncancelled leading term $2\Delta\sigma_{ij}(b)e^{-2bz}$. Thus all coefficients agree. Analyticity extends the recovered layer functions to $z>0$. The displayed linear system now proves the kernel criterion. $\square$
+

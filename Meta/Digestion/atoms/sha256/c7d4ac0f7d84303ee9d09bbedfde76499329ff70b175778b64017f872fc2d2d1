@@ -1,0 +1,5 @@
+## 69. Unknown vertex masses and exact twin fibres
+
+
+Work on a finite connected labelled bipartite cable multigraph with parts $\mathsf P,\mathsf Q$ and at least one edge. Every vertex is observed and its mass $m_i>0$ is unknown. The data are the absolutely calibrated physical cross impedances $Z_{ij}(z)$ for every $z=\sqrt{s}>0$, $i\in\mathsf P,j\in\mathsf Q$. Set $a_e=\sqrt{\kappa_e\mu_e}>0$, $b_e=L_e\sqrt{\mu_e/\kappa_e}>0$, and $u_i=g_i/m_i\ge0$. Combine parallel cables with equal endpoint pair and thermal length into $a_{ij}(b)$; absent coefficients are zero.
+
