@@ -4642,3 +4642,156 @@ bound. The full signed deficit also contains the warm terms.
 $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 467. Strict signed deficit on root neighborhoods containing the cusp
+
+Keep the literal cold and warm CAR jumps, the physical normalized
+energies and the coefficients of (459.1)–(459.2). Thus for a faithful
+root $S$ and $T=\operatorname{Tr}S^p$ put $\rho=S^p/T$,
+$D=d_{\beta_c}\otimes d_{\beta_w}$ and
+$\Delta_p=E_c+E_w-\alpha_p(\beta_c)D_{\rm rel}(\rho\Vert D)$.
+Write $q=\operatorname{Tr}\Pi_0\rho$, $H=S_{\rm vN}(P_c\rho)-S_{\rm vN}(\rho)$,
+$g=E_w(\rho)-E_w(P_c\rho)$ and
+$\theta=1-\alpha_p(\beta_c)/\alpha_p(\beta_w)$. The single-mode inequality
+and exact entropy decomposition of §462 give
+$$
+ \Delta_p\ge F_p+\theta E_w+(1-\theta)g,\qquad
+ F_p=E_c-\alpha_p(\beta_c)(k_{\beta_c}(q)+H).
+$$
+
+Here $P_c$ pinches the two cold sectors and $k_{\beta_c}$ is their
+binary relative entropy. The monotonicity of $\alpha_p$ gives
+$\theta\ge0$ at warm subcap fields. The terms $E_c,E_w,g$ are nonnegative
+by the signed energy and parity estimates of §462. [Wu, arXiv:2610.33686v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**Theorem 467.1 (A full real-exponent root neighborhood at small positive warm fields).**
+For all $3\le p\le4$, $\beta_c\ge12\log 2$, and
+$0\le\beta_w\le10^{-3}$, take $4/5\le x\le21/25$ and every phase $\phi$.
+If $S$ is Hermitian and $\|S-UR(x,2/5,\phi)U^*\|_{\rm op}\le10^{-3}$
+for any complex cold-block unitary $U$, then $S$ is faithful and
+$\Delta_p>1/500+(1-\theta)g$. In particular the full neighborhood
+contains the moving cusp of Theorem 466.1 for each real $p\in[3,4]$.
+
+**Proof.** Write the root eigenvalues in increasing order as $r_i$.
+At the uncrossed center the spectrum is $1,2,16,32$.
+The maximum norm of the crossed perturbation together with the
+allowed root perturbation is $841/1000$. Weyl's bound gives
+$1/8<r_1<2$, $r_2<3$, $r_3<17$ and $31<r_4<33$.
+The exact cubic cold mass at the center is
+$$
+ Q_3=9[a^3+(2a+b)d^2]+34x^2+(4a+b)(2/5)^2
+     \le40499357819/100500625<403 .
+$$
+
+The rank-two trace derivative of the cube adds at most
+$6\cdot33^2/1000$, so $\operatorname{Tr}\Pi_0S^3<410$.
+Functional calculus for $3\le p\le4$ gives
+$q<410\cdot33/31^4<3/200$.
+
+At zero warm field, in the actual eigenframe, with $s=p-1$ and
+$\gamma_0=pp'/4$ where $p'=p/(p-1)$, the energy is
+$$
+ E_0=\frac{\gamma_0}{T}\sum_{i,j}
+   (r_i^s-r_j^s)(r_i-r_j)|(J_w)_{ij}|^2 .
+$$
+
+The signed warm jump has square zero and complementary initial and
+final projections. Its numerical radius is at most $1/2$ by
+Cauchy–Schwarz between those subspaces. Hence the sum of squared
+entries in its fourth row and fourth column, excluding the diagonal,
+is at least $1/2$. Each corresponding root factor is at least
+$14(31^s-17^s)$. Using $9/8\le\gamma_0\le4/3$ and the spectral upper
+bounds for $T$ yields
+$$
+ E_0\ \ge\ \frac9{16}\cdot\frac{14}{33}
+  \frac{(31/33)^3(1-(17/31)^2)}
+       {1+(17/33)^3+(3/33)^3+(2/33)^3}
+   =54684/449735>3/25 .
+$$
+
+At the actual warm field the affine energy term is at least its zero
+field value before multiplication by $\gamma_{\beta_w}$. Both mixed
+traces are nonnegative, their sum is at most $T$, and their coefficients
+are bounded by $\exp(\beta_w)\le1000/999$. Thus
+$$
+ E_w\ge\frac{2}{1+\exp(\beta_w)}
+        [E_0-\gamma_0(\exp(\beta_w)-1)]
+     >\frac{1998}{1999}\left(\frac3{25}-\frac4{2997}\right)
+     =:E_{\min}.
+$$
+
+The isometry that attaches the cold sector label, together with
+Araki–Lieb, gives $H\le -q\log q-(1-q)\log(1-q)$. It follows that
+$k_{\beta_c}(q)+H\le\beta_c q+\log(1+e^{-\beta_c})$.
+The formula for $\alpha_p$ gives
+$\alpha_p(\beta_c)\beta_c<pp'/2\le8/3$ and
+$\alpha_p(\beta_c)<200/621$ using $\log2>69/100$.
+Also $\alpha_p(\beta_w)\ge e^{-\beta_w/2}/2>999/2000$ by
+$\sinh z\ge z$ in its numerator and $\sinh z\le ze^z$ in its
+denominator. Therefore
+$$
+ \Delta_p-(1-\theta)g>
+ \frac{220379}{620379}E_{\min}-\frac1{25}
+       -\frac{200}{621\cdot4096}
+ =\frac{19563855761}{9524256929280}>\frac1{500}.
+$$
+
+This bound uses the actual signed energy and entropy. $\square$
+
+**Theorem 467.2 (The physical cold-field cusp at every warm subcap field).**
+Set $\beta_c=12\log2$ and $0\le\beta_w\le\beta_c$.
+For $3\le p\le3+10^{-12}$ and every Hermitian $S$ within
+operator distance $10^{-6}$ of the complex cold-block orbit of
+$R_* = R(4/5,2/5,\pi)$, one has
+$\Delta_p>1/50000+\theta E_w+(1-\theta)g$.
+The tube contains the moving cusp roots with phases
+$|\phi-\pi|\le10^{-6}$ for this full exponent interval.
+
+**Proof.** At $p=3$ the attained joint-trace formula of §464 applies
+to $R_*$. Its high transverse Gram determinant is zero and its
+value uses the same rotation in both directed traces. The exact
+Sturm and logarithm replay gives the homogeneous cold minimum
+$f_3>9/10$, $T_*<37000$, and root spectrum in $(9/10,33)$,
+where $f_p=T F_p$.
+On any segment from a physical center to $S$, the spectrum lies in
+$[1/3,33]$ and $1/125<q<13/1000$ at exponent three. The cubic
+trace derivatives are bounded by $13068\|dS\|_{\rm op}$, and the
+rank-two cold trace derivative by half this bound. For
+$K=T(k_{\beta_c}(q)+H)$, its input-density gradient is the sum
+of the binary population logarithms and
+$\log(S^3)-\log(P_cS^3)$, of norm less than $18$.
+Consequently $|df_3|<92000\|dS\|_{\rm op}$ by the energy product
+rule and $\alpha_3<253/1000$.
+
+For $3\le p\le4$ put $n=33^4$. The density trace is at most $4n$
+and the trace norm of its exponent derivative at most $16n$.
+The two mixed-trace coefficients are bounded by $512$ and $16$,
+and their absolute derivatives obey the same respective bounds. The energy prefactor and its derivative
+are bounded by $1/1000$ and $1/8000$. Their product rule bounds
+the energy derivative by $93000000$. For $K$ at these exponents,
+both occupations are at least $1/(162n)$, so the gradient norm
+is below $60$ using the interval $[1/3,33]$. Also $K<40n$ by the
+pinching entropy estimate, $\alpha_p\le1/2$ and
+$|\partial_p\alpha_p|<3/2$ from its hyperbolic expression at the
+fixed field. Thus the entropy product derivative is at most
+$(3/2)40n+(1/2)60\cdot16n$. In total $|\partial_pf_p|<10^9$.
+The root and exponent perturbations therefore give
+$f_p>807/1000$, while $T<40000$. The signed split gives the margin.
+
+At $\phi=\pi$ the imaginary part of the high crossed entry of
+$R^{p-1}$ at $x=4/5$ is nonnegative by the divided-difference
+formula of §466. At $p=3$ the same entry's imaginary part is
+$-d(x-4/5)$. The exponent derivative of the power has norm
+less than $4\cdot33^3$, so at $x=4/5+200000(p-3)$ this
+imaginary part is strictly negative for $p>3$. The intermediate
+value theorem finds the cusp amplitude within $2\cdot10^{-7}$
+of $4/5$. The two perturbed entries of $R$ lie in disjoint
+Hermitian pairs, so a phase displacement of at most $10^{-6}$
+keeps the new root within $4\cdot10^{-7}$ of $R_*$. This proves
+the claimed neighborhood inclusion. $\square$
+
+For both theorems the homogeneous deficit for Wu's physical
+observable $D^{-1/(2p)}SD^{-1/(2p)}$ is exactly $T\Delta_p$.
+[Exact cusp and constants replay](../../wu-cubic-cusp-467/replay.py)
+
+## 追加锚（本行以下为增补区）
