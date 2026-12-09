@@ -1,0 +1,4 @@
+## 474. Exact signed prefix energy and its equality algebra
+
+Use the density coordinates and actual jumps of §471. Write the earlier modes as $A$ and the last as $B$, so the earlier jumps are $K_i\otimes I_B$ and the last jump is $V\otimes e$. Put $s=1/p$ for any $1<p<\infty$ and let $q_i=e^{-\beta_i}$ denote the finite field at earlier mode $i$. For a physical density $r$ write $\sigma=\operatorname{Tr}_B r$. With the original cap coefficient $\alpha$, let $\Delta_A(\sigma)$ denote the earlier-mode deficit at that same cap.
+

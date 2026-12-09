@@ -1,0 +1,11 @@
+**Corollary 474.3 (Equality as product on the matrix factors detected by the jumps).** In the decomposition $\mathcal A=\bigoplus_a(M_{\ell_a}\otimes I_{m_a})$ of the supported earlier space, write $\sigma=\bigoplus_a w_a\sigma_{a,L}\otimes\sigma_{a,R}$. The zero set consists of exactly the densities
+
+$$
+r=\bigoplus_a w_a\sigma_{a,L}\otimes r_{a,RB},
+\qquad \operatorname{Tr}_B r_{a,RB}=\sigma_{a,R}.
+$$
+
+*Proof.* Conjugation by $\sigma$ preserves $\mathcal A$ by construction. Its action on all matrices has positive spectrum, so polynomial interpolation of its eigenvalues shows that conjugation by $\sigma^{it}$ preserves $\mathcal A$ for real $t$. This continuous action fixes every minimal central projection, and its derivative $[\log\sigma,\cdot]$ preserves each matrix block of the algebra. On a block, expand $\log\sigma$ in a Hermitian basis on the right factor with every nonidentity basis matrix traceless. The left coefficients paired with traceless basis matrices commute with the full left matrix algebra and hence are scalar. Therefore $\log\sigma$ on each block is a left plus right sum and $\sigma$ factors there. By Theorem 474.2, $H$ lies in the direct sum of $I_{\ell_a}\otimes M(\mathbb C^{m_a}\otimes B)$. Multiplying by $\sigma$ gives the claimed structure, and its partial trace imposes the displayed marginals. Conversely this structure yields the required commutation. $\square$
+
+For a correlated singular equality case, take two earlier modes with marginal support $\operatorname{span}\{|00\rangle,|11\rangle\}$. All compressed one-site jumps vanish. The state $\frac12(|00,0\rangle\langle00,0|+|11,1\rangle\langle11,1|)$ has $\mathcal R=0$ at any finite fields and real $p>1$. The sign strings in the physical energy remain those of §471. The full Wu inequality retains the conditional last-mode term.
+

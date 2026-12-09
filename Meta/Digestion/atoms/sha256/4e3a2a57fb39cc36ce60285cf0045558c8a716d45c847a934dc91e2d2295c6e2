@@ -1,0 +1,61 @@
+**Theorem 474.1 (Exact physical correlation payment).** For every density $r$, the full physical deficit is
+
+$$
+\Delta(r)=\Delta_A(\sigma)+E_{V\otimes e}(r)
+-\alpha D(r\Vert\sigma\otimes d_B)+\mathcal R(r),
+$$
+
+where $\mathcal R$ is nonnegative and is exactly
+
+$$
+\mathcal R(r)=\sum_{i}
+\frac{pp'}{2(1+q_i)}
+\left[q_i^s G_{1-s}(r,K_i)+q_i^{1-s}G_s(r,K_i)\right],
+\qquad
+G_t(r,K)=
+\operatorname{Tr}\sigma^t K\sigma^{1-t}K^\ast-
+\operatorname{Tr}r^t(K\otimes I)r^{1-t}(K^\ast\otimes I).
+\tag{474.1}
+$$
+
+The supported modular formula below expresses each $G_t$ as the sum of two positive resolvent integrals. When $r$ is faithful the first of these integrals is zero.
+
+*Proof.* The affine energy terms of each earlier jump agree under partial trace. Subtracting the earlier mixed terms in the physical formula of §471 gives precisely (474.1). The relative entropy identity
+$D(r\Vert D_A\otimes d_B)=D(\sigma\Vert D_A)+D(r\Vert\sigma\otimes d_B)$
+gives the stated decomposition. It holds on the support of $\sigma\otimes I$.
+
+For the modular formula restrict $A$ to this marginal support, where $\sigma$ is faithful, and set $K$ equal to its compression to that support. The two traces defining $G_t$ are unchanged. Let $P_r$ be the support of $r$ and use the right-supported Hilbert–Schmidt space of matrices $X$ with $XP_r=X$ on $AB$. Put
+
+$$
+S=L_\sigma R_{\sigma^{-1}},\qquad
+T=L_rR_{r^+},\qquad
+W(X)=(X\sigma^{-1/2}\otimes I)\,r^{1/2},\qquad
+S_0=W^\ast T W ,
+$$
+
+where $r^+$ is the supported inverse and the earlier Hilbert–Schmidt space is all matrices on the marginal support. Direct partial traces give $W^\ast W=I$. In addition,
+
+$$
+\langle X,(S-S_0)X\rangle
+=\|r^{1/2}(X\sigma^{-1/2}\otimes I)(I-P_r)\|_{\rm HS}^2.
+\tag{474.2}
+$$
+
+In fact the trace defining $\langle X,S_0X\rangle$ is the trace defining $\langle X,SX\rangle$ with an extra right projection $P_r$. In particular $0\le S_0\le S$. For $v=K\sigma^{1/2}$ the two mixed traces equal $\langle v,S^t v\rangle$ and $\langle Wv,T^t Wv\rangle$. The Stieltjes representation of $x^t$ shows that the contribution of $S^t-S_0^t$ is
+
+$$
+\frac{\sin(\pi t)}{\pi}\int_0^\infty \lambda^t
+\langle v,[(S_0+\lambda I)^{-1}-(S+\lambda I)^{-1}]v\rangle\,d\lambda .
+$$
+
+For the contribution of $S_0^t-W^\ast T^t W$, the same representation gives
+
+$$
+\frac{\sin(\pi t)}{\pi}\int_0^\infty \lambda^t
+\|(T+\lambda I)^{-1/2}(TW-WS_0)(S_0+\lambda I)^{-1}v\|_{\rm HS}^2
+\,d\lambda .
+\tag{474.3}
+$$
+
+To verify the square, set $y=(S_0+\lambda I)^{-1}v$ and expand the squared norm of $(T+\lambda I)^{1/2}[(T+\lambda I)^{-1}Wv-Wy]$. The cross and constant terms combine to $-\langle v,y\rangle$ because $W^\ast(T+\lambda I)W=S_0+\lambda I$. This gives the resolvent difference used in the power representation. The integrals converge also for semidefinite operators, since their spectral representations have at most a simple pole in $\lambda$ at zero and the resolvent differences cancel their leading term at infinity. Both are nonnegative. If $r$ is faithful then $S=S_0$ by (474.2). $\square$
+

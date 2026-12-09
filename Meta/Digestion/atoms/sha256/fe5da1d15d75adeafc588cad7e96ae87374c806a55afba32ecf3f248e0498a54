@@ -1,0 +1,29 @@
+**Theorem 474.4 (Dimension-independent recovery at a tracial prefix).** Suppose the actual earlier marginal is $\sigma=I_A/d_A$. Set $X=\sqrt r$, $Y=(I_A/d_A)\otimes\operatorname{Tr}_A X$, and let
+
+$$
+\kappa=\min_i\frac{2e^{-\beta_i\max(s,1-s)}}{1+e^{-\beta_i}}
+$$
+
+when there is at least one earlier mode. Then $\mathcal R(r)\ge\kappa\|X-Y\|_{\rm HS}^2$. In particular,
+
+$$
+\inf_{\tau_B}\|r-\sigma\otimes\tau_B\|_1^2\le4\mathcal R(r)/\kappa,
+\qquad
+\|r-\sigma\otimes r_B\|_1^2\le8\mathcal R(r)/\kappa.
+$$
+
+At $p=2$ the exact prefix term is $\sum_i\operatorname{sech}(\beta_i/2)\|[X,K_i\otimes I]\|_{\rm HS}^2$.
+
+*Proof.* For any earlier literal jump the tracial mixed trace on $A$ is $1/2$, and $K_iK_i^\ast+K_i^\ast K_i=I$. On diagonalizing $r$ with eigenvalues $x_a$, the sum $G_s+G_{1-s}$ of the two gaps for that jump becomes
+
+$$
+\sum_{a,b}|(K_i\otimes I)_{ab}|^2
+(x_a^s-x_b^s)(x_a^{1-s}-x_b^{1-s}).
+$$
+
+Integral Cauchy–Schwarz applied to the difference of the two powers gives their product at least $4s(1-s)(\sqrt{x_a}-\sqrt{x_b})^2$. The bound extends through zero by continuity. In (474.1) replace both weights by their minimum, using positivity of the separate gaps. This gives the asserted weighted commutator lower bound, with equality in the comparison at $s=1/2$.
+
+The sum of the unweighted squared commutators bounds $\|X-Y\|_{\rm HS}^2$. To verify this use the original signed Pauli-string basis on $A$ with arbitrary spectator coefficients. For a Pauli string the sign from the earlier $Z$ factors of the $i$-th jump is $\chi_i\in\{-1,1\}$. The positive generator $K_{K_i}+K_{K_i^\ast}$ has eigenvalue $1$ when the $i$-th Pauli factor is $X$ or $Y$, $1-\chi_i$ when it is $I$, and $1+\chi_i$ when it is $Z$. This follows by substituting the actual lowering matrix into the two terms of the generator. If a string has an $X$ or $Y$ factor, the corresponding mode contributes one. Otherwise all $\chi_i=1$ and every $Z$ factor contributes two. Thus the gap away from the earlier identity is at least one. Its Dirichlet form on the Hermitian $X$ is the sum of the squared commutators, and its zero-space orthogonal projection is $Y$.
+
+Write $b_0=\operatorname{Tr}Y^2=1-\|X-Y\|_{\rm HS}^2>0$. The normalized positive root $Y/\sqrt{b_0}$ is the root of a product with earlier marginal $\sigma$. Its overlap with $X$ is $\sqrt{b_0}$, so the root fidelity and trace-distance inequality give the first product bound. For the product of the actual marginals let $\mathbb E_A(T)=(I_A/d_A)\otimes\operatorname{Tr}_A T$. Concavity of the square root gives $\sqrt{\mathbb E_A(r)}\ge Y$. Its root fidelity with $r$ is therefore at least $\operatorname{Tr}(XY)=b_0$. The trace-distance bound yields the second bound. $\square$
+
