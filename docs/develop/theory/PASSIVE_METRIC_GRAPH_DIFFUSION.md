@@ -4709,3 +4709,86 @@ $$
 Restoring the factor $T^2$ proves the result. The two-group rules and bounds apply to the physical time-domain experiment by the data equivalence of Theorem 77.1. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 79. All centre-to-leaf cross fibres of physical heat stars
+
+Use the calibrated centre-to-leaf experiment and notation of §76. Let $C_j=F_j/z$ and $B_j=G_j/z$. The profile identity $\coth(t/2)-\coth(t)=\operatorname{csch}(t)$ gives
+$$
+B_j(z)=C_j(z/2)-C_j(z).
+$$
+
+**Theorem 79.1 (Exact grouping for arbitrary positive cable profiles).** For any finite leaf count and any positive-length profiles of the physical model, the cross fibres in the case of at least two distinct leaf types are exactly products of positive fixed-total simplices, one for each identical pair $(w_j,u_j)$. The curves determine the centre mass, all normalized grounds, all profiles, and the total mass of every type. Exactly $k-r$ distinct leaf self readings are needed to recover every mass, where $r$ is the number of types. Read all but one leaf in each type, at any positive shift on each chosen leaf. In the all-common case the fibre and read counts are those of the collapsed two-vertex model in Theorems 76.1–76.2.
+
+*Proof.* Apply Theorem 76.1 and group identical types. Write $x_j$ for a hypothetical difference of the resulting masses. The frozen-polynomial argument of Theorem 76.3, before using coprimality, gives the following rational identity in $X$, at every fixed positive $z$:
+$$
+\sum_j\frac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+\tag{79.1}
+$$
+This form also includes zero grounds, whose denominators share a factor $X$. It suffices to prove that every $x_j$ vanishes.
+
+Put $\lambda_j=\sum_b w_j(b)/b>0$. Near $z=0$, $C_j(z)=\lambda_j/z+O(z)$. The two roots of each denominator are meromorphic germs. Indeed the square root of $(az C_j(z))^2-4u_j z^2$ has an analytic branch with value $a\lambda_j$ at zero. The large root is $-a\lambda_j/z+O(z)$. The small root is identically zero for $u_j=0$ and is $-u_jz/(a\lambda_j)+O(z^3)$ for $u_j>0$. On a sufficiently small positive interval two roots coincide exactly when they are the same germ. Roots of different sizes never coincide on this interval.
+
+Make a bipartite graph whose vertices are the large root germs and the nonzero small root germs. A leaf with $u_j>0$ gives one edge between its roots. Distinct types do not give parallel edges, since the two roots determine $u_j$ and $C_j$, and the profile functions are linearly independent by the smallest-exponential-scale argument of Theorem 76.1. In any connected component, choose one large root germ $L$. The product of the roots on an edge equals the positive constant $u_j$. Propagating along paths gives large roots $k_iL$ and small roots $t_\ell/L$, with $k_i,t_\ell>0$. Distinct vertices on each side have distinct constants. Attach any zero-ground leaf to its own large root with parameter $t=0$. If a large vertex has no positive-ground edge, use its own germ as $L$ and $k_i=1$. There is at most one zero-ground type at any large vertex.
+
+For a fixed component put
+$$
+r(z)=L(z)^{-2},\qquad v(z)=[L(z)L(z/2)]^{-1}.
+$$
+Both tend to zero, $v/r\to1/2$, and $r$ is nonconstant. For an edge with constants $k_i,t_\ell$, even when $t_\ell=0$, the coefficient of $X$ in its denominator gives $aC_j=-k_iL-t_\ell/L$. The profile identity therefore yields
+$$
+B_j(z)=-\frac{L(z/2)-L(z)}{a}(k_i-t_\ell v).
+$$
+Taking the residue at the large root node and cancelling the common nonzero factor gives
+$$
+\sum_\ell x_{i\ell}\frac{(k_i-t_\ell v)^2}{k_i-t_\ell r}=0.
+\tag{79.2}
+$$
+Missing edges have coefficient zero. Taking $z\downarrow0$ in (79.2) gives $\sum_\ell x_{i\ell}=0$ for every large node. Similarly the residue at any nonzero small root has the opposite sign in the denominator. Cancelling the same factor and taking the limit gives
+$$
+\sum_i k_i x_{i\ell}=0
+\quad\text{at every positive }t_\ell.
+\tag{79.3}
+$$
+No residue at the common zero root is needed.
+
+Write $S_i=\sum_\ell x_{i\ell}t_\ell$ and define a rational function
+$$
+R_i(y)=\sum_\ell\frac{x_{i\ell}t_\ell^2}{k_i-t_\ell y}.
+$$
+Expanding $(k_i-t_\ell v)^2$ about $k_i-t_\ell r$ in (79.2) gives
+$$
+(r-v)^2R_i(r)=-(r-2v)S_i.
+\tag{79.4}
+$$
+For small positive $z$, $r-v\ne0$. If $S_i=0$, the nonconstant $r$ forces $R_i$ to vanish as a rational function. Distinct positive $t_\ell$ give distinct simple poles. Thus all positive-ground coefficients on this row vanish, and the zero row sum forces the remaining coefficient to vanish as well.
+
+For any remaining nonzero row $i$, $S_i\ne0$ and $R_i$ is nonzero. By (79.4), the rational functions $R_i/S_i$ of all such rows in the component agree, because they agree on the image of $r$ in a positive interval. Their pole sets are identical. In particular the largest ratio $\lambda_*=\max(t_\ell/k_i)$ among positive-ground edges carrying a nonzero coefficient is the same in every nonzero row. Choose such a row with largest $k_i$, and take its edge with $t_\ell=k_i\lambda_*$. Any other nonzero coefficient in that column would lie at a strictly smaller $k_{i'}$ and have $t_\ell/k_{i'}>\lambda_*$. Therefore that small-root column has only one nonzero coefficient. This contradicts (79.3). The argument applies to each component. This proves the required mass uniqueness.
+
+Conversely, every internal split of a type keeps (76.2) fixed. The self formula (76.1) recovers a single mass at each chosen leaf. Two unread leaves of the same type can exchange a sufficiently small positive mass while preserving every measurement at the other leaves as well as the centre self curve. This yields the stated read count. $\square$
+
+**Example 79.2 (Permanent root coincidence on a four-leaf star).** Take $a=1$, thermal lengths 1 and 2, and four types indexed by $k_i\in\{3,4\}$ and $t_\ell\in\{1,2\}$. Put $w_{i\ell}(1)=k_i-t_\ell$, $w_{i\ell}(2)=2t_\ell$, and $u_{i\ell}=k_i t_\ell$. All weights and grounds are positive. Since $2\coth(2z)-\coth z=\tanh z$, the frozen denominator factors as
+$$
+(X+k_i\coth z)(X+t_\ell\tanh z).
+$$
+Each pair sharing a row or column has a common root for every positive $z$. Theorem 79.1 recovers all four masses. The exact rational replay checks full residue rank using two frozen evaluations, also after adding two zero-ground leaves. [Exact replay](../heat-star-exact-fibres-79/replay.py)
+
+**Theorem 79.3 (Sharp finite reading counts without a pole condition).** The conclusion of Theorem 76.5 holds for every reference with at least two distinct types and strictly positive grounds. In its $D$-dimensional slot coordinates, $D-k+r$ centre-to-leaf scalar cross readings in any prescribed nondegenerate positive band suffice for a reference-centred local Lipschitz bound to the exact fibre. Augmenting these with $k-r$ leaf self readings gives a local analytic inverse. The respective counts are sharp for fixed smooth designs with the specified local Lipschitz properties.
+
+*Proof.* The derivative proof of Theorem 76.5 identifies the remaining tangent, after all profile, centre mass and ground variations have been recovered, with the homogeneous linearized equations (76.2). The proof of Theorem 79.1 applies to exactly those equations. The kernel therefore consists precisely of the $k-r$ independent internal mass variations. The finite evaluation, local inverse and dimension arguments of Theorem 76.5 then apply with this kernel at the designated reference. In particular, coincident lengths on different leaves retain their independent slot coordinates. $\square$
+
+The mass-reading risks of Theorems 77.1 and 78.1 therefore apply to the corresponding groups of every such star. For stars with at least two distinct types, the entire off-diagonal time-domain experiment has the same exact fibre as the centre-to-leaf curves. Its centre-to-leaf responses determine the impedance curves by Laplace transformation, and (76.1) and the off-diagonal formula in Theorem 77.1 recover the full off-diagonal impedance from those curves. Laplace uniqueness then recovers every remaining off-diagonal time response.
+
+**Corollary 79.4 (Sharp calibrated mass recovery from one cross channel).** Fix the centre mass, all normalized grounds, and all profiles. For any chosen leaf and any nondegenerate positive band, $r$ shifts of its cross channel recover the $r$ distinct type totals globally. This count is minimal for fixed designs, even when they can choose the leaf separately at every shift. The same count is minimal for deterministic causal designs that must recover every positive mass vector's type totals.
+
+*Proof.* At any positive shift, (76.1) gives $S$ from the chosen cross value and thus one linear observation of the type totals with coefficient functions $F_j-aG_j^2/h_j$. To see that these functions are independent, suppose a linear combination with coefficients $x_j$ vanishes. The exponential-polynomial argument of Theorem 76.3, applied after clearing denominators, gives the frozen identities
+
+$$
+Xsum_j x_j C_j(z)
+-aX^2sum_jrac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+$$
+
+Divide by $X$ and let $X$ tend to positive infinity to obtain $sum_j x_j C_j(z)=0$ for every $z>0$. What remains is (79.1), for which Theorem 79.1 gives $x_j=0$. Analyticity implies the evaluation vectors over any positive band span $mathbb R^r$, so $r$ shifts suffice. For the lower bound take the transcript at any strictly positive type totals. With fewer than $r$ scalar reads there is a nonzero vector in the kernel of the resulting coefficient matrix. A small perturbation in this direction preserves positivity and every response on the transcript. For a deterministic causal design, identical earlier replies force identical later choices. Thus the two distinct vectors of totals produce the same transcript. $square$
+
+**Example 79.5 (Four actual shifts at a persistent collision).** Use the profiles of Example 79.2 with $k_iin{3,5}$, $t_ellin{1,2}$, and $a=u_0=1$. For the calibrated mass inverse, take $z_n=nlog 2$ for $n=1,2,3,4$ and read the cross channel at the leaf of type $(3,1)$. The determinant of the matrix with entries $F_j(z_n)-G_j(z_n)^2/h_j(z_n)$ is strictly positive. The replay substitutes $e^{-z_n}=2^{-n}$, computes the rational determinant in $log 2$, and bounds its sign by rational interval arithmetic using $56/81<log 2<1123/1620$. [Actual shift replay](../heat-star-exact-fibres-79/actual_shifts.py)
+
+## 追加锚（本行以下为增补区）

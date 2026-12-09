@@ -1,0 +1,11 @@
+**Corollary 79.4 (Sharp calibrated mass recovery from one cross channel).** Fix the centre mass, all normalized grounds, and all profiles. For any chosen leaf and any nondegenerate positive band, $r$ shifts of its cross channel recover the $r$ distinct type totals globally. This count is minimal for fixed designs, even when they can choose the leaf separately at every shift. The same count is minimal for deterministic causal designs that must recover every positive mass vector's type totals.
+
+*Proof.* At any positive shift, (76.1) gives $S$ from the chosen cross value and thus one linear observation of the type totals with coefficient functions $F_j-aG_j^2/h_j$. To see that these functions are independent, suppose a linear combination with coefficients $x_j$ vanishes. The exponential-polynomial argument of Theorem 76.3, applied after clearing denominators, gives the frozen identities
+
+$$
+Xsum_j x_j C_j(z)
+-aX^2sum_jrac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+$$
+
+Divide by $X$ and let $X$ tend to positive infinity to obtain $sum_j x_j C_j(z)=0$ for every $z>0$. What remains is (79.1), for which Theorem 79.1 gives $x_j=0$. Analyticity implies the evaluation vectors over any positive band span $mathbb R^r$, so $r$ shifts suffice. For the lower bound take the transcript at any strictly positive type totals. With fewer than $r$ scalar reads there is a nonzero vector in the kernel of the resulting coefficient matrix. A small perturbation in this direction preserves positivity and every response on the transcript. For a deterministic causal design, identical earlier replies force identical later choices. Thus the two distinct vectors of totals produce the same transcript. $square$
+
