@@ -766,3 +766,94 @@ The last inequality is the clock entropy estimate. The theorem applies on the jo
 A direct matrix replay checks the physical clock identities and gives finite numerical examples of the testing amplification. The finite numerical values use high-precision arithmetic. [Direct matrix replay](../petz-phase-clock-1089/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 1090. Sharp binary phase-clock retention at coalescing phases
+
+Use the controlled-phase experiment of Theorem 1089.1 with equal weights on $z_\pm=e^{\pm i\theta}$, $0<\theta<\pi/2$. Take the coherent environmental input $\tau=|\chi\rangle\langle\chi|$, where $\chi=(|+\rangle+|-\rangle)/\sqrt2$ in the phase basis. On the retained qubit let $A=I/2$ and $B=(I+bX)/2$, with $0<b<1$ and $X$ the Pauli matrix. The compressor measures the phase and prepares pure programs $v_+,v_-$. Up to individual program phases and a common unitary, the programs are $\sqrt{1-u}|0\rangle\pm\sqrt u |1\rangle$, with $u=(1-|\langle v_+,v_-\rangle|)/2$. The compressor acts on the actual environment and preserves both retained marginals. Write $\Delta$ for the original loss and $\Delta'$ for the compressed loss.
+
+**Theorem 1090.1 (Exact program loss and sharp clock length at a faithful reference).** Put $a_j=(1+jb\cos\theta)/2$ for $j=\pm1$, $x_j=(1-u)a_j$, $y_j=u a_{-j}$ and $h=u(1-u)b^2\sin^2\theta/4$. At $u>0$ the actual losses satisfy
+
+$$
+\begin{aligned}
+\Delta&=\tfrac12\log\left(\frac{1-b^2\cos^2\theta}{1-b^2}\right),\\
+\Delta'&=\frac h2\sum_{j=\pm1}\int_0^\infty
+\frac{(1-u)/(x_j+s)+u/(y_j+s)}{(x_j+s)(y_j+s)-h}\,ds.
+\end{aligned}
+\tag{1090.1}
+$$
+
+At $u=0$ the compressed loss is zero. For fixed $b$, uniformly along joint limits $\theta,u\downarrow0$ with $u>0$,
+
+$$
+\frac{\Delta'}{\Delta}\sim
+\frac{2(1+b^2)}{1-b^2}\,u\log(1/u).
+\tag{1090.2}
+$$
+
+For the power clock of Theorem 1089.1 with length $k$, every $k\theta\to0$ has $\Delta'/\Delta\to0$. Every $k\theta\to\pi$ has $\Delta'/\Delta\to1$. At fixed $k\ge2$, with $K=(k^2-1)/12$, the retained fraction is asymptotic to $2K(1+b^2)\theta^2\log(1/\theta^2)/(1-b^2)$.
+
+*Proof.* The retained reference is $Q=(I+b\cos\theta X)/2$. The compressed source is $\rho'=I/2\otimes\Omega$ with $\Omega=\operatorname{diag}(1-u,u)$. In each of the two parity blocks of $X\otimes\operatorname{diag}(1,-1)$, the compressed reference is $T_j=\left(\begin{smallmatrix}x_j&w_j\\\bar w_j&y_j\end{smallmatrix}\right)$ with $|w_j|^2=h$. This follows by expanding the two conditional references as $(I+b\cos\theta X\pm b\sin\theta Y)/2$ and the two program projectors as $\Omega\pm\sqrt{u(1-u)}X$. The values of the off-diagonal signs depend on the phase convention and give the same $h$. The product $Q\otimes\Omega$ is diagonal in the block, and $\Delta'=\operatorname{Tr}\rho'(\log(Q\otimes\Omega)-\log\sigma')$. Subtraction of the matrix-log resolvents gives (1090.1). The displayed original loss follows by the two determinants of $B$ and $Q$, because the original joint relative entropy equals $D(A\Vert B)$.
+
+The relative change in (1090.1) from replacing $(x_j+s)(y_j+s)-h$ by $(x_j+s)(y_j+s)$ is bounded by the factor $(1-h/(x_jy_j))^{-1}$. The ratio $h/(x_j y_j)$ is $b^2\sin^2\theta/(1-b^2\cos^2\theta)$ for either block. For fixed $b$ the factor is $1+O_b(\theta^2)$, independently of $u$. Define
+
+$$
+G(x,y)=\int_0^\infty\frac{ds}{(x+s)^2(y+s)}
+=\frac{\log(x/y)-(x-y)/x}{(x-y)^2},
+\qquad G(x,x)=\frac1{2x^2}.
+$$
+
+Since $x_j$ stays bounded below and $y_j$ is comparable with $u$, $(1-u)G(x_j,y_j)=a_j^{-2}\log(1/u)+O_b(1)$ and $uG(y_j,x_j)\le u/(x_jy_j)=O_b(1)$. Also $\Delta\sim b^2\theta^2/(2(1-b^2))$. Substitution gives (1090.2). For $u\to u_0\in(0,1/2]$ the same integral yields the continuous limiting fraction
+
+$$
+\frac{(1-b^2)u_0(1-u_0)}4
+\sum_{j=\pm1}\left[(1-u_0)G(x_j^0,y_j^0)+u_0G(y_j^0,x_j^0)\right],
+$$
+
+where $x_j^0=(1-u_0)(1+jb)/2$ and $y_j^0=u_0(1-jb)/2$. At $u_0=1/2$ it equals one since the orthogonal programs retain the full classical phase label and the joint relative entropy. The overlap of two length-$k$ power-clock programs is the modulus of a geometric series, $|\sin(k\theta)/(k\sin\theta)|$. This proves the two regimes and the fixed-$k$ equivalent by $u=K\theta^2+O_k(\theta^4)$. An encoder allowed to prepare orthogonal programs for the two actual phases uses dimension two and retains exactly the original loss at every $\theta$. $\square$
+
+**Theorem 1090.2 (Fixed length with a collapsing reference).** Fix a power-clock length $k\ge2$ and let $b=b(\theta)\in(0,1)$, with $\theta\downarrow0$. Put $c=(1-b^2)/\theta^2$ and $K=(k^2-1)/12$. If $c\to c_0\in(0,\infty)$, set $D_0=c_0/4$, $d=D_0+1/4$, and
+
+$$
+M=\begin{pmatrix}d&\sqrt K/2\\\sqrt K/2&K\end{pmatrix}.
+$$
+
+Then the limiting retained fraction is
+
+$$
+\frac{\log d-\langle0|\log M|0\rangle}{\log(d/D_0)}.
+\tag{1090.3}
+$$
+
+It is strictly between zero and one and increases to one as $K\to\infty$. If $c\to0$ the retained fraction tends to $(k^2-1)/(k^2+2)$. If $c\to\infty$ it tends to zero.
+
+*Proof.* In the finite positive regime $T_{-1}/\theta^2\to M$ after a phase change of the second basis vector. The $\log\theta^2$ contributions to the diagonal and matrix logs cancel. The block weights tend to $1/2,0$. The block thus gives half the numerator of (1090.3). The original loss tends to $\frac12\log(d/D_0)$. The numerator of (1090.3) has the integral expression
+
+$$
+\int_0^\infty\left[\frac1{D_0+s+s/(4(K+s))}-\frac1{d+s}\right]\,ds
+$$
+
+by the Schur complement of $M+sI$. The integrand is positive for $s>0$, increases strictly with $K$, and is bounded by $(D_0+s)^{-1}-(d+s)^{-1}$. Its integral tends to $\log(d/D_0)$.
+
+In the regime $c\to0$ the high eigenvalue of $T_{-1}/\theta^2$ tends to $K+1/4$, while the determinant is $u(1-u)c/(4\theta^2)\sim Kc/4$. The logarithm of the low eigenvalue is $\log c+O_k(1)$. Its projection on the first basis vector tends to $K/(K+1/4)$, by the limiting rank-one matrix. The scaled diagonal entries tend to $1/4$ and $K$, so their logarithms stay bounded. The coefficient of $\log(1/c)$ in the weighted block gap tends to $K/(2(K+1/4))$. The original loss is $\frac12\log(1/c)+O(1)$, giving the stated fraction.
+
+To estimate the other block in both finite regimes, let $L_{\rm hi},L_{\rm lo}$ be the two eigenvalues of $T_{+1}$, and let $v$ be the low-eigenspace projection on its first basis vector. Here $x_{+1}$ is bounded below, $y_{+1}$ is comparable with $\theta^4$, and $h=O_k(\theta^4)$. Hence $v=O_k(\theta^4)$, $L_{\rm hi}=x_{+1}+O_k(\theta^4)$ and $L_{\rm lo}=u(1-u)(1-b^2)/(4L_{\rm hi})$. Its exact weighted gap is
+
+$$
+\frac{1-u}{2}\log(x_{+1}/L_{\rm hi})+
+\frac u2\log(y_{+1}/L_{\rm lo})+
+\frac{(1-2u)v}{2}\log(L_{\rm hi}/L_{\rm lo}).
+$$
+
+These three terms are respectively $O_k(\theta^4)$, $O_k(u(1+|\log c|))$, and $O_k(\theta^4(1+|\log\theta|+|\log c|))$. They vanish for finite positive $c_0$ and are $o(\log(1/c))$ when $c\to0$.
+
+For $c\to\infty$, put $t=1-b^2$. Then $\Delta$ is comparable to $b^2\theta^2/t$ and the resolvent denominator replacement has relative error $O(\theta^2/t)$. In the $j=-1$ block, $x_{-1}$ is comparable with $t$ and $y_{-1}$ with $u$. In the $j=+1$ block, $x_{+1}$ is bounded below and $y_{+1}$ is comparable with $ut$. Applying $G(x,y)=O((1+\log(x/y))/x^2)$ and $G(y,x)\le1/(xy)$ for $y\le x/2$, the respective block ratios are at most constant multiples of
+
+$$
+(u/t)(1+\log(t/u))+u,\qquad ut(1+\log(1/(ut)))+u.
+$$
+
+Both go to zero because $u\sim K\theta^2$ and $t/\theta^2\to\infty$. $\square$
+
+The spectral crossover in Theorem 1090.2 occurs when the reference determinant is on the phase variance scale. Theorems 1090.1 and 1090.2 concern the true source–reference relative entropy loss of actual compressors. The high-precision replay checks all three regimes and exact orthogonal-program retention. [Matrix replay](../petz-clock-co-collapse-1090/replay.py)
+
+## 追加锚（本行以下为增补区）

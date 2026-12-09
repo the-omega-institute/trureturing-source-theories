@@ -1,0 +1,40 @@
+**Theorem 1090.1 (Exact program loss and sharp clock length at a faithful reference).** Put $a_j=(1+jb\cos\theta)/2$ for $j=\pm1$, $x_j=(1-u)a_j$, $y_j=u a_{-j}$ and $h=u(1-u)b^2\sin^2\theta/4$. At $u>0$ the actual losses satisfy
+
+$$
+\begin{aligned}
+\Delta&=\tfrac12\log\left(\frac{1-b^2\cos^2\theta}{1-b^2}\right),\\
+\Delta'&=\frac h2\sum_{j=\pm1}\int_0^\infty
+\frac{(1-u)/(x_j+s)+u/(y_j+s)}{(x_j+s)(y_j+s)-h}\,ds.
+\end{aligned}
+\tag{1090.1}
+$$
+
+At $u=0$ the compressed loss is zero. For fixed $b$, uniformly along joint limits $\theta,u\downarrow0$ with $u>0$,
+
+$$
+\frac{\Delta'}{\Delta}\sim
+\frac{2(1+b^2)}{1-b^2}\,u\log(1/u).
+\tag{1090.2}
+$$
+
+For the power clock of Theorem 1089.1 with length $k$, every $k\theta\to0$ has $\Delta'/\Delta\to0$. Every $k\theta\to\pi$ has $\Delta'/\Delta\to1$. At fixed $k\ge2$, with $K=(k^2-1)/12$, the retained fraction is asymptotic to $2K(1+b^2)\theta^2\log(1/\theta^2)/(1-b^2)$.
+
+*Proof.* The retained reference is $Q=(I+b\cos\theta X)/2$. The compressed source is $\rho'=I/2\otimes\Omega$ with $\Omega=\operatorname{diag}(1-u,u)$. In each of the two parity blocks of $X\otimes\operatorname{diag}(1,-1)$, the compressed reference is $T_j=\left(\begin{smallmatrix}x_j&w_j\\\bar w_j&y_j\end{smallmatrix}\right)$ with $|w_j|^2=h$. This follows by expanding the two conditional references as $(I+b\cos\theta X\pm b\sin\theta Y)/2$ and the two program projectors as $\Omega\pm\sqrt{u(1-u)}X$. The values of the off-diagonal signs depend on the phase convention and give the same $h$. The product $Q\otimes\Omega$ is diagonal in the block, and $\Delta'=\operatorname{Tr}\rho'(\log(Q\otimes\Omega)-\log\sigma')$. Subtraction of the matrix-log resolvents gives (1090.1). The displayed original loss follows by the two determinants of $B$ and $Q$, because the original joint relative entropy equals $D(A\Vert B)$.
+
+The relative change in (1090.1) from replacing $(x_j+s)(y_j+s)-h$ by $(x_j+s)(y_j+s)$ is bounded by the factor $(1-h/(x_jy_j))^{-1}$. The ratio $h/(x_j y_j)$ is $b^2\sin^2\theta/(1-b^2\cos^2\theta)$ for either block. For fixed $b$ the factor is $1+O_b(\theta^2)$, independently of $u$. Define
+
+$$
+G(x,y)=\int_0^\infty\frac{ds}{(x+s)^2(y+s)}
+=\frac{\log(x/y)-(x-y)/x}{(x-y)^2},
+\qquad G(x,x)=\frac1{2x^2}.
+$$
+
+Since $x_j$ stays bounded below and $y_j$ is comparable with $u$, $(1-u)G(x_j,y_j)=a_j^{-2}\log(1/u)+O_b(1)$ and $uG(y_j,x_j)\le u/(x_jy_j)=O_b(1)$. Also $\Delta\sim b^2\theta^2/(2(1-b^2))$. Substitution gives (1090.2). For $u\to u_0\in(0,1/2]$ the same integral yields the continuous limiting fraction
+
+$$
+\frac{(1-b^2)u_0(1-u_0)}4
+\sum_{j=\pm1}\left[(1-u_0)G(x_j^0,y_j^0)+u_0G(y_j^0,x_j^0)\right],
+$$
+
+where $x_j^0=(1-u_0)(1+jb)/2$ and $y_j^0=u_0(1-jb)/2$. At $u_0=1/2$ it equals one since the orthogonal programs retain the full classical phase label and the joint relative entropy. The overlap of two length-$k$ power-clock programs is the modulus of a geometric series, $|\sin(k\theta)/(k\sin\theta)|$. This proves the two regimes and the fixed-$k$ equivalent by $u=K\theta^2+O_k(\theta^4)$. An encoder allowed to prepare orthogonal programs for the two actual phases uses dimension two and retains exactly the original loss at every $\theta$. $\square$
+
