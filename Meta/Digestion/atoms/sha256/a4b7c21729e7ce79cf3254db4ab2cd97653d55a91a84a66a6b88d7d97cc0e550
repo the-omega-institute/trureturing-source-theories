@@ -1,0 +1,19 @@
+**Theorem 68.1 (The complete cross-impedance differential).**
+The differential of the complete cross curve has zero kernel except where the normalized incident effusivity is constant across vertices at each represented thermal length and all normalized grounds have a single common value. At such a point the kernel is exactly one-dimensional. Its generator keeps all cable parameters fixed and shifts the grounds oppositely on the two parts. At every point with zero kernel, a choice of at most $2|E|+|V|$ scalar cross readouts gives a locally Lipschitz inverse to the parameters.
+
+**Proof.**
+Use $t=1/z$ and one variable $x_e=e^{-b_e z}$ per edge, allowing different variables at equal numerical lengths before evaluation. Write the normalized impedance as $z^{-2}F(t,x)$ as in §67. The first-order parameter derivative of $F$ has two contributions. There are derivatives in $(a,u)$ at fixed $(t,x)$, and length derivatives $-t^{-1}\sum_e\dot b_e x_e\partial_{x_e}F$. The latter extend analytically to $t=0$ because $F(0,x)=I$. Derivatives of a cross curve that vanish at every positive shift have all grouped analytic coefficients zero by the least-scale argument of §67.
+
+In the cross entry of the endpoints of a direct edge $e$, the constant coefficient in $t$ of the derivative comes only from the length derivative of the term of degree one in $t$. That term before differentiation is $2a_e x_e/(\sqrt{m_i m_j}(1-x_e^2))$. At its first scale the derivative therefore gives $-2a_e\dot b_e/\sqrt{m_i m_j}$. Simplicity ensures it is the only direct edge of that entry. Thus every $\dot b_e=0$. The coefficient of $t$ in the derivative at the same scale now gives $2\dot a_e/\sqrt{m_i m_j}$, so every $\dot a_e=0$.
+
+With cables fixed, on a minimum spanning-tree edge the direct contribution to the derivative is
+$$
+ -\frac{W_{ij}}{A_iB_j}\left(\frac{v_i}{A_i}+\frac{v_j}{B_j}\right),
+ \qquad v_i=\dot u_i .
+$$
+The non-direct walks and their derivatives are exponentially smaller on that edge by §66, since differentiation of a diagonal inverse only adds another reciprocal diagonal factor. Vanishing of the entry implies $v_i+v_j=0$. Along the whole tree this forces a common $\delta$ on one part and $-\delta$ on the other.
+
+With $K=JH$ as in §66, that variation gives $\dot K=\delta I$ and $\dot K^{-1}=-\delta K^{-2}$. When $\delta\ne0$, its cross block vanishes exactly when $K^2$ is block diagonal. Its off-diagonal equation is $AW=WB$. On each edge this is equality of its endpoint diagonal functions at all shifts. Independence of the functions $z\coth(bz)$ and of the constant term gives the stated lengthwise balance and a common normalized ground. Conversely those equations make the opposite shift a kernel direction.
+
+At an injective differential, the scalar positive-shift evaluation functionals on the parameter tangent space separate every nonzero vector. Their linear span is therefore the full dual. Choose a basis of evaluations, at most $2|E|+|V|$. They give an invertible Jacobian. The inverse function theorem gives a local inverse with bounded derivative on a smaller neighborhood. At zero ground coordinates the same statement follows by extending the finitely many selected positive-shift matrices to an open parameter neighborhood and then restricting the inverse to the physical parameters. $\square$
+

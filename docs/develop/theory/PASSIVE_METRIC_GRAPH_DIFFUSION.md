@@ -3665,3 +3665,53 @@ The physical Schur complement over core vertices has off-diagonal tip block equa
 The reconstruction concerns the physical metric-graph cable model. Smooth-manifold disjoint-boundary inverse problems have separate geometry and observation hypotheses. [Daudé–Kamran–Nicoleau](https://arxiv.org/abs/1701.09056v2) · [Daudé–Enciso–Helffer–Kamran–Nicoleau](https://arxiv.org/abs/2606.29233v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 68. Finite local cross designs and the exact quadratic ground degeneracy
+
+Fix a connected simple labelled bipartite support and known positive vertex masses. Use the positive thermal cable parameters $(a_e,b_e)$ and the normalized grounds $u_i$ as coordinates. By a cross readout we mean a scalar entry of the calibrated impedance at a positive shift.
+
+**Theorem 68.1 (The complete cross-impedance differential).**
+The differential of the complete cross curve has zero kernel except where the normalized incident effusivity is constant across vertices at each represented thermal length and all normalized grounds have a single common value. At such a point the kernel is exactly one-dimensional. Its generator keeps all cable parameters fixed and shifts the grounds oppositely on the two parts. At every point with zero kernel, a choice of at most $2|E|+|V|$ scalar cross readouts gives a locally Lipschitz inverse to the parameters.
+
+**Proof.**
+Use $t=1/z$ and one variable $x_e=e^{-b_e z}$ per edge, allowing different variables at equal numerical lengths before evaluation. Write the normalized impedance as $z^{-2}F(t,x)$ as in §67. The first-order parameter derivative of $F$ has two contributions. There are derivatives in $(a,u)$ at fixed $(t,x)$, and length derivatives $-t^{-1}\sum_e\dot b_e x_e\partial_{x_e}F$. The latter extend analytically to $t=0$ because $F(0,x)=I$. Derivatives of a cross curve that vanish at every positive shift have all grouped analytic coefficients zero by the least-scale argument of §67.
+
+In the cross entry of the endpoints of a direct edge $e$, the constant coefficient in $t$ of the derivative comes only from the length derivative of the term of degree one in $t$. That term before differentiation is $2a_e x_e/(\sqrt{m_i m_j}(1-x_e^2))$. At its first scale the derivative therefore gives $-2a_e\dot b_e/\sqrt{m_i m_j}$. Simplicity ensures it is the only direct edge of that entry. Thus every $\dot b_e=0$. The coefficient of $t$ in the derivative at the same scale now gives $2\dot a_e/\sqrt{m_i m_j}$, so every $\dot a_e=0$.
+
+With cables fixed, on a minimum spanning-tree edge the direct contribution to the derivative is
+$$
+ -\frac{W_{ij}}{A_iB_j}\left(\frac{v_i}{A_i}+\frac{v_j}{B_j}\right),
+ \qquad v_i=\dot u_i .
+$$
+The non-direct walks and their derivatives are exponentially smaller on that edge by §66, since differentiation of a diagonal inverse only adds another reciprocal diagonal factor. Vanishing of the entry implies $v_i+v_j=0$. Along the whole tree this forces a common $\delta$ on one part and $-\delta$ on the other.
+
+With $K=JH$ as in §66, that variation gives $\dot K=\delta I$ and $\dot K^{-1}=-\delta K^{-2}$. When $\delta\ne0$, its cross block vanishes exactly when $K^2$ is block diagonal. Its off-diagonal equation is $AW=WB$. On each edge this is equality of its endpoint diagonal functions at all shifts. Independence of the functions $z\coth(bz)$ and of the constant term gives the stated lengthwise balance and a common normalized ground. Conversely those equations make the opposite shift a kernel direction.
+
+At an injective differential, the scalar positive-shift evaluation functionals on the parameter tangent space separate every nonzero vector. Their linear span is therefore the full dual. Choose a basis of evaluations, at most $2|E|+|V|$. They give an invertible Jacobian. The inverse function theorem gives a local inverse with bounded derivative on a smaller neighborhood. At zero ground coordinates the same statement follows by extending the finitely many selected positive-shift matrices to an open parameter neighborhood and then restricting the inverse to the physical parameters. $\square$
+
+**Corollary 68.2 (Two-frequency inversion and sharp square-root modulus).**
+Fix the balanced cable data of Theorem 67.1 and restrict the grounds to two normalized levels $a,b$. For any chosen edge and two distinct positive shifts, its two cross readouts determine the unordered pair $\{a,b\}$. Near $a=b=a_0>0$, the inverse on this unordered pair has a sharp square-root modulus in additive readout error. The lower bound holds even when all positive-shift cross entries are observed in the uniform norm.
+
+**Proof.**
+At a shift $s$ let $h(s)$ denote the common diagonal function with the grounds removed. With $p=(h+a)(h+b)$ the normalized cross block is $(pI-WW^{\mathsf T})^{-1}W$. For a fixed actual edge its scalar entry is strictly decreasing in $p$ on $p>\|W\|^2$. This follows from the series $\sum_{k\ge0}p^{-k-1}(WW^{\mathsf T})^k W$, since every entry is nonnegative and the direct coefficient at that edge is positive. Hence each chosen scalar determines its $p$. The values of $h$ differ at distinct shifts, since $s$ and each $z\coth(bz)$ are increasing. Subtracting $h^2$ from each $p$ gives two independent linear equations for $a+b$ and $ab$. Their two roots recover the unordered pair. Near a positive common value the two scalar inverses and the linear inverse are locally Lipschitz, and the roots are locally Hölder with exponent $1/2$ by the quadratic formula.
+
+For the lower bound compare $(a_0,a_0)$ and $(a_0+d,a_0-d)$. The change of $p$ is exactly $-d^2$. Lengthwise balance bounds $\|W(s)\|\le h(s)$. Indeed multiplication by the positive square roots of the capacity weights gives the common normalized incident off-diagonal weight on both parts, and $\operatorname{csch}(bz)\le\coth(bz)$. Thus for $|d|\le a_0/2$, the gap $p-\|W\|^2$ is at least $2a_0h+3a_0^2/4$. The resolvent identity bounds the uniform cross-impedance change by $O(d^2)$ over all positive shifts, using also $\|W\|\le h$. At any fixed actual edge the strictly nonzero derivative in $p$ gives a matching lower bound of order $d^2$. The unordered ground-pair change is of order $|d|$. Taking the midpoint of the two full curves as data proves the corresponding worst-case lower bound with bounded additive errors. $\square$
+
+
+**Corollary 68.3 (Generic finite global acquisition with one self-entry).**
+Fix a labelled vertex set with known masses, a bipartition, and an arbitrary fixed vertex and positive shift for a single self-readout. Put $d=2|\mathsf P||\mathsf Q|+|V|$. At almost every tuple of $2d+1$ shifts from any prescribed nonempty open interval in $(0,\infty)$, full cross blocks at these shifts together with the fixed self-readout identify the unknown simple connected bipartite support, all cable parameters and all grounds. The inverse on each fixed support is locally Lipschitz, and on compact physical parameter sets it is uniformly Lipschitz. For already known support, replace $d$ by $2|E|+|V|$.
+
+**Proof.**
+The full curves plus the fixed self datum are globally injective by §67. The derivative in cable and ground coordinates is also injective with that datum. Indeed at a point with a nonzero cross kernel, Theorem 68.1 gives opposite ground variation and $A=B=(h+a_0)I$ on the corresponding parts. Let its first-part variation be $\delta$. The first normalized self block along this variation is
+$$
+ (h+a_0-\delta)\bigl(((h+a_0)^2-\delta^2)I-WW^{\mathsf T}\bigr)^{-1}.
+$$
+The derivative at zero is negative definite, while on the other part it is positive definite. Thus the fixed self-readout has nonzero derivative in that direction.
+
+For clarity, a common evaluation argument handles both statements. Let $p$ be a vector of parameters varying on a finite-dimensional parameter domain of dimension at most $D$. Suppose a tuple $(p,s_1,\ldots,s_m)$ makes a list of scalar analytic functions of $(p,s)$ vanish at every $s_j$, and for this $p$ at least one list member is nonzero as a function of $s$. At a common zero choose a nonidentically zero member at each $s_j$ and its finite order $k_j\ge1$ there. The equation given by the $(k_j-1)$st shift derivative of that member vanishes and has nonzero derivative in $s_j$. The resulting $m$ equations have diagonal invertible derivative in the individual shifts. On the open set of those nonzero derivatives their common zero set is a smooth submanifold of dimension at most $D$. Its projection to shift space has measure zero for $m>D$, by local smooth coordinate charts and the measure-zero property of lower-dimensional Lipschitz images. There are only countably many choices of list members and orders, and each manifold has a countable chart cover. This proves the assertion for the union of all such zeros.
+
+For global identification let $p$ consist of two distinct physical parameters that agree in the fixed self datum, and the list be the scalar differences of their cross curves. Section 67 gives a nonidentically zero list member. Use the argument with $D\le2d$ for each pair of allowed supports. For the differential let $p$ consist of one physical parameter and a unit tangent in the kernel of the fixed self-readout. The list consists of its scalar cross derivatives. The injective full differential just proved gives a nonidentically zero member, and this time $D\le2d-1$. Analyticity in the shift on $(0,\infty)$ guarantees that a nonzero member is also nonidentically zero on the chosen interval. Ground coordinates at zero can be treated by local smooth extensions in the parameter for positive shifts. This gives a common full-measure set of shifts for injectivity and the full-rank finite Jacobian.
+
+The inverse function theorem applied to a square Jacobian minor gives a Lipschitz inverse on a small neighborhood. On a compact physical set, finitely many such neighborhoods handle all sufficiently close pairs. Separated pairs are controlled by compactness and injectivity, since their image differences have a strictly positive minimum. The finite union over supports obeys the same assertion when represented as a disjoint union of compact physical parameter sets. $\square$
+
+## 追加锚（本行以下为增补区）
