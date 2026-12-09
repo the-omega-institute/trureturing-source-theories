@@ -1,0 +1,4 @@
+## 1074. Exact common reverse deficiency for a physical circle of return phases
+
+Use the two-qubit family (954.7) with retained source $P=|L\rangle\langle L|$ and the exact product source $A=P\otimes I/2$. Keep $Q$ and the environmental Pauli matrix fixed. In the physical reference replace the retained Pauli $X$ by its conjugate under $U_\phi=\operatorname{diag}(1,e^{\mathrm{i}\phi})$ for each $\phi\in[0,2\pi)$. Denote the respective ordinary Petz returns by $Y_\phi$. Each actual reference has both prescribed marginals, and each source and return also has the same fair environmental flag. The retained partial trace observes the two-label laws of §1071 with every return phase sharing its alternative law.
+
