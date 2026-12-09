@@ -4105,3 +4105,72 @@ Its sharp path is mi=1+/-t/2, (u1,u2)=(1/4-t/4+t²/8,1/4+t/4+t²/8), with only P
 *Proof.* The denominator changes only by $t^4/64$, and it remains bounded below by $z^4+P_0$ with $P_0=1/16$. The response difference divided by $t^4/64$ is therefore uniformly bounded on $z>0$, by $z\operatorname{csch}z\le1$ and positivity. The midpoint construction of Theorem 72.4 with a predetermined pair $0,t$ gives the lower bound. At a fixed shift invert the response for $P$, clip to the observed family and use $|t^4-v^4|\ge|t-v|^4$ for $t,v\ge0$ to obtain the upper bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 73. Same-port self readings and sharp inverse rates
+
+Use the two-vertex, one-represented-length aggregate model of §§71–72 without observation leads. Put $k=w^2$, $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $L=U+kX$, $J=m_1u_1+m_2u_2$, and $P=u_1u_2$. Define $C(z)=w\coth(bz)$ and $S(z)=w\operatorname{csch}(bz)$. In the physical response the cross entry is $Z_{12}(z)=zS(z)/D(z)>0$, with
+$$
+ D(z)=z^4+Mz^3C(z)+Lz^2+JzC(z)+P.
+$$
+Taking the diagonal entry of the same inverse gives
+$$
+ Z_{11}(z)=\frac{(z^2+u_2)/m_1+zC(z)}{D(z)},\qquad
+ H(z)=zS(z)\frac{Z_{11}(z)}{Z_{12}(z)}-zC(z)=\frac{z^2+u_2}{m_1}.
+ \tag{73.1}
+$$
+The normalized read $H$ is locally Lipschitz in the raw data and the six cross invariants at every physical reference and fixed positive $z$.
+
+**Theorem 73.1 (Two fixed self shifts are sufficient and necessary).** The complete cross curve and two readings at the same named port at arbitrary distinct positive shifts determine the labelled aggregate tuple. At every physical reference the two self reads combined with six cross shifts from Theorem 72.1 give a locally Lipschitz inverse. Every prescribed single fixed self shift admits an alias with strictly positive grounds. Given exact cross data, a self shift chosen outside a finite exceptional list separates the entire cross fibre.
+
+*Proof.* At port 1, two values of $H$ determine the slope $1/m_1$ and intercept $u_2/m_1$ of the line in $z^2$. Then $m_2=M-m_1$ and $u_1=(J-m_2u_2)/m_1$. All divisions are by nonzero quantities at the reference, proving local stability by Theorem 72.1. At port 2 exchange the indices.
+
+For prescribed $q=z_0^2>0$ choose $m_1=1$, $m_2=2$, $u_2>0$ and $u_1=q+2u_2$. Simultaneously exchange the two labels. The cross curve is invariant and $(q+u_2)/m_1=(q+u_1)/m_2$, so (73.1) makes the designated self reading invariant. Both configurations are physical with arbitrary fixed $b,w>0$.
+
+For the final claim, use the finite cross fibre of Theorem 71.2. Distinct members have distinct affine lines $H$ because equality of these lines gives $m_1,u_2$ and hence the whole tuple. Each unordered pair has at most one positive intersection in $z^2$. Avoid these intersections. $\square$
+
+**Theorem 73.2 (One self reading at a simultaneous collision).** Take $m_1=m_2=m>0$ and $u_1=u_2=u\ge0$ at a fixed reference, and add the raw self reading at port 1 and $z_0>0$ to any six cross readings chosen as in Theorem 72.1. Write $q=z_0^2$. The sharp exponent for physical-tuple error relative to this reference is
+$$
+ \begin{cases}
+  1 & u=0,\\
+  1/3 & u=km^2/4\ \text{and}\ q=u,\\
+  1/2 & u>0\ \text{in the other cases}.
+ \end{cases}
+ \tag{73.2}
+$$
+
+*Proof.* Let $\delta$ be the data norm relative to the reference. Theorem 72.1 and (73.1) give $O(\delta)$ control of $b,w,M,L,J,P,H$ relative to their reference values. In expressions below $b,w,k,m,u,q$ without perturbations denote the fixed reference, $d=m_1-m_2$, $e=u_1-u_2$, $h=U-2u$, $B=km/2$ and $A=(q+u)/m$. The identities $X=(M^2-d^2)/4$, $2J=MU+de$ and $2m_1H=2q+U-e$ give
+$$
+ h=kd^2/4+O(\delta),\qquad d(e+Bd)=O(\delta),\qquad e+Ad=h+O(\delta).
+ \tag{73.3}
+$$
+Also $4P=U^2-e^2$, so $e^2=ku d^2+k^2d^4/16+O(\delta)$. If $u=0$, nearby nonnegative grounds give $U\le J/\min_i m_i=O(\delta)$ and $|e|\le U$. The last relation in (73.3) gives $d=O(\delta)$ since $A=q/m>0$. A change of $b$ alone supplies a regular physical path and shows sharpness.
+
+If $u>0$ and $A\ne B$, (73.3) gives $(B-A)d^2+kd^3/4=O(\delta)$, hence $d,e=O(\delta^{1/2})$ locally. If $A=B$ and $u\ne km^2/4$, substituting $e=-Ad+O(d^2+\delta)$ into the equation for $e^2$ gives $(A^2-ku)d^2=O(|d|^3+\delta)$, with nonzero coefficient. This gives the same rate. In the remaining case $A=B$ and $u=km^2/4$, one has $q=u$ and (73.3) gives $kd^3/4=O(\delta)$. It follows that $d,e=O(\delta^{1/3})$.
+
+For sharpness at positive $u$, use the exact physical family with $b,w,M,L$ and normalized read $H=A$ fixed. Parameterize it by $d$ and set
+$$
+ U=2u+kd^2/4,\qquad e=-Ad+kd^2/4.
+ \tag{73.4}
+$$
+Both grounds and masses remain positive for all sufficiently small $|d|$. Its changing cross invariants are exactly
+$$
+ J-J_0=\frac{B-A}{2}d^2+\frac{k}{8}d^3,\qquad
+ P-P_0=\frac{ku-A^2}{4}d^2+\frac{Ak}{8}d^3.
+ \tag{73.5}
+$$
+The data change to order $d^2$, or to order $d^3$ when the two quadratic coefficients vanish at the indicated resonance. The raw self changes to the same order because its ratio to $Z_{12}$ at $z_0$ is fixed. The parameter distance is at least a constant times $|d|$. This proves sharpness in both cases. $\square$
+
+**Corollary 73.3 (Signed-slice stability and exact aliases).** Let $u>0$ and restrict to a sufficiently small fixed signed interval of the family (73.4). If $kq\ne A^2$, or if $u=km^2/4$ and $q=u$, the worst error under uniform bounded noise $\varepsilon$ in the cross curves and the fixed self is $\Theta(\varepsilon^{1/3})$. Six fixed positive cross shifts suffice to attain the rate. If $0<u<km^2/4$, the two positive roots
+$$
+ q^2+(2u-km^2)q+u^2=0
+ \tag{73.6}
+$$
+instead give exact distinct signed-slice configurations arbitrarily near the reference with identical cross curves and designated self, even up to simultaneous label exchange.
+
+*Proof.* The coefficient matrix from $(d^2,d^3)$ to $(J-J_0,P-P_0)$ in (73.5) has determinant $k(kq-A^2)/32$. With nonzero determinant, stable recovery of the cross invariants on a sufficiently small slice gives $d^3$ to $O(\varepsilon)$. The real cube root is uniformly $1/3$-Hölder. In the resonant case the first quadratic coefficient vanishes and $J-J_0=kd^3/8$, giving the same conclusion.
+
+For the lower bound choose a pair $d,-d$ before the observations. The differences of $J,P$ are $O(|d|^3)$. With $b,w$ fixed and $J_0,P_0>0$, nearby $D(z)$ is bounded below by $c+z^4$ for some $c>0$. The difference of the cross curves is therefore uniformly $O(|d|^3)$ for all $z>0$, by the inverse formula and the elementary bounds on $zS(z)$ and $zC(z)$. The fixed self reading has the same bound by (73.1). Their common midpoint is admissible under noise $\varepsilon$ at every shift after taking $|d|=c'\varepsilon^{1/3}$. This forces the lower bound for all adaptive choices of cross shifts, also in expected error under private randomization.
+
+When (73.6) holds and $u<km^2/4$, $B-A\ne0$. Both components in (73.5) then depend on a single scalar of the form $a_2d^2+a_3d^3$, with $a_2a_3\ne0$. On opposite sides of zero its local ranges overlap with equal nonzero data at two distinct $d$ values. These values have different absolute magnitudes, since the cubic term is odd and nonzero. Their masses consequently differ even as unordered pairs, proving the alias claim. $\square$
+
+## 追加锚（本行以下为增补区）

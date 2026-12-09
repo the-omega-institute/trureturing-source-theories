@@ -1,0 +1,14 @@
+## 73. Same-port self readings and sharp inverse rates
+
+Use the two-vertex, one-represented-length aggregate model of §§71–72 without observation leads. Put $k=w^2$, $M=m_1+m_2$, $X=m_1m_2$, $U=u_1+u_2$, $L=U+kX$, $J=m_1u_1+m_2u_2$, and $P=u_1u_2$. Define $C(z)=w\coth(bz)$ and $S(z)=w\operatorname{csch}(bz)$. In the physical response the cross entry is $Z_{12}(z)=zS(z)/D(z)>0$, with
+$$
+ D(z)=z^4+Mz^3C(z)+Lz^2+JzC(z)+P.
+$$
+Taking the diagonal entry of the same inverse gives
+$$
+ Z_{11}(z)=\frac{(z^2+u_2)/m_1+zC(z)}{D(z)},\qquad
+ H(z)=zS(z)\frac{Z_{11}(z)}{Z_{12}(z)}-zC(z)=\frac{z^2+u_2}{m_1}.
+ \tag{73.1}
+$$
+The normalized read $H$ is locally Lipschitz in the raw data and the six cross invariants at every physical reference and fixed positive $z$.
+
