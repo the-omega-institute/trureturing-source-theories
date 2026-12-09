@@ -1,0 +1,21 @@
+**Proposition 30.4 (Same-port adversarial noise converse).** Fix $a>j$ and $0<\tau\le\tau_a$. Allow heat queries only at $o$, at arbitrary times $0<s\le\tau$, with uniform absolute response error at most $\epsilon$. For
+
+$$
+\epsilon\ge\left(A_o/6+1/24\right)\delta\tau^3,
+\tag{30.12}
+$$
+
+no number of queries, even adaptively and privately randomized, guarantees a correct zero-flux decision for every fixed admissible connection and error reply function. That function is fixed before the private seed.
+
+*Proof.* Take $\alpha=\Phi_a(P,a_a)$ with primitive character $a_a(u)=1$ and $\beta=\rho(P)$. At $x_j$ their holonomies are $e^{2\pi i/n}I_3$ and $I_3$. By (30.9), for all $0<s\le\tau$,
+
+$$
+y_\beta(s)-y_\alpha(s)=\frac{A_o}{3}\delta s^3+R_\beta(s)-R_\alpha(s),\qquad
+|y_\beta(s)-y_\alpha(s)|\le(A_o/3+1/12)\delta\tau^3.
+\tag{30.13}
+$$
+
+The fixed continuous reply function $(y_\alpha+y_\beta)/2$ is admissible under both hypotheses at every allowed time when (30.12) holds. It makes every interactive transcript, and hence the output law, identical under the two fixed hypotheses. Pointwise probability-one correctness in both is impossible. QED.
+
+Together with the one-query upper bound $\epsilon\le\delta\tau^3/12$, this gives the matched robust scale $\Theta(\delta\tau^3)$ on the explicit window. The comparison constants are absolute by (30.8) and $D=66$, independent of $p,k,a$ and simplex count. This asserts neither an optimal numerical constant nor the same lower bound at other ports. As $n$ grows, $\delta=\Theta(n^{-2})$.
+

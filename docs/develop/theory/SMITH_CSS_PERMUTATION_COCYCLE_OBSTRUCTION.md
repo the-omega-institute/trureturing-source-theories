@@ -719,3 +719,191 @@ Theorems 16.2 and 17.1 supply the two hypotheses for each nonexceptional deletio
 For example, the full $5$-ary tree actions at unrestricted heights are included when $r_1\ge4$. The first level already contains $A_5$, and both their group order and natural permutation degree grow without bound. This extends exact representation exclusion on the same deleted complexes whose retained integral lattice decides the prime-alphabet CSS rank in Theorem 17.1. The unrestricted cocycle stability hypothesis still ranges over arbitrary finite permutation cochains. [Chapman–Peled v2, Theorem 1.1 and Remark 1.5](https://arxiv.org/html/2509.21566v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Torsion logical flux from one scalar heat return
+
+This section keeps exactly the occurrence-split scalar complex of Theorem 23.1. It gives a uniform test over **all** flat finite-dimensional unitary connections on that complex, then attains the cyclic supplement of Theorem 25.1 in minimum unitary dimension three. The heat experiment observes an unknown connection; an oriented Wilson experiment on an unknown cycle is a separate readout contract.
+
+### 30.1. The unchanged simplices and their logical pairing
+
+Fix a prime $p$, $k\ge2$ and $1\le j<k$. Put
+$g=\lfloor\log_2p\rfloor+\operatorname{popcount}(p)-1$, $r=3g-1$, $M=kr$ and $L=M+23$. The bottom graph $\Gamma$ is the original $94$-edge mask $G$, its private anchor path, and $M+1$ unfilled three-edge circles $c_q$, with $x_i=c_{ir}$ and $u=x_0$. Use its original triangulated cylinder through levels $0,\ldots,L$ and its private strip-and-ear word discs. The first disc is at height six. Fix either private vertex $o$ of the **original** bottom circle $x_j$ as the heat port. No edge, subdivision, auxiliary complex or disc is added for the experiment.
+
+Theorem 23.1 and its proof give, on these literal simplices,
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/p^k[u],\quad
+ i_*[z]=p^{k-1}H(z)[u]\ (z\in Z_1(G;\mathbb Z)),\quad
+x_i=u^{p^i},\quad u^{p^k}=1\text{ in }\pi_1(X).
+\tag{30.1}
+$$
+
+The graph degree, vertex-triangle incidence and edge-triangle incidence are bounded by $66,92,22$, respectively, before and after filling the missing face $f_j$ bounded by $x_j$. These are the bounds of Theorem 23.1, not the prime-three counts of Section 6: a cylinder vertex contributes at most $26$ neighbors and $32$ triangles, a word disc at most $40$ neighbors and $60$ triangles, and a horizontal rim edge at most $2+20$ cofaces. See the [full bounded-occurrence proof](../smith-arbitrary-prime-bounded-degree-20261202/proof.txt), Sections 2–4. Theorem 25.1 supplies the prescribed surjective flat $A_5$ factor $P$, with $P(u)=P(x_i)=I$, and the actual additive character $u\mapsto1$ in $\mathbb Z/p^k$. For every unitary cochain on the common graph,
+
+$$
+U\in\operatorname{Flat}(X),\quad \operatorname{Hol}_U(x_j)=I
+\quad\Longleftrightarrow\quad U\in\operatorname{Flat}(X^+),
+\qquad X^+=X\cup\{f_j\}.
+\tag{30.2}
+$$
+
+Thus $X^+$ describes the zero-flux sector; the heat test below runs entirely on $X$.
+
+For $q=p^t$, $t\ge1$, set $h=\min(k,t)$. Universal coefficients give $H_1(X;\mathbb Z/q)=B:=\mathbb Z/p^h[u]$. Choose an actual additive cocycle $a_t$ with $a_t(u)=p^{t-h}\pmod{p^t}$ by integrating a homology character on a spanning tree. With $X(a)|x\rangle=|x+a\rangle$ and $Z(z)|x\rangle=e^{2\pi i\langle z,x\rangle/q}|x\rangle$, a cycle $z$ and this cocycle give logical centralizers satisfying
+
+$$
+Z(z)X(a_t)=W_{a_t}(z)X(a_t)Z(z),\qquad
+W_{a_t}(z)=e^{2\pi i\langle a_t,z\rangle/p^t}.
+\tag{30.3}
+$$
+
+Here $W$ is the actual oriented product of edge phases $e^{2\pi i a_t(e)/p^t}$, including the signed multiplicities of $z$. Flatness makes it invariant under triangle boundaries. In particular
+
+$$
+W_{a_t}(x_j)=e^{2\pi i p^j/p^h},\qquad
+W_{a_t}(i(z))=e^{2\pi i p^{k-1}H(z)/p^h}.
+\tag{30.4}
+$$
+
+For $t>k$ the scaling $p^{t-k}$ is essential: $u\mapsto1$ in $\mathbb Z/p^t$ would violate the terminal relation. Theorem 24.1 gives the circle logical order $p^{\max(0,h-j)}$ and its exact erasure threshold $t\le j$, and gives the original mask threshold $t<k$. Both erasures are correctable for every $t$ after filling. Its proof checks both the supported cycle quotient and supported cocycles modulo coboundaries; no erasure conclusion here relies on the cycle quotient alone.
+
+**Proposition 30.1 (Exact cyclic conductor criterion).** For $0\le j<h$, let $S_j=p^jB$. For any finite family of characters of $B$, let $p^{a_\ell}$ be their exact orders and $A=\max_\ell a_\ell$, with $A=0$ for an empty family. Their joint readings distinguish $p^j[u]$ from zero exactly when $A>j$. They recover every element of $S_j$, or correctly test zero on every element of $S_j$, exactly when $A=h$.
+
+*Proof.* A character of order $p^a$ has kernel $p^aB$. The joint kernel intersects $S_j$ in $p^{\max(A,j)}B$. It contains the specified generator exactly when $A\le j$, and is zero exactly when $A=h$. Otherwise zero and a nonzero supported class have identical readings. This proves both converses and attainment. QED.
+
+A single primitive character therefore suffices for full oriented class readout; any family of lower-conductor characters fails. If one query is **defined to return the entire clean oriented Wilson evaluation on the unknown cycle**, its minimum exact hard cap for this nonconstant class target is one, also for private randomized policies correct with probability one for each fixed input. Zero queries cannot separate zero and a nonzero class. Constant targets have cap zero. This aggregate measurement is an additional supplied observable, not one substituted edge-coordinate query.
+
+### 30.2. One fixed scalar return, uniformly over all flat sources
+
+Fix a known finite fiber dimension $d\ge1$. Give every edge conductance one and every vertex mass one; these specify the heat experiment independently of the descending Hamming weights of Section 23. Write $U_{yx}$ for unitary transport $x\to y$, $U_{xy}=U_{yx}^*$, and define
+
+$$
+L_U(x,x)=\deg(x)I_d,\quad L_U(y,x)=-U_{yx}\ (x\sim y),\qquad
+y_U(s)=d^{-1}\operatorname{tr}(e^{-sL_U})_{oo}.
+\tag{30.5}
+$$
+
+The return is real and invariant under arbitrary vertex gauges. Frames under the two hypotheses may be unrelated. Let $L_0$ be the ordinary scalar graph Laplacian on the same graph, and let the known local calibration be
+
+$$
+Q_o(s)=\sum_{m=0}^3\frac{(-L_0)^m_{oo}s^m}{m!},\qquad
+D=66,\quad B_0=2D=132,\quad N=p^{k-j},\quad
+\eta=\frac{1-\cos(2\pi/N)}d,\quad
+\tau_d=\min\left\{B_0^{-1},\frac{\eta}{eB_0^4}\right\}.
+\tag{30.6}
+$$
+
+**Theorem 30.2 (All-source unitary flux decision).** For every such $p,k,j,d$ and every fixed $0<\tau\le\tau_d$, one scalar query at $(o,\tau)$ determines whether $\operatorname{Hol}_U(x_j)=I_d$, simultaneously for every $U\in\operatorname{Flat}_{U(d)}(X)$. For a reply $r$ with $|r-y_U(\tau)|\le\eta\tau^3/12$, declare identity precisely when
+
+$$
+r>Q_o(\tau)-\eta\tau^3/6.
+\tag{30.7}
+$$
+
+The minimum exact noiseless hard cap is one for deterministic policies and for private randomized policies with probability-one correctness for each fixed connection. The same minimum holds under the displayed error bound. The connection and admissible error reply function are fixed before the private seed; the port and time require no adaptation or frame calibration.
+
+*Proof.* Gauge the vertical column transports of the cylinder to identity. The two flat triangle relations in each square identify the horizontal and diagonal transports with their projected bottom-edge transports. Consequently every closed cylinder walk based at $o$ has exactly its projected bottom-walk holonomy, including for noncommuting labels.
+
+In $(-L_U)^m_{oo}$, an edge move contributes its transport and a hold contributes $-\deg(x)I_d$, with the actual full-graph degree. For $m\le2$ every closed walk has identity transport. A three-move closed walk from height zero stays in heights zero and one, since edges change height by at most one; no word disc is reachable. Its projection has at most three edge moves. The private vertex $o$ has bottom degree two, and the only bottom three-cycle through it is $x_j$. (The original mask has girth nine and is joined to the circles by the anchor tree.) Projected backtracking cancels. Thus the only nonidentity terms at order three have transport $W$ or $W^*$, where $W=\operatorname{Hol}_U(x_j)$ based at $o$. Reversal pairs the two orientations. If $A_o$ is their common multiplicity, then
+
+$$
+1\le A_o,\quad 2A_o\le\deg(o)(\deg(o)-1)\le D(D-1),\qquad
+(-L_U)^3_{oo}=K_oI_d+A_o(W+W^*),\quad
+(-L_0)^3_{oo}=K_o+2A_o.
+\tag{30.8}
+$$
+
+Positivity of $A_o$ follows from the original bottom triangle walk; the bound counts ordered pairs of distinct neighbors in three-cycles. All hold terms are in the scalar part, so their negative signs do not affect this count. No missing face is treated as an extra edge or jump.
+
+The quadratic form is $\sum_{\{x,y\}}\|f_y-U_{yx}f_x\|^2$, whence $0\le L_U\le B_0I$. Taylor expansion in operator norm, followed by the normalized block trace, gives for $0<s\le B_0^{-1}$
+
+$$
+y_U(s)=Q_o(s)-\frac{A_o}{3}\eta_Us^3+R_U(s),\quad
+\eta_U=1-\frac{\operatorname{Re}\operatorname{tr}W}{d},\quad
+|R_U(s)|\le eB_0^4s^4/24.
+\tag{30.9}
+$$
+
+This has no hidden dependence on dimension or vertex count. By (30.1), $W^N=I$. If $W\ne I$, at least one unitary eigenvalue is a nonidentity $N$th root, so $\eta_U\ge\eta$; if $W=I$, $\eta_U=0$. At the prescribed time the remainder is at most $\eta\tau^3/24$. The identity case has $y_U\ge Q_o-\eta\tau^3/24$, and the nonidentity case has $y_U\le Q_o-7\eta\tau^3/24$. After the allowed error these become $Q_o-3\eta\tau^3/24$ and $Q_o-5\eta\tau^3/24$, strictly separated by (30.7).
+
+Both sectors occur: use the trivial connection, and the character $u\mapsto e^{2\pi i/p^k}$ direct-summed with $d-1$ trivial lines. A zero-query policy has the same output law in these two fixed cases and cannot be almost surely correct in both. This also proves the randomized and robust lower bounds. QED.
+
+### 30.3. A faithful three-dimensional supplement
+
+**Theorem 30.3 (Conductor, minimum unitary dimension and attainment).** Retain the prescribed flat $A_5$ factor $P$. Append a central character of exact order $p^a$, $0\le a\le k$, with $a=0$ denoting the trivial character. Its $x_j$ flux is nonidentity exactly when $a>j$, so the first detecting conductor is $p^{j+1}$. For $a\ge1$ the group $A_5\times C_{p^a}$ has minimum faithful complex unitary dimension exactly three; a cyclic-only probe needs dimension one.
+
+For $a>j$, put $n=p^{a-j}$ and $\delta=1-\cos(2\pi/n)$. All nonzero-flux sources formed from $P$ and central characters of order at most $p^a$ are separated from **every** flat $U(3)$ connection with identity $x_j$ holonomy by one return at $o$, provided
+
+$$
+0<\tau\le\tau_a:=\min\{B_0^{-1},\delta/(eB_0^4)\},\qquad
+|r-y_U(\tau)|\le\delta\tau^3/12.
+\tag{30.10}
+$$
+
+The rule is identity iff $r>Q_o(\tau)-\delta\tau^3/6$, and its exact noiseless hard cap is one, including pointwise zero-error private randomization. It also attains cap one under (30.10).
+
+*Proof.* The even-permutation action of $A_5$ on $V=\{x\in\mathbb R^5:\sum x_i=0\}$ lies in $SO(4)$. Its action on the three-dimensional self-dual space $\Lambda^2_+V$ gives $\rho:A_5\to SO(3)$. A $3$-cycle rotates a two-plane in $V$ by $2\pi/3$ and fixes the orthogonal two-plane; on self-dual forms it fixes one line and rotates a two-plane nontrivially. Hence $\rho$ is nontrivial and, by simplicity of $A_5$, faithful. Simplicity follows also from its class sizes $1,15,20,12,12$ and Lagrange's theorem. No scalar except $I$ lies in $\rho(A_5)$: a real orthogonal scalar in dimension three is $\pm I$, and $-I$ has determinant $-1$. Therefore
+
+$$
+\Phi_a(g,b)=\zeta^b\rho(g)\in U(3),\qquad
+\zeta=e^{2\pi i/p^a},
+\tag{30.11}
+$$
+
+is faithful. Conversely a faithful representation in $U(2)$ would restrict faithfully to $A_5$ and, since $A_5$ is perfect, have determinant one. The only nonidentity involution of $SU(2)$ is $-I$. The three involutions in a Klein four subgroup of $A_5$ cannot all map injectively to it. Dimension one likewise cannot faithfully represent $A_5$. This proves the minimum; $C_{p^a}$ embeds in $U(1)$.
+
+Theorem 25.1 realizes the product representation on the actual edges: $u\mapsto(1,1)$, $s\mapsto(S,m)$, $v\mapsto(T,m)$ and $\gamma_\ell\mapsto(1,a_\ell m)$, where $m=p^{k-1}\pmod{p^a}$, $a_\ell=H(\gamma_\ell)$ and $S,T,ST$ have orders $3,5,2$. The two mixed words have cyclic sums $(-1+2-1)m$ and $(3-5+2)m$, both zero; the arithmetic and terminal words close since $a\le k$. Cancelling the cyclic components of $s,v$ and using $u$ shows surjectivity onto both factors. Spanning-tree realization gives flat matrices on the original simplices. Their $x_j$ holonomy is $\zeta^{p^j}I_3$, giving the conductor cutoff. An exact-order character can replace $\zeta$ by any primitive power, with the same cutoff.
+
+For every allowed nonzero central phase, $\eta_U\ge\delta$ in (30.9), whereas every null connection has $\eta_U=0$. The proof of Theorem 30.2 applies with $\eta=\delta$, proving (30.10), the separator and the cap. If $a\le j$, flux decision is constant on this family and costs zero queries; its cochains already extend across $f_j$, so transport-only observations cannot tell whether that satisfied relation was imposed. QED.
+
+These dimensions concern a unitary fiber, independently of the CSS qudit dimension. Theorem 25.1 and the [product-action supplement](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-supplement.txt), Sections 1–3, give the different minimum $5p^a$ for faithful **transitive permutation** displays, with the modulus qualifications of [its audit](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-audit.txt). Pure $A_5$ blindness is inherited from Theorem 25.1: every image of $u$ in $A_5$ has order dividing $p$, so every $x_j$, $j\ge1$, is identity and the actual flat-cochain sets on $X,X^+$ coincide.
+
+### 30.4. Matching noise order at the same port
+
+**Proposition 30.4 (Same-port adversarial noise converse).** Fix $a>j$ and $0<\tau\le\tau_a$. Allow heat queries only at $o$, at arbitrary times $0<s\le\tau$, with uniform absolute response error at most $\epsilon$. For
+
+$$
+\epsilon\ge\left(A_o/6+1/24\right)\delta\tau^3,
+\tag{30.12}
+$$
+
+no number of queries, even adaptively and privately randomized, guarantees a correct zero-flux decision for every fixed admissible connection and error reply function. That function is fixed before the private seed.
+
+*Proof.* Take $\alpha=\Phi_a(P,a_a)$ with primitive character $a_a(u)=1$ and $\beta=\rho(P)$. At $x_j$ their holonomies are $e^{2\pi i/n}I_3$ and $I_3$. By (30.9), for all $0<s\le\tau$,
+
+$$
+y_\beta(s)-y_\alpha(s)=\frac{A_o}{3}\delta s^3+R_\beta(s)-R_\alpha(s),\qquad
+|y_\beta(s)-y_\alpha(s)|\le(A_o/3+1/12)\delta\tau^3.
+\tag{30.13}
+$$
+
+The fixed continuous reply function $(y_\alpha+y_\beta)/2$ is admissible under both hypotheses at every allowed time when (30.12) holds. It makes every interactive transcript, and hence the output law, identical under the two fixed hypotheses. Pointwise probability-one correctness in both is impossible. QED.
+
+Together with the one-query upper bound $\epsilon\le\delta\tau^3/12$, this gives the matched robust scale $\Theta(\delta\tau^3)$ on the explicit window. The comparison constants are absolute by (30.8) and $D=66$, independent of $p,k,a$ and simplex count. This asserts neither an optimal numerical constant nor the same lower bound at other ports. As $n$ grows, $\delta=\Theta(n^{-2})$.
+
+### 30.5. The original masked order-$p$ class and the readout boundary
+
+Set $j=k-1$. The literal three-edge circle $x_{k-1}$ and every gain-one mask connector have integral class $p^{k-1}[u]$. At edge-qudit modulus $p^t$ this class vanishes for $t<k$ and has order $p$ for $t\ge k$, exactly the original $94$-edge erasure threshold of Theorem 24.1. The valid cocycle $a_t$ pairs with either support by $e^{2\pi i/p}$ for $t\ge k$. Every lower-conductor character kills the entire masked subgroup, while conductor $p^k$ is its first detector and its faithful one-character readout, even though the output on that subgroup has only $p$ values.
+
+The faithful three-dimensional source of Theorem 30.3 at $a=k$ has circle holonomy $e^{2\pi i/p}I_3$. One scalar return at the original off-mask port $o$ separates it from every flat $U(3)$ zero-circle-flux connection for
+
+$$
+\delta=1-\cos(2\pi/p),\qquad
+0<\tau\le\min\{1/132,\delta/(e\,132^4)\},\qquad
+\epsilon\le\delta\tau^3/12.
+\tag{30.14}
+$$
+
+These constants are independent of $k$ and include $p=2$, when $\delta=2$. The same edges thus carry the integer Smith class, its supported CSS logical and actual commutator, its dual loop phase, and the connection heat response. On a mask connector the **cyclic factor** is that same phase; its full augmented holonomy also includes its prescribed $A_5$ matrix and need not be scalar. The heat port is on the existing homologous circle, not asserted to lie in $G$.
+
+Full oriented recovery remains stronger than this decision. For odd $p$, a line character and its conjugate have identical scalar heat returns at every vertex and time, since $L_{\overline U}=\overline{L_U}$ and diagonal heat entries are real. The same equality holds for normalized traces after tensoring either character with the real $\rho(P)$. Their nontrivial oriented phases can differ. Thus even all these scalar returns need not recover the oriented supported label; the primitive oriented Wilson evaluation of (30.3) supplies the stronger readout of Proposition 30.1.
+
+Finally, these heat queries vary the connection, not just an unknown current. Holding a connection fixed while changing the current leaves its heat kernel fixed. The original substituted-coordinate oracle is unchanged: its four-substitution cap $55$ is Proposition 24.3, and the one-substitution transfers are [Shared-edge theta Smith readouts](SHARED_EDGE_THETA_SMITH_READOUTS.md), Section 43.5, Proposition 43.4. The later current/label bounds are [Continuation I](SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md), Proposition 45.8 and Corollary 46.2. The aggregate Wilson cap one does not implement these measurements from that oracle. Nor is the present scalar connection heat the full modular Hodge response of that volume's Theorem 39.1. In particular $H_1(X;\mathbb R)=0$ by (30.1); no nonzero real harmonic representative or quantum erasure-recovery channel follows from the torsion heat decision.
+
+### 30.6. Provenance and audit scope
+
+All inherited Theory citations were read at `626389f5459cfcad21da74083523389a33c36d7d`. The physical mask, mixed relators and flat $A_5$ factor originate in [Shared-edge theta Smith readouts](SHARED_EDGE_THETA_SMITH_READOUTS.md), Theorem 5 and Section 9; Theorems 23.1, 24.1 and 25.1 above supply the exact occurrence-split geometry, composite-ring support thresholds and permutation supplement used here. Their sources and limitations remain those in Section 26. The present append condenses the research proof *Torsion logical flux from one scalar heat return* (9 December 2026; SHA-256 `655ac2896edd386de75302c92debb48842fd815d795f0724ed9729dadd44d481`). The conductor converse, all-source scalar heat test, minimum unitary display and matched same-port noise statement are the additions relative to those cited statements; cyclic duality, Pauli commutation, the Laplacian walk expansion and the self-dual representation construction are standard ingredients proved in the needed forms above.
+
+Exact local walk enumeration checks all eight choices of diagonals above the bottom circle, including noncommuting word reduction and the scalar hold coefficients; finite checks also verify the original mask, conductor kernels and separator constants. These support the ordinary proof, without a shared-source build, Lean/kernel verification, external referee approval or literature-wide priority claim. The random-complex cocycle-stability question remains outside its scope.
+
+## 追加锚（本行以下为增补区）

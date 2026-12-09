@@ -1,0 +1,35 @@
+**Theorem 30.2 (All-source unitary flux decision).** For every such $p,k,j,d$ and every fixed $0<\tau\le\tau_d$, one scalar query at $(o,\tau)$ determines whether $\operatorname{Hol}_U(x_j)=I_d$, simultaneously for every $U\in\operatorname{Flat}_{U(d)}(X)$. For a reply $r$ with $|r-y_U(\tau)|\le\eta\tau^3/12$, declare identity precisely when
+
+$$
+r>Q_o(\tau)-\eta\tau^3/6.
+\tag{30.7}
+$$
+
+The minimum exact noiseless hard cap is one for deterministic policies and for private randomized policies with probability-one correctness for each fixed connection. The same minimum holds under the displayed error bound. The connection and admissible error reply function are fixed before the private seed; the port and time require no adaptation or frame calibration.
+
+*Proof.* Gauge the vertical column transports of the cylinder to identity. The two flat triangle relations in each square identify the horizontal and diagonal transports with their projected bottom-edge transports. Consequently every closed cylinder walk based at $o$ has exactly its projected bottom-walk holonomy, including for noncommuting labels.
+
+In $(-L_U)^m_{oo}$, an edge move contributes its transport and a hold contributes $-\deg(x)I_d$, with the actual full-graph degree. For $m\le2$ every closed walk has identity transport. A three-move closed walk from height zero stays in heights zero and one, since edges change height by at most one; no word disc is reachable. Its projection has at most three edge moves. The private vertex $o$ has bottom degree two, and the only bottom three-cycle through it is $x_j$. (The original mask has girth nine and is joined to the circles by the anchor tree.) Projected backtracking cancels. Thus the only nonidentity terms at order three have transport $W$ or $W^*$, where $W=\operatorname{Hol}_U(x_j)$ based at $o$. Reversal pairs the two orientations. If $A_o$ is their common multiplicity, then
+
+$$
+1\le A_o,\quad 2A_o\le\deg(o)(\deg(o)-1)\le D(D-1),\qquad
+(-L_U)^3_{oo}=K_oI_d+A_o(W+W^*),\quad
+(-L_0)^3_{oo}=K_o+2A_o.
+\tag{30.8}
+$$
+
+Positivity of $A_o$ follows from the original bottom triangle walk; the bound counts ordered pairs of distinct neighbors in three-cycles. All hold terms are in the scalar part, so their negative signs do not affect this count. No missing face is treated as an extra edge or jump.
+
+The quadratic form is $\sum_{\{x,y\}}\|f_y-U_{yx}f_x\|^2$, whence $0\le L_U\le B_0I$. Taylor expansion in operator norm, followed by the normalized block trace, gives for $0<s\le B_0^{-1}$
+
+$$
+y_U(s)=Q_o(s)-\frac{A_o}{3}\eta_Us^3+R_U(s),\quad
+\eta_U=1-\frac{\operatorname{Re}\operatorname{tr}W}{d},\quad
+|R_U(s)|\le eB_0^4s^4/24.
+\tag{30.9}
+$$
+
+This has no hidden dependence on dimension or vertex count. By (30.1), $W^N=I$. If $W\ne I$, at least one unitary eigenvalue is a nonidentity $N$th root, so $\eta_U\ge\eta$; if $W=I$, $\eta_U=0$. At the prescribed time the remainder is at most $\eta\tau^3/24$. The identity case has $y_U\ge Q_o-\eta\tau^3/24$, and the nonidentity case has $y_U\le Q_o-7\eta\tau^3/24$. After the allowed error these become $Q_o-3\eta\tau^3/24$ and $Q_o-5\eta\tau^3/24$, strictly separated by (30.7).
+
+Both sectors occur: use the trivial connection, and the character $u\mapsto e^{2\pi i/p^k}$ direct-summed with $d-1$ trivial lines. A zero-query policy has the same output law in these two fixed cases and cannot be almost surely correct in both. This also proves the randomized and robust lower bounds. QED.
+
