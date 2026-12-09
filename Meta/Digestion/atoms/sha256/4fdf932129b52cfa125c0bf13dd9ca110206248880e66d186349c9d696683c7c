@@ -1,0 +1,44 @@
+## 1055. Finite ordinary recovery at an unequal commuting transverse base
+
+This section continues §§1045–1046 and §§1050–1051 of Continuation XVII
+in Theory revision `0cd6f40dc043790c27854980f4bb573d8d1a5866`.
+Traces are physical, logarithms are natural, and fidelity is root fidelity.
+
+```math
+D(\eta\Vert\xi)=\operatorname{Tr}\eta(\log\eta-\log\xi),\qquad
+\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1.
+```
+
+The trace norm is unhalved. Write $\|\cdot\|_2$ for the Hilbert–Schmidt
+norm, $\|\cdot\|$ for the operator norm, $L_AU=AU$, $R_AU=UA$, and
+
+```math
+\mathcal N_A(U)^2=\langle U,(L_A+R_A)^{-1}U\rangle,\qquad
+\langle U,V\rangle=\operatorname{Tr}U^*V.
+```
+
+Fix commuting faithful qubit densities
+$Q=\operatorname{diag}(q_0,q_1)$ and
+$P_0=\operatorname{diag}(p_0,p_1)$ with $q_0\ne q_1$ and $P_0\ne Q$.
+Fix a nonzero Hermitian off-diagonal $C$ in this common basis and put
+$P_e=P_0+eC$. Denote by $K_\star$ the transverse coefficient of
+Theorem 1051.1 for these fixed data. Precisely, if $H^{(e)}_r,B^{(e)}_r$
+are the physical paired forms (1050.10), set
+
+```math
+\begin{gathered}
+w_e=w_\perp+e^{-1}z,\qquad x_e=v+w_eQ^{-1}P_e,\\
+\widehat H_{e,r}(v,w_\perp,z)=H^{(e)}_r(x_e,w_e),\qquad
+\widehat B_{e,r}(v,w_\perp,z)=B^{(e)}_r(x_e,w_e),\\
+K_\star=\max_{r>0}\ \max_{(v,w_\perp,z)\ne0}
+       \frac{\widehat B_{0,r}(v,w_\perp,z)}
+            {\widehat H_{0,r}(v,w_\perp,z)}.
+\end{gathered}
+```
+
+Here $v$ is any complex $2\times2$ matrix, $w_\perp$ is complex
+off-diagonal, and $z$ is complex diagonal traceless. The zero subscripts
+mean the analytic extensions in §1051. The denominator is positive
+definite, the maximum is attained at a finite positive $r$, and
+$K(P_e,Q)=K_\star+O(|e|)$. No trace condition is imposed on $v$ or $x_e$.
+

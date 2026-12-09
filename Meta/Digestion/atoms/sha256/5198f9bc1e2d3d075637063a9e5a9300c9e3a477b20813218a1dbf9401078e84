@@ -1,0 +1,63 @@
+**Proposition 1055.3 (Failure of near-identity relative order for the actual return).**
+Fix $Q=\operatorname{diag}(4/5,1/5)$, $P_0=\operatorname{diag}(1/5,4/5)$
+and any fixed nonzero Hermitian off-diagonal $C$. For every $L>0$ there
+are admissible examples with arbitrarily small $\alpha>0$ and
+$e=\alpha^2$ that violate $Y\ge[1-L(\alpha+|e|)]P_e\otimes B$.
+The source is exactly $P_e\otimes B$ and the environmental marginal
+of the reference is exactly $B$.
+
+*Proof.* Fix $n\ge2$ and use environmental probabilities
+$b_i=16^i/(\sum_{j=0}^{n-1}16^j)$ for $0\le i<n$. Let $B$ be their
+diagonal matrix and $K$ have entries $K_{ij}=1/(i-j)$ for $i\ne j$,
+with zero diagonal. This finite compression of the discrete Hilbert
+transform has $\|K\|\le\pi$. The Fourier multiplier for convolution
+by $1/k$ on the nonzero integers is $i(\pi-\theta)$ up to sign, for
+$0<\theta<2\pi$. This follows by taking the radial limit of
+$\sum_{k\ge1}r^k\sin(k\theta)/k$ from the power series of
+$-\log(1-re^{i\theta})$. Parseval gives the stated norm bound.
+
+Put $A_0=Q\otimes B$, $\sigma_\alpha=A_0+\alpha A_0^{1/2}H A_0^{1/2}$
+with $H=\begin{psmallmatrix}0&K/4\\K^*/4&0\end{psmallmatrix}$,
+and $\rho_\alpha=P_{\alpha^2}\otimes B$. The norm of $H$ is at most
+$\pi/4<1$. Its diagonal retained blocks vanish and its off-diagonal
+blocks have zero diagonal environmental entries. Thus both specified
+partial traces and the relative $\alpha$ bound hold exactly.
+
+At each fixed $n$, set $R_\alpha=P_{\alpha^2}\otimes B$. The
+square-root Sylvester derivative gives
+
+```math
+\begin{aligned}
+R_\alpha^{-1/2}Y_\alpha R_\alpha^{-1/2}
+ &=I+\alpha
+ \begin{pmatrix}0&D_n\\D_n^*&0\end{pmatrix}+O_n(\alpha^2),\\
+(D_n)_{ij}&=\frac{c_{ij}}{4(i-j)},\qquad
+c_{ij}=\frac{\tfrac12\,4^i+4\cdot4^j}{2\cdot4^i+4^j}\quad(i\ne j),\qquad
+(D_n)_{ii}=0 .
+\end{aligned}
+```
+
+Indeed the return derivative uses $T_0=\operatorname{diag}(1/4,4)$.
+The relative normalization introduces the factor
+$\sqrt{q_0q_1/(p_0p_1)}=1$. The retained displacement $e=\alpha^2$
+first enters at second order. For $i-j=d>0$ put $r=4^d$. Then
+
+```math
+c_{ji}-c_{ij}
+ =\frac{15}{4}\left(\frac{r}{r+2}-\frac{1}{2r+1}\right)
+ \ge \frac{25}{12}.
+```
+
+Testing $D_n$ on the normalized all-ones vector and pairing the two
+orders of each off-diagonal entry gives
+
+```math
+\|D_n\|\ge\frac{25}{48}\sum_{d=1}^{n-1}\frac{n-d}{nd}
+        =\frac{25}{48}\left(\sum_{k=1}^n\frac1k-1\right).
+```
+
+This grows without bound. The first derivative of the relative return
+has minimum eigenvalue $-\|D_n\|$. For any prescribed $L$, fix $n$
+with $\|D_n\|>L$ and then take $\alpha$ to zero. The derivative
+contradicts the claimed relative lower bound. $\square$
+

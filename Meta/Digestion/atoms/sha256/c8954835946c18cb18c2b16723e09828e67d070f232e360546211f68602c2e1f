@@ -1,0 +1,51 @@
+**Corollary 1055.2 (Sharp critical product fidelity, along every integer).**
+For any sequence satisfying Theorem 1055.1 with $e_j\ne0$, $e_j\to0$,
+$\alpha_j\to0$, and positive integers $N_j$ with
+$N_j\Delta_j\to\lambda\in[0,\infty)$, one has
+
+```math
+\liminf_j\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+       \ge e^{-K_\star\lambda/2}.
+                                                                    \tag{1055.20}
+```
+
+This is attainable with a two-dimensional environment along the full
+sequence of integers $N\to\infty$, for every $\lambda\ge0$.
+The equal-prior optimal Helstrom error obeys the guaranteed consequence
+
+```math
+\liminf_j P_{\mathrm e,j}
+       \ge\frac{1-\sqrt{1-e^{-K_\star\lambda}}}{2}.
+                                                                    \tag{1055.21}
+```
+
+*Proof.* Multiplicativity and (1055.2) give directly
+$\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+\ge\exp[-(K_\star+M(|e_j|+\alpha_j))N_j\Delta_j/2]$.
+Taking the lower limit proves (1055.20), including exact zero-loss
+rows. The Helstrom formula and Fuchs–van de Graaf give (1055.21),
+as in the balanced transfer of Corollary 1054.2.
+
+For full-integer attainment use the single fixed maximizing physical
+link (1055.18) and its $c$ in (1055.19). For $\lambda>0$, take, for
+every sufficiently large integer $N$,
+
+```math
+e_N=b_N=\left(\frac{\lambda}{cN}\right)^{1/4}.
+```
+
+Then $\alpha_N=O(b_N)\to0$, $N\Delta_N\to\lambda$, and the score
+$s_N=(-2\log\mathrm F(\rho_N,Y_N))/\Delta_N\to K_\star$.
+Consequently the actual product fidelity is exactly
+$\exp[-s_NN\Delta_N/2]\to e^{-K_\star\lambda/2}$.
+For $\lambda=0$, choose $e_N=b_N=N^{-1/2}$. Then
+$\Delta_N=cN^{-2}(1+o(1))$, $N\Delta_N\to0$, and product root fidelity
+tends to one. A finite initial set of integers can be filled by any admissible states. $\square$
+
+The proof uses the specified Theory revision for the exact loss,
+positive root defect, paired forms and transverse physical witnesses.
+The weighted tangent-center comparison and displaced-center Fourier
+gauge above give the unequal-base finite extension. The accompanying
+exact-rational scalar replay checks (1055.8); the environmental
+uniformity and limiting assertions are established by the proof.
+
