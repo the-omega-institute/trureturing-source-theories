@@ -1,0 +1,16 @@
+## 1065. The sharp moving-weight deficit on the aligned ordinary Petz boundary
+
+Use the opposite-pure aligned classical-flag boundary of
+[Volume IV §351](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#351-arbitrary-coherent-environments-at-the-opposite-pure-boundary).
+Let $a,b$ be positive probability laws on any finite flag set,
+$r_i=\sqrt{b_i/a_i}$, $D=D(a\Vert b)>0$, and use $\mathbb E$ for
+expectation under $a$. For complex $g_i$ and real $v_i$ with both
+sums zero, define
+$$
+ \begin{aligned}
+ d_i&=a_i(1-r_i)+g_i/r_i,\qquad N=\sum_i\sqrt{4|d_i|^2+v_i^2},\\
+ L&=D+\sum_i |g_i|^2/b_i+\sum_i v_i^2/(2a_i),\qquad
+ C(a,b)=\sup_{g,v}N^2/L .
+ \end{aligned}
+$$
+

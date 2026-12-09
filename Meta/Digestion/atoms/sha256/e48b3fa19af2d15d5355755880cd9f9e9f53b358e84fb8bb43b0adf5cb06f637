@@ -1,0 +1,84 @@
+**Theorem 1065.1 (Sharp quadratic deficit with moving flag weights).**
+Take $s_i\in\{-1,1\}$ and let $u_i=b_i/a_i-1
+=\epsilon s_i+\epsilon^2 V_i$, where $\epsilon>0$,
+$|V_i|\le K$ and $\mathbb E(su)=\epsilon$. Put
+$\theta=\mathbb E s/\epsilon=-\mathbb E V$. Uniformly as
+$\epsilon\downarrow0$ with fixed $K$,
+$$
+ C(a,b)=6-\epsilon^2\left[
+  2\operatorname{Var}_a(V)+6(\theta+17/36)^2+35/216
+ \right]+O_K(\epsilon^3).
+$$
+
+The optimal contrast permits all complex coherence directions subject
+to the exact marginal sums. The number of flags and their positive
+weights can vary with $\epsilon$. The universal coefficient $35/216$
+within this class is attained in the limit by two sign groups, which
+may have arbitrarily many individual flags.
+
+**Proof.** For each block, write its trace norm as the maximum pairing
+with $(x_i,z_i)$ where $x_i$ is complex, $z_i$ is real, and
+$|x_i|^2+z_i^2\le1$. The pairing is
+$2\operatorname{Re}(\overline{x_i}d_i)+z_i v_i$.
+Projecting the linear coefficients onto the constraints
+$\sum_i g_i=\sum_i v_i=0$ in the two quadratic metrics in $L$,
+and maximizing the resulting linear functional plus its constant
+over $g,v$, gives
+$$
+ C(a,b)=\max\left\{
+ \frac{4(\operatorname{Re}\mathbb E[(1-r)x])^2}{D}
+ +4(\mathbb E|x|^2-|\mathbb E(rx)|^2)
+ +2(\mathbb E z^2-(\mathbb E z)^2)\right\}
+$$
+
+over these block contractions. The maximization uses the identity
+$\sup_h(c+\langle \ell,h\rangle)^2/(D+\|h\|^2)=c^2/D+\|\ell\|^2$.
+The case $c=0$ follows by increasing the scale of $h$. Sign reversal of
+the block contractions supplies the absolute pairing. In particular
+$$
+ C(a,b)\le4+4\max_{|X_i|\le1}q(X),\qquad
+ q(X)=\frac{(\mathbb E[(1-r)X])^2}{D}-(\mathbb E(rX))^2 .
+$$
+
+Here $X=\operatorname{Re}x$. The omitted terms are nonpositive since
+$|x|^2+z^2\le1$. Write $A=\mathbb E[(1-r)s]$ and $B=\mathbb E(rs)$.
+The amplitude conditions give $\mathbb E(sV)=0$ and
+$\mathbb E s=-\epsilon\mathbb E V$. Uniform Taylor expansions yield
+$D/\epsilon^2\to1/2$, $\mathbb E(1-r)^2/\epsilon^2\to1/4$,
+$A/\epsilon\to-1/2$ and $B\to0$.
+For any maximizer $X$, Cauchy–Schwarz bounds $q(X)$ by
+$\mathbb E(1-r)^2/D$, while $q(X)\ge q(s)\to1/2$.
+After a possible sign reversal,
+$\mathbb E[(1-r)X]/D=-\epsilon^{-1}(1+o_K(1))$ and
+$\mathbb E(rX)=o_K(1)$. The derivative of $q$ in coordinate $i$,
+divided by $2a_i$ and multiplied by $s_i$, is therefore
+$1/2+o_K(1)$ uniformly. It is strictly positive, which forces
+$X_i=s_i$ by the optimality inequalities on the cube. The bound
+is attained by the contraction $x=s,z=0$. Equivalently the
+optimizing physical coherence is
+$g_i=(D/A)b_i(s_i/r_i-B)$ with $v_i=0$. Thus $C=4+4A^2/D-4B^2$.
+
+Expanding the three scalar functions gives
+$$
+ \begin{aligned}
+ D&=\epsilon^2/2+\epsilon^4\bigl(\mathbb E V^2/2+2\theta/3+1/4\bigr)
+                +O_K(\epsilon^5),\\
+ A&=-\epsilon/2-\epsilon^3(\theta/8+1/16)+O_K(\epsilon^4),\\
+ B&=\epsilon(\theta+1/2)+O_K(\epsilon^3).
+ \end{aligned}
+$$
+
+For instance the exact normalization and amplitude conditions give
+$\mathbb E u^2=\epsilon^2+\epsilon^4\mathbb E V^2$ and
+$\mathbb E u^3=-2\epsilon^4\theta+O_K(\epsilon^5)$.
+Substituting gives the deficit coefficient
+$2\mathbb E V^2+4\theta^2+17\theta/3+3/2$, which completes
+to the displayed square. For sharpness choose the two sign masses
+$a_\pm=(1\pm m)/2$ with $m=-17\epsilon/36$, and
+$b_\pm=a_\pm\pm\epsilon/2$. Then
+$u_i=\epsilon(s_i-m)/(1-m^2)$ and
+$V_i=(17/36)(1-m s_i)/(1-m^2)$, so that
+$\operatorname{Var}(V)=O(\epsilon^2)$. Splitting either sign group
+into proportional flags leaves all the moments unchanged.
+$\square$
+
