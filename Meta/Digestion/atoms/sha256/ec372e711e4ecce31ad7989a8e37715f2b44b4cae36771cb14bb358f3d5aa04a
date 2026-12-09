@@ -1,0 +1,15 @@
+**Lemma 1027.1 (A weighted resolvent evaluation).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
+$$
+\left|\sum_j\frac{z_j}{\sqrt{x_j}(\sqrt b+\sqrt{x_j})}\right|^2
+\le k\int_0^\infty\frac{1}{b+t}\left|\sum_j\frac{z_j}{x_j+t}\right|^2\,dt.
+$$
+Repeated $x_j$ are allowed.
+
+*Proof.* Rescaling reduces to $b=1$. Write $G(x,y)=\int_0^\infty [(1+t)(x+t)(y+t)]^{-1}\,dt$ and $G_0(x,y)=\int_0^\infty[(x+t)(y+t)]^{-1}\,dt$. The identity
+$$
+(1+\sqrt x)(1+\sqrt y)G(x,y)=G_0(x,y)+2G(\sqrt x,\sqrt y)
+$$
+is valid as a kernel. To check it off the diagonal use $h(x)=\log x/(x-1)=\int_0^\infty [(x+t)(1+t)]^{-1}\,dt$. Put $x=u^2,y=v^2$. After multiplication by $x-y$, the difference between the left term and $G_0$ is $(u+v)(2\log v/(v-1)-2\log u/(u-1))$. Divide by $(u+v)(u-v)$ and extend by continuity at coincidences and at one. The final kernel $G$ is positive by its Gram integral.
+
+The normalized kernel $K(x,y)=\sqrt{xy}\,G_0(x,y)$ is the entrywise modulus square of a correlation kernel. Indeed for $r=(\log x-\log y)/2$ it is $r/\sinh r$, equal to the squared overlap of the normalized functions $t^{i\log(x)/(2\pi)}$ and $t^{i\log(y)/(2\pi)}$ in $L^2((0,\infty),e^{-t}\,dt)$ by the Gamma modulus formula. This is the logistic Gram fact in the existing evaluation theorem. The weighted sum of the outer products of $k$ such vectors has trace equal to the coefficient sum and squared Hilbert–Schmidt norm given by $K$. Trace Cauchy–Schwarz on the common range gives $kK(x_i,x_j)\succeq\mathbf1\mathbf1^*$. Combining with the kernel identity and congruence by the positive diagonal weights gives $kG(x_i,x_j)\succeq uu^*$ with $u_j=1/[\sqrt{x_j}(1+\sqrt{x_j})]$. This is the stated inequality. $\square$
+

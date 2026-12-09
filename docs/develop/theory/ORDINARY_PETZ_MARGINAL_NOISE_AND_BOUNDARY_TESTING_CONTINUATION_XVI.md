@@ -4937,3 +4937,53 @@ At fixed $c$, choose a sequence $\varepsilon_N\downarrow0$, $s_N\downarrow0$ wit
 The same construction can be included as one erased cell in a larger experiment with reference effects summing to identity. Use effects equal to one half of the displayed unscaled profile with $0<c<I$, add the faithful pad $\operatorname{diag}(1-a,I-c)$, and put zero source on the pad. Keeping the pad while erasing the two signed flags gives the identical local decoder and true removed entropy. A universal coefficient for the squared trace reconstruction error divided by that removed entropy must therefore be at least $4k$ at low-band dimension $k$. The exact values of $C(2)$ and $C(3)$ remain open. [Earlier linear lower-order family, §453](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md#453-linear-retained-rank-dependence-at-pure-output)
 
 ## 追加锚（本行以下为增补区）
+
+## 1027. Sharp finite entropy bound for the matrix Schur decoder
+
+Write $\operatorname{Re} T=(T+T^*)/2$ and use full trace norms. The matrix bridge at the two-band reference collapse of §1025 is specified by $0<C\le c$ on a lower band of dimension $k$. In a fixed faithful profile with arbitrary band dimensions, the block square-root and logarithm calculations of §1025 apply with matrix-valued partial traces. In particular $S=D-Z^*A^{-1}Z$, $C=\operatorname{Tr}_E S$, and $c=d-b^*a^{-1}b$ for $(a,b,d)=\operatorname{Tr}_E(A,Z,D)$. The variance identity is $c-C=\operatorname{Tr}_E U^*U$ with $U=A^{-1/2}Z-A^{1/2}((a^{-1}b)\otimes I_E)$. The lower term in the true removed-entropy split is $y=\operatorname{Tr}F_{\ell\ell}(\log c-\log C)$ for coarse source block $F$. The diagonal and triangular decoder isometries $V,L$ have $V^*L=I_h\oplus C^{1/2}c^{-1/2}$. Summing the Kraus products gives this identity because the upper off-diagonal contains $\operatorname{Tr}_E Z-a a^{-1}b=0$.
+
+**Lemma 1027.1 (A weighted resolvent evaluation).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
+$$
+\left|\sum_j\frac{z_j}{\sqrt{x_j}(\sqrt b+\sqrt{x_j})}\right|^2
+\le k\int_0^\infty\frac{1}{b+t}\left|\sum_j\frac{z_j}{x_j+t}\right|^2\,dt.
+$$
+Repeated $x_j$ are allowed.
+
+*Proof.* Rescaling reduces to $b=1$. Write $G(x,y)=\int_0^\infty [(1+t)(x+t)(y+t)]^{-1}\,dt$ and $G_0(x,y)=\int_0^\infty[(x+t)(y+t)]^{-1}\,dt$. The identity
+$$
+(1+\sqrt x)(1+\sqrt y)G(x,y)=G_0(x,y)+2G(\sqrt x,\sqrt y)
+$$
+is valid as a kernel. To check it off the diagonal use $h(x)=\log x/(x-1)=\int_0^\infty [(x+t)(1+t)]^{-1}\,dt$. Put $x=u^2,y=v^2$. After multiplication by $x-y$, the difference between the left term and $G_0$ is $(u+v)(2\log v/(v-1)-2\log u/(u-1))$. Divide by $(u+v)(u-v)$ and extend by continuity at coincidences and at one. The final kernel $G$ is positive by its Gram integral.
+
+The normalized kernel $K(x,y)=\sqrt{xy}\,G_0(x,y)$ is the entrywise modulus square of a correlation kernel. Indeed for $r=(\log x-\log y)/2$ it is $r/\sinh r$, equal to the squared overlap of the normalized functions $t^{i\log(x)/(2\pi)}$ and $t^{i\log(y)/(2\pi)}$ in $L^2((0,\infty),e^{-t}\,dt)$ by the Gamma modulus formula. This is the logistic Gram fact in the existing evaluation theorem. The weighted sum of the outer products of $k$ such vectors has trace equal to the coefficient sum and squared Hilbert–Schmidt norm given by $K$. Trace Cauchy–Schwarz on the common range gives $kK(x_i,x_j)\succeq\mathbf1\mathbf1^*$. Combining with the kernel identity and congruence by the positive diagonal weights gives $kG(x_i,x_j)\succeq uu^*$ with $u_j=1/[\sqrt{x_j}(1+\sqrt{x_j})]$. This is the stated inequality. $\square$
+
+**Theorem 1027.2 (Optimal finite matrix comparison).** For all $0<C\le c$ in $M_k$,
+$$
+2\big(I-\operatorname{Re}(C^{1/2}c^{-1/2})\big)
+\le k(\log c-\log C).
+$$
+The coefficient $k$ is optimal. For a coarse block of mass $m>0$, the two actual limiting decoded states have normalized root fidelity at least $\max(0,1-ky/(2m))$ and squared full trace error at most $4kmy$. The latter coefficient is optimal for physical two-band bridges.
+
+*Proof.* Let $H=c-C$ and $D_0=\sqrt c-\sqrt C$. If $R_t=(c+tI)^{-1}$ and $S_t=(C+tI)^{-1}$, the resolvent identity gives
+$$
+Y=\log c-\log C
+=\mathrm D\log_c[H]+\int_0^\infty R_t H S_t H R_t\,dt .
+$$
+Indeed $S_t-R_t=R_t H R_t+R_t H S_t H R_t$. The normalized logistic Gram matrix of Lemma 1027.1 and Schur multiplication by $c^{-1/2}Hc^{-1/2}\succeq0$ give $c^{-1/2}Hc^{-1/2}\le k\,\mathrm D\log_c[H]$ in an eigenbasis of $c$.
+
+The Sylvester equation $\sqrt C D_0+D_0\sqrt c=H$ gives
+$$
+\langle i_C,D_0c^{-1/2}v\rangle =
+\sum_j\frac{\langle i_C,H j_c\rangle v_j}{\sqrt{x_j}(\sqrt{b_i}+\sqrt{x_j})},
+$$
+where $b_i,x_j$ are the eigenvalues of $C,c$ and $v_j=\langle j_c,v\rangle$. Apply Lemma 1027.1 to each row. Summing proves $c^{-1/2}D_0^2c^{-1/2}\le k\int_0^\infty R_t H S_t H R_t\,dt$. The left side of the theorem equals $c^{-1/2}(H+D_0^2)c^{-1/2}$, so adding the two estimates proves it.
+
+For the state comparison, apply $V,L$ to a common purification of $F/m$. Its overlap has real part at least $1-ky/(2m)$ by the matrix comparison, so the root fidelity has the claimed bound. For any overlap $z$ of unit purifications, $1-|z|^2\le2(1-\operatorname{Re}z)$. Contracting the pure-state distance and restoring mass $m$ gives the squared trace bound. For sharpness use the physical two signed flags of §1026 with $C=c-\varepsilon ww^*$ and $w_i=\sqrt{c_i}$. At fixed $c$, the ratio of the two matrix quadratic forms before the coefficient is $k/L_c$ to leading order on the uniform unit vector, by the Sylvester and logarithmic derivatives. The signed flags give actual squared trace ratio $4k/L_c$. Separating the $c_i$ gives $L_c\to1$. $\square$
+
+**Corollary 1027.3 (Collective comparison with the sharp small-loss rate).** For a normalized coarse source let $y$ be the sum of lower entropy contributions over its flags. The equal-prior advantage for $N$ copies of the two decoded states is at most $\tfrac12\sqrt{1-\max(0,1-ky/2)^{2N}}$. On product sequences with maximal one-copy $y$ tending to zero and total $y$ tending to $\lambda$, the limsup is at most $\tfrac12\sqrt{1-e^{-k\lambda}}$. The signed flags of §1026 approach this profile by separating the low eigenvalues and then taking the small-loss limit along fixed profiles.
+
+*Proof.* Sum the cell fidelity bounds with weights equal to their masses. Root fidelity multiplies over products. Apply the Holevo–Helstrom formula, Fuchs–van de Graaf and the logarithmic expansion. For attainability choose a sequence of increasingly separated fixed profiles and use the finite-copy identity of §1026 with an ordered diagonal choice of parameters. $\square$
+
+The coefficient is uniform over the matrices of the limiting bridge, with arbitrary complex coherences in the coarse source. The absolute errors in taking a physical profile to its two-band limit still depend on that profile. [Logistic evaluation in Lean](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Analytic/PetzLogisticEvaluation.lean) · [Physical realizing family](#1026-a-physical-qutrit-lower-bound-from-two-collapsing-directions)
+
+## 追加锚（本行以下为增补区）
