@@ -4704,3 +4704,265 @@ For $t=-3/4$ in Proposition 1080.4, interval evaluation gives $|\theta_B|<1/4$ a
 Theorem 1080.1 is a finite bound uniform over references at each fixed $m<1$. The finite phase optimum holds at the specified $A,B,m$, and the rotated witness only shows strict improvement over angle zero. The full controlled coefficient-six problem at nonzero mean, unrestricted $C(2)=6$, and environment-only compression of arbitrary original inputs remain unresolved.
 
 ## 追加锚（本行以下为增补区）
+
+## 1081. Near-unitary tangent geometry, a sharp equatorial slice and the conditional second-moment obstruction
+
+Continue §§1076–1080 of ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md at Theory source pin 74def0e1d0cbdaa89f515a484df796aa7381cf80. All logarithms are natural and all trace norms are unhalved. Use the standard Pauli matrices, in particular $Y=\left(\begin{smallmatrix}0&-\mathrm i\\\mathrm i&0\end{smallmatrix}\right)$ and $Z=\operatorname{diag}(1,-1)$.
+
+Fix qubit densities $A\ge0$, $B>0$. For a finite phase law $\pi=\sum_jw_j\delta_{z_j}$ with $w_j>0$, $|z_j|=1$ and $\mathbb Ez=m\in[0,1)$, put
+$$
+ s=1-m^2,\qquad V_z=\operatorname{diag}(1,z),\qquad
+ P=\Phi_m(A),\quad Q=\Phi_m(B)>0,\quad N_m=Q^{-1/2}PQ^{-1/2},\qquad
+ T_z=\sqrt B\,V_z^*N_mV_z\sqrt B.
+$$
+Here $\Phi_m$ preserves diagonal entries and multiplies off-diagonal entries by $m$. For any physical realization $U=\sum_jz_j\Pi_j$, $w_j=\operatorname{Tr}(\tau\Pi_j)$, $W=\operatorname{diag}(I,U)$, the actual states and ordinary-Petz return are
+$$
+ \rho=W(A\otimes\tau)W^*,\qquad \sigma=W(B\otimes\tau)W^*,\qquad
+ Y_{\rm P}=\sqrt\sigma(N_m\otimes I)\sqrt\sigma.
+$$
+Spectral measurement of the environment gives the actual flag blocks
+$$
+ \rho_{C,j}=w_jV_{z_j}AV_{z_j}^*,\qquad
+ \sigma_{C,j}=w_jV_{z_j}BV_{z_j}^*,\qquad
+ Y_{C,j}=w_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+By Theorem 1076.1,
+$$
+ e:=\|\rho-Y_{\rm P}\|_1\le e_C:=\mathbb E\|A-T_z\|_1,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)
+       =D(A\Vert B)-D(P\Vert Q).
+                                                        \tag{1081.1}
+$$
+These identities hold for coherent or singular $\tau$. The return is normalized globally: $\operatorname{Tr}Y_{\rm P}=\operatorname{Tr}Y_C=\mathbb E\operatorname{Tr}T_z=1$. Individual $T_z$ need not be normalized. If $U=\operatorname{diag}(z_j)$ and $\tau=\operatorname{diag}(w_j)$, these flag blocks are already the original physical states and return, so $e=e_C$. Write $E(A,B,m)=\max_\pi e_C$, as in Theorem 1077.1; it is also the maximum original physical residual over this controlled family at fixed $A,B,m$.
+
+**Theorem 1081.1 (Fixed-pair first-order reduction, including singular sources).** Keep $A,B$ fixed as $m\uparrow1$. Set
+$$
+ D_0=\operatorname{diag}(0,1),\qquad L=\sqrt B D_0B^{-1/2},\qquad
+ H=\mathrm i(AL^*-LA).
+$$
+Uniformly over all phase laws of the stated mean,
+$$
+ e_C=\mathbb E|\operatorname{Im}z|\,\|H\|_1+O_{A,B}(1-m),\qquad
+ E(A,B,m)=\sqrt s\,\|H\|_1+O_{A,B}(s),\qquad
+ E(A,B,m)^2=s\|H\|_1^2+o_{A,B}(s).                    \tag{1081.2}
+$$
+The leading optimum is attained by the fair phases $z_\pm=m\pm\mathrm i\sqrt s$ and diagonal environment density $I_2/2$.
+
+Write $A=(I+a\cdot\boldsymbol\sigma)/2$, $B=(I+b\cdot\boldsymbol\sigma)/2$, and $x=(u_x,z_x)\in\mathbb R^2\times\mathbb R$. Define
+$$
+ h(r)=\frac{\operatorname{atanh}r}{r},\quad h(0)=1,\qquad
+ g(x)=\frac12\int_0^1\frac{|u_x|^2}{1-t^2|x|^2}\,dt.
+$$
+On the open Bloch ball, $g(x)=|u_x|^2h(|x|)/2$. On its boundary this integral assigns $g(x)=+\infty$ to a pure coherent state ($|u_x|>0$), and $g(\pm e_z)=0$ to a pure diagonal state. The pole values use the defining integral. Let
+$$
+ \mathcal B_g(a,b)=g(a)-g(b)-\nabla g(b)\cdot(a-b).
+$$
+Then, in the extended sense,
+$$
+ \lim_{m\uparrow1}\frac{\Delta}{s}=\mathcal B_g(a,b).      \tag{1081.3}
+$$
+For faithful $A$, or pure diagonal $A$, this number is finite. Except when $A=B$ or both $A,B$ are diagonal, it is strictly positive, and in these finite cases
+$$
+ \lim_{m\uparrow1}\frac{E(A,B,m)^2}{\Delta}
+       =\frac{\|H\|_1^2}{\mathcal B_g(a,b)}.              \tag{1081.4}
+$$
+For pure coherent $A$, $\Delta/s\to+\infty$ and $E(A,B,m)^2/\Delta\to0$. In the excluded zero-loss cases every actual residual vanishes identically.
+
+*Proof.* At fixed faithful $B$, $Q^{-1/2}=B^{-1/2}+O_B(1-m)$ and $P=A+O_A(1-m)$. Consequently, uniformly on $|z|=1$,
+$$
+ K_z:=\sqrt B V_z^*Q^{-1/2}
+     =I+(\bar z-1)L+O_B(1-m),\qquad T_z=K_zPK_z^*.
+$$
+Writing $z=x+\mathrm i y$, expansion gives
+$$
+ T_z-A=yH+(x-1)(LA+AL^*)+|1-z|^2LAL^*+O_{A,B}(1-m).
+$$
+Since $\mathbb E(1-x)=1-m$ and $\mathbb E|1-z|^2=2(1-m)$, the last three terms have expected trace norm $O_{A,B}(1-m)$. The reverse triangle inequality proves the first assertion. Moreover
+$$
+ \mathbb E|y|\le\sqrt{\mathbb Ey^2}\le\sqrt{1-(\mathbb Ex)^2}=\sqrt s,
+$$
+with equality for the fair phases above. This proves (1081.2), including uniformity over the number and positions of phases.
+
+For the loss use the actual Bregman representation of Theorem 1078.1 and the monotonicity established in Theorem 1080.1. Explicitly, with $d=a-b$,
+$$
+ k_x(t,v)=1-t^2(z_x^2+v|u_x|^2),\qquad
+ d_v=(\sqrt v\,d_u,d_z),
+$$
+$$
+ H_t(v)=\frac{|u_a-(k_a/k_b)u_b|^2}{k_a}
+              +\frac{t^2|u_b|^2|d_v|^2}{k_b^2},\qquad
+ G(v)=\frac12\int_0^1H_t(v)\,dt,\qquad
+ \Delta=\int_{m^2}^1G(v)\,dv.                           \tag{1081.5}
+$$
+For $t<1$, $H_t(v)$ is nonnegative and nondecreasing in $v$: it is the Bregman remainder of $g_{t,v}(x)=|u_x|^2/k_x(t,v)$, and $\partial_vg_{t,v}=t^2g_{t,v}^2$ is convex, since $g_{t,v}$ is nonnegative and convex. Monotone convergence applied to $H_t(v)$ therefore identifies $G(1-)$ with $\mathcal B_g(a,b)$, allowing infinity. The reference terms and their derivatives are integrable because $k_b\ge1-|b|^2>0$. Averaging $G$ over $[m^2,1]$ proves (1081.3).
+
+For pure coherent $a$, $k_a(t,1)=1-t^2$ and the numerator in the first square tends to $|u_a|^2>0$ at $t=1$, so its integral diverges. For pure diagonal $a$, that square instead equals $k_a|u_b|^2/k_b^2$ for $t<1$, and both terms are integrable. The same two squares at $v=1$ show strict positivity unless $a=b$ or $u_a=u_b=0$. Combining with (1081.2) proves the ratio assertions. If $A=B$, $N_m=I$ and $T_z=A$; if both states are diagonal, direct substitution also gives $T_z=A$. The physical residuals vanish by (1081.1). $\square$
+
+**Proposition 1081.2 (Exact Bloch norm with its trace retained).** Put
+$$
+ \gamma=\sqrt{1-|b|^2}>0,\qquad
+ R=\frac{e_z}{\gamma}-\frac{b_zb}{\gamma(1+\gamma)},\qquad
+ S=\frac{b\times e_z}{\gamma},\qquad d=a-b.
+$$
+Then
+$$
+ \sqrt B ZB^{-1/2}=R\cdot\boldsymbol\sigma+\mathrm iS\cdot\boldsymbol\sigma,
+ \qquad R\times b+S=0,
+$$
+$$
+ H=\frac{-(a\cdot S)I-[R\times(a-b)]\cdot\boldsymbol\sigma}{2},\qquad
+ \operatorname{Tr}H=-a\cdot S,\qquad
+ \boxed{\ \|H\|_1=|R\times(a-b)|\ }.                   \tag{1081.6}
+$$
+Equivalently, for $M=B^{-1/2}AB^{-1/2}$,
+$$
+ \|H\|_1^2=(\operatorname{Tr}H)^2+4\det(B)|M_{01}|^2. \tag{1081.7}
+$$
+In particular the first term in (1081.7) cannot in general be discarded.
+
+*Proof.* The qubit square root is proportional to $I+b\cdot\boldsymbol\sigma/(1+\gamma)$. Pauli multiplication gives the displayed similarity and then (1081.6)'s matrix formula, using $D_0=(I-Z)/2$. Also
+$$
+ H=\sqrt B\,\mathrm i[M,D_0]\sqrt B,\qquad
+ \det H=-\det(B)|M_{01}|^2\le0.
+$$
+For Hermitian $H=(h_0I+h\cdot\boldsymbol\sigma)/2$, its norm is $\max\{|h_0|,|h|\}$. The determinant inequality gives $|h|\ge|h_0|$, proving both norm formulas. The sandwich need not be traceless: for $B=(I+rX)/2$, $A=(I+yY)/2$, $0<r<1$, $|y|\le1$, its trace is $ry/\sqrt{1-r^2}$. This also fixes the cross-product sign in (1081.6). $\square$
+
+**Theorem 1081.3 (Sharp diagonal-source tangent constant four).** If $A$ is diagonal and $B$ is not, let $r=|b|$, $\gamma=\sqrt{1-r^2}$ and $q=b_za_z$. Then
+$$
+ \|H\|_1^2=\frac{|u_b|^2}{\gamma^2}
+                  \left(1-\frac q{1+\gamma}\right)^2,\qquad
+ \mathcal B_g(a,b)=\frac{|u_b|^2}{2r^2}
+        \left[h(r)q+\frac{r^2-q}{\gamma^2}\right],
+$$
+$$
+ \lim_{m\uparrow1}\frac{E(A,B,m)^2}{\Delta}
+ =\frac{2r^2[1-q/(1+\gamma)]^2}
+             {r^2-q+\gamma^2h(r)q}\le4.                \tag{1081.8}
+$$
+The supremum over these fixed-pair tangent limits is exactly four, including pure diagonal sources. If $B$ is diagonal too, the experiment is exactly recoverable instead.
+
+*Proof.* Since $u_a=0$, differentiation of $g$ and (1081.6) give the two formulas; one may use $h'(r)=[\gamma^{-2}-h(r)]/r$. Here $|q|\le r<1$ and
+$$
+ 1\le h(r)\le\gamma^{-1}.
+$$
+The upper bound follows by setting $r=\tanh t$: $\operatorname{atanh}r\le r/\gamma$ is $t\le\sinh t$.
+If $q\le0$, the denominator in (1081.8) is at least
+$$
+ r^2+|q|(1-\gamma)=r^2\left(1+\frac{|q|}{1+\gamma}\right),
+$$
+so the quotient is at most $2[1+|q|/(1+\gamma)]\le4$. If $q\ge0$, its denominator is at least $r^2(1-q)$. On $0\le q\le r$,
+$$
+ \left(1-\frac q{1+\gamma}\right)^2\le2(1-q):
+$$
+the difference of the two sides is convex, is $-1$ at $q=0$, and at $q=r$ equals $-2\gamma(1-r)/(1+\gamma)\le0$. Thus the quotient is again at most four.
+
+For sharpness take $a=e_z$ and
+$$
+ b_r=(r\sin(1-r),0,-r\cos(1-r)),\qquad 0<r<1.
+$$
+Every $B_r$ is faithful and non-diagonal. First take $m\uparrow1$ at each fixed $r$, using the fair phases and diagonal flags. Then take $r\uparrow1$. In (1081.8), $q\to-1$, $\gamma\to0$ and $\gamma^2h(r)\to0$, giving four. This is a sharp tangent statement in this order of limits, not a finite-$m$ theorem for all diagonal-source/reference pairs. $\square$
+
+**Theorem 1081.4 (Exact finite equatorial-reference optimum and sharp constant two).** Let
+$$
+ A=I/2,\qquad B=(I+rX)/2,\qquad 0<r<1,\quad 0\le m<1,\qquad
+ \gamma^2=1-r^2,\quad \eta^2=1-m^2r^2=\gamma^2+r^2s.
+$$
+For $z=x+\mathrm i y$ the actual conditional return, its residual trace and its full trace norm are
+$$
+ T_z=\frac{(1-mr^2x)I+r(1-mx)X+mr\gamma yY}{2\eta^2},\qquad
+ \operatorname{Tr}(A-T_z)=\frac{mr^2(x-m)}{\eta^2},
+$$
+$$
+ f(x):=\|A-T_z\|_1
+      =\frac r{\eta^2}\sqrt{(1-mx)^2+m^2\gamma^2(1-x^2)}.           \tag{1081.9}
+$$
+Over all phase laws of mean $m$, and hence over all corresponding controlled physical models,
+$$
+ E(A,B,m)=f(m)=\frac{r\sqrt s}{\eta},\qquad
+ \Delta=\frac12\log\frac{\eta^2}{\gamma^2},\qquad
+ \frac{E(A,B,m)^2}{\Delta}
+       =\frac{2(1-\gamma^2/\eta^2)}{\log(\eta^2/\gamma^2)}\le2.    \tag{1081.10}
+$$
+The fair phases $m\pm\mathrm i\sqrt s$ with diagonal environment density attain this optimum as faithful four-dimensional physical states. For $0<m<1$ this phase law is the unique optimizer (up to splitting identical phases). The constant two is sharp as $m\uparrow1$ at any fixed $r>0$; the reference remains faithful and non-diagonal throughout.
+
+*Proof.* Here $P=I/2$, $Q=(I+mrX)/2$, so $N_m=(I-mrX)/\eta^2$. The sign follows from $V_z^*XV_z=xX-yY$. The congruences
+$$
+ \sqrt B X\sqrt B=(X+rI)/2,\qquad
+ \sqrt B Y\sqrt B=\gamma Y/2
+$$
+give the return and trace formulas. In the convention $A-T_z=(t_zI+v_z\cdot\boldsymbol\sigma)/2$, its squared vector length exceeds its squared trace by
+$$
+ |v_z|^2-t_z^2
+ =\frac{r^2}{\eta^4}\left[(1-mx)^2+m^2\gamma^2(1-x^2)
+                              -m^2r^2(x-m)^2\right]\ge0.
+$$
+Indeed $(1-mx)^2-m^2(x-m)^2=s(1+m^2-2mx)\ge0$, and $r^2\le1$. Thus the vector length, with the trace checked rather than suppressed, is the full norm in (1081.9).
+
+The quadratic under the square root has coefficients
+$$
+ a=m^2r^2,\quad b=-2m,\quad c=1+m^2\gamma^2,\qquad
+ 4ac-b^2=-4m^2\gamma^2\eta^2\le0.
+$$
+It is positive on $[-1,1]$, and its square root is concave, strictly so if $m>0$. Jensen gives $e_C\le f(\mathbb Ex)=f(m)$. Equality for $m>0$ forces $x=m$ almost surely, and $\mathbb Ey=0$ forces equal weights on the two stated phases. At $m=0$, $f$ is constant, so every zero-mean law is optimal. Diagonal flags give $e=e_C$; for arbitrary coherent $\tau$, (1081.1) gives the same upper bound. Because $A=I/2$,
+$$
+ \Delta=-\tfrac12\log\det B+\tfrac12\log\det Q
+       =\tfrac12\log(\eta^2/\gamma^2),
+$$
+the true relative-entropy difference. For $u=\eta^2/\gamma^2>1$, $1-u^{-1}\le\log u$ proves (1081.10), with ratio tending to two as $u\downarrow1$. In the coherent realization both actual environmental marginals are $(\tau+U\tau U^*)/2$, since $A,B$ have equal diagonal $1/2$; for the diagonal realization this is precisely $\tau$. No reference or marginal has been replaced. $\square$
+
+**Proposition 1081.5 (Unbounded conditional mean square at the same actual states).** In the same equatorial slice take instead
+$$
+ z_+=1,\quad z_-=-1,\qquad
+ w_+=\frac{1+m}{2},\quad w_-=\frac{1-m}{2},\qquad
+ U=\operatorname{diag}(1,-1),\quad \tau=\operatorname{diag}(w_+,w_-).
+$$
+Both weights are positive for $m<1$, their phase mean is exactly $m$, and the actual faithful physical states and return, written in the two environmental flags, are
+$$
+ \rho=w_+A\oplus w_-A,\qquad
+ \sigma=w_+B\oplus w_-ZBZ,\qquad
+ Y_{\rm P}=w_+T_+\oplus w_-ZT_-Z,
+$$
+$$
+ T_\pm=\frac{(1\mp mr^2)I+r(1\mp m)X}{2\eta^2},\qquad
+ \operatorname{Tr}T_\pm=\frac{1\mp mr^2}{\eta^2},\qquad
+ w_+\operatorname{Tr}T_++w_-\operatorname{Tr}T_-=1.          \tag{1081.11}
+$$
+Thus both physical return flags are retained, including their nontrivial masses. Their weighted residual traces are respectively $mr^2s/(2\eta^2)$ and $-mr^2s/(2\eta^2)$; they cancel globally. Without renormalizing either conditional matrix, let
+$$
+ M_2=\mathbb E\|A-T_z\|_1^2.
+$$
+At these very states,
+$$
+ \|A-T_\pm\|_1=\frac{r(1\mp m)}{\eta^2},\qquad
+ e=e_C=\frac{rs}{\eta^2},\qquad
+ M_2=\frac{r^2s}{\eta^4},\qquad
+ \Delta=\frac12\log\frac{\eta^2}{\gamma^2},               \tag{1081.12}
+$$
+and, for each fixed $0<r<1$,
+$$
+ \lim_{m\uparrow1}\frac{M_2}{\Delta}=\frac2{1-r^2},\qquad
+ \lim_{m\uparrow1}\frac{e^2}{\Delta}=0.                  \tag{1081.13}
+$$
+Consequently there is no finite constant $K$ such that $M_2\le K\Delta$ uniformly even on this faithful four-dimensional slice, although its actual squared residual satisfies the sharp bound $e^2\le2\Delta$ of Theorem 1081.4.
+
+*Proof.* Substitute $x=\pm1$ into (1081.9) and average with both stated weights. The first moment gives $rs/\eta^2$, and the second gives $r^2s/\eta^4$. All formulas refer to the same two states, their actual return and their actual loss. Since $\eta^2=\gamma^2+r^2s$,
+$$
+ \Delta=\frac{r^2s}{2\gamma^2}+O_r(s^2),
+$$
+which proves (1081.13). First taking $m\uparrow1$ at fixed faithful $B$, then $r\uparrow1$, makes the second-moment ratio arbitrarily large.
+
+There is also an exact finite rational witness above ten. Take $r=9/10$ and $m=999/1000$. Then
+$$
+ \gamma^2=\frac{19}{100},\quad s=\frac{1999}{1000000},\quad
+ \eta^2=\frac{19161919}{100000000}.
+$$
+Using $\log(1+x)\le x$ in the true loss gives
+$$
+ \frac{M_2}{\Delta}\ge\frac{2\gamma^2}{\eta^4}
+ =\frac{3800000000000000}{367179139762561}>10,
+$$
+where the numerator minus ten times the denominator is exactly $128208602374390>0$. The physical matrices $\rho,\sigma$ in (1081.11) have rational entries and are faithful; their return is exactly the normalized joint matrix displayed there. This is a finite obstruction, with no singular-state substitution or limiting definition of entropy. $\square$
+
+The unbounded conditional second moment rules out a uniform loss estimate through Jensen's inequality. The general controlled coefficient at nonzero mean and the unrestricted compression problem remain open.
+
+## 追加锚（本行以下为增补区）

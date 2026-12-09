@@ -1,0 +1,35 @@
+**Theorem 1081.3 (Sharp diagonal-source tangent constant four).** If $A$ is diagonal and $B$ is not, let $r=|b|$, $\gamma=\sqrt{1-r^2}$ and $q=b_za_z$. Then
+$$
+ \|H\|_1^2=\frac{|u_b|^2}{\gamma^2}
+                  \left(1-\frac q{1+\gamma}\right)^2,\qquad
+ \mathcal B_g(a,b)=\frac{|u_b|^2}{2r^2}
+        \left[h(r)q+\frac{r^2-q}{\gamma^2}\right],
+$$
+$$
+ \lim_{m\uparrow1}\frac{E(A,B,m)^2}{\Delta}
+ =\frac{2r^2[1-q/(1+\gamma)]^2}
+             {r^2-q+\gamma^2h(r)q}\le4.                \tag{1081.8}
+$$
+The supremum over these fixed-pair tangent limits is exactly four, including pure diagonal sources. If $B$ is diagonal too, the experiment is exactly recoverable instead.
+
+*Proof.* Since $u_a=0$, differentiation of $g$ and (1081.6) give the two formulas; one may use $h'(r)=[\gamma^{-2}-h(r)]/r$. Here $|q|\le r<1$ and
+$$
+ 1\le h(r)\le\gamma^{-1}.
+$$
+The upper bound follows by setting $r=\tanh t$: $\operatorname{atanh}r\le r/\gamma$ is $t\le\sinh t$.
+If $q\le0$, the denominator in (1081.8) is at least
+$$
+ r^2+|q|(1-\gamma)=r^2\left(1+\frac{|q|}{1+\gamma}\right),
+$$
+so the quotient is at most $2[1+|q|/(1+\gamma)]\le4$. If $q\ge0$, its denominator is at least $r^2(1-q)$. On $0\le q\le r$,
+$$
+ \left(1-\frac q{1+\gamma}\right)^2\le2(1-q):
+$$
+the difference of the two sides is convex, is $-1$ at $q=0$, and at $q=r$ equals $-2\gamma(1-r)/(1+\gamma)\le0$. Thus the quotient is again at most four.
+
+For sharpness take $a=e_z$ and
+$$
+ b_r=(r\sin(1-r),0,-r\cos(1-r)),\qquad 0<r<1.
+$$
+Every $B_r$ is faithful and non-diagonal. First take $m\uparrow1$ at each fixed $r$, using the fair phases and diagonal flags. Then take $r\uparrow1$. In (1081.8), $q\to-1$, $\gamma\to0$ and $\gamma^2h(r)\to0$, giving four. This is a sharp tangent statement in this order of limits, not a finite-$m$ theorem for all diagonal-source/reference pairs. $\square$
+

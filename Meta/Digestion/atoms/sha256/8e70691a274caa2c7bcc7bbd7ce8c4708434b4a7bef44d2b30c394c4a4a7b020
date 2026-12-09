@@ -1,0 +1,30 @@
+## 1081. Near-unitary tangent geometry, a sharp equatorial slice and the conditional second-moment obstruction
+
+Continue §§1076–1080 of ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md at Theory source pin 74def0e1d0cbdaa89f515a484df796aa7381cf80. All logarithms are natural and all trace norms are unhalved. Use the standard Pauli matrices, in particular $Y=\left(\begin{smallmatrix}0&-\mathrm i\\\mathrm i&0\end{smallmatrix}\right)$ and $Z=\operatorname{diag}(1,-1)$.
+
+Fix qubit densities $A\ge0$, $B>0$. For a finite phase law $\pi=\sum_jw_j\delta_{z_j}$ with $w_j>0$, $|z_j|=1$ and $\mathbb Ez=m\in[0,1)$, put
+$$
+ s=1-m^2,\qquad V_z=\operatorname{diag}(1,z),\qquad
+ P=\Phi_m(A),\quad Q=\Phi_m(B)>0,\quad N_m=Q^{-1/2}PQ^{-1/2},\qquad
+ T_z=\sqrt B\,V_z^*N_mV_z\sqrt B.
+$$
+Here $\Phi_m$ preserves diagonal entries and multiplies off-diagonal entries by $m$. For any physical realization $U=\sum_jz_j\Pi_j$, $w_j=\operatorname{Tr}(\tau\Pi_j)$, $W=\operatorname{diag}(I,U)$, the actual states and ordinary-Petz return are
+$$
+ \rho=W(A\otimes\tau)W^*,\qquad \sigma=W(B\otimes\tau)W^*,\qquad
+ Y_{\rm P}=\sqrt\sigma(N_m\otimes I)\sqrt\sigma.
+$$
+Spectral measurement of the environment gives the actual flag blocks
+$$
+ \rho_{C,j}=w_jV_{z_j}AV_{z_j}^*,\qquad
+ \sigma_{C,j}=w_jV_{z_j}BV_{z_j}^*,\qquad
+ Y_{C,j}=w_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+By Theorem 1076.1,
+$$
+ e:=\|\rho-Y_{\rm P}\|_1\le e_C:=\mathbb E\|A-T_z\|_1,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)
+       =D(A\Vert B)-D(P\Vert Q).
+                                                        \tag{1081.1}
+$$
+These identities hold for coherent or singular $\tau$. The return is normalized globally: $\operatorname{Tr}Y_{\rm P}=\operatorname{Tr}Y_C=\mathbb E\operatorname{Tr}T_z=1$. Individual $T_z$ need not be normalized. If $U=\operatorname{diag}(z_j)$ and $\tau=\operatorname{diag}(w_j)$, these flag blocks are already the original physical states and return, so $e=e_C$. Write $E(A,B,m)=\max_\pi e_C$, as in Theorem 1077.1; it is also the maximum original physical residual over this controlled family at fixed $A,B,m$.
+
