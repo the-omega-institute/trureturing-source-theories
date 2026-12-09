@@ -1,0 +1,46 @@
+**Proposition 464.2 (Independent invariants beyond the previous tube).**
+The two squared compression gaps of $R^2$ and the root determinant
+give three locally independent density invariants of the family.
+Its trace-51 roots have operator-norm distance greater than
+$1/200$ from the trace-51 rescalings of the complete §463 orbit.
+
+*Proof.* The gaps are $4(u_A^2+d^2 A_c)$ and
+$4(u_B^2+d^2 B_c)$. Together with the determinant above,
+their rational Jacobian is nonzero at
+$(x,y,c)=(1/2,11/20,3/5)$, as evaluated by the replay.
+Here $c$ has nonzero derivative in the phase variable.
+The root has trace $51$, so it is recovered from the
+density as $51\rho^{1/3}/\operatorname{Tr}\rho^{1/3}$ in the
+chosen block coordinates.
+
+The two crossed off-diagonal amplitudes are the norms of the
+two compressions of the cold off-diagonal block to opposite
+low and high eigenprojections of the diagonal blocks.
+In the older trace-51 roots the amplitudes have ratio two,
+and their cold off-diagonal block norm is below four.
+In this family $2y-x\ge1/5$. If the root distance were at
+most $\delta\le1/200$, the norm differences of corresponding
+low or high projections would be less than $2\delta$ on the
+first block and $\delta/7$ on the second, by the gaps $a,b$.
+For instance projection of the perturbed low eigenvector
+onto the original high eigenspace bounds its magnitude by
+$\delta/(\mathrm{gap}-\delta)$. The difference of the crossed
+amplitudes is then at most
+$[1+4(2+1/7)]\delta<10\delta$ in each compression. This would
+imply $|x-2y|\le30\delta\le3/20$, a contradiction.
+Rescaling the full root tube of §463 to trace $51$ moves each root
+by less than $4\cdot10^{-6}$ from its trace-normalized center,
+using the trace and operator norm bounds of §463. Thus the two
+density families are disjoint from that closed tube.
+
+The replay checks that the point
+$(x,y,e^{i\phi})=(1/2,11/20,(3+4i)/5)$ lies in the original
+full-rank central window, with its actual cold marginal and
+literal signed warm jump. It certifies
+$0.000471204747<g<0.000471204748$ and
+$0.000800133613<\Delta<0.000800133614$. $\square$
+
+The replay uses the Gaussian-rational and interval arithmetic
+of §463 for the vertices, exact phase constants, and physical
+fixture. [Exact replay](../../wu-cubic-phase-box-464/replay.py)
+

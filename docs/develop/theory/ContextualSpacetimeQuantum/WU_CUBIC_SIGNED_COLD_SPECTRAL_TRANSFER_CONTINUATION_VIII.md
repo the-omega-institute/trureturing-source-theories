@@ -4165,3 +4165,215 @@ signed CAR generators and the joint directed-trace formula of §462.
 The new region concerns these fixed odds and the cubic exponent.
 
 ## 追加锚（本行以下为增补区）
+
+## 464. Independent crossed amplitudes and all relative phases at cubic odds $(2,16)$
+
+Use the original normalized deficit, literal CAR jumps and actual signed
+warm gain of §462, at the physical parameters of Theorem 463.1.
+[Wu, arXiv:2610.33686v1, Conjecture 3.14 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**Theorem 464.1 (Uniform phase comparison for independent crossed amplitudes).**
+Set $(a,b,d)=(184801,2548816,239400)/160801$ and take
+
+$$
+ R=R(x,y,\phi)=
+ \begin{pmatrix}
+ a&0&id&x\\
+ 0&2a&ye^{i\phi}&-2id\\
+ -id&ye^{-i\phi}&b&0\\
+ x&2id&0&2b
+ \end{pmatrix},
+ \qquad (x,y)\in[2/5,3/5]^2,\quad \phi\in\mathbb R .
+$$
+
+For arbitrary complex $U_0,U_1\in U(2)$ put
+$U=\operatorname{diag}(U_0,U_1)$ and $T=\operatorname{Tr}R^3$.
+Then $R$ is positive definite, and the physical density
+$\rho=UR^3U^*/T$ satisfies
+
+$$
+ \Delta(\rho)>
+ \frac1{100000}+\frac{5xy}{2T}(1+\cos\phi)
+      +\frac{71}{156} E_w(\rho)+\frac{85}{156}g(\rho).
+$$
+
+Equation (462.8) gives the homogeneous statement for the actual
+positive observable $D^{-1/6}URU^*D^{-1/6}$.
+
+*Proof.* The unperturbed eigenvalues at $x=y=0$ are $1,2,16,32$.
+The crossed perturbation has norm $\max(x,y)\le3/5$.
+Thus $I/3\prec R\prec33I$ and its two largest eigenvalues exceed
+$15,31$, respectively. Put $Q=\operatorname{Tr}\Pi_0 R^3$ and
+$c=\cos\phi$. The exact mass formulas
+
+$$
+ Q=9[a^3+(2a+b)d^2]+34x^2+(4a+b)y^2,\qquad
+ T=9\cdot4097+3[(a+2b)x^2+(2a+b)y^2]
+$$
+
+are independent of $c$. Write $K(A)$ for the homogeneous entropy
+from the proof of Theorem 463.1, with $A=R^3$. The joint directed
+trace maximum $J_*$ from (462.12)–(462.15) gives the lowest cold
+remainder over the complete orbit,
+
+$$
+ f_*(R)=\gamma(4096Q+T-Q-J_*)-\alpha K(R^3).
+$$
+
+The signed conditional split (462.10) transfers a bound on
+$f_*/T$ to the actual normalized deficit.
+
+We first prove $\partial_c f_*>(5/2)xy$ on $-1\le c\le1$.
+Let $r_i$ be the four root eigenvalues. The first three traces
+$\operatorname{Tr}R^j$ for $1\le j\le3$ are constant in $c$, and
+
+$$
+ \det R=1024-2ab(x^2+y^2)+x^2y^2-4d^2xyc .
+$$
+
+With $U_{\mathrm{ent}}=\operatorname{Tr}(R^3\log R^3)$,
+differentiating the characteristic roots gives
+$\partial_c U_{\mathrm{ent}}=4d^2xy\,h'[r_1,r_2,r_3,r_4]$
+for $h(r)=3r^3\log r$. Repeated nodes use the continuous divided
+difference. The integral of $r^2\log r$ for this divided
+difference gives
+
+$$
+ \partial_c U_{\mathrm{ent}}
+ =36d^2xy\int_0^\infty\frac{t^2}{\prod_i(t+r_i)}\,dt
+ <\frac{243}{64}xy .
+$$
+
+Indeed the third divided difference of $r^2/(r+t)$ comes from
+$t^2/(r+t)$ after subtracting a linear polynomial. Applying the
+integral formula for $\log r$ gives the displayed identity.
+The integrand is bounded by $1/[(t+15)(t+31)]$, whose integral
+is $\log(31/15)/16<3/64$. Use $d<3/2$.
+
+For $V_{\mathrm{ent}}=\operatorname{Tr}[(P_c R^3)\log(P_cR^3)]$,
+the off-diagonal entry of the low cold block of $R^3$ is
+$id[(17+2a)y e^{-i\phi}+2(a+34)x]$. Both diagonal entries are
+constant in $c$. The derivative of its squared modulus is
+$2d^2(17+2a)2(a+34)xy$. Its contribution to
+$\partial_cV_{\mathrm{ent}}$ is that derivative multiplied by
+$(\log p_+-\log p_-)/(p_+-p_-)\ge2/Q$, for the two block
+eigenvalues $p_\pm$. The other cold block has nonnegative
+contribution, from off-diagonal entry
+$-id[(17+2b)x+2(b+34)y e^{-i\phi}]$. Using $Q<400$,
+$a>1$, and $d>7/5$ gives
+$\partial_c V_{\mathrm{ent}}>(6517/250)xy$.
+
+For the derivative of the cold trace maximum, put
+$A_c=y^2+4x^2+4xyc$, $B_c=x^2+4y^2+4xyc$, and
+
+$$
+ u_A=\tfrac32(a^2+d^2)-(x^2-y^2)/2,\qquad
+ u_B=\tfrac32(b^2+d^2)+(x^2-y^2)/2.
+$$
+
+The $z$ components of the Bloch vectors of the two blocks of
+$R^2$ are $-u_A,-u_B$ and their squared transverse lengths are
+$d^2 A_c,d^2 B_c$. The $R$ block Bloch components are
+$a_z=-a/2,b_z=-b/2$ on the $z$ axis. In the notation of §462,
+$J_*=\mathrm{const}+2\sqrt{N+8192\sqrt{C_aC_b}}$, with
+$C_a=a_z^2d^2 A_c$ and $C_b=b_z^2d^2 B_c$. The square root is
+at least $256u_A|b_z|+16|a_z|u_B>10000$. The two squared
+transverse lengths are positive, and $1/16\le A_c/B_c\le16$.
+For the upper ratio, $16B_c-A_c$ is minimized at $c=-1$,
+where dividing by $y^2$ gives $3(2x/y-3)(2x/y-7)\ge0$.
+Exchanging the amplitudes gives the lower ratio. Thus
+
+$$
+ \begin{aligned}
+ N'&=4d^2xy(256^2 b_z^2+16^2 a_z^2)
+          <9xy[256^2\cdot64+16^2(9/25)],\\
+ (\sqrt{C_aC_b})'&=
+    2|a_zb_z|d^2xy\,\frac{A_c+B_c}{\sqrt{A_cB_c}}
+    \le 2(3/5)8(9/4)(17/4)xy .
+ \end{aligned}
+$$
+
+Dividing the combined derivative by the square-root lower
+bound gives $0\le\partial_cJ_*<(60158736/15625)xy$.
+Since $\alpha>1/4$ and
+$\partial_c(V_{\mathrm{ent}}-U_{\mathrm{ent}})>0$,
+the three estimates imply
+
+$$
+ \partial_cf_*>
+ \left[\frac{6517/250-243/64}{4}
+          -\frac9{16388}\frac{60158736}{15625}\right]xy
+ >\frac52 xy .
+$$
+
+All phase-dependent terms in this calculation depend only on
+$c$. Integrating gives
+$f_*(x,y,\phi)\ge f_*(x,y,\pi)+(5/2)xy(1+c)$.
+
+At the worst phase $\phi=\pi$, the exact replay verifies
+$f_*-T/100000>1/3$ at each of the 441 vertices of the square
+grid of step $1/100$. The replay evaluates the actual block
+entropies, four root eigenvalues via rational Sturm isolation,
+and the same joint rotation maximum at each vertex. To pass to
+the closed cells, fix any $U$ and use the curvature argument of
+§463 for the affine amplitude directions. The exact mass
+formulas give $36000<T<38000$, $9/1000<q<3/250$ for $q=Q/T$,
+and $\|\nabla K\|_{\mathrm{op}}<18$ as in §463. Each squared
+Hilbert–Schmidt direction norm is $2$. The same coefficient
+$6\cdot33[\gamma(4096+256+16)+18(253/1000)]$ per squared norm
+therefore gives upper curvature less than $2800$ in each
+direction for the difference with $T/100000$. Two successive
+chord comparisons cost at most
+$2\cdot2800/(8\cdot100^2)=7/100$. Each fixed $U$ obeys the
+vertex lower bound, so the bound transfers to the orbit
+minimum, giving $f_*(x,y,\pi)-T/100000>79/300$.
+The phase comparison and (462.10) now give the assertion.
+$\square$
+
+**Proposition 464.2 (Independent invariants beyond the previous tube).**
+The two squared compression gaps of $R^2$ and the root determinant
+give three locally independent density invariants of the family.
+Its trace-51 roots have operator-norm distance greater than
+$1/200$ from the trace-51 rescalings of the complete §463 orbit.
+
+*Proof.* The gaps are $4(u_A^2+d^2 A_c)$ and
+$4(u_B^2+d^2 B_c)$. Together with the determinant above,
+their rational Jacobian is nonzero at
+$(x,y,c)=(1/2,11/20,3/5)$, as evaluated by the replay.
+Here $c$ has nonzero derivative in the phase variable.
+The root has trace $51$, so it is recovered from the
+density as $51\rho^{1/3}/\operatorname{Tr}\rho^{1/3}$ in the
+chosen block coordinates.
+
+The two crossed off-diagonal amplitudes are the norms of the
+two compressions of the cold off-diagonal block to opposite
+low and high eigenprojections of the diagonal blocks.
+In the older trace-51 roots the amplitudes have ratio two,
+and their cold off-diagonal block norm is below four.
+In this family $2y-x\ge1/5$. If the root distance were at
+most $\delta\le1/200$, the norm differences of corresponding
+low or high projections would be less than $2\delta$ on the
+first block and $\delta/7$ on the second, by the gaps $a,b$.
+For instance projection of the perturbed low eigenvector
+onto the original high eigenspace bounds its magnitude by
+$\delta/(\mathrm{gap}-\delta)$. The difference of the crossed
+amplitudes is then at most
+$[1+4(2+1/7)]\delta<10\delta$ in each compression. This would
+imply $|x-2y|\le30\delta\le3/20$, a contradiction.
+Rescaling the full root tube of §463 to trace $51$ moves each root
+by less than $4\cdot10^{-6}$ from its trace-normalized center,
+using the trace and operator norm bounds of §463. Thus the two
+density families are disjoint from that closed tube.
+
+The replay checks that the point
+$(x,y,e^{i\phi})=(1/2,11/20,(3+4i)/5)$ lies in the original
+full-rank central window, with its actual cold marginal and
+literal signed warm jump. It certifies
+$0.000471204747<g<0.000471204748$ and
+$0.000800133613<\Delta<0.000800133614$. $\square$
+
+The replay uses the Gaussian-rational and interval arithmetic
+of §463 for the vertices, exact phase constants, and physical
+fixture. [Exact replay](../../wu-cubic-phase-box-464/replay.py)
+
+## 追加锚（本行以下为增补区）
