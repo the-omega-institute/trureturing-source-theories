@@ -4257,3 +4257,38 @@ $$
 Taylor's theorem for $y\mapsto y\,g'(m^b y)$ on $[0,U^k]$ and (1016.2) give $-F_k'(t_0)=m^k(g'(m^N)+O(h))$. As $m^b=1-o(1)$ and $bh^2=o(hH)$, division by $R_N^*(1/2)=g(m^N)+O(hm^N)$ proves the lower bound in (1016.1). The physical realization follows from §1014 by conditioning on the flag including its sign. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1017. The exact coefficient for priors approaching one half
+
+**Theorem 1017.1 (Shrinking prior imbalance).** In the experiment of Theorem 1016.1, let $\beta=2\pi-1$ tend to zero with $h$, put $q_0=1-\beta^2$ and let $L=\log(1/(\beta^2+h))$. For every $\tau>0$, uniformly in $Nh\ge\tau$ as $(h,\beta)\to(0,0)$,
+$$
+ \frac{R_N^{\mathrm{bit}}(\pi)}{R_N^*(\pi)}-1
+ =\frac{v}{4\mu}\frac{q_0m^N g'(q_0m^N)}{g(q_0m^N)}hL+o(hL).
+\tag{1017.1}
+$$
+The assertion holds on the same faithful central ordinary-Petz realization.
+
+*Proof.* By symmetry we may take $\beta\ge0$. At each step use the conditional Helstrom measurement and first pool its sign over the old state and flag. If the old posterior magnitudes are $z=\sqrt{1-q_n}$, write $D_i=\sqrt{1-q_nX_i}$, $B=\mathbb E D_i$, and $A=\mathbb E(1/D_i)$. The old posterior mean is $\beta$. Conditional on an old bias $x$ and flag $i$, the probability of the positive output is $(1+x/D_i)/2$ and its joint first moment with the hypothesis sign is $(x+D_i)/2$. Thus the two pooled signs have probabilities $(1\pm\beta A)/2$ and posterior biases $(\beta\pm B)/(1\pm\beta A)$. This applies initially with the single bias $\beta$.
+
+By $BA\ge1$ the positive bias $u=(\beta+B)/(1+\beta A)$ is the smaller magnitude. We have $u\ge\min_i D_i\ge\beta$ since $B\ge\min_i D_i$ and $A\min_i D_i\le1$. In fact $u>\beta$ for $h>0$ and $\beta<1$. Move a suitable random fraction of the positive outputs to the negative bin. The positive bias remains $u$ and the negative bias increases continuously from $(\beta-B)/(1-\beta A)$ toward $\beta$, so the fraction can be chosen to make the latter $-u$. Retain the resulting bin as the memory. The exact update is
+$$
+ q_{n+1}=mq_n+\operatorname{Var}(D_i)+(B+u)\frac{\beta(BA-1)}{1+\beta A}.
+\tag{1017.2}
+$$
+Here $q_{n+1}\le U q_n$. With independent flags $i,j$,
+$$
+ BA-1=\tfrac12\mathbb E\frac{(D_i-D_j)^2}{D_iD_j}
+ \le\frac{C h^2 q_n^2}{(1-q_nU)^2},
+ \qquad B+u\le C\sqrt{1-q_nU}.
+$$
+The latter bound follows from the fixed ratio of the largest and smallest $c_i$. The extra term in (1017.2), divided by $mq_n$, is therefore at most $C\beta h^2 q_0 U^n/(1-q_0U^{n+1})^{3/2}$. Up to $n=\lfloor1/h\rfloor$ the denominator before raising to the power $3/2$ is bounded below by a constant times $\beta^2+h(n+1)$. Integral comparison bounds the sum there by $C h\beta/\sqrt{\beta^2+h}$, and the geometric tail is $O(\beta h)$. Thus the extra term contributes $O(h)=o(hL)$.
+
+Put $H=\log(1/h)$, $a=\max(\lceil H^4\rceil,\lceil\beta^2L/h\rceil)$, and $b=\lfloor1/(hL)\rfloor$. The sum of $1/n$ over $a\le n<b$ is $L+o(L)$. Indeed, when $a=\lceil H^4\rceil$ we have $L=H+O(\log H)$. In the other case $\beta^2/h\to\infty$ and $\log(1/(ha))=L-\log L+o(1)$. In both cases $b/a\to\infty$. Equation (1016.3), with upper bound $C h^2 q_0 U^n/(1-q_0U^{n+1})$, gives total variance contribution $O(hL)$ to the normalized recursion. Its part for $n<a$ is $O(h\log H)$ in the first cutoff case and $O(h\log L)$ in the second, by summing the reciprocal of $\beta^2+h(n+1)$. The part for $n\ge b$ is $O(h\log L)$ by harmonic and geometric comparisons. On $a\le n<b$, $q_n=q_0m^n(1+O(hL))$ and $1-q_nX_i=(1+o(1))\mu nh$ uniformly since $\beta^2/(nh)\le1/L$ and $n\ge H^4$. The variance contribution is $(1+o(1))h v/(4\mu n)$ there. Summing the logarithmic recursion gives $\log(q_N/(q_0m^N))=hLv/(4\mu)+o(hL)$. As in §1016, Taylor's theorem on $[0,U^N]$ gives $R_N^*(\pi)=g(q_0m^N)+O(hm^N)$ and converts the protocol's parameter to the upper bound in (1017.1).
+
+For the converse use (1015.5) and (1015.7) to obtain (1016.4) with $L$ in place of $H$ for any protocol with relative regret $O(hL)$. Now let $V_n=\operatorname{Var}(z_n)=q_0(1-m^n)-A_n$. Let $s_n$ denote the sum of the two uncentered posterior biases. Then $\operatorname{Var}(z_n^2)=s_n^2 V_n$ and $D_n^2=4V_n+(s_n-2\beta)^2$. The proof of (1016.5) using $B_n^2=1-q_0Y_n$ is unchanged. Thus $s_n^2\le C(L/n+h)$ on $a\le n\le J$ and $s_J=O(\sqrt{hL})$. We may still use the compact interval $[-1/2,1/2]$ for $x,y$ by taking $\lambda$ small, since $\beta\to0$.
+
+In the proof of (1016.9) multiply (1016.8) by $x-\beta$ and use $\mathbb E[e\mid y]=0$ to subtract $y-\beta$ in the covariance. The resulting bound (1016.9) holds with the centered variance $V_n$. Since $\beta^2\le nh/L$ for $n\ge a$, we again have $D_n+D_{n+1}\le C(\sqrt{nh}+|K_n|+|K_{n+1}|)$. The backward recurrence and (1016.10) now give $\sup |K_n|=O(\sqrt{hLH})$. In detail the sum of the $\epsilon_n$ is $O(L/a+\sqrt{L/a})$ and the weighted sum is $O(\sqrt{hLH})$, using $\sum_{n=a}^{J-1}1/n=O(H)$. By (1016.6) and the lower bound on $a$, $(s_n-2\beta)^2=o(nh)$. Hence (1016.11) holds on the new harmonic range. The sharp covariance (1016.12) gives the same bound $(1-o(1))h v/(4\mu n)$, using the split at $L_n=h/H$. Equation (1015.7) yields $A_b\ge(1-o(1))hLv/(4\mu)$.
+
+Use the same suffix Jensen argument with $t_0=1-q_0m^b$. The derivative is $-F'_k(t_0)=m^k(g'(q_0m^N)+O(h))$ and the prefix Taylor error divided by $m^k$ is $O(bh^2)=O(h/L)$. Since $m^b\to1$ and $q_0\to1$, this gives the lower bound in (1017.1). The proof conditions on the actual visible flag and so applies to the realization in §1014. $\square$
+
+## 追加锚（本行以下为增补区）
