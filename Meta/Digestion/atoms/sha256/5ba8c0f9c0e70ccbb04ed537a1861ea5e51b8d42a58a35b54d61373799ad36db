@@ -1,0 +1,20 @@
+**Proposition 23.3 (Exact-data inverse risk).** Give the observer $\varepsilon$, the calibrated family and its preparation rule, and the entire boundary experiment of Proposition 23.1. Allow arbitrary private randomization, causal choices, repetitions and stopping, with no interior measurements. For absolute loss let
+
+$$
+R_\varepsilon=\inf_{\widehat d}\sup_\theta
+\mathbb E_\theta|\widehat d-d_\varepsilon(\theta)|.
+$$
+
+Then, writing $m_\varepsilon=\inf_\theta d_\varepsilon(\theta)$ and $M_\varepsilon=\sup_\theta d_\varepsilon(\theta)$,
+
+$$
+R_\varepsilon=\frac{M_\varepsilon-m_\varepsilon}{2},\qquad
+\frac{R_\varepsilon}{\sqrt{\varepsilon\log(1/\varepsilon)}}
+\longrightarrow\sqrt{\frac\pi5}\left[(25/21)^{1/4}-1\right]>0.
+\tag{23.11}
+$$
+
+**Proof.** All observations, and hence the distribution of every estimate produced from them, are independent of $\theta$. For any two fixed labels, the triangle inequality gives worst expected error at least half their target gap; taking infimum and supremum gives the lower bound in the first identity. The deterministic midpoint gives equality. Labels may be fixed before the private seed is drawn. The same argument applies under any common conditional noise law for the allowed boundary experiments, since the entire adaptive transcript law is common.
+
+The bound $0\le t(\theta)\le2/5$ is attained at $\theta_A,\theta_B$, so the coefficient range is exactly $[D_A,D_B]$. Uniform convergence in (23.4) gives $m_\varepsilon/\sqrt{\varepsilon L}\to D_A$ and $M_\varepsilon/\sqrt{\varepsilon L}\to D_B$. The explicit estimate $\sqrt{\varepsilon L}(D_A+D_B)/2$ attains the leading constant without knowledge of finite-$\varepsilon$ extrema. For estimating $D$ itself the exact minimax absolute risk is $(D_B-D_A)/2$; for the squared physical distance the leading absolute risk is $(D_B^2-D_A^2)\varepsilon L/2$. In particular $d_\varepsilon(\theta_B)/d_\varepsilon(\theta_A)\to(25/21)^{1/4}>1$. No boundary-data modulus tending to zero can recover $D$ on this class, even from complete exact data.
+

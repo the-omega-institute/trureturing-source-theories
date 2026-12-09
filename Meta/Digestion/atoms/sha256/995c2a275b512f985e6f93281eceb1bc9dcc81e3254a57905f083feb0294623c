@@ -1,0 +1,27 @@
+**Proposition 23.1 (Complete graph boundary-data collision).** With zero initial temperature, the full two-input, two-output boundary response at $a,b$ is independent of $\theta$, at every $\varepsilon$ and every positive Laplace frequency, and so is the entire boundary heat impulse matrix at all positive ages. The static response is also common.
+
+**Proof.** If $C_\theta$ has rows $(a_h)_h,(b_h)_h$, then
+
+$$
+\sum_hx_h^2=\frac{24}{25},\qquad
+C_\theta C_\theta^\top=G=\frac1{25}
+\begin{pmatrix}99&51\\51&99\end{pmatrix},\qquad
+K_\theta=\begin{pmatrix}3I_2&-C_\theta\\-C_\theta^\top&2I_3\end{pmatrix}.
+$$
+
+Eliminating the hub block of $K_\theta+sM_\varepsilon$ gives the Dirichlet-to-Neumann matrix
+
+$$
+S_\varepsilon(s)=(3+s)I_2-\frac{G}{2+\varepsilon s},\qquad
+S_\varepsilon(0)=\frac{51}{50}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\tag{23.3}
+$$
+
+For $s>0$ the full pencil and its Schur complement are positive definite. If $J_B$ is boundary inclusion, the boundary current-to-temperature transfer of $M_\varepsilon\dot u+K_\theta u=J_BI$ is
+
+$$
+J_B^\top(K_\theta+sM_\varepsilon)^{-1}J_B=S_\varepsilon(s)^{-1}.
+$$
+
+Spectral calculus and uniqueness of the Laplace transform give equality of the full heat matrices at every positive age. Equivalently all sufficiently regular boundary current histories give the same boundary temperatures, and all compatible clamped boundary temperature histories give the same currents. These are zero-initial-state experiments; arbitrary independent hidden initial sources and interior sensors are not supplied. The collision is of complete self and cross data, not merely DC or a finite menu. All six conductances realizing it are positive.
+

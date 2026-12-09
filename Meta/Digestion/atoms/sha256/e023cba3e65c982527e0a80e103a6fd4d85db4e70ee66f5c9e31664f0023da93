@@ -1,0 +1,57 @@
+**Theorem 23.4 (Full degree-one boundary collision for an interval PDE).** Every model above has a passive heat realization on a common compact metric graph, with strictly positive edge conductivities and distributed capacities, no vertex point capacities, and exactly two degree-one vertices. Its complete Dirichlet-to-Neumann maps and boundary heat matrices at these two vertices are independent of $\theta$. If these PDE data are used to estimate the design-graph target $d_\varepsilon(\theta)$, the same matched minimax conclusion (23.11) holds.
+
+**Proof.** Use the interval assembly mechanism of [*Passive metric-graph diffusion*, Theorem 1.1](PASSIVE_METRIC_GRAPH_DIFFUSION.md), with
+
+$$
+D_{\rm lift}=\frac4\varepsilon,\qquad \tau=\frac\varepsilon2.
+$$
+
+Replace each design edge by a unit interval with conductivity $c_e$ and density $\rho_e=\tau c_e$. Add one unit loop at each design vertex, with conductivity and density
+
+$$
+\ell_a=\ell_b=\frac{4/\varepsilon-3}{2},\qquad
+\ell_h=1,\qquad \rho_{\rm loop,v}=\tau\ell_v.
+\tag{23.12}
+$$
+
+Every coefficient is strictly positive for $0<\varepsilon<1$. A loop can be subdivided into three length-$1/3$ intervals with the same coefficients and ordinary degree-two Kirchhoff gluing. The companion's sufficient hypothesis $D>4\Lambda$ for its spectrally capped class is not invoked at this explicit $D_{\rm lift}$; positivity and the exact response identity are verified directly below.
+
+On $\bigoplus_eL^2(\rho_e\,dx)$ take the form $\sum_e\int c_e|u_e'|^2dx$ on continuous edgewise $H^1$ functions. Interior approximation gives density; interval trace bounds give closedness. Integration by parts yields $\rho_e\partial_tu_e=c_e\partial_x^2u_e$ on actual open intervals, continuity of temperature and conductivity-weighted Kirchhoff balance at unforced vertices. Truncation decreases energy and constants have zero energy, so the unforced Neumann flow is positive, passive and conservative. There are no point-mass summands in this Hilbert space. The core total heat capacity is
+
+$$
+\tau\left(\sum_{\rm design\ edges}c_e+\sum_v\ell_v\right)
+=\frac\varepsilon2\left(6+\frac4\varepsilon\right)=2+3\varepsilon.
+$$
+
+For Laplace frequency $s>0$ put $\zeta=\sqrt{\tau s}$, $F=\zeta/\sinh\zeta$, and $h=D_{\rm lift}(\cosh\zeta-1)$. An interval with endpoint temperatures $U,V$ has temperature $[U\sinh(\zeta(1-x))+V\sinh(\zeta x)]/\sinh\zeta$ and its physical input conormal currents are
+
+$$
+c_eF\begin{pmatrix}\cosh\zeta&-1\\-1&\cosh\zeta\end{pmatrix}
+\begin{pmatrix}U\\V\end{pmatrix}.
+$$
+
+A loop contributes $2\ell_vF(\cosh\zeta-1)$ to the vertex diagonal. Since $K_{\theta,vv}+2\ell_v=D_{\rm lift}m_v$, assembly gives exactly $F[K_\theta+hM_\varepsilon]$, not an asymptotic approximation. Eliminate the hubs to obtain the two-port core admittance
+
+$$
+K_{{\rm core},\varepsilon}(s)=F S_\varepsilon(h).
+\tag{23.13}
+$$
+
+Attach to each old port $a,b$ a common unit lead of conductivity one and density one. All old vertices obey Kirchhoff balance; the two free lead tips are the only degree-one vertices. Set $A_s=\sqrt s\coth\sqrt s$ and $B_s=\sqrt s/\sinh\sqrt s$. Eliminating the old ports gives the actual tip Dirichlet-to-Neumann matrix
+
+$$
+K_{{\rm tip},\varepsilon}(s)
+=A_sI_2-B_s^2[K_{{\rm core},\varepsilon}(s)+A_sI_2]^{-1}.
+\tag{23.14}
+$$
+
+The inverted matrix and the tip admittance are positive definite for $s>0$ by the positive loaded form. Equations (23.13)–(23.14) are independent of $\theta$ at every positive frequency, with common DC limits. The leads add capacity two, so the total is $4+3\varepsilon$, independent of $\theta$.
+
+Equality of the complete heat matrices follows at these same tips. Let $\mathscr A$ be the nonnegative unforced Neumann/Kirchhoff operator and $C$ the two-tip trace. The trace inequality makes $U=C(\mathscr A+1)^{-1/2}$ bounded. The physical impulse matrix is
+
+$$
+H_{\rm tip}(t)=U(\mathscr A+1)e^{-t\mathscr A}U^\ast,\qquad t>0.
+$$
+
+Spectral calculus makes this continuous at positive times. Diagonal Tonelli and polarization give its Laplace transform $U(\mathscr A+1)(\mathscr A+s)^{-1}U^\ast$, the loaded-form Neumann-to-Dirichlet matrix $K_{{\rm tip},\varepsilon}(s)^{-1}$. Uniqueness of the transform proves equality at every positive age. Thus every compatible smooth prescribed tip-temperature history with zero initial state has the same tip currents, and every smooth tip-current history has the same tip temperatures. The proof of Proposition 23.3 now applies unchanged to these PDE observations and the same design-graph target.
+
