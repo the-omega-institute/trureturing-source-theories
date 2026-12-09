@@ -1,0 +1,48 @@
+**Proposition 1080.2 (A certified finite score and its exact phase-law optimum).** Take exactly
+$$
+ p=\frac9{10},\quad c=-\frac1{275},\quad\beta=\frac1{100},\quad\varepsilon=10^{-8},\quad m=\frac35,\qquad
+ A=\begin{pmatrix}p&c\\c&1-p\end{pmatrix},\quad
+ B=\frac1{1+\beta^2+\varepsilon^2}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix}.
+$$
+The fair two-phase law $z_\pm=(3\pm4\mathrm i)/5$ gives faithful rational four-dimensional states $\rho=J(A),\sigma=J(B)$, and their actual ordinary-Petz score obeys the strict rational enclosures
+$$
+ 0.00008084220947571032<\Delta<0.00008084220947571033,
+$$
+$$
+ 0.00040875087730069871<e^2<0.00040875087730069872,
+$$
+$$
+ 5.05615667794818417002<e^2/\Delta<5.05615667794818417003.             \tag{1080.3}
+$$
+This two-phase law maximizes $\mathbb E\|A-T_z\|_1$ over every probability law on the circle with mean $3/5$, for these fixed $A,B$.
+
+*Proof.* Faithfulness follows from $\det A=p(1-p)-c^2>0$ and $\det B=\varepsilon^2/(1+\beta^2+\varepsilon^2)^2>0$. All entries of $J(A),J(B)$ have rational real and imaginary parts. The certified evaluations below use $\Delta=D(A\Vert B)-D(P\Vert Q)$ and the finite matrices $T_z$ themselves.
+
+For an exact affine certificate in the dual of §1077, write $R_z=A-T_z=(s(z)I+r(z)\cdot\boldsymbol\sigma)/2$, with the usual Pauli matrices. Reality of $A,B,P,Q$ gives, for $x=\operatorname{Re}z$, $y=\operatorname{Im}z$,
+$$
+ s(z)=s_0+s_1x,\qquad r(z)=(r_{x0}+r_{x1}x,r_y y,r_{z0}+r_{z1}x),
+$$
+$$
+ q(x)=|r(z)|^2=q_0+q_1x+q_2x^2,\quad
+ q_0=r_{x0}^2+r_{z0}^2+r_y^2,\quad q_1=2(r_{x0}r_{x1}+r_{z0}r_{z1}),\quad q_2=r_{x1}^2+r_{z1}^2-r_y^2.
+$$
+These coefficients are exact algebraic numbers: take half-sums and half-differences of $s(1),s(-1)$ and of $r_\alpha(1),r_\alpha(-1)$ for $\alpha=x,z$, and take $r_y=r_y(\mathrm i)$. Define
+$$
+ v=\sqrt{q(m)},\qquad g_1=\frac{q_1+2mq_2}{2v},\quad g_0=v-mg_1,\qquad g(x)=g_0+g_1x.
+$$
+Directed rational evaluation certifies
+$$
+ 0.03159002619201073913<g_0<0.03159002619201073914,
+$$
+$$
+ -0.01895406312728474403<g_1<-0.01895406312728474402,
+$$
+$$
+ 0.00035923351796608595<g_1^2-q_2<0.00035923351796608596,
+$$
+and $g(\xi)>0$, $g(\xi)\pm s(\xi)>1/80$ for both $\xi=\pm1$ and both signs. Affineness extends these inequalities to $[-1,1]$. The exact polynomial identity
+$$
+ g(x)^2-q(x)=(g_1^2-q_2)(x-m)^2
+$$
+therefore proves $g(x)\ge\max\{|s(x)|,\sqrt{q(x)}\}=\|A-T_z\|_1$ on the whole circle. At $z_\pm$ equality holds with value $v$. Every law of mean $m$ consequently has residual at most $g(m)=v$, and the fair law attains it. Indeed these are the only contact phases, so the mean constraint also forces the fair weights. Theorem 1076.1 gives the same upper bound for every coherent controlled model with these $A,B,m$. $\square$
+

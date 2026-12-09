@@ -4521,3 +4521,186 @@ $$
 This is concave as a function of $v\ge0$. Indeed the second derivative of the square root of $av^2+bv+c$ has the sign of $4ac-b^2<0$, here with $a=\beta^4$, $b=2\beta^4s+4\beta^2$ and $c=\beta^4s^2$. Jensen's inequality and $\mathbb Ev=s$ give the maximum, attained at the fair phases $m\pm\mathrm i\sqrt{s}$ which make $v=s$ identically. The ratio follows from $1-d^{-2}\le\log d^2$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1080. A reference-uniform fixed-mean bound, an exact finite phase optimum and improved rotated fidelity
+
+All logarithms are natural and trace norms are unhalved. Continue the controlled-qubit setting of §§1076–1079: $A\ge0$, $B>0$ are qubit densities, $U=\sum_jz_j\Pi_j$, $\tau$ is any environment density, $w_j=\operatorname{Tr}(\tau\Pi_j)>0$, and $\mu=\mathbb Ez$. A common rotation of the phases conjugates the physical states on the retained qubit, so assume $\mu=m\in[0,1)$. Write $V_z=\operatorname{diag}(1,z)$ and
+$$
+ J(X)=\bigoplus_jw_jV_{z_j}XV_{z_j}^*,\qquad P=\Phi_m(A),\quad Q=\Phi_m(B),\qquad
+ T_z=\sqrt B\,V_z^*Q^{-1/2}PQ^{-1/2}V_z\sqrt B.
+$$
+Here $\Phi_m$ preserves diagonals and multiplies off-diagonal entries by $m$. For $W=\operatorname{diag}(I,U)$, the actual states are $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. Theorem 1076.1 gives
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(A\Vert B)-D(P\Vert Q),\qquad
+ e=\|\rho-\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt\sigma\|_1
+ \le e_C:=\mathbb E\|A-T_z\|_1.
+$$
+For diagonal $\tau$ the states are $J(A),J(B)$ and $e=e_C$. Individual $T_z$ need not have trace one.
+
+**Theorem 1080.1 (Finite bound at every fixed mean, without a reference spectral floor).** Every such model satisfies
+$$
+ e^2\le e_C^2\le6\frac{1+m}{1-m}\,\Delta.
+$$
+If $0<p=A_{00}<1$, the factor six can be replaced by $c_p=4+2/h(|2p-1|)$, where $h(r)=\operatorname{atanh}(r)/r$ and $h(0)=1$.
+
+*Proof.* Let $\mathcal N$ erase the flag, $\mathcal N(X)=\sum_jX_{jj}$, and let $\mathcal D$ be complete qubit dephasing. Both are CPTP; $J$ is a CPTP preparation with $\mathcal NJ=\Phi_m$ and $\mathcal D\Phi_m=\mathcal D$. Since $B>0$, also $Q>0$ and $D_B:=\mathcal D(B)>0$. Put $D_A=\mathcal D(A)$ and
+$$
+ L_0=D_B^{-1/2}D_AD_B^{-1/2},\quad T=\sqrt B L_0\sqrt B,\quad S=\sqrt Q L_0\sqrt Q,
+$$
+$$
+ \delta=D(P\Vert Q)-D(D_A\Vert D_B)\ge0,\qquad
+ \Delta_0=D(A\Vert B)-D(D_A\Vert D_B)=\Delta+\delta.
+$$
+The inequality is data processing under $\mathcal D$, since $\mathcal D(P)=D_A$ and $\mathcal D(Q)=D_B$. The matrices $T,S$ are densities, being the ordinary Petz returns for complete dephasing at $B,Q$.
+
+The actual Petz map of flag erasure at $\sigma_C=J(B)$ is
+$$
+ \mathcal R(Z)=\bigoplus_jw_j V_{z_j}\sqrt B V_{z_j}^*Q^{-1/2}ZQ^{-1/2}V_{z_j}\sqrt B V_{z_j}^*.
+$$
+Its Kraus operators into the flag blocks are $K_j=\sqrt{w_j}V_{z_j}\sqrt B V_{z_j}^*Q^{-1/2}$, and $\sum_jK_j^*K_j=Q^{-1/2}QQ^{-1/2}=I$, so it is CPTP. For a channel $\mathcal E$ write
+$$
+ \mathcal R_{H,\mathcal E}(Z)=\sqrt H\,\mathcal E^*((\mathcal EH)^{-1/2}Z(\mathcal EH)^{-1/2})\sqrt H.
+$$
+Cancellation of $Q^{-1/2}\sqrt Q$ gives the exact Petz composition
+$$
+ \mathcal R\circ\mathcal R_{Q,\mathcal D}=\mathcal R_{J(B),\mathcal D\circ\mathcal N},\qquad
+ \mathcal R_{B,\Phi_m}\circ\mathcal R_{Q,\mathcal D}=\mathcal R_{B,\mathcal D}.
+$$
+In particular $\mathcal R(P)$ is the requested flagged return, while $\mathcal R(S)=J(T)$: after cancellation, $L_0$ commutes with every $V_z$. Since $\|J(H)\|_1=\|H\|_1$ for Hermitian $H$, triangle inequality and contraction of $\mathcal R$ give
+$$
+ e_C\le\|A-T\|_1+\|P-S\|_1
+ \le\sqrt{c_p}\bigl(\sqrt{\Delta+\delta}+\sqrt\delta\bigr).                 \tag{1080.1}
+$$
+The last step is the dephasing comparison of Theorem 1078.2, applied separately to $(A,B)$ and $(P,Q)$, which have the same source diagonal. Use $c_p=6$ at $p=0,1$. Thus composition retains, and bounds, the extra $\|P-S\|_1$ term.
+
+It remains to compare the two actual losses. Write the Bloch vectors as $x=(u_x,z_x)$, with $a,b$ for $A,B$. For $0\le t<1$ and $0\le v\le1$ set
+$$
+ k_x=1-t^2(z_x^2+v|u_x|^2),\qquad g_{t,v}(x)=\frac{|u_x|^2}{k_x},\qquad
+ H_t(v)=g_{t,v}(a)-g_{t,v}(b)-Dg_{t,v}(b)[a-b].
+$$
+The two-square identity of Theorem 1078.1 proves that $g_{t,v}$ is nonnegative and convex. Moreover
+$$
+ \partial_v g_{t,v}=t^2g_{t,v}^2,\qquad
+ H_t'(v)=t^2\bigl(g_{t,v}(a)^2-g_{t,v}(b)^2-D(g_{t,v}^2)(b)[a-b]\bigr)\ge0,
+$$
+because the square of a nonnegative convex function is convex. First suppose $A>0$, so these differentiations and the following integrations extend to the compact parameter rectangle. Then $G(v)=\frac12\int_0^1H_t(v)\,dt$ is nonnegative and nondecreasing. Applying Theorem 1078.1 at mean $m$ and at mean zero gives exactly
+$$
+ \Delta=\int_{m^2}^1G(v)\,dv,\qquad
+ \Delta_0=\int_0^1G(v)\,dv,\qquad \delta=\int_0^{m^2}G(v)\,dv.
+$$
+Comparison of the averages of $G$ on the adjacent intervals yields
+$$
+ (1-m^2)\delta\le m^2\Delta,\qquad \Delta_0\le\frac{\Delta}{1-m^2}.       \tag{1080.2}
+$$
+For singular $A$, pass to the limit from $(1-\varepsilon)A+\varepsilon I/2$ at fixed $B>0$; all four relative entropies are continuous there. Substitution in (1080.1) proves
+$$
+ e_C^2\le c_p\frac{(1+m)^2}{1-m^2}\Delta=c_p\frac{1+m}{1-m}\Delta.
+$$
+The coefficient is independent of the eigenvalues of $B,Q$; those references retain their actual values throughout. At $m=1$ the phase law is a singleton and $e=\Delta=0$ by §1077. The displayed coefficient diverges as $m\uparrow1$, so it supplies no uniform coefficient six over nonzero means. $\square$
+
+**Proposition 1080.2 (A certified finite score and its exact phase-law optimum).** Take exactly
+$$
+ p=\frac9{10},\quad c=-\frac1{275},\quad\beta=\frac1{100},\quad\varepsilon=10^{-8},\quad m=\frac35,\qquad
+ A=\begin{pmatrix}p&c\\c&1-p\end{pmatrix},\quad
+ B=\frac1{1+\beta^2+\varepsilon^2}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix}.
+$$
+The fair two-phase law $z_\pm=(3\pm4\mathrm i)/5$ gives faithful rational four-dimensional states $\rho=J(A),\sigma=J(B)$, and their actual ordinary-Petz score obeys the strict rational enclosures
+$$
+ 0.00008084220947571032<\Delta<0.00008084220947571033,
+$$
+$$
+ 0.00040875087730069871<e^2<0.00040875087730069872,
+$$
+$$
+ 5.05615667794818417002<e^2/\Delta<5.05615667794818417003.             \tag{1080.3}
+$$
+This two-phase law maximizes $\mathbb E\|A-T_z\|_1$ over every probability law on the circle with mean $3/5$, for these fixed $A,B$.
+
+*Proof.* Faithfulness follows from $\det A=p(1-p)-c^2>0$ and $\det B=\varepsilon^2/(1+\beta^2+\varepsilon^2)^2>0$. All entries of $J(A),J(B)$ have rational real and imaginary parts. The certified evaluations below use $\Delta=D(A\Vert B)-D(P\Vert Q)$ and the finite matrices $T_z$ themselves.
+
+For an exact affine certificate in the dual of §1077, write $R_z=A-T_z=(s(z)I+r(z)\cdot\boldsymbol\sigma)/2$, with the usual Pauli matrices. Reality of $A,B,P,Q$ gives, for $x=\operatorname{Re}z$, $y=\operatorname{Im}z$,
+$$
+ s(z)=s_0+s_1x,\qquad r(z)=(r_{x0}+r_{x1}x,r_y y,r_{z0}+r_{z1}x),
+$$
+$$
+ q(x)=|r(z)|^2=q_0+q_1x+q_2x^2,\quad
+ q_0=r_{x0}^2+r_{z0}^2+r_y^2,\quad q_1=2(r_{x0}r_{x1}+r_{z0}r_{z1}),\quad q_2=r_{x1}^2+r_{z1}^2-r_y^2.
+$$
+These coefficients are exact algebraic numbers: take half-sums and half-differences of $s(1),s(-1)$ and of $r_\alpha(1),r_\alpha(-1)$ for $\alpha=x,z$, and take $r_y=r_y(\mathrm i)$. Define
+$$
+ v=\sqrt{q(m)},\qquad g_1=\frac{q_1+2mq_2}{2v},\quad g_0=v-mg_1,\qquad g(x)=g_0+g_1x.
+$$
+Directed rational evaluation certifies
+$$
+ 0.03159002619201073913<g_0<0.03159002619201073914,
+$$
+$$
+ -0.01895406312728474403<g_1<-0.01895406312728474402,
+$$
+$$
+ 0.00035923351796608595<g_1^2-q_2<0.00035923351796608596,
+$$
+and $g(\xi)>0$, $g(\xi)\pm s(\xi)>1/80$ for both $\xi=\pm1$ and both signs. Affineness extends these inequalities to $[-1,1]$. The exact polynomial identity
+$$
+ g(x)^2-q(x)=(g_1^2-q_2)(x-m)^2
+$$
+therefore proves $g(x)\ge\max\{|s(x)|,\sqrt{q(x)}\}=\|A-T_z\|_1$ on the whole circle. At $z_\pm$ equality holds with value $v$. Every law of mean $m$ consequently has residual at most $g(m)=v$, and the fair law attains it. Indeed these are the only contact phases, so the mean constraint also forces the fair weights. Theorem 1076.1 gives the same upper bound for every coherent controlled model with these $A,B,m$. $\square$
+
+**Corollary 1080.3 (A faithful three-phase witness with exactly the same mean).** Keep the matrices of Proposition 1080.2, put $\eta=10^{-8}$, $x=(m-\eta)/(1-\eta)$, $y=\sqrt{1-x^2}$, and use phases $x+\mathrm i y,x-\mathrm i y,1$ with weights $(1-\eta)/2,(1-\eta)/2,\eta$. Their mean is exactly $m$. With diagonal environment density these are faithful six-dimensional states, their actual loss is exactly the $\Delta$ of (1080.3), and
+$$
+ 0.00040875087627888310<e_3^2<0.00040875087627888311,
+$$
+$$
+ 5.05615666530855425580<e_3^2/\Delta<5.05615666530855425581.           \tag{1080.4}
+$$
+*Proof.* All weights are positive and the three phases are distinct. Their weighted mean is $(1-\eta)x+\eta=m$, so $P,Q$, and hence $\Delta$, are unchanged. Positivity of each weighted unitary conjugate of $A,B$ gives faithfulness; evaluating their actual three conditional returns gives the stated enclosures. This constructs a new model in a different environment dimension; it makes no compression claim for an arbitrary prescribed joint input. $\square$
+
+**Proposition 1080.4 (Strict improvement at a nonzero rotated-Petz angle).** Use the same fair phases $z_\pm=(3\pm4\mathrm i)/5$, but now set
+$$
+ A=\begin{pmatrix}2/5&1/20-3\mathrm i/40\\1/20+3\mathrm i/40&3/5\end{pmatrix},\qquad
+ B=\begin{pmatrix}11/20&3\mathrm i/20\\-3\mathrm i/20&9/20\end{pmatrix}.
+$$
+These give faithful rational physical states $\rho=J(A),\sigma=J(B)$. Let $F_2(t)$ be the squared fidelity between $\rho$ and its actual rotated-Petz return at parameter $t$. Then
+$$
+ 0.96406734109135231795<F_2(0)<0.96406734109135231796,
+$$
+$$
+ 0.96687777490194878939<F_2(-3/4)<0.96687777490194878940,
+$$
+$$
+ 0.00281043381059647143<F_2(-3/4)-F_2(0)<0.00281043381059647144.      \tag{1080.5}
+$$
+*Proof.* Here $\det A=371/1600$ and $\det B=9/40$. The rotated recovery map is $\operatorname{Ad}_{\sigma^{\mathrm it}}\circ\mathcal R\circ\operatorname{Ad}_{Q^{-\mathrm it}}$, where $\operatorname{Ad}_K(Z)=KZK^*$; it is CPTP because both added conjugations are unitary. After undoing $V_z$ in each flag its conditional return is exactly
+$$
+ T_z(t)=B^{1/2+\mathrm it}V_z^*Q^{-1/2-\mathrm it}P Q^{-1/2+\mathrm it}V_z B^{1/2-\mathrm it}.
+$$
+The flag-weight phases in $\sigma^{\mathrm it}$ cancel. Also $\det T_z(t)=\det B\det P/\det Q$, independently of $z,t$. The qubit identity $\|\sqrt A\sqrt T\|_1^2=\operatorname{Tr}(AT)+2\sqrt{\det A\det T}$, valid for positive $T$ of arbitrary trace, and the direct-sum fidelity identity give
+$$
+ F_2(t)=\left[\mathbb E\sqrt{\operatorname{Tr}(AT_z(t))+2\sqrt{\det A\det B\det P/\det Q}}\right]^2.
+$$
+Thus no conditional normalization is made. Certified evaluation yields (1080.5), proving that the ordinary angle does not maximize fidelity for these inputs. This concerns arbitrary inputs at nonzero mean; the angle-zero lemma in Theorem 1078.2 concerns its special constrained minimizer $\Omega$, with commuting dephased outputs. For $0<m<1$, $\Phi_m$ is invertible, so fixing the full output $P$ fixes $A$ and supplies no corresponding free minimization. $\square$
+
+For completeness, all interval endpoints above are exact rational decimals. They are obtained by rounding every real arithmetic endpoint outwards to multiples of $10^{-110}$ and enclosing square roots by integer square roots at that scale. The finite matrix formulas used are, for a faithful qubit density $X$,
+$$
+ d_X=\sqrt{\det X},\quad r_X=\sqrt{1-4\det X},\quad\lambda_\pm=(1\pm r_X)/2,\qquad
+ \sqrt X=\frac{X+d_XI}{\sqrt{1+2d_X}},\quad
+ X^{-1/2}=\frac{(1+d_X)I-X}{d_X\sqrt{1+2d_X}},
+$$
+$$
+ \log X=(\log\lambda_+)I+\log(\lambda_-/\lambda_+)\frac{\lambda_+I-X}{r_X}.
+$$
+Every $r_X$ used here is nonzero. Reduce a positive logarithm argument to $2^k y$, $1\le y\le2$, evaluate $\log2$ by the same rule, and use $w=(y-1)/(y+1)$ and
+$$
+ \log y=2\sum_{j=0}^{149}\frac{w^{2j+1}}{2j+1}+R,\qquad
+ 0\le R\le\frac{2(167/500)^{301}}{301[1-(167/500)^2]},\qquad 0\le w\le167/500.
+$$
+For rotations one may discard a scalar phase and evaluate
+$$
+ X^{\mathrm it}\sim\cos\theta_X I+\mathrm i\sin\theta_X\frac{2X-I}{r_X},\qquad
+ \theta_X=\frac t2\log(\lambda_+/\lambda_-).
+$$
+For $t=-3/4$ in Proposition 1080.4, interval evaluation gives $|\theta_B|<1/4$ and $|\theta_Q|<1/6$. Sine and cosine Taylor polynomials through degree 79 each have remainder bounded in absolute value by $1/80!$ for $|\theta|\le1$. These rational rules certify (1080.3)–(1080.5), $q(m)>0$, and all affine-certificate margins, without a numerical optimization assumption.
+
+Theorem 1080.1 is a finite bound uniform over references at each fixed $m<1$. The finite phase optimum holds at the specified $A,B,m$, and the rotated witness only shows strict improvement over angle zero. The full controlled coefficient-six problem at nonzero mean, unrestricted $C(2)=6$, and environment-only compression of arbitrary original inputs remain unresolved.
+
+## 追加锚（本行以下为增补区）
