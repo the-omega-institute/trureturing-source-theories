@@ -4130,3 +4130,130 @@ If $b^2$ is bounded away from zero, the added one suffices. Otherwise the sum is
 The physical realization is the common flag law with two opposite signs at each chosen radius from Theorem 1014.1. Local actions may depend on the sign as well as the radius. The proof conditions on the actual flag, so the calculation of $\operatorname{Var}(c_i)$ is unchanged by adding the two signs at each radius. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1016. Exact leading coefficient for one-bit regret at equal prior
+
+Use the common-flag pure-state experiment from §1015. Let $\mu=\mathbb E c_i$, $v=\operatorname{Var}(c_i)$, $m=1-h\mu$, and $g(t)=(1-\sqrt{1-t})/2$. The flag law and its positive coefficients are fixed, with $v>0$.
+
+**Theorem 1016.1 (Exact equal-prior regret).** For every $\tau>0$, uniformly in integers $N$ with $Nh\ge\tau$, as $h\downarrow0$,
+$$
+ \frac{R_N^{\mathrm{bit}}(1/2)}{R_N^*(1/2)}-1
+ =
+ \frac{v}{4\mu}\frac{m^N g'(m^N)}{g(m^N)}\,h\log(1/h)
+ +o(h\log(1/h)).
+\tag{1016.1}
+$$
+The strategy with symmetric retained posteriors from Theorem 1013.1 attains the coefficient. If $Nh\to T\in(0,\infty]$, the factor multiplying $v/(4\mu)$ in the limit is
+$$
+ \frac{1+\sqrt{1-e^{-\mu T}}}{2\sqrt{1-e^{-\mu T}}},
+$$
+with value $1$ at $T=\infty$. This also holds on the faithful central ordinary-Petz realization of Theorem 1014.1.
+
+*Proof.* Write $H=\log(1/h)$, $a=\lceil H^4\rceil$, $b=\lfloor 1/(hH)\rfloor$, and $U=\max_i(1-hc_i)$. Constants in bounds below can depend on $\tau$ and the flag law. For any product $Y_k$ of $k$ independent squared overlaps, we have
+$$
+ \operatorname{Var}(Y_k)
+ =(\mathbb E X_i^2)^k-m^{2k}
+ \le k h^2 v (Um)^{k-1}.
+\tag{1016.2}
+$$
+For $k\ge1$ this follows by factoring the difference of powers, since $\mathbb E X_i^2\le Um$ and $m^2\le Um$. In particular $\operatorname{Var}(Y_k)/m^k=O(h)$ uniformly in $k\ge1$, using $U^{k-1}\le e^{-h(k-1)\min_i c_i}$. Also $\operatorname{Var}(Y_k)\le k h^2v$. Taylor's theorem on $[0,U^N]$ gives $R_N^*(1/2)=g(m^N)+O(hm^N)$, since $U^N$ is uniformly bounded away from $1$.
+
+For the symmetric strategy let $q_n=1-z_n^2$ be deterministic, with $q_0=1$. The recursion is $q_{n+1}=mq_n+\operatorname{Var}(\sqrt{1-q_nX_i})$. We have $m^n\le q_n\le U^n$. Put $r_n=\operatorname{Var}(\sqrt{1-q_nX_i})/(mq_n)$. The pairwise formula for variance gives
+$$
+ r_n=\frac{h^2q_n}{2m}\sum_{i,j}w_iw_j
+ \frac{(c_i-c_j)^2}{(\sqrt{1-q_nX_i}+\sqrt{1-q_nX_j})^2}
+ \le \frac{C h^2 U^n}{1-U^{n+1}} .
+\tag{1016.3}
+$$
+Thus $\sum_{n\ge0}r_n=O(hH)$ and $q_n/m^n=1+O(hH)$ uniformly in $n$. On $a\le n<b$, this implies $1-q_nX_i=(1+o(1))\mu nh$ uniformly, since $nh\le1/H$ and $H/n\to0$ there. Equation (1016.3) yields $r_n=(1+o(1))h v/(4\mu n)$. Outside that range the bound in (1016.3) sums to $O(h\log H)$, by a harmonic comparison up to $\lfloor1/h\rfloor$ and a geometric comparison thereafter. The sum of $1/n$ over $a\le n<b$ is $H+O(\log H)$. Since $\sup_n r_n=O(h)$, summing $\log(1+r_n)$ gives
+$$
+ \log(q_N/m^N)=\frac{v}{4\mu}hH+o(hH).
+$$
+The strategy's error is $g(q_N)$. Both $q_N$ and $m^N$ lie in $[0,U^N]$. Taylor's theorem and $g(m^N)\ge m^N/4$ give the upper bound in (1016.1), uniformly in $N$.
+
+For the converse we use $A_n,L_n,B_n,\widetilde z_n$ from §1015, with equal prior. It suffices to consider deterministic protocols whose relative regret is at most a fixed sufficiently large multiple of $hH$, by the upper bound. Randomization independent of the hypotheses before sampling averages the risks of deterministic protocols. The protocols may use arbitrary randomized local measurements and two-state transitions. Fix a sufficiently small $\lambda>0$ with $\lambda<\tau/2$ and let $J=\lfloor\lambda/h\rfloor$. By (1015.2), (1015.5) and (1015.7),
+$$
+ \sup_{n\le J} A_n=O(hH), \qquad \sum_{n<J} L_n=O(hH).
+\tag{1016.4}
+$$
+The sum bound follows from $A_J=\sum_{n<J}m^{J-1-n}L_n$ and the positive lower bound for $m^J$.
+
+Write $V_n=\mathbb E z_n^2=1-m^n-A_n$. For $a\le n\le J$, $V_n$ is comparable to $nh$ by (1016.4). The quantitative concavity argument in (1015.6) gives $\mathbb E(\widetilde z_n^2-B_n^2)^2\le C A_n$. In fact the tangent inequality for $\sqrt{1-t}$ with curvature at most $-1/4$, centered at $B_n^2$, bounds this square by a constant times $\mathbb E(B_n^2-\widetilde z_n^2)$ because $1-B_n^2$ is uniformly bounded below. Also $\mathbb E(z_n^2-\widetilde z_n^2)^2\le4\mathbb E(z_n-\widetilde z_n)^2\le4 A_n$. Applying (1016.2) to $B_n^2=1-Y_n$ now gives
+$$
+ \operatorname{Var}(z_n^2)\le C(A_n+n h^2).
+\tag{1016.5}
+$$
+
+Each $z_n$ in this range has two values because $V_n>0$. Denote their sum by $s_n$ and their distance by $D_n$. Its mean is zero, so $D_n^2=4V_n+s_n^2$ and $\operatorname{Var}(z_n^2)=s_n^2 V_n$ by the affine identity for $z_n^2$. It follows that $s_n^2\le C(H/n+h)$ and $D_n^2\le C(nh+H/n+h)$. By choosing $\lambda$ small and $h$ sufficiently small, both values of $z_n$ lie in $[-1/2,1/2]$ for $a\le n\le J$. Indeed $V_n\le 1-m^n\le\mu nh$ and the bound for $s_n$ tends to zero uniformly in this range. At $J$ we have $s_J=O(\sqrt{hH})$.
+
+Let $f(x)=\sqrt{1-x^2}$ and let $\ell_n$ be the affine function interpolating $f$ at the two values of $z_n$. Denote its slope by $K_n$. Rationalizing the difference of the two square roots shows
+$$
+ K_n=-\frac{s_n}{f(z_{n,+})+f(z_{n,-})}.
+\tag{1016.6}
+$$
+We next control the changes in $K_n$ going backward from $J$ to $a$.
+
+For $a\le n<J$ use $x=z_n$, $y=z_{n+1}$, $Z$ the refined next posterior conditional on the old state, flag and new state, and $e=Z-y$. Then $\mathbb E[Z\mid x,i]=x$, $\mathbb E[e\mid y]=0$, and $\mathbb E e^2\le L_n$ by (1015.7). The local quantum affinity inequality (1015.3) and concavity of $\sqrt{1-t}$ give, for each old state and flag,
+$$
+ 0\le \mathbb E[f(Z)\mid x,i]-\sqrt{X_i}\,f(x)
+ \le \sqrt{(1-x^2)X_i+M_{n,i}}-\sqrt{(1-x^2)X_i}
+ \le C M_{n,i}.
+\tag{1016.7}
+$$
+The last bound uses $|x|\le1/2$ and $X_i$ close to $1$. For $|y|\le1/2$ and $Z\in[-1,1]$ we have $f(Z)=f(y)+f'(y)e+O(e^2)$ uniformly. To obtain the uniform remainder one can use the bounded second derivative when $|e|\le1/4$ and boundedness of $f$ and $f'(y)$ otherwise. Also $|K_{n+1}-f'(y)|\le C D_{n+1}$ by the mean-value theorem. With $\alpha=\mathbb E\sqrt{X_i}$, independence of the new flag and $\mathbb E[Z\mid x]=x$ therefore give
+$$
+ \ell_{n+1}(x)-\alpha\ell_n(x)
+ =\mathbb E[(K_{n+1}-f'(y))e\mid x]+\mathcal E_n(x),
+ \qquad
+ |\mathcal E_n(x)|\le C\mathbb E[M_{n,i}+e^2\mid x].
+\tag{1016.8}
+$$
+Here $\ell_{n+1}$ is affine and $\ell_{n+1}(y)=f(y)$. Multiply (1016.8) by $x$ and average. The left side is $V_n(K_{n+1}-\alpha K_n)$. In the first term on the right, subtract $y$ from the factor $x$ using $\mathbb E[e\mid y]=0$. Since $\mathbb E(Z-x)^2\le h\mu$ by the definition of $M_{n,i}$, we have $\mathbb E(x-y)^2\le 2h\mu+2L_n$. With $|x|\le D_n$ and Cauchy–Schwarz this proves
+$$
+ V_n|K_{n+1}-\alpha K_n|
+ \le C(D_n+D_{n+1})(L_n+\sqrt{hL_n}).
+\tag{1016.9}
+$$
+
+By (1016.6) and $D_n^2=4V_n+s_n^2$, the right side of (1016.9) divided by $V_n$ is bounded by $\epsilon_n(\sqrt{nh}+|K_n|+|K_{n+1}|)$, with $\epsilon_n=C(L_n+\sqrt{hL_n})/(nh)$. Using (1016.4) and Cauchy–Schwarz,
+$$
+ \sum_{n=a}^{J-1}\epsilon_n
+ \le C\left(\frac{H}{a}+\sqrt{\frac{H}{a-1}}\right)=o(1),
+ \qquad
+ \sum_{n=a}^{J-1}\epsilon_n\sqrt{nh}
+ \le C\left(\frac{hH}{\sqrt{ah}}+\sqrt{hH}\sqrt{\sum_{n=a}^{J-1}n^{-1}}\right)
+ =O(\sqrt{h}H).
+\tag{1016.10}
+$$
+Since $\alpha=1-O(h)$, (1016.9) implies
+$$
+ |K_n|\le [1+C(h+\epsilon_n)]|K_{n+1}|+C\epsilon_n\sqrt{nh}
+$$
+for sufficiently small $h$. The product of the bracketed terms is bounded using (1016.10) and $Jh\le\lambda$. Iterating backward and using $|K_J|=O(\sqrt{hH})$ yields $\sup_{a\le n\le J}|K_n|=O(\sqrt h H)$. By (1016.6), $s_n^2=O(hH^2)=o(nh)$ uniformly. Consequently
+$$
+ D_{n+1}^2=(1+o(1))4\mu nh,\qquad a\le n<b.
+\tag{1016.11}
+$$
+This uses $V_{n+1}=1-m^{n+1}-A_{n+1}$, $n\ge a$ and $nh\le1/H$.
+
+For the one-step covariance from (1015.8), keep the Cauchy–Schwarz constant of the linear term. Writing $e=Z-y$ as above and using $|2y-s_{n+1}|=D_{n+1}$ gives
+$$
+ h v\,\mathbb E(1-x^2)
+ \le \sqrt v\,D_{n+1}\sqrt{L_n}+ C L_n.
+\tag{1016.12}
+$$
+The constant in the linear term is $\sqrt{\mathbb E(c_i-\mu)^2}=\sqrt v$. The terms containing $M_{n,i}$ and $e^2$ are bounded by $\max_i|c_i-\mu|\,L_n$. On $a\le n<b$ the left side is $(1+o(1))hv$. If $L_n\ge h/H$, $L_n$ exceeds $h v/(4\mu n)$ for all sufficiently small $h$. Otherwise the last term in (1016.12) is $o(h)$. After squaring and using (1016.11), in both cases $L_n\ge(1-o(1))h v/(4\mu n)$ uniformly. Summing in (1015.7) gives
+$$
+ A_b\ge(1-o(1))\frac{v}{4\mu}hH
+\tag{1016.13}
+$$
+because $m^b=1-o(1)$.
+
+Finally use the suffix from (1015.5) at $n=b$ with $k=N-b$, $t_0=1-m^b$ and $F_k(t)=\mathbb E g((1-t)Y_k)$. Conditional on the retained state any continuation has error at least $\mathbb E F_k(z_b^2)\ge F_k(t_0-A_b)$ by Jensen. The unrestricted error equals $\mathbb E F_k(B_b^2)\le F_k(t_0)+C m^k b h^2$, by Taylor's theorem, (1016.2), and $\sup_{t\in[0,1]} |F_k''(t)|\le C m^k$. The constants are uniform since $kh\ge\tau/2$. Convexity now yields
+$$
+ R_N(1/2)-R_N^*(1/2)
+ \ge -F_k'(t_0) A_b - C m^k b h^2.
+$$
+Taylor's theorem for $y\mapsto y\,g'(m^b y)$ on $[0,U^k]$ and (1016.2) give $-F_k'(t_0)=m^k(g'(m^N)+O(h))$. As $m^b=1-o(1)$ and $bh^2=o(hH)$, division by $R_N^*(1/2)=g(m^N)+O(hm^N)$ proves the lower bound in (1016.1). The physical realization follows from §1014 by conditioning on the flag including its sign. $\square$
+
+## 追加锚（本行以下为增补区）
