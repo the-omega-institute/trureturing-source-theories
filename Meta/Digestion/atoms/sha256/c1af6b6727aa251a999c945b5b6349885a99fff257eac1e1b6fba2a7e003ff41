@@ -1,0 +1,37 @@
+**Theorem 1079.1 (Exact boundary at every fixed phase mean).** Fix $0\le p\le1$, $|c|^2\le p(1-p)$ and $\beta\ge0$. Set
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad s=1-m^2,\quad a=1+\beta^2,\quad d=\sqrt{1+s\beta^2},\quad S=a+\varepsilon^2,\qquad
+ B_\varepsilon=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&a\end{pmatrix},\quad\varepsilon>0.
+$$
+With $\widetilde B=SB_\varepsilon$ and $\widetilde Q=SQ$, the exact finite formula and its boundary are
+$$
+ K_{\varepsilon,z}=\sqrt{\frac{S+2\varepsilon d}{S+2\varepsilon}}(\widetilde B+\varepsilon I)V_z^*(\widetilde Q+\varepsilon dI)^{-1}
+ =K_z^0+O(\varepsilon),\qquad
+ K_z^0=\begin{pmatrix}d^{-1}&0\\\beta(1-m\bar z)/d&\bar z\end{pmatrix}.
+$$
+The error is uniform for bounded $\beta$, all $m\in[0,1]$ and all $|z|=1$. The limiting actual conditional return $T_z^0=K_z^0P(K_z^0)^*$ has entries
+$$
+ (T_z^0)_{00}=p/d^2,\qquad (T_z^0)_{01}=p\beta(1-mz)/d^2+mc z/d,
+$$
+$$
+ (T_z^0)_{11}=1-p+p\beta^2|1-mz|^2/d^2+2\beta m\operatorname{Re}[c(z-m)]/d.
+$$
+Individual traces can depend on $z$; $\mathbb E\operatorname{Tr}T_z^0=1$. The exact limiting actual loss is
+$$
+ \Delta_0=f\!\left(\sqrt{(2p-1)^2+4|c|^2}\right)-f\!\left(\sqrt{(2p-1)^2+4m^2|c|^2}\right)+p\log d^2.
+$$
+More quantitatively, uniformly over these means and phase laws on bounded $\beta$ sets, as $\varepsilon\downarrow0$,
+$$
+ \Delta-\Delta_0=O\!\left([\varepsilon^2+|c|\beta\varepsilon](1+|\log\varepsilon|)\right),\qquad
+ e_C=\mathbb E\|A-T_z^0\|_1+O(\varepsilon).
+$$
+
+*Proof.* The determinants are $\det B_\varepsilon=\varepsilon^2/S^2$ and $\det Q=\varepsilon^2d^2/S^2$.
+The density identity $\sqrt X=(X+\sqrt{\det X}I)/\sqrt{1+2\sqrt{\det X}}$ proves the finite formula.
+In its rational inverse, $\det(\widetilde Q+\varepsilon dI)=\varepsilon d(S+2\varepsilon d)$; every numerator has a factor $\varepsilon$.
+Canceling it leaves denominator $d(S+2\varepsilon d)\ge1$, proving the uniform limit. Multiplication by $P$ and the adjoint proves all three entries and the residual estimate.
+The small eigenvalues of $B_\varepsilon,Q$ are respectively $\varepsilon^2/a^2(1+O(\varepsilon^2))$ and $\varepsilon^2d^2/a^2(1+O(\varepsilon^2))$.
+Their small-eigenvalue projectors have diagonal errors $O(\varepsilon^2)$ from $\operatorname{diag}(1,0)$ and off-diagonal entries $O(\beta\varepsilon)$, uniformly in $m$.
+Consequently $\operatorname{Tr}P\log Q-\operatorname{Tr}A\log B_\varepsilon=p\log d^2+O([\varepsilon^2+|c|\beta\varepsilon](1+|\log\varepsilon|))$.
+Adding $\operatorname{Tr}A\log A-\operatorname{Tr}P\log P$ gives the claimed actual loss, including singular $A$ by $0\log0=0$. $\square$
+

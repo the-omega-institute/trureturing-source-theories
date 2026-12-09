@@ -1,0 +1,8 @@
+**Corollary 1079.3 (Exact diagonal-source limit, including the opposite pure source).** In Theorem 1079.1 take $c=0$, $0<p\le1$, $\beta>0$ and $0\le m<1$. The largest boundary residual over all phase laws of mean $m$ is $2p\beta\sqrt{s}/d$. The limiting loss is $p\log d^2$, so the largest limiting ratio is $4p(1-d^{-2})/\log d^2\le4p$. It approaches $4p$ as $\beta\downarrow0$. At $p=1$ and fixed $\beta>0$, the actual loss converges to the strictly positive $\log d^2$.
+
+*Proof.* Put $v=|1-mz|^2$ and use the entries in Theorem 1079.1 for $R=A-T_z^0$. They give $R_{00}=ps\beta^2/d^2$, $R_{11}=-p\beta^2v/d^2$ and $R_{01}=-p\beta(1-mz)/d^2$. The determinant is nonpositive, so
+$$
+ \|R\|_1=\frac p{d^2}\sqrt{\beta^4(s+v)^2+4\beta^2v}.
+$$
+This is concave as a function of $v\ge0$. Indeed the second derivative of the square root of $av^2+bv+c$ has the sign of $4ac-b^2<0$, here with $a=\beta^4$, $b=2\beta^4s+4\beta^2$ and $c=\beta^4s^2$. Jensen's inequality and $\mathbb Ev=s$ give the maximum, attained at the fair phases $m\pm\mathrm i\sqrt{s}$ which make $v=s$ identically. The ratio follows from $1-d^{-2}\le\log d^2$. $\square$
+

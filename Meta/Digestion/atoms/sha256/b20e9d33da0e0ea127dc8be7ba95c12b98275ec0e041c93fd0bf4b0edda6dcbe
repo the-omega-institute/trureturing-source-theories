@@ -1,0 +1,35 @@
+**Theorem 1079.2 (Uniform sharp first-order coefficient).** Fix $0<p<1$ and a slope $\lambda\in\mathbb C$. Let $\beta\downarrow0$, set $c=\lambda\beta$ and $\varepsilon=s^2\beta^4$, and allow any sequence $m=m_\beta\in[0,1)$.
+Write $H=h(|2p-1|)$. Uniformly over $m$ and all finite phase laws with that mean, including $m\to1$ at arbitrary speed,
+$$
+ \Delta=s\beta^2[p+2H|\lambda|^2+o(1)],\qquad
+ e_C=2\beta|\lambda-p|\,\mathbb E|1-mz|+o(\beta\sqrt s).
+$$
+For every prescribed mean sequence, the sharp supremum of $\limsup e_C^2/\Delta$ over fixed slopes and such phase laws is
+$$
+ K(p)=\max_{\lambda\in\mathbb C}\frac{4|\lambda-p|^2}{p+2H|\lambda|^2}=4p+\frac2H.
+$$
+The same sharp value holds for the original physical residual $e$ in the controlled construction of Theorem 1076.1.
+
+*Proof.* Differentiating $f$ in the transverse square radius gives the exact identity
+$$
+ \Delta_0=2|\lambda|^2\beta^2\int_{m^2}^1h\!\left(\sqrt{(2p-1)^2+4t|\lambda|^2\beta^2}\right)dt+p\log(1+s\beta^2)
+ =s\beta^2[p+2H|\lambda|^2+O(\beta^2)].
+$$
+The finite-$\varepsilon$ error of Theorem 1079.1 divided by $s\beta^2$ is $O(\beta^4(1+|\log\beta|))$, uniformly: use $\sup_{0<s\le1}s|\log s|<\infty$ and $\varepsilon=s^2\beta^4$.
+For $R_z=A-T_z^0$, direct expansion, with the conjugates exactly as displayed above, gives
+$$
+ (R_z)_{01}=\beta(\lambda-p)(1-mz)+O(s\beta^3),\qquad
+ (R_z)_{00}=O(s\beta^2),\qquad \mathbb E|(R_z)_{11}|=O(\beta^2(s+\sqrt s)).
+$$
+Here $\mathbb E|1-mz|^2=\mathbb E|z-m|^2=s$. Removing the diagonal changes trace norm by at most its absolute sum, while the off-diagonal matrix has norm $2|(R_z)_{01}|$.
+Thus the residual remainder is $O(\beta^2\sqrt s)+O(\varepsilon)=o(\beta\sqrt s)$ uniformly. Cauchy--Schwarz gives $\mathbb E|1-mz|\le\sqrt s$.
+Weighted Cauchy--Schwarz also gives $|\lambda-p|^2\le(p+1/(2H))(p+2H|\lambda|^2)$, with equality at $\lambda=-1/(2H)$.
+Choose precisely the fair phases $z_\pm=m\pm\mathrm i\sqrt s$, $w_\pm=1/2$. They have mean $m$ and $|1-mz_\pm|=\sqrt s$ exactly, proving attainment of the limiting coefficient for every mean sequence.
+Take $U=\operatorname{diag}(z_+,z_-)$, $\tau=I_2/2$ and $W=\operatorname{diag}(I,U)$: the same actual states $\rho=W(A\otimes\tau)W^*$, $\sigma=W(B_\varepsilon\otimes\tau)W^*$ and return are the flag blocks above, so $e=e_C$.
+They are faithful for every sufficiently small $\beta>0$, since $A>0$, $\det B_\varepsilon>0$ and $\tau>0$; $B_\varepsilon\to|1\rangle\langle1|$ gives genuine reference support collapse.
+For arbitrary coherent $\tau$ with the same phase weights, the decoder in Theorem 1076.1 gives $e\le e_C$ and the same actual $\Delta$, proving the physical upper bound too. $\square$
+
+Optimizing $p$ gives exactly the unique optimizer of Theorem 1078.3: $p_*=(1+z_*)/2$, $z_*=0.81851507927815725887\ldots$, and $K_*=5.05769147617487649477\ldots$.
+This is sharpness only in the specified first-order boundary chart. The full arbitrary-$A,B$ optimum at nonzero mean, a uniform coefficient-six theorem there, unrestricted $C(2)=6$, and environment-only compression of arbitrary original inputs remain unresolved.
+
+
