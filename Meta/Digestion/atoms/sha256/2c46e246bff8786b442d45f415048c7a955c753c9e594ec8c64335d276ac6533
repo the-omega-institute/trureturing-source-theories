@@ -1,0 +1,4 @@
+## 1015. Sharp one-bit regret at growing copy counts
+
+Use the visible common-flag pure-state experiment of §1012 with fixed positive probabilities $w_i$ and squared overlaps $X_i=1-hc_i$. The coefficients $c_i>0$ are fixed and at least two are different. The local strategy discards each quantum system and carries at most two classical states between copies, as in §1013. Denote the unrestricted optimal Bayes error by $R_N^*(\pi)$ and the infimum over this local class by $R_N^{\mathrm{bit}}(\pi)$.
+
