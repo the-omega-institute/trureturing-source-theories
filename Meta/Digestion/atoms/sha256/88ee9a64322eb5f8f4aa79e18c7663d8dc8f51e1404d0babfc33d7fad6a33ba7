@@ -1,0 +1,48 @@
+**Theorem 103.1 (Physical marked pressure and a strict explicit improvement).** Set
+
+$$
+D_h=\frac{77}{75}-\frac{(2+h)^2}{16\cdot75^2},
+\qquad
+f_+(a)=1-p_1(1-k_1^a)-D_h p_2(1-k_2^a).
+$$
+
+For every fixed $a>0$,
+
+$$
+\Psi_h(a)\ge E-\frac27\log f_+(a)>E-\frac27\log f(a)
+$$
+
+where $f$ is the moment from Theorem 102.2. For every specified $B=o(T)$ true supply the original floor satisfies
+
+$$
+\liminf_T -T^{-1}\log F(e^{-sT})
+\ge \sup_{0<t<1}
+\bigl[2(1-t)s+t\Psi_h(1/t-1)\bigr].
+\tag{103.1}
+$$
+
+The estimate applies to independent Borel frame priors, and to the genuine parity and central substates with their actual sector masses.
+
+*Proof.* In the type-2 contribution of Lemma 100.2 each fixed two-edge backbone has three padding choices. Their exact factors sum to $\sum_v H_{vv}$. The diagonal vectors $d_v=M_{vv}$ and $e_v=N_{vv}$ have common sum $77/75$. They lie on the two diagonal cosine orbits of radii $r/3$ and $r(1+h)/3$ in the three coordinates, with $r=1/75$. The three cosine squares sum to $3/2$, so $\sum_v(d_v-e_v)^2\le r^2(2+h)^2/6$. Both diagonal vectors have entries at least $1/3$. Consequently
+
+$$
+\frac{77}{75}-\sum_v H_{vv}
+=\frac12\sum_v(\sqrt{d_v}-\sqrt{e_v})^2
+\le \frac38\sum_v(d_v-e_v)^2
+\le \frac{r^2(2+h)^2}{16}.
+$$
+
+This replaces the old padding sum lower bound $1$ by $D_h>1$. All the other type-2 column estimates of Lemma 100.2 remain valid. After the same Perron transform by the positive vector of $H$, the transformed marked column masses are therefore at least $p_1,D_h p_2$ for the two types. The sum with the unmarked contribution is column stochastic after division by $\rho(H)^7$. Weighting the types by $k_i^a$ gives $\rho(J_a)\le\rho(H)^7 f_+(a)$. Maximizing over the same physical frames gives the asserted comparison since $\max\rho(H)^7=e^{-7E/2}$ and $f_+(a)<f(a)$.
+
+To keep the true block supply, expand its seven-edge windows and the at most six residual edges in each block. The nonnegative weighted sum of physical cross amplitudes uses the transfer $J_a$ in each window and $H$ on remaining edges. It retains the original stationary factor once per true block. Summing endpoints and parity gives the full positive transfer contraction. For fixed $a$, $J_a\ge \min_i k_i^a H^7$ entrywise by local positivity, so its Perron eigenvector has uniformly bounded coordinate ratio over the compact physical frame pairs. Thus the total amplitude is bounded by $\exp(O_{h,a}(B))\,\Theta_h(a)^{T/7}$. Here the total residual length is $O(B)$ and the Perron roots of $J_a$ are bounded below for fixed $a$. Arbitrary complex phases on the physical layers can only reduce the absolute value, by the local parity positivity of Lemma 100.2.
+
+Squaring, summing sectors and integrating the original independent priors bounds the weighted cross-source squared Hilbert–Schmidt norm by $\exp(-T\Psi_h(a)+O_{h,a}(B))$. The same positive trace comparisons as in Theorem 102.1 apply to the central substates as well. Interpolate as in that theorem with layer angles $k_1^{j_1}k_2^{j_2}$ and parameter $a=1/t-1$. This yields
+
+$$
+F(q)\le 4^{t-1}t^{2t}(1-t)^{2-2t}
+q^{2-2t}r_T^{1-t}\exp[-tT\Psi_h(1/t-1)+O_{h,t}(B)].
+\tag{103.2}
+$$
+
+All multipliers here use the original eigenvalues and the original denominator. The bound $r_T\le9^B\binom{T+8}{8}$ is subexponential on the stated supplies. Taking $q=e^{-sT}$ proves (103.1). $\square$
+

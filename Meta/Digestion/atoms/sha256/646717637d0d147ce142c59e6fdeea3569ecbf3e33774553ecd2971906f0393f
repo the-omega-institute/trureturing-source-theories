@@ -1,0 +1,30 @@
+**Theorem 103.2 (Strict improvement for the original collective test).** Suppose the unpinched original pair has the accepted remainder
+$F(q)\le A_T q^m+A_T e^{-cT}$ on $[e^{-ET},1]$, with $m=1$ or $2$, $A_T=e^{-ET+o(T)}$ and $c>0$. Then the original energy exponent and the real supported grouped square-root test have guaranteed exponent at least
+
+$$
+\min\left\{E,\ \sup_{a\ge1}\frac{(a-1)(E+c)+\Psi_h(a)}{2a}\right\}.
+\tag{103.3}
+$$
+
+Inserting the explicit pressure bound gives the rate $\min\{E,E/2+\Gamma_{+,h}(c)\}$ with
+
+$$
+\Gamma_{+,h}(c)=\sup_{a\ge1}\left[\frac{(1-1/a)c}{2}-\frac{\log f_+(a)}{7a}\right].
+$$
+
+This explicit rate strictly improves the corresponding §102 rate whenever that rate is below $E$.
+
+*Proof.* Fix $a>1$ and set $t=1/(a+1)$. Then (103.2) gives $F(q)\le L_Tq^\gamma$ with $\gamma=2a/(a+1)>1$ and $L_T=\exp[-T\Psi_h(a)/(a+1)+o(T)]$. On the accepted remainder interval, combine the estimates as
+
+$$
+F(q)\le A_Tq^m+\min\{A_Te^{-cT},L_Tq^\gamma\}.
+$$
+
+The floor integral $\int_0^\infty F(q)\,dq/q^2$ is precisely $K_0$, by integration termwise at its original denominators. The first term contributes with exponent $E$. Below the interval use the original rank bound and above it use the original source overlap, so those pieces have exponent at least $E$. The scalar identity
+$\int_0^\infty\min\{b,Lq^\gamma\}\,dq/q^2=\gamma b^{1-1/\gamma}L^{1/\gamma}/(\gamma-1)$
+gives the exponent in (103.3), first for $a>1$ and then for $a=1$ by continuity. The original real grouped square-root effect has average error at most $4K_0$, and the Haar Loewner comparison from §101 has subexponential cost for worst conditional error on these supplies.
+
+The previous dual expression (102.5) is the displayed formula for $\Gamma_{+,h}$ with $f$ in place of $f_+$. If its capped rate is below $E$ then $c<E$, and $-\log p_0>7E/2>7c/2$ by the pair bound and constants of §102. Its primal minimizer has value strictly greater than $7c/2$ before division by seven. At score zero the entropy cost is $-\log p_0$, and every positive score adds a strictly positive term. Thus the old dual optimum is attained at finite $a$, since its limit at infinity is $c/2$. Evaluation at this same $a$ gives a strict gain from $f_+(a)<f(a)$. $\square$
+
+The full small-$s$ floor rate $E+s$ remains open.
+
