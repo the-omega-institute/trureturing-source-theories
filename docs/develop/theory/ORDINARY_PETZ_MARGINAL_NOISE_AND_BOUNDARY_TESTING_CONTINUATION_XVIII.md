@@ -3549,3 +3549,117 @@ $8t|\log t^2|+o(t|\log t^2|)$. The other terms give the claimed
 joint expansion. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1068. Complex source and reference perturbations at comparable source populations
+
+Use the moving flag laws and boundary optimizer of Theorem 1065.1. In particular $w_i=b_i/a_i=1+u_i$, $u_i=\epsilon s_i+\epsilon^2V_i$, $s_i\in\{-1,1\}$, $\mathbb E_a u=0$, $\mathbb E_a(su)=\epsilon$ and $\theta=-\mathbb E_a V$. Write $G_i=g_i^*/a_i$ for the real boundary optimizer. Put $\ell=1-k^2$, $p=R\epsilon^2$, $q=1-p$, $h=k\sqrt{pq}$, $L=\log(1/p)$, and $\tau=\epsilon^{20}$. Take $k$ and $R$ in fixed compact subintervals of $(0,1)$ and $(0,\infty)$ respectively.
+
+**Theorem 1068.1 (Joint quadratic deficit and a uniform nonalignment bound).**
+Let $W_i$ be complex and $T_i,C_i$ real, uniformly bounded along with $V_i$, and with $\mathbb E_a W=\mathbb E_a T=\mathbb E_a C=0$. Put $j_i=G_i+\epsilon^2W_i$, $\eta_i=k\sqrt p\,\epsilon^2T_i$, $v_i=w_i+\epsilon^2C_i$. For complex $\delta_i$ of mean zero define source and reference blocks by
+$$
+\begin{aligned}
+ X_i&=a_i\begin{pmatrix}
+ p[k^2(1+\eta_i)+\ell v_i+2k^2\operatorname{Re}\delta_i]&h(1+\eta_i+\delta_i)\\
+ h(1+\eta_i+\bar\delta_i)&q(1+\eta_i)
+ \end{pmatrix},\\
+ M_i&=a_i\begin{pmatrix}w_i&-k\sqrt p\,j_i\\-k\sqrt p\,\bar j_i&1\end{pmatrix},
+ \qquad B_i=Q^{1/2}M_iQ^{1/2},
+ \qquad Q=\operatorname{diag}(1-\tau,\tau).
+\end{aligned}
+$$
+
+These give faithful states and retained marginals $P=\begin{pmatrix}p&h\\h&q\end{pmatrix}$ and $Q$ for all sufficiently small $\epsilon$ and $\max_i|\delta_i|\le K\epsilon$. Use the physical ordinary Petz return and the true relative entropy drop as in §1067. Write $S(\delta)=\|\rho-Y\|_1^2/\Delta$ for their quotient. Define
+$$
+\begin{aligned}
+ J_W &=4\mathbb E_a[(\operatorname{Re}W)^2]
+ +\tfrac43\mathbb E_a[(\operatorname{Im}W)^2]
+ -\tfrac83(\mathbb E_a[s\operatorname{Re}W])^2,\\
+ B &= 2\operatorname{Var}_a(V)+6(\theta+17/36)^2+35/216
+       +4\ell R+J_W+\tfrac43\mathbb E_a T^2
+                         +\tfrac{2\ell}{k^2}\mathbb E_a C^2 .
+\end{aligned}
+$$
+
+For bounded complex $Z$ of mean zero, take $\delta=\epsilon^2Z/\sqrt L$. Then
+$$
+ S(\delta)=6-\epsilon^2(B+4\mathbb E_a|Z|^2)+o(\epsilon^2),
+ \qquad \Delta/(k^2p\epsilon^2)\longrightarrow \tfrac32 .
+$$
+For the entire ball $\max_i|\delta_i|\le K\epsilon$, one has
+$S(\delta)\le S(0)+O_K(\epsilon^2/L)$. In particular the supremum over that ball is $6-\epsilon^2B+o(\epsilon^2)$. All bounds are uniform under the stated bounds and allow arbitrary moving flag numbers and positive weights. The coefficient $35/216+4\ell R$ is attained by the aligned two-sign sequence in Theorem 1065.1 with $W=T=C=Z=0$, $\theta=-17/36$ and $\operatorname{Var}_a(V)=O(\epsilon^2)$.
+
+**Proof.**
+The bottom Schur complement of $X_i/a_i$ is $p[\ell v_i-k^2|\delta_i|^2/(1+\eta_i)]$. This is positive uniformly after division by $p$. Also $F_i=1-k^2p|j_i|^2/w_i$ is positive. The mean constraints give $\sum_i X_i=P$ and $\sum_i M_i=I$. In the remainder of the proof $\mathbb E$ denotes $\mathbb E_a$.
+
+For the faithful reference comparison, put $t=\sqrt{\tau/(1-\tau)}$ in the two-dimensional square-root formula of §1067. The normalized Kraus matrix extends analytically in $t$ to
+$$
+ \begin{pmatrix}\sqrt{w_i}&-k\sqrt p\,j_i/\sqrt{w_i}\\
+ 0&\sqrt{F_i}\end{pmatrix}.
+$$
+Call the corresponding block return $Y_i^0$, including the factor $a_i$. Let $N_0=\sum_i\|X_i-Y_i^0\|_1$ and write the limiting drop as
+$$
+ \Delta_0=\mathbb E\operatorname{Tr}(X_i/a_i)\log(X_i/a_i)
+ -\operatorname{Tr}P\log P
+ -\mathbb E\left[(X_i/a_i)_{00}\log w_i+(X_i/a_i)_{11}\log F_i\right].
+$$
+The spectral projection formula of §1067 applies to complex $j_i$ by using the adjoint off-diagonal entry. The large eigenvalue of the normalized reference matrix stays bounded below and its small eigenvalue divided by $t^2$ tends to $F_i$. Its small spectral projection differs from the second coordinate projection by $O(t)$ uniformly. The scalar $\log a_i$ cancels within each flag, and the common retained logarithms cancel by $\sum_iX_i=P$. Consequently
+$$
+ |\|\rho-Y\|_1-N_0|=O(t),\qquad
+ |\Delta-\Delta_0|=O(t(1+|\log t|)).
+$$
+The estimates are uniform on the full ball because the normalized source blocks have bounded norm. Put $n=N_0/(k\sqrt p)$, $l=\Delta_0/(k^2p)$ and write $S_0=n^2/l$ in the collapsed formula. Below $n=O(\epsilon)$ and $l\gtrsim\epsilon^2$ throughout the ball. The displayed reference errors then give a uniform score error $O(\epsilon^6(1+|\log\epsilon|))$.
+
+First set $\delta=0$. At $W=T=C=0$, Theorem 1066.1 supplies the aligned score, $n=3\epsilon+O(\epsilon^2)$ and $l=\tfrac32\epsilon^2+O(\epsilon^3)$. For the $W$ variation the $p=0$ expressions are
+$$
+ n=2\mathbb E|1-\sqrt w+j/\sqrt w|,
+ \qquad l=-\mathbb E\log w+\mathbb E|j|^2/w .
+$$
+The optimizer of §1065 has $G/w=(D/A)(s/\sqrt w-b_*)$, where $D=-\mathbb E\log w$, $A=\mathbb E[(1-\sqrt w)s]$ and $b_*=\mathbb E[s\sqrt w]$. If $n_*,l_*$ denote the $p=0$ values at $j=G$, then $n_*=-n_*^2D/(2Al_*)$. The baseline residual has sign $-s_i$ and magnitude $3\epsilon/2+O(\epsilon^2)$. Thus the first variations $dn=-2\epsilon^2\mathbb E[s\operatorname{Re}W/\sqrt w]$ and $dl=2(D/A)\epsilon^2\mathbb E[s\operatorname{Re}W/\sqrt w]$ satisfy $2n_*dn=(n_*^2/l_*)dl$ exactly. The second changes are $(2/3)\epsilon^3\mathbb E[(\operatorname{Im}W)^2]+O(\epsilon^4)$ in $n$ and $\epsilon^4\mathbb E|W|^2+O(\epsilon^5)$ in $l$. The square $(dn)^2$ contributes $4\epsilon^4(\mathbb E[s\operatorname{Re}W])^2+O(\epsilon^5)$. These give the score change $-\epsilon^2 J_W+o(\epsilon^2)$. At finite $p$, the norm's off-diagonal coordinate differs from the boundary expression by $O(p\epsilon)$ and its $j$ derivative differs by $O(p)$. The scaled diagonal coordinate is $O(\sqrt p\,\epsilon)$ with $j$ derivative $O(\sqrt p)$. The resulting change of the norm correction under $j-G=O(\epsilon^2)$ is $O(p\epsilon^2)$. In the loss the $j$-dependent term is exactly $-q\log F/(k^2p)$ per flag at $\eta=0$, whose change beyond the boundary expression is $O(p\epsilon^3)$. All these additional contributions are of smaller order in the score.
+
+For the population variations, let $\lambda$ be the smaller eigenvalue of $P$ and $\Phi(z)=z\log z$. At $\delta=0$, the exact trace and determinant of $X_i/a_i$ are $(1-\ell p)(1+\eta_i)+\ell p v_i$ and $\ell pq(1+\eta_i)v_i$. By factoring out $1+\eta_i$, the two roots are
+$$
+ z_-=\lambda v_i+E_i,\qquad
+ z_+=(1-\ell p)(1+\eta_i)+(\ell p-\lambda)v_i-E_i,\qquad
+ E_i=p^3(1+\eta_i)r(p,v_i/(1+\eta_i)-1),
+$$
+where $r$ is analytic with uniformly bounded derivatives in these variables. Indeed the small-root formula at $\eta=0$ has coefficients $\ell p v_i-\ell k^2p^2 v_i$ through order two. In the averaged entropy variation, the contribution of $E_i$ changes by $O(p^3(1+L)(\epsilon^2+\epsilon^3))$ using bounded first derivatives in $\eta,v$ after factoring $p^3(1+L)$. The high root without $E_i$ has coefficient $O(p^2)$ on $v_i$. Its averaged entropy variation is $\tfrac12\mathbb E\eta^2+o(p\epsilon^4)$ by Taylor's formula, the zero means, and $w_i=1+O(\epsilon)$. The low root without $E_i$, combined with the $v_i$ part of the $\log w_i$ pivot, contributes $\ell p\mathbb E[v_i\log(v_i/w_i)]+o(p\epsilon^4)$. Here the error from replacing $\lambda$ by $\ell p$ is bounded by $O(p^2\epsilon^3)$ after using the mean constraint on $v-w$. The $\eta_i$ part of the same pivot contributes $-k^2p\,\mathbb E[\eta u]+o(p\epsilon^4)$. The remaining $\log F_i$ term changes by $O(p\epsilon^2\max|\eta|)$. These estimates give
+$$
+ dl_{\rm pop}=-k\sqrt p\,\epsilon^3\mathbb E[sT]
+       +\tfrac12\epsilon^4\mathbb E T^2
+       +\tfrac{\ell}{2k^2}\epsilon^4\mathbb E C^2+o(\epsilon^4).
+$$
+
+For the norm, use the vector of twice the real and imaginary off-diagonal and the diagonal difference, with all coordinates scaled by $a_i k\sqrt p$. At $W=T=C=\delta=0$ these are
+$(-3\epsilon s_i+O(\epsilon^2),0,-3k\sqrt p\,\epsilon s_i+O(\epsilon^3))$ by the return formula of §1066. With bounded $W$, the first two coordinates change by $O(\epsilon^2)$ and the third by $O(\sqrt p\,\epsilon^2)$. The normalized residual has negative determinant. Its trace is $O(\epsilon^2)$ and its off-diagonal coordinates have size comparable to $\epsilon$. Changing $\eta,v$ adds $2\sqrt q\,\eta_i$, zero, and $-\epsilon^2T_i+O(\epsilon^3)$, respectively. The off-diagonal linear term in the Euclidean norm is $-2k\sqrt p\,\epsilon^2s_iT_i+O(\epsilon^4)$. The diagonal cross term is $k\sqrt p\,\epsilon^2s_iT_i+O(\epsilon^4)$ and the diagonal square contributes $\epsilon^3T_i^2/6+O(\epsilon^4)$. In particular the $O(\epsilon^3)$ perturbation of the diagonal from $C$ only changes the norm by $O(\epsilon^4)$. This proves
+$$
+ dn_{\rm pop}=-k\sqrt p\,\epsilon^2\mathbb E[sT]
+                     +\tfrac16\epsilon^3\mathbb E T^2+o(\epsilon^3).
+$$
+The terms linear in $\mathbb E[sT]$ cancel in $n^2-6l$. Combining with the $W$ calculation yields $S_0(0)=6-\epsilon^2 B+o(\epsilon^2)$.
+
+Now treat the whole complex ball. In a direction $H$ the normalized source block derivative is the Hermitian matrix
+$$
+ J_i(H)=\begin{pmatrix}2k^2 p\operatorname{Re}H_i&hH_i\\h\bar H_i&0\end{pmatrix}.
+$$
+At $\delta=0$ the determinant derivative vanishes exactly. Thus the two root derivatives are $-2k^2p z_-\operatorname{Re}H_i/(z_+-z_-)$ and $2k^2p z_+\operatorname{Re}H_i/(z_+-z_-)$ in increasing order. After differentiating $\Phi$ and subtracting the reference pivot, the constant in the gradient cancels on mean-zero directions. The varying entropy part is $O((p\epsilon(1+L)+\max|\eta|)\mathbb E|H|)$. This follows from $z_-= \lambda+O(p\epsilon)$, $z_+=1-\lambda+O(\max|\eta|+p^2\epsilon)$ and the derivative bounds $O(1+L)$ and $O(1)$ in the two roots, respectively, for the divided difference of $z\Phi'(z)$. The reference adds $-2\mathbb E[(\log w)\operatorname{Re}H]$. Hence
+$$
+ Dl(0)[H]=-2\epsilon\mathbb E[s\operatorname{Re}H]+O(\epsilon^2)\|H\|_a,
+ \qquad \|H\|_a^2=\mathbb E|H|^2.
+$$
+
+The Hessian of the loss comes solely from the source entropy. For every block throughout the ball the small root is comparable to $p$ by the Schur formula, and the large root is comparable to one. Its spectral basis differs from the retained coordinate basis by a rotation with off-diagonal entry $O(\sqrt p)$. The off-diagonal entry of $J_i(H)$ in that basis is $h H_i+O(p^{3/2}|H_i|)$ up to the choice of eigenvector phases, and both diagonal entries are $O(p|H_i|)$. In the formula $\operatorname{Tr}J_i D\log_{X_i/a_i}[J_i]$, the off-diagonal coefficient is the logarithmic divided difference $L+O(1)$ and the diagonal coefficients are the reciprocals of the two eigenvalues. This gives the uniform Hessian estimate
+$$
+ D^2l(\delta)[H,H]=(2L+O(1+pL))\|H\|_a^2.
+$$
+
+The norm tangent at zero is $Dn(0)[H]=-2\mathbb E[s\operatorname{Re}H]+O(\epsilon)\|H\|_a$. The pointwise error above the tangent is bounded by $O(|H_i|^2/\epsilon)$ for a perturbation $H_i$. For $|H_i|\le c\epsilon$ with sufficiently small $c$, the residual stays indefinite and this follows from the Euclidean norm of its three coordinates. For larger $|H_i|$ it follows from the trace norm triangle inequality and the bound on its tangent. Summing and squaring gives $n(\delta)^2\le n(0)^2+D(n^2)(0)[\delta]+O(\|\delta\|_a^2)$ throughout the ball, and an absolute bound of the same order for the Taylor error at the critical scale.
+
+At $\delta=\epsilon^2 Z/\sqrt L$, the gradient contributions to $n^2-S_0(0)l$ cancel to $o(\epsilon^4)$. The Hessian contributes $L\|\delta\|_a^2$ to $l$ and the error in $n^2$ is $O(\|\delta\|_a^2)=o(\epsilon^4)$. Division by $l\sim 3\epsilon^2/2$ gives the additional $-4\epsilon^2\mathbb E|Z|^2$ in the score. Over the full ball the Hessian and loss gradient give $l\ge l(0)-O(\epsilon^2/L)\gtrsim\epsilon^2$. The function $l-n^2/S_0(0)$ is zero at zero, has gradient bounded by $O(\epsilon^2)$ on the mean-zero space, and is bounded below by
+$$
+ -O(\epsilon^2)\|\delta\|_a+c L\|\delta\|_a^2\ge -O(\epsilon^4/L)
+$$
+with a constant $c>0$. Dividing by $l$ gives the uniform score bound. Cauchy–Schwarz gives $J_W\ge\tfrac43\mathbb E|W|^2$. The faithful comparison transfers all the conclusions. $\square$
+
+The moving-weight boundary optimization and the aligned source and reference corrections are from §§1065–1067. The joint perturbation calculation was developed by an independent Codex CLI seat and checked against the physical two-root and square-root formulas. The scope is the comparable-population classical flag family above. General quantum environments and unrestricted collapse rates remain open.
+
+## 追加锚（本行以下为增补区）
