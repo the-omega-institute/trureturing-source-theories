@@ -1,0 +1,19 @@
+**Corollary 1035.4 (The universal area is strictly larger than one half).** The infimum of the success areas in Theorem 1034.1 over faithful qubit references is strictly greater than $1/2$.
+
+*Proof.* At a faithful nondiagonal reference the constructive hemisphere succeeds, and the spectral Jensen step at $\cos\varphi=0$ is strict for every $0<x<1$ because neither pinching basis vector is an eigenvector. Consequently the strict success set has area greater than $1/2$ by continuity across the boundary of that hemisphere. At a diagonal reference the gap is $-x\log x-(1-x)\log(1-x)+\log(x^2+(1-x)^2)$, positive off the three population values $0,1/2,1$ by strict scalar Jensen. Thus for a sequence converging to a faithful reference, Fatou gives a lower limit of success areas greater than $1/2$.
+
+It remains to consider a sequence of faithful references converging to a rank-one state. If both limiting diagonal entries are positive, the actual ordinary return converges to that rank-one state for each source, by the formula for $Y$ in Theorem 1034.1. The true loss diverges except on the limiting reference ray because the fine loss diverges and the pinched loss stays bounded. The limiting fidelity is positive off the orthogonal ray. Thus the lower limit of the areas is one.
+
+For a diagonal rank-one limit, exchange pinching coordinates if needed and gauge $B_{01}\ge0$. Write $B_{11}=b\to0$ for the smaller diagonal entry in zero-based indices and let $\lambda$ be the least eigenvalue. Pass to a subsequence with $\lambda/b\to u\in[0,1]$. The eigenprojection $E_\lambda$ obeys $\|E_\lambda-|1\rangle\langle1|\|=O(\sqrt b)$ by the two-by-two spectral projection formula and $|B_{01}|\le\sqrt{b(1-b)}$. For a pure input with first population $x\in(0,1)$, this gives the exact asymptotic identity
+$$
+\Delta= -x\log x-(1-x)\log(1-x)
+       +\langle\psi,E_\lambda\psi\rangle\log(b/\lambda)+o(1).
+$$
+Indeed the coefficient of $\log b$ left after regrouping the fine and pinched losses is $(1-x)-\langle\psi,E_\lambda\psi\rangle$, which is $O(\sqrt b)$. The term from the largest eigenvalue and that from the largest diagonal entry both tend to zero. If $u=0$, then the loss diverges. The explicit square-root formula shows that the normalized columns of $B^{1/2}$ converge to $|0\rangle$ and $(\sqrt{1-u},\sqrt u)^{\mathsf T}$. Thus the limiting squared fidelity is
+$$
+f_u^2=x^2+(1-x)\left|\sqrt{(1-u)x}+e^{i\varphi}\sqrt{u(1-x)}\right|^2.
+$$
+It is at least $x^2>0$. If $u>0$ and $\cos\varphi\ge0$, then $f_u^2\ge x^2+u(1-x)^2\ge x^x[u(1-x)]^{1-x}$ by weighted arithmetic–geometric mean. The final expression equals the exponential of minus the limiting loss. When $0<u<1$ an omitted positive term makes this inequality strict even at the boundary phase. This gives a strict success set of area greater than $1/2$, since it includes a patch across that boundary. If $u=1$ the limiting diagonal formula succeeds strictly almost everywhere. Fatou again gives a lower limit greater than $1/2$. If the claimed infimum were $1/2$, a sequence of references with areas converging to $1/2$ would admit a subsequence of one of the preceding types by compactness. All types contradict that limit. $\square$
+
+The constructive phase proof and the boundary analysis are from the independent Codex CLI audit of §1034. The compactness argument supplies a strict surplus whose size is left open.
+

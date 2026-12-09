@@ -1,0 +1,31 @@
+**Theorem 1035.1 (A finite Markov proof and spectral remainder).** Let $B$ be a faithful density matrix and $\Phi$ the rank-one diagonal pinching in a fixed orthonormal basis. Suppose that in this basis $L=\log B$ is real with $L_{ij}\ge0$ for $i\ne j$, and $A=|\psi\rangle\langle\psi|$ with a real unit vector having coordinates $\psi_i>0$. Let
+$$
+p_i=\psi_i^2,\qquad a_i=B_{ii},\qquad V_i=\frac{(L\psi)_i}{\psi_i}.
+$$
+Define a continuous-time Markov chain with generator $K_{ij}=L_{ij}\psi_j/\psi_i$ for $i\ne j$ and $K_{ii}=-\sum_{j\ne i}K_{ij}$. It is reversible for $p$. Write $T=1/2$, $U=\int_0^T V(X_s)\,ds$, and $\delta=T(\max V-\min V)$. For the actual ordinary Petz return $Y$ and actual entropy loss $\Delta$,
+$$
+\Delta+2\log F(A,Y)
+\ge e^{-\delta}\sum_i p_i\,\operatorname{Var}_i(U)
+=e^{-\delta}\langle V,H_T(-K)V\rangle_p ,
+$$
+where $H_T(0)=0$ and
+$$
+H_T(\lambda)=\frac{2\lambda T-3+4e^{-\lambda T}-e^{-2\lambda T}}{\lambda^2}
+\qquad (\lambda>0).
+$$
+In particular $F(A,Y)\ge e^{-\Delta/2}$. This fidelity bound extends to nonnegative real unit vectors by continuity.
+
+*Proof.* If $D_\psi=\operatorname{diag}(\psi_i)$, then $D_\psi^{-1} L D_\psi=K+\operatorname{diag}(V)$. Detailed balance is $p_iK_{ij}=L_{ij}\psi_i\psi_j=p_jK_{ji}$. The finite-state Feynman–Kac equation, obtained from the first jump or the generator of the weighted expectation, gives
+$$
+u_i=\frac{(B^{1/2}\psi)_i}{\psi_i}
+=\mathbb E_i \exp(U)>0.
+$$
+The actual ordinary recovery is $B^{1/2}\operatorname{diag}(p_i/a_i)B^{1/2}$. Since $A$ is pure, $F(A,Y)^2=\sum_i p_i (p_i/a_i)u_i^2$. On the other hand $\Delta=-\langle\psi,L\psi\rangle-\sum_i p_i\log(p_i/a_i)$. Jensen's inequality for the logarithm gives
+$$
+\Delta+2\log F(A,Y)
+\ge 2\sum_i p_i(\log \mathbb E_i e^U-\mathbb E_i U).
+$$
+Here stationarity gives $\sum_i p_i\mathbb E_i U=T\sum_i p_i V_i=T\langle\psi,L\psi\rangle$. For each initial state put $g_i(s)=\log\mathbb E_i e^{sU}$. On $0\le s\le1$ the tilted probability has density at least $e^{-\delta}$ relative to the original one. Using the variational formula for variance, $g_i''(s)=\operatorname{Var}_{i,s}(U)\ge e^{-\delta}\operatorname{Var}_i(U)$. The integral Taylor formula for $g_i(1)-g_i'(0)$ proves the variance bound.
+
+For the spectral identity, the stationary two-time moment is $\langle V,e^{|t-s|K}V\rangle_p$. The average of the product of the two initial-state conditional means equals $\langle V,e^{(t+s)K}V\rangle_p$ by reversibility. Integrate their difference over $[0,T]^2$ and apply the spectral theorem to the nonnegative self-adjoint operator $-K$. At each eigenvalue the integral is $\int_0^T\int_0^T (e^{-\lambda|t-s|}-e^{-\lambda(t+s)})\,ds\,dt$, giving the displayed $H_T$. It vanishes at zero and is positive for every $\lambda>0$ because the integrand is positive when both times are positive. Positive vectors approximate any nonnegative unit vector and both $\Delta$ and $F$ are continuous for the fixed faithful reference. $\square$
+
