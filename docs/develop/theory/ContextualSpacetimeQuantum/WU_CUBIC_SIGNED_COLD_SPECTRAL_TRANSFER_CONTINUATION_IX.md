@@ -876,3 +876,9 @@ $$
 The actual warm invariants obey $0.08362<q<0.08363$, $0.03832<A<0.03834$ and $0.04737<B<0.04738$. The occupation cycle $\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})$ is nonzero. It is invariant under diagonal occupation rephasing and vanishes for a product density. The parity commutator is nonzero. Thus the theorem applies to this faithful nonproduct complex input and to an open neighborhood in the physical density space. [Exact coefficient and matrix replay](../../wu-warm-field-polynomial-473/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+### Relation of §472 to the earlier block comparisons
+
+The two-mode instance of Theorem 472.1 is the conditional comparison of [Continuation III, Theorem 155.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#155-exact-arbitrary-cold-eigenbasis-block-minimum), which also gives the exact fixed-last-marginal minimum. [Continuation VIII, Proposition 458.5](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md) gives a related comparison for an occupation-diagonal suffix. Section 472 extends the two-mode argument to an arbitrary signed prefix and allows the last-qubit basis to vary with the conditional state during iteration.
+
+## 追加锚（本行以下为增补区）

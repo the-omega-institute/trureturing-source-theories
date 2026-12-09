@@ -1,0 +1,4 @@
+### Relation of §472 to the earlier block comparisons
+
+The two-mode instance of Theorem 472.1 is the conditional comparison of [Continuation III, Theorem 155.1](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#155-exact-arbitrary-cold-eigenbasis-block-minimum), which also gives the exact fixed-last-marginal minimum. [Continuation VIII, Proposition 458.5](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md) gives a related comparison for an occupation-diagonal suffix. Section 472 extends the two-mode argument to an arbitrary signed prefix and allows the last-qubit basis to vary with the conditional state during iteration.
+
