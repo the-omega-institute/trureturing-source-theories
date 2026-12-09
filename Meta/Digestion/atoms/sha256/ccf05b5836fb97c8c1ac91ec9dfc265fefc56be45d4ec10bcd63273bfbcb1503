@@ -1,0 +1,22 @@
+**Theorem 97.4 (Four-edge-shortened Gram comparison and rate error).** For $T\ge40$ form $W_\delta^-$ at length $T-4$ using exactly the length-$T$ column labels, cutoffs and weights, with a zero column outside the shorter degree. These central labels also survive the shorter §92 deletion. Set
+$$
+ B_\delta=(W_\delta^-)^*W_\delta^-,\qquad B_\delta^V=(VW_\delta^-)^*(VW_\delta^-),\qquad
+ \varepsilon_T=4(17/25)^{T-4}.
+$$
+In each original sector,
+$$
+ G\succeq c_{\rm sel}\operatorname{diag}(B_0^V,B_1^V),\qquad
+ B_\delta-B_\delta^V\succeq0,\qquad \sum_{\delta,\nu}\operatorname{Tr}(B_\delta-B_\delta^V)\le\varepsilon_T,
+$$
+and hence $G\succeq c_{\rm sel}\operatorname{diag}(B_0,B_1)-c_{\rm sel}\varepsilon_TI$. With $A_\delta(t)=G_\delta+tI$, its actual Schur complements satisfy
+$$
+ S_1(t)=A_1(t)-D^*A_0(t)^{-1}D\succeq tI+c_{\rm sel}B_1^V,\qquad
+ S_0(t)\succeq tI+c_{\rm sel}B_0^V.
+$$
+Put $\bar d_T=192\cdot9(T+1)$, $M_T=\max\{1,\lceil(ET+\log\bar d_T)/\log2\rceil\}$ and $t_j=2^{-j}$. For all sufficiently large $T$, uniformly for $1\le j\le M_T$,
+$$
+ G+t_jI\succeq c_{\rm sel}\operatorname{diag}(B_0,B_1)+(t_j/2)I,\qquad
+ S_\delta(t_j)\succeq c_{\rm sel}B_\delta+(t_j/2)I.
+$$
+**Proof.** Apply both selectors to $W_0u_0+W_1u_1$ and sum squared norms; Theorem 97.3 gives the first inequality, including the null-orientation interaction. By Parseval, the omitted trace is bounded by the physical probability of missing a vertex, because $\alpha_\epsilon\le\prod_eq_e^{\epsilon_e}$. For a specified missing vertex the stationary start avoids it with probability $2/3$, and each later transition avoids it with probability at most $1-a/3=17/25$. Union over three vertices and sum the two classes gives $\varepsilon_T$. Each positive local error has norm at most this global trace. Minimizing the joint quadratic form over the other class proves the Schur bounds with full feedback. Finally $t_j\ge p_*/(2\bar d_T)$ and $-\log(17/25)\ge8/25>E$, so $c_{\rm sel}\varepsilon_T/t_j\to0$. The shortened cutoff remains the length-$T$ cutoff, not its rerounded length-$(T-4)$ value. $\square$
+

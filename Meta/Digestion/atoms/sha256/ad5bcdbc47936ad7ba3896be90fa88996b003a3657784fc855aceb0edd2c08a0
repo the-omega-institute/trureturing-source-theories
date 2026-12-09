@@ -1,0 +1,14 @@
+## 97. Weighted spectral windows and bounded physical conic selectors
+
+This append audits and develops `moving-pole-weighted-modes-20261210/mps/proof.txt` and its exact certificate against §§89–96 at Theory pin `8c20818deaa895b12abf943b6530a199cd12a163`. Every assertion below concerns one true block at $h=1$ in the original positive-real stationary experiment. The rate-$E$ upper bound and a slower infinite subsequence both remain unproved.
+
+Keep $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)>0$, $p_*=e^{-ET}$ and $E\le158/3110321$. Use the physical chart and Definition 94.1 exactly as in §96: an edge $(i,j)$ means $j\to i$; all nine endpoints and their 64 admissible masks are retained. For $\nu=(z,\epsilon)$,
+$$
+ n=2m+\epsilon,\quad d=(T-|\epsilon|)/2,\quad\alpha_\epsilon=(a/3)^{|\epsilon|},\qquad
+ f_{\ell,T,\nu}(\theta)[n]=3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\ell,e}(e^{\mathrm i\theta})^{m_e}
+ =\sum_{k=-d}^d a_{\ell,T,\nu,k}[n]e^{\mathrm i k\theta}.
+$$
+Here $N_z(n)$ counts actual legal paths, $\ell\in\{+,-,1\}$, $w_+=w_-=1/2$, and $w_1=1$ after merging the alternative's duplicate circle. Each component has one angle shared by its entire path; the hypothesis frames are independent. Count coordinates are the common isometry (90.6), not a full-count measurement. Only the original parity instrument is used physically; there is no onsite phase extension or new internal preparation.
+
+The columns of $W_{\delta,\nu}$ are $\sqrt{\alpha_\epsilon w_\ell}\,a_{\ell,T,\nu,k}$ with exactly the §92 deletion and $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. Set $G_\delta=W_\delta^*W_\delta$, $D=W_0^*W_1$, $G=\begin{pmatrix}G_0&D\\D^*&G_1\end{pmatrix}$ and $Q_\delta=\bigoplus_\nu W_\delta W_\delta^*$. Sector indices are suppressed in local formulas. Orientations occupy the same physical sector, with all their interactions retained; sector masses are never normalized. All rate logarithms are natural.
+

@@ -1,0 +1,22 @@
+**Theorem 97.3 (Bounded selectors using actual path multiplicities).** Put $d_v=q_{vv}$, $L=1+2r=77/75$, $\omega=e^{2\pi\mathrm i/3}$ and
+$$
+ \tau=(d_0+d_1+d_2)/L=1,\qquad x=(2/r)\sum_v\omega^vd_v=(1+\delta)\zeta,\qquad
+ y=(2/r)\sum_v\omega^{-v}d_v=(1+\delta)\zeta^{-1}.
+$$
+The homogeneous quadratics $s_0=(4\tau^2-xy)/3$ and $s_1=(xy-\tau^2)/3$ are the class indicators on both null orientations and the merged alternative. Writing $s_\delta(q)=\sum_s c_{\delta,s}q^s$ over the six degree-two loop monomials, their exact coefficient absolute sums and comparison constant are
+$$
+ C_0=45000+4(75/77)^2,\qquad C_1=45000+(75/77)^2,\qquad
+ c_{\rm sel}=(C_0^2+C_1^2)^{-1}=\frac{35153041}{142384824369140625}.
+$$
+For $T\ge4$, let $V$ restrict length-$(T-4)$ count rows to paths visiting all three vertices. On these rows define
+$$
+ (R_su)[n']=\sqrt{\frac{N_z(n')}{N_z(n'+2s)}}\,u[n'+2s],\qquad
+ L_\delta=\sum_s c_{\delta,s}R_s.
+$$
+Then $\|R_s\|\le1$, $\|L_\delta\|\le C_\delta$ and
+$$
+ L_0f_{\pm,T}=Vf_{\pm,T-4},\quad L_0f_{1,T}=0,\qquad
+ L_1f_{\pm,T}=0,\quad L_1f_{1,T}=Vf_{1,T-4}.
+$$
+**Proof.** The diagonal chart gives $xy=(4/r^2)(\sum_vd_v^2-\sum_{u<v}d_ud_v)$ and $\tau^2=(75/77)^2(\sum_vd_v^2+2\sum_{u<v}d_ud_v)$, proving the indicators and constants. For a fully visiting path of counts $n'$, insert $2s_v$ loops at the first occurrence of vertex $v$. Deleting those initial inserted loops recovers the path, proving the actual injection $N_z(n'+2s)\ge N_z(n')>0$. Distinct $n'$ map to distinct count coordinates, so $R_s$ is a contraction. Its multiplicity roots cancel exactly in $R_sf_{\ell,T}=q_\ell^sVf_{\ell,T-4}$, proving the identities. Both sides retain the single factor $3^{-1/2}$; coefficient extraction preserves $\sqrt{\alpha_\epsilon w_\ell}$ since the mask and masses are unchanged. Without $V$ the injection fails: a path missing a vertex cannot acquire a disconnected loop there. These operators prove inequalities and introduce no physical measurement. $\square$
+
