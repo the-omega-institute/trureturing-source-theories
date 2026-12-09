@@ -1,0 +1,88 @@
+**Theorem 466.1 (Failure of a monotone phase reduction outside the central square).**
+For every real $p\in[3,4]$ there exists $x_p\in[4/5,21/25]$ such that
+at every finite $0\le\beta_w\le\beta_c$, the exact cold-orbit minimum
+$F_p^*(\phi)=\min_U F_p(UR(x_p,2/5,\phi)^pU^*/T)$ satisfies
+$$
+ F_p^*(\pi+\delta)=F_p^*(\pi)-C(p,\beta_c)|\delta|+O(\delta^2),
+ \qquad C(p,\beta_c)>0.
+$$
+
+In particular $\phi=\pi$ is a strict local maximum of this envelope.
+Any extension of the phase comparison in §465 to this amplitude
+region must account for the change of sign near $\phi=\pi$.
+
+**Proof.** At $x=y=0$ the root has eigenvalues $1,2,16,32$.
+The crossed entries are a perturbation of norm at most $21/25$,
+so the root eigenvalues $r_1\le\cdots\le r_4$ in this proof lie in
+$[4/25,33]$ and $r_1+r_2+r_3=51-r_4<20$. Let $s=p-1$.
+Interpolate $z^s$ at these four eigenvalues with Hermite divided
+differences at repeated nodes. Write
+$$
+ R^s=c_0I+c_1 R+c_2 R^2+c_3 R^3,\qquad
+ c_3=z^s[r_1,r_2,r_3,r_4],\qquad
+ c_2=D_2-(r_1+r_2+r_3)c_3
+$$
+
+where $D_2=z^s[r_1,r_2,r_3]$. The integral formulas for divided
+differences give $c_3\ge0$ and $D_2\ge4/25$ from the third and second
+derivatives on the positive spectral interval. The coefficients
+depend smoothly on the characteristic coefficients even at
+multiple roots, by taking the holomorphic remainder of $z^s$
+modulo the characteristic polynomial on a contour around the
+positive spectrum.
+
+With $a,b,d$ from §464 put
+$$
+ \begin{aligned}
+ H_K&=c_2+(17+2b)c_3,& H_G&=H_K+ac_3,\\
+ H_U&=c_2+(a+34)c_3,& H_L&=H_U-bc_3 .
+ \end{aligned}
+$$
+
+Direct multiplication of $R^2,R^3$ gives high cold block
+off-diagonal entry $-id(xH_K+2yH_G e^{-i\phi})$ in $R^s$.
+Also $H_K\ge D_2+27c_3>0$ and $H_U\ge D_2>0$.
+At $\phi=\pi$ the bracket at $x=2y$ is $-2ayc_3\le0$, and at
+$x=(21/10)y$ it is $y(H_K/10-2ac_3)>0$, since $a<6/5$.
+Thus there is an $x_p$ with $x_p H_K=2yH_G$. The endpoint
+choices are $x_3=4/5$ and $x_4=6412840/7831249$.
+
+At this root the high transverse Bloch length vanishes at $\pi$.
+The low block off-diagonal entry there is $im$ with
+$m=d(2H_Ux_p-H_Ly)\ge3dyH_U>0$. When $\phi=\pi+\delta$,
+the two transverse lengths are $m+O(\delta^2)$ and
+$\kappa|\delta|+O(|\delta|^3)$, where $\kappa=2dyH_G>0$
+uses the coefficients at $\pi$. To see the even dependence of the
+coefficients and of all orbit-invariant terms in the remainder,
+conjugate the entrywise conjugate of $R(\pi+\delta)$ by
+$\operatorname{diag}(1,-1,-1,1)$ to get $R(\pi-\delta)$.
+The positive spectral floor makes traces of the required powers
+and logarithms smooth.
+
+Let $u,v$ denote the Bloch vectors in the low and high cold blocks
+of $R^s$. The root block vectors are $a_z e_z,b_z e_z$ with
+$a_z=-a/2$ and $b_z=-b/2$. The joint cold trace maximization
+pairs a single rotation in $SO(3)$ with the rank-two matrix
+$t_c^{p-1} b_z u e_z^{\mathsf T}+t_c a_z e_z v^{\mathsf T}$.
+Its maximum is the sum of its singular values, attained by an
+oriented singular frame because the third value vanishes.
+The total mixed trace is consequently a smooth even scalar part
+plus
+$$
+ 2\sqrt{N+2t_c^p|a_zb_z|\,|u_\perp|\,|v_\perp|},\qquad
+ N=\|t_c^{p-1} b_z u e_z^{\mathsf T}
+       +t_c a_z e_z v^{\mathsf T}\|_{\rm HS}^2 .
+$$
+
+Here $N$ is smooth and even, and $N_0=N|_{\delta=0}>0$ because the
+first term has a nonzero transverse component. The maximal mixed
+trace therefore grows by
+$2t_c^p |a_zb_z|m\kappa |\delta|/\sqrt{N_0}+O(\delta^2)$.
+The orbit minimum subtracts this trace with coefficient
+$\gamma_{p,t_c}/T$. The remaining mass and entropy terms are smooth
+and even, so the displayed expansion holds with
+$C(p,\beta_c)=2\gamma_{p,t_c}t_c^p|a_zb_z|m\kappa/(T_0\sqrt{N_0})$.
+The cusp concerns the exact cold remainder in the conditional
+bound. The full signed deficit also contains the warm terms.
+$\square$
+

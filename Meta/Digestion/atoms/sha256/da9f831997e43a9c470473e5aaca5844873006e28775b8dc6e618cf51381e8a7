@@ -1,0 +1,18 @@
+## 466. A phase cusp at every real exponent between three and four
+
+Use the literal signed CAR jumps and physical coefficients of
+(459.1)–(459.2). Fix the root $R(x,y,\phi)$ from §464 with
+$y=2/5$ and $4/5\le x\le21/25$. For $3\le p\le4$, let
+$T=\operatorname{Tr}R^p$ and $\rho=UR^pU^*/T$ where
+$U=\operatorname{diag}(U_0,U_1)$ with both $U_j\in U(2)$.
+The conditional cold remainder is
+$$
+ F_p(\rho)=E_{p,t_c}(\rho;J_c)-\alpha_p(\beta_c)
+    \bigl[k_{\beta_c}(\operatorname{Tr}\Pi_0\rho)+S(P_c\rho)-S(\rho)\bigr].
+$$
+
+Here $t_c=\exp(\beta_c/p)$, $k_{\beta_c}$ is binary relative entropy
+to $\operatorname{diag}(1,e^{\beta_c})/(1+e^{\beta_c})$, and $P_c$
+pinches the two cold blocks. This is the remainder in the physical
+conditional bound of §462. [Wu, arXiv:2610.33686v1, §3](https://arxiv.org/html/2610.33686v1#S3.E54)
+
