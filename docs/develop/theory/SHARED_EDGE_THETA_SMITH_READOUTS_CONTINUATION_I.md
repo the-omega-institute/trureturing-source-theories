@@ -1764,3 +1764,25 @@ The native full-current interval $[44,45]$ remains open.
 [Physical whole-word replay](../smith-native-scalar-48/cyclic_row.py) checked 745,632 legal words in moduli two through nine with at most eight further queries. The universal conclusion follows from the algebraic strategy above.
 
 ## 追加锚（本行以下为增补区）
+
+## 49. Full current after the scalar continuation prefix
+
+**Theorem 49.1 (The 36-query prefix forces nine more queries for full current).** In the native prism of §§45–48, take three static substitutions and any modulus $d\ge2$. Condition on the exceptional prefix of Theorem 48.1 in which the first twenty replies are $1$ on $U_e$ and zero elsewhere, and the next sixteen are the second probes outside row $e$, all zero. The exact continuation cap for the full residue current is nine original physical queries. This cap applies also to the full modular Hodge response of §45.8 at every prime power. The scalar gain has a continuation with at most eight queries on this prefix.
+
+*Proof.* Restrict the honest current to row $e$ and its two forced endpoint verticals. In the order $U,P,L,Q$, use the four integral coefficient vectors
+$$
+(0,0,0,0),\quad (1,-1,0,0),\quad (1,0,-1,0),\quad (1,0,0,-1).
+$$
+Their sum on the row vanishes and their signed endpoint verticals are forced by the upper sum $x+y$. They are integral circulations with all outside horizontal currents zero, by the incidence description in §45.1. Each has spent exactly one discrepancy on the prefix. The remaining capacities on the four horizontal types are $3,4,3,4$, and the two verticals are single-use physical coordinates. Outside coordinates all have common zero prediction.
+
+For every available query type the honest replies amongst these four currents consist of two symbols, including the normalized endpoint types. Identify the two symbols on each type with $0,1$. This gives the prediction rows
+$$
+(0,0,0,0,0),\quad(1,1,0,0,0),\quad(1,0,1,0,1),\quad(1,0,0,1,1).
+$$
+The last column denotes the common normalized vertical type with two available edges. The two symbols on each of the other columns are distinct for every $d\ge2$. Use only those replies for the lower bound.
+
+Here is the finite adversary certificate. The state records the five remaining capacities and the four costs after the prefix, clipped at three. A current remains feasible if its new cost is at most two. A state with at most one feasible current is winning. At horizon zero any other state loses. Otherwise a state wins exactly when there is a fresh query type whose two reply successors both win at the preceding horizon. A successor lowers one capacity and increments the costs of all predictions unequal to the reply. The included exact replay evaluates this recurrence and certifies that the initial state $((3,4,3,4,2),(0,0,0,0),8)$ loses. Every noneliminated current on a transcript extends to a static physical word by making its fresh replies honest. Probes of outside or already read coordinates cannot defeat the adversary because they can repeat the common or earlier reply respectively. Finiteness of the true residue and substituted-word set also lets one fix a seed in the intersection of all probability-one success and cap events for private randomized exact policies.
+
+Theorem 45.6 gives a continuation of at most nine on the stated prefix for the full current. Theorem 48.1 gives the scalar continuation of at most eight. On prime-power coefficients, §45.8 identifies the full Hodge response with the full current by the invertible operator $I+p\Delta_1$, whose inverse on the same complex is $\sum_{j=0}^{k-1}(-p\Delta_1)^j$ modulo $p^k$. The physical queried positions, error budget and integral lifts are the same. The theorem leaves the unrestricted full-current cap in $[44,45]$. [Exact recurrence replay](../smith-full-current-prefix-49/replay.py) $\square$
+
+## 追加锚（本行以下为增补区）
