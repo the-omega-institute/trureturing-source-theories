@@ -1,0 +1,15 @@
+**Corollary 72.2 (An arbitrary exponential scale in causal decisions).** For the pair in Theorem 72.1, let every query at a chosen age in $(0,T]$ have independent real Gaussian noise of standard deviation $\delta>0$. With $N$ queries, the optimal equal-prior testing error over causal policies with a private seed is $\mathsf\Phi(-\sqrt N\,M_T/(2\delta))$, where $M_T$ is the supremum of the absolute heat difference over the age window. It satisfies
+$$
+ M_T\sim \frac{|C|}{\sqrt{\pi d}}(T/d)^{2\alpha-3/2}e^{-d^2/T}
+$$
+for instantaneous heat, and the analogous equivalent with $\alpha+1$ for cumulative heat. Thus at fixed noise, keeping the error below any fixed number in $(0,1/2)$ requires and suffices to have $N$ of order $T^{3-4\alpha}e^{2d^2/T}$ for instantaneous heat.
+
+*Proof.* The affine Gaussian simulation of Corollary 71.2 applies to these two fixed response functions. In detail, write $m(t)$ and $d(t)$ for their mean midpoint and difference, and choose a maximizing age $t_*$ with $|d(t_*)|=M_T$. From a fresh independent observation $Z$ at $t_*$ and an independent standard normal $W$, generate the value
+$$
+ m(t)+\frac{d(t)}{d(t_*)}(Z-m(t_*))
+       +\delta\sqrt{1-\bigl(d(t)/d(t_*)\bigr)^2}\,W.
+$$
+It has the correct Gaussian variance and conditional mean under both labels. Simulating with fresh independent draws at each step reproduces the full causal transcript, including conditioning on the original private seed. Repeating the best age is itself allowed and its equal-prior error gives the claimed optimum. For small $T$ their maximal absolute difference is asymptotic to its equivalent at $T$ since the leading function is increasing on the interval and the relative asymptotic bounds are uniform on $(0,T]$. Substitution into the exact Gaussian error expression gives the result. $\square$
+
+The construction works on one fixed star for each prescribed $k$. Both ground vectors are chosen before the observation window or the private seed. It uses the physical heat supplier of §§65–66 and the same equal-thermal-length current matrix as §§69 and 71.
+
