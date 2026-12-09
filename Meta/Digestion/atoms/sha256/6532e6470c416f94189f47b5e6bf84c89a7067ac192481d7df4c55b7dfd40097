@@ -1,0 +1,22 @@
+## 76. Exact adaptive classification on a calibrated grounded-flux path
+
+Use the connected physical star and ground path $\gamma(x)$ of
+[Theorem 63.6](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#63-physical-heat-recovery-on-a-fixed-metric-graph-with-finite-robin-grounds),
+with the path shortened to $0\le x\le a$ as needed. All physical masses,
+edges and the specified low spectrum and scalar calibration readings
+are common. The missing endpoint ground is $\gamma_1(x)=x$.
+The actual grounded flux index differs by one between $x=0$ and $x>0$,
+as in Corollary 63.7 of that volume.
+
+Let $A_x$ be the scalar generator and let $B$ include the
+finite-dimensional unit-mass vertex space. Allow full vertex heat
+matrix readings $B^*e^{-tA_x}B$ at $t>0$ and full vertex impedance
+matrix readings $B^*(A_x+s)^{-1}B$ at $s\ge0$. Each query returns one
+matrix with independent additive Gaussian noise of standard deviation
+$\sigma_H>0$ or $\sigma_R>0$ in its listed entries. The variance and
+entry convention are held fixed under both labels. Equivalently the
+mean $f_x(q)$ is the vectorized matrix divided by that standard
+deviation and the observation has identity noise covariance. The same
+conclusions hold if queries are restricted to individual entries
+and the allowed heat entries include $(1,1)$.
+

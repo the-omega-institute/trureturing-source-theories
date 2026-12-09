@@ -1,0 +1,25 @@
+**Corollary 76.2 (Exact bounded-noise threshold).** On the same
+calibrated path suppose each standardized vector has error in the
+Euclidean ball of radius $\delta$. For $N\ge1$ and $\eta>0$
+there is exact worst-case classification if $2\delta<M(\eta)$,
+and the minimax randomized error is $1/2$ if $2\delta\ge M(\eta)$.
+For the unrestricted positive stratum the latter holds at
+every $\delta>0$.
+
+**Proof.** The projected midpoint test at $q_\eta$ succeeds below
+the threshold because the projected means are separated by
+at least $M(\eta)$. At and above the threshold, the midpoint
+response map for the pair $(0,\eta)$ is admissible at every query.
+The two underlying error maps can be fixed before the private seed.
+Both models then have identical transcripts even under adaptive
+queries and repetition. A fair guess attains the lower bound.
+For the unrestricted stratum choose $\eta$ small enough that its
+pair meets the threshold. $\square$
+
+The exact scalar calibration is the one in Theorem 63.6, including
+arbitrary prescribed finite families of scalar ages and shifts from
+its hypotheses. The new minimax statement uses one physical
+ground-presence stratum on that same calibration path and permits
+all adaptive queries in the stated vertex instruments. The full
+two-arm model away from the path is a larger composite experiment.
+
