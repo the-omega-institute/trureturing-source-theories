@@ -3867,3 +3867,39 @@ For (954.7) the two conditional pure vectors are related exactly by the retained
 The physical inputs derive from Volume XIV §§953–954. The comparison uses the Helstrom formula and the state-simulation convention of Volume XV §981. It identifies the additional reverse cost of keeping the ordinary return as an actual comparison label.
 
 ## 追加锚（本行以下为增补区）
+
+## 1072. A Helstrom measurement can lose more for simulation than for binary testing
+
+**Proposition 1072.1 (Exact simulation and testing losses for a symmetric record).**
+Let two pure states have squared overlap $f\in(0,1)$ and write $s=\sqrt{1-f}$ and $c=\sqrt f$. In a basis of their plane their Bloch vectors are $(s,0,c)$ and $(-s,0,c)$. Measure with the two effects $(I\pm(v/s)X)/2$, where $0<v\le s$ and $X$ is the Pauli matrix in the horizontal direction. The resulting laws are $((1+v)/2,(1-v)/2)$ and its swap. The reverse state-simulation deficiency is
+$$
+ e_{\rm sim}=\tfrac12\operatorname{dist}\left((s,c),
+                                   \{(x,z):x^2/v^2+z^2\le1\}\right).
+$$
+The largest binary zero-one Bayes gap over all priors is
+$$
+ e_{\rm test}=\tfrac12\bigl(\sqrt{s^2+c^2v^2}-v\bigr).
+$$
+Both quantities give optimized losses for the same classical record.
+
+**Proof.**
+Project all candidate outputs into the pure-pair span with a fixed replacement state for leakage. This CPTP compression fixes both targets, so it weakly improves the maximum error. Symmetrize the decoder over the swap of the two outcomes and the rotation by $\pi$ about the vertical Bloch axis. Convexity of the trace norm gives a decoder of no larger worst-label error. Thus its two prepared states can be taken to have Bloch vectors $(u,w,z)$ and $(-u,-w,z)$ with $u^2+w^2+z^2\le1$. Removing $w$ weakly improves both distances. The decoded null vector is $(vu,0,z)$, and the alternative is mirrored. Minimizing over the disk gives the ellipse formula, with an attaining measure-and-prepare channel at the nearest point. For example the nearest point is $(v^2s/(v^2+\alpha),c/(1+\alpha))$, where $\alpha>0$ uniquely solves
+$$
+ \frac{v^2s^2}{(v^2+\alpha)^2}+\frac{c^2}{(1+\alpha)^2}=1 .
+$$
+Indeed the target is outside the ellipse, the left side decreases strictly from a value above one to zero, and the formula is the normal equation of the projection.
+
+For prior $\pi$ on the null, put $q=|2\pi-1|$. The two weighted signed trace norms are $\sqrt{s^2+c^2q^2}$ for the pure experiment and $\max(v,q)$ for the measured experiment. For the pure norm use $s^2+c^2q^2\ge q^2$, and for the measured norm use the two classical coordinates. Their difference increases for $q\le v$. For $q\ge v$ its derivative is $c^2q/\sqrt{s^2+c^2q^2}-1<0$. Hence the largest Bayes gap occurs at $q=v$ and equals the stated expression. $\square$
+
+**Corollary 1072.2 (Strict separation on physical matched Petz returns).**
+Use the all-environment-marginals-matched family (954.7) with $N\Delta\to\log2$ along the attaining critical sequence. There is an actual collective equal-prior Helstrom measurement for the source and ordinary return such that the resulting reverse state-simulation deficiency exceeds its largest binary Bayes gap in the limit. The limiting gap is bounded below by
+$$
+ \frac{3+\sqrt3-\sqrt5-\sqrt6}{4\sqrt2}>0.
+$$
+
+**Proof.**
+The controlled flag reflection in §1071 aligns the source and return exactly to a common independent fair environmental flag and a pure pair at each $N$. The pair overlap tends to $f=1/2$ by Corollary 954.2. Apply the physical two-outcome pure Helstrom projector on the pair span, completing it to a POVM on the whole retained tensor space. The common independent flag leaves every testing criterion and state-simulation error unchanged by the insertion and discard channels. Thus Proposition 1072.1 applies at the actual overlaps with $v=s$ and gives the limits by continuity. At $s=c=v=1/\sqrt2$, the unit direction $(\sqrt3/2,1/2)$ gives a support lower bound for the Euclidean distance to the ellipse. Its inner product with the target is $(1+\sqrt3)/(2\sqrt2)$ and its support on the ellipse is $\sqrt5/(2\sqrt2)$. Half their difference bounds $e_{\rm sim}$ below, while $e_{\rm test}=(\sqrt6-2)/(4\sqrt2)$. Subtraction gives the claimed positive constant. $\square$
+
+This measurement has the same optimal equal-prior binary risk as the joint Petz experiment. The reverse simulation criterion probes whether the two quantum states can be re-prepared together from the classical output. The result uses the same physical pair as §954 and a different collective measurement from the one-sided projection of §1071.
+
+## 追加锚（本行以下为增补区）
