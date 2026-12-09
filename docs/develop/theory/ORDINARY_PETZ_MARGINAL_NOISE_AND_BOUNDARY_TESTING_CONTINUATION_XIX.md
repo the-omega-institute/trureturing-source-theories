@@ -990,3 +990,72 @@ The assumed scales give $\Delta\sim bL$ and the bound on $H$ gives $H\to1$. For 
 The loss and testing claims use the source–reference experiment. Uniform compression in the strict ordinary Petz score-excess class remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1093. Sharp environment width for retaining loss at small phases
+
+Use the controlled-phase model of Theorem 1089.1 with retained source $A=I/2$ and transverse reference $B=(I+bX)/2$, $0<b<1$. Let $L$ be a sign-symmetric variable with total probability $4^{-j}/Z_n$ at absolute value $2^j$, for $1\le j\le n$, where $Z_n=\sum_{j=1}^n4^{-j}$. Give its $2n$ labels the phases $z_L=e^{i\theta L}$ with $0<\theta 2^n\le1/4$. Let $\tau_0$ be the faithful diagonal environmental density with these weights. The retained marginals are $P=I/2$ and $Q=(I+b\mu X)/2$ with $\mu=\mathbb E\cos(\theta L)$. The original relative entropy loss is
+
+$$
+\Delta=\frac12\log\left(1+\frac{b^2(1-\mu^2)}{1-b^2}\right)>0.
+$$
+
+**Theorem 1093.1 (Sharp order of the loss fraction for arbitrary quantum outputs).** In this experiment every environmental CPTP map to dimension $k$ preserves both actual retained marginals and has actual loss fraction $\Delta'/\Delta\le C_b k/n$. One may choose $C_b$ to grow at most as $(1-b)^{-3}$ as $b\uparrow1$. For every $2\le k\le 2n$ a physical $k$-label encoder on these inputs retains a fraction at least $(1-b^2)(k-1)/(8n)$. Exact retention is achieved at $k=2n$. Thus for fixed $b$ the optimum has order $\min(1,k/n)$ for $k\ge2$.
+
+*Proof.* Set $C_0=16/3$. The geometric tail gives $\Pr(|L|>t)\le C_0/t^2$ for all $t>0$, since $Z_n\ge1/4$. Therefore for any function $g$ of the labels with $0\le g\le1$,
+
+$$
+\mathbb E(|L|g)
+\le \int_0^\infty\min\{\mathbb E g,C_0/t^2\}\,dt
+=2\sqrt{C_0\mathbb E g}.
+\tag{1093.1}
+$$
+
+The mean of $L$ is zero and its second moment is $n/Z_n$.
+
+Every environmental map on these two actual inputs is described by its output densities $\tau_L$ on the diagonal label projectors. The programs can be arbitrary noncommuting densities. Write $\Omega=\mathbb E\tau_L$. The compressed source is $\rho'=I/2\otimes\Omega$. The compressed reference is $D+K$ with
+
+$$
+D=Q\otimes\Omega,\qquad
+K=\frac b2(X\otimes C+Y\otimes S),\qquad
+C=\mathbb E[(\cos(\theta L)-\mu)\tau_L],\qquad
+S=\mathbb E[\sin(\theta L)\tau_L].
+$$
+
+The sign of $Y$ can be changed by the phase convention. Here $\Delta'=\operatorname{Tr}\rho'(\log D-\log(D+K))$. All matrix logarithms can be taken on the supported output. Since each rotated reference qubit lies between $(1-b)I/2$ and $(1+b)I/2$, $D+K\ge (1-b)D/(1+b)$.
+
+Let $R_t=(D+tI)^{-1}$. The exact resolvent difference is $-R_t K R_t+R_tK(D+K+tI)^{-1}K R_t$. In the eigenbasis of $X$ and $\Omega$, write $p_i>0$ for the supported eigenvalues of $\Omega$ and $a_\epsilon=(1+\epsilon b\mu)/2$. The first term integrated against the compressed source gives $-\sum_{\epsilon,i} K_{\epsilon i,\epsilon i}/(2a_\epsilon)=0$, since the diagonal block traces of $K$ are $\pm(b/2)\operatorname{Tr}C=0$. It follows from the integral identity for the logarithm that
+
+$$
+\Delta'\le\frac{1+b}{1-b}
+\sum_{\epsilon i,\delta j}\frac{p_i}{2}
+|K_{\epsilon i,\delta j}|^2G(a_\epsilon p_i,a_\delta p_j),
+\qquad
+G(x,y)=\int_0^\infty\frac{dt}{(x+t)^2(y+t)}.
+\tag{1093.2}
+$$
+
+Group the eigenvalues into intervals $(P_m/2,P_m]$ with $P_m=2^{-m}$, and let $d_m$ be their multiplicities in each interval. For unit vectors $u,v$ in the respective spectral subspaces of indices $m,\ell$, positivity gives $g=|\langle u,\tau_L v\rangle|\le1$ and $\mathbb E g\le\sqrt{P_mP_\ell}$. By (1093.1) and $|\sin(\theta L)|\le\theta|L|$, the corresponding block of $S$ has operator norm at most $2\sqrt{C_0}\theta(P_mP_\ell)^{1/4}$. Since $|\cos(\theta L)-\mu|\le\theta(|L|+\mathbb E|L|)$, the bound for the corresponding block of $C$ is $4\sqrt{C_0}\theta(P_mP_\ell)^{1/4}$. Its squared Hilbert–Schmidt norm is bounded by its squared operator norm times $\min(d_m,d_\ell)$, and likewise for $S$.
+
+Put $q_\ast=(1-b)/2$. Monotonicity and homogeneity of $G$ imply $G(a_\epsilon p_i,a_\delta p_j)\le q_\ast^{-2}G(p_i,p_j)$. For $y\ge x$, $xG(x,y)\le1/y$. For $0<y\le x$, splitting the integral defining $G(1,y/x)$ at one gives $xG(x,y)\le[\log(2x/y)+1/2]/x$. Thus, for the two intervals above, $p_iG(p_i,p_j)\le 10(1+|m-\ell|)/\max(P_m,P_\ell)$. In the $X$ basis the two Pauli terms of $K$ occupy distinct diagonal and off-diagonal blocks. Substitution of the Hilbert–Schmidt bounds in (1093.2) gives
+
+$$
+\Delta'\le
+\frac{80b^2C_0(1+b)}{q_\ast^2(1-b)}\theta^2
+\sum_{m,\ell}\min(d_m,d_\ell)(1+|m-\ell|)\,2^{-|m-\ell|/2}.
+$$
+
+The sum is at most $k\sum_{z\in\mathbb Z}(1+|z|)2^{-|z|/2}$. The original loss is at least $b^2\theta^2 n/(8Z_n)$, using $1-\cos(\theta L)\ge\theta^2L^2/4$ and $\log(1+y)\ge y/(1+y)$. This yields the upper bound with the stated dependence on $b$.
+
+For the matching order, record $k-1$ individual labels and give the other labels one common record. With $\nu$ the conditional phase mean for a record, the actual compressed loss is the Jensen gap $\mathbb E F(\nu)-F(\mu)$ for $F(x)=-\frac12\log(1-b^2|x|^2)$ on the unit disk. Its Hessian is at least $b^2 I$ in real coordinates. The gap is therefore at least $(b^2/2)\mathbb E|\nu-\mu|^2$. For each singleton with $|L|=2^j$, $|\nu-\mu|\ge|\sin(\theta L)|\ge\theta2^j/2$ because $\mu$ is real. Each selected singleton contributes at least $\theta^2/(8Z_n)$ to the variance. The upper bound $\Delta\le b^2\theta^2 n/[2(1-b^2)Z_n]$ then gives the stated fraction. Recording all labels reproduces the original joint divergence. $\square$
+
+**Corollary 1093.2 (Faithful coherent and jointly collapsing references).** Keep the same weights and phases and let $\chi=\sum_L\sqrt{\Pr(L)}|L\rangle$. Replace $\tau_0$ by $\tau_\varepsilon=(1-\varepsilon)\tau_0+\varepsilon|\chi\rangle\langle\chi|$ for $0<\varepsilon<1$. This faithful environment is coherent in the phase basis. The upper fraction bound becomes $(1-\varepsilon)C_b k/n+\varepsilon$, and the lower construction of Theorem 1093.1 keeps its fraction. For $\varepsilon=1/n$ and $\theta=4^{-n}$ with $n\ge2$, retaining a fixed positive fraction at fixed $b$ requires order $\log(1/\Delta)$ output dimension. There is also an actual simultaneous collapse with $b_n=1-n^{-1/6}$, for which the retained reference tends to rank one, the original environment rank is $2n$, the loss tends to zero, and every fixed output dimension has vanishing retained fraction.
+
+*Proof.* The two components have identical phase weights and retained marginals. The original divergence is $D(A\Vert B)$ for either component, by the controlled unitary. Joint convexity after the environmental map bounds the encoded divergence by the same mixture of encoded divergences. For the pure environmental component use data processing to bound its loss by $\Delta$. The singleton encoder measures phase first, giving the same encoded inputs for the two components. Finally $\Delta=\Theta_b(n16^{-n})$ for fixed $b$ and $\Delta=O(n^{7/6}16^{-n})$ for the displayed $b_n$, by the bounds in the theorem. The upper fraction in the latter case is $O(k/\sqrt n)+1/n$. $\square$
+
+**Proposition 1093.3 (Ordinary score on the diagonal-input case).** At fixed $b$ the uncompressed ordinary Petz score of the diagonal-environment construction in Theorem 1093.1 is $O_b(1/n)$.
+
+*Proof.* On each actual phase block, with rotated reference $B_z$, the conditional ordinary return is $R_z=\sqrt{B_z}Q^{-1}\sqrt{B_z}/2$. Subtract $I/2$ inside the same block using $B_z^{-1}$. The two reference floors are at least $q_\ast$, and the resolvent identity gives $\|R_z-I/2\|_1\le O_b(\|B_z-Q\|_1)$. This last norm is at most $b\theta(|L|+\mathbb E|L|)$. Averaging over the original labels and using (1093.1) gives ordinary residual $O_b(\theta)$, while $\Delta\ge b^2\theta^2 n/(8Z_n)$. $\square$
+
+The matrix replay evaluates the actual finite output losses for noncommuting programs and checks the cancellation in the integrated first variation, including program spectra with very small positive eigenvalues. [Matrix replay](../petz-small-loss-width-1093/replay.py)
+
+## 追加锚（本行以下为增补区）
