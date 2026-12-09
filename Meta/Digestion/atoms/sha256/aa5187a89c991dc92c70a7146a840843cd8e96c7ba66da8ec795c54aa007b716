@@ -1,0 +1,140 @@
+**Theorem 465.1 (A finite temperature interval with all warm subcap fields).**
+For $12\le t_c\le24$, $1\le t_w\le t_c$, put
+$D=d_{t_c}\otimes d_{t_w}$, $\alpha_c=\alpha(t_c)$,
+$\alpha_w=\alpha(t_w)$ and $\theta=1-\alpha_c/\alpha_w$.
+Let $U=\operatorname{diag}(U_0,U_1)$ with arbitrary
+$U_0,U_1\in U(2)$, set $T=\operatorname{Tr}R^3$, and define
+the faithful density $\rho=UR^3U^*/T$. Use $E_c,E_w$ for the
+physical energies (462.2) at the listed odds and actual CAR jumps,
+and $g=E_w(\rho)-E_w(P_c\rho)$ for their signed warm gain.
+Then the actual normalized deficit satisfies
+
+$$
+ E_c(\rho)+E_w(\rho)-\alpha_c D_{\rm rel}(\rho\Vert D)
+ >
+ \frac1{100000}+\frac{383}{2400T}+\frac{2xy}{T}(1+\cos\phi)
+ +\theta E_w(\rho)+(1-\theta)g .
+$$
+
+The homogeneous original inequality follows for the positive observable
+$D^{-1/6}URU^*D^{-1/6}$ by multiplying by $T$.
+
+*Proof.* For $L=\log t$ the ratio before the factor $3/4$ in
+$\alpha$ is $F(L)/L$ where $F(L)=2\sinh L/(1+2\cosh L)$.
+The derivative of $F$ is $(2\cosh L+4)/(1+2\cosh L)^2$,
+strictly decreasing for $L>0$. Thus $F(L)/L$ is decreasing
+and $\theta\ge0$. The same conditional warm entropy identity
+as (462.10) yields
+$\Delta\ge E_c-\alpha_c[k_{t_c}(q)+H]+\theta E_w+(1-\theta)g$,
+where $q=\operatorname{Tr}\Pi_0\rho$,
+$k_t(q)=D_{\rm rel}((q,1-q)\Vert(1,t^3)/(1+t^3))$ and
+$H=S(P_c\rho)-S(\rho)$. Indeed the warm conditional states
+use the one-mode bound with coefficient $\alpha_w$. Cold parity
+twirling preserves the signed warm jump and contracts its
+energy, so $g\ge0$. The modular transport of (462.8) applies
+at these fields with the same rates.
+
+Write $t=t_c$, $Q=\operatorname{Tr}\Pi_0R^3$ and $B=T-Q$.
+The homogeneous entropy is
+$K_t=T k_t(Q/T)+\operatorname{Tr}(R^3\log R^3)
+-\operatorname{Tr}[(P_c R^3)\log(P_cR^3)]$.
+Joint orbit optimization as in §462 gives the minimum
+raw cold remainder $f_*=\gamma(t)(t^3Q+B-J_t)-\alpha(t)K_t$,
+where $J_t$ is the joint maximum of the two cold traces
+with weights $t^2,t$. This formula keeps the same rotation
+in both terms.
+
+To compare phases put $c=\cos\phi$. The mass polynomials of §464
+are phase independent. Its spectral and pinched entropy derivatives
+therefore still satisfy
+$\partial_c\operatorname{Tr}(R^3\log R^3)<(243/64)xy$
+and
+$\partial_c\operatorname{Tr}[(P_cR^3)\log(P_cR^3)]>(6517/250)xy$.
+In the joint maximum use the two squared transverse lengths
+$d^2 A_c,d^2 B_c$ and the longitudinal coordinates
+$-u_A,-u_B,a_z,b_z$ of §464. The square root in $J_t$
+is bounded below by $t^2 u_A |b_z|>39t^2$, since $u_A>26/5$.
+The derivative of its argument is
+
+$$
+ 4d^2xy(t^4b_z^2+t^2a_z^2)
+       +2t^3\,\partial_c\sqrt{C_a C_b},
+$$
+
+with $\partial_c\sqrt{C_a C_b}\le2(3/5)8(9/4)(17/4)xy$.
+Consequently
+
+$$
+ \gamma(t)\,\partial_c J_t\le xy\left[
+ \frac{1296}{39t}+\frac{729}{3900 t^3}+\frac{8262}{780 t^2}\right]
+ <\frac{57}{20}xy .
+$$
+
+Since $\alpha(t)\ge\alpha(24)>2/9$, these estimates imply
+$\partial_c f_* > 2xy$ on the full phase interval. Integration
+reduces the amplitude and temperature comparison to $\phi=\pi$
+and gives the additional raw margin $2xy(1+c)$.
+
+At that phase the exact rational replay verifies
+$f_*-T/100000>1/3$ at the $21^2\cdot49$ grid vertices,
+with amplitude steps $1/100$ and temperature step $1/4$.
+The four root eigenvalues, the two pinched blocks and the
+Bloch coefficients are computed once at each amplitude pair.
+At each temperature the replay combines them with the actual
+thermal coefficients and relative entropy. The recorded
+least lower endpoint is greater than $0.4258$.
+
+To interpolate, fix a common $U$. In each amplitude direction
+the raw comparison function $f_U-T/100000$ has upper curvature
+less than $3200$. The product-rule and entropy Hessian bounds
+are those of §463. The gradient bound here is $\|\nabla K_t\|<20$
+from $9/1000<Q/T<3/250$, the binary Gibbs log terms of norm less
+than six, and $\|\log R^3-\log(P_cR^3)\|<14$. Each amplitude
+direction has squared Hilbert–Schmidt norm two, while
+$\alpha(t)<7/25$ and
+$\gamma(t)(t^3+t^2+t+1)<157/64$. These give the claimed
+curvature bound through
+$6\cdot33[157/64+(7/25)20]\cdot2<3200$.
+
+For the temperature direction, write
+$K_t=K_{\rm base}+3Q\log t+T\log(1+t^{-3})$, so that
+$0<K_t'\le3Q/t$ and $K_t''\ge-3Q/t^2$.
+Also $\alpha''(t)>0$ on $[12,24]$ and
+$|\alpha'(t)|\le1/64$. For a direct check write
+$s(t)=(t^2-1)/(t^2+t+1)$ and $L=\log t$. On this interval
+$s>9/10$, $0<s'<(27/20)t^{-2}$ and
+$s''>-(31/10)t^{-3}$ by differentiating the rational function.
+After multiplication by $t^2L^3$, the second derivative of
+$s/L$ is $t^2 L^2 s''-2t Ls'+s(L+2)$.
+It is positive since $2<L<16/5$ and $t\ge12$.
+The first derivative estimate follows from $\alpha'\le0$ and
+$|\alpha'|\le3/(4t L^2)$.
+
+For fixed $U$ the two unweighted mixed energy traces are
+nonnegative and independent of $t$. The denominators give
+positive second derivatives of $t^2/(1+t^3)$ and $t/(1+t^3)$
+for $t\ge12$, so the mixed terms contribute nonpositively to
+the upper curvature. The field part is
+$(9/4)[Q+(B-Q)/(1+t^3)]$, with upper curvature
+$27T/t^5$. Since $K_t\ge0$, the upper curvature of
+$-\alpha(t)K_t$ is at most
+$2|\alpha'(t)|3Q/t+\alpha(t)3Q/t^2$. Use $Q<400,T<38000$,
+and $\alpha(t)\le3/8$ to bound the total by
+
+$$
+ \frac{27\cdot38000}{12^5}
+ +\frac2{64}\frac{3\cdot400}{12}
+ +\frac38\frac{3\cdot400}{12^2}<12 .
+$$
+
+Successive chord bounds in the three coordinates therefore cost at
+most $2/25+3/32$. Because all vertex bounds hold at the same fixed
+$U$, the cold minimum between the vertices has raw surplus greater
+than $1/3-2/25-3/32=383/2400$. The signed conditional split and
+the phase bound prove the theorem. $\square$
+
+The exact replay checks the spectral and thermal inequalities with
+rational outward bounds. It evaluates 441 sets of spectral data
+and 21,609 vertices before the analytic comparison on 19,200
+closed cells. [Exact replay](../../wu-cubic-temperature-465/replay.py)
+
