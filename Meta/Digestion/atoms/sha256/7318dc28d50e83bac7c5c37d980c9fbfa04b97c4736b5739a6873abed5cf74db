@@ -1,0 +1,37 @@
+**Theorem 1071.1 (Critical curve with exact equality of source and return environment).**
+For each $\lambda>0$ there are real two-qubit physical tuples with $\operatorname{Tr}_E A=P$, $\operatorname{Tr}_E B=Q$, and $\operatorname{Tr}_H A=\operatorname{Tr}_H Y=I/2$ at every step. Along a sequence of $N$ copies the relative radius tends to zero and $N\Delta\to\lambda$. They attain the sharp upper curve of Theorem 953.1,
+$$
+ T(A^{\otimes N},Y^{\otimes N})\longrightarrow \sqrt{1-g},\qquad
+ T(P^{\otimes N},S^{\otimes N})\longrightarrow 1-g,\qquad
+ g=\exp(-3\lambda/2).
+$$
+The upper curve therefore stays sharp with exact equality of the two environmental records, even for faithful sources.
+
+**Proof.**
+In the real two-qubit construction of §953 use $\psi=(\sqrt{1-p},\sqrt p)^{\mathsf T}$, $P=\psi\psi^{\mathsf T}$, $Q=\operatorname{diag}(\delta,1)/(1+\delta)$, $\tau=I/2$, and replace the relative direction by
+$$
+ W=\begin{pmatrix}
+ -3\sqrt p/(1-p)&(1-p)^{-1/2}\\
+ (1-p)^{-1/2}&p^{-1/2}
+ \end{pmatrix}.
+$$
+For $B=Q\otimes\tau+(t/2)Q^{1/2}WQ^{1/2}\otimes\sigma_x$ the true retained reference marginal is $Q$. In the environmental sign basis the two return blocks are $u(st)u(st)^{\mathsf T}/2$, where
+$u(a)=\sqrt{Q+a Q^{1/2}WQ^{1/2}}\,Q^{-1/2}\psi$.
+The identity $\psi^{\mathsf T}W\psi=0$ gives $\|u(a)\|^2=1$ exactly. The flag weights of the source and of the actual return are therefore both fair.
+
+At fixed $p,\delta$, the mixed Sylvester derivative is
+$$
+ u'(0)=\frac{K_\delta}{\sqrt{1-p}}(-\sqrt p,\sqrt{1-p})^{\mathsf T},
+ \qquad K_\delta=(1+\sqrt\delta)^{-1}+\tfrac12 .
+$$
+Write $h=\|u'(0)\|^2$. The loss energy $\mathcal E$ is the quadratic form of (952.5) evaluated on the physical direction. For the old direction in §953 its value $\mathcal E_{\rm old}$ tends to $3/2$ as $\delta\downarrow0$ at fixed $p$. For the added diagonal direction its value is $(1-p)W_{00}^2/2=9p/(2(1-p))$. This follows in the small retained row by integrating the scalar kernel $\delta^2/(s+\delta)^3$ with integral $1/2$, after the common normalization of (953.3). The triangle inequality for the square root of the positive quadratic form therefore gives
+$$
+ |\sqrt{\mathcal E}-\sqrt{\mathcal E_{\rm old}}|
+ \le 3\sqrt{p/(2(1-p))}.
+$$
+Consequently $h/\mathcal E\to3/2$ in the successive limits $\delta\downarrow0$, $p\downarrow0$. For fixed parameters with $\mathcal E>0$ take $t_N=\sqrt{\lambda/(N\mathcal E)}$. The true loss satisfies $N\Delta\to\lambda$ by the relative-order comparison in §952. In every sign string the squared conditional overlap tends uniformly to $g_{p,\delta}=\exp(-\lambda h/\mathcal E)$ by $|\psi^{\mathsf T}u(\pm t)|^2=1-h t^2+O_{p,\delta}(|t|^3)$. The exact direct-sum Helstrom formula with equal weights yields the first distance at fixed parameters. The retained return
+$S=(u(t)u(t)^{\mathsf T}+u(-t)u(-t)^{\mathsf T})/2$
+has the smaller eigenvalue $h t^2+O(t^3)$ and an eigenbasis differing from the $P$ basis by $O(t^2)$. On $N$ copies its trace distance to its dephased-spectrum version in that basis is $O(\sqrt N\,t^2)$ by the square-root purification comparison of Corollary 953.2. The resulting commuting distance tends to $1-g_{p,\delta}$. The threshold construction in §953 permits both limits together and gives the stated $g$.
+
+For faithfulness replace $P$ at each chosen finite tuple by its strictly positive mixture with $I/2$. Adjust only $W_{00}$ to solve $\operatorname{Tr}(PW)=0$ for the new $P$. Its coefficient in this equation is $P_{00}>0$, and both changes tend to zero with the mixing weight. The marginals, including the equality of source and return environments, follow from the same exact traces. Finite-dimensional continuity of the physical states, roots and relative entropy at the faithful reference permits the weights so small that the sum of the $N$-copy state errors and $N$ times the loss error tends to zero. $\square$
+
