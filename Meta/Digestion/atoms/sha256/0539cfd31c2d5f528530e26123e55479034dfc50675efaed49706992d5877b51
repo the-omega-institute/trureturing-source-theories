@@ -1,0 +1,8 @@
+## 1069. The optimal nonaligned perturbation in the bounded complex ball
+
+Use the physical states, parameters and ball of Theorem 1068.1, fixing $W,T,C$ when optimizing over $\delta$. Define the mean-zero complex vector
+$$
+ f=-2(V-\mathbb EV)-\frac43 M_W(s-\mathbb Es)-\frac43\,\mathrm{i}\operatorname{Im} W,
+ \qquad M_W=\mathbb E[s\operatorname{Re} W].
+$$
+

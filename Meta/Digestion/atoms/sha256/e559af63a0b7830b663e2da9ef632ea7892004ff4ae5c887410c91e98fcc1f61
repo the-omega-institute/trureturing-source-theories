@@ -1,0 +1,45 @@
+**Proposition 1069.1 (Sharp logarithmic score improvement).**
+Uniformly under the bounds of Theorem 1068.1, for any fixed positive radius constant $K$,
+$$
+ \sup_{\mathbb E\delta=0,\ \max_i|\delta_i|\le K\epsilon}
+       S(\delta)
+ = S(0)+\frac{\epsilon^2}{L}\mathbb E|f|^2+o(\epsilon^2/L).
+$$
+The physical perturbation $\delta_*=-\epsilon^2 f/(2L)$ attains this precision. For the aligned sharp sequence of Theorem 1068.1, the coefficient tends to zero.
+
+**Proof.**
+Use $n,l,S_0=n^2/l$ from §1068 and the real inner product
+$\langle f,H\rangle_a=\operatorname{Re}\mathbb E[\bar f H]$. The faithful approximation error $O(\epsilon^6(1+|\log\epsilon|))$ is $o(\epsilon^2/L)$ uniformly. It suffices to work with $S_0$.
+
+The entropy gradient estimate in §1068 gives its second coefficient directly. The varying source contribution there is
+$O((p\epsilon(1+L)+\max|\eta|)\|H\|_a)=o(\epsilon^2)\|H\|_a$. Expand $\log w=\epsilon s+\epsilon^2(V-1/2)+O(\epsilon^3)$ and use $\mathbb EH=0$. This yields
+$$
+ Dl(0)[H]=-2\epsilon\mathbb E[s\operatorname{Re}H]
+          -2\epsilon^2\mathbb E[V\operatorname{Re}H]+o(\epsilon^2)\|H\|_a.
+$$
+
+For the norm, $D/A=-\epsilon+O(\epsilon^3)$, $b_*=\epsilon(\theta+1/2)+O(\epsilon^3)$, and
+$$
+ 1-\sqrt w+G/\sqrt w=-\tfrac32\epsilon s
+                +\epsilon^2(\theta+5/8-V/2)+O(\epsilon^3).
+$$
+The expansion uses $\mathbb E(sV)=0$ and $\mathbb Es=\epsilon\theta$. From the residual vector of §1068 its first two coordinates at $\delta=0$ are twice the real and imaginary parts of $1-\sqrt w+(G+\epsilon^2 W)/\sqrt w+O(\epsilon^3)$, with imaginary part $\epsilon^2\operatorname{Im}W+O(\epsilon^3)$ before doubling. The third coordinate is $O(\epsilon^2)$. The norm of the vector to second order is the absolute value of the first coordinate. Its average is $n(0)=3\epsilon-2\epsilon^2M_W+O(\epsilon^3)$ by the mean identities. Its unit vector has first coordinate $-s+O(\epsilon^2)$ and second coordinate $(2/3)\epsilon\operatorname{Im}W+O(\epsilon^2)$. The first two perturbation coordinates are $2\sqrt q\,\operatorname{Re}H$ and $2\sqrt q\,\operatorname{Im}H$. The third is $2k\sqrt p\,\operatorname{Re}H$. This proves
+$$
+ Dn(0)[H]=-2\mathbb E[s\operatorname{Re}H]
+           +\tfrac43\epsilon\mathbb E[(\operatorname{Im}W)(\operatorname{Im}H)]
+           +O(\epsilon^2)\|H\|_a .
+$$
+
+Put $F(\delta)=l(\delta)-n(\delta)^2/S_0(0)$. Since $S_0(0)=6+O(\epsilon^2)$, these two gradients give
+$DF(0)[H]=\epsilon^2\langle f,H\rangle_a+o(\epsilon^2)\|H\|_a$. The entropy Hessian and the trace norm Taylor bound in §1068 give the two-sided estimate
+$$
+ F(\delta)=\epsilon^2\langle f,\delta\rangle_a+L\|\delta\|_a^2
+              +o(\epsilon^2)\|\delta\|_a+O(1+pL)\|\delta\|_a^2 .
+$$
+For the two-sided norm bound throughout the ball, convexity gives a lower tangent bound for the squared norm and §1068 gives the upper tangent bound. Any point improving $S_0(0)$ has $F(\delta)\le0$ and therefore $\|\delta\|_a=O(\epsilon^2/L)$. On this smaller weighted ball $l=(3/2+o(1))\epsilon^2$ by its gradient and Hessian. Completing the square gives
+$$
+ F(\delta)=L\|\delta+\epsilon^2 f/(2L)\|_a^2
+       -\frac{\epsilon^4}{4L}\|f\|_a^2+o(\epsilon^4/L).
+$$
+The indicated $\delta_*$ is in the pointwise ball for small $\epsilon$ since $f$ is pointwise bounded. The equality $S_0(\delta)-S_0(0)=-S_0(0)F(\delta)/l(\delta)$ gives the upper bound and attainment, including when $\|f\|_a\to0$. On the sharp aligned sequence $W=0$ and $\operatorname{Var}_a(V)=O(\epsilon^2)$, so $\|f\|_a^2=O(\epsilon^2)$. $\square$
+
