@@ -1,0 +1,81 @@
+**Proposition 1050.2 (An exact separated-ratio certificate).** Set
+$$
+ P=\frac1{65}\begin{pmatrix}64&0\\0&1\end{pmatrix},\qquad
+ Q=U\frac1{29}\begin{pmatrix}25&0\\0&4\end{pmatrix}U^{\mathsf T},
+ \qquad U=\frac1{41}\begin{pmatrix}9&-40\\40&9\end{pmatrix}.
+$$
+Then $P,Q$ are faithful and noncommuting, and their actual paired profile
+satisfies
+$$
+ \kappa(1)<\frac34<\frac45<\kappa(1/16),\qquad
+ K(P,Q)>\frac45.                                                     \tag{1050.12}
+$$
+In particular equal environmental eigenvalues do not maximize the profile.
+
+*Proof and replay certificate.* In the real coordinates
+$(X_{00},X_{01},X_{10},X_{11},W_{00}=-W_{11},W_{01},W_{10})$,
+use exactly (1050.10). Both real matrices extend to the full complex
+space by splitting real and imaginary parts into identical seven-dimensional
+forms; the sign on the reverse imaginary transpose disappears in its
+squared norm. Hence a seven-dimensional positive-definiteness certificate
+covers every physical complex link.
+The actual mixed-basis entries are
+$$
+ (U^{\mathsf T}K_t)_{ij}=\frac{(U^{\mathsf T})_{ij}}{t+q_i/p_j},\qquad
+ [U^{\mathsf T}(I-tK_t)]_{ij}
+       =\frac{(q_i/p_j)(U^{\mathsf T})_{ij}}{t+q_i/p_j}.
+$$
+Every Hessian entry is consequently a rational linear combination of
+triple-pole integrals. For positive poles their exact values are
+$$
+\begin{aligned}
+ I(a_1,a_2,a_3)&=-\sum_j
+       \frac{\log a_j}{\prod_{k\ne j}(a_k-a_j)}&&\text{(distinct)},\\
+ I(a,a,c)&=\frac1{a(c-a)}+\frac{\log(a/c)}{(c-a)^2}&& (a\ne c),\\
+ I(a,a,a)&=\frac1{2a^2}.
+\end{aligned}
+$$
+Here $\sqrt Q=T/\sqrt{29}$, where
+$T=\frac1{1681}\left(\begin{smallmatrix}3605&1080\\1080&8162\end{smallmatrix}\right)$.
+The irrational scalar cancels twice in $J_r$; thus $B_1,B_{1/16}$ are
+exact rational matrices.
+
+The accompanying `exact-replay.py` uses only standard-library rational
+arithmetic for verification. For each positive rational argument it scales
+$x=2^mz$, $1\le z<2$, and encloses $\log z$ and $\log2$ using
+$$
+ \log z=2\sum_{k=0}^{N-1}\frac{v^{2k+1}}{2k+1}+R_N,\quad
+ v=\frac{z-1}{z+1},\quad
+ 0\le R_N\le\frac{2v^{2N+1}}{(2N+1)(1-v^2)}.
+$$
+It takes $N=100$ and rounds outward to denominator $2^{110}$.
+The complete rational matrices, interval radii and exact pivots are saved
+in `exact-results.json`; `exact-certificate.txt` gives a short readout.
+At $r=1$ the enclosed matrix $H_1$ has midpoint $\widehat H_1$ and
+$\|H_1-\widehat H_1\|\le\varepsilon=13/2^{110}$, by the symmetric
+row-sum bound. Exact rational LDL factorization certifies
+$$
+ \tfrac34\widehat H_1-B_1-\tfrac34\varepsilon I>0;
+$$
+its seven pivots exceed, respectively,
+$(1/2,4,4,32,1/3,5/4,5/4)$. This proves the first strict inequality
+in (1050.12) for all complex directions.
+
+At $r=1/16$ take the explicit rational vector
+$$
+ v=\frac1{10^6}
+ (1000000,-112424,-44488,-4304,202656,318455,-27593).
+$$
+The same rational intervals give
+$$
+ v^{\mathsf T}(B_{1/16}-\tfrac45H_{1/16})v
+ >\frac{202747131}{1073741824}>0,\qquad
+ \frac{v^{\mathsf T}B_{1/16}v}{v^{\mathsf T}H_{1/16}v}
+ >\frac{8637}{10000}.
+$$
+These are exact rational comparisons, with no floating-point quadrature
+in the certificate. Substitution of this $X,W,r$ into (1050.11) is also an
+explicit one-link physical witness for the strict separation. The
+certificate does not locate the global maximizing ratio or claim its
+exact value. $\square$
+

@@ -2932,3 +2932,383 @@ The weighted residual estimate supplies the matching rate of
 deterioration of fixed-output approximate sufficiency.
 
 ## 追加锚（本行以下为增补区）
+
+## 1050. The sharp environmental-ratio profile at fixed noncommuting qubit outputs
+
+Fix faithful qubit densities $P,Q$ with $[P,Q]\ne0$. Traces are physical,
+logarithms are natural, and $\mathrm F$ denotes root fidelity. The channel
+in this section is the physical partial trace. We use the exact loss
+identity of Continuation II, Theorem 180.1, the square-root defect of
+§1045, and the finite equality comparison of §1046. This is an append-only
+addition to Continuation XVII at revision
+`626389f5459cfcad21da74083523389a33c36d7d`.
+
+**Theorem 1050.1 (Finite remainder and an attained sharp profile).**
+Let $B$ be any faithful environmental density in any finite dimension,
+$\rho=P\otimes B+D$, $\sigma=Q\otimes B+Z$, with actual retained
+marginals $P,Q$, and suppose
+$$
+ -\alpha(P\otimes B)\le D\le\alpha(P\otimes B),\qquad
+ -\alpha(Q\otimes B)\le Z\le\alpha(Q\otimes B),\quad 0\le\alpha\le1/6.
+$$
+Put $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and let
+$$
+ Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt\sigma
+$$
+be the actual ordinary return. There is a finite, strictly positive
+constant $K(P,Q)$, independent of the environmental spectrum and dimension,
+for which
+$$
+ -2\log\mathrm F(\rho,Y)\le[K(P,Q)+O_{P,Q}(\alpha)]\Delta
+ \quad(\alpha\longrightarrow0).                                      \tag{1050.1}
+$$
+The remainder is uniform, including when the loss tends to zero at an
+arbitrary relative rate. A precise finite version is (1050.9) below.
+The coefficient is
+$$
+ K(P,Q)=\max_{r>0}\kappa(r),\qquad
+ \kappa(r)=\max_{(X,W)\ne0,\ \operatorname{Tr}W=0}
+                       \frac{B_r(X,W)}{H_r(X,W)}.                    \tag{1050.2}
+$$
+Here $X,W$ are arbitrary complex retained matrices; no condition
+$\operatorname{Tr}X=0$ is imposed. The maximum in $r$ is attained,
+$\kappa(r)=\kappa(1/r)$, and
+$$
+ \kappa(r)=\frac1{|\log r|}+O_{P,Q}(|\log r|^{-2})
+                    \quad(r\to0\text{ or }\infty).                 \tag{1050.3}
+$$
+For algebraic $P,Q$, $K(P,Q)$ is computable to every prescribed absolute
+accuracy by certified finite operations. It is the sharp uniform leading
+coefficient in (1050.1), already attained as a displacement limit on one
+physical two-position environmental link. For the rational pair in
+Proposition 1050.2 the maximizing ratio is unequal to one.
+
+*Proof.* We give the physical projections, the finite remainder and the
+profile explicitly.
+
+*Recenter the actual reference.* Set
+$$
+ B'=\operatorname{Tr}_R\sigma,\quad R_0=P\otimes B',\quad A_0=Q\otimes B',
+ \quad X=\rho-R_0,\quad W=\sigma-A_0,\quad
+ \beta=\frac{2\alpha}{1-\alpha}<1.
+$$
+The common retraction $(\rho,\sigma)\mapsto(R_0,A_0)$ is positive and
+idempotent on the class with these fixed outputs. These are actual source
+and reference projections: $W=(I-Q\otimes\operatorname{Tr}_R)\sigma$
+and $X=\rho-P\otimes\operatorname{Tr}_R\sigma$. Thus
+$\operatorname{Tr}_RW=0$ and $\operatorname{Tr}_EX=\operatorname{Tr}_EW=0$;
+$\operatorname{Tr}_RX$ can be nonzero. In particular the source normal
+coordinate must not be replaced by a separately centered source.
+The inequalities $(1-\alpha)B\le B'\le(1+\alpha)B$ imply
+$-\beta R_0\le X\le\beta R_0$ and $-\beta A_0\le W\le\beta A_0$.
+
+Write $K_t=(L_Q+tR_P)^{-1}P$ and
+$E_t(X,W)=(I-tK_t)X-WK_t$, with retained matrices lifted when necessary.
+The product residual vanishes. The exact finite loss identity and inverse
+order, with the actual fixed marginals, give
+$$
+ \frac H{2(1+\beta)}\le\Delta\le\frac H{2(1-\beta)},\qquad
+ H=2\int_0^\infty\langle E_t(X,W),
+                 (L_{A_0}+tR_{R_0})^{-1}E_t(X,W)\rangle\,dt.        \tag{1050.4}
+$$
+Thus $H$ is the genuine finite-reference Hessian, not a loss surrogate.
+
+*Fixed-size coercivity.* On the complex space $\operatorname{Tr}W=0$,
+the Gram form $\int_1^2\|E_t(X,W)\|_2^2dt$ is positive definite.
+Indeed, zero extends rationally to every $t\ge0$. At zero,
+$X=WQ^{-1}P$; setting $U=Q^{-1}W$ then gives
+$[K_tP^{-1}Q,U]=0$. In terms of the actual spectral projections
+$Q_s,P_j$ of the retained states,
+$$
+ K_tP^{-1}Q=\sum_{s,j}\frac{Q_sP_jQ}{q_s+tp_j}.
+$$
+The extreme ratios $q_{\min}/p_{\max}$ and $q_{\max}/p_{\min}$ are
+unique. Their nonzero residues have the two distinct $Q$ eigenspaces as
+ranges, and have nonzero off-diagonal entries in the $Q$ basis, since
+$P,Q$ are noncommuting qubits. Commutation forces $U$ diagonal and then
+scalar. The trace constraint forces $W=X=0$.
+If $a_i$ are the eigenvalues of $B'$, the resolvent on its $ij$ block is
+$a_iL_Q+ta_jR_P\le2(a_i+a_j)I$ for $1\le t\le2$. Consequently, for some
+$\gamma=\gamma(P,Q)>0$,
+$$
+ H\ge\gamma\sum_{ij}\frac{\|X_{ij}\|_2^2+\|W_{ij}\|_2^2}{a_i+a_j}.
+                                                                    \tag{1050.5}
+$$
+This includes repeated eigenvalues and arbitrarily large contrasts.
+
+*The canonical root defect and an explicit Fourier gauge.* Put
+$S_0=\sqrt{R_0}$, $C=\sqrt{A_0}$,
+$M=(Q^{-1/2}\sqrt P)\otimes I$, $m=\|M\|$, so $CM=S_0$. Let
+$L=(L_{S_0}+R_{S_0})^{-1}X$ and $K_1=(L_C+R_C)^{-1}W$. The two actual
+amplitudes are
+$$
+ \mathscr A=\sqrt\rho=S_0+L+E_A,\qquad
+ \mathscr G=\sqrt\sigma M=S_0+G+E_G,\qquad G=K_1M.
+$$
+Both have Hilbert--Schmidt norm one; $\mathscr G\mathscr G^*=Y$.
+For any positive center $A$ and relative perturbation $Z$ of size $\beta$,
+the defect used here is exactly
+$$
+ \mathfrak D_A(Z)=\frac1\pi\int_0^\infty s^{1/2}
+ (A+sI)^{-1}Z(A+Z+sI)^{-1}Z(A+sI)^{-1}\,ds\ge0,
+$$
+$$
+ \sqrt{A+Z}=\sqrt A+(L_{\sqrt A}+R_{\sqrt A})^{-1}Z-\mathfrak D_A(Z),
+ \quad \|\mathfrak D_A(Z)\|_2\le
+ \delta_\beta\|(L_{\sqrt A}+R_{\sqrt A})^{-1}Z\|_2,
+ \quad\delta_\beta=\frac\beta{2(1-\beta)}.                           \tag{1050.6}
+$$
+Apply this separately at the actual centers $R_0,A_0$ to obtain
+$\|E_A\|_2+\|E_G\|_2\le\delta_\beta d$, where
+$d=\|L\|_2+m\|K_1\|_2$. The column bound for the two relative
+perturbations gives $d\le(1+m)\beta$. If
+$\chi=\min(\lambda_{\min}P,\lambda_{\min}Q)$, (1050.5) also gives
+$d\le C_0\sqrt H$, with the safe choice
+$C_0=(1+m)/\sqrt{\chi\gamma}$.
+
+In an eigenbasis of $S_0$ write its eigenvalues as $s_i$, put $V=G-L$,
+$J=GS_0+S_0G^*$, $E=X-J$, and choose
+$$
+ T_{ij}=-\frac{s_iV_{ij}-s_j\overline{V_{ji}}}{s_i^2+s_j^2},\qquad
+ T^*=-T,\qquad
+ \|V+S_0T\|_2^2=\frac{\mathcal B(E)}2,\quad
+ \|S_0T\|_2\le\|V\|_2\le d,                                       \tag{1050.7}
+$$
+where $\mathcal B(E)=\langle E,(L_{R_0}+R_{R_0})^{-1}E\rangle$.
+Here is the required operator-norm estimate, with all retained projections
+specified. Let $e_a,f_u$ be orthonormal eigenvectors of the actual $P,Q$,
+$p_a,q_u$ their eigenvalues, and $O_{au}=\langle e_a,f_u\rangle$.
+For environment positions $i,j$, put $x=\sqrt{a_i}$, $y=\sqrt{a_j}$,
+$t=\log(x/y)$ and $c=\tfrac12\log(p_a/p_b)$.
+On the relative source $R_0^{-1/2}XR_0^{-1/2}$ the source part of $T$
+is the Schur kernel
+$$
+ \frac{\tanh((t+c)/2)}{2\cosh(t+c)}.
+$$
+On the $uv$ block of the relative reference $A_0^{-1/2}WA_0^{-1/2}$,
+expressed in the $f$ basis, the reference contribution to its $ab$ block is
+$$
+ -O_{au}\overline{O_{bv}}\,
+ \frac{\sqrt{p_ap_b}\,xy}{p_ax^2+p_by^2}
+ \frac{\sqrt{q_u}x-\sqrt{q_v}y}{\sqrt{q_u}x+\sqrt{q_v}y}
+ =-O_{au}\overline{O_{bv}}\,
+ \frac{\tanh((t+d_{uv})/2)}{2\cosh(t+c)},\quad
+ d_{uv}=\tfrac12\log(q_u/q_v).
+$$
+For verification, the $ab,ij$ entry of $G$ itself is
+$\sum_{uv}O_{au}\overline{O_{bv}}\sqrt{p_bq_u}\,
+xy(\sqrt{q_u}x+\sqrt{q_v}y)^{-1}\widehat W_{uv,ij}$.
+Thus these kernels follow from the actual Sylvester derivative, with no
+commuting replacement of the return.
+For $g_b(z)=\tanh((z-b)/2)/(2\cosh z)$,
+$\|g_b\|_1\le\pi/2$ and $\|g_b''\|_1\le5\pi/4$, uniformly in $b$.
+With $\widehat g(\xi)=\int g(z)e^{-i\xi z}dz$, splitting at
+$|\xi|=1$ gives $\|\widehat g_b\|_1/(2\pi)\le7/4$.
+Fourier inversion realizes each Schur map as an integral of left and right
+unitary diagonal multipliers. Translation by $c$ does not change this bound.
+The four source blocks and sixteen reference terms therefore give the
+explicit dimension-independent estimate $\|T\|\le35\beta$.
+
+Use the actual unitary $e^T$. Its integral remainder satisfies
+$\|S_0(e^T-I-T)\|_2\le\|S_0T\|_2\|T\|/2$ and
+$\|e^T-I\|\le\|T\|$. Expansion of $\mathscr G e^T-\mathscr A$ now gives
+$$
+ 2(1-\mathrm F(\rho,Y))\le\|\mathscr G e^T-\mathscr A\|_2^2
+ \le\left[\sqrt{\mathcal B(E)/2}+C_0\tau_\beta\sqrt H\right]^2,
+ \quad \tau_\beta=\delta_\beta+35\beta(3/2+\delta_\beta).             \tag{1050.8}
+$$
+This is a finite, loss-relative Hellinger/Bures upper remainder.
+The identity gauge gives $\mathrm F\ge1-z_\beta$, where
+$z_\beta=\tfrac12[(1+\delta_\beta)(1+m)\beta]^2$. Whenever
+$z_\beta<1$, it follows exactly that
+$$
+ -2\log\mathrm F(\rho,Y)\le
+ \frac{1+\beta}{1-z_\beta}
+ \left[\sqrt{\mathcal B(E)/H}+\sqrt2 C_0\tau_\beta\right]^2\Delta.
+                                                                    \tag{1050.9}
+$$
+For $H=0$, (1050.4)--(1050.5) instead give $X=W=0$ and exact recovery.
+One also has
+$\|Y-R_0-J\|_1\le[2\delta_\beta+
+(1+\delta_\beta)^2(1+m)\beta]d$ by expanding the same amplitude product.
+None of these errors is an additive bound independent of the loss.
+
+*The actual paired forms.* Scale an environmental eigenvalue pair to
+$(r,1)$; simultaneous scaling cancels in the quotient. Put
+$S=Q^{-1/2}PQ^{-1/2}$ and, for arbitrary complex $X,W$ with
+$\operatorname{Tr}W=0$, define
+$$
+\begin{aligned}
+ H_r(X,W)=2\int_0^\infty\big[&
+ \langle E_t(X,W),(rL_Q+tR_P)^{-1}E_t(X,W)\rangle\\
+ &+\langle E_t(X^*,W^*),(L_Q+rtR_P)^{-1}E_t(X^*,W^*)\rangle\big]dt,\\
+ U_r&=(\sqrt r L_{\sqrt Q}+R_{\sqrt Q})^{-1}W,\\
+ J_r&=U_rS\sqrt Q+\sqrt r\sqrt Q S U_r,\\
+ B_r(X,W)&=2\langle X-J_r,(rL_P+R_P)^{-1}(X-J_r)\rangle.
+\end{aligned}                                                        \tag{1050.10}
+$$
+The reverse return block is the adjoint, so its Bures cost equals the
+forward cost; the loss requires both displayed, generally different,
+integrals. These are Hermitian quadratic forms on seven complex
+coordinates. By (1050.5), $H_r$ is positive definite. The global $H$ and
+$\mathcal B(E)$ are sums over these physical adjoint pairs. A diagonal
+environment term is bounded by the $r=1$ quotient by placing its Hermitian
+$X,W$ on an off-diagonal link between two equal environmental positions;
+this doubles both costs. Therefore $\mathcal B(E)\le K(P,Q)H$.
+Substitution in (1050.9) proves (1050.1).
+
+*The endpoints and attainment.* Exchanging positions gives exactly
+$H_{1/r}(X^*,W^*)=rH_r(X,W)$ and
+$B_{1/r}(X^*,W^*)=rB_r(X,W)$.
+For $0<r\le1$ put $V=X-WQ^{-1}P$,
+$N^2=\|V\|_2^2+\|W\|_2^2$, $L=\log(1/r)$, and
+$A(V)=\langle V,R_P^{-1}V\rangle$.
+The rational resolvent formula gives
+$E_t(X,W)=V+O_{P,Q}(tN)$ on $[0,1]$ and $E_t=O_{P,Q}(N/t)$ for $t\ge1$;
+the same bounds apply to the reverse block with its own value at zero.
+In the actual mixed $Q$-left, $P$-right basis, the forward constant term is
+$$
+ \int_0^1\frac{|V_{ij}|^2}{rq_i+tp_j}\,dt
+ =\frac{|V_{ij}|^2}{p_j}
+       \left[L+\log\frac{rq_i+p_j}{q_i}\right].
+$$
+Its replacement error and the forward tail are $O_{P,Q}(N^2)$.
+The whole reverse integral is $O_{P,Q}(N^2)$, since its denominator is
+at least $q_{\min}$ and its numerator has the stated integrable tail.
+Thus, as quadratic forms in $(V,W)$,
+$$
+ H_r=2LA(V)+O_{P,Q}(N^2),\qquad H_r\ge cN^2.
+$$
+On $V=0$ the $W$ block remains bounded below. The other bounded coefficient
+blocks and Young's inequality give, for sufficiently large $L$,
+$H_r\ge2(L-C)A(V)+c'\|W\|_2^2$.
+The Sylvester formula yields
+$U_r=WQ^{-1/2}+O_{P,Q}(\sqrt r\|W\|_2)$ and hence
+$$
+ B_r=2A(V)+O_{P,Q}(\sqrt r N^2).
+$$
+It follows that $\kappa(r)\le1/(L-C)+O_{P,Q}(\sqrt r)$.
+Taking any fixed $X\ne0,W=0$ gives the matching lower bound
+$1/(L+C)-O_{P,Q}(\sqrt r)$, proving (1050.3) with coefficient one.
+The forms vary continuously on positive compact $r$ intervals; coincident
+poles are handled by their confluent integrals. At $r=1$, $W=0,X\ne0$
+gives a positive quotient. Since both endpoint limits are zero, the
+maximum lies in a finite positive interval and is attained there.
+
+To realize it physically, choose a maximizing $r,X,W$ and put
+$$
+ B'=\frac{\operatorname{diag}(r,1)}{1+r},\quad
+ D_X=X\otimes|0\rangle\langle1|+X^*\otimes|1\rangle\langle0|,
+ \quad D_W=W\otimes|0\rangle\langle1|+W^*\otimes|1\rangle\langle0|,
+$$
+$$
+ \rho_u=P\otimes B'+\frac u{1+r}D_X,\qquad
+ \sigma_u=Q\otimes B'+\frac u{1+r}D_W.                              \tag{1050.11}
+$$
+They have exactly the required retained marginals and
+$\operatorname{Tr}_R\sigma_u=B'$. They are faithful for sufficiently
+small real $u$. Their actual scores obey
+$\Delta_u=u^2H_r/[2(1+r)]+O(u^3)$ and
+$-2\log\mathrm F(\rho_u,Y_u)=u^2B_r/[2(1+r)]+O(u^3)$.
+Thus their ratio tends to $K(P,Q)$. Attainment is of the sharp leading
+coefficient; no positive-displacement equality is asserted.
+
+For completeness the maximization is effective, rather than only compact.
+For algebraic $P,Q$, certify a positive lower Gram bound on $[1,2]$ by
+rational interval integration, refining until positivity is proved.
+The endpoint proof supplies explicit bounds from positive retained
+eigenvalue lower bounds, rational resolvent coefficients, their derivatives
+on $[0,1]$, and their $1/t$ tails. Bounding those coefficient blocks and
+performing the stated Young absorption computes $C,c'$ above. An explicit
+positive quotient at $r=1$ then excludes both distant endpoints to any
+needed tolerance. On the remaining compact interval, finite rational
+integration with certified tails, or analytic partial fractions including
+confluent poles, encloses the Gram entries. Positive denominator bounds
+and their $r$ derivatives give a uniform modulus for both forms; the Gram
+lower bound gives a modulus for their maximal generalized eigenvalue.
+Finite interval grids therefore enclose the maximum with arbitrarily small
+absolute error. This asserts computability for specified algebraic data,
+not an elementary formula for the maximizing ratio. $\square$
+
+**Proposition 1050.2 (An exact separated-ratio certificate).** Set
+$$
+ P=\frac1{65}\begin{pmatrix}64&0\\0&1\end{pmatrix},\qquad
+ Q=U\frac1{29}\begin{pmatrix}25&0\\0&4\end{pmatrix}U^{\mathsf T},
+ \qquad U=\frac1{41}\begin{pmatrix}9&-40\\40&9\end{pmatrix}.
+$$
+Then $P,Q$ are faithful and noncommuting, and their actual paired profile
+satisfies
+$$
+ \kappa(1)<\frac34<\frac45<\kappa(1/16),\qquad
+ K(P,Q)>\frac45.                                                     \tag{1050.12}
+$$
+In particular equal environmental eigenvalues do not maximize the profile.
+
+*Proof and replay certificate.* In the real coordinates
+$(X_{00},X_{01},X_{10},X_{11},W_{00}=-W_{11},W_{01},W_{10})$,
+use exactly (1050.10). Both real matrices extend to the full complex
+space by splitting real and imaginary parts into identical seven-dimensional
+forms; the sign on the reverse imaginary transpose disappears in its
+squared norm. Hence a seven-dimensional positive-definiteness certificate
+covers every physical complex link.
+The actual mixed-basis entries are
+$$
+ (U^{\mathsf T}K_t)_{ij}=\frac{(U^{\mathsf T})_{ij}}{t+q_i/p_j},\qquad
+ [U^{\mathsf T}(I-tK_t)]_{ij}
+       =\frac{(q_i/p_j)(U^{\mathsf T})_{ij}}{t+q_i/p_j}.
+$$
+Every Hessian entry is consequently a rational linear combination of
+triple-pole integrals. For positive poles their exact values are
+$$
+\begin{aligned}
+ I(a_1,a_2,a_3)&=-\sum_j
+       \frac{\log a_j}{\prod_{k\ne j}(a_k-a_j)}&&\text{(distinct)},\\
+ I(a,a,c)&=\frac1{a(c-a)}+\frac{\log(a/c)}{(c-a)^2}&& (a\ne c),\\
+ I(a,a,a)&=\frac1{2a^2}.
+\end{aligned}
+$$
+Here $\sqrt Q=T/\sqrt{29}$, where
+$T=\frac1{1681}\left(\begin{smallmatrix}3605&1080\\1080&8162\end{smallmatrix}\right)$.
+The irrational scalar cancels twice in $J_r$; thus $B_1,B_{1/16}$ are
+exact rational matrices.
+
+The accompanying `exact-replay.py` uses only standard-library rational
+arithmetic for verification. For each positive rational argument it scales
+$x=2^mz$, $1\le z<2$, and encloses $\log z$ and $\log2$ using
+$$
+ \log z=2\sum_{k=0}^{N-1}\frac{v^{2k+1}}{2k+1}+R_N,\quad
+ v=\frac{z-1}{z+1},\quad
+ 0\le R_N\le\frac{2v^{2N+1}}{(2N+1)(1-v^2)}.
+$$
+It takes $N=100$ and rounds outward to denominator $2^{110}$.
+The complete rational matrices, interval radii and exact pivots are saved
+in `exact-results.json`; `exact-certificate.txt` gives a short readout.
+At $r=1$ the enclosed matrix $H_1$ has midpoint $\widehat H_1$ and
+$\|H_1-\widehat H_1\|\le\varepsilon=13/2^{110}$, by the symmetric
+row-sum bound. Exact rational LDL factorization certifies
+$$
+ \tfrac34\widehat H_1-B_1-\tfrac34\varepsilon I>0;
+$$
+its seven pivots exceed, respectively,
+$(1/2,4,4,32,1/3,5/4,5/4)$. This proves the first strict inequality
+in (1050.12) for all complex directions.
+
+At $r=1/16$ take the explicit rational vector
+$$
+ v=\frac1{10^6}
+ (1000000,-112424,-44488,-4304,202656,318455,-27593).
+$$
+The same rational intervals give
+$$
+ v^{\mathsf T}(B_{1/16}-\tfrac45H_{1/16})v
+ >\frac{202747131}{1073741824}>0,\qquad
+ \frac{v^{\mathsf T}B_{1/16}v}{v^{\mathsf T}H_{1/16}v}
+ >\frac{8637}{10000}.
+$$
+These are exact rational comparisons, with no floating-point quadrature
+in the certificate. Substitution of this $X,W,r$ into (1050.11) is also an
+explicit one-link physical witness for the strict separation. The
+certificate does not locate the global maximizing ratio or claim its
+exact value. $\square$
+
+## 追加锚（本行以下为增补区）
