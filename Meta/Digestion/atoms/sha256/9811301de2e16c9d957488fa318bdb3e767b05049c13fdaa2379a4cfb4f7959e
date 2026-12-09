@@ -1,0 +1,13 @@
+**Corollary 1042.2 (A strict gap at fixed normalized spectral bounds).** If $p>q$, put $x_0=(p+q)/2$ and
+$$
+ \eta=\min\left\{\frac{q m}{p M}(p-q),\ x_0+q-2M(x_0,q)\right\}>0 .
+$$
+Within the fixed normalized spectral interval of §1041, the same estimate holds with leading coefficient $2+4q-2\eta$.
+
+*Proof.* For the dual variables $x,y$ in Theorem 1042.1,
+$$
+ q-y=q\,\operatorname{tr}(F(I-X^*X))
+ \ \ge\ \frac{qm}{pM}(p-x).
+$$
+This follows from the spectral bounds and the equality of the traces of $I-X^*X$ and $I-XX^*$. If $x\le x_0$, the arithmetic mean bound gives $1+2M(x,y)-x+y\le1+2y\le1+2q-\eta$. If $x\ge x_0$, monotonicity in $y$ and concavity in $x$ bound the dual cost by $1+2M(x_0,q)-x_0+q\le1+2q-\eta$. Apply the same loss and return comparison as in the theorem. $\square$
+

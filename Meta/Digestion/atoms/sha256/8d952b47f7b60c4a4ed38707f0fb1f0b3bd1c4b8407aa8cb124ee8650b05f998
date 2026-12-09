@@ -1,0 +1,34 @@
+**Proposition 1041.3 (Sharpness at balance along every joint rate).** At $p=q=1/2$ the limiting coefficient four in (1041.5) is attained along every path $u\to0$, $\tau\downarrow0$ with $u\ne0$.
+
+*Proof.* For real $u$, take $n=2$, $B=F=I_2$, $J=\operatorname{diag}(1,-1)$ and
+
+$$
+ T=\begin{pmatrix}0&J\\J&0\end{pmatrix},\qquad
+ D=\frac u2T,\qquad W=-uJ.
+$$
+
+The actual normalized source and reference are
+
+$$
+ R=\frac12\begin{pmatrix}I_2&uJ\\uJ&I_2\end{pmatrix},\qquad
+ \Sigma=\begin{pmatrix}hI_2&-u\sqrt{hl}J\\-u\sqrt{hl}J&lI_2\end{pmatrix}.
+$$
+
+They are positive for $|u|<1$ and have the required exact marginals, since $\operatorname{tr}J=0$. Here $\alpha=|u|$, $g_{R_0}(D)=u^2$, $\operatorname{tr}(W^*B^{-1}W)=u^2$, and $H=2u^2$. Moreover $J_0=-uT/2$, so $D-J_0=uT$ and $e_0=2|u|$. The relative estimates give
+
+$$
+ \Delta=u^2\bigl[1+O(|u|+\sqrt\tau(1+|\log\tau|))\bigr],\qquad
+ e=2|u|\bigl[1+O(|u|+\sqrt\tau)\bigr].
+$$
+
+Therefore $e^2/\Delta\to4$ without any relation between the two rates. Section 1042 gives the optimal population dependence. $\square$
+
+The supplied 150-digit physical replay records the following evaluations of the actual loss and ordinary-return score. The parameter $u$ is the replay's perturbation parameter.
+
+| $\tau$ | $u$ | $\Delta/u^2$ | $e^2/\Delta$ |
+| --- | --- | --- | --- |
+| $10^{-14}$ | $10^{-9}$ | $0.094461118627461326146445643$ | $2.9065276949632642739538324$ |
+| $10^{-10}$ | $10^{-27}$ | $0.094474264900944808219073942$ | $2.9061137624803437242186385$ |
+| $10^{-36}$ | $10^{-5}$ | $0.094460982003773549398322301$ | $2.906532917518279362666168$ |
+| $10^{-18}$ | $10^{-29}$ | $1.0000000414465316738928224$ | $3.9999998342138801756883769$ |
+| $10^{-27}$ | $10^{-6}$ | $1.0000000000022993149513908$ | $3.9999999999898027401944603$ |

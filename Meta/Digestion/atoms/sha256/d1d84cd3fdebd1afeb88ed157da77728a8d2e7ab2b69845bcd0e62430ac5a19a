@@ -1,0 +1,38 @@
+**Theorem 1042.1 (Optimal diagonal coefficient with two distinct reference blocks).** Keep the finite-displacement setting of §1041. Let $M(x,y)=\int_0^1 x^s y^{1-s}\,ds$ be the logarithmic mean, with its continuous extension to the axes. The coefficient of the squared full trace error divided by the actual loss in §1041 improves to
+$$
+ C(p,q)=4\bigl[q+M(\min(p,q),q)\bigr]
+$$
+with the same error term. This is the optimal joint limiting coefficient over the class of all finite faithful $B,F$ and admissible directions. The finite-displacement estimate is uniform within each fixed normalized spectral interval.
+
+*Proof.* In the normalized representation of §1041 write $\operatorname{tr}=\operatorname{Tr}_E/n$ and $\operatorname{tr}_R=\operatorname{tr}\operatorname{Tr}_R$. Let $T$ be a Hermitian contraction and $X=T_{01}$. Use separate orthonormal eigenbases for $B,F$, with eigenvalues $b_i,f_j$, and set $x_i=p b_i$, $y_j=q f_j$. In the dual quadratic form from §1041, the diagonal retained blocks of the term from the source have value at most
+$$
+ 1-\frac1n\sum_{ij}(x_i+y_j)|X_{ij}|^2.
+$$
+Indeed the logarithmic mean is bounded by the arithmetic mean on each such block, and $T^2\le I$ gives $T_{00}^2+XX^*\le I$ and $T_{11}^2+X^*X\le I$. The exact off-diagonal source cost is $2\sum_{ij}M(x_i,y_j)|X_{ij}|^2/n$. The $W$ cost is $2\sum_{ij}y_j |X_{ij}|^2/n$. Thus the full dual quadratic expression is at most
+$$
+ 1+2M(x,y)-x+y,\qquad
+ x=\frac1n\sum_{ij}x_i|X_{ij}|^2\le p,\quad
+ y=\frac1n\sum_{ij}y_j|X_{ij}|^2\le q .
+$$
+Here Hölder's inequality bounds $\sum_{ij}x_i^s y_j^{1-s}|X_{ij}|^2/n$ by $x^s y^{1-s}$ for $0<s<1$. Integrate to get the bound with the logarithmic mean. The right side increases in $y$, so use $y=q$. The function $x\mapsto 2M(x,q)-x$ is concave, with derivative zero at $x=q$. Its maximum on $[0,p]$ is attained at $\min(p,q)$. Twice this optimized dual bound is $C(p,q)$. The uniform loss-relative expansions of §1041 transfer the bound to the actual ordinary return with the same order of error.
+
+For $p\le q$ take normalized $B=F=I_2$, $J=\operatorname{diag}(1,-1)$ and $T=\left(\begin{smallmatrix}0&J\\J&0\end{smallmatrix}\right)$. Use $D=u M(p,q)T$, $W=-uJ$ for real $u$. Both actual retained marginals are exact because $\operatorname{Tr}J=0$. The leading entropy energy is $2u^2(M(p,q)+q)$ and the leading full trace error is $2|u|(M(p,q)+q)$. This gives $C(p,q)$ along every joint path $u,\tau\to0$ with $u\ne0$.
+
+For $p>q$ use a two-position environment with a further two-dimensional factor and the physical trace-one blocks
+$$
+ B_{\rm phys}=\operatorname{diag}(q/p,1-q/p)\otimes I_2/2,\qquad
+ F_{\rm phys}=\operatorname{diag}(1-\varepsilon,\varepsilon)\otimes I_2/2,
+ \qquad 0<\varepsilon<1.
+$$
+Scale by $n=4$ to obtain $B,F$ in the normalized representation. Let $T$ act as the retained swap tensored with $J$ at the first position and as retained identity tensored with $J$ at the second. If $\Omega_{R_0}$ is the inverse of the logarithmic differential at the source center $R_0$, take
+$$
+ D=u\,\Omega_{R_0}(T),\qquad W=-u\sqrt B\,T_{01}\sqrt F .
+$$
+All environmental traces of the direction blocks vanish by the sign factor. The physical source and reference stay faithful for small $u$ at each fixed $\varepsilon$. The exact value of the dual quadratic expression at this $T$ is
+$$
+ G_\varepsilon=1-q+q(1-\varepsilon)+2M(q,q(1-\varepsilon)).
+$$
+The second position contributes $1-q-q(1-\varepsilon)$ to the source cost. The first contributes $2M(q,q(1-\varepsilon))$ to the source cost and $2q(1-\varepsilon)$ to the reference perturbation cost. The displayed directions give energy $u^2G_\varepsilon$ and pair the signed leading error with $T$ to give $uG_\varepsilon$. The limiting squared score is therefore at least $2G_\varepsilon$. Letting $\varepsilon$ decrease after taking joint small-displacement and collapse limits gives the matching supremum $2+4q$. Each fixed $\varepsilon$ satisfies the finite-displacement assumptions with positive spectral bounds. $\square$
+
+A 150-digit replay evaluated the actual finite loss and full trace error for noncommuting $B,F$, balanced attainment and both population regimes of Theorem 1042.1. For the collapse and displacement scales it included $\tau=10^{-10}$ with displacement parameter $10^{-27}$ and $\tau=10^{-36}$ with displacement parameter $10^{-5}$. The proof above gives the limiting constant and its attaining or approximating directions.
+
