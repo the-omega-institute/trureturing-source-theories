@@ -1,0 +1,16 @@
+**Theorem 1039.1 (Sharp ordinary recovery with classical retained correlation).** Let $H=\mathbb C^2$, let $E$ be any finite-dimensional environment, and let $B$ be a joint density with faithful retained marginal $Q=\operatorname{Tr}_E B$. Suppose the source is supported by $B$ and has the form
+$$
+ \rho=\sum_{j=0}^1 \lambda_j |u_j\rangle\langle u_j|\otimes T_j
+$$
+in an orthonormal retained basis, with probability weights $\lambda_j$ and environmental densities $T_j$. Write $P=\operatorname{Tr}_E\rho$, $\Delta=D(\rho\Vert B)-D(P\Vert Q)$, and $R_B(Z)=\sqrt B(Q^{-1/2}ZQ^{-1/2}\otimes I)\sqrt B$. Then $\|\rho-R_B(P)\|_1^2\le c_Q\Delta\le6\Delta$, with the coefficient $c_Q$ of (980.2). The supremum over positive loss is six even within faithful, genuinely correlated sources. When the environment is a shared classical flag, the condition on $\rho$ is precisely pairwise commutativity of its retained source blocks.
+
+*Proof.* Set $\rho_j=|u_j\rangle\langle u_j|\otimes T_j$ and $P_j=|u_j\rangle\langle u_j|$ for the positive weights. Both $\rho=\sum_j\lambda_j\rho_j$ and $P=\sum_j\lambda_jP_j$ are orthogonal mixtures. The mixing entropy appears equally in $\operatorname{Tr}\rho\log\rho$ and $\operatorname{Tr}P\log P$, and the other two entropy terms are linear. Thus
+$$
+ \Delta=\sum_j\lambda_j\bigl[D(\rho_j\Vert B)-D(P_j\Vert Q)\bigr]=\sum_j\lambda_j\Delta_j .
+$$
+Each branch is supported by $B$ and has nonnegative loss by data processing. Apply the product-source Theorem 980.1 to each branch with the same $B$. Linearity of $R_B$, the triangle inequality and weighted Cauchy–Schwarz now give
+$$
+ \|\rho-R_B(P)\|_1\le\sqrt{c_Q}\sum_j\lambda_j\sqrt{\Delta_j}\le\sqrt{c_Q\Delta}.
+$$
+For a shared classical flag, simultaneous diagonalization proves the claimed equivalence. For sharpness, in each faithful near-six reference from §951 take the pure retained projector $V$ of that example and perturb the source from $V\otimes I_E/2$ to $(1-\lambda)V\otimes I_E/2+\lambda(I-V)\otimes T_1$ with faithful $T_1\ne I_E/2$. The source is faithful and correlated for $0<\lambda<1$. At each fixed reference the positive loss and score are continuous at $\lambda=0$. Choosing a sufficiently small positive weight for each reference preserves convergence to six. $\square$
+
