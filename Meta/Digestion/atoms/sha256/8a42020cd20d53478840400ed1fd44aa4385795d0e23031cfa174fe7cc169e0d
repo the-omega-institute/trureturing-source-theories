@@ -1,0 +1,37 @@
+**Theorem 1020.2 (Actual bounded-output grouping).** In the common classical-flag case of Theorem 1020.1 fix $D_*>0$ and $a>0$. There is a number $k=k(\kappa,\omega,D_*,a)$ such that for every physical pair with $0<\Delta\le D_*$ a deterministic grouping of the original environment flags into at most $k$ outputs satisfies
+$$
+ \|\rho-D_M(M\rho)\|_1\le a\sqrt\Delta,\qquad
+ 0\le\Delta_M\le\Delta,\qquad D_M(Y_M)=Y .
+\tag{1020.7}
+$$
+Here $M$ is the grouping acting with the retained identity, $D_M$ is the supported ordinary reference Petz decoder completed off its support, and $Y_M$ is the recomputed ordinary return. No positive lower bound on a conditional eigenvalue or flag probability enters $k$. For a strict input score above $6+\eta$, $\eta>0$, one may take $D_*=2/3$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ to obtain a compressed score above $6+\eta/2$.
+
+*Proof.* For any cell $b$ use averages $\bar S_b,\bar T_b$ under $\lambda_i=w_i/\sum_{j\in b} w_j$. Its normalized decoder branches are $\sqrt{\lambda_i}V_i$ with $V_i=\sqrt{T_i}\,\bar T_b^{-1/2}$ on the support. They satisfy $\sum_{i\in b}\lambda_i V_i^*V_i=\Pi_{\bar T_b}$. The conditional decoder therefore contracts the trace norm of supported Hermitian input. Its decoded source block is $w_i V_i\bar S_b V_i^*$ and the same identity gives the exact benchmark transport by substituting the recomputed return. The grouping is environmental, so it preserves both marginals and makes the true loss nonincreasing by data processing.
+
+For small losses put $r_i=(\|S_i-P\|_2^2+\|T_i-Q\|_2^2)^{1/2}$ and use (1020.3). Group the labels with $\|T_i-Q\|_2>\kappa/2$ into one cell. Their total $w_i$ mass is at most $8C\Delta/\kappa^2$. The decoded source and original source on that cell both have the original cell source mass, at most twice its $w_i$ mass. The contribution to the source error is therefore $O_{\kappa,\omega}(\Delta)$.
+
+On all other labels $T_i,\bar T_b\ge \kappa I/2$. The Sylvester identity for the square-root difference yields $\|V_i-I\|\le C_\kappa\|T_i-\bar T_b\|_2$. Since $\|\bar S_b\|_1\le2$ and $\|V_i\|$ is bounded in terms of $\kappa$, their total error is bounded by a constant times
+$$
+ \sum_i w_i\bigl(\|S_i-\bar S_{b(i)}\|_2+\|T_i-\bar T_{b(i)}\|_2\bigr).
+$$
+Place the remaining labels with $r_i>R\sqrt\Delta$ in one separate cell. Averaging and (1020.3) bound its contribution by $O_{\kappa,\omega}(\sqrt\Delta/R)$. The other pairs have normalized directions $((S_i-P),(T_i-Q))/\sqrt\Delta$ in a ball of radius $R$ of real dimension eight. A finite Euclidean net of radius $\epsilon$ defines a deterministic grouping with within-cell diameter at most $2\epsilon\sqrt\Delta$. Its error contribution is $O_\kappa(\epsilon\sqrt\Delta)$. Choosing $R$ large, $\epsilon$ small and finally a cutoff $\Delta_0>0$ small gives error at most $a\sqrt\Delta$ for $\Delta\le\Delta_0$, with a fixed number of output cells.
+
+For $\Delta_0\le\Delta\le D_*$ we give a uniform absolute bound at any prescribed accuracy. On each original block let $H_i$ project onto eigenvalues of $T_i$ at least $\tau\in(0,1)$ and put $S_i^+=H_i S_i H_i$. The entropy identity
+$$
+ \sum_i w_i\operatorname{Tr}S_i(\log S_i-\log T_i)
+   =D(\rho\Vert\sigma)\le D_*+\log(1/\kappa)
+$$
+bounds the small-reference source mass $\sum_i w_i\operatorname{Tr}S_i(I-H_i)$ by $C(\kappa,D_*)/|\log\tau|$. To see this, $\sum_i w_i\operatorname{Tr} S_i\log S_i$ is bounded above since $0\le S_i\le 2I$, and the negative part of $-\log T_i$ is bounded by $\log 2$ on its support. The state support inclusion removes all zero reference terms. Splitting the off-diagonal parts of $S_i$ by the two projections and applying Hilbert–Schmidt Cauchy–Schwarz therefore gives
+$$
+ \sum_i w_i\|S_i-S_i^+\|_1\le C'|\log\tau|^{-1/2}.
+$$
+Define $D_i=T_i^{-1/2}S_i^+T_i^{-1/2}$, with $0\le D_i\le 2I/\tau$. Group by a finite net of both $D_i$ and $T_i$, so each cell has a common Hermitian representative $D_b$ with $\|D_b-D_i\|\le\epsilon$ and $\|T_i-\bar T_b\|_1\le 2\epsilon$. The representatives can be chosen among the occupied matrices, hence $\|D_b\|\le2/\tau$. Set $U_i=\sqrt{T_i}D_b\sqrt{T_i}$ and $U_b'=\sqrt{\bar T_b}D_b\sqrt{\bar T_b}$. Then $V_i U_b' V_i^*=U_i$ by supported root cancellation. The weighted error between $S_i$ and $U_i$ is at most $C'|\log\tau|^{-1/2}+2\epsilon$. The Powers–Størmer square-root inequality gives the additional estimate
+$$
+ \|U_i-U_b'\|_1\le C''\tau^{-1}\sqrt\epsilon.
+$$
+Using the weighted decoder contraction, the total source error is bounded by twice the weighted error between $S_i$ and $U_i$, plus $C''\tau^{-1}\sqrt\epsilon$. Take $\tau$ small and then $\epsilon$ small to make it at most $a\sqrt{\Delta_0}$. The number of cells of both nets is bounded in a fixed finite-dimensional space by the displayed radii and accuracies, proving (1020.7).
+
+For a strict input the full trace norm is at most two, so $\Delta<2/3$. Contractivity of $D_M$ and (1020.7) give a compressed residual exceeding $\sqrt{6+\eta/2}\sqrt\Delta$. If the compressed loss were zero, equality in data processing would force the compressed residual to vanish. Thus the asserted strict transfer follows. $\square$
+
+The four-sample argument uses the physical loss representation of §§180–182 and tests both conditional matrices simultaneously. Its weighted form applies to coherent quantum environments. The bounded-output conclusion uses classical flags with scalar environmental blocks. For fixed nonzero margins in (1020.1) it covers arbitrary conditional support changes at all loss scales. The spectral collapse of $Q$ and the vanishing retained commutator are separate limits of the matrix constant in (1020.5).
+
