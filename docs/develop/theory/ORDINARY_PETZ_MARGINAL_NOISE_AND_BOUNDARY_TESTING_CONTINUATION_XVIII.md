@@ -2380,3 +2380,231 @@ ratios. A sharp bound for the remaining directional Hessian with
 $h\to1$ and environmental ratios escaping jointly is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 1061. The full simultaneous near-pure boundary
+
+Use the finite chart (1057.2) and the notation of §1060.
+In particular $k=1-h^2$, $p$ is the smaller eigenvalue of $Q$,
+and the actual loss is $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$.
+
+**Theorem 1061.1 (Sharp finite transfer through both environmental crossovers).**
+There is a nonnegative function $\omega(p,k)\to0$ as $(p,k)\to(0,0)$
+and an absolute constant $C$ such that, for all sufficiently small
+$p,k,\alpha$ in the chart (1057.2),
+
+$$
+ -2\log \mathrm F(\rho,Y)\le[1/2+\omega(p,k)+C\alpha]\Delta,\qquad
+ \|\rho-Y\|_1^2\le[2+4\omega(p,k)+4C\alpha]\Delta .
+$$
+
+The bounds hold in all finite environmental dimensions with arbitrary
+positive eigenvalue ratios. The leading constants are sharp.
+In particular at $N\Delta\to\lambda<\infty$ the sharp lower product
+root fidelity is $\exp(-\lambda/4)$.
+
+*Proof.* The finite transfer is (1060.1), and Theorem 1060.2
+treats bounded environmental ratios. We prove the remaining
+directional upper bound using the exact link forms (1057.6).
+Orient the environmental ratio $r\le1$ and normalize
+$\mathcal H_{e,r}=1$. In a sequence with $r\to0$ write
+$s=\sqrt p$ and $z=(pd,a_*;b_*,-pd)$ in row order, and
+write $x=J_{00}$, $j=J_{01}$, $l=J_{10}$.
+The baseline comparison (1057.8), the reference derivative
+estimate (1056.7), and (1057.10) give the initial bounds
+
+$$
+ |d|=O(1),\quad |a_*|=O(\sqrt{p(r+p)}),\quad |b_*|=O(s),\quad
+ |x|+|l|=O(1),\quad |j|=O(\sqrt{r+p}),\quad |J_{11}|=O(s).
+$$
+
+For the last four bounds one can use the baseline numerator
+$\mathcal B_{0,r}\le C\mathcal H_{0,r}$ to bound the raw return
+difference, then recover $J$ from its Sylvester return terms.
+All constants above are absolute. The proof of (1060.3) also
+gives, on the paired link,
+$\sum_{a,b}|X'_{ab}|^2/(r\lambda_a+\lambda_b)\le C$.
+Indeed that proof works on the two orientations individually
+with the same reciprocal rescaling as (1057.6).
+
+On the two windows $2rp\le u\le r/8$ and $8r\le u\le1/4$,
+the function $(u-rvp/q)/(rv+u)$ in the baseline term $Z_{10}$
+is respectively at most $1/4$ and at least $3/4$ for small
+$p,r$. Its weight is comparable to $1/u$ on both windows.
+Minimizing over the constant $l$ yields an energy lower bound
+$c|d|^2 L_1L_2/(L_1+L_2)$ with
+$L_1=\log(1/p)$ and $L_2=\log(1/r)$. Thus $d\to0$.
+The divergent mass of that same baseline weight and the bounded
+coefficient of $d$ then force $l\to0$. The exact root denominators
+give $D_{10}\to0$, hence $D'_{10}\to0$.
+
+We first remove the low diagonal on every escape.
+Write $K_W=(\sqrt r L_{\sqrt Q}+R_{\sqrt Q})^{-1}W$ and
+$A_{\rm ret}=X-D$ for the derivative of the return in this link.
+If $O$ has the eigenvectors of $P$ as columns, then
+
+$$
+ (A_{\rm ret})'_{ab}
+ =\lambda_b (O^* K_W Q^{-1/2}O)_{ab}
+ +\sqrt r\,\lambda_a(O^*Q^{-1/2}K_W O)_{ab}.
+ \tag{1061.1}
+$$
+
+The entries of $K_W$ in row order are
+$O(s|d|),O(1),O(1),O(|d|)$. These bounds and the rotation
+angle $O(s)$ give $(A_{\rm ret})'_{11}/\sqrt{\lambda_1}
+=O(\sqrt k(|d|+s))$. In the identity
+$Z=X-(rvL_P+uR_P)(rvL_Q+uR_Q)^{-1}W$, evaluate the second
+term on a compact interior interval of $u$. The entries of
+$(rvL_Q+uR_Q)^{-1}W$ there are respectively
+$O(s|d|),O(1/\sqrt{r+p}),O(1),O(|d|/s)$.
+After rotation, the low diagonal multiplied by
+$\sqrt{\lambda_1}(rv+u)$ is $O(\sqrt k(|d|+s))$.
+Consequently a subsequential limit $w$ of
+$X'_{11}/\sqrt{\lambda_1}$ would contribute
+$|w|^2\int du/u$ to the normalized loss by Fatou and interior
+exhaustion. Hence $w=0$ and $D'_{11}/\sqrt{\lambda_1}\to0$.
+
+For $r\ge c_0p$ with fixed $c_0>0$, the two nonconstant terms
+in $Z_{00}$ in (1057.10) have bounded squared norm with weight
+$1/(r+u)$ on $u\le1/2$. For the term with $a_*$ use
+$|u a_*/D_{01}|\le C_{c_0}u$. For the other term the integral is
+bounded by a constant times
+$p r\int_0^{1/2}(rp+u)^{-2}du\le1$. The constant component is
+therefore bounded in a weight of mass growing as $\log(1/r)$.
+Thus $x\to0$ in this range.
+
+*When $r/p\to\infty$.* The baseline weight in entry $01$ on
+$p/r\le v\le1/2$ has mass comparable to $\log(r/p)/r$.
+The varying term $d(rv-up/q)/(rv+u)$ there is bounded by
+$C|d|(rv+p)$, with bounded squared weighted norm. Hence
+$j/\sqrt r\to0$. Extract $a=\lim a_*/\sqrt{pr}$. At
+$v=(p/r)t$ for fixed $t>0$, the high entry satisfies
+$\sqrt{p/r}Z'_{00}\to-a/(1+t)$ and rotation gives
+$Z'_{01}/\sqrt r\to a/(1+t)$. The denominator of the latter
+entry divided by $p$ tends to $t$. Keeping its normalized
+energy on compact $t$ intervals gives
+$1\ge |a|^2\int dt/[t(1+t)^2]$. Exhaustion at zero
+forces $a=0$. Now $D'_{00}\to0$ and $D'_{01}/\sqrt r\to0$
+by the exact Sylvester entries. In the latter the raw terms
+are $j/\sqrt r$, $O(d)$, and $O(pd/\sqrt r)$, and the rotation
+error is $O(\sqrt{p/r})$. The numerator tends to zero.
+
+*When $r/p\to c\in(0,\infty)$.* Extract $a=\lim a_*/p$ and
+$j_0=\lim j/s$. For fixed interior $u$, put
+$f=u/(cv+u)$. Equation (1057.10) gives $Z'_{00}\to-af$
+and $Z'_{01}/s\to j_0+af$. In the second entry the denominator
+divided by $p$ tends to $cv$. Fatou and exhaustion at $v=0$
+force $j_0+a=0$. The sum of these two energies gives
+
+$$
+ 1\ge |a|^2\int_0^1[f^2/u+(1-f)^2/(cv)]\,du
+       =|a|^2\ell_c,\qquad \ell_c=\frac{\log c}{c-1}.
+$$
+
+The exact returned derivatives with $g=(1+\sqrt c)^{-1}$
+give $D'_{00}\to-ag$ and $D'_{01}/s\to j_0+ag$.
+The low diagonal and opposite mixed entry give zero.
+The limiting numerator is
+$|a|^2[g^2+(1-g)^2/c]=2g^2|a|^2\le1/2$
+by $\ell_c(1+\sqrt c)^2\ge4$.
+
+*When $r/p\to0$.* Put $a=a_*/p$, which is bounded. In the
+unrotated high entry on $r\le u\le r/p$, the modulus of
+$u a_*/D_{01}$ is at most $C|a|pu/r$ and the squared
+weighted norm of both varying terms is bounded.
+The weight mass is $\log(1/p)+O(1)$, forcing $x\to0$.
+On $r/p\le u\le1/2$, the first term differs from $a$ by
+at most $C|a|(r/p)/u$, with bounded squared weighted norm.
+The second term is also bounded in this norm. Now the
+weight mass is $\log(p/r)+O(1)$, forcing $x-a\to0$ and
+therefore $a\to0$. It follows that $D'_{00}\to0$.
+
+For entry $01$, the $K_W$ bounds strengthen to
+$O(s|d|),O(|a|),O(1),O(|d|)$ in row order. Substitution in
+(1061.1) gives
+
+$$
+ \frac{|(A_{\rm ret})'_{01}|}{\sqrt{r\lambda_0+\lambda_1}}
+ \le C[(1+\sqrt k)|a|+(1+\sqrt{\lambda_1})|d|+s]\longrightarrow0 .
+$$
+
+Here the first term of (1061.1) uses
+$\lambda_1/\sqrt{r\lambda_0+\lambda_1}\le\sqrt{\lambda_1}$
+and the second uses
+$\sqrt r/\sqrt{r\lambda_0+\lambda_1}\le C$.
+For fixed interior $u$, the $01$ entry of the rotated
+$(rvL_Q+uR_Q)^{-1}W$ is $O(|a|/s+|d|+p)$.
+Its product with $(r\lambda_0 v+\lambda_1u)/
+\sqrt{r\lambda_0+\lambda_1}$ tends to zero. Thus the normalized
+source, residual and return difference in this entry have the
+same subsequential limits on every compact interior interval.
+
+Let $\eta=r\lambda_0/\lambda_1$, asymptotic to $r/(pk)$.
+If $\eta$ tends to a positive finite $\eta_0$, the normalized
+weight of this entry integrates to
+$(1+\eta_0)\log(\eta_0)/(\eta_0-1)$.
+If it tends to zero or infinity, the limiting weight is
+$1/u$ or $1/v$, which has infinite integral.
+Fatou and exhaustion therefore bound the limiting numerator
+by
+
+$$
+ \phi(\eta_0)=\frac{\eta_0-1}{(1+\eta_0)\log\eta_0},
+ \quad \phi(1)=1/2,\qquad \phi(0)=\phi(\infty)=0.
+$$
+
+This is at most $1/2$ by the logarithmic-mean bound.
+
+The bounded ratios and the three escaping cases are
+subsequentially exhaustive, with reciprocity for $r>1$.
+This yields a joint modulus $\omega(p,k)$ for the supremum
+of the normalized quotient. The absolute bound on the
+quotient follows already from (1060.3) and the gauge
+projection. Summing the links uses identical physical weights
+for the numerator and loss as in §1057. Now (1060.1) and the
+fidelity upper bound for squared full trace distance give the
+two assertions. The commuting construction in Theorem 1060.2
+attains both coefficients along arbitrary joint limits.
+Multiplicativity gives the product result with the same
+attaining family. $\square$
+
+**Proposition 1061.2 (A faithful attaining family in the smaller crossover).**
+The profile $\phi(\eta)$ for $r/p\to0$ is attained for each
+fixed $\eta\in(0,\infty)$ by a two-dimensional environment,
+with $W=0$. At $\eta=1$ the actual finite fidelity has an
+elementary exact form, and the squared full trace coefficient
+on this family tends to zero.
+
+*Proof.* Set $r=\eta\lambda_1/\lambda_0$ and take
+$B=\operatorname{diag}(r,1)/(1+r)$, $\sigma=Q\otimes B$.
+Use the $P$ eigenbasis and perturb $R_0=P\otimes B$ across
+$(\text{high},0)$ and $(\text{low},1)$, together with the
+adjoint entry. This Hermitian perturbation has zero retained
+partial trace. Its relative chart radius can be chosen
+arbitrarily small and it is faithful for radius less than
+one. The actual return is $R_0$. The Hessian ratio in this
+single link is the inverse of $(r\lambda_0+\lambda_1)$ times
+the reciprocal logarithmic divided difference at
+$(r\lambda_0,\lambda_1)$, exactly $\phi(\eta)$.
+At each choice of the faithful scales take a sufficiently
+small positive displacement to approximate this directional
+value to arbitrary precision.
+
+At $\eta=1$ one has $B=\operatorname{diag}(\lambda_1,\lambda_0)$.
+The affected two eigenvalues of $R_0$ both equal $a=\lambda_0\lambda_1$.
+With off-diagonal perturbation $ta$, $|t|<1$, these become
+$a(1+t),a(1-t)$, so
+
+$$
+ \begin{aligned}
+ \Delta&=a[(1+t)\log(1+t)+(1-t)\log(1-t)],\\
+ \mathrm F(\rho,Y)&=1-a[2-\sqrt{1+t}-\sqrt{1-t}],\\
+ \|\rho-Y\|_1^2&=4a^2t^2 .
+ \end{aligned}
+$$
+
+For $p,k,t\to0$ the first two expressions give fidelity score
+$1/2+o(1)$ and the third gives trace score $o(1)$.
+$\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,39 @@
+**Proposition 1061.2 (A faithful attaining family in the smaller crossover).**
+The profile $\phi(\eta)$ for $r/p\to0$ is attained for each
+fixed $\eta\in(0,\infty)$ by a two-dimensional environment,
+with $W=0$. At $\eta=1$ the actual finite fidelity has an
+elementary exact form, and the squared full trace coefficient
+on this family tends to zero.
+
+*Proof.* Set $r=\eta\lambda_1/\lambda_0$ and take
+$B=\operatorname{diag}(r,1)/(1+r)$, $\sigma=Q\otimes B$.
+Use the $P$ eigenbasis and perturb $R_0=P\otimes B$ across
+$(\text{high},0)$ and $(\text{low},1)$, together with the
+adjoint entry. This Hermitian perturbation has zero retained
+partial trace. Its relative chart radius can be chosen
+arbitrarily small and it is faithful for radius less than
+one. The actual return is $R_0$. The Hessian ratio in this
+single link is the inverse of $(r\lambda_0+\lambda_1)$ times
+the reciprocal logarithmic divided difference at
+$(r\lambda_0,\lambda_1)$, exactly $\phi(\eta)$.
+At each choice of the faithful scales take a sufficiently
+small positive displacement to approximate this directional
+value to arbitrary precision.
+
+At $\eta=1$ one has $B=\operatorname{diag}(\lambda_1,\lambda_0)$.
+The affected two eigenvalues of $R_0$ both equal $a=\lambda_0\lambda_1$.
+With off-diagonal perturbation $ta$, $|t|<1$, these become
+$a(1+t),a(1-t)$, so
+
+$$
+ \begin{aligned}
+ \Delta&=a[(1+t)\log(1+t)+(1-t)\log(1-t)],\\
+ \mathrm F(\rho,Y)&=1-a[2-\sqrt{1+t}-\sqrt{1-t}],\\
+ \|\rho-Y\|_1^2&=4a^2t^2 .
+ \end{aligned}
+$$
+
+For $p,k,t\to0$ the first two expressions give fidelity score
+$1/2+o(1)$ and the third gives trace score $o(1)$.
+$\square$
+
