@@ -1,0 +1,7 @@
+## 1012. Exact classical memory for sequential Helstrom testing with visible flags
+
+Use the finite balanced flag setup of §995. Under the two hypotheses a single copy has the same actual flag probabilities $w_i>0$, and conditional on flag $i$ the two states are pure with squared overlap $X_i$. Suppose $0<X_i<1$ for every flag and fix a prior $0<\pi<1$. A sequential local protocol receives the flag and its associated quantum system at each step, applies a POVM to that system, then discards it. It may carry a classical state to the next step. The copy index and total number of copies are known, and the classical state includes all stored information available for subsequent choices and the terminal decision. Use the product set
+$$
+\mathcal P_n=\left\{\prod_{j=1}^n X_{i_j}: i_1,\ldots,i_n\text{ are flags}\right\}.
+$$
+

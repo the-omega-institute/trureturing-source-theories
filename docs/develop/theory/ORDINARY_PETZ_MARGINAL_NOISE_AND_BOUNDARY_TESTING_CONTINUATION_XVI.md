@@ -3811,3 +3811,58 @@ If $N\Phi_a\to0$, the two overlap powers differ by $o(1)$, so the square-root fa
 Finally the algebraic identity for $W_a(s_0)$ and (1011.6) imply $0\le X_a(\delta)-e^{-\delta}\le C\epsilon\min(\delta,1)$, using Theorem 1010.1 for the lower bound. For $\delta\le1$, $X_a(\delta)\le e^{-c_1\delta}$ with some $c_1>0$. The power difference is then at most $C\epsilon N\delta e^{-c_1(N-1)\delta}\le C'\epsilon\min(N\delta,1)$, while $1-X_a(\delta)^N\ge c_2\min(N\delta,1)$. Rationalizing the difference of the two square roots in the definition of $r_\pi$ gives an absolute risk gap at most $C''\epsilon$. For $\delta\ge1$, both overlap arguments are uniformly bounded below one and the same result follows from $N X_a(\delta)^{N-1}=O(1)$ and the bounded derivative of $r_\pi$ there, uniformly in $\pi$. At any fixed $\delta>0$, $N=1$ and $\pi=1/2$, (1011.1) yields $X_a(\delta)-e^{-\delta}\sim 4 e^{-\delta}\sinh(\delta/2)\sqrt a$. The derivative of $r_{1/2}$ at that overlap is positive, giving the matching order. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1012. Exact classical memory for sequential Helstrom testing with visible flags
+
+Use the finite balanced flag setup of §995. Under the two hypotheses a single copy has the same actual flag probabilities $w_i>0$, and conditional on flag $i$ the two states are pure with squared overlap $X_i$. Suppose $0<X_i<1$ for every flag and fix a prior $0<\pi<1$. A sequential local protocol receives the flag and its associated quantum system at each step, applies a POVM to that system, then discards it. It may carry a classical state to the next step. The copy index and total number of copies are known, and the classical state includes all stored information available for subsequent choices and the terminal decision. Use the product set
+$$
+\mathcal P_n=\left\{\prod_{j=1}^n X_{i_j}: i_1,\ldots,i_n\text{ are flags}\right\}.
+$$
+
+**Theorem 1012.1 (Sequential attainment and sharp memory).** At every $N\ge2$ the optimal unrestricted Bayes error
+$$
+\mathbb E\,r_\pi\left(\prod_{i=1}^N X_{I_i}\right)
+\tag{1012.1}
+$$
+is attained by a sequential local protocol. The least number of available classical states between copies among all such exact protocols is $2|\mathcal P_{N-1}|$. In particular the constant-overlap attaining pair of Theorem 1011.1 needs exactly two classical states. For a central balanced ordinary-Petz experiment with exactly two distinct nontrivial squared overlaps, the least number is $2N$.
+
+*Proof.* Conditional on a current flag with pure state projections $P,Q$ and current prior $p$, let $X=\operatorname{Tr}(PQ)$. Use the sign measurement of $pP-(1-p)Q$ on the two-dimensional span. In a Bloch representation write $P=(I+n\cdot\sigma)/2$, $Q=(I+m\cdot\sigma)/2$ with unit vectors $n,m$, and let
+$$
+d=pn-(1-p)m,\qquad s=pn+(1-p)m,\qquad D=|d|.
+$$
+Then $D^2=1-4p(1-p)X$ and $d\cdot s=2p-1$. The two sign measurement outcomes have marginal probabilities $(1\pm(2p-1)/D)/2$, while their signed weighted likelihood differences are $((2p-1)\pm D)/2$. Therefore the posterior $p'$ on either outcome has $2p'-1=\pm D$ and
+$$
+p'(1-p')=p(1-p)X .
+\tag{1012.2}
+$$
+Both outcomes have positive probability. Because the flag probabilities agree, revelation of a new flag leaves the prior unchanged. Applying the sign measurements in order and making the Bayes decision at the end gives the same conditional error as the collective measurement for each full word, since (1012.2) multiplies the squared overlaps along the word. This proves (1012.1).
+
+After $n$ copies the posterior is determined by its sign relative to $1/2$ and the product in $\mathcal P_n$, since the initial prior is known. Their pair gives a valid state for choosing the next measurement, and updating it only requires the current flag and one sign outcome. The cardinalities $|\mathcal P_n|$ are nondecreasing, as multiplication by a fixed positive overlap injects $\mathcal P_n$ into $\mathcal P_{n+1}$. The initial prior is preset. This proves the memory upper bound.
+
+For the converse fix a flag word and consider any exact protocol with arbitrary POVMs. It achieves the optimal error conditional on this word, since every word has positive probability and no conditional error can beat the global Helstrom error on that word. Suppose the current prior is $p$ with at least one copy still to be measured after the current one. Write $X$ for the current squared overlap and $Y>0$ for the product on the suffix. Let $p_j$ be the conditional posterior after the current outcome, with marginal outcome probabilities $q_j$ and conditional outcome laws $u_j,v_j$ under $P,Q$. Then
+$$
+\sum_j q_j\sqrt{p_j(1-p_j)}
+=\sqrt{p(1-p)}\sum_j\sqrt{u_j v_j}
+\ge\sqrt{p(1-p)X}.
+\tag{1012.3}
+$$
+The last inequality follows by inserting the POVM effects between the two pure vectors, using the triangle inequality, then Cauchy–Schwarz in each positive effect. The formulas also hold with integrals for general outcomes, using the positive operator density with respect to the trace measure of the POVM on the two-dimensional span. The conditional error on the suffix is bounded below by
+$$
+g_Y\left(\sqrt{p_j(1-p_j)}\right),
+\qquad g_Y(t)=\frac{1-\sqrt{1-4Yt^2}}2 .
+$$
+The suffix states are pure with squared overlap $Y$, and $g_Y$ is strictly convex and increasing on $[0,1/2]$. Jensen and (1012.3) give conditional error at least $r_p(XY)$. Equality forces $p_j(1-p_j)=p(1-p)X$ almost surely and also optimal continuation for almost every full outcome. Both possible posterior signs have positive probability, since $\mathbb E p_j=p$ and these two values strictly straddle $p$ by $X<1$. Starting at $\pi$ and applying this equality argument at every stage before the last thus gives, for each prefix of flags, exactly the two possible posterior values with $p(1-p)=\pi(1-\pi)\prod_{j=1}^n X_{i_j}$. Recording the full observation history for this argument is legitimate even if the protocol discards parts of it, since every continuation is bounded below by the full-history Helstrom optimum.
+
+Immediately before the last copy there are $2|\mathcal P_{N-1}|$ distinct posterior values occurring with positive probability. A memory state cannot be shared with positive probability by two distinct such values. To see this, fix any last flag and compress its final POVM to the common span. For prior $p$ the unique optimal binary effect is the positive spectral projection of $pP-(1-p)Q$, since the two eigenvalues are nonzero and of opposite signs. For distinct priors $p,q$ the projections do not commute. Indeed the commutator of the two Hermitian differences is $(q-p)[P,Q]\ne0$, and each difference is affine in its own positive spectral projection. Two noncommuting projections cannot both be obtained by classical processing of a single POVM. If a sharp effect $E$ is obtained via an outcome-dependent probability $f$, then $0\le\int_B f\,dM\le E$ and $0\le\int_B(1-f)\,dM\le I-E$ for each measurable outcome set $B$. Each term is supported on the corresponding projected subspace, so every POVM effect commutes with $E$. This proves the incompatibility, even if the two priors were allowed different terminal decisions. Every last flag remains available at either history, with its same positive probability. Hence exactness requires disjoint memory states for distinct posterior values and proves the matching lower bound.
+
+The constant-overlap pair has $|\mathcal P_{N-1}|=1$. To realize exactly two distinct overlaps in the ordinary-Petz chart, use positive weights on two distinct radii in $(0,1)$, with equal weights on the two signs at each radius. This gives actual mean zero and faithful conditionals. The squared overlaps are distinct by the strictly monotone chart at the central mean. The products at stage $N-1$ have the form $X_1^k X_2^{N-1-k}$ with $0\le k\le N-1$ and are all distinct. Thus the memory lower and upper bounds both equal $2N$. $\square$
+
+**Corollary 1012.2 (A strict loss from fixing the first and suffix measurements).** In the constant nontrivial overlap case of Theorem 1012.1, any strategy with separate prechosen POVMs on the first copy and on the full suffix has optimal error strictly above (1012.1), even allowing collective measurement within the suffix and arbitrary joint classical decisions. The infimum over such strategies has a strictly positive gap for each fixed prior, overlap and copy number.
+
+*Proof.* The equality argument leading to (1012.3) gives two distinct posterior values after the first measurement. Each must use an optimal suffix measurement. The suffix pure states have squared overlap $X^{N-1}\in(0,1)$, so the same sharp-effect incompatibility applies on their span. For the balanced physical pair with constant flag overlap, a flag-dependent unitary identifies every conditional ordered pure pair with the same canonical pair. Thus each block experiment is a fixed pure-state pair tensor a common flag law. Any local POVM on that block induces a POVM on the pure-pair span by averaging over the common flags. Conversely the flag-controlled identification and a POVM on the span realize such a measurement. This gives the same product-measurement problem on two two-dimensional spans, including the span of the suffix pair. Shared randomness only averages such risks.
+
+For existence of an optimizer on each span represent a POVM by a finite positive trace measure on the compact space of trace-one positive matrices, with barycenter $I$. To obtain this representation push the trace measure of the original POVM forward by its trace-one operator density. All outcome likelihoods are determined by that density, so merging outcomes at the same density preserves risk. Conversely a measure with that barycenter defines a POVM with outcomes its density matrices. The set of these measures is compact in the weak topology because mass is fixed and the barycenter condition is closed. The risk of a pair is the integral against their product measure of the minimum of the two prior-weighted product likelihoods. This integrand is continuous on the compact product, so the infimum is attained. Since equality is impossible, the gap at the minimizer is positive. $\square$
+
+The Bayesian sign-measurement update for repeated fixed pure pairs is the adaptive strategy of Acín, Bagan, Baig, Masanes and Muñoz-Tapia. Here it is applied to the actual flag-dependent ordinary-Petz experiment, with a converse based on the distinct physical overlap products. [Multiple copy 2-state discrimination with individual measurements, arXiv:quant-ph/0410097v2](https://arxiv.org/abs/quant-ph/0410097v2)
+
+## 追加锚（本行以下为增补区）
