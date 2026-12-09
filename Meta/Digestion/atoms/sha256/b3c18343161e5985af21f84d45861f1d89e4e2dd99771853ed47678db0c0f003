@@ -1,0 +1,38 @@
+**Theorem 1013.1 (Uniform relative regret with one bit).** There is a sequential local strategy with two classical states between copies whose error $R_N^{(2)}(\pi)$ satisfies, for every $N\ge1$ and $0<\pi<1$,
+$$
+1\le \frac{R_N^{(2)}(\pi)}{R_N^*(\pi)}
+\le \exp\!\left(C_{L,U}\,4\pi(1-\pi)\,v\right).
+\tag{1013.1}
+$$
+The strategy is exact if $v=0$. Endpoint priors have zero risk.
+
+*Proof.* Given the retained bit and known current prior $p$, set $z=2p-1$, $q=1-z^2$. Use the sign measurement of §1012 on the current flag. For a flag of squared overlap $X$, put $D_X=\sqrt{1-qX}$. After discarding the flag and retaining the sign, the two unnormalized signed likelihood differences are $(z\pm B)/2$ and the probabilities are $(1\pm zA)/2$, where $B=\mathbb E D_X$ and $A=\mathbb E(1/D_X)$. Thus the posterior biases are
+$$
+b_+=\frac{z+B}{1+zA},\qquad b_-=\frac{z-B}{1-zA}.
+$$
+They lie on opposite sides of zero since $D_X>|z|$ for every flag. Each is an average of the corresponding signed $D_X$ under the conditional flag law for that sign, so their magnitudes are at least $\sqrt{1-qU}$. For $z\ge0$, $b_+\le B\le-b_-$, since $AB\ge1$. The case $z\le0$ is its sign reversal. The smaller magnitude is
+$$
+D_*=\frac{|z|+B}{1+|z|A}.
+$$
+Its sign has the less confident posterior. Randomly reassign part of this sign's output to the other sign, with a reassignment probability independent of the flag. Thinning the less confident sign preserves its bias. The more confident sign's bias varies continuously from its original value to the unconditional bias $z$ as reassignment increases, and crosses the target of the opposite sign and magnitude $D_*$. Here $D_*>|z|$ ensures the target is reached while both output probabilities remain positive. If the magnitudes already agree, no reassignment is needed. The resulting bit has posterior bias exactly $\pm D_*$. The use of a fresh random choice needs only the current local outcomes.
+
+The next posterior parameter is $q'=1-D_*^2$, a deterministic function of $q$ because $|z|=\sqrt{1-q}$. Consequently both values of the incoming bit produce new posteriors of the same magnitude. Merging equal output signs across the two incoming states preserves those posteriors. Starting from $q_0=4\pi(1-\pi)$, the parameter $q_n$ is determined by the copy index alone, and storing the sign suffices to use the correct prior at the next step. The lower magnitude bound gives $q'\le Uq$.
+
+Put $d_0=\sqrt{1-U}>0$. The identity
+$$
+AB-1=\frac1B\mathbb E\frac{(D_X-B)^2}{D_X}
+\le d_0^{-2}\operatorname{Var}(D_X)
+$$
+follows by expanding the numerator. Since $B-D_* = |z|(AB-1)/(1+|z|A)$, we obtain
+$$
+qm\le q'\le qm+(1+2d_0^{-2})\operatorname{Var}(D_X)
+         \le qm+C_U q^2 v.
+\tag{1013.2}
+$$
+For the first inequality use $D_*\le B$ and $B^2=1-qm-\operatorname{Var}(D_X)$. The last inequality follows from $\sqrt{1-qX}$ being $q/(2d_0)$-Lipschitz on the overlap interval, by the independent-copy formula for variance. Iterating (1013.2) and $q_n\le q_0U^n$ gives
+$$
+1\le\frac{q_N}{q_0m^N}
+\le\exp\left(\frac{C_U q_0 v}{m(1-U)}\right).
+$$
+Write $g(s)=(1-\sqrt{1-s})/2$. The one-bit error is $g(q_N)$, while the exact error is $\mathbb E g(q_0\prod_{i=1}^N X_i)\ge g(q_0m^N)$ by convexity. The logarithmic derivative $s g'(s)/g(s)$ is bounded on $0<s\le U$ by a constant depending only on $U$. Apply this bound to the ratio of the two $g$ values and note that $m\ge L$. This proves (1013.1). For $v=0$, both stages preserve the exact update of Theorem 1012.1. $\square$
+

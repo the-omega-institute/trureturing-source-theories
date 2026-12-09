@@ -1,0 +1,33 @@
+**Proposition 1013.2 (A matching two-copy lower bound).** Fix an interior prior $0<\pi<1$, an overlap $0<x<1$, and weights $w,1-w$ with $0<w<1$. Take two overlap classes $X_1=x-\epsilon$, $X_2=x+\epsilon$ with these weights. At two copies the least relative regret among strategies carrying at most two classical states is $\Theta_{\pi,x,w}(\epsilon^2)$ as $\epsilon\downarrow0$. These laws occur in faithful central balanced ordinary-Petz experiments for every fixed diagonal $0<a<\min(x,1/2)$ and all small $\epsilon>0$.
+
+*Proof.* Theorem 1013.1 gives the upper order. For the lower bound, because the first system is discarded and only one bit remains, the first action on each flag induces a binary POVM with bit outcomes $s$. Let $p_{i,s}$ denote the posterior prior given the first flag $i$ and bit $s$, and let $\bar p_s$ be its conditional mean given only $s$. Allow optimal final decisions. The final flag is independent of the first outcomes and has the same law under both hypotheses. At prior $p$ the optimal remaining error is
+$$
+V(p)=\mathbb E\frac{1-\sqrt{1-4p(1-p)X}}{2}.
+$$
+Put $G(t)=\mathbb E(1-\sqrt{1-4Xt^2})/2$ on $[0,1/2]$, so that $V(p)=G(\sqrt{p(1-p)})$. The full excess risk of the first bit measurement followed by optimal final decisions decomposes into
+$$
+\begin{aligned}
+&\mathbb E_{i,s}G\!\left(\sqrt{p_{i,s}(1-p_{i,s})}\right)
+  -\mathbb E_i G\!\left(\sqrt{\pi(1-\pi)X_i}\right)\\
+&\quad +\mathbb E_s\left[V(\bar p_s)-\mathbb E_{i\mid s}V(p_{i,s})\right].
+\end{aligned}
+\tag{1013.3}
+$$
+The second term measures the cost of forgetting the first flag after the bit is set. For small $\epsilon$, all overlaps lie in a fixed compact interval $[L,U]\subset(0,1)$. On the relevant domains $G''(t)\ge2L$ and $-V''(p)\ge2L(1-U)$ by differentiating the square roots. The posterior overlap inequality (1012.3) ensures $\mathbb E_{s\mid i}\sqrt{p_{i,s}(1-p_{i,s})}\ge\sqrt{\pi(1-\pi)X_i}$. Since $G$ is increasing, the first line of (1013.3) is at least
+$$
+L\mathbb E_{i,s}\left(\sqrt{p_{i,s}(1-p_{i,s})}-\sqrt{\pi(1-\pi)X_i}\right)^2 .
+$$
+Strong concavity bounds the second line below by $L(1-U)\mathbb E_s\operatorname{Var}(p_{i,s}\mid s)$. Both bounds are nonnegative.
+
+If the lower order failed, there would be a sequence $\epsilon\downarrow0$ of binary POVMs with excess $o(\epsilon^2)$. Compress each flag pair into its two-dimensional span and use canonical pure representatives of overlap $X_i$, chosen continuously in $X_i$. Binary effects lie in the compact interval $0\le E\le I$, so pass to a convergent subsequence of the two first effects. The optimal two-copy risk with these effects is continuous in the outcome likelihoods. One may write the contribution of each bit as the homogeneous Helstrom expression with its two unnormalized probabilities, which is continuous also at a bit of probability zero. The limiting experiment with $X_1=X_2=x$ therefore attains the unrestricted bound. The two equality conditions in (1013.3) imply that both flags have their two possible posterior signs, with the common magnitude prescribed by $\pi(1-\pi)x$. Indeed these two posterior values straddle $\pi$, so each bit has positive conditional probability on each flag in the limit. The forgotten-flag equality aligns the posterior values for each bit across the two flags.
+
+For small $\epsilon$ along the subsequence, all four joint flag-bit probabilities are bounded below and the posteriors stay in an interior compact subinterval of $(0,1)$. The two quadratic bounds give, for each bit $s$,
+$$
+\sqrt{p_{i,s}(1-p_{i,s})}=\sqrt{\pi(1-\pi)X_i}+o(\epsilon)
+\quad(i=1,2),\qquad
+p_{1,s}-p_{2,s}=o(\epsilon).
+$$
+The square-root function of the posterior in this display is Lipschitz on that interior interval. Its two values thus differ by $o(\epsilon)$, contradicting the nonzero first-order difference of $\sqrt{\pi(1-\pi)(x-\epsilon)}$ and $\sqrt{\pi(1-\pi)(x+\epsilon)}$. This proves a positive lower multiple of $\epsilon^2$ for the excess. The unrestricted risk tends to $g(4\pi(1-\pi)x^2)>0$, giving the same order in relative regret.
+
+For the physical realization, the central overlap in (1007.1) decreases continuously from one to $a$ as the flag radius increases from zero to one. Choose the two radii giving $x-\epsilon,x+\epsilon$, split each class into equal opposite flags, and use weights $w,1-w$ for the classes. This fixes the actual mean at zero and keeps all conditionals faithful. The first-step binary POVM can depend on the full flag, including its sign. The two signs of a radius give the same canonical pure pair. Averaging their effective binary effects therefore keeps exactly the two likelihoods for that overlap class. Thus the lower bound applies directly to the physical experiment. $\square$
+

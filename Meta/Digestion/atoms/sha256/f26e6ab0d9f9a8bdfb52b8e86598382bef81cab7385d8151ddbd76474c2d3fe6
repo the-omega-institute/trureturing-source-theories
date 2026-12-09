@@ -1,0 +1,4 @@
+## 1013. Sharp one-bit approximation for nearby flag overlaps
+
+Use the independent common-flag pure-state experiment of §1012. Let $X$ have the single-copy law of the squared overlap, with $0<L\le X\le U<1$. Write $m=\mathbb EX$, $v=\operatorname{Var}X$, and $R_N^*(\pi)$ for the exact unrestricted Bayes error at prior $\pi$. The approximation below uses the same actual flag law and local quantum states as the unrestricted test.
+
