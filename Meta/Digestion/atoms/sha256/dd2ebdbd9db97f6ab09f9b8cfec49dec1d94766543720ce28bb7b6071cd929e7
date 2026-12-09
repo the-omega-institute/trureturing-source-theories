@@ -1,0 +1,91 @@
+**Lemma 89.1 (An all-contrast margin at the original cutoffs).** Define
+
+$$
+\begin{gathered}
+n_0=\left\lceil\frac{hT}{4000}\right\rceil,\qquad
+n_1=\left\lceil\frac{h(1+h)T}{4000}\right\rceil,\qquad
+s_i=1+\delta_i,\\
+y_i=\frac{48h}{125s_i},\qquad
+c_{h,i}=\frac{2}{1-e^{-4y_i}},\qquad
+\gamma_h=\frac{3h^2}{15625}.
+\end{gathered}
+\tag{89.5}
+$$
+
+Let $P_i$ be the degree-at-most-$n_i$ Haar Fourier projection on every distinct orientation in every original sector, and $Q_i=I-P_i$. Then
+
+$$
+\begin{gathered}
+\tau_i:=\|U_iQ_i\|_{\rm HS}^2
+ =\operatorname{Tr}(Q_iJ_iQ_i)
+ \le c_{h,i}e^{-\gamma_hT},\\
+E\le C_Eh^2,\qquad C_E=\frac{158}{3110321},\qquad
+\eta_h:=\gamma_h-3E
+ \ge\frac{1924713}{48598765625}h^2>0.
+\end{gathered}
+\tag{89.6}
+$$
+
+These finite bounds are uniform in the true segmentation.
+
+*Proof.* For real physical $M,N$ set $\Delta=(M+N)/2-G(M,N)\ge0$ entrywise. If $\xi>0$ is the right Perron vector of $G$, normalized by $\sum_j\xi_j=1$, then $a\le\rho(G)\le1$ and $\xi_j\le b/(3a)$. Column stochasticity and the scalar square-root identity imply
+
+$$
+\begin{aligned}
+1-\rho(G)
+ &=\sum_{i,j}\Delta_{ij}\xi_j,\\
+\Delta_{ij}
+ &=\frac{(M_{ij}-N_{ij})^2}{2(\sqrt{M_{ij}}+\sqrt{N_{ij}})^2},\\
+1-\rho(G)&\le\frac{b}{8a^2}\|M-N\|_{\rm F}^2.
+\end{aligned}
+\tag{89.7}
+$$
+
+This is the upper transfer estimate (15.5). Choosing the same actual ordered frame under the two hypotheses gives $M_h-M_0=rh\,v_tu_t^{\mathsf T}$ and squared Frobenius distance $r^2h^2$. Consequently, as also recorded in (47.2),
+
+$$
+E\le-2\log(1-d_0h^2)
+ \le\frac{2d_0h^2}{1-d_0h^2}
+ \le C_Eh^2,\qquad
+ d_0=\frac{br^2}{8a^2}=\frac{79}{3110400}.
+\tag{89.8}
+$$
+
+This uses a genuine pair, including at $h=1$, rather than a small-$h$ expansion or a changed least-favorable rate.
+
+For a component $o$ of original Haar mass $w_{i,o}$, let $\widehat v_{i,o,z,k}$ be the period-$\pi$ Fourier coefficient in (85.2). Parseval and (85.4) identify the physical amplitude remainder with the trace tail exactly:
+
+$$
+\begin{aligned}
+\tau_i
+ &=\sum_{o,z}w_{i,o}\sum_{|k|>n_i}\|\widehat v_{i,o,z,k}\|^2\\
+ &\le\frac{2}{1-e^{-4y}}
+       \exp\{k_iTy^2-4(n_i+1)y\},\qquad
+k_i=\frac{r^2s_i^2\sinh(2)^2}{2a},\quad 0<y\le1.
+\end{aligned}
+\tag{89.9}
+$$
+
+There is no endpoint-count prefactor. Since $\sinh(2)<15/4$ and $r^2/(2a)=1/10800$, we have $k_i<s_i^2/768$. The shifts in (89.5) satisfy $0<y_i\le48/125<1$, while $n_i+1\ge hs_iT/4000$. Hence
+
+$$
+k_iTy_i^2-4(n_i+1)y_i
+ \le\left(\frac{3}{15625}-\frac{6}{15625}\right)h^2T
+ =-\gamma_hT.
+\tag{89.10}
+$$
+
+The masses sum to one, also after merging at $h=1$. Finally,
+$3/15625-3C_E=1924713/48598765625>0$, proving (89.6). $\square$
+
+Haar orthogonality also gives the exact positive deletion identity
+
+$$
+A_i=U_iP_iU_i^*+U_iQ_iU_i^*,\qquad
+A_i-U_iP_iU_i^*\ge0,\qquad
+\operatorname{Tr}(A_i-U_iP_iU_i^*)=\tau_i.
+\tag{89.11}
+$$
+
+This assertion concerns the stated Haar label space. An unweighted Fourier projection for an arbitrary Borel prior does not supply this identity. Transfer to the original prior scope below uses Theorem 86.2.
+

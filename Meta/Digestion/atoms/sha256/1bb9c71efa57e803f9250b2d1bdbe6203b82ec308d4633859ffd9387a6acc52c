@@ -1,0 +1,52 @@
+**Theorem 89.2 (Mixed residuals with a strict exponential margin).** For $p>0$ solve the finite, exact compressed Sylvester equation
+
+$$
+A_0^LX_p+X_pA_1^L+pX_p=D_{00},\qquad X_p=P_0X_pP_1,
+\qquad k_p=\langle D_{00},X_p\rangle,\quad f_p=p^2\|X_p\|_{\rm HS}^2.
+\tag{89.14}
+$$
+
+Extend $X_p$ by zero to the full label space. With $R_p=D-\mathcal L_pX_p$, one has
+
+$$
+\begin{gathered}
+(R_p)_{00}=0,\qquad
+(R_p)_{01}=D_{01}-X_pB_1,\qquad
+(R_p)_{10}=D_{10}-B_0^*X_p,\qquad
+(R_p)_{11}=D_{11},\\
+\|R_p\|_{\rm HS}^2
+ \le2(\tau_0+\tau_1)(1+d_T/p^2)+\tau_0\tau_1,\\
+K_p=k_p+\langle R_p,\mathcal L_p^{-1}R_p\rangle,
+\qquad 0\le K_p-k_p\le\|R_p\|_{\rm HS}^2/p.
+\end{gathered}
+\tag{89.15}
+$$
+
+At the original common ridge $p_*=e^{-ET}$, one may take
+$C_h=4(c_{h,0}+c_{h,1})+c_{h,0}c_{h,1}$ to obtain
+
+$$
+\begin{aligned}
+\|R_{p_*}\|_{\rm HS}^2
+ &\le C_hR^{2B}e^{-(\gamma_h-E)T}
+  =C_hR^{2B}e^{-(2E+\eta_h)T},\\
+0\le K_{p_*}-k_{p_*}
+ &\le C_hR^{2B}e^{-(\gamma_h-2E)T}
+  =C_hR^{2B}e^{-(E+\eta_h)T}.
+\end{aligned}
+\tag{89.16}
+$$
+
+Each mixed block separately has squared norm at most
+$2\tau_i(1+d_T/p^2)$, with its high-side index $i$. The high/high block has squared norm at most $\tau_0\tau_1\le c_{h,0}c_{h,1}e^{-2\gamma_hT}$.
+
+*Proof.* The compressed Sylvester operator is at least $pI$, so its inverse exists even with zero Gram modes, and
+
+$$
+k_p=\langle X_p,\mathcal L_pX_p\rangle\ge0,\qquad
+\|X_p\|_{\rm HS}^2\le\frac{\|D_{00}\|_{\rm HS}^2}{p^2}\le\frac{d_T}{p^2}.
+\tag{89.17}
+$$
+
+Direct block multiplication gives the four residuals in (89.15). In particular neither $J_0X_p$ nor $X_pJ_1$ contributes to high/high. Inequality (89.13) and $\|V-W\|^2\le2\|V\|^2+2\|W\|^2$ give the residual bound, including the terms $Q_0J_0P_0X_p$ and $X_pP_1J_1Q_1$. Since $X_p$ solves the Galerkin equation, its full variational value in Proposition 86.3 equals $k_p$. Completing the square gives the energy identity; positivity of $\mathcal L_p^{-1}\le p^{-1}I$ gives its error bound. Finally $d_T/p_*^2\le R^{2B}e^{ET}$ and (89.6) imply (89.16). The stated $C_h$ absorbs all smaller terms for $T>0$. $\square$
+

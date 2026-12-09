@@ -1,0 +1,30 @@
+### 89.7. The exact remaining middle/middle Schur energy
+
+The complement of $W$ inside the retained space is $\mathsf M_0\,\mathrm{HS}\,\mathsf M_1$. Define its exact same-class blocks and Sylvester operator by
+
+$$
+C_i^M=\mathsf M_iJ_i\mathsf M_i,\qquad
+L_i=I_iJ_i\mathsf M_i,\qquad
+\mathcal C_MY=C_0^MY+YC_1^M+pY.
+\tag{89.28}
+$$
+
+The off-diagonal block $\mathcal B_M$ maps a middle/middle $Y$ to $W$ by
+
+$$
+(\mathcal B_MY)_{01}=L_0Y,\qquad
+(\mathcal B_MY)_{10}=YL_1^*,\qquad
+(\mathcal B_MY)_{00}=0,\qquad
+\mathcal B_M^*X=L_0^*X_{01}+X_{10}L_1.
+\tag{89.29}
+$$
+
+In particular, the actual feedback in the remaining source is explicit. Set
+
+$$
+\mathcal S_M=\mathcal C_M-\mathcal B_M^*\mathcal A_W^{-1}\mathcal B_M,
+\qquad
+r_M=\mathsf M_0D\mathsf M_1-L_0^*(x_W)_{01}-(x_W)_{10}L_1.
+\tag{89.30}
+$$
+

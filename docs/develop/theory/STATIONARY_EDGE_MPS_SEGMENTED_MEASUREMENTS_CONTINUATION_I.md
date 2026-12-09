@@ -3001,3 +3001,505 @@ For $B=o(T)$ this meets the critical residual scale of Proposition 86.3. Every t
 The other three residual blocks in Proposition 86.3 still require estimation. This new physical estimate comes from the independent Codex CLI proof *Actual Markov cross-transfer control of the bilateral Fourier residual*, with all endpoint sums and exact contrasts retained. The true supplies, Gram operators and variational identity are those in §§85–87.
 
 ## 追加锚（本行以下为增补区）
+
+## 89. Physical mixed Fourier residuals and the remaining middle/middle energy
+
+At the exact cutoffs of Corollary 88.2, the squared physical Haar amplitude tails decay faster than three copies of the true pair rate. This controls both outer mixed Sylvester residuals, including the within-class off-diagonal Gram terms, and makes the full physical ridge energy equivalent to its exact finite Fourier compression. Inside that compression, the union of two sublinear Fourier strips has the required energy bound even with their interaction included. The energy still unestimated is an explicit middle/middle Schur expression. The all-contrast full-band assertion remains open.
+
+### 89.1. Original preparation, Haar masses and spectral quantities
+
+Fix $h\in(0,1]$, put $\delta_0=0$, $\delta_1=h$, and retain the physical transitions of (84.1):
+
+$$
+\begin{gathered}
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad R=\frac ba=\frac{79}{72},\\
+P=\frac{\mathbf1\mathbf1^{\mathsf T}}3,\qquad Q=I-P,\\
+u_t=u\cos t+v\sin t,\qquad v_t=-u\sin t+v\cos t,\\
+M_\delta(t)=P+rQ+r(u_tv_t^{\mathsf T}+\delta v_tu_t^{\mathsf T}).
+\end{gathered}
+\tag{89.1}
+$$
+
+Here $(u,v)$ ranges over ordered orthonormal frames of $\mathbf1^\perp$. All entries lie in $[a/3,b/3]$. The tensors are $\sqrt{M_{ij}}\,|i\rangle\langle j|$ in the column-transition convention. Each distinct physical orientation circle has period $\pi$. The original probability Haar measure $H_\delta$ gives each of the two circles mass $1/2$ for $\delta<1$; at $\delta=1$ duplicate circles are merged and the single physical circle has mass one. On a component of mass $w$, the orthonormal complex Fourier functions are $w^{-1/2}e^{2ikt}$ supported on that component. The real sine/cosine basis gives the same projections.
+
+A legal supply has positive integer block lengths $\ell_b$ and $T=\sum_{b=1}^B\ell_b$. One frame is shared across all true blocks under each hypothesis; the two hypothesis frames are independent. For every original endpoint tuple $z=((i_b,j_b))_{b=1}^B$, keep exactly
+
+$$
+\begin{aligned}
+v_{i,z}(M)[\omega]
+ &=3^{-B/2}\prod_{\text{edges of }\omega}\sqrt{M_{x_kx_{k-1}}},\\
+\|v_{i,z}(M)\|^2
+ &=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},\\
+\langle v_{0,z}(M),v_{1,z}(N)\rangle
+ &=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},\qquad
+G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{89.2}
+$$
+
+Here $\omega$ ranges over legal path tuples with those endpoints. Different original endpoint tuples are orthogonal sectors. The amplitude has one stationary factor per true block, with no bridge normalization or new preparation at an artificial boundary. Let $U_i$ be synthesis by these vectors on $\mathscr H_i=\bigoplus_z L^2(H_{\delta_i})$. Then
+
+$$
+A_i=U_iU_i^*,\qquad J_i=U_i^*U_i,\qquad D=U_0^*U_1,\qquad
+\operatorname{Tr}A_i=\operatorname{Tr}J_i=\|U_i\|_{\rm HS}^2=1,
+\qquad \|U_i\|_{\rm op}\le1.
+\tag{89.3}
+$$
+
+All operator spaces below consist of sector-preserving Hilbert--Schmidt maps; each formula is the direct sum over the genuine $z$. Every Gram entry is its exact Haar integral of (89.2), including the original orientation and endpoint weights. The global trace-one bound in (89.3) does not normalize any individual sector.
+
+Write $E=E_{\rm pair}(h)=\min_{M\in\mathcal M_0,N\in\mathcal M_h}-2\log\rho(G(M,N))>0$. For a common $p>0$, Proposition 86.3 gives
+
+$$
+\begin{gathered}
+\mathcal L_pX=J_0X+XJ_1+pX,\qquad
+K_p=\langle D,\mathcal L_p^{-1}D\rangle,
+\qquad F(p)=p^2\|\mathcal L_p^{-1}D\|_{\rm HS}^2,\\
+d_T:=\|D\|_{\rm HS}^2=\operatorname{Tr}(A_0A_1)
+ \le R^{2B}e^{-ET}.
+\end{gathered}
+\tag{89.4}
+$$
+
+Thus $K_p$ is the sum of the original weights $\lambda_{z,j}\mu_{z,k}|\langle a_{z,j},c_{z,k}\rangle|^2$ divided by $\lambda_{z,j}+\mu_{z,k}+p$; $F(p)$ uses the same weights times $p^2/(\lambda_{z,j}+\mu_{z,k}+p)^2$. Zero eigenvalues contribute zero. These denominators and the common ridge are never replaced by sector-dependent ones.
+
+### 89.2. Scalar rate margin and physical amplitude trace tails
+
+**Lemma 89.1 (An all-contrast margin at the original cutoffs).** Define
+
+$$
+\begin{gathered}
+n_0=\left\lceil\frac{hT}{4000}\right\rceil,\qquad
+n_1=\left\lceil\frac{h(1+h)T}{4000}\right\rceil,\qquad
+s_i=1+\delta_i,\\
+y_i=\frac{48h}{125s_i},\qquad
+c_{h,i}=\frac{2}{1-e^{-4y_i}},\qquad
+\gamma_h=\frac{3h^2}{15625}.
+\end{gathered}
+\tag{89.5}
+$$
+
+Let $P_i$ be the degree-at-most-$n_i$ Haar Fourier projection on every distinct orientation in every original sector, and $Q_i=I-P_i$. Then
+
+$$
+\begin{gathered}
+\tau_i:=\|U_iQ_i\|_{\rm HS}^2
+ =\operatorname{Tr}(Q_iJ_iQ_i)
+ \le c_{h,i}e^{-\gamma_hT},\\
+E\le C_Eh^2,\qquad C_E=\frac{158}{3110321},\qquad
+\eta_h:=\gamma_h-3E
+ \ge\frac{1924713}{48598765625}h^2>0.
+\end{gathered}
+\tag{89.6}
+$$
+
+These finite bounds are uniform in the true segmentation.
+
+*Proof.* For real physical $M,N$ set $\Delta=(M+N)/2-G(M,N)\ge0$ entrywise. If $\xi>0$ is the right Perron vector of $G$, normalized by $\sum_j\xi_j=1$, then $a\le\rho(G)\le1$ and $\xi_j\le b/(3a)$. Column stochasticity and the scalar square-root identity imply
+
+$$
+\begin{aligned}
+1-\rho(G)
+ &=\sum_{i,j}\Delta_{ij}\xi_j,\\
+\Delta_{ij}
+ &=\frac{(M_{ij}-N_{ij})^2}{2(\sqrt{M_{ij}}+\sqrt{N_{ij}})^2},\\
+1-\rho(G)&\le\frac{b}{8a^2}\|M-N\|_{\rm F}^2.
+\end{aligned}
+\tag{89.7}
+$$
+
+This is the upper transfer estimate (15.5). Choosing the same actual ordered frame under the two hypotheses gives $M_h-M_0=rh\,v_tu_t^{\mathsf T}$ and squared Frobenius distance $r^2h^2$. Consequently, as also recorded in (47.2),
+
+$$
+E\le-2\log(1-d_0h^2)
+ \le\frac{2d_0h^2}{1-d_0h^2}
+ \le C_Eh^2,\qquad
+ d_0=\frac{br^2}{8a^2}=\frac{79}{3110400}.
+\tag{89.8}
+$$
+
+This uses a genuine pair, including at $h=1$, rather than a small-$h$ expansion or a changed least-favorable rate.
+
+For a component $o$ of original Haar mass $w_{i,o}$, let $\widehat v_{i,o,z,k}$ be the period-$\pi$ Fourier coefficient in (85.2). Parseval and (85.4) identify the physical amplitude remainder with the trace tail exactly:
+
+$$
+\begin{aligned}
+\tau_i
+ &=\sum_{o,z}w_{i,o}\sum_{|k|>n_i}\|\widehat v_{i,o,z,k}\|^2\\
+ &\le\frac{2}{1-e^{-4y}}
+       \exp\{k_iTy^2-4(n_i+1)y\},\qquad
+k_i=\frac{r^2s_i^2\sinh(2)^2}{2a},\quad 0<y\le1.
+\end{aligned}
+\tag{89.9}
+$$
+
+There is no endpoint-count prefactor. Since $\sinh(2)<15/4$ and $r^2/(2a)=1/10800$, we have $k_i<s_i^2/768$. The shifts in (89.5) satisfy $0<y_i\le48/125<1$, while $n_i+1\ge hs_iT/4000$. Hence
+
+$$
+k_iTy_i^2-4(n_i+1)y_i
+ \le\left(\frac{3}{15625}-\frac{6}{15625}\right)h^2T
+ =-\gamma_hT.
+\tag{89.10}
+$$
+
+The masses sum to one, also after merging at $h=1$. Finally,
+$3/15625-3C_E=1924713/48598765625>0$, proving (89.6). $\square$
+
+Haar orthogonality also gives the exact positive deletion identity
+
+$$
+A_i=U_iP_iU_i^*+U_iQ_iU_i^*,\qquad
+A_i-U_iP_iU_i^*\ge0,\qquad
+\operatorname{Tr}(A_i-U_iP_iU_i^*)=\tau_i.
+\tag{89.11}
+$$
+
+This assertion concerns the stated Haar label space. An unweighted Fourier projection for an arbitrary Borel prior does not supply this identity. Transfer to the original prior scope below uses Theorem 86.2.
+
+### 89.3. Exact mixed residuals and compression error
+
+Use the exact within-class blocks
+
+$$
+A_i^L=P_iJ_iP_i,\qquad B_i=P_iJ_iQ_i,\qquad C_i^H=Q_iJ_iQ_i,
+\qquad D_{ab}=P_{0,a}DP_{1,b},\quad P_{i,0}=P_i,\ P_{i,1}=Q_i.
+\tag{89.12}
+$$
+
+Here $A_i^L$ is a label Gram, not a trace-renormalized physical state. The synthesis factorization (89.3) proves
+
+$$
+\|B_i\|_{\rm op}^2\le\tau_i,\qquad
+\|D_{01}\|_{\rm HS}^2\le\tau_1,\qquad
+\|D_{10}\|_{\rm HS}^2\le\tau_0,\qquad
+\|D_{11}\|_{\rm HS}^2\le\tau_0\tau_1.
+\tag{89.13}
+$$
+
+For example $B_i=(U_iP_i)^*U_iQ_i$, with $\|U_iP_i\|_{\rm op}\le1$ and $\|U_iQ_i\|_{\rm op}^2\le\tau_i$. For the last inequality use
+$\|(U_0Q_0)^*U_1Q_1\|_{\rm HS}^2\le\|U_0Q_0\|_{\rm op}^2\|U_1Q_1\|_{\rm HS}^2$. These are bounds on the whole sector direct sum, without a factor $9^B$.
+
+**Theorem 89.2 (Mixed residuals with a strict exponential margin).** For $p>0$ solve the finite, exact compressed Sylvester equation
+
+$$
+A_0^LX_p+X_pA_1^L+pX_p=D_{00},\qquad X_p=P_0X_pP_1,
+\qquad k_p=\langle D_{00},X_p\rangle,\quad f_p=p^2\|X_p\|_{\rm HS}^2.
+\tag{89.14}
+$$
+
+Extend $X_p$ by zero to the full label space. With $R_p=D-\mathcal L_pX_p$, one has
+
+$$
+\begin{gathered}
+(R_p)_{00}=0,\qquad
+(R_p)_{01}=D_{01}-X_pB_1,\qquad
+(R_p)_{10}=D_{10}-B_0^*X_p,\qquad
+(R_p)_{11}=D_{11},\\
+\|R_p\|_{\rm HS}^2
+ \le2(\tau_0+\tau_1)(1+d_T/p^2)+\tau_0\tau_1,\\
+K_p=k_p+\langle R_p,\mathcal L_p^{-1}R_p\rangle,
+\qquad 0\le K_p-k_p\le\|R_p\|_{\rm HS}^2/p.
+\end{gathered}
+\tag{89.15}
+$$
+
+At the original common ridge $p_*=e^{-ET}$, one may take
+$C_h=4(c_{h,0}+c_{h,1})+c_{h,0}c_{h,1}$ to obtain
+
+$$
+\begin{aligned}
+\|R_{p_*}\|_{\rm HS}^2
+ &\le C_hR^{2B}e^{-(\gamma_h-E)T}
+  =C_hR^{2B}e^{-(2E+\eta_h)T},\\
+0\le K_{p_*}-k_{p_*}
+ &\le C_hR^{2B}e^{-(\gamma_h-2E)T}
+  =C_hR^{2B}e^{-(E+\eta_h)T}.
+\end{aligned}
+\tag{89.16}
+$$
+
+Each mixed block separately has squared norm at most
+$2\tau_i(1+d_T/p^2)$, with its high-side index $i$. The high/high block has squared norm at most $\tau_0\tau_1\le c_{h,0}c_{h,1}e^{-2\gamma_hT}$.
+
+*Proof.* The compressed Sylvester operator is at least $pI$, so its inverse exists even with zero Gram modes, and
+
+$$
+k_p=\langle X_p,\mathcal L_pX_p\rangle\ge0,\qquad
+\|X_p\|_{\rm HS}^2\le\frac{\|D_{00}\|_{\rm HS}^2}{p^2}\le\frac{d_T}{p^2}.
+\tag{89.17}
+$$
+
+Direct block multiplication gives the four residuals in (89.15). In particular neither $J_0X_p$ nor $X_pJ_1$ contributes to high/high. Inequality (89.13) and $\|V-W\|^2\le2\|V\|^2+2\|W\|^2$ give the residual bound, including the terms $Q_0J_0P_0X_p$ and $X_pP_1J_1Q_1$. Since $X_p$ solves the Galerkin equation, its full variational value in Proposition 86.3 equals $k_p$. Completing the square gives the energy identity; positivity of $\mathcal L_p^{-1}\le p^{-1}I$ gives its error bound. Finally $d_T/p_*^2\le R^{2B}e^{ET}$ and (89.6) imply (89.16). The stated $C_h$ absorbs all smaller terms for $T>0$. $\square$
+
+### 89.4. Exact energy equivalence and the original prior scope
+
+**Corollary 89.3 (Equivalent retained energy).** Fix $h\in(0,1]$ and any sequence of legal supplies with $B=o(T)$. Then
+
+$$
+K_{H,p_*}\le e^{-ET+o(T)}
+\quad\Longleftrightarrow\quad
+k_{p_*}\le e^{-ET+o(T)}.
+\tag{89.18}
+$$
+
+Here the subscript $H$ emphasizes the pair of full physical Haar priors. By Theorem 86.2, either side is equivalent to
+
+$$
+F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}
+$$
+
+for **every fixed pair of allowed independent Borel priors and every fixed $0<s<E$**, and also to the full-family minimax upper bound $e^{-ET+o(T)}$ for genuine collective binary measurements. If this bound is proved, the minimax exponent is exactly $E$; the resulting floor upper bound holds uniformly over all allowed priors, including supply-dependent, atomic and singular priors, and all $s\ge0$. No assertion of exact Bayes exponent for each singular prior pair follows.
+
+*Proof.* The nonnegative error in (89.16) has an exponent strictly better than $E$ because $\eta_h>0$ and $B=o(T)$, proving (89.18). To retain the precise scope of §86, let $N_T=9^B\binom{T+8}{8}$ and let $1\le L_T\le C_h^{\rm dom}(T+1)$ be its Haar domination constant. Lemma 86.1 and Theorem 86.2 give, for every allowed prior pair $\pi$ and every common $q>0$,
+
+$$
+\begin{aligned}
+R_{\rm minimax}^*
+ &\le8L_T(K_{H,p_*}+N_Tp_*/4),\\
+F_\pi(q)&\le4L_Tq(K_{H,p_*}+N_Tp_*/4).
+\end{aligned}
+\tag{89.19}
+$$
+
+Since $\log N_T=o(T)$, the proposed estimate on $k_{p_*}$ would give the claimed uniform upper bounds via (89.16). These are uniform in the priors and $s$ on the stated supply sequence. No new uniform rate over all supply sequences is assumed. Conversely §86 supplies the Haar energy bound from its fixed-prior, fixed-$s$ band. $\square$
+
+There is also an exact comparison with the retained floor:
+
+$$
+\big|\sqrt{F(p)}-\sqrt{f_p}\big|
+ \le\|R_p\|_{\rm HS},\qquad
+\sup_{0\le s\le E}\|R_{e^{-sT}}\|_{\rm HS}^2
+ \le C_hR^{2B}e^{-(2E+\eta_h)T}.
+\tag{89.20}
+$$
+
+Indeed $\mathcal L_p^{-1}D=X_p+\mathcal L_p^{-1}R_p$ and $\|p\mathcal L_p^{-1}\|\le1$; the bound in (89.15) is no larger for $p\ge p_*$. Thus the desired floor rate on $[0,E]$ is equivalent to that for $f_{e^{-sT}}$. The compressed eigenvalues have not been relabeled as the original ones: (89.15) and (89.20) are the actual transfer statements. In particular a small residual does not bound $k_{p_*}$; its energy remains to be proved.
+
+### 89.5. The outer Schur feedback is controlled
+
+Split the full Hilbert--Schmidt space into the retained low/low rectangle $L$ and its orthogonal complement $N$, and write
+
+$$
+\mathcal L_p=
+\begin{pmatrix}\mathcal A_p&\mathcal B_p\\\mathcal B_p^*&\mathcal C_p\end{pmatrix},
+\qquad \mathcal A_p,\mathcal C_p\ge pI,
+\qquad b_T=\sqrt{\tau_0}+\sqrt{\tau_1}.
+\tag{89.21}
+$$
+
+Here $\mathcal A_p$ is exactly the operator in (89.14). By (89.13), $\|\mathcal B_p\|\le b_T$, whence
+
+$$
+\begin{aligned}
+\big\|\mathcal A_p^{-1/2}\mathcal B_p\mathcal C_p^{-1}
+\mathcal B_p^*\mathcal A_p^{-1/2}\big\|
+ &\le b_T^2/p^2,\\
+\frac{b_T^2}{p_*^2}
+ &\le2(c_{h,0}+c_{h,1})e^{-(\gamma_h-2E)T}=o(1).
+\end{aligned}
+\tag{89.22}
+$$
+
+Therefore, whenever $b_T^2/p^2<1$, the exact outer Schur complement satisfies
+
+$$
+\mathcal A_p-\mathcal B_p\mathcal C_p^{-1}\mathcal B_p^*
+ \ge(1-b_T^2/p^2)\mathcal A_p.
+\tag{89.23}
+$$
+
+There is no remaining uncontrolled outer low/high feedback at (89.5). Theorem 88.1's additive estimate for high/high remains valid; at these cutoffs its $4R^{2B}e^{-2ET}$ bound is weaker than the physical amplitude-product bound in (89.13).
+
+This does not bound the energy within $\mathcal A_p$. Applying Theorem 87.1 at the linear degrees $n_i$ yields only $A_i^L\ge e^{-C_i(n_i+B+\log(T+1))}P_i$, with a potentially extensive inverse loss. Its allocation hypotheses hold eventually for these cutoffs and $B=o(T)$, but the resulting $O_h(T)$ loss cannot be called $o(T)$.
+
+### 89.6. Coercivity on the union of two sublinear Fourier strips
+
+Fix an integer $m=m(T)=o(T)$, for example $\lfloor T^{2/3}\rfloor$, eventually smaller than both $n_i$. Let $I_i\le P_i$ project onto degrees $|k|\le m$, and put $\mathsf M_i=P_i-I_i$. The symbols $\mathsf M_i$ denote label projections, not physical transition matrices. The union of the two inner strips is the subspace
+
+$$
+W=\{X=P_0XP_1:\mathsf M_0X\mathsf M_1=0\},\qquad
+X=\begin{pmatrix}X_{00}&X_{01}\\X_{10}&0\end{pmatrix}
+\quad\text{in the }(I_i,\mathsf M_i)\text{ decomposition}.
+\tag{89.24}
+$$
+
+**Lemma 89.4 (Union coercivity including interaction).** Suppose $I_iJ_iI_i\ge\kappa_i I_i$, with $0<\kappa_i\le1$. Put $\widehat U_i=U_iP_i$. For every $X\in W$ and every $p>0$,
+
+$$
+e_p(X):=\|\widehat U_0X\|_{\rm HS}^2+
+\|X\widehat U_1^*\|_{\rm HS}^2+p\|X\|_{\rm HS}^2
+ \ge\frac{\kappa_0\kappa_1}{6}\|X\|_{\rm HS}^2.
+\tag{89.25}
+$$
+
+*Proof.* The middle-1 columns of $\widehat U_0X$ and the middle-0 rows of $X\widehat U_1^*$ give, as separate terms in the two squared norms,
+
+$$
+\kappa_0\|X_{01}\|_{\rm HS}^2+
+\kappa_1\|X_{10}\|_{\rm HS}^2\le e_p(X).
+\tag{89.26}
+$$
+
+The inner-1 columns of the first norm, together with $\|U_0\mathsf M_0\|_{\rm op}\le1$, also imply
+
+$$
+\begin{aligned}
+\sqrt{\kappa_0}\|X_{00}\|_{\rm HS}
+&\le\|U_0I_0X_{00}\|_{\rm HS}\\
+&\le\|U_0I_0X_{00}+U_0\mathsf M_0X_{10}\|_{\rm HS}
+       +\|U_0\mathsf M_0X_{10}\|_{\rm HS}\\
+&\le\sqrt{e_p(X)}+\|X_{10}\|_{\rm HS}
+ \le(1+\kappa_1^{-1/2})\sqrt{e_p(X)}.
+\end{aligned}
+$$
+
+Hence $\|X_{00}\|^2\le4e_p(X)/(\kappa_0\kappa_1)$, while (89.26) bounds the other two blocks. Their sum is at most $6e_p(X)/(\kappa_0\kappa_1)$. This proof includes the exact coupling between the strips; it assumes no invariance or diagonal approximation of the three rectangles. $\square$
+
+For the actual stationary supplies, Theorem 87.1 gives
+$\kappa_i=e^{-C_i(m+B+\log(T+1))}$ uniformly over all original sectors, with the actual Haar masses and the merged circle when $h=1$. Its hypotheses hold eventually: $\max_b\ell_b\ge T/B\to\infty$ and $T\ge5m+9+6B$ when $m,B=o(T)$.
+
+Let $\widehat{\mathcal L}_p$ be the exact compressed Sylvester operator of (89.14), $d=D_{00}$, $d_W$ its projection to $W$, and $\mathcal A_W=W\widehat{\mathcal L}_pW$. Define $x_W=\mathcal A_W^{-1}d_W$. Lemma 89.4 gives the physical energy bound on the entire union,
+
+$$
+e_W:=\langle d_W,\mathcal A_W^{-1}d_W\rangle=e_p(x_W)
+ \le\frac{6}{\kappa_0\kappa_1}\|d_W\|_{\rm HS}^2
+ \le\frac{6R^{2B}}{\kappa_0\kappa_1}e^{-ET}
+ \le e^{-ET+o(T)}.
+\tag{89.27}
+$$
+
+The last inequality holds for $B=o(T)$ and $m=o(T)$, in particular at $p=p_*$. It controls arbitrary interaction of the two strips rather than just a trial supported wholly in either one.
+
+### 89.7. The exact remaining middle/middle Schur energy
+
+The complement of $W$ inside the retained space is $\mathsf M_0\,\mathrm{HS}\,\mathsf M_1$. Define its exact same-class blocks and Sylvester operator by
+
+$$
+C_i^M=\mathsf M_iJ_i\mathsf M_i,\qquad
+L_i=I_iJ_i\mathsf M_i,\qquad
+\mathcal C_MY=C_0^MY+YC_1^M+pY.
+\tag{89.28}
+$$
+
+The off-diagonal block $\mathcal B_M$ maps a middle/middle $Y$ to $W$ by
+
+$$
+(\mathcal B_MY)_{01}=L_0Y,\qquad
+(\mathcal B_MY)_{10}=YL_1^*,\qquad
+(\mathcal B_MY)_{00}=0,\qquad
+\mathcal B_M^*X=L_0^*X_{01}+X_{10}L_1.
+\tag{89.29}
+$$
+
+In particular, the actual feedback in the remaining source is explicit. Set
+
+$$
+\mathcal S_M=\mathcal C_M-\mathcal B_M^*\mathcal A_W^{-1}\mathcal B_M,
+\qquad
+r_M=\mathsf M_0D\mathsf M_1-L_0^*(x_W)_{01}-(x_W)_{10}L_1.
+\tag{89.30}
+$$
+
+**Proposition 89.5 (Exact residual energy).** For every $p>0$,
+
+$$
+\mathcal S_M\ge pI,\qquad
+k_p=e_W+\mathcal E_M(p),\qquad
+\mathcal E_M(p):=\langle r_M,\mathcal S_M^{-1}r_M\rangle
+ =\sum_z\langle r_{M,z},\mathcal S_{M,z}^{-1}r_{M,z}\rangle\ge0.
+\tag{89.31}
+$$
+
+*Proof.* The retained operator has blocks $\bigl(\begin{smallmatrix}\mathcal A_W&\mathcal B_M\\\mathcal B_M^*&\mathcal C_M\end{smallmatrix}\bigr)$ on $W$ and middle/middle. Completing the square in its $W$ variable gives (89.30)--(89.31). At fixed $Y$, its quadratic form is at least $p(\|X_W\|^2+\|Y\|^2)$. Minimizing over $X_W$ therefore leaves at least $p\|Y\|^2$, proving $\mathcal S_M\ge pI$. The adjoint in (89.29) gives exactly the two displayed Gram-feedback terms. $\square$
+
+Combining (89.16), (89.27) and (89.31), at $p_*=e^{-ET}$ one has
+
+$$
+K_{H,p_*}=e_W+\mathcal E_M(p_*)+\varepsilon_{\rm out},\qquad
+0\le\varepsilon_{\rm out}\le C_hR^{2B}e^{-(E+\eta_h)T}.
+\tag{89.32}
+$$
+
+Consequently, for any fixed such choice of $m=o(T)$ and any legal supply sequence with $B=o(T)$, the necessary and sufficient remaining energy condition for the full band of §86 is
+
+$$
+\boxed{\quad
+\mathcal E_M(e^{-ET})
+ =\sum_z\langle r_{M,z},\mathcal S_{M,z}^{-1}r_{M,z}\rangle
+ \le e^{-ET+o(T)}.
+\quad}
+\tag{89.33}
+$$
+
+For the residual-norm route, $\mathcal S_M\ge pI$ makes the following concrete estimate sufficient:
+
+$$
+\boxed{\quad
+\sum_z\big\|
+ (\mathsf M_0D\mathsf M_1)_z
+ -(\mathsf M_0J_0I_0)_z(x_W)_{01,z}
+ -(x_W)_{10,z}(I_1J_1\mathsf M_1)_z
+ \big\|_{\rm HS}^2
+ \le e^{-2ET+o(T)}.
+\quad}
+\tag{89.34}
+$$
+
+This squared-norm estimate is not claimed necessary. It is the first unproved cancellation estimate along this residual route. Every entry comes from (89.2) with the original independent Haar measures and a shared frame throughout the true blocks; $x_W$ is the uniquely defined solve whose energy was bounded in (89.27).
+
+An alternative sufficient Schur route would prove, for the actual kernels,
+
+$$
+\begin{gathered}
+\Theta_M=\mathcal C_M^{-1/2}\mathcal B_M^*\mathcal A_W^{-1}
+          \mathcal B_M\mathcal C_M^{-1/2},\\
+1-\|\Theta_M\|\ge e^{-o(T)},\qquad
+\|\mathcal C_M^{-1/2}r_M\|_{\rm HS}^2\le e^{-ET+o(T)}.
+\end{gathered}
+\tag{89.35}
+$$
+
+Indeed the inverse energy is at most $(1-\|\Theta_M\|)^{-1}\|\mathcal C_M^{-1/2}r_M\|^2$. Generic positivity gives only $1-\|\Theta_M\|\ge p/(2+p)$, since $\mathcal S_M\ge pI$ and $\mathcal C_M\le(2+p)I$ by (89.3). At $p=p_*$ that bound can lose a full factor $e^{ET}$ and does not prove (89.35).
+
+### 89.8. Why the present estimates stop here
+
+Apply Theorem 88.1 at the inner degree $m$ and compress its tails to the middle/middle rectangle. With $c_0=12r^2$, $c_1=12r^2(1+h)^2$ and the same $\Lambda_c$ as in §88,
+
+$$
+\begin{aligned}
+\|\mathsf M_0D\mathsf M_1\|_{\rm HS}^2
+ &\le4R^{2B}\exp\left\{-ET
+ -T\Lambda_{c_0}\left(\frac{m+1}{T}\right)
+ -T\Lambda_{c_1}\left(\frac{m+1}{T}\right)\right\},\\
+T\Lambda_{c_0}\left(\frac{m+1}{T}\right)
+ +T\Lambda_{c_1}\left(\frac{m+1}{T}\right)
+ &=2\left(\frac1{c_0}+\frac1{c_1}\right)\frac{(m+1)^2}{T}=o(T)
+ \quad\text{eventually}.
+\end{aligned}
+\tag{89.36}
+$$
+
+Thus this gain is nonnegative but sublinear, and gives only an upper bound $e^{-ET+o(T)}$, not a matching asymptotic value or the squared residual rate in (89.34).
+
+The exact Gram positivity gives an equally explicit limitation for the feedback. Write $G_i^I=I_iJ_iI_i$ on the inner space and $t_i=\|C_i^M\|_{\rm op}\le1$. By its Gram Schur inequality,
+
+$$
+L_i^*(G_i^I)^{-1}L_i\le C_i^M,\qquad
+\|L_0^*(x_W)_{01}+(x_W)_{10}L_1\|_{\rm HS}^2
+ \le(t_0+t_1)e_W.
+\tag{89.37}
+$$
+
+For the second bound, put
+$a_0=\|(G_0^I)^{1/2}(x_W)_{01}\|_{\rm HS}$ and
+$a_1=\|(x_W)_{10}(G_1^I)^{1/2}\|_{\rm HS}$. The first inequality bounds the two feedback norms by $\sqrt{t_0}a_0$ and $\sqrt{t_1}a_1$. The separate column and row contributions used in the proof of (89.26) give $a_0^2+a_1^2\le e_W$. Cauchy--Schwarz proves (89.37).
+
+Equations (89.27), (89.36) and (89.37), combined by absolute values, give only $\|r_M\|_{\rm HS}^2\le e^{-ET+o(T)}$. They do not give (89.34), which needs a further $E$ in the squared residual exponent. Cancellation of the actual cross source against its two same-class Gram feedback terms, or adequate control of the weaker exact energy (89.33), remains missing. Taking an inner cutoff proportional to $T$ makes the additive Fourier gain extensive, but also makes the imported coercivity inverse loss extensive. No estimate here proves that those losses compensate.
+
+Relative to the assigned chapters, §85 supplies the exact physical amplitude tails; (89.6) makes their exponent exceed $3E$. This settles the mixed blocks left unestimated after §88, as well as the outer Schur feedback. Section 86 supplies the exact ridge and prior-scope equivalences; (89.18) reduces its open energy to the exact retained Gram problem. Section 87 supplies sublinear-degree coercivity; Lemma 89.4 controls the interaction of its two low strips. Section 88's additive gain still does not settle the dressed middle/middle source. None of these steps removes endpoint masses, assumes Toeplitz Grams or angle-shift covariance, resamples frames, or substitutes an arbitrary positive-semidefinite pair for the stationary experiment.
+
+The fixed-small-contrast theorem of base §§45--47 retains its exact scope: there is an unspecified $h_*>0$ such that its conclusions hold for every fixed $0<h<h_*$, with uniform original-prior upper bounds and the stated Haar/minimax conclusions. It does not resolve every prescribed $h\in(0,1]$, including $h=1$. Section 89 neither extends that interval nor asserts a full-band counterexample, a harmful common weighted physical mode, or an all-contrast minimax equality. Its unconditional results are the mixed residual estimates, exact compression error, and union-of-strips energy bound; (89.33) is the remaining physical question.
+
+This standalone addition derives from the complete independent Codex CLI proof *Mixed Fourier residuals for the genuine stationary MPS Haar experiment*, 9 December 2026, `independent-proof.txt`. Its Theory inputs are Continuation I §§84.1--84.2, 85--88 and base (15.5), §§45--47 at commit `4ac9427cdbce5cee90e742e4b6963e0508081bf9`; read-only comparison confirmed both relevant source files agree with that pin. The new deductions are source-derived proofs, with exact rational checks of the constants in (89.6) and (89.10). No worldwide novelty, Pro review, Lean/kernel verification, or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

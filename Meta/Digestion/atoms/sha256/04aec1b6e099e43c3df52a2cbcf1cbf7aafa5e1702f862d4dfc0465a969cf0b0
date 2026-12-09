@@ -1,0 +1,61 @@
+**Proposition 89.5 (Exact residual energy).** For every $p>0$,
+
+$$
+\mathcal S_M\ge pI,\qquad
+k_p=e_W+\mathcal E_M(p),\qquad
+\mathcal E_M(p):=\langle r_M,\mathcal S_M^{-1}r_M\rangle
+ =\sum_z\langle r_{M,z},\mathcal S_{M,z}^{-1}r_{M,z}\rangle\ge0.
+\tag{89.31}
+$$
+
+*Proof.* The retained operator has blocks $\bigl(\begin{smallmatrix}\mathcal A_W&\mathcal B_M\\\mathcal B_M^*&\mathcal C_M\end{smallmatrix}\bigr)$ on $W$ and middle/middle. Completing the square in its $W$ variable gives (89.30)--(89.31). At fixed $Y$, its quadratic form is at least $p(\|X_W\|^2+\|Y\|^2)$. Minimizing over $X_W$ therefore leaves at least $p\|Y\|^2$, proving $\mathcal S_M\ge pI$. The adjoint in (89.29) gives exactly the two displayed Gram-feedback terms. $\square$
+
+Combining (89.16), (89.27) and (89.31), at $p_*=e^{-ET}$ one has
+
+$$
+K_{H,p_*}=e_W+\mathcal E_M(p_*)+\varepsilon_{\rm out},\qquad
+0\le\varepsilon_{\rm out}\le C_hR^{2B}e^{-(E+\eta_h)T}.
+\tag{89.32}
+$$
+
+Consequently, for any fixed such choice of $m=o(T)$ and any legal supply sequence with $B=o(T)$, the necessary and sufficient remaining energy condition for the full band of §86 is
+
+$$
+\boxed{\quad
+\mathcal E_M(e^{-ET})
+ =\sum_z\langle r_{M,z},\mathcal S_{M,z}^{-1}r_{M,z}\rangle
+ \le e^{-ET+o(T)}.
+\quad}
+\tag{89.33}
+$$
+
+For the residual-norm route, $\mathcal S_M\ge pI$ makes the following concrete estimate sufficient:
+
+$$
+\boxed{\quad
+\sum_z\big\|
+ (\mathsf M_0D\mathsf M_1)_z
+ -(\mathsf M_0J_0I_0)_z(x_W)_{01,z}
+ -(x_W)_{10,z}(I_1J_1\mathsf M_1)_z
+ \big\|_{\rm HS}^2
+ \le e^{-2ET+o(T)}.
+\quad}
+\tag{89.34}
+$$
+
+This squared-norm estimate is not claimed necessary. It is the first unproved cancellation estimate along this residual route. Every entry comes from (89.2) with the original independent Haar measures and a shared frame throughout the true blocks; $x_W$ is the uniquely defined solve whose energy was bounded in (89.27).
+
+An alternative sufficient Schur route would prove, for the actual kernels,
+
+$$
+\begin{gathered}
+\Theta_M=\mathcal C_M^{-1/2}\mathcal B_M^*\mathcal A_W^{-1}
+          \mathcal B_M\mathcal C_M^{-1/2},\\
+1-\|\Theta_M\|\ge e^{-o(T)},\qquad
+\|\mathcal C_M^{-1/2}r_M\|_{\rm HS}^2\le e^{-ET+o(T)}.
+\end{gathered}
+\tag{89.35}
+$$
+
+Indeed the inverse energy is at most $(1-\|\Theta_M\|)^{-1}\|\mathcal C_M^{-1/2}r_M\|^2$. Generic positivity gives only $1-\|\Theta_M\|\ge p/(2+p)$, since $\mathcal S_M\ge pI$ and $\mathcal C_M\le(2+p)I$ by (89.3). At $p=p_*$ that bound can lose a full factor $e^{ET}$ and does not prove (89.35).
+
