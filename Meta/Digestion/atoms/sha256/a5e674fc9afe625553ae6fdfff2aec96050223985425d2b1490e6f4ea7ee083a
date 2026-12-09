@@ -1,0 +1,24 @@
+**Proposition 94.2 (One shared parity-memory transfer).** On the $512$-dimensional memory with basis $e_\eta$, $\eta\in\mathbb F_2^9$, define, for nine commuting variables $x_e$,
+
+$$
+\begin{gathered}R_e(x)e_\eta=x_e^{\eta_e}e_{\eta\mathbin\oplus e},\qquad\mathcal T(x)_{ij}=R_{(i,j)}(x),\\
+ \Psi_{z,\epsilon}(x)=e_\epsilon^*\left[\prod_{b=1}^B(\mathcal T(x)^{\ell_b})_{i_bj_b}\right]e_0
+ =\sum_{n\bmod2=\epsilon}N_z(n)\prod_e x_e^{(n_e-\epsilon_e)/2}.\end{gathered}
+$$
+
+For any two original orientation labels $i=(\delta,\sigma)$, $j=(\delta',\tau)$, every corresponding retained Gram entry is exactly
+
+$$
+(G_\nu)_{(i,k),(j,l)}=\alpha_\epsilon\sqrt{w_iw_j}\,3^{-B}
+ [\zeta^{-k}\xi^l]\Psi_{z,\epsilon}\big((q_{i,e}(\zeta)q_{j,e}(\xi))_e\big).\tag{94.1}
+$$
+
+*Proof.* Successive uses of edge $e$ have weights $1,x_e,1,x_e,\ldots$, so a word contributes $x_e^{\lfloor n_e/2\rfloor}$ and ends with memory $n\bmod2$. The $R_e$ commute for distinct edges and $R_e^2=x_eI$. Selected matrix-power blocks enumerate precisely the legal paths with the prescribed endpoints; their product carries the same memory across every true block, proving the polynomial identity. On a realizable mask its degree is $d_\epsilon$. For real angles the transition entries and $f_i$ are real, hence
+
+$$
+\begin{aligned}\langle f_i(\theta),f_j(\phi)\rangle&=3^{-B}\Psi_{z,\epsilon}\big((q_{i,e}(e^{\mathrm i\theta})q_{j,e}(e^{\mathrm i\phi}))_e\big)\\
+ &=\sum_{k,l}\langle a_{i,k},a_{j,l}\rangle e^{-\mathrm i k\theta+\mathrm i l\phi}.\end{aligned}
+$$
+
+This proves (94.1), including its negative first index and both orientation sectors. Central restriction follows extraction. The sole stationary factor is $3^{-B}$, one $1/3$ per true preparation; the memory transfer introduces no preparation, frame resampling or measurement of the full counts. $\square$
+

@@ -1,0 +1,6 @@
+## 94. Shared parity memory and a finite joint-resolvent certificate
+
+This append develops the verified research note *Central polynomial covariances and a finite resolvent certificate* (10 December 2026), using §§86 and 90–93 of this volume at Theory pin `54cde85e6bbeea98d80cc894fffa660b81076cee`. The result is an exact reduction; the central rate estimate stated below remains open.
+
+Fix $0<h\le1$, $r=1/75$, $a=24/25$, $R=79/72$ and $E=E_{\rm pair}(h)>0$. A legal finite supply has $B\ge1$ true blocks of positive lengths $\ell_b$, with $T=\sum_b\ell_b$, one frame shared across all blocks under each hypothesis, and independent hypothesis priors. All finite statements below allow every such supply. Asymptotic statements fix $h$ and a specified sequence $T\to\infty$, $B=o(T)$; they assume neither $B\log T=o(T)$ nor a linear longest block, and their remainders need not be uniform over all such sequences.
+

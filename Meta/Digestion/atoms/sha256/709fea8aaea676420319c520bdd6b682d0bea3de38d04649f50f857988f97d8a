@@ -1,0 +1,18 @@
+**Proposition 94.3 (Square-root error and a positive resolvent integral).** Write $P_0,P_1$ for the class-coordinate projections of $G_\nu$, $J=P_0-P_1$, and, for $t>0$, $H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}$. The supported square-root effect $(Q_{0,\nu}+Q_{h,\nu})^{-1/2}Q_{0,\nu}(Q_{0,\nu}+Q_{h,\nu})^{-1/2}$, completed to a positive contraction on the complement, has homogeneous sum error $e_\nu$, where
+
+$$
+\begin{gathered}e_{\rm cen}=\sum_\nu e_\nu=2\sum_\nu\|P_0\sqrt{G_\nu}P_1\|_{\rm F}^2,\qquad K(Q_0,Q_h)\le e_{\rm cen}\le8K(Q_0,Q_h),\\
+ \frac{e_{\rm cen}}2\le\mathcal I:=\sum_\nu\int_0^\infty t^2\|H_\nu(t)\|_{\rm F}^2\,dt\le2e_{\rm cen}.\end{gathered}\tag{94.2}
+$$
+
+Here and below $K_p$ is the original physical functional $\sum_{j,k}\lambda_j\mu_k|\langle a_j,c_k\rangle|^2/(\lambda_j+\mu_k+p)$ over positive physical eigenpairs, and $K=K_0$.
+
+*Proof.* For $W=[W_0\ W_h]$, polar decomposition gives $W^*(WW^*)^{-1/2}W=\sqrt G$ with the supported inverse, even when $G$ is singular. The alternative error is $\|P_0\sqrt GP_1\|_{\rm F}^2$; the null error is the same by the $(0,0)$ block of $(\sqrt G)^2=G$. Summing proves the identity; the any-effect and homogeneous square-root inequalities used in §91 give the two $K$ bounds. To prove the integral bounds, for $a,b\ge0$ set
+
+$$
+\begin{gathered}\Phi(a,b)=(a-b)^2\int_0^\infty\frac{t^2\,dt}{(a+t)^2(b+t)^2}=a+b-\frac{2ab\log(a/b)}{a-b},\\
+ (\sqrt a-\sqrt b)^2\le\Phi(a,b)\le4(\sqrt a-\sqrt b)^2.\end{gathered}\tag{94.3}
+$$
+
+Partial fractions give the displayed expression for positive unequal arguments; define $\Phi(a,a)=0$ and $\Phi(a,0)=a$ by continuity. The lower inequality follows from $ab\log(a/b)/(a-b)\le\sqrt{ab}$, equivalent to $x\le\sinh x$ for $x=|\log(a/b)|/2$. For $a\ge b$, the integral is at most $\int_0^\infty(a+t)^{-2}dt=1/a$, so $\Phi\le(a-b)^2/a\le4(\sqrt a-\sqrt b)^2$; zero cases follow directly. In an eigenbasis of $G$, $\|[J,f(G)]\|_{\rm F}^2=\sum_{u,v}|f(a_u)-f(a_v)|^2|J_{uv}|^2$, while in class blocks it is $8\|f(G)_{01}\|_{\rm F}^2$. Thus $\mathcal I$ is $1/8$ of the sum with $\Phi$, and $e_{\rm cen}$ is $1/4$ of the sum with the square-root difference. Equation (94.3) proves (94.2), including convergence at zero eigenvalues. $\square$
+

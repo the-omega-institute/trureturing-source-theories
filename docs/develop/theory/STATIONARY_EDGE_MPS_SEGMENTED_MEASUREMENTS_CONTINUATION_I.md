@@ -4304,3 +4304,152 @@ Ky Fan's inequality bounds $\operatorname{Tr}L_z$ by the sum of the top $r_n$ ei
 The argument reuses the physical transfer, parity and energy mechanisms of §§87, 89, 91 and 92. It strengthens the deletion on both hypotheses while leaving the original positive-real small-$s$ problem open.
 
 ## 追加锚（本行以下为增补区）
+
+## 94. Shared parity memory and a finite joint-resolvent certificate
+
+This append develops the verified research note *Central polynomial covariances and a finite resolvent certificate* (10 December 2026), using §§86 and 90–93 of this volume at Theory pin `54cde85e6bbeea98d80cc894fffa660b81076cee`. The result is an exact reduction; the central rate estimate stated below remains open.
+
+Fix $0<h\le1$, $r=1/75$, $a=24/25$, $R=79/72$ and $E=E_{\rm pair}(h)>0$. A legal finite supply has $B\ge1$ true blocks of positive lengths $\ell_b$, with $T=\sum_b\ell_b$, one frame shared across all blocks under each hypothesis, and independent hypothesis priors. All finite statements below allow every such supply. Asymptotic statements fix $h$ and a specified sequence $T\to\infty$, $B=o(T)$; they assume neither $B\log T=o(T)$ nor a linear longest block, and their remainders need not be uniform over all such sequences.
+
+**Definition 94.1 (The original central covariance).** Retain every original ordered endpoint tuple $z=((i_b,j_b))_b$, with edge $(i,j)$ meaning $j\to i$, and every realizable mask $\epsilon$ from (90.8). Unrealizable masks are zero. With the actual legal-path multiplicities $N_z(n)$, put $n=2m+\epsilon$, $d_\epsilon=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$ and
+
+$$
+\begin{aligned}
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]&=3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}\\
+ &=\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,\sigma,z,\epsilon,k}e^{\mathrm i k\theta},\qquad \delta\in\{0,h\}.
+\end{aligned}
+$$
+
+Here $q(\theta)$ abbreviates $q(e^{\mathrm i\theta})$, and $\theta$ is twice the period-$\pi$ angle of §90. In the exact chart of §92,
+
+$$
+\begin{aligned}q_{\delta,\sigma,ij}(\zeta)&=C_{ij}+\sigma(1-\delta)\mathsf B_{ij}+(1+\delta)(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}),\\
+ C&=P+r(I-P),\quad P=\mathbf1\mathbf1^{\mathsf T}/3,\\
+ \mathsf B&=r(uv^{\mathsf T}-vu^{\mathsf T})/2,\quad \mathsf A_{ij}=r\omega^{i+j}/6.\end{aligned}
+$$
+
+where $\omega=e^{2\pi\mathrm i/3}$ and $u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j$. Both physical orientations $\sigma=\pm1$ have weight $w_{\delta,\sigma}=1/2$ when $\delta<1$; at $\delta=1$ merge their duplicate labels and give the single circle weight one. They occupy the same physical sector.
+
+Let $I_{\delta,\epsilon}$ be $|k|\le n_\delta=\lceil h(1+\delta)T/18000\rceil$ intersected with the §92 surviving indices: delete the distinct members of $\{d_\epsilon,d_\epsilon-1,-d_\epsilon,-d_\epsilon+1\}\cap[-d_\epsilon,d_\epsilon]$. Thus degrees zero and one leave nothing; degrees at least two retain $[-d_\epsilon+2,d_\epsilon-2]$ before the central cutoff. For $\nu=(z,\epsilon)$ let $W_{\delta,\nu}$ have columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}\,a_{\delta,\sigma,z,\epsilon,k}$ over these indices, and put
+
+$$
+\begin{gathered}Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*,\quad G_\nu=[W_{0,\nu}\ W_{h,\nu}]^*[W_{0,\nu}\ W_{h,\nu}]
+ =\begin{pmatrix}G_{0,\nu}&D_\nu\\D_\nu^*&G_{h,\nu}\end{pmatrix},\\
+ \bar d_T=64(c_0+c_h)9^B(T+1),\qquad\sum_\nu\dim G_\nu\le\bar d_T.\end{gathered}
+$$
+
+where $c_0=2$ and $c_h=2$ for $h<1$, $c_1=1$. These are exactly the §93 operators $Q_\delta=\bigoplus_\nu Q_{\delta,\nu}$. The label-space class split is not a physical orthogonality assumption: every same-class and cross-class orientation interaction is present in $G_\nu$. Dependent and zero columns are allowed.
+
+**Proposition 94.2 (One shared parity-memory transfer).** On the $512$-dimensional memory with basis $e_\eta$, $\eta\in\mathbb F_2^9$, define, for nine commuting variables $x_e$,
+
+$$
+\begin{gathered}R_e(x)e_\eta=x_e^{\eta_e}e_{\eta\mathbin\oplus e},\qquad\mathcal T(x)_{ij}=R_{(i,j)}(x),\\
+ \Psi_{z,\epsilon}(x)=e_\epsilon^*\left[\prod_{b=1}^B(\mathcal T(x)^{\ell_b})_{i_bj_b}\right]e_0
+ =\sum_{n\bmod2=\epsilon}N_z(n)\prod_e x_e^{(n_e-\epsilon_e)/2}.\end{gathered}
+$$
+
+For any two original orientation labels $i=(\delta,\sigma)$, $j=(\delta',\tau)$, every corresponding retained Gram entry is exactly
+
+$$
+(G_\nu)_{(i,k),(j,l)}=\alpha_\epsilon\sqrt{w_iw_j}\,3^{-B}
+ [\zeta^{-k}\xi^l]\Psi_{z,\epsilon}\big((q_{i,e}(\zeta)q_{j,e}(\xi))_e\big).\tag{94.1}
+$$
+
+*Proof.* Successive uses of edge $e$ have weights $1,x_e,1,x_e,\ldots$, so a word contributes $x_e^{\lfloor n_e/2\rfloor}$ and ends with memory $n\bmod2$. The $R_e$ commute for distinct edges and $R_e^2=x_eI$. Selected matrix-power blocks enumerate precisely the legal paths with the prescribed endpoints; their product carries the same memory across every true block, proving the polynomial identity. On a realizable mask its degree is $d_\epsilon$. For real angles the transition entries and $f_i$ are real, hence
+
+$$
+\begin{aligned}\langle f_i(\theta),f_j(\phi)\rangle&=3^{-B}\Psi_{z,\epsilon}\big((q_{i,e}(e^{\mathrm i\theta})q_{j,e}(e^{\mathrm i\phi}))_e\big)\\
+ &=\sum_{k,l}\langle a_{i,k},a_{j,l}\rangle e^{-\mathrm i k\theta+\mathrm i l\phi}.\end{aligned}
+$$
+
+This proves (94.1), including its negative first index and both orientation sectors. Central restriction follows extraction. The sole stationary factor is $3^{-B}$, one $1/3$ per true preparation; the memory transfer introduces no preparation, frame resampling or measurement of the full counts. $\square$
+
+**Proposition 94.3 (Square-root error and a positive resolvent integral).** Write $P_0,P_1$ for the class-coordinate projections of $G_\nu$, $J=P_0-P_1$, and, for $t>0$, $H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}$. The supported square-root effect $(Q_{0,\nu}+Q_{h,\nu})^{-1/2}Q_{0,\nu}(Q_{0,\nu}+Q_{h,\nu})^{-1/2}$, completed to a positive contraction on the complement, has homogeneous sum error $e_\nu$, where
+
+$$
+\begin{gathered}e_{\rm cen}=\sum_\nu e_\nu=2\sum_\nu\|P_0\sqrt{G_\nu}P_1\|_{\rm F}^2,\qquad K(Q_0,Q_h)\le e_{\rm cen}\le8K(Q_0,Q_h),\\
+ \frac{e_{\rm cen}}2\le\mathcal I:=\sum_\nu\int_0^\infty t^2\|H_\nu(t)\|_{\rm F}^2\,dt\le2e_{\rm cen}.\end{gathered}\tag{94.2}
+$$
+
+Here and below $K_p$ is the original physical functional $\sum_{j,k}\lambda_j\mu_k|\langle a_j,c_k\rangle|^2/(\lambda_j+\mu_k+p)$ over positive physical eigenpairs, and $K=K_0$.
+
+*Proof.* For $W=[W_0\ W_h]$, polar decomposition gives $W^*(WW^*)^{-1/2}W=\sqrt G$ with the supported inverse, even when $G$ is singular. The alternative error is $\|P_0\sqrt GP_1\|_{\rm F}^2$; the null error is the same by the $(0,0)$ block of $(\sqrt G)^2=G$. Summing proves the identity; the any-effect and homogeneous square-root inequalities used in §91 give the two $K$ bounds. To prove the integral bounds, for $a,b\ge0$ set
+
+$$
+\begin{gathered}\Phi(a,b)=(a-b)^2\int_0^\infty\frac{t^2\,dt}{(a+t)^2(b+t)^2}=a+b-\frac{2ab\log(a/b)}{a-b},\\
+ (\sqrt a-\sqrt b)^2\le\Phi(a,b)\le4(\sqrt a-\sqrt b)^2.\end{gathered}\tag{94.3}
+$$
+
+Partial fractions give the displayed expression for positive unequal arguments; define $\Phi(a,a)=0$ and $\Phi(a,0)=a$ by continuity. The lower inequality follows from $ab\log(a/b)/(a-b)\le\sqrt{ab}$, equivalent to $x\le\sinh x$ for $x=|\log(a/b)|/2$. For $a\ge b$, the integral is at most $\int_0^\infty(a+t)^{-2}dt=1/a$, so $\Phi\le(a-b)^2/a\le4(\sqrt a-\sqrt b)^2$; zero cases follow directly. In an eigenbasis of $G$, $\|[J,f(G)]\|_{\rm F}^2=\sum_{u,v}|f(a_u)-f(a_v)|^2|J_{uv}|^2$, while in class blocks it is $8\|f(G)_{01}\|_{\rm F}^2$. Thus $\mathcal I$ is $1/8$ of the sum with $\Phi$, and $e_{\rm cen}$ is $1/4$ of the sum with the square-root difference. Equation (94.3) proves (94.2), including convergence at zero eigenvalues. $\square$
+
+**Theorem 94.4 (Two-sided dyadic certificate at the original physical ridge).** For any integer $M\ge1$, put $t_j=2^{-j}$ and
+
+$$
+\Xi_T(M)=\sum_{\nu}\sum_{j=1}^M t_j^3\|H_\nu(t_j)\|_{\rm F}^2.
+$$
+
+These auxiliary resolvent scales are common to all sectors and differ from the physical ridge $p$. For every legal finite supply and every common $p\ge0$,
+
+$$
+\frac{\Xi_T(M)}{64}-\frac{p\bar d_T}{4}\le K_p(Q_0,Q_h)
+ \le8\Xi_T(M)+2\bar d_T2^{-M}+2R^{2B}e^{-ET}.\tag{94.4}
+$$
+
+*Proof.* For $t\le u\le2t$, each nonzero commutator spectral summand has ratio $(u/t)^2[(a+t)(b+t)/((a+u)(b+u))]^2\in[1/4,4]$. Consequently $\Xi_T(M)/4\le\sum_\nu\int_{2^{-M}}^1t^2\|H_\nu(t)\|_{\rm F}^2dt\le4\Xi_T(M)$. The full resolvent has squared Frobenius norm at most $\dim(G_\nu)/t^2$, giving the low integral bound $\bar d_T2^{-M}$. Block multiplication gives
+
+$$
+\begin{gathered}H_\nu(t)=-(G_{0,\nu}+tI)^{-1}D_\nu[(G_\nu+tI)^{-1}]_{11},\quad\|H_\nu(t)\|_{\rm F}\le\|D_\nu\|_{\rm F}/t^2,\\
+ \sum_\nu\int_1^\infty t^2\|H_\nu(t)\|_{\rm F}^2dt\le\sum_\nu\|D_\nu\|_{\rm F}^2\le R^{2B}e^{-ET}.\end{gathered}
+$$
+
+The last inequality is used only as a trace bound: $Q_i\preceq S_i\preceq A_i^\Pi$ by the full-degree Haar sandwich, so $\sum\|D_\nu\|_{\rm F}^2=\operatorname{Tr}(Q_0Q_h)\le\operatorname{Tr}(A_0^\Pi A_h^\Pi)$. For original positive-real frame vectors, the parity overlaps are nonnegative and sum to the original overlap; hence their squared sum is at most its square. Integrating with both original Haar orientation masses and summing endpoints bounds this trace by $\operatorname{Tr}(A_HC_H)\le R^{2B}e^{-ET}$ from Lemma 86.1. The lower-right resolvent above retains the full joint feedback.
+
+Equation (94.2) now gives $K_p\le K\le e_{\rm cen}\le2\mathcal I\le8\Xi_T+2\bar d_T2^{-M}+2R^{2B}e^{-ET}$ and $\Xi_T\le4\mathcal I\le8e_{\rm cen}\le64K$. Finally $0\le K-K_p\le p\operatorname{Tr}(P_{Q_0}P_{Q_h})/4\le p\bar d_T/4$: termwise use $\lambda\mu\le(\lambda+\mu)^2/4$. This proves (94.4) without any full-rank assumption. $\square$
+
+**Corollary 94.5 (The unchanged rate target and its physical consequence).** Keep exactly the §93 constants and errors:
+
+$$
+\begin{gathered}\gamma=\frac{917}{17910000},\quad\tau_*=2(200/199)^9e^{-\gamma h^2T},\quad\tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T},\\
+ \Delta_{\rm del}=2(T+1)(\tau_{92}+2\tau_*),\quad0\le K_p(S_0,S_h)-K_p(Q_0,Q_h)\le\Delta_{\rm del}\quad(T\ge10).\end{gathered}
+$$
+
+Here $E\le158h^2/3110321<\gamma h^2$ and $E<\log75$, so $\Delta_{\rm del}=o(e^{-ET})$ for fixed $h$, without any condition on $B$. Set
+
+$$
+p_*=e^{-ET},\qquad M_T=\max\left\{1,\left\lceil\frac{ET+\log\bar d_T}{\log2}\right\rceil\right\}.
+$$
+
+On each specified $B=o(T)$ sequence, the following upper-rate statements are equivalent:
+
+$$
+\begin{aligned}\Xi_T(M_T)\le e^{-ET+o(T)}&\ \Longleftrightarrow\ K_{p_*}(Q_0,Q_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K(Q_0,Q_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K_{p_*}(S_0,S_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K_{H,p_*}\le e^{-ET+o(T)}.\end{aligned}\tag{94.5}
+$$
+
+*Proof.* Now $\log\bar d_T=o(T)$, $M_T=O_h(T)$ and $\bar d_T2^{-M_T}\le e^{-ET}$; apply (94.4), the physical ridge tail and Lemma 93.3. Ridge removal costs $p_*\bar d_T/4=e^{-ET+o(T)}$, not an error asserted to be $o(e^{-ET})$. The last equivalence uses Theorems 90.3 and 91.1, including every same-class Gram and orientation block. More explicitly, with $\kappa=(125/128)^{1/4}$, $\alpha=-\log\kappa$ and $d_{\rm par}=R^B\kappa^{T-3B}$, (90.22) gives
+
+$$
+\begin{gathered}|K_{H,p_*}^{\Pi}-K_{H,64p_*}|\le\varepsilon_{\rm par}:=2R^Bd_{\rm par}+64d_{\rm par}^2+R^{2B}d_{\rm par}e^{ET}/32\\
+ \le e^{-(\alpha-E)T+o(T)}=o(e^{-ET}),\qquad\alpha\ge3/512>2E.\end{gathered}
+$$
+
+The harmless rescaling back to $p_*$ costs at most $63p_*\bar d_T/4$. These bounds preserve the original ridge and its margins. $\square$
+
+If the still-open first estimate in (94.5) is proved, Theorem 86.2 gives the original full-family collective minimax exponent exactly $E$ and $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$, uniformly over allowed independent priors, including moving, atomic and singular ones, and $s\ge0$. The §93 square-root effects after the genuine parity measurement have worst conditional error at most $L_TR^9[8K(Q_0,Q_h)+\tau_{92}+2\tau_*]$, $L_T\le C_h(T+1)$. Conjugate indices are retained together, so these are real effects on the original supply. No Haar Fourier projection is applied to a singular prior and no matching Bayes exponent for every prior pair is claimed. There are at most $64\cdot9^BM_T=e^{o(T)}$ nonnegative summands in $\Xi_T$; its target is equivalently the same upper rate for their maximum with one remainder uniform over those sectors and scales.
+
+**Proposition 94.6 (A lower-certificate route to the original floor).** If on an infinite subsequence $\Xi_T(M_T)\ge e^{-a_0T-o(T)}$ for a fixed $a_0<E$, then the original Haar floor target fails at some fixed $s\in[E-a_0,a_0]\subset(0,E)$ on a subsequence; necessarily $a_0\ge E/2$.
+
+*Proof.* The actual link to Proposition 86.3 is, by (94.4), coefficient monotonicity and the preceding parity comparison,
+
+$$
+\begin{aligned}K_{H,p_*}&\ge K_{H,64p_*}\ge K_{H,p_*}^{\Pi}-\varepsilon_{\rm par}\ge K_{p_*}(S_0,S_h)-\varepsilon_{\rm par}\\
+ &\ge\Xi_T(M_T)/64-p_*\bar d_T/4-\varepsilon_{\rm par}.\end{aligned}
+$$
+
+Both subtraction terms are negligible relative to the assumed slower rate. On the original synthesis spaces, $X=\mathcal L_{64p_*}^{-1}D$ realizes $K_{H,64p_*}$ in Proposition 86.3, and its $p_*$-variational value is $K_{H,64p_*}+63p_*\|X\|_{\rm HS}^2$. Thus the certificate concerns that original physical inverse, not a bare coefficient overlap. Equivalently, put $J_T(s)=e^{sT}F_H(e^{-sT})$. The ridge identity gives $K_{H,p_*}=T\int_0^EJ_T(s)ds+O(e^{-ET+o(T)})$, so some maximizing $s_T$ carries the lower rate. The function $T^{-1}\log J_T$ is $1$-Lipschitz by the termwise logarithmic derivatives in §86. Passing to a subsequential limit fixes $s$. The bounds $J_T(s)\le\min\{e^{-(E-s)T+o(T)},e^{-sT+o(T)}\}$ force $E-a_0\le s\le a_0$, and give $F_H(e^{-sT})\ge e^{-(a_0+s)T-o(T)}$, contradicting the desired rate $E+s$. $\square$
+
+No such slower lower estimate, or rate-$E$ upper estimate for $\Xi_T(M_T)$, is established here. The unresolved task is joint covariance control for the actual central polynomials in (94.1). Small bare overlaps, bounded scalar moment condition numbers and the phase-extended obstruction of Theorem 91.2 do not supply that control or a counterexample for this original positive-real experiment.
+
+## 追加锚（本行以下为增补区）

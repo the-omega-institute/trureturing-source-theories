@@ -1,0 +1,33 @@
+**Corollary 94.5 (The unchanged rate target and its physical consequence).** Keep exactly the §93 constants and errors:
+
+$$
+\begin{gathered}\gamma=\frac{917}{17910000},\quad\tau_*=2(200/199)^9e^{-\gamma h^2T},\quad\tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T},\\
+ \Delta_{\rm del}=2(T+1)(\tau_{92}+2\tau_*),\quad0\le K_p(S_0,S_h)-K_p(Q_0,Q_h)\le\Delta_{\rm del}\quad(T\ge10).\end{gathered}
+$$
+
+Here $E\le158h^2/3110321<\gamma h^2$ and $E<\log75$, so $\Delta_{\rm del}=o(e^{-ET})$ for fixed $h$, without any condition on $B$. Set
+
+$$
+p_*=e^{-ET},\qquad M_T=\max\left\{1,\left\lceil\frac{ET+\log\bar d_T}{\log2}\right\rceil\right\}.
+$$
+
+On each specified $B=o(T)$ sequence, the following upper-rate statements are equivalent:
+
+$$
+\begin{aligned}\Xi_T(M_T)\le e^{-ET+o(T)}&\ \Longleftrightarrow\ K_{p_*}(Q_0,Q_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K(Q_0,Q_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K_{p_*}(S_0,S_h)\le e^{-ET+o(T)}\\
+ &\ \Longleftrightarrow\ K_{H,p_*}\le e^{-ET+o(T)}.\end{aligned}\tag{94.5}
+$$
+
+*Proof.* Now $\log\bar d_T=o(T)$, $M_T=O_h(T)$ and $\bar d_T2^{-M_T}\le e^{-ET}$; apply (94.4), the physical ridge tail and Lemma 93.3. Ridge removal costs $p_*\bar d_T/4=e^{-ET+o(T)}$, not an error asserted to be $o(e^{-ET})$. The last equivalence uses Theorems 90.3 and 91.1, including every same-class Gram and orientation block. More explicitly, with $\kappa=(125/128)^{1/4}$, $\alpha=-\log\kappa$ and $d_{\rm par}=R^B\kappa^{T-3B}$, (90.22) gives
+
+$$
+\begin{gathered}|K_{H,p_*}^{\Pi}-K_{H,64p_*}|\le\varepsilon_{\rm par}:=2R^Bd_{\rm par}+64d_{\rm par}^2+R^{2B}d_{\rm par}e^{ET}/32\\
+ \le e^{-(\alpha-E)T+o(T)}=o(e^{-ET}),\qquad\alpha\ge3/512>2E.\end{gathered}
+$$
+
+The harmless rescaling back to $p_*$ costs at most $63p_*\bar d_T/4$. These bounds preserve the original ridge and its margins. $\square$
+
+If the still-open first estimate in (94.5) is proved, Theorem 86.2 gives the original full-family collective minimax exponent exactly $E$ and $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$, uniformly over allowed independent priors, including moving, atomic and singular ones, and $s\ge0$. The §93 square-root effects after the genuine parity measurement have worst conditional error at most $L_TR^9[8K(Q_0,Q_h)+\tau_{92}+2\tau_*]$, $L_T\le C_h(T+1)$. Conjugate indices are retained together, so these are real effects on the original supply. No Haar Fourier projection is applied to a singular prior and no matching Bayes exponent for every prior pair is claimed. There are at most $64\cdot9^BM_T=e^{o(T)}$ nonnegative summands in $\Xi_T$; its target is equivalently the same upper rate for their maximum with one remainder uniform over those sectors and scales.
+
