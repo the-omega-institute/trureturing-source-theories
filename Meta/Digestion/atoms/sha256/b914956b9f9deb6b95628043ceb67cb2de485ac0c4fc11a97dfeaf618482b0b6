@@ -1,0 +1,7 @@
+**Theorem 73.1 (Exact return filtration and finite completeness).**
+For every integer $k\ge1$, the following conditions are equivalent:
+
+1. $R_{p,r}=R_{p',r}$ for $1\le r\le k$.
+2. $H_0=\cdots=H_{k-1}=0$ as rational functions.
+3. $Q^k$ divides $P$ in $\mathbb R[X,Y]$, allowing $P=0$.
+

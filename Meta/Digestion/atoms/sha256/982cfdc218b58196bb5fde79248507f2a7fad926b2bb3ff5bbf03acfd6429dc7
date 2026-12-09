@@ -1,0 +1,23 @@
+**Proposition 74.3 (Uniform approximation determines the Gaussian testing scale).** In the polynomial-nuisance experiment, fix $T>0$, independent Gaussian noise of standard deviation $\delta>0$, and nuisance degree $m\ge0$. Suppose the known physical mean difference $h$ extends continuously to $[0,T]$. Let $\mathcal P_m$ be the polynomials of degree at most $m$ and set
+$$
+ d_m(T)=\inf_{p\in\mathcal P_m}\|h-p\|_{C([0,T])}.
+$$
+The causal minimax maximum error satisfies
+$$
+ \Phi\!\left(-\frac{\sqrt{N}\,d_m(T)}{2\delta}\right)
+ \le R_{N,m}(T,\delta)
+ \le
+ \Phi\!\left(-\frac{\sqrt{N-m-2}\,d_m(T)}{2\delta}\right)
+$$
+for $N>m+2$. The upper bound uses deterministic repeated ages. In particular the asymptotic statement applies whenever $m$ is fixed, $N\to\infty$, and $\sqrt N\,d_m(T)/\delta$ has a limit, even when $T$ and $\delta$ vary.
+
+*Proof.* The best approximating polynomial $p_*$ exists by finite dimensionality. If $d_m(T)=0$, choose opposing nuisance shifts to make the two means identical, which gives error $1/2$. For positive distance, use the two fixed parameter points with nuisance polynomials $-p_*/2$ for the plus label and $p_*/2$ for the minus label. Their difference is $h-p_*$, with magnitude bounded by $d_m(T)$ on every legal age. From an independent scalar Gaussian of variance $\delta^2$ and means $\pm d_m(T)/2$ simulate any query at the conditional chosen age by multiplying its centered observation by $(h-p_*)/d_m(T)$ and adding independent Gaussian noise of the remaining variance and the common midpoint. Iterating this kernel produces the entire causal transcript, including the private seed and stopped trials. The two parameter points are fixed before the seed. Their Gaussian comparison gives the displayed lower bound.
+
+For the upper bound use the Chebyshev alternation theorem for polynomials. At $m+2$ ordered distinct ages $t_0,\ldots,t_{m+1}$ in $[0,T]$, the values of $h-p_*$ alternate between $\pm d_m(T)$. Take the weights $c_j=1/\prod_{k\ne j}(t_j-t_k)$. They alternate in sign and annihilate every polynomial of degree at most $m$, by the Lagrange formula for the coefficient of degree $m+1$. Therefore
+$$
+ \left|\sum_j c_j h(t_j)\right|=d_m(T)\sum_j|c_j|.
+$$
+If the first age is zero, approach it by positive ages and recompute the weights, maintaining exact moment cancellation and taking the limit of the displayed ratio. For any such legal ages let $L=\sum_j|c_j|$ and allocate $\lfloor (N-m-2)|c_j|/L\rfloor+1$ repetitions to age $t_j$. The total count is at most $N$. In the weighted contrast of the sample means, the nuisance polynomial cancels and the noise variance is at most $\delta^2L^2/(N-m-2)$. Subtract the known midpoint and use the sign matching the physical contrast. This gives the same error at every fixed nuisance under both labels. Taking the infimum over designs also allows the approximation of a zero age described above. $\square$
+
+For the early heat pairs of §74, $d_m(T)\sim M_T/2$ for each fixed $m$. The constant polynomial $M_T/2$ gives the upper estimate once the physical contrast is positive at all sufficiently short ages. The interpolation contrast of the polynomial-nuisance construction gives the lower estimate by pairing it with $h-p$ for any $p\in\mathcal P_m$. Its absolute coefficient sum tends to two and its signal is asymptotic to $M_T$. This gives the same factor four in the sharp sample count.
+

@@ -1,0 +1,63 @@
+### 74.1. The actual composite experiment
+
+Fix once and for all either the positive pair in Theorem 71.1 or a
+particular positive pair furnished by Theorem 72.1, including Example
+72.3. More generally, any fixed nonalias pair of §73 has the required
+physical equivalent. Fix either instantaneous heat or cumulative heat
+as the observation convention. Let $\mu_+(t),\mu_-(t)$ be its two
+known physical mean functions. Relabel them if necessary so that
+$h(t)=\mu_+(t)-\mu_-(t)>0$ for sufficiently small positive $t$.
+The physical inverse-transform result gives constants
+$A_*>0$, $D_*>0$ and $\beta\in\mathbb R$, fixed independently
+of the observation window, such that
+
+$$
+h(t)\sim A_*t^\beta e^{-D_*^2/t},\qquad
+M_T=\max_{0<t\le T}h(t)
+   \sim h(T)\sim A_*T^\beta e^{-D_*^2/T}.
+\tag{74.1}
+$$
+
+For small $T$, this maximum exists: $h$ extends continuously by
+$h(0)=0$ and is positive away from zero. The second equivalence
+does not require monotonicity of the actual heat difference. The
+relative asymptotic bounds for $h$ hold uniformly on $0<t\le T$,
+and $t^\beta e^{-D_*^2/t}$ is increasing there when $T$ is small.
+
+Given $T>0$, an integer budget $N\ge1$, and $\delta>0$, nature
+chooses one deterministic triple
+$(\theta,a,b)\in\{+,-\}\times\mathbb R^2$. It is fixed before the
+private random seed and all observations. A policy makes at most $N$
+queries. Its $j$-th age $t_j\in(0,T]$ is measurable from its private
+seed $U$ and previous replies, and its observation is
+
+$$
+Y_j=\mu_\theta(t_j)+a+b t_j+\delta G_j,
+\qquad G_j\ \text{independent standard real normals}.
+\tag{74.2}
+$$
+
+The seed is independent of nature and of the noises. The policy may
+randomize, stop early, and repeat ages. These are repeated physical
+impulse experiments on the same graph and ground assignment, with
+independent readout noise. The nuisance is a single arbitrary affine
+function of heat age, with no calibration data; its coefficients do
+not change in response to the realized queries. Define maximum binary
+error by
+
+$$
+\mathcal R_N^{\mathrm{aff}}(T,\delta)
+=\inf_{\pi,\psi}\
+  \sup_{\theta\in\{+,-\},\,a,b\in\mathbb R}
+       \mathbb P_{\theta,a,b}^{\pi}\{\psi\ne\theta\}.
+\tag{74.3}
+$$
+
+The infimum is over such causal policies and terminal tests. Nature
+knows the policy but not its realized private seed. Its two hypothetical
+parameter points may have different nuisance coefficients, as is
+required by the stated composite parameter space. The nuisance values
+may depend on the known window when taking the supremum for each
+experiment; the physical star and its two ground vectors remain fixed
+as $T\downarrow0$.
+

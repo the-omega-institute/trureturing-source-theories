@@ -1,0 +1,17 @@
+### 74.6. Attribution and verification boundary
+
+The full-curve weighted-measure classification and its grounded-flux
+criterion are inherited from Theorem 69.1 and Corollary 69.3. The
+strictly positive cancellation fixtures, their physical short-age
+equivalents, and the known-pair causal Gaussian comparison are inherited
+from §§71–72. The physical normalization and contour estimates are
+those of §§65–66. The new implications proved here are finite
+completeness of the return filtration, including the zero-ground
+boundary, and matching nuisance-uniform composite minimax bounds with
+their sharp sampling constant. The fixed-degree corollary uses the
+explicit Lagrange-control construction and integer allocation above.
+These proofs develop the supplied independent ordinary proof without
+replacing the inherited results or their attribution.
+
+The complete-return data are exact limiting data. Finite-noise stability for extracting those coefficients remains open. The statistical statements concern the separate finite experiment with independent Gaussian readouts and one fixed nuisance polynomial.
+

@@ -1,0 +1,80 @@
+### 73.4. The first unequal physical return and sharpness at three groups
+
+The algebraic order in Theorem 73.1 also specifies the actual
+short-age separation. For a nonalias pair let
+$\kappa=\operatorname{ord}_Q P$, and write
+
+$$
+\begin{gathered}
+H_\kappa(z)=a z^{-\nu}+O(|z|^{-\nu-1}),\qquad a\ne0,\\
+r=\kappa+1\le K_B,\qquad D_*=r\ell,\qquad
+\alpha=\frac{\nu-\kappa+2}{2},\qquad
+C=\frac{2^{\kappa+2}a}{m_o^2}.
+\end{gathered}
+\tag{73.12}
+$$
+
+The total signed mass in every $b$ group in (73.5) is zero.
+Consequently the leading two Laurent powers of $H_\kappa$
+cancel, and $\nu\ge2\kappa+4$. On the principal square-root branch,
+uniformly for large $|s|$ in $\operatorname{Re}s>0$, the physical
+resolvent difference satisfies
+
+$$
+Z_p(s)-Z_{p'}(s)
+=C s^{-\alpha}e^{-2D_*\sqrt{s}}
+ +O\!\left(|s|^{-\alpha-1/2}
+                e^{-2D_*\operatorname{Re}\sqrt{s}}\right).
+\tag{73.13}
+$$
+
+Indeed (73.9) has its first nonzero term at $\kappa$, while
+
+$$
+z\bigl(\coth(\ell z)-1\bigr)
+ =2z e^{-2\ell z}\bigl(1+O(e^{-2\ell\operatorname{Re}z})\bigr).
+$$
+
+In (73.8) the remaining leading factors are
+$Z_pZ_{p'}=m_o^{-2}z^{-4}(1+O(|z|^{-1}))$ and
+$4z^2e^{-2\ell z}(1+O(e^{-2\ell\operatorname{Re}z}))$.
+The finite geometric expansion of each leaf denominator bounds the
+Taylor remainder in (73.9) by
+$O(|v|^{\kappa+1}|z|^{-2\kappa-4})$. The denominators are uniformly
+of order $|z|^2$, and
+$\operatorname{Re}z\ge |z|/\sqrt2$ on this half-plane. Hence the
+later exponential terms are smaller than every fixed additional
+inverse power relative to the displayed leading term. These facts
+prove the uniform error in (73.13).
+
+The physical Bromwich estimate of §§66 and 72 now gives
+
+$$
+K_p(t)-K_{p'}(t)
+\sim \frac{C}{\sqrt{\pi D_*}}
+       \left(\frac{t}{D_*}\right)^{2\alpha-3/2}
+       e^{-D_*^2/t}.
+\tag{73.14}
+$$
+
+For completeness, take the contour
+$s=x^2+i x^{3/2}u$, with $x=D_*/t$. The absolute inverse integral
+of the remainder in (73.13), including the contour measure, is bounded
+by a constant times
+
+$$
+\left(\frac{t}{D_*}\right)^{2\alpha-1/2} e^{-D_*^2/t}
+\int_{\mathbb R}
+       \bigl(e^{-c u^2}+e^{-c\sqrt{|u|}}\bigr)\,du .
+\tag{73.15}
+$$
+
+Here the homogeneous real-part gap (66.17) controls the central contour
+and its tails, and $|s|\ge x^2$. This is $O(t)$ of the nonzero
+leading saddle scale. The inverse of
+$s^{-\alpha}e^{-2D_*\sqrt{s}}$ has the constant
+$1/\sqrt{\pi D_*}$ in (73.14). Dividing the actual resolvent
+difference by $s$ gives cumulative heat with $\alpha$ replaced
+by $\alpha+1$. Thus this conclusion uses the physical inverse
+transform, not a finite-dimensional heat surrogate.
+

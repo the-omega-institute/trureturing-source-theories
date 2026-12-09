@@ -1,0 +1,136 @@
+**Theorem 73.1 (Exact return filtration and finite completeness).**
+For every integer $k\ge1$, the following conditions are equivalent:
+
+1. $R_{p,r}=R_{p',r}$ for $1\le r\le k$.
+2. $H_0=\cdots=H_{k-1}=0$ as rational functions.
+3. $Q^k$ divides $P$ in $\mathbb R[X,Y]$, allowing $P=0$.
+
+Let
+
+$$
+K_B=\max\{1,B-1\},\qquad
+\mu_{b,p}=\sum_{i:b_i=b}w_i\delta_{p_i}.
+\tag{73.7}
+$$
+
+For every pair $p,p'\in[0,\infty)^n$, the following are equivalent:
+agreement of the first $K_B$ complete returns; agreement of all
+complete returns; equality $\mu_{b,p}=\mu_{b,p'}$ for every $b$;
+equality of the complete physical centre resolvents; and equality of the
+complete physical centre heat curves. The same equivalence holds with
+cumulative heat curves. In particular a nonalias pair first differs at
+some return $r\le K_B$, without genericity assumptions on any parameters.
+
+*Proof of the exact filtration.* Subtract the two exact formulas (73.3):
+
+$$
+Z_p(z^2;q)-Z_{p'}(z^2;q)
+=Z_p(z^2;q)Z_{p'}(z^2;q)
+ \frac{4z^2q}{(1-q)^2}
+ H\!\left(z^2,z\frac{1+q}{1-q}\right).
+\tag{73.8}
+$$
+
+After removal of the displayed $q$, the prefactor is a unit in
+$\mathbb R(z)[[q]]$, with constant term
+$4z^2/(m_o z^2+g_o+A z)^2$. Moreover
+
+$$
+H(z^2,z+v)=\sum_{j\ge0}H_j(z)v^j,\qquad
+v=\frac{2zq}{1-q}.
+\tag{73.9}
+$$
+
+The change of variable has nonzero linear coefficient $2z$, so it
+preserves order of vanishing. Equality of returns $1,\ldots,k$
+is therefore exactly the vanishing of $H_0,\ldots,H_{k-1}$.
+
+To identify this order algebraically, $D(z^2,z)\ne0$, and hence the
+denominator is a Taylor unit over $\mathbb R(z)$ at $Y=z$.
+If $P\ne0$, write $P=Q^\kappa U$, where $Q\nmid U$.
+Polynomial division in $X$ shows that the kernel of
+$U(X,Y)\mapsto U(Y^2,Y)$ is $(Q)$; consequently
+$U(z^2,z)\ne0$. Since
+$Q(z^2,Y)=-(Y-z)(Y+z)$ has order one at $Y=z$, the Taylor order in
+(73.9) is precisely $\kappa$. If $P=0$, every coefficient vanishes.
+This proves the three-way equivalence, including its indexing: a
+nonzero $P$ of $Q$-multiplicity $\kappa$ gives $\kappa$
+equal nontrivial returns and first disagreement at return $\kappa+1$.
+
+For later use, distinct linear denominators in (73.6) are independent.
+Indeed multiply by $D$ and restrict to the zero line of any one
+factor. All terms except its own vanish; the product of the other
+distinct linear factors restricts to a nonzero polynomial on that line.
+Thus $P=0$ forces every surviving coefficient $\gamma_a$ to be
+zero. In particular a nonempty surviving set gives a nonzero $P$.
+
+*Proof of finite completeness.* Suppose a nonempty surviving set has
+$H_j=0$ for $0\le j<K_B$, and let $B'\le B$ be its number of
+active relaxation groups. If $B'=1$, then
+
+$$
+H_0(z)=F(z^2+bz),\qquad
+F(u)=\sum_{a:b_a=b}\frac{\gamma_a}{u+p_a}.
+\tag{73.10}
+$$
+
+The distinct simple fractions make $F\ne0$, and substitution of the
+nonconstant polynomial $z^2+bz$ preserves nonzeroness. This
+contradicts $H_0=0$.
+
+Suppose now $B'\ge2$. The assumptions include $H_j=0$ for
+$0\le j\le B'-2$. Write $q_a(z)=z^2+b_a z+p_a$.
+No $q_a$ has a repeated root: its order-two pole in $H_0$
+could only be canceled by another monic quadratic with that same
+double root, which would be the identical, already combined atom.
+Simple poles from other quadratics cannot cancel it.
+
+Let $r\ne0$ be a root of a surviving quadratic, and let $I_r$
+be the atoms with $q_a(r)=0$. At most one atom in each relaxation
+group lies in $I_r$, since $p_a=-r^2-b_a r$. Put $s=|I_r|\le B'$.
+The coefficient of $(z-r)^{-j-1}$ in the identity $H_j=0$ is
+
+$$
+\sum_{a\in I_r}\frac{\gamma_a}{2r+b_a}
+          \left(\frac{-b_a}{2r+b_a}\right)^j=0.
+\tag{73.11}
+$$
+
+Every denominator is nonzero by simplicity of the roots. The nodes
+$-b_a/(2r+b_a)$ are distinct: equality of two of them implies
+$2r(b_a-b_{a'})=0$. If $s\le B'-1$, the equations
+$j=0,\ldots,s-1$ form an invertible Vandermonde system and force
+all $\gamma_a/(2r+b_a)$ to vanish. Therefore every nonzero root
+occurs in all $B'$ active relaxation groups.
+
+If all surviving $p_a>0$, zero is not a root. The finite nonempty
+root set is invariant under each reflection $r\mapsto-b-r$, because
+the other root in a group-$b$ quadratic must belong to it. Two
+distinct active $b$'s compose to a nonzero translation, which cannot
+preserve a finite nonempty subset of $\mathbb C$.
+
+The zero-ground boundary requires one additional step. Choose two
+distinct active groups $b,b'$. On the finite set of all roots, join
+the two roots of every group-$b$ or group-$b'$ quadratic by an edge
+of the corresponding colour. There are no loops, by the simple-root
+conclusion, and at each vertex there is at most one edge of either
+colour. Every nonzero vertex has one of each colour, hence degree two.
+Zero is the only possible exceptional vertex and has degree zero,
+one or two. The handshake lemma excludes degree one there. Discard
+zero if it is isolated. The remaining graph is nonempty, since a
+quadratic with $b>0$ has a nonzero root, and every vertex has degree
+two. Its components are alternating cycles. Two consecutive coloured
+edges apply the translation $r\mapsto r+b-b'$, or its inverse,
+consistently around a cycle. Closing the cycle would make a positive
+integer multiple of $b-b'$ equal to zero, a contradiction.
+
+Thus the assumed prefix cannot vanish for a nonzero signed
+$H$. Equality of the first $K_B$ returns forces $P=0$,
+equivalently equality of all the weighted measures in (73.7). This
+identity gives equal resolvents directly in (73.3), hence equal heat
+curves by Laplace uniqueness. Conversely equal physical resolvents
+have equal recursively extracted returns, so the argument just given
+again identifies the measures. Laplace transformation gives the
+converse from heat, and integration and differentiation give the
+equivalence for cumulative heat. $\square$
+
