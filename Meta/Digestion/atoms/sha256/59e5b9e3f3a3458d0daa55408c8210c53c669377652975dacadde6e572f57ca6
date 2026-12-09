@@ -1,0 +1,15 @@
+## 465. A two-temperature continuum for independent crossed amplitudes
+
+Keep the physical signed jumps of §462 and the root $R(x,y,\phi)$ of
+Theorem 464.1. With $(a,b,d)$ as there, take $2/5\le x,y\le3/5$
+and every real $\phi$. Use natural logarithms. Set
+
+$$
+ \alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\qquad
+ \gamma(t)=\frac9{4(1+t^3)},\qquad
+ d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3}
+$$
+
+with the continuous value $\alpha(1)=1/2$. The physical fields are
+$3\log t_c,3\log t_w$. [Wu, arXiv:2610.33686v1, §3](https://arxiv.org/html/2610.33686v1#S3.E54)
+
