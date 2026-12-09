@@ -407,3 +407,80 @@ When $x>|u_3|$, the displayed formula gives $Z>0$ at every point of the positive
 The proof uses the actual ordinary Petz return throughout and the ensemble of all pure qubits in the original question. The lower bound allows arbitrarily ill-conditioned faithful references. The optimal universal area and publication priority remain open here.
 
 ## 追加锚（本行以下为增补区）
+## 1035. An ordinary Petz bound from a reversible finite Markov chain
+
+This result transfers from pure-state pinching in §1034 to a finite reference whose logarithm has nonnegative off-diagonal entries in the pinching basis. The stochastic functional below uses the actual pure source.
+
+**Theorem 1035.1 (A finite Markov proof and spectral remainder).** Let $B$ be a faithful density matrix and $\Phi$ the rank-one diagonal pinching in a fixed orthonormal basis. Suppose that in this basis $L=\log B$ is real with $L_{ij}\ge0$ for $i\ne j$, and $A=|\psi\rangle\langle\psi|$ with a real unit vector having coordinates $\psi_i>0$. Let
+$$
+p_i=\psi_i^2,\qquad a_i=B_{ii},\qquad V_i=\frac{(L\psi)_i}{\psi_i}.
+$$
+Define a continuous-time Markov chain with generator $K_{ij}=L_{ij}\psi_j/\psi_i$ for $i\ne j$ and $K_{ii}=-\sum_{j\ne i}K_{ij}$. It is reversible for $p$. Write $T=1/2$, $U=\int_0^T V(X_s)\,ds$, and $\delta=T(\max V-\min V)$. For the actual ordinary Petz return $Y$ and actual entropy loss $\Delta$,
+$$
+\Delta+2\log F(A,Y)
+\ge e^{-\delta}\sum_i p_i\,\operatorname{Var}_i(U)
+=e^{-\delta}\langle V,H_T(-K)V\rangle_p ,
+$$
+where $H_T(0)=0$ and
+$$
+H_T(\lambda)=\frac{2\lambda T-3+4e^{-\lambda T}-e^{-2\lambda T}}{\lambda^2}
+\qquad (\lambda>0).
+$$
+In particular $F(A,Y)\ge e^{-\Delta/2}$. This fidelity bound extends to nonnegative real unit vectors by continuity.
+
+*Proof.* If $D_\psi=\operatorname{diag}(\psi_i)$, then $D_\psi^{-1} L D_\psi=K+\operatorname{diag}(V)$. Detailed balance is $p_iK_{ij}=L_{ij}\psi_i\psi_j=p_jK_{ji}$. The finite-state Feynman–Kac equation, obtained from the first jump or the generator of the weighted expectation, gives
+$$
+u_i=\frac{(B^{1/2}\psi)_i}{\psi_i}
+=\mathbb E_i \exp(U)>0.
+$$
+The actual ordinary recovery is $B^{1/2}\operatorname{diag}(p_i/a_i)B^{1/2}$. Since $A$ is pure, $F(A,Y)^2=\sum_i p_i (p_i/a_i)u_i^2$. On the other hand $\Delta=-\langle\psi,L\psi\rangle-\sum_i p_i\log(p_i/a_i)$. Jensen's inequality for the logarithm gives
+$$
+\Delta+2\log F(A,Y)
+\ge 2\sum_i p_i(\log \mathbb E_i e^U-\mathbb E_i U).
+$$
+Here stationarity gives $\sum_i p_i\mathbb E_i U=T\sum_i p_i V_i=T\langle\psi,L\psi\rangle$. For each initial state put $g_i(s)=\log\mathbb E_i e^{sU}$. On $0\le s\le1$ the tilted probability has density at least $e^{-\delta}$ relative to the original one. Using the variational formula for variance, $g_i''(s)=\operatorname{Var}_{i,s}(U)\ge e^{-\delta}\operatorname{Var}_i(U)$. The integral Taylor formula for $g_i(1)-g_i'(0)$ proves the variance bound.
+
+For the spectral identity, the stationary two-time moment is $\langle V,e^{|t-s|K}V\rangle_p$. The average of the product of the two initial-state conditional means equals $\langle V,e^{(t+s)K}V\rangle_p$ by reversibility. Integrate their difference over $[0,T]^2$ and apply the spectral theorem to the nonnegative self-adjoint operator $-K$. At each eigenvalue the integral is $\int_0^T\int_0^T (e^{-\lambda|t-s|}-e^{-\lambda(t+s)})\,ds\,dt$, giving the displayed $H_T$. It vanishes at zero and is positive for every $\lambda>0$ because the integrand is positive when both times are positive. Positive vectors approximate any nonnegative unit vector and both $\Delta$ and $F$ are continuous for the fixed faithful reference. $\square$
+
+**Corollary 1035.2 (Exact equality and a graph specialization).** Under the positive-coordinate assumptions, equality $F(A,Y)=e^{-\Delta/2}$ holds precisely when $V$ is constant on each connected component of the undirected graph of positive $L_{ij}$ and $p_i e^{V_i}/a_i$ is independent of $i$. For an irreducible $L$ this means $L\psi=\lambda\psi$ and $p_i=a_i$ for every $i$. If $B=e^{\gamma M}/\operatorname{Tr}(e^{\gamma M})$, where $M$ is the adjacency matrix of a connected finite simple graph and $\gamma>0$, take $\psi$ uniform. The chain is the continuous-time walk with rate $\gamma$ along edges. A nonregular graph gives strict inequality with a quantitative remainder determined by the spectral measure of its degree vector for the graph Laplacian. For a regular graph equality also requires all diagonal entries of $e^{\gamma M}$ to coincide.
+
+*Proof.* If equality holds, the spectral variance bound forces $V\in\ker K$ since $H_T$ is positive on the other eigenvalues. The Dirichlet form of $K$ identifies its kernel with functions constant on each component. Conversely this condition makes $U=T V_i$ deterministic at each initial state. The only remaining gap is the Jensen logarithm of a positive weighted average of $p_i e^{V_i}/a_i$, which vanishes precisely when those scalars coincide. In a connected component the equation for $V$ is $L\psi=\lambda\psi$. If there is just one component, normalization makes $p_i/a_i$ constant precisely when it is one. For the graph reference, $L=\gamma M-\log(\operatorname{Tr}e^{\gamma M})I$, so $V_i$ is $\gamma$ times the degree minus the common scalar. The specialization follows. $\square$
+
+**Proposition 1035.3 (A direct criterion and the sharp qubit phase range).** The ordinary bound of Theorem 1035.1 holds for a nonnegative pure source if $S=B^{1/2}$ is entrywise nonnegative in the pinching basis. For a faithful qubit gauged so that $B_{01}\ge0$, it holds for every source $\psi=(\sqrt{x},e^{i\varphi}\sqrt{1-x})$ with $\cos\varphi\ge0$. For every fixed $\cos\varphi<0$ there exist a faithful qubit reference and $x=1/2$ with strict failure.
+
+*Proof.* For $\psi_i>0$ put $D=\operatorname{diag}((S\psi)_i/\psi_i)$. For a real vector $z$ the form of $D-S$ is the sum over $i<j$ of
+$$
+S_{ij}\left(\sqrt{\psi_j/\psi_i}\,z_i-\sqrt{\psi_i/\psi_j}\,z_j\right)^2.
+$$
+Thus $D\ge S>0$ and $\log D\ge\log S$. Jensen in the same ordinary fidelity formula gives $\log F(A,Y)^2\ge D(p\Vert a)+2\langle\psi,\log D\,\psi\rangle$. Since $2\log S=\log B$, this gives the bound. Continuity permits zero coordinates.
+
+For a qubit with $B_{01}\ge0$, $S$ is entrywise nonnegative by the explicit formula $S=(B+\sqrt{\det B}\,I)/\sqrt{1+2\sqrt{\det B}}$. At $\cos\varphi=0$, each squared coordinate of $S\psi$ is at least $p_i S_{ii}^2$, and $\log S_{ii}\ge(\log S)_{ii}$ by scalar spectral Jensen. The cross term of $\langle\psi,\log S\,\psi\rangle$ vanishes. Thus Jensen again gives $\log F^2\ge-\Delta$ at this phase. At fixed populations $F^2$ is positive affine in $\cos\varphi$ and $\Delta$ is affine because $B$ and $S$ are real. Hence the gap $\Delta+\log F^2$ is concave in $\cos\varphi$ and the two endpoint bounds imply it everywhere on $[0,1]$.
+
+For sharpness fix $a\ne b>0$ with $a+b=1$ and let $B(c)=\left(\begin{smallmatrix}a&c\\c&b\end{smallmatrix}\right)$ for small $c\ge0$. At $x=1/2$ the gap at $c=0$ is zero. Differentiating $\log B$ at the diagonal matrix gives off-diagonal divided difference $(\log a-\log b)/(a-b)$. Differentiating $S^2=B$ gives off-diagonal derivative $1/(\sqrt a+\sqrt b)$. The actual return is $S\operatorname{diag}(1/(2a),1/(2b))S$. Its off-diagonal derivative at zero is $1/(2\sqrt{ab})$, and its diagonal derivative is zero. As $F^2=1/2$ at zero, the gap derivative is
+$$
+\cos\varphi\left(\frac1{\sqrt{ab}}-\frac{\log a-\log b}{a-b}\right).
+$$
+The coefficient in parentheses is positive since, for $q=\tfrac12\log(a/b)\ne0$, the divided difference equals $(q/\sinh q)/\sqrt{ab}$. This proves strict failure for sufficiently small positive $c$ at every phase with negative cosine. $\square$
+
+The direct nonnegative-square-root argument and the constructive qubit phase criterion were supplied by the independent Codex CLI audit of §1034. The Markov proof gives an additional conditional-variance remainder on the subclass with nonnegative off-diagonal logarithm.
+
+**Corollary 1035.4 (The universal area is strictly larger than one half).** The infimum of the success areas in Theorem 1034.1 over faithful qubit references is strictly greater than $1/2$.
+
+*Proof.* At a faithful nondiagonal reference the constructive hemisphere succeeds, and the spectral Jensen step at $\cos\varphi=0$ is strict for every $0<x<1$ because neither pinching basis vector is an eigenvector. Consequently the strict success set has area greater than $1/2$ by continuity across the boundary of that hemisphere. At a diagonal reference the gap is $-x\log x-(1-x)\log(1-x)+\log(x^2+(1-x)^2)$, positive off the three population values $0,1/2,1$ by strict scalar Jensen. Thus for a sequence converging to a faithful reference, Fatou gives a lower limit of success areas greater than $1/2$.
+
+It remains to consider a sequence of faithful references converging to a rank-one state. If both limiting diagonal entries are positive, the actual ordinary return converges to that rank-one state for each source, by the formula for $Y$ in Theorem 1034.1. The true loss diverges except on the limiting reference ray because the fine loss diverges and the pinched loss stays bounded. The limiting fidelity is positive off the orthogonal ray. Thus the lower limit of the areas is one.
+
+For a diagonal rank-one limit, exchange pinching coordinates if needed and gauge $B_{01}\ge0$. Write $B_{11}=b\to0$ for the smaller diagonal entry in zero-based indices and let $\lambda$ be the least eigenvalue. Pass to a subsequence with $\lambda/b\to u\in[0,1]$. The eigenprojection $E_\lambda$ obeys $\|E_\lambda-|1\rangle\langle1|\|=O(\sqrt b)$ by the two-by-two spectral projection formula and $|B_{01}|\le\sqrt{b(1-b)}$. For a pure input with first population $x\in(0,1)$, this gives the exact asymptotic identity
+$$
+\Delta= -x\log x-(1-x)\log(1-x)
+       +\langle\psi,E_\lambda\psi\rangle\log(b/\lambda)+o(1).
+$$
+Indeed the coefficient of $\log b$ left after regrouping the fine and pinched losses is $(1-x)-\langle\psi,E_\lambda\psi\rangle$, which is $O(\sqrt b)$. The term from the largest eigenvalue and that from the largest diagonal entry both tend to zero. If $u=0$, then the loss diverges. The explicit square-root formula shows that the normalized columns of $B^{1/2}$ converge to $|0\rangle$ and $(\sqrt{1-u},\sqrt u)^{\mathsf T}$. Thus the limiting squared fidelity is
+$$
+f_u^2=x^2+(1-x)\left|\sqrt{(1-u)x}+e^{i\varphi}\sqrt{u(1-x)}\right|^2.
+$$
+It is at least $x^2>0$. If $u>0$ and $\cos\varphi\ge0$, then $f_u^2\ge x^2+u(1-x)^2\ge x^x[u(1-x)]^{1-x}$ by weighted arithmetic–geometric mean. The final expression equals the exponential of minus the limiting loss. When $0<u<1$ an omitted positive term makes this inequality strict even at the boundary phase. This gives a strict success set of area greater than $1/2$, since it includes a patch across that boundary. If $u=1$ the limiting diagonal formula succeeds strictly almost everywhere. Fatou again gives a lower limit greater than $1/2$. If the claimed infimum were $1/2$, a sequence of references with areas converging to $1/2$ would admit a subsequence of one of the preceding types by compactness. All types contradict that limit. $\square$
+
+The constructive phase proof and the boundary analysis are from the independent Codex CLI audit of §1034. The compactness argument supplies a strict surplus whose size is left open.
+
+## 追加锚（本行以下为增补区）
