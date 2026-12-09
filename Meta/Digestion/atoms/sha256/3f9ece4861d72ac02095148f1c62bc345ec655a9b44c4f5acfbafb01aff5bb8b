@@ -1,0 +1,28 @@
+## 96. Joint central injectivity, exact full intersections and the weighted rate boundary
+
+This section develops the completed worker note `mps/proof.txt` in `self-read-and-petz-variance-20261210`, independently audited against §§91–95 at Theory pin `74def0e1d0cbdaa89f515a484df796aa7381cf80`. Every new asymptotic assertion here concerns one true block at $h=1$. The preparation remains the original positive-real stationary preparation.
+
+Keep $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)$ and the exact physical chart
+$$
+\begin{gathered}
+ P=\mathbf1\mathbf1^{\mathsf T}/3,\quad C=P+r(I-P),\quad
+ \omega=e^{2\pi\mathrm i/3},\quad
+ \mathsf A_{ij}=r\omega^{i+j}/6,\quad
+ \mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2,\quad
+ u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j,\\
+ q_{\delta,\sigma,ij}(\zeta)=C_{ij}+\kappa\mathsf B_{ij}
+       +\lambda(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}),\quad
+ \lambda=1+\delta,\quad\kappa=\sigma(1-\delta),\quad\delta\in\{0,1\}.
+\end{gathered}
+$$
+An edge $(i,j)$ means $j\to i$. The two null circles have weights $w_+=w_-=1/2$, and the merged alternative circle has weight $w_1=1$. For every original ordered endpoint $z=(i,j)$ and all 64 masks $\epsilon\in\mathcal E_z(T)$ of §95, retain the actual multiplicities $N_z(n)$ and put
+$$
+\begin{gathered}
+ n=2m+\epsilon,\quad d=(T-|\epsilon|)/2,\quad\alpha_\epsilon=(a/3)^{|\epsilon|},\\
+ f_{\ell,\nu}(\theta)[n]=3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\ell,e}(e^{\mathrm i\theta})^{m_e}
+       =\sum_{k=-d}^d a_{\ell,\nu,k}[n]e^{\mathrm i k\theta},\quad
+ \nu=(z,\epsilon),\quad\ell\in\{+,-,1\}.
+\end{gathered}
+$$
+Use exactly Definition 94.1 for $W_{\delta,\nu}$, $Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*$, $G_{\delta,\nu}=W_{\delta,\nu}^*W_{\delta,\nu}$ and $D_\nu=W_{0,\nu}^*W_{1,\nu}$. Its columns are $\sqrt{\alpha_\epsilon w_\ell}\,a_{\ell,\nu,k}$, with the §92 deletion and cutoffs $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. A superscript ${\rm full}$ instead retains every $|k|\le d$ before either deletion. Thus $S_\delta=\bigoplus_\nu W^{\rm full}_{\delta,\nu}(W^{\rm full}_{\delta,\nu})^*$ is the coefficient substate of §91. All orientation interactions remain in the same physical sector.
+

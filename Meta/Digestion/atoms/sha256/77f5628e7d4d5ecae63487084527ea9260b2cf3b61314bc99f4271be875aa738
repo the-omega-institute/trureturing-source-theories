@@ -1,0 +1,20 @@
+**Theorem 96.4 (Trace truncation below and above the physical ridge).** In every original central sector, diagonalize the positive spectra of $G_0,G_1$ as $(\lambda_a,u_a)$ and $(\mu_b,v_b)$. Set $p_a=W_0u_a/\sqrt{\lambda_a}$, $q_b=W_1v_b/\sqrt{\mu_b}$ and $\mathcal C_{ab}=\langle p_a,q_b\rangle$. Then $\mathcal C$ is a contraction and, for every common $p\ge0$,
+$$
+ u_a^*Dv_b=\sqrt{\lambda_a\mu_b}\,\mathcal C_{ab},\qquad
+ K_p(Q_0,Q_1)=\sum_{\nu,a,b}\frac{\lambda_a\mu_b}{\lambda_a+\mu_b+p}|\mathcal C_{ab}|^2.
+$$
+For $\xi>0$, let $Q_\delta^>$ retain only physical eigenvalues strictly above $\xi$, and let $Q_\delta^\le=Q_\delta-Q_\delta^>$. Then
+$$
+ 0\le K_p(Q_0,Q_1)-K_p(Q_0^>,Q_1^>)
+ \le\operatorname{Tr}Q_0^\le+\operatorname{Tr}Q_1^\le.
+$$
+Thus deleting all modes at most $C_*e^{-\gamma T}$ costs $O(T)e^{-\gamma T}$ uniformly in $p\ge0$, where $C_*=(200/199)^9$ and $\gamma=917/17910000>E$. Deleting all modes at most $p_*=e^{-ET}$ costs $O(T)e^{-ET}$.
+
+**Proof.** The physical singular vectors are orthonormal within each class, so their overlap matrix is a contraction. Their displayed source identity gives the spectral formula. Terms with $\lambda_a\le\xi$ sum to at most $\sum_{\lambda_a\le\xi}\lambda_a$, because $\lambda_a\mu_b/(\lambda_a+\mu_b+p)\le\lambda_a$ and $\sum_b|\mathcal C_{ab}|^2\le1$. Apply the symmetric estimate to $\mu_b\le\xi$. Removing both sets gives exactly the asserted commuting spectral deletion. There are $O(T)$ central modes over the fixed nine endpoints and 64 masks, proving the two trace estimates.
+
+The remaining modes retain the full joint feedback. With $A_t=G_0+tI$, $B_t=G_1+tI$ and $\mathcal C_t=A_t^{-1/2}DB_t^{-1/2}$, Schur inversion gives
+$$
+ H(t)=-A_t^{-1/2}\mathcal C_t(I-\mathcal C_t^*\mathcal C_t)^{-1}B_t^{-1/2}.
+$$
+Theorem 96.1 gives $\|\mathcal C_0\|<1$ in each finite central sector. A uniform gap remains open. The trace estimate is for $K_p$ under commuting spectral deletion. Corollary 94.5 transfers the rate target, including its permitted ridge-scale errors. $\square$
+

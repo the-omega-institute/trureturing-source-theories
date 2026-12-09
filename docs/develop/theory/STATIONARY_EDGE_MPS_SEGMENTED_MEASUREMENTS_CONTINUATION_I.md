@@ -4644,3 +4644,204 @@ $$
 By Corollary 94.5 this is equivalent to the rate-$E$ upper bounds for $K_{p_*}(Q_0,Q_1)$, $K(Q_0,Q_1)$ and the original Haar ridge $K_{H,p_*}$. The rate of this joint expression remains open, including the one-block supply at $h=1$.
 
 ## 追加锚（本行以下为增补区）
+
+## 96. Joint central injectivity, exact full intersections and the weighted rate boundary
+
+This section develops the completed worker note `mps/proof.txt` in `self-read-and-petz-variance-20261210`, independently audited against §§91–95 at Theory pin `74def0e1d0cbdaa89f515a484df796aa7381cf80`. Every new asymptotic assertion here concerns one true block at $h=1$. The preparation remains the original positive-real stationary preparation.
+
+Keep $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)$ and the exact physical chart
+$$
+\begin{gathered}
+ P=\mathbf1\mathbf1^{\mathsf T}/3,\quad C=P+r(I-P),\quad
+ \omega=e^{2\pi\mathrm i/3},\quad
+ \mathsf A_{ij}=r\omega^{i+j}/6,\quad
+ \mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2,\quad
+ u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j,\\
+ q_{\delta,\sigma,ij}(\zeta)=C_{ij}+\kappa\mathsf B_{ij}
+       +\lambda(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}),\quad
+ \lambda=1+\delta,\quad\kappa=\sigma(1-\delta),\quad\delta\in\{0,1\}.
+\end{gathered}
+$$
+An edge $(i,j)$ means $j\to i$. The two null circles have weights $w_+=w_-=1/2$, and the merged alternative circle has weight $w_1=1$. For every original ordered endpoint $z=(i,j)$ and all 64 masks $\epsilon\in\mathcal E_z(T)$ of §95, retain the actual multiplicities $N_z(n)$ and put
+$$
+\begin{gathered}
+ n=2m+\epsilon,\quad d=(T-|\epsilon|)/2,\quad\alpha_\epsilon=(a/3)^{|\epsilon|},\\
+ f_{\ell,\nu}(\theta)[n]=3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\ell,e}(e^{\mathrm i\theta})^{m_e}
+       =\sum_{k=-d}^d a_{\ell,\nu,k}[n]e^{\mathrm i k\theta},\quad
+ \nu=(z,\epsilon),\quad\ell\in\{+,-,1\}.
+\end{gathered}
+$$
+Use exactly Definition 94.1 for $W_{\delta,\nu}$, $Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*$, $G_{\delta,\nu}=W_{\delta,\nu}^*W_{\delta,\nu}$ and $D_\nu=W_{0,\nu}^*W_{1,\nu}$. Its columns are $\sqrt{\alpha_\epsilon w_\ell}\,a_{\ell,\nu,k}$, with the §92 deletion and cutoffs $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. A superscript ${\rm full}$ instead retains every $|k|\le d$ before either deletion. Thus $S_\delta=\bigoplus_\nu W^{\rm full}_{\delta,\nu}(W^{\rm full}_{\delta,\nu})^*$ is the coefficient substate of §91. All orientation interactions remain in the same physical sector.
+
+**Theorem 96.1 (Joint injectivity in every original central sector).** For $T\ge32$, every original endpoint and all its 64 masks have injective joint central synthesis $[W_{0,\nu}\ W_{1,\nu}]$. Its Gram is positive definite with rank $2(2n_0+1)+(2n_1+1)$, and $\operatorname{ran}Q_{0,\nu}\cap\operatorname{ran}Q_{1,\nu}=\{0\}$.
+
+**Proof.** Put $L=1+2r$ and define the Eulerian cubic polynomials
+$$
+ F(q)=q_{10}q_{21}q_{02}-q_{01}q_{12}q_{20},\qquad
+ \Delta=\frac{r(1-r)^2}{3\sqrt3}.
+$$
+The original chart gives $\operatorname{tr}q=L$, $\det q_{0,\sigma}=r^2$, $\det q_1=0$, $F(q_{0,\sigma})=\sigma\Delta$ and $F(q_1)=0$. Indeed the restriction to $\mathbf1^\perp$ has characteristic polynomial $(t-r)^2-r^2\delta$, and expansion of the two triangle products gives the circulation identity. Consequently the homogeneous cubics
+$$
+ R_\pm=\tfrac12\left(\frac{\det q}{r^2}\pm\frac{F(q)}\Delta\right),\qquad
+ R_1=\left(\frac{\operatorname{tr}q}{L}\right)^3-\frac{\det q}{r^2}
+$$
+evaluate as the three coordinate indicators on the components $+,-,1$. Every monomial here has zero directed divergence.
+
+For completeness, let $\beta=e_i-e_j$ and $b=(\beta-\operatorname{div}\epsilon)/2$. The mask constraints give integral $b_v\in\{-1,0,1\}$ with sum zero. Correct $b$ with at most one edge from its negative vertex to its positive vertex, then add the four edges of the bidirectional star centered at zero. This constructs the §95 baseline $m^{\rm b}$ with $4\le|m^{\rm b}|\le5$. The counts $\epsilon+2m^{\rm b}$ have the required divergence and connected support. Adding doubled Eulerian monomials preserves a legal Euler trail, its endpoints and its mask.
+
+Set $D_0=d-|m^{\rm b}|$ and $F_\ell=\prod_e q_{\ell,e}^{m^{\rm b}_e}>0$ on the real circle. The diagonal identities (95.5) show that homogeneous loop polynomials of degree $s$ realize every Laurent polynomial of degree at most $s$, separately on each component. Multiplication by $R_\ell$ therefore produces a row combination equal to $F_\ell P_\ell$ on that component and zero on the others, for arbitrary $\deg P_\ell\le D_0-3$. Every term has the same original degree $d$. Removing the common positive multiplicity factor is legitimate for this row-span argument.
+
+The §95 bound gives $D_0\ge(T-19)/2\ge n_1+3$ for $T\ge32$, and all central indices survive the §92 deletion. If the joint synthesis annihilates $x$, put $X_\ell(\theta)=\sum_k x_{\ell,k}e^{-\mathrm i k\theta}$. Divide its row equations by the common factor $\sqrt{\alpha_\epsilon/3}\sqrt{N_z(n)}$, and pair them with an isolated row combination having $P_\ell=\sqrt{w_\ell}\,\overline{X_\ell}$. This gives
+$$
+ w_\ell\int_0^{2\pi}F_\ell(\theta)|X_\ell(\theta)|^2\frac{d\theta}{2\pi}=0.
+$$
+Strict positivity gives $X_\ell=0$ on each component. This proves joint injectivity, including both null orientations. $\square$
+
+**Theorem 96.2 (Exact full ranks in one closed all-ones sector).** Fix only the actual sector $z=(0,0)$, $\epsilon=(1,\ldots,1)$ and $T=2d+9$, with $d\ge3$. Each single-component full synthesis has rank $2d+1$. The full null synthesis has rank $4d-4$, and the full joint synthesis has rank $6d-7$. The two null-orientation ranges intersect in six complex dimensions. The null-class and alternative ranges intersect in four complex dimensions. Their conjugation-invariant real dimensions are the same.
+
+In this sector the six common null columns have indices $\pm d,\pm(d-1),\pm(d-2)$. The four common class directions have indices $\pm d,\pm(d-1)$, with
+$$
+ a_{1,\pm d}=2^d a_{0,\sigma,\pm d},\qquad
+ a_{1,\pm(d-1)}=2^{d-1}a_{0,\sigma,\pm(d-1)}.
+$$
+These spans exhaust the respective intersections. Deleting just the two highest and two lowest indices in each component leaves joint rank $6d-11$ among $6d-9$ columns.
+
+**Proof.** Here $\operatorname{div}m=0$. Every nonnegative integral Eulerian $m$ of degree $d$ is legal, because $2m+\epsilon$ contains every edge and admits a closed Euler trail starting at zero. Thus all Eulerian degree-$d$ row monomials occur, with positive common row factors.
+
+Write $d_v=q_{vv}$ and introduce the invertible homogeneous loop coordinates
+$$
+ t=\frac{d_0+d_1+d_2}{1+2r},\qquad
+ x=\frac2r\sum_v\omega^vd_v,\qquad
+ y=\frac2r\sum_v\omega^{-v}d_v.
+$$
+On a physical component, $t=1$, $x=\lambda\zeta$ and $y=\lambda/\zeta$. The loop conics are $xy=t^2$ for the null and $xy=4t^2$ for the alternative. Set $c_v=d_v-rt$ and $s=r/(2\sqrt3)$. The off-diagonal pair whose remaining vertex is $v$ has entries $c_v\pm\kappa st$, so its two-cycle product is $c_v^2-s^2\kappa^2t^2$. Across the union,
+$$
+ \kappa^2t^2=\frac{4t^2-xy}{3}.
+$$
+The average triangle product is $c_0c_1c_2+s^2\kappa^2t^2(c_0+c_1+c_2)$. Their difference $\chi$ evaluates as $\Delta t^3,-\Delta t^3,0$ on $+,-,1$ and satisfies
+$$
+ (xy-t^2)\chi=0,\qquad
+ \chi^2=\frac{\Delta^2}{3}t^4(4t^2-xy).
+$$
+Every Eulerian multigraph decomposes into loops, two-cycles and directed triangles. These formulas reduce every row polynomial to a homogeneous degree-$d$ loop polynomial plus $\chi$ times a degree-$(d-3)$ loop polynomial. Conversely both types are linear combinations of actual degree-$d$ Eulerian monomials. The relation for $\chi^2$ reduces all higher powers, so this describes the entire row space.
+
+A homogeneous loop polynomial vanishes on both conics exactly when it is divisible by $(xy-t^2)(xy-4t^2)$. Each physical circle is Zariski dense in its conic, as substitution gives a Laurent polynomial vanishing on the unit circle. The two irreducible conic equations are coprime, so intersection of their principal ideals is their product. The even space therefore has dimension
+$$
+ \binom{d+2}{2}-\binom{d-2}{2}=4d-2,
+$$
+with the second term zero at $d=3$. The odd space evaluates only on the null conic and has dimension $2(d-3)+1=2d-5$. It changes sign between the null components, whereas the even space agrees there, so the two spaces are independent. This proves joint rank $6d-7$. Restriction to the null gives $(2d+1)+(2d-5)=4d-4$, and restriction to one component gives $2d+1$. Positive row factors and the original positive column weights preserve these ranks.
+
+To identify the intersections, put $\beta_e=\mathsf B_e/\mathsf A_e$ and $\eta_e=C_e/\mathsf A_e$. The exact identities
+$$
+ \beta_{ij}=\mathrm i(\omega^i-\omega^j),\qquad
+ \eta_{ij}\beta_{ij}=\mathrm i\frac{2(1-r)}r(\omega^{-j}-\omega^{-i})
+$$
+give $\sum_e m_e\beta_e=\sum_e m_e\eta_e\beta_e=0$ for Eulerian $m$. Expansion at $\zeta=\infty$ gives leading columns $\lambda^dH$ and $\lambda^{d-1}J$, independent of $\kappa$. In the third column the part odd in $\kappa$ is
+$$
+ \lambda^{d-2}H\kappa\left[
+   \left(\sum m_e\beta_e\right)\left(\sum m_e\eta_e\right)
+                         -\sum m_e\eta_e\beta_e\right]=0.
+$$
+Thus the first three columns agree between null orientations. Conjugation gives the last three. A single-component matrix has independent columns, so these six directions are independent. The rank identity gives intersection dimension $2(2d+1)-(4d-4)=6$, proving exhaustion. The first two columns and their conjugates obey the displayed alternative scaling and are independent. The class-intersection dimension is $(4d-4)+(2d+1)-(6d-7)=4$, proving exhaustion there too.
+
+The kernel basis below shows that the §92 deletion leaves precisely the relations at $\pm(d-2)$ between null orientations, giving rank $6d-11$. The two remaining relations concern the specified full sector. Theorem 96.1 gives injectivity for the actual central cutoff. $\square$
+
+**Theorem 96.3 (The original mixed pole and its physical mass).** In the full sector of Theorem 96.2, let $e_{+,k},e_{-,k},e_{1,k}$ be the original weighted column coordinates and put $s_k=(e_{+,k}+e_{-,k})/\sqrt2$, $n_k=(e_{+,k}-e_{-,k})/\sqrt2$. An orthonormal basis of the full joint kernel consists of
+$$
+\begin{gathered}
+ n_k,\quad k=\pm d,\pm(d-1),\pm(d-2),\\
+ h_k=\frac{2^j s_k-e_{1,k}}{\sqrt{1+4^j}},\quad
+ (k,j)\in\{(d,d),(-d,d),(d-1,d-1),(-d+1,d-1)\}.
+\end{gathered}
+$$
+If $P_{\ker}$ is its orthogonal projector and $P_0,P_1$ are the original class-coordinate projections, then
+$$
+ \eta_d:=\|P_0P_{\ker}P_1\|_{\rm F}^2
+ =\frac{2\cdot4^d}{(1+4^d)^2}+\frac{2\cdot4^{d-1}}{(1+4^{d-1})^2}
+ \le10\cdot4^{-d}.
+$$
+For $H^{\rm full}(t)=[(G^{\rm full}+tI)^{-1}]_{01}$, one has $\lim_{t\downarrow0}t^2\|H^{\rm full}(t)\|_{\rm F}^2=\eta_d$. Its isolated kernel term has integral and infinite dyadic weight exactly $\eta_d$ on $0<t<1$. Moreover every common positive suboperator $0\preceq L_0\preceq S_{0,\nu},S_{1,\nu}$ has $\operatorname{Tr}L_0\le\tau_{92}$, with $\tau_{92}$ exactly as in §94.
+
+**Proof.** The orientation weights give $W^{\rm full}s_k=\sqrt{\alpha_\epsilon}\,a_{0,k}$ and $W^{\rm full}e_{1,k}=2^j\sqrt{\alpha_\epsilon}\,a_{0,k}$ at the four indicated indices. This proves the mixed relations. The six $n_k$ are pure null relations. These ten coordinate vectors are orthonormal and exhaust the kernel because the full joint matrix has $6d+3$ columns and rank $6d-7$.
+
+Only the four $h_k$ contribute to the cross block of $P_{\ker}$. Each contributes $4^j/(1+4^j)^2$, giving the exact formula and its bound. Spectral decomposition yields
+$$
+ H^{\rm full}(t)=U/t+H_+(t),\qquad U=P_0P_{\ker}P_1,
+$$
+where $H_+(t)$ stays bounded as $t\downarrow0$ for each fixed $d$. Hence the limit follows, and
+$$
+ \int_0^1t^2\|U/t\|_{\rm F}^2dt
+ =\sum_{j\ge1}2^{-3j}\|2^jU\|_{\rm F}^2=\eta_d.
+$$
+The inequality $\|U/t+H_+(t)\|_{\rm F}^2\le2\|U/t\|_{\rm F}^2+2\|H_+(t)\|_{\rm F}^2$ separates this term in an upper bound. The full squared cross resolvent also contains the cross term. Since $T=2d+9$, $\eta_d=e^{-(\log2)T+O(1)}$, and $E\le158/3110321<\log2$.
+
+The range of $L_0$ lies in the four-dimensional class intersection $J$. The alternative full synthesis $W_1^{\rm full}$ is injective, and its four extreme columns span $J$. Pulling $L_0\preceq W_1^{\rm full}(W_1^{\rm full})^*$ back through this injective map gives $L_0=W_1^{\rm full}B(W_1^{\rm full})^*$ with $0\preceq B\preceq I$ and range in the extreme-coordinate projection $P_{\rm ext}$. Thus $B\preceq P_{\rm ext}$ and
+$$
+ \operatorname{Tr}L_0\le\alpha_\epsilon\sum_{k=\pm d,\pm(d-1)}\|a_{1,k}\|^2\le\tau_{92}.
+$$
+The final inequality is the original global positive column-trace bound of §92. It preserves the physical weights. $\square$
+
+**Theorem 96.4 (Trace truncation below and above the physical ridge).** In every original central sector, diagonalize the positive spectra of $G_0,G_1$ as $(\lambda_a,u_a)$ and $(\mu_b,v_b)$. Set $p_a=W_0u_a/\sqrt{\lambda_a}$, $q_b=W_1v_b/\sqrt{\mu_b}$ and $\mathcal C_{ab}=\langle p_a,q_b\rangle$. Then $\mathcal C$ is a contraction and, for every common $p\ge0$,
+$$
+ u_a^*Dv_b=\sqrt{\lambda_a\mu_b}\,\mathcal C_{ab},\qquad
+ K_p(Q_0,Q_1)=\sum_{\nu,a,b}\frac{\lambda_a\mu_b}{\lambda_a+\mu_b+p}|\mathcal C_{ab}|^2.
+$$
+For $\xi>0$, let $Q_\delta^>$ retain only physical eigenvalues strictly above $\xi$, and let $Q_\delta^\le=Q_\delta-Q_\delta^>$. Then
+$$
+ 0\le K_p(Q_0,Q_1)-K_p(Q_0^>,Q_1^>)
+ \le\operatorname{Tr}Q_0^\le+\operatorname{Tr}Q_1^\le.
+$$
+Thus deleting all modes at most $C_*e^{-\gamma T}$ costs $O(T)e^{-\gamma T}$ uniformly in $p\ge0$, where $C_*=(200/199)^9$ and $\gamma=917/17910000>E$. Deleting all modes at most $p_*=e^{-ET}$ costs $O(T)e^{-ET}$.
+
+**Proof.** The physical singular vectors are orthonormal within each class, so their overlap matrix is a contraction. Their displayed source identity gives the spectral formula. Terms with $\lambda_a\le\xi$ sum to at most $\sum_{\lambda_a\le\xi}\lambda_a$, because $\lambda_a\mu_b/(\lambda_a+\mu_b+p)\le\lambda_a$ and $\sum_b|\mathcal C_{ab}|^2\le1$. Apply the symmetric estimate to $\mu_b\le\xi$. Removing both sets gives exactly the asserted commuting spectral deletion. There are $O(T)$ central modes over the fixed nine endpoints and 64 masks, proving the two trace estimates.
+
+The remaining modes retain the full joint feedback. With $A_t=G_0+tI$, $B_t=G_1+tI$ and $\mathcal C_t=A_t^{-1/2}DB_t^{-1/2}$, Schur inversion gives
+$$
+ H(t)=-A_t^{-1/2}\mathcal C_t(I-\mathcal C_t^*\mathcal C_t)^{-1}B_t^{-1/2}.
+$$
+Theorem 96.1 gives $\|\mathcal C_0\|<1$ in each finite central sector. A uniform gap remains open. The trace estimate is for $K_p$ under commuting spectral deletion. Corollary 94.5 transfers the rate target, including its permitted ridge-scale errors. $\square$
+
+**Theorem 96.5 (Exact bare overlap rate and the joint-energy bracket).** For the one-block sequence $T\to\infty$, sum over every original endpoint and mask and set
+$$
+ Z_T=\sum_\nu\|D_\nu\|_{\rm F}^2=\operatorname{Tr}(Q_0Q_1),\qquad
+ \mathcal R_T=\sum_\nu\operatorname{Tr}(\Pi_{0,\nu}\Pi_{1,\nu}),
+$$
+where $\Pi_{\delta,\nu}$ projects onto $\operatorname{ran}Q_{\delta,\nu}$. Then
+$$
+ Z_T=e^{-ET+o(T)},\qquad
+ \frac{Z_T}{2}\le K(Q_0,Q_1)\le\frac12\sqrt{Z_T\mathcal R_T},\qquad
+ \mathcal R_T=O(T).
+$$
+Use the actual §94 choice $\bar d_T=192\cdot9(T+1)$ and $M_T=\max\{1,\lceil(ET+\log\bar d_T)/\log2\rceil\}$. Its joint resolvent satisfies
+$$
+ \frac{2}{625}Z_T\le\Xi_T(M_T)\le64K(Q_0,Q_1).
+$$
+Consequently, for either $\mathcal E_T=K(Q_0,Q_1)$ or $\mathcal E_T=\Xi_T(M_T)$,
+$$
+ \frac E2\le\liminf_{T\to\infty}\frac{-\log\mathcal E_T}{T}
+ \le\limsup_{T\to\infty}\frac{-\log\mathcal E_T}{T}\le E.
+$$
+
+**Proof.** Let $A_H,C_H$ be the original unpinched Haar substates. For fixed physical frames $M,N$, their one-block overlap trace is $3^{-2}\|G(M,N)^T\|_{\rm F}^2$, with $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$. Uniform positivity and compactness give upper and lower constant multiples of $\rho(G(M,N))^{2T}$. The continuous function $-2\log\rho(G(M,N))$ has minimum $E$, and every neighborhood of a minimizing physical pair has positive product Haar mass. The elementary Laplace upper and lower bounds therefore give $\operatorname{Tr}(A_HC_H)=e^{-ET+o(T)}$. No uniqueness or Hessian assumption enters.
+
+For fixed frames and endpoints, the 64 nonnegative parity overlap contributions $c_\epsilon$ sum to the original overlap. Hence $\sum c_\epsilon^2\ge(\sum c_\epsilon)^2/64$. Haar integration and the unchanged full-degree sandwich give
+$$
+ \operatorname{Tr}(S_0S_1)\ge R^{-18}\operatorname{Tr}(A_H^\Pi C_H^\Pi)
+ \ge\frac{\operatorname{Tr}(A_HC_H)}{64R^{18}}.
+$$
+The total positive trace deletion from $S_0,S_1$ to $Q_0,Q_1$ is at most $\tau_{92}+2\tau_*$, where
+$$
+ \tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T},\qquad
+ \tau_*=2(200/199)^9e^{-\gamma T}.
+$$
+Since $\|S_\delta\|\le\operatorname{Tr}S_\delta\le1$, this also bounds the change in the trace product. Both deletion exponents exceed $E$, so $Z_T\ge e^{-ET+o(T)}$. Theorem 94.4 gives the matching upper bound $Z_T\le R^2e^{-ET}$.
+
+Each physical eigenvalue is at most one, so the spectral denominator gives $K\ge Z_T/2$. The inequality $\lambda\mu/(\lambda+\mu)\le\sqrt{\lambda\mu}/2$, followed by Cauchy–Schwarz over physical eigenpairs, gives $K\le\sqrt{Z_T\mathcal R_T}/2$. Also $\mathcal R_T\le\sum_\nu\min(\operatorname{rank}Q_{0,\nu},\operatorname{rank}Q_{1,\nu})=O(T)$.
+
+For the joint lower bound retain the first dyadic scale $t=1/2$. With $S_t=B_t-D^*A_t^{-1}D$, Schur inversion gives $H=-A_t^{-1}DS_t^{-1}$ and hence $D=-A_tHS_t$. Every sector joint Gram has norm at most two, and $0\prec S_t\preceq B_t$. Therefore $\|D\|_{\rm F}\le(2+t)^2\|H\|_{\rm F}$. Multiplying its squared consequence by $t^3=1/8$ and summing gives $\Xi_T(M_T)\ge2Z_T/625$. The upper bound $\Xi_T\le64K$ is Theorem 94.4. Taking logarithms proves the bracket. $\square$
+
+The independently rerun standard-library `mps/replay.py` has SHA-256 `63d18da12f75266cbf1f0ebd9768d8ed94cd37a01cc0315472825dcffa419968`. It passed 33 characteristic-zero identity checks in $\mathbb Q(\mathrm i,\sqrt3)$ for the determinant, circulation, selectors, loop coordinates and cycle generators. It also enumerated legal Eulerian count rows and certified modular lower ranks over the checked prime $10009$. The all-ones fixtures at $d=3,4,5,6,12$ agree with the analytic ranks, leading-column relations and deletion ranks above. Other masks, including an open endpoint, provide modular lower certificates only. The analytic arguments establish the stated all-degree results and the all-mask central theorem.
+
+The upper endpoint of the joint-energy bracket remains open as a limit. The unresolved §94 estimate requires weighted coupling control above the physical ridge and quantitative control of the remaining positive joint spectrum.
+
+## 追加锚（本行以下为增补区）
