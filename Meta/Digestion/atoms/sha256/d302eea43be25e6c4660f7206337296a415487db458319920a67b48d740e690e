@@ -1,0 +1,4 @@
+## 1091. Sharp separation between classical records and weighted phase programs
+
+Use the actual controlled-phase experiment of Theorem 1089.1 with $n$ distinct phases $z_j$ of fixed positive weights $w_j$, source $A=I/2$ and faithful reference $B_\lambda=(I+(1-2\lambda)X)/2$, $0<\lambda<1/4$. The phases may vary with $\lambda$. Write $d=\min_{i\ne j}|z_i-z_j|$ and assume $\log(1/\min\{d,1\})=o(\log(1/\lambda))$ as $\lambda\downarrow0$. Both the original and compressed losses use their actual source–reference relative entropies and the same retained marginals. One family with coalescing phases is $z_j=e^{ij\theta/n}$ and $\lambda=e^{-1/\theta^2}$.
+
