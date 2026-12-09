@@ -4548,3 +4548,138 @@ For large values of the right-hand norm this follows from the uniform relative u
 On these good labels $\|F_i-I\|_2\le C\|U_i-I\|_2$. Group the normalized tail where $(\|S_i-P\|_2^2+\|F_i-I\|_2^2)^{1/2}>R\sqrt\Delta$ into one cell. Its error is $O_\omega(\sqrt\Delta/R)$ by (1021.3). Use a radius-$\epsilon$ net on the radius-$R$ ball of the remaining normalized pairs $(S_i-P,F_i-I)/\sqrt\Delta$. This gives error $O(\epsilon\sqrt\Delta)$ and a fixed cell count. Taking $R$ large, $\epsilon$ small, and $\Delta_0$ small proves (1020.7) with constants independent of the retained spectra. The decoder and score assertions of Theorem 1020.2 apply to the actual grouped pair. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1022. Uniform ordinary Petz compression for diagonal reference flags
+
+Let the physical joint states have common classical environment flags on a retained qubit. On flag $i$ write the source and reference blocks as
+$$
+ X_i=\begin{pmatrix}pR_i&z_i\\\bar z_i&wS_i\end{pmatrix},
+ \qquad \Sigma_i=\operatorname{diag}(q_0A_i,q_1B_i),
+ \qquad P=\sum_i X_i=\begin{pmatrix}p&z\\\bar z&w\end{pmatrix}.
+$$
+Here $p+w=q_0+q_1=1$, $q_0,q_1>0$, and $A$ and $B$ are probability laws. For positive populations $R,S$ are the conditional source flag laws. A zero population has a zero source row and column. The joint densities are $\rho=\bigoplus_iX_i$ and $\sigma=\bigoplus_i\Sigma_i$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. The ordinary Petz block is $Y_i=\operatorname{diag}(\sqrt{A_i},\sqrt{B_i})P\operatorname{diag}(\sqrt{A_i},\sqrt{B_i})$. Use natural logarithms, full trace norms, and true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ with $Q=\operatorname{diag}(q_0,q_1)$.
+
+**Theorem 1022.1 (Grouping without population or spectral bounds).** For every $D_*,a>0$ there is a finite $k=k(D_*,a)$ such that every pair above with $0\le\Delta\le D_*$ admits a deterministic environmental grouping $M$ into at most $k$ output flags with
+$$
+ \|\rho-D_M(M\rho)\|_1\le a\sqrt\Delta,\qquad
+ 0\le\Delta_M\le\Delta,\qquad D_M(Y_M)=Y .
+\tag{1022.1}
+$$
+Here $Y_M$ is the actual ordinary return for the grouped reference and $D_M$ is its completed ordinary reference decoder. Both retained marginals are preserved. Every refinement of the constructed partition still satisfies (1022.1). The bound holds at arbitrary conditional support changes, simultaneous retained spectral collapse and arbitrary retained commutator. In this class a strict score above $6+\eta$ transfers to a bounded-output score above $6+\eta/2$ for every $\eta>0$.
+
+*Proof.* For zero loss the one-cell map works by equality in supported data processing and the exact decoder identity. Assume $\Delta>0$ and choose the retained index order so that $p\le w$. When both are positive, the exact decomposition in (227.2) gives
+$$
+ \Delta=pD(R\Vert A)+wD(S\Vert B)+\Delta_{\mathrm{coh}},
+ \qquad \Delta_{\mathrm{coh}}\ge0.
+\tag{1022.2}
+$$
+The terms of zero population can be omitted. The support and scalar recovery identities can be checked directly. In a cell $b$, the decoder sends its source block $X_b=\sum_{i\in b}X_i$ into blocks $V_{i,b}X_bV_{i,b}$ with
+$$
+ V_{i,b}=\operatorname{diag}\bigl(\sqrt{A_i/A(b)},\sqrt{B_i/B(b)}\bigr),
+ \qquad A(b)=\sum_{i\in b}A_i,\quad B(b)=\sum_{i\in b}B_i.
+\tag{1022.3}
+$$
+Zero mean coordinates contribute zero branches. The sum of the squared branches is the projection onto the grouped reference support. The decoder can reset on the complement and regarded as a direct-sum channel is trace-norm contractive on supported Hermitian inputs. The grouped benchmark has $P$ between the two roots of $\operatorname{diag}(A(b),B(b))$, so (1022.3) gives $D_M(Y_M)=Y$. Every grouping preserves the two original retained marginals and gives $0\le\Delta_M\le\Delta$.
+
+First fix $\theta>0$ and suppose $p\le\theta\Delta$. The rare diagonal contributions to the source reconstruction error sum to at most $2p$. By positivity the sum of off-diagonal norms of each of the original and decoded sources is at most $2\sqrt{pw}$. This follows from Cauchy–Schwarz on the two block populations. Formula (1022.3) preserves their total populations. It suffices to group the common row with classical conditional laws $S,B$, for which $D(S\Vert B)\le2\Delta$. Put $\ell_i=S_i/B_i$ where $B_i>0$. Group $\ell_i>J$ in one cell, with $J>\mathrm e$. Its contribution to $\sum_iB_i|\ell_i-\bar\ell_{b(i)}|$ is at most $4\Delta/(\log J-1)$ since $h(\ell)=\ell\log\ell-\ell+1\ge(\log J-1)\ell$ on that set. On $\ell_i\le J$, $h(\ell_i)\ge(\ell_i-1)^2/(2J)$. The labels with $|\ell_i-1|>R_0\sqrt{\Delta}$ within this part can be grouped into one cell with error at most $8J\sqrt\Delta/R_0$ by the squared deviation bound. On the remaining interval a scalar net on $(\ell_i-1)/\sqrt\Delta$ of radius $\epsilon$ gives error at most $2\epsilon\sqrt\Delta$. Values at zero $B_i$ carry zero $S_i$ and may be assigned to any cell. Taking $J,R_0$ large and $\epsilon$ small gives any desired common-row coefficient uniformly for $\Delta\le D_*$. The rare row and off-diagonal terms are at most $6\sqrt\theta\sqrt\Delta$. Choose $\theta$ sufficiently small for (1022.1). This includes $p=0$.
+
+Now suppose $p>\theta\Delta$. Both conditional divergences in (1022.2) are at most $1/\theta$. Thus for any flag set $U$ with $A(U)\le t<1$,
+$$
+ R(U)\le\omega_\theta(t):=\min\{1,(\theta^{-1}+\log2)/\log(1/t)\},
+\tag{1022.4}
+$$
+and the analogous estimate holds for $S(U)$ when $B(U)\le t$. This is binary data processing followed by the binary entropy bound.
+
+We prove an off-diagonal estimate independent of $p/w$. Put $m_i=R_i+S_i$ and $c_i=z_i-z\sqrt{R_iS_i}$. Empty positions have zero source coherence. By (227.5)–(227.6) and the difference between a weighted arithmetic mean and a geometric mean,
+$$
+ \sum_{m_i>0}\frac{|c_i|^2+|z|^2(R_i-S_i)^2}{m_i}
+ \le C\Delta
+\tag{1022.5}
+$$
+with an absolute $C$. For example $|\mu R_i+(1-\mu)S_i-\sqrt{R_iS_i}|\le |R_i-S_i|$ for every $\mu\in[0,1]$. The same physical resolvent calculation (227.3)–(227.4), keeping the actual denominator and putting $u=(p/w)x$, gives
+$$
+ 4w\Delta_{\mathrm{coh}}\ge
+ \sum_i\int_0^{w/p}
+ \frac{|z_i-z(R_i+xS_i)/(1+x)|^2}{R_i+xS_i}\,dx .
+\tag{1022.6}
+$$
+The prefactor in (227.4) is at least $(1+u)^{-1}\ge1/2$ on this interval.
+
+Fix $0<\nu<1/16$. For $R_i\le\nu m_i$, integrate over $0<x<1$. The squared variation from $zR_i$ costs at most $C |z|^2(R_i-S_i)^2/m_i$ by $R_i+xS_i\ge xm_i$. The integral of the inverse denominator is at least $m_i^{-1}\log(1+1/\nu)$. These facts and (1022.5) give
+$$
+ \sum_{R_i\le\nu m_i,\ m_i>0}\frac{|z_i-zR_i|^2}{m_i}
+ \le \frac{C\Delta}{\log(1/\nu)} .
+$$
+For $S_i\le\nu m_i$ and $p/w\ge\sqrt\nu$, interchange the retained indices in (1022.6) and integrate over $0<x<\sqrt\nu$. The costs are bounded in the same way and the inverse denominator integral is at least $m_i^{-1}\log(1+1/\sqrt\nu)$. For $S_i\le\nu m_i$ and $p/w<\sqrt\nu$, use (1022.6) over $1<x<1/\sqrt\nu$. The squared variation from $zS_i$ has integral at most $C|z|^2(R_i-S_i)^2/m_i$ since $R_i+xS_i\ge m_i$. The inverse denominator integral is at least $(1/\sqrt\nu-1)/[(1+\sqrt\nu)m_i]$. In each case the endpoint reference $zR_i$ or $zS_i$ differs from $z\sqrt{R_iS_i}$ in total weighted squared norm by at most $C\nu\Delta$. For example
+$$
+ \sum_{R_i\le\nu m_i}\frac{|z|^2|R_i-\sqrt{R_iS_i}|^2}{m_i}
+ \le \nu |z|^2\|\sqrt R-\sqrt S\|_2^2\le C\nu\Delta .
+$$
+Consequently
+$$
+ \sum_{\min(R_i,S_i)\le\nu m_i,\ m_i>0}\frac{|c_i|^2}{m_i}
+ \le C\Delta/\log(1/\nu).
+\tag{1022.7}
+$$
+
+If $A(U)\le t$, split $U$ according as $R_i/m_i\le\nu$ or $R_i/m_i>\nu$. The first part contributes $O(\sqrt{\Delta/\log(1/\nu)})$ to $\sum_U|c_i|$ by (1022.7) and $\sum_i m_i=2$. The second part contributes $O(\sqrt{\omega_\theta(t)/\nu}\sqrt\Delta)$ by (1022.4) and (1022.5). The same bounds apply to $B(U)\le t$ by using the other endpoint. Taking $\nu=\sqrt{\omega_\theta(t)}$ for small $t$ makes both coefficients vanish.
+
+It remains to compare $z\sqrt{R_iS_i}$ to the reference geometric mean. Follow the split of §231 into $B_i\le4A_i$ and $B_i>4A_i$ on a set with $A(U)\le t$. On the first part $S$ has mass at most $\omega_\theta(4t)$ by (1022.4). Expand the difference as $(\sqrt R-\sqrt A)\sqrt S+\sqrt A(\sqrt S-\sqrt B)$ and use Cauchy–Schwarz and the classical Hellinger budgets in (1022.2). Since $|z|^2\le pw\le p,w$, this part costs $O(\sqrt{\omega_\theta(4t)}+\sqrt t)\sqrt\Delta$. On the second part, the reference affinity inequality (227.1) gives $|z|^2\sum_U B_i\le C\Delta$ on the restricted set because $(\sqrt B_i-\sqrt A_i)^2\ge B_i/4$. Also $|z|^2\sum_U S_i\le C'\Delta$ there, by the classical Hellinger bound for $S,B$. Now bound the two products $\sqrt{R_iS_i}$ and $\sqrt{A_iB_i}$ separately using the small masses of $R$ and $A$. Their sum times $|z|$ is $O(\sqrt{\omega_\theta(t)}+\sqrt t)\sqrt\Delta$. The argument interchanges the laws on a $B$-rare set. The corresponding diagonal residual bound is
+$$
+ p\sum_U|R_i-A_i|\le\sqrt{2(R(U)+A(U))}\sqrt\Delta
+$$
+by factorization and the same Hellinger bound, with an analogous statement for the other diagonal. Thus the sum of the actual residual entries incident on either specified rare reference conditional set is $o_{t\downarrow0}(1)\sqrt\Delta$, with constants depending on $\theta$ alone.
+
+For the grouping choose $\mu_i=(R_i+S_i+A_i+B_i)/4$ and omit zero weights. Put $F_i=(X_i-Y_i)/\mu_i$, $U_i=A_i/\mu_i$, and $V_i=B_i/\mu_i$. In particular $U_i,V_i\in[0,4]$. Equations (1022.2) and (1022.5) give
+$$
+ \sum_i\mu_i\|F_i\|_2^2\le C\Delta.
+\tag{1022.8}
+$$
+For the diagonal terms use $(R_i-A_i)^2\le2(R_i+A_i)(\sqrt R_i-\sqrt A_i)^2$. For the off-diagonal term use (1022.5) and expand the difference between the two geometric means as above. Each squared product divided by $\mu_i$ is bounded by four times its squared Hellinger difference, because $S_i,A_i\le4\mu_i$. This proves (1022.8), including supported zeros. The constant has no dependence on the total number of labels.
+
+Partition normalized reference coordinates by their low masks $U_i<\tau$, $V_i<\tau$, and in each high coordinate by intervals of length $\epsilon\tau$. The low sets have actual conditional masses at most $\tau$, so the preceding rare estimate controls
+$$
+ \sum_i\mu_i\|F_i-H_{b(i)}F_i H_{b(i)}\|_1
+ \le o_{\tau\downarrow0}(1)\sqrt\Delta,
+\tag{1022.9}
+$$
+where $H_b$ keeps just the high coordinates of the cell. Refine by a finite signed-residual partition. In the ball $\|F_i/\sqrt\Delta\|_2\le L$ use a net of radius $\epsilon$. On its complement use one representative zero, costing at most $C\sqrt\Delta/L$ by (1022.8). Inserting the representatives and then the actual $\mu$-weighted means $\bar F_b$ bounds the within-cell residual variation by $O(\epsilon+1/L)\sqrt\Delta$. The count is finite in the four-dimensional real Hermitian space, and refinement preserves (1022.9). The high reference ratios to the actual means lie in $[1-\epsilon,1+\epsilon]$.
+
+For clarity the normalized branch matrix of the cell is $W_i=\operatorname{diag}(\sqrt{U_i/\bar U_b},\sqrt{V_i/\bar V_b})$. Formula (1022.3) is $\sqrt{\mu_i/\mu(b)}W_i$. The weighted decoder contraction and the triangle inequality give three terms in the total decoded-source error. They are the within-cell residual variation, the weighted variation $\|\bar F_b-W_i\bar F_bW_i\|_1$, and the sum of the trace norms of the drift between the actual grouped return and the grouped original return. This follows by inserting $\mu(b)\bar F_b$ and using exact reverse benchmark transport. On the high part of $\bar F_b$ the conjugation costs $O(\epsilon)\|\bar F_b\|_1$. On its low part the contraction of the whole cell bounds the weighted cost by twice its trace norm, controlled by (1022.9). Every residual is supported on the corresponding physical reference, and the diagonal high mask preserves the cell support.
+
+For the drift only the off-diagonal entry changes. In a cell use the probability weights $\lambda_i=\mu_i/\mu(b)$ and the unit vectors $u_i=\sqrt{U_i/\bar U_b}$ and $v_i=\sqrt{V_i/\bar V_b}$ in the weighted Euclidean norm. If either mean is zero the drift vanishes. Otherwise its scalar Jensen gap is
+$$
+ d_b=\tfrac12\sqrt{\bar U_b\bar V_b}\|u-v\|_\lambda^2,
+ \quad
+ \sqrt{\bar U_b\bar V_b}\|u-v\|_\lambda
+ \le2\min(\sqrt{\bar U_b},\sqrt{\bar V_b})
+       \|\sqrt U-\sqrt{V}\|_\lambda .
+$$
+The inequality follows by normalizing the two square-root vectors and using the reverse triangle inequality for their lengths. In high-high cells $\|u-v\|_\lambda=O(\epsilon)$, and in other cells the smaller mean is at most $\tau$ and $\|u-v\|_\lambda\le2$. Thus (227.1) and Cauchy–Schwarz bound the full drift $2|z|\sum_b\mu(b)d_b$ by $O(\epsilon+\sqrt{\tau})\sqrt\Delta$. Choose $\tau$ small, then $L$ large and $\epsilon$ small to obtain (1022.1). All nets and reference partitions have counts depending on the chosen accuracies alone.
+
+All estimates persist under refinement. In the common-row partition the likelihood tail and the scalar net use inherited sets and representatives. In the other partition the low masks, high diameters and assigned residual representatives are inherited, and the drift estimate sums each refined cell with its actual mean and weight.
+
+For strict-score transfer use $D_*=2/3$ and any $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. The trace norm of two densities differs by at most two, so the strict input has $\Delta<2/3$. Exact benchmark transport and contractivity give $\|M\rho-Y_M\|_1\ge\|\rho-Y\|_1-a\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. Zero compressed loss would imply a zero compressed residual by supported Petz equality. This proves strict transfer with the actual compressed loss. $\square$
+
+## 追加锚（本行以下为增补区）
+
+## 1023. A single grouping in arbitrary fixed retained dimension
+
+Consider common classical environmental flags and a retained space of dimension $d$. Let the physical reference on flag $i$ be $\operatorname{diag}(q_k A_{ki})_{k=1}^d$ in one retained basis, where each $A_k$ is a probability law and $Q=\operatorname{diag}(q_k)$ is the actual retained reference. The source blocks are arbitrary complex positive matrices supported by those references. Restrict the retained space to the support of $Q$ if necessary. Write $p_k=P_{kk}$ for the actual retained source populations.
+
+**Theorem 1023.1 (Uniform physical diagonal-reference grouping at fixed rank).** For every $d,D_*,a>0$ with $d$ a positive integer there is a finite $k=k(d,D_*,a)$ such that every such pair with $0\le\Delta\le D_*$ has one actual deterministic environmental grouping into at most $k$ flags satisfying (1022.1). The score transfer above $6+\eta$ holds in particular at retained rank three. There is no aggregate population, spectral or likelihood-ratio bound.
+
+*Proof.* For $d=1$ use the classical construction in §1022 with the single flag law in place of the common row. At zero loss use supported Petz equality and the one-cell decoder. Suppose $d\ge2$ and $\Delta>0$.
+
+For retained indices $k,l$, let $p_{kl}=p_k+p_l$. If it is positive, normalize the source and reference on that retained plane by their respective plane masses. This is a physical qubit experiment with the original flag laws $A_k,A_l$. Its true loss $\delta_{kl}$ satisfies $p_{kl}\delta_{kl}\le\Delta$. Indeed pinch the retained space into that plane and the complementary singletons. The loss removed by this pinch is the source coherence divergence less its retained counterpart, hence nonnegative by data processing. In the resulting direct-sum chain rule the classical masses cancel between the joint and retained relative entropies. Every remaining conditional loss is nonnegative. This is the physical pair reduction in (229.5). A plane of zero source mass contributes zero.
+
+For a positive tolerance $\gamma$ to be chosen, omit planes with $p_{kl}\le\gamma\sqrt\Delta$. On any omitted plane the original and decoded source each have that same trace $p_{kl}$, so their difference in trace norm is at most $2\gamma\sqrt\Delta$. The diagonal branch formula (1022.3) in dimension $d$ gives preservation of every diagonal population after decoding. On each other plane $\delta_{kl}\le\Delta/p_{kl}\le\sqrt{D_*}/\gamma$. Choose a partition by Theorem 1022.1 for that plane with coefficient $\gamma$ and this loss bound, and take the common refinement of all the plane partitions. Its cell count is bounded by a fixed product since there are at most $\binom d2$ planes. The decoder branch on either retained coordinate is the same whether it is computed in the full experiment or on the normalized plane. This follows directly from the conditional reference ratios $A_{ki}/A_k(b)$ in (1022.3). Therefore on a retained plane the actual decoded-source error for the common refinement is at most
+$$
+ \gamma\,p_{kl}\sqrt{\delta_{kl}}
+ \le \gamma\sqrt{\Delta},
+$$
+by the refinement assertion of Theorem 1022.1. Consequently every plane, including the omitted ones, has error at most $2\gamma\sqrt\Delta$.
+
+For a Hermitian residual, the sum of its absolute diagonal entries is bounded by the sum of the trace norms of its two-coordinate compressions. In each plane this follows by pinching its two diagonal entries, and every diagonal coordinate appears in at least one plane. The total of the off-diagonal trace norms is also bounded by that same sum, by testing the phase of the sole off-diagonal entry in each two-coordinate compression. These estimates apply after summation over the environmental blocks. Hence the full error is at most $4\binom d2\gamma\sqrt\Delta$, and $\gamma$ can be taken small enough. The supported diagonal decoder gives exact reverse transport of the actual benchmark in dimension $d$ and loss monotonicity follows from the physical channel. The same contractivity proof as in §1022 transfers the strict score. $\square$
+
+## 追加锚（本行以下为增补区）

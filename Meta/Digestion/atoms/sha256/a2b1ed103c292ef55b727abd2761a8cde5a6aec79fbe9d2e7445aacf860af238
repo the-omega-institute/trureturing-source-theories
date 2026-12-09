@@ -1,0 +1,10 @@
+## 1022. Uniform ordinary Petz compression for diagonal reference flags
+
+Let the physical joint states have common classical environment flags on a retained qubit. On flag $i$ write the source and reference blocks as
+$$
+ X_i=\begin{pmatrix}pR_i&z_i\\\bar z_i&wS_i\end{pmatrix},
+ \qquad \Sigma_i=\operatorname{diag}(q_0A_i,q_1B_i),
+ \qquad P=\sum_i X_i=\begin{pmatrix}p&z\\\bar z&w\end{pmatrix}.
+$$
+Here $p+w=q_0+q_1=1$, $q_0,q_1>0$, and $A$ and $B$ are probability laws. For positive populations $R,S$ are the conditional source flag laws. A zero population has a zero source row and column. The joint densities are $\rho=\bigoplus_iX_i$ and $\sigma=\bigoplus_i\Sigma_i$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. The ordinary Petz block is $Y_i=\operatorname{diag}(\sqrt{A_i},\sqrt{B_i})P\operatorname{diag}(\sqrt{A_i},\sqrt{B_i})$. Use natural logarithms, full trace norms, and true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ with $Q=\operatorname{diag}(q_0,q_1)$.
+
