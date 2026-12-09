@@ -115,3 +115,86 @@ $$
 Their exact retained marginal is $\operatorname{diag}(1,sc)/(1+s\operatorname{Tr}c)$. On a real unit vector $v$ supported in the lower band the diagonal decoder appends the equal flag weights and leaves $v$ unchanged. The overlap of each conditionally normalized ordinary vector with $v$ is the same real quadratic form for the two flags, by upper sign symmetry. The matrix of this form converges to $\operatorname{Re}(\sqrt Cc^{-1/2})$ by the root calculation of §1025. At every sufficiently small positive $s$ the form remains indefinite. Choose a real unit lower-band vector $v_s$ on its zero level set. The two flags of the faithful reference have positive conditional weight one half under the ordinary return because their lower principal blocks are equal. Both returned pure states are orthogonal to the source on their flags. The source is supported by the faithful reference and the true loss is finite. This construction also gives zero overlap in the limiting bridge by using the zero level set of the limiting form. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1030. A moving profile with zero Schur budgets and a finite decoder error
+
+**Theorem 1030.1 (A necessary finite-parameter contribution).** There is a faithful three-flag reference with actual retained marginal $Q_s=\operatorname{diag}(1,s)/(1+s)$ and a deterministic grouping into two flags, such that both Schur terms $x,y$ of §1025 vanish on every profile in the sequence. Along independent limits $s\downarrow0$ and $\varepsilon\downarrow0$ its true removed entropy $d_{s,\varepsilon}$ is positive and tends to zero. If $D_{s,\varepsilon}$ is the exact ordinary reference decoder and $F_\varepsilon$ is the compressed source, the ratio of $\|\rho_\varepsilon-D_{s,\varepsilon}(F_\varepsilon)\|_1$ to $\sqrt{d_{s,\varepsilon}}$ tends to a strictly positive finite number.
+
+*Proof.* Write $\ell$ for the low basis vector and take $a_1=a_2=1/2$, $d_1=1/4$, $d_2=3/4$. Put
+$$
+ B_i=\begin{pmatrix}a_i&\varepsilon a_i\\\varepsilon a_i&d_i\end{pmatrix},
+ \quad Q_g=B_1+B_2,\qquad
+ S_i=d_i-\varepsilon^2a_i,\quad C=S_1+S_2,\quad
+ \beta_i=S_i/C .
+$$
+The two tail reference blocks are $sB_i/[2(1+s)]$. The remaining reference is the pad $[\operatorname{diag}(1,s)-sQ_g/2]/(1+s)$. All are faithful for sufficiently small positive $s,\varepsilon$ by their determinants, and they sum to $Q_s$. The source has blocks $\beta_i|\ell\rangle\langle\ell|$ on the tail and zero on the pad. Merge the tail and retain the pad.
+
+After normalizing the tail profiles by $Q_s^{-1/2}$ on both sides, the upper, off-diagonal and lower entries are respectively $sa_i/2$, $\varepsilon\sqrt{s}\,a_i/2$ and $d_i/2$. The common ratio of the off-diagonal to the upper entry gives zero Schur variance by (1025.1). The lower Schur block on flag $i$ is $S_i/2$. The diagonal-reference decoder therefore returns the original source exactly, and $x=y=0$ including the zero-source pad.
+
+The actual ordinary decoder has conditional vectors $w_i(\varepsilon)=\sqrt{B_i}Q_g^{-1/2}\ell$, since the common tail scalar cancels. The Sylvester derivative of the square root gives
+$$
+ w_i(\varepsilon)=\sqrt{d_i}\,\ell+\varepsilon p_i h+O(\varepsilon^2),
+ \qquad
+ p_i=\frac{a_i}{\sqrt{a_i}+\sqrt{d_i}}-\frac{\sqrt{a_i}}2 ,
+$$
+where $h$ is the upper basis vector. Both $p_i$ are nonzero. The source flag weights are $d_i+O(\varepsilon^2)$. Thus the full trace reconstruction error is $2\varepsilon\sum_i\sqrt{d_i}|p_i|+O(\varepsilon^2)$.
+
+By physical data processing the actual removed entropy is the difference of the fine and coarse relative entropies. Direct evaluation gives
+$$
+ d_{s,\varepsilon}=\sum_i\beta_i(\log\beta_i-\langle\ell,\log B_i\,\ell\rangle)
+          +\langle\ell,\log Q_g\,\ell\rangle .
+$$
+It is independent of $s$ because the reference scalar cancels on the tail. Its value at zero is zero. At order $\varepsilon^2$ the changing weights contribute zero, since the log ratios at zero vanish and $\sum_i\beta_i=1$. The log resolvent identity gives coefficient $-a_i^2G_{a_i}(d_i,d_i)$ for the $i$th low reference log entry and $-1/2$ for the coarse one. Here $G_b(x,x)=\int_0^\infty[(b+t)(x+t)^2]^{-1}\,dt$. Consequently
+$$
+ \lim_{\varepsilon\downarrow0}\frac{d_{s,\varepsilon}}{\varepsilon^2}
+ =\frac14G_1(1/2,1/2)+\frac34G_1(3/2,3/2)-\frac12
+ =\log(27/16)-\frac12>0.
+$$
+For the last equality use $G_1(x,x)=(\log x-1+1/x)/(x-1)^2$. The strict inequality follows from $\log(27/16)>22/43>1/2$. Dividing the norm expansion by the square root of this loss gives the claim. All normalization cancellations are exact for finite parameters, so the two limits can be taken independently. $\square$
+
+The example measures the finite reconstruction cost of the given grouping. It rules out replacing that cost by the profile-dependent limiting Schur budgets throughout moving profiles. The full uncompressed pair has a rank-one retained source and belongs to the retained-qubit product-source regime of §980. [Fixed-profile Schur split](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md#1025-schur-complement-variance-and-the-entropy-removed-by-flag-grouping)
+
+## 追加锚（本行以下为增补区）
+
+## 1031. Entangled orthogonality with vanishing local entropy costs
+
+The construction in this section was supplied by the independent Codex CLI reviewer of §1029. It gives the collective endpoint with an arbitrary entangled coarse source. The lower band has two dimensions at each site.
+
+**Theorem 1031.1 (Bounded total loss and vanishing recovery fidelity).** There are product references and product flag groupings, with faithful finite local references, for which the maximum local removed entropy tends to zero, the true total removed entropy tends to $3\pi$, and the exact ordinary decode of the coarse source has root fidelity tending to zero with the original fine source. The full trace distance tends to two.
+
+*Proof.* On the two-dimensional lower band set
+$$
+M=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+A_0=\begin{pmatrix}1&1\\0&2\end{pmatrix},\qquad
+N_\varepsilon=(I-\varepsilon A_0)M.
+$$
+For $0<\varepsilon<1/2$, $N_\varepsilon$ is real symmetric with determinant $(1-\varepsilon)(1-2\varepsilon)$ and trace $3-5\varepsilon$. It is positive definite. The matrix $T_\varepsilon=I-\varepsilon A_0$ is a strict contraction. Indeed $A_0+A_0^*-\tfrac12 A_0^*A_0=\left(\begin{smallmatrix}3/2&1/2\\1/2&3/2\end{smallmatrix}\right)>0$. Thus $c=M^2$, $C=N_\varepsilon^2$ satisfy $0<C<c$ and $\sqrt Cc^{-1/2}=T_\varepsilon$.
+
+Take a two-dimensional upper band and the two faithful signed reference flags
+$$
+ B_\pm(s)=\frac1{2(2+s\operatorname{Tr}c)}
+ \begin{pmatrix}I_2&\pm\sqrt{s}\sqrt{c-C}\\
+ \pm\sqrt{s}\sqrt{c-C}&sc\end{pmatrix}.
+$$
+Their Schur complements are $sC$ before normalization, and their actual retained marginal is $\operatorname{diag}(I_2,sc)/(2+s\operatorname{Tr}c)$. Erase the sign flag at each site. In the lower band the diagonal-reference decoder appends the uniform flag and preserves the input. The limiting ordinary decoder has the same flag weights and conditional isometries whose overlap with the diagonal decoder is $T_\varepsilon$ for either sign.
+
+For $n\ge2$ sites use
+$$
+v_\pm=(1,\pm i)/\sqrt2,\qquad
+\psi_n=(v_+^{\otimes n}+v_-^{\otimes n})/\sqrt2 .
+$$
+The fine source is the pure retained state $|\psi_n\rangle\langle\psi_n|$ with independent uniform environmental flags. The diagonal decoder exactly returns it. Every one-site marginal of the retained source is $I_2/2$ on the lower band. Thus the diagonal loss in §1029 is zero and each site contributes
+$$
+ y=-\log[(1-\varepsilon)(1-2\varepsilon)]
+$$
+to the limiting removed entropy, by the determinants of $M,N_\varepsilon$. The full collective root fidelity in the limiting model is $|z_n|$. Each flag string has the same weight under both states, and the conditional pure-state overlap is
+$$
+z_n=\langle\psi_n,T_\varepsilon^{\otimes n}\psi_n\rangle
+ =\operatorname{Re}\bigl[(1-(3+i)\varepsilon/2)^n\bigr]
+  +\operatorname{Re}\bigl[((1+i)\varepsilon/2)^n\bigr].
+$$
+The equality follows by evaluating the two diagonal and two cross matrix elements of $T_\varepsilon$ in the orthonormal pair $v_+,v_-$. Choose $\varepsilon=\pi/n$ for $n>2\pi$. Then $ny\to3\pi$, $y\to0$, and $z_n\to e^{-3\pi/2}\cos(\pi/2)=0$. The pure-state formula on each flag string gives full trace distance $2\sqrt{1-|z_n|^2}$.
+
+At each finite $n$ choose a positive $s_n$ small enough that the physical errors in each site log expansion and decoder action are less than $n^{-2}$. Such a choice exists by the fixed-profile convergence and its finite-dimensional isometry representation. Tensor telescoping and the product log formula then make both total errors tend to zero. The true removed entropy of the finite physical experiment has the same limit. The local true losses differ from $y$ by at most the chosen log errors. The exact ordinary decode has the same limiting trace distance, hence its root fidelity tends to zero by the trace-distance and fidelity inequalities. $\square$
+
+## 追加锚（本行以下为增补区）
