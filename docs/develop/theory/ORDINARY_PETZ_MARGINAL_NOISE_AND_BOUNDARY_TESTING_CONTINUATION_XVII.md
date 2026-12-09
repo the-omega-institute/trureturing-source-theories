@@ -678,3 +678,438 @@ The trace residual is $\varphi\operatorname{Tr}_R|F-S(t)P S(t)^*|$ because all o
 Theorem 1039.1 uses the product-source bound of Continuation XV and the physical near-six family of Continuation XIII. Section 1040 reuses the tracial quadratic inequality of Continuation VIII. The uniform relative-log coefficient estimate comes from the independent Codex CLI derivation for classical environmental flags. The square-root resolvent bound on two retained spectral blocks extends the joint limit to the noncommuting tracial model. A 100-digit replay of the states of §658 evaluated the actual loss and return on both sides of the previous rate condition. The unrestricted retained-rank-two constant and the loss-relative regime with a degenerating quadratic coefficient remain open. [Theorem 980.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md) · [Proposition 951.3](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md) · [Theorem 655.1 and §658](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VIII.md)
 
 ## 追加锚（本行以下为增补区）
+
+## 1041. Diagonal retained marginals with separated noncommuting environmental blocks
+
+This section proves a finite-displacement ordinary Petz bound with a loss-relative remainder. The retained marginals are diagonal, but the environmental blocks may have unrelated eigenbases. The perturbation size and the collapsing retained eigenvalue may approach zero at arbitrary relative rates. Throughout, logarithms are natural, and the one-copy error uses the full trace norm.
+
+Let the environment be $\mathbb C^n$. Write $\operatorname{tr}=\operatorname{Tr}_E/n$ and $\operatorname{tr}_R=\operatorname{Tr}_R\otimes\operatorname{tr}$; thus $\operatorname{tr}_R I=2$. Norms with subscripts $2,\operatorname{tr}$ and $2,\operatorname{tr}_R$ are the corresponding normalized Hilbert–Schmidt norms, and $\|X\|_{1,\operatorname{tr}_R}=\operatorname{tr}_R|X|$. Fix $p,q>0$ with $p+q=1$, and constants $0<m\le M$. Take Hermitian environmental matrices $B,F$ satisfying
+
+$$
+ mI\le B,F\le MI,\qquad \operatorname{tr}B=\operatorname{tr}F=1.
+$$
+
+There is no commutation hypothesis on $B,F,W$ or on the blocks of the source perturbation. For $0<\tau\le1/4$, put $h=1-\tau$, $l=\tau$ and define
+
+$$
+\begin{aligned}
+ A&=\begin{pmatrix}hB&0\\0&lF\end{pmatrix},&
+ Z&=\sqrt{hl}\begin{pmatrix}0&W\\W^*&0\end{pmatrix},&
+ \Sigma&=A+Z,\\
+ R_0&=\begin{pmatrix}pB&0\\0&qF\end{pmatrix},&
+ R&=R_0+D,& D&=D^* .
+\end{aligned}
+\tag{1041.1}
+$$
+
+Require $\operatorname{tr}W=0$ and $(\operatorname{id}_R\otimes\operatorname{tr})(D)=0$. The physical states are $\sigma=\Sigma/n$ and $\rho=R/n$, and their actual retained marginals are exactly $Q=\operatorname{diag}(h,l)$ and $P=\operatorname{diag}(p,q)$. In particular $B,F$ are the actual normalized diagonal blocks of the reference, and $R_0=\operatorname{diag}(pB,qF)$ is the center used below. Set
+
+$$
+ \alpha=\max\{\|D\|,\|W\|\},\qquad
+ d=\|D\|_{2,\operatorname{tr}_R},\qquad
+ w=\|W\|_{2,\operatorname{tr}},\qquad
+ \eta=\alpha+\sqrt l(1+|\log l|).
+$$
+
+For sufficiently small $\alpha$, depending only on $p,q,m,M$, both physical states are faithful. Define their true loss and actual ordinary Petz return by
+
+$$
+\begin{aligned}
+ \Delta
+ &=D(\rho\Vert\sigma)-D(P\Vert Q)\\
+ &=\operatorname{tr}_R R(\log R-\log(A+Z))
+       -p\log(p/h)-q\log(q/l),\\
+ S&=\sqrt{A+Z}\,(Q^{-1/2}\otimes I),\qquad
+ \widehat Y=S(P\otimes I)S^*,\qquad
+ Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P)=\widehat Y/n,\\
+ e&=\|\rho-Y\|_1=\|R-\widehat Y\|_{1,\operatorname{tr}_R}.
+\end{aligned}
+\tag{1041.2}
+$$
+
+The scalar $\log n$ terms cancel exactly in the loss. Both objects in (1041.2) use the same full reference $A+Z$.
+
+For a positive matrix $U$, denote the logarithmic derivative by
+
+$$
+ \mathcal T_U(X)=\mathrm D\log_U[X]
+       =\int_0^\infty(U+sI)^{-1}X(U+sI)^{-1}\,ds.
+$$
+
+Introduce the positive quadratic cost and the leading return displacement
+
+$$
+\begin{aligned}
+ g_{R_0}(D)&=\operatorname{tr}_R D\mathcal T_{R_0}(D),\\
+ H&=g_{R_0}(D)+2q\operatorname{tr}(W^*B^{-1}W),\\
+ J_0&=\begin{pmatrix}
+ 0&qB^{-1/2}W\sqrt F\\
+ q\sqrt F W^*B^{-1/2}&0
+ \end{pmatrix},\qquad
+ e_0=\|D-J_0\|_{1,\operatorname{tr}_R}.
+\end{aligned}
+\tag{1041.3}
+$$
+
+**Theorem 1041.1 (Uniform relative remainder and diagonal-marginal coefficient).** There are constants $C,\varepsilon>0$, depending only on $p,q,m,M$, such that the data above with $\eta\le\varepsilon$ satisfy
+
+$$
+ \left|\Delta-\frac H2\right|\le C\eta H,\qquad
+ |e-e_0|\le C(\alpha+\sqrt l)\sqrt H,\qquad
+ e_0^2\le(1+2q)H.
+\tag{1041.4}
+$$
+
+If $H>0$, then $\Delta>0$ and
+
+$$
+ \left|\frac{e^2}{\Delta}-\frac{2e_0^2}{H}\right|\le C\eta,
+ \qquad
+ \frac{e^2}{\Delta}\le 2+4q+C\eta.
+\tag{1041.5}
+$$
+
+If $H=0$, then $D=W=0$ and recovery is exact. All constants are independent of $n$, the eigenbases of $B,F$, and the size of $H$. Thus the conclusion is uniform along arbitrary joint paths $\tau\downarrow0$, $\alpha\to0$, even if a normalized quadratic coefficient also tends to zero or the perturbations vanish faster than every power of $\tau$. The matrices and the environmental dimension may vary along the path while the displayed spectral bounds remain fixed.
+
+*Proof.* First, $R_0\ge c_0I$ for $c_0=\min(p,q)m$, and $R_0\le MI$. Also
+
+$$
+ V=A^{-1/2}ZA^{-1/2}
+ =\begin{pmatrix}0&B^{-1/2}WF^{-1/2}\\F^{-1/2}W^*B^{-1/2}&0\end{pmatrix},
+ \qquad k=\|V\|\le\alpha/m.
+$$
+
+Hence $R\ge c_0I/2$ and $\Sigma=A^{1/2}(I+V)A^{1/2}>0$ when $\alpha$ is sufficiently small. Their traces and marginals follow directly from (1041.1).
+
+*The source entropy and the traced reference remainder.* At $D=W=0$ the loss vanishes, because
+
+$$
+ \log R_0-\log A
+   =\operatorname{diag}(\log(p/h),\log(q/l))\otimes I.
+$$
+
+The exact marginal condition kills the first source variation, including its identity term. The first reference variation has zero trace against $R_0$ since $L=\mathcal T_A(Z)$ is retained-off-diagonal. Write
+
+$$
+ E_A=-\mathrm D^2\log_A[Z,Z]
+       =2\int_0^\infty G_sZG_sZG_s\,ds,\qquad
+ G_s=(A+sI)^{-1}.
+$$
+
+The source entropy Hessian at $R_0+uD$, $0\le u\le1$, is
+
+$$
+ \int_0^\infty
+ \operatorname{tr}_R D(R_0+uD+sI)^{-1}D(R_0+uD+sI)^{-1}\,ds.
+$$
+
+Replacing either resolvent by the one at $R_0$ incurs an integrated error at most $C\alpha d^2$: the resolvent identity supplies a factor $\|uD\|$, and the remaining scalar majorant is $C(c_0/2+s)^{-3}d^2$. Taylor's formula therefore gives the quadratic source term $g_{R_0}(D)/2$ with remainder $O(\alpha d^2)$.
+
+For the reference logarithm put
+
+$$
+ C_s=G_s^{1/2}AG_s^{1/2},\qquad
+ K_s=G_s^{1/2}ZG_s^{1/2}=C_s^{1/2}VC_s^{1/2}.
+$$
+
+Since $0\le C_s\le I$ and $\|K_s\|\le k$, for every integer $j\ge2$ one has
+
+$$
+ -k^{j-2}K_s^2\le K_s^j\le k^{j-2}K_s^2,
+ \qquad K_s^2\le C_s^{1/2}V^2C_s^{1/2}.
+$$
+
+For any fixed Hermitian test $X$, domination by this positive operator and trace-norm duality imply
+
+$$
+ \int_0^\infty
+ \left|\operatorname{tr}_R XG_s^{1/2}K_s^jG_s^{1/2}\right|\,ds
+ \le \|X\|k^{j-2}\operatorname{tr}_R V^2.
+\tag{1041.6}
+$$
+
+Indeed the integral of the positive dominator's trace is $\operatorname{tr}_R V^2$, by cyclicity and $\int_0^\infty AG_s^2\,ds=I$. Furthermore $\operatorname{tr}_R V^2\le2m^{-2}w^2$. The resolvent series for $\log(A+Z)-\log A$ has first terms $L-E_A/2$. Summing (1041.6) for $j\ge3$ at $k<1/2$, with test $R_0+D$, bounds its traced remainder by $C\alpha w^2$. Testing the quadratic term on $D$ costs another $C\alpha w^2$. Consequently the actual loss satisfies
+
+$$
+ \Delta=\frac12g_{R_0}(D)-\operatorname{tr}_R DL
+       +\frac12\operatorname{tr}_R R_0E_A
+       +O_{p,q,m,M}\bigl(\alpha(d^2+w^2)\bigr).
+\tag{1041.7}
+$$
+
+This estimate used a trace weighted by the actual source, rather than a dimension-dependent bound on the logarithm.
+
+*The collapsing logarithmic kernels.* The upper cross block is
+
+$$
+ L_{01}=\sqrt{hl}\int_0^\infty
+       (hB+sI)^{-1}W(lF+sI)^{-1}\,ds.
+$$
+
+The scalar identity
+
+$$
+ \int_0^\infty\frac{ds}{(hm+s)(lm+s)}
+       =\frac{\log(h/l)}{m(h-l)}
+$$
+
+gives $\|L\|_{2,\operatorname{tr}_R}\le C\sqrt l(1+|\log l|)w$. Thus the mixed term in (1041.7) is bounded by $C\sqrt l(1+|\log l|)(d^2+w^2)$.
+
+The second derivative has only diagonal blocks. Its upper block is
+
+$$
+ (E_A)_{00}=2hl\int_0^\infty
+ (hB+sI)^{-1}W(lF+sI)^{-1}W^*(hB+sI)^{-1}\,ds.
+$$
+
+Its trace against $pB$ is $O(l(1+|\log l|)w^2)$, using the preceding scalar integral with one additional factor $(hm+s)^{-1}$. In the lower block, substitute $s=lv$ to obtain
+
+$$
+ (E_A)_{11}=2\int_0^\infty
+ (F+vI)^{-1}W^*\bigl[h(hB+lvI)^{-1}\bigr]W(F+vI)^{-1}\,dv.
+$$
+
+Here $\|h(hB+lvI)^{-1}-B^{-1}\|\le C\min(lv,1)$, and
+
+$$
+ \int_0^\infty\frac{\min(lv,1)}{(m+v)^2}\,dv
+       \le Cl(1+|\log l|).
+$$
+
+The error in its trace against $qF$ is therefore $O(l(1+|\log l|)w^2)$. The limiting trace is evaluated without commuting $W$ with either base block:
+
+$$
+ \operatorname{tr}\!\left(F\mathcal T_F(W^*B^{-1}W)\right)
+       =\operatorname{tr}(W^*B^{-1}W),
+ \qquad \int_0^\infty F(F+vI)^{-2}\,dv=I.
+$$
+
+It follows that
+
+$$
+ \Delta=\frac H2+O_{p,q,m,M}\bigl(\eta(d^2+w^2)\bigr).
+\tag{1041.8}
+$$
+
+The eigenvalue bounds for $R_0$ and $B$ yield the dimension-free coercivity estimates
+
+$$
+ \frac{d^2+2qw^2}{M}\le H
+       \le\frac{d^2}{c_0}+\frac{2q}{m}w^2.
+\tag{1041.9}
+$$
+
+Thus (1041.8) is relative to $H$, with no lower bound on a separate profile coefficient. In particular $\Delta\ge H/4$ once $\eta$ is sufficiently small.
+
+*The actual square root after right normalization.* Its resolvent formula is
+
+$$
+ \sqrt{A+Z}-\sqrt A
+ =\frac1\pi\int_0^\infty s^{1/2}
+       \bigl[(A+sI)^{-1}-(A+Z+sI)^{-1}\bigr]\,ds.
+$$
+
+Expand this expression in $V$ and multiply on the right by $Q^{-1/2}\otimes I$. For $a_0=h,a_1=l$ and $B_0=B,B_1=F$, the two endpoint factors in the $(i,j)$ block of its term of order $r\ge1$ are $G_i\sqrt{a_iB_i}$ and $G_j\sqrt{B_j}$, where $G_i=(a_iB_i+sI)^{-1}$. The intervening factors $AG_s$ have norm at most one. Bounding one occurrence of $V$ in Hilbert–Schmidt norm and the other $r-1$ occurrences in operator norm gives the block bound
+
+$$
+ \frac{\sqrt{a_i}M}{\pi}\|V\|_{2,\operatorname{tr}_R}k^{r-1}
+ \int_0^\infty\frac{s^{1/2}\,ds}{(a_im+s)(a_jm+s)}
+ \le\frac{M}{\sqrt m}\|V\|_{2,\operatorname{tr}_R}k^{r-1}.
+\tag{1041.10}
+$$
+
+The scalar integral is $\pi/(\sqrt{a_im}+\sqrt{a_jm})$, including equal arguments by continuity. The same estimate using only operator norms also holds. Absolute summability gives, with $S_0=\operatorname{diag}(\sqrt B,\sqrt F)$,
+
+$$
+ S=S_0+S_1+O_{2,\operatorname{tr}_R}(\alpha w),\qquad
+ \|S-S_0\|\le C\alpha.
+$$
+
+The diagonal blocks of $S_1$ vanish. Its upper block $X_l$ solves the Sylvester equation
+
+$$
+ \sqrt B X_l+\sqrt{l/h}\,X_l\sqrt F=W,
+ \qquad
+ (S_1)_{10}=\sqrt{l/h}\,X_l^*.
+$$
+
+Diagonalizing the left and right positive multipliers separately gives $\|X_l\|_{2,\operatorname{tr}}\le m^{-1/2}w$. The equation itself then gives
+
+$$
+ X_l-B^{-1/2}W=-\sqrt{l/h}\,B^{-1/2}X_l\sqrt F,
+ \qquad
+ \|X_l-B^{-1/2}W\|_{2,\operatorname{tr}}\le C\sqrt l\,w.
+$$
+
+The first cross block of $S(P\otimes I)S^*$ is $qX_l\sqrt F+p\sqrt{l/h}\sqrt B X_l$. Product estimates using the uniform operator bounds for $S,S_0,S_1$ therefore give
+
+$$
+ \widehat Y=R_0+J_0+\mathcal E,
+ \qquad
+ \|\mathcal E\|_{2,\operatorname{tr}_R}
+       \le C(\alpha+\sqrt l)w,
+ \qquad
+ \|\widehat Y-R_0\|\le C\alpha.
+\tag{1041.11}
+$$
+
+Since $\operatorname{tr}_R I=2$, the trace norm of $\mathcal E$ is at most $\sqrt2\|\mathcal E\|_{2,\operatorname{tr}_R}$. Equations (1041.9) and (1041.11) prove the error estimate in (1041.4).
+
+*A single sign test for the whole environment.* Let $T$ be any Hermitian contraction on the joint space, and let $\Omega_{R_0}=\mathcal T_{R_0}^{-1}$. Weighted Cauchy–Schwarz for the two costs in $H$ gives
+
+$$
+ \left|\operatorname{tr}_R T(D-J_0)\right|^2
+ \le H\left[
+ \operatorname{tr}_R T\Omega_{R_0}(T)
+       +2q\|\sqrt F T_{10}\|_{2,\operatorname{tr}}^2\right].
+\tag{1041.12}
+$$
+
+For the second term, explicitly,
+
+$$
+ \operatorname{tr}_R TJ_0
+       =2q\operatorname{Re}\operatorname{tr}
+          (\sqrt F T_{10}B^{-1/2}W),
+ \qquad
+ \operatorname{tr}(W^*B^{-1}W)=\|B^{-1/2}W\|_{2,\operatorname{tr}}^2.
+$$
+
+In an eigenbasis of $R_0$, the inverse logarithmic derivative multiplies entries by the logarithmic mean of the two eigenvalues. The logarithmic mean is bounded by their arithmetic mean, so
+
+$$
+ \operatorname{tr}_R T\Omega_{R_0}(T)
+       \le\operatorname{tr}_R R_0T^2\le1.
+$$
+
+Also $T_{10}T_{01}\le I$ and hence $\|\sqrt F T_{10}\|_{2,\operatorname{tr}}^2\le\operatorname{tr}F=1$. Taking in (1041.12) the sign of $D-J_0$ proves $e_0^2\le(1+2q)H$. This uses one joint physical sign and does not impose a choice of signs separately on environmental components. Combining this bound with (1041.8), (1041.9) and (1041.11) gives (1041.5). Finally (1041.9) implies $H=0$ only when $D=W=0$; then (1041.2) returns $R_0/n$ exactly. $\square$
+
+**Corollary 1041.2 (Repeated actual experiments with a common ordinary decoder).** Fix $\delta>0$ and the bounds $m,M$. Let a family of sources $\rho_i$ share one physical reference $\sigma=(A+Z)/n$ as in (1041.1), with actual retained marginals $P_i=\operatorname{diag}(p_i,q_i)$, $p_i,q_i\ge\delta$, and centers $R_{0,i}=\operatorname{diag}(p_iB,q_iF)$. Suppose their perturbations $D_i$ have zero retained marginal and satisfy the theorem's smallness condition uniformly. Write $\Delta_i$ for their true losses and $Y_i=\mathcal R_{\sigma,\operatorname{Tr}_E}(P_i)$ for their actual ordinary returns. There is a constant $K$, depending only on $\delta,m,M$, such that
+
+$$
+ D(\rho_i\Vert Y_i)\le K\Delta_i.
+\tag{1041.13}
+$$
+
+For every positive integer $N$, the actual partial trace maps the experiment $\{\rho_i^{\otimes N}\}_i$ exactly to $\{P_i^{\otimes N}\}_i$. The common reverse channel $\mathcal R_{\sigma,\operatorname{Tr}_E}^{\otimes N}$ has comparison error in half trace norm bounded by
+
+$$
+ \sup_i\frac12\|\rho_i^{\otimes N}-Y_i^{\otimes N}\|_1
+       \le\sqrt{1-\exp(-KN\sup_i\Delta_i)}.
+\tag{1041.14}
+$$
+
+In particular $N\sup_i\Delta_i\to0$ implies asymptotic equivalence in these two directions, including arbitrary collective tests. The family, its labels, $n,B,F$ and the shared reference may depend on $N$, provided the same spectral bounds and uniform smallness condition hold for each experiment.
+
+*Proof.* The operator estimates above give $R_i,\widehat Y_i\ge cI$ for one $c>0$ depending only on $\delta,m,M$. Their normalized Hilbert–Schmidt difference is at most $C\sqrt{H_i}$ by (1041.9), (1041.11) and the explicit formula for $J_{0,i}$. The second-order Bregman difference for $\mathcal S(X)=\operatorname{tr}_R X\log X$ satisfies
+
+$$
+\begin{aligned}
+ D(\rho_i\Vert Y_i)
+ &=\mathcal S(R_i)-\mathcal S(\widehat Y_i)
+    -\operatorname{tr}_R(R_i-\widehat Y_i)(\log\widehat Y_i+I)\\
+ &\le\frac{1}{2c}\|R_i-\widehat Y_i\|_{2,\operatorname{tr}_R}^2
+ \le C H_i\le K\Delta_i.
+\end{aligned}
+$$
+
+Here equal traces remove the linear identity term, the Hessian is bounded by $c^{-1}$ along the segment, and (1041.8) controls $H_i$ by the actual loss. With root fidelity $F$, the inequality $D(\rho_i\Vert Y_i)\ge-2\log F(\rho_i,Y_i)$, tensorization of fidelity, and the trace-distance bound by $\sqrt{1-F^2}$ give (1041.14). The channel is the same for every label because the reference is common; the forward map is the physical partial trace. Thus this is a comparison of the actual repeated experiments. $\square$
+
+**Proposition 1041.3 (Sharpness at balance along every joint rate).** At $p=q=1/2$ the limiting coefficient four in (1041.5) is attained along every path $u\to0$, $\tau\downarrow0$ with $u\ne0$.
+
+*Proof.* For real $u$, take $n=2$, $B=F=I_2$, $J=\operatorname{diag}(1,-1)$ and
+
+$$
+ T=\begin{pmatrix}0&J\\J&0\end{pmatrix},\qquad
+ D=\frac u2T,\qquad W=-uJ.
+$$
+
+The actual normalized source and reference are
+
+$$
+ R=\frac12\begin{pmatrix}I_2&uJ\\uJ&I_2\end{pmatrix},\qquad
+ \Sigma=\begin{pmatrix}hI_2&-u\sqrt{hl}J\\-u\sqrt{hl}J&lI_2\end{pmatrix}.
+$$
+
+They are positive for $|u|<1$ and have the required exact marginals, since $\operatorname{tr}J=0$. Here $\alpha=|u|$, $g_{R_0}(D)=u^2$, $\operatorname{tr}(W^*B^{-1}W)=u^2$, and $H=2u^2$. Moreover $J_0=-uT/2$, so $D-J_0=uT$ and $e_0=2|u|$. The relative estimates give
+
+$$
+ \Delta=u^2\bigl[1+O(|u|+\sqrt\tau(1+|\log\tau|))\bigr],\qquad
+ e=2|u|\bigl[1+O(|u|+\sqrt\tau)\bigr].
+$$
+
+Therefore $e^2/\Delta\to4$ without any relation between the two rates. Section 1042 gives the optimal population dependence. $\square$
+
+The supplied 150-digit physical replay records the following evaluations of the actual loss and ordinary-return score. The parameter $u$ is the replay's perturbation parameter.
+
+| $\tau$ | $u$ | $\Delta/u^2$ | $e^2/\Delta$ |
+| --- | --- | --- | --- |
+| $10^{-14}$ | $10^{-9}$ | $0.094461118627461326146445643$ | $2.9065276949632642739538324$ |
+| $10^{-10}$ | $10^{-27}$ | $0.094474264900944808219073942$ | $2.9061137624803437242186385$ |
+| $10^{-36}$ | $10^{-5}$ | $0.094460982003773549398322301$ | $2.906532917518279362666168$ |
+| $10^{-18}$ | $10^{-29}$ | $1.0000000414465316738928224$ | $3.9999998342138801756883769$ |
+| $10^{-27}$ | $10^{-6}$ | $1.0000000000022993149513908$ | $3.9999999999898027401944603$ |
+
+The last two rows agree, to all displayed digits, with a separate 150-digit reevaluation of the balanced matrices in Proposition 1041.3, using the full $\Sigma=A+Z$ in both the logarithm and the ordinary return. They approach the sharp balanced limit on opposite sides of the collapsing scale. For the first three rows use $p=2/5$, $B=I+J/3$, $F=I+X/4$, with $X$ the two-dimensional swap and $J=operatorname{diag}(1,-1)$. Set $W=uW_1$, $W_1=J/7+(1+i)X/8$, and $D=uleft(egin{smallmatrix}J/9&-W_1/2\-W_1^*/2&-X/8end{smallmatrix}
+ight)$. These rows use noncommuting $B,F$ and the exact retained marginals. The uniform theorem, sharpness and repeated-experiment comparison are established by the proofs above.
+
+The distinction from [Continuation VIII §§671.2 and 682](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VIII.md) is the finite physical displacement with a relative remainder: §671.2 controls the leading diagonal score at arbitrary fixed environmental density, while §682 treats a different coherent retained class with contrast at most three. Section 1040 expands about one common environmental base commuting with the perturbation algebra and makes its ratio limit uniform away from a zero quadratic coefficient. Here the arbitrary, possibly separated and noncommuting $B,F$ are the actual diagonal blocks used to center the calculation, and (1041.9) removes that coefficient lower bound within the present normalized spectral class. The physical conditional densities $B/n,F/n$ may have eigenvalues of order $1/n$; the full reference also carries the retained factors $h,l$. Arbitrary coherent retained sources and unbounded rescaled diagonal contrasts at vanishing loss remain outside the theorem's scope.
+
+The mathematical source is the complete independent derivation dated 9 December 2026 in `petz/independent-proof.txt` in the assigned research directory; the numerical source is its adjacent `petz/replay.txt`, supplied as a passed 150-digit physical replay. This section transcribes that repository-derived ordinary argument with its hypotheses and relative estimates explicit. The numerical observations are supplementary and no formal verification is claimed.
+
+## 追加锚（本行以下为增补区）
+
+## 1042. Sharp dependence on the retained diagonal populations
+
+**Theorem 1042.1 (Optimal diagonal coefficient with two distinct reference blocks).** Keep the finite-displacement setting of §1041. Let $M(x,y)=\int_0^1 x^s y^{1-s}\,ds$ be the logarithmic mean, with its continuous extension to the axes. The coefficient of the squared full trace error divided by the actual loss in §1041 improves to
+$$
+ C(p,q)=4\bigl[q+M(\min(p,q),q)\bigr]
+$$
+with the same error term. This is the optimal joint limiting coefficient over the class of all finite faithful $B,F$ and admissible directions. The finite-displacement estimate is uniform within each fixed normalized spectral interval.
+
+*Proof.* In the normalized representation of §1041 write $\operatorname{tr}=\operatorname{Tr}_E/n$ and $\operatorname{tr}_R=\operatorname{tr}\operatorname{Tr}_R$. Let $T$ be a Hermitian contraction and $X=T_{01}$. Use separate orthonormal eigenbases for $B,F$, with eigenvalues $b_i,f_j$, and set $x_i=p b_i$, $y_j=q f_j$. In the dual quadratic form from §1041, the diagonal retained blocks of the term from the source have value at most
+$$
+ 1-\frac1n\sum_{ij}(x_i+y_j)|X_{ij}|^2.
+$$
+Indeed the logarithmic mean is bounded by the arithmetic mean on each such block, and $T^2\le I$ gives $T_{00}^2+XX^*\le I$ and $T_{11}^2+X^*X\le I$. The exact off-diagonal source cost is $2\sum_{ij}M(x_i,y_j)|X_{ij}|^2/n$. The $W$ cost is $2\sum_{ij}y_j |X_{ij}|^2/n$. Thus the full dual quadratic expression is at most
+$$
+ 1+2M(x,y)-x+y,\qquad
+ x=\frac1n\sum_{ij}x_i|X_{ij}|^2\le p,\quad
+ y=\frac1n\sum_{ij}y_j|X_{ij}|^2\le q .
+$$
+Here Hölder's inequality bounds $\sum_{ij}x_i^s y_j^{1-s}|X_{ij}|^2/n$ by $x^s y^{1-s}$ for $0<s<1$. Integrate to get the bound with the logarithmic mean. The right side increases in $y$, so use $y=q$. The function $x\mapsto 2M(x,q)-x$ is concave, with derivative zero at $x=q$. Its maximum on $[0,p]$ is attained at $\min(p,q)$. Twice this optimized dual bound is $C(p,q)$. The uniform loss-relative expansions of §1041 transfer the bound to the actual ordinary return with the same order of error.
+
+For $p\le q$ take normalized $B=F=I_2$, $J=\operatorname{diag}(1,-1)$ and $T=\left(\begin{smallmatrix}0&J\\J&0\end{smallmatrix}\right)$. Use $D=u M(p,q)T$, $W=-uJ$ for real $u$. Both actual retained marginals are exact because $\operatorname{Tr}J=0$. The leading entropy energy is $2u^2(M(p,q)+q)$ and the leading full trace error is $2|u|(M(p,q)+q)$. This gives $C(p,q)$ along every joint path $u,\tau\to0$ with $u\ne0$.
+
+For $p>q$ use a two-position environment with a further two-dimensional factor and the physical trace-one blocks
+$$
+ B_{\rm phys}=\operatorname{diag}(q/p,1-q/p)\otimes I_2/2,\qquad
+ F_{\rm phys}=\operatorname{diag}(1-\varepsilon,\varepsilon)\otimes I_2/2,
+ \qquad 0<\varepsilon<1.
+$$
+Scale by $n=4$ to obtain $B,F$ in the normalized representation. Let $T$ act as the retained swap tensored with $J$ at the first position and as retained identity tensored with $J$ at the second. If $\Omega_{R_0}$ is the inverse of the logarithmic differential at the source center $R_0$, take
+$$
+ D=u\,\Omega_{R_0}(T),\qquad W=-u\sqrt B\,T_{01}\sqrt F .
+$$
+All environmental traces of the direction blocks vanish by the sign factor. The physical source and reference stay faithful for small $u$ at each fixed $\varepsilon$. The exact value of the dual quadratic expression at this $T$ is
+$$
+ G_\varepsilon=1-q+q(1-\varepsilon)+2M(q,q(1-\varepsilon)).
+$$
+The second position contributes $1-q-q(1-\varepsilon)$ to the source cost. The first contributes $2M(q,q(1-\varepsilon))$ to the source cost and $2q(1-\varepsilon)$ to the reference perturbation cost. The displayed directions give energy $u^2G_\varepsilon$ and pair the signed leading error with $T$ to give $uG_\varepsilon$. The limiting squared score is therefore at least $2G_\varepsilon$. Letting $\varepsilon$ decrease after taking joint small-displacement and collapse limits gives the matching supremum $2+4q$. Each fixed $\varepsilon$ satisfies the finite-displacement assumptions with positive spectral bounds. $\square$
+
+A 150-digit replay evaluated the actual finite loss and full trace error for noncommuting $B,F$, balanced attainment and both population regimes of Theorem 1042.1. For the collapse and displacement scales it included $\tau=10^{-10}$ with displacement parameter $10^{-27}$ and $\tau=10^{-36}$ with displacement parameter $10^{-5}$. The proof above gives the limiting constant and its attaining or approximating directions.
+
+**Corollary 1042.2 (A strict gap at fixed normalized spectral bounds).** If $p>q$, put $x_0=(p+q)/2$ and
+$$
+ \eta=\min\left\{\frac{q m}{p M}(p-q),\ x_0+q-2M(x_0,q)\right\}>0 .
+$$
+Within the fixed normalized spectral interval of §1041, the same estimate holds with leading coefficient $2+4q-2\eta$.
+
+*Proof.* For the dual variables $x,y$ in Theorem 1042.1,
+$$
+ q-y=q\,\operatorname{tr}(F(I-X^*X))
+ \ \ge\ \frac{qm}{pM}(p-x).
+$$
+This follows from the spectral bounds and the equality of the traces of $I-X^*X$ and $I-XX^*$. If $x\le x_0$, the arithmetic mean bound gives $1+2M(x,y)-x+y\le1+2y\le1+2q-\eta$. If $x\ge x_0$, monotonicity in $y$ and concavity in $x$ bound the dual cost by $1+2M(x_0,q)-x_0+q\le1+2q-\eta$. Apply the same loss and return comparison as in the theorem. $\square$
+
+## 追加锚（本行以下为增补区）

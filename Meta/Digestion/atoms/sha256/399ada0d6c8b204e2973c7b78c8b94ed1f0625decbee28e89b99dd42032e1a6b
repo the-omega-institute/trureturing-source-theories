@@ -1,0 +1,31 @@
+**Corollary 1041.2 (Repeated actual experiments with a common ordinary decoder).** Fix $\delta>0$ and the bounds $m,M$. Let a family of sources $\rho_i$ share one physical reference $\sigma=(A+Z)/n$ as in (1041.1), with actual retained marginals $P_i=\operatorname{diag}(p_i,q_i)$, $p_i,q_i\ge\delta$, and centers $R_{0,i}=\operatorname{diag}(p_iB,q_iF)$. Suppose their perturbations $D_i$ have zero retained marginal and satisfy the theorem's smallness condition uniformly. Write $\Delta_i$ for their true losses and $Y_i=\mathcal R_{\sigma,\operatorname{Tr}_E}(P_i)$ for their actual ordinary returns. There is a constant $K$, depending only on $\delta,m,M$, such that
+
+$$
+ D(\rho_i\Vert Y_i)\le K\Delta_i.
+\tag{1041.13}
+$$
+
+For every positive integer $N$, the actual partial trace maps the experiment $\{\rho_i^{\otimes N}\}_i$ exactly to $\{P_i^{\otimes N}\}_i$. The common reverse channel $\mathcal R_{\sigma,\operatorname{Tr}_E}^{\otimes N}$ has comparison error in half trace norm bounded by
+
+$$
+ \sup_i\frac12\|\rho_i^{\otimes N}-Y_i^{\otimes N}\|_1
+       \le\sqrt{1-\exp(-KN\sup_i\Delta_i)}.
+\tag{1041.14}
+$$
+
+In particular $N\sup_i\Delta_i\to0$ implies asymptotic equivalence in these two directions, including arbitrary collective tests. The family, its labels, $n,B,F$ and the shared reference may depend on $N$, provided the same spectral bounds and uniform smallness condition hold for each experiment.
+
+*Proof.* The operator estimates above give $R_i,\widehat Y_i\ge cI$ for one $c>0$ depending only on $\delta,m,M$. Their normalized Hilbert–Schmidt difference is at most $C\sqrt{H_i}$ by (1041.9), (1041.11) and the explicit formula for $J_{0,i}$. The second-order Bregman difference for $\mathcal S(X)=\operatorname{tr}_R X\log X$ satisfies
+
+$$
+\begin{aligned}
+ D(\rho_i\Vert Y_i)
+ &=\mathcal S(R_i)-\mathcal S(\widehat Y_i)
+    -\operatorname{tr}_R(R_i-\widehat Y_i)(\log\widehat Y_i+I)\\
+ &\le\frac{1}{2c}\|R_i-\widehat Y_i\|_{2,\operatorname{tr}_R}^2
+ \le C H_i\le K\Delta_i.
+\end{aligned}
+$$
+
+Here equal traces remove the linear identity term, the Hessian is bounded by $c^{-1}$ along the segment, and (1041.8) controls $H_i$ by the actual loss. With root fidelity $F$, the inequality $D(\rho_i\Vert Y_i)\ge-2\log F(\rho_i,Y_i)$, tensorization of fidelity, and the trace-distance bound by $\sqrt{1-F^2}$ give (1041.14). The channel is the same for every label because the reference is common; the forward map is the physical partial trace. Thus this is a comparison of the actual repeated experiments. $\square$
+

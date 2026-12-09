@@ -1,0 +1,233 @@
+**Theorem 1041.1 (Uniform relative remainder and diagonal-marginal coefficient).** There are constants $C,\varepsilon>0$, depending only on $p,q,m,M$, such that the data above with $\eta\le\varepsilon$ satisfy
+
+$$
+ \left|\Delta-\frac H2\right|\le C\eta H,\qquad
+ |e-e_0|\le C(\alpha+\sqrt l)\sqrt H,\qquad
+ e_0^2\le(1+2q)H.
+\tag{1041.4}
+$$
+
+If $H>0$, then $\Delta>0$ and
+
+$$
+ \left|\frac{e^2}{\Delta}-\frac{2e_0^2}{H}\right|\le C\eta,
+ \qquad
+ \frac{e^2}{\Delta}\le 2+4q+C\eta.
+\tag{1041.5}
+$$
+
+If $H=0$, then $D=W=0$ and recovery is exact. All constants are independent of $n$, the eigenbases of $B,F$, and the size of $H$. Thus the conclusion is uniform along arbitrary joint paths $\tau\downarrow0$, $\alpha\to0$, even if a normalized quadratic coefficient also tends to zero or the perturbations vanish faster than every power of $\tau$. The matrices and the environmental dimension may vary along the path while the displayed spectral bounds remain fixed.
+
+*Proof.* First, $R_0\ge c_0I$ for $c_0=\min(p,q)m$, and $R_0\le MI$. Also
+
+$$
+ V=A^{-1/2}ZA^{-1/2}
+ =\begin{pmatrix}0&B^{-1/2}WF^{-1/2}\\F^{-1/2}W^*B^{-1/2}&0\end{pmatrix},
+ \qquad k=\|V\|\le\alpha/m.
+$$
+
+Hence $R\ge c_0I/2$ and $\Sigma=A^{1/2}(I+V)A^{1/2}>0$ when $\alpha$ is sufficiently small. Their traces and marginals follow directly from (1041.1).
+
+*The source entropy and the traced reference remainder.* At $D=W=0$ the loss vanishes, because
+
+$$
+ \log R_0-\log A
+   =\operatorname{diag}(\log(p/h),\log(q/l))\otimes I.
+$$
+
+The exact marginal condition kills the first source variation, including its identity term. The first reference variation has zero trace against $R_0$ since $L=\mathcal T_A(Z)$ is retained-off-diagonal. Write
+
+$$
+ E_A=-\mathrm D^2\log_A[Z,Z]
+       =2\int_0^\infty G_sZG_sZG_s\,ds,\qquad
+ G_s=(A+sI)^{-1}.
+$$
+
+The source entropy Hessian at $R_0+uD$, $0\le u\le1$, is
+
+$$
+ \int_0^\infty
+ \operatorname{tr}_R D(R_0+uD+sI)^{-1}D(R_0+uD+sI)^{-1}\,ds.
+$$
+
+Replacing either resolvent by the one at $R_0$ incurs an integrated error at most $C\alpha d^2$: the resolvent identity supplies a factor $\|uD\|$, and the remaining scalar majorant is $C(c_0/2+s)^{-3}d^2$. Taylor's formula therefore gives the quadratic source term $g_{R_0}(D)/2$ with remainder $O(\alpha d^2)$.
+
+For the reference logarithm put
+
+$$
+ C_s=G_s^{1/2}AG_s^{1/2},\qquad
+ K_s=G_s^{1/2}ZG_s^{1/2}=C_s^{1/2}VC_s^{1/2}.
+$$
+
+Since $0\le C_s\le I$ and $\|K_s\|\le k$, for every integer $j\ge2$ one has
+
+$$
+ -k^{j-2}K_s^2\le K_s^j\le k^{j-2}K_s^2,
+ \qquad K_s^2\le C_s^{1/2}V^2C_s^{1/2}.
+$$
+
+For any fixed Hermitian test $X$, domination by this positive operator and trace-norm duality imply
+
+$$
+ \int_0^\infty
+ \left|\operatorname{tr}_R XG_s^{1/2}K_s^jG_s^{1/2}\right|\,ds
+ \le \|X\|k^{j-2}\operatorname{tr}_R V^2.
+\tag{1041.6}
+$$
+
+Indeed the integral of the positive dominator's trace is $\operatorname{tr}_R V^2$, by cyclicity and $\int_0^\infty AG_s^2\,ds=I$. Furthermore $\operatorname{tr}_R V^2\le2m^{-2}w^2$. The resolvent series for $\log(A+Z)-\log A$ has first terms $L-E_A/2$. Summing (1041.6) for $j\ge3$ at $k<1/2$, with test $R_0+D$, bounds its traced remainder by $C\alpha w^2$. Testing the quadratic term on $D$ costs another $C\alpha w^2$. Consequently the actual loss satisfies
+
+$$
+ \Delta=\frac12g_{R_0}(D)-\operatorname{tr}_R DL
+       +\frac12\operatorname{tr}_R R_0E_A
+       +O_{p,q,m,M}\bigl(\alpha(d^2+w^2)\bigr).
+\tag{1041.7}
+$$
+
+This estimate used a trace weighted by the actual source, rather than a dimension-dependent bound on the logarithm.
+
+*The collapsing logarithmic kernels.* The upper cross block is
+
+$$
+ L_{01}=\sqrt{hl}\int_0^\infty
+       (hB+sI)^{-1}W(lF+sI)^{-1}\,ds.
+$$
+
+The scalar identity
+
+$$
+ \int_0^\infty\frac{ds}{(hm+s)(lm+s)}
+       =\frac{\log(h/l)}{m(h-l)}
+$$
+
+gives $\|L\|_{2,\operatorname{tr}_R}\le C\sqrt l(1+|\log l|)w$. Thus the mixed term in (1041.7) is bounded by $C\sqrt l(1+|\log l|)(d^2+w^2)$.
+
+The second derivative has only diagonal blocks. Its upper block is
+
+$$
+ (E_A)_{00}=2hl\int_0^\infty
+ (hB+sI)^{-1}W(lF+sI)^{-1}W^*(hB+sI)^{-1}\,ds.
+$$
+
+Its trace against $pB$ is $O(l(1+|\log l|)w^2)$, using the preceding scalar integral with one additional factor $(hm+s)^{-1}$. In the lower block, substitute $s=lv$ to obtain
+
+$$
+ (E_A)_{11}=2\int_0^\infty
+ (F+vI)^{-1}W^*\bigl[h(hB+lvI)^{-1}\bigr]W(F+vI)^{-1}\,dv.
+$$
+
+Here $\|h(hB+lvI)^{-1}-B^{-1}\|\le C\min(lv,1)$, and
+
+$$
+ \int_0^\infty\frac{\min(lv,1)}{(m+v)^2}\,dv
+       \le Cl(1+|\log l|).
+$$
+
+The error in its trace against $qF$ is therefore $O(l(1+|\log l|)w^2)$. The limiting trace is evaluated without commuting $W$ with either base block:
+
+$$
+ \operatorname{tr}\!\left(F\mathcal T_F(W^*B^{-1}W)\right)
+       =\operatorname{tr}(W^*B^{-1}W),
+ \qquad \int_0^\infty F(F+vI)^{-2}\,dv=I.
+$$
+
+It follows that
+
+$$
+ \Delta=\frac H2+O_{p,q,m,M}\bigl(\eta(d^2+w^2)\bigr).
+\tag{1041.8}
+$$
+
+The eigenvalue bounds for $R_0$ and $B$ yield the dimension-free coercivity estimates
+
+$$
+ \frac{d^2+2qw^2}{M}\le H
+       \le\frac{d^2}{c_0}+\frac{2q}{m}w^2.
+\tag{1041.9}
+$$
+
+Thus (1041.8) is relative to $H$, with no lower bound on a separate profile coefficient. In particular $\Delta\ge H/4$ once $\eta$ is sufficiently small.
+
+*The actual square root after right normalization.* Its resolvent formula is
+
+$$
+ \sqrt{A+Z}-\sqrt A
+ =\frac1\pi\int_0^\infty s^{1/2}
+       \bigl[(A+sI)^{-1}-(A+Z+sI)^{-1}\bigr]\,ds.
+$$
+
+Expand this expression in $V$ and multiply on the right by $Q^{-1/2}\otimes I$. For $a_0=h,a_1=l$ and $B_0=B,B_1=F$, the two endpoint factors in the $(i,j)$ block of its term of order $r\ge1$ are $G_i\sqrt{a_iB_i}$ and $G_j\sqrt{B_j}$, where $G_i=(a_iB_i+sI)^{-1}$. The intervening factors $AG_s$ have norm at most one. Bounding one occurrence of $V$ in Hilbert–Schmidt norm and the other $r-1$ occurrences in operator norm gives the block bound
+
+$$
+ \frac{\sqrt{a_i}M}{\pi}\|V\|_{2,\operatorname{tr}_R}k^{r-1}
+ \int_0^\infty\frac{s^{1/2}\,ds}{(a_im+s)(a_jm+s)}
+ \le\frac{M}{\sqrt m}\|V\|_{2,\operatorname{tr}_R}k^{r-1}.
+\tag{1041.10}
+$$
+
+The scalar integral is $\pi/(\sqrt{a_im}+\sqrt{a_jm})$, including equal arguments by continuity. The same estimate using only operator norms also holds. Absolute summability gives, with $S_0=\operatorname{diag}(\sqrt B,\sqrt F)$,
+
+$$
+ S=S_0+S_1+O_{2,\operatorname{tr}_R}(\alpha w),\qquad
+ \|S-S_0\|\le C\alpha.
+$$
+
+The diagonal blocks of $S_1$ vanish. Its upper block $X_l$ solves the Sylvester equation
+
+$$
+ \sqrt B X_l+\sqrt{l/h}\,X_l\sqrt F=W,
+ \qquad
+ (S_1)_{10}=\sqrt{l/h}\,X_l^*.
+$$
+
+Diagonalizing the left and right positive multipliers separately gives $\|X_l\|_{2,\operatorname{tr}}\le m^{-1/2}w$. The equation itself then gives
+
+$$
+ X_l-B^{-1/2}W=-\sqrt{l/h}\,B^{-1/2}X_l\sqrt F,
+ \qquad
+ \|X_l-B^{-1/2}W\|_{2,\operatorname{tr}}\le C\sqrt l\,w.
+$$
+
+The first cross block of $S(P\otimes I)S^*$ is $qX_l\sqrt F+p\sqrt{l/h}\sqrt B X_l$. Product estimates using the uniform operator bounds for $S,S_0,S_1$ therefore give
+
+$$
+ \widehat Y=R_0+J_0+\mathcal E,
+ \qquad
+ \|\mathcal E\|_{2,\operatorname{tr}_R}
+       \le C(\alpha+\sqrt l)w,
+ \qquad
+ \|\widehat Y-R_0\|\le C\alpha.
+\tag{1041.11}
+$$
+
+Since $\operatorname{tr}_R I=2$, the trace norm of $\mathcal E$ is at most $\sqrt2\|\mathcal E\|_{2,\operatorname{tr}_R}$. Equations (1041.9) and (1041.11) prove the error estimate in (1041.4).
+
+*A single sign test for the whole environment.* Let $T$ be any Hermitian contraction on the joint space, and let $\Omega_{R_0}=\mathcal T_{R_0}^{-1}$. Weighted Cauchy–Schwarz for the two costs in $H$ gives
+
+$$
+ \left|\operatorname{tr}_R T(D-J_0)\right|^2
+ \le H\left[
+ \operatorname{tr}_R T\Omega_{R_0}(T)
+       +2q\|\sqrt F T_{10}\|_{2,\operatorname{tr}}^2\right].
+\tag{1041.12}
+$$
+
+For the second term, explicitly,
+
+$$
+ \operatorname{tr}_R TJ_0
+       =2q\operatorname{Re}\operatorname{tr}
+          (\sqrt F T_{10}B^{-1/2}W),
+ \qquad
+ \operatorname{tr}(W^*B^{-1}W)=\|B^{-1/2}W\|_{2,\operatorname{tr}}^2.
+$$
+
+In an eigenbasis of $R_0$, the inverse logarithmic derivative multiplies entries by the logarithmic mean of the two eigenvalues. The logarithmic mean is bounded by their arithmetic mean, so
+
+$$
+ \operatorname{tr}_R T\Omega_{R_0}(T)
+       \le\operatorname{tr}_R R_0T^2\le1.
+$$
+
+Also $T_{10}T_{01}\le I$ and hence $\|\sqrt F T_{10}\|_{2,\operatorname{tr}}^2\le\operatorname{tr}F=1$. Taking in (1041.12) the sign of $D-J_0$ proves $e_0^2\le(1+2q)H$. This uses one joint physical sign and does not impose a choice of signs separately on environmental components. Combining this bound with (1041.8), (1041.9) and (1041.11) gives (1041.5). Finally (1041.9) implies $H=0$ only when $D=W=0$; then (1041.2) returns $R_0/n$ exactly. $\square$
+

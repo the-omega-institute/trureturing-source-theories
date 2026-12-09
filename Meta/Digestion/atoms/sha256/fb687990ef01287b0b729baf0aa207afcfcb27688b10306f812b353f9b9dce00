@@ -1,0 +1,72 @@
+## 1041. Diagonal retained marginals with separated noncommuting environmental blocks
+
+This section proves a finite-displacement ordinary Petz bound with a loss-relative remainder. The retained marginals are diagonal, but the environmental blocks may have unrelated eigenbases. The perturbation size and the collapsing retained eigenvalue may approach zero at arbitrary relative rates. Throughout, logarithms are natural, and the one-copy error uses the full trace norm.
+
+Let the environment be $\mathbb C^n$. Write $\operatorname{tr}=\operatorname{Tr}_E/n$ and $\operatorname{tr}_R=\operatorname{Tr}_R\otimes\operatorname{tr}$; thus $\operatorname{tr}_R I=2$. Norms with subscripts $2,\operatorname{tr}$ and $2,\operatorname{tr}_R$ are the corresponding normalized Hilbert–Schmidt norms, and $\|X\|_{1,\operatorname{tr}_R}=\operatorname{tr}_R|X|$. Fix $p,q>0$ with $p+q=1$, and constants $0<m\le M$. Take Hermitian environmental matrices $B,F$ satisfying
+
+$$
+ mI\le B,F\le MI,\qquad \operatorname{tr}B=\operatorname{tr}F=1.
+$$
+
+There is no commutation hypothesis on $B,F,W$ or on the blocks of the source perturbation. For $0<\tau\le1/4$, put $h=1-\tau$, $l=\tau$ and define
+
+$$
+\begin{aligned}
+ A&=\begin{pmatrix}hB&0\\0&lF\end{pmatrix},&
+ Z&=\sqrt{hl}\begin{pmatrix}0&W\\W^*&0\end{pmatrix},&
+ \Sigma&=A+Z,\\
+ R_0&=\begin{pmatrix}pB&0\\0&qF\end{pmatrix},&
+ R&=R_0+D,& D&=D^* .
+\end{aligned}
+\tag{1041.1}
+$$
+
+Require $\operatorname{tr}W=0$ and $(\operatorname{id}_R\otimes\operatorname{tr})(D)=0$. The physical states are $\sigma=\Sigma/n$ and $\rho=R/n$, and their actual retained marginals are exactly $Q=\operatorname{diag}(h,l)$ and $P=\operatorname{diag}(p,q)$. In particular $B,F$ are the actual normalized diagonal blocks of the reference, and $R_0=\operatorname{diag}(pB,qF)$ is the center used below. Set
+
+$$
+ \alpha=\max\{\|D\|,\|W\|\},\qquad
+ d=\|D\|_{2,\operatorname{tr}_R},\qquad
+ w=\|W\|_{2,\operatorname{tr}},\qquad
+ \eta=\alpha+\sqrt l(1+|\log l|).
+$$
+
+For sufficiently small $\alpha$, depending only on $p,q,m,M$, both physical states are faithful. Define their true loss and actual ordinary Petz return by
+
+$$
+\begin{aligned}
+ \Delta
+ &=D(\rho\Vert\sigma)-D(P\Vert Q)\\
+ &=\operatorname{tr}_R R(\log R-\log(A+Z))
+       -p\log(p/h)-q\log(q/l),\\
+ S&=\sqrt{A+Z}\,(Q^{-1/2}\otimes I),\qquad
+ \widehat Y=S(P\otimes I)S^*,\qquad
+ Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P)=\widehat Y/n,\\
+ e&=\|\rho-Y\|_1=\|R-\widehat Y\|_{1,\operatorname{tr}_R}.
+\end{aligned}
+\tag{1041.2}
+$$
+
+The scalar $\log n$ terms cancel exactly in the loss. Both objects in (1041.2) use the same full reference $A+Z$.
+
+For a positive matrix $U$, denote the logarithmic derivative by
+
+$$
+ \mathcal T_U(X)=\mathrm D\log_U[X]
+       =\int_0^\infty(U+sI)^{-1}X(U+sI)^{-1}\,ds.
+$$
+
+Introduce the positive quadratic cost and the leading return displacement
+
+$$
+\begin{aligned}
+ g_{R_0}(D)&=\operatorname{tr}_R D\mathcal T_{R_0}(D),\\
+ H&=g_{R_0}(D)+2q\operatorname{tr}(W^*B^{-1}W),\\
+ J_0&=\begin{pmatrix}
+ 0&qB^{-1/2}W\sqrt F\\
+ q\sqrt F W^*B^{-1/2}&0
+ \end{pmatrix},\qquad
+ e_0=\|D-J_0\|_{1,\operatorname{tr}_R}.
+\end{aligned}
+\tag{1041.3}
+$$
+
