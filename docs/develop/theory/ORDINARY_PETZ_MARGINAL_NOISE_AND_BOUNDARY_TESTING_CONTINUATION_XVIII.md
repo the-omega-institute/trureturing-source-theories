@@ -2788,3 +2788,176 @@ retained drift with outward rational bounds.
 [Exact replay](../petz-three-label-1062/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 1063. A sharp coherence contribution for block-diagonal references
+
+Let $\mathcal P$ be an environmental pinching (tensored with the retained
+identity), let $\mathcal P\sigma=\sigma$, and let
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Define
+$\rho_0=\mathcal P\rho$ and use the actual retained output pair $P,Q$ and
+ordinary return $Y=\sqrt{\sigma}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{\sigma}$.
+Supported inverses are understood. Both the retained outputs and $Y$
+are the same for the pair with source $\rho_0$. In particular
+$\mathcal P Y=Y$. Write
+
+$$
+ \chi=D(\rho\Vert\rho_0),\qquad
+ \Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q),\qquad
+ e=\|\rho-Y\|_1,\quad e_0=\|\rho_0-Y\|_1,\quad F_0=\mathrm F(\rho_0,Y).
+$$
+
+The actual loss is $\Delta=\Delta_0+\chi$ by the entropy identity
+in Proposition 1018.2. All trace norms here are unhalved.
+
+**Theorem 1063.1 (A dimension-independent weighted coherence bound).**
+One has the finite estimate
+
+$$
+ e^2\le [8(1-F_0)+2\chi]\,
+          [1+2e_0+\tfrac43\sqrt{2\chi}].
+ \tag{1063.1}
+$$
+
+If $\mathcal P$ has $m\ge2$ blocks, one also has
+
+$$
+ e^2\le8(1-F_0)+\frac{2\chi}{I(m-1)},\qquad
+ I(s)=\int_0^1\frac{1-t}{1+(s-1)t}\,dt.
+ \tag{1063.2}
+$$
+
+Consequently, for two or three environmental blocks the finite diagonal
+estimate $-2\log F_0\le(3/2)\Delta_0$ implies $e^2\le6\Delta$ for any
+supported source. For arbitrary numbers and dimensions of blocks,
+on a sequence with $\Delta\to0$, $\chi/\Delta\to\theta$, and
+$-2\log F_0\le (K+o(1))\Delta_0$ with finite $K$, one has
+
+$$
+ \limsup\frac{e^2}{\Delta}\le4K(1-\theta)+2\theta .
+ \tag{1063.3}
+$$
+
+*Proof.* Let $H=\operatorname{sign}(\rho-Y)$,
+$D=\mathcal P H$, and $O=H-D$. Put $B=(\rho_0+Y)/2$.
+The two parts of the exact Helstrom bias are
+$x=\operatorname{Tr}D(\rho_0-Y)$ and
+$y=\operatorname{Tr}O(\rho-\rho_0)$. They sum to $e$.
+Define $v_d=\operatorname{Tr}BD^2$ and
+$v_o=\operatorname{Tr}BO^2$. The cross terms vanish under
+$\mathcal P$, as $D$ is block diagonal and $\mathcal P O=0$.
+Hence $v_d+v_o=\operatorname{Tr}BH^2\le1$.
+
+Choose Hilbert–Schmidt amplitudes $A_0,A_1$ for $\rho_0,Y$
+with real overlap $F_0$, by the fidelity variational identity.
+Then $x=\operatorname{Re}\langle A_0-A_1,D(A_0+A_1)\rangle$.
+The first vector has squared norm $2(1-F_0)$, and the squared
+norm of the second is at most
+$2\operatorname{Tr}D^2(\rho_0+Y)=4v_d$.
+Thus $|x|\le\sqrt{8(1-F_0)v_d}$.
+
+Let $Z=\rho-\rho_0$, $S_t=\rho_0+tZ$, and
+$G_{S_t}(Z)=\operatorname{Tr}Z\,\mathrm D\log_{S_t}[Z]$.
+On the support of $\rho_0$ this form is positive definite for $t<1$.
+The inverse of the logarithmic derivative has scalar logarithmic
+means in an eigenbasis of $S_t$. These means are bounded by the
+arithmetic means, so duality gives
+$y^2\le G_{S_t}(Z)\operatorname{Tr}S_t O^2$. For a compression of
+$O$ to that support the same upper bound holds, since its square
+is bounded by the compression of $O^2$.
+Taylor's integral formula for the entropy yields
+$\chi=\int_0^1(1-t)G_{S_t}(Z)dt$. When $\rho$ is singular this identity
+follows by first stopping the segment short of $t=1$ and then taking
+the limit. Specifically for an endpoint $s<1$ the integral has kernel
+$(s-t)_+$, which increases to $(1-t)$, while the entropy converges on
+the support of $\rho_0$. Applying weighted Cauchy–Schwarz to the
+reciprocal denominators gives
+
+$$
+ y^2\le 2\chi\operatorname{Tr}\!\left[\frac{2\rho_0+\rho}{3}\,O^2\right].
+ \tag{1063.4}
+$$
+
+If a denominator vanishes for an interior $t$, then $y=0$ by
+the same duality and the estimate holds directly.
+Now $\|O\|_{\mathrm{op}}\le2$. Since
+$(2\rho_0+\rho)/3-B=(\rho_0-Y)/2+Z/3$ and
+$\|Z\|_1\le\sqrt{2\chi}$ by Pinsker, the trace on the right of
+(1063.4) is bounded by $v_o+2e_0+(4/3)\sqrt{2\chi}$.
+Summing the bounds on $|x|,|y|$ and applying Cauchy–Schwarz
+with $v_d+v_o\le1$ proves (1063.1).
+
+For the other estimate let $\Pi_i$ be the projections of the
+pinching. At each output row $i$, the vector
+$\Pi_i O\sqrt\rho$ is the sum of the $m-1$ off-diagonal terms
+$\Pi_i H\Pi_j\sqrt\rho$ for $j\ne i$. Cauchy–Schwarz in each row gives
+$\operatorname{Tr}\rho O^2\le(m-1)\operatorname{Tr}\rho_0 O^2$.
+In the integral for $\chi$ one may therefore bound the denominator
+by $[1+(m-2)t]\operatorname{Tr}\rho_0 O^2$.
+This gives $y^2\le\chi\operatorname{Tr}\rho_0 O^2/I(m-1)
+\le2\chi v_o/I(m-1)$. Combining with the bound on $x$ proves (1063.2).
+The values $I(1)=1/2$ and $I(2)=2\log2-1>1/3$ give the finite
+consequence for two and three blocks. For (1063.3) use
+$8(1-F_0)\le4[-2\log F_0]$ and
+$e_0\le 2\sqrt{1-F_0^2}=O(\sqrt{\Delta_0})$. $\square$
+
+**Corollary 1063.2 (A strict-score necessary condition after pinching).**
+For a retained qubit and $\Delta\to0$, let $\chi/\Delta=\theta$.
+If $e^2>(6+\eta)\Delta$ for a fixed $\eta>0$, then eventually
+
+$$
+ \frac{-2\log F_0}{\Delta_0}
+ \ \ge\ \frac{6+\eta/2-2\theta}{4(1-\theta)}>\frac32 .
+ \tag{1063.5}
+$$
+
+*Proof.* The dimension-independent retained-qubit estimate
+$e_0^2\le10\Delta_0$ of Theorem 741.1 and $\chi\le\Delta$ bound the
+second factor of (1063.1) by $1+O(\sqrt{\Delta})$. Rearrangement
+gives (1063.5). If $\Delta_0=0$, equality in data processing
+gives $\rho_0=Y$ and (1063.1) excludes the strict score at small
+$\Delta$. With zero fidelity the lower bound in (1063.5) holds
+in the extended sense. $\square$
+
+**Proposition 1063.3 (Attainment at any coherence fraction).**
+For every $\theta\in[0,1]$, the bound (1063.3) with $K=3/2$ is
+attained by physical retained-qubit pairs with four one-dimensional
+environmental blocks. The displayed limiting value is
+$6(1-\theta)+2\theta$.
+
+*Proof.* Take the equal-weight sharp-six physical family of
+§1056, using its two diagonal environmental flag positions.
+Denote its source, reference, loss and residual by
+$\rho_6,\sigma_6,\delta_6,e_6$. Thus $\delta_6\to0$,
+$e_6^2/\delta_6\to6$ and its ordinary fidelity loss ratio tends
+to $3/2$. Use its actual varying retained marginals $P,Q$ on
+another two-position environment with reference $Q\otimes I_2/2$
+and source $P\otimes(I_2+tX_2)/2$, where $X_2$ is the off-diagonal
+Pauli matrix on the new positions. Their retained states are
+exactly the same $P,Q$. Pinching the two new positions gives
+source and ordinary return both equal to $P\otimes I_2/2$.
+The coherence loss there is
+$\delta_2(t)=[(1+t)\log(1+t)+(1-t)\log(1-t)]/2$ and the full
+trace residual is $|t|$, giving $t^2/\delta_2\to2$.
+Both components are faithful at small amplitudes.
+
+Take the common direct-sum weight
+$\lambda=6(1-\theta)/(6(1-\theta)+2\theta)$ on the first
+experiment and $1-\lambda$ on the second. The blocks of the
+ordinary return scale with those exact weights because the
+retained likelihood is shared. For $0<\theta<1$ choose $t>0$
+so that $\delta_2(t)=\theta\lambda\delta_6/
+[(1-\theta)(1-\lambda)]$. This is possible by monotonicity near
+zero. The total loss is $\lambda\delta_6+(1-\lambda)\delta_2$
+and the pinching loses precisely $(1-\lambda)\delta_2$.
+The pinched-label fidelity is the weighted sum of the original
+first-block fidelity and one. Its logarithmic ratio tends to
+$3/2$ against $\Delta_0=\lambda\delta_6$. The full residual
+is $\lambda e_6+(1-\lambda)|t|$. Dividing by the square root
+of the total loss gives the limit
+$\sqrt{6\lambda(1-\theta)}+\sqrt{2(1-\lambda)\theta}$.
+Our choice of $\lambda$ makes its square equal to the claimed
+value. At the endpoints use the respective component and,
+if needed, split either position into positive identical
+copies to keep the four-position description. $\square$
+
+## 追加锚（本行以下为增补区）

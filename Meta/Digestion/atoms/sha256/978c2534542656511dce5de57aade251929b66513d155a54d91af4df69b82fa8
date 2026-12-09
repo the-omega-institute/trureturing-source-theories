@@ -1,0 +1,18 @@
+**Corollary 1063.2 (A strict-score necessary condition after pinching).**
+For a retained qubit and $\Delta\to0$, let $\chi/\Delta=\theta$.
+If $e^2>(6+\eta)\Delta$ for a fixed $\eta>0$, then eventually
+
+$$
+ \frac{-2\log F_0}{\Delta_0}
+ \ \ge\ \frac{6+\eta/2-2\theta}{4(1-\theta)}>\frac32 .
+ \tag{1063.5}
+$$
+
+*Proof.* The dimension-independent retained-qubit estimate
+$e_0^2\le10\Delta_0$ of Theorem 741.1 and $\chi\le\Delta$ bound the
+second factor of (1063.1) by $1+O(\sqrt{\Delta})$. Rearrangement
+gives (1063.5). If $\Delta_0=0$, equality in data processing
+gives $\rho_0=Y$ and (1063.1) excludes the strict score at small
+$\Delta$. With zero fidelity the lower bound in (1063.5) holds
+in the extended sense. $\square$
+
