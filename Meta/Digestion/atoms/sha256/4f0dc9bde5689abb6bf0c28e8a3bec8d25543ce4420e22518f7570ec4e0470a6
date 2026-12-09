@@ -1,0 +1,67 @@
+**Proposition 1051.3 (Exact scores and simultaneous physical realization).**
+For $Q=\operatorname{diag}(4/5,1/5)$,
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, $P_0=Q$ and $r=1$,
+take $V=P_e$ and $W_0=\omega C$. The limiting coefficients satisfy
+$$
+\begin{aligned}
+H_*/2&=1+\left(\frac{25}2-\frac{40}3\log2\right)\omega
+       +\left(\frac{6875}{48}-\frac{1750}9\log2\right)\omega^2,\\
+B_*&=1+\frac52\omega+\frac{625}{144}\omega^2,\qquad
+D=Q+\omega\operatorname{diag}(5/3,-5/12).
+\end{aligned}
+\tag{1051.7}
+$$
+The first two are the paired loss and Bures forms, and $D$ is the
+return difference link. With $\omega=-1/10$ the root-fidelity
+score $B_*/H_*$ exceeds $13/25$. With $\omega=-1/16$ the squared
+full trace score $4\|D\|_1^2/H_*$ exceeds $51/25$. These are actual
+partial-trace lower scores in a simultaneous two-parameter limit,
+as described below. At the exactly equal retained pair the full
+trace score is at most $2$ by Pinsker, with equality approached
+by balanced commuting changes on the environment.
+
+*Proof.* In (1051.3) set $u=t/(1+t)$ and
+$d_i=q_i(1-u)+q_j u$ for $j=1-i$. For this direction the two
+limiting residuals agree and have diagonal entries
+$(1-u)[q_i+\omega u(-1/d_i+(q_i/q_j)/d_j)]$.
+Inserting them into (1050.10) gives $H_*/2$ as the integral of
+$2(1-u)\sum_i [q_i+\omega u(-1/d_i+(q_i/q_j)/d_j)]^2/q_i$
+on $[0,1]$. Rational partial fractions give (1051.7).
+Equation (1051.6) gives $D$ directly and $B_*=\sum_i D_i^2/q_i$.
+The geometric-tail bound for the atanh expansion at $1/3$
+encloses $\log2$ between $693147180559/10^{12}$ and
+$693147180560/10^{12}$. Substitution yields the two strict rational
+inequalities. At the trace witness both entries of $D$ are positive.
+
+For any fixed $r>0$ and fixed scaled direction, introduce a second
+small real parameter $\beta$ and take the physical link displacement
+$u=e\beta$ of (1050.11). After cancellation of $e$ in the coordinates,
+the reference and source links are
+$$
+\frac{\beta(W_0+eW_\perp)}{1+r},\qquad
+\frac{\beta[(W_0+eW_\perp)Q^{-1}P_e+eV]}{1+r}
+$$
+respectively, with their physical adjoints in the reverse entries.
+The diagonal products are $Q\otimes\operatorname{diag}(r,1)/(1+r)$
+and $P_e\otimes\operatorname{diag}(r,1)/(1+r)$. The states are
+faithful near $(e,\beta)=(0,0)$ and have precisely the required
+retained outputs. Both axes give sufficient pairs. For $\beta=0$
+they are products. For $e=0$ and $P_0\ne Q$, the retained diagonal
+blocks are $p_i B_i$ and $q_i B_i$ with the same faithful conditional
+environment $B_i$ for each $i$. For $P_0=Q$ the two states agree
+on that axis.
+
+The true loss and $-2\log\mathrm F$ are nonnegative analytic
+functions in the faithful neighborhood. They vanish on both axes,
+and so do their first transverse derivatives by nonnegativity
+on both sides. Both functions therefore factor as $e^2\beta^2$
+times analytic functions, whose leading coefficients are respectively
+$H_{0,r}/[2(1+r)]$ and $B_{0,r}/[2(1+r)]$ by their physical
+$\beta$ Hessians at nonzero $e$ and continuity. The matrix residual
+also vanishes on both axes and factors as $e\beta$ times an
+analytic matrix with leading link $D/(1+r)$ and its adjoint.
+This proves simultaneous convergence along every path with both
+parameters nonzero. For a nonzero scaled direction the loss has
+a positive leading coefficient by Theorem 1051.1. At $r=1$ this
+gives the stated full trace quotient. $\square$
+

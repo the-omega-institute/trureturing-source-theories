@@ -1,0 +1,62 @@
+**Corollary 1051.4 (An attained collective risk on the same states).**
+Consider the explicit fixture of the preceding proposition, with
+$r=1$, $V=P_e$, $W_0=\omega C$, and $\omega=-1/10$ or $-1/16$.
+Let $\rho,Y$ be the physical source and its ordinary return along
+the simultaneous two-parameter realization. Write $H_*,B_*$ for
+the limiting forms on this direction. Along any sequence with
+$e,\beta\to0$ and $N\Delta\to\lambda\in(0,\infty)$, the optimal
+equal-prior error for distinguishing $\rho^{\otimes N}$ and
+$Y^{\otimes N}$ tends to
+$$
+\Phi\!\left(-\sqrt{\lambda B_*/H_*}\right),
+$$
+where $\Phi$ is the standard normal distribution function. A
+four-outcome projective measurement on each copy and a classical
+likelihood test attain this limit.
+
+*Proof.* The actual link matrices in the fixture are Hermitian,
+since $CQ^{-1}C$ is real diagonal. Thus the source, reference and
+return are block diagonal in the eigenbasis of the environmental
+Pauli $S_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Put $h=e\beta$. The physical residual and loss have the expansions
+$$
+\rho-Y=(h/2)D\otimes S_x+o(|h|),\qquad
+\Delta=(h^2/4)H_*+o(h^2),
+$$
+where $D$ is the diagonal return residual of the fixture. In each
+environment block measure in the eigenbasis of the actual $Y$.
+Each of those two bases tends to the retained $Q$ basis because the
+blocks tend to $Q/2$, which has distinct eigenvalues. If $\mathcal D$
+denotes dephasing in this joint measured basis, then $\mathcal D Y=Y$
+and $\|\rho-\mathcal D\rho\|_2=o(|h|)$ by the leading diagonal
+residual. Uniform spectral positivity gives
+$\|\sqrt{\rho}-\sqrt{\mathcal D\rho}\|_2
+\le C\|\rho-\mathcal D\rho\|_2$ by the square-root Sylvester formula.
+The overlap of these canonical amplitudes then yields
+$1-\mathrm F(\rho,\mathcal D\rho)=o(h^2)$. By multiplicativity
+of root fidelity and the fidelity-to-trace bound, replacing
+$\rho^{\otimes N}$ by $(\mathcal D\rho)^{\otimes N}$ costs $o(1)$
+in full trace distance when $Nh^2$ is bounded. Consequently the
+measured likelihood test attains the collective optimum to $o(1)$.
+
+For the four classical outcomes the probabilities under $Y$ tend
+to $q_i/2$ at both environment signs, and the differences under
+$\rho$ are $\pm hD_i/2+o(|h|)$. If $J=4\lambda B_*/H_*$, expansion
+of the logarithm of the probability ratio gives respective
+limiting means $-J/2$ and $J/2$ and limiting variance $J$ for the
+$N$-copy log likelihood. The information is
+$J=\lim Nh^2\sum_i D_i^2/q_i$ because $B_*=\sum_i D_i^2/q_i$.
+The exactly vanishing sum of the probability differences removes
+the first-order mean term. Each log increment is $O(|h|)$ and the
+sum of third absolute centered moments is $O(N|h|^3)\to0$.
+The triangular-array central limit theorem at the zero threshold
+gives error $\Phi(-\sqrt J/2)$ under both labels. $\square$
+
+The paired exponential, resolvent and square-root calculations use
+the physical conventions of §§1047–1050. The analytic transverse
+extension reuses the Sylvester identity and the coercivity argument
+behind §1049, with a separate calculation at the equal-output
+pair. The rational example uses exact partial fractions and
+a certified logarithm enclosure. The collective risk result uses
+the same finite-state witness and its actual return.
+
