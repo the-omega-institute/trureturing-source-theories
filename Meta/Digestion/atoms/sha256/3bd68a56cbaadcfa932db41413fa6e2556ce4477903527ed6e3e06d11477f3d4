@@ -1,0 +1,4 @@
+## 1032. Finite ordinary reconstruction for entangled retained inputs
+
+Use natural logarithms and full trace norm. The partial trace at site $j$ discards $E_j$ from $R_j\otimes E_j$. The faithful or supported reference is $B_j$, with actual retained reference $q_j=\operatorname{Tr}_{E_j}B_j$. All inverses use the retained support. The full reference and channel are the products of the physical local references and partial traces. The product ordinary decoder is denoted by $\mathcal R$. The source on the retained systems can be entangled, and its state is denoted by $F$ with one-site marginals $F_j$. Root fidelity is denoted by $\mathsf F$.
+

@@ -1,0 +1,16 @@
+**Corollary 1032.3 (Global source correlations with product site marginals).** Let the actual fine source $\rho$ be arbitrary across all sites and suppose its one-site fine marginals obey $\rho_j=F_j\otimes\tau_j$. Here $F$ is its actual retained state. Put $b=D(\rho\Vert F\otimes\bigotimes_j\tau_j)$. Then its true loss decomposes as
+$$
+\Delta=b+\sum_j d_j,\qquad
+\|\rho-\mathcal R(F)\|_1\le \sqrt{2b}+\sqrt{8\sum_j\alpha(q_j)d_j}.
+\tag{1032.3}
+$$
+In particular, if each $q_j$ has at most $k$ distinct positive eigenvalues, the squared trace error is at most $(2+8A_k)\Delta$, with $A_k$ from §1029. The same conclusion holds when the local product pairs and the physical pairs have finite loss and $\sum_j\operatorname{Tr}[(\rho_j-F_j\otimes\tau_j)\log B_j]\le0$, with logs taken on the supports.
+
+*Proof.* The product logs give the exact identity for arbitrary $\rho$
+$$
+\Delta=b+\sum_j d_j
+-\sum_j\operatorname{Tr}[(\rho_j-F_j\otimes\tau_j)\log B_j].
+$$
+Indeed the relative entropy $b$ adds the entropy difference between $\rho$ and its product of the retained and separate environment marginals. The remaining terms read only the site marginals against the reference log. Under the first hypothesis the final sum vanishes, and under the second it has the sign needed to bound $b+\sum_j d_j$ by $\Delta$. Apply quantum Pinsker to $\rho$ and $\widetilde\rho$ and Theorem 1032.2 to $\widetilde\rho$ and $\mathcal R(F)$. Scalar Cauchy–Schwarz gives the squared estimate. All comparisons use the actual ordinary map for the product reference. $\square$
+
+
