@@ -1,0 +1,32 @@
+## 1025. Schur complement variance and the entropy removed by flag grouping
+
+Use a retained qubit with basis $h,\ell$, a finite environment $E=\bigoplus_g E_g$, and a fixed positive definite reference profile $W=\bigoplus_g W_g$ in that environmental decomposition. The blocks on each $H\otimes E_g$ are
+$$
+W_g=\begin{pmatrix}A_g&Z_g\\Z_g^*&D_g\end{pmatrix}>0,\qquad
+\operatorname{Tr}_E W=I_2.
+$$
+Here $Z_g$ can be complex and nonnormal. Use $\Sigma_s=(\sqrt{Q_s}\otimes I)W(\sqrt{Q_s}\otimes I)$ with $Q_s=\operatorname{diag}(1,s)/(1+s)$ for $s>0$. The source $\rho=\bigoplus_g\rho_g$ is any density in the same decomposition, with actual marginal $P=\operatorname{Tr}_E\rho$. It can be singular, correlated within a block, and dependent on $s$. The environmental CPTP map $M$ records $g$ and traces out $E_g$. Singletons are allowed, so the channel can keep unmerged classical flags. Write $F_g=\operatorname{Tr}_{E_g}\rho_g$, $m_g=\operatorname{Tr}F_g$, $u_g=(F_g)_{\ell\ell}$. Use natural logarithms and unhalved trace norm. For positive unnormalized arguments use $D(X\Vert Y)=\operatorname{Tr}X(\log X-\log Y)$ with the zero-source contribution zero.
+
+Set
+$$
+\begin{aligned}
+a_g&=\operatorname{Tr}A_g,& b_g&=\operatorname{Tr}Z_g,& d_g&=\operatorname{Tr}D_g,\\
+S_g&=D_g-Z_g^*A_g^{-1}Z_g,& C_g&=\operatorname{Tr}S_g,&
+c_g&=d_g-|b_g|^2/a_g.
+\end{aligned}
+$$
+All $a_g,C_g,c_g$ are positive. In particular
+$$
+c_g-C_g=\left\|A_g^{-1/2} Z_g-\frac{b_g}{a_g}A_g^{1/2}\right\|_2^2.
+\tag{1025.1}
+$$
+Define nonnegative cell budgets
+$$
+\begin{aligned}
+x_g&=D(\rho_g\Vert\operatorname{diag}(A_g,S_g))
+        -D(F_g\Vert\operatorname{diag}(a_g,C_g)),\\
+y_g&=u_g\log(c_g/C_g).
+\end{aligned}
+\tag{1025.2}
+$$
+
