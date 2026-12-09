@@ -1,0 +1,16 @@
+## 1060. Uniform passage from the Hessian to finite states at the near-pure endpoint
+
+Retain the notation of §§1056–1058, including the recentered
+products $A_0=Q\otimes B'$ and $R_0=P\otimes B'$,
+$W=\sigma-A_0$, $X=\rho-R_0$, and $B'=\operatorname{Tr}_R\sigma$.
+The exact loss is $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and $H$
+denotes its product-center Hessian in the directions $(X,W)$.
+Write $S=\sqrt{R_0}$ and $M=(Q^{-1/2}\sqrt P)\otimes I$. Put
+
+$$
+ L=(L_S+R_S)^{-1}X,\qquad
+ K_1=(L_{\sqrt{A_0}}+R_{\sqrt{A_0}})^{-1}W,\qquad
+ G=K_1M,\qquad
+ D_{\rm tan}=X-GS-SG^* .
+$$
+

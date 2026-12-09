@@ -2127,3 +2127,256 @@ after an actual partial trace. It uses the single reference and
 relative chart specified in Theorem 1059.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 1060. Uniform passage from the Hessian to finite states at the near-pure endpoint
+
+Retain the notation of §§1056–1058, including the recentered
+products $A_0=Q\otimes B'$ and $R_0=P\otimes B'$,
+$W=\sigma-A_0$, $X=\rho-R_0$, and $B'=\operatorname{Tr}_R\sigma$.
+The exact loss is $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and $H$
+denotes its product-center Hessian in the directions $(X,W)$.
+Write $S=\sqrt{R_0}$ and $M=(Q^{-1/2}\sqrt P)\otimes I$. Put
+
+$$
+ L=(L_S+R_S)^{-1}X,\qquad
+ K_1=(L_{\sqrt{A_0}}+R_{\sqrt{A_0}})^{-1}W,\qquad
+ G=K_1M,\qquad
+ D_{\rm tan}=X-GS-SG^* .
+$$
+
+**Theorem 1060.1 (Absolute finite transfer at every environmental ratio).**
+There are absolute $p_0,\alpha_0,C>0$ such that in the relative
+chart (1057.2), for $p\le p_0$, $1/2\le h<1$, and
+$\alpha\le\alpha_0$, one has, whenever $\Delta>0$,
+
+$$
+ \begin{aligned}
+ \frac{-2\log\mathrm F(\rho,Y)}{\Delta}
+     &\le \frac{\mathcal N_{R_0}(D_{\rm tan})^2}{H}+C\alpha,\\
+ \left|\frac{\|\rho-Y\|_1^2}{\Delta}
+        -\frac{2\|D_{\rm tan}\|_1^2}{H}\right|&\le C\alpha .
+ \end{aligned}
+ \tag{1060.1}
+$$
+
+The constants are independent of $1-h^2$, environmental dimension,
+all environmental eigenvalue ratios, and the rate of $\Delta$.
+If $\Delta=0$, then $\rho=Y$.
+
+*Proof.* The loss comparison (1057.5) holds with
+$\beta=2\alpha/(1-\alpha)$. From (1056.6)–(1056.7) and the
+environmental link sum in §1056,
+
+$$
+ |e|\,\|K_1\|_2\le C_1\sqrt{p(1+h)H}.
+$$
+
+Since $h\ge1/2$ and $q=1-p\ge3/4$ for small $p$, this gives
+$\|K_1\|_2\le C_2\sqrt H$. The remaining derivative to estimate
+at a collapsing $P$ is $L$.
+
+Write $\Omega_A=\mathrm D\log_A$ and introduce the Hermitian
+matrix $X_*=\Omega_{R_0}^{-1}\Omega_{A_0}W$. The exact Hessian
+expression in §1056 is a quadratic in $X$ with leading form
+$\Omega_{R_0}$ and linear term $-2\operatorname{Re}\langle
+X,\Omega_{A_0}W\rangle$. Completing the square gives
+
+$$
+ H=\langle X-X_*,\Omega_{R_0}(X-X_*)\rangle
+    + H_e(X_*,W).
+$$
+
+The last term is nonnegative because the unconstrained
+relative-entropy Hessian is nonnegative, as is also explicit
+in the square (1056.5). The same scalar logarithmic divided
+difference as in (1059.4) bounds the source root derivative of
+$X-X_*$ by $\sqrt H/2$ in Hilbert–Schmidt norm.
+
+The root derivative of $X_*$ is bounded by $C_3\|K_1\|_2$.
+To see this, let $\lambda_a$ be the high and low eigenvalues
+of $P$, let $q_0=q,\ q_1=p$, and write $O_{au}$ for the overlaps
+between their ordered eigenvectors. In one environmental block
+with weights $b_i,b_j$, use the logarithmic mean
+$\mathcal L(x,y)=(x-y)/(\log x-\log y)$ with its continuous
+diagonal value. The exact matrix coefficient of $(K_1)_{uv,ij}$
+in the $ab,ij$ entry of $(L_S+R_S)^{-1}X_*$ is
+
+$$
+ O_{au}\overline{O_{bv}}\,
+ \frac{\mathcal L(\sqrt{b_i\lambda_a},\sqrt{b_j\lambda_b})}
+      {\mathcal L(\sqrt{b_iq_u},\sqrt{b_jq_v})}.
+ \tag{1060.2}
+$$
+
+Indeed multiplication by $\Omega_{A_0}$ turns the square-root
+derivative entry back into $2/\mathcal L(\sqrt{b_iq_u},
+\sqrt{b_jq_v})$ times that entry, and the inverse logarithmic
+derivative followed by the other root derivative contributes
+$\mathcal L(\sqrt{b_i\lambda_a},\sqrt{b_j\lambda_b})/2$.
+The ratio in (1060.2) is at most
+$\max(\sqrt{\lambda_a/q_u},\sqrt{\lambda_b/q_v})$ by homogeneity
+and coordinate monotonicity of the logarithmic mean, which
+follows from its integral of weighted geometric means.
+If $a=u,\ b=v$, this is at most $\sqrt2$ from
+$\lambda_1\le p$ and $\lambda_0\le1$. Otherwise it is at most
+$p^{-1/2}$, and at least one overlap has magnitude at most
+$2\sqrt p$ by (1057.7) with $p\le1/4$ and $h\le1$.
+Thus all sixteen entries are bounded by an absolute constant.
+The bound passes to the whole Hilbert–Schmidt norm by summing the
+independent environmental blocks. In particular
+
+$$
+ \|L\|_2+\|K_1\|_2\le C_4\sqrt H .
+ \tag{1060.3}
+$$
+
+For the actual amplitudes use $\sqrt\rho=S+L+E_\rho$ and
+$\sqrt\sigma M=S+G+E_Y$. The positive root defect (1050.6)
+gives $\|E_\rho\|_2+\|E_Y\|_2\le C_5\beta\sqrt H$, since
+$\|M\|\le\sqrt2$. Also $\|L\|_2,\|K_1\|_2\le\beta$
+by the relative chart: in an eigenbasis of a center $A$ with
+root eigenvalues $s_i$, the derivative on
+$A^{1/2}BA^{1/2}$ has entries $s_i s_j B_{ij}/(s_i+s_j)$,
+whose Hilbert–Schmidt norm is at most
+$\|A^{1/2}B\|_2\le\|B\|_{\rm op}$. Here each center has trace one.
+
+The skew-adjoint horizontal gauge from (1050.7), with $V=G-L$,
+satisfies $\|V+ST\|_2^2=\mathcal N_{R_0}(D_{\rm tan})^2/2$
+and $\|ST\|_2\le\|V\|_2$. Its bound $\|T\|_{\rm op}\le35\beta$
+is independent of the retained spectral ratios. The kernels
+and their uniform Fourier integral bound are displayed in
+§1050 and allow arbitrary real shifts of the log spectral
+variables. Expanding the actual amplitude $\sqrt\sigma M e^T$
+against $\sqrt\rho$, with the unitary remainder of (1050.8),
+therefore gives
+
+$$
+ 2(1-\mathrm F)\le
+ \left[\sqrt{\mathcal N_{R_0}(D_{\rm tan})^2/2}
+       + C_6\beta\sqrt H\right]^2 .
+$$
+
+The ungauged amplitudes have distance at most $C_7\beta$, hence
+$\mathrm F\ge1-C_8\beta^2$. By (1060.3) and the orthogonal
+projection identity in (1050.7), the leading squared term is
+at most $C_9 H$. Now $-\log F\le(1-F)/F$ and (1057.5) give
+the first bound of (1060.1).
+
+For trace norm, multiply the two actual amplitudes by their
+adjoints and expand. The linear difference is $D_{\rm tan}$.
+Every other term has trace norm at most $C_{10}\beta\sqrt H$
+in total, by the amplitude defect bounds, $\|S\|_2=1$, and
+$\|UV^*\|_1\le\|U\|_2\|V\|_2$. Linear derivative norms are both
+$O(\sqrt H)$ and $O(\beta)$. Also
+$\|D_{\rm tan}\|_1\le2(\|L\|_2+\|G\|_2)=O(\sqrt H)$.
+Squaring after the trace norm triangle inequality and using both
+inequalities in (1057.5) proves the second bound. If $\Delta=0$,
+then $H=0$ and the same amplitude estimates give exact recovery.
+$\square$
+
+**Theorem 1060.2 (Sharp near-pure endpoint with bounded environmental ratios).**
+Suppose $p\to0$, $h\to1$, $\alpha\to0$ in the chart (1057.2),
+and every eigenvalue ratio of $B'$ belongs to $[\eta,\eta^{-1}]$
+for fixed $\eta>0$. Along positive losses the limiting upper
+coefficients of $-2\log \mathrm F/\Delta$ and
+$\|\rho-Y\|_1^2/\Delta$ are respectively $1/2$ and $2$.
+Both are attained by faithful states of environmental dimension two.
+
+*Proof.* It suffices to prove the upper Hessian fidelity quotient
+$1/2+o_\eta(1)$ uniformly on $\eta\le r\le1$ for (1057.6).
+Consider a sequence of normalized links with
+$\mathcal H_{e,r}=1$, take $r\to r_0\in[\eta,1]$, and put
+$s=\sqrt p$. The comparison $H_{0,r}\le(1+h)H_{e,r}$
+and (1056.7) give the compact-ratio bounds
+$z_{00}=pd,\ z_{11}=-pd,\ z_{01}=sa,\ z_{10}=sb$ with
+$a,b,d$ bounded. The same comparison and (1057.10) on a fixed
+middle interval give $J_{00}=O(1)$ and $J_{11}=O(s)$.
+Moreover $J_{01}, J_{10}\to0$. For instance near $v=0$ the
+remainder to $J_{01}$ in (1057.10) is $O(v+p)$, with bounded
+weighted square in the baseline form. The weight
+$1/(rqv+pu)$ has divergent mass there. The same argument near
+$u=0$ applies to $J_{10}$.
+
+The endpoint intervals force $a,b\to0$. Along any subsequence
+where $a,b,d$ converge, at $u=pt$ with fixed $t>0$,
+(1057.10) and $\sin\theta/s\to1$ give
+$Z'_{10}\to r_0 b/(r_0+t)$. The corresponding denominator divided
+by $p$ tends to $t$, since $\lambda_1/p\to0$.
+Fatou's lemma on each compact subinterval of $t>0$ bounds
+$|b|^2\int r_0^2/(t(r_0+t)^2)\,dt$ by one. This integral
+diverges at zero, giving $b=0$. At $v=pt$ the analogous
+$Z'_{01}\to a/(1+r_0t)$ and its denominator divided by $p$
+tends to $r_0t$, so $a=0$.
+
+In the interior of $u\in(0,1)$, the high and mixed residual
+entries of (1057.10) therefore tend to $x= \lim J_{00}$,
+$d r_0v/(r_0v+u)$ and $d u/(r_0v+u)$. To keep the scale of the
+low diagonal without dividing an error by $\sqrt{1-h^2}$, write
+the exact identity
+
+$$
+ Z=X-(rvL_P+uR_P)(rvL_Q+uR_Q)^{-1}W .
+$$
+
+In the rotated low diagonal the second term divided by
+$\sqrt{\lambda_1}$ is $\sqrt{\lambda_1}(rv+u)$ times the
+rotated $11$ entry of $(rvL_Q+uR_Q)^{-1}W$. On any compact
+subinterval of $(0,1)$ this entry is $O_\eta(p^{-1/2})$, by
+the explicit four denominators and $W=z/e$. The scaled term
+is thus $O_\eta(\sqrt{1-h^2})$. The normalization of the
+integral now bounds $X'_{11}/\sqrt{\lambda_1}$, from which
+extract a subsequential limit $f$. Fatou on compact interior
+intervals and then exhaustion give
+
+$$
+ 1\ge J_{r_0}(|x|^2+|d|^2+|f|^2),
+ \qquad J_r=\int_0^1\frac{du}{rv+u}.
+$$
+
+The two mixed costs sum to $|d|^2/(r_0v+u)$ before integration.
+
+For the return, the forward block of the reference root
+derivative $K_1$ in the $Q$ basis tends to the matrix with
+sole entry $-d/(1+\sqrt{r_0})$ in position $11$, by the
+Sylvester denominators. This also specifies the adjoint block.
+In the $P$ basis the forward amplitude derivative is
+$O^*K_1 Q^{-1/2} O\sqrt{\Lambda}$, with $O$ the real
+rotation taking the $P$ eigenvectors as columns. The columns
+of $Q^{-1/2}O\sqrt{\Lambda}$ tend respectively to $(1,1)^{\mathsf T}$
+and zero. The second has norm $O(\sqrt{1-h^2})$.
+Thus the high diagonal derivative of the return tends to zero.
+Its scaled low diagonal derivative also tends to zero, since
+dividing the derivative of $GS+SG^*$ there by $\sqrt{\lambda_1}$
+leaves only the low-column entries of these amplitude derivatives.
+In the mixed entries the return derivatives tend to
+$-\sqrt{r_0}d/(1+\sqrt{r_0})$ and $-d/(1+\sqrt{r_0})$,
+with the first term from the adjoint amplitude multiplied by
+the high root $\sqrt{r_0\lambda_0}$. The source mixed entries
+tend to zero. Hence the normalized numerator tends to
+
+$$
+ \frac{|x|^2+|f|^2}{1+r_0}
+ +\frac{2|d|^2}{(1+\sqrt{r_0})^2}
+ \ \le\ \frac12 J_{r_0}(|x|^2+|d|^2+|f|^2)\ \le\ \frac12
+$$
+
+by the two logarithmic-mean inequalities of §1057. This proves
+the uniform upper bound by subsequences. Global summation
+preserves it, including diagonal environmental blocks from the
+equal-weight formula. Theorem 1060.1 gives the finite fidelity
+bound. The fidelity upper bound on squared full trace distance
+then gives the coefficient $2$.
+
+For attainment take $\sigma=Q\otimes I_2/2$ and
+$\rho=P\otimes\operatorname{diag}((1+t)/2,(1-t)/2)$, with
+$t\to0$. The return is $P\otimes I_2/2$, the true loss is
+$t^2/2+O(t^4)$, the squared full trace distance is $t^2$, and
+the root fidelity is $1-t^2/8+O(t^4)$. The retained parameters
+may approach their endpoint at arbitrary rates within these
+faithful data. $\square$
+
+The reduction (1060.1) is uniform even for escaping environmental
+ratios. A sharp bound for the remaining directional Hessian with
+$h\to1$ and environmental ratios escaping jointly is outstanding.
+
+## 追加锚（本行以下为增补区）
