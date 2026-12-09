@@ -1,0 +1,12 @@
+**Replay and its mathematical role.** The portable implementation is [the §470 replay](../../wu-cubic-field-envelope-470/replay.py), at `docs/develop/wu-cubic-field-envelope-470/replay.py`. With SymPy and python-flint installed, run `python3 -B docs/develop/wu-cubic-field-envelope-470/replay.py` from the repository root. It writes `replay-result.json` beside the script.
+
+The supplied research run executed the complete replay and reported exit status zero. Its arithmetic consists of exact rational SymPy identities and outward Arb evaluation at 192 bits. It constructs the literal signed jumps and rational unitary, checks the CAR identities, computes the actual invariants (470.12)–(470.13), verifies the nonzero complex cycle and parity commutator, and checks (470.8) symbolically. It also reads the energy back independently through the original observable generator, by exact identities, at warm root odds $1$, $23/10$, and $4$.
+
+The replay certifies all polynomial signs and deficit enclosures displayed above, together with the scalar logarithmic comparisons and rational perturbation constants. Its tube receipt records the exact homogeneous lower bound $26919/2500$, mass upper bound $200503/250$, and normalized lower bound $1/100$. Floating-point exploratory values are not acceptance conditions.
+
+The analytic Descartes argument, candidate-envelope reduction and noncommutative derivative estimates prove the continuum statements. The executed arithmetic supplies their finite symbolic and interval obligations; a finite receipt alone does not prove those analytic steps. The delivery checkout produced the same receipt.
+
+**Proof review.** The algebraic and analytic argument received independent ChatGPT Pro review against the arithmetic receipt. The portable replay was separately executed from this delivery checkout.
+
+The literature attribution is `literature-attested` for Wu’s original problem, physical normalization, proposed coefficient, one-mode result, crossing range and tracial case. Theorems 470.1–470.3 are `repo-derived` partial results. Descartes’ rule, Schatten Hölder, Weyl perturbation bounds and trace differentiation retain their classical attribution. No external novelty, Lean/kernel proof, official acceptance or resolution of the original conjecture is asserted.
+

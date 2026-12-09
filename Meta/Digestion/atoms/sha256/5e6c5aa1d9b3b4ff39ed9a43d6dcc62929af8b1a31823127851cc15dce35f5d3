@@ -1,0 +1,72 @@
+**Theorem 470.1 (finite exact physical field envelope).** Fix any trace-one positive semidefinite $\rho$, the jumps (470.1), and a finite common cap $R\ge1$. For either mode, use its actual invariants $(q,A,B)$ from (470.5) and define
+
+$$
+\begin{aligned}
+P(u)={}&-4aq\,u^6+3Au^5+6Bu^4\\
+&+(9-4a)(2q-1)u^3-6Au^2-3Bu+4a(1-q).
+\end{aligned}
+\tag{470.7}
+$$
+
+Then
+
+$$
+f'(u)=\frac{3P(u)}{4u(1+u^3)^2}.
+\tag{470.8}
+$$
+
+On the entire positive axis, $f$ has at most one interior local minimum. Consequently its minimum on $[1,R]$ occurs at $1$, at $R$, or at that unique local minimum if it lies in $(1,R)$. Endpoint ties are permitted.
+
+The minimum of the original normalized deficit over $[1,R]^2$ is
+
+$$
+aS(\rho)+\min_{[1,R]}f_c+\min_{[1,R]}f_w,
+$$
+
+and is attained among at most nine candidate pairs. If at least one mode must attain the cap, at most five distinct pairs are required:
+
+$$
+(R,1),\qquad (R,R),\qquad (R,m_w),\qquad (1,R),\qquad (m_c,R),
+\tag{470.9}
+$$
+
+where $m_j$ is included only when the corresponding interior local minimum exists in $(1,R)$.
+
+*Proof.* Differentiation of (470.6) gives (470.7)–(470.8). The exact replay also checks this identity symbolically.
+
+Suppose first $0<q<1$. In descending degree, the nonzero coefficient signs of $P$, with zeros omitted, have the pattern
+
+$$
+-,\ +,\ +,\ \operatorname{sgn}(2q-1),\ -,\ -,\ +.
+$$
+
+Because $A,B\ge0$ and $9-4a>0$, there are at most three sign changes. Descartes’ rule therefore bounds the number of positive roots, counted with multiplicity, by three. Moreover,
+
+$$
+P(0)=4a(1-q)>0,
+\qquad
+\text{the leading coefficient is }-4aq<0.
+$$
+
+The derivative starts positive near zero and is negative for sufficiently large $u$. Two distinct local minima would consequently require at least five sign-changing positive roots, in the order maximum, minimum, maximum, minimum, maximum. This contradicts the three-root bound. Roots of even multiplicity do not create a local minimum and still consume the multiplicity budget. The polynomial is not identically zero, so $f$ has no flat interval.
+
+If $q=0$ or $q=1$, positivity of $\rho$ implies that it is supported on one occupation plane. The mixed invariants then vanish: $A=B=0$. For $q=0$,
+
+$$
+P(u)=4a-(9-4a)u^3,
+$$
+
+and for $q=1$,
+
+$$
+P(u)=u^3\bigl[(9-4a)-4au^3\bigr].
+$$
+
+Each has only a possible local maximum on $u>0$, so neither produces an additional minimum.
+
+Compactness gives an interval minimizer, and every interior minimizer of this smooth nonconstant function is a local minimum. Separability in (470.6) proves the nine-candidate rectangle reduction. Restriction to the two edges $u_c=R$ and $u_w=R$, with their shared corner counted once, gives (470.9). The case $R=1$ is immediate after identifying duplicate candidates. $\square$
+
+The theorem preserves the actual density and frame data in every rank; it requires neither faithfulness nor spectral simplicity. It does not characterize physical matrices by independently feasible triples $(q,A,B)$, nor does it supply an unqualified numerical decision procedure for arbitrary unrepresented real inputs.
+
+At an attained cold cap, a possible negative state can be transported at fixed $\rho$ to a minimizing warm field. The equal-actual-odds endpoint is nonnegative by Theorem 33.1. Thus the remaining alternatives include the tracial warm endpoint and the unique interior warm minimum. The next theorem shows why the interior alternative cannot be discarded by an endpoint comparison.
+

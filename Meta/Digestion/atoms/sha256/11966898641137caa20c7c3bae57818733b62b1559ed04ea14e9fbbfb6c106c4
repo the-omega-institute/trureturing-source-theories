@@ -1,0 +1,75 @@
+**Theorem 470.2 (genuinely complex four-spectrum endpoint obstruction).** Fix the density (470.10), cold root odds $u_c=R=4$, and the exact original coefficient
+
+$$
+a=\alpha(4)=\frac{15}{28\log4}.
+$$
+
+The unique minimizing warm field on $[1,4]$ satisfies
+
+$$
+\frac{228578}{100000}<u_\ast<\frac{228579}{100000}.
+\tag{470.14}
+$$
+
+The same deficit formula obeys the uniform bound
+
+$$
+\delta(\rho_\ast;4,u,4)>\frac3{200}
+\qquad
+\left(1\le u\le\frac{40001}{10000}\right).
+\tag{470.15}
+$$
+
+For $u>4$, (470.15) is an algebraic extension used for comparison; the physical field family under cap $4$ is $1\le u\le4$. Nevertheless,
+
+$$
+\begin{aligned}
+\delta(\rho_\ast;4,23/10,4)&<\frac2{125},\\
+\delta(\rho_\ast;4,1,4)&>\frac3{10},\\
+\delta(\rho_\ast;4,4,4)&>\frac9{250}.
+\end{aligned}
+\tag{470.16}
+$$
+
+Writing $\delta(u)=\delta(\rho_\ast;4,u,4)$, this gives
+
+$$
+\min\{\delta(1),\delta(4)\}-\delta(23/10)>\frac1{50}.
+\tag{470.17}
+$$
+
+At each physical warm field, the original observable is
+$X_u=G_u^{-1}M_\ast G_u^{-1}$, and its original homogeneous deficit is $802\delta(u)$.
+
+*Proof.* Substitute the exact warm invariants (470.13) and $a=15/(28\log4)$ into (470.7). Outward Arb evaluation at 192 bits gives the following enclosures. The first bracket endpoint in the receipt is reduced as
+$114289/50000=228578/100000$.
+
+| Argument $u$ | Certified enclosure of $P(u)$ |
+| --- | --- |
+| $0$ | $[1.40637328379913334885538390858158251495607816151696992662\ \pm\ 3.83\times10^{-57}]$ |
+| $1$ | $[-4.1788763567523417239276609620121233676055441593810367781\ \pm\ 4.43\times10^{-56}]$ |
+| $114289/50000$ | $[-0.000230420452255029008730047920375884036655496902970431\ \pm\ 5.19\times10^{-55}]$ |
+| $228579/100000$ | $[0.000124693854656353491851716665768791648670920819465749\ \pm\ 7.18\times10^{-55}]$ |
+| $40001/10000$ | $[192.64891162935594409630270835974348260487705727227052673\ \pm\ 7.53\times10^{-54}]$ |
+| $16$ | $[-1635008.7163192432290173001383923271975309038419222731443\ \pm\ 3.97\times10^{-50}]$ |
+
+There are three disjoint sign-crossing positive roots: one in $(0,1)$, one in the bracket (470.14), and one in $(40001/10000,16)$. The Descartes bound in Theorem 470.1 exhausts all positive roots and their multiplicities. Therefore no additional critical point is missed, and the middle root, where the derivative changes from negative to positive, is the unique local minimum.
+
+Evaluation of (470.6) on the entire rational bracket (470.14), rather than at an approximate root, gives the receipt enclosure
+
+$$
+\delta(\rho_\ast;4,u_\ast,4)
+\in[0.01581\ \pm\ 6.43\times10^{-6}].
+\tag{470.18}
+$$
+
+Its lower endpoint exceeds $3/200$. The endpoint values at $1$ and $40001/10000$ also exceed $3/200$. The exact candidate envelope therefore proves (470.15).
+
+For completeness, the executed replay records the following outward enclosures for the remaining comparisons.
+
+| Warm field $u$ | Certified enclosure of $\delta(\rho_\ast;4,u,4)$ |
+| --- | --- |
+| $1$ | $[0.31280648035673805652995166900924690186576619574819203945\ \pm\ 5.48\times10^{-57}]$ |
+| $4$ | $[0.036786497666192906421526863822739054689000923845975852476\ \pm\ 9.62\times10^{-58}]$ |
+| $23/10$ | $[0.01582049381698649656949862667127596767230877937217610662\ \pm\ 2.42\times10^{-57}]$ |
+| $40001/10000$ | $[0.03678735250875441298383083268550459841950585216388967736\ \pm\ 6.02\times10^{-57}]$ |

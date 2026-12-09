@@ -1,0 +1,151 @@
+**Theorem 470.1 (finite exact physical field envelope).** Fix any trace-one positive semidefinite $\rho$, the jumps (470.1), and a finite common cap $R\ge1$. For either mode, use its actual invariants $(q,A,B)$ from (470.5) and define
+
+$$
+\begin{aligned}
+P(u)={}&-4aq\,u^6+3Au^5+6Bu^4\\
+&+(9-4a)(2q-1)u^3-6Au^2-3Bu+4a(1-q).
+\end{aligned}
+\tag{470.7}
+$$
+
+Then
+
+$$
+f'(u)=\frac{3P(u)}{4u(1+u^3)^2}.
+\tag{470.8}
+$$
+
+On the entire positive axis, $f$ has at most one interior local minimum. Consequently its minimum on $[1,R]$ occurs at $1$, at $R$, or at that unique local minimum if it lies in $(1,R)$. Endpoint ties are permitted.
+
+The minimum of the original normalized deficit over $[1,R]^2$ is
+
+$$
+aS(\rho)+\min_{[1,R]}f_c+\min_{[1,R]}f_w,
+$$
+
+and is attained among at most nine candidate pairs. If at least one mode must attain the cap, at most five distinct pairs are required:
+
+$$
+(R,1),\qquad (R,R),\qquad (R,m_w),\qquad (1,R),\qquad (m_c,R),
+\tag{470.9}
+$$
+
+where $m_j$ is included only when the corresponding interior local minimum exists in $(1,R)$.
+
+*Proof.* Differentiation of (470.6) gives (470.7)–(470.8). The exact replay also checks this identity symbolically.
+
+Suppose first $0<q<1$. In descending degree, the nonzero coefficient signs of $P$, with zeros omitted, have the pattern
+
+$$
+-,\ +,\ +,\ \operatorname{sgn}(2q-1),\ -,\ -,\ +.
+$$
+
+Because $A,B\ge0$ and $9-4a>0$, there are at most three sign changes. Descartes’ rule therefore bounds the number of positive roots, counted with multiplicity, by three. Moreover,
+
+$$
+P(0)=4a(1-q)>0,
+\qquad
+\text{the leading coefficient is }-4aq<0.
+$$
+
+The derivative starts positive near zero and is negative for sufficiently large $u$. Two distinct local minima would consequently require at least five sign-changing positive roots, in the order maximum, minimum, maximum, minimum, maximum. This contradicts the three-root bound. Roots of even multiplicity do not create a local minimum and still consume the multiplicity budget. The polynomial is not identically zero, so $f$ has no flat interval.
+
+If $q=0$ or $q=1$, positivity of $\rho$ implies that it is supported on one occupation plane. The mixed invariants then vanish: $A=B=0$. For $q=0$,
+
+$$
+P(u)=4a-(9-4a)u^3,
+$$
+
+and for $q=1$,
+
+$$
+P(u)=u^3\bigl[(9-4a)-4au^3\bigr].
+$$
+
+Each has only a possible local maximum on $u>0$, so neither produces an additional minimum.
+
+Compactness gives an interval minimizer, and every interior minimizer of this smooth nonconstant function is a local minimum. Separability in (470.6) proves the nine-candidate rectangle reduction. Restriction to the two edges $u_c=R$ and $u_w=R$, with their shared corner counted once, gives (470.9). The case $R=1$ is immediate after identifying duplicate candidates. $\square$
+
+The theorem preserves the actual density and frame data in every rank; it requires neither faithfulness nor spectral simplicity. It does not characterize physical matrices by independently feasible triples $(q,A,B)$, nor does it supply an unqualified numerical decision procedure for arbitrary unrepresented real inputs.
+
+At an attained cold cap, a possible negative state can be transported at fixed $\rho$ to a minimizing warm field. The equal-actual-odds endpoint is nonnegative by Theorem 33.1. Thus the remaining alternatives include the tracial warm endpoint and the unique interior warm minimum. The next theorem shows why the interior alternative cannot be discarded by an endpoint comparison.
+
+**Exact complex center.** For $i<j$, let $V_{ij}(z)$ be the identity outside coordinates $i,j$, with the two-coordinate block
+
+$$
+\begin{pmatrix}
+c&-\overline z\,s\\
+zs&c
+\end{pmatrix},
+\qquad
+c=\frac{399}{401},\qquad s=\frac{40}{401},\qquad |z|=1.
+$$
+
+Since $c^2+s^2=1$, these matrices are unitary. Put
+
+$$
+\begin{gathered}
+U=V_{03}(i)V_{01}(1)V_{13}(1),\\
+M_\ast=U\operatorname{diag}(1,2,4,9)U^\ast,\qquad
+T_\ast=\operatorname{Tr}M_\ast^3=802,\qquad
+\rho_\ast=\frac{M_\ast^3}{802}.
+\end{gathered}
+\tag{470.10}
+$$
+
+The density is faithful, with four distinct eigenvalues
+
+$$
+\frac1{802},\qquad \frac8{802},\qquad
+\frac{64}{802},\qquad \frac{729}{802}.
+$$
+
+It mixes the two parity sectors: with
+$\Pi=\operatorname{diag}(1,-1,-1,1)$, its exact parity commutator is nonzero. Its occupation-frame cycle satisfies
+
+$$
+\operatorname{Im}\!\left[
+(\rho_\ast)_{01}(\rho_\ast)_{13}(\rho_\ast)_{30}
+\right]
+=
+-\frac{744982813410308928000}
+{107508728670745863687204001}
+\ne0.
+\tag{470.11}
+$$
+
+The product in (470.11) is invariant under occupation-line rephasing, so no such rephasing makes $\rho_\ast$ real. For a tensor-product density $\sigma\otimes\tau$, the same cycle equals
+$\sigma_{00}\tau_{11}|\sigma_{01}|^2|\tau_{01}|^2$, which is real. Thus $\rho_\ast$ is also nonproduct.
+
+The actual invariants are rational, because
+
+$$
+\rho_\ast^{\,k/3}=\frac{M_\ast^k}{802^{k/3}},
+$$
+
+and the two powers in each mixed trace have total degree three. Exact matrix operations give
+
+$$
+\begin{aligned}
+q_c&=\frac{97064572493700009}{3334575876486725602},\\
+A_c&=\frac{2642467329260179679495870420}
+{43111000196969091338568804401},\\
+B_c&=\frac{9730115731753545287895168889}
+{43111000196969091338568804401},
+\end{aligned}
+\tag{470.12}
+$$
+
+and
+
+$$
+\begin{aligned}
+q_w&=\frac{300660595429012065}{3334575876486725602},\\
+A_w&=\frac{7814994529259653445232397673}
+{43111000196969091338568804401},\\
+B_w&=\frac{17359161335389099170805361764}
+{43111000196969091338568804401}.
+\end{aligned}
+\tag{470.13}
+$$
+

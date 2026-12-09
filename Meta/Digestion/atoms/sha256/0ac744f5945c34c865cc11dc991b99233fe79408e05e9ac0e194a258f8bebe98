@@ -1,0 +1,101 @@
+**Physical normalization.** All traces are ordinary matrix traces, all logarithms are natural, and $0\log0=0$. Use cold-first occupation order $00,01,10,11$, indexed $0,1,2,3$, and the fixed signed CAR jumps
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\\
+J_c=E_{02}+E_{13}=e\otimes I,\qquad
+J_w=E_{01}-E_{23}=Z\otimes e,\\
+Q_j=J_jJ_j^\ast,\qquad N_j=J_j^\ast J_j,\qquad Q_j+N_j=I.
+\end{gathered}
+\tag{470.1}
+$$
+
+In particular, the minus sign in $J_w$ is retained. For root odds $u\ge1$, put
+
+$$
+d_u=\frac{\operatorname{diag}(1,u^3)}{1+u^3},
+\qquad
+\gamma_u=\frac9{4(1+u^3)}.
+$$
+
+For any finite common cap $R\ge1$ and actual root odds $u_c,u_w\in[1,R]$, define
+
+$$
+\begin{gathered}
+D=d_{u_c}\otimes d_{u_w},\qquad G=D^{1/6},
+\qquad \beta_{\mathrm{cap}}=3\log R,\\
+a=\alpha(R)=
+\frac{3(R^2-1)}{4(R^2+R+1)\log R},
+\qquad \alpha(1)=\frac12.
+\end{gathered}
+\tag{470.2}
+$$
+
+Every cap used here is this original common cap. In Theorems 470.2 and 470.3 it is attained by the cold mode.
+
+For a positive semidefinite observable $X$, set $M=GXG$ and $T=\operatorname{Tr}M^3$. With $\{A,B\}=AB+BA$, the positive generator and original homogeneous deficit are
+
+$$
+\begin{aligned}
+K_J(X)&=\frac12\{J^\ast J,X\}-J^\ast XJ,\\
+\mathcal L_j
+&=\frac2{1+u_j^3}K_{J_j}
++\frac{2u_j^3}{1+u_j^3}K_{J_j^\ast},\\
+H_D(M)
+&=\operatorname{Tr}(M^3\log M^3)-T\log T
+-\operatorname{Tr}(M^3\log D),\\
+\Delta_{\mathrm{hom}}(X)
+&=\frac98\operatorname{Tr}\!\left(
+M^2G(\mathcal L_c+\mathcal L_w)(X)G
+\right)-aH_D(M).
+\end{aligned}
+\tag{470.3}
+$$
+
+For $T>0$, write $\rho=M^3/T$. The normalized deficit is exactly
+
+$$
+\begin{aligned}
+\delta(\rho;u_c,u_w,R)
+&=\frac{\Delta_{\mathrm{hom}}(X)}T\\
+&=E_{u_c}(\rho;J_c)+E_{u_w}(\rho;J_w)
+-aD_{\mathrm{rel}}(\rho\Vert D),\\
+D_{\mathrm{rel}}(\rho\Vert D)
+&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),\\
+E_u(\rho;J)
+&=\gamma_u\left[
+u^3\operatorname{Tr}(\rho Q)+\operatorname{Tr}(\rho N)
+-u^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+-u\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)
+\right].
+\end{aligned}
+\tag{470.4}
+$$
+
+This is the directed physical energy of Proposition 2.2 and §460. To see the normalization directly, $GJG^{-1}=u^{-1/2}J$, so
+
+$$
+\begin{aligned}
+G\mathcal L_j(G^{-1}MG^{-1})G
+={}&\frac{\{N,M\}}{1+u^3}
++\frac{u^3\{Q,M\}}{1+u^3}\\
+&-\frac{2u}{1+u^3}J^\ast MJ
+-\frac{2u^2}{1+u^3}JMJ^\ast.
+\end{aligned}
+$$
+
+Taking $\frac98\operatorname{Tr}$ against $M^2$ gives (470.4). Equivalently, in an eigenframe of $M$, each directed spectral coefficient is
+
+$$
+\gamma_u\left(u^3x^3+y^3-u^2x^2y-uxy^2\right)
+=\gamma_u(ux-y)^2(ux+y).
+$$
+
+For every trace-one positive semidefinite $\rho$, the observable
+
+$$
+X=G^{-1}\rho^{1/3}G^{-1}
+$$
+
+realizes that density exactly. Thus varying fields at fixed $\rho$ is an admissible physical family with $X$ transported by the corresponding $G$. It does not hold the original observable $X$ fixed while changing $G$.
+

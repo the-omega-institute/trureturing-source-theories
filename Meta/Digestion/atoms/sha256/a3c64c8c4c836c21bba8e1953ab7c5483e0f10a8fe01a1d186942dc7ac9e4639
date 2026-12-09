@@ -1,0 +1,40 @@
+**Actual invariants and field separation.** Fix a trace-one positive semidefinite $\rho$. For each literal jump $J_j$, define its actual invariants
+
+$$
+q_j=\operatorname{Tr}(\rho Q_j),\qquad
+A_j=\operatorname{Tr}(\rho^{2/3}J_j\rho^{1/3}J_j^\ast),\qquad
+B_j=\operatorname{Tr}(\rho^{1/3}J_j\rho^{2/3}J_j^\ast).
+\tag{470.5}
+$$
+
+They are real and satisfy $0\le q_j,A_j,B_j\le1$. The mixed traces are nonnegative because they pair positive semidefinite matrices; Schatten Hölder and $\|J_j\|_{\mathrm{op}}=1$ give their upper bounds. These numbers come from one physical matrix and its actual powers. They are not independently relaxed parameters.
+
+Let $S(\rho)=-\operatorname{Tr}(\rho\log\rho)$. The contribution of one tensor factor to the Gibbs cross-entropy is
+
+$$
+-\operatorname{Tr}\!\left(\rho\log(d_u\otimes I)\right)
+=3q\log u+\log(1+u^{-3}),
+$$
+
+with the tensor placement changed for the second mode. Hence
+
+$$
+\begin{aligned}
+\delta(\rho;u_c,u_w,R)
+&=aS(\rho)+f_c(u_c)+f_w(u_w),\\
+f(u)
+&=\frac94\frac{qu^3+1-q-Au^2-Bu}{1+u^3}
+-a\left[3q\log u+\log(1+u^{-3})\right].
+\end{aligned}
+\tag{470.6}
+$$
+
+The coefficient $a=\alpha(R)$ remains fixed when the actual fields are optimized below that cap. It satisfies $0<a\le1/2$. Indeed, with $z=\log R>0$,
+
+$$
+\alpha(R)=\frac{3\sinh z}{2z(1+2\cosh z)},
+$$
+
+and comparison of the power-series coefficients gives
+$3\sinh z\le z(1+2\cosh z)$. The value at $R=1$ follows by continuity.
+
