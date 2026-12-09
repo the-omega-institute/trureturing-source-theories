@@ -1,0 +1,36 @@
+**Theorem 72.1 (Prescribing the number of equal heat returns).** For every integer $k\ge1$ there are a fixed finite labelled star with common unit thermal lengths, positive masses, conductivities and densities, and two strictly positive leaf-ground vectors on that star with the same fixed positive centre ground. Their complete centre heat curves are different. In a large positive-shift right half-plane their actual centre resolvent difference has an equivalent
+$$
+ Z_+(s;o,o)-Z_-(s;o,o)
+ = C s^{-\alpha}e^{-2d\sqrt{s}}
+   +O\!\left(|s|^{-\alpha-1/2}e^{-2d\operatorname{Re}\sqrt{s}}\right),
+ \qquad d\in\mathbb N,\quad d\ge k+1,\quad C\ne0 .
+$$
+In particular the first $k$ return powers in $e^{-2\sqrt s}$ agree with their entire algebraic coefficients. The actual instantaneous heat difference satisfies
+$$
+ K_+(t;o,o)-K_-(t;o,o)
+ \sim \frac{C}{\sqrt{\pi d}}(t/d)^{2\alpha-3/2}e^{-d^2/t}.
+$$
+For cumulative heat replace $\alpha$ by $\alpha+1$.
+
+*Proof.* Put $q=k(k+1)+5$, and for $1\le u<v\le q$ put $b_{uv}=u+v$ and $p_{uv}=uv$. For each pair define the physical leaf response in the independent variables $z,Y$ by $f_{uv}(z,Y)=(z^2+b_{uv}Y+p_{uv})^{-1}$. We find rational coefficients $c_{uv}$, not all zero, such that
+$$
+ \sum_{u+v=b}c_{uv}=0 \quad\text{for every }b,\qquad
+ H_j(z):=\sum_{u<v}\frac{c_{uv}(-b_{uv})^j}{((z+u)(z+v))^{j+1}}=0
+ \quad(0\le j<k).
+$$
+There are at most $2q-3$ first constraints. For fixed $j$, multiply by $\prod_{i=1}^q(z+i)^{j+1}$ and set the coefficients of the resulting polynomial to zero. Its degree is at most $(q-2)(j+1)$, so imposing the second constraints costs at most $(q-2)k(k+1)/2+k$ equations. The difference between the number $\binom q2$ of unknowns and the total bound is $k^2+3>0$. Rational linear algebra produces a nonzero vector.
+
+Within each $b$, couple the positive and negative coefficient masses to each other. More explicitly, if their common total is $m_b>0$, a pairing of a positive coefficient $c_i$ and a negative coefficient $c_j$ has mass $w_{ij}=c_i(-c_j)/m_b$. The row sums of this coupling are the positive coefficients and its column sums are the absolute values of the negative coefficients. Use one physical unit-length leaf for each positive entry of the coupling. Give it relaxation coefficient $b$, weight $w=w_{ij}$, admittance $w/b$, conductivity and density both equal to $w/b$, and dynamic mass $w/b^2$. Its two ground-to-mass ratios are respectively the products $p_i,p_j$. These are strictly positive, as are the leaf masses and admittances. Take centre mass and centre ground one. Denote the two reduced leaf-sum difference by $H(z,Y)=\sum c_{uv} f_{uv}(z,Y)$. Distinct pairs have distinct $(b,p)$, so this rational function is nonzero. Indeed in variables $X,Y$ multiply the sum $\sum c_{uv}/(X+b_{uv}Y+p_{uv})$ by the product of its distinct linear denominators and restrict to the zero line of any one denominator. Its residue coefficient is then isolated. Substituting $X=z^2$ is an injective substitution of rational-function fields.
+
+The Taylor coefficients of $H(z,z+w)$ in $w$ are $H_j(z)$ for $j\ge0$. Since $H$ is a nonzero rational function, the first nonzero coefficient occurs at some finite $m\ge k$. Its rational Laurent expansion at infinity has a nonzero leading coefficient $a$, with $H_m(z)=az^{-\nu}+O(|z|^{-\nu-1})$ and integer $\nu\ge2m+2$. For the physical substitution, $w=z(\coth z-1)=2ze^{-2z}(1+O(e^{-2\operatorname{Re}z}))$. The exact finite geometric expansion of each leaf denominator gives
+$$
+ H(z,z+w)= w^m H_m(z)+O(|w|^{m+1}|z|^{-2m-4}).
+$$
+The bound is uniform for large $|s|$ in $\operatorname{Re}s>0$ with $z=\sqrt s$ on the principal branch, since the denominators at $Y=z$ are uniformly of order $|z|^2$ there. The remainder after the physical substitution is exponentially smaller than $z^{m-\nu}e^{-2mz}$, uniformly on that half-plane for large $|s|$, since $\operatorname{Re}z\ge |z|/\sqrt2$. The same formulas give a convergent expansion in the exponential variable near zero with rational coefficients in $z$ at each exponential order.
+
+By the exact current-to-temperature resolvent of Theorem 69.1,
+$$
+ Z_+-Z_-=Z_+ Z_- z^2\operatorname{csch}^2 z\,H(z,z\coth z).
+$$
+Here $Z_+Z_-=z^{-4}(1+O(|z|^{-1}))$. The double cosecant gives $4e^{-2z}(1+O(e^{-2\operatorname{Re}z}))$. Thus $d=m+1$, $2\alpha=\nu-m+2$ and $C=2^{m+2}a$ give the asserted resolvent asymptotics, and the expansion has zero coefficients at all exponential orders below $d$. Equivalently the genuine heat curves are different by the nonzero leading term. The homogeneous contour estimates of Theorem 70.1 apply on $s=(d/t)^2+i(d/t)^{3/2}u$ with the real-part bound (66.17). The leading term has the stated saddle constant, and the uniform absolute remainder inverts to $O(t)$ of that scale. In detail, including the contour measure, its inverse absolute integral is bounded by a constant times $(t/d)^{2\alpha-1/2}e^{-d^2/t}$ times the integral of $e^{-c u^2}+e^{-c\sqrt{|u|}}$, by $|s|\ge(d/t)^2$ and (66.17). The exponent of $t/d$ comes from the additional half power of $s$ and the contour Jacobian. The two integrable terms bound the inner region and its tails. Division by $s$ gives the stated cumulative equivalent. $\square$
+

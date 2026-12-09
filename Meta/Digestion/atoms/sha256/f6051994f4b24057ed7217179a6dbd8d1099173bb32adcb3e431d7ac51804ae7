@@ -1,0 +1,11 @@
+**Example 72.3 (A third-return separation).** Take $q=8$ and the following coefficients in order of increasing $v$ within each row $u$. They give $H_0=H_1=0$ and $H_2(z)=-2073600z^{-10}+O(|z|^{-11})$. Hence $d=3$, $\alpha=5$ and $C=-33177600$ for the physical stars built in Theorem 72.1.
+
+| $u$ | $c_{u,u+1},\ldots,c_{u,8}$ |
+| ---: | --- |
+| 1 | $0,0,-27,1024,-5250,8640,-4459$ |
+| 2 | $27,-1024,4914,-3072,-9125,8640$ |
+| 3 | $336,-5568,12879,-3072,-5250$ |
+| 4 | $705,-5568,4914,1024$ |
+| 5 | $336,-1024,-27$ |
+| 6 | $27,0$ |
+| 7 | $0$ |

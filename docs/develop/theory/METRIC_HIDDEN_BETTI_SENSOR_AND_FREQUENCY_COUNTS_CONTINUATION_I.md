@@ -1982,3 +1982,74 @@ $$
 with an independent standard normal $W$. Under each label this has the correct mean and variance. Apply the same transformation to each fresh $Z$ in order, conditioning on the past simulated responses and the private seed. The resulting entire transcript has the required law under both labels. Thus the fixed repeated age weakly dominates every causal policy, and its equal-prior error has the stated standard Gaussian formula. Finally, for either equivalent $C t^a e^{-4/t}$ from Theorem 71.1 the comparison is uniform for all $0<t\le T$ as $T\downarrow0$ by the definition of asymptotic equivalence. That function is increasing, giving the claim about $M_T$. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 72. Arbitrarily delayed heat separation on physical stars
+
+**Theorem 72.1 (Prescribing the number of equal heat returns).** For every integer $k\ge1$ there are a fixed finite labelled star with common unit thermal lengths, positive masses, conductivities and densities, and two strictly positive leaf-ground vectors on that star with the same fixed positive centre ground. Their complete centre heat curves are different. In a large positive-shift right half-plane their actual centre resolvent difference has an equivalent
+$$
+ Z_+(s;o,o)-Z_-(s;o,o)
+ = C s^{-\alpha}e^{-2d\sqrt{s}}
+   +O\!\left(|s|^{-\alpha-1/2}e^{-2d\operatorname{Re}\sqrt{s}}\right),
+ \qquad d\in\mathbb N,\quad d\ge k+1,\quad C\ne0 .
+$$
+In particular the first $k$ return powers in $e^{-2\sqrt s}$ agree with their entire algebraic coefficients. The actual instantaneous heat difference satisfies
+$$
+ K_+(t;o,o)-K_-(t;o,o)
+ \sim \frac{C}{\sqrt{\pi d}}(t/d)^{2\alpha-3/2}e^{-d^2/t}.
+$$
+For cumulative heat replace $\alpha$ by $\alpha+1$.
+
+*Proof.* Put $q=k(k+1)+5$, and for $1\le u<v\le q$ put $b_{uv}=u+v$ and $p_{uv}=uv$. For each pair define the physical leaf response in the independent variables $z,Y$ by $f_{uv}(z,Y)=(z^2+b_{uv}Y+p_{uv})^{-1}$. We find rational coefficients $c_{uv}$, not all zero, such that
+$$
+ \sum_{u+v=b}c_{uv}=0 \quad\text{for every }b,\qquad
+ H_j(z):=\sum_{u<v}\frac{c_{uv}(-b_{uv})^j}{((z+u)(z+v))^{j+1}}=0
+ \quad(0\le j<k).
+$$
+There are at most $2q-3$ first constraints. For fixed $j$, multiply by $\prod_{i=1}^q(z+i)^{j+1}$ and set the coefficients of the resulting polynomial to zero. Its degree is at most $(q-2)(j+1)$, so imposing the second constraints costs at most $(q-2)k(k+1)/2+k$ equations. The difference between the number $\binom q2$ of unknowns and the total bound is $k^2+3>0$. Rational linear algebra produces a nonzero vector.
+
+Within each $b$, couple the positive and negative coefficient masses to each other. More explicitly, if their common total is $m_b>0$, a pairing of a positive coefficient $c_i$ and a negative coefficient $c_j$ has mass $w_{ij}=c_i(-c_j)/m_b$. The row sums of this coupling are the positive coefficients and its column sums are the absolute values of the negative coefficients. Use one physical unit-length leaf for each positive entry of the coupling. Give it relaxation coefficient $b$, weight $w=w_{ij}$, admittance $w/b$, conductivity and density both equal to $w/b$, and dynamic mass $w/b^2$. Its two ground-to-mass ratios are respectively the products $p_i,p_j$. These are strictly positive, as are the leaf masses and admittances. Take centre mass and centre ground one. Denote the two reduced leaf-sum difference by $H(z,Y)=\sum c_{uv} f_{uv}(z,Y)$. Distinct pairs have distinct $(b,p)$, so this rational function is nonzero. Indeed in variables $X,Y$ multiply the sum $\sum c_{uv}/(X+b_{uv}Y+p_{uv})$ by the product of its distinct linear denominators and restrict to the zero line of any one denominator. Its residue coefficient is then isolated. Substituting $X=z^2$ is an injective substitution of rational-function fields.
+
+The Taylor coefficients of $H(z,z+w)$ in $w$ are $H_j(z)$ for $j\ge0$. Since $H$ is a nonzero rational function, the first nonzero coefficient occurs at some finite $m\ge k$. Its rational Laurent expansion at infinity has a nonzero leading coefficient $a$, with $H_m(z)=az^{-\nu}+O(|z|^{-\nu-1})$ and integer $\nu\ge2m+2$. For the physical substitution, $w=z(\coth z-1)=2ze^{-2z}(1+O(e^{-2\operatorname{Re}z}))$. The exact finite geometric expansion of each leaf denominator gives
+$$
+ H(z,z+w)= w^m H_m(z)+O(|w|^{m+1}|z|^{-2m-4}).
+$$
+The bound is uniform for large $|s|$ in $\operatorname{Re}s>0$ with $z=\sqrt s$ on the principal branch, since the denominators at $Y=z$ are uniformly of order $|z|^2$ there. The remainder after the physical substitution is exponentially smaller than $z^{m-\nu}e^{-2mz}$, uniformly on that half-plane for large $|s|$, since $\operatorname{Re}z\ge |z|/\sqrt2$. The same formulas give a convergent expansion in the exponential variable near zero with rational coefficients in $z$ at each exponential order.
+
+By the exact current-to-temperature resolvent of Theorem 69.1,
+$$
+ Z_+-Z_-=Z_+ Z_- z^2\operatorname{csch}^2 z\,H(z,z\coth z).
+$$
+Here $Z_+Z_-=z^{-4}(1+O(|z|^{-1}))$. The double cosecant gives $4e^{-2z}(1+O(e^{-2\operatorname{Re}z}))$. Thus $d=m+1$, $2\alpha=\nu-m+2$ and $C=2^{m+2}a$ give the asserted resolvent asymptotics, and the expansion has zero coefficients at all exponential orders below $d$. Equivalently the genuine heat curves are different by the nonzero leading term. The homogeneous contour estimates of Theorem 70.1 apply on $s=(d/t)^2+i(d/t)^{3/2}u$ with the real-part bound (66.17). The leading term has the stated saddle constant, and the uniform absolute remainder inverts to $O(t)$ of that scale. In detail, including the contour measure, its inverse absolute integral is bounded by a constant times $(t/d)^{2\alpha-1/2}e^{-d^2/t}$ times the integral of $e^{-c u^2}+e^{-c\sqrt{|u|}}$, by $|s|\ge(d/t)^2$ and (66.17). The exponent of $t/d$ comes from the additional half power of $s$ and the contour Jacobian. The two integrable terms bound the inner region and its tails. Division by $s$ gives the stated cumulative equivalent. $\square$
+
+**Corollary 72.2 (An arbitrary exponential scale in causal decisions).** For the pair in Theorem 72.1, let every query at a chosen age in $(0,T]$ have independent real Gaussian noise of standard deviation $\delta>0$. With $N$ queries, the optimal equal-prior testing error over causal policies with a private seed is $\mathsf\Phi(-\sqrt N\,M_T/(2\delta))$, where $M_T$ is the supremum of the absolute heat difference over the age window. It satisfies
+$$
+ M_T\sim \frac{|C|}{\sqrt{\pi d}}(T/d)^{2\alpha-3/2}e^{-d^2/T}
+$$
+for instantaneous heat, and the analogous equivalent with $\alpha+1$ for cumulative heat. Thus at fixed noise, keeping the error below any fixed number in $(0,1/2)$ requires and suffices to have $N$ of order $T^{3-4\alpha}e^{2d^2/T}$ for instantaneous heat.
+
+*Proof.* The affine Gaussian simulation of Corollary 71.2 applies to these two fixed response functions. In detail, write $m(t)$ and $d(t)$ for their mean midpoint and difference, and choose a maximizing age $t_*$ with $|d(t_*)|=M_T$. From a fresh independent observation $Z$ at $t_*$ and an independent standard normal $W$, generate the value
+$$
+ m(t)+\frac{d(t)}{d(t_*)}(Z-m(t_*))
+       +\delta\sqrt{1-\bigl(d(t)/d(t_*)\bigr)^2}\,W.
+$$
+It has the correct Gaussian variance and conditional mean under both labels. Simulating with fresh independent draws at each step reproduces the full causal transcript, including conditioning on the original private seed. Repeating the best age is itself allowed and its equal-prior error gives the claimed optimum. For small $T$ their maximal absolute difference is asymptotic to its equivalent at $T$ since the leading function is increasing on the interval and the relative asymptotic bounds are uniform on $(0,T]$. Substitution into the exact Gaussian error expression gives the result. $\square$
+
+The construction works on one fixed star for each prescribed $k$. Both ground vectors are chosen before the observation window or the private seed. It uses the physical heat supplier of §§65–66 and the same equal-thermal-length current matrix as §§69 and 71.
+
+**Example 72.3 (A third-return separation).** Take $q=8$ and the following coefficients in order of increasing $v$ within each row $u$. They give $H_0=H_1=0$ and $H_2(z)=-2073600z^{-10}+O(|z|^{-11})$. Hence $d=3$, $\alpha=5$ and $C=-33177600$ for the physical stars built in Theorem 72.1.
+
+| $u$ | $c_{u,u+1},\ldots,c_{u,8}$ |
+| ---: | --- |
+| 1 | $0,0,-27,1024,-5250,8640,-4459$ |
+| 2 | $27,-1024,4914,-3072,-9125,8640$ |
+| 3 | $336,-5568,12879,-3072,-5250$ |
+| 4 | $705,-5568,4914,1024$ |
+| 5 | $336,-1024,-27$ |
+| 6 | $27,0$ |
+| 7 | $0$ |
+
+To check the coefficient residue identities, multiply $H_j$ by $\prod_{i=1}^8(z+i)^{j+1}$ for $j=0,1$. The polynomials vanish, and all sums over $u+v=b$ are zero. For $j=2$, cancellation of common factors gives
+$$
+H_2(z)=-\frac{414720 z^2(5z^4+90z^3+515z^2+990z+616)}{\prod_{i=1}^8(z+i)^2}.
+$$
+
+## 追加锚（本行以下为增补区）
