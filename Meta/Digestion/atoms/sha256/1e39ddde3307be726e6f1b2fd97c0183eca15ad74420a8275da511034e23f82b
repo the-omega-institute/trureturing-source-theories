@@ -1,0 +1,11 @@
+## 98. Physical witness-plane filtering above the spectral ridge
+
+Use the original one-block experiment at contrast $h=1$, with $E=E_{\rm pair}(1)$, $p_*=e^{-ET}$ and the central physical substates $Q_\delta$ of Definition 94.1. All sectors keep their endpoint and parity weights. Let $K_p$ be the physical spectral functional of Proposition 94.3. Suppose $N=\lfloor T/7\rfloor$ and put
+$$
+ p_{\rm inf}=\frac{224336663936}{5635986328125},\quad
+ \beta_{\rm pl}=\frac{7891499}{223466851793111},\quad
+ \kappa=\sqrt{1-\beta_{\rm pl}},\quad
+ d(t)=D_{\rm Bern}(t\Vert p_{\rm inf})/7,\quad
+ g(t)=-(2t/7)\log\kappa .
+$$
+

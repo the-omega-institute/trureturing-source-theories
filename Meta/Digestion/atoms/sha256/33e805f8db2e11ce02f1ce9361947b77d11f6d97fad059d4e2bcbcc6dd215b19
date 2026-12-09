@@ -1,0 +1,19 @@
+**Theorem 99.2 (Shortened class comparison in a segmented supply).** Use Definition 94.1 with any fixed contrast $0<h\le1$, and designate one original block of length $L\ge5$. Let $B_\delta$ be the corresponding class Gram after reducing exactly that block's length by four and keeping the longer supply's column labels, with absent coefficients set to zero. There exists $c_h>0$ depending only on $h$ such that each original joint Gram satisfies
+$$
+ G\succeq c_h\operatorname{diag}(B_0,B_h)-c_h\,4(17/25)^{L-4}I.
+$$
+If $B=o(T)$ is the number of original blocks and $(-\log(17/25))\liminf L/T>E_{\rm pair}(h)$, then the visiting deletion error is exponentially smaller than the smallest dyadic ridge in §94.4. In that regime the Schur comparison of §97.4 applies to the actual shortened covariances.
+
+*Proof.* Refine the existing aggregate count coordinate $n$ into the per-block counts $e$. The map from aggregate to refined rows multiplies the copy of $u[n]$ at a genuine row $e$ by $\sqrt{N_z(e)/N_z(n)}$. This is an isometry because the refined counts partition each original legal path set. The common-frame amplitude of a refined row has its original monomial and weight $3^{-B/2}\sqrt{N_z(e)}$. Use the analogous isometry on the shorter supply and its row projection $V$ onto paths visiting all three vertices in the designated block. This property is determined by that block's counts and endpoints.
+
+For each degree-two loop monomial with exponent vector $s$, insert $2s_v$ loops at the first occurrence of $v$ in that shorter block. This injects legal shorter paths of any visiting row $e'$ into longer paths at row $e$. Coordinates and global parity are preserved. For fixed $s$ the count map is injective, and multiplying the longer coordinate by $\sqrt{N_z(e')/N_z(e)}$ defines a contraction into the visiting rows. Under this map the multiplicities cancel exactly, leaving the visiting shorter amplitude times $q^s$. The number of physical blocks and the frame and parity weights are the same.
+
+In the loop coordinates of §96.2, $\tau=1$ and $xy=(1+\delta)^2$. The quadratics
+$$
+ s_0=((1+h)^2\tau^2-xy)/((1+h)^2-1),\qquad
+ s_h=(xy-\tau^2)/((1+h)^2-1)
+$$
+are the class indicators. If $C_\delta$ is the sum of the absolute monomial coefficients of the appropriate quadratic, its linear combination of the contractions has norm at most $C_\delta$. Applying both to the joint synthesis gives the visiting comparison with $c_h=1/(C_0^2+C_h^2)$. The deletion of nonvisiting rows costs positive trace at most $4(17/25)^{L-4}$ summed over sectors and both classes. For any fixed omitted vertex, the physical stationary start avoids it with probability $2/3$, and each transition avoids it with probability at most $17/25$. Sum over vertices and classes and use Parseval and the coefficient weight bound as in Theorem 99.1. The resulting local Loewner error is at most the global trace. Under the stated margin it is $o(e^{-ET}/\bar d_T)$ since $\log\bar d_T=o(T)$. Hence it is negligible at each original dyadic ridge. Minimization over the other class yields the Schur comparison. $\square$
+
+These estimates retain the actual weighted cross source. Establishing rate $E$ still requires an upper bound on that source. The finite replay verifies the symbolic selectors and the path insertion and deletion multiplicities.
+

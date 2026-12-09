@@ -1,0 +1,12 @@
+**Theorem 99.1 (Inflation with Fourier multiplication).** In the one-block experiment of §98, let $G_{\delta,T,\nu}$ be its original class Gram. Extend the original length-$T$ column indices by their translates through $-2,\ldots,2$ to form the enlarged length-$(T-4)$ class Gram $B_{\delta,\nu}^{\rm ext}$, using the same orientation and parity weights. For each vertex $v$ set $M_{\delta,v}$ to be the bandwidth-two coefficient multiplication by $q_{\delta,vv}^2$, acting from the original labels to the enlarged shorter labels. Then
+$$
+ G_{\delta,T,\nu}\preceq \binom T4\sum_{v=0}^2
+     M_{\delta,v}^*B_{\delta,\nu}^{\rm ext} M_{\delta,v}+R_{\delta,T,\nu},
+ \qquad
+ \sum_\nu\operatorname{Tr} R_{\delta,T,\nu}
+ \le 10(T+1)^9(17/25)^{T-9}
+$$
+for $T\ge40$. Here $R_{\delta,T,\nu}$ is the positive Gram contribution of rows with at most three loops at each vertex.
+
+*Proof.* For any remaining count row $n$ select the smallest $v$ for which $n_{vv}\ge4$. Removing four loops there preserves the endpoints and parity, and the word and the four removed positions determine the original word. Thus with $n'=n-4e_{vv}$ the actual multiplicities obey $N_z(n)\le\binom T4 N_z(n')$. For fixed $v$ the mapping of counts is injective. The longer monomial is the shorter monomial multiplied by $q_{\delta,vv}^2$. In the Fourier coefficients, if $b_h$ denotes its $h$th coefficient, then $(M_{\delta,v}u)_l=\sum_{h=-2}^2 b_h u_{l+h}$ separately in each orientation. The longer row is exactly the multiplied shorter row times $\sqrt{N_z(n)/N_z(n')}$. This preserves all physical factors. Squaring and summing over rows gives the Gram inequality. By Parseval and $\alpha_\epsilon\le\prod_e q_e^{\epsilon_e}$ the exception trace is bounded by the probability of at most nine loop transitions. Each transition has conditional loop probability at least $8/25$, so the binomial lower tail bounds it by $\sum_{j=0}^9\binom Tj(8/25)^j(17/25)^{T-j}$, which proves the stated estimate. $\square$
+

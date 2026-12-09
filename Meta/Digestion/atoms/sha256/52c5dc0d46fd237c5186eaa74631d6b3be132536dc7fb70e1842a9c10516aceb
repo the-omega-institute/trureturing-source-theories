@@ -1,0 +1,23 @@
+**Theorem 98.1 (Exponential overlap bound above the physical ridge).** In each sector let $C^>$ be the overlap matrix of the normalized physical eigenvectors of the two classes whose eigenvalues exceed $p_*$. With $\rho=-\log(1-\beta_{\rm pl})/203>0$,
+$$
+ \max_\nu\|C_\nu^>\|\le e^{-\rho T/2+O(1)},\qquad
+ \sum_\nu\|C_\nu^>\|_{\rm F}^2\le e^{-\rho T+O(\log(T+1))}.
+$$
+The precise Schur complement of the original joint label Gram restricted to these spectral spaces, with any added common ridge $u\ge0$, is bounded below by $(1-e^{-\rho T+O(1)})(G_\delta^>+uI)$ in the appropriate class.
+
+*Proof.* Apply the seven-edge witness-plane filter of base §19 to the original path space. Its good projection $P_+$ retains patterns with at least $tN$ informative windows. The complement $P_-$ has physical class mass at most $b_T=e^{-ND_{\rm Bern}(t\Vert p_{\rm inf})}$. The good overlap on the two physical class spans has operator norm at most $\kappa^{tN}$. To see the local cosine directly, the two witness-plane squared norm pairs $(S,V)$ are $(11/5,20/3)$ and $(3,12)$. The class lines have orthonormal coordinates proportional to $(C_\delta/\sqrt S,(1-C_\delta)/\sqrt V)$, where $C_\delta=1/3+r^2(1+\delta)^2/[6(1+2r)^2]$. Their squared cosine deficits are
+$$
+ \frac{SV(C_1-C_0)^2}
+ {[(1-C_0)^2S+C_0^2V][(1-C_1)^2S+C_1^2V]} .
+$$
+The first is $\beta_{\rm pl}$ and the second is $35153041/976590160348405>\beta_{\rm pl}$. Products of the bounds hold within each good pattern, and the patterns and cut tuples are orthogonal.
+
+Both witness vectors within each plane have the same directed-count parity. The four-loop and paired two-loop profiles contribute even counts, and in the padded two-edge backbone the one odd padding loop is fixed by the cut tuple. Each plane projection therefore commutes with parity, as do the cut tuple and pattern projections. Restricting to an actual parity mask preserves the good overlap bound. The moment sandwich $Q_\delta\preceq A_\delta^\Pi$, where $A_\delta^\Pi$ is the actual Haar parity output, gives $\operatorname{Tr}(Q_\delta P_-)\le b_T$ after summing the sectors.
+
+The retained physical spectral projection $\Pi_\delta^>$ satisfies $p_*\Pi_\delta^>\preceq Q_\delta$. Consequently $\operatorname{Tr}(\Pi_\delta^>P_-)\le b_T/p_*$. The bad overlap factors through $P_-\Pi_\delta^>$, whose squared Hilbert–Schmidt norm is this trace. The good overlap has norm at most $\kappa^{tN}$ and squared Frobenius norm at most $r_T\kappa^{2tN}$ over all sectors, where $r_T=O(T)$ is the sum of smaller class ranks. Therefore
+$$
+ \max_\nu\|C_\nu^>\|\le\kappa^{tN}+b_T/p_*,\qquad
+ \sum_\nu\|C_\nu^>\|_{\rm F}^2\le 2r_T\kappa^{2tN}+2(b_T/p_*)^2 .
+$$
+Use $t=1/29$. The base §19 entropy estimate gives $d(t)>73/1400000>E$ and the exact rational comparison $2(73/1400000-158/3110321)>\beta_{\rm pl}/[203(1-\beta_{\rm pl})]\ge\rho$ puts the bad part below the displayed exponents. The regularized cross block is $C_\nu^>$ multiplied by diagonal contractions with entries $\sqrt{\lambda/(\lambda+u)}$ on the two sides. The Schur formula now gives the stated bound for the original retained spectrum. $\square$
+
