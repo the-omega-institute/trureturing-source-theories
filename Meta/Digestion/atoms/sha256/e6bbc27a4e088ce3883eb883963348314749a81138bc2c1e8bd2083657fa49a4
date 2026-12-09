@@ -1,0 +1,12 @@
+## 1011. Joint small-diagonal and many-copy limits of the central Bayes risk
+
+At the central retained mean $u=0$, let $X_a(\delta)=\mathfrak X_a(\delta)$ be the exact squared-overlap envelope of Theorem 1007.1 at prescribed loss $\delta>0$. Let $B_{a,N}(\pi,\delta)$ be the minimum binary Bayes error in this central class at fixed $a$ and loss, with $N$ copies and prior $\pi$ on the source. Write
+$$
+\begin{aligned}
+r_\pi(p)&=\frac{1-\sqrt{1-4\pi(1-\pi)p}}{2},\\
+E_a(\delta)&=\delta+\log X_a(\delta),\\
+\Phi_a(\delta)&=\log\!\left(1+(1-e^{-\delta})(2\sqrt a\,e^{\delta/2}+a e^\delta)\right).
+\end{aligned}
+$$
+The absolute benchmark from Corollary 1010.2 is $r_\pi(e^{-N\delta})$.
+
