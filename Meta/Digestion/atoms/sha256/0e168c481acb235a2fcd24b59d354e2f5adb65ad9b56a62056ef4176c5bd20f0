@@ -1,0 +1,55 @@
+**Proposition 1081.5 (Unbounded conditional mean square at the same actual states).** In the same equatorial slice take instead
+$$
+ z_+=1,\quad z_-=-1,\qquad
+ w_+=\frac{1+m}{2},\quad w_-=\frac{1-m}{2},\qquad
+ U=\operatorname{diag}(1,-1),\quad \tau=\operatorname{diag}(w_+,w_-).
+$$
+Both weights are positive for $m<1$, their phase mean is exactly $m$, and the actual faithful physical states and return, written in the two environmental flags, are
+$$
+ \rho=w_+A\oplus w_-A,\qquad
+ \sigma=w_+B\oplus w_-ZBZ,\qquad
+ Y_{\rm P}=w_+T_+\oplus w_-ZT_-Z,
+$$
+$$
+ T_\pm=\frac{(1\mp mr^2)I+r(1\mp m)X}{2\eta^2},\qquad
+ \operatorname{Tr}T_\pm=\frac{1\mp mr^2}{\eta^2},\qquad
+ w_+\operatorname{Tr}T_++w_-\operatorname{Tr}T_-=1.          \tag{1081.11}
+$$
+Thus both physical return flags are retained, including their nontrivial masses. Their weighted residual traces are respectively $mr^2s/(2\eta^2)$ and $-mr^2s/(2\eta^2)$; they cancel globally. Without renormalizing either conditional matrix, let
+$$
+ M_2=\mathbb E\|A-T_z\|_1^2.
+$$
+At these very states,
+$$
+ \|A-T_\pm\|_1=\frac{r(1\mp m)}{\eta^2},\qquad
+ e=e_C=\frac{rs}{\eta^2},\qquad
+ M_2=\frac{r^2s}{\eta^4},\qquad
+ \Delta=\frac12\log\frac{\eta^2}{\gamma^2},               \tag{1081.12}
+$$
+and, for each fixed $0<r<1$,
+$$
+ \lim_{m\uparrow1}\frac{M_2}{\Delta}=\frac2{1-r^2},\qquad
+ \lim_{m\uparrow1}\frac{e^2}{\Delta}=0.                  \tag{1081.13}
+$$
+Consequently there is no finite constant $K$ such that $M_2\le K\Delta$ uniformly even on this faithful four-dimensional slice, although its actual squared residual satisfies the sharp bound $e^2\le2\Delta$ of Theorem 1081.4.
+
+*Proof.* Substitute $x=\pm1$ into (1081.9) and average with both stated weights. The first moment gives $rs/\eta^2$, and the second gives $r^2s/\eta^4$. All formulas refer to the same two states, their actual return and their actual loss. Since $\eta^2=\gamma^2+r^2s$,
+$$
+ \Delta=\frac{r^2s}{2\gamma^2}+O_r(s^2),
+$$
+which proves (1081.13). First taking $m\uparrow1$ at fixed faithful $B$, then $r\uparrow1$, makes the second-moment ratio arbitrarily large.
+
+There is also an exact finite rational witness above ten. Take $r=9/10$ and $m=999/1000$. Then
+$$
+ \gamma^2=\frac{19}{100},\quad s=\frac{1999}{1000000},\quad
+ \eta^2=\frac{19161919}{100000000}.
+$$
+Using $\log(1+x)\le x$ in the true loss gives
+$$
+ \frac{M_2}{\Delta}\ge\frac{2\gamma^2}{\eta^4}
+ =\frac{3800000000000000}{367179139762561}>10,
+$$
+where the numerator minus ten times the denominator is exactly $128208602374390>0$. The physical matrices $\rho,\sigma$ in (1081.11) have rational entries and are faithful; their return is exactly the normalized joint matrix displayed there. This is a finite obstruction, with no singular-state substitution or limiting definition of entropy. $\square$
+
+The unbounded conditional second moment rules out a uniform loss estimate through Jensen's inequality. The general controlled coefficient at nonzero mean and the unrestricted compression problem remain open.
+

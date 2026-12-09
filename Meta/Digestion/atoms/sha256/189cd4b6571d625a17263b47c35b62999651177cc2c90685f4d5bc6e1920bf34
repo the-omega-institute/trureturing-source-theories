@@ -1,0 +1,48 @@
+**Theorem 1081.4 (Exact finite equatorial-reference optimum and sharp constant two).** Let
+$$
+ A=I/2,\qquad B=(I+rX)/2,\qquad 0<r<1,\quad 0\le m<1,\qquad
+ \gamma^2=1-r^2,\quad \eta^2=1-m^2r^2=\gamma^2+r^2s.
+$$
+For $z=x+\mathrm i y$ the actual conditional return, its residual trace and its full trace norm are
+$$
+ T_z=\frac{(1-mr^2x)I+r(1-mx)X+mr\gamma yY}{2\eta^2},\qquad
+ \operatorname{Tr}(A-T_z)=\frac{mr^2(x-m)}{\eta^2},
+$$
+$$
+ f(x):=\|A-T_z\|_1
+      =\frac r{\eta^2}\sqrt{(1-mx)^2+m^2\gamma^2(1-x^2)}.           \tag{1081.9}
+$$
+Over all phase laws of mean $m$, and hence over all corresponding controlled physical models,
+$$
+ E(A,B,m)=f(m)=\frac{r\sqrt s}{\eta},\qquad
+ \Delta=\frac12\log\frac{\eta^2}{\gamma^2},\qquad
+ \frac{E(A,B,m)^2}{\Delta}
+       =\frac{2(1-\gamma^2/\eta^2)}{\log(\eta^2/\gamma^2)}\le2.    \tag{1081.10}
+$$
+The fair phases $m\pm\mathrm i\sqrt s$ with diagonal environment density attain this optimum as faithful four-dimensional physical states. For $0<m<1$ this phase law is the unique optimizer (up to splitting identical phases). The constant two is sharp as $m\uparrow1$ at any fixed $r>0$; the reference remains faithful and non-diagonal throughout.
+
+*Proof.* Here $P=I/2$, $Q=(I+mrX)/2$, so $N_m=(I-mrX)/\eta^2$. The sign follows from $V_z^*XV_z=xX-yY$. The congruences
+$$
+ \sqrt B X\sqrt B=(X+rI)/2,\qquad
+ \sqrt B Y\sqrt B=\gamma Y/2
+$$
+give the return and trace formulas. In the convention $A-T_z=(t_zI+v_z\cdot\boldsymbol\sigma)/2$, its squared vector length exceeds its squared trace by
+$$
+ |v_z|^2-t_z^2
+ =\frac{r^2}{\eta^4}\left[(1-mx)^2+m^2\gamma^2(1-x^2)
+                              -m^2r^2(x-m)^2\right]\ge0.
+$$
+Indeed $(1-mx)^2-m^2(x-m)^2=s(1+m^2-2mx)\ge0$, and $r^2\le1$. Thus the vector length, with the trace checked rather than suppressed, is the full norm in (1081.9).
+
+The quadratic under the square root has coefficients
+$$
+ a=m^2r^2,\quad b=-2m,\quad c=1+m^2\gamma^2,\qquad
+ 4ac-b^2=-4m^2\gamma^2\eta^2\le0.
+$$
+It is positive on $[-1,1]$, and its square root is concave, strictly so if $m>0$. Jensen gives $e_C\le f(\mathbb Ex)=f(m)$. Equality for $m>0$ forces $x=m$ almost surely, and $\mathbb Ey=0$ forces equal weights on the two stated phases. At $m=0$, $f$ is constant, so every zero-mean law is optimal. Diagonal flags give $e=e_C$; for arbitrary coherent $\tau$, (1081.1) gives the same upper bound. Because $A=I/2$,
+$$
+ \Delta=-\tfrac12\log\det B+\tfrac12\log\det Q
+       =\tfrac12\log(\eta^2/\gamma^2),
+$$
+the true relative-entropy difference. For $u=\eta^2/\gamma^2>1$, $1-u^{-1}\le\log u$ proves (1081.10), with ratio tending to two as $u\downarrow1$. In the coherent realization both actual environmental marginals are $(\tau+U\tau U^*)/2$, since $A,B$ have equal diagonal $1/2$; for the diagonal realization this is precisely $\tau$. No reference or marginal has been replaced. $\square$
+

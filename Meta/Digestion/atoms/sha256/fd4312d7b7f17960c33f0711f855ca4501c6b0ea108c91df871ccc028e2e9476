@@ -1,0 +1,29 @@
+**Proposition 1081.2 (Exact Bloch norm with its trace retained).** Put
+$$
+ \gamma=\sqrt{1-|b|^2}>0,\qquad
+ R=\frac{e_z}{\gamma}-\frac{b_zb}{\gamma(1+\gamma)},\qquad
+ S=\frac{b\times e_z}{\gamma},\qquad d=a-b.
+$$
+Then
+$$
+ \sqrt B ZB^{-1/2}=R\cdot\boldsymbol\sigma+\mathrm iS\cdot\boldsymbol\sigma,
+ \qquad R\times b+S=0,
+$$
+$$
+ H=\frac{-(a\cdot S)I-[R\times(a-b)]\cdot\boldsymbol\sigma}{2},\qquad
+ \operatorname{Tr}H=-a\cdot S,\qquad
+ \boxed{\ \|H\|_1=|R\times(a-b)|\ }.                   \tag{1081.6}
+$$
+Equivalently, for $M=B^{-1/2}AB^{-1/2}$,
+$$
+ \|H\|_1^2=(\operatorname{Tr}H)^2+4\det(B)|M_{01}|^2. \tag{1081.7}
+$$
+In particular the first term in (1081.7) cannot in general be discarded.
+
+*Proof.* The qubit square root is proportional to $I+b\cdot\boldsymbol\sigma/(1+\gamma)$. Pauli multiplication gives the displayed similarity and then (1081.6)'s matrix formula, using $D_0=(I-Z)/2$. Also
+$$
+ H=\sqrt B\,\mathrm i[M,D_0]\sqrt B,\qquad
+ \det H=-\det(B)|M_{01}|^2\le0.
+$$
+For Hermitian $H=(h_0I+h\cdot\boldsymbol\sigma)/2$, its norm is $\max\{|h_0|,|h|\}$. The determinant inequality gives $|h|\ge|h_0|$, proving both norm formulas. The sandwich need not be traceless: for $B=(I+rX)/2$, $A=(I+yY)/2$, $0<r<1$, $|y|\le1$, its trace is $ry/\sqrt{1-r^2}$. This also fixes the cross-product sign in (1081.6). $\square$
+
