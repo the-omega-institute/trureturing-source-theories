@@ -1,0 +1,32 @@
+**Theorem 471.1 (An exact finite field envelope with the original signed jumps).** Fix $p>1$, its conjugate exponent $p'=p/(p-1)$, a finite common cap $\beta_*>0$, and any physical signed-spin system with $m$ modes. Let $R=\exp(\beta_*/p)$. For any fixed embedded density $\rho$, the minimum of the normalized original (3.54) deficit over actual root odds $u_j\in[1,R]$ is attained among at most $3^m$ field tuples. Each coordinate has two endpoints and at most one interior local minimum. If some actual bias must attain the cap, at most $3^m-2^m$ tuples suffice. The tuples retain the same $\rho$ and the original signed jumps. With zero cap the field domain is a singleton.
+
+*Proof.* Write $J_j$ for the literal signed lowering jump, $N_j=J_j^\ast J_j$, $Q_j=J_jJ_j^\ast=I-N_j$, and $D=\bigotimes_j\operatorname{diag}(1,u_j^p)/(1+u_j^p)$. For $G=D^{1/(2p)}$, the signed strings commute with the diagonal $G$, and $GJ_jG^{-1}=u_j^{-1/2}J_j$. Set $M=\rho^{1/p}$ and $X=G^{-1}MG^{-1}$. Thus each $\rho$ at each field is realized by an original observable. The normalization $\operatorname{Tr}M^p=1$ is harmless by homogeneity.
+
+Wu's recursion (3.22)–(3.27) and the forward gauge in Continuation III, Theorem 80.2, identify the positive Wick generator with the sum of $2a_j K_{J_j}+2b_j K_{J_j^\ast}$, where $a_j=1/(1+u_j^p)$, $b_j=u_j^p/(1+u_j^p)$ and $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$. The diagonal gauge commutes with $D$. Thus the energy and entropy can both be calculated in that gauge.
+
+The source defines the energy using $(pp'/4)\operatorname{Tr}(M^{p-1}G L(X)G)$. The normalized trace of $M^{p-1}G K_{J_j}(X)G$ is $1-q-uB$, because $GJ_j^\ast XJ_jG=uJ_j^\ast MJ_j$ and the anticommutator contributes $\operatorname{Tr}(M^pN_j)=1-q$. For $K_{J_j^\ast}$ the corresponding trace is $q-u^{-1}A$, using $GJ_j XJ_j^\ast G=u^{-1}J_j M J_j^\ast$. Therefore the two original rates and the prefactor give the exact contribution
+$$
+E_u=\frac C{1+u^p}(q u^p+1-q-Au^{p-1}-Bu),\qquad C=\frac{pp'}2,
+$$
+where $q=\operatorname{Tr}(\rho Q_j)$, $A=\operatorname{Tr}(M^{p-1}J_jM J_j^\ast)$, and $B=\operatorname{Tr}(M J_j M^{p-1}J_j^\ast)$. In particular $A,B\ge0$. These formulas extend to all positive semidefinite inputs by continuity of powers and entropy.
+
+Let $a$ be the positive original common-cap coefficient (3.55). Since $\log D$ is the sum of the local Gibbs logarithms, the normalized deficit is $a S(\rho)+\sum_j f_j(u_j)$, where each one-field function is
+$$
+f(u)=E_u-a[pq\log u+\log(1+u^{-p})].
+$$
+Direct differentiation gives $u(1+u^p)^2f'(u)=F(u)$ with
+$$
+\begin{aligned}
+F(u)={}&-apq u^{2p}+C A u^{2p-1}+C(p-1)B u^{p+1}
+ +p(C-a)(2q-1)u^p\\
+&-C(p-1)A u^{p-1}-CBu+ap(1-q).
+\end{aligned}
+$$
+For $0<q<1$, its signs in decreasing exponent order have the pattern minus, a positive block, one arbitrary sign, a negative block, and plus. The two positive powers are strictly between $p$ and $2p$, and the two negative powers are between zero and $p$. At $p=2$, each coincident pair has the same sign and can be merged. Omitting zero coefficients, there are at most three sign variations.
+
+The real-power version of Descartes' rule follows by induction. For a finite nonzero sum with strictly increasing real exponents and nonzero coefficients $c_1,\ldots,c_n$, divide by its lowest positive-axis power to obtain $g(u)$ with $g(0+)=c_1$. The derivative has coefficient signs $c_2,\ldots,c_n$. Between successive zeros of $g$ and at its multiple zeros, Rolle's theorem gives at least the zero count of $g$ minus one, counting multiplicities. If $c_1,c_2$ have the same sign, $g'$ starts with that sign. Provided $g$ has a positive zero, the mean value theorem before the first zero forces $g'$ to attain the opposite sign, supplying one additional preceding zero. This gives precisely the sign-variation bound at the induction step. An infinite number of zeros would force infinitely many derivative zeros, which the induction excludes.
+
+Thus $F$ has at most three positive zeros counted with multiplicity. Its sign is positive near zero and negative near infinity. Two interior local minima of the nonconstant analytic $f$ would force five sign-changing zeros of $F$. If $q=0$ or $q=1$, support on one occupation plane gives $A=B=0$. The respective expressions are $ap-p(C-a)u^p$ and $p u^p[(C-a)-a u^p]$. Neither has a negative-to-positive crossing. This completes the one-variable assertion.
+
+Compactness gives the field minimum and separability gives the product envelope. The attained-cap domain is a union of faces with one coordinate fixed at $R$. Its candidates lie in the subset of the tagged three-choice product having at least one $R$; this subset has cardinality $3^m-2^m$. For $m=2,p=3$, multiplying $F$ by $4/3$ gives Theorem 470.1's cubic critical equation. The remaining sign problem must control the actual $q,A,B$ and entropy of every fixed $\rho$ at the candidate fields. $\square$
+
