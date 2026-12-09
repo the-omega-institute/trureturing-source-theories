@@ -1,0 +1,8 @@
+**Theorem 73.1 (Two fixed self shifts are sufficient and necessary).** The complete cross curve and two readings at the same named port at arbitrary distinct positive shifts determine the labelled aggregate tuple. At every physical reference the two self reads combined with six cross shifts from Theorem 72.1 give a locally Lipschitz inverse. Every prescribed single fixed self shift admits an alias with strictly positive grounds. Given exact cross data, a self shift chosen outside a finite exceptional list separates the entire cross fibre.
+
+*Proof.* At port 1, two values of $H$ determine the slope $1/m_1$ and intercept $u_2/m_1$ of the line in $z^2$. Then $m_2=M-m_1$ and $u_1=(J-m_2u_2)/m_1$. All divisions are by nonzero quantities at the reference, proving local stability by Theorem 72.1. At port 2 exchange the indices.
+
+For prescribed $q=z_0^2>0$ choose $m_1=1$, $m_2=2$, $u_2>0$ and $u_1=q+2u_2$. Simultaneously exchange the two labels. The cross curve is invariant and $(q+u_2)/m_1=(q+u_1)/m_2$, so (73.1) makes the designated self reading invariant. Both configurations are physical with arbitrary fixed $b,w>0$.
+
+For the final claim, use the finite cross fibre of Theorem 71.2. Distinct members have distinct affine lines $H$ because equality of these lines gives $m_1,u_2$ and hence the whole tuple. Each unordered pair has at most one positive intersection in $z^2$. Avoid these intersections. $\square$
+

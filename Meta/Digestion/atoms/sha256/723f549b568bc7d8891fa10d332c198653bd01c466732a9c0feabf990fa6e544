@@ -1,0 +1,13 @@
+**Corollary 73.3 (Signed-slice stability and exact aliases).** Let $u>0$ and restrict to a sufficiently small fixed signed interval of the family (73.4). If $kq\ne A^2$, or if $u=km^2/4$ and $q=u$, the worst error under uniform bounded noise $\varepsilon$ in the cross curves and the fixed self is $\Theta(\varepsilon^{1/3})$. Six fixed positive cross shifts suffice to attain the rate. If $0<u<km^2/4$, the two positive roots
+$$
+ q^2+(2u-km^2)q+u^2=0
+ \tag{73.6}
+$$
+instead give exact distinct signed-slice configurations arbitrarily near the reference with identical cross curves and designated self, even up to simultaneous label exchange.
+
+*Proof.* The coefficient matrix from $(d^2,d^3)$ to $(J-J_0,P-P_0)$ in (73.5) has determinant $k(kq-A^2)/32$. With nonzero determinant, stable recovery of the cross invariants on a sufficiently small slice gives $d^3$ to $O(\varepsilon)$. The real cube root is uniformly $1/3$-Hölder. In the resonant case the first quadratic coefficient vanishes and $J-J_0=kd^3/8$, giving the same conclusion.
+
+For the lower bound choose a pair $d,-d$ before the observations. The differences of $J,P$ are $O(|d|^3)$. With $b,w$ fixed and $J_0,P_0>0$, nearby $D(z)$ is bounded below by $c+z^4$ for some $c>0$. The difference of the cross curves is therefore uniformly $O(|d|^3)$ for all $z>0$, by the inverse formula and the elementary bounds on $zS(z)$ and $zC(z)$. The fixed self reading has the same bound by (73.1). Their common midpoint is admissible under noise $\varepsilon$ at every shift after taking $|d|=c'\varepsilon^{1/3}$. This forces the lower bound for all adaptive choices of cross shifts, also in expected error under private randomization.
+
+When (73.6) holds and $u<km^2/4$, $B-A\ne0$. Both components in (73.5) then depend on a single scalar of the form $a_2d^2+a_3d^3$, with $a_2a_3\ne0$. On opposite sides of zero its local ranges overlap with equal nonzero data at two distinct $d$ values. These values have different absolute magnitudes, since the cubic term is odd and nonzero. Their masses consequently differ even as unordered pairs, proving the alias claim. $\square$
+
