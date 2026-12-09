@@ -4642,3 +4642,33 @@ Take local coordinates $(\eta,\xi)$ with $\xi$ the internal group mass variables
 The exact classifications transfer to finitely many cross shifts with the length-count bound in Theorem 71.1. The single-length results include genuine stars of any degree. The scalar count of Theorem 76.5 is local and concerns the slot coordinates, with each thermal profile aggregated at equal lengths.
 
 ## 追加锚（本行以下为增补区）
+
+## 77. Sharp mass risk for partial self access
+
+Use a fixed component of a heat-star cross fibre from Theorems 76.2–76.4. Hold all leaf groups except one fixed. The remaining group has $k\ge2$ labelled leaves of identical profile $w$ and normalized ground $u$, with unknown masses $m_i>0$ and known total $T$. All thermal capacities, conductivities and grounds use the original physical model. The group split changes each incident effusivity to $a m_i w(b)$ and each ground to $m_i u$. Its total heat capacity is independent of the split because the vertex contributions sum to $T$ and the cable capacities sum to $aT\sum_b b w(b)$.
+
+**Theorem 77.1 (Observation and sharp estimation within a group).** The entire physical off-diagonal impedance is invariant under the group split, as are all self curves outside the group. A self query at any positive shift on a leaf in the group is equivalent to reading its exact mass. For $0\le q\le k-1$, give an estimator the invariant observations and permit it to query at most $q$ individual leaf masses, with arbitrary positive shifts, adaptive label selection and private randomization, and use squared Euclidean loss for the entire group mass vector. On the strictly positive simplex the minimax risk is
+$$
+ T^2\frac{k-q-1}{k}.
+$$
+For deterministic strategies the exact minimax risk is $T^2(1-1/(k-q))$. A uniform subset of $q$ leaf labels, followed by equal allocation of the unqueried total among the remaining leaves, attains the randomized risk. Arbitrary exact adaptive access to off-diagonal heat kernels or their causal current-to-temperature responses gives the same risks.
+
+*Proof.* Block inversion gives, for distinct leaves,
+$$
+ Z_{ij}=\frac{(aG_i/h_i)(aG_j/h_j)}{S}.
+$$
+Together with (76.1), this proves invariance of every stated entry. A self observation in the group reads $1/(m_i h_i)$ plus a known common value. Since $h_i>0$, this is invertible at each shift. It remains to compute a finite-dimensional minimax risk under exact coordinate queries.
+
+Fix $0<\varepsilon<T/k$ and put a uniform prior on $m^{(i)}=\varepsilon\mathbf 1+(T-k\varepsilon)e_i$, for $i=1,\ldots,k$. Until a policy reads the exceptional mass, all replies are $\varepsilon$. Conditional on its private seed the no-hit path queries a fixed ordered set of at most $q$ distinct labels. We may enlarge it to exactly $q$ labels because extra reads can be ignored. The no-hit probability is $(k-q)/k$, and given no hit the exceptional label is uniform on the remaining $k-q$. The posterior variance in squared Euclidean norm is $(T-k\varepsilon)^2(1-1/(k-q))$. Thus the Bayes risk is at least $(T-k\varepsilon)^2(k-q-1)/k$. This is a minimax lower bound even for adaptive randomized policies. Take $\varepsilon\downarrow0$.
+
+For a fixed query subset, filling the remaining coordinates by their mean is a linear orthogonal projection of the parameter vector. The squared error of this linear estimate is convex in $m$. After averaging over the uniform query subset the risk is still convex and symmetric in the coordinates. On the closed simplex it is therefore bounded above by its common value at the vertices $Te_i$. At a vertex the queried set hits $i$ with probability $q/k$, in which case the estimate is exact. Otherwise the error is $T^2(1-1/(k-q))$. This proves the claimed upper bound on the positive simplex. For a deterministic policy use the same finite family with $\varepsilon>0$. On the no-hit path the unqueried alternatives share a single transcript. Their uniform conditional Bayes risk lower-bounds the worst error by $(T-k\varepsilon)^2(1-1/(k-q))$. A fixed query subset with mean fill attains its limit by the same convexity calculation.
+
+For the time-domain claim take the heat Hilbert space with its distributed heat density and vertex masses. Continuity across vertices and the closed quadratic form for conductance and Robin grounds give the self-adjoint heat generator $H$. The current injection operator $J$ maps total vertex currents to the atomic coordinates divided by their masses, and $J^*$ reads the temperatures. Both are bounded. The Laplace transform of the continuous vertex response $J^*e^{-tH}J$ equals $K(\sqrt{s})^{-1}$ for $s>0$, by the weak resolvent equation and the cable conormal reduction of §67. Uniqueness of Laplace transforms then gives identical off-diagonal heat kernels throughout the split simplex. The same equality holds after convolution with any locally integrable causal currents. Thus these time-domain observations provide no additional information about the split. $\square$
+
+**Example 77.2 (Positive four-vertex systems of equal capacity).** Take three length-one cables with $\kappa_j=\mu_j=a_j$, centre mass one, centre normalized ground two, $w=(1,1,2)$ and leaf normalized grounds $(3,3,4)$. Take leaf masses $(1,3,2)$ and $(2,2,2)$. The respective effusivities are $(1,3,4)$ and $(2,2,4)$, and the total capacities are both $15$. All off-diagonal heat responses and the centre and third-leaf self curves agree exactly. The difference of first-leaf self curves is
+$$
+ \frac{1}{2[z^2+3+z\coth z]}>0
+$$
+at every positive shift, by (76.1). On this exact two-system subfamily the squared minimax risk before any group self access is $1/2$ for the first two masses, from the common-transcript midpoint lower bound and its constant midpoint estimator.
+
+## 追加锚（本行以下为增补区）
