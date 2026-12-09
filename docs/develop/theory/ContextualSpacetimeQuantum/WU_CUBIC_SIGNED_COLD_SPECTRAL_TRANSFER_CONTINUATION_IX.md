@@ -997,3 +997,95 @@ The sum of the unweighted squared commutators bounds $\|X-Y\|_{\rm HS}^2$. To ve
 Write $b_0=\operatorname{Tr}Y^2=1-\|X-Y\|_{\rm HS}^2>0$. The normalized positive root $Y/\sqrt{b_0}$ is the root of a product with earlier marginal $\sigma$. Its overlap with $X$ is $\sqrt{b_0}$, so the root fidelity and trace-distance inequality give the first product bound. For the product of the actual marginals let $\mathbb E_A(T)=(I_A/d_A)\otimes\operatorname{Tr}_A T$. Concavity of the square root gives $\sqrt{\mathbb E_A(r)}\ge Y$. Its root fidelity with $r$ is therefore at least $\operatorname{Tr}(XY)=b_0$. The trace-distance bound yields the second bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 475. Failure of the conditional decomposition with the exact prefix payment
+
+**Theorem 475.1 (Two-mode CAR obstruction after the full prefix payment).** Use the forward two-mode CAR jumps $J_1=e\otimes I$ and $J_2=Z\otimes e$ from (459.1), $e=|0\rangle\langle1|$. Let $p=3$, both finite fields $B=12\log 2$, and use the original cap $B$. Put
+
+$$
+\psi=(|00\rangle+|01\rangle+|10\rangle-|11\rangle)/2,
+$$
+
+$$
+r_\varepsilon=(1-\varepsilon)|\psi\rangle\langle\psi|+\varepsilon I_4/4.
+$$
+
+Take $\varepsilon=0$ or $\varepsilon=2^{-12}$. Both partial traces are $I_2/2$. For $\varepsilon>0$ the state and the original weighted observable $D^{-1/(2p)}r_\varepsilon^{1/p}D^{-1/(2p)}$ are positive definite.
+
+The exact §474 conditional term $E_2(r_\varepsilon)+\mathcal R(r_\varepsilon)-\alpha D(r_\varepsilon\Vert(I_2/2)\otimes d_B)$ is strictly negative. The full original (3.54) deficit for this example is strictly positive. The construction shows failure even after incorporating all the actual prefix correlation payment.
+
+*Proof.* First take $r_0$. Write $C=pp'/2$, $q=e^{-B}$, $a=e^{-B/p}$, $b=e^{-B/p'}$, $A=(a+b)/(1+q)$, and $h=(1-a)(1-b)/(1-q)$. Then $\alpha=C h/B$ by the original coefficient. The occupations are both $1/2$. The pure state has $\langle J_1\rangle=0$ and $\langle J_2\rangle=1/2$ by direct matrix multiplication. Either mixed trace for $J_1$ on the marginal $I/2$ is $1/2$, and either mixed trace for $J_2$ on the joint state is $1/4$. At occupation $1/2$, the normalized energy in §471 is
+
+$$
+E_j/C=\frac12-
+\frac{a\operatorname{Tr}(r^{1-1/p}J_jr^{1/p}J_j^\ast)
+      +b\operatorname{Tr}(r^{1/p}J_jr^{1-1/p}J_j^\ast)}{1+q}.
+$$
+
+Section 474 uses the same weights for the marginal mixed traces minus the corresponding joint mixed traces. Each joint mixed trace is nonnegative. Substitution yields
+
+$$
+E_2(r_0)/C=1/2-A/4,
+$$
+
+$$
+\mathcal R(r_0)/C=A/2.
+$$
+
+The conditional relative entropy is $B/2+\log 2+\log(1+q)$. At $p=3$ and $B=12\log 2$, $a=1/16$, $b=1/256$, $q=1/4096$, $h=85/91$, and $A=272/4097$. Consequently
+
+$$
+(\alpha/C)D(r_0\Vert\sigma\otimes d_B)-(E_2+\mathcal R)/C > (85/91)(7/12)-(1/2+68/4097) =7/156-68/4097 > 1/40.
+$$
+
+All constants in the strict lower witness are rational.
+
+For $r_\varepsilon$ the prefix marginal and the occupation terms are unchanged. Its mixed traces remain nonnegative, so $R(r_\varepsilon)\le R(r_0)$. The highest eigenvalue is $1-3\varepsilon/4$ and its projection is $|\psi\rangle\langle\psi|$. Keeping only that pair of spectral projections in each last mixed trace gives a value at least $(1-3\varepsilon/4)/4$. Thus
+
+$$
+E_2(r_\varepsilon)/C\le E_2(r_0)/C + 3\varepsilon A/16.
+$$
+
+The conditional relative entropy falls by exactly $S(r_\varepsilon)$. The eigenvalues $(1-u,u/3,u/3,u/3)$, $u=3\varepsilon/4$, give
+
+$$
+S(r_\varepsilon)\le u(1+\log(4/\varepsilon)).
+$$
+
+At $\varepsilon=2^{-12}$, this is at most $45/(4\cdot 4096)$ since $\log 2<1$. Also $\alpha/C\le1/B\le1/8$ and $A<1$. Therefore the two errors sum to at most
+
+$$
+3/(16\cdot4096)+45/(32\cdot4096)<1/40.
+$$
+
+This proves the full-rank negative conditional deficit.
+
+For the full inequality, at $\varepsilon=0$ the exact energy and an upper bound on the entropy term are
+
+$$
+(E_1+E_2)/C=1-68/4097,
+$$
+
+$$
+(\alpha/C)D(r_0\Vertd_B\otimes d_B)=h[1+2\log(1+q)/B] \le (85/91)(1+1/16384).
+$$
+
+This gives a positive global margin larger than $1/25$. For $\varepsilon>0$, write $v=\varepsilon/4$, $u_0=1-3\varepsilon/4$. In the spectral expansion of each mixed trace with exponents $1/3,2/3$, the term with both highest projections is at most its value at $\varepsilon=0$. The remaining terms are bounded above by $2v^{1/3}$, since the sum of all block Hilbert–Schmidt squares for either jump is $\operatorname{Tr}(J_jJ_j^*)=2$, and each remaining coefficient is at most $v^{1/3}$. The sum of the energy decreases divided by $C$ is at most $4Av^{1/3}$, with $A=272/4097<1/14$ and $v^{1/3}=2^{-14/3}<1/16$. This is less than $1/56$. The full entropy cost decreases as well, by $S(r_\varepsilon)$, hence the positive global margin persists.
+
+For any fixed real $p>1$ at equal fields $B\to\infty$, the same pure $r_0$ has $(E_2+\mathcal R)/C=1/2+A/4$ and $\alpha D/C=h[1/2+(\log2+\log(1+q))/B]$. Here $A$ and $1-h$ are exponentially small in $B$, so the conditional deficit equals $-C\log2/B+o(1/B)$. Thus the sign obstruction occurs for every real $p$ at sufficiently cold finite positive temperatures. $\square$
+
+**Proposition 475.2 (Sharp conditional payment on a two-dimensional code support).** Use the signed prefix jumps $K_i$ and last jump $V\otimes e$ of §474. Let $a,b$ be orthonormal prefix vectors with $Va=a$, $Vb=-b$ and $P_CK_iP_C=0$ for every earlier jump, where $P_C$ projects onto their span. For any orthonormal basis $(\xi_0,\xi_1)$ of the last qubit let $r$ be the pure state of $(a\otimes\xi_0+b\otimes\xi_1)/\sqrt2$. For each actual last field $\beta\ge0$ and admissible common cap $B$, the exact minimum over these states of $E_{V\otimes e}(r)+\mathcal R(r)-\alpha_p^*(B)D(r\Vert\sigma\otimes d_\beta)$ is
+
+$$
+\frac{pp'}2\left(\frac12-
+\frac{e^{-\beta/p}+e^{-\beta/p'}}{4(1+e^{-\beta})}\right)
+-\alpha_p^*(B)\left(\log2+\frac{\beta}{2}+\log(1+e^{-\beta})\right).
+$$
+
+*Proof.* Both marginal and joint prefix mixed traces vanish since every earlier jump compresses to zero on $P_C$. Thus $\mathcal R=0$. The marginals are $P_C/2$ and $I_2/2$, giving the displayed conditional relative entropy. Both last mixed traces are $|\langle\xi_0,e\xi_0\rangle|^2$ because $\operatorname{Tr}e=0$ and the sign string has opposite eigenvalues on $a,b$. This square is at most $1/4$ and the basis $|+\rangle,|-\rangle$ attains it. The coefficient of each mixed trace in the physical energy is negative, so this basis attains the minimum.
+
+For the literal four-mode CAR model, $a=|000\rangle$, $b=|111\rangle$ and $V=Z^{\otimes3}$ satisfy the hypotheses. At $p=3$ and all fields zero the conditional term is $9/16-\log2<0$. This example makes the exact prefix payment vanish, and the strictly positive two-mode example in Theorem 475.1 shows that a positive prefix payment also can be too small. $\square$
+
+[Wu, arXiv:2610.33686v1, Remark 3.15 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）
