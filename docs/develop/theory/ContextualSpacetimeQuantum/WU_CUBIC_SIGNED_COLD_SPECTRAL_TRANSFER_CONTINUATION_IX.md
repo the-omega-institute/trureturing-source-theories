@@ -807,3 +807,72 @@ The sign string in Theorem 472.1 lies on the earlier tensor factors. In the warm
 To compare with §246, use the same cold-first tensor coordinates for both jump pairs. The pair with the warm jump before its cold sign string is $(e\otimes Z,I\otimes e)$. The pair in (459.1) is $(e\otimes I,Z\otimes e)$. Conjugation by $\operatorname{diag}(1,1,1,-1)$ interchanges the two pairs and fixes the product Gibbs density. Write the example density as $A\otimes I+C\otimes(cZ+s\sigma_x)$, with $c=-7/25$, $s=24/25$ and $C=(\pi_0\sigma_0-\pi_1\sigma_1)/2$. Its two cold occupation diagonal blocks after conjugation have warm traceless parts $C_{00}(cZ+s\sigma_x)$ and $C_{11}(cZ-s\sigma_x)$. Both coefficients are nonzero. These two traceless parts do not commute because $cs\ne0$. Thus they have no common warm eigenbasis and the transported state does not have a warm-classical decomposition in the coordinates of §246.
 
 ## 追加锚（本行以下为增补区）
+
+## 473. Exact exclusion of an interior warm-field minimum
+
+Use the original two-mode CAR normalization of §470 at exponent three, with cold root odds $R\ge1$ attaining the common cap and warm root odds $1\le u\le R$. Fix an actual trace-one positive semidefinite density $\rho$. Write $a=\alpha(R)$, $q=q_w$, $A=A_w$ and $B=B_w$ for its actual warm invariants. In this section $B$ is the directed mixed trace of (470.5). As in (470.6), varying $u$ at fixed $\rho$ transports the observable by the actual Gibbs embedding. The derivative has the sign of $P(v)$ in (470.7) at $v=u$.
+
+**Theorem 473.1 (Endpoint localization).** If $q\ge1/2$ and $B\ge A$, then the physical deficit at every interior $1<u<R$ is strictly greater than its smaller endpoint value at $u=1$ and $u=R$. The same conclusion holds at $R=1$ with the interval consisting of the single endpoint.
+
+*Proof.* Set $d=q-1/2$ and $b=B-A$. The constant coefficient of $P(1+x)$ is $3b+(18-16a)d$. For degrees one through six, divide the coefficients by $12,30,40,30,12,2$ respectively. The resulting coefficients are
+
+$$
+\begin{aligned}
+&-a+2A+7b/4+(9/2-4a)d,\\
+&-a+2A+6b/5+(9/5-14a/5)d,\\
+&-a+27A/20+3b/5+(9/20-11a/5)d,\\
+&-a+7A/10+b/5-2ad,\\
+&-a+A/4-2ad,\qquad -a-2ad .
+\end{aligned}
+$$
+
+Each of the $A,b,d$ columns is nonincreasing from top to bottom because $0<a\le1/2$. Thus the constant coefficient is nonnegative and the higher coefficients have at most one change of sign, from positive to negative. The leading coefficient is strictly negative. Descartes' rule implies at most one positive zero. If it occurs after a positive sign, the derivative then turns negative. If the derivative is negative throughout, the deficit strictly decreases. The derivative is analytic and cannot vanish identically. The claimed endpoint comparison follows. $\square$
+
+The equal-field endpoint is nonnegative by Theorem 33.1 of the rank-two and unequal-temperature volume. At the tracial-spectator endpoint use a proved tracial sector, for instance its Corollary 23.2 when $\log R\ge10^{21}$.
+
+**Theorem 473.2 (A complex physical sector for separated fields).** For $12\le R\le20$, assume
+
+$$
+2/25\le q\le9/100,\qquad 0\le A,B\le1/20.
+$$
+
+Then at every $1\le u\le R$,
+
+$$
+\delta(\rho;R,u,R)\ \ge\
+\delta(\rho;R,R,R)+\frac1{1500}\log\frac R{\max(u,2)}
+\ >\ 0.
+$$
+
+In particular the deficit exceeds $1/1500$ on $1\le u\le4$ and exceeds $1/750$ at $(R,u)=(16,2)$. The condition is on the actual signed invariants, with arbitrary rank and arbitrary cold invariants.
+
+*Proof.* The coefficient $a$ lies in $[9/40,1/2]$. Indeed $(R^2-1)/(R^2+R+1)\ge143/157>9/10$ and $\log R\le\log20<3$. At degrees zero through six the coefficients of $P(1+x)$ are
+
+$$
+\begin{aligned}
+&3(B-A)+(9-8a)(2q-1),\\
+&3A+21B+(54-48a)q+12a-27,\\
+&24A+36B+(54-84a)q+12a-27,\\
+&30A+24B+(18-88a)q+4a-9,\\
+&15A+6B-60aq,\qquad 3A-24aq,\qquad -4aq.
+\end{aligned}
+$$
+
+On the stated box their respective upper bounds are $-79/20,-171/10,-423/25,-693/125,-3/100,-141/500,-9/125$. Each follows by evaluating the multi-affine expression at the box vertices. Hence the polynomial is negative for all $v\ge1$. At $v\ge2$ the last term alone gives $P(v)\le-aqv^6/16$. Using $1+v^3\le(9/8)v^3$ in (470.7) gives $f_w'(v)\le-aq/(27v)\le-1/(1500v)$. Integrate between $u$ and $R$, using monotonicity below $2$. The equal-field endpoint is strictly positive by Theorem 33.1, since its Gibbs equality case has warm occupation $1/(1+R^3)<2/25$. For $u\le4$ use $\log3>1$, and at $(16,2)$ use $\log8>2$. $\square$
+
+The same seven coefficients give a simple all-cap sufficient condition. When all are nonpositive and at least one is negative, the derivative is negative on $(1,R)$ and the known equal-field endpoint bounds the full physical interval. This includes the symmetric invariant sector $q=1/2$ and $A=B\le a/2$.
+
+**Example 473.3 (Faithful four-spectrum density in the open sector).** For $i<j$ let $V_{ij}(c,s;z)$ be the identity outside the indicated coordinates and the block $\left(\begin{smallmatrix}c&-\bar z s\\zs&c\end{smallmatrix}\right)$ on them. Put
+
+$$
+\begin{aligned}
+W&=\tfrac1{101}\begin{pmatrix}99&-20\\20&99\end{pmatrix},\\
+U&=(I\otimes W)V_{03}(40/41,9/41;i)V_{01}(3/5,4/5;1)
+V_{12}(5/13,12/13;1)V_{02}(15/17,8/17;i),\\
+M&=U\operatorname{diag}(1,2,4,200)U^\ast,\qquad \rho=M^3/8000073.
+\end{aligned}
+$$
+
+The actual warm invariants obey $0.08362<q<0.08363$, $0.03832<A<0.03834$ and $0.04737<B<0.04738$. The occupation cycle $\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})$ is nonzero. It is invariant under diagonal occupation rephasing and vanishes for a product density. The parity commutator is nonzero. Thus the theorem applies to this faithful nonproduct complex input and to an open neighborhood in the physical density space. [Exact coefficient and matrix replay](../../wu-warm-field-polynomial-473/replay.py)
+
+## 追加锚（本行以下为增补区）
