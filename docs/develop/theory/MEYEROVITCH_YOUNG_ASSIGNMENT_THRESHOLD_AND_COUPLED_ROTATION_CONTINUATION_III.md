@@ -1208,3 +1208,455 @@ formal/kernel-verification claim and gives no general resolution of
 strict branch in §182, or of arbitrary Bob graphs or Q6.2.
 
 ## 追加锚（本行以下为增补区）
+
+## 185. All prices and exact values for the reflected three-matrix family
+
+Keep the actual matrices (184.1), the literal initial row $(0,0)$,
+free Bob endpoints and the offline whole-word order of §184. The
+restriction on the reward can be removed. The finite calculation below
+also separates the two clipping directions; an uncut singleton contact
+must be retained even when it is absent from an individual reset seed.
+
+**Theorem 185.1 (The complete finite value formula).**
+Let $K=\mathbb Q(\sqrt2)$ in its positive embedding, with
+$p,w,t\in K$, $0<p<1$, $p\notin\mathbb Q$, $0<w<1/2$ and $t>0$.
+Put
+
+$$
+q=1-p,\qquad a=\tfrac12-w,\qquad
+\theta_k=\{kp\},\qquad
+n=\min\{k\ge1:\theta_k\le2w\}.
+\tag{185.1}
+$$
+
+The minimum is finite and effectively computable. For exactly the
+three physical matrices (184.1), the actual fixed-start value is
+
+$$
+\begin{split}
+V=\max\Bigg(&\{t-a,\ t/(n+1)\}\ \\
+ &\cup\left\{\frac{t-(\theta_k-2w)/2}{k+1}:1\le k<n\right\}\ \\
+ &\cup\left\{\frac{t-(1-\theta_k)/2}{k+1}:
+       1\le k<n,\ kq>1,\ \theta_k>p\right\}\Bigg).
+\end{split}
+\tag{185.2}
+$$
+
+Every displayed rate has a repeated physical-word realization from
+the literal zero row in the limiting sense. A maximizing word has
+bounded additive deficit at every horizon. In particular $V\in K$,
+$0<V<t=\Lambda_*$, and the actual reachable score graph and
+free-terminal score set are infinite. The largest uncut asymptotic
+rate, allowing arbitrary real initial difference in $[0,1]$, is
+exactly $t/(n+1)$.
+
+*Proof.* The physical maps and gains in §184 remain valid for every
+$t>0$. Thus $+$ adds $p$ and $-$ subtracts $q$, followed by clipping
+to $[0,1]$; each loses half its clipping distance. The letter $c$
+sends $x$ to $1-\min(x,w)$ with gain $t-(x-w)_+/2$. All guards
+are closed, and only a strict violation is a reset.
+
+Consider a block of $k$ translations followed by $c$, starting just
+after a preceding $c$. Let $x,y$ be those two $c$ inputs, let
+$x'=\min(x,w)$, $y'=\min(y,w)$, and let $j$ count the minus
+letters among the $k$ translations. If $C$ is the algebraic sum of
+their signed clipping corrections, direct displacement gives
+
+$$
+x'+y'=s+C-(y-w)_+,\qquad s=1+kp-j.
+\tag{185.3}
+$$
+
+Indeed the translation segment starts at $1-x'$ and ends at $y$.
+Its total clipping distance, plus $(y-w)_+$, is at least
+$\operatorname{dist}(s,[0,2w])$, because $x'+y'\in[0,2w]$.
+The block therefore has duration $k+1$ and mean gain at most
+
+$$
+t-\tfrac12\operatorname{dist}(s,[0,2w]).
+\tag{185.4}
+$$
+
+For $k=0$ this is $t-a$. For $k\ge n$, its rate is at most
+$t/(k+1)\le t/(n+1)$. For $1\le k<n$, one has
+$\theta_k>2w$, and $s$ is $\theta_k$ plus an integer. A positive
+$s$ has distance at least $\theta_k-2w$; a negative $s$ has
+distance at least $1-\theta_k$. The latter case requires
+$j\ge\lfloor kp\rfloor+2$. Since $j\le k$, it is possible
+only if $kq>1$.
+
+It remains to justify the last restriction in (185.2). If
+$\theta_k<p$ and $kq>1$, then
+$\theta_{k-1}=\theta_k+q>\theta_k$ and
+$\lceil(k-1)q\rceil=\lceil kq\rceil\ge2$. Hence
+$(k-1)q>1$. Iterate backwards while the phase is below $p$.
+This cannot reach index $1$, where $q<1$; nor can the resulting
+phase equal $p$, since irrationality makes that equality possible
+only at index $1$. Thus an earlier index $j<k$ has
+$\theta_j>p$, $jq>1$, a smaller clipping cost and a smaller
+duration. It strictly dominates any positive rate removed this
+way. Nonpositive rates cannot maximize, since $t/(n+1)>0$.
+
+Let $R$ denote the right side of (185.2). A word without $c$ has
+nonpositive gain. Any other word consists of a nonpositive initial
+translation segment, the first $c$ with gain at most $t$, the
+blocks just bounded, and a nonpositive terminal translation segment.
+Because $R>0$, its total mean gain at length $L$ is at most
+$RL+t$. The actual terminal score is $G-|x_L|/2\le G$.
+Consequently $M_L\le RL+t$ for the literal game.
+
+Each rate has a physical lower realization. For $t-a$, start the
+period $c$ at difference $1-w$; §184 also gives its eventual
+constant difference from zero. For the uncut rate, put
+$u=\theta_n/2\le w$. Starting just before $c$ at $u$, that
+letter sends the difference to $1-u$. Follow $n$ translations
+by choosing $+$ below $q$ and $-$ at or above $q$. These are
+actual uncut maps, including equality, and their final difference
+is $u$. The period has gain $t$ and duration $n+1$.
+
+For a positive-$s$ candidate at $k<n$, start just before $c$ at
+$u=\theta_k-w>w$. The $c$ strictly resets to $1-w$ and loses
+$(\theta_k-2w)/2$. The next $k$ uncut rotation translations
+return to $u$. This realizes exactly its numerator in (185.2).
+
+For a negative-$s$ candidate, start at $u=0$, apply the uncut $c$
+to reach $1$, and take $k-1$ uncut rotation translations. The
+first is minus and reaches $p$. Since $\theta_k>p$, the phase
+after $k-1$ translations is $\theta_{k-1}=\theta_k-p<q$.
+A final minus strictly clips to $0$, losing
+$(q-(\theta_k-p))/2=(1-\theta_k)/2$. This is an exact physical
+cycle from zero, with the negative clipping cost in (185.2).
+
+A virtual input in these constructions need not be reached exactly
+from zero. For any fixed word, actual min-plus row propagation is
+nonexpansive in the sup norm: monotonicity and common additive
+equivariance preserve a bound between two rows. Taking the free
+terminal minimum preserves the same bound. Compare the virtual
+initial row $(u/2,-u/2)$ with $(0,0)$ and repeat the same physical
+period. Their terminal scores differ by at most $|u|/2$, uniformly
+in the number of letters. The virtual cycle gains its stated rate
+per period. There are only finitely many partial-period gains and
+terminal differences, so a maximizing period gives
+$M_L\ge RL-C$ for one finite constant $C$ and every horizon.
+Together with the upper bound this proves (185.2) and actual
+fixed-start attainment.
+
+In an uncut block, (185.3) has $C=0$ and $(y-w)_+=0$, so
+$s\in[0,2w]$. Thus $k\ne0$ and $\theta_k\le2w$:
+successive uncut $c$ letters have at least $n$ intervening
+translations. Only $c$ pays positive uncut gain. Counting those
+letters bounds every uncut asymptotic rate by $t/(n+1)$, and
+the displayed cycle attains it, including $\theta_n=2w$.
+
+The cap calculation (184.4) does not use $t>1-2w$, and gives
+$\Lambda_*=t$ here. Every candidate except $t-a$ has duration
+at least two and numerator at most $t$; also $a>0$. Hence
+$0<V<t$. The exact zero-start rotation (184.5) is unchanged,
+so actual reachability and the free-terminal score set remain
+infinite. Density of this irrational rotation proves finiteness
+of $n$; exact field comparisons and floors make its search
+effective. $\square$
+
+For $t>1-2w=2a$, one has $t-a>t/2$, and (185.2) recovers
+Theorem 184.1. If $p\le2w$, then $n=1$ and the formula is simply
+$V=\max\{t/2,t-a\}$ for every positive reward. The finite
+formula is for this literal three-matrix family, not for arbitrary
+complete two-state games in Q6.1.
+
+**Theorem 185.2 (Seed-dependent first-reset envelopes at every price).**
+Let $Y=\{0,1,1-w\}$ be the genuine strict-reset seeds of §184,
+and put $\mathcal L=\mathbb Z+\mathbb Zp$. For $A\in Y$, define
+
+$$
+n_A=\begin{cases}
+\min\{k\ge1:\theta_k<2w\},&
+ A\in\{0,1\},\ \theta_n=2w,\ w\notin\mathcal L,\\
+n,&\text{otherwise},
+\end{cases}
+\qquad v_A=\frac{t}{n_A+1}.
+\tag{185.5}
+$$
+
+Then $v_A$ is the largest recurrent entirely uncut rate accessible
+from $A$ by an entirely uncut word. For a real price $z$, define
+$E_z(A,B)$ exactly as in §184, with true additive mean gain $G$,
+duration $L$ including the final strict reset, and excess $G-zL$.
+For every $B\in Y$,
+
+$$
+E_z(A,B)=+\infty\quad(z<v_A),
+\qquad E_z(A,B)\text{ is finite and attained}\quad(z\ge v_A).
+\tag{185.6}
+$$
+
+For $z\in K$, every finite entry is in $K$ and is computable by
+a terminating exact finite enumeration. More explicitly, find one
+first-reset witness from $A$ to each $B$ and let $W$ be the least
+of their excesses at price $z$. If $z>v_A$, it suffices to enumerate
+through duration
+
+$$
+D_A(z)=\left\lfloor\frac{2n_Av_A-W}{z-v_A}\right\rfloor.
+\tag{185.7}
+$$
+
+At $z=v_A$, put
+
+$$
+K_A=\left\lfloor2n_A-W/v_A\right\rfloor\ge0,\qquad
+D_A=(2K_A+1)(n_A+1)+K_A+2.
+\tag{185.8}
+$$
+
+Enumeration through $D_A$ gives the complete critical envelope.
+Here the bound is on exact representatives: unreduced critical
+returns can have arbitrarily large duration.
+
+*Proof.* Every ordered pair has a first-reset return. From any seed,
+the entirely uncut translation rotation visits each nonempty open
+exit domain $x<q$, $x>q$, $x>w$. A final minus, plus or $c$,
+respectively, then strictly resets to $0$, $1$ or $1-w$. At
+initial difference $1$, begin with the uncut minus; subsequent
+rotation is the usual one. All these searches terminate by density.
+
+The only extra obstruction in (185.5) is a genuine singleton.
+Every entirely uncut state from $0$ or $1$ belongs modulo one
+to $\mathcal L$: translations add $p$ modulo one and $c$
+reflects the phase. If $\theta_n=2w$, an uncut inter-$c$ block
+of length $n+1$ requires both $c$ inputs to be $w$, by
+(185.3). When $w\notin\mathcal L$ this block is absent from
+these two seed orbits. All smaller indices fail globally, and
+no other index has phase $2w$, by irrationality. Hence every
+inter-$c$ translation count from that seed is at least $n_A$.
+In all other cases the count is at least $n$ as before.
+
+These lower bounds are attained recurrently. If
+$\theta_{n_A}<2w$, the feasible $c$-input interval
+
+$$
+[0,w]\cap[\theta_{n_A}-w,\theta_{n_A}]
+\tag{185.9}
+$$
+
+has nonempty interior. Reach its interior by the uncut rotation
+from $A$. One $c$ followed by $n_A$ uncut translations maps the
+input $u$ to $\theta_{n_A}-u$, again in the same interval.
+Two such blocks return exactly to $u$, with gain $2t$ and
+duration $2(n_A+1)$.
+
+If $\theta_n=2w$ and $A=1-w$, the $n$ translations followed
+by $c$ return exactly to $A$, through the closed contact $w$.
+If instead $A\in\{0,1\}$ and $w\in\mathcal L$, write
+$w\equiv mp\pmod1$ with $m\in\mathbb Z$. For $m\ge0$
+the forward rotation reaches $w$; here $m=0$ is impossible
+since $0<w<1/2$. For $m<0$, choose $j>|m|$ with
+$\{jp\}\in(0,w)$. Reach that phase, use the uncut $c$ to
+reflect its index to $-j$, and take $j+m$ forward translations
+to reach $w$. From $w$ the minimal block is recurrent. This
+also supplies an effective finite witness. Membership in
+$\mathcal L$ is decidable without an infinite search: if
+$p=a+b\sqrt2$, $w=c+d\sqrt2$, $b\ne0$, the only possible
+coefficient is $m=d/b$, and one tests $m\in\mathbb Z$ and
+$c-ma\in\mathbb Z$ exactly.
+
+In fact, for the first index $n$ in (185.1), equality
+$\theta_n=2w$ already forces $w\notin\mathcal L$. Otherwise
+the same coefficient comparison would make both $n$ and
+$\lfloor np\rfloor$ even, and then
+$\theta_{n/2}=w<2w$ would contradict minimality of $n$.
+Thus (185.5) retains the explicit orbit-membership criterion,
+while every first-hit closed contact in this family has the
+exceptional threshold for seeds $0$ and $1$.
+
+For the upper rate and the cutoff, consider any entirely uncut
+prefix from $A$ containing $m\ge1$ letters $c$. Write $k_0,k_m$
+for the initial and terminal translation counts, and $k_i\ge n_A$
+for the $m-1$ internal counts. Set
+
+$$
+h=k_0+k_m+\sum_{i=1}^{m-1}(k_i-n_A)\ge0.
+$$
+
+The prefix has exact gain $mt$, length
+$(m-1)(n_A+1)+1+h$, and excess at $v_A$ equal to
+$n_Av_A-v_Ah$. For a prefix with no $c$, set $h=L-1$,
+where $L$ includes the final reset; its gain is zero. In
+either case the last reset has gain at most $t$, and therefore
+
+$$
+G-v_AL\le2n_Av_A-v_Ah\le2n_Av_A.
+\tag{185.10}
+$$
+
+The same prefix count bounds every uncut asymptotic rate by $v_A$.
+The recurrent constructions prove equality. If $z<v_A$, repeat
+the accessible positive-excess uncut cycle arbitrarily often,
+then follow a fixed uncut rotation connector to a strict exit for
+the chosen $B$. This proves divergence for every target. If
+$z>v_A$, (185.10) gives
+$G-zL\le2n_Av_A-(z-v_A)L$. All durations beyond (185.7)
+have excess below $W$, proving the asserted finite cutoff.
+
+At $z=v_A$, any competitor with excess at least $W$ has
+$h\le K_A$ by (185.10). We must still remove arbitrarily many
+minimal internal blocks. Start such a block just after $c$ at
+difference $x\in[1-w,1]$. Its $n_A$ translations end at the
+next $c$ input in $[0,w]$. Modulo one this is
+$x+\theta_{n_A}$, and its only possible representative in
+$[0,w]$ is $x+\theta_{n_A}-1$: the lower bound
+$x\ge1-w>w$ excludes an unwrapped input, and
+$x+\theta_{n_A}<2$ excludes another wrap. At a wrap contact
+the required input is literally $0$, not $1$. Thus the block,
+including its final uncut $c$, acts on its actual feasible
+domain as
+
+$$
+T(x)=2-\theta_{n_A}-x,
+\qquad G_{\rm block}=t,
+\qquad G_{\rm block}-v_A(n_A+1)=0.
+\tag{185.11}
+$$
+
+Two successive minimal internal blocks therefore return the exact
+actual difference to $x$. Delete those actual letters. The prior
+prefix, all future guards, the last strict reset, its target seed
+and the centered gain are unchanged. No periodicity assertion
+about the whole irrational orbit is being used.
+
+There are at most $K_A$ longer internal blocks, since each spends
+at least one unit of $h$. In each run of minimal blocks delete
+pairs until at most one remains. There are at most $K_A+1$ such
+runs. The remaining internal blocks number at most $2K_A+1$;
+their total excess translation count, together with $k_0+k_m$,
+is at most $K_A$. Including the first uncut $c$ and final reset
+gives duration at most (185.8). The no-$c$ case has
+$L=h+1\le K_A+1$ and already satisfies that bound.
+
+Every return below $W$ is irrelevant, since each target already
+has a witness at least $W$. Every other return has an equal-excess
+representative within the finite bound. The recurrence (184.8),
+with price $z$ in place of $r$, now computes every entry exactly:
+use closed guards in the prefix and a strict test only for the
+last edge. Its maximum is attained. All operations are in $K$
+when $z\in K$. $\square$
+
+**Corollary 185.3 (Negative clipping and an isolated critical contact).**
+For $p=\sqrt2/3$, $w=1/20$, $t=1/5$, the first return index in
+(185.1) is $n=15$, and
+
+$$
+V=\frac{\sqrt2}{9}-\frac1{10}>\frac1{80}
+ =\frac{t}{n+1}.
+\tag{185.12}
+$$
+
+The maximizing candidate is the negative one at $k=2$.
+The literal period `c--` follows $0,1,p,0$: the last minus
+strictly clips by $1-2p>0$. Its gain is
+$t-(1-2p)/2=p-3/10$, giving (185.12). Exact comparison of
+all entries in (185.2) verifies the maximum; the replay also
+constructs a physical attaining period for every positive and
+negative candidate, as well as the uncut candidate.
+
+For the closed-contact example, take
+
+$$
+p=\frac{\sqrt2-1}{2},\qquad w=p/2,\qquad t=\frac15,
+\qquad s=1-w.
+\tag{185.13}
+$$
+
+Here $n=1$, $\theta_1=2w$, and $w\notin\mathcal L$ because
+its coefficient of $p$ would have to be $1/2$. The first strict
+index is $5$, so
+
+$$
+n_0=n_1=5,\quad n_s=1,\qquad
+v_0=v_1=\frac1{30},\quad v_s=\frac1{10},\quad
+V=\frac1{10}.
+\tag{185.14}
+$$
+
+The uncut period `c-` at input $w$ and the uncut period `-c`
+at input $s$ both pass through the exact singleton $w$. From
+zero, `c-c-` reaches $w$ with one strict reset, after which
+`c-` is uncut. Thus the singleton obstruction concerns uncut
+accessibility from an individual seed, and does not remove the
+actual zero-start value in (185.14).
+
+For an explicit entirely uncut tail from $0$ or $1$, the forward
+rotation first enters the interior of (185.9), with $n_A=5$,
+at input $u=(29\sqrt2-41)/2=29p-6$. The respective
+connectors are `++++-++++-++++-++++-++++-+++-` and
+`-+++-++++-++++-++++-++++-+++-`. At $u$, the period
+`c-+++-c-+++-` has gain $2/5$, duration $12$ and rate $1/30$.
+The seed $s$ already has its rate-$1/10$ period `-c`.
+
+In the following table the price depends on the source row:
+the row for $A$ gives $E_{v_A}(A,B)$. Every entry includes an
+attaining first-reset word; all preceding letters are uncut.
+
+| Source $A$; price $v_A$ | Target $0$ | Target $1$ | Target $s$ |
+| --- | --- | --- | --- |
+| $0$; $1/30$ | $2p-7/15$; `c-++-` | $2p-11/30$; `c-+++-c+` | $9p/4-1/5$; `c-+++-c-c` |
+| $1$; $1/30$ | $2p-19/30$; `-++-` | $2p-8/15$; `-+++-c+` | $9p/4-11/30$; `-+++-c-c` |
+| $s$; $1/10$ | $9p/4-1$; `-+++-` | $-p/4-1/10$; `+` | $-p/2-1/10$; `-+c` |
+
+Witnesses through duration eight have respective least excesses
+$W_0=2p-7/15$, $W_1=2p-19/30$, $W_s=9p/4-1$.
+Formula (185.8) gives $K_A=11,16,7$ and complete representative
+duration bounds $151,216,39$, respectively. Exact recurrence
+through these bounds gives the table. The displayed maximizing
+return from $0$ to $s$ has duration nine; the duration-eight
+witness is used only to establish its lower floor $W_0$.
+
+At the common virtual critical price $z=t/2=1/10$, the full
+nine-entry envelope is instead
+
+| Source $A$ | Target $0$ | Target $1$ | Target $s$ |
+| --- | --- | --- | --- |
+| $0$ | $2p-4/5$; `c-++-` | $-p/2$; `c+` | $1/10-p/4$; `c-c` |
+| $1$ | $2p-9/10$; `-++-` | $-p/2-1/10$; `+` | $-p/4$; `-c` |
+| $s$ | $9p/4-1$; `-+++-` | $-p/4-1/10$; `+` | $-p/2-1/10$; `-+c` |
+
+For the first two rows, (185.7) gives complete duration cutoffs
+$10,12$ using the duration-eight witness floors
+$2p-4/5$, $2p-9/10$. The final row uses the critical
+representative bound $39$. At the lower price $z=1/30$, the
+first two source rows remain the finite critical rows above,
+whereas $E_{1/30}(s,B)=+\infty$ for every target $B$.
+This is a seed-dependent divergence threshold, not merely a
+difference between finite envelope entries. $\square$
+
+The local source for this extension is `../q61-owner-all-prices.txt`,
+audited against the established §184 at read-only Theory commit
+`626389f5459cfcad21da74083523389a33c36d7d`. The prior local
+`../../finite-coherent-wu-ridge-game-20261209/q61/independent-proof.txt`,
+§§11–12, supplies the narrower critical example and its shorter
+special-purpose bound; it is preserved. The present `exact-replay.py`
+reuses the quadratic-field arithmetic prelude from that directory's
+`exact-replay.py`, with its source hash recorded in
+`exact-replay-result.json`. The new replay uses rational pairs and
+exact sign comparisons throughout. For each example it checks
+363 physical Alice words against 18,660 complete Bob paths through
+horizon five, actual matrix propagation against the difference/gain
+maps, and all listed candidate periods. At the isolated contact it
+also checks the accessible uncut tails, both complete envelopes,
+and exact state and centered-gain preservation under deletion on
+sampled uncut prefixes. These finite checks corroborate the ordinary
+proofs; all-duration completeness follows from (185.7)–(185.11).
+No formal or kernel verification is asserted.
+
+The compact physical dynamics, orientation cap, infinite zero-start
+rotation and finite recurrence are inherited from §§180–184. The
+added steps are the all-reward finite formula, its two physical
+clipping realizations, the seed-dependent singleton obstruction,
+and exact critical-price deletion without a strict uncut-rate gap.
+The external game and question belong to
+[Meyerovitch–Young, v1 §4](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+This settles the stated literal family over $K$; it does not give
+exact recovery or field membership for general Q6.1, arbitrary Bob
+graphs, or Q6.2.
+
+## 追加锚（本行以下为增补区）

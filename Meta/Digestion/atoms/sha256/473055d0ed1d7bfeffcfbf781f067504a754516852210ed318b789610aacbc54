@@ -1,0 +1,78 @@
+**Corollary 185.3 (Negative clipping and an isolated critical contact).**
+For $p=\sqrt2/3$, $w=1/20$, $t=1/5$, the first return index in
+(185.1) is $n=15$, and
+
+$$
+V=\frac{\sqrt2}{9}-\frac1{10}>\frac1{80}
+ =\frac{t}{n+1}.
+\tag{185.12}
+$$
+
+The maximizing candidate is the negative one at $k=2$.
+The literal period `c--` follows $0,1,p,0$: the last minus
+strictly clips by $1-2p>0$. Its gain is
+$t-(1-2p)/2=p-3/10$, giving (185.12). Exact comparison of
+all entries in (185.2) verifies the maximum; the replay also
+constructs a physical attaining period for every positive and
+negative candidate, as well as the uncut candidate.
+
+For the closed-contact example, take
+
+$$
+p=\frac{\sqrt2-1}{2},\qquad w=p/2,\qquad t=\frac15,
+\qquad s=1-w.
+\tag{185.13}
+$$
+
+Here $n=1$, $\theta_1=2w$, and $w\notin\mathcal L$ because
+its coefficient of $p$ would have to be $1/2$. The first strict
+index is $5$, so
+
+$$
+n_0=n_1=5,\quad n_s=1,\qquad
+v_0=v_1=\frac1{30},\quad v_s=\frac1{10},\quad
+V=\frac1{10}.
+\tag{185.14}
+$$
+
+The uncut period `c-` at input $w$ and the uncut period `-c`
+at input $s$ both pass through the exact singleton $w$. From
+zero, `c-c-` reaches $w$ with one strict reset, after which
+`c-` is uncut. Thus the singleton obstruction concerns uncut
+accessibility from an individual seed, and does not remove the
+actual zero-start value in (185.14).
+
+For an explicit entirely uncut tail from $0$ or $1$, the forward
+rotation first enters the interior of (185.9), with $n_A=5$,
+at input $u=(29\sqrt2-41)/2=29p-6$. The respective
+connectors are `++++-++++-++++-++++-++++-+++-` and
+`-+++-++++-++++-++++-++++-+++-`. At $u$, the period
+`c-+++-c-+++-` has gain $2/5$, duration $12$ and rate $1/30$.
+The seed $s$ already has its rate-$1/10$ period `-c`.
+
+In the following table the price depends on the source row:
+the row for $A$ gives $E_{v_A}(A,B)$. Every entry includes an
+attaining first-reset word; all preceding letters are uncut.
+
+| Source $A$; price $v_A$ | Target $0$ | Target $1$ | Target $s$ |
+| --- | --- | --- | --- |
+| $0$; $1/30$ | $2p-7/15$; `c-++-` | $2p-11/30$; `c-+++-c+` | $9p/4-1/5$; `c-+++-c-c` |
+| $1$; $1/30$ | $2p-19/30$; `-++-` | $2p-8/15$; `-+++-c+` | $9p/4-11/30$; `-+++-c-c` |
+| $s$; $1/10$ | $9p/4-1$; `-+++-` | $-p/4-1/10$; `+` | $-p/2-1/10$; `-+c` |
+
+Witnesses through duration eight have respective least excesses
+$W_0=2p-7/15$, $W_1=2p-19/30$, $W_s=9p/4-1$.
+Formula (185.8) gives $K_A=11,16,7$ and complete representative
+duration bounds $151,216,39$, respectively. Exact recurrence
+through these bounds gives the table. The displayed maximizing
+return from $0$ to $s$ has duration nine; the duration-eight
+witness is used only to establish its lower floor $W_0$.
+
+At the common virtual critical price $z=t/2=1/10$, the full
+nine-entry envelope is instead
+
+| Source $A$ | Target $0$ | Target $1$ | Target $s$ |
+| --- | --- | --- | --- |
+| $0$ | $2p-4/5$; `c-++-` | $-p/2$; `c+` | $1/10-p/4$; `c-c` |
+| $1$ | $2p-9/10$; `-++-` | $-p/2-1/10$; `+` | $-p/4$; `-c` |
+| $s$ | $9p/4-1$; `-+++-` | $-p/4-1/10$; `+` | $-p/2-1/10$; `-+c` |

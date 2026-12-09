@@ -1,0 +1,177 @@
+**Theorem 185.2 (Seed-dependent first-reset envelopes at every price).**
+Let $Y=\{0,1,1-w\}$ be the genuine strict-reset seeds of §184,
+and put $\mathcal L=\mathbb Z+\mathbb Zp$. For $A\in Y$, define
+
+$$
+n_A=\begin{cases}
+\min\{k\ge1:\theta_k<2w\},&
+ A\in\{0,1\},\ \theta_n=2w,\ w\notin\mathcal L,\\
+n,&\text{otherwise},
+\end{cases}
+\qquad v_A=\frac{t}{n_A+1}.
+\tag{185.5}
+$$
+
+Then $v_A$ is the largest recurrent entirely uncut rate accessible
+from $A$ by an entirely uncut word. For a real price $z$, define
+$E_z(A,B)$ exactly as in §184, with true additive mean gain $G$,
+duration $L$ including the final strict reset, and excess $G-zL$.
+For every $B\in Y$,
+
+$$
+E_z(A,B)=+\infty\quad(z<v_A),
+\qquad E_z(A,B)\text{ is finite and attained}\quad(z\ge v_A).
+\tag{185.6}
+$$
+
+For $z\in K$, every finite entry is in $K$ and is computable by
+a terminating exact finite enumeration. More explicitly, find one
+first-reset witness from $A$ to each $B$ and let $W$ be the least
+of their excesses at price $z$. If $z>v_A$, it suffices to enumerate
+through duration
+
+$$
+D_A(z)=\left\lfloor\frac{2n_Av_A-W}{z-v_A}\right\rfloor.
+\tag{185.7}
+$$
+
+At $z=v_A$, put
+
+$$
+K_A=\left\lfloor2n_A-W/v_A\right\rfloor\ge0,\qquad
+D_A=(2K_A+1)(n_A+1)+K_A+2.
+\tag{185.8}
+$$
+
+Enumeration through $D_A$ gives the complete critical envelope.
+Here the bound is on exact representatives: unreduced critical
+returns can have arbitrarily large duration.
+
+*Proof.* Every ordered pair has a first-reset return. From any seed,
+the entirely uncut translation rotation visits each nonempty open
+exit domain $x<q$, $x>q$, $x>w$. A final minus, plus or $c$,
+respectively, then strictly resets to $0$, $1$ or $1-w$. At
+initial difference $1$, begin with the uncut minus; subsequent
+rotation is the usual one. All these searches terminate by density.
+
+The only extra obstruction in (185.5) is a genuine singleton.
+Every entirely uncut state from $0$ or $1$ belongs modulo one
+to $\mathcal L$: translations add $p$ modulo one and $c$
+reflects the phase. If $\theta_n=2w$, an uncut inter-$c$ block
+of length $n+1$ requires both $c$ inputs to be $w$, by
+(185.3). When $w\notin\mathcal L$ this block is absent from
+these two seed orbits. All smaller indices fail globally, and
+no other index has phase $2w$, by irrationality. Hence every
+inter-$c$ translation count from that seed is at least $n_A$.
+In all other cases the count is at least $n$ as before.
+
+These lower bounds are attained recurrently. If
+$\theta_{n_A}<2w$, the feasible $c$-input interval
+
+$$
+[0,w]\cap[\theta_{n_A}-w,\theta_{n_A}]
+\tag{185.9}
+$$
+
+has nonempty interior. Reach its interior by the uncut rotation
+from $A$. One $c$ followed by $n_A$ uncut translations maps the
+input $u$ to $\theta_{n_A}-u$, again in the same interval.
+Two such blocks return exactly to $u$, with gain $2t$ and
+duration $2(n_A+1)$.
+
+If $\theta_n=2w$ and $A=1-w$, the $n$ translations followed
+by $c$ return exactly to $A$, through the closed contact $w$.
+If instead $A\in\{0,1\}$ and $w\in\mathcal L$, write
+$w\equiv mp\pmod1$ with $m\in\mathbb Z$. For $m\ge0$
+the forward rotation reaches $w$; here $m=0$ is impossible
+since $0<w<1/2$. For $m<0$, choose $j>|m|$ with
+$\{jp\}\in(0,w)$. Reach that phase, use the uncut $c$ to
+reflect its index to $-j$, and take $j+m$ forward translations
+to reach $w$. From $w$ the minimal block is recurrent. This
+also supplies an effective finite witness. Membership in
+$\mathcal L$ is decidable without an infinite search: if
+$p=a+b\sqrt2$, $w=c+d\sqrt2$, $b\ne0$, the only possible
+coefficient is $m=d/b$, and one tests $m\in\mathbb Z$ and
+$c-ma\in\mathbb Z$ exactly.
+
+In fact, for the first index $n$ in (185.1), equality
+$\theta_n=2w$ already forces $w\notin\mathcal L$. Otherwise
+the same coefficient comparison would make both $n$ and
+$\lfloor np\rfloor$ even, and then
+$\theta_{n/2}=w<2w$ would contradict minimality of $n$.
+Thus (185.5) retains the explicit orbit-membership criterion,
+while every first-hit closed contact in this family has the
+exceptional threshold for seeds $0$ and $1$.
+
+For the upper rate and the cutoff, consider any entirely uncut
+prefix from $A$ containing $m\ge1$ letters $c$. Write $k_0,k_m$
+for the initial and terminal translation counts, and $k_i\ge n_A$
+for the $m-1$ internal counts. Set
+
+$$
+h=k_0+k_m+\sum_{i=1}^{m-1}(k_i-n_A)\ge0.
+$$
+
+The prefix has exact gain $mt$, length
+$(m-1)(n_A+1)+1+h$, and excess at $v_A$ equal to
+$n_Av_A-v_Ah$. For a prefix with no $c$, set $h=L-1$,
+where $L$ includes the final reset; its gain is zero. In
+either case the last reset has gain at most $t$, and therefore
+
+$$
+G-v_AL\le2n_Av_A-v_Ah\le2n_Av_A.
+\tag{185.10}
+$$
+
+The same prefix count bounds every uncut asymptotic rate by $v_A$.
+The recurrent constructions prove equality. If $z<v_A$, repeat
+the accessible positive-excess uncut cycle arbitrarily often,
+then follow a fixed uncut rotation connector to a strict exit for
+the chosen $B$. This proves divergence for every target. If
+$z>v_A$, (185.10) gives
+$G-zL\le2n_Av_A-(z-v_A)L$. All durations beyond (185.7)
+have excess below $W$, proving the asserted finite cutoff.
+
+At $z=v_A$, any competitor with excess at least $W$ has
+$h\le K_A$ by (185.10). We must still remove arbitrarily many
+minimal internal blocks. Start such a block just after $c$ at
+difference $x\in[1-w,1]$. Its $n_A$ translations end at the
+next $c$ input in $[0,w]$. Modulo one this is
+$x+\theta_{n_A}$, and its only possible representative in
+$[0,w]$ is $x+\theta_{n_A}-1$: the lower bound
+$x\ge1-w>w$ excludes an unwrapped input, and
+$x+\theta_{n_A}<2$ excludes another wrap. At a wrap contact
+the required input is literally $0$, not $1$. Thus the block,
+including its final uncut $c$, acts on its actual feasible
+domain as
+
+$$
+T(x)=2-\theta_{n_A}-x,
+\qquad G_{\rm block}=t,
+\qquad G_{\rm block}-v_A(n_A+1)=0.
+\tag{185.11}
+$$
+
+Two successive minimal internal blocks therefore return the exact
+actual difference to $x$. Delete those actual letters. The prior
+prefix, all future guards, the last strict reset, its target seed
+and the centered gain are unchanged. No periodicity assertion
+about the whole irrational orbit is being used.
+
+There are at most $K_A$ longer internal blocks, since each spends
+at least one unit of $h$. In each run of minimal blocks delete
+pairs until at most one remains. There are at most $K_A+1$ such
+runs. The remaining internal blocks number at most $2K_A+1$;
+their total excess translation count, together with $k_0+k_m$,
+is at most $K_A$. Including the first uncut $c$ and final reset
+gives duration at most (185.8). The no-$c$ case has
+$L=h+1\le K_A+1$ and already satisfies that bound.
+
+Every return below $W$ is irrelevant, since each target already
+has a witness at least $W$. Every other return has an equal-excess
+representative within the finite bound. The recurrence (184.8),
+with price $z$ in place of $r$, now computes every entry exactly:
+use closed guards in the prefix and a strict test only for the
+last edge. Its maximum is attained. All operations are in $K$
+when $z\in K$. $\square$
+
