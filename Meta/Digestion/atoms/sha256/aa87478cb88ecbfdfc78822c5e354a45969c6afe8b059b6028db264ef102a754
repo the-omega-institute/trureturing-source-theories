@@ -1,0 +1,14 @@
+**Proposition 90.6 (Exact joint spectral preservation).** The pair $(\widehat A_z,\widehat C_z)$ preserves the original nonzero spectra, mutual eigenvector overlaps, $K_p$ and $F(q)$, after direct summation over the original $z$. Its size per sector is at most $64(c_0+c_h)(T+1)$; it requires no inverse of $S_z$.
+
+*Proof.* The polar decomposition is $V=W S_z^{1/2}$, with $W$ an isometry on $\operatorname{supp}S_z$. Both matrices in (90.36) are supported there, and $W\widehat A_zW^*=A_z$, $W\widehat C_zW^*=C_z$. The same isometry acts on both classes, so it preserves their spectral overlaps as well as eigenvalues. Zero coefficient modes can be retained without effect. The dimension bound follows from (90.11). $\square$
+
+For completeness these synthesis Grams are finite count-coefficient matrices. If $c_{i,n,\xi}$ is the coefficient of the appropriate $e^{2ikt}$ in $\prod_eq_{\delta_i,e}^{(n_e-\epsilon_e)/2}$, with $\xi=(\sigma,\epsilon,k)$ and value zero when the count parity does not match, then
+
+$$
+(V_i^*V_j)_{\xi\zeta}
+=3^{-B}\sum_nN_z(n)\overline{c_{i,n,\xi}}\,c_{j,n,\zeta}.
+\tag{90.37}
+$$
+
+This includes the cross-class and cross-orientation entries. Coefficient columns of distinct count parities are physically orthogonal. Formula (90.36) still keeps the off-parity moments of (90.35) in the unmeasured experiment. The same construction applied within each parity gives the exact measured states of (90.29). In all cases the eigenvalues to be cut off, if desired, are those of $\widehat A_z,\widehat C_z$, not those of an unweighted moment matrix.
+

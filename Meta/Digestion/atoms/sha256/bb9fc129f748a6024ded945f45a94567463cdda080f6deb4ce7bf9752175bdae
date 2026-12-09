@@ -1,0 +1,85 @@
+**Theorem 90.3 (Full physical ridge survives parity measurement).** For a common $p>0$ in every endpoint and outcome sector,
+
+$$
+\begin{aligned}
+K_p^\Pi
+&=\sum_{s=1}^{64}
+\left\langle D_s,
+\big(\mathcal L_{J_{0,s}}+\mathcal R_{J_{1,s}}+pI\big)^{-1}D_s\right\rangle,\\
+|K_p^\Pi-K_{64p}|
+&\le e^{-ET}\left[
+\frac{2R^B\Delta_T+64\Delta_T^2}{p}
++\frac{R^{2B}\Delta_T}{32p^2}\right].
+\end{aligned}
+\tag{90.22}
+$$
+
+Here $\mathcal L_JX=JX$ and $\mathcal R_JX=XJ$. In particular, for $p_*=e^{-ET}$ and $B=o(T)$,
+
+$$
+|K_{p_*}^\Pi-K_{64p_*}|
+\le e^{-(\alpha-E)T+o(T)}=o(e^{-ET}),
+\qquad
+K_{p_*}\le e^{-ET+o(T)}
+\ \Longleftrightarrow\
+K_{p_*}^\Pi\le e^{-ET+o(T)}.
+\tag{90.23}
+$$
+
+The equivalence holds for any sequence of allowed independent prior pairs, and hence for the fixed physical Haar pair. It is an equivalence of the target upper bounds, not a proof of either bound.
+
+*Proof.* Set $d=D/64$, $f_s=D_s-d$, and compare the actual operator in (90.22) with
+$\mathcal B_p=\mathcal L_{J_0/64}+\mathcal R_{J_1/64}+pI=\mathcal L_{64p}/64$. Their difference has norm at most $2\Delta_T$ by (90.21). Both operators are at least $pI$, so their inverses have norm at most $1/p$, and the resolvent identity bounds the inverse difference by $2\Delta_T/p^2$. Changing the source in the actual inverse costs at most
+
+$$
+\frac{2\|d\|_{\rm HS}\|f_s\|_{\rm HS}+\|f_s\|_{\rm HS}^2}{p},
+\qquad
+\|d\|_{\rm HS}\le\frac{R^Be^{-ET/2}}{64},\quad
+\|f_s\|_{\rm HS}\le\Delta_Te^{-ET/2}.
+\tag{90.24}
+$$
+
+Changing the inverse at source $d$ costs at most $2\Delta_T\|d\|_{\rm HS}^2/p^2$. The 64 ideal energies sum exactly to $K_{64p}$, because each is $K_{64p}/64$. Summing these source and resolvent estimates gives (90.22). In particular, no low-mode, wide-mode, same-class or orientation block has been deleted from either inverse.
+
+At $p_*$ the right side of (90.22) is
+
+$$
+2R^B\Delta_T+64\Delta_T^2
++\frac{R^{2B}\Delta_Te^{ET}}{32}.
+\tag{90.25}
+$$
+
+Equation (89.8) supplies $E\le C_Eh^2$, $C_E=158/3110321$. Since $\log(1+x)\ge x/(1+x)$ for $x\ge0$,
+
+$$
+\alpha\ge\frac3{512}>2C_E\ge2E,
+\qquad \frac3{512}-2C_E=\frac{9169171}{1592484352}>0.
+\tag{90.26}
+$$
+
+Together with $\log\Delta_T=-\alpha T+B(\log R+3\alpha)$, this proves the first part of (90.23).
+
+For the necessary ridge rescaling, keep the original physical eigenpairs and range projections $P_A,P_C$. Termwise,
+
+$$
+0\le K_p-K_{64p}
+=\sum_{z,j,k}
+\frac{63p\lambda_{z,j}\mu_{z,k}|\langle a_{z,j},c_{z,k}\rangle|^2}
+{(\lambda_{z,j}+\mu_{z,k}+p)(\lambda_{z,j}+\mu_{z,k}+64p)}
+\le\frac{63p}{4}\operatorname{Tr}(P_AP_C)
+\le\frac{63p}{4}d_T^{\rm lin}.
+\tag{90.27}
+$$
+
+This uses $\lambda\mu\le(\lambda+\mu)^2/4$ and (90.12). If $\varepsilon_T$ denotes the right side of (90.22), the finite implications are
+
+$$
+K_p^\Pi\le K_p+\varepsilon_T,\qquad
+K_p\le K_p^\Pi+\varepsilon_T+63pd_T^{\rm lin}/4.
+\tag{90.28}
+$$
+
+At $p_*$ the last term is $e^{-ET+o(T)}$ and $\varepsilon_T=o(e^{-ET})$. This proves both directions in (90.23), uniformly in the priors on the stated supply sequence. It does not claim $K_{p_*}^\Pi-K_{p_*}=o(e^{-ET})$; the comparison with that stronger accuracy is to $K_{64p_*}$. $\square$
+
+The conclusion concerns a full weighted ridge, rather than trace-norm closeness of $A$ to its parity pinching. No such trace-norm closeness is asserted or needed.
+

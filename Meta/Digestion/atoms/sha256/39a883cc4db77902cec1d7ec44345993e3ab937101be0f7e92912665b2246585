@@ -1,0 +1,49 @@
+### 90.1. Original physical experiment and conventions
+
+Use the real stationary transitions of (84.1) and (89.1), with $\delta_0=0$, $\delta_1=h$, fixed $0<h\le1$, and
+
+$$
+r=\frac1{75},\qquad a=\frac{24}{25},\qquad b=\frac{79}{75},\qquad
+R=\frac ba=\frac{79}{72}.
+\tag{90.1}
+$$
+
+Write $q_{\delta,e}(t)=M_\delta(t)_{ij}$ for $e=(i,j)$ on a fixed physical orientation. Each $q_{\delta,e}$ is a real trigonometric polynomial of degree at most one in $e^{2it}$, and $a/3\le q_{\delta,e}\le b/3$. Both real orientation circles are retained for $\delta<1$. At $\delta=1$ merge the duplicate physical labels first. Thus $c_\delta=2$ for $\delta<1$ and $c_1=1$. Physical probability Haar assigns angular probability $dt/\pi$ within each circle and component mass $1/c_\delta$.
+
+A true supply has positive integer lengths $\ell_1,\ldots,\ell_B$ and $T=\sum_b\ell_b$. One frame is shared throughout the supply under each hypothesis. The two frame priors $\pi_0,\pi_1$ are independent Borel probabilities on the distinct physical matrices. The finite statements allow supply-dependent priors; no density is assumed. Every asymptotic statement fixes $h$ and a legal supply sequence with $B=o(T)$. Its remainder is not asserted uniform over all such sequences.
+
+Keep all original endpoint tuples $z=((i_b,j_b))_{b=1}^B$ and their unnormalized vectors:
+
+$$
+\begin{aligned}
+v_{M,z}[\omega]&=3^{-B/2}\prod_{\text{edges of }\omega}\sqrt{M_{x_kx_{k-1}}},
+&\rho_{M,\mathcal S}&=\bigoplus_z v_{M,z}v_{M,z}^{\mathsf T},\\
+\|v_{M,z}\|^2&=3^{-B}\prod_b(M^{\ell_b})_{i_bj_b},
+&\operatorname{Tr}\rho_{M,\mathcal S}&=1,\\
+H_z(M,N)&:=\langle v_{M,z},v_{N,z}\rangle
+=3^{-B}\prod_b(G(M,N)^{\ell_b})_{i_bj_b},
+&G(M,N)_{ij}&=\sqrt{M_{ij}N_{ij}}.
+\end{aligned}
+\tag{90.2}
+$$
+
+The index $(i,j)$ denotes the column transition $j\to i$. There is exactly one stationary factor $1/3$ per true block. No new preparation is made at any internal boundary. The original tensors $\sqrt{M_{ij}}\,|i\rangle\langle j|$ retain length-one injectivity and the uniform ground-state spectral-gap lower bound $41/81$ for the parent Hamiltonian of base §1, with its stated open or periodic boundary convention. The transfer gap proved below is a separate estimate. No parent-gap claim is made for a newly constructed postmeasurement Hamiltonian.
+
+Set $A=\int\rho_{M,\mathcal S}\,d\pi_0(M)$, $C=\int\rho_{N,\mathcal S}\,d\pi_1(N)$ and
+
+$$
+E=E_{\rm pair}(h)=\min_{M\in\mathcal M_0,N\in\mathcal M_h}-2\log\rho(G(M,N))>0.
+\tag{90.3}
+$$
+
+For synthesis $U_i$ on $\bigoplus_zL^2(\pi_i)$ put $J_i=U_i^*U_i$ and $D=U_0^*U_1$. On sector-preserving Hilbert--Schmidt maps use
+
+$$
+\mathcal L_pX=J_0X+XJ_1+pX,\qquad
+K_p=\langle D,\mathcal L_p^{-1}D\rangle,
+\qquad \|D\|_{\rm HS}\le R^B e^{-ET/2}.
+\tag{90.4}
+$$
+
+These are the actual spectral quantities of Proposition 86.3: $K_p$ has weights $\lambda\mu|\langle a,c\rangle|^2$ and denominator $\lambda+\mu+p$, and $F(q)$ has the same weights times $q^2/(\lambda+\mu+q)^2$. Endpoint masses and prior weights remain in $\lambda,\mu$; $p$ and $q$ are common to every sector. The last bound is Lemma 86.1, obtained by summing over all $9^B$ endpoint tuples. All logarithms are natural.
+

@@ -1,0 +1,47 @@
+**Lemma 90.1 (Uniform signed transfer gap).** For every actual transfer $G(M,N)$ with $M,N$ from either physical class, write $\rho=\rho(G)$ and put
+
+$$
+\kappa=(125/128)^{1/4},\qquad
+\alpha=-\log\kappa=\tfrac14\log(128/125).
+\tag{90.13}
+$$
+
+For any sign matrix $s\in\{\pm1\}^{3\times3}$ outside the eight matrices
+$s_{ij}=\gamma\eta_i\eta_j$, $\gamma,\eta_i\in\{\pm1\}$, and every integer $\ell\ge1$,
+
+$$
+\big|((s\circ G)^\ell)_{ij}\big|
+\le R\rho^\ell\kappa^{\ell-3}.
+\tag{90.14}
+$$
+
+*Proof.* The entry band gives $a\le\rho\le1$: the lower bound follows from the minimum row sum, and the upper bound from column Cauchy--Schwarz. A positive right Perron vector $\xi$ satisfies $\max_i\xi_i/\min_i\xi_i\le R$ by comparing rows of $G$. Hence the auxiliary matrix
+
+$$
+P^G_{ij}=\frac{G_{ij}\xi_j}{\rho\xi_i}
+\quad\hbox{is row stochastic},\qquad
+P^G_{ij}\ge\frac{a}{3R}>\frac14,
+\tag{90.15}
+$$
+
+where $4a^2-3b=329/625>0$. This row-stochastic conjugate is used only for the estimate; it does not alter the column-transition convention in (90.2).
+
+We first prove the sign classification needed for cancellation. If the products $s_{ik}s_{kj}$ are independent of $k$ for every $i,j$, comparison of $k=i$ and $k=j$ makes all diagonal signs a common $\gamma$. Comparison with $k=0$ gives $s_{i0}s_{0j}=\gamma s_{ij}$. At endpoints $(0,0)$ one also gets $s_{0k}s_{k0}=1$, so $s_{0k}=s_{k0}$. Setting $\eta_i=s_{i0}$ proves $s_{ij}=\gamma\eta_i\eta_j$. There are eight distinct such matrices, since the eight choices of $\eta$ are identified in pairs by $\eta\mapsto-\eta$, for each of the two $\gamma$'s. By contraposition, every other one of the $512-8=504$ sign matrices has endpoints $i,j$ and distinct $k,k'$ with
+
+$$
+s_{ik}s_{kj}=-s_{ik'}s_{k'j}.
+\tag{90.16}
+$$
+
+For every ordered outer endpoint pair $(u,v)$, append the factors $P^G_{ui}$ and $P^G_{jv}$ to these two two-step paths. The resulting four-step paths have opposite signs and each has weight at least $4^{-4}$. If positive and negative path weights are summed separately, their cancellation gives, entrywise,
+
+$$
+\big|((s\circ P^G)^4)_{uv}\big|
+\le((P^G)^4)_{uv}-2\,4^{-4},\qquad
+\|(s\circ P^G)^4\|_\infty\le1-6\,4^{-4}=\frac{125}{128}.
+\tag{90.17}
+$$
+
+The absolute value here is taken after the signed matrix power. Powers of length at most three have row norm at most one, since $|s\circ P^G|=P^G$. Writing $\ell=4q+r_0$, $0\le r_0\le3$, submultiplicativity gives $\|(s\circ P^G)^\ell\|_\infty\le\kappa^{\ell-r_0}\le\kappa^{\ell-3}$. Finally
+$s\circ G=\rho\,\operatorname{diag}(\xi)(s\circ P^G)\operatorname{diag}(\xi)^{-1}$, which proves (90.14). $\square$
+

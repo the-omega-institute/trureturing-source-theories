@@ -1,0 +1,38 @@
+**Proposition 90.5 (Exact positive physical quadrature).** For any Borel prior on $\mathcal M_\delta$ and integer $T\ge1$, there is a positive atomic prior on its original physical support, with at most $64c_\delta(2T+1)$ nodes, which reproduces the entire original mixture exactly, simultaneously for every legal supply of total length $T$ and every original endpoint sector. Component probabilities are retained. The nodes and weights may depend on $T$ and on the prior.
+
+*Proof.* Take two counts $n,n'$ from the same original sector, each of total $T$. Then
+
+$$
+\eta=(n+n')\bmod2,\qquad
+\partial\eta=0,\quad |\eta|\equiv0\pmod2,\qquad
+L_\eta=T-|\eta|/2.
+\tag{90.32}
+$$
+
+There are exactly 64 masks satisfying these incidence and even-total constraints. For a realizable pair $|\eta|\le2T$ and $L_\eta$ is a nonnegative integer. Factoring the product of the two coordinates in (90.6) shows that each entry of the unpinched outer product is a real scalar multiple of
+
+$$
+b_{\delta,\eta}(t)\,P_{n,n'}(t),\qquad
+\deg P_{n,n'}\le L_\eta.
+\tag{90.33}
+$$
+
+Indeed $n+n'=2m+\eta$ and $\sum_em_e=L_\eta$. Notice the different degree indices: the column degree in (90.9) is $(T-|\epsilon|)/2$, whereas the outer-product degree here is $T-|\eta|/2$.
+
+On one orientation the requisite real continuous moment functions are $b_{\delta,\eta}$ and $b_{\delta,\eta}\cos(2kt)$, $b_{\delta,\eta}\sin(2kt)$ for $1\le k\le L_\eta$. Their number is at most
+
+$$
+Q_T:=\sum_{\substack{\partial\eta=0,
+\ |\eta|\ {m even}\\|\eta|\le2T}}(2L_\eta+1)
+=\sum_{\substack{\partial\eta=0,
+\ |\eta|\ {m even}\\|\eta|\le2T}}(2T-|\eta|+1)
+\le64(2T+1).
+\tag{90.34}
+$$
+
+The constant function $1$ is present for $\eta=0,k=0$. For the disjoint physical orientation circles take these functions separately, extending by zero to other components. There are at most $c_\delta Q_T$ coordinates and the sum of their component-constant coordinates is one. Their moment map is continuous on the compact physical support of the prior. Its integral lies in the convex hull of its image: approximate the map by finite sums, and use compactness of a finite-dimensional convex hull. In the affine hyperplane specified by the constant coordinate, the dimension is at most $c_\delta Q_T-1$. Linear-dependence elimination of a convex representation therefore gives at most $c_\delta Q_T$ support points with nonnegative weights summing to one. Deleting zero weights makes every retained weight positive. The component indicators ensure the original component probabilities are reproduced as well.
+
+Matching these moments matches (90.33), hence every physical matrix entry, with its original $3^{-B}$ and count multiplicities. The functions depend on $T$ but not on $z$ or on the particular legal segmentation, so the same quadrature works simultaneously for all such supplies. At $\delta=1$ the orientation labels are merged before applying the argument. Every node is an actual real physical matrix in the prior's support, with the original parent-gap guarantee. Apply the construction separately to the two independent priors. $\square$
+
+This is an exact finite-$T$ representation, rather than one fixed finite prior valid for all $T$. It also reproduces all parity outputs, by linearity of the physical measurement. It does not supply a subexponential inverse of a full normalized node Gram: the linear-size barrier of Theorem 84.6 remains compatible with this quadrature.
+

@@ -1,0 +1,40 @@
+**Theorem 90.4 (Bounded-bandwidth Haar moment matrices).** Fix an original $z$, a nonempty parity component $\epsilon$, and one real physical orientation. Let $V_{\delta,z,\epsilon}$ have columns $a_{\delta,z,\epsilon,k}$ from (90.10), indexed by all $-d_\epsilon\le k\le d_\epsilon$. Its conditional-circle Haar output is exactly
+
+$$
+\begin{aligned}
+\int_0^\pi v_{\delta,z,\epsilon}(t)v_{\delta,z,\epsilon}(t)^*\,\frac{dt}{\pi}
+&=V_{\delta,z,\epsilon}\,T_{\delta,\epsilon}\,V_{\delta,z,\epsilon}^*,\\
+(T_{\delta,\epsilon})_{kl}
+&=\int_0^\pi b_{\delta,\epsilon}(t)^2e^{2i(k-l)t}\,\frac{dt}{\pi}.
+\end{aligned}
+\tag{90.29}
+$$
+
+These matrices are Toeplitz, with $(T_{\delta,\epsilon})_{kl}=0$ for $|k-l|>|\epsilon|$, and
+
+$$
+(a/3)^{|\epsilon|}I\le T_{\delta,\epsilon}\le(b/3)^{|\epsilon|}I,
+\qquad \operatorname{cond}_2(T_{\delta,\epsilon})
+\le R^{|\epsilon|}\le(79/72)^9.
+\tag{90.30}
+$$
+
+The estimates hold on the entire coefficient space of dimension $2d_\epsilon+1=T-|\epsilon|+1$, including $d_\epsilon=\Theta(T)$.
+
+*Proof.* Expanding (90.10) proves (90.29), with exactly the exponent $k-l$ from the outer product. The symbol $b_{\delta,\epsilon}^2=\prod_eq_{\delta,e}^{\epsilon_e}$ has trigonometric degree at most $|\epsilon|\le9$, proving the bandwidth. With this matrix convention the quadratic form is
+
+$$
+x^*T_{\delta,\epsilon}x
+=\int_0^\pi b_{\delta,\epsilon}(t)^2
+\left|\sum_{k=-d_\epsilon}^{d_\epsilon}x_ke^{-2ikt}\right|^2\frac{dt}{\pi}.
+\tag{90.31}
+$$
+
+The physical entry band and Parseval give (90.30), without a degree-dependent loss. $\square$
+
+For full physical Haar, sum the matrices $V_\sigma T_\sigma V_\sigma^*$ over the original orientation circles with weights $1/c_\delta$. Equivalently put the square roots of those weights in the respective $V_\sigma$. At $\delta=1$ use the merged circle of mass one. The orientations need not have orthogonal physical ranges; their actual interaction remains in the resulting mixture and its ridge. The same applies to all Fourier columns within a parity component.
+
+For a general Borel prior the moment identity is still exact with its original component measure replacing $dt/\pi$ (and its component mass included). The Haar bandwidth and uniform lower bound need not survive. No unweighted Fourier projection on a singular measure is invoked. All complex exponentials here are coordinate notation for the original real experiment; conjugate Fourier pairs can be replaced by real sine/cosine columns. Neither the physical measure nor the admissible effects is changed to a complex Haar experiment.
+
+The Toeplitz and conditioning assertions are specifically about the scalar moment matrices $T$ in (90.29). They are not assertions about $J_i$, $V_i^*V_i$, or a node Gram. Equations (90.22)--(90.30) preserve the full physical ridge while providing exact polynomial columns and uniformly conditioned full-degree Haar moments; they do not control the cross-hypothesis geometry of those columns.
+

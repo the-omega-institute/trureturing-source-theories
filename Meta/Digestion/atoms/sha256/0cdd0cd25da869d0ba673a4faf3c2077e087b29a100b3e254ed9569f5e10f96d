@@ -1,0 +1,22 @@
+**Proposition 90.2 (Exact parity filter and its physical error).** With
+$H_{z,\epsilon}(M,N)=\langle\Pi_\epsilon v_{M,z},\Pi_\epsilon v_{N,z}\rangle$, for every $\epsilon\in\mathcal E_z(T)$,
+
+$$
+\left|H_{z,\epsilon}(M,N)-\frac{H_z(M,N)}{64}\right|
+\le3^{-B}R^B\kappa^{T-3B}\rho(G(M,N))^T.
+\tag{90.18}
+$$
+
+*Proof.* For $\chi_s(\epsilon)=\prod_es_e^{\epsilon_e}$, the exact character identity is
+
+$$
+\mathbf1_{\{n\bmod2=\epsilon\}}
+=2^{-9}\sum_{s\in\{\pm1\}^9}\prod_es_e^{n_e+\epsilon_e},\qquad
+H_{z,\epsilon}
+=\frac{3^{-B}}{512}\sum_s\chi_s(\epsilon)
+\prod_b((s\circ G)^{\ell_b})_{i_bj_b}.
+\tag{90.19}
+$$
+
+The same sign matrix is used in every true block, just as the same pair of frames is used throughout. For a gauge sign $s_{ij}=\gamma\eta_i\eta_j$, the product of the signed powers equals $\gamma^T\prod_b\eta_{i_b}\eta_{j_b}$ times the unsigned product. By (90.7), $\chi_s(\epsilon)$ is that very sign. Each of the eight gauge contributions therefore becomes the original kernel, and their filtered sum is $H_z/64$. Apply (90.14) in every block to each of the other 504 contributions; $504/512\le1$ proves (90.18). No individual sector has been trace normalized. $\square$
+

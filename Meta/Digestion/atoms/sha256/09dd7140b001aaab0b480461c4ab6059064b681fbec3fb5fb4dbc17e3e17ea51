@@ -1,0 +1,33 @@
+### 90.9. The unrestricted bound still missing
+
+For the full physical Haar pair, Theorem 86.2 and (90.23) identify the following equivalent targets on each stated supply sequence:
+
+$$
+K_{H,e^{-ET}}\le e^{-ET+o(T)}
+\quad\Longleftrightarrow\quad
+K^\Pi_{H,e^{-ET}}\le e^{-ET+o(T)}.
+\tag{90.42}
+$$
+
+Either target would give the unrestricted collective minimax exponent $E$ and the original floor upper bound $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$, uniformly over allowed independent priors, including moving ones, and $s\ge0$, as specified in §86. Conversely the fixed-Haar intermediate band already implies this target. The Haar moment theorem is used only for Haar; this transfer does not assign angular densities to arbitrary Borel priors or claim a matching Bayes exponent for every fixed singular prior.
+
+The projectors $\Pi_s$ followed by a real binary effect in each resulting block compose to an actual collective binary POVM on the original supply: the effect is $\sum_s\Pi_sD_s\Pi_s$. In particular Proposition 83.5 applies to the actual parity output states. The dimension-controlled ridge tail of Lemma 86.1, now also bounded by (90.12), connects a putative ridge estimate to their unregularized energy. Thus the physical measurement reduction is compatible with the original testing problem.
+
+For direct comparison with §89, its exact identity at any admissible fixed choice $m=o(T)$ is
+
+$$
+K_{H,p_*}=e_W+\mathcal E_M(p_*)+\varepsilon_{\rm out},\qquad
+e_W\le e^{-ET+o(T)},\qquad
+0\le\varepsilon_{\rm out}\le C_hR^{2B}e^{-(E+\eta_h)T}.
+\tag{90.43}
+$$
+
+The energy $\mathcal E_M=\langle r_M,\mathcal S_M^{-1}r_M\rangle$ includes both feedback terms
+$r_M=\mathsf M_0D\mathsf M_1-L_0^*(x_W)_{01}-(x_W)_{10}L_1$ and the Schur correction in (89.30). Its rate-$E$ upper bound in (89.33) remains necessary and sufficient. The present parity/moment formulation keeps that full interaction through (90.22) and (90.36); it does not estimate the missing middle/middle energy by a strip calculation.
+
+What is still needed is a bound on the cross-hypothesis geometry of the actual coefficient columns, with both original orientations and every endpoint mass, strong enough for the full inverse energy in (90.42). The bounded condition number of $T_{\delta,\epsilon}$ neither lower-bounds the physical synthesis Gram $V_i^*V_i$ nor controls the overlap of the two classes' surviving directions. Those Grams may have exponentially small directions or exact dependencies. Replacing a synthesis Gram by the identity, treating it as Toeplitz, or bounding a cross source while omitting its same-class feedback would not prove the target. The exact positive quadrature also makes no claim of a well-conditioned full node Gram.
+
+The fixed-small-contrast theorem of base §§45--47 retains its original interval and hypotheses; this section does not extend it to every prescribed $h$, including $h=1$. No asymptotic physical counterexample, harmful common weighted mode, or unrestricted all-contrast ridge bound is established here.
+
+This addition is derived from the 9 December 2026 independent proof *Physical count parity, exact wide moment matrices, and the stationary Haar ridge*, retained as `../mps/independent-proof.txt` in the research workspace. The Theory inputs are base §1 and Continuation I §§83--89 at `b4af1eba906373a6141c6fbb729091044919488b`; read-only comparison confirmed both source files agree with that pin. The new deductions are source-derived mathematical proofs. The indexing distinguishes nine directed edges, the 64 affine parity masks, eight gauge characters and 504 nongauge characters, the column degree $(T-|\epsilon|)/2$, and the outer-product degree $T-|\eta|/2$. The moment convention in (90.29) uses the negative-exponent quadratic form (90.31). Finite combinatorial or floating-point replays are corroboration, not proofs of the unrestricted target. No literature-priority claim, independent multi-agent or Pro review, Lean/kernel verification, or official acceptance is asserted. No repository write, build or GitHub operation is part of this manuscript implementation.
+
