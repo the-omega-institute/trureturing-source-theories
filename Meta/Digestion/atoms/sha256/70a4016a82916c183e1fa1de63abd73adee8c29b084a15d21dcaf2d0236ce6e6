@@ -1,0 +1,14 @@
+**Theorem 76.4 (Full four-vertex star classification).** For $k=3$, every star outside the all-common case has exactly the product of simplices described in Theorem 76.2, with groups defined by identical $(w_j,u_j)$. Neither proportionality nor pole separation is required. In particular, three pairwise distinct types give global labelled recovery.
+
+*Proof.* The frozen-variable argument of Theorem 76.3 does not require its coprimality hypothesis to give the identity $\sum_j \delta m_j(G_j^0)^2/(X^2+a C_j^0X+u_j)=0$ for every $z_0$. Multiplying by $X^2$ and letting $X$ tend to infinity yields an additional functional moment
+$$
+ \sum_j\delta m_j [G_j(z)/z]^2=0\qquad(z>0).
+$$
+The first equations of (76.2) already give $\sum_j\delta m_jw_j=0$ as a vector identity. If the three profiles are independent this proves the claim directly. If they span one dimension, apply Theorem 76.2. If they span two dimensions and a pair is proportional, the independently directed third mass difference vanishes in the vector identity. The remaining two terms in the functional equation have proportional profiles. The residue argument of Theorem 76.2 applied just to them gives the claimed group sums.
+
+It remains to consider three pairwise nonproportional profiles spanning a plane. Any nonzero relation has all three coefficients nonzero. Since their entries are nonnegative and each profile is nonzero, the coefficients have both signs. After relabelling write $w_3=\lambda w_1+\mu w_2$ with $\lambda,\mu>0$. Thus $G_3=\lambda G_1+\mu G_2$. A nonzero homogeneous mass kernel must be a multiple of $(\lambda,\mu,-1)$. The functional moment would then give
+$$
+ (\lambda^2-\lambda)(G_1/G_2)^2+2\lambda\mu(G_1/G_2)+(\mu^2-\mu)=0
+$$
+identically. But $G_1/G_2$ is nonconstant by independence of the finite family $z\operatorname{csch}(bz)$. This independence follows from the smallest nonzero exponential scale, since the shortest length has a nonzero leading term. The nonzero cross coefficient rules out the polynomial identity. The two mass identities therefore give the claimed exact fibre in every case. $\square$
+
