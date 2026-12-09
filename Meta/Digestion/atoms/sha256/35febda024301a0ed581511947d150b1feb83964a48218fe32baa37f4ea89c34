@@ -1,0 +1,10 @@
+## 1050. The sharp environmental-ratio profile at fixed noncommuting qubit outputs
+
+Fix faithful qubit densities $P,Q$ with $[P,Q]\ne0$. Traces are physical,
+logarithms are natural, and $\mathrm F$ denotes root fidelity. The channel
+in this section is the physical partial trace. We use the exact loss
+identity of Continuation II, Theorem 180.1, the square-root defect of
+§1045, and the finite equality comparison of §1046. This is an append-only
+addition to Continuation XVII at revision
+`626389f5459cfcad21da74083523389a33c36d7d`.
+
