@@ -1,0 +1,58 @@
+**Theorem 187.2 (A primitive phase diagram across the true uncut gap).**
+For any integer $k\ge2$ with $0<\theta=\{kp\}\le2w$, there is a
+primitive Alice controller using only the three original matrices for
+which
+$$
+U=\frac{t}{k+1},\qquad
+V=\max\left\{\frac{t}{k+1},\frac{t-a_0-p/2}{2}\right\}.
+\tag{187.1}
+$$
+It has infinitely many physically reachable phases from the literal
+row. Both displayed rates have original eventually periodic witnesses.
+If $p<2a_0$, then for all sufficiently large suitable $k$ the exact tie
+price $(k+1)(a_0+p/2)/(k-1)$ lies strictly below $2a_0$. The same
+controller thus exhibits $0<U=V<t/2$ and $0<U<V<t/2$ as $t$ varies
+on that interval.
+
+*Proof.* Give the base vertex $R$ a single outgoing $c$ edge to $A$.
+From $A$ to $R$ give a direct plus edge and a disjoint path of $k$
+translation edges. Label the long path by the uncut rotation itinerary
+from $1-\theta/2$ to $\theta/2$. At one private internal vertex of the long
+path add a plus and a minus self-loop. This controller is strongly
+connected and aperiodic. The specified rotation uses plus below $q$
+and minus from $q$ upward. Each move is uncut, including the minus at
+$q$, and rotation modulo one proves its literal endpoint because
+$0<\theta/2<1/2$. With $c$ prepended it gives a physical period of length
+$k+1$ and gain $t$.
+
+After each $c$ the phase $y$ is at least $b_0>w$. A one-plus short
+return to the next $c$ has $z=\min(1,y+p)>w$ immediately before that
+$c$. The exact gain of its two edges, including either sign of the
+plus clipping status, is
+$$
+-\frac{y+p-z}{2}+t-\frac{z-w}{2}
+=t-\frac{y+p-w}{2}\le t-a_0-p/2.
+\tag{187.2}
+$$
+The short period attains this bound from the phase $\min(1,b_0+p)$
+just before $c$. A long between-$c$ segment has duration at least
+$k+1$ and gain at most $t$, including any added loops on that path.
+Before the first $c$ and after the last, translations have
+nonpositive gain. Thus the maximum of the two block rates bounds
+every original finite score up to one additive constant. The
+attaining periods give the matching bound from the literal start.
+
+No wholly uncut word can use a short segment between successive $c$
+letters, because a plus never decreases the phase from $y\ge b_0>w$.
+Counting the remaining $c$ letters proves $U=t/(k+1)$. At a private loop
+vertex both translations are legal, and their uncut rotation from
+any actual phase yields infinitely many distinct phases after a
+finite connector from the prescribed start. The tie price follows
+by equating the rates and the final claim uses density of the
+irrational rotation. $\square$
+
+For example take $p=(\sqrt2-1)/5$, $w=1/10$ and $k=14$. One has
+$0<14p-1<1/5$. At $t=2/5$ the value and uncut rate equal $2/75$.
+At $t=3/5$ the uncut rate is $1/25$ and the value is
+$1/10-p/4\in(1/25,3/10)$.
+

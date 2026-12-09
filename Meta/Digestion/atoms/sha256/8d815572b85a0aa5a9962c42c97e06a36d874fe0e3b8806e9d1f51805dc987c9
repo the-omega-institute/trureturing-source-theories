@@ -1,0 +1,26 @@
+**Proposition 187.1 (Closed thresholds above the true uncut rate).**
+Use the finite reset profiles of Theorem 37.1 with exact effective
+finite-horizon tests of uncut feasibility and gain. For a supplied
+threshold $z\in K$ with $z>U$, the existing duration argument also decides
+$V\le z$ when exact recovery of $V$ on the equality branch $V=U$ is
+unavailable. Given the finite uncut envelope $G_{\rm uncut}(n)\le bn+C_u$
+with $b<z$, let $B$ bound a single reset gain, $M$ count the marked
+profiles, and $C=\max(0,C_u+B-b)$. It suffices to test simple reset cycles
+of total physical duration at most $\lceil MC/(z-b)\rceil$.
+
+*Proof.* Such an envelope is found by finite blocking because the exact
+all-phase uncut maxima are subadditive. If some horizon admits no uncut
+word, the remaining feasible lengths are bounded and give the envelope
+for any $b<z$. A first-reset return of duration $L$ has centered gain
+at most $C-(z-b)L$. Any simple cycle with positive centered gain has
+at most $M$ returns and total duration less than $MC/(z-b)$. A detected
+positive cycle transfers its rate by repeating its original word. If
+none is detected, every simple cycle has nonpositive centered gain.
+Erasing reset cycles leaves at most $M-1$ middle returns, an initial
+first-reset piece, and a final uncut suffix, all with upper bounded
+centered gain. Literality of the final minimum adds a bounded endpoint
+term. Hence $V\le z$, including equality. This is the threshold form
+of the cutoff from
+[Theorem 37.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#37-duration-aware-reset-cycles-and-logarithmic-return-gains).
+$\square$
+

@@ -1,0 +1,21 @@
+## 187. Exact reflected subcap values with and without periodic attainment
+
+Use the same complete two-state Bob matrices $Q_+,Q_-,Q_c$ and physical maps
+of §§184–186. Put $K=\mathbb Q(\sqrt2)$ in its positive embedding, take
+$p,w,t\in K$ with $p$ irrational, $0<p<1$, $0<w<1/2$, $t>0$, and set
+$q=1-p$, $b_0=1-w$, $a_0=1/2-w$. Alice chooses the whole legal edge word
+and Bob minimizes over complete paths with free endpoints. The initial
+Bob row is $(0,0)$. Let $V$ be the limiting value and $U$ the limiting
+maximal entirely uncut gain rate over all virtual initial phases and
+controller vertices. A contact is uncut. A strict clipping step fixes the
+output phase while retaining the accumulated score.
+
+A fixed physical word acts on every finite Bob row. If $A$ and $B$ are
+two such rows, order preservation and common additive equivariance give
+$\|T_u(A)-T_u(B)\|_\infty\le\|A-B\|_\infty$ for every word $u$.
+The terminal minimum has the same Lipschitz constant. A bounded
+controller connector followed by a fixed reference word therefore
+transfers its asymptotic score to the prescribed literal start, with
+an additive difference bounded at every horizon. We use this existing
+transfer from §186.
+

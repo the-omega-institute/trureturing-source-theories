@@ -2103,3 +2103,206 @@ stated family; it does not compute every lower value on the
 strict branch or settle general Q6.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 187. Exact reflected subcap values with and without periodic attainment
+
+Use the same complete two-state Bob matrices $Q_+,Q_-,Q_c$ and physical maps
+of §§184–186. Put $K=\mathbb Q(\sqrt2)$ in its positive embedding, take
+$p,w,t\in K$ with $p$ irrational, $0<p<1$, $0<w<1/2$, $t>0$, and set
+$q=1-p$, $b_0=1-w$, $a_0=1/2-w$. Alice chooses the whole legal edge word
+and Bob minimizes over complete paths with free endpoints. The initial
+Bob row is $(0,0)$. Let $V$ be the limiting value and $U$ the limiting
+maximal entirely uncut gain rate over all virtual initial phases and
+controller vertices. A contact is uncut. A strict clipping step fixes the
+output phase while retaining the accumulated score.
+
+A fixed physical word acts on every finite Bob row. If $A$ and $B$ are
+two such rows, order preservation and common additive equivariance give
+$\|T_u(A)-T_u(B)\|_\infty\le\|A-B\|_\infty$ for every word $u$.
+The terminal minimum has the same Lipschitz constant. A bounded
+controller connector followed by a fixed reference word therefore
+transfers its asymptotic score to the prescribed literal start, with
+an additive difference bounded at every horizon. We use this existing
+transfer from §186.
+
+**Proposition 187.1 (Closed thresholds above the true uncut rate).**
+Use the finite reset profiles of Theorem 37.1 with exact effective
+finite-horizon tests of uncut feasibility and gain. For a supplied
+threshold $z\in K$ with $z>U$, the existing duration argument also decides
+$V\le z$ when exact recovery of $V$ on the equality branch $V=U$ is
+unavailable. Given the finite uncut envelope $G_{\rm uncut}(n)\le bn+C_u$
+with $b<z$, let $B$ bound a single reset gain, $M$ count the marked
+profiles, and $C=\max(0,C_u+B-b)$. It suffices to test simple reset cycles
+of total physical duration at most $\lceil MC/(z-b)\rceil$.
+
+*Proof.* Such an envelope is found by finite blocking because the exact
+all-phase uncut maxima are subadditive. If some horizon admits no uncut
+word, the remaining feasible lengths are bounded and give the envelope
+for any $b<z$. A first-reset return of duration $L$ has centered gain
+at most $C-(z-b)L$. Any simple cycle with positive centered gain has
+at most $M$ returns and total duration less than $MC/(z-b)$. A detected
+positive cycle transfers its rate by repeating its original word. If
+none is detected, every simple cycle has nonpositive centered gain.
+Erasing reset cycles leaves at most $M-1$ middle returns, an initial
+first-reset piece, and a final uncut suffix, all with upper bounded
+centered gain. Literality of the final minimum adds a bounded endpoint
+term. Hence $V\le z$, including equality. This is the threshold form
+of the cutoff from
+[Theorem 37.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#37-duration-aware-reset-cycles-and-logarithmic-return-gains).
+$\square$
+
+**Theorem 187.2 (A primitive phase diagram across the true uncut gap).**
+For any integer $k\ge2$ with $0<\theta=\{kp\}\le2w$, there is a
+primitive Alice controller using only the three original matrices for
+which
+$$
+U=\frac{t}{k+1},\qquad
+V=\max\left\{\frac{t}{k+1},\frac{t-a_0-p/2}{2}\right\}.
+\tag{187.1}
+$$
+It has infinitely many physically reachable phases from the literal
+row. Both displayed rates have original eventually periodic witnesses.
+If $p<2a_0$, then for all sufficiently large suitable $k$ the exact tie
+price $(k+1)(a_0+p/2)/(k-1)$ lies strictly below $2a_0$. The same
+controller thus exhibits $0<U=V<t/2$ and $0<U<V<t/2$ as $t$ varies
+on that interval.
+
+*Proof.* Give the base vertex $R$ a single outgoing $c$ edge to $A$.
+From $A$ to $R$ give a direct plus edge and a disjoint path of $k$
+translation edges. Label the long path by the uncut rotation itinerary
+from $1-\theta/2$ to $\theta/2$. At one private internal vertex of the long
+path add a plus and a minus self-loop. This controller is strongly
+connected and aperiodic. The specified rotation uses plus below $q$
+and minus from $q$ upward. Each move is uncut, including the minus at
+$q$, and rotation modulo one proves its literal endpoint because
+$0<\theta/2<1/2$. With $c$ prepended it gives a physical period of length
+$k+1$ and gain $t$.
+
+After each $c$ the phase $y$ is at least $b_0>w$. A one-plus short
+return to the next $c$ has $z=\min(1,y+p)>w$ immediately before that
+$c$. The exact gain of its two edges, including either sign of the
+plus clipping status, is
+$$
+-\frac{y+p-z}{2}+t-\frac{z-w}{2}
+=t-\frac{y+p-w}{2}\le t-a_0-p/2.
+\tag{187.2}
+$$
+The short period attains this bound from the phase $\min(1,b_0+p)$
+just before $c$. A long between-$c$ segment has duration at least
+$k+1$ and gain at most $t$, including any added loops on that path.
+Before the first $c$ and after the last, translations have
+nonpositive gain. Thus the maximum of the two block rates bounds
+every original finite score up to one additive constant. The
+attaining periods give the matching bound from the literal start.
+
+No wholly uncut word can use a short segment between successive $c$
+letters, because a plus never decreases the phase from $y\ge b_0>w$.
+Counting the remaining $c$ letters proves $U=t/(k+1)$. At a private loop
+vertex both translations are legal, and their uncut rotation from
+any actual phase yields infinitely many distinct phases after a
+finite connector from the prescribed start. The tie price follows
+by equating the rates and the final claim uses density of the
+irrational rotation. $\square$
+
+For example take $p=(\sqrt2-1)/5$, $w=1/10$ and $k=14$. One has
+$0<14p-1<1/5$. At $t=2/5$ the value and uncut rate equal $2/75$.
+At $t=3/5$ the uncut rate is $1/25$ and the value is
+$1/10-p/4\in(1/25,3/10)$.
+
+**Theorem 187.3 (An exact aperiodic optimum with matched period deficit).**
+Take $p=\sqrt2-1$, $w=7\sqrt2-19/2$, and any $t>0$ in $K$.
+There is a primitive controller using the same three original matrices
+with $V=U=t/8<t/2$ and an original zero-start attaining word. Every
+eventually periodic original word with period length $P$ has rate at
+most $V-c_t/P^2$, where $c_t=\min(t/8,1/68)>0$. Along an unbounded
+sequence of lengths there are original periodic suffixes with rate
+at least $V-C/P^2$ for a constant $C$. In particular this controller
+has infinitely many actually reachable score differences.
+
+*Proof.* Give a common base $R$ two disjoint private paths of duration
+16 from $R$ to $R$. Each executes $c$, then $k_A$ translations, then
+$c$, then $k_B$ translations. At every translation step give both
+original translations as parallel edges. The pairs $(k_A,k_B)$ are
+$(8,6)$ and $(1,13)$. At $R$ also give a plus self-loop. This makes
+the strongly connected controller primitive.
+
+Writing $\theta_j=\{jp\}$, the two pairs have common sum
+$\theta_{k_A}+\theta_{k_B}=2w$. Their differences
+$\theta_{k_B}-\theta_{k_A}$ are $a=3-2\sqrt2$ and
+$-b=-(17-12\sqrt2)$. Both $a,b>0$ and
+$b=a^2$, so $a/b=3+2\sqrt2$ is irrational. Put $D=a+b$ and
+$\ell=(w-D)/2$. The exact inequalities $D+\max(a,b)<w<2/5$
+give $I=[\ell,\ell+D]\subset(0,w)$. In a $c$-then-translation
+block, if both low endpoint phases lie in $[0,w]$, the uncut
+output is $\theta_k-x$, by the physical rotation. For both paths
+the intermediate low phase $\theta_{k_A}-x$ belongs to $(0,w)$
+for every $x\in I$, because
+$|\theta_{k_A}-w|\le\max(a,b)/2$ and $|x-w/2|\le D/2$.
+Select the first path for $x\in[\ell,\ell+b]$ and the second for
+$x\in[\ell+b,\ell+D]$. Their last low phases are respectively $x+a$
+and $x-b$, in $I$. Either choice at the common contact is physical.
+This realizes rotation by $a$ on the circle of length $D$ and
+gains exactly $2t$ per full path. The controller choice can be
+fixed for the entire word in advance. Min-plus row comparison
+transfers its rate from the virtual starting phase to the literal row.
+
+Every full excursion from $R$ has either length 16 and two $c$
+letters, or length one and none, so every original word of length
+$n$ has at most $n/8+O(1)$ such letters. Each gains at most $t$,
+and translations have nonpositive gain. The virtual path and
+this upper bound prove $V=U=t/8$, with bounded deficit at all horizons.
+
+A periodic original word evaluates at a fixed point of its scalar
+period map on $[0,1]$, by continuity and invariance of the closed
+interval. The comparison of full rows transfers that fixed point's
+rate to the prescribed physical start. A period with any full
+excursion can be rotated to start at $R$, and has exactly
+$2(P-L_0)/16$ letters $c$, where $L_0$ counts plus self-loops at $R$.
+If $L_0>0$ it loses at least $t/(8P)$ from the optimum. A period
+staying at $R$ has nonpositive rate.
+
+For a period with $L_0=0$, let $E$ be the total clipping distance,
+twice its gain loss from $PV$. Every phase at $R$ is input to a $c$
+edge and thus belongs to $[0,w+E]$. A 16-edge path has composed
+unclipped affine displacement modulo one equal to $s=a$ or
+$s=-b$, since the original translations differ by one and the
+two $c$ maps are reflections. Each clipped move adds a signed
+displacement correction. Their composite isometries give an
+error of magnitude at most $E_i$, the sum of clipping distances
+on that path. Thus for each path the endpoint difference is
+$s+j_i+e_i$, with $j_i\in\mathbb Z$ and $|e_i|\le E_i$.
+If $E<1/10$, the bound $w+\max(a,b)+2E<1$ forces each $j_i=0$.
+Summing around the physical fixed-point period gives
+$E\ge|n_+a-n_-b|$. For nonnegative integer counts with
+$n_++n_->0$, this is the absolute value of a nonzero algebraic
+integer. Its conjugate has magnitude at most $34(n_++n_-)\le34P$,
+so its absolute value is at least $1/(34P)$. If $E\ge1/10$ the
+same final bound holds directly. Dividing $E$ by $2P$
+proves the lower deficit.
+
+For the upper deficit, choose infinitely many irrational rotation
+return times $j$ with circular error at most $1/j$ in units of $D$.
+Start at the midpoint of $I$, so at those times the ordinary interval
+displacement is $\delta$ with $|\delta|\le D/j$ for all sufficiently
+large $j$. The resulting legal 16$j$-edge uncut word has additive
+gain $16jV$. Its output row is componentwise at least its input
+row plus $16jV-|\delta|/2$. Iterating the same word uses monotonicity
+and additive equivariance to retain that additive rate lower bound.
+Row comparison transfers it to the original start, giving deficit
+at most $|\delta|/(32j)=O((16j)^{-2})$. Finally, finite physically
+reachable score differences on a finite controller would give a
+finite weighted graph with an attaining maximum-mean cycle.
+The strict deficit for every period excludes this. $\square$
+
+The underlying offline game and question are due to
+[Meyerovitch and Young, v1 §4 and Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+For the cutoff see Theorem 37.1. For a related nonperiodic physical
+example with a different alphabet see
+[Weighted synchronized quadratic strips, Example 18.2](MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md#18-rank-two-affine-certificates-from-covering-equal-mean-exchanges).
+The two controllers above extend the reflected family into specific
+strict-subcap regimes. Exact rational-pair replay checks the two-rate
+fixture and the four closed rotation contacts and literal macro maps.
+The general strict-subcap problem of exact value for arbitrary
+primitive graph pairs remains open.
+
+## 追加锚（本行以下为增补区）
