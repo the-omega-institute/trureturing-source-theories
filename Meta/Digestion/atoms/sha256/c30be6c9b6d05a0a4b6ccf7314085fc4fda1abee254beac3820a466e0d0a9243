@@ -1,0 +1,26 @@
+**Theorem 1077.3 (Diagonal reference, arbitrary source rank, sharp constant two).** If $B=\operatorname{diag}(\beta,1-\beta)$, $0<\beta<1$, every model of Theorem 1077.1 satisfies $e^2\le e_C^2\le2\Delta$.
+The constant two is sharp over this class, already with faithful sources and references.
+
+*Proof.* Here $Q=B$ and $T_z=V_z^*PV_z$. Put $x=2|A_{01}|$, $b=A_{00}-A_{11}$ and $\eta=|m|^2$. Then
+
+$$
+ f(z)=x|1-\bar m z|,\qquad e_C^2\le x^2\int|1-\bar m z|^2\,d\pi=x^2(1-\eta).
+$$
+
+Since $\log B$ is diagonal and $A,P$ have equal diagonals, $\Delta=S(P)-S(A)$. For $H(R)=h((1-R)/2)$, binary entropy in natural units, $H'(R)=-\operatorname{atanh}R$.
+For faithful $A$, the exact Bloch radii are $\sqrt{b^2+x^2}$ and $\sqrt{b^2+\eta x^2}$, and differentiation gives
+
+$$
+ \Delta=\frac{x^2}{2}\int_\eta^1
+ \frac{\operatorname{atanh}\sqrt{b^2+t x^2}}{\sqrt{b^2+t x^2}}\,dt
+ \ge\frac{x^2}{2}(1-\eta).
+$$
+
+The integrand has value one at zero and is at least one elsewhere. For singular $A$, apply the inequality to $(1-\varepsilon)A+\varepsilon I/2$ and pass to the limit.
+Entropy and $e_C$ are continuous at fixed $B>0$, so the result holds at every source rank, with no uniform lower eigenvalue bound; the decoder gives the assertion for coherent $\tau$ as well.
+For sharpness take $B=I/2$, $m=0$, phases $1,-1$ with equal weights, diagonal $\tau$, and $A_\epsilon=(I+\epsilon X)/2$.
+Then $e=e_C=\epsilon$ and $\Delta=\log2-h((1-\epsilon)/2)=\epsilon^2/2+O(\epsilon^4)$, giving $e^2/\Delta\to2$. $\square$
+
+The three-flag result concerns maximization over phase laws at fixed $A,B,m$. The original-state compression problem fixes the input and asks for a channel acting only on its environment.
+For arbitrary non-diagonal $B$, the controlled-family coefficient-six inequality remains unresolved; the extremal reduction and SDP do not prove it. General original-state score-preserving compression also remains open.
+

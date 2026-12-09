@@ -1,0 +1,34 @@
+**Theorem 1077.1 (Exact maximum over actual phase laws).** Let $\mathcal P_m$ be the probability measures $\pi$ on the unit circle satisfying $\int z\,d\pi(z)=m$. Then
+
+$$
+ E(A,B,m):=\max_{\pi\in\mathcal P_m}\int f(z)\,d\pi(z)
+ =\max_{\substack{1\le n\le3,\ w_j\ge0,\ |z_j|=1\\
+                         \sum_jw_j=1,\ \sum_jw_jz_j=m}}\sum_jw_jf(z_j).
+$$
+
+This is also the exact maximum physical ordinary-Petz residual over all finite controlled-unitary models of §1076.1 with these $A,B,m$.
+Every such model has the same actual entropy loss $\Delta=D(A\Vert B)-D(P\Vert Q)$. If $|m|<1$, its affine dual is attained:
+
+$$
+ E(A,B,m)=\min_{\substack{a\in\mathbb R,\ h\in\mathbb R^2\\
+ a+h_1\operatorname{Re}z+h_2\operatorname{Im}z\ge f(z)\ (|z|=1)}}
+                 \bigl(a+h_1\operatorname{Re}m+h_2\operatorname{Im}m\bigr).
+$$
+
+*Proof.* The function $f$ is continuous. The convex hull $K$ of $(\operatorname{Re}z,\operatorname{Im}z,f(z))$ is compact in $\mathbb R^3$.
+Every probability-law barycenter belongs to $K$, by approximation or separation; conversely every point of $K$ is a finite such barycenter.
+Thus the top height $F(x)$ of $K$ above each point $x$ of the closed unit disk exists, is finite and concave, and $E=F((\operatorname{Re}m,\operatorname{Im}m))$.
+Its hypograph is closed and convex. At an interior $m$, a supporting plane at $(m,F(m))$ has normal $(u,\beta)$ with $\beta\ge0$, since the hypograph extends downwards.
+If $\beta=0$, the supporting inequality on the entire disk and interiority of $m$ force $u=0$, impossible for a supporting normal. Hence $\beta>0$.
+Dividing by $\beta$ produces an affine function $g(x)=a+h\cdot x$ with $F(x)\le g(x)$ on the disk and $F(m)=g(m)$.
+In particular $g(z)\ge f(z)$ on the circle. In any finite representation of $(m,F(m))$, the nonnegative slacks $g(z)-f(z)$ have weighted sum zero.
+All positive-weight points therefore lie on its contact plane. Carathéodory's theorem within that plane, of affine dimension at most two, reduces the representation to at most three actual circle points.
+Every affine majorant bounds every phase-law integral by $g(m)$, while this contact representation attains that bound; this proves the maximum and the attained dual.
+
+For the physical assertion, take any finite $U=\sum_jz_j\Pi_j$, density $\tau$, weights $w_j=\operatorname{Tr}\tau\Pi_j$ and $\operatorname{Tr}\tau U=m$.
+Set $W=\operatorname{diag}(I,U)$, $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. These are the actual joint states, with retained marginals $P,Q$.
+Theorem 1076.1 gives spectral-measurement blocks $\rho_{C,j}=w_jV_jAV_j^*$, $Y_{C,j}=w_jV_jT_jV_j^*$ and a global CPTP decoder recovering $\rho,\sigma,Y$ exactly.
+Consequently $e=\|\rho-Y\|_1\le e_C=\sum_jw_jf(z_j)\le E$, and unitary/product and direct-sum entropy cancellation give the stated $\Delta$.
+Conversely use an attaining law with at most three positive weights, $U=\operatorname{diag}(z_j)$ and $\tau=\operatorname{diag}(w_j)$. The joint states and their actual return are already flag diagonal, so $e=e_C=E$.
+For $|m|=1$, $\int|z-m|^2\,d\pi=0$ forces $\pi=\delta_m$; then $P=V_mAV_m^*$, $Q=V_mBV_m^*$ and $T_m=A$, so $E=\Delta=0$. $\square$
+

@@ -1,0 +1,10 @@
+## 1077. Exact three-phase extremization, affine certificates and a sharp diagonal-reference bound
+
+All logarithms are natural and all residual norms are unhalved. Fix qubit densities $A\ge0$, $B>0$ and a physical phase mean $m\in\mathbb C$, $|m|\le1$.
+For $|z|=1$ put $V_z=\operatorname{diag}(1,z)$, and let $\Phi_m$ preserve diagonal entries and multiply the upper-right entry by $\bar m$. Define
+
+$$
+ P=\Phi_m(A),\qquad Q=\Phi_m(B)>0,\qquad L=Q^{-1/2}PQ^{-1/2},\qquad
+ T_z=\sqrt B\,V_z^*LV_z\sqrt B,\qquad f(z)=\|A-T_z\|_1 .
+$$
+

@@ -1,0 +1,23 @@
+**Theorem 1077.2 (A finite semidefinite certificate).** For $|m|<1$ the dual above is an exact finite SDP, without a spectral floor on $B$.
+Write $A-T_z=(s(z)I+r(z)\cdot\boldsymbol\sigma)/2$, where $\boldsymbol\sigma$ is the Pauli triple. The real scalar $s$ and real vector $r$ are affine in $\operatorname{Re}z,\operatorname{Im}z$.
+For a variable real affine $g(z)=a+h_1\operatorname{Re}z+h_2\operatorname{Im}z$, form $M(z)=g(z)I+r(z)\cdot\boldsymbol\sigma=M_0+M_1z+M_1^*z^{-1}$.
+Expand $g\pm s=c_\pm+u_\pm\operatorname{Re}z+v_\pm\operatorname{Im}z$. Minimize $g(m)$ subject to
+
+$$
+ \begin{pmatrix}c_\pm+u_\pm&v_\pm\\v_\pm&c_\pm-u_\pm\end{pmatrix}\succeq0,\qquad
+ G=\begin{pmatrix}G_{00}&G_{01}\\G_{01}^*&G_{11}\end{pmatrix}\succeq0,\qquad
+ G_{00}+G_{11}=M_0,\quad G_{01}=M_1 ,
+$$
+
+where $G_{00},G_{11}$ are Hermitian $2\times2$ matrices. Complex Hermitian constraints may equivalently be written as real symmetric constraints.
+
+*Proof.* The two eigenvalues of $A-T_z$ are $(s\pm\|r\|_2)/2$, so $f(z)=\max\{|s(z)|,\|r(z)\|_2\}$.
+Thus $g\ge f$ is equivalent to $g+s\ge0$, $g-s\ge0$ and $M(z)\succeq0$ on the circle. This uses no assertion that each $T_z$ has trace one.
+A real affine scalar $c+u\operatorname{Re}z+v\operatorname{Im}z$ is nonnegative there exactly when $c\ge\sqrt{u^2+v^2}$, which is precisely its displayed $2\times2$ LMI.
+For the matrix condition, the degree-one matrix Fejér–Riesz theorem factors a strictly positive $M$ as $(F_0+zF_1)^*(F_0+zF_1)$.
+Its coefficient Gram matrix $G_{ij}=F_i^*F_j$ satisfies the displayed constraints. For a merely positive semidefinite $M$, factor $M+\varepsilon I$ instead.
+The resulting positive Grams have $\operatorname{Tr}G=\operatorname{Tr}M_0+2\varepsilon$, hence are bounded; along $\varepsilon\downarrow0$ a convergent subsequence supplies the required Gram for $M$.
+Conversely $[I\ \bar z I]G[I\ zI]^{\mathsf T}=M(z)\succeq0$ for every $|z|=1$, where the column has blocks $I,zI$.
+All coefficient equalities and matrix inequalities are affine in the decision variables, so this is a finite SDP; Theorem 1077.1 proves its exact value and attainment.
+At $|m|=1$ the physical maximum is instead the singleton value already proved; attainment of the affine dual is not asserted at that boundary. $\square$
+
