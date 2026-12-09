@@ -606,3 +606,327 @@ with $\|D_n\|>L$ and then take $\alpha$ to zero. The derivative
 contradicts the claimed relative lower bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1056. Joint balanced ordinary Petz recovery at a pure-reference scale
+
+This append-only section continues Continuation XVII, §§1050–1054, and
+Continuation XVIII, §1055, at Theory commit
+`a4e737ee70cc697a5e20bc185ddd421b4e92675c`.
+Traces are physical, logarithms natural, fidelity is root fidelity
+$\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1$, and the trace norm is unhalved.
+Here $D(\eta\Vert\xi)=\operatorname{Tr}\eta(\log\eta-\log\xi)$.
+Write $L_AZ=AZ$, $R_AZ=ZA$, $\langle U,V\rangle=\operatorname{Tr}U^*V$,
+and $\mathcal N_A(Z)^2=\langle Z,(L_A+R_A)^{-1}Z\rangle$.
+For $q=1-p>p>0$ put $Q=\operatorname{diag}(q,p)$,
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ and $P_e=Q+eC$, with real $e$.
+The exact balanced transverse optimum of Theorem 1053.2 is
+
+```math
+\begin{gathered}
+\delta=q-p,\quad a=2\sqrt{pq},\quad
+\mu=a^2\frac{\operatorname{atanh}\delta}{\delta},\quad
+\nu=\frac{a^2}{2}(1+\mu),\qquad
+K_*(p)=\frac12\left(1+\frac{(a-\mu)^2}{\nu-\mu^2}\right),\\
+4K_*(p)<6,\qquad 6-4K_*(p)\sim8\sqrt p\log(1/p).
+\tag{1056.1}
+\end{gathered}
+```
+
+**Theorem 1056.1 (Absolute joint finite bound).** There are absolute
+$p_0,c,M>0$ such that, for $0<p\le p_0$, $0<|e|\le c\sqrt p$ and
+$0\le\alpha\le c$, the following holds on every finite environment $E$.
+Let $B$ be any faithful density and let densities $\rho,\sigma$ satisfy
+
+```math
+\begin{gathered}
+\operatorname{Tr}_E\rho=P_e,\quad \operatorname{Tr}_E\sigma=Q,\\
+-\alpha(P_e\otimes B)\le\rho-P_e\otimes B\le\alpha(P_e\otimes B),\qquad
+-\alpha(Q\otimes B)\le\sigma-Q\otimes B\le\alpha(Q\otimes B).
+\tag{1056.2}
+\end{gathered}
+```
+
+All three states $P_e,\rho,\sigma$ are faithful. Define the actual ordinary return,
+true loss, and product-center loss Hessian by
+
+```math
+\begin{gathered}
+Y=\sqrt\sigma\,(Q^{-1/2}P_eQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P_e\Vert Q),\\
+B'=\operatorname{Tr}_R\sigma,\quad A_0=Q\otimes B',\quad R_0=P_e\otimes B',
+\quad X=\rho-R_0,\quad W=\sigma-A_0,\quad \beta=\frac{2\alpha}{1-\alpha},\\
+K_t=(L_Q+tR_{P_e})^{-1}P_e,\quad
+\mathcal E_t=(I-tK_t)X-WK_t,\quad
+H=2\int_0^\infty\langle\mathcal E_t,(L_{A_0}+tR_{R_0})^{-1}\mathcal E_t\rangle\,dt.
+\tag{1056.3}
+\end{gathered}
+```
+
+Here $R$ denotes the retained qubit. Retained matrices in joint formulas are lifted by $I_E$.
+Then
+
+```math
+\begin{gathered}
+\frac{H}{2(1+\beta)}\le\Delta\le\frac{H}{2(1-\beta)},\\
+-2\log\mathrm F(\rho,Y)\le
+ [K_*(p)+M(|e|/\sqrt p+\alpha)]\Delta,\\
+\|\rho-Y\|_1^2\le4[K_*(p)+M(|e|/\sqrt p+\alpha)]\Delta.
+\tag{1056.4}
+\end{gathered}
+```
+
+These constants have no environmental dimension, eigenvalue, or contrast dependence;
+there is no condition on the rate of $\Delta$. Zero loss gives exact return.
+Along $p\downarrow0$, $e=o(\sqrt p)$, $\alpha\to0$, the limsup of the
+positive-loss fidelity score is at most $3/2$, and that of the squared full trace
+score is at most $6$. Both constants are attained on physical two-dimensional
+environments, even under any prescribed strictly positive upper radii for $|e|$ and $\alpha$.
+
+*Proof.* Recentring gives $(1-\alpha)B\le B'\le(1+\alpha)B$ and
+$-\beta R_0\le X\le\beta R_0$, $-\beta A_0\le W\le\beta A_0$.
+Also $\operatorname{Tr}_R W=0$ and $\operatorname{Tr}_E X=\operatorname{Tr}_E W=0$;
+no condition is imposed on $\operatorname{Tr}_R X$.
+The exact finite loss comparison of Proposition 1046.1, as in (1054.3),
+gives the first line of (1056.4). We prove the estimates below with absolute
+constants, shrinking $p_0,c$ finitely many times.
+
+*The exact all-ratio Hessian comparison.* For a positive matrix $A$ and
+a Hermitian $D$ with $R_0=A+eD>0$, put $M_A(u)=uL_A+(1-u)R_A$ and
+$F_e(u)=(M_A(u)+eM_D(u))^{-1}$. The logarithmic derivative
+$\Omega_A=D\log_A$ equals $\int_0^1F_0(u)\,du$ by scalar divided
+differences in an eigenbasis of $A$. The Hessian of $D(R_0\Vert A)$
+in the Hermitian pair of directions $(X,W)$ is
+
+$$
+ \langle X,\Omega_{R_0}X\rangle
+ -2\operatorname{Re}\langle X,\Omega_A W\rangle
+ +\langle W,\Omega_A W\rangle-e\langle W,\Omega'_A[D]W\rangle.
+$$
+
+This follows by differentiating the Bregman expression
+$\operatorname{Tr}(R_0\log R_0)-\operatorname{Tr}(A\log A)
+-\operatorname{Tr}[(\log A+I)(R_0-A)]$, using symmetry of its scalar
+generator's third derivative in the last term. Take
+$J=X-W$ and $z=eW$. Resolvent subtraction gives
+$F_e-F_0=-eF_eM_DF_0$ and
+$F_e-F_0+eF_0M_DF_0=e^2 F_0M_DF_eM_DF_0$ at each $u$.
+Substitution completes the square exactly as
+
+$$
+ H_e(J,z)=\int_0^1\langle J-M_DF_0z,F_e(J-M_DF_0z)\rangle\,du.
+ \tag{1056.5}
+$$
+
+Apply this with $A=A_0$ and $D=C\otimes B'$. This is the same physical
+loss Hessian as in (1056.3), since both retained marginals are fixed.
+For $h=|e|/\sqrt{pq}<1$, we have $(1-h)A_0\le R_0\le(1+h)A_0$.
+Thus
+
+$$
+ (1+h)^{-1}H_0(J,z)\le H_e(J,z)\le(1-h)^{-1}H_0(J,z).
+ \tag{1056.6}
+$$
+
+The identity also holds on every physical adjoint pair of environmental
+links by restricting the Hermitian directions in (1056.5). Their two
+complex blocks are precisely the two orientations of (1050.10).
+In the coordinates $J=X-W,z=eW$ the tangent return difference is
+$J-(L_zTS_0+S_0TL_z)$, with $S_0=\sqrt{A_0}$,
+$T=Q^{-1/2}CQ^{-1/2}\otimes I_E$, and
+$L_z=(L_{S_0}+R_{S_0})^{-1}z$. Its weighted square at $R_0$ satisfies
+the same comparison with the weight at $A_0$ by inverse order.
+The zero forms are the extended balanced forms of §§1051–1053.
+Consequently $K(P_e,Q)\le a_h K_*(p)$, where $a_h=(1+h)/(1-h)$.
+
+*Uniform coercivity for the square-root derivative.* Consider one
+adjoint link with normalized environmental eigenvalues $(r,1)$,
+$r\le1$. Write $z=\begin{psmallmatrix}d&a\\ b&-d\end{psmallmatrix}$ and
+$U_r=(\sqrt r L_{\sqrt Q}+R_{\sqrt Q})^{-1}z$. Use the combined
+baseline integral (1053.2) in the equivalent coordinates $(J,z)$.
+Here its residual is $J-uT_uz-(1-u)zT_u$, with
+$(T_u)_{01}=1/d_{01}$, $(T_u)_{10}=1/d_{10}$,
+$d_{ij}=q_i(1-u)+q_j u$, and diagonal entries zero.
+Each denominator is at most its value at $r=1$ and hence at most
+one. In entry $00$, projection away from constants in unweighted
+$L^2[0,1]$ gives a centered Gram for $u/d_{01}$ and $(1-u)/d_{10}$
+which, multiplied by $p$, tends to the identity. Indeed their
+squared moments have leading value $1/p$ by scaling at opposite
+endpoints, their product is bounded by $(q-p)^{-2}$, and their means
+are $O(\log(1/p))$. This gives $|b|^2\le CpH_{0,r}$.
+
+On $0\le u\le p$, the denominator of entry $10$ is at most $2p$ and
+its only varying term is proportional to $d(1-2u)/d_{10}$. Its
+centered unweighted squared norm is at least $c|d|^2/p$, because after
+$u=ps$ the rescaled function converges uniformly to $(1+s)^{-1}$.
+Therefore $|d|^2\le Cp^2H_{0,r}$. On the same interval, the denominator
+of entry $00$ is at most $r+p$. The centered unweighted norm of
+$(1-u)/d_{10}$ is at least $c/\sqrt p$ by the same scaling. The other
+term $b u/d_{01}$ has unweighted norm at most $Cp^{3/2}|b|$ there.
+Projecting away the constant $J_{00}$ and using the triangle
+inequality now gives $|a|^2\le Cp(r+p)H_{0,r}$. All constants are absolute.
+The squared denominators of $U_r$ in positions $00,01,10,11$ are
+bounded below respectively by $q,q(r+p),q,p$. Thus
+
+$$
+ \|U_r\|_2^2\le CpH_{0,r}.
+ \tag{1056.7}
+$$
+
+Exchange the link positions and take adjoints for $r>1$. For actual
+environmental weights $a_i\le a_j$ the pair cost is
+$H_{e,r}/a_j$ and its two contributions to the squared
+Hilbert–Schmidt derivative norm sum to $2\|U_r\|_2^2/a_j$. A diagonal
+environmental term is half of its equal-weight paired embedding.
+Summing (1056.6)–(1056.7) gives the full bound
+$|e|\|L\|_2\le C\sqrt{p(1+h)H}$ for
+$L=(L_{S_0}+R_{S_0})^{-1}W$.
+
+Write $S_0=\sqrt{A_0}$, $G=\sqrt\sigma-S_0$, $R=G-L$,
+$T=Q^{-1/2}CQ^{-1/2}\otimes I_E$, so $\|T\|=1/\sqrt{pq}$.
+The general positive root defect (1054.6) gives $-R\ge0$ and
+$\|R\|_2\le\beta\|L\|_2/[2(1-\beta)]$.
+The exact return expansion is $Y=R_0+W+e(LTS_0+S_0TL)+E$,
+where $E=e(RTS_0+S_0TR+GTG)$.
+Direct entries give $\mathcal N_{A_0}(ZS_0),\mathcal N_{A_0}(S_0Z)\le\|Z\|_2$.
+For $\mathcal S=(L_{S_0}+R_{S_0})^{-1}$, squaring gives
+$\mathcal S(G^2)=-R$, whence positivity gives
+$\pm\mathcal S(GTG)\le\|T\|(-R)$ and
+$\|\mathcal S(GTG)\|_2\le\|T\|\|R\|_2$.
+Here $-Z\le U\le Z$ implies $\operatorname{Tr}U^2\le\operatorname{Tr}Z^2$;
+also $\mathcal N_{A_0}(U)\le\sqrt2\|\mathcal S(U)\|_2$.
+Since $R_0\ge(1-h)A_0$, this proves
+
+```math
+\mathcal N_{R_0}(E)\le C\beta\sqrt H=\eta\sqrt H,\qquad
+\mathcal N_{R_0}(Y-\rho)\le[\sqrt{K(P_e,Q)}+\eta]\sqrt H.
+\tag{1056.12}
+```
+
+The tangent term in the latter inequality is exactly the paired numerator above.
+To retain its sharp normalization, put $m=(1-\beta)(1-h)/(1+h)$.
+Both $\rho$ and $Y$ dominate $mR_0$ because
+$Y=\sqrt\sigma(I+eT)\sqrt\sigma\ge(1-h)\sigma$.
+On $A_s=(1-s)\rho+sY$, the amplitude equation
+$\dot Z_s=(L_{A_s}+R_{A_s})^{-1}(Y-\rho)Z_s$, $Z_0=\sqrt\rho$,
+has $Z_sZ_s^*=A_s$ and squared speed $\mathcal N_{A_s}(Y-\rho)^2/2$.
+Inverse order and the amplitude variational identity imply
+$2(1-\mathrm F)\le\mathcal N_{R_0}(Y-\rho)^2/(2m)$.
+Joint concavity on the common density component gives $\mathrm F\ge m$.
+Using $-\log f\le(1-f)/f$ gives the exact finite estimate
+
+```math
+-2\log\mathrm F(\rho,Y)\le
+\frac{1+\beta}{m^2}[\sqrt{K(P_e,Q)}+\eta]^2\Delta
+\le[K_*(p)+C(|e|/\sqrt p+\alpha)]\Delta.
+\tag{1056.13}
+```
+
+All small quantities are bounded absolutely on the stated region.
+No step divided by $H$ or $\Delta$. If $\Delta=0$, the weighted bound gives $\rho=Y$. Finally
+$\|\rho-Y\|_1^2\le4(1-\mathrm F^2)\le4[-2\log\mathrm F]$ proves the trace bound.
+
+For sharpness fix each small $p$ and take the real optimizing direction
+$(V,z)$ of §1052, where $V$ is diagonal and $z=\omega C$.
+The physical states of §1051.3 have diagonal environment products
+$P_e\otimes I_2/2,Q\otimes I_2/2$ and respective $01$ links
+$b[zQ^{-1}P_e+eV]/2,bz/2$, with adjoints at $10$.
+They are faithful for small $e,b$, have the exact marginals, and satisfy
+(1056.2) with $\alpha=O_p(|b|)$. At each fixed $p$, as nonzero $(e,b)\to(0,0)$,
+$\Delta=e^2b^2[H_p/4+o_p(1)]$, $H_p>0$,
+the fidelity score tends to $K_*(p)$ and the full trace score to $4K_*(p)$.
+Given any positive upper radii $E(p),A(p)$ and $p_j\downarrow0$, choose
+$e_j,b_j$ small enough that $|e_j|\le\min(E(p_j),\sqrt{p_j}/j)$,
+$\alpha_j\le\min(A(p_j),1/j)$, $0<\Delta_j<1/j$,
+and both score errors are below $1/j$. This is a diagonal selection,
+not a uniform fixed-$p$ Taylor remainder. Equation (1056.1) proves both joint sharp limits. $\square$
+
+**Corollary 1056.2 (Sharp physical product-fidelity window).** For every
+sequence in Theorem 1056.1 with $p_j\downarrow0$, $e_j=o(\sqrt{p_j})$,
+$\alpha_j\to0$ and integers $N_j\ge1$ satisfying
+$N_j\Delta_j\to\lambda\in[0,\infty)$,
+
+```math
+\liminf_j\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+\ge\exp(-3\lambda/4).
+\tag{1056.14}
+```
+
+This is attained for every finite $\lambda\ge0$ by the preceding physical
+dimension-two family. Indeed multiplicativity gives the bound directly from
+(1056.4). For the selected positive-loss witnesses let
+$s_j=(-2\log\mathrm F(\rho_j,Y_j))/\Delta_j\to3/2$.
+For $\lambda>0$ set $N_j=\lceil\lambda/\Delta_j\rceil$; then
+$\lambda\le N_j\Delta_j<\lambda+\Delta_j$ and the actual product fidelity is
+$\exp[-s_jN_j\Delta_j/2]\to\exp(-3\lambda/4)$.
+For $\lambda=0$ take $N_j=\lceil\Delta_j^{-1/2}\rceil$ instead.
+Thus integer rounding and joint selection suffice without a uniform expansion in $N$.
+$\square$
+
+**Corollary 1056.3 (An attained collective risk under joint collapse).**
+For every $\lambda>0$ there is a sequence of the equal-weight
+two-position experiments, indexed by all sufficiently large integers $N$,
+with $p_N\to0$, $|e_N|/\sqrt{p_N}+\alpha_N\to0$ and $N\Delta_N\to\lambda$.
+The product root fidelity tends to $\exp(-3\lambda/4)$. The optimal
+equal-prior error for the actual source and returned product states
+tends to $\Phi(-\sqrt{3\lambda/2})$, where $\Phi$ is the standard
+normal distribution function. A four-outcome projective measurement
+on each copy followed by the classical likelihood test attains the
+same limit on this family.
+
+*Proof.* Fix a sufficiently small $p>0$ and take a real optimizing
+direction from §§1052–1053. Its scaled reference link is a multiple
+of $C$ and its source difference link is diagonal. The source links
+in the physical realization of §1051.3 are Hermitian because the
+remaining term $CQ^{-1}C$ is real diagonal. The actual source,
+reference and returned state are therefore block diagonal in the
+eigenbasis of the environmental Pauli matrix $S_x$. Write $b$
+for the physical link amplitude and $h=eb$. The analytic physical
+expansions of §1051.3 give a real diagonal retained matrix $D_p$ and
+$H_p>0$ such that
+
+```math
+\rho-Y=\frac{h}{2}D_p\otimes S_x+o_p(h),\qquad
+\Delta=\frac{h^2}{4}H_p+o_p(h^2),\qquad
+\sum_i\frac{(D_p)_{ii}^2}{q_i}=K_*(p)H_p.
+```
+
+For this fixed $p$ set $e=b=(4\lambda/(N H_p))^{1/4}$. In each
+environmental block measure in the retained eigenbasis of the actual
+return. These bases tend to the eigenbasis of $Q$, since the two
+retained eigenvalues are distinct. The associated dephasing fixes
+$Y$ and changes $\rho$ by $o_p(h)$ in Hilbert–Schmidt norm, by the
+diagonal form of the leading difference. At fixed $p$ the four
+eigenvalues stay bounded below for all large $N$. The square-root
+Sylvester estimate and the overlap of canonical amplitudes
+therefore give root fidelity $1-o_p(h^2)$ between $\rho$ and its
+dephased state. By multiplicativity and the fidelity-to-trace
+inequality the corresponding product states differ by $o_p(1)$ in
+trace norm, since $Nh^2=4\lambda/H_p$. Thus the measurement loses
+$o_p(1)$ in optimal testing risk.
+
+Under the returned state the four outcome probabilities tend to
+$q_i/2$ at both signs. Under the source their increments are
+$\pm h(D_p)_{ii}/2+o_p(h)$. The increments sum to zero exactly.
+The log likelihood for $N$ copies has limiting means $-\mathcal I_p/2$
+and $\mathcal I_p/2$ under the return and source, and variance
+$\mathcal I_p=4\lambda K_*(p)$ under either label. This follows by
+expanding $\log(1+x)$ through order two with the relative probability
+increments. The sum of third absolute centered moments is
+$O_p(N|h|^3)=o_p(1)$. The triangular-array central limit theorem
+at the zero threshold thus gives the fixed-$p$ limit
+$\Phi(-\sqrt{\lambda K_*(p)})$, by the same physical measurement
+argument as §1051.4.
+
+Choose $p_k\downarrow0$ in the range of §1053.2 and increasing
+thresholds $N_k$ such that for the fixed-$p_k$ experiment treated above
+and every $N\ge N_k$, the two parameter errors and $|N\Delta-\lambda|$
+are at most $1/k$, and its fidelity and risks are within $1/k$ of
+their fixed-$p_k$ limits. For $N_k\le N<N_{k+1}$ use the corresponding
+row at $p_k$. Then $K_*(p_k)\to3/2$, giving all the limits. $\square$
+
+**Proposition 1056.4 (Fixed-fraction obstruction to convergence of the forms).**
+Fix $0<c_0<1$ and let $e=c_0\sqrt{pq}$. On an equal-weight physical two-position link set $z=0$ and $J=E_{11}$ in the minority retained basis. Then both $H_{e,1}/H_{0,1}$ and $B_{e,1}/B_{0,1}$ tend to $(1-c_0^2)^{-1}$ as $p\downarrow0$.
+
+*Proof.* The minority eigenvalue of $P_e$ is $(1-c_0^2)p(1+o(1))$, by the determinant and unit trace. Its eigenvector tends to the minority vector of $Q$ and its opposite overlap is $O(\sqrt p)$. In the spectral sums for the logarithmic divided difference and inverse Sylvester form on $E_{11}$, the minority diagonal term therefore supplies the full leading value in each case. Mixed weights are $O(\log(1/p))$ for the logarithmic divided difference, and bounded for the Sylvester inverse. At $e=0$ the corresponding eigenvalue is $p$. The same ratios hold for the physical pair because each orientation contributes equally. $\square$
+
+## 追加锚（本行以下为增补区）
