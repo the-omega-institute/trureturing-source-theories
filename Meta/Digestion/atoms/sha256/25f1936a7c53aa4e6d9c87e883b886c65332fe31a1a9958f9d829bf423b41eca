@@ -1,0 +1,4 @@
+## 78. A sharp adaptive gain across two leaf groups
+
+Take a fixed classified cross fibre with two distinct groups of $k\ge 3$ identical leaves, each of known total mass $T>0$. Other parts of the star are fixed. The groups can, for example, have the same positive normalized cable profile and two distinct positive normalized grounds. By Theorem 77.1, the invariant observations are equivalent to no additional information about the group splits, and each self query reads one exact mass. Use squared Euclidean loss on the concatenated vector of both group splits.
+
