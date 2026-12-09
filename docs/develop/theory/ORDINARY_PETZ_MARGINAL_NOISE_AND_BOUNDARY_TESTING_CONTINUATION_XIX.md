@@ -237,3 +237,152 @@ For sharpness let $\tau\downarrow0$ and set $g=\tau^2$, $x=\tau$, $z_b=-\sqrt{1-
 The independent Pro calculation also gives the exact displacement cancellation. The proof of §1084 uses the positive-square loss formula of §1078.1 to control arbitrary moving sources and arbitrarily small displacements. The high-precision matrix replay for §1085 evaluates the actual return on the stated escaping-tilt family. Both proofs are repository-derived.
 
 ## 追加锚（本行以下为增补区）
+
+## 1086. Arbitrary population ratios at finite determinant inflation
+
+Use the controlled ordinary Petz experiment of Theorem 1076.1 with
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad
+ B=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\
+                        \beta\varepsilon&1+\beta^2\end{pmatrix},\quad
+ S=1+\beta^2+\varepsilon^2 .
+$$
+Put $q=B_{00}$, $g=2\sqrt{\det B}=2\varepsilon/S$, $b_{01}=B_{01}$, $x=2b_{01}=\beta g$, $P_0=p+q$, $s=1-m^2$, and $d=\sqrt{1+s\beta^2}$. The physical phase $Z$ has finite support on the unit circle and mean $m\in[0,1)$. Use $P=\Phi_m(A)$, $Q=\Phi_m(B)$, $V_Z=\operatorname{diag}(1,Z)$ and $K_Z=\sqrt B\,V_Z^*Q^{-1/2}$. The actual compressed trace residual is $e_C=\mathbb E\|A-K_Z P K_Z^*\|_1$ and the loss is $\Delta=D(A\Vert B)-D(P\Vert Q)$.
+
+**Theorem 1086.1 (Joint residual and loss limits at arbitrary population ratios).** Assume $p,q\to0$, $\beta\to\infty$ and $d\to d_0\in(1,\infty)$. Suppose $p/P_0\to t$, $c/\sqrt{P_0}\to\zeta$ and $s\log(1/P_0)\to\ell<\infty$. Write $v=\zeta-\sqrt{1-t}$. Then
+$$
+ \begin{aligned}
+ \frac{\Delta}{P_0}&\longrightarrow
+   \log(d_0^2)(1-2\sqrt{1-t}\operatorname{Re}\zeta)+\ell|v|^2,\\
+ \frac{\max_{\mathbb E Z=m} e_C^2}{P_0}&\longrightarrow
+   4\big[|v|^2(1-1/d_0)^2+(1-1/d_0^2)(\operatorname{Im}v)^2\big].
+ \end{aligned}
+$$
+The fair phases attain the leading residual and give it in the original diagonal-flag experiment. The limit of the loss coefficient vanishes precisely when $t=1/2,\zeta=1/\sqrt2$. Elsewhere the sharp limiting score is the ratio of the two displayed limits.
+
+*Proof.* The return estimate (1087.1) below and the Hilbert–Schmidt second moments equal to two imply an $O(\sqrt q\|A-B\|_1)$ error in the mean trace residual if the same-pair displacement $A-B$ is evaluated with $K_Z^0$ in place of $K_Z$. This is $O(P_0)$. The diagonal displacement costs $O(P_0)$ as in the derivation of (1087.2). For the transverse displacement with $c_D=c-b_{01}$, the leading Hermitian residual has upper diagonal zero, off-diagonal $(1-1/d)c_D$, and lower diagonal $2\beta m\,\operatorname{Im}(c_D)\operatorname{Im}(Z)/d$. Its remaining terms have mean norm $o(\sqrt{P_0})$. The trace norm of that matrix is
+$$
+ 2\sqrt{|c_D|^2(1-1/d)^2+
+        \beta^2m^2(\operatorname{Im}c_D)^2(\operatorname{Im}Z)^2/d^2}.
+$$
+The bound $\mathbb E(\operatorname{Im} Z)^2\le s$ and Cauchy–Schwarz are equalities for the fair phase pair $m\pm i\sqrt s$ at equal weights. Since $g^2\asymp s q$ and $b_{01}^2=q(1-q)-g^2/4$, we have $c_D/\sqrt{P_0}\to v$. The exact same-pair comparison of Theorem 1076.1 transfers the upper bound to any coherent environment.
+
+Set $h_B=h(\sqrt{1-g^2})$, $h_Q=h(\sqrt{1-g^2 d^2})$ for $h(r)=\operatorname{atanh}(r)/r$. If $a=(u_a,z_a)$ and $b=(u_b,z_b)$ denote physical Bloch vectors, the reference logarithms contribute exactly
+$$
+ R=\operatorname{Tr}(P\log Q-A\log B)
+   =\log d+(h_Q-h_B)a\cdot b-s h_Q u_a\cdot u_b.
+$$
+The derivative identity of Theorem 1085.1 gives
+$$
+ h_B-h_Q=\log d-\tfrac12 s x^2\log(1/g)+O(s x^2),\qquad
+ h_Q=\log(1/g)+O(1).
+$$
+The error is uniform for $d$ in a compact neighborhood of $d_0$ since the integrand $(h(\sqrt{1-u})-1)/(1-u)$ equals $\log(1/g)+O(1)$ between $g^2$ and $g^2d^2$. Also $1-a\cdot b=2(p+q-2 b_{01}\operatorname{Re}c)+O(pq)$ and $u_a\cdot u_b=4 b_{01}\operatorname{Re}c$. These give the reference logarithmic terms after substituting
+$$
+ \log(1/g)=\tfrac12[\log(1/P_0)+\log(P_0/q)+\log(1/s)]+O(1).
+$$
+In $R/P_0$, the last two logarithms multiply quantities of order $s q/P_0$ or $s \sqrt{q/P_0}$. Their contributions vanish by $s\log(1/s)\to0$ and boundedness of $\sqrt{w}\log(1/w)$ for $0<w\le1$. Consequently
+$$
+ R/P_0\longrightarrow\log(d_0^2)(1-2\sqrt{1-t}\operatorname{Re}\zeta)
+                  +\ell[(1-t)-2\sqrt{1-t}\operatorname{Re}\zeta].
+$$
+For the source entropy term put $U=4|c|^2$, $D_A=1-|a|^2$. Its exact integral is $(U/2)\int_0^s h(\sqrt{1-D_A-uU})\,du$. From $h(\sqrt{1-r})=\frac12\log(1/r)+O(1)$ and $D_A+\theta sU\ge\theta(D_A+sU)$, its value is
+$$
+ s|c|^2\log(1/(D_A+sU))+O(sU).
+$$
+The latter estimate uses $\int_0^1-\log\theta\,d\theta=1$ and includes the pure endpoint by the improper integral. If $U=0$ the source term is identically zero. Otherwise $sU\le D_A+sU\le4P_0$, so replacing the logarithm by $\log(1/P_0)$ contributes $o(P_0)$, using $U\le4P_0$ and boundedness of $w|\log w|$ for bounded $w$. Thus the source term divided by $P_0$ converges to $\ell|\zeta|^2$. Adding it to $R/P_0$ gives the loss limit. Physicality gives $|\zeta|^2\le t$ and $1-2\sqrt{1-t}\operatorname{Re}\zeta=|v|^2+t-|\zeta|^2$. This vanishes exactly at the stated matched point. $\square$
+
+## 1087. A sharp uniform relative bound at the matching pole
+
+Use the qubit experiment of Theorem 1076.1. Here $K_Z=\sqrt B\,V_Z^*(\Phi_m B)^{-1/2}$ and $e_C=\mathbb E\|A-K_Z\Phi_m(A)K_Z^*\|_1$. Put $q=B_{00}=\varepsilon^2/S$, $p=A_{00}$, $g=2\varepsilon/S$, $x=2B_{01}=\beta g$, $s=1-m^2>0$ and $d=\sqrt{1+s\beta^2}$. Use unhalved trace norms. We take $p,q\to0$ and $\beta\to\infty$, so both physical states approach the negative Bloch pole. The source may be singular.
+
+**Theorem 1087.1 (Uniform matching-pole bound for escaping tilt).** For each finite $D_0>1$, uniformly when $1<d\le D_0$, for every positive actual loss $\Delta$ and every physical finite phase law,
+$$
+ \frac{e_C^2}{\Delta}\le
+ \frac{8(1-1/d)}{\log(d^2)+s\log(1/(p+q))}+o_{D_0}(1).
+$$
+The convergence requires no relation between $A-B$ and the collapsing reference spectrum. The limsup as $d\to1$ is at most $4$. Along $d\to\infty$ the score tends to zero. Thus the sharp overall upper limit in this chart is $4$. The same statements hold for the original physical residual optimized over environments. For each fixed limiting $d_0>1$ the displayed coefficient is attained along faithful matched pairs, and the overall coefficient is approached along $d\to1$.
+
+*Proof.* Put $a=(u_a,z_a)$, $b=(u_b,z_b)$ for the Bloch vectors, $u_b=(x,0)$, $\delta u=u_a-u_b$, $\delta z=z_a-z_b$, $D=A-B$, and $P_0=p+q$. Write $c_D=D_{01}$, so $2|c_D|=|\delta u|$. Each actual phase residual equals $D-K_Z\Phi_m(D)K_Z^*$ because $K_ZQK_Z^*=B$. Set $\kappa=\beta\sqrt{s}=\sqrt{d^2-1}$. With $w=\bar Z$ the boundary comparison is
+$$
+ K_Z^0=\begin{pmatrix}d^{-1}&0\\\beta(1-mw)/d&w\end{pmatrix}.
+$$
+The estimate needed when $d\to1$ is
+$$
+  \bigl(\mathbb E\|K_Z-K_Z^0\|_{\mathrm{HS}}^2\bigr)^{1/2}
+       =O_{D_0}(\sqrt q\,\kappa).
+  \tag{1087.1}
+$$
+To prove it put $\alpha=1+\beta^2$ and
+$$
+ R=\sqrt{\left(1+\frac{\varepsilon^2+2\varepsilon}{\alpha}\right)
+          \left(1+\frac{\varepsilon^2+2\varepsilon d}{\alpha}\right)},\qquad
+ R_1=1+(\varepsilon^2+2\varepsilon)/\alpha .
+$$
+Here $\varepsilon^2/\alpha=q/(1-q)$ and $\varepsilon/\beta\asymp\sqrt q$, which allow arbitrary $\varepsilon>0$. After the exact square-root cancellation of Theorem 1079.1, the entries of $dR(K_Z-K_Z^0)$ are
+$$
+\begin{pmatrix}
+ \varepsilon(1-mw)+\varepsilon(mw+d+\varepsilon d)/\alpha-(R-1)
+ &
+ (\beta\varepsilon/\alpha)[\varepsilon(w-m)+dw-m]\\
+ (1-R)\beta(1-mw)+(\beta\varepsilon/\alpha)(d-mw)
+ &
+ \varepsilon(w-m)+\varepsilon[m+(\varepsilon+d)w]/\alpha-dw(R-1)
+\end{pmatrix}.
+$$
+Here $R-R_1=O_{D_0}(\varepsilon(d-1)/\alpha)$ and $R_1-1=O((\varepsilon+\varepsilon^2)/\alpha)$. The two diagonal corrections with prefactor $\varepsilon/\alpha$ cancel the corresponding subtracted terms at $d=m=w=1$. Variation of those expressions has $L^2$ norm bounded by $C_{D_0}((\varepsilon+\varepsilon^2)/\alpha)(\sqrt{s}+d-1)$, using $\mathbb E|1-w|^2=2(1-m)$. Also $\mathbb E|1-mw|^2=\mathbb E|w-m|^2=s$. Thus the remaining diagonal terms cost $O(\varepsilon\sqrt{s})$. The upper-right term is $O_{D_0}((\beta\varepsilon/\alpha)[(1+\varepsilon)\sqrt{s}+d-1])$ in $L^2$. The lower-left term costs $O_{D_0}((\beta\varepsilon/\alpha)(\sqrt{s}+d-1)+((\varepsilon+\varepsilon^2)/\alpha)\kappa)$. Since $\beta\ge1$, $d-1\le C_{D_0}\kappa$, $(1+\varepsilon)\sqrt s=O(\kappa)$ and $(\varepsilon+\varepsilon^2)/\alpha=O(\sqrt q)$, these estimates give (1087.1).
+
+The exact identities $\mathbb E K_Z^*K_Z=\mathbb E(K_Z^0)^*K_Z^0=I$ give Hilbert–Schmidt second moments equal to two. Hence replacing $K_Z$ by $K_Z^0$ in the mean norm of the residual costs at most $C_{D_0}\sqrt q\,\kappa(|\delta u|+|\delta z|)$, by applying Cauchy–Schwarz to the two linear differences. Direct multiplication of $K_Z^0\Phi_m(D)(K_Z^0)^*$ shows that the diagonal displacement costs $O_{D_0}(\kappa|\delta z|)$. Its off-diagonal entry involves $\beta(1-mZ)$, and the two diagonal corrections have means bounded by a constant times $1-d^{-2}+\beta^2s$. On the transverse displacement, the leading off-diagonal entry of the residual is $(1-1/d)c_D$, and the leading lower diagonal is $2\beta m\,\operatorname{Im}(c_D)\operatorname{Im}(Z)/d$. The first diagonal entry is zero. The discarded off-diagonal term has mean norm $O(\sqrt{s}|\delta u|)$, while the real-coherence lower diagonal term costs $O(\beta s|\delta u|)$. Use $\mathbb E|\operatorname{Re}Z-m|\le2s$ for the latter. The exact norm of the leading matrix and $\mathbb E(\operatorname{Im}Z)^2\le s$ now give
+$$
+ e_C\le\sqrt{2(1-1/d)}\,|\delta u|
+       +O_{D_0}\bigl(\kappa[(\sqrt q+\beta^{-1}+\sqrt s)|\delta u|+|\delta z|]\bigr).
+ \tag{1087.2}
+$$
+Indeed $(1-1/d)^2+\kappa^2/d^2=2(1-1/d)$ and $m^2\le1$. The bound in particular implies $e_C=O_{D_0}(\kappa(|\delta u|+|\delta z|))$.
+
+For the true loss, in the two-square identity of Theorem 1078.1 use attenuation $v\in[1-s,1]$ and integration variable $t\in[0,1]$. Set $G_v=g^2+(1-v)x^2$ and $k_b=1-t^2+t^2G_v$. The second square gives
+$$
+ \Delta\ge\frac{x^2}{2}\int_{1-s}^{1}
+ (v|\delta u|^2+|\delta z|^2)\int_0^1 \frac{t^2}{k_b^2}\,dt\,dv.
+$$
+Uniformly as $G_v\to0$, the inner integral is $(1+o(1))/(2G_v)$. With $1-t^2=G_v w'$, its product with $2G_v$ is the integral of $\sqrt{1-G_v w'}/[1+(1-G_v)w']^2$ over $[0,1/G_v]$, which tends to one by dominated convergence. Also $x^2\int_{1-s}^1G_v^{-1}dv=\log(d^2)$. For bounded $d$ we have $s=O_{D_0}(\beta^{-2})\to0$. This proves
+$$
+ \Delta_{\rm second}\ge (1-o_{D_0}(1))\log(d^2)|\delta u|^2/4 ,
+$$
+where $\Delta_{\rm second}$ is the contribution of the second square. For the first square restrict to $P_0\le1-t^2\le1/2$. There $k_a^{-1}\ge W=(1-t^2+4p)^{-1}$, and the vector in that square is $\delta u+f(t)\chi_v$ for $f=t^2/k_b$ and a constant vector $\chi_v$ at fixed $v$. Let $I_j=\int W f^j\,dt$ on the restricted interval. Minimizing in the constant vector gives at least $|\delta u|^2(I_0-I_1^2/I_2)$ for the integral of the first square. In the coordinate $u=1-t^2$, the gap satisfies $G_v=O_{D_0}(q)$, so $f\asymp_{D_0}1/u$, and $W\asymp 1/u$. Direct integration gives $I_0=\tfrac12\log(1/P_0)+O(1)$, $I_1=O_{D_0}(P_0^{-1})$ and $I_2\ge c_{D_0}P_0^{-2}$ by restricting to $[P_0,2P_0]$. Integrating in $v$ and combining the two squares gives
+$$
+ \Delta\ge \frac{|\delta u|^2}{4}
+ \big[(1-o_{D_0}(1))\log(d^2)+s\{\log(1/P_0)-O_{D_0}(1)\}\big].
+ \tag{1087.3}
+$$
+Here $s/\log(d^2)=O_{D_0}(\beta^{-2})$, so the bounded subtraction causes a uniformly vanishing relative error.
+
+If $|\delta z|<P_0^{1/4}|\delta u|$, combine (1087.2) and (1087.3), using that $\sqrt{1-1/d}$ and $\kappa$ are comparable on $1<d\le D_0$. In the other case, assume $|\delta z|>0$. On $1-t^2\in[g^2,2g^2]$, we have $k_a\le C P_0$, $k_b\le C_{D_0}g^2$ and $|k_b-k_a|\ge c|\delta z|$. The last claim follows from the exact difference
+$$
+ k_b-k_a=t^2[(z_a+z_b)\delta z+v(u_a+u_b)\cdot\delta u],
+$$
+since $z_a+z_b=-2+O(P_0)$ and $|u_a+u_b|=O(\sqrt{P_0})$. Moreover $g^2/(xP_0^{1/4})=g/(\beta P_0^{1/4})\to0$, using $g\le2\sqrt q$. The first square in the loss then has numerator at least $c_{D_0}x^2|\delta z|^2/g^4$ by the reverse triangle inequality. Its integration intervals have lengths comparable to $g^2$ and equal to $s$, respectively. Thus $\Delta\ge c_{D_0}\kappa^2|\delta z|^2/P_0$. Equation (1087.2) gives $e_C^2/\Delta=O_{D_0}(\sqrt{P_0})$. The remaining zero displacement has zero loss. All loss estimates apply at singular sources by the improper-integral identity.
+
+For $d\to\infty$, the same integral asymptotic is uniform because $G_v\le g^2+x^2\to0$. Since $x^2\int(1-v)/G_v\,dv\le s$, the second square now gives
+$$
+ \Delta\ge \frac{1-o(1)}4 [\log(d^2)-s](|\delta u|^2+|\delta z|^2).
+$$
+The physical normalization $\mathbb E K_Z^*K_Z=I$ and the positive and negative parts of the Hermitian matrix $\Phi_m(D)$ imply
+$\mathbb E\|K_Z\Phi_m(D)K_Z^*\|_1\le\|\Phi_m(D)\|_1\le\|D\|_1$.
+Consequently $e_C\le 2\|D\|_1=2\sqrt{|\delta u|^2+|\delta z|^2}$, and the score tends to zero.
+
+For fixed $d_0>1$ and $\ell\ge0$, choose $s\downarrow0$, put $\beta^2=(d_0^2-1)/s$ and take $q=s^2$ if $\ell=0$ or $q=\exp(-\ell/s)$ if $\ell>0$. Put $\varepsilon^2=(1+\beta^2)q/(1-q)$, so the reference has exactly the chosen $q$ and $g^2\asymp s q$. Take $A=B+g^2\sigma_y/2$, with $\det A=(g^2-g^4)/4>0$. Its population is $p=q$, so $s\log(1/P_0)\to\ell$. Theorem 1085.1 gives its exact optimal residual and loss integral. The loss divided by $g^4$ tends to $(\log d_0+\ell/2)/2$. Indeed the $h$-integrand varies by $O(g^2)$ on the source interval, $h(r_B)-h(r_Q)\to\log d_0$, and $s h(r_Q)=\tfrac{s}{2}\log(1/q)+o(1)\to\ell/2$. The squared residual divided by $g^4$ tends to $2(1-1/d_0)$. These give the asserted attainment in the matched normalized limit. As $d\to1$, the escaping-tilt family in Theorem 1085.1 attains four. In both cases fair phases and a diagonal environment attain the required residual. The same-pair decoder of Theorem 1076.1 proves the upper bounds for arbitrary coherent environments. $\square$
+
+**Corollary 1087.2 (Sharp score at a common pole for arbitrary phase means).** In the controlled ordinary Petz model, let $A,B$ tend to the same pure pole in the dephasing basis, with $B>0$ and $\Delta>0$ at every step. The limsup of the score $e^2/\Delta$ is at most $4$, with equality along the physical family of Theorem 1085.1. This holds for arbitrary physical finite phase laws and coherent environments, including sequences whose means approach one.
+
+*Proof.* By diagonal unitaries, a common phase rotation and interchange of the two basis vectors, use a nonnegative real reference coherence and the negative pole. Any sequence of tilts has a subsequence on which the tilt is bounded or tends to infinity. In the latter case Theorem 1087.1 applies, taking a further subsequence with $d$ bounded or tending to infinity.
+
+For bounded tilt $\beta\le M$ the proof of Theorem 1084.1 gives
+$$
+ e_C\le C_M\sqrt{s}(|\delta u|+\beta|\delta z|).
+$$
+For clarity this estimate remains valid at arbitrary mean. Near $m=1$ use the relative expansion in that theorem. For $m$ bounded away from one, the same canceled return is bounded and smooth in $\beta$ on the compact ranges $0\le m\le1$, $|Z|=1$. On a diagonal displacement its matrix residual vanishes identically when $\beta=0$, since both the reference and displacement are then diagonal. The mean value bound in $\beta$ gives the same estimate, using the positive lower bound for $\sqrt s$ there. The two loss lower bounds in Theorem 1084.1 are uniform in $v\in[0,1]$ because $g^2\le G_v\le(1+M^2)g^2$. Their proofs therefore apply to every $s\in(0,1]$. The transverse estimate gives $\Delta\ge s|\delta u|^2[\log(1/\sqrt{g^2+p})-C_M]/2$. When $\beta|\delta z|\ge(g^2+p)^{1/8}|\delta u|$ and $\beta|\delta z|>0$, the radial estimate instead gives $\Delta\ge c_M s\beta^2|\delta z|^2/(g^2+p)$. As in that theorem these bounds make the score tend to zero at bounded tilt. The same-pair decoder of Theorem 1076.1 transfers both limits to $e$. $\square$
+
+These results use the controlled phase construction of §1076. The arbitrary-input coefficient six problem remains open.
+
+## 追加锚（本行以下为增补区）

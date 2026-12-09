@@ -1,0 +1,4 @@
+## 1087. A sharp uniform relative bound at the matching pole
+
+Use the qubit experiment of Theorem 1076.1. Here $K_Z=\sqrt B\,V_Z^*(\Phi_m B)^{-1/2}$ and $e_C=\mathbb E\|A-K_Z\Phi_m(A)K_Z^*\|_1$. Put $q=B_{00}=\varepsilon^2/S$, $p=A_{00}$, $g=2\varepsilon/S$, $x=2B_{01}=\beta g$, $s=1-m^2>0$ and $d=\sqrt{1+s\beta^2}$. Use unhalved trace norms. We take $p,q\to0$ and $\beta\to\infty$, so both physical states approach the negative Bloch pole. The source may be singular.
+

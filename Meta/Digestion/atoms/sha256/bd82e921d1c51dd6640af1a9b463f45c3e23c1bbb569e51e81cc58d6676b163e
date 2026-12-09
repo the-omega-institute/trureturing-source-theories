@@ -1,0 +1,11 @@
+## 1086. Arbitrary population ratios at finite determinant inflation
+
+Use the controlled ordinary Petz experiment of Theorem 1076.1 with
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad
+ B=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\
+                        \beta\varepsilon&1+\beta^2\end{pmatrix},\quad
+ S=1+\beta^2+\varepsilon^2 .
+$$
+Put $q=B_{00}$, $g=2\sqrt{\det B}=2\varepsilon/S$, $b_{01}=B_{01}$, $x=2b_{01}=\beta g$, $P_0=p+q$, $s=1-m^2$, and $d=\sqrt{1+s\beta^2}$. The physical phase $Z$ has finite support on the unit circle and mean $m\in[0,1)$. Use $P=\Phi_m(A)$, $Q=\Phi_m(B)$, $V_Z=\operatorname{diag}(1,Z)$ and $K_Z=\sqrt B\,V_Z^*Q^{-1/2}$. The actual compressed trace residual is $e_C=\mathbb E\|A-K_Z P K_Z^*\|_1$ and the loss is $\Delta=D(A\Vert B)-D(P\Vert Q)$.
+

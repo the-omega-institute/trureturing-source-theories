@@ -1,0 +1,43 @@
+**Theorem 1086.1 (Joint residual and loss limits at arbitrary population ratios).** Assume $p,q\to0$, $\beta\to\infty$ and $d\to d_0\in(1,\infty)$. Suppose $p/P_0\to t$, $c/\sqrt{P_0}\to\zeta$ and $s\log(1/P_0)\to\ell<\infty$. Write $v=\zeta-\sqrt{1-t}$. Then
+$$
+ \begin{aligned}
+ \frac{\Delta}{P_0}&\longrightarrow
+   \log(d_0^2)(1-2\sqrt{1-t}\operatorname{Re}\zeta)+\ell|v|^2,\\
+ \frac{\max_{\mathbb E Z=m} e_C^2}{P_0}&\longrightarrow
+   4\big[|v|^2(1-1/d_0)^2+(1-1/d_0^2)(\operatorname{Im}v)^2\big].
+ \end{aligned}
+$$
+The fair phases attain the leading residual and give it in the original diagonal-flag experiment. The limit of the loss coefficient vanishes precisely when $t=1/2,\zeta=1/\sqrt2$. Elsewhere the sharp limiting score is the ratio of the two displayed limits.
+
+*Proof.* The return estimate (1087.1) below and the Hilbert–Schmidt second moments equal to two imply an $O(\sqrt q\|A-B\|_1)$ error in the mean trace residual if the same-pair displacement $A-B$ is evaluated with $K_Z^0$ in place of $K_Z$. This is $O(P_0)$. The diagonal displacement costs $O(P_0)$ as in the derivation of (1087.2). For the transverse displacement with $c_D=c-b_{01}$, the leading Hermitian residual has upper diagonal zero, off-diagonal $(1-1/d)c_D$, and lower diagonal $2\beta m\,\operatorname{Im}(c_D)\operatorname{Im}(Z)/d$. Its remaining terms have mean norm $o(\sqrt{P_0})$. The trace norm of that matrix is
+$$
+ 2\sqrt{|c_D|^2(1-1/d)^2+
+        \beta^2m^2(\operatorname{Im}c_D)^2(\operatorname{Im}Z)^2/d^2}.
+$$
+The bound $\mathbb E(\operatorname{Im} Z)^2\le s$ and Cauchy–Schwarz are equalities for the fair phase pair $m\pm i\sqrt s$ at equal weights. Since $g^2\asymp s q$ and $b_{01}^2=q(1-q)-g^2/4$, we have $c_D/\sqrt{P_0}\to v$. The exact same-pair comparison of Theorem 1076.1 transfers the upper bound to any coherent environment.
+
+Set $h_B=h(\sqrt{1-g^2})$, $h_Q=h(\sqrt{1-g^2 d^2})$ for $h(r)=\operatorname{atanh}(r)/r$. If $a=(u_a,z_a)$ and $b=(u_b,z_b)$ denote physical Bloch vectors, the reference logarithms contribute exactly
+$$
+ R=\operatorname{Tr}(P\log Q-A\log B)
+   =\log d+(h_Q-h_B)a\cdot b-s h_Q u_a\cdot u_b.
+$$
+The derivative identity of Theorem 1085.1 gives
+$$
+ h_B-h_Q=\log d-\tfrac12 s x^2\log(1/g)+O(s x^2),\qquad
+ h_Q=\log(1/g)+O(1).
+$$
+The error is uniform for $d$ in a compact neighborhood of $d_0$ since the integrand $(h(\sqrt{1-u})-1)/(1-u)$ equals $\log(1/g)+O(1)$ between $g^2$ and $g^2d^2$. Also $1-a\cdot b=2(p+q-2 b_{01}\operatorname{Re}c)+O(pq)$ and $u_a\cdot u_b=4 b_{01}\operatorname{Re}c$. These give the reference logarithmic terms after substituting
+$$
+ \log(1/g)=\tfrac12[\log(1/P_0)+\log(P_0/q)+\log(1/s)]+O(1).
+$$
+In $R/P_0$, the last two logarithms multiply quantities of order $s q/P_0$ or $s \sqrt{q/P_0}$. Their contributions vanish by $s\log(1/s)\to0$ and boundedness of $\sqrt{w}\log(1/w)$ for $0<w\le1$. Consequently
+$$
+ R/P_0\longrightarrow\log(d_0^2)(1-2\sqrt{1-t}\operatorname{Re}\zeta)
+                  +\ell[(1-t)-2\sqrt{1-t}\operatorname{Re}\zeta].
+$$
+For the source entropy term put $U=4|c|^2$, $D_A=1-|a|^2$. Its exact integral is $(U/2)\int_0^s h(\sqrt{1-D_A-uU})\,du$. From $h(\sqrt{1-r})=\frac12\log(1/r)+O(1)$ and $D_A+\theta sU\ge\theta(D_A+sU)$, its value is
+$$
+ s|c|^2\log(1/(D_A+sU))+O(sU).
+$$
+The latter estimate uses $\int_0^1-\log\theta\,d\theta=1$ and includes the pure endpoint by the improper integral. If $U=0$ the source term is identically zero. Otherwise $sU\le D_A+sU\le4P_0$, so replacing the logarithm by $\log(1/P_0)$ contributes $o(P_0)$, using $U\le4P_0$ and boundedness of $w|\log w|$ for bounded $w$. Thus the source term divided by $P_0$ converges to $\ell|\zeta|^2$. Adding it to $R/P_0$ gives the loss limit. Physicality gives $|\zeta|^2\le t$ and $1-2\sqrt{1-t}\operatorname{Re}\zeta=|v|^2+t-|\zeta|^2$. This vanishes exactly at the stated matched point. $\square$
+
