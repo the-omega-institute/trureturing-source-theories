@@ -4424,3 +4424,100 @@ Together with uniqueness, substitution brackets $K_*$ strictly between $5.057691
 The uniform six theorem is restricted to zero complex phase mean. A coefficient-six bound for arbitrary nonzero means, the optimum over the full controlled family, unrestricted $C(2)=6$, and environment-only compression of an arbitrary original joint input remain unresolved.
 
 ## 追加锚（本行以下为增补区）
+
+## 1079. Exact nonzero-mean reference boundary and its uniform sharp first-order chart
+
+All logarithms are natural and trace norms are unhalved. Use $f,h$ of Theorem 1078.1, so $f'(r)=\operatorname{atanh}r$ and $h(r)=\operatorname{atanh}(r)/r$, with $h(0)=1$.
+Let $\pi=\sum_jw_j\delta_{z_j}$ be a finite phase law, $w_j>0$, $|z_j|=1$, $\mathbb Ez=m\in[0,1)$. A common phase rotation makes the mean real without changing the scores.
+Put $V_z=\operatorname{diag}(1,z)$ and let $\Phi_m$ preserve diagonals and multiply the upper-right entry by $m$. The actual flag-diagonal experiment is
+$$
+ \rho_C=\bigoplus_jw_jV_{z_j}AV_{z_j}^*,\quad \sigma_C=\bigoplus_jw_jV_{z_j}B_\varepsilon V_{z_j}^*,\quad
+ P=\Phi_m(A),\quad Q=\Phi_m(B_\varepsilon),\quad L=Q^{-1/2}PQ^{-1/2},
+$$
+$$
+ Y_C=\sqrt{\sigma_C}(L\otimes I)\sqrt{\sigma_C}=\bigoplus_jw_jV_{z_j}T_{\varepsilon,z_j}V_{z_j}^*,\quad
+ T_{\varepsilon,z}=K_{\varepsilon,z}PK_{\varepsilon,z}^*,\quad K_{\varepsilon,z}=\sqrt{B_\varepsilon}V_z^*Q^{-1/2}.
+$$
+Thus $e_C=\|\rho_C-Y_C\|_1=\mathbb E\|A-T_{\varepsilon,z}\|_1$ and $\Delta=D(\rho_C\Vert\sigma_C)-D(P\Vert Q)=D(A\Vert B_\varepsilon)-D(P\Vert Q)$.
+
+**Theorem 1079.1 (Exact boundary at every fixed phase mean).** Fix $0\le p\le1$, $|c|^2\le p(1-p)$ and $\beta\ge0$. Set
+$$
+ A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\quad s=1-m^2,\quad a=1+\beta^2,\quad d=\sqrt{1+s\beta^2},\quad S=a+\varepsilon^2,\qquad
+ B_\varepsilon=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&a\end{pmatrix},\quad\varepsilon>0.
+$$
+With $\widetilde B=SB_\varepsilon$ and $\widetilde Q=SQ$, the exact finite formula and its boundary are
+$$
+ K_{\varepsilon,z}=\sqrt{\frac{S+2\varepsilon d}{S+2\varepsilon}}(\widetilde B+\varepsilon I)V_z^*(\widetilde Q+\varepsilon dI)^{-1}
+ =K_z^0+O(\varepsilon),\qquad
+ K_z^0=\begin{pmatrix}d^{-1}&0\\\beta(1-m\bar z)/d&\bar z\end{pmatrix}.
+$$
+The error is uniform for bounded $\beta$, all $m\in[0,1]$ and all $|z|=1$. The limiting actual conditional return $T_z^0=K_z^0P(K_z^0)^*$ has entries
+$$
+ (T_z^0)_{00}=p/d^2,\qquad (T_z^0)_{01}=p\beta(1-mz)/d^2+mc z/d,
+$$
+$$
+ (T_z^0)_{11}=1-p+p\beta^2|1-mz|^2/d^2+2\beta m\operatorname{Re}[c(z-m)]/d.
+$$
+Individual traces can depend on $z$; $\mathbb E\operatorname{Tr}T_z^0=1$. The exact limiting actual loss is
+$$
+ \Delta_0=f\!\left(\sqrt{(2p-1)^2+4|c|^2}\right)-f\!\left(\sqrt{(2p-1)^2+4m^2|c|^2}\right)+p\log d^2.
+$$
+More quantitatively, uniformly over these means and phase laws on bounded $\beta$ sets, as $\varepsilon\downarrow0$,
+$$
+ \Delta-\Delta_0=O\!\left([\varepsilon^2+|c|\beta\varepsilon](1+|\log\varepsilon|)\right),\qquad
+ e_C=\mathbb E\|A-T_z^0\|_1+O(\varepsilon).
+$$
+
+*Proof.* The determinants are $\det B_\varepsilon=\varepsilon^2/S^2$ and $\det Q=\varepsilon^2d^2/S^2$.
+The density identity $\sqrt X=(X+\sqrt{\det X}I)/\sqrt{1+2\sqrt{\det X}}$ proves the finite formula.
+In its rational inverse, $\det(\widetilde Q+\varepsilon dI)=\varepsilon d(S+2\varepsilon d)$; every numerator has a factor $\varepsilon$.
+Canceling it leaves denominator $d(S+2\varepsilon d)\ge1$, proving the uniform limit. Multiplication by $P$ and the adjoint proves all three entries and the residual estimate.
+The small eigenvalues of $B_\varepsilon,Q$ are respectively $\varepsilon^2/a^2(1+O(\varepsilon^2))$ and $\varepsilon^2d^2/a^2(1+O(\varepsilon^2))$.
+Their small-eigenvalue projectors have diagonal errors $O(\varepsilon^2)$ from $\operatorname{diag}(1,0)$ and off-diagonal entries $O(\beta\varepsilon)$, uniformly in $m$.
+Consequently $\operatorname{Tr}P\log Q-\operatorname{Tr}A\log B_\varepsilon=p\log d^2+O([\varepsilon^2+|c|\beta\varepsilon](1+|\log\varepsilon|))$.
+Adding $\operatorname{Tr}A\log A-\operatorname{Tr}P\log P$ gives the claimed actual loss, including singular $A$ by $0\log0=0$. $\square$
+
+**Theorem 1079.2 (Uniform sharp first-order coefficient).** Fix $0<p<1$ and a slope $\lambda\in\mathbb C$. Let $\beta\downarrow0$, set $c=\lambda\beta$ and $\varepsilon=s^2\beta^4$, and allow any sequence $m=m_\beta\in[0,1)$.
+Write $H=h(|2p-1|)$. Uniformly over $m$ and all finite phase laws with that mean, including $m\to1$ at arbitrary speed,
+$$
+ \Delta=s\beta^2[p+2H|\lambda|^2+o(1)],\qquad
+ e_C=2\beta|\lambda-p|\,\mathbb E|1-mz|+o(\beta\sqrt s).
+$$
+For every prescribed mean sequence, the sharp supremum of $\limsup e_C^2/\Delta$ over fixed slopes and such phase laws is
+$$
+ K(p)=\max_{\lambda\in\mathbb C}\frac{4|\lambda-p|^2}{p+2H|\lambda|^2}=4p+\frac2H.
+$$
+The same sharp value holds for the original physical residual $e$ in the controlled construction of Theorem 1076.1.
+
+*Proof.* Differentiating $f$ in the transverse square radius gives the exact identity
+$$
+ \Delta_0=2|\lambda|^2\beta^2\int_{m^2}^1h\!\left(\sqrt{(2p-1)^2+4t|\lambda|^2\beta^2}\right)dt+p\log(1+s\beta^2)
+ =s\beta^2[p+2H|\lambda|^2+O(\beta^2)].
+$$
+The finite-$\varepsilon$ error of Theorem 1079.1 divided by $s\beta^2$ is $O(\beta^4(1+|\log\beta|))$, uniformly: use $\sup_{0<s\le1}s|\log s|<\infty$ and $\varepsilon=s^2\beta^4$.
+For $R_z=A-T_z^0$, direct expansion, with the conjugates exactly as displayed above, gives
+$$
+ (R_z)_{01}=\beta(\lambda-p)(1-mz)+O(s\beta^3),\qquad
+ (R_z)_{00}=O(s\beta^2),\qquad \mathbb E|(R_z)_{11}|=O(\beta^2(s+\sqrt s)).
+$$
+Here $\mathbb E|1-mz|^2=\mathbb E|z-m|^2=s$. Removing the diagonal changes trace norm by at most its absolute sum, while the off-diagonal matrix has norm $2|(R_z)_{01}|$.
+Thus the residual remainder is $O(\beta^2\sqrt s)+O(\varepsilon)=o(\beta\sqrt s)$ uniformly. Cauchy--Schwarz gives $\mathbb E|1-mz|\le\sqrt s$.
+Weighted Cauchy--Schwarz also gives $|\lambda-p|^2\le(p+1/(2H))(p+2H|\lambda|^2)$, with equality at $\lambda=-1/(2H)$.
+Choose precisely the fair phases $z_\pm=m\pm\mathrm i\sqrt s$, $w_\pm=1/2$. They have mean $m$ and $|1-mz_\pm|=\sqrt s$ exactly, proving attainment of the limiting coefficient for every mean sequence.
+Take $U=\operatorname{diag}(z_+,z_-)$, $\tau=I_2/2$ and $W=\operatorname{diag}(I,U)$: the same actual states $\rho=W(A\otimes\tau)W^*$, $\sigma=W(B_\varepsilon\otimes\tau)W^*$ and return are the flag blocks above, so $e=e_C$.
+They are faithful for every sufficiently small $\beta>0$, since $A>0$, $\det B_\varepsilon>0$ and $\tau>0$; $B_\varepsilon\to|1\rangle\langle1|$ gives genuine reference support collapse.
+For arbitrary coherent $\tau$ with the same phase weights, the decoder in Theorem 1076.1 gives $e\le e_C$ and the same actual $\Delta$, proving the physical upper bound too. $\square$
+
+Optimizing $p$ gives exactly the unique optimizer of Theorem 1078.3: $p_*=(1+z_*)/2$, $z_*=0.81851507927815725887\ldots$, and $K_*=5.05769147617487649477\ldots$.
+This is sharpness only in the specified first-order boundary chart. The full arbitrary-$A,B$ optimum at nonzero mean, a uniform coefficient-six theorem there, unrestricted $C(2)=6$, and environment-only compression of arbitrary original inputs remain unresolved.
+
+
+**Corollary 1079.3 (Exact diagonal-source limit, including the opposite pure source).** In Theorem 1079.1 take $c=0$, $0<p\le1$, $\beta>0$ and $0\le m<1$. The largest boundary residual over all phase laws of mean $m$ is $2p\beta\sqrt{s}/d$. The limiting loss is $p\log d^2$, so the largest limiting ratio is $4p(1-d^{-2})/\log d^2\le4p$. It approaches $4p$ as $\beta\downarrow0$. At $p=1$ and fixed $\beta>0$, the actual loss converges to the strictly positive $\log d^2$.
+
+*Proof.* Put $v=|1-mz|^2$ and use the entries in Theorem 1079.1 for $R=A-T_z^0$. They give $R_{00}=ps\beta^2/d^2$, $R_{11}=-p\beta^2v/d^2$ and $R_{01}=-p\beta(1-mz)/d^2$. The determinant is nonpositive, so
+$$
+ \|R\|_1=\frac p{d^2}\sqrt{\beta^4(s+v)^2+4\beta^2v}.
+$$
+This is concave as a function of $v\ge0$. Indeed the second derivative of the square root of $av^2+bv+c$ has the sign of $4ac-b^2<0$, here with $a=\beta^4$, $b=2\beta^4s+4\beta^2$ and $c=\beta^4s^2$. Jensen's inequality and $\mathbb Ev=s$ give the maximum, attained at the fair phases $m\pm\mathrm i\sqrt{s}$ which make $v=s$ identically. The ratio follows from $1-d^{-2}\le\log d^2$. $\square$
+
+## 追加锚（本行以下为增补区）

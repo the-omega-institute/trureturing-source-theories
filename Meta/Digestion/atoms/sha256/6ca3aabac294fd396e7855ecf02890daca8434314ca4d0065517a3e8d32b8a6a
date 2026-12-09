@@ -1,0 +1,15 @@
+## 1079. Exact nonzero-mean reference boundary and its uniform sharp first-order chart
+
+All logarithms are natural and trace norms are unhalved. Use $f,h$ of Theorem 1078.1, so $f'(r)=\operatorname{atanh}r$ and $h(r)=\operatorname{atanh}(r)/r$, with $h(0)=1$.
+Let $\pi=\sum_jw_j\delta_{z_j}$ be a finite phase law, $w_j>0$, $|z_j|=1$, $\mathbb Ez=m\in[0,1)$. A common phase rotation makes the mean real without changing the scores.
+Put $V_z=\operatorname{diag}(1,z)$ and let $\Phi_m$ preserve diagonals and multiply the upper-right entry by $m$. The actual flag-diagonal experiment is
+$$
+ \rho_C=\bigoplus_jw_jV_{z_j}AV_{z_j}^*,\quad \sigma_C=\bigoplus_jw_jV_{z_j}B_\varepsilon V_{z_j}^*,\quad
+ P=\Phi_m(A),\quad Q=\Phi_m(B_\varepsilon),\quad L=Q^{-1/2}PQ^{-1/2},
+$$
+$$
+ Y_C=\sqrt{\sigma_C}(L\otimes I)\sqrt{\sigma_C}=\bigoplus_jw_jV_{z_j}T_{\varepsilon,z_j}V_{z_j}^*,\quad
+ T_{\varepsilon,z}=K_{\varepsilon,z}PK_{\varepsilon,z}^*,\quad K_{\varepsilon,z}=\sqrt{B_\varepsilon}V_z^*Q^{-1/2}.
+$$
+Thus $e_C=\|\rho_C-Y_C\|_1=\mathbb E\|A-T_{\varepsilon,z}\|_1$ and $\Delta=D(\rho_C\Vert\sigma_C)-D(P\Vert Q)=D(A\Vert B_\varepsilon)-D(P\Vert Q)$.
+
