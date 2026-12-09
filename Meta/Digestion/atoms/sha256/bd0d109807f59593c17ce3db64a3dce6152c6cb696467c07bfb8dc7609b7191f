@@ -1,0 +1,76 @@
+**Lemma 75.2 (Exact inverse-power moment criterion, repo-derived).**
+Let $k\ge1$. If a nonempty surviving signed atom set has $k$ equal
+returns, every surviving quadratic factors uniquely as
+
+$$
+z^2+bz+p=(z+u)(z+v),\qquad
+0\le u<v,\qquad b=u+v>0,\qquad p=uv.
+\tag{75.4}
+$$
+
+Write its nonzero signed coefficient as $c_{uv}$, and set it to zero
+for absent unordered pairs. At each active root $u$, let $N(u)$
+be the distinct neighbors joined to it by surviving pairs. Then
+equality of the first $k$ returns is equivalent to
+
+$$
+\sum_{v\in N(u)}\frac{c_{\{u,v\}}}{(v-u)^m}=0,
+\qquad m=1,\ldots,2k-1,\quad\text{for every active }u,
+\tag{75.5}
+$$
+
+where $c_{\{u,v\}}$ is the same coefficient at either endpoint.
+The difference $v-u$ is negative when $v<u$. Equivalently, equality
+of the first $k$ returns is characterized by the factorization (75.4)
+and the moment equations (75.5).
+
+*Proof.* By §73 and (75.3), the zeroth coefficient is zero:
+$F_0=H_0=\sum_a\gamma_a/(z^2+b_a z+p_a)=0$.
+A repeated quadratic root would give a double pole that no other
+distinct monic quadratic can cancel: another quadratic with that
+double root would be the same already combined atom, and all
+other terms have at most simple poles there. A nonreal root
+likewise belongs to only one distinct real monic quadratic, since
+its conjugate must be the other root. Its simple pole could not
+cancel. Thus all quadratic roots are real and simple. Since
+$b>0$ and $p\ge0$, both roots are nonpositive, giving (75.4).
+There is only one atom for each unordered pair.
+
+The first $k$ coefficients in the normal coordinates are now
+
+$$
+F_j(z)=(-1)^j\sum_{\{u,v\}}
+          \frac{c_{uv}}{[(z+u)(z+v)]^{j+1}},
+\qquad 0\le j<k.
+\tag{75.6}
+$$
+
+Fix an active $u$ and put $x=z+u$, $d=v-u\ne0$ at an incident
+edge. The local expansion is
+
+$$
+\frac{1}{[x(x+d)]^{j+1}}
+=\sum_{r\ge0}(-1)^r\binom{j+r}{r}
+              \frac{x^{r-j-1}}{d^{j+r+1}}.
+\tag{75.7}
+$$
+
+For $0\le r\le j$ its contribution to the coefficient of
+$x^{-(j+1-r)}$ in $F_j$ is therefore
+
+$$
+(-1)^{j+r}\binom{j+r}{r}
+\sum_{v\in N(u)}\frac{c_{\{u,v\}}}{(v-u)^{j+1+r}}.
+\tag{75.8}
+$$
+
+The binomial constants are nonzero. Thus the principal parts for
+this $j$ give precisely exponents $m=j+1,\ldots,2j+1$.
+Their union over $0\le j<k$ is exactly
+$m=1,\ldots,2k-1$. Necessity of (75.5) follows. Conversely these
+moments annihilate all principal parts of every $F_j$, $j<k$.
+Those rational functions have no other poles and decay at infinity,
+so they vanish identically. Equations (75.3) and Theorem 73.1
+give sufficiency. No translation of roots is needed anywhere in
+this proof, including at $u=0$. $\square$
+

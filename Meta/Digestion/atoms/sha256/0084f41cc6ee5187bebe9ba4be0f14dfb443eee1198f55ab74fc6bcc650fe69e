@@ -1,0 +1,33 @@
+### 75.2. Normal coordinates and all principal parts, including zero
+
+Retain $H,D,P,Q$ and the physical coefficients $H_j$ of (73.6).
+Here $H_j$ denotes the coefficient of $v^j$ in $H(z^2,z+v)$,
+so it includes the factor $(-b_a)^j$. Introduce a different,
+normal-to-$Q$ coordinate system
+
+$$
+X=z^2+t,\qquad Y=z,\qquad
+H(z^2+t,z)=\sum_{j\ge0}F_j(z)t^j.
+\tag{75.2}
+$$
+
+This distinction is necessary: $F_j$ and $H_j$ are generally
+different rational functions. Since $D(z^2,z)\ne0$ in
+$\mathbb R(z)$, it is a unit in $\mathbb R(z)[[t]]$.
+Moreover $Q(z^2+t,z)=t$. Polynomial division by the monic
+polynomial $Q=X-Y^2$ shows that
+
+$$
+Q^k\mid P
+\quad\Longleftrightarrow\quad
+F_0=\cdots=F_{k-1}=0.
+\tag{75.3}
+$$
+
+Indeed, writing $P=Q^\kappa U$ with $Q\nmid U$ gives
+$U(z^2,z)\ne0$, and hence order exactly $\kappa$ in $t$.
+The zero polynomial case has all coefficients zero. This is an
+equivalence of formal series over a rational-function field; no
+pointwise nonvanishing at $z=0$ is being assumed. By Theorem 73.1,
+(75.3) is also equivalent to equality of physical returns $1,\ldots,k$.
+

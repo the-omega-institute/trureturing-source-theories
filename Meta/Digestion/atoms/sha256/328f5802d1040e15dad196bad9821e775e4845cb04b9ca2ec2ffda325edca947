@@ -1,0 +1,40 @@
+**Corollary 75.6 (The first unequal return fixes the testing
+exponent, repo-derived).** Fix any one of the nonalias pairs
+above, with $\ell$ fixed before the observation window. For
+instantaneous or cumulative physical heat, fixed nonzero Gaussian
+noise $\delta$, fixed maximum binary error
+$\varepsilon\in(0,1/2)$, and one arbitrary fixed-degree polynomial
+sensor nuisance as in §74, the least known-pair composite budget
+satisfies
+
+$$
+\log N_\varepsilon^{(m)}(T)
+\sim \frac{2((k+1)\ell)^2}{T}
+\qquad(T\downarrow0,\ m\ge0\text{ fixed}).
+\tag{75.17}
+$$
+
+*Proof.* The exact filtration gives
+$\kappa=\operatorname{ord}_Q P=k$. Section 73.4 therefore applies
+with $D_*=(k+1)\ell$ and a nonzero leading physical coefficient.
+Its contour estimate gives
+$|h(t)|\sim A_*t^\beta e^{-D_*^2/t}$ after orienting the pair,
+with $A_*>0$ and fixed $\beta$. Corollary 74.2 and (74.27) give
+
+$$
+N_\varepsilon^{(m)}(T)
+\sim \frac{16\delta^2[\Phi^{-1}(1-\varepsilon)]^2}{A_*^2}
+          T^{-2\beta}e^{2D_*^2/T}.
+\tag{75.18}
+$$
+
+Taking logarithms proves (75.17); changing from instantaneous to
+cumulative heat changes the power $\beta$ and not this exponent.
+All nuisance coefficients are selected before the private random
+seed, exactly as in §74. $\square$
+
+This transfer is a statement about testing a fixed known pair in
+the specified composite experiment. It does not assert a method
+for generally extracting complete-return coefficients from noisy
+data, nor stability of that limiting extraction.
+

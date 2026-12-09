@@ -1,0 +1,94 @@
+**Theorem 75.4 (Matching positive physical fixtures, repo-derived).**
+For every $k\ge1$, a finite rational construction realizes exactly
+$4k-1$ active classes, equal complete returns $1,\ldots,k$,
+and unequal return $k+1$, with strictly positive grounds on both
+assignments of one fixed star.
+
+*Proof.* Set
+
+$$
+n=4k^2+10k-2,\qquad
+\mathcal E=\{\{u,v\}:1\le u<v\le n,\
+                    u+v=n+1+h,\ |h|\le2k-1\}.
+\tag{75.11}
+$$
+
+There are $4k-1$ possible sums. For each $h$ their number of
+unordered distinct pairs is $\lfloor(n-|h|)/2\rfloor$.
+For a half-integer or integer $x$, $\lfloor x\rfloor\ge x-1/2$.
+It follows that
+
+$$
+\begin{aligned}
+|\mathcal E|
+&=\sum_{h=-(2k-1)}^{2k-1}
+                 \left\lfloor\frac{n-|h|}{2}\right\rfloor\\
+&\ge \frac{(4k-1)(n-1)}2-k(2k-1)\\
+&=(2k-1)n+(4k-1)+\frac12
+ >(2k-1)n+(4k-1).
+\end{aligned}
+\tag{75.12}
+$$
+
+Use a variable $c_{uv}$ for every pair in $\mathcal E$.
+Impose all $(2k-1)n$ equations (75.5), counting even the
+redundant ones, and one zero-total-mass equation per possible class:
+
+$$
+\sum_{\{u,v\}\in\mathcal E:\ u+v=b}c_{uv}=0.
+\tag{75.13}
+$$
+
+This homogeneous rational system has fewer rows than columns by
+(75.12), so has a nonzero rational null vector. Discard its zero
+edges and isolated roots. Lemma 75.2 gives $k$ equal returns.
+The signed rational function is nonzero: its distinct linear
+denominators $X+(u+v)Y+uv$ are independent by the line-restriction
+argument in §73.2. Equivalently its nonempty signed weighted
+measure has not canceled. Thus it is a nonalias candidate.
+Lemma 75.3 forces at least $4k-1$ active sums, and there were only
+that many possible sums: every class is active. An additional equal
+return would require at least $4(k+1)-1=4k+3$ active classes.
+Therefore its first difference is exactly $k+1$; both $F_k$ and
+the physical $H_k$ are nonzero.
+
+For physical realization fix a class $b$. Its positive coefficients
+and absolute negative coefficients have a common total $M_b>0$
+by (75.13). Couple each positive atom $e$ to each negative atom $f$
+with positive weight
+
+$$
+w_{ef}=\frac{c_e(-c_f)}{M_b}.
+\tag{75.14}
+$$
+
+Its row sums are $c_e$ and its column sums are $-c_f$.
+Use one labelled leaf for each such coupling, with the same
+parameters in the two assignments:
+
+$$
+m=\frac{w_{ef}}{b^2},\qquad
+a=\frac{w_{ef}}b,\qquad
+c=\rho=a,\qquad
+\text{physical length}=\ell.
+\tag{75.15}
+$$
+
+Then $\sqrt{c\rho}=a$, $a/m=b$, $a^2/m=w_{ef}$ and the
+thermal length is $\ell$. The two grounds on that leaf are
+$g^+=m u_e v_e$ and $g^-=m u_f v_f$. They are strictly positive,
+since the original roots lie in $\{1,\ldots,n\}$.
+Take independently $m_o=g_o=1$ at the centre.
+All physical parameters except leaf grounds are fixed, and the
+signed leaf measure is exactly the constructed vector. Hence the
+physical return conclusions follow from §73.
+
+For any larger specified total class count $B$, append one leaf
+at each required new positive $b$, avoiding the existing finite
+class set. Give it any positive weight, use (75.15), and give it
+the same positive rate on both assignments. These neutral leaves
+contribute no signed atom; the changed common centre denominator
+is still a unit in the exact filtration. Thus they preserve the
+first unequal return while bringing the total class count to $B$.
+$\square$
+

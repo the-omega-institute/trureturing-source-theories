@@ -1,0 +1,64 @@
+**Corollary 75.5 (Finite returns can miss the grounded-flux index,
+repo-derived).** For every $k\ge1$ a fixed star with exactly
+$4k-1$ relaxation classes satisfies the full-curve index criterion
+of Corollary 73.2 on its whole nonnegative orthant, yet has two
+assignments with equal first $k$ returns and different numbers $G$
+of positive vertex grounds. Their actual grounded flux kernel
+dimensions $G-1$ and paired heat supertraces $1-G$ differ.
+Their first unequal return is $k+1$.
+
+*Proof.* Start with the rational vector of Theorem 75.4 and let
+$u_-$ be its smallest active root. By Lemma 75.3 it has exactly
+$2k$ neighbors and the nonzero zeroth moment $S_0$ in (75.9).
+Translate every active root by $-u_-$. This preserves all
+differences, all equations (75.5), and all class mass equations;
+each class sum becomes $b-2u_-$, still strictly positive because
+every edge has distinct nonnegative translated endpoints.
+Classes stay distinct. Products are now nonnegative, and an edge
+has product zero if and only if it is incident to the translated
+minimum zero. The signed total at those zero-product atoms is
+still $S_0\ne0$. This translation is for the index construction,
+not for proving Lemma 75.2.
+
+Multiply all coefficients by a common positive denominator and
+if desired divide by their common integer gcd. Thus all signed
+coefficients are integers, and $S_0$ remains nonzero. In each
+class match the individual positive units to the negative units
+in any order. Use one leaf of weight $w=1$ per matched unit,
+with (75.15) at its translated $b$, and use the products of the
+two matched atoms as its two ground-to-mass ratios. Multiplicity
+blocks are merely a compact description of these finitely many
+unit leaves, not a replacement by heavier leaves.
+
+The star is common to both assignments; its centre again has
+$m_o=g_o=1$. Every class consists entirely of weight-one leaves.
+Consequently any two subsets of equal total weight have equal
+cardinality, so Corollary 73.2 makes the grounded-flux index
+recoverable from the full curve on the whole orthant.
+Let $U_+,U_-$ denote the counts of zero-ground leaves on the
+two assignments, and let $L$ be their common total leaf count.
+The signed zero mass equals the difference in counts:
+
+$$
+U_+-U_-=S_0\ne0,\qquad
+G_+-G_-=(1+L-U_+)-(1+L-U_-)=-S_0\ne0.
+\tag{75.16}
+$$
+
+Since the centre has positive ground, $G_\pm>0$. The physical
+ground-current complex cited in Corollary 73.2 therefore has
+kernel dimensions $G_\pm-1$ and supertraces $1-G_\pm$.
+They differ, while (75.5), (75.13), and the exact filtration give
+the same first $k$ returns and first difference $k+1$.
+
+Neutral padding can preserve this stronger example too: take
+one weight-one leaf in each new class and choose an identical
+positive ground on both assignments. It increases both $G$'s
+equally and leaves their difference nonzero; every class still
+has the full-curve equal-cardinality property. Combined with the
+$B=1,2$ observation in Theorem 75.1, this proves worst-case
+sharpness of (75.1) also for index recovery within the class of
+stars on which the index is full-curve identifiable. Arbitrary
+weights which violate that criterion can instead have all-time
+index aliases, as already described in Corollary 73.2. $\square$
+

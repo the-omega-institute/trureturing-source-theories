@@ -1,0 +1,72 @@
+### 75.7. Exact replay and attribution boundary
+
+The exact rational replay builds the rational
+moment-and-class-mass matrix in (75.11)–(75.13), with roots and
+edges in increasing order, and computes its exact nullspace using
+SymPy DomainMatrix. It chooses the first basis row, clears
+denominators, divides by the integer gcd, and fixes the first
+nonzero coefficient to be positive. Python Fraction arithmetic
+independently checks every root moment, class mass, unit-leaf
+physical normalization, and signed-atom reconstruction.
+
+For each of the positive and translated fixtures it also directly
+checks every principal-part coefficient of the actual physical
+$H_j(z)=\sum c_{uv}[-(u+v)]^j/[(z+u)(z+v)]^{j+1}$ for $j<k$,
+and exhibits a nonzero principal part of $H_k$. The normal-coordinate
+$F_j$ checks are separate. Thus the replay tests the physical
+filtration, not just the normal-coordinate equations. The
+individual rational functions decay at infinity, so checking all
+their possible principal parts is an exact identity certificate.
+For $k=1,2$, it obtained respectively $3,7$ active classes with
+$7,30$ signed atoms. The differences in positive-ground count
+$G_+-G_-$ were $4$ and $702$, respectively.
+
+Actual replays with Python 3.9.6 and SymPy 1.14.0 gave the following
+results. The matrix includes every imposed row, including dependent
+ones; nullity is computed exactly, not inferred from row count.
+
+| $k$ | $n$ | Matrix rows by columns | Nullity | Active atoms | Active roots | Active classes | Extreme degrees | $S_0$ | First unequal return |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 12 | $15\times16$ | 4 | 7 | 6 | 3 | $(2,2)$ | $-4$ | 2 |
+| 2 | 34 | $109\times111$ | 13 | 30 | 12 | 7 | $(4,4)$ | $-702$ | 3 |
+
+In both replays the smallest original active root is one, and the
+index construction translates by minus one. Direct physical
+evaluations, independently of the nonzero principal-part witnesses,
+were
+
+$$
+\begin{array}{c|cc}
+k&H_k(1)\text{ before translation}&H_k(1)\text{ after translation}\\ \hline
+1&9335/2944656&221/7260\\
+2&-179712507/870958144000&-6915537447/2494850716160 .
+\end{array}
+\tag{75.19}
+$$
+
+The translated class sums for $k=1$ are $10,11,12$, with common
+positive/negative coefficient masses $40,44,40$. For $k=2$ the
+class sums are $30,\ldots,36$, with common masses
+$5707520,17253516,34113408,45921232,34113408,17253516,5707520$.
+Unit matching gives, respectively,
+
+| $k$ | $(G_+,G_-)$ | Flux kernel dimensions | Heat supertraces |
+| --- | --- | --- | --- |
+| 1 | $(85,81)$ | $(84,80)$ | $(-84,-80)$ |
+| 2 | $(145409553,145408851)$ | $(145409552,145408850)$ | $(-145409552,-145408850)$ |
+
+All assertions passed, including the vanishing physical principal
+parts for every $j<k$ and the nonzero minimum-root zeroth moment.
+The large leaf count in the second fixture is represented by exact
+integer multiplicities; no claim of a minimal arm count is made.
+
+The mathematical inputs and their attribution are those of §§73–74:
+the exact dynamic-mass star resolvent and filtration, weighted
+full-curve fibre, grounded-flux index criterion and physical
+inverse-transform estimates, and fixed-polynomial-nuisance
+known-pair Gaussian experiment. The sharper active-class bound,
+matching rational construction, and downstream index sharpness
+proved here are repo-derived. No external novelty, Lean
+formalization, repository build, or official acceptance is claimed
+by this prose and rational replay.
+
