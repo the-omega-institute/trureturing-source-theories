@@ -3866,3 +3866,80 @@ For existence of an optimizer on each span represent a POVM by a finite positive
 The Bayesian sign-measurement update for repeated fixed pure pairs is the adaptive strategy of Acín, Bagan, Baig, Masanes and Muñoz-Tapia. Here it is applied to the actual flag-dependent ordinary-Petz experiment, with a converse based on the distinct physical overlap products. [Multiple copy 2-state discrimination with individual measurements, arXiv:quant-ph/0410097v2](https://arxiv.org/abs/quant-ph/0410097v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 1013. Sharp one-bit approximation for nearby flag overlaps
+
+Use the independent common-flag pure-state experiment of §1012. Let $X$ have the single-copy law of the squared overlap, with $0<L\le X\le U<1$. Write $m=\mathbb EX$, $v=\operatorname{Var}X$, and $R_N^*(\pi)$ for the exact unrestricted Bayes error at prior $\pi$. The approximation below uses the same actual flag law and local quantum states as the unrestricted test.
+
+**Theorem 1013.1 (Uniform relative regret with one bit).** There is a sequential local strategy with two classical states between copies whose error $R_N^{(2)}(\pi)$ satisfies, for every $N\ge1$ and $0<\pi<1$,
+$$
+1\le \frac{R_N^{(2)}(\pi)}{R_N^*(\pi)}
+\le \exp\!\left(C_{L,U}\,4\pi(1-\pi)\,v\right).
+\tag{1013.1}
+$$
+The strategy is exact if $v=0$. Endpoint priors have zero risk.
+
+*Proof.* Given the retained bit and known current prior $p$, set $z=2p-1$, $q=1-z^2$. Use the sign measurement of §1012 on the current flag. For a flag of squared overlap $X$, put $D_X=\sqrt{1-qX}$. After discarding the flag and retaining the sign, the two unnormalized signed likelihood differences are $(z\pm B)/2$ and the probabilities are $(1\pm zA)/2$, where $B=\mathbb E D_X$ and $A=\mathbb E(1/D_X)$. Thus the posterior biases are
+$$
+b_+=\frac{z+B}{1+zA},\qquad b_-=\frac{z-B}{1-zA}.
+$$
+They lie on opposite sides of zero since $D_X>|z|$ for every flag. Each is an average of the corresponding signed $D_X$ under the conditional flag law for that sign, so their magnitudes are at least $\sqrt{1-qU}$. For $z\ge0$, $b_+\le B\le-b_-$, since $AB\ge1$. The case $z\le0$ is its sign reversal. The smaller magnitude is
+$$
+D_*=\frac{|z|+B}{1+|z|A}.
+$$
+Its sign has the less confident posterior. Randomly reassign part of this sign's output to the other sign, with a reassignment probability independent of the flag. Thinning the less confident sign preserves its bias. The more confident sign's bias varies continuously from its original value to the unconditional bias $z$ as reassignment increases, and crosses the target of the opposite sign and magnitude $D_*$. Here $D_*>|z|$ ensures the target is reached while both output probabilities remain positive. If the magnitudes already agree, no reassignment is needed. The resulting bit has posterior bias exactly $\pm D_*$. The use of a fresh random choice needs only the current local outcomes.
+
+The next posterior parameter is $q'=1-D_*^2$, a deterministic function of $q$ because $|z|=\sqrt{1-q}$. Consequently both values of the incoming bit produce new posteriors of the same magnitude. Merging equal output signs across the two incoming states preserves those posteriors. Starting from $q_0=4\pi(1-\pi)$, the parameter $q_n$ is determined by the copy index alone, and storing the sign suffices to use the correct prior at the next step. The lower magnitude bound gives $q'\le Uq$.
+
+Put $d_0=\sqrt{1-U}>0$. The identity
+$$
+AB-1=\frac1B\mathbb E\frac{(D_X-B)^2}{D_X}
+\le d_0^{-2}\operatorname{Var}(D_X)
+$$
+follows by expanding the numerator. Since $B-D_* = |z|(AB-1)/(1+|z|A)$, we obtain
+$$
+qm\le q'\le qm+(1+2d_0^{-2})\operatorname{Var}(D_X)
+         \le qm+C_U q^2 v.
+\tag{1013.2}
+$$
+For the first inequality use $D_*\le B$ and $B^2=1-qm-\operatorname{Var}(D_X)$. The last inequality follows from $\sqrt{1-qX}$ being $q/(2d_0)$-Lipschitz on the overlap interval, by the independent-copy formula for variance. Iterating (1013.2) and $q_n\le q_0U^n$ gives
+$$
+1\le\frac{q_N}{q_0m^N}
+\le\exp\left(\frac{C_U q_0 v}{m(1-U)}\right).
+$$
+Write $g(s)=(1-\sqrt{1-s})/2$. The one-bit error is $g(q_N)$, while the exact error is $\mathbb E g(q_0\prod_{i=1}^N X_i)\ge g(q_0m^N)$ by convexity. The logarithmic derivative $s g'(s)/g(s)$ is bounded on $0<s\le U$ by a constant depending only on $U$. Apply this bound to the ratio of the two $g$ values and note that $m\ge L$. This proves (1013.1). For $v=0$, both stages preserve the exact update of Theorem 1012.1. $\square$
+
+**Proposition 1013.2 (A matching two-copy lower bound).** Fix an interior prior $0<\pi<1$, an overlap $0<x<1$, and weights $w,1-w$ with $0<w<1$. Take two overlap classes $X_1=x-\epsilon$, $X_2=x+\epsilon$ with these weights. At two copies the least relative regret among strategies carrying at most two classical states is $\Theta_{\pi,x,w}(\epsilon^2)$ as $\epsilon\downarrow0$. These laws occur in faithful central balanced ordinary-Petz experiments for every fixed diagonal $0<a<\min(x,1/2)$ and all small $\epsilon>0$.
+
+*Proof.* Theorem 1013.1 gives the upper order. For the lower bound, because the first system is discarded and only one bit remains, the first action on each flag induces a binary POVM with bit outcomes $s$. Let $p_{i,s}$ denote the posterior prior given the first flag $i$ and bit $s$, and let $\bar p_s$ be its conditional mean given only $s$. Allow optimal final decisions. The final flag is independent of the first outcomes and has the same law under both hypotheses. At prior $p$ the optimal remaining error is
+$$
+V(p)=\mathbb E\frac{1-\sqrt{1-4p(1-p)X}}{2}.
+$$
+Put $G(t)=\mathbb E(1-\sqrt{1-4Xt^2})/2$ on $[0,1/2]$, so that $V(p)=G(\sqrt{p(1-p)})$. The full excess risk of the first bit measurement followed by optimal final decisions decomposes into
+$$
+\begin{aligned}
+&\mathbb E_{i,s}G\!\left(\sqrt{p_{i,s}(1-p_{i,s})}\right)
+  -\mathbb E_i G\!\left(\sqrt{\pi(1-\pi)X_i}\right)\\
+&\quad +\mathbb E_s\left[V(\bar p_s)-\mathbb E_{i\mid s}V(p_{i,s})\right].
+\end{aligned}
+\tag{1013.3}
+$$
+The second term measures the cost of forgetting the first flag after the bit is set. For small $\epsilon$, all overlaps lie in a fixed compact interval $[L,U]\subset(0,1)$. On the relevant domains $G''(t)\ge2L$ and $-V''(p)\ge2L(1-U)$ by differentiating the square roots. The posterior overlap inequality (1012.3) ensures $\mathbb E_{s\mid i}\sqrt{p_{i,s}(1-p_{i,s})}\ge\sqrt{\pi(1-\pi)X_i}$. Since $G$ is increasing, the first line of (1013.3) is at least
+$$
+L\mathbb E_{i,s}\left(\sqrt{p_{i,s}(1-p_{i,s})}-\sqrt{\pi(1-\pi)X_i}\right)^2 .
+$$
+Strong concavity bounds the second line below by $L(1-U)\mathbb E_s\operatorname{Var}(p_{i,s}\mid s)$. Both bounds are nonnegative.
+
+If the lower order failed, there would be a sequence $\epsilon\downarrow0$ of binary POVMs with excess $o(\epsilon^2)$. Compress each flag pair into its two-dimensional span and use canonical pure representatives of overlap $X_i$, chosen continuously in $X_i$. Binary effects lie in the compact interval $0\le E\le I$, so pass to a convergent subsequence of the two first effects. The optimal two-copy risk with these effects is continuous in the outcome likelihoods. One may write the contribution of each bit as the homogeneous Helstrom expression with its two unnormalized probabilities, which is continuous also at a bit of probability zero. The limiting experiment with $X_1=X_2=x$ therefore attains the unrestricted bound. The two equality conditions in (1013.3) imply that both flags have their two possible posterior signs, with the common magnitude prescribed by $\pi(1-\pi)x$. Indeed these two posterior values straddle $\pi$, so each bit has positive conditional probability on each flag in the limit. The forgotten-flag equality aligns the posterior values for each bit across the two flags.
+
+For small $\epsilon$ along the subsequence, all four joint flag-bit probabilities are bounded below and the posteriors stay in an interior compact subinterval of $(0,1)$. The two quadratic bounds give, for each bit $s$,
+$$
+\sqrt{p_{i,s}(1-p_{i,s})}=\sqrt{\pi(1-\pi)X_i}+o(\epsilon)
+\quad(i=1,2),\qquad
+p_{1,s}-p_{2,s}=o(\epsilon).
+$$
+The square-root function of the posterior in this display is Lipschitz on that interior interval. Its two values thus differ by $o(\epsilon)$, contradicting the nonzero first-order difference of $\sqrt{\pi(1-\pi)(x-\epsilon)}$ and $\sqrt{\pi(1-\pi)(x+\epsilon)}$. This proves a positive lower multiple of $\epsilon^2$ for the excess. The unrestricted risk tends to $g(4\pi(1-\pi)x^2)>0$, giving the same order in relative regret.
+
+For the physical realization, the central overlap in (1007.1) decreases continuously from one to $a$ as the flag radius increases from zero to one. Choose the two radii giving $x-\epsilon,x+\epsilon$, split each class into equal opposite flags, and use weights $w,1-w$ for the classes. This fixes the actual mean at zero and keeps all conditionals faithful. The first-step binary POVM can depend on the full flag, including its sign. The two signs of a radius give the same canonical pure pair. Averaging their effective binary effects therefore keeps exactly the two likelihoods for that overlap class. Thus the lower bound applies directly to the physical experiment. $\square$
+
+## 追加锚（本行以下为增补区）
