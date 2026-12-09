@@ -1,0 +1,4 @@
+## 1038. Source-inverse independence in Bhattacharya's recoverability question
+
+The remark after Theorem 6 of Bhattacharya's paper asks whether its factor $\|A^{-1}\|$ is needed for the loss of a trace-preserving conditional expectation onto a unital matrix subalgebra. The claimed growth with $\|A^{-1}\|$ is impossible at fixed ambient dimension, even if the faithful reference and the subalgebra vary. The argument uses directly the original ordinary Petz map. [Bhattacharya, arXiv:2309.02074v4, Theorem 6 and the following Remark](https://arxiv.org/abs/2309.02074v4)
+

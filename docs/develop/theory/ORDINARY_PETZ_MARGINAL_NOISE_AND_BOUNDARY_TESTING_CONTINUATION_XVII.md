@@ -583,3 +583,37 @@ The rational evaluation uses the grid $2^{-56}$ with outward rounding. A square 
 For a slab use the two lower log endpoints at $x_0$ and $u(1-x_0)$, with the positive weights $x_0,1-x_0$, to obtain the lower input to the exponential. Let $j_i$ be the first passing index or $2048$ if there is none. Compute the ten counts by adding $2048-j_i$ in bin $\lfloor i/100\rfloor$. The cosine bounds decrease along the grid, so binary search is valid. For example, the derivative of the truncation on $[0,31415/10000]$ differs from $-\sin z$ by at most $z^{25}/25!$, by the alternating tail. At $z\in[\pi/2,31415/10000]$ one has $\sin z\ge2(\pi-z)/\pi$ by concavity, which exceeds that remainder. On the portion below $\pi/2$ starting at the first grid index the same estimate with $z$ in place of $\pi-z$ applies. Rounding upward preserves weak decrease. Alternatively, a scan across the grid gives the same counts. Counting only the cells above each passing index keeps every rectangle strict except for immaterial shared boundaries. These operations use rational arithmetic. The uniform lower bound uses the existing constructive-phase and rotation sign suppliers. The upper certificate uses the actual limiting entropy and ordinary recovery, with the strict rectangles transferred to faithful inputs.
 
 ## 追加锚（本行以下为增补区）
+## 1038. Source-inverse independence in Bhattacharya's recoverability question
+
+The remark after Theorem 6 of Bhattacharya's paper asks whether its factor $\|A^{-1}\|$ is needed for the loss of a trace-preserving conditional expectation onto a unital matrix subalgebra. The claimed growth with $\|A^{-1}\|$ is impossible at fixed ambient dimension, even if the faithful reference and the subalgebra vary. The argument uses directly the original ordinary Petz map. [Bhattacharya, arXiv:2309.02074v4, Theorem 6 and the following Remark](https://arxiv.org/abs/2309.02074v4)
+
+**Theorem 1038.1 (A frequency bound for the ordinary return).** Let $\Phi$ be a finite-dimensional CPTP map and $\rho,\sigma$ density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Put $P=\Phi\rho$, $Q=\Phi\sigma$, let $R=\mathcal R_{\sigma,\Phi}(P)$ be the ordinary Petz return, and write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Let $L$ be the cardinality of the union of the two sets of half log-ratios of positive eigenvalues of $\sigma$ and of $Q$, respectively. Then
+$$
+ \|\rho-R\|_1^2\le4L\Delta,\qquad \|\rho-R\|_1^4\le16L\Delta .
+$$
+For a trace-preserving conditional expectation on $M_n$ one has $L\le2n(n-1)+1$. In particular the ratio in Bhattacharya's remark stays bounded as the source loses rank for every fixed reference and every such subalgebra, with a bound uniform over all $n$-dimensional references.
+
+*Proof.* Use reference supports. The rotated maps in Theorem 2.1 of Junge, Renner, Sutter, Wilde and Winter give, with root fidelity and $\beta_0(t)=\pi/[2(\cosh(\pi t)+1)]$,
+$$
+ \int_{\mathbb R}\beta_0(t)\,\|\rho-R(t)\|_1^2\,dt\le 4\Delta,
+ \qquad
+ R(t)=\sigma^{-it/2}\mathcal R_{\sigma,\Phi}(Q^{it/2}P Q^{-it/2})\sigma^{it/2}.
+$$
+Indeed the integrand in the averaged theorem is $-2\log F(\rho,R(t))$. The Fuchs--van de Graaf inequality and $1-F^2\le-2\log F$ give the displayed trace integral, including the extended-value case by continuity of the scalar inequality. [Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1](https://arxiv.org/abs/1509.07127v3)
+
+Choose a Hermitian contraction $S$ attaining the trace norm of $\rho-R$ and put
+$$
+ g(t)=\operatorname{Tr}\bigl(S[\sigma^{it/2}\rho\sigma^{-it/2}
+                         -\mathcal R_{\sigma,\Phi}(Q^{it/2}P Q^{-it/2})]\bigr).
+$$
+By the spectral decompositions and linearity, $g$ is a finite exponential polynomial with frequencies in the indicated union, including any repeated frequency only once. Also $g(0)=\|\rho-R\|_1$ and $|g(t)|\le\|\rho-R(t)\|_1$ by trace duality and unitary conjugation on the support. This handles singular $\rho$ directly. The two rotated states have support in that of $\sigma$, and the supported ordinary map is trace preserving on $Q$'s support. Indeed the defining expression for the map has trace $\operatorname{Tr}[Q^{-1/2}ZQ^{-1/2}Q]=\operatorname{Tr} Z$ on that support.
+
+For completeness the evaluation norm on an exponential polynomial with $L$ frequencies is at most $\sqrt L$ in $L^2(\beta_0\,dt)$. Realize the Fourier transform $x/\sinh x$ of $\beta_0$ as
+$$
+ |\Gamma(1+ix/\pi)|^2.
+$$
+Thus the Gram matrix with entries $\int \beta_0(t)e^{i(\omega_i-\omega_j)t}\,dt$ is the Hilbert--Schmidt Gram of rank-one unit-vector projections onto the vectors $u^{i\omega_j/\pi}$ in $L^2((0,\infty),e^{-u}\,du)$. The coefficients of the exponential polynomial become coefficients of the corresponding sum of those projections. Evaluation at zero is the trace of that sum. Trace Cauchy--Schwarz on the span of the $L$ generating vectors bounds its squared modulus by $L$ times the squared Hilbert--Schmidt norm, which is the weighted integral of $|g|^2$. This is the same scalar evaluation argument used in the physical strip estimate of §93 and formalized as `PetzLogisticEvaluation.weighted_evaluation`. The proof here applies it to a trace functional on a conjugated rotated density. It gives $\|\rho-R\|_1^2\le4L\Delta$. The norm of a difference of density matrices is at most two, giving the fourth power estimate. Each set contributes zero and at most $n(n-1)$ other ratios for the conditional expectation. In that setting $Q=B_0$, $P=A_0$ and the conditional expectation is its own trace adjoint, so the map is exactly Bhattacharya's $R$. $\square$
+
+This consequence gives a bound without an input inverse for every fixed finite dimension. The constant in the displayed proof depends on the number of actual frequencies. Uniformity over arbitrary dimensions remains a separate question. [Finite-frequency evaluation in Lean](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Analytic/PetzLogisticEvaluation.lean)
+
+## 追加锚（本行以下为增补区）
