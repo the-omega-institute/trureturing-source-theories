@@ -1,0 +1,9 @@
+## 1066. The simultaneous source-population correction on the moving optimizer
+
+Keep the conventions of Theorem 1065.1. Use its exact maximizing real
+coherence $g_i=(D/A)b_i(s_i/r_i-B)$ and $v_i=0$ in the faithful states
+of Corollary 1065.2, with $c=b$ and fixed $0<k<1$. Set $\ell=1-k^2$.
+The weights $a_i>0$, signs and bounded second jets $V_i$ may all move
+with $\epsilon$. The two small physical population parameters are
+$p$ for the source and $\tau$ for the reference as in that corollary.
+

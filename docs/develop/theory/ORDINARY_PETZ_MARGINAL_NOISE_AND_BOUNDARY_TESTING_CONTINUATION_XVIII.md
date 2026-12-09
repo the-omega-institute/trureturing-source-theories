@@ -3280,3 +3280,157 @@ faithful finite realization. The coefficient-six problem with general
 joint source coherences and competing population scales remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1066. The simultaneous source-population correction on the moving optimizer
+
+Keep the conventions of Theorem 1065.1. Use its exact maximizing real
+coherence $g_i=(D/A)b_i(s_i/r_i-B)$ and $v_i=0$ in the faithful states
+of Corollary 1065.2, with $c=b$ and fixed $0<k<1$. Set $\ell=1-k^2$.
+The weights $a_i>0$, signs and bounded second jets $V_i$ may all move
+with $\epsilon$. The two small physical population parameters are
+$p$ for the source and $\tau$ for the reference as in that corollary.
+
+**Theorem 1066.1 (Signed joint correction on the aligned optimizer).**
+For any joint limit $\epsilon,p\downarrow0$ assume
+$$
+ \sqrt{\tau}(1+|\log\tau|)=o(p\epsilon^2(p+\epsilon^2)).
+$$
+
+Then the actual Petz score of the faithful finite-dimensional pair is
+$$
+ \frac{\|\rho-Y\|_1^2}{\Delta}
+  =6-\epsilon^2\left[
+     2\operatorname{Var}_a(V)+6(\theta+17/36)^2+35/216
+      \right]-4(1-k^2)p+o(p+\epsilon^2).
+$$
+
+The bounds are uniform under the fixed jet bound and $k$. In
+particular the first comparable source scale $p/\epsilon^2\to c_*>0$
+adds the strictly positive deficit coefficient $4(1-k^2)c_*$. The
+smallest second-jet coefficient at this scale is attained by the
+moving split sign groups of Theorem 1065.1.
+
+**Proof.** Take the controlled $\tau\downarrow0$ quantities first,
+as in Corollary 1065.2, writing $q=1-p$. For each flag divide its
+blocks by its actual weight. Use $u=b_i/a_i-1$ and $j=g_i/a_i$.
+The normalized source and root factors are
+$$
+ X=P+\ell p u E_{00},\qquad
+ K_0=\begin{pmatrix}
+  \sqrt{1+u}&-k\sqrt p\,j/\sqrt{1+u}\\
+ 0&\sqrt{1-k^2p j^2/(1+u)}
+ \end{pmatrix}.
+$$
+
+Here $E_{00}$ is the projection onto the first basis vector.
+The optimizer formula and the bound in Theorem 1065.1 give
+$u/\epsilon=s_i+O_K(\epsilon)$ and
+$j/\epsilon=-s_i+O_K(\epsilon)$ uniformly, while
+$\mathbb E u=\mathbb E j=0$. Let $R=X-K_0 P K_0^*$.
+
+The functions $R_{00}/p,R_{11}/p,R_{01}/\sqrt p$ are real analytic
+in $(p,u,j)$ near the origin and vanish at $(u,j)=(0,0)$.
+This follows by multiplying the displayed factors, with
+$P_{01}=k\sqrt{pq}$. Their versions divided by $\epsilon$
+therefore have uniform analytic expansions in $p$ after substituting
+$u=\epsilon U$, $j=\epsilon J$ with $U,J$ bounded. The last
+scaled entry at $p=\epsilon=0$ is $k(J-U/2)$ and has absolute
+value bounded away from zero near $U=s_i,J=-s_i$.
+Thus each block determinant is negative at small positive
+$p,\epsilon$. Its trace norm squared is
+$(R_{00}-R_{11})^2+4R_{01}^2$. The trace norm divided by
+$\sqrt p\,\epsilon$ is a smooth function there, including after extending
+to $p=0$ in the scaled coordinates. Its Taylor constants are
+uniform in the weights and signs.
+
+To compute the coefficient of $p$ in the scaled squared contrast,
+it suffices by this uniform smoothness to use the linear terms in
+$(u,j)=(\epsilon s_i,-\epsilon s_i)$. In this direction one gets
+$$
+ R_{00}=-k^2p(1+2\sqrt q)u,\quad R_{11}=0,\quad
+ R_{01}=-k\sqrt p(\sqrt q/2+q)u
+$$
+
+to first order. The common squared norm divided by $p\epsilon^2$
+at $\epsilon=0$ is
+$k^2(1+2\sqrt q)^2(q+k^2p)=9k^2-k^2(6+9\ell)p+O(p^2)$.
+After summing the actual weighted norms and squaring, this gives
+$$
+ \frac{e_0^2}{p\epsilon^2}
+  =\frac{k^2 N^2}{\epsilon^2}-k^2(6+9\ell)p
+          +O(p\epsilon+p^2).
+$$
+
+The constant term at $p=0$ uses the full original optimizer
+$N$ in Theorem 1065.1.
+
+The limiting entropy loss, with the logarithm of $\tau$ canceled
+by the actual retained marginal, is
+$$
+ \Delta_0=\mathbb E\!\left[
+   \operatorname{Tr}X\log X-\operatorname{Tr}P\log P
+   -p(1+\ell u)\log(1+u)
+   -q\log(1-k^2p j^2/(1+u))\right].
+$$
+
+Write $\lambda_p(u)$ for the small eigenvalue of $X$. The trace
+and determinant are $1+\ell p u$ and $\ell p(1-p)(1+u)$.
+They give the uniform analytic expansion
+$$
+ \lambda_p(u)=\ell p(1+u)-k^2\ell p^2(1+u)+p^3 G(p,u)
+$$
+
+near $(p,u)=(0,0)$. With the large eigenvalue and
+$\lambda_p(u)/p$ positive and analytic, the only nonanalytic term
+in the entropy is $\lambda_p(u)\log p$. After subtracting the
+retained entropy and averaging it contributes only
+$O(p^3\epsilon^2|\log p|)$, since the first two coefficients
+are affine in $u$ and $\mathbb E u=0$. The analytic part can be
+Taylor expanded in $p$ uniformly after dividing by $p\epsilon^2$.
+Indeed its constant term in $p$ vanishes and its terms at
+$(u,j)=(0,0)$ cancel exactly. The terms linear in $u,j$
+vanish upon averaging. Uniform bounded second derivatives in these
+variables bound each averaged remainder by a constant times
+$\epsilon^2$. The constant term at $p=0$ is
+$k^2 L/\epsilon^2$ by evaluating the limiting entropy expression.
+
+For the next coefficient use the quadratic variation in direction
+$j=-u$. Put $J_p=\operatorname{Tr}E_{00}\,\mathrm D\log_P[E_{00}]$.
+At $\epsilon=0$ the expression for $\Delta_0/(p\epsilon^2)$ becomes
+$$
+ k^2-\tfrac12+q k^2+\ell^2 p J_p/2 .
+$$
+
+The small eigenvalue of $P$ is $\ell p-\ell k^2p^2+O(p^3)$ and
+the squared overlap of its eigenvector with the first coordinate is
+$1-k^2p+O(p^2)$. In the eigenbasis the diagonal terms of $J_p$ use
+the reciprocal eigenvalues, while its off-diagonal terms use the
+logarithmic divided difference. Thus
+$J_p=1/(\ell p)-k^2/\ell+O(p(1+|\log p|))$. Consequently
+$$
+ \frac{\Delta_0}{p\epsilon^2}
+ =\frac{k^2 L}{\epsilon^2}-k^2(1+\ell/2)p
+        +O(p\epsilon+p^2(1+|\log p|)).
+$$
+
+Here the $O(p\epsilon)$ bound uses the bounded normalized jets
+and the analytic second derivatives just described. In particular
+$\Delta_0$ is positive and comparable to $p\epsilon^2$.
+Since $N^2/\epsilon^2=9+O(\epsilon)$ and $L/\epsilon^2=3/2+O(\epsilon)$,
+the quotient of the two expansions is
+$$
+ \frac{e_0^2}{\Delta_0}
+ =C(a,b)-4\ell p+O(p\epsilon+p^2(1+|\log p|)).
+$$
+
+The true finite-$\tau$ entropy differs by
+$O(\sqrt\tau(1+|\log\tau|))$ and the contrast by $O(\sqrt\tau)$
+with the same weight-uniform bounds as in Corollary 1065.2.
+The stated scale assumption changes the quotient by $o(p+\epsilon^2)$.
+Inserting the sharp expansion of $C(a,b)$ proves the result. $\square$
+
+The two scale terms refine the separated-scale transfer for the
+specified optimizer. General nonaligned source coherences and the
+competing reference population remain open.
+
+## 追加锚（本行以下为增补区）
