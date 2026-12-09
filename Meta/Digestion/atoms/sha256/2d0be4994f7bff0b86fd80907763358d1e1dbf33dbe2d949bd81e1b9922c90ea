@@ -1,0 +1,18 @@
+**Corollary 1048.2 (Tensor comparison by one exact sufficient experiment).**
+For the family in Corollary 1048.1, set $b_N=N\sum_i\Delta_i$.
+If the output family and its quantitative constants are fixed
+and $b_N$ has finite limit superior $b$ along a sequence of
+experiments, the limiting worst reverse half-trace deficiency
+on $N$ copies is at most $\sqrt{1-e^{-Cb}}$. The forward comparison
+is exact via the physical partial trace.
+
+*Proof.* The ordinary recovery channel formed from $\sigma_*$ and
+$Q$ simultaneously returns all the center states from their actual
+retained marginals. It returns $\sigma_*$ from $Q$. For any true
+state and its center, twice the root-fidelity loss is at most the
+squared Hilbert–Schmidt distance of the positive square roots.
+The bound of Corollary 1048.1 therefore applies uniformly to every
+label, including the reference. Tensorization of root fidelity and
+the Fuchs–van de Graaf inequality give the asserted half-trace
+error for this one common decoder. $\square$
+

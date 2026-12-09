@@ -1,0 +1,12 @@
+## 1047. A positive sufficient-pair projection at arbitrary fixed faithful outputs
+
+Fix faithful density matrices $P,Q$ on a finite retained space $R$ of
+dimension $d$. They may commute, coincide, or generate a reducible
+algebra. The result below is global in the physical input pair. In
+particular, it requires neither a small displacement nor an input
+spectral floor. Logarithms are natural, $\|\cdot\|_1$ is the full trace
+norm, $\|\cdot\|_2$ is the Hilbert–Schmidt norm, and
+$\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1$ is root fidelity.
+This section appends to Theory revision
+`b4af1eba906373a6141c6fbb729091044919488b`.
+

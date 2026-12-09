@@ -2174,3 +2174,761 @@ The finite ordinary-return estimates in §1045 use the stronger
 structure of the diagonal-marginal chart there.
 
 ## 追加锚（本行以下为增补区）
+
+## 1047. A positive sufficient-pair projection at arbitrary fixed faithful outputs
+
+Fix faithful density matrices $P,Q$ on a finite retained space $R$ of
+dimension $d$. They may commute, coincide, or generate a reducible
+algebra. The result below is global in the physical input pair. In
+particular, it requires neither a small displacement nor an input
+spectral floor. Logarithms are natural, $\|\cdot\|_1$ is the full trace
+norm, $\|\cdot\|_2$ is the Hilbert–Schmidt norm, and
+$\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1$ is root fidelity.
+This section appends to Theory revision
+`b4af1eba906373a6141c6fbb729091044919488b`.
+
+**Theorem 1047.1 (Global fixed-output sufficiency and ordinary return).**
+There is a finite constant $C(P,Q)$ with the following properties.
+For every finite-dimensional CPTP map $\Phi$ and density matrices
+$\rho,\sigma$ whose actual outputs are $\Phi(\rho)=P$ and
+$\Phi(\sigma)=Q$, put
+
+$$
+\begin{gathered}
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\\
+ \mathcal R_{\sigma,\Phi}(X)
+ =\sqrt\sigma\,\Phi^*(Q^{-1/2}XQ^{-1/2})\sqrt\sigma,
+ \qquad Y=\mathcal R_{\sigma,\Phi}(P).
+\end{gathered}
+\tag{1047.1}
+$$
+
+Then $\mathcal R_{\sigma,\Phi}$ is CPTP, $Y$ is a density matrix, and
+
+$$
+ \|\rho-Y\|_1^2\le4C(P,Q)^2\Delta,
+ \qquad
+ 2[1-\mathrm F(\rho,Y)]\le C(P,Q)^2\Delta.
+\tag{1047.2}
+$$
+
+For the physical partial trace $\Phi=\operatorname{Tr}_E$ there is,
+moreover, an explicit common positive projection of the pair onto
+an exactly sufficient pair $(\rho_c,\sigma_c)$ with the same actual
+retained marginals $P,Q$, such that
+
+$$
+\begin{gathered}
+ D(\rho_c\Vert\sigma_c)=D(P\Vert Q),\qquad
+ \mathcal R_{\sigma_c,\operatorname{Tr}_E}(P)=\rho_c,\\
+ \|\sqrt\rho-\sqrt{\rho_c}\|_2^2
+ +\|\sqrt\sigma-\sqrt{\sigma_c}\|_2^2
+ \le C(P,Q)^2\Delta.
+\end{gathered}
+\tag{1047.3}
+$$
+
+The construction and constant are independent of the dimension,
+rank, spectrum and displacement of the inputs. Singular inputs
+are included, using the extended relative entropy convention;
+the estimates with infinite loss are immediate. For a general
+$\Phi$, (1047.3) holds for its actual physical Stinespring dilation.
+Its sufficient pair need not be supported on the original
+Stinespring image.
+
+*Proof.* We first assume that the two joint states on $R\otimes E$
+are faithful. Retained operators below are lifted by $I_E$ when
+they act on joint matrices. On Hilbert–Schmidt space write
+$L_A(X)=AX$, $R_B(X)=XB$ and
+$\langle X,Z\rangle=\operatorname{Tr}X^*Z$.
+
+*The exact physical loss.* Define the retained matrices and the
+joint residual by
+
+$$
+ K_t=(L_Q+tR_P)^{-1}P,\qquad
+ \mathsf A_t=L_\sigma+tR_\rho,\qquad
+ E_t=\rho-\sigma K_t-tK_t\rho.
+$$
+
+The exact partial-trace specialization of Continuation II,
+[Theorem 180.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md#180-finite-resolvent-tests-for-a-physical-channel),
+is
+
+$$
+ \Delta=\int_0^\infty
+       \langle E_t,\mathsf A_t^{-1}E_t\rangle\,dt.
+\tag{1047.4}
+$$
+
+For completeness, the scalar resolvent formula for the logarithm
+gives $D(\rho\Vert\sigma)$ as the integral of
+$\langle\rho,\mathsf A_t^{-1}\rho\rangle-(1+t)^{-1}$.
+Subtract its retained version. The trial matrix $K_t\otimes I_E$
+has linear term $\langle\rho,K_t\rangle=\langle P,K_t\rangle$
+and quadratic term
+$\langle K_t,\mathsf A_tK_t\rangle
+=\langle K_t,(L_Q+tR_P)K_t\rangle=\langle K_t,P\rangle$,
+using the two actual marginals. Completing the square gives
+(1047.4), with measure $dt$ and no additional factor. The Schwarz
+defects in the general-channel theorem vanish because the
+partial-trace adjoint is a unital homomorphism. This is the same
+exact finite-loss mechanism used in §§1045–1046, rather than a
+Hessian approximation.
+
+*The fixed output algebra and the positive common center.* Put
+
+$$
+ S=Q^{-1/2}PQ^{-1/2},\qquad
+ F_t=Q^{1/2}K_tP^{-1}Q^{1/2},\qquad
+ \mathcal A=C^*(F_t,F_t^*:t\ge0).
+\tag{1047.5}
+$$
+
+This is a finite output algebra. Indeed, in spectral projections
+$Q_\ell,P_j$ with eigenvalues $q_\ell,p_j>0$,
+$K_t=\sum_{\ell,j}(t+q_\ell/p_j)^{-1}Q_\ell P_j$.
+Group coincident poles; the resulting finitely many residues,
+and their adjoints after the fixed multiplication in (1047.5),
+generate $\mathcal A$. Conversely they are recovered from finitely
+many values of these rational functions. The defining Sylvester
+equation gives
+
+$$
+\begin{gathered}
+ QK_t+tK_tP=P,\qquad F_0=I,\qquad
+ \lim_{t\to\infty}tF_t=S^{-1},\\
+ Q^{-1/2}(I-tK_t)Q^{1/2}=F_t,\qquad
+ Q^{1/2}K_tQ^{-1/2}=F_tS.
+\end{gathered}
+\tag{1047.6}
+$$
+
+Consequently $S,S^{1/2}$ belong to $\mathcal A$ by finite-dimensional
+functional calculus. Choose a unitary Wedderburn decomposition
+
+$$
+ R=\bigoplus_a(\mathcal L_a\otimes\mathcal M_a),\qquad
+ \mathcal A=\bigoplus_a
+       (\mathcal B(\mathcal L_a)\otimes I_{\mathcal M_a}),\qquad
+ \mathcal A'=\bigoplus_a
+       (I_{\mathcal L_a}\otimes\mathcal B(\mathcal M_a)).
+\tag{1047.7}
+$$
+
+Let $m_a=\dim\mathcal L_a$. The trace-preserving conditional
+expectation $\mathcal E$ onto
+$\mathcal A'\otimes\mathcal B(E)$ first pinches the summands and
+then replaces each $\mathcal L_a$ factor by its normalized trace:
+
+$$
+ \mathcal E(B)=\bigoplus_a
+    \frac{I_{\mathcal L_a}}{m_a}\otimes
+       \operatorname{Tr}_{\mathcal L_a}(\Pi_aB\Pi_a).
+\tag{1047.8}
+$$
+
+Normalize the physical pair and define
+
+$$
+\begin{gathered}
+ U_\rho=S^{-1/2}Q^{-1/2}\rho Q^{-1/2}S^{-1/2},\qquad
+ Z_\sigma=Q^{-1/2}\sigma Q^{-1/2},\\
+ G=\mathcal E\bigl((U_\rho+Z_\sigma)/2\bigr)
+      =\bigoplus_a I_{\mathcal L_a}\otimes G_a,\\
+ \rho_c=Q^{1/2}S^{1/2}GS^{1/2}Q^{1/2},\qquad
+ \sigma_c=Q^{1/2}GQ^{1/2},\\
+ U=U_\rho-G,\qquad Z=Z_\sigma-G.
+\end{gathered}
+\tag{1047.9}
+$$
+
+Both normalized retained marginals are $I_R$, so
+$\operatorname{Tr}_EG=I_R$. The centers are faithful density
+matrices with retained marginals $P,Q$. Also $U,Z$ are Hermitian
+and $\mathcal E(U+Z)=0$. The map taking the pair to these centers
+is positive and linear on pairs of positive matrices; applying it
+again leaves the centers unchanged. Thus it is an actual positive
+projection, not a choice of a possibly nonpositive tangent center.
+
+For the positive self-adjoint Hilbert–Schmidt map
+$\mathsf T_0=L_{Q^{1/2}}R_{Q^{1/2}}$, (1047.6) gives the exact
+normalized residual
+
+$$
+ \mathsf T_0^{-1}E_t
+ =F_tS^{1/2}US^{1/2}-ZF_tS.
+\tag{1047.10}
+$$
+
+The $G$ terms cancel because $G$ commutes with $\mathcal A$.
+In particular the centers have identically zero residual and
+zero true loss by (1047.4). Their ordinary recovery identity can
+also be read off without an equality-classification assumption.
+Zero residual says
+$(L_{\sigma_c}+tR_{\rho_c})^{-1}\rho_c=K_t\otimes I_E$.
+Integrating against $t^{-1/2}dt/\pi$ gives
+
+$$
+ \sigma_c^{-1/2}\sqrt{\rho_c}
+       =(Q^{-1/2}\sqrt P)\otimes I_E.
+\tag{1047.11}
+$$
+
+To check this integral, in mixed reference/source eigenbases its
+scalar entry is
+$\pi^{-1}\int_0^\infty t^{-1/2}r/(x+tr)\,dt=\sqrt{r/x}$.
+Taking the left Gram after multiplying (1047.11) by
+$\sqrt{\sigma_c}$ proves (1047.3)'s recovery identity. Thus the
+global equality assertion here follows from the exact physical
+loss, not from a statement about a local Hessian kernel.
+
+*Paired fixed-size coercivity.* Diagonalize each $G_a$ on
+$\mathcal M_a\otimes E$, writing its eigenvalues as $g_{a,i}>0$.
+For a position $i$ in summand $a$ and $j$ in summand $b$, the
+coefficients $U_{ij},Z_{ij}$ map $\mathcal L_b$ to $\mathcal L_a$.
+They satisfy the adjoint relations at the reversed position.
+For $a=b$, (1047.9) also says
+$\operatorname{Tr}_{\mathcal L_a}(U_{ij}+Z_{ij})=0$.
+Write $F_{t,a},S_a$ for the irreducible retained matrices in
+(1047.7), and set
+
+$$
+ \mathcal L_{ab,t}(X,W)
+ =F_{t,a}S_a^{1/2}XS_b^{1/2}-WF_{t,b}S_b.
+\tag{1047.12}
+$$
+
+On all complex pairs $(X,W)$ of this size, with
+$\operatorname{Tr}(X+W)=0$ when $a=b$, define the paired Gram form
+
+$$
+ \mathfrak q_{ab}(X,W)=\int_1^2
+ \left[\|\mathcal L_{ab,t}(X,W)\|_2^2
+       +\|\mathcal L_{ba,t}(X^*,W^*)\|_2^2\right]dt.
+\tag{1047.13}
+$$
+
+Its kernel is zero. To see this, vanishing of both rational
+functions on $[1,2]$ extends to $t=0$. The two equations there are
+
+$$
+ S_a^{1/2}XS_b^{1/2}=WS_b,\qquad
+ S_b^{1/2}X^*S_a^{1/2}=W^*S_a.
+$$
+
+Substitute the first into the forward residual to get
+$F_{t,a}W=WF_{t,b}$. Substitute the separately obtained second
+equation into the reverse residual to get
+$F_{t,b}W^*=W^*F_{t,a}$, and then take adjoints.
+Hence $W$ intertwines both the generators and their adjoints.
+The inequivalent irreducible summands in (1047.7) give $W=0$ if
+$a\ne b$, and $W=zI_{\mathcal L_a}$ if $a=b$. In the latter case
+the first equation gives $X=zI_{\mathcal L_a}$, and the trace
+constraint gives $2m_az=0$. This proves the assertion, including
+the Hermitian diagonal positions. Using only the forward equation
+would not justify the adjoint intertwining.
+
+Compactness of the finite-dimensional unit spheres, followed by
+the minimum over the finitely many summand-pair types, therefore
+gives $\gamma=\gamma(P,Q)>0$ such that
+
+$$
+ \mathfrak q_{ab}(X,W)
+       \ge2\gamma(\|X\|_2^2+\|W\|_2^2).
+\tag{1047.14}
+$$
+
+This is a finite retained Gram constant on the fixed interval
+$[1,2]$. It contains no environmental eigenvalue or dimension.
+
+*Global resolvent order after a nonunitary congruence.* If $B\ge0$
+is any joint operator, then
+
+$$
+ B\le C_d\mathcal E(B),\qquad
+ C_d=k\max_a m_a^2\le d^3,
+\tag{1047.15}
+$$
+
+where $k$ is the number of summands. Indeed, pinching into the
+$k$ summands costs at most $k$. Within a summand, pinching in an
+$\mathcal L_a$ basis costs $m_a$, and each diagonal block is
+bounded above by its partial trace over $\mathcal L_a$. This costs
+another $m_a$ compared with (1047.8). This elementary positive
+bound is uniform over $E$. Positivity in (1047.9) consequently gives
+$U_\rho,Z_\sigma\le2C_dG$.
+
+The transformed positive Hilbert–Schmidt operator is exactly
+
+$$
+ \mathsf B_t:=\mathsf T_0^{-1}\mathsf A_t\mathsf T_0^{-1}
+ =L_{Z_\sigma}R_{Q^{-1}}
+   +tL_{Q^{-1}}R_{S^{1/2}U_\rho S^{1/2}}.
+\tag{1047.16}
+$$
+
+This is a congruence, not a unitary similarity. In particular,
+the inverse quadratic is transformed by the same normalized
+residual:
+
+$$
+ \langle E_t,\mathsf A_t^{-1}E_t\rangle
+ =\langle\mathsf T_0^{-1}E_t,
+              \mathsf B_t^{-1}\mathsf T_0^{-1}E_t\rangle.
+\tag{1047.17}
+$$
+
+Put $q_- =\lambda_{\min}(Q)$, $q_+=\lambda_{\max}(Q)$,
+$s_-=\lambda_{\min}(S)$ and $s_+=\|S\|$. Positive left and right
+multipliers commute. Since $GS=SG$, on $1\le t\le2$ we have
+
+$$
+ \mathsf B_t\le B_0(L_G+R_G),\qquad
+ B_0=\frac{2C_d}{q_-}\max\{1,2s_+\}.
+\tag{1047.18}
+$$
+
+Apply inverse order in (1047.17) and restrict (1047.4) to $[1,2]$.
+The inverse of $L_G+R_G$ divides the $(i,j)$ coefficient by
+$g_{a,i}+g_{b,j}$. Pair each orientation with its adjoint and use
+(1047.14). The weights are identical under reversal, so the factor
+two in that equation cancels the double counting. It follows that
+
+$$
+ \Delta\ge\frac{\gamma}{B_0}\mathfrak E,\qquad
+ \mathfrak E=\sum_{a,b}\sum_{i\in a,j\in b}
+       \frac{\|U_{ij}\|_2^2+\|Z_{ij}\|_2^2}
+            {g_{a,i}+g_{b,j}}.
+\tag{1047.19}
+$$
+
+This is global coercivity in the weighted transverse directions.
+No comparison of the actual inputs from below by their centers
+has been used.
+
+*Integrated root paths in the physical coordinates.* For a
+faithful $A$ and Hermitian increment $H$, write
+$h_A(H)^2=\langle H,(L_A+R_A)^{-1}H\rangle$. Applying the same
+congruence as (1047.16) to the two center Sylvester operators gives
+
+$$
+\begin{aligned}
+ \mathsf T_0^{-1}(L_{\rho_c}+R_{\rho_c})\mathsf T_0^{-1}
+ &=L_{SG}R_{Q^{-1}}+L_{Q^{-1}}R_{SG}
+       \ge\frac{s_-}{q_+}(L_G+R_G),\\
+ \mathsf T_0^{-1}(L_{\sigma_c}+R_{\sigma_c})\mathsf T_0^{-1}
+ &=L_GR_{Q^{-1}}+L_{Q^{-1}}R_G
+       \ge\frac1{q_+}(L_G+R_G).
+\end{aligned}
+\tag{1047.20}
+$$
+
+The normalized increments are $S^{1/2}US^{1/2}$ and $Z$.
+Multiplication by $S^{1/2}$ acts only on the $\mathcal L_a$ factors
+and preserves the $G$ eigenspaces. Its two-sided Hilbert–Schmidt
+cost is at most $s_+^2$. Thus, with
+$a_0=q_+\max\{s_+^2/s_-,1\}$,
+
+$$
+ h_{\rho_c}(\rho-\rho_c)^2
+ +h_{\sigma_c}(\sigma-\sigma_c)^2
+       \le a_0\mathfrak E
+       \le\frac{a_0B_0}{\gamma}\Delta.
+\tag{1047.21}
+$$
+
+For any $A>0$, $T\ge0$, take $A_u=(1-u)A+uT$. The derivative
+$K_u=\mathrm D\sqrt{A_u}[T-A]$ solves
+$\sqrt{A_u}K_u+K_u\sqrt{A_u}=T-A$. In its eigenbasis,
+$(\sqrt x+\sqrt y)^2\ge x+y$ gives
+
+$$
+ \|K_u\|_2^2
+ \le h_{A_u}(T-A)^2
+ \le(1-u)^{-1}h_A(T-A)^2,\qquad 0\le u<1.
+$$
+
+Integrating the norm, and using continuity at a possibly singular
+endpoint, gives the weighted root-path bound
+
+$$
+ \|\sqrt T-\sqrt A\|_2\le2h_A(T-A).
+\tag{1047.22}
+$$
+
+The factor two is $\int_0^1(1-u)^{-1/2}du$. Apply this to both
+physical centers in (1047.21). With
+$A_0^2=4a_0B_0/\gamma$, their squared root errors have sum at most
+$A_0^2\Delta$. This proves the simultaneous assertion with a
+constant depending only on $P,Q$, without a smallness restriction.
+
+*The actual trace error and root fidelity.* Let
+
+$$
+ M=(Q^{-1/2}\sqrt P)\otimes I_E,\qquad
+ A=\sqrt\rho,\qquad B=\sqrt\sigma\,M.
+$$
+
+Equation (1047.11) says $\sqrt{\sigma_c}M=\sqrt{\rho_c}$.
+Equivalently one can match these two center amplitudes by a
+unitary right gauge using their common left Gram; such a gauge
+does not change $BB^*$. The physical amplitudes satisfy
+
+$$
+\begin{gathered}
+ AA^*=\rho,\qquad
+ BB^*=\sqrt\sigma(S\otimes I_E)\sqrt\sigma=Y,\\
+ \|A\|_2^2=\|B\|_2^2=1,\\
+ \|A-B\|_2
+ \le\|\sqrt\rho-\sqrt{\rho_c}\|_2
+       +\|M\|\,\|\sqrt\sigma-\sqrt{\sigma_c}\|_2
+ \le C(P,Q)\sqrt\Delta,
+\end{gathered}
+\tag{1047.23}
+$$
+
+where one possible choice is
+$C(P,Q)^2=(1+\|Q^{-1/2}\sqrt P\|^2)A_0^2$.
+Here $\|B\|_2^2=\operatorname{Tr}\sigma(S\otimes I_E)
+=\operatorname{Tr}QS=1$. Taking left Grams and using the Schatten
+product inequality gives
+$\|\rho-Y\|_1\le2\|A-B\|_2$. The amplitude variational formula
+gives $2(1-\mathrm F(\rho,Y))\le\|A-B\|_2^2$. This proves exactly
+(1047.2) for the actual returned density, and the larger constant
+also covers (1047.3).
+
+*Singular states with no loss penalty.* Fix any faithful density
+$\tau$ on the same finite environment and regularize the pair
+jointly by
+
+$$
+ \rho_\epsilon=(1-\epsilon)\rho+\epsilon P\otimes\tau,
+ \qquad
+ \sigma_\epsilon=(1-\epsilon)\sigma+\epsilon Q\otimes\tau.
+\tag{1047.24}
+$$
+
+The actual outputs remain exactly $P,Q$, and both joint states
+are faithful. The product pair has zero true loss. Joint convexity
+of relative entropy therefore gives
+$0\le\Delta_\epsilon\le(1-\epsilon)\Delta$ whenever
+$\Delta<\infty$. The construction of $G$ and both centers is
+linear; in particular
+$G_\epsilon=(1-\epsilon)G+\epsilon I_R\otimes\tau$.
+The centers converge to the positive centers in (1047.9).
+Their zero-loss and recovery identities persist: for example joint
+lower semicontinuity of relative entropy gives a limiting center
+loss at most zero, and data processing gives at least zero.
+The square root, the ordinary returned matrix with fixed $Q$,
+the trace norm and root fidelity are all continuous in finite
+dimension. Pass (1047.2)–(1047.3) to the limit. The same center
+identities hold even for an infinite-loss original pair, since
+they held for every regularized pair. Thus no original input
+faithfulness or support floor is needed.
+
+*Exact physical Stinespring transfer.* For a general CPTP map take
+an actual isometry $V$ with
+$\Phi(X)=\operatorname{Tr}_E(VXV^*)$. The lifted pair has the same
+actual outputs $P,Q$ and the same loss, by isometric invariance of
+relative entropy. It can be singular in the ambient space, so the
+preceding regularization step applies there. Since
+$\sqrt{V\sigma V^*}=V\sqrt\sigma V^*$,
+
+$$
+\begin{aligned}
+ \widetilde Y
+ &=\sqrt{V\sigma V^*}(S\otimes I_E)\sqrt{V\sigma V^*}\\
+ &=V\sqrt\sigma\,\Phi^*(S)\sqrt\sigma V^*=VYV^*.
+\end{aligned}
+\tag{1047.25}
+$$
+
+Trace error and root fidelity are isometrically invariant, proving
+(1047.2) on the original input. Complete positivity of
+$\mathcal R_{\sigma,\Phi}$ follows from (1047.1), and
+$\operatorname{Tr}\mathcal R_{\sigma,\Phi}(X)
+=\operatorname{Tr}(Q Q^{-1/2}XQ^{-1/2})=\operatorname{Tr}X$.
+This also verifies the asserted channel and normalization facts.
+The simultaneous sufficient-pair conclusion is on the ambient
+physical partial trace: compression of its centers to the original
+image is not asserted to preserve sufficiency. $\square$
+
+**Corollary 1047.2 (One ordinary decoder for repeated experiments).**
+At stage $n$ let $\Phi_n$ be a finite CPTP map, let all labels
+$i\in I_n$ share the same actual reference $\sigma_n$, and put
+$P_{n,i}=\Phi_n(\rho_{n,i})>0$, $Q_n=\Phi_n(\sigma_n)>0$.
+The finite label sets, input and output dimensions, and all states
+may vary. Assume that constants from Theorem 1047.1 can be chosen
+with the uniform output bound
+
+$$
+ \sup_n\max_{i\in I_n}C(P_{n,i},Q_n)\le C_*<\infty.
+\tag{1047.26}
+$$
+
+Set $d_n=\max_i\Delta_{n,i}<\infty$, and let
+$Y_{n,i}=\mathcal R_{\sigma_n,\Phi_n}(P_{n,i})$. For every positive
+integer $N$, the single decoder
+$\mathcal R_{\sigma_n,\Phi_n}^{\otimes N}$ obeys
+
+$$
+\begin{gathered}
+ \mathrm F(\rho_{n,i},Y_{n,i})
+      \ge(1-C_*^2\Delta_{n,i}/2)_+,\\
+ \max_i\|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ \le2\sqrt{1-(1-C_*^2d_n/2)_+^{\,2N}}.
+\end{gathered}
+\tag{1047.27}
+$$
+
+If $N_n\to\infty$ and $\limsup_n N_nd_n\le b<\infty$, then
+
+$$
+ \limsup_n\max_i
+       \|\rho_{n,i}^{\otimes N_n}-Y_{n,i}^{\otimes N_n}\|_1
+       \le2\sqrt{1-e^{-C_*^2b}}.
+\tag{1047.28}
+$$
+
+Dividing by two gives the half-trace comparison bound. There is
+no label-cardinality factor. The forward experiment channel is
+$\Phi_n^{\otimes N}$ and has exactly zero comparison error.
+
+*Proof.* The recovery channel depends only on the common reference
+and forward map. Theorem 1047.1 gives the first inequality in
+(1047.27). Its actual return tensorizes, root fidelity is
+multiplicative, and Fuchs–van de Graaf gives the second inequality.
+In the stated limit, $d_n\to0$ and $N_nd_n^2\to0$. Consequently
+$2N_n\log(1-C_*^2d_n/2)=-C_*^2N_nd_n+o(1)$, which proves
+(1047.28), including zero-loss labels. $\square$
+
+The uniform output-constant hypothesis (1047.26) is substantive.
+For a moving output pair, the Gram constant can tend to zero when
+the output algebra changes; inverse output spectral factors can
+also diverge. Compactness inside a faithful region alone is not a
+substitute for checking these constants across changing algebra
+strata. Uniformity follows, for example, when the dimensions and
+algebra types are fixed, the retained spectra stay uniformly
+positive, and the paired Gram lower bounds stay uniformly positive.
+
+The connected sharp local noncommuting analysis is reserved for
+the subsequent §1048. For fixed faithful noncommuting qubit
+outputs, its product-center chart recenters by the actual
+environmental reference marginal, uses the full Hessian $H$ with
+$\Delta=H/2+o(H)$, and optimizes the Bures quadratic form of the
+source-minus-return derivative. The sharp leading coefficient is
+the supremum of that Bures-to-Hessian quotient over one paired
+environmental link and its eigenvalue ratio. Its finite local
+loss-relative remainder and its sharpness require that separate
+analysis; neither follows just by calling $C(P,Q)$ in (1047.2)
+optimal. The present theorem supplies global control of both
+transverse root errors, including every faithful commuting or
+reducible output pair, at arbitrary physical displacement.
+
+The common-center proof is supplied by the owner argument
+`petz-owner-all-fixed-outputs.txt` in the parent research directory.
+The exact physical loss and equality-to-ordinary-return input are
+Continuation II, Theorem 180.1; §§1045–1046 supply the prior finite
+resolvent and root-defect framework. The positive conditional
+expectation, adjoint-paired coercivity, congruence and integrated
+root paths are written out here. Ordinary recovery alone also
+admits rank-only estimates through the logistic boundary argument
+already used in `D5/S3/Quantum/Recovery/PetzSupportedLinearRank.lean`.
+The additional conclusion here is simultaneous approximation by
+an explicitly constructed exactly sufficient pair on the same
+physical partial trace, with recovery as a consequence. This
+fixed-output sufficient-pair constant is not a sharp universal
+value of $C(2)$ or $C(3)$. A finite numerical replay of the
+congruence and paired Gram form is supplementary; the argument
+above is an ordinary mathematical proof, with no build or formal
+verification claimed.
+
+## 追加锚（本行以下为增补区）
+
+## 1048. Common sufficient experiments and a separable environment
+
+**Corollary 1048.1 (One sufficient family for fixed retained states).**
+Let $\sigma$ and $\rho_1,\ldots,\rho_m$ be bipartite density matrices.
+Suppose the retained states $Q,P_1,\ldots,P_m$ are fixed and faithful.
+Write $\Delta_i=D(\rho_i\Vert\sigma)-D(P_i\Vert Q)$. There is a single
+reference $\sigma_*$ and a family $\rho_{*,i}$ with the same retained
+states and $D(\rho_{*,i}\Vert\sigma_*)=D(P_i\Vert Q)$ for every $i$.
+Their squared Hilbert–Schmidt distances between the positive square
+roots satisfy
+
+$$
+\|\sqrt\sigma-\sqrt{\sigma_*}\|_2^2
++\sum_i\|\sqrt{\rho_i}-\sqrt{\rho_{*,i}}\|_2^2
+\le C(Q,P_1,\ldots,P_m)\sum_i\Delta_i .
+$$
+
+The construction and constant apply to every finite-dimensional
+environment and to every separable type-I environment with normal
+trace-class states.
+
+*Proof.* Use the output algebra of §1047 generated jointly by the
+operators $F_{i,t}$ for all labels, with $S_i=Q^{-1/2}P_iQ^{-1/2}$.
+Let $Z_0=Q^{-1/2}\sigma Q^{-1/2}$ and
+$U_{0,i}=S_i^{-1/2}Q^{-1/2}\rho_iQ^{-1/2}S_i^{-1/2}$.
+Use the trace-preserving expectation onto the commutant to form
+$G=\mathcal E((Z_0+\sum_i U_{0,i})/(m+1))$. The center formulas replace
+all $m+1$ normalized inputs by this same $G$. Each retained marginal
+is preserved, since the retained marginal of $G$ is the identity.
+The residual of every center pair vanishes because $G$ commutes
+with $F_{i,t}$ and $S_i$.
+
+For the quantitative bound, put $Z=Z_0-G$ and $U_i=U_{0,i}-G$.
+On each pair of eigenpositions of the commutant blocks of $G$, sum
+the signed-adjoint paired Gram forms of §1047 over the labels.
+At a null vector, the $t=0$ identities and their paired adjoints
+reduce the residual equations to intertwiners for every $F_{i,t}$
+and $F_{i,t}^*$. Thus $Z$ intertwines the full joint algebra on that
+pair. Across distinct irreducible summands it vanishes. Within a
+summand it is scalar on the irreducible factor, and every $U_i$
+then equals the same scalar matrix at that pair. The conditional
+expectation constraint $\mathcal E(Z+\sum_i U_i)=0$ sets it to zero.
+This yields strict positivity on the finite complement for each
+summand pair. The lower Gram constant depends only on the fixed
+output family. There are finitely many summand pairs.
+
+The order bound of §1047 now reads
+$Z_0,U_{0,i}\le(m+1)d^3G$, with $d$ the retained dimension.
+The congruence and inverse order bound the positive loss integrals
+below by the sum of the Gram energies weighted by $1/(g_j+g_k)$.
+These weights control the sum of the centered inverse Sylvester
+energies for all $m+1$ states by the same centered lower order
+comparison as in §1047. Integrating the square-root differential
+proves the claimed estimate. For singular finite states, first mix
+each state with a faithful product with the same retained state
+and one shared environment density. Joint convexity bounds each
+regularized loss by its original value times the unregularized
+mixture weight. Continuity of the center formulas gives the limit.
+
+For a separable environment choose finite-rank projections $E_n$
+increasing strongly to the identity. Preserve the part in $E_n$
+and send the trace outside it to one fixed unit vector in the
+complement at that stage. This is an environmental CPTP map with
+finite-dimensional range. Applied to each joint state, the
+compression converges in trace norm and preserves the full retained
+state. Data processing bounds its true loss by the original loss
+for each label. The center formula is a bounded linear map on the
+tuple of trace-class inputs, so the finite centers converge in trace
+norm to its value on the original tuple. Lower semicontinuity of
+relative entropy and data processing give exact equality of loss
+for every limiting center pair. Powers–Størmer continuity gives
+Hilbert–Schmidt convergence of their positive square roots and
+passes the quantitative bound to the limit. $\square$
+
+**Corollary 1048.2 (Tensor comparison by one exact sufficient experiment).**
+For the family in Corollary 1048.1, set $b_N=N\sum_i\Delta_i$.
+If the output family and its quantitative constants are fixed
+and $b_N$ has finite limit superior $b$ along a sequence of
+experiments, the limiting worst reverse half-trace deficiency
+on $N$ copies is at most $\sqrt{1-e^{-Cb}}$. The forward comparison
+is exact via the physical partial trace.
+
+*Proof.* The ordinary recovery channel formed from $\sigma_*$ and
+$Q$ simultaneously returns all the center states from their actual
+retained marginals. It returns $\sigma_*$ from $Q$. For any true
+state and its center, twice the root-fidelity loss is at most the
+squared Hilbert–Schmidt distance of the positive square roots.
+The bound of Corollary 1048.1 therefore applies uniformly to every
+label, including the reference. Tensorization of root fidelity and
+the Fuchs–van de Graaf inequality give the asserted half-trace
+error for this one common decoder. $\square$
+
+## 1049. Sharp dependence near a commuting retained pair
+
+**Proposition 1049.1 (Inverse-square growth at a transverse crossing).**
+Let $P_0=\operatorname{diag}(p_0,p_1)$ and
+$Q=\operatorname{diag}(q_0,q_1)$ be faithful qubit states with
+$P_0\ne Q$ and $q_0\ne q_1$. Set $P_\varepsilon=P_0+\varepsilon C$
+for a fixed nonzero Hermitian off-diagonal $C$. For sufficiently
+small nonzero real $\varepsilon$, consider approximation by an
+exactly sufficient pair with unchanged retained states
+$P_\varepsilon,Q$. The least uniform coefficient of the true loss
+in the sum of squared square-root Hilbert–Schmidt distances is
+$\Theta(|\varepsilon|^{-2})$. The same order holds for the sum of
+squared full trace distances.
+
+*Proof.* In the noncommuting qubit case the exact residual
+commutant is scalar on the retained qubit. Indeed, for
+$A_t=K_tP^{-1}Q$ the residues at the two extreme poles
+$-q_{\min}/p_{\max}$ and $-q_{\max}/p_{\min}$ have ranges the two
+distinct eigenspaces of $Q$. Each residue has a nonzero off-diagonal
+entry in that eigenbasis. Commutation with both residues forces
+a scalar. Thus a sufficient pair with these outputs is of the
+form $(P_\varepsilon\otimes B,Q\otimes B)$ by the exact residual
+identity, and the product construction gives the converse.
+
+For the upper estimate set $B=(\operatorname{Tr}_R\rho+
+\operatorname{Tr}_R\sigma)/2$ and use perturbations $X,W$ about
+$(P_\varepsilon\otimes B,Q\otimes B)$.
+On each environment matrix entry, $\operatorname{Tr}(X+W)=0$.
+All order and root estimates in §1047 then have constants bounded
+as $\varepsilon\to0$, apart from the least Gram eigenvalue for
+
+$$
+\mathscr E_{\varepsilon,t}(X,W)
+=(I-tK_{\varepsilon,t})X-WK_{\varepsilon,t},
+\qquad 1\le t\le2.
+$$
+
+At $\varepsilon=0$ its kernel on the indicated complex complement
+consists of $(P_0U,QU)$, with $U$ diagonal and
+$\operatorname{Tr}[(P_0+Q)U]=0$. This is one complex dimension.
+Indeed the exact $t=0$ identity gives $X=WK_{0,0}$ and converts
+the remaining identity to commutation of $Q^{-1}W$ with
+$A_{0,t}=K_{0,t}P_0^{-1}Q$. Its diagonal entries
+$q_i/(q_i+tp_i)$ are distinct at $t>0$.
+
+If the derivative of the residual on a nonzero kernel vector
+could be canceled by a first-order correction, rationality in
+$t$ would give the cancellation at every $t\ge0$. The identity
+at zero, followed by the commutator equations, would give
+$[A_{0,t},U_1]+[\partial_\varepsilon A_{0,t},U_0]=0$ for one
+constant matrix $U_1$. For $i\ne j$ direct Sylvester differentiation
+yields
+
+$$
+\begin{aligned}
+(\partial_\varepsilon A_{0,t})_{ij}
+&=-\frac{tq_j C_{ij}}{(q_i+tp_i)(q_i+tp_j)},\\
+(A_{0,t})_{ii}-(A_{0,t})_{jj}
+&=\frac{t(q_i p_j-q_j p_i)}{(q_i+tp_i)(q_j+tp_j)}.
+\end{aligned}
+$$
+
+Their quotient is a nonzero constant times
+$(q_j+tp_j)/(q_i+tp_j)$, which varies with $t$.
+Since $U_0$ is non-scalar and diagonal, this rules out cancellation.
+A finite-dimensional perturbation argument gives a smallest
+singular value bounded below by $c|\varepsilon|$ for the residual
+map into $L^2([1,2])$. Explicitly, a sequence of unit vectors with
+residual $o(|\varepsilon|)$ has an orthogonal complement to the
+zero-parameter kernel of size $O(|\varepsilon|)$. A subsequence
+converges to a unit kernel vector, and its complement divided by
+$\varepsilon$ converges after a further subsequence. Dividing the
+residual by $\varepsilon$ would give the excluded correction.
+The Gram lower bound is thus $c^2\varepsilon^2$, and the weighted
+root argument of §1047 gives the upper estimates.
+
+For the lower bound, fix two different faithful environment
+densities $B_0,B_1$ and an additional faithful density $B'$.
+Use $\sigma=\operatorname{diag}(q_iB_i)$ and
+$\rho_\varepsilon=\operatorname{diag}(p_iB_i)+\varepsilon C\otimes B'$.
+Their actual outputs are $P_\varepsilon,Q$. Both are faithful for
+small $|\varepsilon|$. Their loss is analytic and nonnegative, and
+vanishes at zero, hence is $O(\varepsilon^2)$. The trace distance
+from $\sigma$ to every sufficient reference $Q\otimes B$ is at
+least $\min(q_0,q_1)\|B_0-B_1\|_1$. The square-root Hilbert–Schmidt
+distance is at least half as large. This proves both lower bounds.
+$\square$
+
+The physical lower family specializes to the discontinuity in
+[Continuation III, Proposition 206.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md).
+The weighted residual estimate supplies the matching rate of
+deterioration of fixed-output approximate sufficiency.
+
+## 追加锚（本行以下为增补区）

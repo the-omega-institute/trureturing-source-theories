@@ -1,0 +1,90 @@
+**Corollary 1047.2 (One ordinary decoder for repeated experiments).**
+At stage $n$ let $\Phi_n$ be a finite CPTP map, let all labels
+$i\in I_n$ share the same actual reference $\sigma_n$, and put
+$P_{n,i}=\Phi_n(\rho_{n,i})>0$, $Q_n=\Phi_n(\sigma_n)>0$.
+The finite label sets, input and output dimensions, and all states
+may vary. Assume that constants from Theorem 1047.1 can be chosen
+with the uniform output bound
+
+$$
+ \sup_n\max_{i\in I_n}C(P_{n,i},Q_n)\le C_*<\infty.
+\tag{1047.26}
+$$
+
+Set $d_n=\max_i\Delta_{n,i}<\infty$, and let
+$Y_{n,i}=\mathcal R_{\sigma_n,\Phi_n}(P_{n,i})$. For every positive
+integer $N$, the single decoder
+$\mathcal R_{\sigma_n,\Phi_n}^{\otimes N}$ obeys
+
+$$
+\begin{gathered}
+ \mathrm F(\rho_{n,i},Y_{n,i})
+      \ge(1-C_*^2\Delta_{n,i}/2)_+,\\
+ \max_i\|\rho_{n,i}^{\otimes N}-Y_{n,i}^{\otimes N}\|_1
+ \le2\sqrt{1-(1-C_*^2d_n/2)_+^{\,2N}}.
+\end{gathered}
+\tag{1047.27}
+$$
+
+If $N_n\to\infty$ and $\limsup_n N_nd_n\le b<\infty$, then
+
+$$
+ \limsup_n\max_i
+       \|\rho_{n,i}^{\otimes N_n}-Y_{n,i}^{\otimes N_n}\|_1
+       \le2\sqrt{1-e^{-C_*^2b}}.
+\tag{1047.28}
+$$
+
+Dividing by two gives the half-trace comparison bound. There is
+no label-cardinality factor. The forward experiment channel is
+$\Phi_n^{\otimes N}$ and has exactly zero comparison error.
+
+*Proof.* The recovery channel depends only on the common reference
+and forward map. Theorem 1047.1 gives the first inequality in
+(1047.27). Its actual return tensorizes, root fidelity is
+multiplicative, and Fuchs–van de Graaf gives the second inequality.
+In the stated limit, $d_n\to0$ and $N_nd_n^2\to0$. Consequently
+$2N_n\log(1-C_*^2d_n/2)=-C_*^2N_nd_n+o(1)$, which proves
+(1047.28), including zero-loss labels. $\square$
+
+The uniform output-constant hypothesis (1047.26) is substantive.
+For a moving output pair, the Gram constant can tend to zero when
+the output algebra changes; inverse output spectral factors can
+also diverge. Compactness inside a faithful region alone is not a
+substitute for checking these constants across changing algebra
+strata. Uniformity follows, for example, when the dimensions and
+algebra types are fixed, the retained spectra stay uniformly
+positive, and the paired Gram lower bounds stay uniformly positive.
+
+The connected sharp local noncommuting analysis is reserved for
+the subsequent §1048. For fixed faithful noncommuting qubit
+outputs, its product-center chart recenters by the actual
+environmental reference marginal, uses the full Hessian $H$ with
+$\Delta=H/2+o(H)$, and optimizes the Bures quadratic form of the
+source-minus-return derivative. The sharp leading coefficient is
+the supremum of that Bures-to-Hessian quotient over one paired
+environmental link and its eigenvalue ratio. Its finite local
+loss-relative remainder and its sharpness require that separate
+analysis; neither follows just by calling $C(P,Q)$ in (1047.2)
+optimal. The present theorem supplies global control of both
+transverse root errors, including every faithful commuting or
+reducible output pair, at arbitrary physical displacement.
+
+The common-center proof is supplied by the owner argument
+`petz-owner-all-fixed-outputs.txt` in the parent research directory.
+The exact physical loss and equality-to-ordinary-return input are
+Continuation II, Theorem 180.1; §§1045–1046 supply the prior finite
+resolvent and root-defect framework. The positive conditional
+expectation, adjoint-paired coercivity, congruence and integrated
+root paths are written out here. Ordinary recovery alone also
+admits rank-only estimates through the logistic boundary argument
+already used in `D5/S3/Quantum/Recovery/PetzSupportedLinearRank.lean`.
+The additional conclusion here is simultaneous approximation by
+an explicitly constructed exactly sufficient pair on the same
+physical partial trace, with recovery as a consequence. This
+fixed-output sufficient-pair constant is not a sharp universal
+value of $C(2)$ or $C(3)$. A finite numerical replay of the
+congruence and paired Gram form is supplementary; the argument
+above is an ordinary mathematical proof, with no build or formal
+verification claimed.
+
