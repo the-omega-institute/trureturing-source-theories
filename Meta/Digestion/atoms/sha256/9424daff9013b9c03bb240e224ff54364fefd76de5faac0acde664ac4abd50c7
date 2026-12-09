@@ -1,0 +1,149 @@
+**Proposition 460.2 (strict failure of warm-pinch deficit monotonicity).**
+Let $P_w$ delete entries between different second bits and put
+
+$$
+\begin{gathered}
+A=\operatorname{diag}(17,20,17,20)
+\begin{pmatrix}
+40&0&0&0\\
+i&1&0&0\\
+-50+60i&-180-320i&80&0\\
+-880-90i&-110+160i&-140+100i&100
+\end{pmatrix},\qquad
+\rho_A=\frac{AA^*}{386952900},\\
+q_A=\frac{1544}{1289843},\qquad
+w_A=\frac{430321}{3869529}.
+\end{gathered}
+\tag{460.7}
+$$
+
+Then $\rho_A$ is faithful, physical and inside (460.2), but
+$\Delta(\rho_A)<\Delta(P_w\rho_A)$, with both deficits positive.
+
+*Proof.* The triangular $A$ has nonzero diagonal,
+$\det A=36992000000$, and $\operatorname{Tr}AA^*=386952900$.
+The exact enclosures are
+
+| Quantity | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| $\Delta(\rho_A)$ | 0.002701564717 | 0.002701564718 |
+| $\Delta(P_w\rho_A)$ | 0.003624585638 | 0.003624585639 |
+| $\Delta(\rho_A)-\Delta(P_w\rho_A)$ | −0.000923020922 | −0.000923020921 |
+
+For $G_c^w=E_c(\rho)-E_c(P_w\rho)$,
+$G_w^w=E_w(\rho)-E_w(P_w\rho)$ and
+$H_w=S(P_w\rho)-S(\rho)$, with $S(\rho)=-\operatorname{Tr}\rho\log\rho$,
+the unchanged diagonal Gibbs field gives the exact identity
+
+$$
+\Delta(\rho)-\Delta(P_w\rho)=G_c^w+G_w^w-\alpha H_w.
+\tag{460.8}
+$$
+
+Convexity and warm parity give both energy gains nonnegative. The
+certificate independently evaluates both sides of (460.8) below
+$-9/10000$, with each gain strictly positive. Thus the proposed
+monotonicity **$\Delta(\rho)\ge\Delta(P_w\rho)$ is false**: these gains
+alone cannot always pay the entire warm-coherence entropy. The positive
+pinched deficit supplies enough additional slack for this witness.
+$\square$
+
+**Exact replay and algorithm parameters.** The accompanying artifact bundle
+contains the unchanged standard-library programs and saved receipts under
+<code>evidence/</code>. With Python 3.9 or later, from that directory run
+
+```sh
+python3 -B exact_pinching_obstruction.py > exact-receipt.replay.json
+python3 -B exact_coupled_bound_obstruction.py > coupled-receipt.replay.json
+```
+
+The second imports the first without executing its main routine. Source
+SHA-256 values are respectively
+<code>77a147ca34ec7a792254c4a6b8381fad43a9c1f3f5b7b000f5aa65a928a64886</code>
+and
+<code>6a33b3303e2d10d23ca3654529d9eeb31ff146c9d6c1f193abbcf0883533613b</code>.
+The receipts record the exact characteristic polynomials and rational
+root intervals; their source hashes bind the arithmetic used here.
+
+1. Construct all matrices over $\mathbb Q+i\mathbb Q$. For each matrix
+   $R$ to be analyzed, compute $\operatorname{Tr}R^j$, $1\le j\le4$,
+   and use Newton identities
+   $e_0=1$, $e_k=k^{-1}\sum_{j=1}^k(-1)^{j-1}e_{k-j}\operatorname{Tr}R^j$.
+   The characteristic polynomial is
+   $p_R(x)=x^4-e_1x^3+e_2x^2-e_3x+e_4$; receipts list coefficients
+   in ascending order. Analyze $\rho_A,P_w\rho_A,P_c\rho_A$ for the
+   first program and $\rho_Y,P_c\rho_Y$ for the second.
+
+2. Form the rational Sturm sequence $p_R,p_R'$ and successive negative
+   Euclidean remainders. Clear denominators and divide by the positive
+   coefficient gcd, preserving signs; ignore zeros when counting sign
+   variations. Verify $p_R(0),p_R(1)>0$ and exactly four simple roots in
+   $(0,1)$. Bisect this interval, retaining exact Sturm counts, until
+   each nonempty interval contains one root; then perform **195 further
+   rational bisections per isolated root**. Assert no tested midpoint is
+   a root, fewer than **2000 subdivision nodes** per matrix, four sorted
+   disjoint intervals, count one in each, and width at most $2^{-195}$.
+
+3. For each actual root $\ell_i$ use the exact spectral projector
+   $\Pi_i=\prod_{j\ne i}(R-\ell_jI)/(\ell_i-\ell_j)$.
+   Interval substitution in $\sum_i\ell_i^{1/3}\Pi_i$ and, when needed,
+   $\sum_i\sqrt{\ell_i}\Pi_i$ encloses the powers of that same matrix;
+   square the cubic root for $R^{2/3}$. All denominators must exclude zero.
+   Use complex rectangular intervals on the grid $S^{-1}\mathbb Z$,
+   **$S=10^{70}$**, rounding outward after every real operation.
+   For scaled integer endpoints $[L,U]/S$, multiplication uses
+   $[\lfloor\min(L_aL_b,L_aU_b,U_aL_b,U_aU_b)/S\rfloor,
+   \lceil\max(L_aL_b,L_aU_b,U_aL_b,U_aU_b)/S\rceil]/S$;
+   inversion uses $[\lfloor S^2/U\rfloor,\lceil S^2/L\rceil]/S$.
+   Addition and negation are exact on the grid. Square-root endpoints
+   use integer square roots of $LS,US$; cube-root endpoints use integer
+   cube roots of $LS^2,US^2$, adding one to an upper endpoint unless the
+   integer power is exact. Evaluate the two directed mixed traces with
+   their separate coefficients $t^2,t$ in (460.1).
+
+4. For a positive rational $x$, scale $x=2^ky$ with $1\le y<2$,
+   put $z=(y-1)/(y+1)$, and retain exactly **90 terms**:
+
+   $$
+   L(y)=2\sum_{j=0}^{89}\frac{z^{2j+1}}{2j+1},\qquad
+   L(y)\le\log y\le L(y)+\frac{2z^{181}}{181(1-z^2)}.
+   \tag{460.9}
+   $$
+
+   Obtain $\log2$ by the same formula at $y=2$. Add $k[\log2]$,
+   reversing endpoints when $k<0$, and use monotonicity at interval
+   endpoints. This bounds $\alpha$, all entropy, Gibbs logarithm and
+   mutual-information terms with explicit analytic remainders. Evaluate
+   $D_{\rm rel}$ as
+   $\sum_i\ell_i\log\ell_i-\sum_aR_{aa}\log D_{aa}$.
+
+5. Admit every sign by rational endpoint comparison, and round displayed
+   enclosures outward to denominator $10^{12}$. The second program also
+   checks its two primary energies against exact cubic polynomial
+   evaluation at the integer $Y$, divided by $T$; these are
+   $E_c=86704665651942570000/4106453809859435492177$ and
+   $E_w=3462933600000000/17039227426802636897$.
+   Assert $B_E,B_w<-1/1000$ and
+   $18/100000<\Delta(\rho_Y)<19/100000$; the first program asserts both
+   evaluations of (460.8) below $-9/10000$ and positive original deficits.
+
+These finite checks require no floating-point sign admission, matrix
+Taylor truncation or assumed spectral floor for the unresolved target.
+The explicit witnesses alone use their proved faithfulness and simple
+spectra. Exploratory numerical searches supply no part of either proof.
+
+This section transcribes <code>../wu/independent-proof.txt</code>
+(SHA-256 <code>f477919b65f28050a5163790e78d5f075737386cca58c60252246314d1685aee</code>)
+and the two exact certificates. The saved 9 December 2026 source check
+identifies only arXiv v1; <code>Arakiv2_copy.tex</code> is an archive
+member name, not a v2 claim. Wu's full Remark 3.15 still quantifies over
+all finite signed-spin systems, signs, physical temperatures under every
+finite cap, real $p>1$ and positive invertible observables. The proved
+crossing range $p\le2\le r$ and tracial case remain attributed to Wu.
+Neither full assertion nor unrestricted cubic nonnegativity in (460.2)
+is settled here. No new complete occupation fiber, negative physical
+original deficit, independent review, Lean/kernel verification or official
+acceptance is claimed. The surviving route needs a stronger bound than
+(460.4), or control of its actual entropy/compression losses, rather than
+the false warm-pinch monotonicity.
+

@@ -2691,3 +2691,335 @@ of independent review, exhaustive external novelty, Lean/kernel
 verification, freezing or official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 460. Two exact physical obstructions to cubic coupled-window proof routes
+
+This section extends the present volume at shared Theory revision
+<code>b4af1eba906373a6141c6fbb729091044919488b</code>. It disproves two
+proposed sufficient proof routes on explicit faithful complex physical
+densities. Both densities have **strictly positive original Wu deficit**;
+neither is a counterexample to Wu, and the coupled window remains open.
+The model, proposed coefficient and original problem are Jinsong Wu's,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1).
+
+**Normalization and surviving scope.** Use ordinary trace, natural
+logarithms and cold-first order $00,01,10,11$, with indices $0,1,2,3$.
+Write $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and
+
+$$
+\begin{gathered}
+J_c=e\otimes I=E_{02}+E_{13},\qquad
+J_w=Z\otimes e=E_{01}-E_{23},\\
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\theta=\frac{71}{156},\quad
+\frac{\alpha}{\alpha_3^*(3\log2)}=1-\theta=\frac{85}{156},\\
+E_t(\rho;J)=\gamma_t\left\{
+\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right\},\\
+E_c=E_{16}(\rho;J_c),\qquad E_w=E_2(\rho;J_w),\qquad
+\Delta(\rho)=E_c+E_w-\alpha D_{\rm rel}(\rho\Vert D).
+\end{gathered}
+\tag{460.1}
+$$
+
+Here $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-
+\operatorname{Tr}\rho\log D$. The target includes every complex trace-one
+PSD density of every rank, using continuous powers and $0\log0=0$.
+For the original observable $X$, put $Y=D^{1/6}XD^{1/6}$,
+$T=\operatorname{Tr}Y^3$ and $\rho=Y^3/T$; the original homogeneous
+deficit is $T\Delta(\rho)$, as in warm-boundary (65.11)–(65.12) and
+signed-transfer III §§80–81, 142. Thus no sign or physical rate is changed.
+
+The actual empty occupations are $q=\rho_{00}+\rho_{11}$ and
+$w=\rho_{00}+\rho_{22}$, not freely chosen marginal eigenvalues.
+Warm-boundary (65.45) leaves $1/10240<q<271/4000$ and
+$1/13<w<3/20$. Continuation III, Theorem 78.3, with its inherited
+hypotheses and earlier adjoining fibers, already reduces the conservative
+outer box for a possible negative state to
+
+$$
+\frac1{10240}<q<\frac{2724999}{50000000},\qquad
+\frac1{13}<w<\frac3{20}.
+\tag{460.2}
+$$
+
+Every other applicable published exclusion must still be removed from
+this box. In particular (65.46) requires
+
+$$
+\max\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}<s<\frac{23}{1000},
+\quad s\le q,\quad
+E_w\le\frac{\alpha h(s)}\theta<\frac13,\quad
+1-\lambda_{\max}(\rho)>10^{-6},
+\tag{460.3}
+$$
+
+where $h(s)=-s\log s-(1-s)\log(1-s)$ and $s$ is the least eigenvalue
+of the physical cold marginal. In these coordinates its coherence is
+$\rho_{02}-\rho_{13}$. Continuation IV §§270–278 retains the
+common-frame compatibility constraints; its negative relaxed transition
+table is not a physical counterexample. Continuation VI §§402–406 and
+the transverse, block and coherent-prefix sectors of §§456–459 retain
+their stated domains. These inherited certificates are not replayed here.
+Equation (460.2) is only a bounding box, not an assertion that every state
+in it is unresolved. It contains $D$, with $q=1/4097$, $w=1/9$ and
+$\Delta(D)=0$; uniform strict positivity there would be false.
+
+**The sufficient bound under test.** Let $P_c$ delete entries between
+different first bits, let $g=E_w(\rho)-E_w(P_c\rho)\ge0$, and put
+$V=\sqrt\rho$, $v=\|V_{01}\|_{\rm HS}^2$ in cold blocks and $b=1-q$.
+For $p=(q-v,v,v,b-v)$ and $r=(q^2,qb,bq,b^2)$ define
+$I_q(v)=\sum_{a=1}^4p_a\log(p_a/r_a)$, with continuous boundary values.
+Set
+
+$$
+\begin{gathered}
+M_1=[q(q-v)(b-v)]^{1/3},\qquad
+M_2=[b(q-v)(b-v)]^{1/3},\\
+\gamma=\frac9{16388},\quad
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\quad
+\lambda=\frac{1056}{273},\\
+F_m(q,v)=\gamma\{c-\lambda q+256(q-M_1)+16(q-M_2)\}
++\alpha I_q(v),\\
+e_2(w)=\frac14[2w^{1/3}-(1-w)^{1/3}]^2
+[2w^{1/3}+(1-w)^{1/3}],\\
+\Delta(\rho)\ge B_E(\rho):=F_m(q,v)+\theta E_w(\rho)+(1-\theta)g
+\ge B_w(\rho):=F_m(q,v)+\theta e_2(w)+(1-\theta)g.
+\end{gathered}
+\tag{460.4}
+$$
+
+These remain valid inherited lower bounds. Indeed, with
+$H=D_{\rm rel}(\rho\Vert P_c\rho)$,
+$k_{16}(q)=D_{\rm KL}((q,b)\Vert\operatorname{diag}d_{16})$ and
+$F=E_c-\alpha[k_{16}(q)+H]$, the exact conditional entropy split
+(65.14) gives $\Delta=F+C(P_c\rho)+g$. The conditional one-qubit
+inequality (65.15) bounds $C+g$ below by
+$\theta E_w+(1-\theta)g$. Measuring the vectorization of $\sqrt\rho$
+on the system and purifying copy gives the same table $p$ and
+$H\le h(q)-I_q(v)$. Compression of positive powers and Schatten Hölder
+bound the two directed cold mixed traces by $M_1,M_2$. Substitution of
+$k_{16}(q)+h(q)=\log(4097/4096)+3q\log16$ gives $F\ge F_m$
+by (65.19). Finally $E_w\ge e_2(w)$. All quantities refer to the same
+physical state, and both full warm energies retain $J_w=Z\otimes e$.
+
+**Proposition 460.1 (strict failure of the full-warm sufficient certificate).**
+Let
+
+$$
+Y=\begin{pmatrix}
+184801&0&239400i&48000\\
+0&369602&24000i&-478800i\\
+-239400i&-24000i&2548816&0\\
+48000&478800i&0&5097632
+\end{pmatrix},\qquad
+\rho_Y=\frac{Y^3}{153353046841223732073}.
+\tag{460.5}
+$$
+
+This is a faithful, rank-four physical density in (460.2), satisfying
+all the cuts (460.3), yet $B_E(\rho_Y)<-1/1000$ and
+$B_w(\rho_Y)<-1/1000$, while
+$18/100000<\Delta(\rho_Y)<19/100000$.
+
+*Proof.* Deleting the disjoint Hermitian pairs $(03)$ and $(12)$ leaves
+warm-occupation blocks $S$ and $2ZSZ$, where
+$S=\left(\begin{smallmatrix}184801&239400i\\-239400i&2548816\end{smallmatrix}\right)$.
+Its trace and determinant are $17\cdot160801$ and $16\cdot160801^2$,
+so its eigenvalues are $160801,16\cdot160801$. The deleted pairs have
+operator norm $48000$, whence $Y\succeq112801I>0$ by Weyl's inequality.
+Exact cubing gives the denominator in (460.5) and
+
+$$
+q_Y=\frac{175182682876154401}{17039227426802636897},\qquad
+w_Y=\frac{17050355815922636897}{153353046841223732073}.
+\tag{460.6}
+$$
+
+Moreover $\operatorname{Im}(Y_{02}Y_{21}Y_{13}Y_{30})
+=-132047677440000000000\ne0$, so diagonal occupation rephasing cannot
+make $Y$ real. The exact rational enclosure procedure below gives:
+
+| Quantity at $\rho_Y$ | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| $s$ | 0.000336643783 | 0.000336643784 |
+| $v$ | 0.009632459509 | 0.009632459510 |
+| $E_w$ | 0.000203233017 | 0.000203233018 |
+| $g$ | 0.000113194808 | 0.000113194809 |
+| $F_m$ | −0.001212522916 | −0.001212522915 |
+| $B_E$ | −0.001058349180 | −0.001058349179 |
+| $B_w$ | −0.001150834128 | −0.001150834127 |
+| $\Delta$ | 0.000184190729 | 0.000184190730 |
+
+Every decimal endpoint here and below is an exact rational with denominator
+$10^{12}$. The checker verifies (460.2)–(460.3), including the actual
+cold marginal, energy and purity cuts. For the ascending joint eigenvalues
+$\ell_0<\ell_1<\ell_2<\ell_3$ it also verifies
+$\ell_0+\ell_1<\min(q,w)$, $\max(q,w)<\ell_2+\ell_3$,
+$1-\ell_3+\ell_0<q+w$ and $|q-w|<\ell_3-\ell_0$.
+These are necessary Ky Fan/rearrangement checks; construction from one
+PSD matrix already enforces all common-frame constraints. $\square$
+
+Thus the failed sufficient claim is **$B_E\ge0$ throughout the coupled
+window**, even with the full measured-entropy term, actual warm energy
+and actual signed gain. Its weaker occupation version $B_w\ge0$ also
+fails. The inequalities $\Delta\ge B_E\ge B_w$ are not refuted.
+Improving only the scalar floor $e_2(w)$ up to the actual $E_w$ cannot
+repair this certificate on (460.5).
+
+**Proposition 460.2 (strict failure of warm-pinch deficit monotonicity).**
+Let $P_w$ delete entries between different second bits and put
+
+$$
+\begin{gathered}
+A=\operatorname{diag}(17,20,17,20)
+\begin{pmatrix}
+40&0&0&0\\
+i&1&0&0\\
+-50+60i&-180-320i&80&0\\
+-880-90i&-110+160i&-140+100i&100
+\end{pmatrix},\qquad
+\rho_A=\frac{AA^*}{386952900},\\
+q_A=\frac{1544}{1289843},\qquad
+w_A=\frac{430321}{3869529}.
+\end{gathered}
+\tag{460.7}
+$$
+
+Then $\rho_A$ is faithful, physical and inside (460.2), but
+$\Delta(\rho_A)<\Delta(P_w\rho_A)$, with both deficits positive.
+
+*Proof.* The triangular $A$ has nonzero diagonal,
+$\det A=36992000000$, and $\operatorname{Tr}AA^*=386952900$.
+The exact enclosures are
+
+| Quantity | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| $\Delta(\rho_A)$ | 0.002701564717 | 0.002701564718 |
+| $\Delta(P_w\rho_A)$ | 0.003624585638 | 0.003624585639 |
+| $\Delta(\rho_A)-\Delta(P_w\rho_A)$ | −0.000923020922 | −0.000923020921 |
+
+For $G_c^w=E_c(\rho)-E_c(P_w\rho)$,
+$G_w^w=E_w(\rho)-E_w(P_w\rho)$ and
+$H_w=S(P_w\rho)-S(\rho)$, with $S(\rho)=-\operatorname{Tr}\rho\log\rho$,
+the unchanged diagonal Gibbs field gives the exact identity
+
+$$
+\Delta(\rho)-\Delta(P_w\rho)=G_c^w+G_w^w-\alpha H_w.
+\tag{460.8}
+$$
+
+Convexity and warm parity give both energy gains nonnegative. The
+certificate independently evaluates both sides of (460.8) below
+$-9/10000$, with each gain strictly positive. Thus the proposed
+monotonicity **$\Delta(\rho)\ge\Delta(P_w\rho)$ is false**: these gains
+alone cannot always pay the entire warm-coherence entropy. The positive
+pinched deficit supplies enough additional slack for this witness.
+$\square$
+
+**Exact replay and algorithm parameters.** The accompanying artifact bundle
+contains the unchanged standard-library programs and saved receipts under
+<code>evidence/</code>. With Python 3.9 or later, from that directory run
+
+```sh
+python3 -B exact_pinching_obstruction.py > exact-receipt.replay.json
+python3 -B exact_coupled_bound_obstruction.py > coupled-receipt.replay.json
+```
+
+The second imports the first without executing its main routine. Source
+SHA-256 values are respectively
+<code>77a147ca34ec7a792254c4a6b8381fad43a9c1f3f5b7b000f5aa65a928a64886</code>
+and
+<code>6a33b3303e2d10d23ca3654529d9eeb31ff146c9d6c1f193abbcf0883533613b</code>.
+The receipts record the exact characteristic polynomials and rational
+root intervals; their source hashes bind the arithmetic used here.
+
+1. Construct all matrices over $\mathbb Q+i\mathbb Q$. For each matrix
+   $R$ to be analyzed, compute $\operatorname{Tr}R^j$, $1\le j\le4$,
+   and use Newton identities
+   $e_0=1$, $e_k=k^{-1}\sum_{j=1}^k(-1)^{j-1}e_{k-j}\operatorname{Tr}R^j$.
+   The characteristic polynomial is
+   $p_R(x)=x^4-e_1x^3+e_2x^2-e_3x+e_4$; receipts list coefficients
+   in ascending order. Analyze $\rho_A,P_w\rho_A,P_c\rho_A$ for the
+   first program and $\rho_Y,P_c\rho_Y$ for the second.
+
+2. Form the rational Sturm sequence $p_R,p_R'$ and successive negative
+   Euclidean remainders. Clear denominators and divide by the positive
+   coefficient gcd, preserving signs; ignore zeros when counting sign
+   variations. Verify $p_R(0),p_R(1)>0$ and exactly four simple roots in
+   $(0,1)$. Bisect this interval, retaining exact Sturm counts, until
+   each nonempty interval contains one root; then perform **195 further
+   rational bisections per isolated root**. Assert no tested midpoint is
+   a root, fewer than **2000 subdivision nodes** per matrix, four sorted
+   disjoint intervals, count one in each, and width at most $2^{-195}$.
+
+3. For each actual root $\ell_i$ use the exact spectral projector
+   $\Pi_i=\prod_{j\ne i}(R-\ell_jI)/(\ell_i-\ell_j)$.
+   Interval substitution in $\sum_i\ell_i^{1/3}\Pi_i$ and, when needed,
+   $\sum_i\sqrt{\ell_i}\Pi_i$ encloses the powers of that same matrix;
+   square the cubic root for $R^{2/3}$. All denominators must exclude zero.
+   Use complex rectangular intervals on the grid $S^{-1}\mathbb Z$,
+   **$S=10^{70}$**, rounding outward after every real operation.
+   For scaled integer endpoints $[L,U]/S$, multiplication uses
+   $[\lfloor\min(L_aL_b,L_aU_b,U_aL_b,U_aU_b)/S\rfloor,
+   \lceil\max(L_aL_b,L_aU_b,U_aL_b,U_aU_b)/S\rceil]/S$;
+   inversion uses $[\lfloor S^2/U\rfloor,\lceil S^2/L\rceil]/S$.
+   Addition and negation are exact on the grid. Square-root endpoints
+   use integer square roots of $LS,US$; cube-root endpoints use integer
+   cube roots of $LS^2,US^2$, adding one to an upper endpoint unless the
+   integer power is exact. Evaluate the two directed mixed traces with
+   their separate coefficients $t^2,t$ in (460.1).
+
+4. For a positive rational $x$, scale $x=2^ky$ with $1\le y<2$,
+   put $z=(y-1)/(y+1)$, and retain exactly **90 terms**:
+
+   $$
+   L(y)=2\sum_{j=0}^{89}\frac{z^{2j+1}}{2j+1},\qquad
+   L(y)\le\log y\le L(y)+\frac{2z^{181}}{181(1-z^2)}.
+   \tag{460.9}
+   $$
+
+   Obtain $\log2$ by the same formula at $y=2$. Add $k[\log2]$,
+   reversing endpoints when $k<0$, and use monotonicity at interval
+   endpoints. This bounds $\alpha$, all entropy, Gibbs logarithm and
+   mutual-information terms with explicit analytic remainders. Evaluate
+   $D_{\rm rel}$ as
+   $\sum_i\ell_i\log\ell_i-\sum_aR_{aa}\log D_{aa}$.
+
+5. Admit every sign by rational endpoint comparison, and round displayed
+   enclosures outward to denominator $10^{12}$. The second program also
+   checks its two primary energies against exact cubic polynomial
+   evaluation at the integer $Y$, divided by $T$; these are
+   $E_c=86704665651942570000/4106453809859435492177$ and
+   $E_w=3462933600000000/17039227426802636897$.
+   Assert $B_E,B_w<-1/1000$ and
+   $18/100000<\Delta(\rho_Y)<19/100000$; the first program asserts both
+   evaluations of (460.8) below $-9/10000$ and positive original deficits.
+
+These finite checks require no floating-point sign admission, matrix
+Taylor truncation or assumed spectral floor for the unresolved target.
+The explicit witnesses alone use their proved faithfulness and simple
+spectra. Exploratory numerical searches supply no part of either proof.
+
+This section transcribes <code>../wu/independent-proof.txt</code>
+(SHA-256 <code>f477919b65f28050a5163790e78d5f075737386cca58c60252246314d1685aee</code>)
+and the two exact certificates. The saved 9 December 2026 source check
+identifies only arXiv v1; <code>Arakiv2_copy.tex</code> is an archive
+member name, not a v2 claim. Wu's full Remark 3.15 still quantifies over
+all finite signed-spin systems, signs, physical temperatures under every
+finite cap, real $p>1$ and positive invertible observables. The proved
+crossing range $p\le2\le r$ and tracial case remain attributed to Wu.
+Neither full assertion nor unrestricted cubic nonnegativity in (460.2)
+is settled here. No new complete occupation fiber, negative physical
+original deficit, independent review, Lean/kernel verification or official
+acceptance is claimed. The surviving route needs a stronger bound than
+(460.4), or control of its actual entropy/compression losses, rather than
+the false warm-pinch monotonicity.
+
+## 追加锚（本行以下为增补区）

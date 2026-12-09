@@ -1,0 +1,38 @@
+**The sufficient bound under test.** Let $P_c$ delete entries between
+different first bits, let $g=E_w(\rho)-E_w(P_c\rho)\ge0$, and put
+$V=\sqrt\rho$, $v=\|V_{01}\|_{\rm HS}^2$ in cold blocks and $b=1-q$.
+For $p=(q-v,v,v,b-v)$ and $r=(q^2,qb,bq,b^2)$ define
+$I_q(v)=\sum_{a=1}^4p_a\log(p_a/r_a)$, with continuous boundary values.
+Set
+
+$$
+\begin{gathered}
+M_1=[q(q-v)(b-v)]^{1/3},\qquad
+M_2=[b(q-v)(b-v)]^{1/3},\\
+\gamma=\frac9{16388},\quad
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\quad
+\lambda=\frac{1056}{273},\\
+F_m(q,v)=\gamma\{c-\lambda q+256(q-M_1)+16(q-M_2)\}
++\alpha I_q(v),\\
+e_2(w)=\frac14[2w^{1/3}-(1-w)^{1/3}]^2
+[2w^{1/3}+(1-w)^{1/3}],\\
+\Delta(\rho)\ge B_E(\rho):=F_m(q,v)+\theta E_w(\rho)+(1-\theta)g
+\ge B_w(\rho):=F_m(q,v)+\theta e_2(w)+(1-\theta)g.
+\end{gathered}
+\tag{460.4}
+$$
+
+These remain valid inherited lower bounds. Indeed, with
+$H=D_{\rm rel}(\rho\Vert P_c\rho)$,
+$k_{16}(q)=D_{\rm KL}((q,b)\Vert\operatorname{diag}d_{16})$ and
+$F=E_c-\alpha[k_{16}(q)+H]$, the exact conditional entropy split
+(65.14) gives $\Delta=F+C(P_c\rho)+g$. The conditional one-qubit
+inequality (65.15) bounds $C+g$ below by
+$\theta E_w+(1-\theta)g$. Measuring the vectorization of $\sqrt\rho$
+on the system and purifying copy gives the same table $p$ and
+$H\le h(q)-I_q(v)$. Compression of positive powers and Schatten Hölder
+bound the two directed cold mixed traces by $M_1,M_2$. Substitution of
+$k_{16}(q)+h(q)=\log(4097/4096)+3q\log16$ gives $F\ge F_m$
+by (65.19). Finally $E_w\ge e_2(w)$. All quantities refer to the same
+physical state, and both full warm energies retain $J_w=Z\otimes e$.
+
