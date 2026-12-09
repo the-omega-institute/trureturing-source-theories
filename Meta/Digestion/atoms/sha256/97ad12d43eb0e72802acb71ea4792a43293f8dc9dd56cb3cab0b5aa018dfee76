@@ -1,0 +1,28 @@
+**Corollary 95.2 (Positive eigenvalues before parity measurement).** Let $A_{\delta,z}=U_{\delta,z}U_{\delta,z}^*$ be the original, unpinched Haar endpoint substate for the same one-block supply, with its original stationary and orientation masses. Order eigenvalues decreasingly. Put
+$$
+ \begin{gathered}
+ N_\delta=\lceil(1+\delta)T/4000\rceil,\quad
+ r_\delta=c_\delta(2N_\delta+1),\quad c_0=2,\ c_1=1,\\
+ y_\delta=\frac{48}{125(1+\delta)},\quad
+ C^{\rm phys}_\delta=\frac2{1-e^{-4y_\delta}},\quad
+ g_{\rm phys}=\frac3{15625}>3C_E\ge3E.
+ \end{gathered}
+$$
+There are finite constants $C_\delta$ such that, for $T\ge32$ and every original endpoint pair,
+$$
+ e^{-C_\delta(N_\delta+2+\log(T+1))}
+ \le\lambda_{r_\delta+1}(A_{\delta,z})
+ \le C^{\rm phys}_\delta e^{-g_{\rm phys}T}.
+ \tag{95.8}
+$$
+In particular these are genuinely positive eigenvalues exponentially below $p_*$. The index $r_\delta+1$ identifies these eigenvalues in the decreasing order.
+
+*Proof.* Let $P_N$ project in the original Haar label space onto degree at most $N=N_\delta$, on both null components or the single alternative component. Haar orthogonality and Lemma 89.1 give the exact positive decomposition
+$$
+ A_{\delta,z}=U_{\delta,z}P_NU_{\delta,z}^*
+              +U_{\delta,z}(I-P_N)U_{\delta,z}^*,
+$$
+whose first term has rank at most $r_\delta$ and whose second has trace at most $C^{\rm phys}_\delta e^{-g_{\rm phys}T}$. The global tail bound also bounds each endpoint term. Min-max proves the upper inequality in (95.8).
+
+Apply Theorem 87.1 to this same $U_{\delta,z}$ at degree $N_\delta+1$. Its Fourier space has dimension $c_\delta(2N_\delta+3)>r_\delta$. The length hypotheses hold: $T\ge11$ and, since $N_\delta\le T/2000+1$, $5(N_\delta+1)+15\le T/400+25\le T$ for $T\ge32$. Its quadratic lower bound and min-max give the lower inequality, including strict positivity. The gap $g_{\rm phys}-3C_E=1924713/48598765625>0$ proves the ridge comparison. Both estimates use the original unpinched synthesis. $\square$
+

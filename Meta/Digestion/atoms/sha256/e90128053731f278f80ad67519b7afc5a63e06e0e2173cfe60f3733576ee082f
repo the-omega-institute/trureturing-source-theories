@@ -1,0 +1,27 @@
+**Precise limitation and the remaining joint question.** Theorem 95.1 disproves a uniform bound $\lambda_{\min}(G_{\delta,\nu})\ge e^{-ET-o(T)}$ on the retained central class spaces, even for the allowed sequence $B=1$. It also disproves subexponential unregularized inverse norms. Equation (95.3) says exactly
+$$
+ \|(G_{\delta,\nu}+p_*I)^{-1}\|_{\rm op}
+       =p_*^{-1}(1+o(1)),
+$$
+uniformly over the stated sectors: even an improvement of the elementary $p_*^{-1}$ norm bound by a factor tending to infinity is impossible. The retained degrees are proportional to $T$, where the constant in §87 permits an extensive exponential loss.
+
+The exact cross block still is
+$$
+ H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}
+   =-(G_{0,\nu}+tI)^{-1}D_\nu[(G_\nu+tI)^{-1}]_{11},
+ \qquad
+ G_\nu=\begin{pmatrix}G_{0,\nu}&D_\nu\\D_\nu^*&G_{1,\nu}\end{pmatrix}.
+$$
+Estimating this cross block requires control of the cross source $D_\nu$ on small-eigenvalue directions and the lower-right block of the full joint resolvent.
+
+Thus for $h=1$, on each specified legal $B=o(T)$ sequence, the §94 target remains
+$$
+ \begin{gathered}
+ \Xi_T(M_T)=\sum_\nu\sum_{j=1}^{M_T}t_j^3\|H_\nu(t_j)\|_{\rm F}^2
+                  \le e^{-ET+o(T)},\qquad t_j=2^{-j},\\
+ \bar d_T=192\cdot9^B(T+1),\qquad
+ M_T=\max\left\{1,\left\lceil\frac{ET+\log\bar d_T}{\log2}\right\rceil\right\}.
+ \end{gathered}
+$$
+By Corollary 94.5 this is equivalent to the rate-$E$ upper bounds for $K_{p_*}(Q_0,Q_1)$, $K(Q_0,Q_1)$ and the original Haar ridge $K_{H,p_*}$. The rate of this joint expression remains open, including the one-block supply at $h=1$.
+

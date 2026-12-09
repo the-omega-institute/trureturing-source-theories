@@ -1,0 +1,109 @@
+**Theorem 95.1 (Invertible central Grams with sub-ridge spectrum).** For every integer $T\ge32$, every original endpoint pair and all its 64 masks are realized, and all indices $|k|\le n_\delta$ survive the §92 deletion. Both class Grams are positive definite, of dimensions
+$$
+ m_0=2(2n_0+1),\qquad m_1=2n_1+1.
+$$
+Uniformly over these sectors and both classes,
+$$
+ \begin{gathered}
+ 0<\lambda_{\min}(G_{\delta,\nu})
+   =\lambda_{\min}^{+}(Q_{\delta,\nu})
+   \le C_*e^{-\gamma T},\qquad
+ C_*=(200/199)^9,\qquad \gamma=\frac{917}{17910000},\\
+ E\le C_E=\frac{158}{3110321}<\gamma,\qquad
+ \eta:=\gamma-C_E=\frac{22384357}{55705849110000}>0.
+ \end{gathered}\tag{95.2}
+$$
+Thus $Q_{\delta,\nu}$ has rank $m_\delta$; no invertibility on the entire physical sector is asserted. At the unchanged physical ridge $p_*=e^{-ET}$,
+$$
+ \frac1{1+C_*e^{-\eta T}}
+ \le p_*\|(G_{\delta,\nu}+p_*I)^{-1}\|_{\rm op}\le1.
+ \tag{95.3}
+$$
+Moreover, for all sufficiently large $T$, with $c=a/(2304R^9)$,
+$$
+ \operatorname{Tr}Q_{\delta,\nu}\ge c,\qquad
+ \operatorname{cond}_2(G_{\delta,\nu})
+ \ge\frac{c\,e^{\gamma T}}{C_*m_\delta}
+ =e^{\gamma T-O(\log(T+1))}.
+ \tag{95.4}
+$$
+
+*Proof.* We first prove rank using legal paths, including the interaction between the two null orientations. For a directed count vector let $\operatorname{div}$ mean incoming minus outgoing counts, with loops contributing zero, and put $\beta=e_i-e_j$. The parity constraint makes
+$$
+ b=(\beta-\operatorname{div}\epsilon)/2\in\mathbb Z^3,
+ \qquad \sum_v b_v=0,\qquad b_v\in\{-1,0,1\}.
+$$
+Indeed a nonendpoint has even divergence in $\{-2,0,2\}$; a distinct endpoint has odd divergence in $\{-1,1\}$. For closed endpoints all divergences are even. Hence $b$ is zero or has one positive and one negative component. Correct it by at most one directed edge from the negative vertex to the positive vertex. Add the four edges of the bidirectional star centered at vertex zero, once each, to obtain a nonnegative integer vector $m^{\rm b}$ with
+$$
+ 4\le|m^{\rm b}|\le5,\quad
+ n^{\rm b}=\epsilon+2m^{\rm b},\quad
+ \operatorname{div}n^{\rm b}=\beta,\quad |n^{\rm b}|\le19.
+$$
+The support is strongly connected, so the directed Euler-trail criterion realizes these counts from $j$ to $i$. Adding doubled loops or doubled directed triangles preserves the endpoints, connectivity and mask. In particular every mask is realized at length $T\ge32$ by filling with doubled loops.
+
+Set $D=d-|m^{\rm b}|$ and $F_\sigma=\prod_e q_{\delta,\sigma,e}^{m^{\rm b}_e}>0$ on the real circle. Dividing the corresponding rows of (95.1) by their nonzero multiplicity constants gives all rows
+$$
+ F_\sigma\prod_{v=0}^2 d_v^{s_v},\qquad
+ d_v=q_{\delta,\sigma,vv},\qquad \sum_v s_v=D.
+$$
+With $\omega=e^{2\pi i/3}$ the exact chart of §94 gives
+$$
+ \sum_v d_v=1+2r,\qquad
+ \sum_v\omega^vd_v=\frac{(1+\delta)r}{2}e^{i\theta},\qquad
+ \sum_v\omega^{-v}d_v=\frac{(1+\delta)r}{2}e^{-i\theta}.
+ \tag{95.5}
+$$
+Consequently every Laurent polynomial of degree at most $s$ is a homogeneous degree-$s$ polynomial in the diagonals, padding lower degrees by $\sum_vd_v/(1+2r)=1$. The coefficients may be complex; no bound on their sizes is needed.
+
+For the null, let $C_+,C_-$ be the two directed triangle products. The original circulation identity (61.4), with the cycle names chosen consistently, is
+$$
+ C_+-C_-=\sigma\Delta_0,\qquad
+ \Delta_0=\frac{r(1-r)^2}{3\sqrt3}\ne0.
+$$
+A doubled triangle uses three units of $m$, hence six physical edges. Combining its rows with the loop rows therefore spans
+$$
+ F_\sigma(P_{\rm even}+\sigma P_{\rm odd})
+ \quad\text{for arbitrary }\deg P_{\rm even},\deg P_{\rm odd}\le D-3.
+ \tag{95.6}
+$$
+The even term is padded to diagonal degree $D$, while the odd term uses the cubic circulation difference and diagonal degree $D-3$. Both have exactly the original length $T$ and mask $\epsilon$. For the merged alternative the loop rows alone span $F P$ for $\deg P\le D$.
+
+For $T\ge32$,
+$$
+ D\ge(T-19)/2\ge\lceil T/9000\rceil+3,
+ \qquad D\le d-4.
+$$
+The second inequality in the first chain follows from $\lceil T/9000\rceil+3\le T/9000+4$ and $(1/2-1/9000)T\ge27/2$. Thus all central indices belong to the surviving interval $[-d+2,d-2]$.
+
+Suppose $W_{\delta,\nu}x=0$, and put $X_\sigma(\theta)=\sum_{|k|\le n_\delta}x_{\sigma,k}e^{-ik\theta}$. After removing the common nonzero row factors, the synthesis equation pairs $X_\sigma$ with each legal row, summing with $\sqrt{w_{\delta,\sigma}}$. In the alternative choose $P=\overline X$. In the null, (95.6) permits the separate prescriptions $P_\sigma=\sqrt{w_{0,\sigma}}\,\overline{X_\sigma}$, by taking their half-sum and half-difference. In either case the resulting identity is
+$$
+ \sum_\sigma w_{\delta,\sigma}
+       \int_0^{2\pi}F_\sigma(\theta)|X_\sigma(\theta)|^2
+                                     \frac{d\theta}{2\pi}=0.
+$$
+Strict positivity of $F_\sigma$ and of the original weights gives $x=0$. This proves positive definiteness for the combined null Gram, not merely for its two orientation principal blocks.
+
+Next use the shifted Parseval estimate in the proof of Lemma 93.1. With $b_\delta=1+\delta$, $a_Y=a-rb_\delta(\cosh Y-1)>0$ and $g_\delta(Y)=r^2b_\delta^2\sinh^2Y/(4a_Y)$, it states, before any column deletion,
+$$
+ \sum_{z,\epsilon,\sigma,k}\alpha_\epsilon w_{\delta,\sigma}
+       \|a_{\delta,\sigma,z,\epsilon,k}\|^2e^{2kY}
+ \le(a/a_Y)^9(1+g_\delta(Y))^T.
+ \tag{95.7}
+$$
+This estimate retains $3^{-1}$ and the legal multiplicities: the complex-shift transfer $|q(\theta+iY)|$ has column sums at most $1+g_\delta(Y)$, and restoring the parity factors costs at most $(a/a_Y)^9$. Summing genuine paths and applying Parseval, with the appropriate sign of the shift, proves (95.7).
+
+Take $Y=4/[5(1+\delta)]$. The rational bounds of Theorem 93.2 give
+$$
+ a_Y\ge597/625,\quad a/a_Y\le200/199,\quad
+ g_\delta(Y)\le\frac{81r^2}{400(597/625)},\quad
+ 2n_\delta Y\ge T/11250.
+$$
+Since $1/11250-81r^2/[400(597/625)]=\gamma$, each individual diagonal entry of $G_{\delta,\nu}$ at $(\sigma,n_\delta)$ is at most $C_*e^{-\gamma T}$. There is no factor two: we select one signed coefficient in (95.7). Rayleigh's principle and the proved positive definiteness give (95.2). The equality of positive spectra follows from $W^*W$ and $WW^*$. Lemma 89.1 supplies the bound on the actual $E$ using a genuine same-frame pair. Dividing by $p_*$ and using the reciprocal smallest eigenvalue proves (95.3).
+
+Finally Proposition 90.2 with $M=N$, $B=1$ and $\rho(M)=1$ gives, for the actual Haar parity substate,
+$$
+ \operatorname{Tr}A^\Pi_{\delta,\nu}
+ \ge a/576-(R/3)\kappa^{T-3},\qquad \kappa=(125/128)^{1/4}<1,
+$$
+because $(M^T)_{ij}\ge a/3$ and the stationary endpoint mass is $(M^T)_{ij}/3$. The full-degree sandwich is $S_{\delta,\nu}\preceq A^\Pi_{\delta,\nu}\preceq R^9S_{\delta,\nu}$. Sections 92–93 bound $\operatorname{Tr}(S_{\delta,\nu}-Q_{\delta,\nu})$ by $\tau_{92}+2\tau_*\to0$. Eventually the parity trace is at least $a/1152$ and this deletion is at most $a/(2304R^9)$, yielding the asserted trace lower bound. Since $\lambda_{\max}(G)\ge\operatorname{Tr}(G)/m_\delta$, (95.2) gives (95.4). $\square$
+
