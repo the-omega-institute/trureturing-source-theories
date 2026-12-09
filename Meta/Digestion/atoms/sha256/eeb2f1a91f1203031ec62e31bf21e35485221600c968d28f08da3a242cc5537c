@@ -1,0 +1,8 @@
+## 461. A larger complete cold fiber and eight nested warm sectors at exact odds $(2,16)$
+
+Theory · 9 December 2026
+
+This append continues [warm-boundary §65][wb] and [signed-transfer VIII §460][viii] at Theory revision `a4e737ee70cc697a5e20bc185ddd421b4e92675c`. It retains the exact fixed-odds field in the measured cold estimate, rather than replacing it by a uniform cap bound. The resulting finite certificate enlarges the complete cold cut and gives eight nested warm-occupation sectors. Existing statements and their stronger margins on their own domains remain available.
+
+The original model, coefficient, conjecture and one-qubit input are due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), submitted 24 October 2026; see Conjecture 3.14 and Remark 3.15, especially [(3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied public-source check of 9 December 2026 lists only v1. No later-version or external priority claim is used.
+

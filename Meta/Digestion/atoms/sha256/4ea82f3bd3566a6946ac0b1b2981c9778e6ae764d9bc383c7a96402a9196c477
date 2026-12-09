@@ -1,0 +1,32 @@
+### 461.2. Signed conditional split and the warm occupation bound
+
+Write $P=\operatorname{diag}(A,B)$ in cold blocks, $b=1-q$, $m_0=q$, $m_1=b$, and $\sigma_i=P_{ii}/m_i$ when $m_i>0$. Define
+
+$$
+\begin{aligned}
+H&=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P,\qquad
+k(q)=D_{\rm KL}((q,b)\Vert(1,4096)/4097),\\
+F&=E_c(\rho)-\alpha[k(q)+H],\\
+C(P)&=\sum_{m_i>0}m_i[E_2(\sigma_i;e)-\alpha D_{\rm rel}(\sigma_i\Vert d_2)].
+\end{aligned}
+\tag{461.7}
+$$
+
+Zero-mass blocks contribute zero. The entropy chain rule and the energy identity inside each diagonal block give $\Delta=F+C(P)+g$. Joint trace concavity of the mixed powers makes every $E_t$ convex. Cold parity $Z\otimes I$ preserves $J_w$, so averaging this parity gives $E_w(P)\le E_w(\rho)$ and $g\ge0$. Wu's one-qubit inequality, in the normalization inherited in §65.2, gives $C(P)\ge\theta E_w(P)$. Hence
+
+$$
+\boxed{\Delta\ge F+\theta E_w(\rho)+(1-\theta)g.}
+\tag{461.8}
+$$
+
+The support inclusion $\rho\preceq2P$ and continuous powers justify these formulas at singular ranks. Energy nonnegativity also follows from the eigenbasis identity $E_t(S;J)=\gamma_t\sum_{i,k}(tx_i-x_k)^2(tx_i+x_k)|J_{ik}|^2$, where $x_i$ are the eigenvalues of $S^{1/3}$.
+
+Warm occupation pinching lowers $E_w$ by convexity and parity invariance. Schatten Hölder bounds the resulting mixed traces by $w^{2/3}(1-w)^{1/3}$ and $w^{1/3}(1-w)^{2/3}$. The cold $Z$ is unitary and does not change those bounds. Therefore
+
+$$
+E_w(\rho)\ge e(w):=\frac14[2w^{1/3}-(1-w)^{1/3}]^2[2w^{1/3}+(1-w)^{1/3}].
+\tag{461.9}
+$$
+
+Expanding this expression gives an affine function minus positive multiples of weighted geometric means. Thus $e$ is convex; its minimum is $e(1/9)=0$, so it decreases below $1/9$ and increases above it. This concerns energy alone. It does not assume the warm-pinch monotonicity of $\Delta$ refuted in §460.
+

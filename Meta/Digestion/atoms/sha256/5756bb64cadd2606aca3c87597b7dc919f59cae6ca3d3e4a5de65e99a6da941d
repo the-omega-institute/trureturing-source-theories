@@ -1,0 +1,10 @@
+### 461.6. Sources, portable replay and verification scope
+
+This is a serial publication transcription of the supplied Codex research proof dated 9 December 2026, `proof.txt`, SHA-256 `9d3a7dac82c1fd90abef1036600470d951f2c004261fa696ef4c82c92b485e0a`. The fixed-odds reduction, improved complete cold cut and eight-sector certificate are `repo-derived`; the underlying problem, coefficient and one-qubit input are `literature-attested` to Wu v1. The entropy, compression and signed conditional reductions are inherited from §65 and restated above. The generator adapts the elementary arithmetic primitives of §65.10, whose source hash is `4cb402553e07631631aa4373486ec4206c93391e8dc8001f1c33b2b110f248c8`. No new external-literature novelty claim is made.
+
+The editor used the repository's `theory-volume-template` writing instructions and the already supplied independent arithmetic verifier. It commissioned no new reviewer or oracle seat; independent implementation means the two arithmetic programs, not a claimed blind review consensus. Both programs were actually run for this delivery. Their unchanged source hashes are
+
+| Program | SHA-256 |
+| --- | --- |
+| `occupation_certificate.py` | `910f992493f44f3f303c7929372b24b9fb16f93e0d11af4633063581b082656a` |
+| `verify_certificate.py` | `0cda4649e1218fb4520a9602362859a38c7af2c25ec9adcc1b1378b4771a74f0` |

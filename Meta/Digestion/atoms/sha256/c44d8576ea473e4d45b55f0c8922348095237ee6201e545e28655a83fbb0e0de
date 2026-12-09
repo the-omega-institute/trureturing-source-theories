@@ -1,0 +1,46 @@
+### 461.4. Exact cover, replay and completion of the proof
+
+The [generator](../../wu-cubic-occupation-461/occupation_certificate.py) certifies the closed slice $[1/10240,3/25000]$ with $K=-10^{-9}$. Separately it starts eight consecutive closed intervals with endpoints
+
+$$
+\frac1{10240},\ \frac1{2000},\ \frac1{1000},\ \frac1{500},\ \frac1{200},\
+\frac1{100},\ \frac1{50},\ \frac1{25},\ \frac15,
+$$
+
+using the corresponding table allowances $K$. A cell is accepted only when all four rational corner lower bounds are strictly positive; otherwise it is bisected at its exact rational midpoint and both children are retained. The [leaf artifact](../../wu-cubic-occupation-461/certificate-leaves.json) records rational $l,u,d_0$ and a positive admitted floor for every leaf.
+
+The new cold slice has **36 leaves**, 71 tested nodes, maximum depth 14, and exact length $143/6400000$. The eight table covers have **345 leaves** with the counts displayed above; their exact lengths sum to $1/5-1/10240$. In total there are **381 closed leaves**. The [receipt](../../wu-cubic-occupation-461/certificate-output.json) records all group minima, node counts and stream digests. Sorted adjacency, endpoint equality and positive lengths establish coverage with no gaps or interior overlaps; summing lengths is an additional check.
+
+Logarithms are reduced by powers of two to $x\in[1,2]$. With $z=(x-1)/(x+1)$, the generator uses
+
+$$
+2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}\le\log x\le
+2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}+\frac{2z^{57}}{57(1-z^2)}.
+\tag{461.15}
+$$
+
+Endpoints are rounded outward on a $10^{-24}$ grid. Cube roots on a $10^{-18}$ grid are checked by integer cubing. All admissions use exact rational comparisons. Floating point proposes only $d_0$; an unsuitable proposal can prevent admission but cannot establish a false sign.
+
+The separate [verifier](../../wu-cubic-occupation-461/verify_certificate.py) imports neither the generator nor its arithmetic helpers. It uses rational interval algebra, binary-search integer cube roots on a $10^{-22}$ grid and 35 logarithm terms, with tail $2z^{71}/[71(1-z^2)]$ and $10^{-30}$ outward rounding. It independently checks every four-corner sign and exact interval adjacency, and all sixteen warm endpoints; it uses no floating point or tangent search. Its [confirmed receipt](../../wu-cubic-occupation-461/independent-verification.json) reports `PASS` and 381 checked closed leaves. A fresh publication replay regenerated the leaves and both receipts byte for byte.
+
+To finish the cold conclusion, the new slice gives $F>10^{-9}$; the inherited complete cut $q\le1/10240$ gives $F>0$ by §65.2 and occupation-transfer §§40, 42, 44. Thus (461.8) proves (461.4). Those inherited analytic cuts are inputs, not newly replayed finite certificates.
+
+The allowances increase down the table. Consequently each row's cover combined with all preceding covers gives $F>-K$ from $1/10240$ to its endpoint. The inherited lower cold cut fills $[0,1/10240]$; for the last row the inherited $q\ge1/5$ cold cut fills the upper tail. This proves every stated universal cold floor, including $F>-57/20000$ for all $q$.
+
+For a warm endpoint $W$, enclose $x=W^{1/3}$ and $y=(1-W)^{1/3}$ rationally. Below $1/9$ use the positive lower gap $y_--2x_+$; above it use $2x_--y_+$. With the lower factor $2x_-+y_-$, the checker proves in all sixteen cases
+
+$$
+\theta e(W)-K>\frac1{100000}.
+\tag{461.16}
+$$
+
+Monotonicity of $e$ extends these strict bounds to the corresponding closed warm intervals. Combining them with (461.8) and the strict cold floors proves (461.5), completing Theorem 461.1. A further state-dependent consequence is
+
+$$
+q\le Q,\quad \theta E_w(\rho)+(1-\theta)g(\rho)\ge K
+\quad\Longrightarrow\quad\Delta(\rho)>0.
+\tag{461.17}
+$$
+
+A nonpositive state with $q\le Q$ must therefore satisfy the strict opposite signed budget; that necessary condition does not construct a failing state.
+
