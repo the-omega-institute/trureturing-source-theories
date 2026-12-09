@@ -4635,3 +4635,183 @@ The correction branches contribute at most their total mass. The secant estimate
 The limiting fixed-exposure passive risk sets the slope at $U$. All baseline risks in the comparison are finite-row optima, and the chance equalities use the same actual work laws as §15.5. The matching upper bound on the gain for positive $\alpha_j=O(A_j)$ remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 17. The matching rare-work converse at every positive joint scale
+
+Keep the completed-run model of §§12–16. The decision to buy a new
+run precedes its first window. Its kick is chosen from the causal
+history and the actual current first wrapped window. Each physical
+work contribution is $x_i^2+2x_iZ_i$, and the two means and two
+positive-work probabilities are constrained separately. Let
+$A=A_j$, $w=A^2$, and use the full two-character rates
+$c_j=F_j(0)$ and $d_j=\max_{0\le q\le b}F_j(q)$ of §15.
+Let $R_j(U)$ be the exact passive optimum at the two mean
+exposure caps $U$. Let $V_j^{\rm risk}(U,\alpha)$ be any of the
+feedback or actuation-independent optima, with either both work
+chances bounded by $\alpha$ or both equal to it.
+
+**Theorem 17.1 (Sharp rare-work gain with exact passive centering).**
+For fixed $U>0$ and every positive sequence $\alpha_j\to0$,
+$$
+ \frac{R_j(U)-V_j^{\rm risk}(U,\alpha_j)}{\alpha_j}\longrightarrow C(U),
+$$
+
+where $C(U)$ is the limit in (15.4). The two controller classes
+therefore have risk difference $o(\alpha_j)$, also for the equality
+constraints. This holds for finite mean stopping in both arms.
+
+**Proof.** For the passive problem with separate exposure bounds
+$u_0,u_1$, write $R_j(u_0,u_1)$ for its value. Seed mixing makes it
+convex and monotonicity makes it nonincreasing in each coordinate.
+At $(U,U)$ choose a subgradient $(-\mu_{0,j},-\mu_{1,j})$.
+The prices are nonnegative. The subgradient inequality and a
+minimizing sequence of feasible passive policies give the exact
+identity
+$$
+ \inf_{\rm passive}
+  [r+\mu_{0,j}\mathbb E_0(w\tau)+\mu_{1,j}\mathbb E_1(w\tau)]
+   =R_j(U)+U(\mu_{0,j}+\mu_{1,j}).
+$$
+
+The zero-run stop bounds the sum of the prices by $1/(2U)$.
+At general prior $p$, let $V_j(p)$ denote the passive Lagrange
+value with per-run scaled cost $w k_j(p)$ at posterior $p$, where
+$k_j(p)=2[(1-p)\mu_{0,j}+p\mu_{1,j}]$. This value is concave as an
+infimum of affine prior objectives, lies between zero and
+$g_0(p)=\min(p,1-p)$, and is $1$-Lipschitz. Finite-horizon values
+decrease to it by truncation of finite-mean passive policies.
+Their measurable rules give arbitrarily close conditional
+continuations.
+
+The two exact prices converge to $\lambda/2$, where
+$\lambda=\lim_j\lambda_j>0$ in (15.4). To see this, apply the
+supporting inequality to the physical passive exits at levels
+$(-a,b)$, $a,b>0$. The stopped likelihood identities and the
+$O(A)$ overshoot, as in §12, give limiting conditional errors and
+mean exposures
+$$
+ \begin{aligned}
+ e_0&=(e^a-1)/(e^{a+b}-1),&
+ e_1&=(e^b-1)/(e^{a+b}-1),\\
+ m_0&=2[a-(a+b)e_0]/c,&
+ m_1&=2[b-(a+b)e_1]/c,\qquad c=\lim_j c_j .
+ \end{aligned}
+$$
+
+These bounds come from summing the conditional signed drifts
+through the truncated exit, so the means are finite. For any
+subsequential price limits $\mu_0,\mu_1$, Theorem 12.3 and the
+supporting inequality imply that
+$(e_0+e_1)/2+\mu_0(m_0-U)+\mu_1(m_1-U)$ is minimized at
+$a=b=\ell$, where $\ell\tanh(\ell/2)=cU/2$. Subtract its two
+stationarity equations. The derivative
+$\partial_b(m_1-m_0)=(2/c)(1-\ell/\sinh\ell)>0$
+at the symmetric point forces $\mu_0=\mu_1$.
+The symmetric direction gives
+$\mu_0+\mu_1=c/[4(\ell+\sinh\ell)]$.
+Thus $k_j\ge k_*>0$ eventually and
+$\epsilon_j=\sup_p|k_j(p)-\lambda_j|\to0$.
+
+Use the unsmoothed potentials $v_{c,j},v_{d,j}$ of (15.4) and their
+uniform gap $0\le v_{c,j}-v_{d,j}\le C_j$, with $C_j\to C(U)$.
+The physical passive exit at absolute posterior levels
+$\pm\ell_j$ yields
+$$
+ V_j(p)\le v_{c,j}(p)+O_U(A+\epsilon_j)
+$$
+
+uniformly in $p$. For a starting posterior inside the interval,
+the bounded overshoot and reciprocal likelihood normalizations
+give the two exit probabilities and the two scaled means with
+error $O(A)$. The exponential endpoint separation stays bounded
+below. Their constant-price objective is the solution of the
+exit equation for $v_{c,j}$ in (15.4). Changing to $k_j$ costs
+$O_U(\epsilon_j)$ by the uniform mean bound. Outside the interval,
+the zero-run stop gives the inequality directly. At an already
+purchased first window $y$, denote the exact passive continuation
+marker by $e_j(p,y)=\mathbb E_{m pass}[V_j(p'_0)\mid p,Y_1=y]$, where
+the expectation uses zero kick and the current posterior mixture.
+The first-window law is common, and the bounded likelihood
+increment changes $p$ by at most $O(A)$. Hence
+$e_j(p,y)\le v_{c,j}(p)+O_U(A+\epsilon_j)$ and $e_j\le1/2$.
+
+For an arbitrary feasible policy, stop its passive prefix at the
+first proposed nonzero kick. At that interim history $s$, its
+current first window and posterior are known. Let $N$ be its
+remaining number of runs including the current one. Let $L_s$
+be the conditional terminal Bayes loss plus the exact priced
+exposure of subsequent runs, omitting the current sunk price.
+Put $D_s=e_j(p,y)-L_s$. Splicing to a zero kick at this history
+and then using a passive continuation gives
+$$
+ r+\mu_{0,j}\mathbb E_0(w\tau)+\mu_{1,j}\mathbb E_1(w\tau)
+ \ge V_j(1/2)-\mathbb E_{\rm mix}[\mathbf1_{\{\text{first kick exists}\}}D_s].
+$$
+
+The laws through the interim prefix coincide and the current run's
+price is common. Finite-horizon passive continuations justify the
+splice and approximation. On histories with $D_s>0$, positivity
+of the prices and $e_j\le1/2$ imply the uniform conditional mean
+bound $\mathbb E_s[wN]\le 1+1/(2k_*)$.
+
+Write $r_s=\mathbb P_s(W>0)$ for the actual remaining work chance.
+All work before the interim history is zero. Condition on the
+completed observation record of the remaining runs and on either
+arm. Its conditional momentum density is the product of the
+normalized factors in (13.6), including the factor for the current
+run. Conditioning on its already chosen first window divides both
+the joint and observed densities by the same common density.
+The reciprocal product moment is at most $\exp(C_* wN)$.
+Under the independent normal reference, the fixed record's work
+has mean $Q$ and variance $4Q$, with $Q=\sum x_i^2>0$.
+The Cauchy–Schwarz bound of (13.14) gives
+$r_s\ge(1/4)\mathbb E_s e^{-C_*wN}$. Thus on $D_s>0$,
+Jensen and the uniform conditional mean bound give $r_s\ge r_*>0$.
+
+For $H_0\ge1$, the conditional version of (14.9) gives
+$$
+ \mathbb P_s(Q>H_0)\le r_s+e^{-H_0/8}+\delta_j\mathbb E_s N.
+$$
+
+To obtain it at the interim history, replace the current momentum's
+first-window conditional law by a standard normal and retain the
+physical second-window kernel. The first-window ratio in (14.5)
+bounds the mismatch by $\delta_j$. Couple all later first windows
+as in §14, so total mismatch is at most $\delta_j\mathbb E_s N$.
+In the auxiliary law the work exponential
+$\exp(-W_n/4+Q_n/8)$ is a nonnegative martingale with unit initial
+value. Truncation and Fatou bound the probability of finite stops
+with $W\le0$ and $Q>H_0$ by $e^{-H_0/8}$.
+
+Starting at the interim history, verify $v_{c,j}$ until just before
+the first proposed kick that would make $Q>H_0$, then verify
+$v_{d,j}$. The two local inequalities (15.11) retain the current
+first-window conditioning. The integrated errors are bounded by
+$O_U(A\mathbb E_s(wN)+wH_0)$, since the sum of squares before the
+switch is at most $H_0$. A switch costs at most $C_j$ in potential.
+Terminal Bayes loss dominates either potential. Replacing the
+constant price by the exact prices and omitting the current price
+costs $O_U(\epsilon_j\mathbb E_s(wN)+w)$. Combining with the interim
+marker and the work-tail bound gives, on $D_s>0$,
+$$
+ D_s\le C_j r_s+
+ O_U(A+\epsilon_j+wH_0+e^{-H_0/8}+\delta_j/w).
+$$
+
+Since $r_s\ge r_*$, the error term can be multiplied by $r_s$
+at a constant cost. Average over beneficial first histories.
+The average of their conditional chances is at most the actual
+mixture chance $\alpha$. The exact passive dual identity and
+both exposure caps therefore give
+$$
+ R_j(U)-r\le \alpha
+ [C_j+O_U(A+\epsilon_j+wH_0+e^{-H_0/8}+\delta_j/w)] .
+$$
+
+Take $H_0=16\log(1/A)$ and use the first-window error (14.5).
+Every remainder in brackets tends to zero independently of
+$\alpha$. Theorem 16.1 supplies the attained reverse limit
+with both chances equal to $\alpha_j$. It belongs to all four
+classes. This proves the joint assertion. $\square$
+
+## 追加锚（本行以下为增补区）

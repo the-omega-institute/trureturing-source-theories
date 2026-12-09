@@ -1,0 +1,14 @@
+## 17. The matching rare-work converse at every positive joint scale
+
+Keep the completed-run model of §§12–16. The decision to buy a new
+run precedes its first window. Its kick is chosen from the causal
+history and the actual current first wrapped window. Each physical
+work contribution is $x_i^2+2x_iZ_i$, and the two means and two
+positive-work probabilities are constrained separately. Let
+$A=A_j$, $w=A^2$, and use the full two-character rates
+$c_j=F_j(0)$ and $d_j=\max_{0\le q\le b}F_j(q)$ of §15.
+Let $R_j(U)$ be the exact passive optimum at the two mean
+exposure caps $U$. Let $V_j^{\rm risk}(U,\alpha)$ be any of the
+feedback or actuation-independent optima, with either both work
+chances bounded by $\alpha$ or both equal to it.
+
