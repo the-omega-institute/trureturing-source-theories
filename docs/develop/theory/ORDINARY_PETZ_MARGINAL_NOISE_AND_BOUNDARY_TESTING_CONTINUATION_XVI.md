@@ -4942,12 +4942,12 @@ The same construction can be included as one erased cell in a larger experiment 
 
 Write $\operatorname{Re} T=(T+T^*)/2$ and use full trace norms. The matrix bridge at the two-band reference collapse of §1025 is specified by $0<C\le c$ on a lower band of dimension $k$. In a fixed faithful profile with arbitrary band dimensions, the block square-root and logarithm calculations of §1025 apply with matrix-valued partial traces. In particular $S=D-Z^*A^{-1}Z$, $C=\operatorname{Tr}_E S$, and $c=d-b^*a^{-1}b$ for $(a,b,d)=\operatorname{Tr}_E(A,Z,D)$. The variance identity is $c-C=\operatorname{Tr}_E U^*U$ with $U=A^{-1/2}Z-A^{1/2}((a^{-1}b)\otimes I_E)$. The lower term in the true removed-entropy split is $y=\operatorname{Tr}F_{\ell\ell}(\log c-\log C)$ for coarse source block $F$. The diagonal and triangular decoder isometries $V,L$ have $V^*L=I_h\oplus C^{1/2}c^{-1/2}$. Summing the Kraus products gives this identity because the upper off-diagonal contains $\operatorname{Tr}_E Z-a a^{-1}b=0$.
 
-**Lemma 1027.1 (A weighted resolvent evaluation).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
+**Lemma 1027.1 (Weighted resolvent evaluation from §§948 and 951).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
 $$
 \left|\sum_j\frac{z_j}{\sqrt{x_j}(\sqrt b+\sqrt{x_j})}\right|^2
 \le k\int_0^\infty\frac{1}{b+t}\left|\sum_j\frac{z_j}{x_j+t}\right|^2\,dt.
 $$
-Repeated $x_j$ are allowed.
+Repeated $x_j$ are allowed. This is the scalar bound (949.7). The proof below recalls the exact kernel identity (951.1) and the logistic projection argument. [Earlier evaluation and exact kernel](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#951-exact-paired-rows-and-the-sharp-directional-coefficient-six-for-retained-qubits)
 
 *Proof.* Rescaling reduces to $b=1$. Write $G(x,y)=\int_0^\infty [(1+t)(x+t)(y+t)]^{-1}\,dt$ and $G_0(x,y)=\int_0^\infty[(x+t)(y+t)]^{-1}\,dt$. The identity
 $$

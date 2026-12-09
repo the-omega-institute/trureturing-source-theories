@@ -1,9 +1,9 @@
-**Lemma 1027.1 (A weighted resolvent evaluation).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
+**Lemma 1027.1 (Weighted resolvent evaluation from §§948 and 951).** Let $x_j>0$ for $1\le j\le k$ and let $b>0$. For complex coefficients $z_j$,
 $$
 \left|\sum_j\frac{z_j}{\sqrt{x_j}(\sqrt b+\sqrt{x_j})}\right|^2
 \le k\int_0^\infty\frac{1}{b+t}\left|\sum_j\frac{z_j}{x_j+t}\right|^2\,dt.
 $$
-Repeated $x_j$ are allowed.
+Repeated $x_j$ are allowed. This is the scalar bound (949.7). The proof below recalls the exact kernel identity (951.1) and the logistic projection argument. [Earlier evaluation and exact kernel](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md#951-exact-paired-rows-and-the-sharp-directional-coefficient-six-for-retained-qubits)
 
 *Proof.* Rescaling reduces to $b=1$. Write $G(x,y)=\int_0^\infty [(1+t)(x+t)(y+t)]^{-1}\,dt$ and $G_0(x,y)=\int_0^\infty[(x+t)(y+t)]^{-1}\,dt$. The identity
 $$
