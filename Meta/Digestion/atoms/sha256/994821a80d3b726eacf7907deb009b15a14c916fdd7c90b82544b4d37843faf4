@@ -1,0 +1,126 @@
+**Theorem 100.4 (Two guaranteed weighted-source exponent bounds).** The original Haar ridge functional, central $K_p$ at $p=e^{-ET}$, dyadic energy of §94 and original minimax error have exponent at least
+
+$$
+ a_{\rm basic}
+ =\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+g(t)}2,\frac E2+d_\times(t)\right\}.
+ \tag{100.6}
+$$
+
+Retaining the accepted positive remainder exponent $c$ of base Theorem 15.1 gives the stronger guarantee
+
+$$
+ a_{\rm cross}
+ =\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+c+g(t)}2,\frac E2+d_\times(t)\right\}.
+ \tag{100.7}
+$$
+
+*Proof.* For each physical pair being estimated, use its original sectorwise class eigenbases, with eigenvalues $\lambda_a,\mu_b$ including their physical masses. Set
+
+$$
+ Y_{\pm,ab}=\langle a_a,P_\pm b_b\rangle,\qquad
+ D_{\pm,ab}=\sqrt{\lambda_a\mu_b}\,Y_{\pm,ab},
+ \qquad D=D_++D_-.
+$$
+
+Throughout this proof the denominators are the original ones:
+
+$$
+\begin{aligned}
+ K_p(Y)&=\sum_{a,b}
+  \frac{\lambda_a\mu_b|Y_{ab}|^2}{\lambda_a+\mu_b+p},
+ & K(Y)&=K_0(Y),\\
+ F_Y(q)&=\sum_{a,b}
+  \frac{\lambda_a\mu_bq^2|Y_{ab}|^2}
+       {(\lambda_a+\mu_b+q)^2}.
+\end{aligned}
+\tag{100.8}
+$$
+
+The sums include the original sectors, and zero eigenvalues contribute zero. The split does not replace these bases by eigenbases of compressed operators.
+
+Let $r_T$ be the sum of the smaller sector ranks and $k=\kappa^{tN}$. The physical good-angle bound and contraction of $P_-$ give
+
+$$
+ \|Y_+\|_{\rm F}\le\sqrt{r_T}\,k,\qquad
+ \|Y_-\|_{\rm F}\le\sqrt{r_T}.
+$$
+
+The scalar inequality $\lambda\mu/(\lambda+\mu)\le\sqrt{\lambda\mu}/2$ and Cauchy–Schwarz yield
+
+$$
+ K_p(Y_+)\le\frac{\sqrt{r_T}\,k}{2}\|D_+\|_{\rm F},
+ \qquad
+ K_p(Y_-)\le\frac{\sqrt{r_T}}2\|D_-\|_{\rm F}.
+ \tag{100.9}
+$$
+
+The bare overlap bound gives $\|D\|_{\rm F}^2\le R^2e^{-ET}$, while Lemma 100.3 gives $\|D_-\|_{\rm F}^2\le Z_-$. Thus
+
+$$
+ \|D_+\|_{\rm F}\le Re^{-ET/2}+\sqrt{Z_-}.
+$$
+
+Apply the triangle inequality in the weighted $K_p$ seminorm, followed by $K_p(Y_++Y_-)\le2K_p(Y_+)+2K_p(Y_-)$. Since $r_T$ is polynomial and $N=T/7+O(1)$, the resulting exponents are $(E+g(t))/2$ and $E/2+d_\times(t)$. The accepted rate transfers of §§90–94, with the benchmark cap $E$, prove (100.6).
+
+For the stronger estimate, use the original unpinched Haar floor $F(q)$. Base Theorem 15.1 supplies
+
+$$
+ F(q)\le A_Tq^2+B_T,\qquad
+ A_T=e^{-ET+O(\log(T+1))},\qquad B_T=A_Te^{-cT}.
+ \tag{100.10}
+$$
+
+Let $F_\pm(q)=F_{Y_\pm}(q)$ in the same original eigenbases and with the same denominators (100.8). Then
+
+$$
+ F_-(q)\le Z_-,
+ \qquad
+ F_+(q)\le2F(q)+2F_-(q)
+          \le2A_Tq^2+2(B_T+Z_-).
+$$
+
+The simultaneous good-angle estimate is
+
+$$
+ F_+(q)\le L_Tq^2,\qquad L_T=\frac{r_Tk^2}{4}.
+$$
+
+Combining them gives
+
+$$
+ F_+(q)\le2A_Tq^2+
+             \min\{2(B_T+Z_-),L_Tq^2\}.
+ \tag{100.11}
+$$
+
+For positive $C,L$,
+
+$$
+ \int_0^\infty\min\{C,Lq^2\}\frac{dq}{q^2}=2\sqrt{CL}.
+$$
+
+Integrating (100.11) on $[0,1]$ and bounding the integral above one by $\|D_+\|_{\rm F}^2$ therefore yields
+
+$$
+\begin{aligned}
+ K(Y_+)
+ &=\int_0^\infty F_+(q)\frac{dq}{q^2}\\
+ &\le2A_T+2\sqrt{2L_T(B_T+Z_-)}
+       +\|D_+\|_{\rm F}^2\\
+ &\le2A_T+2\sqrt{2L_T(B_T+Z_-)}
+       +O\!\left(e^{-ET+O(\log(T+1))}\right).
+\end{aligned}
+\tag{100.12}
+$$
+
+The possible exponents in this good contribution are
+
+$$
+ E,\qquad \frac{E+c+g(t)}2,\qquad
+ \frac{E+g(t)}2+d_\times(t).
+$$
+
+The separate bad contribution in (100.9) has exponent $E/2+d_\times(t)$, which is no larger than the third exponent above. Using $K\le2K(Y_+)+2K(Y_-)$ and the same rate transfers proves exactly (100.7). In particular, the bad weighted-source exponent is $E/2+d_\times(t)$ rather than the former unweighted tail exponent. $\square$
+

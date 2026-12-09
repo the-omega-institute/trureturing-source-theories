@@ -1,0 +1,53 @@
+**Definition 100.1 (Constants and physical cross transfers).** First use the one-block experiment at $h=1$. Put
+
+$$
+\begin{aligned}
+ r&=\frac1{75},&
+ a&=\frac{24}{25},&
+ b&=\frac{79}{75},&
+ m&=\frac a3,&
+ R&=\frac ba=\frac{79}{72},&
+ L&=\frac{77}{75},\\
+ E&=E_{\rm pair}(1),&
+ N&=\lfloor T/7\rfloor,&
+ p&=p_{\rm inf}=\frac{224336663936}{5635986328125},\\
+ \beta&=\beta_{\rm pl}=\frac{7891499}{223466851793111},&
+ \kappa&=\sqrt{1-\beta},&
+ \varepsilon&=\frac1{2880}.
+\end{aligned}
+$$
+
+Define
+
+$$
+ c_\times=\frac{a-2\varepsilon}{a-\varepsilon}
+          =\frac{13814}{13819},\qquad
+ p_\times=c_\times p
+ =\frac{3098986675611904}{77883695068359375},
+$$
+
+and, for $0<t<p_\times$,
+
+$$
+ d_\times(t)=\frac17D_{\rm Bern}(t\Vert p_\times),\qquad
+ g(t)=-\frac{2t}{7}\log\kappa,
+$$
+
+where $D_{\rm Bern}(t\Vert u)=t\log(t/u)+(1-t)\log((1-t)/(1-u))$. All logarithms are natural.
+
+For a fixed original null transition $M$ and alternative transition $N_{\rm mat}$, let
+
+$$
+ H_{ij}=\sqrt{M_{ij}(N_{\rm mat})_{ij}},\qquad
+ \rho=\rho(H).
+$$
+
+An edge $(i,j)$ means $j\to i$. On a seven-edge bridge, let
+
+$$
+ I_{ij}=\langle v_{M,ij},P_{\rm inf}v_{N_{\rm mat},ij}\rangle,
+ \qquad U=H^7-I,
+$$
+
+where these local bridge vectors omit the stationary factor. Here $P_{\rm inf}$ is exactly the sum of the mutually orthogonal witness-plane projections of base §19. The original cut-tuple and witness-pattern projection $P_-$ retains fewer than $tN$ informative windows, and $P_+=I-P_-$.
+

@@ -1,0 +1,74 @@
+**Theorem 100.6 (Original segmented supplies at fixed contrast).** Fix $0<h\le1$, independently of $T$. Let the original deterministic supply have $B$ true stationary blocks of positive lengths $\ell_b$, with
+
+$$
+ T=\sum_b\ell_b,\qquad
+ N=\sum_b\lfloor\ell_b/7\rfloor,\qquad B=o(T).
+$$
+
+Under each hypothesis one original frame is shared across all true blocks. Set $E=E_{\rm pair}(h)$ and let $\kappa_{\rm plane}(h)$ be the actual witness-plane cosine. The same $\varepsilon,c_\times,p_\times$ work, and the bad-pattern cross amplitude for every original frame pair obeys
+
+$$
+ \sum_z\langle v_{M,z},P_-v_{N_{\rm mat},z}\rangle
+ \le c_\times^{-B}\rho^T
+       e^{-ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.17}
+$$
+
+The corresponding squared source, including the parity output and central substates, is bounded by
+
+$$
+ Z_-\le c_\times^{-2B}e^{-ET}
+               e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.18}
+$$
+
+With
+
+$$
+ g_h(t)=-\frac{2t}{7}\log\kappa_{\rm plane}(h),
+$$
+
+the two guaranteed exponent bounds are
+
+$$
+\begin{aligned}
+ a_{{\rm basic},h}
+ &=\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+g_h(t)}2,\frac E2+d_\times(t)\right\},\\
+ a_{{\rm cross},h}
+ &=\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+c_h+g_h(t)}2,\frac E2+d_\times(t)\right\},
+\end{aligned}
+\tag{100.19}
+$$
+
+where $c_h$ is the accepted fixed-$h$ remainder exponent of base Theorem 15.1.
+
+*Proof.* Across every original orientation and angle, the same orthogonal decomposition of the frame restrictions gives
+
+$$
+ \max\|M-N_{\rm mat}\|_{\rm F}^2
+ =r^2(4+h^2)\le5r^2.
+$$
+
+Thus the deficit estimate and Perron bound (100.3) remain valid with the same constants. The local path counts, witness supports and exact projector entry sums are unchanged. The original closure constants satisfy $C_\delta\ge1/3$, which remains above $S/(S+V)$ for both norm pairs, so the informative column lower bound $p$ is unchanged. The diagonal padding bound $H_{vv}\ge1/3$ also remains valid.
+
+Apply the transformed window moment separately inside each true block. Each block retains exactly its own stationary factor $1/3$ and its own endpoint sum. Returning from the transform costs at most $c_\times^{-1}$ per true block. Products over the shared fixed frame pair give (100.17), with total factor $\rho^T$. The original shared parity memory combines the block parities; nonnegativity from Lemma 100.2 still bounds the sum of squared endpoint/parity amplitudes by the square of their total. Integration and the same trace monotonicities prove (100.18).
+
+No new stationary preparation is inserted at an internal window cut. All endpoint labels, orientation masses and parity weights are the original ones. The relevant rank satisfies
+
+$$
+ r_T\le9^B\binom{T+8}{8},\qquad
+ \log r_T=o(T),
+$$
+
+and
+
+$$
+ N=T/7+O(B),\qquad \log c_\times^{-2B}=o(T).
+$$
+
+The accepted Haar remainder estimate has $A_T=e^{-ET+O_h(B+\log(T+1))}$ and $B_T=A_Te^{-c_hT}$. Repeating Theorem 100.4 therefore proves (100.19).
+
+The source estimate applies to every specified $B=o(T)$ supply; it requires no designated block of length proportional to $T$. The designated-block margin in Theorem 99.2 remains a separate hypothesis when that shortened-covariance comparison is invoked. No uniform conclusion is asserted when $h$ tends to zero with $T$. $\square$
+

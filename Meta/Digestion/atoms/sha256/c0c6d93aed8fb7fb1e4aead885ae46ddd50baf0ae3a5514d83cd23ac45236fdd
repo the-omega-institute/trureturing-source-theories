@@ -1,0 +1,102 @@
+**Lemma 100.2 (Informative mass and local parity positivity).** For every original physical frame pair,
+
+$$
+ \sum_i I_{ij}\ge p
+$$
+
+in each column. More strongly, for every seven-edge endpoint pair and every local directed-count parity $\eta$, the corresponding transfers satisfy
+
+$$
+ I_\eta\ge0,\qquad U_\eta=H^7_\eta-I_\eta\ge0.
+$$
+
+*Proof.* Each witness plane has projection
+
+$$
+ P_{\rm plane}=\frac{uu^*}{S}+\frac{vv^*}{V},
+$$
+
+where $u,v$ are nonnegative and disjointly supported, and $S=\|u\|^2$, $V=\|v\|^2$. Its matrix entries are therefore nonnegative. The two squared norm pairs are
+
+$$
+ (S,V)=\left(\frac{11}{5},\frac{20}{3}\right),\qquad (S,V)=(3,12).
+$$
+
+For a three-edge backbone, its cross contribution is
+
+$$
+ L^4\prod_{\text{backbone edges }e}H_e
+ \left[\frac{C_0C_1}{S}
+       +\frac{(1-C_0)(1-C_1)}{V}\right],
+$$
+
+with the original closure constants
+
+$$
+ C_\delta=\frac13+
+ \frac{r^2(1+\delta)^2}{6(1+2r)^2}.
+$$
+
+A padded two-edge backbone has the same bracket and its original padding factor $H_{vv}$. For both norm pairs, $C_0,C_1>S/(S+V)$. Writing $x=S/(S+V)$ gives the identity
+
+$$
+ \frac{C_0C_1}{S}+\frac{(1-C_0)(1-C_1)}{V}
+ =\frac1{S+V}
+  +\left(\frac1S+\frac1V\right)(C_0-x)(C_1-x)
+ \ge\frac1{S+V}.
+$$
+
+Every $H_e\ge m$, and every physical diagonal $H_{vv}\ge1/3$. Summing the two backbone choices and the three padding choices over the original endpoints yields exactly the base §19 column bound
+
+$$
+ \sum_i I_{ij}
+ \ge L^4\left[\frac{90}{133}m^3+\frac{2}{15}m^2\right]
+ =p.
+$$
+
+To prove positivity of the complementary transfer within each parity cell, enumerate the $3^8=6561$ seven-edge vertex words, retaining their endpoints and all nine directed-count parities. There are $36$ witness planes, and no endpoint/local-parity cell contains two planes. The complete distribution of cells containing a plane is
+
+| Total words in cell | Words in plane support | $(S,V)$ | Number of cells | $\mathbf1^*P_{\rm plane}\mathbf1$ |
+| --- | --- | --- | --- | --- |
+| $21$ | $14$ | $(11/5,20/3)$ | $6$ | $522/55$ |
+| $23$ | $14$ | $(11/5,20/3)$ | $12$ | $522/55$ |
+| $19$ | $6$ | $(3,12)$ | $12$ | $6$ |
+| $15$ | $6$ | $(3,12)$ | $6$ | $6$ |
+
+These counts can be reconstructed from the actual profile-average vectors. Each plane has three four-loop profiles and three paired two-loop profiles. On a three-edge backbone, the four-loop profile multiplicities are $(5,1,1)$ and the paired-profile multiplicities are $(3,3,1)$. The vector $u$ uses one copy of each four-loop profile average, while $v$ uses twice each paired-profile average. Consequently
+
+$$
+ S=\frac15+1+1=\frac{11}{5},\qquad
+ V=4\left(\frac13+\frac13+1\right)=\frac{20}{3}.
+$$
+
+For a padded backbone, one odd padding loop is fixed; after removing it, the same six even-loop profiles each have multiplicity one. Thus $S=3$ and $V=12$. In both cases $\sum u=3$, $\sum v=6$, and
+
+$$
+ \mathbf1^*P_{\rm plane}\mathbf1
+ =\frac9S+\frac{36}{V}
+ =\begin{cases}
+ 522/55,&\text{three-edge backbone},\\
+ 6,&\text{padded backbone}.
+ \end{cases}
+$$
+
+All profiles of a plane have the same local directed-count parity. Every physical word amplitude, without its stationary factor, lies between $m^{7/2}$ and $(b/3)^{7/2}$. Entrywise positivity of the plane projection therefore gives
+
+$$
+ I_\eta\le (b/3)^7\mathbf1^*P_{\rm plane}\mathbf1,
+ \qquad
+ H^7_\eta\ge(\#\text{ cell words})m^7.
+$$
+
+Hence, in every cell containing a plane,
+
+$$
+ \frac{I_\eta}{H^7_\eta}
+ \le
+ \max\left\{\frac{522}{55\cdot21},\frac6{15}\right\}R^7
+ =\frac{556913360598611}{643631001108480}<1.
+$$
+
+In cells without a plane, $I_\eta=0$. This proves $U_\eta\ge0$ in every local parity cell. The calculation uses the actual positive witness planes; it does not assume positivity of cross expectations for a general projection. $\square$
+

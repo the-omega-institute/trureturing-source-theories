@@ -1,0 +1,119 @@
+**Lemma 100.3 (Perron weighting and the actual bad-pattern source).** Let $A_H^\Pi,C_H^\Pi$ be the original Haar outputs with the genuine parity instrument, and let $Q_0,Q_1$ be the central physical substates of Definition 94.1. Then
+
+$$
+ \operatorname{Tr}(A_H^\Pi P_-C_H^\Pi P_-)
+ \le c_\times^{-2}e^{-ET}
+          e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.1}
+$$
+
+The same estimate holds for the unpinched Haar pair. In particular, with the original central synthesis maps,
+
+$$
+ Z_-:=\|W_0^*P_-W_1\|_{\rm F}^2
+ =\operatorname{Tr}(Q_0P_-Q_1P_-)
+ \le c_\times^{-2}e^{-ET}
+          e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.2}
+$$
+
+*Proof.* Write
+
+$$
+ H=S-D,\qquad S=\frac{M+N_{\rm mat}}2.
+$$
+
+The matrix $S$ is doubly stochastic, with every entry at least $a/3$, and
+
+$$
+ D_{ij}
+ =\frac{(M_{ij}-(N_{\rm mat})_{ij})^2}
+        {2(\sqrt{M_{ij}}+\sqrt{(N_{\rm mat})_{ij}})^2}
+ \le\frac{(M_{ij}-(N_{\rm mat})_{ij})^2}{8m}.
+$$
+
+The orthogonal symmetric-traceless and antisymmetric parts in the original two-dimensional frame chart give $\|M-N_{\rm mat}\|_{\rm F}^2\le5r^2$. Thus every column sum of $D$ is at most
+
+$$
+ \frac{5r^2}{8m}=\frac1{2880}=\varepsilon.
+$$
+
+The column sums of $H$ lie in $[1-\varepsilon,1]$, so Collatz–Wielandt gives
+
+$$
+ 1-\varepsilon\le\rho\le1.
+$$
+
+Choose a positive left Perron vector $w$, normalized by $\max_iw_i=1$, so $H^{\mathsf T}w=\rho w$. Put $\omega=\operatorname{osc}(w)=1-\min_iw_i$. Since $S$ has the common entry $a/3$, $S^{\mathsf T}$ contracts oscillation by $1-a$. Every coordinate of $D^{\mathsf T}w$ belongs to $[0,\varepsilon]$. Therefore
+
+$$
+ \rho\omega
+ =\operatorname{osc}(H^{\mathsf T}w)
+ \le(1-a)\omega+\varepsilon,
+$$
+
+and hence
+
+$$
+ \omega\le\frac{\varepsilon}{a-\varepsilon},
+ \qquad
+ \min_iw_i\ge1-\frac{\varepsilon}{a-\varepsilon}=c_\times.
+ \tag{100.3}
+$$
+
+Define the seven-edge Doob transforms
+
+$$
+ \widetilde I_{ij}
+   =\frac{w_iI_{ij}}{\rho^7w_j},
+ \qquad
+ \widetilde U_{ij}
+   =\frac{w_iU_{ij}}{\rho^7w_j}.
+$$
+
+Their sum is column stochastic. Both matrices, and all their local parity-resolved pieces, are nonnegative by Lemma 100.2. Moreover,
+
+$$
+ \sum_i\widetilde I_{ij}
+ \ge \frac{c_\times p}{\rho^7}\ge p_\times.
+ \tag{100.4}
+$$
+
+For $0<\xi<1$, the transformed window moment $\widetilde U+\xi\widetilde I$ has column sums at most $1-p_\times+p_\times\xi$. The remaining zero to six edges use the same Perron vector, through the one-edge transform $w_iH_{ij}/(\rho w_j)$.
+
+When the transformed products are returned to the original amplitudes, the telescoping boundary ratio costs at most $c_\times^{-1}$, and the total transfer factor is $\rho^T$. The stationary initial mass is still exactly $1/3$; its sum is $(1/3)\sum_j1=1$. The Chernoff bound for fewer than $tN$ informative windows therefore gives, for every original frame pair,
+
+$$
+\begin{aligned}
+ \sum_z\langle v_{M,z},P_-v_{N_{\rm mat},z}\rangle
+ &\le c_\times^{-1}\rho^T
+       \inf_{0<\xi<1}
+       \xi^{-tN}(1-p_\times+p_\times\xi)^N\\
+ &=c_\times^{-1}\rho^T
+       e^{-ND_{\rm Bern}(t\Vert p_\times)}.
+\end{aligned}
+\tag{100.5}
+$$
+
+Here the global path vectors include their original stationary factors.
+
+Expand the cut tuples, witness patterns and shared parity memory. Every endpoint/global-parity cross amplitude in this expansion is nonnegative: its factors are the nonnegative $I_\eta,U_\eta$ and positive remainder transitions. Their squared sum is consequently bounded by the square of their total in (100.5). Since
+
+$$
+ \rho^{2T}\le e^{-ET}
+$$
+
+for every null/alternative frame pair, integration against the independent original Haar priors proves (100.1). Both null orientations retain their original masses inside this integration; they have not been made orthogonal physical sectors. Omitting the parity memory gives the unpinched estimate.
+
+Finally, $Q_0\preceq A_H^\Pi$, $Q_1\preceq C_H^\Pi$, and $P_-$ commutes with the genuine parity instrument. Two successive trace monotonicities give
+
+$$
+\begin{aligned}
+ \operatorname{Tr}(Q_0P_-Q_1P_-)
+ &\le\operatorname{Tr}(A_H^\Pi P_-Q_1P_-)\\
+ &\le\operatorname{Tr}(A_H^\Pi P_-C_H^\Pi P_-).
+\end{aligned}
+$$
+
+The first comparison pairs $A_H^\Pi-Q_0$ with the positive operator $P_-Q_1P_-$; the second pairs $C_H^\Pi-Q_1$ with $P_-A_H^\Pi P_-$. No commutation of $Q_\delta$ with $P_-$ is required. This proves (100.2) with all physical sector masses included. $\square$
+

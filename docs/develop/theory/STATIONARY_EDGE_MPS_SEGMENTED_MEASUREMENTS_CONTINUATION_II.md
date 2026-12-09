@@ -89,3 +89,651 @@ are the class indicators. If $C_\delta$ is the sum of the absolute monomial coef
 These estimates retain the actual weighted cross source. Establishing rate $E$ still requires an upper bound on that source. The finite replay verifies the symbolic selectors and the path insertion and deletion multiplicities.
 
 ## 追加锚（本行以下为增补区）
+
+## 100. The original weighted cross-source filter
+
+This section supplements §§98–99 by estimating the actual weighted cross source of the original witness-plane filter. The original states, true blocks, shared frame, endpoint labels, orientation masses and parity weights are retained.
+
+**Definition 100.1 (Constants and physical cross transfers).** First use the one-block experiment at $h=1$. Put
+
+$$
+\begin{aligned}
+ r&=\frac1{75},&
+ a&=\frac{24}{25},&
+ b&=\frac{79}{75},&
+ m&=\frac a3,&
+ R&=\frac ba=\frac{79}{72},&
+ L&=\frac{77}{75},\\
+ E&=E_{\rm pair}(1),&
+ N&=\lfloor T/7\rfloor,&
+ p&=p_{\rm inf}=\frac{224336663936}{5635986328125},\\
+ \beta&=\beta_{\rm pl}=\frac{7891499}{223466851793111},&
+ \kappa&=\sqrt{1-\beta},&
+ \varepsilon&=\frac1{2880}.
+\end{aligned}
+$$
+
+Define
+
+$$
+ c_\times=\frac{a-2\varepsilon}{a-\varepsilon}
+          =\frac{13814}{13819},\qquad
+ p_\times=c_\times p
+ =\frac{3098986675611904}{77883695068359375},
+$$
+
+and, for $0<t<p_\times$,
+
+$$
+ d_\times(t)=\frac17D_{\rm Bern}(t\Vert p_\times),\qquad
+ g(t)=-\frac{2t}{7}\log\kappa,
+$$
+
+where $D_{\rm Bern}(t\Vert u)=t\log(t/u)+(1-t)\log((1-t)/(1-u))$. All logarithms are natural.
+
+For a fixed original null transition $M$ and alternative transition $N_{\rm mat}$, let
+
+$$
+ H_{ij}=\sqrt{M_{ij}(N_{\rm mat})_{ij}},\qquad
+ \rho=\rho(H).
+$$
+
+An edge $(i,j)$ means $j\to i$. On a seven-edge bridge, let
+
+$$
+ I_{ij}=\langle v_{M,ij},P_{\rm inf}v_{N_{\rm mat},ij}\rangle,
+ \qquad U=H^7-I,
+$$
+
+where these local bridge vectors omit the stationary factor. Here $P_{\rm inf}$ is exactly the sum of the mutually orthogonal witness-plane projections of base §19. The original cut-tuple and witness-pattern projection $P_-$ retains fewer than $tN$ informative windows, and $P_+=I-P_-$.
+
+**Lemma 100.2 (Informative mass and local parity positivity).** For every original physical frame pair,
+
+$$
+ \sum_i I_{ij}\ge p
+$$
+
+in each column. More strongly, for every seven-edge endpoint pair and every local directed-count parity $\eta$, the corresponding transfers satisfy
+
+$$
+ I_\eta\ge0,\qquad U_\eta=H^7_\eta-I_\eta\ge0.
+$$
+
+*Proof.* Each witness plane has projection
+
+$$
+ P_{\rm plane}=\frac{uu^*}{S}+\frac{vv^*}{V},
+$$
+
+where $u,v$ are nonnegative and disjointly supported, and $S=\|u\|^2$, $V=\|v\|^2$. Its matrix entries are therefore nonnegative. The two squared norm pairs are
+
+$$
+ (S,V)=\left(\frac{11}{5},\frac{20}{3}\right),\qquad (S,V)=(3,12).
+$$
+
+For a three-edge backbone, its cross contribution is
+
+$$
+ L^4\prod_{\text{backbone edges }e}H_e
+ \left[\frac{C_0C_1}{S}
+       +\frac{(1-C_0)(1-C_1)}{V}\right],
+$$
+
+with the original closure constants
+
+$$
+ C_\delta=\frac13+
+ \frac{r^2(1+\delta)^2}{6(1+2r)^2}.
+$$
+
+A padded two-edge backbone has the same bracket and its original padding factor $H_{vv}$. For both norm pairs, $C_0,C_1>S/(S+V)$. Writing $x=S/(S+V)$ gives the identity
+
+$$
+ \frac{C_0C_1}{S}+\frac{(1-C_0)(1-C_1)}{V}
+ =\frac1{S+V}
+  +\left(\frac1S+\frac1V\right)(C_0-x)(C_1-x)
+ \ge\frac1{S+V}.
+$$
+
+Every $H_e\ge m$, and every physical diagonal $H_{vv}\ge1/3$. Summing the two backbone choices and the three padding choices over the original endpoints yields exactly the base §19 column bound
+
+$$
+ \sum_i I_{ij}
+ \ge L^4\left[\frac{90}{133}m^3+\frac{2}{15}m^2\right]
+ =p.
+$$
+
+To prove positivity of the complementary transfer within each parity cell, enumerate the $3^8=6561$ seven-edge vertex words, retaining their endpoints and all nine directed-count parities. There are $36$ witness planes, and no endpoint/local-parity cell contains two planes. The complete distribution of cells containing a plane is
+
+| Total words in cell | Words in plane support | $(S,V)$ | Number of cells | $\mathbf1^*P_{\rm plane}\mathbf1$ |
+| --- | --- | --- | --- | --- |
+| $21$ | $14$ | $(11/5,20/3)$ | $6$ | $522/55$ |
+| $23$ | $14$ | $(11/5,20/3)$ | $12$ | $522/55$ |
+| $19$ | $6$ | $(3,12)$ | $12$ | $6$ |
+| $15$ | $6$ | $(3,12)$ | $6$ | $6$ |
+
+These counts can be reconstructed from the actual profile-average vectors. Each plane has three four-loop profiles and three paired two-loop profiles. On a three-edge backbone, the four-loop profile multiplicities are $(5,1,1)$ and the paired-profile multiplicities are $(3,3,1)$. The vector $u$ uses one copy of each four-loop profile average, while $v$ uses twice each paired-profile average. Consequently
+
+$$
+ S=\frac15+1+1=\frac{11}{5},\qquad
+ V=4\left(\frac13+\frac13+1\right)=\frac{20}{3}.
+$$
+
+For a padded backbone, one odd padding loop is fixed; after removing it, the same six even-loop profiles each have multiplicity one. Thus $S=3$ and $V=12$. In both cases $\sum u=3$, $\sum v=6$, and
+
+$$
+ \mathbf1^*P_{\rm plane}\mathbf1
+ =\frac9S+\frac{36}{V}
+ =\begin{cases}
+ 522/55,&\text{three-edge backbone},\\
+ 6,&\text{padded backbone}.
+ \end{cases}
+$$
+
+All profiles of a plane have the same local directed-count parity. Every physical word amplitude, without its stationary factor, lies between $m^{7/2}$ and $(b/3)^{7/2}$. Entrywise positivity of the plane projection therefore gives
+
+$$
+ I_\eta\le (b/3)^7\mathbf1^*P_{\rm plane}\mathbf1,
+ \qquad
+ H^7_\eta\ge(\#\text{ cell words})m^7.
+$$
+
+Hence, in every cell containing a plane,
+
+$$
+ \frac{I_\eta}{H^7_\eta}
+ \le
+ \max\left\{\frac{522}{55\cdot21},\frac6{15}\right\}R^7
+ =\frac{556913360598611}{643631001108480}<1.
+$$
+
+In cells without a plane, $I_\eta=0$. This proves $U_\eta\ge0$ in every local parity cell. The calculation uses the actual positive witness planes; it does not assume positivity of cross expectations for a general projection. $\square$
+
+**Lemma 100.3 (Perron weighting and the actual bad-pattern source).** Let $A_H^\Pi,C_H^\Pi$ be the original Haar outputs with the genuine parity instrument, and let $Q_0,Q_1$ be the central physical substates of Definition 94.1. Then
+
+$$
+ \operatorname{Tr}(A_H^\Pi P_-C_H^\Pi P_-)
+ \le c_\times^{-2}e^{-ET}
+          e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.1}
+$$
+
+The same estimate holds for the unpinched Haar pair. In particular, with the original central synthesis maps,
+
+$$
+ Z_-:=\|W_0^*P_-W_1\|_{\rm F}^2
+ =\operatorname{Tr}(Q_0P_-Q_1P_-)
+ \le c_\times^{-2}e^{-ET}
+          e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.2}
+$$
+
+*Proof.* Write
+
+$$
+ H=S-D,\qquad S=\frac{M+N_{\rm mat}}2.
+$$
+
+The matrix $S$ is doubly stochastic, with every entry at least $a/3$, and
+
+$$
+ D_{ij}
+ =\frac{(M_{ij}-(N_{\rm mat})_{ij})^2}
+        {2(\sqrt{M_{ij}}+\sqrt{(N_{\rm mat})_{ij}})^2}
+ \le\frac{(M_{ij}-(N_{\rm mat})_{ij})^2}{8m}.
+$$
+
+The orthogonal symmetric-traceless and antisymmetric parts in the original two-dimensional frame chart give $\|M-N_{\rm mat}\|_{\rm F}^2\le5r^2$. Thus every column sum of $D$ is at most
+
+$$
+ \frac{5r^2}{8m}=\frac1{2880}=\varepsilon.
+$$
+
+The column sums of $H$ lie in $[1-\varepsilon,1]$, so Collatz–Wielandt gives
+
+$$
+ 1-\varepsilon\le\rho\le1.
+$$
+
+Choose a positive left Perron vector $w$, normalized by $\max_iw_i=1$, so $H^{\mathsf T}w=\rho w$. Put $\omega=\operatorname{osc}(w)=1-\min_iw_i$. Since $S$ has the common entry $a/3$, $S^{\mathsf T}$ contracts oscillation by $1-a$. Every coordinate of $D^{\mathsf T}w$ belongs to $[0,\varepsilon]$. Therefore
+
+$$
+ \rho\omega
+ =\operatorname{osc}(H^{\mathsf T}w)
+ \le(1-a)\omega+\varepsilon,
+$$
+
+and hence
+
+$$
+ \omega\le\frac{\varepsilon}{a-\varepsilon},
+ \qquad
+ \min_iw_i\ge1-\frac{\varepsilon}{a-\varepsilon}=c_\times.
+ \tag{100.3}
+$$
+
+Define the seven-edge Doob transforms
+
+$$
+ \widetilde I_{ij}
+   =\frac{w_iI_{ij}}{\rho^7w_j},
+ \qquad
+ \widetilde U_{ij}
+   =\frac{w_iU_{ij}}{\rho^7w_j}.
+$$
+
+Their sum is column stochastic. Both matrices, and all their local parity-resolved pieces, are nonnegative by Lemma 100.2. Moreover,
+
+$$
+ \sum_i\widetilde I_{ij}
+ \ge \frac{c_\times p}{\rho^7}\ge p_\times.
+ \tag{100.4}
+$$
+
+For $0<\xi<1$, the transformed window moment $\widetilde U+\xi\widetilde I$ has column sums at most $1-p_\times+p_\times\xi$. The remaining zero to six edges use the same Perron vector, through the one-edge transform $w_iH_{ij}/(\rho w_j)$.
+
+When the transformed products are returned to the original amplitudes, the telescoping boundary ratio costs at most $c_\times^{-1}$, and the total transfer factor is $\rho^T$. The stationary initial mass is still exactly $1/3$; its sum is $(1/3)\sum_j1=1$. The Chernoff bound for fewer than $tN$ informative windows therefore gives, for every original frame pair,
+
+$$
+\begin{aligned}
+ \sum_z\langle v_{M,z},P_-v_{N_{\rm mat},z}\rangle
+ &\le c_\times^{-1}\rho^T
+       \inf_{0<\xi<1}
+       \xi^{-tN}(1-p_\times+p_\times\xi)^N\\
+ &=c_\times^{-1}\rho^T
+       e^{-ND_{\rm Bern}(t\Vert p_\times)}.
+\end{aligned}
+\tag{100.5}
+$$
+
+Here the global path vectors include their original stationary factors.
+
+Expand the cut tuples, witness patterns and shared parity memory. Every endpoint/global-parity cross amplitude in this expansion is nonnegative: its factors are the nonnegative $I_\eta,U_\eta$ and positive remainder transitions. Their squared sum is consequently bounded by the square of their total in (100.5). Since
+
+$$
+ \rho^{2T}\le e^{-ET}
+$$
+
+for every null/alternative frame pair, integration against the independent original Haar priors proves (100.1). Both null orientations retain their original masses inside this integration; they have not been made orthogonal physical sectors. Omitting the parity memory gives the unpinched estimate.
+
+Finally, $Q_0\preceq A_H^\Pi$, $Q_1\preceq C_H^\Pi$, and $P_-$ commutes with the genuine parity instrument. Two successive trace monotonicities give
+
+$$
+\begin{aligned}
+ \operatorname{Tr}(Q_0P_-Q_1P_-)
+ &\le\operatorname{Tr}(A_H^\Pi P_-Q_1P_-)\\
+ &\le\operatorname{Tr}(A_H^\Pi P_-C_H^\Pi P_-).
+\end{aligned}
+$$
+
+The first comparison pairs $A_H^\Pi-Q_0$ with the positive operator $P_-Q_1P_-$; the second pairs $C_H^\Pi-Q_1$ with $P_-A_H^\Pi P_-$. No commutation of $Q_\delta$ with $P_-$ is required. This proves (100.2) with all physical sector masses included. $\square$
+
+**Theorem 100.4 (Two guaranteed weighted-source exponent bounds).** The original Haar ridge functional, central $K_p$ at $p=e^{-ET}$, dyadic energy of §94 and original minimax error have exponent at least
+
+$$
+ a_{\rm basic}
+ =\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+g(t)}2,\frac E2+d_\times(t)\right\}.
+ \tag{100.6}
+$$
+
+Retaining the accepted positive remainder exponent $c$ of base Theorem 15.1 gives the stronger guarantee
+
+$$
+ a_{\rm cross}
+ =\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+c+g(t)}2,\frac E2+d_\times(t)\right\}.
+ \tag{100.7}
+$$
+
+*Proof.* For each physical pair being estimated, use its original sectorwise class eigenbases, with eigenvalues $\lambda_a,\mu_b$ including their physical masses. Set
+
+$$
+ Y_{\pm,ab}=\langle a_a,P_\pm b_b\rangle,\qquad
+ D_{\pm,ab}=\sqrt{\lambda_a\mu_b}\,Y_{\pm,ab},
+ \qquad D=D_++D_-.
+$$
+
+Throughout this proof the denominators are the original ones:
+
+$$
+\begin{aligned}
+ K_p(Y)&=\sum_{a,b}
+  \frac{\lambda_a\mu_b|Y_{ab}|^2}{\lambda_a+\mu_b+p},
+ & K(Y)&=K_0(Y),\\
+ F_Y(q)&=\sum_{a,b}
+  \frac{\lambda_a\mu_bq^2|Y_{ab}|^2}
+       {(\lambda_a+\mu_b+q)^2}.
+\end{aligned}
+\tag{100.8}
+$$
+
+The sums include the original sectors, and zero eigenvalues contribute zero. The split does not replace these bases by eigenbases of compressed operators.
+
+Let $r_T$ be the sum of the smaller sector ranks and $k=\kappa^{tN}$. The physical good-angle bound and contraction of $P_-$ give
+
+$$
+ \|Y_+\|_{\rm F}\le\sqrt{r_T}\,k,\qquad
+ \|Y_-\|_{\rm F}\le\sqrt{r_T}.
+$$
+
+The scalar inequality $\lambda\mu/(\lambda+\mu)\le\sqrt{\lambda\mu}/2$ and Cauchy–Schwarz yield
+
+$$
+ K_p(Y_+)\le\frac{\sqrt{r_T}\,k}{2}\|D_+\|_{\rm F},
+ \qquad
+ K_p(Y_-)\le\frac{\sqrt{r_T}}2\|D_-\|_{\rm F}.
+ \tag{100.9}
+$$
+
+The bare overlap bound gives $\|D\|_{\rm F}^2\le R^2e^{-ET}$, while Lemma 100.3 gives $\|D_-\|_{\rm F}^2\le Z_-$. Thus
+
+$$
+ \|D_+\|_{\rm F}\le Re^{-ET/2}+\sqrt{Z_-}.
+$$
+
+Apply the triangle inequality in the weighted $K_p$ seminorm, followed by $K_p(Y_++Y_-)\le2K_p(Y_+)+2K_p(Y_-)$. Since $r_T$ is polynomial and $N=T/7+O(1)$, the resulting exponents are $(E+g(t))/2$ and $E/2+d_\times(t)$. The accepted rate transfers of §§90–94, with the benchmark cap $E$, prove (100.6).
+
+For the stronger estimate, use the original unpinched Haar floor $F(q)$. Base Theorem 15.1 supplies
+
+$$
+ F(q)\le A_Tq^2+B_T,\qquad
+ A_T=e^{-ET+O(\log(T+1))},\qquad B_T=A_Te^{-cT}.
+ \tag{100.10}
+$$
+
+Let $F_\pm(q)=F_{Y_\pm}(q)$ in the same original eigenbases and with the same denominators (100.8). Then
+
+$$
+ F_-(q)\le Z_-,
+ \qquad
+ F_+(q)\le2F(q)+2F_-(q)
+          \le2A_Tq^2+2(B_T+Z_-).
+$$
+
+The simultaneous good-angle estimate is
+
+$$
+ F_+(q)\le L_Tq^2,\qquad L_T=\frac{r_Tk^2}{4}.
+$$
+
+Combining them gives
+
+$$
+ F_+(q)\le2A_Tq^2+
+             \min\{2(B_T+Z_-),L_Tq^2\}.
+ \tag{100.11}
+$$
+
+For positive $C,L$,
+
+$$
+ \int_0^\infty\min\{C,Lq^2\}\frac{dq}{q^2}=2\sqrt{CL}.
+$$
+
+Integrating (100.11) on $[0,1]$ and bounding the integral above one by $\|D_+\|_{\rm F}^2$ therefore yields
+
+$$
+\begin{aligned}
+ K(Y_+)
+ &=\int_0^\infty F_+(q)\frac{dq}{q^2}\\
+ &\le2A_T+2\sqrt{2L_T(B_T+Z_-)}
+       +\|D_+\|_{\rm F}^2\\
+ &\le2A_T+2\sqrt{2L_T(B_T+Z_-)}
+       +O\!\left(e^{-ET+O(\log(T+1))}\right).
+\end{aligned}
+\tag{100.12}
+$$
+
+The possible exponents in this good contribution are
+
+$$
+ E,\qquad \frac{E+c+g(t)}2,\qquad
+ \frac{E+g(t)}2+d_\times(t).
+$$
+
+The separate bad contribution in (100.9) has exponent $E/2+d_\times(t)$, which is no larger than the third exponent above. Using $K\le2K(Y_+)+2K(Y_-)$ and the same rate transfers proves exactly (100.7). In particular, the bad weighted-source exponent is $E/2+d_\times(t)$ rather than the former unweighted tail exponent. $\square$
+
+**Corollary 100.5 (Explicit gain and comparison for the same witness cosine).** At $h=1$,
+
+$$
+ a_{\rm basic}\ge\frac E2+\eta_{\rm new},\qquad
+ \eta_{\rm new}=\frac{1989}{50000}\frac{\beta_{\rm pl}}{14}
+              =1.00342\ldots\times10^{-10}.
+ \tag{100.13}
+$$
+
+This exceeds the previous explicit gain $9.08073\ldots\times10^{-11}$. For the same witness-plane cosine and the same accepted $c$, (100.7) strictly improves the optimized bound of Theorem 98.2 whenever that bound is below $E$.
+
+*Proof.* Take $t=1989/50000$. Exact rational arithmetic gives $0<t<p_\times<1/2$ and
+
+$$
+ \frac{(p_\times-t)^2}{14p_\times(1-p_\times)}
+ >\frac{t\beta_{\rm pl}}{14}.
+ \tag{100.14}
+$$
+
+Integrating the Bernoulli entropy second derivative gives
+
+$$
+ d_\times(t)\ge
+ \frac{(p_\times-t)^2}{14p_\times(1-p_\times)}
+ >\frac{t\beta_{\rm pl}}{14}.
+$$
+
+Also,
+
+$$
+ \frac{g(t)}2
+ =-\frac{t}{14}\log(1-\beta_{\rm pl})
+ \ge\frac{t\beta_{\rm pl}}{14}.
+$$
+
+The original bracket
+
+$$
+ E_{\min}=\frac2{49375}\le E\le\frac{158}{3110321}
+$$
+
+satisfies $E_{\min}/2>t\beta_{\rm pl}/14$. Substitution in (100.6) proves (100.13). The exact comparison with the old gain is
+
+$$
+ \frac{t\beta_{\rm pl}}{14}
+ >\frac{10146213}{111733425896555500};
+$$
+
+the decimal values are not used to establish strictness.
+
+For the optimized comparison, put
+
+$$
+ d(t)=\frac17D_{\rm Bern}(t\Vert p),\qquad
+ \Delta_\times=\frac{p-p_\times}{7(1-p)}.
+$$
+
+For $0\le t\le p_\times$,
+
+$$
+\begin{aligned}
+ d(t)-d_\times(t)
+ &=\frac17\left[
+ t\log\frac{p_\times}{p}
+ +(1-t)\log\frac{1-p_\times}{1-p}\right]\\
+ &\le\Delta_\times.
+\end{aligned}
+\tag{100.15}
+$$
+
+The first logarithmic term is nonpositive; the second is bounded using $\log(1+x)\le x$. Exact arithmetic gives
+
+$$
+ \Delta_\times<E_{\min}/2,\qquad
+ d(p_\times)\le\Delta_\times<E_{\min}/2.
+$$
+
+Suppose the old optimized value for this same cosine and $c$ is below $E$. Its unique crossing $t_{\rm old}$ satisfies
+
+$$
+ d(t_{\rm old})
+ =\frac{E+c+g(t_{\rm old})}{2}\ge E/2.
+$$
+
+Since $d$ decreases and $d(p_\times)<E/2$, one has $t_{\rm old}<p_\times$. At that crossing,
+
+$$
+ \frac E2+d_\times(t_{\rm old})
+ \ge d(t_{\rm old})+\frac E2-\Delta_\times
+ >d(t_{\rm old}).
+$$
+
+Thus the new decreasing term lies strictly above the common increasing term there. Increasing $t$ slightly strictly improves the new minimum, provided the old value is below its cap $E$.
+
+There is a unique $t_\times\in(0,p_\times)$ with $d_\times(t_\times)=E/2$. Consequently the lower bound (100.7) reaches $E$ if and only if
+
+$$
+ c+g(t_\times)\ge E.
+ \tag{100.16}
+$$
+
+Equivalently, a sufficient threshold $t$ must satisfy both $d_\times(t)\ge E/2$ and $c+g(t)\ge E$.
+
+This comparison uses the same witness-plane filter on both sides. A potentially smaller accepted intersection-projector cosine from base §19 cannot replace the plane cosine here without proving the corresponding positive local and parity-resolved cross transfers. The safe combined result is the maximum of the previously accepted bounds and the new witness-plane bound. $\square$
+
+**Theorem 100.6 (Original segmented supplies at fixed contrast).** Fix $0<h\le1$, independently of $T$. Let the original deterministic supply have $B$ true stationary blocks of positive lengths $\ell_b$, with
+
+$$
+ T=\sum_b\ell_b,\qquad
+ N=\sum_b\lfloor\ell_b/7\rfloor,\qquad B=o(T).
+$$
+
+Under each hypothesis one original frame is shared across all true blocks. Set $E=E_{\rm pair}(h)$ and let $\kappa_{\rm plane}(h)$ be the actual witness-plane cosine. The same $\varepsilon,c_\times,p_\times$ work, and the bad-pattern cross amplitude for every original frame pair obeys
+
+$$
+ \sum_z\langle v_{M,z},P_-v_{N_{\rm mat},z}\rangle
+ \le c_\times^{-B}\rho^T
+       e^{-ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.17}
+$$
+
+The corresponding squared source, including the parity output and central substates, is bounded by
+
+$$
+ Z_-\le c_\times^{-2B}e^{-ET}
+               e^{-2ND_{\rm Bern}(t\Vert p_\times)}.
+ \tag{100.18}
+$$
+
+With
+
+$$
+ g_h(t)=-\frac{2t}{7}\log\kappa_{\rm plane}(h),
+$$
+
+the two guaranteed exponent bounds are
+
+$$
+\begin{aligned}
+ a_{{\rm basic},h}
+ &=\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+g_h(t)}2,\frac E2+d_\times(t)\right\},\\
+ a_{{\rm cross},h}
+ &=\sup_{0<t<p_\times}
+   \min\left\{E,\frac{E+c_h+g_h(t)}2,\frac E2+d_\times(t)\right\},
+\end{aligned}
+\tag{100.19}
+$$
+
+where $c_h$ is the accepted fixed-$h$ remainder exponent of base Theorem 15.1.
+
+*Proof.* Across every original orientation and angle, the same orthogonal decomposition of the frame restrictions gives
+
+$$
+ \max\|M-N_{\rm mat}\|_{\rm F}^2
+ =r^2(4+h^2)\le5r^2.
+$$
+
+Thus the deficit estimate and Perron bound (100.3) remain valid with the same constants. The local path counts, witness supports and exact projector entry sums are unchanged. The original closure constants satisfy $C_\delta\ge1/3$, which remains above $S/(S+V)$ for both norm pairs, so the informative column lower bound $p$ is unchanged. The diagonal padding bound $H_{vv}\ge1/3$ also remains valid.
+
+Apply the transformed window moment separately inside each true block. Each block retains exactly its own stationary factor $1/3$ and its own endpoint sum. Returning from the transform costs at most $c_\times^{-1}$ per true block. Products over the shared fixed frame pair give (100.17), with total factor $\rho^T$. The original shared parity memory combines the block parities; nonnegativity from Lemma 100.2 still bounds the sum of squared endpoint/parity amplitudes by the square of their total. Integration and the same trace monotonicities prove (100.18).
+
+No new stationary preparation is inserted at an internal window cut. All endpoint labels, orientation masses and parity weights are the original ones. The relevant rank satisfies
+
+$$
+ r_T\le9^B\binom{T+8}{8},\qquad
+ \log r_T=o(T),
+$$
+
+and
+
+$$
+ N=T/7+O(B),\qquad \log c_\times^{-2B}=o(T).
+$$
+
+The accepted Haar remainder estimate has $A_T=e^{-ET+O_h(B+\log(T+1))}$ and $B_T=A_Te^{-c_hT}$. Repeating Theorem 100.4 therefore proves (100.19).
+
+The source estimate applies to every specified $B=o(T)$ supply; it requires no designated block of length proportional to $T$. The designated-block margin in Theorem 99.2 remains a separate hypothesis when that shortened-covariance comparison is invoked. No uniform conclusion is asserted when $h$ tends to zero with $T$. $\square$
+
+**Theorem 100.7 (Literal common-floor bound).** For the original unpinched physical floor, any fixed $0<h\le1$, every finite original segmented supply, every $0<t<p_\times$ and every common $q>0$,
+
+$$
+ F(q)\le
+ \frac{r_T}{2}q^2\kappa_{\rm plane}(h)^{2tN}
+ +2c_\times^{-2B}
+       \exp\!\left[-ET-2ND_{\rm Bern}(t\Vert p_\times)\right],
+ \qquad
+ r_T\le9^B\binom{T+8}{8}.
+ \tag{100.20}
+$$
+
+This holds for arbitrary independent original Borel frame priors, including singular, atomic and supply-dependent priors. For each specified $B=o(T)$ sequence and fixed $s\ge0$,
+
+$$
+ F(e^{-sT})
+ \le\exp\!\left[
+ -T\min\{2s+g_h(t),E+2d_\times(t)\}+o(T)\right].
+ \tag{100.21}
+$$
+
+In particular, the target upper rate $E+s$ follows at any fixed $s$ for which some $0<t<p_\times$ satisfies
+
+$$
+ s+g_h(t)\ge E,\qquad 2d_\times(t)\ge s.
+ \tag{100.22}
+$$
+
+The original cumulative weight satisfies $W(q)\le4F(q)$.
+
+*Proof.* Keep the original eigenbases and the literal common denominator $\lambda+\mu+q$ in (100.8). The good-angle estimate and $\lambda\mu/(\lambda+\mu+q)^2\le1/4$ give
+
+$$
+ F_+(q)\le\frac{r_Tq^2}{4}
+                \kappa_{\rm plane}(h)^{2tN}.
+$$
+
+The floor factor is at most one on the bad cross source, so $F_-(q)\le Z_-$. The weighted triangle inequality squared gives
+
+$$
+ F(q)\le2F_+(q)+2F_-(q).
+$$
+
+Substituting (100.18) proves the exact constants in (100.20). Every local positivity, cross-transfer and angle estimate holds before prior integration, uniformly for each original frame pair. Thus the proof permits arbitrary independent Borel priors and retains their actual physical masses.
+
+Now use $N=T/7+O(B)$ and the subexponential rank and Perron prefactors to obtain (100.21). The two terms have rate at least $E+s$ precisely under the sufficient inequalities (100.22). Finally, on $\lambda+\mu\le q$, the floor multiplier $q^2/(\lambda+\mu+q)^2$ is at least $1/4$, proving $W(q)\le4F(q)$. $\square$
+
+**Remark 100.8 (Remaining rate gaps and replay evidence).** The source estimates (100.2) and (100.18), the two energy bounds (100.6)–(100.7), and the literal floor bound (100.20) are additional admissible bounds. They are to be maximized with the previously accepted bounds.
+
+The numerical condition (100.16) has not been verified for the unknown accepted $c$; at fixed $h$ the corresponding comparison with $c_h$ is likewise unproved. Thus these estimates do not establish the full rate $E$ for the original minimax problem, and they do not establish a slower subsequence.
+
+For the literal floor, (100.22) supplies a sufficient range of fixed scales. It does not prove that this range joins all scales already controlled by the accepted remainder estimate. Base Theorem 15.1 retains its original hypotheses and conclusions: arbitrary independent priors have the linear small-floor bound, Haar alternative priors have the quadratic bound, and for both Haar priors the exact rate $E+2s$ is already known on
+
+$$
+ 0\le s\le s_0(h)=\min\{E/3,c_h/2\}.
+$$
+
+No new comparison closing every remaining positive small-$s$ scale is supplied here. At $s=0$, the bare overlap bound already gives rate $E$ for $F(1)$, although the first term of this particular filter estimate has only rate $g_h(t)$. That limitation of the displayed filter bound does not remove the accepted boundary estimate.
+
+The bandwidth-two multiplication operators of §99 still require control in the actual shortened-covariance seminorm. Ordinary Euclidean bounds on their coefficients or operator norms do not prove that missing covariance bound. The present weighted-source estimate preserves the original experiment and introduces neither Fourier diagonalization nor an extra preparation or full-count measurement.
+
+The derivation and separate audit are dated 10 December 2026 at Theory pin `364c86a4a837c3310f64ba1da35d90b0bdace64f`. The [exact replay](../mps-weighted-cross-source-100/replay.py) checks every local endpoint/parity cell and the rational transfer, entropy and gain comparisons. The [independent replay](../mps-weighted-cross-source-100/independent-replay.py) reconstructs the actual profile-average vectors over all $6561$ vertex words, verifies all $36$ planes and their exact projector entry sums, and obtains the universal complementary-transfer ratio $556913360598611/643631001108480<1$. The recorded audit reports a successful exact replay and independently verifies the weighted-source and integration arguments. These are mathematical and finite exact-arithmetic checks; they do not constitute Lean/kernel verification or official acceptance.
+
+## 追加锚（本行以下为增补区）

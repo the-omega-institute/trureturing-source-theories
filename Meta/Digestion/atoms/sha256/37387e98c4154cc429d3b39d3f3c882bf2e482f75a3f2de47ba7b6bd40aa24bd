@@ -1,0 +1,64 @@
+**Lemma 100.2 (Informative mass and local parity positivity).** For every original physical frame pair,
+
+$$
+ \sum_i I_{ij}\ge p
+$$
+
+in each column. More strongly, for every seven-edge endpoint pair and every local directed-count parity $\eta$, the corresponding transfers satisfy
+
+$$
+ I_\eta\ge0,\qquad U_\eta=H^7_\eta-I_\eta\ge0.
+$$
+
+*Proof.* Each witness plane has projection
+
+$$
+ P_{\rm plane}=\frac{uu^*}{S}+\frac{vv^*}{V},
+$$
+
+where $u,v$ are nonnegative and disjointly supported, and $S=\|u\|^2$, $V=\|v\|^2$. Its matrix entries are therefore nonnegative. The two squared norm pairs are
+
+$$
+ (S,V)=\left(\frac{11}{5},\frac{20}{3}\right),\qquad (S,V)=(3,12).
+$$
+
+For a three-edge backbone, its cross contribution is
+
+$$
+ L^4\prod_{\text{backbone edges }e}H_e
+ \left[\frac{C_0C_1}{S}
+       +\frac{(1-C_0)(1-C_1)}{V}\right],
+$$
+
+with the original closure constants
+
+$$
+ C_\delta=\frac13+
+ \frac{r^2(1+\delta)^2}{6(1+2r)^2}.
+$$
+
+A padded two-edge backbone has the same bracket and its original padding factor $H_{vv}$. For both norm pairs, $C_0,C_1>S/(S+V)$. Writing $x=S/(S+V)$ gives the identity
+
+$$
+ \frac{C_0C_1}{S}+\frac{(1-C_0)(1-C_1)}{V}
+ =\frac1{S+V}
+  +\left(\frac1S+\frac1V\right)(C_0-x)(C_1-x)
+ \ge\frac1{S+V}.
+$$
+
+Every $H_e\ge m$, and every physical diagonal $H_{vv}\ge1/3$. Summing the two backbone choices and the three padding choices over the original endpoints yields exactly the base §19 column bound
+
+$$
+ \sum_i I_{ij}
+ \ge L^4\left[\frac{90}{133}m^3+\frac{2}{15}m^2\right]
+ =p.
+$$
+
+To prove positivity of the complementary transfer within each parity cell, enumerate the $3^8=6561$ seven-edge vertex words, retaining their endpoints and all nine directed-count parities. There are $36$ witness planes, and no endpoint/local-parity cell contains two planes. The complete distribution of cells containing a plane is
+
+| Total words in cell | Words in plane support | $(S,V)$ | Number of cells | $\mathbf1^*P_{\rm plane}\mathbf1$ |
+| --- | --- | --- | --- | --- |
+| $21$ | $14$ | $(11/5,20/3)$ | $6$ | $522/55$ |
+| $23$ | $14$ | $(11/5,20/3)$ | $12$ | $522/55$ |
+| $19$ | $6$ | $(3,12)$ | $12$ | $6$ |
+| $15$ | $6$ | $(3,12)$ | $6$ | $6$ |
