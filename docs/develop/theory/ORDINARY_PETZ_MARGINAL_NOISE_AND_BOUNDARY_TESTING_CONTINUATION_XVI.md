@@ -3943,3 +3943,88 @@ The square-root function of the posterior in this display is Lipschitz on that i
 For the physical realization, the central overlap in (1007.1) decreases continuously from one to $a$ as the flag radius increases from zero to one. Choose the two radii giving $x-\epsilon,x+\epsilon$, split each class into equal opposite flags, and use weights $w,1-w$ for the classes. This fixes the actual mean at zero and keeps all conditionals faithful. The first-step binary POVM can depend on the full flag, including its sign. The two signs of a radius give the same canonical pure pair. Averaging their effective binary effects therefore keeps exactly the two likelihoods for that overlap class. Thus the lower bound applies directly to the physical experiment. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1014. One-bit Bayes risk at the weak-overlap endpoint
+
+Use the independent common-flag pure-state model of §1012. Fix a finite law with positive probabilities $w_i$ and coefficients $c_i>0$. For $h\downarrow0$ let the squared overlaps be $X_i(h)=1-hc_i$. The first system and flag are discarded after the first action, with only one classical bit retained. The next flag is visible. Let $R_{2,h}^{\mathrm{bit}}$ be the best two-copy risk in this model at equal prior, and $R_{2,h}^*$ the unrestricted optimum.
+
+**Theorem 1014.1 (Exact weak-signal memory penalty at two copies).** For $s=(s_i)_i\in[0,1]^{\#\{i\}}$ define
+$$
+\mu(s)=\sum_i w_i s_i,\qquad
+d(s)=\sum_i w_i\sqrt{c_i s_i(1-s_i)}.
+$$
+Then
+$$
+\begin{aligned}
+A_{\rm bit}
+ &=\max_s\sum_jw_j\left[
+ \sqrt{\mu(s)^2 c_j+d(s)^2}
+ +\sqrt{(1-\mu(s))^2 c_j+d(s)^2}\right],\\
+A_*&=\sum_{i,j}w_iw_j\sqrt{c_i+c_j},\\
+R_{2,h}^{\mathrm{bit}}-R_{2,h}^*
+ &=\frac{\sqrt h}{2}(A_*-A_{\rm bit})+o(\sqrt h).
+\end{aligned}
+\tag{1014.1}
+$$
+If two of the coefficients differ, then $A_{\rm bit}<A_*$. For constant coefficients the difference vanishes and the bit test is exact. Every such overlap law can be realized by faithful central balanced ordinary-Petz flags for any fixed $0<a\le1/2$ and all sufficiently small $h>0$.
+
+*Proof.* Put the two vectors in a canonical span for each flag. The two density matrices have Bloch vectors $(\pm\sqrt{hc_i},0,\sqrt{1-hc_i})$, by taking normalized real vectors with respective second entries of opposite sign. The first action induces a binary effect $E_i$ for one of the two retained bit values, with $0\le E_i\le I$. Define
+$$
+\begin{aligned}
+\gamma_i(h)&=(1+\sqrt{1-hc_i})/2,\\
+\mu_h&=\sum_iw_i[\gamma_i(h)(E_i)_{00}+(1-\gamma_i(h))(E_i)_{11}],\\
+d_E&=\sum_i w_i\sqrt{c_i}\operatorname{Re}(E_i)_{01}.
+\end{aligned}
+$$
+Then $\mu_h$ is the first bit probability and its unnormalized signed difference of prior-weighted hypothesis probabilities is $\sqrt h\,d_E$. The other bit has probability $1-\mu_h$ and the opposite signed difference. Conditional on the next flag $j$, optimal final Helstrom decisions therefore give
+$$
+\frac{1-2R(E,h)}{\sqrt h}
+=\sum_jw_j\left[
+\sqrt{\mu_h^2 c_j+(1-hc_j)d_E^2}
++\sqrt{(1-\mu_h)^2 c_j+(1-hc_j)d_E^2}\right].
+\tag{1014.2}
+$$
+This expression is continuous through a bit of probability zero. The last flag is independent of the bit under both hypotheses, so its distribution stays $w_j$.
+
+The binary effects range over a fixed compact set. Uniformly there, $\mu_h\to \mu=\sum_i w_i (E_i)_{00}$ and the objective in (1014.2) tends to its value with $\mu_h=\mu$ and $h=0$ inside the roots. Therefore the optimized advantage divided by $\sqrt h$ tends to the maximum of that continuous limit. For a fixed $s_i=(E_i)_{00}$, the two positivity inequalities for $E_i$ and $I-E_i$ give
+$$
+|(E_i)_{01}|^2\le s_i(E_i)_{11},\qquad
+|(E_i)_{01}|^2\le(1-s_i)(1-(E_i)_{11}).
+$$
+Taking the convex combination with weights $1-s_i,s_i$ gives $|(E_i)_{01}|\le\sqrt{s_i(1-s_i)}$. This value is realized with nonnegative real off diagonal by the projection onto $(\sqrt{s_i},\sqrt{1-s_i})$. Thus $|d_E|\le d(s)$ with equality simultaneously for the projective choices on every flag. The limiting objective is increasing in $|d_E|$, giving the first expression of (1014.1). The unrestricted advantage, word by word, is $\sqrt{1-X_i(h)X_j(h)}$. Division by $\sqrt h$ and the finite average give $A_*$.
+
+For strictness let $d_i$ be the signed coefficient $\sqrt{c_i}\operatorname{Re}(E_i)_{01}$, so that $d_i^2\le c_i s_i(1-s_i)$. Even when the optimization uses signed $d_i$, the triangle inequality applied to the two Euclidean norms bounds the pooled objective above by
+$$
+\sum_{i,j} w_i w_j
+\left[\sqrt{s_i^2c_j+d_i^2}+\sqrt{(1-s_i)^2c_j+d_i^2}\right].
+\tag{1014.3}
+$$
+For $0<s_i<1$, concavity of the square root gives
+$$
+\sqrt{s_i^2c_j+d_i^2}+\sqrt{(1-s_i)^2c_j+d_i^2}
+\le \sqrt{c_j+d_i^2/[s_i(1-s_i)]}
+\le \sqrt{c_j+c_i}.
+$$
+At $s_i=0$ or one the sum equals $\sqrt{c_j}$ and the comparison is strict. With $c_i>0$, equality in both inequalities requires $s_i=1/2$ and $|d_i|=\sqrt{c_i}/2$. Under those conditions, equality in the first Euclidean triangle comparison of (1014.3) requires that all vectors $(\sqrt{c_j}/2,d_i)$ be positively collinear. Their common positive first coordinate forces the same signed $d_i$ for every $i$. This is incompatible with different positive $c_i$. Compact attainment of the limiting maximum proves the strict gap. If all $c_i$ agree, the exact result is Theorem 1012.1.
+
+For the physical construction choose radii giving the overlaps $1-hc_i$ by the central chart (1007.1). Each lies in $(a,1)$ for small $h>0$. Give the opposite flags equal conditional weights at each radius and total weight $w_i$. They are faithful and keep the actual retained mean zero. The two signs of each radius can be mapped by flag-dependent unitaries to the canonical pair used above. Allowing separate first actions for the two signs averages two binary effects in that representation. It leaves the attainable effective binary effects exactly the same. Therefore the exact limiting regret in (1014.1) applies to this physical family. $\square$
+
+**Proposition 1014.2 (Uniform one-bit control as the overlaps approach one).** For overlaps in $[1-\kappa h,1-h]$ with fixed $\kappa\ge1$ and $h\downarrow0$, the scheme of Theorem 1013.1 has relative regret $O_\kappa(\sqrt h)$ uniformly over all copy numbers and interior priors. If $Nh$ is bounded below by a positive constant, this improves to $O_\kappa(h(1+|\log h|))$ with a constant also depending on that lower bound. The order $\sqrt h$ is sharp over copy numbers and priors on every family in Theorem 1014.1 with two different coefficients.
+
+*Proof.* Keep the notation $q,z,D_X,A,B,D_*$ of Theorem 1013.1. The sharper one-step estimate is
+$$
+q'-qm=\operatorname{Var}(D_X)+(B+D_*)(B-D_*)
+\le 3\operatorname{Var}(D_X)
+\le\frac{3q^2 v}{4(1-qU)}.
+\tag{1014.4}
+$$
+Indeed $B+D_*\le2B$ and $B-D_*=|z|(AB-1)/(1+|z|A)$. Substitute the identity for $AB-1$ and use $|z|/D_X\le1$. The variance bound follows from the derivative of $\sqrt{1-qX}$. With $U=1-h$ and $q_n\le q_0 U^n$, this gives
+$$
+\log\frac{q_N}{q_0m^N}
+\le\frac{3v}{4m}\sum_{n=0}^{N-1}\frac{q_0 U^n}{1-q_0 U^{n+1}} .
+$$
+If $Nh\ge t_0>0$, the sum extended to infinity is $O((1+|\log h|)/h)$. For $n+1\le1/h$, use $1-U^{n+1}\ge c(n+1)h$ and the harmonic sum. For the remaining terms the denominator is bounded below by an absolute constant and the geometric sum is $O(1/h)$. The log-risk elasticity $qg'(q)/g(q)=(1+\sqrt{1-q})/(2\sqrt{1-q})$ is bounded on $q\le U^N\le e^{-t_0}$. Since $v=O_\kappa(h^2)$ and $m\to1$, this proves the improved bound.
+
+If $Nh\le1$, the partial sum is $O((1+\log N)/h)$ and the elasticity at $q\le U^N$ is $O(1/\sqrt{Nh})$. The log-risk gap is at most $C_\kappa\sqrt h(1+\log N)/\sqrt N=O_\kappa(\sqrt h)$. Taking $t_0=1$ for the complementary range proves the copy-uniform order. Theorem 1014.1 gives the matching lower order at $N=2$ and equal prior, since the unrestricted risk there tends to $1/2$. Rescaling the small parameter by $\min_i c_i$ places any law in that theorem into the stated interval. $\square$
+
+## 追加锚（本行以下为增补区）

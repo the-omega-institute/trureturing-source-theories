@@ -1,0 +1,4 @@
+## 1014. One-bit Bayes risk at the weak-overlap endpoint
+
+Use the independent common-flag pure-state model of §1012. Fix a finite law with positive probabilities $w_i$ and coefficients $c_i>0$. For $h\downarrow0$ let the squared overlaps be $X_i(h)=1-hc_i$. The first system and flag are discarded after the first action, with only one classical bit retained. The next flag is visible. Let $R_{2,h}^{\mathrm{bit}}$ be the best two-copy risk in this model at equal prior, and $R_{2,h}^*$ the unrestricted optimum.
+
