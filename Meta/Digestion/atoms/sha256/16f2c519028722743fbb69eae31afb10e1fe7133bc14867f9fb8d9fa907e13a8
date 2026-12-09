@@ -1,0 +1,5 @@
+**Proposition 1056.4 (Fixed-fraction obstruction to convergence of the forms).**
+Fix $0<c_0<1$ and let $e=c_0\sqrt{pq}$. On an equal-weight physical two-position link set $z=0$ and $J=E_{11}$ in the minority retained basis. Then both $H_{e,1}/H_{0,1}$ and $B_{e,1}/B_{0,1}$ tend to $(1-c_0^2)^{-1}$ as $p\downarrow0$.
+
+*Proof.* The minority eigenvalue of $P_e$ is $(1-c_0^2)p(1+o(1))$, by the determinant and unit trace. Its eigenvector tends to the minority vector of $Q$ and its opposite overlap is $O(\sqrt p)$. In the spectral sums for the logarithmic divided difference and inverse Sylvester form on $E_{11}$, the minority diagonal term therefore supplies the full leading value in each case. Mixed weights are $O(\log(1/p))$ for the logarithmic divided difference, and bounded for the Sylvester inverse. At $e=0$ the corresponding eigenvalue is $p$. The same ratios hold for the physical pair because each orientation contributes equally. $\square$
+

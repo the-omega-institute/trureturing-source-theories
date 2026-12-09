@@ -1,0 +1,25 @@
+## 1056. Joint balanced ordinary Petz recovery at a pure-reference scale
+
+This append-only section continues Continuation XVII, §§1050–1054, and
+Continuation XVIII, §1055, at Theory commit
+`a4e737ee70cc697a5e20bc185ddd421b4e92675c`.
+Traces are physical, logarithms natural, fidelity is root fidelity
+$\mathrm F(\eta,\xi)=\|\sqrt\eta\sqrt\xi\|_1$, and the trace norm is unhalved.
+Here $D(\eta\Vert\xi)=\operatorname{Tr}\eta(\log\eta-\log\xi)$.
+Write $L_AZ=AZ$, $R_AZ=ZA$, $\langle U,V\rangle=\operatorname{Tr}U^*V$,
+and $\mathcal N_A(Z)^2=\langle Z,(L_A+R_A)^{-1}Z\rangle$.
+For $q=1-p>p>0$ put $Q=\operatorname{diag}(q,p)$,
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ and $P_e=Q+eC$, with real $e$.
+The exact balanced transverse optimum of Theorem 1053.2 is
+
+```math
+\begin{gathered}
+\delta=q-p,\quad a=2\sqrt{pq},\quad
+\mu=a^2\frac{\operatorname{atanh}\delta}{\delta},\quad
+\nu=\frac{a^2}{2}(1+\mu),\qquad
+K_*(p)=\frac12\left(1+\frac{(a-\mu)^2}{\nu-\mu^2}\right),\\
+4K_*(p)<6,\qquad 6-4K_*(p)\sim8\sqrt p\log(1/p).
+\tag{1056.1}
+\end{gathered}
+```
+

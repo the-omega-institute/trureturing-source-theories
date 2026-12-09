@@ -1,0 +1,62 @@
+**Corollary 1056.3 (An attained collective risk under joint collapse).**
+For every $\lambda>0$ there is a sequence of the equal-weight
+two-position experiments, indexed by all sufficiently large integers $N$,
+with $p_N\to0$, $|e_N|/\sqrt{p_N}+\alpha_N\to0$ and $N\Delta_N\to\lambda$.
+The product root fidelity tends to $\exp(-3\lambda/4)$. The optimal
+equal-prior error for the actual source and returned product states
+tends to $\Phi(-\sqrt{3\lambda/2})$, where $\Phi$ is the standard
+normal distribution function. A four-outcome projective measurement
+on each copy followed by the classical likelihood test attains the
+same limit on this family.
+
+*Proof.* Fix a sufficiently small $p>0$ and take a real optimizing
+direction from §§1052–1053. Its scaled reference link is a multiple
+of $C$ and its source difference link is diagonal. The source links
+in the physical realization of §1051.3 are Hermitian because the
+remaining term $CQ^{-1}C$ is real diagonal. The actual source,
+reference and returned state are therefore block diagonal in the
+eigenbasis of the environmental Pauli matrix $S_x$. Write $b$
+for the physical link amplitude and $h=eb$. The analytic physical
+expansions of §1051.3 give a real diagonal retained matrix $D_p$ and
+$H_p>0$ such that
+
+```math
+\rho-Y=\frac{h}{2}D_p\otimes S_x+o_p(h),\qquad
+\Delta=\frac{h^2}{4}H_p+o_p(h^2),\qquad
+\sum_i\frac{(D_p)_{ii}^2}{q_i}=K_*(p)H_p.
+```
+
+For this fixed $p$ set $e=b=(4\lambda/(N H_p))^{1/4}$. In each
+environmental block measure in the retained eigenbasis of the actual
+return. These bases tend to the eigenbasis of $Q$, since the two
+retained eigenvalues are distinct. The associated dephasing fixes
+$Y$ and changes $\rho$ by $o_p(h)$ in Hilbert–Schmidt norm, by the
+diagonal form of the leading difference. At fixed $p$ the four
+eigenvalues stay bounded below for all large $N$. The square-root
+Sylvester estimate and the overlap of canonical amplitudes
+therefore give root fidelity $1-o_p(h^2)$ between $\rho$ and its
+dephased state. By multiplicativity and the fidelity-to-trace
+inequality the corresponding product states differ by $o_p(1)$ in
+trace norm, since $Nh^2=4\lambda/H_p$. Thus the measurement loses
+$o_p(1)$ in optimal testing risk.
+
+Under the returned state the four outcome probabilities tend to
+$q_i/2$ at both signs. Under the source their increments are
+$\pm h(D_p)_{ii}/2+o_p(h)$. The increments sum to zero exactly.
+The log likelihood for $N$ copies has limiting means $-\mathcal I_p/2$
+and $\mathcal I_p/2$ under the return and source, and variance
+$\mathcal I_p=4\lambda K_*(p)$ under either label. This follows by
+expanding $\log(1+x)$ through order two with the relative probability
+increments. The sum of third absolute centered moments is
+$O_p(N|h|^3)=o_p(1)$. The triangular-array central limit theorem
+at the zero threshold thus gives the fixed-$p$ limit
+$\Phi(-\sqrt{\lambda K_*(p)})$, by the same physical measurement
+argument as §1051.4.
+
+Choose $p_k\downarrow0$ in the range of §1053.2 and increasing
+thresholds $N_k$ such that for the fixed-$p_k$ experiment treated above
+and every $N\ge N_k$, the two parameter errors and $|N\Delta-\lambda|$
+are at most $1/k$, and its fidelity and risks are within $1/k$ of
+their fixed-$p_k$ limits. For $N_k\le N<N_{k+1}$ use the corresponding
+row at $p_k$. Then $K_*(p_k)\to3/2$, giving all the limits. $\square$
+

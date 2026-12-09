@@ -1,0 +1,22 @@
+**Corollary 1056.2 (Sharp physical product-fidelity window).** For every
+sequence in Theorem 1056.1 with $p_j\downarrow0$, $e_j=o(\sqrt{p_j})$,
+$\alpha_j\to0$ and integers $N_j\ge1$ satisfying
+$N_j\Delta_j\to\lambda\in[0,\infty)$,
+
+```math
+\liminf_j\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+\ge\exp(-3\lambda/4).
+\tag{1056.14}
+```
+
+This is attained for every finite $\lambda\ge0$ by the preceding physical
+dimension-two family. Indeed multiplicativity gives the bound directly from
+(1056.4). For the selected positive-loss witnesses let
+$s_j=(-2\log\mathrm F(\rho_j,Y_j))/\Delta_j\to3/2$.
+For $\lambda>0$ set $N_j=\lceil\lambda/\Delta_j\rceil$; then
+$\lambda\le N_j\Delta_j<\lambda+\Delta_j$ and the actual product fidelity is
+$\exp[-s_jN_j\Delta_j/2]\to\exp(-3\lambda/4)$.
+For $\lambda=0$ take $N_j=\lceil\Delta_j^{-1/2}\rceil$ instead.
+Thus integer rounding and joint selection suffice without a uniform expansion in $N$.
+$\square$
+
