@@ -1,0 +1,15 @@
+## 80. Calibrated two-centre heat trees
+
+Use the passive metric heat model of §79. The network has two labelled centres $0,1$ joined by an edge, a nonempty set $I$ of leaves at $0$, and a nonempty set $J$ of leaves at $1$. Each adjacency has a nonzero finite positive profile of thermal effusivities, with equal thermal lengths combined. There are no other edges. Each vertex has mass $m_v>0$ and ground $g_v\ge0$. The known cable data are the thermal lengths and the normalized profiles $w_{vw}(b)=A_{vw}(b)/(m_vm_w)$. Here $A_{vw}(b)$ is the aggregate effusivity at thermal length $b$ on that adjacency. At every $z>0$ apply unit total current at $0$ and zero current at all other vertices, in the zero initial temperature experiment at Laplace shift $z^2$. Measure $Y_v(z)=Z_{0v}(z)$ for every $v\ne0$.
+
+For a profile $w$ use the pair $z\sum_b w(b)\coth(bz),z\sum_b w(b)\operatorname{csch}(bz)$. Denote the bridge pair by $(F,G)$, the left pairs by $(f_i,q_i)$, and the right pairs by $(p_j,r_j)$. Set $a=m_0$, $c=m_1$, $x_i=m_i$, $y_j=m_j$, and $u_v=g_v/m_v$. Define
+
+$$
+\begin{aligned}
+h_i&=z^2+u_i+af_i,& k_j&=z^2+u_j+cp_j,\\
+A_0&=z^2+u_0+cF+\sum_{i\in I}x_i(f_i-aq_i^2/h_i),\\
+A_1&=z^2+u_1+aF+\sum_{j\in J}y_j(p_j-cr_j^2/k_j),\\
+\Delta&=A_0A_1-acG^2.
+\end{aligned}
+$$
+

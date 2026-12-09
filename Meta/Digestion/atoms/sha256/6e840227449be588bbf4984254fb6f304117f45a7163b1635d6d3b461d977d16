@@ -1,0 +1,11 @@
+### Corrected displays in §79
+
+In Corollary 79.4 the frozen identity is
+
+$$
+X\sum_j x_j C_j(z)-aX^2\sum_j
+\frac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+$$
+
+After division by $X$ and passage to infinity the first sum vanishes. The evaluation vectors span $\mathbb R^r$ as stated. In Example 79.5 the parameters are $k_i\in\{3,5\}$, $t_\ell\in\{1,2\}$ and the actual shifts are $z_n=n\log 2$. The replay bounds the sign of its rational determinant using $56/81<\log 2<1123/1620$.
+

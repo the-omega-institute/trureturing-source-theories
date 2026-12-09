@@ -1,0 +1,11 @@
+**Corollary 80.3 (Sharp self readings on a fixed fibre).** In the experiment of Theorem 80.1, $|I|+|J|-r_L-r_R$ leaf self readings recover the individual leaf masses on the fibre. This lower bound holds even if each queried leaf supplies its complete self curve and the two centres also supply their complete self curves.
+
+*Proof.* Block inversion gives
+
+$$
+Z_{ii}=\frac1{x_i h_i}+(aq_i/h_i)^2 Z_{00},\qquad
+Z_{jj}=\frac1{y_j k_j}+(cr_j/k_j)^2 Z_{11},
+$$
+
+where $Z_{00}=A_1/(a\Delta)$ and $Z_{11}=A_0/(c\Delta)$. At any positive shift the only unknown in the corresponding formula is the individual mass. Read all but one leaf in each group. If fewer distinct leaves are read, some group has two unread leaves and permits an opposite small mass perturbation at those leaves. Every observation on that transcript is then preserved. $\square$
+

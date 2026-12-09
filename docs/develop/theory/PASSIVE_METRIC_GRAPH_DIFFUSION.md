@@ -4792,3 +4792,72 @@ Divide by $X$ and let $X$ tend to positive infinity to obtain $sum_j x_j C_j(z)=
 **Example 79.5 (Four actual shifts at a persistent collision).** Use the profiles of Example 79.2 with $k_iin{3,5}$, $t_ellin{1,2}$, and $a=u_0=1$. For the calibrated mass inverse, take $z_n=nlog 2$ for $n=1,2,3,4$ and read the cross channel at the leaf of type $(3,1)$. The determinant of the matrix with entries $F_j(z_n)-G_j(z_n)^2/h_j(z_n)$ is strictly positive. The replay substitutes $e^{-z_n}=2^{-n}$, computes the rational determinant in $log 2$, and bounds its sign by rational interval arithmetic using $56/81<log 2<1123/1620$. [Actual shift replay](../heat-star-exact-fibres-79/actual_shifts.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 80. Calibrated two-centre heat trees
+
+Use the passive metric heat model of §79. The network has two labelled centres $0,1$ joined by an edge, a nonempty set $I$ of leaves at $0$, and a nonempty set $J$ of leaves at $1$. Each adjacency has a nonzero finite positive profile of thermal effusivities, with equal thermal lengths combined. There are no other edges. Each vertex has mass $m_v>0$ and ground $g_v\ge0$. The known cable data are the thermal lengths and the normalized profiles $w_{vw}(b)=A_{vw}(b)/(m_vm_w)$. Here $A_{vw}(b)$ is the aggregate effusivity at thermal length $b$ on that adjacency. At every $z>0$ apply unit total current at $0$ and zero current at all other vertices, in the zero initial temperature experiment at Laplace shift $z^2$. Measure $Y_v(z)=Z_{0v}(z)$ for every $v\ne0$.
+
+For a profile $w$ use the pair $z\sum_b w(b)\coth(bz),z\sum_b w(b)\operatorname{csch}(bz)$. Denote the bridge pair by $(F,G)$, the left pairs by $(f_i,q_i)$, and the right pairs by $(p_j,r_j)$. Set $a=m_0$, $c=m_1$, $x_i=m_i$, $y_j=m_j$, and $u_v=g_v/m_v$. Define
+
+$$
+\begin{aligned}
+h_i&=z^2+u_i+af_i,& k_j&=z^2+u_j+cp_j,\\
+A_0&=z^2+u_0+cF+\sum_{i\in I}x_i(f_i-aq_i^2/h_i),\\
+A_1&=z^2+u_1+aF+\sum_{j\in J}y_j(p_j-cr_j^2/k_j),\\
+\Delta&=A_0A_1-acG^2.
+\end{aligned}
+$$
+
+**Theorem 80.1 (Complete fibre with two distinct left types).** Suppose at least two left leaves differ in normalized profile or normalized ground. The measured curves determine both centre masses, all normalized grounds, and the total mass of each group of equal $(w,u)$ on either side. Every arbitrary positive redistribution within such a group leaves the measured curves fixed. Thus the fibre of aggregate thermal data is a product of open simplices at the known group totals.
+
+*Proof.* Cable conormal blocks are $Az\left(\begin{smallmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{smallmatrix}\right)$. Their eigenvalues are $Az\tanh(bz/2)$ and $Az\coth(bz/2)$. Adding the positive mass terms and nonnegative ground terms gives a positive definite vertex matrix. Eliminating the leaves gives the two-centre Schur matrix $\left(\begin{smallmatrix}aA_0&-acG\\-acG&cA_1\end{smallmatrix}\right)$. Its inverse and the leaf equations give
+
+$$
+Y_1=G/\Delta,\qquad
+Y_i=(q_iA_1/(Gh_i))Y_1,\qquad
+Y_j=(cr_j/k_j)Y_1.
+\tag{80.1}
+$$
+
+All divisions here have strictly positive denominators. For any $j\in J$, $r_jY_1/Y_j-p_j=(z^2+u_j)/c$ recovers $c$ and $u_j$. For a left pair, $Y_iq_\ell/(Y_\ell q_i)=h_\ell/h_i$. If a second admissible network has $a'=a+d$ and $u_i'=u_i+e_i$, this identity yields
+
+$$
+d(f_\ell h_i-f_i h_\ell)+e_\ell h_i-e_i h_\ell=0 .
+\tag{80.2}
+$$
+
+Write $f_i=zC_i$ for the finite sum of coth profiles. Clearing their denominators and using independence of finite polynomial-exponential sums as in Theorem 76.3 allows the polynomial powers of $z$ in (80.2) to be replaced by an independent variable while keeping all $C_i$ at any given $z>0$. The degree-three coefficient yields $d(C_\ell-C_i)=0$, and the degree-two coefficient makes all $e_i$ equal. If the profiles of the distinguished pair differ, $C_\ell-C_i$ is not identically zero, by comparison at the first unequal exponential length after subtracting the constant limit. Then $d=0$ and (80.2) forces the common $e_i$ to vanish. If they have equal profiles but $u_i\ne u_\ell$, the degree-one coefficient becomes $dC_i(u_i-u_\ell)$ and the constant coefficient becomes $e_i(u_i-u_\ell)$. These also give $d=e_i=0$.
+
+Now $A_1=(G/q_i)(Y_i/Y_1)h_i$ and $A_0=(G/Y_1+acG^2)/A_1$ are known. For each centre the leading growth of $A_v-z^2$ is linear in $z$ and its constant term is $u_v$. This follows from $\coth(bz)=1+O(e^{-2bz})$ and exponential decay of the csch terms. The slope and then the constant term are recovered by the limits at infinity. After subtracting the known terms, the only unknowns appearing in $A_0$ and $A_1$ are the masses multiplied by $f_i-aq_i^2/h_i$ and $p_j-cr_j^2/k_j$, respectively. Within each side these functions depend only on its leaf type. The linear independence by type of Corollary 79.4 gives unique type totals, including a side with just one type where the sole function is positive. The formulas (80.1) also show that every redistribution within a type preserves all observed curves. Each such redistribution is physical by setting the cable effusivities to the prescribed $m_vm_ww_{vw}(b)$ and grounds to $m_vu_v$. $\square$
+
+**Theorem 80.2 (Sharp calibrated scalar count).** Fix the cable data, both centre masses and all normalized grounds. Let $r_L,r_R$ be the respective counts of distinct types. Exactly $r_L+r_R$ scalar reads suffice in any nondegenerate open positive shift band to recover all type totals. A fixed design uses the bridge and one chosen left leaf. Every deterministic causal scalar design that recovers all type totals on the positive class must allow at least $r_L+r_R$ reads in the worst case.
+
+*Proof.* A pair of bridge and chosen left reads at the same shift gives $A_1$ and $A_0$ separately by (80.1). Take $\min(r_L,r_R)$ paired shifts. Once the lower-dimensional side has been recovered, its entire response $A_v$ is known. Each further bridge read yields the other $A_v$ at that shift by $\Delta=A_0A_1-acG^2$. There are $|r_L-r_R|$ such shifts. All the required evaluation matrices can be chosen invertible together in any prescribed band. Indeed the independent analytic functions span their coefficient spaces by evaluation there. Each required determinant is therefore a nontrivial real analytic function of the tuple of shifts. The finite intersection of their nonvanishing sets is open and dense.
+
+For the lower bound start with a connected open patch of strictly positive type totals, of dimension $r_L+r_R$. On any nonempty connected open submanifold of totals having one common partial transcript, a deterministic rule chooses a fixed next read, unless it has already stopped. The resulting scalar response is smooth on that submanifold by (80.1). If constant, it preserves the entire patch. Otherwise some tangential derivative is nonzero, and one can choose a smaller connected regular level patch on which the new response is fixed. Each read reduces the patch dimension by at most one. With fewer than $r_L+r_R$ reads this gives a transcript attained at distinct positive type totals. $\square$
+
+**Corollary 80.3 (Sharp self readings on a fixed fibre).** In the experiment of Theorem 80.1, $|I|+|J|-r_L-r_R$ leaf self readings recover the individual leaf masses on the fibre. This lower bound holds even if each queried leaf supplies its complete self curve and the two centres also supply their complete self curves.
+
+*Proof.* Block inversion gives
+
+$$
+Z_{ii}=\frac1{x_i h_i}+(aq_i/h_i)^2 Z_{00},\qquad
+Z_{jj}=\frac1{y_j k_j}+(cr_j/k_j)^2 Z_{11},
+$$
+
+where $Z_{00}=A_1/(a\Delta)$ and $Z_{11}=A_0/(c\Delta)$. At any positive shift the only unknown in the corresponding formula is the individual mass. Read all but one leaf in each group. If fewer distinct leaves are read, some group has two unread leaves and permits an opposite small mass perturbation at those leaves. Every observation on that transcript is then preserved. $\square$
+
+**Example 80.4 (Exact aliases on a seven-vertex metric tree).** Use the adjacencies $01,02,03,04,15,16$, all of thermal length $b=\log2$. In that order the normalized coefficients are $(5/4,1,1,2,3/2,3/2)$, and the normalized grounds in vertex order are $(0,2,0,0,1,0,0)$. The mass vectors $(2,3,1,4,2,2,5)$ and $(2,3,2,3,2,3,4)$ have identical observed curves. On each cable choose the physical length $L=b$ and $\kappa=\mu=m_vm_w w_{vw}$, so all six cables are strictly positive and the conormal blocks use the actual physical coefficients. The fibre is the product of the two positive split intervals with totals $m_2+m_3=5$ and $m_5+m_6=7$, with the other masses fixed. At $z=1$ the first tree minus the second has self differences $Z_{22}-Z'_{22}=3/26$ and $Z_{55}-Z'_{55}=1/51$. [Exact physical matrix replay](../heat-two-centres-80/replay.py)
+
+### Corrected displays in §79
+
+In Corollary 79.4 the frozen identity is
+
+$$
+X\sum_j x_j C_j(z)-aX^2\sum_j
+\frac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+$$
+
+After division by $X$ and passage to infinity the first sum vanishes. The evaluation vectors span $\mathbb R^r$ as stated. In Example 79.5 the parameters are $k_i\in\{3,5\}$, $t_\ell\in\{1,2\}$ and the actual shifts are $z_n=n\log 2$. The replay bounds the sign of its rational determinant using $56/81<\log 2<1123/1620$.
+
+## 追加锚（本行以下为增补区）
