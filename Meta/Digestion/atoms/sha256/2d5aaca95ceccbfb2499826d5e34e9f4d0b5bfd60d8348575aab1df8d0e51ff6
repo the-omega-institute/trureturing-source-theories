@@ -1,0 +1,22 @@
+**Theorem 1095.9 (Exact collective testing at the larger copy scale).** In the physical phase experiment of this section, let $\lambda\to0$, $t^2/\lambda\to0$ and $Nt^2\sin^2\theta\to c\in(0,\infty)$. The original source and its ordinary return satisfy
+
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})\longrightarrow \sqrt{1-e^{-c/4}}.
+$$
+
+If the program weight satisfies $E/\lambda\to0$, the reverse deficiency for the binary source–return experiment tends to $\tfrac12\sqrt{1-e^{-c/4}}$. The equal-prior collective testing error on the original pair tends to $\tfrac12(1-\sqrt{1-e^{-c/4}})$.
+
+*Proof.* Put $\delta=|t|\sin\theta$ and write $P=(I+rZ_P)/2$ for the Pauli involution $Z_P$ along the Bloch vector of $P$. The two physical phase blocks of the source are $(P\pm\delta X/2)/2$ and those of the return are $P/2$. The Bloch vector of $P$ is orthogonal to the $X$ axis. Applying $Z_P$ in one phase block aligns the two source perturbations and fixes both return blocks. Discarding the resulting independent fair phase register and preparing it again are exact simulations. Rotate the retained coordinate system so $P=D_p=\operatorname{diag}(1-p,p)$ and the source is $D_p+\delta X/2$. The original parameter conditions yield $p\sim\lambda$, $r=1-2p\to1$ and $\delta^2/p\to0$.
+
+The source is $UD_{p'}U^*$ with $U=\exp(-i\varphi Y/2)$, $\varphi=\arctan(\delta/r)$ and $p'=(1-\sqrt{r^2+\delta^2})/2$. The identity
+
+$$
+p-p'=\frac{\delta^2}{2(\sqrt{r^2+\delta^2}+r)}
+$$
+
+gives $N D(D_{p'}\Vert D_p)\le N(p-p')^2/[p(1-p)]\to0$ by the classical chi-square bound for relative entropy. Pinsker's inequality therefore permits replacing the source tensor power by $(UD_pU^*)^{\otimes N}$ at vanishing trace distance.
+
+The Schur–Weyl spin decomposition writes $(\mathbb C^2)^{\otimes N}$ as a direct sum of spin spaces $V_j$ tensored with multiplicity spaces $M_j$. Collective rotation acts on the spin spaces and fixes the summands. Put $J_z=\tfrac12\sum_{k=1}^N Z_k$ and $q=p/(1-p)$. The state $D_p^{\otimes N}$ is proportional to $\exp(-J_z\log q)$. In spin $j$ its normalized block is a thermal spin state tensored with the maximally mixed multiplicity state. The thermal weights at magnetic levels $j-\ell$ are proportional to $q^\ell$ for $0\le\ell\le2j$. The trace distance to the highest weight vector is at most $q$, uniformly in $j$. Each of the two labels can therefore be replaced by its corresponding highest weight block at total error at most $q$. The squared overlap of the two highest weight vectors in spin $j$ is $\cos(\varphi/2)^{4j}$, by $V_j\cong\mathrm{Sym}^{2j}(\mathbb C^2)$.
+
+The block probabilities $w_j$ agree for the two labels. Since $J_z\le jI$ on spin $j$, they satisfy $\mathbb E_{w} j\ge N(1/2-p)$ and $j\le N/2$. Thus $2j/N\to1$ in probability. Also $\varphi/\delta\to1$ and $\log\cos(\varphi/2)=-\varphi^2/8+O(\varphi^4)$. The weighted sum of the pure block distances therefore converges to $\sqrt{1-e^{-c/4}}$. This trace-norm formula is achieved by reading the spin summand and using its binary Helstrom effect. The preceding trace-distance bounds transfer the limiting error to the original states. Finally the finite entropy estimate and $E/\lambda\to0$ give $N\Delta'\to0$, so the two compressed labels have vanishing distance by Pinsker. The contraction lower bound and the constant midpoint preparation of the original pair sandwich the defect at half the limiting original distance. $\square$
+

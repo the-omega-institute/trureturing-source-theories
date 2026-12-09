@@ -1,0 +1,54 @@
+**Theorem 1095.1 (Actual matrices, channel, and exact ordinary returns).** Let $X,Y,Z$ be the standard Pauli matrices and set
+$$
+b=1-\lambda,\quad B=\operatorname{diag}(b,\lambda),\quad
+A=B+\frac t2Y,\quad 0<\lambda\le\frac14,\quad
+0<|t|<2\sqrt{\lambda b},
+$$
+$$
+0<\theta<\frac\pi2,\quad m=\cos\theta,\quad s=\sin^2\theta,
+\quad U=\operatorname{diag}(e^{i\theta},e^{-i\theta}),\quad
+W=\operatorname{diag}(I_2,U).
+$$
+In control-first tensor order the actual input matrices are
+$$
+\rho=W(A\otimes I_2/2)W^*
+=\frac12\begin{pmatrix}bI_2&-itU^*/2\\itU/2&\lambda I_2\end{pmatrix},
+\qquad \sigma=W(B\otimes I_2/2)W^*=B\otimes I_2/2.
+$$
+Writing $V_\pm=\operatorname{diag}(1,e^{\pm i\theta})$, equivalently
+$$
+\rho=\frac12\sum_{j=\pm}V_jAV_j^*\otimes|j\rangle\langle j|,
+\qquad P=\operatorname{Tr}_E\rho=B+\frac{mt}{2}Y,
+\qquad Q=\operatorname{Tr}_E\sigma=B.
+$$
+Both input environmental marginals are $I_2/2$. For $0<E\le1/2$ put $R=1-E$ and
+$$
+v_\pm=\sqrt R|0\rangle\pm\sqrt E|1\rangle,\quad
+\Omega=\operatorname{diag}(R,E),\quad
+\mathcal C(T)=\sum_{j=\pm}\langle j|T|j\rangle|v_j\rangle\langle v_j|.
+$$
+This is a CPTP map on the full environmental algebra. Its actual outputs, without changing either retained marginal, are
+$$
+\sigma'=B\otimes\Omega,\qquad
+\rho'=P\otimes\Omega-qX\otimes X,\qquad
+q=\frac{t\sin\theta\sqrt{RE}}2.
+$$
+Their environmental marginal is $\Omega$. All source/reference matrices below and both ordinary Petz returns are faithful. Recomputing the positive roots in the ordinary recovery formula for partial trace gives
+$$
+Y_o=\sigma^{1/2}\bigl[(Q^{-1/2}PQ^{-1/2})\otimes I_2\bigr]\sigma^{1/2}
+=P\otimes I_2/2,\qquad Y_c=P\otimes\Omega.
+$$
+In particular $ (\operatorname{id}\otimes\mathcal C)(Y_o)=Y_c$ is a derived identity. With natural logarithms,
+$$
+\begin{aligned}
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q)
+=D(\rho\Vert Y_o)=S(P)-S(A),\\
+\Delta'&=D(\rho'\Vert\sigma')-D(P\Vert Q)=D(\rho'\Vert Y_c),\\
+e&=\|\rho-Y_o\|_1=|t|\sin\theta,\qquad
+e'=\|\rho'-Y_c\|_1=2\sqrt{RE}|t|\sin\theta.
+\end{aligned}
+$$
+Indeed $V_\pm YV_\pm^\ast=mY\mp\sin\theta X$ and
+$|v_\pm\rangle\langle v_\pm|=\Omega\pm\sqrt{RE}X$ give the output formula. The product-reference entropy identities follow by taking actual marginals. Finally
+$\rho-Y_o=-(t\sin\theta/4)X\otimes Z$ and $\rho'-Y_c=-qX\otimes X$ give the norms directly. Faithfulness follows from the input positivity and the fact that the two program vectors span their two-dimensional space.
+

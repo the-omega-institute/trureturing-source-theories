@@ -1,0 +1,15 @@
+**Corollary 1095.5 (Fixed power clocks).** For a fixed integer $k\ge2$, the actual clock of Theorem 1089.1 has, for sufficiently small $\theta$, program overlap and equivalent two-dimensional program weight
+$$
+\gamma_k=\frac{\sin(k\theta)}{k\sin\theta}>0,\qquad
+E_k=\frac{1-\gamma_k}{2}\sim a_k\theta^2,\qquad a_k=\frac{k^2-1}{12}.
+$$
+A common isometry and irrelevant individual vector phases put these programs in Theorem 1095.1. If $\lambda=\theta^\kappa$ and $t^2/\lambda\to0$, then
+$$
+\begin{array}{ll}
+\kappa>2:&\Delta'_k/\Delta\to1-2/\kappa;\\
+\kappa=2:&\Delta'_k/\Delta\sim g(a_k)/L_\lambda;\\
+0<\kappa<2:&\Delta'_k/\Delta\sim a_k(2-\kappa)\theta^{2-\kappa}/\kappa.
+\end{array}
+$$
+The $k=1$ clock has zero encoded loss. These are encoder-specific cutoffs, not dimension lower bounds for arbitrary channels.
+

@@ -1201,3 +1201,282 @@ $$
 carries the equal-prior mixture of $\mathcal G_a$ to that of $\mathcal G_c$. Indeed the signs are symmetric and independent of the magnitudes in each mixture. Also $F_a(u)\ge F_c(u)$ for $u\ge0$ since its derivative in $a$ is $\varphi(u+a)-\varphi(u-a)\le0$ with $\varphi$ the standard normal density. Hence $|y|\ge|x|$. Under the common output mixture, the posterior probability of the plus label for the target is $(1+e^{-2cy})^{-1}$. For the simulated law it is $(1+e^{-2ax})^{-1}$, with $x$ the inverse image. Their difference has the sign of $y$ whenever nonzero. The distance of the target plus law from its simulation is therefore the excess mass on $y>0$, equal to $\Phi(c)-\Phi(a)$. Reflection gives the same distance for the minus label. The input and target interlabel distances are $2\Phi(a)-1$ and $2\Phi(c)-1$. The triangle inequality and contraction bound the maximum simulation error of every common channel below by half their difference. This equals the achieved error $\Phi(c)-\Phi(a)$ and proves the asserted limit. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1095. Sharp logarithmic program cutoff in an actual controlled-phase BKM normal slice
+
+This section concerns a diagonal reference in the phase-control basis and transverse source perturbations, with moving reference spectrum and arbitrarily coalescing phases. Section 1094 established positive critical-$N\Delta$ deficiency for a different, transverse-reference family; the present family instead has vanishing deficiency at bounded $N\Delta$ and a positive obstruction at a larger copy scale. The uncompressed imaginary-coherence mechanism is the $x=0$ specialization of Theorem 1085.1. The additions here are the nonorthogonal-program retention coefficient with a uniform finite remainder, the encoded ordinary-score bound, and the two copy scales.
+
+**Theorem 1095.1 (Actual matrices, channel, and exact ordinary returns).** Let $X,Y,Z$ be the standard Pauli matrices and set
+$$
+b=1-\lambda,\quad B=\operatorname{diag}(b,\lambda),\quad
+A=B+\frac t2Y,\quad 0<\lambda\le\frac14,\quad
+0<|t|<2\sqrt{\lambda b},
+$$
+$$
+0<\theta<\frac\pi2,\quad m=\cos\theta,\quad s=\sin^2\theta,
+\quad U=\operatorname{diag}(e^{i\theta},e^{-i\theta}),\quad
+W=\operatorname{diag}(I_2,U).
+$$
+In control-first tensor order the actual input matrices are
+$$
+\rho=W(A\otimes I_2/2)W^*
+=\frac12\begin{pmatrix}bI_2&-itU^*/2\\itU/2&\lambda I_2\end{pmatrix},
+\qquad \sigma=W(B\otimes I_2/2)W^*=B\otimes I_2/2.
+$$
+Writing $V_\pm=\operatorname{diag}(1,e^{\pm i\theta})$, equivalently
+$$
+\rho=\frac12\sum_{j=\pm}V_jAV_j^*\otimes|j\rangle\langle j|,
+\qquad P=\operatorname{Tr}_E\rho=B+\frac{mt}{2}Y,
+\qquad Q=\operatorname{Tr}_E\sigma=B.
+$$
+Both input environmental marginals are $I_2/2$. For $0<E\le1/2$ put $R=1-E$ and
+$$
+v_\pm=\sqrt R|0\rangle\pm\sqrt E|1\rangle,\quad
+\Omega=\operatorname{diag}(R,E),\quad
+\mathcal C(T)=\sum_{j=\pm}\langle j|T|j\rangle|v_j\rangle\langle v_j|.
+$$
+This is a CPTP map on the full environmental algebra. Its actual outputs, without changing either retained marginal, are
+$$
+\sigma'=B\otimes\Omega,\qquad
+\rho'=P\otimes\Omega-qX\otimes X,\qquad
+q=\frac{t\sin\theta\sqrt{RE}}2.
+$$
+Their environmental marginal is $\Omega$. All source/reference matrices below and both ordinary Petz returns are faithful. Recomputing the positive roots in the ordinary recovery formula for partial trace gives
+$$
+Y_o=\sigma^{1/2}\bigl[(Q^{-1/2}PQ^{-1/2})\otimes I_2\bigr]\sigma^{1/2}
+=P\otimes I_2/2,\qquad Y_c=P\otimes\Omega.
+$$
+In particular $ (\operatorname{id}\otimes\mathcal C)(Y_o)=Y_c$ is a derived identity. With natural logarithms,
+$$
+\begin{aligned}
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q)
+=D(\rho\Vert Y_o)=S(P)-S(A),\\
+\Delta'&=D(\rho'\Vert\sigma')-D(P\Vert Q)=D(\rho'\Vert Y_c),\\
+e&=\|\rho-Y_o\|_1=|t|\sin\theta,\qquad
+e'=\|\rho'-Y_c\|_1=2\sqrt{RE}|t|\sin\theta.
+\end{aligned}
+$$
+Indeed $V_\pm YV_\pm^\ast=mY\mp\sin\theta X$ and
+$|v_\pm\rangle\langle v_\pm|=\Omega\pm\sqrt{RE}X$ give the output formula. The product-reference entropy identities follow by taking actual marginals. Finally
+$\rho-Y_o=-(t\sin\theta/4)X\otimes Z$ and $\rho'-Y_c=-qX\otimes X$ give the norms directly. Faithfulness follows from the input positivity and the fact that the two program vectors span their two-dimensional space.
+
+**Lemma 1095.2 (Finite noncommuting BKM comparison).** Define
+$$
+g_S(H,H)=\int_0^\infty\operatorname{Tr}\bigl[H(S+uI)^{-1}H(S+uI)^{-1}\bigr]\,du.
+$$
+If $(1-a)S_0\le S\le(1+a)S_0$ with $0\le a<1$, then
+$$
+\frac{g_{S_0}(H,H)}{1+a}\le g_S(H,H)\le\frac{g_{S_0}(H,H)}{1-a}.
+$$
+For densities $S,S+H$ and $\beta=\|S^{-1/2}HS^{-1/2}\|_{\mathrm{op}}<1$,
+$$
+\frac{g_S(H,H)}{2(1+\beta)}\le D(S+H\Vert S)
+\le\frac{g_S(H,H)}{2(1-\beta)}.
+$$
+For the first assertion, vectorization gives the positive kernel
+
+$$
+ (S+uI)^{-T}\otimes(S+uI)^{-1}.
+$$
+
+Inverse Loewner order compares both tensor factors; integration and $g_{cS_0}=g_{S_0}/c$ finish the comparison, without assuming commutation. The second follows from the exact Taylor integral
+$$
+D(S+H\Vert S)=\int_0^1(1-v)g_{S+vH}(H,H),dv.
+$$
+Both actual residuals have zero partial traces. At a product return $P\otimes\omega$, the logarithmic derivative along $J\otimes\omega$ is $D\log_P(J)\otimes I$, whose pairing with either residual vanishes. Thus these are actual BKM normal directions to the retained family.
+
+**Theorem 1095.3 (Finite entropy bounds and uniform retention coefficient).** Set
+$$
+a=\frac{|t|}{2\sqrt{\lambda(1-\lambda)}}<1,\quad
+L_\lambda=\frac{\log((1-\lambda)/\lambda)}{1-2\lambda},\quad
+D_0=\frac{t^2sL_\lambda}{4},
+$$
+$$
+c_{01}=\frac{\log((1-\lambda)R/(\lambda E))}{(1-\lambda)R-\lambda E},\qquad
+c_{10}=\frac{\log((1-\lambda)E/(\lambda R))}{(1-\lambda)E-\lambda R},\qquad
+G_{\lambda,E}=\frac{RE(c_{01}+c_{10})}{L_\lambda}.
+$$
+Every equal-argument divided difference has its continuous value $1/x$; in particular $c_{10}=1/[\lambda(1-\lambda)]$ when $E=\lambda$. At every finite admissible point,
+$$
+D_0\le\Delta\le\frac{D_0}{1-a^2},\qquad
+\frac{D_0G_{\lambda,E}}{(1+a)^2}\le\Delta'
+\le\frac{D_0G_{\lambda,E}}{(1-a)^2},
+$$
+$$
+G_{\lambda,E}\frac{1-a}{1+a}\le\frac{\Delta'}{\Delta}
+\le\min\left\{1,\frac{G_{\lambda,E}}{(1-a)^2}\right\},\qquad
+0<G_{\lambda,E}\le1.
+$$
+Consequently, whenever $\lambda\to0$ and $t^2/\lambda\to0$,
+$$
+\Delta\sim D_0,\qquad \frac{\Delta'}{\Delta}=G_{\lambda,E}(1+o(1)),
+$$
+uniformly over all $0<\theta<\pi/2$ and $0<E\le1/2$, including $G_{\lambda,E}\to0$.
+
+For the uncompressed bound let $f(v)=-S(B+\sqrt vY/2)$. Qubit spectral calculus gives
+$$
+f'(v)=\frac12h\left(\sqrt{(1-2\lambda)^2+v}\right),\qquad
+h(r)=\frac{\operatorname{atanh}r}{r}=\int_0^1\frac{du}{1-r^2u^2}.
+$$
+For $0\le v\le t^2$ this derivative lies between $L_\lambda/4$ and $L_\lambda/[4(1-a^2)]$, by comparing the integral denominators. Integrate from $m^2t^2$ to $t^2$. For the encoded bound apply Lemma 1095.2 with $S=P\otimes\Omega$ and $H=-qX\otimes X$, using
+$$
+\|(B\otimes\Omega)^{-1/2}(S-B\otimes\Omega)(B\otimes\Omega)^{-1/2}\|_{\mathrm{op}}=am\le a,
+$$
+$$
+\|S^{-1/2}HS^{-1/2}\|_{\mathrm{op}}
+=\frac{a\sqrt s}{\sqrt{1-a^2m^2}}\le a,
+\qquad \frac12g_{B\otimes\Omega}(H,H)
+=\frac{t^2sRE}{4}(c_{01}+c_{10}).
+$$
+The norm identity uses $P^{-1/2}XP^{-1/2}=X/\sqrt{\det P}$. The diagonal BKM calculation has exactly two coupled pairs, $00\leftrightarrow11$ and $01\leftrightarrow10$. This proves the bounds; actual data processing supplies the upper bound one. Letting $t\to0$ at fixed other parameters proves $G\le1$.
+
+**Theorem 1095.4 (Sharp logarithmic cutoff).** As $\lambda\to0$,
+$$
+\begin{array}{ll}
+E/\lambda\to r\in(0,\infty):&G_{\lambda,E}\sim g(r)/L_\lambda,
+\quad g(r)=r\log r/(r-1),\quad g(1)=1;\\
+E/\lambda\to0:&G_{\lambda,E}\sim(E/\lambda)\log(\lambda/E)/L_\lambda;\\
+\lambda\ll E\to0:&G_{\lambda,E}\sim\log(E/\lambda)/L_\lambda;\\
+\liminf E>0:&G_{\lambda,E}\to1.
+\end{array}
+$$
+Under $t^2/\lambda\to0$ these give the exact criterion, also for oscillating programs,
+$$
+\frac{\Delta'}{\Delta}\to1
+\quad\Longleftrightarrow\quad
+\log(1/E)=o(\log(1/\lambda)).
+$$
+In particular, for $E=\lambda^b$ with fixed $b>0$,
+$$
+\frac{\Delta'}{\Delta}\longrightarrow1-b\quad(0<b<1),\qquad
+\frac{\Delta'}{\Delta}\sim L_\lambda^{-1}\quad(b=1),\qquad
+\frac{\Delta'}{\Delta}\sim(b-1)\lambda^{b-1}\quad(b>1).
+$$
+To verify the regimes write $\ell=\log((1-\lambda)/\lambda)$ and $v=\log(R/E)$. Exactly,
+
+$$
+c_{01}=(\ell+v)/(R-\lambda),\qquad c_{10}=(\ell-v)/(E-\lambda).
+$$
+
+Substitution proves the first two regimes. In the third, $h=\log(E/\lambda)\to\infty$ gives $REc_{10}\sim h$ and $REc_{01}=o(h)$: split into $h\ge\ell/2$, where the relative error is $O(E)$, and $h<\ell/2$, where it is $O(\sqrt\lambda\ell/h)$. If $E$ stays bounded below, the leading coefficient of $\ell$ is $R+E=1$. Subsequence application proves the criterion.
+
+At $E/\lambda\to r$ the earlier transverse-reference $A=I/2$ family retains a nonzero fraction $F(r)$, whereas this normal slice retains only $g(r)/L_\lambda\to0$. Thus a population cutoff $E\asymp\lambda$ is not universal across the two slices. Here $E=1/2$ gives orthogonal programs and exactly preserves the binary phase experiment. This cutoff lies outside Theorem 1092.1's logarithmically dominated regime.
+
+**Corollary 1095.5 (Fixed power clocks).** For a fixed integer $k\ge2$, the actual clock of Theorem 1089.1 has, for sufficiently small $\theta$, program overlap and equivalent two-dimensional program weight
+$$
+\gamma_k=\frac{\sin(k\theta)}{k\sin\theta}>0,\qquad
+E_k=\frac{1-\gamma_k}{2}\sim a_k\theta^2,\qquad a_k=\frac{k^2-1}{12}.
+$$
+A common isometry and irrelevant individual vector phases put these programs in Theorem 1095.1. If $\lambda=\theta^\kappa$ and $t^2/\lambda\to0$, then
+$$
+\begin{array}{ll}
+\kappa>2:&\Delta'_k/\Delta\to1-2/\kappa;\\
+\kappa=2:&\Delta'_k/\Delta\sim g(a_k)/L_\lambda;\\
+0<\kappa<2:&\Delta'_k/\Delta\sim a_k(2-\kappa)\theta^{2-\kappa}/\kappa.
+\end{array}
+$$
+The $k=1$ clock has zero encoded loss. These are encoder-specific cutoffs, not dimension lower bounds for arbitrary channels.
+
+**Theorem 1095.6 (Exact ordinary score and finite spectral suppression).** At every finite admissible point,
+$$
+\frac{e'}e=2\sqrt{RE},\qquad
+\frac{e^2}{\Delta}\le\frac4{L_\lambda},\qquad
+\frac{(e')^2}{\Delta'}\le\frac4{L_\lambda}.
+$$
+These bounds require no small-relative-normal hypothesis and are sharp as $t\to0$ with $E=1/2$. In particular $E=1/L_\lambda$ retains asymptotically all loss under that hypothesis while $e'/e\sim2/\sqrt{L_\lambda}\to0$.
+
+For the encoded bound rotate $P$ about $X$ to $\operatorname{diag}(1-p,p)$, where $p\le\lambda$. The residual still couples two blocks, with diagonals $((1-p)R,pE)$ and $((1-p)E,pR)$ and off-diagonal magnitude $c=|q|$. For fixed positive diagonal $x,y$, the derivative of the block entropy difference with respect to $c^2$ is
+$$
+\frac{\log(\eta_+/\eta_-)}{\eta_+-\eta_-},\qquad
+\eta_\pm=\frac{x+y\pm\sqrt{(x-y)^2+4c^2}}2.
+$$
+It increases with $c^2$ by the positive series of $\operatorname{atanh}(r)/r$. Hence
+$$
+\Delta'\ge c^2[c_{01}(p,E)+c_{10}(p,E)]\ge4c^2L_p\ge4c^2L_\lambda.
+$$
+For the middle inequality use
+$$
+\frac{\log(x/y)}{x-y}=\int_0^1\frac{du}{ux+(1-u)y}
+$$
+and $1/d_1+1/d_2\ge4/(d_1+d_2)$ for the two block denominators, whose sum is $u(1-p)+(1-u)p$. Since $e'=4c$ this proves the claim; the uncompressed bound follows from $\Delta\ge D_0$. Thus entropy retention cannot replace the independently computed ordinary score. The suppression is specific to this normal slice and asserts no general bound for ordinary returns.
+
+**Theorem 1095.7 (Bounded-loss copy scale: common reverse simulation).** Let $d(T,S)=\|T-S\|_1/2$ and let $F$ denote root fidelity. With
+$$
+\alpha=\det P=\lambda(1-\lambda)-m^2t^2/4,\qquad
+d_0=t^2s/4,\qquad \det A=\alpha-d_0,
+$$
+direct conditional-qubit fidelity gives the exact identity
+$$
+F(\rho,Y_o)^2=1-2\alpha+2\sqrt{\alpha(\alpha-d_0)},\qquad
+1-F^2=d_0+(\sqrt\alpha-\sqrt{\alpha-d_0})^2\in[d_0,2d_0].
+$$
+Consequently for every integer $N\ge1$,
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})
+\le\sqrt{1-F^{2N}}\le\sqrt{Nt^2s/2}.
+$$
+The common channel $\mathcal K(T)=\operatorname{Tr}_{\rm program}(T)\otimes I_2/2$, independent of $t,\lambda,E$, maps $\sigma'$ to $\sigma$ and both $\rho',Y_c$ to $Y_o$. Its tensor power therefore has maximum half-trace error for the actual source/reference/ordinary-return triple at most the displayed bound. The forward compressor maps all three labels exactly. If $N\Delta\le M$, then
+$$
+\operatorname{err}(\mathcal K^{\otimes N})\le\sqrt{2M/L_\lambda}\longrightarrow0.
+$$
+No assumption $t^2/\lambda\to0$ is needed. The same decoder works uniformly over any finite composite family of source amplitudes sharing the experiment and satisfying $\sup_jN\Delta_j\le M$, independently of cardinality. Thus even $\Delta'/\Delta\to0$ does not imply a positive critical-$N\Delta$ reverse deficiency here; it does not contradict Section 1094's different family.
+
+**Theorem 1095.8 (Larger testable copy scale: positive reverse obstruction).** Suppose
+$$
+\lambda\to0,\qquad t^2/\lambda\to0,\qquad Nt^2\sin^2\theta\to c\in(0,\infty),\qquad E/\lambda\to0.
+$$
+Then
+$$
+N\Delta'\to0,\qquad N\Delta\sim(c/4)L_\lambda\to\infty,
+$$
+because $G_{\lambda,E}L_\lambda\sim(E/\lambda)\log(\lambda/E)\to0$. Pinsker gives
+$$
+d((\rho')^{\otimes N},Y_c^{\otimes N})\le\sqrt{N\Delta'/2}\to0.
+$$
+In the original experiment, measure the flag and then $\mp X$ in flag $\pm$, choosing the global sign according to $t$. The resulting Bernoulli probabilities are $(1+\delta)/2$ under $\rho$ and $1/2$ under $Y_o$, where $\delta=|t|\sin\theta$. At $N\delta^2\to c$, Taylor expansion of the log likelihood and the bounded-increment central limit theorem give limiting means $\pm c/2$ and variance $c$. Thus the optimal equal-prior risk of this physical test tends to $\Phi(-\sqrt c/2)$, and
+$$
+\liminf d(\rho^{\otimes N},Y_o^{\otimes N})\ge1-2\Phi(-\sqrt c/2).
+$$
+For every common reverse simulator $\mathcal K_N$, contraction and the triangle inequality imply
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})
+\le2\max_{\ell\in\{\rho,Y_o\}}d(\mathcal K_N(\ell'^{\otimes N}),\ell^{\otimes N})
++d((\rho')^{\otimes N},Y_c^{\otimes N}).
+$$
+Therefore the binary reverse deficiency, and hence that of the actual triple, satisfies
+$$
+\liminf\delta_{\rm reverse}\ge\frac12-\Phi(-\sqrt c/2)>0.
+$$
+Forward simulation remains exact. On the concrete faithful path
+$$
+\lambda=x,\quad t=x,\quad\theta=x,\quad E=x^2,\quad x\downarrow0,
+\qquad \Delta\sim x^4\log(1/x)/4,\quad \Delta'/\Delta\sim x,
+$$
+the scale $N=\lfloor c/x^4\rfloor$ has this positive obstruction, whereas
+$N=\lfloor4M/[x^4\log(1/x)]\rfloor$ has $N\Delta\sim M$ and vanishing common reverse error. These are two distinct operational scales on the same actual matrices.
+
+Uniform strict score-excess compression remains open.
+
+**Theorem 1095.9 (Exact collective testing at the larger copy scale).** In the physical phase experiment of this section, let $\lambda\to0$, $t^2/\lambda\to0$ and $Nt^2\sin^2\theta\to c\in(0,\infty)$. The original source and its ordinary return satisfy
+
+$$
+d(\rho^{\otimes N},Y_o^{\otimes N})\longrightarrow \sqrt{1-e^{-c/4}}.
+$$
+
+If the program weight satisfies $E/\lambda\to0$, the reverse deficiency for the binary source–return experiment tends to $\tfrac12\sqrt{1-e^{-c/4}}$. The equal-prior collective testing error on the original pair tends to $\tfrac12(1-\sqrt{1-e^{-c/4}})$.
+
+*Proof.* Put $\delta=|t|\sin\theta$ and write $P=(I+rZ_P)/2$ for the Pauli involution $Z_P$ along the Bloch vector of $P$. The two physical phase blocks of the source are $(P\pm\delta X/2)/2$ and those of the return are $P/2$. The Bloch vector of $P$ is orthogonal to the $X$ axis. Applying $Z_P$ in one phase block aligns the two source perturbations and fixes both return blocks. Discarding the resulting independent fair phase register and preparing it again are exact simulations. Rotate the retained coordinate system so $P=D_p=\operatorname{diag}(1-p,p)$ and the source is $D_p+\delta X/2$. The original parameter conditions yield $p\sim\lambda$, $r=1-2p\to1$ and $\delta^2/p\to0$.
+
+The source is $UD_{p'}U^*$ with $U=\exp(-i\varphi Y/2)$, $\varphi=\arctan(\delta/r)$ and $p'=(1-\sqrt{r^2+\delta^2})/2$. The identity
+
+$$
+p-p'=\frac{\delta^2}{2(\sqrt{r^2+\delta^2}+r)}
+$$
+
+gives $N D(D_{p'}\Vert D_p)\le N(p-p')^2/[p(1-p)]\to0$ by the classical chi-square bound for relative entropy. Pinsker's inequality therefore permits replacing the source tensor power by $(UD_pU^*)^{\otimes N}$ at vanishing trace distance.
+
+The Schur–Weyl spin decomposition writes $(\mathbb C^2)^{\otimes N}$ as a direct sum of spin spaces $V_j$ tensored with multiplicity spaces $M_j$. Collective rotation acts on the spin spaces and fixes the summands. Put $J_z=\tfrac12\sum_{k=1}^N Z_k$ and $q=p/(1-p)$. The state $D_p^{\otimes N}$ is proportional to $\exp(-J_z\log q)$. In spin $j$ its normalized block is a thermal spin state tensored with the maximally mixed multiplicity state. The thermal weights at magnetic levels $j-\ell$ are proportional to $q^\ell$ for $0\le\ell\le2j$. The trace distance to the highest weight vector is at most $q$, uniformly in $j$. Each of the two labels can therefore be replaced by its corresponding highest weight block at total error at most $q$. The squared overlap of the two highest weight vectors in spin $j$ is $\cos(\varphi/2)^{4j}$, by $V_j\cong\mathrm{Sym}^{2j}(\mathbb C^2)$.
+
+The block probabilities $w_j$ agree for the two labels. Since $J_z\le jI$ on spin $j$, they satisfy $\mathbb E_{w} j\ge N(1/2-p)$ and $j\le N/2$. Thus $2j/N\to1$ in probability. Also $\varphi/\delta\to1$ and $\log\cos(\varphi/2)=-\varphi^2/8+O(\varphi^4)$. The weighted sum of the pure block distances therefore converges to $\sqrt{1-e^{-c/4}}$. This trace-norm formula is achieved by reading the spin summand and using its binary Helstrom effect. The preceding trace-distance bounds transfer the limiting error to the original states. Finally the finite entropy estimate and $E/\lambda\to0$ give $N\Delta'\to0$, so the two compressed labels have vanishing distance by Pinsker. The contraction lower bound and the constant midpoint preparation of the original pair sandwich the defect at half the limiting original distance. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,23 @@
+**Theorem 1095.6 (Exact ordinary score and finite spectral suppression).** At every finite admissible point,
+$$
+\frac{e'}e=2\sqrt{RE},\qquad
+\frac{e^2}{\Delta}\le\frac4{L_\lambda},\qquad
+\frac{(e')^2}{\Delta'}\le\frac4{L_\lambda}.
+$$
+These bounds require no small-relative-normal hypothesis and are sharp as $t\to0$ with $E=1/2$. In particular $E=1/L_\lambda$ retains asymptotically all loss under that hypothesis while $e'/e\sim2/\sqrt{L_\lambda}\to0$.
+
+For the encoded bound rotate $P$ about $X$ to $\operatorname{diag}(1-p,p)$, where $p\le\lambda$. The residual still couples two blocks, with diagonals $((1-p)R,pE)$ and $((1-p)E,pR)$ and off-diagonal magnitude $c=|q|$. For fixed positive diagonal $x,y$, the derivative of the block entropy difference with respect to $c^2$ is
+$$
+\frac{\log(\eta_+/\eta_-)}{\eta_+-\eta_-},\qquad
+\eta_\pm=\frac{x+y\pm\sqrt{(x-y)^2+4c^2}}2.
+$$
+It increases with $c^2$ by the positive series of $\operatorname{atanh}(r)/r$. Hence
+$$
+\Delta'\ge c^2[c_{01}(p,E)+c_{10}(p,E)]\ge4c^2L_p\ge4c^2L_\lambda.
+$$
+For the middle inequality use
+$$
+\frac{\log(x/y)}{x-y}=\int_0^1\frac{du}{ux+(1-u)y}
+$$
+and $1/d_1+1/d_2\ge4/(d_1+d_2)$ for the two block denominators, whose sum is $u(1-p)+(1-u)p$. Since $e'=4c$ this proves the claim; the uncompressed bound follows from $\Delta\ge D_0$. Thus entropy retention cannot replace the independently computed ordinary score. The suppression is specific to this normal slice and asserts no general bound for ordinary returns.
+
