@@ -1,0 +1,4 @@
+## 1024. Uniform Petz score compression for arbitrary reference qubit flags at a reference spectral floor
+
+Let $\rho=\bigoplus_i A_i$ and $\sigma=\bigoplus_i B_i$ use common classical environment flags on a retained qubit. The blocks may be complex and non-diagonal, and $\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$. Set $P=\sum_iA_i$, $Q=\sum_iB_i$, and assume $Q\ge\kappa I$ for a fixed $\kappa>0$. Use natural logarithms, full trace norms, the true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and the ordinary return $Y=\bigoplus_i\sqrt{B_i}Q^{-1/2}PQ^{-1/2}\sqrt{B_i}$. Write $\chi=\|[P,Q]\|_2$, with $\|\cdot\|_2$ the Hilbert–Schmidt norm.
+

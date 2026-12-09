@@ -4683,3 +4683,100 @@ by the refinement assertion of Theorem 1022.1. Consequently every plane, includi
 For a Hermitian residual, the sum of its absolute diagonal entries is bounded by the sum of the trace norms of its two-coordinate compressions. In each plane this follows by pinching its two diagonal entries, and every diagonal coordinate appears in at least one plane. The total of the off-diagonal trace norms is also bounded by that same sum, by testing the phase of the sole off-diagonal entry in each two-coordinate compression. These estimates apply after summation over the environmental blocks. Hence the full error is at most $4\binom d2\gamma\sqrt\Delta$, and $\gamma$ can be taken small enough. The supported diagonal decoder gives exact reverse transport of the actual benchmark in dimension $d$ and loss monotonicity follows from the physical channel. The same contractivity proof as in §1022 transfers the strict score. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1024. Uniform Petz score compression for arbitrary reference qubit flags at a reference spectral floor
+
+Let $\rho=\bigoplus_i A_i$ and $\sigma=\bigoplus_i B_i$ use common classical environment flags on a retained qubit. The blocks may be complex and non-diagonal, and $\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$. Set $P=\sum_iA_i$, $Q=\sum_iB_i$, and assume $Q\ge\kappa I$ for a fixed $\kappa>0$. Use natural logarithms, full trace norms, the true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and the ordinary return $Y=\bigoplus_i\sqrt{B_i}Q^{-1/2}PQ^{-1/2}\sqrt{B_i}$. Write $\chi=\|[P,Q]\|_2$, with $\|\cdot\|_2$ the Hilbert–Schmidt norm.
+
+**Lemma 1024.1 (Commutator-weighted reference dispersion).** Put $\beta_i=\operatorname{Tr}B_i$ and $\tau_i=B_i/\beta_i$ after removing zero reference blocks. Then
+$$
+ \chi^2\sum_i\beta_i\|\tau_i-Q\|_2^2\le C_\kappa\Delta .
+\tag{1024.1}
+$$
+There is no positive eigenvalue assumption on $P$ or on the normalized conditional references.
+
+*Proof.* Set $K_u=(L_Q+uR_P)^{-1}P$ and $E_i(u)=A_i-B_iK_u-uK_u A_i$. Let $w_i=(\operatorname{Tr} A_i+\beta_i)/2$. The full-space loss identity of Theorem 209.1 and the four-sample bound of Theorem 180.1 give
+$$
+ \sum_{u\in\{1,2,3,4\}}\sum_i \|E_i(u)\|_2^2/w_i\le C\Delta.
+$$
+Indeed $L_{B_i}+uR_{A_i}\le2(1+u)w_i I$ on the Hilbert–Schmidt space, and $E_i$ belongs to its range. Let $b$ run over the distinct active ratios $q_l/p_k$ and put $d(u)=\prod_b(1+u/b)$. Each active ratio is at least $\kappa$. Then $d(u)E_i(u)$ is a polynomial of degree at most three. The possible top-degree term cancels since $uK_u$ tends to the support projection of $P$, and $\operatorname{supp}A_i\subseteq\operatorname{supp}P$. The polynomial and its derivative at zero are bounded in norm by a constant times their four sample norms. Since $d(0)=1$, $d'(0)\le4/\kappa$, and $d(u)$ is bounded at the four shifts in terms of $\kappa$, this proves
+$$
+ \sum_i\bigl(\|E_i(0)\|_2^2+\|E_i'(0)\|_2^2\bigr)/w_i
+ \le C_\kappa\Delta .
+\tag{1024.2}
+$$
+
+Work on one block and omit its label. Write $C=BQ^{-1}$, $H=Q^{-1}P$, $T=Q^{-1/2}BQ^{-1/2}$ and $L=Q^{-1/2}PQ^{-1/2}$. The Sylvester equation gives $K_0=H$, $K'_0=-Q^{-2}P^2$. Thus
+$$
+ A=CP+E(0),\qquad
+ [C,H]P=E'(0)+H E(0).
+\tag{1024.3}
+$$
+Hermiticity of $A,B$ gives $CP-PC^*=E(0)^*-E(0)$ and $C^*=Q^{-1}C Q$. Consequently
+$$
+ [T,L]=Q^{-1/2}(CP-PC^*)Q^{-1/2},
+ \qquad
+ [T,Q^{-1}L Q]L=Q^{-1/2}[C,H]P Q^{-1/2}.
+\tag{1024.4}
+$$
+Their norms are bounded by $C_\kappa e_0$, where $e_0=\|E(0)\|_2+\|E'(0)\|_2$.
+
+In an eigenbasis of $L$ let $\lambda_+\ge\lambda_-\ge0$ be its eigenvalues and $g=\lambda_+-\lambda_-$. We have $\lambda_+\ge1$ since $\operatorname{Tr}(QL)=1$. If $g=0$, $\chi=0$ and the required estimate is trivial. Otherwise the first identity in (1024.4) bounds $g|T_{-+}|$. Put $J=Q^{-1}LQ$. Direct two-by-two multiplication in this basis gives
+$$
+ |J_{-+}|=g\,Q_{++}|Q_{-+}|/\det Q,\qquad |J_{++}-J_{--}|\le C_\kappa g.
+$$
+Since $\chi=\|\sqrt Q[L,Q]\sqrt Q\|_2\le\sqrt2\,g|Q_{-+}|$, we have $\chi\le C_\kappa |J_{-+}|$. In the $-+$ entry of the second identity in (1024.4), divide by $\lambda_+\ge1$. The entry of $[T,J]$ is $(T_{--}-T_{++})J_{-+}+(J_{++}-J_{--})T_{-+}$. Its second term is bounded by $C_\kappa e_0$ by the first identity. This proves
+$$
+ \chi\|T-(\operatorname{Tr}T/2)I\|_2\le C_\kappa e_0.
+$$
+Conjugating by $\sqrt Q$ and replacing the scalar by $\beta=\operatorname{Tr}B$ yields $\chi\|B-\beta Q\|_2\le C_\kappa e_0$, since the replacement size is bounded by the trace deviation from the scalar product. By the first relation in (1024.3) it also gives $\chi\|A-\beta P\|_2\le C_\kappa e_0$. These estimates use only the larger eigenvalue of $L$.
+
+For labels with $\beta_i\ge w_i/2$, divide the squared reference estimate by $\beta_i$ and sum using (1024.2). For the other labels $\operatorname{Tr}A_i=2w_i-\beta_i$, so $\operatorname{Tr}(A_i-\beta_i P)=2(w_i-\beta_i)\ge w_i$. The source estimate and (1024.2) bound their total $\chi^2 w_i$ mass by $C_\kappa\Delta$. Since $\|\tau_i-Q\|_2\le2$ and $\beta_i\le w_i$, this part also satisfies (1024.1). $\square$
+
+**Theorem 1024.2 (Actual bounded-output score compression).** Fix $\kappa>0$ and $0<\varepsilon<1$. For every pair above there is a deterministic environmental flag grouping $M$ into at most $C_\kappa\varepsilon^{-4}$ outputs such that
+$$
+ \|MY-Y_M\|_1\le\varepsilon\sqrt{\Delta},\qquad
+ \|M\rho-Y_M\|_1\ge (1-\varepsilon)\|\rho-Y\|_1-\varepsilon\sqrt{\Delta},
+ \qquad 0\le\Delta_M\le\Delta .
+\tag{1024.5}
+$$
+Here $Y_M$ and $\Delta_M$ are computed from the actual grouped source and reference. The same output bound is uniform at vanishing $\chi$, vanishing $\Delta$, singular $P$, and arbitrary flag supports and probabilities. In particular for each fixed $\eta>0$ there is a cap depending only on $\kappa,\eta$ which takes every supplied strict score above $6+\eta$ in this class to a score above $6+\eta/2$.
+
+*Proof.* Set $K=Q^{-1/2}\sqrt P$. Its norm is bounded in terms of $\kappa$. Also $\|K-K^*\|\le C_\kappa\chi$. To see this, use $\sqrt P=(P+\sqrt{\det P}\,I)/\operatorname{Tr}\sqrt P$ with $\operatorname{Tr}\sqrt P\ge1$, and compare the scalar divided differences of $x^{-1/2}$ on $[\kappa,1]$ in an eigenbasis of $Q$.
+
+For a reference density $\tau$ put $d_\tau=\sqrt{\det\tau}$, $N_\tau=\tau+d_\tau I$, and $J_\tau=\tau K-K^*\tau+d_\tau(K-K^*)$. The two-by-two root identity gives $\sqrt\tau=N_\tau/\sqrt{1+2d_\tau}$. Its ordinary return as a function of $\tau$ is $\sqrt\tau K K^*\sqrt\tau$ without requiring $\tau$ to have marginal $Q$. Subtract the affine function $K^*\tau K$. The remaining matrix is
+$$
+ \sqrt\tau K K^*\sqrt\tau-K^*\tau K
+   =\mathcal L_\tau(J_\tau),\qquad
+ \mathcal L_\tau(Z)=\frac{[Z,K^*N_\tau]}{1+2d_\tau}.
+\tag{1024.6}
+$$
+In fact if $U=\sqrt\tau K$, the left side is $UU^*-U^*U=[U-U^*,U^*]$. The coefficients and operator norm of $\mathcal L_\tau$ are uniformly bounded and Lipschitz as functions of $(\tau,d_\tau)$, with constants depending only on $\kappa$.
+
+The supported ordinary amplitude estimate from §909 gives
+$$
+ \sum_i\|\sqrt{A_i}-\sqrt{B_i}K\|_2^2\le C\Delta.
+$$
+Since each $\sqrt{A_i}$ is Hermitian, the weighted squared norm of $\sqrt{\tau_i}K-K^*\sqrt{\tau_i}$ under $\beta_i$ is at most $4C\Delta$. Hence $\sum_i\beta_i\|J_{\tau_i}\|_2^2\le C'\Delta$.
+
+Write a retained reference density as $\tau=(I+r\cdot \boldsymbol{\sigma})/2$ in Pauli coordinates, so $(r,2d_\tau)$ is on the closed upper hemisphere of the unit sphere in $\mathbb R^4$. Partition by the predicate $\|\tau_i-Q\|_2\le\kappa/2$ and by a sphere net of cardinality $O(h^{-3})$, for $0<h<1$, with diameter at most $h$ in these four coordinates. In a cell write $\bar\tau=\sum_i\lambda_i\tau_i$ with the actual reference weights $\lambda_i=\beta_i/\beta(b)$ and $\beta(b)=\sum_{i\in b}\beta_i$. Write $y_i=2d_{\tau_i}$ and $\bar y=\sum_i\lambda_i y_i$. Then
+$$
+ (2d_{\bar\tau})^2-\bar y^2
+ =1-|\bar r|^2-\bar y^2
+ =\sum_i\lambda_i\bigl(|r_i-\bar r|^2+|y_i-\bar y|^2\bigr)\le h^2.
+$$
+Both $d_{\bar\tau}$ and $\bar y$ are nonnegative. It follows that $|d_{\bar\tau}-d_{\tau_i}|=O(h)$ in every cell, even if a conditional reference is singular. Subtract the grouped sum from the recalculated return and use (1024.6). After division by $\beta(b)$ the drift is
+$$
+ \sum_i\lambda_i(\mathcal L_{\bar\tau}-\mathcal L_{\tau_i})(J_{\tau_i})
+ +\mathcal L_{\bar\tau}\bigl((d_{\bar\tau}-\sum_i\lambda_i d_{\tau_i})(K-K^*)\bigr).
+\tag{1024.7}
+$$
+The first term after summing cells has trace norm at most $C_\kappa h\sqrt\Delta$ by the coefficient bound in these four coordinates and the amplitude estimate. On cells in the near-$Q$ part, the determinant root has bounded second derivative on the convex set $\|\tau-Q\|_2\le\kappa/2$. Taylor expansion about the actual mean cancels the first derivative. Thus the absolute Jensen difference is at most $C_\kappa h\sum_i\lambda_i\|\tau_i-\bar\tau\|_2$. The sum of these terms with weights $\beta(b)$, multiplied by $\|K-K^*\|$, is at most $C_\kappa h\sqrt\Delta$ by (1024.1) and Cauchy–Schwarz. For example each mean's squared deviations sum to at most the squared deviations from $Q$. This estimate also holds when $\chi=0$ because then the factor $K-K^*$ vanishes.
+
+On the remaining cells the absolute Jensen difference is at most $Ch$. Their total weight is at most $\min(1,C_\kappa\Delta/\chi^2)$ by (1024.1) if $\chi>0$. After multiplication by $C_\kappa\chi$ their summed contribution is at most $C_\kappa h\sqrt\Delta$. When $\chi=0$ the contribution again vanishes. Therefore the full recomputation drift in (1024.5) is bounded by $C_\kappa h\sqrt\Delta$. The proof works for every refinement of the reference partition.
+
+Refine by the sign of each $A_i-Y_i$. For semidefinite residuals the tests $I$ and $-I$ are exact. For an indefinite residual write it as $a_iI+b_i\cdot\boldsymbol{\sigma}$ with $|b_i|>|a_i|$. The optimal sign is $(b_i/|b_i|)\cdot\boldsymbol{\sigma}$, and a nearest unit vector $n_i$ in a sphere net of radius $\sqrt{2\varepsilon}$ gives pairing $2n_i\cdot b_i\ge(1-\varepsilon)2|b_i|$. Such a net in the unit sphere of $\mathbb R^3$ has cardinality $O(\varepsilon^{-1})$. Use the common representative as the test on each grouped output cell. By trace duality the actual encoded contrast has norm at least $(1-\varepsilon)\sum_i\|A_i-Y_i\|_1$. Take $h=c_\kappa\varepsilon$ sufficiently small that the recomputation drift is at most $\varepsilon\sqrt\Delta$. The product of the two net counts gives $C_\kappa\varepsilon^{-4}$. All groups act on the original environment flags. Physical data processing and exact preservation of $P,Q$ give loss monotonicity.
+
+For strict transfer choose $(1-\varepsilon)\sqrt{6+\eta}-\varepsilon>\sqrt{6+\eta/2}$. The compressed contrast is then greater than $\sqrt{(6+\eta/2)\Delta}$. Zero compressed loss would give zero compressed contrast by supported Petz equality. Hence the actual recomputed score on the finite output exceeds $6+\eta/2$. $\square$
+
+## 追加锚（本行以下为增补区）
