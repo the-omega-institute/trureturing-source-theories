@@ -1,0 +1,31 @@
+**Theorem 78.1 (Exact gain for two shared self queries).** With at most two self queries in total, the minimax risks on the strictly positive product of the two simplexes are
+$$
+R_{\rm adaptive}=T^2\left(2-\frac4k-\frac1{k^2}\right),
+\qquad
+R_{\rm fixed}=T^2\left(2-\frac4k\right).
+$$
+Here the fixed design may randomize privately but must choose both labels before observing either mass. An optimal adaptive design chooses the first group and label uniformly. If the observed mass is at least $T/k$, choose a uniform label in the other group. Otherwise choose a uniform remaining label in the first group. In each group, fill the unread coordinates by their mean given the observations.
+
+*Proof.* Divide all masses by $T$. Independently in both groups, take a uniform exceptional index and put mass $1-(k-1)\varepsilon$ there and $\varepsilon$ elsewhere, with $0<\varepsilon<1/k$. Let $b=1-k\varepsilon$. In a group whose exceptional index is still uniform among $n$ candidates, the posterior squared risk is $b^2(1-1/n)$. Querying a candidate reduces this risk in expectation by $b^2/n$ for $n\ge2$, since a hit resolves the group and a miss changes the candidate count to $n-1$. These statements apply conditional on the design seed. The first query reduces the total risk by $b^2/k$. After a hit, the best second query reduces the risk by $b^2/k$ in the other group. After a miss, it reduces the risk by $b^2/(k-1)$ in the first group. The expected second reduction is $b^2(1/k+1/k^2)$. The initial total risk is $2b^2(1-1/k)$. If the two labels are fixed, the expected second reduction is at most $b^2/k$, including when both are in the same group and distinct. Taking $\varepsilon\downarrow0$ gives both lower bounds. For a fixed design, sampling one uniform label in each group and using mean fill attains the stated risk by Theorem 77.1.
+
+For the adaptive upper bound let $x,y$ be the two unit mass vectors. Let $V(x)=\sum_i(x_i-1/k)^2$ and let $L_i(x)$ be the squared error when reading only $x_i$ and mean-filling the rest. For $n\ge2$ unread coordinates, reading one uniform coordinate reduces the current squared error by its $1/(n-1)$ multiple in expectation. Indeed, reading coordinate $j$ removes $n/(n-1)$ times the squared difference of that coordinate from the unread mean, by decomposing the sum of squares about the two means. Averaging over $j$ gives the claim.
+
+Put $P(x)=\#\{i:x_i\ge 1/k\}$ and $D(x)=\sum_{i:x_i\ge 1/k}L_i(x)$. If the policy always uses both reads in its first group, its risk averaged over the first group is $(k-2)(V(x)+V(y))/(k-1)$. For a given first group $x$, the switch on $x_i\ge1/k$ adds $L_i(x)/(k-2)$ in its own group and removes $V(y)/(k-1)$ in the other. Thus the proposed policy has risk
+$$
+\frac{k-2}{k-1}(V(x)+V(y))
++\frac{D(x)+D(y)}{2k(k-2)}
+-\frac{P(x)V(y)+P(y)V(x)}{2k(k-1)}.
+$$
+Write $G(x)=1-\sum_i x_i^2=(k-1)/k-V(x)$. For each selected $i$, the other coordinates have total $1-x_i$, so
+$$
+L_i(x)\le\frac{k-2}{k-1}(1-x_i)^2
+\le\frac{k-2}{2}G(x).
+$$
+The second inequality follows from $(1-x_i)\le(k-1)x_i$ and $G(x)\ge2x_i(1-x_i)$. Hence $D(x)/(2k(k-2))\le G(x)/4$. Also $P(x)\ge1$. With $A=(k-2)/(k-1)-1/[2k(k-1)]\ge1/4$, the risk is at most
+$$
+A(V(x)+V(y)) +\frac{G(x)+G(y)}4
+\le 2A\frac{k-1}{k}
+=2-\frac4k-\frac1{k^2}.
+$$
+Restoring the factor $T^2$ proves the result. The two-group rules and bounds apply to the physical time-domain experiment by the data equivalence of Theorem 77.1. $\square$
+
