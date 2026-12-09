@@ -1,0 +1,4 @@
+## 1090. Sharp binary phase-clock retention at coalescing phases
+
+Use the controlled-phase experiment of Theorem 1089.1 with equal weights on $z_\pm=e^{\pm i\theta}$, $0<\theta<\pi/2$. Take the coherent environmental input $\tau=|\chi\rangle\langle\chi|$, where $\chi=(|+\rangle+|-\rangle)/\sqrt2$ in the phase basis. On the retained qubit let $A=I/2$ and $B=(I+bX)/2$, with $0<b<1$ and $X$ the Pauli matrix. The compressor measures the phase and prepares pure programs $v_+,v_-$. Up to individual program phases and a common unitary, the programs are $\sqrt{1-u}|0\rangle\pm\sqrt u |1\rangle$, with $u=(1-|\langle v_+,v_-\rangle|)/2$. The compressor acts on the actual environment and preserves both retained marginals. Write $\Delta$ for the original loss and $\Delta'$ for the compressed loss.
+
