@@ -1,0 +1,28 @@
+**Proposition 190.3 (The phase count is attained by primitive graphs).**
+For every $q\ge2$ there are primitive Alice and Bob graphs with
+rational physical costs satisfying Theorem 190.2 for which the free
+initial score row reaches exactly $q!$ projective rows at one vertex.
+
+**Proof.** Let Bob have all ordered edges including loops. Choose
+$a\in H\cap\mathbb Q^q$ with distinct entries and
+$\max a_i-\min a_i<1$. Use a one-vertex Alice graph with a letter
+for each adjacent transposition $\tau$. Set the cost of the
+selected Bob edge $\tau(j)\to j$ to $a_j-a_{\tau(j)}$ and the
+cost of every other edge to four. On
+$U=\{z\in H:\max_i(z_i-a_i)-\min_i(z_i-a_i)<1\}$ the selected
+candidate always wins. Indeed the spread of $z$ is less than two
+and the selected cost is less than one, so its sum is strictly
+less than any competing sum. The row map is
+$z\mapsto a+\tau(z-a)$, which permutes the centered offsets and
+preserves $U$. The zero row lies in $U$ and reaches precisely
+the distinct vectors $a-\tau a$ for all permutations, since the
+adjacent transpositions generate them. Both graphs are primitive,
+and every move uses the stated physical edge. $\square$
+
+The fixed-word condition in Theorem 189.2 is the identity-permutation,
+zero-projective-displacement case on its square. Theorem 190.2
+allows varying displacements and permuted coordinates along
+different macro transitions. General Q6.1 includes words with
+noninjective projective regions and controllers without bounded
+invariant domains. [Original offline game, arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1)
+

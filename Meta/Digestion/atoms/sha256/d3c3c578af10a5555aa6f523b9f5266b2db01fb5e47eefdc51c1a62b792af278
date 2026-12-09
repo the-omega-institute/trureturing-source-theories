@@ -1,0 +1,11 @@
+## 190. Injective projective words and finite exact values
+
+For a fixed legal Alice word on a Bob graph with $q\ge2$ states,
+let $M_{ij}$ be the minimum cost of a legal Bob response from $i$
+to $j$, or $+\infty$ if the response does not exist. Assume each
+column has some finite cost. The exact score-row map has
+$F(z)_j=\min_i(z_i+M_{ij})$. Write $\overline z=q^{-1}\sum_i z_i$,
+$H=\{z:\overline z=0\}$, and $\pi z=z-\overline z\mathbf 1$.
+After the macro, the projective row updates by $\pi F$ and the
+scalar mean increases by $\overline{F(\pi z)}$.
+
