@@ -1,0 +1,32 @@
+**Theorem 1074.1 (One common channel for all phases).**
+After $N$ copies write $\theta$ for the squared high-coordinate amplitude in the sign-aligned normalized one-copy return. Put $p_k=\binom Nk(1-\theta)^{N-k}\theta^k$ and $g=p_0$. The reverse deficiency in half trace norm from the retained experiment to the full experiment $(A^{\otimes N},(Y_\phi^{\otimes N})_\phi)$ is the unique $e\in(0,1)$ solving
+$$
+ \min_{\substack{q_k\ge0,\ \sum_k q_k=1\\ q_0\ge g(1-e)}}
+                 \ \sum_k\frac{p_k}{e+q_k}=1 .
+$$
+At the minimizing vector,
+$$
+ q_0=\max\{g(1-e),\sqrt{p_0/\gamma}-e\},\qquad
+ q_k=\max\{0,\sqrt{p_k/\gamma}-e\}\quad(k\ge1),
+$$
+with $\gamma>0$ chosen to normalize the sum. A common measure-and-prepare decoder attains the value. The same finite-copy value is obtained by using only the $N+1$ evenly spaced phases. Along the attaining critical sequence of (954.7) with $N\Delta\to\lambda>0$, the deficiency converges to the same formula with $p_k=e^{-\lambda}\lambda^k/k!$ on $k\ge0$.
+
+**Proof.**
+In the actual environmental sign basis, each ordinary return has fair weights and two rank-one conditional retained states. The negative sign is the conjugate of the positive sign by $Z$, which also fixes the source. Apply this reflection controlled by the sign, independently of $\phi$. The resulting experiment has a common independent fair flag and the pure retained return vector $(\sqrt{1-\theta}, e^{\mathrm{i}\phi}\sqrt\theta)^{\mathsf T}$, with an irrelevant common phase chosen consistently. These identities follow directly from the covariance of the two-dimensional root under $U_\phi$ and $Z$ and from both commuting with $P,Q$. Thus on $N$ copies, dropping and inserting the fair flag gives exact simulation in both directions to a pure phase experiment. In its symmetric occupation basis the null is $|0\rangle$ and the alternatives are
+$$
+ |\psi_\phi\rangle=\sum_k\sqrt{p_k}\,e^{\mathrm{i}k\phi}|k\rangle .
+$$
+The actual retained partial trace without using the flags has diagonal one-copy return $\operatorname{diag}(1-\theta,\theta)$ independently of $\phi$. The all-low event therefore gives an equivalent classical experiment, with null law $(1,0)$ and alternative law $(g,1-g)$. Reverse equivalence is obtained by appending the conditional alternative law on the other event.
+
+Any candidate simulator can be compressed to the occupation span with a replacement state there. This fixes all targets and can only help the errors. Average the simulator output by all phase rotations. The source is fixed and the alternative inputs are identical. Convexity and unitary invariance of the trace norm imply that the averaged simulator has no larger worst error. Its two prepared densities are diagonal. With the $N+1$ equally spaced phases the same averaging leaves only diagonal entries, since all characters $0,\ldots,N$ are distinct on that group.
+
+Let $r$ be the distribution prepared at the all-low event and $q$ the simulated alternative distribution. Error at the source is $1-r_0$. A diagonal simulator with source error at most $e$ produces exactly those alternative distributions satisfying $q_0\ge g(1-e)$. Necessity follows from $q=gr+(1-g)r'$ for the other preparation $r'$. For sufficiency put $r_0=\min(1,q_0/g)$ and distribute the remaining mass among other coordinates subject to $gr_k\le q_k$. The available mass suffices because $\sum q_k=1$. Then $r'=(q-gr)/(1-g)$ is a probability distribution.
+
+The self-adjoint trace-zero difference $|\psi_\phi\rangle\langle\psi_\phi|-\operatorname{diag}(q)$ has at most one positive eigenvalue. Its half trace norm is that eigenvalue, or zero in the equality case. At $e>0$ this error is at most $e$ precisely when the difference is bounded above by $eI$. Conjugating that rank-one inequality by $(eI+\operatorname{diag}(q))^{-1/2}$ gives $\sum p_k/(e+q_k)\le1$. This criterion includes all phases with the same $q$.
+
+For fixed $e$, the displayed minimizing coordinates sum to one for a unique $\gamma>0$. The sum is continuous and strictly decreasing while above the floor $g(1-e)$, with limiting values above and below one. In the infinite case each fixed positive $\gamma$ gives only finitely many positive coordinates because $p_k\to0$. The derivatives of the objective are $-p_k/(e+q_k)^2$. At each free positive coordinate they equal $-\gamma$, and at a coordinate held at zero or at the floor they are at least $-\gamma$. The convex tangent inequality thus proves optimality under the sum constraint. The minimized objective is strictly decreasing and continuous in $e\in(0,1]$. Continuity follows by changing the lower constraint on $q_0$ by at most $g$ times the change of $e$ and moving just that mass. The objective has bounded derivatives on each positive $e$ interval. For sufficiently small $e$ its value exceeds one, by applying Cauchy–Schwarz to any finite subset with $\sum\sqrt{p_k}>1$. At $e=1$ a distribution with positive mass on a positive $p_k$ gives a value below one. The unique root is therefore precisely the attained optimum.
+
+On the critical sequence Corollary 954.2 gives $N\theta\to\lambda$, with the exact loss. The binomial distributions converge in $\ell^1$ to the Poisson law. Their square-root occupation vectors converge in norm uniformly in the phase, since common multiplication by the phase factors leaves the norm unchanged. One can embed the finite spaces in $\ell^2$ and use projection with replacement for the reverse approximate simulation. The classical experiment converges by $g\to e^{-\lambda}$. Composing these channels in both directions bounds the change in optimized deficiency by the sum of their vanishing errors. The same criterion on the limiting occupation space gives the claimed root and its attaining diagonal preparation. $\square$
+
+Every return in this experiment is recomputed from its own faithful physical reference and the same actual source marginal. The common reverse loss concerns all phase labels at once. Its equality and attaining channel account for the information that the retained observation loses about the coherent phase.
+
