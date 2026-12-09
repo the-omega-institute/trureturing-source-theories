@@ -1572,3 +1572,218 @@ independent ordinary proof and exact algebraic replay. The joint
 finite-mass transfer uses the uniform path comparison above.
 
 ## 追加锚（本行以下为增补区）
+
+## 25. Identical boundary heat and different continuum transport
+
+Use the circle $x_i=(4/5)\cos(\vartheta+2\pi(i-1)/3)$ from §23. Write
+$c_{ai}=1+x_i$, $c_{bi}=1-x_i$, with $\sum_i x_i=0$ and
+$\sum_i x_i^2=24/25$. Take the edge-only lift of §23.4 at
+$\varepsilon=1/2$. Each design edge is a unit interval with conductivity
+$c_e$ and capacity density $\rho_e=c_e/4$. Add unit loops of conductivity
+$5/2$ at $a,b$ and conductivity $1$ at each of the three hubs, also with
+$\rho_e=c_e/4$. Add unit leads with $c_e=\rho_e=1$ ending at tips
+$t_a,t_b$. The tips are the only degree-one vertices. The total capacity
+is $M=11/2$, with $1/5\le c_e\le5/2$ and $1/20\le\rho_e\le1$
+throughout the family.
+
+Let $q_x$ be harmonic with tip values $(1,-1)$, using conductivity-weighted
+Kirchhoff balance. Set $\mu_{x,t}=\rho_e(1+tq_x)\,dz/M$ for $|t|<1$.
+These probability states are prepared by clamping the tips at
+$((1+t)/M,(1-t)/M)$ and waiting for equilibrium. Let $W_x$ be the continuum
+distance of the conservative action
+$$
+ W_x^2=\inf\int_0^1\sum_e\int_e \frac{J_e(r,z)^2}{c_e u_e(r,z)}\,dz\,dr.
+$$
+
+The infimum uses the continuity equation $\partial_r(\rho_e u_e)+\partial_zJ_e=0$,
+unit total mass, balanced vertex fluxes, and reflecting tips. Use the
+lower-semicontinuous completion of the action. The mobility $c_eu_e$
+gives the physical heat equation as the entropy gradient flow, since the
+entropy first variation $\log u_e+1$ gives flux $-c_eu_e'$.
+
+**Theorem 25.1 (A continuum transport obstruction in the positive Kron fibre).**
+The full labelled heat and Dirichlet-to-Neumann responses at the tips,
+including insulated release of any $\mu_{x,t}$, are identical throughout the
+circle. The distance between $\mu_{x,t}$ and $\mu_{x,t+h}$ can differ. In fact,
+set
+$$
+ g_0=\frac{137966227}{518453760},\qquad
+ \kappa=\frac{8375}{3731296},\qquad
+ g_x(t)=\lim_{h\to0}\frac{W_x(\mu_{x,t},\mu_{x,t+h})^2}{h^2}.
+$$
+
+Then $g_x(0)=g_0$ and $g_x'(0)=-\kappa\cos(3\vartheta)$. The minimax
+expected absolute error for $g_x'(0)$ from these boundary observations is
+exactly $\kappa$. Denote the corresponding risks for the squared distance
+and distance by $R_{\rm sq}(t,h)$ and $R_{\rm dist}(t,h)$. Uniformly for
+small $|t|,|h|$ with $h\ne0$,
+$$
+ \begin{aligned}
+ R_{\rm sq}(t,h)/h^2 &=\kappa|t|+O(t^2+\sqrt{|h|}),\\
+ R_{\rm dist}(t,h)/|h| &=\frac{\kappa}{2\sqrt{g_0}}|t|+O(t^2+\sqrt{|h|}).
+ \end{aligned}
+$$
+
+These estimates give the sharp iterated coefficients and the same
+coefficients along $|h|=o(t^2)$. For the graph pair
+$x^A=(2\sqrt{3}/5,-2\sqrt{3}/5,0)$ and $x^B=(4/5,-2/5,-2/5)$ of §23,
+the squared distances differ by at least
+$(8422586687/9840770818560000)h^2$ at $t=1/1000$ for all sufficiently
+small $h>0$.
+
+**Proof.** For frequency $s>0$ write
+$\zeta=\sqrt{s}/2$, $F=\zeta/\sinh\zeta$ and $z_s=8(\cosh\zeta-1)$.
+By the edge conormal formula of §23.4, the admittance at the two core
+ports is $K_{\rm core}=F S_{1/2}(z_s)$, where
+$$
+ S_{1/2}(y)=(3+y)I_2-\frac{1}{25(2+y/2)}
+                    \begin{pmatrix}99&51\\51&99\end{pmatrix}.
+$$
+
+A lead has diagonal admittance $A_s=\sqrt{s}\coth\sqrt{s}$ and
+off-diagonal entry $-B_s=-\sqrt{s}/\sinh\sqrt{s}$. Eliminating the
+core ports gives the actual labelled tip admittance
+$$
+ K_{\rm tip}(s)=A_s I_2-B_s^2(K_{\rm core}+A_s I_2)^{-1}.
+$$
+
+Thus the whole loaded tip admittance and its inverse are common.
+The Neumann form is $\mathfrak a(u,w)=\sum_e\int_e c_e u_e'w_e'$ on
+continuous edgewise $H^1$ functions in $L^2(\rho\,dz)$. The tip trace is
+bounded in the shifted form norm. Laplace uniqueness gives the common
+tip impulse heat matrices at every positive age, as in §23.4.
+
+At zero frequency $K_{\rm tip}(0)=(51/152)K_2$, with
+$K_2=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+Put $v=25/76$. The harmonic values at $a,b,i$ are $v,-v,vx_i$,
+respectively. The field is affine on each interval and constant on each
+loop. Its integral against capacity vanishes. The leads and port loops
+cancel, and the two design edges and loop at hub $i$ contribute
+$3vx_i/4$. Thus $\mu_{x,t}$ has unit mass and positive density.
+Let $N_x$ denote the Neumann operator, $C$ the tip trace and
+$b=(1,-1)$. In the weak form,
+$\mathfrak a(q_x,w)=f\cdot Cw$ with $f=K_{\rm tip}(0)b$.
+The loaded form equation gives
+$$
+ C(N_x+s)^{-1}q_x=\frac{b-K_{\rm tip}(s)^{-1}f}{s}.
+$$
+
+The constant mode also has common release. This proves the claim for
+prepared states, and superposition covers later linear boundary inputs.
+The common responses give identical transcript laws for adaptive boundary
+experiments under any common conditional observation noise.
+
+On continuous edgewise $H^1$ functions modulo constants write
+$$
+ a_t(\phi,\psi)=\sum_e\int_e c_e(1+tq_x)\phi_e'\psi_e',
+ \qquad f_x(\psi)=\sum_e\int_e\rho_e q_x\psi_e .
+$$
+
+Poincaré and $|q_x|\le1$ give the unique solution modulo constants
+$a_t(\phi_t,\psi)=f_x(\psi)$. Define $g_x(t)=f_x(\phi_t)/M$.
+The flux $J=c_e(1+tq_x)\phi_t'/M$ generates the velocity
+$\partial_t\mu_{x,t}$. The difference from any other feasible flux has zero
+weak divergence and pairs to zero with $\phi_t$. The flux therefore
+minimizes the instantaneous energy for this velocity and has energy
+$g_x(t)$.
+
+The path $r\mapsto\mu_{x,t+rh}$ with flux scaled by $h$ gives upper action
+$h^2\int_0^1 g_x(t+rh)\,dr$. For the reverse bound consider an admissible
+path with energy $E=O(h^2)$. Each thermal-metric Lipschitz test $w$ satisfies
+$$
+ \left|\int w\,d(\mu_r-\mu_{x,t})\right|\le
+             {\rm Lip}(w)\sqrt E
+$$
+
+by the weak continuity equation and Cauchy–Schwarz. The thermal line
+element is $\sqrt{\rho_e/c_e}\,dz$. Put $B=(c_e/\rho_e)|\phi_t'|^2$.
+It is uniformly bounded and edgewise Lipschitz on every compact
+$t$-interval inside $(-1,1)$. Indeed the flux
+$c_e(1+tq_x)\phi_t'$ has derivative $-\rho_e q_x$, has uniformly bounded
+$L^2$ norm by coercivity, and the coefficient and its inverse are
+uniformly bounded and edgewise Lipschitz. For $0<\delta<1/4$, majorize
+$B$ by a continuous Lipschitz function $B_\delta$ using its common upper
+bound within thermal distance $\delta/2$ of the finite vertex set,
+interpolating to $B$ by distance $\delta$. The Lipschitz constant is
+$O(\delta^{-1})$. The prepared measure has uniformly bounded density,
+so $\int B_\delta\,d\mu_{x,t}\le g_x(t)+O(\delta)$. The first estimate
+gives
+$$
+ \int_0^1\int B\,d\mu_r\,dr\le
+ g_x(t)+O(\delta+\sqrt E/\delta).
+$$
+
+Pairing the continuity equation with $\phi_t$ gives
+$h^2g_x(t)^2\le E\int_0^1\int B\,d\mu_r\,dr$. Both inequalities extend
+to the completed action by applying them with the continuous majorant
+and passing through the defining relaxation. With $\delta=\sqrt{|h|}$
+the lower action bound is $h^2(g_x(t)-O(\sqrt{|h|}))$.
+The upper path estimate then proves the distance limit and its uniform
+$O(\sqrt{|h|})$ error after division by $h^2$. Uniform local Lipschitz
+continuity of $g_x$ also follows from the inverse formula below.
+
+On the Hilbert energy space with inner product $a_0$ define $T_x$ by
+$a_0(T_xu,w)=\sum_e\int_e c_e q_xu_e'w_e'$. It is self-adjoint of norm
+at most one. The solution is $\phi_t=(I+tT_x)^{-1}\phi_0$, so
+$$
+ \begin{aligned}
+ g_x'(0)&=-\sum_e\int_e c_e q_x|\phi_0'|^2/M,\\
+ |g_x(t)-g_x(0)-t g_x'(0)|&\le g_x(0)t^2/(1-|t|).
+ \end{aligned}
+$$
+
+To evaluate the finite integrals set $P=-15875/15504$ and choose
+$\phi_0(a)=0$. The other vertex values are
+$$
+ \phi_0(b)=P,\quad
+ \phi_0(i)=P/2+x_i(-P/2+v/4),\quad
+ \phi_0(t_a)=59/152,\quad
+ \phi_0(t_b)=P-59/152 .
+$$
+
+On an oriented edge $u\to w$ with $\tau=\rho_e/c_e$ the derivative is
+$$
+ \phi_0'(z)=\phi_0(w)-\phi_0(u)
+       +\tau[q_u(1/2-z)+(q_w-q_u)(1/6-z^2/2)].
+$$
+
+This solves the edge equation $-(c_e\phi_0')'=\rho_e q_x$. For the
+vertex equation the edge load at $u$ is $\tau c_e(2q_u+q_w)/6$,
+with the reversed load at $w$. Substitution of the displayed values
+verifies the Kirchhoff equations using the first two moments of $x$.
+For an arm of parameter $r$, including its hub loop, polynomial
+integration yields
+$$
+ \begin{aligned}
+ \sum_{\rm arm}\int c_e|\phi_0'|^2
+     &=\frac{84053375}{160249344}-\frac{163229875}{320498688}r^2,\\
+ \sum_{\rm arm}\int c_e q_x|\phi_0'|^2
+     &=\frac{11515625}{358204416}r^3-\frac{2046875}{75411456}r .
+ \end{aligned}
+$$
+
+The port loops and leads add $3125/1108992$ and $65183/173280$,
+respectively, to the first expression and cancel in the second.
+Summing over arms and dividing by $M$ gives $g_x(0)=g_0$ and
+$g_x'(0)=-(1046875/179102208)\sum_i x_i^3$. The third moment is
+$(48/125)\cos(3\vartheta)$, giving the stated derivative.
+
+Under a common transcript law the maximum absolute-loss risk is at
+least half the target range by the triangle inequality on the two
+extremal alternatives, chosen before any private randomization. The
+constant midrange attains the bound. Apply this to $g_x'(0)$ and to
+the expansions of $g_x(t)$ and $\sqrt{g_x(t)}$. Uniform positivity
+near $t=0$ permits taking the square root of the action estimate,
+giving both risk formulas. Finally, at $t_*=1/1000$ the expansion
+gives $g_A(t_*)-g_B(t_*)\ge\kappa/1000-2g_0/999000
+=8422586687/4920385409280000$. The local action bound gives at least
+half this gap after division by $h^2$ for all sufficiently small
+positive $h$. $\square$
+
+The thermal ground metric is common to the family. The interior
+probability measures are determined by the coefficients and the common
+boundary preparation. The graph distance obstruction of §23 and the
+continuum obstruction above use the same physical fibre and the same
+pair of positive designs. [Exact rational calculation](../kron-continuum-25/replay.py)
+
+## 追加锚（本行以下为增补区）
