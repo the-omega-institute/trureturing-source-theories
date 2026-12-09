@@ -1,0 +1,40 @@
+**Theorem 92.1 (Exact common directions and their weighted removal).**
+In every nonempty sector of degree at least one, the two highest Laurent columns span a common complex subspace for every class and orientation. Adding their conjugates gives the common real span. The full concatenated synthesis Gram has an exact kernel. Deleting the distinct two highest and two lowest column indices in each coefficient matrix defines positive operators $R_i\preceq S_i$. For $T\ge10$,
+$$
+ \sum_i\operatorname{Tr}(S_i-R_i)\le
+ \tau_T=4\cdot144^9(1+79^2T^2)75^{-T}.
+$$
+For the original spectral energy $\mathcal K$ of §91,
+$$
+ \mathcal K(R_0,R_h)\le\mathcal K(S_0,S_h)
+       \le8\mathcal K(R_0,R_h)+\tau_T .
+$$
+The deletion gives a real collective POVM on the supplied blocks. Its worst conditional error over either original frame class is bounded by
+$$
+ L_T(79/72)^9[8\mathcal K(R_0,R_h)+\tau_T],
+$$
+with the original Haar domination $L_T$ from §90. The additive deletion term has exponent strictly above $E_{\rm pair}(h)$.
+
+**Proof.**
+Use $\omega=\exp(2\pi\mathrm{i}/3)$, $w_j=\sqrt{2/3}\,\omega^j=u_j-\mathrm{i}v_j$ and $K=uv^{\mathsf T}-vu^{\mathsf T}$. In an angular chart of (90.10), the physical transition entries are
+$$
+ C_{ij}+\varkappa B_{ij}
+ +\lambda(A_{ij}z+\bar A_{ij}z^{-1}),\qquad
+ C=P+rQ,\quad B=rK/2,\quad A_{ij}=r\omega^{i+j}/6 .
+$$
+Here $z$ is on the unit circle, $\lambda=1+\delta$ and $\varkappa=\sigma(1-\delta)$ for class parameter $\delta\in\{0,h\}$ and orientation $\sigma$. The real vectors $u,v$ are an orthonormal frame in the zero-sum plane. Computing $K_{ij}$ gives $B_{ij}/A_{ij}=\mathrm{i}(\omega^i-\omega^j)$, a difference of vertex values.
+
+In a sector with actual endpoint tuple $\mathbf z$ and parity $\epsilon$, put $n=2m+\epsilon$ and $d=|m|$. The directed divergence of $n$ is the endpoint sum $\beta_{\mathbf z}=\sum_\ell(e_{i_\ell}-e_{j_\ell})$ with edge counts indexed from $j$ to $i$. Therefore $\sum_{ij}m_{ij} B_{ij}/A_{ij}$ is the sector constant
+$$
+ \gamma=\tfrac{\mathrm{i}}2\sum_j \omega^j(\beta_{\mathbf z}-\operatorname{div}\epsilon)_j .
+$$
+Write $H[n]=3^{-B_{\rm blk}/2}\sqrt{N_{\mathbf z}(n)}\prod_e A_e^{m_e}$ and $J[n]=H[n]\sum_e m_e C_e/A_e$, where $B_{\rm blk}$ is the number of genuine blocks and $N_{\mathbf z}(n)$ their actual count multiplicity. Laurent multiplication gives the top two columns $\lambda^dH$ and $\lambda^{d-1}(J+\varkappa\gamma H)$. The lowest two are their conjugates. The vector $H$ is nonzero in a nonempty sector, so the two classes have proportional leading columns and an exact kernel relation on the full coefficient coordinates. The correction $\varkappa\gamma H$ is along the leading ray. It disappears from the derivative of the projective curve at infinity by multiplying its normalized expansion by $1-\varkappa\gamma/(\lambda z)$.
+
+For the trace bound, set $t_\delta=r\lambda/6$. A leading squared coordinate is $3^{-B_{\rm blk}}N_{\mathbf z}(n)t_\delta^{T-|\epsilon|}$. The coefficient-only operator weights it by $(a/3)^{|\epsilon|}$. Thus the extra factor from the parity is at most $(2a/r)^9=144^9$. Each constant transition coefficient is an angular average and has modulus at most $b/3$. The next column has absolute ratio to the leading coordinate at most $bT/r=79T$. Across all original endpoints and counts, the sum of the multiplicities is $3^{T+B_{\rm blk}}$, as each block independently has one initial vertex and then one choice per transition. The stationary factor cancels $3^{B_{\rm blk}}$. The resulting positive-frequency pair has trace at most $144^9(1+79^2 T^2)(r\lambda/2)^T$ in each class after averaging its orientations. Since $\lambda\le2$, counting both classes and conjugate pairs proves the bound, with coincident indices included once.
+
+Monotonicity of $\mathcal K$ gives the lower bound. On the support of $R_0+R_h$ form the square-root effect $(R_0+R_h)^{-1/2}R_0(R_0+R_h)^{-1/2}$ and complete to a contraction on the complement. The homogeneous measurement bounds of §91 give sum error at most $8\mathcal K(R_0,R_h)$ on the reduced pair. Evaluating the same test on $S_i$ adds at most $\tau_T$ because both effects are contractions. The any-effect lower bound by $\mathcal K(S_0,S_h)$ gives the other direction. Conjugation-invariant deletion leaves real matrices. Applying the effect after the original parity measurement and using the physical domination of Theorem 90.4 proves the claimed frame-uniform bound. The exponent comparison follows from Lemma 89.1 and $\log75>E_{\rm pair}(h)$. $\square$
+
+For one true length-eight block from vertex zero to zero and parity zero, the single-orientation spaces at $\delta=0,1/2$ each have dimension nine and their intersection has dimension four. The exact replay reduces the scaled algebraic coefficient matrices modulo $10009$ to certify lower ranks $9,9,14$ for the two matrices and their concatenation. The four independent common columns give the upper concatenation rank fourteen in characteristic zero. [Exact physical coefficient replay](../stationary-mps-common-tangent-92/replay.py)
+
+The reduction retains the two linear-degree middle blocks. Their rate bound and the corresponding original small-tail testing question remain open.
+
