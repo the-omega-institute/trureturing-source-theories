@@ -1,0 +1,10 @@
+# Wu cubic signed cold spectral transfer, continuation IX — exact field envelopes and a full complex matrix tube
+
+Theory · 10 December 2026
+
+This volume continues §§456–469 of [Continuation VIII](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md) at pinned Theory commit [`f916bcb64f0cd69e1b091f8dd2797ef0d8f1dfbb`](https://github.com/the-omega-institute/trureturing-source-theories/commit/f916bcb64f0cd69e1b091f8dd2797ef0d8f1dfbb). Section 470 gives an exact finite field envelope, a complex endpoint obstruction, and a quantified two-field region with a full Hermitian matrix neighborhood.
+
+The original model, proposed coefficient and conjecture are due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially Conjecture 3.14 and [Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied primary-source check identifies v1, submitted 24 October 2026. No later-version or external priority claim is made.
+
+The proof uses exact rational identities and certified interval arithmetic.
+

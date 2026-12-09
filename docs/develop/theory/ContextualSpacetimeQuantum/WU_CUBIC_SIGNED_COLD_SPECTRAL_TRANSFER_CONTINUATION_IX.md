@@ -1,0 +1,708 @@
+# Wu cubic signed cold spectral transfer, continuation IX — exact field envelopes and a full complex matrix tube
+
+Theory · 10 December 2026
+
+This volume continues §§456–469 of [Continuation VIII](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md) at pinned Theory commit [`f916bcb64f0cd69e1b091f8dd2797ef0d8f1dfbb`](https://github.com/the-omega-institute/trureturing-source-theories/commit/f916bcb64f0cd69e1b091f8dd2797ef0d8f1dfbb). Section 470 gives an exact finite field envelope, a complex endpoint obstruction, and a quantified two-field region with a full Hermitian matrix neighborhood.
+
+The original model, proposed coefficient and conjecture are due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially Conjecture 3.14 and [Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied primary-source check identifies v1, submitted 24 October 2026. No later-version or external priority claim is made.
+
+The proof uses exact rational identities and certified interval arithmetic.
+
+## 470. Exact physical field envelopes, an endpoint obstruction, and a two-parameter matrix tube
+
+**Navigation and inherited coverage.** The equal-*actual*-odds four-spectrum problem is already covered by [Theorem 33.1 of the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md): all finite temperatures, every complex positive semidefinite $4\times4$ input, the literal CAR jumps, and scalar-only equality. That result is not claimed anew here. A common cap permits unequal actual odds, which remain the relevant unrestricted target.
+
+The same volume supplies Corollary 34.7’s existential full-matrix near-diagonal strip on each finite cap band, including the tracial endpoint; Theorem 34.3’s explicit neighborhoods of one-distinguished-root spectra; and Theorems 35.4 and 36.1’s repeated-middle-root region and quantified four-root thickenings. The subsequent occupation, marginal, rank, local Gibbs and common-frame sectors retain their stated hypotheses. In particular, [Continuation VIII, §461](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md#461-a-larger-complete-cold-fiber-and-eight-nested-warm-sectors-at-exact-odds-216) gives occupation exclusions and a conservative remaining outer box at warm and cold root odds $(2,16)$, together with the required faithful four-root localization. §§462–469 add orbit, crossed-amplitude, real-exponent cusp and field sectors. The neighborhood below has cold root odds near $4$; it does not close that fixed-$(2,16)$ window. No assertion is made that every point of the new neighborhood lies outside all earlier sufficient regions.
+
+**Physical normalization.** All traces are ordinary matrix traces, all logarithms are natural, and $0\log0=0$. Use cold-first occupation order $00,01,10,11$, indexed $0,1,2,3$, and the fixed signed CAR jumps
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\\
+J_c=E_{02}+E_{13}=e\otimes I,\qquad
+J_w=E_{01}-E_{23}=Z\otimes e,\\
+Q_j=J_jJ_j^\ast,\qquad N_j=J_j^\ast J_j,\qquad Q_j+N_j=I.
+\end{gathered}
+\tag{470.1}
+$$
+
+In particular, the minus sign in $J_w$ is retained. For root odds $u\ge1$, put
+
+$$
+d_u=\frac{\operatorname{diag}(1,u^3)}{1+u^3},
+\qquad
+\gamma_u=\frac9{4(1+u^3)}.
+$$
+
+For any finite common cap $R\ge1$ and actual root odds $u_c,u_w\in[1,R]$, define
+
+$$
+\begin{gathered}
+D=d_{u_c}\otimes d_{u_w},\qquad G=D^{1/6},
+\qquad \beta_{\mathrm{cap}}=3\log R,\\
+a=\alpha(R)=
+\frac{3(R^2-1)}{4(R^2+R+1)\log R},
+\qquad \alpha(1)=\frac12.
+\end{gathered}
+\tag{470.2}
+$$
+
+Every cap used here is this original common cap. In Theorems 470.2 and 470.3 it is attained by the cold mode.
+
+For a positive semidefinite observable $X$, set $M=GXG$ and $T=\operatorname{Tr}M^3$. With $\{A,B\}=AB+BA$, the positive generator and original homogeneous deficit are
+
+$$
+\begin{aligned}
+K_J(X)&=\frac12\{J^\ast J,X\}-J^\ast XJ,\\
+\mathcal L_j
+&=\frac2{1+u_j^3}K_{J_j}
++\frac{2u_j^3}{1+u_j^3}K_{J_j^\ast},\\
+H_D(M)
+&=\operatorname{Tr}(M^3\log M^3)-T\log T
+-\operatorname{Tr}(M^3\log D),\\
+\Delta_{\mathrm{hom}}(X)
+&=\frac98\operatorname{Tr}\!\left(
+M^2G(\mathcal L_c+\mathcal L_w)(X)G
+\right)-aH_D(M).
+\end{aligned}
+\tag{470.3}
+$$
+
+For $T>0$, write $\rho=M^3/T$. The normalized deficit is exactly
+
+$$
+\begin{aligned}
+\delta(\rho;u_c,u_w,R)
+&=\frac{\Delta_{\mathrm{hom}}(X)}T\\
+&=E_{u_c}(\rho;J_c)+E_{u_w}(\rho;J_w)
+-aD_{\mathrm{rel}}(\rho\Vert D),\\
+D_{\mathrm{rel}}(\rho\Vert D)
+&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),\\
+E_u(\rho;J)
+&=\gamma_u\left[
+u^3\operatorname{Tr}(\rho Q)+\operatorname{Tr}(\rho N)
+-u^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+-u\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)
+\right].
+\end{aligned}
+\tag{470.4}
+$$
+
+This is the directed physical energy of Proposition 2.2 and §460. To see the normalization directly, $GJG^{-1}=u^{-1/2}J$, so
+
+$$
+\begin{aligned}
+G\mathcal L_j(G^{-1}MG^{-1})G
+={}&\frac{\{N,M\}}{1+u^3}
++\frac{u^3\{Q,M\}}{1+u^3}\\
+&-\frac{2u}{1+u^3}J^\ast MJ
+-\frac{2u^2}{1+u^3}JMJ^\ast.
+\end{aligned}
+$$
+
+Taking $\frac98\operatorname{Tr}$ against $M^2$ gives (470.4). Equivalently, in an eigenframe of $M$, each directed spectral coefficient is
+
+$$
+\gamma_u\left(u^3x^3+y^3-u^2x^2y-uxy^2\right)
+=\gamma_u(ux-y)^2(ux+y).
+$$
+
+For every trace-one positive semidefinite $\rho$, the observable
+
+$$
+X=G^{-1}\rho^{1/3}G^{-1}
+$$
+
+realizes that density exactly. Thus varying fields at fixed $\rho$ is an admissible physical family with $X$ transported by the corresponding $G$. It does not hold the original observable $X$ fixed while changing $G$.
+
+**Actual invariants and field separation.** Fix a trace-one positive semidefinite $\rho$. For each literal jump $J_j$, define its actual invariants
+
+$$
+q_j=\operatorname{Tr}(\rho Q_j),\qquad
+A_j=\operatorname{Tr}(\rho^{2/3}J_j\rho^{1/3}J_j^\ast),\qquad
+B_j=\operatorname{Tr}(\rho^{1/3}J_j\rho^{2/3}J_j^\ast).
+\tag{470.5}
+$$
+
+They are real and satisfy $0\le q_j,A_j,B_j\le1$. The mixed traces are nonnegative because they pair positive semidefinite matrices; Schatten Hölder and $\|J_j\|_{\mathrm{op}}=1$ give their upper bounds. These numbers come from one physical matrix and its actual powers. They are not independently relaxed parameters.
+
+Let $S(\rho)=-\operatorname{Tr}(\rho\log\rho)$. The contribution of one tensor factor to the Gibbs cross-entropy is
+
+$$
+-\operatorname{Tr}\!\left(\rho\log(d_u\otimes I)\right)
+=3q\log u+\log(1+u^{-3}),
+$$
+
+with the tensor placement changed for the second mode. Hence
+
+$$
+\begin{aligned}
+\delta(\rho;u_c,u_w,R)
+&=aS(\rho)+f_c(u_c)+f_w(u_w),\\
+f(u)
+&=\frac94\frac{qu^3+1-q-Au^2-Bu}{1+u^3}
+-a\left[3q\log u+\log(1+u^{-3})\right].
+\end{aligned}
+\tag{470.6}
+$$
+
+The coefficient $a=\alpha(R)$ remains fixed when the actual fields are optimized below that cap. It satisfies $0<a\le1/2$. Indeed, with $z=\log R>0$,
+
+$$
+\alpha(R)=\frac{3\sinh z}{2z(1+2\cosh z)},
+$$
+
+and comparison of the power-series coefficients gives
+$3\sinh z\le z(1+2\cosh z)$. The value at $R=1$ follows by continuity.
+
+**Theorem 470.1 (finite exact physical field envelope).** Fix any trace-one positive semidefinite $\rho$, the jumps (470.1), and a finite common cap $R\ge1$. For either mode, use its actual invariants $(q,A,B)$ from (470.5) and define
+
+$$
+\begin{aligned}
+P(u)={}&-4aq\,u^6+3Au^5+6Bu^4\\
+&+(9-4a)(2q-1)u^3-6Au^2-3Bu+4a(1-q).
+\end{aligned}
+\tag{470.7}
+$$
+
+Then
+
+$$
+f'(u)=\frac{3P(u)}{4u(1+u^3)^2}.
+\tag{470.8}
+$$
+
+On the entire positive axis, $f$ has at most one interior local minimum. Consequently its minimum on $[1,R]$ occurs at $1$, at $R$, or at that unique local minimum if it lies in $(1,R)$. Endpoint ties are permitted.
+
+The minimum of the original normalized deficit over $[1,R]^2$ is
+
+$$
+aS(\rho)+\min_{[1,R]}f_c+\min_{[1,R]}f_w,
+$$
+
+and is attained among at most nine candidate pairs. If at least one mode must attain the cap, at most five distinct pairs are required:
+
+$$
+(R,1),\qquad (R,R),\qquad (R,m_w),\qquad (1,R),\qquad (m_c,R),
+\tag{470.9}
+$$
+
+where $m_j$ is included only when the corresponding interior local minimum exists in $(1,R)$.
+
+*Proof.* Differentiation of (470.6) gives (470.7)–(470.8). The exact replay also checks this identity symbolically.
+
+Suppose first $0<q<1$. In descending degree, the nonzero coefficient signs of $P$, with zeros omitted, have the pattern
+
+$$
+-,\ +,\ +,\ \operatorname{sgn}(2q-1),\ -,\ -,\ +.
+$$
+
+Because $A,B\ge0$ and $9-4a>0$, there are at most three sign changes. Descartes’ rule therefore bounds the number of positive roots, counted with multiplicity, by three. Moreover,
+
+$$
+P(0)=4a(1-q)>0,
+\qquad
+\text{the leading coefficient is }-4aq<0.
+$$
+
+The derivative starts positive near zero and is negative for sufficiently large $u$. Two distinct local minima would consequently require at least five sign-changing positive roots, in the order maximum, minimum, maximum, minimum, maximum. This contradicts the three-root bound. Roots of even multiplicity do not create a local minimum and still consume the multiplicity budget. The polynomial is not identically zero, so $f$ has no flat interval.
+
+If $q=0$ or $q=1$, positivity of $\rho$ implies that it is supported on one occupation plane. The mixed invariants then vanish: $A=B=0$. For $q=0$,
+
+$$
+P(u)=4a-(9-4a)u^3,
+$$
+
+and for $q=1$,
+
+$$
+P(u)=u^3\bigl[(9-4a)-4au^3\bigr].
+$$
+
+Each has only a possible local maximum on $u>0$, so neither produces an additional minimum.
+
+Compactness gives an interval minimizer, and every interior minimizer of this smooth nonconstant function is a local minimum. Separability in (470.6) proves the nine-candidate rectangle reduction. Restriction to the two edges $u_c=R$ and $u_w=R$, with their shared corner counted once, gives (470.9). The case $R=1$ is immediate after identifying duplicate candidates. $\square$
+
+The theorem preserves the actual density and frame data in every rank; it requires neither faithfulness nor spectral simplicity. It does not characterize physical matrices by independently feasible triples $(q,A,B)$, nor does it supply an unqualified numerical decision procedure for arbitrary unrepresented real inputs.
+
+At an attained cold cap, a possible negative state can be transported at fixed $\rho$ to a minimizing warm field. The equal-actual-odds endpoint is nonnegative by Theorem 33.1. Thus the remaining alternatives include the tracial warm endpoint and the unique interior warm minimum. The next theorem shows why the interior alternative cannot be discarded by an endpoint comparison.
+
+**Exact complex center.** For $i<j$, let $V_{ij}(z)$ be the identity outside coordinates $i,j$, with the two-coordinate block
+
+$$
+\begin{pmatrix}
+c&-\overline z\,s\\
+zs&c
+\end{pmatrix},
+\qquad
+c=\frac{399}{401},\qquad s=\frac{40}{401},\qquad |z|=1.
+$$
+
+Since $c^2+s^2=1$, these matrices are unitary. Put
+
+$$
+\begin{gathered}
+U=V_{03}(i)V_{01}(1)V_{13}(1),\\
+M_\ast=U\operatorname{diag}(1,2,4,9)U^\ast,\qquad
+T_\ast=\operatorname{Tr}M_\ast^3=802,\qquad
+\rho_\ast=\frac{M_\ast^3}{802}.
+\end{gathered}
+\tag{470.10}
+$$
+
+The density is faithful, with four distinct eigenvalues
+
+$$
+\frac1{802},\qquad \frac8{802},\qquad
+\frac{64}{802},\qquad \frac{729}{802}.
+$$
+
+It mixes the two parity sectors: with
+$\Pi=\operatorname{diag}(1,-1,-1,1)$, its exact parity commutator is nonzero. Its occupation-frame cycle satisfies
+
+$$
+\operatorname{Im}\!\left[
+(\rho_\ast)_{01}(\rho_\ast)_{13}(\rho_\ast)_{30}
+\right]
+=
+-\frac{744982813410308928000}
+{107508728670745863687204001}
+\ne0.
+\tag{470.11}
+$$
+
+The product in (470.11) is invariant under occupation-line rephasing, so no such rephasing makes $\rho_\ast$ real. For a tensor-product density $\sigma\otimes\tau$, the same cycle equals
+$\sigma_{00}\tau_{11}|\sigma_{01}|^2|\tau_{01}|^2$, which is real. Thus $\rho_\ast$ is also nonproduct.
+
+The actual invariants are rational, because
+
+$$
+\rho_\ast^{\,k/3}=\frac{M_\ast^k}{802^{k/3}},
+$$
+
+and the two powers in each mixed trace have total degree three. Exact matrix operations give
+
+$$
+\begin{aligned}
+q_c&=\frac{97064572493700009}{3334575876486725602},\\
+A_c&=\frac{2642467329260179679495870420}
+{43111000196969091338568804401},\\
+B_c&=\frac{9730115731753545287895168889}
+{43111000196969091338568804401},
+\end{aligned}
+\tag{470.12}
+$$
+
+and
+
+$$
+\begin{aligned}
+q_w&=\frac{300660595429012065}{3334575876486725602},\\
+A_w&=\frac{7814994529259653445232397673}
+{43111000196969091338568804401},\\
+B_w&=\frac{17359161335389099170805361764}
+{43111000196969091338568804401}.
+\end{aligned}
+\tag{470.13}
+$$
+
+**Theorem 470.2 (genuinely complex four-spectrum endpoint obstruction).** Fix the density (470.10), cold root odds $u_c=R=4$, and the exact original coefficient
+
+$$
+a=\alpha(4)=\frac{15}{28\log4}.
+$$
+
+The unique minimizing warm field on $[1,4]$ satisfies
+
+$$
+\frac{228578}{100000}<u_\ast<\frac{228579}{100000}.
+\tag{470.14}
+$$
+
+The same deficit formula obeys the uniform bound
+
+$$
+\delta(\rho_\ast;4,u,4)>\frac3{200}
+\qquad
+\left(1\le u\le\frac{40001}{10000}\right).
+\tag{470.15}
+$$
+
+For $u>4$, (470.15) is an algebraic extension used for comparison; the physical field family under cap $4$ is $1\le u\le4$. Nevertheless,
+
+$$
+\begin{aligned}
+\delta(\rho_\ast;4,23/10,4)&<\frac2{125},\\
+\delta(\rho_\ast;4,1,4)&>\frac3{10},\\
+\delta(\rho_\ast;4,4,4)&>\frac9{250}.
+\end{aligned}
+\tag{470.16}
+$$
+
+Writing $\delta(u)=\delta(\rho_\ast;4,u,4)$, this gives
+
+$$
+\min\{\delta(1),\delta(4)\}-\delta(23/10)>\frac1{50}.
+\tag{470.17}
+$$
+
+At each physical warm field, the original observable is
+$X_u=G_u^{-1}M_\ast G_u^{-1}$, and its original homogeneous deficit is $802\delta(u)$.
+
+*Proof.* Substitute the exact warm invariants (470.13) and $a=15/(28\log4)$ into (470.7). Outward Arb evaluation at 192 bits gives the following enclosures. The first bracket endpoint in the receipt is reduced as
+$114289/50000=228578/100000$.
+
+| Argument $u$ | Certified enclosure of $P(u)$ |
+| --- | --- |
+| $0$ | $[1.40637328379913334885538390858158251495607816151696992662\ \pm\ 3.83\times10^{-57}]$ |
+| $1$ | $[-4.1788763567523417239276609620121233676055441593810367781\ \pm\ 4.43\times10^{-56}]$ |
+| $114289/50000$ | $[-0.000230420452255029008730047920375884036655496902970431\ \pm\ 5.19\times10^{-55}]$ |
+| $228579/100000$ | $[0.000124693854656353491851716665768791648670920819465749\ \pm\ 7.18\times10^{-55}]$ |
+| $40001/10000$ | $[192.64891162935594409630270835974348260487705727227052673\ \pm\ 7.53\times10^{-54}]$ |
+| $16$ | $[-1635008.7163192432290173001383923271975309038419222731443\ \pm\ 3.97\times10^{-50}]$ |
+
+There are three disjoint sign-crossing positive roots: one in $(0,1)$, one in the bracket (470.14), and one in $(40001/10000,16)$. The Descartes bound in Theorem 470.1 exhausts all positive roots and their multiplicities. Therefore no additional critical point is missed, and the middle root, where the derivative changes from negative to positive, is the unique local minimum.
+
+Evaluation of (470.6) on the entire rational bracket (470.14), rather than at an approximate root, gives the receipt enclosure
+
+$$
+\delta(\rho_\ast;4,u_\ast,4)
+\in[0.01581\ \pm\ 6.43\times10^{-6}].
+\tag{470.18}
+$$
+
+Its lower endpoint exceeds $3/200$. The endpoint values at $1$ and $40001/10000$ also exceed $3/200$. The exact candidate envelope therefore proves (470.15).
+
+For completeness, the executed replay records the following outward enclosures for the remaining comparisons.
+
+| Warm field $u$ | Certified enclosure of $\delta(\rho_\ast;4,u,4)$ |
+| --- | --- |
+| $1$ | $[0.31280648035673805652995166900924690186576619574819203945\ \pm\ 5.48\times10^{-57}]$ |
+| $4$ | $[0.036786497666192906421526863822739054689000923845975852476\ \pm\ 9.62\times10^{-58}]$ |
+| $23/10$ | $[0.01582049381698649656949862667127596767230877937217610662\ \pm\ 2.42\times10^{-57}]$ |
+| $40001/10000$ | $[0.03678735250875441298383083268550459841950585216388967736\ \pm\ 6.02\times10^{-57}]$ |
+
+These establish the strict rational comparisons (470.16). Since both endpoint values exceed $9/250$, while the value at $23/10$ is below $2/125$,
+
+$$
+\min\{\delta(1),\delta(4)\}-\delta(23/10)
+>
+\frac9{250}-\frac2{125}
+=\frac1{50}.
+$$
+
+The observable and homogeneous scaling follow from (470.3)–(470.4) with root $M_\ast$. $\square$
+
+This disproves the specific endpoint-only comparison
+
+$$
+\delta(u)\ge\min\{\delta(1),\delta(R)\}
+$$
+
+at fixed physical density and attained cold cap. Its witness is faithful, four-spectrum, nonproduct, parity-mixing, and genuinely complex in the rephasing-invariant sense (470.11). The literal signed jumps and actual matrix powers are used throughout. The entire physical path has strictly positive original deficit by (470.15), so the example is not a counterexample to Wu’s inequality.
+
+**Theorem 470.3 (two-field region with a full complex matrix tube).** Let
+
+$$
+\frac{39999}{10000}\le R\le\frac{40001}{10000},
+\qquad 1\le u\le R.
+\tag{470.19}
+$$
+
+Use actual root odds $(u_c,u_w)=(R,u)$, common cap $\beta_{\mathrm{cap}}=3\log R$, and the original coefficient $\alpha(R)$. For every Hermitian $M\in M_4(\mathbb C)$ satisfying
+
+$$
+\|M-M_\ast\|_{\mathrm{op}}\le\frac1{100000},
+\tag{470.20}
+$$
+
+with no further restriction on its complex entries, put
+
+$$
+D=d_R\otimes d_u,\qquad
+X=D^{-1/6}MD^{-1/6}.
+$$
+
+Then $M$ and $X$ are positive definite, $M$ has four distinct eigenvalues, and
+
+$$
+\Delta_{\mathrm{hom}}(X)>\frac{26919}{2500}>10,
+\qquad
+\operatorname{Tr}M^3\le\frac{200503}{250}<803,
+\qquad
+\frac{\Delta_{\mathrm{hom}}(X)}{\operatorname{Tr}M^3}>\frac1{100}.
+\tag{470.21}
+$$
+
+The hypotheses describe a closed region in two independently variable physical fields together with a full $16$-real-dimensional Hermitian matrix ball. They allow simultaneous perturbations of the eigenvalues and the complex eigenframe.
+
+*Proof.* First control the field variation while keeping $\rho_\ast$ fixed. We use the larger comparison domain
+
+$$
+3\le R\le5,\qquad 1\le u\le5.
+$$
+
+For the cold mode, direct differentiation of (470.4), with its actual invariants fixed, gives
+
+$$
+\frac{dE_R}{dR}
+=
+\frac94
+\frac{
+3R^2(2q-1)+A(R^4-2R)+B(2R^3-1)
+}{
+(1+R^3)^2
+}.
+\tag{470.22}
+$$
+
+Using $0\le q,A,B\le1$ and $R\ge3$,
+
+$$
+\left|\frac{dE_R}{dR}\right|
+\le
+\frac94\left[
+\frac3{R^4}+\frac1{R^2}+\frac2{R^5}
++\frac2{R^3}+\frac1{R^6}
+\right]
+<1.
+\tag{470.23}
+$$
+
+The last inequality follows by replacing $R$ by $3$ in the positive decreasing terms; that rational comparison is checked by the replay.
+
+Set
+
+$$
+h(R)=\frac{R^2-1}{R^2+R+1}.
+$$
+
+Then
+
+$$
+h'(R)=\frac{R^2+4R+1}{(R^2+R+1)^2}\le\frac3{R^2}.
+$$
+
+Because $\log R>1$ for $R\ge3$ and $0<h(R)<1$,
+
+$$
+|\alpha'(R)|
+\le
+\frac34\left[
+\frac3{R^2\log R}
++\frac1{R(\log R)^2}
+\right]
+\le\frac12.
+\tag{470.24}
+$$
+
+On the comparison domain, the smallest eigenvalue of
+$D=d_R\otimes d_u$ is at least $1/126^2$. Since $\rho_\ast$ is a density with nonnegative entropy,
+
+$$
+0\le D_{\mathrm{rel}}(\rho_\ast\Vert D)
+<2\log126<10.
+\tag{470.25}
+$$
+
+The derivative of its cold Gibbs cross-entropy satisfies
+
+$$
+\left|
+\frac d{dR}
+\left[3q_c\log R+\log(1+R^{-3})\right]
+\right|
+\le\frac3R\le1.
+\tag{470.26}
+$$
+
+Combining (470.23)–(470.26), including the variation of the cap coefficient itself, gives
+
+$$
+\left|
+\partial_R\delta(\rho_\ast;R,u,R)
+\right|
+<
+1+\frac12\,10+\frac12\,1
+<12.
+\tag{470.27}
+$$
+
+For every allowed pair (470.19), Theorem 470.2 applies at cold comparison value $4$, because its enlarged warm interval reaches $40001/10000$. When $u>4$, the intermediate expression with coefficient $\alpha(4)$ is only an algebraic comparison, whose lower bound was proved directly in (470.15). It is not an invocation of Wu’s statement with an actual field above its cap. The final parameters always satisfy $u\le R$.
+
+Since $|R-4|\le1/10000$, integration of (470.27) yields
+
+$$
+\delta(\rho_\ast;R,u,R)
+>
+\frac3{200}-\frac{12}{10000}.
+$$
+
+For the unnormalized root $M_\ast$, this becomes
+
+$$
+\Delta_{\mathrm{hom}}(M_\ast;R,u)
+>
+802\left(\frac3{200}-\frac{12}{10000}\right).
+\tag{470.28}
+$$
+
+Here and below, writing the deficit in $M$-coordinates means evaluation at the original observable $D^{-1/6}MD^{-1/6}$.
+
+Now fix the allowed fields and follow the straight Hermitian segment from $M_\ast$ to $M$. By Weyl’s inequality, every eigenvalue along this segment lies in $[1/2,10]$. Consequently,
+
+$$
+\frac12\le\operatorname{Tr}M^3\le4000,
+\qquad
+\|\log(M^3)\|_{\mathrm{op}}<7,
+\qquad
+|\log(\operatorname{Tr}M^3)|<9,
+\qquad
+\|\log D\|_{\mathrm{op}}<10.
+\tag{470.29}
+$$
+
+The scalar comparisons used here include
+$3\log10<7$, $\log4000<9$, and $2\log126<10$; the replay certifies them.
+
+Let $H$ be an arbitrary Hermitian root direction. A trace of a product containing three root factors, with fixed contractions interspersed, has three product-rule terms. Each is bounded using $|\operatorname{Tr}A|\le4\|A\|_{\mathrm{op}}$. Therefore its derivative has absolute value at most
+
+$$
+12\cdot10^2\|H\|_{\mathrm{op}}.
+\tag{470.30}
+$$
+
+In root coordinates the homogeneous energy for one mode is
+
+$$
+\begin{aligned}
+\mathscr E_t(M;J)=\gamma_t\bigl[
+&t^3\operatorname{Tr}(M^3Q)+\operatorname{Tr}(M^3N)\\
+&-t^2\operatorname{Tr}(M^2JMJ^\ast)
+-t\operatorname{Tr}(MJM^2J^\ast)
+\bigr].
+\end{aligned}
+$$
+
+Its coefficient sum obeys
+
+$$
+\gamma_t(t^3+1+t^2+t)\le\frac92
+\qquad(t\ge1),
+$$
+
+because $t^2+t\le1+t^3$. Thus the derivatives of the two energies together are bounded by
+
+$$
+108\cdot10^2\|H\|_{\mathrm{op}}.
+\tag{470.31}
+$$
+
+For the entropy’s first term, trace spectral differentiation gives
+
+$$
+d\,\operatorname{Tr}(M^3\log M^3)[H]
+=
+\operatorname{Tr}\!\left[
+3M^2(\log M^3+I)H
+\right].
+$$
+
+Its absolute value is at most
+$12\cdot10^2(7+1)\|H\|_{\mathrm{op}}$. The derivative of the mass-normalizing term $T\log T$ is bounded by
+$12\cdot10^2(9+1)\|H\|_{\mathrm{op}}$. Finally, the full noncommutative product rule for $\operatorname{Tr}(M^3\log D)$ gives the bound
+$12\cdot10^2\cdot10\|H\|_{\mathrm{op}}$. No commutation of $H$, $M$, or $\log D$ is used.
+
+Since $\alpha(R)\le1/2$,
+
+$$
+\begin{aligned}
+|d\Delta_{\mathrm{hom}}(M)[H]|
+&\le
+\left[
+108+\frac12\,12(8+10+10)
+\right]10^2\|H\|_{\mathrm{op}}\\
+&=27600\|H\|_{\mathrm{op}}.
+\end{aligned}
+\tag{470.32}
+$$
+
+We use the relaxed Lipschitz constant $30000$. Similarly,
+
+$$
+|d\,\operatorname{Tr}M^3[H]|
+\le1200\|H\|_{\mathrm{op}}.
+\tag{470.33}
+$$
+
+Integrating along the segment and using (470.20) and (470.28),
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{hom}}(M;R,u)
+&>
+802\left(\frac3{200}-\frac{12}{10000}\right)
+-\frac{30000}{100000}\\
+&=\frac{26919}{2500}>10,
+\end{aligned}
+$$
+
+while
+
+$$
+\operatorname{Tr}M^3
+\le802+\frac{1200}{100000}
+=\frac{200503}{250}<803.
+$$
+
+Hence
+
+$$
+\frac{\Delta_{\mathrm{hom}}(X)}{\operatorname{Tr}M^3}
+>\frac{10}{803}>\frac1{100}.
+$$
+
+Finally, Weyl’s inequality places the four eigenvalues of $M$ within $1/100000$ of $1,2,4,9$, respectively. These intervals are positive and pairwise disjoint. Thus $M$ is positive definite with four distinct eigenvalues, and congruence by $D^{-1/6}$ proves positivity of $X$. $\square$
+
+**Replay and its mathematical role.** The portable implementation is [the §470 replay](../../wu-cubic-field-envelope-470/replay.py), at `docs/develop/wu-cubic-field-envelope-470/replay.py`. With SymPy and python-flint installed, run `python3 -B docs/develop/wu-cubic-field-envelope-470/replay.py` from the repository root. It writes `replay-result.json` beside the script.
+
+The supplied research run executed the complete replay and reported exit status zero. Its arithmetic consists of exact rational SymPy identities and outward Arb evaluation at 192 bits. It constructs the literal signed jumps and rational unitary, checks the CAR identities, computes the actual invariants (470.12)–(470.13), verifies the nonzero complex cycle and parity commutator, and checks (470.8) symbolically. It also reads the energy back independently through the original observable generator, by exact identities, at warm root odds $1$, $23/10$, and $4$.
+
+The replay certifies all polynomial signs and deficit enclosures displayed above, together with the scalar logarithmic comparisons and rational perturbation constants. Its tube receipt records the exact homogeneous lower bound $26919/2500$, mass upper bound $200503/250$, and normalized lower bound $1/100$. Floating-point exploratory values are not acceptance conditions.
+
+The analytic Descartes argument, candidate-envelope reduction and noncommutative derivative estimates prove the continuum statements. The executed arithmetic supplies their finite symbolic and interval obligations; a finite receipt alone does not prove those analytic steps. The delivery checkout produced the same receipt.
+
+**Proof review.** The algebraic and analytic argument received independent ChatGPT Pro review against the arithmetic receipt. The portable replay was separately executed from this delivery checkout.
+
+The literature attribution is `literature-attested` for Wu’s original problem, physical normalization, proposed coefficient, one-mode result, crossing range and tracial case. Theorems 470.1–470.3 are `repo-derived` partial results. Descartes’ rule, Schatten Hölder, Weyl perturbation bounds and trace differentiation retain their classical attribution. No external novelty, Lean/kernel proof, official acceptance or resolution of the original conjecture is asserted.
+
+**Original quantifiers still open.** Theorem 470.1 reduces field minimization for each actual physical density to a finite envelope. It does not prove nonnegativity at the possible interior critical field. Theorem 470.2 shows that endpoint-only comparison cannot supply that missing estimate, and Theorem 470.3 supplies an explicit positive region without relying on an unspecified near-diagonal width.
+
+The unrestricted cubic sign remains open here for arbitrary separated finite actual fields and arbitrary four-spectrum complex physical frames. In particular, this continuation does not settle the remaining fixed warm/cold root-odds $(2,16)$ window.
+
+Wu’s Remark 3.15 asks for (3.54) for **every finite signed-spin system, every exchange-sign choice, every actual odds tuple below the common finite cap, every exponent $1<s<\infty$, and every positive invertible input**. The present results concern only $s=3$ in two CAR modes and leave those unrestricted quantifiers unresolved.
+
+The original Conjecture 3.14 retains the bounded-operator condition $\|A\|<\infty$, all $1<p\le v<\infty$, and the exact time equivalence
+
+$$
+\|\Phi_\tau\|_{p\to v}\le1
+\quad\Longleftrightarrow\quad
+e^{-2\tau}\le\frac{B_p(\beta)}{B_v(\beta)},
+\qquad
+\beta=\log\|A\|,
+$$
+
+where
+
+$$
+p'=\frac p{p-1},
+\qquad
+B_p(\beta)=
+\frac{\sinh(\beta/(2p'))}{\sinh(\beta/(2p))},
+\qquad
+B_p(0)=p-1.
+$$
+
+Wu proves the crossing range $p\le2\le v$ and the tracial case. This cubic partial result neither establishes nor refutes the remaining original time equivalence. A further proof must control the actual matrix invariants and entropy at the possible interior field minimum; replacing them by independent transition weights does not supply that missing physical estimate.
+
+## 追加锚（本行以下为增补区）

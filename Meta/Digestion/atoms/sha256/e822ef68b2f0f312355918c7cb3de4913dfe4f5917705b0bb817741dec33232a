@@ -1,0 +1,29 @@
+**Original quantifiers still open.** Theorem 470.1 reduces field minimization for each actual physical density to a finite envelope. It does not prove nonnegativity at the possible interior critical field. Theorem 470.2 shows that endpoint-only comparison cannot supply that missing estimate, and Theorem 470.3 supplies an explicit positive region without relying on an unspecified near-diagonal width.
+
+The unrestricted cubic sign remains open here for arbitrary separated finite actual fields and arbitrary four-spectrum complex physical frames. In particular, this continuation does not settle the remaining fixed warm/cold root-odds $(2,16)$ window.
+
+Wu’s Remark 3.15 asks for (3.54) for **every finite signed-spin system, every exchange-sign choice, every actual odds tuple below the common finite cap, every exponent $1<s<\infty$, and every positive invertible input**. The present results concern only $s=3$ in two CAR modes and leave those unrestricted quantifiers unresolved.
+
+The original Conjecture 3.14 retains the bounded-operator condition $\|A\|<\infty$, all $1<p\le v<\infty$, and the exact time equivalence
+
+$$
+\|\Phi_\tau\|_{p\to v}\le1
+\quad\Longleftrightarrow\quad
+e^{-2\tau}\le\frac{B_p(\beta)}{B_v(\beta)},
+\qquad
+\beta=\log\|A\|,
+$$
+
+where
+
+$$
+p'=\frac p{p-1},
+\qquad
+B_p(\beta)=
+\frac{\sinh(\beta/(2p'))}{\sinh(\beta/(2p))},
+\qquad
+B_p(0)=p-1.
+$$
+
+Wu proves the crossing range $p\le2\le v$ and the tracial case. This cubic partial result neither establishes nor refutes the remaining original time equivalence. A further proof must control the actual matrix invariants and entropy at the possible interior field minimum; replacing them by independent transition weights does not supply that missing physical estimate.
+
