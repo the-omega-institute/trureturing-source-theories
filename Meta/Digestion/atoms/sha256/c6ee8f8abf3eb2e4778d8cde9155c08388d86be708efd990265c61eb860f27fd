@@ -1,0 +1,13 @@
+**Example 80.4 (Exact aliases on a seven-vertex metric tree).** Use the adjacencies $01,02,03,04,15,16$, all of thermal length $b=\log2$. In that order the normalized coefficients are $(5/4,1,1,2,3/2,3/2)$, and the normalized grounds in vertex order are $(0,2,0,0,1,0,0)$. The mass vectors $(2,3,1,4,2,2,5)$ and $(2,3,2,3,2,3,4)$ have identical observed curves. On each cable choose the physical length $L=b$ and $\kappa=\mu=m_vm_w w_{vw}$, so all six cables are strictly positive and the conormal blocks use the actual physical coefficients. The fibre is the product of the two positive split intervals with totals $m_2+m_3=5$ and $m_5+m_6=7$, with the other masses fixed. At $z=1$ the first tree minus the second has self differences $Z_{22}-Z'_{22}=3/26$ and $Z_{55}-Z'_{55}=1/51$. [Exact physical matrix replay](../heat-two-centres-80/replay.py)
+
+### Corrected displays in §79
+
+In Corollary 79.4 the frozen identity is
+
+$$
+X\sum_j x_j C_j(z)-aX^2\sum_j
+\frac{x_j B_j(z)^2}{X^2+a C_j(z)X+u_j}=0.
+$$
+
+After division by $X$ and passage to infinity the first sum vanishes. The evaluation vectors span $\mathbb R^r$ as stated. In Example 79.5 the parameters are $k_i\in\{3,5\}$, $t_\ell\in\{1,2\}$ and the actual shifts are $z_n=n\log 2$. The replay bounds the sign of its rational determinant using $56/81<\log 2<1123/1620$.
+

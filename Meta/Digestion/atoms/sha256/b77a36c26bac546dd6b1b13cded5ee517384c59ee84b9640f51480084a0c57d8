@@ -1,0 +1,22 @@
+**Theorem 80.1 (Complete fibre with two distinct left types).** Suppose at least two left leaves differ in normalized profile or normalized ground. The measured curves determine both centre masses, all normalized grounds, and the total mass of each group of equal $(w,u)$ on either side. Every arbitrary positive redistribution within such a group leaves the measured curves fixed. Thus the fibre of aggregate thermal data is a product of open simplices at the known group totals.
+
+*Proof.* Cable conormal blocks are $Az\left(\begin{smallmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{smallmatrix}\right)$. Their eigenvalues are $Az\tanh(bz/2)$ and $Az\coth(bz/2)$. Adding the positive mass terms and nonnegative ground terms gives a positive definite vertex matrix. Eliminating the leaves gives the two-centre Schur matrix $\left(\begin{smallmatrix}aA_0&-acG\\-acG&cA_1\end{smallmatrix}\right)$. Its inverse and the leaf equations give
+
+$$
+Y_1=G/\Delta,\qquad
+Y_i=(q_iA_1/(Gh_i))Y_1,\qquad
+Y_j=(cr_j/k_j)Y_1.
+\tag{80.1}
+$$
+
+All divisions here have strictly positive denominators. For any $j\in J$, $r_jY_1/Y_j-p_j=(z^2+u_j)/c$ recovers $c$ and $u_j$. For a left pair, $Y_iq_\ell/(Y_\ell q_i)=h_\ell/h_i$. If a second admissible network has $a'=a+d$ and $u_i'=u_i+e_i$, this identity yields
+
+$$
+d(f_\ell h_i-f_i h_\ell)+e_\ell h_i-e_i h_\ell=0 .
+\tag{80.2}
+$$
+
+Write $f_i=zC_i$ for the finite sum of coth profiles. Clearing their denominators and using independence of finite polynomial-exponential sums as in Theorem 76.3 allows the polynomial powers of $z$ in (80.2) to be replaced by an independent variable while keeping all $C_i$ at any given $z>0$. The degree-three coefficient yields $d(C_\ell-C_i)=0$, and the degree-two coefficient makes all $e_i$ equal. If the profiles of the distinguished pair differ, $C_\ell-C_i$ is not identically zero, by comparison at the first unequal exponential length after subtracting the constant limit. Then $d=0$ and (80.2) forces the common $e_i$ to vanish. If they have equal profiles but $u_i\ne u_\ell$, the degree-one coefficient becomes $dC_i(u_i-u_\ell)$ and the constant coefficient becomes $e_i(u_i-u_\ell)$. These also give $d=e_i=0$.
+
+Now $A_1=(G/q_i)(Y_i/Y_1)h_i$ and $A_0=(G/Y_1+acG^2)/A_1$ are known. For each centre the leading growth of $A_v-z^2$ is linear in $z$ and its constant term is $u_v$. This follows from $\coth(bz)=1+O(e^{-2bz})$ and exponential decay of the csch terms. The slope and then the constant term are recovered by the limits at infinity. After subtracting the known terms, the only unknowns appearing in $A_0$ and $A_1$ are the masses multiplied by $f_i-aq_i^2/h_i$ and $p_j-cr_j^2/k_j$, respectively. Within each side these functions depend only on its leaf type. The linear independence by type of Corollary 79.4 gives unique type totals, including a side with just one type where the sole function is positive. The formulas (80.1) also show that every redistribution within a type preserves all observed curves. Each such redistribution is physical by setting the cable effusivities to the prescribed $m_vm_ww_{vw}(b)$ and grounds to $m_vu_v$. $\square$
+
