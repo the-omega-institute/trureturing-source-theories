@@ -1,0 +1,4 @@
+## 1068. Complex source and reference perturbations at comparable source populations
+
+Use the moving flag laws and boundary optimizer of Theorem 1065.1. In particular $w_i=b_i/a_i=1+u_i$, $u_i=\epsilon s_i+\epsilon^2V_i$, $s_i\in\{-1,1\}$, $\mathbb E_a u=0$, $\mathbb E_a(su)=\epsilon$ and $\theta=-\mathbb E_a V$. Write $G_i=g_i^*/a_i$ for the real boundary optimizer. Put $\ell=1-k^2$, $p=R\epsilon^2$, $q=1-p$, $h=k\sqrt{pq}$, $L=\log(1/p)$, and $\tau=\epsilon^{20}$. Take $k$ and $R$ in fixed compact subintervals of $(0,1)$ and $(0,\infty)$ respectively.
+
