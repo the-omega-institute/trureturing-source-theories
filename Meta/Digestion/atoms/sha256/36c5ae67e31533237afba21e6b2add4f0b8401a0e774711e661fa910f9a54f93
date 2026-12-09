@@ -1,0 +1,8 @@
+## 1057. Fixed-fraction boundary law for the physical ordinary return
+
+This section uses Continuation XVII, §§1050–1054, and
+Continuation XVIII, §§1055–1056, at the fixed Theory revision
+`22967a32c7237606910e58d86f7d4eba12d104c0`. Traces are physical, logarithms
+natural, fidelity is root fidelity, and the trace norm is unhalved.
+Write $L_A Z=AZ$, $R_A Z=ZA$, and $\mathcal N_A(Z)^2=\langle Z,(L_A+R_A)^{-1}Z\rangle$.
+

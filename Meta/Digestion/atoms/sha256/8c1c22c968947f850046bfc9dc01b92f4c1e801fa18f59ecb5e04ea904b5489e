@@ -1,0 +1,104 @@
+**Corollary 1057.2 (All-ratio fidelity reduced to an elementary pencil).**
+For every fixed $0<h<1$, put $k=1-h^2$ and
+$A_h=\log(1/k)/h^2$. For $c>0$ let
+$g_c=(1+\sqrt c)^{-1}$, $\ell_c=\log(c)/(c-1)$ and
+$M_c=[\log(c/k)/(c-k)-\ell_c]/h^2$, with confluent values by
+continuity. Define
+
+$$
+ \mathcal K(c,h)=
+ \max_{(a,j)\ne(0,0)}
+ \frac{g_c^2|a|^2+|j+h g_c a|^2/(c+k)}
+      {\ell_c|j|^2+M_c|a+h j|^2}.
+$$
+
+For the full environment class of the theorem, the sharp limiting
+coefficient of $-2\log\mathrm F/\Delta$ is
+
+$$
+ \mathcal K_h=\max\left\{\frac12+\frac1{A_h},
+                            \sup_{c>0}\mathcal K(c,h)\right\}.
+$$
+
+The two endpoint values of the scalar pencil are $0$ as $c\to0$
+and $1/A_h$ as $c\to\infty$. In the critical window
+$N\Delta\to\lambda\ge0$, the product root fidelity has sharp lower
+limit $\exp(-\mathcal K_h\lambda/2)$.
+
+*Proof.* Use the notation of the main proof, with the paired physical
+loss form divided by two normalized to one. For every escaping
+$r\to0$, the low diagonal return satisfies $D'_{11}/\sqrt p\to0$.
+In fact in the baseline loss, for $r\le u\le1/2$ the residual
+$Z_{11}/\sqrt p$ differs from
+$J_{11}/\sqrt p-z_{10}/(\sqrt p\,q)$ by a uniformly vanishing term.
+Here $|z_{01}|/\sqrt p=O(\sqrt{r+p})$ and
+$u/(rp(1-u)+qu)=1/q+O(p)$ on this interval.
+The normalized inverse weight for this residual is
+$[r(1-u)+u]^{-1}$, whose mass on the interval diverges. Thus the
+constant difference tends to zero. In the Sylvester return formula
+the $10$ derivative term divided by $\sqrt p$ has the same leading
+value $z_{10}/(\sqrt p\,q)$, and the other term is $O(\sqrt r)$.
+Rotation changes the divided low diagonal by
+$O(|D_{01}|+|D_{10}|+\sqrt p\,|D_{00}|)$, which tends to zero.
+
+When $r/p\to\infty$, the $01$ entry in the $P_e$ basis divided by
+$\sqrt r$ also tends to zero. The source term has this property by the
+baseline $01$ estimate from the upper endpoint. In the divided
+return derivative the two terms are $O(p/\sqrt r)$ and
+$O(|z_{00}|/p)$, respectively. Rotation contributes
+$O(\sqrt{p/r})$ since all unweighted return entries are bounded.
+The opposite mixed entry vanishes in its bounded weight. Therefore
+only the high diagonal survives and the limiting quotient in this
+case is at most $1/A_h$. When $r/p\to0$, the baseline comparison gives
+a vanishing quotient for the whole numerator.
+
+If $r/p\to c\in(0,\infty)$, the only additional contribution is the
+$01$ term, with denominator asymptotic to $p(c+k)$ and with
+$D'_{01}/\sqrt p\to j+h g_c a$. The two derivative terms in the
+unrotated $01$ entry divided by $\sqrt p$ tend to zero because
+$z_{00}/p\to0$. Rotation of the high diagonal gives $h g_c a$.
+The lower loss bound from the main proof now gives exactly the
+pencil in the statement. It is attained for each $c$ by setting
+$r=cp$, $z_{01}=pa$, and $J_{01}=\sqrt p\,j$, with all other
+entries of these two retained blocks zero. Embed the block with its
+adjoint in the two-position environment. The unrotated residual in
+the four positions is
+$(-a f_p,\sqrt p\,j,0,-p a c(1-u)/(c q(1-u)+u))$ in row order,
+where $f_p=u/(c q(1-u)+u)$. After rotation the $00$ and normalized
+$01$ entries converge to the two functions in the limiting loss.
+The $00$ denominator is bounded below by a constant times $p+u$
+and $f_p=O(u)$. The $O(p)$ rotation error contributes
+$O(p^2\log(1/p))$. The normalized $01$ denominator has a fixed
+positive lower bound. The $11$ amplitude is $O(p)$ with denominator
+bounded below by a constant times $p(p+u)$, and the $10$ amplitude
+is $O(\sqrt p)$ with denominator bounded below by a constant times
+$p^2+u$. Both integrals tend to zero. This gives equality in the
+limiting two-entry loss and numerator.
+
+Every physical aggregate is bounded by its largest individual
+paired quotient. For any escaping sequence, the preceding cases
+exhaust subsequences of $r/p$. They give the upper bound in the
+statement together with the compact-ratio result. All maximizing
+individual forms can be approximated on physical two-position links,
+using a sufficiently small actual displacement for each $p$. The
+finite-state transfer uses the same exponential amplitude gauge as
+in the compact-ratio proof, with constants uniform over $r$. In
+particular the reference square-root derivative estimate
+(1056.7) controls the Hilbert–Schmidt derivatives of both
+amplitudes against the true Hessian at fixed $h$. Their canonical
+root defects and the gauge remainder are $O_h(\alpha)\sqrt H$,
+using comparability of $P_e$ and $Q$. Thus the first-order limiting
+fidelity coefficient remains sharp for actual finite displacements.
+Multiplicativity gives the product inequality. For attainment at
+$\lambda>0$ choose positive-loss states whose ratio tends to
+$\mathcal K_h$ and set $N=\lceil\lambda/\Delta\rceil$.
+At $\lambda=0$ one may take $N=\lceil\Delta^{-1/2}\rceil$.
+
+As $c\to0$, both $\ell_c,M_c$ grow proportionally to $\log(1/c)$
+and the numerator coefficients stay bounded. As $c\to\infty$,
+$\ell_c\sim(\log c)/c$ and $M_c\sim A_h/c$. In the variables
+$(a+h j,j)$ the numerator coefficients are all $O(1/c)$,
+with first diagonal coefficient asymptotic to $1/c$. Whitening by
+the two denominator coefficients gives the other stated endpoint.
+$\square$
+

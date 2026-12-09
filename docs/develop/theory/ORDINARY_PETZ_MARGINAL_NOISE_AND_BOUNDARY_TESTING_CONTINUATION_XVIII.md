@@ -930,3 +930,700 @@ Fix $0<c_0<1$ and let $e=c_0\sqrt{pq}$. On an equal-weight physical two-position
 *Proof.* The minority eigenvalue of $P_e$ is $(1-c_0^2)p(1+o(1))$, by the determinant and unit trace. Its eigenvector tends to the minority vector of $Q$ and its opposite overlap is $O(\sqrt p)$. In the spectral sums for the logarithmic divided difference and inverse Sylvester form on $E_{11}$, the minority diagonal term therefore supplies the full leading value in each case. Mixed weights are $O(\log(1/p))$ for the logarithmic divided difference, and bounded for the Sylvester inverse. At $e=0$ the corresponding eigenvalue is $p$. The same ratios hold for the physical pair because each orientation contributes equally. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1057. Fixed-fraction boundary law for the physical ordinary return
+
+This section uses Continuation XVII, §§1050–1054, and
+Continuation XVIII, §§1055–1056, at the fixed Theory revision
+`22967a32c7237606910e58d86f7d4eba12d104c0`. Traces are physical, logarithms
+natural, fidelity is root fidelity, and the trace norm is unhalved.
+Write $L_A Z=AZ$, $R_A Z=ZA$, and $\mathcal N_A(Z)^2=\langle Z,(L_A+R_A)^{-1}Z\rangle$.
+
+**Theorem 1057.1 (Sharp finite trace law and compact-ratio fidelity law).**
+Put $q=1-p>p>0$, $Q=\operatorname{diag}(q,p)$, $C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, and $P=P_e=Q+eC$, where $e=h\sqrt{pq}$ and $0<h<1$.
+
+```math
+ k=1-h^2,\qquad A_h=\frac{-\log(1-h^2)}{h^2},\qquad
+ C_h=\frac12+\frac1{A_h}.                                      \tag{1057.1}
+```
+
+Let E be any finite-dimensional environment, B any faithful density, and
+let densities rho,sigma have retained marginals P,Q and satisfy the
+faithful relative chart
+
+```math
+ -\alpha(P\otimes B)\le\rho-P\otimes B\le\alpha(P\otimes B),\qquad
+ -\alpha(Q\otimes B)\le\sigma-Q\otimes B\le\alpha(Q\otimes B),
+ \qquad 0\le\alpha<1.                                        \tag{1057.2}
+```
+
+Set Y=sqrt(sigma)(Q^(-1/2) P Q^(-1/2) tensor I)sqrt(sigma) and
+Delta=D(rho||sigma)-D(P||Q). For p_n down to zero, h_n to h_0 in (0,1),
+and alpha_n to zero, with no restrictions on the finite dimensions or
+environmental eigenvalue ratios,
+
+```math
+ \limsup_{n:\Delta_n>0}\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}
+ \le 4C_{h_0}=2+\frac4{A_{h_0}}<6.                            \tag{1057.3}
+```
+
+The constant is attained with a physical two-dimensional environment
+B=I_2/2. More precisely, for every compact K contained in (0,1), there
+are a modulus eps_K(p) tending to zero and a constant c_K such that,
+uniformly for h in K, all environments and sufficiently small alpha,
+the quotient in (1057.3) is at most
+4C_h+eps_K(p)+c_K alpha. The statement requires positive loss only when
+forming a quotient; zero loss gives rho=Y.
+
+If, additionally, every eigenvalue ratio of B'=Tr_R sigma belongs to
+[eta,eta^(-1)] for some fixed eta>0, then
+
+```math
+ \frac{-2\log F(\rho,Y)}{\Delta}
+ \le C_h+\varepsilon_{K,\eta}(p)+c_K\alpha,\qquad \Delta>0,
+ \quad\varepsilon_{K,\eta}(p)\longrightarrow0.                \tag{1057.4}
+```
+
+Its common compact-ratio coefficient C_h is sharp at equal weights.
+Conjugating by the retained unitary $\operatorname{diag}(1,-1)$ reduces negative $e$ to the displayed convention.
+
+*Proof.* We give the link calculation, all escape cases, the physical
+trace aggregation, and the finite transfer.
+
+*Centers, orientation, and normalization.* Recenter exactly as in §1056:
+
+```math
+ B'=\operatorname{Tr}_R\sigma,\quad A_0=Q\otimes B',\quad R_0=P\otimes B',
+ X=\rho-R_0,\quad W=\sigma-A_0,\quad J=X-W,\quad z=eW,
+ \qquad\beta=2\alpha/(1-\alpha).
+```
+
+Then the relative radii about A_0,R_0 are at most beta,
+Tr_R W=0, and Tr_E X=Tr_E W=0. There is no constraint Tr_R X=0.
+The genuine product-center loss Hessian H of (1056.3) obeys
+
+```math
+ \frac{H}{2(1+\beta)}\le\Delta\le\frac{H}{2(1-\beta)}.         \tag{1057.5}
+```
+
+In particular a displacement t has Delta_t=t^2 H/2+o(t^2).
+These facts hold for every h<1: their proof uses positivity and relative
+comparison, not the small absolute h restriction used for (1056.4).
+
+For one environmental link with normalized eigenvalues (r,1), put
+v=1-u and use the forward orientation (row eigenvalue r, column 1).
+The adjoint link has the reversed orientation. The exact square (1056.5),
+adjunction and u<->v combine the two physical orientations into
+
+```math
+ \mathcal H_{e,r}:=H_{e,r}/2
+   =\int_0^1\sum_{i,j=0}^1
+       \frac{|Z'_{ij}(u)|^2}{r\lambda_i v+\lambda_j u}\,du,
+ \quad Z=J-(rvL_C+uR_C)(rvL_Q+uR_Q)^{-1}z,\quad Z'=O^*ZO,
+ \mathcal B_{e,r}:=B_{e,r}/2
+   =\sum_{i,j=0}^1\frac{|D'_{ij}|^2}{r\lambda_i+\lambda_j},
+ \quad U=(\sqrt r L_{\sqrt Q}+R_{\sqrt Q})^{-1}z,
+ \quad D=J-UQ^{-1/2}C-\sqrt r\,CQ^{-1/2}U,\quad D'=O^*DO.
+                                                                    \tag{1057.6}
+```
+
+Here O has the ordered high,low eigenvectors of P as columns. In the
+global problem B_{e,r} is the contribution to N_{R_0}(D_tan)^2, where
+D_tan is the derivative of rho-Y; thus the quotient B_{e,r}/H_{e,r}
+is the fidelity coefficient, with no extra factor two. In particular,
+2(1-F_t)=t^2 N_{R_0}(D_tan)^2/2+o(t^2).
+Reciprocal adjunction gives H_{e,1/r}(J^*,z^*)=rH_{e,r}(J,z) and the
+same identity for B. Consequently we may orient r<=1 in escape arguments.
+
+The determinants and small eigenvalue are explicitly
+
+```math
+ \det Q=pq,\quad \det P=pq-e^2=kpq>0,\quad
+ \lambda_{0,1}=\frac{1\pm\sqrt{(q-p)^2+4h^2pq}}2,
+ \quad\lambda_1=kpq/\lambda_0=kp(1+O_K(p)),\quad\lambda_0=1-O_K(p),
+ O=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},
+ \quad\tan(2\theta)=2e/(q-p),\quad\sin\theta/\sqrt p\longrightarrow h.
+                                                                    \tag{1057.7}
+```
+
+Every inverse in (1057.6) is therefore legitimate. For clarity, writing
+D_uv=rv+u, D_01=rqv+pu and D_10=rpv+qu, the four eigenvalues of
+rvL_Q+uR_Q are qD_uv,D_01,D_10,pD_uv; its determinant is
+pq D_uv^2 D_01 D_10. The determinant for P is
+lambda_0 lambda_1 D_uv^2(r lambda_0 v+lambda_1 u)
+(r lambda_1 v+lambda_0 u). The root Sylvester determinant is
+(1+sqrt(r))^2 sqrt(pq)(sqrt(rq)+sqrt(p))(sqrt(rp)+sqrt(q)).
+All endpoint integrals below are understood by their one-sided limits.
+
+We use two baseline consequences already proved in §§1053 and 1056:
+
+```math
+ H_{0,r}\le(1+h)H_{e,r},\quad
+ \mathcal B_{e,r}\le(1-h)^{-1}\mathcal B_{0,r},\quad
+ B_{0,r}\le K_*(p)H_{0,r},\qquad \sup_{p\ {
+m small}}K_*(p)<\infty.
+                                                                    \tag{1057.8}
+```
+
+The first two are inverse order, using (1-h)Q<=P<=(1+h)Q. The baseline
+H_{0,r} is exactly the integrated form (1053.2) in J=M+S(z) coordinates;
+the two pointwise residual representations need not coincide. Both
+are obtained by differentiating the same physical Hessian, or by
+expanding the square and integrating the divided differences. This
+identification is also the one used in (1056.6)–(1056.7).
+
+Normalize mathcal H_{e,r}=1 when extracting subsequences. With s=sqrt(p),
+the short-window coercivity (1056.7), in the orientation of (1057.6), gives
+
+```math
+ z=\begin{pmatrix}pd&a_*\\b_*&-pd\end{pmatrix},\qquad
+ |d|\le c_K,\quad |a_*|\le c_K\sqrt{p(r+p)},\quad |b_*|\le c_Ks.
+                                                                    \tag{1057.9}
+```
+
+The trace constraint on z follows from Tr_R W=0. The constants in this
+proof are uniform for h in K. Without normalization, multiply these
+bounds by sqrt(mathcal H_{e,r}). A useful exact residual in Q coordinates is
+
+```math
+ Z_{00}=x-u a_*/D_{01}-rv b_*/D_{10},\qquad
+ Z_{11}=J_{11}-rv a_*/D_{01}-u b_*/D_{10},
+ Z_{01}=j_*+d\frac{rv-up/q}{D_{uv}},\qquad
+ Z_{10}=l_*+d\frac{u-rvp/q}{D_{uv}},\quad
+ x=J_{00},\ j_*=J_{01},\ l_*=J_{10}.                           \tag{1057.10}
+```
+
+*Positive compact ratios.* Suppose r tends to r_0 in (0,infinity).
+Middle-interval coercivity and (1057.9) allow a subsequence with
+a_*/s->a, b_*/s->b, J_11/s->y, x->x, and d->d, all bounded.
+The mixed baseline residual near v=0 is j_*+O_K(|d|(v+p)), and near
+u=0 is l_*+O_K(|d|(u+p)). Their weights have logarithmically divergent
+mass, whereas those remainders have bounded weighted square. Hence
+j_*,l_*->0. On every closed interior interval, (1057.7)–(1057.10) give
+
+```math
+ Z'_{00}\to x,\quad Z'_{11}/s\to w:=y-a-b-hd,\quad
+ Z'_{01}\to d\frac{rv}{rv+u},\quad Z'_{10}\to d\frac{u}{rv+u}.
+```
+
+The sum of the mixed bulk costs is exactly |d|^2/(rv+u).
+Put J_r=int_0^1 du/(rv+u)=log(r)/(r-1), with J_1=1. At u=pt,
+
+```math
+ sZ'_{00}\to-\frac{rb}{r+t},\quad Z'_{10}\to\frac{hrb}{r+t},
+ \quad r\lambda_0 v+\lambda_0u\to r,\quad
+ (r\lambda_1v+\lambda_0u)/p\to rk+t.
+```
+
+At v=pt the corresponding limits are
+sZ'_{00}->-a/(1+rt), Z'_{01}->ha/(1+rt), with denominators tending to
+1 and, after division by p, k+rt. Integrate disjoint windows of length
+pL and a closed interior interval, then take p->0, L->infinity, and
+exhaust the interior. Positivity and Fatou give the full liminf
+
+```math
+ \liminf\mathcal H_{e,r}\ge
+ J_r\bigl(|x|^2+|w|^2/k+|d|^2\bigr)
+       +A_h\bigl(|b|^2+|a|^2/r\bigr),
+ I(k)=\int_0^\infty\frac{dt}{(1+t)^2(k+t)}
+      =\frac{-\log k-(1-k)}{(1-k)^2},\qquad 1+h^2 I(k)=A_h.
+                                                                    \tag{1057.11}
+```
+
+Thus the high diagonal endpoint costs are |b|^2,|a|^2/r, and their
+rotation-induced mixed costs are h^2 I(k) times those same quantities.
+The exact U entries in (1057.6) give, with all low weights included,
+
+```math
+ \mathcal B_{e,r}\longrightarrow
+ \frac{|x-a/\sqrt r-\sqrt r b|^2}{1+r}
+ +\frac{|w|^2}{k(1+r)}+\frac{2|d|^2}{(1+\sqrt r)^2}.          \tag{1057.12}
+```
+
+The high scalar block is bounded by
+[1/((1+r)J_r)+1/A_h] times its block in (1057.11), by weighted
+Cauchy–Schwarz. The low scalar block has quotient 1/((1+r)J_r),
+and the d block has quotient 2/((1+sqrt(r))^2 J_r). The logarithmic
+mean inequalities
+
+```math
+ J_r^{-1}\le(1+r)/2,\qquad
+ J_r^{-1}\le(1+\sqrt r)^2/4
+```
+
+bound the last two by 1/2 and the first by C_h. These follow from
+log x>=2(x-1)/(x+1) at x>=1 and reciprocity. In particular the d
+block must be retained: the high-block expression alone need not
+bound the full fixed-unequal-r profile. Sequential compactness proves
+the uniform compact-ratio upper bound C_h+o_{K,eta}(1). We assert
+sharpness here at r=1, where the high block gives C_h.
+
+For the matching calculation take fixed x,a,b, d=j_*=l_*=0 and
+J_11=s(a+b). In Q coordinates Z is diagonal:
+
+```math
+ Z_{00}=x-A_p-B_p,\quad A_p=sa\,u/D_{01},\quad B_p=sb\,rv/D_{10},
+ Z_{11}=s\{a+b-a\,rv/D_{01}-b\,u/D_{10}\}.                   \tag{1057.13}
+```
+
+For compact r, D_01 is comparable to v+p and D_10 to u+p.
+The L^2 norms of A_p,B_p are bounded, their L^1 norms are
+O_K(s log(1/p)), and |A_p B_p|=O_K(p). Also Z_11/s is bounded and
+converges to zero in L^2. Rotation changes Z_00 by O_K(p) in L^2,
+and Z'_11/s still tends to zero in L^2. Hence the diagonal costs
+converge to J_r|x|^2+|b|^2+|a|^2/r. For the 01 mixed cost the
+constant part costs O_K(p log(1/p)); the B_p endpoint costs at most
+c_K p^2 int_0^1 v/(p+u)^2 du=O_K(p). The A_p endpoint, after v=pt,
+converges to h^2|a|^2 I(k)/r, dominated by c_K/(1+t)^3. Reverse
+u,v and a,b for the 10 cost, obtaining h^2|b|^2 I(k). All other
+cross terms vanish by Cauchy–Schwarz. This proves equality in
+(1057.11) for this family, rather than just a lower semicontinuity bound.
+At r=1 choose
+
+```math
+ x=1,\qquad a=b=-1/A_h,\qquad y=a+b=-2/A_h.                  \tag{1057.14}
+```
+
+Then mathcal H_{e,1}->L:=1+2/A_h, mathcal B_{e,1}->L^2/2, and
+D->diag(L,0) in ordinary matrix norm. In particular its trace norm
+tends to L; weighted mixed entries have already been accounted for.
+
+*Escaping ratios: discarded entries.* Orient r->0. The baseline
+Bures bound in (1057.8) implies
+D_00=O_K(1), D_01=O_K(sqrt(r+p)), D_11=O_K(s).
+From the root denominators in (1057.6), J_11=O_K(s), and then
+Z_11=O_K(s) uniformly in u by (1057.9)–(1057.10).
+In baseline entry 10, the function
+f_d=(u-rvp/q)/(rv+u) is at most 1/4 on [2rp,r/8] and at least
+3/4 on [8r,1/4], for all sufficiently small p,r. Its inverse Q weight
+is comparable to 1/u on both windows. The masses are comparable to
+L_1=log(1/p) and L_2=log(1/r). Minimizing over the constant l_* gives
+energy at least c|d|^2 L_1 L_2/(L_1+L_2), so d->0. Since f_d is
+uniformly bounded and the total mixed weight diverges, l_*->0 as well.
+The exact root formulas now give D_10->0. Rotation by O_K(s) changes
+no conclusion: all three raw entries of D' other than 00 tend to zero.
+The variables x,j_*,l_*,J_11 and D are bounded by the same estimates.
+
+If r>=c_0 p, one also has x->0. On u<=1/2 the a_* term in Z_00 is
+O_{K,c_0}(u), while the b_* term has bounded square in the high weight:
+
+```math
+ \int_0^{1/2}\frac{p r^2\,du}{(rp+u)^2(r+u)}
+ \le p r\int_0^{1/2}\frac{du}{(rp+u)^2}\le1.                 \tag{1057.15}
+```
+
+The constant x is therefore bounded in the same norm by a fixed
+constant. Its weight has mass comparable to log(1/r), which diverges.
+This proves x->0. There are precisely three subsequential cases.
+
+*Case r/p->0.* This case is controlled by the existing *full* baseline
+tails of §1053, not by a compact-r approximation. In (1053.4) its
+diagonal-sector covariance satisfies
+Sigma_00 >= c log(p/r)log(1/p)/(log(p/r)+log(1/p)) -> infinity,
+Sigma_11~p, and Sigma_01=o(sqrt(p Sigma_00)); thus
+det Sigma=(1+o(1))p Sigma_00>0. The first centered evaluation is
+bounded, the second is o(sqrt(p)), and J_r->infinity, so K_d(p,r)->0.
+In (1053.5), both 1/(e_i I_i) tend to zero. Its centered variance
+mathcal V diverges by the two windows specified in §1053, and
+sum_i (A_i-m_i)^2/e_i stays bounded, so its rank-one term tends to
+zero as well. Thus K_o(p,r)->0 and the *full* K_*(p,r)->0. By
+(1057.8), B_{e,r}/H_{e,r} <= ((1+h)/(1-h))K_*(p,r)->0.
+This includes every relative rate with r/p->0 and proves more than
+the required high-entry estimate in this case.
+
+*Case r/p->infinity, r->0.* Extract a_*/sqrt(pr)->a. On
+v in [p/r,1/2] the 01 baseline weight has mass comparable to
+log(r/p)/r, while
+|Z_01-j_*| <= c_K |d|(rv+p) has bounded weighted square.
+It follows that j_*/sqrt(r)->0. Set v=(p/r)t. On each compact t interval,
+
+```math
+ \sqrt{p/r}\,Z'_{00}\to-\frac a{1+t},\quad
+ Z'_{01}/\sqrt r\to\frac{ha}{1+t},\quad
+ r\lambda_0v+\lambda_0u\to1,\quad
+ (r\lambda_0v+\lambda_1u)/p\to k+t.
+```
+
+The other terms vanish using Z_11=O_K(s), d bounded and x->0.
+Truncation followed by Fatou therefore gives
+liminf mathcal H_{e,r}>=A_h |a|^2. The high output satisfies
+D'_00->-a, so its Bures quotient is at most 1/A_h<C_h.
+
+*Case r/p->c in (0,infinity).* Extract a_*/p->a and j_*/s->j;
+the latter is bounded by the 01 root estimate and (1057.9).
+For fixed 0<u<1 put f=u/(cv+u). Then
+
+```math
+ Z'_{00}\to-af,\quad Z'_{01}/s\to j+haf,\quad
+ r\lambda_0v+\lambda_0u\to u,\quad
+ (r\lambda_0v+\lambda_1u)/p\to cv+ku,\quad
+ D'_{00}\to-ag,\qquad g=(1+\sqrt c)^{-1}.
+```
+
+Keeping just these two entries and using Fatou gives
+
+```math
+ \liminf\mathcal H_{e,r}\ge
+ |a|^2 I_c+\int_0^1\frac{|j+haf|^2}{cv+ku}\,du
+ =\ell|j|^2+M_1|a+hj|^2,\qquad
+ I_c=\frac{c-1-\log c}{(c-1)^2},\quad
+ \ell=\frac{\log c}{c-1},\quad M_0=\frac{\log(c/k)}{c-k},\quad
+ M_1=\frac{M_0-\ell}{h^2}>0.                                \tag{1057.16}
+```
+
+All confluent values are limits (in particular I_1=1/2 and ell_1=1).
+For an explicit verification, t=f(u) gives u=ct/D_c(t),
+du=c dt/D_c(t)^2, D_c(t)=1+(c-1)t. The combined integrand becomes
+
+```math
+ \frac{|j|^2+2ht\operatorname{Re}(\bar j a)+t|a|^2}
+ {D_c(t)(1-h^2t)}.
+```
+
+Here int 1/[D_c(1-h^2t)]=M_0, int 1/D_c=ell, and
+int t/[D_c(1-h^2t)]=M_1. The Gram in (a,j) is
+[[M_1,hM_1],[hM_1,M_0]], with determinant ell M_1>0.
+Consequently the high-output quotient is bounded by
+
+```math
+ g^2\left(\frac{h^2}{\ell}+\frac1{M_1}\right).                \tag{1057.17}
+```
+
+We record a quantitative scalar bound to remove any optimization gap.
+If A=A_h<=2, the first nonnegative term |a|^2 I_c in (1057.16)
+already bounds the quotient by g^2/I_c<=1<=C_h. Indeed
+c-1-log c >= (sqrt(c)-1)^2, with the confluent convention at c=1.
+If A>=2, the logarithmic mean inequality gives g^2/ell<=1/4.
+Since t/D_c(t)>=g^2 exactly when t>=g/2,
+
+```math
+ M_1\ge g^2\int_{g/2}^1\frac{dt}{1-h^2t}
+     \ge g^2(A-\log2).
+```
+
+Thus (1057.17) is at most h^2/4+1/(A-log 2). Its excess over 1/A
+is at most h^2/4+log 2/[A(A-log 2)], which is strictly below 1/2:
+for A>=21/10, log 2<7/10 bounds it by 41/84<1/2; for
+2<=A<=21/10, monotonicity of A in h^2 and A at h^2=9/10 being
+greater than 21/10 imply h^2<9/10, giving 257/520<1/2.
+This proves the required high-output upper bound C_h in every case.
+
+*Physical full trace; arbitrary spectra and dimension.* The preceding
+subsequence arguments imply the following uniform statements. First,
+on eta<=r<=1 the entire paired Bures quotient is <=C_h+o_{K,eta}(1).
+Second, on r<eta, the high-high Bures quotient is <=C_h+delta and
+the sum of the squared *raw* other three entries is <=delta H_{e,r},
+once eta and then p are sufficiently small, uniformly in h in K.
+A failure would provide eta_n->0,p_n->0 and an escaping normalized
+sequence contradicting one of the three cases. No bound on the
+weighted Bures costs of those discarded entries is being asserted.
+
+Diagonalize B' with eigenvalues b_i>0, orient every unordered pair
+b_i<=b_j, and set r=b_i/b_j. The physical pair cost is H_{e,r}/b_j;
+the retained numerator costs scale by the same 1/b_j. Keep all four
+entries of D'_ij for r>=eta and only its high-high entry for r<eta;
+keep the adjoint entries at ji. This defines Hermitian matrices V
+(kept) and U (discarded), with D_tan=V+U. Diagonal environmental
+links are always in the compact class: a Hermitian diagonal link is
+half of its equal-weight paired embedding, for both quadratic costs.
+Thus
+
+```math
+ N_{R_0}(V)^2\le(C_h+o_K(1))H,\qquad
+ N_{I_R\otimes B'}(U)^2\le o_K(1)H.                          \tag{1057.18}
+```
+
+Indeed the discarded norm uses weights 1/(b_i+b_j)<=1/b_j, so the
+raw-entry bound sums directly, including both orientations. This
+argument has no factor depending on the number of links.
+For any positive center A and Hermitian T, weighted duality gives
+
+```math
+ \|T\|_1^2\le2\operatorname{Tr}(A)N_A(T)^2.                  \tag{1057.19}
+```
+
+To check the constant, pair T with its Hermitian sign S, apply
+Cauchy–Schwarz for L_A+R_A, and use
+<S,(L_A+R_A)S>=2 Tr(A S^2)<=2 Tr A.
+Now Tr R_0=1 whereas Tr(I_R tensor B')=2. Therefore
+||V||_1<=sqrt(2(C_h+o_K(1))H) and ||U||_1<=2sqrt(o_K(1)H).
+The triangle inequality proves
+
+```math
+ \|D_{\rm tan}\|_1^2\le[2C_h+o_K(1)]H.                      \tag{1057.20}
+```
+
+This is a bound for the full physical trace, without inferring an
+all-ratio fidelity estimate from the retained-entry calculation.
+
+*Finite return and the amplitude gauge.* The proof of (1056.12),
+retaining the constants (1-h)^(-1), gives for the actual return
+
+```math
+ \rho-Y=D_{\rm tan}+E,\qquad N_{R_0}(E)\le c_K\alpha\sqrt H.  \tag{1057.21}
+```
+
+Here the useful uniform estimate is
+|e| ||L_A||_2 <= c_K sqrt(pH),
+L_A=(L_sqrt(A_0)+R_sqrt(A_0))^(-1)W, from (1056.7).
+Since |e| is comparable to sqrt(p) for h in K, ||L_A||_2<=c_K sqrt(H).
+The square-root defect is at most beta/[2(1-beta)] times the derivative
+in Hilbert–Schmidt norm. Expanding the actual sqrt(sigma) on both
+sides of the return gives (1057.21); the quadratic root term is
+controlled by the positive Sylvester defect exactly as in (1056.12).
+Applying (1057.19), then (1057.5), proves the uniform finite trace
+bound and (1057.3). If H=0 the same nondivided estimates give rho=Y.
+
+For completeness, the sharp compact-ratio *finite* fidelity bound
+requires the following gauge repair. The simple common-component
+path from (1056.13) has m=(1-beta)(1-h)/(1+h), which does not tend
+to one at fixed h and cannot give (1057.4). Instead put
+
+```math
+ S=\sqrt{R_0},\quad M=(Q^{-1/2}\sqrt P)\otimes I,\quad
+ \sqrt{A_0}M=S,\quad\|M\|=\sqrt{1+h},\quad
+ L_R=(L_S+R_S)^{-1}X,\quad G=L_A M,
+ \mathscr A=\sqrt\rho=S+L_R+E_R,\quad
+ \mathscr G=\sqrt\sigma M=S+G+E_G.                            \tag{1057.22}
+```
+
+Both amplitudes have Hilbert–Schmidt norm one and
+mathscr G mathscr G^*=Y. In addition to the bound for L_A,
+||L_R||_2<=c_K sqrt(H): the linear return term has N_{R_0} norm
+at most c_K |e| ||Q^(-1/2) C Q^(-1/2)|| ||L_A||_2<=c_K sqrt(H);
+the tangent difference is bounded by (1057.8), and
+N_{R_0}(W)<=c_K ||L_A||_2. Hence N_{R_0}(X)<=c_K sqrt(H), which
+controls its root derivative. The positive root defect now gives
+||E_R||_2+||E_G||_2<=c_K alpha sqrt(H), uniformly in p and E.
+
+Use the horizontal skew-adjoint gauge of §1055, or equivalently the
+explicit Fourier gauge (1050.7). In an eigenbasis S=diag(s_i), put
+V_0=G-L_R and
+
+```math
+ T_{ij}=-\frac{s_i(V_0)_{ij}-s_j\overline{(V_0)_{ji}}}
+                    {s_i^2+s_j^2},\quad T^*=-T,\quad
+ \|V_0+ST\|_2^2=N_{R_0}(D_{\rm tan})^2/2,\quad
+ \|ST\|_2\le\|V_0\|_2\le c_K\sqrt H.                       \tag{1057.23}
+```
+
+The operator norm bound ||T||<=c_K beta is independent of p and the
+environment. One direct verification uses the kernels already displayed
+in §1050: the source kernel is tanh((t+c)/2)/(2cosh(t+c)), and each
+reference term is -O_au conjugate(O_bv)
+tanh((t+d_uv)/2)/(2cosh(t+c)), where
+t=log(sqrt(b_i/b_j)), c=(log(lambda_a/lambda_b))/2 and
+d_uv=(log(q_u/q_v))/2. Writing x=t+c, these are translates of
+g_b(x)=tanh((x-b)/2)/(2cosh x). The bounds
+||g_b||_1<=pi/2, ||g_b''||_1<=5pi/4 imply Fourier L^1 multiplier
+norm <=7/4, uniformly even when the shifts diverge as p->0.
+There are only four source and sixteen reference retained terms;
+the estimate ||T||<=35 beta of §1050 therefore applies here directly.
+This also implements the bounded mixed-product gauge of (1055.15).
+
+Expand the actual unitary exp(T), using
+||S(exp(T)-I-T)||_2<=||ST||_2 ||T||/2 and
+||exp(T)-I||<=||T||. Equations (1057.22)–(1057.23) imply
+
+```math
+ 2(1-F(\rho,Y))\le
+ \left[\sqrt{N_{R_0}(D_{\rm tan})^2/2}+c_K\alpha\sqrt H\right]^2.
+                                                                    \tag{1057.24}
+```
+
+The identity gauge and the absolute relative derivative bounds also
+give F>=1-c_K alpha^2. On compact environmental ratios use
+N_{R_0}(D_tan)^2<=[C_h+eps_{K,eta}(p)]H, already proved above.
+Finally -log F<=(1-F)/F and (1057.5) give exactly (1057.4), with
+error relative to the loss, even if Delta vanishes arbitrarily fast.
+
+*Faithful finite attainment and factors of two.* At each p use the
+Hermitian matrices J_p,z_p from (1057.14), and set W_p=z_p/e,
+X_p=J_p+W_p. With S_x=[[0,1],[1,0]], define actual states
+
+```math
+ \sigma_t=Q\otimes I_2/2+tW_p\otimes S_x/2,\qquad
+ \rho_t=P\otimes I_2/2+tX_p\otimes S_x/2.                    \tag{1057.25}
+```
+
+For sufficiently small nonzero t these are faithful densities, with
+exact retained marginals Q,P and reference environmental marginal
+I_2/2. Indeed Tr S_x=0 and Tr W_p=0; Tr X_p need not vanish.
+Their chart radius tends to zero with t at every fixed p.
+The actual eigenvalues are those of (Q +/- tW_p)/2 and
+(P +/- tX_p)/2; choosing
+|t| max{||Q^(-1/2)W_pQ^(-1/2)||,
+||P^(-1/2)X_pP^(-1/2)||}<alpha<1 proves positivity and (1057.2).
+
+The forward raw link is t(X_p,W_p)/2 and b_j=1/2, so its full
+physical Hessian is H_phys=H_{e,1}/2=mathcal H_{e,1}, and its
+weighted numerator is B_phys=B_{e,1}/2=mathcal B_{e,1}. Consequently
+
+```math
+ \Delta_t=\tfrac12t^2\mathcal H_{e,1}+o_p(t^2),\qquad
+ \rho_t-Y_t=\tfrac t2 D_p\otimes S_x+o_p(t),
+ \frac{\|\rho_t-Y_t\|_1^2}{\Delta_t}
+       \longrightarrow\frac{2\|D_p\|_1^2}{\mathcal H_{e,1}},\qquad
+ \frac{-2\log F(\rho_t,Y_t)}{\Delta_t}
+       \longrightarrow\frac{\mathcal B_{e,1}}{\mathcal H_{e,1}}.
+                                                                    \tag{1057.26}
+```
+
+Here ||S_x||_1=2 accounts for the unhalved trace convention.
+The matching limits after (1057.14) give 2L=4C_h and L/2=C_h.
+For any p_n->0, h_n->h_0, and prescribed strictly positive chart
+upper radii tending to zero, choose nonzero t_n sufficiently small
+at each fixed p_n so that both score errors tend to zero, the chart
+is within its prescribed radius, and 0<Delta_n<1/n. This is a
+diagonal amplitude choice; no uniform fixed-p Taylor remainder is
+assumed. It proves sharp finite attainment of both claims. All
+limits, truncations, comparisons and scalar bounds used above are
+uniform for h in K, proving also the stated varying-$h$ result. $\square$
+
+**Corollary 1057.2 (All-ratio fidelity reduced to an elementary pencil).**
+For every fixed $0<h<1$, put $k=1-h^2$ and
+$A_h=\log(1/k)/h^2$. For $c>0$ let
+$g_c=(1+\sqrt c)^{-1}$, $\ell_c=\log(c)/(c-1)$ and
+$M_c=[\log(c/k)/(c-k)-\ell_c]/h^2$, with confluent values by
+continuity. Define
+
+$$
+ \mathcal K(c,h)=
+ \max_{(a,j)\ne(0,0)}
+ \frac{g_c^2|a|^2+|j+h g_c a|^2/(c+k)}
+      {\ell_c|j|^2+M_c|a+h j|^2}.
+$$
+
+For the full environment class of the theorem, the sharp limiting
+coefficient of $-2\log\mathrm F/\Delta$ is
+
+$$
+ \mathcal K_h=\max\left\{\frac12+\frac1{A_h},
+                            \sup_{c>0}\mathcal K(c,h)\right\}.
+$$
+
+The two endpoint values of the scalar pencil are $0$ as $c\to0$
+and $1/A_h$ as $c\to\infty$. In the critical window
+$N\Delta\to\lambda\ge0$, the product root fidelity has sharp lower
+limit $\exp(-\mathcal K_h\lambda/2)$.
+
+*Proof.* Use the notation of the main proof, with the paired physical
+loss form divided by two normalized to one. For every escaping
+$r\to0$, the low diagonal return satisfies $D'_{11}/\sqrt p\to0$.
+In fact in the baseline loss, for $r\le u\le1/2$ the residual
+$Z_{11}/\sqrt p$ differs from
+$J_{11}/\sqrt p-z_{10}/(\sqrt p\,q)$ by a uniformly vanishing term.
+Here $|z_{01}|/\sqrt p=O(\sqrt{r+p})$ and
+$u/(rp(1-u)+qu)=1/q+O(p)$ on this interval.
+The normalized inverse weight for this residual is
+$[r(1-u)+u]^{-1}$, whose mass on the interval diverges. Thus the
+constant difference tends to zero. In the Sylvester return formula
+the $10$ derivative term divided by $\sqrt p$ has the same leading
+value $z_{10}/(\sqrt p\,q)$, and the other term is $O(\sqrt r)$.
+Rotation changes the divided low diagonal by
+$O(|D_{01}|+|D_{10}|+\sqrt p\,|D_{00}|)$, which tends to zero.
+
+When $r/p\to\infty$, the $01$ entry in the $P_e$ basis divided by
+$\sqrt r$ also tends to zero. The source term has this property by the
+baseline $01$ estimate from the upper endpoint. In the divided
+return derivative the two terms are $O(p/\sqrt r)$ and
+$O(|z_{00}|/p)$, respectively. Rotation contributes
+$O(\sqrt{p/r})$ since all unweighted return entries are bounded.
+The opposite mixed entry vanishes in its bounded weight. Therefore
+only the high diagonal survives and the limiting quotient in this
+case is at most $1/A_h$. When $r/p\to0$, the baseline comparison gives
+a vanishing quotient for the whole numerator.
+
+If $r/p\to c\in(0,\infty)$, the only additional contribution is the
+$01$ term, with denominator asymptotic to $p(c+k)$ and with
+$D'_{01}/\sqrt p\to j+h g_c a$. The two derivative terms in the
+unrotated $01$ entry divided by $\sqrt p$ tend to zero because
+$z_{00}/p\to0$. Rotation of the high diagonal gives $h g_c a$.
+The lower loss bound from the main proof now gives exactly the
+pencil in the statement. It is attained for each $c$ by setting
+$r=cp$, $z_{01}=pa$, and $J_{01}=\sqrt p\,j$, with all other
+entries of these two retained blocks zero. Embed the block with its
+adjoint in the two-position environment. The unrotated residual in
+the four positions is
+$(-a f_p,\sqrt p\,j,0,-p a c(1-u)/(c q(1-u)+u))$ in row order,
+where $f_p=u/(c q(1-u)+u)$. After rotation the $00$ and normalized
+$01$ entries converge to the two functions in the limiting loss.
+The $00$ denominator is bounded below by a constant times $p+u$
+and $f_p=O(u)$. The $O(p)$ rotation error contributes
+$O(p^2\log(1/p))$. The normalized $01$ denominator has a fixed
+positive lower bound. The $11$ amplitude is $O(p)$ with denominator
+bounded below by a constant times $p(p+u)$, and the $10$ amplitude
+is $O(\sqrt p)$ with denominator bounded below by a constant times
+$p^2+u$. Both integrals tend to zero. This gives equality in the
+limiting two-entry loss and numerator.
+
+Every physical aggregate is bounded by its largest individual
+paired quotient. For any escaping sequence, the preceding cases
+exhaust subsequences of $r/p$. They give the upper bound in the
+statement together with the compact-ratio result. All maximizing
+individual forms can be approximated on physical two-position links,
+using a sufficiently small actual displacement for each $p$. The
+finite-state transfer uses the same exponential amplitude gauge as
+in the compact-ratio proof, with constants uniform over $r$. In
+particular the reference square-root derivative estimate
+(1056.7) controls the Hilbert–Schmidt derivatives of both
+amplitudes against the true Hessian at fixed $h$. Their canonical
+root defects and the gauge remainder are $O_h(\alpha)\sqrt H$,
+using comparability of $P_e$ and $Q$. Thus the first-order limiting
+fidelity coefficient remains sharp for actual finite displacements.
+Multiplicativity gives the product inequality. For attainment at
+$\lambda>0$ choose positive-loss states whose ratio tends to
+$\mathcal K_h$ and set $N=\lceil\lambda/\Delta\rceil$.
+At $\lambda=0$ one may take $N=\lceil\Delta^{-1/2}\rceil$.
+
+As $c\to0$, both $\ell_c,M_c$ grow proportionally to $\log(1/c)$
+and the numerator coefficients stay bounded. As $c\to\infty$,
+$\ell_c\sim(\log c)/c$ and $M_c\sim A_h/c$. In the variables
+$(a+h j,j)$ the numerator coefficients are all $O(1/c)$,
+with first diagonal coefficient asymptotic to $1/c$. Whitening by
+the two denominator coefficients gives the other stated endpoint.
+$\square$
+
+**Corollary 1057.3 (Attained collective risk on the trace-sharp family).**
+For every $\lambda>0$, the equal-weight achieving family admits
+positive losses with $N\Delta\to\lambda$ along all sufficiently
+large integers $N$. Its optimal equal-prior error tends to
+$\Phi(-\sqrt{\lambda(1/2+1/A_h)})$, where $\Phi$ is the standard
+normal distribution function. A four-outcome projective measurement
+on each copy followed by the likelihood test gives the same limit.
+
+*Proof.* At each fixed $p$, the links of the equal-weight family are
+Hermitian, so the states and return split in the eigenbasis of the
+environmental Pauli matrix. Denote the common scalar displacement by
+$t$ and the limiting return-difference link in the $P_e$ basis by
+$D'$. The physical loss is $t^2H_{e,1}/4+o_p(t^2)$ and the difference
+on each environmental sign has leading link $\pm t D'/2$.
+Within each sign, dephase the source in the actual returned
+block's eigenbasis. This fixes the return. At fixed $p$ the two
+eigenbases tend to the retained $P_e$ basis as $t\to0$.
+The only leading entries changed by dephasing are the mixed ones.
+On this family $D'_{01},D'_{10}=O(\sqrt p)$, by the diagonal
+unrotated return and the small rotation. The Bures path comparison
+in the fixed positive center $P_e\otimes I_2/2$ bounds the squared
+root distance between the source and its dephasing by
+$Ct^2p+o_p(t^2)$, because the mixed weights use
+$\lambda_0+\lambda_1=1$. Consequently changing to the measured
+product states costs at most $C_\lambda\sqrt p+o_p(1)$ in trace
+norm when $Nt^2=4\lambda/H_{e,1}$.
+
+For the four outcome probabilities, the return tends to
+$\lambda_i/2$ at both signs, and the increments are
+$\pm t D'_{ii}/2+o_p(t)$. The limiting variance of the log
+likelihood is $\mathcal I_p=4\lambda\sum_i|D'_{ii}|^2/
+(\lambda_i H_{e,1})$, and the limiting means are
+$\pm\mathcal I_p/2$. Expanding $\log(1+x)$ using the exact zero sum
+of increments and applying the triangular-array central limit
+theorem gives the limiting classical error
+$\Phi(-\sqrt{\mathcal I_p}/2)$ at fixed $p$.
+The trace-sharp link has $\mathcal I_p\to4\lambda(1/2+1/A_h)$.
+Choose decreasing $p$ along a sequence, then increasing integer
+thresholds so that the fixed-$p$ errors hold beyond each threshold,
+as in Corollary 1056.3. The dephasing loss tends to zero along
+that joint sequence, proving the collective claim. $\square$
+
+## 追加锚（本行以下为增补区）
