@@ -1,0 +1,138 @@
+**Theorem 1064.1 (A physical two-output merge with loss-scale drift and rising score).**
+Fix $0<f<1$ and a finitely supported positive profile $a_j$ in a compact
+subinterval of $(0,\infty)$ with probabilities $w_j>0$. Put
+$A=\sum_j w_j a_j^2$, $\mu=\sum_j w_j a_j$,
+$\eta=\mu/\sqrt A$ and $v=1-\eta^2$. If the profile is nonconstant,
+there are faithful finite-dimensional source and reference states,
+with arbitrarily many environmental flags, and a two-output flag
+merge $\mathcal C$, such that as $x\downarrow0$,
+$$
+ \begin{aligned}
+ \Delta &\sim x^2,\qquad
+ \Delta_{\mathcal C}/\Delta\to\eta^2,\qquad
+ S,S_{\mathcal C}\to4f,\\
+ S_{\mathcal C}-S
+     &=4\sqrt f(1-f)(\eta^{-1}-1)x+o(x),\\
+ \|\mathcal C(Y)-Y_{\mathcal C}\|_1/\sqrt\Delta
+     &\to2\sqrt f(1-\eta).
+ \end{aligned}
+$$
+
+The ordinary reference decoder $\mathcal D$ for $\mathcal C$ satisfies
+$\mathcal D(Y_{\mathcal C})=Y$ exactly and
+$$
+ \|\rho-\mathcal D\mathcal C(\rho)\|_1/\sqrt\Delta
+     \longrightarrow 2\sqrt f\sum_j w_j|1-a_j\mu/A|>0.
+$$
+
+The fine Kraus matrices in the merged cell, divided by $\sqrt{w_j}$,
+have operator-norm diameter $O(x^2)=o(\sqrt\Delta)$. Thus a diameter
+bound at a scale smaller than the square root of the loss permits a
+nonzero recomputation drift at that scale. The loss decreases by the
+precise leading fraction that compensates the contrast reduction.
+
+**Proof.** Use the high and low retained coordinates $H,L$.
+Set $t=x^2$, $s=x^{24}$, $D_s=\operatorname{diag}(1,s)$,
+$Q=D_s/(1+s)$ and initially $P=|L\rangle\langle L|$. Let
+$$
+ M_j=w_j\begin{pmatrix}t^2a_j^2&ta_j x\\ta_jx&f+x^2\end{pmatrix},\qquad
+ M_0=I-\sum_{j>0}M_j .
+$$
+
+All effects are positive definite for small $x$. Write
+$b_0=1-t^2A$, $c_0=-t\mu x$, $d_0=1-f-x^2$ and
+$f_0=d_0-c_0^2/b_0$. Put $F=f+f_0$. Take $\sigma$ with blocks
+$B_j=Q^{1/2}M_jQ^{1/2}$, and $\rho$ with blocks $\alpha_jP$,
+where $\alpha_0=f_0/F$ and $\alpha_j=w_j f/F$ for $j>0$.
+These states have the stated retained marginals. The environmental
+Kraus maps $|g\rangle\langle j|$ for $j>0$ and $|0\rangle\langle0|$
+merge the active flags and preserve the pad.
+
+For an effect $M=\left(\begin{smallmatrix}b&c\\c&d\end{smallmatrix}\right)$
+let $h=d-c^2/b$ and $H_s=D_s^{1/2}M D_s^{1/2}$. The ordinary Kraus
+matrix is
+$$
+ K(M)=\sqrt{H_s}D_s^{-1/2}
+ =\frac{\begin{pmatrix} b+\sqrt{sbh}&c\\
+                 \sqrt s\,c&\sqrt s\,d+\sqrt{bh}\end{pmatrix}}
+              {\sqrt{b+sd+2\sqrt{sbh}}}.
+$$
+
+In particular $K(M)^*K(M)=M$. The Schur values after removing the
+scalar weight from each active block are all $f$. The merged block
+has effect $M_g=\sum_{j>0}M_j$ with Schur value $f+v x^2$.
+Factoring $\sqrt b$ from the displayed denominator gives
+$$
+ \begin{aligned}
+ K(M_j)/\sqrt{w_j}
+     &=\begin{pmatrix}t a_j&x\\0&\sqrt f\end{pmatrix}+O(x^{10}),\\
+ K(M_g)&=\begin{pmatrix}t\sqrt A&\eta x\\0&\sqrt{f+v x^2}\end{pmatrix}
+            +O(x^{10}),\\
+ K(M_0)&=\begin{pmatrix}\sqrt{b_0}&c_0/\sqrt{b_0}\\0&\sqrt{f_0}\end{pmatrix}
+            +O(x^{10}).
+ \end{aligned}
+$$
+
+The errors are uniform in the number and weights of the flags for
+the fixed profile interval and $f$. After factoring the weights,
+each active $H_s$ has larger eigenvalue $b+O(x^{26})$, with weight
+$O(x^{22})$ in the low coordinate. Its determinant is $sbh$.
+The low logarithm expectation is therefore
+$\langle L,\log H_s\,L\rangle=\log(sh)+O(x^{22}|\log x|)$.
+The pad gives a smaller error since $b_0$ is bounded away from zero.
+The retained entropy subtraction cancels $\log s-\log(1+s)$,
+and each active block's $\log w_j$ cancels with the source weight
+term. Thus the true losses satisfy
+$$
+ \Delta=-\log F+O(x^{22}|\log x|),\qquad
+ \Delta_{\mathcal C}=-\log F-(f/F)\log(1+v x^2/f)
+                                     +O(x^{22}|\log x|).
+$$
+
+In particular they are $x^2+O(x^4)$ and $\eta^2 x^2+O(x^4)$.
+For each block, a residual $\alpha P-|u\rangle\langle u|$ has norm
+$\sqrt{(\alpha-\|u\|^2)^2+4\alpha|u_H|^2}$. Apply this to the displayed
+ordinary return vectors $K(M)L$. The total active norm is
+$2\sqrt f\,x+O(x^3)$ before the merge and $2\sqrt f\,\eta x+O(x^3)$
+after it. The pad gives $(1-f)x^2+O(x^4)$ in both cases. Squaring
+and dividing by the true losses gives the stated score difference.
+The forward drift has equal trace in both merged blocks by
+$K(M)^*K(M)=M$. Its off-diagonal difference is
+$\sqrt f(1-\eta)x+O(x^3)$ and the diagonal difference is $O(x^2)$,
+giving the drift asymptotic.
+
+The ordinary decoder for the merged block uses the branch matrices
+$U_j=\sqrt{B_j}B_g^{-1/2}=K(M_j)K(M_g)^{-1}$, and it fixes the pad.
+The adjoint squares sum to identity and cancellation gives
+$\mathcal D(Y_{\mathcal C})=Y$. Put $z_j=1-a_j\mu/A$.
+Inverting the triangular comparison matrices gives
+$$
+ U_j/\sqrt{w_j}
+ =\begin{pmatrix}
+ a_j/\sqrt A & x z_j/\sqrt{f+vx^2}\\
+ 0 & \sqrt f/\sqrt{f+vx^2}
+ \end{pmatrix}+O(x^6).
+$$
+
+The error follows by the inverse identity and inverse norms $O(x^{-2})$.
+On applying these branches to $(f/F)P$, the residual off-diagonal
+entry has absolute value $w_j\sqrt f\,|z_j|x+O(w_jx^2)$, and
+the diagonal entries are $O(w_jx^2)$. Summing norms gives the decoder
+asymptotic, with positivity from $\sum_j w_j z_j^2=v>0$.
+
+To make the source faithful, replace it by
+$\rho_\epsilon=(1-\epsilon)\rho+\epsilon\sigma$ with $\epsilon=x^6$.
+Each residual, forward drift and decoder error scales by $1-\epsilon$,
+since the reference is fixed and the maps are linear. Using the two
+mixture Holevo informations before and after the retained trace gives
+$0\le(1-\epsilon)\Delta-\Delta_\epsilon\le h_2(\epsilon)$,
+where $h_2$ is binary entropy. The same argument applies after the
+merge, and $h_2(x^6)=O(x^6|\log x|)$ preserves the strict score
+coefficient. This proves the assertions for faithful inputs, with
+source rank twice the number of input flags. $\square$
+
+The regime in Theorem 1064.1 has limiting score $4f<4$. It shows how
+loss can pay for a recomputation or reconstruction error when the
+reference spectrum and loss vanish together. The compression problem
+restricted to actual scores exceeding six remains open.
+
