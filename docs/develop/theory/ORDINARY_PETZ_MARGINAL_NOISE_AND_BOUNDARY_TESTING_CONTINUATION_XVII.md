@@ -523,3 +523,63 @@ The middle bound uses monotonicity up to $1/100$ and $\log100<93/20$. For the la
 By Proposition 1035.3 the constructive half-plane already supplies a full hemisphere. The extra half of the strip contributes normalized area $(9/10-7/8)/2=1/80$ because the population is uniform and the phase is uniform conditional on it. For $h\le1/100$ this gives area at least $1/2+1/80$. The two regimes together give the claimed uniform bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+## 1037. Two-sided bounds for the optimal pure-qubit area
+
+Let $\mathcal A_*$ be the infimum, over faithful qubit density references, of the normalized pure-state area where the original ordinary Petz inequality of Theorem 1034.1 holds. Use root fidelity and natural logarithms throughout. [Bhattacharya, arXiv:2309.02074v4, §3](https://arxiv.org/abs/2309.02074v4)
+
+**Theorem 1037.1 (A larger uniform area bound).** One has $\mathcal A_*\ge219/400=0.5475$.
+
+*Proof.* For a nondiagonal reference use the gauge of Theorem 1036.1 with largest eigenvector $(\sqrt{1-h^2},h)$, $0<h\le1/\sqrt2$. Write its Bloch vector as $r(s,0,t)$, where $s=2h\sqrt{1-h^2}>0$, $t=1-2h^2\ge0$ and $0<r<1$. For the pure input Bloch vector $n=(n_x,n_y,z)$, the sign test in Theorem 1034.1 is
+$$
+ (z-rt)(s z-t n_x)\ge0 .
+$$
+This follows by projecting the pinching axis onto the plane perpendicular to the reference axis. The constructive hemisphere $n_x\ge0$ succeeds by Proposition 1035.3. In $n_x<0$, every point of the cap $z\ge rt$ passes the sign test. The possible failure set for the union of the two tests is therefore the intersection of $n_x<0$ with $s z-t n_x>0$, after removing that part of the cap. The two hemisphere normals meet at angle $\arccos t=2\arcsin h$. Their intersection has normalized area $1/2-\arcsin h/\pi$, by the area of a spherical lune. The removed part has normalized area $(1-rt)/4$ since $z$ is uniform and the sign of $n_x$ is split equally on each latitude. This proves the lower bound
+$$
+ \frac12+\frac{h^2}{2}+\frac{\arcsin h}{\pi}.
+$$
+For $h\ge1/8$ this is greater than $219/400$, since $\arcsin h\ge h$ and $\pi<22/7$. The case of a diagonal reference already has area one.
+
+For $h\le1/8$, write $\psi=(\sqrt x,e^{i\varphi}\sqrt q)$ with $q=1-x$. When $\cos\varphi\le0$ the actual entropy loss satisfies $\Delta\ge H(x)=-x\log x-q\log q$. In fact
+$$
+ \Delta-H(x)=x[\log a-(\log B)_{00}]+q[\log b-(\log B)_{11}]
+                   -2\sqrt{xq}\cos\varphi\,(\log B)_{01}.
+$$
+The diagonal bracket terms are nonnegative by scalar spectral Jensen, and the off-diagonal entry of $\log B$ is positive in this gauge by its two-eigenvalue formula.
+
+For $S=B^{1/2}$, that formula gives $S_{01}\le\sqrt{\lambda_+}\,h\sqrt{1-h^2}$ and $a\ge\lambda_+(1-h^2)$. Hence $S_{01}/\sqrt a\le h$, and $S_{00}/\sqrt a\ge\sqrt{1-h^2}$ from $S_{00}^2+S_{01}^2=a$. Retaining the first term of the actual squared fidelity $\sum_i(p_i/a_i)|(S\psi)_i|^2$ yields
+$$
+ F\ge x\left(\sqrt{1-h^2}-h\sqrt{q/x}\right)
+$$
+whenever the right side is positive. Indeed the square root of the retained contribution is $\sqrt{x/a}|S_{00}\sqrt x+S_{01}e^{i\varphi}\sqrt q|$, to which the reverse triangle inequality applies. Thus the gap is positive on the entire negative half of the population strip $177/200\le x\le49/50$. Partition the strip into five intervals with endpoints $177/200,23/25,19/20,193/200,39/40,49/50$. On each interval $[a_0,a_1]$, $H(x)+2\log x$ has minimum at an endpoint by concavity, and the parenthesis is bounded below by $\sqrt{63/64}-\sqrt{(1-a_0)/a_0}/8$. Lower bounds for the resulting gap in millionths are respectively $3298,4461,6052,1950,1124$. They follow from the rational enclosure described below. In Haar population-azimuth coordinates, this strip adds $(49/50-177/200)/2$ to the constructive hemisphere. That yields $219/400$. $\square$
+
+**Theorem 1037.2 (A faithful family below three quarters).** There exist faithful qubit references with success area at most $298367/409600<0.73$. In particular $\mathcal A_*\le298367/409600$.
+
+*Proof.* Fix $u=17/20$ and let
+$$
+ B_b=\begin{pmatrix}1-b&\sqrt{(1-u)b(1-b)}\\
+                     \sqrt{(1-u)b(1-b)}&b\end{pmatrix},\qquad 0<b<1/2 .
+$$
+These references have determinant $ub(1-b)>0$. Their small eigenvalue divided by $b$ tends to $u$ as $b\downarrow0$. By the exact loss and normalized square-root-column calculation in Corollary 1035.4, for any compact population interval inside $(0,1)$ the entropy loss tends uniformly in angle to $H(x)-(1-x)\log u$. With $q=1-x$ the actual squared fidelity tends uniformly to
+$$
+ A(x)+B(x)\cos\varphi,\qquad
+ A=x^2+q((1-u)x+u q),\qquad
+ B=2q\sqrt{u(1-u)xq}.
+$$
+Indeed the two normalized columns converge and the small eigenprojection differs from $|1\rangle\langle1|$ by $O(\sqrt b)$. The contribution of the latter error times $\log b$ tends to zero. The failure inequality for the limiting quantities is $A(x)+B(x)\cos\varphi<x^x(uq)^q$.
+
+Uniform Haar measure in these coordinates is uniform in $x\in[0,1]$ and in $y\in[0,1]$ with $\cos\varphi=\cos(\pi y)$, after folding the azimuth by cosine symmetry. Use the population slabs $[i/1000,(i+1)/1000]$ for $1\le i\le998$. On a slab $[l,r]$, $A$ is at most its endpoint maximum since it is convex, and $B$ is at least the square root of the endpoint minimum of $4u(1-u)x(1-x)^3$ since this polynomial first increases and then decreases. The minimum logarithm of the right-hand side occurs at $x_0=\max(l,\min(r,u/(1+u)))$ by convexity and the explicit derivative $\log[x/(u(1-x))]$. For each slab find a phase index $j$ between $1025$ and $2047$ such that
+$$
+ \max(A(l),A(r))+\underline B\,\overline{\cos(31415j/(10000\cdot2048))}
+       <\underline{\exp[x_0\log x_0+(1-x_0)\log(u(1-x_0))]} .
+$$
+Here the underlines denote lower rational enclosures and the overline an upper rational enclosure, with negative upper cosine required. The angle in the bound uses $31415/10000<\pi$ and cosine monotonicity on $[0,\pi]$. Any passing $j$ certifies the whole rectangle above $y=j/2048$. The finite enclosures described below give lower counts of these phase cells by population decile
+$$
+(67939,75665,83741,88789,89548,83219,61533,5731,0,0).
+$$
+The rectangles certify failure area $111233/409600$. All the certified inequalities are strict, and the nonempty rectangles form a finite union in a compact population range. The same rectangles fail for all sufficiently small positive $b$ by the uniform limiting estimates. This gives the stated upper bound. $\square$
+
+The rational evaluation uses the grid $2^{-56}$ with outward rounding. A square root at a rational argument $a\ge0$ is enclosed by $m/2^{56}$ and $(m+1)/2^{56}$ for $m=\lfloor\sqrt{\lfloor2^{112}a\rfloor}\rfloor$. For logarithms write the argument as $2^e z$ with $1\le z<2$ and use $w=(z-1)/(z+1)$. The sum $2\sum_{j=0}^{23}w^{2j+1}/(2j+1)$ bounds the logarithm below, with remainder at most $2w^{49}/[49(1-w^2)]$. Use the same rule at $z=2$. In adding $e\log2$, take the smaller and larger of the two endpoint products to handle either sign of $e$. Round these sums outward. The exponentials of the lower log endpoint in $[-1,0]$ are bounded below by the odd Taylor polynomial of degree $23$, rounded down. For the phase cosine use the even-index alternating sum $\sum_{j=0}^{12}(-1)^j z^{2j}/(2j)!$, rounded up. Its first omitted term is negative and the following tail decreases. The elementary bounds on $\pi$ follow from the alternating arctangent series in Machin's formula $16\arctan(1/5)-4\arctan(1/239)$.
+
+For a slab use the two lower log endpoints at $x_0$ and $u(1-x_0)$, with the positive weights $x_0,1-x_0$, to obtain the lower input to the exponential. Let $j_i$ be the first passing index or $2048$ if there is none. Compute the ten counts by adding $2048-j_i$ in bin $\lfloor i/100\rfloor$. The cosine bounds decrease along the grid, so binary search is valid. For example, the derivative of the truncation on $[0,31415/10000]$ differs from $-\sin z$ by at most $z^{25}/25!$, by the alternating tail. At $z\in[\pi/2,31415/10000]$ one has $\sin z\ge2(\pi-z)/\pi$ by concavity, which exceeds that remainder. On the portion below $\pi/2$ starting at the first grid index the same estimate with $z$ in place of $\pi-z$ applies. Rounding upward preserves weak decrease. Alternatively, a scan across the grid gives the same counts. Counting only the cells above each passing index keeps every rectangle strict except for immaterial shared boundaries. These operations use rational arithmetic. The uniform lower bound uses the existing constructive-phase and rotation sign suppliers. The upper certificate uses the actual limiting entropy and ordinary recovery, with the strict rectangles transferred to faithful inputs.
+
+## 追加锚（本行以下为增补区）

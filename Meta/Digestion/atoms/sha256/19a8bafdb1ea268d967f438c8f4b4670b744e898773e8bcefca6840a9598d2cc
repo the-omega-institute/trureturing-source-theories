@@ -1,0 +1,25 @@
+**Theorem 1037.1 (A larger uniform area bound).** One has $\mathcal A_*\ge219/400=0.5475$.
+
+*Proof.* For a nondiagonal reference use the gauge of Theorem 1036.1 with largest eigenvector $(\sqrt{1-h^2},h)$, $0<h\le1/\sqrt2$. Write its Bloch vector as $r(s,0,t)$, where $s=2h\sqrt{1-h^2}>0$, $t=1-2h^2\ge0$ and $0<r<1$. For the pure input Bloch vector $n=(n_x,n_y,z)$, the sign test in Theorem 1034.1 is
+$$
+ (z-rt)(s z-t n_x)\ge0 .
+$$
+This follows by projecting the pinching axis onto the plane perpendicular to the reference axis. The constructive hemisphere $n_x\ge0$ succeeds by Proposition 1035.3. In $n_x<0$, every point of the cap $z\ge rt$ passes the sign test. The possible failure set for the union of the two tests is therefore the intersection of $n_x<0$ with $s z-t n_x>0$, after removing that part of the cap. The two hemisphere normals meet at angle $\arccos t=2\arcsin h$. Their intersection has normalized area $1/2-\arcsin h/\pi$, by the area of a spherical lune. The removed part has normalized area $(1-rt)/4$ since $z$ is uniform and the sign of $n_x$ is split equally on each latitude. This proves the lower bound
+$$
+ \frac12+\frac{h^2}{2}+\frac{\arcsin h}{\pi}.
+$$
+For $h\ge1/8$ this is greater than $219/400$, since $\arcsin h\ge h$ and $\pi<22/7$. The case of a diagonal reference already has area one.
+
+For $h\le1/8$, write $\psi=(\sqrt x,e^{i\varphi}\sqrt q)$ with $q=1-x$. When $\cos\varphi\le0$ the actual entropy loss satisfies $\Delta\ge H(x)=-x\log x-q\log q$. In fact
+$$
+ \Delta-H(x)=x[\log a-(\log B)_{00}]+q[\log b-(\log B)_{11}]
+                   -2\sqrt{xq}\cos\varphi\,(\log B)_{01}.
+$$
+The diagonal bracket terms are nonnegative by scalar spectral Jensen, and the off-diagonal entry of $\log B$ is positive in this gauge by its two-eigenvalue formula.
+
+For $S=B^{1/2}$, that formula gives $S_{01}\le\sqrt{\lambda_+}\,h\sqrt{1-h^2}$ and $a\ge\lambda_+(1-h^2)$. Hence $S_{01}/\sqrt a\le h$, and $S_{00}/\sqrt a\ge\sqrt{1-h^2}$ from $S_{00}^2+S_{01}^2=a$. Retaining the first term of the actual squared fidelity $\sum_i(p_i/a_i)|(S\psi)_i|^2$ yields
+$$
+ F\ge x\left(\sqrt{1-h^2}-h\sqrt{q/x}\right)
+$$
+whenever the right side is positive. Indeed the square root of the retained contribution is $\sqrt{x/a}|S_{00}\sqrt x+S_{01}e^{i\varphi}\sqrt q|$, to which the reverse triangle inequality applies. Thus the gap is positive on the entire negative half of the population strip $177/200\le x\le49/50$. Partition the strip into five intervals with endpoints $177/200,23/25,19/20,193/200,39/40,49/50$. On each interval $[a_0,a_1]$, $H(x)+2\log x$ has minimum at an endpoint by concavity, and the parenthesis is bounded below by $\sqrt{63/64}-\sqrt{(1-a_0)/a_0}/8$. Lower bounds for the resulting gap in millionths are respectively $3298,4461,6052,1950,1124$. They follow from the rational enclosure described below. In Haar population-azimuth coordinates, this strip adds $(49/50-177/200)/2$ to the constructive hemisphere. That yields $219/400$. $\square$
+

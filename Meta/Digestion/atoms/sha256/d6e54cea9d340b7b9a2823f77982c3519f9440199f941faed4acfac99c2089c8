@@ -1,0 +1,30 @@
+**Theorem 1037.2 (A faithful family below three quarters).** There exist faithful qubit references with success area at most $298367/409600<0.73$. In particular $\mathcal A_*\le298367/409600$.
+
+*Proof.* Fix $u=17/20$ and let
+$$
+ B_b=\begin{pmatrix}1-b&\sqrt{(1-u)b(1-b)}\\
+                     \sqrt{(1-u)b(1-b)}&b\end{pmatrix},\qquad 0<b<1/2 .
+$$
+These references have determinant $ub(1-b)>0$. Their small eigenvalue divided by $b$ tends to $u$ as $b\downarrow0$. By the exact loss and normalized square-root-column calculation in Corollary 1035.4, for any compact population interval inside $(0,1)$ the entropy loss tends uniformly in angle to $H(x)-(1-x)\log u$. With $q=1-x$ the actual squared fidelity tends uniformly to
+$$
+ A(x)+B(x)\cos\varphi,\qquad
+ A=x^2+q((1-u)x+u q),\qquad
+ B=2q\sqrt{u(1-u)xq}.
+$$
+Indeed the two normalized columns converge and the small eigenprojection differs from $|1\rangle\langle1|$ by $O(\sqrt b)$. The contribution of the latter error times $\log b$ tends to zero. The failure inequality for the limiting quantities is $A(x)+B(x)\cos\varphi<x^x(uq)^q$.
+
+Uniform Haar measure in these coordinates is uniform in $x\in[0,1]$ and in $y\in[0,1]$ with $\cos\varphi=\cos(\pi y)$, after folding the azimuth by cosine symmetry. Use the population slabs $[i/1000,(i+1)/1000]$ for $1\le i\le998$. On a slab $[l,r]$, $A$ is at most its endpoint maximum since it is convex, and $B$ is at least the square root of the endpoint minimum of $4u(1-u)x(1-x)^3$ since this polynomial first increases and then decreases. The minimum logarithm of the right-hand side occurs at $x_0=\max(l,\min(r,u/(1+u)))$ by convexity and the explicit derivative $\log[x/(u(1-x))]$. For each slab find a phase index $j$ between $1025$ and $2047$ such that
+$$
+ \max(A(l),A(r))+\underline B\,\overline{\cos(31415j/(10000\cdot2048))}
+       <\underline{\exp[x_0\log x_0+(1-x_0)\log(u(1-x_0))]} .
+$$
+Here the underlines denote lower rational enclosures and the overline an upper rational enclosure, with negative upper cosine required. The angle in the bound uses $31415/10000<\pi$ and cosine monotonicity on $[0,\pi]$. Any passing $j$ certifies the whole rectangle above $y=j/2048$. The finite enclosures described below give lower counts of these phase cells by population decile
+$$
+(67939,75665,83741,88789,89548,83219,61533,5731,0,0).
+$$
+The rectangles certify failure area $111233/409600$. All the certified inequalities are strict, and the nonempty rectangles form a finite union in a compact population range. The same rectangles fail for all sufficiently small positive $b$ by the uniform limiting estimates. This gives the stated upper bound. $\square$
+
+The rational evaluation uses the grid $2^{-56}$ with outward rounding. A square root at a rational argument $a\ge0$ is enclosed by $m/2^{56}$ and $(m+1)/2^{56}$ for $m=\lfloor\sqrt{\lfloor2^{112}a\rfloor}\rfloor$. For logarithms write the argument as $2^e z$ with $1\le z<2$ and use $w=(z-1)/(z+1)$. The sum $2\sum_{j=0}^{23}w^{2j+1}/(2j+1)$ bounds the logarithm below, with remainder at most $2w^{49}/[49(1-w^2)]$. Use the same rule at $z=2$. In adding $e\log2$, take the smaller and larger of the two endpoint products to handle either sign of $e$. Round these sums outward. The exponentials of the lower log endpoint in $[-1,0]$ are bounded below by the odd Taylor polynomial of degree $23$, rounded down. For the phase cosine use the even-index alternating sum $\sum_{j=0}^{12}(-1)^j z^{2j}/(2j)!$, rounded up. Its first omitted term is negative and the following tail decreases. The elementary bounds on $\pi$ follow from the alternating arctangent series in Machin's formula $16\arctan(1/5)-4\arctan(1/239)$.
+
+For a slab use the two lower log endpoints at $x_0$ and $u(1-x_0)$, with the positive weights $x_0,1-x_0$, to obtain the lower input to the exponential. Let $j_i$ be the first passing index or $2048$ if there is none. Compute the ten counts by adding $2048-j_i$ in bin $\lfloor i/100\rfloor$. The cosine bounds decrease along the grid, so binary search is valid. For example, the derivative of the truncation on $[0,31415/10000]$ differs from $-\sin z$ by at most $z^{25}/25!$, by the alternating tail. At $z\in[\pi/2,31415/10000]$ one has $\sin z\ge2(\pi-z)/\pi$ by concavity, which exceeds that remainder. On the portion below $\pi/2$ starting at the first grid index the same estimate with $z$ in place of $\pi-z$ applies. Rounding upward preserves weak decrease. Alternatively, a scan across the grid gives the same counts. Counting only the cells above each passing index keeps every rectangle strict except for immaterial shared boundaries. These operations use rational arithmetic. The uniform lower bound uses the existing constructive-phase and rotation sign suppliers. The upper certificate uses the actual limiting entropy and ordinary recovery, with the strict rectangles transferred to faithful inputs.
+
