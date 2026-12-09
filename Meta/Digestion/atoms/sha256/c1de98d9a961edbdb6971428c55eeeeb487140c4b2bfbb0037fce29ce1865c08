@@ -1,0 +1,29 @@
+**Definition 94.1 (The original central covariance).** Retain every original ordered endpoint tuple $z=((i_b,j_b))_b$, with edge $(i,j)$ meaning $j\to i$, and every realizable mask $\epsilon$ from (90.8). Unrealizable masks are zero. With the actual legal-path multiplicities $N_z(n)$, put $n=2m+\epsilon$, $d_\epsilon=(T-|\epsilon|)/2$, $\alpha_\epsilon=(a/3)^{|\epsilon|}$ and
+
+$$
+\begin{aligned}
+ f_{\delta,\sigma,z,\epsilon}(\theta)[n]&=3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}(\theta)^{m_e}\\
+ &=\sum_{k=-d_\epsilon}^{d_\epsilon}a_{\delta,\sigma,z,\epsilon,k}e^{\mathrm i k\theta},\qquad \delta\in\{0,h\}.
+\end{aligned}
+$$
+
+Here $q(\theta)$ abbreviates $q(e^{\mathrm i\theta})$, and $\theta$ is twice the period-$\pi$ angle of §90. In the exact chart of §92,
+
+$$
+\begin{aligned}q_{\delta,\sigma,ij}(\zeta)&=C_{ij}+\sigma(1-\delta)\mathsf B_{ij}+(1+\delta)(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}),\\
+ C&=P+r(I-P),\quad P=\mathbf1\mathbf1^{\mathsf T}/3,\\
+ \mathsf B&=r(uv^{\mathsf T}-vu^{\mathsf T})/2,\quad \mathsf A_{ij}=r\omega^{i+j}/6.\end{aligned}
+$$
+
+where $\omega=e^{2\pi\mathrm i/3}$ and $u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j$. Both physical orientations $\sigma=\pm1$ have weight $w_{\delta,\sigma}=1/2$ when $\delta<1$; at $\delta=1$ merge their duplicate labels and give the single circle weight one. They occupy the same physical sector.
+
+Let $I_{\delta,\epsilon}$ be $|k|\le n_\delta=\lceil h(1+\delta)T/18000\rceil$ intersected with the §92 surviving indices: delete the distinct members of $\{d_\epsilon,d_\epsilon-1,-d_\epsilon,-d_\epsilon+1\}\cap[-d_\epsilon,d_\epsilon]$. Thus degrees zero and one leave nothing; degrees at least two retain $[-d_\epsilon+2,d_\epsilon-2]$ before the central cutoff. For $\nu=(z,\epsilon)$ let $W_{\delta,\nu}$ have columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}\,a_{\delta,\sigma,z,\epsilon,k}$ over these indices, and put
+
+$$
+\begin{gathered}Q_{\delta,\nu}=W_{\delta,\nu}W_{\delta,\nu}^*,\quad G_\nu=[W_{0,\nu}\ W_{h,\nu}]^*[W_{0,\nu}\ W_{h,\nu}]
+ =\begin{pmatrix}G_{0,\nu}&D_\nu\\D_\nu^*&G_{h,\nu}\end{pmatrix},\\
+ \bar d_T=64(c_0+c_h)9^B(T+1),\qquad\sum_\nu\dim G_\nu\le\bar d_T.\end{gathered}
+$$
+
+where $c_0=2$ and $c_h=2$ for $h<1$, $c_1=1$. These are exactly the §93 operators $Q_\delta=\bigoplus_\nu Q_{\delta,\nu}$. The label-space class split is not a physical orthogonality assumption: every same-class and cross-class orientation interaction is present in $G_\nu$. Dependent and zero columns are allowed.
+

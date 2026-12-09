@@ -1,0 +1,13 @@
+**Proposition 94.6 (A lower-certificate route to the original floor).** If on an infinite subsequence $\Xi_T(M_T)\ge e^{-a_0T-o(T)}$ for a fixed $a_0<E$, then the original Haar floor target fails at some fixed $s\in[E-a_0,a_0]\subset(0,E)$ on a subsequence; necessarily $a_0\ge E/2$.
+
+*Proof.* The actual link to Proposition 86.3 is, by (94.4), coefficient monotonicity and the preceding parity comparison,
+
+$$
+\begin{aligned}K_{H,p_*}&\ge K_{H,64p_*}\ge K_{H,p_*}^{\Pi}-\varepsilon_{\rm par}\ge K_{p_*}(S_0,S_h)-\varepsilon_{\rm par}\\
+ &\ge\Xi_T(M_T)/64-p_*\bar d_T/4-\varepsilon_{\rm par}.\end{aligned}
+$$
+
+Both subtraction terms are negligible relative to the assumed slower rate. On the original synthesis spaces, $X=\mathcal L_{64p_*}^{-1}D$ realizes $K_{H,64p_*}$ in Proposition 86.3, and its $p_*$-variational value is $K_{H,64p_*}+63p_*\|X\|_{\rm HS}^2$. Thus the certificate concerns that original physical inverse, not a bare coefficient overlap. Equivalently, put $J_T(s)=e^{sT}F_H(e^{-sT})$. The ridge identity gives $K_{H,p_*}=T\int_0^EJ_T(s)ds+O(e^{-ET+o(T)})$, so some maximizing $s_T$ carries the lower rate. The function $T^{-1}\log J_T$ is $1$-Lipschitz by the termwise logarithmic derivatives in §86. Passing to a subsequential limit fixes $s$. The bounds $J_T(s)\le\min\{e^{-(E-s)T+o(T)},e^{-sT+o(T)}\}$ force $E-a_0\le s\le a_0$, and give $F_H(e^{-sT})\ge e^{-(a_0+s)T-o(T)}$, contradicting the desired rate $E+s$. $\square$
+
+No such slower lower estimate, or rate-$E$ upper estimate for $\Xi_T(M_T)$, is established here. The unresolved task is joint covariance control for the actual central polynomials in (94.1). Small bare overlaps, bounded scalar moment condition numbers and the phase-extended obstruction of Theorem 91.2 do not supply that control or a counterexample for this original positive-real experiment.
+

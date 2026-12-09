@@ -1,0 +1,24 @@
+**Theorem 94.4 (Two-sided dyadic certificate at the original physical ridge).** For any integer $M\ge1$, put $t_j=2^{-j}$ and
+
+$$
+\Xi_T(M)=\sum_{\nu}\sum_{j=1}^M t_j^3\|H_\nu(t_j)\|_{\rm F}^2.
+$$
+
+These auxiliary resolvent scales are common to all sectors and differ from the physical ridge $p$. For every legal finite supply and every common $p\ge0$,
+
+$$
+\frac{\Xi_T(M)}{64}-\frac{p\bar d_T}{4}\le K_p(Q_0,Q_h)
+ \le8\Xi_T(M)+2\bar d_T2^{-M}+2R^{2B}e^{-ET}.\tag{94.4}
+$$
+
+*Proof.* For $t\le u\le2t$, each nonzero commutator spectral summand has ratio $(u/t)^2[(a+t)(b+t)/((a+u)(b+u))]^2\in[1/4,4]$. Consequently $\Xi_T(M)/4\le\sum_\nu\int_{2^{-M}}^1t^2\|H_\nu(t)\|_{\rm F}^2dt\le4\Xi_T(M)$. The full resolvent has squared Frobenius norm at most $\dim(G_\nu)/t^2$, giving the low integral bound $\bar d_T2^{-M}$. Block multiplication gives
+
+$$
+\begin{gathered}H_\nu(t)=-(G_{0,\nu}+tI)^{-1}D_\nu[(G_\nu+tI)^{-1}]_{11},\quad\|H_\nu(t)\|_{\rm F}\le\|D_\nu\|_{\rm F}/t^2,\\
+ \sum_\nu\int_1^\infty t^2\|H_\nu(t)\|_{\rm F}^2dt\le\sum_\nu\|D_\nu\|_{\rm F}^2\le R^{2B}e^{-ET}.\end{gathered}
+$$
+
+The last inequality is used only as a trace bound: $Q_i\preceq S_i\preceq A_i^\Pi$ by the full-degree Haar sandwich, so $\sum\|D_\nu\|_{\rm F}^2=\operatorname{Tr}(Q_0Q_h)\le\operatorname{Tr}(A_0^\Pi A_h^\Pi)$. For original positive-real frame vectors, the parity overlaps are nonnegative and sum to the original overlap; hence their squared sum is at most its square. Integrating with both original Haar orientation masses and summing endpoints bounds this trace by $\operatorname{Tr}(A_HC_H)\le R^{2B}e^{-ET}$ from Lemma 86.1. The lower-right resolvent above retains the full joint feedback.
+
+Equation (94.2) now gives $K_p\le K\le e_{\rm cen}\le2\mathcal I\le8\Xi_T+2\bar d_T2^{-M}+2R^{2B}e^{-ET}$ and $\Xi_T\le4\mathcal I\le8e_{\rm cen}\le64K$. Finally $0\le K-K_p\le p\operatorname{Tr}(P_{Q_0}P_{Q_h})/4\le p\bar d_T/4$: termwise use $\lambda\mu\le(\lambda+\mu)^2/4$. This proves (94.4) without any full-rank assumption. $\square$
+
