@@ -1,0 +1,16 @@
+**Lemma 86.1 (A dimension-controlled ridge tail).** The actual states are supported in a common physical subspace of dimension at most $D_T=9^B\binom{T+8}{8}$. For arbitrary priors and $p,q>0$,
+$$
+0\le K-K_p\le \tfrac p4\operatorname{Tr}(P_A P_C)\le D_Tp/4,\qquad
+K_p=\int_p^\infty F(q)\frac{dq}{q^2},
+$$
+where $P_A,P_C$ are the range projections. Also
+$$
+ F(q)\le \min\{qK/4,\operatorname{Tr}(AC),D_Tq^2/4\},
+ \qquad \operatorname{Tr}(AC)\le (b/a)^{2B}e^{-ET},
+ \quad a=24/25,\quad b=79/75 .
+$$
+
+*Proof.* In each original endpoint tuple, the amplitudes on legal words with the same aggregate nine directed-transition counts are constant. The normalized group sums form an orthonormal physical coordinate basis. The number of nonnegative count vectors of total $T$ is $\binom{T+8}{8}$ and there are $9^B$ endpoint tuples. For the ridge tail each summand is $p w_{ij}/[x_{ij}(x_{ij}+p)]\le (p/4)|\langle a_i,c_j\rangle|^2$ by $\lambda_i\mu_j\le x_{ij}^2/4$. Summing gives the trace of the two range projections. The integral follows termwise. The three bounds on $F$ use $(x+q)^2\ge4xq$, $q\le x+q$, and $\lambda_i\mu_j\le x_{ij}^2/4$, respectively.
+
+For the final bound let $\rho$ and $v>0$ be the Perron eigenvalue and vector of the actual cross transfer $G(M,N)$. Comparing its rows gives $\max v_i/\min v_i\le b/a$. Since $e_j\le v/v_j$, its length-$\ell$ entry is at most $(b/a)\rho^\ell$. Square the actual overlap in (85.7) and sum over endpoint tuples. The factor $3^{-2B}$ cancels their number, and $\rho^{2T}\le e^{-ET}$. Integration over the original independent priors proves the bound. $\square$
+

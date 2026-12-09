@@ -1,0 +1,18 @@
+**Proposition 86.3 (A physical variational certificate).** For each original endpoint tuple let $U_z,V_z$ be synthesis by the actual physical path vectors in (85.1), integrated against the two original priors. Put $J_0=U^*U$, $J_1=V^*V$, $D=U^*V$ on the sector direct sums and let $\mathcal L_p X=J_0X+XJ_1+pX$ on the sector-preserving Hilbert--Schmidt maps. Then
+$$
+ K_p=\langle D,\mathcal L_p^{-1}D\rangle,\qquad
+ F(p)=p^2\|\mathcal L_p^{-1}D\|_{\rm HS}^2 .
+$$
+For every trial $X$, setting $R=D-\mathcal L_pX$, one has
+$$
+2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle
+ \ \le K_p\ \le
+ 2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle+\|R\|_{\rm HS}^2/p .
+$$
+
+*Proof.* The positive singular bases of the finite-rank synthesis operators give $D_{ij}=\sqrt{\lambda_i\mu_j}\langle a_i,c_j\rangle$ and $\mathcal L_p$ acts at that coordinate by $x_{ij}+p$. For clarity the full synthesis operators are direct sums over $z$. Their summands take $L^2$ of the original prior into the physical sector $z$. Thus $U_z^*V_{z'}=0$ for $z\ne z'$ by the orthogonality of different endpoint sectors. The within-class Gram operators are block diagonal for the same reason. This makes the sector-preserving Hilbert--Schmidt space invariant for $\mathcal L_p$ and places $D$ in it. All zero label modes of $D$ vanish. The estimates follow by completing the square and using $\mathcal L_p\ge pI$. $\square$
+
+At $p=e^{-ET}$ a Haar trial with $\langle X,\mathcal L_pX\rangle\le e^{-ET+o(T)}$ and squared residual at most $e^{-2ET+o(T)}$ proves the full band. This follows from $K_p\le2\langle X,\mathcal L_pX\rangle+2\|R\|_{\rm HS}^2/p$. Conversely, a trial with variational lower value at least $e^{-a_0 T-o(T)}$ for some $a_0<E$ on an infinite subsequence would yield a fixed failing $s\in[E-a_0,a_0]$. Indeed the integral of $J_T$ on $[0,E]$ must carry that rate, as the outside tails are bounded by Lemma 86.1. Choose maximizing $s_T$, pass to a subsequential limit, and use the Lipschitz bound from Theorem 86.2 to hold the exponent at the limiting $s$. The interval follows from $J_T(s)\le \min(e^{sT}\operatorname{Tr}(A_HC_H),D_Te^{-sT}/4)$.
+
+This reduction and its physical certificates originate in the independent Codex CLI study *Single-ridge criteria for the actual segmented MPS weighted spectrum*, 9 December 2026. It uses the actual Haar Loewner and risk suppliers in base §14 and the allowed supplies and physical floor of §§83–85. The all-contrast estimate at the single ridge remains open.
+

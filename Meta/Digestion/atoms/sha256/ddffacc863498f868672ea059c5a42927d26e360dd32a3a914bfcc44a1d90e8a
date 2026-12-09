@@ -1,0 +1,10 @@
+## 86. An equivalent single Haar energy for the full weighted band
+
+Use the genuine stationary edge supply in (85.1) and its original endpoint and prior masses. Let $A,C$ be the two actual mixtures. Use their positive eigenpairs and write $x_{ij}=\lambda_i+\mu_j$ and $w_{ij}=\lambda_i\mu_j|\langle a_i,c_j\rangle|^2$, with sums over all original sectors. Put
+$$
+K=\sum_{ij}\frac{w_{ij}}{x_{ij}},\qquad
+K_p=\sum_{ij}\frac{w_{ij}}{x_{ij}+p},\qquad
+F(q)=\sum_{ij}\frac{w_{ij}q^2}{(x_{ij}+q)^2}.
+$$
+The ridge $p$ and the floor $q$ are common to all sectors. For a frame $M$ and endpoint tuple $z=((i_b,j_b))_b$, the vector $v_{M,z}$ has one coordinate for each legal path tuple with those endpoints. Its amplitude is $3^{-B/2}$ times the product of the edge square roots. The supplied state is the direct sum of the outer products of these vectors, since original endpoint tuples are orthogonal physical sectors. For a fixed frame the squared amplitude sum is one, by column stochasticity within each truly stationary block and the initial factor $3^{-B}$ in the squared amplitudes. In particular the same trace holds after averaging over either original probability prior. Write $H$ for the pair of full physical Haar priors and $E=E_{\rm pair}(h)>0$, the fixed-contrast least-favorable pair exponent.
+
