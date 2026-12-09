@@ -1,0 +1,30 @@
+**Theorem 1029.1 (Exact constants at a fixed spectrum).** For the distinct eigenvalues $c_i$ of $c$ form the matrices
+$$
+K_{ij}=\frac{r_{ij}}{\sinh r_{ij}},\qquad
+S_{ij}=\frac{1}{1+e^{-r_{ij}}},\qquad
+r_{ij}=\tfrac12\log(c_i/c_j).
+$$
+Use the continuous value one for $K_{ii}$. The exact least constant in $2(I-\operatorname{Re}T)\le\kappa(c)Y$, for all $0<C\le c$ at fixed $c$, is
+$$
+\kappa(c)=\mathbf1^*K^{-1}\mathbf1 .
+$$
+The exact least constant in
+$$
+|v^*(I-T)w|\le\alpha(c)\sqrt{v^*Yv}\sqrt{w^*Yw}
+\tag{1029.1}
+$$
+for all such $C$ and all $v,w$ is $\alpha(c)=\|K^{-1/2}SK^{-1/2}\|$. In particular one eigenvalue gives $\alpha=1/2$. With two distinct eigenvalues, $\alpha(c)\le(1+\sqrt2)/2$, and this is the sharp uniform bound across two-point spectra.
+
+*Proof.* Let $M=\sqrt c$, $D=M-\sqrt C$, and $B=c^{-1/2}(MD+DM)c^{-1/2}$. The identity $MD+DM=c-C+D^2$ implies $B\ge0$. The derivative identity $2\,\mathrm D\log_M[D]=\mathrm D\log_c[MD+DM]$ follows by differentiating $\log((M+tD)^2)=2\log(M+tD)$ at zero. The second resolvent identity yields the positive remainder
+$$
+Y=\mathrm D\log_c[MD+DM]
+ +2\int_0^\infty(M+tI)^{-1}D(\sqrt C+tI)^{-1}D(M+tI)^{-1}\,dt.
+$$
+In a full eigenbasis the first term is $K\circ B$ and $I-T=S\circ B$, using each symbol at the appropriate spectral groups. In particular $B=2(I-\operatorname{Re}T)$. Since $\kappa(c)K\ge\mathbf1\mathbf1^*$, Schur multiplication gives the first bound.
+
+For the second bound, expand $B=\sum_\ell u_\ell u_\ell^*$. On a term of this sum apply the norm inequality for $K^{-1/2}SK^{-1/2}$ to the two vectors obtained by multiplying entries of $v,w$ by $\overline{u_\ell}$. When eigenvalues repeat, sum the entries of each of these vectors within each equal-eigenvalue group before applying the inequality. Summing over $\ell$ and applying Cauchy–Schwarz gives $|v^*(S\circ B)w|\le\alpha(c)\sqrt{v^*(K\circ B)v}\sqrt{w^*(K\circ B)w}$. The matrix $K$ on distinct eigenvalues is positive definite because the functions $\sqrt{c_i}/(c_i+t)$ are linearly independent and have this Gram matrix in $L^2(dt)$.
+
+For optimality choose one eigenvector per distinct eigenvalue and put $u_i=\sqrt{c_i}$ in these coordinates, zero in the other multiplicities. For $C=c-\varepsilon uu^*>0$ the first-order matrices on the chosen span are $Y=\varepsilon K+O(\varepsilon^2)$, $B=\varepsilon\mathbf1\mathbf1^*+O(\varepsilon^2)$ and $I-T=\varepsilon S+O(\varepsilon^2)$. Optimize the resulting quadratic or bilinear ratio, respectively. The small-loss squared full trace coefficient $4\kappa(c)$ is also reached in the physical bridge by using this rank-one perturbation in the signed two-flag model of §1026 and a real unit vector proportional to $K^{-1}\mathbf1$ on that span.
+
+For two eigenvalues put $r=|r_{12}|>0$, $\gamma=r/\sinh r$ and $h=\tanh(r/2)/(2\sqrt{1-\gamma^2})$. In the sum and difference basis of $K$, the relative matrix has diagonal $(a,0)$ for $a=(1+\gamma)^{-1}$ and real off-diagonals $h,-h$ up to signs. Its norm is $(a+\sqrt{a^2+4h^2})/2$. Since $r\le2\sinh(r/2)$ we have $\gamma\le1/\cosh(r/2)$ and $h\le1/2$. Also $a\le1$. These bounds give the constant and become equalities in the limit $r\to\infty$. $\square$
+

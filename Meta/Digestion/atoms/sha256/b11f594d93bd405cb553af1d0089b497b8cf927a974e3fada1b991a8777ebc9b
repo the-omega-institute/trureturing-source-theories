@@ -1,0 +1,8 @@
+**Corollary 1029.4 (Finite parameters with aggregate errors).** In the physical setting above let $d_{\mathbf s}$ be the true finite relative entropy removed by grouping. Let $\delta_j$ be the sum of operator norm errors in the two local log expansions of §1025, maximized over their cells on each side. Let $\tau_j=\|V_j^*L_{j,s_j}-V_j^*L_j\|$, where $L_{j,s_j}$ is the ordinary decoder isometry for the physical parameter and all isometries use the same flag and Kraus ancillas. Then (1029.2) holds for the exact finite ordinary decoder and the diagonal decoder with $u$ replaced by
+$$
+\max_j\alpha_j\left(d_{\mathbf s}+\sum_j\delta_j\right)+\sum_j\tau_j .
+$$
+
+*Proof.* The tensor log calculation gives $|d_{\mathbf s}-x-\sum y_j|\le\sum\delta_j$. Replacing each overlap by its finite-parameter counterpart costs at most $\sum\tau_j$ by telescoping contractions. Use the same purification argument. The local errors vanish for each fixed faithful profile. In a varying sequence with total positive removed loss, a loss-relative conclusion from this estimate uses $\sum_j(\delta_j+\tau_j)=o(d_{\mathbf s})$. $\square$
+
+
