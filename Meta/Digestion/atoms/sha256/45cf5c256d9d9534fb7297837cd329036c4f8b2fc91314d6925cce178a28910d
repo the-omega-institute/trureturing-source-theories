@@ -1,0 +1,18 @@
+**Proposition 1014.2 (Uniform one-bit control as the overlaps approach one).** For overlaps in $[1-\kappa h,1-h]$ with fixed $\kappa\ge1$ and $h\downarrow0$, the scheme of Theorem 1013.1 has relative regret $O_\kappa(\sqrt h)$ uniformly over all copy numbers and interior priors. If $Nh$ is bounded below by a positive constant, this improves to $O_\kappa(h(1+|\log h|))$ with a constant also depending on that lower bound. The order $\sqrt h$ is sharp over copy numbers and priors on every family in Theorem 1014.1 with two different coefficients.
+
+*Proof.* Keep the notation $q,z,D_X,A,B,D_*$ of Theorem 1013.1. The sharper one-step estimate is
+$$
+q'-qm=\operatorname{Var}(D_X)+(B+D_*)(B-D_*)
+\le 3\operatorname{Var}(D_X)
+\le\frac{3q^2 v}{4(1-qU)}.
+\tag{1014.4}
+$$
+Indeed $B+D_*\le2B$ and $B-D_*=|z|(AB-1)/(1+|z|A)$. Substitute the identity for $AB-1$ and use $|z|/D_X\le1$. The variance bound follows from the derivative of $\sqrt{1-qX}$. With $U=1-h$ and $q_n\le q_0 U^n$, this gives
+$$
+\log\frac{q_N}{q_0m^N}
+\le\frac{3v}{4m}\sum_{n=0}^{N-1}\frac{q_0 U^n}{1-q_0 U^{n+1}} .
+$$
+If $Nh\ge t_0>0$, the sum extended to infinity is $O((1+|\log h|)/h)$. For $n+1\le1/h$, use $1-U^{n+1}\ge c(n+1)h$ and the harmonic sum. For the remaining terms the denominator is bounded below by an absolute constant and the geometric sum is $O(1/h)$. The log-risk elasticity $qg'(q)/g(q)=(1+\sqrt{1-q})/(2\sqrt{1-q})$ is bounded on $q\le U^N\le e^{-t_0}$. Since $v=O_\kappa(h^2)$ and $m\to1$, this proves the improved bound.
+
+If $Nh\le1$, the partial sum is $O((1+\log N)/h)$ and the elasticity at $q\le U^N$ is $O(1/\sqrt{Nh})$. The log-risk gap is at most $C_\kappa\sqrt h(1+\log N)/\sqrt N=O_\kappa(\sqrt h)$. Taking $t_0=1$ for the complementary range proves the copy-uniform order. Theorem 1014.1 gives the matching lower order at $N=2$ and equal prior, since the unrestricted risk there tends to $1/2$. Rescaling the small parameter by $\min_i c_i$ places any law in that theorem into the stated interval. $\square$
+
