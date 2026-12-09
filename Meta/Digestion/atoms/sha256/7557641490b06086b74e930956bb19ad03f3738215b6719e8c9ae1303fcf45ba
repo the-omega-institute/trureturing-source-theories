@@ -1,0 +1,20 @@
+**Corollary 1073.3 (Strict critical-copy experiment separation).**
+There are faithful entangled pairs in Proposition 1073.2 with noncommuting actual retained marginals and scalar environmental commutants. The loss and residual agree exactly on the two sides of compression. The compressed source-return experiment simulates the original at every copy number. Along $N\Delta\to\lambda\in(0,\infty)$, the original and compressed equal-prior risks converge respectively to
+$$
+ \Phi\!\left(-\sqrt{\lambda(1-m^2)/2}\right),\qquad
+ \Phi\!\left(-\sqrt{\lambda/2}\right)
+$$
+for a fixed $0<|m|<1$, where $\Phi$ is the standard normal distribution function. State simulation in the other direction has strictly positive limiting lower error.
+
+**Proof.**
+Take $q=1/2$, $r=t^4$ and $U=Z$ on an environmental qubit. Give $\tau$ diagonal weights $w_\pm$ and real off-diagonal $(1-\varepsilon)\sqrt{w_+w_-}$ with $\varepsilon=t^{24}$. The two environmental blocks $\tau,U\tau U$ have opposite nonzero transverse components and the same nonzero diagonal imbalance, hence scalar common commutant. The two retained Bloch vectors have a nonzero common $Y$ component and differ in $X$. For a retained off-diagonal of modulus $a>0$, direct partial transposition gives determinant
+$$
+ \frac{w_+^2w_-^2}{16}(2a\varepsilon-4a-\varepsilon)(2a\varepsilon-4a+\varepsilon)
+               (2a\varepsilon-\varepsilon+2)(2a\varepsilon+\varepsilon-2).
+$$
+The four factors have signs $-,-,+,-$ for both $a=t^4/2$ and $a=\sqrt{t^8+t^2}/2$ when $0<t<1/4$. The two actual states are faithful and NPT.
+
+The integral gives $\Delta/t^2\to(1-m^2)/2$. Replace $\tau$ by the pure state with the same two weights for the testing calculation. The source and return change by $O(\sqrt\varepsilon)$ per copy, using the two-dimensional square-root formula and the bounded $L$, so the total changes vanish. The compressed pair is independent of the off-diagonal of $\tau$. In the pure-factor model undo $W$ in the original pair, and undo $V_s$ on the compressed flag. The original retained pair has states $A$ and $\sum_s w_s T_s$, while the compressed conditional pair has $A,T_s$. Replace $B$ by $I/2$ and $k$ by $m$, with total tensor error $O(Nt^4)=o(1)$. The two pairs now commute. In the original record the $X$ means are $t,m^2t$. In the compressed record the flag has the two weights $w_s$ and the conditional means are $t,sm t$. The likelihood increment has variance $I t^2+O(t^3)$ and means $\pm I t^2/2+O(t^3)$ under the two hypotheses, with $I=(1-m^2)^2$ or $I=1-m^2$, respectively. This follows by the Taylor expansion of the two Bernoulli log ratios, conditional on the flag where applicable. Bounded triangular increments give the Gaussian likelihood limits and the displayed equal-prior risks. The decoder of Theorem 1073.1 simulates the ordered experiment exactly. In the other direction, pulling back the compressed optimal test shows that every maximum half-trace simulation error is at least the difference of the two optimal risks. This difference has a strictly positive limit. $\square$
+
+The family supplies a finite-width physical compression and tests of its recomputed return. General strict-excess compression remains open.
+

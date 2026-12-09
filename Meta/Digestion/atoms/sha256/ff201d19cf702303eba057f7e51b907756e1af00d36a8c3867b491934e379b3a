@@ -1,0 +1,22 @@
+**Proposition 1073.2 (Sharp finite recomputation drift with equal residuals).**
+Write $h=1-q$ for $0<q<1$. Use the subfamily
+$$
+ B=\begin{pmatrix}q&\mathrm{i}r\sqrt{qh}\\-\mathrm{i}r\sqrt{qh}&h\end{pmatrix},
+ \qquad A=B+t\sqrt{qh}\,X,\qquad r^2+t^2<1.
+$$
+Let $\beta=\|\Pi_+\sqrt\tau\Pi_-\|_2^2$ and $k=m\sqrt{(1-r^2)/(1-m^2r^2)}$. With unhalved trace norms, the original and recomputed compressed residuals both equal $2|t|\sqrt{qh}(1-mk)$. The forward recomputation drift is $d_F=8\beta|tk|\sqrt{qh}$. For positive loss,
+$$
+ d_F^2/\Delta\le 1/\ell(|1-2q|)\le\tfrac12,\qquad
+ \ell(x)=\log((1+x)/(1-x))/x,\quad \ell(0)=2 .
+$$
+The constant $1/2$ is sharp. The source and reference environmental marginals are exactly the common density $q\tau+hU\tau U$.
+
+**Proof.**
+The traceless parts of $B$ and $Q$ anticommute with $X$, so $\sqrt B X\sqrt B=\sqrt{\det B}X$ and $Q^{-1/2}XQ^{-1/2}=X/\sqrt{\det Q}$. It follows that $T_s=B+stk\sqrt{qh}\,X$. The output residuals after undoing $V_s$ are $w_st\sqrt{qh}(1-sk)X$. The input residual is the unitary conjugate of $t\sqrt{qh}\,X\otimes\sqrt\tau(I-kU)\sqrt\tau$. Positivity of the environmental factor and $|k|<1$ give equal trace norms. Forward measurement of the decoded return changes each undone diagonal block from $w_s T_s$ to $(w_s-\beta)T_s+\beta T_{-s}$, giving the exact drift. Positivity of $\operatorname{Tr}[\sqrt\tau(\Pi_+-w_+I)\sqrt\tau(\Pi_+-w_+I)]$ gives $\beta\le(1-m^2)/4$.
+
+The expectation of the perturbation against $\log B$ vanishes by the same anticommutation, as does its retained counterpart against $\log Q$. With $R_q(v)=\sqrt{(1-2q)^2+4qhv}$, differentiating the qubit entropy with respect to $v$ gives the exact loss
+$$
+ \Delta=qh\int_{r^2}^{r^2+t^2}\bigl(\ell(R_q(v))-m^2\ell(R_q(m^2v))\bigr)\,dv .
+$$
+By the positive series $\ell(x)=2\sum_{n\ge0}x^{2n}/(2n+1)$, the integrand is at least $(1-m^2)\ell(|1-2q|)$. Now $|k|\le |m|$ and $4m^2(1-m^2)\le1$ give the bound. At $q=1/2$, $m^2=1/2$, and $\tau$ pure with the stated weights, $\beta=(1-m^2)/4$. Sending $r,t\to0$ gives $\Delta/t^2\to(1-m^2)/2$ and $k\to m$, yielding equality in the limit. Faithful approaching values of $\tau$ preserve the same limit by continuity. The marginal identity follows from the equal diagonal populations of $A,B$. $\square$
+
