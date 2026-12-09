@@ -1,0 +1,4 @@
+## 1037. Two-sided bounds for the optimal pure-qubit area
+
+Let $\mathcal A_*$ be the infimum, over faithful qubit density references, of the normalized pure-state area where the original ordinary Petz inequality of Theorem 1034.1 holds. Use root fidelity and natural logarithms throughout. [Bhattacharya, arXiv:2309.02074v4, §3](https://arxiv.org/abs/2309.02074v4)
+
