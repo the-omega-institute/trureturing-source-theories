@@ -1,0 +1,10 @@
+## 1064. Loss compensation when merging nearly coincident Petz Kraus factors
+
+Use the ordinary Petz score $S=e^2/\Delta$ for a retained qubit,
+where $e=\|\rho-Y\|_1$, $Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P)$
+and $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. The retained marginals are
+$P=\operatorname{Tr}_E\rho$ and $Q=\operatorname{Tr}_E\sigma$.
+This section uses the actual recomputed return $Y_{\mathcal C}$ after
+an environmental channel $\mathcal C$, and writes $\Delta_{\mathcal C}$
+and $S_{\mathcal C}$ for its loss and score.
+
