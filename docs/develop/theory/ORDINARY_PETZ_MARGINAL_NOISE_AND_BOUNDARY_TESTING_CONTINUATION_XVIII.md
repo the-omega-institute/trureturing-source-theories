@@ -2608,3 +2608,183 @@ $1/2+o(1)$ and the third gives trace score $o(1)$.
 $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1062. Retained drift and sharp comparison with the actual ordinary return
+
+**Correction to Corollary 1058.3.** Its finite formula applies to
+labels whose retained states coincide exactly. For the ordinary
+Petz return of the equal-weight family (1057.25), the retained
+state generally differs from $P$. The finite drift is given below.
+The sharp critical-window value in Corollary 1058.3 still holds for
+the actual binary experiment. The comparison below uses its
+two distinct finite retained states.
+
+**Proposition 1062.1 (Exact retained drift and binary critical radius).**
+Let $0<h<1$ be fixed, $0<p<1/2$, $q=1-p$, $Q=\operatorname{diag}(q,p)$
+and $P=Q+h\sqrt{pq}C$, with $C$ the off-diagonal Pauli matrix.
+Use the attaining equal-weight direction of (1057.14)–(1057.25)
+in the diagonal flag basis. Explicitly set
+
+$$
+ \begin{gathered}
+ W=wC,\quad w=-1/(A_hh\sqrt q),\quad
+ J=\operatorname{diag}(1,-2\sqrt p/A_h),\quad X=J+W,\\
+ \sigma_t=(Q\otimes I_2+t W\otimes Z)/2,\qquad
+ \rho_t=(P\otimes I_2+t X\otimes Z)/2,\qquad Z=\operatorname{diag}(1,-1).
+ \end{gathered}
+$$
+
+For every sufficiently small nonzero $t$ the actual return $Y_t$
+has retained state
+
+$$
+ M_t=\operatorname{Tr}_E Y_t=P-\eta_t C,\qquad
+ \eta_t=\frac{h(1-2\sqrt{pq})t^2 w^2}
+ {(\sqrt{pq}+\sqrt{pq-t^2w^2})(1+2\sqrt{pq-t^2w^2})}>0 .
+ \tag{1062.1}
+$$
+
+There are faithful sequences $p\to0$, $t\to0$ and
+$N\Delta_t\to\lambda>0$ on which the optimal binary reverse
+root-infidelity from $\{P^{\otimes N},M_t^{\otimes N}\}$ to
+$\{\rho_t^{\otimes N},Y_t^{\otimes N}\}$ tends to
+
+$$
+ 1-\sqrt{(1+e^{-C_h\lambda/2})/2}.
+$$
+
+This is the largest possible limiting binary error in the
+fixed-interior chart of Corollary 1058.2.
+
+*Proof.* Both physical block states are faithful for small $t$
+at each $p$, and their exact retained marginals are $P,Q$.
+For signs $s=\pm1$ the return blocks are $Y_s/2$, where
+$Y_s=\sqrt{Q+stW}(I+hC)\sqrt{Q+stW}$. The positive two by two
+square-root formula is $\sqrt B=(B+\sqrt{\det B}I)/
+\sqrt{\operatorname{Tr}B+2\sqrt{\det B}}$. With
+$d=\sqrt{pq-t^2w^2}$ it gives that the contribution from $C$
+after averaging the signs is
+$[(d+2pq)/(1+2d)]C$. The other part averages to $Q$.
+Subtracting from $P$ and rationalizing $\sqrt{pq}-d$ proves
+(1062.1).
+
+Use the sharp family in §1057 and let
+$f_t=\mathrm F(\rho_t,Y_t)$. At each fixed $p$, the loss is
+$\Delta_t=t^2H_p/2+o_p(t^2)$ with $H_p>0$ for small $p$,
+and the fidelity coefficient tends to $C_h$ as $t\to0$ and
+then $p\to0$. Thus one can choose a diagonal sequence with
+$f_t^N\to c=e^{-C_h\lambda/2}$, $N=\lceil\lambda/\Delta_t\rceil$.
+Also $1-\mathrm F(P,M_t)=O_p(t^4)$ by (1062.1) and the
+faithful Bures expansion at each fixed $P$. The trace distance
+$\tau_N=\tfrac12\|P^{\otimes N}-M_t^{\otimes N}\|_1$
+is at most $\sqrt{1-\mathrm F(P,M_t)^{2N}}=O_p(t)$.
+The diagonal choice can enforce $\tau_N\to0$ and the chart
+radii tending to zero simultaneously.
+
+For a finite experiment with retained outputs within trace
+distance $\tau$ of a selected output, any reverse channel has
+all its decoded states within $\tau$ of one common preparation.
+The change of fidelity when replacing by that preparation
+is bounded by $\sqrt{2\tau}$, since
+$|\mathrm F(A,B)-\mathrm F(A,B')|\le
+\|\sqrt B-\sqrt {B'}\|_2\le\sqrt{\|B-B'\|_1}$ by the
+trace norm inequality, Schatten Hölder and Powers–Størmer.
+Thus its optimum differs from the optimal constant-preparation
+error by at most $\sqrt{2\tau}$. The binary constant-preparation
+value follows from the purification midpoint in Corollary 1058.3,
+independent of the retained outputs. This gives the claimed
+attainment for the actual experiment. A constant decoder is
+admissible in the full class, and the upper bound in Corollary
+1058.2 supplies the sharp largest limiting error.
+$\square$
+
+**Theorem 1062.2 (Exact common fidelity for three tensor-product labels).**
+For any four densities $A,B,C,D$, let
+$S_0=A\otimes B$, $S_1=C\otimes B$ and $S_2=A\otimes D$.
+Put $a=\mathrm F(A,C)$, $b=\mathrm F(B,D)$. The optimal constant
+preparation has worst-label root fidelity
+
+$$
+ \max_Z\min_i\mathrm F(S_i,Z)
+     =\sqrt{\frac{(1+a)(1+b)}{3+a+b-ab}}.
+ \tag{1062.2}
+$$
+
+For $a,b<1$ this is strictly smaller than the best worst-label
+fidelity for the hardest two-label restriction.
+
+*Proof.* For general labels let $G_{ij}=\mathrm F(S_i,S_j)$.
+Fix any $Z$ and independently choose purifications of each $S_i$
+with positive overlaps $\mathrm F(S_i,Z)$ with a purification of
+$Z$. For probability weights $\pi$, the norm of their weighted
+sum is at most $\sqrt{\pi^{\mathsf T}G\pi}$ by the pairwise
+overlap bounds. Its overlap with the purification of $Z$
+dominates the minimum of the label fidelities. For the stated
+tensor products, choose pairwise optimal purifications of
+$(A,C)$ and $(B,D)$, and take their respective tensor products.
+They realize simultaneously the real Gram matrix
+
+$$
+ G=\begin{pmatrix}1&a&b\\a&1&ab\\b&ab&1\end{pmatrix}.
+$$
+
+The weights $\pi=(1-ab,1+b,1+a)/(3+a+b-ab)$ obey
+$G\pi=v\mathbf1$ where $v=(1+a)(1+b)/(3+a+b-ab)$.
+The normalized sum of these compatible purifications with
+weights $\pi$ has overlap $\sqrt v$ with each one. Its
+reduced state reaches the upper bound. For the hardest pair
+the squared optimal fidelity is $(1+ab)/2$. Its difference
+from $v$ is $(1-a)(1-b)(1-ab)/(2(3+a+b-ab))$.
+$\square$
+
+**Corollary 1062.3 (A strict three-label gap with the physical drift).**
+Use the family in Proposition 1062.1 and append an erased qubit
+with $B=I_2/2$. For $f=f_t>1/\sqrt2$ set
+$u=2f\sqrt{1-f^2}$ and $B_u=\operatorname{diag}(1+u,1-u)/2$.
+Take the one common reference $\Sigma_t=\sigma_t\otimes B$ and
+the physical labels
+
+$$
+ S_0=Y_t\otimes B,\qquad S_1=\rho_t\otimes B,\qquad
+ S_2=Y_t\otimes B_u.
+$$
+
+The actual retained labels are $M_t,P,M_t$. On the sharp
+critical sequence, the optimal common reverse root-infidelity
+tends to $1-\sqrt{(1+c)/(3-c)}$, where $c=e^{-C_h\lambda/2}$.
+The hardest pair has smaller limiting error
+$1-\sqrt{(1+c^2)/2}$.
+
+*Proof.* The ordinary return of $P$ for $\Sigma_t$ is $S_0$.
+The output states follow from partial trace. By the bias
+choice $\mathrm F(B,B_u)=f$. Regrouping the $N$ copies gives
+the tensor experiment of Theorem 1062.2 with $a=b=f^N$.
+Its constant-preparation value bounds the actual error from
+above, and the drift comparison in Proposition 1062.1 gives
+a lower bound differing by at most $\sqrt{2\tau_N}$.
+Every pair has the same comparison and the pairwise overlaps
+are $f^N,f^N,f^{2N}$. The limits and the strict inequality now
+follow from (1062.2).
+
+For an exact finite collapse, replace the return label in the
+displayed three sources by $\bar Y_t=Y_t+\eta_t C\otimes I_2/2$
+and choose the bias from $\mathrm F(\bar Y_t,\rho_t)$.
+This is a faithful physical density for sufficiently small $t$
+at each $p$, and its retained state is exactly $P$.
+The reference remains $\Sigma_t$, whose ordinary return of
+$P$ is $Y_t\otimes B$. The exact common error of the repaired
+experiment is (1062.2) with the corresponding product overlap.
+Since the repair has vanishing product trace distance to
+$Y_t$ along a suitable diagonal choice by the same quadratic
+fidelity expansion, it has the same critical-window value.
+$\square$
+
+A rational fixture with $p=1/101$, $h=1/2$, $t=10^{-12}$,
+$N=10^{24}$, $W=-(7/4)C$, and
+$J=\operatorname{diag}(1,-7/40)$ verifies a finite strict gap
+greater than $1/100$ for the actual retained experiment.
+The replay encloses the true two by two block overlaps and the
+retained drift with outward rational bounds.
+[Exact replay](../petz-three-label-1062/replay.py)
+
+## 追加锚（本行以下为增补区）

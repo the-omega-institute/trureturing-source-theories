@@ -1,0 +1,50 @@
+**Corollary 1062.3 (A strict three-label gap with the physical drift).**
+Use the family in Proposition 1062.1 and append an erased qubit
+with $B=I_2/2$. For $f=f_t>1/\sqrt2$ set
+$u=2f\sqrt{1-f^2}$ and $B_u=\operatorname{diag}(1+u,1-u)/2$.
+Take the one common reference $\Sigma_t=\sigma_t\otimes B$ and
+the physical labels
+
+$$
+ S_0=Y_t\otimes B,\qquad S_1=\rho_t\otimes B,\qquad
+ S_2=Y_t\otimes B_u.
+$$
+
+The actual retained labels are $M_t,P,M_t$. On the sharp
+critical sequence, the optimal common reverse root-infidelity
+tends to $1-\sqrt{(1+c)/(3-c)}$, where $c=e^{-C_h\lambda/2}$.
+The hardest pair has smaller limiting error
+$1-\sqrt{(1+c^2)/2}$.
+
+*Proof.* The ordinary return of $P$ for $\Sigma_t$ is $S_0$.
+The output states follow from partial trace. By the bias
+choice $\mathrm F(B,B_u)=f$. Regrouping the $N$ copies gives
+the tensor experiment of Theorem 1062.2 with $a=b=f^N$.
+Its constant-preparation value bounds the actual error from
+above, and the drift comparison in Proposition 1062.1 gives
+a lower bound differing by at most $\sqrt{2\tau_N}$.
+Every pair has the same comparison and the pairwise overlaps
+are $f^N,f^N,f^{2N}$. The limits and the strict inequality now
+follow from (1062.2).
+
+For an exact finite collapse, replace the return label in the
+displayed three sources by $\bar Y_t=Y_t+\eta_t C\otimes I_2/2$
+and choose the bias from $\mathrm F(\bar Y_t,\rho_t)$.
+This is a faithful physical density for sufficiently small $t$
+at each $p$, and its retained state is exactly $P$.
+The reference remains $\Sigma_t$, whose ordinary return of
+$P$ is $Y_t\otimes B$. The exact common error of the repaired
+experiment is (1062.2) with the corresponding product overlap.
+Since the repair has vanishing product trace distance to
+$Y_t$ along a suitable diagonal choice by the same quadratic
+fidelity expansion, it has the same critical-window value.
+$\square$
+
+A rational fixture with $p=1/101$, $h=1/2$, $t=10^{-12}$,
+$N=10^{24}$, $W=-(7/4)C$, and
+$J=\operatorname{diag}(1,-7/40)$ verifies a finite strict gap
+greater than $1/100$ for the actual retained experiment.
+The replay encloses the true two by two block overlaps and the
+retained drift with outward rational bounds.
+[Exact replay](../petz-three-label-1062/replay.py)
+

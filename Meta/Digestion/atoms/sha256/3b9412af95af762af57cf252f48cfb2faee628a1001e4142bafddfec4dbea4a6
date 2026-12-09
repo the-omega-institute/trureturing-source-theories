@@ -1,0 +1,39 @@
+**Theorem 1062.2 (Exact common fidelity for three tensor-product labels).**
+For any four densities $A,B,C,D$, let
+$S_0=A\otimes B$, $S_1=C\otimes B$ and $S_2=A\otimes D$.
+Put $a=\mathrm F(A,C)$, $b=\mathrm F(B,D)$. The optimal constant
+preparation has worst-label root fidelity
+
+$$
+ \max_Z\min_i\mathrm F(S_i,Z)
+     =\sqrt{\frac{(1+a)(1+b)}{3+a+b-ab}}.
+ \tag{1062.2}
+$$
+
+For $a,b<1$ this is strictly smaller than the best worst-label
+fidelity for the hardest two-label restriction.
+
+*Proof.* For general labels let $G_{ij}=\mathrm F(S_i,S_j)$.
+Fix any $Z$ and independently choose purifications of each $S_i$
+with positive overlaps $\mathrm F(S_i,Z)$ with a purification of
+$Z$. For probability weights $\pi$, the norm of their weighted
+sum is at most $\sqrt{\pi^{\mathsf T}G\pi}$ by the pairwise
+overlap bounds. Its overlap with the purification of $Z$
+dominates the minimum of the label fidelities. For the stated
+tensor products, choose pairwise optimal purifications of
+$(A,C)$ and $(B,D)$, and take their respective tensor products.
+They realize simultaneously the real Gram matrix
+
+$$
+ G=\begin{pmatrix}1&a&b\\a&1&ab\\b&ab&1\end{pmatrix}.
+$$
+
+The weights $\pi=(1-ab,1+b,1+a)/(3+a+b-ab)$ obey
+$G\pi=v\mathbf1$ where $v=(1+a)(1+b)/(3+a+b-ab)$.
+The normalized sum of these compatible purifications with
+weights $\pi$ has overlap $\sqrt v$ with each one. Its
+reduced state reaches the upper bound. For the hardest pair
+the squared optimal fidelity is $(1+ab)/2$. Its difference
+from $v$ is $(1-a)(1-b)(1-ab)/(2(3+a+b-ab))$.
+$\square$
+
