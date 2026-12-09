@@ -1,0 +1,303 @@
+**Theorem 18.3 (Repriced envelope and exact physical attainment).**
+
+Fix $U>0$. For all sufficiently large $j$ and all sufficiently small fixed $0\le\alpha\le\alpha_0$, there is a unique nearby positive solution $u=u_j(U,\alpha)$ of
+
+$$
+(1-\alpha)u+\alpha v_j(u)=U.
+\tag{18.21}
+$$
+
+It satisfies $u_j(U,0)=U$ and $|u-U|\le K_U\alpha$. Define
+
+$$
+\begin{aligned}
+\mathscr P_j(U,\alpha)
+&=(1-\alpha)f_{c,j}(u)
++\alpha f_{d,j}(v_j(u)),\\
+\mathscr G_j(U,\alpha)
+&=f_{c,j}(U)-\mathscr P_j(U,\alpha).
+\end{aligned}
+\tag{18.22}
+$$
+
+There are $j_0,\alpha_0>0$ and $K_U<\infty$ such that, simultaneously for
+
+$$
+\mathcal V_j\in
+\{\mathcal F_j,\mathcal I_j,
+\mathcal F_j^{=},\mathcal I_j^{=}\},
+$$
+
+every $j\ge j_0$ and $0<\alpha\le\alpha_0$ satisfy
+
+$$
+\left|
+R_j(U)-\mathcal V_j(U,\alpha)
+-\mathscr G_j(U,\alpha)
+\right|
+\le K_U\alpha\sqrt{A_j}.
+\tag{18.23}
+$$
+
+Moreover,
+
+$$
+\begin{aligned}
+0\le\mathcal I_j(U,\alpha)-\mathcal F_j(U,\alpha)
+&\le K_U\alpha\sqrt{A_j},\\
+0\le\mathcal I_j^{=}(U,\alpha)-\mathcal F_j^{=}(U,\alpha)
+&\le K_U\alpha\sqrt{A_j}.
+\end{aligned}
+\tag{18.24}
+$$
+
+The attaining approximation belongs to $\mathcal I_j^{=}$: both actual chance equalities hold exactly, and both actual mean exposure bounds hold separately.
+
+**Proof.** For $t=H^{-1}(as/2)$, direct differentiation gives
+
+$$
+f_a'(s)=-\frac{a}{4(t+\sinh t)},
+\qquad
+f_a''(s)=
+\frac{a^2(1+\cosh t)}
+{8H'(t)(t+\sinh t)^2}>0.
+$$
+
+Differentiating the equality of marginal prices in (18.4) yields
+
+$$
+v_j'(s)=
+\frac{f_{c,j}''(s)}
+{f_{d,j}''(v_j(s))}>0.
+$$
+
+The implicit function theorem at $\alpha=0,u=U$ proves existence and smoothness of the nearby solution of (18.21), uniformly for large rows. Its exposure derivative is
+
+$$
+(1-\alpha)+\alpha v_j'(u)>0,
+$$
+
+which gives uniqueness in the neighborhood. Compactness of the parameters gives $|u-U|\le K_U\alpha$ and keeps $u,v_j(u)$ in fixed compact positive intervals.
+
+Define the exact-passive anchored mixture
+
+$$
+B_j(U,\alpha)
+=(1-\alpha)R_j(u)+\alpha f_{d,j}(v_j(u)).
+$$
+
+We first prove a lower bound on every feasible risk. Apply Theorem 18.2 with reference exposure $s=u$. By Theorem 18.1,
+
+$$
+S_j(u)=\lambda_j(u)+O_U(\sqrt A).
+$$
+
+Since $|u-U|=O_U(\alpha)$, equation (18.13) gives
+
+$$
+r\ge
+R_j(u)+(u-U)\lambda_j(u)
+-\alpha C_j(u)-K_U\alpha\sqrt A.
+$$
+
+The exposure equation says
+
+$$
+u-U=\alpha[u-v_j(u)].
+$$
+
+Substitute the definition (18.5) of $C_j(u)$. The entire constant-price exposure term cancels:
+
+$$
+r\ge
+R_j(u)-\alpha f_{c,j}(u)
++\alpha f_{d,j}(v_j(u))
+-K_U\alpha\sqrt A.
+$$
+
+Use (18.6) only in the term multiplied by $\alpha$. We obtain
+
+$$
+r\ge B_j(U,\alpha)-K_U\alpha\sqrt A.
+\tag{18.25}
+$$
+
+This step uses the actual caps $U$, not hypothetical caps $u$.
+
+We now construct the matching exact-chance policy. Choose any maximizer $q_j^\dagger$ of the common-argument rate $F_j$ and prescribe
+$x_j=\sqrt{q_j^\dagger}$ on every acquired run of a fast branch. Stop this branch at the physical likelihood exit
+$\pm t_{d,j}(u)$. The physical exit estimates give its equal-prior risk $r_f$ and separate scaled means $m_{f,h}$:
+
+$$
+r_f=f_{d,j}(v_j(u))+O_U(A),
+\qquad
+m_f:=\max_hm_{f,h}=v_j(u)+O_U(A).
+$$
+
+The maximizer is bounded away from zero: $d_j-c_j$ is bounded below and $F_j(q)-c_j\le Kq$. Since the likelihood increment is bounded by $K_XA$ and the threshold stays bounded away from zero, every fast exit path has at least $k/A$ runs and
+
+$$
+Q\ge k'/A.
+$$
+
+The fast action ignores the current first window. Fresh physical $Z$ is therefore independent of the prescribed action and past, and the work exponential is an exact physical nonnegative martingale. Optional sampling and Fatou give, separately under the two arms,
+
+$$
+1-e^{-k''/A}\le
+p_{h,j}:=\mathbb P_h(W_f>0)
+\le1.
+\tag{18.26}
+$$
+
+No Gaussian stopped-work distribution is inferred.
+
+Fix $V>0$, $a_0>0$ and a nonzero allowed $x_\star$. Let
+$N=\lfloor V/w\rfloor$ and acquire $N$ passive runs. Define
+
+$$
+B_+=\{a_0<\Lambda_N<2a_0\},
+\qquad
+B_-=\{-2a_0<\Lambda_N<-a_0\}.
+$$
+
+The plus correction branch purchases one further fresh run exactly on $B_+$, applies the prescribed kick $x_\star$ ignoring its first window, and stops; otherwise it stops at $N$. Define the minus branch similarly with $B_-$. Their seed-prescribed action schedules are zero through $N$, then $x_\star$, then zero.
+
+With $p_\star=\Phi(|x_\star|/2)$, their exact physical chance vectors are
+
+$$
+\begin{aligned}
+v_+&=p_\star
+(\mathbb P_0(B_+),\mathbb P_1(B_+))
+=(a_+,b_+),\\
+v_-&=p_\star
+(\mathbb P_0(B_-),\mathbb P_1(B_-))
+=(a_-,b_-).
+\end{aligned}
+$$
+
+The fresh single-kick work supplies the exact factor $p_\star$. Each branch has separate scaled mean exposures at most $V+w$.
+
+Likelihood tilting gives $b_+>a_+>0$ and $a_->b_->0$. The physical passive-prefix central limit theorem of §12 gives positive limiting probabilities of both intervals. Hence the cone generated by $v_+,v_-$ contains $(1,1)$ in its interior with a uniform margin.
+
+Assign fast seed mass
+
+$$
+\beta_f=\alpha(1-A)
+$$
+
+and let
+
+$$
+d_h^{\mathrm{res}}=\alpha-\beta_fp_{h,j}.
+$$
+
+By (18.26),
+
+$$
+\frac{(d_0^{\mathrm{res}},d_1^{\mathrm{res}})}
+{\alpha A}\longrightarrow(1,1)
+$$
+
+uniformly over positive $\alpha$. Put
+
+$$
+\begin{aligned}
+\mathfrak D_j&=b_+a_--a_+b_->0,\\
+r_+&=\frac{a_-d_1^{\mathrm{res}}
+-b_-d_0^{\mathrm{res}}}{\mathfrak D_j},\\
+r_-&=\frac{b_+d_0^{\mathrm{res}}
+-a_+d_1^{\mathrm{res}}}{\mathfrak D_j}.
+\end{aligned}
+\tag{18.27}
+$$
+
+For all sufficiently large $j$, these exact common seed weights are nonnegative, satisfy $r_++r_-=O_U(\alpha A)$, and solve
+
+$$
+\beta_f(p_{0,j},p_{1,j})+r_+v_++r_-v_-=(\alpha,\alpha)
+$$
+
+exactly.
+
+Let
+
+$$
+\pi_p=1-\beta_f-r_+-r_->0,
+$$
+
+and let $m_+,m_-$ be the maxima over arms of the exact scaled mean exposures of the correction branches. Define the actual passive exposure bound
+
+$$
+u_{\mathrm{phys}}=
+\frac{U-\beta_fm_f-r_+m_+-r_-m_-}{\pi_p}.
+\tag{18.28}
+$$
+
+All probabilities and means here are integrals under the two known original physical laws. Their common seed weights do not depend on the unknown true arm.
+
+The exposure equation (18.21), the fast mean estimate and the correction mass bound imply
+
+$$
+u_{\mathrm{phys}}-u=O_U(\alpha A).
+\tag{18.29}
+$$
+
+Indeed, subtract $\pi_pu$ from the numerator in (18.28), use
+$U=(1-\alpha)u+\alpha v_j(u)$, and note that
+$\alpha-\beta_f$, $r_+$ and $r_-$ are all $O_U(\alpha A)$. For small fixed $\alpha_0$ and large $j$, $\pi_p$ stays bounded away from zero and $u_{\mathrm{phys}}$ is positive.
+
+On seed mass $\pi_p$, use a passive policy feasible at both caps $u_{\mathrm{phys}}$ with risk arbitrarily close to $R_j(u_{\mathrm{phys}})$. For each arm separately, its total mean obeys
+
+$$
+\begin{aligned}
+\mathbb E_h(w\tau)
+&\le
+\pi_pu_{\mathrm{phys}}
++\beta_fm_f+r_+m_++r_-m_-\\
+&=U.
+\end{aligned}
+$$
+
+The passive branch has work identically zero. Equation (18.27) therefore gives both actual chance equalities exactly. All four branch action schedules are prescribed by the seed; only acquisition and decoding use physical records. Each branch has finite mean under both arms, so the mixture does too.
+
+The exact passive value is uniformly Lipschitz on the compact interval by Theorem 18.1. Letting the passive approximation error tend to zero, the constructed risk is at most
+
+$$
+\begin{aligned}
+&\pi_pR_j(u_{\mathrm{phys}})
++\beta_fr_f+\frac{r_++r_-}{2}\\
+&\hspace{2em}\le
+(1-\alpha)R_j(u)
++\alpha f_{d,j}(v_j(u))
++K_U\alpha A\\
+&\hspace{2em}=B_j(U,\alpha)+K_U\alpha A.
+\end{aligned}
+\tag{18.30}
+$$
+
+The class $\mathcal I_j^{=}$ is contained in each of the other three classes. Equations (18.25) and (18.30) therefore sandwich all four infima around the same $B_j$ with error $K_U\alpha\sqrt A$. They also prove both gap bounds (18.24).
+
+It remains to identify the explicit gain envelope while retaining the exact passive baseline. Exactly,
+
+$$
+R_j(U)-B_j
+=
+[R_j(U)-R_j(u)]
++\alpha R_j(u)
+-\alpha f_{d,j}(v_j(u)).
+$$
+
+Apply (18.8) to the difference and (18.6) only to
+$\alpha R_j(u)$. Since $|u-U|=O_U(\alpha)$,
+
+$$
+R_j(U)-B_j
+=
+[f_{c,j}(U)-f_{c,j}(u)]
++\alpha f_{c,j}(u)
+-\alpha f_{d,j}(v_j(u))
++O_U(\alpha\sqrt A).
+$$
+
+The displayed smooth expression is exactly $\mathscr G_j(U,\alpha)$. This proves (18.23). No approximation has replaced an unmultiplied exact passive baseline. $\square$
+

@@ -1,0 +1,135 @@
+**Theorem 18.4 (Common quadratic coefficient and all positive joint scales).**
+
+Define
+
+$$
+\begin{aligned}
+D_j(U)
+&=\frac12f_{c,j}''(U)(U-u_{d,j})^2\\
+&=
+\frac{
+c_j^2(1+\cosh\ell_j)(U-u_{d,j})^2
+}{
+16H'(\ell_j)(\ell_j+\sinh\ell_j)^2
+}
+\ge0.
+\end{aligned}
+\tag{18.31}
+$$
+
+For the same four choices of $\mathcal V_j$, uniformly for all sufficiently large $j$ and $0<\alpha\le\alpha_0$,
+
+$$
+\left|
+R_j(U)-\mathcal V_j(U,\alpha)
+-\alpha C_j(U)+\alpha^2D_j(U)
+\right|
+\le K_U[\alpha^3+\alpha\sqrt{A_j}].
+\tag{18.32}
+$$
+
+In particular,
+
+$$
+\left|
+R_j(U)-\mathcal V_j(U,\alpha)-\alpha C_j(U)
+\right|
+\le K_U\alpha[\sqrt{A_j}+\alpha].
+\tag{18.33}
+$$
+
+There is no restriction on $\alpha/A_j$. For every positive sequence $\alpha_j\to0$ satisfying $\sqrt{A_j}=o(\alpha_j)$,
+
+$$
+\begin{aligned}
+R_j(U)-\mathcal V_j(U,\alpha_j)
+&=\alpha_jC_j(U)-\alpha_j^2D_j(U)+o(\alpha_j^2),\\
+\mathcal I_j(U,\alpha_j)-\mathcal F_j(U,\alpha_j)
+&=o(\alpha_j^2),\\
+\mathcal I_j^{=}(U,\alpha_j)-\mathcal F_j^{=}(U,\alpha_j)
+&=o(\alpha_j^2).
+\end{aligned}
+\tag{18.34}
+$$
+
+Thus all four classes have the same finite-row quadratic expansion in this window. The coefficient $D_j(U)$ is strictly positive exactly when $U\ne u_{d,j}$.
+
+**Proof.** The functions in (18.4) and the solution of (18.21) have uniformly bounded derivatives through order three on the compact region under consideration. Put
+
+$$
+v_0=v_j(U)=u_{d,j},
+\qquad
+a=U-v_0.
+$$
+
+Expanding the exposure equation gives
+
+$$
+u=U+\alpha a
++\alpha^2a[1-v_j'(U)]
++O_U(\alpha^3).
+$$
+
+The repriced objective is
+
+$$
+\mathscr P_j(U,\alpha)
+=(1-\alpha)f_{c,j}(u)
++\alpha f_{d,j}(v_j(u)).
+$$
+
+Its two component risks have equal marginal price:
+
+$$
+f_{d,j}'(v_j(u))=f_{c,j}'(u).
+$$
+
+Together with strict convexity, this is the minimizing condition for the smooth two-rate allocation problem
+
+$$
+\min\left\{
+(1-\alpha)f_{c,j}(s)+\alpha f_{d,j}(t):
+(1-\alpha)s+\alpha t=U,\ s,t>0
+\right\}
+$$
+
+in the positive region containing the constructed solution.
+
+Direct Taylor expansion yields
+
+$$
+\begin{aligned}
+\mathscr P_j(U,\alpha)
+={}&f_{c,j}(U)\\
+&+\alpha\left[
+f_{d,j}(v_0)-f_{c,j}(U)
++f_{c,j}'(U)(U-v_0)
+\right]\\
+&+\frac{\alpha^2}{2}
+f_{c,j}''(U)(U-v_0)^2
++O_U(\alpha^3).
+\end{aligned}
+$$
+
+Every quadratic term involving $v_j'(U)$ cancels because
+$f_{d,j}'(v_0)=f_{c,j}'(U)$. The linear bracket is $-C_j(U)$ by (18.5). The remaining quadratic coefficient is precisely $D_j(U)$, using the second derivative computed in Theorem 18.3. Hence
+
+$$
+\mathscr G_j(U,\alpha)
+=\alpha C_j(U)-\alpha^2D_j(U)+O_U(\alpha^3).
+$$
+
+Combining with (18.23) proves (18.32). The coefficients are uniformly bounded on compact positive exposure intervals, so (18.33) follows.
+
+If $\alpha_j\to0$ and $\sqrt{A_j}=o(\alpha_j)$, then
+
+$$
+\alpha_j^3+\alpha_j\sqrt{A_j}=o(\alpha_j^2).
+$$
+
+Equation (18.32) gives the four common expansions, while (18.24) gives the two $o(\alpha_j^2)$ gaps. Finally $f_{c,j}''(U)>0$, proving the assertion about the sign of $D_j(U)$. $\square$
+
+For $\alpha\ge\sqrt{A_j}$, (18.33) gives an $O_U(\alpha^2)$ linear-envelope error; for $\alpha\le\sqrt{A_j}$ it gives $O_U(\alpha\sqrt{A_j})$. The repriced estimate (18.23) and the gap bound (18.24) retain their stated precision throughout both regions, including $\alpha=o(A_j^m)$ for every fixed $m>0$.
+
+At $\alpha=0$, all four values equal $R_j(U)$ for sufficiently large rows. Indeed, the positive conditional lower bound (13.14) forces every feasible zero-budget rule to have $Q=0$ almost surely, hence only zero kicks.
+

@@ -1,0 +1,16 @@
+### 18.2. Sources, proof boundary and remaining questions
+
+The substantive inputs to this continuation are exactly:
+
+- `docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md` at Theory commit `e37d731e8449a505792a125e4c0d7a7f3ddb88c5`, especially the finite-row definition (7.1), the physical product and reciprocal-moment estimates in §§13.1–13.2, the first-window comparison in §14.1, the unsmoothed verification and exact correction construction in §15, and §§16–17.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-smith-rotor-jacobi-20261210/rotor/proof.txt`, dated 2026-12-10, supplying the quantitative price identification, exact-passive secants, repricing, common quadratic coefficient and explicit Pell error.
+- Its indicated base proof, `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-wu-smith-rotor-20261209/rotor/proof.txt`, dated 2026-12-09, supplying the exact-passive, beneficial-first-intervention argument underlying the established §17.
+
+The literature status of the present results is `repo-derived`. All manuscript references use the single pinned Theory revision above; historical revision references inside the supplied base proof do not change that boundary. The drafting context used the Theory volume writing skill. The present preparation involved one sequential drafting pass over these inputs, without an additional reviewer or a claim of independent consensus.
+
+The new conclusions are analytic upper bounds and common expansions for the stated completed-run mean-exposure experiment. They do not prove that the feedback gap is positive, that its upper order $\alpha\sqrt{A_j}$ is optimal, or that a later nonzero feedback coefficient exists. They do not impose or establish equality of the two expected exposures. Moving-tie extensions, sharp fixed-pathwise-exposure statements and the finite-cap microscopic depth questions remain outside this result.
+
+The exact-chance construction uses actual finite-row probabilities and means under both original physical laws. Its existence proof does not numerically certify those integrals or the unknown exact passive optimum. No additional data are disclosed, and neither the auxiliary charge $Q$ nor an auxiliary Gaussian calculation replaces the physical signed-work constraint.
+
+The [Pell and numerical consistency replay](../rotor-repriced-rare-work-18/replay.py) verifies the exact frequency identities and the rational interval witness that the quadratic coefficient is positive at the stated exposure.
+

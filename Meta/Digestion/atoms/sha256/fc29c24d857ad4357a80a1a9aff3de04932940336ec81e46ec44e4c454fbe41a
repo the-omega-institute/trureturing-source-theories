@@ -1,0 +1,161 @@
+### 18.1. Physical experiment, constraints and notation
+
+Use precisely the physical rotor experiment, noisy wrapped position records and completed-run acquisition convention of §§12–17. The exact-tie parameters are
+
+$$
+\begin{aligned}
+L&=1+\sqrt2,&
+L'&=1-\sqrt2=-L^{-1},&
+\Delta&=L-L'=2\sqrt2,\\
+g&=4\pi^2,&
+\mu&=2\sqrt2,&
+\kappa&=\frac{\Delta^2\log2}{gL},\\
+B&=3.27,&
+b&=\frac{B^2}{L\log2},&
+K_j&=\kappa L^{-2j},\\
+A_j&=\exp(-g\mu j/2),&
+w_j&=A_j^2,&
+r_j&=L.
+\end{aligned}
+\tag{18.1}
+$$
+
+The reduced Hamiltonian and stationary momentum scale remain
+
+$$
+H_P=y^2+\frac{P^2}{4},
+\qquad
+d\theta=2y\,dt\pmod1,
+\qquad
+dy=-\gamma_jy\,dt+\sqrt{\gamma_j/\beta}\,dB_t,
+\qquad
+\sigma^2=\frac1{2\beta}.
+$$
+
+A single unknown arm governs the entire experiment, with equal prior probabilities. Each acquired run has a fresh physical preparation conditional on that arm. Both arms execute the boundary impulse before their boundary rule. Arm $0$ then resets the shifted momentum to an independent Gibbs draw at fixed $P$; arm $1$ continues the shifted trajectory. The reset energy is outside the impulse-work account.
+
+An independent seed is available to the controller and decoder. The decision to purchase run $i$ precedes that run and uses only the seed and completed earlier records. Once purchased, its kick may depend on its actual first wrapped window. Stopping occurs after completed runs, and stopping at $\tau=0$ is allowed. The decoder receives the acquired wrapped positions, the seed and acquired length. Momentum, unwrapped trajectories and realized work remain latent.
+
+The actual normalized impulse work and the four separate physical constraints are
+
+$$
+\begin{aligned}
+W&=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),
+& |x_i|&\le\sqrt b,\\
+\mathbb E_0[w_j\tau]&\le U,
+&\mathbb E_1[w_j\tau]&\le U,\\
+\mathbb P_0(W>0)&\le\alpha,
+&\mathbb P_1(W>0)&\le\alpha.
+\end{aligned}
+\tag{18.2}
+$$
+
+Require $\mathbb E_h\tau<\infty$ separately for $h=0,1$. Every signed work contribution, including later cancellation, is retained. There is no deterministic run cap or exponential stopping-time moment assumption.
+
+Write $R_j(u_0,u_1)$ for the exact passive infimum with the two scaled mean exposure bounds $u_0,u_1$, and abbreviate
+
+$$
+R_j(u)=R_j(u,u).
+$$
+
+Let $\mathcal F_j(U,\alpha)$ be the unrestricted causal feedback infimum under (18.2). Let $\mathcal I_j(U,\alpha)$ impose the additional requirement that the seed prescribe the entire infinite action sequence before physical observations. Acquisition and decoding remain unrestricted within the completed-run convention in both classes; unacquired actions are never executed.
+
+A superscript $=$ replaces both chance inequalities in (18.2) by
+
+$$
+\mathbb P_0(W>0)=\mathbb P_1(W>0)=\alpha.
+$$
+
+The two mean exposure constraints remain inequalities. In particular, the actuation-independent class here retains adaptive acquisition and differs from the deterministic-cap independent class of §§3–11.
+
+For $k=0,-1$, let $(m_k,n_k)$ be the integer frequency determined by
+
+$$
+(-L)^j(n_k-m_kL)=L^k.
+$$
+
+Retain both finite-row harmonics:
+
+$$
+\begin{aligned}
+\eta_{j,k}&=\exp(-gK_jm_kn_k),\\
+\omega_{j,k}&=2\pi\sqrt{K_j}\,|n_k|,\\
+F_j(q)&=
+2\sum_{k=0,-1}
+\left[
+1+\eta_{j,k}^2
+-2\eta_{j,k}\cos(\omega_{j,k}\sqrt q)
+\right],
+\qquad 0\le q\le b,\\
+c_j&=F_j(0),
+\qquad
+d_j=\max_{0\le q\le b}F_j(q).
+\end{aligned}
+\tag{18.3}
+$$
+
+The maximization uses one common physical charge $q=x^2$ in both modes. From the pinned manuscript, $c_j\to c>0$ and $d_j\to d>c$.
+
+Put
+
+$$
+H(t)=t\tanh(t/2),
+\qquad
+q_0(t)=\frac1{1+e^t},
+\qquad t\ge0.
+$$
+
+With the row fixed, define for $a>0$
+
+$$
+f_a(s)=q_0\!\left(H^{-1}(as/2)\right),
+\qquad s>0.
+$$
+
+We write $f_{c,j}=f_{c_j}$ and $f_{d,j}=f_{d_j}$. For a reference exposure $s>0$, define
+
+$$
+\begin{aligned}
+t_{c,j}(s)&=H^{-1}(c_js/2),\\
+\lambda_j(s)&=
+\frac{c_j}
+{4[t_{c,j}(s)+\sinh t_{c,j}(s)]},\\
+t_{d,j}(s)+\sinh t_{d,j}(s)
+&=\frac{d_j}{4\lambda_j(s)},\\
+v_j(s)&=\frac{2H(t_{d,j}(s))}{d_j}.
+\end{aligned}
+\tag{18.4}
+$$
+
+Thus
+
+$$
+f_{c,j}'(s)=f_{d,j}'(v_j(s))=-\lambda_j(s).
+$$
+
+At $s=U$, abbreviate
+
+$$
+\ell_j=t_{c,j}(U),
+\qquad
+\ell_{d,j}=t_{d,j}(U),
+\qquad
+u_{d,j}=v_j(U).
+$$
+
+The exact finite-row linear coefficient is precisely (15.4):
+
+$$
+\begin{aligned}
+C_j(s)
+&=f_{c,j}(s)+\lambda_j(s)s
+-f_{d,j}(v_j(s))-\lambda_j(s)v_j(s),\\
+C_j(U)
+&=q_0(\ell_j)+\lambda_j(U)U
+-q_0(\ell_{d,j})-\lambda_j(U)u_{d,j}.
+\end{aligned}
+\tag{18.5}
+$$
+
+All constants below may be chosen locally uniformly for $U$ in compact subsets of $(0,\infty)$. We suppress the row subscript in $A=A_j$ and $w=A^2$ during proofs.
+

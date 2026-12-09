@@ -1,0 +1,142 @@
+**Theorem 18.5 (Explicit Pell error and replacement by limiting coefficients).**
+
+Let
+
+$$
+E_j=L^{-2j}.
+$$
+
+There is a constant $K$ such that
+
+$$
+\sup_{0\le q\le b}|F_j(q)-F(q)|\le KE_j,
+\qquad
+|c_j-c|+|d_j-d|\le KE_j.
+\tag{18.35}
+$$
+
+Let $C(U)$ and $D(U)$ be obtained from (18.5) and (18.31) by replacing $c_j,d_j$ with $c,d$. Then
+
+$$
+|C_j(U)-C(U)|+|D_j(U)-D(U)|
+\le K_UE_j,
+$$
+
+and all four physical classes satisfy
+
+$$
+\left|
+R_j(U)-\mathcal V_j(U,\alpha)
+-\alpha C(U)+\alpha^2D(U)
+\right|
+\le
+K_U[\alpha^3+\alpha\sqrt{A_j}+\alpha E_j].
+\tag{18.36}
+$$
+
+Exactly,
+
+$$
+E_j=A_j^\nu,
+\qquad
+\nu=\frac{4\log L}{g\mu}>0.
+\tag{18.37}
+$$
+
+For $\alpha_j=A_j^r$, $r>0$, the feedback gaps are
+$O_U(A_j^{r+1/2})$. The finite-row quadratic expansion (18.34) holds for $0<r<1/2$. The same expansion with limiting coefficients $C(U),D(U)$ holds for
+
+$$
+0<r<\min(1/2,\nu).
+$$
+
+**Proof.** The frequency equation and its algebraic conjugate give
+
+$$
+u_k:=n_k-m_kL=(-1)^jL^{k-j},
+\qquad
+v_k:=n_k-m_kL'=(-1)^kL^{j-k}.
+$$
+
+Therefore
+
+$$
+m_k=\frac{v_k-u_k}{\Delta},
+\qquad
+n_k=\frac{Lv_k-L'u_k}{\Delta}.
+$$
+
+For $k=0,-1$, direct multiplication gives the exact identity
+
+$$
+K_jm_kn_k
+=
+\frac{\kappa}{\Delta^2}
+\left[
+L^{1-2k}
+-2(-1)^{j+k}E_j
++L'L^{2k}E_j^2
+\right].
+$$
+
+For all sufficiently large $j$, the sign of $n_k$ is $(-1)^k$, so also
+
+$$
+\omega_{j,k}
+=
+\frac{2\pi\sqrt\kappa}{\Delta}
+\left[
+L^{1-k}
+-L'(-1)^{j+k}L^kE_j
+\right].
+$$
+
+Consequently,
+
+$$
+\eta_{j,k}
+=
+\exp\!\left(-\frac{g\kappa L^{1-2k}}{\Delta^2}\right)
++O(E_j),
+\qquad
+\omega_{j,k}
+=
+\frac{2\pi\sqrt\kappa}{\Delta}L^{1-k}
++O(E_j).
+$$
+
+The exponential and cosine functions are uniformly Lipschitz on these compact parameter ranges, and $\sqrt q\le\sqrt b$. Summing both modes gives the uniform rate bound in (18.35). Evaluation at zero gives the bound on $c_j$, while
+
+$$
+\left|\max_{[0,b]}F_j-\max_{[0,b]}F\right|
+\le\sup_{[0,b]}|F_j-F|
+$$
+
+gives the bound on $d_j$. No uniqueness of a maximizing kick is needed, and no separate maximization of the two harmonics occurs.
+
+The maps from positive rates $(c,d)$ to the thresholds, prices and coefficients in (18.4), (18.5) and (18.31) are smooth near the limiting pair. Their defining scalar equations have positive derivatives. Compactness therefore proves the coefficient bound.
+
+Insert that bound in (18.32). The additional error is at most
+
+$$
+K_U(\alpha E_j+\alpha^2E_j)
+\le K_U'\alpha E_j,
+$$
+
+which proves (18.36).
+
+Finally, $\log A_j=-g\mu j/2$ and $\log E_j=-2j\log L$, proving (18.37). For $\alpha_j=A_j^r$,
+
+$$
+\frac{\alpha_j\sqrt{A_j}}{\alpha_j^2}
+=A_j^{1/2-r},
+\qquad
+\frac{\alpha_jE_j}{\alpha_j^2}
+=A_j^{\nu-r}.
+$$
+
+These tend to zero under the stated conditions, while
+$\alpha_j^3=o(\alpha_j^2)$. The gap estimate follows directly from (18.24). $\square$
+
+The Pell error $E_j$ is separate from the much smaller physical error $A_j$. It cannot be absorbed into the latter. Retaining $C_j,D_j$ avoids this additional restriction; replacing them by $C,D$ requires controlling the extra $\alpha E_j$ term. More generally, $\sqrt{A_j}=o(\alpha_j)$ suffices for the finite-row second-order expansion, and the additional condition $E_j=o(\alpha_j)$ suffices for the limiting-coefficient version.
+
