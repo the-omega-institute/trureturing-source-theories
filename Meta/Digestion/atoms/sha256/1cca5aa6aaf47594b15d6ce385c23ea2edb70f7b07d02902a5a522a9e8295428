@@ -1,0 +1,64 @@
+**Proposition 460.1 (strict failure of the full-warm sufficient certificate).**
+Let
+
+$$
+Y=\begin{pmatrix}
+184801&0&239400i&48000\\
+0&369602&24000i&-478800i\\
+-239400i&-24000i&2548816&0\\
+48000&478800i&0&5097632
+\end{pmatrix},\qquad
+\rho_Y=\frac{Y^3}{153353046841223732073}.
+\tag{460.5}
+$$
+
+This is a faithful, rank-four physical density in (460.2), satisfying
+all the cuts (460.3), yet $B_E(\rho_Y)<-1/1000$ and
+$B_w(\rho_Y)<-1/1000$, while
+$18/100000<\Delta(\rho_Y)<19/100000$.
+
+*Proof.* Deleting the disjoint Hermitian pairs $(03)$ and $(12)$ leaves
+warm-occupation blocks $S$ and $2ZSZ$, where
+$S=\left(\begin{smallmatrix}184801&239400i\\-239400i&2548816\end{smallmatrix}\right)$.
+Its trace and determinant are $17\cdot160801$ and $16\cdot160801^2$,
+so its eigenvalues are $160801,16\cdot160801$. The deleted pairs have
+operator norm $48000$, whence $Y\succeq112801I>0$ by Weyl's inequality.
+Exact cubing gives the denominator in (460.5) and
+
+$$
+q_Y=\frac{175182682876154401}{17039227426802636897},\qquad
+w_Y=\frac{17050355815922636897}{153353046841223732073}.
+\tag{460.6}
+$$
+
+Moreover $\operatorname{Im}(Y_{02}Y_{21}Y_{13}Y_{30})
+=-132047677440000000000\ne0$, so diagonal occupation rephasing cannot
+make $Y$ real. The exact rational enclosure procedure below gives:
+
+| Quantity at $\rho_Y$ | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| $s$ | 0.000336643783 | 0.000336643784 |
+| $v$ | 0.009632459509 | 0.009632459510 |
+| $E_w$ | 0.000203233017 | 0.000203233018 |
+| $g$ | 0.000113194808 | 0.000113194809 |
+| $F_m$ | −0.001212522916 | −0.001212522915 |
+| $B_E$ | −0.001058349180 | −0.001058349179 |
+| $B_w$ | −0.001150834128 | −0.001150834127 |
+| $\Delta$ | 0.000184190729 | 0.000184190730 |
+
+Every decimal endpoint here and below is an exact rational with denominator
+$10^{12}$. The checker verifies (460.2)–(460.3), including the actual
+cold marginal, energy and purity cuts. For the ascending joint eigenvalues
+$\ell_0<\ell_1<\ell_2<\ell_3$ it also verifies
+$\ell_0+\ell_1<\min(q,w)$, $\max(q,w)<\ell_2+\ell_3$,
+$1-\ell_3+\ell_0<q+w$ and $|q-w|<\ell_3-\ell_0$.
+These are necessary Ky Fan/rearrangement checks; construction from one
+PSD matrix already enforces all common-frame constraints. $\square$
+
+Thus the failed sufficient claim is **$B_E\ge0$ throughout the coupled
+window**, even with the full measured-entropy term, actual warm energy
+and actual signed gain. Its weaker occupation version $B_w\ge0$ also
+fails. The inequalities $\Delta\ge B_E\ge B_w$ are not refuted.
+Improving only the scalar floor $e_2(w)$ up to the actual $E_w$ cannot
+repair this certificate on (460.5).
+

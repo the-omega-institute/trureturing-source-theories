@@ -1,0 +1,117 @@
+## 460. Two exact physical obstructions to cubic coupled-window proof routes
+
+This section extends the present volume at shared Theory revision
+<code>b4af1eba906373a6141c6fbb729091044919488b</code>. It disproves two
+proposed sufficient proof routes on explicit faithful complex physical
+densities. Both densities have **strictly positive original Wu deficit**;
+neither is a counterexample to Wu, and the coupled window remains open.
+The model, proposed coefficient and original problem are Jinsong Wu's,
+*Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*,
+[arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1).
+
+**Normalization and surviving scope.** Use ordinary trace, natural
+logarithms and cold-first order $00,01,10,11$, with indices $0,1,2,3$.
+Write $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and
+
+$$
+\begin{gathered}
+J_c=e\otimes I=E_{02}+E_{13},\qquad
+J_w=Z\otimes e=E_{01}-E_{23},\\
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\theta=\frac{71}{156},\quad
+\frac{\alpha}{\alpha_3^*(3\log2)}=1-\theta=\frac{85}{156},\\
+E_t(\rho;J)=\gamma_t\left\{
+\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right\},\\
+E_c=E_{16}(\rho;J_c),\qquad E_w=E_2(\rho;J_w),\qquad
+\Delta(\rho)=E_c+E_w-\alpha D_{\rm rel}(\rho\Vert D).
+\end{gathered}
+\tag{460.1}
+$$
+
+Here $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-
+\operatorname{Tr}\rho\log D$. The target includes every complex trace-one
+PSD density of every rank, using continuous powers and $0\log0=0$.
+For the original observable $X$, put $Y=D^{1/6}XD^{1/6}$,
+$T=\operatorname{Tr}Y^3$ and $\rho=Y^3/T$; the original homogeneous
+deficit is $T\Delta(\rho)$, as in warm-boundary (65.11)–(65.12) and
+signed-transfer III §§80–81, 142. Thus no sign or physical rate is changed.
+
+The actual empty occupations are $q=\rho_{00}+\rho_{11}$ and
+$w=\rho_{00}+\rho_{22}$, not freely chosen marginal eigenvalues.
+Warm-boundary (65.45) leaves $1/10240<q<271/4000$ and
+$1/13<w<3/20$. Continuation III, Theorem 78.3, with its inherited
+hypotheses and earlier adjoining fibers, already reduces the conservative
+outer box for a possible negative state to
+
+$$
+\frac1{10240}<q<\frac{2724999}{50000000},\qquad
+\frac1{13}<w<\frac3{20}.
+\tag{460.2}
+$$
+
+Every other applicable published exclusion must still be removed from
+this box. In particular (65.46) requires
+
+$$
+\max\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}<s<\frac{23}{1000},
+\quad s\le q,\quad
+E_w\le\frac{\alpha h(s)}\theta<\frac13,\quad
+1-\lambda_{\max}(\rho)>10^{-6},
+\tag{460.3}
+$$
+
+where $h(s)=-s\log s-(1-s)\log(1-s)$ and $s$ is the least eigenvalue
+of the physical cold marginal. In these coordinates its coherence is
+$\rho_{02}-\rho_{13}$. Continuation IV §§270–278 retains the
+common-frame compatibility constraints; its negative relaxed transition
+table is not a physical counterexample. Continuation VI §§402–406 and
+the transverse, block and coherent-prefix sectors of §§456–459 retain
+their stated domains. These inherited certificates are not replayed here.
+Equation (460.2) is only a bounding box, not an assertion that every state
+in it is unresolved. It contains $D$, with $q=1/4097$, $w=1/9$ and
+$\Delta(D)=0$; uniform strict positivity there would be false.
+
+**The sufficient bound under test.** Let $P_c$ delete entries between
+different first bits, let $g=E_w(\rho)-E_w(P_c\rho)\ge0$, and put
+$V=\sqrt\rho$, $v=\|V_{01}\|_{\rm HS}^2$ in cold blocks and $b=1-q$.
+For $p=(q-v,v,v,b-v)$ and $r=(q^2,qb,bq,b^2)$ define
+$I_q(v)=\sum_{a=1}^4p_a\log(p_a/r_a)$, with continuous boundary values.
+Set
+
+$$
+\begin{gathered}
+M_1=[q(q-v)(b-v)]^{1/3},\qquad
+M_2=[b(q-v)(b-v)]^{1/3},\\
+\gamma=\frac9{16388},\quad
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\quad
+\lambda=\frac{1056}{273},\\
+F_m(q,v)=\gamma\{c-\lambda q+256(q-M_1)+16(q-M_2)\}
++\alpha I_q(v),\\
+e_2(w)=\frac14[2w^{1/3}-(1-w)^{1/3}]^2
+[2w^{1/3}+(1-w)^{1/3}],\\
+\Delta(\rho)\ge B_E(\rho):=F_m(q,v)+\theta E_w(\rho)+(1-\theta)g
+\ge B_w(\rho):=F_m(q,v)+\theta e_2(w)+(1-\theta)g.
+\end{gathered}
+\tag{460.4}
+$$
+
+These remain valid inherited lower bounds. Indeed, with
+$H=D_{\rm rel}(\rho\Vert P_c\rho)$,
+$k_{16}(q)=D_{\rm KL}((q,b)\Vert\operatorname{diag}d_{16})$ and
+$F=E_c-\alpha[k_{16}(q)+H]$, the exact conditional entropy split
+(65.14) gives $\Delta=F+C(P_c\rho)+g$. The conditional one-qubit
+inequality (65.15) bounds $C+g$ below by
+$\theta E_w+(1-\theta)g$. Measuring the vectorization of $\sqrt\rho$
+on the system and purifying copy gives the same table $p$ and
+$H\le h(q)-I_q(v)$. Compression of positive powers and Schatten Hölder
+bound the two directed cold mixed traces by $M_1,M_2$. Substitution of
+$k_{16}(q)+h(q)=\log(4097/4096)+3q\log16$ gives $F\ge F_m$
+by (65.19). Finally $E_w\ge e_2(w)$. All quantities refer to the same
+physical state, and both full warm energies retain $J_w=Z\otimes e$.
+

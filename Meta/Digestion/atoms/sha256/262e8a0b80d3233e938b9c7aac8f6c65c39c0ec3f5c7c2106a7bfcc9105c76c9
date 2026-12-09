@@ -1,0 +1,31 @@
+**Proposition 460.2 (strict failure of warm-pinch deficit monotonicity).**
+Let $P_w$ delete entries between different second bits and put
+
+$$
+\begin{gathered}
+A=\operatorname{diag}(17,20,17,20)
+\begin{pmatrix}
+40&0&0&0\\
+i&1&0&0\\
+-50+60i&-180-320i&80&0\\
+-880-90i&-110+160i&-140+100i&100
+\end{pmatrix},\qquad
+\rho_A=\frac{AA^*}{386952900},\\
+q_A=\frac{1544}{1289843},\qquad
+w_A=\frac{430321}{3869529}.
+\end{gathered}
+\tag{460.7}
+$$
+
+Then $\rho_A$ is faithful, physical and inside (460.2), but
+$\Delta(\rho_A)<\Delta(P_w\rho_A)$, with both deficits positive.
+
+*Proof.* The triangular $A$ has nonzero diagonal,
+$\det A=36992000000$, and $\operatorname{Tr}AA^*=386952900$.
+The exact enclosures are
+
+| Quantity | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| $\Delta(\rho_A)$ | 0.002701564717 | 0.002701564718 |
+| $\Delta(P_w\rho_A)$ | 0.003624585638 | 0.003624585639 |
+| $\Delta(\rho_A)-\Delta(P_w\rho_A)$ | −0.000923020922 | −0.000923020921 |
