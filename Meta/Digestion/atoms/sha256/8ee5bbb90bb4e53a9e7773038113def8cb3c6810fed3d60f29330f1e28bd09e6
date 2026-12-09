@@ -1,0 +1,4 @@
+## 1082. Joint near-unitary reference collapse at finite tilt
+
+Section 1079.1 gives the exact return at a reference approaching rank one. Section 1081.1 takes the phase mean to one at a fixed faithful reference. The return and entropy loss vanish at different orders, so a uniform absolute estimate at the support boundary alone does not evaluate the normalized score in a joint limit.
+
