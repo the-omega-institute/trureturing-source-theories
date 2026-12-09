@@ -1,0 +1,16 @@
+**Theorem 97.5 (Weighted source upper bound retaining Schur feedback).** Define $C_\delta(t)=tI+c_{\rm sel}B_\delta^V$ and $H(t)=[(G+tI)^{-1}]_{01}$. Then
+$$
+ t^3\|H(t)\|_{\rm F}^2\le\psi_\nu(t):=\min\left\{
+ t^2\|A_0(t)^{-1}D C_1(t)^{-1/2}\|_{\rm F}^2,
+ t^2\|C_0(t)^{-1/2}D A_1(t)^{-1}\|_{\rm F}^2\right\}.
+$$
+Thus $\Xi_T(M_T)\le\Psi_T:=\sum_\nu\sum_{j=1}^{M_T}\psi_\nu(t_j)$, and $\Psi_T\le e^{-ET+o(T)}$ suffices for the original rate target.
+
+**Proof.** Schur inversion gives $H=-A_0^{-1}DS_1^{-1}$. Since $S_1\succeq C_1\succeq tI$, the matrix $U=C_1^{1/2}S_1^{-1}C_1^{1/2}$ is a positive contraction. Factor $H=-A_0^{-1}DC_1^{-1/2}UC_1^{-1/2}$ to obtain $\|H\|_{\rm F}\le t^{-1/2}\|A_0^{-1}DC_1^{-1/2}\|_{\rm F}$. The symmetric expression gives the other bound. This uses no squaring of a Loewner inequality. Sum and apply Corollary 94.5. $\square$
+
+Theorems 97.4–97.5 also hold after above-ridge deletion: use the synthesis $W_\delta P_\delta^>$ on $\operatorname{ran}P_\delta^>$, replace $D$ by $P_0^>DP_1^>$ and compress $B_\delta^V$ by the same projections. Congruence proves the comparison. Apply Schur inversion to this new joint Gram's own resolvent, not a block of the old inverse. The proof of Theorem 94.4 applies to this pair: its dimension is no larger and its bare-overlap tail is at most $R^2e^{-ET}$. Hence a rate-$E$ bound for the resulting $\Psi_T^>$ suffices, after adding Theorem 97.1's $m_Tp_*$ error, for the full coefficient and original Haar targets.
+
+The precise remaining issue is to prove Theorem 97.1's uniformly weighted projected-source bounds, or the sufficient estimate $\Psi_T^>\le e^{-ET+o(T)}$ (alternatively $\Psi_T\le e^{-ET+o(T)}$). The bounded selectors move positive-spectrum control to explicit visiting covariances four edges earlier; they provide no proved subexponential lower bound for $\inf_{u\ne0}u^*B_\delta^Vu/(u^*G_\delta u)$ on above-ridge labels. Even such an angle-gap bound alone would not supply the missing source weights. Full rank, Fourier localization, unweighted row-span identities and the bare overlap cannot be promoted to this estimate; no continuous unitary angle-shift covariance on count space has been established. The §96.5 exponent bracket remains $E/2$ through $E$. Conversely $V_T\ge e^{-bT-o(T)}$ infinitely often for fixed $b<E$ would give a slower certificate: the proof of Proposition 94.6 yields $K_{H,p_*}\ge K_{p_*}(Q_0,Q_1)-\varepsilon_{\rm par}$ with $\varepsilon_{\rm par}=o(e^{-ET})$. No such lower certificate is proved here.
+
+The standard-library replay `mps/replay.py`, SHA-256 `9e6fd57c52b6d856b3c8705763fb646e110af580230038169a630dd898943515`, was independently rerun and its JSON exactly matched `mps/certificate.json`: 6 selector identities, 270 weighted row-polynomial checks, 6930 positive multiplicity comparisons at shorter lengths 4, 5 and 6, all endpoint/mask and both-parity guards, and 256 scalar window checks passed in exact arithmetic. The disconnected-loop guard also passed. These fixtures verify algebra and finite counts; the insertion and matrix arguments above establish the all-length inequalities. They certify no asymptotic exponent, Lean/kernel verification or official acceptance.
+

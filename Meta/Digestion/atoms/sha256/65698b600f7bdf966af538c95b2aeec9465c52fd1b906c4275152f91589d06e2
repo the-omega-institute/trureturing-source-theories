@@ -1,0 +1,10 @@
+**Theorem 97.2 (Frequency localization of actual spectral windows).** Let $F_{\delta,n}$ project onto surviving Fourier labels $|k|\le n$ in each orientation. For $n\ge0$ and every $Y>0$ with $a_Y=a-r(1+\delta)(\cosh Y-1)>0$,
+$$
+\begin{gathered}
+ \sum_\nu\|(I-F_{\delta,n})P_{\delta,\nu,j}\|_{\rm F}^2\le2^{j+1}\tau_\delta(n),\\
+ \tau_\delta(n)=2(a/a_Y)^9\exp\{T\log(1+g_\delta(Y))-2(n+1)Y\},\qquad
+ g_\delta(Y)=\frac{r^2(1+\delta)^2\sinh^2Y}{4a_Y}.
+\end{gathered}
+$$
+**Proof.** Pair $G_\delta\succeq2^{-j-1}P_{\delta,\nu,j}$ with the positive projection $I-F_{\delta,n}$ and sum traces. The remaining trace is a literal sum of squared weighted high Fourier columns, bounded by Lemma 93.1; deleting columns only decreases it. Leakage is exponentially small when $2(n+1)Y-T\log(1+g_\delta(Y))-(j+1)\log2$ has a positive linear margin. This neither diagonalizes the Gram nor identifies Fourier coordinates with physical eigenmodes, and alone does not prove Theorem 97.1's source bound. $\square$
+

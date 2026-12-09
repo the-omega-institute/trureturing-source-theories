@@ -4845,3 +4845,110 @@ The independently rerun standard-library `mps/replay.py` has SHA-256 `63d18da12f
 The upper endpoint of the joint-energy bracket remains open as a limit. The unresolved §94 estimate requires weighted coupling control above the physical ridge and quantitative control of the remaining positive joint spectrum.
 
 ## 追加锚（本行以下为增补区）
+
+## 97. Weighted spectral windows and bounded physical conic selectors
+
+This append audits and develops `moving-pole-weighted-modes-20261210/mps/proof.txt` and its exact certificate against §§89–96 at Theory pin `8c20818deaa895b12abf943b6530a199cd12a163`. Every assertion below concerns one true block at $h=1$ in the original positive-real stationary experiment. The rate-$E$ upper bound and a slower infinite subsequence both remain unproved.
+
+Keep $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)>0$, $p_*=e^{-ET}$ and $E\le158/3110321$. Use the physical chart and Definition 94.1 exactly as in §96: an edge $(i,j)$ means $j\to i$; all nine endpoints and their 64 admissible masks are retained. For $\nu=(z,\epsilon)$,
+$$
+ n=2m+\epsilon,\quad d=(T-|\epsilon|)/2,\quad\alpha_\epsilon=(a/3)^{|\epsilon|},\qquad
+ f_{\ell,T,\nu}(\theta)[n]=3^{-1/2}\sqrt{N_z(n)}\prod_e q_{\ell,e}(e^{\mathrm i\theta})^{m_e}
+ =\sum_{k=-d}^d a_{\ell,T,\nu,k}[n]e^{\mathrm i k\theta}.
+$$
+Here $N_z(n)$ counts actual legal paths, $\ell\in\{+,-,1\}$, $w_+=w_-=1/2$, and $w_1=1$ after merging the alternative's duplicate circle. Each component has one angle shared by its entire path; the hypothesis frames are independent. Count coordinates are the common isometry (90.6), not a full-count measurement. Only the original parity instrument is used physically; there is no onsite phase extension or new internal preparation.
+
+The columns of $W_{\delta,\nu}$ are $\sqrt{\alpha_\epsilon w_\ell}\,a_{\ell,T,\nu,k}$ with exactly the §92 deletion and $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. Set $G_\delta=W_\delta^*W_\delta$, $D=W_0^*W_1$, $G=\begin{pmatrix}G_0&D\\D^*&G_1\end{pmatrix}$ and $Q_\delta=\bigoplus_\nu W_\delta W_\delta^*$. Sector indices are suppressed in local formulas. Orientations occupy the same physical sector, with all their interactions retained; sector masses are never normalized. All rate logarithms are natural.
+
+**Theorem 97.1 (Exact weighted above-ridge window criterion).** Let $P_\delta^>=\mathbf1_{(p_*,1]}(G_\delta)$ and let $Q_\delta^>$ be the corresponding physical spectral deletion, synthesized by $W_\delta P_\delta^>$. Put
+$$
+\begin{gathered}
+ J_T=\lfloor ET/\log2\rfloor,\qquad P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p_*,1]}(G_{\delta,\nu}),\quad0\le j\le J_T,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{1,\nu,l}\|_{\rm F}^2,\qquad V_T=\max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l},\\
+ m_T=576\big[2(2n_0+1)+(2n_1+1)\big].
+\end{gathered}
+$$
+Empty bands contribute zero, including the possible last band at an exact dyadic ridge. Then
+$$
+ V_T/3\le K_{p_*}(Q_0^>,Q_1^>)\le1152(J_T+1)^2V_T,\qquad
+ 0\le K_p(Q_0,Q_1)-K_p(Q_0^>,Q_1^>)\le m_Tp_*\quad(p\ge0).
+$$
+Consequently the unchanged §94 rate target is equivalent to $V_T\le e^{-ET+o(T)}$, or equivalently
+$$
+ Z_{\nu,j,l}\le\exp\{-ET-\min(j,l)\log2+o(T)\}
+$$
+with one remainder uniform over all sectors and bands. The deletion error is rate $E$, not asserted to be $o(e^{-ET})$.
+
+**Proof.** Physical eigenvalues are at most one. In a band pair, write $m=\min(j,l)$. Its denominator satisfies $2^{-m-1}<\lambda+\mu+p_*\le3\,2^{-m}$. In the class eigenbases, $|D_{ab}|^2=\lambda_a\mu_b|\langle p_a,q_b\rangle|^2$ by Theorem 96.4. Thus its contribution lies between $2^m Z/3$ and $2^{m+1}Z$. Sum at most $576(J_T+1)^2$ nonnegative contributions. The same theorem bounds the commuting deletion by its actual discarded trace, at most $m_Tp_*$. Apply Corollary 94.5. In particular, the bare estimate $\sum_\nu\|D_\nu\|_{\rm F}^2=e^{-ET+o(T)}$ lacks the extra window weight. $\square$
+
+**Theorem 97.2 (Frequency localization of actual spectral windows).** Let $F_{\delta,n}$ project onto surviving Fourier labels $|k|\le n$ in each orientation. For $n\ge0$ and every $Y>0$ with $a_Y=a-r(1+\delta)(\cosh Y-1)>0$,
+$$
+\begin{gathered}
+ \sum_\nu\|(I-F_{\delta,n})P_{\delta,\nu,j}\|_{\rm F}^2\le2^{j+1}\tau_\delta(n),\\
+ \tau_\delta(n)=2(a/a_Y)^9\exp\{T\log(1+g_\delta(Y))-2(n+1)Y\},\qquad
+ g_\delta(Y)=\frac{r^2(1+\delta)^2\sinh^2Y}{4a_Y}.
+\end{gathered}
+$$
+**Proof.** Pair $G_\delta\succeq2^{-j-1}P_{\delta,\nu,j}$ with the positive projection $I-F_{\delta,n}$ and sum traces. The remaining trace is a literal sum of squared weighted high Fourier columns, bounded by Lemma 93.1; deleting columns only decreases it. Leakage is exponentially small when $2(n+1)Y-T\log(1+g_\delta(Y))-(j+1)\log2$ has a positive linear margin. This neither diagonalizes the Gram nor identifies Fourier coordinates with physical eigenmodes, and alone does not prove Theorem 97.1's source bound. $\square$
+
+**Theorem 97.3 (Bounded selectors using actual path multiplicities).** Put $d_v=q_{vv}$, $L=1+2r=77/75$, $\omega=e^{2\pi\mathrm i/3}$ and
+$$
+ \tau=(d_0+d_1+d_2)/L=1,\qquad x=(2/r)\sum_v\omega^vd_v=(1+\delta)\zeta,\qquad
+ y=(2/r)\sum_v\omega^{-v}d_v=(1+\delta)\zeta^{-1}.
+$$
+The homogeneous quadratics $s_0=(4\tau^2-xy)/3$ and $s_1=(xy-\tau^2)/3$ are the class indicators on both null orientations and the merged alternative. Writing $s_\delta(q)=\sum_s c_{\delta,s}q^s$ over the six degree-two loop monomials, their exact coefficient absolute sums and comparison constant are
+$$
+ C_0=45000+4(75/77)^2,\qquad C_1=45000+(75/77)^2,\qquad
+ c_{\rm sel}=(C_0^2+C_1^2)^{-1}=\frac{35153041}{142384824369140625}.
+$$
+For $T\ge4$, let $V$ restrict length-$(T-4)$ count rows to paths visiting all three vertices. On these rows define
+$$
+ (R_su)[n']=\sqrt{\frac{N_z(n')}{N_z(n'+2s)}}\,u[n'+2s],\qquad
+ L_\delta=\sum_s c_{\delta,s}R_s.
+$$
+Then $\|R_s\|\le1$, $\|L_\delta\|\le C_\delta$ and
+$$
+ L_0f_{\pm,T}=Vf_{\pm,T-4},\quad L_0f_{1,T}=0,\qquad
+ L_1f_{\pm,T}=0,\quad L_1f_{1,T}=Vf_{1,T-4}.
+$$
+**Proof.** The diagonal chart gives $xy=(4/r^2)(\sum_vd_v^2-\sum_{u<v}d_ud_v)$ and $\tau^2=(75/77)^2(\sum_vd_v^2+2\sum_{u<v}d_ud_v)$, proving the indicators and constants. For a fully visiting path of counts $n'$, insert $2s_v$ loops at the first occurrence of vertex $v$. Deleting those initial inserted loops recovers the path, proving the actual injection $N_z(n'+2s)\ge N_z(n')>0$. Distinct $n'$ map to distinct count coordinates, so $R_s$ is a contraction. Its multiplicity roots cancel exactly in $R_sf_{\ell,T}=q_\ell^sVf_{\ell,T-4}$, proving the identities. Both sides retain the single factor $3^{-1/2}$; coefficient extraction preserves $\sqrt{\alpha_\epsilon w_\ell}$ since the mask and masses are unchanged. Without $V$ the injection fails: a path missing a vertex cannot acquire a disconnected loop there. These operators prove inequalities and introduce no physical measurement. $\square$
+
+**Theorem 97.4 (Four-edge-shortened Gram comparison and rate error).** For $T\ge40$ form $W_\delta^-$ at length $T-4$ using exactly the length-$T$ column labels, cutoffs and weights, with a zero column outside the shorter degree. These central labels also survive the shorter §92 deletion. Set
+$$
+ B_\delta=(W_\delta^-)^*W_\delta^-,\qquad B_\delta^V=(VW_\delta^-)^*(VW_\delta^-),\qquad
+ \varepsilon_T=4(17/25)^{T-4}.
+$$
+In each original sector,
+$$
+ G\succeq c_{\rm sel}\operatorname{diag}(B_0^V,B_1^V),\qquad
+ B_\delta-B_\delta^V\succeq0,\qquad \sum_{\delta,\nu}\operatorname{Tr}(B_\delta-B_\delta^V)\le\varepsilon_T,
+$$
+and hence $G\succeq c_{\rm sel}\operatorname{diag}(B_0,B_1)-c_{\rm sel}\varepsilon_TI$. With $A_\delta(t)=G_\delta+tI$, its actual Schur complements satisfy
+$$
+ S_1(t)=A_1(t)-D^*A_0(t)^{-1}D\succeq tI+c_{\rm sel}B_1^V,\qquad
+ S_0(t)\succeq tI+c_{\rm sel}B_0^V.
+$$
+Put $\bar d_T=192\cdot9(T+1)$, $M_T=\max\{1,\lceil(ET+\log\bar d_T)/\log2\rceil\}$ and $t_j=2^{-j}$. For all sufficiently large $T$, uniformly for $1\le j\le M_T$,
+$$
+ G+t_jI\succeq c_{\rm sel}\operatorname{diag}(B_0,B_1)+(t_j/2)I,\qquad
+ S_\delta(t_j)\succeq c_{\rm sel}B_\delta+(t_j/2)I.
+$$
+**Proof.** Apply both selectors to $W_0u_0+W_1u_1$ and sum squared norms; Theorem 97.3 gives the first inequality, including the null-orientation interaction. By Parseval, the omitted trace is bounded by the physical probability of missing a vertex, because $\alpha_\epsilon\le\prod_eq_e^{\epsilon_e}$. For a specified missing vertex the stationary start avoids it with probability $2/3$, and each later transition avoids it with probability at most $1-a/3=17/25$. Union over three vertices and sum the two classes gives $\varepsilon_T$. Each positive local error has norm at most this global trace. Minimizing the joint quadratic form over the other class proves the Schur bounds with full feedback. Finally $t_j\ge p_*/(2\bar d_T)$ and $-\log(17/25)\ge8/25>E$, so $c_{\rm sel}\varepsilon_T/t_j\to0$. The shortened cutoff remains the length-$T$ cutoff, not its rerounded length-$(T-4)$ value. $\square$
+
+**Theorem 97.5 (Weighted source upper bound retaining Schur feedback).** Define $C_\delta(t)=tI+c_{\rm sel}B_\delta^V$ and $H(t)=[(G+tI)^{-1}]_{01}$. Then
+$$
+ t^3\|H(t)\|_{\rm F}^2\le\psi_\nu(t):=\min\left\{
+ t^2\|A_0(t)^{-1}D C_1(t)^{-1/2}\|_{\rm F}^2,
+ t^2\|C_0(t)^{-1/2}D A_1(t)^{-1}\|_{\rm F}^2\right\}.
+$$
+Thus $\Xi_T(M_T)\le\Psi_T:=\sum_\nu\sum_{j=1}^{M_T}\psi_\nu(t_j)$, and $\Psi_T\le e^{-ET+o(T)}$ suffices for the original rate target.
+
+**Proof.** Schur inversion gives $H=-A_0^{-1}DS_1^{-1}$. Since $S_1\succeq C_1\succeq tI$, the matrix $U=C_1^{1/2}S_1^{-1}C_1^{1/2}$ is a positive contraction. Factor $H=-A_0^{-1}DC_1^{-1/2}UC_1^{-1/2}$ to obtain $\|H\|_{\rm F}\le t^{-1/2}\|A_0^{-1}DC_1^{-1/2}\|_{\rm F}$. The symmetric expression gives the other bound. This uses no squaring of a Loewner inequality. Sum and apply Corollary 94.5. $\square$
+
+Theorems 97.4–97.5 also hold after above-ridge deletion: use the synthesis $W_\delta P_\delta^>$ on $\operatorname{ran}P_\delta^>$, replace $D$ by $P_0^>DP_1^>$ and compress $B_\delta^V$ by the same projections. Congruence proves the comparison. Apply Schur inversion to this new joint Gram's own resolvent, not a block of the old inverse. The proof of Theorem 94.4 applies to this pair: its dimension is no larger and its bare-overlap tail is at most $R^2e^{-ET}$. Hence a rate-$E$ bound for the resulting $\Psi_T^>$ suffices, after adding Theorem 97.1's $m_Tp_*$ error, for the full coefficient and original Haar targets.
+
+The precise remaining issue is to prove Theorem 97.1's uniformly weighted projected-source bounds, or the sufficient estimate $\Psi_T^>\le e^{-ET+o(T)}$ (alternatively $\Psi_T\le e^{-ET+o(T)}$). The bounded selectors move positive-spectrum control to explicit visiting covariances four edges earlier; they provide no proved subexponential lower bound for $\inf_{u\ne0}u^*B_\delta^Vu/(u^*G_\delta u)$ on above-ridge labels. Even such an angle-gap bound alone would not supply the missing source weights. Full rank, Fourier localization, unweighted row-span identities and the bare overlap cannot be promoted to this estimate; no continuous unitary angle-shift covariance on count space has been established. The §96.5 exponent bracket remains $E/2$ through $E$. Conversely $V_T\ge e^{-bT-o(T)}$ infinitely often for fixed $b<E$ would give a slower certificate: the proof of Proposition 94.6 yields $K_{H,p_*}\ge K_{p_*}(Q_0,Q_1)-\varepsilon_{\rm par}$ with $\varepsilon_{\rm par}=o(e^{-ET})$. No such lower certificate is proved here.
+
+The standard-library replay `mps/replay.py`, SHA-256 `9e6fd57c52b6d856b3c8705763fb646e110af580230038169a630dd898943515`, was independently rerun and its JSON exactly matched `mps/certificate.json`: 6 selector identities, 270 weighted row-polynomial checks, 6930 positive multiplicity comparisons at shorter lengths 4, 5 and 6, all endpoint/mask and both-parity guards, and 256 scalar window checks passed in exact arithmetic. The disconnected-loop guard also passed. These fixtures verify algebra and finite counts; the insertion and matrix arguments above establish the all-length inequalities. They certify no asymptotic exponent, Lean/kernel verification or official acceptance.
+
+## 追加锚（本行以下为增补区）

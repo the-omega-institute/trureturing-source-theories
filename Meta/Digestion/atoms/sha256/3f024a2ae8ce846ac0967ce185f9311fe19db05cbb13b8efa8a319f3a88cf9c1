@@ -1,0 +1,21 @@
+**Theorem 97.1 (Exact weighted above-ridge window criterion).** Let $P_\delta^>=\mathbf1_{(p_*,1]}(G_\delta)$ and let $Q_\delta^>$ be the corresponding physical spectral deletion, synthesized by $W_\delta P_\delta^>$. Put
+$$
+\begin{gathered}
+ J_T=\lfloor ET/\log2\rfloor,\qquad P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p_*,1]}(G_{\delta,\nu}),\quad0\le j\le J_T,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{1,\nu,l}\|_{\rm F}^2,\qquad V_T=\max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l},\\
+ m_T=576\big[2(2n_0+1)+(2n_1+1)\big].
+\end{gathered}
+$$
+Empty bands contribute zero, including the possible last band at an exact dyadic ridge. Then
+$$
+ V_T/3\le K_{p_*}(Q_0^>,Q_1^>)\le1152(J_T+1)^2V_T,\qquad
+ 0\le K_p(Q_0,Q_1)-K_p(Q_0^>,Q_1^>)\le m_Tp_*\quad(p\ge0).
+$$
+Consequently the unchanged §94 rate target is equivalent to $V_T\le e^{-ET+o(T)}$, or equivalently
+$$
+ Z_{\nu,j,l}\le\exp\{-ET-\min(j,l)\log2+o(T)\}
+$$
+with one remainder uniform over all sectors and bands. The deletion error is rate $E$, not asserted to be $o(e^{-ET})$.
+
+**Proof.** Physical eigenvalues are at most one. In a band pair, write $m=\min(j,l)$. Its denominator satisfies $2^{-m-1}<\lambda+\mu+p_*\le3\,2^{-m}$. In the class eigenbases, $|D_{ab}|^2=\lambda_a\mu_b|\langle p_a,q_b\rangle|^2$ by Theorem 96.4. Thus its contribution lies between $2^m Z/3$ and $2^{m+1}Z$. Sum at most $576(J_T+1)^2$ nonnegative contributions. The same theorem bounds the commuting deletion by its actual discarded trace, at most $m_Tp_*$. Apply Corollary 94.5. In particular, the bare estimate $\sum_\nu\|D_\nu\|_{\rm F}^2=e^{-ET+o(T)}$ lacks the extra window weight. $\square$
+
