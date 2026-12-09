@@ -1,0 +1,8 @@
+## 67. Recovering distributed cross cables with unknown thermal lengths
+
+Let every vertex of a finite connected labelled bipartite multigraph belong to a measured part, denoted $\mathsf P$ or $\mathsf Q$. The vertex heat capacities $m_i>0$ and absolute port calibrations are given. On an edge $e$ of positive physical length $L_e$, take positive constant conductivity $\kappa_e$ and heat capacity density $\mu_e$. Set
+$$
+ a_e=\sqrt{\kappa_e\mu_e},\qquad b_e=L_e\sqrt{\mu_e/\kappa_e}.
+$$
+Here $a_e$ is thermal effusivity in the one-dimensional cable model and $b_e$ is thermal length. At each endpoint pair, combine parallel edges of equal thermal length by summing their effusivities. Write $a_{ij}(b)$ for the resulting sum at length $b$, with value zero when absent, and $u_i=g_i/m_i$ for the normalized nonnegative Robin ground.
+

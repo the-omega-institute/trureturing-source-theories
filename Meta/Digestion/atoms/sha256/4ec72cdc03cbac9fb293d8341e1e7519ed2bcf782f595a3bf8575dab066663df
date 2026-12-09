@@ -1,0 +1,8 @@
+**Corollary 67.2 (Known observation leads at degree-one ports).**
+Attach one known positive cable to each core vertex, terminating in an individually named boundary port. If the core capacities and the lead thermal data are given, the complete cross Dirichlet-to-Neumann data between opposite sets of tips determine the same unknown core aggregate cables. For the ground classification, use the incident coefficients above with the known lead's effusivity and thermal length added on its core vertex.
+
+**Proof.**
+The physical Schur complement over core vertices has off-diagonal tip block equal to the negative of the loaded core cross impedance multiplied on both sides by known diagonal conormal couplings. Each coupling is positive in absolute value at every positive shift. Tip grounds and tip storage contribute diagonal terms only. Thus one reads the loaded core cross block exactly, with the core diagonal load $a_{\rm lead} z\coth(b_{\rm lead}z)$ added before normalization at each vertex. This additive term fits the same analytic expansion. The direct cross coefficient and the ground-shift argument are unchanged, while the independence argument reads the total lengthwise diagonal coefficients. The same Schur inverse shows that a single tip self-response breaks any remaining exchange. $\square$
+
+The reconstruction concerns the physical metric-graph cable model. Smooth-manifold disjoint-boundary inverse problems have separate geometry and observation hypotheses. [Daudé–Kamran–Nicoleau](https://arxiv.org/abs/1701.09056v2) · [Daudé–Enciso–Helffer–Kamran–Nicoleau](https://arxiv.org/abs/2606.29233v2)
+
