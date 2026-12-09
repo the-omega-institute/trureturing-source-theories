@@ -1,0 +1,37 @@
+**Theorem 192.1 (Exact periodic value and its optimal quadratic gap).** For each integer $P\ge2$, let $a$ range from $\lceil P/3\rceil$ to $\lfloor P/2\rfloor$ and set $c=P-a$. Let $b$ range over the floor and ceiling of $a\theta$ and $d$ over the floor and ceiling of $c\theta$. Put $u=a\theta-b$, $v=c\theta-d$ and
+$$
+H(u,v)=\max\{u+v,\ v-2u,\ u-2v\}.
+$$
+Then
+$$
+V_P=-\frac{1}{3P}\min_{a,b,d}H(u,v)<0,
+\qquad
+\liminf_{P\to\infty}P^2(-V_P)=\frac{1}{3\sqrt2}.
+$$
+The same values hold for every prescribed pair of starts. The exact value $V_P$ can be computed in time polynomial in the binary input length of $P$.
+
+*Proof.* Every closed physical period has $a$ first-coordinate moves and $c$ second-coordinate moves, with $a\le c\le 2a$. Every such pair is realized by concatenating $c-a$ three-edge rounds and $2a-c$ two-edge rounds. Cyclic permutation puts a closed period at vertex $A$. If a word uses $b,d$ negative signs in the respective coordinates, the three constant-state Bob responses have costs $-(u+v)/3,(2u-v)/3,(2v-u)/3$ per period. The maximum expression $H$ therefore gives an upper payoff bound of $-H/(3P)$. A prescribed Bob start can reach any of the three Bob vertices at the cost of a bounded prefix.
+
+To minimize $H$, it suffices to use the two stated roundings in each coordinate. Write $f=\{a\theta\}$ and $g=\{c\theta\}$, both strictly between zero and one. If $f+g\le1$, the pair $(f,g)$ has $H\le1$. If $f+g>1$ and $g\le2f,\ f\le2g$, the pair $(f-1,g-1)$ has $H\le1$. Otherwise, if $g>2f$, use $(f,g-1)$. In this case $2g-f>f+g>1$, giving $f-2(g-1)<1$, and the other two expressions are also at most one. If $f>2g$, exchange the coordinates. The sublevel set $H\le1$ is the triangle with vertices $(1,0),(0,1),(-1,-1)$. In particular it is contained in $[-1,1]^2$, which admits only the two roundings per coordinate.
+
+For each chosen rounding pair take phases $x,y\in[0,1)$ such that $\lfloor x+a\theta\rfloor=b$, $\lfloor y+c\theta\rfloor=d$. Such phases are chosen independently. Use any compatible skeleton of rounds and the wrap sign that keeps the updated phase in $[0,1)$. The sign counts are $b,d$ by telescoping the rotations. By the diagonal-minimum criterion of Theorem 191.1 the whole period is tight from a finite artificial row $s$ of phase $(x,y)$. Its min-plus period matrix $M$ obeys
+$$
+\min_i(s_i+M_{ij})=s_j+D_j,\qquad
+D=\frac13(-u-v,\ 2u-v,\ 2v-u).
+$$
+Every path across the period from $i$ to $j$ consequently costs at least $s_j-s_i+D_j$. Across repeated periods the potentials telescope and $D_j\ge-H/3$. This proves the matching lower bound for all legal Bob paths. The finitely many possible terminal prefixes contribute bounded cost. A prescribed Alice start can reach $A$ in a finite prefix, and the bound holds with any Bob state at the period boundary. Since $a\theta$ is irrational, $u\ne0$. In fact $H(u,v)\ge |u|$ for all $u,v$: for $u\ge0$, average the first and third expressions with weights $2/3,1/3$; for $u\le0$, average the second and third with weights $2/3,1/3$.
+
+For a minimizing triple, $|u|\le1$. The conjugate of $u$ is $u-2\sqrt2 a$, and their product is a nonzero integer. It follows that
+$$
+P^2(-V_P)\ \ge\ \frac{P}{3(2\sqrt2 a+1)}\ \ge\ \frac{2a}{3(2\sqrt2 a+1)}.
+$$
+As $P$ tends to infinity so does $a$. Conversely, use odd convergents $p_n/q_n$ of Theorem 191.1. They satisfy $q_n\theta-p_n=-\theta^{n+1}$ and $q_n\theta^{n+1}\to1/(2\sqrt2)$. At $P=2q_n$ take $a=c=q_n$ and $b=d=p_n$. The matching periodic construction gives $H=\theta^{n+1}$, proving the liminf.
+
+For the complexity claim, allow all integer sign counts $0\le b\le a$ and $0\le d\le c$ in the minimization. The rounding proof preserves its value. Any two of the three affine expressions, evaluated at any two feasible triples, differ by $A+B\sqrt2$ with integer $|A|,|B|\le10P$. If this is nonzero, the conjugate bound and integral norm give
+$$
+|A+B\sqrt2|\ge\frac1{(10+10\sqrt2)P}.
+$$
+A rational approximation to $\sqrt2$ within $1/(1000P^2)$, computed by integer square root, preserves all orders and ties in these finite lists. With this replacement, clear denominators and minimize a fourth integer variable bounding the three affine expressions from above. Fixed-dimensional integer linear optimization runs in polynomial bit time. Evaluating the minimizing triple in $\mathbb Q(\sqrt2)$ recovers the exact physical value. [Lenstra, Integer programming with a fixed number of variables](https://doi.org/10.1287/moor.8.4.538) $\square$
+
+Thus the original closed threshold zero in this primitive pair is attained by the unrestricted game, while every declared finite period has a strictly negative value. The exact fixed-period computation applies to the matrices of Theorem 191.1. Exact values and field membership for arbitrary primitive pairs remain open. [Meyerovitch–Young, arXiv:2603.21449v1, Question 6.1](https://arxiv.org/html/2603.21449v1#S6) · [Exact period replay](../q61-primitive-period-envelope-192/replay.py)
+

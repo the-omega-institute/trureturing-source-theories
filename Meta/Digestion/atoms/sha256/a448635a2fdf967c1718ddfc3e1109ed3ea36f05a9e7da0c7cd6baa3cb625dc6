@@ -1,0 +1,4 @@
+## 192. Exact optimization at a prescribed physical period
+
+Use the primitive pair and literal payoffs of Theorem 191.1, with $\theta=\sqrt2-1$. The period length counts physical Alice edges. Write $V_P$ for the supremum of the asymptotic minimum average payoff over Alice plays that repeat a closed word of declared length $P$ after a finite prefix. The repeated word may have a smaller minimal period dividing $P$. Bob minimizes offline with free terminal vertices and with either a prescribed or a free initial vertex.
+
