@@ -1,0 +1,90 @@
+**Corollary 184.2 (All nine exact capped weighted returns).**
+Take $p=(\sqrt2-1)/2$, $q=(3-\sqrt2)/2$, $w=2/5$, $t=3/10$.
+The physical matrices (184.1) become
+
+$$
+Q_+=\begin{pmatrix}(\sqrt2-1)/4&(1-\sqrt2)/4\\
+(5-\sqrt2)/4&(1-\sqrt2)/4\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}(\sqrt2-3)/4&(\sqrt2-3)/4\\
+(1+\sqrt2)/4&(3-\sqrt2)/4\end{pmatrix},\qquad
+Q_c=\begin{pmatrix}4/5&-1/5\\4/5&1/5\end{pmatrix}.
+$$
+
+Then $a=1/10$, $V=r=1/5$, $\Lambda_*=3/10$,
+$U_{\rm uncut}\le3/20$ and $V-U_{\rm uncut}\ge\delta=1/20$.
+Neither endpoint slope minimizes the cap:
+$\Lambda(\pm1/2)=q/2=(3-\sqrt2)/4>3/10$.
+In seed order $0,1,3/5$, all weighted return suprema are as follows;
+each entry includes an attaining physical word.
+
+| Source $A$ | Target $0$ | Target $1$ | Target $3/5$ |
+| --- | --- | --- | --- |
+| $0$ | $p-4/5$; `c--` | $-1/10-p/2$; `c+` | $p/2-1/5$; `c-cc` |
+| $1$ | $p-9/10$; `--` | $-1/5-p/2$; `+` | $p/2-3/10$; `-cc` |
+| $3/5$ | $p/2-2/5$; `-` | $-1/5-p$; `++` | $0$; `c` |
+
+*Proof.* For each seed $A$, initialize $B_0(A)=0$, with missing
+entries equal to $-\infty$. Here $B_n(x)$ is the largest gain of an
+entirely uncut length-$n$ word from $A$ ending at $x$. The exact
+finite recurrence is
+
+$$
+\begin{aligned}
+B_{n+1}(y)&=\max_{x,e:\ x\in I_e,\ f_e(x)=y}
+                 \bigl(B_n(x)+g_e(x)\bigr),\\
+C_{n+1}(A,B)&=\max_{x,e:\ x\notin I_e,\ f_e(x)=B}
+                 \bigl(B_n(x)+g_e(x)-r(n+1)\bigr).
+\end{aligned}
+\tag{184.8}
+$$
+
+At equal duration and difference, retaining only the largest gain
+preserves every possible future map and increment. Induction therefore
+proves that (184.8) keeps exactly the best uncut prefixes and strict
+first-reset exits. Taking $\max_{1\le L\le19}C_L(A,B)$ gives the
+displayed table. Every listed witness has precisely its last edge
+strictly cut. Their least centered gain is $W=p-9/10$, and
+
+$$
+D=\left\lfloor\frac{t-W}{\delta}\right\rfloor
+ =\lfloor24-20p\rfloor=\lfloor34-10\sqrt2\rfloor=19.
+$$
+
+For every omitted physical duration $L\ge20$, (184.7) gives
+$G-rL\le-7/10<W$, since $p>1/5$. Thus the capped calculation is the
+full nine-entry envelope, rather than a search with an empirical
+stopping length. All entries are negative except
+$E_r(3/5,3/5)=0$, attained by $c$; reset-cycle deletion together with
+(184.6) gives another reading of the upper value bound. Repetition of
+$c$ supplies its physical lower bound at every horizon. $\square$
+
+The source is `../q61/independent-proof.txt` and its `exact-replay.py`,
+relative to the local `q61-publication` directory. The read-only Theory
+basis is commit `b4af1eba906373a6141c6fbb729091044919488b` of
+`trureturing-source-theories`. The replay was re-executed with exact
+rational pairs for $a+b\sqrt2$, and its result matched the supplied
+JSON byte for byte. It verifies (184.8) through duration 19, all nine
+formulas and witnesses, 15 based simple reset cycles, 1,092 Alice
+words against 111,972 complete Bob paths through horizon six, 13
+literal uncut-loss cell/contact tests, and 2,049 distinct zero-start
+rotation states. These finite checks corroborate the recurrence;
+infinitude, the parameter-family value and exclusion of all longer
+returns follow from the proofs above. Precise local file hashes and
+execution provenance accompany the manuscript in `provenance.json`.
+
+The physical normal form, orientation lift and quadratic graph are
+inherited from §§180–183 and [Continuation I, §§63–65 and
+97](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md).
+The full reflected lift does not have a common irrational phase advance
+per physical step: if its displacements belonged to $L(\beta+\mathbb Z)$,
+the pairs $-1,+1$ and $-p,+p$ would force both $2/L$ and $2p/L$ to be
+nonzero integers, contradicting irrationality of $p$. Thus no general
+synchronized-translation hypothesis is silently imported. The new
+output is this explicit family, its strict uniform margin and its
+complete weighted envelope. The offline objective and original question
+belong to [Meyerovitch–Young, v1 §4](https://arxiv.org/html/2603.21449v1#S4.E6).
+This ordinary proof and exact arithmetic calculation makes no
+formal/kernel-verification claim and gives no general resolution of
+[Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), of the entire
+strict branch in §182, or of arbitrary Bob graphs or Q6.2.
+

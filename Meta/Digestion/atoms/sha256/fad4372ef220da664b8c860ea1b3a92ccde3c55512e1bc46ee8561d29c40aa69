@@ -1,0 +1,55 @@
+**Theorem 184.1 (A three-matrix family below its optimal cycle cap).**
+Let $K=\mathbb Q(\sqrt2)$ in its positive embedding, and choose
+$p,w,t\in K$ with $0<p<1$, $p\notin\mathbb Q$, $0<w<1/2$ and
+$t>1-2w$. Put $q=1-p$. Alice has one prescribed vertex with three
+duration-one loops $+,-,c$; Bob has the complete two-state graph,
+including both loops. With Bob source as row and destination as column,
+the actual payoff matrices are
+
+$$
+Q_+=\begin{pmatrix}p/2&-p/2\\1-p/2&-p/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-q/2&-q/2\\1-q/2&q/2\end{pmatrix},\qquad
+Q_c=\begin{pmatrix}t+1/2&t-1/2\\t+1/2&t-1/2+w\end{pmatrix}.
+\tag{184.1}
+$$
+
+Alice chooses the whole word before Bob minimizes, with both Bob
+endpoints free and literal initial row $(0,0)$. Set
+
+$$
+a=\tfrac12-w,\qquad r=t-a,\qquad
+\delta=r-t/2=t/2-a>0.
+$$
+
+If $M_n$ is the largest physical score at horizon $n$, then
+
+$$
+nr-w\le M_n\le nr+a\quad(n\ge1),\qquad
+V=r<t=\Lambda_*.
+\tag{184.2}
+$$
+
+Here $\Lambda_*$ is the optimal orientation-cycle cap (182.18).
+The actual projective graph and free-terminal score set reachable
+from zero are infinite. Every uncut path, from every real input in
+$[0,1]$, has upper rate at most $t/2<V$. For each ordered pair of
+physical strict-reset seeds $Y=\{0,1,1-w\}$, the weighted first-reset
+supremum at price $r$ is an attained, effectively computable element
+of $K$.
+
+*Proof.* Actual column minima give
+
+$$
+A'_j=\min_i(A_i+Q_e(i,j)),\qquad
+x=A_0-A_1,\quad m=(A_0+A_1)/2,\quad F=m-|x|/2.
+$$
+
+Splitting an actual Bob walk at its last edge proves the offline
+minimum with both endpoints free. Write $g_e=m'-m$. Direct substitution
+in (184.1), including every endpoint tie, gives
+
+| Letter $e$ | Closed uncut guard $I_e$ | Physical map $f_e(x)$ | Mean gain $g_e(x)$ |
+| --- | --- | --- | --- |
+| $+$ | $[0,q]$ | $\operatorname{clip}_{[0,q]}(x)+p$ | $-\operatorname{dist}(x,[0,q])/2$ |
+| $-$ | $[q,1]$ | $\operatorname{clip}_{[q,1]}(x)-q$ | $-\operatorname{dist}(x,[q,1])/2$ |
+| $c$ | $[0,w]$ | $1-\operatorname{clip}_{[0,w]}(x)$ | $t-\operatorname{dist}(x,[0,w])/2$ |
