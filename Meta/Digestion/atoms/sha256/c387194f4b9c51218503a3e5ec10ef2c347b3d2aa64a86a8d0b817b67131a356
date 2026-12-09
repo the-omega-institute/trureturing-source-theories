@@ -1,0 +1,65 @@
+**Theorem 47.1 (Exact fixed cap and sharp causal growth).**
+Following this prefix, the minimum worst-case additional fixed
+query cap is $4$ at $b=0$ and $12b+2$ at $b\ge1$.
+The adaptive cap is $4$ at $b=0$ and lies in $[7b+2,7b+6]$
+for $b\ge1$. These conclusions hold for pointwise almost-sure
+exact policies with private randomness and a uniform hard cap.
+They hold for recovering the gain, its zero test, or its image
+in a cyclic quotient of order dividing $d$ in which $\delta$
+has nonzero image.
+
+**Proof.** A set of queried horizontal segments gives a nonnegative
+integer weight on each nuisance path. On each vertical its weight
+is zero or one. Let $D$ be the shortest weighted path between
+$A=a^+$ and $B=b^+$. The minimum number of queried coordinates
+that forces $D\ge\ell$ is $4$ for $\ell=1$ and $6\ell-4$ for
+$2\le\ell\le2b+1$. To prove the lower bound, use the potential
+$f(z)=\min(\ell,\operatorname{dist}(A,z))$. It has $f(A)=0$,
+$f(B)=\ell$, and adjacent potential differences bounded by the
+assigned edge weights. The three edge-disjoint top routes cost
+at least $3\ell$. Put $x=f(a^-)$ and $y=\ell-f(b^-)$. Each lies
+in $\{0,1\}$. The three lower routes then cost at least
+$3\max(\ell-x-y,0)$, and the terminal verticals cost at least
+$x+y$. Their sum gives the claimed bound. For $\ell\ge2$ take
+the potentials $0,\ell,1,\ell-1$ at $a^+,b^+,a^-,b^-$ and
+value one at both copies of $c,d$. Taking absolute drops as
+the query counts attains $6\ell-4$ within the physical path
+capacities. For $\ell=1$, query the four edges at $b^+$.
+
+The selected Hamming distance between the two labels is exactly $D$.
+Indeed the support of their current difference must connect $A$ to
+$B$, by summing the divergence over the support component containing
+$A$. Conversely any terminal path closes through $U_{ab}$ to give
+an integral unit-gain cycle. Multiplication by an integral representative
+of $\delta$ realizes the selected weight of the path in the other
+label. Thus fixed correction with $b$ remaining errors needs
+$D\ge2b+1$. At smaller distance the two Hamming balls intersect,
+as seen by splitting the marked path's selected disagreements into
+two sets of size at most $b$. Complete each candidate's other replies
+honestly to obtain legal static whole words with the same transcript.
+
+For the causal lower bound follow zero nuisance replies until the
+first query number $B_0$ at which every terminal path has at least
+$b+1$ hits. Before that point a path cycle in the other label
+can imitate the replies. Thus $B_0\ge6b+2$ for $b\ge1$.
+Choose a terminal path acquiring its $(b+1)$st hit at this query,
+give zero replies before it, and give the path's honest replies
+thereafter. This is a legal whole word for the path input.
+Zero still fits for the next $b-1$ queries, so the cap is at
+least $B_0+b$. All witness completions are fixed static words
+for the deterministic tree in question, since a branch is reproduced
+by answering its queried coordinates and completing honestly.
+For almost-sure exact policies choose one integral lift per residue
+circulation and intersect the finitely many probability-one success
+and cap events over all legal residue words. Any one seed in that
+intersection is a deterministic policy to which the converse applies.
+
+For the upper bound sum divergence at $a^+,a^-$. This determines
+$\alpha$ from the six incident horizontal nuisance coefficients.
+Read fresh copies of each coefficient until one reply occurs $b+1$
+times. A wrong value cannot reach this count, and $2b+1$ copies
+suffice on each path. Across the disjoint paths there are at most
+$b$ wrong replies total, so at most $7b+6$ probes are used.
+At zero residual budget the four-edge physical cut attains four.
+$\square$
+

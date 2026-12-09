@@ -1,0 +1,41 @@
+**Proposition 47.2 (The native binary continuation).**
+For $a=2,b=1,d=2,\delta=1$, the adaptive cap is exactly eleven
+after the forty-probe prefix. The fixed cap is fourteen.
+
+**Proof.** Use the fourteen nuisance coefficient types. Among their
+binary words enumerate the 256 with divergence confined to the
+two terminals. Each admits an integral lift via the original source
+cycle basis, and its terminal divergence is the label.
+Keep two candidate sets $A_0,A_1$ for zero and one nuisance
+discrepancy. If type $i$ returns $v$, put
+$A'_0=A_0\cap M_i^v$ and
+$A'_1=(A_1\cap M_i^v)\cup(A_0\cap M_i^{1-v})$, where $M_i^v$
+is the subset with honest coordinate $v$. Store used-copy counts
+and decrease the remaining horizon. A terminal state has at most
+one live label. Otherwise the win predicate is the disjunction
+over legal fresh query types of the conjunction over both replies.
+This recurrence is exact because every compatible branch extends
+to a legal static whole word. A type with constant live prediction
+is unnecessary in the worst case. After three reads of a horizontal
+coefficient all live candidates agree on its majority bit.
+The four vertical types have capacity one throughout.
+
+The exact memoized replay gives false at depth ten and true at
+depth eleven. Its generated strategy is also checked on all
+12,800 static binary nuisance worlds with zero or one discrepancy
+on the 49 physical nuisance coordinates. The fixed cap follows
+from Theorem 47.1. $\square$
+[Exact binary game replay](../smith-prism-noisy-47/binary_game.py)
+
+For the same marked torsion realization of base Theorem 5,
+$H_1(X;\mathbb Z)=\mathbb Z/p^K[u]$ and the included cycle has class
+$p^{K-1}H[u]$. Choose precision $p^\ell$ and a unit $\delta$.
+At edge qudit level $p^h$ with $h\ge K$, the two compatible
+whole words lift to cycles with distinct supported CSS labels
+on the same complex and with the same original query counts.
+For $h<K$ the supported label is constant. Thus Theorem 47.1
+transfers to the indicated supported-label and zero-test problems.
+The numerical caps in Proposition 47.2 transfer at binary precision.
+The unrestricted native adaptive problem lies outside the stipulated
+prefix.
+
