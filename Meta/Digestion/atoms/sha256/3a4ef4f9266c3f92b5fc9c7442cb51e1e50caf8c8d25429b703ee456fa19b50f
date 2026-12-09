@@ -1,0 +1,54 @@
+**Theorem 24.2 (Sharp one-sensor noise loss).**
+For $m=3,Q=24/25$, put $A=4/5$, $u=A/2$,
+$C_*=2\sqrt{\pi/5}$ and
+$$
+\kappa=\frac{C_*u\sqrt{6A}}{4(1-u^2)^{5/4}} .
+\tag{24.3}
+$$
+One exact labelled hub reading determines $d_\varepsilon$ for every
+$\varepsilon$ and $D_3$. In normalized coordinate units, for error
+at most $\eta$ and absolute loss, the minimax risk for $D_3$ at
+one predetermined hub is $\kappa\sqrt{\eta/2}+O(\eta)$.
+If a private seed chooses the single queried label and the bounded
+three-coordinate error vector is fixed before that seed, the
+minimax risk is $\kappa\sqrt{\eta/2}/3+O(\eta)$.
+
+*Proof.* Given one coordinate $x$, the other two coordinates are
+$(-x\pm\sqrt{2Q-3x^2})/2$. Permuting two hubs acts isometrically
+on the graph action with the actual prepared endpoints, so this
+solves the exact recovery assertion. Write $\Phi(x)$ for (24.2)
+under that reconstruction. It is even and locally Lipschitz in
+$(-A,A)$. At $x=A-h$ for small $h\ge0$, the minimum absolute
+coordinate is $(A-h-\sqrt{6Ah-3h^2})/2$. Hence
+$$
+\Phi(A-h)=\Phi(A)-\kappa\sqrt h+R(h)
+$$
+where $R$ is Lipschitz near zero. Indeed the expression is analytic
+in $\sqrt h$, and removing its constant and linear terms leaves
+$h$ times an analytic function of $\sqrt h$, with bounded derivative
+in $h$. Together with the interior Lipschitz bounds and the other
+endpoint by symmetry, this gives the uniform oscillation at distance
+$\delta$ as $\kappa\sqrt\delta+O(\delta)$, using
+$|\sqrt h-\sqrt{h'}|\le\sqrt{|h-h'|}$. The endpoint pair attains
+the leading constant. The midrange of feasible target values
+at each reply attains half of the oscillation at distance
+$2\eta$. A pair with the same midpoint reply proves the matching
+lower bound, also for arbitrary randomized estimates.
+
+For a private choice of one label, query uniformly and use that
+same midrange. At most one coordinate can have absolute value
+larger than any fixed $A_0\in(\sqrt{Q/2},A)$, so at least two
+labels give uniformly $O(\eta)$ errors and the exceptional label
+contributes at most one third of the fixed-hub risk.
+For the lower bound, choose uniformly a hidden label $j$ before
+the seed and use equally likely endpoint alternatives $x_j=A$
+and $x_j=A-2\eta$, with the other coordinates filled by the
+quadratic formula. In the two experiments prescribe the same
+reply $A-\eta$ at $j$ and the exact readings at other hubs.
+The independent seed queries $j$ with probability $1/3$
+after averaging over this prior. On that event the estimator
+has the same output in the two experiments. The triangle
+inequality yields one third of the fixed-hub two-point lower
+bound. Equation (24.1) gives the conversion from physical
+temperature error to $\eta$. $\square$
+

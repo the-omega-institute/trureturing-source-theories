@@ -1,0 +1,53 @@
+**Proposition 24.4 (Joint small-mass and small-noise transfer).**
+On the calibrated fixed-$m$ fibre, the approximation of the scaled
+physical graph distance by its limiting coefficient has uniform
+error $O(\log(1/\varepsilon)^{-1/2})$. For the single labelled
+$K_{2,3}$ measurement, the same leading minimax constant as for the
+limiting coefficient applies to the scaled finite-mass distance if
+the normalized observation error $\eta\to0$ and
+$\eta\log(1/\varepsilon)\to\infty$.
+
+*Proof.* Let $L=\log(1/\varepsilon)$,
+$\sigma=\exp(-\sqrt L)$, and $\beta=(1-L^{-1/2})^{-1}$.
+The uniform mobility upper bound of §23 is
+$B_e^\varepsilon(P)\le\beta c_e(z_h+\sigma)$.
+For an arbitrary physical path $P$, add $\sigma$ to each hub mass
+and divide its new mass and current by $1+m\sigma$. This preserves
+the continuity equation. The limiting path action is at most
+$\beta/(1+m\sigma)$ times the scaled physical action. Each new
+endpoint differs from its pure-leaf limit by $O(\sigma)$ and has
+hub masses at least $\sigma/(1+m\sigma)$.
+Join each pure-leaf endpoint to the new endpoint by the
+squared-parameter interpolation of §23. A fixed incidence right
+inverse gives a current proportional to the interpolation derivative
+with vector size $O(\sigma)$. The limiting mobility on its support
+is bounded below by a constant times the interpolation parameter
+times $\sigma$. Its limiting action is therefore $O(\sigma)$.
+The triangle inequality for the limiting length, obtained by
+rescaling concatenated path actions, bounds the endpoint error
+by $O(\sqrt\sigma)$. This proves the uniform lower bound
+on the scaled physical distance with error $O(L^{-1/2})$.
+
+For the upper bound, the mixed cycloid recovery of §23 with mixing
+$1/L$ and connector times $L^{-1/2}$ has scaled connector actions
+$O(L^{-1/2})$. The central mobility differs by relative
+$O(\log L/L)$, and rescaling the central time interval costs
+relative $O(L^{-1/2})$. The limit distance is uniformly
+bounded away from zero, so taking square roots gives the stated
+uniform absolute error.
+
+For any estimate, the two worst absolute losses for the finite
+scaled target and the limiting target differ by at most their
+uniform distance. Taking the two infima proves the same bound
+on the minimax risks. Under the displayed joint scale, that bound
+is $o(\sqrt\eta)$, which transfers the exact leading constant.
+$\square$
+
+The physical lift and endpoint action are inherited from §23.
+For the hidden-triple query method on a different spectral target,
+see [Metric hidden Betti sensor and frequency counts](METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md).
+The DC computation, the sharp single-coordinate noise constants
+and the positive-moment transport inversion are supplied by an
+independent ordinary proof and exact algebraic replay. The joint
+finite-mass transfer uses the uniform path comparison above.
+

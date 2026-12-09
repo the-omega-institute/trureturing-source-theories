@@ -1,0 +1,45 @@
+**Theorem 24.3 (Optimal number of exact supplementary readings).**
+For the full positive moment fibre, $m-2$ distinct exact hub
+readings suffice to recover the unordered parameters and
+$d_\varepsilon$ for every $\varepsilon$, as well as $D_m$. For
+any adaptive privately randomized rule with hard cap $k\le m-3$,
+there is a fixed input where the probability of wrong recovery
+of $D_m$ is at least
+$$
+\frac12\frac{\binom{m-k}{3}}{\binom m3}.
+\tag{24.4}
+$$
+This also holds for the unordered parameters and for the finite
+graph distance at all sufficiently small $\varepsilon>0$.
+
+*Proof.* The unobserved two roots are determined up to interchange
+by their remaining sum and sum of squares. For the lower bound
+let $c=\sqrt{Q/[m(m-1)]}$ and choose an unordered triple $J$
+uniformly before the private seed. In both alternatives put
+$c$ on every label outside $J$. In the first put the values
+$(c,c,-(m-1)c)$ on the triple. In the second rotate its centered
+vector in the plane of zero triple sum by a common small positive
+angle, toward the direction $(1,-1,0)$. The initial centered
+vector is a positive multiple of $(1,1,-2)$, orthogonal to that
+direction. Thus for sufficiently small nonzero angle the second
+of the two initially equal positive entries decreases to a
+value strictly between zero and $c$, the first increases, and
+the last entry stays below $-c$. The triple's first and second
+moments are preserved. The target $D_m$ changes by a fixed
+positive amount, independent of the label triple. The moment
+bound in the theorem's setup guarantees physical positivity.
+
+For each seed, run the rule on the common transcript returning
+$c$, padding its distinct queries to $k$ if it stops early.
+Such prefixes have physical completions from an untouched triple.
+With probability $\binom{m-k}{3}/\binom m3$ over the triple, the
+entire queried list avoids it. On that event the two alternatives
+have identical transcripts. A fair independent choice of the
+alternative then gives the error-probability lower bound (24.4)
+after averaging over the seed and triple. The same argument
+gives an absolute-loss floor of (24.4) times the target gap.
+All alternatives are chosen before the private seed. Uniform
+transport convergence and permutation symmetry transfer the
+distinct target values to the finite graph distances for
+sufficiently small $\varepsilon$. $\square$
+

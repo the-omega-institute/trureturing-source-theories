@@ -1,0 +1,16 @@
+## 24. Exact supplementary hub readout and its sharp noise modulus
+
+Use the graph transport action and the actual harmonic endpoint
+preparation of §23. For fixed $m\ge3$ and $0<Q<m/(m-1)$, allow the
+full moment fibre
+$$
+\mathcal F_m(Q)=\{x\in\mathbb R^m:\ \sum_i x_i=0,\ \sum_i x_i^2=Q\}.
+$$
+The graph is $K_{2,m}$, with edges $c_{ai}=1+x_i$, $c_{bi}=1-x_i$,
+boundary masses one and hub masses $\varepsilon\in(0,1)$. For each
+coordinate Cauchy–Schwarz on the remaining $m-1$ entries gives
+$|x_i|\le\sqrt{Q(m-1)/m}<1$. Use the leaf profiles $(2/5,3/5)$
+and $(3/5,2/5)$, harmonically extended and normalized as in §23
+with denominator $1+m\varepsilon/2$. Let $d_\varepsilon(x)$
+denote their physical graph transport distance.
+
