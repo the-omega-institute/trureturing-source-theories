@@ -1,0 +1,47 @@
+**Proposition 186.3 (A mixed boundary cycle that both simpler tests miss).**
+At $p=w$ and $t=2a$, take a simple directed five-cycle whose
+successive actual edge labels are $-,c,-,c,c$, and add a plus
+loop at each vertex. This is a primitive controller with $V=v$,
+although it has neither an alternating tight controller cycle
+nor a $c$-only controller cycle. The same five-cycle construction
+has $V<v$ when $w>p$, or when $t<2a$.
+
+*Proof.* At the stated contact $b=q$. Starting at phase $b$, the
+five successive edges give the exact tight virtual cycle
+
+$$
+b\xrightarrow{-}0\xrightarrow{c}1\xrightarrow{-}p
+ \xrightarrow{c}b\xrightarrow{c}b.
+\tag{186.17}
+$$
+
+The first four edges are uncut, including the contacts $b=q$
+and $p=w$; their gain is $2t=4v$. The last $c$ is a strict
+reset at $b>w$ but is tight, with gain $t-a=v$. Thus the whole
+period gains $5v$. From phase zero at that same controller vertex,
+one lap of this very word ends at $b$ as well, with only a finite
+initial deficit. This also directly realizes its limiting rate
+from the literal row; any prescribed controller start is covered
+by Theorem 186.2.
+
+All plus edges have positive loss. Every infinite word avoiding
+them must follow the five-cycle, which contains both minus edges
+and consecutive $c$ edges on every lap. Hence it supplies neither
+of the two simpler kinds of cycle. If $w>p$, any hypothetical
+tight repetition has phase $b$ between its consecutive $c$ edges
+and again after the second $c$; the following minus cannot be
+tight because $b<q$. If $t<2a$, the $cc$ itself cannot be tight.
+There is consequently no tight graph cycle in either case, and
+Theorem 186.2 gives the strict gap.
+
+For comparison, the superficially shorter three-cycle with labels
+$c,c,-$ and plus loops does not work, even at $p=w$, $t=2a$.
+Its proposed tight repetition from $p$ gives
+$p\to b\to b\to0$. The next lap starts $0\to1$, where the
+following $c$ is not tight. More generally a tight $cc$ forces
+its intermediate phase to $b$, after which the same obstruction
+occurs, so choosing another initial phase cannot repair it. The
+four-edge word $-,c,-,c$ in (186.17) already returns $b$ to $b$;
+the fifth $c$ uses the transition's additional tight move to
+produce the required mixed controller cycle. $\square$
+

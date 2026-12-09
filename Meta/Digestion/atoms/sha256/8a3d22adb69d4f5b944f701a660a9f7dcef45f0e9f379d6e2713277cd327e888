@@ -1,0 +1,90 @@
+**Theorem 186.4 (Critical-price control for every irrational step).**
+For the same matrices and arbitrary finite primitive Alice controller, allow
+any irrational $0<p<1$ in $K$, independently of $0<w<1/2$. Keep
+$0<t\le1-2w$, $v=t/2$, $q=1-p$, $b=1-w$, $a=1/2-w$ and the same potential
+$J$. The equality $V=v$ is decidable by a graph of at most $7N$ actual
+phase and controller pairs. A cycle gives a legal attaining periodic suffix
+from the specified fixed start. An acyclic graph gives a computable strict
+gap. Every feasible first-reset envelope entry at $v$ is attained. With
+adjusted witness floor $Z_0$ and $K_0=\lfloor-Z_0/v\rfloor$, a complete
+cutoff for representatives is $(4N+1)K_0+4N$. If $p\le1/2$ the cutoff
+improves to $4N(K_0+1)$.
+
+*Proof.* The full-domain potential inequality uses the monotonicity and range
+of $J$ for the translations and its $1/2$-Lipschitz bound for $c$. It holds
+throughout the extended parameter range. Set $l=\max(0,p-w)$ and
+$u=\min(p,w)$. Plus is never tight. A minus is tight precisely at inputs
+in $q+[l,u]$, since equality requires an uncut step with $J$ dropping
+from $v$ to zero. The tight $c$ inputs are $x\le w$ for $t<2a$ and $x\le b$
+for $t=2a$, by comparing $J(x)$ with $(x-w)/2$ on the clipping branch.
+
+If $p\le2w$, then $l\le u$ and $l+u=p$. The low band $[l,u]$ and high
+band $q+[l,u]=[1-u,1-l]$ are interchanged by the two alternating uncut
+letters. The phase set
+$$
+ S=\{b,l,u,q+l,q+u,p/2,1-p/2\}
+$$
+is closed under all available tight transitions. Indeed the three low
+phases are reflected into the three high phases. A tight minus maps
+each of those high phases into the corresponding low phase. Tight $c$
+on the high side is available only at $b$ in the transition case and
+fixes $b$. If $b$ admits a tight minus, then $b=q+l$ and that step
+outputs $l$. If $p>2w$ the tight minus domain is empty and take $S=\{b\}$.
+
+Two tight minuses cannot be consecutive, since the first outputs a phase
+with $J=0$ and the second requires $J=v$. Consecutive tight $c$ letters
+force their intermediate phase to equal $b$. An infinite tight word
+therefore either has a suffix in $S$ from a consecutive $c$ pair, or
+alternates forever. The alternating case requires $p\le2w$ and is realized
+on the two phases $p/2,1-p/2$ with the original controller path. Thus
+infinite tight words give cycles in the controller product with $S$.
+The converse is immediate from the physical tight transitions. The
+nonexpansive min-plus transfer to the literal zero row gives rate $v$
+with bounded deficit. In the acyclic case an alternating prefix has
+length less than $2N$, and the remaining suffix after the first member
+of a consecutive $c$ pair has length less than $7N$. Consequently
+$9N+1$ edges cannot be all tight from any phase. The exact
+piecewise-affine minimum over that horizon gives the strict gap by
+block summation.
+
+For the cutoff, write a feasible first-reset return's adjusted excess
+as $Z=G-vL+J(A)-J(B)$. The quantity $-Z$ is a sum of nonnegative losses.
+Each uncut plus costs at least $v$. Two consecutive uncut minuses
+together cost at least $v$, since both have zero gain and the combined
+change in $J$ is at least $-v$. Scan the uncut prefix from left to right,
+taking a plus or a disjoint pair of adjacent minuses as a separator.
+The remaining contiguous runs alternate $c$ and minus, since a pair
+of uncut $c$ letters is impossible. A contender with $Z\ge Z_0$ has at
+most $K_0$ separators, each of length at most two.
+
+Every four-letter alternating uncut block returns the literal phase
+and gains $2t=4v$, even if the individual steps are not tight. As before,
+$N+1$ positions four apart give a legal deletion between two equal
+controller states at the same physical phase. Reduce every alternating
+run to at most $4N-1$ edges. The original final strict reset is retained,
+as are its exact pre-reset phase and the centered gain. The total
+duration is at most $2K_0+(K_0+1)(4N-1)+1=(4N+1)K_0+4N$.
+When $p\le1/2$ there cannot be two consecutive uncut minuses, so all
+separators have length one and the shorter bound follows. The same
+exact feasibility check and finite enumeration give the entries over
+$K$. $\square$
+
+The ramp, width-four identities and controller-closed return
+deletion are from *Exact critical returns, finite-order tight
+deletion, and literal Bellman values* (9 December 2026), §§2–5,
+including its three-vertex replay. The seven-point closure and
+mixed five-cycle above extend that proof's strict-price equality
+test to the transition. Theorem 186.4 broadens the allowed translation
+steps and uses two successive minus letters to bound the number of
+separators once long minus runs become feasible. The physical convention and row comparison
+are inherited from §§180–185; exact marked reachability is §183.
+The external offline game and Question 6.1 are due to
+[Meyerovitch and Young, v1 §4](https://arxiv.org/html/2603.21449v1#S4.E6).
+An accompanying exact rational-pair replay checks the closed phase
+maps, controller incidence and the displayed finite examples.
+The ordinary proofs establish the all-duration statements; no
+formal or kernel verification is asserted. This section decides
+equality to $t/2$ and computes its first-reset envelopes for the
+stated family; it does not compute every lower value on the
+strict branch or settle general Q6.1.
+

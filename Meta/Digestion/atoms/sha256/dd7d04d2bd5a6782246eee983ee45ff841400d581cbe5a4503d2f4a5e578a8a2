@@ -1,0 +1,119 @@
+**Theorem 186.1 (Width-four deletion and attained first-reset entries).**
+Define the bounded ramp
+
+$$
+J(x)=\frac{t}{4a}\operatorname{clip}_{[0,2a]}(x-w).
+\tag{186.4}
+$$
+
+For named source and target states $A=(u,\alpha)$ and $B=(z,\beta)$,
+with their fixed controller vertices and $\alpha,\beta\in\{0,1,b\}$,
+let $E_v(A,B)$ be the supremum of $G-vL$ over nonempty legal words
+from $A$ to $B$ that are uncut before their last edge and strictly
+reset on that edge. Here $G$ is the sum of the actual mean increments,
+and $L$ includes the last edge. An infeasible entry is $-\infty$.
+For any nonempty collection of feasible entries, supply one actual
+witness per entry and set
+
+$$
+Z_0=\min_{\text{supplied witnesses }A\to B}
+       \{G-vL+J(\alpha)-J(\beta)\},\qquad
+D=4N\left(\left\lfloor\frac{-Z_0}{v}\right\rfloor+1\right).
+\tag{186.5}
+$$
+
+Every such entry is an attained element of $K$, obtained by enumerating
+the actual first-reset words of duration at most $D$. Alternatively,
+feasibility and witnesses can be obtained from the exact marked-start
+reachability construction of §183, retaining an uncut prefix and the
+required strict final edge. The source phase and controller vertex
+are fixed throughout this computation.
+
+*Proof.* The ramp is nondecreasing, has range $[0,v]$, and is
+$1/2$-Lipschitz. For translations $g_e\le0$, while
+$v+J(f_e(x))-J(x)\ge0$. An uncut $c$ takes $J$ from $0$ to $v$
+and gains $t=2v$. For $x>w$, its gain is
+$t-(x-w)/2\le t-J(x)$ and its output is $b$. Thus on every
+physical branch
+
+$$
+\ell_e(x):=v+J(f_e(x))-J(x)-g_e(x)\ge0.
+\tag{186.6}
+$$
+
+On an uncut minus, $x\ge q\ge b$ and $f_-(x)\le p\le w$,
+so $\ell_-=0$. An uncut $c$ also has zero loss. On an uncut
+plus, monotonicity gives $\ell_+\ge v$. In the uncut prefix,
+therefore, only plus edges need be counted as separated steps.
+Between them, the labels alternate $c,-$: an uncut $c$ outputs
+at least $b>w$, and an uncut minus outputs at most $p<q$.
+The exact four-step identities, with all contacts retained, are
+
+$$
+(c,-,c,-):x\longmapsto x\quad(0\le x\le p),\qquad
+(-,c,-,c):x\longmapsto x\quad(q\le x\le1).
+\tag{186.7}
+$$
+
+Indeed $c,-$ is the reflection $x\mapsto p-x$ on its feasible
+domain, and $-,c$ is $x\mapsto1+q-x$. For a fixed starting letter,
+the feasible prefix maps depend only on length modulo four,
+giving four registers. Every feasible alternating
+run of at least four edges therefore returns its projective input
+after four edges. In a run of length at least $4N$, the $N+1$
+positions at times $0,4,\ldots,4N$ have the same projective value.
+Two have the same controller vertex. Delete the intervening actual
+controller-closed subword. Its centered gain is zero, since tightness
+telescopes and both the phase and controller vertex return. The
+remaining edge sequence is legal, and every subsequent input, guard
+test and mean increment is unchanged. Repetition shortens each
+alternating run to at most $4N-1$ edges. This is the width-four
+register argument; equality of labels alone does not authorize a cut.
+
+For a complete return, write
+
+$$
+Z=G-vL+J(\alpha)-J(\beta)=-\sum_{j=1}^{L}\ell_{e_j}(x_{j-1}).
+\tag{186.8}
+$$
+
+The final strict reset has nonnegative loss, including at $t=2a$.
+If the prefix has $k$ plus edges, $Z\le-kv$. Any contender with
+$Z\ge Z_0$ consequently has $k\le\lfloor-Z_0/v\rfloor$.
+Reduce its $k+1$ alternating runs as above, leaving these plus
+edges and the final strict reset in place. The resulting duration is
+at most
+
+$$
+k+(k+1)(4N-1)+1=4N(k+1)\le D.
+\tag{186.9}
+$$
+
+Its exact centered gain and endpoints are unchanged. Returns with
+$Z<Z_0$ cannot beat their entry's supplied witness. Thus the finite
+enumeration gives the full supremum, including a representative of
+each witness; its gains lie in $K$.
+
+For feasibility, use a pre-exit copy of §183's marked reachability
+graph with only uncut edges. For each possible actual last-edge
+identity, allow passage to a terminal copy only on its strict exit
+domain and only when its output and target vertex equal $B$.
+Start at the named state $A$. This is the same finite-track
+reachability construction with closed prefix guards and a strict
+final comparison. Once feasibility is known, ordinary word
+enumeration finds a witness. Primitivity alone asserts neither
+first-reset feasibility nor this weighted optimization.
+
+For a concrete controller check, take
+$p=(\sqrt2-1)/2$, $w=2/5$, $t=3/20$. On vertices modulo $3$,
+let every $c$ and minus edge advance by one and put a plus loop at
+each vertex. This controller is primitive. Starting at vertex $0$
+and phase $0$, the word $(c,-)^6$ has length $12$, gain $12v$,
+and returns both vertex and phase. Its phase trace repeats
+$0,1,p,q,0$. Four edges return the phase but end at vertex $1$,
+so deleting them would break controller incidence. Twelve is the
+first positive multiple of four that closes this controller.
+In the first-reset word $(c,-)^6,-$, deleting all twelve leaves
+the single minus edge, with the same source, target $(1,0)$ and
+centered gain $-q/2-v$. $\square$
+

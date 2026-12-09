@@ -1,0 +1,134 @@
+**Theorem 186.2 (Equality or an explicit strict gap, including the transition).**
+Form the finite directed tight graph with vertices
+
+$$
+(u,s),\qquad u\in V(\mathcal A),\qquad
+s\in S:=\{0,p/2,p,b,q,1-p/2,1\},
+\tag{186.10}
+$$
+
+identifying equal phases. For each actual Alice edge $e:u\to z$,
+include $(u,s)\to(z,f_e(s))$ precisely when $\ell_e(s)=0$.
+Then the literal prescribed-start value satisfies
+
+$$
+V=v\quad\Longleftrightarrow\quad
+\text{this finite graph has a directed cycle}.
+\tag{186.11}
+$$
+
+On equality, a cycle and a finite legal controller connector give
+one predetermined physical word with bounded additive deficit at
+every horizon from the actual zero row. If the graph is acyclic,
+put $H=9N+1$. There is an explicitly computable $\lambda\in K$,
+$\lambda>0$, such that
+
+$$
+V\le v-\lambda/H.
+\tag{186.12}
+$$
+
+*Proof.* Directly from (186.3)–(186.6), the full-domain tight tests are
+
+$$
+\begin{array}{c|c}
+e&\ell_e(x)=0\\ \hline
+-&x\ge q\\
++&\text{never}\\
+c&x\le w\quad(t<2a),\qquad x\le b\quad(t=2a).
+\end{array}
+\tag{186.13}
+$$
+
+For a strict minus the loss is
+$v-J(x)+(q-x)/2>0$. A plus has loss at least $v$ on every
+input. For $c$ at $x>w$ the loss is $(x-w)/2-J(x)$: it is
+positive when $t<2a$, and at $t=2a$ it vanishes exactly up to
+$b$. In particular a tight move need not be uncut at the transition.
+Every tight minus outputs at most $p<q$, so two minuses cannot be
+consecutive. Below the transition there is no tight $cc$. At the
+transition, the first $c$ outputs at least $b$, whereas the next
+tight $c$ requires input at most $b$. Hence the phase between any
+two consecutive tight $c$ edges is exactly $b$.
+
+The set $S$ is closed under all available tight maps, for both
+prices, also when $p=w$. Its low phases obey
+$c(0)=1$, $c(p/2)=1-p/2$, $c(p)=q$. The only additional tight
+$c$ input in $S$ is $b$ at the transition, with $c(b)=b$;
+$q$ is also such an input only when $q=b$. The possible tight
+minuses send $q,1-p/2,1$ to $0,p/2,p$, respectively. A minus
+from $b$ can be tight only when $b=q$, and then sends it to $0$.
+There are no tight pluses. These statements also cover the
+coinciding phases at $p=w$.
+
+An infinite tight controller word without $cc$ alternates. Its
+same sequence of actual edges is realized on the virtual two-cycle
+$p/2\xrightarrow{c}1-p/2\xrightarrow{-}p/2$, with the
+appropriate initial phase for its first letter. This preserves
+every controller vertex, not just the labels. If a tight word
+contains $cc$, its tail starting between the first such pair
+starts at $b\in S$ and stays in the finite graph. Thus every
+infinite tight controller word implies a directed cycle there;
+conversely any graph cycle is a physical tight virtual period.
+
+The inequality (186.6) and $J(x)\le x/2$, $J(0)=0$, give
+$F\le vL$ from zero, hence $V\le v$. For a tight graph cycle,
+the projective input returns and its mean gain is $v$ times its
+duration. Use a fixed legal connector from the prescribed Alice
+vertex to its controller vertex, which exists by primitivity.
+After that connector compare the actual row with the virtual row
+$(s/2,-s/2)$ for the cycle phase $s$. For every finite physical
+suffix $u$, min-plus monotonicity and common additive equivariance
+give
+
+$$
+\|T_u(A)-T_u(C)\|_\infty\le\|A-C\|_\infty.
+\tag{186.14}
+$$
+
+The terminal minimum has the same bound. Along repetitions of the
+virtual period, $G-vL=J(x_L)-J(s)$; both this term and the terminal
+correction are bounded, including partial periods. The connector
+and (186.14) therefore give $F_L\ge vL-C$ with one finite $C$
+at every horizon. The actual suffix need not remain tight. This
+proves equality and the asserted literal realization.
+
+Suppose now the finite graph is acyclic. An alternating controller
+run of length $2N$ would, on the displayed two-cycle, repeat a
+state among its $2N$ controller–phase states and give a directed
+cycle. Thus no alternating tight run has that length. If a tight
+word has a first $cc$, its prefix ending at the first $c$ is
+alternating, of length less than $2N$. The suffix starting at the
+intermediate phase $b$ is a path in the acyclic graph, of length
+less than $7N$. Without $cc$ the entire word is alternating.
+Consequently no all-tight word of length $H=9N+1$ is possible
+from any controller vertex or any initial phase in $X$.
+
+For each legal $H$-edge word $u=e_1\cdots e_H$, let
+
+$$
+L_u(x)=\sum_{j=1}^{H}\ell_{e_j}(x_{j-1}),\qquad
+x_0=x,\quad x_j=f_{e_j}(x_{j-1}),\qquad
+\lambda=\min_{u}\min_{0\le x\le1}L_u(x),
+\tag{186.15}
+$$
+
+where the finite outer minimum includes every controller start
+vertex. Each $L_u$ is continuous, nonnegative and piecewise affine
+over $K$. It has no zero, since a zero sum would make every edge
+tight. Its minimum is therefore positive. Subdivide at the
+breakpoints of the physical maps, the ramp and their successive
+compositions. All subdivision points are in $K$; evaluation at
+these points, including $0,1$, gives each minimum and hence the
+explicit positive number $\lambda\in K$. Summing the bound over
+consecutive $H$-edge blocks, and using nonnegativity on the
+remaining edges, yields
+
+$$
+F_L\le vL-\lambda\lfloor L/H\rfloor.
+\tag{186.16}
+$$
+
+Division by $L$ proves (186.12), and completes both alternatives.
+$\square$
+

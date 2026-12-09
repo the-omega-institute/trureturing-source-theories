@@ -1,0 +1,51 @@
+## 186. Controller-closed critical returns and the transition tight graph
+
+Restrict the reflected family of §§184–185 to
+$K=\mathbb Q(\sqrt2)$ in its positive embedding and
+
+$$
+p,w,t\in K,\qquad 0<p\le w<\tfrac12,\qquad
+p\notin\mathbb Q,\qquad
+q=1-p,\quad b=1-w,\quad a=\tfrac12-w,\quad
+0<t\le2a,\quad v=t/2.
+\tag{186.1}
+$$
+
+Let Alice have any finite primitive directed multigraph with $N$
+vertices and a prescribed initial vertex. Each actual edge, retaining
+its identity and endpoints, carries one of the duration-one matrices
+
+$$
+Q_+=\begin{pmatrix}p/2&-p/2\\1-p/2&-p/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-q/2&-q/2\\1-q/2&q/2\end{pmatrix},\qquad
+Q_c=\begin{pmatrix}t+1/2&t-1/2\\t+1/2&t-1/2+w\end{pmatrix}.
+\tag{186.2}
+$$
+
+Bob has both vertices and all four transitions. Alice first chooses
+the complete legal edge word; Bob then minimizes over complete
+responding paths with both endpoints free. Starting from the literal
+row $A=(0,0)$, propagate $A'_j=\min_i(A_i+Q_e(i,j))$.
+Writing $x=A_0-A_1$ and $m=(A_0+A_1)/2$, the terminal payoff is
+$F=m-|x|/2$. This row recursion evaluates that whole-word offline
+minimum, with no intermediate restart. Write $M_L$ for the maximum
+of $F$ over the legal $L$-edge words from the prescribed Alice
+vertex, and use the inherited value $V=\lim_{L\to\infty}M_L/L$.
+Put $X=[0,1]$. The physical
+updates $x'=f_e(x)$ and $m'=m+g_e(x)$ are
+
+$$
+\begin{array}{c|c|c|c}
+e&\text{closed uncut guard}&f_e(x)&g_e(x)\\ \hline
++&[0,q]&\operatorname{clip}_{[0,q]}(x)+p&-(x-q)_+/2\\
+-&[q,1]&\operatorname{clip}_{[q,1]}(x)-q&-(q-x)_+/2\\
+c&[0,w]&1-\operatorname{clip}_{[0,w]}(x)&t-(x-w)_+/2
+\end{array}
+\tag{186.3}
+$$
+
+These matrices act on every input in $X$. A guard specifies absence
+of clipping, not legal availability of the controller edge. Equality
+at a guard endpoint is uncut; only a strict violation is a reset.
+The respective strict-reset outputs are $1,0,b$.
+

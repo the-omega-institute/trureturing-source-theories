@@ -1660,3 +1660,446 @@ exact recovery or field membership for general Q6.1, arbitrary Bob
 graphs, or Q6.2.
 
 ## 追加锚（本行以下为增补区）
+
+## 186. Controller-closed critical returns and the transition tight graph
+
+Restrict the reflected family of §§184–185 to
+$K=\mathbb Q(\sqrt2)$ in its positive embedding and
+
+$$
+p,w,t\in K,\qquad 0<p\le w<\tfrac12,\qquad
+p\notin\mathbb Q,\qquad
+q=1-p,\quad b=1-w,\quad a=\tfrac12-w,\quad
+0<t\le2a,\quad v=t/2.
+\tag{186.1}
+$$
+
+Let Alice have any finite primitive directed multigraph with $N$
+vertices and a prescribed initial vertex. Each actual edge, retaining
+its identity and endpoints, carries one of the duration-one matrices
+
+$$
+Q_+=\begin{pmatrix}p/2&-p/2\\1-p/2&-p/2\end{pmatrix},\qquad
+Q_-=\begin{pmatrix}-q/2&-q/2\\1-q/2&q/2\end{pmatrix},\qquad
+Q_c=\begin{pmatrix}t+1/2&t-1/2\\t+1/2&t-1/2+w\end{pmatrix}.
+\tag{186.2}
+$$
+
+Bob has both vertices and all four transitions. Alice first chooses
+the complete legal edge word; Bob then minimizes over complete
+responding paths with both endpoints free. Starting from the literal
+row $A=(0,0)$, propagate $A'_j=\min_i(A_i+Q_e(i,j))$.
+Writing $x=A_0-A_1$ and $m=(A_0+A_1)/2$, the terminal payoff is
+$F=m-|x|/2$. This row recursion evaluates that whole-word offline
+minimum, with no intermediate restart. Write $M_L$ for the maximum
+of $F$ over the legal $L$-edge words from the prescribed Alice
+vertex, and use the inherited value $V=\lim_{L\to\infty}M_L/L$.
+Put $X=[0,1]$. The physical
+updates $x'=f_e(x)$ and $m'=m+g_e(x)$ are
+
+$$
+\begin{array}{c|c|c|c}
+e&\text{closed uncut guard}&f_e(x)&g_e(x)\\ \hline
++&[0,q]&\operatorname{clip}_{[0,q]}(x)+p&-(x-q)_+/2\\
+-&[q,1]&\operatorname{clip}_{[q,1]}(x)-q&-(q-x)_+/2\\
+c&[0,w]&1-\operatorname{clip}_{[0,w]}(x)&t-(x-w)_+/2
+\end{array}
+\tag{186.3}
+$$
+
+These matrices act on every input in $X$. A guard specifies absence
+of clipping, not legal availability of the controller edge. Equality
+at a guard endpoint is uncut; only a strict violation is a reset.
+The respective strict-reset outputs are $1,0,b$.
+
+**Theorem 186.1 (Width-four deletion and attained first-reset entries).**
+Define the bounded ramp
+
+$$
+J(x)=\frac{t}{4a}\operatorname{clip}_{[0,2a]}(x-w).
+\tag{186.4}
+$$
+
+For named source and target states $A=(u,\alpha)$ and $B=(z,\beta)$,
+with their fixed controller vertices and $\alpha,\beta\in\{0,1,b\}$,
+let $E_v(A,B)$ be the supremum of $G-vL$ over nonempty legal words
+from $A$ to $B$ that are uncut before their last edge and strictly
+reset on that edge. Here $G$ is the sum of the actual mean increments,
+and $L$ includes the last edge. An infeasible entry is $-\infty$.
+For any nonempty collection of feasible entries, supply one actual
+witness per entry and set
+
+$$
+Z_0=\min_{\text{supplied witnesses }A\to B}
+       \{G-vL+J(\alpha)-J(\beta)\},\qquad
+D=4N\left(\left\lfloor\frac{-Z_0}{v}\right\rfloor+1\right).
+\tag{186.5}
+$$
+
+Every such entry is an attained element of $K$, obtained by enumerating
+the actual first-reset words of duration at most $D$. Alternatively,
+feasibility and witnesses can be obtained from the exact marked-start
+reachability construction of §183, retaining an uncut prefix and the
+required strict final edge. The source phase and controller vertex
+are fixed throughout this computation.
+
+*Proof.* The ramp is nondecreasing, has range $[0,v]$, and is
+$1/2$-Lipschitz. For translations $g_e\le0$, while
+$v+J(f_e(x))-J(x)\ge0$. An uncut $c$ takes $J$ from $0$ to $v$
+and gains $t=2v$. For $x>w$, its gain is
+$t-(x-w)/2\le t-J(x)$ and its output is $b$. Thus on every
+physical branch
+
+$$
+\ell_e(x):=v+J(f_e(x))-J(x)-g_e(x)\ge0.
+\tag{186.6}
+$$
+
+On an uncut minus, $x\ge q\ge b$ and $f_-(x)\le p\le w$,
+so $\ell_-=0$. An uncut $c$ also has zero loss. On an uncut
+plus, monotonicity gives $\ell_+\ge v$. In the uncut prefix,
+therefore, only plus edges need be counted as separated steps.
+Between them, the labels alternate $c,-$: an uncut $c$ outputs
+at least $b>w$, and an uncut minus outputs at most $p<q$.
+The exact four-step identities, with all contacts retained, are
+
+$$
+(c,-,c,-):x\longmapsto x\quad(0\le x\le p),\qquad
+(-,c,-,c):x\longmapsto x\quad(q\le x\le1).
+\tag{186.7}
+$$
+
+Indeed $c,-$ is the reflection $x\mapsto p-x$ on its feasible
+domain, and $-,c$ is $x\mapsto1+q-x$. For a fixed starting letter,
+the feasible prefix maps depend only on length modulo four,
+giving four registers. Every feasible alternating
+run of at least four edges therefore returns its projective input
+after four edges. In a run of length at least $4N$, the $N+1$
+positions at times $0,4,\ldots,4N$ have the same projective value.
+Two have the same controller vertex. Delete the intervening actual
+controller-closed subword. Its centered gain is zero, since tightness
+telescopes and both the phase and controller vertex return. The
+remaining edge sequence is legal, and every subsequent input, guard
+test and mean increment is unchanged. Repetition shortens each
+alternating run to at most $4N-1$ edges. This is the width-four
+register argument; equality of labels alone does not authorize a cut.
+
+For a complete return, write
+
+$$
+Z=G-vL+J(\alpha)-J(\beta)=-\sum_{j=1}^{L}\ell_{e_j}(x_{j-1}).
+\tag{186.8}
+$$
+
+The final strict reset has nonnegative loss, including at $t=2a$.
+If the prefix has $k$ plus edges, $Z\le-kv$. Any contender with
+$Z\ge Z_0$ consequently has $k\le\lfloor-Z_0/v\rfloor$.
+Reduce its $k+1$ alternating runs as above, leaving these plus
+edges and the final strict reset in place. The resulting duration is
+at most
+
+$$
+k+(k+1)(4N-1)+1=4N(k+1)\le D.
+\tag{186.9}
+$$
+
+Its exact centered gain and endpoints are unchanged. Returns with
+$Z<Z_0$ cannot beat their entry's supplied witness. Thus the finite
+enumeration gives the full supremum, including a representative of
+each witness; its gains lie in $K$.
+
+For feasibility, use a pre-exit copy of §183's marked reachability
+graph with only uncut edges. For each possible actual last-edge
+identity, allow passage to a terminal copy only on its strict exit
+domain and only when its output and target vertex equal $B$.
+Start at the named state $A$. This is the same finite-track
+reachability construction with closed prefix guards and a strict
+final comparison. Once feasibility is known, ordinary word
+enumeration finds a witness. Primitivity alone asserts neither
+first-reset feasibility nor this weighted optimization.
+
+For a concrete controller check, take
+$p=(\sqrt2-1)/2$, $w=2/5$, $t=3/20$. On vertices modulo $3$,
+let every $c$ and minus edge advance by one and put a plus loop at
+each vertex. This controller is primitive. Starting at vertex $0$
+and phase $0$, the word $(c,-)^6$ has length $12$, gain $12v$,
+and returns both vertex and phase. Its phase trace repeats
+$0,1,p,q,0$. Four edges return the phase but end at vertex $1$,
+so deleting them would break controller incidence. Twelve is the
+first positive multiple of four that closes this controller.
+In the first-reset word $(c,-)^6,-$, deleting all twelve leaves
+the single minus edge, with the same source, target $(1,0)$ and
+centered gain $-q/2-v$. $\square$
+
+**Theorem 186.2 (Equality or an explicit strict gap, including the transition).**
+Form the finite directed tight graph with vertices
+
+$$
+(u,s),\qquad u\in V(\mathcal A),\qquad
+s\in S:=\{0,p/2,p,b,q,1-p/2,1\},
+\tag{186.10}
+$$
+
+identifying equal phases. For each actual Alice edge $e:u\to z$,
+include $(u,s)\to(z,f_e(s))$ precisely when $\ell_e(s)=0$.
+Then the literal prescribed-start value satisfies
+
+$$
+V=v\quad\Longleftrightarrow\quad
+\text{this finite graph has a directed cycle}.
+\tag{186.11}
+$$
+
+On equality, a cycle and a finite legal controller connector give
+one predetermined physical word with bounded additive deficit at
+every horizon from the actual zero row. If the graph is acyclic,
+put $H=9N+1$. There is an explicitly computable $\lambda\in K$,
+$\lambda>0$, such that
+
+$$
+V\le v-\lambda/H.
+\tag{186.12}
+$$
+
+*Proof.* Directly from (186.3)–(186.6), the full-domain tight tests are
+
+$$
+\begin{array}{c|c}
+e&\ell_e(x)=0\\ \hline
+-&x\ge q\\
++&\text{never}\\
+c&x\le w\quad(t<2a),\qquad x\le b\quad(t=2a).
+\end{array}
+\tag{186.13}
+$$
+
+For a strict minus the loss is
+$v-J(x)+(q-x)/2>0$. A plus has loss at least $v$ on every
+input. For $c$ at $x>w$ the loss is $(x-w)/2-J(x)$: it is
+positive when $t<2a$, and at $t=2a$ it vanishes exactly up to
+$b$. In particular a tight move need not be uncut at the transition.
+Every tight minus outputs at most $p<q$, so two minuses cannot be
+consecutive. Below the transition there is no tight $cc$. At the
+transition, the first $c$ outputs at least $b$, whereas the next
+tight $c$ requires input at most $b$. Hence the phase between any
+two consecutive tight $c$ edges is exactly $b$.
+
+The set $S$ is closed under all available tight maps, for both
+prices, also when $p=w$. Its low phases obey
+$c(0)=1$, $c(p/2)=1-p/2$, $c(p)=q$. The only additional tight
+$c$ input in $S$ is $b$ at the transition, with $c(b)=b$;
+$q$ is also such an input only when $q=b$. The possible tight
+minuses send $q,1-p/2,1$ to $0,p/2,p$, respectively. A minus
+from $b$ can be tight only when $b=q$, and then sends it to $0$.
+There are no tight pluses. These statements also cover the
+coinciding phases at $p=w$.
+
+An infinite tight controller word without $cc$ alternates. Its
+same sequence of actual edges is realized on the virtual two-cycle
+$p/2\xrightarrow{c}1-p/2\xrightarrow{-}p/2$, with the
+appropriate initial phase for its first letter. This preserves
+every controller vertex, not just the labels. If a tight word
+contains $cc$, its tail starting between the first such pair
+starts at $b\in S$ and stays in the finite graph. Thus every
+infinite tight controller word implies a directed cycle there;
+conversely any graph cycle is a physical tight virtual period.
+
+The inequality (186.6) and $J(x)\le x/2$, $J(0)=0$, give
+$F\le vL$ from zero, hence $V\le v$. For a tight graph cycle,
+the projective input returns and its mean gain is $v$ times its
+duration. Use a fixed legal connector from the prescribed Alice
+vertex to its controller vertex, which exists by primitivity.
+After that connector compare the actual row with the virtual row
+$(s/2,-s/2)$ for the cycle phase $s$. For every finite physical
+suffix $u$, min-plus monotonicity and common additive equivariance
+give
+
+$$
+\|T_u(A)-T_u(C)\|_\infty\le\|A-C\|_\infty.
+\tag{186.14}
+$$
+
+The terminal minimum has the same bound. Along repetitions of the
+virtual period, $G-vL=J(x_L)-J(s)$; both this term and the terminal
+correction are bounded, including partial periods. The connector
+and (186.14) therefore give $F_L\ge vL-C$ with one finite $C$
+at every horizon. The actual suffix need not remain tight. This
+proves equality and the asserted literal realization.
+
+Suppose now the finite graph is acyclic. An alternating controller
+run of length $2N$ would, on the displayed two-cycle, repeat a
+state among its $2N$ controller–phase states and give a directed
+cycle. Thus no alternating tight run has that length. If a tight
+word has a first $cc$, its prefix ending at the first $c$ is
+alternating, of length less than $2N$. The suffix starting at the
+intermediate phase $b$ is a path in the acyclic graph, of length
+less than $7N$. Without $cc$ the entire word is alternating.
+Consequently no all-tight word of length $H=9N+1$ is possible
+from any controller vertex or any initial phase in $X$.
+
+For each legal $H$-edge word $u=e_1\cdots e_H$, let
+
+$$
+L_u(x)=\sum_{j=1}^{H}\ell_{e_j}(x_{j-1}),\qquad
+x_0=x,\quad x_j=f_{e_j}(x_{j-1}),\qquad
+\lambda=\min_{u}\min_{0\le x\le1}L_u(x),
+\tag{186.15}
+$$
+
+where the finite outer minimum includes every controller start
+vertex. Each $L_u$ is continuous, nonnegative and piecewise affine
+over $K$. It has no zero, since a zero sum would make every edge
+tight. Its minimum is therefore positive. Subdivide at the
+breakpoints of the physical maps, the ramp and their successive
+compositions. All subdivision points are in $K$; evaluation at
+these points, including $0,1$, gives each minimum and hence the
+explicit positive number $\lambda\in K$. Summing the bound over
+consecutive $H$-edge blocks, and using nonnegativity on the
+remaining edges, yields
+
+$$
+F_L\le vL-\lambda\lfloor L/H\rfloor.
+\tag{186.16}
+$$
+
+Division by $L$ proves (186.12), and completes both alternatives.
+$\square$
+
+**Proposition 186.3 (A mixed boundary cycle that both simpler tests miss).**
+At $p=w$ and $t=2a$, take a simple directed five-cycle whose
+successive actual edge labels are $-,c,-,c,c$, and add a plus
+loop at each vertex. This is a primitive controller with $V=v$,
+although it has neither an alternating tight controller cycle
+nor a $c$-only controller cycle. The same five-cycle construction
+has $V<v$ when $w>p$, or when $t<2a$.
+
+*Proof.* At the stated contact $b=q$. Starting at phase $b$, the
+five successive edges give the exact tight virtual cycle
+
+$$
+b\xrightarrow{-}0\xrightarrow{c}1\xrightarrow{-}p
+ \xrightarrow{c}b\xrightarrow{c}b.
+\tag{186.17}
+$$
+
+The first four edges are uncut, including the contacts $b=q$
+and $p=w$; their gain is $2t=4v$. The last $c$ is a strict
+reset at $b>w$ but is tight, with gain $t-a=v$. Thus the whole
+period gains $5v$. From phase zero at that same controller vertex,
+one lap of this very word ends at $b$ as well, with only a finite
+initial deficit. This also directly realizes its limiting rate
+from the literal row; any prescribed controller start is covered
+by Theorem 186.2.
+
+All plus edges have positive loss. Every infinite word avoiding
+them must follow the five-cycle, which contains both minus edges
+and consecutive $c$ edges on every lap. Hence it supplies neither
+of the two simpler kinds of cycle. If $w>p$, any hypothetical
+tight repetition has phase $b$ between its consecutive $c$ edges
+and again after the second $c$; the following minus cannot be
+tight because $b<q$. If $t<2a$, the $cc$ itself cannot be tight.
+There is consequently no tight graph cycle in either case, and
+Theorem 186.2 gives the strict gap.
+
+For comparison, the superficially shorter three-cycle with labels
+$c,c,-$ and plus loops does not work, even at $p=w$, $t=2a$.
+Its proposed tight repetition from $p$ gives
+$p\to b\to b\to0$. The next lap starts $0\to1$, where the
+following $c$ is not tight. More generally a tight $cc$ forces
+its intermediate phase to $b$, after which the same obstruction
+occurs, so choosing another initial phase cannot repair it. The
+four-edge word $-,c,-,c$ in (186.17) already returns $b$ to $b$;
+the fifth $c$ uses the transition's additional tight move to
+produce the required mixed controller cycle. $\square$
+
+**Theorem 186.4 (Critical-price control for every irrational step).**
+For the same matrices and arbitrary finite primitive Alice controller, allow
+any irrational $0<p<1$ in $K$, independently of $0<w<1/2$. Keep
+$0<t\le1-2w$, $v=t/2$, $q=1-p$, $b=1-w$, $a=1/2-w$ and the same potential
+$J$. The equality $V=v$ is decidable by a graph of at most $7N$ actual
+phase and controller pairs. A cycle gives a legal attaining periodic suffix
+from the specified fixed start. An acyclic graph gives a computable strict
+gap. Every feasible first-reset envelope entry at $v$ is attained. With
+adjusted witness floor $Z_0$ and $K_0=\lfloor-Z_0/v\rfloor$, a complete
+cutoff for representatives is $(4N+1)K_0+4N$. If $p\le1/2$ the cutoff
+improves to $4N(K_0+1)$.
+
+*Proof.* The full-domain potential inequality uses the monotonicity and range
+of $J$ for the translations and its $1/2$-Lipschitz bound for $c$. It holds
+throughout the extended parameter range. Set $l=\max(0,p-w)$ and
+$u=\min(p,w)$. Plus is never tight. A minus is tight precisely at inputs
+in $q+[l,u]$, since equality requires an uncut step with $J$ dropping
+from $v$ to zero. The tight $c$ inputs are $x\le w$ for $t<2a$ and $x\le b$
+for $t=2a$, by comparing $J(x)$ with $(x-w)/2$ on the clipping branch.
+
+If $p\le2w$, then $l\le u$ and $l+u=p$. The low band $[l,u]$ and high
+band $q+[l,u]=[1-u,1-l]$ are interchanged by the two alternating uncut
+letters. The phase set
+$$
+ S=\{b,l,u,q+l,q+u,p/2,1-p/2\}
+$$
+is closed under all available tight transitions. Indeed the three low
+phases are reflected into the three high phases. A tight minus maps
+each of those high phases into the corresponding low phase. Tight $c$
+on the high side is available only at $b$ in the transition case and
+fixes $b$. If $b$ admits a tight minus, then $b=q+l$ and that step
+outputs $l$. If $p>2w$ the tight minus domain is empty and take $S=\{b\}$.
+
+Two tight minuses cannot be consecutive, since the first outputs a phase
+with $J=0$ and the second requires $J=v$. Consecutive tight $c$ letters
+force their intermediate phase to equal $b$. An infinite tight word
+therefore either has a suffix in $S$ from a consecutive $c$ pair, or
+alternates forever. The alternating case requires $p\le2w$ and is realized
+on the two phases $p/2,1-p/2$ with the original controller path. Thus
+infinite tight words give cycles in the controller product with $S$.
+The converse is immediate from the physical tight transitions. The
+nonexpansive min-plus transfer to the literal zero row gives rate $v$
+with bounded deficit. In the acyclic case an alternating prefix has
+length less than $2N$, and the remaining suffix after the first member
+of a consecutive $c$ pair has length less than $7N$. Consequently
+$9N+1$ edges cannot be all tight from any phase. The exact
+piecewise-affine minimum over that horizon gives the strict gap by
+block summation.
+
+For the cutoff, write a feasible first-reset return's adjusted excess
+as $Z=G-vL+J(A)-J(B)$. The quantity $-Z$ is a sum of nonnegative losses.
+Each uncut plus costs at least $v$. Two consecutive uncut minuses
+together cost at least $v$, since both have zero gain and the combined
+change in $J$ is at least $-v$. Scan the uncut prefix from left to right,
+taking a plus or a disjoint pair of adjacent minuses as a separator.
+The remaining contiguous runs alternate $c$ and minus, since a pair
+of uncut $c$ letters is impossible. A contender with $Z\ge Z_0$ has at
+most $K_0$ separators, each of length at most two.
+
+Every four-letter alternating uncut block returns the literal phase
+and gains $2t=4v$, even if the individual steps are not tight. As before,
+$N+1$ positions four apart give a legal deletion between two equal
+controller states at the same physical phase. Reduce every alternating
+run to at most $4N-1$ edges. The original final strict reset is retained,
+as are its exact pre-reset phase and the centered gain. The total
+duration is at most $2K_0+(K_0+1)(4N-1)+1=(4N+1)K_0+4N$.
+When $p\le1/2$ there cannot be two consecutive uncut minuses, so all
+separators have length one and the shorter bound follows. The same
+exact feasibility check and finite enumeration give the entries over
+$K$. $\square$
+
+The ramp, width-four identities and controller-closed return
+deletion are from *Exact critical returns, finite-order tight
+deletion, and literal Bellman values* (9 December 2026), §§2–5,
+including its three-vertex replay. The seven-point closure and
+mixed five-cycle above extend that proof's strict-price equality
+test to the transition. Theorem 186.4 broadens the allowed translation
+steps and uses two successive minus letters to bound the number of
+separators once long minus runs become feasible. The physical convention and row comparison
+are inherited from §§180–185; exact marked reachability is §183.
+The external offline game and Question 6.1 are due to
+[Meyerovitch and Young, v1 §4](https://arxiv.org/html/2603.21449v1#S4.E6).
+An accompanying exact rational-pair replay checks the closed phase
+maps, controller incidence and the displayed finite examples.
+The ordinary proofs establish the all-duration statements; no
+formal or kernel verification is asserted. This section decides
+equality to $t/2$ and computes its first-reset envelopes for the
+stated family; it does not compute every lower value on the
+strict branch or settle general Q6.1.
+
+## 追加锚（本行以下为增补区）
