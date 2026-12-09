@@ -1,0 +1,403 @@
+**Theorem 1054.1 (Uniform finite balanced transverse recovery).**
+For every fixed faithful nonscalar qubit density $Q$ and every fixed
+nonzero Hermitian off-diagonal $C$ as above, there exist
+$e_0>0$, $\alpha_0>0$, and $M<\infty$, depending only on $Q,C$, with
+the following property. Let $0<|e|\le e_0$, $0\le\alpha\le\alpha_0$,
+let $B$ be any faithful density on any finite-dimensional environment
+$E$, and let $\rho,\sigma$ be densities on $\mathbb C^2\otimes E$
+whose actual retained marginals and relative errors satisfy
+
+```math
+\begin{gathered}
+\operatorname{Tr}_E\rho=P_e=Q+eC,\qquad
+\operatorname{Tr}_E\sigma=Q,\\
+-\alpha(P_e\otimes B)\le\rho-P_e\otimes B\le\alpha(P_e\otimes B),\\
+-\alpha(Q\otimes B)\le\sigma-Q\otimes B\le\alpha(Q\otimes B).
+\end{gathered}
+```
+
+Then $P_e,\rho,\sigma$ are faithful, the actual ordinary Petz return
+and true partial-trace Umegaki loss are
+
+```math
+Y=\sqrt\sigma\,(Q^{-1/2}P_eQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P_e\Vert Q),
+```
+
+and they obey
+
+```math
+\begin{aligned}
+-2\log\mathrm F(\rho,Y)
+ &\le [K_\star(Q)+M(|e|+\alpha)]\Delta,\\
+\|\rho-Y\|_1^2
+ &\le 4[K_\star(Q)+M(|e|+\alpha)]\Delta.
+\end{aligned}                                                     \tag{1054.1}
+```
+
+The constants are independent of the environmental dimension and
+spectrum. In particular, (1054.1) holds jointly as $e,\alpha\to0$,
+with no restriction on escaping environmental eigenvalue ratios or on
+the rate at which $\Delta$ tends to zero. Zero loss implies $\rho=Y$.
+For each such fixed $Q$, $K_\star(Q)$ is the sharp leading fidelity
+coefficient, already on a two-dimensional environment.
+
+If the minority eigenvalue $p$ of $Q$ is sufficiently small and fixed,
+then $4K_\star(Q)$ is also the sharp leading squared full trace
+coefficient, on a two-dimensional environment with equal weights.
+Writing $q=1-p$, its value is specified by §§1052–1053 as
+
+```math
+\begin{gathered}
+\delta=q-p,\qquad a=2\sqrt{pq},\qquad
+\mu=a^2\frac{\operatorname{atanh}\delta}{\delta},\qquad
+\nu=\frac{a^2}{2}(1+\mu),\\
+K_\star(Q)=\frac12\left(1+\frac{(a-\mu)^2}{\nu-\mu^2}\right).
+\end{gathered}                                                     \tag{1054.2}
+```
+
+The retained reference is fixed throughout this theorem. Its
+smallness thresholds and remainder constants may deteriorate as
+$p\downarrow0$; the theorem makes no uniform remainder assertion in
+that additional limit.
+
+*Proof.* First recenter at the actual environmental marginal of the
+reference, as in §1050:
+
+```math
+\begin{gathered}
+B'=\operatorname{Tr}_R\sigma,\qquad
+A_0=Q\otimes B',\qquad R_0=P_e\otimes B',\\
+X=\rho-R_0,\qquad W=\sigma-A_0,\qquad
+\beta=\frac{2\alpha}{1-\alpha}.
+\end{gathered}
+```
+
+Here $R$ denotes the retained qubit. The partial-trace inequalities
+give $(1-\alpha)B\le B'\le(1+\alpha)B$. Subtracting the two product
+centers, and using $B\le B'/(1-\alpha)$, gives
+
+```math
+-\beta R_0\le X\le\beta R_0,\qquad
+-\beta A_0\le W\le\beta A_0,\qquad
+\operatorname{Tr}_R W=0,\qquad
+\operatorname{Tr}_E X=\operatorname{Tr}_E W=0.
+```
+
+There is no requirement that $\operatorname{Tr}_R X=0$. Choose
+$\alpha_0$ so that $\beta\le1/2$. Define the retained resolvent and
+the joint linear residual by
+
+```math
+K_t=(L_Q+tR_{P_e})^{-1}P_e,\qquad
+\mathcal E_t(X,W)=(I-tK_t)X-WK_t,
+```
+
+where retained operators are lifted to the joint space. The product
+pair $(R_0,A_0)$ has equality in data processing, and the actual retained
+outputs remain fixed along $(R_0+uX,A_0+uW)$. Proposition 1046.1,
+or equivalently (1050.4), therefore gives the exact finite comparison
+
+```math
+\begin{gathered}
+H=2\int_0^\infty
+ \langle\mathcal E_t(X,W),(L_{A_0}+tR_{R_0})^{-1}
+                         \mathcal E_t(X,W)\rangle\,dt,\\
+\frac{H}{2(1+\beta)}\le\Delta\le\frac{H}{2(1-\beta)}.
+\end{gathered}                                                     \tag{1054.3}
+```
+
+In particular $H$ is the Hessian of the true loss at the product pair.
+
+We need the forward Gram estimate before normalizing an environmental
+ratio. In a $B'$ eigenbasis with eigenvalues $a_i>0$, put
+$V=X-W(Q^{-1}P_e\otimes I_E)$. Each block $W_{ij}$ has retained trace
+zero. The forward residual of §1051 in the scaled coordinates
+$(V_{ij},eW_{ij})$ extends at $e=0$, and its integrated Gram form on
+$1\le t\le2$ is positive definite there. Its smallest eigenvalue
+stays positive for all sufficiently small $|e|$. This is the
+$P_0=Q$ case of (1051.3)–(1051.5), applied to all complex block
+coordinates. One can see its strictness directly: set
+$\mathsf a_t(e)=K_tP_e^{-1}Q$. At $e=0$ the scaled forward residual
+on $(v,z)$ is $v/(1+t)+Q[\partial_e\mathsf a_t(0),Q^{-1}z]$.
+If it vanishes on $[1,2]$, rational continuation to $t=0$ gives $v=0$.
+In the $Q$ eigenbasis, for $u\ne v$,
+
+```math
+(\partial_e\mathsf a_t(0))_{uv}
+ =-\frac{tq_v C_{uv}}{(q_u+tq_u)(q_u+tq_v)}.
+```
+
+The ratio of these two off-diagonal entries varies with $t$, since
+the two eigenvalues of $Q$ are distinct. Consequently their span
+contains both off-diagonal matrix units. Their common commutant
+consists of scalars, so $Q^{-1}z$ is scalar; $\operatorname{Tr}z=0$
+then forces $z=0$. This proves positive definiteness, and continuity
+gives the uniform positive Gram bound just used. On that integration
+window,
+
+```math
+a_iL_Q+ta_jR_{P_e}\le2(a_i+a_j)I.
+```
+
+Restricting the nonnegative integral (1054.3) to this window thus
+gives a constant $c>0$, depending only on $Q,C$, such that
+
+```math
+H\ge c\sum_{i,j}
+       \frac{\|V_{ij}\|_2^2+e^2\|W_{ij}\|_2^2}{a_i+a_j}.
+                                                                    \tag{1054.4}
+```
+
+This estimate uses the forward blocks directly and imposes no bounds
+on the $a_i$ or their ratios.
+
+Put $S_0=\sqrt{A_0}$ and
+$L=(L_{S_0}+R_{S_0})^{-1}W$. If $q_u$ are the eigenvalues of $Q$,
+the joint entries of this derivative are
+
+```math
+L_{ui,vj}=\frac{W_{ui,vj}}{\sqrt{q_u a_i}+\sqrt{q_v a_j}}.
+```
+
+With $q_{\min}=\lambda_{\min}(Q)>0$, their squared denominators
+are at least $q_{\min}(a_i+a_j)$. Hence (1054.4) proves
+
+```math
+|e|\,\|L\|_2\le c_L\sqrt H,\qquad c_L=(cq_{\min})^{-1/2}.
+                                                                    \tag{1054.5}
+```
+
+Write the actual root displacement and its nonlinear defect as
+
+```math
+G=\sqrt\sigma-S_0,\qquad R=G-L,\qquad
+\delta_\beta=\frac{\beta}{2(1-\beta)}.
+```
+
+The positive defect argument (1045.8)–(1045.10) applies to an arbitrary
+Hermitian relative perturbation $W$; the off-diagonal hypothesis used
+later in (1045.11) is unnecessary here. It gives
+
+```math
+-R\ge0,\qquad \|R\|_2\le\delta_\beta\|L\|_2.
+                                                                    \tag{1054.6}
+```
+
+For clarity, the general argument bounds the positive defect by
+$\mathcal M_2/(1-\beta)$, where
+$0\le\mathcal M_2\le(\beta^2/2)S_0$ and
+$S_0\mathcal M_2+\mathcal M_2S_0=L^2$. Taking traces as in
+(1045.10) yields exactly (1054.6), without a retained block restriction.
+
+Let
+
+```math
+T=(Q^{-1/2}CQ^{-1/2})\otimes I_E,\qquad h=|e|\,\|T\|.
+```
+
+Shrink $e_0$ so that $h\le1/4$. Then
+$R_0=S_0(I+eT)S_0$, and the actual return is
+$Y=\sigma+e\sqrt\sigma T\sqrt\sigma$. It is positive and has trace
+one because $\operatorname{Tr}_E\sigma=Q$ and $\operatorname{Tr}C=0$.
+Its exact expansion is
+
+```math
+\begin{aligned}
+Y&=R_0+W+e(LTS_0+S_0TL)+E,\\
+E&=e(RTS_0+S_0TR+GTG).
+\end{aligned}                                                     \tag{1054.7}
+```
+
+We estimate this remainder in the quadratic norm of the theorem,
+without commuting $T$ past $S_0$. If $s_k$ are the eigenvalues of
+$S_0$, direct entries give, for every matrix $U$,
+
+```math
+\mathcal N_{A_0}(US_0)^2
+ =\sum_{k,l}\frac{s_l^2|U_{kl}|^2}{s_k^2+s_l^2}\le\|U\|_2^2,
+\qquad
+\mathcal N_{A_0}(S_0U)^2
+ =\sum_{k,l}\frac{s_k^2|U_{kl}|^2}{s_k^2+s_l^2}\le\|U\|_2^2.
+                                                                    \tag{1054.8}
+```
+
+Apply these inequalities to $U=RT$ and $U=TR$. For the quadratic
+term use the positive Sylvester inverse
+$\mathcal S=(L_{S_0}+R_{S_0})^{-1}$, whose positivity follows also from
+$\mathcal S(U)=\int_0^\infty e^{-tS_0}Ue^{-tS_0}\,dt$.
+Squaring $S_0+G$ gives
+
+```math
+S_0G+GS_0+G^2=W,\qquad \mathcal S(G^2)=L-G=-R.
+```
+
+Congruence by the Hermitian $G$ gives
+$\pm GTG\le\|T\|G^2$, and therefore
+$\pm\mathcal S(GTG)\le\|T\|(-R)$. For Hermitian $U,Z$ with
+$-Z\le U\le Z$, positivity of $Z-U$ and $Z+U$ gives
+
+```math
+0\le\operatorname{Tr}[(Z-U)(Z+U)]
+  =\operatorname{Tr}Z^2-\operatorname{Tr}U^2.
+```
+
+Consequently $\|\mathcal S(GTG)\|_2\le\|T\|\|R\|_2$.
+The entrywise inequality $(s_k+s_l)^2\le2(s_k^2+s_l^2)$ also gives
+$\mathcal N_{A_0}(U)\le\sqrt2\|\mathcal S(U)\|_2$.
+Combining these facts with (1054.8), and transferring the norm using
+$R_0\ge(1-h)A_0$ and inverse superoperator order, proves
+
+```math
+\begin{aligned}
+\mathcal N_{R_0}(E)
+ &\le\frac{(2+\sqrt2)|e|\,\|T\|}{\sqrt{1-h}}\|R\|_2\\
+ &\le\eta_{e,\beta}\sqrt H,\qquad
+\eta_{e,\beta}
+   =\frac{(2+\sqrt2)\|T\|c_L\delta_\beta}{\sqrt{1-h}}
+   =O_{Q,C}(\beta).
+\end{aligned}                                                     \tag{1054.9}
+```
+
+The tangent return difference is
+$D=X-W-e(LTS_0+S_0TL)$. This is precisely the physical difference
+whose paired Bures form appears in (1050.10): the ordinary return
+derivative is $W+e(LTS_0+S_0TL)$. Summing the physical adjoint pairs
+in a $B'$ eigenbasis gives
+
+```math
+\mathcal N_{R_0}(D)^2\le K(P_e,Q)H,\qquad
+\mathcal N_{R_0}(Y-\rho)
+ \le[\sqrt{K(P_e,Q)}+\eta_{e,\beta}]\sqrt H.
+                                                                    \tag{1054.10}
+```
+
+Here the forward and reverse loss integrals are both those of
+(1050.10); one cannot replace them by a single ordered form. Every
+off-diagonal environment link is optimized over arbitrary complex
+$x,w$ with $\operatorname{Tr}w=0$, without $\operatorname{Tr}x=0$.
+A diagonal environment term is controlled by the $r=1$ quotient by
+putting its Hermitian retained link between two equal-weight
+environment positions, doubling both forms. Thus (1054.10) includes
+all blocks and all environmental spectra. Theorem 1051.1 gives
+$K(P_e,Q)=K_\star(Q)+O_{Q,C}(|e|)$ uniformly over their ratios.
+
+We now pass from this tangent norm to actual root fidelity with its
+normalization intact. The endpoint comparisons are
+
+```math
+\begin{gathered}
+(1-h)A_0\le R_0\le(1+h)A_0,\\
+\rho\ge(1-\beta)R_0,\qquad
+Y\ge(1-h)\sigma\ge(1-h)(1-\beta)A_0\ge mR_0,\\
+m=\frac{(1-\beta)(1-h)}{1+h}>0.
+\end{gathered}
+```
+
+In particular both endpoints dominate the same density component
+$mR_0$. Put $J=Y-\rho$, $A_t=(1-t)\rho+tY$ for $0\le t\le1$, and
+$M_t=(L_{A_t}+R_{A_t})^{-1}J$. Solve the linear amplitude equation
+
+```math
+Z_0=\sqrt\rho,\qquad \dot Z_t=M_tZ_t.
+```
+
+The coefficients are continuous and Hermitian. Both $Z_tZ_t^*$ and
+$A_t$ solve $\dot B_t=M_tB_t+B_tM_t$ with initial value $\rho$,
+because $M_tA_t+A_tM_t=J$. Uniqueness of this finite-dimensional
+linear equation proves $Z_tZ_t^*=A_t$. Its squared speed is exactly
+
+```math
+\|\dot Z_t\|_2^2=\operatorname{Tr}A_tM_t^2
+              =\frac12\operatorname{Tr}JM_t
+              =\frac12\mathcal N_{A_t}(J)^2.
+```
+
+Since $A_t\ge mR_0$, inverse order bounds this by
+$\mathcal N_{R_0}(J)^2/(2m)$. The amplitude variational identity
+(equivalently, the trace-norm bound on the overlap of two amplitudes),
+followed by Cauchy–Schwarz on the unit time interval, gives
+
+```math
+2(1-\mathrm F(\rho,Y))
+ \le\|Z_1-Z_0\|_2^2
+ \le\int_0^1\|\dot Z_t\|_2^2\,dt
+ \le\frac{\mathcal N_{R_0}(J)^2}{2m}.
+```
+
+Joint concavity of root fidelity on the common density component
+$mR_0$ gives $\mathrm F(\rho,Y)\ge m$. The scalar inequality
+$-\log f\le(1-f)/f$ for $0<f\le1$ therefore proves
+
+```math
+-2\log\mathrm F(\rho,Y)
+ \le\frac{\mathcal N_{R_0}(Y-\rho)^2}{2m^2}
+ \le\frac{1+\beta}{m^2}
+       [\sqrt{K(P_e,Q)}+\eta_{e,\beta}]^2\Delta.
+                                                                    \tag{1054.11}
+```
+
+This is a finite loss-relative bound. Its prefactor is
+$K_\star(Q)+O_{Q,C}(|e|+\alpha)$, since $h=O_{Q,C}(|e|)$,
+$\beta=O(\alpha)$, and $\eta_{e,\beta}=O_{Q,C}(\beta)$.
+All estimates hold on a fixed sufficiently small rectangle in
+$(e,\alpha)$, so the stated single constant $M$ exists. There is
+no division by $H$ or $\Delta$ in (1054.9)–(1054.11).
+If $\Delta=0$, (1054.3) gives $H=0$, and (1054.4), with $e\ne0$,
+forces $W=V=X=0$. Thus $\rho=Y=R_0$, including in (1054.1).
+Finally, Fuchs–van de Graaf and $1-f^2\le-2\log f$ give
+
+```math
+\|\rho-Y\|_1^2\le4(1-\mathrm F(\rho,Y)^2)
+                 \le4[-2\log\mathrm F(\rho,Y)],
+```
+
+which proves the trace bound with the factor four.
+
+To verify sharpness, take any nonzero sequence $e_j\to0$. For each
+$j$, choose an attaining ratio $r_j>0$ and complex links $x_j,w_j$
+for $K(P_{e_j},Q)$ in (1050.2), with $\operatorname{Tr}w_j=0$.
+On a two-dimensional environment set
+
+```math
+\begin{gathered}
+B_j=\frac{\operatorname{diag}(r_j,1)}{1+r_j},\qquad
+D_x=x_j\otimes|0\rangle\langle1|+x_j^*\otimes|1\rangle\langle0|,\\
+D_w=w_j\otimes|0\rangle\langle1|+w_j^*\otimes|1\rangle\langle0|,\\
+\rho_{j,u}=P_{e_j}\otimes B_j+\frac{u}{1+r_j}D_x,\qquad
+\sigma_{j,u}=Q\otimes B_j+\frac{u}{1+r_j}D_w.
+\end{gathered}
+```
+
+These are faithful for sufficiently small real $u$, have the exact
+retained marginals, and satisfy $\operatorname{Tr}_R\sigma_{j,u}=B_j$.
+At each fixed $j$, their true loss and actual return fidelity have
+the physical expansions from (1050.11):
+
+```math
+\Delta_{j,u}=\frac{u^2}{2(1+r_j)}H^{(e_j)}_{r_j}(x_j,w_j)+O_j(u^3),
+\qquad
+-2\log\mathrm F(\rho_{j,u},Y_{j,u})
+ =\frac{u^2}{2(1+r_j)}B^{(e_j)}_{r_j}(x_j,w_j)+O_j(u^3).
+```
+
+The denominator coefficient is positive. Choose a nonzero $u_j$
+sufficiently small that the actual relative error $\alpha_j\to0$,
+$0<\Delta_j\to0$, and the fidelity-to-loss ratio
+$(-2\log\mathrm F(\rho_j,Y_j))/\Delta_j$ differs
+from $K(P_{e_j},Q)$ by at most $1/j$. One may impose any additional
+positive upper bound on $|u_j|$ or $\Delta_j$. The ratio consequently
+tends to $K_\star(Q)$, proving the claimed joint sharpness despite
+the potentially singular unscaled links as $e_j\to0$.
+
+For sufficiently small fixed $p$, Theorem 1053.2 identifies the full
+maximizer as $r=1$ and the full value as (1054.2). The physical
+directions of §1052 have return link proportional to
+$\operatorname{diag}(q,-p)$, for which the weighted Cauchy–Schwarz
+trace comparison is an equality. Their simultaneous physical
+realization in §1051 therefore gives
+$\|\rho_j-Y_j\|_1^2/\Delta_j\to4K_\star(Q)$.
+Phase and scale covariance extend this witness to the specified
+$C$. This proves the trace sharpness in precisely the stated
+fixed-reference range. $\square$
+

@@ -1,0 +1,67 @@
+**Corollary 1054.2 (The critical product-loss window).**
+Fix the same $Q,C$. For each $j$, let $\rho_j,\sigma_j,Y_j,\Delta_j$
+satisfy Theorem 1054.1 on a finite environment $E_j$, with
+$e_j\ne0$, $e_j\to0$, and $\alpha_j\to0$. Let $N_j$ be positive
+integers and suppose
+$N_j\Delta_j\to\lambda\in[0,\infty)$. Then the actual product
+root fidelity satisfies
+
+```math
+\liminf_{j\to\infty}
+ \mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+ \ge \exp[-K_\star(Q)\lambda/2].                                   \tag{1054.12}
+```
+
+This bound is sharp for every $\lambda\ge0$, already with
+$\dim E_j=2$. The equal-prior optimal Helstrom error $P_{\mathrm e,j}$
+for distinguishing these two product states also satisfies the
+guaranteed bound
+
+```math
+\liminf_{j\to\infty}P_{\mathrm e,j}
+ \ge\frac{1-\sqrt{1-\exp[-K_\star(Q)\lambda]}}2.
+                                                                    \tag{1054.13}
+```
+
+The sharpness assertion concerns (1054.12); (1054.13) is the
+consequence of the fidelity-to-trace inequality.
+
+*Proof.* Root fidelity is multiplicative. Applying (1054.1) without
+an expansion in $N_j$ gives, for all sufficiently large $j$,
+
+```math
+\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+ \ge\exp\!\left[-\tfrac12
+       (K_\star(Q)+M(|e_j|+\alpha_j))N_j\Delta_j\right].
+```
+
+Taking the lower limit proves (1054.12). A zero-loss row has exact
+return and product fidelity one, so it requires no separate
+limiting convention. Fuchs–van de Graaf and
+$P_{\mathrm e,j}=(1-\|\rho_j^{\otimes N_j}-Y_j^{\otimes N_j}\|_1/2)/2$
+then prove (1054.13).
+
+For attainment when $\lambda>0$, use the dimension-two physical
+witnesses in the proof of Theorem 1054.1, with positive
+$\Delta_j\to0$ and $s_j=(-2\log\mathrm F(\rho_j,Y_j))/\Delta_j
+\to K_\star(Q)$. Set $N_j=\lceil\lambda/\Delta_j\rceil$. Then
+$\lambda\le N_j\Delta_j<\lambda+\Delta_j$, and exactly
+
+```math
+\mathrm F(\rho_j^{\otimes N_j},Y_j^{\otimes N_j})
+       =\exp[-s_jN_j\Delta_j/2]
+       \longrightarrow\exp[-K_\star(Q)\lambda/2].
+```
+
+For $\lambda=0$, take the same witnesses and
+$N_j=\lceil\Delta_j^{-1/2}\rceil$. Then $N_j\to\infty$,
+$N_j\Delta_j\to0$, and their product fidelity tends to one, as
+required. $\square$
+
+The claims and proof are repo-derived from the specified Theory
+revision: §§1045–1046 supply the arbitrary-perturbation root defect
+and finite true-loss comparison, §§1050–1051 supply the physical
+paired forms, forward Gram estimate, transverse coefficient and
+witnesses, and §§1052–1053 supply the trace-sharp fixed-small-$p$
+range.
+
