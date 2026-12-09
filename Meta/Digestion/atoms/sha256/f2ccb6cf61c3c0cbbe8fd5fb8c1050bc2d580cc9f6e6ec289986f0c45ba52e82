@@ -1,0 +1,132 @@
+**Theorem 48.1 (Forty-four physical queries).**
+For every $d\ge2$ the unrestricted adaptive cap for $H\bmod d$ is exactly $44$. The same cap holds for every nontrivial scalar reduction and zero test from Theorem 46.1, including the supported logical labels of §45.8 under its precision hypotheses. The assertion includes pointwise almost-sure exact private randomness with a uniform hard cap.
+
+**Proof.**
+The lower bound is Corollary 46.2. All subsequent arithmetic is over $R=\mathbb Z/d$, and all queries use original physical coordinates.
+
+Consider the two-per-path forty-probe stage of §45.6 on any branch with a marked path, meaning that its two replies differ. There is a scalar continuation of at most four probes. For two or three marked paths use Theorem 45.6. For a single marked path $i$ in row $e$, that theorem gives at most four when the corrected source syndrome has support outside $e$ or its coefficient $C$ on $e$ lies outside $\{0,b\}$. Here $b$ is the middle syndrome on $i$, in the notation of §45.6. In the remaining case there is a singleton-alone candidate and at most three candidates with the other singleton assignment and one balanced partner in that row. These alternate candidates have spent all three discrepancies. An alternate candidate differs from the singleton-alone current by equal and opposite nonzero changes on $i$ and its partner, with the endpoint verticals forced by the upper incidence. It changes the gain exactly when the partner has the opposite gain coefficient. There are at most two such partners.
+
+Read two fresh segments of $i$. Each alternate candidate has the same honest value there, distinct from the singleton-alone value. If either reply differs from the common alternate value, the singleton-alone candidate is the only survivor on a legal branch. If both equal the alternate value, every survivor is saturated, including the singleton-alone candidate. Read one fresh segment of each opposite-gain partner still in the list. The value on a partner differs from the singleton-alone value only for its own candidate. These at-most-two truthful tests determine the gain. This establishes the four-probe claim.
+
+Now read one segment from every horizontal path. Write $\gamma_1$ for the source incidence applied to the row sums of these twenty replies, using the sum of the upper and lower source coordinates. Every honest word has zero syndrome in this projection. If $\gamma_1$ differs from every $\delta D_e$ with $\delta\ne0$, complete the two-per-path stage. Handle marked paths by the preceding claim. With all pairs agreeing, discrepancies on the stage can come from at most one balanced path, because each differing path costs two. A balanced path would give $\gamma_1=\delta D_e$ on its row, so the stage gives the genuine horizontal coefficients in this branch.
+
+If $\gamma_1=\delta D_e$ for $\delta\ne0$, the row $e$ and coefficient $\delta$ are unique because the source is simple and both entries of $\delta D_e$ are nonzero. Read the second segment of each of the sixteen paths outside $e$. If any such path is marked, read the four second segments on $e$ and use the four-probe claim. Otherwise every outside coefficient equals its first reply. Indeed any differing outside coefficient costs two discrepancies. There can be only one such path, in a row $f\ne e$. The four first replies on $e$ can contribute at most one further discrepancy. The source syndrome would have the form $\delta' D_f+cD_e$ with $\delta'\ne0$, impossible because $D_f$ has an endpoint outside $e$.
+
+After these $36$ probes, subtract the known comparison current given by the first replies with the $U$ coefficient of $e$ decreased by $\delta$. Its summed source incidence vanishes, and the upper incidence fixes the physical verticals. The residue current has an integral lift by §45.1. After subtracting that current from the replies, every possible remaining current is supported on the four paths of $e$ and its forced endpoint verticals. Write its four coefficients as $(x,y,z,w)$ on $U,P,L,Q$. They satisfy $x+y+z+w=0$. The first replies are $(\delta,0,0,0)$ and the gain shift is $x+w$. Restore the known gain at the output.
+
+For the row problem, normalize the signs of its two physical endpoint
+vertical readings so their honest value is $v=x+y$. Name the four
+path types $X,Y,Z,W$, respectively. Each initially has one observed
+reply. All additional queries below are fresh.
+
+First read two more $X$ segments. If the two new replies are not both
+$\delta$, read the last $X$ segment. Let $n(c)$ be the multiplicity of
+$c$ in the resulting four replies. A candidate with $x=c$ has spent
+$4-n(c)$ discrepancies. A value of multiplicity one can survive only
+if $c=0$ and $y=z=w=0$.
+
+If the largest multiplicity is at most two, a nonzero $x$ must have
+multiplicity two. Exactly one of $y,z,w$ is then nonzero, with value
+$-x$, and the candidate has spent all three discrepancies. If $x=0$,
+all three are zero since two nonzero entries would already exceed the
+budget. Read one $Y$ and one $Z$. Two zeros give gain zero. If either
+is nonzero, read another segment of that same type. The reply is zero
+for the surviving $x=0$ candidate since the first nonzero reply spent
+its last discrepancy. In the nonzero $x$ case the repeated value is
+$-x$ and the gain is $x$.
+
+If a value $c$ occurs three times, it is the only possible $x$ except
+when the minority value is zero and $c\ne0$. In the single-value case
+read the four fresh $W$ segments. At most two discrepancies are
+available after the four $X$ reads, so the majority among all five
+$W$ replies gives $w$.
+
+In the minority-zero case, the $x=0$ candidate has all four horizontal
+coefficients zero and has spent all three discrepancies. Each $x=c$
+candidate has spent one discrepancy on $X$. Read one $Y$ and one $Z$.
+If either reply is nonzero, the zero candidate is eliminated and
+at least one further discrepancy has been used between the first and
+second readings on that type. Three fresh $W$ readings now suffice
+by majority. If both replies are zero, the $x=c$ candidates either
+have $y=z=0$ and $w=-c$, or exactly one of $y,z$ is nonzero and
+$w=0$. The latter candidates are saturated because the nonzero
+coefficient already incurred two discrepancies. Read one further
+$Y$ and one further $Z$. Two zero replies eliminate the saturated
+nonzero-coefficient alternatives and give gain zero. Any nonzero reply
+eliminates the all-zero current. It also saturates the candidate with
+$y=z=0$ because its first $W$ reply was already wrong. Read one $W$
+truthfully to distinguish $w=-c$ from $w=0$. This branch uses at most
+five probes after the four $X$ readings.
+
+It remains to consider the two new $X$ replies both equal to $\delta$.
+Read a second $Z$ segment. A nonzero reply forces $x=\delta$ because
+a different $x$ would already have spent all three discrepancies on
+$X$, and the two $Z$ replies differ. At least one discrepancy occurs
+on $Z$ so the four fresh $W$ replies suffice by majority over all five.
+
+If the new $Z$ reply is zero, any $x\ne\delta$ candidate has spent
+three discrepancies and is the all-zero current. Query the first
+normalized vertical. Call the reply $r$. When $r\ne0$ the all-zero
+candidate is eliminated. With $x=\delta$, the first $Y$ reply also
+gives an observation of $v$, with value $\delta$. If $r\ne\delta$,
+one of these observations is wrong and the four fresh $W$ readings
+suffice by majority. If $r=\delta$, the candidate with
+$(v,z,w)=(\delta,0,-\delta)$ has spent one discrepancy on the first
+$W$ reply. Any other possible $w$ value needs at least two
+discrepancies, because changing either $v$ or $z$ contradicts both
+readings of that type. In four fresh $W$ readings the mismatch
+allowances for any two distinct $w$ values sum to at most three.
+Their radius-restricted reply sets are disjoint, so the observed
+word determines $w$.
+
+Finally let $r=0$. The entire remaining list is
+$$
+\begin{array}{c|ccccc|c|c}
+ &x&y&z&w&v&\text{cost}&\text{gain}\\\hline
+ A&0&0&0&0&0&3&0\\
+ B&\delta&-\delta&0&0&0&1&\delta\\
+ C&\delta&0&0&-\delta&\delta&2&0\\
+ D&\delta&0&-\delta&0&\delta&3&\delta\\
+ E_a&\delta&a&0&-\delta-a&\delta+a&3&-a
+\end{array}
+$$
+where $a\notin\{0,-\delta\}$.
+Indeed, when $x=\delta$, the two readings for $v$ are $\delta,0$.
+For $y=0$ the vertical costs one, and the two $Z$ zeros allow $z=0$
+or a saturated $z=-\delta$. For $y=-\delta$ the first $Y$ costs one
+and any nonzero $z$ would additionally cost two $Z$ discrepancies
+and one $W$ discrepancy. For other $y$ the $Y$ and vertical readings
+cost two, hence $z=0$ and the first $W$ costs one.
+
+There are four probes left. Read one $Y$.
+If the reply is nonzero then $A,D$ are eliminated, and surviving
+candidates are distinguished by their $Y$ value. If the reply is
+$-\delta$, only $B,C$ can survive, with at most two remaining
+discrepancies for $B$ and zero for $C$. Three fresh $Y$ replies
+distinguish them. For another nonzero reply the surviving $B$ has
+at most one remaining discrepancy and the others are saturated,
+so three fresh $Y$ replies again suffice.
+
+If this $Y$ reply is zero, the list is $A,B,C,D$ with residual
+allowances $0,1,1,0$. Query the second original vertical using the
+same sign normalization. A zero reply eliminates $D$ and saturates
+$C$. Read two fresh $Y$ segments. Only $B$ can give $-\delta$ and
+it must give it at least once. A reply $\delta$ on the vertical
+eliminates $A$ and saturates $B$. Read two fresh $W$ segments.
+Only $C$ can give $-\delta$ and it must give it at least once.
+A different vertical reply leaves only the saturated $B,C$, which
+one truthful $Y$ read distinguishes.
+
+These continuations use at most eight fresh probes in the exceptional
+row. They use at most all four $X$ segments, all five $Y$ segments,
+all four $Z$ segments, all five $W$ segments, and the two distinct
+physical verticals. Their proofs use the discrepancy budget on the
+fixed whole word. All branches therefore give at most $44$ physical
+probes, and postprocessing gives every advertised scalar output.
+The lower bound for randomized policies is the finite-seed argument
+of Corollary 46.2. $\square$
+
+The native full-current interval $[44,45]$ remains open.
+
+[Physical whole-word replay](../smith-native-scalar-48/cyclic_row.py) checked 745,632 legal words in moduli two through nine with at most eight further queries. The universal conclusion follows from the algebraic strategy above.
+
