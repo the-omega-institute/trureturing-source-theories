@@ -1,0 +1,58 @@
+**Theorem 102.1 (Energy without a layer-count factor and a variable floor bound).** For every finite true block supply, every $u\ge0$, and every $q>0$,
+
+$$
+K_u\le\frac{\sqrt{r_T C}}2(1-p+p\kappa)^N,\qquad
+F(q)\le\frac{q\sqrt{r_T C}}8(1-p+p\kappa)^N.
+\tag{102.1}
+$$
+
+For every $0<t<1$ a further finite floor bound is
+
+$$
+F(q)\le 4^{t-1} t^{2t}(1-t)^{2(1-t)}
+q^{2(1-t)}r_T^{1-t}C^t(1-p+p\kappa^{1/t-1})^{2Nt}.
+\tag{102.2}
+$$
+
+The same bounds apply to the genuine parity outputs and the central substates of Definition 94.1. Formula (102.1) removes the factor $(N+1)^{3/2}$ from the energy bound in (101.1).
+
+*Proof.* Write $P_m$ for the orthogonal physical layer with $m$ informative windows, and $U,V$ for the isometries taking class coordinates to the two actual supported eigenbases in the block sum of the original sectors. Set $Y_m=U^\ast P_mV$. For any vectors in the two class spans, their $P_m$ components lie in the tensor-product span of the respective class lines within each actual witness pattern and cut tuple. Each informative plane costs a cosine at most $\kappa$, independent of the frame by Lemma 100.2. All other factors cost at most one. The refined pattern and cut subspaces are orthogonal and retained under genuine parity restriction. Central supports are contained in the same class spans. Consequently for complex scalars $a_m$ with $|a_m|\le\kappa^{-m}$ and arbitrary eigenbasis coordinates $x,y$,
+
+$$
+\left|\left\langle x,\sum_m a_mY_m y\right\rangle\right|
+\le\sum_m\|P_m Ux\|\|P_m Vy\|\le\|x\|\|y\|.
+\tag{102.3}
+$$
+
+At the opposite spectral weights, for any $0\le\xi\le1$ and arbitrary phases $\phi_m$, put $S_\xi=\sum_m \xi^m e^{i\phi_m}P_m$. The actual fixed-frame endpoint and parity amplitudes of each $P_m$ are nonnegative by Lemma 100.2. Thus the absolute value of the amplitude of $S_\xi$ is bounded by the corresponding weighted sum without phases. The unoptimized physical Perron estimate used in §101 bounds the sum of those weighted amplitudes by $c_\times^{-B}\rho^T(1-p+p\xi)^N$. The sum of their squares is at most the square of this sum. Integrating against the original independent priors and using $\rho^{2T}\le e^{-ET}$ gives
+
+$$
+\|\Lambda^{1/2}U^\ast S_\xi V\mathsf M^{1/2}\|_{\rm HS}
+\le\sqrt C(1-p+p\xi)^N,
+\tag{102.4}
+$$
+
+where $\Lambda,\mathsf M$ are the diagonal original eigenvalue matrices. For central outputs apply twice the positive trace comparisons of the substates with their corresponding full Haar parity states to $\operatorname{Tr}(A S_\xi C_{\rm state}S_\xi^\ast)$. Each variable is traced against a positive operator.
+
+Consider the analytic matrix on the unit strip
+
+$$
+X(z)=\Lambda^{z/2}\left(\sum_m\kappa^{(z/t-1)m}Y_m\right)\mathsf M^{z/2}.
+$$
+
+Only positive supported eigenvalues appear. The left boundary operator norm is at most one by (102.3). The right boundary Hilbert–Schmidt norm is at most $\sqrt C(1-p+p\kappa^{1/t-1})^N$ by (102.4). Imaginary spectral powers are unitary. The finite-dimensional Schatten interpolation inequality from the three-lines lemma gives
+
+$$
+\|X(t)\|_{2/t}^2\le C^t(1-p+p\kappa^{1/t-1})^{2Nt}.
+$$
+
+The rank of $X(t)$ is at most $r_T$, so the squared Hilbert–Schmidt norm is at most $r_T^{1-t}$ times the right side. At $t=1/2$, termwise $\lambda\mu/(\lambda+\mu+u)\le\sqrt{\lambda\mu}/2$ gives the first bound of (102.1). The inequality $q(\lambda+\mu)/(\lambda+\mu+q)^2\le1/4$ gives the second. For any $0<t<1$ use $\lambda\mu\le(\lambda+\mu)^2/4$ and optimize the scalar function $v^{2-2t}/(1+v)^2$ at $v=(1-t)/t$. This bounds each floor term's scalar factor by $4^{t-1}q^{2-2t}t^{2t}(1-t)^{2(1-t)}(\lambda\mu)^t$, giving (102.2). Empty support contributes zero throughout. $\square$
+
+On every specified true supply with $B=o(T)$ at fixed contrast and $q=e^{-sT}$, (102.2) gives the lower bound
+
+$$
+\sup_{0<t<1}\left[tE+2(1-t)s-\frac{2t}{7}\log(1-p+p\kappa^{1/t-1})\right]
+$$
+
+on the exponential decay rate of the actual floor. The physical denominator and opposite-class eigenbasis remain those of the original experiment. The complete small-$s$ rate remains open.
+
