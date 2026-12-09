@@ -1860,3 +1860,270 @@ form, analytic tail estimates and a standalone rational replay
 for the remaining bounded region.
 
 ## 追加锚（本行以下为增补区）
+
+## 1059. Sharp common reverse fidelity under one entropy-loss budget
+
+Corollary 1058.3 fixes two labels to be a source and its ordinary
+Petz return. Here the labels are sources with one actual reference
+and one retained marginal. Each label is charged its own true
+entropy loss against that reference. The common reverse channel
+may act jointly on all copies.
+
+**Theorem 1059.1 (A finite-copy common recovery bound with a sharp critical limit).**
+Let $\rho_1,\ldots,\rho_m$ and $\sigma$ be faithful densities on a
+finite system $R\otimes E$, with $m\ge2$. Write $\mathcal N=\operatorname{Tr}_E$,
+assume $\mathcal N(\rho_i)=P$ for all $i$, and set
+$Q=\mathcal N(\sigma)$ and
+$\delta=\max_i[D(\rho_i\Vert\sigma)-D(P\Vert Q)]$.
+Assume that for some faithful density $A$ and $0\le\alpha<1$,
+all the sources lie between $(1-\alpha)A$ and $(1+\alpha)A$ in
+operator order. Define the reverse error in root infidelity by
+
+$$
+ \varepsilon_{m,N}
+ =
+ \inf_{\mathcal D\ {\rm CPTP}}\max_i
+ \left[1-\mathrm F\big(\rho_i^{\otimes N},\mathcal D(P^{\otimes N})\big)\right],
+ \qquad N\ge1.
+$$
+
+With $y_m=1-1/m$, $\kappa=(1+\alpha)/(1-\alpha)$, and
+$u_+=\max(u,0)$ one has
+
+$$
+ \varepsilon_{m,N}\le
+ 1-\sqrt{\frac1m+y_m\left(1-\frac{\kappa\delta}{2y_m}\right)_+^N}.
+ \tag{1059.1}
+$$
+
+For fixed $m$, if $\alpha\to0$, $\delta\to0$, and $N\delta\to\lambda$
+for finite $\lambda\ge0$, the sharp largest limit is
+
+$$
+ 1-\sqrt{\frac1m+\left(1-\frac1m\right)
+               e^{-m\lambda/(2(m-1))}} .
+ \tag{1059.2}
+$$
+
+It is attained with an $m$-dimensional commuting environment
+and the genuine product reference $Q\otimes I_m/m$. In particular,
+one can take $P,Q$ of §1057 for any fixed $h\in(0,1)$ and any
+sequence $p\to0$. The estimate also allows $P,Q$ and the
+environmental spectrum to approach singularity.
+
+*Proof.* Every label has output $P^{\otimes N}$, so a constant
+preparation realizes any candidate common state. For a probability
+vector $w=(w_i)$ write $\bar\rho_w=\sum_i w_i\rho_i$ and
+$\Delta_i=D(\rho_i\Vert\sigma)-D(P\Vert Q)$. The entropy mixture
+identity and data processing give
+
+$$
+ \sum_i w_i D(\rho_i\Vert\bar\rho_w)
+ = \sum_i w_i\Delta_i-
+      [D(\bar\rho_w\Vert\sigma)-D(P\Vert Q)]\le\delta.
+ \tag{1059.3}
+$$
+
+For clarity, the identity follows by expanding the traces and using
+$\sum_i w_i\rho_i=\bar\rho_w$. Data processing applies to
+$\mathcal N(\bar\rho_w)=P$. Both steps use the same reference $\sigma$.
+
+For a faithful $S$ and a Hermitian $X$ define its logarithmic
+quadratic form by
+
+$$
+ G_S(X)=\int_0^\infty
+   \operatorname{Tr}\!\left[X(S+tI)^{-1}X(S+tI)^{-1}\right]\,dt .
+$$
+
+This is the Hessian of $\operatorname{Tr}S\log S$.
+If $S\ge a A$ with $a>0$, then $G_S\le a^{-1}G_A$.
+If $S\le b A$, then $G_S\ge b^{-1}G_A$. In fact the inverse
+resolvents have the reversed operator order, and the quadratic form
+of a positive resolvent $M$ in the integrand has matrix
+$\overline M\otimes M$ under vectorization. Tensoring the
+positive resolvent order preserves it. The substitution $t=a u$
+in the integral for $aA$ gives $G_{aA}=a^{-1}G_A$.
+
+In an eigenbasis of $S$, the square-root derivative has entries
+$X_{ij}/(\sqrt{s_i}+\sqrt{s_j})$ by the Sylvester equation.
+The scalar inequality
+
+$$
+ \frac{\log x-\log y}{x-y}\ \ge\
+ \frac4{(\sqrt x+\sqrt y)^2}\qquad (x,y>0)
+$$
+
+follows by applying the logarithmic-mean bound
+$(\log u-\log v)/(u-v)\ge2/(u+v)$ to $u=\sqrt x$, $v=\sqrt y$.
+All confluent coefficients are continuous. Thus the
+Hilbert–Schmidt norm squared of the derivative is at most $G_S(X)/4$.
+Integrate the derivative along the affine segment from $\rho_i$
+to $\rho_j$ and use Hilbert-space Cauchy–Schwarz and the relative
+lower bound in the chart. Similarly, integrate the entropy Hessian
+along the segment from $\bar\rho_w$ to $\rho_i$, with weight $1-t$
+from Taylor's formula. The relative upper bound and the density
+trace normalization give
+
+$$
+ \begin{aligned}
+ \|\sqrt{\rho_i}-\sqrt{\rho_j}\|_2^2
+   &\le \frac{G_A(\rho_i-\rho_j)}{4(1-\alpha)},\\
+ D(\rho_i\Vert\bar\rho_w)
+   &\ge \frac{G_A(\rho_i-\bar\rho_w)}{2(1+\alpha)}.
+ \end{aligned}
+ \tag{1059.4}
+$$
+
+Here $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The weighted variance
+identity for $G_A$, (1059.3), and
+$1-\operatorname{Tr}(\sqrt{\rho_i}\sqrt{\rho_j})
+=\|\sqrt{\rho_i}-\sqrt{\rho_j}\|_2^2/2$ imply
+
+$$
+ \sum_{i,j}w_iw_j\big[1-\operatorname{Tr}(\sqrt{\rho_i}\sqrt{\rho_j})\big]
+ \le \frac{\kappa\delta}{2}.
+ \tag{1059.5}
+$$
+
+Only the positive affine segments of the sources are used in this
+calculation. No spectral ratio enters the chart comparison.
+
+In the real Hilbert space of Hermitian matrices, let $V$
+be the minimum-norm point of the convex hull of
+$V_i=(\sqrt{\rho_i})^{\otimes N}$. It is positive, nonzero,
+and satisfies $\operatorname{Tr}(V_i V)\ge\|V\|_2^2$ for every
+$i$ by the projection inequality. The density $V^2/\|V\|_2^2$
+has root fidelity at least $\|V\|_2$ to every label, since
+$\mathrm F(\rho,\omega)=\|\sqrt\rho\sqrt\omega\|_1
+\ge\operatorname{Tr}(\sqrt\rho\sqrt\omega)$.
+
+For any weights let $s=\sum_iw_i^2$ and $y=1-s$. The squared
+norm of $\sum_i w_iV_i$ is $\sum_{i,j}w_iw_j
+[\operatorname{Tr}(\sqrt{\rho_i}\sqrt{\rho_j})]^N$. Diagonal
+terms sum to $s$. For $y>0$, use Jensen on the normalized
+off-diagonal weights and (1059.5). The lower bound is
+
+$$
+ 1-y+y(1-z/y)_+^N,\qquad z=\kappa\delta/2.
+$$
+
+At $y=0$ the bound is one. This expression is nonincreasing on
+$[0,1]$. For $0<y\le z$ it is $1-y$, and for $y>z$
+the derivative is $-1+r^{N-1}[N-(N-1)r]$ for
+$r=1-z/y$. The factor following $-1$ is at most one,
+as can be seen by differentiating it on $[0,1]$ for $N>1$.
+For $N=1$ it is one. Since $y\le y_m$, the squared norm
+of $V$ is at least the expression at $y_m$. This proves (1059.1).
+The limit of this expression gives the bound in (1059.2).
+
+For attainment let $u=(1/m,\ldots,1/m)$ and put
+$b_i(t)=u+t(e_i-u)$ for small $t>0$. Take
+$\rho_i=P\otimes\operatorname{diag}b_i(t)$ and
+$\sigma=Q\otimes\operatorname{diag}u$. The retained output is
+$P$ and the actual ordinary Petz return of $P$ for this
+reference is $P\otimes\operatorname{diag}u$. Relative to
+$A=P\otimes\operatorname{diag}u$ one may take
+$\alpha=(m-1)t$. The true losses are independent of $i$ and
+satisfy
+
+$$
+ \Delta_i=D(b_i(t)\Vert u)=\frac{m-1}{2}t^2+O_m(t^3).
+$$
+
+The off-diagonal single-copy fidelities are all equal to
+$a_t=\sum_j\sqrt{b_i(t)_j b_k(t)_j}$ for $i\ne k$.
+Expanding at $u$ gives
+$a_t=1-mt^2/4+O_m(t^3)$. For example, the squared
+difference of the derivatives of the two square-root
+vectors is $\sum_j(e_i-e_k)_j^2/(4u_j)=m/2$.
+The product fidelities are therefore $a_t^N$.
+
+To compute the exact common center of this physical experiment,
+dephase any candidate state in a common eigenbasis of the
+labels. Fidelity can only increase. In the resulting classical
+Hilbert space of amplitudes, the overlap of any unit nonnegative
+amplitude with the average of all label amplitudes is at most
+its norm, so the minimum overlap with a label has the same
+upper bound. The normalized average achieves the bound
+for every label, since all row sums of the Gram matrix agree.
+It follows that $\varepsilon_{m,N}=1-\sqrt{1/m+y_m a_t^N}$
+on this family. Taking $N\Delta_i\to\lambda$ gives precisely
+(1059.2), with any allowed varying retained densities.
+$\square$
+
+**Corollary 1059.2 (Three labels exceed every binary restriction).**
+For $m=3$ and $N\delta\to\lambda>0$ the above family has limiting
+error $1-\sqrt{(1+2b)/3}$, where $b=e^{-3\lambda/4}$. Every
+two-label restriction has limiting error
+$1-\sqrt{(1+b)/2}$, which is strictly smaller. Its common
+optimal center uses the full three-label mixture of amplitudes.
+
+*Proof.* The product Gram matrix is equilateral. The same
+classical amplitude argument for two of the labels gives
+the binary value. The difference between the squared
+optimal worst-label fidelities is $(1-b)/6>0$.
+Each center is the square of the corresponding normalized
+amplitude average. $\square$
+
+**Corollary 1059.3 (The same states attain a Gaussian comparison law).**
+On the attaining family of Theorem 1059.1, let $N\to\infty$ and
+$N\delta\to\lambda\in[0,\infty)$. The optimal uniform-prior
+probability of correct identification from the full quantum
+experiment tends to
+
+$$
+ \int_{\mathbb R}\varphi(x)\Phi\!\left(x+
+       \sqrt{\frac{2m\lambda}{m-1}}\right)^{m-1}\,dx ,
+ \tag{1059.6}
+$$
+
+where $\varphi$ and $\Phi$ are the standard normal density and
+distribution function. The Gaussian shift experiment with the
+matching simplex means has the same limiting root-infidelity
+radius (1059.2), with center given by the normalized square
+of the sum of the Gaussian square-root densities.
+
+*Proof.* Measuring the environmental word gives the full
+classical information, because one can prepare the joint
+states from these word distributions with the same
+label-independent retained factor $P^{\otimes N}$. If $C_j$
+denotes the number of occurrences of $j$, the likelihood of
+label $i$ is proportional, uniformly over $i$, to
+$[(1+(m-1)t)/(1-t)]^{C_i}$. Thus an optimal rule chooses a
+coordinate of maximum count.
+
+Let $G$ have $m$ independent standard normal coordinates,
+let $\mathbf1$ denote the all-ones vector, and
+$\bar G=m^{-1}\sum_iG_i$. Under label $i$ the centered and scaled
+count vector $\sqrt{m/N}(C-Nu)$ converges in distribution to
+
+$$
+ G-\bar G\mathbf1+\mu(e_i-u),\qquad
+ \mu=\sqrt{\frac{2m\lambda}{m-1}} .
+$$
+
+The mean follows from $N(m-1)t^2/2\to\lambda$. The covariance of
+the centered array converges to the projection onto the
+zero-sum hyperplane, and the Lindeberg condition holds by
+boundedness of the single-copy count vectors. There are no ties
+between different coordinates in the limit. The common shift
+does not affect the argmax. Conditional on $G_i=x$, the
+probability that $G_i+\mu$ exceeds all other coordinates is
+$\Phi(x+\mu)^{m-1}$, which gives (1059.6).
+
+On the zero-sum hyperplane the Gaussian labels have identity
+covariance and means $\mu(e_i-u)$. Their pairwise squared
+distances are $2\mu^2$, so completing the square gives the
+common overlap $e^{-\mu^2/4}=e^{-m\lambda/(2(m-1))}$. The
+equal-row-sum amplitude argument in Theorem 1059.1 applies
+directly to these densities. It yields the stated center and
+radius, including $\lambda=0$. $\square$
+
+The dimension-independent estimate combines the entropy mixture
+identity with the square-root derivative and a common preparation.
+The sharp example reduces to a simultaneous probability experiment
+after an actual partial trace. It uses the single reference and
+relative chart specified in Theorem 1059.1.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,60 @@
+**Corollary 1059.3 (The same states attain a Gaussian comparison law).**
+On the attaining family of Theorem 1059.1, let $N\to\infty$ and
+$N\delta\to\lambda\in[0,\infty)$. The optimal uniform-prior
+probability of correct identification from the full quantum
+experiment tends to
+
+$$
+ \int_{\mathbb R}\varphi(x)\Phi\!\left(x+
+       \sqrt{\frac{2m\lambda}{m-1}}\right)^{m-1}\,dx ,
+ \tag{1059.6}
+$$
+
+where $\varphi$ and $\Phi$ are the standard normal density and
+distribution function. The Gaussian shift experiment with the
+matching simplex means has the same limiting root-infidelity
+radius (1059.2), with center given by the normalized square
+of the sum of the Gaussian square-root densities.
+
+*Proof.* Measuring the environmental word gives the full
+classical information, because one can prepare the joint
+states from these word distributions with the same
+label-independent retained factor $P^{\otimes N}$. If $C_j$
+denotes the number of occurrences of $j$, the likelihood of
+label $i$ is proportional, uniformly over $i$, to
+$[(1+(m-1)t)/(1-t)]^{C_i}$. Thus an optimal rule chooses a
+coordinate of maximum count.
+
+Let $G$ have $m$ independent standard normal coordinates,
+let $\mathbf1$ denote the all-ones vector, and
+$\bar G=m^{-1}\sum_iG_i$. Under label $i$ the centered and scaled
+count vector $\sqrt{m/N}(C-Nu)$ converges in distribution to
+
+$$
+ G-\bar G\mathbf1+\mu(e_i-u),\qquad
+ \mu=\sqrt{\frac{2m\lambda}{m-1}} .
+$$
+
+The mean follows from $N(m-1)t^2/2\to\lambda$. The covariance of
+the centered array converges to the projection onto the
+zero-sum hyperplane, and the Lindeberg condition holds by
+boundedness of the single-copy count vectors. There are no ties
+between different coordinates in the limit. The common shift
+does not affect the argmax. Conditional on $G_i=x$, the
+probability that $G_i+\mu$ exceeds all other coordinates is
+$\Phi(x+\mu)^{m-1}$, which gives (1059.6).
+
+On the zero-sum hyperplane the Gaussian labels have identity
+covariance and means $\mu(e_i-u)$. Their pairwise squared
+distances are $2\mu^2$, so completing the square gives the
+common overlap $e^{-\mu^2/4}=e^{-m\lambda/(2(m-1))}$. The
+equal-row-sum amplitude argument in Theorem 1059.1 applies
+directly to these densities. It yields the stated center and
+radius, including $\lambda=0$. $\square$
+
+The dimension-independent estimate combines the entropy mixture
+identity with the square-root derivative and a common preparation.
+The sharp example reduces to a simultaneous probability experiment
+after an actual partial trace. It uses the single reference and
+relative chart specified in Theorem 1059.1.
+
