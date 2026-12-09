@@ -1,0 +1,42 @@
+**Corollary 1057.3 (Attained collective risk on the trace-sharp family).**
+For every $\lambda>0$, the equal-weight achieving family admits
+positive losses with $N\Delta\to\lambda$ along all sufficiently
+large integers $N$. Its optimal equal-prior error tends to
+$\Phi(-\sqrt{\lambda(1/2+1/A_h)})$, where $\Phi$ is the standard
+normal distribution function. A four-outcome projective measurement
+on each copy followed by the likelihood test gives the same limit.
+
+*Proof.* At each fixed $p$, the links of the equal-weight family are
+Hermitian, so the states and return split in the eigenbasis of the
+environmental Pauli matrix. Denote the common scalar displacement by
+$t$ and the limiting return-difference link in the $P_e$ basis by
+$D'$. The physical loss is $t^2H_{e,1}/4+o_p(t^2)$ and the difference
+on each environmental sign has leading link $\pm t D'/2$.
+Within each sign, dephase the source in the actual returned
+block's eigenbasis. This fixes the return. At fixed $p$ the two
+eigenbases tend to the retained $P_e$ basis as $t\to0$.
+The only leading entries changed by dephasing are the mixed ones.
+On this family $D'_{01},D'_{10}=O(\sqrt p)$, by the diagonal
+unrotated return and the small rotation. The Bures path comparison
+in the fixed positive center $P_e\otimes I_2/2$ bounds the squared
+root distance between the source and its dephasing by
+$Ct^2p+o_p(t^2)$, because the mixed weights use
+$\lambda_0+\lambda_1=1$. Consequently changing to the measured
+product states costs at most $C_\lambda\sqrt p+o_p(1)$ in trace
+norm when $Nt^2=4\lambda/H_{e,1}$.
+
+For the four outcome probabilities, the return tends to
+$\lambda_i/2$ at both signs, and the increments are
+$\pm t D'_{ii}/2+o_p(t)$. The limiting variance of the log
+likelihood is $\mathcal I_p=4\lambda\sum_i|D'_{ii}|^2/
+(\lambda_i H_{e,1})$, and the limiting means are
+$\pm\mathcal I_p/2$. Expanding $\log(1+x)$ using the exact zero sum
+of increments and applying the triangular-array central limit
+theorem gives the limiting classical error
+$\Phi(-\sqrt{\mathcal I_p}/2)$ at fixed $p$.
+The trace-sharp link has $\mathcal I_p\to4\lambda(1/2+1/A_h)$.
+Choose decreasing $p$ along a sequence, then increasing integer
+thresholds so that the fixed-$p$ errors hold beyond each threshold,
+as in Corollary 1056.3. The dephasing loss tends to zero along
+that joint sequence, proving the collective claim. $\square$
+
