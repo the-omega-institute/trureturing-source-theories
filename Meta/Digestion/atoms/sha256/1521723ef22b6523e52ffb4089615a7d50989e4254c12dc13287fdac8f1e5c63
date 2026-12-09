@@ -1,0 +1,4 @@
+## 1043. The sharp all-spectral diagonal differential before reference collapse
+
+Sections 1041–1042 prove a sharp finite-displacement estimate within each fixed normalized environmental spectral interval. Here the displacement is differentiated first. This order of limits permits arbitrary finite faithful environmental densities, with no common spectral interval, no bound on dimension or contrast, and no relation between their eigenbases. The resulting diagonal-marginal coefficient is still the sharp $C(p,q)$ of Theorem 1042.1. All logarithms are natural and all trace errors are unhalved.
+

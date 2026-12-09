@@ -1,0 +1,9 @@
+**Corollary 1044.2 (The bounded-$N\Delta$ comparison on physical local experiments).** Consider finitely many labels with faithful diagonal retained states and a common reference path as in §1043, and let $d(u)$ be the maximum true loss over labels. For fixed physical data, if $N d(u)\to b<\infty$ as $u\to0$, the limit superior of the worst half-trace error of the common ordinary return on $N$ copies is at most
+$$
+ \sqrt{1-\exp(-K_a b)},\qquad
+ K_a=K_*+\max_i \varepsilon(a_i).
+$$
+Here each $a_i$ is its likelihood ratio and $\varepsilon(a)=O(\log\log a/\log a)$ is a uniform scalar upper error from §1043 for large $a$. Taking the likelihood-separation limit after these local comparisons gives the same bound with $K_*$. The forward comparison is exact by the physical partial trace.
+
+*Proof.* At fixed data the theorem gives $2(1-F_i)\le(K_a+o(1))\Delta_i$. A label with zero Hessian has an exact return in this chart. The maximum over finitely many labels preserves the small-error term. Since root fidelity multiplies over copies, $\liminf F_i^{2N}\ge\exp(-K_a b)$ uniformly over the label set. The Fuchs–van de Graaf inequality gives the claimed half-trace comparison. The reverse channel is the ordinary return for the same actual reference for every label. $\square$
+

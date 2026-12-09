@@ -1,0 +1,339 @@
+**Theorem 1043.1 (All-spectral directional bound and sharp collapse coefficient).** Let $B,F>0$ be density matrices on any finite-dimensional environment, with ordinary traces $\operatorname{Tr}_E B=\operatorname{Tr}_E F=1$. Fix $p,q>0$, $p+q=1$, and put $P=\operatorname{diag}(p,q)$. For $0<\tau<1$, write $h=1-\tau$, $l=\tau$, $Q=\operatorname{diag}(h,l)$, and set
+
+$$
+\begin{aligned}
+ R_0&=\begin{pmatrix}pB&0\\0&qF\end{pmatrix},&
+ A&=\begin{pmatrix}hB&0\\0&lF\end{pmatrix},\\
+ Z&=\sqrt{hl}\begin{pmatrix}0&W\\W^*&0\end{pmatrix},&
+ \rho_u&=R_0+uD,\qquad \sigma_u=A+uZ.
+\end{aligned}
+\tag{1043.1}
+$$
+
+Assume $D=D^*$, $\operatorname{Tr}_E D=0$ as a retained matrix, and $\operatorname{Tr}_E W=0$. For sufficiently small real $u$ these are faithful physical states, and their actual retained marginals are exactly $P,Q$. Define the true loss and actual ordinary return by
+
+$$
+\begin{aligned}
+ \Delta(u)&=D(\rho_u\Vert\sigma_u)-D(P\Vert Q),\\
+ Y_u&=\sqrt{\sigma_u}\bigl(Q^{-1/2}P Q^{-1/2}\otimes I_E\bigr)
+           \sqrt{\sigma_u},\qquad
+ e(u)=\|\rho_u-Y_u\|_1,\\
+ a&=\frac{q/l}{p/h},\qquad
+ C(p,q)=4\bigl[q+M(\min(p,q),q)\bigr],\qquad
+ M(x,y)=\int_0^1x^v y^{1-v}\,dv .
+\end{aligned}
+\tag{1043.2}
+$$
+
+There is one finite nonnegative function $\varepsilon(a)$, defined for $a>1$ and tending to zero as $a\to\infty$, such that, whenever $a>1$, every nonzero admissible direction satisfies
+
+$$
+ \mathcal S_\tau(B,F;D,W)
+ :=\lim_{u\to0,\ u\ne0}\frac{e(u)^2}{\Delta(u)}
+ \le C(p,q)+4\varepsilon(a).
+\tag{1043.3}
+$$
+
+The limit exists, with positive loss for all sufficiently small nonzero $u$. The error term is independent of $B,F$, their dimension and the direction. For each fixed $p,q$ the coefficient is sharp:
+
+$$
+ \lim_{\tau\downarrow0}\ \sup_{B,F,D,W}\mathcal S_\tau(B,F;D,W)
+       =C(p,q),
+\tag{1043.4}
+$$
+
+where the supremum ranges over all finite faithful environmental densities and all nonzero admissible directions. The same upper error in (1043.3) applies when $p,q$ move, provided $a\to\infty$.
+
+The score in (1043.3) takes $u\to0$ at each fixed finite datum before the collapse limit. Spectra, dimension, populations and directions can be chosen anew at each $\tau$ before taking that differential. This is not a uniform finite-displacement remainder over escaping spectra: a joint limit with $u=u_\tau\ne0$ is not covered without further estimates. The joint finite-displacement theorem of §§1041–1042 retains its stated spectral hypotheses.
+
+*Proof.* We use ordinary physical traces throughout this section, rather than the normalized representation of §1041.
+
+*The actual finite Hessian and return derivative.* At $u=0$ the loss and recovery error vanish exactly. Put $\mathcal T_U=\mathrm D\log_U$. Analyticity at each fixed faithful pair gives
+
+$$
+\begin{aligned}
+ \Delta(u)&=\frac{u^2}{2}H+O(|u|^3),\qquad
+ e(u)=|u|\|D-J\|_1+O(u^2),\\
+ H&=\operatorname{Tr}D\mathcal T_{R_0}(D)
+       -2\operatorname{Tr}D\mathcal T_A(Z)
+       -\operatorname{Tr}R_0\,\mathrm D^2\log_A[Z,Z],\\
+ J&=\left.\frac{d}{du}Y_u\right|_{u=0},\qquad
+ \mathrm D^2\log_A[Z,Z]
+       =-2\int_0^\infty(A+tI)^{-1}Z(A+tI)^{-1}Z(A+tI)^{-1}\,dt.
+\end{aligned}
+\tag{1043.5}
+$$
+
+These remainders are asserted for the fixed datum only. The first derivative of the loss is zero: $\log R_0-\log A=\operatorname{diag}(\log(p/h),\log(q/l))\otimes I_E$ pairs to zero with $D$, and $\mathcal T_A(Z)$ has only retained off-diagonal blocks, so its trace against $R_0$ is zero.
+
+Use separate eigenbases for $B,F$. On a retained cross link let the source eigenvalues be $x=p b_i$, $y=q f_j$ and the reference eigenvalues be $c=h b_i$, $d=l f_j$. Thus the likelihoods $\lambda=x/c=p/h$ and $\mu=y/d=q/l$ are constant across links. For $v=D_{01,ij}$ and $z=Z_{01,ij}$ define
+
+$$
+\begin{aligned}
+ L(c,d)&=\frac{\log c-\log d}{c-d}=\frac1{M(c,d)},\\
+ I_{ccd}&=\int_0^\infty\frac{dt}{(c+t)^2(d+t)},\qquad
+ I_{cdd}=\int_0^\infty\frac{dt}{(c+t)(d+t)^2},\\
+ A_{xy;cd}&=xI_{ccd}+yI_{cdd},\qquad
+ j=\frac{\lambda\sqrt c+\mu\sqrt d}{\sqrt c+\sqrt d}.
+\end{aligned}
+\tag{1043.6}
+$$
+
+Divided differences always have their continuous values at equal arguments. The contribution to $J_{01,ij}$ is $jz$, since the square-root derivative $K_A=\mathrm D(\sqrt{\cdot})_A[Z]$ satisfies $(K_A)_{01,ij}=z/(\sqrt c+\sqrt d)$ and both factors of the physical root sandwich must be differentiated. The diagonal retained blocks of $J$ vanish. The full Hessian is the sum of the link forms
+
+$$
+ H_{ij}=2\left[\frac{|v|^2}{M(x,y)}
+             -2\operatorname{Re}(\overline v z)L(c,d)
+             +A_{xy;cd}|z|^2\right]
+\tag{1043.7}
+$$
+
+and the diagonal retained-block cost
+
+$$
+ H_{\rm diag}
+ =\sum_{ii'}\frac{|(D_{00})_{ii'}|^2}{M(x_i,x_{i'})}
+       +\sum_{jj'}\frac{|(D_{11})_{jj'}|^2}{M(y_j,y_{j'})}.
+\tag{1043.8}
+$$
+
+In particular (1043.7), with its finite reference eigenvalues, is the actual Hessian, not its collapse approximation. Write $m_{xy}=M(x,y)$ and complete the square:
+
+$$
+\begin{aligned}
+ H_{ij}&=2\left[\frac{|v-m_{xy}L(c,d)z|^2}{m_{xy}}
+                         +V|z|^2\right],\\
+ V&=A_{xy;cd}-m_{xy}L(c,d)^2,\qquad
+ g_{ij}=\frac{\bigl(j-m_{xy}L(c,d)\bigr)^2}{V}.
+\end{aligned}
+\tag{1043.9}
+$$
+
+Once $V>0$ is proved, the squared dual norm of the real functional $2\operatorname{Re}(\overline X(v-jz))$ for this link form is exactly $2|X|^2(m_{xy}+g_{ij})$.
+
+*Scalar reduction and positivity, including exact resonance.* Put
+
+$$
+ s=y/x,\qquad k=d/c=s/a,\qquad t=\log a,\qquad
+ m=M(1,s),\qquad L(k)=\frac{\log k}{k-1},\qquad
+ f=\frac{tm}{a-1}.
+\tag{1043.10}
+$$
+
+After dividing source eigenvalues by $x$ and reference eigenvalues by $c$, the link is $(1,s;1,k)$. Its curvature is $\widetilde V=(c^2/x)V$, its root coefficient is $\widetilde j=(c/x)j$, and $g_{ij}=x g_a(s)$. Direct integration gives
+
+$$
+\begin{aligned}
+ I_{11k}&=\frac{1-L(k)}{k-1},\qquad
+ I_{1kk}=\frac{L(k)-1/k}{k-1},\\
+ I_{11k}+s I_{1kk}
+   &=\frac{a-1+(1-s)L(k)}{1-k},\\
+ \widetilde V&=\frac{(a-1)(1-fL(k))}{1-k},\qquad
+ \widetilde j-mL(k)=\frac{(a-1)(\sqrt k-f)}{1-k},\\
+ g_a(s)&=\frac{(a-1)(\sqrt k-f)^2}{(1-k)(1-fL(k))}.
+\end{aligned}
+\tag{1043.11}
+$$
+
+For the two algebraic simplifications use $m\log s=s-1$ and $\log s=t+\log k$; both identities extend through $s=1$. The expression $1-fL(k)$ has the sign of $1-k$. Indeed
+
+$$
+ fL(k)=\frac{M(1,ak)}{M(1,a)M(1,k)}.
+\tag{1043.12}
+$$
+
+Subtracting the denominator from the numerator is the covariance of $a^v$ and $k^v$ under uniform $v\in[0,1]$. Its sign follows from
+
+$$
+ \operatorname{Cov}(a^v,k^v)
+ =\frac12\int_0^1\!\int_0^1
+       (a^v-a^w)(k^v-k^w)\,dv\,dw.
+$$
+
+For $a>1$ it is strictly positive if $k>1$ and strictly negative if $0<k<1$. This proves $\widetilde V>0$ off resonance.
+
+At the actual reference resonance $c=d$, equivalently $k=1$ and $s=a$, set $f_a(k)=tM(1,ak)/(a-1)$. Then
+
+$$
+\begin{aligned}
+ f_a(1)&=1,\qquad
+ f_a'(1)=\frac{\int_0^1v a^v\,dv}{\int_0^1a^v\,dv}
+             =\frac a{a-1}-\frac1{\log a}>\frac12,\\
+ L(1)&=1,\qquad L'(1)=-\frac12,\\
+ \widetilde V\big|_{k=1}=g_a(a)
+   &=(a-1)\left(f_a'(1)-\frac12\right)
+     =\frac{a+1}{2}-\frac{a-1}{\log a}>0.
+\end{aligned}
+\tag{1043.13}
+$$
+
+The strict derivative inequality is the positive covariance of $v$ and $a^v$. The same value follows directly from $I_{111}=1/2$, $\widetilde j=(1+a)/2$ and $m=(a-1)/\log a$. Thus no pole or kernel is hidden at resonance. Equations (1043.8)–(1043.13) prove $H>0$ for every nonzero $(D,W)$, hence
+
+$$
+ \mathcal S_\tau(B,F;D,W)=\frac{2\|D-J\|_1^2}{H}.
+\tag{1043.14}
+$$
+
+*Uniform control at both spectral ends.* We prove the scalar statement
+
+$$
+ \limsup_{a\to\infty}\ \sup_{s>0}
+       \frac{g_a(s)-s}{1+s}\le0.
+\tag{1043.15}
+$$
+
+First suppose $s\le\sqrt a$, so $k\le a^{-1/2}$. If $s\le1$, then $m\le1$ and $m(-\log s)=1-s\le1$. If $1\le s\le\sqrt a$, then $m\le s$ and $-\log k\le t$. Therefore, respectively,
+
+$$
+ 0\le fL(k)\le\frac{t(t+1)}{(a-1)(1-a^{-1/2})},\qquad
+ 0\le fL(k)\le\frac{t^2\sqrt a}{(a-1)(1-a^{-1/2})}.
+\tag{1043.16}
+$$
+
+Both bounds tend to zero. Thus $(1-k)(1-fL(k))=1+o(1)$ uniformly in this whole range. Also $(\sqrt k-f)^2\le k+f^2$ and $m^2/(1+s)\le\max(1,s)\le\sqrt a$, whence
+
+$$
+ (a-1)(\sqrt k-f)^2
+       \le s+\frac{t^2\sqrt a}{a-1}(1+s).
+\tag{1043.17}
+$$
+
+This proves $g_a(s)\le s+o(1)(1+s)$ uniformly for $s\le\sqrt a$.
+
+For the remaining range $s\ge\sqrt a$, we have $s\to\infty$ and $\log s\ge t/2$. The exact identity
+
+$$
+ f=k\frac{1-1/s}{1-1/a}\frac{t}{\log s},\qquad
+ \frac{g_a(s)}s
+ =\frac{(1-1/a)(\sqrt k-f)^2}{k(1-k)(1-fL(k))}
+\tag{1043.18}
+$$
+
+implies $f=O(k)$ uniformly in this range. Along every sequence we can pass to a subsequence with $k$ converging in the compactified interval $[0,\infty]$.
+
+If $k\to0$, then $f/\sqrt k\to0$ and $fL(k)=O(k|\log k|)\to0$. Formula (1043.18) gives $g_a(s)/s\to1$. This covers the lower reference-pair scale even when the source-pair ratio $s$ itself diverges.
+
+If $k\to k_0\in(0,\infty)$, the formula
+
+$$
+ f_a(k)=\frac{a}{a-1}\left(k-\frac1a\right)
+                  \frac{t}{t+\log k}
+$$
+
+gives $f_a(k)\to k$ locally in $C^1$ on $(0,\infty)$. Away from $k_0=1$, (1043.18) consequently tends to
+
+$$
+ R(k_0)=\frac{(1-\sqrt{k_0})^2}{1-k_0+k_0\log k_0}.
+\tag{1043.19}
+$$
+
+This remains true through arbitrary approaches to resonance. To see this without dividing two uncontrolled errors, divide $\sqrt k-f_a(k)$ and $1-f_a(k)L(k)$ separately by $k-1$. Both numerators vanish exactly at $1$ for every $a$, so their quotients are integrals of their first derivatives between $1$ and $k$. Local $C^1$ convergence gives limiting quotients $-1/2$ and $-1/2$ at $k_0=1$; their substitution in (1043.18) gives $R(1)=1/2$. Exact $k=1$ also gives this limit by (1043.13). For $r=\sqrt{k_0}$ the denominator in (1043.19) minus its numerator is
+
+$$
+ 2r(1-r+r\log r)\ge0,
+\tag{1043.20}
+$$
+
+because $1-r+r\log r$ has minimum zero at $r=1$. Thus $R(k_0)\le1$, including resonance by continuity.
+
+Finally, if $k\to\infty$, write $w=\log k\to\infty$. Since $\log s=t+w$, (1043.18) yields
+
+$$
+ fL(k)\sim\frac{tw}{t+w}\longrightarrow\infty.
+\tag{1043.21}
+$$
+
+Here both $t,w\to\infty$, and their displayed harmonic expression diverges. Since $f=O(k)$, the quantity $(\sqrt k-f)^2/[k(k-1)]$ stays bounded. The two negative factors in the denominator of (1043.18) give $g_a(s)/s\to0$. This controls the upper reference-pair scale with no restriction on its rate of escape.
+
+These cases prove (1043.15): a violating sequence would have one of the subsequences just treated, while $(g_a(s)-s)/(1+s)=(s/(1+s))(g_a(s)/s-1)$ in the second range. For a quantitative choice define
+
+$$
+ \varepsilon(a)=\max\left\{0,\ \sup_{s>0}\frac{g_a(s)-s}{1+s}\right\}.
+\tag{1043.22}
+$$
+
+For each fixed $a>1$ this is finite. The expression is continuous through $s=a$ by (1043.13), tends to zero as $s\downarrow0$, and tends to $-1$ as $s\to\infty$. The last assertion follows from (1043.11): at fixed $a$, $f=O(s/\log s)$, $fL(k)\to a\log a/(a-1)>1$, and $g_a(s)/s\to0$. Equation (1043.15) now proves $\varepsilon(a)\to0$. Returning to physical eigenvalues gives the uniform link bound
+
+$$
+ g_{ij}\le y_j+\varepsilon(a)(x_i+y_j).
+\tag{1043.23}
+$$
+
+*One physical sign test over the whole environment.* Let $T$ be any Hermitian contraction on the actual joint space and put $X=T_{01}$. For (1043.8), the inverse BKM form has logarithmic-mean coefficients, bounded by the arithmetic means. Since $T^2\le I$, its diagonal retained-block dual cost is at most
+
+$$
+ 1-x_*-y_*,\qquad
+ x_*:=\sum_{ij}x_i|X_{ij}|^2\le p,\qquad
+ y_*:=\sum_{ij}y_j|X_{ij}|^2\le q.
+\tag{1043.24}
+$$
+
+Indeed $T_{00}^2+XX^*\le I$ and $T_{11}^2+X^*X\le I$, and $\sum_i x_i=p$, $\sum_j y_j=q$. The exact cross-link dual expression from (1043.9), together with (1043.23), is at most
+
+$$
+ 2\sum_{ij}M(x_i,y_j)|X_{ij}|^2+2y_*
+                   +2\varepsilon(a)(x_*+y_*)
+ \le 2M(x_*,y_*)+2y_*+2\varepsilon(a).
+\tag{1043.25}
+$$
+
+The last logarithmic-mean inequality follows by weighted Hölder at every exponent $v\in(0,1)$ and integration in $v$. The continuous extension covers $x_*=y_*=0$. Dropping the zero partial-trace constraints when computing these dual forms only enlarges the space, so weighted Cauchy–Schwarz yields
+
+$$
+ |\operatorname{Tr}T(D-J)|^2
+ \le H\bigl[1+2M(x_*,y_*)-x_*+y_*+2\varepsilon(a)\bigr].
+\tag{1043.26}
+$$
+
+The bracket without its error increases in $y_*$, so take $y_*=q$. The function $x\mapsto2M(x,q)-x$ is concave with derivative zero at $x=q$, and hence maximizes on $[0,p]$ at $x=\min(p,q)$. Using $p+q=1$, the resulting value of $1+2M(x,q)-x+q$ is $C(p,q)/2$. Finally take the single joint test $T=\operatorname{sign}(D-J)$. Trace-norm duality and (1043.14) prove (1043.3). This test is one physical contraction on the whole environment; independent signs on individual spectral links are not assumed.
+
+*Sharpness from the physical witnesses of §1042.* For $p\le q$, use the faithful environmental densities $B=F=I_2/2$. With $K=\operatorname{diag}(1,-1)$ and $T=\left(\begin{smallmatrix}0&K\\K&0\end{smallmatrix}\right)$, the physical directions are $D=M(p,q)T/2$ and $W=-K/2$. Their environmental traces vanish. At fixed environment, as $\tau\downarrow0$, (1043.5) and the ordinary derivative give
+
+$$
+ H\longrightarrow2\bigl(M(p,q)+q\bigr),\qquad
+ \|D-J\|_1\longrightarrow2\bigl(M(p,q)+q\bigr).
+$$
+
+Thus their directional scores tend to $C(p,q)$, consistently with the stronger joint-limit conclusion of Theorem 1042.1.
+
+For $p>q$, keep the physical four-dimensional densities from that theorem,
+
+$$
+ B=\operatorname{diag}(q/p,1-q/p)\otimes I_2/2,\qquad
+ F=\operatorname{diag}(1-\delta,\delta)\otimes I_2/2,
+ \qquad 0<\delta<1.
+\tag{1043.27}
+$$
+
+At the first environmental position let $T$ be the retained swap tensored with $K$; at the second let it be retained identity tensored with $K$. Put $D=\mathcal T_{R_0}^{-1}(T)$ and $W=-\sqrt B\,T_{01}\sqrt F$. These are the physical, trace-one versions of the directions in §1042. All environmental partial traces vanish by the sign factor. For fixed $\delta$ they are admissible at every sufficiently small displacement, and their limiting energy and signed residual pairing are both
+
+$$
+ G_\delta=1-q+q(1-\delta)+2M(q,q(1-\delta)).
+\tag{1043.28}
+$$
+
+Consequently their collapse limit has score at least $2G_\delta$. Let $\delta\downarrow0$ after taking the displacement differential and collapse limit; this gives $2+4q=C(p,q)$. No uniform remainder in $\delta$ is needed. Together with (1043.3) this proves (1043.4).
+
+The scalar error in (1043.23) depends only on $a$, and its total contribution in (1043.25) uses only $\operatorname{Tr}R_0=1$. Thus for moving positive populations $p_\tau,q_\tau$ with $a_\tau\to\infty$ they give, in absolute error,
+
+$$
+ \limsup\bigl[\mathcal S_\tau(B_\tau,F_\tau;D_\tau,W_\tau)
+                    -C(p_\tau,q_\tau)\bigr]\le0,
+\tag{1043.29}
+$$
+
+with the differential taken first for each datum. This assertion needs divergence of the likelihood ratio $a$, rather than collapse of $\tau$ alone. $\square$
+
+The supplied replay used 210-digit working precision and recorded four physical cases at $\tau=10^{-15}$. Its reference-pair ratios include actual exact resonance and both spectral ends:
+
+| Reference eigenvalue pair ratio | Recorded ordinary full-trace score | Recorded extra polar cost | Quadrature agreement residual |
+| --- | --- | --- | --- |
+| $10^{-15}$ | $2.103733675818805250674$ | $0.2999994549307376$ | $1.4558\times10^{-200}$ |
+| $1$ (exact resonance) | $0.5999999999999886864927$ | $0.1414148944977364$ | $3.0894\times10^{-200}$ |
+| $5\times10^{54}$ | $0.009603915864656174367566$ | $0.000536955136835366$ | $3.4737\times10^{-71}$ |
+| $2\times10^{-85}$ | $0.004928161367711172249644$ | $6.353354699078737\times10^{-18}$ | $6.3123\times10^{-44}$ |
+
+These are the supplied physical evaluations, not a numerical maximization or a uniform remainder theorem. The last column reports the replay's quadrature agreement, not a rigorous numerical error certificate. The theorem is proved by the finite Hessian, exact resonance values, endpoint estimates and physical sign test above.
+
+The scalar identities, physical Hessian and square-root derivatives were checked by the independent Codex CLI implementation. GPT Pro confirmed the compact spectral regime. The endpoint estimates above treat both escaping reference-pair ratios. The scope is the directional score with the displacement limit taken first at each datum. Uniform finite-displacement control over escaping environmental spectra and arbitrary coherent retained marginals remain open.
+
