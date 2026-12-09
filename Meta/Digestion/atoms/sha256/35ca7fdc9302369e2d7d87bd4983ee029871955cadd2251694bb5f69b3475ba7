@@ -1,0 +1,4 @@
+## 469. The entire physical field crossing on the certified moving cusp
+
+Use the states, exponent interval, and actual signed jumps of §468. Keep the field on the first mode equal to $\beta_c=12\log 2$. Let the second field range over all finite $\beta_w\ge0$ and let $B\ge\max(\beta_c,\beta_w)$ be any finite cap in the sense of Wu (3.54)–(3.55). Write $P_c$ for pinching in the first occupation bit and $D=d_{\beta_c}\otimes d_{\beta_w}$ for the Gibbs density.
+

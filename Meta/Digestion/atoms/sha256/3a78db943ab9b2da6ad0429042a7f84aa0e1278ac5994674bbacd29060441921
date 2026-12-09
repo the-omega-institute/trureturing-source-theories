@@ -1,0 +1,33 @@
+**Theorem 469.1 (Unbounded field crossing with exact physical cap).**
+Put $\alpha_j=\alpha_p(\beta_j)$ and $a=\alpha_p(B)$, using (462.1), and set $g=E_w(\rho)-E_w(P_c\rho)$. Define the cold entropy $C_c$ of §468 as the sum of the binary Gibbs entropy of the cold masses and the entropy gained by pinching. The actual deficit satisfies
+$$
+ E_c(\rho)+E_w(\rho)-a D(\rho\Vert D)
+ >10^{-5}+(\alpha_c-a)C_c+(1-a/\alpha_w)E_w(\rho)+(a/\alpha_w)g .
+$$
+All the surplus terms are nonnegative. For fixed $\rho$ and $p$, at the minimal cap $B=\beta_w$ along $\beta_w\to\infty$ the deficit converges exactly to $E_c(\rho)$.
+
+**Proof.**
+Writing $p'=p/(p-1)$, the identity
+$$
+ \alpha_p(\beta)=\frac{pp'}{\beta(\coth(\beta/(2p))+\coth(\beta/(2p')))}
+$$
+shows monotonic decrease. For each $c>0$, $\beta\coth(c\beta)$ is increasing since the numerator of its derivative is $\sinh(c\beta)\cosh(c\beta)-c\beta>0$. The continuous value at zero is $1/2$. Thus $a\le\min(\alpha_c,\alpha_w)$.
+
+If $P_c\rho=\bigoplus_i m_i\sigma_i$, the entropy chain rule gives $D(\rho\Vert D)=C_c+D_w^{\rm cond}$ with $D_w^{\rm cond}=\sum_i m_iD(\sigma_i\Vert d_{\beta_w})$. The signed warm jump restricts to $e$ and $-e$ on the two blocks. The signs cancel in the quadratic trace pairings. Hence the sharp one-mode inequality of Wu, Theorem 3.1, gives
+$$
+ E_w(P_c\rho)=\sum_i m_i E_{\beta_w}(\sigma_i;e)\ge\alpha_w D_w^{\rm cond}.
+$$
+The energy is convex by Lieb concavity of its mixed trace terms. Cold parity commutes with the signed warm jump and preserves the energy. Averaging over parity gives $g\ge0$. The resulting bound is
+$$
+\begin{aligned}
+ E_c(\rho)+E_w(\rho)-a D(\rho\Vert D)
+ &\ge E_c(\rho)-\alpha_c C_c+(\alpha_c-a)C_c\\
+ &\qquad +(1-a/\alpha_w)E_w(\rho)+(a/\alpha_w)g .
+\end{aligned}
+$$
+The cold strip certificate of §468 gives the required strict margin independently of the warm field. The one-mode energies are nonnegative by the same increasing-power spectral pairing as in §462.
+
+With $B=\beta_w=\beta$ tending to infinity, $\beta\alpha_p(\beta)\to pp'/2$ by the exponential form of the displayed identity. In the exact energy formula (459.1), the first diagonal rate tends to $pp'/2$, the other diagonal rate tends to zero, and both mixed rates tend to zero. Write $m=\operatorname{Tr}(\rho(I\otimes|0\rangle\langle 0|))$. Then $E_w(\rho)\to pp'm/2$. Also $D(\rho\Vert D)=\beta m+O(1)$ at fixed $\rho$. The warm limits cancel in the deficit as stated. For finite fields, taking $G=D^{1/(2p)}$ and the original observable $G^{-1}S G^{-1}$ transfers the inequality to (3.54) by (459.2), with the factor $\operatorname{Tr}S^p$. $\square$
+
+The signed field and coefficient are from [Wu, arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1). The interval certificate is inherited from §468 and was independently replayed with the same 62,271 accepted boxes.
+
