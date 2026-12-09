@@ -1,0 +1,20 @@
+**Theorem 188.1 (Sparse primitive separation at all cuts).**
+There is a primitive one-vertex Alice graph with 14 letters and a
+primitive three-vertex Bob graph with seven edges, with all costs in
+$\Gamma=\frac13\mathbb Z[\sqrt2]$, having the following properties.
+Write $W(w)$ for the minimum total cost of a legal Bob walk responding
+to the whole Alice word $w$, with free terminal vertex.
+
+- The closure of reachable projective endpoint scores contains
+  $[0,1]^2$. The attainable total costs are exactly $\Gamma$.
+- For every real $\tau$, both languages $W(w)\ge\tau$ and $W(w)>\tau$
+  are nonregular. The equality language $W(w)=\tau$ is nonregular
+  for $\tau\in\Gamma$ and empty otherwise.
+- At time $2+2k$ the separation requires at least $(k+1)^2$ states
+  even for a Boolean observer with a free exact clock. For any
+  fixed $\tau$ the witnesses for the cuts have length at most
+  $1156k+\lceil3|\tau|\rceil+5$. At a lattice threshold the closed
+  witness can attain equality with length $2+4k+\ell_\tau$ for a
+  constant $\ell_\tau$.
+- The asymptotic normalized maximum payoff is $1/3$.
+

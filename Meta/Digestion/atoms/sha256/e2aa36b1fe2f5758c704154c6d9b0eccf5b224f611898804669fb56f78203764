@@ -1,0 +1,9 @@
+## 188. All wordwise thresholds for a sparse primitive Bob graph
+
+The earlier complete-support examples use two projective coordinates
+to separate finite observers. This section gives a seven-edge
+realization with an exact classification at every threshold, including
+at the boundary of an attainable payoff. We use Meyerovitch and Young's
+offline objective in §4, equations (6)–(7), of the original paper.
+[Meyerovitch and Young, arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1)
+
