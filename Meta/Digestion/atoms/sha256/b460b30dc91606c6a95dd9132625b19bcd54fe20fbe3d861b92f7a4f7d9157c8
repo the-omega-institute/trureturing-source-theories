@@ -1,0 +1,171 @@
+**Theorem 1058.1 (The escaping fidelity pencil is strictly subcritical).**
+Use the notation of Corollary 1057.2. For every $0<h<1$ and every
+$c>0$ one has $\mathcal K(c,h)<C_h$, where $C_h=1/2+1/A_h$.
+For $0<c<1$ the stronger quadratic comparison holds for all complex
+$a,j$, with $g=g_c$, $L=\ell_c$, $M=M_c$, and $k=1-h^2$.
+
+$$
+ g^2|a|^2+\frac{|j+hga|^2}{c+k}
+ \le \frac L2 |j|^2+C_h M|a+hj|^2 .
+$$
+
+*Proof.* Write $A=A_h$, $q=C_h$, and $x=\sqrt c$. In the ordered
+coordinates $(v,j)=(a+hj,j)$ the numerator matrix $B$ is positive
+definite. Its entries after division by $g^2$ are
+
+$$
+ g^{-2}B=
+ \begin{pmatrix}
+ (c+1)/(c+k) & h(x-c)/(c+k)\\
+ h(x-c)/(c+k) & 2-k(1-x)^2/(c+k)
+ \end{pmatrix}.
+$$
+
+Set $L(t)=-\log t/(1-t)$ with $L(1)=1$. Thus $L=L(c)$ and $A=L(k)$.
+The divided difference and its integral give
+
+$$
+ M=\frac{A-L}{c-k}
+ =\int_0^1\frac{t\,dt}{(1+(c-1)t)(1+(k-1)t)}
+ \ge A I(c),\qquad
+ I(c)=\int_0^1\frac{t\,dt}{1+(c-1)t}.
+$$
+
+The inequality follows from the nonnegative covariance of the
+increasing functions $t/(1+(c-1)t)$ and $1/(1+(k-1)t)$ under uniform
+measure. In particular $I(c)\ge g^2$, since for $c\ne1$ this is
+equivalent to $2\sqrt c-2-\log c\ge0$. The same bound holds at $c=1$
+by continuity. The integral expression for $L(x)$ and Jensen's
+inequality give $L(x)\ge 2/(x+1)$, so $L(c)=2L(x)/(x+1)\ge4g^2$.
+
+*The range $c\ge1$.* In $g^{-2}(\operatorname{diag}(qM,qL)-B)$,
+the first diagonal is at least $A/2-h^2/(c+k)$ and the second is at
+least $4/A$. The inequality $-\log(1-u)\ge9u^2/4$ for $0<u<1$
+gives $h^2/A\le4/9$. Indeed the derivative of
+$-\log(1-u)-9u^2/4$ changes sign only at $1/3$ and $2/3$, and at the
+nonzero local minimum its value is $\log 3-1>0$.
+The first diagonal is positive and the product of the two
+diagonals is at least $2-4h^2/[A(c+k)]$. For $1\le c\le2$ the
+product is at least $2/9$, while the squared off-diagonal is at most
+$(1-1/\sqrt2)^2<2/9$. For $c\ge2$ the product is at least $10/9$,
+while the squared off-diagonal is less than $1$. This proves the
+strict comparison, including $c=1$.
+
+*The range $0<c<1$.* Direct inversion gives
+
+$$
+ B^{-1}=
+ \begin{pmatrix}
+  k(1+x)^2+2(1-k)c & -h(x-c)\\
+  -h(x-c) & 1+c
+ \end{pmatrix}.
+$$
+
+Define $w=1+c-2/L$, $E=(1-x)^2$ and $D(c)=2-E/w$. Comparing
+$B^{-1}$ with $\operatorname{diag}(1/(qM),2/L)$ and using the Schur
+complement reduces strict positivity to
+
+$$
+ qMH>1,\qquad H=k(1+x)^2+(1-k)cD(c).
+$$
+
+Here $D(c)\ge1/2$ and $D$ decreases in $c\in(0,1)$, with its
+continuous value $D(1)=1/2$. To see this, set $z=(1-x)/(1+x)$ and
+$F(z)=\operatorname{arctanh}(z)/z$. Then
+
+$$
+ \frac{w}{E}=\frac12+\frac12\frac{J(z)}{F(z)},\qquad
+ F(z)=\sum_{n\ge0}\frac{z^{2n}}{2n+1},\qquad
+ J(z)=\sum_{n\ge0}\frac{z^{2n}}{2n+3}.
+$$
+
+The ratios $(2n+1)/(2n+3)$ increase in $n$. Multiplying the
+derivative of $J/F$ by $F^2$ and pairing the terms with
+indices $i>j$ gives nonnegative terms. The ratio therefore increases
+from $1/3$. This also proves $w>0$ for $c<1$.
+
+Let $m=\max(c,k)$ and $s=\min(c,k)/m$. The logarithmic divided
+difference $T=\log(c/k)/(c-k)$ obeys
+
+$$
+ Tm=L(s),\qquad Mm=\frac{L(s)-mL(m)}{1-ms}.
+$$
+
+*Separated ratios.* If $s\le 2^{-9}$, then $L(s)\ge-\log s>6$
+and $mL(m)\le1$. Thus $Mm>5$. When $c=m$, $H/m\ge(1-k)/2
+\ge511/1024$. When $k=m$, $H/m\ge1$. In both cases $q>1/2$
+proves the desired inequality.
+
+*The simultaneous small corner.* Suppose $m\le2^{-96}$ and put
+$\ell=-\log m\ge64$. Since $L(c)\ge\ell$ and $E\le1+c$,
+
+$$
+ w\ge(1+c)(1-2/\ell),\qquad
+ \frac{H}{c+k}\ge(1-m)
+ \left(1-\frac{2c}{(c+k)(\ell-2)}\right).
+$$
+
+Moreover $M\ge T-\ell/(1-m)$, and $T(c+k)/2\ge1$ by Jensen.
+Combining the positive factors gives
+
+$$
+ qMH\ge
+ \left(1+\frac2A\right)
+ \left(1-\frac{2c}{(c+k)(\ell-2)}\right)
+ [1-m(1+\ell)]\frac{T(c+k)}2 .
+$$
+
+For $s\le1/2$, set $u=|c-k|/(c+k)\ge1/3$. The two first terms
+of $\operatorname{arctanh}(u)/u$ give $T(c+k)/2\ge28/27$.
+The displayed bound is then at least
+$(30/31)(639/640)(28/27)>1$. Here and below
+$m(1+\ell)\le24(1+\ell)/\ell^4\le1/(10\ell)$ follows from the
+exponential series. If $s\ge1/2$, one has
+$A\le(\ell+1)/(1-m)$ and $c/(c+k)\le2/3$. The first factor in
+the display is at least $1+19/(10\ell)$ and the second is at least
+$1-7/(5\ell)$. Their product is at least $1+2/(5\ell)$ for
+$\ell\ge64$. Multiplication by $1-1/(10\ell)$ still gives a
+strict bound above one.
+
+*Bounded parameter region.* The remaining rectangle in $(m,s)$
+is $[2^{-96},1]\times[2^{-9},1]$, with the two orderings of
+$c,k$ considered separately. The [exact rational replay](../petz-fixed-fraction-fidelity-1058/replay.py)
+proves $qMH>1$ on every box of a finite subdivision of this
+rectangle. The program uses the following box bounds. In the
+formulas the subscripts $-$ and $+$ denote lower and upper endpoints.
+For $c=m$ use
+
+$$
+ \frac{H}{m}\ge s_-(1+\sqrt{c_-})^2+(1-k_+)D(c_+).
+$$
+
+For $k=m$ use
+
+$$
+ \frac{H}{m}\ge (1+\sqrt{c_-})^2+(1-k_+)s_-D(c_+).
+$$
+
+In either ordering, $q\ge1/2+1/L(k_-)$, and
+
+$$
+ Mm\ge \frac{L(s_+)-m_+L(m_+)}{1-m_-s_-},
+ \qquad
+ qMm\ge [1+L(k_+)/2] I(c_+)m_- .
+$$
+
+The first lower bound uses that $L$ is decreasing and $tL(t)$
+increasing, both of which also follow from their integral formulas.
+When its numerator is negative, it remains a lower bound by
+$M>0$. The second bound uses the covariance estimate above.
+For $c_+=1$ the program uses $I(1)=1/2$.
+All endpoints of logs are enclosed by summing sixteen terms of
+the atanh series for the argument reduced to $[1,2]$, with the
+remaining terms bounded by a geometric series. Square roots use
+an integer lower bound on a dyadic grid. For $D(c_+)$ the program
+takes the greater of $1/2$ and the lower bound obtained from the
+enclosed $w$ and $E$ whenever the lower endpoint of $w$ is positive.
+Every accepted box has rational lower product strictly above one.
+The replay completes with 14,715 accepted boxes for $c\ge k$ and
+7,933 for $k\ge c$. Its strict bound proves the stronger quadratic
+comparison and finishes the proof. $\square$
+
