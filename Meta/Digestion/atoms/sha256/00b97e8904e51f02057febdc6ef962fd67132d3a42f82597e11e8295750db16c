@@ -1,0 +1,38 @@
+**Theorem 472.1 (Comparison across a last-mode classical decomposition).** Suppose the actual density has the form
+
+$$
+\rho=\sum_{b=0}^1 \pi_b \sigma_b\otimes |\xi_b\rangle\langle\xi_b|,
+\qquad \tau=\sum_{b=0}^1\pi_b |\xi_b\rangle\langle\xi_b|,
+$$
+
+where $(\xi_0,\xi_1)$ is any orthonormal basis of the last qubit, $\pi_b$ are probabilities, and $\sigma_b$ are arbitrary conditional densities on the earlier spins. Then the physical normalized deficit satisfies
+
+$$
+\Delta_{n,p}^B(\rho)\ \ge\
+\sum_{b=0}^1\pi_b\Delta_{n-1,p}^B(\sigma_b)
++\Delta_{1,p}^B(\tau).
+\tag{472.1}
+$$
+
+The one-mode term uses the actual last field and the earlier terms use their actual earlier fields. All use the same cap $B$. The result allows complex matrices, arbitrary exchange signs, and singular conditionals.
+
+*Proof.* In the density coordinates of (459.2) the energy of each jump is the affine trace involving $JJ^\ast$ and $J^\ast J$ minus positive multiples of the two mixed traces with exponents $(1-1/p,1/p)$ and $(1/p,1-1/p)$. Each earlier jump preserves the two $\xi_b$ blocks. Its affine trace and its mixed traces are exactly the $\pi_b$-weighted sum of their conditional values, using that the two exponents add to one.
+
+For the last jump set $e_{bc}=\langle\xi_b,e\xi_c\rangle$. For $s=1-1/p$ or $1/p$, its mixed trace equals
+
+$$
+\operatorname{Tr}(\rho^s(V\otimes e)\rho^{1-s}(V\otimes e)^\ast)
+=\sum_{b,c}|e_{bc}|^2\pi_b^s\pi_c^{1-s}
+\operatorname{Tr}(\sigma_b^s V\sigma_c^{1-s}V^\ast).
+$$
+
+Schatten Hölder gives each conditional factor at most one, since the respective $(1/s)$ and $(1/(1-s))$ norms are one. Each factor is nonnegative by positivity of the two matrices in the trace. Thus both mixed traces are at most the corresponding one-mode traces of $\tau$ with jump $e$. The affine trace agrees exactly with its one-mode counterpart, since the last jump's source and target projections act only on that mode. The physical last energy is therefore at least the one-mode energy. Finally the direct sum entropy and the log of the product Gibbs state give
+
+$$
+D_{\rm rel}(\rho\Vert D)
+=\sum_b\pi_bD_{\rm rel}(\sigma_b\Vert D_{<})
++D_{\rm rel}(\tau\Vert d_n).
+$$
+
+Zero-weight terms vanish, with the positive powers and entropy defined by continuity. Substituting proves (472.1). $\square$
+

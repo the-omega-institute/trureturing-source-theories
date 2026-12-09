@@ -1,0 +1,6 @@
+**Corollary 472.3 (Sharp constant when the last field attains the cap).** If $\beta_n=B=\max_i\beta_i$, the coefficient of (3.54) on the recursive class of Corollary 472.2 is sharp.
+
+*Proof.* Take $\rho=D_{<}\otimes\tau$ with arbitrary last-mode $\tau$. It has the recursive decomposition, starting with an eigenbasis of $\tau$. The earlier energies equal zero since their physical densities are Gibbs. Every conditional factor in the last mixed trace equals one because $D_{<}$ commutes with the sign string. The entropy is the last-mode entropy. The deficit is therefore exactly the one-mode deficit at its actual cap, whose coefficient is sharp by Wu v1 Theorem 3.1. $\square$
+
+The sign string in Theorem 472.1 lies on the earlier tensor factors. In the warm-first formulation of §246, an arbitrary rotation of the first qubit also rotates the earlier sign factors appearing in the cold jump. Formula (246.4) gives the corresponding cold-rotation remainder. The block comparison here uses the last-qubit basis in (459.1).
+
