@@ -3608,3 +3608,123 @@ a certified logarithm enclosure. The collective risk result uses
 the same finite-state witness and its actual return.
 
 ## 追加锚（本行以下为增补区）
+
+## 1052. A sharp approach to six with equal environmental weights
+
+Use the balanced transverse family of §1051 with $P_0=Q$,
+$Q=\operatorname{diag}(q,p)$, $q=1-p>p>0$, and
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Set $r=1$.
+Take $V$ real diagonal and $W_0=\omega C$ with $\omega$ real.
+Both coordinates may vary when optimizing this subspace.
+
+**Theorem 1052.1 (Exact subspace optimum and pure-output approach).**
+Let
+$$
+\delta=q-p,\qquad a=2\sqrt{pq},\qquad
+\mu=a^2\frac{\operatorname{atanh}\delta}{\delta},\qquad
+\nu=\frac{a^2}{2}(1+\mu).
+$$
+The optimized root-fidelity and squared full trace scores on the
+specified transverse subspace are
+$$
+K_{\mathrm{sub}}=\frac12\left(1+\frac{(a-\mu)^2}{\nu-\mu^2}\right),
+\qquad
+T_{\mathrm{sub}}=4K_{\mathrm{sub}}.
+\tag{1052.1}
+$$
+The values have physical two-parameter witnesses as in §1051. For
+all $0<p<1/2$ the trace score satisfies $2<T_{\mathrm{sub}}<6$.
+As $p\downarrow0$,
+$$
+6-T_{\mathrm{sub}}\sim 8a\log(2/a)
+\sim 8\sqrt p\,\log(1/p).
+\tag{1052.2}
+$$
+Thus the score of actual full-support states can approach six
+with equal environmental weights and noncommuting retained
+outputs that approach one another arbitrarily rapidly.
+
+*Proof.* Write $u=t/(1+t)$ and
+$d_i=q_i(1-u)+q_j u$ for the two retained eigenvalues $q_i,q_j$.
+The two ordered limiting loss residuals are equal in the present
+real Hermitian directions. As in (1051.7), their diagonal entries
+are $(1-u)(V_i+\omega f_i(u))$ with
+$$
+f_i(u)=u\left(-\frac1{d_i}+\frac{q_i/q_j}{d_j}\right).
+$$
+Since $f_1=-(p/q)f_0$, write $(f_0,f_1)=g(u)(q,-p)$. Direct
+multiplication gives
+$$
+g(u)=\frac{\delta u(1-u)}{pq[pq+\delta^2u(1-u)]}
+    =\frac{1-h(u)}{pq\,\delta},\qquad
+h(u)=\frac{pq}{pq+\delta^2u(1-u)} .
+$$
+The return difference is $D=V+\omega b(q,-p)$, where the
+Sylvester expression (1051.6) gives
+$$
+b=\frac{\sqrt q-\sqrt p}{pq(\sqrt q+\sqrt p)}
+  =\frac{1-a}{pq\,\delta}.
+$$
+
+Normalize the diagonal coordinates by $v_i=V_i/\sqrt{q_i}$ and
+write $l=(\sqrt q,-\sqrt p)$, a unit vector. With expectation
+for the probability density $2(1-u)$ on $[0,1]$, the paired
+forms become
+$$
+H_*/2=\mathbb E\|v+\omega g(u)l\|_2^2,\qquad
+B_*=\|v+\omega b l\|_2^2 .
+$$
+Since $h(u)$ is symmetric under $u\mapsto1-u$, its moments
+under that density are its uniform moments. Substituting
+$x=2u-1$ gives $h(u)=a^2/(1-\delta^2 x^2)$. Integration gives
+$\mathbb E h=\mu$ and
+$\mathbb E h^2=a^4[1/(2a^2)+\operatorname{atanh}(\delta)/(2\delta)]
+=\nu$. The function $h$ is nonconstant, so $\nu>\mu^2$.
+
+Put $y=v+\omega\mathbb E(g)l$ and $s=\omega\sqrt{\operatorname{Var}g}$.
+Then $H_*/2=\|y\|^2+s^2$ and the numerator is
+$\|y+\gamma s l\|^2$, with
+$\gamma=(\mu-a)/\sqrt{\nu-\mu^2}$. The largest Rayleigh ratio is
+$(1+\gamma^2)/2$, attained by taking $y$ parallel to $l$ and
+adopting the maximizing scalar relation. For every direction,
+Cauchy–Schwarz with weights $q_i$ gives $\|D\|_1^2\le B_*$.
+In the maximizing direction just found, $D$ is proportional
+to $(q,-p)$, giving equality. The physical squared full trace
+score is $4\|D\|_1^2/H_*$ at $r=1$. This proves (1052.1)
+and simultaneous attainment in the two-parameter limit
+from Proposition 1051.3.
+
+For strictness put $\delta=\tanh y_0$, so $y_0>0$,
+$a=\operatorname{sech}y_0$ and $\mu/a=y_0/\sinh y_0<1$.
+The inequality
+$$
+3y_0<2\sinh y_0+\tanh y_0
+$$
+holds because the difference is zero at the origin and its
+derivative is
+$(\cosh y_0-1)^2(2\cosh y_0+1)/\cosh^2y_0>0$.
+Equivalently $3\mu<2a+a^2$. Hence
+$$
+2-\frac{(a-\mu)^2}{\nu-\mu^2}
+ =\frac{\mu(2a+a^2-3\mu)}{\nu-\mu^2}>0.
+$$
+This also proves the upper strict inequality in the trace score.
+As $a\downarrow0$, $\mu\sim a^2\log(2/a)$ and
+$\nu-\mu^2\sim a^2/2$. Inserting both asymptotics in the
+last formula gives (1052.2).
+
+For a sequence $p\downarrow0$, first choose a maximizing scaled
+direction for each fixed $p$ by (1052.1). The physical realization
+of §1051 for that fixed reference supplies arbitrarily small
+nonzero $e,\beta$ with a score arbitrarily close to its displayed
+limit. They can be chosen successively with $|e|$ smaller than
+any prescribed positive function of $p$. All finite states are
+faithful and the same equal environment weights $1/2,1/2$ apply.
+This produces the claimed literal limiting family. $\square$
+
+The global lower bound of six is already supplied by §948. The
+construction here links that number to a rescaled equal-output
+profile with explicit closed formulas for the selected physical
+subspace.
+
+## 追加锚（本行以下为增补区）

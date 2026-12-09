@@ -1,0 +1,8 @@
+## 1052. A sharp approach to six with equal environmental weights
+
+Use the balanced transverse family of §1051 with $P_0=Q$,
+$Q=\operatorname{diag}(q,p)$, $q=1-p>p>0$, and
+$C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Set $r=1$.
+Take $V$ real diagonal and $W_0=\omega C$ with $\omega$ real.
+Both coordinates may vary when optimizing this subspace.
+
