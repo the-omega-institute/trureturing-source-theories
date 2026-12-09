@@ -1,0 +1,24 @@
+**Theorem 96.1 (Joint injectivity in every original central sector).** For $T\ge32$, every original endpoint and all its 64 masks have injective joint central synthesis $[W_{0,\nu}\ W_{1,\nu}]$. Its Gram is positive definite with rank $2(2n_0+1)+(2n_1+1)$, and $\operatorname{ran}Q_{0,\nu}\cap\operatorname{ran}Q_{1,\nu}=\{0\}$.
+
+**Proof.** Put $L=1+2r$ and define the Eulerian cubic polynomials
+$$
+ F(q)=q_{10}q_{21}q_{02}-q_{01}q_{12}q_{20},\qquad
+ \Delta=\frac{r(1-r)^2}{3\sqrt3}.
+$$
+The original chart gives $\operatorname{tr}q=L$, $\det q_{0,\sigma}=r^2$, $\det q_1=0$, $F(q_{0,\sigma})=\sigma\Delta$ and $F(q_1)=0$. Indeed the restriction to $\mathbf1^\perp$ has characteristic polynomial $(t-r)^2-r^2\delta$, and expansion of the two triangle products gives the circulation identity. Consequently the homogeneous cubics
+$$
+ R_\pm=\tfrac12\left(\frac{\det q}{r^2}\pm\frac{F(q)}\Delta\right),\qquad
+ R_1=\left(\frac{\operatorname{tr}q}{L}\right)^3-\frac{\det q}{r^2}
+$$
+evaluate as the three coordinate indicators on the components $+,-,1$. Every monomial here has zero directed divergence.
+
+For completeness, let $\beta=e_i-e_j$ and $b=(\beta-\operatorname{div}\epsilon)/2$. The mask constraints give integral $b_v\in\{-1,0,1\}$ with sum zero. Correct $b$ with at most one edge from its negative vertex to its positive vertex, then add the four edges of the bidirectional star centered at zero. This constructs the §95 baseline $m^{\rm b}$ with $4\le|m^{\rm b}|\le5$. The counts $\epsilon+2m^{\rm b}$ have the required divergence and connected support. Adding doubled Eulerian monomials preserves a legal Euler trail, its endpoints and its mask.
+
+Set $D_0=d-|m^{\rm b}|$ and $F_\ell=\prod_e q_{\ell,e}^{m^{\rm b}_e}>0$ on the real circle. The diagonal identities (95.5) show that homogeneous loop polynomials of degree $s$ realize every Laurent polynomial of degree at most $s$, separately on each component. Multiplication by $R_\ell$ therefore produces a row combination equal to $F_\ell P_\ell$ on that component and zero on the others, for arbitrary $\deg P_\ell\le D_0-3$. Every term has the same original degree $d$. Removing the common positive multiplicity factor is legitimate for this row-span argument.
+
+The §95 bound gives $D_0\ge(T-19)/2\ge n_1+3$ for $T\ge32$, and all central indices survive the §92 deletion. If the joint synthesis annihilates $x$, put $X_\ell(\theta)=\sum_k x_{\ell,k}e^{-\mathrm i k\theta}$. Divide its row equations by the common factor $\sqrt{\alpha_\epsilon/3}\sqrt{N_z(n)}$, and pair them with an isolated row combination having $P_\ell=\sqrt{w_\ell}\,\overline{X_\ell}$. This gives
+$$
+ w_\ell\int_0^{2\pi}F_\ell(\theta)|X_\ell(\theta)|^2\frac{d\theta}{2\pi}=0.
+$$
+Strict positivity gives $X_\ell=0$ on each component. This proves joint injectivity, including both null orientations. $\square$
+

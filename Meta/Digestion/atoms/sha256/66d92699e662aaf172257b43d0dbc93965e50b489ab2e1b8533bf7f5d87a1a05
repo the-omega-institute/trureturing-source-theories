@@ -1,0 +1,49 @@
+**Theorem 96.2 (Exact full ranks in one closed all-ones sector).** Fix only the actual sector $z=(0,0)$, $\epsilon=(1,\ldots,1)$ and $T=2d+9$, with $d\ge3$. Each single-component full synthesis has rank $2d+1$. The full null synthesis has rank $4d-4$, and the full joint synthesis has rank $6d-7$. The two null-orientation ranges intersect in six complex dimensions. The null-class and alternative ranges intersect in four complex dimensions. Their conjugation-invariant real dimensions are the same.
+
+In this sector the six common null columns have indices $\pm d,\pm(d-1),\pm(d-2)$. The four common class directions have indices $\pm d,\pm(d-1)$, with
+$$
+ a_{1,\pm d}=2^d a_{0,\sigma,\pm d},\qquad
+ a_{1,\pm(d-1)}=2^{d-1}a_{0,\sigma,\pm(d-1)}.
+$$
+These spans exhaust the respective intersections. Deleting just the two highest and two lowest indices in each component leaves joint rank $6d-11$ among $6d-9$ columns.
+
+**Proof.** Here $\operatorname{div}m=0$. Every nonnegative integral Eulerian $m$ of degree $d$ is legal, because $2m+\epsilon$ contains every edge and admits a closed Euler trail starting at zero. Thus all Eulerian degree-$d$ row monomials occur, with positive common row factors.
+
+Write $d_v=q_{vv}$ and introduce the invertible homogeneous loop coordinates
+$$
+ t=\frac{d_0+d_1+d_2}{1+2r},\qquad
+ x=\frac2r\sum_v\omega^vd_v,\qquad
+ y=\frac2r\sum_v\omega^{-v}d_v.
+$$
+On a physical component, $t=1$, $x=\lambda\zeta$ and $y=\lambda/\zeta$. The loop conics are $xy=t^2$ for the null and $xy=4t^2$ for the alternative. Set $c_v=d_v-rt$ and $s=r/(2\sqrt3)$. The off-diagonal pair whose remaining vertex is $v$ has entries $c_v\pm\kappa st$, so its two-cycle product is $c_v^2-s^2\kappa^2t^2$. Across the union,
+$$
+ \kappa^2t^2=\frac{4t^2-xy}{3}.
+$$
+The average triangle product is $c_0c_1c_2+s^2\kappa^2t^2(c_0+c_1+c_2)$. Their difference $\chi$ evaluates as $\Delta t^3,-\Delta t^3,0$ on $+,-,1$ and satisfies
+$$
+ (xy-t^2)\chi=0,\qquad
+ \chi^2=\frac{\Delta^2}{3}t^4(4t^2-xy).
+$$
+Every Eulerian multigraph decomposes into loops, two-cycles and directed triangles. These formulas reduce every row polynomial to a homogeneous degree-$d$ loop polynomial plus $\chi$ times a degree-$(d-3)$ loop polynomial. Conversely both types are linear combinations of actual degree-$d$ Eulerian monomials. The relation for $\chi^2$ reduces all higher powers, so this describes the entire row space.
+
+A homogeneous loop polynomial vanishes on both conics exactly when it is divisible by $(xy-t^2)(xy-4t^2)$. Each physical circle is Zariski dense in its conic, as substitution gives a Laurent polynomial vanishing on the unit circle. The two irreducible conic equations are coprime, so intersection of their principal ideals is their product. The even space therefore has dimension
+$$
+ \binom{d+2}{2}-\binom{d-2}{2}=4d-2,
+$$
+with the second term zero at $d=3$. The odd space evaluates only on the null conic and has dimension $2(d-3)+1=2d-5$. It changes sign between the null components, whereas the even space agrees there, so the two spaces are independent. This proves joint rank $6d-7$. Restriction to the null gives $(2d+1)+(2d-5)=4d-4$, and restriction to one component gives $2d+1$. Positive row factors and the original positive column weights preserve these ranks.
+
+To identify the intersections, put $\beta_e=\mathsf B_e/\mathsf A_e$ and $\eta_e=C_e/\mathsf A_e$. The exact identities
+$$
+ \beta_{ij}=\mathrm i(\omega^i-\omega^j),\qquad
+ \eta_{ij}\beta_{ij}=\mathrm i\frac{2(1-r)}r(\omega^{-j}-\omega^{-i})
+$$
+give $\sum_e m_e\beta_e=\sum_e m_e\eta_e\beta_e=0$ for Eulerian $m$. Expansion at $\zeta=\infty$ gives leading columns $\lambda^dH$ and $\lambda^{d-1}J$, independent of $\kappa$. In the third column the part odd in $\kappa$ is
+$$
+ \lambda^{d-2}H\kappa\left[
+   \left(\sum m_e\beta_e\right)\left(\sum m_e\eta_e\right)
+                         -\sum m_e\eta_e\beta_e\right]=0.
+$$
+Thus the first three columns agree between null orientations. Conjugation gives the last three. A single-component matrix has independent columns, so these six directions are independent. The rank identity gives intersection dimension $2(2d+1)-(4d-4)=6$, proving exhaustion. The first two columns and their conjugates obey the displayed alternative scaling and are independent. The class-intersection dimension is $(4d-4)+(2d+1)-(6d-7)=4$, proving exhaustion there too.
+
+The kernel basis below shows that the §92 deletion leaves precisely the relations at $\pm(d-2)$ between null orientations, giving rank $6d-11$. The two remaining relations concern the specified full sector. Theorem 96.1 gives injectivity for the actual central cutoff. $\square$
+

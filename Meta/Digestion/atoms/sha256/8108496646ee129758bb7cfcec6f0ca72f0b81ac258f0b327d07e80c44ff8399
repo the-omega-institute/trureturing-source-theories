@@ -1,0 +1,43 @@
+**Theorem 96.5 (Exact bare overlap rate and the joint-energy bracket).** For the one-block sequence $T\to\infty$, sum over every original endpoint and mask and set
+$$
+ Z_T=\sum_\nu\|D_\nu\|_{\rm F}^2=\operatorname{Tr}(Q_0Q_1),\qquad
+ \mathcal R_T=\sum_\nu\operatorname{Tr}(\Pi_{0,\nu}\Pi_{1,\nu}),
+$$
+where $\Pi_{\delta,\nu}$ projects onto $\operatorname{ran}Q_{\delta,\nu}$. Then
+$$
+ Z_T=e^{-ET+o(T)},\qquad
+ \frac{Z_T}{2}\le K(Q_0,Q_1)\le\frac12\sqrt{Z_T\mathcal R_T},\qquad
+ \mathcal R_T=O(T).
+$$
+Use the actual §94 choice $\bar d_T=192\cdot9(T+1)$ and $M_T=\max\{1,\lceil(ET+\log\bar d_T)/\log2\rceil\}$. Its joint resolvent satisfies
+$$
+ \frac{2}{625}Z_T\le\Xi_T(M_T)\le64K(Q_0,Q_1).
+$$
+Consequently, for either $\mathcal E_T=K(Q_0,Q_1)$ or $\mathcal E_T=\Xi_T(M_T)$,
+$$
+ \frac E2\le\liminf_{T\to\infty}\frac{-\log\mathcal E_T}{T}
+ \le\limsup_{T\to\infty}\frac{-\log\mathcal E_T}{T}\le E.
+$$
+
+**Proof.** Let $A_H,C_H$ be the original unpinched Haar substates. For fixed physical frames $M,N$, their one-block overlap trace is $3^{-2}\|G(M,N)^T\|_{\rm F}^2$, with $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$. Uniform positivity and compactness give upper and lower constant multiples of $\rho(G(M,N))^{2T}$. The continuous function $-2\log\rho(G(M,N))$ has minimum $E$, and every neighborhood of a minimizing physical pair has positive product Haar mass. The elementary Laplace upper and lower bounds therefore give $\operatorname{Tr}(A_HC_H)=e^{-ET+o(T)}$. No uniqueness or Hessian assumption enters.
+
+For fixed frames and endpoints, the 64 nonnegative parity overlap contributions $c_\epsilon$ sum to the original overlap. Hence $\sum c_\epsilon^2\ge(\sum c_\epsilon)^2/64$. Haar integration and the unchanged full-degree sandwich give
+$$
+ \operatorname{Tr}(S_0S_1)\ge R^{-18}\operatorname{Tr}(A_H^\Pi C_H^\Pi)
+ \ge\frac{\operatorname{Tr}(A_HC_H)}{64R^{18}}.
+$$
+The total positive trace deletion from $S_0,S_1$ to $Q_0,Q_1$ is at most $\tau_{92}+2\tau_*$, where
+$$
+ \tau_{92}=4\cdot144^9(1+79^2T^2)75^{-T},\qquad
+ \tau_*=2(200/199)^9e^{-\gamma T}.
+$$
+Since $\|S_\delta\|\le\operatorname{Tr}S_\delta\le1$, this also bounds the change in the trace product. Both deletion exponents exceed $E$, so $Z_T\ge e^{-ET+o(T)}$. Theorem 94.4 gives the matching upper bound $Z_T\le R^2e^{-ET}$.
+
+Each physical eigenvalue is at most one, so the spectral denominator gives $K\ge Z_T/2$. The inequality $\lambda\mu/(\lambda+\mu)\le\sqrt{\lambda\mu}/2$, followed by Cauchy–Schwarz over physical eigenpairs, gives $K\le\sqrt{Z_T\mathcal R_T}/2$. Also $\mathcal R_T\le\sum_\nu\min(\operatorname{rank}Q_{0,\nu},\operatorname{rank}Q_{1,\nu})=O(T)$.
+
+For the joint lower bound retain the first dyadic scale $t=1/2$. With $S_t=B_t-D^*A_t^{-1}D$, Schur inversion gives $H=-A_t^{-1}DS_t^{-1}$ and hence $D=-A_tHS_t$. Every sector joint Gram has norm at most two, and $0\prec S_t\preceq B_t$. Therefore $\|D\|_{\rm F}\le(2+t)^2\|H\|_{\rm F}$. Multiplying its squared consequence by $t^3=1/8$ and summing gives $\Xi_T(M_T)\ge2Z_T/625$. The upper bound $\Xi_T\le64K$ is Theorem 94.4. Taking logarithms proves the bracket. $\square$
+
+The independently rerun standard-library `mps/replay.py` has SHA-256 `63d18da12f75266cbf1f0ebd9768d8ed94cd37a01cc0315472825dcffa419968`. It passed 33 characteristic-zero identity checks in $\mathbb Q(\mathrm i,\sqrt3)$ for the determinant, circulation, selectors, loop coordinates and cycle generators. It also enumerated legal Eulerian count rows and certified modular lower ranks over the checked prime $10009$. The all-ones fixtures at $d=3,4,5,6,12$ agree with the analytic ranks, leading-column relations and deletion ranks above. Other masks, including an open endpoint, provide modular lower certificates only. The analytic arguments establish the stated all-degree results and the all-mask central theorem.
+
+The upper endpoint of the joint-energy bracket remains open as a limit. The unresolved §94 estimate requires weighted coupling control above the physical ridge and quantitative control of the remaining positive joint spectrum.
+

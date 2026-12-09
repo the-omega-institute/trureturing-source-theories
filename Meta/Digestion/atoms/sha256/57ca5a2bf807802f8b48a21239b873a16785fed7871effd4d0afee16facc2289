@@ -1,0 +1,35 @@
+**Theorem 96.3 (The original mixed pole and its physical mass).** In the full sector of Theorem 96.2, let $e_{+,k},e_{-,k},e_{1,k}$ be the original weighted column coordinates and put $s_k=(e_{+,k}+e_{-,k})/\sqrt2$, $n_k=(e_{+,k}-e_{-,k})/\sqrt2$. An orthonormal basis of the full joint kernel consists of
+$$
+\begin{gathered}
+ n_k,\quad k=\pm d,\pm(d-1),\pm(d-2),\\
+ h_k=\frac{2^j s_k-e_{1,k}}{\sqrt{1+4^j}},\quad
+ (k,j)\in\{(d,d),(-d,d),(d-1,d-1),(-d+1,d-1)\}.
+\end{gathered}
+$$
+If $P_{\ker}$ is its orthogonal projector and $P_0,P_1$ are the original class-coordinate projections, then
+$$
+ \eta_d:=\|P_0P_{\ker}P_1\|_{\rm F}^2
+ =\frac{2\cdot4^d}{(1+4^d)^2}+\frac{2\cdot4^{d-1}}{(1+4^{d-1})^2}
+ \le10\cdot4^{-d}.
+$$
+For $H^{\rm full}(t)=[(G^{\rm full}+tI)^{-1}]_{01}$, one has $\lim_{t\downarrow0}t^2\|H^{\rm full}(t)\|_{\rm F}^2=\eta_d$. Its isolated kernel term has integral and infinite dyadic weight exactly $\eta_d$ on $0<t<1$. Moreover every common positive suboperator $0\preceq L_0\preceq S_{0,\nu},S_{1,\nu}$ has $\operatorname{Tr}L_0\le\tau_{92}$, with $\tau_{92}$ exactly as in §94.
+
+**Proof.** The orientation weights give $W^{\rm full}s_k=\sqrt{\alpha_\epsilon}\,a_{0,k}$ and $W^{\rm full}e_{1,k}=2^j\sqrt{\alpha_\epsilon}\,a_{0,k}$ at the four indicated indices. This proves the mixed relations. The six $n_k$ are pure null relations. These ten coordinate vectors are orthonormal and exhaust the kernel because the full joint matrix has $6d+3$ columns and rank $6d-7$.
+
+Only the four $h_k$ contribute to the cross block of $P_{\ker}$. Each contributes $4^j/(1+4^j)^2$, giving the exact formula and its bound. Spectral decomposition yields
+$$
+ H^{\rm full}(t)=U/t+H_+(t),\qquad U=P_0P_{\ker}P_1,
+$$
+where $H_+(t)$ stays bounded as $t\downarrow0$ for each fixed $d$. Hence the limit follows, and
+$$
+ \int_0^1t^2\|U/t\|_{\rm F}^2dt
+ =\sum_{j\ge1}2^{-3j}\|2^jU\|_{\rm F}^2=\eta_d.
+$$
+The inequality $\|U/t+H_+(t)\|_{\rm F}^2\le2\|U/t\|_{\rm F}^2+2\|H_+(t)\|_{\rm F}^2$ separates this term in an upper bound. The full squared cross resolvent also contains the cross term. Since $T=2d+9$, $\eta_d=e^{-(\log2)T+O(1)}$, and $E\le158/3110321<\log2$.
+
+The range of $L_0$ lies in the four-dimensional class intersection $J$. The alternative full synthesis $W_1^{\rm full}$ is injective, and its four extreme columns span $J$. Pulling $L_0\preceq W_1^{\rm full}(W_1^{\rm full})^*$ back through this injective map gives $L_0=W_1^{\rm full}B(W_1^{\rm full})^*$ with $0\preceq B\preceq I$ and range in the extreme-coordinate projection $P_{\rm ext}$. Thus $B\preceq P_{\rm ext}$ and
+$$
+ \operatorname{Tr}L_0\le\alpha_\epsilon\sum_{k=\pm d,\pm(d-1)}\|a_{1,k}\|^2\le\tau_{92}.
+$$
+The final inequality is the original global positive column-trace bound of §92. It preserves the physical weights. $\square$
+
