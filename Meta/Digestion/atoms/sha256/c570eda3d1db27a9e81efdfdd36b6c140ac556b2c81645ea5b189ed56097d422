@@ -1,0 +1,4 @@
+## 1023. A single grouping in arbitrary fixed retained dimension
+
+Consider common classical environmental flags and a retained space of dimension $d$. Let the physical reference on flag $i$ be $\operatorname{diag}(q_k A_{ki})_{k=1}^d$ in one retained basis, where each $A_k$ is a probability law and $Q=\operatorname{diag}(q_k)$ is the actual retained reference. The source blocks are arbitrary complex positive matrices supported by those references. Restrict the retained space to the support of $Q$ if necessary. Write $p_k=P_{kk}$ for the actual retained source populations.
+
