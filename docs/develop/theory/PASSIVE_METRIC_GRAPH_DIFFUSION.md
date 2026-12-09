@@ -3798,3 +3798,120 @@ For an explicit labelled example, use a three-vertex star with central mass $1$,
 As in §67, equal-length parallel effusivity splittings remain invisible. Separately, at fixed $a,b$ the transformation $(L,\kappa,\mu)\mapsto(xL,x\kappa,\mu/x)$ preserves the endpoint transfer and total cable capacity for every $x>0$; a known local ratio $\mu/\kappa$ removes this material ambiguity. The theorem uses exact full curves on a finite labelled cable network with absolute calibration.
 
 ## 追加锚（本行以下为增补区）
+
+## 70. Finite global cross fibres and non-twin mass ambiguity at one thermal length
+
+Use the physical model of §§67–69. All vertices are labelled, the bipartite support is connected, and $n=|V|\ge2$. The data are the absolutely calibrated physical cross impedances at every $z=\sqrt{s}>0$.
+Write $w_{ij}(b)=a_{ij}(b)/(m_i m_j)$, $r_i(b)=\sum_jw_{ij}(b)m_j$, and $u_i=g_i/m_i$. The first-layer data $w,b$ are known by §69.1; masses $m_i>0$ and normalized grounds $u_i\ge0$ remain physical unknowns, with $a_{ij}(b)=m_i m_jw_{ij}(b)$ and $g_i=m_i u_i$. Any separately known mass is retained as an equality constraint.
+For a comparison take the finite union $\mathcal B$ of represented lengths, padding absent coefficients by zero. Introduce independent variables $t,x_b$, and put
+
+$$
+ c_b(x)=\frac{1+x_b^2}{1-x_b^2},\quad s_b(x)=\frac{2x_b}{1-x_b^2},\quad M=\operatorname{diag}(m_i),\quad U=\operatorname{diag}(u_i),\quad B(t,x)=M+tC(x)+t^2MU,
+$$
+
+where $C_{ii}=m_i\sum_{j,b}m_jw_{ij}(b)c_b$, $C_{ij}=-m_i m_j\sum_bw_{ij}(b)s_b$ across the parts, and other off-diagonal entries are zero. Set $F=B^{-1}$ and, with $t,z$ still independent, $\mathcal F(t,z)=F(t,(e^{-bz})_b)$. Only afterwards is the physical curve obtained as $Z(z)=z^{-2}\mathcal F(1/z,z)$.
+
+**Theorem 70.1 (Finite polynomial description of the entire physical fibre).** Fix the first-layer data and a physical reference $(m^*,u^*)$. Equality of all cross curves is equivalent to finitely many polynomial equalities in $(m,u)$, together with $m>0,u\ge0$. Equivalently, it suffices that the cross Taylor coefficients $[t^k]\mathcal F(t,z)$ agree as functions of the independent variable $z$ for $0\le k\le N=4n-2$. Arbitrary additive collisions among thermal lengths are allowed.
+
+Proof. The germs $F(t,x)$ are analytic at $(0,0)$ because $B(0,x)=M$ is invertible. Expand first in $x$, grouping monomials by $\lambda=\sum_b\alpha_b b$, and then in $t$. These scales are locally finite. Section 67's least-scale argument shows that equality after $t=1/z,x_b=e^{-bz}$ forces equality of every grouped analytic coefficient, hence of every $[t^k]\mathcal F(t,z)$ for all sufficiently large independent $z$.
+For fixed such $z$, each cross entry has denominator $d(t,z)=\det B(t,e^{-bz})$ of degree at most $2n$, nonzero at $t=0$, and numerator $[\operatorname{adj}B]_{ij}$ of degree at most $2n-2$. Consequently the difference of two entries has numerator of degree at most $4n-2$ over denominator $dd^*$, a Taylor unit. Vanishing through order $N$ forces that numerator to be zero. This proves the stated finite truncation; its index refers to $F=z^2Z$, whose cross block starts at order $t$, not to the raw curve with its additional factor $t^2$.
+Here is an explicit finite polynomial construction. Put $h(x)=\prod_{b\in\mathcal B}(1-x_b^2)$, $\widetilde B=hB$, and, for each $i\in\mathsf P,j\in\mathsf Q$, form
+
+$$
+ Q_{ij}(t,x)=[\operatorname{adj}\widetilde B]_{ij}\det\widetilde B^*-[\operatorname{adj}\widetilde B^*]_{ij}\det\widetilde B
+ =\sum_{k=0}^{N}\sum_\alpha q_{ij,k,\alpha}(m,u)t^kx^\alpha .
+$$
+
+The entries of $\widetilde B$ and every $q$ are polynomials in the physical variables; the displayed operation clears $h^{2n-1}$ from the cross numerator difference. Impose precisely
+
+$$
+ \sum_{\alpha:\,\sum_b\alpha_b b=\lambda}q_{ij,k,\alpha}(m,u)=0
+ \qquad(i\in\mathsf P,j\in\mathsf Q,\ 0\le k\le N,\ \lambda\text{ occurring in }Q_{ij}).
+$$
+
+Necessity follows from the preceding independent-$t$ identity and independence of finitely many distinct exponentials in $z$ (remove the least exponent successively). Conversely these equations give $Q_{ij}(t,e^{-bz})=0$ for every $t,z$. At $t=1/z$, $h>0$ and $B=z^{-2}K$ is positive definite, so all physical cross entries agree. Thus no extraneous physical points were introduced by clearing denominators. $\square$
+For implementation, use polynomial determinants/cofactors, collect by $t$ degree and exact keys $\sum_b\alpha_b b$, and sum coefficients at identical keys before solving over $m>0,u\ge0$. This finite construction requires certified length-collision information for its finite support; numerical rounding is not a certificate. It does not impose coefficientwise equality in independent $x_b$ when their evaluated scales collide.
+
+**Corollary 70.2 (Full mass rank also eliminates ground exchange).** Let $L$ be the known linear map with rows $m\mapsto r_i(b)+r_j(b)$ for each supported pair $ij$ and represented $b$, as in §69.1. If $L$ has full column rank on all $n$ mass coordinates, the complete cross curves globally determine every mass, aggregate cable, and ground, without a self-readout.
+
+Proof. The second layer determines $Lm$, so full rank determines $m$, hence $a$. By §67.1 a remaining ground exchange would require $r_i(b)=\rho_b$ at every vertex for each $b$. Set $v_i=m_i$ on $\mathsf P$ and $v_i=-m_i$ on $\mathsf Q$. Then $\dot r_i(b)=-r_i(b)$ on $\mathsf P$ and $\dot r_j(b)=r_j(b)$ on $\mathsf Q$, so $(Lv)_{ij,b}=-\rho_b+\rho_b=0$. Since $v\ne0$, this contradicts full column rank. Therefore the grounds also are unique. This is a rank criterion for all masses, not a criterion obtained merely by deleting already known mass columns. $\square$
+
+**Lemma 70.3 (One-length edge products).** If all cables have one thermal length and $x=e^{-bz}$, put $p_i(t)=1+r_it+u_it^2$. For every actual edge,
+
+$$
+ [x]F_{ij}(t,x)=\frac{2tw_{ij}}{p_i(t)p_j(t)}.
+$$
+
+Proof. At $x=0$ the matrix $B$ is diagonal with entries $m_ip_i$; its first $x$ derivative has cross entry $-2tm_i m_jw_{ij}$ and zero diagonal. Differentiating the inverse gives the formula. Thus the full curves extract the polynomial products $p_ip_j$ exactly, including all their real factor ambiguities; factor allocation alone is not asserted to characterize the full fibre. $\square$
+
+**Theorem 70.4 (Exact one-length classification with one part's masses fixed).** Assume one thermal length $b$, and fix $\alpha=m_{\mathsf P}>0$, the entire $W=(w_{ij})$, and all normalized grounds $u\ge0$. Vary only $\beta=m_{\mathsf Q}>0$, adjusting $a,g$ by the formulas above. Write $w_j$ for column $j$ of $W$ and $r_j=w_j^{\mathsf T}\alpha>0$ for $j\in\mathsf Q$. Partition $\mathsf Q$ into groups $G$ of identical pairs $(r_j,u_j)$. Two choices $\beta,\beta'$ have identical complete cross curves if and only if
+
+$$
+ \mathcal L_G(\beta'-\beta):=\sum_{j\in G}(\beta'_j-\beta_j)w_jw_j^{\mathsf T}=0\quad\text{for every }G.
+$$
+
+In particular the entire fibre is $(\beta+\ker\mathcal L)\cap(0,\infty)^{|\mathsf Q|}$, where $\mathcal L=(\mathcal L_G)_G$; it has dimension $d=|\mathsf Q|-\operatorname{rank}\mathcal L$. Throughout it, the full $\mathsf P$ self block and every off-diagonal entry within $\mathsf Q$ also agree.
+
+Proof. Section 67's extraction has no scale collisions for one $x$: equality of physical curves gives equality of the two cross germs for independent $(t,x)$. The second layer, since $r_j$ on $\mathsf Q$ is fixed, forces $W\beta=W\beta'$, fixing all $r_i$ on $\mathsf P$. Define
+
+$$
+ c=\frac{1+x^2}{1-x^2},\quad s=\frac{2x}{1-x^2},\quad A_i=1+tr_ic+t^2u_i,\quad P=\operatorname{diag}(A_i)_{i\in\mathsf P},\quad Q=\operatorname{diag}(A_j)_{j\in\mathsf Q},\quad C=\operatorname{diag}(\sqrt\alpha),\quad V=CW,
+$$
+
+and $\ell=t^2s^2$, $E_\beta=V\operatorname{diag}(\beta_j/A_j)V^{\mathsf T}$, $S_\beta=P-\ell E_\beta$. Direct Schur complementation of the physical matrix gives
+
+$$
+ F_{\mathsf P\mathsf P}=C^{-1}S_\beta^{-1}C^{-1},\qquad
+ F_{\mathsf P\mathsf Q}=ts\,C^{-1}S_\beta^{-1}VQ^{-1}.
+$$
+
+For independent real $t>0,0<x<1$, the original $B$ is positive definite: each cable contributes $ta_{ij}\begin{pmatrix}c&-s\\-s&c\end{pmatrix}$, with $c>s>0$, in addition to $M>0$ and $t^2MU\ge0$. Thus $P,Q,S_\beta$ are positive definite, in particular on an open set of small independent $t,x$ where the extracted germs agree.
+Equality of cross blocks implies $S_\beta^{-1}V=S_{\beta'}^{-1}V=X$. For $H=E_{\beta'}-E_\beta$, subtracting the equations for $X$ gives $HX=0$.
+Crucially, $\operatorname{ran}X=\operatorname{ran}(P^{-1}V)$ even when $W$ is rank deficient. Indeed, with $T=P^{-1/2}V$, the symmetric positive matrix $I-\ell T\operatorname{diag}(\beta_j/A_j)T^{\mathsf T}$ and its inverse preserve $\operatorname{ran}T$ and act invertibly on it; conjugate the formula for $S_\beta^{-1}V$ by $P^{1/2}$.
+The symmetric matrix $\widehat H=P^{-1/2}HP^{-1/2}$ has range contained in $\operatorname{ran}T$ and annihilates that range, because $H P^{-1}V=0$. Symmetry then makes it zero also on the orthogonal complement. Hence $H=0$, proving necessity of equality of the Schur moments, with no full-rank assumption on $W$.
+Removing the known conjugation $C$, that equality is the rational identity
+
+$$
+ \sum_j\frac{(\beta'_j-\beta_j)w_jw_j^{\mathsf T}}{1+r_jtc+u_jt^2}=0.
+$$
+
+Here $t,c$ are independent: the change $x\mapsto c$ maps a positive open $x$ interval to a positive open $c$ interval. In $\mathbb R(t)[c]$ two denominators are proportional exactly when $(1+u_jt^2)/r_j=(1+u_kt^2)/r_k$, that is, $(r_j,u_j)=(r_k,u_k)$. Distinct groups therefore have distinct linear poles. Multiply by their product and evaluate at each pole; the resulting matrix residues force precisely $\mathcal L_G(\beta'-\beta)=0$.
+Conversely, write $v=\beta'-\beta$. For a group with common $r_G>0$, $\mathcal L_G(v)\alpha=r_G\sum_{j\in G}v_jw_j=0$. Summing gives $Wv=0$, so $P$ is unchanged. The group identities also give $E_{\beta'}=E_\beta$, and the Schur formula proves equality of all cross entries. This proves both directions globally on the positive orthant.
+The same formula fixes the entire $\mathsf P$ block. The remaining inverse block is
+
+$$
+ F_{\mathsf Q\mathsf Q}=\operatorname{diag}\left(\frac1{\beta_jA_j}\right)+\ell Q^{-1}V^{\mathsf T}S_\beta^{-1}VQ^{-1}.
+$$
+
+Its second term is fixed throughout the fibre, proving the asserted off-diagonal invariance. The fibre's dimension follows from its description as a nonempty relatively open subset of an affine kernel. Also $\alpha^{\mathsf T}\mathcal L_G(v)\alpha=r_G^2\sum_{j\in G}v_j=0$, so each group total is fixed and the positive fibre is a bounded relative open polytope. $\square$
+
+**Corollary 70.5 (Exact self-read separation).** In Theorem 70.4, one self-readout at any specified $j\in\mathsf Q$ and any positive shift determines its own mass within the cross fibre. Exactly $d=\dim\ker\mathcal L$ suitably chosen distinct $\mathsf Q$ vertices suffice to separate the whole fibre. Fewer than $d$ distinct $\mathsf Q$ vertices cannot suffice, even with their full self curves and all self curves on $\mathsf P$.
+
+Proof. The complement $S_\beta$ is common to, and determined by, the cross fibre by the necessity proof. At a physical shift use $t=1/z,x=e^{-bz}$, and set
+
+$$
+ \gamma_j(z)=\frac{\ell}{A_j^2}(V^{\mathsf T}S_\beta^{-1}V)_{jj},\qquad
+ \beta_j=\left[A_j\bigl(z^2Z_{jj}(z)-\gamma_j(z)\bigr)\right]^{-1}.
+$$
+
+Thus readings on a set $J$ separate exactly when the coordinate restriction $v\mapsto(v_j)_{j\in J}$ is injective on $\ker\mathcal L$. A $d$-dimensional subspace has $d$ coordinate functionals forming a dual basis, while fewer leave a nonzero kernel vector. A sufficiently small multiple of that vector preserves positivity at any point of the fibre and leaves all read self curves unchanged. Repetition at an already read vertex supplies no further coordinate. $\square$
+
+**Example 70.6 (A connected non-twin fibre and a sharp one-read separation).** Take $K_{2,4}$, $b=1$, $\alpha=(1,1)$, all normalized grounds zero, and columns $w_j=(x_j,1-x_j)^{\mathsf T}$ with
+
+$$
+ (x_1,x_2,x_3,x_4)=(1/5,2/5,3/5,4/5),\qquad
+ \beta(\varepsilon)=(1,1,1,1)+\varepsilon(1,-3,3,-1),\qquad -1/3<\varepsilon<1/3.
+$$
+
+All four columns are distinct and strictly positive, giving four distinct normalized connection profiles. Here $r_j=1$ on $\mathsf Q$ and there is one group. Its moment matrix has rank three as a linear map of $\beta$, since $x^2,x(1-x),(1-x)^2$ span the degree-at-most-two polynomials and three distinct nodes give an invertible Vandermonde matrix.
+The vector $v=(1,-3,3,-1)$ has $\sum_jv_jx_j^k=0$ for $k=0,1,2$, and hence spans the whole kernel. The displayed positive interval is therefore the complete cross fibre within this fixed-$\alpha$, fixed-$u$ family. Along it $r_{\mathsf P}=(2,2)$ and
+
+$$
+ W\operatorname{diag}(\beta)W^{\mathsf T}=\begin{pmatrix}6/5&4/5\\4/5&6/5\end{pmatrix}.
+$$
+
+Every cross curve, every $\mathsf P$ self curve, and every off-diagonal $\mathsf Q$ curve is constant along the interval. One self-reading at any one $\mathsf Q$ vertex recovers $\varepsilon$, since every component of $v$ is nonzero. In particular $\varepsilon=0$ and $\varepsilon=1/6$ are distinct exact physical examples; realize each cable by $L=1$, $\kappa=\mu=a_{ij}=\beta_jw_{ij}>0$.
+Within the one-group $|\mathsf P|=2$ class with fixed $\alpha$ and distinct columns, four columns are minimal for a nonzero fibre: $\alpha^{\mathsf T}w_j=r$ parametrizes a line, and any three distinct points give independent quadratic moment columns by the same Vandermonde argument.
+
+
+## 追加锚（本行以下为增补区）

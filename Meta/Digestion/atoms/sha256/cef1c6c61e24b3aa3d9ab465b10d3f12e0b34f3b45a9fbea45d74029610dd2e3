@@ -1,0 +1,41 @@
+**Theorem 70.4 (Exact one-length classification with one part's masses fixed).** Assume one thermal length $b$, and fix $\alpha=m_{\mathsf P}>0$, the entire $W=(w_{ij})$, and all normalized grounds $u\ge0$. Vary only $\beta=m_{\mathsf Q}>0$, adjusting $a,g$ by the formulas above. Write $w_j$ for column $j$ of $W$ and $r_j=w_j^{\mathsf T}\alpha>0$ for $j\in\mathsf Q$. Partition $\mathsf Q$ into groups $G$ of identical pairs $(r_j,u_j)$. Two choices $\beta,\beta'$ have identical complete cross curves if and only if
+
+$$
+ \mathcal L_G(\beta'-\beta):=\sum_{j\in G}(\beta'_j-\beta_j)w_jw_j^{\mathsf T}=0\quad\text{for every }G.
+$$
+
+In particular the entire fibre is $(\beta+\ker\mathcal L)\cap(0,\infty)^{|\mathsf Q|}$, where $\mathcal L=(\mathcal L_G)_G$; it has dimension $d=|\mathsf Q|-\operatorname{rank}\mathcal L$. Throughout it, the full $\mathsf P$ self block and every off-diagonal entry within $\mathsf Q$ also agree.
+
+Proof. Section 67's extraction has no scale collisions for one $x$: equality of physical curves gives equality of the two cross germs for independent $(t,x)$. The second layer, since $r_j$ on $\mathsf Q$ is fixed, forces $W\beta=W\beta'$, fixing all $r_i$ on $\mathsf P$. Define
+
+$$
+ c=\frac{1+x^2}{1-x^2},\quad s=\frac{2x}{1-x^2},\quad A_i=1+tr_ic+t^2u_i,\quad P=\operatorname{diag}(A_i)_{i\in\mathsf P},\quad Q=\operatorname{diag}(A_j)_{j\in\mathsf Q},\quad C=\operatorname{diag}(\sqrt\alpha),\quad V=CW,
+$$
+
+and $\ell=t^2s^2$, $E_\beta=V\operatorname{diag}(\beta_j/A_j)V^{\mathsf T}$, $S_\beta=P-\ell E_\beta$. Direct Schur complementation of the physical matrix gives
+
+$$
+ F_{\mathsf P\mathsf P}=C^{-1}S_\beta^{-1}C^{-1},\qquad
+ F_{\mathsf P\mathsf Q}=ts\,C^{-1}S_\beta^{-1}VQ^{-1}.
+$$
+
+For independent real $t>0,0<x<1$, the original $B$ is positive definite: each cable contributes $ta_{ij}\begin{pmatrix}c&-s\\-s&c\end{pmatrix}$, with $c>s>0$, in addition to $M>0$ and $t^2MU\ge0$. Thus $P,Q,S_\beta$ are positive definite, in particular on an open set of small independent $t,x$ where the extracted germs agree.
+Equality of cross blocks implies $S_\beta^{-1}V=S_{\beta'}^{-1}V=X$. For $H=E_{\beta'}-E_\beta$, subtracting the equations for $X$ gives $HX=0$.
+Crucially, $\operatorname{ran}X=\operatorname{ran}(P^{-1}V)$ even when $W$ is rank deficient. Indeed, with $T=P^{-1/2}V$, the symmetric positive matrix $I-\ell T\operatorname{diag}(\beta_j/A_j)T^{\mathsf T}$ and its inverse preserve $\operatorname{ran}T$ and act invertibly on it; conjugate the formula for $S_\beta^{-1}V$ by $P^{1/2}$.
+The symmetric matrix $\widehat H=P^{-1/2}HP^{-1/2}$ has range contained in $\operatorname{ran}T$ and annihilates that range, because $H P^{-1}V=0$. Symmetry then makes it zero also on the orthogonal complement. Hence $H=0$, proving necessity of equality of the Schur moments, with no full-rank assumption on $W$.
+Removing the known conjugation $C$, that equality is the rational identity
+
+$$
+ \sum_j\frac{(\beta'_j-\beta_j)w_jw_j^{\mathsf T}}{1+r_jtc+u_jt^2}=0.
+$$
+
+Here $t,c$ are independent: the change $x\mapsto c$ maps a positive open $x$ interval to a positive open $c$ interval. In $\mathbb R(t)[c]$ two denominators are proportional exactly when $(1+u_jt^2)/r_j=(1+u_kt^2)/r_k$, that is, $(r_j,u_j)=(r_k,u_k)$. Distinct groups therefore have distinct linear poles. Multiply by their product and evaluate at each pole; the resulting matrix residues force precisely $\mathcal L_G(\beta'-\beta)=0$.
+Conversely, write $v=\beta'-\beta$. For a group with common $r_G>0$, $\mathcal L_G(v)\alpha=r_G\sum_{j\in G}v_jw_j=0$. Summing gives $Wv=0$, so $P$ is unchanged. The group identities also give $E_{\beta'}=E_\beta$, and the Schur formula proves equality of all cross entries. This proves both directions globally on the positive orthant.
+The same formula fixes the entire $\mathsf P$ block. The remaining inverse block is
+
+$$
+ F_{\mathsf Q\mathsf Q}=\operatorname{diag}\left(\frac1{\beta_jA_j}\right)+\ell Q^{-1}V^{\mathsf T}S_\beta^{-1}VQ^{-1}.
+$$
+
+Its second term is fixed throughout the fibre, proving the asserted off-diagonal invariance. The fibre's dimension follows from its description as a nonempty relatively open subset of an affine kernel. Also $\alpha^{\mathsf T}\mathcal L_G(v)\alpha=r_G^2\sum_{j\in G}v_j=0$, so each group total is fixed and the positive fibre is a bounded relative open polytope. $\square$
+
