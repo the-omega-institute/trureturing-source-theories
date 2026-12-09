@@ -1,0 +1,11 @@
+## 1053. The full balanced transverse profile and its optimal environment ratio
+
+Consider the ordered balanced transverse limit of §1051, first
+at a fixed faithful retained reference $Q=\operatorname{diag}(q,p)$
+with $q=1-p>p>0$ and $C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$.
+The retained source is $P_e=Q+eC$, and the transverse limit is
+$e\to0$. Let $\kappa_*(p,r)$ be the resulting paired profile at
+environment eigenvalue ratio $r>0$. A phase and scale change in a
+nonzero Hermitian off-diagonal $C$ gives the same optimization by
+unitary covariance and a change of scaled normal coordinate.
+

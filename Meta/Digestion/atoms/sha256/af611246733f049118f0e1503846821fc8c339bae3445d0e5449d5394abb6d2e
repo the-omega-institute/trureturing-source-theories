@@ -1,0 +1,119 @@
+**Theorem 1053.1 (Full equal-ratio optimum and exact two-block formulas).**
+At $r=1$, the full seven-complex-coordinate value of
+$\kappa_*(p,1)$ is exactly $K_{\rm sub}$ from (1052.1). The same
+physical subspace attains the sharp full trace score $4\kappa_*(p,1)$.
+For all $r>0$ there are two orthogonal sectors for the loss and
+return forms. Their optima are given by (1053.4) and (1053.5) below.
+
+*Proof.* Put $w=eW$ and use the adjoint-compatible coordinate
+$M=X-W-S(w)$, where $S(w)=(wQ^{-1}C+CQ^{-1}w)/2$.
+This is an invertible change from $(V,w)$ in §1051. Write
+$u=t/(1+t)$, $d_{ij}=q_i(1-u)+q_j u$ with $(q_0,q_1)=(q,p)$,
+and $(T_u)_{ij}=C_{ij}/d_{ij}$. The first limiting residual
+divided by $1-u$ is
+$$
+L_u=M+S(w)-uT_uw-(1-u)wT_u .
+\tag{1053.1}
+$$
+Indeed the first $e$ derivative of $K_t$ at equality is
+$(L_Q+tR_Q)^{-1}C/(1+t)$. On the adjoint pair
+$L_u(M^*,w^*)=L_{1-u}(M,w)^*$. In the second physical integral
+exchange the indices and substitute $1-u$ for $u$. Its weight
+$u$ adds to the forward weight $1-u$, giving the exact ordered
+loss formula
+$$
+H_*/2=\int_0^1\sum_{i,j}
+\frac{|(L_u)_{ij}|^2}{r q_i(1-u)+q_j u}\,du .
+\tag{1053.2}
+$$
+With $k=\sqrt r$ and $U_r=(kL_{\sqrt Q}+R_{\sqrt Q})^{-1}w$, the
+return form is
+$$
+D_r=M+S(w)-U_rQ^{-1/2}C-k C Q^{-1/2}U_r,\qquad
+B_*/2=\sum_{i,j}\frac{|(D_r)_{ij}|^2}{r q_i+q_j}.
+\tag{1053.3}
+$$
+Thus the diagonal sector has $M$ diagonal and $w$ off diagonal.
+The off-diagonal sector has $M$ off diagonal and $w$ diagonal
+traceless. Each produces disjoint entries in both forms.
+
+At $r=1$, real and imaginary parts split because the forms
+have real coefficients. On real coordinates transpose is a
+symmetry, so each sector further separates into symmetric and
+antisymmetric directions. In the diagonal symmetric sector,
+$w=\omega C$ gives $M=V$ and exactly the calculation of §1052.
+The diagonal antisymmetric sector has $M=0$ and $S(w)=0$.
+The two terms subtracted in (1053.3) cancel, giving $D_r=0$
+at $r=1$. In the off-diagonal antisymmetric sector $w=0$, and
+the quotient is $1/J$, where
+$J=\log(q/p)/(q-p)\ge2$.
+
+For the remaining sector put $M=xC$ and
+$w=s_0\operatorname{diag}(1,-1)$. At $r=1$ the return is $D_r=M$.
+The loss entries are $x+s_0 g(u)$ and $x+s_0g(1-u)$, with
+$\delta=q-p$ and $g(u)=(d_{01}^{-1}-(2pq)^{-1})/\delta$.
+In the weight $1/d_{01}$, the constant moment is $J$, the
+cross moment is $(2-J)/(2\delta pq)$, and the square moment is
+$(J-2)/(4\delta^2p^2q^2)$. These follow by integrating the first
+three powers of $d_{01}^{-1}$. Eliminating $s_0$ leaves the exact
+Schur complement $J-(J-2)=2$. Hence this sector has maximum
+$1/2$. Since (1052.1) exceeds $1/2$, the diagonal symmetric
+sector gives the full optimum. The physical fidelity-to-trace
+inequality bounds the squared full trace score by four times
+the fidelity score in the tangent limit, and the direction
+in §1052 attains the bound. For a uniform environmental
+product center the same upper bound applies to every finite
+environment dimension, by summing the equal-ratio link forms
+of §1050. A diagonal environment term is half of the corresponding
+equal-weight pair with a Hermitian retained link. Dimension two
+already gives the attaining example.
+
+For all $r$, set $f(u)=p/(p+\delta u)$, $g(u)=f(1-u)$
+for the next calculation, $s=\sqrt{p/q}$ and
+$$
+d=\left(\frac{s(1+ks)}{s+k},\frac{s(k+s)}{1+ks}\right),\qquad
+w_r(u)=\frac1{r+(1-r)u},\qquad J_r=\int_0^1 w_r(u)\,du .
+$$
+Let $m$ be the vector of means of $(f,g)$ in the probability
+weight $w_r/J_r$, and let $\Sigma$ be their unnormalized
+centered covariance in weight $w_r$. Directly from (1053.1)
+and (1053.3), the whitened diagonal entries
+$(L_{ii}/\sqrt{q_i})_i$ and $(D_{ii}/\sqrt{q_i})_i$ are
+$n+l(\alpha f+\beta g)$ and $n+l(\alpha d_0+\beta d_1)$, where
+$l=(\sqrt q,-\sqrt p)$, $\alpha=-w_{01}/(p\delta)$,
+$\beta=-w_{10}/(p\delta)$ and $n$ is an independent constant
+two-vector. For example its first component is
+$[M_{00}+(w_{01}+w_{10})(1/(2p)+1/\delta)]/\sqrt q$, and its
+second has the corresponding factor $1/(2q)-1/\delta$.
+Absorb the weighted means into $n$ and optimize the evaluation
+by Cauchy–Schwarz. Since $1,f,g$ are independent, $\Sigma>0$
+and the exact diagonal maximum is
+$$
+K_{\rm d}(p,r)=\frac1{1+r}\left[\frac1{J_r}
+             +(d-m)^{\mathsf T}\Sigma^{-1}(d-m)\right].
+\tag{1053.4}
+$$
+The optimum lives in the direction $l$. The orthogonal constant
+direction has quotient $1/[(1+r)J_r]$.
+
+For the other sector take $z=w_{00}/(2\delta pq)$ and independent
+constants $X=M_{01}-z$, $Y=M_{10}-z$. Its loss entries are
+$X+zh_0$, $Y+zh_1$ with $h_i=2pq/d_{i,1-i}$.
+The corresponding return entries are $X+zA_0$, $Y+zA_1$ where
+$A_0=2(p+kq)/(1+k)$ and $A_1=2(q+kp)/(1+k)$.
+Write $W_i(u)=[r q_i(1-u)+q_{1-i}u]^{-1}$,
+$I_i=\int W_i$, $m_i=\int W_ih_i/I_i$, and
+$\mathcal V=\sum_i\int W_i(h_i-m_i)^2$. Put $e_i=rq_i+q_{1-i}$.
+Subtract the independent weighted means in the loss and whiten
+the three remaining coordinates. The output Gram is diagonal
+plus a rank-one term, giving
+$$
+K_{\rm o}(p,r)=\lambda_{\max}\!\left(
+\operatorname{diag}\left(\frac1{e_iI_i}\right)+vv^{\mathsf T}
+\right),\qquad v_i=\frac{A_i-m_i}{\sqrt{e_i\mathcal V}} .
+\tag{1053.5}
+$$
+These real coefficient formulas optimize the complex forms as
+well. The full $\kappa_*$ is the maximum of the two values.
+$\square$
+
