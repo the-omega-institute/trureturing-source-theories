@@ -1,0 +1,4 @@
+## 1070. Joint source and reference collapse without a rate constraint
+
+Keep the physical classical-flag blocks and bounded perturbations of Theorem 1068.1, now with arbitrary positive $p,\epsilon,t\to0$. The reference population is $\tau=t^2/(1+t^2)$, and the source and reference marginals remain $P,Q$. Use $L=\log(1/p)$, $r=t|\log t^2|$, $d=\epsilon^2+p+r$, and $b=\epsilon+p(1+L)+r$. Write $B_0$ for the coefficient $B$ of §1068 with its $4(1-k^2)R$ term removed.
+
