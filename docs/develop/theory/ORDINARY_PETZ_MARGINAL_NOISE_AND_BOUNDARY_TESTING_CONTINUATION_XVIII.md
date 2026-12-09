@@ -3998,3 +3998,34 @@ On the critical sequence Corollary 954.2 gives $N\theta\to\lambda$, with the exa
 Every return in this experiment is recomputed from its own faithful physical reference and the same actual source marginal. The common reverse loss concerns all phase labels at once. Its equality and attaining channel account for the information that the retained observation loses about the coherent phase.
 
 ## 追加锚（本行以下为增补区）
+
+## 1075. Sharp small-loss and large-loss laws for the coherent phase circle
+
+**Proposition 1075.1 (Critical phase-circle asymptotics).**
+Let $e(\lambda)$ denote the Poisson-limit deficiency of Theorem 1074.1. For all sufficiently small $\lambda>0$, put $k=e^{-\lambda}\sqrt{\lambda}$ and $r=1-(1+\lambda)e^{-\lambda}$. Then
+$$
+ e(\lambda)=\frac{2k+r+\sqrt{(2k+r)^2+8r}}4
+           =\sqrt{\lambda}-\tfrac34\lambda^{3/2}+O(\lambda^2).
+$$
+As $\lambda\to\infty$ one has
+$$
+ 1-e(\lambda)\sim (2\pi\lambda)^{-1/2}.
+$$
+
+**Proof.**
+Write $p_n=e^{-\lambda}\lambda^n/n!$. For small $\lambda$ consider the positive root displayed in the statement. It solves
+$$
+ \frac{(\sqrt{p_0}+\sqrt{p_1})^2}{1+2e}
+           +\frac{r}{e}=1,
+$$
+as follows by clearing denominators and using $(\sqrt{p_0}+\sqrt{p_1})^2=1-r+2k$. With $A=(1+2e)/(\sqrt{p_0}+\sqrt{p_1})$, the two candidate positive coordinates are $q_i=A\sqrt{p_i}-e$ for $i=0,1$. Expansion of the root gives $e=\sqrt\lambda-\frac34\lambda^{3/2}+O(\lambda^2)$ and $A=1+\sqrt\lambda+O(\lambda)$. Hence $q_1=\lambda+O(\lambda^{3/2})>0$ and $q_0=1-\lambda+O(\lambda^{3/2})>p_0(1-e)$. For $n\ge2$, $A\sqrt{p_n}=O(\lambda)$ uniformly, which is below $e$. Thus exactly these two coordinates are active in Theorem 1074.1 and the root gives the actual optimum.
+
+For large $\lambda$ let $p_*=\max_n p_n$. The rank-one effect on the true coherent alternative gives error at least $1-\sum p_nq_n\ge1-p_*$ for any diagonal preparation. On the other hand choose a contiguous window of $K$ integers around a mode with $K\to\infty$ and $K^2/\lambda\to0$. The exact adjacent probability ratios $\lambda/(n+1)$ imply $p_n=(1-o(1))p_*$ uniformly on that window. Prepare the vacuum on the null input. Allocate the entire other preparation uniformly to the window, excluding the vacuum. The resulting alternative distribution $q$ has $q_0=p_0$ and satisfies $\sum p_nq_n=(1-o(1))p_*$ and $\max q_n=o(1)$. If its alternative error is $e_q$, then $1-p_*\le e_q\le1$ and its rank-one equation gives exactly
+$$
+ 1-e_q=\sum_n\frac{p_n q_n}{e_q+q_n}.
+$$
+Thus $1-e_q\sim p_*$. The bound for every preparation and the attaining order of this explicit one imply $1-e(\lambda)\sim p_*$. Stirling's formula at a Poisson mode gives the stated limit. $\square$
+
+Both asymptotic laws use the common reverse channel criterion of §1074 and therefore retain the full physical phase orbit.
+
+## 追加锚（本行以下为增补区）
