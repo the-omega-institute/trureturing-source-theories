@@ -1,0 +1,4 @@
+## 1026. A physical qutrit lower bound from two collapsing directions
+
+Use the convention $C(d)=\sup \|\rho-\mathcal R_{\sigma}(P)\|_1^2/\Delta$, where the reference retained marginal has rank $d$, the source is supported, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)>0$, and the Petz map is the ordinary one for the actual physical channel. All trace norms are unhalved.
+

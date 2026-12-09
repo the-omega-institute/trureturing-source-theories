@@ -1,0 +1,10 @@
+**Corollary 1026.2 (Exact collective testing for the same flags).** For the pure retained source of Theorem 1026.1, let $\xi_s$ be the modulus of the conditional pure-state overlap in either flag. At every finite $s,\varepsilon,c$ the optimal equal-prior advantage for $N$ copies is
+$$
+ \frac12\sqrt{1-\xi_s^{2N}} .
+$$
+At fixed $c$, choose a sequence $\varepsilon_N\downarrow0$, $s_N\downarrow0$ with $N\Delta_N\to\lambda$ for $\lambda>0$, by taking $\varepsilon_N=\lambda/(NL_c)$ and choosing $s_N$ with entropy and angle errors $o(\varepsilon_N)$. Then the advantage tends to $\frac12\sqrt{1-\exp(-k\lambda/L_c)}$.
+
+*Proof.* The return is pure in each flag because $P$ is rank one. Its flag mass is one half, since the expectation of $Q_s^{-1/2}B_\pm(s)Q_s^{-1/2}$ on $(0,v)$ is one half regardless of the signed bridge. The conditional vectors on the two flags are conjugate by changing the sign on the high retained coordinate, which fixes the source. Both overlaps therefore have the same modulus. Each product flag has the same two probability weights across the hypotheses and conditional overlap of modulus $\xi_s^N$. Trace-norm additivity and the pure-state formula give the finite-$N$ expression. The ordered expansions in Theorem 1026.1 give $1-\xi_{s_N}^2=(k/L_c)\Delta_N+o(\Delta_N)$. $\square$
+
+The same construction can be included as one erased cell in a larger experiment with reference effects summing to identity. Use effects equal to one half of the displayed unscaled profile with $0<c<I$, add the faithful pad $\operatorname{diag}(1-a,I-c)$, and put zero source on the pad. Keeping the pad while erasing the two signed flags gives the identical local decoder and true removed entropy. A universal coefficient for the squared trace reconstruction error divided by that removed entropy must therefore be at least $4k$ at low-band dimension $k$. The exact values of $C(2)$ and $C(3)$ remain open. [Earlier linear lower-order family, §453](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md#453-linear-retained-rank-dependence-at-pure-output)
+

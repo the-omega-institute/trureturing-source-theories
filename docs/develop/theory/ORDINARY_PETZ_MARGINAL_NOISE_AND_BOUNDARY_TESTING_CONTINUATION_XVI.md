@@ -4887,3 +4887,53 @@ To see the general zero-loss implication, apply the same limit to the one-cell p
 The fixed-profile convergence allows arbitrary coherent states and reference operators within each environmental cell. Its errors depend on the profile, so a joint limit where the profile changes and the true loss tends to zero requires a separate loss-relative estimate. The bridge payment here uses the low source population and the Schur variance with weight on $Z_g/A_g$. For a group of scalar flags with individual upper weights $\alpha_i$ and bridges $b_i$, it is the variance of $b_i/\alpha_i$ weighted by $\alpha_i$. [Earlier reference-collapse obstruction, §935](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#935-nonproduct-cq-references-quantum-output-obstruction-to-ordinary-petz-recomputation) · [Signed erasure comparison, §525](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#525-score-only-erasure-with-correlated-tails-and-unequal-weights)
 
 ## 追加锚（本行以下为增补区）
+
+## 1026. A physical qutrit lower bound from two collapsing directions
+
+Use the convention $C(d)=\sup \|\rho-\mathcal R_{\sigma}(P)\|_1^2/\Delta$, where the reference retained marginal has rank $d$, the source is supported, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)>0$, and the Petz map is the ordinary one for the actual physical channel. All trace norms are unhalved.
+
+**Theorem 1026.1 (Two-flag lower bound and its dimension dependence).** For each $d\ge2$ one has $C(d)\ge4(d-1)$. The lower bound uses the physical partial trace with two classical environmental flags and a faithful reference. A rank-one retained source suffices and a faithful source can also approach the bound. In particular $C(3)\ge8$, and finite faithful qutrit experiments achieve scores strictly above six.
+
+*Proof.* Set $k=d-1$ and split the retained space as one high direction and $k$ low directions. Choose $a=1/2$, a positive diagonal $k$-by-$k$ matrix $c$ with entries $c_j$, and $w_j=\sqrt{c_j}$, $v_j=1/\sqrt{k}$. Let $0<\varepsilon<1/k$, $H=ww^*$ and $C=c-\varepsilon H$. Positivity follows from $c^{-1/2}Hc^{-1/2}=\mathbf1\mathbf1^*$. Take the two reference and source blocks
+$$
+ B_\pm(s)=\frac{1}{2(a+s\operatorname{Tr}c)}
+      \begin{pmatrix}
+        a&\pm\sqrt{s a\varepsilon}\,w^*\\
+        \pm\sqrt{s a\varepsilon}\,w&sc
+      \end{pmatrix},
+ \qquad A_\pm=P/2,\qquad P=|(0,v)\rangle\langle(0,v)|.
+$$
+The two references are faithful by the Schur complement $sC$. Their actual marginal is $Q_s=\operatorname{diag}(a,sc)/(a+s\operatorname{Tr}c)$. This is the two-flag group of §1025 normalized as one experiment. Dividing both joint and retained reference by the same normalizer leaves the true entropy loss and the actual return invariant.
+
+Apply the high/low graph and root arguments of §1025. They use matrices on the two coordinate spaces and apply to these block sizes. At fixed $\varepsilon,c$, the original conditional low logarithms after cancelling $\log s$ use $\log(C/2)$. The retained log uses $\log c$. The two source entropy terms add to $-\log 2$ and cancel the extra $+\log 2$ in the reference-log difference. The true loss limit is
+$$
+ y=\langle v,(\log c-\log C)v\rangle .
+$$
+The limiting ordinary return of the rank-one source has weight one half on each flag and unit vectors
+$$
+ u_\pm=(\pm\sqrt{\varepsilon}\,w^*c^{-1/2}v,\ C^{1/2}c^{-1/2}v).
+$$
+Indeed $C+\varepsilon H=c$ guarantees unit norm. These are the low columns of the triangular factor of each reference followed by the inverse root of its actual retained reference. Equivalently use the Kraus limit $T_\pm T_0^{-1}$ in §1025, with $T_0=\operatorname{diag}(\sqrt a,\sqrt c)$ and the factor $1/\sqrt2$ in $T_\pm$. The squared full trace error is
+$$
+ 4\big(1-|\langle v,C^{1/2}c^{-1/2}v\rangle|^2\big).
+$$
+For the square-root derivative $K=\mathrm D\sqrt{\cdot}_c[H]$, the Sylvester equation gives $Kc^{-1/2}+c^{-1/2}K=c^{-1/2}Hc^{-1/2}$. Thus the real overlap is $1-k\varepsilon/2+O_c(\varepsilon^2)$. The log derivative has diagonal entries one and off-diagonal entries $\sqrt{c_ic_j}(\log c_i-\log c_j)/(c_i-c_j)$, with the continuous extension at equality. Hence
+$$
+ y=L_c\varepsilon+O_c(\varepsilon^2),\qquad
+ L_c=1+\frac2k\sum_{i<j}\sqrt{c_ic_j}\frac{\log c_i-\log c_j}{c_i-c_j}.
+$$
+First take $s\downarrow0$ at fixed $\varepsilon,c$, then $\varepsilon\downarrow0$ at fixed $c$. The score tends to $4k/L_c$. Taking pairwise separated $c_i$ on a geometric scale makes each divided difference contribution tend to zero, since a contribution for ratio $r\in(0,1)$ is $\sqrt r\log(1/r)/(1-r)$. This establishes the lower bound with finite positive losses. The finite-s witnesses follow by these ordered choices. In the qutrit case $c=\operatorname{diag}(r/2,1/2)$ gives $L_c=1+\sqrt r\log(1/r)/(1-r)$, so the choice $r=1/4096$ already has $4k/L_c>6$.
+
+At each chosen finite parameter tuple the relative entropies and the ordinary return are continuous in the source on the fixed faithful reference supports. Replacing $P$ by $(1-\delta)P+\delta Q_s$ in each source flag gives a faithful product source with its actual corresponding marginal and an arbitrarily small change in score. $\square$
+
+**Corollary 1026.2 (Exact collective testing for the same flags).** For the pure retained source of Theorem 1026.1, let $\xi_s$ be the modulus of the conditional pure-state overlap in either flag. At every finite $s,\varepsilon,c$ the optimal equal-prior advantage for $N$ copies is
+$$
+ \frac12\sqrt{1-\xi_s^{2N}} .
+$$
+At fixed $c$, choose a sequence $\varepsilon_N\downarrow0$, $s_N\downarrow0$ with $N\Delta_N\to\lambda$ for $\lambda>0$, by taking $\varepsilon_N=\lambda/(NL_c)$ and choosing $s_N$ with entropy and angle errors $o(\varepsilon_N)$. Then the advantage tends to $\frac12\sqrt{1-\exp(-k\lambda/L_c)}$.
+
+*Proof.* The return is pure in each flag because $P$ is rank one. Its flag mass is one half, since the expectation of $Q_s^{-1/2}B_\pm(s)Q_s^{-1/2}$ on $(0,v)$ is one half regardless of the signed bridge. The conditional vectors on the two flags are conjugate by changing the sign on the high retained coordinate, which fixes the source. Both overlaps therefore have the same modulus. Each product flag has the same two probability weights across the hypotheses and conditional overlap of modulus $\xi_s^N$. Trace-norm additivity and the pure-state formula give the finite-$N$ expression. The ordered expansions in Theorem 1026.1 give $1-\xi_{s_N}^2=(k/L_c)\Delta_N+o(\Delta_N)$. $\square$
+
+The same construction can be included as one erased cell in a larger experiment with reference effects summing to identity. Use effects equal to one half of the displayed unscaled profile with $0<c<I$, add the faithful pad $\operatorname{diag}(1-a,I-c)$, and put zero source on the pad. Keeping the pad while erasing the two signed flags gives the identical local decoder and true removed entropy. A universal coefficient for the squared trace reconstruction error divided by that removed entropy must therefore be at least $4k$ at low-band dimension $k$. The exact values of $C(2)$ and $C(3)$ remain open. [Earlier linear lower-order family, §453](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md#453-linear-retained-rank-dependence-at-pure-output)
+
+## 追加锚（本行以下为增补区）
