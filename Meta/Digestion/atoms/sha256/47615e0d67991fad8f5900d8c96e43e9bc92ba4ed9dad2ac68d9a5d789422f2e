@@ -1,0 +1,44 @@
+### 461.1. Physical normalization and the new closed sectors
+
+Use ordinary trace, natural logarithms and the cold-first basis $00,01,10,11$, indexed $0,1,2,3$. Put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\\
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\qquad G=D^{1/6},\\
+J_c=e\otimes I=E_{02}+E_{13},\qquad
+J_w=Z\otimes e=E_{01}-E_{23},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\\
+\alpha=\alpha(16)=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\theta=\frac{71}{156},\qquad 1-\theta=\frac{\alpha(16)}{\alpha(2)}=\frac{85}{156}.
+\end{gathered}
+\tag{461.1}
+$$
+
+Thus $(2,16)$ denotes the **warm and cold cube-root Gibbs odds**, at exponent $3$; the physical fields are $3\log2$ and $12\log2$. The jumps satisfy the CAR, including the relative minus sign of the warm jump. For every complex Hermitian PSD matrix $S$, define
+
+$$
+\begin{aligned}
+E_t(S;J)=\gamma_t\{&\operatorname{Tr}S(t^3JJ^*+J^*J)\\
+&-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^*)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^*)\}.
+\end{aligned}
+\tag{461.2}
+$$
+
+Write $E_c=E_{16}(\,\cdot\,;J_c)$ and $E_w=E_2(\,\cdot\,;J_w)$. For a trace-one PSD density $\rho\in M_4(\mathbb C)$, set
+
+$$
+\begin{gathered}
+\Delta(\rho)=E_c(\rho)+E_w(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D,\\
+q=\rho_{00}+\rho_{11},\qquad w=\rho_{00}+\rho_{22},\qquad
+P=P_c\rho,\qquad g(\rho)=E_w(\rho;Z\otimes e)-E_w(P;Z\otimes e).
+\end{gathered}
+\tag{461.3}
+$$
+
+Here diagonal subscripts are matrix indices, $P_c$ deletes entries between different cold bits, and $q,w$ are actual empty occupations. Every power uses positive spectral calculus, and $0\log0=0$. Both energies defining $g$ retain the same physical signed jump.
+

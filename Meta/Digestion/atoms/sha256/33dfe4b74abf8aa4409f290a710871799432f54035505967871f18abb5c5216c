@@ -1,0 +1,26 @@
+### 461.6. Sources, portable replay and verification scope
+
+This is a serial publication transcription of the supplied Codex research proof dated 9 December 2026, `proof.txt`, SHA-256 `9d3a7dac82c1fd90abef1036600470d951f2c004261fa696ef4c82c92b485e0a`. The fixed-odds reduction, improved complete cold cut and eight-sector certificate are `repo-derived`; the underlying problem, coefficient and one-qubit input are `literature-attested` to Wu v1. The entropy, compression and signed conditional reductions are inherited from §65 and restated above. The generator adapts the elementary arithmetic primitives of §65.10, whose source hash is `4cb402553e07631631aa4373486ec4206c93391e8dc8001f1c33b2b110f248c8`. No new external-literature novelty claim is made.
+
+The editor used the repository's `theory-volume-template` writing instructions and the already supplied independent arithmetic verifier. It commissioned no new reviewer or oracle seat; independent implementation means the two arithmetic programs, not a claimed blind review consensus. Both programs were actually run for this delivery. Their unchanged source hashes are
+
+| Program | SHA-256 |
+| --- | --- |
+| `occupation_certificate.py` | `910f992493f44f3f303c7929372b24b9fb16f93e0d11af4633063581b082656a` |
+| `verify_certificate.py` | `0cda4649e1218fb4520a9602362859a38c7af2c25ec9adcc1b1378b4771a74f0` |
+
+The leaf artifact SHA-256 is `d5794e7dc2a8011e48c758dbac83e4571c2def231ebda28d8b43216cc745ba47`. The two scripts, rational leaves, and receipts are in the [replay directory](../../wu-cubic-occupation-461). From that directory, with Python 3.9 or later, run
+
+```sh
+python3 -B occupation_certificate.py > certificate-output.replay.json
+python3 -B verify_certificate.py > independent-verification.replay.json
+cmp certificate-output.json certificate-output.replay.json
+cmp independent-verification.json independent-verification.replay.json
+```
+
+The generator regenerates `certificate-leaves.json`; the verifier reads that file and the saved `certificate-output.json` beside its own source. Paths are resolved relative to the script, with no repository checkout, local absolute path, network, third-party package or build dependency. The saved manifest pins the manuscript, instructions and five certificate files. The analytic argument plus exact four-corner checks proves continuum sectors; neither finite sampling nor the receipts alone replace the analytic reductions. Historical certificates used for the outer exclusions were not rerun, and no Lean/kernel verification, frozen membership, official acceptance, repository ingestion or repository mutation is asserted.
+
+[wb]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_WARM_OCCUPATION_BOUNDARIES.md
+[iii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+[viii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md
+

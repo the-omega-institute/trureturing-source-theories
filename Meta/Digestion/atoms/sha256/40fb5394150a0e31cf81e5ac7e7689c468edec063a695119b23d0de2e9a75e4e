@@ -1,0 +1,82 @@
+### 461.3. The exact fixed-odds field and four-corner certificate
+
+Let $V=\sqrt\rho$ and $v=\|V_{01}\|_{\rm HS}^2$ in cold blocks. Measuring the cold occupation on the system and conjugate occupation on the vectorized purifying copy of $V$ gives the table $(q-v,v;v,b-v)$ with margins $(q,b)$. Write its mutual information as
+
+$$
+I_q(v)=(q-v)\log\frac{q-v}{q^2}
++2v\log\frac{v}{qb}+(b-v)\log\frac{b-v}{b^2}.
+$$
+
+Before the second measurement the conditional entropy is $H$, so data processing gives $H\le h(q)-I_q(v)$. As rederived in §65.3, the same $v$ gives
+
+$$
+\operatorname{Tr}[((\rho^{2/3})_{ii})^{3/2}]\le\sqrt{m_i(m_i-v)},\qquad
+\operatorname{Tr}[((\rho^{1/3})_{ii})^3]\le m_i-v.
+\tag{461.10}
+$$
+
+Indeed, in a block basis set $x_j=\langle u_j,\rho u_j\rangle$ and $y_j=\langle u_j,Vu_j\rangle$. The out-of-block variance gives $\sum_j y_j^2\le m_i-v$. In a compression eigenbasis, scalar Hölder gives $\langle\rho^{2/3}\rangle^{3/2}\le\sqrt{x_j}y_j$, and concavity applied to the spectral measure of $V$ gives $\langle\rho^{1/3}\rangle^3\le y_j^2$. Summation and Cauchy–Schwarz prove (461.10), without inverses. Schatten Hölder then bounds the two directed cold traces by $M_1=[q(q-v)(b-v)]^{1/3}$ and $M_2=[b(q-v)(b-v)]^{1/3}$.
+
+Retain the exact identity $k(q)+h(q)=\log(4097/4096)+12q\log2$. It yields
+
+$$
+\begin{gathered}
+F\ge C_0+pq-\gamma(256M_1+16M_2)+\alpha I_q(v),\\
+\gamma=\frac9{16388},\qquad C_0=\gamma-\alpha\log\frac{4097}{4096},\qquad
+p=4095\gamma-12\alpha\log2=\frac{54900}{372827}.
+\end{gathered}
+\tag{461.11}
+$$
+
+The field $p$ is an exact rational. If $v>qb$, replacing it by $qb$ lowers the right side: both $M_i$ decrease with $v$, and $I_q(v)\ge0=I_q(qb)$. For the remaining range put
+
+$$
+v=q(b-d),\quad 0\le d\le b,\qquad
+A_q(d)=[(1+d/q)(b^2+qd)]^{1/3},\quad\omega_q=(b/q)^{1/3},\quad U_q(d)=I_q(v)/q.
+$$
+
+Then $M_1=qA_q$, $M_2=q\omega_qA_q$, and
+
+$$
+U_q(0)=U_q'(0)=0,\qquad
+U_q''(d)=\frac1{q+d}+\frac2{b-d}+\frac{q}{b^2+qd}.
+\tag{461.12}
+$$
+
+Fix any closed cell $[l,u]\subset[1/10240,1/5]$ and set $B_0=1-l$. On its physical depth range,
+
+$$
+U_q''(d)\ge\frac1{u+d}+\frac2{B_0-d}+\frac{l}{B_0^2+ud}.
+$$
+
+Twice integration from zero proves $U_q(d)\ge\mathcal U_{l,u}(d)\ge0$, where
+
+$$
+\begin{aligned}
+\mathcal J_+(c,d)&=(c+d)\log(1+d/c)-d,\\
+\mathcal J_-(c,d)&=(c-d)\log(1-d/c)+d,\\
+\mathcal U_{l,u}(d)&=\mathcal J_+(u,d)+2\mathcal J_-(B_0,d)
++(l/u)\mathcal J_+(B_0^2/u,d),\\
+\mathcal U_{l,u}'(d)&=\log(1+d/u)-2\log(1-d/B_0)
++(l/u)\log(1+ud/B_0^2).
+\end{aligned}
+\tag{461.13}
+$$
+
+The lower function extends convexly and continuously to $[0,B_0]$. These inequalities require only $l>0$ and $u\le1/5$, so the §65 curvature argument applies also below its earlier certificate's starting point $1/1000$.
+
+For fixed physical $d$, both factors in $A_q(d)$ decrease with $q$ along $[l,q]$, so $A_q(d)\le A_l(d)$ and $\omega_q\le\omega_l$. The function $A_l$ is concave, being the geometric mean of two positive affine functions and $1$, and
+
+$$
+A_l'(d)=\frac{B_0^2/l+l+2d}{3A_l(d)^2}.
+$$
+
+For any rational $d_0\in(0,B_0)$, let $a(d)$ be the tangent to $A_l$ at $d_0$ and $\tau(d)$ the tangent to $\mathcal U_{l,u}$ there. Then $a\ge A_l>0$ and $\tau\le\mathcal U_{l,u}$. Choose rational enclosures $C_-\le C_0$, $0<\alpha_-\le\alpha$, and $\omega_+\ge\omega_l$. **First** reduce $\alpha\mathcal U_{l,u}$ to $\alpha_-\mathcal U_{l,u}$ using its nonnegativity; **then** take its possibly negative tangent. Equations (461.11)–(461.13) give
+
+$$
+F+K\ge C_-+q\{p-\gamma(256+16\omega_+)a(d)+\alpha_-\tau(d)\}+K.
+\tag{461.14}
+$$
+
+This is affine separately in $q,d$. Its strict positivity on the full closed rectangle follows by checking the four corners $q\in\{l,u\}$, $d\in\{0,B_0\}$. The explicit convex extension supplies the tangent inequality even outside the physical depth subinterval; no fictitious physical table is asserted there. With interval enclosures for derivatives, the sign of $d-d_0$ determines the correct endpoint. These are continuum lower bounds, not sampled physical states.
+

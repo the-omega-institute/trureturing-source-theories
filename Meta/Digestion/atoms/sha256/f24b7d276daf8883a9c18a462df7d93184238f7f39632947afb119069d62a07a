@@ -1,0 +1,26 @@
+**Theorem 461.1 (complete cold cut and nested signed warm sectors).** Every complex trace-one PSD two-mode CAR density, of every rank $1,2,3,4$, satisfies
+
+$$
+q\le\frac3{25000}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac{71}{156}E_w(\rho)+\frac{85}{156}g(\rho)\ge0.
+\tag{461.4}
+$$
+
+On the entire closed slice $1/10240\le q\le3/25000$ the cold remainder $F$ defined below obeys $F>10^{-9}$. In each row of the following table, the cold floor holds for **every** $q\le Q$, with no warm hypothesis. If also $w\le W_-$ or $w\ge W_+$, then
+
+$$
+\Delta(\rho)>\frac{85}{156}g(\rho)+\frac1{100000}.
+\tag{461.5}
+$$
+
+| $Q$ | Strict cold floor $F>-K$ | $W_-$ | $W_+$ | Leaves on the new $q$ interval |
+| --- | ---: | ---: | ---: | ---: |
+| $1/2000$ | $-3/10000$ | $99/1000$ | $31/250$ | 16 |
+| $1/1000$ | $-13/25000$ | $12/125$ | $127/1000$ | 12 |
+| $1/500$ | $-81/100000$ | $929/10000$ | $131/1000$ | 12 |
+| $1/200$ | $-33/25000$ | $11/125$ | $137/1000$ | 16 |
+| $1/100$ | $-181/100000$ | $21/250$ | $141/1000$ | 17 |
+| $1/50$ | $-117/50000$ | $81/1000$ | $1451/10000$ | 25 |
+| $1/25$ | $-139/50000$ | $157/2000$ | $149/1000$ | 43 |
+| $1$ | $-57/20000$ | $39/500$ | $149/1000$ | 204 |

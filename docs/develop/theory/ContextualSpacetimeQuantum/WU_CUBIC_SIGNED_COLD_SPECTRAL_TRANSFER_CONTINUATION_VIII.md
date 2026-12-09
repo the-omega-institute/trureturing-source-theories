@@ -3023,3 +3023,337 @@ acceptance is claimed. The surviving route needs a stronger bound than
 the false warm-pinch monotonicity.
 
 ## 追加锚（本行以下为增补区）
+
+## 461. A larger complete cold fiber and eight nested warm sectors at exact odds $(2,16)$
+
+Theory · 9 December 2026
+
+This append continues [warm-boundary §65][wb] and [signed-transfer VIII §460][viii] at Theory revision `a4e737ee70cc697a5e20bc185ddd421b4e92675c`. It retains the exact fixed-odds field in the measured cold estimate, rather than replacing it by a uniform cap bound. The resulting finite certificate enlarges the complete cold cut and gives eight nested warm-occupation sectors. Existing statements and their stronger margins on their own domains remain available.
+
+The original model, coefficient, conjecture and one-qubit input are due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), submitted 24 October 2026; see Conjecture 3.14 and Remark 3.15, especially [(3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The supplied public-source check of 9 December 2026 lists only v1. No later-version or external priority claim is used.
+
+### 461.1. Physical normalization and the new closed sectors
+
+Use ordinary trace, natural logarithms and the cold-first basis $00,01,10,11$, indexed $0,1,2,3$. Put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\\
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\qquad G=D^{1/6},\\
+J_c=e\otimes I=E_{02}+E_{13},\qquad
+J_w=Z\otimes e=E_{01}-E_{23},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\\
+\alpha=\alpha(16)=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\theta=\frac{71}{156},\qquad 1-\theta=\frac{\alpha(16)}{\alpha(2)}=\frac{85}{156}.
+\end{gathered}
+\tag{461.1}
+$$
+
+Thus $(2,16)$ denotes the **warm and cold cube-root Gibbs odds**, at exponent $3$; the physical fields are $3\log2$ and $12\log2$. The jumps satisfy the CAR, including the relative minus sign of the warm jump. For every complex Hermitian PSD matrix $S$, define
+
+$$
+\begin{aligned}
+E_t(S;J)=\gamma_t\{&\operatorname{Tr}S(t^3JJ^*+J^*J)\\
+&-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^*)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^*)\}.
+\end{aligned}
+\tag{461.2}
+$$
+
+Write $E_c=E_{16}(\,\cdot\,;J_c)$ and $E_w=E_2(\,\cdot\,;J_w)$. For a trace-one PSD density $\rho\in M_4(\mathbb C)$, set
+
+$$
+\begin{gathered}
+\Delta(\rho)=E_c(\rho)+E_w(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D,\\
+q=\rho_{00}+\rho_{11},\qquad w=\rho_{00}+\rho_{22},\qquad
+P=P_c\rho,\qquad g(\rho)=E_w(\rho;Z\otimes e)-E_w(P;Z\otimes e).
+\end{gathered}
+\tag{461.3}
+$$
+
+Here diagonal subscripts are matrix indices, $P_c$ deletes entries between different cold bits, and $q,w$ are actual empty occupations. Every power uses positive spectral calculus, and $0\log0=0$. Both energies defining $g$ retain the same physical signed jump.
+
+**Theorem 461.1 (complete cold cut and nested signed warm sectors).** Every complex trace-one PSD two-mode CAR density, of every rank $1,2,3,4$, satisfies
+
+$$
+q\le\frac3{25000}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac{71}{156}E_w(\rho)+\frac{85}{156}g(\rho)\ge0.
+\tag{461.4}
+$$
+
+On the entire closed slice $1/10240\le q\le3/25000$ the cold remainder $F$ defined below obeys $F>10^{-9}$. In each row of the following table, the cold floor holds for **every** $q\le Q$, with no warm hypothesis. If also $w\le W_-$ or $w\ge W_+$, then
+
+$$
+\Delta(\rho)>\frac{85}{156}g(\rho)+\frac1{100000}.
+\tag{461.5}
+$$
+
+| $Q$ | Strict cold floor $F>-K$ | $W_-$ | $W_+$ | Leaves on the new $q$ interval |
+| --- | ---: | ---: | ---: | ---: |
+| $1/2000$ | $-3/10000$ | $99/1000$ | $31/250$ | 16 |
+| $1/1000$ | $-13/25000$ | $12/125$ | $127/1000$ | 12 |
+| $1/500$ | $-81/100000$ | $929/10000$ | $131/1000$ | 12 |
+| $1/200$ | $-33/25000$ | $11/125$ | $137/1000$ | 16 |
+| $1/100$ | $-181/100000$ | $21/250$ | $141/1000$ | 17 |
+| $1/50$ | $-117/50000$ | $81/1000$ | $1451/10000$ | 25 |
+| $1/25$ | $-139/50000$ | $157/2000$ | $149/1000$ | 43 |
+| $1$ | $-57/20000$ | $39/500$ | $149/1000$ | 204 |
+
+All displayed cut endpoints are included. There is no marginal-eigenbasis, coherence, real-matrix, simple-spectrum or faithfulness hypothesis. In particular the last row has no cold-occupation restriction. The gain $g$ and full warm energy always belong to the same physical density; they are nonnegative as shown next.
+
+For completeness, the connection to Wu's original observable is exact. With $K_J(X)=\{J^*J,X\}/2-J^*XJ$, use the positive generator
+
+$$
+L=L_c+L_w,\qquad
+L_t=\frac2{1+t^3}K_{J_t}+\frac{2t^3}{1+t^3}K_{J_t^*}.
+$$
+
+For every nonzero complex Hermitian PSD observable $X$, put $Y=GXG$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. Equations (65.11)–(65.12) give
+
+$$
+\frac98\operatorname{Tr}[Y^2GL(X)G]
+-\alpha\{\operatorname{Tr}(Y^3\log Y^3)-T\log T-\operatorname{Tr}(Y^3\log D)\}
+=T\Delta(\rho).
+\tag{461.6}
+$$
+
+Conversely $X=G^{-1}\rho^{1/3}G^{-1}$ realizes every such density with $T=1$ and the same rank. The conclusions therefore apply to the original homogeneous quantity, with each margin multiplied by $T$; at $X=0$ that quantity is zero.
+
+### 461.2. Signed conditional split and the warm occupation bound
+
+Write $P=\operatorname{diag}(A,B)$ in cold blocks, $b=1-q$, $m_0=q$, $m_1=b$, and $\sigma_i=P_{ii}/m_i$ when $m_i>0$. Define
+
+$$
+\begin{aligned}
+H&=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P,\qquad
+k(q)=D_{\rm KL}((q,b)\Vert(1,4096)/4097),\\
+F&=E_c(\rho)-\alpha[k(q)+H],\\
+C(P)&=\sum_{m_i>0}m_i[E_2(\sigma_i;e)-\alpha D_{\rm rel}(\sigma_i\Vert d_2)].
+\end{aligned}
+\tag{461.7}
+$$
+
+Zero-mass blocks contribute zero. The entropy chain rule and the energy identity inside each diagonal block give $\Delta=F+C(P)+g$. Joint trace concavity of the mixed powers makes every $E_t$ convex. Cold parity $Z\otimes I$ preserves $J_w$, so averaging this parity gives $E_w(P)\le E_w(\rho)$ and $g\ge0$. Wu's one-qubit inequality, in the normalization inherited in §65.2, gives $C(P)\ge\theta E_w(P)$. Hence
+
+$$
+\boxed{\Delta\ge F+\theta E_w(\rho)+(1-\theta)g.}
+\tag{461.8}
+$$
+
+The support inclusion $\rho\preceq2P$ and continuous powers justify these formulas at singular ranks. Energy nonnegativity also follows from the eigenbasis identity $E_t(S;J)=\gamma_t\sum_{i,k}(tx_i-x_k)^2(tx_i+x_k)|J_{ik}|^2$, where $x_i$ are the eigenvalues of $S^{1/3}$.
+
+Warm occupation pinching lowers $E_w$ by convexity and parity invariance. Schatten Hölder bounds the resulting mixed traces by $w^{2/3}(1-w)^{1/3}$ and $w^{1/3}(1-w)^{2/3}$. The cold $Z$ is unitary and does not change those bounds. Therefore
+
+$$
+E_w(\rho)\ge e(w):=\frac14[2w^{1/3}-(1-w)^{1/3}]^2[2w^{1/3}+(1-w)^{1/3}].
+\tag{461.9}
+$$
+
+Expanding this expression gives an affine function minus positive multiples of weighted geometric means. Thus $e$ is convex; its minimum is $e(1/9)=0$, so it decreases below $1/9$ and increases above it. This concerns energy alone. It does not assume the warm-pinch monotonicity of $\Delta$ refuted in §460.
+
+### 461.3. The exact fixed-odds field and four-corner certificate
+
+Let $V=\sqrt\rho$ and $v=\|V_{01}\|_{\rm HS}^2$ in cold blocks. Measuring the cold occupation on the system and conjugate occupation on the vectorized purifying copy of $V$ gives the table $(q-v,v;v,b-v)$ with margins $(q,b)$. Write its mutual information as
+
+$$
+I_q(v)=(q-v)\log\frac{q-v}{q^2}
++2v\log\frac{v}{qb}+(b-v)\log\frac{b-v}{b^2}.
+$$
+
+Before the second measurement the conditional entropy is $H$, so data processing gives $H\le h(q)-I_q(v)$. As rederived in §65.3, the same $v$ gives
+
+$$
+\operatorname{Tr}[((\rho^{2/3})_{ii})^{3/2}]\le\sqrt{m_i(m_i-v)},\qquad
+\operatorname{Tr}[((\rho^{1/3})_{ii})^3]\le m_i-v.
+\tag{461.10}
+$$
+
+Indeed, in a block basis set $x_j=\langle u_j,\rho u_j\rangle$ and $y_j=\langle u_j,Vu_j\rangle$. The out-of-block variance gives $\sum_j y_j^2\le m_i-v$. In a compression eigenbasis, scalar Hölder gives $\langle\rho^{2/3}\rangle^{3/2}\le\sqrt{x_j}y_j$, and concavity applied to the spectral measure of $V$ gives $\langle\rho^{1/3}\rangle^3\le y_j^2$. Summation and Cauchy–Schwarz prove (461.10), without inverses. Schatten Hölder then bounds the two directed cold traces by $M_1=[q(q-v)(b-v)]^{1/3}$ and $M_2=[b(q-v)(b-v)]^{1/3}$.
+
+Retain the exact identity $k(q)+h(q)=\log(4097/4096)+12q\log2$. It yields
+
+$$
+\begin{gathered}
+F\ge C_0+pq-\gamma(256M_1+16M_2)+\alpha I_q(v),\\
+\gamma=\frac9{16388},\qquad C_0=\gamma-\alpha\log\frac{4097}{4096},\qquad
+p=4095\gamma-12\alpha\log2=\frac{54900}{372827}.
+\end{gathered}
+\tag{461.11}
+$$
+
+The field $p$ is an exact rational. If $v>qb$, replacing it by $qb$ lowers the right side: both $M_i$ decrease with $v$, and $I_q(v)\ge0=I_q(qb)$. For the remaining range put
+
+$$
+v=q(b-d),\quad 0\le d\le b,\qquad
+A_q(d)=[(1+d/q)(b^2+qd)]^{1/3},\quad\omega_q=(b/q)^{1/3},\quad U_q(d)=I_q(v)/q.
+$$
+
+Then $M_1=qA_q$, $M_2=q\omega_qA_q$, and
+
+$$
+U_q(0)=U_q'(0)=0,\qquad
+U_q''(d)=\frac1{q+d}+\frac2{b-d}+\frac{q}{b^2+qd}.
+\tag{461.12}
+$$
+
+Fix any closed cell $[l,u]\subset[1/10240,1/5]$ and set $B_0=1-l$. On its physical depth range,
+
+$$
+U_q''(d)\ge\frac1{u+d}+\frac2{B_0-d}+\frac{l}{B_0^2+ud}.
+$$
+
+Twice integration from zero proves $U_q(d)\ge\mathcal U_{l,u}(d)\ge0$, where
+
+$$
+\begin{aligned}
+\mathcal J_+(c,d)&=(c+d)\log(1+d/c)-d,\\
+\mathcal J_-(c,d)&=(c-d)\log(1-d/c)+d,\\
+\mathcal U_{l,u}(d)&=\mathcal J_+(u,d)+2\mathcal J_-(B_0,d)
++(l/u)\mathcal J_+(B_0^2/u,d),\\
+\mathcal U_{l,u}'(d)&=\log(1+d/u)-2\log(1-d/B_0)
++(l/u)\log(1+ud/B_0^2).
+\end{aligned}
+\tag{461.13}
+$$
+
+The lower function extends convexly and continuously to $[0,B_0]$. These inequalities require only $l>0$ and $u\le1/5$, so the §65 curvature argument applies also below its earlier certificate's starting point $1/1000$.
+
+For fixed physical $d$, both factors in $A_q(d)$ decrease with $q$ along $[l,q]$, so $A_q(d)\le A_l(d)$ and $\omega_q\le\omega_l$. The function $A_l$ is concave, being the geometric mean of two positive affine functions and $1$, and
+
+$$
+A_l'(d)=\frac{B_0^2/l+l+2d}{3A_l(d)^2}.
+$$
+
+For any rational $d_0\in(0,B_0)$, let $a(d)$ be the tangent to $A_l$ at $d_0$ and $\tau(d)$ the tangent to $\mathcal U_{l,u}$ there. Then $a\ge A_l>0$ and $\tau\le\mathcal U_{l,u}$. Choose rational enclosures $C_-\le C_0$, $0<\alpha_-\le\alpha$, and $\omega_+\ge\omega_l$. **First** reduce $\alpha\mathcal U_{l,u}$ to $\alpha_-\mathcal U_{l,u}$ using its nonnegativity; **then** take its possibly negative tangent. Equations (461.11)–(461.13) give
+
+$$
+F+K\ge C_-+q\{p-\gamma(256+16\omega_+)a(d)+\alpha_-\tau(d)\}+K.
+\tag{461.14}
+$$
+
+This is affine separately in $q,d$. Its strict positivity on the full closed rectangle follows by checking the four corners $q\in\{l,u\}$, $d\in\{0,B_0\}$. The explicit convex extension supplies the tangent inequality even outside the physical depth subinterval; no fictitious physical table is asserted there. With interval enclosures for derivatives, the sign of $d-d_0$ determines the correct endpoint. These are continuum lower bounds, not sampled physical states.
+
+### 461.4. Exact cover, replay and completion of the proof
+
+The [generator](../../wu-cubic-occupation-461/occupation_certificate.py) certifies the closed slice $[1/10240,3/25000]$ with $K=-10^{-9}$. Separately it starts eight consecutive closed intervals with endpoints
+
+$$
+\frac1{10240},\ \frac1{2000},\ \frac1{1000},\ \frac1{500},\ \frac1{200},\
+\frac1{100},\ \frac1{50},\ \frac1{25},\ \frac15,
+$$
+
+using the corresponding table allowances $K$. A cell is accepted only when all four rational corner lower bounds are strictly positive; otherwise it is bisected at its exact rational midpoint and both children are retained. The [leaf artifact](../../wu-cubic-occupation-461/certificate-leaves.json) records rational $l,u,d_0$ and a positive admitted floor for every leaf.
+
+The new cold slice has **36 leaves**, 71 tested nodes, maximum depth 14, and exact length $143/6400000$. The eight table covers have **345 leaves** with the counts displayed above; their exact lengths sum to $1/5-1/10240$. In total there are **381 closed leaves**. The [receipt](../../wu-cubic-occupation-461/certificate-output.json) records all group minima, node counts and stream digests. Sorted adjacency, endpoint equality and positive lengths establish coverage with no gaps or interior overlaps; summing lengths is an additional check.
+
+Logarithms are reduced by powers of two to $x\in[1,2]$. With $z=(x-1)/(x+1)$, the generator uses
+
+$$
+2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}\le\log x\le
+2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}+\frac{2z^{57}}{57(1-z^2)}.
+\tag{461.15}
+$$
+
+Endpoints are rounded outward on a $10^{-24}$ grid. Cube roots on a $10^{-18}$ grid are checked by integer cubing. All admissions use exact rational comparisons. Floating point proposes only $d_0$; an unsuitable proposal can prevent admission but cannot establish a false sign.
+
+The separate [verifier](../../wu-cubic-occupation-461/verify_certificate.py) imports neither the generator nor its arithmetic helpers. It uses rational interval algebra, binary-search integer cube roots on a $10^{-22}$ grid and 35 logarithm terms, with tail $2z^{71}/[71(1-z^2)]$ and $10^{-30}$ outward rounding. It independently checks every four-corner sign and exact interval adjacency, and all sixteen warm endpoints; it uses no floating point or tangent search. Its [confirmed receipt](../../wu-cubic-occupation-461/independent-verification.json) reports `PASS` and 381 checked closed leaves. A fresh publication replay regenerated the leaves and both receipts byte for byte.
+
+To finish the cold conclusion, the new slice gives $F>10^{-9}$; the inherited complete cut $q\le1/10240$ gives $F>0$ by §65.2 and occupation-transfer §§40, 42, 44. Thus (461.8) proves (461.4). Those inherited analytic cuts are inputs, not newly replayed finite certificates.
+
+The allowances increase down the table. Consequently each row's cover combined with all preceding covers gives $F>-K$ from $1/10240$ to its endpoint. The inherited lower cold cut fills $[0,1/10240]$; for the last row the inherited $q\ge1/5$ cold cut fills the upper tail. This proves every stated universal cold floor, including $F>-57/20000$ for all $q$.
+
+For a warm endpoint $W$, enclose $x=W^{1/3}$ and $y=(1-W)^{1/3}$ rationally. Below $1/9$ use the positive lower gap $y_--2x_+$; above it use $2x_--y_+$. With the lower factor $2x_-+y_-$, the checker proves in all sixteen cases
+
+$$
+\theta e(W)-K>\frac1{100000}.
+\tag{461.16}
+$$
+
+Monotonicity of $e$ extends these strict bounds to the corresponding closed warm intervals. Combining them with (461.8) and the strict cold floors proves (461.5), completing Theorem 461.1. A further state-dependent consequence is
+
+$$
+q\le Q,\quad \theta E_w(\rho)+(1-\theta)g(\rho)\ge K
+\quad\Longrightarrow\quad\Delta(\rho)>0.
+\tag{461.17}
+$$
+
+A nonpositive state with $q\le Q$ must therefore satisfy the strict opposite signed budget; that necessary condition does not construct a failing state.
+
+### 461.5. Comparison and the actual remaining outer box
+
+The old and new complete lower cold regions are respectively $[0,1/10240]$ and $[0,3/25000]$, with no warm restriction. The new proof covers the **closed** comparison slice
+
+$$
+\left[\frac1{10240},\frac3{25000}\right],\qquad
+\frac{3/25000}{1/10240}=\frac{768}{625}=1.2288,\qquad
+\frac3{25000}-\frac1{10240}=\frac{143}{6400000}.
+\tag{461.18}
+$$
+
+The strictly added points are $(1/10240,3/25000]$. The uniform warm cuts at exactly $(2,16)$ extend the old $w\le1/13$ or $w\ge3/20$ to $w\le39/500$ or $w\ge149/1000$, with the present smaller margin $1/100000$. The old $1/10000$ margin is retained on its original sectors. The earlier seven rows improve the occupation cuts further at their stated $q$ thresholds.
+
+Combining these results with the **already stronger** complete upper-fiber exclusion in [continuation III, Theorem 78.3][iii], and its inherited adjoining fibers, puts every still possible **negative physical** state in the conservative outer box
+
+$$
+\boxed{\frac3{25000}<q<\frac{2724999}{50000000},\qquad
+\frac{39}{500}<w<\frac{149}{1000}.}
+\tag{461.19}
+$$
+
+The first seven table exclusions must also be removed from this box. The historical $271/4000$ upper endpoint in (65.45) is not the current frontier. Every applicable inherited spectral, purity, marginal, matched, local and occupation-sector restriction remains in force. In particular §§124–141 of continuation III retain their rank-at-most-three exclusions and faithful four-root exterior localization; §163's interior strips require their stated root and true-marginal hypotheses. The later common-frame constraints and §§402–406, 456–459 retain their actual domains.
+
+Explicitly, the inherited rank-four exterior localization requires the descending cube roots of the joint eigenvalues, divided by their second root, to have the form $(r,1,c,d)$ with
+
+$$
+\frac{49}{25}<r<\frac{51}{25},\qquad
+\frac7{100}<c<\frac15,\qquad \frac4{25}<\frac dc<\frac{41}{50}.
+$$
+
+These are restrictions on the same physical state's joint spectrum, not independently chosen optimization data.
+
+For clarity, the inherited necessary cuts recorded in (460.3) remain
+
+$$
+\max\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}<s<\frac{23}{1000},\qquad
+s\le q,\qquad E_w\le\frac{\alpha h(s)}\theta<\frac13,\qquad
+1-\lambda_{\max}(\rho)>10^{-6}.
+\tag{461.20}
+$$
+
+Here $s$ is the least eigenvalue of the inherited **physical cold marginal**, whose coherence in this signed gauge is $\rho_{02}-\rho_{13}$; it is not substituted for the named occupation $q$. Box (461.19) is only an outer bound, not a declaration that all its points remain unproved or that arbitrary spectral and marginal summaries are jointly realizable.
+
+The physical Gibbs density remains inside the box: $q(D)=1/4097$, $w(D)=1/9$ and $\Delta(D)=0$. The faithful genuinely complex witness (460.5), with $q\simeq0.01028$, $w\simeq0.11119$ and positive original $\Delta$, also lies outside the new sufficient sectors. Its negative measured-cold/full-warm/signed-gain lower bound and the failure of warm-pinch deficit monotonicity are compatible with this improvement. Neither is a negative physical Wu deficit.
+
+The outstanding target is the sign in the remaining central fixed-$(2,16)$ complex full-rank region, with Gibbs equality. This append does not settle the original all-mode, all-sign, all-exponent or semigroup-time conjecture. Wu's proved crossing range and tracial case retain their original attribution.
+
+### 461.6. Sources, portable replay and verification scope
+
+This is a serial publication transcription of the supplied Codex research proof dated 9 December 2026, `proof.txt`, SHA-256 `9d3a7dac82c1fd90abef1036600470d951f2c004261fa696ef4c82c92b485e0a`. The fixed-odds reduction, improved complete cold cut and eight-sector certificate are `repo-derived`; the underlying problem, coefficient and one-qubit input are `literature-attested` to Wu v1. The entropy, compression and signed conditional reductions are inherited from §65 and restated above. The generator adapts the elementary arithmetic primitives of §65.10, whose source hash is `4cb402553e07631631aa4373486ec4206c93391e8dc8001f1c33b2b110f248c8`. No new external-literature novelty claim is made.
+
+The editor used the repository's `theory-volume-template` writing instructions and the already supplied independent arithmetic verifier. It commissioned no new reviewer or oracle seat; independent implementation means the two arithmetic programs, not a claimed blind review consensus. Both programs were actually run for this delivery. Their unchanged source hashes are
+
+| Program | SHA-256 |
+| --- | --- |
+| `occupation_certificate.py` | `910f992493f44f3f303c7929372b24b9fb16f93e0d11af4633063581b082656a` |
+| `verify_certificate.py` | `0cda4649e1218fb4520a9602362859a38c7af2c25ec9adcc1b1378b4771a74f0` |
+
+The leaf artifact SHA-256 is `d5794e7dc2a8011e48c758dbac83e4571c2def231ebda28d8b43216cc745ba47`. The two scripts, rational leaves, and receipts are in the [replay directory](../../wu-cubic-occupation-461). From that directory, with Python 3.9 or later, run
+
+```sh
+python3 -B occupation_certificate.py > certificate-output.replay.json
+python3 -B verify_certificate.py > independent-verification.replay.json
+cmp certificate-output.json certificate-output.replay.json
+cmp independent-verification.json independent-verification.replay.json
+```
+
+The generator regenerates `certificate-leaves.json`; the verifier reads that file and the saved `certificate-output.json` beside its own source. Paths are resolved relative to the script, with no repository checkout, local absolute path, network, third-party package or build dependency. The saved manifest pins the manuscript, instructions and five certificate files. The analytic argument plus exact four-corner checks proves continuum sectors; neither finite sampling nor the receipts alone replace the analytic reductions. Historical certificates used for the outer exclusions were not rerun, and no Lean/kernel verification, frozen membership, official acceptance, repository ingestion or repository mutation is asserted.
+
+[wb]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_WARM_OCCUPATION_BOUNDARIES.md
+[iii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+[viii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md
+
+## 追加锚（本行以下为增补区）

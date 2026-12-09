@@ -1,0 +1,47 @@
+### 461.5. Comparison and the actual remaining outer box
+
+The old and new complete lower cold regions are respectively $[0,1/10240]$ and $[0,3/25000]$, with no warm restriction. The new proof covers the **closed** comparison slice
+
+$$
+\left[\frac1{10240},\frac3{25000}\right],\qquad
+\frac{3/25000}{1/10240}=\frac{768}{625}=1.2288,\qquad
+\frac3{25000}-\frac1{10240}=\frac{143}{6400000}.
+\tag{461.18}
+$$
+
+The strictly added points are $(1/10240,3/25000]$. The uniform warm cuts at exactly $(2,16)$ extend the old $w\le1/13$ or $w\ge3/20$ to $w\le39/500$ or $w\ge149/1000$, with the present smaller margin $1/100000$. The old $1/10000$ margin is retained on its original sectors. The earlier seven rows improve the occupation cuts further at their stated $q$ thresholds.
+
+Combining these results with the **already stronger** complete upper-fiber exclusion in [continuation III, Theorem 78.3][iii], and its inherited adjoining fibers, puts every still possible **negative physical** state in the conservative outer box
+
+$$
+\boxed{\frac3{25000}<q<\frac{2724999}{50000000},\qquad
+\frac{39}{500}<w<\frac{149}{1000}.}
+\tag{461.19}
+$$
+
+The first seven table exclusions must also be removed from this box. The historical $271/4000$ upper endpoint in (65.45) is not the current frontier. Every applicable inherited spectral, purity, marginal, matched, local and occupation-sector restriction remains in force. In particular §§124–141 of continuation III retain their rank-at-most-three exclusions and faithful four-root exterior localization; §163's interior strips require their stated root and true-marginal hypotheses. The later common-frame constraints and §§402–406, 456–459 retain their actual domains.
+
+Explicitly, the inherited rank-four exterior localization requires the descending cube roots of the joint eigenvalues, divided by their second root, to have the form $(r,1,c,d)$ with
+
+$$
+\frac{49}{25}<r<\frac{51}{25},\qquad
+\frac7{100}<c<\frac15,\qquad \frac4{25}<\frac dc<\frac{41}{50}.
+$$
+
+These are restrictions on the same physical state's joint spectrum, not independently chosen optimization data.
+
+For clarity, the inherited necessary cuts recorded in (460.3) remain
+
+$$
+\max\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}<s<\frac{23}{1000},\qquad
+s\le q,\qquad E_w\le\frac{\alpha h(s)}\theta<\frac13,\qquad
+1-\lambda_{\max}(\rho)>10^{-6}.
+\tag{461.20}
+$$
+
+Here $s$ is the least eigenvalue of the inherited **physical cold marginal**, whose coherence in this signed gauge is $\rho_{02}-\rho_{13}$; it is not substituted for the named occupation $q$. Box (461.19) is only an outer bound, not a declaration that all its points remain unproved or that arbitrary spectral and marginal summaries are jointly realizable.
+
+The physical Gibbs density remains inside the box: $q(D)=1/4097$, $w(D)=1/9$ and $\Delta(D)=0$. The faithful genuinely complex witness (460.5), with $q\simeq0.01028$, $w\simeq0.11119$ and positive original $\Delta$, also lies outside the new sufficient sectors. Its negative measured-cold/full-warm/signed-gain lower bound and the failure of warm-pinch deficit monotonicity are compatible with this improvement. Neither is a negative physical Wu deficit.
+
+The outstanding target is the sign in the remaining central fixed-$(2,16)$ complex full-rank region, with Gibbs equality. This append does not settle the original all-mode, all-sign, all-exponent or semigroup-time conjecture. Wu's proved crossing range and tracial case retain their original attribution.
+
