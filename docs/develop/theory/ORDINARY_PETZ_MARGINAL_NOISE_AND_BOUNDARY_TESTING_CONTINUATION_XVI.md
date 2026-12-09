@@ -4780,3 +4780,110 @@ Refine by the sign of each $A_i-Y_i$. For semidefinite residuals the tests $I$ a
 For strict transfer choose $(1-\varepsilon)\sqrt{6+\eta}-\varepsilon>\sqrt{6+\eta/2}$. The compressed contrast is then greater than $\sqrt{(6+\eta/2)\Delta}$. Zero compressed loss would give zero compressed contrast by supported Petz equality. Hence the actual recomputed score on the finite output exceeds $6+\eta/2$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1025. Schur complement variance and the entropy removed by flag grouping
+
+Use a retained qubit with basis $h,\ell$, a finite environment $E=\bigoplus_g E_g$, and a fixed positive definite reference profile $W=\bigoplus_g W_g$ in that environmental decomposition. The blocks on each $H\otimes E_g$ are
+$$
+W_g=\begin{pmatrix}A_g&Z_g\\Z_g^*&D_g\end{pmatrix}>0,\qquad
+\operatorname{Tr}_E W=I_2.
+$$
+Here $Z_g$ can be complex and nonnormal. Use $\Sigma_s=(\sqrt{Q_s}\otimes I)W(\sqrt{Q_s}\otimes I)$ with $Q_s=\operatorname{diag}(1,s)/(1+s)$ for $s>0$. The source $\rho=\bigoplus_g\rho_g$ is any density in the same decomposition, with actual marginal $P=\operatorname{Tr}_E\rho$. It can be singular, correlated within a block, and dependent on $s$. The environmental CPTP map $M$ records $g$ and traces out $E_g$. Singletons are allowed, so the channel can keep unmerged classical flags. Write $F_g=\operatorname{Tr}_{E_g}\rho_g$, $m_g=\operatorname{Tr}F_g$, $u_g=(F_g)_{\ell\ell}$. Use natural logarithms and unhalved trace norm. For positive unnormalized arguments use $D(X\Vert Y)=\operatorname{Tr}X(\log X-\log Y)$ with the zero-source contribution zero.
+
+Set
+$$
+\begin{aligned}
+a_g&=\operatorname{Tr}A_g,& b_g&=\operatorname{Tr}Z_g,& d_g&=\operatorname{Tr}D_g,\\
+S_g&=D_g-Z_g^*A_g^{-1}Z_g,& C_g&=\operatorname{Tr}S_g,&
+c_g&=d_g-|b_g|^2/a_g.
+\end{aligned}
+$$
+All $a_g,C_g,c_g$ are positive. In particular
+$$
+c_g-C_g=\left\|A_g^{-1/2} Z_g-\frac{b_g}{a_g}A_g^{1/2}\right\|_2^2.
+\tag{1025.1}
+$$
+Define nonnegative cell budgets
+$$
+\begin{aligned}
+x_g&=D(\rho_g\Vert\operatorname{diag}(A_g,S_g))
+        -D(F_g\Vert\operatorname{diag}(a_g,C_g)),\\
+y_g&=u_g\log(c_g/C_g).
+\end{aligned}
+\tag{1025.2}
+$$
+
+**Theorem 1025.1 (True entropy and ordinary Petz decoding at reference collapse).** Let $\Delta_s=D(\rho\Vert\Sigma_s)-D(P\Vert Q_s)$ and $\Delta_{M,s}=D(M\rho\Vert M\Sigma_s)-D(P\Vert Q_s)$. Then
+$$
+\Delta_s-\Delta_{M,s}=\sum_g(x_g+y_g)+O_W(\sqrt{s}|\log s|).
+\tag{1025.3}
+$$
+The completed ordinary Petz decoder of $M$ at $\Sigma_s$ converges, in its action on each flagged matrix, to a CPTP decoder $\mathcal L$. Let $\mathcal V_g$ be the ordinary decoder of partial trace for the diagonal reference $\operatorname{diag}(A_g,S_g)$. On source block $F_g$,
+$$
+\begin{aligned}
+F\big(\mathcal V_g(F_g)/m_g,\mathcal L_g(F_g)/m_g\big)
+ &\ge 1-\frac{u_g}{m_g}\left(1-\sqrt{C_g/c_g}\right)
+ \ge e^{-y_g/(2m_g)},\\
+\big\|\mathcal V_g(F_g)-\mathcal L_g(F_g)\big\|_1
+ &\le 2\sqrt{m_g y_g}.
+\end{aligned}
+\tag{1025.4}
+$$
+Zero-source cells are omitted from normalized formulas. The matrix limit and the additive error in (1025.3) are uniform over all choices of source for this fixed $W$. The coefficient four for squared norm in (1025.4) is sharp.
+
+*Proof.* Work on one cell and drop its subscript. Let $H_s=\left(\begin{smallmatrix}A&\sqrt s Z\\\sqrt s Z^*&sD\end{smallmatrix}\right)$. The graph of the low spectral subspace is the graph from the low coordinate to the high of a matrix $X=-\sqrt{s}A^{-1}Z+O_W(s)$. Indeed for $t=\sqrt s$ the equation $AX+tZ=X(tZ^*X+t^2D)$ has an analytic solution with $X(0)=0$ by the implicit function theorem, since the derivative in $X$ is left multiplication by $A$. The graph is invariant under the Hermitian matrix. Its spectrum is of order $s$, while the complementary spectrum converges to the positive spectrum of $A$. The first derivative of $X$ is $-A^{-1}Z$. In the normalized graph frame $\binom{X}{I}(I+X^*X)^{-1/2}$ the restriction of $H_s$ is $sS+O_W(s^{3/2})$. This follows by conjugating $tZ^*X+t^2D$ by $(I+X^*X)^{1/2}$. In the complementary normalized graph frame it is $A+O_W(s)$. The combined unitary is $I+O_W(\sqrt s)$. The logarithm is norm Lipschitz on a fixed positive spectral interval by its resolvent formula. Subtracting the divergent low-coordinate scalar and the common normalization therefore gives
+$$
+\log\big(H_s/(1+s)\big)
+ =\operatorname{diag}(\log A,\log S)
+  +(\log s)\Pi_\ell-\log(1+s)I+O_W(\sqrt s|\log s|).
+\tag{1025.5}
+$$
+The same argument on $\operatorname{Tr}_E H_s$ gives low coefficient $c$. Taking trace pairings with $\rho_g,F_g$ cancels the terms in $\log s$ and $\log(1+s)$ exactly. The difference of the two resulting diagonal log pairings contributes $u\log(c/C)$ as in (1025.2). Equation (1025.1) follows by expanding the Hilbert–Schmidt square. Data processing for the diagonal reference gives $x\ge0$, by dividing the reference by its positive trace on both sides. The error in (1025.5), summed against source traces, proves (1025.3).
+
+Write the root of $H_s$ as $\left(\begin{smallmatrix}X_s&\sqrt s M_s\\\sqrt s M_s^*&\sqrt s N_s\end{smallmatrix}\right)$. Squaring gives $X_s^2+sM_sM_s^*=A$, $X_sM_s+\sqrt s M_sN_s=Z$, and $M_s^*M_s+N_s^2=D$. Boundedness from the last equation and uniqueness of positive roots first give $X_s\to\sqrt A$, then $M_s\to A^{-1/2}Z$ and $N_s\to\sqrt S$. Thus $\sqrt{\Sigma_{s,g}}(Q_s^{-1/2}\otimes I)$ tends to
+$$
+T=\begin{pmatrix}\sqrt A&A^{-1/2}Z\\0&\sqrt S\end{pmatrix}.
+$$
+The corresponding retained matrix tends to $T_0=\left(\begin{smallmatrix}\sqrt a&b/\sqrt a\\0&\sqrt c\end{smallmatrix}\right)$. In an orthonormal basis of $E_g$ write $J_k=I_2\otimes|k\rangle$. The finite $s$ ordinary decoder's Kraus matrices are $\sqrt{\Sigma_{s,g}}J_k(\operatorname{Tr}_{E_g}\Sigma_{s,g})^{-1/2}$. By inserting the two factors in $Q_s$ they tend to $L_k=T J_k T_0^{-1}$. In particular $\sum_k L_k^*L_k=I_2$ since $\sum_k J_k^*T^*TJ_k=\operatorname{Tr}_E W_g=T_0^*T_0$.
+
+The ordinary diagonal decoder has Kraus matrices
+$$
+V_k=
+\begin{pmatrix}
+A^{1/2}|k\rangle/\sqrt a&0\\
+0&S^{1/2}|k\rangle/\sqrt C
+\end{pmatrix}.
+$$
+The triangular decoder has the same first column, upper part of its second column $(A^{-1/2}Z-(b/a)A^{1/2})|k\rangle/\sqrt c$, and lower part $S^{1/2}|k\rangle/\sqrt c$. Summing products gives $\sum_k V_k^*L_k=\operatorname{diag}(1,\sqrt{C/c})$. The off-diagonal term vanishes by $\operatorname{Tr}Z-(b/a)\operatorname{Tr}A=0$. Applying these two Stinespring isometries to a common purification of $F_g/m_g$ supplies the first lower bound in (1025.4). Weighted arithmetic–geometric mean gives the second lower bound. Fuchs–van de Graaf and $1-e^{-v}\le v$ give the norm estimate.
+
+For sharpness take one cell with two one-dimensional flags of profile $W_\pm=\frac12\left(\begin{smallmatrix}1&\pm z\\\pm z&1\end{smallmatrix}\right)$, $0<z<1$, and $\rho_\pm=\frac12|\ell\rangle\langle\ell|$. Here $m=u=1$, $x=0$, $c=1$, $C=1-z^2$, and the diagonal decoder recovers the source exactly. The triangular decoder replaces the low basis vector on each flag by the unit vector $(\pm z,\sqrt{1-z^2})$. The full trace distance is $2z$ and $4z^2/[-\log(1-z^2)]\to4$. $\square$
+
+**Corollary 1025.2 (Certified loss of recomputed contrast and tensor comparison).** In each nonsingleton erased cell with diagonal $F_g$,
+$$
+D(\rho_g\Vert\mathcal V_g(F_g))=x_g,\qquad
+\|\rho_g-\mathcal L_g(F_g)\|_1
+ \le\sqrt{2m_gx_g}+2\sqrt{m_g y_g}
+ \le\sqrt{6m_g(x_g+y_g)}.
+\tag{1025.6}
+$$
+Let $e_s$ and $e_{M,s}$ denote the actual ordinary residual norms before and after grouping. When all changed cells satisfy this diagonality condition, put $t=\sum_{\rm changed} m_g$ and $d=\sum_g(x_g+y_g)$. Then
+$$
+ e_s-e_{M,s}\le\sqrt{6td}+o_W(1).
+\tag{1025.7}
+$$
+This uses diagonality only on cells being erased. For a fixed source in the limiting model, a positive-loss experiment scoring above $6+\eta$ retains score above $6+\eta/2$ after these erasures if $6t\le\eta/2$.
+
+For a diagonal cell with $m_g>0$, let $r=x_g/m_g$ and $v=y_g/m_g$. The normalized source and its triangular decode have fidelity at least
+$$
+f(r,v)=\max\big\{0,e^{-(r+v)/2}-\sqrt{(1-e^{-r})(1-e^{-v})}\big\}.
+\tag{1025.8}
+$$
+Consequently the optimal equal-prior advantage for distinguishing their $N$-copy products is at most $\sqrt{1-f(r,v)^{2N}}/2$. This is the experiment given by the actual limiting ordinary decoder on the physical compressed source.
+
+*Proof.* On the retained diagonal source support, $\mathcal V_g(F_g)=\operatorname{diag}((F_g)_{hh} A_g/a_g,(F_g)_{\ell\ell}S_g/C_g)$. Taking the log trace proves the identity in (1025.6), also at a zero population since positivity forces support on the other coordinate. Apply normalized Pinsker with the common mass $m_g$, then (1025.4) and Cauchy–Schwarz. The actual ordinary decoder sends the recomputed return to the old return exactly. This follows directly by inserting its Kraus matrices into the root formula and using that the environment channel fixes $P,Q_s$. Contractivity and the triangle inequality then give $e_s-e_{M,s}\le\|\rho-\mathcal D_s(M\rho)\|_1$. Summing (1025.6) and using fixed-profile norm convergence gives (1025.7). In the limiting model $\Delta_M=\Delta-d$. If $e_M^2\le(6+\eta/2)(\Delta-d)$, Cauchy–Schwarz applied to $e\le e_M+\sqrt{6td}$ implies $e^2\le(6+\eta/2+6t)\Delta$. The strict input score excludes this inequality and also rules out $\Delta_M=0$ with $e_M=0$. The limiting zero-loss implication for the compressed experiment follows by erasing all compressed flags as one cell, as shown next.
+
+To see the general zero-loss implication, apply the same limit to the one-cell profile of the compressed reference. In that cell $\Delta_M^0=x+y$ with $x,y$ as in (1025.2). If both vanish, the diagonal Petz decoder of the faithful diagonal reference recovers the source by equality in relative-entropy data processing. Bound (1025.4) makes the triangular and diagonal decoders agree on $P$. The triangular return is the actual limiting ordinary return, so $e_M=0$. This argument allows non-diagonal $P$. For (1025.8) use the entropy lower bound on fidelity for the first comparison and (1025.4) for the second. The Bures angle triangle inequality gives (1025.8). Fidelity multiplies over copies, and the Holevo–Helstrom formula and Fuchs–van de Graaf give the advantage. $\square$
+
+The fixed-profile convergence allows arbitrary coherent states and reference operators within each environmental cell. Its errors depend on the profile, so a joint limit where the profile changes and the true loss tends to zero requires a separate loss-relative estimate. The bridge payment here uses the low source population and the Schur variance with weight on $Z_g/A_g$. For a group of scalar flags with individual upper weights $\alpha_i$ and bridges $b_i$, it is the variance of $b_i/\alpha_i$ weighted by $\alpha_i$. [Earlier reference-collapse obstruction, §935](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#935-nonproduct-cq-references-quantum-output-obstruction-to-ordinary-petz-recomputation) · [Signed erasure comparison, §525](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#525-score-only-erasure-with-correlated-tails-and-unequal-weights)
+
+## 追加锚（本行以下为增补区）

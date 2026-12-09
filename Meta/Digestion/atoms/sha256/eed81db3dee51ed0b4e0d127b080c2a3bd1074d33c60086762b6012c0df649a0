@@ -1,0 +1,28 @@
+**Corollary 1025.2 (Certified loss of recomputed contrast and tensor comparison).** In each nonsingleton erased cell with diagonal $F_g$,
+$$
+D(\rho_g\Vert\mathcal V_g(F_g))=x_g,\qquad
+\|\rho_g-\mathcal L_g(F_g)\|_1
+ \le\sqrt{2m_gx_g}+2\sqrt{m_g y_g}
+ \le\sqrt{6m_g(x_g+y_g)}.
+\tag{1025.6}
+$$
+Let $e_s$ and $e_{M,s}$ denote the actual ordinary residual norms before and after grouping. When all changed cells satisfy this diagonality condition, put $t=\sum_{\rm changed} m_g$ and $d=\sum_g(x_g+y_g)$. Then
+$$
+ e_s-e_{M,s}\le\sqrt{6td}+o_W(1).
+\tag{1025.7}
+$$
+This uses diagonality only on cells being erased. For a fixed source in the limiting model, a positive-loss experiment scoring above $6+\eta$ retains score above $6+\eta/2$ after these erasures if $6t\le\eta/2$.
+
+For a diagonal cell with $m_g>0$, let $r=x_g/m_g$ and $v=y_g/m_g$. The normalized source and its triangular decode have fidelity at least
+$$
+f(r,v)=\max\big\{0,e^{-(r+v)/2}-\sqrt{(1-e^{-r})(1-e^{-v})}\big\}.
+\tag{1025.8}
+$$
+Consequently the optimal equal-prior advantage for distinguishing their $N$-copy products is at most $\sqrt{1-f(r,v)^{2N}}/2$. This is the experiment given by the actual limiting ordinary decoder on the physical compressed source.
+
+*Proof.* On the retained diagonal source support, $\mathcal V_g(F_g)=\operatorname{diag}((F_g)_{hh} A_g/a_g,(F_g)_{\ell\ell}S_g/C_g)$. Taking the log trace proves the identity in (1025.6), also at a zero population since positivity forces support on the other coordinate. Apply normalized Pinsker with the common mass $m_g$, then (1025.4) and Cauchy–Schwarz. The actual ordinary decoder sends the recomputed return to the old return exactly. This follows directly by inserting its Kraus matrices into the root formula and using that the environment channel fixes $P,Q_s$. Contractivity and the triangle inequality then give $e_s-e_{M,s}\le\|\rho-\mathcal D_s(M\rho)\|_1$. Summing (1025.6) and using fixed-profile norm convergence gives (1025.7). In the limiting model $\Delta_M=\Delta-d$. If $e_M^2\le(6+\eta/2)(\Delta-d)$, Cauchy–Schwarz applied to $e\le e_M+\sqrt{6td}$ implies $e^2\le(6+\eta/2+6t)\Delta$. The strict input score excludes this inequality and also rules out $\Delta_M=0$ with $e_M=0$. The limiting zero-loss implication for the compressed experiment follows by erasing all compressed flags as one cell, as shown next.
+
+To see the general zero-loss implication, apply the same limit to the one-cell profile of the compressed reference. In that cell $\Delta_M^0=x+y$ with $x,y$ as in (1025.2). If both vanish, the diagonal Petz decoder of the faithful diagonal reference recovers the source by equality in relative-entropy data processing. Bound (1025.4) makes the triangular and diagonal decoders agree on $P$. The triangular return is the actual limiting ordinary return, so $e_M=0$. This argument allows non-diagonal $P$. For (1025.8) use the entropy lower bound on fidelity for the first comparison and (1025.4) for the second. The Bures angle triangle inequality gives (1025.8). Fidelity multiplies over copies, and the Holevo–Helstrom formula and Fuchs–van de Graaf give the advantage. $\square$
+
+The fixed-profile convergence allows arbitrary coherent states and reference operators within each environmental cell. Its errors depend on the profile, so a joint limit where the profile changes and the true loss tends to zero requires a separate loss-relative estimate. The bridge payment here uses the low source population and the Schur variance with weight on $Z_g/A_g$. For a group of scalar flags with individual upper weights $\alpha_i$ and bridges $b_i$, it is the variance of $b_i/\alpha_i$ weighted by $\alpha_i$. [Earlier reference-collapse obstruction, §935](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md#935-nonproduct-cq-references-quantum-output-obstruction-to-ordinary-petz-recomputation) · [Signed erasure comparison, §525](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md#525-score-only-erasure-with-correlated-tails-and-unequal-weights)
+
