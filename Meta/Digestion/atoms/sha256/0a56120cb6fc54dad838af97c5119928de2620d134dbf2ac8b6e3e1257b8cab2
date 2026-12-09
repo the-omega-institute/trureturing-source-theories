@@ -1,0 +1,26 @@
+### 181.6. The exact obstruction to the inherited endpoint certificate
+
+At $W=L$ and $h=0$ all lifted edges are critical. There are nine simple directed cycles up to cyclic choice of starting vertex, represented by a first letter $e$ on $+\to-$ and a second $f$ on $-\to+$. None can be repeated with zero loss. If $e\ne f$, its uncut displacement $k_f-k_e$ is nonzero; repetition would drift outside the bounded guards. If $e=f$, two consecutive tight inputs must lie in $I_e$ and be reflections of one another about $k_e/2$. Convexity of $I_e$ would force $k_e/2\in I_e$, but
+
+$$
+\frac{k_a}{2}=-2\notin[0,L],\qquad
+\frac{k_b}{2}=-\frac32\notin[-4-q,-4],\qquad
+\frac{k_c}{2}=-2-\frac q2\notin[-4-L,-4-q].
+\tag{181.25}
+$$
+
+Thus literal equality with this interior cap has neither the persistent simple-cycle witness nor the eventually periodic optimizer of §180's endpoint conclusion. This is an obstruction to that proposed interior extension, not a counterexample to Theorem 180.1 or Proposition 180.3. Their actual endpoint caps here are larger, as (181.10) shows.
+
+The failure of the endpoint proof can be located precisely. On the zero-loss word (181.11), the lifted differences have limsups
+
+$$
+s_+=L,\qquad s_-=M+L.
+\tag{181.26}
+$$
+
+To obtain an output on the $+$ sheet approaching $L$, the incoming edge must be $b$. Its predecessor differences on the $-$ sheet approach $M+q$, within that edge's lifted guard $[M,M+q]$. Replacing this subsequential predecessor limit by the global predecessor limsup $s_-=M+L$ violates its upper guard by $L-q=p=1$. At $h=0$ this creates loss $p/2=1/2$. The alternative edge $c$ maps $s_-$ to $L-q=p<L$ and cannot support $s_+$; an incoming $a$ also cannot do so tightly.
+
+At $h=1/2$, by contrast, (180.8) charges only the lower clipping. Upper clipping is loss-free, and the monotone map (180.9) permits replacement of the predecessor limit $r$ by the larger $s_v$. That is the step that yields (180.6) and the simple-cycle witness in §180. At an interior slope both clipping directions have strictly positive loss coefficient, so the closed upper guard must be retained. The replacement just exhibited is invalid. No choice of a smaller numerical tolerance repairs it.
+
+There is a related finite-state obstruction for this example. Let $\mathcal T$ be the language of finite words admitting zero-loss execution from some real initial difference. It is factorial and contains arbitrarily long words by (181.11). If it were regular, the pumping lemma would give a nonempty word $z$ such that $z^k\in\mathcal T$ for every $k$: pump within a sufficiently long accepted word and use factoriality. The feasible initial states for $z^k$ are nonempty nested closed subsets of the compact input guard of its first letter. Their intersection gives an infinite tight repetition of $z$. Its virtual rate is $\lambda$, and (181.20) transfers that rate to the physical zero row, contradicting (181.24). Thus $\mathcal T$ is nonregular. This excludes a finite graph presentation of all tight words, even after adding finitely many discrete modes. It excludes neither finite inequality proofs of a scalar value—(181.8) and (181.12) already provide one—nor other kinds of exact algorithms. In particular $\mathcal T$ is not the paired non-improvable shift of Q6.2.
+

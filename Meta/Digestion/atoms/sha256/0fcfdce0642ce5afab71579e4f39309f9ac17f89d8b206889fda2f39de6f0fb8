@@ -1,0 +1,35 @@
+### 181.3. Strictness below the width and an exact terminating search
+
+Assume $q<W<L$. A zero-loss step has its input in the closed guard $I_s$. The disjoint positive and negative input bands force every infinite zero-loss path to alternate $a$ with $b$ or $c$. After discarding at most one initial letter, successive two-step returns are $ab$ or $ac$. Their nonnegative input differences lie in $[0,W]$, and their increments are respectively $p$ and $-q$, both equal to $p$ modulo $L$. The resulting irrational circle orbit would remain in the proper closed arc $[0,W]$, contrary to density. This excludes infinite zero-loss paths from every real initial difference, not just from the zero row.
+
+There is consequently a finite $N$ with no length-$N$ zero-loss path from $X_W$. Indeed, otherwise finite branching gives a subsequence with each fixed edge prefix constant, and compactness gives a convergent subsequence of initial differences. The physical maps are continuous and the guards closed, so every fixed limiting prefix is tight. This would produce an infinite zero-loss path.
+
+For each $N$ define
+
+$$
+\delta_N=\min_{w\in\{a,b,c\}^N}\
+\min_{x_0\in X_W}\sum_{j=0}^{N-1}
+\operatorname{dist}(x_j,I_{s_j}),
+\qquad x_{j+1}=-\operatorname{clip}_{I_{s_j}}(x_j)+k_{s_j}.
+\tag{181.13}
+$$
+
+For the $N$ just obtained this is positive: each summand is nonnegative, each word's total is continuous on a compact interval, and there are only finitely many words. It is also exactly computable in $K$. Propagate each word as a piecewise-affine function of $x_0$, subdividing whenever a current affine branch meets either endpoint of the next guard. All nonconstant pulled-back cuts, all interval endpoints, and all values of the accumulated loss belong to $K$. On each final closed piece the loss is affine, so its minimum occurs at an endpoint. Constant branches cause no additional cut. Finite endpoint evaluation therefore computes (181.13), with all contacts retained.
+
+Enumerate $N=1,2,\ldots$ and stop when exact ordered-field comparison gives $\delta_N>0$. The argument above proves termination for every $q<W<L$. Since every physical block begins in $X_W$, block summation of (181.8) gives
+
+$$
+V_W\le\lambda-\frac{\delta_N}{2N}<\lambda.
+\tag{181.14}
+$$
+
+An exact comparison search supplies any rational $0<\epsilon<\delta_N/(2N)$. Thus the threshold is closed and exact:
+
+$$
+V_W=\lambda\quad\Longleftrightarrow\quad W\ge1+\sqrt2,
+\qquad W>\sqrt2.
+\tag{181.15}
+$$
+
+This decides equality versus strictness at the specified cap throughout this family. It does not compute the exact value at every subthreshold width or decide arbitrary comparisons with that value.
+

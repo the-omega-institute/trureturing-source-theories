@@ -1,0 +1,4 @@
+### 181.7. What survives: the exact interior viability reduction
+
+The compactness and strict-loss part of §180 survives with a two-sided guard. We state the exact hypotheses to distinguish this reduction from a finite equality algorithm.
+

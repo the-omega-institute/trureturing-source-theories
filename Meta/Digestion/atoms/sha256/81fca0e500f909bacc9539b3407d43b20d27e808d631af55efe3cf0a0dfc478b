@@ -1,0 +1,41 @@
+**Proposition 181.2 (Interior equality and terminating strict-gap search).** Retain the physical hypotheses of §180: a finite primitive Alice directed multigraph with prescribed start and free terminal vertex; complete two-state Bob with both endpoints free; finite physical matrices over the effectively ordered field $K$; unit physical edge durations; and the literal zero row and offline whole-word order. Use the reachable orientation lift and normal form (180.12). Supply a compact invariant bound $|y|\le B$ containing zero, with $B\in K$, and exact data
+
+$$
+h,\Lambda,U(v),c_e\in K,\qquad |h|<1/2,\qquad c_e\ge0,
+\qquad
+t_e-hd_e=\Lambda+U(w)-U(v)-c_e.
+\tag{181.27}
+$$
+
+Here $v,w$ are lifted vertices. Then $V\le\Lambda$, and the following are equivalent:
+
+1. The literal limiting value is $\Lambda$.
+2. From some reachable lifted vertex and some virtual difference in $[-B,B]$, there is an infinite critical lifted path with every input in its two-sided closed uncut guard.
+3. There are such tight finite paths of arbitrarily large length.
+
+If these statements fail, a finite exact search terminates with a positive rational $\epsilon$ such that $V\le\Lambda-\epsilon$.
+
+Proof. Set $z=y-\operatorname{clip}_{I_e}(y)$. The inherited physical identity is
+
+$$
+m'-m=\Lambda+U(w)-U(v)+h(y'-y)-\ell_e(y),
+\qquad
+\ell_e(y)=c_e+\frac{|z|}{2}-hz.
+\tag{181.28}
+$$
+
+Both coefficients $1/2-h$ and $1/2+h$ are strictly positive. Thus $\ell_e\ge0$, with equality exactly when $c_e=0$ and $y\in I_e$. The telescoping potential, $hy$, and physical terminal correction $-|y|/2$ are bounded. Summation proves the cap. The primitive physical-graph limiting convention is the one used in §180.
+
+An infinite tight virtual path has projected physical scores $n\Lambda+O(1)$. Choose a fixed legal connector from the prescribed physical start to its base vertex, with the corresponding reachable lift orientation. Compare the actual row after that connector with the virtual row along the same projected suffix. Equation (181.20) bounds their terminal-score difference independently of suffix length. This gives actual zero-start words attaining $\Lambda$ in rate. It does not assert that the actual post-connector row remains tight. This proves $2\Rightarrow1$; clearly $2\Rightarrow3$.
+
+Finite branching, compactness and closed guards give $3\Rightarrow2$ as in §181.3. If statement 3 fails, some $N$ admits no tight length-$N$ path. Minimize $\sum_{j<N}\ell_{e_j}(y_j)$ over all legal lifted words of that length, all their reachable initial vertices and all initial $y\in[-B,B]$. Continuity, compactness and finiteness give a positive minimum $\delta_N$. The piecewise-affine subdivision used in (181.13) computes it exactly in $K$, since the supplied $h,\Lambda,U,c_e$ and every physical normal-form parameter are field-valued. Enumerating $N$ until $\delta_N>0$ therefore terminates on this strict branch. Block summation of (181.28) yields
+
+$$
+V\le\Lambda-\delta_N/N.
+\tag{181.29}
+$$
+
+Exact field comparisons produce a positive rational smaller than $\delta_N/N$. This also proves $1\Rightarrow3$ by contraposition. $\square$
+
+For $K=\mathbb Q(\sqrt2)$ the required exact sign operation reduces to rational signs and comparison of rational squares, as in §181.4. The proposition does not take unspecified real-valued dual data as effective input. Nor does it assert that the search halts on equality: the unresolved equality problem is retained as infinite two-sided guarded-isometry viability. Theorem 181.1 shows why a simple-cycle replacement loses that difficulty. In particular, a finite-word test allowing arbitrary initial rows, such as the one inherited from Continuation II §176.2, must be connected to the physical zero start by compactness and wordwise transfer; those initial rows are not automatically the actual zero trajectory.
+

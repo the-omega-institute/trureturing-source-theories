@@ -1,0 +1,6 @@
+## 181. A closed interior-cap threshold and the obstruction to endpoint persistence
+
+The endpoint restriction in Theorem 180.1 and Proposition 180.3 is essential to their simple-cycle necessity and periodic-attainment conclusions. We give an explicit primitive physical game whose orientation lift is connected, whose cycle cap has a unique interior minimizing slope, and whose literal value attains that cap at a closed width threshold. At the threshold no eventually periodic physical word attains the value. The period deficit is quantitative, and below the threshold a finite exact strict-loss search terminates. In particular an exact rational certificate gives a gap of at least $1/660$ at width $2$.
+
+The underlying irrational-rotation and complementary-translation width mechanisms are inherited: see the assignment-threshold volume §§19.2, 20 and 27, and Continuation I §§39–40, 97 and 98.3. The contribution here is their explicit all-reflection, common-reward physical realization, its interior-cap calculation, the quantitative period bound, the exact finite width-$2$ certificate, and the identification of the precise step of §180 that fails in the interior. The general questions Q6.1 and Q6.2 remain open in the senses specified below.
+

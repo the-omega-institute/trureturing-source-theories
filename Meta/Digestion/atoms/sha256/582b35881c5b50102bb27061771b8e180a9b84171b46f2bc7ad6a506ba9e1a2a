@@ -1,0 +1,102 @@
+### 181.1. The actual physical game
+
+Work in $K=\mathbb Q(\sqrt2)$ with its positive real embedding. Put
+
+$$
+q=\sqrt2,\qquad p=1,\qquad L=p+q,\qquad M=4,
+\qquad W\in K,\quad W>q,\quad \lambda\in K.
+\tag{181.1}
+$$
+
+Alice has one prescribed vertex $v$ and three distinct loops $a,b,c$. Each edge has physical duration one; their identities are retained. Bob has states $0,1$, both loops and both directed cross edges, with both endpoints free. Thus both physical adjacency matrices are positive already at power one, so both graphs are primitive. Alice's terminal vertex is free. Every finite word in $\{a,b,c\}$ is legal, and Alice chooses that whole word before Bob chooses his whole responding walk.
+
+Rows are indexed by Bob's current state and columns by his next state. For a word $w=s_0\cdots s_{n-1}$ use the literal initial row and terminal score
+
+$$
+A^\varnothing=(0,0),\qquad
+A'_j=\min_{i=0,1}(A_i+Q_s(i,j)),\qquad
+x=A_0-A_1,\quad m=(A_0+A_1)/2,\qquad
+F(w)=\min_j A^w_j=m_w-|x_w|/2.
+\tag{181.2}
+$$
+
+In particular $F(w)$ is the minimum of $\sum_{j=0}^{n-1}Q_{s_j}(i_j,i_{j+1})$ over all $2^{n+1}$ legal Bob state sequences. This follows by induction, splitting an actual Bob path at its last edge. There is no replacement of Bob's path minimum by an assigned shadow, nor any change to the offline order of optimization. These are the conventions of Meyerovitch–Young, §4, Equations (6)–(7), and (180.1).
+
+For $l\le u$ define the finite physical matrix
+
+$$
+R(l,u,k,t)=
+\begin{pmatrix}
+t+k/2-l&t-k/2\\
+t+k/2&t-k/2+u
+\end{pmatrix}.
+\tag{181.3}
+$$
+
+Direct column minima, including equality at either endpoint, give
+
+$$
+x'=-\operatorname{clip}_{[l,u]}(x)+k,
+\qquad m'-m=t-\tfrac12\operatorname{dist}(x,[l,u]).
+\tag{181.4}
+$$
+
+Choose $t=\lambda$ for every letter and use
+
+$$
+\begin{array}{c|c|c}
+s&I_s&k_s\\ \hline
+a&[0,W]&-M\\
+b&[-M-q,-M]&p-M\\
+c&[-M-W,-M-q]&-q-M
+\end{array}
+\tag{181.5}
+$$
+
+Thus the actual payoff matrices are
+
+$$
+Q_a=\begin{pmatrix}
+\lambda-2&\lambda+2\\
+\lambda-2&\lambda+2+W
+\end{pmatrix},\qquad
+Q_b=\begin{pmatrix}
+\lambda+5/2+q&\lambda+3/2\\
+\lambda-3/2&\lambda-5/2
+\end{pmatrix},
+$$
+$$
+Q_c=\begin{pmatrix}
+\lambda+2-q/2+W&\lambda+2+q/2\\
+\lambda-2-q/2&\lambda-2-q/2
+\end{pmatrix}.
+\tag{181.6}
+$$
+
+All entries belong to $K$. All three guards have positive length, so all three projective maps are nonconstant and have an uncut reflection branch. The guards describe where the actual matrix incurs no clipping loss; they impose no extra legality restriction. Outside a guard the same physical matrix still acts according to (181.4).
+
+Every projective output lies in
+
+$$
+[-M-W,-M]\ \cup\ [0,C_W],\qquad
+C_W=\max(L,W-q).
+\tag{181.7}
+$$
+
+Hence $X_W=[-M-W,C_W]$ is a compact invariant interval containing zero. If $r_j=\operatorname{dist}(x_j,I_{s_j})$, the exact physical identity is
+
+$$
+F(w)=n\lambda-\frac12\sum_{j=0}^{n-1}r_j-\frac{|x_n|}{2}
+\le n\lambda.
+\tag{181.8}
+$$
+
+Write $H_n=\max_{|w|=n}F(w)$. For any words $u,v$, monotonicity and scalar homogeneity of the min-plus update, together with $A^u\ge F(u)\mathbf1$, give $F(uv)\ge F(u)+F(v)$. All concatenations are legal, so $H_{n+m}\ge H_n+H_m$. Finite entries bound $|H_n|$ linearly. The superadditive lemma therefore gives the literal limiting value
+
+$$
+V_W=\lim_{n\to\infty}H_n/n=\sup_{n\ge1}H_n/n.
+\tag{181.9}
+$$
+
+There is no free-start substitution in this assertion.
+
