@@ -1,0 +1,74 @@
+**Theorem 189.1 (Exact coupled hinge values).** For all integers
+$n,m\ge0$ there is an effectively specified primitive Alice graph,
+using the fixed alphabet above, for which the original asymptotic
+max-min value is
+$$
+ V_{n,m}=-\frac{(\{m\theta\}-\{n\theta\})_+}{2(n+m)+5}.
+$$
+
+This formula holds with free starts or with prescribed initial
+vertices separately for either graph. Both terminal vertices are
+free. The closed threshold at zero is attained also on equality,
+and the set of pairs passing it is nonsemilinear.
+
+**Proof.** Write $F_w$ for the endpoint min-plus map of a legal
+Alice word. Its operands are the endpoint scores for all Bob
+responses, with $+\infty$ for an unreachable endpoint. For a finite
+row $A$, on each letter $e$ the update is
+$F_e(A)_j=\min_{i\to j}(A_i+M_e(i,j))$. This recurrence computes
+the offline response by induction. It is monotone, commutes with
+scalar translation, and is nonexpansive in sup norm on finite rows.
+
+From the zero row use $n$ guarded forward rotations of the first
+coordinate and $m$ of the second as in §188, with wraps chosen so
+both coordinates stay in $[0,1)$. Denote the resulting word by $u$.
+Let $x=\{n\theta\}$, $y=\{m\theta\}$. The endpoint row is
+$R=(-(x+y),2x-y,2y-x)/3$. Reversing the sequence and replacing
+each increment by its opposite gives a legal inverse word $u^-$
+on this trajectory, with $F_{u^-}(R)=0$. The diagonal costs on
+the two words cancel at each index.
+
+For a row of span at most one, $S$ swaps scores $0,1$, and $B$
+leaves scores $0,1$ fixed and replaces score $2$ by
+$\min(A_0,A_2)$. The competitors of cost two cannot improve these
+assignments. The word $SBS$ therefore maps $A$ to
+$(A_0,A_1,\min(A_1,A_2))$. It has physical duration three.
+On $R$ it lowers score $2$ by $\delta=(y-x)_+$ and fixes the
+other scores. Call the resulting row $R^-$. From
+$R-\delta\mathbf1\le R^-\le R$, the row $F_{u^-}(R^-)$ lies
+between $-\delta\mathbf1$ and zero. Its score at $2$ is exactly
+$-\delta$, since the Bob path staying at $2$ throughout $u^-$
+has cost $-R_2$ and input score $R_2-\delta$. Two $Z$ letters
+send every finite row to its minimum times $\mathbf1$ because
+every Bob start and end are linked in two steps. Hence
+$w=u\,SBS\,u^-\,ZZ$ sends the zero row to $-\delta\mathbf1$.
+Its duration is $L=2(n+m)+5$ and all elapsed steps are physical.
+
+Make Alice a directed $L$-cycle labelled by $w$ in order, with
+a $J$ self-loop at its base. This graph is primitive, as is Bob
+whose adjacency square is positive. At the Alice base every
+complete return is either one full $w$ with scalar gain
+$-\delta$, or $J$ with gain $-1$. Its best mean gain is
+$-\delta/L$. Every legal word from this base consists of
+complete returns and at most $L-1$ final cycle letters. The
+remaining finite prefix changes the optimized payoff by a
+bounded additive amount, uniformly in the horizon. Repeating
+$w$ and filling the residue with $J$ attains the claimed limiting
+rate for every sequence of horizons. A prescribed initial Alice
+vertex adds a fixed bounded prefix. At a prescribed initial Bob
+vertex, every two-letter word has a finite endpoint row, uniformly
+within a bounded sup norm of the free-start row. Nonexpansiveness
+then gives the same limiting value with any such start.
+
+The threshold $V_{n,m}\ge0$ is exactly $x\ge y$. At $m=1$,
+every residue class of $n$ modulo a positive integer has a dense
+phase subsequence and hence visits both strict sides of $\theta$
+arbitrarily late. This slice is neither ultimately periodic nor
+unary semilinear. Closure of semilinear sets under slicing gives
+the claim. The independent summary of either phase requires
+infinitely many classes, since a phase strictly between two
+merged phases separates them. The two row/column offset invariant
+round-trip costs of the physical letter $X_\theta$ are
+$1-\theta$ and $1$, as in §188, so it retains unequal switching
+costs. $\square$
+

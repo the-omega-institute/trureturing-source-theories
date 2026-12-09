@@ -2484,3 +2484,144 @@ primitive graph pairs remains beyond this wordwise obstruction.
 [Exact replay](../q61-sparse-closed-cuts-188/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 189. A sparse primitive exact value from the two projective coordinates
+
+Use $\theta=\sqrt2-1$ and the same three-state Bob graph as §188,
+with three loops and both directions between $0$ and each of
+$1,2$. Keep the letters $I,Z,X_d,Y_d$ of §188 and add $J$,
+whose costs are $-1$ on every legal Bob edge, and the two letters
+$$
+ S=\begin{pmatrix}2&0&2\\0&2&*\\2&*&0\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}0&2&0\\2&0&*\\2&*&0\end{pmatrix}.
+$$
+
+Stars are absent edges. All costs are in $K=\mathbb Q(\sqrt2)$.
+Use the offline maximum over Alice walks of the minimum cost of a
+whole legal Bob response with free terminal vertex. [Meyerovitch and Young, arXiv:2603.21449v1, §4 and Question 6.1](https://arxiv.org/html/2603.21449v1)
+
+**Theorem 189.1 (Exact coupled hinge values).** For all integers
+$n,m\ge0$ there is an effectively specified primitive Alice graph,
+using the fixed alphabet above, for which the original asymptotic
+max-min value is
+$$
+ V_{n,m}=-\frac{(\{m\theta\}-\{n\theta\})_+}{2(n+m)+5}.
+$$
+
+This formula holds with free starts or with prescribed initial
+vertices separately for either graph. Both terminal vertices are
+free. The closed threshold at zero is attained also on equality,
+and the set of pairs passing it is nonsemilinear.
+
+**Proof.** Write $F_w$ for the endpoint min-plus map of a legal
+Alice word. Its operands are the endpoint scores for all Bob
+responses, with $+\infty$ for an unreachable endpoint. For a finite
+row $A$, on each letter $e$ the update is
+$F_e(A)_j=\min_{i\to j}(A_i+M_e(i,j))$. This recurrence computes
+the offline response by induction. It is monotone, commutes with
+scalar translation, and is nonexpansive in sup norm on finite rows.
+
+From the zero row use $n$ guarded forward rotations of the first
+coordinate and $m$ of the second as in §188, with wraps chosen so
+both coordinates stay in $[0,1)$. Denote the resulting word by $u$.
+Let $x=\{n\theta\}$, $y=\{m\theta\}$. The endpoint row is
+$R=(-(x+y),2x-y,2y-x)/3$. Reversing the sequence and replacing
+each increment by its opposite gives a legal inverse word $u^-$
+on this trajectory, with $F_{u^-}(R)=0$. The diagonal costs on
+the two words cancel at each index.
+
+For a row of span at most one, $S$ swaps scores $0,1$, and $B$
+leaves scores $0,1$ fixed and replaces score $2$ by
+$\min(A_0,A_2)$. The competitors of cost two cannot improve these
+assignments. The word $SBS$ therefore maps $A$ to
+$(A_0,A_1,\min(A_1,A_2))$. It has physical duration three.
+On $R$ it lowers score $2$ by $\delta=(y-x)_+$ and fixes the
+other scores. Call the resulting row $R^-$. From
+$R-\delta\mathbf1\le R^-\le R$, the row $F_{u^-}(R^-)$ lies
+between $-\delta\mathbf1$ and zero. Its score at $2$ is exactly
+$-\delta$, since the Bob path staying at $2$ throughout $u^-$
+has cost $-R_2$ and input score $R_2-\delta$. Two $Z$ letters
+send every finite row to its minimum times $\mathbf1$ because
+every Bob start and end are linked in two steps. Hence
+$w=u\,SBS\,u^-\,ZZ$ sends the zero row to $-\delta\mathbf1$.
+Its duration is $L=2(n+m)+5$ and all elapsed steps are physical.
+
+Make Alice a directed $L$-cycle labelled by $w$ in order, with
+a $J$ self-loop at its base. This graph is primitive, as is Bob
+whose adjacency square is positive. At the Alice base every
+complete return is either one full $w$ with scalar gain
+$-\delta$, or $J$ with gain $-1$. Its best mean gain is
+$-\delta/L$. Every legal word from this base consists of
+complete returns and at most $L-1$ final cycle letters. The
+remaining finite prefix changes the optimized payoff by a
+bounded additive amount, uniformly in the horizon. Repeating
+$w$ and filling the residue with $J$ attains the claimed limiting
+rate for every sequence of horizons. A prescribed initial Alice
+vertex adds a fixed bounded prefix. At a prescribed initial Bob
+vertex, every two-letter word has a finite endpoint row, uniformly
+within a bounded sup norm of the free-start row. Nonexpansiveness
+then gives the same limiting value with any such start.
+
+The threshold $V_{n,m}\ge0$ is exactly $x\ge y$. At $m=1$,
+every residue class of $n$ modulo a positive integer has a dense
+phase subsequence and hence visits both strict sides of $\theta$
+arbitrarily late. This slice is neither ultimately periodic nor
+unary semilinear. Closure of semilinear sets under slicing gives
+the claim. The independent summary of either phase requires
+infinitely many classes, since a phase strictly between two
+merged phases separates them. The two row/column offset invariant
+round-trip costs of the physical letter $X_\theta$ are
+$1-\theta$ and $1$, as in §188, so it retains unequal switching
+costs. $\square$
+
+**Theorem 189.2 (Exact criterion for a fixed word to preserve both coordinates).**
+Let $P_{ij}$ be the fixed-endpoint minimum costs for a fixed legal
+word on any three-state Bob graph, with $+\infty$ when the relevant
+paths are absent. Suppose its output is finite on the rows
+$A=(0,x,y)$ of the square $0\le x,y\le1$. If the word preserves
+both differences on a dense subset of this square, it has
+$F_w(A)=A+c\mathbf1$ throughout. This happens exactly when
+$$
+ P_{00}=P_{11}=P_{22}=c,\quad P_{10},P_{20}\ge c,\quad
+ P_{01},P_{02},P_{12},P_{21}\ge c+1 .
+$$
+
+For $K$-valued costs the gain $c$ is in $K$. A finite controller
+whose macros meet this test on the same square reduces to the
+scalar maximum cycle-ratio problem with each macro's actual
+duration.
+
+**Proof.** The endpoint scores are continuous minima of the
+finite affine candidates $P_{0j},x+P_{1j},y+P_{2j}$.
+Consequently the two differences are preserved on the full
+square. On a full-dimensional cell their gradients
+$v_0,v_1,v_2$ belong to $\{0,e_x,e_y\}$ and obey
+$v_1-v_0=e_x$, $v_2-v_0=e_y$. The only triple is
+$(0,e_x,e_y)$. Thus the common scalar increment is constant on
+every such cell and, by continuity, on the square. The three
+diagonal predecessor costs equal this constant. Comparing every
+candidate with the corresponding diagonal over the square gives
+the stated constraints by maximizing $A_j-A_i$. Conversely these
+constraints make the diagonal candidates minima throughout the
+closed square. The value $c=P_{00}$ is an attained legal path
+minimum.
+
+At macro boundaries the row now changes by the sum of the scalar
+gains and stays in the same projective square. Maximizing this
+sum at each completed-macro horizon preserves the optimized
+payoff exactly. For a finite controller with positive macro
+durations and a reachable cycle, extracting cycles bounds the
+asymptotic gain per original step by the maximum reachable
+cycle ratio. Repeating a maximizing cycle and taking an actual
+bounded-length final prefix attains the ratio with free endpoints.
+$\square$
+
+The exact replay checks physical path costs through short words,
+the two-coordinate comparison and literal equality, and the
+finite-horizon value on small Alice graphs. Theorems 189.1–189.2
+concern a specified family and a fixed-word rigidity condition.
+Exact computation and $K$-membership for arbitrary primitive
+graph pairs remain open. [Exact rational replay](../q61-sparse-hinge-189/replay.py)
+
+## 追加锚（本行以下为增补区）
