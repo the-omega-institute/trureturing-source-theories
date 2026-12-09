@@ -1,0 +1,11 @@
+**Corollary 1072.2 (Strict separation on physical matched Petz returns).**
+Use the all-environment-marginals-matched family (954.7) with $N\Delta\to\log2$ along the attaining critical sequence. There is an actual collective equal-prior Helstrom measurement for the source and ordinary return such that the resulting reverse state-simulation deficiency exceeds its largest binary Bayes gap in the limit. The limiting gap is bounded below by
+$$
+ \frac{3+\sqrt3-\sqrt5-\sqrt6}{4\sqrt2}>0.
+$$
+
+**Proof.**
+The controlled flag reflection in §1071 aligns the source and return exactly to a common independent fair environmental flag and a pure pair at each $N$. The pair overlap tends to $f=1/2$ by Corollary 954.2. Apply the physical two-outcome pure Helstrom projector on the pair span, completing it to a POVM on the whole retained tensor space. The common independent flag leaves every testing criterion and state-simulation error unchanged by the insertion and discard channels. Thus Proposition 1072.1 applies at the actual overlaps with $v=s$ and gives the limits by continuity. At $s=c=v=1/\sqrt2$, the unit direction $(\sqrt3/2,1/2)$ gives a support lower bound for the Euclidean distance to the ellipse. Its inner product with the target is $(1+\sqrt3)/(2\sqrt2)$ and its support on the ellipse is $\sqrt5/(2\sqrt2)$. Half their difference bounds $e_{\rm sim}$ below, while $e_{\rm test}=(\sqrt6-2)/(4\sqrt2)$. Subtraction gives the claimed positive constant. $\square$
+
+This measurement has the same optimal equal-prior binary risk as the joint Petz experiment. The reverse simulation criterion probes whether the two quantum states can be re-prepared together from the classical output. The result uses the same physical pair as §954 and a different collective measurement from the one-sided projection of §1071.
+

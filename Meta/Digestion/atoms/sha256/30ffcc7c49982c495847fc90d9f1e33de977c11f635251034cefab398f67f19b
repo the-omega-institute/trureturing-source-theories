@@ -1,0 +1,21 @@
+**Proposition 1072.1 (Exact simulation and testing losses for a symmetric record).**
+Let two pure states have squared overlap $f\in(0,1)$ and write $s=\sqrt{1-f}$ and $c=\sqrt f$. In a basis of their plane their Bloch vectors are $(s,0,c)$ and $(-s,0,c)$. Measure with the two effects $(I\pm(v/s)X)/2$, where $0<v\le s$ and $X$ is the Pauli matrix in the horizontal direction. The resulting laws are $((1+v)/2,(1-v)/2)$ and its swap. The reverse state-simulation deficiency is
+$$
+ e_{\rm sim}=\tfrac12\operatorname{dist}\left((s,c),
+                                   \{(x,z):x^2/v^2+z^2\le1\}\right).
+$$
+The largest binary zero-one Bayes gap over all priors is
+$$
+ e_{\rm test}=\tfrac12\bigl(\sqrt{s^2+c^2v^2}-v\bigr).
+$$
+Both quantities give optimized losses for the same classical record.
+
+**Proof.**
+Project all candidate outputs into the pure-pair span with a fixed replacement state for leakage. This CPTP compression fixes both targets, so it weakly improves the maximum error. Symmetrize the decoder over the swap of the two outcomes and the rotation by $\pi$ about the vertical Bloch axis. Convexity of the trace norm gives a decoder of no larger worst-label error. Thus its two prepared states can be taken to have Bloch vectors $(u,w,z)$ and $(-u,-w,z)$ with $u^2+w^2+z^2\le1$. Removing $w$ weakly improves both distances. The decoded null vector is $(vu,0,z)$, and the alternative is mirrored. Minimizing over the disk gives the ellipse formula, with an attaining measure-and-prepare channel at the nearest point. For example the nearest point is $(v^2s/(v^2+\alpha),c/(1+\alpha))$, where $\alpha>0$ uniquely solves
+$$
+ \frac{v^2s^2}{(v^2+\alpha)^2}+\frac{c^2}{(1+\alpha)^2}=1 .
+$$
+Indeed the target is outside the ellipse, the left side decreases strictly from a value above one to zero, and the formula is the normal equation of the projection.
+
+For prior $\pi$ on the null, put $q=|2\pi-1|$. The two weighted signed trace norms are $\sqrt{s^2+c^2q^2}$ for the pure experiment and $\max(v,q)$ for the measured experiment. For the pure norm use $s^2+c^2q^2\ge q^2$, and for the measured norm use the two classical coordinates. Their difference increases for $q\le v$. For $q\ge v$ its derivative is $c^2q/\sqrt{s^2+c^2q^2}-1<0$. Hence the largest Bayes gap occurs at $q=v$ and equals the stated expression. $\square$
+
