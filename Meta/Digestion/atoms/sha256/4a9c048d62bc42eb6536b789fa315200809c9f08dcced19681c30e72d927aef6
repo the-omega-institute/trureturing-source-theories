@@ -1,0 +1,360 @@
+**Theorem 18.2 (Quantitative converse with exact supporting prices).**
+
+Fix $U>0$. There are a neighborhood of $U$, $j_0$ and $K_U<\infty$ such that, for every reference exposure $s$ in that neighborhood, every $j\ge j_0$ and every feasible causal policy with risk $r$ and constraints (18.2),
+
+$$
+\begin{aligned}
+&r+\mu_{0,j}(s)\mathbb E_0(w\tau)
++\mu_{1,j}(s)\mathbb E_1(w\tau)\\
+&\hspace{2em}\ge
+R_j(s)+sS_j(s)
+-\alpha[C_j(s)+K_U\sqrt A].
+\end{aligned}
+\tag{18.12}
+$$
+
+Consequently,
+
+$$
+r\ge
+R_j(s)+(s-U)S_j(s)
+-\alpha C_j(s)-K_U\alpha\sqrt A.
+\tag{18.13}
+$$
+
+The policy's means need only be bounded by $U$, even when $s\ne U$. In particular,
+
+$$
+R_j(U)-r\le\alpha C_j(U)+K_U\alpha\sqrt A.
+$$
+
+The same conclusions hold for either exact-chance class.
+
+**Proof.** Fix the reference exposure $s$ and suppress it in the prices. Put
+
+$$
+k_j(p)=2[(1-p)\mu_{0,j}+p\mu_{1,j}],
+\qquad
+\lambda=\lambda_j(s),
+\qquad
+\epsilon=\epsilon_j(s).
+$$
+
+Theorem 18.1 gives, uniformly in $p\in[0,1]$,
+
+$$
+k_j(p)\ge k_*>0,
+\qquad
+|k_j(p)-\lambda|\le\epsilon\le K_U\sqrt A.
+$$
+
+Let $\mathscr V_j(p)$ be the exact passive Lagrange value at prior $p$, with running price $wk_j(p)$ in the posterior filtration. Equivalently, its objective for a passive rule is
+
+$$
+(1-p)e_0+pe_1
++2(1-p)\mu_{0,j}\mathbb E_0(w\tau)
++2p\mu_{1,j}\mathbb E_1(w\tau).
+$$
+
+Thus
+
+$$
+\mathscr V_j(1/2)=R_j(s)+sS_j(s).
+$$
+
+The value is concave as an infimum of affine prior objectives, and
+
+$$
+0\le\mathscr V_j(p)\le g_0(p):=\min(p,1-p).
+$$
+
+These bounds and concavity imply that $\mathscr V_j$ is $1$-Lipschitz. Finite-horizon passive values decrease to it: truncate any finite-mean passive rule, using bounded terminal loss and convergence of its running cost. Measurable finite-horizon rules therefore provide arbitrarily close conditional passive continuations.
+
+For $a=c_j,d_j$, let $t_a+\sinh t_a=a/(4\lambda)$ and define
+
+$$
+\phi_a(p)=
+\begin{cases}
+q_0(t_a)+\dfrac{2\lambda}{a}
+[H(t_a)-H(|\operatorname{logit}p|)],
+&|\operatorname{logit}p|\le t_a,\\[1ex]
+g_0(p),
+&|\operatorname{logit}p|\ge t_a.
+\end{cases}
+\tag{18.14}
+$$
+
+Use continuous endpoint values. These are the unsmoothed potentials of (15.4), now evaluated at the reference exposure $s$. They satisfy
+
+$$
+\phi_a\le g_0,
+\qquad
+0\le\phi_{c_j}-\phi_{d_j}\le C_j(s),
+$$
+
+are concave and $C^1$, and have absolutely continuous first derivatives. Their second derivatives are
+
+$$
+\phi_a''(p)
+=-\frac{2\lambda}{a\,p^2(1-p)^2}
+$$
+
+in continuation and zero outside, almost everywhere. Smooth fit follows from
+
+$$
+-\frac{q_0'(t)}{H'(t)}
+=\frac1{2(t+\sinh t)}.
+$$
+
+The potential difference decreases from $C_j(s)$ at $p=1/2$ to zero at the outer stopping boundaries. Also $C_j(s)>0$: using the $c_j$ threshold at rate $d_j$ gives a strictly smaller priced value than at rate $c_j$.
+
+For completeness, the physical posterior inputs used in the verification are those of (15.8). With $z(p)=p^2(1-p)^2$, they give at every interim history
+
+$$
+\begin{aligned}
+\mathbb E[p'-p\mid\mathrm{interim}]&=0,\\
+\mathbb E[(p'-p)^2\mid\mathrm{interim}]
+&=z(p)wF_j(x^2)+O(wA),\\
+\mathbb E[|p'-p|^3\mid\mathrm{interim}]&\le KwA,\\
+|p'-p|&\le KA,\\
+c_j\le F_j(x^2)&\le d_j,
+\qquad
+F_j(x^2)-c_j\le Kx^2.
+\end{aligned}
+$$
+
+These are estimates for the actual physical wrapped-position kernel, including current-first-window feedback.
+
+To verify across the free boundaries, choose a fixed clipping interval containing all continuation intervals and let $G$ be the bounded Lipschitz clipping of $1/z$. Then $G(p)z(p)\le1$ and
+
+$$
+\phi_a''\ge-\frac{2\lambda}{a}G
+$$
+
+almost everywhere. Twice integrating the absolutely continuous derivative gives, for $D=p'-p$,
+
+$$
+\begin{aligned}
+\phi_a(p')-\phi_a(p)-\phi_a'(p)D
+&=D^2\int_0^1(1-t)\phi_a''(p+tD)\,dt\\
+&\ge-\frac{\lambda}{a}G(p)D^2-K|D|^3.
+\end{aligned}
+$$
+
+Conditional expectation therefore yields the unsmoothed physical inequalities
+
+$$
+\begin{aligned}
+\lambda w+\mathbb E[\Delta\phi_{d_j}\mid\mathrm{interim}]
+&\ge-KwA,\\
+\lambda w+\mathbb E[\Delta\phi_{c_j}\mid\mathrm{interim}]
+&\ge-Kw(A+x^2).
+\end{aligned}
+\tag{18.15}
+$$
+
+No smoothing or boundary-occupation hypothesis is introduced.
+
+A passive physical exit at absolute posterior log levels
+$\pm t_{c,j}(s)$ gives
+
+$$
+\mathscr V_j(p)\le\phi_{c_j}(p)+K_U(A+\epsilon)
+$$
+
+uniformly in $p$. Indeed, inside the continuation interval its mixture mean exposure is
+
+$$
+\frac2{c_j}
+[H(t_{c,j}(s))-H(|\operatorname{logit}p|)]+O(A),
+$$
+
+and its terminal Bayes loss is $q_0(t_{c,j}(s))+O(A)$, by bounded overshoot and the two reciprocal likelihood normalizations. The denominator separating the endpoints stays bounded away from zero, so the estimate is uniform even near a boundary. Replacing the constant price $\lambda$ by $k_j$ costs $O_U(\epsilon)$. Outside the interval, immediate stopping gives the bound.
+
+At an already purchased first window $t$, define the exact interim passive marker
+
+$$
+e_j(p,t)=
+\mathbb E_{\mathrm{passive}}
+[\mathscr V_j(p'_0)\mid p,Y_1=t].
+$$
+
+The first-window law is common to the arms, so it does not change $p$. The bounded likelihood increment, the Lipschitz property and the preceding estimate give
+
+$$
+0\le e_j(p,t)\le\frac12,
+\qquad
+e_j(p,t)\le\phi_{c_j}(p)+K_U(A+\epsilon).
+\tag{18.16}
+$$
+
+The current run's price is already sunk.
+
+Now take any feasible causal policy and use its posterior Bayes decoder, which can only decrease risk. Let $\sigma$ be its first acquired run with a proposed nonzero kick. At the interim history $\xi$ of this run, the prefix, seed, current first window and posterior $p$ are known. On $\{\sigma<\infty\}$ put $N=\tau-\sigma+1$ and
+
+$$
+\begin{aligned}
+L_\xi
+&=\mathbb E_\xi\!\left[
+g_0(p_\tau)
++w\sum_{i=\sigma+1}^{\tau}k_j(p_{i-1})
+\right],\\
+D_\xi&=e_j(p,Y_{1,\sigma})-L_\xi.
+\end{aligned}
+$$
+
+Both competing continuations omit the current sunk price. Splice the policy at this first proposal to zero action for the current purchased run, followed by a passive value continuation. Before that history the laws coincide exactly. The passive infimum and the finite-horizon approximation just described imply
+
+$$
+\begin{aligned}
+&r+\mu_{0,j}\mathbb E_0(w\tau)
++\mu_{1,j}\mathbb E_1(w\tau)\\
+&\hspace{2em}\ge
+\mathscr V_j(1/2)
+-\mathbb E_{\mathrm{mix}}
+[\mathbf1_{\{\sigma<\infty\}}D_\xi].
+\end{aligned}
+\tag{18.17}
+$$
+
+Positive prices bound the replacement's mean cost, ensuring admissibility under both arms. This splice does not assert Bellman optimality conditional on an arbitrarily selected first window.
+
+Only histories with $D_\xi>0$ can contribute positively to the gain. On them, $L_\xi<1/2$ and $k_j\ge k_*$ give
+
+$$
+\mathbb E_\xi[wN]
+\le w+\frac1{2k_*}
+\le K_0.
+\tag{18.18}
+$$
+
+This is a consequence of positive advantage, rather than an additional constraint on the original policy.
+
+Let $r_\xi=\mathbb P_\xi(W>0)$ be the actual remaining work chance. All work before $\xi$ is zero. We next establish a uniform positive lower bound on $r_\xi$.
+
+Fix either arm and a finite completed continuation transcript of length $n$. By (13.5)–(13.8), the conditional momentum density against independent standard normals is the product of normalized factors
+
+$$
+\rho_{h,j}(z;t,y,x)
+=\frac{k_{h,j}(t,y\mid z,x)}
+{m_{h,j}(t,y;x)},
+\qquad
+\int\rho_{h,j}\,d\nu=1,
+\qquad
+|\rho_{h,j}-1|\le CA.
+$$
+
+The current run has the same factor even with its first window fixed: the common first-window marginal divides both its joint and observed conditional densities and cancels in their ratio. Action and stopping indicators depend only on the fixed transcript and seed, so they add no momentum factor.
+
+Normalization gives
+
+$$
+\int\rho_{h,j}^{-1}\,d\nu
+=
+1+\int\frac{(\rho_{h,j}-1)^2}{\rho_{h,j}}\,d\nu
+\le1+Cw.
+$$
+
+Thus the reciprocal product moment is at most $e^{C_*wn}$. On the fixed transcript, $Q=\sum x_i^2>0$ because the first proposed action is nonzero. Under the reference Gaussian product only, $W$ has law $N(Q,4Q)$, whose positive probability is at least $1/2$. Cauchy–Schwarz therefore bounds the actual conditional positive-work probability below by $\frac14e^{-C_*wn}$. Average over physical transcripts and the conditional arm mixture, then use Jensen and (18.18):
+
+$$
+r_\xi
+\ge\frac14\mathbb E_\xi e^{-C_*wN}
+\ge\frac14e^{-C_*K_0}
+=:r_*>0.
+\tag{18.19}
+$$
+
+This argument does not give a Gaussian law for physical stopped work.
+
+We also need a conditional work-tail estimate. Write
+
+$$
+\mathfrak s_j=j[L^{2j+3}+L^{-2j-3}],
+\qquad
+\delta_j=16\exp[-g(\mathfrak s_j-K_j)/2].
+$$
+
+The first-window conditional-to-marginal density ratio differs from one by at most $\delta_j$, uniformly in momentum and readout, by (14.5). After fixing the current first window, replace only its conditional momentum distribution by a fresh standard normal and retain the original normalized second-window kernel given momentum, first window, action and arm. On later runs use the same first-window decoupling.
+
+A causal coupling preserves all observed records, latent momenta and work until its first mismatch. Through the physical remaining stop its mismatch probability is at most $\delta_j\mathbb E_\xi N$.
+
+In the auxiliary law, the proof process
+
+$$
+M_n=\exp(-W_n/4+Q_n/8)
+$$
+
+is a nonnegative martingale starting at one, since each selected action satisfies
+
+$$
+\mathbb E\exp(-xZ/2-x^2/8)=1.
+$$
+
+Truncation and Fatou give expected stopped mass at most one on finite auxiliary stops, even if the auxiliary stop is infinite on other paths. Hence, for every $H_0\ge1$, transfer of the event
+$\{W\le0,Q>H_0\}$ gives
+
+$$
+\mathbb P_\xi(Q>H_0)
+\le r_\xi+e^{-H_0/8}+\delta_j\mathbb E_\xi N.
+\tag{18.20}
+$$
+
+The retained second-window kernel and matched latent momenta ensure that all signed cancellation remains in this comparison.
+
+Starting at $\xi$, verify $\phi_{c_j}$ until immediately before the first proposed kick that would make the remaining cumulative $Q$ exceed $H_0$, then verify $\phi_{d_j}$. The crossing run belongs to the second segment. There is at most one switch, whose potential loss is at most $C_j(s)$. The sum of $x_i^2$ assigned to the first segment is at most $H_0$ pathwise.
+
+Sum (18.15) through the remaining stop truncated at $n$, then let $n\to\infty$. Bounded potentials, (18.18) and terminal loss dominating either potential justify the limit. It yields
+
+$$
+\begin{aligned}
+\mathbb E_\xi[g_0(p_\tau)+\lambda wN]
+\ge{}&\phi_{c_j}(p)
+-C_j(s)\mathbb P_\xi(Q>H_0)\\
+&-K_U[wH_0+A\mathbb E_\xi(wN)].
+\end{aligned}
+$$
+
+Compare this cost to $L_\xi$. Replacing constant prices by the exact prices costs at most $\epsilon\mathbb E_\xi[w(N-1)]$; omitting the current price costs $\lambda w$. Equations (18.16), (18.18) and (18.20) therefore give, on $D_\xi>0$,
+
+$$
+D_\xi\le
+C_j(s)r_\xi+
+K_U[A+\epsilon+wH_0+e^{-H_0/8}+\delta_j/w].
+$$
+
+By (18.19), the entire remainder may be multiplied by $r_\xi$ at a constant cost. Choose
+
+$$
+H_0=16\log(1/A).
+$$
+
+Then
+
+$$
+wH_0=16A^2\log(1/A),
+\qquad
+e^{-H_0/8}=A^2,
+\qquad
+\delta_j/w=o(A^m)
+$$
+
+for every fixed $m>0$. Together with Theorem 18.1, this proves
+
+$$
+D_\xi\le[C_j(s)+K_U\sqrt A]r_\xi
+\qquad\text{on }D_\xi>0.
+$$
+
+Finally,
+
+$$
+\mathbb E_{\mathrm{mix}}
+[\mathbf1_{\{\sigma<\infty,D_\xi>0\}}r_\xi]
+\le
+\frac{\mathbb P_0(W>0)+\mathbb P_1(W>0)}2
+\le\alpha,
+$$
+
+because no work precedes the unique first intervention. Insert this bound into (18.17) and use the exact passive dual identity. This proves (18.12). Nonnegative prices and the two separate mean caps give (18.13). Every accumulated error is proportional to $\alpha$; no passive baseline error is divided by the chance budget. $\square$
+

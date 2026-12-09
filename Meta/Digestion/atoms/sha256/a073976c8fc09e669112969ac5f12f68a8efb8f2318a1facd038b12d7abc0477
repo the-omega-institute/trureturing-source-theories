@@ -1,0 +1,4 @@
+## 18. Repriced rare-work envelopes and the common quadratic coefficient
+
+Theorem 17.1 identifies the common first-order rare-work gain at every positive joint scale. This section quantifies the finite-row passive supporting prices and passive secants, then reprices the comparison at a nearby exposure. The resulting envelope approximates all four physical policy classes with error $O_U(\alpha\sqrt{A_j})$. Its Taylor expansion gives a common quadratic coefficient and excludes a quadratic feedback advantage when $\sqrt{A_j}=o(\alpha_j)$.
+
