@@ -1,0 +1,21 @@
+## 47. Noisy continuation on the common-edge prism
+
+Use the physical theta prism and the path notation $U_e,P_e,L_e,Q_e,V_v$
+of §§44–46. The oriented source rows are $ab,ac,cb,ad,db$,
+all directed along the three $a$-to-$b$ routes. Use path lengths
+$(2a,2a+1,2a,2a+1)$ with integers $b\ge0$, $a\ge b+1$.
+Here the longer paths and the single-use vertical edges are original
+physical coordinates. The single static substitution budget is $t=a+b$.
+
+Over a modulus $d\ge2$, fix a nonzero residue $\delta$. Read all
+$2a$ segments of $U_{ab}$, with $a$ replies zero and $a$ replies
+$\delta$. On each other path among the $U_e,Q_e$, read $t+1$
+distinct segments with zero replies. This is the fixed prefix
+of length $2a+9(t+1)$ used below. Since $2a>t$ and $t+1\le2a$,
+the target gain is $\alpha=U_{ab}\in\{0,\delta\}$, other target
+coefficients vanish, and exactly $a$ substitutions have already
+been used on any compatible input. The remaining unknown current
+lies on the nuisance prism $K$, with top paths $P_e$, bottom paths
+$L_e$ and the four original verticals. Its boundary is
+$-\alpha\partial U_{ab}$. The gain $H=\alpha$.
+

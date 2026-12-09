@@ -1497,3 +1497,132 @@ Each displayed branch can be realized by a fixed whole corrupted word. Retain th
 The unrestricted gap between 44 and 45 remains open. The new lower bound is the independent Codex CLI proof *Unrestricted short-path obstruction for the native theta prism*, with the fixed-word and finite-seed quantifiers retained.
 
 ## 追加锚（本行以下为增补区）
+
+## 47. Noisy continuation on the common-edge prism
+
+Use the physical theta prism and the path notation $U_e,P_e,L_e,Q_e,V_v$
+of §§44–46. The oriented source rows are $ab,ac,cb,ad,db$,
+all directed along the three $a$-to-$b$ routes. Use path lengths
+$(2a,2a+1,2a,2a+1)$ with integers $b\ge0$, $a\ge b+1$.
+Here the longer paths and the single-use vertical edges are original
+physical coordinates. The single static substitution budget is $t=a+b$.
+
+Over a modulus $d\ge2$, fix a nonzero residue $\delta$. Read all
+$2a$ segments of $U_{ab}$, with $a$ replies zero and $a$ replies
+$\delta$. On each other path among the $U_e,Q_e$, read $t+1$
+distinct segments with zero replies. This is the fixed prefix
+of length $2a+9(t+1)$ used below. Since $2a>t$ and $t+1\le2a$,
+the target gain is $\alpha=U_{ab}\in\{0,\delta\}$, other target
+coefficients vanish, and exactly $a$ substitutions have already
+been used on any compatible input. The remaining unknown current
+lies on the nuisance prism $K$, with top paths $P_e$, bottom paths
+$L_e$ and the four original verticals. Its boundary is
+$-\alpha\partial U_{ab}$. The gain $H=\alpha$.
+
+**Theorem 47.1 (Exact fixed cap and sharp causal growth).**
+Following this prefix, the minimum worst-case additional fixed
+query cap is $4$ at $b=0$ and $12b+2$ at $b\ge1$.
+The adaptive cap is $4$ at $b=0$ and lies in $[7b+2,7b+6]$
+for $b\ge1$. These conclusions hold for pointwise almost-sure
+exact policies with private randomness and a uniform hard cap.
+They hold for recovering the gain, its zero test, or its image
+in a cyclic quotient of order dividing $d$ in which $\delta$
+has nonzero image.
+
+**Proof.** A set of queried horizontal segments gives a nonnegative
+integer weight on each nuisance path. On each vertical its weight
+is zero or one. Let $D$ be the shortest weighted path between
+$A=a^+$ and $B=b^+$. The minimum number of queried coordinates
+that forces $D\ge\ell$ is $4$ for $\ell=1$ and $6\ell-4$ for
+$2\le\ell\le2b+1$. To prove the lower bound, use the potential
+$f(z)=\min(\ell,\operatorname{dist}(A,z))$. It has $f(A)=0$,
+$f(B)=\ell$, and adjacent potential differences bounded by the
+assigned edge weights. The three edge-disjoint top routes cost
+at least $3\ell$. Put $x=f(a^-)$ and $y=\ell-f(b^-)$. Each lies
+in $\{0,1\}$. The three lower routes then cost at least
+$3\max(\ell-x-y,0)$, and the terminal verticals cost at least
+$x+y$. Their sum gives the claimed bound. For $\ell\ge2$ take
+the potentials $0,\ell,1,\ell-1$ at $a^+,b^+,a^-,b^-$ and
+value one at both copies of $c,d$. Taking absolute drops as
+the query counts attains $6\ell-4$ within the physical path
+capacities. For $\ell=1$, query the four edges at $b^+$.
+
+The selected Hamming distance between the two labels is exactly $D$.
+Indeed the support of their current difference must connect $A$ to
+$B$, by summing the divergence over the support component containing
+$A$. Conversely any terminal path closes through $U_{ab}$ to give
+an integral unit-gain cycle. Multiplication by an integral representative
+of $\delta$ realizes the selected weight of the path in the other
+label. Thus fixed correction with $b$ remaining errors needs
+$D\ge2b+1$. At smaller distance the two Hamming balls intersect,
+as seen by splitting the marked path's selected disagreements into
+two sets of size at most $b$. Complete each candidate's other replies
+honestly to obtain legal static whole words with the same transcript.
+
+For the causal lower bound follow zero nuisance replies until the
+first query number $B_0$ at which every terminal path has at least
+$b+1$ hits. Before that point a path cycle in the other label
+can imitate the replies. Thus $B_0\ge6b+2$ for $b\ge1$.
+Choose a terminal path acquiring its $(b+1)$st hit at this query,
+give zero replies before it, and give the path's honest replies
+thereafter. This is a legal whole word for the path input.
+Zero still fits for the next $b-1$ queries, so the cap is at
+least $B_0+b$. All witness completions are fixed static words
+for the deterministic tree in question, since a branch is reproduced
+by answering its queried coordinates and completing honestly.
+For almost-sure exact policies choose one integral lift per residue
+circulation and intersect the finitely many probability-one success
+and cap events over all legal residue words. Any one seed in that
+intersection is a deterministic policy to which the converse applies.
+
+For the upper bound sum divergence at $a^+,a^-$. This determines
+$\alpha$ from the six incident horizontal nuisance coefficients.
+Read fresh copies of each coefficient until one reply occurs $b+1$
+times. A wrong value cannot reach this count, and $2b+1$ copies
+suffice on each path. Across the disjoint paths there are at most
+$b$ wrong replies total, so at most $7b+6$ probes are used.
+At zero residual budget the four-edge physical cut attains four.
+$\square$
+
+**Proposition 47.2 (The native binary continuation).**
+For $a=2,b=1,d=2,\delta=1$, the adaptive cap is exactly eleven
+after the forty-probe prefix. The fixed cap is fourteen.
+
+**Proof.** Use the fourteen nuisance coefficient types. Among their
+binary words enumerate the 256 with divergence confined to the
+two terminals. Each admits an integral lift via the original source
+cycle basis, and its terminal divergence is the label.
+Keep two candidate sets $A_0,A_1$ for zero and one nuisance
+discrepancy. If type $i$ returns $v$, put
+$A'_0=A_0\cap M_i^v$ and
+$A'_1=(A_1\cap M_i^v)\cup(A_0\cap M_i^{1-v})$, where $M_i^v$
+is the subset with honest coordinate $v$. Store used-copy counts
+and decrease the remaining horizon. A terminal state has at most
+one live label. Otherwise the win predicate is the disjunction
+over legal fresh query types of the conjunction over both replies.
+This recurrence is exact because every compatible branch extends
+to a legal static whole word. A type with constant live prediction
+is unnecessary in the worst case. After three reads of a horizontal
+coefficient all live candidates agree on its majority bit.
+The four vertical types have capacity one throughout.
+
+The exact memoized replay gives false at depth ten and true at
+depth eleven. Its generated strategy is also checked on all
+12,800 static binary nuisance worlds with zero or one discrepancy
+on the 49 physical nuisance coordinates. The fixed cap follows
+from Theorem 47.1. $\square$
+[Exact binary game replay](../smith-prism-noisy-47/binary_game.py)
+
+For the same marked torsion realization of base Theorem 5,
+$H_1(X;\mathbb Z)=\mathbb Z/p^K[u]$ and the included cycle has class
+$p^{K-1}H[u]$. Choose precision $p^\ell$ and a unit $\delta$.
+At edge qudit level $p^h$ with $h\ge K$, the two compatible
+whole words lift to cycles with distinct supported CSS labels
+on the same complex and with the same original query counts.
+For $h<K$ the supported label is constant. Thus Theorem 47.1
+transfers to the indicated supported-label and zero-test problems.
+The numerical caps in Proposition 47.2 transfer at binary precision.
+The unrestricted native adaptive problem lies outside the stipulated
+prefix.
+
+## 追加锚（本行以下为增补区）
