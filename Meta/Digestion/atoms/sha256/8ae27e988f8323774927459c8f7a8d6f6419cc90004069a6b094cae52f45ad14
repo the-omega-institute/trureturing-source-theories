@@ -1,0 +1,45 @@
+### 462.6. Relation to the actual central window
+
+The outer box inherited from (461.19) is
+
+$$
+\frac3{25000}<q<\frac{2724999}{50000000},\qquad
+\frac{39}{500}<w<\frac{149}{1000},
+\tag{462.25}
+$$
+
+after removing the eight nested warm sectors of Theorem 461.1 and every
+other applicable published exclusion. It is only an outer bound. The
+physical Gibbs state lies inside it, with $q(D)=1/4097$, $w(D)=1/9$ and
+$\Delta(D)=0$, so uniform strict positivity on the entire box would be
+false. The inherited descending joint cube roots, divided by the second
+root, have the necessary form $(r,1,c,d)$ with
+
+$$
+\frac{49}{25}<r<\frac{51}{25},\qquad
+\frac7{100}<c<\frac15,\qquad \frac4{25}<\frac dc<\frac{41}{50}.
+$$
+
+The replay checks (462.25), the applicable nested warm intervals from
+§461, these full-rank root constraints, the true physical cold-marginal
+cuts, and the signed energy cut at the same seed. In particular its
+physical marginal eigenvalue satisfies
+$\max\{1/32768,(3q_0/4)^3\}<s<\min\{23/1000,q_0\}$ and
+$E_w(\rho_0)<\alpha h(s)/\theta$, and its largest joint eigenvalue is
+less than $1-10^{-6}$. The actual marginal coherence is
+$\rho_{02}-\rho_{13}$ in this signed gauge, not an independently chosen
+parameter. The seed is outside the uniform $q\ge1/25$ and parabolic
+$z\le(q-1/4097)^2/100$ strips of [§163][462-iii]: it has $q_0<1/25$
+and $z=s-(\lambda_3+\lambda_4)>0.000093097339$.
+
+The strict central occupation and root conditions persist in a
+neighborhood of the identity on the orbit, and in a neighborhood of the
+seed in the full tube. Thus the new excluded set has a nonempty continuous
+intersection with the central range. No assertion is made that every
+individual orbit member escaped all historical sufficient conditions.
+The seed's positive sign was already proved in §460; the new results are
+the exact **whole orbit** minimum and its **uniform full matrix tube**.
+The sharp compression and true-marginal results of §§153–175, conditional
+measurement results of §§178–186, and local full-complex Gibbs/root-orbit
+results of [§§402–406][462-vi] retain their stated hypotheses.
+

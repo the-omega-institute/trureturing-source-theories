@@ -1,0 +1,44 @@
+**Theorem 462.2 (full matrix tube, including its boundary).** If
+$R=R^*\in M_4(\mathbb C)$ and, for some such $U$,
+
+$$
+\|R-UR_0U^*\|_{\rm op}\le\frac1{1000000},
+\tag{462.6}
+$$
+
+then $R$ is positive definite, $\rho=R^3/\operatorname{Tr}R^3$ is faithful
+of rank four, and
+
+$$
+\boxed{\Delta(\rho)>\frac1{50000}
++\frac{71}{156}E_w(\rho)+\frac{85}{156}g(\rho).}
+\tag{462.7}
+$$
+
+There is no warm occupation hypothesis in either theorem. The unitaries
+act on states; they do not conjugate the generator or replace the signed
+warm jump. The tube admits every Hermitian perturbation in the stated
+operator-norm ball, including perturbations outside the block algebra.
+Its radius is on the raw scale $R_0=Y_0/160801$, not a distance between
+trace-one densities or between original source observables. Compactness
+of $U(2)\times U(2)$ makes (462.6) equivalent to distance at most this
+radius from the orbit. The closed tube has nonempty interior.
+
+For the original nonzero PSD observable $X$, put $G=D^{1/6}$, $R=GXG$,
+$T=\operatorname{Tr}R^3>0$ and $\rho=R^3/T$. In the notation of (461.6),
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$ and
+$L=L_c+L_w$, with
+$L_t=2K_{J_t}/(1+t^3)+2t^3K_{J_t^*}/(1+t^3)$. The exact transfer is
+
+$$
+\frac98\operatorname{Tr}[R^2GL(X)G]
+-\alpha\{\operatorname{Tr}(R^3\log R^3)-T\log T-\operatorname{Tr}(R^3\log D)\}
+=T\Delta(\rho).
+\tag{462.8}
+$$
+
+Conversely $X=G^{-1}RG^{-1}$ realizes each root above and preserves rank.
+Consequently the whole right sides of (462.5) and (462.7), including
+their warm and signed-gain terms, are multiplied by $T$ for the original
+homogeneous deficit. At $X=0$ that deficit is zero.
+

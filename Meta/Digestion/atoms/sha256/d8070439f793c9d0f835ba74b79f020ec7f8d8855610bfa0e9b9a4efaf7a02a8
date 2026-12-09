@@ -1,0 +1,136 @@
+### 462.5. Uniform full matrix thickening and proof of Theorem 462.2
+
+Set
+
+$$
+f(R)=\operatorname{Tr}(R^3)F\left(\frac{R^3}{\operatorname{Tr}R^3}\right),
+\qquad \varepsilon=\frac1{1000000},\qquad m=\frac7{10},\quad M=33.
+$$
+
+Fix any $S_0=UR_0U^*$ and write $R(u)=S_0+uW$, $0\le u\le1$,
+with $W=W^*$ and $\|W\|_{\rm op}\le\varepsilon$. Equation (462.16) and
+the exact comparisons
+
+$$
+\frac{112801}{160801}-\varepsilon>\frac7{10},\qquad
+32+\frac{48000}{160801}+\varepsilon<33
+$$
+
+put every $R(u)$ in $[mI,MI]$. Thus the entire segment is faithful.
+The case $W=0$ follows already from Theorem 462.1; assume $W\ne0$ in
+the strict differential estimates below.
+Let $A=R(u)^3$, $P=P_cA$, $T=\operatorname{Tr}A$,
+$Q=\operatorname{Tr}(\Pi_0A)$, where $\Pi_0=\operatorname{diag}(1,1,0,0)$,
+and let $dA$ denote differentiation in direction $W$.
+The cube product rule and the unhalved trace norm give
+
+$$
+\|dA\|_1\le3M^2\|W\|_1\le12M^2\|W\|_{\rm op}
+=13068\|W\|_{\rm op},\qquad
+|dQ|\le6M^2\|W\|_{\rm op}=6534\|W\|_{\rm op}.
+\tag{462.19}
+$$
+
+The second estimate uses $\|dA\|_{\rm op}\le3M^2\|W\|_{\rm op}$ and
+$\operatorname{rank}\Pi_0=2$; it applies also to the high block mass.
+Both $T_0$ and $Q_0=T_0q_0$ are invariant under the whole orbit.
+Exact rational comparisons give
+
+$$
+36000<T_0<37000,\qquad
+\frac{Q_0-6534\varepsilon}{T_0+13068\varepsilon}>\frac1{100},\qquad
+\frac{Q_0+6534\varepsilon}{T_0-13068\varepsilon}<\frac{11}{1000}.
+\tag{462.20}
+$$
+
+Consequently $1/100<q=Q/T<11/1000$ along every such segment.
+The homogeneous entropy part of $f$ is
+
+$$
+K(A)=Tk(q)+\operatorname{Tr}(A\log A)-\operatorname{Tr}(P\log P).
+$$
+
+Trace differentiation of $x\log x$, and self-adjointness of the
+pinching map, give
+
+$$
+d[\operatorname{Tr}(A\log A)-\operatorname{Tr}(P\log P)]
+=\operatorname{Tr}[(\log A-\log P)dA].
+$$
+
+The identity terms cancel. Since $m^3I\preceq A,P\preceq M^3I$, both
+logarithms lie in the same operator interval
+$[3\log m\,I,3\log M\,I]$, whence
+
+$$
+\|\log A-\log P\|_{\rm op}\le3\log(M/m)<12.
+\tag{462.21}
+$$
+
+This bound requires no commutativity of $A$ and $P$. The other
+differential is exactly
+
+$$
+d[Tk(q)]=\operatorname{Tr}\left[
+\left\{\log(4097q)\Pi_0+
+\log\left(\frac{4097}{4096}(1-q)\right)\Pi_1\right\}dA\right],
+\qquad \Pi_1=I-\Pi_0.
+$$
+
+On the interval in (462.20), the operator in braces has norm less than
+$4$. Explicit endpoint comparisons used by the replay are
+$\log(4097\cdot11/1000)<4$ and
+$\log(4097\cdot989/(4096\cdot1000))>-4$; the first coefficient is
+positive and the second negative throughout this interval. Together
+with (462.19)–(462.21), this proves
+
+$$
+|dK|<16\cdot13068\|W\|_{\rm op}.
+\tag{462.22}
+$$
+
+The raw cold energy is
+
+$$
+\mathcal E_c^{\rm raw}(R)=\gamma\{
+\operatorname{Tr}[R^3(4096\Pi_0+\Pi_1)]
+-256\operatorname{Tr}(R^2J_cRJ_c^*)
+-16\operatorname{Tr}(RJ_cR^2J_c^*)\}.
+$$
+
+The affine cubic differential is bounded by
+$4096\cdot13068\|W\|_{\rm op}$. Each mixed cubic trace has three
+product-rule terms. Cyclically moving $W$ to the front and using
+$\|J_c\|_{\rm op}=1$, $\|R\|_{\rm op}\le M$ and
+$|\operatorname{Tr}(WB)|\le\|W\|_1\|B\|_{\rm op}$ bounds its differential
+by $3M^2\|W\|_1\le13068\|W\|_{\rm op}$, before its respective
+coefficient $256$ or $16$. Thus, since $\alpha<253/1000$,
+
+$$
+\begin{aligned}
+|df|&<\left[\gamma(4096+256+16)+\frac{253}{1000}\,16\right]
+13068\|W\|_{\rm op}\\
+&=\frac{43145073576}{512125}\|W\|_{\rm op}
+<85000\|W\|_{\rm op}.
+\end{aligned}
+\tag{462.23}
+$$
+
+The orbit proof gives $f(S_0)>T_0/40000$ uniformly in $U$. Integrating
+(462.23) and using $|T-T_0|\le13068\varepsilon$ leaves the explicit
+strict raw margin
+
+$$
+\begin{aligned}
+\frac{T_0}{40000}-85000\varepsilon
+-\frac{T_0+13068\varepsilon}{50000}
+&=\frac{5166862481408734583418433}{51972816030030012500000000}>0.
+\end{aligned}
+\tag{462.24}
+$$
+
+It follows that $f(R)>T/50000$, hence $F(R^3/T)>1/50000$.
+Applying (462.10) to this same physical density proves (462.7).
+Positivity and rank four were established on the whole segment, including
+the closed tube boundary. This proves Theorem 462.2. $\square$
+

@@ -1,0 +1,52 @@
+### 462.7. Exact replay, helper reuse, citations and verification scope
+
+This manuscript transcribes the supplied 9 December 2026 research proof
+`../wu/proof.txt`, SHA-256
+`ba53e806ee688050516b17bc715cb8a996f5009b1002790a26a663e9adc609ba`,
+and its exact certificate. The supplied original replay has SHA-256
+`072fcfa22c150536ee55da3356dfd47cb8b226ffda860ec0249f4e10e0a05aee`;
+the supplied original receipt has SHA-256
+`a3222ed7c4e023d1dc4c4632de400fdd5a206ddca3b133bb9c5e9ef7ddaecc63`.
+The simultaneous rotation formula and its quantitative orbit and tube
+applications are deductions in this research line. Pauli parametrization,
+singular-value optimization, Weyl bounds and trace differentiation are
+classical tools, without an external priority claim for those methods.
+
+The [replay directory](../../wu-cubic-orbit-462) contains the new
+certificate and the arithmetic helper used in §460. The helper has
+SHA-256 `77a147ca34ec7a792254c4a6b8381fad43a9c1f3f5b7b000f5aa65a928a64886`.
+Run the following commands from that directory.
+
+```sh
+python3 -B compression_orbit_replay.py --arithmetic-module exact_pinching_obstruction.py > compression-orbit-receipt.replay.json
+cmp compression-orbit-receipt.json compression-orbit-receipt.replay.json
+```
+
+The finite certificate uses Gaussian-rational matrices and exact Newton
+characteristic polynomials. Rational Sturm isolation proves four simple
+roots in $(0,1)$ for each analyzed matrix, one per disjoint interval,
+with fewer than 2000 subdivision nodes and 195 further bisections per
+isolated root. Spectral projectors enclose positive powers using outward
+rectangular complex intervals on the integer grid $10^{-70}$, with all
+divisors certified nonzero. Integer square and cube roots enclose scalar
+powers. For logarithms, power-of-two reduction precedes a 90-term positive
+atanh series with remainder bounded above by
+$2z^{181}/[181(1-z^2)]$. All displayed signs and tube constants use rational
+endpoint comparisons; floating point is not used for sign admission.
+
+The two literal signed energies are also computed independently by exact
+cubic polynomials in $Y_0$ and checked against spectral-power evaluation.
+The entropies use the joint spectrum and spectra of the **actual** cold
+blocks. The old measured bound is only a negative regression check, never
+a purported negative original deficit. The analytic proofs above establish
+the continuum orbit maximum and tube; a finite receipt alone does not.
+
+Wu supplies the original model, normalization, proposed coefficient and
+one-mode input. The conditional split comes from §461.
+
+[462-wu]: https://arxiv.org/html/2610.33686v1
+[462-lieb]: https://doi.org/10.1016/0001-8708(73)90011-9
+[462-viii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md
+[462-iii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+[462-vi]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md
+

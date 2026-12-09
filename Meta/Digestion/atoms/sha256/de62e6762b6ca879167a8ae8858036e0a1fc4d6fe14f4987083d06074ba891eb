@@ -1,0 +1,11 @@
+**Theorem 462.1 (entire complex cold-block orbit).** For every
+$U=\operatorname{diag}(U_0,U_1)$, where $U_0,U_1$ range independently over
+all of $U(2)$ with arbitrary complex entries, the density
+$\rho_U=UR_0^3U^*/T_0$ is faithful of rank four and satisfies
+
+$$
+\boxed{\Delta(\rho_U)>\frac1{40000}
++\frac{71}{156}E_w(\rho_U)+\frac{85}{156}g(\rho_U).}
+\tag{462.5}
+$$
+

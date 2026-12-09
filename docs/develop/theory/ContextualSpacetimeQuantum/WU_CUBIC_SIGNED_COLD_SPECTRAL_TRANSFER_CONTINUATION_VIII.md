@@ -3357,3 +3357,627 @@ The generator regenerates `certificate-leaves.json`; the verifier reads that fil
 [viii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/a4e737ee70cc697a5e20bc185ddd421b4e92675c/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md
 
 ## 追加锚（本行以下为增补区）
+
+## 462. Exact complex cold-block unitary orbit and a full matrix tube at cubic odds $(2,16)$
+
+Theory · 9 December 2026
+
+This section continues §§460–461 of [signed-transfer VIII][462-viii] at
+Theory revision `22967a32c7237606910e58d86f7d4eba12d104c0`. It proves an
+exact joint optimization of the **two directed cold traces**, and uses the
+true cold pinching entropy to exclude the entire complex cold-block unitary
+orbit of (460.5), together with a full matrix tube of explicit radius.
+The densities in this application have **rank four**. The auxiliary
+rotation cost has rank at most two; this does not restrict density rank.
+The rank-at-most-three exclusions of [continuation III, §§124–135][462-iii]
+are already available and are not new conclusions here.
+
+The original model, conjecture, coefficient and one-qubit inequality are
+Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][462-wu], Theorem 3.1,
+Conjecture 3.14 and Remark 3.15, especially (3.54)–(3.55). The supplied
+9 December 2026 original-source comparison identifies v1; no later version
+or exhaustive external priority claim is used. The new statements concern
+this fixed two-mode cubic system and do not settle the remaining central
+window or Wu's general conjecture.
+
+### 462.1. Physical normalization and the strict orbit and tube statements
+
+Use ordinary trace, natural logarithms, and the cold-first occupation
+basis $00,01,10,11$, indexed $0,1,2,3$. Put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_c=e\otimes I=E_{02}+E_{13},\qquad J_w=Z\otimes e=E_{01}-E_{23},\\
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_{16}\otimes d_2=\frac{\operatorname{diag}(1,8,4096,32768)}{36873},\\
+\gamma_t=\frac9{4(1+t^3)},\qquad \gamma=\gamma_{16}=\frac9{16388},\\
+\alpha=\frac{255}{1456\log2}=\alpha_3^*(12\log2),\qquad
+\alpha_w=\frac9{28\log2}=\alpha_3^*(3\log2),\qquad
+\theta=\frac{71}{156},\quad 1-\theta=\frac{\alpha}{\alpha_w}=\frac{85}{156}.
+\end{gathered}
+\tag{462.1}
+$$
+
+Thus $(2,16)$ means the warm and cold **cube-root Gibbs odds**, with
+physical fields $3\log2$ and $12\log2$. Both literal jumps, their CAR
+signs, and their physical rates remain fixed throughout. For $S\succeq0$,
+
+$$
+E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^*)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^*)\right\}.
+\tag{462.2}
+$$
+
+Write $E_c=E_{16}(\,\cdot\,;J_c)$, $E_w=E_2(\,\cdot\,;J_w)$ and, for
+a complex trace-one PSD density, define
+
+$$
+\begin{gathered}
+\Delta(\rho)=E_c(\rho)+E_w(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D,\\
+q=\rho_{00}+\rho_{11},\qquad b=1-q,\qquad w=\rho_{00}+\rho_{22},\qquad
+P=P_c\rho,\\
+g(\rho)=E_w(\rho;Z\otimes e)-E_w(P;Z\otimes e).
+\end{gathered}
+\tag{462.3}
+$$
+
+Here $P_c$ deletes entries between different cold bits. The two energies
+in $g$ use the same signed warm jump. Positive spectral powers and
+$0\log0=0$ apply at singular ranks. The occupations $q,w$ are actual
+diagonal masses in the named physical basis.
+
+Take the integer root from (460.5), with the explicit raw-root scale
+
+$$
+Y_0=\begin{pmatrix}
+184801&0&239400i&48000\\
+0&369602&24000i&-478800i\\
+-239400i&-24000i&2548816&0\\
+48000&478800i&0&5097632
+\end{pmatrix},\qquad R_0=\frac{Y_0}{160801},\qquad T_0=\operatorname{Tr}R_0^3.
+\tag{462.4}
+$$
+
+**Theorem 462.1 (entire complex cold-block orbit).** For every
+$U=\operatorname{diag}(U_0,U_1)$, where $U_0,U_1$ range independently over
+all of $U(2)$ with arbitrary complex entries, the density
+$\rho_U=UR_0^3U^*/T_0$ is faithful of rank four and satisfies
+
+$$
+\boxed{\Delta(\rho_U)>\frac1{40000}
++\frac{71}{156}E_w(\rho_U)+\frac{85}{156}g(\rho_U).}
+\tag{462.5}
+$$
+
+**Theorem 462.2 (full matrix tube, including its boundary).** If
+$R=R^*\in M_4(\mathbb C)$ and, for some such $U$,
+
+$$
+\|R-UR_0U^*\|_{\rm op}\le\frac1{1000000},
+\tag{462.6}
+$$
+
+then $R$ is positive definite, $\rho=R^3/\operatorname{Tr}R^3$ is faithful
+of rank four, and
+
+$$
+\boxed{\Delta(\rho)>\frac1{50000}
++\frac{71}{156}E_w(\rho)+\frac{85}{156}g(\rho).}
+\tag{462.7}
+$$
+
+There is no warm occupation hypothesis in either theorem. The unitaries
+act on states; they do not conjugate the generator or replace the signed
+warm jump. The tube admits every Hermitian perturbation in the stated
+operator-norm ball, including perturbations outside the block algebra.
+Its radius is on the raw scale $R_0=Y_0/160801$, not a distance between
+trace-one densities or between original source observables. Compactness
+of $U(2)\times U(2)$ makes (462.6) equivalent to distance at most this
+radius from the orbit. The closed tube has nonempty interior.
+
+For the original nonzero PSD observable $X$, put $G=D^{1/6}$, $R=GXG$,
+$T=\operatorname{Tr}R^3>0$ and $\rho=R^3/T$. In the notation of (461.6),
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$ and
+$L=L_c+L_w$, with
+$L_t=2K_{J_t}/(1+t^3)+2t^3K_{J_t^*}/(1+t^3)$. The exact transfer is
+
+$$
+\frac98\operatorname{Tr}[R^2GL(X)G]
+-\alpha\{\operatorname{Tr}(R^3\log R^3)-T\log T-\operatorname{Tr}(R^3\log D)\}
+=T\Delta(\rho).
+\tag{462.8}
+$$
+
+Conversely $X=G^{-1}RG^{-1}$ realizes each root above and preserves rank.
+Consequently the whole right sides of (462.5) and (462.7), including
+their warm and signed-gain terms, are multiplied by $T$ for the original
+homogeneous deficit. At $X=0$ that deficit is zero.
+
+### 462.2. The true cold remainder and the inherited signed split
+
+Define the true pinching entropy and binary cold Gibbs entropy by
+
+$$
+\begin{gathered}
+H=S(P_c\rho)-S(\rho)
+=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}(P_c\rho)\log(P_c\rho),\\
+k(q)=q\log(4097q)+b\log\left(\frac{4097}{4096}b\right),\qquad
+F(\rho)=E_c(\rho)-\alpha[k(q)+H].
+\end{gathered}
+\tag{462.9}
+$$
+
+The exact inherited conditional split (461.8) is
+
+$$
+\Delta(\rho)\ge F(\rho)+\theta E_w(\rho)+(1-\theta)g(\rho),
+\qquad E_w(\rho)\ge0,\quad g(\rho)\ge0.
+\tag{462.10}
+$$
+
+For completeness, write $P_c\rho=\operatorname{diag}(m_0\sigma_0,
+m_1\sigma_1)$, where $m_0=q,m_1=b$, and omit zero-mass blocks.
+The entropy chain rule gives $\Delta=F+C(P)+g$, with
+
+$$
+C(P)=\sum_{m_i>0}m_i
+\{E_2(\sigma_i;e)-\alpha D_{\rm rel}(\sigma_i\Vert d_2)\}.
+$$
+
+Wu's one-qubit inequality gives $C(P)\ge\theta E_w(P)$. Joint trace
+concavity of the mixed positive powers [Lieb][462-lieb] makes $E_t$
+convex. Cold parity $Z\otimes I$ preserves $J_w$; averaging this parity
+therefore gives $E_w(P)\le E_w(\rho)$ and $g\ge0$. Thus
+$C(P)+g\ge\theta E_w(\rho)+(1-\theta)g$. Energy nonnegativity also follows
+directly from
+
+$$
+E_t(S;J)=\gamma_t\sum_{i,k}(t x_i-x_k)^2(t x_i+x_k)|J_{ik}|^2,
+$$
+
+in an eigenbasis of $S^{1/3}$ with eigenvalues $x_i$. Support inclusion
+$\rho\preceq2P_c\rho$ and continuity justify singular boundary cases.
+This is the true entropy split, not the measured entropy relaxation in
+§460. No monotonicity of the full deficit under warm pinching is assumed.
+
+### 462.3. Exact simultaneous optimization of the two directed cold traces
+
+Let $0\ne R\succeq0$, $T=\operatorname{Tr}R^3$, and, for $j=1,2$, set
+$A_j=(R^j)_{00}$ and $B_j=(R^j)_{11}$ in $2\times2$ cold blocks. Write
+
+$$
+A_j=\frac{\operatorname{Tr}A_j}{2}I+a_j\cdot\sigma,\qquad
+B_j=\frac{\operatorname{Tr}B_j}{2}I+b_j\cdot\sigma.
+\tag{462.11}
+$$
+
+All Bloch vectors are real because the blocks are Hermitian. Explicitly,
+$a=(\operatorname{Re}A_{01},-\operatorname{Im}A_{01},(A_{00}-A_{11})/2)$
+in the usual Pauli convention. This parametrizes general complex Hermitian
+blocks and places no real-matrix restriction on physical states.
+
+Define the Gram determinants and joint cost invariants
+
+$$
+\begin{aligned}
+c_a&=\|a_1\|^2\|a_2\|^2-(a_1\cdot a_2)^2\ge0,\\
+c_b&=\|b_1\|^2\|b_2\|^2-(b_1\cdot b_2)^2\ge0,\\
+N&=256^2\|a_2\|^2\|b_1\|^2+16^2\|a_1\|^2\|b_2\|^2
++8192(a_1\cdot a_2)(b_1\cdot b_2),\\
+C_0&=128\operatorname{Tr}(A_2)\operatorname{Tr}(B_1)
++8\operatorname{Tr}(A_1)\operatorname{Tr}(B_2),\\
+\mathcal U_*(R)&=\frac{C_0+2\sqrt{N+8192\sqrt{c_ac_b}}}{T}.
+\end{aligned}
+\tag{462.12}
+$$
+
+Here $N\ge0$ is a squared Frobenius norm. Every square root has its
+nonnegative meaning, including degenerate cases.
+
+**Lemma 462.3 (attained joint two-directed-trace formula).** Over all
+$U=\operatorname{diag}(U_0,U_1)$, with arbitrary $U_0,U_1\in U(2)$,
+
+$$
+\max_U\frac{
+256\operatorname{Tr}[(UR^2U^*)_{00}(URU^*)_{11}]
++16\operatorname{Tr}[(URU^*)_{00}(UR^2U^*)_{11}]}{T}
+=\mathcal U_*(R).
+\tag{462.13}
+$$
+
+This is the maximum of the sum with its two distinct coefficients, rather
+than the sum of separately optimized traces.
+
+*Proof.* The two $A$ Bloch vectors rotate by the same rotation under
+$U_0$, and the two $B$ vectors by the same rotation under $U_1$. The
+$SU(2)$ adjoint representation realizes every relative rotation in
+$SO(3)$. Using $\operatorname{Tr}(AB)=\operatorname{Tr}A\operatorname{Tr}B/2
++2a\cdot b$, the numerator is $C_0+2\operatorname{Tr}(MO)$, up to
+transposing the relative rotation, where
+
+$$
+M=256a_2b_1^{\mathsf T}+16a_1b_2^{\mathsf T},\qquad
+\operatorname{rank}M\le2.
+$$
+
+Let $s_1,s_2$ be its two possibly nonzero singular values. The
+singular-vector trace bound gives
+$\operatorname{Tr}(MO)\le s_1+s_2$. To attain the bound, use the singular
+vectors to align the two nonzero directions; choose the sign on the null
+direction to make the attaining orthogonal matrix have determinant $+1$.
+This costs nothing in the trace. Hence the maximum over $SO(3)$ is exactly
+$s_1+s_2$, and it is physically attained by qubit unitaries.
+
+Direct expansion gives $s_1^2+s_2^2=\|M\|_F^2=N$. For independent vector
+pairs, the two-column factorization of $M$ and the two-by-two
+Cauchy–Binet formula give
+$s_1s_2=256\cdot16\sqrt{c_ac_b}$. If a pair is dependent, both sides
+vanish, or equivalently the identity follows by continuity. Therefore
+
+$$
+s_1+s_2=\sqrt{N+8192\sqrt{c_ac_b}}.
+$$
+
+This proves (462.12)–(462.13), including degeneracies and every density
+rank. The null singular direction ensures that no nonphysical reflection
+has been substituted for a qubit unitary. $\square$
+
+**Lemma 462.4 (exact cold-orbit minimum).** For $\rho=R^3/T$, put
+
+$$
+F_*(R)=\gamma[1+4095q-\mathcal U_*(R)]
+-\alpha[k(q)+S(P_c\rho)-S(\rho)].
+\tag{462.14}
+$$
+
+Then $F_*(R)=\min_U F(U\rho U^*)$, with the minimum attained. Every
+member of this orbit satisfies
+
+$$
+\Delta(U\rho U^*)\ge F_*(R)+\frac{71}{156}E_w(U\rho U^*)
++\frac{85}{156}g(U\rho U^*).
+\tag{462.15}
+$$
+
+*Proof.* Expansion of the literal $J_c=e\otimes I$ gives
+
+$$
+E_c(\rho)=\gamma\left[4096q+b
+-\frac{256\operatorname{Tr}(A_2B_1)+16\operatorname{Tr}(A_1B_2)}{T}\right].
+$$
+
+The occupation $q$, the joint spectrum, and the spectra of the two actual
+diagonal blocks of $\rho$ are invariant under cold-block conjugation.
+Thus $k(q)$ and the true entropy $H$ are invariant. Lemma 462.3 minimizes
+the energy exactly, and (462.10) supplies the rest. $\square$
+
+All four compression matrices in these formulas come from **one** root
+$R$. The exact attainment statement does not optimize independently
+chosen, possibly incompatible spectral or marginal data. It uses the
+actual common physical eigenframe and the whole complex unitary group.
+
+### 462.4. Exact seed constants and proof of the entire-orbit bound
+
+Deleting just the disjoint Hermitian pairs $(03)$ and $(12)$ from $Y_0$
+leaves two warm-labeled blocks $S$ and $2ZSZ$, where
+$S=\left(\begin{smallmatrix}184801&239400i\\-239400i&2548816\end{smallmatrix}\right)$.
+Its trace and determinant are $17\cdot160801$ and $16\cdot160801^2$.
+The resulting four eigenvalues are $160801(1,2,16,32)$. The deleted
+matrix has operator norm $48000$, so Weyl's inequality gives
+
+$$
+\frac{112801}{160801}I\preceq R_0
+\preceq\left(32+\frac{48000}{160801}\right)I.
+\tag{462.16}
+$$
+
+In particular every orbit member is faithful of density rank four.
+Also $\operatorname{Im}(Y_{02}Y_{21}Y_{13}Y_{30})
+=-132047677440000000000\ne0$, so diagonal occupation rephasing cannot
+make this seed real. Arbitrary complex block unitaries are allowed
+regardless of this additional property.
+
+Exact cubing and rational polynomial energy evaluation give
+
+$$
+\begin{gathered}
+T_0=\frac{153353046841223732073}{4157825282402401},\qquad
+q_0=\frac{175182682876154401}{17039227426802636897},\qquad
+w_0=\frac{17050355815922636897}{153353046841223732073},\\
+E_c(\rho_0)=\frac{86704665651942570000}{4106453809859435492177},\qquad
+E_w(\rho_0)=\frac{3462933600000000}{17039227426802636897},\qquad
+\rho_0=R_0^3/T_0.
+\end{gathered}
+\tag{462.17}
+$$
+
+For the invariants of (462.12), the exact replay records
+
+$$
+\begin{gathered}
+c_a=\frac{4791465214058802545280000000000}{17287511078984605626766090564801},\qquad
+c_b=\frac{428921425484987604664320000000000}{17287511078984605626766090564801},\\
+N=\frac{3542267929096154468096452484178968641536}{17287511078984605626766090564801},\qquad
+C_0=\frac{595767562121739517440}{4157825282402401}.
+\end{gathered}
+\tag{462.18}
+$$
+
+Both Gram determinants are positive, so the auxiliary rotation cost in
+this fixture has rank exactly two. The density still has rank four.
+
+The following endpoints are exact rationals displayed as decimals with
+denominator $10^{12}$; they are outward enclosures, not floating-point
+sign tests. Here $F_{\rm sep}$ replaces the joint maximum by
+$[C_0+512\|a_2\|\|b_1\|+32\|a_1\|\|b_2\|]/T_0$.
+
+| Quantity at the seed | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: |
+| Exact orbit minimum $F_*(R_0)$ | 0.000026200415 | 0.000026200416 |
+| Separate-rearrangement bound $F_{\rm sep}$ | 0.000025058431 | 0.000025058432 |
+| Actual cold remainder $F(\rho_0)$ | 0.000029832258 | 0.000029832259 |
+| Joint directed-trace maximum $\mathcal U_*(R_0)$ | 4.661190152059 | 4.661190152060 |
+| Separate directed-trace upper bound | 4.663269578228 | 4.663269578229 |
+| True cold pinching entropy $H$ | 0.054975723199 | 0.054975723200 |
+| Binary cold Gibbs entropy $k(q_0)$ | 0.028470778355 | 0.028470778356 |
+| Actual signed warm gain $g(\rho_0)$ | 0.000113194808 | 0.000113194809 |
+| Right side of (462.15) at $\rho_0$ | 0.000180374152 | 0.000180374153 |
+| Actual original deficit $\Delta(\rho_0)$ | 0.000184190729 | 0.000184190730 |
+| §460 measured/full-warm/signed-gain bound $B_E$ | −0.001058349180 | −0.001058349179 |
+| Measured entropy excess $h(q_0)-I_{q_0}(v)-H$ | 0.001650139462 | 0.001650139463 |
+| Physical cold marginal least eigenvalue $s$ | 0.000336643783 | 0.000336643784 |
+| True-marginal displacement $s-(\lambda_3+\lambda_4)$ | 0.000093097339 | 0.000093097340 |
+| Descending joint-root ratio $r$ | 1.999993915213 | 1.999993915214 |
+| Descending joint-root ratio $c$ | 0.124959234492 | 0.124959234493 |
+| Descending low-root ratio $d/c$ | 0.498160249409 | 0.498160249410 |
+
+In the displacement row $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$
+are the descending joint density eigenvalues. The quantity $I_q(v)$ and
+$v=\|(\sqrt\rho)_{01}\|_{\rm HS}^2$ are exactly those of §460.
+
+In particular $F_*(R_0)>1/40000$ and
+$F_*(R_0)-F_{\rm sep}>1/1000000$. Lemma 462.4 now proves Theorem 462.1
+for **every** $U_0,U_1\in U(2)$, retaining the physical $E_w$ and signed
+$g$ of each orbit member. No sampling is used to exhaust the unitary
+group. The measured certificate remains below $-1/1000$ at this same
+positive-deficit seed; its negative value is not a negative Wu deficit.
+Keeping the actual pinching entropy makes a material difference here.
+
+### 462.5. Uniform full matrix thickening and proof of Theorem 462.2
+
+Set
+
+$$
+f(R)=\operatorname{Tr}(R^3)F\left(\frac{R^3}{\operatorname{Tr}R^3}\right),
+\qquad \varepsilon=\frac1{1000000},\qquad m=\frac7{10},\quad M=33.
+$$
+
+Fix any $S_0=UR_0U^*$ and write $R(u)=S_0+uW$, $0\le u\le1$,
+with $W=W^*$ and $\|W\|_{\rm op}\le\varepsilon$. Equation (462.16) and
+the exact comparisons
+
+$$
+\frac{112801}{160801}-\varepsilon>\frac7{10},\qquad
+32+\frac{48000}{160801}+\varepsilon<33
+$$
+
+put every $R(u)$ in $[mI,MI]$. Thus the entire segment is faithful.
+The case $W=0$ follows already from Theorem 462.1; assume $W\ne0$ in
+the strict differential estimates below.
+Let $A=R(u)^3$, $P=P_cA$, $T=\operatorname{Tr}A$,
+$Q=\operatorname{Tr}(\Pi_0A)$, where $\Pi_0=\operatorname{diag}(1,1,0,0)$,
+and let $dA$ denote differentiation in direction $W$.
+The cube product rule and the unhalved trace norm give
+
+$$
+\|dA\|_1\le3M^2\|W\|_1\le12M^2\|W\|_{\rm op}
+=13068\|W\|_{\rm op},\qquad
+|dQ|\le6M^2\|W\|_{\rm op}=6534\|W\|_{\rm op}.
+\tag{462.19}
+$$
+
+The second estimate uses $\|dA\|_{\rm op}\le3M^2\|W\|_{\rm op}$ and
+$\operatorname{rank}\Pi_0=2$; it applies also to the high block mass.
+Both $T_0$ and $Q_0=T_0q_0$ are invariant under the whole orbit.
+Exact rational comparisons give
+
+$$
+36000<T_0<37000,\qquad
+\frac{Q_0-6534\varepsilon}{T_0+13068\varepsilon}>\frac1{100},\qquad
+\frac{Q_0+6534\varepsilon}{T_0-13068\varepsilon}<\frac{11}{1000}.
+\tag{462.20}
+$$
+
+Consequently $1/100<q=Q/T<11/1000$ along every such segment.
+The homogeneous entropy part of $f$ is
+
+$$
+K(A)=Tk(q)+\operatorname{Tr}(A\log A)-\operatorname{Tr}(P\log P).
+$$
+
+Trace differentiation of $x\log x$, and self-adjointness of the
+pinching map, give
+
+$$
+d[\operatorname{Tr}(A\log A)-\operatorname{Tr}(P\log P)]
+=\operatorname{Tr}[(\log A-\log P)dA].
+$$
+
+The identity terms cancel. Since $m^3I\preceq A,P\preceq M^3I$, both
+logarithms lie in the same operator interval
+$[3\log m\,I,3\log M\,I]$, whence
+
+$$
+\|\log A-\log P\|_{\rm op}\le3\log(M/m)<12.
+\tag{462.21}
+$$
+
+This bound requires no commutativity of $A$ and $P$. The other
+differential is exactly
+
+$$
+d[Tk(q)]=\operatorname{Tr}\left[
+\left\{\log(4097q)\Pi_0+
+\log\left(\frac{4097}{4096}(1-q)\right)\Pi_1\right\}dA\right],
+\qquad \Pi_1=I-\Pi_0.
+$$
+
+On the interval in (462.20), the operator in braces has norm less than
+$4$. Explicit endpoint comparisons used by the replay are
+$\log(4097\cdot11/1000)<4$ and
+$\log(4097\cdot989/(4096\cdot1000))>-4$; the first coefficient is
+positive and the second negative throughout this interval. Together
+with (462.19)–(462.21), this proves
+
+$$
+|dK|<16\cdot13068\|W\|_{\rm op}.
+\tag{462.22}
+$$
+
+The raw cold energy is
+
+$$
+\mathcal E_c^{\rm raw}(R)=\gamma\{
+\operatorname{Tr}[R^3(4096\Pi_0+\Pi_1)]
+-256\operatorname{Tr}(R^2J_cRJ_c^*)
+-16\operatorname{Tr}(RJ_cR^2J_c^*)\}.
+$$
+
+The affine cubic differential is bounded by
+$4096\cdot13068\|W\|_{\rm op}$. Each mixed cubic trace has three
+product-rule terms. Cyclically moving $W$ to the front and using
+$\|J_c\|_{\rm op}=1$, $\|R\|_{\rm op}\le M$ and
+$|\operatorname{Tr}(WB)|\le\|W\|_1\|B\|_{\rm op}$ bounds its differential
+by $3M^2\|W\|_1\le13068\|W\|_{\rm op}$, before its respective
+coefficient $256$ or $16$. Thus, since $\alpha<253/1000$,
+
+$$
+\begin{aligned}
+|df|&<\left[\gamma(4096+256+16)+\frac{253}{1000}\,16\right]
+13068\|W\|_{\rm op}\\
+&=\frac{43145073576}{512125}\|W\|_{\rm op}
+<85000\|W\|_{\rm op}.
+\end{aligned}
+\tag{462.23}
+$$
+
+The orbit proof gives $f(S_0)>T_0/40000$ uniformly in $U$. Integrating
+(462.23) and using $|T-T_0|\le13068\varepsilon$ leaves the explicit
+strict raw margin
+
+$$
+\begin{aligned}
+\frac{T_0}{40000}-85000\varepsilon
+-\frac{T_0+13068\varepsilon}{50000}
+&=\frac{5166862481408734583418433}{51972816030030012500000000}>0.
+\end{aligned}
+\tag{462.24}
+$$
+
+It follows that $f(R)>T/50000$, hence $F(R^3/T)>1/50000$.
+Applying (462.10) to this same physical density proves (462.7).
+Positivity and rank four were established on the whole segment, including
+the closed tube boundary. This proves Theorem 462.2. $\square$
+
+### 462.6. Relation to the actual central window
+
+The outer box inherited from (461.19) is
+
+$$
+\frac3{25000}<q<\frac{2724999}{50000000},\qquad
+\frac{39}{500}<w<\frac{149}{1000},
+\tag{462.25}
+$$
+
+after removing the eight nested warm sectors of Theorem 461.1 and every
+other applicable published exclusion. It is only an outer bound. The
+physical Gibbs state lies inside it, with $q(D)=1/4097$, $w(D)=1/9$ and
+$\Delta(D)=0$, so uniform strict positivity on the entire box would be
+false. The inherited descending joint cube roots, divided by the second
+root, have the necessary form $(r,1,c,d)$ with
+
+$$
+\frac{49}{25}<r<\frac{51}{25},\qquad
+\frac7{100}<c<\frac15,\qquad \frac4{25}<\frac dc<\frac{41}{50}.
+$$
+
+The replay checks (462.25), the applicable nested warm intervals from
+§461, these full-rank root constraints, the true physical cold-marginal
+cuts, and the signed energy cut at the same seed. In particular its
+physical marginal eigenvalue satisfies
+$\max\{1/32768,(3q_0/4)^3\}<s<\min\{23/1000,q_0\}$ and
+$E_w(\rho_0)<\alpha h(s)/\theta$, and its largest joint eigenvalue is
+less than $1-10^{-6}$. The actual marginal coherence is
+$\rho_{02}-\rho_{13}$ in this signed gauge, not an independently chosen
+parameter. The seed is outside the uniform $q\ge1/25$ and parabolic
+$z\le(q-1/4097)^2/100$ strips of [§163][462-iii]: it has $q_0<1/25$
+and $z=s-(\lambda_3+\lambda_4)>0.000093097339$.
+
+The strict central occupation and root conditions persist in a
+neighborhood of the identity on the orbit, and in a neighborhood of the
+seed in the full tube. Thus the new excluded set has a nonempty continuous
+intersection with the central range. No assertion is made that every
+individual orbit member escaped all historical sufficient conditions.
+The seed's positive sign was already proved in §460; the new results are
+the exact **whole orbit** minimum and its **uniform full matrix tube**.
+The sharp compression and true-marginal results of §§153–175, conditional
+measurement results of §§178–186, and local full-complex Gibbs/root-orbit
+results of [§§402–406][462-vi] retain their stated hypotheses.
+
+### 462.7. Exact replay, helper reuse, citations and verification scope
+
+This manuscript transcribes the supplied 9 December 2026 research proof
+`../wu/proof.txt`, SHA-256
+`ba53e806ee688050516b17bc715cb8a996f5009b1002790a26a663e9adc609ba`,
+and its exact certificate. The supplied original replay has SHA-256
+`072fcfa22c150536ee55da3356dfd47cb8b226ffda860ec0249f4e10e0a05aee`;
+the supplied original receipt has SHA-256
+`a3222ed7c4e023d1dc4c4632de400fdd5a206ddca3b133bb9c5e9ef7ddaecc63`.
+The simultaneous rotation formula and its quantitative orbit and tube
+applications are deductions in this research line. Pauli parametrization,
+singular-value optimization, Weyl bounds and trace differentiation are
+classical tools, without an external priority claim for those methods.
+
+The [replay directory](../../wu-cubic-orbit-462) contains the new
+certificate and the arithmetic helper used in §460. The helper has
+SHA-256 `77a147ca34ec7a792254c4a6b8381fad43a9c1f3f5b7b000f5aa65a928a64886`.
+Run the following commands from that directory.
+
+```sh
+python3 -B compression_orbit_replay.py --arithmetic-module exact_pinching_obstruction.py > compression-orbit-receipt.replay.json
+cmp compression-orbit-receipt.json compression-orbit-receipt.replay.json
+```
+
+The finite certificate uses Gaussian-rational matrices and exact Newton
+characteristic polynomials. Rational Sturm isolation proves four simple
+roots in $(0,1)$ for each analyzed matrix, one per disjoint interval,
+with fewer than 2000 subdivision nodes and 195 further bisections per
+isolated root. Spectral projectors enclose positive powers using outward
+rectangular complex intervals on the integer grid $10^{-70}$, with all
+divisors certified nonzero. Integer square and cube roots enclose scalar
+powers. For logarithms, power-of-two reduction precedes a 90-term positive
+atanh series with remainder bounded above by
+$2z^{181}/[181(1-z^2)]$. All displayed signs and tube constants use rational
+endpoint comparisons; floating point is not used for sign admission.
+
+The two literal signed energies are also computed independently by exact
+cubic polynomials in $Y_0$ and checked against spectral-power evaluation.
+The entropies use the joint spectrum and spectra of the **actual** cold
+blocks. The old measured bound is only a negative regression check, never
+a purported negative original deficit. The analytic proofs above establish
+the continuum orbit maximum and tube; a finite receipt alone does not.
+
+Wu supplies the original model, normalization, proposed coefficient and
+one-mode input. The conditional split comes from §461.
+
+[462-wu]: https://arxiv.org/html/2610.33686v1
+[462-lieb]: https://doi.org/10.1016/0001-8708(73)90011-9
+[462-viii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md
+[462-iii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+[462-vi]: https://github.com/the-omega-institute/trureturing-source-theories/blob/22967a32c7237606910e58d86f7d4eba12d104c0/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md
+
+## 追加锚（本行以下为增补区）
