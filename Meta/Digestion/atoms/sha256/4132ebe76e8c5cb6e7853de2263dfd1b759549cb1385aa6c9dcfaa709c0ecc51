@@ -1,0 +1,30 @@
+**Theorem 101.1 (Physical layer capacities and joint energy).** Put $I_p(v)=D_{\rm Bern}(v\Vert p)$ for $0\le v<p$ and $I_p(v)=0$ for $p\le v\le1$. With $C_m=c_\times^{-2B}e^{-ET-2NI_p(m/N)}$ and $L_m=r_T\kappa^{2m}/4$, the original pair obeys
+
+$$
+F(q)\le J\sum_{m=0}^{N}\min\{C_m,L_m q^2\},
+\qquad
+K_u\le \tfrac12 J^{3/2}\sqrt{r_T}\, c_\times^{-B}e^{-ET/2}(1-p+p\kappa)^N
+\tag{101.1}
+$$
+
+for $q>0$ and $u\ge0$. For $N=0$ use $NI_p(m/N)=0$. The estimates also hold on the genuine parity output and the central substates of Definition 94.1 with the corresponding original sectors and spectra.
+
+*Proof.* At the seven-edge cuts inside the true blocks let $P_m$ be the orthogonal projection onto the union of all cut tuples and actual witness-plane patterns with exactly $m$ informative windows. The residual edges remain part of their true blocks. The projections are real, sum to the identity, and preserve endpoints and global directed-count parity by Lemma 100.2. In the original class eigenbases define $Y_{m,ab}=\langle a_a,P_m b_b\rangle$ and $Z_m=\sum_{ab}\lambda_a\mu_b|Y_{m,ab}|^2$. The physical local class lines have cosine at most $\kappa$ in each informative plane, and complementary overlaps have operator norm at most one. Tensoring over a fixed pattern and cut tuple and using their orthogonality gives $\|Y_m\|_{\rm op}\le\kappa^m$. The actual class supports, including the supports of the central substates, are contained in the corresponding physical class spans. Thus $\|Y_m\|_{\rm HS}^2\le r_T\kappa^{2m}$ with the sum over the original sectors.
+
+For a fixed pair of frames let $a_{m,z,\epsilon}=\langle v_{0,z,\epsilon},P_m v_{h,z,\epsilon}\rangle$ be the actual cross amplitude for endpoint tuple $z$ and, when present, genuine parity mask $\epsilon$. The local factors in Lemma 100.2 show $a_{m,z,\epsilon}\ge0$. The same one-window Perron comparison as (100.17), before its Chernoff optimization, gives
+
+$$
+\sum_{m,z,\epsilon}\xi^m a_{m,z,\epsilon}
+\le c_\times^{-B}\rho^T(1-p+p\xi)^N,\qquad 0\le\xi\le1,
+$$
+
+where $\rho$ is the Perron value of the fixed pair's Hellinger matrix. Indeed the transformed $U+\xi I$ moment has column sum at most $1-p+p\xi$ on each window and each true block retains its own stationary preparation. Optimize $\xi^{-m}(1-p+p\xi)^N$ to bound the single layer, with the limit at $\xi=0$ when $m=0$. Squaring the sum of nonnegative amplitudes bounds the sum of their squares. Integrating against the original independent priors, using $\rho^{2T}\le e^{-ET}$, yields $Z_m\le C_m$. The same pre-integration argument with $\xi=\kappa$ yields
+
+$$
+\sum_m \kappa^{2m} Z_m\le c_\times^{-2B}e^{-ET}(1-p+p\kappa)^{2N}.
+$$
+
+For central substates apply the two termwise trace comparisons of Lemma 100.3 to each projection.
+
+The layer contribution in the original floor denominator is at most $Z_m$, and it is at most $L_mq^2$ by $\lambda_a\mu_b/(x_{ab}+q)^2\le1/4$. Apply Cauchy–Schwarz to $Y=\sum_mY_m$ in this weighted norm for the first bound of (101.1). In the energy norm use $\lambda_a\mu_b/(x_{ab}+u)\le\sqrt{\lambda_a\mu_b}/2$ and Cauchy–Schwarz over $(a,b)$ to bound the squared energy norm of $Y_m$ by $\frac12\sqrt{r_T}\,\kappa^m\sqrt{Z_m}$. Cauchy–Schwarz over the $J$ layers, followed by the joint moment bound, gives the second part of (101.1). $\square$
+

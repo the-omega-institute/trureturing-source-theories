@@ -1,0 +1,40 @@
+**Theorem 101.2 (Strict improvement over the optimized cutoff).** For every specified $B=o(T)$ true segmented sequence, (101.1) gives a guaranteed energy exponent $\min\{E,E/2+\chi_h\}$, where
+
+$$
+\chi_h=-\tfrac17\log(1-p+p\kappa).
+$$
+
+For the original unpinched pair with the accepted small-floor bound $F(q)\le A_Tq+A_Te^{-cT}$ on $[e^{-ET},1]$, where $A_T=\exp(-ET+o(T))$, the guaranteed exponent is
+
+$$
+\min\{E,E/2+\Gamma_h(c)\},
+\qquad
+\Gamma_h(c)=\min_{0\le v\le p}\left\{\tfrac{v}{7}(-\log\kappa)+
+\max\left\{\tfrac c2,\tfrac{D_{\rm Bern}(v\Vert p)}7\right\}\right\}.
+\tag{101.2}
+$$
+
+This improves the corresponding optimized cutoff in Theorem 100.6 strictly whenever its exponent is below $E$, using the same $\kappa$ and the same $c$. For Haar priors the exponent transfers to the original minimax risk through the physical collective effect of base Proposition 20.1. The bound with $c=0$ applies directly to the genuine parity and central energies of Definition 94.1, and the Haar comparison of Corollary 94.5 transfers the capped rate to the corresponding dyadic energy.
+
+*Proof.* Along such a sequence $N=T/7+O(B)$ and $B+\log J+\log r_T=o(T)$, which gives the first assertion. For the remainder bound write $b_T=A_Te^{-cT}$ and $Z=\operatorname{Tr}(AC)$ for the unpinched source overlap. For $q\in[e^{-ET},1]$, combine the two bounds with $\min\{b_T,\sum u_m\}\le\sum \min\{b_T,u_m\}$ to get
+
+$$
+F(q)\le A_Tq+\sum_m\min\{b_T,JC_m,JL_mq^2\}.
+$$
+
+Integrate $F(q)\,dq/q^2$ over the positive half-line to obtain $K_0$. Use $F(q)\le r_Tq^2/4$ below $e^{-ET}$ and $F(q)\le Z$ above one. Since $\int_0^\infty\min(C,Lq^2)\,dq/q^2=2\sqrt{CL}$, the result is
+
+$$
+K_0\le r_T e^{-ET}/4+ETA_T+Z+2\sum_m\sqrt{JL_m\min\{b_T,JC_m\}}.
+$$
+
+The accepted Haar quadratic small-floor bound also allows $A_T$ in place of $ETA_T$. The original source gives $Z\le e^{-ET+O(B)}$. Taking exponents of the $O(T)$ terms gives (101.2), since the grid $m/N$ becomes dense and the expression beyond $p$ has its minimum at $p$.
+
+For strict comparison put $L(v)=v(-\log\kappa)/7$ and $d(v)=D_{\rm Bern}(v\Vert p)/7$. The previous improvement above $E/2$ before capping is $\max_{0\le v\le p}\min\{c/2+L(v),d(v)\}$. When its capped value is below $E$, the graphs cross at a unique $v_o\in(0,p)$ with common value $A$. This follows from $d(0)\ge p/7>E/2$ using the bounds of §100, and $c/2<E/2$. For $v<v_o$ the expression in (101.2) exceeds $A$ because $d(v)>A$. At $v=v_o$ it equals $A+L(v_o)>A$. For $v>v_o$ it exceeds $A$ by $c/2+L(v)>A$. Compactness gives the strict improvement. For $c=0$, minimizing $L(v)+d(v)$ gives $\chi_h$, attained at $p\kappa/(1-p+p\kappa)$.
+
+For the measurement conclusion apply the real supported square-root effect of base Proposition 20.1 to the actual Haar full mixtures. Its equal-prior error is bounded by $4K_0$, and the Haar Loewner comparison multiplies the worst conditional error by at most $C_h(T+1)$. Corollary 94.5 compares these physical energies with the central and dyadic energies at the stated capped exponent. $\square$
+
+At $h=1$ the rational bound $\chi_1\ge p\beta_{\rm pl}/14$ strictly exceeds the optimized basic cutoff improvement above $E/2$. Here $\kappa^2=1-\beta_{\rm pl}$ as in §100. For an exact upper bound on the old improvement split at $v_0=39783/1000000$. On $v\le v_0$, bound $L(v)\le v_0\beta_{\rm pl}/[14(1-\beta_{\rm pl})]$. On $v\ge v_0$, bound $d(v)\le(p-v_0)^2/[14v_0(1-v_0)]$ using the second derivative of Bernoulli relative entropy on $[v_0,p]$. Both bounds are at most $14949881177/148977895934408000000$, which is strictly smaller than $p\beta_{\rm pl}/14$. [Exact replay](../mps-informative-layers-101/replay.py)
+
+The comparison advances the bound for the same original model at each fixed contrast. Its full-rate criterion is $\Gamma_h(c_h)\ge E/2$. The missing small-$s$ floor estimate remains open.
+

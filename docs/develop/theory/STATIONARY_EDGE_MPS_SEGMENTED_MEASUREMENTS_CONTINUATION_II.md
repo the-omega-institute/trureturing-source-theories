@@ -737,3 +737,86 @@ The bandwidth-two multiplication operators of §99 still require control in the 
 The derivation and separate audit are dated 10 December 2026 at Theory pin `364c86a4a837c3310f64ba1da35d90b0bdace64f`. The [exact replay](../mps-weighted-cross-source-100/replay.py) checks every local endpoint/parity cell and the rational transfer, entropy and gain comparisons. The [independent replay](../mps-weighted-cross-source-100/independent-replay.py) reconstructs the actual profile-average vectors over all $6561$ vertex words, verifies all $36$ planes and their exact projector entry sums, and obtains the universal complementary-transfer ratio $556913360598611/643631001108480<1$. The recorded audit reports a successful exact replay and independently verifies the weighted-source and integration arguments. These are mathematical and finite exact-arithmetic checks; they do not constitute Lean/kernel verification or official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 101. Informative layers improve the optimized physical energy bound
+
+Keep the fixed contrast $0<h\le1$, true segmented supply, original priors, and witness planes of §100. Use the original eigenvalues $\lambda_a,\mu_b$ and normalized eigenvectors $a_a,b_b$ sector by sector, with all endpoint and parity masses included. Put $x_{ab}=\lambda_a+\mu_b$, $Y_{ab}=\langle a_a,b_b\rangle$, and
+
+$$
+F(q)=\sum_{ab}\frac{\lambda_a\mu_b|Y_{ab}|^2q^2}{(x_{ab}+q)^2},
+\qquad K_u=\sum_{ab}\frac{\lambda_a\mu_b|Y_{ab}|^2}{x_{ab}+u}.
+$$
+
+Terms with zero eigenvalue product contribute zero. Set $N=\sum_b\lfloor\ell_b/7\rfloor$, $J=N+1$, $p=p_\times$, $E=E_{\rm pair}(h)$, and $\kappa=\kappa_{\rm plane}(h)$ as in §100. Use $r_T$ for the sum, over sectors, of the smaller class rank. This is bounded by $9^B\binom{T+8}{8}$ as in Theorem 100.6. The finite estimates below permit every supply of true stationary blocks and arbitrary independent Borel frame priors.
+
+**Theorem 101.1 (Physical layer capacities and joint energy).** Put $I_p(v)=D_{\rm Bern}(v\Vert p)$ for $0\le v<p$ and $I_p(v)=0$ for $p\le v\le1$. With $C_m=c_\times^{-2B}e^{-ET-2NI_p(m/N)}$ and $L_m=r_T\kappa^{2m}/4$, the original pair obeys
+
+$$
+F(q)\le J\sum_{m=0}^{N}\min\{C_m,L_m q^2\},
+\qquad
+K_u\le \tfrac12 J^{3/2}\sqrt{r_T}\, c_\times^{-B}e^{-ET/2}(1-p+p\kappa)^N
+\tag{101.1}
+$$
+
+for $q>0$ and $u\ge0$. For $N=0$ use $NI_p(m/N)=0$. The estimates also hold on the genuine parity output and the central substates of Definition 94.1 with the corresponding original sectors and spectra.
+
+*Proof.* At the seven-edge cuts inside the true blocks let $P_m$ be the orthogonal projection onto the union of all cut tuples and actual witness-plane patterns with exactly $m$ informative windows. The residual edges remain part of their true blocks. The projections are real, sum to the identity, and preserve endpoints and global directed-count parity by Lemma 100.2. In the original class eigenbases define $Y_{m,ab}=\langle a_a,P_m b_b\rangle$ and $Z_m=\sum_{ab}\lambda_a\mu_b|Y_{m,ab}|^2$. The physical local class lines have cosine at most $\kappa$ in each informative plane, and complementary overlaps have operator norm at most one. Tensoring over a fixed pattern and cut tuple and using their orthogonality gives $\|Y_m\|_{\rm op}\le\kappa^m$. The actual class supports, including the supports of the central substates, are contained in the corresponding physical class spans. Thus $\|Y_m\|_{\rm HS}^2\le r_T\kappa^{2m}$ with the sum over the original sectors.
+
+For a fixed pair of frames let $a_{m,z,\epsilon}=\langle v_{0,z,\epsilon},P_m v_{h,z,\epsilon}\rangle$ be the actual cross amplitude for endpoint tuple $z$ and, when present, genuine parity mask $\epsilon$. The local factors in Lemma 100.2 show $a_{m,z,\epsilon}\ge0$. The same one-window Perron comparison as (100.17), before its Chernoff optimization, gives
+
+$$
+\sum_{m,z,\epsilon}\xi^m a_{m,z,\epsilon}
+\le c_\times^{-B}\rho^T(1-p+p\xi)^N,\qquad 0\le\xi\le1,
+$$
+
+where $\rho$ is the Perron value of the fixed pair's Hellinger matrix. Indeed the transformed $U+\xi I$ moment has column sum at most $1-p+p\xi$ on each window and each true block retains its own stationary preparation. Optimize $\xi^{-m}(1-p+p\xi)^N$ to bound the single layer, with the limit at $\xi=0$ when $m=0$. Squaring the sum of nonnegative amplitudes bounds the sum of their squares. Integrating against the original independent priors, using $\rho^{2T}\le e^{-ET}$, yields $Z_m\le C_m$. The same pre-integration argument with $\xi=\kappa$ yields
+
+$$
+\sum_m \kappa^{2m} Z_m\le c_\times^{-2B}e^{-ET}(1-p+p\kappa)^{2N}.
+$$
+
+For central substates apply the two termwise trace comparisons of Lemma 100.3 to each projection.
+
+The layer contribution in the original floor denominator is at most $Z_m$, and it is at most $L_mq^2$ by $\lambda_a\mu_b/(x_{ab}+q)^2\le1/4$. Apply Cauchy–Schwarz to $Y=\sum_mY_m$ in this weighted norm for the first bound of (101.1). In the energy norm use $\lambda_a\mu_b/(x_{ab}+u)\le\sqrt{\lambda_a\mu_b}/2$ and Cauchy–Schwarz over $(a,b)$ to bound the squared energy norm of $Y_m$ by $\frac12\sqrt{r_T}\,\kappa^m\sqrt{Z_m}$. Cauchy–Schwarz over the $J$ layers, followed by the joint moment bound, gives the second part of (101.1). $\square$
+
+**Theorem 101.2 (Strict improvement over the optimized cutoff).** For every specified $B=o(T)$ true segmented sequence, (101.1) gives a guaranteed energy exponent $\min\{E,E/2+\chi_h\}$, where
+
+$$
+\chi_h=-\tfrac17\log(1-p+p\kappa).
+$$
+
+For the original unpinched pair with the accepted small-floor bound $F(q)\le A_Tq+A_Te^{-cT}$ on $[e^{-ET},1]$, where $A_T=\exp(-ET+o(T))$, the guaranteed exponent is
+
+$$
+\min\{E,E/2+\Gamma_h(c)\},
+\qquad
+\Gamma_h(c)=\min_{0\le v\le p}\left\{\tfrac{v}{7}(-\log\kappa)+
+\max\left\{\tfrac c2,\tfrac{D_{\rm Bern}(v\Vert p)}7\right\}\right\}.
+\tag{101.2}
+$$
+
+This improves the corresponding optimized cutoff in Theorem 100.6 strictly whenever its exponent is below $E$, using the same $\kappa$ and the same $c$. For Haar priors the exponent transfers to the original minimax risk through the physical collective effect of base Proposition 20.1. The bound with $c=0$ applies directly to the genuine parity and central energies of Definition 94.1, and the Haar comparison of Corollary 94.5 transfers the capped rate to the corresponding dyadic energy.
+
+*Proof.* Along such a sequence $N=T/7+O(B)$ and $B+\log J+\log r_T=o(T)$, which gives the first assertion. For the remainder bound write $b_T=A_Te^{-cT}$ and $Z=\operatorname{Tr}(AC)$ for the unpinched source overlap. For $q\in[e^{-ET},1]$, combine the two bounds with $\min\{b_T,\sum u_m\}\le\sum \min\{b_T,u_m\}$ to get
+
+$$
+F(q)\le A_Tq+\sum_m\min\{b_T,JC_m,JL_mq^2\}.
+$$
+
+Integrate $F(q)\,dq/q^2$ over the positive half-line to obtain $K_0$. Use $F(q)\le r_Tq^2/4$ below $e^{-ET}$ and $F(q)\le Z$ above one. Since $\int_0^\infty\min(C,Lq^2)\,dq/q^2=2\sqrt{CL}$, the result is
+
+$$
+K_0\le r_T e^{-ET}/4+ETA_T+Z+2\sum_m\sqrt{JL_m\min\{b_T,JC_m\}}.
+$$
+
+The accepted Haar quadratic small-floor bound also allows $A_T$ in place of $ETA_T$. The original source gives $Z\le e^{-ET+O(B)}$. Taking exponents of the $O(T)$ terms gives (101.2), since the grid $m/N$ becomes dense and the expression beyond $p$ has its minimum at $p$.
+
+For strict comparison put $L(v)=v(-\log\kappa)/7$ and $d(v)=D_{\rm Bern}(v\Vert p)/7$. The previous improvement above $E/2$ before capping is $\max_{0\le v\le p}\min\{c/2+L(v),d(v)\}$. When its capped value is below $E$, the graphs cross at a unique $v_o\in(0,p)$ with common value $A$. This follows from $d(0)\ge p/7>E/2$ using the bounds of §100, and $c/2<E/2$. For $v<v_o$ the expression in (101.2) exceeds $A$ because $d(v)>A$. At $v=v_o$ it equals $A+L(v_o)>A$. For $v>v_o$ it exceeds $A$ by $c/2+L(v)>A$. Compactness gives the strict improvement. For $c=0$, minimizing $L(v)+d(v)$ gives $\chi_h$, attained at $p\kappa/(1-p+p\kappa)$.
+
+For the measurement conclusion apply the real supported square-root effect of base Proposition 20.1 to the actual Haar full mixtures. Its equal-prior error is bounded by $4K_0$, and the Haar Loewner comparison multiplies the worst conditional error by at most $C_h(T+1)$. Corollary 94.5 compares these physical energies with the central and dyadic energies at the stated capped exponent. $\square$
+
+At $h=1$ the rational bound $\chi_1\ge p\beta_{\rm pl}/14$ strictly exceeds the optimized basic cutoff improvement above $E/2$. Here $\kappa^2=1-\beta_{\rm pl}$ as in §100. For an exact upper bound on the old improvement split at $v_0=39783/1000000$. On $v\le v_0$, bound $L(v)\le v_0\beta_{\rm pl}/[14(1-\beta_{\rm pl})]$. On $v\ge v_0$, bound $d(v)\le(p-v_0)^2/[14v_0(1-v_0)]$ using the second derivative of Bernoulli relative entropy on $[v_0,p]$. Both bounds are at most $14949881177/148977895934408000000$, which is strictly smaller than $p\beta_{\rm pl}/14$. [Exact replay](../mps-informative-layers-101/replay.py)
+
+The comparison advances the bound for the same original model at each fixed contrast. Its full-rate criterion is $\Gamma_h(c_h)\ge E/2$. The missing small-$s$ floor estimate remains open.
+
+## 追加锚（本行以下为增补区）
