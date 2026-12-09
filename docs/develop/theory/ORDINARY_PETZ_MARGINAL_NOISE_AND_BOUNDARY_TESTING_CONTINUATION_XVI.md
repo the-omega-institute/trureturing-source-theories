@@ -4406,3 +4406,145 @@ Omit this branch if $t=0$. The sum of the failure reference marginals is $tQ$, s
 For (1019.3), telescoping bounds the tensor error by $N$ times the one-copy error. Also each relevant pair of compared states contains the same positive kept contribution of mass $1-t$ and each failure contribution has trace $t$. Their tensor powers contain the same positive all-kept contribution of mass $(1-t)^N$, which gives the other bound. For strict-score transfer use $e_M=e-e_{\rm tail}>\sqrt{6+\eta/2}\sqrt\Delta$ and $\Delta_M\le\Delta$. The finite output and residual positivity rule out $\Delta_M=0$ by equality in relative-entropy data processing. Finally Cauchy–Schwarz on the discarded weights gives $e_{\rm tail}^2\le t\sum_{v\notin V_0}p_v e_v^2\le Ct\Delta_{\rm tail}$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1020. Resolvent rigidity and finite compression for noncommuting retained qubit flags
+
+All spaces are finite dimensional. Use the actual retained qubit marginals $P,Q$ of the source $\rho$ and reference $\sigma$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $Y=\sqrt{\sigma}(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt{\sigma}$ for its ordinary Petz return. The score at positive loss is $\|\rho-Y\|_1^2/\Delta$. Fix $\kappa,\omega>0$ and impose
+$$
+ Q\ge\kappa I,\qquad \|[P,Q]\|_2\ge\omega .
+\tag{1020.1}
+$$
+Here $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The source marginal $P$ may be singular. All logarithms are natural and all trace norms are unhalved.
+
+**Theorem 1020.1 (Weighted product rigidity).** Define $W=(\rho_E+\sigma_E)/2$, $\Omega=I_R\otimes W$, and $\mathcal J=L_\Omega+R_\Omega$ on the Hilbert–Schmidt space over $\mathcal H_R\otimes\operatorname{supp}W$. There is a constant $C=C(\kappa,\omega)$ such that
+$$
+ \|\mathcal J^{-1/2}(\rho-P\otimes W)\|_2^2+
+ \|\mathcal J^{-1/2}(\sigma-Q\otimes W)\|_2^2\le C\Delta.
+\tag{1020.2}
+$$
+In particular the sum of the ordinary trace distances to those two products is at most $\sqrt{8C\Delta}$. In the common classical-flag case write $\rho=\bigoplus_i A_i$, $\sigma=\bigoplus_i B_i$, $w_i=(\operatorname{Tr} A_i+\operatorname{Tr}B_i)/2$, and $S_i=A_i/w_i$, $T_i=B_i/w_i$, deleting $w_i=0$. Then
+$$
+ \sum_i w_i\bigl(\|S_i-P\|_2^2+\|T_i-Q\|_2^2\bigr)\le 2C\Delta.
+\tag{1020.3}
+$$
+
+*Proof.* For $u>0$ set $K_u=(L_Q+uR_P)^{-1}P$. For arbitrary complex $2\times2$ matrices $A,B$ define
+$$
+ \mathcal E_u(A,B)=A-BK_u-uK_uA .
+$$
+We first identify the common kernel of $\mathcal E_u$ for $u=1,2,3,4$. If $P>0$, let $q_l,p_k$ denote the distinct eigenvalues of $Q,P$ and use the rank-one eigenprojections $Q_l,J_k$. Both spectra are simple by (1020.1). Every product $Q_lJ_k$ is nonzero, since a shared eigenvector would diagonalize both matrices. Put $b_{lk}=q_l/p_k$. The identity $\sum_{lk}Q_lJ_k=I$ gives
+$$
+ \mathcal E_u(A,B)=\sum_{lk}\frac{b_{lk}Q_lJ_k A-BQ_lJ_k}{u+b_{lk}} .
+\tag{1020.4}
+$$
+Clearing the distinct denominators yields degree at most three. Thus the four vanishing values imply the vanishing of every residue. The smallest and largest ratios are individually simple. Their residues show that $B$ is diagonal in the $Q$ basis and $A$ is diagonal in the $P$ basis. Indeed equality of $B|q_l\rangle\langle p_k|$ and $b_{lk}|q_l\rangle\langle p_k|A$ implies the respective left and right eigenvector identities, and the extreme pairs use both indices on either side. Even at a repeated ratio, the remaining residue is a sum of scalar multiples of the distinct $|q_l\rangle\langle p_k|$. These form a matrix basis, so every scalar coefficient vanishes. Thus $A=cP$, $B=cQ$.
+
+If $P$ has rank one, $K_u=\sum_l Q_lP/(u+q_l)$. The numerator after clearing denominators has degree at most two. Vanishing at the four shifts implies vanishing for every $u>0$, and $u\to\infty$ gives $A=PA$. Each of the two distinct residues now satisfies $BQ_lP=q_l Q_l P A$. Since both $Q_lP$ are nonzero rank-one operators, their row identities imply $\langle p| A=c\langle p|$ for a unit vector $p$ spanning $P$. With $A=PA$ this is $A=cP$. Their column identities give $B=cQ$. These proofs use complex linearity and apply to arbitrary $A,B$.
+
+On the fixed subspace $\operatorname{Tr}(A+B)=0$ the map of the four samples is therefore injective. The least singular value there is bounded below uniformly by compactness of (1020.1). The Sylvester solution $K_u$ is continuous even at a rank change of $P$, since $Q\ge\kappa I$ gives $L_Q+uR_P\ge\kappa I$ on retained matrices. Subtracting $s(P,Q)$ with $s=\operatorname{Tr}(A+B)/2$ leaves every sample invariant. This proves the uniform finite matrix bound
+$$
+ \|A-sP\|_2^2+\|B-sQ\|_2^2
+ \le C_1\sum_{u=1}^4\|\mathcal E_u(A,B)\|_2^2 .
+\tag{1020.5}
+$$
+
+For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The full-space identity of Theorem 209.1 applies when $\sigma$ is singular. On the ambient Hilbert–Schmidt space $\rho$ belongs to the range of $M_u$, and hence so does $E_u$. The two off-diagonal blocks relative to the reference support supply the two Schwarz terms of the adjoint restricted to that support.
+
+The positive block estimate $\rho\le 2I_R\otimes\rho_E$, and the same estimate for $\sigma$, follow by applying Cauchy–Schwarz to the two positive block rows in a retained orthonormal basis. Thus $M_u\le 4\max(1,u)\mathcal J$. The variational formula for the supported inverse then gives
+$$
+ \|\mathcal J^{-1/2}E_u\|_2^2\le 4\max(1,u)G(u).
+\tag{1020.6}
+$$
+In an eigenbasis of $W$ with positive eigenvalues $w_a$, use (1020.5) on each environmental matrix entry of the two joint states with weight $(w_a+w_b)^{-1}$. The scalar $s$ in that entry is exactly $W_{ab}$. The weights commute with all retained multiplications in the four tests. Summing gives (1020.2). For a Hermitian $H$, trace duality and Cauchy–Schwarz give $\|H\|_1\le 2\|\mathcal J^{-1/2} H\|_2$ on the restricted support because $\operatorname{Tr}\Omega=2$ and the sign of $H$ is a contraction. This proves the trace statement. In the common classical-flag case $W$ has weights $w_i$ and only diagonal entries occur. The weighted squared sum in (1020.2) is half the sum in (1020.3). $\square$
+
+**Theorem 1020.2 (Actual bounded-output grouping).** In the common classical-flag case of Theorem 1020.1 fix $D_*>0$ and $a>0$. There is a number $k=k(\kappa,\omega,D_*,a)$ such that for every physical pair with $0<\Delta\le D_*$ a deterministic grouping of the original environment flags into at most $k$ outputs satisfies
+$$
+ \|\rho-D_M(M\rho)\|_1\le a\sqrt\Delta,\qquad
+ 0\le\Delta_M\le\Delta,\qquad D_M(Y_M)=Y .
+\tag{1020.7}
+$$
+Here $M$ is the grouping acting with the retained identity, $D_M$ is the supported ordinary reference Petz decoder completed off its support, and $Y_M$ is the recomputed ordinary return. No positive lower bound on a conditional eigenvalue or flag probability enters $k$. For a strict input score above $6+\eta$, $\eta>0$, one may take $D_*=2/3$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ to obtain a compressed score above $6+\eta/2$.
+
+*Proof.* For any cell $b$ use averages $\bar S_b,\bar T_b$ under $\lambda_i=w_i/\sum_{j\in b} w_j$. Its normalized decoder branches are $\sqrt{\lambda_i}V_i$ with $V_i=\sqrt{T_i}\,\bar T_b^{-1/2}$ on the support. We have $\operatorname{supp}S_i\subseteq\operatorname{supp}T_i\subseteq\operatorname{supp}\bar T_b$. They satisfy $\sum_{i\in b}\lambda_i V_i^*V_i=\Pi_{\bar T_b}$. The conditional decoder therefore contracts the trace norm of supported Hermitian input. Its decoded source block is $w_i V_i\bar S_b V_i^*$ and the same identity gives the exact benchmark transport by substituting the recomputed return. The grouping is environmental, so it preserves both marginals and makes the true loss nonincreasing by data processing.
+
+For small losses put $r_i=(\|S_i-P\|_2^2+\|T_i-Q\|_2^2)^{1/2}$ and use (1020.3). Group the labels with $\|T_i-Q\|_2>\kappa/2$ into one cell. Their total $w_i$ mass is at most $8C\Delta/\kappa^2$. The decoded source and original source on that cell both have the original cell source mass, at most twice its $w_i$ mass. The contribution to the source error is therefore $O_{\kappa,\omega}(\Delta)$.
+
+On all other labels $T_i,\bar T_b\ge \kappa I/2$. The Sylvester identity for the square-root difference yields $\|V_i-I\|\le C_\kappa\|T_i-\bar T_b\|_2$. Since $\|\bar S_b\|_1\le2$ and $\|V_i\|$ is bounded in terms of $\kappa$, their total error is bounded by a constant times
+$$
+ \sum_i w_i\bigl(\|S_i-\bar S_{b(i)}\|_2+\|T_i-\bar T_{b(i)}\|_2\bigr).
+$$
+Place the remaining labels with $r_i>R\sqrt\Delta$ in one separate cell. Averaging and (1020.3) bound its contribution by $O_{\kappa,\omega}(\sqrt\Delta/R)$. The other pairs have normalized directions $((S_i-P),(T_i-Q))/\sqrt\Delta$ in a ball of radius $R$ of real dimension eight. A finite Euclidean net of radius $\epsilon$ defines a deterministic grouping with within-cell diameter at most $2\epsilon\sqrt\Delta$. Its error contribution is $O_\kappa(\epsilon\sqrt\Delta)$. Choosing $R$ large, $\epsilon$ small and finally a cutoff $\Delta_0>0$ small gives error at most $a\sqrt\Delta$ for $\Delta\le\Delta_0$, with a fixed number of output cells.
+
+For $\Delta_0\le\Delta\le D_*$ we give a uniform absolute bound at any prescribed accuracy. On each original block let $H_i$ project onto eigenvalues of $T_i$ at least $\tau\in(0,1)$ and put $S_i^+=H_i S_i H_i$. The entropy identity
+$$
+ \sum_i w_i\operatorname{Tr}S_i(\log S_i-\log T_i)
+   =D(\rho\Vert\sigma)\le D_*+\log(1/\kappa)
+$$
+bounds the small-reference source mass $\sum_i w_i\operatorname{Tr}S_i(I-H_i)$ by $C(\kappa,D_*)/|\log\tau|$. Convexity of $x\log x$ and $\sum_i w_i\operatorname{Tr}S_i=1$ give $\sum_i w_i\operatorname{Tr} S_i\log S_i\ge-\log 2$. On the reference support, $-\log T_i\ge |\log\tau|(I-H_i)-(\log 2)I$ since $T_i\le2I$. The state support inclusion removes all zero reference terms. Splitting the off-diagonal parts of $S_i$ by the two projections and applying Hilbert–Schmidt Cauchy–Schwarz therefore gives
+$$
+ \sum_i w_i\|S_i-S_i^+\|_1\le C'|\log\tau|^{-1/2}.
+$$
+Define $D_i=T_i^{-1/2}S_i^+T_i^{-1/2}$, with $0\le D_i\le 2I/\tau$. Group by a finite net of both $D_i$ and $T_i$, so each cell has a common Hermitian representative $D_b$ with $\|D_b-D_i\|\le\epsilon$ and $\|T_i-\bar T_b\|_1\le 2\epsilon$. The representatives can be chosen among the occupied matrices, hence $\|D_b\|\le2/\tau$. Set $U_i=\sqrt{T_i}D_b\sqrt{T_i}$ and $U_b'=\sqrt{\bar T_b}D_b\sqrt{\bar T_b}$. Then $V_i U_b' V_i^*=U_i$ by supported root cancellation. The weighted error between $S_i$ and $U_i$ is at most $C'|\log\tau|^{-1/2}+2\epsilon$. The Powers–Størmer square-root inequality gives the additional estimate
+$$
+ \|U_i-U_b'\|_1\le C''\tau^{-1}\sqrt\epsilon.
+$$
+Using the weighted decoder contraction, the total source error is bounded by twice the weighted error between $S_i$ and $U_i$, plus $C''\tau^{-1}\sqrt\epsilon$. Take $\tau$ small and then $\epsilon$ small to make it at most $a\sqrt{\Delta_0}$. The number of cells of both nets is bounded in a fixed finite-dimensional space by the displayed radii and accuracies, proving (1020.7).
+
+For a strict input the full trace norm is at most two, so $\Delta<2/3$. Contractivity of $D_M$ and (1020.7) give a compressed residual exceeding $\sqrt{6+\eta/2}\sqrt\Delta$. If the compressed loss were zero, equality in data processing would force the compressed residual to vanish. Thus the asserted strict transfer follows. $\square$
+
+The four-sample argument uses the physical loss representation of §§180–182 and tests both conditional matrices simultaneously. Its weighted form applies to coherent quantum environments. The bounded-output conclusion uses classical flags with scalar environmental blocks. For fixed nonzero margins in (1020.1) it covers arbitrary conditional support changes at all loss scales. The spectral collapse of $Q$ and the vanishing retained commutator are separate limits of the matrix constant in (1020.5).
+
+## 追加锚（本行以下为增补区）
+
+## 1021. Removing the retained spectral floor at small loss
+
+Keep the notation of §1020 with $Q>0$ and $\|[P,Q]\|_2\ge\omega>0$. No positive lower eigenvalue bound is imposed on either retained density. Subscripts $H,L$ denote their larger and smaller eigenvalues and the corresponding rank-one projections or unit eigenvectors, with $Q_\nu,J_\nu$ the projections of $Q,P$ respectively.
+
+**Theorem 1021.1 (Uniform rigidity through simultaneous collapse).** The weighted rigidity (1020.2) holds with a constant depending only on $\omega$.
+
+*Proof.* It suffices to prove a uniform bound in (1020.5), since the physical sample estimate (1020.6) is independent of both retained spectra. Assume that there is a sequence of retained pairs satisfying the commutator condition and unit matrix pairs in the fixed trace-sum-zero subspace whose four sample values tend to zero. Pass to limits of the density matrices and the matrix pairs. The limit commutator remains nonzero. Both limiting densities have simple spectra, and all overlaps of the two limiting eigenbases are nonzero. The spectral projections therefore converge. When the limit $Q$ is faithful, the compactness argument of §1020 already applies. Suppose its limit is rank one.
+
+If the limiting $P$ is faithful, the limit of $K_u$ has two distinct positive poles $1/p_H,1/p_L$ beside the zero pole. The residues at the two positive poles force $B Q_H$ to be scalar on its column and $A$ to be diagonal in the $P$ basis with entries $c p_k$. The zero pole forces $BQ_L=0$. Thus the limiting kernel is $A=cP,B=cQ$. Here the numerator after clearing denominators has degree at most three, so the four samples determine that it vanishes identically.
+
+If both limits are pure, pass further to a limit $b\in[0,\infty]$ of $q_L/p_L$, with value $\infty$ for $p_L=0$. For every positive $u$, the limiting trial matrix is
+$$
+ K_u^{(b)}=\frac{Q_H J_H}{u+1}+\frac{Q_L J_H}{u}
+                    +\frac{Q_L J_L}{u+b},
+\tag{1021.1}
+$$
+with the last term omitted at $b=\infty$. There are at most three distinct finite denominators. The numerator of $A-BK_u^{(b)}-uK_u^{(b)}A$ has degree at most three, so four zeros force the rational function to vanish. The large-$u$ limit forces $J_L A=0$. Indeed, the limit is $Q_HJ_L A$ if $b<\infty$, and $J_L A$ otherwise, and $Q_HJ_L$ is nonzero on the one-dimensional range of $J_L$. The residue at zero gives $BQ_L=0$: when $b=0$ it yields $BQ_L=0$ directly, and otherwise it yields $BQ_LJ_H=0$ with $Q_LJ_H\ne0$. The residue at one then reduces to $BQ_H J_H=Q_HJ_H A$, including at $b=1$, since the term involving $Q_LJ_L$ vanishes. Its row identity and $J_H A=A$ give $A=cJ_H$ and its column identity gives $B=cQ_H$. This is again exactly the product line.
+
+The fixed trace-sum-zero condition now contradicts the unit norm of the limiting matrix pair. This proves the uniform (1020.5), and applying (1020.6) entrywise gives the result. $\square$
+
+**Theorem 1021.2 (Flag compression through retained spectral collapse).** For each $\omega,a>0$ there are $k<\infty$ and $\Delta_0>0$, depending only on $\omega,a$, such that every common classical-flag pair with $Q>0$, $\|[P,Q]\|_2\ge\omega$ and $0<\Delta\le\Delta_0$ admits the actual bounded-output grouping in (1020.7) with at most $k$ flags. This includes simultaneous collapse of $P$ and $Q$ and conditional support changes. The same strict-score transfer holds on this loss range.
+
+*Proof.* Use the paired weights and $S_i,T_i$ of (1020.3), and put $U_i=\sqrt{T_i}Q^{-1/2}$. By Theorem 1021.1 the sum in (1020.3) is still $O_\omega(\Delta)$. The supported ordinary amplitude estimate in the proof of §909, in its adjoint orientation, gives
+$$
+ \sum_i w_i\|\sqrt{S_i}-U_i\sqrt P\|_2^2\le C_2\Delta
+\tag{1021.2}
+$$
+with an absolute constant. The high $Q$ column satisfies
+$$
+ (\sqrt{T_i}+\sqrt{q_H}I)(\sqrt{T_i}-\sqrt Q)|q_H\rangle
+       =(T_i-Q)|q_H\rangle ,
+$$
+whence $\|(U_i-I)|q_H\rangle\|\le q_H^{-1}\|T_i-Q\|_2$. Similarly $\|(\sqrt{S_i}-\sqrt P)|p_H\rangle\|\le p_H^{-1/2}\|S_i-P\|_2$. Both large eigenvalues are at least $1/2$. Applying (1021.2) to the high $P$ column controls $\sum_i w_i\|(U_i-I)|p_H\rangle\|^2$ by $O_\omega(\Delta)$. The two unit columns $|q_H\rangle,|p_H\rangle$ constitute a uniformly conditioned basis: in the $Q$ eigenbasis,
+$$
+ \|[P,Q]\|_2
+ =\sqrt2(p_H-p_L)(q_H-q_L)|\langle q_L,p_H\rangle|\,|\langle q_H,p_H\rangle|,
+$$
+so $|\langle q_L,p_H\rangle|\ge\omega/\sqrt2$. We obtain
+$$
+ \sum_i w_i\bigl(\|S_i-P\|_2^2+\|U_i-I\|_2^2\bigr)\le C_\omega\Delta.
+\tag{1021.3}
+$$
+
+Set $F_i=U_i^*U_i=Q^{-1/2}T_iQ^{-1/2}$. Group all labels with $\|U_i-I\|_2>1/4$ into one cell. Their total source mass is $O_\omega(\Delta)$ by (1021.3) and $\operatorname{Tr}S_i\le2$. Both the original and decoded source on that cell have this same mass, giving source error $O_\omega(\Delta)$. On the remaining cells $F_i$ and $\bar F_b=\sum_{i\in b}\lambda_i F_i$ have spectra in $[9/16,25/16]$. Since $\bar T_b=\sqrt Q\bar F_b\sqrt Q$, comparison of $F_i$ and $\bar F_b$ gives a relative-order estimate between $T_i$ and $\bar T_b$ with coefficient $C\|F_i-\bar F_b\|_2$. Lemma 193.3 yields
+$$
+ \|\sqrt{T_i}\bar T_b^{-1/2}-I\|\le C\|F_i-\bar F_b\|_2.
+$$
+For large values of the right-hand norm this follows from the uniform relative upper order and the triangle inequality, and for small ones it follows from the two-sided estimate of that lemma. Thus the same trace decoder argument as in §1020 bounds the remaining error by a constant times the weighted mean deviations of $S_i,F_i$ from their cell averages.
+
+On these good labels $\|F_i-I\|_2\le C\|U_i-I\|_2$. Group the normalized tail where $(\|S_i-P\|_2^2+\|F_i-I\|_2^2)^{1/2}>R\sqrt\Delta$ into one cell. Its error is $O_\omega(\sqrt\Delta/R)$ by (1021.3). Use a radius-$\epsilon$ net on the radius-$R$ ball of the remaining normalized pairs $(S_i-P,F_i-I)/\sqrt\Delta$. This gives error $O(\epsilon\sqrt\Delta)$ and a fixed cell count. Taking $R$ large, $\epsilon$ small, and $\Delta_0$ small proves (1020.7) with constants independent of the retained spectra. The decoder and score assertions of Theorem 1020.2 apply to the actual grouped pair. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,31 @@
+**Theorem 1021.2 (Flag compression through retained spectral collapse).** For each $\omega,a>0$ there are $k<\infty$ and $\Delta_0>0$, depending only on $\omega,a$, such that every common classical-flag pair with $Q>0$, $\|[P,Q]\|_2\ge\omega$ and $0<\Delta\le\Delta_0$ admits the actual bounded-output grouping in (1020.7) with at most $k$ flags. This includes simultaneous collapse of $P$ and $Q$ and conditional support changes. The same strict-score transfer holds on this loss range.
+
+*Proof.* Use the paired weights and $S_i,T_i$ of (1020.3), and put $U_i=\sqrt{T_i}Q^{-1/2}$. By Theorem 1021.1 the sum in (1020.3) is still $O_\omega(\Delta)$. The supported ordinary amplitude estimate in the proof of §909, in its adjoint orientation, gives
+$$
+ \sum_i w_i\|\sqrt{S_i}-U_i\sqrt P\|_2^2\le C_2\Delta
+\tag{1021.2}
+$$
+with an absolute constant. The high $Q$ column satisfies
+$$
+ (\sqrt{T_i}+\sqrt{q_H}I)(\sqrt{T_i}-\sqrt Q)|q_H\rangle
+       =(T_i-Q)|q_H\rangle ,
+$$
+whence $\|(U_i-I)|q_H\rangle\|\le q_H^{-1}\|T_i-Q\|_2$. Similarly $\|(\sqrt{S_i}-\sqrt P)|p_H\rangle\|\le p_H^{-1/2}\|S_i-P\|_2$. Both large eigenvalues are at least $1/2$. Applying (1021.2) to the high $P$ column controls $\sum_i w_i\|(U_i-I)|p_H\rangle\|^2$ by $O_\omega(\Delta)$. The two unit columns $|q_H\rangle,|p_H\rangle$ constitute a uniformly conditioned basis: in the $Q$ eigenbasis,
+$$
+ \|[P,Q]\|_2
+ =\sqrt2(p_H-p_L)(q_H-q_L)|\langle q_L,p_H\rangle|\,|\langle q_H,p_H\rangle|,
+$$
+so $|\langle q_L,p_H\rangle|\ge\omega/\sqrt2$. We obtain
+$$
+ \sum_i w_i\bigl(\|S_i-P\|_2^2+\|U_i-I\|_2^2\bigr)\le C_\omega\Delta.
+\tag{1021.3}
+$$
+
+Set $F_i=U_i^*U_i=Q^{-1/2}T_iQ^{-1/2}$. Group all labels with $\|U_i-I\|_2>1/4$ into one cell. Their total source mass is $O_\omega(\Delta)$ by (1021.3) and $\operatorname{Tr}S_i\le2$. Both the original and decoded source on that cell have this same mass, giving source error $O_\omega(\Delta)$. On the remaining cells $F_i$ and $\bar F_b=\sum_{i\in b}\lambda_i F_i$ have spectra in $[9/16,25/16]$. Since $\bar T_b=\sqrt Q\bar F_b\sqrt Q$, comparison of $F_i$ and $\bar F_b$ gives a relative-order estimate between $T_i$ and $\bar T_b$ with coefficient $C\|F_i-\bar F_b\|_2$. Lemma 193.3 yields
+$$
+ \|\sqrt{T_i}\bar T_b^{-1/2}-I\|\le C\|F_i-\bar F_b\|_2.
+$$
+For large values of the right-hand norm this follows from the uniform relative upper order and the triangle inequality, and for small ones it follows from the two-sided estimate of that lemma. Thus the same trace decoder argument as in §1020 bounds the remaining error by a constant times the weighted mean deviations of $S_i,F_i$ from their cell averages.
+
+On these good labels $\|F_i-I\|_2\le C\|U_i-I\|_2$. Group the normalized tail where $(\|S_i-P\|_2^2+\|F_i-I\|_2^2)^{1/2}>R\sqrt\Delta$ into one cell. Its error is $O_\omega(\sqrt\Delta/R)$ by (1021.3). Use a radius-$\epsilon$ net on the radius-$R$ ball of the remaining normalized pairs $(S_i-P,F_i-I)/\sqrt\Delta$. This gives error $O(\epsilon\sqrt\Delta)$ and a fixed cell count. Taking $R$ large, $\epsilon$ small, and $\Delta_0$ small proves (1020.7) with constants independent of the retained spectra. The decoder and score assertions of Theorem 1020.2 apply to the actual grouped pair. $\square$
+

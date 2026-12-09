@@ -1,0 +1,16 @@
+**Theorem 1021.1 (Uniform rigidity through simultaneous collapse).** The weighted rigidity (1020.2) holds with a constant depending only on $\omega$.
+
+*Proof.* It suffices to prove a uniform bound in (1020.5), since the physical sample estimate (1020.6) is independent of both retained spectra. Assume that there is a sequence of retained pairs satisfying the commutator condition and unit matrix pairs in the fixed trace-sum-zero subspace whose four sample values tend to zero. Pass to limits of the density matrices and the matrix pairs. The limit commutator remains nonzero. Both limiting densities have simple spectra, and all overlaps of the two limiting eigenbases are nonzero. The spectral projections therefore converge. When the limit $Q$ is faithful, the compactness argument of §1020 already applies. Suppose its limit is rank one.
+
+If the limiting $P$ is faithful, the limit of $K_u$ has two distinct positive poles $1/p_H,1/p_L$ beside the zero pole. The residues at the two positive poles force $B Q_H$ to be scalar on its column and $A$ to be diagonal in the $P$ basis with entries $c p_k$. The zero pole forces $BQ_L=0$. Thus the limiting kernel is $A=cP,B=cQ$. Here the numerator after clearing denominators has degree at most three, so the four samples determine that it vanishes identically.
+
+If both limits are pure, pass further to a limit $b\in[0,\infty]$ of $q_L/p_L$, with value $\infty$ for $p_L=0$. For every positive $u$, the limiting trial matrix is
+$$
+ K_u^{(b)}=\frac{Q_H J_H}{u+1}+\frac{Q_L J_H}{u}
+                    +\frac{Q_L J_L}{u+b},
+\tag{1021.1}
+$$
+with the last term omitted at $b=\infty$. There are at most three distinct finite denominators. The numerator of $A-BK_u^{(b)}-uK_u^{(b)}A$ has degree at most three, so four zeros force the rational function to vanish. The large-$u$ limit forces $J_L A=0$. Indeed, the limit is $Q_HJ_L A$ if $b<\infty$, and $J_L A$ otherwise, and $Q_HJ_L$ is nonzero on the one-dimensional range of $J_L$. The residue at zero gives $BQ_L=0$: when $b=0$ it yields $BQ_L=0$ directly, and otherwise it yields $BQ_LJ_H=0$ with $Q_LJ_H\ne0$. The residue at one then reduces to $BQ_H J_H=Q_HJ_H A$, including at $b=1$, since the term involving $Q_LJ_L$ vanishes. Its row identity and $J_H A=A$ give $A=cJ_H$ and its column identity gives $B=cQ_H$. This is again exactly the product line.
+
+The fixed trace-sum-zero condition now contradicts the unit norm of the limiting matrix pair. This proves the uniform (1020.5), and applying (1020.6) entrywise gives the result. $\square$
+

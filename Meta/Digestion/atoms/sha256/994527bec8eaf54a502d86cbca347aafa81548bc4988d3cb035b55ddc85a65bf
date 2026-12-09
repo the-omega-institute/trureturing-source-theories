@@ -1,0 +1,41 @@
+**Theorem 1020.1 (Weighted product rigidity).** Define $W=(\rho_E+\sigma_E)/2$, $\Omega=I_R\otimes W$, and $\mathcal J=L_\Omega+R_\Omega$ on the Hilbert–Schmidt space over $\mathcal H_R\otimes\operatorname{supp}W$. There is a constant $C=C(\kappa,\omega)$ such that
+$$
+ \|\mathcal J^{-1/2}(\rho-P\otimes W)\|_2^2+
+ \|\mathcal J^{-1/2}(\sigma-Q\otimes W)\|_2^2\le C\Delta.
+\tag{1020.2}
+$$
+In particular the sum of the ordinary trace distances to those two products is at most $\sqrt{8C\Delta}$. In the common classical-flag case write $\rho=\bigoplus_i A_i$, $\sigma=\bigoplus_i B_i$, $w_i=(\operatorname{Tr} A_i+\operatorname{Tr}B_i)/2$, and $S_i=A_i/w_i$, $T_i=B_i/w_i$, deleting $w_i=0$. Then
+$$
+ \sum_i w_i\bigl(\|S_i-P\|_2^2+\|T_i-Q\|_2^2\bigr)\le 2C\Delta.
+\tag{1020.3}
+$$
+
+*Proof.* For $u>0$ set $K_u=(L_Q+uR_P)^{-1}P$. For arbitrary complex $2\times2$ matrices $A,B$ define
+$$
+ \mathcal E_u(A,B)=A-BK_u-uK_uA .
+$$
+We first identify the common kernel of $\mathcal E_u$ for $u=1,2,3,4$. If $P>0$, let $q_l,p_k$ denote the distinct eigenvalues of $Q,P$ and use the rank-one eigenprojections $Q_l,J_k$. Both spectra are simple by (1020.1). Every product $Q_lJ_k$ is nonzero, since a shared eigenvector would diagonalize both matrices. Put $b_{lk}=q_l/p_k$. The identity $\sum_{lk}Q_lJ_k=I$ gives
+$$
+ \mathcal E_u(A,B)=\sum_{lk}\frac{b_{lk}Q_lJ_k A-BQ_lJ_k}{u+b_{lk}} .
+\tag{1020.4}
+$$
+Clearing the distinct denominators yields degree at most three. Thus the four vanishing values imply the vanishing of every residue. The smallest and largest ratios are individually simple. Their residues show that $B$ is diagonal in the $Q$ basis and $A$ is diagonal in the $P$ basis. Indeed equality of $B|q_l\rangle\langle p_k|$ and $b_{lk}|q_l\rangle\langle p_k|A$ implies the respective left and right eigenvector identities, and the extreme pairs use both indices on either side. Even at a repeated ratio, the remaining residue is a sum of scalar multiples of the distinct $|q_l\rangle\langle p_k|$. These form a matrix basis, so every scalar coefficient vanishes. Thus $A=cP$, $B=cQ$.
+
+If $P$ has rank one, $K_u=\sum_l Q_lP/(u+q_l)$. The numerator after clearing denominators has degree at most two. Vanishing at the four shifts implies vanishing for every $u>0$, and $u\to\infty$ gives $A=PA$. Each of the two distinct residues now satisfies $BQ_lP=q_l Q_l P A$. Since both $Q_lP$ are nonzero rank-one operators, their row identities imply $\langle p| A=c\langle p|$ for a unit vector $p$ spanning $P$. With $A=PA$ this is $A=cP$. Their column identities give $B=cQ$. These proofs use complex linearity and apply to arbitrary $A,B$.
+
+On the fixed subspace $\operatorname{Tr}(A+B)=0$ the map of the four samples is therefore injective. The least singular value there is bounded below uniformly by compactness of (1020.1). The Sylvester solution $K_u$ is continuous even at a rank change of $P$, since $Q\ge\kappa I$ gives $L_Q+uR_P\ge\kappa I$ on retained matrices. Subtracting $s(P,Q)$ with $s=\operatorname{Tr}(A+B)/2$ leaves every sample invariant. This proves the uniform finite matrix bound
+$$
+ \|A-sP\|_2^2+\|B-sQ\|_2^2
+ \le C_1\sum_{u=1}^4\|\mathcal E_u(A,B)\|_2^2 .
+\tag{1020.5}
+$$
+
+For the physical joint matrices let $E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho$ and $M_u=L_\sigma+uR_\rho$. The partial-trace version of Theorem 180.1 and §182 gives $G(u)=\langle E_u,M_u^+ E_u\rangle$ and $\sum_{u=1}^4 G(u)\le C_2\Delta$, with an absolute $C_2$. The full-space identity of Theorem 209.1 applies when $\sigma$ is singular. On the ambient Hilbert–Schmidt space $\rho$ belongs to the range of $M_u$, and hence so does $E_u$. The two off-diagonal blocks relative to the reference support supply the two Schwarz terms of the adjoint restricted to that support.
+
+The positive block estimate $\rho\le 2I_R\otimes\rho_E$, and the same estimate for $\sigma$, follow by applying Cauchy–Schwarz to the two positive block rows in a retained orthonormal basis. Thus $M_u\le 4\max(1,u)\mathcal J$. The variational formula for the supported inverse then gives
+$$
+ \|\mathcal J^{-1/2}E_u\|_2^2\le 4\max(1,u)G(u).
+\tag{1020.6}
+$$
+In an eigenbasis of $W$ with positive eigenvalues $w_a$, use (1020.5) on each environmental matrix entry of the two joint states with weight $(w_a+w_b)^{-1}$. The scalar $s$ in that entry is exactly $W_{ab}$. The weights commute with all retained multiplications in the four tests. Summing gives (1020.2). For a Hermitian $H$, trace duality and Cauchy–Schwarz give $\|H\|_1\le 2\|\mathcal J^{-1/2} H\|_2$ on the restricted support because $\operatorname{Tr}\Omega=2$ and the sign of $H$ is a contraction. This proves the trace statement. In the common classical-flag case $W$ has weights $w_i$ and only diagonal entries occur. The weighted squared sum in (1020.2) is half the sum in (1020.3). $\square$
+

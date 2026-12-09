@@ -1,0 +1,4 @@
+## 1021. Removing the retained spectral floor at small loss
+
+Keep the notation of §1020 with $Q>0$ and $\|[P,Q]\|_2\ge\omega>0$. No positive lower eigenvalue bound is imposed on either retained density. Subscripts $H,L$ denote their larger and smaller eigenvalues and the corresponding rank-one projections or unit eigenvectors, with $Q_\nu,J_\nu$ the projections of $Q,P$ respectively.
+
