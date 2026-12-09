@@ -1,0 +1,15 @@
+## 1080. A reference-uniform fixed-mean bound, an exact finite phase optimum and improved rotated fidelity
+
+All logarithms are natural and trace norms are unhalved. Continue the controlled-qubit setting of §§1076–1079: $A\ge0$, $B>0$ are qubit densities, $U=\sum_jz_j\Pi_j$, $\tau$ is any environment density, $w_j=\operatorname{Tr}(\tau\Pi_j)>0$, and $\mu=\mathbb Ez$. A common rotation of the phases conjugates the physical states on the retained qubit, so assume $\mu=m\in[0,1)$. Write $V_z=\operatorname{diag}(1,z)$ and
+$$
+ J(X)=\bigoplus_jw_jV_{z_j}XV_{z_j}^*,\qquad P=\Phi_m(A),\quad Q=\Phi_m(B),\qquad
+ T_z=\sqrt B\,V_z^*Q^{-1/2}PQ^{-1/2}V_z\sqrt B.
+$$
+Here $\Phi_m$ preserves diagonals and multiplies off-diagonal entries by $m$. For $W=\operatorname{diag}(I,U)$, the actual states are $\rho=W(A\otimes\tau)W^*$ and $\sigma=W(B\otimes\tau)W^*$. Theorem 1076.1 gives
+$$
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(A\Vert B)-D(P\Vert Q),\qquad
+ e=\|\rho-\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt\sigma\|_1
+ \le e_C:=\mathbb E\|A-T_z\|_1.
+$$
+For diagonal $\tau$ the states are $J(A),J(B)$ and $e=e_C$. Individual $T_z$ need not have trace one.
+

@@ -1,0 +1,61 @@
+**Theorem 1080.1 (Finite bound at every fixed mean, without a reference spectral floor).** Every such model satisfies
+$$
+ e^2\le e_C^2\le6\frac{1+m}{1-m}\,\Delta.
+$$
+If $0<p=A_{00}<1$, the factor six can be replaced by $c_p=4+2/h(|2p-1|)$, where $h(r)=\operatorname{atanh}(r)/r$ and $h(0)=1$.
+
+*Proof.* Let $\mathcal N$ erase the flag, $\mathcal N(X)=\sum_jX_{jj}$, and let $\mathcal D$ be complete qubit dephasing. Both are CPTP; $J$ is a CPTP preparation with $\mathcal NJ=\Phi_m$ and $\mathcal D\Phi_m=\mathcal D$. Since $B>0$, also $Q>0$ and $D_B:=\mathcal D(B)>0$. Put $D_A=\mathcal D(A)$ and
+$$
+ L_0=D_B^{-1/2}D_AD_B^{-1/2},\quad T=\sqrt B L_0\sqrt B,\quad S=\sqrt Q L_0\sqrt Q,
+$$
+$$
+ \delta=D(P\Vert Q)-D(D_A\Vert D_B)\ge0,\qquad
+ \Delta_0=D(A\Vert B)-D(D_A\Vert D_B)=\Delta+\delta.
+$$
+The inequality is data processing under $\mathcal D$, since $\mathcal D(P)=D_A$ and $\mathcal D(Q)=D_B$. The matrices $T,S$ are densities, being the ordinary Petz returns for complete dephasing at $B,Q$.
+
+The actual Petz map of flag erasure at $\sigma_C=J(B)$ is
+$$
+ \mathcal R(Z)=\bigoplus_jw_j V_{z_j}\sqrt B V_{z_j}^*Q^{-1/2}ZQ^{-1/2}V_{z_j}\sqrt B V_{z_j}^*.
+$$
+Its Kraus operators into the flag blocks are $K_j=\sqrt{w_j}V_{z_j}\sqrt B V_{z_j}^*Q^{-1/2}$, and $\sum_jK_j^*K_j=Q^{-1/2}QQ^{-1/2}=I$, so it is CPTP. For a channel $\mathcal E$ write
+$$
+ \mathcal R_{H,\mathcal E}(Z)=\sqrt H\,\mathcal E^*((\mathcal EH)^{-1/2}Z(\mathcal EH)^{-1/2})\sqrt H.
+$$
+Cancellation of $Q^{-1/2}\sqrt Q$ gives the exact Petz composition
+$$
+ \mathcal R\circ\mathcal R_{Q,\mathcal D}=\mathcal R_{J(B),\mathcal D\circ\mathcal N},\qquad
+ \mathcal R_{B,\Phi_m}\circ\mathcal R_{Q,\mathcal D}=\mathcal R_{B,\mathcal D}.
+$$
+In particular $\mathcal R(P)$ is the requested flagged return, while $\mathcal R(S)=J(T)$: after cancellation, $L_0$ commutes with every $V_z$. Since $\|J(H)\|_1=\|H\|_1$ for Hermitian $H$, triangle inequality and contraction of $\mathcal R$ give
+$$
+ e_C\le\|A-T\|_1+\|P-S\|_1
+ \le\sqrt{c_p}\bigl(\sqrt{\Delta+\delta}+\sqrt\delta\bigr).                 \tag{1080.1}
+$$
+The last step is the dephasing comparison of Theorem 1078.2, applied separately to $(A,B)$ and $(P,Q)$, which have the same source diagonal. Use $c_p=6$ at $p=0,1$. Thus composition retains, and bounds, the extra $\|P-S\|_1$ term.
+
+It remains to compare the two actual losses. Write the Bloch vectors as $x=(u_x,z_x)$, with $a,b$ for $A,B$. For $0\le t<1$ and $0\le v\le1$ set
+$$
+ k_x=1-t^2(z_x^2+v|u_x|^2),\qquad g_{t,v}(x)=\frac{|u_x|^2}{k_x},\qquad
+ H_t(v)=g_{t,v}(a)-g_{t,v}(b)-Dg_{t,v}(b)[a-b].
+$$
+The two-square identity of Theorem 1078.1 proves that $g_{t,v}$ is nonnegative and convex. Moreover
+$$
+ \partial_v g_{t,v}=t^2g_{t,v}^2,\qquad
+ H_t'(v)=t^2\bigl(g_{t,v}(a)^2-g_{t,v}(b)^2-D(g_{t,v}^2)(b)[a-b]\bigr)\ge0,
+$$
+because the square of a nonnegative convex function is convex. First suppose $A>0$, so these differentiations and the following integrations extend to the compact parameter rectangle. Then $G(v)=\frac12\int_0^1H_t(v)\,dt$ is nonnegative and nondecreasing. Applying Theorem 1078.1 at mean $m$ and at mean zero gives exactly
+$$
+ \Delta=\int_{m^2}^1G(v)\,dv,\qquad
+ \Delta_0=\int_0^1G(v)\,dv,\qquad \delta=\int_0^{m^2}G(v)\,dv.
+$$
+Comparison of the averages of $G$ on the adjacent intervals yields
+$$
+ (1-m^2)\delta\le m^2\Delta,\qquad \Delta_0\le\frac{\Delta}{1-m^2}.       \tag{1080.2}
+$$
+For singular $A$, pass to the limit from $(1-\varepsilon)A+\varepsilon I/2$ at fixed $B>0$; all four relative entropies are continuous there. Substitution in (1080.1) proves
+$$
+ e_C^2\le c_p\frac{(1+m)^2}{1-m^2}\Delta=c_p\frac{1+m}{1-m}\Delta.
+$$
+The coefficient is independent of the eigenvalues of $B,Q$; those references retain their actual values throughout. At $m=1$ the phase law is a singleton and $e=\Delta=0$ by §1077. The displayed coefficient diverges as $m\uparrow1$, so it supplies no uniform coefficient six over nonzero means. $\square$
+

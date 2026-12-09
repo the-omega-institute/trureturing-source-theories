@@ -1,0 +1,9 @@
+**Corollary 1080.3 (A faithful three-phase witness with exactly the same mean).** Keep the matrices of Proposition 1080.2, put $\eta=10^{-8}$, $x=(m-\eta)/(1-\eta)$, $y=\sqrt{1-x^2}$, and use phases $x+\mathrm i y,x-\mathrm i y,1$ with weights $(1-\eta)/2,(1-\eta)/2,\eta$. Their mean is exactly $m$. With diagonal environment density these are faithful six-dimensional states, their actual loss is exactly the $\Delta$ of (1080.3), and
+$$
+ 0.00040875087627888310<e_3^2<0.00040875087627888311,
+$$
+$$
+ 5.05615666530855425580<e_3^2/\Delta<5.05615666530855425581.           \tag{1080.4}
+$$
+*Proof.* All weights are positive and the three phases are distinct. Their weighted mean is $(1-\eta)x+\eta=m$, so $P,Q$, and hence $\Delta$, are unchanged. Positivity of each weighted unitary conjugate of $A,B$ gives faithfulness; evaluating their actual three conditional returns gives the stated enclosures. This constructs a new model in a different environment dimension; it makes no compression claim for an arbitrary prescribed joint input. $\square$
+
