@@ -1789,3 +1789,328 @@ The physical Schur reference, ordinary Petz normalization and collapsed product 
 The supplementary calculation `endpoint_uniform_replay.py` imports the existing `endpoint_check.physical` from `petz-endpoint-population-next/endpoint_check.py`, whose SHA-256 is `5235754c6e356ca8b0615ac61c2aef6fd4b5e01cea69afb60c012ff585d7a7b9`. It computes the actual finite loss and complete squared trace norm at 220 decimal digits for both charts, with $h=\delta^\alpha$, $s=\delta^\beta$, $e=\delta^\chi$, $\delta=10^{-n}$, $n\in\{1,3,6,12\}$ and $(\alpha,\beta,\chi)\in\{(1,1,8),(1,2,3),(3,1,1),(2,3,1),(3,1,3)\}$. The gap divided by its leading sum in (1121.12) approaches one in these samples. The low-chart $e^2L$ cases exhibit the expected slow logarithmic convergence. The saved output `endpoint_uniform_replay.out` records all 40 finite calculations, their leading-term shares, positive losses and gaps, and returned-trace checks. The command was `PYTHONDONTWRITEBYTECODE=1 python3 endpoint_uniform_replay.py`. These finite calculations supply supplementary evidence for the asymptotics. The uniform estimates are proved above.
 
 ## 追加锚（本行以下为增补区）
+
+## 1122. Two collective testing profiles at the sharp ordinary Petz endpoints
+
+Use natural logarithms, unhalved trace norms and equal testing priors. We use the physical reference (1119.1) and the tuned endpoint paths of Proposition 1121.2. All states below are the original product source and its own ordinary Petz return for the partial trace of the two classical flags. The parameter $e$ is positive at every finite stage.
+
+Put
+
+$$
+U=1+k^2,\qquad b_*(k)=-\frac{k(17k^2+44)}{72U},\qquad
+\psi=\frac{(k,1)^{\mathsf T}}{\sqrt U},\qquad p=|\psi\rangle\langle\psi|,
+\qquad r=\frac12+b_*(k)t,\quad v=r,\quad d=r+\frac{kt}{2}.
+\tag{1122.1}
+$$
+
+For $j=\pm1$, define the two probabilities $\tau_j=1/2+jb_*(k)t$ and $d_j=\tau_j+jkt/2$, and set
+
+$$
+\begin{gathered}
+S_j=(1-t^2)\tau_j,\qquad w_j=jt\sqrt{1-d_j},\qquad A_j=S_j+w_j^2,\\
+Z_{e,j}=\frac1{1+e^2}
+\begin{pmatrix}e^2 A_j&e w_j\sqrt{d_j}\\e w_j\sqrt{d_j}&d_j\end{pmatrix},
+\qquad \rho=\bigoplus_j\tau_jp,\qquad Z_e=\bigoplus_j Z_{e,j}.
+\end{gathered}
+\tag{1122.2}
+$$
+
+These are (1119.1) at phase zero with $v=r$. In particular, $\sum_jS_j=1-t^2$, $\sum_jw_j^2=t^2$ and $\sum_jw_j\sqrt{d_j}=0$. Thus $Z_e$ is a faithful density for all sufficiently small positive parameters and its actual retained marginal is $Q_e=\operatorname{diag}(e^2,1)/(1+e^2)$. Let
+
+$$
+\begin{gathered}
+K_j=Z_{e,j}^{1/2}Q_e^{-1/2},\qquad
+Y_e=\bigoplus_j K_jpK_j^*,\\
+\Delta=D(\rho\Vert Z_e)-D(p\Vert Q_e),\qquad
+\mathcal N=\|\rho-Y_e\|_1^2,\\
+R_n=\inf_{0\le E\le I}\frac{\operatorname{Tr}\rho^{\otimes n}(I-E)
+                   +\operatorname{Tr}Y_e^{\otimes n}E}{2}.
+\end{gathered}
+\tag{1122.3}
+$$
+
+**Theorem 1122.1 (Exact endpoint collective profiles).** Let $h,s,e>0$ tend to zero. On the low chart take $k=h,t=s$ and assume $e^2|\log e|=o(h^2)$. On the high chart take $k=1/h,t=hs$, with arbitrary independent $e\to0$. In both charts,
+
+$$
+\frac{\Delta}{h^2s^2}\longrightarrow\frac32,\qquad
+\frac{\mathcal N}{h^2s^2}\longrightarrow9,\qquad
+\frac{\mathcal N}{\Delta}\longrightarrow6.
+\tag{1122.4}
+$$
+
+For every sequence of positive integers $n$ with $n\Delta\to\Lambda\in(0,\infty)$, the exact optimal errors satisfy
+
+$$
+\begin{aligned}
+R_n^{\mathrm{low}}&\longrightarrow
+  G(\Lambda):=\Phi\!\left(-\sqrt{\frac{3\Lambda}{2}}\right),\\
+R_n^{\mathrm{high}}&\longrightarrow
+  H(\Lambda):=\frac{1-\sqrt{1-\exp(-3\Lambda/2)}}2,
+\end{aligned}
+\qquad H(\Lambda)<G(\Lambda)\quad(\Lambda>0).
+\tag{1122.5}
+$$
+
+Here $\Phi$ is the standard normal distribution function. Each limit has an explicit sequence of finite attaining measurements and a matching lower bound for every collective POVM.
+
+*Proof.* We first derive the actual returned masses and conditional vectors. Write $g_j=\sqrt{S_jd_j}$ and $D_j=\sqrt{d_j+2eg_j+e^2A_j}$. The positive two-by-two square root in (1122.2) gives
+
+$$
+K_j=\frac1{D_j}
+\begin{pmatrix}g_j+eA_j&e w_j\sqrt{d_j}\\
+                 w_j\sqrt{d_j}&d_j+eg_j\end{pmatrix},\qquad
+K_j^*K_j=\begin{pmatrix}A_j&w_j\sqrt{d_j}\\w_j\sqrt{d_j}&d_j\end{pmatrix}.
+\tag{1122.6}
+$$
+
+Set $y_j=K_j\psi$, $q_j=\|y_j\|^2$ and $\delta_j=q_j-\tau_j$. The second identity in (1122.6) proves exactly
+
+$$
+\begin{aligned}
+q_j&=\frac{k^2A_j+d_j+2kw_j\sqrt{d_j}}{U},\\
+\delta_j&=j\frac{kt}{U}\left(\frac12+2\sqrt{d_j(1-d_j)}\right)
+        +\frac{k^2t^2}{U}(1-d_j-\tau_j).
+\end{aligned}
+\tag{1122.7}
+$$
+
+Thus $q_++q_-=1$ and the actual flag law is independent of $e$. For the two charts respectively,
+
+$$
+\begin{aligned}
+r_{\mathrm{low}}&=\frac12-\frac{hs(17h^2+44)}{72(1+h^2)},
+&d_{\mathrm{low}}&=r_{\mathrm{low}}+\frac{hs}{2},\\
+r_{\mathrm{high}}&=\frac12-\frac{s(17+44h^2)}{72(1+h^2)},
+&d_{\mathrm{high}}&=r_{\mathrm{high}}+\frac{s}{2}.
+\end{aligned}
+\tag{1122.8}
+$$
+
+In particular $r,d\to1/2$. Substitution into (1122.7) gives $q_+-r\sim3hs/2$ in the low chart and $q_+-r=O(h^2s)=o(hs)$ in the high chart.
+
+Take $\eta=(1,-k)^{\mathsf T}/\sqrt U$ and decompose $y_j=\alpha_j\psi+\beta_j\eta$. The two independent inner products with the first formula in (1122.6) give
+
+$$
+\begin{aligned}
+\alpha_j&=\frac{k^2(g_j+eA_j)+k(1+e)w_j\sqrt{d_j}+d_j+eg_j}{UD_j},\\
+\beta_j&=\frac{k[(1-e)g_j+eA_j-d_j]+(e-k^2)w_j\sqrt{d_j}}{UD_j}.
+\end{aligned}
+\tag{1122.9}
+$$
+
+Let $\chi_j=y_j/\sqrt{q_j}$. Its perpendicular amplitude and squared source overlap are exactly $\beta_j/\sqrt{q_j}$ and
+
+$$
+F_j=|\langle\psi,\chi_j\rangle|^2=1-\frac{\beta_j^2}{q_j}.
+\tag{1122.10}
+$$
+
+In the low chart, at $e=0$ the second formula in (1122.9) reduces to
+
+$$
+\beta_j(h,s,0)=\frac{h}{1+h^2}
+\left(\sqrt{(1-s^2)\tau_j}-\sqrt{d_j}-hw_j\right)
+=O(h^2s+hs^2).
+$$
+
+The root is analytic with denominators bounded away from zero. Its difference from this value is $O(es)$, because it vanishes identically at $s=0$ for all $h,e$. Hence, uniformly in the joint rates,
+
+$$
+\frac{|\beta_j|}{hs}\le C(h+s+e/h)=o(1).
+\tag{1122.11}
+$$
+
+The last equality uses $e^2|\log e|=o(h^2)$.
+
+In high coordinates use $\psi=(1,h)^{\mathsf T}/\sqrt{1+h^2}$ and $\eta=(h,-1)^{\mathsf T}/\sqrt{1+h^2}$. The quotient $\beta_j/(hs)$ extends analytically to $h=s=e=0$. To calculate its value directly, at $s=0$ subtract the common baseline $\sqrt{\tau_j}I$ from $K_j$. At fixed $k$ its first variations are zero in entry $00$, $jkt/(4\sqrt{\tau_j})$ in entry $11$, $jt\sqrt{1-\tau_j}/(1+e)$ in entry $10$ and $e$ times the last expression in entry $01$. The baseline variation has zero perpendicular matrix element. With $\tau_j=1/2$ the resulting first term of $\beta_j$ is
+
+$$
+\frac{jt[2e-(3+e)k^2]}{2\sqrt2(1+k^2)(1+e)}.
+$$
+
+The high-chart value of $\beta_j/(hs)$ at $s=0$ is therefore $j[2eh^2-(3+e)]/[2\sqrt2(1+h^2)(1+e)]$. Analyticity, and evenness of this quotient in $h$, prove
+
+$$
+\begin{gathered}
+\frac{\beta_j}{hs}=-j\frac3{2\sqrt2}+O(h^2+s+e),\qquad
+\frac{\beta_j}{\sqrt{q_j}}=-j\frac32hs+o(hs),\\
+F_j=1-\frac94h^2s^2+o(h^2s^2),\qquad j=\pm1.
+\end{gathered}
+\tag{1122.12}
+$$
+
+We next verify the true-loss normalization. This retains the logarithmic finite-reference term. Let $M_j=(1+e^2)Z_{e,j}$, with eigenvalues $H_j,e^2L_j$, where
+
+$$
+\begin{gathered}
+H_j=\frac{d_j+e^2A_j+\sqrt{(d_j+e^2A_j)^2-4e^2S_jd_j}}2,
+\qquad L_j=\frac{S_jd_j}{H_j},\\
+P_j=\frac{H_jI-M_j}{H_j-e^2L_j},\qquad
+\mathcal C=a-\sum_j\tau_j\langle\psi,P_j\psi\rangle,\qquad a=\frac{k^2}{U},\\
+\mathcal D=\sum_j\tau_j\log\tau_j
+-\sum_j\tau_j\langle\psi,[(\log L_j)P_j+(\log H_j)(I-P_j)]\psi\rangle.
+\end{gathered}
+$$
+
+The cancellation of the source entropy and the common factor $1+e^2$ in the actual relative entropies yields
+
+$$
+\Delta=\mathcal D-2|\log e|\mathcal C,\qquad
+\mathcal C|_{e=0}=0,\qquad
+\mathcal D|_{e=0}=\Delta_0=-a\log(1-t^2)+\frac1U D(\operatorname{Ber}(r)\Vert\operatorname{Ber}(d)).
+\tag{1122.13}
+$$
+
+Here $\Delta_0$ is used only as the boundary value of the analytic term. Both $\mathcal C$ and $\mathcal D$ have a factor $s^2$. To see the first-order cancellation, at $s=0$ the reference block is $\tau_j\operatorname{diag}(e^2,1)$. The projector derivative and the log derivative after scalar normalization have a common factor $1/\tau_j$. Their weighted first derivatives cancel because $\sum_jM_j=\operatorname{diag}(e^2,1)$, and the derivatives of the flag weights cancel because $\sum_j\tau_j=1$. Analytic continuation gives the same division at $e=0$.
+
+At $e=0$ the projector derivative has off-diagonal entries $-w_j/\sqrt{d_j}$ and zero diagonal. Therefore, with $\ell=|\log e|$,
+
+$$
+\mathcal C_e(0)=-\frac{2(k/U)t(d-r)}{\sqrt{d(1-d)}}=-h^2s^2 A,
+\qquad A=\frac1{(1+h^2)\sqrt{d(1-d)}}\longrightarrow2.
+$$
+
+At $h=0$ in the low chart, the source is $|1\rangle$ and the low projector has $11$ entry $e^2w_j^2/d_j+O(e^4)$. The coefficient of $e^2$ in $\mathcal C/s^2$ is consequently $-1$. At the same point the first $e$ derivative of $\mathcal D/s^2$ is zero, since the projector derivative is off diagonal and the regular eigenvalue terms are even in $e$. Uniform Taylor expansion gives
+
+$$
+\begin{array}{ll}
+\text{low:}&
+\mathcal C/s^2=-eh^2A+e^2[-1+O(h+e)],\qquad
+(\mathcal D-\Delta_0)/s^2=O(he+e^2),\\[2pt]
+\text{high:}&
+\mathcal C/(h^2s^2)=-eA+O(e^2),\qquad
+(\mathcal D-\Delta_0)/(h^2s^2)=O(e).
+\end{array}
+\tag{1122.14}
+$$
+
+For the high line, $r,d,S_j$ are even in $h$, $w_j$ is odd, and conjugation by $\operatorname{diag}(1,-1)$ takes both the reference and source at $h$ to those at $-h$. Thus $\mathcal C,\mathcal D$ are even in $h$. Both vanish at $h=0$, where the source occupies the common upper endpoint. This proves the additional $h^2$ factor before Taylor expansion in $e$. These are also the endpoint spectral estimates in [R1, S3].
+
+Writing $f=d-r=kt/2$, the binary expansion $D(\operatorname{Ber}(r)\Vert\operatorname{Ber}(r+f))=f^2/[2r(1-r)]+O(|f|^3)$ and the identities $f^2/U=at^2/4$ and $at^2=h^2s^2/(1+h^2)$ give $\Delta_0/(h^2s^2)\to3/2$. Equations (1122.13)–(1122.14) bound the true correction divided by $h^2s^2$ by
+
+$$
+\begin{cases}
+O(e\ell+e^2\ell/h^2+e/h+e^2/h^2),&\text{low},\\
+O(e+e\ell+e^2\ell),&\text{high}.
+\end{cases}
+$$
+
+It tends to zero under exactly the stated hypotheses. This proves the first limit in (1122.4) for the physical true loss. For the trace score, each actual block is a difference of two positive rank-one matrices, so
+
+$$
+\|\tau_jp-|y_j\rangle\langle y_j|\|_1
+=\sqrt{(\tau_j-q_j)^2+4\tau_j\beta_j^2}.
+\tag{1122.15}
+$$
+
+Equations (1122.7), (1122.11) and (1122.12) make each block norm $3hs/2+o(hs)$ in both charts. This proves the other two limits in (1122.4). In particular $n\Delta\to\Lambda$ implies $nh^2s^2\to2\Lambda/3$.
+
+We record the exact finite optimum to justify both attaining effects and the lower bounds. For $x=(j_1,\ldots,j_n)$ set
+
+$$
+P_x=\prod_i\tau_{j_i},\qquad Q_x=\prod_iq_{j_i},\qquad
+\Psi=\psi^{\otimes n},\quad \Chi_x=\bigotimes_i\chi_{j_i},\quad C_x=\prod_iF_{j_i}.
+$$
+
+The source-minus-return block is $B_x=P_x|\Psi\rangle\langle\Psi|-Q_x|\Chi_x\rangle\langle\Chi_x|$. Its at most two nonzero eigenvalues are $[P_x-Q_x\pm\sqrt{(P_x+Q_x)^2-4P_xQ_xC_x}]/2$. Their signs are opposite, allowing zero. Consequently
+
+$$
+R_n=\frac12-\frac14\sum_x\sqrt{(P_x+Q_x)^2-4P_xQ_xC_x}.
+\tag{1122.16}
+$$
+
+This is the elementary subnormalized rank-one formula already present in [R1, S4]. Reading the finite flag string and taking the positive spectral projection of $B_x$, with decision source on that subspace, attains it. Pinching any effect to flag strings preserves its two expectations and its bounds $0\le E\le I$. The positive spectral projection maximizes the difference of expectations within each block. Thus (1122.16) is the optimal risk against every collective POVM, including those that initially couple different strings. The ordinary Petz return tensorizes for product references and sources, so these are also the returns of the actual $n$-copy experiment.
+
+For two full densities write $T(A,B)=\|A-B\|_1/2$. The triangle inequality gives the transfer estimate
+
+$$
+|R(A,B)-R(A,B')|\le\tfrac12T(B,B').
+\tag{1122.17}
+$$
+
+Every fixed binary effect has the same error-change bound.
+
+In the low chart, let $\overline Y=\bigoplus_jq_jp$. The states $Y_e^{\otimes n}$ and $\overline Y^{\otimes n}$ have the same mass $Q_x$ in string $x$, and their conditional pure-state distance is $\sqrt{1-C_x}$. Since $1-\prod_i(1-u_i)\le\sum_i u_i$ and square root is concave,
+
+$$
+T(Y_e^{\otimes n},\overline Y^{\otimes n})
+=\sum_xQ_x\sqrt{1-C_x}
+\le\sqrt{n\sum_jq_j(1-F_j)}
+=\sqrt{n\sum_j\beta_j^2}=o(1).
+\tag{1122.18}
+$$
+
+This replaces only the conditional returned vectors in a comparison pair. Its product error is controlled at the actual copy scale.
+
+The comparison pair is exactly $\operatorname{Ber}(r)^{\otimes n}$ against $\operatorname{Ber}(q_+)^{\otimes n}$. Put $\delta=q_+-r$. For the plus count $K$, the optimal log likelihood of return to source is
+
+$$
+L_n=K\log\frac{r+\delta}{r}+(n-K)\log\frac{1-r-\delta}{1-r},
+\qquad \frac{n\delta^2}{r(1-r)}\longrightarrow6\Lambda=:V.
+\tag{1122.19}
+$$
+
+The one-copy means are $-\delta^2/[2r(1-r)]+O(|\delta|^3)$ under source and $+\delta^2/[2r(1-r)]+O(|\delta|^3)$ under return. Both variances are $\delta^2/[r(1-r)]+O(|\delta|^3)$. The centered increments are uniformly $O(|\delta|)\to0$ and $n|\delta|^3\to0$. The triangular-array central limit theorem gives $\mathcal N(-V/2,V)$ and $\mathcal N(V/2,V)$ limits for $L_n$. Threshold zero therefore has both conditional errors tending to $\Phi(-\sqrt V/2)=G(\Lambda)$. The tie probability vanishes by continuity of the limiting laws. This is the exact optimal flag likelihood test. Applied to the actual pair it has exactly the same error, since its decision uses only the actual flag laws. Conversely (1122.17)–(1122.18) give the all-POVM lower bound of this flag risk minus $o(1)$. This proves the low line of (1122.5).
+
+In the high chart, let $\widetilde Y=\bigoplus_j\tau_j|\chi_j\rangle\langle\chi_j|$. Now only the returned flag weights are changed. Since its conditional vectors agree with those of $Y_e$, the product trace distance equals the total variation between their product flag laws. Their one-copy Hellinger affinity is
+
+$$
+\mathfrak h=\sqrt{rq_+}+\sqrt{(1-r)(1-q_+)},\qquad
+1-\mathfrak h=O((q_+-r)^2).
+$$
+
+Cauchy–Schwarz applied to $|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)$ gives $\operatorname{TV}(P,Q)\le\sqrt{1-(\sum\sqrt{PQ})^2}$. Affinity tensorizes. Since $q_+-r=O(h^2s)$,
+
+$$
+T(Y_e^{\otimes n},\widetilde Y^{\otimes n})
+\le\sqrt{1-\mathfrak h^{2n}}
+\le\sqrt{2n(1-\mathfrak h)}=o(1).
+\tag{1122.20}
+$$
+
+For $\rho^{\otimes n},\widetilde Y^{\otimes n}$ the two masses in each string equal $P_x$. Thus (1122.16) becomes exactly
+
+$$
+\widetilde R_n=\frac12\left(1-\sum_xP_x\sqrt{1-\prod_iF_{j_i}}\right).
+\tag{1122.21}
+$$
+
+The two estimates (1122.12) have a common leading coefficient, so uniformly over all strings
+
+$$
+\log\prod_iF_{j_i}=-\frac94nh^2s^2+o(nh^2s^2)
+\longrightarrow-\frac{3\Lambda}{2}.
+$$
+
+Equation (1122.21) tends to $H(\Lambda)$. Equations (1122.17) and (1122.20) transfer this exact optimum to the actual pair. The equal-mass stringwise pure-state Helstrom projections have error $\widetilde R_n+o(1)$ on the actual pair, while every POVM has error at least $\widetilde R_n-o(1)$. One can instead use the actual finite projections from (1122.16) to attain $R_n$ exactly. This proves the high line and both matched optimality assertions.
+
+For strictness, put $x=\sqrt{3\Lambda/2}>0$ and let $f,g$ be the densities of $\mathcal N(-x,1),\mathcal N(x,1)$. Their total variation is $T_G=2\Phi(x)-1$ and their root fidelity is $\mathfrak h_G=\int\sqrt{fg}=e^{-x^2/2}$. The preceding Cauchy–Schwarz bound is strict:
+
+$$
+T_G<\sqrt{1-\mathfrak h_G^2}=\sqrt{1-e^{-x^2}}.
+\tag{1122.22}
+$$
+
+Equality would require $|\sqrt f-\sqrt g|/(\sqrt f+\sqrt g)$ to be constant almost everywhere. This ratio is $|\tanh(xz/2)|$, which is nonconstant for $x>0$, and the densities are positive everywhere. Taking $(1-T)/2$ proves $H(\Lambda)<G(\Lambda)$ for every positive $\Lambda$. $\square$
+
+**Corollary 1122.2 (Critical spectral scaling in the low chart).** On the tuned low chart let $\theta=e^2|\log e|/h^2\to\Theta\in[0,\infty]$ and $n\Delta\to\Lambda\in(0,\infty)$. Then
+$$
+R_n\longrightarrow\Phi\!\left(-\frac32\sqrt{\frac{\Lambda}{3/2+2\Theta}}\right),
+$$
+with value $1/2$ at $\Theta=\infty$.
+
+*Proof.* The low-chart regular loss estimate and projector coefficients in §1121 give
+$$
+\Delta=s^2\left[(3/2+o(1))h^2+(2+o(1))e^2|\log e|\right].
+$$
+Here the linear signed logarithmic term is $O(e|\log e|h^2s^2)$, and the regular errors are $O(s^2(eh+e^2))$. The latter are $o(s^2[h^2+e^2|\log e|])$ by the arithmetic-geometric mean inequality. The collapsed coefficient follows by the binary loss expansion in §1121.
+
+If $\Theta$ is finite then $e/h\to0$, so the same low-chart flag shift and negligible perpendicular component in Theorem 1122.1 hold. The product-state reduction and binary likelihood limit now use $nh^2s^2\to\Lambda/(3/2+2\Theta)$ and give the claimed Gaussian risk. If $\Theta=\infty$, then $n(h^2+e^2)s^2\to0$. Purify the actual source and return using their flag-amplitude stacks $(\sqrt{\tau_j}\psi)_j$ and $(K_j\psi)_j$ with an additional copy of the flag. Their Euclidean distance is $O(s(h+e))$ by analyticity and vanishing at $s=0$ and at $h=e=0$. The product purifications have trace norm distance at most $2\sqrt n$ times this one-copy bound, by the pure-state overlap formula. Contracting to the actual states gives $R_n\to1/2$. $\square$
+
+### Attribution and scope for §1122
+
+The exact Schur reference and tuned coefficient come from Theorem 1118.1 and Proposition 1121.2. Continuation XVIII Corollary 1056.3 attains the same Gaussian value on a different physical family. Continuation XIX Theorem 1098.2 gives the rank-one block risk and the constant-overlap formula. Continuation XIX §1108 and the present volume §1115 compare matched one-copy risks with different collective risks. The new results identify both profiles on the sharp tuned endpoint families and track the change caused by the low-chart spectral escape. Matching of the loss and single-copy score between endpoints is asymptotic. The proof uses the original ordinary Petz return and finite attaining effects.
+
+The research artifact `proof.txt` has SHA-256 `9cfb8f6fe8965cf20a7e95bd80c6cf5e6b6f2fa27d6ae1ce0d032b7a3b751d59`. The research artifact `critical-low-spectrum-testing-extension.txt` has SHA-256 `f8bdbc39a92c843c48fb5c700724acc4e1fe9b561180aee872635962346e1a66`. The research artifact `check.py` has SHA-256 `ff4c76b58c70e4d9ac9429cb6bf26d7c19c9b52af2ac29800d30a6bd733a4716`. The research artifact `check-output.txt` has SHA-256 `a15a6049bcb9b93d0d45e40c55e22b131c129729639cd9cd646309fddbfddbd3`. The research artifact `source-excerpts.txt` has SHA-256 `1592f9df19c66ccd7e6ff13d5a28ff7a0675d40a60a612e6e568c2ee5adbbfb3`. The replay evaluates the physical roots, spectral logarithms and grouped finite Helstrom formula. It supplements the ordinary mathematics proof.
+
+## 追加锚（本行以下为增补区）

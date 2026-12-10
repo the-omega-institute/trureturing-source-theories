@@ -1,0 +1,39 @@
+## 1122. Two collective testing profiles at the sharp ordinary Petz endpoints
+
+Use natural logarithms, unhalved trace norms and equal testing priors. We use the physical reference (1119.1) and the tuned endpoint paths of Proposition 1121.2. All states below are the original product source and its own ordinary Petz return for the partial trace of the two classical flags. The parameter $e$ is positive at every finite stage.
+
+Put
+
+$$
+U=1+k^2,\qquad b_*(k)=-\frac{k(17k^2+44)}{72U},\qquad
+\psi=\frac{(k,1)^{\mathsf T}}{\sqrt U},\qquad p=|\psi\rangle\langle\psi|,
+\qquad r=\frac12+b_*(k)t,\quad v=r,\quad d=r+\frac{kt}{2}.
+\tag{1122.1}
+$$
+
+For $j=\pm1$, define the two probabilities $\tau_j=1/2+jb_*(k)t$ and $d_j=\tau_j+jkt/2$, and set
+
+$$
+\begin{gathered}
+S_j=(1-t^2)\tau_j,\qquad w_j=jt\sqrt{1-d_j},\qquad A_j=S_j+w_j^2,\\
+Z_{e,j}=\frac1{1+e^2}
+\begin{pmatrix}e^2 A_j&e w_j\sqrt{d_j}\\e w_j\sqrt{d_j}&d_j\end{pmatrix},
+\qquad \rho=\bigoplus_j\tau_jp,\qquad Z_e=\bigoplus_j Z_{e,j}.
+\end{gathered}
+\tag{1122.2}
+$$
+
+These are (1119.1) at phase zero with $v=r$. In particular, $\sum_jS_j=1-t^2$, $\sum_jw_j^2=t^2$ and $\sum_jw_j\sqrt{d_j}=0$. Thus $Z_e$ is a faithful density for all sufficiently small positive parameters and its actual retained marginal is $Q_e=\operatorname{diag}(e^2,1)/(1+e^2)$. Let
+
+$$
+\begin{gathered}
+K_j=Z_{e,j}^{1/2}Q_e^{-1/2},\qquad
+Y_e=\bigoplus_j K_jpK_j^*,\\
+\Delta=D(\rho\Vert Z_e)-D(p\Vert Q_e),\qquad
+\mathcal N=\|\rho-Y_e\|_1^2,\\
+R_n=\inf_{0\le E\le I}\frac{\operatorname{Tr}\rho^{\otimes n}(I-E)
+                   +\operatorname{Tr}Y_e^{\otimes n}E}{2}.
+\end{gathered}
+\tag{1122.3}
+$$
+

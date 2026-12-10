@@ -1,0 +1,20 @@
+**Corollary 1122.2 (Critical spectral scaling in the low chart).** On the tuned low chart let $\theta=e^2|\log e|/h^2\to\Theta\in[0,\infty]$ and $n\Delta\to\Lambda\in(0,\infty)$. Then
+$$
+R_n\longrightarrow\Phi\!\left(-\frac32\sqrt{\frac{\Lambda}{3/2+2\Theta}}\right),
+$$
+with value $1/2$ at $\Theta=\infty$.
+
+*Proof.* The low-chart regular loss estimate and projector coefficients in §1121 give
+$$
+\Delta=s^2\left[(3/2+o(1))h^2+(2+o(1))e^2|\log e|\right].
+$$
+Here the linear signed logarithmic term is $O(e|\log e|h^2s^2)$, and the regular errors are $O(s^2(eh+e^2))$. The latter are $o(s^2[h^2+e^2|\log e|])$ by the arithmetic-geometric mean inequality. The collapsed coefficient follows by the binary loss expansion in §1121.
+
+If $\Theta$ is finite then $e/h\to0$, so the same low-chart flag shift and negligible perpendicular component in Theorem 1122.1 hold. The product-state reduction and binary likelihood limit now use $nh^2s^2\to\Lambda/(3/2+2\Theta)$ and give the claimed Gaussian risk. If $\Theta=\infty$, then $n(h^2+e^2)s^2\to0$. Purify the actual source and return using their flag-amplitude stacks $(\sqrt{\tau_j}\psi)_j$ and $(K_j\psi)_j$ with an additional copy of the flag. Their Euclidean distance is $O(s(h+e))$ by analyticity and vanishing at $s=0$ and at $h=e=0$. The product purifications have trace norm distance at most $2\sqrt n$ times this one-copy bound, by the pure-state overlap formula. Contracting to the actual states gives $R_n\to1/2$. $\square$
+
+### Attribution and scope for §1122
+
+The exact Schur reference and tuned coefficient come from Theorem 1118.1 and Proposition 1121.2. Continuation XVIII Corollary 1056.3 attains the same Gaussian value on a different physical family. Continuation XIX Theorem 1098.2 gives the rank-one block risk and the constant-overlap formula. Continuation XIX §1108 and the present volume §1115 compare matched one-copy risks with different collective risks. The new results identify both profiles on the sharp tuned endpoint families and track the change caused by the low-chart spectral escape. Matching of the loss and single-copy score between endpoints is asymptotic. The proof uses the original ordinary Petz return and finite attaining effects.
+
+The research artifact `proof.txt` has SHA-256 `9cfb8f6fe8965cf20a7e95bd80c6cf5e6b6f2fa27d6ae1ce0d032b7a3b751d59`. The research artifact `critical-low-spectrum-testing-extension.txt` has SHA-256 `f8bdbc39a92c843c48fb5c700724acc4e1fe9b561180aee872635962346e1a66`. The research artifact `check.py` has SHA-256 `ff4c76b58c70e4d9ac9429cb6bf26d7c19c9b52af2ac29800d30a6bd733a4716`. The research artifact `check-output.txt` has SHA-256 `a15a6049bcb9b93d0d45e40c55e22b131c129729639cd9cd646309fddbfddbd3`. The research artifact `source-excerpts.txt` has SHA-256 `1592f9df19c66ccd7e6ff13d5a28ff7a0675d40a60a612e6e568c2ee5adbbfb3`. The replay evaluates the physical roots, spectral logarithms and grouped finite Helstrom formula. It supplements the ordinary mathematics proof.
+
