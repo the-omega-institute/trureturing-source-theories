@@ -1,0 +1,24 @@
+**Theorem 21.1 (Uniform correction and common likelihood-scale coefficient).** There is an explicit smooth function $E:(0,\infty)\to\mathbb R$, given in (21.33), such that
+
+$$
+\sup_{s\in I}\left|\frac{R_j(s)-f_{c,j}(s)}{A_j^2}-E(s)\right|
+\longrightarrow0.
+\tag{21.2}
+$$
+
+For every fixed $U>0$, $k>0$ and positive sequence $\alpha_j/A_j\to k$, let $u_j=u_j(U,\alpha_j)$ solve (20.4). Then
+
+$$
+\begin{aligned}
+\frac{e_j(U)-e_j(u_j)}{\alpha_j^2}&\longrightarrow0,\\
+R_j(U)-\mathcal V_j(U,\alpha_j)
+&=\alpha_jC_j(U)-\alpha_j^2D_j(U)+o(\alpha_j^2),
+\end{aligned}
+\tag{21.3}
+$$
+
+simultaneously for all four physical classes. Here $C_j$ is exactly (20.3) and
+$D_j(U)=\tfrac12 f_{c,j}''(U)[U-v_j(U)]^2$ is exactly (18.31).
+
+The proof uses the exact passive duality (18.7), (19.10), the ideal two-mean map (18.10), its Jacobian (19.7), the value and every-price estimates (19.1), the boundary-valid verification (20.9), the endpoint system (20.11)–(20.13), and the physical envelope (20.38). We establish the additional renewal and optimizer facts below.
+

@@ -1,0 +1,21 @@
+### 21.1. Physical scope and result
+
+Retain exactly (20.1)–(20.4), including the finite-row rates $c_j,d_j$, the exposure allocation $u_j(U,\alpha)$ and the four classes
+$\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}$. In particular, for each original arm $h=0,1$,
+
+$$
+\begin{aligned}
+\mathbb E_h(w_j\tau)&\le U,\qquad \mathbb E_h\tau<\infty,\\
+\mathbb P_h(W>0)&\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\end{aligned}
+\tag{21.1}
+$$
+
+The superscript $=$ imposes both actual chance equalities and retains both exposure inequalities. Every later negative work contribution and signed cancellation is included. The unknown arm remains fixed with equal prior, and each purchased run has a fresh preparation under that arm. Both arms execute the impulse before their boundary rule. Arm $0$ resets the shifted momentum, arm $1$ continues it, and reset energy stays outside the impulse-work account.
+
+Purchases precede fresh runs. A purchased run's action may use its actual first wrapped window. Stopping follows completed runs and allows $\tau=0$. The decoder sees the wrapped positions, seed and acquired length. Momentum, lifted trajectories and realized work remain latent. In $\mathcal I_j$, the seed prescribes the entire infinite action schedule, with adaptive acquisition and decoding. No deterministic run cap or exponential stopping-moment condition is added.
+
+Write $A=A_j$, $w=A^2$, $e_j(s)=R_j(s)-f_{c,j}(s)$,
+$\ell_j(s)=H^{-1}(c_js/2)$ and $\lambda_j(s)$ as in (20.3). Throughout this section, uniformity in exposure means uniformity on an arbitrary fixed compact interval $I\subset(0,\infty)$, enlarged slightly when secants are taken.
+

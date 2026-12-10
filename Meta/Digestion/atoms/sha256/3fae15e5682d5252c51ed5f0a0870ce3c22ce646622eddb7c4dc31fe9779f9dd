@@ -1,0 +1,29 @@
+### 21.8. The common passive secant and all four physical classes
+
+Equation (20.4) gives $u_j-U=O_U(\alpha_j)$, hence $u_j\to U$. Take a fixed positive compact interval containing these exposures. Equation (21.2) and continuity of $E$ give
+
+$$
+\frac{e_j(U)-e_j(u_j)}{A_j^2}
+=E(U)-E(u_j)+o(1)\longrightarrow0.
+\tag{21.35}
+$$
+
+Since $\alpha_j^2/A_j^2\to k^2>0$, this proves the first assertion in (21.3). The slope estimate (21.34) supplies a second proof using $|u_j-U|=O(\alpha_j)$.
+
+The exact physical envelope (20.38) now applies unchanged to each of the four classes. Its remainder satisfies
+$\alpha_j^3+\alpha_jA_j^2[1+\log(1/A_j)]=o(\alpha_j^2)$.
+Inserting (21.35) in that equation proves the second assertion of (21.3), and in particular
+
+$$
+\frac{R_j(U)-\mathcal V_j(U,\alpha_j)-\alpha_jC_j(U)}
+{\alpha_j^2}
+=-D_j(U)+o(1)\longrightarrow-D(U),
+\tag{21.36}
+$$
+
+where $D(U)$ replaces $c_j,d_j$ by their limits in (18.31).
+
+This application retains the causal physical converse (20.24) and the seven-branch construction (20.25)–(20.33). The four fast exits are calibrated under the two original arms. The two passive-prefix single-kick correction branches use the exact physical chance vectors (20.29). Their common nonnegative seed weights solve (20.31) exactly, and (20.32) enforces each separate mean inequality. The seventh branch is passive. Thus the matching construction belongs to $\mathcal I_j^{=}$, with both actual probabilities $\mathbb P_h(W>0)=\alpha_j$. The class inclusions and the converse establish the same expansion in $\mathcal F_j,\mathcal I_j,\mathcal F_j^{=}$ as well. Every branch has finite mean under each arm and uses the original observations.
+
+The linear centering in (21.36) remains $\alpha_jC_j(U)$. By (18.35)–(18.37), replacement by $\alpha_jC(U)$ carries the separate error $O_U(\alpha_jL^{-2j})$. Its existing bound does not yield $o(\alpha_j^2)$ at this scale. A limiting linear coefficient requires the additional comparison stated there. The coefficient $D_j(U)$ may vanish at a degeneracy $U=v_j(U)$.
+

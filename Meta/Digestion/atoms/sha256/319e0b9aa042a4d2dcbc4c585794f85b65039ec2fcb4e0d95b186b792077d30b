@@ -1,0 +1,73 @@
+### 21.7. Uniform value correction
+
+Fix $s$ and abbreviate $\ell=\ell_j(s)$, $\lambda=\lambda_j(s)$. Use the scalar function from (19.5),
+$B_{j,s}(x)=q_0(x)+(2\lambda/c_j)H(x)$, with minimum
+$J_{j,s}=f_{c,j}(s)+\lambda s$ at $x=\ell$. Holding this reference price fixed when differentiating,
+
+$$
+B_{j,s}'(\ell)=0,\qquad
+B_{j,s}''(\ell)
+=\frac{H'(\ell)(1+\cosh\ell)}
+{2(\ell+\sinh\ell)^2}>0.
+\tag{21.30}
+$$
+
+The derivative identity follows by differentiating
+$-q_0'(x)/H'(x)=1/[2(x+\sinh x)]$ and then evaluating at $\ell$.
+
+For the exact optimizer with both means equal to $s$, (19.5) is exactly
+
+$$
+e_j(s)=
+\mathbb E_{\mathrm{mix}}[B_{j,s}(|\Lambda_\tau|)-J_{j,s}]
++\lambda s\left[1-\frac{D_{0,j}+D_{1,j}}{c_jw}\right].
+\tag{21.31}
+$$
+
+Taylor expansion at $\ell$, uniform pathwise $O(A)$ localization and (21.29) evaluate the first term as
+$\tfrac12 A^2B_{j,s}''(\ell)\chi+o(A^2)$.
+The third-order Taylor remainder is uniformly $O(A^3)$. Equation (21.11) evaluates the second term. Thus
+
+$$
+\frac{e_j(s)}{A^2}
+=
+\frac{H'(\ell_j(s))(1+\cosh\ell_j(s))}
+{4(\ell_j(s)+\sinh\ell_j(s))^2}\chi
+-\frac{\lambda_j(s)s}{c_j}(\beta_{0,j}+\beta_{1,j})
++o(1),
+\tag{21.32}
+$$
+
+uniformly for $s\in I$. This intermediate formula retains the exact row rate and both quartic arm coefficients.
+
+Let $\ell(s)=H^{-1}(cs/2)$ and $\lambda(s)=c/[4(\ell(s)+\sinh\ell(s))]$, where $c=2[1/4+(1-2^{-L^2})^2]$. Define
+
+$$
+E(s)=
+\frac{H'(\ell(s))(1+\cosh\ell(s))}
+{4(\ell(s)+\sinh\ell(s))^2}\chi
+-\frac{\lambda(s)s}{c}(\beta_0+\beta_1).
+\tag{21.33}
+$$
+
+All constants have the exact definitions (21.7), (21.10), (21.19). This is smooth on $(0,\infty)$. Since $c_j\to c$ and $\beta_{h,j}\to\beta_h$, (21.32) proves (21.2). No comparison between the rate of $c_j\to c$ and $A_j$ has been used.
+
+For completeness the expansion also improves the actual passive slopes. On a slightly larger interval write
+$R_j=f_{c,j}+A^2E+A^2\epsilon_j$ and let
+$\eta_j=\sup|\epsilon_j|\to0$.
+For $h_j=A(A+\sqrt{\eta_j})$, convexity bounds every scalar subgradient by the two secants of length $h_j$. The smooth function $f_{c,j}+A^2E$ has uniformly bounded second derivative, so
+$|g-f_{c,j}'(s)-A^2E'(s)|
+\le Kh_j+2\eta_jA^2/h_j=o(A)$.
+Local absolute continuity of the finite convex value gives
+
+$$
+\sup_{\substack{s\in I\\g\in\partial R_j(s)}}
+|g-f_{c,j}'(s)|=o(A_j),
+\qquad
+|e_j(t)-e_j(s)|\le o(A_j)|t-s|
+\quad(s,t\in I).
+\tag{21.34}
+$$
+
+The little-o bounds are uniform. They have no specified quantitative rate.
+

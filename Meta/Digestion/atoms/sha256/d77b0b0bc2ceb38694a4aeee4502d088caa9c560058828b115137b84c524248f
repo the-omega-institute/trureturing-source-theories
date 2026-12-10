@@ -1,0 +1,74 @@
+### 21.6. Two-boundary renewal and calibrated localization
+
+Consider a passive likelihood exit from $(-a,b)$ with thresholds in fixed compact positive intervals. On upper exit put $Y_+=(\Lambda_\tau-b)/A$, and on lower exit put $Y_-=(-\Lambda_\tau-a)/A$. These excesses lie in $[0,4]$.
+
+Under arm $1$, first ignore the lower boundary and cross $b/A$. By (21.15), the unrestricted excess expectation of any bounded test function $g$ equals $\pi_j^+(g)+O(\|g\|_\infty e^{-\gamma b/A})$, where $\pi_j^+=\pi_{\mathcal L(H_j^+)}$. On a lower exit, the auxiliary unrestricted walk continues with fresh increments from $-a-AY_-$, at distance $(a+b)/A+Y_-$ in level units from the upper boundary. The actual experiment stops at the lower exit. By the strong Markov property the auxiliary excess expectation on this event is its probability times $\pi_j^+(g)$, up to the same uniform exponential error. Subtracting this contribution gives
+
+$$
+\begin{aligned}
+\mathbb E_1[g(Y_+)\mathbf1_{\mathrm{upper}}]
+&=\mathbb P_1(\mathrm{upper})\pi_j^+(g)
++O(\|g\|_\infty e^{-\gamma_*/A}),\\
+\mathbb E_0[g(Y_-)\mathbf1_{\mathrm{lower}}]
+&=\mathbb P_0(\mathrm{lower})\pi_j^-(g)
++O(\|g\|_\infty e^{-\gamma_*/A}).
+\end{aligned}
+\tag{21.25}
+$$
+
+The second identity uses $-\Lambda$ under arm $0$. The constants are uniform on the threshold compact set.
+
+The exact stopped-transcript identity (13.12) transfers each side to the other arm. For example
+$\mathbb E_0[g(Y_+)\mathbf1_{\mathrm{upper}}]
+=e^{-b}\mathbb E_1[g(Y_+)e^{-AY_+}\mathbf1_{\mathrm{upper}}]$.
+The tilting factor is $1+O(A)$. The two reciprocal normalizations, or (18.10) with bounded overshoot, bound all four exit probabilities away from zero on this compact set. Equations (21.13), (21.15) therefore imply, under either arm and conditional on either side,
+
+$$
+\mathbb E_h[Y_{\mathrm{side}}\mid\mathrm{side}]=\rho+o(1),
+\qquad
+\mathbb E_h[Y_{\mathrm{side}}^2\mid\mathrm{side}]=M_2+o(1),
+\tag{21.26}
+$$
+
+uniformly in the two thresholds. The finite-row excess laws under the two arms may differ.
+
+Apply this result to the exact optimizer of (21.24). By (21.22) its thresholds lie in the required compact set. The mean terminal likelihood on each side has its signed boundary shifted outward by $\rho A+o(A)$. Bounded excesses also give conditional exponential moments $1\pm\rho A+o(A)$. Insert these in the two reciprocal likelihood normalizations. With $M_{c_j}$ denoting exactly the ideal vector in (18.10), signed Wald summation gives
+
+$$
+(m_0,m_1)=M_{c_j}(a+\rho A,b+\rho A)+o(A).
+\tag{21.27}
+$$
+
+To see the normalization explicitly, put $\bar a=a+\rho A$, $\bar b=b+\rho A$. The arm-$0$ upper-exit probability is
+$(e^{\bar a}-1)/(e^{\bar a+\bar b}-1)+o(A)$, and the arm-$1$ lower-exit probability is
+$(e^{\bar b}-1)/(e^{\bar a+\bar b}-1)+o(A)$.
+Under arm $0$,
+$-\mathbb E_0\Lambda_\tau=\bar a-(\bar a+\bar b)\mathbb P_0(\mathrm{upper})+o(A)$.
+The arm-$1$ identity is analogous. Division by $D_{h,j}/w=c_j/2+O(A^2)$ proves (21.27).
+
+Both exact means are $s$. At $(\ell_j(s),\ell_j(s))$, the Jacobian (19.7) has eigenvalues
+$2H'(\ell_j(s))/c_j$ and
+$2[1-\ell_j(s)/\sinh\ell_j(s)]/c_j$.
+They are bounded away from zero uniformly in $s$. The $O(A)$ localization (21.22) selects this local inverse. Applying it to (21.27) proves
+
+$$
+a=\ell_j(s)-\rho A+o(A),
+\qquad b=\ell_j(s)-\rho A+o(A),
+\tag{21.28}
+$$
+
+uniformly in exposure and supporting price. The same first boundary correction follows for both arms from their two exact means.
+
+On either exit side, (21.28) gives
+$(|\Lambda_\tau|-\ell_j(s))/A=Y_{\mathrm{side}}-\rho+o(1)$.
+Together with (21.26) this yields
+
+$$
+\sup_{s\in I}\left|
+\frac{\mathbb E_{\mathrm{mix}}(|\Lambda_\tau|-\ell_j(s))^2}{A^2}
+-\chi\right|\longrightarrow0.
+\tag{21.29}
+$$
+
+All scaled deviations here are uniformly bounded. Exact two-mean calibration has centered the excess and produces the variance in (21.19).
+

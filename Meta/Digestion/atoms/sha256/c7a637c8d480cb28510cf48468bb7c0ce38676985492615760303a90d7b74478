@@ -1,0 +1,61 @@
+### 21.3. Fourth-order relative entropies with both arms retained
+
+Let $\operatorname{CT}$ mean the constant Fourier coefficient, or equivalently normalized Haar integration. Set $D=T-P$ and $B=V-Q$. Define
+
+$$
+\begin{aligned}
+\beta_0(u,v,r,t)=\operatorname{CT}\bigl[
+&B^2/2-PDB+(P^2-Q)D^2/2-D^2B\\
+&+(2/3)PD^3+D^4/4\bigr],\\
+\beta_1(u,v,r,t)
+&=\beta_0\text{ with }(P,Q)\text{ and }(T,V)\text{ interchanged}.
+\end{aligned}
+\tag{21.9}
+$$
+
+The resulting exact polynomials are
+
+$$
+\begin{aligned}
+2\beta_0={}&2r^2-8ruv+4ru+4rv-4r
++2t^2-8tuv+4tu+4tv-4t\\
+&+3u^4-4u^3+12u^2v^2-8u^2v-8uv^2+8uv
++3v^4-4v^3+2,\\
+2\beta_1={}&2r^2-4ruv+2t^2-4tuv
++u^4+4u^2v^2-4u+v^4-4v+6.
+\end{aligned}
+\tag{21.10}
+$$
+
+Let $\beta_{h,j}$ insert the exact row factors, and let $\beta_h$ insert (21.7). With $D_{0,j}=-\mathbb E_0X_j$ and $D_{1,j}=\mathbb E_1X_j$,
+
+$$
+D_{h,j}=\frac{c_jA^2}{2}+\beta_{h,j}A^4+O(A^6),
+\qquad \beta_{h,j}\longrightarrow\beta_h.
+\tag{21.11}
+$$
+
+Here and below these one-run expectations use the original physical arms. To prove the expansion, write
+$\delta=p_{1,j}-p_{0,j}=AD+A^2B+O(A^4)$ with exact row factors. Since $\int\delta=0$,
+
+$$
+D_{0,j}=\int\left[
+\frac{\delta^2}{2p_{0,j}}-\frac{\delta^3}{3p_{0,j}^2}
++\frac{\delta^4}{4p_{0,j}^3}+\cdots\right].
+$$
+
+Expanding the denominators through the required orders gives (21.9). The quadratic coefficient is $\operatorname{CT}(D^2)/2=c_j/2$. The fourth shell has zero mean and makes no contribution at order four. Swapping the two densities proves the arm-$1$ formula. Finally the simultaneous translation $(\theta,\varphi)\mapsto(\theta+\pi,\varphi+\pi)$ replaces $A$ by $-A$, because $a^2+b^2$ and $a+b$ have the same parity. Each integrated relative entropy is therefore even analytic in $A$. The common analytic radius following (21.6) gives the uniform $O(A^6)$ remainder.
+
+The arm asymmetry is nonzero. At $u=1/2$, $r=1/4$,
+
+$$
+\begin{aligned}
+\beta_1-\beta_0
+&=t(1-v)-v^4+2v^3+v^2-\frac{13}4v+\frac{23}{16}\\
+&>\frac{23}{16}-\frac{13}{128}-2^{-20}>\frac43,
+\end{aligned}
+\tag{21.12}
+$$
+
+using $0<v<1/32$ and $t>0$. The exact diagonal attenuations $r,t$ both enter (21.10).
+
