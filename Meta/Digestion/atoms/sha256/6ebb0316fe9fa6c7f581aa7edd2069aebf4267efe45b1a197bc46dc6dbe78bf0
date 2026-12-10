@@ -1,0 +1,119 @@
+**Theorem 193.1 (exact perturbed values, including closed faces).** Let $K=\mathbb Q(\sqrt 2)$, $\theta=\sqrt 2-1$. Keep the actual Alice and Bob graphs and matrices $M_X(\delta),M_Y(\delta)$ of §191, $\delta\in\{\theta,\theta-1\}$. Write $t=X,U,V,W$ for the physical edge types $A\to B$, $B\to A$, $B\to C$, $C\to A$; $\operatorname{axis}(t)=X$ for $X$ and $Y$ for the other three types. The two signs on each physical edge remain distinct physical Alice edges. Fix $\alpha_t,\beta_x,\beta_y\in K$, with
+
+$$
+p_0=1/3+\beta_x+\beta_y\ge0,
+\qquad p_1=1/3-\beta_x\ge0,
+\qquad p_2=1/3-\beta_y\ge0.
+$$
+
+Thus $p_0+p_1+p_2=1$; boundary equality is allowed. On each of the nine legal Bob edges at Alice edge $(t,\delta)$ add the scalar
+
+$$
+r_t(\delta)=\alpha_t+\beta_{\operatorname{axis}(t)}\delta.$$
+
+Optionally ALSO add any $E_{t,\delta}(i,j)\in K$ with $E\ge0$ and $E(i,i)=0$. These are literal physical costs in $K$ on the same complete Bob support. Define
+
+$$
+R_2=\alpha_X+\alpha_U,\qquad R_3=\alpha_X+\alpha_V+\alpha_W,
+\qquad \Lambda=\max(R_2/2,R_3/3).
+$$
+
+Then the unrestricted original asymptotic value is exactly $\Lambda$, for free starts and for every prescribed pair of starts, with both terminal vertices free. In particular $V\ge\tau$ iff $\Lambda\ge\tau$ for any $\tau\in K$, including equality. The graphs are unchanged and primitive.
+
+*Proof.*
+
+1. **Exact offline recurrence and upper certificate.** For any finite endpoint row $s$, the update is $F_{t,\delta}(s)_j=\min_i(s_i+M'_{ij})$. Induction on the last edge identifies the terminal minimum with the least cost of one legal whole-word Bob response. The diagonal candidate $(E_{ii}=0)$ implies componentwise
+
+$$
+F(s)\le s+D_{\operatorname{axis}}(\delta)+r_t(\delta)\mathbf1,
+$$
+
+where $D_X(\delta)=(-\delta,2\delta,-\delta)/3$ and $D_Y$ swaps coordinates $1,2$. Taking the nonnegative weights $p$ gives $p\!\cdot F(s)\le p\!\cdot s+\alpha_t$, because $p\!\cdot D_X=-\beta_x\delta$ and $p\!\cdot D_Y=-\beta_y\delta$. Since $\min(s)\le p\!\cdot s$, every free-start physical word $w$ satisfies $W(w)\le\sum_t\alpha_t$.
+
+For prescribed Bob start, the first physical edge has all nine finite costs; its row is finite and bounded uniformly over the finite alphabet. Apply the same inequality to the remaining word. This changes the upper bound by $O(1)$. Every Alice walk decomposes into length-two and length-three rounds at $A$, apart from bounded initial/final fragments. Hence $\sum\alpha_t\le n\Lambda+O(1)$. This is a three-weight linear certificate on the actual endpoint rows, **not** a finite executable scalar cycle quotient or an online-game replacement.
+
+2. **Lower bound and attainment at every physical horizon.** On the closed square and the original closed guards, the unperturbed diagonal candidates attain the column minima. Increasing off-diagonal entries preserves this fact exactly, including every endpoint/contact. Thus any tight rotation path in the original square has row
+
+$$
+s_n=s_0+\sum D_{\operatorname{axis}}(\delta)+\Bigl(\sum r_t(\delta)\Bigr)\mathbf1.
+$$
+
+Writing $x_n-x_0=\sum_X\delta$ and $y_n-y_0=\sum_Y\delta$, both displacements are bounded by $1$. Therefore the scalar part is $\sum\alpha_t+O(1)$, and the projective row is bounded. Repeat the skeleton $XY$ if $R_2/2$ maximizes, or $XYY$ if $R_3/3$ maximizes, choosing the wrap signs to stay in $[0,1)^2$. This is a single actual infinite Alice path attaining $\Lambda$ with a bounded error at every physical prefix. Alice's signs can be fixed in advance for the whole path. It does not require observing Bob. A prescribed Alice start contributes a bounded connector; compare its finite row to a virtual square row using sup-norm nonexpansiveness. A prescribed Bob start is finite after one edge. All matrices remain min-plus nonexpansive, so this comparison is uniform over future words. This proves Theorem 193.1 without assuming an external existence theorem. $\square$
+
+### Prescribed physical periods
+
+**Theorem 193.2 (prescribed physical period, extending §192).** For every $P\ge2$, let $\lceil P/3\rceil\le a\le\lfloor P/2\rfloor$, and $c=P-a$, and let $b\in\{\lfloor a\theta\rfloor,\lceil a\theta\rceil\}$, $d\in\{\lfloor c\theta\rfloor,\lceil c\theta\rceil\}$. Put $u=a\theta-b$, $v=c\theta-d$ and
+
+$$
+G_p(u,v)=p_1u+p_2v-\min(0,u,v),
+$$
+
+$$
+R(a,c)=(2a-c)R_2+(c-a)R_3.
+$$
+
+Then the exact best eventual period-$P$ value is
+
+$$
+V_P=\frac1P\max_{a,b,d}\bigl[R(a,c)-G_p(u,v)\bigr].
+$$
+
+Every displayed candidate has an executable physical period whose minimum rate over all legal whole-word Bob responses is exactly the displayed rate. Terminal prefixes and all prescribed starts preserve this rate. Optional $E$ does not change this conclusion. At $\beta_x=\beta_y=0$ and $\alpha=E=0$ this is §192, since $G_p=H/3$. With fixed number of parameters, $V_P$ has polynomial binary bit complexity by fixed-dimensional integer linear optimization, as detailed below.
+
+*Proof.*
+
+1. **Upper bound for an arbitrary physical period.** Rotate a closed period to $A$. It has $a$ $X$ edges and $c$ $Y$ edges, with $a\le c\le2a$, and sign counts $0\le b\le a$, $0\le d\le c$. Its $\alpha$ sum is $R(a,c)$. The three legal constant-state Bob responses have period costs
+
+$$
+R(a,c)+\beta_xu+\beta_yv+D_j(u,v),
+\qquad D=(-u-v,2u-v,2v-u)/3.
+$$
+
+Their minimum is $R(a,c)-G_p(u,v)$. Staying at that Bob state over all periods is one legal whole response. An initial transition and terminal prefixes have bounded cost. Thus this is an upper bound for every period with those counts.
+
+2. **Rounding lemma for every closed simplex $p$.** For $f,g\in(0,1)$, minimize $G_p$ over $u\in f+\mathbb Z$, $v\in g+\mathbb Z$. Some minimizer uses $u\in\{f,f-1\}$, $v\in\{g,g-1\}$. Here is an explicit finite reduction from any pair, retaining the integer count bounds when those bounds are present.
+
+If $u>1$, subtract $1$ from $u$; $\min(0,u,v)$ is unchanged, so $G$ decreases by $p_1$. Do the symmetric operation for $v>1$. Now $u,v<1$. If $u<-1$ and $v>0$, increase $u$ by $1$: its minimum increases by $1$, so $G$ decreases by $1-p_1$. If $u<-1$ and $v<0$, increase both coordinates by $1$: their minimum is still negative and increases by $1$, so $G$ decreases by $p_0$. Symmetrically treat $v<-1$. The last move keeps the other coordinate below $1$. These moves terminate: the positive excess is removed first, and thereafter each move increases a negative coordinate below $-1$ without introducing a new coordinate above $1$. Thus both coordinates enter $(-1,1)$. Irrational residues exclude $-1,0,1$. All decreases are nonnegative, including on faces of the simplex.
+
+For physical bounds $u\in[a\theta-a,a\theta]$, $v\in[c\theta-c,c\theta]$, reducing a coordinate $>1$ or increasing one $<-1$ stays within its respective bounds. In a simultaneous increase the other coordinate was negative, so its negative-sign count is at least $1$; reducing that count by $1$ remains legal. This proves that the optimum over all legal $b,d$ is among the four roundings. This lemma is stronger than the unweighted triangle argument of §192.
+
+3. **Matching executable period and a whole-Bob certificate.** For each rounded $b,d$ choose $x,y\in[0,1)$ with $\lfloor x+a\theta\rfloor=b$ and $\lfloor y+c\theta\rfloor=d$, for example $x=\max(0,b-a\theta)$, $y=\max(0,d-c\theta)$. Use $c-a$ long rounds $XYY$ and $2a-c$ short rounds $XY$, choosing signs by the closed rotation guards. The prescribed counts telescope exactly. From the finite artificial row $s=(0,x,y)$, its actual period matrix $Q$ satisfies
+
+$$
+\min_i(s_i+Q_{ij})=s_j+D_j+R(a,c)+\beta_xu+\beta_yv.
+$$
+
+Consequently every period path $i\to j$ costs at least
+
+$$
+s_j-s_i+R(a,c)-G_p(u,v).
+$$
+
+This is the finite length-three potential certificate on the period boundary. Concatenating it across copies telescopes $s$. Thus every whole Bob response has cost at least $k[R-G_p]-O(1)$. The constant-state response at a minimum $D_j$ matches the upper bound. Arbitrary final physical prefixes have uniformly bounded costs and the endpoint potentials are bounded. All starts transfer by a finite connector and min-plus row comparison. This proves Theorem 193.2.
+
+4. **Exact closed finite certificates and complexity.** The value in Theorem 193.1 needs only $p\ge0$ and two cycle-ratio comparisons in $K$. For Theorem 193.2 one can directly enumerate $O(P)$ candidates using exact $K$ comparisons. To obtain polynomial time in $\log(P)$, retain all legal $b,d$ and optimize $z$ below the three affine expressions $R/P+\beta.u/P+\beta.v/P+D_j/P$. After multiplying by $P$, this is fixed-dimensional mixed-integer linear optimization with integer variables $a,b,d$ and continuous objective variable $z$. Equivalently rationalize the fixed $K$ coefficients with enough precision, clear denominators, and use an integer objective bound. Every candidate value is a minimum of three $K$-affine forms in $a,b,d$.
+
+For parameters in $K$ represented by rational coefficients of total binary description length $L$, clearing a common denominator $Q$ gives differences $(A+B\sqrt2)/Q$ with $|A|,|B|\le2^{O(L)}P$. The nonzero quadratic norm and conjugate bound separate these by $2^{-O(L)}/P$. Approximate $\sqrt2$ to $2^{-O(L)}P^{-2}$ to preserve all signs and exact ties; ties of two affine forms mean their rational and irrational coefficients both vanish, so stay ties under substitution. Solve the resulting fixed-dimensional rational integer linear optimization (e.g. Lenstra), and evaluate the chosen triple in $K$. This uses fixed-dimensional integer linear optimization. It is independent of the magnitudes/number of $E$ entries since the formula is unchanged. $\square$
+
+### Aperiodic attainment
+
+**Corollary 193.3 (Aperiodic optima in the simplex interior).** If $p_{\min}=\min(p_0,p_1,p_2)>0$, every eventual period-$P$ play is strictly suboptimal:
+
+$$
+\text{rate}\le\Lambda-p_{\min}\frac{2-\sqrt2}{P^2}.
+$$
+
+Indeed $G_p=\sum_jp_j(D_j-\min D)\ge p_{\min}\sum_j(D_j-\min D)=p_{\min}H$. For every integer count triple, $H\ge|a\theta-b|$, which is nonzero; its conjugate has size $\le(2+\sqrt2)a$ when $0\le b\le a$. Integral norm gives
+
+$$
+\frac{G_p}{P}\ge\frac{p_{\min}}{(2+\sqrt2)aP}
+\ge p_{\min}\frac{2-\sqrt2}{P^2}.
+$$
+
+Also $R(a,c)/P\le\Lambda$. The tight infinite path in step 2 attains $\Lambda$. Hence all such optimal paths are non-eventually-periodic, though their values are still $K$-valued. This remains true for arbitrary permitted $E$. At faces $p_{\min}=0$ only the exact formulas in Theorems 193.1 and 193.2 are asserted: strictness may fail. For example $p=(1,0,0)$, $\alpha=0$, $b=\lfloor a\theta\rfloor$, $d=\lfloor c\theta\rfloor$ gives $G=0$, so actual executable periodic words attain the closed zero threshold.
+
+The original problem uses the whole-word game of §4, equation (6), and asks for exact computation and field membership for arbitrary primitive pairs. The present theorem uses the specified pair of §191 and extends the period computation of §192. [Meyerovitch and Young, arXiv:2603.21449v1, Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The exact formulas require a common $\beta_y$ on the three second-coordinate edge types and nonnegative off-diagonal cost increments. The arbitrary-pair questions remain open.
+
+## 追加锚（本行以下为增补区）
