@@ -1,0 +1,79 @@
+### 22.2. A smooth proxy for actual physical exits
+
+We prove Theorem 22.1 using the full exact-row excess laws. For each sign put
+
+$$
+L_\pm=\pi_j^\pm(e^{-AY}),\quad h_\pm=-\log L_\pm,\quad
+m_\pm=\pi_j^\pm(Y),\quad n_\pm=\frac{\pi_j^\pm(Ye^{-AY})}{L_\pm},\quad
+\delta_h=\frac{D_{h,j}}w=\frac c2+\beta_{h,j}w+O(w^2).
+\tag{22.4}
+$$
+
+For an actual passive exit from $(-a,b)$ in a compact positive threshold set, write $Y_+,Y_-$ for the upper and lower scaled excesses. Equation (21.25) approximates their favorable-arm side expectations by the corresponding $\pi_j^\pm$ expectations with error $O(\|g\|_\infty\varepsilon_A)$, where $\varepsilon_A=e^{-\gamma_I/A}$. Stopped likelihood change of measure gives the exact identities
+
+$$
+\begin{aligned}
+\mathbb E_0[g(Y_+);\mathrm{upper}]&=e^{-b}\mathbb E_1[g(Y_+)e^{-AY_+};\mathrm{upper}],\\
+\mathbb E_1[g(Y_-);\mathrm{lower}]&=e^{-a}\mathbb E_0[g(Y_-)e^{-AY_-};\mathrm{lower}].
+\end{aligned}
+\tag{22.5}
+$$
+
+Define effective thresholds $\bar a=a+h_-$, $\bar b=b+h_+$, and set
+
+$$
+k_-=e^{-\bar a},\quad k_+=e^{-\bar b},\quad
+l=\frac{1-k_+}{1-k_+k_-},\quad u_*=\frac{1-k_-}{1-k_+k_-},\quad
+e_0=k_+u_*,\quad e_1=k_-l,\quad \bar r=\frac{e_0+e_1}2.
+\tag{22.6}
+$$
+
+The two likelihood normalizations give the actual four side probabilities as these expressions plus $O(\varepsilon_A)$. Signed Wald summation and (22.5) give the smooth proxy means
+
+$$
+\begin{aligned}
+\bar M_0&=\frac{(a+Am_-)l-(b+An_+)e_0}{\delta_0},\\
+\bar M_1&=\frac{(b+Am_+)u_*-(a+An_-)e_1}{\delta_1}.
+\end{aligned}
+\tag{22.7}
+$$
+
+The actual scaled means and risk differ from $(\bar M_0,\bar M_1)$ and $\bar r$ by $O_I(\varepsilon_A)$, uniformly over all these thresholds. This uses bounded test functions on $[0,4]$, not derivatives of a physical overshoot law. Both $\delta_h$ stay bounded below.
+
+For any probability law on $[0,4]$, with mean $m$ and variance $\chi$,
+
+$$
+-\log\mathbb Ee^{-AY}=Am-\tfrac12A^2\chi+O(A^3),\qquad
+\frac{\mathbb EYe^{-AY}}{\mathbb Ee^{-AY}}=m-A\chi+O(A^2).
+\tag{22.8}
+$$
+
+Consequently $Am_\pm-h_\pm=w\chi_{\pm,j}/2+O(A^3)$ and $An_\pm-h_\pm=-w\chi_{\pm,j}/2+O(A^3)$, separately for each exact law. Let $M_c$ be the ideal two-mean map (18.10), in effective thresholds. For every fixed $m$,
+$\|\bar M-M_c\|_{C^m}\le K_{I,m}w$. Here all rowwise excess constants are fixed; derivatives are only in the two thresholds. This establishes the cancellation without assuming physical arm reflection or equality of the two KL drifts.
+
+The uniformly invertible Jacobian (19.7) gives a local smooth inverse $\bar z_j$ near the diagonal exposure set. Put $\bar R_j(u_0,u_1)=\bar r(\bar z_j(u_0,u_1))$. The exact optimal exit of (21.22)–(21.24) has both means exactly $s$ and thresholds $\ell_j(s)+O(A)$. Its effective thresholds $z^*$ therefore obey
+
+$$
+z^*=\bar z_j(s,s)+O_I(\varepsilon_A),\qquad
+R_j(s)=\bar R_j(s,s)+O_I(\varepsilon_A).
+\tag{22.9}
+$$
+
+Take any exact supporting pair $\mu$. By exact duality, this optimal exit minimizes the priced objective. Comparison with every neighboring physical exit shows that $\bar r+\mu\cdot\bar M$ is minimized at $z^*$ up to $O_I(\varepsilon_A)$. Its second derivatives are uniformly bounded, using the inherited price-sum bound. Two-sided differences at displacement $\sqrt{\varepsilon_A}$ bound its gradient by $K_I\sqrt{\varepsilon_A}$. Inversion of $D\bar M$ yields
+$\mu_h=-\partial_{u_h}\bar R_j(s,s)+O_I(\sqrt{\varepsilon_A})$ for every supporting pair. The ideal partial derivatives are $-\lambda_j(s)/2$, and the proxy differs in $C^1$ by $O(w)$, proving the first line of (22.3).
+
+On a slightly enlarged exposure interval, (22.9) and convexity similarly trap every scalar subgradient between secants at displacement $\sqrt{\varepsilon_A}$. Hence
+$g=\frac d{ds}\bar R_j(s,s)+O_I(\sqrt{\varepsilon_A})$. No differentiability of the exact value is assumed.
+
+At effective thresholds $(\ell,\ell)$, let $q_*=q_0(\ell)$. The order-$w$ corrections to the ideal means are
+
+$$
+B_0=\frac{(1-q_*)\chi_{-,j}+q_*\chi_{+,j}-2s\beta_{0,j}}c,\qquad
+B_1=\frac{(1-q_*)\chi_{+,j}+q_*\chi_{-,j}-2s\beta_{1,j}}c.
+\tag{22.10}
+$$
+
+The ideal risk differential is $d\bar r=-(\lambda_j/2)(dM_{c,0}+dM_{c,1})$. Restoring both means to $s$ therefore changes risk by $w\lambda_j(B_0+B_1)/2=w\mathcal E_j(s)$. The remainder is $O_{C^m}(A^3)$ in effective thresholds and, by smooth inversion, in exposure. Equations (22.9) and the subgradient comparison prove the value and derivative lines of (22.3); exponential errors are smaller than every fixed power of $A$. Local absolute continuity of the finite convex value proves the last line by integration, even for arbitrarily small displacements.
+
+Finally (21.13)–(21.16) give $\chi_{+,j},\chi_{-,j}\to\chi$, and $\beta_{h,j}\to\beta_h$. Since $H'(\ell)(1+\cosh\ell)=\ell+\sinh\ell$, (22.2) converges in compact $C^m$ norms to exactly (21.33). This completes the proof. $\square$
+

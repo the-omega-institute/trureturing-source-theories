@@ -1,0 +1,40 @@
+**Theorem 22.2 (Common cubic value with exact finite-row centering).** For every fixed $U>0$ there exist $j_0(U)$, $\alpha_0(U)>0$ and $K_U<\infty$ such that, for every $j\ge j_0(U)$ and every $0<\alpha\le\alpha_0(U)$, simultaneously for $\mathcal V_j\in\{\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}\}$,
+
+$$
+\left|R_j(U)-\mathcal V_j(U,\alpha)-\alpha C_j(U)+\alpha^2D_j(U)-\alpha^3T_j(U)\right|
+\le K_U[\alpha^4+\alpha A_j^2L_{A_j}],
+\tag{22.11}
+$$
+
+where $D_j=\tfrac12 f_{c,j}''(U)[U-v_j(U)]^2$ and
+
+$$
+T_j(U)=-\frac16 f_{c,j}'''(U)[U-v_j(U)]^3
+-\frac12 f_{c,j}''(U)[U-v_j(U)]^2[1-v_j'(U)].
+\tag{22.12}
+$$
+
+Dropping the bounded cubic term gives the quadratic remainder $K_U[\alpha^3+\alpha A_j^2L_{A_j}]$. All constants can be chosen locally uniformly in $U$. No lower bound on $\alpha/A_j$ or on $\alpha/A_j^2$ is required for these inequalities.
+
+**Proof.** The exact identity (20.37) and Theorem 22.1 give
+$R_j(U)-B_j=G_j+O_U(\alpha w)$, since $|u_j-U|\le K_U\alpha$ and $|e_j|\le K_Uw$. Applying (20.5) gives, for all four classes,
+$R_j(U)-\mathcal V_j=G_j+O_U(\alpha wL_A)$. There is no unmultiplied passive-baseline error.
+
+Keep the exact row rates fixed. Write $a(s)=s-v_j(s)$ and $k(s)=f_{c,j}''(s)$. Equal marginal prices and the exposure equation imply
+
+$$
+C_j'(s)=-k(s)a(s),\quad
+(u_j)_\alpha=\frac{a(u_j)}{1-\alpha+\alpha v_j'(u_j)},\quad
+(G_j)_\alpha=C_j(u_j),\quad
+(G_j)_{\alpha\alpha}=-\frac{k(u_j)a(u_j)^2}{1-\alpha+\alpha v_j'(u_j)}.
+\tag{22.13}
+$$
+
+At $\alpha=0$ the third derivative is
+$-f_{c,j}'''(U)a(U)^3-3f_{c,j}''(U)a(U)^2[1-v_j'(U)]$.
+The implicit allocation and all needed derivatives stay uniformly bounded on the fixed small-$\alpha$ interval. Taylor's theorem with a uniform fourth derivative bound proves (22.11)–(22.12). The physical converse and exact-chance attainment are precisely those of (20.24)–(20.33): four two-mean-calibrated fast exits, two passive-prefix single-kick corrections, and one passive branch. Their common seed weights solve both original-arm work chances exactly; each branch has finite armwise mean. Nothing in the present argument changes that construction or restricts the causal converse. $\square$
+
+For every positive sequence $\alpha_j\to0$, the quadratic asymptotic follows if $A_j^2L_{A_j}=o(\alpha_j)$, including powers $\alpha_j=A_j^r$ with $0<r<2$ and scales smaller than $A_j$. The cubic asymptotic with remainder $o(\alpha_j^3)$ follows if $A_j^2L_{A_j}=o(\alpha_j^2)$, including powers $0<r<1$. In the latter window both actual feedback gaps are $o(\alpha_j^3)$ by the inherited (20.6). These are sufficient windows. The uniform inequality still holds below them, where its error need not resolve a quadratic or cubic coefficient. The result is a joint asymptotic; it does not assert a cubic Taylor expansion of a physical optimum at each fixed row as $\alpha\downarrow0$.
+
+Replacing $C_j,D_j,T_j$ by their limiting coefficients costs the separate $O_U(\alpha L^{-2j})$ error of (18.35)–(18.37). For a limiting-coefficient cubic law it suffices additionally that $L^{-2j}=o(\alpha_j^2)$. The finite-row assertion needs no such comparison.
+
