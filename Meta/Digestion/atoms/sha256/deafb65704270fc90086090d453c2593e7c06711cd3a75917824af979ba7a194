@@ -1,0 +1,88 @@
+**Theorem 1133.1 (Every orientation at large environmental ratio).** Use the physical Hessian, adaptive weight and full complex gap of §1132. For $0<r<1$, set $\Lambda=\log(\alpha/\beta)$ and normalize $x+y=1$. Set
+$$
+ B=\operatorname{diag}(b_+,xb_++yb_-,xb_-+yb_+,b_-).
+$$
+For every retained orientation and coherence phase,
+$$
+ |\log(x/y)|\ge16(1+\Lambda)
+ \quad\Longrightarrow\quad
+ \mathcal M(r,\omega,\log(x/y))\succeq\frac{13}{96}B .
+\tag{1133.1}
+$$
+This certifies the pair inequality $q_{xy}(Z)\le
+x\operatorname{Tr}\mathcal A_pZZ^*+y\operatorname{Tr}\mathcal A_pZ^*Z$ for
+arbitrary complex $Z$ and arbitrary common normalization of $x,y>0$.
+At $r=0$ the same threshold and comparison hold with $B=I_4$.
+
+**Proof.** First take $\eta=\log(x/y)\ge16(1+\Lambda)$ and set $q=e^{-\eta}$. In (1132.6), $h=(1-q)/[(1+q)\eta]\le1/\eta$, and direct substitution into the logarithmic means gives
+$$
+ n_+=\frac{(\alpha-\beta q)\eta}{(1-q)(\eta+\Lambda)},\qquad
+ n_-=\frac{(\beta-\alpha q)\eta}{(1-q)(\eta-\Lambda)},\qquad
+ \gamma=\frac{\Lambda(\eta r\coth(\eta/2)-\Lambda)}{\eta^2-\Lambda^2}.
+\tag{1133.2}
+$$
+The ratios $n_\pm$ are averages of $\alpha^t\beta^{1-t}$ and
+$\beta^t\alpha^{1-t}$, respectively, against the probability density
+$x^ty^{1-t}/h$ on $[0,1]$. Together with (1133.2) this yields
+$$
+ 0\le\alpha-n_+\le\frac{\alpha\Lambda}{\eta+\Lambda},\qquad
+ 0\le n_--\beta\le\frac{\beta\Lambda}{\eta-\Lambda},\qquad n_-\le\frac43\beta .
+\tag{1133.3}
+$$
+Also $\Lambda/r=\Lambda+2\Lambda/(e^\Lambda-1)\le\Lambda+2$. Hence $\eta\ge2\Lambda/r$ and (1133.2) gives $\gamma\ge\Lambda r/(2\eta)>0$.
+
+The difference of $f_+$ from $\alpha$ and that of $f_-$ from $\beta$ have absolute value $r\sqrt q/(1+\sqrt q)$. Since $r/\beta=e^\Lambda-1\le\Lambda e^\Lambda$ and $\eta\ge4(1+\Lambda)$, we have
+$$
+ \eta e^{\Lambda-\eta/2}\le \eta e^{-1-\eta/4}\le4/e^2<1,\qquad
+ |f_+-n_+|\le 2\alpha\Lambda/\eta,\qquad
+ |f_--n_-|\le 3\beta\Lambda/\eta .
+\tag{1133.4}
+$$
+For the last two inequalities use (1133.3), $\eta-\Lambda\ge3\eta/4$ and $\beta\le\alpha$.
+
+The integral formulas $b_+=4\int_0^1t\alpha^t\beta^{1-t}\,dt$ and
+$b_-=4\int_0^1(1-t)\alpha^t\beta^{1-t}\,dt$ give $b_\pm\ge2\beta$.
+Using $1-e^{-t\Lambda}\ge t\Lambda/(1+t\Lambda)$ in
+$\alpha-m=\alpha\int_0^1(1-e^{-t\Lambda})\,dt$ also gives
+$b_+\ge 2\alpha/(1+\Lambda)$. As $x\ge1/2$,
+$$
+ B_{22}\ge\alpha/(1+\Lambda),\qquad B_{33}\ge\beta
+\tag{1133.5}
+$$
+in one-based indices. In the two outside coordinates $S$ is the rank-one form
+$\alpha\beta|z_{++}-z_{--}|^2$, with norm relative to their diagonal
+budget at most $\alpha\beta(1/b_++1/b_-)\le\alpha$. The two other
+relative diagonal entries are at most $1+\Lambda$ and $4/3$ by
+(1133.3) and (1133.5). Thus $S\preceq\frac43(1+\Lambda)B$.
+
+The relative norm of $RR^*/d$ is $R^*B^{-1}R/d$. Since
+$d=a^2+\gamma\theta^2$, the outside contributions are bounded by
+$\alpha^2/b_++\beta^2/b_-\le(1+\Lambda)/2$. The other two
+contributions sum to at most
+$$
+\begin{aligned}
+ \frac{1}{\gamma}
+ \left[\frac{4\alpha(1+\Lambda)\Lambda^2}{\eta^2}
+       +\frac{9\beta\Lambda^2}{\eta^2}\right]
+ &\le [8\alpha(1+\Lambda)+18\beta]\frac{\Lambda}{\eta r}\\
+ &\le\frac{26(1+\Lambda)^2}{\eta}
+ \le\frac{13}{8}(1+\Lambda).
+\end{aligned}
+\tag{1133.6}
+$$
+Here $8\alpha+18\beta\le13$ and $\Lambda/r\le2(1+\Lambda)$.
+Inserting the two relative norms in (1132.6) gives
+$$
+ 4h(S+RR^*/d)\preceq
+ \frac{4(1+\Lambda)}{\eta}
+ \left(\frac43+\frac12+\frac{13}{8}\right)B
+ \preceq\frac{83}{96}B.
+$$
+The remaining slack terms in (1132.6) are positive semidefinite. Exchanging
+$x,y$ exchanges the cross coordinates and $F,G$, and carries $B$ and
+$\mathcal M$ by the same permutation. At the tracial radius use the
+original-basis gap $\operatorname{diag}(3-2h,1-2h,1-2h,1-2h)$
+from §1132.4 and $h\le1/16$. Conjugation by the retained phase unitary
+of §1132.5 gives the same comparison in the conjugated basis. Homogeneity
+restores the common environmental scale. $\square$
+

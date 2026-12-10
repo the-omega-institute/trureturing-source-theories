@@ -1,0 +1,30 @@
+**Corollary 1133.2 (Separated clusters of environmental eigenvalues).**
+Fix $0\le R<1$, put $\Lambda_R=\log((1+R)/(1-R))$, and use the
+adjacent-strip constant $\varepsilon(R)$ of Theorem 1132.1. Suppose a finite faithful environment state has its
+logarithms of eigenvalues partitioned into sets of diameter at most
+$\varepsilon(R)$, with every two logarithms in different sets at
+distance at least $16(1+\Lambda_R)$. For every retained radius
+$r\le R$ and every orientation and phase, the physical Hessian and its
+pointwise limiting actual ratio along $\epsilon=t^4$ obey the bounds of
+(1132.5), with the same
+$K(r)=4(\alpha+m)$. The number and sizes of the sets are arbitrary.
+
+**Proof.** Apply Theorem 1132.1 to the scalar term and to every pair in
+one set. Apply Theorem 1133.1 between different sets. These local
+inequalities bound the exact dual assembled on the same Hermitian
+contraction of Proposition 1128.2 as in §1132.5. The nonnegative term
+$q_p(\bar T)$ enters with a minus sign. The retained trace constraint
+in each pair and the weighted mean constraint on the diagonal are
+those of §1132.5. Thus both original partial traces hold for the
+physical assembly and along the finite paths of (1132.19). Its
+positive-cost ratio limit follows from (1132.20)–(1132.21). The
+zero-cost case remains the product case identified there. $\square$
+
+The relative bound uses the same adaptive budget and both marginal
+constraints as §1132. Its tail starts at a multiple of the logarithm
+of the retained eigenvalue ratio even as the smaller eigenvalue
+approaches zero. Finer intermediate-ratio bounds and the nonlinear
+uniform constant remain open. The direct compact-radius tail and
+physical antecedents are in §§1130.4–1130.5 and 1132. This is a
+repository-derived ordinary proof.
+
