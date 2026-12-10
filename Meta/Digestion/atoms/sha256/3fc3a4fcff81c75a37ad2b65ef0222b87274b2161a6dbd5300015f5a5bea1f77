@@ -1,0 +1,87 @@
+### 69.4. Two fixed physical endpoint priors and transport on frozen-noise fibres
+
+Take $\epsilon<1$ and put
+
+$$
+\ell_\epsilon=1+\log(1/\epsilon),\qquad
+h_\epsilon=R/\ell_\epsilon,\qquad
+c_\epsilon=(R-h_\epsilon)/\sqrt M.
+$$
+
+On $H$, choose the normalized radial density
+$f(u)=c_D(1-\|u\|_2^2)_+^2$. Define two input densities, with respect to $D$-dimensional Lebesgue measure on $w_*+H$, by
+
+$$
+\pi_\pm(w)=h_\epsilon^{-D}
+ f\left(\frac{w-(w_*\pm c_\epsilon C)}{h_\epsilon}\right).
+                                                               \tag{69.11}
+$$
+
+Both are supported in $\mathcal B$ by the triangle inequality. They are chosen before and independently of seed and noise. Their density ratios to $U$ are $O(\ell_\epsilon^D)$; hence (69.7) implies
+
+$$
+\mathbb P_\pm(G_\epsilon^c)
+=O(\ell_\epsilon^D\epsilon^{1/2})=o(1).                 \tag{69.12}
+$$
+
+The function $f$ is continuously differentiable and globally Lipschitz when extended by zero. Its Fisher information is finite: on the unit ball, $\|\nabla f\|^2/f$ is a constant multiple of $\|u\|^2$. The boundary density and its first derivative vanish.
+
+For the actual completed list set
+
+$$
+d_Y=\operatorname{coeff}\left[(X-1)\prod_{i=1}^N(X-x_i)^2\right].
+$$
+
+The exact bounds (68.1)–(68.5), valid without separation, give
+
+$$
+d_Y\in S_Y,\qquad \|d_Y\|_2\leq\sqrt M,\qquad
+-a\cdot d_Y\geq b_\epsilon,
+\qquad b_\epsilon/\epsilon^D\to b.                       \tag{69.13}
+$$
+
+On $G_\epsilon$, (68.2) and (69.10) additionally give
+$\|d_Y-C\|_2\leq C_N\epsilon$.
+
+Fix $\xi,E$ again, and run the affine experiment on the entire affine space $w_*+H$. Policies are Borel functions of real histories; if their initial specification omits null or infeasible histories, choose a fixed legal Borel continuation there. For positive noise every reply vector already has a strictly positive Gaussian likelihood, and such a version has no effect on the model. Define
+
+$$
+\Phi_{\xi,E}(w)=w-2c_\epsilon d_{Y(w)}.                  \tag{69.14}
+$$
+
+This map preserves the entire transcript at fixed $\xi,E$. At the first read the change is in its kernel. The identical reply fixes the same next action; the change is also in that row's kernel. Induction proves equality of every reply, age and stopping decision. Thus $d_Y$ is unchanged, the inverse is $w\mapsto w+2c_\epsilon d_{Y(w)}$, and both maps are Borel.
+
+Moreover $\Phi_{\xi,E}$ preserves Lebesgue measure. Here is the needed justification for arbitrary Borel branching. Disintegrate ambient Lebesgue measure successively along each newly independent linear coordinate. After conditioning earlier coordinates the next row is fixed, so this is ordinary orthogonal-coordinate Fubini on the remaining affine space. Dependent rows impose no new coordinate; split into the finitely many possible rank patterns. At the end, the transverse measure and any linear rescaling factors depend only on the transcript, while the conditional fibre measure is its intrinsic Lebesgue measure. This construction is justified first on nonnegative functions on bounded sets and then by monotone convergence. The map (69.14) fixes every transverse coordinate and translates the remaining affine fibre by its fixed vector $-2c_\epsilon d_Y$. Translation preserves that fibre measure. Successive disintegration therefore preserves the ambient integral. No derivative of the adaptive action, smooth change of variables, or continuity of the policy is required.
+
+On triples $(\xi,E,w)$ give the plus law the restricted density
+
+$$
+\mathbf1_{G_\epsilon(Y(w))}
+\min\{\pi_+(w),\pi_-(\Phi_{\xi,E}(w))\},                \tag{69.15}
+$$
+
+relative to the product seed/noise law and Lebesgue measure. Pair $w$ with $\Phi_{\xi,E}(w)$. This is a coupling subprobability: its plus marginal is dominated by the full plus input/seed/noise law, and its minus marginal by the full minus law, by measure preservation. Whenever its density is positive both inputs are physical. The ambient extension is only used to define a measure-preserving map.
+
+On $G_\epsilon$ the displacement in the two centered prior coordinates is
+
+$$
+\bigl[\Phi(w)-(w_*-c_\epsilon C)\bigr]
+-\bigl[w-(w_*+c_\epsilon C)\bigr]
+=2c_\epsilon(C-d_Y)=O(\epsilon).
+$$
+
+The global Lipschitz constant of either density is $O(h_\epsilon^{-D-1})$. Integrating their pointwise difference over the plus support, of volume $O(h_\epsilon^D)$, bounds the extra lost mass by $O(\epsilon/h_\epsilon)$. This bound holds at every fixed seed/noise on the good part; the discarded bad part is controlled after averaging by (69.12). Consequently the mass $L_\epsilon$ of (69.15) satisfies
+
+$$
+L_\epsilon\geq1-o(1)-O(\epsilon/h_\epsilon)=1-o(1).      \tag{69.16}
+$$
+
+Both paired inputs have the same observed data. Their common data image is a subprobability $\lambda_\epsilon$, dominated by both full sign data laws $P_+,P_-$. On each pair,
+
+$$
+Q(\Phi(w))-Q(w)=-2c_\epsilon a\cdot d_Y
+\geq2c_\epsilon b_\epsilon.                             \tag{69.17}
+$$
+
+The coupling may use hidden seed/noise values for its construction; the actual endpoint priors (69.11) do not depend on them.
+

@@ -1,0 +1,27 @@
+### 69.1. The positive physical upper design
+
+Use exactly the $\epsilon$-dependent positive weights and free nodes in (68.26)–(68.27), with $x_0=1$, $x_i=1-\epsilon y_i$, $t_i=-\epsilon^{-1}\log x_i$, and
+
+$$
+A^{\rm app}=\sum_{i=0}^N\omega_i b(x_i),\qquad
+a-A^{\rm app}=\epsilon^D\alpha_\epsilon C,
+\qquad C=\operatorname{coeff}[(X-1)^D].
+$$
+
+There $\|C\|_2^2=M$, $\alpha_\epsilon\to-b/M$, $t_i\to r_i$, and $\omega_i\to\omega_i^0$. The known mass at zero costs no read. Replace each physical reading in the centered estimator of §68 by $Z_i$:
+
+$$
+\widehat Q=a\cdot w_*+
+\sum_{i=1}^N\omega_i\bigl(e^{t_i}Z_i-b(x_i)\cdot w_*\bigr).
+$$
+
+Its deterministic error is $-\epsilon^D\alpha_\epsilon C\cdot(w-w_*)$, and its noise variance is $\sigma_\epsilon^2\sum_i(\omega_ie^{t_i})^2$. Centering and independence of the noises eliminate the cross term. Thus, before optional clipping,
+
+$$
+\sup_{w\in\mathcal B}\mathbb E(\widehat Q-Q)^2
+=R^2\epsilon^{2D}\alpha_\epsilon^2M
+ +\sigma_\epsilon^2\sum_{i=1}^N(\omega_ie^{t_i})^2.           \tag{69.4}
+$$
+
+This proves the upper bound and exhibits why physical noise carries the factor $e^{2r_i}$.
+

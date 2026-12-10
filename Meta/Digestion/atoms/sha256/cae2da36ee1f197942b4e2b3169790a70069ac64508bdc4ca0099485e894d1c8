@@ -1,0 +1,55 @@
+**Theorem 69.1 (The full causal critical-noise squared constant).** Fix $N\geq1$ and retain the physical family of Theorem 68.1, with
+
+$$
+D=2N+1,\qquad q=D+1,\qquad R=\frac1{2q},\qquad
+H=\mathbf1^\perp,\qquad w_*=q^{-1}\mathbf1,
+$$
+
+$$
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\},\qquad
+a_j=(1+j\epsilon)^{-1},\qquad Q(w)=a\cdot w,\qquad K(w)=V/Q(w).
+$$
+
+Here $V=\frac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ has Frobenius norm one. At each actual chosen age $t_i\in(0,\infty)$ the observation is
+
+$$
+Z_i=F_w(t_i)+\sigma_\epsilon E_i,
+\qquad F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t},
+\qquad E_i\overset{\rm iid}{\sim}\mathcal N(0,1).             \tag{69.1}
+$$
+
+Each fresh $E_i$ is independent of the input, private seed and earlier noise. In particular the error enters the physical scalar before normalization: $e^{t_i}Z_i=b(e^{-\epsilon t_i})\cdot w+\sigma_\epsilon e^{t_i}E_i$, where $b(x)=(1,x,\ldots,x^D)$.
+
+Allow every jointly Borel private randomized causal policy with at most $N$ reads, arbitrary positive finite ages, repetitions and stopping, and every Borel terminal estimate. The input is fixed before the seed and all measurement noise. Let $\mathfrak R_Q(\epsilon,\sigma_\epsilon)$ be the infimum of the worst-fixed-input expected squared scalar loss over this class, and define $\mathfrak R_K$ using squared Frobenius loss. Suppose
+
+$$
+\frac{\sigma_\epsilon}{\epsilon^D}\longrightarrow\kappa\in[0,\infty).
+$$
+
+Let $r_1,\ldots,r_N$ and $\omega_0^0,\ldots,\omega_N^0$ be the positive free nodes and weights of the $e^{-t}\,dt$ Gauss–Radau rule with prescribed node $r_0=0$, constructed in (68.24)–(68.25). Put
+
+$$
+b=N!(N+1)!,\qquad M=\binom{2D}{D},\qquad
+\mathcal V_N=\sum_{i=1}^N(\omega_i^0e^{r_i})^2.
+$$
+
+Then
+
+$$
+\boxed{\quad
+\lim_{\epsilon\downarrow0}\frac{\mathfrak R_Q(\epsilon,\sigma_\epsilon)}{\epsilon^{2D}}
+=\lim_{\epsilon\downarrow0}\frac{\mathfrak R_K(\epsilon,\sigma_\epsilon)}{\epsilon^{2D}}
+=\frac{R^2b^2}{M}+\kappa^2\mathcal V_N.
+\quad}                                                        \tag{69.2}
+$$
+
+A deterministic fixed design attains this coefficient. For $N=1$, the exact coefficient is
+
+$$
+\frac1{320}+\frac{e^4}{4}\kappa^2.                            \tag{69.3}
+$$
+
+The result also holds when the full physical heat matrix is observed with independent isotropic Gaussian matrix errors of covariance $\sigma_\epsilon^2I$ in the Frobenius inner product. Projection onto $V$ gives (69.1); the orthogonal components are independent ancillary Gaussian observations and may be included among the private coins.
+
+**Proof.** Constants may depend on the fixed $N$. We first prove the scalar result.
+
