@@ -1,0 +1,41 @@
+**Theorem 103.2 (Sharp coefficient for the stated PVM).** Fix $q\in\mathbb R$ before the copy limit. Measure particle patterns, Schur labels, and occupation in the axis at angle $-qh_m$ on every spin carrier, with all scalar and multiplicity factors. This is a collective physical PVM. Define $K_g=1-e^{-g}$, $Z_g=e^g+e^{-g}-2$, $k_g=\sqrt{Z_g}=2\sinh(g/2)$ and
+
+$$
+\begin{gathered}
+\Phi(A,z)=\max_{0\le x\le A}\{x(1+\log(z/x))+AH(x/A)\},\quad
+H(t)=-t\log t-(1-t)\log(1-t),\\
+\Phi(A,0)=\Phi(0,z)=0,\qquad
+\ell_g(q;s)=(g-K_g)(s-q)^2+2gq(s-q)+\Phi(q^2,Z_g(s-q)^2),\\
+L_D(C,q)=\sup_{j=1,2,\ c\in[C,C+D]}\ell_{g_j}(q;s_j(c)).
+\end{gathered}
+\tag{103.8}
+$$
+
+For every fixed $0<\varepsilon<1$, the optimal exponent over all classical postprocessings of this PVM with every actual family cost and worst actual cut-null rejection at most $\varepsilon$ is
+
+$$
+H_{\rm PVM,m}^{\varepsilon}(C,D,q)=mI-\delta L_D(C,q)M_m+o(M_m).
+\tag{103.9}
+$$
+
+It is an attainable lower bound on the unrestricted exponent.
+
+*Proof.* In a spin block, if $b',a'$ are the rotated middle diagonal entries and $\zeta=|b_{\rm off}|^2/(b'a')$, the exact number diagonal is
+
+$$
+(b')^{d-k}(a')^k\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki\zeta^i.
+\tag{103.10}
+$$
+
+The unchanged null law gives $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$, and $k/(dh_m^2)\to q^2$ in probability by the occupation mean and variance in §95; for $q=0$, $k=O_{\mathbb P}(1)$. Uniformly in $c$, $\zeta/h_m^2\to Z_{g_j}(s_j(c)-q)^2$. For deterministic typical blocks with $T=dh_m^2$, $k/T\to A$, and $\log(d+1)=o(T)$, the positive sum's logarithm divided by $T$ converges to $\Phi(A,z)$. Indeed, uniformly over $0\le i\le k$, Stirling and falling-factor errors are $O(\log(d+1))+O(k^2/d)=o(T)$, giving the variational expression in (103.8). On compact $z$ sets away from zero these errors are uniform. At zero the normalized log sum is zero; both it and the continuous limiting $\Phi$ increase with $z$. A finite $z$ grid and continuity at zero prove uniform convergence including every alignment $s_j(c)=q$. At $A=0$ the same upper variational bound tends to zero. Thus one common typical event controls all labels; no union of polynomially many exceptional events is needed.
+
+Include the full pattern scalar and determinant baseline scores from (97.4). They are uniformly $mI_j(t_j)+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$ under the unconditioned null block law. Exact calibration gives $I_j(t_j)=I-\delta g_js_j(c)^2h_m^2+o(h_m^2)$ uniformly. The null's own rotated correction is zero: the saddle equation $x^2=z(A-x)$ at $A=q^2,z=Z_\xi q^2$ has $x=A(1-e^{-\xi})$, giving $-\xi A-K_\xi A+\Phi(A,Z_\xi A)=0$. Equation (103.10) now gives, for the exact measured laws $P_m,Q_{j,c,m}$,
+
+$$
+\sup_{j,c}\left|\frac{\log(P_m/Q_{j,c,m})-mI}{M_m}
++\delta\ell_{g_j}(q;s_j(c))\right|\xrightarrow{P_m}0.
+\tag{103.11}
+$$
+
+Only $\sqrt m=o(M_m)$ is needed, with no extra $\sqrt{\log m}$ condition. Accept when $\inf_{j,c}\log(P_m/Q_{j,c,m})\ge R$; continuity on the compact interval makes this measurable, and change of measure bounds each cost by $e^{-R}$. Equation (103.11) gives acceptance tending to one below (103.9) by any fixed positive multiple of $M_m$. Conversely, choose a maximizing label in (103.8). For any postprocessing $t\in[0,1]$ at cost $e^{-R}$, its accepted $P_m$ mass on $\{\log(P_m/Q)<R-\gamma\}$ is at most $e^{-\gamma}$. Taking $\gamma$ proportional to $M_m$ excludes every larger coefficient for any $\varepsilon<1$. Tensor Loewner comparison shifts the internal threshold by $K_0mB_m=o(M_m)$; uniform null transport is $o(1)$. These comparisons transfer both bounds to every actual cut alternative and the worst actual cut null. $\square$
+

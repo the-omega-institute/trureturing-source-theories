@@ -1,0 +1,44 @@
+**Theorem 103.1 (Finite spectral bounds and slack-exact criterion).** Let $\pi_m(R)$ be the infimum over **all** effects $0\preceq T\preceq I$ on the full physical Fock tensor power satisfying $\operatorname{Tr}\widehat\tau_{\lambda,m}^{\otimes m}T\le e^{-R}$ for **every** $\lambda\in\Lambda$, of $\sup_\lambda\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}(I-T)$. One label is chosen for the entire row, not separately on each copy. Use the common pattern/Schur blocks $B=(\sigma,r)$ of (97.1), with degree $d=l-2r$, multiplicity $v_B$, and multiplicity-inclusive null top weight $p_{B,0}$. Define
+
+$$
+Z_m|_B=(p_{B,0}/v_B)I_B,\qquad\rho^{\otimes m}\preceq Z_m,\qquad z_m=\operatorname{Tr}Z_m\le m+1.
+\tag{103.5}
+$$
+
+Choose a mesh of $[C,C+D]$ with spacing at most $m^{-2}$ containing its endpoints, with $J_m$ total branch/mesh labels; $J_m=O_{C,D}(m^2)$ and $J_m=2$ at $D=0$. For suitable finite $L$ and a common density floor $\gamma>0$, put $e_m=L/(\gamma m)$, and
+
+$$
+\begin{gathered}
+\Omega_m=J_m^{-1}\sum_{j,r}\widehat\tau_{j,c_r,m}^{\otimes m},\quad
+G_m=Z_m^{-1/2}\Omega_mZ_m^{-1/2},\quad b_m=\log(J_mz_m)+e_m=O(\log(m+1)),\\
+F_m(t)=\operatorname{Tr}\rho^{\otimes m}1_{(e^{-t},\infty)}(G_m),\qquad
+V_m(R)=1_{[0,e^{-(R+b_m)}]}(G_m).
+\end{gathered}
+\tag{103.6}
+$$
+
+For every real $R$ and $v>0$,
+
+$$
+F_m(R-v)-2e^{-v/2}-e^{-v}-\eta_m\le\pi_m(R)
+\le F_m(R+b_m)+\eta_m.
+\tag{103.7}
+$$
+
+The displayed $V_m(R)$ meets every actual family cost at finite $m$. If $a_m/\log(m+1)\to\infty$, $R_m$ is any real sequence, and $\varepsilon\in[0,1]$, the following are equivalent: there exist $d_m=o(a_m)$ and family-feasible effects at threshold $R_m+d_m$ with limsup worst rejection at most $\varepsilon$; there exist $u_m=o(a_m)$ with $\limsup F_m(R_m+u_m)\le\varepsilon$. Both $a_m=\sqrt m$ and $a_m=M_m$ qualify. If $F_m(R_m+a_mx)\to F(x)$ for every $x$ with continuous $F$, then $\pi_m(R_m+a_mx)\to F(x)$; a unique exponent coefficient at level $\varepsilon$ further requires a unique strict crossing, not a plateau.
+
+*Proof.* A gauge-invariant two-mode density is $1\oplus2\oplus1$. On a pattern, its tensor power decomposes as $(\det M)^r\operatorname{Sym}^d(M)\otimes I_{v_B}$, including the vacuum/double scalars. Thus $Z_m$ is positive and commutes with every actual cut return power and their mixture, while (103.5) follows from the null geometric spin weights and $\sum_Bp_{B,0}\le1$. Uniform bounded derivatives imply $\|\widehat\tau_j(c)-\widehat\tau_j(c_r)\|\le Lm^{-2}$. The density floor then gives $\widehat\tau_j(c)^{\otimes m}\preceq e^{e_m}\widehat\tau_j(c_r)^{\otimes m}$, in both directions. Therefore every family power is bounded by $e^{e_m}J_m\Omega_m$. Centrality and spectral compression give
+
+$$
+\operatorname{Tr}\widehat\tau_\lambda^{\otimes m}V_m(R)
+\le e^{e_m}J_me^{-(R+b_m)}\operatorname{Tr}Z_mV_m(R)\le e^{-R}.
+$$
+
+Its ideal rejection is $F_m(R+b_m)$; (103.4) gives the upper bound. Conversely, any feasible $T$ has $\operatorname{Tr}\Omega_mT\le e^{-R}$. For $E=1_{(e^{-R+v},\infty)}(G_m)$, centrality implies $\Omega_m\succeq e^{-R+v}Z_mE$ and hence $\operatorname{Tr}\rho^{\otimes m}ETE\le\operatorname{Tr}Z_mETE\le e^{-v}$. Splitting $\sqrt T\sqrt{\rho^{\otimes m}}$ through $E$ and $I-E$, the Hilbert–Schmidt triangle inequality gives
+
+$$
+\sqrt{\operatorname{Tr}\rho^{\otimes m}T}\le e^{-v/2}+\sqrt{1-F_m(R-v)}.
+$$
+
+Squaring and transporting every null proves the lower bound without requiring $T$ to commute with any hypothesis. For the equivalence, use $V_m$ at threshold $R_m+u_m-b_m$ in one direction; in the other take any $v_m\to\infty$ with $v_m=o(a_m)$ and set $u_m=d_m-v_m$. For the profile limit bracket shifted arguments between $x\pm\epsilon$, use (103.7), monotonicity and continuity, then let $\epsilon\downarrow0$. The mixture is of whole powers on the true quantum carrier; replacing it by a power of a one-copy average or by joint classical likelihoods changes the experiment. $\square$
+
