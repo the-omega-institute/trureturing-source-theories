@@ -1,0 +1,248 @@
+### 111.6. Portable replay of the original finite certificate
+
+Save the following fence as `certify_original_wiener.py` and run `python3 -B certify_original_wiener.py` with Python and python-flint 0.6.0. Set `THEORY_SOURCE_REPO` to a Git checkout of the public Theory repository containing the exact author pin `c54b2438798e994c80532f5b6bc231b4814e55d9`; it defaults to the current directory. The final provenance lookup reads only that exact pin, with lazy fetch and optional locks disabled. The script writes `original-wiener-certificate.json` beside itself.
+
+The only source change from the audited replay is the one-line replacement of its machine-specific `REPO` constant by `REPO = os.environ.get('THEORY_SOURCE_REPO', '.')`. All other source bytes, including every numerical operation, strict comparison, precision, grid, source pin and output field, are unchanged. The portable source SHA-256 is `b4f034b243bc7a06e8aacbfde0a979f8bff435ee8128155731d35384d25d5da0`. Its changed self-hash and elapsed time are provenance fields; every other output field reproduces the audited certificate exactly. No dependency installation or Lean run is part of this replay.
+
+```python
+#!/usr/bin/env python3
+"""Rigorous finite ORIGINAL-source Wiener certificate, using Arb enclosures.
+
+No eigensolver, conditioning assumption, changed ridge, repository write, or
+independent stationary preparation at an internal seam is used.
+"""
+import sys
+sys.dont_write_bytecode = True
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+from time import perf_counter
+import flint
+from flint import arb, acb, arb_mat, acb_mat, ctx
+from fractions import Fraction
+
+ROOT = Path(__file__).resolve().parent
+REPO = os.environ.get('THEORY_SOURCE_REPO', '.')
+PIN = 'c54b2438798e994c80532f5b6bc231b4814e55d9'
+T, L, GRID = 600000, 100000, 384
+N0, N1 = 34, 67
+CTX_BITS = 256
+ENTRY_ERROR = '1e-40'
+
+
+def adjoint(a):
+    return a.conjugate().transpose()
+
+
+def chart(delta, sigma, j):
+    angle = arb.pi()*2*j/GRID
+    return [[(arb(77 if i == k else 74)/225
+              + sigma*(1-delta)*(arb.pi()*2*(i-k)/3).sin()/225
+              + (1+delta)*(angle+arb.pi()*2*(i+k)/3).cos()/225)
+             for k in range(3)] for i in range(3)]
+
+
+def grid_kernel(left, right):
+    """Unsigned physical kernel /64, at real frame angles, in Arb balls.
+
+    The exact parity correction is added to the Fourier coefficient errors.
+    H**L is evaluated directly: no Perron approximation is used.
+    """
+    out = [[None]*GRID for _ in range(GRID)]
+    one_third = GRID//3
+    for a in range(one_third):
+        for b in range(GRID):
+            h = arb_mat([[(left[a][i][j]*right[b][i][j]).sqrt()
+                          for j in range(3)] for i in range(3)])
+            hl = h**L
+            value = (hl[0, 0]*hl[1, 1]*hl[2, 2])**2/(729*64)
+            for s in range(3):
+                out[a+s*one_third][(b+s*one_third) % GRID] = acb(value)
+    return out
+
+
+def coefficients(left, right, nleft, nright):
+    values = grid_kernel(left, right)
+    # K(theta,phi) = sum G[k,l] exp(-ik theta + il phi).
+    # Hence transform the second variable forward and the first inversely.
+    rows = [acb.dft(row) for row in values]
+    del values
+    wanted_rows = list(range(-nleft, nleft+1))
+    wanted_cols = list(range(-nright, nright+1))
+    out = acb_mat(len(wanted_rows), len(wanted_cols))
+    err = acb(arb(0, ENTRY_ERROR), arb(0, ENTRY_ERROR))
+    for b, l in enumerate(wanted_cols):
+        col = acb.dft([rows[a][l % GRID]/GRID for a in range(GRID)], inverse=True)
+        for a, k in enumerate(wanted_rows):
+            # This exact physical C3 reduction retains all same-residue entries.
+            out[a, b] = col[k % GRID]+err if (k-l) % 3 == 0 else 0
+    return out
+
+
+def error_bound(nleft, nright, yleft, yright):
+    # Lemma 93.1 / Theorem 93.2, with the two exact original shifts.
+    m_product = (arb(200)/199)**9*(arb(3)*T/79600).exp()
+    def tail(n, y):
+        return 2*(-(GRID-n)*y).exp()/(1-(-GRID*y).exp())
+    a, b = tail(nleft, yleft), tail(nright, yright)
+    alias = m_product*(a+b+a*b)
+    # Proposition 90.2; all six closed endpoints and one global even mask.
+    parity = (arb(79)/72)**6/729*(arb(125)/128)**(arb(T-18)/4)
+    assert alias+parity < arb(ENTRY_ERROR)
+    return {'alias_upper': str(alias.upper()), 'parity_upper': str(parity.upper())}
+
+
+def residue_block(m, row_indices, col_indices):
+    return acb_mat([[m[i, j] for j in col_indices] for i in row_indices])
+
+
+def bounds():
+    ctx.prec = CTX_BITS
+    ctx.threads = 1
+    start = perf_counter()
+    margins = {}
+    for tag, nl, nr, yl, yr in [
+        ('H_and_B', N0, N0, arb(4)/5, arb(4)/5),
+        ('C', N1, N1, arb(2)/5, arb(2)/5),
+        ('F', N0, N1, arb(4)/5, arb(2)/5),
+    ]:
+        margins[tag] = error_bound(nl, nr, yl, yr)
+    qp = [chart(0, 1, j) for j in range(GRID)]
+    qm = [chart(0, -1, j) for j in range(GRID)]
+    qh = [chart(1, 1, j) for j in range(GRID)]
+    mats = []
+    for name, left, right, nl, nr in [
+        ('H', qp, qp, N0, N0), ('B', qp, qm, N0, N0),
+        ('C', qh, qh, N1, N1), ('F', qp, qh, N0, N1),
+    ]:
+        mats.append(coefficients(left, right, nl, nr))
+        print(f'Certified coefficient enclosure {name}', flush=True)
+    hh, bb, cc, dd = mats
+    aa = (hh+bb)/2
+    # Enforce only exact Hermitian identities, by taking averages of enclosures.
+    aa, cc = (aa+adjoint(aa))/2, (cc+adjoint(cc))/2
+    # B is Hermitian in this closed physical sector. H-B is the omitted,
+    # exactly source-free odd block; its source is identically zero.
+    ks, ls = list(range(-N0, N0+1)), list(range(-N1, N1+1))
+    blocks = []
+    for residue in range(3):
+        ii = [i for i, k in enumerate(ks) if k % 3 == residue]
+        jj = [j for j, k in enumerate(ls) if k % 3 == residue]
+        blocks.append((residue_block(aa, ii, ii),
+                       residue_block(cc, jj, jj),
+                       residue_block(dd, ii, jj)))
+    # Accepted exact pair brackets, not the exploratory optimizer's value.
+    e_lo, e_hi = arb(2)/49375, arb(158)/3110321
+    p_lo, p_hi = (-e_hi*T).exp(), (-e_lo*T).exp()
+    assert arb(2)**(-44) < p_lo
+    assert e_hi*T < 44*arb(2).log()
+    scores = []
+    for m in range(45):
+        t = arb(2)**(-m)
+        score = acb(0)
+        for a, c, d in blocks:
+            at, ct = acb_mat(a), acb_mat(c)
+            for i in range(a.nrows()):
+                at[i, i] += t
+            for i in range(c.nrows()):
+                ct[i, i] += t
+            score += t*(at.inv()*d*ct.inv()*adjoint(d)).trace()
+        assert score.imag.contains(0)
+        assert score.real < arb('3e-20')
+        scores.append({'m': m, 'phi': str(score.real), 'upper': str(score.real.upper())})
+    trace_a, trace_c = aa.trace().real, cc.trace().real
+    assert trace_a/(2*N0+1) > p_hi
+    assert trace_c/(2*N1+1) > p_hi
+    # Actual BOTH-sided above-ridge source is nonzero: below-ridge rows/columns
+    # contribute at most p_hi*(t10+t01) to t11.
+    t00 = acb(0)
+    t10 = acb(0)
+    t01 = acb(0)
+    t11 = acb(0)
+    for a, c, d in blocks:
+        star = adjoint(d)
+        t00 += (star*d).trace()
+        t10 += (star*a*d).trace()
+        t01 += (star*d*c).trace()
+        t11 += (star*a*d*c).trace()
+    seam_margin = t11.real-p_hi*(t10.real+t01.real)
+    assert seam_margin > 0
+    # A quantitative upper bound for class eigenvalues from positivity.
+    # The positive above-ridge moment gives a strictly positive original band.
+    amax, cmax = trace_a.upper(), trace_c.upper()
+    above_source_lower = seam_margin/(amax*cmax)
+    assert above_source_lower > arb('3.9e-31')
+    assert arb('6e-20') < p_lo/arb(100000)
+    assert arb('12e-20') < p_lo/arb(100000)
+    seam_tests = {}
+    seam_linears = []
+    for phase in (0, 'pi'):
+        j = acb_mat(2*N0+1, 2*N1+1)
+        for i, k in enumerate(ks):
+            j[i, k+N1] = 1 if phase == 0 or k % 2 == 0 else -1
+        x = aa*j*cc
+        linear = (adjoint(dd)*x).trace()
+        quadratic = (adjoint(x)*aa*x+adjoint(x)*x*cc).trace()
+        assert quadratic.real > 0
+        seam_linears.append(linear.real)
+        seam_tests[str(phase)] = dict(linear=str(linear),
+                                     unregularized_quadratic=str(quadratic),
+                                     scope='original central matrices; no spectral projection evaluated')
+    assert seam_linears[0] > 0 and seam_linears[1] > 0
+    cancellation_ratio = seam_linears[1]/seam_linears[0]
+    assert cancellation_ratio < arb('7e-12')
+    gamma = Fraction(917, 17910000)
+    pair_upper = Fraction(158, 3110321)
+    pair_lower = Fraction(2, 49375)
+    assert gamma-pair_upper == Fraction(22384357, 55705849110000)
+    assert gamma < 2*pair_lower
+    assert gamma < 3*pair_lower
+    env = dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0')
+    hashes = {}
+    for suffix in ['', '_CONTINUATION_I', '_CONTINUATION_II']:
+        path = f'docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS{suffix}.md'
+        data = subprocess.check_output(['git', '-C', REPO, 'show', f'{PIN}:{path}'], env=env)
+        hashes[path] = hashlib.sha256(data).hexdigest()
+    return dict(
+        status='PASS: rigorous finite original-source certificate; no asymptotic W5 claim',
+        pin=PIN, source_hashes=hashes,
+        tool=dict(python=sys.version.split()[0], python_flint=flint.__version__,
+                  arb_bits=CTX_BITS, threads=1),
+        supply=[L]*6, endpoints=[[0, 0], [0, 0], [1, 1], [1, 1], [2, 2], [2, 2]],
+        T=T, global_parity=[0]*9, original_null_cutoff=N0, original_alt_cutoff=N1,
+        stationary_amplitude='1/27', stationary_squared='1/729',
+        null_orientation_masses=['1/2', '1/2'], alt_merged_mass='1',
+        reduction='A+=(H+B)/2; reduced signed source F; odd source exactly zero',
+        grid=GRID, entry_error=ENTRY_ERROR, analytic_errors=margins,
+        original_ridge_lower=str(p_lo), original_ridge_upper=str(p_hi),
+        trace_Aplus=str(trace_a), trace_C=str(trace_c),
+        dyadic_scores=scores, dyadic_uniform_upper='3e-20',
+        continuous_t_range='p <= t <= 1, original p=exp(-E_pair(1)*T)',
+        continuous_uniform_upper='6e-20',
+        continuous_upper_relative_to_original_p='< p/100000',
+        positive_moments={name: str(v.real) for name, v in
+                          [('t00', t00), ('t10', t10), ('t01', t01), ('t11', t11)]},
+        above_ridge_moment_margin=str(seam_margin),
+        above_ridge_squared_source_lower=str(above_source_lower),
+        common_seam_central_controls=seam_tests,
+        central_pi_to_zero_seam_linear_ratio=str(cancellation_ratio),
+        orbit_theorem_rational_margins=dict(
+            gamma=str(gamma), gamma_minus_pair_upper=str(gamma-pair_upper),
+            twice_pair_lower_minus_gamma=str(2*pair_lower-gamma),
+            thrice_pair_lower_minus_gamma=str(3*pair_lower-gamma)),
+        elapsed_seconds=round(perf_counter()-start, 3),
+        replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    )
+
+
+if __name__ == '__main__':
+    result = bounds()
+    (ROOT/'original-wiener-certificate.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(result['status'])
+    print('Phi(t) < 6e-20 < p/100000 for ALL original p <= t <= 1.')
+    print('The original TWO-sided above-ridge source has strictly positive squared norm.')
+    print('No asymptotic exponent, floor counterexample, or official acceptance is claimed.')
+```
+

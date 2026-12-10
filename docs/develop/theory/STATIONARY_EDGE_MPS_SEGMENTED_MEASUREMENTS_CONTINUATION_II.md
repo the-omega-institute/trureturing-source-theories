@@ -2472,3 +2472,542 @@ These small controls evaluate the FULL coefficient pairing, before the extreme o
 **Independent review.** A separate Codex CLI audit reproduced the physical Perron transfer, angular gap, central deletion, above-ridge packet comparison and signed-source evaluations without importing the author's verification code. It approved the stated obstruction. The audit and its exact replay output have SHA-256 fingerprints 69ebd223389644bb49e11fae27cdfdfd79689b7d335c5c884142ba7a533eaab7 and 1d5a001018f5a393fed55ea82f23ab8ce6d692639fa25c69210c146dfba0f7e6, respectively. The section gives an ordinary mathematical proof. The source-weighted spectral-band problem specified in (110.25) remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 111. Source-bearing common seams and a nonzero-ridge Wiener certificate
+
+This append continues §110 at Theory pin `e77b3f7c6c94457c4fe55bd680b4f72e15970b98`. It proves a matching pair rate for an explicit family of original two-sided above-ridge trials, a strictly faster upper rate for a phase interval, and a continuous-scale certificate for one actual sector at $T=600000$. The unrestricted asymptotic weighted-source estimate (110.25) remains open.
+
+### 111.1. Original masses, source and orientation reduction
+
+Use Definition 110.1: $h=1$, $T=6L$, supply $(L,L,L,L,L,L)$, ordered endpoints $((0,0),(0,0),(1,1),(1,1),(2,2),(2,2))$, and the single GLOBAL mask $\epsilon=0$. Keep Definition 94.1's chart, all legal multiplicities, the amplitude $3^{-3}\sqrt{N_z(n)}\prod_e q_e^{n_e/2}$, and exactly the original central and extreme deletions (110.5). Thus $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. Both null circles have mass $1/2$; the merged alternative has mass one. There is one frame throughout each supply under each hypothesis and the hypothesis priors are independent. No endpoint or parity sector is normalized.
+
+Let $R$ reverse the path inside each of the SIX true closed blocks. It is a physical unitary involution preserving the global even mask and the legal-count multiplicities. The exact chart gives $f_-=Rf_+$ and $Rg=g$ for the full features. With unweighted plus synthesis $X$ and merged alternative synthesis $Y$, put $H=X^*X$, $B=X^*RX=B^*$, $F=X^*Y$, $C=Y^*Y$. The ORIGINAL syntheses and their fixed unitary orientation change give
+
+$$
+ W_0=2^{-1/2}[X,RX],\qquad W_1=Y,\qquad
+ G_0\simeq\operatorname{diag}(A_+,A_-),\quad
+ A_\pm=(H\pm B)/2,\quad D_{\rm original}\simeq\binom{F}{0}.
+ \tag{111.1}
+$$
+
+The odd block is exactly source-free under every original class spectral projection. This is a label unitary, with both original masses retained. Henceforth write $A=A_+$ and $D=F$. Its synthesis has full feature $f_e=(f_++f_-)/2$. All entries of $f_e$ and $g$ in actual count coordinates are positive at real angles. On this equal-block supply, cyclic vertex permutation followed by block-pair permutation gives the exact reduction by $k\bmod3$; entries whose two indices have different residues vanish. No continuous physical angle-shift covariance is assumed.
+
+Set $E=E_{\rm pair}(1)$, $p=e^{-ET}$ and use the ORIGINAL $P_0=\mathbf1_{(p,1]}(A)$, $P_1=\mathbf1_{(p,1]}(C)$ and $D^>=P_0DP_1$. The accepted bounds are
+
+$$
+ e_0:=\frac2{49375}\le E\le\frac{158}{3110321}<\Gamma:=\frac{917}{17910000},
+ \qquad \Gamma-\frac{158}{3110321}=\frac{22384357}{55705849110000}>0.
+ \tag{111.2}
+$$
+
+The lower bound is (55.1); the upper bound and deletion margin are from §93.
+
+### 111.2. Matching source rate on a common-seam orbit
+
+For the actual retained labels define $(J_\tau)_{kl}=\mathbf1_{k=l}e^{ik\tau}$ and
+
+$$
+ X_\tau^>=P_0AJ_\tau CP_1,\quad
+ S_\tau^>=\langle D^>,X_\tau^>\rangle_{\rm HS},\quad
+ \Omega_\tau^>=\langle X_\tau^>,AX_\tau^>+X_\tau^>C+pX_\tau^>\rangle_{\rm HS},\quad
+ V_\tau^>=|S_\tau^>|^2/\Omega_\tau^>.
+ \tag{111.3}
+$$
+
+**Theorem 111.1 (A projected common-seam family).** Eventually $\Omega_\tau^> > 0$ uniformly in $\tau$. On the specified six-block sequence,
+
+$$
+ \sup_\tau V_\tau^>=e^{-ET+o(T)},\qquad
+ V_\tau^>\le e^{-ET+o(T)}\ \text{uniformly in }\tau,\qquad
+ \sup_{\operatorname{dist}(\tau,\pi)\le1}V_\tau^>
+       \le e^{-\Gamma T+o(T)}.
+ \tag{111.4}
+$$
+
+Distance is circular distance in radians. A fixed attaining phase $\tau_*$ has $V_{\tau_*}^>=e^{-ET+o(T)}$. Optimization over complex scalar multiples of each $X_\tau^>$ has value exactly $V_\tau^>$, so the original $K_{p,\nu}^>\ge V_\tau^>$. The shifted assertion is an upper bound at a strictly faster exponent; no matching exponent $\Gamma$ is asserted.
+
+**Proof.** First retain all Fourier labels $[-T/2,T/2]$, using hats for the matrices. Then $J_\tau$ is unitary. For full even synthesis $Z$ and alternative synthesis $Y$,
+
+$$
+ ZJ_\tau Y^*=\int|f_e(\theta+\tau)\rangle\langle g(\theta)|\,\frac{d\theta}{2\pi}.
+ \tag{111.5}
+$$
+
+This is a test operator on the unchanged physical sector, not a coupling of the experimental priors. Write $K_e(u,v)=\langle f_e(u),f_e(v)\rangle$, $K_1(u,v)=\langle g(u),g(v)\rangle$ and $K_{10}(u,v)=\langle g(u),f_e(v)\rangle$. Exact finite Fourier composition, including the negative first index of (94.1), gives
+
+$$
+ \widehat S_\tau
+ =\iiint K_1(\theta,\phi)K_{10}(\phi,\psi)
+              K_e(\psi,\theta+\tau)\,
+           \frac{d\theta\,d\phi\,d\psi}{(2\pi)^3}.
+ \tag{111.6}
+$$
+
+There is ONE cross link and two same-class links, all positive at real angles. The Perron transfer and Proposition 90.2 give $0<\widehat S_\tau\le R^{18}e^{-ET/2}$, $R=79/72$, uniformly in $\tau$. The finite positive averages defining $f_e$ retain this bound.
+
+Choose an actual minimizing pair with null angle $\psi_*$ and alternative angle $\phi_*$, and let $\tau_*=\psi_*-\phi_*$. Transposing the null leaves the alternative and the cross Perron root unchanged, so either null orientation is available. The genuine endpoint lower bounds used in §109 are $(a/9)^6$ on equal-frame kernels and $(a^2/(9b))^6e^{-ET/2}$ on the attaining cross kernel, before their fixed global-parity factors; $a=24/25$, $b=79/75$. Proposition 90.2 supplies those factors eventually. Every nonzero feature coordinate has logarithmic derivative at most $T/72$. Restrict $\theta,\phi$ to radius-$1/T$ arcs about $\phi_*$ and $\psi$ to such an arc about $\psi_*$. Therefore
+
+$$
+ \widehat S_{\tau_*}\ge cT^{-3}e^{-ET/2},\qquad c>0.
+ \tag{111.7}
+$$
+
+The full quadratic energy is
+
+$$
+ \widehat\Omega_\tau=
+ \operatorname{Tr}(J_\tau^*\widehat A^3J_\tau\widehat C^2)
+ +\operatorname{Tr}(J_\tau^*\widehat A^2J_\tau\widehat C^3)
+ +p\operatorname{Tr}(J_\tau^*\widehat A^2J_\tau\widehat C^2).
+ \tag{111.8}
+$$
+
+Each term has a closed angular representation using only positive SAME-class kernels. In the first term restrict its five angles to one radius-$1/T$ arc, with the null angles shifted together. The equal-frame endpoint lower bounds and derivative estimate give
+
+$$
+ c_\Omega T^{-5}\le\widehat\Omega_\tau\le3
+ \tag{111.9}
+$$
+
+uniformly in $\tau$. The upper bound uses that the full class matrices are positive contractions of trace at most one. These are Fourier composition identities, not commutation of the physical states.
+
+For the faster interval, (15.5) implies $e(M,N):=-2\log\rho(\sqrt{M\circ N})\ge[a/(4b)]\|M-N\|_F^2$. In a term of (111.6), put $u=\phi-\theta$, $v=\psi-\phi$. Orthogonality of the actual symmetric and skew chart components gives the following lower bound for the sum of its three squared distances, divided by $r^2$, $r=1/75$:
+
+$$
+ 8-4\cos u-2\cos v-\cos(u+v-\tau).
+ \tag{111.10}
+$$
+
+Opposite null orientations only add $2r^2$ on a null same-class link; either cross orientation has the same skew cost $r^2/2$. Thus the bound applies to every term of the exact even average. At $\tau=\pi$, minimize first in $v$ and put $x=\cos u$: the minimum is $8-4x-\sqrt{5-4x}=3+w-\sqrt w\ge3$, $w=5-4x\ge1$. A phase change by at most one changes the last cosine by at most one. Hence (111.10) is at least two throughout the stated phase interval, and
+
+$$
+ \widehat S_\tau\le R^{18}e^{-e_0T}
+ \quad(\operatorname{dist}(\tau,\pi)\le1),
+ \qquad [a/(4b)]r^2=e_0.
+ \tag{111.11}
+$$
+
+Both original deletions and BOTH ridge projections must still be applied. Let $\tau_T$ be exactly (109.2), at $h=1$:
+
+$$
+ \tau_T=4\,144^9(1+79^2T^2)75^{-T}+4(200/199)^9e^{-\Gamma T},\qquad
+ \varepsilon_T=\sqrt{\tau_T}.
+$$
+
+Embed the central syntheses by zero extension on the full label spaces. Their Hilbert--Schmidt deletion norms are at most $\varepsilon_T$, also after the contracting even-orientation change. Product telescoping with operator norms at most one yields, uniformly in $\tau$,
+
+$$
+ |\widehat S_\tau-S_\tau|\le6\varepsilon_T,\qquad
+ |\widehat\Omega_\tau-\Omega_\tau|\le32\varepsilon_T.
+ \tag{111.12}
+$$
+
+For example each class Gram and the source change in Hilbert--Schmidt norm by at most $2\varepsilon_T$, and $AJ_\tau C$ changes by at most $4\varepsilon_T$. These bounds give (111.12) term by term. They include the ORIGINAL extreme deletion and rounded central cutoffs.
+
+For central $X=AJ_\tau C$, its discarded spectral part satisfies $\|X-P_0XP_1\|_F\le p(\|A\|_F+\|C\|_F)\le2p$. The Sylvester operator commutes with $X\mapsto P_0XP_1$, so its energy splits orthogonally. Using the actual bare source bound $\|D\|_F\le R^6e^{-ET/2}$ gives
+
+$$
+ 0\le\Omega_\tau-\Omega_\tau^>\le12p^2,\qquad
+ |S_\tau-S_\tau^>|\le2R^6e^{-3ET/2}.
+ \tag{111.13}
+$$
+
+Thus $\Omega_\tau^>\ge(c_\Omega/2)T^{-5}$ eventually. Equations (111.6)–(111.9), (111.12)–(111.13) give a uniform upper $CT^5e^{-ET}$ and a lower $c'T^{-6}e^{-ET}$ at $\tau_*$. For the shifted interval use (111.11) instead and the exact inequalities $\Gamma<2e_0$ and $\Gamma<3e_0\le3E$. Squaring the linear errors shows that the original deletion rate $\Gamma$ is the limiting certified upper rate. This proves (111.4). $\square$
+
+**Corollary 111.2 (Sparse closed supplies and positive seam convolutions).** Theorem 111.1 holds at $h=1$ on any specified sequence of genuine supplies with even $T$, $B=o(T)$, arbitrary CLOSED endpoints and the original global even mask. Remainders are uniform over their closed endpoint tuples and phases on that sequence, not over all sparse sequences. Replace the powers six in the endpoint constants by $B$; all losses and inverse losses are $e^{O(B)}$. Proposition 90.2 makes the sectors realizable eventually, and Theorem 107.1 gives eventual central joint injectivity. No shortest-block lower bound or linear longest block is required.
+
+Also let $\mu_T$ be any Borel probability on seam phases, possibly atomic, singular or supply-dependent, and replace $J_\tau$ by $J_\mu=\int J_\tau\,d\mu_T$. The same projected variational value obeys $V_\mu^>\le e^{-ET+o(T)}$ uniformly in $\mu_T$, with matching supremum by $\delta_{\tau_*}$. If $\mu_T$ is supported on $\operatorname{dist}(\tau,\pi)\le1$, its upper rate is $\Gamma$. This also holds on the preceding sparse closed sequences.
+
+Indeed $\|J_\mu\|\le1$, so (111.12)–(111.13) persist, and the full linear pairing is the positive average of (111.6). For the quadratic lower bound expand the first term of (111.8) in two seam phases. Its five-angle kernel is positive. Partition the circle into at most $8T$ cells of diameter at most $1/T$. For two phases in the same cell, take all alternative angles near one common angle and the null angles near that angle plus the cell's phase. The same-class kernel arguments differ by at most $3/T$, giving a lower bound $cT^{-5}$ for that integral. Summing same-cell terms gives $\widehat\Omega_\mu\ge cT^{-5}\sum_I\mu_T(I)^2\ge(c/8)T^{-6}$. After the exponentially small deletion errors it retains half this bound. On sparse supplies $c^{-1}=e^{O(B)}$. This proves the claims. The measure specifies test seams, not a replacement experimental prior. Arbitrary signed sums of seams are outside this corollary.
+
+### 111.3. An actual continuous-scale certificate at $T=600000$
+
+**Theorem 111.3 (Original finite Wiener bound with retained source).** Take $L=100000$. Keep ALL original labels $k=-34,\ldots,34$ on EACH null circle and $l=-67,\ldots,67$ on the merged alternative. With the exact original $p=e^{-E T}$, define
+
+$$
+ \Phi(t)=t\|(A+tI)^{-1/2}D(C+tI)^{-1/2}\|_F^2.
+$$
+
+Then, for EVERY $p\le t\le1$,
+
+$$
+ \Phi^>(t)\le\Phi(t)<6\cdot10^{-20}<p/100000.
+ \tag{111.14}
+$$
+
+Every original band pair in this sector satisfies $2^{\min(j,l)}Z_{\nu,j,l}<12\cdot10^{-20}<p/100000$, and
+
+$$
+ \|D^>\|_F^2>3.9\cdot10^{-31}.
+ \tag{111.15}
+$$
+
+Thus at least one actual original above-ridge band pair is source-bearing. The source-free odd orientation block in (111.1) makes the displayed $\Phi$ exactly the original unprojected sector value. Joint central injectivity also holds: Theorem 107.1 has $n_*=3L-62=299938$, far exceeding both original cutoffs.
+
+**Computer-assisted proof.** The retained replay `certify_original_wiener.py` uses python-flint/Arb at 256 bits with one computational thread. Its strict ball comparisons include the analytic errors below. No floating eigensolver, Perron approximation, conditioning hypothesis or diagonal inverse replacement is used.
+
+For real frames the unsigned legal-path kernel is exactly
+
+$$
+ U(q,q')=\frac1{729}\prod_{v=0}^2
+       \left[(\sqrt{q\circ q'})^{100000}_{vv}\right]^2.
+$$
+
+The replay evaluates each matrix power directly in balls. The exact original global-even kernel differs from $U/64$ by at most
+
+$$
+ e_{\rm par}=\frac{(79/72)^6}{729}
+                   (125/128)^{(600000-18)/4}.
+ \tag{111.16}
+$$
+
+This is Proposition 90.2: eight of the 512 characters are gauges, and the other 504 have the signed-transfer gap. The SAME sign matrix acts in all six blocks. The factor is $1/64$, not six independent parity filters; $1/729$ is the actual stationary squared factor.
+
+On the $384\times384$ real torus grid, enclosed Fourier transforms recover $H,B,C,F$, with the negative first and positive second indices of (94.1). The actual cyclic symmetry reduces sampling and separates the three residues. To bound every alias, put
+
+$$
+ M=(200/199)^9e^{3T/79600},\qquad
+ b(n,Y)=\frac{2e^{-(384-n)Y}}{1-e^{-384Y}}.
+$$
+
+The pointwise shifted-feature estimate in the proof of Lemma 93.1 and Cauchy--Schwarz bound the TRUE global-even polynomial kernel on the simultaneous shifted torus by $M$. Use $Y_0=4/5$, $Y_1=2/5$. Geometric summation of both coordinate aliases gives the entry error
+
+$$
+ M\{b(n_i,Y_i)+b(n_j,Y_j)+b(n_i,Y_i)b(n_j,Y_j)\}.
+ \tag{111.17}
+$$
+
+The bounds for $H,B$, $C$, $F$ are respectively below $7\cdot10^{-112}$, $2.366\cdot10^{-45}$ and $1.183\cdot10^{-45}$. The parity error is below $2.704\cdot10^{-1548}$. Each sum is strictly below $10^{-40}$ in Arb. Formula (111.17) is applied to the TRUE parity polynomial, not to a complex continuation of the unsigned square-root kernel. At real grid points $U/64$ approximates that polynomial by (111.16); normalized DFT weights have total absolute mass one. Adding $10^{-40}$ independently to each coefficient's real and imaginary ball therefore encloses every original entry. All complex source entries are retained, $A=(H+B)/2$ and $D=F$; averaging Hermitian enclosures uses only exact identities.
+
+Full ball matrix inversion within each complete residue block certifies, for EVERY $m=0,\ldots,44$,
+
+$$
+ \Phi(2^{-m})
+ =2^{-m}\operatorname{Tr}[(A+2^{-m}I)^{-1}D
+                          (C+2^{-m}I)^{-1}D^*]
+ <3\cdot10^{-20}.
+ \tag{111.18}
+$$
+
+The largest enclosed value occurs at $m=30$ and is approximately $2.166864797743888\cdot10^{-20}$; the strict ball inequalities, not this rounded value, are the certificate. The accepted bracket gives $2^{-44}<e^{-158T/3110321}\le p$ and $ET/\log2<44$. In class eigenbases every term is $t|d_{ab}|^2/[(\lambda_a+t)(\mu_b+t)]\ge0$. Between adjacent dyadic points it grows by at most two, directly from the denominator or its logarithmic derivative in $[-1,1]$. Thus (111.18) proves (111.14) continuously. Its projected expansion is a subsum. At $t=2^{-\min(j,l)}$, the band's contribution to $\Phi^>(t)$ is at least $Z/(4t)$, proving the band bound. Arb separately verifies both $6\cdot10^{-20}<p_{\rm lo}/100000$ and $12\cdot10^{-20}<p_{\rm lo}/100000$, $p_{\rm lo}=e^{-158T/3110321}$.
+
+To certify the source after BOTH original projections, use the positive exact moments
+
+$$
+ t_{00}=\operatorname{Tr}D^*D,\quad
+ t_{10}=\operatorname{Tr}D^*AD,\quad
+ t_{01}=\operatorname{Tr}D^*DC,\quad
+ t_{11}=\operatorname{Tr}D^*ADC.
+$$
+
+With $p_{\rm hi}=e^{-2T/49375}\ge p$, the replay encloses
+
+$$
+ \ell:=t_{11}-p_{\rm hi}(t_{10}+t_{01})>0,
+ \qquad \ell\simeq1.712078355779009\cdot10^{-46}.
+ \tag{111.19}
+$$
+
+In actual class eigenbases, the union of rows $\lambda\le p$ and columns $\mu\le p$ contributes at most $p_{\rm hi}(t_{10}+t_{01})$ to $t_{11}$. On the remaining rows and columns, $\lambda\mu\le\operatorname{Tr}(A)\operatorname{Tr}(C)$. Consequently
+
+$$
+ \|D^>\|_F^2\ge\frac{\ell}{\operatorname{Tr}(A)\operatorname{Tr}(C)}
+ >3.9\cdot10^{-31}.
+ \tag{111.20}
+$$
+
+The saved enclosure is approximately $3.961171938844156\cdot10^{-31}$. This is a source-coupled proof of (111.15), not merely a nonempty class trace or a substituted ridge.
+
+An auxiliary CENTRAL, UNPROJECTED comparison also certifies $0<S_\pi/S_0<7\cdot10^{-12}$, with $S_0\simeq6.009236309765720\cdot10^{-32}$ and $S_\pi\simeq3.9936621563505\cdot10^{-43}$. This is not asserted to be the finite projected ratio. Theorem 111.1 provides the separate projected asymptotic result. $\square$
+
+### 111.4. The exact remaining asymptotic criterion
+
+For clarity, the source-weighted checkpoint supplies an equivalent Wiener formulation of (110.25). In ANY original sector use $A_\nu=G_{0,\nu}$, $C_\nu=G_{h,\nu}$ and the complete signed $D_\nu$; these need not admit the closed-block orientation reduction. Define $\Phi_\nu$ as above, with $\Phi_\nu^>$ on the original projected ranges. Spectral expansion gives
+
+$$
+ \Phi_\nu^>(t)\le K_{p,\nu}^>\quad(t\ge p),\qquad
+ 2^{\min(j,l)}Z_{\nu,j,l}\le4\Phi_\nu^>(2^{-\min(j,l)}).
+ \tag{111.21}
+$$
+
+Indeed $(\lambda+t)(\mu+t)-t(\lambda+\mu+p)=\lambda\mu+t(t-p)\ge0$. Conversely, summing the original bands gives $K_p^>\le8N_T(J_T+1)^2\max_{\nu,0\le m\le J_T}\Phi_\nu^>(2^{-m})$, where $N_T\le64\,9^B$ and $J_T=\lfloor ET/\log2\rfloor$. There is also the exact ridge-tail bound
+
+$$
+ 0\le\sum_\nu[\Phi_\nu(t)-\Phi_\nu^>(t)]\le p\bar d_T\quad(t\ge p).
+ \tag{111.22}
+$$
+
+To prove it use the ACTUAL identity $d_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$. A row with $\lambda_a\le p$ contributes at most $p\sum_b|\langle u_a,v_b\rangle|^2\le p$, and likewise for a low column. The within-class physical eigenvectors are orthonormal. Sum the actual label dimensions, allowing double counting. Thus on each specified $B=o(T)$ sequence (110.25) is equivalent to
+
+$$
+ \max_{\nu,\,0\le m\le J_T}\Phi_\nu(2^{-m})\le e^{-ET+o(T)}.
+ \tag{111.23}
+$$
+
+This is W5, with one remainder uniform over ALL original sectors and scales on that sequence. The ridge-tail term is at rate $E$, not asserted to be little-o of it. Theorem 111.1 treats specific variational directions and positive seam convolutions; it does not upper-bound or approximate the unrestricted inverse. Theorem 111.3 controls every scale of ONE finite sector. Neither implies (111.23), supplies a slower physical counterexample, or resolves the original positive-small-$s$ target, including $0<s\le E_{\rm pair}-g$ with the existing meaning of $g$. No new value of $g$ or matching Bayes exponent for every independent prior pair is asserted. The transfer in §§90–94,106 remains conditional on its original uniform energy hypothesis.
+
+### 111.5. Sources, prior credit and actual verification
+
+This is a `repo-derived` continuation of the supplied research note *Original MPS source: common-seam orbits and a nonempty-ridge certificate* (10 December 2026), SHA-256 `401d85ea4a93cbfc12add170d0d7cc09150b418caf82b0de369ebf73dbfb53b6`. The exact orientation reduction and Wiener formulation also come from the supplied *Original MPS source-weighted checkpoint*, SHA-256 `b0046b48f23f62b9a18396b8538cec7a94045f74f050f43121f4e2c179c060ac`. The independent audit and editorial rendering do not reassign their mathematical authorship.
+
+The physical model, pair bracket, parity gap, analytic deletion, injectivity, original bands and conditional floor transfer are inherited from [the base volume][111-base] §§1,15,55, [Continuation I][111-i] §§86–94,97 and [Continuation II][111-ii] §§106–110. Corollary 87.2 already gives rate-$E$ restrictions for nonnegative and low-degree original Haar trials; §109 already proves flat positive source-moment rates. These are credited inputs, not new general claims here. The specific new content is the explicit seam orbit after the original two-sided filters, its strict shifted upper rate, its stated positive-convolution extension and the large finite original-source certificate. At the public pin `e77b3f7c6c94457c4fe55bd680b4f72e15970b98`, the three volumes are byte-identical to their versions at the author's pin `c54b2438798e994c80532f5b6bc231b4814e55d9`: their SHA-256 digests, in the preceding order, are `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d` and `4fec154495e117657dd5ca4963a8b1987dc85661132d79fcabbc1b3109867fa8`. The last pinned MPS section is §110. A bounded read-only repository PR search found no later MPS solution; this is not an external literature-priority claim.
+
+The exact submitted replay, SHA-256 `d015d9e514a8d1a95b71baf48f90f89013295c0e8db428ddc099f2b9fd0652e0`, was actually rerun in the independent audit. All saved mathematical fields reproduced exactly; only runtime changed. The audit's full 45-scale certificate has SHA-256 `e3dda5e9f52e239cd88334cdd9a76682e4105e5ba2ddd9978061e136df392f30`; the audit text has SHA-256 `44663a8c33c51ddf804b25cfb6fa0d37257181b32c601f12f265d2bc82bf627b`. Section 111.6 publishes the complete 239-line replay with the sole portability patch described there, and that extracted replay was also actually rerun with the existing python-flint 0.6.0. Its mathematical output is identical to the audited certificate.
+
+The separate independent verifier, SHA-256 `49846ae63950d18dfe3ba73364cc15e5bcd40e9ccf32f1ea549b838c28419cd0`, imports no author code. At 224 bits it evaluates every point of a DIFFERENT $420\times420$ grid, with left origin $2\pi/(7\cdot420)$ and right origin $4\pi/(11\cdot420)$, no symmetry copying, reversed transform order and the exact phase corrections. Its analytic entry errors are below $10^{-45}$. It independently recovers the actual complex $H,B,C,F$, checks scales $m=0,29,30,31,43,44$, the positive projected-source moment margin and central seam ratio. All targeted scores overlap the full replay's enclosures. It also evaluates all 504 nongauge terms of the actual 512-character global-even filter at a real cross-frame pair and verifies their remainder is below (111.16). The actual audit run passed in about twenty seconds using less than 100 MB maximum resident memory. Its exact result has SHA-256 `cfb1ac660f16a147fd46646904c125366f29c854b13291440f559f7bdf883e65`.
+
+This is a completed independent sequential audit and a computer-assisted finite proof, with the displayed analytic asymptotic proof. It is not an additional external consensus, Lean/kernel verification or official acceptance. No finite sample is extrapolated to W5.
+
+[111-base]: https://github.com/the-omega-institute/trureturing-source-theories/blob/e77b3f7c6c94457c4fe55bd680b4f72e15970b98/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+[111-i]: https://github.com/the-omega-institute/trureturing-source-theories/blob/e77b3f7c6c94457c4fe55bd680b4f72e15970b98/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md
+[111-ii]: https://github.com/the-omega-institute/trureturing-source-theories/blob/e77b3f7c6c94457c4fe55bd680b4f72e15970b98/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md
+
+### 111.6. Portable replay of the original finite certificate
+
+Save the following fence as `certify_original_wiener.py` and run `python3 -B certify_original_wiener.py` with Python and python-flint 0.6.0. Set `THEORY_SOURCE_REPO` to a Git checkout of the public Theory repository containing the exact author pin `c54b2438798e994c80532f5b6bc231b4814e55d9`; it defaults to the current directory. The final provenance lookup reads only that exact pin, with lazy fetch and optional locks disabled. The script writes `original-wiener-certificate.json` beside itself.
+
+The only source change from the audited replay is the one-line replacement of its machine-specific `REPO` constant by `REPO = os.environ.get('THEORY_SOURCE_REPO', '.')`. All other source bytes, including every numerical operation, strict comparison, precision, grid, source pin and output field, are unchanged. The portable source SHA-256 is `b4f034b243bc7a06e8aacbfde0a979f8bff435ee8128155731d35384d25d5da0`. Its changed self-hash and elapsed time are provenance fields; every other output field reproduces the audited certificate exactly. No dependency installation or Lean run is part of this replay.
+
+```python
+#!/usr/bin/env python3
+"""Rigorous finite ORIGINAL-source Wiener certificate, using Arb enclosures.
+
+No eigensolver, conditioning assumption, changed ridge, repository write, or
+independent stationary preparation at an internal seam is used.
+"""
+import sys
+sys.dont_write_bytecode = True
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+from time import perf_counter
+import flint
+from flint import arb, acb, arb_mat, acb_mat, ctx
+from fractions import Fraction
+
+ROOT = Path(__file__).resolve().parent
+REPO = os.environ.get('THEORY_SOURCE_REPO', '.')
+PIN = 'c54b2438798e994c80532f5b6bc231b4814e55d9'
+T, L, GRID = 600000, 100000, 384
+N0, N1 = 34, 67
+CTX_BITS = 256
+ENTRY_ERROR = '1e-40'
+
+
+def adjoint(a):
+    return a.conjugate().transpose()
+
+
+def chart(delta, sigma, j):
+    angle = arb.pi()*2*j/GRID
+    return [[(arb(77 if i == k else 74)/225
+              + sigma*(1-delta)*(arb.pi()*2*(i-k)/3).sin()/225
+              + (1+delta)*(angle+arb.pi()*2*(i+k)/3).cos()/225)
+             for k in range(3)] for i in range(3)]
+
+
+def grid_kernel(left, right):
+    """Unsigned physical kernel /64, at real frame angles, in Arb balls.
+
+    The exact parity correction is added to the Fourier coefficient errors.
+    H**L is evaluated directly: no Perron approximation is used.
+    """
+    out = [[None]*GRID for _ in range(GRID)]
+    one_third = GRID//3
+    for a in range(one_third):
+        for b in range(GRID):
+            h = arb_mat([[(left[a][i][j]*right[b][i][j]).sqrt()
+                          for j in range(3)] for i in range(3)])
+            hl = h**L
+            value = (hl[0, 0]*hl[1, 1]*hl[2, 2])**2/(729*64)
+            for s in range(3):
+                out[a+s*one_third][(b+s*one_third) % GRID] = acb(value)
+    return out
+
+
+def coefficients(left, right, nleft, nright):
+    values = grid_kernel(left, right)
+    # K(theta,phi) = sum G[k,l] exp(-ik theta + il phi).
+    # Hence transform the second variable forward and the first inversely.
+    rows = [acb.dft(row) for row in values]
+    del values
+    wanted_rows = list(range(-nleft, nleft+1))
+    wanted_cols = list(range(-nright, nright+1))
+    out = acb_mat(len(wanted_rows), len(wanted_cols))
+    err = acb(arb(0, ENTRY_ERROR), arb(0, ENTRY_ERROR))
+    for b, l in enumerate(wanted_cols):
+        col = acb.dft([rows[a][l % GRID]/GRID for a in range(GRID)], inverse=True)
+        for a, k in enumerate(wanted_rows):
+            # This exact physical C3 reduction retains all same-residue entries.
+            out[a, b] = col[k % GRID]+err if (k-l) % 3 == 0 else 0
+    return out
+
+
+def error_bound(nleft, nright, yleft, yright):
+    # Lemma 93.1 / Theorem 93.2, with the two exact original shifts.
+    m_product = (arb(200)/199)**9*(arb(3)*T/79600).exp()
+    def tail(n, y):
+        return 2*(-(GRID-n)*y).exp()/(1-(-GRID*y).exp())
+    a, b = tail(nleft, yleft), tail(nright, yright)
+    alias = m_product*(a+b+a*b)
+    # Proposition 90.2; all six closed endpoints and one global even mask.
+    parity = (arb(79)/72)**6/729*(arb(125)/128)**(arb(T-18)/4)
+    assert alias+parity < arb(ENTRY_ERROR)
+    return {'alias_upper': str(alias.upper()), 'parity_upper': str(parity.upper())}
+
+
+def residue_block(m, row_indices, col_indices):
+    return acb_mat([[m[i, j] for j in col_indices] for i in row_indices])
+
+
+def bounds():
+    ctx.prec = CTX_BITS
+    ctx.threads = 1
+    start = perf_counter()
+    margins = {}
+    for tag, nl, nr, yl, yr in [
+        ('H_and_B', N0, N0, arb(4)/5, arb(4)/5),
+        ('C', N1, N1, arb(2)/5, arb(2)/5),
+        ('F', N0, N1, arb(4)/5, arb(2)/5),
+    ]:
+        margins[tag] = error_bound(nl, nr, yl, yr)
+    qp = [chart(0, 1, j) for j in range(GRID)]
+    qm = [chart(0, -1, j) for j in range(GRID)]
+    qh = [chart(1, 1, j) for j in range(GRID)]
+    mats = []
+    for name, left, right, nl, nr in [
+        ('H', qp, qp, N0, N0), ('B', qp, qm, N0, N0),
+        ('C', qh, qh, N1, N1), ('F', qp, qh, N0, N1),
+    ]:
+        mats.append(coefficients(left, right, nl, nr))
+        print(f'Certified coefficient enclosure {name}', flush=True)
+    hh, bb, cc, dd = mats
+    aa = (hh+bb)/2
+    # Enforce only exact Hermitian identities, by taking averages of enclosures.
+    aa, cc = (aa+adjoint(aa))/2, (cc+adjoint(cc))/2
+    # B is Hermitian in this closed physical sector. H-B is the omitted,
+    # exactly source-free odd block; its source is identically zero.
+    ks, ls = list(range(-N0, N0+1)), list(range(-N1, N1+1))
+    blocks = []
+    for residue in range(3):
+        ii = [i for i, k in enumerate(ks) if k % 3 == residue]
+        jj = [j for j, k in enumerate(ls) if k % 3 == residue]
+        blocks.append((residue_block(aa, ii, ii),
+                       residue_block(cc, jj, jj),
+                       residue_block(dd, ii, jj)))
+    # Accepted exact pair brackets, not the exploratory optimizer's value.
+    e_lo, e_hi = arb(2)/49375, arb(158)/3110321
+    p_lo, p_hi = (-e_hi*T).exp(), (-e_lo*T).exp()
+    assert arb(2)**(-44) < p_lo
+    assert e_hi*T < 44*arb(2).log()
+    scores = []
+    for m in range(45):
+        t = arb(2)**(-m)
+        score = acb(0)
+        for a, c, d in blocks:
+            at, ct = acb_mat(a), acb_mat(c)
+            for i in range(a.nrows()):
+                at[i, i] += t
+            for i in range(c.nrows()):
+                ct[i, i] += t
+            score += t*(at.inv()*d*ct.inv()*adjoint(d)).trace()
+        assert score.imag.contains(0)
+        assert score.real < arb('3e-20')
+        scores.append({'m': m, 'phi': str(score.real), 'upper': str(score.real.upper())})
+    trace_a, trace_c = aa.trace().real, cc.trace().real
+    assert trace_a/(2*N0+1) > p_hi
+    assert trace_c/(2*N1+1) > p_hi
+    # Actual BOTH-sided above-ridge source is nonzero: below-ridge rows/columns
+    # contribute at most p_hi*(t10+t01) to t11.
+    t00 = acb(0)
+    t10 = acb(0)
+    t01 = acb(0)
+    t11 = acb(0)
+    for a, c, d in blocks:
+        star = adjoint(d)
+        t00 += (star*d).trace()
+        t10 += (star*a*d).trace()
+        t01 += (star*d*c).trace()
+        t11 += (star*a*d*c).trace()
+    seam_margin = t11.real-p_hi*(t10.real+t01.real)
+    assert seam_margin > 0
+    # A quantitative upper bound for class eigenvalues from positivity.
+    # The positive above-ridge moment gives a strictly positive original band.
+    amax, cmax = trace_a.upper(), trace_c.upper()
+    above_source_lower = seam_margin/(amax*cmax)
+    assert above_source_lower > arb('3.9e-31')
+    assert arb('6e-20') < p_lo/arb(100000)
+    assert arb('12e-20') < p_lo/arb(100000)
+    seam_tests = {}
+    seam_linears = []
+    for phase in (0, 'pi'):
+        j = acb_mat(2*N0+1, 2*N1+1)
+        for i, k in enumerate(ks):
+            j[i, k+N1] = 1 if phase == 0 or k % 2 == 0 else -1
+        x = aa*j*cc
+        linear = (adjoint(dd)*x).trace()
+        quadratic = (adjoint(x)*aa*x+adjoint(x)*x*cc).trace()
+        assert quadratic.real > 0
+        seam_linears.append(linear.real)
+        seam_tests[str(phase)] = dict(linear=str(linear),
+                                     unregularized_quadratic=str(quadratic),
+                                     scope='original central matrices; no spectral projection evaluated')
+    assert seam_linears[0] > 0 and seam_linears[1] > 0
+    cancellation_ratio = seam_linears[1]/seam_linears[0]
+    assert cancellation_ratio < arb('7e-12')
+    gamma = Fraction(917, 17910000)
+    pair_upper = Fraction(158, 3110321)
+    pair_lower = Fraction(2, 49375)
+    assert gamma-pair_upper == Fraction(22384357, 55705849110000)
+    assert gamma < 2*pair_lower
+    assert gamma < 3*pair_lower
+    env = dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0')
+    hashes = {}
+    for suffix in ['', '_CONTINUATION_I', '_CONTINUATION_II']:
+        path = f'docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS{suffix}.md'
+        data = subprocess.check_output(['git', '-C', REPO, 'show', f'{PIN}:{path}'], env=env)
+        hashes[path] = hashlib.sha256(data).hexdigest()
+    return dict(
+        status='PASS: rigorous finite original-source certificate; no asymptotic W5 claim',
+        pin=PIN, source_hashes=hashes,
+        tool=dict(python=sys.version.split()[0], python_flint=flint.__version__,
+                  arb_bits=CTX_BITS, threads=1),
+        supply=[L]*6, endpoints=[[0, 0], [0, 0], [1, 1], [1, 1], [2, 2], [2, 2]],
+        T=T, global_parity=[0]*9, original_null_cutoff=N0, original_alt_cutoff=N1,
+        stationary_amplitude='1/27', stationary_squared='1/729',
+        null_orientation_masses=['1/2', '1/2'], alt_merged_mass='1',
+        reduction='A+=(H+B)/2; reduced signed source F; odd source exactly zero',
+        grid=GRID, entry_error=ENTRY_ERROR, analytic_errors=margins,
+        original_ridge_lower=str(p_lo), original_ridge_upper=str(p_hi),
+        trace_Aplus=str(trace_a), trace_C=str(trace_c),
+        dyadic_scores=scores, dyadic_uniform_upper='3e-20',
+        continuous_t_range='p <= t <= 1, original p=exp(-E_pair(1)*T)',
+        continuous_uniform_upper='6e-20',
+        continuous_upper_relative_to_original_p='< p/100000',
+        positive_moments={name: str(v.real) for name, v in
+                          [('t00', t00), ('t10', t10), ('t01', t01), ('t11', t11)]},
+        above_ridge_moment_margin=str(seam_margin),
+        above_ridge_squared_source_lower=str(above_source_lower),
+        common_seam_central_controls=seam_tests,
+        central_pi_to_zero_seam_linear_ratio=str(cancellation_ratio),
+        orbit_theorem_rational_margins=dict(
+            gamma=str(gamma), gamma_minus_pair_upper=str(gamma-pair_upper),
+            twice_pair_lower_minus_gamma=str(2*pair_lower-gamma),
+            thrice_pair_lower_minus_gamma=str(3*pair_lower-gamma)),
+        elapsed_seconds=round(perf_counter()-start, 3),
+        replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    )
+
+
+if __name__ == '__main__':
+    result = bounds()
+    (ROOT/'original-wiener-certificate.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(result['status'])
+    print('Phi(t) < 6e-20 < p/100000 for ALL original p <= t <= 1.')
+    print('The original TWO-sided above-ridge source has strictly positive squared norm.')
+    print('No asymptotic exponent, floor counterexample, or official acceptance is claimed.')
+```
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,26 @@
+### 111.4. The exact remaining asymptotic criterion
+
+For clarity, the source-weighted checkpoint supplies an equivalent Wiener formulation of (110.25). In ANY original sector use $A_\nu=G_{0,\nu}$, $C_\nu=G_{h,\nu}$ and the complete signed $D_\nu$; these need not admit the closed-block orientation reduction. Define $\Phi_\nu$ as above, with $\Phi_\nu^>$ on the original projected ranges. Spectral expansion gives
+
+$$
+ \Phi_\nu^>(t)\le K_{p,\nu}^>\quad(t\ge p),\qquad
+ 2^{\min(j,l)}Z_{\nu,j,l}\le4\Phi_\nu^>(2^{-\min(j,l)}).
+ \tag{111.21}
+$$
+
+Indeed $(\lambda+t)(\mu+t)-t(\lambda+\mu+p)=\lambda\mu+t(t-p)\ge0$. Conversely, summing the original bands gives $K_p^>\le8N_T(J_T+1)^2\max_{\nu,0\le m\le J_T}\Phi_\nu^>(2^{-m})$, where $N_T\le64\,9^B$ and $J_T=\lfloor ET/\log2\rfloor$. There is also the exact ridge-tail bound
+
+$$
+ 0\le\sum_\nu[\Phi_\nu(t)-\Phi_\nu^>(t)]\le p\bar d_T\quad(t\ge p).
+ \tag{111.22}
+$$
+
+To prove it use the ACTUAL identity $d_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$. A row with $\lambda_a\le p$ contributes at most $p\sum_b|\langle u_a,v_b\rangle|^2\le p$, and likewise for a low column. The within-class physical eigenvectors are orthonormal. Sum the actual label dimensions, allowing double counting. Thus on each specified $B=o(T)$ sequence (110.25) is equivalent to
+
+$$
+ \max_{\nu,\,0\le m\le J_T}\Phi_\nu(2^{-m})\le e^{-ET+o(T)}.
+ \tag{111.23}
+$$
+
+This is W5, with one remainder uniform over ALL original sectors and scales on that sequence. The ridge-tail term is at rate $E$, not asserted to be little-o of it. Theorem 111.1 treats specific variational directions and positive seam convolutions; it does not upper-bound or approximate the unrestricted inverse. Theorem 111.3 controls every scale of ONE finite sector. Neither implies (111.23), supplies a slower physical counterexample, or resolves the original positive-small-$s$ target, including $0<s\le E_{\rm pair}-g$ with the existing meaning of $g$. No new value of $g$ or matching Bayes exponent for every independent prior pair is asserted. The transfer in §§90–94,106 remains conditional on its original uniform energy hypothesis.
+

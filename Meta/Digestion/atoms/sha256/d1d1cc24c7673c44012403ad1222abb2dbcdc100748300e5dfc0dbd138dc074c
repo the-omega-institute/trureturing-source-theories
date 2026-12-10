@@ -1,0 +1,22 @@
+**Theorem 111.3 (Original finite Wiener bound with retained source).** Take $L=100000$. Keep ALL original labels $k=-34,\ldots,34$ on EACH null circle and $l=-67,\ldots,67$ on the merged alternative. With the exact original $p=e^{-E T}$, define
+
+$$
+ \Phi(t)=t\|(A+tI)^{-1/2}D(C+tI)^{-1/2}\|_F^2.
+$$
+
+Then, for EVERY $p\le t\le1$,
+
+$$
+ \Phi^>(t)\le\Phi(t)<6\cdot10^{-20}<p/100000.
+ \tag{111.14}
+$$
+
+Every original band pair in this sector satisfies $2^{\min(j,l)}Z_{\nu,j,l}<12\cdot10^{-20}<p/100000$, and
+
+$$
+ \|D^>\|_F^2>3.9\cdot10^{-31}.
+ \tag{111.15}
+$$
+
+Thus at least one actual original above-ridge band pair is source-bearing. The source-free odd orientation block in (111.1) makes the displayed $\Phi$ exactly the original unprojected sector value. Joint central injectivity also holds: Theorem 107.1 has $n_*=3L-62=299938$, far exceeding both original cutoffs.
+

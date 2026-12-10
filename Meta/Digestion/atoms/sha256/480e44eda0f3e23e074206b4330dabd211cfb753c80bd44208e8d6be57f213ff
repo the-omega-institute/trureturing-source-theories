@@ -1,0 +1,25 @@
+### 111.1. Original masses, source and orientation reduction
+
+Use Definition 110.1: $h=1$, $T=6L$, supply $(L,L,L,L,L,L)$, ordered endpoints $((0,0),(0,0),(1,1),(1,1),(2,2),(2,2))$, and the single GLOBAL mask $\epsilon=0$. Keep Definition 94.1's chart, all legal multiplicities, the amplitude $3^{-3}\sqrt{N_z(n)}\prod_e q_e^{n_e/2}$, and exactly the original central and extreme deletions (110.5). Thus $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$. Both null circles have mass $1/2$; the merged alternative has mass one. There is one frame throughout each supply under each hypothesis and the hypothesis priors are independent. No endpoint or parity sector is normalized.
+
+Let $R$ reverse the path inside each of the SIX true closed blocks. It is a physical unitary involution preserving the global even mask and the legal-count multiplicities. The exact chart gives $f_-=Rf_+$ and $Rg=g$ for the full features. With unweighted plus synthesis $X$ and merged alternative synthesis $Y$, put $H=X^*X$, $B=X^*RX=B^*$, $F=X^*Y$, $C=Y^*Y$. The ORIGINAL syntheses and their fixed unitary orientation change give
+
+$$
+ W_0=2^{-1/2}[X,RX],\qquad W_1=Y,\qquad
+ G_0\simeq\operatorname{diag}(A_+,A_-),\quad
+ A_\pm=(H\pm B)/2,\quad D_{\rm original}\simeq\binom{F}{0}.
+ \tag{111.1}
+$$
+
+The odd block is exactly source-free under every original class spectral projection. This is a label unitary, with both original masses retained. Henceforth write $A=A_+$ and $D=F$. Its synthesis has full feature $f_e=(f_++f_-)/2$. All entries of $f_e$ and $g$ in actual count coordinates are positive at real angles. On this equal-block supply, cyclic vertex permutation followed by block-pair permutation gives the exact reduction by $k\bmod3$; entries whose two indices have different residues vanish. No continuous physical angle-shift covariance is assumed.
+
+Set $E=E_{\rm pair}(1)$, $p=e^{-ET}$ and use the ORIGINAL $P_0=\mathbf1_{(p,1]}(A)$, $P_1=\mathbf1_{(p,1]}(C)$ and $D^>=P_0DP_1$. The accepted bounds are
+
+$$
+ e_0:=\frac2{49375}\le E\le\frac{158}{3110321}<\Gamma:=\frac{917}{17910000},
+ \qquad \Gamma-\frac{158}{3110321}=\frac{22384357}{55705849110000}>0.
+ \tag{111.2}
+$$
+
+The lower bound is (55.1); the upper bound and deletion margin are from §93.
+
