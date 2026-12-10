@@ -1,0 +1,41 @@
+### 53.6. Full ambient response and private randomness
+
+Use the unchanged boundaries and literal zero extension $i$ of
+§§39, 43.5 and 45.8. Put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{53.7}
+$$
+
+The finite geometric identity gives $GA_p=A_pG=I$ modulo $p^k$,
+including $p=2,k=1$. For an integral mask cycle,
+
+$$
+B_1i(z)=0,\qquad A_pi(z)-i(z)=B_2\bigl(pB_2^{\mathsf T}i(z)\bigr).
+\tag{53.8}
+$$
+
+The latter is an actual integral boundary before reduction, so it
+also preserves the actual CSS class. The output maps
+$z\mapsto A_pi(z)$ and $y\mapsto\operatorname{res}_{\rm mask}(Gy)$
+are inverse on the response image and use no queries. They preserve
+the same integral input, whole corrupted word, prefix, supplied
+label, seed and original coordinate positions. Hence every minimum
+above transfers exactly to the full ambient response, including its
+off-mask output coordinates. No transformed-coordinate oracle,
+harmonic projection or new Hodge construction is introduced.
+
+For fixed finite ambient set, modulus and CSS level, the relevant
+residue-current/static-word pairs, including their actual supplied
+labels, are finite. Choose an integral representative for each residue
+current; the label here is determined by that residue. Intersect
+the probability-one correctness and uniform-hard-cap events over
+all pairs compatible with the prefix. Any seed in this intersection
+gives a deterministic policy with the same cap, contradicting any
+of the deterministic lower bounds if a smaller cap were possible.
+This establishes the randomized claims without choosing the actual
+experimental word after its seed. All upper policies are deterministic.
+

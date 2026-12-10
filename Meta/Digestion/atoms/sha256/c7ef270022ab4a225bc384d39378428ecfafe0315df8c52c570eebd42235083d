@@ -1,0 +1,14 @@
+### 53.4. Five fixed queries in the six-object fibres
+
+For $h=0$ query fresh $U_{ab},Q_{ab},U_{ac},L_{ad},V_b$. The following
+table lists integer prediction coefficients $w_q$; actual predictions
+are $b_q+\delta w_q$, without division by $\delta$ in the residue ring.
+
+| shape | $U_{ab}$ | $Q_{ab}$ | $U_{ac}$ | $L_{ad}$ | $V_b$ | remaining errors |
+|---|---:|---:|---:|---:|---:|---:|
+| $Z$ | 0 | 0 | 0 | 0 | 0 | 1 |
+| $C$ | 1 | -1 | 0 | 0 | -1 | 1 |
+| $C_P$ | 1 | 0 | -1 | 0 | 0 | 0 |
+| $C_L$ | 1 | 0 | -1 | 0 | -1 | 0 |
+| $D_U$ | 1 | 0 | 0 | -1 | 0 | 0 |
+| $D_Q$ | 1 | 0 | 0 | -1 | -1 | 0 |

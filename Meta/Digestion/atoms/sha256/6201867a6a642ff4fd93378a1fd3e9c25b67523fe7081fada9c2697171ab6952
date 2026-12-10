@@ -1,0 +1,54 @@
+### 53.4. Five fixed queries in the six-object fibres
+
+For $h=0$ query fresh $U_{ab},Q_{ab},U_{ac},L_{ad},V_b$. The following
+table lists integer prediction coefficients $w_q$; actual predictions
+are $b_q+\delta w_q$, without division by $\delta$ in the residue ring.
+
+| shape | $U_{ab}$ | $Q_{ab}$ | $U_{ac}$ | $L_{ad}$ | $V_b$ | remaining errors |
+|---|---:|---:|---:|---:|---:|---:|
+| $Z$ | 0 | 0 | 0 | 0 | 0 | 1 |
+| $C$ | 1 | -1 | 0 | 0 | -1 | 1 |
+| $C_P$ | 1 | 0 | -1 | 0 | 0 | 0 |
+| $C_L$ | 1 | 0 | -1 | 0 | -1 | 0 |
+| $D_U$ | 1 | 0 | 0 | -1 | 0 | 0 |
+| $D_Q$ | 1 | 0 | 0 | -1 | -1 | 0 |
+
+Fixed queried words for two shapes with future allowances $r_i,r_j$
+must have Hamming distance at least $r_i+r_j+1$. Necessity follows by
+splitting any smaller differing support into substitutions for the two
+static completions; sufficiency is the Hamming triangle inequality.
+The table has row-row distance three, row-triangle distance at least
+two, and triangle-triangle distance at least one. Thus five suffice for
+arbitrary replacements, using actual original capacities.
+
+To rule out four, let $S$ consist of types
+$\{U_{ab},Q_{ab},V_a,V_b\}$, exactly where $Z,C$ differ. Their one-error
+balls force at least three queries in $S$, leaving at most one outside.
+If $V_b$ is absent, separating $C_P,C_L$ requires a query in
+$\{P_{cb},L_{cb},V_c\}$, and separating $D_U,D_Q$ requires one in
+$\{U_{db},Q_{db},V_d\}$. These disjoint sets lie outside $S$, which
+is impossible with one outside query. Hence $V_b$ must be queried.
+
+The distance-two requirement for $C_P,Z$ forces a $U_{ab}$ query,
+and that for $D_Q,C$ forces a $Q_{ab}$ query. With exactly three in
+$S$, they are $U_{ab},Q_{ab},V_b$. The one outside query would have
+to lie in both $\{U_{ac},P_{cb}\}$ and $\{L_{ad},Q_{db}\}$ to give
+the second distances, an impossibility. With all four in $S$, these
+pairs force two $U_{ab}$ readings, two $Q_{ab}$ readings and $V_b$,
+already five queries. Thus four fixed queries fail.
+
+The substitutions in §53.3 give the binary-one case, with fixed set
+$P_{ab},L_{ab},U_{ac},L_{ad},V_b$. The prediction column for $P_{ab}$
+is obtained by the known affine symbol translation $P_{ab}+\delta$;
+this is not a new physical observable. The same distance argument
+applies. For odd $p,h=1$, the four original queries
+$P_{ab},L_{ab},L_{ad},V_b$ pass the unequal-radius distance test, and
+the adaptive lower bound already rules out three fixed queries.
+The odd-minus-one minimum is one as above.
+
+The six-object zero-relative-label fibre need not have actual label
+zero: take the integral baseline $b=A$, with $H(b)=1$. Its six currents
+then have the same nonzero label $p^{k-1}[u]$, while remaining distinct
+currents and full responses. This retains the four/five separation
+within one nonzero supported class.
+

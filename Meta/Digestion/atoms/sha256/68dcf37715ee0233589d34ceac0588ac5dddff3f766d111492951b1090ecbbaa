@@ -1,0 +1,22 @@
+**Theorem 53.1 (Clean-label physical supplements and label acquisition).**
+On the full prefix fibre (53.4), the following deterministic minima also
+hold for pointwise almost-sure exact private randomized policies with a
+uniform hard cap.
+
+If $a<k$, or if $p\mid\delta$, the actual label is constant on this fibre.
+Its acquisition needs zero further queries. Giving that label leaves the
+exact adaptive full-current and full ambient Hodge-response continuation
+equal to six, as in §§51–52. For $a<k$ the constant is zero; for
+$p\mid\delta$ and $a\ge k$ it is $\ell_a(b)$, which may be nonzero.
+
+If $a\ge k$ and $p\nmid\delta$, subtracting $\ell_a(b)$ and using the
+unit $\delta\bmod p$ identifies the relative gain $h=H(w)\bmod p$.
+The exact additional physical-query minima for the full residue current,
+or equivalently its full ambient response, are:
+
+| prime and supplied relative label | complete candidate fibre | adaptive | fixed |
+|---|---|---:|---:|
+| every $p$, $h=0$ | $Z,C,C_P,C_L,D_U,D_Q$ | 4 | 5 |
+| $p=2$, $h=1$ | $A,B,C_U,C_Q,D_P,D_L$ | 4 | 5 |
+| odd $p$, $h=1$ | $A,B,D_P,D_L$ | 4 | 4 |
+| odd $p$, $h=-1$ | $C_U,C_Q$ | 1 | 1 |

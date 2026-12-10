@@ -1,0 +1,118 @@
+### 53.7. Exact replay evidence, attribution and limits
+
+The supplied persistent packet is
+`complex-phase-mps-20261210/smith-hodge-minimal-probes`: `proof.txt`,
+`replay.py`, `certificates.json`, `static_witnesses.json`,
+`replay_result.json`, `ambient_replay.py`, `ambient_geometry.py`,
+and `ambient_result.json`. The proof has SHA-256
+`150f20c44b23c3b590de8845be2a5a732ef66fa2627c1816df25a8a91b84755b`;
+the saved certificate has SHA-256
+`47ec51f6b6a8a00f33485a111f4371f8759186e7bf87b09d806a92f0481786e5`.
+The proof and original reports name earlier source pin
+`7d5db07d93915abc55faa0bcd920ad5dcbac8893`. Read-only exact-blob
+comparison found both relevant Theory volumes byte-identical there
+and at the shared pin of this section. The main-volume SHA-256 is
+`474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717`;
+Continuation I has SHA-256
+`195f225feada671f5ee7ae278dc626b1a327d91f10c50669a5c741719a6e4fc0`.
+At that pin its highest numbered section is §52, so §53 is unused.
+The evidence pins are retained, not silently relabeled.
+
+Both default replays were rerun in isolated Python with bytecode
+disabled and receipt writes intercepted in memory. Regenerated
+`static_witnesses.json`, `replay_result.json` and `ambient_result.json`
+matched the saved files byte-for-byte. The local `audit_replay.py`
+repeats these comparisons; `audit-physical-result.json` and
+`audit-ambient-result.json` record their successful outcomes. No
+certificate generation, build, kernel compilation or publication
+was performed for this audit.
+
+The physical replay covers $(p,k)=(2,1),(2,2),(2,3),(2,4),(3,1),
+(3,2),(3,3),(5,1),(5,2),(7,1)$ and every nonzero $\delta$ at those
+precisions: $96$ complete weighted-support classifications. It
+reconstructs the $78$-vertex/$94$-edge mask and forced integer
+verticals. For each $(p^k,\delta)$ it enumerates exactly
+$12+224(p^k-1)$ whole static $94$-edge completions of the normalized
+prefix: the four cost-two row shapes allow no extra error or one
+error at any of $56$ unused coordinates with any different residue;
+the eight saturated triangles allow none. Counts are $372{,}096$
+normalized instances and $372{,}096$ instances after the specified
+integral translations, totaling $744{,}192$. No incorrect target or
+repeated physical coordinate was found. The translated baselines
+are specified samples, not all integral translations.
+
+The default run also checks all seven lower DAGs and their physical
+upper trees. Full/CSS games have $19$ relaxed types; the four
+supplement games have $11,11,7,2$ types. Exhaustive capacity-respecting
+fixed-query tests reject respectively $1{,}418$, $1{,}418$, $136$ and
+$1$ useful type multisets below the displayed achieving fixed caps.
+Constant or otherwise useless coordinates cannot improve fixed
+Hamming distances, so omitting them from this enumeration is sound.
+An explicit three-query lower-bound trace at original zero-based
+positions $(90,91,2)=(V_a,V_b,\text{third }U_{ab})$ has normalized
+replies $(0,0,1)$. The saved completions are $Z$, with errors
+$\{0,1,2\}$, and $C_P$, with errors $\{18,40,41\}$. Both have
+relative label zero and three actual substitutions. This single
+trace illustrates ambiguity; the DAG or transcript count supplies
+the bound against every question choice.
+
+The ambient constructor is inherited verbatim from the §43.6 replay
+`fixed-mass-petz-wu-20261209/smith/runner/ad629a6e72c89d6d7e34b88e/attempt-1/replay.py`,
+whose SHA-256 is
+`c673102c321c65a54f61a652104921117600830be264062a2ffd22169af9324a`.
+Exact source-segment comparison confirmed every retained function
+and the mask class, including `concrete_complex`, unchanged. This
+is the same §43.6 generated instance, not a claim of identity with
+an unspecified earlier archived face list. Its exact ordered
+edge/face digest is
+`ad7b21993efe6cfa87739f75f85f2dfed617ee00284142122ada5e2993d93596`.
+It has $2{,}303$ vertices, $7{,}930$ edges and $5{,}628$ triangles,
+the inherited flat $A_5$ image of order $60$, and a $20$-generator
+presentation with nineteen unit Smith factors and nine. The latter
+follows from determinant nine and rank nineteen modulo three, not
+a numerical Smith reduction of the full ambient boundary matrix.
+
+On this one order-nine complex the ambient run checks all twelve
+new witness shapes in $14$ operator/syndrome cases, for $168$ full
+responses. The tested precisions are $(2,1),(2,2),(2,4),(3,1),(3,2),
+(3,3),(5,2)$, with distinct syndromes from
+$\{1,p,p^{k-1}\}\setminus\{0,p^k\}$. Each case has twelve distinct
+responses; the checker verifies $B_1x=B_1y=0$, explicit triangular
+fillings for $y-x$, and the full geometric inverse on every ambient
+edge. At $p=3,k=2,\delta=1$, the baseline $A$ gives six distinct
+currents/responses with the same actual nine-level label $3[u]$.
+No inverse or chain-identity failure occurred. Tests of the Hodge
+operator at other primes do not give this order-nine complex new
+nontrivial CSS labels at those primes.
+
+Universality over primes and exponents comes from the inherited
+family, support classification, direct trees and distance arguments,
+the modulus-independent DAG induction, and (53.7)–(53.8). The finite
+residue checks are corroboration. They do not enumerate every global
+native word, off-mask substituted word, or integral baseline. The
+proof covers arbitrary off-mask substitutions by the same budget
+and static-extension argument. The ambient run checks the stated
+witness vectors, not every ambient vector or every member of the
+prime-power family.
+
+All geometry, integral lifts, marked inclusion and composite CSS
+interpretation are credited to §§5, 15, 30.2 and 43.5; the response
+and its inverse to §§39, 43.5 and 45.8; the earlier fixed and
+one-substitution distinctions to §§40–41 and 43; the cap-$44$ tree
+to §51; and exact-six full-current sharpness and the certificate
+method to §52. The new claims here are the clean-label supplement
+table and exact-six nonconstant CSS acquisition on (53.4). External
+context is the CSS construction of Calderbank–Shor and Steane
+(DOIs `10.1103/PhysRevA.54.1098`, `10.1098/rspa.1996.0136`) and
+combinatorial Hodge theory of Horak–Jost and Jiang–Lim–Yao–Ye
+(`10.1016/j.aim.2013.05.007`, `10.1007/s10107-010-0419-x`). Those
+works are context, not sources of the sharp supplement minima.
+
+This is an ordinary mathematical proof with exact finite certificates,
+not Lean/kernel verification or a literature-priority claim. It
+settles no identified external open problem and makes no claim about
+arbitrary-prefix supplement formulae, unrestricted clean-label query
+complexity, or an efficient quantum correction channel. The audit
+and append draft were prepared from the supplied proof and exact
+reports without delegation, oracle use, builds or repository mutation.
+

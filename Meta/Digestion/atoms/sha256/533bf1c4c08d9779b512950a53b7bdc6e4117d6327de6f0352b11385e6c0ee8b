@@ -1,0 +1,18 @@
+For $h=0$ set $N_0=Z,N_1=C$, and subtract $b$ from every reply.
+On $V_a$ call equality to $\delta$ bit one; on every other coordinate
+in this tree call equality to $-\delta$ bit one. Send all other residues
+to bit zero. On this fibre every honest prediction is one of those two
+named symbols, so a virtual mismatch always implies an actual error.
+
+1. Read the original $V_a$, obtaining $\beta$. For $\beta=0$ read a
+   fresh $O=U_{ac}$; for $\beta=1$ read a fresh $O=L_{ad}$.
+2. If $O=0$, read a fresh $Q_{ab}$. If its bit equals $\beta$, output
+   $N_\beta$. Otherwise read a different fresh $Q_{ab}$ and output
+   $N_{\text{last bit}}$.
+3. If $O=1$ and $\beta=0$, read $L_{cb}$: bit one identifies $C_L$.
+   Otherwise read $P_{cb}$: bit one identifies $C_P$, bit zero identifies
+   $Z$.
+4. If $O=1$ and $\beta=1$, read $Q_{db}$: bit one identifies $D_Q$.
+   Otherwise read $U_{db}$: bit one identifies $D_U$, bit zero identifies
+   $C$.
+
