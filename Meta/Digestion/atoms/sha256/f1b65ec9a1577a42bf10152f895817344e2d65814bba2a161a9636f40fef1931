@@ -1,0 +1,49 @@
+### 1130.1. The normalized full complex gap
+
+Write $E=|0\rangle\langle0|$, $\Lambda=\log(\alpha/\beta)$, $m= r/\Lambda$, $j=1/2-m$, and let $P_\pm$ be the spectral projections of $p$. Set
+$$
+\begin{gathered}
+u=(1+\kappa^2)^{-1},\quad v=\kappa^2u,\quad\theta=\kappa u,
+\quad a=\alpha u+\beta v,\quad \delta=2\beta rv/a,\\
+b_+=4(\alpha-m)/\Lambda,\quad b_-=4(m-\beta)/\Lambda,\\
+\mathcal A_p=4pEp/a+b_+P_++b_-P_-+\delta I,
+\qquad \operatorname{Tr}\mathcal A_p=4(\alpha+m)=K(r).
+\end{gathered}
+\tag{1130.4}
+$$
+Positivity and the trace identity are (1129.3)–(1129.4): $b_++b_-=4m$ and $\operatorname{Tr}(4pEp/a)+2\delta=4\alpha$. The signed real eigenbasis has reference vector $(1,\kappa)^T/\sqrt{1+\kappa^2}$; thus these formulas also apply when $\kappa<0$.
+
+Normalize $x+y=1$. In the eigenbasis of $p$, put
+$$
+\begin{gathered}
+h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+f_+=\frac{\alpha\sqrt x+\beta\sqrt y}{\sqrt x+\sqrt y},\quad
+f_-=\frac{\beta\sqrt x+\alpha\sqrt y}{\sqrt x+\sqrt y},\\
+R=(a\alpha,\theta(f_+-n_+),\theta(f_--n_-),a\beta)^T,
+\quad d=a^2+\gamma\theta^2,\\
+S=\begin{pmatrix}\alpha\beta&0&0&-\alpha\beta\\
+0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta\end{pmatrix},\\
+F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\qquad
+G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T.
+\end{gathered}
+\tag{1130.5}
+$$
+The pair budget minus $q_{xy}(Z)$ is $z^*\mathcal Mz$, with $z=(Z_{++},Z_{+-},Z_{-+},Z_{--})^T\in\mathbb C^4$ and
+$$
+\begin{split}
+\mathcal M={}&\operatorname{diag}(b_++\delta,xb_++yb_-+\delta,
+xb_-+yb_++\delta,b_-+\delta)\\
+&+\frac4a(xFF^T+yGG^T)-4h(S+RR^T/d).
+\end{split}
+\tag{1130.6}
+$$
+This is the full complex identity (1129.7). In particular, $\Omega=\mathcal B_{x,y}^{-1}$ has eigen-entry coefficients $h(\alpha,n_+,n_-,\beta)$ and its trace-zero inverse is $\Omega_0=\Omega-h|p\rangle\langle p|=hS$. Completing the independent complex source/reference square gives $4h(S+RR^T/d)$; the factor four is the squared dual of the physical pairing $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$. The independent $w,v$ modes give
+$$
+q^W_{xy}(Z)=\frac4a[x|aZ_{01}+cZ_{11}|^2+y|aZ_{10}+cZ_{11}|^2],
+\qquad c=p_{01}=r\theta,
+$$
+in the original basis. Their $4pEp/a$ budget leaves precisely $4(xFF^T+yGG^T)/a$. Neither $X$ nor $Z$ is restricted to be Hermitian. A positive real symmetric matrix controls their real and imaginary test parts separately.
+
+The integral formula $m(s,t)=\int_0^1s^q t^{1-q}\,dq$ gives analyticity for all positive arguments, including the removable coincidences $\eta=0,\pm\Lambda$. Superadditivity and monotonicity give $0\le\gamma\le1$, $d\ge a^2$, $n_\pm\le\alpha$, and $h\le1/2$. At $\eta=0$, $n_+=n_-=m$, not $2m$.
+

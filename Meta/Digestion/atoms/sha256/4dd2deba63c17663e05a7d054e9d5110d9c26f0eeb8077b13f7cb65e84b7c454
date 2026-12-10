@@ -1,0 +1,36 @@
+### 1130.5. Return to the actual physical Hessian and scope
+
+Homogeneity restores every common scale of $x,y$. At $x=y=1/2$, (1128.17) gives $q_{xy}(D)=q_p(D)$ for every Hermitian $D$, including its scalar and imaginary coordinates; hence both local budgets hold. For the same full Hermitian contraction, the exact dual (1128.12) gives
+$$
+\begin{split}
+Q_{p,\tau}(T)&=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
++\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})\\
+&\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}
+\le\operatorname{Tr}\mathcal A_p=K(r).
+\end{split}
+$$
+Only the nonnegative centering term was dropped. The exact Riesz assembly of Proposition 1128.2 then proves (1130.3), including every complex pair and both original partial-trace constraints. In environment dimension one the reduced tangent space remains zero.
+
+For clarity, in real gauge the physical quantities used here are precisely
+$$
+\begin{split}
+L_{\rm phys}={}&\tfrac12\operatorname{Tr}H B_{p\otimes\tau}(H)
+-\operatorname{Tr}H_{00}B_\tau(S)-\operatorname{Tr}H_{11}B_\tau(D)\\
+&+\tfrac a2\operatorname{Tr}SB_\tau(S)+\tfrac b2\operatorname{Tr}DB_\tau(D)
++a\operatorname{Tr}W^*\tau^{-1}W,\\
+M_{\rm phys}={}&H-F_{\rm phys},\qquad B_A=\mathrm D\log_A,\quad T_\tau=\sqrt\tau,\\
+(F_{\rm phys})_{00}={}&aS,\quad
+(F_{\rm phys})_{01}=c[J_\tau(S)T_\tau+T_\tau J_\tau(D)]
++aT_\tau W^*T_\tau^{-1},\\
+(F_{\rm phys})_{10}={}&(F_{\rm phys})_{01}^*,\quad
+(F_{\rm phys})_{11}=bD+c(T_\tau^{-1}WT_\tau+T_\tau W^*T_\tau^{-1}),
+\end{split}
+$$
+where $b=1-a$, $J_\tau=\mathrm D\sqrt\tau$, $H=H^*$, $S,D$ are Hermitian traceless, $W$ is arbitrary complex traceless, $\operatorname{Tr}_EH=0$, and $\operatorname{Tr}_BH=D$. Under $U=\operatorname{diag}(e^{i\phi},1)$, replace $p$ by $UpU^*$, $H$ by $(U\otimes I)H(U^*\otimes I)$ and $W$ by $e^{-i\phi}W$. The physical paths and return are covariant, their norms and cost invariant, and $Q_\epsilon$ is unchanged. This restores every coherence phase.
+
+In the actual paths (1128.1) retain $C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$, so the original environment marginals of source and reference both equal $\tau+t(D+C_\epsilon)$. Theorem 1128.1 gives $\Delta_{t^4,t}=t^2L_{\rm phys}+o(t^2)$ and $\rho_{t^4,t}-Y_{t^4,t}=tM_{\rm phys}+o(t)$. For $L_{\rm phys}>0$, (1130.3) therefore bounds the limiting actual finite ratio. Its zero-cost product paths retain their exact treatment. No returned marginal replaces an original one.
+
+The physical Hessian, complex dual and transport are inherited from §1128; the explicit weight and its coherent-box theorem are from §1129. The scalar weighted lemma and equality coefficient remain those of §1126 and XVIII Theorem 1079.2, and the row/column antecedents are XVII §§1041–1043 with §1128's population-ordering correction. The scalar optimum and diagonal bounds are not new. The new result is the everywhere-positive leading Schur coefficient and its uniform all-ratio forward-diagonal strip. Its rational identities and the supplied exact verifier were independently replayed without numerical inference; this is ordinary analytic mathematics, not a Lean verification or exhaustive priority claim.
+
+The width is positive by finite derivative bounds; no numerical width is claimed. This strip and §1129's separate coherent region do not cover general orientations or radii escaping $0$ or $1$. General validity of the weight, unrestricted $C(2)$ and $C(2)=6$ remain open. Physical limits are pointwise in fixed faithful finite data and tangents, with no uniform finite-loss remainder over escaping data. $\square$
+

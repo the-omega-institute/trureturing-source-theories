@@ -1,0 +1,48 @@
+### 1130.3. Exact strictness of the last Schur eigenvalue
+
+Put $G_0=\sqrt{\alpha\beta}$. The logarithmic mean satisfies
+$$
+G_0\le m\le\frac{1+4G_0}{6}.
+\tag{1130.12}
+$$
+Indeed, with $q=\Lambda/2$, $m=G_0\sinh q/q$ and $1/2=G_0\cosh q$. The lower bound follows from $\sinh q\ge q$, and the upper bound from
+$$
+\cosh q+2-3\sinh q/q
+=\sum_{n\ge2}\frac{(2n-2)q^{2n}}{(2n+1)!}\ge0.
+$$
+Eliminate $\Lambda$ using $\Lambda=r/m$. On the entire interval (1130.12), $U=4m(\alpha-m)/r+2\alpha>0$, while $V=4m(m-\beta)/r-2\beta$ increases with $m$ and
+$$
+V(G_0)=\frac{2\beta}{r}(1-2G_0)>0.
+\tag{1130.13}
+$$
+Set $z=r/(1+\sqrt{1-r^2})$, so $r=2z/(1+z^2)$, and parametrize (1130.12) by
+$$
+m=\frac{1-z^2+(2/3)v_0z^2}{2(1+z^2)},\quad 0<z<1,\quad0\le v_0\le1.
+$$
+The following finite rational identity proves the remaining strictness:
+$$
+\lambda_sUV=\frac{4z^2P(z,v_0)}{729(1+z)^4(1+z^2)^3},\qquad
+P=\sum_{i=0}^{10}\sum_{j=0}^6 a_{ij}B_i^{10}(z)B_j^6(v_0),
+\tag{1130.14}
+$$
+where $B_i^n(t)=\binom ni t^i(1-t)^{n-i}$. The rows of $(a_{ij})$, $i=0,\ldots,10$, are
+```text
+729 729 3618/5 3564/5 3483/5 675 648
+8019/10 810 20223/25 39933/50 38961/50 3753/5 3564/5
+3969/5 4113/5 20898/25 20841/25 20391/25 3909/5 732
+729 7911/10 8289/10 33669/40 8289/10 3159/4 3618/5
+22842/35 756 144558/175 43011/50 149796/175 28377/35 25272/35
+4050/7 5094/7 29382/35 4533/5 96779/105 18425/21 5363/7
+15552/35 22518/35 142452/175 164502/175 175762/175 103876/105 4382/5
+972/5 2106/5 3276/5 21699/25 25672/25 16432/15 5168/5
+0 144 9216/25 16008/25 68272/75 50176/45 10592/9
+0 0 2592/25 8208/25 16176/25 4928/5 6112/5
+0 0 0 432/5 1632/5 704 1088
+```
+For exact verification, substitute the displayed rational expressions for $r,m$ into (1130.11) and $U,V$, multiply by $729(1+z)^4(1+z^2)^3/(4z^2)$, and expand. It equals the displayed Bernstein sum coefficient by coefficient over $\mathbb Q$; thus no external certificate, parameter scan or numerical eigenvalue test is required. Every coefficient is nonnegative and row zero is at least $648$. Partition of unity gives $P\ge648(1-z)^{10}>0$. Since $U+V=4m+2r<4$, $UV<4$, and $(1+z)^4(1+z^2)^3\le128$,
+$$
+\lambda_s\ge\frac{z^2(1-z)^{10}}{144}>0.
+\tag{1130.15}
+$$
+Both eigenvalues of $H$ are therefore strictly positive at every $0<r<1$.
+

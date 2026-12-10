@@ -4597,3 +4597,268 @@ The physical Hessian, gauge, full complex-pair Riesz assembly and actual margina
 Outside (1129.1), validity of this weight for general coherent retained states remains unproved. This section establishes neither a general coefficient-six theorem nor impossibility of the adaptive-weight ansatz. The physical limiting assertions are pointwise in fixed faithful finite data and fixed tangents, without a uniform finite-loss remainder over escaping spectra, dimension or tangent norms. General $C(2)$ and the question $C(2)=6$ remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1130. A uniform forward-diagonal strip for the adaptive Petz budget
+
+This extends the adaptive weight of §1129 to a neighborhood of the forward diagonal orientation at every compact faithful radius interval. The comparison is Theory `877b20837965dd2edb045f4fc2e008fae88ac0ea`, continuation XX, blob `5d9e49fc957f4aecf1dbf237221077fcc73e201b`, including §§1128–1129. Traces are ordinary, logarithms natural, and trace norms unhalved. The physical cost and residual remain exactly (1128.3).
+
+**Theorem 1130.1 (Uniform strip, every environment).** Fix $I=[r_0,r_1]\subset(0,1)$. There are $\varepsilon_I,c_I>0$ such that, for $r\in I$, $|\kappa|\le\varepsilon_I$ and
+$$
+\alpha=\frac{1+r}{2},\quad\beta=\frac{1-r}{2},\quad
+p=\frac1{1+\kappa^2}
+\begin{pmatrix}\alpha+\beta\kappa^2&r\kappa\\r\kappa&\beta+\alpha\kappa^2\end{pmatrix},
+\tag{1130.1}
+$$
+the positive weight $\mathcal A_p$ below has trace $K(r)=4[\alpha+m(\alpha,\beta)]$ and satisfies
+$$
+q_p(D)\le\operatorname{Tr}\mathcal A_pD^2\quad(D=D^*),\qquad
+q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
++y\operatorname{Tr}\mathcal A_pZ^*Z
+\quad(x,y>0,\ Z\in M_2(\mathbb C)).
+$$
+These are both budgets (1129.5), for every complex pair test and every positive environmental ratio. More precisely, their pair gap matrix with $x+y=1$, $\eta=\log(x/y)$ obeys
+$$
+\mathcal M(r,\kappa,\eta)\succeq
+c_I[\kappa^2+\min\{\eta^2,1\}]I_4.
+\tag{1130.2}
+$$
+Consequently, for every finite faithful density matrix $\tau$ and every admissible tangent of Theorem 1128.1,
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),
+\qquad \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys}.
+\tag{1130.3}
+$$
+All retained coherence phases are included by diagonal unitary conjugation. The pair gap is strict for every nonzero $\kappa$ in the strip. At $\kappa=\eta=0$ exactly its two cross coordinates saturate. Orientation-specific sharpness of (1130.3) is not asserted.
+
+### 1130.1. The normalized full complex gap
+
+Write $E=|0\rangle\langle0|$, $\Lambda=\log(\alpha/\beta)$, $m= r/\Lambda$, $j=1/2-m$, and let $P_\pm$ be the spectral projections of $p$. Set
+$$
+\begin{gathered}
+u=(1+\kappa^2)^{-1},\quad v=\kappa^2u,\quad\theta=\kappa u,
+\quad a=\alpha u+\beta v,\quad \delta=2\beta rv/a,\\
+b_+=4(\alpha-m)/\Lambda,\quad b_-=4(m-\beta)/\Lambda,\\
+\mathcal A_p=4pEp/a+b_+P_++b_-P_-+\delta I,
+\qquad \operatorname{Tr}\mathcal A_p=4(\alpha+m)=K(r).
+\end{gathered}
+\tag{1130.4}
+$$
+Positivity and the trace identity are (1129.3)–(1129.4): $b_++b_-=4m$ and $\operatorname{Tr}(4pEp/a)+2\delta=4\alpha$. The signed real eigenbasis has reference vector $(1,\kappa)^T/\sqrt{1+\kappa^2}$; thus these formulas also apply when $\kappa<0$.
+
+Normalize $x+y=1$. In the eigenbasis of $p$, put
+$$
+\begin{gathered}
+h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+f_+=\frac{\alpha\sqrt x+\beta\sqrt y}{\sqrt x+\sqrt y},\quad
+f_-=\frac{\beta\sqrt x+\alpha\sqrt y}{\sqrt x+\sqrt y},\\
+R=(a\alpha,\theta(f_+-n_+),\theta(f_--n_-),a\beta)^T,
+\quad d=a^2+\gamma\theta^2,\\
+S=\begin{pmatrix}\alpha\beta&0&0&-\alpha\beta\\
+0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta\end{pmatrix},\\
+F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\qquad
+G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T.
+\end{gathered}
+\tag{1130.5}
+$$
+The pair budget minus $q_{xy}(Z)$ is $z^*\mathcal Mz$, with $z=(Z_{++},Z_{+-},Z_{-+},Z_{--})^T\in\mathbb C^4$ and
+$$
+\begin{split}
+\mathcal M={}&\operatorname{diag}(b_++\delta,xb_++yb_-+\delta,
+xb_-+yb_++\delta,b_-+\delta)\\
+&+\frac4a(xFF^T+yGG^T)-4h(S+RR^T/d).
+\end{split}
+\tag{1130.6}
+$$
+This is the full complex identity (1129.7). In particular, $\Omega=\mathcal B_{x,y}^{-1}$ has eigen-entry coefficients $h(\alpha,n_+,n_-,\beta)$ and its trace-zero inverse is $\Omega_0=\Omega-h|p\rangle\langle p|=hS$. Completing the independent complex source/reference square gives $4h(S+RR^T/d)$; the factor four is the squared dual of the physical pairing $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$. The independent $w,v$ modes give
+$$
+q^W_{xy}(Z)=\frac4a[x|aZ_{01}+cZ_{11}|^2+y|aZ_{10}+cZ_{11}|^2],
+\qquad c=p_{01}=r\theta,
+$$
+in the original basis. Their $4pEp/a$ budget leaves precisely $4(xFF^T+yGG^T)/a$. Neither $X$ nor $Z$ is restricted to be Hermitian. A positive real symmetric matrix controls their real and imaginary test parts separately.
+
+The integral formula $m(s,t)=\int_0^1s^q t^{1-q}\,dq$ gives analyticity for all positive arguments, including the removable coincidences $\eta=0,\pm\Lambda$. Superadditivity and monotonicity give $0\le\gamma\le1$, $d\ge a^2$, $n_\pm\le\alpha$, and $h\le1/2$. At $\eta=0$, $n_+=n_-=m$, not $2m$.
+
+### 1130.2. Joint Taylor expansion at the saturated point
+
+At $\kappa=0$, (1130.6) is diagonal:
+$$
+\begin{gathered}
+\mathcal M_{00}=b_++4\alpha(1-h),\qquad
+\mathcal M_{33}=b_--4\beta h,\\
+\mathcal M_{11}=g_+=xb_++yb_--4m(\alpha x,\beta y),\\
+\mathcal M_{22}=g_-=xb_-+yb_+-4m(\beta x,\alpha y).
+\end{gathered}
+\tag{1130.7}
+$$
+Reorder coordinates as $(++,--;+-,-+)$ and write $\mathcal M=\left(\begin{smallmatrix}D&C\\C^T&B\end{smallmatrix}\right)$. At the origin the hard block is
+$$
+D_0=\operatorname{diag}(U,V),\quad U=b_++2\alpha,
+\quad V=b_--2\beta>0.
+\tag{1130.8}
+$$
+The positivity of $V$ is proved below. For the Schur complement $\mathcal E=B-C^TD^{-1}C$, direct differentiation gives the joint expansion
+$$
+\mathcal E=\kappa^2H(r)+\eta^2c(r)I_2
++O((|\kappa|+|\eta|)^3),\qquad
+c(r)=\frac{\Lambda-2r}{\Lambda^3}>0.
+\tag{1130.9}
+$$
+Here are all the second-order coefficients. At $\eta=0$,
+$$
+\begin{gathered}
+C=\kappa w(1,1)+O(\kappa^3),\qquad
+w=(1+2m,-2\beta j/\alpha)^T,\\
+d_2=2\beta r/\alpha+2(\alpha^2+\beta^2)/\alpha-2j^2/\alpha^2,
+\quad o_2=4\beta-2j^2/\alpha^2,\\
+H=\begin{pmatrix}d_2&o_2\\o_2&d_2\end{pmatrix}
+-(w^TD_0^{-1}w)\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\end{gathered}
+\tag{1130.10}
+$$
+Its antisymmetric and symmetric eigenvalues are, respectively,
+$$
+\lambda_a=2r,\qquad
+\lambda_s=\frac{2\beta r+2}{\alpha}-\frac{4j^2}{\alpha^2}
+-2\left[\frac{(1+2m)^2}{U}+\frac{(2\beta j/\alpha)^2}{V}\right].
+\tag{1130.11}
+$$
+For the $\eta$ coefficient use $x=(1+e^{-\eta})^{-1}$ and
+$m(\alpha x,\beta y)=(\alpha x-\beta y)/(\Lambda+\eta)$, with the analogous quotient $(\beta x-\alpha y)/(\eta-\Lambda)$ for $g_-$. Their constant and linear gaps vanish and both quadratic coefficients equal $c(r)$. Since $\Lambda=2\operatorname{atanh}r>2r$, they are strict. Finally, (1130.6) has $D,B$ even and $C$ odd in $\kappa$ for every $\eta$, so $\mathcal E$ is even in $\kappa$. Thus the $\kappa\eta$ coefficient vanishes identically. This is a joint Taylor argument, not separate one-variable limits.
+
+### 1130.3. Exact strictness of the last Schur eigenvalue
+
+Put $G_0=\sqrt{\alpha\beta}$. The logarithmic mean satisfies
+$$
+G_0\le m\le\frac{1+4G_0}{6}.
+\tag{1130.12}
+$$
+Indeed, with $q=\Lambda/2$, $m=G_0\sinh q/q$ and $1/2=G_0\cosh q$. The lower bound follows from $\sinh q\ge q$, and the upper bound from
+$$
+\cosh q+2-3\sinh q/q
+=\sum_{n\ge2}\frac{(2n-2)q^{2n}}{(2n+1)!}\ge0.
+$$
+Eliminate $\Lambda$ using $\Lambda=r/m$. On the entire interval (1130.12), $U=4m(\alpha-m)/r+2\alpha>0$, while $V=4m(m-\beta)/r-2\beta$ increases with $m$ and
+$$
+V(G_0)=\frac{2\beta}{r}(1-2G_0)>0.
+\tag{1130.13}
+$$
+Set $z=r/(1+\sqrt{1-r^2})$, so $r=2z/(1+z^2)$, and parametrize (1130.12) by
+$$
+m=\frac{1-z^2+(2/3)v_0z^2}{2(1+z^2)},\quad 0<z<1,\quad0\le v_0\le1.
+$$
+The following finite rational identity proves the remaining strictness:
+$$
+\lambda_sUV=\frac{4z^2P(z,v_0)}{729(1+z)^4(1+z^2)^3},\qquad
+P=\sum_{i=0}^{10}\sum_{j=0}^6 a_{ij}B_i^{10}(z)B_j^6(v_0),
+\tag{1130.14}
+$$
+where $B_i^n(t)=\binom ni t^i(1-t)^{n-i}$. The rows of $(a_{ij})$, $i=0,\ldots,10$, are
+```text
+729 729 3618/5 3564/5 3483/5 675 648
+8019/10 810 20223/25 39933/50 38961/50 3753/5 3564/5
+3969/5 4113/5 20898/25 20841/25 20391/25 3909/5 732
+729 7911/10 8289/10 33669/40 8289/10 3159/4 3618/5
+22842/35 756 144558/175 43011/50 149796/175 28377/35 25272/35
+4050/7 5094/7 29382/35 4533/5 96779/105 18425/21 5363/7
+15552/35 22518/35 142452/175 164502/175 175762/175 103876/105 4382/5
+972/5 2106/5 3276/5 21699/25 25672/25 16432/15 5168/5
+0 144 9216/25 16008/25 68272/75 50176/45 10592/9
+0 0 2592/25 8208/25 16176/25 4928/5 6112/5
+0 0 0 432/5 1632/5 704 1088
+```
+For exact verification, substitute the displayed rational expressions for $r,m$ into (1130.11) and $U,V$, multiply by $729(1+z)^4(1+z^2)^3/(4z^2)$, and expand. It equals the displayed Bernstein sum coefficient by coefficient over $\mathbb Q$; thus no external certificate, parameter scan or numerical eigenvalue test is required. Every coefficient is nonnegative and row zero is at least $648$. Partition of unity gives $P\ge648(1-z)^{10}>0$. Since $U+V=4m+2r<4$, $UV<4$, and $(1+z)^4(1+z^2)^3\le128$,
+$$
+\lambda_s\ge\frac{z^2(1-z)^{10}}{144}>0.
+\tag{1130.15}
+$$
+Both eigenvalues of $H$ are therefore strictly positive at every $0<r<1$.
+
+### 1130.4. Compact uniformity and every environmental ratio
+
+Put $\beta_0=(1-r_1)/2$, $\Lambda_1=\log((1+r_1)/(1-r_1))$, $z_i=z(r_i)$. Uniform positive bounds for $D_0$ and for both quadratic coefficients in (1130.9) are
+$$
+\begin{gathered}
+d_* =\min\left\{1+r_0,\frac{1-r_1}{r_1}(1-\sqrt{1-r_0^2})\right\},\\
+\gamma_* =\min\left\{2r_0,\frac{z_0^2(1-z_1)^{10}}{144},
+\frac{2r_0^3}{3\Lambda_1^3}\right\}>0.
+\end{gathered}
+\tag{1130.16}
+$$
+The last bound uses $\Lambda-2r\ge2r^3/3$. All norms below are operator norms. On $I\times[-1,1]^2$ set $K_D=1+\sup(\|\partial_\kappa D\|+\|\partial_\eta D\|)$ and $\rho_0=\min\{1,d_* /(4K_D)\}$. Then $D\succeq d_*I/2$ on the $\rho_0$ square, so $\mathcal E$ is analytic there. Set
+$$
+K_3=1+\frac16\max_{i+j=3}\sup\|\partial_\kappa^i\partial_\eta^j\mathcal E\|,
+\qquad\rho=\min\{\rho_0,\gamma_* /(8K_3)\},
+$$
+with the supremum over $I\times[-\rho_0,\rho_0]^2$. These are finite derivative bounds of explicit analytic functions. Taylor's theorem gives a remainder at most $K_3(|\kappa|+|\eta|)^3\le4K_3\rho(\kappa^2+\eta^2)$ on the $\rho$ square. Hence
+$$
+\mathcal E\succeq(\gamma_*/2)(\kappa^2+\eta^2)I_2.
+\tag{1130.17}
+$$
+
+To control all other ratios analytically, first write the exact tangent gap
+$$
+g_+=4\int_0^1\alpha^s\beta^{1-s}
+[sx+(1-s)y-x^sy^{1-s}]\,ds.
+$$
+For $f_s(q)=q^s(1-q)^{1-s}$, $-f_s''(q)=s(1-s)q^{s-2}(1-q)^{-1-s}\ge s(1-s)$. Its tangent at $q=1/2$ is $sq+(1-s)(1-q)$. Thus the bracket is at least $s(1-s)(x-y)^2/8$. The same proof with the weights interchanged applies to $g_-$. Since $\alpha^s\beta^{1-s}\ge\beta_0$, both gaps are at least $\beta_0(x-y)^2/12$. Equation (1130.7) now gives
+$$
+\mathcal M(r,0,\eta)\succeq\mu I_4\quad(|\eta|\ge\rho),\qquad
+\mu=\min\{d_*,(\beta_0/12)\tanh^2(\rho/2)\}>0.
+\tag{1130.18}
+$$
+There is also an explicit derivative bound on the entire unbounded ratio range:
+$$
+\|\partial_\kappa\mathcal M\|\le K_{\rm all}
+=26/\beta_0+34/\beta_0^2+48/\beta_0^4,
+\quad |\kappa|\le1,\quad r\in I,\quad\eta\in\mathbb R.
+\tag{1130.19}
+$$
+Indeed $|u'|,|v'|,|a'|\le2$, $|\theta'|\le1$, $a\ge\beta_0$, and $|\delta'|\le2/\beta_0+2/\beta_0^2$. Also $\|F\|,\|G\|\le1$, $\|F'\|,\|G'\|\le3$, so the $W$ slack derivative is at most $8/\beta_0^2+24/\beta_0$. Define $F_s=(\sqrt x\,pE+\sqrt y\,Ep)/(\sqrt x+\sqrt y)$. The residual representation $R=F_s-\Omega_0(E)/h$, identifying matrices with their entry vectors, has $\|F_s\|\le\alpha$ and $0\le\Omega_0\le\Omega\le\alpha hI$, giving $\|R\|\le2$; its explicit entries give $\|R'\|\le\sqrt6<3$. Since $|d'|\le6$, $d\ge\beta_0^2$, $4h\le2$, the source rank-one derivative is at most $24/\beta_0^2+48/\beta_0^4$. The $S$ term is independent of $\kappa$. Summing proves (1130.19), uniformly in every real $\eta$.
+
+Choose $\varepsilon_I=\min\{\rho,\mu/(2K_{\rm all})\}$. Equations (1130.18)–(1130.19) give $\mathcal M\succeq\mu I/2$ for $|\eta|\ge\rho$. Locally set $K_T=1+\sup\|D^{-1}C\|$, with the supremum on $I\times[-\rho,\rho]^2$, and
+$$
+c_{\rm loc}=\frac{\min\{d_*/4,\gamma_*/2\}}{K_T^2},\qquad
+c_I=\min\{c_{\rm loc},\mu/4\}.
+$$
+Completing the $D$ square, whose inverse shear norm is at most $K_T$, proves $\mathcal M\succeq c_{\rm loc}(\kappa^2+\eta^2)I$ locally; here $\kappa^2+\eta^2\le2$. Outside the local ratio range use $\kappa^2+\min\{\eta^2,1\}\le2$. This proves (1130.2).
+
+For an additional direct tail check, let $\alpha_1=(1+r_1)/2$. Uniformly in orientation, $b_\pm\ge2\beta_0$, $\|R\|\le2\alpha_1$, $\|S\|\le\alpha_1$ and $d\ge\beta_0^2$. Thus the source norm is at most $C_Ih$, $C_I=4[\alpha_1+4\alpha_1^2/\beta_0^2]$. Since $h=\tanh(\eta/2)/\eta\le1/|\eta|$, (1130.6) gives $\mathcal M\succeq\beta_0I$ whenever $|\eta|\ge C_I/\beta_0$. The preceding derivative proof already covers this whole tail; no infinite-ratio endpoint or numerical extrapolation is used.
+
+### 1130.5. Return to the actual physical Hessian and scope
+
+Homogeneity restores every common scale of $x,y$. At $x=y=1/2$, (1128.17) gives $q_{xy}(D)=q_p(D)$ for every Hermitian $D$, including its scalar and imaginary coordinates; hence both local budgets hold. For the same full Hermitian contraction, the exact dual (1128.12) gives
+$$
+\begin{split}
+Q_{p,\tau}(T)&=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
++\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})\\
+&\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}
+\le\operatorname{Tr}\mathcal A_p=K(r).
+\end{split}
+$$
+Only the nonnegative centering term was dropped. The exact Riesz assembly of Proposition 1128.2 then proves (1130.3), including every complex pair and both original partial-trace constraints. In environment dimension one the reduced tangent space remains zero.
+
+For clarity, in real gauge the physical quantities used here are precisely
+$$
+\begin{split}
+L_{\rm phys}={}&\tfrac12\operatorname{Tr}H B_{p\otimes\tau}(H)
+-\operatorname{Tr}H_{00}B_\tau(S)-\operatorname{Tr}H_{11}B_\tau(D)\\
+&+\tfrac a2\operatorname{Tr}SB_\tau(S)+\tfrac b2\operatorname{Tr}DB_\tau(D)
++a\operatorname{Tr}W^*\tau^{-1}W,\\
+M_{\rm phys}={}&H-F_{\rm phys},\qquad B_A=\mathrm D\log_A,\quad T_\tau=\sqrt\tau,\\
+(F_{\rm phys})_{00}={}&aS,\quad
+(F_{\rm phys})_{01}=c[J_\tau(S)T_\tau+T_\tau J_\tau(D)]
++aT_\tau W^*T_\tau^{-1},\\
+(F_{\rm phys})_{10}={}&(F_{\rm phys})_{01}^*,\quad
+(F_{\rm phys})_{11}=bD+c(T_\tau^{-1}WT_\tau+T_\tau W^*T_\tau^{-1}),
+\end{split}
+$$
+where $b=1-a$, $J_\tau=\mathrm D\sqrt\tau$, $H=H^*$, $S,D$ are Hermitian traceless, $W$ is arbitrary complex traceless, $\operatorname{Tr}_EH=0$, and $\operatorname{Tr}_BH=D$. Under $U=\operatorname{diag}(e^{i\phi},1)$, replace $p$ by $UpU^*$, $H$ by $(U\otimes I)H(U^*\otimes I)$ and $W$ by $e^{-i\phi}W$. The physical paths and return are covariant, their norms and cost invariant, and $Q_\epsilon$ is unchanged. This restores every coherence phase.
+
+In the actual paths (1128.1) retain $C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$, so the original environment marginals of source and reference both equal $\tau+t(D+C_\epsilon)$. Theorem 1128.1 gives $\Delta_{t^4,t}=t^2L_{\rm phys}+o(t^2)$ and $\rho_{t^4,t}-Y_{t^4,t}=tM_{\rm phys}+o(t)$. For $L_{\rm phys}>0$, (1130.3) therefore bounds the limiting actual finite ratio. Its zero-cost product paths retain their exact treatment. No returned marginal replaces an original one.
+
+The physical Hessian, complex dual and transport are inherited from §1128; the explicit weight and its coherent-box theorem are from §1129. The scalar weighted lemma and equality coefficient remain those of §1126 and XVIII Theorem 1079.2, and the row/column antecedents are XVII §§1041–1043 with §1128's population-ordering correction. The scalar optimum and diagonal bounds are not new. The new result is the everywhere-positive leading Schur coefficient and its uniform all-ratio forward-diagonal strip. Its rational identities and the supplied exact verifier were independently replayed without numerical inference; this is ordinary analytic mathematics, not a Lean verification or exhaustive priority claim.
+
+The width is positive by finite derivative bounds; no numerical width is claimed. This strip and §1129's separate coherent region do not cover general orientations or radii escaping $0$ or $1$. General validity of the weight, unrestricted $C(2)$ and $C(2)=6$ remain open. Physical limits are pointwise in fixed faithful finite data and tangents, with no uniform finite-loss remainder over escaping data. $\square$
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,28 @@
+**Theorem 1130.1 (Uniform strip, every environment).** Fix $I=[r_0,r_1]\subset(0,1)$. There are $\varepsilon_I,c_I>0$ such that, for $r\in I$, $|\kappa|\le\varepsilon_I$ and
+$$
+\alpha=\frac{1+r}{2},\quad\beta=\frac{1-r}{2},\quad
+p=\frac1{1+\kappa^2}
+\begin{pmatrix}\alpha+\beta\kappa^2&r\kappa\\r\kappa&\beta+\alpha\kappa^2\end{pmatrix},
+\tag{1130.1}
+$$
+the positive weight $\mathcal A_p$ below has trace $K(r)=4[\alpha+m(\alpha,\beta)]$ and satisfies
+$$
+q_p(D)\le\operatorname{Tr}\mathcal A_pD^2\quad(D=D^*),\qquad
+q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
++y\operatorname{Tr}\mathcal A_pZ^*Z
+\quad(x,y>0,\ Z\in M_2(\mathbb C)).
+$$
+These are both budgets (1129.5), for every complex pair test and every positive environmental ratio. More precisely, their pair gap matrix with $x+y=1$, $\eta=\log(x/y)$ obeys
+$$
+\mathcal M(r,\kappa,\eta)\succeq
+c_I[\kappa^2+\min\{\eta^2,1\}]I_4.
+\tag{1130.2}
+$$
+Consequently, for every finite faithful density matrix $\tau$ and every admissible tangent of Theorem 1128.1,
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),
+\qquad \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys}.
+\tag{1130.3}
+$$
+All retained coherence phases are included by diagonal unitary conjugation. The pair gap is strict for every nonzero $\kappa$ in the strip. At $\kappa=\eta=0$ exactly its two cross coordinates saturate. Orientation-specific sharpness of (1130.3) is not asserted.
+
