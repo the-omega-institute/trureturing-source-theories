@@ -1,0 +1,10 @@
+### Attribution, scope and proof status for §1124
+
+The global six and its support extension are prior Theory XV Theorem 980.1; the source moment, exact Young defect, spectral gap and qualitative matching through physical localization are prior (982.14)–(982.26). Their use here stops before the paired-marginal obstruction. The tuned finite family and quartic coefficient are prior Theory XX Theorem 1118.1. The additional results are the uniform $O(\gamma)$ Gram perturbation, the resulting quantitative loss-relative rates, the transfer to the exact physical spectral-debit measure, and the finite nonlinear deficit with its sharp loss power. The debit notation (1124.4) is obtained directly from the cited finite positive remainder and row energies; it does not depend on an unpublished companion theorem.
+
+These claims are `repo-derived` ordinary mathematics. The supplied research proof `proof.txt` was implemented and audited by the calling Codex session, using the local Theory append-template skill for presentation and sequential direct checking of the cited source rows. There was no independent reviewing seat or external consultation. This append asserts no Lean/kernel verification, ingestion receipt or external literature-priority result. It concerns product sources with the actual retained marginal and arbitrary finite environment; nonproduct sources in the unrestricted $C(2)$ problem remain outside its conclusions. The exact spectral statements retain faithful $Z,\tau$, while (1124.2) and (1124.17) have the finite-loss support extension proved above.
+
+The research proof `proof.txt` has SHA-256 `fba23f22015de03aab8deaba0ae8b75d491e96fd1b4602ae6b5e2857074252ea`.
+
+The research proof `sharp-environment-mismatch.txt` has SHA-256 `a332f226d78e321a3f80ee926d24758c810972f409a13df72b7723192bb4469e`.
+

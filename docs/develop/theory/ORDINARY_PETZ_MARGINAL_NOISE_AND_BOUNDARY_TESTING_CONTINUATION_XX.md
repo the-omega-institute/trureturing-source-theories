@@ -2356,3 +2356,509 @@ This section extends the population range of Theorem 1119.1 and Corollary 1120.2
 The ordinary research proof `unrestricted-local-shifts.txt` has SHA-256 `91298d73bf24c2069fac38950a9f26436cb92964c0ef3ccd384f7221af2f07e6`. The supplementary direct evaluation of the genuine finite loss and trace norm covers 30 disparate-ratio and balanced-reference samples. Its output `unrestricted-finite-samples.txt` has SHA-256 `093c59e679b0e239e1909afd56ece12a03647a9909a1f095394753d6d5a548c6`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1124. Quantitative stability and the sharp loss power at the ordinary Petz coefficient six
+
+This append uses Theory XV §§980 and 982 and Theory XX Theorem 1118.1 at shared source revision `a231c6f0ff7f54363a0f94f5fc653dd47f669be3`. Theorem 980.1 already proves the global finite product-source coefficient six, including finite-loss supported singular data. Equations (982.14)–(982.26) already prove qualitative spectral matching, amplitude matching and vanishing loss along a near-six sequence. Those rows precede the paired-marginal obstruction and use only the actual retained marginal. Here we quantify their matching estimates, obtain a nonlinear finite-loss deficit, and prove optimality of its loss power. No prior theorem is rederived or reclassified.
+
+Use ordinary traces, natural logarithms and the unhalved trace norm. Let $H=\mathbb C^2$, let $E$ be any finite-dimensional environment, and let $Q>0$ be a retained density. Let $Z\succeq0$ be a joint density with $\operatorname{Tr}_E Z=Q$, and let $p,\tau$ be retained and environmental densities. Put
+
+$$
+\begin{gathered}
+\rho=p\otimes\tau,\qquad
+Y=\sqrt Z\,(Q^{-1/2}pQ^{-1/2}\otimes I_E)\sqrt Z,\\
+\Delta=D(\rho\Vert Z)-D(p\Vert Q)<\infty,\qquad
+A=\|\rho-Y\|_1,\qquad
+\delta=6-\frac{A^2}{\Delta}\quad(\Delta>0),\\
+q_L=\lambda_{\min}(Q),\qquad q_H=\lambda_{\max}(Q),\qquad
+ e=\sqrt{q_L/q_H},\\
+\gamma(Q)=\frac{2e\log(1/e)}{1-e^2},\qquad \gamma(Q)=1\text{ if }e=1.
+\end{gathered}
+\tag{1124.1}
+$$
+
+In particular $\delta\ge0$ by Theorem 980.1. The source environment $\tau$ is free; it need not equal $\operatorname{Tr}_H Z$.
+
+**Theorem 1124.1 (Dimension-independent quantitative near-six stability).** There are absolute constants $C>0$ and $\delta_0>0$ such that every instance in (1124.1) with $\Delta>0$ and $\delta\le\delta_0$ satisfies
+
+$$
+\Delta\le C\delta,\qquad
+\gamma(Q)\le12\delta,\qquad
+1-\lambda_{\max}(p)\le3\delta.
+\tag{1124.2}
+$$
+
+These three scalar estimates include singular $Z$ and $\tau$ under the stated finite-loss support convention. Initially suppose $Z>0$ and $\tau>0$, allowing singular $p$. Define unit Hilbert–Schmidt amplitudes
+
+$$
+B=Q\otimes\tau,\qquad X=\sqrt\rho,\qquad
+U=X,\qquad V=\sqrt Z\,B^{-1/2}X,
+\qquad UU^\dagger=\rho,\quad VV^\dagger=Y.
+\tag{1124.3}
+$$
+
+Let $E_\lambda$ and $F_t$ be the spectral projections of the actual $Z$ and $\tau$, respectively, indexed by distinct eigenvalues. The physical spectral entropy debit is
+
+$$
+\begin{aligned}
+d_{\lambda,t}
+&=\int_0^\infty
+ \big\|E_\lambda(Z-B)(B+sI)^{-1}X(I_H\otimes F_t)\big\|_2^2
+ \frac{ds}{\lambda+s},\\
+d_{\lambda,t}&\ge0,\qquad \sum_{\lambda,t}d_{\lambda,t}=\Delta.
+\end{aligned}
+\tag{1124.4}
+$$
+
+Then
+
+$$
+\frac1\Delta\sum_{\lambda,t}d_{\lambda,t}
+ \min\left\{\left(\frac{\lambda}{tq_H}-1\right)^2,1\right\}
+\le C\delta.
+\tag{1124.5}
+$$
+
+Choose one Hermitian unitary trace sign $T$ for $Y-\rho$, with either sign on its kernel. The probability distribution obtained from the source amplitude by this same physical sign is
+
+$$
+\mu_{\lambda,t}^{T}
+=\big\|E_\lambda T X(I_H\otimes F_t)\big\|_2^2,
+\qquad \sum_{\lambda,t}\mu_{\lambda,t}^{T}=1.
+$$
+
+It obeys the same matching rate:
+
+$$
+\sum_{\lambda,t}\mu_{\lambda,t}^{T}
+ \min\left\{\left(\frac{\lambda}{tq_H}-1\right)^2,1\right\}
+\le C\delta,
+\qquad \|V-U\|_2^2\le C\delta.
+\tag{1124.6}
+$$
+
+The root fidelity $F(\rho,Y)=\|\sqrt\rho\sqrt Y\|_1$ therefore satisfies $F(\rho,Y)\ge1-C\delta$. For every positive integer $N$, the optimal physical testing separation satisfies
+
+$$
+\operatorname{TV}_N
+:=\frac12\|\rho^{\otimes N}-Y^{\otimes N}\|_1
+\le\sqrt{1-F(\rho,Y)^{2N}}.
+\tag{1124.7}
+$$
+
+The spectral statements (1124.4)–(1124.6) are asserted for faithful $Z,\tau$; their measures are those of the actual matrices, with all degeneracies retained.
+
+*Proof.* We use the finite row identities of (980.3)–(980.8) and (982.9)–(982.18), with their joint reference renamed $Z$ and their product reference renamed $B$. Choose an eigenbasis $\psi_\alpha$ of $p$, an eigenbasis $|l\rangle$ of $\tau$, and an eigenbasis $v_y$ of $Z$, keeping full orthonormal bases in repeated eigenspaces. Express the columns of (1124.3) in the right basis $\psi_\alpha\otimes|l\rangle$. They are exactly
+
+$$
+U_{\alpha,l}=\sqrt{p_\alpha\tau_l}\,\psi_\alpha\otimes|l\rangle,
+\qquad
+V_{\alpha,l}=\sqrt{p_\alpha}\sqrt Z
+ (Q^{-1/2}\psi_\alpha\otimes|l\rangle).
+$$
+
+Their norms are one by the actual retained marginal. For $i=(y,\alpha,l)$ write
+
+$$
+z_i=\frac{\lambda_y}{\tau_lq_H},\qquad
+\xi_i=(TU)_i,\qquad \zeta_i=(TV)_i,\qquad w_i=|\xi_i|^2.
+$$
+
+Let $G_i$ be the exact two-pole Gram in (982.10), let $\boldsymbol1=(1,1)^{\mathsf T}$, and let $k_i=\boldsymbol1^{\mathsf T}G_i^{-1}\boldsymbol1$. Thus $0<k_i\le2$. Let $\boldsymbol c_i$ be the two actual amplitude-error coordinates in (982.11), including their factor $\sqrt{p_\alpha\tau_l}$, and put $\mathcal E_i=\boldsymbol c_i^\dagger G_i\boldsymbol c_i$. In particular $\sum_i\mathcal E_i=\Delta$.
+
+To identify the spectral debit without auxiliary spectral measures, the positive remainder (980.4) reads here
+
+$$
+\Delta=\int_0^\infty\operatorname{Tr}
+ \rho(B+sI)^{-1}(Z-B)(Z+sI)^{-1}(Z-B)(B+sI)^{-1}\,ds.
+\tag{1124.8}
+$$
+
+This is the genuine loss: the integrated linear logarithmic term vanishes by $\operatorname{Tr}_E(Z-B)=0$, as established in (980.4). Resolve its middle resolvent into the $E_\lambda$ and split the source columns using the $F_t$. Orthogonality and the Hilbert–Schmidt trace identity give exactly (1124.4). In individual physical rows this says
+
+$$
+\mathcal E_{y,\alpha,l}
+=p_\alpha\tau_l\int_0^\infty
+ \left|\left\langle v_y,(Z-B)(B+sI)^{-1}
+ (\psi_\alpha\otimes|l\rangle)\right\rangle\right|^2
+ \frac{ds}{\lambda_y+s},
+\qquad
+d_{\lambda,t}=\sum_{\substack{y:\lambda_y=\lambda\\l:\tau_l=t}}\sum_\alpha
+ \mathcal E_{y,\alpha,l}.
+\tag{1124.9}
+$$
+
+The equality to the Gram energy is precisely the finite row identity (980.5)–(980.6). Thus there is no choice of a surrogate debit or a rowwise trace sign.
+
+Take $\delta_0<2/67$, reducing it further below when necessary. Equation (982.18) implies $\gamma\le12\delta$; it also excludes the coincident retained spectrum in this regime. Set $j(k)=k/(3-k)$ and use the tangent deficit $d(z)$ of (982.14). In explicit notation,
+
+$$
+\begin{gathered}
+I(r)=\int_0^\infty\frac{r^2}{(s+r)^2(1+s)}\,ds,
+\qquad
+\Phi(z)=\frac12+\frac{3/2}{1+4I(z^{-1/2})},\\
+d(z)=\begin{cases}
+8/9+z/9-\Phi(z),&z\ge1/9,\\
+1/72+z/9,&0<z<1/9.
+\end{cases}
+\end{gathered}
+\tag{1124.10}
+$$
+
+From (982.12) and (982.17), since $A^2/\Delta=6-\delta$, we have
+
+$$
+\begin{gathered}
+6-\delta\le D_T:=\sum_i k_i|\xi_i+\zeta_i|^2
+\le L_\gamma\le6,\\
+\sum_i d(z_i)w_i\le\delta/3,\qquad
+S_Y:=\sum_i(3-k_i)|\zeta_i-j(k_i)\xi_i|^2\le\delta,\\
+1-M\le3q_H\delta,\qquad
+M=\operatorname{Tr}[ZT(p\otimes I_E)T]\le\lambda_{\max}(p).
+\end{gathered}
+\tag{1124.11}
+$$
+
+The last inequality uses $T(p\otimes I_E)T\preceq\lambda_{\max}(p)I$ and $\operatorname{Tr}Z=1$. It proves the last estimate in (1124.2). None of these inequalities uses the environment marginal of $Z$.
+
+The strict continuous negativity of $\Phi''$ proved in (982.14), with $\Phi(1)=1$ and $\Phi'(1)=1/9$, gives an absolute positive lower bound for $d(z)/(z-1)^2$ on $[1/2,2]$, including its limit at one. The positive infima away from one in the same prior row control the complement, including zero and infinity. Consequently (1124.11) gives
+
+$$
+f(z):=\min\{(z-1)^2,1\},\qquad
+\sum_i f(z_i)w_i\le C_1\delta.
+\tag{1124.12}
+$$
+
+We now quantify the local Gram convergence used qualitatively in (982.20). For $z\in[1/2,2]$ put $\kappa=\sqrt z$ and normalize the two root input eigenvalues by $\sqrt{\tau_lq_H}$, so that they become $e,1$. Changing variables in the integrals of (982.10) gives the same exact Gram as
+
+$$
+\begin{gathered}
+G=\begin{pmatrix}1+j_{ee}&\gamma+j_{e1}\\
+\gamma+j_{e1}&1+j_{11}\end{pmatrix},\qquad
+j_{ab}=2ab\int_0^\infty
+ \frac{ds}{(\kappa+s)(a+s)(b+s)},\quad a,b\in\{e,1\},\\
+J(\kappa):=j_{11}
+=\frac{2(\kappa-1-\log\kappa)}{(\kappa-1)^2},
+\qquad J(1)=1.
+\end{gathered}
+\tag{1124.13}
+$$
+
+Indeed the substitution $s=\kappa w$ turns these entries into the $2I$ and $2J$ entries in (982.10). Uniformly for $\kappa\in[1/\sqrt2,\sqrt2]$,
+
+$$
+0\le j_{ee}\le\frac{2e}{\kappa},\qquad
+0\le j_{e1}\le2\sqrt2\,e\log(1+1/e)+e\le C_2\gamma.
+\tag{1124.14}
+$$
+
+The first bound follows by replacing $\kappa+s$ by $\kappa$ and integrating $(e+s)^{-2}$. For the second, split the integral at one: on $[0,1]$ use $(\kappa+s)^{-1}\le\sqrt2$ and $(1+s)^{-1}\le1$; on $[1,\infty)$ bound its three denominator factors below by $s$. Finally $e\le\gamma$, as in (980.17), and $e\log(1+1/e)\le e\log(1/e)+e^2\le\gamma/2+e^2$.
+
+It follows that
+
+$$
+G_0(z)=\operatorname{diag}(1,1+J(\sqrt z)),\qquad
+\|G-G_0(z)\|\le C_3\gamma.
+$$
+
+Both inverse norms are uniformly bounded: $G\succeq(1-\gamma)I$ by (982.10), and $G_0\succeq I$. The inverse identity therefore gives $\|G^{-1}-G_0^{-1}\|\le C_4\gamma$. The leverage of $G_0$ is $1+(1+J(\sqrt z))^{-1}$, a smooth function equal to $3/2$ at $z=1$. Since $j(3/2)=1$ and $j$ has bounded derivative on $[0,2]$, we obtain
+
+$$
+|j(k_i)-1|\le C_5(|z_i-1|+\gamma)
+\quad\text{when }z_i\in[1/2,2].
+$$
+
+Globally $|j(k_i)-1|\le1$. On the complement of $[1/2,2]$, $f(z)\ge1/4$. Thus (1124.12) and $\gamma\le12\delta$ imply
+
+$$
+\sum_i|j(k_i)-1|^2w_i\le C_6(\delta+\gamma^2)\le C_7\delta.
+$$
+
+Use $3-k_i\ge1$ in (1124.11) and the squared triangle inequality to conclude
+
+$$
+\|TV-TU\|_2^2
+\le2S_Y+2\sum_i|j(k_i)-1|^2w_i\le C_8\delta.
+\tag{1124.15}
+$$
+
+Unitarity of $T$ proves the amplitude estimate in (1124.6). Factoring $VV^\dagger-UU^\dagger$ and using the unit amplitude norms gives $A^2\le4\|V-U\|_2^2\le4C_8\delta$. Reducing $\delta_0$ below one gives $A^2/\Delta\ge5$, hence $\Delta\le(4C_8/5)\delta$. This proves the faithful version of (1124.2). Grouping $w_i$ at repeated $(\lambda,t)$ gives exactly $\mu_{\lambda,t}^T$ and proves its assertion in (1124.6).
+
+It remains to transfer concentration from these source weights to the actual debit. Put
+
+$$
+b_i=k_i|\xi_i+\zeta_i|^2,\qquad
+P_i=\mathcal E_i/\Delta,\qquad R_i=b_i/D_T.
+$$
+
+Both $P$ and $R$ are probability laws on the same physical rows. The exact row comparison from (982.11)–(982.12), before its final Cauchy–Schwarz step, gives
+
+$$
+A\le\sum_i\sqrt{\mathcal E_i b_i}\le\sqrt{\Delta D_T}.
+$$
+
+Since $6-\delta\le D_T\le6$, their squared Hellinger distance obeys
+
+$$
+\begin{aligned}
+\sum_i(\sqrt{P_i}-\sqrt{R_i})^2
+&=2\left(1-\sum_i\sqrt{P_iR_i}\right)\\
+&\le2\left(1-\frac{A}{\sqrt{\Delta D_T}}\right)
+\le2\left(1-\sqrt{1-\delta/6}\right)\le C_9\delta.
+\end{aligned}
+\tag{1124.16}
+$$
+
+Writing $\xi_i+\zeta_i=2\xi_i+(\zeta_i-\xi_i)$ and using $k_i\le2$, (1124.12) and (1124.15) give
+
+$$
+\sum_i f(z_i)R_i
+\le\frac{16\sum_i f(z_i)w_i+4\sum_i|\zeta_i-\xi_i|^2}{D_T}
+\le C_{10}\delta.
+$$
+
+The pointwise inequality $P_i\le2R_i+2(\sqrt{P_i}-\sqrt{R_i})^2$, together with $0\le f\le1$ and (1124.16), now yields $\sum_i f(z_i)\mathcal E_i/\Delta\le C_{11}\delta$. Grouping as in (1124.9) proves precisely (1124.5). The proof never identifies the source, dual and entropy-debit probability laws with each other.
+
+Finally, vectorize the same unit amplitudes $U,V$ into purifications of $\rho,Y$. Their real overlap is
+
+$$
+\operatorname{Re}\operatorname{Tr}U^\dagger V
+=1-\tfrac12\|V-U\|_2^2\ge1-C\delta.
+$$
+
+Root fidelity is at least the modulus of this overlap. Its multiplicativity and the pure-state trace-distance bound followed by partial trace give (1124.7). These are the same purifications used to control amplitude matching.
+
+For the scalar support extension, put $\sigma=\operatorname{Tr}_H Z$ and work on $H\otimes\operatorname{supp}\sigma$. Finite loss implies $\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$. Use exactly (980.18):
+
+$$
+\tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,
+\qquad
+Z_\varepsilon=(1-\varepsilon)Z+\varepsilon(Q\otimes\sigma),
+\qquad \rho_\varepsilon=p\otimes\tau_\varepsilon.
+$$
+
+These data are faithful in the required two factors, keep $p,Q$ fixed, and have $A_\varepsilon\to A$ and $\Delta_\varepsilon\to\Delta$ by the argument already proved after (980.18). Hence $\delta_\varepsilon\to\delta$ when $\Delta>0$. Choose the final $\delta_0$ strictly below the faithful threshold, so the approximants eventually satisfy that threshold even if $\delta=\delta_0$. Passing to the limit proves all three scalar estimates (1124.2). This step makes no assertion about convergence of a chosen singular spectral-debit resolution. $\square$
+
+**Corollary 1124.2 (Finite nonlinear deficit and optimal loss power).** There is an absolute $c>0$ such that throughout the entire product-source class (1124.1), including finite-loss supported singular states and zero loss,
+
+$$
+A^2\le\bigl[6-c\min\{\Delta,1\}\bigr]\Delta.
+\tag{1124.17}
+$$
+
+The first power of $\Delta$ inside the coefficient deficit is optimal: for every $0\le\alpha<1$, no positive universal constant can replace $c\min\{\Delta,1\}$ by $c_\alpha\min\{\Delta^\alpha,1\}$ at positive loss. Equivalently the quadratic small-loss order of $6\Delta-A^2$ cannot be replaced by any smaller power of $\Delta$ with a positive universal lower constant.
+
+*Proof.* If $0\le\delta\le\delta_0$, Theorem 1124.1 gives $\delta\ge\Delta/C\ge C^{-1}\min\{\Delta,1\}$. If $\delta>\delta_0$, then $\delta\ge\delta_0\min\{\Delta,1\}$. Choose $c\le\min\{C^{-1},\delta_0\}$. At $\Delta=0$, Theorem 980.1 gives $A=0$.
+
+For sharpness use the tuned $k=1$ family of Theorem 1118.1: $b=b_*=-61/144$, $J=z=\phi=\eta=0$, and the faithful reference parameter $\epsilon=t^8$. The true finite loss and unhalved squared error satisfy
+
+$$
+\Delta=\frac34t^2+o(t^2),\qquad
+6\Delta-A^2=\frac{1267}{576}t^4+o(t^4).
+\tag{1124.18}
+$$
+
+Here $p$ is pure, which is allowed. If a faithful source is desired with the same coefficient, replace the parameter $\eta=0$ in (1118.1) by any positive $\eta(t)\to0$. The uniform expansion in Theorem 1118.1 preserves (1124.18), and $p$ is then faithful for every $t>0$. Both $Z$ and $\tau$ remain faithful as well. Thus along actual finite faithful data
+
+$$
+\frac{\delta}{\Delta}
+=\frac{6\Delta-A^2}{\Delta^2}
+\longrightarrow\frac{1267}{324}>0.
+$$
+
+For $\alpha<1$ this implies $\delta/\Delta^\alpha\to0$, ruling out the proposed stronger power. $\square$
+
+**Corollary 1124.3 (Sharp environment mismatch near coefficient six).** In the finite product-source setting of Theorem 1124.1, let
+$$
+ \sigma=\operatorname{Tr}_H Z,\qquad
+ d_E=\|\sqrt\sigma-\sqrt\tau\|_2,
+ \qquad \delta=6-\frac{\|\rho-Y\|_1^2}{\Delta},\quad \Delta>0.
+$$
+Here $\|\cdot\|_2$ is the ordinary Hilbert–Schmidt norm, $\rho=p\otimes\tau$, $\operatorname{Tr}_E Z=Q>0$, and $Y$ is the entire ordinary Petz return. There are absolute constants $C>0$ and $\delta_*>0$, independent of dimension, ranks and spectral floors, such that
+$$
+ \frac{d_E}{\sqrt\Delta}\ge\frac1{\sqrt6}-C\sqrt\delta
+ \qquad(0\le\delta\le\delta_*).
+$$
+The assertion includes faithful data and all finite-loss supported singular $Z,\tau,p$. The coefficient $1/\sqrt6$ is optimal: the actual finite two-flag low-chart family of Proposition 1121.2 and Theorem 1122.1 has $\delta\to0$ and $d_E/\sqrt\Delta\to1/\sqrt6$. It can also be approached with faithful source states.
+
+*Proof.* First assume $Z,\tau>0$, allowing singular $p$. Use the physical columns $U,V$, the single Hermitian unitary trace sign $T$ of $Y-\rho$, and the exact row Grams $G_i$ from Theory XV (982.9)–(982.12), with its joint reference $B$ renamed $Z$. Write
+$$
+ h=\sqrt\Delta,\quad C=V-U=C_L+C_H,\quad W=U+V,
+ \quad z_i=\frac{\lambda_y}{\tau_lq_H},\quad
+ \xi_i=(TU)_i,\quad w_i=|\xi_i|^2,
+ \quad \boldsymbol c_i=((C_L)_i,(C_H)_i)^{\mathsf T}.
+$$
+The letter $C$ in $C_L+C_H$ denotes the amplitude difference; constants in estimates below are absolute. The quantitative estimates in the proof of Theorem 1124.1, obtained before imposing any environment-marginal equality, give
+$$
+ \gamma\le12\delta,\qquad e:=\sqrt{q_L/q_H}\le\gamma,\qquad
+ \sum_i d(z_i)w_i\le\delta/3,\qquad
+ \|TV-TU\|_2^2\le C\delta,\qquad
+ 6-\delta\le D_T\le6.
+$$
+Here $d$ is precisely the nonnegative tangent deficit (982.14), and $D_T$ is (982.12).
+
+We first quantify the physical amplitude conclusions (982.21)–(982.26). The energy vector $(G_i^{1/2}\boldsymbol c_i)_i$ has norm $h$, the dual vector $(G_i^{-1/2}\boldsymbol1(TW)_i)_i$ has norm $\sqrt{D_T}$, and their real scalar product is $\|Y-\rho\|_1$. Their normalized squared distance is consequently at most
+$$
+ 2\left[1-\sqrt{1-\delta/6}\right]\le C\delta.
+$$
+Since $G_i\succeq(1-\gamma)I$, this proves the quantitative form of (982.21):
+$$
+ \sum_i\left\|\frac{\boldsymbol c_i}{h}
+       -\frac{G_i^{-1}\boldsymbol1(TW)_i}{\sqrt{D_T}}\right\|^2
+ \le C\delta.
+$$
+Put $v_0=(1,1/2)^{\mathsf T}$. The local Gram estimate used in Theorem 1124.1 gives
+$$
+ \|G_i^{-1}\boldsymbol1-v_0\|
+ \le C(|z_i-1|+\gamma)\quad\text{on }[1/2,2].
+$$
+Indeed there $G_i$ differs by $O(\gamma)$ from
+$\operatorname{diag}(1,1+2I(z_i^{-1/2}))$, whose inverse applied to $\boldsymbol1$ is smooth in $z_i$ and equals $v_0$ at one. Globally $\|G_i^{-1}\boldsymbol1\|\le\sqrt2/(1-\gamma)$. The quadratic lower bound for $d(z)$ near one and its positive floor outside $[1/2,2]$, both from (982.14), therefore imply
+$$
+ \sum_i\|(G_i^{-1}\boldsymbol1-v_0)\xi_i\|^2\le C\delta.
+$$
+Combining these estimates with $TW=2TU+O_{\|\cdot\|_2}(\sqrt\delta)$ and $D_T=6+O(\delta)$ yields the quantitative form of (982.22):
+$$
+ \left\|\frac{C_L}{h}-\frac2{\sqrt6}TU\right\|_2
+ +\left\|\frac{C_H}{h}-\frac1{\sqrt6}TU\right\|_2
+ \le C\sqrt\delta.
+$$
+
+For localization, let $F$ have the columns
+$F_{\alpha,l}=\sqrt{p_\alpha}\psi_\alpha\otimes|l\rangle$.
+Equation (982.23) is the exact physical identity
+$$
+ \left(\frac{\sqrt Z\,TF}{\sqrt{q_H}}\right)_i
+   =\sqrt{z_i}\,\xi_i,\qquad FF^*=p\otimes I_E\preceq I.
+$$
+The scalar estimate $(\sqrt z-1)^2\le C d(z)$ holds for every $z>0$: near one use the strictly positive quadratic tangent deficit in (982.14), at zero use its positive floor, and at infinity use $d(z)/z\to1/9$. Thus the quantitative version of (982.24) is
+$$
+ \left\|\frac{\sqrt Z\,TF}{\sqrt{q_H}}-TU\right\|_2^2
+ =\sum_i(\sqrt{z_i}-1)^2w_i\le C\delta.
+$$
+The retained-marginal estimate (982.25) remains exact:
+$$
+ \left\|\Pi_L\frac{\sqrt Z\,TF}{\sqrt{q_H}}\right\|_2^2
+ \le\frac{\operatorname{Tr}(\Pi_L Z)}{q_H}=e^2.
+$$
+Consequently $\|\Pi_L TU\|_2\le C\sqrt\delta$. With the four physical block norms named as in (982.26)–(982.27), we obtain
+$$
+ \begin{gathered}
+ x_0=\|\Pi_L C_L\|_2,\quad y_0=\|\Pi_H C_L\|_2,\quad
+ z_0=\|\Pi_L C_H\|_2,\quad w_0=\|\Pi_H C_H\|_2,\\
+ x_0/h,\ z_0/h=O(\sqrt\delta),\qquad
+ y_0/h=2/\sqrt6+O(\sqrt\delta),\qquad
+ w_0/h=1/\sqrt6+O(\sqrt\delta).
+ \end{gathered}
+$$
+All these estimates use the actual source columns and the same $T$.
+
+We now apply the deterministic block estimate to the actual reference environment. Write
+$$
+ \sqrt Z=\begin{pmatrix}S&K\\K^*&L\end{pmatrix},\qquad k_0=\|K\|_2.
+$$
+The identity corresponding to (982.5) is
+$$
+ S^2+KK^*+K^*K+L^2=\sigma,
+$$
+with $\sigma=\operatorname{Tr}_H Z$. Set
+$E_\sigma=S-\sqrt{q_L}\sqrt\sigma$ and
+$F_\sigma=L-\sqrt{q_H}\sqrt\sigma$.
+The inverse Sylvester argument (982.5)–(982.7), applied with this $\sigma$, gives
+$$
+ \|F_\sigma\|_2\le(1+2e)\|E_\sigma\|_2+\sqrt2\,k_0.
+$$
+Define instead $E_\tau=S-\sqrt{q_L}\sqrt\tau$ and
+$F_\tau=L-\sqrt{q_H}\sqrt\tau$. Two triangle inequalities give
+$$
+ \|F_\tau\|_2\le(1+2e)\|E_\tau\|_2+\sqrt2\,k_0
+  +\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]d_E.
+$$
+This step uses no commutation of the environmental matrices and no spectral-floor bound.
+
+Put $a_p=\sqrt{\operatorname{Tr}(p\Pi_L)/q_L}$ and
+$b_p=\sqrt{\operatorname{Tr}(p\Pi_H)/q_H}$. The actual source-column identities (982.27) read here
+$$
+ x_0=a_p\|E_\tau\|_2,\qquad y_0=a_pk_0,\qquad
+ z_0=b_pk_0,\qquad w_0=b_p\|F_\tau\|_2.
+$$
+Multiplying the preceding block inequality by $a_pb_pk_0$, exactly as in (982.28), gives without any division by a possibly zero factor
+$$
+ y_0w_0\le(1+2e)x_0z_0+\sqrt2\,y_0z_0
+ +y_0b_p\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]d_E.
+$$
+For sufficiently small $\delta$, $y_0/h$ is bounded below by a positive absolute constant. Moreover
+$$
+ b_p\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]
+ =\sqrt{\operatorname{Tr}(p\Pi_H)}[1+(1+2e)e]
+ \le1+O(\delta).
+$$
+Divide by $y_0h$ and use the four block estimates. It follows that
+$$
+ \frac1{\sqrt6}-C\sqrt\delta
+ \le\frac{w_0}{h}-\sqrt2\frac{z_0}{h}
+       -(1+2e)\frac{x_0z_0}{y_0h}
+ \le[1+O(\delta)]\frac{d_E}{h}.
+$$
+After adjusting the absolute constant this is the asserted lower bound.
+
+For supported singular data, finite loss implies
+$\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$.
+Restrict the environment to $\operatorname{supp}\sigma$ and use exactly (980.18):
+$$
+ \tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,
+ \qquad
+ Z_\varepsilon=(1-\varepsilon)Z+\varepsilon(Q\otimes\sigma).
+$$
+These are faithful on the restricted spaces, their actual reference marginals remain $Q,\sigma$, and their genuine losses tend to $\Delta>0$ by the convexity and lower-semicontinuity argument following (980.18). Their ordinary returns and sources converge, so $\delta_\varepsilon\to\delta$ and
+$\|\sqrt\sigma-\sqrt{\tau_\varepsilon}\|_2\to d_E$.
+Prove the faithful estimate on a slightly larger deficit interval and choose $\delta_*$ inside it. Passing to the limit then proves the same bound at every stated singular instance, including the endpoint of the chosen interval.
+
+Finally take the actual low chart in (1122.1)–(1122.2):
+$$
+ k=h_1,\quad t=s,\quad
+ \psi=\frac{(h_1,1)^{\mathsf T}}{\sqrt{1+h_1^2}},\quad p=\psi\psi^*,
+ \quad r=\frac12+b_*(h_1)s,\quad v=r,\quad d=r+\frac{h_1s}{2},
+ \quad e=h_1^4s^8,
+$$
+where $h_1,s\downarrow0$ and
+$b_*(k)=-k(17k^2+44)/[72(1+k^2)]$.
+This $h_1$ is the chart population parameter, not $h=\sqrt\Delta$ above. At every sufficiently small positive stage the joint reference is faithful, its retained marginal is exactly $Q_e$, and $\tau=(r,1-r)$ is faithful. Also $e^2|\log e|=o(h_1^2)$, so the true finite-loss limits (1122.4) give
+$$
+ \frac{\Delta}{h_1^2s^2}\longrightarrow\frac32,
+ \qquad \frac{\|\rho-Y_e\|_1^2}{\Delta}\longrightarrow6.
+$$
+Use the actual reference flag masses, rather than the returned flag masses $q_j$ of (1122.7). From (1122.2), with $S_j=(1-s^2)\tau_j$ and $w_j=js\sqrt{1-d_j}$, they are
+$$
+ \sigma_j=\operatorname{Tr}Z_{e,j}
+ =\frac{d_j+e^2(S_j+w_j^2)}{1+e^2}.
+$$
+In fact $S_j+w_j^2=\tau_j+s^2(1-d_j-\tau_j)$, so
+$$
+ \sigma_j-\tau_j
+ =\frac{j h_1s/2+e^2s^2(1-d_j-\tau_j)}{1+e^2}
+ =j\frac{h_1s}{2}+o(h_1s).
+$$
+Since $r\to1/2$, the scalar square-root Taylor formula at the two actual source flag probabilities gives
+$$
+ \begin{aligned}
+ d_E^2
+ &=\sum_{j=\pm1}(\sqrt{\sigma_j}-\sqrt{\tau_j})^2\\
+ &=\frac{h_1^2s^2}{16}
+      \left(\frac1r+\frac1{1-r}\right)+o(h_1^2s^2)
+ =\frac14h_1^2s^2+o(h_1^2s^2).
+ \end{aligned}
+$$
+Thus $d_E^2/\Delta\to(1/4)/(3/2)=1/6$, proving the claimed sharp coefficient in the true finite family. If a faithful retained source is desired, at each finite stage replace $p$ by $(1-\eta)p+\eta I_H/2$. The true loss is affine in $p$, the return is linear in $p$, and the trace norm is continuous. Choose $\eta>0$ sufficiently small at that stage that the loss changes by $o(h_1^2s^2)$ and the residual norm by $o(h_1s)$. The environment marginals and $d_E$ are unchanged. This yields fully faithful sources with the same limits. $\square$
+
+### Attribution, scope and proof status for §1124
+
+The global six and its support extension are prior Theory XV Theorem 980.1; the source moment, exact Young defect, spectral gap and qualitative matching through physical localization are prior (982.14)–(982.26). Their use here stops before the paired-marginal obstruction. The tuned finite family and quartic coefficient are prior Theory XX Theorem 1118.1. The additional results are the uniform $O(\gamma)$ Gram perturbation, the resulting quantitative loss-relative rates, the transfer to the exact physical spectral-debit measure, and the finite nonlinear deficit with its sharp loss power. The debit notation (1124.4) is obtained directly from the cited finite positive remainder and row energies; it does not depend on an unpublished companion theorem.
+
+These claims are `repo-derived` ordinary mathematics. The supplied research proof `proof.txt` was implemented and audited by the calling Codex session, using the local Theory append-template skill for presentation and sequential direct checking of the cited source rows. There was no independent reviewing seat or external consultation. This append asserts no Lean/kernel verification, ingestion receipt or external literature-priority result. It concerns product sources with the actual retained marginal and arbitrary finite environment; nonproduct sources in the unrestricted $C(2)$ problem remain outside its conclusions. The exact spectral statements retain faithful $Z,\tau$, while (1124.2) and (1124.17) have the finite-loss support extension proved above.
+
+The research proof `proof.txt` has SHA-256 `fba23f22015de03aab8deaba0ae8b75d491e96fd1b4602ae6b5e2857074252ea`.
+
+The research proof `sharp-environment-mismatch.txt` has SHA-256 `a332f226d78e321a3f80ee926d24758c810972f409a13df72b7723192bb4469e`.
+
+## 追加锚（本行以下为增补区）
