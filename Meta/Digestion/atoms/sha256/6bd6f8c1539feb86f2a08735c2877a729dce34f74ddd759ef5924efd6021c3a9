@@ -1,0 +1,23 @@
+## 1108. Matched one-copy ordinary Petz risk with different collective risks and exponents
+
+Use natural logarithms, unhalved trace norms and equal priors. This append is audited against Theory source `7d5db07d93915abc55faa0bcd920ad5dcbac8893`. The physical carrier, rank-one collective risk formula and attaining effects are inherited from Theorems 1098.1–1098.2; the faithful exponent uses the quantum Chernoff theorem cited in §1098. Copies are iid within each fixed experiment.
+
+Keep the finite faithful reference and mean of (1098.15):
+
+$$
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix},\qquad m=3/5.
+$$
+
+Write $A_\delta=\operatorname{diag}(1-\delta,\delta)$, $V_z=\operatorname{diag}(1,z)$ and $K_z=B^{1/2}V_z^*Q^{-1/2}$. For six labelled phases with mean $m$, the actual partial-trace experiment is
+
+$$
+\rho_\delta=\bigoplus_{j=1}^6\frac16V_{z_j}A_\delta V_{z_j}^*,\qquad
+\sigma=\bigoplus_{j=1}^6\frac16V_{z_j}BV_{z_j}^*,\qquad
+Y_\delta=\bigoplus_{j=1}^6\frac16V_{z_j}T_{\delta,z_j}V_{z_j}^*,\quad
+T_{\delta,z}=K_zA_\delta K_z^*.
+\tag{1108.1}
+$$
+
+Here $Y_\delta$ is the ordinary Petz return of the retained source $A_\delta$ for the actual reference $\sigma$ and channel $\operatorname{Tr}_E$. No branch is normalized separately.
+

@@ -1,0 +1,157 @@
+**Theorem 1108.1 (One fixed pair at every finite copy number, and faithful finite-set continuation).** There are two assignments of phases to these same six flags, each of weight exactly $1/6$, such that at $\delta=0$ their optimal source-versus-own-return risks satisfy
+
+$$
+R_1=\widetilde R_1,\qquad
+R_N\ne\widetilde R_N\quad\text{for every integer }N\ge2,\qquad
+\xi\ne\widetilde\xi,\quad
+\xi=\lim_{N\to\infty}-N^{-1}\log R_N.
+\tag{1108.2}
+$$
+
+Both experiments have the same source $I_6/6\otimes A_0$, retained pair $A_0,Q$, strictly positive true entropy loss, original source/reference environmental marginals $I_6/6$, and full reference spectrum. The pair is chosen once, independently of $N$. No direction of the finite-$N$ inequalities is asserted.
+
+For any specified finite $\mathcal F\subset\{2,3,\ldots\}$, these assignments admit continuations to all sufficiently small $\delta>0$ for which (1108.1) is faithful, the one-copy risks remain exactly matched at their common rank-one value, every inequality with $N\in\mathcal F$ persists, and the exponents remain different. At each $\delta$ the retained pair, positive loss, original six weights and reference spectrum are still common to the two experiments. This faithful assertion is for each prescribed finite set, not simultaneously all $N$.
+
+*Proof.* At $\delta=0$, use the actual vector and affine data of (1098.17):
+
+$$
+\begin{gathered}
+w_z=\frac1{65\sqrt{205}}\begin{pmatrix}948-135\bar z\\395-183\bar z\end{pmatrix},\qquad
+a(x)=\|w_z\|^2=\frac{1106443-400530x}{866125},\quad x=\Re z,\\
+o(x)=|\langle0,w_z\rangle|^2=Ra(x)+b,\qquad
+R=\frac{108}{169},\quad b=\frac{209853}{866125},\quad q=R+b=\frac{763353}{866125},\\
+L=\frac{4177}{5125}<1<U=\frac{8917}{5125},\qquad
+x(a)=\frac{1106443-866125a}{400530}.
+\end{gathered}
+\tag{1108.3}
+$$
+
+Every triple $\mathbf a=(a_1,a_2,a_3)\in(L,U)^3$ of mean one gives six phases $z_{i,\pm}=x(a_i)\pm i\sqrt{1-x(a_i)^2}$, on separate labels of weight $1/6$. Their complex mean is exactly $m$. At these interior phases $0<o(a)<a$, since both components of $w_z$ have nonzero imaginary parts. Both original environmental marginals are $I_6/6$, and the reference spectrum is $\{(115\pm\sqrt{10309})/1380\}$, each eigenvalue repeated six times. The common loss is
+
+$$
+\Delta_\delta=D(A_\delta\Vert B)-D(A_\delta\Vert Q)
+=\operatorname{Tr}A_\delta(\log Q-\log B).
+\tag{1108.4}
+$$
+
+It is independent of the assignment. At zero it is strictly positive by the positive resolvent integral (1098.18), and hence it remains positive for small $\delta$. The common value may change with $\delta$; equality between the two experiments is exact at each $\delta$.
+
+Put
+
+$$
+g(a)=\sqrt{(1+a)^2-4(Ra+b)},\quad
+f_s(a)=(Ra+b)a^{-s},\quad
+M_s(\mathbf a)=\frac13\sum_{i=1}^3f_s(a_i),\quad
+C(\mathbf a)=\min_{0\le s\le1}M_s(\mathbf a).
+$$
+
+Theorem 1098.2 gives $R_1=1/2-\sum_i g(a_i)/12$ and $\xi=-\log C$. These are the whole physical experiments with their actual branch traces.
+
+First consider $\mathbf a^\epsilon=(1-\epsilon,1,1+\epsilon)$. Uniformly in $s\in[0,1]$, Taylor expansion gives
+
+$$
+M_s(\mathbf a^\epsilon)=q+\frac{\epsilon^2}{3}f_s''(1)+O(\epsilon^4),\qquad
+f_s''(1)=s\{qs-(R-b)\}.
+$$
+
+The unique minimizer of the last quadratic is $s_0=(R-b)/(2q)=38183/169634\in(0,1)$. Uniform convergence of $3(M_s-q)/\epsilon^2$ to this quadratic implies that all minimizing powers tend to $s_0$. For $\epsilon>0$,
+
+$$
+\partial_s^2M_s=\frac13\sum_i o(a_i)a_i^{-s}(\log a_i)^2>0.
+$$
+
+Consequently, for all sufficiently small positive $\epsilon$, the minimizer $s_\epsilon$ is unique and interior. The analytic implicit function theorem makes the minimizing power and $C$ real analytic near $\mathbf a^\epsilon$, with $\partial_{a_i}C=f_{s_\epsilon}'(a_i)/3$ there.
+
+For smooth $h,k$, subtracting the central column in the following determinant gives the central-difference identity
+
+$$
+\lim_{\epsilon\downarrow0}\epsilon^{-3}
+\det\begin{pmatrix}
+1&1&1\\
+h(1-\epsilon)&h(1)&h(1+\epsilon)\\
+k(1-\epsilon)&k(1)&k(1+\epsilon)
+\end{pmatrix}
+=h'(1)k''(1)-h''(1)k'(1).
+\tag{1108.5}
+$$
+
+The same limit holds for smoothly varying families with uniformly bounded Taylor remainders and convergent derivatives. Apply it to $h=g'$ and $k=f_{s_\epsilon}'$. Exact differentiation gives
+
+$$
+\begin{gathered}
+g''(1)g(1)^3=4\{R(1-R)-b\}=-\frac{6806628}{146375125},\qquad
+\frac{g'''(1)}{g''(1)}=-\frac{937875}{205544},\\
+f_{s_0}''(1)=-\frac{13121473401}{293848496500},\qquad
+\frac{f_{s_0}'''(1)}{f_{s_0}''(1)}=\frac{1756261467}{6477135022}.
+\end{gathered}
+\tag{1108.6}
+$$
+
+Thus the limiting determinant is $g''(1)f_{s_0}''(1)\{f_{s_0}'''(1)/f_{s_0}''(1)-g'''(1)/g''(1)\}\ne0$. Uniformity follows from analyticity of $f_s(a)$ on a compact neighborhood with $a>0$; it does not require differentiating $s_\epsilon$ at zero.
+
+To obtain all finite copy numbers for the same pair, define
+
+$$
+G_N(a_1,\ldots,a_N)=\sqrt{\left(1+\prod_j a_j\right)^2-4\prod_j(Ra_j+b)},\qquad
+J_N(\mathbf a)=3^{-N}\sum_{i_1,\ldots,i_N=1}^3G_N(a_{i_1},\ldots,a_{i_N}).
+$$
+
+By (1098.4), $R_N=1/2-J_N/4$ on the mean-one plane. Choose a fixed interval $I$ around one contained in $(L,U)$. For every finite $N$, $G_N$ is real analytic on $I^N$: with $t=\prod a_j$ and $j=\prod o(a_j)$, one has $0<j<t$ and radicand $(1-t)^2+4(t-j)>0$. Hence every $J_N$ is analytic on the same triple domain $I^3$.
+
+At $\mathbf a^\epsilon$, symmetry gives
+
+$$
+\partial_{a_i}J_N=\frac N3 U_{N,\epsilon}(a_i),\qquad
+U_{N,\epsilon}(a)=\mathbb E\,\partial_1G_N(a,A_2,\ldots,A_N),
+$$
+
+where the other $A_j$ are independent uniform choices from $\mathbf a^\epsilon$. As $\epsilon\to0$, the derivatives in $a$ converge locally to those of $H_N'(a)$, where
+
+$$
+c=q^{N-1},\qquad H_N(a)=G_N(a,1,\ldots,1)=\sqrt{(1+a)^2-4c(Ra+b)}.
+$$
+
+For $N\ge2$, exact algebra gives
+
+$$
+\begin{aligned}
+H_N''(1)H_N(1)^3&=4c(R-b-cR^2)>0,&
+R-b-qR^2&=\frac{36446103}{989495845}>0,\\
+\frac{H_N'''(1)}{H_N''(1)}&=-\frac{3(1-cR)}{2(1-cq)},&
+(1-cR)(1-q)-(1-R)(1-cq)&=-b(1-c)\ne0.
+\end{aligned}
+\tag{1108.7}
+$$
+
+The positivity uses $0<c\le q<1$. Thus (1108.5), now with $k=U_{N,\epsilon}$, has nonzero limit $g''(1)H_N''(1)\{H_N'''(1)/H_N''(1)-g'''(1)/g''(1)\}$. For each fixed $N$, the corresponding determinant is analytic in $\epsilon$ on one common small interval and is not identically zero, so its zeros there are discrete and countable. Choose one $\epsilon$ outside the countable union of these zero sets for all $N\ge2$, also small enough that the Chernoff determinant is nonzero. No estimate uniform in $N$ is needed.
+
+Let $\mu=\sum a_i/3$ and $G=\sum g(a_i)/3$. The analytic map $(\mu,G,C)$ has invertible derivative at this selected triple. Its local inverse gives a connected analytic curve $\gamma(t)$ with $\mu=1$, $G=G(\mathbf a^\epsilon)$ and $C=C(\mathbf a^\epsilon)+t$. Every $J_N\circ\gamma$ has nonzero derivative at zero by its determinant, so the zeros of $J_N(\gamma(t))-J_N(\gamma(0))$ form a discrete countable set. Choose a single sufficiently small nonzero $t$ outside their countable union. The two triples $\gamma(0),\gamma(t)$ prove (1108.2). The attaining tests are exactly §1098.2's original-flag readout followed by each block's positive spectral projection, with rotations restored. A strict risk difference also excludes mutual exact CPTP simulation of the two binary experiments, since tensorized simulations would preserve their optimal risks.
+
+For faithful continuation, retain $a$ only as the phase coordinate in (1108.3); the actual branch traces are now $\operatorname{Tr}T_{\delta,z}$, not $a$. At either selected triple,
+
+$$
+\det(A_0-T_{0,z})=-(a-o)<0.
+$$
+
+This sign persists locally. Therefore $\|A_\delta-T_{\delta,z}\|_1=\sqrt{[\operatorname{Tr}(A_\delta-T_{\delta,z})]^2-4\det(A_\delta-T_{\delta,z})}$ is analytic there, including at zero. Define its original six-flag average as $G_\delta(\mathbf a)$; conjugate branches have equal norms and $G_0=G$. The gradients of $\mu,G$ are independent at both selected triples, shrinking the curve neighborhood if necessary. The implicit function theorem adjusts each triple with $\delta$ so that $\mu=1$ and $G_\delta=G(\mathbf a^\epsilon)$ exactly. All phases remain interior, and every original weight remains $1/6$. The matrices $K_z$ are invertible, so both sources and returns are faithful for $0<\delta<1$.
+
+It remains to justify continuity of the minimized Chernoff value despite the endpoint support change. The physical objective is
+
+$$
+C_\delta(s)=\frac16\sum_j\operatorname{Tr}(A_\delta^sT_{\delta,z_j(\delta)}^{1-s}),\qquad 0\le s\le1.
+$$
+
+Use $X^0=\mathbf1_{\operatorname{supp}X}$. Its endpoints are one for $\delta>0$, whereas the rank-one endpoints are supported overlaps. In each nonnegative double spectral expansion retain the term
+
+$$
+(1-\delta)^s\lambda_{\delta,j}^{1-s}\langle0,\Pi_{\delta,j}0\rangle,
+$$
+
+where $\lambda_{\delta,j}$ and $\Pi_{\delta,j}$ are the top return eigenvalue and projection. They converge to $a_j>0$ and $|w_{z_j}\rangle\langle w_{z_j}|/a_j$. This retained term converges uniformly for $s\in[0,1]$ to $o_j a_j^{-s}$, giving $\liminf\min_s C_\delta(s)\ge C(\mathbf a)$. Evaluation at the fixed, strictly interior rank-one minimizing power gives the reverse upper limit by continuity of positive fractional matrix powers. Thus the minima converge for both experiments, and their strict exponent gap persists. The quantum Chernoff theorem identifies these with the optimum over all collective effects. Ordinary tensor trace-norm continuity preserves any prescribed finite collection of strict risk inequalities. Equation (1108.4) supplies the exact common positive loss throughout. This proves the faithful assertion. $\square$
+
+**Attribution, overlap and replay.** The supplied `complex-phase-mps-20261210/petz-matched-helstrom/proof.txt`, dated 10 December 2026, is the source of the matched-risk determinant construction, analytic countable avoidance and faithful finite-set continuation. This append independently audits those arguments. The physical affine carrier and exact finite-reference coefficients retain attribution to §1098.1 and §1098.5; the full collective risk, elementary rank-one exponent and attaining effects to §1098.2; the faithful Chernoff input and endpoint method to §1098.6 and its cited literature.
+
+Section 1099 gives exact-loss critical limits and a three-common-flag fair/antipodal realization; its finite witness has a strict one-copy gap by strict curvature and does not impose the present matching. [Yang, Corollary 10.4](YANG_FIXED_CHANNEL_SPLIT_ISING.md#10-exact-collective-decisions-on-the-joint-and-retained-algebras) already proves equal one-copy risk and a directed strict gap at every larger copy number for resolved/merged reference-strength experiments. Likewise [Wu continuation III, Propositions 99.1–99.2](ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#99-operational-statistics-of-the-same-faithful-curved-endpoint-pair) already supplies one-copy equality, a two-copy gap and a strict exponent gap for spectator-resolved source hypotheses. Neither compares these six-flag source-versus-own-ordinary-Petz-return experiments at the same true loss, original marginals and full reference spectrum. Section 1105 gives the one-copy risk interval, not this simultaneous collective separation. No exact overlap with the present combined assertion was identified in the pinned Theory corpus; no general novelty claim for matched-one-copy testing is made.
+
+The local command `python3 -B replay.py` records exact rational and symbolic checks in `replay-output.txt`: the physical matrix/vector data, affine phase inversion, minimizing quadratic, determinant coefficient and the parameterized identities (1108.7). These are algebra checks; the analytic minimization, both countable choices and the faithful quantifiers rest on the proof above. Any optional finite numerical illustration is explicitly separate from those quantifiers. This is an ordinary mathematical append; no build, Lean validation, ingestion or publication is claimed.
+
