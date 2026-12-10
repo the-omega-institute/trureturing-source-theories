@@ -1,0 +1,117 @@
+### 1139.1. Exact physical gap, scaling and positive base
+
+First use real retained gauge and normalize $x+y=1$. Put
+$$
+\begin{gathered}
+ \alpha=(1+r)/2,\quad\beta=(1-r)/2,\quad
+ \Lambda=\log(\alpha/\beta),\quad m=r/\Lambda,\\
+ u=\cos^2(\omega/2),\quad v=1-u,\quad
+ \theta=\sqrt{uv},\quad a=\alpha u+\beta v,\quad
+ b_+=4(\alpha-m)/\Lambda,\quad b_-=4(m-\beta)/\Lambda,\\
+ \delta=2\beta rv/a,\qquad
+ \mathcal A_p=4pEp/a+b_+P_++b_-P_-+\delta I,
+ \quad E=|0\rangle\langle0|,\quad
+ \operatorname{Tr}\mathcal A_p=4(\alpha+m).
+\end{gathered}
+\tag{1139.4}
+$$
+Here $P_\pm$ are the spectral projections of $p$. For
+$m(s,t)=\int_0^1s^q t^{1-q}\,dq$, define
+$$
+\begin{gathered}
+ h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+ n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+ f_+=(\alpha\sqrt x+\beta\sqrt y)/(\sqrt x+\sqrt y),\quad
+ f_-=(\beta\sqrt x+\alpha\sqrt y)/(\sqrt x+\sqrt y),\\
+ F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\quad
+ G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T,\\
+ R=(a\alpha,\theta(f_+-n_+),\theta(f_--n_-),a\beta)^T,
+ \qquad d=a^2+\gamma uv,\\
+ S=\begin{pmatrix}\alpha\beta&0&0&-\alpha\beta\\
+ 0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta\end{pmatrix}.
+\end{gathered}
+$$
+Joint concavity and homogeneity of the logarithmic mean give
+$0\le\gamma\le1$, and hence $d\ge a^2>0$. With
+$B=\operatorname{diag}(b_+,xb_++yb_-,xb_-+yb_+,b_-)$, the matrix is
+exactly the original gap
+$$
+ \mathcal M=B+\delta I+\frac4a(xFF^T+yGG^T)
+                  -4h(S+RR^T/d).
+ \tag{1139.5}
+$$
+The coordinates are $(Z_{++},Z_{+-},Z_{-+},Z_{--})$, all complex and
+independent. No Hermitian-test restriction, deleted cross coordinate,
+or source relaxation has been made.
+
+For clarity, the underlying pair dual has the original retained trace
+constraint $\operatorname{Tr}X=0$, with arbitrary complex $X$ and
+independent complex $s_0,w,w'$. In the original retained basis, if $c=p_{01}$ and
+$\mathcal B_{xy}(X)=\sum_{i,l}P_iXP_l/m(p_ix,p_ly)$, its cost is
+$$
+ L_{xy}=\operatorname{Tr}X^*\mathcal B_{xy}(X)
+ -2\operatorname{Re}(\overline{X_{00}}s_0)/h
+ +a|s_0|^2/h+a|w|^2/x+a|w'|^2/y.
+$$
+Its residual is
+$$
+ X-\begin{pmatrix}
+ as_0&c\dfrac{\sqrt y}{\sqrt x+\sqrt y}s_0+a\sqrt{x/y}\,w'\\
+ c\dfrac{\sqrt x}{\sqrt x+\sqrt y}s_0+a\sqrt{y/x}\,w&
+ c(\sqrt{y/x}\,w+\sqrt{x/y}\,w')
+ \end{pmatrix}.
+$$
+The squared dual uses pairing $2\operatorname{Re}\operatorname{Tr}Z^*$
+against this residual, divided by $L_{xy}$. Completing these independent
+squares gives (1139.5), as in (1132.2)–(1132.6).
+
+We give the positive-base argument explicitly, so that a determinant
+certificate has its necessary inertia justification. The two cross
+diagonals of $B-4hS$ are strictly positive when $x\ne y$. Indeed,
+$$
+ b_+=4\int_0^1t\alpha^t\beta^{1-t}\,dt,\qquad
+ b_-=4\int_0^1(1-t)\alpha^t\beta^{1-t}\,dt,
+$$
+and strict weighted arithmetic–geometric mean gives
+$$
+ xb_++yb_->4m(\alpha x,\beta y)=4hn_+,
+ \qquad xb_-+yb_+>4m(\beta x,\alpha y)=4hn_-.
+$$
+For the outside coordinates use $h\le1/2$, so their block is bounded
+below by
+$$
+ D_0=\operatorname{diag}(b_+,b_-)
+       -2\alpha\beta\begin{pmatrix}1&-1\\-1&1\end{pmatrix}>0.
+ \tag{1139.6}
+$$
+Here is a proof of the last strict inequality at every $0<r<1$.
+Set $g=1-2m$ and $G_0=1-\sqrt{1-r^2}$. The integral formula implies
+$\sqrt{\alpha\beta}\le m\le1/2$, so $0\le g\le G_0<r^2$.
+Also $b_\pm=(1-g)(r\pm g)/r>0$ and
+$$
+ \det D_0=(1-g)f(g),\qquad
+ f(g)=r^2-g-g^2(1-g)/r^2.
+$$
+On $[0,G_0]$, $f'(g)=-1+(3g^2-2g)/r^2<0$, because
+$3g^2-2g\le g<r^2$. Using $r^2=G_0(2-G_0)$ gives
+$f(G_0)=G_0(1-G_0)^2/(2-G_0)>0$. Thus $\det D_0>0$.
+Conjugating its rank-one subtraction by the inverse square root of
+$\operatorname{diag}(b_+,b_-)$ leaves $I-tt^T$, whose only nonunit eigenvalue is positive by this
+determinant calculation. This proves (1139.6).
+
+Consequently $B+\delta I-4hS>0$ at all orientations whenever
+$x\ne y$, including $u=0,1$. Put
+$$
+ T=a(B+\delta I-4hS),\qquad C=T+4xFF^T+4yGG^T>0.
+$$
+Then
+$$
+ a\mathcal M=C-\frac{4ah}{d}RR^T.
+ \tag{1139.7}
+$$
+Congruence by $C^{-1/2}$ gives an identity matrix minus one positive
+rank-one form. It has three eigenvalues equal to one, and the sign
+of its fourth eigenvalue is the sign of its determinant. Thus
+$\det(a\mathcal M)>0$ is sufficient for $\mathcal M>0$ here.
+We do not use determinant positivity as a general matrix criterion.
+

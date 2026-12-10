@@ -1,0 +1,62 @@
+### 1139.3. Full physical assembly and the original marginals
+
+The balanced scalar budget is already Theorem 1132.1. For one full
+Hermitian contraction $T$, not independently chosen block tests,
+Proposition 1128.2 gives
+$$
+ Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+               +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk}),\qquad
+ \bar T=\sum_j\tau_jT_{jj}.
+$$
+When every pair is covered, the scalar and pair budgets imply
+$$
+ Q_{p,\tau}(T)\le\operatorname{Tr}(\mathcal A_p\otimes\tau)T^2
+ \le\operatorname{Tr}\mathcal A_p=K(r).
+$$
+Only the nonnegative centering term has been dropped. The trace-zero
+source constraint and the independent complex $w,w'$ remain those of
+the original pair dual. The reduced assembly has both partial traces
+of $H$ zero and weighted scalar mean zero. Undo the gauge
+$(H,S,D,W)\mapsto(H-p\otimes D,S-D,0,W)$ to recover general
+$H=H^*$ with $\operatorname{Tr}_EH=0$ and $\operatorname{Tr}_BH=D$,
+Hermitian traceless $S,D$, and arbitrary complex traceless $W$.
+Here $L_{\rm phys},M_{\rm phys}$ mean exactly (1128.3), equivalently
+(1132.21); the gauge preserves both. Trace duality proves (1139.3).
+
+For explicit physical hypotheses, the finite paths are precisely
+$$
+\begin{gathered}
+ C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2),\qquad
+ \rho_{\epsilon,t}=p\otimes\tau+t(H+p\otimes C_\epsilon),\\
+ \sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2(\tau+tS)&\epsilon tW^*\\
+                 \epsilon tW&\tau+tD\end{pmatrix},\qquad
+ Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\end{gathered}
+$$
+They are faithful densities for a sufficiently small fixed interval
+of $t$, uniformly in $\epsilon>0$, as in Theorem 1128.1. Their exact
+original marginal identities are
+$$
+ \operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+ \operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho_{\epsilon,t}
+ =\operatorname{Tr}_B\sigma_{\epsilon,t}=\tau+t(D+C_\epsilon).
+$$
+The environmental identity includes off-diagonal entries. No marginal
+condition is imposed on the Petz return. For the actual ordinary return
+$$
+ Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+ \Delta=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon),
+$$
+Theorem 1128.1 gives, along $\epsilon=t^4$,
+$\Delta=t^2L_{\rm phys}+o(t^2)$ and
+$\rho-Y=tM_{\rm phys}+o(t)$. If $L_{\rm phys}>0$, the limiting actual
+ratio $\|\rho-Y\|_1^2/\Delta$ is bounded by $K(r)$. If
+$L_{\rm phys}=0$, the inherited exact characterization is
+$H=p\otimes D$, $S=D$, $W=0$: these are product paths with zero loss
+and residual. The result is a fixed-instance boundary Hessian bound,
+not a nonlinear universal bound or a solution of the full Petz problem.
+
