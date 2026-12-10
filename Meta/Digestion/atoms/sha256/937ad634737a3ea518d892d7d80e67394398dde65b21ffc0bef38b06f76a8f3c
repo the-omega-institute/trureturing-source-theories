@@ -1,0 +1,123 @@
+**Theorem 93.1 (Relative local oscillation, variance and testing).** Let $R=\bigotimes_{i=1}^m\rho_i$ be a faithful state on arbitrary finite-dimensional factors, and let $S>0$, not necessarily normalized. Suppose that, for each $i$, some $S_{-i}>0$ and $L_i\ge0$ satisfy
+
+$$
+e^{-L_i}(\rho_i\otimes S_{-i})\le S\le e^{L_i}(\rho_i\otimes S_{-i}).
+\tag{93.1}
+$$
+
+No consistency among the $S_{-i}$ is required. Set
+
+$$
+\begin{gathered}
+X=\log R-\log S,\qquad D=\operatorname{Tr}RX,\\
+V=\operatorname{Tr}R(X-DI)^2,\qquad v=\sum_iL_i^2,\\
+D_H^\varepsilon(R\Vert S)=-\log\min_{\substack{0\le T\le I\\\operatorname{Tr}RT\ge1-\varepsilon}}\operatorname{Tr}ST,\\
+c_\varepsilon=\sqrt{(1+\varepsilon)/2}-\sqrt\varepsilon,
+\qquad C_\varepsilon=-2\log c_\varepsilon,\qquad 0<\varepsilon<1.
+\end{gathered}
+$$
+
+Then
+
+$$
+\begin{gathered}
+V\le v,\\
+D-\sqrt{v/\varepsilon}
+\le D_H^\varepsilon(R\Vert S)
+\le D+\sqrt{2v/(1-\varepsilon)}+C_\varepsilon.
+\end{gathered}
+\tag{93.2}
+$$
+
+Both testing inequalities also hold with $v$ replaced by the actual $V$. The coefficient $1$ in the variance bound is optimal as a universal constant.
+
+In particular, (93.1) holds for
+
+$$
+S=\sum_{j=1}^Jw_jS_j,\qquad S_j=\bigotimes_i\tau_{ji},\qquad
+e^{-L_i}\rho_i\le\tau_{ji}\le e^{L_i}\rho_i,
+\tag{93.3}
+$$
+
+where the $\tau_{ji}$ are states, $w_j>0$ and $\sum_jw_j=1$: take $S_{-i}=\sum_jw_j\bigotimes_{k\ne i}\tau_{jk}$ with the **same weights**. For the simultaneous exponent
+
+$$
+H^\varepsilon=-\log\min_{\substack{0\le T\le I\\\operatorname{Tr}RT\ge1-\varepsilon}}
+\max_j\operatorname{Tr}S_jT,\qquad w_{\min}=\min_jw_j,
+$$
+
+one has the exact comparisons
+
+$$
+\begin{aligned}
+D_H^\varepsilon(R\Vert S)-\log(1/w_{\min})
+&\le H^\varepsilon\le D_H^\varepsilon(R\Vert S),\\
+D-\sqrt{v/\varepsilon}-\log(1/w_{\min})
+&\le H^\varepsilon\le D+\sqrt{2v/(1-\varepsilon)}+C_\varepsilon.
+\end{aligned}
+\tag{93.4}
+$$
+
+The binary constants are independent of dimension and $J$; the simultaneous bound retains the displayed weight cost. These are finite bounds, without a claimed Gaussian second-order coefficient.
+
+*Proof.* On the full complex operator space use $\langle A,B\rangle_R=\operatorname{Tr}RA^*B$. With the identity reinserted at site $i$, define
+
+$$
+E_iA=I_i\otimes\operatorname{Tr}_i[(\rho_i\otimes I)A]
+=I_i\otimes\operatorname{Tr}_i[(\sqrt{\rho_i}\otimes I)A(\sqrt{\rho_i}\otimes I)].
+\tag{93.5}
+$$
+
+Locally, $a\mapsto\operatorname{Tr}(\rho_i a)I_i$ is the complex orthogonal projection onto $\mathbb CI_i$. Factorization of the inner product proves that the $E_i$ are commuting orthogonal projections, preserve adjoints, and satisfy $\prod_iE_iA=(\operatorname{Tr}RA)I$. Their orthogonal subset projections
+$P_U=\prod_{i\in U}(I-E_i)\prod_{i\notin U}E_i$ give
+
+$$
+\|A-(\operatorname{Tr}RA)I\|_R^2
+=\sum_{U\ne\varnothing}\|P_UA\|_R^2
+\le\sum_{U\ne\varnothing}|U|\|P_UA\|_R^2
+=\sum_i\|A-E_iA\|_R^2.
+\tag{93.6}
+$$
+
+This is the credited product Efron–Stein argument; it needs neither a tracial state nor a restriction to real operators.
+
+Write $R_{-i}=\bigotimes_{k\ne i}\rho_k$. Log monotonicity in (93.1), and the tensor-sum identity for the logarithm of a tensor product, imply
+
+$$
+Y_i=I_i\otimes(\log R_{-i}-\log S_{-i})\in\operatorname{ran}E_i,
+\qquad \|X-Y_i\|_\infty\le L_i.
+\tag{93.7}
+$$
+
+Indeed $X-Y_i=\log(\rho_i\otimes S_{-i})-\log S$ lies between $\pm L_iI$. No commutation with $S$ is assumed. Best approximation by $E_i$ gives $\|X-E_iX\|_R^2\le\|X-Y_i\|_R^2\le L_i^2$, proving the variance claim. Sharpness follows already for $m=1$: $\rho=\operatorname{diag}(q,1-q)$, $\tau=\operatorname{diag}(1-q,q)$, $q=e^L/(1+e^L)$, have $V/L^2=\operatorname{sech}^2(L/2)\to1$ as $L\downarrow0$.
+
+For completeness, the finite spectral tests work for an arbitrary positive pair. Choose eigenpairs $(r_a,|a\rangle)$ of $R$ and $(s_b,|b\rangle)$ of $S$, and let
+
+$$
+p(a,b)=r_a|\langle b|a\rangle|^2,\qquad Z(a,b)=\log r_a-\log s_b.
+$$
+
+Expansion and cyclicity, using $[R,\log R]=0$, give $\mathbb EZ=D$ and $\operatorname{Var}Z=V$. This identifies only two moments, not the law of a spectral measurement of $X$.
+
+For a real threshold $t$, Li's projection $T_t$ onto $\operatorname{span}\{Q_a|a\rangle\}_a$, where $Q_a=\mathbf1\{S\le r_ae^{-t}\}$, satisfies
+
+$$
+\operatorname{Tr}ST_t\le e^{-t},\qquad
+\operatorname{Tr}R(I-T_t)\le\Pr\{Z<t\}.
+\tag{93.8}
+$$
+
+To see the dimension-free cost, order the $r_a$ increasingly. The ranges of $Q_a$ are nested, so Gram–Schmidt adds at most one unit vector in $\operatorname{ran}Q_a$ at step $a$, of $S$-expectation at most $r_ae^{-t}$. Summing uses $\sum_ar_a=1$. The span contains each $Q_a|a\rangle$, which gives the rejection bound by squared distances.
+
+Conversely, for every effect $T$, with $\alpha=\operatorname{Tr}R(I-T)$ and $\beta=\operatorname{Tr}ST$,
+
+$$
+\sqrt{\Pr\{Z\le t\}}\le\sqrt\alpha+e^{t/2}\sqrt\beta.
+\tag{93.9}
+$$
+
+Split $\langle b|a\rangle$ into its $I-T$ and $T$ parts on $\{r_a\le e^ts_b\}$. Their weighted squared norms are at most $\operatorname{Tr}R(I-T)^2\le\alpha$ and $e^t\operatorname{Tr}ST^2\le e^t\beta$; the triangle inequality proves (93.9). Neither test requires a product comparator.
+
+For $V>0$, Chebyshev in (93.8) at $t=D-\sqrt{V/\varepsilon}$ proves the lower bound. At $t=D+\sqrt{2V/(1-\varepsilon)}$, Chebyshev gives $\Pr\{Z\le t\}\ge(1+\varepsilon)/2$, so (93.9) gives $\beta\ge e^{-t}c_\varepsilon^2$ for every feasible effect. If $V=0$, take $t=D$ in both arguments. The optimum is attained and positive since the feasible set is compact and $S\ge aR$ for some $a>0$. Finally, for each effect,
+$\sum_jw_j\operatorname{Tr}S_jT\le\max_j\operatorname{Tr}S_jT\le w_{\min}^{-1}\sum_jw_j\operatorname{Tr}S_jT$; minimizing on the common feasible set proves (93.4). $\square$
+

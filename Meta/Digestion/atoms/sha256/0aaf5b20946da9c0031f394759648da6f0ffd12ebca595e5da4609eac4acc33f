@@ -1,0 +1,41 @@
+### 93.3. Exact entropy comparisons and the remaining coefficient
+
+Two elementary consequences retain the direction and weight cost of the inherited mean comparison. First, at **fixed** $h$, $\Omega_{n+k}(h)\le2\Omega_n(h)\otimes\Omega_k(h)$, so
+
+$$
+\begin{gathered}
+D_{n+k}(h)\ge D_n(h)+D_k(h)-\log2,\\
+d_\infty(h):=\lim_{n\to\infty}D_n(h)/n
+=\sup_{k\ge1}\frac{D_k(h)-\log2}{k}\in[0,I],\\
+m=qk+r,\quad 0\le r<k:
+\qquad mI-D_m(h)\le q\bigl(kI-D_k(h)+\log2\bigr)+rI.
+\end{gathered}
+\tag{93.15}
+$$
+
+Here $D_n\ge0$ and log concavity gives $D_n\le nI$; Fekete applies to $D_n-\log2$. No exchange of this fixed-$h$ limit with $h=h_m$ is implied.
+
+Second, let $G_\lambda(h)=\tau_1(h)\#_\lambda\tau_2(h)$, $d_\lambda(h)=D(\rho\Vert G_\lambda(h))$, and
+$b(\lambda)=(1-\lambda)\log(2(1-\lambda))+\lambda\log(2\lambda)$, with $0\log0=0$. Tensor multiplicativity and weighted operator AM–GM give
+
+$$
+\Omega_m(h)\ge e^{-b(\lambda)}G_\lambda(h)^{\otimes m},\qquad
+D_m(h)\le m d_\lambda(h)+b(\lambda),\qquad 0\le\lambda\le1.
+\tag{93.16}
+$$
+
+Indeed apply AM–GM to $\tau_1^{\otimes m}/(2(1-\lambda))$ and $\tau_2^{\otimes m}/(2\lambda)$, then use log monotonicity; endpoints follow by continuity. For unequal weights the correction is $D((1-\lambda,\lambda)\Vert(w_1,w_2))$. At $\lambda=1/2$ it vanishes and $D_m\le m(I-J(h))$ exactly. These are applications of the comparison-operator machinery credited in §91 to [Mosonyi–Szilágyi–Weiner, §IV.A](https://arxiv.org/html/2011.04645v2#S4.SS1) and [Frenkel–Mosonyi–Vrana–Weiner, Theorems V.1–V.2](https://arxiv.org/html/2503.13379v5#S5), not new general mean inequalities.
+
+The faithful exact roots and angle-reversal symmetry give, uniformly for $\lambda\in[0,1]$,
+$I-d_\lambda(h)=C(\lambda)h^2+O(h^4)$. Thus $C_{\rm PM}=\max_\lambda C(\lambda)$ exists, with $C(1/2)=\kappa>0$ from §91. Equations (93.13) and (93.16), together with the occupation-PVM upper bound on loss in Proposition 91.4, imply
+
+$$
+0<C_{\rm PM}\le\liminf_m\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}
+\le\limsup_m\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}<\infty.
+\tag{93.17}
+$$
+
+The same bounds hold for the normalized loss of $D_m(h_m)$ and of each $\widehat D_{k,m}$. Equality with $C_{\rm PM}$, convergence of the loss, and a strict gap above $C_{\rm PM}$ remain unproved. The mean converse bounds the exponent above and therefore the loss **below**; a strict gap would require a larger loss, not a smaller one.
+
+The supplied 10 December 2026 `mixture-variance-proof.txt` is the derivation for this application. Its bounded source comparison already identifies the exact Efron–Stein and Li antecedents; no new literature search or worldwide novelty claim is made here. Its saved independent replay reports checks of complex GNS projections, local logarithms, spectral-pair moments and tests, whole-power mixtures and exact four-sector roots. Those finite numerical checks are supplementary: the proofs above establish the finite theorem and triangular cut transfer, while the physical realization and uniform cut estimates retain the verified provenance of §91. No new replay run, Lean formalization or formal acceptance is claimed by this append.
+

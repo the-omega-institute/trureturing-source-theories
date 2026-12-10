@@ -1,0 +1,6 @@
+## 93. Whole-power mixtures: relative local oscillation and finite testing
+
+For the exactly calibrated two-coherent family of §91, the simultaneous testing exponent differs by only $O_\varepsilon(\sqrt m)$ from the relative entropy against the **arithmetic mixture of whole tensor powers**. This identifies their losses on the supercritical $mh_m^2$ scale, including both actual same-cut nulls. It does not evaluate that entropy loss or identify its coefficient with the optimized power-mean coefficient.
+
+The variance ingredient is the product quantum Efron–Stein inequality and its complex GNS decomposition, already given by [De Palma–Fanizza–Mowry–O'Donnell, arXiv:2510.06147v1, Theorems 6.6 and 6.9](https://arxiv.org/html/2510.06147v1#S6); see also the earlier product variance bound in [De Palma–Marvian–Rouzé–Stilck França, arXiv:2204.03455v3, Lemma F.1](https://arxiv.org/html/2204.03455v3). The finite testing construction is [Ke Li's, §3.2 and Theorem 5](https://arxiv.org/html/1208.1400v3), as used in §91. We apply these established ingredients through a relative leave-one-copy logarithmic estimate. All logarithms are natural.
+

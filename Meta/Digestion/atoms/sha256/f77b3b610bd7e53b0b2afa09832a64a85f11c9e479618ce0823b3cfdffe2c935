@@ -1,0 +1,27 @@
+### 93.2. Exact-center Jacobi states and both actual cut nulls
+
+Retain the literal preparations, ordinary half-line Petz map, positive-bond chart and common Fock order of (91.1)–(91.9). Thus the original null is $\rho=\operatorname{diag}(V,\beta,\alpha,V)$, with $V=p(1-p)$, $\alpha=p^2$, $\beta=(1-p)^2$; each return has all four Fock sectors in (91.7). Use the exact nearby roots $E_j(t_j(h),h)=I$ of (91.8), with angles $-ch$ and $-(c-1)h$, rather than a truncated compensation. One tensor site below is a complete observed two-mode copy of dimension four.
+
+Set
+
+$$
+R_m=\rho^{\otimes m},\qquad
+\Omega_m(h)=\tfrac12\bigl(\tau_1(h)^{\otimes m}+\tau_2(h)^{\otimes m}\bigr),
+\qquad D_m(h)=D(R_m\Vert\Omega_m(h)).
+\tag{93.10}
+$$
+
+On the compact faithful chart, $\rho,\tau_j(h)\ge\gamma I$ for some fixed $0<\gamma<1$. Since states are bounded above by $I$, (93.3) holds with $L=\log(1/\gamma)$ at every copy. Writing $H_m^\varepsilon(h)$ for the maximum-cost exponent against the two whole-power alternatives, Theorem 93.1 yields
+
+$$
+\begin{gathered}
+V(R_m,\Omega_m(h))\le mL^2,\\
+D_m(h)-L\sqrt{m/\varepsilon}-\log2
+\le H_m^\varepsilon(h)
+\le D_m(h)+L\sqrt{2m/(1-\varepsilon)}+C_\varepsilon.
+\end{gathered}
+\tag{93.11}
+$$
+
+The binary exponent against $\Omega_m(h)$ satisfies the same bounds with the lower $\log2$ removed. These statements use the exact whole-power mixture in (93.10); replacing it by $((\tau_1+\tau_2)/2)^{\otimes m}$ changes the experiment.
+

@@ -2599,3 +2599,242 @@ The physical inverse, full Fock formula and uniform cut estimates retain the pro
 The research proof was independently audited. Exact finite tensor-word checks verify the normalization in (92.16), and rational full-sector checks verify Schur probability normalization and multinomial count marginals. Those checks support the finite identities; the analytic arguments establish the asymptotic and physical conclusions. The unrestricted collective optimum and the boundary causal risk at $\gamma=\kappa_2$ remain outside the result.
 
 ## 追加锚（本行以下为增补区）
+
+## 93. Whole-power mixtures: relative local oscillation and finite testing
+
+For the exactly calibrated two-coherent family of §91, the simultaneous testing exponent differs by only $O_\varepsilon(\sqrt m)$ from the relative entropy against the **arithmetic mixture of whole tensor powers**. This identifies their losses on the supercritical $mh_m^2$ scale, including both actual same-cut nulls. It does not evaluate that entropy loss or identify its coefficient with the optimized power-mean coefficient.
+
+The variance ingredient is the product quantum Efron–Stein inequality and its complex GNS decomposition, already given by [De Palma–Fanizza–Mowry–O'Donnell, arXiv:2510.06147v1, Theorems 6.6 and 6.9](https://arxiv.org/html/2510.06147v1#S6); see also the earlier product variance bound in [De Palma–Marvian–Rouzé–Stilck França, arXiv:2204.03455v3, Lemma F.1](https://arxiv.org/html/2204.03455v3). The finite testing construction is [Ke Li's, §3.2 and Theorem 5](https://arxiv.org/html/1208.1400v3), as used in §91. We apply these established ingredients through a relative leave-one-copy logarithmic estimate. All logarithms are natural.
+
+### 93.1. A dimension-free finite theorem
+
+**Theorem 93.1 (Relative local oscillation, variance and testing).** Let $R=\bigotimes_{i=1}^m\rho_i$ be a faithful state on arbitrary finite-dimensional factors, and let $S>0$, not necessarily normalized. Suppose that, for each $i$, some $S_{-i}>0$ and $L_i\ge0$ satisfy
+
+$$
+e^{-L_i}(\rho_i\otimes S_{-i})\le S\le e^{L_i}(\rho_i\otimes S_{-i}).
+\tag{93.1}
+$$
+
+No consistency among the $S_{-i}$ is required. Set
+
+$$
+\begin{gathered}
+X=\log R-\log S,\qquad D=\operatorname{Tr}RX,\\
+V=\operatorname{Tr}R(X-DI)^2,\qquad v=\sum_iL_i^2,\\
+D_H^\varepsilon(R\Vert S)=-\log\min_{\substack{0\le T\le I\\\operatorname{Tr}RT\ge1-\varepsilon}}\operatorname{Tr}ST,\\
+c_\varepsilon=\sqrt{(1+\varepsilon)/2}-\sqrt\varepsilon,
+\qquad C_\varepsilon=-2\log c_\varepsilon,\qquad 0<\varepsilon<1.
+\end{gathered}
+$$
+
+Then
+
+$$
+\begin{gathered}
+V\le v,\\
+D-\sqrt{v/\varepsilon}
+\le D_H^\varepsilon(R\Vert S)
+\le D+\sqrt{2v/(1-\varepsilon)}+C_\varepsilon.
+\end{gathered}
+\tag{93.2}
+$$
+
+Both testing inequalities also hold with $v$ replaced by the actual $V$. The coefficient $1$ in the variance bound is optimal as a universal constant.
+
+In particular, (93.1) holds for
+
+$$
+S=\sum_{j=1}^Jw_jS_j,\qquad S_j=\bigotimes_i\tau_{ji},\qquad
+e^{-L_i}\rho_i\le\tau_{ji}\le e^{L_i}\rho_i,
+\tag{93.3}
+$$
+
+where the $\tau_{ji}$ are states, $w_j>0$ and $\sum_jw_j=1$: take $S_{-i}=\sum_jw_j\bigotimes_{k\ne i}\tau_{jk}$ with the **same weights**. For the simultaneous exponent
+
+$$
+H^\varepsilon=-\log\min_{\substack{0\le T\le I\\\operatorname{Tr}RT\ge1-\varepsilon}}
+\max_j\operatorname{Tr}S_jT,\qquad w_{\min}=\min_jw_j,
+$$
+
+one has the exact comparisons
+
+$$
+\begin{aligned}
+D_H^\varepsilon(R\Vert S)-\log(1/w_{\min})
+&\le H^\varepsilon\le D_H^\varepsilon(R\Vert S),\\
+D-\sqrt{v/\varepsilon}-\log(1/w_{\min})
+&\le H^\varepsilon\le D+\sqrt{2v/(1-\varepsilon)}+C_\varepsilon.
+\end{aligned}
+\tag{93.4}
+$$
+
+The binary constants are independent of dimension and $J$; the simultaneous bound retains the displayed weight cost. These are finite bounds, without a claimed Gaussian second-order coefficient.
+
+*Proof.* On the full complex operator space use $\langle A,B\rangle_R=\operatorname{Tr}RA^*B$. With the identity reinserted at site $i$, define
+
+$$
+E_iA=I_i\otimes\operatorname{Tr}_i[(\rho_i\otimes I)A]
+=I_i\otimes\operatorname{Tr}_i[(\sqrt{\rho_i}\otimes I)A(\sqrt{\rho_i}\otimes I)].
+\tag{93.5}
+$$
+
+Locally, $a\mapsto\operatorname{Tr}(\rho_i a)I_i$ is the complex orthogonal projection onto $\mathbb CI_i$. Factorization of the inner product proves that the $E_i$ are commuting orthogonal projections, preserve adjoints, and satisfy $\prod_iE_iA=(\operatorname{Tr}RA)I$. Their orthogonal subset projections
+$P_U=\prod_{i\in U}(I-E_i)\prod_{i\notin U}E_i$ give
+
+$$
+\|A-(\operatorname{Tr}RA)I\|_R^2
+=\sum_{U\ne\varnothing}\|P_UA\|_R^2
+\le\sum_{U\ne\varnothing}|U|\|P_UA\|_R^2
+=\sum_i\|A-E_iA\|_R^2.
+\tag{93.6}
+$$
+
+This is the credited product Efron–Stein argument; it needs neither a tracial state nor a restriction to real operators.
+
+Write $R_{-i}=\bigotimes_{k\ne i}\rho_k$. Log monotonicity in (93.1), and the tensor-sum identity for the logarithm of a tensor product, imply
+
+$$
+Y_i=I_i\otimes(\log R_{-i}-\log S_{-i})\in\operatorname{ran}E_i,
+\qquad \|X-Y_i\|_\infty\le L_i.
+\tag{93.7}
+$$
+
+Indeed $X-Y_i=\log(\rho_i\otimes S_{-i})-\log S$ lies between $\pm L_iI$. No commutation with $S$ is assumed. Best approximation by $E_i$ gives $\|X-E_iX\|_R^2\le\|X-Y_i\|_R^2\le L_i^2$, proving the variance claim. Sharpness follows already for $m=1$: $\rho=\operatorname{diag}(q,1-q)$, $\tau=\operatorname{diag}(1-q,q)$, $q=e^L/(1+e^L)$, have $V/L^2=\operatorname{sech}^2(L/2)\to1$ as $L\downarrow0$.
+
+For completeness, the finite spectral tests work for an arbitrary positive pair. Choose eigenpairs $(r_a,|a\rangle)$ of $R$ and $(s_b,|b\rangle)$ of $S$, and let
+
+$$
+p(a,b)=r_a|\langle b|a\rangle|^2,\qquad Z(a,b)=\log r_a-\log s_b.
+$$
+
+Expansion and cyclicity, using $[R,\log R]=0$, give $\mathbb EZ=D$ and $\operatorname{Var}Z=V$. This identifies only two moments, not the law of a spectral measurement of $X$.
+
+For a real threshold $t$, Li's projection $T_t$ onto $\operatorname{span}\{Q_a|a\rangle\}_a$, where $Q_a=\mathbf1\{S\le r_ae^{-t}\}$, satisfies
+
+$$
+\operatorname{Tr}ST_t\le e^{-t},\qquad
+\operatorname{Tr}R(I-T_t)\le\Pr\{Z<t\}.
+\tag{93.8}
+$$
+
+To see the dimension-free cost, order the $r_a$ increasingly. The ranges of $Q_a$ are nested, so Gram–Schmidt adds at most one unit vector in $\operatorname{ran}Q_a$ at step $a$, of $S$-expectation at most $r_ae^{-t}$. Summing uses $\sum_ar_a=1$. The span contains each $Q_a|a\rangle$, which gives the rejection bound by squared distances.
+
+Conversely, for every effect $T$, with $\alpha=\operatorname{Tr}R(I-T)$ and $\beta=\operatorname{Tr}ST$,
+
+$$
+\sqrt{\Pr\{Z\le t\}}\le\sqrt\alpha+e^{t/2}\sqrt\beta.
+\tag{93.9}
+$$
+
+Split $\langle b|a\rangle$ into its $I-T$ and $T$ parts on $\{r_a\le e^ts_b\}$. Their weighted squared norms are at most $\operatorname{Tr}R(I-T)^2\le\alpha$ and $e^t\operatorname{Tr}ST^2\le e^t\beta$; the triangle inequality proves (93.9). Neither test requires a product comparator.
+
+For $V>0$, Chebyshev in (93.8) at $t=D-\sqrt{V/\varepsilon}$ proves the lower bound. At $t=D+\sqrt{2V/(1-\varepsilon)}$, Chebyshev gives $\Pr\{Z\le t\}\ge(1+\varepsilon)/2$, so (93.9) gives $\beta\ge e^{-t}c_\varepsilon^2$ for every feasible effect. If $V=0$, take $t=D$ in both arguments. The optimum is attained and positive since the feasible set is compact and $S\ge aR$ for some $a>0$. Finally, for each effect,
+$\sum_jw_j\operatorname{Tr}S_jT\le\max_j\operatorname{Tr}S_jT\le w_{\min}^{-1}\sum_jw_j\operatorname{Tr}S_jT$; minimizing on the common feasible set proves (93.4). $\square$
+
+### 93.2. Exact-center Jacobi states and both actual cut nulls
+
+Retain the literal preparations, ordinary half-line Petz map, positive-bond chart and common Fock order of (91.1)–(91.9). Thus the original null is $\rho=\operatorname{diag}(V,\beta,\alpha,V)$, with $V=p(1-p)$, $\alpha=p^2$, $\beta=(1-p)^2$; each return has all four Fock sectors in (91.7). Use the exact nearby roots $E_j(t_j(h),h)=I$ of (91.8), with angles $-ch$ and $-(c-1)h$, rather than a truncated compensation. One tensor site below is a complete observed two-mode copy of dimension four.
+
+Set
+
+$$
+R_m=\rho^{\otimes m},\qquad
+\Omega_m(h)=\tfrac12\bigl(\tau_1(h)^{\otimes m}+\tau_2(h)^{\otimes m}\bigr),
+\qquad D_m(h)=D(R_m\Vert\Omega_m(h)).
+\tag{93.10}
+$$
+
+On the compact faithful chart, $\rho,\tau_j(h)\ge\gamma I$ for some fixed $0<\gamma<1$. Since states are bounded above by $I$, (93.3) holds with $L=\log(1/\gamma)$ at every copy. Writing $H_m^\varepsilon(h)$ for the maximum-cost exponent against the two whole-power alternatives, Theorem 93.1 yields
+
+$$
+\begin{gathered}
+V(R_m,\Omega_m(h))\le mL^2,\\
+D_m(h)-L\sqrt{m/\varepsilon}-\log2
+\le H_m^\varepsilon(h)
+\le D_m(h)+L\sqrt{2m/(1-\varepsilon)}+C_\varepsilon.
+\end{gathered}
+\tag{93.11}
+$$
+
+The binary exponent against $\Omega_m(h)$ satisfies the same bounds with the lower $\log2$ removed. These statements use the exact whole-power mixture in (93.10); replacing it by $((\tau_1+\tau_2)/2)^{\otimes m}$ changes the experiment.
+
+**Corollary 93.2 (Actual same-cut transfer).** Delete the same bond in the reference and both preparation Hamiltonians, and form ordinary Petz with that cut reference as in Theorem 91.3. Let $\widehat\rho_{k,m}$ and $\widehat\tau_{j,m}$ be the two actual cut nulls and returns, and let $\widehat H_m^\varepsilon$ require acceptance at least $1-\varepsilon$ under **both** $\widehat\rho_{k,m}^{\otimes m}$ while minimizing the maximum of the two costs $\operatorname{Tr}\widehat\tau_{j,m}^{\otimes m}T$. If $B_m=o(m^{-1/2})$ is the inherited uniform one-copy cut error, then
+
+$$
+\begin{gathered}
+\widehat\Omega_m=\tfrac12\bigl(\widehat\tau_{1,m}^{\otimes m}+\widehat\tau_{2,m}^{\otimes m}\bigr),
+\qquad \widehat D_{k,m}=D(\widehat\rho_{k,m}^{\otimes m}\Vert\widehat\Omega_m),\\
+|\widehat D_{k,m}-D_m(h_m)|=O(mB_m),\\
+\widehat H_m^\varepsilon=D_m(h_m)+O_\varepsilon(\sqrt m)
+=\widehat D_{k,m}+O_\varepsilon(\sqrt m),\qquad k=1,2.
+\end{gathered}
+\tag{93.12}
+$$
+
+In particular, if $h_m\to0$ and $\sqrt m\,h_m^2\to\infty$, then
+
+$$
+\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}
+=\frac{mI-D_m(h_m)}{mh_m^2}+o(1)
+=\frac{mI-\widehat D_{k,m}}{mh_m^2}+o(1).
+\tag{93.13}
+$$
+
+*Proof.* The density errors and common faithful floor from §91 imply
+$e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j$, hence the corresponding whole-power and mixture orders with exponent $CmB_m$. Also $D(\widehat\rho_k\Vert\rho)=O(B_m^2)$ by faithful second-order entropy calculus on trace-zero perturbations. Tensorization and Pinsker therefore change every effect's acceptance under each null by at most $\eta_m=C\sqrt m B_m=o(1)$. For all sufficiently large $m$,
+
+$$
+H_m^{\varepsilon-\eta_m}(h_m)-CmB_m
+\le\widehat H_m^\varepsilon
+\le H_m^{\varepsilon+\eta_m}(h_m)+CmB_m.
+\tag{93.14}
+$$
+
+The lower bound uses a single uncut test accepting both cut nulls; the upper bound uses either cut-null constraint. Apply (93.11), uniformly for error levels in a compact subinterval of $(0,1)$, and use $mB_m=o(\sqrt m)$.
+
+For the entropy estimate, (93.1) gives
+$\|\log\Omega_m-I_i\otimes\log\Omega_{m-1}\|_\infty\le\|\log\rho\|_\infty+L$.
+Replace one factor of $\rho^{\otimes m}$ at a time by $\widehat\rho_k$. Its trace-zero difference pairs to zero with the site-independent term, leaving $O(B_m)$ per replacement. The additive null entropy changes by $O(mB_m)$ as well. Finally, the mixture orders give $\|\log\widehat\Omega_m-\log\Omega_m\|_\infty\le CmB_m$. This proves (93.12); division by $mh_m^2$ proves (93.13). Equal cut nulls, exact cut Schur symmetry and $mB_m\to0$ are unnecessary. $\square$
+
+### 93.3. Exact entropy comparisons and the remaining coefficient
+
+Two elementary consequences retain the direction and weight cost of the inherited mean comparison. First, at **fixed** $h$, $\Omega_{n+k}(h)\le2\Omega_n(h)\otimes\Omega_k(h)$, so
+
+$$
+\begin{gathered}
+D_{n+k}(h)\ge D_n(h)+D_k(h)-\log2,\\
+d_\infty(h):=\lim_{n\to\infty}D_n(h)/n
+=\sup_{k\ge1}\frac{D_k(h)-\log2}{k}\in[0,I],\\
+m=qk+r,\quad 0\le r<k:
+\qquad mI-D_m(h)\le q\bigl(kI-D_k(h)+\log2\bigr)+rI.
+\end{gathered}
+\tag{93.15}
+$$
+
+Here $D_n\ge0$ and log concavity gives $D_n\le nI$; Fekete applies to $D_n-\log2$. No exchange of this fixed-$h$ limit with $h=h_m$ is implied.
+
+Second, let $G_\lambda(h)=\tau_1(h)\#_\lambda\tau_2(h)$, $d_\lambda(h)=D(\rho\Vert G_\lambda(h))$, and
+$b(\lambda)=(1-\lambda)\log(2(1-\lambda))+\lambda\log(2\lambda)$, with $0\log0=0$. Tensor multiplicativity and weighted operator AM–GM give
+
+$$
+\Omega_m(h)\ge e^{-b(\lambda)}G_\lambda(h)^{\otimes m},\qquad
+D_m(h)\le m d_\lambda(h)+b(\lambda),\qquad 0\le\lambda\le1.
+\tag{93.16}
+$$
+
+Indeed apply AM–GM to $\tau_1^{\otimes m}/(2(1-\lambda))$ and $\tau_2^{\otimes m}/(2\lambda)$, then use log monotonicity; endpoints follow by continuity. For unequal weights the correction is $D((1-\lambda,\lambda)\Vert(w_1,w_2))$. At $\lambda=1/2$ it vanishes and $D_m\le m(I-J(h))$ exactly. These are applications of the comparison-operator machinery credited in §91 to [Mosonyi–Szilágyi–Weiner, §IV.A](https://arxiv.org/html/2011.04645v2#S4.SS1) and [Frenkel–Mosonyi–Vrana–Weiner, Theorems V.1–V.2](https://arxiv.org/html/2503.13379v5#S5), not new general mean inequalities.
+
+The faithful exact roots and angle-reversal symmetry give, uniformly for $\lambda\in[0,1]$,
+$I-d_\lambda(h)=C(\lambda)h^2+O(h^4)$. Thus $C_{\rm PM}=\max_\lambda C(\lambda)$ exists, with $C(1/2)=\kappa>0$ from §91. Equations (93.13) and (93.16), together with the occupation-PVM upper bound on loss in Proposition 91.4, imply
+
+$$
+0<C_{\rm PM}\le\liminf_m\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}
+\le\limsup_m\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}<\infty.
+\tag{93.17}
+$$
+
+The same bounds hold for the normalized loss of $D_m(h_m)$ and of each $\widehat D_{k,m}$. Equality with $C_{\rm PM}$, convergence of the loss, and a strict gap above $C_{\rm PM}$ remain unproved. The mean converse bounds the exponent above and therefore the loss **below**; a strict gap would require a larger loss, not a smaller one.
+
+The supplied 10 December 2026 `mixture-variance-proof.txt` is the derivation for this application. Its bounded source comparison already identifies the exact Efron–Stein and Li antecedents; no new literature search or worldwide novelty claim is made here. Its saved independent replay reports checks of complex GNS projections, local logarithms, spectral-pair moments and tests, whole-power mixtures and exact four-sector roots. Those finite numerical checks are supplementary: the proofs above establish the finite theorem and triangular cut transfer, while the physical realization and uniform cut estimates retain the verified provenance of §91. No new replay run, Lean formalization or formal acceptance is claimed by this append.
+
+## 追加锚（本行以下为增补区）
