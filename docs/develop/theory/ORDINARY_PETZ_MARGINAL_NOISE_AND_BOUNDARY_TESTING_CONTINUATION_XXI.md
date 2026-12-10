@@ -1399,3 +1399,473 @@ above checks the constants and provides the scalar comparison by
 its power series.
 
 ## 追加锚（本行以下为增补区）
+## 1138. A matched physical two-pole crossover and its collective binary experiment
+
+Use natural logarithms, ordinary traces and the full trace norm
+$\|X\|_1=\operatorname{Tr}|X|$. Write
+$T(\alpha,\beta)=\|\alpha-\beta\|_1/2$ for trace distance. In this
+section $N$ denotes the number of copies. The reference parameter
+$\epsilon$ is the actual positive parameter in (1128.1); the variable
+$t$ below is an environmental population.
+
+Fix retained and environmental bases $(|0\rangle,|1\rangle)$ and
+$(|H\rangle,|L\rangle)$. Set
+$$
+ p=\operatorname{diag}(a,b)>0,\quad a+b=1,\quad a\ge a_0>0,
+ \qquad \tau=\operatorname{diag}(1-t,t),\quad 0<t<1,
+$$
+$$
+ W=\chi\sqrt{t(1-t)}\,|L\rangle\langle H|,
+ \qquad 0<\chi\le\tfrac18,
+ \qquad H=S=D=0.
+$$
+The actual source, reference and retained reference marginal are
+$$
+ \rho=p\otimes\tau,\qquad
+ \sigma=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2\tau&\epsilon W^*\\
+                 \epsilon W&\tau\end{pmatrix},\qquad
+ Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\tag{1138.1}
+$$
+For every $\epsilon>0$ these are faithful density matrices. They obey
+the original marginal conditions exactly:
+$$
+ \operatorname{Tr}_E\rho=p,\qquad
+ \operatorname{Tr}_E\sigma=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho=\operatorname{Tr}_B\sigma=\tau.
+\tag{1138.2}
+$$
+Indeed $\operatorname{Tr}W=0$, and
+$W^*\tau^{-1}W=\chi^2(1-t)|H\rangle\langle H|\prec\tau$.
+Moreover $\|\tau^{-1/2}W\tau^{-1/2}\|=\chi$; equivalently the
+reference's relative perturbation from $Q_\epsilon\otimes\tau$ has
+operator norm $\chi$.
+
+Let
+$$
+ Y=\sqrt\sigma\,(Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+       \sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(p\Vert Q_\epsilon).
+\tag{1138.3}
+$$
+This is the ordinary Petz return. Its defining map on retained inputs
+is completely positive and trace preserving: cyclicity of trace and
+$\operatorname{Tr}_E\sigma=Q_\epsilon$ give trace preservation.
+
+### 1138.1. Exact formulas and a uniform relative remainder
+
+Put, locally in this section,
+$$
+ u=\epsilon^2(1-t),\quad v=t,\quad k=\sqrt{v/u},\quad s=k^2,
+ \quad A=a(1-t),\quad B=bt,\quad d=\frac{b\epsilon^2}{a},
+ \quad c=\sqrt{1-\chi^2}.
+\tag{1138.4}
+$$
+Thus $B/A=ds$. The symbols $A,B$ in (1138.4) are scalar weights.
+
+**Theorem 1138.1 (Uniform physical crossover).** The difference
+$Y-\rho$ is supported on
+$\mathcal A=\operatorname{span}\{|0,H\rangle,|1,L\rangle\}$ and there
+equals
+$$
+ \begin{pmatrix}-z&y\\y&z\end{pmatrix},\qquad
+ y=\frac{A\chi k[1+ck+d(k^2+ck)]}{1+k^2+2ck},\qquad
+ z=\frac{A\chi^2 k^2(1-d)}{1+k^2+2ck}.
+\tag{1138.5}
+$$
+In particular $\|\rho-Y\|_1^2=4(y^2+z^2)$. Define
+$$
+ h_1(s)=\frac{s(s-1-\log s)}{(s-1)^2},\quad h_1(1)=\tfrac12,
+ \qquad h_2(s)=1-h_1(s),
+$$
+$$
+ F(s)=\frac{(\sqrt s-1)^2}{s-1-\log s},\quad F(1)=\tfrac12.
+\tag{1138.6}
+$$
+Then the loss is strictly positive and satisfies the exact inequalities
+$$
+ A\chi^2\bigl(h_1(s)+ds\,h_2(s)\bigr)
+ \le\Delta\le
+ \frac{A\chi^2}{1-\chi^2}\bigl(h_1(s)+ds\,h_2(s)\bigr).
+\tag{1138.7}
+$$
+For $d\le1$ and $dk\le1/8$ there is the explicit uniform estimate
+$$
+ \frac{\|\rho-Y\|_1^2}{\Delta}=4A F(s)(1+\vartheta),\qquad
+ |\vartheta|\le16\eta,\qquad
+ \eta=\chi^2+dk+d+B/A.
+\tag{1138.8}
+$$
+Consequently (1138.8) has a relative error tending to zero along
+every joint path $t,\epsilon,\chi\to0$ with $a\ge a_0$, uniformly in
+$s\in(0,\infty)$. This includes paths with $s\to0$ or $s\to\infty$.
+
+*Proof.* On $\mathcal A$ the unnormalized reference is
+$$
+ C=\begin{pmatrix}u&\chi\sqrt{uv}\\\chi\sqrt{uv}&v\end{pmatrix},
+ \qquad
+ Y|_{\mathcal A}=\sqrt C\,
+          \operatorname{diag}(a/\epsilon^2,b)\sqrt C.
+$$
+The other physical rows $|0,L\rangle,|1,H\rangle$ return their
+source weights $at,b(1-t)$ exactly. Cayley--Hamilton gives
+$$
+ \sqrt C=\frac{C+c\sqrt{uv}\,I}{\sqrt{u+v+2c\sqrt{uv}}}.
+$$
+Multiplication gives (1138.5). The trace of the active return is
+$A+B$, since $\operatorname{Tr}(C\operatorname{diag}(a/\epsilon^2,b))
+=A+B$. Its determinant is $AB(1-\chi^2)$.
+The returned marginals generally differ from the original ones:
+$$
+ \operatorname{Tr}_E Y=\operatorname{diag}(a-z,b+z),\qquad
+ \operatorname{Tr}_B Y=\operatorname{diag}(1-t-z,t+z).
+$$
+No marginal constraint on $Y$ is asserted or used.
+
+All retained and environmental product logarithms cancel in the
+loss, leaving exactly
+$$
+ \Delta=A\bigl(\log u-(\log C)_{11}\bigr)
+       +B\bigl(\log v-(\log C)_{22}\bigr).
+\tag{1138.9}
+$$
+The first logarithmic difference is
+$$
+ \chi^2uv\int_0^\infty
+ \frac{dx}{(u+x)^2(v+x)}
+ \left(1-\frac{\chi^2uv}{(u+x)(v+x)}\right)^{-1}.
+\tag{1138.10}
+$$
+The second interchanges $u,v$. The parenthetical factor lies between
+$1$ and $(1-\chi^2)^{-1}$. Without this factor the two integrals,
+including $uv$, are $h_1(v/u)$ and $h_2(v/u)$. For example
+$$
+ h_1(s)=\int_0^\infty\frac{s\,dx}{(1+x)^2(s+x)}.
+$$
+Their sum is one by integration of
+$-uv\,d[(u+x)^{-1}(v+x)^{-1}]/dx$. This proves (1138.7).
+Also $h_1(s)\ge1/2$ for $s\ge1$ by the integral, while
+$h_1(s)\ge s/2$ for $s\le1$ because
+$s-1-\log s\ge(s-1)^2/2$. Hence
+$$
+ 0\le\frac{ds\,h_2(s)}{h_1(s)}
+ \le\begin{cases}2d,&s\le1,\\2B/A,&s\ge1.\end{cases}
+\tag{1138.11}
+$$
+
+Here are explicit bounds that also justify division at either
+spectral endpoint. Set $q=1-c\le\chi^2$,
+$m=1-2qk/(1+k)^2\ge127/128$, and
+$y_*=A\chi k/(1+k)$. Directly from (1138.5),
+$$
+ \frac{y}{y_*}-1
+ =\frac{qk(1-k)}{m(1+k)^2}
+   +\frac{dk(k+c)}{m(1+k)},\qquad
+ \left|\frac{z}{y_*}\right|
+ =\frac{\chi k|1-d|}{m(1+k)}.
+$$
+Writing $h=\chi^2+dk\le9/64$, these imply
+$|y/y_*-1|\le2h$,
+$|(y/y_*)^2-1|\le5h$ and $(z/y_*)^2\le2\chi^2$.
+Thus
+$$
+ \left|\frac{\|\rho-Y\|_1^2}{4y_*^2}-1\right|\le7h.
+$$
+By (1138.7)--(1138.11),
+$$
+ 1\le\frac{\Delta}{A\chi^2h_1(s)},\qquad
+ \frac{\Delta}{A\chi^2h_1(s)}-1
+ \le2\chi^2+4(d+B/A).
+$$
+Since $F(s)=k^2/[(1+k)^2h_1(s)]$, these estimates imply (1138.8).
+Finally
+$d\le\epsilon^2/a_0$,
+$B/A\le t/[a_0(1-t)]$ and $dk=\sqrt{dB/A}$ tend to zero.
+The relative estimate therefore remains valid even when its leading
+coefficient $F(s)$ tends to zero. $\square$
+
+The continuous endpoint values are $F(0)=0$ and $F(\infty)=1$.
+Moreover $F$ is strictly increasing on $(0,\infty)$ and crosses
+$1/2$ at $s=1$. Indeed, with $k=\sqrt s$,
+$$
+ F(k^2)=\left(1+2\int_0^1
+              \frac{1-x}{(1+(k-1)x)^2}\,dx\right)^{-1}.
+$$
+The integral decreases strictly with $k$. At $k=1$ it equals $1/2$;
+the endpoint values also follow directly from (1138.6). All endpoints
+are limiting values through faithful finite data. For a prescribed
+positive sequence $s$, choose $\epsilon\to0$ with
+$\epsilon^2s\to0$ and set $t=\epsilon^2s/(1+\epsilon^2s)$.
+Together with $\chi\to0$, this realizes every spectral regime.
+At pole coalescence $s=1$ there is additionally the exact identity
+$\Delta=-(A+B)\log(1-\chi^2)/2$.
+
+### 1138.2. Comparison with the separately collapsed chart and the earlier kernel
+
+For the same data the quadratic quantities of (1128.3) are
+$L=A\chi^2$ and $\|M\|_1=2A\chi$. Taking the reference-collapse limit
+first, its exact active return and loss are
+$$
+ Y_0|_{\mathcal A}=
+ \begin{pmatrix}A(1-\chi^2)&A\chi c\\
+                 A\chi c&B+A\chi^2\end{pmatrix},\qquad
+ \Delta_0=-A\log(1-\chi^2).
+$$
+Thus
+$$
+ \frac{\|\rho-Y_0\|_1^2}{\Delta_0}
+ =\frac{4A\chi^2}{-\log(1-\chi^2)}=4A(1+o(1)).
+\tag{1138.12}
+$$
+For a fixed $a$, the actual simultaneous quotient at $s\to1$ is
+$2a$, whereas (1138.12) tends to $4a$. More generally the actual
+quotient agrees asymptotically with the separately collapsed one
+if and only if $s\to\infty$. This is a statement about this family;
+it makes precise why the reference choice in §§1136--1137 cannot be
+replaced by an arbitrary simultaneous reference path. Equation
+(1138.8) gives a limsup at most four in this family and gives four
+when also $a\to1$ and $s\to\infty$.
+
+There is also an exact explanation for the surviving scale. In the
+general $D=0$ chart let
+$$
+ L_0=\begin{pmatrix}\sqrt{A_{\rm eff}}&0\\
+                     \tau^{-1/2}W&\sqrt\tau\end{pmatrix},
+ \qquad E_\epsilon=\operatorname{diag}(\epsilon,1)\otimes I.
+$$
+The polar decomposition
+$L_0E_\epsilon=U_\epsilon\sqrt{(1+\epsilon^2)\sigma}$ has unitary
+$U_\epsilon$, since the matrices are invertible. Its Gram matrix is
+$E_\epsilon L_0^*L_0E_\epsilon=(1+\epsilon^2)\sigma$. Therefore
+$$
+ Y_\epsilon=U_\epsilon^*Y_0U_\epsilon,\qquad
+ Y_0=L_0(p\otimes I)L_0^*.
+$$
+Equal return spectra do not identify residuals relative to the fixed
+physical source. In the general chart the source still includes its
+finite marginal repair from (1128.1); in (1138.1) that repair is zero.
+
+The scalar $F$ is already present in Theory XIV Corollary 958.2,
+at shared revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`, in
+`ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md`.
+That corollary gives the exact directional rectangle optimum for an
+eigenvector source, including $k_B=fF(gq_2/(fq_1))$.
+Here $f=1-t$, $g=t$, $q_1=\epsilon^2/(1+\epsilon^2)$ and
+$q_2=1/(1+\epsilon^2)$ give precisely $gq_2/(fq_1)=s$.
+The assertion here is the uniform finite-pair formula (1138.8) for a
+faithful product source with the actual two original marginals,
+together with the collective and channel conclusions below. The
+earlier scalar kernel itself is not a new claim.
+
+### 1138.3. True collective risk on the actual physical pair
+
+**Theorem 1138.2 (Collective Helstrom limit).** Along any joint path
+of Theorem 1138.1, let the positive integers $N$ satisfy $NB\to0$ and
+$$
+ N\Delta F(s)\longrightarrow\ell\in[0,\infty].
+\tag{1138.13}
+$$
+Then the optimal equal-prior error for the actual hypotheses
+$\rho^{\otimes N}$ and $Y^{\otimes N}$ satisfies
+$$
+ R_N\longrightarrow
+ R(\ell)=\frac{1-\sqrt{1-e^{-\ell}}}{2},
+ \qquad R(0)=\tfrac12,\quad R(\infty)=0.
+\tag{1138.14}
+$$
+
+*Proof.* Let $w=A+B$, $e=|0,H\rangle$, and let $\psi$ be a unit
+upper eigenvector of $Y|_{\mathcal A}$, with nonnegative overlap
+with $e$. Replace just the active blocks by
+$w|e\rangle\langle e|$ and $w|\psi\rangle\langle\psi|$; call the
+resulting full states $\widetilde\rho,\widetilde Y$.
+For all sufficiently small data $A\ge B$. The first replacement
+has trace-distance error $B$. The second has error equal to the
+smaller active eigenvalue $\mu$, and $\mu\le B$, since its trace is
+$A+B$ and its determinant is $AB(1-\chi^2)\le AB$. Consequently
+$$
+ T(\rho^{\otimes N},\widetilde\rho^{\otimes N})\le NB,\qquad
+ T(Y^{\otimes N},\widetilde Y^{\otimes N})\le NB.
+\tag{1138.15}
+$$
+The distinguishabilities differ by at most $2NB$, and the risks
+differ by at most $NB$.
+
+Put $\delta_\psi=1-|\langle e,\psi\rangle|^2$. With
+$g=A-B-2z>0$ eventually, the exact formula is
+$$
+ \delta_\psi=\frac12\left(1-\frac{g}{\sqrt{g^2+4y^2}}\right)
+ =\frac{2y^2}{\sqrt{g^2+4y^2}(\sqrt{g^2+4y^2}+g)}.
+$$
+Here $g/A\to1$, $y/A=O(\chi)$ and $z/A=O(\chi^2)$ uniformly in
+$k$. The rationalized formula, including arbitrarily small $y$,
+gives $\delta_\psi=(y/A)^2(1+o(1))$. Equations
+(1138.7)--(1138.11) imply the uniform relative relation
+$$
+ w\delta_\psi=\frac{A\chi^2k^2}{(1+k)^2}(1+o(1))
+             =\Delta F(s)(1+o(1)).
+\tag{1138.16}
+$$
+
+Measure the orthogonal single-copy sectors $\mathcal A$,
+$\mathbb C|0,L\rangle$, $\mathbb C|1,H\rangle$.
+The full tensor sector pattern has the same distribution under
+both replacement hypotheses. Its number $K$ of active factors is
+$\operatorname{Bin}(N,w)$. Within a pattern the states are pure,
+with squared overlap $(1-\delta_\psi)^K$. Orthogonality of all
+pattern sectors gives the exact identity
+$$
+ T(\widetilde\rho^{\otimes N},\widetilde Y^{\otimes N})
+   =\mathbb E\sqrt{1-(1-\delta_\psi)^K}.
+\tag{1138.17}
+$$
+This is the actual optimal collective distinguishability of the
+replacement pair; a Helstrom test is chosen in each pattern sector.
+
+For $\ell>0$, including infinity, $N\to\infty$ and
+$K/(Nw)\to1$ in probability, since $w\ge a_0/2$ eventually.
+Also $\delta_\psi\to0$ and
+$Nw\delta_\psi\to\ell$. Hence
+$(1-\delta_\psi)^K\to e^{-\ell}$ in probability. Boundedness
+passes the limit through (1138.17). For $\ell=0$, without any
+need to assume $N\to\infty$,
+$$
+ \mathbb E[1-(1-\delta_\psi)^K]\le Nw\delta_\psi\to0;
+$$
+Cauchy--Schwarz gives the zero limit in (1138.17). Finally use
+(1138.15) and $R_N=(1-T(\rho^{\otimes N},Y^{\otimes N}))/2$.
+$\square$
+
+For every fixed $s>0$ and $\lambda>0$, take $t=o(\chi^2)$,
+$\epsilon^2=t/[(1-t)s]$ and $N=\lfloor\lambda/\Delta\rfloor$.
+Then $NB\to0$, $N\Delta\to\lambda$, and the limiting risk is
+$R(\lambda F(s))$. Thus the one-copy entropy-loss scale alone
+does not fix collective risk when the reference spectral ratio varies.
+
+### 1138.4. Simulation in both directions by actual channels
+
+**Theorem 1138.3 (Asymptotic equivalence of binary experiments).**
+Under the hypotheses of Theorem 1138.2, the experiment
+$(\rho^{\otimes N},Y^{\otimes N})$ is asymptotically equivalent,
+by CPTP maps in both directions with maximum label-wise trace-distance
+error tending to zero, to the pure qubit experiment
+$$
+ \mathcal E_\ell=(|0\rangle\langle0|,
+       |q(c_*)\rangle\langle q(c_*)|),\qquad
+ |q(c)\rangle=c|0\rangle+\sqrt{1-c^2}|1\rangle,
+ \qquad c_*=e^{-\ell/2}.
+\tag{1138.18}
+$$
+In particular $c_*=1$ for $\ell=0$ and $c_*=0$ for $\ell=\infty$.
+
+*Proof.* First use the replacement pair from (1138.15). Write
+$\omega$ for the full three-sector pattern, $\pi_\omega$ for its
+shared probability, and $v_{0,\omega},v_{1,\omega}$ for the two
+conditional pure vectors, with phases chosen so that their overlap is
+$$
+ c_K=(1-\delta_\psi)^{K/2}.
+$$
+On the span $S_\omega$ of these vectors there is an isometry
+$V_\omega:S_\omega\to\mathbb C^2$ sending them to
+$|0\rangle,|q(c_K)\rangle$. If the span is one-dimensional it maps
+the common vector to $|0\rangle$.
+Project onto the pattern sectors, apply this isometry on $S_\omega$,
+and send the trace of its orthogonal complement to
+$|0\rangle\langle0|$. This defines a CPTP map on the entire tensor
+input space. Discarding the pattern flag, its two replacement outputs
+are $|0\rangle\langle0|$ and
+$\sum_\omega\pi_\omega|q(c_K)\rangle\langle q(c_K)|$.
+
+For the reverse channel draw $\omega$ with probability $\pi_\omega$,
+independently of the input label. If $\dim S_\omega=2$, apply
+$V_\omega^*$ to the input qubit, inserting its image in that tensor
+sector. If $\dim S_\omega=1$, prepare the common vector by a constant
+channel. Their mixture is CPTP. Its first replacement label is exact;
+its second error is bounded by
+$$
+ e_N=\mathbb E\,T\bigl(|q(c_K)\rangle\langle q(c_K)|,
+                         |q(c_*)\rangle\langle q(c_*)|\bigr).
+\tag{1138.19}
+$$
+The same bound applies to the forward second label. One-dimensional
+sectors contribute zero reverse error, so they cause no exception.
+
+For $\ell>0$ the proof of Theorem 1138.2 gives $c_K\to c_*$ in
+probability, including $c_*=0$. Bounded continuity implies $e_N\to0$.
+For $\ell=0$, (1138.17) bounds $e_N$ by
+$\sqrt{Nw\delta_\psi}\to0$. Contractivity and (1138.15) therefore
+bound each label error for the actual pair, in either direction,
+by $NB+e_N\to0$. The maps depend on the known pair and its parameters,
+and never on its unknown hypothesis label. $\square$
+
+The limiting experiments have an exact order. If
+$\ell_1\ge\ell_2$ and $\ell_2<\infty$, put
+$c_j=e^{-\ell_j/2}$. Choose auxiliary unit vectors with overlap
+$c_1/c_2$. Mapping the two input vectors at overlap $c_1$ to the
+two output vectors at overlap $c_2$ tensored with these auxiliary
+vectors preserves their Gram matrix. It extends to an isometry on
+their span; tracing out the auxiliary system gives a CPTP map
+$\mathcal E_{\ell_1}\to\mathcal E_{\ell_2}$. If
+$\ell_2=\infty$ both experiments are the same orthogonal pair.
+For $\ell_1>\ell_2$, every reverse simulation has maximum label-wise
+trace-distance error at least
+$$
+ R(\ell_2)-R(\ell_1)>0,
+$$
+by trace-distance contraction and the triangle inequality. Thus the
+order is strict, including both limiting endpoints.
+
+Finally, even the actual sources and losses can be identical between
+two sequences. Fix $a\in(0,1)$, $t_N=N^{-2}$, $\lambda>0$ and distinct
+finite $s_1,s_2>0$. Set
+$\epsilon_{j,N}^2=t_N/[(1-t_N)s_j]$. Choose $\chi_{j,N}>0$ to solve
+$\Delta_{j,N}=\lambda/N$ exactly. In (1138.10) each integrand is a
+strictly increasing continuous function of $\chi^2$ on $[0,1/64]$;
+the loss starts at zero and its quadratic coefficient tends to
+$a h_1(s_j)>0$. Existence and uniqueness follow for all sufficiently
+large $N$, and $\chi_{j,N}\to0$.
+Both sequences then have the same $\rho_N=p\otimes\tau_N$, the same
+one-copy loss, and the same environmental marginal. Each reference
+has its own actual marginal $Q_{\epsilon_{j,N}}$ as required by
+(1138.2). Since $NB_N\to0$, their limiting experiments are
+$\mathcal E_{\lambda F(s_j)}$, which have distinct risks and are
+strictly ordered. This conclusion concerns the actual ordinary
+Petz returns, rather than only a Hessian norm comparison.
+
+## 追加锚（本行以下为增补区）
+
+### 1138.5. Provenance and verification of the crossover
+
+In the general polar identity of §1138.2, the notation is
+$A_{\rm eff}=\tau+S-W^*\tau^{-1}W$, the Schur complement called
+$A$ in §1136; it is distinct from the scalar $A=a(1-t)$ in (1138.4).
+
+This is a `repo-derived` continuation of the matched physical chart
+in §1128 and the scalar rectangle kernel of Theory XIV Corollary 958.2.
+The continuation author supplied the physical crossover, collective
+experiment and channel arguments; a separate reviewer independently
+checked the finite identities, uniform remainders, endpoints and CPTP
+constructions and prepared the appendix above. Its terminal audit
+also independently checked the GPT Pro-originated strengthening in
+§1137. The audit corrected an intermediate inequality in the research
+proof by using the exact normalized numerator identity in §1138.1.
+
+As diagnostic evidence, that reviewer ran 42 direct four-state
+spectral calculations at 85 decimal digits, covering $s$ from
+$10^{-20}$ through $1$ to $10^{20}$, and 96 complex noncommuting
+collapse samples in environmental dimensions $2,3,5$. The largest
+relative exact-identity error was $2.511\times10^{-63}$; the largest
+observed quotient relative error divided by $\eta$ was $0.501209$,
+below the proved bound $16$. These finite diagnostics supplement the
+analytic proofs and do not certify additional parameter regions.
+The source comparison is exactly the pinned comparison described in
+§1138.2, without a broader priority claim. Writing and scoped intake
+use the repository's `theory-volume-template` and `codex-theory-ingest`
+skills. These are ordinary mathematical results; no Lean acceptance
+is asserted. The sufficient collective condition $NB\to0$, the
+matched chart, and the separately chosen reference parameters in
+§§1136–1137 retain their stated quantifiers.
+
+## 追加锚（本行以下为增补区）

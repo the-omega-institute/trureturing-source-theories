@@ -1,0 +1,32 @@
+### 1138.5. Provenance and verification of the crossover
+
+In the general polar identity of §1138.2, the notation is
+$A_{\rm eff}=\tau+S-W^*\tau^{-1}W$, the Schur complement called
+$A$ in §1136; it is distinct from the scalar $A=a(1-t)$ in (1138.4).
+
+This is a `repo-derived` continuation of the matched physical chart
+in §1128 and the scalar rectangle kernel of Theory XIV Corollary 958.2.
+The continuation author supplied the physical crossover, collective
+experiment and channel arguments; a separate reviewer independently
+checked the finite identities, uniform remainders, endpoints and CPTP
+constructions and prepared the appendix above. Its terminal audit
+also independently checked the GPT Pro-originated strengthening in
+§1137. The audit corrected an intermediate inequality in the research
+proof by using the exact normalized numerator identity in §1138.1.
+
+As diagnostic evidence, that reviewer ran 42 direct four-state
+spectral calculations at 85 decimal digits, covering $s$ from
+$10^{-20}$ through $1$ to $10^{20}$, and 96 complex noncommuting
+collapse samples in environmental dimensions $2,3,5$. The largest
+relative exact-identity error was $2.511\times10^{-63}$; the largest
+observed quotient relative error divided by $\eta$ was $0.501209$,
+below the proved bound $16$. These finite diagnostics supplement the
+analytic proofs and do not certify additional parameter regions.
+The source comparison is exactly the pinned comparison described in
+§1138.2, without a broader priority claim. Writing and scoped intake
+use the repository's `theory-volume-template` and `codex-theory-ingest`
+skills. These are ordinary mathematical results; no Lean acceptance
+is asserted. The sufficient collective condition $NB\to0$, the
+matched chart, and the separately chosen reference parameters in
+§§1136–1137 retain their stated quantifiers.
+

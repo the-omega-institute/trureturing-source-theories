@@ -1,0 +1,83 @@
+**Theorem 1138.2 (Collective Helstrom limit).** Along any joint path
+of Theorem 1138.1, let the positive integers $N$ satisfy $NB\to0$ and
+$$
+ N\Delta F(s)\longrightarrow\ell\in[0,\infty].
+\tag{1138.13}
+$$
+Then the optimal equal-prior error for the actual hypotheses
+$\rho^{\otimes N}$ and $Y^{\otimes N}$ satisfies
+$$
+ R_N\longrightarrow
+ R(\ell)=\frac{1-\sqrt{1-e^{-\ell}}}{2},
+ \qquad R(0)=\tfrac12,\quad R(\infty)=0.
+\tag{1138.14}
+$$
+
+*Proof.* Let $w=A+B$, $e=|0,H\rangle$, and let $\psi$ be a unit
+upper eigenvector of $Y|_{\mathcal A}$, with nonnegative overlap
+with $e$. Replace just the active blocks by
+$w|e\rangle\langle e|$ and $w|\psi\rangle\langle\psi|$; call the
+resulting full states $\widetilde\rho,\widetilde Y$.
+For all sufficiently small data $A\ge B$. The first replacement
+has trace-distance error $B$. The second has error equal to the
+smaller active eigenvalue $\mu$, and $\mu\le B$, since its trace is
+$A+B$ and its determinant is $AB(1-\chi^2)\le AB$. Consequently
+$$
+ T(\rho^{\otimes N},\widetilde\rho^{\otimes N})\le NB,\qquad
+ T(Y^{\otimes N},\widetilde Y^{\otimes N})\le NB.
+\tag{1138.15}
+$$
+The distinguishabilities differ by at most $2NB$, and the risks
+differ by at most $NB$.
+
+Put $\delta_\psi=1-|\langle e,\psi\rangle|^2$. With
+$g=A-B-2z>0$ eventually, the exact formula is
+$$
+ \delta_\psi=\frac12\left(1-\frac{g}{\sqrt{g^2+4y^2}}\right)
+ =\frac{2y^2}{\sqrt{g^2+4y^2}(\sqrt{g^2+4y^2}+g)}.
+$$
+Here $g/A\to1$, $y/A=O(\chi)$ and $z/A=O(\chi^2)$ uniformly in
+$k$. The rationalized formula, including arbitrarily small $y$,
+gives $\delta_\psi=(y/A)^2(1+o(1))$. Equations
+(1138.7)--(1138.11) imply the uniform relative relation
+$$
+ w\delta_\psi=\frac{A\chi^2k^2}{(1+k)^2}(1+o(1))
+             =\Delta F(s)(1+o(1)).
+\tag{1138.16}
+$$
+
+Measure the orthogonal single-copy sectors $\mathcal A$,
+$\mathbb C|0,L\rangle$, $\mathbb C|1,H\rangle$.
+The full tensor sector pattern has the same distribution under
+both replacement hypotheses. Its number $K$ of active factors is
+$\operatorname{Bin}(N,w)$. Within a pattern the states are pure,
+with squared overlap $(1-\delta_\psi)^K$. Orthogonality of all
+pattern sectors gives the exact identity
+$$
+ T(\widetilde\rho^{\otimes N},\widetilde Y^{\otimes N})
+   =\mathbb E\sqrt{1-(1-\delta_\psi)^K}.
+\tag{1138.17}
+$$
+This is the actual optimal collective distinguishability of the
+replacement pair; a Helstrom test is chosen in each pattern sector.
+
+For $\ell>0$, including infinity, $N\to\infty$ and
+$K/(Nw)\to1$ in probability, since $w\ge a_0/2$ eventually.
+Also $\delta_\psi\to0$ and
+$Nw\delta_\psi\to\ell$. Hence
+$(1-\delta_\psi)^K\to e^{-\ell}$ in probability. Boundedness
+passes the limit through (1138.17). For $\ell=0$, without any
+need to assume $N\to\infty$,
+$$
+ \mathbb E[1-(1-\delta_\psi)^K]\le Nw\delta_\psi\to0;
+$$
+Cauchy--Schwarz gives the zero limit in (1138.17). Finally use
+(1138.15) and $R_N=(1-T(\rho^{\otimes N},Y^{\otimes N}))/2$.
+$\square$
+
+For every fixed $s>0$ and $\lambda>0$, take $t=o(\chi^2)$,
+$\epsilon^2=t/[(1-t)s]$ and $N=\lfloor\lambda/\Delta\rfloor$.
+Then $NB\to0$, $N\Delta\to\lambda$, and the limiting risk is
+$R(\lambda F(s))$. Thus the one-copy entropy-loss scale alone
+does not fix collective risk when the reference spectral ratio varies.
+

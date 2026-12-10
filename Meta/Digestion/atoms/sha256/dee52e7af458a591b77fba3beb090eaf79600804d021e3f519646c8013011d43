@@ -1,0 +1,137 @@
+**Theorem 1138.1 (Uniform physical crossover).** The difference
+$Y-\rho$ is supported on
+$\mathcal A=\operatorname{span}\{|0,H\rangle,|1,L\rangle\}$ and there
+equals
+$$
+ \begin{pmatrix}-z&y\\y&z\end{pmatrix},\qquad
+ y=\frac{A\chi k[1+ck+d(k^2+ck)]}{1+k^2+2ck},\qquad
+ z=\frac{A\chi^2 k^2(1-d)}{1+k^2+2ck}.
+\tag{1138.5}
+$$
+In particular $\|\rho-Y\|_1^2=4(y^2+z^2)$. Define
+$$
+ h_1(s)=\frac{s(s-1-\log s)}{(s-1)^2},\quad h_1(1)=\tfrac12,
+ \qquad h_2(s)=1-h_1(s),
+$$
+$$
+ F(s)=\frac{(\sqrt s-1)^2}{s-1-\log s},\quad F(1)=\tfrac12.
+\tag{1138.6}
+$$
+Then the loss is strictly positive and satisfies the exact inequalities
+$$
+ A\chi^2\bigl(h_1(s)+ds\,h_2(s)\bigr)
+ \le\Delta\le
+ \frac{A\chi^2}{1-\chi^2}\bigl(h_1(s)+ds\,h_2(s)\bigr).
+\tag{1138.7}
+$$
+For $d\le1$ and $dk\le1/8$ there is the explicit uniform estimate
+$$
+ \frac{\|\rho-Y\|_1^2}{\Delta}=4A F(s)(1+\vartheta),\qquad
+ |\vartheta|\le16\eta,\qquad
+ \eta=\chi^2+dk+d+B/A.
+\tag{1138.8}
+$$
+Consequently (1138.8) has a relative error tending to zero along
+every joint path $t,\epsilon,\chi\to0$ with $a\ge a_0$, uniformly in
+$s\in(0,\infty)$. This includes paths with $s\to0$ or $s\to\infty$.
+
+*Proof.* On $\mathcal A$ the unnormalized reference is
+$$
+ C=\begin{pmatrix}u&\chi\sqrt{uv}\\\chi\sqrt{uv}&v\end{pmatrix},
+ \qquad
+ Y|_{\mathcal A}=\sqrt C\,
+          \operatorname{diag}(a/\epsilon^2,b)\sqrt C.
+$$
+The other physical rows $|0,L\rangle,|1,H\rangle$ return their
+source weights $at,b(1-t)$ exactly. Cayley--Hamilton gives
+$$
+ \sqrt C=\frac{C+c\sqrt{uv}\,I}{\sqrt{u+v+2c\sqrt{uv}}}.
+$$
+Multiplication gives (1138.5). The trace of the active return is
+$A+B$, since $\operatorname{Tr}(C\operatorname{diag}(a/\epsilon^2,b))
+=A+B$. Its determinant is $AB(1-\chi^2)$.
+The returned marginals generally differ from the original ones:
+$$
+ \operatorname{Tr}_E Y=\operatorname{diag}(a-z,b+z),\qquad
+ \operatorname{Tr}_B Y=\operatorname{diag}(1-t-z,t+z).
+$$
+No marginal constraint on $Y$ is asserted or used.
+
+All retained and environmental product logarithms cancel in the
+loss, leaving exactly
+$$
+ \Delta=A\bigl(\log u-(\log C)_{11}\bigr)
+       +B\bigl(\log v-(\log C)_{22}\bigr).
+\tag{1138.9}
+$$
+The first logarithmic difference is
+$$
+ \chi^2uv\int_0^\infty
+ \frac{dx}{(u+x)^2(v+x)}
+ \left(1-\frac{\chi^2uv}{(u+x)(v+x)}\right)^{-1}.
+\tag{1138.10}
+$$
+The second interchanges $u,v$. The parenthetical factor lies between
+$1$ and $(1-\chi^2)^{-1}$. Without this factor the two integrals,
+including $uv$, are $h_1(v/u)$ and $h_2(v/u)$. For example
+$$
+ h_1(s)=\int_0^\infty\frac{s\,dx}{(1+x)^2(s+x)}.
+$$
+Their sum is one by integration of
+$-uv\,d[(u+x)^{-1}(v+x)^{-1}]/dx$. This proves (1138.7).
+Also $h_1(s)\ge1/2$ for $s\ge1$ by the integral, while
+$h_1(s)\ge s/2$ for $s\le1$ because
+$s-1-\log s\ge(s-1)^2/2$. Hence
+$$
+ 0\le\frac{ds\,h_2(s)}{h_1(s)}
+ \le\begin{cases}2d,&s\le1,\\2B/A,&s\ge1.\end{cases}
+\tag{1138.11}
+$$
+
+Here are explicit bounds that also justify division at either
+spectral endpoint. Set $q=1-c\le\chi^2$,
+$m=1-2qk/(1+k)^2\ge127/128$, and
+$y_*=A\chi k/(1+k)$. Directly from (1138.5),
+$$
+ \frac{y}{y_*}-1
+ =\frac{qk(1-k)}{m(1+k)^2}
+   +\frac{dk(k+c)}{m(1+k)},\qquad
+ \left|\frac{z}{y_*}\right|
+ =\frac{\chi k|1-d|}{m(1+k)}.
+$$
+Writing $h=\chi^2+dk\le9/64$, these imply
+$|y/y_*-1|\le2h$,
+$|(y/y_*)^2-1|\le5h$ and $(z/y_*)^2\le2\chi^2$.
+Thus
+$$
+ \left|\frac{\|\rho-Y\|_1^2}{4y_*^2}-1\right|\le7h.
+$$
+By (1138.7)--(1138.11),
+$$
+ 1\le\frac{\Delta}{A\chi^2h_1(s)},\qquad
+ \frac{\Delta}{A\chi^2h_1(s)}-1
+ \le2\chi^2+4(d+B/A).
+$$
+Since $F(s)=k^2/[(1+k)^2h_1(s)]$, these estimates imply (1138.8).
+Finally
+$d\le\epsilon^2/a_0$,
+$B/A\le t/[a_0(1-t)]$ and $dk=\sqrt{dB/A}$ tend to zero.
+The relative estimate therefore remains valid even when its leading
+coefficient $F(s)$ tends to zero. $\square$
+
+The continuous endpoint values are $F(0)=0$ and $F(\infty)=1$.
+Moreover $F$ is strictly increasing on $(0,\infty)$ and crosses
+$1/2$ at $s=1$. Indeed, with $k=\sqrt s$,
+$$
+ F(k^2)=\left(1+2\int_0^1
+              \frac{1-x}{(1+(k-1)x)^2}\,dx\right)^{-1}.
+$$
+The integral decreases strictly with $k$. At $k=1$ it equals $1/2$;
+the endpoint values also follow directly from (1138.6). All endpoints
+are limiting values through faithful finite data. For a prescribed
+positive sequence $s$, choose $\epsilon\to0$ with
+$\epsilon^2s\to0$ and set $t=\epsilon^2s/(1+\epsilon^2s)$.
+Together with $\chi\to0$, this realizes every spectral regime.
+At pole coalescence $s=1$ there is additionally the exact identity
+$\Delta=-(A+B)\log(1-\chi^2)/2$.
+

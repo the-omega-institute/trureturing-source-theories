@@ -1,0 +1,11 @@
+### 1138.1. Exact formulas and a uniform relative remainder
+
+Put, locally in this section,
+$$
+ u=\epsilon^2(1-t),\quad v=t,\quad k=\sqrt{v/u},\quad s=k^2,
+ \quad A=a(1-t),\quad B=bt,\quad d=\frac{b\epsilon^2}{a},
+ \quad c=\sqrt{1-\chi^2}.
+\tag{1138.4}
+$$
+Thus $B/A=ds$. The symbols $A,B$ in (1138.4) are scalar weights.
+

@@ -1,0 +1,54 @@
+## 1138. A matched physical two-pole crossover and its collective binary experiment
+
+Use natural logarithms, ordinary traces and the full trace norm
+$\|X\|_1=\operatorname{Tr}|X|$. Write
+$T(\alpha,\beta)=\|\alpha-\beta\|_1/2$ for trace distance. In this
+section $N$ denotes the number of copies. The reference parameter
+$\epsilon$ is the actual positive parameter in (1128.1); the variable
+$t$ below is an environmental population.
+
+Fix retained and environmental bases $(|0\rangle,|1\rangle)$ and
+$(|H\rangle,|L\rangle)$. Set
+$$
+ p=\operatorname{diag}(a,b)>0,\quad a+b=1,\quad a\ge a_0>0,
+ \qquad \tau=\operatorname{diag}(1-t,t),\quad 0<t<1,
+$$
+$$
+ W=\chi\sqrt{t(1-t)}\,|L\rangle\langle H|,
+ \qquad 0<\chi\le\tfrac18,
+ \qquad H=S=D=0.
+$$
+The actual source, reference and retained reference marginal are
+$$
+ \rho=p\otimes\tau,\qquad
+ \sigma=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2\tau&\epsilon W^*\\
+                 \epsilon W&\tau\end{pmatrix},\qquad
+ Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\tag{1138.1}
+$$
+For every $\epsilon>0$ these are faithful density matrices. They obey
+the original marginal conditions exactly:
+$$
+ \operatorname{Tr}_E\rho=p,\qquad
+ \operatorname{Tr}_E\sigma=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho=\operatorname{Tr}_B\sigma=\tau.
+\tag{1138.2}
+$$
+Indeed $\operatorname{Tr}W=0$, and
+$W^*\tau^{-1}W=\chi^2(1-t)|H\rangle\langle H|\prec\tau$.
+Moreover $\|\tau^{-1/2}W\tau^{-1/2}\|=\chi$; equivalently the
+reference's relative perturbation from $Q_\epsilon\otimes\tau$ has
+operator norm $\chi$.
+
+Let
+$$
+ Y=\sqrt\sigma\,(Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+       \sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(p\Vert Q_\epsilon).
+\tag{1138.3}
+$$
+This is the ordinary Petz return. Its defining map on retained inputs
+is completely positive and trace preserving: cyclicity of trace and
+$\operatorname{Tr}_E\sigma=Q_\epsilon$ give trace preservation.
+

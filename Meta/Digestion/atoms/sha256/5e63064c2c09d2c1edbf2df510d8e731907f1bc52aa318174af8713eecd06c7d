@@ -1,0 +1,88 @@
+**Theorem 1138.3 (Asymptotic equivalence of binary experiments).**
+Under the hypotheses of Theorem 1138.2, the experiment
+$(\rho^{\otimes N},Y^{\otimes N})$ is asymptotically equivalent,
+by CPTP maps in both directions with maximum label-wise trace-distance
+error tending to zero, to the pure qubit experiment
+$$
+ \mathcal E_\ell=(|0\rangle\langle0|,
+       |q(c_*)\rangle\langle q(c_*)|),\qquad
+ |q(c)\rangle=c|0\rangle+\sqrt{1-c^2}|1\rangle,
+ \qquad c_*=e^{-\ell/2}.
+\tag{1138.18}
+$$
+In particular $c_*=1$ for $\ell=0$ and $c_*=0$ for $\ell=\infty$.
+
+*Proof.* First use the replacement pair from (1138.15). Write
+$\omega$ for the full three-sector pattern, $\pi_\omega$ for its
+shared probability, and $v_{0,\omega},v_{1,\omega}$ for the two
+conditional pure vectors, with phases chosen so that their overlap is
+$$
+ c_K=(1-\delta_\psi)^{K/2}.
+$$
+On the span $S_\omega$ of these vectors there is an isometry
+$V_\omega:S_\omega\to\mathbb C^2$ sending them to
+$|0\rangle,|q(c_K)\rangle$. If the span is one-dimensional it maps
+the common vector to $|0\rangle$.
+Project onto the pattern sectors, apply this isometry on $S_\omega$,
+and send the trace of its orthogonal complement to
+$|0\rangle\langle0|$. This defines a CPTP map on the entire tensor
+input space. Discarding the pattern flag, its two replacement outputs
+are $|0\rangle\langle0|$ and
+$\sum_\omega\pi_\omega|q(c_K)\rangle\langle q(c_K)|$.
+
+For the reverse channel draw $\omega$ with probability $\pi_\omega$,
+independently of the input label. If $\dim S_\omega=2$, apply
+$V_\omega^*$ to the input qubit, inserting its image in that tensor
+sector. If $\dim S_\omega=1$, prepare the common vector by a constant
+channel. Their mixture is CPTP. Its first replacement label is exact;
+its second error is bounded by
+$$
+ e_N=\mathbb E\,T\bigl(|q(c_K)\rangle\langle q(c_K)|,
+                         |q(c_*)\rangle\langle q(c_*)|\bigr).
+\tag{1138.19}
+$$
+The same bound applies to the forward second label. One-dimensional
+sectors contribute zero reverse error, so they cause no exception.
+
+For $\ell>0$ the proof of Theorem 1138.2 gives $c_K\to c_*$ in
+probability, including $c_*=0$. Bounded continuity implies $e_N\to0$.
+For $\ell=0$, (1138.17) bounds $e_N$ by
+$\sqrt{Nw\delta_\psi}\to0$. Contractivity and (1138.15) therefore
+bound each label error for the actual pair, in either direction,
+by $NB+e_N\to0$. The maps depend on the known pair and its parameters,
+and never on its unknown hypothesis label. $\square$
+
+The limiting experiments have an exact order. If
+$\ell_1\ge\ell_2$ and $\ell_2<\infty$, put
+$c_j=e^{-\ell_j/2}$. Choose auxiliary unit vectors with overlap
+$c_1/c_2$. Mapping the two input vectors at overlap $c_1$ to the
+two output vectors at overlap $c_2$ tensored with these auxiliary
+vectors preserves their Gram matrix. It extends to an isometry on
+their span; tracing out the auxiliary system gives a CPTP map
+$\mathcal E_{\ell_1}\to\mathcal E_{\ell_2}$. If
+$\ell_2=\infty$ both experiments are the same orthogonal pair.
+For $\ell_1>\ell_2$, every reverse simulation has maximum label-wise
+trace-distance error at least
+$$
+ R(\ell_2)-R(\ell_1)>0,
+$$
+by trace-distance contraction and the triangle inequality. Thus the
+order is strict, including both limiting endpoints.
+
+Finally, even the actual sources and losses can be identical between
+two sequences. Fix $a\in(0,1)$, $t_N=N^{-2}$, $\lambda>0$ and distinct
+finite $s_1,s_2>0$. Set
+$\epsilon_{j,N}^2=t_N/[(1-t_N)s_j]$. Choose $\chi_{j,N}>0$ to solve
+$\Delta_{j,N}=\lambda/N$ exactly. In (1138.10) each integrand is a
+strictly increasing continuous function of $\chi^2$ on $[0,1/64]$;
+the loss starts at zero and its quadratic coefficient tends to
+$a h_1(s_j)>0$. Existence and uniqueness follow for all sufficiently
+large $N$, and $\chi_{j,N}\to0$.
+Both sequences then have the same $\rho_N=p\otimes\tau_N$, the same
+one-copy loss, and the same environmental marginal. Each reference
+has its own actual marginal $Q_{\epsilon_{j,N}}$ as required by
+(1138.2). Since $NB_N\to0$, their limiting experiments are
+$\mathcal E_{\lambda F(s_j)}$, which have distinct risks and are
+strictly ordered. This conclusion concerns the actual ordinary
+Petz returns, rather than only a Hessian norm comparison.
+
