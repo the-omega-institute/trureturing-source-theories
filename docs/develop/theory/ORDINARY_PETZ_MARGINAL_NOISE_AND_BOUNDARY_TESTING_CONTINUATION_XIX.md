@@ -3824,3 +3824,104 @@ The research proof states $x>0$. Extending its quantifier to every faithful refe
 These are repository-derived ordinary mathematical results. Formal Lean acceptance remains unclaimed. An independent third displacement in the real $xz$ plane, arbitrary original coherent environments and the unrestricted ordinary Petz coefficient remain outside the source scope proved here. Two-phase attainment describes an optimizer over original laws at fixed $A,B,m$. A compression channel for a prescribed law requires a separate argument.
 
 ## 追加锚（本行以下为增补区）
+
+## 1105. Lower circle envelope and the full physical one-copy risk interval
+
+Use Euclidean norms and unhalved trace norms. The upper circle envelope and finite-reference determinant argument used below are from XIX §1097 at commit `4856f0c93b931641177010912fe0220803a16759`. The lower envelope is the complementary assertion proved here.
+
+**Theorem 1105.1 (Lower circle envelope).** Let $a\in\mathbb R^3$, $B\in\mathbb R^{3\times2}$, $|\mu|<1$, and $g(z)=|a+Bz|$ for $z\in\mathbb R^2$, $|z|=1$. Write
+$$
+M=[a\ B],\quad S=M^{\mathsf T}M,\quad J=\operatorname{diag}(-1,1,1),\qquad
+\gamma_i=\lambda_i(BB^{\mathsf T}-aa^{\mathsf T}),\quad i=1,2,3,
+$$
+with eigenvalues ordered decreasingly. Then $\gamma_2\ge0$ and
+$$
+\boxed{\min_{\mathbb Ez=\mu}\mathbb E g(z)
+=\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_2}.}
+\tag{1105.1}
+$$
+The domain consists of all finite probability laws on the circle. A law on two distinct endpoints of a chord through $\mu$, with both weights positive, attains the minimum. If $S>0$ and the two positive roots of $\det(S-\gamma J)=0$ are distinct, the minimizing probability measure is unique. At $|\mu|=1$ the only law is the point mass at $\mu$.
+
+*Proof.* First take $S>0$. The symmetric matrix $T=S^{-1/2}JS^{-1/2}$ has two positive eigenvalues and one negative. Put $\gamma=1/\lambda_{\max}(T)$. Then
+$$
+C=S-\gamma J=S^{1/2}(I-\gamma T)S^{1/2}\ge0
+$$
+is singular. The roots of $\det(S-\gamma J)=0$ are the eigenvalues of $S^{1/2}JS^{1/2}=T^{-1}$. Its characteristic polynomial equals that of $MJM^{\mathsf T}$ by the matrix product identity. Thus $\gamma$ is its smaller positive eigenvalue, namely $\gamma_2$.
+
+For $v=(1,\mu)^{\mathsf T}$ and $u_z=(1,z)^{\mathsf T}$, the circle identity $u_z^{\mathsf T}Ju_z=0$ gives $g(z)=|C^{1/2}u_z|$. Jensen gives $\mathbb Eg\ge|C^{1/2}v|$, whose square is the expression in (1105.1).
+
+Choose $0\ne k=(k_0,k')\in\ker C$. Since $k^{\mathsf T}Sk=\gamma k^{\mathsf T}Jk>0$, $|k'|>|k_0|$. Hence $d=k'-k_0\mu\ne0$. Let $\mu+t_\pm d$ be its circle intersections, with $t_-<0<t_+$. Along this chord
+$$
+u_z=(1-tk_0)v+tk.
+$$
+The scale $1-tk_0$ is strictly positive: it is one at $t=0$, and a zero, when $k_0\ne0$, would give the exterior point $z=k'/k_0$. Thus the weights $t_+/(t_+-t_-)$ and $-t_-/(t_+-t_-)$ attain equality. Also $C^{1/2}v\ne0$, since every nonzero kernel vector has positive $J$ form, whereas $v^{\mathsf T}Jv<0$. When the two positive roots are distinct, $\ker C=\mathbb Rk$. Equality in the Euclidean triangle inequality forces every positively weighted $u_z$ into $\{\alpha v+\beta k:\alpha\ge0\}$; its first-coordinate-one slice is precisely this chord. Its two endpoints and mean determine the law uniquely, up to labels and repeated copies of the same atom.
+
+For singular $S$, use $S+\delta I$. Its circle function is $\sqrt{g^2+2\delta}$, differing uniformly from $g$ by at most $\sqrt{2\delta}$. Therefore its finite-law minimum converges uniformly in $\mu$ to the infimum for $g$. The ordered eigenvalues of $(S+\delta I)^{1/2}J(S+\delta I)^{1/2}$ converge to those of $S^{1/2}JS^{1/2}$, which have the same characteristic polynomial as $MJM^{\mathsf T}$ even when singular. This proves the value in (1105.1) and $\gamma_2\ge0$. Normalize the attaining chord directions and take a subsequence in the compact circle. At a fixed interior mean, endpoints and positive weights depend continuously on direction, so their limit is a two-point attainer. This includes zero functions, vanishing envelope values and degenerate limiting kernels. Strict convexity of the disk proves the boundary-mean assertion. $\square$
+
+Together with §1097.1, the full attained set is
+$$
+\left[\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_2},\;
+\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_1}\right].
+\tag{1105.2}
+$$
+Indeed chord value is continuous in its direction, and both extrema have chord attainments. Connectedness of the direction circle gives every intermediate value with two distinct phases and positive weights.
+
+**Corollary 1105.2 (Actual phase-flag Petz risks).** Fix any qubit density $A$, any faithful qubit density $R$, and any $0\le m<1$. For each finite law $\pi_j>0$, $\sum_j\pi_j=1$, $|z_j|=1$, $\sum_j\pi_jz_j=m$, put $V_z=\operatorname{diag}(1,z)$ and
+$$
+\rho_\pi=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_\pi=\bigoplus_j\pi_jV_{z_j}RV_{z_j}^*.
+$$
+The actual channel is partial trace over the flags. With $\Phi_m$ denoting multiplication of off-diagonal entries by $m$, define
+$$
+P=\Phi_m(A),\quad Q=\Phi_m(R)>0,\quad L=Q^{-1/2}PQ^{-1/2},
+$$
+$$
+T_z=R^{1/2}V_z^*LV_zR^{1/2},\qquad
+Y_\pi=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+Here $Y_\pi$ is the whole ordinary Petz return for this actual reference and channel. No block is renormalized. Write the Bloch vector of $A-T_z$ as $a+B(\Re z,\Im z)^{\mathsf T}$, using $(\operatorname{Tr}XH,\operatorname{Tr}YH,\operatorname{Tr}ZH)$ for a Hermitian $H$, with $Y_{01}=-i$. Define $\gamma_i$ as in Theorem 1105.1 and set $b=|a+B(m,0)^{\mathsf T}|^2$. Over all such finite physical laws the exact set of optimal equal-prior, one-copy source-versus-own-return risks is
+$$
+\boxed{\left[\frac12-\frac14\sqrt{b+(1-m^2)\gamma_1},\;
+\frac12-\frac14\sqrt{b+(1-m^2)\gamma_2}\right].}
+\tag{1105.3}
+$$
+Every point is realized by two actual flags and their actual Helstrom measurement.
+
+*Proof.* The positive unital map
+$$
+H\longmapsto Q^{-1/2}\Phi_m(R^{1/2}HR^{1/2})Q^{-1/2}
+$$
+sends $R^{-1/2}AR^{-1/2}$ to $L$. Its extremal eigenvalue bounds imply that, for every unit phase $z$, the difference $R^{-1/2}AR^{-1/2}-V_z^*LV_z$ has a nonnegative and a nonpositive Rayleigh value. In dimension two its determinant is nonpositive, as is $\det(A-T_z)$ by congruence. This is the finite-reference argument of §1097. Thus $\|A-T_z\|_1$ equals the length of its affine Bloch vector, including singular sources. Trace-norm additivity gives $e_\pi=\|\rho_\pi-Y_\pi\|_1=\sum_j\pi_j\|A-T_{z_j}\|_1$. Apply (1105.2) and Helstrom's formula $R_{\rm opt}=1/2-e_\pi/4$. On flag $j$, the effect deciding source is $V_{z_j}\mathbf1_{(0,\infty)}(A-T_{z_j})V_{z_j}^*$.
+
+For every law the source and reference retained marginals are exactly $P,Q$, and their two environmental marginals both equal $\operatorname{diag}(\pi_j)$. Their true relative-entropy loss is the fixed finite quantity
+$$
+\Delta=D(A\Vert R)-D(P\Vert Q).
+$$
+The environmental law can vary between experiments. The return keeps its actual environmental weights $\pi_j\operatorname{Tr}T_{z_j}$ and actual retained marginal; its total trace is exactly $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$. Thus (1105.3) optimizes phase laws at the fixed actual retained pair and loss. A prescribed environmental law imposes an additional restriction. If $\gamma_2>0$, the lower residual strictly exceeds its barycentric norm $\sqrt b$, so that norm cannot even be approached by admissible finite laws. $\square$
+
+**Example 1105.3 (A strict faithful finite-reference fixture).** Take
+$$
+R=(I+\tfrac35X)/2,\qquad A=(I+\tfrac12Z)/2,\qquad m=25/39.
+$$
+Here $\sqrt{1-(3/5)^2}=4/5$, $\sqrt{1-m^2(3/5)^2}=12/13$, and exact physical multiplication gives
+$$
+a=(-169/240,0,1/15)^{\mathsf T},\qquad
+B=\begin{pmatrix}65/144&0\\0&-13/36\\0&0\end{pmatrix}.
+$$
+Consequently
+$$
+\det S=\frac{28561}{241864704}>0,\quad
+\gamma_1=\frac{169}{1296},\quad
+\gamma_2=\frac{\sqrt{24029041}-4804}{32400},\qquad
+0<\gamma_2<\gamma_1.
+$$
+The strict inequalities follow from $4804^2<24029041<9029^2$. The residual endpoints are
+$$
+e_{\min}=\frac{4\sqrt{8857}+7\sqrt{2713}}{1755},\qquad
+e_{\max}=\sqrt{19/75}.
+$$
+The minimum uses phases $1,-1$ with weights $32/39,7/39$, and the maximum uses $m\pm i\sqrt{1-m^2}$ with equal weights. To check these identifications directly, the squared branch norm, as a quadratic in $c=\Re z$, has $4q_2q_0-q_1^2=-1183/5400<0$, so its positive square root is strictly concave in $c$. Both retained marginals and $\Delta=\log(15/13)$ remain fixed. The actual returned branch trace is $169/144-13c/48$; for the antipodal law its environmental weights are $20/27,7/27$. The attained risk interval is approximately $[0.3741694261,0.3944370642]$. Both strict lower separation and nontrivial interval therefore occur in the same faithful finite-reference experiment.
+
+The lower-envelope proof and fixture are ordinary mathematical arguments, independently replayed with exact symbolic algebra and supplementary numerical checks. The upper envelope, determinant mechanism and physical Helstrom interpretation retain their attribution to §1097; no unrestricted ordinary-Petz coefficient or fixed-environment compression theorem is asserted.
+
+## 追加锚（本行以下为增补区）
