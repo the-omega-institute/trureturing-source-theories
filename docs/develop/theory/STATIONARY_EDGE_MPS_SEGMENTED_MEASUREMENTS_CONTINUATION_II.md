@@ -1277,3 +1277,271 @@ The three manuscript hashes embedded in the certificates agree exactly with thei
 The general modulus, positive coupling, and residual estimates hold with the quantifiers stated above; the attained numerical guarantee is finite, at exactly $h=1$ and the stated true supply. Finitely many $q=2^{-m}$ tests do not establish any new fixed-$s$ asymptotic interval: $m\log2/T$ at a tested finite $T$ is not such an interval. The retained spectral estimate needed for a universal $E+s$ rate at arbitrary fixed contrast remains open. No physical counterexample, new full-rate minimax theorem, Lean/kernel verification, external review, or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 105. Classical logistic Schur bounds in the original Sylvester floor transfer
+
+This section extends §104 at Theory commit `4c87724bcbb9f6807104ba8dfe3ca3d8bd1f9f55`. All logarithms are natural. The general multiplier estimate has classical antecedents described in §105.5; the application here replaces the logarithmic coefficient in (104.2) by an iterated logarithm. Sharpness below concerns the two Sylvester factors over general positive matrices, with dimension and ridge allowed to vary. It does not assert sharpness for stationary MPS mixtures or for their amplitude derivative.
+
+### 105.1. An explicit bound for both ordered factors
+
+Let $A,C\succeq0$ be finite matrices on the same real or complex Hilbert space, $q>0$, and $M=\max(\|A\|,\|C\|)$. Keep exactly the ordered factors from §104:
+
+$$
+B_A=\int_0^\infty Ae^{-tA}e^{-tC}e^{-qt}\,dt,\qquad
+B_C=\int_0^\infty e^{-tA}e^{-tC}Ce^{-qt}\,dt.
+\tag{105.1}
+$$
+
+Define
+
+$$
+L=\log(1+2M/q),\qquad
+K_0=\frac12+\frac{1+\log\coth(\pi/2)}{\pi},\qquad
+b_*(q,M)=\min\left\{1+\log(1+M/q),\ K_0+\frac{\log(1+L)}{\pi}\right\}.
+\tag{105.2}
+$$
+
+The exact expression defines $K_0$; its decimal value is approximately $0.8458378652$.
+
+**Theorem 105.1 (Ordered Sylvester factors).** The factors in (105.1) obey
+
+$$
+\max(\|B_A\|,\|B_C\|)\le b_*(q,M).
+\tag{105.3}
+$$
+
+When $M=0$ both factors are zero. The coefficient $1/\pi$ in this upper bound is explicit, but is not claimed optimal.
+
+*Proof.* Choose an $A$ eigenbasis on the left and a $C$ eigenbasis on the right, with eigenvalues $\lambda_i,\mu_j\in[0,M]$ and unitary overlap matrix $R$. The mixed-basis entries of $B_A$ are
+
+$$
+\frac{\lambda_i}{\lambda_i+\mu_j+q}R_{ij}
+=\theta_i f(s_i-t_j)R_{ij},\qquad
+\theta_i=\frac{\lambda_i}{\lambda_i+q/2},\quad
+s_i=\log(\lambda_i+q/2),\quad t_j=\log(\mu_j+q/2),\quad
+f(x)=\frac1{1+e^{-x}}.
+\tag{105.4}
+$$
+
+Both log spectra lie in $[\log(q/2),\log(M+q/2)]$, an interval of length $L$. Subtract its midpoint from both spectra, and call the resulting diagonal matrices $S,T$; their norms are at most $L/2$.
+
+The absolutely convergent scalar representation is
+
+$$
+f(x)=\frac12+\int_0^\infty\frac{\sin(tx)}{\sinh(\pi t)}\,dt.
+\tag{105.5}
+$$
+
+Indeed $1/\sinh(\pi t)=2\sum_{k\ge0}e^{-(2k+1)\pi t}$. The bound $|\sin(tx)|\le\min(1,|x|t)$ makes the absolute integral finite and justifies summing under the integral. Integration gives $2\sum_{k\ge0}x/[((2k+1)\pi)^2+x^2]$. Differentiating the locally convergent product $\cosh(x/2)=\prod_{k\ge0}(1+x^2/[((2k+1)\pi)^2])$ identifies this sum as $\tfrac12\tanh(x/2)=f(x)-\tfrac12$.
+
+For an arbitrary rectangular matrix $Y$ between these spectral spaces, the sine multiplier is
+
+$$
+\frac{e^{itS}Ye^{-itT}-e^{-itS}Ye^{itT}}{2i}.
+$$
+
+Its norm is at most $\|Y\|$ by unitarity. Each of the two exponentiated expressions equals $Y$ at $t=0$ and has derivative norm at most $(\|S\|+\|T\|)\|Y\|\le L\|Y\|$. Their difference divided by $2i$ therefore also has norm at most $tL\|Y\|$. Consequently
+
+$$
+\|f(s_i-t_j)Y_{ij}\|\le
+\left[\frac12+\int_0^\infty\frac{\min(1,tL)}{\sinh(\pi t)}\,dt\right]\|Y\|.
+\tag{105.6}
+$$
+
+For $L>0$, the integral on $(0,1)$ is at most
+
+$$
+\frac1\pi\int_0^1\frac{\min(1,tL)}t\,dt
+=\begin{cases}L/\pi,&L\le1,\\(1+\log L)/\pi,&L\ge1,\end{cases}
+\le\frac{1+\log(1+L)}\pi.
+$$
+
+The remaining integral is at most $\int_1^\infty dt/\sinh(\pi t)=\pi^{-1}\log\coth(\pi/2)$. Formula (105.6), $\|R\|=1$, and $\|\operatorname{diag}\theta\|\le1$ give the second bound in (105.2); $L=0$ is immediate. For the first bound, when $M>0$ use $\|Ae^{-tA}\|\le\min(M,1/t)$ and $\|e^{-tC}\|\le1$. Integrating to $1/M$ costs at most one. On the tail use $e^{-qt}\le(1+qt)^{-1}$ to obtain $\int_{1/M}^\infty dt/[t(1+qt)]=\log(1+M/q)$. Finally $B_C(A,C)^\ast=B_A(C,A)$, so the same two bounds hold for the original second factor without commuting $A$ with $C$. $\square$
+
+### 105.2. Faithful equal-trace witnesses for sharp order
+
+**Proposition 105.2 (Unrestricted sharp order).** For each integer $n\ge2$, there are real positive definite $2n\times2n$ matrices $A_n,C_n$, of trace one and identical spectra, and a ridge $q_n>0$, such that, with $M_n=\max(\|A_n\|,\|C_n\|)$,
+
+$$
+\begin{aligned}
+\|B_A(A_n,C_n;q_n)\|&\ge
+\frac{\tanh(1/2)}{2\pi}
+\left(H_{n-1}-\frac{n-1}n\right),\\
+\log(1+2M_n/q_n)&=n-1+\log2.
+\end{aligned}
+\tag{105.7}
+$$
+
+Here $H_m=\sum_{k=1}^m1/k$. Thus the order $\log(1+\log(1+M/q))$ in (105.3) cannot be replaced by a bounded function uniformly over these general matrices. Swapping $A_n,C_n$ gives the same conclusion separately for $B_C$. The normalized witnesses use varying $q_n$, not a fixed positive ridge.
+
+*Proof.* Initially take $q=1$. Index rows and columns by $0,\ldots,n-1$, let $X_{ij}=1/(i-j)$ off the diagonal and $X_{ii}=0$, and set $W=X/\pi$. The matrix $X$ is a finite compression of convolution on $\ell^2(\mathbb Z)$ with coefficients $1/k$ for $k\ne0$ and zero at $k=0$. Its Fourier multiplier is, up to the Fourier sign convention, $i(\pi-x)$ on $(0,2\pi)$: this follows from $\sum_{k\ge1}\sin(kx)/k=(\pi-x)/2$. Parseval gives $\|X\|\le\pi$, so $W$ is a real contraction.
+
+Use the explicit Halmos dilation
+
+$$
+R=\begin{pmatrix}W&(I-WW^{\mathsf T})^{1/2}\\
+(I-W^{\mathsf T}W)^{1/2}&-W^{\mathsf T}\end{pmatrix}.
+\tag{105.8}
+$$
+
+The identity $W(I-W^{\mathsf T}W)^{1/2}=(I-WW^{\mathsf T})^{1/2}W$ follows from a singular value decomposition, and multiplication then gives $RR^{\mathsf T}=I$. Thus $R$ is real orthogonal with upper-left block $W$.
+
+Let $\Delta$ be diagonal with its first $n$ entries $e^i-1/2$, $0\le i<n$, and its last $n$ entries $1/2$. Set $A=\Delta$, $C=R\Delta R^{\mathsf T}$. All eigenvalues on the full dilation space are at least $1/2$; there are no zero auxiliary modes. Both traces are exactly
+
+$$
+\tau_n=\sum_{i=0}^{n-1}e^i=\frac{e^n-1}{e-1},\qquad M=e^{n-1}-1/2.
+$$
+
+The upper-left compression of the mixed-basis matrix for $B_A$ is $D_\theta Z$, where
+
+$$
+Z_{ij}=f(i-j)W_{ij},\qquad
+\theta_i=1-\tfrac12e^{-i}\ge\tfrac12.
+$$
+
+For the real unit vector $e=n^{-1/2}(1,\ldots,1)^{\mathsf T}$, pairing the two off-diagonals at distance $k$ gives the exact identity
+
+$$
+e^{\mathsf T}Ze=\frac1\pi\sum_{k=1}^{n-1}
+\left(1-\frac kn\right)\frac{f(k)-f(-k)}k
+=\frac1\pi\sum_{k=1}^{n-1}\left(1-\frac kn\right)\frac{\tanh(k/2)}k.
+$$
+
+It is at least $\tanh(1/2)[H_{n-1}-(n-1)/n]/\pi$. Compression cannot increase norm, and $\|D_\theta^{-1}\|\le2$, whence
+
+$$
+\|B_A\|\ge\|D_\theta Z\|\ge\tfrac12\|Z\|
+\ge\tfrac12|e^{\mathsf T}Ze|.
+$$
+
+Now divide $A,C,q$ by the same $\tau_n$, obtaining $A_n,C_n,q_n=1/\tau_n$. Substitution in (105.1), or its mixed-basis formula, shows both factors are unchanged by this common scaling. The matrices are faithful trace-one states, and $M_n/q_n=M$. Thus $\log(1+2M_n/q_n)=\log(2e^{n-1})$, proving (105.7). Since $H_{n-1}=\log n+O(1)$, the lower bound has the asserted order. $\square$
+
+This is the classical triangular-truncation mechanism: on successive exponential scales, $f(i-j)$ is a smoothed lower-triangular mask, and applying it to the bounded Hilbert-transform matrix exposes a harmonic sum. Faithfulness, trace normalization and real entries do not remove this mechanism for unrestricted matrices. No stationary MPS realization of these witnesses is supplied.
+
+### 105.3. Transfer through all six terms to the original real MPS floor
+
+**Theorem 105.3 (Improved amplitude modulus).** In the notation and with the full quantifiers of Theorem 104.1, let $M=\max_{i=0,1}(\|U_i\|_{\rm op}^2,\|V_i\|_{\rm op}^2)$, $\varepsilon_U=\|U_1-U_0\|_{\rm HS}$ and $\varepsilon_V=\|V_1-V_0\|_{\rm HS}$. The original floors satisfy
+
+$$
+\left|\sqrt{F_1(q)}-\sqrt{F_0(q)}\right|
+\le\sqrt q\,c_*(q,M)(\varepsilon_U+\varepsilon_V),\qquad
+c_*(q,M)=\frac34+\frac12b_*(q,M).
+\tag{105.9}
+$$
+
+In particular one may use
+
+$$
+c_*(q,M)\le\frac34+\frac{K_0}2+
+\frac1{2\pi}\log\!\left(1+\log(1+2M/q)\right).
+\tag{105.10}
+$$
+
+For $M=0$ the left side is zero. No rank lower bound is assumed.
+
+*Proof.* Interpolate the syntheses linearly on their original label spaces; their squared operator norms remain at most $M$. Put $J=U^\ast U$, $H=V^\ast V$, $\mathcal LX=JX+XH+qX$ and $X=\mathcal L^{-1}(U^\ast V)$. In singular bases,
+
+$$
+F(q)=\sum_{a,b}\frac{q^2\lambda_a\mu_b
+|\langle a_a,b_b\rangle|^2}{(\lambda_a+\mu_b+q)^2}
+=q^2\|X\|_{\rm HS}^2.
+\tag{105.11}
+$$
+
+Zero singular modes contribute zero. This is precisely (104.1), with the original common ridge.
+
+The integral $X=\int_0^\infty e^{-tJ}U^\ast Ve^{-tH}e^{-qt}\,dt$ and operator Cauchy–Schwarz give $\|X\|\le1/2$: the two square integrals are $J/(2J+q)\preceq I/2$ and $H/(2H+q)\preceq I/2$. The scalar inequalities $q^2\lambda/(\lambda+\mu+q)^2\le q/4$ and $q^2\mu/(\lambda+\mu+q)^2\le q/4$ also give
+
+$$
+q\|\mathcal L^{-1}(U^\ast Y)\|_{\rm HS}\le\frac{\sqrt q}2\|Y\|_{\rm HS},\qquad
+q\|\mathcal L^{-1}(ZV)\|_{\rm HS}\le\frac{\sqrt q}2\|Z\|_{\rm HS}.
+\tag{105.12}
+$$
+
+With $A=UU^\ast,C=VV^\ast$, moving $U,V$ through their own semigroups, without interchanging $A,C$, gives exactly
+
+$$
+UX=B_AV,\qquad XV^\ast=U^\ast B_C.
+$$
+
+Differentiating yields the six terms from §104. Their contributions after applying $q\mathcal L^{-1}$, using (105.12), are bounded as follows:
+
+$$
+\begin{array}{c|c}
+\text{term}&\text{bound divided by }\sqrt q\\\hline
+\dot U^\ast V&\|\dot U\|_{\rm HS}/2\\
+U^\ast\dot V&\|\dot V\|_{\rm HS}/2\\
+-\dot U^\ast UX=-\dot U^\ast B_AV&b_*\|\dot U\|_{\rm HS}/2\\
+-U^\ast\dot UX&\|\dot U\|_{\rm HS}/4\\
+-X\dot V^\ast V&\|\dot V\|_{\rm HS}/4\\
+-XV^\ast\dot V=-U^\ast B_C\dot V&b_*\|\dot V\|_{\rm HS}/2.
+\end{array}
+$$
+
+Thus $q\|\dot X\|_{\rm HS}\le\sqrt q(3/4+b_*/2)(\|\dot U\|_{\rm HS}+\|\dot V\|_{\rm HS})$. Integrate and use the reverse triangle inequality in (105.11). For the physical finite-dimensional range, even continuous prior label spaces reduce exactly to the finite spans of the ranges of $U_0^\ast,U_1^\ast$ and $V_0^\ast,V_1^\ast$. For general Hilbert–Schmidt syntheses the same statement follows by finite-rank approximation; $q>0$ bounds the Sylvester inverse throughout. $\square$
+
+Apply this theorem to the original real family
+
+$$
+M(W,\delta)=P+rQ+r(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T}),\quad
+P=\mathbf1\mathbf1^{\mathsf T}/3,\quad Q=I-P,\quad r=1/75,
+\quad\delta=0,h,\quad0<h\le1.
+$$
+
+The ordered real frame $W=(u_1,u_2)$ remains fixed throughout each true supply $(\ell_b)_{b=1}^B$, with positive integer lengths and $T=\sum_b\ell_b$. The priors of the two classes remain independent arbitrary Borel probability measures, including supply-dependent measures. Use the same priors and original sector label spaces for each approximation. In sector $z=((i_b,j_b))_b$, the actual path-vector coordinates are $3^{-B/2}$ times the product of all true transition square roots. Consequently their cross kernel stays
+
+$$
+3^{-B}\prod_{b=1}^B(G(M,N)^{\ell_b})_{i_bj_b},\qquad
+G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{105.13}
+$$
+
+All endpoint sectors, orientation weights, true block lengths, and stationary factors are retained. No sector is normalized and no frame is resampled. Formula (105.11) therefore transfers the bound to the actual real MPS floor, not to a surrogate denominator or endpoint experiment. The complex exponentials in the proof of (105.6) are only a tool for estimating a real matrix norm.
+
+For §85's Fourier approximants, the squared synthesis errors are its actual weighted amplitude errors. If these errors stay bounded, the trace-one original syntheses give $M\le(1+\max(\varepsilon_U,\varepsilon_V))^2$. At $q=e^{-sT}$, fixed $s\ge0$, the amplitude correction in (104.4) improves to
+
+$$
+\sqrt q\,O\bigl(1+\log(1+sT)\bigr)(\varepsilon_U+\varepsilon_V).
+\tag{105.14}
+$$
+
+Thus a retained-floor bound $e^{-(E+s)T+o(T)}$ still transfers at that same $s$ when $\varepsilon_U^2+\varepsilon_V^2\le e^{-ET+o(T)}$. A strict lower defect transfers when this correction is exponentially smaller. These are conditional consequences; the prefactor improvement does not prove a new retained spectral exponent. Haar Fourier deletion retains its existing squared-tail trace estimate. For §104's positive physical meshes, both original and mesh mixtures are trace one, hence $M\le1$; the certificate (104.7) remains valid with $e_q=\sqrt q\,c_*(q,1)(\varepsilon_0+\varepsilon_1)$. The residual, all mesh weights, and $\lambda+\mu+q$ remain unchanged. No new finite numerical floor or measurement guarantee is inferred here.
+
+### 105.4. A simple physical subfamily and the remaining structural question
+
+Take the legal supply consisting of $B=T$ true blocks, all of length one, at any fixed $0<h\le1$ in the same real family. Each endpoint sector has dimension one, since its physical basis label is just the edge $(i,j)$. A prior mixture is therefore diagonal in the original physical edge-word basis. More explicitly, its diagonal entry at the tuple of edges $w=((i_b,j_b))_b$ is
+
+$$
+a_w=3^{-B}\int\prod_{b=1}^BM(W,0)_{i_bj_b}\,d\pi_0(W),\qquad
+c_w=3^{-B}\int\prod_{b=1}^BM(W,h)_{i_bj_b}\,d\pi_1(W).
+$$
+
+These formulas retain the single shared frame, both original priors, and all stationary masses. The entries are positive and each state's trace is one. Since the two mixtures commute, the two factors are diagonal with entries $a_w/(a_w+c_w+q)$ and $c_w/(a_w+c_w+q)$, respectively. Their norms are at most one, uniformly in $T$, $q$, contrast and priors. This is an analytic physical example where the unrestricted growth is absent. It does not decide whether a uniform bound, or another improvement, holds for all legal supplies with longer coherent blocks. Conversely, Proposition 105.2 supplies no obstruction specific to those MPS mixtures.
+
+### 105.5. Attribution, repository boundary and reproducible checks
+
+A. B. Aleksandrov and V. V. Peller, *Estimates of operator moduli of continuity*, J. Funct. Anal. **261** (2011), 2741–2796, [DOI](https://doi.org/10.1016/j.jfa.2011.07.009), [arXiv:1104.3553v1, §4](https://arxiv.org/html/1104.3553v1#S4), is a direct antecedent, not merely a related perturbation theorem. Their kernel is
+
+$$
+g(s,t)=\frac{e^s-e^t}{e^s+e^t}=2f(s-t)-1.
+$$
+
+Their Theorems 4.2 and 4.4 give upper and lower order $\log(1+|J|)$ on $J\times J$; Theorems 4.7–4.9 express the resulting iterated-log bounds in the original positive spectral variables. Their Theorem 4.1 gives a uniform bound for nonoverlapping log intervals. Thus interlacing log spectra and separated positive/negative spectral components must not be confused: the absolute-value divided difference across $x>0$ and $-y<0$ is $(x-y)/(x+y)$, but its two positive log spectra can overlap. Equations (105.4)–(105.6) give a self-contained explicit constant for the logistic version. The iterated-log order itself is classical.
+
+The triangular-projection background is S. Kwapień and A. Pełczyński, *The main triangle projection in matrix spaces and its applications*, Studia Math. **34** (1970), 43–67, [publisher/DOI](https://doi.org/10.4064/sm-34-1-43-67). The Hilbert-transform/harmonic-sum argument in §105.2 is an explicit instance of that classical logarithmic norm-growth mechanism. Its orthogonal dilation and common-trace scaling verify the additional restrictions on the present general-matrix witnesses; they are not a claim of a new triangular-truncation theorem.
+
+The floor identity, six derivative terms, two ordered factorizations, and amplitude/positive-mesh couplings are reused from §104 of this volume at the stated pin. The read-only pinned continuation-II bytes have SHA-256 `e889a055d3b5f204b99f3187ccb8ab78bfdbbb4cb3668e4574b123506ac801b8`. The base model and original floor are from base §§1, 13–14, with the approximation boundary in continuation I §§83–85.
+
+Nearby main-repository Lean sources were inspected at `a622a3d3b2571a9fed0d1eeca54ae014c222e49b`: `PhysicalGram.physical_gram_from_exact_preparation` concerns exact stationary preparation and normalized residual Grams; `QuantumLogEnergy.spectralEntropy_add_traceNorm_sq_le_energy` concerns singular logarithmic energy; `FiniteSectorChannelOptimality.schur_upper` concerns a positive correlation Schur channel's diamond bound; `re_sum_inner_map_le_ky_fan_sum` and `sector_pair` concern rectangular/passive singular-value bounds; `PetzLogisticEvaluation.weighted_evaluation` and `PetzLogisticMatrixStrip.full_logistic_of_boundary_cross` concern weighted logistic energy and strip estimates. Their statements do not establish the operator-norm logistic multiplier bound or the stationary-MPS transfer proved here. In particular, a positive correlation kernel's Schur contraction does not apply to the generally nonsymmetric kernel in (105.4). This is source inspection, not a Lean build or kernel certification of §105.
+
+The companion `replay.py` is a small deterministic replay, seeded at 105, using Python 3, NumPy and SciPy:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B replay.py > replay.json
+```
+
+It reads §104 from the local Git object database at the exact Theory pin, with `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`. It checks the scalar constants in (105.12) with exact rational arithmetic; numerically checks (105.5)–(105.6), both ordered factors, all six derivative terms, the original spectral-floor identity, interpolation, and the faithful real Halmos witnesses in dimensions 4, 8, 16 and 32. Its output identifies the source, input-proof and replay hashes, library versions, check counts and floating residuals. Floating quadrature, eigenvalues and residual tolerances are reproducible consistency checks, not certified inequalities or substitutes for the analytic proofs above. The physical example of §105.4 is proved directly and needs no numerical search. The replay performs no build, publication or Git mutation.
+
+The present independent audit accepts the mathematical argument in `proof.txt`, with its unspecified additive constant made explicit, its sharpness restricted to order for general matrices, and its classical attribution supplied here. No external reviewer, oracle, new asymptotic MPS exponent, MPS lower witness, optimal leading constant, or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

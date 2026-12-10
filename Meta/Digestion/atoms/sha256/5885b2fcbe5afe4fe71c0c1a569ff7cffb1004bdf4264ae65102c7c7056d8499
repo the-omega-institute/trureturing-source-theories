@@ -1,0 +1,26 @@
+### 105.5. Attribution, repository boundary and reproducible checks
+
+A. B. Aleksandrov and V. V. Peller, *Estimates of operator moduli of continuity*, J. Funct. Anal. **261** (2011), 2741–2796, [DOI](https://doi.org/10.1016/j.jfa.2011.07.009), [arXiv:1104.3553v1, §4](https://arxiv.org/html/1104.3553v1#S4), is a direct antecedent, not merely a related perturbation theorem. Their kernel is
+
+$$
+g(s,t)=\frac{e^s-e^t}{e^s+e^t}=2f(s-t)-1.
+$$
+
+Their Theorems 4.2 and 4.4 give upper and lower order $\log(1+|J|)$ on $J\times J$; Theorems 4.7–4.9 express the resulting iterated-log bounds in the original positive spectral variables. Their Theorem 4.1 gives a uniform bound for nonoverlapping log intervals. Thus interlacing log spectra and separated positive/negative spectral components must not be confused: the absolute-value divided difference across $x>0$ and $-y<0$ is $(x-y)/(x+y)$, but its two positive log spectra can overlap. Equations (105.4)–(105.6) give a self-contained explicit constant for the logistic version. The iterated-log order itself is classical.
+
+The triangular-projection background is S. Kwapień and A. Pełczyński, *The main triangle projection in matrix spaces and its applications*, Studia Math. **34** (1970), 43–67, [publisher/DOI](https://doi.org/10.4064/sm-34-1-43-67). The Hilbert-transform/harmonic-sum argument in §105.2 is an explicit instance of that classical logarithmic norm-growth mechanism. Its orthogonal dilation and common-trace scaling verify the additional restrictions on the present general-matrix witnesses; they are not a claim of a new triangular-truncation theorem.
+
+The floor identity, six derivative terms, two ordered factorizations, and amplitude/positive-mesh couplings are reused from §104 of this volume at the stated pin. The read-only pinned continuation-II bytes have SHA-256 `e889a055d3b5f204b99f3187ccb8ab78bfdbbb4cb3668e4574b123506ac801b8`. The base model and original floor are from base §§1, 13–14, with the approximation boundary in continuation I §§83–85.
+
+Nearby main-repository Lean sources were inspected at `a622a3d3b2571a9fed0d1eeca54ae014c222e49b`: `PhysicalGram.physical_gram_from_exact_preparation` concerns exact stationary preparation and normalized residual Grams; `QuantumLogEnergy.spectralEntropy_add_traceNorm_sq_le_energy` concerns singular logarithmic energy; `FiniteSectorChannelOptimality.schur_upper` concerns a positive correlation Schur channel's diamond bound; `re_sum_inner_map_le_ky_fan_sum` and `sector_pair` concern rectangular/passive singular-value bounds; `PetzLogisticEvaluation.weighted_evaluation` and `PetzLogisticMatrixStrip.full_logistic_of_boundary_cross` concern weighted logistic energy and strip estimates. Their statements do not establish the operator-norm logistic multiplier bound or the stationary-MPS transfer proved here. In particular, a positive correlation kernel's Schur contraction does not apply to the generally nonsymmetric kernel in (105.4). This is source inspection, not a Lean build or kernel certification of §105.
+
+The companion `replay.py` is a small deterministic replay, seeded at 105, using Python 3, NumPy and SciPy:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B replay.py > replay.json
+```
+
+It reads §104 from the local Git object database at the exact Theory pin, with `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`. It checks the scalar constants in (105.12) with exact rational arithmetic; numerically checks (105.5)–(105.6), both ordered factors, all six derivative terms, the original spectral-floor identity, interpolation, and the faithful real Halmos witnesses in dimensions 4, 8, 16 and 32. Its output identifies the source, input-proof and replay hashes, library versions, check counts and floating residuals. Floating quadrature, eigenvalues and residual tolerances are reproducible consistency checks, not certified inequalities or substitutes for the analytic proofs above. The physical example of §105.4 is proved directly and needs no numerical search. The replay performs no build, publication or Git mutation.
+
+The present independent audit accepts the mathematical argument in `proof.txt`, with its unspecified additive constant made explicit, its sharpness restricted to order for general matrices, and its classical attribution supplied here. No external reviewer, oracle, new asymptotic MPS exponent, MPS lower witness, optimal leading constant, or official acceptance is claimed.
+

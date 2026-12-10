@@ -1,0 +1,21 @@
+### 105.1. An explicit bound for both ordered factors
+
+Let $A,C\succeq0$ be finite matrices on the same real or complex Hilbert space, $q>0$, and $M=\max(\|A\|,\|C\|)$. Keep exactly the ordered factors from §104:
+
+$$
+B_A=\int_0^\infty Ae^{-tA}e^{-tC}e^{-qt}\,dt,\qquad
+B_C=\int_0^\infty e^{-tA}e^{-tC}Ce^{-qt}\,dt.
+\tag{105.1}
+$$
+
+Define
+
+$$
+L=\log(1+2M/q),\qquad
+K_0=\frac12+\frac{1+\log\coth(\pi/2)}{\pi},\qquad
+b_*(q,M)=\min\left\{1+\log(1+M/q),\ K_0+\frac{\log(1+L)}{\pi}\right\}.
+\tag{105.2}
+$$
+
+The exact expression defines $K_0$; its decimal value is approximately $0.8458378652$.
+

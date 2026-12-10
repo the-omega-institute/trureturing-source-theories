@@ -1,0 +1,55 @@
+**Theorem 105.1 (Ordered Sylvester factors).** The factors in (105.1) obey
+
+$$
+\max(\|B_A\|,\|B_C\|)\le b_*(q,M).
+\tag{105.3}
+$$
+
+When $M=0$ both factors are zero. The coefficient $1/\pi$ in this upper bound is explicit, but is not claimed optimal.
+
+*Proof.* Choose an $A$ eigenbasis on the left and a $C$ eigenbasis on the right, with eigenvalues $\lambda_i,\mu_j\in[0,M]$ and unitary overlap matrix $R$. The mixed-basis entries of $B_A$ are
+
+$$
+\frac{\lambda_i}{\lambda_i+\mu_j+q}R_{ij}
+=\theta_i f(s_i-t_j)R_{ij},\qquad
+\theta_i=\frac{\lambda_i}{\lambda_i+q/2},\quad
+s_i=\log(\lambda_i+q/2),\quad t_j=\log(\mu_j+q/2),\quad
+f(x)=\frac1{1+e^{-x}}.
+\tag{105.4}
+$$
+
+Both log spectra lie in $[\log(q/2),\log(M+q/2)]$, an interval of length $L$. Subtract its midpoint from both spectra, and call the resulting diagonal matrices $S,T$; their norms are at most $L/2$.
+
+The absolutely convergent scalar representation is
+
+$$
+f(x)=\frac12+\int_0^\infty\frac{\sin(tx)}{\sinh(\pi t)}\,dt.
+\tag{105.5}
+$$
+
+Indeed $1/\sinh(\pi t)=2\sum_{k\ge0}e^{-(2k+1)\pi t}$. The bound $|\sin(tx)|\le\min(1,|x|t)$ makes the absolute integral finite and justifies summing under the integral. Integration gives $2\sum_{k\ge0}x/[((2k+1)\pi)^2+x^2]$. Differentiating the locally convergent product $\cosh(x/2)=\prod_{k\ge0}(1+x^2/[((2k+1)\pi)^2])$ identifies this sum as $\tfrac12\tanh(x/2)=f(x)-\tfrac12$.
+
+For an arbitrary rectangular matrix $Y$ between these spectral spaces, the sine multiplier is
+
+$$
+\frac{e^{itS}Ye^{-itT}-e^{-itS}Ye^{itT}}{2i}.
+$$
+
+Its norm is at most $\|Y\|$ by unitarity. Each of the two exponentiated expressions equals $Y$ at $t=0$ and has derivative norm at most $(\|S\|+\|T\|)\|Y\|\le L\|Y\|$. Their difference divided by $2i$ therefore also has norm at most $tL\|Y\|$. Consequently
+
+$$
+\|f(s_i-t_j)Y_{ij}\|\le
+\left[\frac12+\int_0^\infty\frac{\min(1,tL)}{\sinh(\pi t)}\,dt\right]\|Y\|.
+\tag{105.6}
+$$
+
+For $L>0$, the integral on $(0,1)$ is at most
+
+$$
+\frac1\pi\int_0^1\frac{\min(1,tL)}t\,dt
+=\begin{cases}L/\pi,&L\le1,\\(1+\log L)/\pi,&L\ge1,\end{cases}
+\le\frac{1+\log(1+L)}\pi.
+$$
+
+The remaining integral is at most $\int_1^\infty dt/\sinh(\pi t)=\pi^{-1}\log\coth(\pi/2)$. Formula (105.6), $\|R\|=1$, and $\|\operatorname{diag}\theta\|\le1$ give the second bound in (105.2); $L=0$ is immediate. For the first bound, when $M>0$ use $\|Ae^{-tA}\|\le\min(M,1/t)$ and $\|e^{-tC}\|\le1$. Integrating to $1/M$ costs at most one. On the tail use $e^{-qt}\le(1+qt)^{-1}$ to obtain $\int_{1/M}^\infty dt/[t(1+qt)]=\log(1+M/q)$. Finally $B_C(A,C)^\ast=B_A(C,A)$, so the same two bounds hold for the original second factor without commuting $A$ with $C$. $\square$
+

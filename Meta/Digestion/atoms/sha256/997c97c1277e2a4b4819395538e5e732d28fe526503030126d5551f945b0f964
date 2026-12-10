@@ -1,0 +1,87 @@
+**Theorem 105.3 (Improved amplitude modulus).** In the notation and with the full quantifiers of Theorem 104.1, let $M=\max_{i=0,1}(\|U_i\|_{\rm op}^2,\|V_i\|_{\rm op}^2)$, $\varepsilon_U=\|U_1-U_0\|_{\rm HS}$ and $\varepsilon_V=\|V_1-V_0\|_{\rm HS}$. The original floors satisfy
+
+$$
+\left|\sqrt{F_1(q)}-\sqrt{F_0(q)}\right|
+\le\sqrt q\,c_*(q,M)(\varepsilon_U+\varepsilon_V),\qquad
+c_*(q,M)=\frac34+\frac12b_*(q,M).
+\tag{105.9}
+$$
+
+In particular one may use
+
+$$
+c_*(q,M)\le\frac34+\frac{K_0}2+
+\frac1{2\pi}\log\!\left(1+\log(1+2M/q)\right).
+\tag{105.10}
+$$
+
+For $M=0$ the left side is zero. No rank lower bound is assumed.
+
+*Proof.* Interpolate the syntheses linearly on their original label spaces; their squared operator norms remain at most $M$. Put $J=U^\ast U$, $H=V^\ast V$, $\mathcal LX=JX+XH+qX$ and $X=\mathcal L^{-1}(U^\ast V)$. In singular bases,
+
+$$
+F(q)=\sum_{a,b}\frac{q^2\lambda_a\mu_b
+|\langle a_a,b_b\rangle|^2}{(\lambda_a+\mu_b+q)^2}
+=q^2\|X\|_{\rm HS}^2.
+\tag{105.11}
+$$
+
+Zero singular modes contribute zero. This is precisely (104.1), with the original common ridge.
+
+The integral $X=\int_0^\infty e^{-tJ}U^\ast Ve^{-tH}e^{-qt}\,dt$ and operator Cauchy–Schwarz give $\|X\|\le1/2$: the two square integrals are $J/(2J+q)\preceq I/2$ and $H/(2H+q)\preceq I/2$. The scalar inequalities $q^2\lambda/(\lambda+\mu+q)^2\le q/4$ and $q^2\mu/(\lambda+\mu+q)^2\le q/4$ also give
+
+$$
+q\|\mathcal L^{-1}(U^\ast Y)\|_{\rm HS}\le\frac{\sqrt q}2\|Y\|_{\rm HS},\qquad
+q\|\mathcal L^{-1}(ZV)\|_{\rm HS}\le\frac{\sqrt q}2\|Z\|_{\rm HS}.
+\tag{105.12}
+$$
+
+With $A=UU^\ast,C=VV^\ast$, moving $U,V$ through their own semigroups, without interchanging $A,C$, gives exactly
+
+$$
+UX=B_AV,\qquad XV^\ast=U^\ast B_C.
+$$
+
+Differentiating yields the six terms from §104. Their contributions after applying $q\mathcal L^{-1}$, using (105.12), are bounded as follows:
+
+$$
+\begin{array}{c|c}
+\text{term}&\text{bound divided by }\sqrt q\\\hline
+\dot U^\ast V&\|\dot U\|_{\rm HS}/2\\
+U^\ast\dot V&\|\dot V\|_{\rm HS}/2\\
+-\dot U^\ast UX=-\dot U^\ast B_AV&b_*\|\dot U\|_{\rm HS}/2\\
+-U^\ast\dot UX&\|\dot U\|_{\rm HS}/4\\
+-X\dot V^\ast V&\|\dot V\|_{\rm HS}/4\\
+-XV^\ast\dot V=-U^\ast B_C\dot V&b_*\|\dot V\|_{\rm HS}/2.
+\end{array}
+$$
+
+Thus $q\|\dot X\|_{\rm HS}\le\sqrt q(3/4+b_*/2)(\|\dot U\|_{\rm HS}+\|\dot V\|_{\rm HS})$. Integrate and use the reverse triangle inequality in (105.11). For the physical finite-dimensional range, even continuous prior label spaces reduce exactly to the finite spans of the ranges of $U_0^\ast,U_1^\ast$ and $V_0^\ast,V_1^\ast$. For general Hilbert–Schmidt syntheses the same statement follows by finite-rank approximation; $q>0$ bounds the Sylvester inverse throughout. $\square$
+
+Apply this theorem to the original real family
+
+$$
+M(W,\delta)=P+rQ+r(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T}),\quad
+P=\mathbf1\mathbf1^{\mathsf T}/3,\quad Q=I-P,\quad r=1/75,
+\quad\delta=0,h,\quad0<h\le1.
+$$
+
+The ordered real frame $W=(u_1,u_2)$ remains fixed throughout each true supply $(\ell_b)_{b=1}^B$, with positive integer lengths and $T=\sum_b\ell_b$. The priors of the two classes remain independent arbitrary Borel probability measures, including supply-dependent measures. Use the same priors and original sector label spaces for each approximation. In sector $z=((i_b,j_b))_b$, the actual path-vector coordinates are $3^{-B/2}$ times the product of all true transition square roots. Consequently their cross kernel stays
+
+$$
+3^{-B}\prod_{b=1}^B(G(M,N)^{\ell_b})_{i_bj_b},\qquad
+G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{105.13}
+$$
+
+All endpoint sectors, orientation weights, true block lengths, and stationary factors are retained. No sector is normalized and no frame is resampled. Formula (105.11) therefore transfers the bound to the actual real MPS floor, not to a surrogate denominator or endpoint experiment. The complex exponentials in the proof of (105.6) are only a tool for estimating a real matrix norm.
+
+For §85's Fourier approximants, the squared synthesis errors are its actual weighted amplitude errors. If these errors stay bounded, the trace-one original syntheses give $M\le(1+\max(\varepsilon_U,\varepsilon_V))^2$. At $q=e^{-sT}$, fixed $s\ge0$, the amplitude correction in (104.4) improves to
+
+$$
+\sqrt q\,O\bigl(1+\log(1+sT)\bigr)(\varepsilon_U+\varepsilon_V).
+\tag{105.14}
+$$
+
+Thus a retained-floor bound $e^{-(E+s)T+o(T)}$ still transfers at that same $s$ when $\varepsilon_U^2+\varepsilon_V^2\le e^{-ET+o(T)}$. A strict lower defect transfers when this correction is exponentially smaller. These are conditional consequences; the prefactor improvement does not prove a new retained spectral exponent. Haar Fourier deletion retains its existing squared-tail trace estimate. For §104's positive physical meshes, both original and mesh mixtures are trace one, hence $M\le1$; the certificate (104.7) remains valid with $e_q=\sqrt q\,c_*(q,1)(\varepsilon_0+\varepsilon_1)$. The residual, all mesh weights, and $\lambda+\mu+q$ remain unchanged. No new finite numerical floor or measurement guarantee is inferred here.
+

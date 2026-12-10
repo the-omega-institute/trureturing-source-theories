@@ -1,0 +1,11 @@
+### 105.4. A simple physical subfamily and the remaining structural question
+
+Take the legal supply consisting of $B=T$ true blocks, all of length one, at any fixed $0<h\le1$ in the same real family. Each endpoint sector has dimension one, since its physical basis label is just the edge $(i,j)$. A prior mixture is therefore diagonal in the original physical edge-word basis. More explicitly, its diagonal entry at the tuple of edges $w=((i_b,j_b))_b$ is
+
+$$
+a_w=3^{-B}\int\prod_{b=1}^BM(W,0)_{i_bj_b}\,d\pi_0(W),\qquad
+c_w=3^{-B}\int\prod_{b=1}^BM(W,h)_{i_bj_b}\,d\pi_1(W).
+$$
+
+These formulas retain the single shared frame, both original priors, and all stationary masses. The entries are positive and each state's trace is one. Since the two mixtures commute, the two factors are diagonal with entries $a_w/(a_w+c_w+q)$ and $c_w/(a_w+c_w+q)$, respectively. Their norms are at most one, uniformly in $T$, $q$, contrast and priors. This is an analytic physical example where the unrestricted growth is absent. It does not decide whether a uniform bound, or another improvement, holds for all legal supplies with longer coherent blocks. Conversely, Proposition 105.2 supplies no obstruction specific to those MPS mixtures.
+
