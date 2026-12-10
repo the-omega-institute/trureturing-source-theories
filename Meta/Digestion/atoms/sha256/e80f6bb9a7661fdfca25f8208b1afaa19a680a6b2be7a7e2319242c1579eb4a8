@@ -1,0 +1,92 @@
+**Corollary 1123.2 (A single true neighborhood for every retained population, coherence and reference ratio).** Fix $0<\xi<1/2$. There is one $\delta_\xi>0$ such that, in the physical experiment of Theorem 1123.1,
+$$
+ N_e\le6\Delta_e
+ \quad\text{for every}\quad
+ a\in[0,1],\quad r\in[\xi,1-\xi],\quad
+ 0<e\le1,\quad R<\delta_\xi,
+\tag{1123.10}
+$$
+with every allowed retained coherence and every reference phase. The inequality is strict if $\Delta_e>0$, and six is optimal. More precisely, for each fixed $e_1>0$ there are $\delta_{\xi,e_1},\kappa_{\xi,e_1}>0$ such that throughout $e\in[e_1,1]$ and $R<\delta_{\xi,e_1}$ one has
+$N_e\le(6-\kappa_{\xi,e_1})\Delta_e$, uniformly up to both retained-population endpoints. For small $e$, the stronger weighted conclusion (1123.1) holds.
+
+*Proof.* Theorem 1123.1 supplies the interval near $e=0$. We prove the stated uniform strict coefficient on an arbitrary compact reference-ratio interval $[e_1,1]$, using the relative remainder of §1120.1. It is enough initially to treat pure retained states, and all constants below are independent of their unit vector $\psi=(\sqrt a,\sqrt q)$, including $a=0,1$.
+
+Use $Q_0=\operatorname{diag}(e^2,1)$. The actual reference, without an auxiliary displacement parameter, has the exact representation
+$$
+ M_+=rQ_0+mA,\qquad M_-=(1-r)Q_0-mA,
+$$
+where
+$$
+ A=\frac1m
+ \begin{pmatrix}
+ e^2[u+t^2(1-2r-u-f)]&et\sqrt{d(1-d)}\,e^{-\mathrm i\phi}\\
+ et\sqrt{d(1-d)}\,e^{\mathrm i\phi}&f
+ \end{pmatrix},\qquad \|A\|\le C_{\xi}R.
+\tag{1123.11}
+$$
+Write $A_{00}=e^2\widetilde U$, $A_{11}=\widetilde V$ and $A_{10}=e(z+\mathrm iw)$. Set $X=\sqrt a\,\widetilde U$, $Y=\sqrt q\,\widetilde V$. For this actual increment define $F$ by the log-resolvent integral in §1120 and $B$ by (1120.2). Thus (1120.1)–(1120.4) are identities and inequalities for the quadratic forms of this very increment; its first return error is $2m\sqrt B$.
+
+We first show that $B\le(6-\eta)F$ uniformly on $[e_1,1]$ for some $\eta>0$. On any compact subinterval below one, (1120.3)–(1120.4) give
+$$
+ 6F-B\ge c_{12}(X^2+Y^2+z^2+w^2).
+$$
+Indeed $aK_a+qK_q\ge\min(K_a,K_q)>0$, and the two completed-square shifts have bounded coefficients. Equation (1120.1) also bounds $F$ above by a constant times this displayed squared norm. Both constants are uniform for $a\in[0,1]$.
+
+Near $e=1$, use the shifted coordinates and $H_0$ from §1120.1. The real quadratic ratio has the upper bound (1120.5). Put $b=1-e$. Its denominator and numerator have the expansions
+$$
+ \begin{aligned}
+ H_0&=b^2/9+O(b^3),\\
+ 4q e^2(\ell-\alpha)^2+4a(\ell-\beta/e)^2
+       &=b^2/36+O(b^3).
+ \end{aligned}
+$$
+The remainders are uniform for the closed population interval: both expressions are affine in $a$, and the endpoint expansions have the displayed same leading coefficients. Consequently the real ratio tends uniformly to $9/4$, while the imaginary ratio tends uniformly to two. We obtain $B\le3F$ in a fixed neighborhood of balance for every $a\in[0,1]$. At $e=1$ the identity $B=2F$ includes the degenerate directions. Combining the two spectral ranges proves the required fixed margin $\eta>0$.
+
+We give the uniformity details for passing to the true finite loss and return, since an absolute cubic error would not suffice when their quadratic form degenerates. Put $A_+=(m/r)A$, $A_-=-(m/(1-r))A$ and $R_s=(Q_0+sI)^{-1}$. The exact log-resolvent identity and the cancellation $\sum_j\tau_jA_j=0$ give
+$$
+ \begin{aligned}
+ \Delta_e&=\sum_j\tau_j\int_0^\infty
+ \langle\psi,R_sA_j(Q_0+A_j+sI)^{-1}A_jR_s\psi\rangle\,ds,\\
+ \Delta_e&\ge(1-C_{13}\|A\|)F.
+ \end{aligned}
+\tag{1123.12}
+$$
+Here the middle resolvent dominates $(1-C_{13}\|A\|)R_s$ uniformly in $s$, because $Q_0\ge e_1^2I$ and the flag probabilities have fixed floors. The outer factors remain unchanged. No population floor enters this multiplicative estimate.
+
+The root estimate of §1120.1 has the same uniformity. To see all relevant constants, put $x=e^2$, $r_0=(x+s)^{-1}$, $r_1=(1+s)^{-1}$, $P_0=\operatorname{diag}(1,0)$, and
+$$
+ D_1=A\psi,\qquad D_2=(1-x)AP_0\psi.
+$$
+Then $AR_s\psi=r_1(D_1+r_0D_2)$. On $s\in[0,1]$, the scalar Gram matrix of the functions $1,(x+s)^{-1}$ is positive definite for every $x\in[e_1^2,1]$ and has a uniform positive smallest eigenvalue by compactness. The resolvent integral consequently gives
+$$
+ F\ge c_{14}(\|D_1\|^2+\|D_2\|^2).
+$$
+Also
+$$
+ AR_sQ_0^{-1/2}\psi
+ =r_1D_1+\frac{x^{-1/2}r_0-r_1}{1-x}D_2.
+$$
+The divided difference extends at $x=1$ and is bounded by $C_{15}/(1+s)$ on the whole compact $x$ interval, by the mean-value theorem. Thus the last vector is bounded by $C_{16}\sqrt F/(1+s)$. The linear root integral has integrand $\pi^{-1}s^{1/2}R_sA_jR_s$, and its exact remainder has integrand
+$$
+ -\pi^{-1}s^{1/2}(Q_0+A_j+sI)^{-1}A_jR_sA_jR_s.
+$$
+Acting on $Q_0^{-1/2}\psi$, these integrals are respectively $O(\sqrt F)$ and $O(\|A\|\sqrt F)$, uniformly in $\psi$. In the returned outer products the additional quadratic terms are $O(F)$, hence $O(\|A\|\sqrt F)$ because $F\le C_{17}\|A\|^2$. Keeping the two flag weights yields
+$$
+ \|\rho-Y_e\|_1\le2m\sqrt B+C_{18}\|A\|\sqrt F.
+\tag{1123.13}
+$$
+This argument remains valid at $a=0,1$ and when $F=0$.
+
+Since $2m\le1$, (1123.12)–(1123.13) imply, for sufficiently small $\|A\|$,
+$$
+ N_e\le(\sqrt{6-\eta}+C_{18}\|A\|)^2F
+       \le(6-\kappa_{\xi,e_1})\Delta_e
+$$
+with some fixed $\kappa_{\xi,e_1}>0$. If $F=0$, (1123.13) gives zero residual directly. Equation (1123.11) turns the smallness condition into one bound on $R$, independent of $a,e,\phi$ on the stated ranges. At fixed diagonal, affinity of the loss and convexity of the squared residual extend the same strict coefficient to mixed retained states.
+
+Choose $e_1$ below the threshold of Theorem 1123.1 and take the minimum of its radius and the compact-spectrum radius just proved. This is the single $\delta_\xi$ in (1123.10). Strictness follows from Theorem 1123.1 on the small-spectrum range and from the fixed coefficient gap on the compact range. The faithful sequence at the end of its proof proves optimality of six here as well.
+
+This section extends the population range of Theorem 1119.1 and Corollary 1120.2. The proof is derived from those results and the endpoint chart theorem supplied as §1121. It concerns true finite entropy losses and entire ordinary Petz returns for product sources with two classical flags. It retains a fixed environmental floor and a small reference-displacement radius. Large displacements, environmental population escape, correlated sources and the general unrestricted $C(2)$ problem are not covered. No external literature-priority claim or formal verification is asserted.
+
+The ordinary research proof `unrestricted-local-shifts.txt` has SHA-256 `91298d73bf24c2069fac38950a9f26436cb92964c0ef3ccd384f7221af2f07e6`. The supplementary direct evaluation of the genuine finite loss and trace norm covers 30 disparate-ratio and balanced-reference samples. Its output `unrestricted-finite-samples.txt` has SHA-256 `093c59e679b0e239e1909afd56ece12a03647a9909a1f095394753d6d5a548c6`.
+

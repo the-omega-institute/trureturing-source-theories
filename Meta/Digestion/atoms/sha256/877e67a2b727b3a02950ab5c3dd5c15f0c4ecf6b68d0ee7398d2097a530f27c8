@@ -1,0 +1,146 @@
+**Theorem 1123.1 (The weighted finite gap without relative shift restrictions).** Fix $0<\xi<1/2$. Use the faithful two-flag Schur reference (1119.1), with $e$ in place of $\epsilon$, and the actual product source $\rho=\bigoplus_j\tau_jp$. Write
+$$
+ q=1-a,\qquad u=v-r,\qquad f=d-r,\qquad
+ R^2=t^2+u^2+f^2,\qquad
+ S^2=a(t^2+u^2)+qf^2.
+$$
+Here $p$ has diagonal $(a,q)$, $\tau=(r,1-r)$, and $t\ge0$. Let $\Delta_e$ be the true entropy loss for tracing out the classical flag and let $N_e=\|\rho-Y_e\|_1^2$ for the entire ordinary Petz return. Logarithms are natural. There are $\delta,e_0,c>0$, depending only on $\xi$, such that
+$$
+ 6\Delta_e-N_e\ge cS^2R^2
+ \quad\text{if}\quad
+ a\in[0,1],\quad r\in[\xi,1-\xi],\quad
+ R<\delta,\quad 0<e\le e_0.
+\tag{1123.1}
+$$
+The assertion holds for every retained coherence and reference phase, without bounds on $u/t$ or $f/(\sqrt{a/q}\,t)$. The gap is strictly positive whenever the true loss is positive, including the cases $S=0$. The coefficient six is optimal over these neighborhoods.
+
+*Proof.* We extend the compact-population argument of Theorem 1119.1 using the endpoint estimate of Theorem 1121.1. Throughout, constants are uniform for $r\in[\xi,1-\xi]$. Choose the reference neighborhood small enough that all $v_j,d_j,s_j$ have positive uniform floors. By (1119.3), the loss is affine in $p$ at fixed reference, and the squared residual norm is convex. A fixed-diagonal decomposition into pure states therefore reduces the proof to $\psi=(\sqrt a,\sqrt q)$, with the phase transferred to $W_j$. Put $c_0=\sqrt{aq}$ and $m=\sqrt{r(1-r)}$.
+
+First consider the analytic collapsed extension at $e=0$. Its exact loss is
+$$
+ \Delta_0=a[-\log(1-t^2)+D(\tau\Vert v)]+qD(\tau\Vert d).
+$$
+The binary-divergence Taylor expansion, retaining its population weights, gives
+$$
+ \Delta_0=Q_2+O(RS^2),\qquad
+ Q_2=at^2+\frac{au^2+qf^2}{2m^2}.
+\tag{1123.2}
+$$
+There is an equally weighted expansion for the return. Write $x_j,y_j,z_j$ for the $00,11,01$ entries of the collapsed residual. Exactly,
+$$
+ \begin{aligned}
+ x_j&=a(\tau_j-s_j),\\
+ y_j&=q(\tau_j-d_j)-a|W_j|^2-2c_0\sqrt{d_j}\,\operatorname{Re}W_j,\\
+ z_j&=c_0(\tau_j-\sqrt{s_jd_j})-a\sqrt{s_j}\,\overline W_j.
+ \end{aligned}
+$$
+Their remainders after their joint first Taylor terms in $(t,u,f)$ are bounded, respectively, by constants times
+$$
+ at^2,\qquad at^2+c_0t|f|,\qquad
+ c_0(t^2+u^2+f^2)+atR.
+$$
+Each is $O(RS)$: the four quantities $at,c_0t,c_0|u|,c_0|f|$ are at most $S$. The leading residuals are $O(S)$. The trace norm is Lipschitz in their entries, so squaring the sum of the two block norms yields
+$$
+ N_0=4m^2B_2+O(RS^2),\qquad
+ B_2=\frac{au^2}{m^2}
+       +\left(\frac{\sqrt q f}{m}+2\sqrt a\,t\cos\phi\right)^2
+       +4a^2t^2\sin^2\phi.
+\tag{1123.3}
+$$
+This argument also covers a vanishing leading block residual.
+
+For $S>0$ introduce the population-weighted direction coordinates
+$$
+ T=\frac{\sqrt a\,t}{S},\qquad
+ U=\frac{\sqrt a\,u}{S},\qquad
+ V=\frac{\sqrt q f}{S}.
+$$
+Then $T^2+U^2+V^2=1$ and $T\ge0$. Equation (1119.4) gives
+$$
+ \begin{aligned}
+ \frac{6Q_2-4m^2B_2}{S^2}
+ ={}&6(1-4m^2)\left(T^2+\frac{U^2+V^2}{2m^2}\right)\\
+ &+8m^2\left[\frac{U^2}{m^2}
+       +\left(\frac Vm-T\cos\phi\right)^2
+       +(3-2a)T^2\sin^2\phi\right].
+ \end{aligned}
+\tag{1123.4}
+$$
+All terms are nonnegative, and their simultaneous zeros on this sphere are exactly
+$r=1/2$, $U=0$, $\sin\phi=0$, $V=mT\cos\phi$. In particular $T$ cannot vanish there. On the compact complement of fixed small neighborhoods of these two directions, the right side has a positive lower bound, uniformly for the entire closed interval $0\le a\le1$. Equations (1123.2)–(1123.3) consequently give
+$6\Delta_0-N_0\ge\gamma S^2$ off these two cones, for some $\gamma>0$ and all sufficiently small $R$.
+
+We next compare the actual finite reference with the collapsed extension, retaining the useful sign at small $a$. Set $L=|\log e|$ and $M_j=(1+e^2)Z_{e,j}$. Write its eigenvalues as $H_j,e^2L_j$, its low projector as $P_j$, and $g_j=H_j-e^2L_j$. For small $e,R$ the gap $g_j$ has a uniform positive floor; $H_j,L_j$ are positive analytic functions of $(e^2,t^2,u,f,r)$. The scalar normalization of $Z$ cancels that of $Q$ in the loss. Thus, with the following unnormalized convention,
+$$
+ \begin{aligned}
+ C&=a-\sum_j\tau_j\langle\psi,P_j\psi\rangle,\\
+ D_{\rm reg}&=\sum_j\tau_j\log\tau_j
+ -\sum_j\tau_j\langle\psi,
+       [ (\log L_j)P_j+(\log H_j)(I-P_j)]\psi\rangle,\\
+ \Delta_e&=D_{\rm reg}-2LC,\qquad D_{\rm reg}|_{e=0}=\Delta_0.
+ \end{aligned}
+\tag{1123.5}
+$$
+The projector entries satisfy
+$$
+ (P_j)_{01}=-\frac{e\overline W_j\sqrt{d_j}}{g_j},\qquad
+ (P_j)_{11}=e^2t^2\Lambda_j,
+$$
+where $\Lambda_j$ is positive analytic and bounded above and below uniformly. Indeed $(P_j)_{11}=(H_j-d_j)/g_j$, and the characteristic equation gives
+$$
+ (H_j-e^2(s_j+|W_j|^2))(H_j-d_j)=e^2|W_j|^2d_j.
+$$
+The nonvanishing denominators have uniform floors; at $e=0$ the divided value $\Lambda_j$ is $(1-d_j)/d_j$. Also $L_j=s_jd_j/H_j$. Consequently all diagonal regular-log corrections are $O(e^2t^2)$.
+
+The off-diagonal regular-log contribution has the exact factor $ec_0t$. Its remaining coefficient is smooth in $(e^2,t^2,u,f,r,\phi)$ and vanishes at $t=u=f=0$: there $H_j=L_j=\tau_j$, so the regular log factor $\log L_j-\log H_j$ vanishes in each flag separately. Hence
+$$
+ |D_{\rm reg}-\Delta_0|
+ \le C_1[e^2t^2+ec_0t(|u|+|f|+t^2)]
+ \le C_2(e^2t^2+etS).
+\tag{1123.6}
+$$
+The cancellation for $C$ is different. Its diagonal part is
+$(a-q)\sum_j\tau_j(P_j)_{11}$. Its off-diagonal term to first order in $e$ is exactly (1119.8). To estimate the remaining term, divide $1/g_j(e)-1/g_j(0)$ by $e^2$ and factor out $t$. At $t=u=f=0$ the weighted signed flag slopes sum to zero, since $g_j=(1-e^2)\tau_j$ and the $t$ slope of $W_j\sqrt{d_j}$ is $jm e^{\mathrm i\phi}$. This is a cancellation after summing the two flags. Smooth Taylor expansion therefore gives
+$$
+ C=(a-q)e^2t^2\Lambda
+       -\frac{2ec_0tf\cos\phi}{\sqrt{d(1-d)}}
+       +O(e^3c_0t(|u|+|f|+t^2)),
+\tag{1123.7}
+$$
+where $\Lambda=\sum_j\tau_j\Lambda_j$ has positive uniform upper and lower bounds. In particular the absolute value of the displayed linear term is $O(eS^2)$, and the remainder is $O(e^3tS)$.
+
+For the return, (1119.5) is analytic at $e=0$, and at $t=0$ it equals $\operatorname{diag}(\sqrt{v_j},\sqrt{d_j})$ independently of $e$. Analytic division gives $K_j(e)-K_j(0)=O(et)$. Since the collapsed residual norm is $O(S)$, the norm inequality gives
+$$
+ |N_e-N_0|\le C_3(etS+e^2t^2).
+\tag{1123.8}
+$$
+For $a\ge1/4$ we have $t\le2S$, so (1123.5)–(1123.8) bound the change in the gap by $O(e(1+L)S^2)$. The collapsed margin thus persists off the cones.
+
+For $a\le1/4$, the diagonal term of $C$ is negative with magnitude at least a positive multiple of $e^2t^2$. Combining (1123.5)–(1123.8) with the collapsed margin gives off the cones
+$$
+ 6\Delta_e-N_e\ge
+ \gamma S^2+c_1e^2Lt^2
+ -C_4[eLS^2+(e+e^3L)tS+e^2t^2].
+\tag{1123.9}
+$$
+Young's inequality bounds the mixed term by $\gamma S^2/4$ plus a constant times $(e+e^3L)^2t^2$. Since $eL\to0$ and
+$$
+ \frac{(e+e^3L)^2+e^2}{e^2L}\longrightarrow0,
+$$
+a sufficiently small $e_0$ leaves a positive multiple of $S^2+e^2Lt^2$ in (1123.9). Thus off the cones we have the required bound, since $R<\delta\le1$.
+
+Inside either cone $T$ is bounded below and $|V/T|$ is bounded above and below by positive constants. For $0<a<1$, put $k=\sqrt{a/q}$. The identities
+$$
+ \frac ut=\frac UT,\qquad \frac f{kt}=\frac VT
+$$
+show that the cone imposes bounded chart shifts, although no such restriction was imposed on the full neighborhood. At small populations take $h=k$, $s=t$; then $u=\nu s$, $f=\lambda hs$ with bounded $\nu,\lambda$. Here $s\le R\le C_5s$ and $S^2\le C_6h^2s^2$. At large populations take $h=1/k$, $s=t/h$; then $u=\nu hs$, $f=\lambda s$. The lower bound on $|\lambda|$ gives $s\le C_7R$, while $R\le C_8s$ and $S^2\le C_9h^2s^2$. Thus small $R$ ensures the small $s$ required by Theorem 1121.1 in both charts. Its lower bounds, respectively
+$$
+ c_{10}s^2[h^2(s^2+eL)+e^2L],\qquad
+ c_{10}h^2s^2(s^2+eL),
+$$
+both dominate a positive multiple of $S^2R^2$. Choose fixed small population cutoffs so that these endpoint charts apply. On the remaining compact population interval, Theorem 1119.1 gives the same conclusion because $S^2\le R^2$. Taking the minimum of the finitely many positive thresholds and constants proves (1123.1) whenever $S>0$. Neither endpoint $a=0,1$ has a nonzero-$S$ direction inside these cones: at $a=0$ one has $T=0$, and at $a=1$ one has $V=0$.
+
+For completeness, if $S=0$ and $a=0$, then $f=0$. The same estimates before direction normalization give $6\Delta_e-N_e\ge c_{11}e^2Lt^2$ after reducing $e_0$. This is positive for $t>0$. If $t=0$ the state recovers exactly, even when $u\ne0$. If $S=0$ and $a=1$, then $t=u=0$ and recovery is exact. For $0<a<1$, $S=0$ forces $R=0$, also giving exact recovery. These cases prove strictness at positive loss. The fixed-diagonal pure-state decomposition preserves the lower bound in (1123.1), which depends only on the diagonal, and preserves the asserted strictness.
+
+To check optimality directly, take $a=q=r=1/2$, $u=0$, $f=t/2$, $\phi=0$ and $e=t\downarrow0$. Equations (1123.2)–(1123.3) give $\Delta_0\sim3t^2/4$ and $N_0\sim9t^2/2$. Equations (1123.5)–(1123.8), with $t=O(S)$, change these by $o(t^2)$. These faithful physical states therefore have $N_e/\Delta_e\to6$.
+
