@@ -1,0 +1,48 @@
+**Theorem 1125.1 (Small-loss uniform strict six for product pinching).** In (1125.1),
+
+$$
+\Delta=\Delta_0+\chi,\qquad
+\|\rho-Y\|_1\le
+\sqrt{6\Delta-4\chi}
++C_0\Delta_0^{3/4}+\frac23\chi,
+\qquad C_0=\sqrt{3\sqrt6}.
+\tag{1125.2}
+$$
+
+There are absolute constants $d_0>0$ and $\varepsilon>0$ such that, uniformly over this entire class,
+
+$$
+0\le\Delta\le d_0
+\quad\Longrightarrow\quad
+\|\rho-Y\|_1^2\le(6-\varepsilon)\Delta.
+\tag{1125.3}
+$$
+
+The constants require no bound on environment dimension, no positive flag-probability or reference-eigenvalue floor, and no source-rank or retained-coherence assumption. Sources with genuine interflag correlation, including faithful NPT sources with both environment marginals matched, occur in this class.
+
+*Proof.* Delete zero-probability flags. Positivity deletes the corresponding source and reference rows and columns. Positivity also gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$: if a vector has zero quadratic form under $\Pi\rho$, each of its flag components has zero quadratic form under $\rho$, and hence is killed by $\rho^{1/2}$. Since $\sigma$ is block diagonal, finite loss also supports $\rho_0$ on $\operatorname{supp}\sigma$. The supported logarithms of $\rho_0,\sigma$ are block diagonal. Their trace pairings at $\rho$ equal those at $\rho_0$, so
+
+$$
+D(\rho\Vert\sigma)=D(\rho\Vert\rho_0)+D(\rho_0\Vert\sigma).
+\tag{1125.4}
+$$
+
+In particular $\chi$ is finite, $\Delta_0\ge0$ by data processing, and $\Delta=\Delta_0+\chi$. Initially assume $\sigma>0$ on the remaining flags, allowing singular $P$.
+
+Choose one Hermitian contraction $T$ with $\operatorname{Tr}(\rho-Y)T=\|\rho-Y\|_1$. Put $D=\Pi T$ and $H=T-D$. Here $D$ denotes the diagonal test, while $D(\cdot\Vert\cdot)$ denotes relative entropy. The mixed diagonal/off-diagonal products have zero diagonal blocks. Thus
+
+$$
+\begin{gathered}
+\operatorname{Tr}(\rho-Y)T
+=\operatorname{Tr}(\rho_0-Y)D+\operatorname{Tr}(\rho-\rho_0)H,\\
+a:=\operatorname{Tr}\rho_0D^2\in[0,1],\qquad
+\operatorname{Tr}\rho_0H=0,\\
+v:=\operatorname{Tr}\rho_0H^2
+=\operatorname{Tr}\rho_0T^2-a\le1-a,
+\qquad \|H\|_\infty\le2.
+\end{gathered}
+\tag{1125.5}
+$$
+
+The test budget $a$ must be kept in both estimates below.
+

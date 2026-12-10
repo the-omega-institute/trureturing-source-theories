@@ -1,0 +1,72 @@
+**Proposition 1125.2 (An exact faithful matched-marginal NPT family).** In retained-first coordinates within each flag, let $X,Z$ be the Pauli matrices and define
+
+$$
+W=\begin{pmatrix}I_2\\X\\Z\end{pmatrix},\qquad
+\rho_*=\frac{WW^\dagger}{6},\qquad
+R_* =\frac34\rho_*+\frac1{24}I_6,\qquad U_* =\frac16 I_6.
+\tag{1125.19}
+$$
+
+Let $P=I_2/2$, $Q=\operatorname{diag}(2/3,1/3)$, and
+
+$$
+Q_1=I_2/2,\quad Q_2=Q,\quad Q_3=\operatorname{diag}(5/6,1/6),\qquad
+\Sigma=\frac13(Q_1\oplus Q_2\oplus Q_3).
+$$
+
+On one common and three rare flags, for $0<b<1$ put
+
+$$
+\rho_b=(1-b)P\oplus bR_*,\qquad
+\sigma_b=(1-b)Q\oplus b\Sigma,\qquad
+\tau_b=\operatorname{diag}(1-b,b/3,b/3,b/3).
+\tag{1125.20}
+$$
+
+These states are faithful. Their actual retained marginals are exactly $P,Q$; both actual environment marginals are $\tau_b$; and $\Pi\rho_b=P\otimes\tau_b$. Every $\rho_b$ is NPT. Its actual ordinary return is
+
+$$
+\begin{gathered}
+Y_b=(1-b)P\oplus bS_*,\qquad
+S_*=\sqrt\Sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_3)\sqrt\Sigma,\\
+S_*=operatorname{diag}(1/8,1/4,1/6,1/6,5/24,1/12).
+\end{gathered}
+\tag{1125.21}
+$$
+
+The exact genuine loss and two one-rare-copy contrasts satisfy
+
+$$
+\begin{gathered}
+\Delta_b=bL,\qquad L=L_0+L_{\rm coh}>0,\\
+L_0=\frac16\log\frac{64}{45},\qquad
+L_{\rm coh}=\frac56\log\frac52+\frac16\log\frac14,\\
+\|R_*-S_*\|_1\ge\frac12,\qquad
+\|U_*-S_*\|_1=\frac14.
+\end{gathered}
+\tag{1125.22}
+$$
+
+*Proof.* Since $W^\dagger W=3I_2$, the two nonzero eigenvalues of $\rho_*$ are $1/2$. Thus $R_*$ has eigenvalues $5/12$ twice and $1/24$ four times. Each diagonal flag block of $R_*$ is $I_2/6$. Orthogonality $\operatorname{Tr}(U_iU_j^\dagger)=2\delta_{ij}$ for $(U_1,U_2,U_3)=(I_2,X,Z)$ gives environment marginal $I_3/3$ and retained marginal $I_2/2$. Also $(Q_1+Q_2+Q_3)/3=Q$, proving every claimed marginal.
+
+Partial transpose on the retained factor transposes each $2\times2$ flag block. For $x=(-1,0,0,1,1,0)^{\mathsf T}$, direct multiplication gives
+
+$$
+\rho_*^{T_R}x=-\frac16x,\qquad
+R_*^{T_R}x=-\frac1{12}x.
+\tag{1125.23}
+$$
+
+Consequently $0\oplus x$ is a negative-eigenvalue witness for $\rho_b^{T_R}$, with eigenvalue $-b/12$.
+
+The return formula gives (1125.21) since $Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(3/4,3/2)$ and all $Q_j$ are diagonal. Common and rare weights cancel inside relative entropy. Subtracting the same actual retained entropy $D(P\Vert Q)$ yields
+
+$$
+\Delta_b=b[D(R_*\Vert\Sigma)-D(P\Vert Q)]
+=b\left[D(R_*\Vert U_*)+\frac13\sum_{j=1}^3D(P\Vert Q_j)-D(P\Vert Q)\right].
+$$
+
+The displayed spectrum of $R_*$ gives $D(R_*\Vert U_*)=L_{\rm coh}$. The identity $D(P\Vert\operatorname{diag}(d,1-d))=-\tfrac12\log[4d(1-d)]$ gives $L_0$. In particular $\Delta_{0,b}=bL_0$ and $\chi_b=bL_{\rm coh}$, both strictly positive.
+
+For the coherent lower bound use a Hermitian contraction with blocks $X$ between rare flags 1 and 2 and zero elsewhere. Its pairing with $R_*-S_*$ is $2\operatorname{Tr}(X^2/8)=1/2$. Directly summing the absolute diagonal entries of $U_*-S_*$ gives $1/4$. Complete flag readout sends $R_*$ to $U_*$ and leaves $S_*$ fixed; the latter norm is therefore the exact optimal contrast after that readout. $\square$
+

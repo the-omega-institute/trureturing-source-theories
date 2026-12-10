@@ -1,0 +1,103 @@
+**Corollary 1125.4 (Sharp asymptotic near-matching threshold for coherent sources).** Allow the actual reference flag probabilities in Theorem 1125.1 to move: on $H=\mathbb C^2$ and an arbitrary finite flag space, assume
+$$
+ \Pi\rho=\rho_0=P\otimes\tau,\qquad
+ \tau=\operatorname{diag}(t_j),\qquad
+ \sigma=\bigoplus_j r_jM_j,\qquad
+ Q=\operatorname{Tr}_E\sigma=\sum_jr_jM_j>0,
+$$
+where $P$ and the $M_j$ are densities, $r,t$ are probability distributions, and $D(\rho\Vert\sigma)<\infty$. Here $\Pi$ pinches the rank-one environment flags; the original $\rho$ may have arbitrary coherences between them. With natural logarithms and the full trace norm, put
+$$
+ \begin{gathered}
+ Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\\
+ \chi=D(\rho\Vert\rho_0),\qquad
+ \Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q)=\Delta-\chi,\\
+ d=\operatorname{TV}(r,t)=\frac12\sum_j|r_j-t_j|,\qquad
+ h_f=\left(\sum_j(\sqrt{r_j}-\sqrt{t_j})^2\right)^{1/2}.
+ \end{gathered}
+$$
+Then the following finite estimate holds, including supported singular inputs:
+$$
+ \|\rho-Y\|_1
+ \le \sqrt{6\Delta-4\chi}
+   +\sqrt{\Delta_0\left(3\sqrt{6\Delta_0}+\frac23d\right)}
+   +\frac23\chi.
+$$
+Consequently, along any sequence with $0<\Delta\to0$ and $d\to0$,
+$$
+ \limsup\frac{\|\rho-Y\|_1^2}{\Delta}\le6.
+$$
+If this squared score tends to six, necessarily
+$$
+ \frac\chi\Delta\longrightarrow0,\qquad
+ \|\rho-\rho_0\|_1=o(\sqrt\Delta),\qquad
+ \liminf\frac{h_f}{\sqrt\Delta}\ge\frac1{\sqrt6}.
+$$
+In particular, for each fixed $0\le c<1/\sqrt6$ there are constants $\delta(c)>0$ and $\varepsilon(c)>0$, independent of dimension, ranks and spectral floors, such that
+$$
+ 0\le\Delta\le\delta(c),\qquad h_f\le c\sqrt\Delta
+ \quad\Longrightarrow\quad
+ \|\rho-Y\|_1^2\le(6-\varepsilon(c))\Delta.
+$$
+The threshold $1/\sqrt6$ is sharp for approach to coefficient six, already within the product-source subclass.
+
+*Proof.* Flag pinching preserves the actual retained marginal $P$ and gives the exact entropy decomposition $\Delta=\Delta_0+\chi$, with both summands nonnegative. First take $\sigma>0$ and $t_j>0$. Choose one Hermitian trace contraction $T$ attaining $\|\rho-Y\|_1$, and write $D=\Pi T$, $H=T-D$. Set
+$$
+ a=\operatorname{Tr}\rho_0D^2,\qquad
+ b=\operatorname{Tr}YD^2.
+$$
+The product-source amplitudes $U,V$ of (980.3), formed with the actual $\sigma,Q$, satisfy $\|DU\|_2^2=a$ and $\|DV\|_2^2=b$. Theorem 980.1 gives $|b-a|\le\sqrt{6\Delta_0}$. For the single pinched test the exact moment in (982.16) is
+$$
+ \begin{aligned}
+ M&=\operatorname{Tr}\sigma D(P\otimes I_E)D\\
+  &=\sum_jr_j\operatorname{Tr}M_jD_jPD_j
+   \le\sum_jr_j\operatorname{Tr}PD_j^2
+   \le a+d.
+ \end{aligned}
+$$
+Indeed $0\le\operatorname{Tr}PD_j^2\le1$, so changing its averaging law from $t$ to $r$ costs at most $\operatorname{TV}(r,t)$. In the faithful case, direct expansion of the physical source columns gives exactly
+$$
+ \sum_{y,\alpha,j}\frac{\lambda_y}{q_Ht_j}
+  |\langle v_y,DU_{\alpha,j}\rangle|^2=\frac M{q_H}.
+$$
+Thus the positive entropy rows (980.4), (982.10)–(982.11) apply before any paired-marginal argument. Apply the exact Young identity preceding (982.17) with this same $D$, retaining $a,b$ rather than replacing them by one. For $\gamma\le17/50$, the affine majorant (982.15) bounds the dual budget by
+$$
+ 3b+\left(\frac83-\frac{5\gamma}{12}\right)a
+       +\frac{M}{3q_H}
+ \le3(a+b)+\frac23d.
+$$
+Here $q_H\ge1/2$ and $q_L/q_H\le\gamma$. For $\gamma\ge17/50$, the row bound $k_i\le2/(1+\gamma)$ gives $4(a+b)/(1+\gamma)\le3(a+b)$; the balanced one-pole case obeys the same bound. The exact row Cauchy–Schwarz inequality therefore yields
+$$
+ |\operatorname{Tr}(\rho_0-Y)D|^2
+ \le\Delta_0\left(6a+3\sqrt{6\Delta_0}+\frac23d\right).
+$$
+The complementary variance calculation from Theorem 1125.1 remains unchanged:
+$$
+ \operatorname{Tr}\rho_0H=0,\qquad
+ \operatorname{Tr}\rho_0H^2\le1-a,\qquad \|H\|_\infty\le2,
+$$
+so its Gibbs–Bernstein estimate gives
+$\operatorname{Tr}(\rho-\rho_0)H\le\sqrt{2\chi(1-a)}+2\chi/3$.
+Split the square root in the product estimate and use
+$$
+ \sqrt{6\Delta_0a}+\sqrt{2\chi(1-a)}
+ \le\sqrt{6\Delta_0+2\chi}=\sqrt{6\Delta-4\chi}.
+$$
+This proves the stated finite estimate for the full original source.
+
+To cover zero source flag probabilities and singular $\sigma$, choose a faithful diagonal environment density $\omega$ and set
+$$
+ \rho_u=(1-u)\rho+u(P\otimes\omega),\qquad
+ \sigma_u=(1-u)\sigma+u(Q\otimes\omega),\qquad 0<u<1.
+$$
+The reference is faithful, $\operatorname{Tr}_E\sigma_u=Q$ exactly, and
+$\Pi\rho_u=P\otimes[(1-u)\tau+u\omega]$. Joint convexity and lower semicontinuity give convergence of both $D(\rho_u\Vert\sigma_u)$ and $D(\Pi\rho_u\Vert\sigma_u)$ to their respective finite original values: the added pair has relative entropy $D(P\Vert Q)$. Their difference gives convergence of $\chi_u$, and all flag weights and ordinary returns converge as well. Passing to the limit proves the estimate without deleting reference mass on source-zero flags. Singular $P$ is allowed throughout by zero amplitude columns and support compression in the Gibbs estimate.
+
+Divide the finite estimate by $\sqrt\Delta$. Since $\Delta_0\le\Delta$ and $\chi\le\Delta$, the second and third terms tend uniformly to zero when $\Delta,d\to0$. This proves the upper limit six and, for any sequence whose score tends to six, forces $\chi/\Delta\to0$. Quantum Pinsker then gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}=o(\sqrt\Delta)$. Hence $\Delta_0/\Delta\to1$ and $\|\rho_0-Y\|_1^2/\Delta_0\to6$. Apply Corollary 1124.3 to this actual product pair, whose reference environment marginal is $\operatorname{diag}(r_j)$ and whose source environment marginal is $\tau$. It gives
+$$
+ \liminf\frac{h_f}{\sqrt{\Delta_0}}\ge\frac1{\sqrt6},
+$$
+and therefore the asserted bound with $\Delta$.
+
+For the uniform implication, failure for some fixed $c<1/\sqrt6$ would give a sequence $0<\Delta_n\le1/n$, $h_{f,n}\le c\sqrt{\Delta_n}$, with squared scores greater than $6-1/n$. The elementary inequality $d\le h_f$ implies $d_n\to0$, so the upper limit just proved makes these scores tend to six, contradicting the necessary mismatch. At zero loss both $\Delta_0$ and $\chi$ vanish and $\rho=\rho_0=Y$. Finally, the actual two-flag product low-chart family in Corollary 1124.3 has $\Delta\to0$, score tending to six and $h_f/\sqrt\Delta\to1/\sqrt6$, proving sharpness. The mismatch here concerns the actual flag probabilities, not the possibly nondiagonal full environment marginal of $\rho$. All losses are exact relative-entropy differences. $\square$
+

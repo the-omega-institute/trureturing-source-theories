@@ -2862,3 +2862,499 @@ The research proof `proof.txt` has SHA-256 `fba23f22015de03aab8deaba0ae8b75d491e
 The research proof `sharp-environment-mismatch.txt` has SHA-256 `a332f226d78e321a3f80ee926d24758c810972f409a13df72b7723192bb4469e`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1125. Uniform strict six at small loss with coherent matched flags
+
+**Append navigation.** This section is prepared against shared Theory revision `634fd959672d107a9d245a7db8196cda17c8a147`, after §1124 of Continuation XX. It extends the product-source results of [Theory XV §§980,982](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md) to joint sources whose flag pinching is a product, with a matched rank-one classical reference. It refines the pinching comparison in [Theory XVI Proposition 1018.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md) by retaining one common contraction and its complementary variance. The finite NPT family below realizes [Theory XII Proposition 933.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md) with a strict penalty for complete flag readout. Existing statements and numbering are not reclassified.
+
+Use ordinary traces, natural logarithms and the full, unhalved trace norm. Let $R=\mathbb C^2$, let $E$ have a finite orthonormal flag basis $|j\rangle$, and let $\Pi$ pinch only these environment flags. Assume
+
+$$
+\begin{gathered}
+P\succeq0,\quad \operatorname{Tr}P=1,\qquad
+\tau=\sum_jt_j|j\rangle\langle j|,\quad t_j\ge0,\quad \sum_jt_j=1,\\
+\rho\succeq0,\qquad \Pi\rho=\rho_0=P\otimes\tau,\qquad
+\sigma=\bigoplus_jt_jM_j,\quad M_j\succeq0,\quad\operatorname{Tr}M_j=1,\\
+Q=\operatorname{Tr}_E\sigma=\sum_jt_jM_j>0,\qquad D(\rho\Vert\sigma)<\infty,\\
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\\
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q),\quad
+\chi=D(\rho\Vert\rho_0).
+\end{gathered}
+\tag{1125.1}
+$$
+
+Both retained marginals $P,Q$ are actual, and $Y$ is the actual ordinary Petz return for either source. The source and reference flag probabilities coincide. The reference environment marginal is $\tau$; the source environment marginal may additionally have off-diagonal entries. Requiring its full environment marginal to equal $\tau$ is allowed but unnecessary for the theorem.
+
+**Theorem 1125.1 (Small-loss uniform strict six for product pinching).** In (1125.1),
+
+$$
+\Delta=\Delta_0+\chi,\qquad
+\|\rho-Y\|_1\le
+\sqrt{6\Delta-4\chi}
++C_0\Delta_0^{3/4}+\frac23\chi,
+\qquad C_0=\sqrt{3\sqrt6}.
+\tag{1125.2}
+$$
+
+There are absolute constants $d_0>0$ and $\varepsilon>0$ such that, uniformly over this entire class,
+
+$$
+0\le\Delta\le d_0
+\quad\Longrightarrow\quad
+\|\rho-Y\|_1^2\le(6-\varepsilon)\Delta.
+\tag{1125.3}
+$$
+
+The constants require no bound on environment dimension, no positive flag-probability or reference-eigenvalue floor, and no source-rank or retained-coherence assumption. Sources with genuine interflag correlation, including faithful NPT sources with both environment marginals matched, occur in this class.
+
+*Proof.* Delete zero-probability flags. Positivity deletes the corresponding source and reference rows and columns. Positivity also gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0$: if a vector has zero quadratic form under $\Pi\rho$, each of its flag components has zero quadratic form under $\rho$, and hence is killed by $\rho^{1/2}$. Since $\sigma$ is block diagonal, finite loss also supports $\rho_0$ on $\operatorname{supp}\sigma$. The supported logarithms of $\rho_0,\sigma$ are block diagonal. Their trace pairings at $\rho$ equal those at $\rho_0$, so
+
+$$
+D(\rho\Vert\sigma)=D(\rho\Vert\rho_0)+D(\rho_0\Vert\sigma).
+\tag{1125.4}
+$$
+
+In particular $\chi$ is finite, $\Delta_0\ge0$ by data processing, and $\Delta=\Delta_0+\chi$. Initially assume $\sigma>0$ on the remaining flags, allowing singular $P$.
+
+Choose one Hermitian contraction $T$ with $\operatorname{Tr}(\rho-Y)T=\|\rho-Y\|_1$. Put $D=\Pi T$ and $H=T-D$. Here $D$ denotes the diagonal test, while $D(\cdot\Vert\cdot)$ denotes relative entropy. The mixed diagonal/off-diagonal products have zero diagonal blocks. Thus
+
+$$
+\begin{gathered}
+\operatorname{Tr}(\rho-Y)T
+=\operatorname{Tr}(\rho_0-Y)D+\operatorname{Tr}(\rho-\rho_0)H,\\
+a:=\operatorname{Tr}\rho_0D^2\in[0,1],\qquad
+\operatorname{Tr}\rho_0H=0,\\
+v:=\operatorname{Tr}\rho_0H^2
+=\operatorname{Tr}\rho_0T^2-a\le1-a,
+\qquad \|H\|_\infty\le2.
+\end{gathered}
+\tag{1125.5}
+$$
+
+The test budget $a$ must be kept in both estimates below.
+
+### 1125.1. The product pairing with its diagonal budget
+
+Use the exact amplitudes $U,V$ of Theory XV (980.3), with product source $\rho_0$ and reference $\sigma$. Thus $UU^\dagger=\rho_0$, $VV^\dagger=Y$, and both amplitudes have Hilbert–Schmidt norm one. Put
+
+$$
+b=\|DV\|_2^2=\operatorname{Tr}YD^2,
+\qquad \|DU\|_2^2=a.
+$$
+
+Theorem 980.1, applicable to this actual product experiment, gives
+
+$$
+|b-a|\le\|Y-\rho_0\|_1\le\sqrt{6\Delta_0}.
+\tag{1125.6}
+$$
+
+Suppose first $q_L<q_H$ are the eigenvalues of $Q$. Set $x=\tfrac12\log(q_H/q_L)$ and $\gamma=x/\sinh x$. In the physical rows $i=(y,\alpha,l)$ of (982.10), use their exact Gram $G_i$, leverage $k_i=\boldsymbol1^{\mathsf T}G_i^{-1}\boldsymbol1$, and $z_i=\lambda_y/(q_Ht_l)$. The finite energy and amplitude identities (982.11) give, by the same row Cauchy–Schwarz argument as (982.12),
+
+$$
+|\operatorname{Tr}(\rho_0-Y)D|^2
+\le\Delta_0\mathcal B_D,\qquad
+\mathcal B_D=\sum_i k_i|(DU)_i+(DV)_i|^2.
+\tag{1125.7}
+$$
+
+This step uses Hermiticity of $D$ to express the pairing as the real amplitude pairing. Neither a unitary $D$ nor a separately optimal product trace sign is required.
+
+For $0<\gamma\le17/50$, discard only the nonnegative tangent deficit in (982.15). With $j(k)=k/(3-k)$ this says
+
+$$
+j(k_i)\le\frac89-\frac{5\gamma}{36}+\frac{z_i}{9}.
+$$
+
+The exact Young identity (980.14), equivalently the identity immediately preceding (982.17), is
+
+$$
+3j(k)|u|^2+3|w|^2-k|u+w|^2
+=(3-k)|w-j(k)u|^2\ge0.
+$$
+
+The exact moment in (982.16), before its final bound, now reads
+
+$$
+\sum_i|(DU)_i|^2=a,\qquad
+\sum_i z_i|(DU)_i|^2=\frac{M}{q_H},\qquad
+M=\operatorname{Tr}\sigma D(P\otimes I_E)D.
+\tag{1125.8}
+$$
+
+Indeed the single factor $t_l$ in the squared source column cancels the denominator $t_l$ in $z_i$; the complete source columns then sum to $P\otimes I_E$. Because $D=\bigoplus_jD_j$ and the reference flags are rank one,
+
+$$
+M=\sum_jt_j\operatorname{Tr}M_jD_jPD_j
+\le\sum_jt_j\operatorname{Tr}D_jPD_j
+=\operatorname{Tr}\rho_0D^2=a.
+\tag{1125.9}
+$$
+
+Here $M_j\preceq I_R$ and $D_jPD_j\succeq0$. This is the matched-flag improvement of the source moment; replacing it by $M\le1$ would lose the required test budget. Young's identity gives
+
+$$
+\mathcal B_D\le3b+\left(\frac83-\frac{5\gamma}{12}\right)a
++\frac{M}{3q_H}\le3(a+b),
+\tag{1125.10}
+$$
+
+since $1/q_H=1+q_L/q_H$ and $q_L/q_H\le\gamma$, as in (980.17). For $\gamma\ge17/50$, the exact bound $k_i\le2/(1+\gamma)$ instead gives
+
+$$
+\mathcal B_D\le\frac4{1+\gamma}(a+b)\le3(a+b).
+$$
+
+At $q_L=q_H$, combine the coincident poles as in §980; the one-pole inverse energy coefficient is at most one, and $\mathcal B_D\le2(a+b)$. Therefore (1125.6)–(1125.10) prove in every case
+
+$$
+|\operatorname{Tr}(\rho_0-Y)D|^2
+\le\Delta_0[6a+3\sqrt{6\Delta_0}],
+\qquad
+|\operatorname{Tr}(\rho_0-Y)D|
+\le\sqrt{6\Delta_0a}+C_0\Delta_0^{3/4}.
+\tag{1125.11}
+$$
+
+### 1125.2. The complementary variance and Bernstein correction
+
+If $\rho_0$ is singular, let $S_0$ project onto its support and set $\widehat H=S_0HS_0$ as an operator on that support. The source is supported there as well. Compression preserves the pairing and zero mean, and
+
+$$
+\|\widehat H\|_\infty\le2,\qquad
+\widehat v:=\operatorname{Tr}\rho_0\widehat H^2
+\le\operatorname{Tr}\rho_0H^2=v\le1-a.
+\tag{1125.12}
+$$
+
+In particular compression need not preserve variance exactly. For $u\ge0$, the supported Gibbs variational inequality and Golden–Thompson give
+
+$$
+u\operatorname{Tr}\rho\widehat H
+\le\chi+\log\operatorname{Tr}\exp(\log\rho_0+u\widehat H)
+\le\chi+\log\operatorname{Tr}\rho_0e^{u\widehat H}.
+$$
+
+For $m\ge2$, functional calculus gives
+$|\operatorname{Tr}\rho_0\widehat H^m|\le2^{m-2}\widehat v$, and $m!\ge2\cdot3^{m-2}$. Summing the Taylor series and using $\log(1+w)\le w$ yields
+
+$$
+\log\operatorname{Tr}\rho_0e^{u\widehat H}
+\le\frac{u^2\widehat v}{2(1-2u/3)},\qquad 0\le u<3/2.
+\tag{1125.13}
+$$
+
+For $\chi,\widehat v>0$, take $s=\sqrt{2\chi/\widehat v}$ and $u=s/(1+2s/3)$. Substitution in $\chi/u+u\widehat v/[2(1-2u/3)]$ gives exactly
+
+$$
+\operatorname{Tr}(\rho-\rho_0)H
+\le\sqrt{2\chi\widehat v}+\frac23\chi
+\le\sqrt{2\chi(1-a)}+\frac23\chi.
+\tag{1125.14}
+$$
+
+If $\chi=0$, the source equals $\rho_0$. If $\widehat v=0$, faithfulness of $\rho_0$ on its support makes $\widehat H=0$, so the pairing is zero. These handle the endpoints without dividing by zero. The linear correction is $2\chi/3$; it is retained in the finite estimate.
+
+Adding (1125.11) and (1125.14) in the same test (1125.5), then applying Cauchy–Schwarz to the two roots, gives
+
+$$
+\sqrt{6\Delta_0a}+\sqrt{2\chi(1-a)}
+\le\sqrt{6\Delta_0+2\chi}=\sqrt{6\Delta-4\chi}.
+$$
+
+This proves (1125.2) for faithful reference.
+
+### 1125.3. Uniform gap and finite-loss support passage
+
+For the pinched product experiment both actual environment marginals are $\tau$. Theory XV Theorem 982.1 therefore supplies one absolute $c_*<6$ with
+$\|\rho_0-Y\|_1^2\le c_*\Delta_0$. At $\Delta>0$, put $\theta=\chi/\Delta$. The triangle inequality and quantum Pinsker give
+
+$$
+\frac{\|\rho-Y\|_1}{\sqrt\Delta}
+\le\sqrt{c_*(1-\theta)}+\sqrt{2\theta}.
+\tag{1125.15}
+$$
+
+Choose $0<\theta_0<1$ so small that $A_*:=\sqrt{c_*}+\sqrt{2\theta_0}<\sqrt6$. This bounds the normalized error by $A_*$ when $\theta\le\theta_0$. For $\theta\ge\theta_0$, (1125.2) bounds it by
+
+$$
+\sqrt{6-4\theta_0}+C_0\Delta^{1/4}+\frac23\sqrt\Delta.
+\tag{1125.16}
+$$
+
+Let $g=\sqrt6-\max\{A_*,\sqrt{6-4\theta_0}\}>0$ and choose $d_0>0$ with $C_0d_0^{1/4}+2\sqrt{d_0}/3\le g/2$. Both regimes then have normalized error at most $\sqrt6-g/2$. Set $\varepsilon=6-(\sqrt6-g/2)^2>0$. At zero loss, (1125.4), Pinsker and Theorem 980.1 give zero error. This proves (1125.3) for faithful reference. This two-regime argument is needed because the separate-root comparison (1125.15) alone does not bound the whole interval strictly below six.
+
+For singular $\sigma$, retain only positive flags and regularize precisely by
+
+$$
+M_{j,u}=(1-u)M_j+uQ,\qquad
+\sigma_u=(1-u)\sigma+u(Q\otimes\tau),\qquad 0<u<1.
+\tag{1125.17}
+$$
+
+Every $M_{j,u}$ is faithful, its trace is one, and both actual reference marginals remain $Q,\tau$. Keep $\rho,\rho_0,P$ fixed. The identity
+$D(\rho\Vert Q\otimes\tau)=\chi+D(P\Vert Q)$ is finite. Convexity in the second argument, applied separately to $\rho_0$ and $\rho$, gives
+
+$$
+0\le\Delta_{0,u}\le(1-u)\Delta_0,\qquad
+\Delta_u=\Delta_{0,u}+\chi\le\Delta,
+\qquad \Delta_{0,u}\longrightarrow\Delta_0.
+\tag{1125.18}
+$$
+
+For the convergence, lower semicontinuity gives the matching lower bound; the displayed convexity upper bound gives the upper limit. Thus $\Delta_u\to\Delta$, and square-root continuity in finite dimension gives $Y_u\to Y$. The faithful inequalities pass to the limit with the same constants. In particular $\Delta_u\le\Delta$ keeps every small-loss approximant inside the very same radius $d_0$. Singular $P$ already carries zero amplitude columns and is covered by the support argument (1125.12). No regularization of the actual source or its marginals is used. $\square$
+
+**Proposition 1125.2 (An exact faithful matched-marginal NPT family).** In retained-first coordinates within each flag, let $X,Z$ be the Pauli matrices and define
+
+$$
+W=\begin{pmatrix}I_2\\X\\Z\end{pmatrix},\qquad
+\rho_*=\frac{WW^\dagger}{6},\qquad
+R_* =\frac34\rho_*+\frac1{24}I_6,\qquad U_* =\frac16 I_6.
+\tag{1125.19}
+$$
+
+Let $P=I_2/2$, $Q=\operatorname{diag}(2/3,1/3)$, and
+
+$$
+Q_1=I_2/2,\quad Q_2=Q,\quad Q_3=\operatorname{diag}(5/6,1/6),\qquad
+\Sigma=\frac13(Q_1\oplus Q_2\oplus Q_3).
+$$
+
+On one common and three rare flags, for $0<b<1$ put
+
+$$
+\rho_b=(1-b)P\oplus bR_*,\qquad
+\sigma_b=(1-b)Q\oplus b\Sigma,\qquad
+\tau_b=\operatorname{diag}(1-b,b/3,b/3,b/3).
+\tag{1125.20}
+$$
+
+These states are faithful. Their actual retained marginals are exactly $P,Q$; both actual environment marginals are $\tau_b$; and $\Pi\rho_b=P\otimes\tau_b$. Every $\rho_b$ is NPT. Its actual ordinary return is
+
+$$
+\begin{gathered}
+Y_b=(1-b)P\oplus bS_*,\qquad
+S_*=\sqrt\Sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_3)\sqrt\Sigma,\\
+S_*=operatorname{diag}(1/8,1/4,1/6,1/6,5/24,1/12).
+\end{gathered}
+\tag{1125.21}
+$$
+
+The exact genuine loss and two one-rare-copy contrasts satisfy
+
+$$
+\begin{gathered}
+\Delta_b=bL,\qquad L=L_0+L_{\rm coh}>0,\\
+L_0=\frac16\log\frac{64}{45},\qquad
+L_{\rm coh}=\frac56\log\frac52+\frac16\log\frac14,\\
+\|R_*-S_*\|_1\ge\frac12,\qquad
+\|U_*-S_*\|_1=\frac14.
+\end{gathered}
+\tag{1125.22}
+$$
+
+*Proof.* Since $W^\dagger W=3I_2$, the two nonzero eigenvalues of $\rho_*$ are $1/2$. Thus $R_*$ has eigenvalues $5/12$ twice and $1/24$ four times. Each diagonal flag block of $R_*$ is $I_2/6$. Orthogonality $\operatorname{Tr}(U_iU_j^\dagger)=2\delta_{ij}$ for $(U_1,U_2,U_3)=(I_2,X,Z)$ gives environment marginal $I_3/3$ and retained marginal $I_2/2$. Also $(Q_1+Q_2+Q_3)/3=Q$, proving every claimed marginal.
+
+Partial transpose on the retained factor transposes each $2\times2$ flag block. For $x=(-1,0,0,1,1,0)^{\mathsf T}$, direct multiplication gives
+
+$$
+\rho_*^{T_R}x=-\frac16x,\qquad
+R_*^{T_R}x=-\frac1{12}x.
+\tag{1125.23}
+$$
+
+Consequently $0\oplus x$ is a negative-eigenvalue witness for $\rho_b^{T_R}$, with eigenvalue $-b/12$.
+
+The return formula gives (1125.21) since $Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(3/4,3/2)$ and all $Q_j$ are diagonal. Common and rare weights cancel inside relative entropy. Subtracting the same actual retained entropy $D(P\Vert Q)$ yields
+
+$$
+\Delta_b=b[D(R_*\Vert\Sigma)-D(P\Vert Q)]
+=b\left[D(R_*\Vert U_*)+\frac13\sum_{j=1}^3D(P\Vert Q_j)-D(P\Vert Q)\right].
+$$
+
+The displayed spectrum of $R_*$ gives $D(R_*\Vert U_*)=L_{\rm coh}$. The identity $D(P\Vert\operatorname{diag}(d,1-d))=-\tfrac12\log[4d(1-d)]$ gives $L_0$. In particular $\Delta_{0,b}=bL_0$ and $\chi_b=bL_{\rm coh}$, both strictly positive.
+
+For the coherent lower bound use a Hermitian contraction with blocks $X$ between rare flags 1 and 2 and zero elsewhere. Its pairing with $R_*-S_*$ is $2\operatorname{Tr}(X^2/8)=1/2$. Directly summing the absolute diagonal entries of $U_*-S_*$ gives $1/4$. Complete flag readout sends $R_*$ to $U_*$ and leaves $S_*$ fixed; the latter norm is therefore the exact optimal contrast after that readout. $\square$
+
+**Proposition 1125.3 (Squeezed Poisson testing penalty at the genuine loss scale).** Let $r_{N,b}^{\rm coh}$ be the optimal equal-prior error for testing $\rho_b^{\otimes N}$ against $Y_b^{\otimes N}$, and let $r_{N,b}^{\rm flag}$ be the optimal error after completely reading each environment flag, with arbitrary collective retained measurements still allowed. For $k\ge0$ set
+
+$$
+n_k=\|R_*^{\otimes k}-S_*^{\otimes k}\|_1,\qquad
+m_k=\|U_*^{\otimes k}-S_*^{\otimes k}\|_1,\qquad n_0=m_0=0.
+$$
+
+Then
+
+$$
+\begin{aligned}
+r_{N,b}^{\rm coh}&=\frac12-\frac14\sum_{k=0}^N
+{N\choose k}b^k(1-b)^{N-k}n_k,\\
+r_{N,b}^{\rm flag}&=\frac12-\frac14\sum_{k=0}^N
+{N\choose k}b^k(1-b)^{N-k}m_k.
+\end{aligned}
+\tag{1125.24}
+$$
+
+Writing $\mu=Nb$, define $r_{\rm coh}^{\rm Pois}(\mu)$ and $r_{\rm flag}^{\rm Pois}(\mu)$ by replacing the binomial law with $e^{-\mu}\mu^k/k!$ in these expressions. For either experiment $\alpha\in\{\mathrm{coh},\mathrm{flag}\}$ there is the quantitative squeeze
+
+$$
+\left|r_{N,b}^{\alpha}-r_{\alpha}^{\rm Pois}(Nb)\right|
+\le\frac12\min\{1,Nb^2\}.
+\tag{1125.25}
+$$
+
+For the testing penalty $G_{N,b}=r_{N,b}^{\rm flag}-r_{N,b}^{\rm coh}$,
+
+$$
+\frac{Nb(1-b)^{N-1}}{16}\le G_{N,b}
+\le\frac{1-(1-b)^N}{2},\qquad
+\left|G_{N,b}-G_{\rm Pois}(Nb)\right|
+\le\frac12\min\{1,Nb^2\}.
+\tag{1125.26}
+$$
+
+Hence if $b\to0$ and $Nb\to\lambda>0$,
+
+$$
+\begin{gathered}
+N\Delta_b\longrightarrow\lambda L,\qquad
+G_{N,b}\longrightarrow G_{\rm Pois}(\lambda),\\
+G_{\rm Pois}(\lambda)
+=\frac14e^{-\lambda}\sum_{k\ge1}\frac{\lambda^k}{k!}(n_k-m_k),\qquad
+\frac{\lambda e^{-\lambda}}{16}
+\le G_{\rm Pois}(\lambda)\le\frac{1-e^{-\lambda}}2.
+\end{gathered}
+\tag{1125.27}
+$$
+
+Equivalently, at fixed positive limiting original loss budget $N\Delta_b\to\Lambda$, this lower bound is $(\Lambda/L)e^{-\Lambda/L}/16$.
+
+*Proof.* The two actual hypotheses have the same common density $P$ and the same common/rare weights. Measuring only the common/rare pattern preserves both states. Given $k$ rare positions, the remaining factors are common $P$ registers and the quantum marks are $R_*^{\otimes k},S_*^{\otimes k}$. Their conditional Helstrom errors give (1125.24), with a pattern measurement followed by its conditional Helstrom test attaining the bound. This is exactly the common-core mechanism of Theory XII Proposition 933.2. After full flag readout its marks are $U_*,S_*$; $U_*$ denotes the resulting flag-diagonal state, including the recorded flag.
+
+The binomial and Poisson count laws have total variation distance at most $\min\{1,Nb^2\}$ by Proposition 933.2. Each conditional error lies in $[0,1/2]$, proving (1125.25). Data processing gives $0\le m_k\le n_k\le2$. The conditional penalty $(n_k-m_k)/4$ lies in $[0,1/2]$, is zero at $k=0$, and is at least $1/16$ at $k=1$ by (1125.22). Applying these facts to the binomial law proves the first two bounds of (1125.26), and applying the same total variation estimate directly to this conditional penalty proves its last bound. Finally $Nb^2\to0$ and Poisson laws are continuous in their mean in total variation, giving (1125.27). The loss scale throughout is the original $\Delta_b=b(L_0+L_{\rm coh})$, including source coherence. No pinched loss is substituted for that benchmark. $\square$
+
+The construction of Proposition 1125.2 also has an explicit noncommuting extension. Keep its entire reference $\sigma_b=(1-b)Q\oplus b\Sigma$ fixed, set $a=1/16$, $P_a=(I_2+aX)/2$, and replace the source by $\rho_{b,a}=(1-b)P_a\oplus bR_a$, where $R_a=R+a(X\oplus X\oplus X)/6$. The perturbation has norm $a/6=1/96<1/24=\lambda_{\min}(R)$; after retained partial transpose it has the same norm, smaller than the negative witness magnitude $1/12$. Thus the source remains faithful and NPT. Its retained marginal is exactly $P_a$, its actual environment marginal is unchanged, and its pinched rare state is $U_a=P_a\otimes I_3/3$; moreover $[P_a,Q]\ne0$. The actual ordinary return is $Y_{b,a}=(1-b)P_a\oplus bS_a$, with $S_a=\mathcal R_{\Sigma,Q}(P_a)$. This rare recovery map is trace preserving because $\operatorname{Tr}_E\Sigma=Q$, so both hypotheses retain rare probability $b$, and $\Delta_{b,a}=b[D(R_a\Vert\Sigma)-D(P_a\Vert Q)]>0$ exactly (pinching leaves the strictly positive coherence term $D(R_a\Vert U_a)$). The same offdiagonal contraction gives $\|R_a-S_a\|_1\ge1/2$, whereas trace contraction and $\|P_a-I_2/2\|_1=a$ give $\|U_a-S_a\|_1\le\|I_6/6-S\|_1+2a=3/8$. The common-core marked Poisson formula of Proposition 1125.3 and Theory XII §933.2 therefore applies with these modified marks: when $Nb\to\lambda>0$, full flag readout has limiting equal-prior optimal risk at least $\lambda e^{-\lambda}/32$ greater than coherent observation. This compares the full original source to its actual ordinary return at the same retained $Q$ and exact loss, with no replacement of the benchmark.
+
+**Corollary 1125.4 (Sharp asymptotic near-matching threshold for coherent sources).** Allow the actual reference flag probabilities in Theorem 1125.1 to move: on $H=\mathbb C^2$ and an arbitrary finite flag space, assume
+$$
+ \Pi\rho=\rho_0=P\otimes\tau,\qquad
+ \tau=\operatorname{diag}(t_j),\qquad
+ \sigma=\bigoplus_j r_jM_j,\qquad
+ Q=\operatorname{Tr}_E\sigma=\sum_jr_jM_j>0,
+$$
+where $P$ and the $M_j$ are densities, $r,t$ are probability distributions, and $D(\rho\Vert\sigma)<\infty$. Here $\Pi$ pinches the rank-one environment flags; the original $\rho$ may have arbitrary coherences between them. With natural logarithms and the full trace norm, put
+$$
+ \begin{gathered}
+ Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+ \Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\\
+ \chi=D(\rho\Vert\rho_0),\qquad
+ \Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q)=\Delta-\chi,\\
+ d=\operatorname{TV}(r,t)=\frac12\sum_j|r_j-t_j|,\qquad
+ h_f=\left(\sum_j(\sqrt{r_j}-\sqrt{t_j})^2\right)^{1/2}.
+ \end{gathered}
+$$
+Then the following finite estimate holds, including supported singular inputs:
+$$
+ \|\rho-Y\|_1
+ \le \sqrt{6\Delta-4\chi}
+   +\sqrt{\Delta_0\left(3\sqrt{6\Delta_0}+\frac23d\right)}
+   +\frac23\chi.
+$$
+Consequently, along any sequence with $0<\Delta\to0$ and $d\to0$,
+$$
+ \limsup\frac{\|\rho-Y\|_1^2}{\Delta}\le6.
+$$
+If this squared score tends to six, necessarily
+$$
+ \frac\chi\Delta\longrightarrow0,\qquad
+ \|\rho-\rho_0\|_1=o(\sqrt\Delta),\qquad
+ \liminf\frac{h_f}{\sqrt\Delta}\ge\frac1{\sqrt6}.
+$$
+In particular, for each fixed $0\le c<1/\sqrt6$ there are constants $\delta(c)>0$ and $\varepsilon(c)>0$, independent of dimension, ranks and spectral floors, such that
+$$
+ 0\le\Delta\le\delta(c),\qquad h_f\le c\sqrt\Delta
+ \quad\Longrightarrow\quad
+ \|\rho-Y\|_1^2\le(6-\varepsilon(c))\Delta.
+$$
+The threshold $1/\sqrt6$ is sharp for approach to coefficient six, already within the product-source subclass.
+
+*Proof.* Flag pinching preserves the actual retained marginal $P$ and gives the exact entropy decomposition $\Delta=\Delta_0+\chi$, with both summands nonnegative. First take $\sigma>0$ and $t_j>0$. Choose one Hermitian trace contraction $T$ attaining $\|\rho-Y\|_1$, and write $D=\Pi T$, $H=T-D$. Set
+$$
+ a=\operatorname{Tr}\rho_0D^2,\qquad
+ b=\operatorname{Tr}YD^2.
+$$
+The product-source amplitudes $U,V$ of (980.3), formed with the actual $\sigma,Q$, satisfy $\|DU\|_2^2=a$ and $\|DV\|_2^2=b$. Theorem 980.1 gives $|b-a|\le\sqrt{6\Delta_0}$. For the single pinched test the exact moment in (982.16) is
+$$
+ \begin{aligned}
+ M&=\operatorname{Tr}\sigma D(P\otimes I_E)D\\
+  &=\sum_jr_j\operatorname{Tr}M_jD_jPD_j
+   \le\sum_jr_j\operatorname{Tr}PD_j^2
+   \le a+d.
+ \end{aligned}
+$$
+Indeed $0\le\operatorname{Tr}PD_j^2\le1$, so changing its averaging law from $t$ to $r$ costs at most $\operatorname{TV}(r,t)$. In the faithful case, direct expansion of the physical source columns gives exactly
+$$
+ \sum_{y,\alpha,j}\frac{\lambda_y}{q_Ht_j}
+  |\langle v_y,DU_{\alpha,j}\rangle|^2=\frac M{q_H}.
+$$
+Thus the positive entropy rows (980.4), (982.10)–(982.11) apply before any paired-marginal argument. Apply the exact Young identity preceding (982.17) with this same $D$, retaining $a,b$ rather than replacing them by one. For $\gamma\le17/50$, the affine majorant (982.15) bounds the dual budget by
+$$
+ 3b+\left(\frac83-\frac{5\gamma}{12}\right)a
+       +\frac{M}{3q_H}
+ \le3(a+b)+\frac23d.
+$$
+Here $q_H\ge1/2$ and $q_L/q_H\le\gamma$. For $\gamma\ge17/50$, the row bound $k_i\le2/(1+\gamma)$ gives $4(a+b)/(1+\gamma)\le3(a+b)$; the balanced one-pole case obeys the same bound. The exact row Cauchy–Schwarz inequality therefore yields
+$$
+ |\operatorname{Tr}(\rho_0-Y)D|^2
+ \le\Delta_0\left(6a+3\sqrt{6\Delta_0}+\frac23d\right).
+$$
+The complementary variance calculation from Theorem 1125.1 remains unchanged:
+$$
+ \operatorname{Tr}\rho_0H=0,\qquad
+ \operatorname{Tr}\rho_0H^2\le1-a,\qquad \|H\|_\infty\le2,
+$$
+so its Gibbs–Bernstein estimate gives
+$\operatorname{Tr}(\rho-\rho_0)H\le\sqrt{2\chi(1-a)}+2\chi/3$.
+Split the square root in the product estimate and use
+$$
+ \sqrt{6\Delta_0a}+\sqrt{2\chi(1-a)}
+ \le\sqrt{6\Delta_0+2\chi}=\sqrt{6\Delta-4\chi}.
+$$
+This proves the stated finite estimate for the full original source.
+
+To cover zero source flag probabilities and singular $\sigma$, choose a faithful diagonal environment density $\omega$ and set
+$$
+ \rho_u=(1-u)\rho+u(P\otimes\omega),\qquad
+ \sigma_u=(1-u)\sigma+u(Q\otimes\omega),\qquad 0<u<1.
+$$
+The reference is faithful, $\operatorname{Tr}_E\sigma_u=Q$ exactly, and
+$\Pi\rho_u=P\otimes[(1-u)\tau+u\omega]$. Joint convexity and lower semicontinuity give convergence of both $D(\rho_u\Vert\sigma_u)$ and $D(\Pi\rho_u\Vert\sigma_u)$ to their respective finite original values: the added pair has relative entropy $D(P\Vert Q)$. Their difference gives convergence of $\chi_u$, and all flag weights and ordinary returns converge as well. Passing to the limit proves the estimate without deleting reference mass on source-zero flags. Singular $P$ is allowed throughout by zero amplitude columns and support compression in the Gibbs estimate.
+
+Divide the finite estimate by $\sqrt\Delta$. Since $\Delta_0\le\Delta$ and $\chi\le\Delta$, the second and third terms tend uniformly to zero when $\Delta,d\to0$. This proves the upper limit six and, for any sequence whose score tends to six, forces $\chi/\Delta\to0$. Quantum Pinsker then gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}=o(\sqrt\Delta)$. Hence $\Delta_0/\Delta\to1$ and $\|\rho_0-Y\|_1^2/\Delta_0\to6$. Apply Corollary 1124.3 to this actual product pair, whose reference environment marginal is $\operatorname{diag}(r_j)$ and whose source environment marginal is $\tau$. It gives
+$$
+ \liminf\frac{h_f}{\sqrt{\Delta_0}}\ge\frac1{\sqrt6},
+$$
+and therefore the asserted bound with $\Delta$.
+
+For the uniform implication, failure for some fixed $c<1/\sqrt6$ would give a sequence $0<\Delta_n\le1/n$, $h_{f,n}\le c\sqrt{\Delta_n}$, with squared scores greater than $6-1/n$. The elementary inequality $d\le h_f$ implies $d_n\to0$, so the upper limit just proved makes these scores tend to six, contradicting the necessary mismatch. At zero loss both $\Delta_0$ and $\chi$ vanish and $\rho=\rho_0=Y$. Finally, the actual two-flag product low-chart family in Corollary 1124.3 has $\Delta\to0$, score tending to six and $h_f/\sqrt\Delta\to1/\sqrt6$, proving sharpness. The mismatch here concerns the actual flag probabilities, not the possibly nondiagonal full environment marginal of $\rho$. All losses are exact relative-entropy differences. $\square$
+
+### Attribution and scope for §1125
+
+The product-source finite six, supported amplitude formalism, exact two-pole energy, row leverages, Young identity and affine majorant are inherited from Theory XV §§980,982 at the pinned revision. The product paired-marginal strict gap used in (1125.15) is Theorem 982.1. The entropy decomposition and separate-root pinching comparison are inherited from Theory XVI Proposition 1018.2. The common-core count experiment and its binomial–Poisson comparison are inherited from Theory XII Proposition 933.2. The additional argument here retains the diagonal budget through the matched-flag moment $M\le a$, bounds source coherence by the complementary variance of the same contraction, and combines this with the prior product gap to obtain a uniform strict coefficient at small genuine loss. The explicit faithful NPT family and its readout penalty realize that conclusion's correlated, fully matched setting.
+
+The moving-weight result uses the same physical row moment and the small-deficit mismatch theorem of Corollary 1124.3. Its sharpness comes from that corollary's actual two-flag product family. The tests above use the exact ordinary Petz return and the original total entropy loss.
+
+Codex CLI reviewers checked the cited identities against the pinned source, the finite-loss support passage, and the exact rational matrix arithmetic. An independent GPT Pro review checked the core estimate conditional on the inherited row identity, which is expanded directly in (1125.8) and the proof of Corollary 1125.4. These are repository-derived ordinary mathematical proofs. The unqualified correlated $C(2)$ problem and a global sharp coefficient remain open.
+
+Research source `proof.txt` has SHA-256 `0a33e892b13c47af3413e8f28c947ac5ffe7f9bc1d38c87a5552ecf583d83cd4`.
+
+Research source `prior-row-audit.txt` has SHA-256 `9e25964d1606621e1c51acfe6aecf80e8777b602d9214d0ddbf06a101f59e561`.
+
+Research source `entangled-testing.txt` has SHA-256 `0b439efdf244515788407ccb63c94b032959d17b74bcd3428fb104029bff6939`.
+
+Research source `moving-flag-weights.txt` has SHA-256 `d253c9933932d3200aa58410cbe39e715db54442c89618a39ffa87aed282d2ef`.
+
+Research source `noncommuting-extension.txt` has SHA-256 `b4a34e177c676a4f6f92ef8b3a23715971ab1eb408b561bc9ae2c42ca5debef7`.
+
+## 追加锚（本行以下为增补区）

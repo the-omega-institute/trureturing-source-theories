@@ -1,0 +1,23 @@
+## 1125. Uniform strict six at small loss with coherent matched flags
+
+**Append navigation.** This section is prepared against shared Theory revision `634fd959672d107a9d245a7db8196cda17c8a147`, after §1124 of Continuation XX. It extends the product-source results of [Theory XV §§980,982](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md) to joint sources whose flag pinching is a product, with a matched rank-one classical reference. It refines the pinching comparison in [Theory XVI Proposition 1018.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVI.md) by retaining one common contraction and its complementary variance. The finite NPT family below realizes [Theory XII Proposition 933.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XII.md) with a strict penalty for complete flag readout. Existing statements and numbering are not reclassified.
+
+Use ordinary traces, natural logarithms and the full, unhalved trace norm. Let $R=\mathbb C^2$, let $E$ have a finite orthonormal flag basis $|j\rangle$, and let $\Pi$ pinch only these environment flags. Assume
+
+$$
+\begin{gathered}
+P\succeq0,\quad \operatorname{Tr}P=1,\qquad
+\tau=\sum_jt_j|j\rangle\langle j|,\quad t_j\ge0,\quad \sum_jt_j=1,\\
+\rho\succeq0,\qquad \Pi\rho=\rho_0=P\otimes\tau,\qquad
+\sigma=\bigoplus_jt_jM_j,\quad M_j\succeq0,\quad\operatorname{Tr}M_j=1,\\
+Q=\operatorname{Tr}_E\sigma=\sum_jt_jM_j>0,\qquad D(\rho\Vert\sigma)<\infty,\\
+Y=\sqrt\sigma\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\\
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q),\quad
+\chi=D(\rho\Vert\rho_0).
+\end{gathered}
+\tag{1125.1}
+$$
+
+Both retained marginals $P,Q$ are actual, and $Y$ is the actual ordinary Petz return for either source. The source and reference flag probabilities coincide. The reference environment marginal is $\tau$; the source environment marginal may additionally have off-diagonal entries. Requiring its full environment marginal to equal $\tau$ is allowed but unnecessary for the theorem.
+
