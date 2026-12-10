@@ -1,0 +1,20 @@
+**Theorem 85.3 (Gaussian testing with seed-independent alternatives).** Suppose each scalar raw symmetric observation has independent Gaussian noise of known variance $\sigma^2>0$, conditional on its chosen positive shift and history. For the fixed reference versus the respective class of alternatives with $r\le|b-b_0|\le s_0$, testing to any prescribed fixed sum of type-I and worst-case type-II errors in $(0,1)$ has sample complexity
+
+$$
+ \Theta(\sigma^2r^{-2p}),\qquad r\downarrow0,
+ \tag{85.13}
+$$
+
+at fixed $\sigma$, with constants depending on the error target and calibrated reference. The lower bound permits any measurable adaptive randomized positive-shift strategy with at most $n$ observations, whose private seed is independent of the model. Thus the powers are $8k+6$ and $8k+2$.
+
+*Proof.* Fix the $N$ shifts of Theorem 85.1. If their candidate mean vector is inside the fixed inverse neighbourhood, that theorem implies a maximum raw gap at least $c r^p$. Outside it the maximum gap is bounded below by the neighbourhood radius. Hence, uniformly over all alternatives, the maximum gap is at least $c' r^p$ for small $r$. Repeat each shift $M$ times, and reject when a sample mean differs from its reference mean by more than half that gap. Gaussian tails and a union bound give type-I error at most $2N\exp[-M(c'r^p)^2/(8\sigma^2)]$. Under any alternative, one coordinate has the requisite mean gap, and its type-II error has the same exponential bound up to a constant. Taking $M=O(\sigma^2r^{-2p})$ proves the upper bound for each fixed target error.
+
+For the lower bound choose the single quadrature candidate from Theorem 85.1 at $s=r$, before drawing the private seed. Its raw mean gap is at most $Cr^p$ at every positive shift. Include the seed and chosen shifts in the transcript. Conditional on the same numerical history under the two models, the rule's next-shift kernel is common, while the conditional Gaussian KL cost is at most $C^2r^{2p}/(2\sigma^2)$. The chain rule therefore gives
+
+$$
+ \operatorname{KL}(P_0^{(n)}\Vert P_r^{(n)})\le
+ \frac{nC^2r^{2p}}{2\sigma^2}.
+$$
+
+The seed has the same independent law and contributes zero cost. Pinsker's inequality and the binary testing bound give sum of errors at least $1-\sqrt{\operatorname{KL}/2}$. With $n\le c\sigma^2r^{-2p}$ and suitably small $c$, this exceeds any specified target below one. Variable stopping bounded by $n$ can be padded. The alternative is common to all shifts and seed values, unlike the protocol-dependent exact interpolation in Theorem 85.2. $\square$
+

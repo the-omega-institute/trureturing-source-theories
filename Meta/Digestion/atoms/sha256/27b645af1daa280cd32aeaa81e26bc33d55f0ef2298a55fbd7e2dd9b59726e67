@@ -1,0 +1,13 @@
+## 85. Sharp length exponents and exact counts at a calibrated Robin reference
+
+Use the physical geometry and symmetric experiment of §84 with a single branch, known $a,\beta>0$, unknown half-length $b$, and canonical load (84.1) having at most $k$ visible poles. Fix the reference $b=b_0>0$, $L_0(x)=\gamma_0>0$. Compare two candidate classes: $\mathcal C_+$ permits any $\eta\ge0$, whereas $\mathcal C_0$ imposes $\eta=0$ identically. Both permit $0\le m\le k$ positive passive poles and arbitrary positive residues and pole locations. There is no compactness assumption on hidden load coordinates. Write
+
+$$
+ (p,N)=\begin{cases}(4k+3,\ 2k+3),&\mathcal C_+,\\
+                     (4k+1,\ 2k+2),&\mathcal C_0.
+       \end{cases}
+ \tag{85.1}
+$$
+
+All assertions are anchored at this one calibrated reference. A local exact count means the number of symmetric scalar reads needed to exclude every nearby *different length* with the reference transcript, not to recover every internal load parameter or to obtain a pairwise inverse on a whole neighbourhood.
+

@@ -1,0 +1,20 @@
+{
+  "section": 85,
+  "source_pin": "994c65af48c97001e1ddb5de5370c11f97109328",
+  "source_path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md",
+  "author_input_sha256": {
+    "massless-hub.txt": "d514d5d3df81fc88a079bdeeaad4487162193893a5f604782dbc129e44675d21",
+    "passive-approximation.txt": "812f3901830efe8651ea7f007e4225006adb933559d11a70dd21d1be01933003",
+    "passive_exact_replay.py": "1cd14402018c932f413a8e29c9b6ce14841ddb2b822b5a3add4337cb5829f202",
+    "passive_exact_output.txt": "858254c25f47e4de80937c014f0870467d7d71ffec51cd12bf2f759fcd34818d",
+    "pro-passive-review.txt": "320608a0e3ecd9711ca290757e2916a7f8470eb4f064fe1c7a6b8e553ec81a37",
+    "pro-passive-receipt.json": "9c86050787b0b1cf2c7c05c231bb1de9063610b61051b39419b3d49d5ee9b32f"
+  },
+  "scope": "Ordinary analytic proof; finite symbolic checks illustrate the written proof. No Lean/kernel certification or outside original-priority claim.",
+  "authorship": "Input proof and replay supplied by requesting research line. Section publication independently audited and drafted by Codex; supplied original bytes preserved.",
+  "audit": "CLI audit of section 84 belongs to the same model family; Pro review covers only the allowed-central-mass exponent, with physical transfer explicitly completed in section 85; exact counts and Gaussian transfer separately reviewed by publication audit.",
+  "publication_draft_sha256": "c01f301b1c3221581ce508bd9390cfebcdb486d94a2a75c11a68ff2a219a7cad",
+  "publication_audit_sha256": "1bc2a89ed24356e3f950b8e90bfde5696f97ecac0edd8306d85580dbf014a3a0",
+  "independent_checks": "Supplied replay passed; independent exact replay passed 79 rational identities, including both modified-measure interpolation rules. Gaussian proof independently reconstructed with one alternative fixed before the seed.",
+  "finite_interpolation_scope": "Exact modified-measure algebra on positive rational finite measures; exact limiting Robin moments; the actual all-k physical theorem rests on the written spectral/positivity proof."
+}

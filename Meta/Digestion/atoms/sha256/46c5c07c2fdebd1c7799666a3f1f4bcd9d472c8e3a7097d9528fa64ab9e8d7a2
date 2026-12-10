@@ -1,0 +1,108 @@
+**Theorem 85.1 (Sharp physical length modulus).** For any $N$ distinct positive shifts there are $s_0,\epsilon_0,C>0$ such that every candidate in the respective class with $|b-b_0|\le s_0$ and maximum raw symmetric discrepancy $\delta\le\epsilon_0$ satisfies
+
+$$
+ |b-b_0|\le C\delta^{1/p}.
+ \tag{85.2}
+$$
+
+There are physically realizable candidates with $b=b_0-s$, $s\downarrow0$, and $\sup_{z>0}|T_s^{\rm candidate}(z)-T_s^{\rm ref}(z)|\le Cs^p$. Thus the exponent cannot be enlarged even with the whole positive-shift symmetric curve. The same fixed pairs give the usual two-point lower bound for bounded-error estimation, including finite adaptive randomized symmetric probes. This is a reference-centred modulus, with no assertion of a uniform pairwise parameter-estimation rate for all nearby loads.
+
+*Proof.* We give both cases. For a fixed shift set $x=z^2$, $s=b_0-b$, and define the transported target load
+
+$$
+ H_s(x)=2z\frac{1+\rho_0 e^{-2sz}}{1-\rho_0 e^{-2sz}},\qquad
+ \rho_0=\frac{\gamma_0-2z}{\gamma_0+2z}.
+ \tag{85.3}
+$$
+
+At each of the finitely many shifts it is analytic for small $|s|$. Substitution in (84.3) gives exactly the reference symmetric response at length $b_0-s$, including the shift where $\rho_0=0$.
+
+Here is the required uniform local transfer from raw errors to load errors. In the notation of (84.4), $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, and
+
+$$
+ T=\left[V-\frac{C^2}{V+a\psi}\right]^{-1},\qquad
+ \psi=F-\frac{2G^2}{L+2F},\qquad
+ \psi=\frac{C^2/(V-T^{-1})-V}{a},\quad
+ L=\frac{2G^2}{F-\psi}-2F.
+ \tag{85.4}
+$$
+
+At the reference both inverse denominators are strictly positive. On a small joint neighbourhood of $(b_0,T^{\rm ref})$ they stay uniformly positive at every chosen shift. The inverse and its derivatives are therefore bounded there, independently of all candidate load coefficients. Consequently, with $x_i=z_i^2$,
+
+$$
+ E_s:=\max_i|L(x_i)-H_s(x_i)|\le C\delta.
+ \tag{85.5}
+$$
+
+For $s<0$, differentiating (85.3) at zero gives $\partial_s H_0=2x-\gamma_0^2/2$. At two ordered shifts, $H_s(x_1)-H_s(x_0)=2s(x_1-x_0)+O(s^2)<-c|s|$. Every candidate $L$ is nondecreasing, so $E_s\ge c'|s|$. It suffices to treat $s>0$.
+
+Put $v=\gamma_0s/2$, $q=s^2x$, and let $U_q$ solve $-U_q''+qU_q=0$ on $[0,1]$, with $U_q'(0)=vU_q(0)$ and $U_q(1)=1$. The hyperbolic solution gives $H_s(x)=(2/s)U_q'(1)$. Let $\mathcal L_v=-d^2/dy^2$ with the same Robin condition at zero and homogeneous Dirichlet condition at one. Its form $\int|f'|^2+v|f(0)|^2$ has a uniform positive gap for $v\ge0$. With $U_0(y)=(1+vy)/(1+v)$, the resolvent identity and integration by parts give
+
+$$
+ U_q=U_0-q(\mathcal L_v+q)^{-1}U_0,\qquad
+ U_q'(1)-U_0'(1)=q\langle U_q,U_0\rangle.
+$$
+
+The spectral measure $\mu_v$ of $\mathcal L_v^{-1}$ at $U_0$ thus satisfies
+
+$$
+ H_s(x)=H_s(0)+2sx\int\frac{d\mu_v(u)}{1+s^2xu},\qquad
+ H_s(0)=\frac{\gamma_0}{1+\gamma_0s/2}>0.
+ \tag{85.6}
+$$
+
+These finite positive measures have support in one compact interval $[0,U]$. Their moments converge to those of $\mu_0$ as $v\to0$: the elementary Green solution gives $(\mathcal L_v^{-1}-\mathcal L_0^{-1})f(y)=-v(1-y)\int_0^1(1-t)f(t)\,dt/(1+v)$, hence operator norm $O(v)$, and $U_0\to1$ in $L^2$. At $v=0$ every cosine eigenfunction $\cos((j+1/2)\pi y)$ has nonzero integral. Hence $\mu_0$ has infinitely many positive support points. Every fixed finite Gram matrix for $\mu_v$ or $u\,d\mu_v$ remains positive definite for small $v$.
+
+Write $n=N-1$, $X=\max x_i$, and $p_j=1/\lambda_j$, padded by zero to $k$ factors. Set
+
+$$
+ Q(x)=\prod_{j=1}^k\frac{1+p_jx}{1+p_jX},\qquad 0<Q(x_i)\le1.
+$$
+
+In $\mathcal C_+$, $\deg(LQ^2)\le2k+1<n=2k+2$; in $\mathcal C_0$, $\deg(LQ^2)\le2k<n=2k+1$. Also $\deg Q^2<n$. The $n$th divided difference $\mathcal D=[x_0,\ldots,x_n]$ annihilates these polynomials, so $|\mathcal D(H_sQ^2)|\le C_x E_s$.
+
+For $h>0$, division of $xQ(x)^2$ by $1+hx$ has remainder $-Q(-1/h)^2/h$; the polynomial quotient has degree at most $2k$, including $k=0$. The identity $\mathcal D((1+hx)^{-1})=(-h)^n/\prod_i(1+hx_i)$ follows by induction. Combining these facts with (85.6), and writing $h=s^2u$, gives the sign-definite formula
+
+$$
+ |\mathcal D(H_sQ^2)|=2s\int
+ \frac{h^d\displaystyle\prod_{j=1}^k\left(\frac{h-p_j}{1+p_jX}\right)^2}
+      {\displaystyle\prod_{i=0}^n(1+hx_i)}\,d\mu_v(u),\qquad
+ d=\begin{cases}1,&\mathcal C_+,\\0,&\mathcal C_0.\end{cases}
+ \tag{85.7}
+$$
+
+The expression extends continuously at $h=0$. Set $t_j=p_j/s^2$ and factor out $s^{4k+2d+1}=s^p$. For small $s$ the denominators in the integral are uniformly bounded above, and $1+s^2Xt_j\le1+t_j$. The remaining integral is bounded below by a constant times
+
+$$
+ \int u^d\prod_j\left(\frac{u-t_j}{1+t_j}\right)^2d\mu_v(u).
+$$
+
+The normalized factors range over the compact family $Au-(1-A)$, $0\le A\le1$. Every product is a nonzero polynomial, including boundary factors $A=0$. Infinite positive support makes its squared integral against $u^d d\mu_0$ strictly positive, with positive minimum on this compact family. Convergence of the finitely many moments through degree $2k+d$ gives the same lower bound for small $v$. Thus $E_s\ge cs^p$ uniformly over arbitrary pole locations and residues. Together with (85.5) and the $s<0$ argument this proves (85.2).
+
+For sharpness use positive Gauss–Radau quadrature for $\mu_v$, with node zero and $k$ positive nodes, exact through degree $2k$, in $\mathcal C_+$. In $\mathcal C_0$ use ordinary positive $k$-node Gauss quadrature, exact through degree $2k-1$. For completeness, take the monic degree-$k$ polynomial orthogonal for $u\,d\mu_v$ in the first case, or for $d\mu_v$ in the second. The sign-change argument gives $k$ simple positive interior roots. Interpolation at these roots (and zero for Radau) and division by the nodal polynomial prove the asserted exactness: the discarded quotient is orthogonal, of degree at most $k-1$. Weights are positive by applying exactness to squares of cardinal polynomials. Uniform finite Gram positivity makes the constructions valid for all small $v$. For $k=0$, Radau is the total mass at zero; the ordinary Gaussian rule is empty.
+
+Replace the measure in (85.6) by that quadrature, with nodes $u_r$ and weights $w_r$. This gives an admissible load $L_s$. A zero node gives central mass $\eta_s=2sw_0>0$. Every positive node gives $\lambda_r=(s^2u_r)^{-1}$ and $c_r=2sw_r\lambda_r>0$. The constant is $H_s(0)>0$; (84.2) realizes strictly positive grounds if desired. For $\mathcal C_0$ there is no zero node and $\eta_s=0$.
+
+A finite geometric expansion and moment exactness give, for all $x\ge0$,
+
+$$
+ |L_s(x)-H_s(x)|\le
+ \begin{cases}
+ C s^{4k+3}x^{2k+2},&\mathcal C_+,\\
+ C s^{4k+1}x^{2k+1},&\mathcal C_0.
+ \end{cases}
+ \tag{85.8}
+$$
+
+For $k=0$ in the second line use $L_s=H_s(0)$ directly. Both loads are nonnegative for $s>0$. Uniform physical transfer follows from the explicit positive derivatives and bounds
+
+$$
+ 0<\frac{\partial\psi}{\partial L}
+   =\frac{2G^2}{(L+2F)^2}\le\frac12\operatorname{sech}^2(bz),\qquad
+ \left|\frac{\partial T}{\partial\psi}\right|
+   =\frac{aT^2C^2}{(V+a\psi)^2}\le\frac a{\beta^2}.
+ \tag{85.9}
+$$
+
+Indeed $\psi\ge0$, $T\le1/P$, $C\le1/\beta$, and $V\ge P$. For $b\ge b_0/2$, the first bound is bounded at small $z$ and at most $2e^{-b_0z}$ at large $z$. Apply it along the positive load segment joining $L_s(x)$ to $H_s(x)$, then (85.8); the exponential bounds every resulting polynomial in $z$. The model $(b_0-s,H_s)$ has exactly the reference symmetric response, so the full raw gap is at most $Cs^p$. The all-shift midpoint oracle for this pair proves the bounded-error lower assertion. $\square$
+

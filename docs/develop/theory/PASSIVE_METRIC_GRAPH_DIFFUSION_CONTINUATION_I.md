@@ -641,3 +641,186 @@ These are repository-derived ordinary analytic proofs. The total-current reducti
 The input proof and a separate Codex audit were supplied on 11 December 2026; this publication independently reconstructed the decisive arguments and extended the formal root selection to $z=0$. These reviews belong to the same model family. The [exact replay](../../../replay/passive-length-84/check_exact.py) checks the cable ODE and current signs, physical Schur formula, positive realizations and capacity counterexample, shared divisor, top derivative poles, capacity-preserving contrast, and exact rank-eight and rank-sixteen Jacobians at actual shifts. Run `python3 -B replay/passive-length-84/check_exact.py` from this repository; SymPy 1.14 is sufficient. Its finite checks supplement the quantified written proof and assert no Lean/kernel or frozen certification. Original input bytes are retained with the replay for attribution and reproducibility.
 
 ## 追加锚（本行以下为增补区）
+
+## 85. Sharp length exponents and exact counts at a calibrated Robin reference
+
+Use the physical geometry and symmetric experiment of §84 with a single branch, known $a,\beta>0$, unknown half-length $b$, and canonical load (84.1) having at most $k$ visible poles. Fix the reference $b=b_0>0$, $L_0(x)=\gamma_0>0$. Compare two candidate classes: $\mathcal C_+$ permits any $\eta\ge0$, whereas $\mathcal C_0$ imposes $\eta=0$ identically. Both permit $0\le m\le k$ positive passive poles and arbitrary positive residues and pole locations. There is no compactness assumption on hidden load coordinates. Write
+
+$$
+ (p,N)=\begin{cases}(4k+3,\ 2k+3),&\mathcal C_+,\\
+                     (4k+1,\ 2k+2),&\mathcal C_0.
+       \end{cases}
+ \tag{85.1}
+$$
+
+All assertions are anchored at this one calibrated reference. A local exact count means the number of symmetric scalar reads needed to exclude every nearby *different length* with the reference transcript, not to recover every internal load parameter or to obtain a pairwise inverse on a whole neighbourhood.
+
+**Theorem 85.1 (Sharp physical length modulus).** For any $N$ distinct positive shifts there are $s_0,\epsilon_0,C>0$ such that every candidate in the respective class with $|b-b_0|\le s_0$ and maximum raw symmetric discrepancy $\delta\le\epsilon_0$ satisfies
+
+$$
+ |b-b_0|\le C\delta^{1/p}.
+ \tag{85.2}
+$$
+
+There are physically realizable candidates with $b=b_0-s$, $s\downarrow0$, and $\sup_{z>0}|T_s^{\rm candidate}(z)-T_s^{\rm ref}(z)|\le Cs^p$. Thus the exponent cannot be enlarged even with the whole positive-shift symmetric curve. The same fixed pairs give the usual two-point lower bound for bounded-error estimation, including finite adaptive randomized symmetric probes. This is a reference-centred modulus, with no assertion of a uniform pairwise parameter-estimation rate for all nearby loads.
+
+*Proof.* We give both cases. For a fixed shift set $x=z^2$, $s=b_0-b$, and define the transported target load
+
+$$
+ H_s(x)=2z\frac{1+\rho_0 e^{-2sz}}{1-\rho_0 e^{-2sz}},\qquad
+ \rho_0=\frac{\gamma_0-2z}{\gamma_0+2z}.
+ \tag{85.3}
+$$
+
+At each of the finitely many shifts it is analytic for small $|s|$. Substitution in (84.3) gives exactly the reference symmetric response at length $b_0-s$, including the shift where $\rho_0=0$.
+
+Here is the required uniform local transfer from raw errors to load errors. In the notation of (84.4), $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, and
+
+$$
+ T=\left[V-\frac{C^2}{V+a\psi}\right]^{-1},\qquad
+ \psi=F-\frac{2G^2}{L+2F},\qquad
+ \psi=\frac{C^2/(V-T^{-1})-V}{a},\quad
+ L=\frac{2G^2}{F-\psi}-2F.
+ \tag{85.4}
+$$
+
+At the reference both inverse denominators are strictly positive. On a small joint neighbourhood of $(b_0,T^{\rm ref})$ they stay uniformly positive at every chosen shift. The inverse and its derivatives are therefore bounded there, independently of all candidate load coefficients. Consequently, with $x_i=z_i^2$,
+
+$$
+ E_s:=\max_i|L(x_i)-H_s(x_i)|\le C\delta.
+ \tag{85.5}
+$$
+
+For $s<0$, differentiating (85.3) at zero gives $\partial_s H_0=2x-\gamma_0^2/2$. At two ordered shifts, $H_s(x_1)-H_s(x_0)=2s(x_1-x_0)+O(s^2)<-c|s|$. Every candidate $L$ is nondecreasing, so $E_s\ge c'|s|$. It suffices to treat $s>0$.
+
+Put $v=\gamma_0s/2$, $q=s^2x$, and let $U_q$ solve $-U_q''+qU_q=0$ on $[0,1]$, with $U_q'(0)=vU_q(0)$ and $U_q(1)=1$. The hyperbolic solution gives $H_s(x)=(2/s)U_q'(1)$. Let $\mathcal L_v=-d^2/dy^2$ with the same Robin condition at zero and homogeneous Dirichlet condition at one. Its form $\int|f'|^2+v|f(0)|^2$ has a uniform positive gap for $v\ge0$. With $U_0(y)=(1+vy)/(1+v)$, the resolvent identity and integration by parts give
+
+$$
+ U_q=U_0-q(\mathcal L_v+q)^{-1}U_0,\qquad
+ U_q'(1)-U_0'(1)=q\langle U_q,U_0\rangle.
+$$
+
+The spectral measure $\mu_v$ of $\mathcal L_v^{-1}$ at $U_0$ thus satisfies
+
+$$
+ H_s(x)=H_s(0)+2sx\int\frac{d\mu_v(u)}{1+s^2xu},\qquad
+ H_s(0)=\frac{\gamma_0}{1+\gamma_0s/2}>0.
+ \tag{85.6}
+$$
+
+These finite positive measures have support in one compact interval $[0,U]$. Their moments converge to those of $\mu_0$ as $v\to0$: the elementary Green solution gives $(\mathcal L_v^{-1}-\mathcal L_0^{-1})f(y)=-v(1-y)\int_0^1(1-t)f(t)\,dt/(1+v)$, hence operator norm $O(v)$, and $U_0\to1$ in $L^2$. At $v=0$ every cosine eigenfunction $\cos((j+1/2)\pi y)$ has nonzero integral. Hence $\mu_0$ has infinitely many positive support points. Every fixed finite Gram matrix for $\mu_v$ or $u\,d\mu_v$ remains positive definite for small $v$.
+
+Write $n=N-1$, $X=\max x_i$, and $p_j=1/\lambda_j$, padded by zero to $k$ factors. Set
+
+$$
+ Q(x)=\prod_{j=1}^k\frac{1+p_jx}{1+p_jX},\qquad 0<Q(x_i)\le1.
+$$
+
+In $\mathcal C_+$, $\deg(LQ^2)\le2k+1<n=2k+2$; in $\mathcal C_0$, $\deg(LQ^2)\le2k<n=2k+1$. Also $\deg Q^2<n$. The $n$th divided difference $\mathcal D=[x_0,\ldots,x_n]$ annihilates these polynomials, so $|\mathcal D(H_sQ^2)|\le C_x E_s$.
+
+For $h>0$, division of $xQ(x)^2$ by $1+hx$ has remainder $-Q(-1/h)^2/h$; the polynomial quotient has degree at most $2k$, including $k=0$. The identity $\mathcal D((1+hx)^{-1})=(-h)^n/\prod_i(1+hx_i)$ follows by induction. Combining these facts with (85.6), and writing $h=s^2u$, gives the sign-definite formula
+
+$$
+ |\mathcal D(H_sQ^2)|=2s\int
+ \frac{h^d\displaystyle\prod_{j=1}^k\left(\frac{h-p_j}{1+p_jX}\right)^2}
+      {\displaystyle\prod_{i=0}^n(1+hx_i)}\,d\mu_v(u),\qquad
+ d=\begin{cases}1,&\mathcal C_+,\\0,&\mathcal C_0.\end{cases}
+ \tag{85.7}
+$$
+
+The expression extends continuously at $h=0$. Set $t_j=p_j/s^2$ and factor out $s^{4k+2d+1}=s^p$. For small $s$ the denominators in the integral are uniformly bounded above, and $1+s^2Xt_j\le1+t_j$. The remaining integral is bounded below by a constant times
+
+$$
+ \int u^d\prod_j\left(\frac{u-t_j}{1+t_j}\right)^2d\mu_v(u).
+$$
+
+The normalized factors range over the compact family $Au-(1-A)$, $0\le A\le1$. Every product is a nonzero polynomial, including boundary factors $A=0$. Infinite positive support makes its squared integral against $u^d d\mu_0$ strictly positive, with positive minimum on this compact family. Convergence of the finitely many moments through degree $2k+d$ gives the same lower bound for small $v$. Thus $E_s\ge cs^p$ uniformly over arbitrary pole locations and residues. Together with (85.5) and the $s<0$ argument this proves (85.2).
+
+For sharpness use positive Gauss–Radau quadrature for $\mu_v$, with node zero and $k$ positive nodes, exact through degree $2k$, in $\mathcal C_+$. In $\mathcal C_0$ use ordinary positive $k$-node Gauss quadrature, exact through degree $2k-1$. For completeness, take the monic degree-$k$ polynomial orthogonal for $u\,d\mu_v$ in the first case, or for $d\mu_v$ in the second. The sign-change argument gives $k$ simple positive interior roots. Interpolation at these roots (and zero for Radau) and division by the nodal polynomial prove the asserted exactness: the discarded quotient is orthogonal, of degree at most $k-1$. Weights are positive by applying exactness to squares of cardinal polynomials. Uniform finite Gram positivity makes the constructions valid for all small $v$. For $k=0$, Radau is the total mass at zero; the ordinary Gaussian rule is empty.
+
+Replace the measure in (85.6) by that quadrature, with nodes $u_r$ and weights $w_r$. This gives an admissible load $L_s$. A zero node gives central mass $\eta_s=2sw_0>0$. Every positive node gives $\lambda_r=(s^2u_r)^{-1}$ and $c_r=2sw_r\lambda_r>0$. The constant is $H_s(0)>0$; (84.2) realizes strictly positive grounds if desired. For $\mathcal C_0$ there is no zero node and $\eta_s=0$.
+
+A finite geometric expansion and moment exactness give, for all $x\ge0$,
+
+$$
+ |L_s(x)-H_s(x)|\le
+ \begin{cases}
+ C s^{4k+3}x^{2k+2},&\mathcal C_+,\\
+ C s^{4k+1}x^{2k+1},&\mathcal C_0.
+ \end{cases}
+ \tag{85.8}
+$$
+
+For $k=0$ in the second line use $L_s=H_s(0)$ directly. Both loads are nonnegative for $s>0$. Uniform physical transfer follows from the explicit positive derivatives and bounds
+
+$$
+ 0<\frac{\partial\psi}{\partial L}
+   =\frac{2G^2}{(L+2F)^2}\le\frac12\operatorname{sech}^2(bz),\qquad
+ \left|\frac{\partial T}{\partial\psi}\right|
+   =\frac{aT^2C^2}{(V+a\psi)^2}\le\frac a{\beta^2}.
+ \tag{85.9}
+$$
+
+Indeed $\psi\ge0$, $T\le1/P$, $C\le1/\beta$, and $V\ge P$. For $b\ge b_0/2$, the first bound is bounded at small $z$ and at most $2e^{-b_0z}$ at large $z$. Apply it along the positive load segment joining $L_s(x)$ to $H_s(x)$, then (85.8); the exponential bounds every resulting polynomial in $z$. The model $(b_0-s,H_s)$ has exactly the reference symmetric response, so the full raw gap is at most $Cs^p$. The all-shift midpoint oracle for this pair proves the bounded-error lower assertion. $\square$
+
+**Theorem 85.2 (Minimal deterministic exact symmetric count).** At this reference the minimal deterministic local symmetric scalar count is $N$ in (85.1), also for arbitrary deterministic adaptive shift selection. In particular, at $k=0$ allowing central mass gives three, while imposing zero central mass gives two. The alternatives in this exact-count lower bound may depend on the deterministic protocol.
+
+*Proof.* Theorem 85.1 gives sufficiency of any $N$ distinct shifts. For necessity fix $N-1$ distinct positive $x_i$, take $s>0$ small, and put
+
+$$
+ D_s(u)=\prod_{i=0}^{N-2}(1+s^2x_i u),\qquad d\nu_s(u)=D_s(u)^{-1}d\mu_v(u).
+ \tag{85.10}
+$$
+
+The required finite moment matrices converge to those of $\mu_0$. Apply to $\nu_s$ the same positive quadrature as above: degree $2k$ Radau for $\mathcal C_+$, degree $2k-1$ Gauss for $\mathcal C_0$. With nodes $u_r$ and weights $w_r$ set $W_r=w_rD_s(u_r)>0$. For $j>0$, the target slope between $x_0$ and $x_j$ is
+
+$$
+ \frac{H_s(x_j)-H_s(x_0)}{x_j-x_0}
+ =2s\int\frac{d\mu_v(u)}{(1+s^2x_0u)(1+s^2x_ju)}.
+ \tag{85.11}
+$$
+
+Relative to $\nu_s$, its integrand is $D_s(u)/[(1+s^2x_0u)(1+s^2x_ju)]$, a polynomial of degree $N-3$: $2k$ or $2k-1$, respectively. Exact quadrature makes every slope equal to that of
+
+$$
+ \widetilde L_s(x)=\gamma_s+2sx\sum_r\frac{W_r}{1+s^2xu_r}.
+ \tag{85.12}
+$$
+
+Choose its constant to match the base value at $x_0$. Since $\sum W_r$ stays bounded and $H_s(x_0)\to\gamma_0$, $\gamma_s\to\gamma_0>0$. Equation (85.12) is a positive admissible load with exactly $k$ positive poles and the permitted central mass. It matches every reference reading at length $b_0-s$. For $\mathcal C_0,k=0$ there is only one query; choose the constant $H_s(x_0)>0$ instead.
+
+For fewer or repeated queries pad the list by distinct positive shifts. Run a deterministic adaptive protocol on the exact reference transcript and freeze its finite query list. The construction supplies one different length matching that entire list. Induction makes the subsequent queries and stopping decision identical. Thus no such protocol with fewer than $N$ queries can exclude every nearby different length. This argument is deterministic and does not choose an alternative after a private random seed. $\square$
+
+**Theorem 85.3 (Gaussian testing with seed-independent alternatives).** Suppose each scalar raw symmetric observation has independent Gaussian noise of known variance $\sigma^2>0$, conditional on its chosen positive shift and history. For the fixed reference versus the respective class of alternatives with $r\le|b-b_0|\le s_0$, testing to any prescribed fixed sum of type-I and worst-case type-II errors in $(0,1)$ has sample complexity
+
+$$
+ \Theta(\sigma^2r^{-2p}),\qquad r\downarrow0,
+ \tag{85.13}
+$$
+
+at fixed $\sigma$, with constants depending on the error target and calibrated reference. The lower bound permits any measurable adaptive randomized positive-shift strategy with at most $n$ observations, whose private seed is independent of the model. Thus the powers are $8k+6$ and $8k+2$.
+
+*Proof.* Fix the $N$ shifts of Theorem 85.1. If their candidate mean vector is inside the fixed inverse neighbourhood, that theorem implies a maximum raw gap at least $c r^p$. Outside it the maximum gap is bounded below by the neighbourhood radius. Hence, uniformly over all alternatives, the maximum gap is at least $c' r^p$ for small $r$. Repeat each shift $M$ times, and reject when a sample mean differs from its reference mean by more than half that gap. Gaussian tails and a union bound give type-I error at most $2N\exp[-M(c'r^p)^2/(8\sigma^2)]$. Under any alternative, one coordinate has the requisite mean gap, and its type-II error has the same exponential bound up to a constant. Taking $M=O(\sigma^2r^{-2p})$ proves the upper bound for each fixed target error.
+
+For the lower bound choose the single quadrature candidate from Theorem 85.1 at $s=r$, before drawing the private seed. Its raw mean gap is at most $Cr^p$ at every positive shift. Include the seed and chosen shifts in the transcript. Conditional on the same numerical history under the two models, the rule's next-shift kernel is common, while the conditional Gaussian KL cost is at most $C^2r^{2p}/(2\sigma^2)$. The chain rule therefore gives
+
+$$
+ \operatorname{KL}(P_0^{(n)}\Vert P_r^{(n)})\le
+ \frac{nC^2r^{2p}}{2\sigma^2}.
+$$
+
+The seed has the same independent law and contributes zero cost. Pinsker's inequality and the binary testing bound give sum of errors at least $1-\sqrt{\operatorname{KL}/2}$. With $n\le c\sigma^2r^{-2p}$ and suitably small $c$, this exceeds any specified target below one. Variable stopping bounded by $n$ can be padded. The alternative is common to all shifts and seed values, unlike the protocol-dependent exact interpolation in Theorem 85.2. $\square$
+
+**Corollary 85.4 (One physical antisymmetric port restores linear length recovery).** In this single-branch geometry, inject currents $(1,-1)$ at the same two tips and read the left tip at any one fixed positive shift. It gives local Lipschitz recovery of $b$ in either class, regardless of all effective load coordinates. Its anchored bounded-error exponent is one and its Gaussian anchored testing cost is $\Theta(\sigma^2r^{-2})$ at fixed variance.
+
+*Proof.* Antisymmetry sets the hidden hub and every load vertex to zero temperature. In (85.4) replace $\psi$ by $F=z\coth(bz)$. Both the lead derivative and $dF/db=-z^2\operatorname{csch}^2(bz)$ are nonzero. The scalar inverse function theorem gives length recovery with bounded nonzero derivative near $b_0$. Repeated sampling gives the testing upper bound. For lower bounds keep $L=\gamma_0$ and vary only $b$: at the fixed shift the mean gap is $O(r)$. Midpoint noise or the Gaussian two-point bound gives the matching claims for this one-shift experiment. $\square$
+
+### 85.5. Sources and independent verification
+
+The Robin transport, passive approximation proposal, and exact replay were supplied by the requesting research line on 11 December 2026. The Pro review, with its retained receipt identifying `chatgpt-6-pro`, checked the allowed-central-mass $4k+3$ effective-load obstruction and attainment; it did not audit the zero-mass result, exact counts, or Gaussian transfer. Its physical transfer obligations are proved here explicitly in (85.4) and (85.9). The publication audit independently checked both exact-count constructions, the zero-mass quadrature, same-history Gaussian KL calculation with a seed-independent alternative, and the actual antisymmetric port. These scopes do not assert independent-model consensus on all four results.
+
+The spectral theorem, positive Gauss/Gauss–Radau quadrature and Gaussian KL/testing inequalities are classical tools, not priority claims of this manuscript; see W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press, 2004, and A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Chapter 2. All quadrature properties used here have also been proved in the text. This is repository-derived analytic work in the specified calibrated geometry; no outside original-priority claim, arbitrary hidden-graph classification, internal-parameter recovery, or Lean/kernel certification is made.
+
+The [exact symbolic replay](../../../replay/passive-length-85/check_exact.py) includes the supplied Riccati coefficients, both divided-difference identities, positive Gaussian and Radau moment obstructions, and independent rational checks of both modified-measure interpolation rules and the physical transfer derivatives. Run `python3 -B replay/passive-length-85/check_exact.py` with SymPy 1.14. Original inputs and the scoped Pro receipt/review are retained with the replay. The interpolation checks use explicit positive rational measures, and the moment checks use the exact limiting Robin series; they supplement the all-$k$ physical proof without certifying its quantifiers.
+
+## 追加锚（本行以下为增补区）

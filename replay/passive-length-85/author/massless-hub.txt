@@ -1,0 +1,29 @@
+Sharp cube-root inverse at a massless hub, with the antisymmetric channel as a complement
+
+Setting. One symmetric hidden branch in Passive Metric Graph Diffusion §83, with unknown half-length b, center atomic mass a eta, ground a gamma, known conductivity and density a>0, and known symmetric leads and observed tips. Fix b0>0, gamma0>0, eta0=0. Nearby admissible triples have b,gamma>0 and eta>=0. A dynamic vertex with eta=0 is its positive Robin balance, so the original conormal system stays strictly positive at every z>0. Let x=z^2. The normalized symmetric branch admittance is
+  psi/z=(1+k)/(1-k), k=e^(-2bz) (ell-2z)/(ell+2z), ell=gamma+eta*x.
+The known tip response T_s locally determines psi analytically with nonzero derivative as in §83. Direct DtN and T_s are both covered.
+
+Theorem. Three distinct positive symmetric shifts in any open band control distance to the reference by C epsilon^(1/3) in a sufficiently small neighborhood. The rate is sharp even given the entire positive-shift symmetric response in absolute sup norm. A single antisymmetric shift plus two distinct symmetric shifts has a local Lipschitz inverse, also at eta=0. The claimed stability is relative to this fixed massless reference.
+
+Derivation. Put s=b0-b, allowed to have either sign in the calculation. For each fixed shift, transport the reference reflection coefficient by the shortened distance to define
+  rho0=(gamma0-2z)/(gamma0+2z),
+  H_s(x)=2z (1+rho0 exp(-2sz))/(1-rho0 exp(-2sz)).
+For small |s| at each of the three fixed shifts the positive denominator is bounded away from zero. Exact agreement with the reference reading at that shift is equivalent to ell(x)=H_s(x). The identity is valid even at the shift with rho0=0, and the map between ell and the symmetric raw reading has nonzero derivative at every fixed positive shift. Consequently an error <=epsilon in all raw readings gives |H_s(x_i)-gamma-eta*x_i|<=C epsilon for each fixed x_i.
+
+The function H_s solves H'_s=(4x-H_s^2)/2, H_0=gamma0, by differentiating its displayed formula. Set d(x)=2x-gamma0^2/2. Its Taylor coefficients at fixed x give
+  H_s(x)=gamma0 + s d(x) - s^2 gamma0 d(x)/2
+          + s^3 [gamma0^2 d(x)-d(x)^2]/6 + O(s^4).
+The second divided difference over the three distinct x_i annihilates all affine functions and equals -2s^3/3+O(s^4) on H_s. Applying it to the three error constraints proves |s|^3<=C epsilon for sufficiently small real s, including negative s. Solving the two affine equations from x_1,x_2 with O(epsilon) errors gives |gamma-gamma0|+eta<=C(|s|+epsilon). The fiber at zero error is a singleton locally.
+
+For the lower bound choose s>0, b=b0-s and the admissible affine load
+  ell_s=gamma0+(s-gamma0*s^2/2)(2x-gamma0^2/2).
+Its slope eta=2s-gamma0*s^2>0 and intercept stays positive. By the Taylor computation, at each positive z the symmetric k_s of this physical model has vanishing first and second derivatives at s=0. Uniformly in z>0 the third s derivative of its psi is bounded for s in a fixed small positive interval. Here are the estimates ensuring this is a bound on actual full-range readings. For 0<=z<=1 the original Schur formula
+  psi=F - 2G^2/(ell_s+2F), F=z coth(b z), G=z csch(b z)
+extends jointly smoothly through z=0. The intercept stays positive, b stays bounded away from zero, and the denominator is bounded below on this compact strip. For z>=1, k=e^(-2bz)rho, |rho|<=1, and hence |1-k|>=1-e^(-b0) after b>=b0/2. Differentiating rho=1-4z/(ell_s+2z) through three s derivatives gives at most polynomial growth in z, because ell_s>=0 and its s derivatives are polynomials in z. The exponential factor and its first three s derivatives bound every differentiated term in psi=z(1+k)/(1-k) uniformly on this half line. The actual lead response T_s is a uniformly Lipschitz function of psi over z>0 on physical positive loads. In fact |d T_s/d psi|=a T_s^2 c^2/(P+lead_ell+a psi)^2, with P=z^2+1, c=z csch(beta z), 0<T_s<=1 by the known positive unit masses and grounds, psi>=0, and c<=1/beta. Therefore the entire symmetric response changes by O(s^3) for this family, while its parameter distance is Theta(s). The two-point deterministic bounded-error argument yields the cube-root minimax lower bound for symmetric shifts, including adaptive queries with fixed-before-query alternatives.
+
+For the complementary measurement take antisymmetric boundary injection. The hidden vertex is exactly zero by symmetry, so its effective admittance is a z coth(b z). The raw antisymmetric tip reading is an analytic invertible function of this admittance, and at any positive shift d_b(z coth(b z))=-z^2 csch(bz)^2 is nonzero. This determines b stably. Two symmetric shifts then determine two distinct values of ell by analytic inversion, and hence its intercept and slope stably. All three observations can use one physical tip with symmetric or antisymmetric drives. The same fixed source is used in both response channels.
+
+Related exact alias at the nonnegative boundary. If both zero mass and zero hub ground are permitted across branches, the identity
+  psi(b,r)+psi(b,-r)=2 psi(2b,r^2)
+uses the convention psi(b,r)=z(r+e^(-2bz))/(r-e^(-2bz)), r=(ell+2z)/(ell-2z). For ell_+=2x and ell_-=2, r_-=-r_+. The longer branch has ell_3=x+1 and r_3=r_+^2. Two unit-weight short branches and one double-weight long branch have identical symmetric responses at all shifts. The conormal model is coercive because lead masses and grounds stay positive, and a short branch has strictly positive center mass or ground. Antisymmetric admittances 2z coth(bz) and 2z coth(2bz) are distinct at every z>0. This furnishes an explicit exact scope boundary separate from the cube-root result with strictly positive ground throughout.
