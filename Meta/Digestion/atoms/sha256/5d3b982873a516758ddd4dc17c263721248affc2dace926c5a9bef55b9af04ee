@@ -1,0 +1,27 @@
+### 199.7. Exact replay, attribution and the remaining original problem
+
+The supplied proof and standard-library replay were reviewed against the cached original v1 TeX and the fixed Theory revision above. The TeX's displayed game is at lines 427–435, Question 6.1 at 1213–1215. Its integer-box/pigeonhole arguments at 738–746 and 1105–1117 do not turn a bounded $K$ box into a finite set. The supplied replay was rerun with only its fixed-pin literal updated from `8f3882e78f341127857b37ffde30572b94f546d6` to the revision above; artifact writes were confined to the independent research directory. All twelve present `MEYEROVITCH_YOUNG*.md` files matched their requested-pin blobs byte for byte. No new live literature search is asserted.
+
+An independently written exact checker, importing no supplied checker code, expands (199.5), constructs all physical pair matrices and verifies the small certificates. Both implementations use rational pairs $a+b\sqrt2$ and exact square comparisons for order; floating-point tolerances are not used.
+
+| Exact check | Supplied replay, rerun | Independent replay |
+| --- | --- | --- |
+| Whole legal Alice words, lengths $0$–$3$ | 139 from $A$ | 170 from both $A,B$ |
+| Free Bob start and each prescribed Bob start | 556 endpoint rows, 18,870 whole Bob walks | 680 endpoint rows, 22,512 whole Bob walks |
+| Actual pair formulas | 2,304 point checks | 172 checks at all 43 vertices of the exact branch arrangement |
+| Sorted full-row dominance | 600 point checks | 48 checks on the sorted half-square arrangement |
+| Preparation/loop replacements | Exact supplied point checks | 258 arrangement-vertex checks |
+| Closed uncut survivor counts | $2,3,3,3,2,1,0$ | Same, with all intermediate intervals |
+| First strict-reset arcs and nonnegative potential slacks | All 12 | All 12, with exactly two zero slacks |
+| Same-time preparation rows | 819 for $k=0,\ldots,12$ | 140 for $k=0,\ldots,6$ |
+| Period and actually reached time-21 eigenrow | Exact matrix identities | Independent exact matrix identities; all eight start conventions reach $D$ after $L$ or $RL$, then $P^2$ |
+| Lower bounds at physical prefixes | All 1,281 prefixes of $LP^{128}$ | 492 prefixes across both Alice starts and all four Bob start conventions |
+
+The independent arrangement contains 29 distinct exact lines: every physical column-minimum branch, every sorting branch for output coordinates $1,2$, the square and diagonal boundaries, and the formula branch lines $x,y=q,q+r$ and $x-y=\pm r,\pm\theta$. On each resulting closed polygon all compared functions are affine; its vertices are among the 43 checked points. The vertex tests therefore corroborate the **entire-square** identities and inequalities, rather than sampling an unspecified mesh. The finite-horizon induction, closed interval exhaustion, path replacement, telescoping inequalities and density proof above supply the universal and infinite-duration conclusions. No Lean/kernel verification is claimed.
+
+Attribution is essential. The original game and Question 6.1 belong to Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1. The base volume §§2–4 owns the physical coupled matrices, assignment reduction and negative-margin loss bracket. Base §§16–17,27,37 and Continuation III §§181–187 already supply closed guards, first-reset reductions, exact finite cycle certificates, duration bookkeeping and physical transfer. Continuation I §66 and this volume §195 supply the independent-index preparation-grid mechanism; (199.19) adapts it to duration-two pairs and retains the literal fee. Continuation III §§188–193 and this volume §§194–198 retain their sparse, observer, period, pressure, occupation, attraction and geometric-obstruction results. These are antecedents, not newly asserted methods.
+
+The additional result is the sorted full-row dominance proof and its exact negative subcap application to the existing symmetric coupled core, together with the all-path accounting for this concrete eleven-edge reachable-square game. This is a `repo-derived` ordinary mathematical result, independently reviewed and exactly replayed, with no exhaustive external priority claim. The supplied source checkpoint is `next-frontiers-dec10/q61/proof.txt`; the independent checkpoint retains `section-199.txt`, `review.txt`, `independent-replay.py`, its JSON output, and the fixed-pin supplied rerun.
+
+This explicit exact value in $K$ does not prove field membership for arbitrary primitive $K$ games, classify all negative margins of the coupled family, or make finite reset certificates complete in the unrestricted setting. It does not settle Question 6.2. The existing base Theorem 22.1 exact-output obstruction retains its stated scope; the general field-membership question remains open.
+

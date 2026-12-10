@@ -1,0 +1,34 @@
+### 199.3. Closed reset certificate and the exact twelve-arc table
+
+On the comparison row $(0,x,1)$ the scalar maps are
+
+$$
+\begin{array}{c|c|c|c}
+ &f(x)&g(x)&\text{closed uncut input}\ \hline
++&\min(x+\theta,1)&-\theta/3&[0,q]\\
+-&\max(0,\min(x,1-r)-q)&q/3-(q-x)_+&[q,1-r].
+\end{array}
+\tag{199.10}
+$$
+
+An uncut step translates by $\theta$ or $-q$. Strict cuts output exactly the three seeds $0,1,s$, where $s=\theta-r=r$: plus above $q$ outputs $1$; minus below $q$ outputs $0$; minus above $1-r$ outputs $s$. A contact is uncut. In particular both signs are retained at $q$, and minus is uncut at $1-r$.
+
+Here is the complete **all-real-start closed** uncut certificate. Starting with $([0,1],d=0)$, a guard $[a,b]$ and jump $j$ replace a surviving initial interval $[l,u]$ by $[\max(l,a-d),\min(u,b-d)]$, keeping it exactly when the lower endpoint is at most the upper, and replace displacement $d$ by $d+j$. Put $\rho=\sqrt2$ for the table.
+
+| Depth | Uncut word | Closed initial interval | Current displacement |
+| ---: | --- | --- | --- |
+| 1 | $+$ | $[0,2-\rho]$ | $\theta$ |
+| 1 | $-$ | $[2-\rho,(3-\rho)/2]$ | $\theta-1$ |
+| 2 | $++$ | $[0,3-2\rho]$ | $2\theta$ |
+| 2 | $+-$ | $[3-2\rho,(5-3\rho)/2]$ | $2\theta-1$ |
+| 2 | $-+$ | $[2-\rho,(3-\rho)/2]$ | $2\theta-1$ |
+| 3 | $+-+$ | $[3-2\rho,(5-3\rho)/2]$ | $3\theta-1$ |
+| 3 | $-++$ | $[2-\rho,5-3\rho]$ | $3\theta-1$ |
+| 3 | $-+-$ | $[5-3\rho,(3-\rho)/2]$ | $3\theta-2$ |
+| 4 | $+-++$ | $[3-2\rho,6-4\rho]$ | $4\theta-1$ |
+| 4 | $+-+-$ | $[6-4\rho,(5-3\rho)/2]$ | $4\theta-2$ |
+| 4 | $-+-+$ | $[5-3\rho,(3-\rho)/2]$ | $4\theta-2$ |
+| 5 | $+-+-+$ | $[6-4\rho,(5-3\rho)/2]$ | $5\theta-2$ |
+| 5 | $-+-++$ | $[5-3\rho,(3-\rho)/2]$ | $5\theta-2$ |
+| 6 | $+-+-++$ | $[6-4\rho,(5-3\rho)/2]$ | $6\theta-2$ |
+| 7 | none | empty | — |

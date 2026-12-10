@@ -1530,3 +1530,364 @@ The arguments are `repo-derived` ordinary mathematical deductions from the suppl
 The unresolved geometric question is whether some stronger representation approximates exact $K$-coded true reachable closures with a modulus depending on the full input while preserving all actual words and closed boundaries. Propositions 198.1–198.4 neither establish nor refute that general possibility. Shrinking intervals in $K$ do not force their real limit to lie in $K$, and at equality they need not terminate a closed comparison. Base Theorem 22.1 continues to govern unrestricted exact output with decidable zero comparison; unrestricted field membership remains open. No solution of Question 6.2, unrestricted occupation classification, or completeness theorem for finite invariant certificates is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 199. An exact negative subcap in the coupled three-score game
+
+This section follows §198 at Theory revision `03b5e9aff59a1a5c2d245633fff454dd263a74a2`. Put $K=\mathbb Q(\sqrt2)$ in its positive embedding and
+
+$$
+\theta=\sqrt2-1,\qquad q=1-\theta,\qquad r=\theta/2,
+\qquad \tau=\frac{2-5\theta}{30}=\frac{7-5\sqrt2}{30}<0.
+\tag{199.1}
+$$
+
+The physical coupled core is **already** Definition 3.1 of the base volume. Its Theorem 3.2 proves strict negative value for negative margin, with a near-cap loss bracket; it does not give the exact value below. The additional ingredient here is a sorted **full-score-row** dominance argument for the symmetric core at $h=-r$. It bounds optimization over both axes by a boundary comparison and then uses the existing closed first-reset method. The comparison does not replace the actual two-coordinate wordwise state by a one-register observer.
+
+**Theorem 199.1 (Exact coupled negative-margin subcap).** The eleven-edge primitive physical game in §199.1 has computed assignment cap $0$, actual projective reachable closure exactly $[0,1]^2$ at Alice vertex $A$, and original offline value
+
+$$
+V=\tau.
+\tag{199.2}
+$$
+
+For each separately prescribed pair of initial vertices, and also with either or both starts free, let $H_n$ be the largest free-terminal offline payoff at physical horizon $n$. Then
+
+$$
+n\tau-30\le H_n\le n\tau+12\qquad(n\ge1).
+\tag{199.3}
+$$
+
+One actual eventually periodic Alice word attains the limiting rate, with an actually reached eigenrow after $21$ edges from $(A,0)$. In particular, for every supplied $z\in K$,
+
+$$
+V\ge z\quad\Longleftrightarrow\quad \tau\ge z,
+\tag{199.4}
+$$
+
+including exact threshold equality $z=\tau$, strictly below the assignment cap. The unchanged six-edge game of base Definition 3.1 also has $V(-\theta/2)=\tau$ with its original loop cost $-1$.
+
+### 199.1. Every physical edge, its duration and the original offline semantics
+
+Bob has vertices $0,1,2$ and all nine directed transitions, including loops. Rows below are Bob sources and columns are Bob targets. For $h\in K$ define the following **literal physical matrices**:
+
+$$
+M_X^h(+)=
+\begin{pmatrix}
+-\theta/3&1-\theta/3&1-\theta/3\\
+-\theta/3&2\theta/3&1-\theta/3\\
+-\theta/3&h+2\theta/3&-\theta/3
+\end{pmatrix},\qquad
+M_X^h(-)=
+\begin{pmatrix}
+q/3&1-2q/3&1+q/3\\
+-2q/3&-2q/3&1+q/3\\
+q/3&h-2q/3&q/3
+\end{pmatrix}.
+\tag{199.5}
+$$
+
+The signs stand for the two original increments $\theta,-q$. Obtain $M_Y^h(\pm)$ by exchanging indices $1,2$ in **both** rows and columns. Set
+
+$$
+M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+\qquad M_L(i,j)=-1.
+\tag{199.6}
+$$
+
+Alice has exactly these eleven physical edges on $A,B$:
+
+| Physical labels | Source and target | Cost matrix | Number of edges | Duration per edge |
+| --- | --- | --- | ---: | ---: |
+| $X_+,X_-,Y_+,Y_-$ | $A\to B$ | $M_X^{-r}(\pm),M_Y^{-r}(\pm)$ | 4 | 1 |
+| $U_{X,+},U_{X,-},U_{Y,+},U_{Y,-}$ | $A\to B$ | $M_X^1(\pm)-10,M_Y^1(\pm)-10$ | 4 | 1 |
+| $U_I$ | $A\to B$ | $M_R-10$ | 1 | 1 |
+| $R$ | $B\to A$ | $M_R$ | 1 | 1 |
+| $L$ | $A\to A$ | $M_L$ | 1 | 1 |
+
+The subtraction is from **every entry**. These formulas specify all $99$ payoffs in $\tfrac16\mathbb Z[\sqrt2]$, within $[-12,2]$. In contrast to §195's duration-one preparation loops, the present preparation edge must be followed by the actual return $R$ to reach $A$ again. Alice's multiplicity adjacency and its square are
+
+$$
+\begin{pmatrix}1&9\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}10&9\\1&9\end{pmatrix}>0.
+\tag{199.7}
+$$
+
+Bob's adjacency is already positive. Thus both original graphs are primitive; no Bob edge is deleted.
+
+For prescribed start $(A,0)$ initialize exactly
+
+$$
+S(\varepsilon)=(0,+\infty,+\infty),\qquad
+S(we)_j=\min_i\{S(w)_i+M_e(i,j)\},\qquad W(w)=\min_jS(w)_j.
+\tag{199.8}
+$$
+
+Induction by the last Bob edge identifies $S(w)_j$ with the minimum over **whole legal responding walks** from $0$ to $j$. Alice chooses the entire physical word before this minimum. Free Bob start instead uses $(0,0,0)$; a different prescribed start puts the single zero at that vertex. Terminal vertices remain free throughout. Returns, preparation boundaries and certificate boundaries never restart Bob.
+
+This is the displayed finite-game definition preceding equation (6) in Meyerovitch–Young v1. Its preceding prose mistakenly puts Bob's walk in $H$; the displayed formula, consistently with the payoff domain, puts him in $G$. The displayed formula is used here. [Original game](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6)
+
+The minimum assignment means are:
+
+| Edge type | Minimum assignment mean | Number of minimizing permutations |
+| --- | ---: | ---: |
+| Each critical $X_\pm,Y_\pm$ | $0$ | $1$ |
+| $R$ | $0$ | $1$ |
+| Each of the five preparations | $-10$ | $1$ |
+| $L$ | $-1$ | $6$ |
+
+For a critical matrix, remove the column shifts, whose sum is zero. With $a=\max(0,-\delta)$ and $b=\min(1,1-\delta)$, the five nonidentity permutation sums are $b-a,1,1-r,b+1,1-r-a$. They are positive for both $\delta=\theta,-q$, since $0<r<\theta$. The return and preparations are checked in the same way. Every assignment weight is nonpositive, and a critical edge followed by $R$ has assignment mean zero. Hence the computed maximum assignment-cycle mean is exactly $0$. It is only a cap; (199.2) is a strict subcap value.
+
+Every finite row is sent by $R$ to a row with zeroth coordinate its minimum and other coordinates within one of it. Indeed $F_R(S)_0=\min S$, and column $j=1,2$ has all entries in $[0,1]$. The loop $L$ sends it to $(\min S-1)\mathbf1$. Consequently every positive physical prefix ending at $A$ has row
+
+$$
+s_0\mathbf1+(0,x,y),\qquad (x,y)\in[0,1]^2.
+\tag{199.9}
+$$
+
+We group an $A\to B$ edge and its required $R$ only for bookkeeping. Such a pair has physical duration **two**; $L$ still has duration one.
+
+### 199.2. Actual pair maps and sorted full-row dominance
+
+For an input (199.9), write a critical $X$ pair's output as $(s_0+g)\mathbf1+(0,x',y')$. Direct minima of (199.5)–(199.6) give
+
+| Pair | Scalar increment $g$ | $x'$ | $y'$ |
+| --- | --- | --- | --- |
+| $X_+R$ | $-\theta/3$ | $\min(x+\theta,1,y+\theta-r)$ | $y$ |
+| $X_-R$ | $q/3-a$, where $u=\min(x,y-r)$ and $a=(q-u)_+$ | $(u-q)_+$ | $\min(1,y+a)$ |
+
+For $Y$ exchange $x,y$. These are the full lossy maps on the **entire closed square**, including all cuts and ties. Guards do not restrict Alice's legality.
+
+For example, before the return, after removing $s_0-\theta/3$, the plus row is $(0,\min(q,x,y-r)+\theta,y)$. Its middle coordinate lies in $[0,1]$ because $r<\theta$, so $R$ fixes it. For minus, after removing $s_0+q/3$, the row is $(\min(0,x-q),u-q,y)$. The return's zeroth coordinate is $\min(0,u-q)=-a$, its first is $u-q$, and its normalized second is $\min(1,y+a)$. This proves the table from all three predecessors.
+
+**Lemma 199.2 (Sorted full-row dominance).** If $0\le x\le y\le1$, then for either fixed sign, advancing $x$ gives a componentwise larger **full output row** than advancing $y$, after sorting only output coordinates $1,2$ in each row. The scalar score is retained in this comparison.
+
+*Proof.* For plus both gains equal $-\theta/3$. Put
+
+$$
+A=\min(x+\theta,1,y+\theta-r),\qquad
+B=\min(y+\theta,1,x+\theta-r).
+$$
+
+The sorted normalized pairs are $(\min(A,y),\max(A,y))$ and $(x,B)$, since $B\ge x$. Both $A,y$ are at least $x$. If $B\le y$ the larger-coordinate comparison follows; otherwise $B$ is at most each of $x+\theta,1,y+\theta-r$, so $B\le A$.
+
+For minus put $u=\min(x,y-r)$, $v=x-r=\min(y,x-r)$, $a=(q-u)_+$ and $b=(q-v)_+$. Then
+
+$$
+u\ge v,\qquad u-v=\min(r,y-x),\qquad
+0\le b-a\le u-v\le y-x.
+$$
+
+The gains obey $q/3-a\ge q/3-b$. The respective sorted normalized pairs are
+
+$$
+\bigl((u-q)_+,\min(1,y+a)\bigr),\qquad
+\bigl((v-q)_+,\min(1,x+b)\bigr).
+$$
+
+They are ordered componentwise because $u\ge v$ and $y+a\ge x+b$. They are already sorted: the active component is at most $x$ in both cases and the parked component is at least its previous value. Adding the ordered gains proves the full-row assertion. All inequalities are weak. $\square$
+
+For $k$ remaining critical pairs, the optimum terminal minimum $B_k(S)$ is monotone in the raw row, commutes with common scalar shifts, and is symmetric under exchanging coordinates $1,2$. The symmetry exchanges physical $X,Y$ choices and preserves $R$. Lemma 199.2 and finite-horizon backward induction therefore allow an optimal choice to advance a smaller coordinate at each pair, for either chosen sign. This compares Alice's whole-word optima; it makes no online choice of a Bob path.
+
+Sorting the input as $(0,m,M)$, $m\le M$, and raising $M$ to $1$ can only raise $B_k$. From $(0,m,1)$, smaller-coordinate choices keep the parked coordinate exactly $1$; choose $X$ at a tie. Thus the one-dimensional boundary below is an exact upper comparison for every actual core block, including arbitrarily many axis switches. Conversely every fixed boundary word can be run from an actual finite row with only bounded discrepancy: monotonicity and common additive equivariance imply $\|F_w(S)-F_w(T)\|_\infty\le\|S-T\|_\infty$ for every physical word. Literal reachability of the comparison boundary is not assumed.
+
+### 199.3. Closed reset certificate and the exact twelve-arc table
+
+On the comparison row $(0,x,1)$ the scalar maps are
+
+$$
+\begin{array}{c|c|c|c}
+ &f(x)&g(x)&\text{closed uncut input}\ \hline
++&\min(x+\theta,1)&-\theta/3&[0,q]\\
+-&\max(0,\min(x,1-r)-q)&q/3-(q-x)_+&[q,1-r].
+\end{array}
+\tag{199.10}
+$$
+
+An uncut step translates by $\theta$ or $-q$. Strict cuts output exactly the three seeds $0,1,s$, where $s=\theta-r=r$: plus above $q$ outputs $1$; minus below $q$ outputs $0$; minus above $1-r$ outputs $s$. A contact is uncut. In particular both signs are retained at $q$, and minus is uncut at $1-r$.
+
+Here is the complete **all-real-start closed** uncut certificate. Starting with $([0,1],d=0)$, a guard $[a,b]$ and jump $j$ replace a surviving initial interval $[l,u]$ by $[\max(l,a-d),\min(u,b-d)]$, keeping it exactly when the lower endpoint is at most the upper, and replace displacement $d$ by $d+j$. Put $\rho=\sqrt2$ for the table.
+
+| Depth | Uncut word | Closed initial interval | Current displacement |
+| ---: | --- | --- | --- |
+| 1 | $+$ | $[0,2-\rho]$ | $\theta$ |
+| 1 | $-$ | $[2-\rho,(3-\rho)/2]$ | $\theta-1$ |
+| 2 | $++$ | $[0,3-2\rho]$ | $2\theta$ |
+| 2 | $+-$ | $[3-2\rho,(5-3\rho)/2]$ | $2\theta-1$ |
+| 2 | $-+$ | $[2-\rho,(3-\rho)/2]$ | $2\theta-1$ |
+| 3 | $+-+$ | $[3-2\rho,(5-3\rho)/2]$ | $3\theta-1$ |
+| 3 | $-++$ | $[2-\rho,5-3\rho]$ | $3\theta-1$ |
+| 3 | $-+-$ | $[5-3\rho,(3-\rho)/2]$ | $3\theta-2$ |
+| 4 | $+-++$ | $[3-2\rho,6-4\rho]$ | $4\theta-1$ |
+| 4 | $+-+-$ | $[6-4\rho,(5-3\rho)/2]$ | $4\theta-2$ |
+| 4 | $-+-+$ | $[5-3\rho,(3-\rho)/2]$ | $4\theta-2$ |
+| 5 | $+-+-+$ | $[6-4\rho,(5-3\rho)/2]$ | $5\theta-2$ |
+| 5 | $-+-++$ | $[5-3\rho,(3-\rho)/2]$ | $5\theta-2$ |
+| 6 | $+-+-++$ | $[6-4\rho,(5-3\rho)/2]$ | $6\theta-2$ |
+| 7 | none | empty | — |
+
+The survivor counts are $2,3,3,3,2,1,0$. At depth six even the smallest current phase equals $(6-4\rho)+(6\theta-2)=2\theta>1-r$, above both uncut guards. Thus every seven-pair word has a strict cut, uniformly over all real initial phases, including singleton candidates. An initial first-reset piece has at most seven pairs; an uncut final tail has at most six.
+
+Enumerating an uncut prefix from each seed followed by its **first strict cut** gives exactly the following twelve arcs. A sign word denotes its literal sequence of $X_\pm R$ pairs, with physical duration $d=2|w|$. Let $h(0)=0$, $h(1)=1/5$, $h(s)=0$.
+
+| Source | Target | Sign word | Physical duration $d$ | Actual scalar gain $G$ | $\tau d+h(\mathrm{source})-h(\mathrm{target})-G$ |
+| --- | --- | --- | ---: | --- | --- |
+| $0$ | $0$ | $-$ | 2 | $(2\theta-2)/3$ | $9/5-\rho$ |
+| $0$ | $0$ | $+-$ | 4 | $(4\theta-2)/3$ | $44/15-2\rho$ |
+| $0$ | $1$ | $+++$ | 6 | $-\theta$ | $1/5$ |
+| $0$ | $s$ | $++-$ | 6 | $(1-3\theta)/3$ | $1/15$ |
+| $1$ | $1$ | $+$ | 2 | $-\theta/3$ | $2/15$ |
+| $1$ | $s$ | $-$ | 2 | $(1-\theta)/3$ | $0$ |
+| $s$ | $0$ | $-$ | 2 | $(7\theta-4)/6$ | $23/10-3\rho/2$ |
+| $s$ | $1$ | $++$ | 4 | $-2\theta/3$ | $1/15$ |
+| $s$ | $0$ | $+--$ | 6 | $(15\theta-8)/6$ | $157/30-7\rho/2$ |
+| $s$ | $0$ | $+-+-$ | 8 | $(19\theta-8)/6$ | $191/30-9\rho/2$ |
+| $s$ | $1$ | $+-+++$ | 10 | $(1-5\theta)/3$ | $2/15$ |
+| $s$ | $s$ | $+-++-$ | 10 | $(2-5\theta)/3$ | $0$ |
+
+All displayed slacks are nonnegative by exact order in $K$. Telescoping their potential bounds every reset cycle rate by $\tau$, and the last loop attains $\tau$. This proves the maximum rate exactly without a numerical optimizer.
+
+Every finite boundary word splits into an initial piece through its first reset, complete seed arcs, and a final uncut tail. Each pair gain is at most $q/3<1/5$, and $-1/100<\tau<0$. The two incomplete pieces contain at most thirteen pairs altogether. The potential oscillation is $1/5$. Thus at $k$ pairs its scalar gain is at most
+
+$$
+2k\tau+13(1/5-2\tau)+1/5<2k\tau+4.
+\tag{199.11}
+$$
+
+With no reset, $k\le6$ and the same bound holds directly. Lemma 199.2 transfers (199.11) to **every** actual pure-core word from every square input, with all four sign/axis choices available.
+
+### 199.4. Every preparation, every loop, all starts and free terminal endpoints
+
+For a square input $S=s_0\mathbf1+(0,x,y)$, every unshifted preparation entry is at most $2$. Its actual fee-$10$ edge and return therefore end in the square, with scalar at most $s_0-8$ and **every output coordinate** at most $s_0-7$. On the other hand, $X_-R$ has every coordinate at least
+
+$$
+s_0-2q/3-r>s_0-1.
+$$
+
+Consequently this critical pair dominates each preparation pair componentwise by at least $6$. It dominates the actual loop output $(s_0-1)\mathbf1$ by at least
+
+$$
+c=1-2q/3-r=1/3+\theta/6>1/3.
+\tag{199.12}
+$$
+
+Consider any physical word beginning and ending at $A$ from a finite square row. Replace every preparation pair by $X_-R$, and each loop $L$ by $X_-R$. Monotonicity and common additive equivariance propagate the row inequalities through all later edges. For $b$ loops and $p$ preparation pairs, the resulting legal pure-core word has physical length $n+b$ and endpoint row at least the old row plus $(cb+6p)\mathbf1$. Its input is unchanged. Applying (199.11) gives the original gain bound
+
+$$
+\tau(n+b)+4-cb-6p\le\tau n+4.
+\tag{199.13}
+$$
+
+This accounts for the extra edge replacing each duration-one loop, and for all preparation fees. It applies regardless of the number of preparations, loops, sign changes or axis switches. No Bob minimum is restarted.
+
+For any prescribed Bob start, the first complete pair from $A$ has finite row, scalar at most $2$, and square normalized phase. If the first letter is $L$, its row is exactly $-\mathbf1$. From Alice start $B$, the forced initial $R$ has scalar zero and ends in the square for each Bob start. A final unmatched $A\to B$ edge increases the free-terminal minimum by at most $2$, since all its entries are at most $2$. There is at most one such final edge. Combining these bounded pieces with (199.13), and checking the one-edge horizons directly, yields $H_n\le n\tau+12$. This is uniform over prescribed starts; taking a union of Alice starts or a minimum over Bob starts gives the same upper bound for the corresponding free starts.
+
+The same argument without the five preparations proves the six-edge upper bound for the unchanged base game, rather than for a relabelled scalar surrogate.
+
+### 199.5. Whole Bob paths, the attaining period and an actual eigenrow
+
+Let $C=(0,s,1)$ be a finite **comparison** row at $A$. The physical ten-edge period
+
+$$
+P=X_+R\,X_-R\,X_+R\,X_+R\,X_-R
+\tag{199.14}
+$$
+
+satisfies
+
+$$
+F_P(C)=C+10\tau\mathbf1.
+\tag{199.15}
+$$
+
+Its active phases, including both ends, are $\theta/2,3\theta/2,5\theta/2-1,7\theta/2-1,9\theta/2-1,\theta/2$. The first four pairs are uncut. The final minus makes a **strict coupling cut**, whose loss is retained.
+
+Write $B_P(i,j)$ for the least cost of an entire Bob walk from $i$ to $j$ over $P$. Equation (199.15) implies, for every $i,j$,
+
+$$
+B_P(i,j)\ge10\tau+C_j-C_i.
+\tag{199.16}
+$$
+
+Every whole responding Bob walk, not just a selected response, obeys this inequality, and period endpoints telescope under concatenation. The legal Bob path staying at state $0$ costs exactly $10\tau$ per period: its three plus and two minus diagonal contributions sum to $-(3\theta-2q)/3=(2-5\theta)/3$.
+
+From $(A,0)$ use the single predetermined Alice word $LP^\infty$. After its actual $L$ the row is $-\mathbf1\ge C-2\mathbf1$. Therefore monotonicity and additive equivariance imply
+
+$$
+\min F_{P^k}(-\mathbf1)\ge10k\tau-2.
+$$
+
+Every partial period has at most nine edges, whose costs are at least $-2$. Hence the same word has payoff at least $n\tau-30$ at every horizon $n\ge1$. The actual $L$ produces the same finite row from every Bob start, including free start. From Alice start $B$, take $R$ then $L$; the same argument applies with one extra initial edge, and the short initial horizon has nonnegative payoff. The lower bound in (199.3) follows for every start convention. Together with the upper bound it proves existence of the original limit and (199.2)–(199.4).
+
+Attainment also occurs on an actual row, rather than only by comparison with $C$. Direct physical multiplication gives
+
+$$
+D=S(LP^2)=\left(
+\frac{-5-5\sqrt2}{6},\ 
+\frac{13-17\sqrt2}{6},\ 
+\frac{11-10\sqrt2}{3}\right),\qquad
+F_P(D)=D+10\tau\mathbf1.
+\tag{199.17}
+$$
+
+This is time $21$. Its projective phase is $(3-2\sqrt2,(9-5\sqrt2)/2)$, strictly inside the square. For every integer $k\ge2$,
+
+$$
+S(LP^k)=D+(k-2)10\tau\mathbf1,\qquad
+W(LP^k)=D_0+(k-2)10\tau.
+\tag{199.18}
+$$
+
+An optimal Bob entry walk ending at $0$, followed by the constant-$0$ path on subsequent periods, realizes these exact minima. Terminal fragments are already controlled above. Since $L$ and $P$ belong to the original six-edge core, they also give its matching lower bound.
+
+### 199.6. The true reachable square and a literal coupled continuation
+
+The boundary reduction above is an optimization comparison. The actual projective state remains two dimensional. After $L$, fix $k\ge0$ and choose independently $0\le a,b\le k$. Use $a$ balanced $U_X$ rotation pairs and $k-a$ copies of $U_IR$, followed by $b$ balanced $U_Y$ rotation pairs and $k-b$ copies of $U_IR$. At phase below $q$ choose plus; otherwise choose minus. All signs are fixed by the prescribed counts, before Bob responds. On these preparation phases the $h=1$ designated diagonals attain the minima, and each return fixes the phase.
+
+Putting $x_j=\{j\theta\}$ and $c(x,y)=(-(x+y),2x-y,2y-x)/3$, the **actual full row**, including every fee, at the common physical time $1+4k$ is
+
+$$
+S(w_{kab})=(-1-20k)\mathbf1+c(x_a,x_b).
+\tag{199.19}
+$$
+
+There are exactly $(k+1)^2$ distinct rows at that time. Irrationality makes the $x_j$ distinct; independent irrational rotation and the ability to choose $k\ge\max(a,b)$ make their union dense in $[0,1]^2$. Equation (199.9) gives the opposite inclusion for all positive prefixes ending at $A$. Thus the true reachable closure at $A$ is **exactly** the square, not a postulated ambient box. From other initial vertices the actual prefix $L$, or $RL$, gives the same dense family up to bounded initial time. A finite exceptional row at time zero is not included in this positive-prefix projective closure.
+
+The parked coordinate also changes an actual continuation payoff. At the same length-five preparation prefixes with phases $(\theta,0)$ and $(\theta,\theta)$, the common physical suffix $X_-R$ has respective residual free-terminal payoffs
+
+$$
+-2q/3-r,\qquad -2q/3+r.
+\tag{199.20}
+$$
+
+Each residual subtracts its own prefix's actual free-terminal payoff, including the fee. Their difference is $\theta$. This is compatible with Lemma 199.2: value dominance does not assert equality of wordwise residuals under a one-coordinate projection.
+
+For a second check of scope, $M_X^{-r}(+)$ has three exhibited nonzero two-by-two mixed-difference magnitudes $q,1,1-r$. All are distinct. Row and column offsets cancel in mixed differences, and independent row/column permutations preserve the collection of all such magnitudes. A common-toll matrix has only $|c|,2|c|$ as possible nonzero magnitudes. These literal matrices are therefore outside that offsets/permutations family. The negative off-diagonal coupling is also outside §193's optional **nonnegative** off-diagonal increments.
+
+### 199.7. Exact replay, attribution and the remaining original problem
+
+The supplied proof and standard-library replay were reviewed against the cached original v1 TeX and the fixed Theory revision above. The TeX's displayed game is at lines 427–435, Question 6.1 at 1213–1215. Its integer-box/pigeonhole arguments at 738–746 and 1105–1117 do not turn a bounded $K$ box into a finite set. The supplied replay was rerun with only its fixed-pin literal updated from `8f3882e78f341127857b37ffde30572b94f546d6` to the revision above; artifact writes were confined to the independent research directory. All twelve present `MEYEROVITCH_YOUNG*.md` files matched their requested-pin blobs byte for byte. No new live literature search is asserted.
+
+An independently written exact checker, importing no supplied checker code, expands (199.5), constructs all physical pair matrices and verifies the small certificates. Both implementations use rational pairs $a+b\sqrt2$ and exact square comparisons for order; floating-point tolerances are not used.
+
+| Exact check | Supplied replay, rerun | Independent replay |
+| --- | --- | --- |
+| Whole legal Alice words, lengths $0$–$3$ | 139 from $A$ | 170 from both $A,B$ |
+| Free Bob start and each prescribed Bob start | 556 endpoint rows, 18,870 whole Bob walks | 680 endpoint rows, 22,512 whole Bob walks |
+| Actual pair formulas | 2,304 point checks | 172 checks at all 43 vertices of the exact branch arrangement |
+| Sorted full-row dominance | 600 point checks | 48 checks on the sorted half-square arrangement |
+| Preparation/loop replacements | Exact supplied point checks | 258 arrangement-vertex checks |
+| Closed uncut survivor counts | $2,3,3,3,2,1,0$ | Same, with all intermediate intervals |
+| First strict-reset arcs and nonnegative potential slacks | All 12 | All 12, with exactly two zero slacks |
+| Same-time preparation rows | 819 for $k=0,\ldots,12$ | 140 for $k=0,\ldots,6$ |
+| Period and actually reached time-21 eigenrow | Exact matrix identities | Independent exact matrix identities; all eight start conventions reach $D$ after $L$ or $RL$, then $P^2$ |
+| Lower bounds at physical prefixes | All 1,281 prefixes of $LP^{128}$ | 492 prefixes across both Alice starts and all four Bob start conventions |
+
+The independent arrangement contains 29 distinct exact lines: every physical column-minimum branch, every sorting branch for output coordinates $1,2$, the square and diagonal boundaries, and the formula branch lines $x,y=q,q+r$ and $x-y=\pm r,\pm\theta$. On each resulting closed polygon all compared functions are affine; its vertices are among the 43 checked points. The vertex tests therefore corroborate the **entire-square** identities and inequalities, rather than sampling an unspecified mesh. The finite-horizon induction, closed interval exhaustion, path replacement, telescoping inequalities and density proof above supply the universal and infinite-duration conclusions. No Lean/kernel verification is claimed.
+
+Attribution is essential. The original game and Question 6.1 belong to Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1. The base volume §§2–4 owns the physical coupled matrices, assignment reduction and negative-margin loss bracket. Base §§16–17,27,37 and Continuation III §§181–187 already supply closed guards, first-reset reductions, exact finite cycle certificates, duration bookkeeping and physical transfer. Continuation I §66 and this volume §195 supply the independent-index preparation-grid mechanism; (199.19) adapts it to duration-two pairs and retains the literal fee. Continuation III §§188–193 and this volume §§194–198 retain their sparse, observer, period, pressure, occupation, attraction and geometric-obstruction results. These are antecedents, not newly asserted methods.
+
+The additional result is the sorted full-row dominance proof and its exact negative subcap application to the existing symmetric coupled core, together with the all-path accounting for this concrete eleven-edge reachable-square game. This is a `repo-derived` ordinary mathematical result, independently reviewed and exactly replayed, with no exhaustive external priority claim. The supplied source checkpoint is `next-frontiers-dec10/q61/proof.txt`; the independent checkpoint retains `section-199.txt`, `review.txt`, `independent-replay.py`, its JSON output, and the fixed-pin supplied rerun.
+
+This explicit exact value in $K$ does not prove field membership for arbitrary primitive $K$ games, classify all negative margins of the coupled family, or make finite reset certificates complete in the unrestricted setting. It does not settle Question 6.2. The existing base Theorem 22.1 exact-output obstruction retains its stated scope; the general field-membership question remains open.
+
+## 追加锚（本行以下为增补区）

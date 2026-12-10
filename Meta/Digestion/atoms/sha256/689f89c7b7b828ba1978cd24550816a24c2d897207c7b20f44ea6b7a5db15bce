@@ -1,0 +1,60 @@
+**Theorem 199.1 (Exact coupled negative-margin subcap).** The eleven-edge primitive physical game in §199.1 has computed assignment cap $0$, actual projective reachable closure exactly $[0,1]^2$ at Alice vertex $A$, and original offline value
+
+$$
+V=\tau.
+\tag{199.2}
+$$
+
+For each separately prescribed pair of initial vertices, and also with either or both starts free, let $H_n$ be the largest free-terminal offline payoff at physical horizon $n$. Then
+
+$$
+n\tau-30\le H_n\le n\tau+12\qquad(n\ge1).
+\tag{199.3}
+$$
+
+One actual eventually periodic Alice word attains the limiting rate, with an actually reached eigenrow after $21$ edges from $(A,0)$. In particular, for every supplied $z\in K$,
+
+$$
+V\ge z\quad\Longleftrightarrow\quad \tau\ge z,
+\tag{199.4}
+$$
+
+including exact threshold equality $z=\tau$, strictly below the assignment cap. The unchanged six-edge game of base Definition 3.1 also has $V(-\theta/2)=\tau$ with its original loop cost $-1$.
+
+### 199.1. Every physical edge, its duration and the original offline semantics
+
+Bob has vertices $0,1,2$ and all nine directed transitions, including loops. Rows below are Bob sources and columns are Bob targets. For $h\in K$ define the following **literal physical matrices**:
+
+$$
+M_X^h(+)=
+\begin{pmatrix}
+-\theta/3&1-\theta/3&1-\theta/3\\
+-\theta/3&2\theta/3&1-\theta/3\\
+-\theta/3&h+2\theta/3&-\theta/3
+\end{pmatrix},\qquad
+M_X^h(-)=
+\begin{pmatrix}
+q/3&1-2q/3&1+q/3\\
+-2q/3&-2q/3&1+q/3\\
+q/3&h-2q/3&q/3
+\end{pmatrix}.
+\tag{199.5}
+$$
+
+The signs stand for the two original increments $\theta,-q$. Obtain $M_Y^h(\pm)$ by exchanging indices $1,2$ in **both** rows and columns. Set
+
+$$
+M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+\qquad M_L(i,j)=-1.
+\tag{199.6}
+$$
+
+Alice has exactly these eleven physical edges on $A,B$:
+
+| Physical labels | Source and target | Cost matrix | Number of edges | Duration per edge |
+| --- | --- | --- | ---: | ---: |
+| $X_+,X_-,Y_+,Y_-$ | $A\to B$ | $M_X^{-r}(\pm),M_Y^{-r}(\pm)$ | 4 | 1 |
+| $U_{X,+},U_{X,-},U_{Y,+},U_{Y,-}$ | $A\to B$ | $M_X^1(\pm)-10,M_Y^1(\pm)-10$ | 4 | 1 |
+| $U_I$ | $A\to B$ | $M_R-10$ | 1 | 1 |
+| $R$ | $B\to A$ | $M_R$ | 1 | 1 |
+| $L$ | $A\to A$ | $M_L$ | 1 | 1 |

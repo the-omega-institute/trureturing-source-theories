@@ -1,0 +1,23 @@
+**Theorem 199.1 (Exact coupled negative-margin subcap).** The eleven-edge primitive physical game in §199.1 has computed assignment cap $0$, actual projective reachable closure exactly $[0,1]^2$ at Alice vertex $A$, and original offline value
+
+$$
+V=\tau.
+\tag{199.2}
+$$
+
+For each separately prescribed pair of initial vertices, and also with either or both starts free, let $H_n$ be the largest free-terminal offline payoff at physical horizon $n$. Then
+
+$$
+n\tau-30\le H_n\le n\tau+12\qquad(n\ge1).
+\tag{199.3}
+$$
+
+One actual eventually periodic Alice word attains the limiting rate, with an actually reached eigenrow after $21$ edges from $(A,0)$. In particular, for every supplied $z\in K$,
+
+$$
+V\ge z\quad\Longleftrightarrow\quad \tau\ge z,
+\tag{199.4}
+$$
+
+including exact threshold equality $z=\tau$, strictly below the assignment cap. The unchanged six-edge game of base Definition 3.1 also has $V(-\theta/2)=\tau$ with its original loop cost $-1$.
+

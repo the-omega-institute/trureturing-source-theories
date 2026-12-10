@@ -1,0 +1,91 @@
+**Theorem 199.1 (Exact coupled negative-margin subcap).** The eleven-edge primitive physical game in §199.1 has computed assignment cap $0$, actual projective reachable closure exactly $[0,1]^2$ at Alice vertex $A$, and original offline value
+
+$$
+V=\tau.
+\tag{199.2}
+$$
+
+For each separately prescribed pair of initial vertices, and also with either or both starts free, let $H_n$ be the largest free-terminal offline payoff at physical horizon $n$. Then
+
+$$
+n\tau-30\le H_n\le n\tau+12\qquad(n\ge1).
+\tag{199.3}
+$$
+
+One actual eventually periodic Alice word attains the limiting rate, with an actually reached eigenrow after $21$ edges from $(A,0)$. In particular, for every supplied $z\in K$,
+
+$$
+V\ge z\quad\Longleftrightarrow\quad \tau\ge z,
+\tag{199.4}
+$$
+
+including exact threshold equality $z=\tau$, strictly below the assignment cap. The unchanged six-edge game of base Definition 3.1 also has $V(-\theta/2)=\tau$ with its original loop cost $-1$.
+
+### 199.1. Every physical edge, its duration and the original offline semantics
+
+Bob has vertices $0,1,2$ and all nine directed transitions, including loops. Rows below are Bob sources and columns are Bob targets. For $h\in K$ define the following **literal physical matrices**:
+
+$$
+M_X^h(+)=
+\begin{pmatrix}
+-\theta/3&1-\theta/3&1-\theta/3\\
+-\theta/3&2\theta/3&1-\theta/3\\
+-\theta/3&h+2\theta/3&-\theta/3
+\end{pmatrix},\qquad
+M_X^h(-)=
+\begin{pmatrix}
+q/3&1-2q/3&1+q/3\\
+-2q/3&-2q/3&1+q/3\\
+q/3&h-2q/3&q/3
+\end{pmatrix}.
+\tag{199.5}
+$$
+
+The signs stand for the two original increments $\theta,-q$. Obtain $M_Y^h(\pm)$ by exchanging indices $1,2$ in **both** rows and columns. Set
+
+$$
+M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+\qquad M_L(i,j)=-1.
+\tag{199.6}
+$$
+
+Alice has exactly these eleven physical edges on $A,B$:
+
+| Physical labels | Source and target | Cost matrix | Number of edges | Duration per edge |
+| --- | --- | --- | ---: | ---: |
+| $X_+,X_-,Y_+,Y_-$ | $A\to B$ | $M_X^{-r}(\pm),M_Y^{-r}(\pm)$ | 4 | 1 |
+| $U_{X,+},U_{X,-},U_{Y,+},U_{Y,-}$ | $A\to B$ | $M_X^1(\pm)-10,M_Y^1(\pm)-10$ | 4 | 1 |
+| $U_I$ | $A\to B$ | $M_R-10$ | 1 | 1 |
+| $R$ | $B\to A$ | $M_R$ | 1 | 1 |
+| $L$ | $A\to A$ | $M_L$ | 1 | 1 |
+
+The subtraction is from **every entry**. These formulas specify all $99$ payoffs in $\tfrac16\mathbb Z[\sqrt2]$, within $[-12,2]$. In contrast to §195's duration-one preparation loops, the present preparation edge must be followed by the actual return $R$ to reach $A$ again. Alice's multiplicity adjacency and its square are
+
+$$
+\begin{pmatrix}1&9\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}10&9\\1&9\end{pmatrix}>0.
+\tag{199.7}
+$$
+
+Bob's adjacency is already positive. Thus both original graphs are primitive; no Bob edge is deleted.
+
+For prescribed start $(A,0)$ initialize exactly
+
+$$
+S(\varepsilon)=(0,+\infty,+\infty),\qquad
+S(we)_j=\min_i\{S(w)_i+M_e(i,j)\},\qquad W(w)=\min_jS(w)_j.
+\tag{199.8}
+$$
+
+Induction by the last Bob edge identifies $S(w)_j$ with the minimum over **whole legal responding walks** from $0$ to $j$. Alice chooses the entire physical word before this minimum. Free Bob start instead uses $(0,0,0)$; a different prescribed start puts the single zero at that vertex. Terminal vertices remain free throughout. Returns, preparation boundaries and certificate boundaries never restart Bob.
+
+This is the displayed finite-game definition preceding equation (6) in Meyerovitch–Young v1. Its preceding prose mistakenly puts Bob's walk in $H$; the displayed formula, consistently with the payoff domain, puts him in $G$. The displayed formula is used here. [Original game](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6)
+
+The minimum assignment means are:
+
+| Edge type | Minimum assignment mean | Number of minimizing permutations |
+| --- | ---: | ---: |
+| Each critical $X_\pm,Y_\pm$ | $0$ | $1$ |
+| $R$ | $0$ | $1$ |
+| Each of the five preparations | $-10$ | $1$ |
+| $L$ | $-1$ | $6$ |

@@ -1,0 +1,56 @@
+### 199.5. Whole Bob paths, the attaining period and an actual eigenrow
+
+Let $C=(0,s,1)$ be a finite **comparison** row at $A$. The physical ten-edge period
+
+$$
+P=X_+R\,X_-R\,X_+R\,X_+R\,X_-R
+\tag{199.14}
+$$
+
+satisfies
+
+$$
+F_P(C)=C+10\tau\mathbf1.
+\tag{199.15}
+$$
+
+Its active phases, including both ends, are $\theta/2,3\theta/2,5\theta/2-1,7\theta/2-1,9\theta/2-1,\theta/2$. The first four pairs are uncut. The final minus makes a **strict coupling cut**, whose loss is retained.
+
+Write $B_P(i,j)$ for the least cost of an entire Bob walk from $i$ to $j$ over $P$. Equation (199.15) implies, for every $i,j$,
+
+$$
+B_P(i,j)\ge10\tau+C_j-C_i.
+\tag{199.16}
+$$
+
+Every whole responding Bob walk, not just a selected response, obeys this inequality, and period endpoints telescope under concatenation. The legal Bob path staying at state $0$ costs exactly $10\tau$ per period: its three plus and two minus diagonal contributions sum to $-(3\theta-2q)/3=(2-5\theta)/3$.
+
+From $(A,0)$ use the single predetermined Alice word $LP^\infty$. After its actual $L$ the row is $-\mathbf1\ge C-2\mathbf1$. Therefore monotonicity and additive equivariance imply
+
+$$
+\min F_{P^k}(-\mathbf1)\ge10k\tau-2.
+$$
+
+Every partial period has at most nine edges, whose costs are at least $-2$. Hence the same word has payoff at least $n\tau-30$ at every horizon $n\ge1$. The actual $L$ produces the same finite row from every Bob start, including free start. From Alice start $B$, take $R$ then $L$; the same argument applies with one extra initial edge, and the short initial horizon has nonnegative payoff. The lower bound in (199.3) follows for every start convention. Together with the upper bound it proves existence of the original limit and (199.2)–(199.4).
+
+Attainment also occurs on an actual row, rather than only by comparison with $C$. Direct physical multiplication gives
+
+$$
+D=S(LP^2)=\left(
+\frac{-5-5\sqrt2}{6},\ 
+\frac{13-17\sqrt2}{6},\ 
+\frac{11-10\sqrt2}{3}\right),\qquad
+F_P(D)=D+10\tau\mathbf1.
+\tag{199.17}
+$$
+
+This is time $21$. Its projective phase is $(3-2\sqrt2,(9-5\sqrt2)/2)$, strictly inside the square. For every integer $k\ge2$,
+
+$$
+S(LP^k)=D+(k-2)10\tau\mathbf1,\qquad
+W(LP^k)=D_0+(k-2)10\tau.
+\tag{199.18}
+$$
+
+An optimal Bob entry walk ending at $0$, followed by the constant-$0$ path on subsequent periods, realizes these exact minima. Terminal fragments are already controlled above. Since $L$ and $P$ belong to the original six-edge core, they also give its matching lower bound.
+

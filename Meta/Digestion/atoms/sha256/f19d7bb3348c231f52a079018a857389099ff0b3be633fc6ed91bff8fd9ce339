@@ -1,0 +1,28 @@
+### 199.4. Every preparation, every loop, all starts and free terminal endpoints
+
+For a square input $S=s_0\mathbf1+(0,x,y)$, every unshifted preparation entry is at most $2$. Its actual fee-$10$ edge and return therefore end in the square, with scalar at most $s_0-8$ and **every output coordinate** at most $s_0-7$. On the other hand, $X_-R$ has every coordinate at least
+
+$$
+s_0-2q/3-r>s_0-1.
+$$
+
+Consequently this critical pair dominates each preparation pair componentwise by at least $6$. It dominates the actual loop output $(s_0-1)\mathbf1$ by at least
+
+$$
+c=1-2q/3-r=1/3+\theta/6>1/3.
+\tag{199.12}
+$$
+
+Consider any physical word beginning and ending at $A$ from a finite square row. Replace every preparation pair by $X_-R$, and each loop $L$ by $X_-R$. Monotonicity and common additive equivariance propagate the row inequalities through all later edges. For $b$ loops and $p$ preparation pairs, the resulting legal pure-core word has physical length $n+b$ and endpoint row at least the old row plus $(cb+6p)\mathbf1$. Its input is unchanged. Applying (199.11) gives the original gain bound
+
+$$
+\tau(n+b)+4-cb-6p\le\tau n+4.
+\tag{199.13}
+$$
+
+This accounts for the extra edge replacing each duration-one loop, and for all preparation fees. It applies regardless of the number of preparations, loops, sign changes or axis switches. No Bob minimum is restarted.
+
+For any prescribed Bob start, the first complete pair from $A$ has finite row, scalar at most $2$, and square normalized phase. If the first letter is $L$, its row is exactly $-\mathbf1$. From Alice start $B$, the forced initial $R$ has scalar zero and ends in the square for each Bob start. A final unmatched $A\to B$ edge increases the free-terminal minimum by at most $2$, since all its entries are at most $2$. There is at most one such final edge. Combining these bounded pieces with (199.13), and checking the one-edge horizons directly, yields $H_n\le n\tau+12$. This is uniform over prescribed starts; taking a union of Alice starts or a minimum over Bob starts gives the same upper bound for the corresponding free starts.
+
+The same argument without the five preparations proves the six-edge upper bound for the unchanged base game, rather than for a relabelled scalar surrogate.
+

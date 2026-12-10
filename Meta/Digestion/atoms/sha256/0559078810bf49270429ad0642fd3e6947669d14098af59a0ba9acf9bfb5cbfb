@@ -1,0 +1,13 @@
+### 199.2. Actual pair maps and sorted full-row dominance
+
+For an input (199.9), write a critical $X$ pair's output as $(s_0+g)\mathbf1+(0,x',y')$. Direct minima of (199.5)–(199.6) give
+
+| Pair | Scalar increment $g$ | $x'$ | $y'$ |
+| --- | --- | --- | --- |
+| $X_+R$ | $-\theta/3$ | $\min(x+\theta,1,y+\theta-r)$ | $y$ |
+| $X_-R$ | $q/3-a$, where $u=\min(x,y-r)$ and $a=(q-u)_+$ | $(u-q)_+$ | $\min(1,y+a)$ |
+
+For $Y$ exchange $x,y$. These are the full lossy maps on the **entire closed square**, including all cuts and ties. Guards do not restrict Alice's legality.
+
+For example, before the return, after removing $s_0-\theta/3$, the plus row is $(0,\min(q,x,y-r)+\theta,y)$. Its middle coordinate lies in $[0,1]$ because $r<\theta$, so $R$ fixes it. For minus, after removing $s_0+q/3$, the row is $(\min(0,x-q),u-q,y)$. The return's zeroth coordinate is $\min(0,u-q)=-a$, its first is $u-q$, and its normalized second is $\min(1,y+a)$. This proves the table from all three predecessors.
+
