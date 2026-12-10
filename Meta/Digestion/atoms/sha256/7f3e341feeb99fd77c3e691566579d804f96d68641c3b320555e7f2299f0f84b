@@ -1,0 +1,100 @@
+**Theorem 111.1 (A projected common-seam family).** Eventually $\Omega_\tau^> > 0$ uniformly in $\tau$. On the specified six-block sequence,
+
+$$
+ \sup_\tau V_\tau^>=e^{-ET+o(T)},\qquad
+ V_\tau^>\le e^{-ET+o(T)}\ \text{uniformly in }\tau,\qquad
+ \sup_{\operatorname{dist}(\tau,\pi)\le1}V_\tau^>
+       \le e^{-\Gamma T+o(T)}.
+ \tag{111.4}
+$$
+
+Distance is circular distance in radians. A fixed attaining phase $\tau_*$ has $V_{\tau_*}^>=e^{-ET+o(T)}$. Optimization over complex scalar multiples of each $X_\tau^>$ has value exactly $V_\tau^>$, so the original $K_{p,\nu}^>\ge V_\tau^>$. The shifted assertion is an upper bound at a strictly faster exponent; no matching exponent $\Gamma$ is asserted.
+
+**Proof.** First retain all Fourier labels $[-T/2,T/2]$, using hats for the matrices. Then $J_\tau$ is unitary. For full even synthesis $Z$ and alternative synthesis $Y$,
+
+$$
+ ZJ_\tau Y^*=\int|f_e(\theta+\tau)\rangle\langle g(\theta)|\,\frac{d\theta}{2\pi}.
+ \tag{111.5}
+$$
+
+This is a test operator on the unchanged physical sector, not a coupling of the experimental priors. Write $K_e(u,v)=\langle f_e(u),f_e(v)\rangle$, $K_1(u,v)=\langle g(u),g(v)\rangle$ and $K_{10}(u,v)=\langle g(u),f_e(v)\rangle$. Exact finite Fourier composition, including the negative first index of (94.1), gives
+
+$$
+ \widehat S_\tau
+ =\iiint K_1(\theta,\phi)K_{10}(\phi,\psi)
+              K_e(\psi,\theta+\tau)\,
+           \frac{d\theta\,d\phi\,d\psi}{(2\pi)^3}.
+ \tag{111.6}
+$$
+
+There is ONE cross link and two same-class links, all positive at real angles. The Perron transfer and Proposition 90.2 give $0<\widehat S_\tau\le R^{18}e^{-ET/2}$, $R=79/72$, uniformly in $\tau$. The finite positive averages defining $f_e$ retain this bound.
+
+Choose an actual minimizing pair with null angle $\psi_*$ and alternative angle $\phi_*$, and let $\tau_*=\psi_*-\phi_*$. Transposing the null leaves the alternative and the cross Perron root unchanged, so either null orientation is available. The genuine endpoint lower bounds used in §109 are $(a/9)^6$ on equal-frame kernels and $(a^2/(9b))^6e^{-ET/2}$ on the attaining cross kernel, before their fixed global-parity factors; $a=24/25$, $b=79/75$. Proposition 90.2 supplies those factors eventually. Every nonzero feature coordinate has logarithmic derivative at most $T/72$. Restrict $\theta,\phi$ to radius-$1/T$ arcs about $\phi_*$ and $\psi$ to such an arc about $\psi_*$. Therefore
+
+$$
+ \widehat S_{\tau_*}\ge cT^{-3}e^{-ET/2},\qquad c>0.
+ \tag{111.7}
+$$
+
+The full quadratic energy is
+
+$$
+ \widehat\Omega_\tau=
+ \operatorname{Tr}(J_\tau^*\widehat A^3J_\tau\widehat C^2)
+ +\operatorname{Tr}(J_\tau^*\widehat A^2J_\tau\widehat C^3)
+ +p\operatorname{Tr}(J_\tau^*\widehat A^2J_\tau\widehat C^2).
+ \tag{111.8}
+$$
+
+Each term has a closed angular representation using only positive SAME-class kernels. In the first term restrict its five angles to one radius-$1/T$ arc, with the null angles shifted together. The equal-frame endpoint lower bounds and derivative estimate give
+
+$$
+ c_\Omega T^{-5}\le\widehat\Omega_\tau\le3
+ \tag{111.9}
+$$
+
+uniformly in $\tau$. The upper bound uses that the full class matrices are positive contractions of trace at most one. These are Fourier composition identities, not commutation of the physical states.
+
+For the faster interval, (15.5) implies $e(M,N):=-2\log\rho(\sqrt{M\circ N})\ge[a/(4b)]\|M-N\|_F^2$. In a term of (111.6), put $u=\phi-\theta$, $v=\psi-\phi$. Orthogonality of the actual symmetric and skew chart components gives the following lower bound for the sum of its three squared distances, divided by $r^2$, $r=1/75$:
+
+$$
+ 8-4\cos u-2\cos v-\cos(u+v-\tau).
+ \tag{111.10}
+$$
+
+Opposite null orientations only add $2r^2$ on a null same-class link; either cross orientation has the same skew cost $r^2/2$. Thus the bound applies to every term of the exact even average. At $\tau=\pi$, minimize first in $v$ and put $x=\cos u$: the minimum is $8-4x-\sqrt{5-4x}=3+w-\sqrt w\ge3$, $w=5-4x\ge1$. A phase change by at most one changes the last cosine by at most one. Hence (111.10) is at least two throughout the stated phase interval, and
+
+$$
+ \widehat S_\tau\le R^{18}e^{-e_0T}
+ \quad(\operatorname{dist}(\tau,\pi)\le1),
+ \qquad [a/(4b)]r^2=e_0.
+ \tag{111.11}
+$$
+
+Both original deletions and BOTH ridge projections must still be applied. Let $\tau_T$ be exactly (109.2), at $h=1$:
+
+$$
+ \tau_T=4\,144^9(1+79^2T^2)75^{-T}+4(200/199)^9e^{-\Gamma T},\qquad
+ \varepsilon_T=\sqrt{\tau_T}.
+$$
+
+Embed the central syntheses by zero extension on the full label spaces. Their Hilbert--Schmidt deletion norms are at most $\varepsilon_T$, also after the contracting even-orientation change. Product telescoping with operator norms at most one yields, uniformly in $\tau$,
+
+$$
+ |\widehat S_\tau-S_\tau|\le6\varepsilon_T,\qquad
+ |\widehat\Omega_\tau-\Omega_\tau|\le32\varepsilon_T.
+ \tag{111.12}
+$$
+
+For example each class Gram and the source change in Hilbert--Schmidt norm by at most $2\varepsilon_T$, and $AJ_\tau C$ changes by at most $4\varepsilon_T$. These bounds give (111.12) term by term. They include the ORIGINAL extreme deletion and rounded central cutoffs.
+
+For central $X=AJ_\tau C$, its discarded spectral part satisfies $\|X-P_0XP_1\|_F\le p(\|A\|_F+\|C\|_F)\le2p$. The Sylvester operator commutes with $X\mapsto P_0XP_1$, so its energy splits orthogonally. Using the actual bare source bound $\|D\|_F\le R^6e^{-ET/2}$ gives
+
+$$
+ 0\le\Omega_\tau-\Omega_\tau^>\le12p^2,\qquad
+ |S_\tau-S_\tau^>|\le2R^6e^{-3ET/2}.
+ \tag{111.13}
+$$
+
+Thus $\Omega_\tau^>\ge(c_\Omega/2)T^{-5}$ eventually. Equations (111.6)–(111.9), (111.12)–(111.13) give a uniform upper $CT^5e^{-ET}$ and a lower $c'T^{-6}e^{-ET}$ at $\tau_*$. For the shifted interval use (111.11) instead and the exact inequalities $\Gamma<2e_0$ and $\Gamma<3e_0\le3E$. Squaring the linear errors shows that the original deletion rate $\Gamma$ is the limiting certified upper rate. This proves (111.4). $\square$
+

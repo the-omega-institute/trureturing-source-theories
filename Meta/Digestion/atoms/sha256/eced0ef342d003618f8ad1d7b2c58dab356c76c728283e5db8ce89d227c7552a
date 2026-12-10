@@ -1,0 +1,12 @@
+### 111.2. Matching source rate on a common-seam orbit
+
+For the actual retained labels define $(J_\tau)_{kl}=\mathbf1_{k=l}e^{ik\tau}$ and
+
+$$
+ X_\tau^>=P_0AJ_\tau CP_1,\quad
+ S_\tau^>=\langle D^>,X_\tau^>\rangle_{\rm HS},\quad
+ \Omega_\tau^>=\langle X_\tau^>,AX_\tau^>+X_\tau^>C+pX_\tau^>\rangle_{\rm HS},\quad
+ V_\tau^>=|S_\tau^>|^2/\Omega_\tau^>.
+ \tag{111.3}
+$$
+

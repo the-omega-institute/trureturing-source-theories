@@ -1,0 +1,76 @@
+**Computer-assisted proof.** The retained replay `certify_original_wiener.py` uses python-flint/Arb at 256 bits with one computational thread. Its strict ball comparisons include the analytic errors below. No floating eigensolver, Perron approximation, conditioning hypothesis or diagonal inverse replacement is used.
+
+For real frames the unsigned legal-path kernel is exactly
+
+$$
+ U(q,q')=\frac1{729}\prod_{v=0}^2
+       \left[(\sqrt{q\circ q'})^{100000}_{vv}\right]^2.
+$$
+
+The replay evaluates each matrix power directly in balls. The exact original global-even kernel differs from $U/64$ by at most
+
+$$
+ e_{\rm par}=\frac{(79/72)^6}{729}
+                   (125/128)^{(600000-18)/4}.
+ \tag{111.16}
+$$
+
+This is Proposition 90.2: eight of the 512 characters are gauges, and the other 504 have the signed-transfer gap. The SAME sign matrix acts in all six blocks. The factor is $1/64$, not six independent parity filters; $1/729$ is the actual stationary squared factor.
+
+On the $384\times384$ real torus grid, enclosed Fourier transforms recover $H,B,C,F$, with the negative first and positive second indices of (94.1). The actual cyclic symmetry reduces sampling and separates the three residues. To bound every alias, put
+
+$$
+ M=(200/199)^9e^{3T/79600},\qquad
+ b(n,Y)=\frac{2e^{-(384-n)Y}}{1-e^{-384Y}}.
+$$
+
+The pointwise shifted-feature estimate in the proof of Lemma 93.1 and Cauchy--Schwarz bound the TRUE global-even polynomial kernel on the simultaneous shifted torus by $M$. Use $Y_0=4/5$, $Y_1=2/5$. Geometric summation of both coordinate aliases gives the entry error
+
+$$
+ M\{b(n_i,Y_i)+b(n_j,Y_j)+b(n_i,Y_i)b(n_j,Y_j)\}.
+ \tag{111.17}
+$$
+
+The bounds for $H,B$, $C$, $F$ are respectively below $7\cdot10^{-112}$, $2.366\cdot10^{-45}$ and $1.183\cdot10^{-45}$. The parity error is below $2.704\cdot10^{-1548}$. Each sum is strictly below $10^{-40}$ in Arb. Formula (111.17) is applied to the TRUE parity polynomial, not to a complex continuation of the unsigned square-root kernel. At real grid points $U/64$ approximates that polynomial by (111.16); normalized DFT weights have total absolute mass one. Adding $10^{-40}$ independently to each coefficient's real and imaginary ball therefore encloses every original entry. All complex source entries are retained, $A=(H+B)/2$ and $D=F$; averaging Hermitian enclosures uses only exact identities.
+
+Full ball matrix inversion within each complete residue block certifies, for EVERY $m=0,\ldots,44$,
+
+$$
+ \Phi(2^{-m})
+ =2^{-m}\operatorname{Tr}[(A+2^{-m}I)^{-1}D
+                          (C+2^{-m}I)^{-1}D^*]
+ <3\cdot10^{-20}.
+ \tag{111.18}
+$$
+
+The largest enclosed value occurs at $m=30$ and is approximately $2.166864797743888\cdot10^{-20}$; the strict ball inequalities, not this rounded value, are the certificate. The accepted bracket gives $2^{-44}<e^{-158T/3110321}\le p$ and $ET/\log2<44$. In class eigenbases every term is $t|d_{ab}|^2/[(\lambda_a+t)(\mu_b+t)]\ge0$. Between adjacent dyadic points it grows by at most two, directly from the denominator or its logarithmic derivative in $[-1,1]$. Thus (111.18) proves (111.14) continuously. Its projected expansion is a subsum. At $t=2^{-\min(j,l)}$, the band's contribution to $\Phi^>(t)$ is at least $Z/(4t)$, proving the band bound. Arb separately verifies both $6\cdot10^{-20}<p_{\rm lo}/100000$ and $12\cdot10^{-20}<p_{\rm lo}/100000$, $p_{\rm lo}=e^{-158T/3110321}$.
+
+To certify the source after BOTH original projections, use the positive exact moments
+
+$$
+ t_{00}=\operatorname{Tr}D^*D,\quad
+ t_{10}=\operatorname{Tr}D^*AD,\quad
+ t_{01}=\operatorname{Tr}D^*DC,\quad
+ t_{11}=\operatorname{Tr}D^*ADC.
+$$
+
+With $p_{\rm hi}=e^{-2T/49375}\ge p$, the replay encloses
+
+$$
+ \ell:=t_{11}-p_{\rm hi}(t_{10}+t_{01})>0,
+ \qquad \ell\simeq1.712078355779009\cdot10^{-46}.
+ \tag{111.19}
+$$
+
+In actual class eigenbases, the union of rows $\lambda\le p$ and columns $\mu\le p$ contributes at most $p_{\rm hi}(t_{10}+t_{01})$ to $t_{11}$. On the remaining rows and columns, $\lambda\mu\le\operatorname{Tr}(A)\operatorname{Tr}(C)$. Consequently
+
+$$
+ \|D^>\|_F^2\ge\frac{\ell}{\operatorname{Tr}(A)\operatorname{Tr}(C)}
+ >3.9\cdot10^{-31}.
+ \tag{111.20}
+$$
+
+The saved enclosure is approximately $3.961171938844156\cdot10^{-31}$. This is a source-coupled proof of (111.15), not merely a nonempty class trace or a substituted ridge.
+
+An auxiliary CENTRAL, UNPROJECTED comparison also certifies $0<S_\pi/S_0<7\cdot10^{-12}$, with $S_0\simeq6.009236309765720\cdot10^{-32}$ and $S_\pi\simeq3.9936621563505\cdot10^{-43}$. This is not asserted to be the finite projected ratio. Theorem 111.1 provides the separate projected asymptotic result. $\square$
+
