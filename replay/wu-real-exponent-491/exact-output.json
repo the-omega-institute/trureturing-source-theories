@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "arithmetic": "fractions.Fraction, Laurent polynomial identities; no floating point",
+  "signed_CAR": true,
+  "directed_residuals_checked_symbolically": 32,
+  "scope": "All complex frames of the fixed physical Gibbs spectrum; v <= v_star",
+  "v_star": "unique positive zero of v^3+9v^2+49v-1314",
+  "root_bracket": [
+    "15/2",
+    "38/5"
+  ],
+  "included_exponent_interval": [
+    "8/7",
+    "8"
+  ],
+  "uniform_bounds_after_dividing_by_g": {
+    "d4_strict_lower": "259064491/11983725000",
+    "d4_claim": "1/50",
+    "d5_claim": "1/204800",
+    "cold02_strict_lower": "91217/602500",
+    "cold02_claim": "1/7"
+  },
+  "certificate_failure": {
+    "a": "5/4",
+    "v": "153/20",
+    "exponent_exact": "3 log(2)/log(5/4)",
+    "cold30_residual_over_g": "-845991/42608800000",
+    "all_other_scalar_tests_still_pass_at_this_point": true,
+    "physical_cold_flip_deficit_over_g": "103953410791301439/429706470400000000",
+    "physical_counterexample_claimed": false
+  },
+  "kernel_or_Lean_verification": false
+}

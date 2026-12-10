@@ -1,0 +1,14 @@
+**Proposition 491.4 (sharp physical coefficient and first failure of this dual).** The coefficient $\alpha_s$ is sharp on the orbit for every exponent in Theorem 491.2. For the displayed five-row certificate, $v\le v_*$ is exactly its connected nonnegative residual range in the physical domain $4\sqrt2\le v<9$. Failure beyond this range is not a negative physical deficit.
+
+**Proof.** Keep the warm Gibbs basis and rotate the cold basis by $\phi_\theta=\cos\theta|1\rangle+\sin\theta|0\rangle$, $\chi_\theta=-\sin\theta|1\rangle+\cos\theta|0\rangle$, with $z=\sin^2\theta$. Then $W_{10}=W_{32}=1$, $C_{ii}=z(1-z)$, $C_{20}=C_{31}=(1-z)^2$, $C_{02}=C_{13}=z^2$, and direct substitution gives
+
+$$
+\Delta_s(\rho_\theta)=g\frac{Z_0(4097-Z_0)}{4097^2}z^2,\qquad
+D(\rho_\theta\|D)=B\frac{4095}{4097}z.
+\tag{491.17}
+$$
+
+For finite $s>1$, $1<t<4096$, so $128\le Z_0<4097$ and the quartic coefficient is positive. The energy divided by relative entropy tends to $\alpha_s$ as $z\downarrow0$. Any larger coefficient fails on this same orbit. This is the inherited cold quartic sharpness mechanism, evaluated on the present exponent family.
+
+The first residual to fail leaving $v\le v_*$ is exactly $S^c_{30}=(9-v)U(v)/2396745$, negative for every $v>v_*$. All other signs remain positive near the boundary; in particular $d_4>0$ through $v=38/5$. At $a=5/4$, $s=3\log2/\log(5/4)$ with the same actual fields, one has $v=153/20$, $U(v)=-281997/8000$, and $S^c_{30}=-845991/42608800000<0$. All other scalar sign tests still pass there. The physical cold-flip state instead has $\Delta_s/g=103953410791301439/429706470400000000>0$. This invalidates this nonnegative decomposition outside its range; it does not refute Wu's inequality or identify a boundary of physical truth. $\square$
+

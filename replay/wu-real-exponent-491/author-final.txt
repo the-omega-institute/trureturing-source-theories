@@ -1,0 +1,5 @@
+Proved a non-cubic extension at unchanged fields \((3\log2,12\log2)\): every complex frame on the physical Gibbs orbit satisfies signed Wu (3.54) for all real \(s\in[8/7,8]\), with Gibbs-only equality. The exact larger interval is approximately \([1.1320,8.5758]\).
+
+Saved the complete [proof](proof.txt), passing [exact replay evidence](exact-output.json), and [source verification](source-evidence.json). The proof also gives a uniform spectral tube using the inherited local theorem and identifies the certificate’s first exact failure—not a physical counterexample.
+
+Live arXiv still lists sole v1. No Lean, worktree, or remote writes; temporary material is cleaned. The unrestricted conjecture remains unresolved.

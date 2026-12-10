@@ -1,0 +1,61 @@
+{
+  "pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "author_receipt_hash_audit": {
+    "proof.txt": {
+      "expected": "75b7d306ac0c0bff886335f85503f1d361d4a8abbe99c6530d3263d7586b1136",
+      "actual": "75b7d306ac0c0bff886335f85503f1d361d4a8abbe99c6530d3263d7586b1136",
+      "match": true
+    },
+    "check_exact.py": {
+      "expected": "929c0bec2267a04fb96745c3da1999d5daf4defc6dfd3c30e331faa016e23c92",
+      "actual": "929c0bec2267a04fb96745c3da1999d5daf4defc6dfd3c30e331faa016e23c92",
+      "match": true
+    },
+    "exact-output.json": {
+      "expected": "cd080a6cfff51dd9e8108c88bb8a53af08dd3f8c81646f4132b0832ea2964c05",
+      "actual": "cd080a6cfff51dd9e8108c88bb8a53af08dd3f8c81646f4132b0832ea2964c05",
+      "match": true
+    },
+    "source-evidence.json": {
+      "expected": "b5b91f8bd57c7314becff4b4f58e6167d73189a8a99d1402bc43f41140f7cbf9",
+      "actual": "b5b91f8bd57c7314becff4b4f58e6167d73189a8a99d1402bc43f41140f7cbf9",
+      "match": true
+    },
+    "source-excerpts.txt": {
+      "expected": "9ee712fe82c9743a8436408f05bb06cbe047cc4646f7f2162c55bab153e95db4",
+      "actual": "9ee712fe82c9743a8436408f05bb06cbe047cc4646f7f2162c55bab153e95db4",
+      "match": true
+    },
+    "wu-v1.html": {
+      "expected": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "actual": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "match": true
+    },
+    "wu-arxiv-abs.html": {
+      "expected": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "actual": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "match": true
+    },
+    "final.txt": {
+      "expected": "37adf45759673b3e6917a671269c06e6dcc852b6829f7bce2eb549b4478499e4",
+      "actual": "f9507bc6ca2b6d4b5d697d4beccda214a2cf5e3f3210ec65248807623a4217a9",
+      "match": false
+    }
+  },
+  "theory_blobs": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": {
+      "sha256": "2f4d1b0b7e05c9de211df44ff5cfd6eb8338ce3393138d9cd6d7f9d1af928f21",
+      "bytes": 90984
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md": {
+      "sha256": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899",
+      "bytes": 202364
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": {
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "bytes": 75867
+    }
+  },
+  "author_stdout_byte_identical": true,
+  "ancillary_discrepancy": "The current author final.txt summary does not match its historical receipt hash. Proof, checker, stdout and all listed source artifacts match. No mathematical conclusion relies on final.txt. Receipt and actual summary are preserved without rewriting either."
+}

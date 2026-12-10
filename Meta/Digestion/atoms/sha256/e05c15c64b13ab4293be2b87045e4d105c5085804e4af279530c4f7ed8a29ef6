@@ -1,0 +1,66 @@
+### 491.1. Physical normalization and the real power sign argument
+
+Use the warm-first occupation basis and the reference order $(e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ of §490.1. The literal signed jumps, actual odds, and density are
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\\
+m=(8,1,1/512,1/4096),\qquad T=36873/4096,\\
+D=\operatorname{diag}(m)/T=\operatorname{diag}(32768,4096,8,1)/36873,\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_M=\frac{2K_J+2M K_{J^*}}{1+M},\qquad L=L_8+L_{4096}.
+\tag{491.1}
+\end{gathered}
+$$
+
+For $s>1$, put $s'=s/(s-1)$, $g=ss'/2$, $G=D^{1/(2s)}$, $Y=GXG$, and $S=\operatorname{Tr}Y^s$. The homogeneous original deficit is
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{hom},s}(X)
+&=\frac{ss'}4\operatorname{Tr}(Y^{s-1}GL(X)G)
+-\alpha_s\{\operatorname{Tr}(Y^s\log Y^s)-S\log S-\operatorname{Tr}(Y^s\log D)\},\\
+\alpha_s&=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},\qquad B=12\log2.
+\end{aligned}
+\tag{491.2}
+$$
+
+For $\rho=Y^s/S$, define $\Delta_s$ by $\Delta_{\mathrm{hom},s}(X)=S\Delta_s(\rho)$. Thus both the Gibbs subtraction and the mass subtraction are retained. These are Wu v1 (2.2), (2.4), (3.54) and (3.55), with the original factor-two rates. In the standard tensor order $00,01,10,11$, the diagonal unitary $C_{\mathrm{Wick}}=\operatorname{diag}(1,1,1,-1)$ commutes with $D$. The all-real volume's (15.2) identifies Wu's signed-Wick degree generator as $\operatorname{Ad}_{C_{\mathrm{Wick}}}L\operatorname{Ad}_{C_{\mathrm{Wick}}}$. This conjugation preserves the whole complex spectral class, (491.2), and the scalar equality ray. Below $C_{ij}$ denotes a transition probability, not this unitary.
+
+Set
+
+$$
+a=2^{3/s},\qquad t=a^4,\qquad v=a+8/a,\qquad
+x=(a,1,a^{-3},a^{-4}).
+\tag{491.3}
+$$
+
+Here $x_i^s=m_i$, $a^s=8$, $t^s=4096$: these are unnormalized roots of a fixed spectrum, rather than moving physical fields. For either $(u,M)=(a,8)$ or $(t,4096)$ the modular identity $GJG^{-1}=u^{-1/2}J$ gives the directed energy cell divided by $g$,
+
+$$
+E_{s,u}(x,y)=\frac{Mx^s+y^s-u^{s-1}x^{s-1}y-u x y^{s-1}}{1+M}
+=\frac{(ux-y)((ux)^{s-1}-y^{s-1})}{1+M}.
+\tag{491.4}
+$$
+
+Indeed the conjugated generator is $\{J^*J,Y\}/(1+M)+M\{JJ^*,Y\}/(1+M)-2uJ^*YJ/(1+M)-2(M/u)JYJ^*/(1+M)$; contraction with $(ss'/4)Y^{s-1}$ yields (491.4). The hyperbolic coefficient, without rounding logarithms, gives
+
+$$
+f_c=\alpha_s B/g=\frac{(t-1)(4096-t)}{4095t},\qquad f_w=\alpha_s b/g=f_c/4.
+\tag{491.5}
+$$
+
+For any complex orthonormal frame $\Psi$, put $\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|$, $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$ and $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$. Since this spectrum equals that of $D$, the two spectral logarithm traces agree. Also $\log D=cI-bJ_wJ_w^*-BJ_cJ_c^*$, with reference empty occupations $(0,1,0,1)$ and $(0,0,1,1)$. Consequently the exact functional, including the entropy, is
+
+$$
+\begin{gathered}
+\Phi:=T\Delta_s(\rho_\Psi)/g=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij},\\
+G^w_{ij}=E_{s,a}(x_i,x_j)-f_wm_i,\qquad
+G^c_{ij}=E_{s,t}(x_i,x_j)-f_cm_i,\\
+K=f_w(1+1/4096)+9f_c/4096.
+\tag{491.6}
+\end{gathered}
+$$
+
+For one mode write $k=(1+M-u^{s-1}-u)/(1+M)-f$, $y_i=km_i/2=G_{ii}/2$, and $R_{ij}=G_{ij}-y_i-y_j$. All diagonal $R_{ii}$ vanish. The CAR balances give $\sum_{ij}(y_i+y_j)V_{ij}=\sum_i y_i$, including twice the diagonal. Thus this centering subtracts exactly a constant.
+

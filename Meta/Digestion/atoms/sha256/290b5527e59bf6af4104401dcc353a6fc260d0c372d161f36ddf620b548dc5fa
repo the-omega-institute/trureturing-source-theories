@@ -1,0 +1,68 @@
+**Theorem 491.2 (full complex physical Gibbs orbit for real exponents).** For every real $s\in[s_-,s_+]$, and every complex frame in (491.6),
+
+$$
+T\Delta_s(\rho_\Psi)\ge
+g\left[\frac{1-W_{10}}{50}+\frac{1-W_{32}}{204800}+\frac{C_{02}}7\right]\ge0.
+\tag{491.11}
+$$
+
+Equality holds exactly at $\rho_\Psi=D$. For every positive invertible $X$ whose normalized powered Gibbs sandwich has this spectrum, the original signed Wu (3.54) follows, with equality exactly at $X=cI$, $c>0$. The exact exponent interval contains $[8/7,8]$.
+
+**Proof.** Lemma 490.1 supplies the universal complex-frame balances, capacities $W_{ij}+C_{ij}\le1$, and $64W_{10}+C_{21}-2C_{30}\le64$. It applies to these literal signed jumps for every exponent; its polar proof includes a vanishing warm projection and singular polar factors. Its source is the supplied Pro direct proof credited in §490, not a new Pro review of this extension.
+
+Write $R^c_{10}=-p$, $R^c_{21}=-h$, $R^c_{30}=u_0$ and $q=p/4096$. The signs give $p,h>0$, $R^c_{32}=-q$ and $R^c_{20}=R^c_{31}=0$. Exact Laurent identities in $a$ yield
+
+$$
+\begin{gathered}
+p=\frac{8(9-v)(73v^3+72v^2-1688v-1152)}{2396745},\quad
+h=\frac{(9-v)(v^3+9v^2+49v-144)}{2396745},\\
+u_0-2h=\frac{(9-v)U(v)}{2396745},\qquad
+d_4:=A-p-64h=\frac{(9-v)D_0(v)}{19173960},\quad
+d_5=(A-p)/4096,\\
+R^c_{02}=\frac{Z_0(4097-Z_0)}{2097664},\qquad
+Z_0=t+4096/t=v^4-32v^2+128.
+\tag{491.12}
+\end{gathered}
+$$
+
+For $4\sqrt2\le v\le v_*$, $U\ge0$ and $v<38/5$. The decreasing polynomial $D_0$ has $D_0(38/5)=37009213/125>0$, whence
+
+$$
+d_4>\frac{259064491}{11983725000}>\frac1{50},\qquad
+d_5=\frac{d_4+64h}{4096}>\frac1{204800}.
+\tag{491.13}
+$$
+
+Also $Z_0\ge128$ and $Z_0(v)$ increases on $v\ge4\sqrt2$. Since $Z_0(38/5)=1009936/625$,
+
+$$
+R^c_{02}>\frac{128(4097-1009936/625)}{2097664}
+=\frac{91217}{602500}>\frac17.
+\tag{491.14}
+$$
+
+Use the same five upper rows as §490: the capacities at $10,32$, the polar row, and $W_{10}\le1,W_{32}\le1$, with multipliers $(p,q,h,d_4,d_5)$. The residual matrices have $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=u_0-2h$; every other residual equals its centered cost. Every residual is nonnegative by Lemma 491.1 and (491.12). The exact constant is
+
+$$
+K+\sum_i(y_i^w+y_i^c)=A(1+1/4096)=p+q+64h+d_4+d_5.
+\tag{491.15}
+$$
+
+One can derive this by evaluating the original functional at the Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$, where both original energy and entropy vanish; the checker also verifies it as a Laurent identity. Thus the full dual identity, with no leftover constant, is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+q(1-W_{32}-C_{32})\\
+&+h(64-64W_{10}-C_{21}+2C_{30})
++d_4(1-W_{10})+d_5(1-W_{32}).
+\end{aligned}
+\tag{491.16}
+$$
+
+Retaining the last two terms and $S^c_{02}C_{02}$ proves (491.11). At $v=v_*$ only $S^c_{30}$ is allowed to become zero; (491.13)–(491.14) remain strict.
+
+Zero deficit forces $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in the contractions gives, up to column phases, $\psi_0=|1\rangle\otimes\phi$, $\psi_1=|0\rangle\otimes\phi$, $\psi_2=|1\rangle\otimes\chi$, $\psi_3=|0\rangle\otimes\chi$ with $(\phi,\chi)$ a complex orthonormal cold basis. If $\phi=\alpha_0|1\rangle+\beta_0|0\rangle$, two-dimensional unitarity and the signed $J_c$ give $C_{02}=|\beta_0|^4$. Hence $\rho=D$. Conversely the Gibbs state is a zero. The equation $Y^s/S=D$ is equivalent to $X=S^{1/s}I$, giving precisely the positive scalar ray.
+
+As $s$ increases from one to infinity, $a$ strictly decreases from eight to one. Solving $a+8/a\le v_*$ gives $a_-\le a\le a_+$ and hence exactly $s_-\le s\le s_+$. Conjugacy sends $a$ to $8/a$. To include $[8/7,8]$ exactly, use $a_l=22/17$, $a_u=68/11$: $a_la_u=8$, $a_l^8<8$, and $a_l+8/a_l=a_u+8/a_u=1398/187<15/2<v_*$. The $a$ interval for $s\in[8/7,8]$ lies inside $[a_l,a_u]$; convexity bounds $a+8/a$ there by the common endpoint value. All endpoints, including $s=2$, are included. Decimal values $s_-\approx1.131999482679$ and $s_+\approx8.575787266011$ are orientation only. $\square$
+

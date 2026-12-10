@@ -1,0 +1,17 @@
+### 491.2. The algebraic endpoint certificate and Gibbs-only equality
+
+Define
+
+$$
+\begin{gathered}
+U(v)=1314-49v-9v^2-v^3,\qquad
+D_0(v)=7927659-117809v-46089v^2-9281v^3,\\
+U(v_*)=0,\quad v_*>0,\qquad
+a_-=(v_*-\sqrt{v_*^2-32})/2,\quad a_+=8/a_-,\\
+s_+=3\log2/\log a_-,\qquad s_-=s_+/(s_+-1).
+\tag{491.10}
+\end{gathered}
+$$
+
+Since $U$ strictly decreases on $v>0$, $U(15/2)=147/8>0$ and $U(38/5)=-2152/125<0$, this defines a unique root with $15/2<v_*<38/5$. In particular $1<a_-<\sqrt8<a_+<8$, so $1<s_-<2<s_+<\infty$.
+

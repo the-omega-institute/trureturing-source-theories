@@ -1,0 +1,4 @@
+## 491. Original signed Wu at fixed physical fields on a closed real exponent band
+
+This append follows §490 at the unchanged audit pin `63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. It extends the fixed point $(r,R)=(2,16)$ of that cubic theorem to a closed interval of real exponents, keeping the actual fields $(b,B)=(3\log2,12\log2)$ and the same Gibbs spectrum. It changes no earlier statement or ledger disposition. The complete supplied [author proof](../../../../replay/wu-real-exponent-491/proof.txt), [independent audit](../../../../replay/wu-real-exponent-491/independent-review.txt), and [artifact manifest](../../../../replay/wu-real-exponent-491/provenance.json) specify the contributions and evidence. Existing request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) remains the registration thread; this is an additional real exponent sector, not completion of that request's other sectors.
+
