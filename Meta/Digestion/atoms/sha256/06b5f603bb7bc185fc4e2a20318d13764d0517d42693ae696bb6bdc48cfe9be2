@@ -1,0 +1,14 @@
+**Proposition 484.3 (an exact rational floor, with four PSD rows).**
+At the literal roots $x=(2,1,1/8,1/16)$ and actual root odds
+$(2,16)$, let $\Delta_{\rm rel}=\Phi/T$ be exactly (483.4),
+where $T=36873/4096$. On either $\mathcal S=\mathcal R_G$
+or $\mathcal S=\mathcal R_G^{\rm wt}$,
+$$
+ -\frac1{20000000000}
+ <-\frac{7359289369922495097461687}
+          {147609972588454871040000000000000000}
+ \le\inf_{\mathcal S}\Delta_{\rm rel}\le0.
+ \tag{484.7}
+$$
+The assertion is a near-zero lower bound, not nonnegativity.
+

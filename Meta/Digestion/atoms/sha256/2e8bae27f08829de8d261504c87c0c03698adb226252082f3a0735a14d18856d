@@ -1,0 +1,15 @@
+## 484. Exact simultaneous loop Grams, a rational Gibbs floor, and a remaining CAR separator
+
+Continue §483 with its ordinary trace, natural logarithms,
+target-first transitions, literal jumps $J_w=e\otimes I$ and
+$J_c=Z\otimes e$, and unchanged original cubic functional.
+The earlier Theory baseline is immutable commit
+`13e41d709adab6ecb323c571257cb22668f1ad3f`, IV.270–277 and
+IX.482. Define $\mathcal R_G$ by adjoining the simultaneous
+loop conditions below, in both modes, to precisely $\mathcal R$
+of Proposition 483.1. Thus the published stability constant is
+$288$. Write $\mathcal R_G^{\rm wt}$ when the full inherited
+weighted family (483.9) is added on every cut. The earlier
+negative table's weighted exclusion is already established in §483;
+it is not a witness for either new system.
+

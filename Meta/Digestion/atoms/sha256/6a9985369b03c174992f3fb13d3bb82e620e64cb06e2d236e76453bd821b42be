@@ -1,0 +1,67 @@
+**Proposition 484.3 (an exact rational floor, with four PSD rows).**
+At the literal roots $x=(2,1,1/8,1/16)$ and actual root odds
+$(2,16)$, let $\Delta_{\rm rel}=\Phi/T$ be exactly (483.4),
+where $T=36873/4096$. On either $\mathcal S=\mathcal R_G$
+or $\mathcal S=\mathcal R_G^{\rm wt}$,
+$$
+ -\frac1{20000000000}
+ <-\frac{7359289369922495097461687}
+          {147609972588454871040000000000000000}
+ \le\inf_{\mathcal S}\Delta_{\rm rel}\le0.
+ \tag{484.7}
+$$
+The assertion is a near-zero lower bound, not nonnegativity.
+
+**Finite certificate and proof.** Use the 38 nonnegative variables
+$v=(W\text{ row-major},C\text{ row-major},d^w_1,d^w_2,d^w_3,
+d^c_1,d^c_2,d^c_3)$. Write
+$\Phi=c\cdot v+3161745/5963776$, with zero Gram costs and
+$$
+ c^a_{ij}=\frac9{4(1+t_a^3)}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,
+ \quad(t_w,t_c)=(2,16),\quad
+ (f_w,f_c)=(765/1456,765/364).
+ \tag{484.8}
+$$
+Let $Ev=b$ be the eight balances, ordered by mode then index,
+followed by the two identities $\sum_p d^a_p-\sum_iV^a_{ii}=0$.
+Thus $b=(1,1,1,1,1,1,1,1,0,0)$. Define these upper-row forms:
+$$
+ \begin{aligned}
+ P_{ij}&=W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1,\\
+ Q_{b;ij}(t)&=d^b_{p(ij)}+V^a_{ij}+V^a_{ji}
+                 +2t(q_i^b-q_j^b)\le1+t^2,\quad a\ne b,\\
+ L(s)&=C_{00}+(2s-1)q_0^c\le s^2,\\
+ H_a(v_*)&=-v_*^TG^av_*\le0.
+ \end{aligned}
+ \tag{484.9}
+$$
+Here $p(ij)$ denotes the complementary partition containing $ij$.
+The $Q$ rows follow from (484.1) by dropping its nonnegative
+oriented-root cross term and using $y^2\ge2ty-t^2$.
+The $L$ row follows from $C_{00}\le q_0^c(1-q_0^c)$.
+The $H$ rows are necessary PSD tests. Only these tangent rows use
+dropped terms; exact phase feasibility is still (484.1)–(484.3).
+
+Put
+$$
+ \begin{aligned}
+ u_w&=(0,-475187/524288,-1),\\
+ u_1&=(1,-4865/1048576,-11325/1048576),\\
+ u_2&=(1,-1309/262144,1629/1048576),\\
+ u_3&=(1,-229/65536,113015/524288).
+ \end{aligned}
+$$
+For $Bv\le b'$ take the following nine rows, in this order.
+The last column specifies $z_j=-Z_j/10^{18}\le0$.
+
+| Upper row | $b'_j$ | $Z_j$ |
+| --- | ---: | ---: |
+| $P_{01}$ | $1$ | $159523539505484480$ |
+| $P_{23}$ | $1$ | $32444341862046$ |
+| $Q_{w;12}(1)$ | $2$ | $653056896321955$ |
+| $H_w(u_w)$ | $0$ | $3657872660622309$ |
+| $L(37/1048576)$ | $1369/1099511627776$ | $360199773539445212$ |
+| $Q_{c;01}(1/1048576)$ | $1099511627777/1099511627776$ | $364582434613959505$ |
+| $H_c(u_1)$ | $0$ | $32813012946265437$ |
+| $H_c(u_2)$ | $0$ | $226519634988985558$ |
+| $H_c(u_3)$ | $0$ | $42627812522671$ |

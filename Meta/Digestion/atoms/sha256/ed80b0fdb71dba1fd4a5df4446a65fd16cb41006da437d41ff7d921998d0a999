@@ -1,0 +1,54 @@
+**Proposition 484.2 (the rank budget, including endpoints).** Let
+$\mathcal F$ be (484.3) with only the determinant equation removed.
+If $\mathcal F$ is empty there is no loop solution. Otherwise set
+$$
+ K=\begin{pmatrix}k_1&A&B\\A&k_2&C\\B&C&k_3\end{pmatrix},
+ \quad \delta=k_1+k_2+k_3-S,\quad
+ M=\max(k_2k_3-C^2,k_1k_3-B^2,k_1k_2-A^2).
+ \tag{484.5}
+$$
+Then $K\succeq0$. If $K$ is singular, every member of
+$\mathcal F$ has rank at most two. If $K\succ0$, a member
+of rank at most two exists exactly when
+$$
+ \det K\le\delta M.
+ \tag{484.6}
+$$
+Convex feasibility remains required; (484.6) alone is not sufficient.
+
+**Proof.** For $G\in\mathcal F$, $K-G=\operatorname{diag}(k-d)
+\succeq0$. Thus $0\preceq G\preceq K$, proving the assertion
+for singular $K$, including $K=0$. For positive definite $K$ put
+$$
+ t_*={1\over\max_i(K^{-1})_{ii}}={\det K\over M}>0.
+$$
+If $r_i=k_i-d_i\ge0$, then $\sum_i r_i=\delta$.
+The largest eigenvalue of
+$K^{-1/2}\operatorname{diag}(r)K^{-1/2}$ is at most its trace,
+which is at most $\delta/t_*$. Hence $\delta<t_*$ makes
+every such $G$ positive definite.
+
+Conversely choose $i$ maximizing $(K^{-1})_{ii}$. Whitening or
+the rank-one determinant lemma shows $K-t_*E_{ii}\succeq0$
+is singular, and in particular $t_*\le k_i$. Nonempty
+$\mathcal F$ gives $0\le\delta\le\sum_i k_i$. If
+$\delta\ge t_*$, start with $r=t_*e_i$ and distribute the
+remaining mass within the available capacities $k-r$. Thus
+$0\le r\le k$, $\sum r_i=\delta$, and $r_i\ge t_*$.
+The matrix $H=K-\operatorname{diag}(r)$ has the required trace,
+box and offdiagonals. A kernel vector of $K-t_*E_{ii}$ has
+nonpositive quadratic form for $H$, so $H$ is not positive definite.
+If a feasible $G$ is already singular we are done. Otherwise the
+segment from $G$ to $H$ first meets the PSD boundary in a singular
+member of $\mathcal F$. This also covers $\delta=t_*$.
+Zero trace forces $G=0$; zero caps force their rows to vanish.
+No inverse or division by a vanishing cap is used in these cases.
+$\square$
+
+The rank constraint can be strict even with feasible convex data:
+$\ell_i=1/16$ and $k_1=k_2=k_3=3/32$ give $A=B=C=0$ and
+the PSD filling $d_p=1/12$, but
+$\det K-\delta M=9/16384>0$. Any diagonal rank-two Gram
+has trace at most $3/16<1/4$. This is scalar Gram/capacity data;
+no transition table producing those capacities is asserted.
+
