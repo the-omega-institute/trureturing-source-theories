@@ -929,3 +929,348 @@ $$
 where $\delta_m=o(\sqrt m)$ and $e_m=o(1)$. Therefore the same bounds and diagonal limit hold for the actual cut Gibbs nulls and alternatives. Since $|h_m|\asymp m^{-1/4}$, the commutators remain nonzero after cutting. The common physical cutoff is thus preserved throughout.
 
 ## 追加锚（本行以下为增补区）
+
+## 89. The exact critical law for the physical sign pair
+
+Keep the physical preparations of §§87–88. The connected positive-hopping Jacobi half-line, reference $H_0$, inverse temperature one, erased site $1$, observation on sites $1$–$2$, fixed orbitals and ordinary Petz map stay fixed. Write $\mathcal F(W)=(K_W,L_W)$ for their six-coordinate inverse chart. Choose the tied positive tilts $a,b$ sufficiently small inside a compact faithful chart, with
+
+$$
+\alpha=p^2,\quad \beta=(1-p)^2,\quad V=p(1-p),\quad
+\xi=\log(\beta/\alpha)>0,\quad 0<a<\xi,
+\qquad I_1(a)=I_2(b)=I>0.
+$$
+
+For fixed finite $\lambda$, use the same moving tilts $I_1(a_m)=I+\lambda/(2\sqrt m)$ and $I_2(b_m)=I-\lambda/(2\sqrt m)$. For both signs use the same real $h_m$, and put $z_m=h_m^2$. The actual preparations are
+
+$$
+W_{1,m}=\mathcal F^{-1}(K,L_{1,m}),\qquad
+W_{2,m}^s=\mathcal F^{-1}(K,L_{2,m}^s(h_m)),\qquad s=\pm1,
+$$
+
+with the symbols in Theorem 87.1. Thus their common uncut Gibbs null is $\rho=\operatorname{diag}(V,\alpha,\beta,V)$. Their actual ordinary Petz returns in Fock order $(00,10,01,11)$ are exactly
+
+$$
+\begin{aligned}
+\tau_{1,m}&=\operatorname{diag}(u_1,A_1,B_1,v_1),\\
+(u_1,A_1,B_1,v_1)&=(p(1-q),pq,(1-p)(1-q),(1-p)q),
+\qquad q=\ell(\theta+a_m),\\
+\tau_{2,m}^s(h_m)&=(u-z_m)\oplus M_{z_m}\oplus(v-z_m),\\
+M_z&=\begin{pmatrix}A+z&h_m\\h_m&B+z\end{pmatrix},\qquad
+Z_m=e^{I_2(b_m)},\\
+u&=V e^{-s b_m}/Z_m,\quad v=V e^{s b_m}/Z_m,\quad
+A=\alpha/Z_m,\quad B=\beta/Z_m.
+\end{aligned}
+\tag{89.1}
+$$
+
+Here $u,v,A,B$ are row dependent, $AB=uv$, and $0\le z_m<\min(u,v)$ eventually. The inverse chart imposes its original neighborhood restriction as well. All one-copy states have a uniform positive spectral floor. In formulas involving $M_z$, $z=z_m=h_m^2$.
+
+**Theorem 89.1 (Unrestricted critical compound law with the same physical cutoff).**
+
+Suppose $\sqrt m\,z_m\to k$ for a fixed $0\le k<\infty$. Let $\pi_{s,m}(R)$ minimize $\operatorname{Tr}((I-T)\rho^{\otimes m})$ over every collective effect $0\le T\le I$, subject to the two separate constraints
+
+$$
+\operatorname{Tr}(T\tau_{1,m}^{\otimes m})\le e^{-R},\qquad
+\operatorname{Tr}(T(\tau_{2,m}^s(h_m))^{\otimes m})\le e^{-R}.
+$$
+
+Set $Z=e^I$, $\delta=\beta-\alpha$, and use $G_s$ and $\sigma_1,\sigma_2$ from (87.6). Then
+
+$$
+\begin{aligned}
+t&=\frac{Z(Z-1)}V,\qquad
+J=\frac{Z^2\log(\beta/\alpha)}{\beta-\alpha}>0,\\
+c&=t+J=t_{\rm quant},\qquad
+\gamma=t+\frac{(\alpha+\beta)Z^2}{\alpha\beta},\qquad
+t<c<\gamma,\\
+\pi_{s,m}(mI+\sqrt m\,x)&\longrightarrow
+G_s(x,x-kc;\lambda)
+\end{aligned}
+\tag{89.2}
+$$
+
+for every finite $x$. For $0<\varepsilon<1$, define $H_{s,m}(\varepsilon)=\sup\{R:\pi_{s,m}(R)\le\varepsilon\}$ and let $x_s(\varepsilon;d)$ be the unique solution of $G_s(y,y;d)=\varepsilon$. Then
+
+$$
+H_{s,m}(\varepsilon)=mI+\sqrt m\,X_s(c)+o(\sqrt m),\qquad
+X_s(c)=\frac{kc}{2}+x_s(\varepsilon;\lambda-kc).
+\tag{89.3}
+$$
+
+Choose one $N_m$ for the reference, both preparations and both signs. Delete exactly the bond $(N_m,N_m+1)$ and compute ordinary Petz recovery with the cut reference, as in Theorem 87.5. If its uniform error satisfies $B_m=o(m^{-1/2})$, (89.2) and (89.3) hold for $\widehat\pi_{s,m}$ and $\widehat H_{s,m}$, where the objective is the worst rejection over both actual cut Gibbs nulls and the constraints use both actual cut returns.
+
+*Proof.* Use the common sector and spin decomposition of §§18–20 of the preceding volume. On each copy retain the vacuum, double-occupation and one-particle sectors. Group patterns with counts $n_0,n_2,n$, where $n_0+n_2+n=m$. On the $n$ one-particle slots take spin $j=n/2,n/2-1,\ldots$. A common reducing block $C=(n_0,n_2,n,j)$ has spin dimension $2j+1$ and multiplicity
+
+$$
+D_C=\frac{m!}{n_0!n_2!n!}
+\left[\binom n{n/2-j}-\binom n{n/2-j-1}\right].
+\tag{89.4}
+$$
+
+A binomial coefficient outside its range is zero. Grouping patterns identifies equivalent blocks and retains every multiplicity. The full sum has dimension $4^m$. Each state acts as the identity on its multiplicity space. A positive middle matrix $M$ acts on the spin space as $(\det M)^{n/2-j}\operatorname{Sym}^{2j}M$. These projections commute with all three state powers, so compression of an arbitrary effect to these blocks preserves every risk and cost. This is the same Schur decomposition cited there from [Keyl and Werner, arXiv:quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1).
+
+Write $|j,-j+l\rangle$, $0\le l\le2j$, for the old magnetic basis with high-$B$ direction at $l=0$. Define the top eigenvalues per multiplicity
+
+$$
+\begin{aligned}
+r_C&=V^{n_0+n_2}(\alpha\beta)^{n/2-j}\beta^{2j},\\
+s_{1,C}&=u_1^{n_0}v_1^{n_2}(A_1B_1)^{n/2-j}B_1^{2j},\qquad
+\eta_1=\xi-a_m>0.
+\end{aligned}
+$$
+
+The null and label-1 eigenvalues are $r_Ce^{-\xi l}$ and $s_{1,C}e^{-\eta_1l}$. Let $\Delta=B-A>0$ and
+
+$$
+\begin{aligned}
+\mu_\pm&=\frac{A+B+2z\pm\sqrt{\Delta^2+4z}}2,\qquad
+\eta_2=\log(\mu_+/\mu_-),\\
+\cos\phi&=\frac\Delta{\sqrt{\Delta^2+4z}},\qquad
+\sin\phi=\frac{2h_m}{\sqrt{\Delta^2+4z}},\\
+s_{2,C}&=(u-z)^{n_0}(v-z)^{n_2}
+[(u-z)(v-z)]^{n/2-j}\mu_+^{2j}.
+\end{aligned}
+\tag{89.5}
+$$
+
+In the rotated magnetic basis, the label-2 eigenvalues are $s_{2,C}e^{-\eta_2 r}$ for $r=0,\ldots,2j$. The ratios $e^{-\xi},e^{-\eta_1},e^{-\eta_2}$ stay uniformly below one, and $\eta_1,\eta_2$ are uniformly bounded above. Put
+
+$$
+\kappa_1(C)=0,\quad \kappa_2(C)=j(1-\cos\phi),\qquad
+Y_1(C)=\log(r_C/s_{1,C}),\quad
+Y_2(C)=\log(r_C/s_{2,C})+\eta_2\kappa_2(C).
+\tag{89.6}
+$$
+
+Under the null, the block mass is $p_C=D_Cr_CW_j(\xi)$, where $W_j(\xi)=\sum_{l=0}^{2j}e^{-\xi l}$. Conditional on $C$, the old excitation has law $e^{-\xi l}/W_j(\xi)$. With $q_0=e^{-\xi}<1$,
+
+$$
+\mathbb E(l\mid C)\le\frac{q_0}{(1-q_0)^2},\qquad
+\mathbb E(l^2\mid C)\le\frac{q_0(1+q_0)}{(1-q_0)^3},\qquad
+\Pr(l\ge L\mid C)\le\frac{q_0^L}{1-q_0}.
+\tag{89.7}
+$$
+
+These bounds include $j=0$ and are uniform over every block and row. In a fixed old vector, rotation of $J_z$ gives
+
+$$
+\begin{aligned}
+\mathbb E(r\mid C,l)&=\kappa_2(C)+l\cos\phi,\\
+\operatorname{Var}(r\mid C,l)&=\frac{\sin^2\phi}{2}
+[j(j+1)-(-j+l)^2].
+\end{aligned}
+\tag{89.8}
+$$
+
+Indeed $\langle J_x\rangle=0$ and $\langle J_x^2\rangle=[j(j+1)-(-j+l)^2]/2$ in that vector. The second moment about $\kappa_2$ includes $l^2\cos^2\phi$ and a term bounded by $\sin^2\phi\,j(1+2l)/2$. Average these terms using (89.7). Since $j\le m/2$ and $\sin^2\phi=O(z_m)$, the normalized null block $\rho_C$ satisfies
+
+$$
+\operatorname{Tr}(\rho_C l^2)\le C_0,\qquad
+\operatorname{Tr}(\rho_C(K_2-\kappa_2)^2)\le C_0(1+mz_m).
+\tag{89.9}
+$$
+
+Here $K_2$ is the rotated excitation operator. The constant is independent of $C,m,s$. This is an average over the geometric $l$ law. At fixed $l$, (89.8) retains its $l$ dependence.
+
+Take $g_m=m^{3/8}$. Since $mz_m=O(\sqrt m)$, Chebyshev and (89.9) bound each conditional spectral probability $\Pr(|\eta_i(K_i-\kappa_i)|>g_m/2\mid C)$ by $O(m^{-1/4})$, uniformly in $C$, with $K_1=l$. Summing with the actual masses $p_C$ preserves the bound.
+
+For the converse, let $B_i$ be the central projection onto $Y_i(C)\le R-g_m$. Within these blocks let $P_i$ project onto actual alternative-$i$ eigenvalues at least $r_Ce^{-R+g_m/2}$. The omitted null mass in $B_i-P_i$ is $o(1)$ by the uniform bound just proved. Set $\omega_i=B_i\rho^{\otimes m}B_i$. The gentle measurement inequality gives
+
+$$
+\|\omega_i-P_i\omega_iP_i\|_1
+\le2\sqrt{\operatorname{Tr}((B_i-P_i)\omega_i)}=o(1).
+$$
+
+On each such block, $P_i\omega_iP_i\le r_CP_i$, while the alternative dominates $r_Ce^{-R+g_m/2}P_i$. Therefore, for every feasible effect,
+
+$$
+\operatorname{Tr}(T\omega_i)
+\le e^{R-g_m/2}\operatorname{Tr}(T\tau_{i,m}^{\otimes m})+o(1)
+\le e^{-g_m/2}+o(1).
+$$
+
+For $i=2$ the sign and $h_m$ are understood. The central union satisfies $(B_1\vee B_2)\rho^{\otimes m}\le\omega_1+\omega_2$. Acceptance outside it is at most its null mass. Hence
+
+$$
+\pi_{s,m}(R)\ge
+\Pr_\rho\{Y_1(C)\le R-g_m\ \text{or}\ Y_2(C)\le R-g_m\}-o(1).
+\tag{89.10}
+$$
+
+The compression and operator inequalities apply to every collective effect. They do not require $P_2$ to commute with the null.
+
+For a direct test, retain blocks with $Y_1(C)\ge R+g_m$. In each retained block accept the actual label-2 spectral subspace with eigenvalue at most $r_Ce^{-R-g_m}$. Take zero on other blocks. This defines one projection $T$. Every label-1 eigenvalue in a retained block is at most $s_{1,C}\le r_Ce^{-R-g_m}$, since $\eta_1>0$. Label 2 has the same bound on the accepted subspace by construction. Since $2j+1\le m+1$ and $\sum_CD_Cr_C\le\sum_Cp_C=1$, both separate costs satisfy
+
+$$
+\operatorname{Tr}(T\tau_{i,m}^{\otimes m})
+\le e^{-R-g_m}\sum_CD_Cr_C(2j+1)
+\le(m+1)e^{-R-g_m}\le e^{-R}
+\tag{89.11}
+$$
+
+for all sufficiently large $m$. On a retained block with $Y_2(C)\ge R+2g_m$, rejection requires $\eta_2(K_2-\kappa_2)<-g_m$. Equation (89.9) bounds its conditional null probability uniformly by $o(1)$. Thus
+
+$$
+\pi_{s,m}(R)\le
+\Pr_\rho\{Y_1(C)<R+g_m\ \text{or}\ Y_2(C)<R+2g_m\}+o(1).
+\tag{89.12}
+$$
+
+To identify the joint center law, couple $C$ with the old excitation $l$. The counts
+
+$$
+N_{00}=n_0,\quad N_{11}=n_2,\quad
+N_{10}=n/2-j+l,\quad N_{01}=n/2+j-l
+$$
+
+have exactly the multinomial law of $m$ independent draws from $P=(V,\alpha,\beta,V)$. One can verify this by summing the multiplicities in (89.4) at each fixed magnetic weight. Define the one-copy classical scores in this fixed null basis by
+
+$$
+f_{i,m}(w)=\log P(w)-\langle w|\log\tau_{i,m}|w\rangle,
+\qquad \mathbb E_P f_{i,m}=D(\rho\Vert\tau_{i,m}).
+$$
+
+The count sums $S_i=\sum_wN_wf_{i,m}(w)$ satisfy the exact identities
+
+$$
+S_1=Y_1-a_ml,\qquad
+S_2=Y_2+(\eta_2\cos\phi-\xi)l.
+\tag{89.13}
+$$
+
+For the second identity, the old-basis diagonal expectation of the block log alternative is $\log s_{2,C}-\eta_2[\kappa_2+l\cos\phi]$, whereas the log null is $\log r_C-\xi l$. The diagonal of the additive tensor log alternative depends only on these same occupation counts. Thus (89.13) concerns two classical scores on one common null probability space. It asserts no joint spectral measurement of noncommuting log likelihood operators.
+
+Uniform faithfulness bounds the one-copy scores and their third moments. To compute the covariance explicitly, set $h=0$ at a fixed row. In order $(00,10,01,11)$ the centered score vectors are exactly
+
+$$
+\begin{aligned}
+f_{1,m}-\mathbb E_P f_{1,m}
+&=a_m(p,-(1-p),p,-(1-p)),\\
+f_{2,m}^s-\mathbb E_P f_{2,m}^s
+&=s b_m(1,0,0,-1),\qquad s\in\{+1,-1\}.
+\end{aligned}
+$$
+
+Indeed the uncentered second vector is $(\log Z_m+s b_m,\log Z_m,\log Z_m,\log Z_m-s b_m)$. The sign changes $u,v$ in (89.1), while the middle block and $h_m$ are the same under both signs. The covariance is therefore
+
+$$
+V(a_mp)(s b_m)+V[-a_m(1-p)](-s b_m)=s a_mb_mV.
+$$
+
+The first variance is $a_m^2V$, since the first score depends on a Bernoulli$(p)$ occupation, and the second is $2b_m^2V$. Continuity of the one-copy matrix logarithm as $h_m\to0$ gives the limiting covariance
+
+$$
+\Sigma_s=V\begin{pmatrix}a^2&s ab\\s ab&2b^2\end{pmatrix}.
+\tag{89.14}
+$$
+
+In particular $\Sigma_{11}=a^2V>0$, $\Sigma_{22}=2b^2V>0$, and $\det\Sigma_s=a^2b^2V^2>0$. The bounded triangular-array CLT applies jointly. Equation (89.7) makes both corrections in (89.13) $O_{\Pr}(1)$.
+
+The uniform entropy expansion (87.15) gives
+
+$$
+D(\rho\Vert\tau_{1,m})=I+\frac\lambda{2\sqrt m},\qquad
+D(\rho\Vert\tau_{2,m}^s(h_m))
+=I-\frac\lambda{2\sqrt m}+z_m c_m+O(z_m^2),\quad c_m\to c.
+$$
+
+At the limiting row, $A=\alpha/Z$, $B=\beta/Z$, and $\Delta=\delta/Z$. In (87.16) the two terms involving $\Delta/A$ and $-\Delta/B$ cancel after weighting by $\alpha,\beta$. The remaining term is $\delta\xi/\Delta^2=Z^2\xi/\delta=J$. The diagonal contribution is $t=Z(Z-1)/V$ by §88. This proves the constant in (89.2). Its strict upper bound follows also from $\log(\beta/\alpha)<\delta/\alpha$, which implies $\alpha\beta\xi<(\alpha+\beta)\delta$. Consequently $0<J<(\alpha+\beta)Z^2/(\alpha\beta)$.
+
+Because $mz_m^2=O(1)=o(\sqrt m)$, the joint limit is
+
+$$
+\left(\frac{Y_1-mI}{\sqrt m},\frac{Y_2-mI}{\sqrt m}\right)
+\Longrightarrow
+\left(Z_1+\frac\lambda2,Z_2-\frac\lambda2+kc\right),
+\qquad (Z_1,Z_2)\sim N(0,\Sigma_s).
+\tag{89.15}
+$$
+
+Both boundary lines have zero Gaussian mass by the positive marginal variances. Apply (89.15) to (89.10) and (89.12), using $g_m=o(\sqrt m)$, to obtain (89.2). The identity
+
+$$
+G_s(x,x-kc;\lambda)
+=G_s(x-kc/2,x-kc/2;\lambda-kc)
+$$
+
+and strict continuous crossings give (89.3).
+
+For the actual common cuts, Theorem 87.5 supplies uniform $\delta_m=C_0mB_m=o(\sqrt m)$ and $e_m=C_1\sqrt m B_m=o(1)$ with
+
+$$
+\pi_{s,m}(R-\delta_m)-e_m
+\le\widehat\pi_{s,m}(R)
+\le\pi_{s,m}(R+\delta_m)+e_m.
+\tag{89.16}
+$$
+
+In particular the direct projection above at $R+\delta_m$ satisfies both actual cut costs at threshold $R$. Its rejection for each of the two actual cut nulls differs from the uncut rejection by at most $e_m$. Conversely, every cut-feasible effect gives the lower comparison, regardless of its relation to the uncut blocks. Equation (89.16) transfers the risk limit, and levels $\varepsilon\pm\eta$ followed by $\eta\downarrow0$ transfer the exponent. This uses the original cutoff and actual cut recovery throughout. $\square$
+
+**Corollary 89.2 (Strict readout gap, quantum shift and both sign crossings).**
+
+For each fixed finite $k>0$ and finite $x$, the evaluated risk lies strictly inside §88's window:
+
+$$
+G_s(x,x-k\gamma;\lambda)
+<G_s(x,x-kc;\lambda)
+<G_s(x,x-kt;\lambda).
+\tag{89.17}
+$$
+
+Let $\pi^{\rm diag}_{s,m}$ optimize over all effects diagonal in the fixed occupation-word basis, including randomized collective rules. Then
+
+$$
+\lim_m\bigl[\pi^{\rm diag}_{s,m}(mI+\sqrt m\,x)
+-\pi_{s,m}(mI+\sqrt m\,x)\bigr]
+=G_s(x,x-kt;\lambda)-G_s(x,x-kc;\lambda)>0.
+\tag{89.18}
+$$
+
+Thus a single sequence of physical collective tests achieves a strict limiting improvement over the best rule in that entire readout class. At every $0<\varepsilon<1$, the quantum and diagonal exponents have the strict relation
+
+$$
+X_s(t)<X_s(c)<X_s(\gamma),\qquad
+\lim_m\frac{H_{+,m}(\varepsilon)-H_{-,m}(\varepsilon)}{\sqrt m}
+=x_+(\varepsilon;\lambda-kc)-x_-(\varepsilon;\lambda-kc)>0.
+\tag{89.19}
+$$
+
+These risk gaps and exponent statements also hold for the same common cuts, optimizing the worst rejection over both actual cut nulls.
+
+For each admissible row and each label separately, the two uncut binary experiments have exactly identical optimal ROC curves across signs at every tensor power and every null-error level. If only one labelled alternative constraint is retained, the two binary second-order coefficients are
+
+$$
+B_1=\frac\lambda2+\sigma_1\Phi^{-1}(\varepsilon),\qquad
+B_2=-\frac\lambda2+kc+\sigma_2\Phi^{-1}(\varepsilon).
+\tag{89.20}
+$$
+
+Their ordering switches, identically for both signs, at
+
+$$
+\lambda=kc+(\sigma_2-\sigma_1)\Phi^{-1}(\varepsilon).
+\tag{89.21}
+$$
+
+For either sign the compound crossing $X_s(c)$ lies strictly below both $B_1$ and $B_2$. The quantum shift relative to the diagonal readout shifts the binary switch by $kJ$ and shifts the compound law through the same $c=t+J$.
+
+*Proof.* The Gaussian union function has strictly positive coordinate derivatives at finite thresholds, because $|s/\sqrt2|<1$. Equations (89.2), $t<c<\gamma$ and the exact diagonal limit in §88 give (89.17) and (89.18). Applying the same cutoff comparisons to the diagonal class transfers its limit as well. For any sequence of diagonal feasible effects, its rejection is at least the diagonal optimum. The direct projections in (89.11) attain the quantum limit by (89.10)–(89.15), which proves the achievability assertion.
+
+For a variable coefficient $d$, the crossing solves $G_s(X_s(d),X_s(d)-kd;\lambda)=\varepsilon$. Implicit differentiation gives
+
+$$
+\frac{dX_s(d)}{dd}
+=k\frac{\partial_2G_s}{\partial_1G_s+\partial_2G_s}\in(0,k).
+$$
+
+This proves the first comparison in (89.19). The derivative of $\Phi_2(u,v;\rho)$ in $\rho$ is its strictly positive bivariate density. Therefore $G_+(y,y;d)<G_-(y,y;d)$ for finite $y,d$, so their level crossings satisfy $x_+(\varepsilon;d)>x_-(\varepsilon;d)$. Take $d=\lambda-kc$ to obtain the sign gap for every fixed finite $k$, without a small-$k$ restriction.
+
+For binary ROC equivalence, the same unitary as in Theorem 87.1 exchanges $00$ and $11$ and fixes the middle states. It preserves $\rho$ and conjugates $\tau_{2,m}^+(h_m)$ to $\tau_{2,m}^-(h_m)$. Its tensor powers preserve the entire binary risk set. Label 1 is identical under the signs. This statement concerns each labelled binary test separately, with arbitrary effects. The unitary need not preserve label 1 simultaneously, so it does not equate the compound experiments. No exact finite-cut ROC symmetry is asserted.
+
+Keeping just one coordinate in (89.10)–(89.15) gives the binary converse. For label 2 alone use the same spectral test in every block. For label 1 alone use the usual diagonal likelihood threshold. These direct tests give (89.20), and equality gives (89.21). At either marginal crossing, the other Gaussian coordinate contributes a positive open rectangle to the union rejection probability. Its compound crossing is therefore strictly smaller. The cutoff comparison transfers these binary coefficients too.
+
+When $k=0$, (89.2) reduces to $G_s(x,x;\lambda)$ and (89.3) reduces to $x_s(\varepsilon;\lambda)$. The strict compound sign gap persists, while the quantum and diagonal limits coincide and the strict inequalities in (89.17)–(89.18) become equalities. The $kJ$ shift vanishes. Noncommutativity at $k=0$ requires nonzero $h_m$, and its survival under cutting requires an additional comparison such as $B_m=o(|h_m|)$. For $k>0$, $|h_m|\asymp m^{-1/4}$ and the inherited $B_m=o(m^{-1/2})$ already supplies that comparison. The uncut commutator entries $(2p-1)h_m$ and $(q-(1-p))h_m$ then remain nonzero under the cut perturbations. Nonzero limiting physical-site hopping expectations preserve nonproductness, and the chart preserves positive pre-deletion bonds. $\square$
+
+The spin argument specializes §§18–20 of the preceding volume to this sign pair, where label 1 can be controlled on the common reducing blocks before the rotated label-2 projection. The physical chart, half-line estimates and ordinary fermionic Gaussian Petz formula retain their predecessor provenance, including [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The supplied 10 December 2026 research proof and the owner's converse give the derivation. Formalization and official acceptance remain outstanding. This result evaluates this physical family for fixed finite $k$. It does not resolve the general two-coherent-label problem or general composite quantum Stein asymptotics.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,35 @@
+## 89. The exact critical law for the physical sign pair
+
+Keep the physical preparations of §§87–88. The connected positive-hopping Jacobi half-line, reference $H_0$, inverse temperature one, erased site $1$, observation on sites $1$–$2$, fixed orbitals and ordinary Petz map stay fixed. Write $\mathcal F(W)=(K_W,L_W)$ for their six-coordinate inverse chart. Choose the tied positive tilts $a,b$ sufficiently small inside a compact faithful chart, with
+
+$$
+\alpha=p^2,\quad \beta=(1-p)^2,\quad V=p(1-p),\quad
+\xi=\log(\beta/\alpha)>0,\quad 0<a<\xi,
+\qquad I_1(a)=I_2(b)=I>0.
+$$
+
+For fixed finite $\lambda$, use the same moving tilts $I_1(a_m)=I+\lambda/(2\sqrt m)$ and $I_2(b_m)=I-\lambda/(2\sqrt m)$. For both signs use the same real $h_m$, and put $z_m=h_m^2$. The actual preparations are
+
+$$
+W_{1,m}=\mathcal F^{-1}(K,L_{1,m}),\qquad
+W_{2,m}^s=\mathcal F^{-1}(K,L_{2,m}^s(h_m)),\qquad s=\pm1,
+$$
+
+with the symbols in Theorem 87.1. Thus their common uncut Gibbs null is $\rho=\operatorname{diag}(V,\alpha,\beta,V)$. Their actual ordinary Petz returns in Fock order $(00,10,01,11)$ are exactly
+
+$$
+\begin{aligned}
+\tau_{1,m}&=\operatorname{diag}(u_1,A_1,B_1,v_1),\\
+(u_1,A_1,B_1,v_1)&=(p(1-q),pq,(1-p)(1-q),(1-p)q),
+\qquad q=\ell(\theta+a_m),\\
+\tau_{2,m}^s(h_m)&=(u-z_m)\oplus M_{z_m}\oplus(v-z_m),\\
+M_z&=\begin{pmatrix}A+z&h_m\\h_m&B+z\end{pmatrix},\qquad
+Z_m=e^{I_2(b_m)},\\
+u&=V e^{-s b_m}/Z_m,\quad v=V e^{s b_m}/Z_m,\quad
+A=\alpha/Z_m,\quad B=\beta/Z_m.
+\end{aligned}
+\tag{89.1}
+$$
+
+Here $u,v,A,B$ are row dependent, $AB=uv$, and $0\le z_m<\min(u,v)$ eventually. The inverse chart imposes its original neighborhood restriction as well. All one-copy states have a uniform positive spectral floor. In formulas involving $M_z$, $z=z_m=h_m^2$.
+
