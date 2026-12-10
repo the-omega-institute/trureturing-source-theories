@@ -1,0 +1,27 @@
+**Theorem 1096.7 (Actual source–return decision and copy-scale transfer).** Test $\rho$ against its own recomputed ordinary return $Y_\varepsilon$, with equal priors. The exact optimal risk is
+
+$$
+R_{\mathrm{opt},\varepsilon}=\frac12-\frac{e_\varepsilon}{4}
+\ge\max\left\{0,\frac12-\frac{\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon}{4}\right\}.
+\tag{1096.10}
+$$
+
+On flag $j$, the retained effect $V_{z_j}\mathbf1_{(0,\infty)}(R_{z_j})V_{z_j}^*$ defines a physical test on the actual finite-reference states, deciding source on that event. At fixed $A,\beta,m$ and original phase law, this test is independent of $\varepsilon$. Its risk $R_{\mathrm{bdry},\varepsilon}$ satisfies
+
+$$
+\left|R_{\mathrm{bdry},\varepsilon}-\left(\frac12-\frac{e_0}{4}\right)\right|\le b_\varepsilon/4,\qquad
+0\le R_{\mathrm{bdry},\varepsilon}-R_{\mathrm{opt},\varepsilon}\le b_\varepsilon/2.
+\tag{1096.11}
+$$
+
+Let $Y_0=\bigoplus_j\pi_jV_{z_j}T_{0,z_j}V_{z_j}^*$. This is a density on the same physical carrier, and
+
+$$
+\|Y_\varepsilon^{\otimes N}-Y_0^{\otimes N}\|_1\le Nb_\varepsilon\qquad(N\ge1).
+\tag{1096.12}
+$$
+
+The source is unchanged. Every decision risk with loss in $[0,1]$ transfers between these two source–return experiments with error at most $Nb_\varepsilon/2$. In particular, $b_\varepsilon=o(\Delta_\varepsilon)$ suffices on bounded $N\Delta_\varepsilon$ windows. The sharp path of Theorem 1096.3 satisfies this stronger condition.
+
+*Proof.* Helstrom's identity gives (1096.10) from (1096.7). The weighted mean of $\operatorname{Tr}R_z$ is zero, so the limiting source-minus-return event probability for the displayed effect is $e_0/2$. Also $\|Y_\varepsilon-Y_0\|_1=b_\varepsilon$ and both returns have trace one. Thus the probability of any event changes by at most $b_\varepsilon/2$, which gives the first risk bound in (1096.11). The inequality $|e_\varepsilon-e_0|\le b_\varepsilon$ gives its excess-risk bound. A telescoping expansion of the two tensor powers proves (1096.12), since each factor is a density. Half the trace norm controls every $[0,1]$-valued loss, which proves the risk transfer. Theorem 1096.6 transfers the tests exactly to its environmental block realizations. No branch is conditionally normalized in this argument. $\square$
+

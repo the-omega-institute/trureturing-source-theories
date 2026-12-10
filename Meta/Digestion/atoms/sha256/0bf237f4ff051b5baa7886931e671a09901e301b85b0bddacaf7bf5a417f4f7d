@@ -1,0 +1,71 @@
+### Exact phase extremization for real source coherence
+
+Keep the reference boundary above and make $c=u$ real in the basis where the reference coherence is real. Allow any finite phase law on the unit circle with mean $m$. Its retained pair and its exact entropy loss at any positive reference parameter $\epsilon$ are determined by $m$, since each joint block conjugates the same source and reference matrices and the phase weights are common to the two states.
+
+Write $x=\Re z$ and set
+$$
+L=2m(\beta u/d-p\beta^2/d^2),\qquad A_0=2p\alpha-mL,\qquad
+B=u-p\beta/d^2,\qquad C=m(p\beta/d^2-u/d),
+$$
+with $\alpha=1-d^{-2}$. The boundary residual in a branch has diagonal difference $A_0+Lx$ and off-diagonal entry $B+Cz$. The determinant identity thus gives
+$$
+\|R_z\|_1=\sqrt{Q(x)},\qquad
+Q(x)=(A_0+Lx)^2+4(B^2+C^2+2BCx).
+$$
+If $Q(x)=q_2x^2+q_1x+q_0$, set $D=4q_2q_0-q_1^2$. Whenever the norm is positive, the second derivative of $\sqrt Q$ equals $D/(4Q^{3/2})$. It is positive throughout the interval when $p\beta>0$ by the strict determinant inequality, and the cases $\beta=0$ or $p=0$ follow from $Q=4u^2(1+m^2-2mx)$ or a zero residual, respectively. Therefore
+$$
+\max_{\mathbb E z=m}\mathbb E\|R_z\|_1=
+\begin{cases}
+\sqrt{Q(m)},&D\le0,\\[2pt]
+\dfrac{1+m}{2}\sqrt{Q(1)}+\dfrac{1-m}{2}\sqrt{Q(-1)},&D\ge0.
+\end{cases}
+$$
+The values agree at $D=0$. Concavity gives the first formula and the endpoint chord of a convex function gives the second. The first is attained at $m\pm i\sqrt{1-m^2}$ with equal weights. The second is attained at $1,-1$ with weights $(1\pm m)/2$. Both laws have the required complex mean, and they attain every maximum in this real-coherence boundary class.
+
+For fixed $p\beta>0$ and $D\ne0$, the same phase support remains optimal for all sufficiently small positive $\epsilon$. Indeed the exact finite-phase block is
+$$
+T_{\epsilon,z}=\sqrt{B_\epsilon}V_z^*L_\epsilon V_z\sqrt{B_\epsilon}.
+$$
+Write $\sqrt{B_\epsilon}=\begin{psmallmatrix}a&b\\b&g\end{psmallmatrix}$ and $L_\epsilon=\begin{psmallmatrix}l&k\\k&n\end{psmallmatrix}$ with real entries. For $z=x+i y$, direct multiplication gives
+$$
+\begin{aligned}
+(T_{\epsilon,z})_{00}&=a^2l+b^2n+2abkx,\\
+(T_{\epsilon,z})_{11}&=b^2l+g^2n+2bgkx,\\
+(T_{\epsilon,z})_{01}&=ab l+bg n+k(ag+b^2)x+i k(ag-b^2)y.
+\end{aligned}
+$$
+Using $y^2=1-x^2$, the squared trace norm is a quadratic in $x$ whenever the determinant of the residual is negative. The boundary determinant is uniformly negative on the compact circle for the fixed parameters, and the canceled finite-reference formula gives uniform convergence over that circle. The three coefficients converge to those of $Q$, so the nonzero curvature sign is preserved for sufficiently small $\epsilon$. The same concavity or chord proof then gives the exact finite optimizer in its indicated phase class.
+
+For $p=1/4$, $m=3/5$, $d=\beta=5/3$ and $u=1/3$, the source is faithful and
+$$
+Q(x)=x^2/100+x/125+4627/22500,\qquad D=4591/562500>0.
+$$
+The antipodal law strictly improves the residual at the same retained pair and the same entropy loss. This strict comparison also holds on the actual faithful finite inputs for sufficiently small positive $\epsilon$ by convergence, and the finite interval replay at $\epsilon=10^{-6}$ certifies it directly. The optimal equal-prior error when each source is tested against its recomputed ordinary return is $1/2-e_\epsilon/4$. It is strictly smaller for the antipodal law in this fixture. This two-phase characterization sharpens the general three-phase extremization of §1077 for the real-coherence boundary. The sharp all-tilt coefficient for the antipodal branch and the general complex-coherence extremization remain open.
+
+For real coherence the antipodal branch also has a uniform coefficient strictly below six. Set $w=1-1/d$ and $\ell=\log d^2$. At $u=0$, each branch residual is $p(|0\rangle\langle0|-v_zv_z^*)$ with $v_z=(1,\beta(1-m\bar z))^{\mathsf T}/d$. Its norm is $p\sqrt{(1+\|v_z\|^2)^2-4/d^2}$. The square root here is concave in $\|v_z\|^2$, and $\mathbb E\|v_z\|^2=1$. Consequently the averaged diagonal-source residual is at most $2p\sqrt\alpha$.
+
+For an antipodal phase let $g_z=1-mz$. Then $z-m=zg_z$ and $1-mz/d=w+g_z/d$. The boundary residual difference between the source with coherence $u$ and its diagonal source has norm
+$$
+2|u|\sqrt{(w+g_z/d)^2+(\beta m g_z/d)^2}
+\le 2|u|\left(w+\frac{g_z}{d}\sqrt{1+\beta^2m^2}\right).
+$$
+Average using $\mathbb E g_z=s$ and $s(1+\beta^2m^2)\le d^2$. Including the diagonal part gives $e_{\mathrm{anti}}/2\le p\sqrt\alpha+|u|w+|u|\sqrt s$.
+
+Source positivity and $\ell\ge\alpha+2w^2$ yield
+$$
+p\sqrt\alpha+|u|w\le\sqrt{p\ell}\sqrt{(1+p)/2}.
+$$
+Together with $C_m(u)\ge 2s h(r)u^2$ for $r=\sqrt{(2p-1)^2+4m^2u^2}$, Cauchy–Schwarz gives
+$$
+e_{\mathrm{anti}}^2\le(2+2p+2/h(r))\Delta_0
+\le(3+r+2/h(r))\Delta_0.
+$$
+The fair coefficient is at most the same expression since $2+2r\le 3+r$. The exact phase extremization therefore gives, for every real-coherence phase law,
+$$
+e_0^2\le K_{\mathbb R}\Delta_0,\qquad
+K_{\mathbb R}=\max_{0\le r\le1}\bigl(3+r+2/h(r)\bigr)<6 .
+$$
+An explicit bound is $K_{\mathbb R}\le 11/2$. Indeed $h(r)\ge1+r^2/3$ and $\tfrac{11}{2}-[3+r+6/(3+r^2)]$ has numerator $(1-r)(r^2-3r/2+3/2)\ge0$ over denominator $3+r^2$. The finite-loss transfer estimates above are uniform in the phase law because the reference expansion only uses its mean and the canceled recovery formula is uniform on the unit circle. Thus the same sufficient small-reference criterion controls these actual real-coherence experiments with coefficient $K_{\mathbb R}$. The optimal coefficient across phase laws lies between the fair coefficient $K_*$ and this upper bound. Both original marginals remain the actual marginals of each particular law.
+
+The unrestricted coefficient-six question $C(2)=6$ remains open.
+

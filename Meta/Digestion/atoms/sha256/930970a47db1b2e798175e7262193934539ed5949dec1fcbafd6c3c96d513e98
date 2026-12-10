@@ -1,0 +1,130 @@
+**Theorem 1096.2 (Sharp all-tilt, all-mean fair binary bound).** Throughout Theorem 1096.1,
+
+$$
+\boxed{e_0^2\le K_*\Delta_0},\qquad
+K_*=\max_{0\le r\le1}\left(2+2r+\frac2{h(r)}\right)
+=5.05769147617487649477\ldots<6,
+$$
+
+where $h(r)=\operatorname{atanh}(r)/r$, $h(0)=1$, and $1/h(1)=0$. The constant is sharp over this class. If $0<p<1$, $c\ne0$, and $\beta>0$, the more precise bound is
+
+$$
+e_0^2\le\left[\frac2H+
+\max\left\{4p+\frac{4m^2v^2}{p},\frac{2|c|^2}{p}\right\}\right]\Delta_0,
+\qquad H=h(r),\qquad r=\sqrt{(2p-1)^2+4m^2|c|^2}.
+\tag{1096.1}
+$$
+
+*Proof.* First establish the branch determinant before using a trace-norm formula. For any unit phase $z=x+iy$, put $R_z=A-T_{0,z}$. Multiplication gives
+
+$$
+\begin{aligned}
+(R_z)_{00}&=p(1-d^{-2}),\\
+(R_z)_{01}&=c(1-mz/d)-p\beta(1-mz)/d^2,\\
+(R_z)_{11}&=-p\beta^2|1-mz|^2/d^2
+-2\beta m\operatorname{Re}[c(z-m)]/d.
+\end{aligned}
+\tag{1096.2}
+$$
+
+Define
+
+$$
+a_z=|1-mz/d|^2>0,\qquad b_z=|1-mz|^2,
+$$
+
+$$
+G_z=m^2/d+d^{-2}-mx(d^{-1}+d^{-2})+imy(d^{-1}-d^{-2}).
+$$
+
+Using $x^2+y^2=1$ gives
+
+$$
+|G_z|^2-a_zb_z/d^2=-(d^2-1)s b_z/d^4.
+$$
+
+Completing the square in the determinant therefore yields
+
+$$
+\boxed{\det R_z=-a_z\left|c-\frac{\beta pG_z}{a_z}\right|^2
+-\frac{\beta^2p^2(d^2-1)s b_z}{d^4a_z}\le0.}
+\tag{1096.3}
+$$
+
+For a Hermitian two-dimensional matrix with nonpositive determinant, its eigenvalues have opposite signs or one is zero. Hence
+
+$$
+\|R_z\|_1^2=((R_z)_{00}-(R_z)_{11})^2+4|(R_z)_{01}|^2.
+$$
+
+This formula does not require a traceless branch.
+
+Now put $w=1-d^{-1}\in[0,1)$ and $\alpha=1-d^{-2}=2w-w^2$. Substitute the fair phases in (1096.2) and use (1096.3). Averaging the two signs cancels the odd terms and gives the exact mean squared identity
+
+$$
+\begin{aligned}
+\frac18\sum_{j=\pm}\|R_{z_j}\|_1^2
+&=(s+m^2w^2)u^2+(s+2m^2w)v^2
+-2p\sqrt{s\alpha}(1-w)u+p^2\alpha\\
+&=(1-w^2)s|c|^2-2p\sqrt{s\alpha}(1-w)u
++\alpha(p^2+m^2v^2)+w^2|c|^2.
+\end{aligned}
+\tag{1096.4}
+$$
+
+The second equality uses $s+m^2=1$. Cauchy–Schwarz bounds $e_0^2/4$ by either side of (1096.4). This step replaces the square of the mean norm by the mean squared norm.
+
+The exact entropy derivative gives
+
+$$
+C_m(c)=2|c|^2\int_{m^2}^1
+h\!\left(\sqrt{(2p-1)^2+4t|c|^2}\right)dt
+\ge2sH|c|^2.
+\tag{1096.5}
+$$
+
+The nonnegative series of $h$ proves monotonicity. Improper integration proves the same identity at a pure nondiagonal source. Here $r<1$ for $0<p<1$ and $m<1$.
+
+Set
+
+$$
+X=\sqrt{2Hs}|c|,\qquad Z=\sqrt{p\ell},\qquad
+J=p+m^2v^2/p,\qquad b=|c|^2/p.
+$$
+
+The last line of (1096.4) equals $(X,Z)M(X,Z)^{\mathsf T}$, where
+
+$$
+M=\begin{pmatrix}
+\dfrac{1-w^2}{2H}&-\dfrac{\sqrt{p\alpha}(1-w)}{\sqrt{2H\ell}}\dfrac{u}{|c|}\\
+-\dfrac{\sqrt{p\alpha}(1-w)}{\sqrt{2H\ell}}\dfrac{u}{|c|}&\dfrac{\alpha J+w^2b}{\ell}
+\end{pmatrix}.
+$$
+
+Both diagonal entries are nonnegative, and
+
+$$
+(1-w^2)(\alpha J+w^2b)\ge p\alpha(1-w)^2u^2/|c|^2
+$$
+
+because $J\ge p$, $u^2\le|c|^2$, and $1-w^2\ge(1-w)^2$. Thus $M$ is positive semidefinite, and its largest eigenvalue is at most its trace. The logarithmic series gives
+
+$$
+\ell=-2\log(1-w)\ge2w+w^2=\alpha+2w^2,\qquad
+M_{22}\le\max\{J,b/2\}.
+$$
+
+Combining these inequalities with $X^2+Z^2\le\Delta_0$ proves (1096.1).
+
+Physical positivity gives $b\le1-p$ and $p\le(1+r)/2$. Also,
+
+$$
+4p+4m^2v^2/p
+\le4p+\frac{r^2-(2p-1)^2}{p}
+=4+\frac{r^2-1}{p}\le2+2r.
+$$
+
+The other alternative obeys $2/H+2b\le2+2(1-p)\le4$. Since $K_*\ge4$, (1096.1) proves the claimed universal constant in this class.
+
+The omitted divisions cause no endpoint gap. If $c=0$, the fair branches give $e_0^2=4p^2\alpha\le4p\Delta_0$. If $\beta=0$, then $e_0^2=4s|c|^2$ and (1096.5) applies. At $p=0$ both boundary quantities vanish. At $p=1$ the diagonal-source calculation applies. These cases cover every source rank. $\square$
+

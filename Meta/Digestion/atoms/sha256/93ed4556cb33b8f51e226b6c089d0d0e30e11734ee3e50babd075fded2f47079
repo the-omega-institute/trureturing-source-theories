@@ -1,0 +1,33 @@
+**Theorem 1096.3 (Sharpness on faithful finite-reference states).** For every fixed $0<p<1$ and $m<1$, put $H_p=h(|2p-1|)$, choose $c=-\beta/(2H_p)$, and let $\beta\downarrow0$. Then
+
+$$
+\Delta_0=s\beta^2\left(p+\frac1{2H_p}\right)+O(\beta^4),\qquad
+e_0^2=4s\beta^2\left(p+\frac1{2H_p}\right)^2+O(\beta^4).
+$$
+
+Taking $\varepsilon=s^2\beta^4>0$ in the actual states of Theorem 1096.1 gives
+
+$$
+\frac{e_\varepsilon^2}{\Delta_\varepsilon}\longrightarrow4p+\frac2{H_p}.
+$$
+
+Both joint states and both retained and environmental marginals are faithful at every sufficiently small finite point. The retained reference has rank two throughout the path.
+
+*Proof.* The source is faithful for sufficiently small $\beta$. Its coherence is real, so conjugation interchanges the two branches and their trace norms agree. Expanding (1096.4), (1096.5), and $\ell=\log(1+s\beta^2)$ proves the boundary expansions. The finite estimates in Theorem 1079.1 give an $O(\varepsilon)$ residual error and an $O((\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|))$ loss error. At fixed $s>0$ the chosen positive $\varepsilon$ makes them negligible relative to $\beta$ and $\beta^2$, respectively. Thus the same quotient holds on the actual finite-reference states.
+
+Maximizing $p$ gives $K_*$. For completeness, $J_0(r)=r/\operatorname{atanh}r$ satisfies
+
+$$
+J_0''(r)=\frac{2(r-\operatorname{atanh}r)}{(1-r^2)^2\operatorname{atanh}(r)^3}<0\qquad(0<r<1).
+$$
+
+The unique maximizing $r_*$ solves
+
+$$
+\operatorname{atanh}(r_*)^2+\operatorname{atanh}(r_*)
+=\frac{r_*}{1-r_*^2},\qquad
+r_*=0.81851507927815725887\ldots .
+$$
+
+The half $p\le1/2$ gives a coefficient at most four. The rational enclosures of Corollary 1078.4 place $K_*$ strictly between $5.05769147617487649477$ and $5.05769147617487649478$. This proves sharpness of the stated constant through actual faithful states, rather than only sharpness of a quadratic majorant. $\square$
+

@@ -1,0 +1,63 @@
+**Theorem 1096.5 (Finite-reference certificate and uniform loss-scale removal).** For the original physical fair law, or any original law in Corollary 1096.4, define
+
+$$
+b_\varepsilon=\sum_j\pi_j\|T_{\varepsilon,z_j}-T_{0,z_j}\|_1,\qquad
+a_\varepsilon=\left|\operatorname{Tr}(P\log Q_\varepsilon)-\operatorname{Tr}(A\log B_\varepsilon)-p\ell\right|.
+$$
+
+For the fair law $\pi_\pm=1/2$. All quantities use the same actual source and reference as the residual being bounded. Exactly,
+
+$$
+|\Delta_\varepsilon-\Delta_0|=a_\varepsilon,\qquad
+|e_\varepsilon-e_0|\le b_\varepsilon,\qquad
+\boxed{e_\varepsilon\le\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon.}
+\tag{1096.7}
+$$
+
+For every finite $M$ there are constants $C_M$ and $\varepsilon_M>0$ such that, uniformly over $\beta\le M$, every physical $p,c$, every $m\in[0,1)$, and $0<\varepsilon\le\varepsilon_M$,
+
+$$
+b_\varepsilon\le C_M\varepsilon,\qquad
+a_\varepsilon\le C_M(\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|).
+\tag{1096.8}
+$$
+
+The constants do not depend on phase count, phase weights, source rank, or the environmental block ranks in Theorem 1096.6. Consequently, along any sequence in the stated class with positive actual loss, $\beta\le M$, and
+
+$$
+\varepsilon^2=o(\Delta_\varepsilon),\qquad
+(\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|)=o(\Delta_\varepsilon),
+\tag{1096.9}
+$$
+
+one has $\limsup e_\varepsilon^2/\Delta_\varepsilon\le K_*<6$. For unbounded tilt the exact computable conditions $a_\varepsilon=o(\Delta_\varepsilon)$ and $b_\varepsilon=o(\sqrt{\Delta_\varepsilon})$ still imply the same conclusion.
+
+*Proof.* Subtract the exact entropy expressions for $\Delta_\varepsilon$ and $\Delta_0$. The source entropy terms cancel and give $a_\varepsilon$. The triangle inequality gives the residual comparison. Apply Theorem 1096.2 or Corollary 1096.4 to obtain (1096.7).
+
+The uniform estimates follow from the canceled calculation of Theorem 1079.1. Explicitly,
+
+$$
+K_{\varepsilon,z}=\sqrt{\frac{S+2\varepsilon d}{S+2\varepsilon}}
+(SB_\varepsilon+\varepsilon I)V_z^*(SQ_\varepsilon+\varepsilon dI)^{-1}.
+$$
+
+The determinant in the inverse is $\varepsilon d(S+2\varepsilon d)$. Every numerator entry has a factor $\varepsilon$. After cancellation the denominator is bounded below by one. On compact tilt ranges the resulting expression has uniformly bounded derivatives through $\varepsilon=0$ and $m=1$, uniformly over unit phases. Since $P$ is a density, this gives a uniform $O_M(\varepsilon)$ trace-norm error for every branch and hence for any weighted sum.
+
+For the uniform entropy estimate, set $L=1+\beta^2$, $S=L+\epsilon^2$, and
+$$
+M_a=\begin{pmatrix}\epsilon^2&a\beta\epsilon\\a\beta\epsilon&L\end{pmatrix},
+\qquad a\in\{1,m\}.
+$$
+The actual matrices $B_\epsilon$ and $Q_\epsilon$ are $M_1/S$ and $M_m/S$. Write $\nu_\pm$ for the eigenvalues of $M_a$. Rayleigh bounds and trace give $0<\nu_-\le\epsilon^2$ and $L\le\nu_+\le L+\epsilon^2$. Since $\det M_a=\epsilon^2(L-a^2\beta^2)$, the normalized small eigenvalue $\lambda_-=\nu_-/S$ satisfies
+$$
+\log\lambda_-=\log(\epsilon^2/L^2)+\log(L-a^2\beta^2)+O_M(\epsilon^2),
+\qquad \log(1-\lambda_-)=O_M(\epsilon^2)
+$$
+uniformly for bounded $\beta\le M$. The small spectral projector is $(\nu_+I-M_a)/(\nu_+-\nu_-)$. Its off-diagonal entry is $O_M(\beta\epsilon)$. Rationalizing the quadratic discriminant gives
+$$
+0\le \nu_+-L\le \frac{a^2\beta^2\epsilon^2}{L-\epsilon^2}.
+$$
+Thus its top diagonal differs from one by $O_M(\epsilon^2)$ and the other is $O_M(\epsilon^2)$. Its weight in $A$ at $a=1$, or in $P$ at $a=m$, equals $p+O_M(\epsilon^2+\beta|c|\epsilon)$. In the difference of the two supported-log traces the common $p\log(\epsilon^2/L^2)$ cancels, leaving $p\log d^2$ with a uniform error $O_M((\epsilon^2+\beta|c|\epsilon)(1+|\log \epsilon|))$. This argument only uses bounded source entries and holds at the rank-one source boundary. Weighted branch bounds give independence from the number of phases. Squaring (1096.7) under (1096.9), or under the two exact error conditions, proves the normalized conclusion. $\square$
+
+At fixed positive boundary loss, (1096.9) holds as $\varepsilon\downarrow0$ on a bounded tilt range. The sharp faithful path in Theorem 1096.3 also satisfies it. These are sufficient removal criteria. They impose an explicit loss-scale condition and do not establish a bare coefficient $K_*$ at every finite $\varepsilon$ or cover every simultaneous spectral collapse.
+

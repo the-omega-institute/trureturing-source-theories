@@ -1,0 +1,72 @@
+**Theorem 1096.1 (Actual experiment and boundary quantities).** Let
+
+$$
+0\le p\le1,\qquad c=u+iv,\qquad |c|^2\le p(1-p),\qquad
+\beta\ge0,\qquad 0\le m<1,\qquad s=1-m^2,
+$$
+
+$$
+A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\qquad
+S=1+\beta^2+\varepsilon^2,\qquad
+B_\varepsilon=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\qquad \varepsilon>0.
+$$
+
+Put $z_\pm=m\pm i\sqrt{s}$ and $V_z=\operatorname{diag}(1,z)$. In environment-first order take the actual states
+
+$$
+\rho=\tfrac12V_{z_+}AV_{z_+}^*\oplus\tfrac12V_{z_-}AV_{z_-}^*,\qquad
+\sigma_\varepsilon=\tfrac12V_{z_+}B_\varepsilon V_{z_+}^*\oplus\tfrac12V_{z_-}B_\varepsilon V_{z_-}^*.
+$$
+
+Their actual retained marginals are $P=\Phi_m(A)$ and $Q_\varepsilon=\Phi_m(B_\varepsilon)$, where $\Phi_m$ preserves the diagonal and multiplies the off-diagonal entries by $m$. Both actual environmental marginals are $I_2/2$. In particular,
+
+$$
+\det B_\varepsilon=\varepsilon^2/S^2>0,\qquad
+\det Q_\varepsilon=\varepsilon^2d^2/S^2>0,\qquad
+d=\sqrt{1+s\beta^2}.
+$$
+
+Recompute the ordinary Petz return from this reference and its own marginal:
+
+$$
+\begin{aligned}
+L_\varepsilon&=Q_\varepsilon^{-1/2}P Q_\varepsilon^{-1/2},\\
+Y_\varepsilon&=\sqrt{\sigma_\varepsilon}(I_E\otimes L_\varepsilon)\sqrt{\sigma_\varepsilon},\\
+K_{\varepsilon,z}&=\sqrt{B_\varepsilon}V_z^*Q_\varepsilon^{-1/2},\qquad
+T_{\varepsilon,z}=K_{\varepsilon,z}P K_{\varepsilon,z}^*.
+\end{aligned}
+$$
+
+Then
+
+$$
+Y_\varepsilon=\bigoplus_{j=\pm}\tfrac12V_{z_j}T_{\varepsilon,z_j}V_{z_j}^*,\qquad
+e_\varepsilon=\|\rho-Y_\varepsilon\|_1=\tfrac12\sum_{j=\pm}\|A-T_{\varepsilon,z_j}\|_1,
+$$
+
+$$
+\Delta_\varepsilon=D(\rho\Vert\sigma_\varepsilon)-D(P\Vert Q_\varepsilon)
+=D(A\Vert B_\varepsilon)-D(P\Vert Q_\varepsilon).
+$$
+
+Write $\ell=\log d^2$ and
+
+$$
+K_{0,z}=\begin{pmatrix}d^{-1}&0\\\beta(1-m\bar z)/d&\bar z\end{pmatrix},\qquad
+T_{0,z}=K_{0,z}P K_{0,z}^*,\qquad
+e_0=\tfrac12\sum_{j=\pm}\|A-T_{0,z_j}\|_1,
+$$
+
+$$
+\begin{aligned}
+\Delta_0&=C_m(c)+p\ell,\\
+C_m(c)&=f\!\left(\sqrt{(2p-1)^2+4|c|^2}\right)
+-f\!\left(\sqrt{(2p-1)^2+4m^2|c|^2}\right),\\
+f(r)&=\tfrac12\bigl[(1+r)\log((1+r)/2)+(1-r)\log((1-r)/2)\bigr].
+\end{aligned}
+$$
+
+With $0\log0=0$, these are the limits of the actual residual and loss as $\varepsilon\downarrow0$ at fixed $p,c,\beta,m$. Each $T_{\varepsilon,z}$ and $T_{0,z}$ is positive, and its mean trace is one. Individual branches need not have trace one.
+
+*Proof.* Partial traces of the displayed blocks give both pairs of actual marginals. Taking the positive square root in each reference block gives the stated return. Direct-sum relative entropy gives the loss identity. Theorem 1079.1 gives $K_{0,z}$ and $\Delta_0$, including singular sources. The return has trace $\operatorname{Tr}(Q_\varepsilon L_\varepsilon)=1$, and the mean boundary trace follows by convergence. The boundary formulas describe a limit of faithful references. They do not assert that the singular reference at $\varepsilon=0$ supports a generic source. $\square$
+

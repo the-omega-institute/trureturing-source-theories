@@ -1,0 +1,27 @@
+**Theorem 1096.6 (Exact environmental CPTP equivalence on the actual triple).** Let $\tau=\bigoplus_j\tau_j$ be a finite environmental density with $\operatorname{Tr}\tau_j=\pi_j>0$, and let $U=\bigoplus_jz_jI_j$. In retained-first order set
+
+$$
+W=\operatorname{diag}(I,U),\qquad
+\rho_\tau=W(A\otimes\tau)W^*,\qquad
+\sigma_{\varepsilon,\tau}=W(B_\varepsilon\otimes\tau)W^*.
+$$
+
+For the fair theorem use two blocks of trace $1/2$ and phases $z_\pm$. For Corollary 1096.4 use its original phase blocks and weights. The actual retained marginals are $P,Q_\varepsilon$, and both actual environmental marginals are $\tau$. The channel that measures the blocks and records the original flag, and the reverse channel that prepares $\tau_j/\pi_j$ conditional on flag $j$, recover exactly the source, reference, and recomputed ordinary return in both directions. Thus the loss, trace residual, and attainable decision risks at every tensor power agree exactly with those of the original flag experiment. The statements allow moving environmental dimensions and ranks.
+
+*Proof.* Let $\Pi_j$ project onto block $j$. The environmental maps are
+
+$$
+\mathcal C(H)=\sum_j\operatorname{Tr}(\Pi_jH)|j\rangle\langle j|,\qquad
+\mathcal D(F)=\sum_j\langle j|F|j\rangle\,\tau_j/\pi_j.
+$$
+
+Both maps are CPTP on their full matrix algebras. The actual states have blocks $V_{z_j}AV_{z_j}^*\otimes\tau_j$ and $V_{z_j}B_\varepsilon V_{z_j}^*\otimes\tau_j$. The ordinary return, recomputed from the latter reference and $Q_\varepsilon$, has blocks
+
+$$
+V_{z_j}T_{\varepsilon,z_j}V_{z_j}^*\otimes\tau_j.
+$$
+
+Indeed the positive square root factors within each block, and $\sqrt{\tau_j}I\sqrt{\tau_j}=\tau_j$. Applying $\mathcal C$ gives the weighted original flag blocks, and applying $\mathcal D$ recovers these three matrices exactly. Tensoring the channels and pulling back tests proves equality of attainable risks. Trace-norm contraction and relative-entropy data processing in both directions give equality of the scores. $\square$
+
+The fair class therefore has an exact two-flag environmental representation. In Corollary 1096.4 the exact representation keeps the original phase count. The comparison with the fair residual changes no physical input in that corollary. It supplies an upper bound and does not assert an exact two-flag compressor for every phase law. For arbitrary coherent environments with the two prescribed phases, Theorem 1076.1 still gives the same boundary residual upper bound by its same-input decoder. The shared environmental marginal and two-way equality asserted here use the stated block-diagonal class.
+
