@@ -1,0 +1,111 @@
+### 477.5. Reproducible exact certificate and remaining scope
+
+The accompanying research artifacts are `proof.txt`, `replay.py` and
+the owner's passed `replay-output.txt`. Reproduce the certificate with
+
+```text
+python3 -B replay.py
+```
+
+The dependency is SymPy. The universal symbolic check expands (477.4)
+with unrestricted complex $a,d,f$ and corner variables, and verifies
+the two literal-jump identities as polynomial identities. It also
+checks the projector relation $|z|^2=w(1-w)$ that makes each self
+trace spectral and hence constant. This proves continuum interpolation;
+the 48 additional physical cases at $p=2,3,4,6$, including singular and
+scalar blocks, are coordinate checks and not a replacement for the
+all-real-$p$ proof.
+
+For explicit reproduction of (477.14), use the root matrix in (477.12).
+The permutation from the displayed code/complement order to occupation
+indices is $(0,3,1,2)$. Gaussian-rational matrix multiplication gives
+$M,M^2,M^3$ and $\rho_0=M^3/4132$ exactly. At $s=1/3$ compute
+
+$$
+L_s(\rho_0,J_i)=\frac{\operatorname{Tr}(MJ_iM^2J_i^*)}{4132},
+\qquad
+L_{1-s}(\rho_0,J_i)=\frac{\operatorname{Tr}(M^2J_iMJ_i^*)}{4132}.
+$$
+
+Take $v_i$ and $\sigma_0$ from that same rational matrix. Compute the
+full entropy from the four eigenvalues in (477.12), not from the
+occupation diagonal. The reference trace is exactly
+
+$$
+-\operatorname{Tr}(\rho_0\log D)
+=\sum_i\left[3v_i\log u_i+\log(1+u_i^{-3})\right].
+$$
+
+For cap root odds $u=64$, the coefficient used by the replay is exactly
+
+$$
+\alpha=\frac94\frac{(1-u^{-1})(1-u^{-2})}{1-u^{-3}}
+\frac1{3\log u}.
+$$
+
+These formulas produce the actual energies, relative entropy,
+marginal surplus and $R=E_1(\rho_0)-E_1(\sigma_0;e)$, followed by
+$Q_{\rm cond}=\Delta-\delta_A$ (also checked directly using the
+conditional relative entropy). The four physical endpoints are
+recomputed separately, and (477.13) is checked with its rational
+positive correction.
+
+All nonrational evaluations use outward dyadic intervals on a
+$2^{150}$ grid. For a positive rational $x$, reduce
+$x=2^kq$ with $1\le q\le2$, put $z=(q-1)/(q+1)$ and use
+
+$$
+\log q=2\sum_{j=0}^{95}\frac{z^{2j+1}}{2j+1}+\varepsilon,
+\qquad
+0\le\varepsilon\le\frac{2z^{193}}{193(1-z^2)}.
+$$
+
+Add $k\log2$ with interval arithmetic. Each root bracket is obtained
+by binary search on the same dyadic grid and verified by exact integer
+power comparisons. Interval operations round outward after every
+operation; every acceptance comparison is rational. Thus (477.14),
+the positive endpoint values and the prerequisites of (477.16)–(477.20)
+are reproducible without floating-point acceptance tests. The analytic
+resolvent proof supplies the noncommuting continuum estimates; the
+finite replay alone is not claimed to prove an operator theorem.
+
+The replay also checks a separate one-corner opening with root blocks
+$I+15P$ and $\operatorname{diag}(2,3)$ and the same $U$. Its actual
+prefix marginal is $\operatorname{diag}(1854,3311)/5165$. Its entire
+last-qubit orbit, reduced to the exact quadratic in $v=|U_{01}|^2$,
+has
+
+$$
+-\frac1{20}<\min_UQ_{\rm cond}\le\max_UQ_{\rm cond}<-
+\frac3{100},\qquad \min_U\Delta>\frac{28}{100},
+$$
+
+with minimizing $v=274541941/751171460$. The partial-transpose
+test is the exact inequality
+$(4096-1)^2(9/25)(16/25)>8\cdot27$; both local Hermitian
+commutator coefficient matrices have rank three. These are additional
+physical checks, separate from the two-corner ball certificate.
+
+The owner reports that the exact replay passed, ending with
+`PASS: exact signed interpolation, favorable-phase closure, and actual matched marginal payment.`
+The manuscript pin above identifies the publication base. The older
+source-search revision mentioned in `proof.txt`, and the working-file
+SHA-256 values emitted by `replay.py`, describe that research's actual
+consulted bytes; they are not asserted to certify the pinned commit.
+
+Wu retains attribution for arXiv:2610.33686v1, Conjecture 3.14 and
+Remark 3.15, equations (3.54)–(3.55), the signed model and the one-mode
+theorem. Theorems 477.1–477.3 are repo-derived analytic deductions with
+exact replay, not Lean/kernel proofs or official acceptance. The
+all-real-$p$ theorem also applies at benchmark root odds $(2,16)$;
+the numerical ball is at $(16,64)$ and $p=3$. No assertion is made
+that the ball avoids every previously sufficient region. A generic
+$U(4)$ eigenframe need not have the two-block-plus-last-rotation form,
+and the adverse-phase debt (477.9) is not universally bounded here.
+The full-matrix conclusion removes those structural restrictions
+only inside the stated ball. Negative $Q_{\rm cond}$ values are paid
+by the same state's actual marginal surplus and are not counterexamples
+to the full original inequality. The unrestricted signed-system,
+actual-field, exponent and complex-input quantifiers of Wu's original
+(3.54) remain open.
+

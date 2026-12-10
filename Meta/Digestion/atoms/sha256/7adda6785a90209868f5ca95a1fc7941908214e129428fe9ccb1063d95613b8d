@@ -1,0 +1,116 @@
+**Theorem 477.3 (faithful full-matrix neighborhood).** Every trace-one
+complex Hermitian $\rho$ with
+
+$$
+h=\|\rho-\rho_0\|_{\rm op}\le\frac1{10000}
+$$
+
+is faithful, has four distinct eigenvalues, and satisfies
+
+$$
+\boxed{\quad\Delta(\rho)>\frac14,\qquad
+Q_{\rm cond}(\rho)<-\frac1{100},\qquad
+\delta_A(\operatorname{Tr}_2\rho)>\frac8{25}.\quad}
+\tag{477.15}
+$$
+
+In particular the strict-radius ball is an open set in all 15 real
+trace-one Hermitian directions. There is no block, parity, phase,
+fixed-marginal or fixed-spectrum restriction on this ball.
+
+*Proof.* Weyl's inequality and the rational comparisons
+
+$$
+\frac1{4132}-\frac1{10000}>\frac1{8192},\qquad
+\frac7{4132}>\frac2{10000}
+\tag{477.16}
+$$
+
+give positivity and distinctness on the whole closed ball and its
+straight segments. Trace one bounds all eigenvalues above by one.
+For $A,B\ge mI$ and $0<t<1$, the resolvent representation gives
+
+$$
+\|A^t-B^t\|_{\rm op}\le t m^{t-1}\|A-B\|_{\rm op}.
+\tag{477.17}
+$$
+
+Indeed, in
+$x^t=(\sin\pi t/\pi)\int_0^\infty
+\lambda^{t-1}x(x+\lambda)^{-1}\,d\lambda$,
+the resolvent identity bounds the difference integrand by
+$\lambda^t(m+\lambda)^{-2}\|A-B\|$; its integral is the scalar
+derivative $tm^{t-1}$. No commutativity assumption enters.
+
+For $m=1/8192$, the sum of the two constants in (477.17) at
+$t=1/3,2/3$ is less than $192$. One exact check is
+$8192^{1/3}<21$, giving $(21^2+2\cdot21)/3=161<192$.
+Telescoping the mixed traces, using dimension four and $\|J_i\|=1$,
+therefore yields
+
+$$
+|L_t(\rho,J_i)-L_t(\rho_0,J_i)|<768h.
+$$
+
+The occupation projection has rank two, so its trace changes by at
+most $2h$. The two mixed-trace coefficient sums satisfy
+
+$$
+\frac{1/16+1/256}{1+1/4096}<\frac1{15},\qquad
+\frac{1/64+1/4096}{1+1/262144}<\frac1{60}.
+$$
+
+Consequently the total energy changes by at most
+
+$$
+\frac94\left[4+768\left(\frac1{15}+\frac1{60}\right)\right]h
+=153h.
+\tag{477.18}
+$$
+
+On $[1/8192,1]$, $|(x\log x)'|<10$, since $\log2<7/10$.
+Weyl bounds the intrinsic entropy change by $40h$.
+Also $\|\log D\|<23$: $\beta_1+\beta_2<21$ and the two
+$\log(1+\eta_i)$ terms sum to less than two. The field trace changes
+by less than $4\cdot23h=92h$. Using $0<\alpha\le1/2$ gives
+
+$$
+|\Delta(\rho)-\Delta(\rho_0)|<219h.
+\tag{477.19}
+$$
+
+For $\sigma=\operatorname{Tr}_2\rho$,
+$\|\sigma-\sigma_0\|\le2h$, and (477.14) implies $\sigma\ge I/4$.
+The sum of the two power constants in (477.17), now at $m=1/4$,
+is less than $8/3$. For example $4^{1/3}<8/5$ gives
+$((8/5)^2+2(8/5))/3=48/25<8/3$.
+Dimension-two telescoping bounds each marginal mixed-trace change
+by $(32/3)h<11h$. The marginal energy therefore changes by less than
+
+$$
+\frac94\left(2+\frac{11}{15}\right)h=\frac{123}{20}h.
+$$
+
+On $[1/4,1]$, $|(x\log x)'|\le1$, so the intrinsic marginal entropy
+changes by at most $4h$. Since $\|\log d_1\|<10$ and
+$\|\sigma-\sigma_0\|_1\le4h$, its field trace changes by less than
+$40h$. Thus
+
+$$
+|\delta_A(\sigma)-\delta_A(\sigma_0)|<29h,\qquad
+|Q_{\rm cond}(\rho)-Q_{\rm cond}(\rho_0)|<248h,
+\tag{477.20}
+$$
+
+the second bound following from the exact identity (477.10). Finally,
+
+$$
+\frac{28}{100}-\frac{219}{10000}>\frac14,\qquad
+-\frac{42}{1000}+\frac{248}{10000}<-\frac1{100},\qquad
+\frac{327}{1000}-\frac{29}{10000}>\frac8{25}.
+$$
+
+Together with (477.14), these prove (477.15). The ball's sign is for
+the original full deficit even though its prefix-paid conditional
+term is uniformly negative. $\square$
+

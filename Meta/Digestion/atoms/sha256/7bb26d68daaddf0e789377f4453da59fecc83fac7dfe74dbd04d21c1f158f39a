@@ -1,0 +1,23 @@
+## 477. Exact complex two-block interpolation, matched physical surplus, and a faithful open ball for Wu's original (3.54)
+
+This appendix continues §476. It uses the physical-field normalization of
+IX.470–471, the last-classical comparison of IX.472.1–472.2, and the exact
+signed-prefix identity of IX.474 and IX.476.1. The last-qubit orbit and
+two-corner phase mechanism are inherited from IV.197–208; IV.249–250
+already treat a coherent occupation block before the final rotation and
+the obstruction to independent spectral permutations. The new deduction
+here supplies the physical endpoint signs for two independently assigned
+block spectra, matches the resulting full deficit to the same state's
+actual marginal surplus, and proves a quantitative neighborhood in the
+full complex matrix space. It also includes every faithful opening of
+the coherent code of IX.476.2 by two independently chosen positive
+complement weights. It is not another rank-two projection or two-level
+spectrum reduction (compare §32B of the reference-and-control manuscript
+and §§33–36 of the rank-two/unequal-temperature manuscript).
+
+The append-only source anchor is
+`d2fb59c00b4d7646e97beb096fe93e88f6392274`, manuscript
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md`
+in `/Users/macstudio/omega/trureturing-source-theories`. Existing sections,
+equation conventions, authorship and source attribution are retained.
+

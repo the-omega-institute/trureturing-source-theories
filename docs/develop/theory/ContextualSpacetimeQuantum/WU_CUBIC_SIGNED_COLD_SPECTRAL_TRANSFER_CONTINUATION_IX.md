@@ -1829,3 +1829,625 @@ Wu's full inequality.  The remaining arbitrary signed-system, arbitrary
 actual-field and arbitrary complex-input quantifiers remain open.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 477. Exact complex two-block interpolation, matched physical surplus, and a faithful open ball for Wu's original (3.54)
+
+This appendix continues §476. It uses the physical-field normalization of
+IX.470–471, the last-classical comparison of IX.472.1–472.2, and the exact
+signed-prefix identity of IX.474 and IX.476.1. The last-qubit orbit and
+two-corner phase mechanism are inherited from IV.197–208; IV.249–250
+already treat a coherent occupation block before the final rotation and
+the obstruction to independent spectral permutations. The new deduction
+here supplies the physical endpoint signs for two independently assigned
+block spectra, matches the resulting full deficit to the same state's
+actual marginal surplus, and proves a quantitative neighborhood in the
+full complex matrix space. It also includes every faithful opening of
+the coherent code of IX.476.2 by two independently chosen positive
+complement weights. It is not another rank-two projection or two-level
+spectrum reduction (compare §32B of the reference-and-control manuscript
+and §§33–36 of the rank-two/unequal-temperature manuscript).
+
+The append-only source anchor is
+`d2fb59c00b4d7646e97beb096fe93e88f6392274`, manuscript
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md`
+in `/Users/macstudio/omega/trureturing-source-theories`. Existing sections,
+equation conventions, authorship and source attribution are retained.
+
+### 477.1. Original physical convention and the reused endpoint theorem
+
+Use ordinary traces and natural logarithms, and retain the literal CAR
+jumps
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e.
+$$
+
+For any real $p>1$, set $s=1/p$, $p'=p/(p-1)$ and $C=pp'/2$.
+For finite actual fields $\beta_i\ge0$ and a finite common cap
+$B\ge\max(\beta_1,\beta_2)$, put
+
+$$
+\eta_i=e^{-\beta_i},\qquad
+d_i=\frac{\operatorname{diag}(\eta_i,1)}{1+\eta_i},\qquad
+D=d_1\otimes d_2,
+$$
+
+$$
+\alpha=
+\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)},
+\qquad \alpha(0)=\frac12.
+$$
+
+For a density $\rho$, define
+
+$$
+L_t(\rho,J)=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),\qquad
+v_i=\operatorname{Tr}(\rho J_iJ_i^*),
+$$
+
+$$
+E_i(\rho)=\frac{C}{1+\eta_i}
+\left[v_i+\eta_i(1-v_i)
+-\eta_i^sL_{1-s}(\rho,J_i)-\eta_i^{1-s}L_s(\rho,J_i)\right],
+$$
+
+$$
+\Delta(\rho)=E_1(\rho)+E_2(\rho)
+-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{477.1}
+$$
+
+This is the normalized physical form of Wu's original (3.54), with the
+coefficient (3.55), not an independently relaxed entropy/energy model.
+The original positive observable is
+
+$$
+X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}.
+$$
+
+Homogeneous mass rescaling multiplies the original deficit by that same
+positive mass. The actual jumps, fields, Gibbs reference and exponent
+remain coupled throughout.
+
+The precise endpoint input is IX.472.1–472.2: for any complex orthonormal
+last-qubit basis $\xi_0,\xi_1$,
+
+$$
+\rho=\sum_b\pi_b\sigma_b\otimes|\xi_b\rangle\langle\xi_b|,
+\qquad \tau=\sum_b\pi_b|\xi_b\rangle\langle\xi_b|,
+$$
+
+$$
+\Delta(\rho)\ge
+\sum_b\pi_b\delta_1(\sigma_b)+\delta_2(\tau)\ge0.
+\tag{477.2}
+$$
+
+Each one-mode deficit uses its actual field and the same $\alpha$.
+Earlier mixed traces split along the last labels. In the last mixed
+trace the remaining factor is
+$\operatorname{Tr}(\sigma_b^tZ\sigma_c^{1-t}Z)\in[0,1]$,
+by positivity and Schatten Hölder. Thus its negative coefficient gives
+the required comparison with the actual last marginal. Entropy splits
+over the same orthogonal labels. Wu's one-mode Theorem 3.1 and the
+cap comparison in IX.472 give the final sign. Zero weights follow by
+continuity. This recalls the exact reused argument rather than assuming
+that independently assigned spectra have a known endpoint sign.
+
+### 477.2. Actual block trace identity and the favorable phase sector
+
+Let $U=(\xi_0,\xi_1)\in U(2)$ and order the physical basis as
+
+$$
+u_0=|0,\xi_0\rangle,\quad u_1=|1,\xi_1\rangle,\quad
+v_0=|0,\xi_1\rangle,\quad v_1=|1,\xi_0\rangle.
+$$
+
+In this order take $\rho=H\oplus K$, where
+
+$$
+H=\mu I+(\lambda-\mu)P,\qquad
+K=\chi I+(\nu-\chi)T,
+$$
+
+$$
+\lambda\ge\mu\ge0,\quad \nu\ge\chi\ge0,\quad
+\lambda+\mu+\nu+\chi=1.
+$$
+
+Here $P,T$ are rank-one orthogonal projections, redundant and arbitrary
+when the corresponding block is scalar. Write
+
+$$
+w=P_{00},\quad v=T_{00},\quad z=P_{01},\quad y=T_{01},\qquad
+|z|^2=w(1-w),\quad |y|^2=v(1-v),
+$$
+
+$$
+A_t=\lambda^t-\mu^t,\qquad B_t=\nu^t-\chi^t.
+$$
+
+For example,
+
+$$
+(H^t)_{00}=w\lambda^t+(1-w)\mu^t,\quad
+(H^t)_{11}=(1-w)\lambda^t+w\mu^t,\quad
+(H^t)_{01}=A_tz.
+\tag{477.3}
+$$
+
+Write the actual conjugated lowering operator as
+
+$$
+U^*eU=\begin{pmatrix}a&d\\f&-a\end{pmatrix}.
+$$
+
+The two actual jumps in the ordered basis are
+
+$$
+J_1=E_{0,3}+E_{2,1},\qquad
+J_2=\begin{pmatrix}
+aI_2&\operatorname{diag}(d,-f)\\
+\operatorname{diag}(f,-d)&-aI_2
+\end{pmatrix}.
+\tag{477.4}
+$$
+
+Both scalar diagonal blocks in $J_2$ require the negative CAR string
+and $\operatorname{Tr}(U^*eU)=0$. In particular the relative minus signs
+in (477.4) must not be dropped. Define
+
+$$
+F=\operatorname{Re}(d\overline f\,\overline z y),\qquad
+G_t=A_tB_{1-t}+A_{1-t}B_t.
+$$
+
+The exact actual mixed traces, for $0<t<1$, are
+
+$$
+L_t(\rho,J_1)
+=(H^t)_{00}(K^{1-t})_{11}+(K^t)_{00}(H^{1-t})_{11},
+\tag{477.5}
+$$
+
+$$
+\begin{aligned}
+L_t(\rho,J_2)={}&|a|^2
++|d|^2\left[(H^t)_{00}(K^{1-t})_{00}
++(K^t)_{11}(H^{1-t})_{11}\right]\\
+&+|f|^2\left[(H^t)_{11}(K^{1-t})_{11}
++(K^t)_{00}(H^{1-t})_{00}\right]-2G_tF.
+\end{aligned}
+\tag{477.6}
+$$
+
+For clarity, the unrestricted algebra behind the last term is the sum
+of the two cross-block traces
+
+$$
+\operatorname{Tr}(H^tD_0K^{1-t}D_0^*)+
+\operatorname{Tr}(K^tF_0H^{1-t}F_0^*),\qquad
+D_0=\operatorname{diag}(d,-f),\quad F_0=\operatorname{diag}(f,-d).
+$$
+
+Their off-diagonal entries sum to $-2G_tF$. The self contribution is
+$|a|^2\{\operatorname{Tr}(H^tH^{1-t})+
+\operatorname{Tr}(K^tK^{1-t})\}=|a|^2$.
+Consequently (477.6) is an actual block trace identity, not a bound
+obtained by optimizing an independent phase variable.
+
+Replace $P$ and $T$ independently by $\operatorname{diag}(1,0)$ or
+$\operatorname{diag}(0,1)$, preserving $U$ and both assigned block
+spectra. Call the four physical endpoints $\rho_{ij}$ and put
+
+$$
+p_0=w,\ p_1=1-w,\quad q_0=v,\ q_1=1-v,\qquad
+\mathcal B(w,v)=\sum_{i,j=0}^1p_iq_j\Delta(\rho_{ij}),
+$$
+
+$$
+\kappa=\frac{C(\eta_2^s+\eta_2^{1-s})}{1+\eta_2}>0.
+$$
+
+**Theorem 477.1 (exact interpolation and all-real physical sign sector).**
+For every real $p>1$, all finite nonnegative actual fields and every
+finite common cap as above,
+
+$$
+\boxed{\quad\Delta(\rho)=\mathcal B(w,v)+2\kappa G_sF.\quad}
+\tag{477.7}
+$$
+
+All four endpoint deficits are nonnegative. Hence $F\ge0$ implies
+$\Delta(\rho)\ge0$. If either corner is zero or either block has zero
+spectral gap, the interference vanishes and every last rotation and
+phase is covered. The four eigenvalues can be arbitrary and distinct.
+
+*Proof.* Equations (477.3), (477.5) and the diagonal terms in (477.6)
+are their independent endpoint averages. The affine occupations have
+the same property. Every endpoint has the same full spectrum, so the
+intrinsic spectral entropy is constant. The Gibbs logarithm depends
+only on the actual occupations and therefore interpolates too. The
+two negative mixed-trace coefficients in (477.1) turn the correction
+$-2G_sF$ into the **positive** correction $+2\kappa G_sF$.
+
+If an endpoint's block diagonals are $(h_0,h_1)$ and $(k_0,k_1)$,
+that endpoint is exactly
+
+$$
+\operatorname{diag}(h_0,k_1)\otimes|\xi_0\rangle\langle\xi_0|
++\operatorname{diag}(k_0,h_1)\otimes|\xi_1\rangle\langle\xi_1|.
+\tag{477.8}
+$$
+
+Use (477.2), with weights $h_0+k_1$, $k_0+h_1$ and the corresponding
+normalized displayed prefix blocks. Thus each endpoint has the actual
+last-classical sign. Finally $G_s\ge0$ by the ordered block spectra.
+Continuity, with $0\log0=0$, includes singular and scalar blocks.
+$\square$
+
+When both gaps and $z,y,d,f$ are nonzero, variation of the relative
+corner phase makes $F$ a nonzero cosine: the sufficient sector covers
+exactly a closed half-circle. On the adverse half-circle the exact
+remaining condition is
+
+$$
+2\kappa G_s(-F)\le\mathcal B(w,v).
+\tag{477.9}
+$$
+
+The theorem does not assert that (477.9) always holds. The phase solver
+itself was already present in IV.197–208; the endpoint signs used here
+come from IX.472.1–472.2.
+
+### 477.3. Matched surplus of the same physical marginal
+
+The actual prefix marginal is
+
+$$
+\sigma=\operatorname{Tr}_2\rho
+=\operatorname{diag}(H_{00}+K_{00},H_{11}+K_{11}).
+$$
+
+Retain exactly the signed-prefix payment of IX.474 and IX.476.1:
+
+$$
+\begin{aligned}
+R(\rho)=\frac{C}{1+\eta_1}\big[&
+\eta_1^s\{L_{1-s}(\sigma,e)-L_{1-s}(\rho,J_1)\}\\
+&+\eta_1^{1-s}\{L_s(\sigma,e)-L_s(\rho,J_1)\}\big]\ge0.
+\end{aligned}
+$$
+
+With $\delta_A(\sigma)=E_1(\sigma;e)-\alpha
+D_{\rm rel}(\sigma\Vert d_1)$, put
+
+$$
+Q_{\rm cond}(\rho)=E_2(\rho)+R(\rho)
+-\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d_2).
+$$
+
+The exact entropy chain rule gives
+
+$$
+\Delta(\rho)=\delta_A(\sigma)+Q_{\rm cond}(\rho).
+\tag{477.10}
+$$
+
+**Theorem 477.2 (matched physical recovery).** Under precisely the
+fields and real exponents of Theorem 477.1,
+
+$$
+Q_{\rm cond}(\rho)=\mathcal B(w,v)+2\kappa G_sF-\delta_A(\sigma).
+\tag{477.11}
+$$
+
+In the favorable sector,
+
+$$
+\max\{0,-Q_{\rm cond}(\rho)\}\le\delta_A(\sigma).
+$$
+
+When the conditional term is negative, the exact unpaid remainder
+after this actual marginal surplus pays its debt is
+$\mathcal B+2\kappa G_sF\ge0$. An explicit lower surplus is obtained
+by substituting (477.2), with the conditionals in (477.8), into
+$\mathcal B$.
+
+*Proof.* Substitute (477.7) into (477.10) and use the one-mode sign for
+$\delta_A$. No conditional minimum is paired with a different state's
+marginal. In particular the actual marginal entropy is not replaced
+by an independent endpoint average. $\square$
+
+### 477.4. A two-coherent-corner fixture and a full faithful ball
+
+Specialize only in this subsection to $p=3$ and actual root odds
+$(u_1,u_2)=(16,64)$:
+
+$$
+\beta_1=12\log2,\qquad \beta_2=B=18\log2,\qquad
+\eta_1=1/4096,\qquad\eta_2=1/262144.
+$$
+
+Take
+
+$$
+P=|v\rangle\langle v|,\quad v=(3/5,4i/5)^T,\qquad
+T=|t\rangle\langle t|,\quad t=(5/13,12(3-4i)/65)^T,
+$$
+
+$$
+U=\begin{pmatrix}3/5&-4/5\\4i/5&3i/5\end{pmatrix}.
+$$
+
+In the reordered code/complement basis form the positive root matrix
+$(I+15P)\oplus(2I+T)$; convert to occupation coordinates, then
+conjugate by $I\otimes U$ to obtain $M$. Set
+
+$$
+\rho_0=M^3/4132,\qquad
+\operatorname{spec}(\rho_0)=(4096,1,27,8)/4132.
+\tag{477.12}
+$$
+
+Both corners are nonzero. The exact actual phase and interference are
+
+$$
+F=\frac{82944}{2640625}>0,\qquad
+G_{1/3}=\frac{(16-1)(3^2-2^2)+(16^2-1)(3-2)}{4132}
+=\frac{330}{4132},
+$$
+
+$$
+\kappa=\frac94\frac{1/64+1/4096}{1+1/262144},\qquad
+\Delta(\rho_0)-\mathcal B=2\kappa\frac{330}{4132}
+\frac{82944}{2640625}>0.
+\tag{477.13}
+$$
+
+Exact outward rational evaluation gives
+
+$$
+\delta_A(\sigma_0)>\frac{327}{1000},\qquad
+Q_{\rm cond}(\rho_0)<-\frac{42}{1000},\qquad
+\Delta(\rho_0)>\frac{28}{100},\qquad
+\min\operatorname{spec}(\sigma_0)>\frac13.
+\tag{477.14}
+$$
+
+Indicative values, not used for certificate decisions, are
+$R=0.05434813597299\ldots$,
+$\delta_A=0.32839701568266\ldots$,
+$Q_{\rm cond}=-0.04261556363265\ldots$ and
+$\Delta=0.28578145205001\ldots$.
+
+**Theorem 477.3 (faithful full-matrix neighborhood).** Every trace-one
+complex Hermitian $\rho$ with
+
+$$
+h=\|\rho-\rho_0\|_{\rm op}\le\frac1{10000}
+$$
+
+is faithful, has four distinct eigenvalues, and satisfies
+
+$$
+\boxed{\quad\Delta(\rho)>\frac14,\qquad
+Q_{\rm cond}(\rho)<-\frac1{100},\qquad
+\delta_A(\operatorname{Tr}_2\rho)>\frac8{25}.\quad}
+\tag{477.15}
+$$
+
+In particular the strict-radius ball is an open set in all 15 real
+trace-one Hermitian directions. There is no block, parity, phase,
+fixed-marginal or fixed-spectrum restriction on this ball.
+
+*Proof.* Weyl's inequality and the rational comparisons
+
+$$
+\frac1{4132}-\frac1{10000}>\frac1{8192},\qquad
+\frac7{4132}>\frac2{10000}
+\tag{477.16}
+$$
+
+give positivity and distinctness on the whole closed ball and its
+straight segments. Trace one bounds all eigenvalues above by one.
+For $A,B\ge mI$ and $0<t<1$, the resolvent representation gives
+
+$$
+\|A^t-B^t\|_{\rm op}\le t m^{t-1}\|A-B\|_{\rm op}.
+\tag{477.17}
+$$
+
+Indeed, in
+$x^t=(\sin\pi t/\pi)\int_0^\infty
+\lambda^{t-1}x(x+\lambda)^{-1}\,d\lambda$,
+the resolvent identity bounds the difference integrand by
+$\lambda^t(m+\lambda)^{-2}\|A-B\|$; its integral is the scalar
+derivative $tm^{t-1}$. No commutativity assumption enters.
+
+For $m=1/8192$, the sum of the two constants in (477.17) at
+$t=1/3,2/3$ is less than $192$. One exact check is
+$8192^{1/3}<21$, giving $(21^2+2\cdot21)/3=161<192$.
+Telescoping the mixed traces, using dimension four and $\|J_i\|=1$,
+therefore yields
+
+$$
+|L_t(\rho,J_i)-L_t(\rho_0,J_i)|<768h.
+$$
+
+The occupation projection has rank two, so its trace changes by at
+most $2h$. The two mixed-trace coefficient sums satisfy
+
+$$
+\frac{1/16+1/256}{1+1/4096}<\frac1{15},\qquad
+\frac{1/64+1/4096}{1+1/262144}<\frac1{60}.
+$$
+
+Consequently the total energy changes by at most
+
+$$
+\frac94\left[4+768\left(\frac1{15}+\frac1{60}\right)\right]h
+=153h.
+\tag{477.18}
+$$
+
+On $[1/8192,1]$, $|(x\log x)'|<10$, since $\log2<7/10$.
+Weyl bounds the intrinsic entropy change by $40h$.
+Also $\|\log D\|<23$: $\beta_1+\beta_2<21$ and the two
+$\log(1+\eta_i)$ terms sum to less than two. The field trace changes
+by less than $4\cdot23h=92h$. Using $0<\alpha\le1/2$ gives
+
+$$
+|\Delta(\rho)-\Delta(\rho_0)|<219h.
+\tag{477.19}
+$$
+
+For $\sigma=\operatorname{Tr}_2\rho$,
+$\|\sigma-\sigma_0\|\le2h$, and (477.14) implies $\sigma\ge I/4$.
+The sum of the two power constants in (477.17), now at $m=1/4$,
+is less than $8/3$. For example $4^{1/3}<8/5$ gives
+$((8/5)^2+2(8/5))/3=48/25<8/3$.
+Dimension-two telescoping bounds each marginal mixed-trace change
+by $(32/3)h<11h$. The marginal energy therefore changes by less than
+
+$$
+\frac94\left(2+\frac{11}{15}\right)h=\frac{123}{20}h.
+$$
+
+On $[1/4,1]$, $|(x\log x)'|\le1$, so the intrinsic marginal entropy
+changes by at most $4h$. Since $\|\log d_1\|<10$ and
+$\|\sigma-\sigma_0\|_1\le4h$, its field trace changes by less than
+$40h$. Thus
+
+$$
+|\delta_A(\sigma)-\delta_A(\sigma_0)|<29h,\qquad
+|Q_{\rm cond}(\rho)-Q_{\rm cond}(\rho_0)|<248h,
+\tag{477.20}
+$$
+
+the second bound following from the exact identity (477.10). Finally,
+
+$$
+\frac{28}{100}-\frac{219}{10000}>\frac14,\qquad
+-\frac{42}{1000}+\frac{248}{10000}<-\frac1{100},\qquad
+\frac{327}{1000}-\frac{29}{10000}>\frac8{25}.
+$$
+
+Together with (477.14), these prove (477.15). The ball's sign is for
+the original full deficit even though its prefix-paid conditional
+term is uniformly negative. $\square$
+
+### 477.5. Reproducible exact certificate and remaining scope
+
+The accompanying research artifacts are `proof.txt`, `replay.py` and
+the owner's passed `replay-output.txt`. Reproduce the certificate with
+
+```text
+python3 -B replay.py
+```
+
+The dependency is SymPy. The universal symbolic check expands (477.4)
+with unrestricted complex $a,d,f$ and corner variables, and verifies
+the two literal-jump identities as polynomial identities. It also
+checks the projector relation $|z|^2=w(1-w)$ that makes each self
+trace spectral and hence constant. This proves continuum interpolation;
+the 48 additional physical cases at $p=2,3,4,6$, including singular and
+scalar blocks, are coordinate checks and not a replacement for the
+all-real-$p$ proof.
+
+For explicit reproduction of (477.14), use the root matrix in (477.12).
+The permutation from the displayed code/complement order to occupation
+indices is $(0,3,1,2)$. Gaussian-rational matrix multiplication gives
+$M,M^2,M^3$ and $\rho_0=M^3/4132$ exactly. At $s=1/3$ compute
+
+$$
+L_s(\rho_0,J_i)=\frac{\operatorname{Tr}(MJ_iM^2J_i^*)}{4132},
+\qquad
+L_{1-s}(\rho_0,J_i)=\frac{\operatorname{Tr}(M^2J_iMJ_i^*)}{4132}.
+$$
+
+Take $v_i$ and $\sigma_0$ from that same rational matrix. Compute the
+full entropy from the four eigenvalues in (477.12), not from the
+occupation diagonal. The reference trace is exactly
+
+$$
+-\operatorname{Tr}(\rho_0\log D)
+=\sum_i\left[3v_i\log u_i+\log(1+u_i^{-3})\right].
+$$
+
+For cap root odds $u=64$, the coefficient used by the replay is exactly
+
+$$
+\alpha=\frac94\frac{(1-u^{-1})(1-u^{-2})}{1-u^{-3}}
+\frac1{3\log u}.
+$$
+
+These formulas produce the actual energies, relative entropy,
+marginal surplus and $R=E_1(\rho_0)-E_1(\sigma_0;e)$, followed by
+$Q_{\rm cond}=\Delta-\delta_A$ (also checked directly using the
+conditional relative entropy). The four physical endpoints are
+recomputed separately, and (477.13) is checked with its rational
+positive correction.
+
+All nonrational evaluations use outward dyadic intervals on a
+$2^{150}$ grid. For a positive rational $x$, reduce
+$x=2^kq$ with $1\le q\le2$, put $z=(q-1)/(q+1)$ and use
+
+$$
+\log q=2\sum_{j=0}^{95}\frac{z^{2j+1}}{2j+1}+\varepsilon,
+\qquad
+0\le\varepsilon\le\frac{2z^{193}}{193(1-z^2)}.
+$$
+
+Add $k\log2$ with interval arithmetic. Each root bracket is obtained
+by binary search on the same dyadic grid and verified by exact integer
+power comparisons. Interval operations round outward after every
+operation; every acceptance comparison is rational. Thus (477.14),
+the positive endpoint values and the prerequisites of (477.16)–(477.20)
+are reproducible without floating-point acceptance tests. The analytic
+resolvent proof supplies the noncommuting continuum estimates; the
+finite replay alone is not claimed to prove an operator theorem.
+
+The replay also checks a separate one-corner opening with root blocks
+$I+15P$ and $\operatorname{diag}(2,3)$ and the same $U$. Its actual
+prefix marginal is $\operatorname{diag}(1854,3311)/5165$. Its entire
+last-qubit orbit, reduced to the exact quadratic in $v=|U_{01}|^2$,
+has
+
+$$
+-\frac1{20}<\min_UQ_{\rm cond}\le\max_UQ_{\rm cond}<-
+\frac3{100},\qquad \min_U\Delta>\frac{28}{100},
+$$
+
+with minimizing $v=274541941/751171460$. The partial-transpose
+test is the exact inequality
+$(4096-1)^2(9/25)(16/25)>8\cdot27$; both local Hermitian
+commutator coefficient matrices have rank three. These are additional
+physical checks, separate from the two-corner ball certificate.
+
+The owner reports that the exact replay passed, ending with
+`PASS: exact signed interpolation, favorable-phase closure, and actual matched marginal payment.`
+The manuscript pin above identifies the publication base. The older
+source-search revision mentioned in `proof.txt`, and the working-file
+SHA-256 values emitted by `replay.py`, describe that research's actual
+consulted bytes; they are not asserted to certify the pinned commit.
+
+Wu retains attribution for arXiv:2610.33686v1, Conjecture 3.14 and
+Remark 3.15, equations (3.54)–(3.55), the signed model and the one-mode
+theorem. Theorems 477.1–477.3 are repo-derived analytic deductions with
+exact replay, not Lean/kernel proofs or official acceptance. The
+all-real-$p$ theorem also applies at benchmark root odds $(2,16)$;
+the numerical ball is at $(16,64)$ and $p=3$. No assertion is made
+that the ball avoids every previously sufficient region. A generic
+$U(4)$ eigenframe need not have the two-block-plus-last-rotation form,
+and the adverse-phase debt (477.9) is not universally bounded here.
+The full-matrix conclusion removes those structural restrictions
+only inside the stated ball. Negative $Q_{\rm cond}$ values are paid
+by the same state's actual marginal surplus and are not counterexamples
+to the full original inequality. The unrestricted signed-system,
+actual-field, exponent and complex-input quantifiers of Wu's original
+(3.54) remain open.
+
+## 追加锚（本行以下为增补区）

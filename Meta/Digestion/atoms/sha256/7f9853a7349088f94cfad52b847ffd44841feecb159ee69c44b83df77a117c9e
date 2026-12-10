@@ -1,0 +1,34 @@
+### 477.3. Matched surplus of the same physical marginal
+
+The actual prefix marginal is
+
+$$
+\sigma=\operatorname{Tr}_2\rho
+=\operatorname{diag}(H_{00}+K_{00},H_{11}+K_{11}).
+$$
+
+Retain exactly the signed-prefix payment of IX.474 and IX.476.1:
+
+$$
+\begin{aligned}
+R(\rho)=\frac{C}{1+\eta_1}\big[&
+\eta_1^s\{L_{1-s}(\sigma,e)-L_{1-s}(\rho,J_1)\}\\
+&+\eta_1^{1-s}\{L_s(\sigma,e)-L_s(\rho,J_1)\}\big]\ge0.
+\end{aligned}
+$$
+
+With $\delta_A(\sigma)=E_1(\sigma;e)-\alpha
+D_{\rm rel}(\sigma\Vert d_1)$, put
+
+$$
+Q_{\rm cond}(\rho)=E_2(\rho)+R(\rho)
+-\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d_2).
+$$
+
+The exact entropy chain rule gives
+
+$$
+\Delta(\rho)=\delta_A(\sigma)+Q_{\rm cond}(\rho).
+\tag{477.10}
+$$
+

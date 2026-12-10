@@ -1,0 +1,115 @@
+### 477.2. Actual block trace identity and the favorable phase sector
+
+Let $U=(\xi_0,\xi_1)\in U(2)$ and order the physical basis as
+
+$$
+u_0=|0,\xi_0\rangle,\quad u_1=|1,\xi_1\rangle,\quad
+v_0=|0,\xi_1\rangle,\quad v_1=|1,\xi_0\rangle.
+$$
+
+In this order take $\rho=H\oplus K$, where
+
+$$
+H=\mu I+(\lambda-\mu)P,\qquad
+K=\chi I+(\nu-\chi)T,
+$$
+
+$$
+\lambda\ge\mu\ge0,\quad \nu\ge\chi\ge0,\quad
+\lambda+\mu+\nu+\chi=1.
+$$
+
+Here $P,T$ are rank-one orthogonal projections, redundant and arbitrary
+when the corresponding block is scalar. Write
+
+$$
+w=P_{00},\quad v=T_{00},\quad z=P_{01},\quad y=T_{01},\qquad
+|z|^2=w(1-w),\quad |y|^2=v(1-v),
+$$
+
+$$
+A_t=\lambda^t-\mu^t,\qquad B_t=\nu^t-\chi^t.
+$$
+
+For example,
+
+$$
+(H^t)_{00}=w\lambda^t+(1-w)\mu^t,\quad
+(H^t)_{11}=(1-w)\lambda^t+w\mu^t,\quad
+(H^t)_{01}=A_tz.
+\tag{477.3}
+$$
+
+Write the actual conjugated lowering operator as
+
+$$
+U^*eU=\begin{pmatrix}a&d\\f&-a\end{pmatrix}.
+$$
+
+The two actual jumps in the ordered basis are
+
+$$
+J_1=E_{0,3}+E_{2,1},\qquad
+J_2=\begin{pmatrix}
+aI_2&\operatorname{diag}(d,-f)\\
+\operatorname{diag}(f,-d)&-aI_2
+\end{pmatrix}.
+\tag{477.4}
+$$
+
+Both scalar diagonal blocks in $J_2$ require the negative CAR string
+and $\operatorname{Tr}(U^*eU)=0$. In particular the relative minus signs
+in (477.4) must not be dropped. Define
+
+$$
+F=\operatorname{Re}(d\overline f\,\overline z y),\qquad
+G_t=A_tB_{1-t}+A_{1-t}B_t.
+$$
+
+The exact actual mixed traces, for $0<t<1$, are
+
+$$
+L_t(\rho,J_1)
+=(H^t)_{00}(K^{1-t})_{11}+(K^t)_{00}(H^{1-t})_{11},
+\tag{477.5}
+$$
+
+$$
+\begin{aligned}
+L_t(\rho,J_2)={}&|a|^2
++|d|^2\left[(H^t)_{00}(K^{1-t})_{00}
++(K^t)_{11}(H^{1-t})_{11}\right]\\
+&+|f|^2\left[(H^t)_{11}(K^{1-t})_{11}
++(K^t)_{00}(H^{1-t})_{00}\right]-2G_tF.
+\end{aligned}
+\tag{477.6}
+$$
+
+For clarity, the unrestricted algebra behind the last term is the sum
+of the two cross-block traces
+
+$$
+\operatorname{Tr}(H^tD_0K^{1-t}D_0^*)+
+\operatorname{Tr}(K^tF_0H^{1-t}F_0^*),\qquad
+D_0=\operatorname{diag}(d,-f),\quad F_0=\operatorname{diag}(f,-d).
+$$
+
+Their off-diagonal entries sum to $-2G_tF$. The self contribution is
+$|a|^2\{\operatorname{Tr}(H^tH^{1-t})+
+\operatorname{Tr}(K^tK^{1-t})\}=|a|^2$.
+Consequently (477.6) is an actual block trace identity, not a bound
+obtained by optimizing an independent phase variable.
+
+Replace $P$ and $T$ independently by $\operatorname{diag}(1,0)$ or
+$\operatorname{diag}(0,1)$, preserving $U$ and both assigned block
+spectra. Call the four physical endpoints $\rho_{ij}$ and put
+
+$$
+p_0=w,\ p_1=1-w,\quad q_0=v,\ q_1=1-v,\qquad
+\mathcal B(w,v)=\sum_{i,j=0}^1p_iq_j\Delta(\rho_{ij}),
+$$
+
+$$
+\kappa=\frac{C(\eta_2^s+\eta_2^{1-s})}{1+\eta_2}>0.
+$$
+
