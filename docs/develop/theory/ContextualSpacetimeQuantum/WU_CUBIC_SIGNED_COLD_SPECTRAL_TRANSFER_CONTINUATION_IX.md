@@ -4841,3 +4841,120 @@ The exact scripts, source pins and provenance are sealed in
 Lean/kernel, official acceptance or physical counterexample is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 486. Exact negative sign of the joined loop-Gram and full weighted relaxation
+
+Continue §§483–485 at Theory pin e77b3f7c6c94457c4fe55bd680b4f72e15970b98, preserving their conventions and attribution. This append decides the relaxation sign left open in §484; the physical sign remains open.
+
+**Proposition 486.1 (a negative point in precisely the joined relaxation).** Let $\mathcal R_{\rm join}=\mathcal R_G^{\rm wt}$ mean exactly §484's system: §483.1's retained scalar conditions with constant $288$, both modes of (484.1)–(484.3), and the full weighted family (483.9) on all six cuts, equivalently Lemma 485.1. The amplitude conditions (484.14)–(484.15), and the diagonal adjoint CAR below, are outside this definition. At roots $x=(2,1,1/8,1/16)$, actual root odds $(2,16)$, exponent $3$, and common cap $12\log2$,
+
+$$
+ -\frac1{20000000000}<\inf_{\mathcal R_{\rm join}}\Delta_{\rm rel}
+ \le-\frac{76931065113793}{1830480810868736000000000000}
+ <-\frac1{25000000000000}<0.
+ \tag{486.1}
+$$
+
+Both real loop Grams of the displayed witness have rank one. The displayed negative value is a feasible value, without an optimality claim.
+
+*Proof.* Set $N=524288000000000000$ and divide these integer matrices by $N$:
+
+$$
+ NW=\begin{pmatrix}
+ 125000&0&0&1\\
+ 524287999999749999&125000&0&0\\
+ 0&1&512000000&0\\
+ 0&0&524287998975999999&512000000
+ \end{pmatrix},\quad
+ NC=\begin{pmatrix}
+ 131072000000&65536&0&0\\
+ 0&130816125000&131072&0\\
+ 524287737855934464&511243928&130432781250&65536\\
+ 0&524287737856309464&767062500&130688281250
+ \end{pmatrix}. \tag{486.2}
+$$
+
+Write $V^w=W,V^c=C$, $q_i^a=\sum_jV^a_{ij}$ and $L=4096000$. Simultaneous real loops and Gram factors, in partition order $01|23,02|13,03|12$, are
+
+$$
+ z^w=L^{-1}(2,-2,128,-128),\quad z^c=L^{-1}(2048,-2046,2043,-2045),
+ \qquad u^w=L^{-1}(0,130,-126),\quad u^c=L^{-1}(2,4091,3),\quad G^a=u^a(u^a)^T.
+ \tag{486.3}
+$$
+
+Each loop vector sums to zero and has squares $V^a_{ii}$. The nonzero outer products are PSD of rank one, have trace $\sum_iV^a_{ii}$, and have exactly (484.2)'s offdiagonals; (484.4) reconstructs the four stated loops.
+For each mode $b$ and each $i<j$, put $a\ne b$, $\delta=10^{-14}$ and
+
+$$
+ R_{b;ij}=1-V^a_{ij}-V^a_{ji}-(q_i^b-q_j^b)^2-(z_i^b+z_j^b)^2,\quad r_{b;ij}=R_{b;ij}-\delta.
+$$
+
+Direct rational substitution in all twelve cases gives $r_{b;ij}>1/(5\cdot10^{12})$ and $r_{b;ij}^2-4V^a_{ij}V^a_{ji}>1/(2\cdot10^{25})$. Since $r_{b;ij}\ge0$, these are sign-safe certificates that
+
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2+(q_i^b-q_j^b)^2+(z_i^b+z_j^b)^2\le1-10^{-14}.
+ \tag{486.4}
+$$
+
+Thus both directed roots and both capacities of every complementary partition are retained. In particular the positive directed products on cold pairs $12,23$ have not been discarded. The reverse triangle inequality gives the entire phase-blind family IV.275.1; IV.271's tangent/Young argument then gives all its affine rows.
+
+For a cut $A$, put $S_a^+=\sum_{i\in A,j\notin A}V^a_{ij}$, $S_a^-=\sum_{i\in A,j\notin A}V^a_{ji}$, $D_a=S_a^++S_a^-$, $h_a=\sum_{i\in A}q_i^a-1$ and $q=|h_w|+|h_c|$. All eight balances hold, hence $S_a^+-S_a^-=2h_a$. The following joint points give componentwise lower bounds on $(-P_w,-P_c,-P_d)$ in (485.1):
+
+| Cuts $A$ | $X_w$ | Residuals at least |
+| --- | --- | --- |
+| $01,23$ | $0$ | $(0,1/(5\cdot10^{12}),0)$ |
+| $02,13$ | $999999999/1000000000$ | $(7/10^{18},1/10^{18},8/10^{19})$ |
+| $03,12$ | $1/2$ | $(7/10,7/10,6/25)$ |
+
+The inherited charge bound $q\le1$ holds on every cut. At $X_w=0$, $h_w=0$ and $D_c-1-h_c^2=1075835319958511879599/4294967296000000000000000000000000>0$. Thus the closed perspective convention is satisfied, without dividing by zero. At each interior point, the three residuals are respectively $X_w(D_w-X_w-h_w^2/X_w)$, $X_c(D_c-X_c-h_c^2/X_c)$ and $X_wX_c(1-h_w^2/X_w-h_c^2/X_c)$. Lemma 485.1 therefore proves every nonnegative weight on all six cuts. Complementation preserves $D$ and negates $h$.
+
+For completeness, the remaining scalar checks can all be reproduced by rational substitution in the cited formulas. Their minima or certified bounds are:
+
+| Class | Count | Minimum or lower bound |
+| --- | ---: | --- |
+| IV.255 balances / shared budgets | $8/10$ | balances exact; budget slack $36893/104857600000000000$ |
+| IV.268 rank-two rows | $12$ | slack $>10^{-9}$ |
+| IV.271 common-occupation rows | $28$ | slack $>7\cdot10^{-10}$ |
+| Equal-weight lower profiles | $6$ | slack $>1/(5\cdot10^{12})$ |
+| Individual loop bounds | $8$ | slack $262143998975999999/274877906944000000000000000000000000$ |
+| Literal finite rows, raw and IV.272-shifted | $221$ each | slack $36893/104857600000000000$ |
+| Relabelled IV.277, constant $288$ | $96$ | slack $589826355212088220048919/4294967296000000000000000000000000$ |
+
+Here the finite rows are IV.271's $170$ rows plus the $51$ pinned wu-warm-coherence-evidence/sharp/bloch-cuts.json rows, whose SHA-256 is 3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6. Shifts preserve slack because each mode has total mass two. For stability, for each mode $a$, ordered $i\ne j$, and remaining $k<l$, subtract each square of
+
+$$
+ V^b_{kj}-V^b_{li},\quad V^b_{ki}-V^b_{lj},\quad V^b_{jk}-V^b_{il},\quad V^b_{ik}-V^b_{jl}
+$$
+
+from $288(1-V^a_{ji})$, where $b\ne a$. Exchanging $k,l$ only permutes or changes signs of these four differences, so this covers every relabelling.
+The two cuts $03,12$ use the low upper branch: $r=4+2q^2-D_w-D_c\ge0$ and $r^2-12q^2>10^{-12}$. The other four use $3-q^2-D_w-D_c>10^{-12}$. This proves all six sharp upper profiles. The identity $S_w^{\varepsilon_w}+S_c^{\varepsilon_c}=(D_w+D_c)/2+\varepsilon_wh_w+\varepsilon_ch_c$ proves all twenty-four refined mixed directions. The explicit trace-zero loops prove all eight separate polygons. All entries lie in $[0,1)$, so the exact-saturation implications have false antecedents; their full stability versions were checked above.
+
+To evaluate the literal objective, keep ordinary trace, $m_i=x_i^3$, $T=36873/4096$, $t_w=2,t_c=16$, $f_w=765/1456,f_c=765/364$ and Gibbs empty occupations $q^{w,0}=(0,1,0,1)$, $q^{c,0}=(0,0,1,1)$. Formula (483.4) gives
+
+$$
+ \Phi=T\Delta_{\rm rel}=\sum_{a,i,j}\frac9{4(1+t_a^3)}(t_ax_i-x_j)^2(t_ax_i+x_j)V^a_{ij}-\sum_{a,i}f_am_i(q_i^a-q_i^{a,0})
+ =-\frac{692379586024137}{1830034025218048000000000000}. \tag{486.5}
+$$
+
+Indeed the original rates are $2/(1+t^3),2t^3/(1+t^3)$, the prefactor is $9/8$, and their directed cell is $9(t^3m_i+m_j-t^2x_i^2x_j-tx_ix_j^2)/(4(1+t^3))$. This expands to the stated factored cell. Wu's coefficient is $\alpha=255/(1456\log2)$; IV.255's entropy numerator is $(12399/4096)\log2$, whose contribution is exactly $3161745/5963776=\sum_{a,i}f_am_iq_i^{a,0}$. Thus no logarithm rounding or field replacement enters the score. Divide (486.5) by $T>0$; Proposition 484.3 supplies the inherited strict lower floor in (486.1). $\square$
+
+**Proposition 486.2 (two additional physical separators).** No common physical eigenframe realizes (486.2). This follows separately from same-mode nilpotency in either mode, and from the cross-mode diagonal adjoint CAR.
+
+*Proof.* Write $A^a_{ij}=\langle\psi_i,J_a\psi_j\rangle$. The diagonal of $(J_a)^2=0$ gives $V^a_{ii}\le\sum_{j\ne i}\sqrt{V^a_{ij}V^a_{ji}}$. At $i=0$ the right side vanishes in both modes, with positive excesses $W_{00}=1/4194304000000$ and $C_{00}=1/4000000$.
+The literal jumps also satisfy $\{J_w,J_c^*\}=0$. Its diagonal in any common frame is
+
+$$
+ 2z_i^w\overline{z_i^c}+\sum_{j\ne i}(A^w_{ij}\overline{A^c_{ij}}+\overline{A^c_{ji}}A^w_{ji})=0,
+ \quad\text{hence}\quad
+ 2\sqrt{W_{ii}C_{ii}}\le\sum_{j\ne i}(\sqrt{W_{ij}C_{ij}}+\sqrt{W_{ji}C_{ji}}).
+ \tag{486.6}
+$$
+
+At $i=0$ all products on the right are zero, while the left is $1/2048000000>0$. This exclusion is independent of any chosen phases. Adding either separator changes the joined relaxation and excludes this point; no sign for that smaller set is inferred. $\square$
+
+**Attribution, source and scope.** Jinsong Wu retains credit for the model, functional, one-mode theorem and Conjecture 3.14, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1) (submitted 24 October 2026). The pinned primary-source receipt and pinned HTML (SHA-256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892) agree on (2.4), (3.54)–(3.55), the crossing/tracial results, and the unrestricted conjecture quantifiers. No later-version claim is made.
+The table and real-loop construction are credited to wu-joined-phase-weighted-sign; §484's Gram equivalence and floor, §485's weighted equivalence, the prior Spin(6) fixed-charge minimum, and the all-exponent $2+2$ theorem retain their prior attribution. This result is repo-derived for precisely the joined relaxation. Reference and Control Theorem 32.6 is local in exponent near two; the all-real repeated-middle/Gibbs neighborhoods and IX's physical sectors retain their stated hypotheses. None supplies the unrestricted cubic physical sign here.
+The [portable exact checker](../../wu-joined-phase-weighted-20261210/audit_check.py) preserves the independently reconstructed integer inputs and reads the existing hash-pinned finite rows; run `python3 -B docs/develop/wu-joined-phase-weighted-20261210/audit_check.py` from the repository root, or pass `--bloch-cuts PATH` with the same exact SHA-256. Its fresh checker imports no author code and derives both generator rates directly. Both author replays separately reproduced their saved output. The second replay's reported phase-blind margin $10^{-11}$ is unsupported and false on three rows; its actual assertions use $10^{-14}$, the valid margin used here. This reporting error changes no feasibility conclusion.
+The sign on the full physical Gibbs-spectrum orbit, unrestricted physical three-/four-level sign, arbitrary finite signed-spin inequality (3.54), and full bounded-operator norm/time Conjecture 3.14 remain open. No physical counterexample, exhaustive priority, Lean/kernel or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）
