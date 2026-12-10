@@ -1289,3 +1289,128 @@ $$
 At the cone center the analytically extended $\mathcal C_*$ equals $-2a$. Uniformly in the compact interval for $a$, it stays below $-\eta$ after shrinking the cone and the $\epsilon$ interval. The positive term in (1119.7) then absorbs the bounded $\epsilon E$ and leaves a positive multiple of $\epsilon|\log\epsilon|$. Together with the quadratic lower bound from (1119.6) and $t$ comparable to $R$ in the cone, this gives (1119.2). Swapping the two flags shifts the relative phase by $\pi$ and takes the second direction to the first. Outside both cones the uniform strictly positive normalized margin already implies (1119.2) after shrinking the neighborhood. At $R=0$ the true loss and residual vanish. Convexity at fixed diagonal now proves the assertion for all retained coherences.
 
 ## 追加锚（本行以下为增补区）
+
+## 1120. The finite-reference two-flag tangent bound at every retained spectrum
+
+Use (1119.1) and (1119.3) with a fixed actual retained ratio $0<e\le1$ in place of $\epsilon$. Fix $0<r<1$, and use a displacement $h\to0^+$ with $t_{\rm actual}=ht$, $v-r=h m U$ and $d-r=h m V$, where $m=\sqrt{r(1-r)}$. The phase is $\phi$, and the retained state has diagonal $(a,q)$ with $q=1-a$.
+
+**Theorem 1120.1 (Sharp bound across finite retained spectra).** If the genuine quadratic entropy loss has positive coefficient, the full squared trace error divided by that loss has tangent limit at most $24r(1-r)$. For pure retained states the bound is strict at each fixed $0<e<1$, and the tangent limit is $8r(1-r)$ at $e=1$. The bound holds for mixed retained states and arbitrary phase. Over all $e>0$ the constant $24r(1-r)$ is sharp at every fixed pure retained diagonal with $0<a<1$. The full finite-score neighborhood over all $0<e\le1$ is given in Corollary 1120.2.
+
+*Proof.* For pure retained states rotate the phase so that $\psi=(\sqrt a,\sqrt q)$. Define $Q_0=\operatorname{diag}(e^2,1)$, $\ell=(1+e)^{-1}$, $X=\sqrt a U$, $Y=\sqrt q V$, $z=t\cos\phi$ and $w=t\sin\phi$. The two derivatives of $(1+e^2)Z_{e,j}$ at baseline $\tau_j Q_0$ are opposite and equal up to sign to $mA$, with
+$$
+ A=\begin{pmatrix}e^2U&e t e^{-\mathrm i\phi}\\ e t e^{\mathrm i\phi}&V\end{pmatrix}.
+$$
+The first derivative of the loss vanishes since the sum of the flag references is fixed. Its second-order coefficient is
+$$
+ F=\int_0^\infty\langle\psi,R_s A R_s A R_s\psi\rangle\,ds,\qquad R_s=(Q_0+sI)^{-1}.
+$$
+Indeed the log resolvent expansion gives this integral at each flag. Its argument scales by $\tau_j$ at baseline, and $m^2\sum_j 1/\tau_j=1$. Terms linear in the second reference coefficient cancel by the sum of the reference blocks. Put
+$$
+ \alpha=\frac{1-e^2+2e^2\log e}{(1-e^2)^2},\qquad
+ \beta=\frac{e^2(-2\log e-1+e^2)}{(1-e^2)^2},\qquad \alpha+\beta=1 .
+$$
+At $e=1$ both equal $1/2$. Integrating the two mixed resolvent terms gives
+$$
+ F=\tfrac12(X^2+Y^2)+(a\alpha+q\beta)t^2+
+     2\sqrt{aq}\,z\big(e\alpha U+\beta V/e\big).
+\tag{1120.1}
+$$
+For example, with $x=e^2$ the integrals of $(x+s)^{-2}(1+s)^{-1}$ and $(x+s)^{-1}(1+s)^{-2}$ are $\alpha/x$ and $\beta/x$. Their sum is $1/x$ by differentiation in $s$. The first follows by differentiation in $x$ of the integral of $(x+s)^{-1}(1+s)^{-1}$.
+
+The first derivative of the right-normalized square root in the two flags is $\pm m C/\sqrt{\tau_j}$, with $C_{00}=U/2$, $C_{11}=V/2$, $C_{01}=e\ell t e^{-\mathrm i\phi}$ and $C_{10}=\ell t e^{\mathrm i\phi}$. These entries follow from the Sylvester equation for the derivative of the square root. The return derivatives are therefore $\pm m(Cp+p C^*)$. With one basis vector $\psi$, the second diagonal entry of this Hermitian derivative is zero. Its full norm squared is its discriminant. The two flags together have squared error coefficient $4m^2 B$, where rotating the two real coordinates as in §1119 gives
+$$
+ B=(X+2\sqrt q\,e\ell z)^2+(Y+2\sqrt a\,\ell z)^2
+       +4(a+e q)^2\ell^2 w^2.
+\tag{1120.2}
+$$
+
+Define $K_a=6\alpha-4\ell^2-2(3\beta/e-\ell)^2$ and $K_q=6\beta-4e^2\ell^2-2e^2(3\alpha-\ell)^2$. Completing squares gives
+$$
+ \begin{aligned}
+ 6F-B={}&2[X+\sqrt q\,e(3\alpha-\ell)z]^2
+       +2[Y+\sqrt a(3\beta/e-\ell)z]^2\\
+ &+(aK_a+qK_q)(z^2+w^2)\\
+ &+\bigl[2q e^2(3\alpha-\ell)^2+2a(3\beta/e-\ell)^2
+                   +4aq(1-e)^2\ell^2\bigr]w^2 .
+ \end{aligned}
+\tag{1120.3}
+$$
+For $0<e<1$ the two scalar remainders obey
+$$
+ K_a\ge \frac{10e(1-e)^2}{(1+e)^4},\qquad
+ K_q\ge \frac{10e^2(1-e)^2}{(1+e)^4}.
+\tag{1120.4}
+$$
+Here is a power-series proof for the full interval. Write $L=-\log e$ and $y=1-e$. Then $K_a=6e P_a/(1-e^2)^4$ and $K_q=6e^2 P_q/(1-e^2)^4$, with
+$$
+ \begin{aligned}
+ P_a={}&-12eL^2+2L(e^3+3e+2)(1-e^2)-3e(1-e^2)^2,\\
+ P_q={}&-12e^4L^2+2L(2e^3+3e^2+1)(1-e^2)-3(1-e^2)^2 .
+ \end{aligned}
+$$
+Use $L=\sum_{n\ge1}y^n/n$ and $[y^n]L^2=2H_{n-1}/n$, where $H_s$ denotes the harmonic sum. Coefficients through degree five vanish, and in degree six both equal $5/3$. For $n\ge6$, the two coefficients are
+$$
+ \begin{aligned}
+ [y^n]P_a &=
+ \frac{24(H_{n-2}-1)}{n(n-1)}+
+ \frac{2(2j^4+15j^3+46j^2+57j+48)}{(n-1)(n-2)(n-3)(n-4)(n-5)},\qquad j=n-6,\\
+ [y^n]P_q &=
+ \frac{2[n^5-15n^4+89n^3-285n^2+1098n-3000-288(n-5)H_{n-5}]}
+ {n(n-1)(n-2)(n-3)(n-4)(n-5)} .
+ \end{aligned}
+$$
+The first is positive. In the second use $H_{n-5}\le n-5$. The resulting polynomial inside the brackets is $600$ at $n=6$, and at $n=j+7$ equals $j^5+20j^4+159j^3+316j^2+464j+888$. This proves that both series are at least $5y^6/3$, giving (1120.4).
+
+For $0<e<1$, if the right side of (1120.3) vanishes then $t=0$, $X=Y=0$ and $F=0$. At $e=1$, (1120.1)–(1120.2) give $B=2F$. For sharpness at $e\downarrow0$ take $U=0$, $t=1$, $\phi=0$ and $V=\sqrt{a/q}$. Then $B/F\to6$. The true tangent limit is $4m^2B/F$ when $F>0$. At fixed diagonal the pure-state upper bound extends by convexity in the squared error and affinity in the actual loss.
+
+On compact interior $a,r$ intervals and any $0<e_1\le e\le1-\kappa$, the quadratic gap is uniformly positive definite in the real perturbations. It dominates the cubic remainder for the true finite-reference score. This follows from the compact positive spectral floors for the log and square-root derivatives and norm continuity for the leading residual. Theorem 1119.1 covers the interval below $e_1$ for suitably small $e_1$. Combining these neighborhoods gives uniform control up to any fixed margin from $e=1$.
+
+### 1120.1. Uniform control through balanced retention
+
+**Corollary 1120.2 (One physical neighborhood for every retained spectrum).** Fix compact intervals of $a$ and $r$ in $(0,1)$. There is $\delta>0$ such that for all $0<e\le1$, $t_{\rm actual}^2+(v-r)^2+(d-r)^2<\delta^2$ and any retained coherence and phase, the true ordinary Petz squared trace error is at most $6\Delta$. The comparison is strict if $\Delta>0$.
+
+*Proof.* It remains to handle $e$ near one, where the quadratic loss can be degenerate. In the real part of (1120.1) use variables
+$X'=X+2\sqrt q\,e\alpha z$ and $Y'=Y+2\sqrt a\,(\beta/e)z$. There the loss is $(X'^2+Y'^2)/2+H_0 z^2$, with
+$$
+ H_0=a\alpha+q\beta-2(q e^2\alpha^2+a\beta^2/e^2).
+$$
+The numerator $B$ on these coordinates is the square norm of $(X',Y')$ shifted by $2(\sqrt q\,e(\ell-\alpha),\sqrt a(\ell-\beta/e))z$. For $e<1$ the maximum of the real quadratic ratio is
+$$
+ 2+\frac{4q e^2(\ell-\alpha)^2+4a(\ell-\beta/e)^2}{H_0}.
+\tag{1120.5}
+$$
+This follows by dividing the three input coordinates by their loss weights and taking the largest eigenvalue of the resulting two-output matrix times its transpose. The imaginary direction has ratio $4(a+e q)^2\ell^2/(a\alpha+q\beta)$. For $b=1-e$, expansion of the logarithm gives
+$$
+ \alpha=\tfrac12+\tfrac b3+\tfrac{b^2}6+O(b^3),\qquad
+ H_0=b^2/9+O(b^3),\qquad
+ 4q e^2(\ell-\alpha)^2+4a(\ell-\beta/e)^2=b^2/36+O(b^3).
+$$
+Thus (1120.5) tends uniformly to $9/4$ and the imaginary ratio to two. Including $B=2F$ at $e=1$, we have $B\le3F$ throughout a fixed neighborhood of balance.
+
+To pass to actual finite states, write $(1+e^2)Z_{e,j}=\tau_j(Q_0+A_j)$ with $A_+=(m/r)A$ and $A_-=-(m/(1-r))A$ for the single actual Hermitian increment $A$. Here $A$ specifies the four coordinates in (1120.1)–(1120.2) without a separate displacement parameter. Its norm is bounded by a constant times the reference displacement on the stated compact intervals. Use $F$ as the log-resolvent integral for this increment. The exact second-order resolvent remainder, after the linear cancellation in (1119.3), gives
+$$
+ \Delta=\sum_j\tau_j\int_0^\infty
+   \langle \psi,R_s A_j(Q_0+A_j+sI)^{-1}A_j R_s\psi\rangle\,ds
+ \ \ge\ (1-O(\|A\|))F .
+\tag{1120.6}
+$$
+The inequality is multiplicative. Indeed $Q_0$ is uniformly positive near balance, so the middle resolvent dominates $(1-O(\|A\|))R_s$ uniformly in $s$ and the outer factors remain unchanged.
+
+A multiplicative estimate for the root remainder holds on the same directions. Write $x=e^2$, $r_0=(x+s)^{-1}$, $r_1=(1+s)^{-1}$ and $P_0=\operatorname{diag}(1,0)$. Put $D_1=A\psi$, $D_2=(1-x)A P_0\psi$, so
+$$
+ A R_s\psi=r_1(D_1+r_0D_2).
+$$
+On $s\in[0,1]$ the two functions $1,r_0$ have a uniformly positive scalar Gram matrix as $x$ stays in a compact positive neighborhood of one. Using the uniform resolvent floor on this interval gives $F\ge c(\|D_1\|^2+\|D_2\|^2)$. Also
+$$
+ A R_s Q_0^{-1/2}\psi
+   =r_1D_1+\frac{x^{-1/2}r_0-r_1}{1-x}D_2 .
+$$
+The difference quotient extends at $x=1$ and is bounded by $C/(1+s)$ by the mean-value theorem. Thus the last vector is bounded by $C\sqrt F/(1+s)$ uniformly in $s$.
+
+The root integral for $\sqrt{Q_0+A_j}-\sqrt{Q_0}$ has linear term $\pi^{-1}\int_0^\infty s^{1/2}R_s A_j R_s\,ds$. Its remainder has integrand $-\pi^{-1}s^{1/2}(Q_0+A_j+sI)^{-1}A_j R_s A_j R_s$. Acting on $Q_0^{-1/2}\psi$, the linear term is $O(\sqrt F)$ and the remainder is $O(\|A\|\sqrt F)$ by the preceding bounds. When forming the two returned outer products their additional quadratic terms have norm $O(F)$, which is $O(\|A\|\sqrt F)$ since $F\le C\|A\|^2$. These estimates retain both flag weights. The actual unhalved error is therefore at most $2m\sqrt B+C\|A\|\sqrt F$, where $2m\sqrt B$ is the norm of the full linear residual from (1120.2). In particular,
+$$
+ \|\rho-Y\|_1^2\le \bigl(\sqrt{3}+C\|A\|\bigr)^2 F ,
+$$
+since $2m\le1$ and $B\le3F$. Together with (1120.6), this gives a strict coefficient less than six for all small enough $\|A\|$ when $F>0$. The same estimates give zero residual when $F=0$. The convexity argument from §1119 extends the inequality and strictness at positive loss to every retained state. Combining this neighborhood with Theorem 1119.1 and the compact interior comparison in Theorem 1120.1 proves the corollary.
+
+## 追加锚（本行以下为增补区）
