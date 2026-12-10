@@ -1,0 +1,91 @@
+**Corollary 1144.2 (Moving ratios in the physical chart).**
+In the physical chart (1128.1), restrict to $H=S=D=0$ and write
+$$
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2\tau&\epsilon tW^*\\
+                \epsilon tW&\tau\end{pmatrix},\qquad
+\rho=p\otimes\tau,\qquad
+\chi=|t|\|\tau^{-1/2}W\tau^{-1/2}\|<1,
+\tag{1144.13}
+$$
+where $\epsilon>0$, $t$ is real and $\operatorname{Tr}W=0$. For $\chi\le1/5$ the
+actual finite error satisfies $e^2\le6\Delta$, strictly at positive
+loss. For any sequence on this slice with $\chi\to0$ and positive loss,
+even with changing dimensions, sources and spectra,
+$\limsup e^2/\Delta\le4$.
+
+**Proof.** Apply Theorem 1144.1 with
+$Q=\operatorname{diag}(\epsilon^2,1)/(1+\epsilon^2)$ and $V=tW^*$.
+All conclusions follow at each finite tuple. In particular,
+no uniform replacement of the collapsed Hessian of §1143 is needed.
+For the exact replay, take real $0<t\le2/5$, $0<v<1$, and
+$$
+\begin{gathered}
+p=\begin{pmatrix}1/2&(9+12i)/50\\(9-12i)/50&1/2\end{pmatrix},\quad
+\tau_v=\frac{\operatorname{diag}(1,v^2)}{1+v^2},\quad
+W_v=\frac1{4(1+v^2)}\begin{pmatrix}v^2&v\\iv&-v^2\end{pmatrix},\\
+\epsilon=t^4,\qquad v=t^2,\ t^4,\ \text{or }t^8.
+\end{gathered}\tag{1144.14}
+$$
+The source has eigenvalues $4/5,1/5$ and retained radius $3/5$.
+The whitened environmental block is
+$\frac14\left(\begin{smallmatrix}v^2&1\\i&-1\end{smallmatrix}\right)$,
+whose norm is at most $1/2$ by splitting diagonal and off-diagonal
+parts. Thus $\chi\le t/2\le1/5$. The traceless $W_v$ is nonnormal,
+does not commute with $\tau_v$, and has nonzero environmental diagonal
+entries. Since $\tau_v$ has simple spectrum, an environmental eigenbasis
+change cannot remove those entries. This family is outside I 40.1's
+entry restriction and XIX 1100.1's environmental commutation hypothesis.
+The actual ratio $(\tau_v)_{11}/[\epsilon^2(\tau_v)_{00}]$ is respectively
+$t^{-4},1,t^8$. Both original environmental marginals remain exactly
+$\tau_v$. Simultaneous conjugation by $I\otimes U$ for any environmental
+unitary preserves the claims, including for nondiagonal representations
+of that full marginal. $\square$
+
+### 1144.1. Provenance, replay and remaining scope
+
+The research author's unchanged [proof](../../../replay/petz-1144/proof.txt),
+[exact/ball replay](../../../replay/petz-1144/replay.py) and
+[output](../../../replay/petz-1144/replay-output.txt) preserve the original
+derivation and scoped source audit at the stated pin. The author exited
+before the single publication writer began. The writer independently
+audited uniformity, integrated rather than pointwise cancellation, both
+actual marginals, parity, noncommuting block-root inequalities, singular
+sources and the purification argument. The supplied replay output was
+reproduced byte for byte. The independently written
+[fidelity audit](../../../replay/petz-1144/independent_check.py) uses
+verified Rump left/right diagonalization at 1024 bits, rather than the
+author's 768-bit polynomial spectral projectors. It encloses
+$F(\rho,Y)=\operatorname{Tr}\sqrt{\sqrt\rho Y\sqrt\rho}$ for the actual
+two states, checks $F>\gamma$ and the trace bound against that fidelity,
+and checks the root estimates, entropy difference and exact rational
+resolvent/parity identities. The 12 cases use
+$t=2/5,1/8,1/32,1/128$ in all three ratio regimes. They are arithmetic
+replays; the all-parameter proof is Theorem 1144.1.
+
+In the [bundle](../../../replay/petz-1144/provenance.json), run
+`python3 -B replay.py` and `python3 -B independent_check.py` with
+assertions enabled. Dependencies are Python 3, SymPy 1.14.0 and
+python-flint 0.6.0; only verified eigensolvers and outward Arb/Acb balls
+enter numerical assertions. The replay covers faithful sample sources;
+the analytic proof includes singular $p$.
+
+This result is repo-derived from I §40 and XIV §952; the positive
+spectral law and purification estimate retain their earlier attribution.
+The author's fresh literature check distinguishes Carlen–Vershynina,
+[*Recovery and the Data Processing Inequality for quasi-entropies*,
+(1.6)](https://arxiv.org/html/1710.08080v3), a quartic estimate with a
+modular-norm dependent constant, and Wilde,
+[*Recoverability in quantum information theory*, Theorem 4,
+(3.18)–(3.20)](https://arxiv.org/html/1505.04661v5), which takes an
+infimum over rotated Petz maps. The present statement fixes rotation
+zero and computes the ordinary square-root sandwich. The publication
+writer checked the repository antecedents; no additional fresh
+full-text literature access or external priority is claimed here.
+
+Arbitrary correlated sources $H$, diagonal conditional shifts $S,D$,
+the full finite adaptive $K(r)$ comparison and unrestricted $C(2)=6$
+remain open in this discussion. A score above six within this
+product-source off-diagonal slice must have relative radius greater
+than $1/5$. No Lean/kernel acceptance or frozen coverage is asserted.
+

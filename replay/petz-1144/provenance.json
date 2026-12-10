@@ -1,0 +1,29 @@
+{
+  "source_pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "section": 1144,
+  "author": "Supplied Petz research author, exited before publication; exact artifacts unchanged.",
+  "publisher": "Independent Codex publication writer; analytic audit, actual-fidelity audit and native ingestion.",
+  "commands": [
+    "python3 -B replay.py",
+    "python3 -B independent_check.py"
+  ],
+  "assertions_required": true,
+  "versions": {
+    "python": "Python 3.9.6",
+    "sympy": "1.14.0",
+    "python_flint": "0.6.0"
+  },
+  "author_output_reproduced_byte_for_byte": true,
+  "independent_cases": 12,
+  "independence": "Independent 1024-bit verified Rump left/right diagonalization; author uses 768-bit polynomial spectral projectors. Both use Arb/Acb. Actual fidelity computed only by independent checker.",
+  "all_parameter_proof": "Theorem 1144.1; numerical cases do not establish universal quantifiers.",
+  "scope": "Product source, traceless retained-off-diagonal reference perturbation. Full H,S,D chart and unrestricted C(2)=6 unresolved.",
+  "license": "Original supplied research contribution to the existing Theory repository under its existing license; no third-party text reproduced.",
+  "artifacts": {
+    "independent-check.json": "2bbba874c03215be9acce8e82417d13275bcae03fea51b3a66b7bd7b1491187f",
+    "replay-output.txt": "2930718f83374beb7ec1fd57671323921c1a7062b97937f174d687a168c987f8",
+    "replay.py": "1759de22740316553c422d984465c81e127f4f33309c3c9b37dc4030dc081827",
+    "proof.txt": "8e597a96adc99d067e14217b2026b70ca8e4ef42a70001410b4f02f94d9927bd",
+    "independent_check.py": "8f7244997b867f0c33bedb363efc836a9145e81c571854a0423c75d13d681146"
+  }
+}

@@ -1,0 +1,44 @@
+**Corollary 1144.2 (Moving ratios in the physical chart).**
+In the physical chart (1128.1), restrict to $H=S=D=0$ and write
+$$
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2\tau&\epsilon tW^*\\
+                \epsilon tW&\tau\end{pmatrix},\qquad
+\rho=p\otimes\tau,\qquad
+\chi=|t|\|\tau^{-1/2}W\tau^{-1/2}\|<1,
+\tag{1144.13}
+$$
+where $\epsilon>0$, $t$ is real and $\operatorname{Tr}W=0$. For $\chi\le1/5$ the
+actual finite error satisfies $e^2\le6\Delta$, strictly at positive
+loss. For any sequence on this slice with $\chi\to0$ and positive loss,
+even with changing dimensions, sources and spectra,
+$\limsup e^2/\Delta\le4$.
+
+**Proof.** Apply Theorem 1144.1 with
+$Q=\operatorname{diag}(\epsilon^2,1)/(1+\epsilon^2)$ and $V=tW^*$.
+All conclusions follow at each finite tuple. In particular,
+no uniform replacement of the collapsed Hessian of §1143 is needed.
+For the exact replay, take real $0<t\le2/5$, $0<v<1$, and
+$$
+\begin{gathered}
+p=\begin{pmatrix}1/2&(9+12i)/50\\(9-12i)/50&1/2\end{pmatrix},\quad
+\tau_v=\frac{\operatorname{diag}(1,v^2)}{1+v^2},\quad
+W_v=\frac1{4(1+v^2)}\begin{pmatrix}v^2&v\\iv&-v^2\end{pmatrix},\\
+\epsilon=t^4,\qquad v=t^2,\ t^4,\ \text{or }t^8.
+\end{gathered}\tag{1144.14}
+$$
+The source has eigenvalues $4/5,1/5$ and retained radius $3/5$.
+The whitened environmental block is
+$\frac14\left(\begin{smallmatrix}v^2&1\\i&-1\end{smallmatrix}\right)$,
+whose norm is at most $1/2$ by splitting diagonal and off-diagonal
+parts. Thus $\chi\le t/2\le1/5$. The traceless $W_v$ is nonnormal,
+does not commute with $\tau_v$, and has nonzero environmental diagonal
+entries. Since $\tau_v$ has simple spectrum, an environmental eigenbasis
+change cannot remove those entries. This family is outside I 40.1's
+entry restriction and XIX 1100.1's environmental commutation hypothesis.
+The actual ratio $(\tau_v)_{11}/[\epsilon^2(\tau_v)_{00}]$ is respectively
+$t^{-4},1,t^8$. Both original environmental marginals remain exactly
+$\tau_v$. Simultaneous conjugation by $I\otimes U$ for any environmental
+unitary preserves the claims, including for nondiagonal representations
+of that full marginal. $\square$
+
