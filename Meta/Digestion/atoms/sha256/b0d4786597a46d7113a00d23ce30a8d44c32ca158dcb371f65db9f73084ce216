@@ -1,0 +1,58 @@
+**Proposition 105.2 (Unrestricted sharp order).** For each integer $n\ge2$, there are real positive definite $2n\times2n$ matrices $A_n,C_n$, of trace one and identical spectra, and a ridge $q_n>0$, such that, with $M_n=\max(\|A_n\|,\|C_n\|)$,
+
+$$
+\begin{aligned}
+\|B_A(A_n,C_n;q_n)\|&\ge
+\frac{\tanh(1/2)}{2\pi}
+\left(H_{n-1}-\frac{n-1}n\right),\\
+\log(1+2M_n/q_n)&=n-1+\log2.
+\end{aligned}
+\tag{105.7}
+$$
+
+Here $H_m=\sum_{k=1}^m1/k$. Thus the order $\log(1+\log(1+M/q))$ in (105.3) cannot be replaced by a bounded function uniformly over these general matrices. Swapping $A_n,C_n$ gives the same conclusion separately for $B_C$. The normalized witnesses use varying $q_n$, not a fixed positive ridge.
+
+*Proof.* Initially take $q=1$. Index rows and columns by $0,\ldots,n-1$, let $X_{ij}=1/(i-j)$ off the diagonal and $X_{ii}=0$, and set $W=X/\pi$. The matrix $X$ is a finite compression of convolution on $\ell^2(\mathbb Z)$ with coefficients $1/k$ for $k\ne0$ and zero at $k=0$. Its Fourier multiplier is, up to the Fourier sign convention, $i(\pi-x)$ on $(0,2\pi)$: this follows from $\sum_{k\ge1}\sin(kx)/k=(\pi-x)/2$. Parseval gives $\|X\|\le\pi$, so $W$ is a real contraction.
+
+Use the explicit Halmos dilation
+
+$$
+R=\begin{pmatrix}W&(I-WW^{\mathsf T})^{1/2}\\
+(I-W^{\mathsf T}W)^{1/2}&-W^{\mathsf T}\end{pmatrix}.
+\tag{105.8}
+$$
+
+The identity $W(I-W^{\mathsf T}W)^{1/2}=(I-WW^{\mathsf T})^{1/2}W$ follows from a singular value decomposition, and multiplication then gives $RR^{\mathsf T}=I$. Thus $R$ is real orthogonal with upper-left block $W$.
+
+Let $\Delta$ be diagonal with its first $n$ entries $e^i-1/2$, $0\le i<n$, and its last $n$ entries $1/2$. Set $A=\Delta$, $C=R\Delta R^{\mathsf T}$. All eigenvalues on the full dilation space are at least $1/2$; there are no zero auxiliary modes. Both traces are exactly
+
+$$
+\tau_n=\sum_{i=0}^{n-1}e^i=\frac{e^n-1}{e-1},\qquad M=e^{n-1}-1/2.
+$$
+
+The upper-left compression of the mixed-basis matrix for $B_A$ is $D_\theta Z$, where
+
+$$
+Z_{ij}=f(i-j)W_{ij},\qquad
+\theta_i=1-\tfrac12e^{-i}\ge\tfrac12.
+$$
+
+For the real unit vector $e=n^{-1/2}(1,\ldots,1)^{\mathsf T}$, pairing the two off-diagonals at distance $k$ gives the exact identity
+
+$$
+e^{\mathsf T}Ze=\frac1\pi\sum_{k=1}^{n-1}
+\left(1-\frac kn\right)\frac{f(k)-f(-k)}k
+=\frac1\pi\sum_{k=1}^{n-1}\left(1-\frac kn\right)\frac{\tanh(k/2)}k.
+$$
+
+It is at least $\tanh(1/2)[H_{n-1}-(n-1)/n]/\pi$. Compression cannot increase norm, and $\|D_\theta^{-1}\|\le2$, whence
+
+$$
+\|B_A\|\ge\|D_\theta Z\|\ge\tfrac12\|Z\|
+\ge\tfrac12|e^{\mathsf T}Ze|.
+$$
+
+Now divide $A,C,q$ by the same $\tau_n$, obtaining $A_n,C_n,q_n=1/\tau_n$. Substitution in (105.1), or its mixed-basis formula, shows both factors are unchanged by this common scaling. The matrices are faithful trace-one states, and $M_n/q_n=M$. Thus $\log(1+2M_n/q_n)=\log(2e^{n-1})$, proving (105.7). Since $H_{n-1}=\log n+O(1)$, the lower bound has the asserted order. $\square$
+
+This is the classical triangular-truncation mechanism: on successive exponential scales, $f(i-j)$ is a smoothed lower-triangular mask, and applying it to the bounded Hilbert-transform matrix exposes a harmonic sum. Faithfulness, trace normalization and real entries do not remove this mechanism for unrestricted matrices. No stationary MPS realization of these witnesses is supplied.
+

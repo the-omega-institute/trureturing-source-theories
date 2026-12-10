@@ -1,0 +1,4 @@
+## 105. Classical logistic Schur bounds in the original Sylvester floor transfer
+
+This section extends §104 at Theory commit `4c87724bcbb9f6807104ba8dfe3ca3d8bd1f9f55`. All logarithms are natural. The general multiplier estimate has classical antecedents described in §105.5; the application here replaces the logarithmic coefficient in (104.2) by an iterated logarithm. Sharpness below concerns the two Sylvester factors over general positive matrices, with dimension and ridge allowed to vary. It does not assert sharpness for stationary MPS mixtures or for their amplitude derivative.
+
