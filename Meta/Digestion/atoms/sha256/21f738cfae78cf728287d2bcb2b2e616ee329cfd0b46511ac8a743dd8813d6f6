@@ -1,0 +1,14 @@
+**Proposition 475.2 (Sharp conditional payment on a two-dimensional code support).** Use the signed prefix jumps $K_i$ and last jump $V\otimes e$ of §474. Let $a,b$ be orthonormal prefix vectors with $Va=a$, $Vb=-b$ and $P_CK_iP_C=0$ for every earlier jump, where $P_C$ projects onto their span. For any orthonormal basis $(\xi_0,\xi_1)$ of the last qubit let $r$ be the pure state of $(a\otimes\xi_0+b\otimes\xi_1)/\sqrt2$. For each actual last field $\beta\ge0$ and admissible common cap $B$, the exact minimum over these states of $E_{V\otimes e}(r)+\mathcal R(r)-\alpha_p^*(B)D(r\Vert\sigma\otimes d_\beta)$ is
+
+$$
+\frac{pp'}2\left(\frac12-
+\frac{e^{-\beta/p}+e^{-\beta/p'}}{4(1+e^{-\beta})}\right)
+-\alpha_p^*(B)\left(\log2+\frac{\beta}{2}+\log(1+e^{-\beta})\right).
+$$
+
+*Proof.* Both marginal and joint prefix mixed traces vanish since every earlier jump compresses to zero on $P_C$. Thus $\mathcal R=0$. The marginals are $P_C/2$ and $I_2/2$, giving the displayed conditional relative entropy. Both last mixed traces are $|\langle\xi_0,e\xi_0\rangle|^2$ because $\operatorname{Tr}e=0$ and the sign string has opposite eigenvalues on $a,b$. This square is at most $1/4$ and the basis $|+\rangle,|-\rangle$ attains it. The coefficient of each mixed trace in the physical energy is negative, so this basis attains the minimum.
+
+For the literal four-mode CAR model, $a=|000\rangle$, $b=|111\rangle$ and $V=Z^{\otimes3}$ satisfy the hypotheses. At $p=3$ and all fields zero the conditional term is $9/16-\log2<0$. This example makes the exact prefix payment vanish, and the strictly positive two-mode example in Theorem 475.1 shows that a positive prefix payment also can be too small. $\square$
+
+[Wu, arXiv:2610.33686v1, Remark 3.15 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
