@@ -2250,3 +2250,461 @@ Relative to §199, the advance is exact computation for the entire parameter fam
 No physical quantifier remains missing **within this symmetric family**: the proof covers every $0<r<\theta$ in the exact field algorithm, every small real toll in Theorem 200.2, every legal Alice word including preparations and loops, every whole legal Bob response, all prescribed/free starts, free terminal endpoints and all physical horizons. It does not solve arbitrary primitive graph pairs or arbitrary $K$ payoff tables, nor nonsymmetric couplings without the full-row dominance. In particular universal field membership remains open. The broader phrase “general exact decidability remains open” would be inaccurate without a representation qualification: pinned base Theorem 22.1 already excludes an always-terminating exact-output algorithm **with decidable zero comparison**, even under a field-membership promise. That obstruction is retained with its stated scope; it is not a consequence of this family computation. No conclusion about Question 6.2 is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 201. Exact Pell scales and a second physical subsequence with a different quadratic coefficient
+
+This section uses Theory revision `72c91e79a2a028ee7da85f8c01a6087cc24dfdb0`, the separately approved §199 (`q61-review/section-199.txt`), and the separate §200 symmetric-family proof (`q61-symmetric-family/proof.txt`). The shared pinned Continuation IV itself ends at §198. The first formula below and its finite-lattice method are due to the supplied `q61-pell-classification/proof.txt`; they have been independently audited and exactly replayed. The extension here is the second multiplier, its complete mixed-cycle comparison, and the resulting nonconvergence.
+
+Write
+
+$$
+\theta=\sqrt2-1,\quad q=1-\theta,\quad \lambda=1+\sqrt2=\theta^{-1},
+\qquad D(r)=-V(r),
+\tag{201.1}
+$$
+
+where $V(r)$ is the original free-terminal offline value of the eleven-edge physical symmetric family of §200 at fixed $\theta$. Every critical sign is followed by its actual return $R$: one pair has **two physical edges**. No Bob endpoint is fixed or restarted at a certificate boundary.
+
+**Theorem 201.1.** Let $Q_0=1,Q_1=2,Q_{j+1}=2Q_j+Q_{j-1}$. For every integer $j\ge2$,
+
+$$
+\frac{D(\theta^j)}{\theta^{2j}}
+=\frac{3\sqrt2-4}{3(1+\theta^{2j+2})}.
+\tag{201.2}
+$$
+
+For every integer $k\ge1$, put $t=\theta^{2k}$. Then
+
+$$
+D(3t/2)=\frac{t(7/2-2\sqrt2)}{6Q_{2k}},
+\qquad
+\frac{D(3t/2)}{(3t/2)^2}
+=\frac{44-30\sqrt2}{27(1+\theta^2t^2)}.
+\tag{201.3}
+$$
+
+For (201.2), an optimal cycle is the $s\to s$ high-minus return, where $s=\theta-r$. Its pair length and threefold adjusted loss are
+
+$$
+(N,\ell)=
+\begin{cases}
+(Q_j,\theta r),&j\text{ even},\\
+(Q_j+Q_{j-1},qr),&j\text{ odd}.
+\end{cases}
+\tag{201.4}
+$$
+
+For (201.3), the optimal simple reset cycle is the mixed cycle
+
+$$
+0\xrightarrow{H}s\xrightarrow{L}0,
+\quad
+(n_H,\ell_H)=(Q_{2k-1}+1,t/2),
+\quad
+(n_L,\ell_L)=(Q_{2k}-Q_{2k-1}-1,\theta^2t).
+\tag{201.5}
+$$
+
+Its physical period has $2Q_{2k}$ edges. Both conclusions hold for every prescribed pair of starts and also free starts, with free terminal vertices, all physical preparations and loops, and arbitrary sign and axis choices in the competing game.
+
+In particular,
+
+$$
+\lim_{k\to\infty}\frac{D(\theta^{2k})}{\theta^{4k}}
+=C_1:=\frac{3\sqrt2-4}{3},
+\qquad
+\lim_{k\to\infty}\frac{D(3\theta^{2k}/2)}{(3\theta^{2k}/2)^2}
+=C_2:=\frac{44-30\sqrt2}{27}<C_1.
+\tag{201.6}
+$$
+
+Thus $D(r)/r^2$ has no limit at $0^+$, even along field-valued $r$. This does not decide the unrestricted original Question 6.1: every value displayed here belongs to $\mathbb Q(\sqrt2)$.
+
+### 201.1. Physical scalar reduction and closed endpoints
+
+The §199 full-score-row dominance and §200 family argument reduce the value to the boundary comparison row $C_x=(0,x,1)$. Its actual pair maps and scalar gains are
+
+$$
+\begin{array}{c|c|c|c}
+ &f(x)&g(x)&\text{closed uncut guard}\\\hline
++&\min(x+\theta,1)&-\theta/3&[0,q]\\
+-&\max(0,\min(x,1-r)-q)&q/3-(q-x)_+&[q,1-r].
+\end{array}
+\tag{201.7}
+$$
+
+Set $\ell=-3g(x)-(f(x)-x)$. An uncut step has $\ell=0$; the strict cuts are
+
+$$
+\begin{array}{c|c|c|c}
+\text{type}&\text{strict condition}&\text{target}&\ell\\\hline
+P&x>q&1&x-q\\
+L&x<q&0&2(q-x)\\
+H&x>1-r&s&x-1+r.
+\end{array}
+\tag{201.8}
+$$
+
+The displacement correction telescopes on a seed cycle. Consequently
+
+$$
+D(r)=\min_{\text{seed cycles}}\frac{\sum_e\ell(e)}{6\sum_e n(e)},
+\tag{201.9}
+$$
+
+where $n(e)$ counts pairs in a first-strict-cut arc. Every cycle ratio is a duration-weighted average of vertex-simple cycle ratios, so at most three arcs suffice. All cut losses are strictly positive.
+
+At literal seed $1$, both outgoing arcs have one pair: $P$ to $1$ with $\ell=\theta$, and $H$ to $s$ with $\ell=r$. In particular one may not reduce this seed to $0\pmod1$ before testing the physical guards. At $q$, both actions are uncut: plus produces literal $1$, minus literal $0$. At $1-r$, minus is uncut. These endpoint conventions are used throughout.
+
+### 201.2. A finite integer basis and a uniform duration bound
+
+Temporarily write $t=\theta^j$, $j\ge2$, and $r=at$, with $a=1$ or $a=3/2$; the latter is used only for even $j$. Let $P_0=0,P_1=1$ satisfy the Pell recurrence. Induction gives
+
+$$
+Q_i\theta-P_i=(-1)^i\theta^{i+1},
+\qquad Q_i=\frac{\lambda^{i+1}-(-\theta)^{i+1}}{2\sqrt2}.
+\tag{201.10}
+$$
+
+Put $n_0=Q_{j-1},p_0=P_{j-1},n_1=Q_j,p_1=P_j$, $\epsilon=(-1)^{j-1}$, $\sigma=-\epsilon$. Since $n_0p_1-n_1p_0=\epsilon$, every integer pair $(m,p)$ has a unique expression
+
+$$
+(m,p)=A(n_0,p_0)+B(n_1,p_1),\qquad A,B\in\mathbb Z.
+$$
+
+Define
+
+$$
+E=\frac{m\theta-p}{t}=\epsilon(A-\theta B),\qquad u=A+\lambda B.
+\tag{201.11}
+$$
+
+Exactly, without taking a limit,
+
+$$
+n_0t=\frac{1-\sigma t^2}{2\sqrt2},\qquad
+n_1=\lambda n_0+\sigma t,\qquad
+m=n_0u+\sigma Bt.
+\tag{201.12}
+$$
+
+This is an integer-coordinate argument; a bounded box in the dense field $\mathbb Q(\sqrt2)$ would not be finite.
+
+Let $Q=Q_{j+2}$. Comparing the first $Q$ rotation points with the grid of the convergent $P_{j+2}/Q$ gives covering radius less than $3/(2Q)$. Each point differs from its grid point by less than $1/Q$, and the grid radius is $1/(2Q)$. The Pell formula gives
+
+$$
+3<Qt<5,\qquad n_0t>1/3,\qquad t\le\theta^2<1/5.
+\tag{201.13}
+$$
+
+Thus the radius is strictly less than $t/2\le r/2$. Every orbit hits the open forbidden interval $(1-r,1)$ among pre-action times $0,\ldots,Q-1$. An uncut physical step rotates by $\theta$ on the circle and cannot act from that open interval. Therefore every first-cut arc has
+
+$$
+n(e)\le Q<5/t.
+\tag{201.14}
+$$
+
+The argument also covers any endpoint branch; it does not create an uncut step from literal $1$.
+
+Let $J_0$ be the first forbidden circular time from seed $0$. For seed $s$, continue through literal $0$ at any $q$ contact and let $J_s=j_{\rm pre}+1$ at the first forbidden point. The exact first-hit tests are
+
+$$
+\begin{array}{c|c}
+0&-a<E<0,\quad m=J_0,\\
+s&0<E<a,\quad m=J_s.
+\end{array}
+\tag{201.15}
+$$
+
+Existence with $m\le Q$ follows before any discard rule is used. Their small errors already put these hits in either integer box justified below.
+
+### 201.3. Independently audited first scale
+
+For $a=1$, retain $\ell\le8t$. The proof of this discard rule is as follows. The first-hit enumeration gives
+
+$$
+\begin{array}{c|cc|cc}
+j& (A,B)_{J_0}&E_{J_0}&(A,B)_{J_s}&E_{J_s}\\\hline
+\text{even}&(1,1)&-q&(0,1)&\theta\\
+\text{odd}&(0,1)&-\theta&(1,1)&q.
+\end{array}
+\tag{201.16}
+$$
+
+For $j\ge10$ this enumeration is proved complete by the box/order bounds immediately below, applied first just to $|E|<1$. The corresponding $sH$ return satisfies $D\le d_st/(6N_s)<t^2/12$; indeed $d_s/u_s=\theta^2$ and
+
+$$
+N_st=\frac{u_s}{2\sqrt2}(1+\theta^2t^2),\qquad
+4\sqrt2\theta^2<1,
+\tag{201.17}
+$$
+
+where the last inequality is $288<289$. Every improving simple cycle has total pair length $<15/t$, by (201.14), hence total $\ell<15t/2$. No arc with $\ell>8t$ can improve the exhibited return.
+
+Any retained cut has $|E|\le9$ and $0\le m\le Q+1$, so $m/n_0<16$. With $v=\epsilon E=A-\theta B$ and $\alpha=n_1/n_0\ge2$,
+
+$$
+B=\frac{m/n_0-v}{\alpha+\theta},\qquad
+|B|<\frac{25}{2+\theta}<11,\quad |A|<9+11\theta<14.
+\tag{201.18}
+$$
+
+Use the safe closed box $|A|\le14,|B|\le11$. For the difference of two distinct vectors, the nonzero algebraic integer $\Delta u=\Delta A+\lambda\Delta B$ has integer norm of magnitude at least one and conjugate magnitude $<28+22\theta<38$. Thus $|\Delta u|>1/38$. For $j\ge10$, $n_0\ge Q_9=2378$ and $t\le\theta^{10}<1/6000$, giving
+
+$$
+\operatorname{sgn}(\Delta m)=\operatorname{sgn}(\Delta u),\qquad
+|\Delta m|>n_0/38-22t>2.
+\tag{201.19}
+$$
+
+This includes comparison with zero, proves positivity of actual times, and stabilizes every offset of one or two pairs. Minimizing $u>0$ under (201.15) in the box gives exactly (201.16).
+
+The following rules determine every retained arc. Write $d=\ell/t$, $n=An_0+Bn_1+c$.
+
+$$
+\begin{array}{c|c|c|c|c|c}
+\text{source}&\text{type}&\text{target}&E&d&c\\\hline
+0&P&1&E>0&E&0\\
+0&L&0&E<0&-2E&0\\
+0&H&s&-a<E<0&a+E&1\\
+s&P&1&E>a&E-a&-1\\
+s&L&0&E<a&2(a-E)&-1\\
+s&H&s&0<E<a&E&0\\
+1&H&s&\text{immediate}&a&1.
+\end{array}
+\tag{201.20}
+$$
+
+For P/L from $0$, $m=n$; for P/L from $s$, $m=n+1$. Their safe-prefix tests are respectively $m\le J_0+1$, $m\le J_s+1$. By (201.19) these are precisely $u\le u(J_0)$, $u\le u(J_s)$. For H from $0$, $m=n-1$, while for H from $s$, $m=n$; use the first-hit vectors. These offsets follow by substituting the actual pre-action phases $\{(n-1)\theta\}$, respectively $\{n\theta-r\}$, into (201.8).
+
+For reproducibility the complete retained P/L vectors at $a=1$ are
+
+| Parity | Source/type | All $(A,B)$ |
+| --- | --- | --- |
+| even | $0P$ | $(-2,1),(-4,2),(-6,3),(-1,1),(-3,2),(-5,3),(0,1),(-2,2),(-4,3)$ |
+| even | $0L$ | $(3,-1),(1,0),(2,0),(3,0),(1,1)$ |
+| even | $sP$ | $(-7,3),(-2,1),(-4,2),(-6,3),(-1,1),(-3,2),(-5,3)$ |
+| even | $sL$ | $(1,0),(2,0),(0,1)$ |
+| odd | $0P$ | $(5,-2),(3,-1),(1,0),(6,-2),(4,-1),(2,0),(7,-2)$ |
+| odd | $0L$ | $(-2,1),(-1,1),(-3,2),(0,1)$ |
+| odd | $sP$ | $(5,-2),(3,-1),(6,-2),(4,-1),(2,0),(7,-2),(5,-1),(3,0),(8,-2)$ |
+| odd | $sL$ | $(-2,1),(-1,1),(0,1),(-2,2),(1,1)$ |
+
+Add the two H arcs from (201.16) and the immediate $1H$ arc. At odd $j$, add the extra $sH$ arc $(A,B,c,d)=(1,0,0,1)$: the unique positive-time solution of $E=1$ first hits $q$, and choosing plus produces literal $1$ followed by H. Choosing minus continues the main itinerary. At even $j$, the $E=1$ vector has negative time and supplies no branch. The contact $x=1-r$ has zero H loss and is uncut. Seed $0$ cannot reach $q$ by irrationality. No other endpoint branches exist.
+
+The resulting graphs have 27 even and 29 odd arcs. Every arc satisfies
+
+$$
+d-\theta^2u+h(\mathrm{src})-h(\mathrm{dst})\ge0,
+\quad
+h=(\theta^2,\theta^2,0)\text{ even},\quad h=(0,0,0)\text{ odd},
+\tag{201.21}
+$$
+
+with vertex order $(0,1,s)$. All signs are exact signs of $a+b\sqrt2$. The offsets in (201.20), including the immediate $1H$, satisfy
+
+$$
+c=\beta(\mathrm{dst})-\beta(\mathrm{src}),\qquad\beta=(0,0,1).
+\tag{201.22}
+$$
+
+Thus every cycle has zero total offset; the one-pair immediate edge has not been omitted.
+
+For an arbitrary simple cycle let $d=\sum d(e)$, $A=\sum A(e)$, $B=\sum B(e)$, $u=A+\lambda B>0$. Compare with the main $sH$ arc $(d_s,A_s,B_s,u_s)$, where $B_s=1$. Put
+
+$$
+M=du_s-d_su,\qquad N=dB_s-d_sB.
+$$
+
+By (201.12) and (201.22), the desired exact duration comparison is
+
+$$
+\begin{aligned}
+2\sqrt2t\,(dN_s-d_s n_{\rm cyc})
+&=F_\sigma(z):=M+\sigma z(2\sqrt2N-M)\ge0,\\
+&\hspace{35mm} z=t^2.
+\end{aligned}
+\tag{201.23}
+$$
+
+All 43 even and 55 odd simple cycles were enumerated, including every mixed cycle. The exact check is $F_\sigma(0)\ge0$, $F_\sigma(\theta^{20})\ge0$. Affinity proves (201.23) for every $j\ge10$. In each graph only the main $sH$ cycle has zero at either endpoint. Among the other cycles the minima are
+
+$$
+\min M=\sqrt2,\qquad
+\min F_\sigma(\theta^{20})=-559334148+395508970\sqrt2>0.
+\tag{201.24}
+$$
+
+The latter is positive because its rational coefficient is negative and its norm is $-1582035896<0$. Every stored cycle and arc slack was independently reconstructed. This finite endpoint check is stronger than only the limiting potential (201.21).
+
+For $j=2,\ldots,9$, the independent literal scalar tree branches at every zero-loss contact and enumerates every first strict cut, rather than imposing the stabilized diagram. The full arc counts are
+
+$$17,35,75,175,413,991,2383,5747,$$
+
+the retained counts are $17,26,27,29,27,29,27,29$, and the complete retained simple-cycle counts are $21,44,43,55,43,55,43,55$. The return (201.4) is present, has rate $<t^2/12$, and every other retained cycle is at least its rate by exact cross multiplication. Thus the same proved discard rule applies at every transient scale. Combining this with (201.17) proves (201.2) for all $j\ge2$.
+
+### 201.4. The second multiplier: first hits, a proved discard bound and all retained arcs
+
+Now $j=2k$, $t=\theta^{2k}$, $a=3/2$, $\epsilon=-1$, $\sigma=1$. The normalization (201.11) remains by $t$, so the first-hit thresholds are exactly
+
+$$
+-3/2<E<0,\qquad 0<E<3/2.
+\tag{201.25}
+$$
+
+For the covering-bound first hits, $|E|<3/2$ and $m\le Q$; (201.18) already puts them in a fixed box. The ordering argument in the larger box below then proves their complete first-hit enumeration at every $j\ge10$:
+
+$$
+(A,B,E,u)_{J_0}=(1,0,-1,1),\qquad
+(A,B,E,u)_{J_s}=(-1,1,\sqrt2,\sqrt2).
+\tag{201.26}
+$$
+
+Thus $J_0=n_0$, $J_s=n_1-n_0$. H at the first 0-forbidden point gives $(n,\ell)=(n_0+1,t/2)$. For the $s\to0$ arc, use the L cut one pair before the first $s$-forbidden input: its pre-action state is $q-(3/2-\sqrt2)t<q$, its length is $J_s-1=n_1-n_0-1>0$, and its loss is $2(3/2-\sqrt2)t=\theta^2t$. Its whole prefix is uncut by first-hit minimality. This proves feasibility of (201.5) before discarding anything.
+
+Write $d_*:=1/2+\theta^2=7/2-2\sqrt2>0$. The candidate has
+
+$$
+D\le\frac{d_*t}{6n_1}<\frac{t^2}{6},
+\qquad d_*<\frac{\lambda}{2\sqrt2}<n_1t.
+\tag{201.27}
+$$
+
+Any simple cycle improving it has total pair length $<15/t$, by (201.14). Its total loss therefore obeys
+
+$$
+\sum\ell<6\frac{t^2}{6}\frac{15}{t}=15t.
+\tag{201.28}
+$$
+
+Retaining $0<\ell\le16t$ is consequently a proved discard rule. At $j\ge10$ the immediate $1P$ has $\ell=\theta>16t$, so only $1H$ survives there.
+
+For every retained arc (201.20) gives $|E|<18$ and $m\le Q+1$. Using $m/n_0<16$ again,
+
+$$
+|B|<\frac{34}{2+\theta}<15,\qquad |A|<18+15\theta<25.
+\tag{201.29}
+$$
+
+Use the closed integer box $|A|\le25,|B|\le15$. The conjugate of a nonzero difference $\Delta u$ has magnitude $<50+30\theta<63$, so $|\Delta u|>1/63$. For $j\ge10$,
+
+$$
+\operatorname{sgn}(\Delta m)=\operatorname{sgn}(\Delta u),\qquad
+|\Delta m|>n_0/63-30t>2.
+\tag{201.30}
+$$
+
+This proves stabilized positivity, first-hit order and all one-pair offsets uniformly for every $k\ge5$. No observation of a finite trend is used. Applying (201.20), (201.26), $0<d\le16$, and the exact safe-prefix tests gives the following COMPLETE P/L lists:
+
+| Source/type | All $(A,B)$ |
+| --- | --- |
+| $0P$ | $(-12,5),(-7,3),(-2,1),(-9,4),(-4,2)$ |
+| $0L$ | $(5,-2),(3,-1),(1,0)$ |
+| $sP$ | $(-12,5),(-7,3),(-2,1),(-14,6),(-9,4),(-4,2),(-11,5),(-6,3)$ |
+| $sL$ | $(5,-2),(3,-1),(1,0),(-1,1)$ |
+
+Add $0H:(A,B,c,d)=(1,0,1,1/2)$, $sH:(-1,1,0,\sqrt2)$, and immediate $1H:(0,0,1,3/2)$. There are exactly 23 arcs.
+
+This also exhausts equality endpoints. Every $E$ in (201.11) is an algebraic integer in $\mathbb Z[\sqrt2]$. Hence $E=3/2$ and $E=-3/2$ are impossible, since a rational algebraic integer is an integer. The only $E=0$ pair is $m=p=0$. Seed $0$ cannot reach $q$ at positive time by irrationality. A $q$ or seam contact from $s$ would require $E=3/2$, while a contact with $1-r$ requires $E=-3/2$ from $0$ or positive-time $E=0$ from $s$. None occurs. Literal seed $1$ still has its immediate physical cuts. Thus there is no missing seam-return arc at the second scale. Zero-loss cuts are excluded, and cutoff equality is retained.
+
+### 201.5. All mixed cycles and exact comparison for every sufficiently large k
+
+Set
+
+$$
+\rho=\frac{d_*}{\lambda}=\frac{11\sqrt2-15}{2},\qquad
+h(0)=h(1)=0,\quad h(s)=\frac12-\rho=8-\frac{11\sqrt2}{2}.
+\tag{201.31}
+$$
+
+Substitution into the 23 listed arcs gives the exact potential inequality
+
+$$
+d-\rho u+h(\mathrm{src})-h(\mathrm{dst})\ge0.
+\tag{201.32}
+$$
+
+Exactly two arc slacks are zero: $0H$ and the last $sL$, the arcs in (201.5). Every other slack is strictly positive. For example the two zero identities are $1/2-\rho-h(s)=0$ and $\theta^2-\rho\sqrt2+h(s)=0$. All slacks are recorded as exact rational pairs in the certificate.
+
+There are exactly 36 vertex-simple cycles: 4 self-cycles, 12 two-arc cycles and 20 three-arc cycles. For any such cycle, let $d,A,B,u,n_{\rm cyc}$ be its totals as above. Its offset sum is zero by (201.22), and $u>0$; the only zero-$u$ arc is $1H$, which is not itself a cycle. The mixed candidate has $A_*=0,B_*=1,u_*=\lambda,n_*=n_1$. Define
+
+$$
+M=d\lambda-d_*u,\qquad N=d-d_*B.
+$$
+
+The exact comparison of physical cycle rates is
+
+$$
+\begin{aligned}
+\frac{dt}{6n_{\rm cyc}}\ge\frac{d_*t}{6n_1}
+&\Longleftrightarrow dn_1-d_*n_{\rm cyc}\ge0\\
+&\Longleftrightarrow F(z):=M+z(2\sqrt2N-M)\ge0,
+\qquad z=t^2.
+\end{aligned}
+\tag{201.33}
+$$
+
+The last equivalence multiplies by the positive $2\sqrt2t$ and uses (201.12); it retains every physical pair. Exact enumeration checks $F(0)\ge0$ and $F(\theta^{20})\ge0$ for ALL 36 cycles. The unique zero at either endpoint is the mixed cycle (201.5). Among the 35 others,
+
+$$
+\min M=6-\frac52\sqrt2>0,\qquad
+\min F(\theta^{20})=279667080-197754487\sqrt2>0.
+\tag{201.34}
+$$
+
+Their norms are respectively $47/2>0$ and $1378460062>0$, with positive rational and negative irrational coefficient, proving positivity by integer-square comparison. Since $F$ is affine, (201.33) holds throughout the CLOSED interval $0\le z\le\theta^{20}$, including equality endpoints. This proves optimality for every $k\ge5$, not merely the limiting comparison. It includes every mixed two- and three-arc cycle.
+
+### 201.6. Finite transients, physical eigenrows and the distinct limits
+
+The independent literal enumerator evaluates both actions from each seed, continuing exactly on zero loss and otherwise recording the first strict cut. It handles every $k<5$ without assuming the stabilized lattice diagram; $k=5$ is an additional literal corroboration.
+
+| $k$ | All first-cut arcs | Retained arcs, $\ell\le16t$ | All retained simple cycles | Optimal pairs |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 10 | 9 | 5 |
+| 2 | 34 | 23 | 36 | 29 |
+| 3 | 174 | 23 | 36 | 169 |
+| 4 | 990 | 23 | 36 | 985 |
+| 5 | 5746 | 23 | 36 | 5741 |
+
+The mixed candidate is present at every scale, satisfies (201.27), and every retained simple cycle has rate at least its rate by exact cross multiplication. Thus (201.28) proves the same discard rule in the transient graphs. For $k=3,4,5$, the full retained literal arc set also equals the 23-arc normalized prediction, including every loss, duration and endpoint. These finite checks and the uniform proof for $k\ge5$ prove (201.3) for every $k\ge1$.
+
+For each $k=1,\ldots,5$, the checker additionally multiplies the literal critical matrix and actual $R$ for every sign of the mixed period. The result is the exact identity
+
+$$
+F_{\mathcal P}(0,0,1)=(0,0,1)-\frac{d_*t}{3}\mathbf1,
+\qquad |\mathcal P|=2Q_{2k}.
+\tag{201.35}
+$$
+
+For all $k$, the same identity follows symbolically from the exact pair formulas and the return $0\to s\to0$. It concerns a fixed physical Alice word and the min-plus minimum over all whole Bob responses. Starting from the actual $L$ row $-\mathbf1\ge(0,0,1)-2\mathbf1$, monotonicity and additive equivariance propagate a bounded discrepancy through repeated periods. An initial $RL$ handles Alice start $B$, and $L$ handles every Bob start. Bounded partial periods handle every terminal horizon. The matching upper bound for the whole eleven-edge game is precisely the §200 dominance/replacement/reset argument, so no preparation, loop or axis-switch competitor is omitted.
+
+Finally (201.12) gives, at even $j=2k$,
+
+$$
+Q_{2k}t=\frac{\lambda+\theta t^2}{2\sqrt2}
+=\frac{\lambda}{2\sqrt2}(1+\theta^2t^2).
+\tag{201.36}
+$$
+
+Substitution in the mixed-cycle rate $d_*t/(6Q_{2k})$ yields (201.3). The first-scale identity was proved in §201.3. The difference of the two limit constants is
+
+$$
+C_1-C_2=\frac{57\sqrt2-80}{27}>0,
+\tag{201.37}
+$$
+
+since $2\cdot57^2=6498>6400=80^2$. The two subsequences tend to zero through valid field parameters $0<r<\theta$. Therefore a single quadratic coefficient does not exist. The two parities of $r=\theta^j$ nevertheless have the SAME limit; the nonconvergence requires changing the multiplier as in (201.3).
+
+For the compact multiplier interval $a\in[1,3/2]$, the profiles $a\mapsto D(a\theta^{2k})/(a\theta^{2k})^2$ have the different limiting values $C_1,C_2$ at its two endpoints. They consequently cannot converge uniformly to a constant. This implication needs no full scale-profile classification.
+
+### 201.7. Reproducibility, original quantifiers and attribution
+
+The author's `finite_certificate.py` and `exact_replay.py` were copied byte for byte into the independent review directory and rerun unchanged. The resulting `certificate.json` matches the author's file byte for byte, SHA256 `fe1c65e69cca19f71485045f364bcec8f99a16cdddde58294e336369d7320873`. Its old-pin source receipt was preserved rather than edited. Separate read-only exact-blob reads at the requested shared pin confirm the same relevant base/Continuation IV hashes; all twelve pinned manuscript hashes are retained in `pinned-source-receipt.json`.
+
+`independent_audit.py` uses its own rational $a+b\sqrt2$ arithmetic, literal-state traversal and DFS cycle enumeration. It imports no author checker or arithmetic. Its lattice method explicitly adapts the supplied proof rather than replacing that proof or its files. `independent-result.json` records every second-scale arc, exact slack, all 36 cycles and both finite-parameter endpoint expressions, finite transients, actual words and physical matrix identities. It also independently compares every supplied first-scale arc and every stored cycle quantity. `supplied-run.json` and `independent-run.json` are the compact PASS receipts. The universal completeness, discard, ordering, finite-parameter and physical transfer arguments are the proofs above; finite samples are not substituted for those quantifiers. No Lean/kernel verification is claimed.
+
+Live reads of Meyerovitch--Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1), and the unversioned latest HTML returned identical bytes. The live abstract page lists only v1. Its displayed game preceding equation $6$ is Alice's maximum over whole $H$-walks followed by Bob's minimum over whole $G$-walks, with terminal endpoints free; the preceding prose's Bob-in-$H$ typo is not followed. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6) quantifies over arbitrary primitive graph pairs and every $\mathbb Q(\sqrt2)$-valued payoff table, asks a terminating exact-output algorithm, and separately asks field membership. This fixed-family result leaves that first arbitrary-game quantifier unresolved. Its nonconvergence is compatible with field membership of every value proved here.
+
+The original game and question are due to Tom Meyerovitch and Aidan Young. Pinned Theory base §§2–4 owns the physical coupled matrices, assignment cap and prior loss bracket/representation obstruction; the prior base/continuation sections own the closed reset, finite cycle and duration methods. The separately approved §199 owns the sorted full-row comparison and its actual whole-path transfer; §200 owns the finite exact symmetric-family algorithm. The supplied Pell classification owns (201.2), the semiconvergent odd return, its endpoint correction and integer-basis completeness method. This independent continuation adds the complete second-multiplier comparison (201.25)–(201.35) and the consequent distinct coefficients, not a new unrestricted answer to Question 6.1. No exhaustive priority claim or publication is asserted.
+
+## 追加锚（本行以下为增补区）

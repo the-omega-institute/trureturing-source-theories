@@ -1,0 +1,62 @@
+### 201.2. A finite integer basis and a uniform duration bound
+
+Temporarily write $t=\theta^j$, $j\ge2$, and $r=at$, with $a=1$ or $a=3/2$; the latter is used only for even $j$. Let $P_0=0,P_1=1$ satisfy the Pell recurrence. Induction gives
+
+$$
+Q_i\theta-P_i=(-1)^i\theta^{i+1},
+\qquad Q_i=\frac{\lambda^{i+1}-(-\theta)^{i+1}}{2\sqrt2}.
+\tag{201.10}
+$$
+
+Put $n_0=Q_{j-1},p_0=P_{j-1},n_1=Q_j,p_1=P_j$, $\epsilon=(-1)^{j-1}$, $\sigma=-\epsilon$. Since $n_0p_1-n_1p_0=\epsilon$, every integer pair $(m,p)$ has a unique expression
+
+$$
+(m,p)=A(n_0,p_0)+B(n_1,p_1),\qquad A,B\in\mathbb Z.
+$$
+
+Define
+
+$$
+E=\frac{m\theta-p}{t}=\epsilon(A-\theta B),\qquad u=A+\lambda B.
+\tag{201.11}
+$$
+
+Exactly, without taking a limit,
+
+$$
+n_0t=\frac{1-\sigma t^2}{2\sqrt2},\qquad
+n_1=\lambda n_0+\sigma t,\qquad
+m=n_0u+\sigma Bt.
+\tag{201.12}
+$$
+
+This is an integer-coordinate argument; a bounded box in the dense field $\mathbb Q(\sqrt2)$ would not be finite.
+
+Let $Q=Q_{j+2}$. Comparing the first $Q$ rotation points with the grid of the convergent $P_{j+2}/Q$ gives covering radius less than $3/(2Q)$. Each point differs from its grid point by less than $1/Q$, and the grid radius is $1/(2Q)$. The Pell formula gives
+
+$$
+3<Qt<5,\qquad n_0t>1/3,\qquad t\le\theta^2<1/5.
+\tag{201.13}
+$$
+
+Thus the radius is strictly less than $t/2\le r/2$. Every orbit hits the open forbidden interval $(1-r,1)$ among pre-action times $0,\ldots,Q-1$. An uncut physical step rotates by $\theta$ on the circle and cannot act from that open interval. Therefore every first-cut arc has
+
+$$
+n(e)\le Q<5/t.
+\tag{201.14}
+$$
+
+The argument also covers any endpoint branch; it does not create an uncut step from literal $1$.
+
+Let $J_0$ be the first forbidden circular time from seed $0$. For seed $s$, continue through literal $0$ at any $q$ contact and let $J_s=j_{\rm pre}+1$ at the first forbidden point. The exact first-hit tests are
+
+$$
+\begin{array}{c|c}
+0&-a<E<0,\quad m=J_0,\\
+s&0<E<a,\quad m=J_s.
+\end{array}
+\tag{201.15}
+$$
+
+Existence with $m\le Q$ follows before any discard rule is used. Their small errors already put these hits in either integer box justified below.
+
