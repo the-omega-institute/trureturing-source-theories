@@ -1,0 +1,9 @@
+## 55. Exact eleven-query continuation of the nonconserved unanimous 48-prefix
+
+This addition uses the two Smith volumes through §54 at immutable Theory
+commit `6ca8763ecd08f17f3607b50daa5f94a1b834fd60`. Section 54 gives exact
+eight-query continuation when its unanimous $48$-prefix has conserved
+reported totals. Here the same prescribed prefix has a nonzero common-row
+syndrome. The output is the full residue current, without a supplied
+scalar, CSS label, true row total, or candidate identity.
+

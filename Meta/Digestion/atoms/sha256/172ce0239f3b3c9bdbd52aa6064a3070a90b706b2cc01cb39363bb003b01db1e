@@ -1,0 +1,717 @@
+**Theorem 55.1 (Exact conditional cap $48+11=59$).** Retain the literal
+$78$-vertex, $94$-edge mask of §54, with source rows $(ab,ac,cb,ad,db)$,
+internally private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ on each row,
+and one original lower-to-upper vertical at each source vertex. Work over
+$R=\mathbb Z/d$, for any $d\ge2$. The honest input is an integral mask
+circulation reduced modulo $d$ and extended by zero to the fixed finite
+ambient edge set. One whole received word differs from it at at most four
+original coordinates and is fixed before the private seed. All reads are
+of fresh original coordinates.
+
+Take exactly the $48$-prefix in Theorem 54.1: all twenty first path reads,
+then the remaining occurrences `ULQUPQ` of `UPLQULQUPQ` on each row,
+omitting the third $U_{ab}$ and third $Q_{ab}$ reads. Its multiplicities
+are $(2,2,2,2)$ on $ab$ and $(3,2,2,3)$ on every other row; no vertical
+has been read. Suppose the readings within each path agree, with reported
+coefficients $r$, and their row totals $F$ satisfy
+
+$$
+DF=\delta D_{ab},\qquad 0\ne\delta\in R,
+\tag{55.1}
+$$
+
+where $D$ is the head-positive source incidence matrix. For every such
+transcript, the minimum uniform additional hard cap for full-current
+recovery is exactly eleven. Its fixed-prefix total is $59$. This includes
+nonunit $\delta$ and increments of order two. The same equality holds for
+pointwise almost-sure zero-error private randomization with a uniform
+almost-sure hard cap. At $d=p^k$, it also holds for the entire ambient
+response $A_pi(z)$ on the unchanged retained complex of §45.8.
+
+### 55.1. Integral normalization and the complete $6d$-current fibre
+
+Use the physical equations
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P).
+\tag{55.2}
+$$
+
+The reported coefficients, with $U_{ab}$ decreased by $\delta$, define a
+comparison current $C$ by (55.2). This uses only the actual observations.
+Its totals are conserved by (55.1). Every residue solution of (55.2)
+lifts integrally: write $T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$ to integers,
+then impose $Q=T-U-P-L$ and $V=-D(U+P)$ over the integers. Thus $C$ and
+all candidates below are genuine physical inputs after translation.
+
+Subtract $C$ from each original reply. The normalized prefix is $\delta$
+at both sampled $U_{ab}$ segments and zero elsewhere. Put
+$r^0=\delta U_{ab}$ for this horizontal coefficient vector. If $h$ is a
+compatible normalized honest current, let $\varepsilon=r^0-h$ on the
+horizontal paths. A nonzero coefficient of $\varepsilon$ costs the full
+prefix multiplicity of its path, at least two. Hence at most two change,
+and conservation requires
+
+$$
+\sum_q D_{\operatorname{row}(q)}\varepsilon_q=\delta D_{ab}.
+\tag{55.3}
+$$
+
+The complete list is as follows. Undisplayed errors are zero; each current
+has horizontal vector $h=r^0-\varepsilon$ and its forced verticals from
+(55.2). Here $i,j$ denote distinct paths in the indicated rows.
+
+| error support | nonzero errors | number of currents | prefix cost |
+|---|---|---:|---:|
+| one $ab$ path $i$ | $\varepsilon_i=\delta$ | $4$ | $2$ |
+| two $ab$ paths $i,j$ | $\varepsilon_i=\alpha$, $\varepsilon_j=\delta-\alpha$, $\alpha\notin\{0,\delta\}$ | $6(d-2)$ | $4$ |
+| one path on each row of $(ac,cb)$ or $(ad,db)$ | both errors $\delta$; each path is $P$ or $L$ | $8$ | $4$ |
+
+For exhaustion, a single changed row must be $ab$, since a nonzero
+incidence column has exactly its two endpoint positions. Two distinct
+changed rows cannot include $ab$: their other row has an endpoint outside
+$\{a,b\}$ whose equation would force its nonzero error to vanish. If
+neither is $ab$, include $ab$ in (55.3). A leaf of this source support
+would force an incident nonzero coefficient to vanish using a unit sign.
+The three distinct rows must therefore form a triangle. These are exactly
+the two displayed detours, and their endpoint equations force both errors
+to equal $\delta$. The budget forces their paths to be $P$ or $L$.
+Two changes on one row must both be on $ab$ and sum to $\delta$.
+This proof uses no division or field hypothesis. Different error vectors
+give different currents, so the cardinality is exactly
+$4+6(d-2)+8=6d$.
+
+Name the four cost-two currents
+
+$$
+Z=0,\quad A=\delta(U_{ab}-P_{ab}),\quad
+B=\delta(U_{ab}-L_{ab}),\quad E=\delta(U_{ab}-Q_{ab}).
+\tag{55.4}
+$$
+
+Path expressions specify horizontal coefficients, always completed by
+the actual verticals. Their predictions are:
+
+| current | $V_a$ | $V_b$ | $U_{ab}$ | $P_{ab}$ | $L_{ab}$ | $Q_{ab}$ |
+|---|---:|---:|---:|---:|---:|---:|
+| $Z$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $-\delta$ | $0$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $0$ | $-\delta$ | $0$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ | $0$ | $-\delta$ |
+
+These four retain two possible future substitutions. Every other member
+is saturated and must answer honestly on all unused coordinates.
+
+### 55.2. A physical upper policy over every modulus
+
+Keep every compatible current, with actual accumulated cost $c\le4$ and
+weight $5-c$. Lemma 45.4 finishes a list of total weight $W$ in at most
+$W-1$ further queries: query a fresh original coordinate separating live
+predictions, update actual mismatch costs, and discard costs above four.
+Every reply, including a third residue, decreases weight by at least one.
+
+Such a separator always exists while two currents remain. The full
+physical code has distance nine by Lemma 45.1: the support of a nonzero
+circulation contains a circuit and this literal mask has girth nine.
+If two compatible currents agreed on every unused edge, their distance
+would be at most their combined observed costs, at most eight. This also
+ensures that the finish never requests an exhausted path or a second use
+of a vertical. No contracted coordinate is queried.
+
+The following prelude makes $W$ bounded independently of $d$. All replies
+are translated by the known $C$ at their original coordinate. First read
+the original $V_a$, obtaining $a$.
+
+If $a\notin\{0,\delta\}$, read the original $V_b$. The only saturated
+survivors after $V_a$ are four cross-layer $ab$ splits with upper sum $a$;
+they predict $V_b=-a$. Each row current in (55.4) has cost three. Reply
+$-a$ at $V_b$ leaves those four row currents saturated and the four
+splits, giving $W=8$. Reply $0$ or $-\delta$ leaves only row currents,
+with $W=6$; any other reply has $W=4$. Here $-a$ is distinct from both
+$0$ and $-\delta$. Finish by weight, using at most $2+7=9$ queries.
+
+If $a=0$, read a fresh $U_{ab}$. Reply $0$ leaves row weight seven and
+no saturated extra current. A reply outside $\{0,\delta\}$ leaves row
+weight six and exactly one saturated same-upper-layer split, again
+$W=7$. In either case finish by weight. If the reply is $\delta$, read a
+fresh $P_{ab}$. A nonzero reply leaves only row currents, with $W\le6$.
+For reply zero, read the original $V_b$ and then finish by weight.
+
+If $a=\delta$, read a fresh $L_{ab}$. Reply $-\delta$ leaves row weight
+seven and no saturated extra current. A reply outside $\{0,-\delta\}$
+leaves row weight six and exactly one saturated same-lower-layer split,
+so again $W=7$. If the reply is zero, read a fresh $Q_{ab}$. A nonzero
+reply leaves only row currents with $W\le6$; for reply zero, read the
+original $V_b$ and then finish by weight.
+
+For clarity, the saturated $ab$ splits with $V_a=0$ have
+$(U_{ab},P_{ab})=(t,-t)$, $t\notin\{0,\delta\}$. Those with
+$V_a=\delta$ have $U_{ab}=\delta$ and
+$(L_{ab},Q_{ab})=(-\alpha,\alpha-\delta)$,
+$\alpha\notin\{0,\delta\}$. The four cross-layer splits at any
+$a\notin\{0,\delta\}$ choose one upper and one lower error path.
+For a detour with first path $i$ and second path $j$, each in $\{P,L\}$,
+
+$$
+V_a=\delta\bigl(1-\mathbf1_{i=P}\bigr),\qquad
+V_b=-\delta\bigl(1-\mathbf1_{j=P}\bigr).
+\tag{55.5}
+$$
+
+Consequently, on either longest prelude, just before $V_b$, all four row
+currents have cost three and four detour currents have cost four. In the
+$a=0$ case the first detour path is $P$; in the $a=\delta$ case it is $L$.
+The second path is $P$ or $L$. Either reply $0$ or $-\delta$ leaves row
+weights $2,2,1,1$ and two saturated detours, totaling eight. A third reply
+leaves only four row weights of one. Thus four prelude queries followed
+by at most seven weighted queries suffice. Every shorter prelude needs
+at most nine queries in total. All prelude horizontal reads have unused
+original segments after the prescribed multiplicities.
+
+All amplitude comparisons above are equalities or disequalities in $R$.
+In particular $t$, $a$ and $\delta-a$ are not divided out. The argument
+survives nonunit amplitudes and $\delta=-\delta$. At $d=2$ the extra
+two-$ab$-path splits are simply absent. This proves the universal upper
+cap eleven.
+
+### 55.3. A finite physical certificate excluding ten queries
+
+Restrict the compatible fibre to the following ten integer shapes scaled
+by the given nonzero $\delta$, with their forced verticals:
+
+$$
+\begin{aligned}
+&0,\ U_{ab}-P_{ab},\ U_{ab}-L_{ab},\ U_{ab}-Q_{ab},\\
+&U_{ab}-P_{ac}-P_{cb},\quad U_{ab}-P_{ac}-L_{cb},\quad
+ U_{ab}-L_{ac}-L_{cb},\\
+&U_{ab}-P_{ad}-P_{db},\quad U_{ab}-P_{ad}-L_{db},\quad
+ U_{ab}-L_{ad}-L_{db}.
+\end{aligned}
+\tag{55.6}
+$$
+
+They remain ten distinct currents for every $d$ and nonzero $\delta$.
+Their remaining error allowances are
+$b=(2,2,2,2,0,0,0,0,0,0)$. At each physical coordinate the ten integer
+predictions are either constant zero or have exactly two values,
+$\{0,s\}$ for one fixed $s\in\{1,-1\}$. The mixed $P$-then-$L$
+detour has middle vertical $+1$. The reverse mixed detour is deliberately
+omitted: it would introduce $-1$ at that same vertical, producing three
+symbols in general. Therefore the two symbols after scaling are distinct
+even when $\delta$ is a nonunit or has order two.
+
+Restrict replies at a nonconstant coordinate to its two honest symbols,
+encoding zero as bit zero and the other symbol as bit one. Group identical
+ten-bit prediction columns and sum their actual unused physical
+capacities. The unused capacities come from precisely
+
+$$
+\begin{aligned}
+\ell&=(4,5,4,5)^5\mathbin\Vert(1,1,1,1),\\
+u&=(2,2,2,2)\mathbin\Vert(3,2,2,3)^4\mathbin\Vert(0,0,0,0).
+\end{aligned}
+\tag{55.7}
+$$
+
+Here powers mean concatenated repeats, and $\Vert$ denotes concatenation.
+The original $46$ unused edges give sixteen nonconstant types with total
+capacity $34$; the other twelve edges are constant on (55.6). The type
+capacities, in the replay's first-occurrence order, are
+$(2,3,2,3,3,2,3,2,3,2,3,2,1,1,1,1)$. In particular all four verticals
+are single-use. Types are a bookkeeping device, with no additional copies
+or transformed-coordinate access.
+
+A state $(n,c,h)$ records remaining type capacities, additional mismatch
+counts clipped at $b_i+1$, and the remaining horizon. Candidate $i$ is live
+when $c_i\le b_i$. At most one live current is a winning state. Otherwise
+zero horizon loses, and a state wins exactly when some available type
+separating its live predictions has both reply successors winning at
+horizon $h-1$. Querying type $q$ decreases $n_q$ by one and replaces
+
+$$
+c_i\longmapsto\min\{b_i+1,c_i+\mathbf1_{q_i\ne r}\},\qquad r\in\{0,1\}.
+\tag{55.8}
+$$
+
+Constant questions may be omitted for this lower bound. Their common
+honest reply changes no live cost and conveys no information, and the
+type remains constant on every later live subset. A question outside the
+mask has the same property. Removing such a question leaves more horizon
+and no fewer informative coordinates; it cannot obstruct a successful
+policy. Identical columns are interchangeable after encoding their own
+two actual symbols, which justifies the capacity grouping.
+
+A necessary condition for a binary depth-$h$ winning state is
+
+$$
+\sum_{i:c_i\le b_i}\ \sum_{j=0}^{\min(h,b_i-c_i)}\binom hj\ \le\ 2^h.
+\tag{55.9}
+$$
+
+Indeed each live current has one transcript for every binary mismatch
+pattern of weight at most $b_i-c_i$. This remains true for adaptive
+questions: the next question and its honest symbol are determined by the
+previous replies. Early stops can be padded with fresh physical queries,
+retaining their output. There are enough unused coordinates since at
+most ten continuation reads are under consideration. Constant questions
+can be given an arbitrary second residue for this counting argument.
+Different currents require disjoint transcript sets. Every counted
+pattern extends to a legal static word, as explained below.
+
+The portable program in §55.5 reconstructs the integer currents, the
+actual capacities and the root $(n,0,10)$. Its finite recurrence returns
+losing at that root. It then constructs a losing DAG and checks it without
+consulting the recurrence solver: every node has at least two live
+currents; a volume leaf violates (55.9); and every other node supplies a
+losing reply successor for every available separating type, with the
+capacity and cost changes (55.8). Horizons decrease by one along every
+edge. A node with no such types is losing by the constant-question
+argument. Induction proves the root losing, rather than merely failure
+of one proposed policy.
+
+The checked DAG has $13{,}843$ nodes, including $9{,}909$ volume leaves.
+The generating recurrence visits $35{,}401$ states. These are finite
+structural certificates for all moduli, not an extrapolation from residue
+tests. Thus ten additional queries are impossible, proving exact eleven.
+
+### 55.4. Static words, private randomness and the unchanged full response
+
+For any live current on a lower-game transcript, assign the recorded
+replies to the distinct queried coordinates, including the prescribed
+prefix, and its honest values everywhere else in the fixed ambient set.
+The prefix cost plus continuation discrepancies is at most four. This
+defines one complete static word and the candidate has an integral lift.
+Induction on a fixed deterministic policy reproduces the transcript on
+that word. Two surviving currents give two such legal fixed inputs and
+words, so a common transcript cannot identify the current. The decision
+game describes indistinguishability; it does not change an experimental
+word during its execution.
+
+For a fixed modulus and finite ambient set there are finitely many
+residue-current/static-word pairs. Choose integral representatives and
+intersect the probability-one correctness and uniform-hard-cap events
+over all these pairs, with the stated conditional-prefix implication.
+A seed in this finite intersection would give a deterministic policy
+with the same smaller conditional cap, contradicting §55.3. Thus the
+lower bound holds for the stated private randomization. The actual word
+is fixed before the private seed throughout; the upper policy is
+deterministic. Errors outside the mask consume the same budget, and
+cannot invalidate the upper bound. Honest off-mask completions already
+suffice for the lower bound.
+
+For response precision $p^k$, keep the entire retained integer boundary
+matrices and the original zero extension $i$ of §45.8. Set
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad G=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{55.10}
+$$
+
+The finite geometric identity gives $GA_p=A_pG=I\pmod{p^k}$. For an
+integral mask input $\widetilde z$, put $x=i(\widetilde z)$. Then
+$B_1x=0$ and
+
+$$
+A_px-x=B_2\bigl(pB_2^{\mathsf T}x\bigr)
+\tag{55.11}
+$$
+
+is an actual integral boundary before reduction. On the response image,
+$z\mapsto A_pi(z)$ and
+$y\mapsto\operatorname{res}_{\rm mask}(Gy)$ are inverse output maps
+requiring no queries. They preserve the integral input, received word,
+physical query positions, prefix and private seed. Thus both conditional
+caps equal $59$ in total for the entire ambient response, including all
+off-mask output coordinates. The oracle still reads the original
+circulation coordinates. Neither its observations nor the ambient
+response operator, complex or output coordinate set is replaced.
+
+### 55.5. Self-contained portable certificate and exact replay
+
+The following is the complete standard-library replay, preserved
+byte-for-byte from the research author's `nonconserved_replay.py`.
+Save the fenced code as `nonconserved_replay.py` and run
+`python3 -I -B nonconserved_replay.py`; it needs Python 3.9 or later and
+no repository, certificate download or third-party package. It first
+generates and independently checks the lower DAG, then checks the literal
+upper policy on the stated finite families. Its certificate-checking
+loop does not call `win`; the preceding generation step does.
+
+```python
+#!/usr/bin/env python3
+"""Exact native nonconserved-48 fibre, small lower game, literal upper replay.
+
+Standard library only. No repository access or full-domain native search.
+"""
+from collections import Counter
+from functools import cache
+from itertools import combinations, product
+from math import comb
+import json
+
+ROWS = ((0, 1), (0, 2), (2, 1), (0, 3), (3, 1))
+LENGTHS = (4, 5, 4, 5) * 5 + (1,) * 4
+USED = (2,) * 4 + (3, 2, 2, 3) * 4 + (0,) * 4
+OFFSETS = tuple(sum(LENGTHS[:q]) for q in range(24))
+SCREEN = (0, 1, 2, 3, 0, 2, 3, 0, 1, 3)
+
+
+def current(horizontal, d=None):
+    boundary, upper = [0] * 4, [0] * 4
+    for q, value in enumerate(horizontal):
+        a, b = ROWS[q // 4]
+        boundary[a] -= value
+        boundary[b] += value
+        if q % 4 < 2:
+            upper[a] -= value
+            upper[b] += value
+    assert all(x == 0 if d is None else x % d == 0 for x in boundary)
+    answer = tuple(horizontal) + tuple(-x for x in upper)
+    return answer if d is None else tuple(x % d for x in answer)
+
+
+def physical(w):
+    return tuple(x for x, n in zip(w, LENGTHS) for _ in range(n))
+
+
+BASE = [current([0] * 20)]
+for j in (1, 2, 3):
+    h = [0] * 20
+    h[0], h[j] = 1, -1
+    BASE.append(current(h))
+BASE = tuple(BASE)
+
+
+def classified_fibre(d, delta):
+    """Full normalized fibre: received delta on U_ab, zero elsewhere."""
+    assert 0 < delta < d
+    received = [0] * 20
+    received[0] = delta
+    out = {}
+
+    def add(errors):
+        h = [(r - errors.get(q, 0)) % d for q, r in enumerate(received)]
+        w = current(h, d)
+        cost = sum(USED[q] for q, a in errors.items() if a % d)
+        assert cost <= 4
+        assert sum(USED[q] for q in range(20) if w[q] != received[q]) == cost
+        out[w] = cost
+
+    for i in range(4):
+        add({i: delta})
+    for i, j in combinations(range(4), 2):
+        for alpha in range(1, d):
+            beta = (delta-alpha) % d
+            if beta:
+                add({i: alpha, j: beta})
+    for left, right in ((1, 2), (3, 4)):
+        for i, j in product((1, 2), repeat=2):
+            add({4*left+i: delta, 4*right+j: delta})
+    assert len(out) == 6*d
+    assert Counter(out.values()) == Counter({2: 4, 4: 6*d-4})
+    return out
+
+
+def lower_shapes():
+    # Deliberately omit L_left/P_right: its middle vertical has the opposite
+    # sign, so keeping it would give THREE symbols except at order two.
+    words = list(BASE)
+    for left, right in ((1, 2), (3, 4)):
+        for i, j in ((1, 1), (1, 2), (2, 2)):
+            h = [0] * 20
+            h[0], h[4*left+i], h[4*right+j] = 1, -1, -1
+            words.append(current(h))
+    return tuple(words)
+
+
+class BinaryGame:
+    def __init__(self):
+        self.words = lower_shapes()
+        self.limits = (2,) * 4 + (0,) * 6
+        grouped = {}
+        for q, length in enumerate(LENGTHS):
+            capacity = length - USED[q]
+            raw = tuple(w[q] for w in self.words)
+            if not capacity or len(set(raw)) < 2:
+                continue
+            values = sorted(set(raw))
+            assert len(values) == 2 and 0 in values and abs(values[1]-values[0]) == 1
+            # Bit 0 is the zero current's reply; bit 1 is the other reply.
+            prediction = tuple(int(x != 0) for x in raw)
+            grouped.setdefault(prediction, []).append((q, capacity))
+        self.predictions = tuple(grouped)
+        self.groups = tuple(tuple(grouped[p]) for p in self.predictions)
+        self.caps = tuple(sum(n for _, n in group) for group in self.groups)
+        self.win = cache(self._win)
+
+    def live(self, costs):
+        return tuple(i for i, c in enumerate(costs) if c <= self.limits[i])
+
+    def volume(self, costs, h):
+        return sum(sum(comb(h, j) for j in range(min(h, self.limits[i]-costs[i])+1))
+                   for i in self.live(costs))
+
+    def choices(self, caps, costs):
+        live = self.live(costs)
+        qs = [q for q, n in enumerate(caps) if n and
+              len({self.predictions[q][i] for i in live}) > 1]
+        qs.sort(key=lambda q: abs(sum((1 if self.predictions[q][i] else -1)*
+                                      (self.limits[i]+1-costs[i]) for i in live)))
+        return qs
+
+    def successor(self, caps, costs, q, reply):
+        return (tuple(n-(j == q) for j, n in enumerate(caps)),
+                tuple(min(self.limits[i]+1, c+(p != reply))
+                      for i, (c, p) in enumerate(zip(costs, self.predictions[q]))))
+
+    def _win(self, caps, costs, h):
+        if len(self.live(costs)) <= 1:
+            return True
+        if not h or self.volume(costs, h) > 2**h:
+            return False
+        assert self.win.cache_info().misses < 50000, 'small-replay state bound'
+        for q in self.choices(caps, costs):
+            if all(self.win(*self.successor(caps, costs, q, a), h-1) for a in (0, 1)):
+                return True
+        return False
+
+    def certificate(self, horizon):
+        """Construct a losing DAG, then check it without consulting win()."""
+        dag = {}
+
+        def build(caps, costs, h):
+            key = caps, costs, h
+            if key in dag:
+                return
+            if self.volume(costs, h) > 2**h:
+                dag[key] = None
+                return
+            branches = []
+            for q in self.choices(caps, costs):
+                for a in (0, 1):
+                    child = (*self.successor(caps, costs, q, a), h-1)
+                    if not self.win(*child):
+                        branches.append((q, a, child))
+                        build(*child)
+                        break
+                else:
+                    raise AssertionError('A winning question invalidates the lower bound')
+            dag[key] = tuple(branches)
+
+        root = self.caps, (0,) * 10, horizon
+        assert not self.win(*root)
+        build(*root)
+        # Independent inductive certificate check: every possible separating
+        # question has an explicitly certified losing reply. Constant questions
+        # have a cost-free common reply and cannot help at any later live subset.
+        for (caps, costs, h), branches in dag.items():
+            assert len(self.live(costs)) >= 2
+            if branches is None:
+                assert self.volume(costs, h) > 2**h
+            else:
+                assert h > 0
+                assert {q for q, _, _ in branches} == set(self.choices(caps, costs))
+                for q, a, child in branches:
+                    assert child == (*self.successor(caps, costs, q, a), h-1)
+                    assert child in dag
+        return {"nodes": len(dag), "sphere_leaves": sum(v is None for v in dag.values()),
+                "horizons": dict(sorted(Counter(k[2] for k in dag).items()))}
+
+
+def recover(word, d):
+    """Literal 48+11 upper policy for the unanimous ab-column branch.
+
+    Derives its comparison current from the actual prefix; no totals or
+    candidate identity are supplied. Returns the full 94-coordinate current.
+    """
+    assert d >= 2 and len(word) == 94
+    used, trace = [0] * 24, []
+    first = []
+
+    def read(q):
+        assert used[q] < LENGTHS[q]
+        p = OFFSETS[q] + used[q]
+        used[q] += 1
+        trace.append(p)
+        return word[p] % d
+
+    first = [read(q) for q in range(20)]
+    for e in range(5):
+        for kind in SCREEN[4:]:
+            q = 4*e+kind
+            if used[q] < USED[q]:
+                assert read(q) == first[q], 'Outside the unanimous branch'
+    assert len(trace) == 48 and tuple(used) == USED
+    boundary = [0] * 4
+    for q, value in enumerate(first):
+        a, b = ROWS[q//4]
+        boundary[a] -= value
+        boundary[b] += value
+    delta = boundary[1] % d
+    assert delta and tuple(x % d for x in boundary) == (-delta % d, delta, 0, 0)
+    h = first.copy()
+    h[0] = (h[0]-delta) % d
+    baseline = current(h, d)
+    live = classified_fibre(d, delta)
+
+    def observe(q):
+        r = (read(q)-baseline[q]) % d
+        for w in list(live):
+            live[w] += (w[q] != r)
+            if live[w] > 4:
+                del live[w]
+        assert live, 'Illegal four-substitution word'
+        return r
+
+    a = observe(20)  # Actual V_a.
+    if a not in (0, delta):
+        observe(21)  # Actual V_b.
+    elif a == 0:
+        if observe(0) == delta and observe(1) == 0:
+            observe(21)
+    else:
+        if observe(2) == 0 and observe(3) == 0:
+            observe(21)
+    weight = sum(5-c for c in live.values())
+    assert len(trace)-48+weight-1 <= 11
+    while len(live) > 1:
+        q = next(q for q in range(24) if used[q] < LENGTHS[q] and
+                 len({w[q] for w in live}) > 1)
+        old_weight = sum(5-c for c in live.values())
+        observe(q)
+        assert sum(5-c for c in live.values()) < old_weight
+    answer = next(iter(live))
+    assert len(trace) <= 59 and len(trace) == len(set(trace))
+    return physical(tuple((b+x) % d for b, x in zip(baseline, answer))), trace
+
+
+def received(w, d, delta, suffix_errors=(), shift=None):
+    out = list(physical(w))
+    for q in range(20):
+        for j in range(USED[q]):
+            out[OFFSETS[q]+j] = delta if q == 0 else 0
+    for p, value in suffix_errors:
+        out[p] = value % d
+    if shift is not None:
+        out = [(a+b) % d for a, b in zip(out, physical(shift))]
+    return tuple(out)
+
+
+def main():
+    assert sum(LENGTHS) == 94 and sum(USED) == 48
+    game = BinaryGame()
+    lower = game.certificate(10)
+    assert len(game.predictions) == 16
+    fibre_cases = 0
+    translated_cases = 0
+    for d in range(2, 13):
+        h = [0]*20
+        h[0], h[1], h[6], h[7] = 2, -2, 3, -3
+        shift = current(h, d)
+        for delta in range(1, d):
+            fibre = classified_fibre(d, delta)
+            for w in game.words:
+                assert tuple(delta*x % d for x in w) in fibre
+            for w, cost in fibre.items():
+                answer, _ = recover(received(w, d, delta, shift=shift), d)
+                expected = physical(tuple((a+b) % d for a, b in zip(w, shift)))
+                assert answer == expected
+                translated_cases += 1
+            fibre_cases += 1
+    fresh = tuple(OFFSETS[q]+j for q in range(24) for j in range(USED[q], LENGTHS[q]))
+    assert len(fresh) == 46
+    binary_cases, maximum = 0, 0
+    witness = None
+    for w, cost in classified_fibre(2, 1).items():
+        full = physical(w)
+        for number in range(5-cost):
+            for error_positions in combinations(fresh, number):
+                errors = tuple((p, 1-full[p]) for p in error_positions)
+                word = received(w, 2, 1, errors)
+                answer, trace = recover(word, 2)
+                assert answer == full
+                binary_cases += 1
+                if len(trace) > maximum:
+                    maximum = len(trace)
+                    witness = {"honest_types": w, "changed_suffix": errors,
+                               "received_word": word, "query_positions": trace}
+    assert binary_cases == 4336 and maximum == 59
+    # Third-value corruptions and nonunit/order-two delta at varied moduli.
+    third_cases = 0
+    for d in (3, 4, 6, 9, 12):
+        for delta in range(1, d):
+            for base in BASE:
+                w = tuple(delta*x % d for x in base)
+                for a, b in product(range(d), repeat=2):
+                    errors = ((90, a), (91, b))  # Original V_a,V_b.
+                    answer, _ = recover(received(w, d, delta, errors), d)
+                    assert answer == physical(w)
+                    third_cases += 1
+    output = {"result": "Exact continuation 11, fixed-prefix total 59",
+              "scope": "unanimous 48-prefix with nonzero syndrome delta*D_ab",
+              "lower": {"integer_currents": 10, "binary_types": 16,
+                        "horizon_10_wins": False, "certificate": lower,
+                        "solver_cache": game.win.cache_info()._asdict()},
+              "fibre_checks": {"moduli": [2, 12], "nonzero_delta_cases": fibre_cases,
+                               "translated_honest_suffix_cases": translated_cases},
+              "upper": {"complete_binary_words": binary_cases,
+                        "third_value_cases": third_cases, "maximum_total": maximum,
+                        "incorrect_currents": 0, "repeated_coordinates": 0},
+              "longest_binary_witness": witness}
+    print(json.dumps(output, indent=2))
+
+
+if __name__ == '__main__':
+    main()
+```
+
+### 55.6. Provenance, independent audit and unresolved scope
+
+The source packet is `petz-smith-jacobi-dec11/smith`, containing
+`nonconserved_proof.txt`, `nonconserved_replay.py` and
+`nonconserved_replay_result.json`. Their SHA-256 digests, respectively,
+are `7c8b1d8966ac6b035eb591f4bb6bde5622c5a263c30c37689fd3c753be22a72e`,
+`06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4`,
+and `b6669d7b55f0bf1b77ec02a2beaa6cf96a94015cf56cbfe5a1cc9664595e659a`.
+The saved independent `smith-review/replay-result.json` has the identical
+last digest. The complete replay had already been independently rerun
+byte-identically before this audit. This audit checked the all-modulus
+classification and prelude algebra, physical capacity grouping, lower
+game and volume pruning, static completion, seed quantifiers and output
+equivalence, and separately reran only the small lower-certificate check.
+
+The saved replay reports all $4{,}336$ normalized binary static words in
+the complete prefix fibre, $3{,}432$ specified translated honest-suffix
+cases over $d=2,\ldots,12$ and every nonzero $\delta$, and $9{,}912$
+third-value cases over $d=3,4,6,9,12$. It found no incorrect current and
+no repeated physical coordinate, with maximum total $59$. It also saves
+an explicit longest binary static word and its $59$ original query IDs.
+These $17{,}680$ tests corroborate the proof; the nonbinary tests do not
+enumerate all legal suffixes, translations or ambient substituted words.
+Universality follows from §§55.1–55.4 and the two-symbol certificate.
+No new ambient matrix reconstruction or Lean/kernel verification is
+claimed.
+
+The geometry, integral lifts and fixed-word model are inherited from
+main-volume §§5, 11, 14, 19 and 30 and continuation §§43.5, 44.1 and 45.1.
+The weighted continuation is Lemma 45.4, the full-response inverse is
+Proposition 45.8, the four-row-current decision obstruction is the method
+of §49, and the prescribed conserved-prefix comparison is §54. The new
+contribution is the complete nonconserved common-row fibre and its exact
+eleven-query continuation, with the ten-current all-modulus certificate.
+This is a repo-derived ordinary proof, independently audited here from
+the supplied proof and replay using the local Theory writing skill;
+it makes no external literature-priority claim.
+
+The unrestricted four-substitution full-current and full-response cap
+remains unresolved. The inherited unrestricted lower bound is $56$
+from (45.19). This section proves neither an unrestricted upper bound
+$56$, $57$ or $59$, nor an unrestricted lower bound $57$, $58$ or $59$.
+A global policy can route differently before committing to this prefix;
+the present result obstructs extending the conserved-$48$ policy simply
+by finishing this nonconserved branch within total $56$ or $57$.
+The conserved branch remains exactly $48+8$. Marked-repeat branches,
+other source syndromes, attached forests and scalar/CSS optimality are
+not settled by this result.
+

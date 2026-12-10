@@ -1,0 +1,53 @@
+### 55.4. Static words, private randomness and the unchanged full response
+
+For any live current on a lower-game transcript, assign the recorded
+replies to the distinct queried coordinates, including the prescribed
+prefix, and its honest values everywhere else in the fixed ambient set.
+The prefix cost plus continuation discrepancies is at most four. This
+defines one complete static word and the candidate has an integral lift.
+Induction on a fixed deterministic policy reproduces the transcript on
+that word. Two surviving currents give two such legal fixed inputs and
+words, so a common transcript cannot identify the current. The decision
+game describes indistinguishability; it does not change an experimental
+word during its execution.
+
+For a fixed modulus and finite ambient set there are finitely many
+residue-current/static-word pairs. Choose integral representatives and
+intersect the probability-one correctness and uniform-hard-cap events
+over all these pairs, with the stated conditional-prefix implication.
+A seed in this finite intersection would give a deterministic policy
+with the same smaller conditional cap, contradicting §55.3. Thus the
+lower bound holds for the stated private randomization. The actual word
+is fixed before the private seed throughout; the upper policy is
+deterministic. Errors outside the mask consume the same budget, and
+cannot invalidate the upper bound. Honest off-mask completions already
+suffice for the lower bound.
+
+For response precision $p^k$, keep the entire retained integer boundary
+matrices and the original zero extension $i$ of §45.8. Set
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad G=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{55.10}
+$$
+
+The finite geometric identity gives $GA_p=A_pG=I\pmod{p^k}$. For an
+integral mask input $\widetilde z$, put $x=i(\widetilde z)$. Then
+$B_1x=0$ and
+
+$$
+A_px-x=B_2\bigl(pB_2^{\mathsf T}x\bigr)
+\tag{55.11}
+$$
+
+is an actual integral boundary before reduction. On the response image,
+$z\mapsto A_pi(z)$ and
+$y\mapsto\operatorname{res}_{\rm mask}(Gy)$ are inverse output maps
+requiring no queries. They preserve the integral input, received word,
+physical query positions, prefix and private seed. Thus both conditional
+caps equal $59$ in total for the entire ambient response, including all
+off-mask output coordinates. The oracle still reads the original
+circulation coordinates. Neither its observations nor the ambient
+response operator, complex or output coordinate set is replaced.
+

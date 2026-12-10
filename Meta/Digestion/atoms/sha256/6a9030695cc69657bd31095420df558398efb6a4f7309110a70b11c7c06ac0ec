@@ -1,0 +1,100 @@
+### 55.3. A finite physical certificate excluding ten queries
+
+Restrict the compatible fibre to the following ten integer shapes scaled
+by the given nonzero $\delta$, with their forced verticals:
+
+$$
+\begin{aligned}
+&0,\ U_{ab}-P_{ab},\ U_{ab}-L_{ab},\ U_{ab}-Q_{ab},\\
+&U_{ab}-P_{ac}-P_{cb},\quad U_{ab}-P_{ac}-L_{cb},\quad
+ U_{ab}-L_{ac}-L_{cb},\\
+&U_{ab}-P_{ad}-P_{db},\quad U_{ab}-P_{ad}-L_{db},\quad
+ U_{ab}-L_{ad}-L_{db}.
+\end{aligned}
+\tag{55.6}
+$$
+
+They remain ten distinct currents for every $d$ and nonzero $\delta$.
+Their remaining error allowances are
+$b=(2,2,2,2,0,0,0,0,0,0)$. At each physical coordinate the ten integer
+predictions are either constant zero or have exactly two values,
+$\{0,s\}$ for one fixed $s\in\{1,-1\}$. The mixed $P$-then-$L$
+detour has middle vertical $+1$. The reverse mixed detour is deliberately
+omitted: it would introduce $-1$ at that same vertical, producing three
+symbols in general. Therefore the two symbols after scaling are distinct
+even when $\delta$ is a nonunit or has order two.
+
+Restrict replies at a nonconstant coordinate to its two honest symbols,
+encoding zero as bit zero and the other symbol as bit one. Group identical
+ten-bit prediction columns and sum their actual unused physical
+capacities. The unused capacities come from precisely
+
+$$
+\begin{aligned}
+\ell&=(4,5,4,5)^5\mathbin\Vert(1,1,1,1),\\
+u&=(2,2,2,2)\mathbin\Vert(3,2,2,3)^4\mathbin\Vert(0,0,0,0).
+\end{aligned}
+\tag{55.7}
+$$
+
+Here powers mean concatenated repeats, and $\Vert$ denotes concatenation.
+The original $46$ unused edges give sixteen nonconstant types with total
+capacity $34$; the other twelve edges are constant on (55.6). The type
+capacities, in the replay's first-occurrence order, are
+$(2,3,2,3,3,2,3,2,3,2,3,2,1,1,1,1)$. In particular all four verticals
+are single-use. Types are a bookkeeping device, with no additional copies
+or transformed-coordinate access.
+
+A state $(n,c,h)$ records remaining type capacities, additional mismatch
+counts clipped at $b_i+1$, and the remaining horizon. Candidate $i$ is live
+when $c_i\le b_i$. At most one live current is a winning state. Otherwise
+zero horizon loses, and a state wins exactly when some available type
+separating its live predictions has both reply successors winning at
+horizon $h-1$. Querying type $q$ decreases $n_q$ by one and replaces
+
+$$
+c_i\longmapsto\min\{b_i+1,c_i+\mathbf1_{q_i\ne r}\},\qquad r\in\{0,1\}.
+\tag{55.8}
+$$
+
+Constant questions may be omitted for this lower bound. Their common
+honest reply changes no live cost and conveys no information, and the
+type remains constant on every later live subset. A question outside the
+mask has the same property. Removing such a question leaves more horizon
+and no fewer informative coordinates; it cannot obstruct a successful
+policy. Identical columns are interchangeable after encoding their own
+two actual symbols, which justifies the capacity grouping.
+
+A necessary condition for a binary depth-$h$ winning state is
+
+$$
+\sum_{i:c_i\le b_i}\ \sum_{j=0}^{\min(h,b_i-c_i)}\binom hj\ \le\ 2^h.
+\tag{55.9}
+$$
+
+Indeed each live current has one transcript for every binary mismatch
+pattern of weight at most $b_i-c_i$. This remains true for adaptive
+questions: the next question and its honest symbol are determined by the
+previous replies. Early stops can be padded with fresh physical queries,
+retaining their output. There are enough unused coordinates since at
+most ten continuation reads are under consideration. Constant questions
+can be given an arbitrary second residue for this counting argument.
+Different currents require disjoint transcript sets. Every counted
+pattern extends to a legal static word, as explained below.
+
+The portable program in §55.5 reconstructs the integer currents, the
+actual capacities and the root $(n,0,10)$. Its finite recurrence returns
+losing at that root. It then constructs a losing DAG and checks it without
+consulting the recurrence solver: every node has at least two live
+currents; a volume leaf violates (55.9); and every other node supplies a
+losing reply successor for every available separating type, with the
+capacity and cost changes (55.8). Horizons decrease by one along every
+edge. A node with no such types is losing by the constant-question
+argument. Induction proves the root losing, rather than merely failure
+of one proposed policy.
+
+The checked DAG has $13{,}843$ nodes, including $9{,}909$ volume leaves.
+The generating recurrence visits $35{,}401$ states. These are finite
+structural certificates for all moduli, not an extrapolation from residue
+tests. Thus ten additional queries are impossible, proving exact eleven.
+

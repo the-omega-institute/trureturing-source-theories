@@ -1,0 +1,49 @@
+### 55.6. Provenance, independent audit and unresolved scope
+
+The source packet is `petz-smith-jacobi-dec11/smith`, containing
+`nonconserved_proof.txt`, `nonconserved_replay.py` and
+`nonconserved_replay_result.json`. Their SHA-256 digests, respectively,
+are `7c8b1d8966ac6b035eb591f4bb6bde5622c5a263c30c37689fd3c753be22a72e`,
+`06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4`,
+and `b6669d7b55f0bf1b77ec02a2beaa6cf96a94015cf56cbfe5a1cc9664595e659a`.
+The saved independent `smith-review/replay-result.json` has the identical
+last digest. The complete replay had already been independently rerun
+byte-identically before this audit. This audit checked the all-modulus
+classification and prelude algebra, physical capacity grouping, lower
+game and volume pruning, static completion, seed quantifiers and output
+equivalence, and separately reran only the small lower-certificate check.
+
+The saved replay reports all $4{,}336$ normalized binary static words in
+the complete prefix fibre, $3{,}432$ specified translated honest-suffix
+cases over $d=2,\ldots,12$ and every nonzero $\delta$, and $9{,}912$
+third-value cases over $d=3,4,6,9,12$. It found no incorrect current and
+no repeated physical coordinate, with maximum total $59$. It also saves
+an explicit longest binary static word and its $59$ original query IDs.
+These $17{,}680$ tests corroborate the proof; the nonbinary tests do not
+enumerate all legal suffixes, translations or ambient substituted words.
+Universality follows from §§55.1–55.4 and the two-symbol certificate.
+No new ambient matrix reconstruction or Lean/kernel verification is
+claimed.
+
+The geometry, integral lifts and fixed-word model are inherited from
+main-volume §§5, 11, 14, 19 and 30 and continuation §§43.5, 44.1 and 45.1.
+The weighted continuation is Lemma 45.4, the full-response inverse is
+Proposition 45.8, the four-row-current decision obstruction is the method
+of §49, and the prescribed conserved-prefix comparison is §54. The new
+contribution is the complete nonconserved common-row fibre and its exact
+eleven-query continuation, with the ten-current all-modulus certificate.
+This is a repo-derived ordinary proof, independently audited here from
+the supplied proof and replay using the local Theory writing skill;
+it makes no external literature-priority claim.
+
+The unrestricted four-substitution full-current and full-response cap
+remains unresolved. The inherited unrestricted lower bound is $56$
+from (45.19). This section proves neither an unrestricted upper bound
+$56$, $57$ or $59$, nor an unrestricted lower bound $57$, $58$ or $59$.
+A global policy can route differently before committing to this prefix;
+the present result obstructs extending the conserved-$48$ policy simply
+by finishing this nonconserved branch within total $56$ or $57$.
+The conserved branch remains exactly $48+8$. Marked-repeat branches,
+other source syndromes, attached forests and scalar/CSS optimality are
+not settled by this result.
+

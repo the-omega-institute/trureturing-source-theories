@@ -1,0 +1,72 @@
+### 55.2. A physical upper policy over every modulus
+
+Keep every compatible current, with actual accumulated cost $c\le4$ and
+weight $5-c$. Lemma 45.4 finishes a list of total weight $W$ in at most
+$W-1$ further queries: query a fresh original coordinate separating live
+predictions, update actual mismatch costs, and discard costs above four.
+Every reply, including a third residue, decreases weight by at least one.
+
+Such a separator always exists while two currents remain. The full
+physical code has distance nine by Lemma 45.1: the support of a nonzero
+circulation contains a circuit and this literal mask has girth nine.
+If two compatible currents agreed on every unused edge, their distance
+would be at most their combined observed costs, at most eight. This also
+ensures that the finish never requests an exhausted path or a second use
+of a vertical. No contracted coordinate is queried.
+
+The following prelude makes $W$ bounded independently of $d$. All replies
+are translated by the known $C$ at their original coordinate. First read
+the original $V_a$, obtaining $a$.
+
+If $a\notin\{0,\delta\}$, read the original $V_b$. The only saturated
+survivors after $V_a$ are four cross-layer $ab$ splits with upper sum $a$;
+they predict $V_b=-a$. Each row current in (55.4) has cost three. Reply
+$-a$ at $V_b$ leaves those four row currents saturated and the four
+splits, giving $W=8$. Reply $0$ or $-\delta$ leaves only row currents,
+with $W=6$; any other reply has $W=4$. Here $-a$ is distinct from both
+$0$ and $-\delta$. Finish by weight, using at most $2+7=9$ queries.
+
+If $a=0$, read a fresh $U_{ab}$. Reply $0$ leaves row weight seven and
+no saturated extra current. A reply outside $\{0,\delta\}$ leaves row
+weight six and exactly one saturated same-upper-layer split, again
+$W=7$. In either case finish by weight. If the reply is $\delta$, read a
+fresh $P_{ab}$. A nonzero reply leaves only row currents, with $W\le6$.
+For reply zero, read the original $V_b$ and then finish by weight.
+
+If $a=\delta$, read a fresh $L_{ab}$. Reply $-\delta$ leaves row weight
+seven and no saturated extra current. A reply outside $\{0,-\delta\}$
+leaves row weight six and exactly one saturated same-lower-layer split,
+so again $W=7$. If the reply is zero, read a fresh $Q_{ab}$. A nonzero
+reply leaves only row currents with $W\le6$; for reply zero, read the
+original $V_b$ and then finish by weight.
+
+For clarity, the saturated $ab$ splits with $V_a=0$ have
+$(U_{ab},P_{ab})=(t,-t)$, $t\notin\{0,\delta\}$. Those with
+$V_a=\delta$ have $U_{ab}=\delta$ and
+$(L_{ab},Q_{ab})=(-\alpha,\alpha-\delta)$,
+$\alpha\notin\{0,\delta\}$. The four cross-layer splits at any
+$a\notin\{0,\delta\}$ choose one upper and one lower error path.
+For a detour with first path $i$ and second path $j$, each in $\{P,L\}$,
+
+$$
+V_a=\delta\bigl(1-\mathbf1_{i=P}\bigr),\qquad
+V_b=-\delta\bigl(1-\mathbf1_{j=P}\bigr).
+\tag{55.5}
+$$
+
+Consequently, on either longest prelude, just before $V_b$, all four row
+currents have cost three and four detour currents have cost four. In the
+$a=0$ case the first detour path is $P$; in the $a=\delta$ case it is $L$.
+The second path is $P$ or $L$. Either reply $0$ or $-\delta$ leaves row
+weights $2,2,1,1$ and two saturated detours, totaling eight. A third reply
+leaves only four row weights of one. Thus four prelude queries followed
+by at most seven weighted queries suffice. Every shorter prelude needs
+at most nine queries in total. All prelude horizontal reads have unused
+original segments after the prescribed multiplicities.
+
+All amplitude comparisons above are equalities or disequalities in $R$.
+In particular $t$, $a$ and $\delta-a$ are not divided out. The argument
+survives nonunit amplitudes and $\delta=-\delta$. At $d=2$ the extra
+two-$ab$-path splits are simply absent. This proves the universal upper
+cap eleven.
+
