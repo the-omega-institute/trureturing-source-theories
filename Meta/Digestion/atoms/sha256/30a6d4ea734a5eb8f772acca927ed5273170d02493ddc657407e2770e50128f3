@@ -1,0 +1,10 @@
+## 54. Sharp conserved clean-prefix recovery with four static substitutions
+
+This section continues the two Smith volumes through §53 at verified Theory
+source commit `877b20837965dd2edb045f4fc2e008fae88ac0ea`. The unrestricted
+four-substitution scalar cap $55$ is the result of main-volume §§7, 11 and
+14, with quotient precision in §19. The unrestricted three-substitution
+full-current and full-response cap $44$ is Theorem 51.1; its common-row
+continuation sharpness is in §52. The results below concern two prescribed
+four-substitution prefixes, with no supplied scalar or CSS label.
+
