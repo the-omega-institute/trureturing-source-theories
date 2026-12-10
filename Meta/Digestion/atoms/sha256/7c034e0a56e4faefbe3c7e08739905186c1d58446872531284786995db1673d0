@@ -1,0 +1,4 @@
+## 108. Binomial placement bounds for the physical MPS source
+
+Use the true stationary edge-MPS model, Definition 94.1 and the original independent Haar frames of §106. Fix an endpoint tuple $z$ and its global parity sector $\epsilon$. The original class syntheses are $W_0,W_h$. This section uses centered five-edge probes based on the triangle-loop words of Theorem 87.1.
+

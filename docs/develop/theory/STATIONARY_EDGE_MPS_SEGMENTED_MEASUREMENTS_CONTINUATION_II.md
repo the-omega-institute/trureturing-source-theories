@@ -1818,3 +1818,51 @@ $$
 The first example has nonzero visiting covariances, and the second includes the restored nonvisiting rows. These pairings provide finite obstructions to a uniform, positive quadratic form comparison on all original labels. They use the actual stationary, parity and orientation factors. Theorem 107.1 removes the exact kernel obstruction after its stated deletion on sparse supplies. The remaining rate question concerns quantitative small positive eigenvalues and the inverse-weighted original source in (106.13).
 
 ## 追加锚（本行以下为增补区）
+
+## 108. Binomial placement bounds for the physical MPS source
+
+Use the true stationary edge-MPS model, Definition 94.1 and the original independent Haar frames of §106. Fix an endpoint tuple $z$ and its global parity sector $\epsilon$. The original class syntheses are $W_0,W_h$. This section uses centered five-edge probes based on the triangle-loop words of Theorem 87.1.
+
+**Theorem 108.1 (Placement moments in the original two-sided energy).** For each class, choose an actual reference frame $M_*$ and a centered probe as specified below. Choose $M$ disjoint five-edge slots inside the true stationary blocks. For $0\le n\le M$ there are physical test vectors $\beta_n$, explicit coefficients $\gamma_n=3^B\binom Mn C^{-n}$, and original rows $r_{\delta,n}=\beta_n^*W_\delta$. Here $C>0$ is the probe's squared norm. The vectors satisfy
+$$
+ \|y\|^2\ge\sum_{n=0}^M\gamma_n|\langle\beta_n,y\rangle|^2
+\tag{108.1}
+$$
+for every original physical sector vector $y$. With arbitrary original class projections $P_0,P_h$, let $A=P_0G_0P_0$, $C_h=P_hG_h P_h$, and $L_p(X)=AX+XC_h+pX$ between their ranges. The two independent choices of probe give
+$$
+ \langle X,L_p(X)\rangle_{\rm HS}\ge p\|X\|_{\rm F}^2+
+ \sum_n \gamma_{0,n}\|r_{0,n}P_0X\|_{\rm F}^2+
+ \sum_n \gamma_{h,n}\|X P_h r_{h,n}^*\|_{\rm F}^2 .
+\tag{108.2}
+$$
+This applies to the actual original cross source $D'=P_0D P_h$ and each of its true regularized iterates. When $M=\sum_b\lfloor\ell_b/5\rfloor$ and $B=o(T)$, for $n=\rho T+o(T)$ with $0<\rho<1/5$ the gain is
+$$
+ T^{-1}\log\gamma_n=\tfrac15 H_{\rm Bern}(5\rho)-\rho\log C+o(1).
+\tag{108.3}
+$$
+
+*Proof.* Start with the closed triangle $0,1,2,0$. Let $w_v$ be its five-edge word with two consecutive loops at vertex $v$, and let $d_v(N)=N_{vv}$ in any physical frame $N$. Their squared path weights have the same directed-count parity $\eta$ and endpoints $0\to0$. Define $F_c(N)=N_{10}N_{21}N_{02}$. The three unnormalized bridge amplitudes are $\sqrt{F_c(N)}d_v(N)$. Choose coefficients $b_v$ such that $g(M_*)=0$, where $g(N)=\sum_v\overline b_v d_v(N)$ and $C=\sum_v|b_v|^2>0$. The vector $b$ supported on these three words is orthogonal to the reference bridge separately in each local parity and each pair of slot endpoints.
+
+For a slot subset $I$ form $\beta_I$ on original paths by taking the actual reference amplitude outside the selected slots, replacing it there by the probe amplitude, and keeping only $z,\epsilon$. Each block carries exactly its original amplitude factor $3^{-1/2}$. For $I\ne J$, refine the inner product of $\beta_I,\beta_J$ by all cut vertices and local gap and slot parities. There is a slot in the symmetric difference where the reference bridge is paired with $b$. Its inner product is zero separately at every fixing of the endpoints and parity. Therefore all distinct $\beta_I$ are orthogonal in the original sector. Omitting the global parity for a bound on $\|\beta_I\|^2$ gives an ordinary transfer expression in which a selected slot is $C E_{00}$ and all other edges use the column-stochastic $M_*$. For a fixed endpoint tuple this is at most $3^{-B}C^{|I|}$. The placement average $\beta_n=\binom Mn^{-1}\sum_{|I|=n}\beta_I$ has squared norm at most $\gamma_n^{-1}$, and different degrees are orthogonal. Bessel's inequality gives (108.1), including zero test vectors. Apply it to each physical class column and each adjoint row to get (108.2). Finally $M=T/5+o(T)$ gives (108.3) by Stirling's formula.
+
+### 108.1. The true placement transfer and the source obstruction
+
+For any original frame $N$ use $H(M_*,N)_{ij}=\sqrt{(M_*)_{ij}N_{ij}}$. For a selected subset $I$, let $R_{I,\kappa}(H)$ sum the actual remaining path products over all gaps, with the original outer endpoints, the selected slot endpoints fixed at zero and total gap parity $\kappa$. The gap sum has no stationary normalization. Put $\bar R_{n,\kappa}$ equal to the average over $|I|=n$. Multiplying the original probe and nonprobe amplitudes gives
+$$
+ \langle\beta_n,\Pi_\epsilon v_{N,z}\rangle
+ =3^{-B}\big(\sqrt{F_c(N)}g(N)\big)^n
+     \bar R_{n,\epsilon\oplus((n\bmod2)\eta)}(H(M_*,N)).
+\tag{108.4}
+$$
+Each term retains the gap transfer of its own placement. To obtain $r_{\delta,n}$ for Definition 94.1, divide the right side by the existing parity radical $\prod_e N_e^{\epsilon_e/2}$ and integrate against the original Fourier labels with their original $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}$. Both physical orientation circles remain in this integral where they are distinct. An exact replay on both orientations for each of two contrasts verified 16 endpoint and supply cases and checked the parity products independently by original word enumeration.
+
+An original above-ridge band pair $X=P_{0,j}DP_{h,l}$ has $p$ and both band eigenvalues bounded by $2^{-\min(j,l)}$. Consequently the sums of its squared moments in (108.2) are at most $3\cdot 2^{-\min(j,l)}\|X\|_{\rm F}^2$. The remaining quantitative task is to lower-bound the capture of the signed source by these moments, retaining the placement and parity dependence in (108.4). Equations (108.1)–(108.4) already control physically normalized energy at linear probe degrees. The positive linear spectral sub-band in (106.13) remains open.
+
+**Proposition 108.2 (Original cross source under null-dark filtering).** For any collection of legal placements of the §32 null-dark projection $P_s$, including vertex permutations, set $K_s=(I-t_sP_s)^{1/2}$ with $0\le t_s\le1$ and $F=K_m\cdots K_1$. Then
+$$
+ W_0^*F W_h=W_0^*F^*F W_h=D .
+\tag{108.5}
+$$
+This remains true on every original class spectral pair by compression. Each local projection annihilates every null vector in its fixed slot endpoints and local parity. It therefore annihilates the original null synthesis after global parity and after removal of its common positive parity radical. Each $K_s$ fixes that synthesis, and associating the factors in either order proves (108.5). As a finite exact check take $h=1/2$, supply $(5)$, start vertex one, end vertex two, and the single odd edge $(2,1)$. For the symmetric unit labels in degree zero on both orientation circles in each class, the original cross pairing is $521185594/64072265625>0$. It remains equal to this value after the full-strength dark projection.
+
+## 追加锚（本行以下为增补区）

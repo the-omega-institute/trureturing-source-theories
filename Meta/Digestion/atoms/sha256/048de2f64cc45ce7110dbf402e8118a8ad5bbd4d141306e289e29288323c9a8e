@@ -1,0 +1,7 @@
+**Proposition 108.2 (Original cross source under null-dark filtering).** For any collection of legal placements of the §32 null-dark projection $P_s$, including vertex permutations, set $K_s=(I-t_sP_s)^{1/2}$ with $0\le t_s\le1$ and $F=K_m\cdots K_1$. Then
+$$
+ W_0^*F W_h=W_0^*F^*F W_h=D .
+\tag{108.5}
+$$
+This remains true on every original class spectral pair by compression. Each local projection annihilates every null vector in its fixed slot endpoints and local parity. It therefore annihilates the original null synthesis after global parity and after removal of its common positive parity radical. Each $K_s$ fixes that synthesis, and associating the factors in either order proves (108.5). As a finite exact check take $h=1/2$, supply $(5)$, start vertex one, end vertex two, and the single odd edge $(2,1)$. For the symmetric unit labels in degree zero on both orientation circles in each class, the original cross pairing is $521185594/64072265625>0$. It remains equal to this value after the full-strength dark projection.
+
