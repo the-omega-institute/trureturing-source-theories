@@ -1,0 +1,19 @@
+**Theorem 197.8 (Mixed-dimensional polytope comparison).** Suppose the supplied lifted reference occupation is a finite sum of measures
+
+$$
+w_\alpha\,(e_\alpha,\phi_\alpha,P_\alpha)_*
+\bigl(\mathbf1_{Q_\alpha}\,dy\bigr),
+$$
+
+where $Q_\alpha\subset\mathbb R^{r_\alpha}$ is a bounded full-dimensional $K$-polytope, $\phi_\alpha$ is an injective affine $K$-map into the physical centered score space, and $w_\alpha\ge0$ lies in $K$. For $r_\alpha=0$ the convention is a point mass. Densities are specified in these intrinsic parameter coordinates. Assume the abstract theorem's hypotheses and exact $K$ initial differences and finite recurrence minima, allowing its always-absent infinite arcs. Then equality of the actual and reference **unlabelled physical** occupations for this prefix and suffix is decidable by finite exact ordered-$K$ arithmetic.
+
+*Proof.* Compute $h$ by extended shortest paths and set $h^0=h-\mu(h)\mathbf1$. The abstract occupation formula replaces each actual image chart by $\phi_\alpha+P_\alpha h^0$ and then forgets $P_\alpha$; for the reference forget $P_\alpha$ directly. It remains to compare two explicit finite measures.
+
+Process each physical edge separately. Group the two lists of image polytopes by dimension and full affine span, using exact Gaussian elimination. These groups define mutually singular measure components. Indeed distinct equal-dimensional spans intersect in smaller dimension and give those intersections zero measure; a higher-dimensional component gives every lower-dimensional span zero measure. Remove the finitely many such null intersections and lower-dimensional spans from the appropriate components to obtain disjoint carriers. This argument includes lower-dimensional terms situated in the interiors, as well as on the boundaries, of larger polytopes. Equality is therefore equivalent to equality group by group.
+
+Dimension-zero groups reduce to sums of weights at identical points. For a positive-dimensional group choose a common affine $K$-coordinate chart of its span. If an input chart has linear coordinate matrix $T$, its density becomes $w_\alpha/|\det T|\in K$. These are coordinate Lebesgue densities; no Euclidean Hausdorff-volume conversion is required.
+
+Overlay the finitely many relative facet hyperplanes in that span. On every full-dimensional open arrangement cell all polytope indicators are constant, so compare the sums of their transformed densities. This is a finite test: enumerate sign patterns and decide open-cell feasibility by exact linear programming, for example by maximizing a common strict-inequality margin in a box strictly containing all supports. A positive margin identifies a nonempty open cell. Differences confined to arrangement boundaries have zero measure in this group; all explicitly supplied lower-dimensional terms are already tested in their own groups. The density tests are thus necessary and sufficient. $\square$
+
+The abstract theorem is needed here to identify the actual translated measure and compute $h$. Comparison of the two represented measures, including mixed dimensions and overlaps, is otherwise independent of the attraction theorem. This criterion asks about the supplied law, prefix and suffix; it supplies no search for a different realizing suffix or an arbitrary recurrent atlas.
+

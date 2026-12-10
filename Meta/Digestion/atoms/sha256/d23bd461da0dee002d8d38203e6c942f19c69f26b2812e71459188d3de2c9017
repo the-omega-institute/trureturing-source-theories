@@ -1,0 +1,23 @@
+### 197.1. Actual infinite entries and complete-prefix feasibility
+
+Let both physical graphs be finite and primitive, with $d$ Bob states and finite physical edge-pair payoffs. Define $M_e(i,j)$ as the minimum over actual parallel Bob edges $i\to j$, and set it to $+\infty$ if there is no such edge. The literal prescribed-start row is zero at that start and infinite elsewhere. At each complete physical prefix its update and free-endpoint payoff are
+
+$$
+F_e(S)_j=\min_i\{S_i+M_e(i,j)\},\qquad W(S)=\min_j S_j.
+\tag{197.1}
+$$
+
+Splitting whole responding walks at their last edge proves this identity. In particular it does not restart Bob, insert transitions, or change the offline order of optimization.
+
+Choose a positive integer $L$ for which Bob's $L$th Boolean adjacency power is everywhere positive. After any legal physical prefix of length at least $L$, all literal endpoint scores are finite, for every prescribed Bob start. This follows from actual responding paths and finite paired payoffs, independently of the fixed Alice letters. The prefix and the proposed suffix must be legal as one complete Alice walk; its actual cost and duration are retained.
+
+If $p_-,p_+$ are the least and greatest physical payoffs, every actual row, and every trajectory from a finite virtual row, satisfies after $L$ steps
+
+$$
+\min A(n-L)+Lp_-\le A_j(n)\le\min A(n-L)+Lp_+,
+\qquad \operatorname{osc} A(n)\le L(p_+-p_-).
+\tag{197.2}
+$$
+
+For the upper bound, choose a least-score predecessor at time $n-L$ and one actual length-$L$ Bob path to each destination. Every response gives the lower bound on its final $L$ edges. Thus eventual compactness of centered rows follows at original physical times; this argument does not block the dynamics.
+

@@ -1,0 +1,32 @@
+**Corollary 197.2 (Lifted and physical occupations).** Let $x_n=C(n)-\mu(C(n))\mathbf1$. If the reference empirical measures of $(e_n,x_n,P_n)$ converge to $\nu$, the actual empirical measures with $P_n$ adjoined converge to $\tau_*\nu$, where
+
+$$
+\tau(e,x,P)=(e,x+Ph^0,P).
+\tag{197.11}
+$$
+
+The same assertion holds on every subsequence with a reference lifted limit. Lifted equality $\tau_*\nu=\nu$ holds exactly when $h^0=0$. If $\pi$ forgets $P$, physical equality instead has the exact criterion
+
+$$
+\sum_P (T_{Ph^0})_*\nu_{e,P}=\sum_P\nu_{e,P}
+\quad\text{for every physical edge }e,
+\qquad T_v(x)=x+v,
+\tag{197.12}
+$$
+
+where $\nu_{e,P}$ are the finite, unnormalized coordinate measures of each edge/label fiber. The selected physical law $\pi_*\tau_*\nu$ is a stationary zero-loss occupation on the original closed physical relation.
+
+*Proof.* Equation (197.8), compactness from (197.2), and uniform continuity transfer empirical limits by (197.11). Conditional bounded coordinate means on any positive-mass label force $Ph^0=0$ if the lifted law is unchanged. Forgetting labels gives exactly (197.12). Actual source-target test sums telescope to bounded endpoint terms, giving physical stationarity. Each column update is a finite minimum of its allowed affine candidates, hence continuous. Its continuous nonnegative loss has vanishing mean by (197.10), giving support on the original closed zero-loss relation. $\square$
+
+This does not promise a unique occupation when the reference lacks one. A physical reference marginal alone need not determine its correlations with $P$. Nor is an autonomous stationary lift on $(e,x,P)$ asserted if the selected $\sigma_n$ is not determined by those data; an additional transition mark can record it when needed.
+
+Equivalently, the exact physical criterion is, for each $e$ and all real coordinate vectors $t$,
+
+$$
+\sum_P\bigl(e^{\mathrm i\langle t,Ph^0\rangle}-1\bigr)
+       \int e^{\mathrm i\langle t,x\rangle}\,d\nu_{e,P}(x)=0.
+\tag{197.13}
+$$
+
+Uniqueness of characteristic functions proves this equivalence. On compact support, comparison of all polynomial moments is equivalent as well. A nonzero $\sum_P\nu_{e,P}(\mathbb R^d)Ph^0$ is a first-moment obstruction, but its vanishing does not suffice. Differently labelled translations can exchange mass: on the centered line $(x,-x)$, take $h^0=(1,-1)$, one half of the mass uniformly on $x\in[0,1]$ with label identity and the other half uniformly on $[1,2]$ with label swap. The shifts $+1,-1$ exchange the intervals and preserve the physical law while changing the lifted law. This is a measure-level illustration, with no physical realization claim for these prescribed conditionals. In particular a fixed-shift mean argument cannot replace (197.12).
+

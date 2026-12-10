@@ -1,0 +1,20 @@
+### 197.3. The closed cap and the exact physical projection test
+
+Assume additionally the all-original-edges cap
+
+$$
+\mu(F_eS)-\mu(S)\le\Lambda+U(\operatorname{dst}e)-U(\operatorname{src}e)
+\quad\text{for all finite }S\text{ and every physical }e,
+\tag{197.9}
+$$
+
+with equality along $C$. Finite-cost assignments still prove their usual column-sum inequalities with sparse matrices. Since means are permutation invariant, the nonnegative total actual suffix loss is exactly
+
+$$
+\sum_{n\ge0}\left[\Lambda+U(v_{n+1})-U(v_n)
+-\mu(A(n+1))+\mu(A(n))\right]=\mu(d)-\mu(h).
+\tag{197.10}
+$$
+
+Each summand is $\mu(D(n))-\mu(D(n+1))$, so this is the exact min-plus difference telescope. It is a suffix total, with the prefix already retained in $A(0)$. Bounded spread and reference equality give $W=N\Lambda+O(1)$ at every sufficiently large physical horizon, including the prefix. Applying the upper cap after the initial $L$ edges of arbitrary words gives the matching global bound. Thus the original value is $\Lambda$, including equality at the closed cap. Finite total loss need not mean eventual exact tightness.
+

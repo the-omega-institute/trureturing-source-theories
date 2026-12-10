@@ -1,0 +1,43 @@
+**Proposition 197.7 (Unequal and equal unlabelled laws with nonzero paired offset).** Define the centered layer vector
+
+$$
+u=\bigl((-\delta_*/2)\mathbf1_3;(+\delta_*/2)\mathbf1_3\bigr),
+\qquad \tau_v(e,z)=(e,z+v).
+$$
+
+For the single actual prefix and suffix in Proposition 197.6,
+
+$$
+\bar A(n)-\bar B(n)-P_nu\longrightarrow0,
+\qquad
+\eta_A=\tfrac12(\tau_u)_*\eta+\tfrac12(\tau_{-u})_*\eta\ne\eta.
+$$
+
+Indeed the difference of the layer-one and layer-zero coordinate means is zero under $\eta$ and has law $\tfrac12\delta_{\delta_*}+\tfrac12\delta_{-\delta_*}$ under $\eta_A$. The paired centered discrepancy has sup norm tending to $\delta_*/2$ and oscillation tending to $\delta_*$.
+
+In contrast, put $h^-=(\delta_*\mathbf1_3;0\mathbf1_3)$ and
+
+$$
+C^-(n)=B(n)+P_nh^-.
+$$
+
+This is another exact potential-tight reference for the same physical word. Its unlabelled empirical law is exactly $\eta_A$, while
+
+$$
+\bar A(n)-\bar C^-(n)-2P_nu\longrightarrow0.
+$$
+
+Thus its paired discrepancy has limiting sup norm $\delta_*$ and oscillation $2\delta_*$; its permutation-labelled occupation differs from the actual labelled occupation. The game nevertheless has exact value and global mean cap zero, with total actual suffix loss
+
+$$
+\mu(D(0))-\mu(h)=\frac76+\frac\theta3.
+$$
+
+Adding any $\lambda\in K$, $\lambda>0$, to every legal physical payoff gives exact value and cap $\lambda$, preserving all centered distinctions and this loss.
+
+*Proof.* The transported limit and the occupation pushforward statement of the abstract theorem give the first convergence. Parity equidistribution proved above makes the two translates equally weighted conditional on every original physical edge and phase branch. The layer-mean statistic proves inequality of the first pair of laws.
+
+Relative to $C^-$, transported slacks are $a_{ij}(n)+h^-_i-h^-_j$. Within layers they are unchanged; on a crossing their change is $\pm\delta_*$. Every finite crossing slack is at least $\delta_*$, so all new slacks are nonnegative, with the same zero selected assignment. This proves exact reference tightness on the closed guards. Its centered offset from $B$ is $-P_nu$, so forgetting $P$ interchanges the two equally weighted translates. Its physical law therefore equals $\eta_A$. The actual relative limit is $m_0\mathbf1+h^+-h^-$, where $h^+=(0\mathbf1_3;\delta_*\mathbf1_3)$; its centered version is $2u$. Conditioning on either positive-mass permutation label gives distinct coordinate means, proving labelled inequality.
+
+For every finite physical row, the layer-swap assignment bounds the mean increment by zero on $X,R,T$ and by $-1$ on $L$. This holds on every original Alice edge, independently of the reference. Every two-edge actual row is finite and has mean at most $2H=20$, so all words have free-end payoff at most $20$ thereafter. Conversely the lower barrier $D(n)\ge h$ gives $W(A(n))\ge-2/3-8/3=-10/3$ along the chosen suffix. Hence the original all-horizon value is zero. The reference has constant mean; permutation invariance of the arithmetic mean gives the loss telescope. Using $\mu(D(0))=(H-3)/2$ and $\mu(h)=-8/3+\delta_*/2$ yields the stated exact loss. A scalar payoff shift adds $\lambda$ times the full physical horizon to every walk, including both prefix edges and every $R,T$, proving the positive-cap assertion. $\square$
+

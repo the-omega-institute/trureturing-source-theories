@@ -1,0 +1,15 @@
+**Lemma 197.9 (Uniform-window estimate).** In the abstract transported recurrence on $d$ coordinates, suppose that for each $\varepsilon>0$, every window of $N(\varepsilon)$ steps contains, for every finite $\Delta_{ij}$, a time with $a_{ij}\le\Delta_{ij}+\varepsilon$. Then
+
+$$
+0\le D_j(n)-h_j\le(d-1)\varepsilon
+\qquad(n\ge(d-1)N(\varepsilon)).
+$$
+
+For the six-state fixture, $N(\varepsilon)=O(\varepsilon^{-1})$, so its transported row error is $O(n^{-1})$ in actual physical time, including every $R,T$. This also bounds the centered row error relative to the translated reference.
+
+*Proof.* The shortest-path lower barrier gives $D\ge h$. Choose a simple path realizing $h_j$ from some initial coordinate; it has at most $d-1$ finite arcs. Since every transported diagonal slack is zero, wait without increasing an upper bound and use the path's arcs in successive windows. The total extra cost is at most $(d-1)\varepsilon$, and later values cannot increase. The empty path covers the zero-length case.
+
+For the fixture every finite slack is affine on one of the fixed positive-length closed branch intervals. A minimum has an inward interval of length at least a fixed positive multiple of $\varepsilon$ on which its slack is within $\varepsilon$ of that minimum; a constant slack uses the whole branch. The parity return is the irrational rotation $2\theta=[0;\overline{1,4}]$. Its bounded continued-fraction coefficients give a uniform hitting bound $O(\varepsilon^{-1})$ for these intervals from every starting phase, by the rational-grid covering argument used in §§195–196. Passing to physical steps changes only the constant. Substituting $\varepsilon=C/n$ with a sufficiently large fixed $C$ proves the row estimate. If $0\le D-h\le a\mathbf1$, its centered sup norm is at most $a$, proving the centered-row assertion. $\square$
+
+Proposition 197.6 uses the sparse, permutation-transported extension of Theorem 196.1, after proving recurrence in this particular lift. Proposition 197.7 additionally uses the abstract occupation pushforward and loss telescope. Theorem 197.8 uses those results only to obtain its two input measures. Lemma 197.9 follows directly from the abstract difference recurrence, lower barrier and shortest-path formula; no finite atlas is needed for its first assertion. The finite replay corroborates arithmetic, not equidistribution or infinite-time convergence. These are ordinary mathematical deductions within the supplied recurrent subclass, not a resolution of unrestricted Q6.1 or general field membership.
+
