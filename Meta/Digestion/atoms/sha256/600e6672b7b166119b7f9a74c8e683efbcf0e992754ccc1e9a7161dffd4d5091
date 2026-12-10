@@ -1,0 +1,74 @@
+### 55.1. Integral normalization and the complete $6d$-current fibre
+
+Use the physical equations
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P).
+\tag{55.2}
+$$
+
+The reported coefficients, with $U_{ab}$ decreased by $\delta$, define a
+comparison current $C$ by (55.2). This uses only the actual observations.
+Its totals are conserved by (55.1). Every residue solution of (55.2)
+lifts integrally: write $T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$ to integers,
+then impose $Q=T-U-P-L$ and $V=-D(U+P)$ over the integers. Thus $C$ and
+all candidates below are genuine physical inputs after translation.
+
+Subtract $C$ from each original reply. The normalized prefix is $\delta$
+at both sampled $U_{ab}$ segments and zero elsewhere. Put
+$r^0=\delta U_{ab}$ for this horizontal coefficient vector. If $h$ is a
+compatible normalized honest current, let $\varepsilon=r^0-h$ on the
+horizontal paths. A nonzero coefficient of $\varepsilon$ costs the full
+prefix multiplicity of its path, at least two. Hence at most two change,
+and conservation requires
+
+$$
+\sum_q D_{\operatorname{row}(q)}\varepsilon_q=\delta D_{ab}.
+\tag{55.3}
+$$
+
+The complete list is as follows. Undisplayed errors are zero; each current
+has horizontal vector $h=r^0-\varepsilon$ and its forced verticals from
+(55.2). Here $i,j$ denote distinct paths in the indicated rows.
+
+| error support | nonzero errors | number of currents | prefix cost |
+|---|---|---:|---:|
+| one $ab$ path $i$ | $\varepsilon_i=\delta$ | $4$ | $2$ |
+| two $ab$ paths $i,j$ | $\varepsilon_i=\alpha$, $\varepsilon_j=\delta-\alpha$, $\alpha\notin\{0,\delta\}$ | $6(d-2)$ | $4$ |
+| one path on each row of $(ac,cb)$ or $(ad,db)$ | both errors $\delta$; each path is $P$ or $L$ | $8$ | $4$ |
+
+For exhaustion, a single changed row must be $ab$, since a nonzero
+incidence column has exactly its two endpoint positions. Two distinct
+changed rows cannot include $ab$: their other row has an endpoint outside
+$\{a,b\}$ whose equation would force its nonzero error to vanish. If
+neither is $ab$, include $ab$ in (55.3). A leaf of this source support
+would force an incident nonzero coefficient to vanish using a unit sign.
+The three distinct rows must therefore form a triangle. These are exactly
+the two displayed detours, and their endpoint equations force both errors
+to equal $\delta$. The budget forces their paths to be $P$ or $L$.
+Two changes on one row must both be on $ab$ and sum to $\delta$.
+This proof uses no division or field hypothesis. Different error vectors
+give different currents, so the cardinality is exactly
+$4+6(d-2)+8=6d$.
+
+Name the four cost-two currents
+
+$$
+Z=0,\quad A=\delta(U_{ab}-P_{ab}),\quad
+B=\delta(U_{ab}-L_{ab}),\quad E=\delta(U_{ab}-Q_{ab}).
+\tag{55.4}
+$$
+
+Path expressions specify horizontal coefficients, always completed by
+the actual verticals. Their predictions are:
+
+| current | $V_a$ | $V_b$ | $U_{ab}$ | $P_{ab}$ | $L_{ab}$ | $Q_{ab}$ |
+|---|---:|---:|---:|---:|---:|---:|
+| $Z$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $-\delta$ | $0$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $0$ | $-\delta$ | $0$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ | $0$ | $-\delta$ |
+
+These four retain two possible future substitutions. Every other member
+is saturated and must answer honestly on all unused coordinates.
+

@@ -1,0 +1,68 @@
+**Theorem 55.1 (Exact conditional cap $48+11=59$).** Retain the literal
+$78$-vertex, $94$-edge mask of §54, with source rows $(ab,ac,cb,ad,db)$,
+internally private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ on each row,
+and one original lower-to-upper vertical at each source vertex. Work over
+$R=\mathbb Z/d$, for any $d\ge2$. The honest input is an integral mask
+circulation reduced modulo $d$ and extended by zero to the fixed finite
+ambient edge set. One whole received word differs from it at at most four
+original coordinates and is fixed before the private seed. All reads are
+of fresh original coordinates.
+
+Take exactly the $48$-prefix in Theorem 54.1: all twenty first path reads,
+then the remaining occurrences `ULQUPQ` of `UPLQULQUPQ` on each row,
+omitting the third $U_{ab}$ and third $Q_{ab}$ reads. Its multiplicities
+are $(2,2,2,2)$ on $ab$ and $(3,2,2,3)$ on every other row; no vertical
+has been read. Suppose the readings within each path agree, with reported
+coefficients $r$, and their row totals $F$ satisfy
+
+$$
+DF=\delta D_{ab},\qquad 0\ne\delta\in R,
+\tag{55.1}
+$$
+
+where $D$ is the head-positive source incidence matrix. For every such
+transcript, the minimum uniform additional hard cap for full-current
+recovery is exactly eleven. Its fixed-prefix total is $59$. This includes
+nonunit $\delta$ and increments of order two. The same equality holds for
+pointwise almost-sure zero-error private randomization with a uniform
+almost-sure hard cap. At $d=p^k$, it also holds for the entire ambient
+response $A_pi(z)$ on the unchanged retained complex of §45.8.
+
+### 55.1. Integral normalization and the complete $6d$-current fibre
+
+Use the physical equations
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P).
+\tag{55.2}
+$$
+
+The reported coefficients, with $U_{ab}$ decreased by $\delta$, define a
+comparison current $C$ by (55.2). This uses only the actual observations.
+Its totals are conserved by (55.1). Every residue solution of (55.2)
+lifts integrally: write $T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$ to integers,
+then impose $Q=T-U-P-L$ and $V=-D(U+P)$ over the integers. Thus $C$ and
+all candidates below are genuine physical inputs after translation.
+
+Subtract $C$ from each original reply. The normalized prefix is $\delta$
+at both sampled $U_{ab}$ segments and zero elsewhere. Put
+$r^0=\delta U_{ab}$ for this horizontal coefficient vector. If $h$ is a
+compatible normalized honest current, let $\varepsilon=r^0-h$ on the
+horizontal paths. A nonzero coefficient of $\varepsilon$ costs the full
+prefix multiplicity of its path, at least two. Hence at most two change,
+and conservation requires
+
+$$
+\sum_q D_{\operatorname{row}(q)}\varepsilon_q=\delta D_{ab}.
+\tag{55.3}
+$$
+
+The complete list is as follows. Undisplayed errors are zero; each current
+has horizontal vector $h=r^0-\varepsilon$ and its forced verticals from
+(55.2). Here $i,j$ denote distinct paths in the indicated rows.
+
+| error support | nonzero errors | number of currents | prefix cost |
+|---|---|---:|---:|
+| one $ab$ path $i$ | $\varepsilon_i=\delta$ | $4$ | $2$ |
+| two $ab$ paths $i,j$ | $\varepsilon_i=\alpha$, $\varepsilon_j=\delta-\alpha$, $\alpha\notin\{0,\delta\}$ | $6(d-2)$ | $4$ |
+| one path on each row of $(ac,cb)$ or $(ad,db)$ | both errors $\delta$; each path is $P$ or $L$ | $8$ | $4$ |
