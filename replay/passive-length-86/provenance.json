@@ -1,0 +1,18 @@
+{
+  "section": 86,
+  "source_pin": "994c65af48c97001e1ddb5de5370c11f97109328",
+  "source_path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md",
+  "pinned_source_sha256": "54e3fb5cabf068ccd48caa9aa434b19ce2ecf7e3c7e939ca9004e5f47e4b757d",
+  "author_input_sha256": {
+    "asymmetric-two-port.txt": "fb4f1e13ad7205f55784b1fc8ea9a3772273728f23bc05b05e75407a85dc4ce7",
+    "finite-global-sampling.txt": "b5a6d3fcc699871ffa4d87b3037ea15b1bd5bf55a31573b4a0b04b556ca6705c",
+    "one-dirichlet-scalar.txt": "bbe47a52589e2b7efa63a9d867c9fb8efeeb189494d6c38ad539c4e80876a39c",
+    "asymmetric_exact_replay.py": "ea4ea60289e8add08bed6cadc34fd76e2d7943d47e99686fe1dcbf3c2bdc70ba",
+    "asymmetric_exact_output.txt": "5d7a72557e7806f5889ad670af6fe2130aa0296e9ebd6edc811d42e978a1d6da",
+    "pro-two-port-review.txt": "33efe66e9914e370fd49e15efdad39eb0cfe8866964ac6244cb10385333ae31c",
+    "pro-two-port-receipt.json": "775049b4d0a186ad306756cbec8e476391a1389f369b1628446a6a8253f9ea9a"
+  },
+  "authorship": "Supplied research-line proofs/replays retained byte-for-byte; independent Codex ordinary audit and append preparation.",
+  "scope": "Ordinary analytic proof, finite exact consistency replay; no Lean/kernel certification or outside original-priority claim.",
+  "review_scope": "Supplied Pro review covers the two-port inverse only, not finite generic sampling, the junction scalar strengthening, or pairwise capacity/count/Gaussian conclusions."
+}

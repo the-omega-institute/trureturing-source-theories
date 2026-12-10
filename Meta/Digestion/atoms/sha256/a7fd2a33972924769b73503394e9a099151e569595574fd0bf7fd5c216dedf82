@@ -1,0 +1,9 @@
+**Example 86.2 (Three actual types at one pole).** Let $H(x)=x+1$ and use symmetric halves $(2d,2d)$ with load $L_S=H/2+2x/H$, and both asymmetric orientations of $(2d,d)$ with load $L_A=H/4+3x/H$. All loads have positive ground, mass and Foster coefficients. At
+
+$$
+ r=\frac{H+2z}{H-2z},\quad q_d=-r,\quad q_{2d}=r^2,
+ \qquad F_d=-2x/H,\quad F_{2d}=-H/4-x/H,
+$$
+
+all three genuine hub denominators vanish. In coordinates $Y=e^{-dz}$, one common formal root is $Y=i(z+1)/(z-1)$ with constant $-i$. Thus $N=4$, $J=4i$, and (86.9) gives respectively $(i/2)E_{11}$, $(i/2)E_{22}$ and $(i/4)\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$. The exact replay checks these residues and their nonzero determinant. Pairwise disjointness of poles would be false.
+

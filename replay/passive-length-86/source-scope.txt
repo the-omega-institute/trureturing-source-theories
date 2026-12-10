@@ -1,0 +1,5 @@
+Avdonin–Edward, arXiv:2508.10121v1
+Exact-version URL: https://arxiv.org/pdf/2508.10121v1
+PDF SHA256: cbf2f2a780b87685bc934d0b7d5d31cf9a60b086f920efdf3bae6b2db214cfd7
+
+Independent source scope note, 11 December 2026. Definition 1.1 and Theorem 1, PDF pp. 1–2, use eigenvalues and normalized-eigenfunction derivatives, including an internal vertex derivative in a specified cycle-edge direction. Their graph is a ring with two attached edges, their edge potentials are bounded and continuous, and they recover the four lengths and potentials without imposing an edge-length restriction. This is a different data/operator model from the boundary-only rational-load heat theorem in §86. No outside priority conclusion follows.

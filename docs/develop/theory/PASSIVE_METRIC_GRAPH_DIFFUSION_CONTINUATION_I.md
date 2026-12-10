@@ -824,3 +824,220 @@ The spectral theorem, positive Gauss/Gauss–Radau quadrature and Gaussian KL/te
 The [exact symbolic replay](../../../replay/passive-length-85/check_exact.py) includes the supplied Riccati coefficients, both divided-difference identities, positive Gaussian and Radau moment obstructions, and independent rational checks of both modified-measure interpolation rules and the physical transfer derivatives. Run `python3 -B replay/passive-length-85/check_exact.py` with SymPy 1.14. Original inputs and the scoped Pro receipt/review are retained with the replay. The interpolation checks use explicit positive rational measures, and the moment checks use the exact limiting Robin series; they supplement the all-$k$ physical proof without certifying its quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 86. Unequal hidden half-lengths and finite generic designs
+
+This section continues §§84–85, prepared from Theory pin `994c65af48c97001e1ddb5de5370c11f97109328`. The known exterior leads, four exterior atoms and total-current convention remain those of §§82–83. All conclusions concern the specified parallel placement and canonical effective loads. The exact curve theorem has no length commensurability restriction. The finite design theorem has a fixed, finite coordinate budget.
+
+### 86.1. The physical two-port map
+
+Branch $j$ consists of a cable of unknown length $b_j>0$ from $v_L$ to its hub and a cable of unknown length $c_j>0$ from that hub to $v_R$. Both have conductivity and density $a_j>0$. Left and right boundary tips are named and prescribed. At the hub permit a normalized load of the form (84.1), now denoted by
+
+$$
+ L(x)=\eta x+\gamma+\sum_{i=1}^k\frac{c_i x}{x+\lambda_i},
+ \qquad \eta\ge0,\quad\gamma,c_i>0,\quad
+ 0<\lambda_1<\cdots<\lambda_k,\qquad x=z^2.
+ \tag{86.1}
+$$
+
+Its finite lumped conductance/mass realizations are as in §84. In particular $L$ is rational, analytic at zero, even after substitution $x=z^2$, and $L(0)=\gamma>0$. It has no pole on the positive physical axis. A zero hub mass is allowed. Internal realizations with the same effective $L$ are identified at this stage.
+
+Set $F_d=z\coth(dz)$ and $G_d=z\operatorname{csch}(dz)$. Eliminating the hub from its two positive cable conormal blocks gives the junction contribution
+
+$$
+ aM(b,c,L)=a\begin{pmatrix}F_b&0\\0&F_c\end{pmatrix}
+ -\frac{a}{L+F_b+F_c}
+ \begin{pmatrix}G_b\\G_c\end{pmatrix}
+ \begin{pmatrix}G_b&G_c\end{pmatrix}.
+ \tag{86.2}
+$$
+
+Here and below $L$ in a response formula means $L(z^2)$. Positivity of the full cable/load form implies $M\succ0$ for $z>0$. Write
+
+$$
+ S=\sum_j a_jM(b_j,c_j,L_j),\quad
+ P=1+z^2,\quad E=z\coth(\beta z),\quad
+ C=z\operatorname{csch}(\beta z),\quad V=P+E.
+$$
+
+Two experiments injecting a unit current at one named tip at a time, recording both tip temperatures, give the full symmetric impedance matrix
+
+$$
+ T=\left[VI-C^2(VI+S)^{-1}\right]^{-1},\qquad
+ S=C^2(VI-T^{-1})^{-1}-VI.
+ \tag{86.3}
+$$
+
+The first formula follows by eliminating the junctions after the hubs. The junction matrix is $VI+S\succ0$ and $VI-T^{-1}=C^2(VI+S)^{-1}\succ0$, so the displayed inverses are legitimate. The boundary form also gives $T^{-1}\succeq PI$. Thus raw transfer equality at a shift is equivalent to $S$ equality there. Every finite set of these transformations is analytic near physical data.
+
+**Theorem 86.1 (Full oriented two-port fibre).** For any finite number of branches (86.1)–(86.2), the exact full matrix $T(z)$ on any nonempty open positive band identifies precisely the distinct oriented triples $(b,c,L)$ and their total weights $A_{b,c,L}=\sum a_j$. This holds for arbitrary rational relations among all half-lengths and for all $\eta\ge0$ with $\gamma>0$. Conversely these grouped data determine $T$. Individual labels, splits between identical triples, and microscopic load realizations remain unidentifiable by these boundary data.
+
+*Proof.* Compare two finite models and combine weights of each distinct oriented triple into one real signed coefficient. All their responses are analytic on the connected positive axis, so band equality continues along that axis. Choose rationally independent real numbers $\beta_1,\ldots,\beta_r$, after clearing rational coordinate denominators, so every half-length is $d=n_d\cdot\beta$ with $n_d\in\mathbb Z^r$. Set $X_i=e^{-\beta_i z}$. Then
+
+$$
+ q_d=X^{2n_d},\qquad
+ F_d=z\frac{1+q_d}{1-q_d},\qquad
+ G_d=\frac{2zX^{n_d}}{1-q_d}.
+ \tag{86.4}
+$$
+
+Distinct Laurent monomials give distinct real exponential rates. A finite relation between such exponentials with rational functions of $z$ as coefficients is impossible: extract its largest exponential, divide by the leading power of its nonzero rational coefficient, and let $z\to+\infty$. All smaller exponentials disappear and the leading term does not. Clearing denominators therefore promotes the comparison to a rational matrix identity over $\mathbb R(z)(X_1,\ldots,X_r)$. Only after obtaining that identity will we extend coefficient fields.
+
+Choose a largest physical half-length $L_0$ among the remaining triples. Write $2n_{L_0}=Nn_0$ with $n_0$ primitive and $N>0$. A unimodular Laurent-coordinate change gives $q_{L_0}=Y^N$. In these coordinates $X^{n_{L_0}}=Y^{N/2}$; indeed $N$ is even because $2n_{L_0}$ has even coordinates. Let $\xi$ be a primitive $N$th root of unity and put $k_0=\mathbb C(X_2',\ldots,X_r')$ for the transverse coefficient field.
+
+For $0<D<L_0$, specialization at $Y=\xi$ satisfies $q_D(\xi)\ne1$ in $k_0$. Otherwise its transverse exponents vanish and its $Y$ exponent is divisible by $N$, making $D$ an integer multiple of $L_0$. The same argument gives
+
+$$
+ q_{D_1}(\xi)=q_{D_2}(\xi),\quad 0<D_1,D_2<L_0
+ \quad\Longrightarrow\quad D_1-D_2\in L_0\mathbb Z
+ \quad\Longrightarrow\quad D_1=D_2.
+ \tag{86.5}
+$$
+
+Take a triple containing $L_0$. If its other half is $D<L_0$, clearing its hub denominator gives
+
+$$
+ K=L(z^2)(1-Y^N)(1-q_D)+2z(1-Y^Nq_D).
+$$
+
+At $(z,Y)=(0,\xi)$ this vanishes and $K_Y=-\gamma J(1-q_D(\xi))\ne0$, where $J=N\xi^{N-1}$. Formal implicit coefficient recursion over $k_0$ produces $\alpha\in k_0[[z]]$, with $\alpha(0)=\xi$ and
+
+$$
+ 1-q_{L_0}(\alpha)=-2z/\gamma+O(z^2).
+ \tag{86.6}
+$$
+
+The factors $1-q_{L_0}(\alpha)$ and $1-q_D(\alpha)$ are nonzero elements of $k_0((z))$. Thus this is a zero of the genuine hub denominator, not an added zero from clearing factors. If both halves are $L_0$, use instead
+
+$$
+ q_{L_0}(\alpha)=\frac{L(z^2)+2z}{L(z^2)-2z},\qquad
+ 1-q_{L_0}(\alpha)=-4z/\gamma+O(z^2),\qquad\alpha(0)=\xi.
+ \tag{86.7}
+$$
+
+There is again a unique such root with that constant term. Derivatives computed below show the hub zero is simple in both cases. The diagonal $F$ terms are regular in $Y$ at $\alpha$, since none of the factors $1-q_d(\alpha)$ vanishes. The rank-one numerator in (86.2) is nonzero, so each selected hub zero gives a genuine simple matrix pole. These are formal poles over $k_0((z))$, not poles on the positive physical axis.
+
+We classify every remaining triple with a pole at this same $Y=\alpha$. A triple with both halves shorter than $L_0$ has $F$ terms $O(z)$ there and hub denominator with nonzero constant $\gamma$; all its entries are regular. Every pole-sharing triple therefore contains $L_0$. A symmetric triple must have $L(z^2)=-2F_{L_0}(\alpha)$, identifying its load uniquely. For two asymmetric triples with shorter halves $D_1,D_2$ their vanishing denominators give
+
+$$
+ L_1(z^2)-L_2(z^2)=F_{D_2}(\alpha)-F_{D_1}(\alpha).
+$$
+
+The left side is even in $z$. The right side is $O(z)$ and its coefficient of $z$ is the difference of $(1+q_{D_i}(\xi))/(1-q_{D_i}(\xi))$. That fractional-linear map is injective. Its equality, followed by (86.5), forces $D_1=D_2$, and substitution then gives $L_1=L_2$. There are consequently at most three distinct pole-sharing types:
+
+$$
+ (L_0,D,L_A),\quad(D,L_0,L_A),\quad(L_0,L_0,L_S).
+ \tag{86.8}
+$$
+
+We do not require the symmetric type to have a disjoint pole from the asymmetric types.
+
+For an asymmetric type, (86.6) yields
+
+$$
+ G_{L_0}(\alpha)^2=\gamma^2+O(z),\quad G_D(\alpha)=O(z),\quad
+ \partial_Y(L+F_{L_0}+F_D)(\alpha)=\frac{\gamma^2J}{2z}+O(1).
+$$
+
+Here $\partial_YF_d=2z\,\partial_Yq_d/(1-q_d)^2$. For a symmetric type, (86.7) instead gives $G_{L_0}(\alpha)^2=\gamma^2/4+O(z)$ and denominator derivative $\gamma^2J/(4z)+O(1)$. Consequently the constant coefficients of the normalized residues, in the order (86.8), are
+
+$$
+ \frac1z\operatorname{Res}_{Y=\alpha}M
+ =-\frac2J E_{11}+O(z),\qquad
+ -\frac2J E_{22}+O(z),\qquad
+ -\frac1J\begin{pmatrix}1&1\\1&1\end{pmatrix}+O(z).
+ \tag{86.9}
+$$
+
+These three matrices are linearly independent, as the off-diagonal entry first forces the third coefficient to vanish, and then the two diagonals force the others. The rational comparison identity remains zero over $k_0((z))(Y)$, hence its residue at this formal algebraic point vanishes. Equation (86.9) kills the signed coefficient of every type sharing the pole. At least the initially chosen type is removed. Repeating with a largest remaining physical half-length terminates after finitely many steps and kills all coefficients. This proves the exact grouped fibre and its converse. The rational $L$ uniquely recovers its canonical coefficients as in Theorem 84.1, with no uniqueness assertion for an internal realization. $\square$
+
+**Example 86.2 (Three actual types at one pole).** Let $H(x)=x+1$ and use symmetric halves $(2d,2d)$ with load $L_S=H/2+2x/H$, and both asymmetric orientations of $(2d,d)$ with load $L_A=H/4+3x/H$. All loads have positive ground, mass and Foster coefficients. At
+
+$$
+ r=\frac{H+2z}{H-2z},\quad q_d=-r,\quad q_{2d}=r^2,
+ \qquad F_d=-2x/H,\quad F_{2d}=-H/4-x/H,
+$$
+
+all three genuine hub denominators vanish. In coordinates $Y=e^{-dz}$, one common formal root is $Y=i(z+1)/(z-1)$ with constant $-i$. Thus $N=4$, $J=4i$, and (86.9) gives respectively $(i/2)E_{11}$, $(i/2)E_{22}$ and $(i/4)\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$. The exact replay checks these residues and their nonzero determinant. Pairwise disjointness of poles would be false.
+
+### 86.2. A fixed dimension budget gives a common finite design
+
+A full coordinate chart specifies a finite branch count, every visible load order, and which hub masses are fixed at zero or free and positive. Its coordinates are all branch weights, lengths and canonical load coefficients, with ordered distinct poles inside each load. Collisions of complete branch profiles are allowed. For a positive-mass branch the dimensions are $4+2k$ in the equal-half model and $5+2k$ in the unequal-half model; a mass fixed at zero removes one. A budget $D$ here bounds these full dimensions, including every freely varying weight. Compact restrictions may be imposed afterward. In particular this is not an intrinsic dimension count for an arbitrary constrained family whose common weight-scaling freedom has been removed.
+
+**Theorem 86.3 (Generic $2D$ shifts identify every grouped model).** Fix a finite collection of full charts of dimensions at most the positive integer $D$, in either the equal-half class of §84 or the two-port class of Theorem 86.1. Fix any nonempty open positive interval $I$. For Lebesgue almost every tuple of $K=2D$ shifts in $I^K$, all shifts are distinct and their exact readings distinguish the canonical grouped data of every pair of models in the collection, simultaneously. Use one simultaneous-tip symmetric scalar at each shift in the equal-half class, or the full labelled matrix at each shift in the unequal-half class. The latter uses two unit tip injections per shift, hence $4D$ such injections. The charts need not be compact. The conclusion is a sufficient generic design count, not an optimal scalar count.
+
+*Proof.* Consider a pair of full chart types of dimensions $d_1,d_2\le D$. Normalize the sum of all branch weights in the two models to one by a single common positive scaling. The full charts admit this scaling freely, so the normalized pair has dimension
+
+$$
+ d=d_1+d_2-1\le2D-1.
+ \tag{86.10}
+$$
+
+This reduction preserves every equality condition: deembedding makes the readings into $S$ values and the branch sum is homogeneous in the weights. We do not scale raw $T$ values as if they were homogeneous. Restrictions to bounded or otherwise specified subsets are handled inside the same full charts.
+
+For a normalized pair with different grouped data, Theorem 84.1 or 86.1 says its discrepancy curve is nonzero. In the matrix case choose one of its three entries that is not identically zero; in the scalar case there is only one entry. Call it $f(\theta,z)$. It is jointly real analytic on the normalized chart and the positive interval. At any tuple where the complete data agree, each $z_i$ is a zero of this same selected nontrivial entry, of a finite order $m_i\ge1$.
+
+Fix an entry and a multiplicity tuple. At such a zero tuple the equations
+
+$$
+ \partial_z^{m_i-1}f(\theta,z_i)=0,\qquad
+ \partial_z^{m_i}f(\theta,z_i)\ne0
+$$
+
+give, by the implicit function theorem, local smooth graphs $z_i=g_i(\theta)$. Only the subset with that multiplicity tuple needs to lie on these graphs; no claim about the whole zero set through multiplicity changes is needed. Euclidean second countability gives a countable collection of graph neighbourhoods covering that subset. Projecting each graph to shift space gives a smooth image of a $d$-dimensional domain in $\mathbb R^K$. For $K>d$ this image has zero $K$-dimensional Lebesgue measure, by a countable cover by bounded domains with bounded derivatives. Countably many entries, multiplicity tuples and graph neighbourhoods, and finitely many chart pairs, still give a null exceptional set. It contains all bad designs for different grouped data; repeated-shift diagonals can also be added to it. Equal grouped data give identical responses by the physical formula. $\square$
+
+The full set of branch-count, load-order and mass-status patterns with full dimension at most $D$ is finite, so the theorem applies to that entire budget class. There is no assertion of a common finite design when the dimension budget is unbounded. Changing from $z$ to the physical Laplace shift $x=z^2$ preserves these null-set conclusions.
+
+**Corollary 86.4 (Compact stability, and a separated equal-half Lipschitz inverse).** On a compact separated canonical class admitting unique ordered coordinates, a generic design of Theorem 86.3 has a uniformly continuous inverse in those coordinates. On a compact separated fixed-order equal-half class with positive hub masses, almost every same $2D$-shift design is also immersive throughout the class and has a Lipschitz inverse. No two-port derivative theorem or labelled inverse at a collision is asserted here.
+
+*Proof.* Grouped injectivity becomes coordinate injectivity on the chosen separated class. A continuous injective map from a compact set into finite-dimensional data space is a homeomorphism onto its image, giving uniform inverse continuity. For the second assertion Theorem 84.2 gives injectivity of the entire equal-half response derivative at every separated point. For a chart of dimension $d_0$, consider chart points and unit tangent directions, of combined dimension $2d_0-1\le2D-1$. Every such directional derivative is a nontrivial analytic scalar curve. The zero-order graph argument in Theorem 86.3, now on these point/direction charts, shows that almost every $2D$-shift tuple kills none of them, simultaneously at every point. Raw-transfer and deembedded derivatives have the same kernel at each fixed physical shift by (84.4).
+
+At each point choose a full-rank coordinate submap of the finite design. Its local inverse function theorem gives an inverse Lipschitz bound for sufficiently close pairs. A finite compact cover gives a uniform bound for all sufficiently close pairs. The remaining compact set of pairs separated by a fixed positive parameter distance has a positive minimum data distance by injectivity, so the same type of bound holds for those pairs as well. At collisions, weight-split fibres persist; the fixed-fibre statement of Theorem 84.3 retains its stated scope. $\square$
+
+### 86.3. One weighted Dirichlet energy at the junctions
+
+The next observation changes the controlled ports. Prescribe the two junction temperatures in a fixed ratio $w=(u,v)$, where $uv\ne0$ and $u^2\ne v^2$, for example $w=(1,2)$. Record the single scalar $uI_L+vI_R$ of the required junction currents. If the original leads remain attached and their remote tips have zero applied current, eliminating those tips gives the known scalar loading
+
+$$
+ Q_w(z)=w^TS(z)w+\left(P+E-\frac{C^2}{V}\right)(u^2+v^2).
+ \tag{86.11}
+$$
+
+Indeed the tip temperatures are $(C/V)w$, so each lead contributes $E-C^2/V$ at its junction. For an isolated branch assembly with the leads removed, the known loading is just $P(u^2+v^2)$. Subtract the appropriate known term to obtain $w^TSw$. This measurement requires Dirichlet control at the junctions and is not a single scalar at the two remote tips.
+
+**Theorem 86.5 (A single weighted junction scalar identifies oriented profiles).** In the class of Theorem 86.1, the scalar curve $Q_w$ on any nonempty open positive band identifies exactly the same oriented grouped triples and total weights. In Theorem 86.3 the same generic $2D$ shifts also suffice if each full tip matrix is replaced by this one junction Dirichlet scalar. This asserts exact identification; no conditioning bound uniform as $u^2-v^2\to0$ is claimed.
+
+*Proof.* The lattice identity and longest-half pole classification in Theorem 86.1 are unchanged. We must separate the projected residues at that pole using their full formal series, since their leading constants alone are scalars. If only the symmetric type occurs, its residue is nonzero because $u+v\ne0$. If asymmetric types occur, their common shorter half $D$, load and hub denominator give a common nonzero residue factor. Divide by $-G_{L_0}^2/(F'_{L_0}+F'_D)$, where primes denote $Y$ derivatives at the pole. Put $r=G_D/G_{L_0}$. It has positive formal order one and a nonzero linear coefficient: $G_D$ is $z$ times a nonzero constant at $Y=\xi$, whereas $G_{L_0}$ has nonzero constant. The two orientations project to
+
+$$
+ (u+vr)^2,\qquad(v+ur)^2.
+ \tag{86.12}
+$$
+
+These polynomials are linearly independent over real constants. Their equal nonzero linear coefficients force opposite coefficients in a vanishing combination, and their different constants then force both to vanish. Evaluation at the positive-order series $r$ preserves every nonzero constant-coefficient polynomial, by looking at its lowest nonzero degree.
+
+Suppose a symmetric type shares the pole with an asymmetric type. Their hub equations imply $L_A-L_S/2=-F_D$. The left side is even in $z$, so the coefficient of $z$ on the right vanishes. Hence $q_D(\xi)=-1$. The transverse exponents must vanish, and the $Y$ exponent of $q_D$ is congruent to $N/2$ modulo $N$. Since $0<D<L_0$, this forces $D=L_0/2$. Write $t=q_D$, so $q_{L_0}=t^2$. Direct differentiation of (86.4) gives
+
+$$
+ \frac{F_D'}{F_{L_0}'}=\frac{(1+t)^2}{2t},\qquad
+ r^2=\frac{G_D^2}{G_{L_0}^2}=\frac{(1+t)^2}{t}.
+$$
+
+After division by the common nonzero factor $-G_{L_0}^2/[F_{L_0}'(1+r^2/2)]$, the three possible residues are the two polynomials (86.12) and
+
+$$
+ \frac{(u+v)^2}{2}\left(1+\frac{r^2}{2}\right).
+ \tag{86.13}
+$$
+
+Their coefficient matrix in $1,r,r^2$ has determinant $3uv(u-v)(u+v)^3/2\ne0$. Thus all signed type coefficients vanish, even in the genuine three-way collision. Longest-half peeling proves the scalar fibre theorem. Subtracting the known term in (86.11) leaves a branch sum homogeneous in weights, so the normalized pair and finite-zero graph proof of Theorem 86.3 applies to this scalar without further changes. $\square$
+
+### 86.4. Sources, attribution and replay
+
+S. A. Avdonin and J. K. Edward, *An inverse problem on a metric graph with cycle*, [arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1), Definition 1.1 and Theorem 1, pp. 1–2, recover the four edge lengths and bounded continuous edge potentials of a ring with two attached edges from eigenvalues and the normalized-eigenfunction derivative data $\{\omega_n^2,\partial\phi_1^n(v_1),\partial\phi_3^n(v_2)\}$. The last derivative is at an internal vertex in a specified cycle-edge direction. Their theorem has no edge-length restriction, but its data include this internal observation and its operator has a different potential/vertex model. It does not supply the present boundary-only two-port rational-load theorem. The present result also makes no claim to recover their arbitrary edge potentials or to classify unknown graph topology.
+
+The input proof, finite generic-design proposal, junction-scalar strengthening and exact residue replay were supplied by the requesting research line on 11 December 2026. The retained Pro review/receipt identifies `chatgpt-6-pro` and checks the two-port pole argument, conditional on the regular positive ground, analytic continuation and effective-load scope made explicit above. That review did not check Theorem 86.3, Corollary 86.4 or Theorem 86.5. This ordinary Codex audit independently reconstructed all those proofs and the same-pole orientation separation, and corrected the known term when the original leads remain attached at the junction Dirichlet experiment. Same-family review is not independent-model consensus on the whole section. No outside original-priority or Lean/kernel claim is made.
+
+The [ordinary exact replay](../../../replay/passive-length-86/check_exact.py), run with `python3 -B replay/passive-length-86/check_exact.py` and SymPy 1.14, retains the supplied three-type pole calculation and adds the full positive seven-vertex physical reduction, both unit-current columns, matrix inversion, orientation distinction, common-weight deembedding normalization, finite primitive-root separation and exact projected-residue polynomials with their nonzero determinant. Original input bytes and the scoped Pro review/receipt accompany it. These finite checks supplement the quantified ordinary proof; they do not prove its arbitrary-length or generic-design quantifiers.
+
+## 追加锚（本行以下为增补区）

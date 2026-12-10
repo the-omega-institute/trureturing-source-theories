@@ -1,0 +1,81 @@
+**Theorem 86.1 (Full oriented two-port fibre).** For any finite number of branches (86.1)–(86.2), the exact full matrix $T(z)$ on any nonempty open positive band identifies precisely the distinct oriented triples $(b,c,L)$ and their total weights $A_{b,c,L}=\sum a_j$. This holds for arbitrary rational relations among all half-lengths and for all $\eta\ge0$ with $\gamma>0$. Conversely these grouped data determine $T$. Individual labels, splits between identical triples, and microscopic load realizations remain unidentifiable by these boundary data.
+
+*Proof.* Compare two finite models and combine weights of each distinct oriented triple into one real signed coefficient. All their responses are analytic on the connected positive axis, so band equality continues along that axis. Choose rationally independent real numbers $\beta_1,\ldots,\beta_r$, after clearing rational coordinate denominators, so every half-length is $d=n_d\cdot\beta$ with $n_d\in\mathbb Z^r$. Set $X_i=e^{-\beta_i z}$. Then
+
+$$
+ q_d=X^{2n_d},\qquad
+ F_d=z\frac{1+q_d}{1-q_d},\qquad
+ G_d=\frac{2zX^{n_d}}{1-q_d}.
+ \tag{86.4}
+$$
+
+Distinct Laurent monomials give distinct real exponential rates. A finite relation between such exponentials with rational functions of $z$ as coefficients is impossible: extract its largest exponential, divide by the leading power of its nonzero rational coefficient, and let $z\to+\infty$. All smaller exponentials disappear and the leading term does not. Clearing denominators therefore promotes the comparison to a rational matrix identity over $\mathbb R(z)(X_1,\ldots,X_r)$. Only after obtaining that identity will we extend coefficient fields.
+
+Choose a largest physical half-length $L_0$ among the remaining triples. Write $2n_{L_0}=Nn_0$ with $n_0$ primitive and $N>0$. A unimodular Laurent-coordinate change gives $q_{L_0}=Y^N$. In these coordinates $X^{n_{L_0}}=Y^{N/2}$; indeed $N$ is even because $2n_{L_0}$ has even coordinates. Let $\xi$ be a primitive $N$th root of unity and put $k_0=\mathbb C(X_2',\ldots,X_r')$ for the transverse coefficient field.
+
+For $0<D<L_0$, specialization at $Y=\xi$ satisfies $q_D(\xi)\ne1$ in $k_0$. Otherwise its transverse exponents vanish and its $Y$ exponent is divisible by $N$, making $D$ an integer multiple of $L_0$. The same argument gives
+
+$$
+ q_{D_1}(\xi)=q_{D_2}(\xi),\quad 0<D_1,D_2<L_0
+ \quad\Longrightarrow\quad D_1-D_2\in L_0\mathbb Z
+ \quad\Longrightarrow\quad D_1=D_2.
+ \tag{86.5}
+$$
+
+Take a triple containing $L_0$. If its other half is $D<L_0$, clearing its hub denominator gives
+
+$$
+ K=L(z^2)(1-Y^N)(1-q_D)+2z(1-Y^Nq_D).
+$$
+
+At $(z,Y)=(0,\xi)$ this vanishes and $K_Y=-\gamma J(1-q_D(\xi))\ne0$, where $J=N\xi^{N-1}$. Formal implicit coefficient recursion over $k_0$ produces $\alpha\in k_0[[z]]$, with $\alpha(0)=\xi$ and
+
+$$
+ 1-q_{L_0}(\alpha)=-2z/\gamma+O(z^2).
+ \tag{86.6}
+$$
+
+The factors $1-q_{L_0}(\alpha)$ and $1-q_D(\alpha)$ are nonzero elements of $k_0((z))$. Thus this is a zero of the genuine hub denominator, not an added zero from clearing factors. If both halves are $L_0$, use instead
+
+$$
+ q_{L_0}(\alpha)=\frac{L(z^2)+2z}{L(z^2)-2z},\qquad
+ 1-q_{L_0}(\alpha)=-4z/\gamma+O(z^2),\qquad\alpha(0)=\xi.
+ \tag{86.7}
+$$
+
+There is again a unique such root with that constant term. Derivatives computed below show the hub zero is simple in both cases. The diagonal $F$ terms are regular in $Y$ at $\alpha$, since none of the factors $1-q_d(\alpha)$ vanishes. The rank-one numerator in (86.2) is nonzero, so each selected hub zero gives a genuine simple matrix pole. These are formal poles over $k_0((z))$, not poles on the positive physical axis.
+
+We classify every remaining triple with a pole at this same $Y=\alpha$. A triple with both halves shorter than $L_0$ has $F$ terms $O(z)$ there and hub denominator with nonzero constant $\gamma$; all its entries are regular. Every pole-sharing triple therefore contains $L_0$. A symmetric triple must have $L(z^2)=-2F_{L_0}(\alpha)$, identifying its load uniquely. For two asymmetric triples with shorter halves $D_1,D_2$ their vanishing denominators give
+
+$$
+ L_1(z^2)-L_2(z^2)=F_{D_2}(\alpha)-F_{D_1}(\alpha).
+$$
+
+The left side is even in $z$. The right side is $O(z)$ and its coefficient of $z$ is the difference of $(1+q_{D_i}(\xi))/(1-q_{D_i}(\xi))$. That fractional-linear map is injective. Its equality, followed by (86.5), forces $D_1=D_2$, and substitution then gives $L_1=L_2$. There are consequently at most three distinct pole-sharing types:
+
+$$
+ (L_0,D,L_A),\quad(D,L_0,L_A),\quad(L_0,L_0,L_S).
+ \tag{86.8}
+$$
+
+We do not require the symmetric type to have a disjoint pole from the asymmetric types.
+
+For an asymmetric type, (86.6) yields
+
+$$
+ G_{L_0}(\alpha)^2=\gamma^2+O(z),\quad G_D(\alpha)=O(z),\quad
+ \partial_Y(L+F_{L_0}+F_D)(\alpha)=\frac{\gamma^2J}{2z}+O(1).
+$$
+
+Here $\partial_YF_d=2z\,\partial_Yq_d/(1-q_d)^2$. For a symmetric type, (86.7) instead gives $G_{L_0}(\alpha)^2=\gamma^2/4+O(z)$ and denominator derivative $\gamma^2J/(4z)+O(1)$. Consequently the constant coefficients of the normalized residues, in the order (86.8), are
+
+$$
+ \frac1z\operatorname{Res}_{Y=\alpha}M
+ =-\frac2J E_{11}+O(z),\qquad
+ -\frac2J E_{22}+O(z),\qquad
+ -\frac1J\begin{pmatrix}1&1\\1&1\end{pmatrix}+O(z).
+ \tag{86.9}
+$$
+
+These three matrices are linearly independent, as the off-diagonal entry first forces the third coefficient to vanish, and then the two diagonals force the others. The rational comparison identity remains zero over $k_0((z))(Y)$, hence its residue at this formal algebraic point vanishes. Equation (86.9) kills the signed coefficient of every type sharing the pole. At least the initially chosen type is removed. Repeating with a largest remaining physical half-length terminates after finitely many steps and kills all coefficients. This proves the exact grouped fibre and its converse. The rational $L$ uniquely recovers its canonical coefficients as in Theorem 84.1, with no uniqueness assertion for an internal realization. $\square$
+

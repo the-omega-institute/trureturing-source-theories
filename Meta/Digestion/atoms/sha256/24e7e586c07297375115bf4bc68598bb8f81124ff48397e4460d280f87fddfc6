@@ -1,0 +1,24 @@
+**Theorem 86.3 (Generic $2D$ shifts identify every grouped model).** Fix a finite collection of full charts of dimensions at most the positive integer $D$, in either the equal-half class of §84 or the two-port class of Theorem 86.1. Fix any nonempty open positive interval $I$. For Lebesgue almost every tuple of $K=2D$ shifts in $I^K$, all shifts are distinct and their exact readings distinguish the canonical grouped data of every pair of models in the collection, simultaneously. Use one simultaneous-tip symmetric scalar at each shift in the equal-half class, or the full labelled matrix at each shift in the unequal-half class. The latter uses two unit tip injections per shift, hence $4D$ such injections. The charts need not be compact. The conclusion is a sufficient generic design count, not an optimal scalar count.
+
+*Proof.* Consider a pair of full chart types of dimensions $d_1,d_2\le D$. Normalize the sum of all branch weights in the two models to one by a single common positive scaling. The full charts admit this scaling freely, so the normalized pair has dimension
+
+$$
+ d=d_1+d_2-1\le2D-1.
+ \tag{86.10}
+$$
+
+This reduction preserves every equality condition: deembedding makes the readings into $S$ values and the branch sum is homogeneous in the weights. We do not scale raw $T$ values as if they were homogeneous. Restrictions to bounded or otherwise specified subsets are handled inside the same full charts.
+
+For a normalized pair with different grouped data, Theorem 84.1 or 86.1 says its discrepancy curve is nonzero. In the matrix case choose one of its three entries that is not identically zero; in the scalar case there is only one entry. Call it $f(\theta,z)$. It is jointly real analytic on the normalized chart and the positive interval. At any tuple where the complete data agree, each $z_i$ is a zero of this same selected nontrivial entry, of a finite order $m_i\ge1$.
+
+Fix an entry and a multiplicity tuple. At such a zero tuple the equations
+
+$$
+ \partial_z^{m_i-1}f(\theta,z_i)=0,\qquad
+ \partial_z^{m_i}f(\theta,z_i)\ne0
+$$
+
+give, by the implicit function theorem, local smooth graphs $z_i=g_i(\theta)$. Only the subset with that multiplicity tuple needs to lie on these graphs; no claim about the whole zero set through multiplicity changes is needed. Euclidean second countability gives a countable collection of graph neighbourhoods covering that subset. Projecting each graph to shift space gives a smooth image of a $d$-dimensional domain in $\mathbb R^K$. For $K>d$ this image has zero $K$-dimensional Lebesgue measure, by a countable cover by bounded domains with bounded derivatives. Countably many entries, multiplicity tuples and graph neighbourhoods, and finitely many chart pairs, still give a null exceptional set. It contains all bad designs for different grouped data; repeated-shift diagonals can also be added to it. Equal grouped data give identical responses by the physical formula. $\square$
+
+The full set of branch-count, load-order and mass-status patterns with full dimension at most $D$ is finite, so the theorem applies to that entire budget class. There is no assertion of a common finite design when the dimension budget is unbounded. Changing from $z$ to the physical Laplace shift $x=z^2$ preserves these null-set conclusions.
+
