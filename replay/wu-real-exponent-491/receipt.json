@@ -1,0 +1,21 @@
+{
+  "completed_utc": "2026-12-10T23:04:18.626303+00:00",
+  "command": "python3 -B check_exact.py",
+  "actual_exit_code": 0,
+  "stdout_file": "exact-output.json",
+  "validation": "Exact Laurent identities, all 32 residuals, signed CAR, rational continuum margins, critical-root bracket, real-exponent interval inclusion, negative certificate residual outside range; analytic proofs are in proof.txt.",
+  "additional_direct_check": "A separate direct Fraction evaluation from the uncentered physical cost agreed at six rational a anchors; these point checks are not the continuum argument.",
+  "independent_agent_or_Pro_review": false,
+  "proof_status": "Ordinary analytic proof with exact replay, ready for root review; no Lean or official acceptance claimed.",
+  "artifact_sha256": {
+    "proof.txt": "75b7d306ac0c0bff886335f85503f1d361d4a8abbe99c6530d3263d7586b1136",
+    "check_exact.py": "929c0bec2267a04fb96745c3da1999d5daf4defc6dfd3c30e331faa016e23c92",
+    "exact-output.json": "cd080a6cfff51dd9e8108c88bb8a53af08dd3f8c81646f4132b0832ea2964c05",
+    "source-evidence.json": "b5b91f8bd57c7314becff4b4f58e6167d73189a8a99d1402bc43f41140f7cbf9",
+    "source-excerpts.txt": "9ee712fe82c9743a8436408f05bb06cbe047cc4646f7f2162c55bab153e95db4",
+    "wu-v1.html": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "wu-arxiv-abs.html": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+    "final.txt": "37adf45759673b3e6917a671269c06e6dcc852b6829f7bce2eb549b4478499e4"
+  },
+  "cleanup": "No worktree created. No build, staging directory or disposable local cache remains. Official HTML and parsed excerpts retained as primary-source evidence."
+}

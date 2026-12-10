@@ -1,0 +1,954 @@
+{
+  "status": "PASS",
+  "arithmetic": "SymPy exact rational complex matrices",
+  "author_code_imported": false,
+  "physical_cases": 156,
+  "frames_per_anchor": 26,
+  "signed_CAR": true,
+  "direct_Lindblad_entropy_and_dual_agree": true,
+  "thermal_roots_symbolic": true,
+  "critical_root_Sturm": true,
+  "root_bracket_64_bisections": [
+    "348267621955139280021/46116860184273879040",
+    "278614097564111424017/36893488147419103232"
+  ],
+  "continuum_proof": "proof.txt and independent-review.txt; cases are supporting checks",
+  "cases": [
+    {
+      "a": "81/64",
+      "frame": "perm0123",
+      "inside": false,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm0132",
+      "inside": false,
+      "physical_T_deficit_over_g": "355421492745004863869/333643612676053876604928"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm0213",
+      "inside": false,
+      "physical_T_deficit_over_g": "31889017561583388917/57683888775251361792"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm0231",
+      "inside": false,
+      "physical_T_deficit_over_g": "30320786418710977780299491/48044680225351758231109632"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm0312",
+      "inside": false,
+      "physical_T_deficit_over_g": "203766389275728323542337641535459/161393227242768837506206871322624"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm0321",
+      "inside": false,
+      "physical_T_deficit_over_g": "680779641296625577985846212471759375/514869224631700709927493182114758656"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1023",
+      "inside": false,
+      "physical_T_deficit_over_g": "125276249249914769789/81455960125989715968"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1032",
+      "inside": false,
+      "physical_T_deficit_over_g": "2128740811329279650125/1384413330606032683008"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1203",
+      "inside": false,
+      "physical_T_deficit_over_g": "663066507019882018176489958609379/161393227242768837506206871322624"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1230",
+      "inside": false,
+      "physical_T_deficit_over_g": "30733641997934017641196749484826913475/6693299920212109229057411367491862528"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1302",
+      "inside": false,
+      "physical_T_deficit_over_g": "839639055820653175142947/199355519607268706353152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm1320",
+      "inside": false,
+      "physical_T_deficit_over_g": "10308910957949260172051711849411/2241572600594011632030650990592"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2013",
+      "inside": false,
+      "physical_T_deficit_over_g": "521992180016292570282547/375349064260560611180544"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2031",
+      "inside": false,
+      "physical_T_deficit_over_g": "261710670479734758805267/199355519607268706353152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2103",
+      "inside": false,
+      "physical_T_deficit_over_g": "192327361529820595724913809258652175/64358653078962588740936647764344832"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2130",
+      "inside": false,
+      "physical_T_deficit_over_g": "111794218632252492768734086996517591613347/34698066786379574243433620529077815345152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2301",
+      "inside": false,
+      "physical_T_deficit_over_g": "122548464420277026830494894513922575/57207691625744523325277020234973184"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm2310",
+      "inside": false,
+      "physical_T_deficit_over_g": "81789781286059010660131891927799930814371/34698066786379574243433620529077815345152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3012",
+      "inside": false,
+      "physical_T_deficit_over_g": "5235694032522403385346473110699233475/836662490026513653632176420936482816"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3021",
+      "inside": false,
+      "physical_T_deficit_over_g": "210539540432567942620463543405404531097507/34698066786379574243433620529077815345152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3102",
+      "inside": false,
+      "physical_T_deficit_over_g": "12011584942105419501099180439811/2241572600594011632030650990592"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3120",
+      "inside": false,
+      "physical_T_deficit_over_g": "495570640803777870925531/99677759803634353176576"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3201",
+      "inside": false,
+      "physical_T_deficit_over_g": "135117159751818846698650292330052034494371/34698066786379574243433620529077815345152"
+    },
+    {
+      "a": "81/64",
+      "frame": "perm3210",
+      "inside": false,
+      "physical_T_deficit_over_g": "2736679068315959691351183382303521475/743699991134678803228601263054651392"
+    },
+    {
+      "a": "81/64",
+      "frame": "dense_complex_householder",
+      "inside": false,
+      "physical_T_deficit_over_g": "5383093292490626842745413638815653031748929/6694558260597109105592474160828950998155264"
+    },
+    {
+      "a": "81/64",
+      "frame": "complex_cold_rotation",
+      "inside": false,
+      "physical_T_deficit_over_g": "4901938576811081073219795780556903/5586688635326613605984084007321600"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0123",
+      "inside": true,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0132",
+      "inside": true,
+      "physical_T_deficit_over_g": "196817966794562553/111696412672000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0213",
+      "inside": true,
+      "physical_T_deficit_over_g": "2871199987283331/3407872000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0231",
+      "inside": true,
+      "physical_T_deficit_over_g": "2037529547273100316851/2233928253440000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0312",
+      "inside": true,
+      "physical_T_deficit_over_g": "4127760994004099847219667/2628150886400000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm0321",
+      "inside": true,
+      "physical_T_deficit_over_g": "1046705729037272943924254607/646929448960000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1023",
+      "inside": true,
+      "physical_T_deficit_over_g": "70484923594562553/27269632000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1032",
+      "inside": true,
+      "physical_T_deficit_over_g": "70454073034562553/27262976000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1203",
+      "inside": true,
+      "physical_T_deficit_over_g": "13401575215768079813479667/2628150886400000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1230",
+      "inside": true,
+      "physical_T_deficit_over_g": "45168671133615948442680429891/8410082836480000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1302",
+      "inside": true,
+      "physical_T_deficit_over_g": "2933142086758332951/545259520000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm1320",
+      "inside": true,
+      "physical_T_deficit_over_g": "5005134144163297726371819/893571301376000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2013",
+      "inside": true,
+      "physical_T_deficit_over_g": "104607677233860336603/69810257920000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2031",
+      "inside": true,
+      "physical_T_deficit_over_g": "779273835379357491/545259520000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2103",
+      "inside": true,
+      "physical_T_deficit_over_g": "210424699225584649524254607/80866181120000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2130",
+      "inside": true,
+      "physical_T_deficit_over_g": "8910734369723628555726749578643/3364033134592000000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2301",
+      "inside": true,
+      "physical_T_deficit_over_g": "818603826129519752918291463/646929448960000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm2310",
+      "inside": true,
+      "physical_T_deficit_over_g": "76130535152808938886605096756931/57188563288064000000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3012",
+      "inside": true,
+      "physical_T_deficit_over_g": "6680708171949025465273449891/1051260354560000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3021",
+      "inside": true,
+      "physical_T_deficit_over_g": "20781216573581522912539549578643/3364033134592000000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3102",
+      "inside": true,
+      "physical_T_deficit_over_g": "5529100593847469908149819/893571301376000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3120",
+      "inside": true,
+      "physical_T_deficit_over_g": "1626511962086178741/272629760000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3201",
+      "inside": true,
+      "physical_T_deficit_over_g": "223847362839994170008525096756931/57188563288064000000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "perm3210",
+      "inside": true,
+      "physical_T_deficit_over_g": "32375522189385613137377789019/8410082836480000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "dense_complex_householder",
+      "inside": true,
+      "physical_T_deficit_over_g": "10694024592329559716576714491880129/11033818429390848000000000000000000"
+    },
+    {
+      "a": "25/16",
+      "frame": "complex_cold_rotation",
+      "inside": true,
+      "physical_T_deficit_over_g": "818603826129519752918291463/1579417600000000000000000000"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0123",
+      "inside": true,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0132",
+      "inside": true,
+      "physical_T_deficit_over_g": "2470061690305/1014701764902912"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0213",
+      "inside": true,
+      "physical_T_deficit_over_g": "11029819625/10319560704"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0231",
+      "inside": true,
+      "physical_T_deficit_over_g": "1124237540712235/1014701764902912"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0312",
+      "inside": true,
+      "physical_T_deficit_over_g": "16515309430037135/9669510936133632"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm0321",
+      "inside": true,
+      "physical_T_deficit_over_g": "4848225767884159375/2784819149606486016"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1023",
+      "inside": true,
+      "physical_T_deficit_over_g": "888115360705/247729923072"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1032",
+      "inside": true,
+      "physical_T_deficit_over_g": "887729049025/247669456896"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1203",
+      "inside": true,
+      "physical_T_deficit_over_g": "52666256953811855/9669510936133632"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1230",
+      "inside": true,
+      "physical_T_deficit_over_g": "15333592765241062975/2784819149606486016"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1302",
+      "inside": true,
+      "physical_T_deficit_over_g": "181902883115/30958682112"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm1320",
+      "inside": true,
+      "physical_T_deficit_over_g": "1949556884470831375/328763371828543488"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2013",
+      "inside": true,
+      "physical_T_deficit_over_g": "174438907223495/126837720612864"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2031",
+      "inside": true,
+      "physical_T_deficit_over_g": "330960778955/247669456896"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2103",
+      "inside": true,
+      "physical_T_deficit_over_g": "711358053764364175/348102393700810752"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2130",
+      "inside": true,
+      "physical_T_deficit_over_g": "202139844928516489535/100253489385833496576"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2301",
+      "inside": true,
+      "physical_T_deficit_over_g": "120376951747250575/309424349956276224"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm2310",
+      "inside": true,
+      "physical_T_deficit_over_g": "673027014774343015855/1704309319559169441792"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3012",
+      "inside": true,
+      "physical_T_deficit_over_g": "2022028928433977125/348102393700810752"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3021",
+      "inside": true,
+      "physical_T_deficit_over_g": "576952868855012786495/100253489385833496576"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3102",
+      "inside": true,
+      "physical_T_deficit_over_g": "2037449568803366275/328763371828543488"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3120",
+      "inside": true,
+      "physical_T_deficit_over_g": "507156057625/82556485632"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3201",
+      "inside": true,
+      "physical_T_deficit_over_g": "6778851844271722183855/1704309319559169441792"
+    },
+    {
+      "a": "9/4",
+      "frame": "perm3210",
+      "inside": true,
+      "physical_T_deficit_over_g": "1229455912772340175/309424349956276224"
+    },
+    {
+      "a": "9/4",
+      "frame": "dense_complex_householder",
+      "inside": true,
+      "physical_T_deficit_over_g": "335682192968029125789325/328825179342447254175744"
+    },
+    {
+      "a": "9/4",
+      "frame": "complex_cold_rotation",
+      "inside": true,
+      "physical_T_deficit_over_g": "4815078069890023/30217221675417600"
+    },
+    {
+      "a": "4",
+      "frame": "perm0123",
+      "inside": true,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "4",
+      "frame": "perm0132",
+      "inside": true,
+      "physical_T_deficit_over_g": "1994927/872628224"
+    },
+    {
+      "a": "4",
+      "frame": "perm0213",
+      "inside": true,
+      "physical_T_deficit_over_g": "27249/26624"
+    },
+    {
+      "a": "4",
+      "frame": "perm0231",
+      "inside": true,
+      "physical_T_deficit_over_g": "116761289/109078528"
+    },
+    {
+      "a": "4",
+      "frame": "perm0312",
+      "inside": true,
+      "physical_T_deficit_over_g": "259612781/153993216"
+    },
+    {
+      "a": "4",
+      "frame": "perm0321",
+      "inside": true,
+      "physical_T_deficit_over_g": "53125/30848"
+    },
+    {
+      "a": "4",
+      "frame": "perm1023",
+      "inside": true,
+      "physical_T_deficit_over_g": "717287/213044"
+    },
+    {
+      "a": "4",
+      "frame": "perm1032",
+      "inside": true,
+      "physical_T_deficit_over_g": "716975/212992"
+    },
+    {
+      "a": "4",
+      "frame": "perm1203",
+      "inside": true,
+      "physical_T_deficit_over_g": "13001899/2406144"
+    },
+    {
+      "a": "4",
+      "frame": "perm1230",
+      "inside": true,
+      "physical_T_deficit_over_g": "282495375/51331072"
+    },
+    {
+      "a": "4",
+      "frame": "perm1302",
+      "inside": true,
+      "physical_T_deficit_over_g": "1236087/212992"
+    },
+    {
+      "a": "4",
+      "frame": "perm1320",
+      "inside": true,
+      "physical_T_deficit_over_g": "5139312567/872628224"
+    },
+    {
+      "a": "4",
+      "frame": "perm2013",
+      "inside": true,
+      "physical_T_deficit_over_g": "153943889/109078528"
+    },
+    {
+      "a": "4",
+      "frame": "perm2031",
+      "inside": true,
+      "physical_T_deficit_over_g": "36329/26624"
+    },
+    {
+      "a": "4",
+      "frame": "perm2103",
+      "inside": true,
+      "physical_T_deficit_over_g": "133025/61696"
+    },
+    {
+      "a": "4",
+      "frame": "perm2130",
+      "inside": true,
+      "physical_T_deficit_over_g": "328979501/153993216"
+    },
+    {
+      "a": "4",
+      "frame": "perm2301",
+      "inside": true,
+      "physical_T_deficit_over_g": "34425/61696"
+    },
+    {
+      "a": "4",
+      "frame": "perm2310",
+      "inside": true,
+      "physical_T_deficit_over_g": "497887727/872628224"
+    },
+    {
+      "a": "4",
+      "frame": "perm3012",
+      "inside": true,
+      "physical_T_deficit_over_g": "304772175/51331072"
+    },
+    {
+      "a": "4",
+      "frame": "perm3021",
+      "inside": true,
+      "physical_T_deficit_over_g": "7042877/1203072"
+    },
+    {
+      "a": "4",
+      "frame": "perm3102",
+      "inside": true,
+      "physical_T_deficit_over_g": "5436773367/872628224"
+    },
+    {
+      "a": "4",
+      "frame": "perm3120",
+      "inside": true,
+      "physical_T_deficit_over_g": "1308727/212992"
+    },
+    {
+      "a": "4",
+      "frame": "perm3201",
+      "inside": true,
+      "physical_T_deficit_over_g": "53654693/13634816"
+    },
+    {
+      "a": "4",
+      "frame": "perm3210",
+      "inside": true,
+      "physical_T_deficit_over_g": "201432575/51331072"
+    },
+    {
+      "a": "4",
+      "frame": "dense_complex_householder",
+      "inside": true,
+      "physical_T_deficit_over_g": "1024922698613/1010176247808"
+    },
+    {
+      "a": "4",
+      "frame": "complex_cold_rotation",
+      "inside": true,
+      "physical_T_deficit_over_g": "1377/6025"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0123",
+      "inside": true,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0132",
+      "inside": true,
+      "physical_T_deficit_over_g": "483776039794873/436314112000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0213",
+      "inside": true,
+      "physical_T_deficit_over_g": "7621772863971/13312000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0231",
+      "inside": true,
+      "physical_T_deficit_over_g": "1420827669800698831/2181570560000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0312",
+      "inside": true,
+      "physical_T_deficit_over_g": "620551905078877477321/481228800000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm0321",
+      "inside": true,
+      "physical_T_deficit_over_g": "13313746892976935245967/9871360000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1023",
+      "inside": true,
+      "physical_T_deficit_over_g": "170754239794873/106522000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1032",
+      "inside": true,
+      "physical_T_deficit_over_g": "170677799794873/106496000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1203",
+      "inside": true,
+      "physical_T_deficit_over_g": "2020091501077547057321/481228800000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1230",
+      "inside": true,
+      "physical_T_deficit_over_g": "599596542947039415467571/128327680000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1302",
+      "inside": true,
+      "physical_T_deficit_over_g": "286989646062357/66560000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm1320",
+      "inside": true,
+      "physical_T_deficit_over_g": "1023670502011716612459/218157056000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2013",
+      "inside": true,
+      "physical_T_deficit_over_g": "384347232350963147/272696320000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2031",
+      "inside": true,
+      "physical_T_deficit_over_g": "708765954609391/532480000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2103",
+      "inside": true,
+      "physical_T_deficit_over_g": "3684962939613535245967/1233920000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2130",
+      "inside": true,
+      "physical_T_deficit_over_g": "123452076596664187682632889/38498304000000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2301",
+      "inside": true,
+      "physical_T_deficit_over_g": "20784801373626017213703/9871360000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm2310",
+      "inside": true,
+      "physical_T_deficit_over_g": "503923522961349109487106371/218157056000000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3012",
+      "inside": true,
+      "physical_T_deficit_over_g": "101219247382268365356321/16040960000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3021",
+      "inside": true,
+      "physical_T_deficit_over_g": "235415244276557754082632889/38498304000000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3102",
+      "inside": true,
+      "physical_T_deficit_over_g": "1189065520912417246959/218157056000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3120",
+      "inside": true,
+      "physical_T_deficit_over_g": "2699812208549407/532480000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3201",
+      "inside": true,
+      "physical_T_deficit_over_g": "853386318041351576987106371/218157056000000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "perm3210",
+      "inside": true,
+      "physical_T_deficit_over_g": "475869166609960188778139/128327680000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "dense_complex_householder",
+      "inside": true,
+      "physical_T_deficit_over_g": "301788962719876968931341469/368140032000000000000000000"
+    },
+    {
+      "a": "25/4",
+      "frame": "complex_cold_rotation",
+      "inside": true,
+      "physical_T_deficit_over_g": "20784801373626017213703/24100000000000000000000"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0123",
+      "inside": false,
+      "physical_T_deficit_over_g": "0"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0132",
+      "inside": false,
+      "physical_T_deficit_over_g": "3441456546103052645/12258876432427079696384"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0213",
+      "inside": false,
+      "physical_T_deficit_over_g": "59471421284104935/374019905797750784"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0231",
+      "inside": false,
+      "physical_T_deficit_over_g": "1156009069410446785891315/5933296193294706573049856"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0312",
+      "inside": false,
+      "physical_T_deficit_over_g": "235404384223057584772478738105/490556552843451099874011906048"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm0321",
+      "inside": false,
+      "physical_T_deficit_over_g": "101082492285854054658452741759375/194813843344599247047402471817216"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1023",
+      "inside": false,
+      "physical_T_deficit_over_g": "1170072121532991845/2992889754010517504"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1032",
+      "inside": false,
+      "physical_T_deficit_over_g": "1169517448901839205/2992159246382006272"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1203",
+      "inside": false,
+      "physical_T_deficit_over_g": "751584747196279188660238387225/490556552843451099874011906048"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1230",
+      "inside": false,
+      "physical_T_deficit_over_g": "4701713668350129642410730505948995/2532579963479790211616232133623808"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1302",
+      "inside": false,
+      "physical_T_deficit_over_g": "2189510153966739858135/1448205075248891035648"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm1320",
+      "inside": false,
+      "physical_T_deficit_over_g": "20294230840308731891714591595/11486861430218551925424521216"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2013",
+      "inside": false,
+      "physical_T_deficit_over_g": "109436990682444310451195/185415506040459580407808"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2031",
+      "inside": false,
+      "physical_T_deficit_over_g": "803160921338494149235/1448205075248891035648"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2103",
+      "inside": false,
+      "physical_T_deficit_over_g": "40052707007564592130932776575375/24351730418074905880925308977152"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2130",
+      "inside": false,
+      "physical_T_deficit_over_g": "28254563985960216490173943493656068985/14709224427890621549067076232087076864"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2301",
+      "inside": false,
+      "physical_T_deficit_over_g": "282007496281709163071583605370375/194813843344599247047402471817216"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm2310",
+      "inside": false,
+      "physical_T_deficit_over_g": "140840767913465979110675744466056298755/83352271758046855444713431981826768896"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3012",
+      "inside": false,
+      "physical_T_deficit_over_g": "944140349677593064183481703364515/316572495434973776452029016702976"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3021",
+      "inside": false,
+      "physical_T_deficit_over_g": "43732112415868056495336314612280673145/14709224427890621549067076232087076864"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3102",
+      "inside": false,
+      "physical_T_deficit_over_g": "24836037728688896835301438395/11486861430218551925424521216"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3120",
+      "inside": false,
+      "physical_T_deficit_over_g": "1381198866046589849525/724102537624445517824"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3201",
+      "inside": false,
+      "physical_T_deficit_over_g": "173403991064339418051891173075229393155/83352271758046855444713431981826768896"
+    },
+    {
+      "a": "121/16",
+      "frame": "perm3210",
+      "inside": false,
+      "physical_T_deficit_over_g": "4655983421672070226504936547259995/2532579963479790211616232133623808"
+    },
+    {
+      "a": "121/16",
+      "frame": "dense_complex_householder",
+      "inside": false,
+      "physical_T_deficit_over_g": "14754107012163795106923128405487875815/46885652863901356187651305489777557504"
+    },
+    {
+      "a": "121/16",
+      "frame": "complex_cold_rotation",
+      "inside": false,
+      "physical_T_deficit_over_g": "2256059970253673304572668842963/3804957877824204043894579527680"
+    }
+  ]
+}

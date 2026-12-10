@@ -1,0 +1,481 @@
+SIGNED WU AT THE ORIGINAL PHYSICAL FIELDS: AN EXPLICIT REAL-EXPONENT
+FULL-COMPLEX GIBBS-ORBIT EXTENSION AND ITS EXACT CERTIFICATE BOUNDARY
+11 December 2026
+
+Outcome.
+At the unchanged physical fields b=3 log 2 and B=12 log 2, the original
+two-CAR inequality (3.54) holds on the entire complex Gibbs isospectral
+orbit for every real exponent in [8/7,8]. More precisely, it holds on the
+larger closed interval defined in A below, approximately
+[1.131999482679,8.575787266011]. The latter decimal endpoints are only
+orientation; the theorem uses an exact algebraic definition. Equality is
+exactly the physical Gibbs state, or the positive scalar observable ray.
+The original signed jumps, rates, Gibbs density, entropy and cap are kept.
+There is also a uniform all-frame spectral tube over this exponent interval,
+using the previously published uniform local theorem. Its radius is
+existential, not an asserted numerical improvement to X.489.
+
+The proof is analytic. Its rational identities and margins are replayed by
+python3 -B check_exact.py; exact-output.json is the passing stdout. The
+checker does not numerically sample exponents or unitary frames.
+
+A. Exact theorem and physical normalization.
+
+Use warm coordinate first and the physical occupation basis |wc>. Put
+
+ e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+ d_M=diag(1,M)/(1+M), D=d_8 tensor d_4096.
+
+In reference order (e0,e1,e2,e3)=(|11>,|01>,|10>,|00>), these are
+
+ Jw=E10+E32, Jc=-E20+E31,
+ m=(8,1,1/512,1/4096), T=sum m=36873/4096,
+ D=diag(m)/T=diag(32768,4096,8,1)/36873.                 (A1)
+
+For J equal to the corresponding literal signed jump, set
+
+ K_J(X)={J*J,X}/2-J*XJ,
+ L_M=2 K_J/(1+M)+2M K_(J*)/(1+M), L=L_8+L_4096.        (A2)
+
+Let s>1, s'=s/(s-1), g=ss'/2, G=D^(1/(2s)), Y=GXG, S=Tr Y^s.
+The original homogeneous deficit, in ordinary traces, is
+
+ Delta_hom,s(X)=(ss'/4) Tr[Y^(s-1) G L(X) G]
+       -alpha_s {Tr(Y^s log Y^s)-S log S-Tr(Y^s log D)},
+ alpha_s=ss' sinh(B/(2s)) sinh(B/(2s'))/[B sinh(B/2)],
+ B=12 log 2.                                               (A3)
+
+For rho=Y^s/S write Delta_hom,s(X)=S Delta_s(rho). Thus Delta_s is
+the original density functional, not an independently chosen objective.
+
+Define
+
+ a=2^(3/s), t=a^4, v=a+8/a,
+ U(v)=1314-49v-9v^2-v^3,
+ Dpoly(v)=7927659-117809v-46089v^2-9281v^3.                (A4)
+
+Let v_* be the unique positive zero of U. Exactly,
+
+ 15/2 < v_* < 38/5,
+ a_-=(v_*-sqrt(v_*^2-32))/2, a_+=8/a_-,
+ s_+=3 log 2/log a_-, s_-=s_+/(s_+-1).                  (A5)
+
+THEOREM. For every real s>1 with v<=v_*, and every complex orthonormal
+frame (psi0,...,psi3), put rho=sum_i m_i |psi_i><psi_i|/T and
+
+ W_ij=|<psi_i,Jw psi_j>|^2, C_ij=|<psi_i,Jc psi_j>|^2.
+
+Then the following uniform estimate holds:
+
+ T Delta_s(rho) >= g [(1-W10)/50+(1-W32)/204800+C02/7] >= 0. (A6)
+
+Equality in Delta_s(rho)>=0 is equivalent to rho=D. The condition v<=v_*
+is exactly s in [s_-,s_+], and includes the full closed interval [8/7,8].
+For every positive invertible observable X whose normalized powered
+Gibbs sandwich (GXG)^s/Tr(GXG)^s has spectrum (A1), the original inequality
+(3.54), in this fixed two-CAR system, follows from (A6). Equality is X=cI,
+c>0. Positive scaling is unrestricted.
+
+The jumps in (A2) are the bare signed-CAR realization. To state the theorem
+in Wu's signed-Wick degree frame, conjugate by the diagonal occupation
+unitary C=diag(1,1,1,-1) in standard (00,01,10,11) order. It commutes with
+D; the original degree generator is Ad_C L Ad_C, as in the pinned all-real
+volume (15.2). Conjugation preserves (A3), the full complex spectral class
+and the scalar ray. Thus no unsigned or different physical generator is
+substituted. Below, C_ij always denotes the transition probability, not
+this diagonal conjugating unitary.
+
+B. Exact reduction to transitions at any real exponent.
+
+The normalized s-roots are x=(a,1,a^-3,a^-4): x_i^s=m_i, t^s=4096,
+a^s=8. In particular the state spectrum and actual fields do NOT change
+with s; only their s-root coordinates change.
+
+For mode parameter u (u=a or t), let M=u^s (M=8 or 4096). The modular
+identity GJG^-1=u^-1/2 J gives the exact directed energy cell, divided by g,
+
+ E_(s,u)(x,y)=[M x^s+y^s-u^(s-1)x^(s-1)y-u x y^(s-1)]/(1+M)
+             =(u x-y)[(u x)^(s-1)-y^(s-1)]/(1+M).         (B1)
+
+Indeed conjugating L_M by G gives {J*J,Y}/(1+M)+M{JJ*,Y}/(1+M)
+-2u J*YJ/(1+M)-2(M/u) JYJ*/(1+M). Contracting against
+(ss'/4)Y^(s-1) gives (B1). This includes both actual factor-two rates.
+
+The original coefficient implies, without logarithm approximation,
+
+ f_c=alpha_s B/g=(t-1)(4096-t)/(4095t),
+ f_w=alpha_s b/g=f_c/4.                                  (B2)
+
+Since rho and D are isospectral, their Tr(rho log rho) agree. Further
+log D=cI-b JwJw*-B JcJc*. The empty occupations at the Gibbs frame are
+(0,1,0,1) and (0,0,1,1), respectively. Consequently, with Phi=T Delta_s/g,
+
+ G^w_ij=E_(s,a)(x_i,x_j)-f_w m_i,
+ G^c_ij=E_(s,t)(x_i,x_j)-f_c m_i,
+ K=f_w(1+1/4096)+9f_c/4096,
+ Phi=K+sum_ij G^w_ij W_ij+sum_ij G^c_ij C_ij.              (B3)
+
+This is an identity for the actual entropy, not an entropy bound.
+
+Each CAR mode has the balances sum_j(V_ij+V_ji)=1, including double
+diagonal multiplicity. Let
+
+ k_u=(1+M-u^(s-1)-u)/(1+M)-f_u,
+ y_i^u=k_u m_i/2=G^u_ii/2,
+ R^u_ij=G^u_ij-y_i^u-y_j^u.                               (B4)
+
+Then sum_ij(y_i+y_j)V_ij=sum_i y_i. All R diagonal entries vanish.
+
+C. A real-exponent centered-cost sign lemma.
+
+For any s>1, u>1, gamma=1/(1+u^s), and f real, the homogeneous centered
+cost from (B4), at x=zy, equals y^s F(z), where
+
+ F(z)=A0 z^s-gamma u^(s-1)z^(s-1)-gamma u z+B0,
+ A0=[gamma(u^s-1+u^(s-1)+u)-f]/2,
+ B0=[gamma(1-u^s+u^(s-1)+u)+f]/2.                         (C1)
+
+At the thermal coefficient
+
+ phi_s(u)=(u-1)(u^(s-1)-1)/(u^s-1),                      (C2)
+
+one has F(1)=F(1/u)=0. With q=u^(s-1), the endpoint coefficients are
+
+ A0=gamma u q(u+q-2)/(uq-1)>0,
+ B0=gamma(2uq-u-q)/(uq-1)>0.                              (C3)
+
+There is exactly one critical point, a strict minimum, on z>0. For
+1<s<2, F''=(s-1)z^(s-3)[s A0 z+(2-s)gamma u^(s-1)]>0,
+and F' goes from negative infinity to positive values. For s>=2,
+
+ F'(z)/z^(s-2)=s A0 z-(s-1)gamma u^(s-1)-gamma u z^(2-s)
+
+is strictly increasing, because its derivative is
+s A0+(s-2)gamma u z^(1-s)>0. Its limiting signs are negative and positive.
+Thus the two displayed roots are the only ones, and
+
+ R_(s,u,phi)(x,y) has sign (x-y)(u x-y).                  (C4)
+
+The same unique-minimum proof applies whenever A0>0, without requiring
+B0>0. In particular, if f<phi_s(u), then A0 exceeds its positive thermal
+value. If also F(1/u)<0 and F(tau)>0 for 0<tau<1/u, F(z)>0 on 0<z<=tau
+and on z>1. This follows by the strict decrease/increase around the
+unique minimum and the ever-present root F(1)=0.
+
+Apply (C4) to the cold mode, since f_c=phi_s(t). As x0>x1>x2>x3>0,
+the cold centered signs are exactly:
+
+ negative at 10,21,32; zero on the diagonal and at 20,31;
+ positive at all six forward pairs i<j and at 30.           (C5)
+
+Write Rw10=-A, Rc10=-p, Rc21=-h, Rc30=u0. Homogeneity gives
+Rw32=-A/4096 and Rc32=-p/4096. To prove the warm sign assertion below,
+the needed exact expressions are
+
+ phi_s(a)-f_w=(9-v)^2(v^2+18v+211)/16380,
+ A=(9-v)^2(v^2+18v+211)/4680,
+ Rw21=(9-v)P(v)/2396160,
+ P(v)=73v^3+657v^2+7737v-63747.                            (C6)
+
+All are Laurent-polynomial identities in a, with v=a+8/a; (B1)-(B4)
+give them directly, and the checker verifies them as identities.
+For every s>1 one has 1<a<8 and 4sqrt(2)<=v<9. Since 28/5<4sqrt(2),
+P is increasing for v>0 and P(28/5)=1625461/125>0. Thus the thermal
+gap and Rw21 are positive. Also Rw10=-A<0, so the warm F(1/a)<0.
+Here tau=x2/x1=a^-3<1/a and F(tau)=Rw21>0. The last assertion of the
+lemma proves the complete warm sign pattern:
+
+ negative only at 10,32; zero on the diagonal;
+ strictly positive at all other off-diagonal pairs.        (C7)
+
+Indeed forward ratios are >1, and the other four reversed ratios are
+1/t,1/(at),a/t,1/t, all <=tau=a/t. No restriction to real frames or
+integer exponents has entered the argument.
+
+D. Universal common-frame constraints, retaining the cold minus sign.
+
+This section reuses and restates the polar lemma of Theory X.490.1,
+credited there to the supplied Pro direct answer. It is not a new
+independent Pro review. For every actual complex frame,
+
+ W_ij,C_ij>=0,
+ sum_j(W_ij+W_ji)=sum_j(C_ij+C_ji)=1,
+ W_ij+C_ij<=1,
+ 64W10+C21-2C30<=64.                                     (D1)
+
+The balances follow from J*J+JJ*=I. For complex coefficients z,w with
+|z|^2+|w|^2=1, the SIGNED cross-CAR identities give
+(zJw+wJc)*(zJw+wJc)+(zJw+wJc)(zJw+wJc)*=I, so this linear combination
+has norm <=1. Taking its scalar matrix coefficient and maximizing over
+(z,w) proves the joint directed cap in (D1).
+
+For completeness, put e0def=1-W10 and H=warm-full, L=warm-empty.
+If the H projection of psi0 is nonzero, normalize it to theta0 and put
+theta1=Jw theta0; choose the phase of psi1 to align its overlap with
+theta1. The two factors in W10=||P_H psi0||^2 |<psi1,theta1>|^2 are each
+>=1-e0def. Therefore
+
+ ||psi0-theta0||^2+||psi1-theta1||^2<=4e0def.
+
+If the H projection vanishes, e0def=1; choosing any theta0 in H and
+theta1=Jw theta0 gives the same bound, after phase alignment when possible.
+These two ideal vectors have form |1> tensor phi, |0> tensor phi.
+Let P project on their span. Completeness gives
+sum_(j=2,3)||P psi_j||^2=sum_(i=0,1)||(I-P)psi_i||^2<=2e0def.
+
+For Psi=[psi2 psi3] set B0=(I-P)Psi. Its polar decomposition extends
+to an isometry F from C^2 onto ran(I-P), even when B0 is singular: the
+kernel and cokernel have equal dimensions. Set [theta2 theta3]=F.
+Then F*Psi=|B0| and
+
+ sum_(j=2,3)||psi_j-theta_j||^2
+ =2Tr(I-|B0|)<=2Tr(I-|B0|^2)<=4e0def.
+
+Hence sum_i||psi_i-theta_i||^2<=8e0def. Choose phi_perp orthogonal to
+phi. In bases (theta0,theta1) and (|1> tensor phi_perp,|0> tensor phi_perp),
+the off-plane cold map is b0 diag(-1,1), b0=<phi_perp,e phi>.
+The basis (theta2,theta3) differs from the latter by a complex 2x2
+unitary Q. Equal moduli of the off-diagonal entries of Q imply
+
+ |<theta2,Jc theta1>|=|<theta3,Jc theta0>|.
+
+Thus, since ||Jc||=1,
+|sqrt(C21)-sqrt(C30)|<=sum_i||psi_i-theta_i||<=sqrt(32e0def).
+Squaring sqrt(C21)<=sqrt(C30)+sqrt(32e0def) with (r+t)^2<=2r^2+2t^2
+proves the last row of (D1), including e0def=0. Both complex phases
+and the literal cold minus sign have been retained.
+
+E. Exact scalar range, positive dual and equality.
+
+Besides (C6), direct substitution in (B1)-(B4) gives
+
+ p=8(9-v)(73v^3+72v^2-1688v-1152)/2396745,
+ h=(9-v)(v^3+9v^2+49v-144)/2396745,
+ u0-2h=(9-v)U(v)/2396745,
+ d4:=A-p-64h=(9-v)Dpoly(v)/19173960,
+ d5:=(A-p)/4096,
+ Rc02=Z0(4097-Z0)/2097664,
+ Z0=t+4096/t=v^4-32v^2+128.                              (E1)
+
+These again are exact Laurent-polynomial identities, not fitted formulas.
+The cold sign lemma already proves p,h>0. U is strictly decreasing for
+v>0; U(15/2)=147/8>0, U(38/5)=-2152/125<0. This proves existence,
+uniqueness and the exact bracket for v_* in (A5).
+Throughout 4sqrt(2)<=v<=v_*, U>=0 and v<38/5. Dpoly is decreasing for
+positive v and Dpoly(38/5)=37009213/125>0. Therefore
+
+ d4 > (7/5)(37009213/125)/19173960
+      =259064491/11983725000 >1/50,
+ d5=(d4+64h)/4096 >1/204800.                             (E2)
+
+Also Z0>=128, since t*(4096/t)=4096. The polynomial Z0(v) is increasing
+for v>=4sqrt(2), and Z0(38/5)=1009936/625. Thus
+
+ Rc02 >128(4097-1009936/625)/2097664
+       =91217/602500 >1/7.                               (E3)
+
+Use just five upper rows: W10+C10<=1, W32+C32<=1,
+64W10+C21-2C30<=64, W10<=1, W32<=1. Give them nonnegative slack
+multipliers p, q=p/4096, h, d4, d5. With the eight balance multipliers
+y from (B4), the residuals S=R+B^T(p,q,h,d4,d5) are:
+
+ warm: S10=S32=0; all others equal Rw;
+ cold: S10=S21=S32=0; S30=u0-2h; all others equal Rc.       (E4)
+
+Every residual is nonnegative by (C5),(C7),(E1). To verify the constant
+without any approximation, the Gibbs frame has W10=W32=C20=C31=1
+and all other transitions zero. Both its energy and entropy vanish;
+Rc20=Rc31=0, Rw10=-A, Rw32=-A/4096. Consequently
+
+ K+sum_i(y_i^w+y_i^c)=A(1+1/4096)
+                     =p+q+64h+d4+d5.                   (E5)
+
+The replay checks this as a Laurent identity as well. The complete dual
+identity, with no leftover constant, is
+
+ Phi=sum_ij Sw_ij W_ij+sum_ij Sc_ij C_ij
+   +p(1-W10-C10)+q(1-W32-C32)
+   +h(64-64W10-C21+2C30)
+   +d4(1-W10)+d5(1-W32).                                (E6)
+
+All terms are nonnegative on every actual complex frame. Retain the
+last two terms and Sc02 C02, and apply (E2)-(E3), to prove (A6).
+This remains valid at v=v_*: only Sc30 is allowed to become zero there.
+
+If Delta_s=0, (A6) forces W10=W32=1 and C02=0. The first two
+equalities and equality in contraction/Cauchy-Schwarz force, up to
+independent column phases,
+
+ psi0=|1> tensor phi, psi1=|0> tensor phi,
+ psi2=|1> tensor chi, psi3=|0> tensor chi,
+
+where (phi,chi) is a complex orthonormal cold basis. Write
+phi=alpha0|1>+beta0|0>. Two-dimensional unitarity gives
+|<1,chi>|^2=|beta0|^2, and the literal signed cold jump gives
+C02=|<phi,e chi>|^2=|beta0|^4. Thus phi is cold-full, chi cold-empty,
+and rho=D. Conversely the Gibbs frame has deficit zero. In the
+observable variables rho=D gives Y=S^(1/s)D^(1/s), hence X=S^(1/s)I.
+
+Finally, a decreases strictly from 8 to 1 as s goes from 1 to infinity.
+The inequality a+8/a<=v_* is equivalent to a_-<=a<=a_+, proving (A5).
+Conjugacy sends s to s' and a to 8/a, so the interval is closed under it.
+To check inclusion of [8/7,8] without decimal approximations, let
+al=22/17 and au=68/11. Exactly al*au=8, al^8<8, and
+
+ al+8/al=au+8/au=1398/187<15/2<v_*.
+
+For s in [8/7,8], a lies between 2^(3/8) and 8/2^(3/8), a subinterval
+of [al,au]. Convexity of a+8/a bounds its maximum there by the endpoint
+value 1398/187. This proves the claimed closed real-exponent interval.
+
+F. Spectral extension and sharpness, with inherited inputs identified.
+
+UNIFORM SPECTRAL TUBE. There exists delta>0 such that for every
+s in [s_-,s_+], every faithful trace-one density rho, and its descending
+eigenvalues lambda_i, the condition
+
+ max_i |lambda_i-m_i/T|<delta                              (F1)
+
+implies Delta_s(rho)>=0, with equality exactly at rho=D. This is an
+all-eigenframe statement, including orientations far from the state D.
+
+Proof. Use the pinned all-real volume, Theorem 15.1, with n=2, exponent
+band [s_-,s_+], B=12 log 2 and these actual fields. It supplies a common
+local observable neighborhood of the Gibbs ray, strict off that ray.
+If (F1) admitted no uniform radius, choose s_n in this compact interval
+and non-Gibbs rho_n with Delta_(s_n)(rho_n)<=0, whose spectra approach
+the fixed Gibbs spectrum. A subsequence of s_n and of their complex
+ordered eigenframes converges. Positivity of the limiting spectrum and
+continuity of the original functional put the limit on the nonpositive
+Gibbs orbit. The theorem in A forces the limiting state to be D.
+
+Then X_n=D^(-1/(2s_n)) rho_n^(1/s_n) D^(-1/(2s_n)) tends to I;
+its normalization X_n/Tr(D X_n) also tends to I. The inherited uniform
+local theorem gives strictly positive deficit for all late non-Gibbs
+members, contradiction. Shrink delta below half the smallest Gibbs
+eigenvalue to ensure faithfulness also when it is not separately assumed.
+The radius here is existential; no numerical spectral-width claim is made.
+
+SHARPNESS. Take the warm Gibbs basis and rotate only the cold basis by
+phi_theta=cos(theta)|1>+sin(theta)|0>,
+chi_theta=-sin(theta)|1>+cos(theta)|0>. Put z=sin^2(theta).
+Then W10=W32=1, Cii=z(1-z), C20=C31=(1-z)^2,
+C02=C13=z^2. From the centered functional,
+
+ Delta_s(rho_theta)=g Z0(4097-Z0)/(4097^2) z^2,
+ D_rel(rho_theta||D)=B*(4095/4097) z.                     (F2)
+
+The coefficient is strictly positive for every finite s>1. Thus the
+energy/relative-entropy ratio tends to alpha_s as theta tends to zero.
+No larger coefficient works even on the claimed full-frame orbit.
+This recovers Wu's one-mode sharpness mechanism and the repository's
+cold quartic law; those are inherited, not claimed as new discoveries.
+Its role here is to verify the precise coefficient on the new exponent
+family. Exact conjugate-exponent invariance at fixed density is likewise
+already in VIII.459.6 and main WuConjugateExponentEnergy; the checker
+independently verifies a->8/a invariance of every transition cost here.
+
+G. First exact failure of this certificate, not of the physical inequality.
+
+For s>1 one always has 4sqrt(2)<=v<9. The scalar warm signs in C hold
+throughout that full range. The first residual obstruction leaving the
+connected range v<=v_* is precisely
+
+ Sc30=u0-2h=(9-v)U(v)/2396745.                            (G1)
+
+It is negative immediately when v>v_*. The d4 slack stays positive at
+least through v=38/5, since Dpoly(38/5)>0, so this identifies the first
+failure rather than merely displaying an arbitrary failed test.
+
+For an explicit exact witness to the failed certificate, choose a=5/4,
+s=3 log 2/log(5/4), keeping the SAME actual fields, cap and Gibbs density.
+Then v=153/20 and
+
+ U(v)=-281997/8000,
+ Sc30=-845991/42608800000<0.                              (G2)
+
+All other scalar sign tests still pass at this point. These are costs
+normalized by g, exactly as in B-E. A negative dual residual invalidates
+this particular nonnegative decomposition; it is not a realized negative
+deficit. Indeed the physical cold-flip frame at the same exponent has
+
+ Delta_s/g=103953410791301439/429706470400000000>0.
+
+The replay checks both facts exactly. There is no counterexample to Wu
+in this packet, and no claim that v_* is a boundary of physical truth.
+It is the exact connected positivity range of the displayed residual
+certificate with these inherited five rows and chosen multipliers.
+
+H. Sources, overlap, evidence and scope.
+
+On 11 December 2026 this session fetched https://arxiv.org/abs/2610.33686
+and https://arxiv.org/html/2610.33686v1 directly. The live abstract page
+lists only v1, submitted 24 October 2026. The downloaded official HTML
+has SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892,
+matching the pinned primary source. See source-evidence.json, the retained
+HTML and source-excerpts.txt for actual bytes and exact statement excerpts.
+
+Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, supplies (2.2),(2.4),
+the physical signed-spin model (3.20)-(3.27), the one-qubit theorem 3.1,
+Conjecture 3.14 and Remark 3.15, especially (3.53)-(3.55).
+The original conjecture quantifies over q-Araki-Woods OU semigroups with
+bounded A, all 1<p<=r<infinity, and the iff threshold
+exp(-2t)<=B_p(beta)/B_r(beta), beta=log||A||. Here
+B_p(beta)=sinh(beta/(2p'))/sinh(beta/(2p)), B_p(0)=p-1.
+The sufficient program (3.54) quantifies over EVERY finite signed-spin
+system, EVERY commutation-sign choice, EVERY 1<s<infinity, EVERY positive
+invertible input, with 1<=mu_j^4<=exp(beta). Wu already proves the crossing
+range p<=2<=r (Theorem 3.12), the sharp 2-logarithmic Sobolev inequality,
+and the tracial case. In particular s=2 is an inherited positive case.
+None of these is claimed anew.
+
+Theory was read at the requested unchanged pin
+63a3e9fc7fc0e0445a585a5aa36f9329e873ff51. The most direct inputs are
+ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+sections 488-490, especially the five-row identity and universal complex
+polar lemma 490.1, and the supplied wu-direct-rectangle manuscript.
+The original Pro proof contribution there is credited, not represented
+as a review of the new real-exponent argument. The new work in this
+packet is the general centered-cost sign argument, fixed-physical-field
+Laurent reduction, invariant v, exact real-exponent range and obstruction,
+and their analytic assembly and replay. No Pro/sshx consultation occurred.
+
+Targeted overlap checks also read the all-real repeated-middle volume
+(Theorems 4.4,6.1,7.1,15.1 and their stated scope), VIII.459.1/459.6,
+and the main repository's WuAlignedRealPowerOrbit,
+WuConjugateExponentEnergy, WuCubicSpectralCertificate and
+WuCubicThermalBasis. The repeated-middle and two-level theorems do not
+have the four distinct eigenvalues (A1); the aligned real-power module
+interpolates a restricted physical frame family. Conjugate transport is
+already available. The cubic spectral module is exponent three with its
+own certificate spectrum and premises. Equal-actual-odds and local
+near-equal-field theorems retain their hypotheses; these actual biases
+are unequal by a factor of four. All-real Theorem 15.1 is an inherited
+local state theorem, not full-orbit positivity on the present exponent
+interval. X.490 proves a moving cubic box, including the field pair here,
+and its qualitative spectral tube; it does not quantify over this real
+exponent interval. The new theorem overlaps its cubic slice, the
+already available conjugate slice s=3/2, Wu's s=2 result, and earlier
+local neighborhoods in exponent near two. No claim of disjointness from
+every earlier sufficient sector or an exhaustive literature priority
+search is made.
+
+Targeted Mathlib searches in Analysis and Probability found no Wu,
+q-Araki-Woods, signed-spin hypercontractivity or logarithmic Sobolev
+theorem supplying this result. Matrix spectral calculus, real powers,
+traces and norm tools are existing infrastructure, not a claim that
+the present theorem is absent from every possible external library.
+
+The full arbitrary physical four-root problem, all fields, all exponents,
+all mode counts and signs, and the unrestricted norm/time equivalence of
+3.14 remain open here. In particular, a spectral family of inputs is not
+automatically invariant along the semigroup and does not establish its
+global p-to-r operator norm. This packet gives an actual non-cubic sector
+of the original (3.54), not a replacement conjecture with weaker
+quantifiers relabeled as the original.
+
+Everything was written in the requested directory. Shared Theory and
+main checkouts were read only. No new worktree, Lean invocation, remote
+write or Markdown report was made. The only downloads retained are the
+primary-source HTML evidence; no build or disposable staging tree remains.

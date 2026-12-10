@@ -1,0 +1,83 @@
+{
+  "checked_utc": "2026-12-10T23:01:59.605957+00:00",
+  "primary_source": {
+    "author": "Jinsong Wu",
+    "arxiv_id": "2610.33686",
+    "live_abstract_url": "https://arxiv.org/abs/2610.33686",
+    "official_html_url": "https://arxiv.org/html/2610.33686v1",
+    "versions_listed_by_live_page": [
+      "v1"
+    ],
+    "abstract_sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+    "html_sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "matches_pinned_html_sha256": true,
+    "parsed_sections": [
+      "S2.E2",
+      "S2.E4",
+      "S3.E20",
+      "S3.E21",
+      "S3.E24",
+      "S3.E25",
+      "S3.E26",
+      "S3.E27",
+      "S3.Thmtheorem12",
+      "S3.Thmtheorem14",
+      "S3.Thmtheorem15"
+    ]
+  },
+  "theory": {
+    "root": "/Users/macstudio/omega/trureturing-source-theories",
+    "fixed_head": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+    "read_file_sha256": {
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": "2f4d1b0b7e05c9de211df44ff5cfd6eb8338ce3393138d9cd6d7f9d1af928f21",
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899",
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    }
+  },
+  "main_overlap": {
+    "root": "/Users/macstudio/omega/trureturing",
+    "observed_head": "d5f55db26f41603826705217e1f52c5ace2be850",
+    "read_file_sha256": {
+      "D5/S3/Quantum/Semigroups/WuConjugateExponentEnergy.lean": "c71804052b16e365c63e79a843851d44067dd1ab9cbe1a38561df3de595e9b7e",
+      "D5/S3/Quantum/Semigroups/WuAlignedRealPowerOrbit.lean": "aefbd709dcb6f20965c05c4c26281315b3db51a258435e4c128921762e5a5485",
+      "D5/S3/Quantum/Semigroups/WuCubicSpectralCertificate.lean": "b82c88deb3b16cd069bc2208945f9962a0ad28660266d6f6983d2e6356a956ff",
+      "D5/S3/Quantum/Semigroups/WuCubicOccupationEnvelope.lean": "94e7fac222211a93ad3dc9be0e6dd7c73739c8880282b3f7d38fae682b1568f2",
+      "D5/S3/Quantum/Semigroups/WuCubicThermalBasis.lean": "02c56f56c1945577209863bc37934fca6fbe184ea41bec8f4f29df9b7c39000c",
+      "D5/S3/Quantum/Semigroups/WuPhysicalHighHigh.lean": "15804c060ba4cb32d0a0da9ba7dd84272bab61f2c9d55a0d9cb15152c90033f5"
+    },
+    "mathlib_manifest_entry": [
+      {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "type": "git",
+        "subDir": null,
+        "scope": "leanprover-community",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "name": "mathlib",
+        "manifestFile": "lake-manifest.json",
+        "inputRev": "v4.35.0",
+        "inherited": false,
+        "configFile": "lakefile.lean"
+      }
+    ]
+  },
+  "overlap_conclusions": [
+    "X.490: actual cubic moving-Gibbs full orbit, direct five-row certificate, polar row, stability, qualitative spectral tube; all reused with attribution.",
+    "VIII.459.1 is an attained signed/unsigned phase comparison, not unconditional deficit positivity; VIII.459.6 already has conjugate-exponent transport.",
+    "All-real Theorem 4.4 has repeated middle roots; Theorem 15.1 is uniform locally near the Gibbs state/ray and is the inherited input for the tube.",
+    "Main WuConjugateExponentEnergy has fixed-density conjugate symmetry; WuAlignedRealPowerOrbit has a restricted frame interpolation.",
+    "Main WuCubicSpectralCertificate is cubic at roots (64,81,82,101), mass 2375254 and temperature 3 log(9/8); it is not this physical Gibbs spectrum.",
+    "Targeted Mathlib Analysis/Probability search for hypercontract, Araki.Woods, logarithmic Sobolev, log.Sobolev and CAR algebra returned no matching files; this is not an exhaustive library or literature claim."
+  ],
+  "claims": {
+    "new": "All-complex full physical Gibbs orbit at unchanged fields (3 log 2,12 log 2), for the explicit closed real-exponent range v<=v_star, including [8/7,8].",
+    "additional": "Uniform all-frame spectral tube by inherited local theorem; exact first residual obstruction of this certificate.",
+    "not_claimed": "Arbitrary input spectra, all physical fields, all modes/signs/exponents, full Conjecture 3.14, a physical negative example, kernel/Lean verification, independent Pro review."
+  },
+  "workspace_constraints": {
+    "writes_only_in_requested_directory": true,
+    "new_worktree": false,
+    "lean_invoked": false,
+    "remote_writes": false,
+    "new_markdown": false
+  }
+}

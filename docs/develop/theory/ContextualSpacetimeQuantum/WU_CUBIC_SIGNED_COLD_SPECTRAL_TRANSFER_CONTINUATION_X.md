@@ -1454,3 +1454,240 @@ Both need only Python's standard library. The first reports PASS for all 512 clo
 Outside the spectral tube, arbitrary four-root spectra still introduce an additional spectral entropy term; the thermal zeros, exact dual constant and charge scalings used here need not persist. The field pairs outside $\mathcal K$, other exponents, more modes and Wu's unrestricted Conjecture 3.14 remain outstanding. Existing historical claims and ledger dispositions are preserved.
 
 ## 追加锚（本行以下为增补区）
+
+## 491. Original signed Wu at fixed physical fields on a closed real exponent band
+
+This append follows §490 at the unchanged audit pin `63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. It extends the fixed point $(r,R)=(2,16)$ of that cubic theorem to a closed interval of real exponents, keeping the actual fields $(b,B)=(3\log2,12\log2)$ and the same Gibbs spectrum. It changes no earlier statement or ledger disposition. The complete supplied [author proof](../../../../replay/wu-real-exponent-491/proof.txt), [independent audit](../../../../replay/wu-real-exponent-491/independent-review.txt), and [artifact manifest](../../../../replay/wu-real-exponent-491/provenance.json) specify the contributions and evidence. Existing request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) remains the registration thread; this is an additional real exponent sector, not completion of that request's other sectors.
+
+### 491.1. Physical normalization and the real power sign argument
+
+Use the warm-first occupation basis and the reference order $(e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ of §490.1. The literal signed jumps, actual odds, and density are
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\\
+m=(8,1,1/512,1/4096),\qquad T=36873/4096,\\
+D=\operatorname{diag}(m)/T=\operatorname{diag}(32768,4096,8,1)/36873,\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_M=\frac{2K_J+2M K_{J^*}}{1+M},\qquad L=L_8+L_{4096}.
+\tag{491.1}
+\end{gathered}
+$$
+
+For $s>1$, put $s'=s/(s-1)$, $g=ss'/2$, $G=D^{1/(2s)}$, $Y=GXG$, and $S=\operatorname{Tr}Y^s$. The homogeneous original deficit is
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{hom},s}(X)
+&=\frac{ss'}4\operatorname{Tr}(Y^{s-1}GL(X)G)
+-\alpha_s\{\operatorname{Tr}(Y^s\log Y^s)-S\log S-\operatorname{Tr}(Y^s\log D)\},\\
+\alpha_s&=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},\qquad B=12\log2.
+\end{aligned}
+\tag{491.2}
+$$
+
+For $\rho=Y^s/S$, define $\Delta_s$ by $\Delta_{\mathrm{hom},s}(X)=S\Delta_s(\rho)$. Thus both the Gibbs subtraction and the mass subtraction are retained. These are Wu v1 (2.2), (2.4), (3.54) and (3.55), with the original factor-two rates. In the standard tensor order $00,01,10,11$, the diagonal unitary $C_{\mathrm{Wick}}=\operatorname{diag}(1,1,1,-1)$ commutes with $D$. The all-real volume's (15.2) identifies Wu's signed-Wick degree generator as $\operatorname{Ad}_{C_{\mathrm{Wick}}}L\operatorname{Ad}_{C_{\mathrm{Wick}}}$. This conjugation preserves the whole complex spectral class, (491.2), and the scalar equality ray. Below $C_{ij}$ denotes a transition probability, not this unitary.
+
+Set
+
+$$
+a=2^{3/s},\qquad t=a^4,\qquad v=a+8/a,\qquad
+x=(a,1,a^{-3},a^{-4}).
+\tag{491.3}
+$$
+
+Here $x_i^s=m_i$, $a^s=8$, $t^s=4096$: these are unnormalized roots of a fixed spectrum, rather than moving physical fields. For either $(u,M)=(a,8)$ or $(t,4096)$ the modular identity $GJG^{-1}=u^{-1/2}J$ gives the directed energy cell divided by $g$,
+
+$$
+E_{s,u}(x,y)=\frac{Mx^s+y^s-u^{s-1}x^{s-1}y-u x y^{s-1}}{1+M}
+=\frac{(ux-y)((ux)^{s-1}-y^{s-1})}{1+M}.
+\tag{491.4}
+$$
+
+Indeed the conjugated generator is $\{J^*J,Y\}/(1+M)+M\{JJ^*,Y\}/(1+M)-2uJ^*YJ/(1+M)-2(M/u)JYJ^*/(1+M)$; contraction with $(ss'/4)Y^{s-1}$ yields (491.4). The hyperbolic coefficient, without rounding logarithms, gives
+
+$$
+f_c=\alpha_s B/g=\frac{(t-1)(4096-t)}{4095t},\qquad f_w=\alpha_s b/g=f_c/4.
+\tag{491.5}
+$$
+
+For any complex orthonormal frame $\Psi$, put $\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|$, $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$ and $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$. Since this spectrum equals that of $D$, the two spectral logarithm traces agree. Also $\log D=cI-bJ_wJ_w^*-BJ_cJ_c^*$, with reference empty occupations $(0,1,0,1)$ and $(0,0,1,1)$. Consequently the exact functional, including the entropy, is
+
+$$
+\begin{gathered}
+\Phi:=T\Delta_s(\rho_\Psi)/g=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij},\\
+G^w_{ij}=E_{s,a}(x_i,x_j)-f_wm_i,\qquad
+G^c_{ij}=E_{s,t}(x_i,x_j)-f_cm_i,\\
+K=f_w(1+1/4096)+9f_c/4096.
+\tag{491.6}
+\end{gathered}
+$$
+
+For one mode write $k=(1+M-u^{s-1}-u)/(1+M)-f$, $y_i=km_i/2=G_{ii}/2$, and $R_{ij}=G_{ij}-y_i-y_j$. All diagonal $R_{ii}$ vanish. The CAR balances give $\sum_{ij}(y_i+y_j)V_{ij}=\sum_i y_i$, including twice the diagonal. Thus this centering subtracts exactly a constant.
+
+**Lemma 491.1 (centered real power signs).** For $s>1$, $u>1$, and $f=\phi_s(u):=(u-1)(u^{s-1}-1)/(u^s-1)$, the homogeneous centered cost has the sign of $(x-y)(ux-y)$ for positive $x,y$. For the warm coefficient $f_w$ in (491.5), its only negative entries on (491.3) are $10,32$; every other off-diagonal entry is strictly positive. For the cold coefficient $f_c$, the negative entries are exactly $10,21,32$, the off-diagonal zeros are $20,31$, and all remaining off-diagonal entries are positive.
+
+**Proof.** Write $x=zy$, $\gamma=(1+u^s)^{-1}$, and express the centered cost as $y^sF(z)$, where
+
+$$
+\begin{gathered}
+F(z)=A_0z^s-\gamma u^{s-1}z^{s-1}-\gamma uz+B_0,\\
+A_0=\tfrac12\{\gamma(u^s-1+u^{s-1}+u)-f\},\quad
+B_0=\tfrac12\{\gamma(1-u^s+u^{s-1}+u)+f\}.
+\tag{491.7}
+\end{gathered}
+$$
+
+At $f=\phi_s(u)$ one has $F(1)=F(1/u)=0$. With $q=u^{s-1}>1$,
+
+$$
+A_0=\frac{\gamma uq(u+q-2)}{uq-1}>0,\qquad
+B_0=\frac{\gamma(2uq-u-q)}{uq-1}>0.
+\tag{491.8}
+$$
+
+For $1<s<2$, $F''=(s-1)z^{s-3}[sA_0z+(2-s)\gamma u^{s-1}]>0$, and $F'$ has negative and positive limiting signs. For $s\ge2$, $F'(z)/z^{s-2}=sA_0z-(s-1)\gamma u^{s-1}-\gamma uz^{2-s}$ is strictly increasing, with derivative $sA_0+(s-2)\gamma uz^{1-s}>0$, and again opposite limiting signs. This includes $s=2$. Therefore $F$ has one critical point, a strict minimum; the two displayed roots are its only roots. This proves the thermal sign assertion and, with $u=t$, the cold pattern.
+
+The same one-minimum argument works whenever $A_0>0$, without requiring $B_0>0$. If $f<\phi_s(u)$, then $A_0$ exceeds its thermal value. If additionally $F(1/u)<0$ and $F(\tau)>0$ for $0<\tau<1/u$, the unique-minimum structure and $F(1)=0$ imply positivity on $0<z\le\tau$ and $z>1$.
+
+For the warm mode direct Laurent identities give
+
+$$
+\begin{gathered}
+\phi_s(a)-f_w=\frac{(9-v)^2(v^2+18v+211)}{16380},\qquad
+A:=-R^w_{10}=\frac{(9-v)^2(v^2+18v+211)}{4680},\\
+R^w_{21}=\frac{(9-v)P(v)}{2396160},\qquad
+P(v)=73v^3+657v^2+7737v-63747.
+\tag{491.9}
+\end{gathered}
+$$
+
+For every finite $s>1$, $1<a<8$ and $4\sqrt2\le v<9$. The polynomial $P$ is increasing on $v>0$, and $P(28/5)=1625461/125>0$, with $28/5<4\sqrt2$. Thus the gap and $R^w_{21}$ are positive, while $R^w_{10}=-A<0$. Apply the preceding argument with $\tau=a^{-3}<1/a$. All forward ratios exceed one, and the other reversed ratios at $20,30,21,31$ are $1/t,1/(at),a/t,1/t$, all at most $\tau$. Finally homogeneity gives $R^w_{32}=-A/4096$. This proves the complete warm pattern for all finite real $s>1$. $\square$
+
+### 491.2. The algebraic endpoint certificate and Gibbs-only equality
+
+Define
+
+$$
+\begin{gathered}
+U(v)=1314-49v-9v^2-v^3,\qquad
+D_0(v)=7927659-117809v-46089v^2-9281v^3,\\
+U(v_*)=0,\quad v_*>0,\qquad
+a_-=(v_*-\sqrt{v_*^2-32})/2,\quad a_+=8/a_-,\\
+s_+=3\log2/\log a_-,\qquad s_-=s_+/(s_+-1).
+\tag{491.10}
+\end{gathered}
+$$
+
+Since $U$ strictly decreases on $v>0$, $U(15/2)=147/8>0$ and $U(38/5)=-2152/125<0$, this defines a unique root with $15/2<v_*<38/5$. In particular $1<a_-<\sqrt8<a_+<8$, so $1<s_-<2<s_+<\infty$.
+
+**Theorem 491.2 (full complex physical Gibbs orbit for real exponents).** For every real $s\in[s_-,s_+]$, and every complex frame in (491.6),
+
+$$
+T\Delta_s(\rho_\Psi)\ge
+g\left[\frac{1-W_{10}}{50}+\frac{1-W_{32}}{204800}+\frac{C_{02}}7\right]\ge0.
+\tag{491.11}
+$$
+
+Equality holds exactly at $\rho_\Psi=D$. For every positive invertible $X$ whose normalized powered Gibbs sandwich has this spectrum, the original signed Wu (3.54) follows, with equality exactly at $X=cI$, $c>0$. The exact exponent interval contains $[8/7,8]$.
+
+**Proof.** Lemma 490.1 supplies the universal complex-frame balances, capacities $W_{ij}+C_{ij}\le1$, and $64W_{10}+C_{21}-2C_{30}\le64$. It applies to these literal signed jumps for every exponent; its polar proof includes a vanishing warm projection and singular polar factors. Its source is the supplied Pro direct proof credited in §490, not a new Pro review of this extension.
+
+Write $R^c_{10}=-p$, $R^c_{21}=-h$, $R^c_{30}=u_0$ and $q=p/4096$. The signs give $p,h>0$, $R^c_{32}=-q$ and $R^c_{20}=R^c_{31}=0$. Exact Laurent identities in $a$ yield
+
+$$
+\begin{gathered}
+p=\frac{8(9-v)(73v^3+72v^2-1688v-1152)}{2396745},\quad
+h=\frac{(9-v)(v^3+9v^2+49v-144)}{2396745},\\
+u_0-2h=\frac{(9-v)U(v)}{2396745},\qquad
+d_4:=A-p-64h=\frac{(9-v)D_0(v)}{19173960},\quad
+d_5=(A-p)/4096,\\
+R^c_{02}=\frac{Z_0(4097-Z_0)}{2097664},\qquad
+Z_0=t+4096/t=v^4-32v^2+128.
+\tag{491.12}
+\end{gathered}
+$$
+
+For $4\sqrt2\le v\le v_*$, $U\ge0$ and $v<38/5$. The decreasing polynomial $D_0$ has $D_0(38/5)=37009213/125>0$, whence
+
+$$
+d_4>\frac{259064491}{11983725000}>\frac1{50},\qquad
+d_5=\frac{d_4+64h}{4096}>\frac1{204800}.
+\tag{491.13}
+$$
+
+Also $Z_0\ge128$ and $Z_0(v)$ increases on $v\ge4\sqrt2$. Since $Z_0(38/5)=1009936/625$,
+
+$$
+R^c_{02}>\frac{128(4097-1009936/625)}{2097664}
+=\frac{91217}{602500}>\frac17.
+\tag{491.14}
+$$
+
+Use the same five upper rows as §490: the capacities at $10,32$, the polar row, and $W_{10}\le1,W_{32}\le1$, with multipliers $(p,q,h,d_4,d_5)$. The residual matrices have $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=u_0-2h$; every other residual equals its centered cost. Every residual is nonnegative by Lemma 491.1 and (491.12). The exact constant is
+
+$$
+K+\sum_i(y_i^w+y_i^c)=A(1+1/4096)=p+q+64h+d_4+d_5.
+\tag{491.15}
+$$
+
+One can derive this by evaluating the original functional at the Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$, where both original energy and entropy vanish; the checker also verifies it as a Laurent identity. Thus the full dual identity, with no leftover constant, is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+q(1-W_{32}-C_{32})\\
+&+h(64-64W_{10}-C_{21}+2C_{30})
++d_4(1-W_{10})+d_5(1-W_{32}).
+\end{aligned}
+\tag{491.16}
+$$
+
+Retaining the last two terms and $S^c_{02}C_{02}$ proves (491.11). At $v=v_*$ only $S^c_{30}$ is allowed to become zero; (491.13)–(491.14) remain strict.
+
+Zero deficit forces $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in the contractions gives, up to column phases, $\psi_0=|1\rangle\otimes\phi$, $\psi_1=|0\rangle\otimes\phi$, $\psi_2=|1\rangle\otimes\chi$, $\psi_3=|0\rangle\otimes\chi$ with $(\phi,\chi)$ a complex orthonormal cold basis. If $\phi=\alpha_0|1\rangle+\beta_0|0\rangle$, two-dimensional unitarity and the signed $J_c$ give $C_{02}=|\beta_0|^4$. Hence $\rho=D$. Conversely the Gibbs state is a zero. The equation $Y^s/S=D$ is equivalent to $X=S^{1/s}I$, giving precisely the positive scalar ray.
+
+As $s$ increases from one to infinity, $a$ strictly decreases from eight to one. Solving $a+8/a\le v_*$ gives $a_-\le a\le a_+$ and hence exactly $s_-\le s\le s_+$. Conjugacy sends $a$ to $8/a$. To include $[8/7,8]$ exactly, use $a_l=22/17$, $a_u=68/11$: $a_la_u=8$, $a_l^8<8$, and $a_l+8/a_l=a_u+8/a_u=1398/187<15/2<v_*$. The $a$ interval for $s\in[8/7,8]$ lies inside $[a_l,a_u]$; convexity bounds $a+8/a$ there by the common endpoint value. All endpoints, including $s=2$, are included. Decimal values $s_-\approx1.131999482679$ and $s_+\approx8.575787266011$ are orientation only. $\square$
+
+### 491.3. Uniform all-frame spectral tube and exact certificate boundary
+
+**Corollary 491.3 (uniform spectral tube on the closed exponent band).** There exists $\delta>0$ such that, for every $s\in[s_-,s_+]$ and every trace-one density with descending eigenvalues $\lambda_i$ satisfying $\max_i|\lambda_i-m_i/T|<\delta$, one has $\Delta_s(\rho)\ge0$, with equality exactly at $\rho=D$. The radius can be chosen so that every such density is faithful.
+
+**Proof.** The inherited all-real Theorem 15.1, at $n=2$, cap $B=12\log2$, actual biases $b,B$, and this compact real exponent band, gives a common local neighborhood of the normalized Gibbs observable, strictly positive off the scalar ray. Its signed-Wick transport (15.2) preserves the conclusion here. If no uniform spectral radius existed, choose non-Gibbs states $\rho_n$ and $s_n$ in the band with $\Delta_{s_n}(\rho_n)\le0$ and spectra approaching $m/T$. Compactness of the band and $U(4)$ gives converging subsequences of exponents and ordered complex eigenframes. No globally continuous eigenvector selection is required. The limiting spectrum is faithful. Continuity of powers and logarithms on a common compact positive spectral interval makes the limiting original deficit nonpositive. Theorem 491.2 forces the limiting state to be $D$.
+
+Consequently $X_n=D^{-1/(2s_n)}\rho_n^{1/s_n}D^{-1/(2s_n)}\to I$, and $\widehat X_n=X_n/\operatorname{Tr}(DX_n)\to I$. These powers are jointly continuous in the positive matrix and the compact real exponent parameter. Non-Gibbs $\rho_n$ give nonscalar $X_n$. Positive homogeneity and the inherited common local theorem therefore give strictly positive deficit for all late members, a contradiction. Finally choose $\delta<\tfrac12\min_i m_i/T$ to ensure faithfulness. This is an existential eigenvalue-radius result over all frames, not a numerical improvement of §489 or a radius in its different root coordinates. $\square$
+
+**Proposition 491.4 (sharp physical coefficient and first failure of this dual).** The coefficient $\alpha_s$ is sharp on the orbit for every exponent in Theorem 491.2. For the displayed five-row certificate, $v\le v_*$ is exactly its connected nonnegative residual range in the physical domain $4\sqrt2\le v<9$. Failure beyond this range is not a negative physical deficit.
+
+**Proof.** Keep the warm Gibbs basis and rotate the cold basis by $\phi_\theta=\cos\theta|1\rangle+\sin\theta|0\rangle$, $\chi_\theta=-\sin\theta|1\rangle+\cos\theta|0\rangle$, with $z=\sin^2\theta$. Then $W_{10}=W_{32}=1$, $C_{ii}=z(1-z)$, $C_{20}=C_{31}=(1-z)^2$, $C_{02}=C_{13}=z^2$, and direct substitution gives
+
+$$
+\Delta_s(\rho_\theta)=g\frac{Z_0(4097-Z_0)}{4097^2}z^2,\qquad
+D(\rho_\theta\|D)=B\frac{4095}{4097}z.
+\tag{491.17}
+$$
+
+For finite $s>1$, $1<t<4096$, so $128\le Z_0<4097$ and the quartic coefficient is positive. The energy divided by relative entropy tends to $\alpha_s$ as $z\downarrow0$. Any larger coefficient fails on this same orbit. This is the inherited cold quartic sharpness mechanism, evaluated on the present exponent family.
+
+The first residual to fail leaving $v\le v_*$ is exactly $S^c_{30}=(9-v)U(v)/2396745$, negative for every $v>v_*$. All other signs remain positive near the boundary; in particular $d_4>0$ through $v=38/5$. At $a=5/4$, $s=3\log2/\log(5/4)$ with the same actual fields, one has $v=153/20$, $U(v)=-281997/8000$, and $S^c_{30}=-845991/42608800000<0$. All other scalar sign tests still pass there. The physical cold-flip state instead has $\Delta_s/g=103953410791301439/429706470400000000>0$. This invalidates this nonnegative decomposition outside its range; it does not refute Wu's inequality or identify a boundary of physical truth. $\square$
+
+### 491.4. Antecedents, original quantifiers, exact artifacts and actual scope
+
+The external source is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1. The supplied primary HTML and excerpts are retained with their exact source hashes in the [source evidence](../../../../replay/wu-real-exponent-491/source-evidence.json). Wu's Remark 3.15 requires (3.54) for every finite signed-spin system, every sign choice, every real $1<s<\infty$, every positive invertible observable, and actual odds $1\le\mu_j^4\le e^\beta$. Here the two actual odds are $8,4096$, with the actual cap $\beta=\log4096$; there is no relaxation of the original entropy or coefficient. Wu already proves the crossing norm range $p\le2\le r$, sharp $s=2$ and the tracial case. Those inherited results are not new conclusions here.
+
+The inputs are §490's universal signed complex polar row, capacities and five-row architecture; all-real (15.2) and Theorem 15.1 for the physical degree-generator transport and the uniform local theorem; and the original coefficient and physical normalization. The Pro direct proof contribution belongs to §490 at its original cubic point. No Pro/sshx review of the present real exponent extension occurred. The author supplied the analytic centered real power lemma, fixed-field Laurent reduction, invariant $v$, root interval and residual obstruction. The publication auditor independently checked the entire analytic proof, exact original source normalization, endpoints, complex equality and spectral compactness transfer, reproduced the author replay byte for byte, and rederived the uncentered functional using exact complex matrix arithmetic.
+
+This is classified as `repo-derived`. Theorem 491.2 overlaps §490's cubic slice, the inherited conjugate slice $s=3/2$, Wu's $s=2$ theorem, and existing local exponent sectors. VIII.459.6 and main `WuConjugateExponentEnergy` already supply fixed-density conjugate transport; the replay's $a\mapsto8/a$ identity is a check, not a new conjugacy theorem. The all-real repeated-middle/two-level results do not have these four distinct eigenvalues, and `WuAlignedRealPowerOrbit` has restricted frame data. The author recorded targeted Theory, main-library and Mathlib overlap searches at their explicit pins; these are not an exhaustive literature or library priority claim. Main repository modules were read only, and no Lean was invoked.
+
+From the repository root, with assertions enabled, run:
+
+```sh
+python3 -B replay/wu-real-exponent-491/check_exact.py
+python3 -B replay/wu-real-exponent-491/independent_check.py
+```
+
+The first uses only Python's standard library and checks Laurent identities, all 32 residual formulas, signed CAR, rational strict margins, the algebraic root bracket, interval inclusion, conjugate symmetry, the cubic anchor and the exact negative residual. Its stdout reproduces the supplied `exact-output.json` byte for byte. The second requires SymPy and imports no author checker; it checks 156 exact matrix cases on 26 complex frames at six rational root anchors, including all permutation frames, a dense complex Householder frame and a complex cold rotation. It separately computes the original signed Lindblad contraction, original entropy, directed costs, dual and sharpness expressions; exact Sturm counting confirms the unique positive root. These finite cases support the universal written sign and geometry proofs; they do not replace them. Exact versions, hashes, commands, passing outputs and audit attribution are in the manifest. Natural generated CAS paragraph separators are part of their hashed source bytes and are preserved.
+
+The new scope is the entire complex orbit of the fixed physical four-eigenvalue Gibbs spectrum on the stated real exponent band, plus an existential all-frame spectral tube by an explicitly inherited local theorem. General spectra outside the tube, all fields, all real exponents, all mode counts and signs, and Conjecture 3.14's unrestricted norm/time equivalence remain outstanding. The spectral family need not be invariant under the semigroup, so the result does not establish its global $p$-to-$r$ operator norm. No Lean/kernel verification, frozen acceptance, new Pro consensus or physical counterexample is asserted.
+
+## 追加锚（本行以下为增补区）

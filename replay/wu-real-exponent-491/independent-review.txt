@@ -1,0 +1,135 @@
+PASS: independent analytic and exact physical audit of the unchanged author
+proof.txt, SHA256 75b7d306ac0c0bff886335f85503f1d361d4a8abbe99c6530d3263d7586b1136,
+at Theory pin 63a3e9fc7fc0e0445a585a5aa36f9329e873ff51.
+
+No substantive mathematical gap found. This is a publication auditor's
+review, separate from the supplied research author. No Pro/sshx review,
+Lean/kernel verification, frozen result or official formalization is claimed.
+
+1. Original functional and actual physical hypotheses.
+Checked the retained official Wu v1 HTML/excerpts for (2.2), (2.4),
+(3.20)-(3.27), (3.54)-(3.55), not just the author's cost objective.
+The source coefficient is ss' sinh(B/2s) sinh(B/2s')/[B sinh(B/2)].
+Dividing by g=ss'/2, the hyperbolic identity 2 sinh(A)sinh(C)/sinh(A+C)
+gives (t-1)(4096-t)/(4095t); b/B=1/4 gives the warm coefficient.
+The actual odds 8 and 4096, physical cap 12 log 2, density and signed cold
+minus sign remain fixed. This is a valid two-mode member of the source's
+signed-spin class; it does not establish the source's universal quantifiers.
+The source's mass-normalization term is retained; rho=Y^s/S yields exactly
+Delta_hom=S Delta_s. No replacement entropy has been introduced.
+
+2. Signed degree generator and complex frames.
+Checked the literal Jw=E10+E32, Jc=-E20+E31, full rates 2/(1+M),
+2M/(1+M), CAR and cross-CAR. The pinned all-real (15.2), read as an
+explicit inherited physical input, transports bare jumps to Wu's original
+signed-Wick degree generator by the occupation diagonal C commuting with D.
+All complex frames are preserved by this fixed conjugation. The cap,
+polar argument, singular polar extension and equal off-diagonal moduli of
+a complex two-by-two unitary do not assume real coefficients or unsigned
+cold jumps. Existing Lemma 490.1 has precisely the needed hypotheses.
+Its Pro contribution is credited there and is not a review of the new work.
+
+3. Exact energy, entropy, centering and constant.
+Recontracting the conjugated Lindblad operator with Y^(s-1) gives B1,
+including the ss'/4 prefactor. Since x_i^s=m_i, m and D do not move
+with s. Isospectrality cancels Tr rho log rho against its Gibbs value;
+log D=cI-b JwJw*-B JcJc* gives exactly B3 and its displayed K.
+Half-diagonal centering uses sum_j(Vij+Vji)=1 with twice the diagonal.
+This removes sum_i y_i, not twice that constant. The thermal zeros at
+cold20,cold31, Gibbs zero and exact Laurent identities all give E5.
+All five row charges have the displayed signs: h adds cold21 and
+subtracts 2h at cold30, with 64h added at warm10. There is no leftover
+constant or hidden residual. This is important at the certificate boundary.
+
+4. Continuum sign proof and endpoints.
+At f=phi_s(u), verified F(1)=F(1/u)=0 and both positive coefficients
+in C3. For 1<s<2 the strict second derivative proves one minimum.
+For s>=2 the strictly increasing F'/z^(s-2) has the required negative
+and positive limits, including s=2. Leading positivity makes the two
+roots the only roots. For f<phi the same proof works with A0>0 without
+assuming B0>0. Warm F(tau)>0 and F(1/a)<0 locate the lower root above
+tau=a^-3; the remaining reverse ratios are no larger than tau.
+The P polynomial lower test, gap identity and 1<a<8 are strict for every
+finite s>1. Thus both complete sign patterns hold on the real continuum.
+
+U is strictly decreasing for positive v, with the exact opposite endpoint
+signs at 15/2 and 38/5. Independent exact Sturm counting confirms one
+positive root and one in that bracket. The root exceeds 4 sqrt 2 and is
+below 9. The closed a interval is [a_-,8/a_-], which transforms to the
+displayed conjugate closed s interval. The rational outer a endpoints
+22/17 and 68/11 rigorously include the s endpoints 8 and 8/7.
+The monotonic Dpoly bound, increasing Z(v), Z>=128, and 9-v>7/5 yield
+the three strict retained margins. All endpoints, especially s=2 and
+v=v_*, are covered. Vanishing Sc30 at v_* does not weaken the three
+retained bounds. Their zeros force W10=W32=1, C02=0; contraction and
+two-dimensional complex unitarity imply rho=D and then X=cI.
+
+5. Spectral tube.
+The pinned all-real Theorem 15.1 is an explicitly inherited uniform local
+theorem for fixed finite dimension, arbitrary signs, a compact exponent
+band strictly inside (1,infinity), cap bounded by B, and actual fields
+in [0,B]. The present fixed tuple and [s_-,s_+] meet these hypotheses.
+If uniform spectral positivity/equality failed, choose non-Gibbs states
+with nonpositive deficit and spectra tending to m/T. Compactness of
+U(4) and the closed exponent band gives a convergent subsequence of
+ordered frames; no continuous global eigenvector choice is assumed.
+The faithful limiting spectrum supplies a common positive lower spectral
+bound. Matrix powers/logarithms and exponent-dependent Gibbs sandwiches
+are jointly continuous there. The full-orbit theorem forces the limit
+to D, so the trace(DX)-normalized observables tend to I. Homogeneity and
+the inherited uniform local theorem contradict late nonpositive values.
+This proves a genuine all-frame eigenvalue tube, including frames far
+from D. Its radius is existential and is not in the root coordinates or
+the numerical scale of X.489. A radius below half the minimum Gibbs
+eigenvalue handles faithfulness. No independent reproving of Theorem
+15.1's full signed-spin local research is claimed by this audit.
+
+6. Sharpness and actual failed premise outside the interval.
+The cold-rotation deficit is quartic and the actual relative entropy is
+quadratic, with the positive coefficient in F2. Thus alpha_s cannot be
+increased even on this orbit. That mechanism is inherited and credited.
+Sc30=(9-v)U(v)/2396745 is negative as soon as v>v_*. Other signs remain
+positive near this boundary (d4 stays positive through 38/5). At a=5/4
+the negative residual and the positive actual cold-flip deficit reproduce
+exactly. The failed premise is nonnegativity of this dual residual, not
+the real Wu hypotheses or physical deficit positivity. The exact range
+is the range of the specified certificate, not a claimed truth boundary.
+
+7. Evidence and its limits.
+The unchanged author standard-library replay passed; stdout is byte for
+byte equal to exact-output.json. Verified the author receipt hashes for
+the proof, checker, stdout and all listed source artifacts, and the three
+exact Theory source blobs at the requested pin. The current final.txt
+summary differs from its historical receipt hash; source-pin-audit.json
+records both hashes. This ancillary summary is not a mathematical premise.
+The original receipt and current summary are preserved without alteration.
+The separate
+independent_check.py imports no author code. It uses exact rational
+complex matrices to reconstruct the uncentered signed Lindblad energy,
+the original entropy, directed costs, half-diagonal constants and dual
+on 26 frames at six rational-root anchors, 156 cases total. Frames
+include every permutation (including zero warm projection and equality),
+a dense complex Householder frame and a complex cold rotation. Both
+inside and outside certificate points are checked as identities. It also
+checks thermal root coefficients and an exact Sturm root count. Finite
+matrix cases are supporting checks, not the continuum proof. The latter
+is the complete analytic argument above and in the author proof/append.
+
+8. Scope and overlap.
+New: real exponent band at this fixed unequal physical field pair and
+the whole complex four-distinct-eigenvalue Gibbs orbit, plus a tube using
+the inherited local theorem. Cubic, conjugate s=3/2, s=2 and previous
+local sectors overlap prior work. Repeated-middle/two-level results have
+different spectral premises. Conjugate transport and quartic sharpness
+are inherited. The author's targeted main/Mathlib search is retained
+with its stated pins and search limits, not elevated to an exhaustive
+priority claim. Classification is repo-derived. Arbitrary spectra, all
+fields/exponents/modes/signs, and the global norm/time equivalence remain
+outstanding. A spectral subset need not be semigroup-invariant.
+
+The publication text uses 'unnormalized roots' for x_i^s=m_i, avoiding
+the author's potentially ambiguous phrase 'normalized s-roots'. This is
+a terminology clarification, not a changed mathematical premise. Original
+author files are preserved byte for byte. Shared main/Theory checkouts
+were read only during the audit. All new work initially stayed in the
+requested delivery directory.

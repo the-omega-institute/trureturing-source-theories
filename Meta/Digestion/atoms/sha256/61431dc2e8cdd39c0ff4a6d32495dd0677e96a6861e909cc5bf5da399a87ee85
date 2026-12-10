@@ -1,0 +1,39 @@
+**Lemma 491.1 (centered real power signs).** For $s>1$, $u>1$, and $f=\phi_s(u):=(u-1)(u^{s-1}-1)/(u^s-1)$, the homogeneous centered cost has the sign of $(x-y)(ux-y)$ for positive $x,y$. For the warm coefficient $f_w$ in (491.5), its only negative entries on (491.3) are $10,32$; every other off-diagonal entry is strictly positive. For the cold coefficient $f_c$, the negative entries are exactly $10,21,32$, the off-diagonal zeros are $20,31$, and all remaining off-diagonal entries are positive.
+
+**Proof.** Write $x=zy$, $\gamma=(1+u^s)^{-1}$, and express the centered cost as $y^sF(z)$, where
+
+$$
+\begin{gathered}
+F(z)=A_0z^s-\gamma u^{s-1}z^{s-1}-\gamma uz+B_0,\\
+A_0=\tfrac12\{\gamma(u^s-1+u^{s-1}+u)-f\},\quad
+B_0=\tfrac12\{\gamma(1-u^s+u^{s-1}+u)+f\}.
+\tag{491.7}
+\end{gathered}
+$$
+
+At $f=\phi_s(u)$ one has $F(1)=F(1/u)=0$. With $q=u^{s-1}>1$,
+
+$$
+A_0=\frac{\gamma uq(u+q-2)}{uq-1}>0,\qquad
+B_0=\frac{\gamma(2uq-u-q)}{uq-1}>0.
+\tag{491.8}
+$$
+
+For $1<s<2$, $F''=(s-1)z^{s-3}[sA_0z+(2-s)\gamma u^{s-1}]>0$, and $F'$ has negative and positive limiting signs. For $s\ge2$, $F'(z)/z^{s-2}=sA_0z-(s-1)\gamma u^{s-1}-\gamma uz^{2-s}$ is strictly increasing, with derivative $sA_0+(s-2)\gamma uz^{1-s}>0$, and again opposite limiting signs. This includes $s=2$. Therefore $F$ has one critical point, a strict minimum; the two displayed roots are its only roots. This proves the thermal sign assertion and, with $u=t$, the cold pattern.
+
+The same one-minimum argument works whenever $A_0>0$, without requiring $B_0>0$. If $f<\phi_s(u)$, then $A_0$ exceeds its thermal value. If additionally $F(1/u)<0$ and $F(\tau)>0$ for $0<\tau<1/u$, the unique-minimum structure and $F(1)=0$ imply positivity on $0<z\le\tau$ and $z>1$.
+
+For the warm mode direct Laurent identities give
+
+$$
+\begin{gathered}
+\phi_s(a)-f_w=\frac{(9-v)^2(v^2+18v+211)}{16380},\qquad
+A:=-R^w_{10}=\frac{(9-v)^2(v^2+18v+211)}{4680},\\
+R^w_{21}=\frac{(9-v)P(v)}{2396160},\qquad
+P(v)=73v^3+657v^2+7737v-63747.
+\tag{491.9}
+\end{gathered}
+$$
+
+For every finite $s>1$, $1<a<8$ and $4\sqrt2\le v<9$. The polynomial $P$ is increasing on $v>0$, and $P(28/5)=1625461/125>0$, with $28/5<4\sqrt2$. Thus the gap and $R^w_{21}$ are positive, while $R^w_{10}=-A<0$. Apply the preceding argument with $\tau=a^{-3}<1/a$. All forward ratios exceed one, and the other reversed ratios at $20,30,21,31$ are $1/t,1/(at),a/t,1/t$, all at most $\tau$. Finally homogeneity gives $R^w_{32}=-A/4096$. This proves the complete warm pattern for all finite real $s>1$. $\square$
+

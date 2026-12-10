@@ -1,0 +1,68 @@
+Official Wu v1 HTML, parsed prose with math alttext retained.
+Source bytes are wu-v1.html.
+
+S2.E2
+(2.2)
+\Ent_{p,\varphi}(X)=D(\mathbf{j}_{\varphi}^{1/p}(X)^{p}\|D_{\varphi}).
+
+S2.E4
+(2.4)
+\displaystyle\mathcal{E}_{p,\varphi}(X)
+\displaystyle=\frac{pp^{\prime}}{4}\Tr\!\left((\mathbf{j}_{\varphi}^{1/p}(X))^{p-1}\mathbf{j}_{\varphi}^{1/p}(\mathcal{L}(X))\right).
+
+S3.E20
+(3.20)
+\displaystyle\gamma_{i}\gamma_{j}
+\displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i},
+\displaystyle\gamma_{i}^{*}\gamma_{j}
+\displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i}^{*},\qquad i\neq j.
+
+S3.E21
+(3.21)
+\sigma_{j}=\begin{pmatrix}a_{j}&0\\
+0&b_{j}\end{pmatrix},\qquad a_{j}=\frac{1}{1+\mu_{j}^{4}},\quad b_{j}=\frac{\mu_{j}^{4}}{1+\mu_{j}^{4}}.
+
+S3.E24
+(3.24)
+S_{t}=\operatorname{Ad}_{W}\circ(\mathrm{I}d_{M_{2}(\mathbb{C})}\otimes\Phi_{t}^{(n-1)})\circ\operatorname{Ad}_{W}.
+
+S3.E25
+(3.25)
+S_{t}(X)=\begin{pmatrix}\Phi_{t}^{(n-1)}(X_{0})&\Phi_{t}^{(n-1)}(Bu_{n})u_{n}\\
+u_{n}\Phi_{t}^{(n-1)}(u_{n}C)&\Phi_{t}^{(n-1)}(D)\end{pmatrix}.
+
+S3.E26
+(3.26)
+\displaystyle=
+\displaystyle\begin{pmatrix}(a_{n}+e^{-2t}b_{n})x_{11}+b_{n}(1-e^{-2t})x_{22}&e^{-t}x_{12}\\
+e^{-t}x_{21}&a_{n}(1-e^{-2t})x_{11}+(b_{n}+e^{-2t}a_{n})x_{22}\end{pmatrix}.
+
+S3.E27
+(3.27)
+\Phi_{t}^{(n)}=S_{t}T_{t}.
+
+S3.Thmtheorem12
+Theorem 3.12.
+Suppose that \{\Phi_{t}\}_{t\geq 0} is a q -Araki-Woods Ornstein-Uhlenbeck semigroup with \beta=\log\|A\|<\infty .
+For 1<p\leq 2\leq r<\infty,
+(3.50)
+\|\Phi_{t}\|_{p\to r}\leq 1\quad\text{ if and only if }\quad e^{-2t}\leq\frac{B_{p}(\beta)}{B_{r}(\beta)}.\qquad
+
+S3.Thmtheorem14
+Conjecture 3.14.
+Suppose that \{\Phi_{t}\}_{t\geq 0} is a q -Araki-Woods Ornstein-Uhlenbeck semigroup with \|A\|<\infty .
+For 1<p\leq r<\infty,
+(3.53)
+\|\Phi_{t}\|_{p\to r}\leq 1\quad\text{ if and only if }\quad e^{-2t}\leq\frac{B_{p}(\beta)}{B_{r}(\beta)}.\qquad
+
+S3.Thmtheorem15
+Remark 3.15.
+The conjecture is proved here when p\leq 2\leq r , and in the tracial case by the sharp Gross curve.
+Suppose that for every finite signed-spin system with 1\leq\mu_{j}^{4}\leq e^{\beta} as above, every choice of its commutation signs, every 1<s<\infty , and every positive invertible x\in\Gamma_{\langle 1,\ldots,n\rangle} ,
+(3.54)
+\mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+where
+(3.55)
+\alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+Then Conjecture 3.14 holds.
+However, a proof for one qubit is insufficient to establish (3.54) for arbitrary signs.

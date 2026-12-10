@@ -1,0 +1,62 @@
+{
+  "source_pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "section": 491,
+  "author": "Supplied Wu research author; exact proof/checker/output/source evidence unchanged.",
+  "publisher": "Independent Codex publication auditor; full analytic audit and exact signed Lindblad/entropy reconstruction.",
+  "proof_classification": "repo-derived",
+  "antecedents": [
+    "X Lemma 490.1: universal complex polar row and signed directed capacities; credited Pro direct proof contribution at its original cubic point.",
+    "X Theorem 490.2: five-row cubic architecture and fixed physical anchor.",
+    "All-real (15.2) and Theorem 15.1: signed-Wick transport and common local theorem; inherited inputs.",
+    "Wu v1 (2.2),(2.4),(3.20)-(3.27),(3.54)-(3.55): original physical model and coefficient.",
+    "VIII.459.6: inherited fixed-density conjugate-exponent transport."
+  ],
+  "commands": [
+    "python3 -B check_exact.py",
+    "python3 -B independent_check.py"
+  ],
+  "assertions_required": true,
+  "versions": {
+    "python": "Python 3.9.6",
+    "sympy": "1.14.0"
+  },
+  "author_stdout_reproduced_byte_for_byte": true,
+  "independent_check": {
+    "exact_physical_matrix_cases": 156,
+    "frames_per_anchor": 26,
+    "anchors": 6,
+    "author_code_imported": false,
+    "Sturm_root_count": true,
+    "finite_cases_are_not_continuum_proof": true
+  },
+  "analytic_checks": [
+    "Original real exponent coefficient, mass and Gibbs entropy subtractions and factor-two rates.",
+    "Literal signed cold jump and full complex common-frame constraints, including singular polar cases.",
+    "Continuum centered-cost signs, all 32 residual formulas, root uniqueness and closed endpoints, including s=2.",
+    "Gibbs-only equality and positive scalar ray.",
+    "Uniform all-frame spectral tube using the explicitly inherited local theorem and joint matrix/exponent continuity.",
+    "Sharpness and negative dual residual beyond the range distinguished from a physical counterexample."
+  ],
+  "scope": "Fixed actual fields (3 log2,12 log2), fixed Gibbs spectrum (32768,4096,8,1)/36873, full complex orbit, v<=v_star including s in [8/7,8]; uniform existential spectral tube.",
+  "outstanding": "General spectra outside tube, all physical fields/exponents/modes/signs and unrestricted Conjecture 3.14 norm/time equivalence.",
+  "no_Lean_or_kernel_acceptance": true,
+  "new_Pro_or_sshx_review": false,
+  "ancillary_receipt_discrepancy": "The current author final.txt summary does not match its historical receipt hash. Proof, checker, stdout and all listed source artifacts match. No mathematical conclusion relies on final.txt. Receipt and actual summary are preserved without rewriting either.",
+  "license": "Original research/audit contribution follows the existing Theory license. Official Wu HTML is retained as attributed primary-source evidence with exact URL and checksum; no claim of original authorship of that source.",
+  "artifacts": {
+    "source-excerpts.txt": "9ee712fe82c9743a8436408f05bb06cbe047cc4646f7f2162c55bab153e95db4",
+    "independent-check.json": "167fd53e9bb637426d1f0ff5650e3638ee4dee6b51bb6b6d59e735406cb459b8",
+    "source-pin-audit.json": "c536489c665af91e34c76ed046faba4da5ac11b54373fed8724725cfc79f890e",
+    "wu-arxiv-abs.html": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+    "wu-v1.html": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "check_exact.py": "929c0bec2267a04fb96745c3da1999d5daf4defc6dfd3c30e331faa016e23c92",
+    "exact-output.json": "cd080a6cfff51dd9e8108c88bb8a53af08dd3f8c81646f4132b0832ea2964c05",
+    "source-evidence.json": "b5b91f8bd57c7314becff4b4f58e6167d73189a8a99d1402bc43f41140f7cbf9",
+    "independent-review.txt": "b02d7ffdc74df928ad190bbe6e17db38612a2828b7e1574b3b7d226c063b1a89",
+    "proof.txt": "75b7d306ac0c0bff886335f85503f1d361d4a8abbe99c6530d3263d7586b1136",
+    "author-final.txt": "f9507bc6ca2b6d4b5d697d4beccda214a2cf5e3f3210ec65248807623a4217a9",
+    "receipt.json": "8151f2356d5fcad4a946ce7ffde50b512a31421b9c0ea46d2a885f5049fe4988",
+    "independent_check.py": "0bb3497e281c910cce0fa7e18eee06fe22b582a97f47a029f6ebb4b2eae70f5f"
+  },
+  "helpers_reused": "Existing delivery-petz sparse preparation, native finish, exact remote readback, first-dev watcher and retirement helpers, adapted for Wu 491."
+}
