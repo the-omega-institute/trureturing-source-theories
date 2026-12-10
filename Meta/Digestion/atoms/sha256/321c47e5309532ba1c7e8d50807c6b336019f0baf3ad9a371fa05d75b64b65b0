@@ -1,0 +1,61 @@
+### 92.4. An actual collective PVM and its coefficient
+
+Measure the vacuum/single/double pattern, then Schur spin on its $l$ single slots. In the block $d=l-2r$, $0\le r\le\lfloor l/2\rfloor$, the carrier is $\operatorname{Sym}^d(\mathbb C^2)$ with multiplicity $v_{l,r}=\binom lr-\binom l{r-1}$. A middle matrix $M$ acts as $(\det M)^r\operatorname{Sym}^dM$ tensored with the multiplicity identity. Measure null-axis excitation $k=0,\ldots,d$ on that carrier. All these projections form one label-independent PVM. It includes entangled projections (for example the two-single-slot singlet); it acts on the original tensor carrier.
+
+For each individual pattern with counts $n_0,n_2,l$, its exact probabilities are
+
+$$
+\begin{aligned}
+p_C&=V^{n_0+n_2}v_{l,r}(\beta\alpha)^r\beta^{d-k}\alpha^k,\\
+q_{j,C}&=u_j^{n_0}w_j^{n_2}v_{l,r}(B_jA_j)^rF_{d,k}(M_j),\\
+F_{d,k}\!\begin{pmatrix}b'&x\\\bar x&a'\end{pmatrix}
+&=\sum_{v=0}^{\min(k,d-k)}\binom{d-k}{v}\binom{k}{v}
+(b')^{d-k-v}(a')^{k-v}|x|^{2v}.
+\end{aligned}
+\tag{92.16}
+$$
+
+The symmetric $k$ vector is the sum of all $\binom dk$ words with $k$ low letters, divided by $\sqrt{\binom dk}$. For each word, choosing $v$ swaps in each direction gives $\binom{d-k}{v}\binom{k}{v}$ words paired with it. Summing over the starting words and dividing by $\binom dk$ proves (92.16), with no further normalization factor. Complex off-diagonals contribute $|x|^{2v}$. Pattern aggregation only multiplies both probabilities by the same multinomial factor.
+
+For fixed integer $L$ and $k\le\min(L,d)$, uniform positive diagonal floors and (92.16) give
+
+$$
+\log F_{d,k}(M_j)=d\log b'_j+O_L(1+\log(m+1)),\qquad
+b'_j=B_j[1-(1-e^{-g_j(t_j)})\sin^2\phi_j].
+\tag{92.17}
+$$
+
+The $v=0$ term bounds $F/(b')^d$ below by a positive fixed-$L$ constant; the at most $L+1$ terms bound it above by $C_L(d+1)^L$.
+
+Under the null, conditional on the pattern and $d$, $k$ has the exact truncated geometric law with ratio $q=\alpha/\beta<1$. Thus $\mathbb P\{k>L\}\le q^{L+1}/(1-q)$ uniformly. The PVM refines the four occupation-count projections, with
+
+$$
+N_H=r+d-k,\quad N_L=r+k,\quad d=N_H-N_L+2k.
+$$
+
+Their marginal is exactly the multinomial law with masses $(V,\beta,\alpha,V)$, so $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$. Let $L_j^0$ be the zero-rotation score on these same counts; then $L_j^0=mI_j(t_j)+O_{\mathbb P}(\sqrt m)$ jointly for both labels. For the actual rotated PVM scores $L_j^{\rm spin}=\log(p_C/q_{j,C})$, (92.16)–(92.17) give on $k\le L$
+
+$$
+\begin{aligned}
+L_j^{\rm spin}
+&=L_j^0-d\log[1-(1-e^{-g_j(t_j)})\sin^2\phi_j]
+          +O_L(1+\log(m+1))\\
+&=mI-\delta(g_j-1+e^{-g_j})s_j^2mh^2+o_{\mathbb P}(mh^2).
+\end{aligned}
+\tag{92.18}
+$$
+
+The second line means that the probability of a deviation greater than $\eta mh^2$, intersected with $\{k\le L\}$, tends to zero for every $\eta>0$. Errors are $O(mh^4)$, $O(m|t_j-t_{j,*}|h^2)$, $O_{\mathbb P}(\sqrt m)$, $O_{\mathbb P}(\sqrt m h^2)$ and $O_L(\log m)$, all $o(mh^2)$; $mv_j=o(mh^2)$. No condition on $\sqrt m h^4$ is used.
+
+Choose fixed $L$ with geometric tail below $\varepsilon/4$. Accept on the PVM outcomes with $k\le L$ and both exact scores at least $R=mI-(\kappa_{\rm spin}+\eta)mh^2$. Each alternative cost is at most $e^{-R}$ by change of measure on this single PVM, and rejection is below $\varepsilon$ eventually. A deterministic decreasing choice $\eta_m\downarrow0$, chosen along sufficiently late rows, proves the collective lower bound in (92.5).
+
+Strictness follows from $0<g-1+e^{-g}<g$ for $g>0$, and the exact identity
+
+$$
+\delta(1-e^{-(\xi-a)})-K_1
+=\frac{(\beta-\alpha e^a)^2}{\beta e^a}>0.
+\tag{92.19}
+$$
+
+Indeed $\kappa_1^{\rm spin}<c^2A<\kappa_2$, while $0<\kappa_2^{\rm spin}<\kappa_2$. The actual collective projection therefore improves the optimal causal exponent by at least $(\kappa_2-\kappa_{\rm spin})mh^2+o(mh^2)$.
+

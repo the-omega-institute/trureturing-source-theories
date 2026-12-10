@@ -1,0 +1,16 @@
+**Theorem 92.1.** For every fixed $0<\varepsilon<1$, both uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+\begin{aligned}
+H_m^{\rm causal}(\varepsilon)&=mI-\kappa_2mh_m^2+o(mh_m^2),&
+\kappa_2&=\delta\xi(c-1)^2,\\
+H_m^{\rm all}(\varepsilon)&\ge mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2),&
+0&<\kappa_{\rm spin}<\kappa_2,\\
+\kappa_{\rm spin}&=\max_{j=1,2}\delta(g_j-1+e^{-g_j})s_j^2,&
+(g_1,g_2)&=(\xi-a,\xi).
+\end{aligned}
+\tag{92.5}
+$$
+
+The lower bound is realized by one sequence of common collective accepting projections. It does not identify the optimal unrestricted collective coefficient. Exact tuning with $v_j=0$, bounded $\sqrt m$-scale center drifts, and §91's switching drifts $o(h_m^2)$ all satisfy the hypotheses. Arbitrary drifts merely tending to zero need not permit the center $mI$ in (92.5).
+

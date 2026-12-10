@@ -1,0 +1,50 @@
+### 92.2. Uniform inequalities for arbitrary one-copy POVMs
+
+All states are gauge invariant. Refining any POVM by particle sector reproduces the original outcome statistics on forgetting the sector, and therefore reproduces any causal protocol. Dominate a refined POVM by its trace measure. In the middle sector its positive matrix density is
+
+$$
+E_y=\begin{pmatrix}a_y&z_y\\\overline z_y&b_y\end{pmatrix},\quad
+|z_y|^2\le a_yb_y,\quad
+\int a_y=\int b_y=1,\quad\int z_y=0,\qquad
+M(E)=\int\frac{a_yb_y}{a_y+b_y}\in[0,1/2],
+\tag{92.6}
+$$
+
+with $0/0=0$. Integrals include general outcome spaces and complex effects. Write $d_j(E)=D(P_\rho^E\Vert P_{\tau_j}^E)$ including both scalar sectors. Uniform constants $k>0,C$ give
+
+$$
+\begin{aligned}
+d_1(E)&\le I+v_1-kM(E)+C|h|,\\
+d_2(E)&\le I+v_2-\delta\xi\sin^2((c-1)h)
+                  +C\{h^2M(E)+h^4\}.
+\end{aligned}
+\tag{92.7}
+$$
+
+For the first inequality, first set the rotation to zero at the actual $t=t_1$. Put $p_y=\beta a_y+\alpha b_y$, $\lambda_y=\beta a_y/p_y$, $u=1/Z_1(t)$ and $v=e^t/Z_1(t)$. The exact entropy lost by merging the two middle coordinates is
+
+$$
+p_y[\log(\lambda_yu+(1-\lambda_y)v)-\lambda_y\log u-(1-\lambda_y)\log v]
+\ge\frac{\alpha}{2}(1-e^{-t})^2\frac{a_yb_y}{a_y+b_y}.
+\tag{92.8}
+$$
+
+Indeed $(-\log)''\ge1/v^2$ on $[u,v]$ and $p_y\lambda_y(1-\lambda_y)=\alpha\beta a_yb_y/p_y\ge\alpha a_yb_y/(a_y+b_y)$. Thus $d_1(E;t,0)\le I_1(t)-kM(E)$ with $k=\alpha(1-e^{-a/2})^2/2$ eventually. A uniform eigenvalue floor makes the change of every nonzero effect's log denominator $O(|h|)$ under rotation, uniformly over its size and direction. Integrate against its null probability and use (92.3) to prove the first line of (92.7).
+
+For the second, (92.4) gives $M_2=Z_2(t_2)^{-1}\operatorname{Rot}(\phi_2)\operatorname{diag}(\beta,\alpha)\operatorname{Rot}(\phi_2)^{\mathsf T}$ for every actual $t_2$. Set
+
+$$
+\Delta_y=\delta[(b_y-a_y)\sin^2\phi_2+2\operatorname{Re}z_y\sin\phi_2\cos\phi_2].
+$$
+
+Then $\int\Delta_y=0$, $|\Delta_y/p_y|\le C|h|$, and exactly
+
+$$
+d_2(E)-I_2(t_2)=-\int p_y\log(1+\Delta_y/p_y)
+\le C\int\frac{\Delta_y^2}{p_y}
+\le C(h^4+h^2M(E)).
+\tag{92.9}
+$$
+
+The last bound uses $p_y\ge\alpha(a_y+b_y)$ and $|z_y|^2\le a_yb_y$; the linear term cancels using both diagonal normalizations and $\int z_y=0$. Equation (92.3) proves the second line of (92.7). The $O(h^4)$ gain can be present even when $M=0$.
+
