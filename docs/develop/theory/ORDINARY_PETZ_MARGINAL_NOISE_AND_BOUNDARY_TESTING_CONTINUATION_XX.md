@@ -3654,3 +3654,203 @@ The first-order coefficient for $e/\sqrt\Delta$ is therefore $\sqrt{K_*}$. These
 An independent Codex CLI reviewer checked the constrained dual against the original finite correlated chart and proved the sharp weighted budget. Its audit and physical replay have SHA-256 fingerprints bac6e52b57df7ee7e0703ccebbf5eaaaac359ae29a9ebee677241544c79c59e0 and 2ff4b633e6720526e5eec1628a03230851bacf335ea08d0cc0d7fd07a1f4eac7. A separate derivation of the Schur comparison checked its polynomial on the full square using a nonnegative array of Bernstein coefficients. The exact algebra replay for that comparison has SHA-256 fingerprint a206892bd2182296c0d6e496fd53e3032ba874f8834c77e12fce1f67f591f904. The scalar maximizing radius and diagonal equalities retain their attribution to Theory XVIII Theorem 1079.2.
 
 ## 追加锚（本行以下为增补区）
+
+## 1127. Growing rare-count testing and reverse simulation on the matched NPT family
+
+This append continues the actual family of Proposition 1125.2 and its noncommuting extension, at Theory `8f3882e78f341127857b37ffde30572b94f546d6`. Fix $a\in\{0,1/16\}$ and write
+
+$$
+\begin{gathered}
+P_a=(I_2+aX)/2,\qquad
+R_a=R_*+a(X\oplus X\oplus X)/6,\qquad U_a=\Pi R_a=P_a\otimes I_3/3,\\
+\rho_{b,a}=(1-b)P_a\oplus bR_a,\qquad
+\sigma_b=(1-b)Q\oplus b\Sigma,\qquad
+Y_{b,a}=(1-b)P_a\oplus bS_a,\\
+S_a=\sqrt\Sigma\,(Q^{-1/2}P_aQ^{-1/2}\otimes I_3)\sqrt\Sigma.
+\end{gathered}
+\tag{1127.1}
+$$
+
+Here $R_*,Q,\Sigma$ and the physical partial trace are exactly those of (1125.19)–(1125.21); $Y_{b,a}$ is the ordinary Petz return, while $\sigma_b$ is the reference. The actual source and reference retained marginals remain $P_a,Q$, and both environment marginals remain $\tau_b=\operatorname{diag}(1-b,b/3,b/3,b/3)$. The return's actual marginals are also retained: with $\kappa=(3\sqrt2+4+\sqrt{10})/24$,
+
+$$
+\operatorname{Tr}_E Y_{b,a}
+=\begin{pmatrix}1/2&(1-b)a/2+ba\kappa\\(1-b)a/2+ba\kappa&1/2\end{pmatrix},\qquad
+\operatorname{Tr}_H Y_{b,a}=\operatorname{diag}(1-b,3b/8,b/3,7b/24).
+$$
+
+The source remains faithful and NPT. The genuine loss is
+
+$$
+\Delta_{b,a}=D(\rho_{b,a}\Vert\sigma_b)-D(P_a\Vert Q)=bL_a,\qquad
+L_a=D(R_a\Vert\Sigma)-D(P_a\Vert Q)
+=L_0+D(R_a\Vert U_a)>0,
+\tag{1127.2}
+$$
+
+where $L_0=\log(64/45)/6$. For the last identity, pinching splits the entropy, and $\operatorname{Tr}P_a\log Q_j$ is independent of $a$ because every $Q_j$ is diagonal and $P_a$ has fixed diagonal. Thus $L_{a=0}=L_0+L_{\rm coh}$ is precisely (1125.22). All logarithms are natural. Testing errors and simulation errors below use equal priors and half trace distance, respectively.
+
+**Proposition 1127.1 (Exact binomial reduction gives the growing-count exponent).** For fixed faithful densities $A,B$ put
+
+$$
+q(A,B)=\min_{0\le s\le1}\operatorname{Tr}A^sB^{1-s},\qquad
+r_k(A,B)=\frac12-\frac14\|A^{\otimes k}-B^{\otimes k}\|_1.
+$$
+
+For the common-core pair $(1-b)P\oplus bA,(1-b)P\oplus bB$, with normalized common $P$, its exact $N$-copy error is
+
+$$
+r_{N,b}(A,B)=\mathbb E[r_K(A,B)],\qquad K\sim\operatorname{Bin}(N,b).
+\tag{1127.3}
+$$
+
+For every sequence $b\to0$, $Nb\to\infty$,
+
+$$
+\lim\frac{-\log r_{N,b}(A,B)}{Nb}=1-q(A,B).
+\tag{1127.4}
+$$
+
+There is no condition on $Nb^2$. The same rate holds for the exact Poisson count experiment with mean $\mu\to\infty$, divided by $\mu$.
+
+*Proof.* The common/rare pattern readout preserves both hypotheses. Conditional on $K=k$, discard the common $P$ registers and use the $k$-mark Helstrom test. Conversely restore common registers and uniformly place the ordered marks. These are the exact common channels of Theory XII Proposition 933.2, proving (1127.3) and physical attainment of its risk.
+
+If $A\ne B$, faithfulness and strict Hilbert–Schmidt Cauchy–Schwarz give $0<q<1$. Set $\xi=-\log q$. The finite-dimensional quantum Chernoff theorem gives, for each $0<\varepsilon<\xi$, constants $c_\varepsilon,C_\varepsilon>0$ such that for every integer $k\ge0$,
+
+$$
+c_\varepsilon e^{-k(\xi+\varepsilon)}\le r_k(A,B)
+\le C_\varepsilon e^{-k(\xi-\varepsilon)}.
+$$
+
+The constants absorb finitely many small $k$; each risk is positive by faithfulness. The exact binomial generating function therefore gives
+
+$$
+c_\varepsilon[1-b(1-e^{-\xi-\varepsilon})]^N
+\le r_{N,b}(A,B)
+\le C_\varepsilon[1-b(1-e^{-\xi+\varepsilon})]^N.
+\tag{1127.5}
+$$
+
+Divide negative logarithms by $Nb$, use $-\log(1-bc)/b\to c$ and $Nb\to\infty$, then let $\varepsilon\downarrow0$. For Poisson counts use $\mathbb E[e^{-tK}]=\exp[-\mu(1-e^{-t})]$. If $A=B$, all risks are $1/2$ and the conclusions hold with $q=1$. This proves (1127.4) directly, without estimating an exponentially small risk by an absolute Poisson approximation. $\square$
+
+**Theorem 1127.2 (Strict coherent advantage and exact reverse simulation exponent).** Let $r_{N,b,a}^{\rm coh}$ test $\rho_{b,a}^{\otimes N}$ against $Y_{b,a}^{\otimes N}$, and let $r_{N,b,a}^{\rm flag}$ be the optimal error after completely reading each environment flag, including arbitrary collective retained measurements. Set
+
+$$
+q_a^{\rm coh}=q(R_a,S_a),\qquad q_a^{\rm flag}=q(U_a,S_a).
+$$
+
+Then $0<q_a^{\rm coh}<q_a^{\rm flag}<1$. For every $b\to0$, $Nb\to\infty$,
+
+$$
+\frac{-\log r_{N,b,a}^{\alpha}}{Nb}\longrightarrow1-q_a^{\alpha}
+\qquad(\alpha\in\{\mathrm{coh},\mathrm{flag}\}).
+\tag{1127.6}
+$$
+
+Let $\mathsf E_{N,b,a}=(\rho_{b,a}^{\otimes N},Y_{b,a}^{\otimes N})$, let $\mathsf F_{N,b,a}$ be its fully flag-read experiment, and define the reverse deficiency by
+
+$$
+\delta_{N,b,a}=\inf_{\Lambda\ {\rm CPTP}}
+\max_{i=0,1}\frac12\|\Lambda(F_i)-E_i\|_1.
+$$
+
+The forward deficiency is zero, and the finite bounds and reverse exponent are
+
+$$
+\begin{gathered}
+r_{N,b,a}^{\rm flag}-r_{N,b,a}^{\rm coh}
+\le\delta_{N,b,a}\le2r_{N,b,a}^{\rm flag},\\
+\lim\frac{-\log\delta_{N,b,a}}{Nb}=1-q_a^{\rm flag},\qquad
+\lim\frac{-\log\delta_{N,b,a}}{N\Delta_{b,a}}
+=\frac{1-q_a^{\rm flag}}{L_a}.
+\end{gathered}
+\tag{1127.7}
+$$
+
+A common physical test-and-prepare channel attains this exponent. These bounds identify the asymptotic exponent, not the exact finite optimal deficiency.
+
+*Proof.* Each $S_a$ is faithful and flag block diagonal. Its three block traces are exactly $3/8,1/3,7/24$: the diagonal entries are those of $S_*$ because $Q,Q_j$ are diagonal and $P_a$ has unchanged diagonal. Thus $S_a\ne U_a$, whose block traces are all $1/3$.
+
+For $0<s<1$, the positive-matrix resolvent formula gives
+
+$$
+U_a^s-\Pi(R_a^s)
+=\frac{\sin\pi s}{\pi}\int_0^\infty t^s
+\left[\Pi((R_a+tI)^{-1})-(U_a+tI)^{-1}\right]dt.
+\tag{1127.8}
+$$
+
+The integral converges. In each flag block, the compressed inverse is the inverse Schur complement and dominates the inverse of the diagonal block. The integrand is therefore positive semidefinite. Since $R_a$ has a nonzero off-diagonal flag block, at least one Schur correction is nonzero for every $t>0$. Hence (1127.8) is nonzero. Pairing with the faithful flag-diagonal $S_a^{1-s}$ proves
+
+$$
+\operatorname{Tr}R_a^sS_a^{1-s}
+<\operatorname{Tr}U_a^sS_a^{1-s}\qquad(0<s<1).
+\tag{1127.9}
+$$
+
+The faithful distinct pair $U_a,S_a$ has endpoint coefficients one and an interior coefficient less than one, so a minimizing $s$ is interior. Evaluating (1127.9) there proves the strict Chernoff comparison. At $a=0$ it is also visible explicitly:
+
+$$
+\operatorname{Tr}R_*^sS_*^{1-s}
+=\left[\frac13(5/12)^s+\frac23(1/24)^s\right]\sum_i(S_*)_{ii}^{1-s}
+<(1/6)^s\sum_i(S_*)_{ii}^{1-s},
+$$
+
+by strict scalar Jensen. Proposition 1127.1 now proves (1127.6) and $r^{\rm coh}/r^{\rm flag}\to0$ exponentially at speed $Nb$.
+
+Actual flag pinching gives zero forward deficiency. Pull the optimal coherent binary effect back through any proposed reverse channel. Each conditional error changes by at most its corresponding half trace distance, so $r^{\rm flag}\le r^{\rm coh}+\max_i\|\Lambda(F_i)-E_i\|_1/2$. This proves the lower bound in (1127.7), even for channels mixing count patterns. For the upper bound perform the flag experiment's optimal equal-prior test and prepare the corresponding actual coherent $N$-copy hypothesis. Its two conditional test errors $e_i$ obey $\max_i e_i\le2r^{\rm flag}$. The prepared output under label $i$ is $(1-e_i)E_i+e_iE_{1-i}$, with half trace error at most $e_i$. This is one CPTP channel for both labels, acting on the whole readout output. Together with the lower bound and $r^{\rm coh}/r^{\rm flag}\to0$, it proves the exponent for both the optimum and this channel. Finally use the unchanged identity $N\Delta_{b,a}=NbL_a$. The coherent and flag testing rates at that same loss scale are respectively $(1-q_a^{\rm coh})/L_a$ and $(1-q_a^{\rm flag})/L_a$. $\square$
+
+**Proposition 1127.3 (Exact cubic and first small-count penalty).** For $d>0$ let $\ell(d)$ be the unique positive root of
+
+$$
+z^3-(d^2+3/64)z-1/256=0.
+\tag{1127.10}
+$$
+
+On the unperturbed marks,
+
+$$
+n_1:=\|R_*-S_*\|_1=2[\ell(1/24)+\ell(1/12)]>1,\qquad
+m_1:=\|U_*-S_*\|_1=1/4.
+\tag{1127.11}
+$$
+
+For the Poisson risk penalty $G_a(\lambda)$ of Proposition 1125.3 and its modified marks,
+
+$$
+\begin{gathered}
+G_0(\lambda)\ge\frac{n_1-1/4}{4}\lambda e^{-\lambda},\qquad
+G_0(\lambda)=\frac{n_1-1/4}{4}\lambda+O(\lambda^2),\\
+\frac{n_1-1/4}{4}>\frac3{16},\qquad
+G_{1/16}(\lambda)\ge\frac{n_1-1/2}{4}\lambda e^{-\lambda}
+>\frac18\lambda e^{-\lambda}\quad(\lambda>0).
+\end{gathered}
+\tag{1127.12}
+$$
+
+*Proof.* Reorder the six coordinates into $(0,3,4)$ and $(1,2,5)$ and rephase the second group by $\operatorname{diag}(1,1,-1)$. Then $R_*-S_*$ is the direct sum of two real symmetric blocks with off-diagonal entries $1/8$ and diagonals $(d,0,-d)$, up to reversal, for $d=1/24,1/12$. Each has trace zero, squared trace $2d^2+6/64$ and determinant $1/256$. Its characteristic polynomial is (1127.10); explicitly these are $z^3-7z/144-1/256$ and $z^3-31z/576-1/256$. Hermiticity, positive determinant and zero trace imply exactly one positive eigenvalue and two negative ones. Thus each block has trace norm twice its positive root. The polynomial at $z=1/4$ is $-d^2/4<0$, so each positive root exceeds $1/4$. This proves (1127.11).
+
+For every $k$, pinching gives $n_k\ge m_k$, so retaining only the $k=1$ term in the exact Poisson penalty of (1125.27) proves the first lower bound. The bounded conditional penalties and the $k\ge2$ probability $O(\lambda^2)$ give its exact derivative at zero. Also $\|R_a-R_*\|_1=a$, $\|U_a-U_*\|_1=a$, and $\|S_a-S_*\|_1\le a$ by trace contraction of the actual rare recovery map. Hence
+
+$$
+\|R_a-S_a\|_1-\|U_a-S_a\|_1\ge n_1-1/4-4a.
+$$
+
+Set $a=1/16$ and again retain the one-count term. At fixed original loss budget $N\Delta_{b,a}\to\Lambda$, the intensity in these formulas is $\lambda=\Lambda/L_a$, using the full coherent loss. $\square$
+
+### Explicit separation of the two growing-count exponents
+
+At $a=0$, each diagonal overlap $U_i^sS_i^{1-s}$ is at least $\min\{U_i,S_i\}$. Consequently $q_0^{\rm flag}\ge1-\|U-S\|_1/2=7/8$. Evaluate the coherent coefficient at $s=1/2$ and use $\sum_i\sqrt{S_i}\le\sqrt6$. This gives
+$$
+q_0^{\rm coh}\le\frac{1+\sqrt{5/2}}3<\frac78 .
+$$
+
+The last comparison follows from $5/2<(13/8)^2$. Thus the explicit positive gap $7/8-(1+\sqrt{5/2})/3$ bounds the rate improvement from below in units of $Nb$. Divide by $L_{a=0}=D(R_*\Vert\Sigma)-D(P\Vert Q)$ for the genuine loss scale.
+
+### Attribution and scope for §1127
+
+The common-core count reduction is Theory XII Proposition 933.2, with antecedents in I §69 and V §386. Strict noncommuting Poisson risk gaps and small-intensity derivatives already occur in V §387, and testing lower bounds for reverse simulation in V §388. The two-sided deficiency argument and exact large-intensity reverse exponents already occur for different physical families in III §§249–250 and VIII §§648–649. Their intensity exponents follow a fixed-intensity physical limit. Here the exact binomial identity proves the simultaneous limit for every $b\to0$, $Nb\to\infty$ on the specific matched NPT family of §1125, with fixed marks and the original physical loss. The exact rare-block cubic supplies its sharper small-count coefficient. These are repository-derived applications, with no general-method or literature-priority claim.
+
+The quantum Chernoff input is the standard finite-dimensional theorem of [Audenaert et al., quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027) and [Nussbaum–Szkoła, quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), already used in XIX §1098. Local library overlap includes `FiniteDeficiencyRiskTransfer` for classical bounded-loss risk transport; that result does not supply the quantum asymptotics proved here. This append follows independent direct proof review and exact $6\times6$ matrix and $3\times3$ polynomial replay. It asserts an unrestricted common CPTP reverse simulation exponent for this binary family; it makes no claim of exact finite optimal deficiency, an environment-only decoder, or a global Petz coefficient.
+
+## 追加锚（本行以下为增补区）

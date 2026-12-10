@@ -1,0 +1,43 @@
+**Proposition 1127.1 (Exact binomial reduction gives the growing-count exponent).** For fixed faithful densities $A,B$ put
+
+$$
+q(A,B)=\min_{0\le s\le1}\operatorname{Tr}A^sB^{1-s},\qquad
+r_k(A,B)=\frac12-\frac14\|A^{\otimes k}-B^{\otimes k}\|_1.
+$$
+
+For the common-core pair $(1-b)P\oplus bA,(1-b)P\oplus bB$, with normalized common $P$, its exact $N$-copy error is
+
+$$
+r_{N,b}(A,B)=\mathbb E[r_K(A,B)],\qquad K\sim\operatorname{Bin}(N,b).
+\tag{1127.3}
+$$
+
+For every sequence $b\to0$, $Nb\to\infty$,
+
+$$
+\lim\frac{-\log r_{N,b}(A,B)}{Nb}=1-q(A,B).
+\tag{1127.4}
+$$
+
+There is no condition on $Nb^2$. The same rate holds for the exact Poisson count experiment with mean $\mu\to\infty$, divided by $\mu$.
+
+*Proof.* The common/rare pattern readout preserves both hypotheses. Conditional on $K=k$, discard the common $P$ registers and use the $k$-mark Helstrom test. Conversely restore common registers and uniformly place the ordered marks. These are the exact common channels of Theory XII Proposition 933.2, proving (1127.3) and physical attainment of its risk.
+
+If $A\ne B$, faithfulness and strict Hilbert–Schmidt Cauchy–Schwarz give $0<q<1$. Set $\xi=-\log q$. The finite-dimensional quantum Chernoff theorem gives, for each $0<\varepsilon<\xi$, constants $c_\varepsilon,C_\varepsilon>0$ such that for every integer $k\ge0$,
+
+$$
+c_\varepsilon e^{-k(\xi+\varepsilon)}\le r_k(A,B)
+\le C_\varepsilon e^{-k(\xi-\varepsilon)}.
+$$
+
+The constants absorb finitely many small $k$; each risk is positive by faithfulness. The exact binomial generating function therefore gives
+
+$$
+c_\varepsilon[1-b(1-e^{-\xi-\varepsilon})]^N
+\le r_{N,b}(A,B)
+\le C_\varepsilon[1-b(1-e^{-\xi+\varepsilon})]^N.
+\tag{1127.5}
+$$
+
+Divide negative logarithms by $Nb$, use $-\log(1-bc)/b\to c$ and $Nb\to\infty$, then let $\varepsilon\downarrow0$. For Poisson counts use $\mathbb E[e^{-tK}]=\exp[-\mu(1-e^{-t})]$. If $A=B$, all risks are $1/2$ and the conclusions hold with $q=1$. This proves (1127.4) directly, without estimating an exponentially small risk by an absolute Poisson approximation. $\square$
+

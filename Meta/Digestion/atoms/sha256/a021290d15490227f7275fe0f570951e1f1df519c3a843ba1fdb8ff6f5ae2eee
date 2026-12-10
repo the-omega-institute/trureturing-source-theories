@@ -1,0 +1,35 @@
+## 1127. Growing rare-count testing and reverse simulation on the matched NPT family
+
+This append continues the actual family of Proposition 1125.2 and its noncommuting extension, at Theory `8f3882e78f341127857b37ffde30572b94f546d6`. Fix $a\in\{0,1/16\}$ and write
+
+$$
+\begin{gathered}
+P_a=(I_2+aX)/2,\qquad
+R_a=R_*+a(X\oplus X\oplus X)/6,\qquad U_a=\Pi R_a=P_a\otimes I_3/3,\\
+\rho_{b,a}=(1-b)P_a\oplus bR_a,\qquad
+\sigma_b=(1-b)Q\oplus b\Sigma,\qquad
+Y_{b,a}=(1-b)P_a\oplus bS_a,\\
+S_a=\sqrt\Sigma\,(Q^{-1/2}P_aQ^{-1/2}\otimes I_3)\sqrt\Sigma.
+\end{gathered}
+\tag{1127.1}
+$$
+
+Here $R_*,Q,\Sigma$ and the physical partial trace are exactly those of (1125.19)–(1125.21); $Y_{b,a}$ is the ordinary Petz return, while $\sigma_b$ is the reference. The actual source and reference retained marginals remain $P_a,Q$, and both environment marginals remain $\tau_b=\operatorname{diag}(1-b,b/3,b/3,b/3)$. The return's actual marginals are also retained: with $\kappa=(3\sqrt2+4+\sqrt{10})/24$,
+
+$$
+\operatorname{Tr}_E Y_{b,a}
+=\begin{pmatrix}1/2&(1-b)a/2+ba\kappa\\(1-b)a/2+ba\kappa&1/2\end{pmatrix},\qquad
+\operatorname{Tr}_H Y_{b,a}=\operatorname{diag}(1-b,3b/8,b/3,7b/24).
+$$
+
+The source remains faithful and NPT. The genuine loss is
+
+$$
+\Delta_{b,a}=D(\rho_{b,a}\Vert\sigma_b)-D(P_a\Vert Q)=bL_a,\qquad
+L_a=D(R_a\Vert\Sigma)-D(P_a\Vert Q)
+=L_0+D(R_a\Vert U_a)>0,
+\tag{1127.2}
+$$
+
+where $L_0=\log(64/45)/6$. For the last identity, pinching splits the entropy, and $\operatorname{Tr}P_a\log Q_j$ is independent of $a$ because every $Q_j$ is diagonal and $P_a$ has fixed diagonal. Thus $L_{a=0}=L_0+L_{\rm coh}$ is precisely (1125.22). All logarithms are natural. Testing errors and simulation errors below use equal priors and half trace distance, respectively.
+

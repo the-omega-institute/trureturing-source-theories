@@ -1,0 +1,9 @@
+### Explicit separation of the two growing-count exponents
+
+At $a=0$, each diagonal overlap $U_i^sS_i^{1-s}$ is at least $\min\{U_i,S_i\}$. Consequently $q_0^{\rm flag}\ge1-\|U-S\|_1/2=7/8$. Evaluate the coherent coefficient at $s=1/2$ and use $\sum_i\sqrt{S_i}\le\sqrt6$. This gives
+$$
+q_0^{\rm coh}\le\frac{1+\sqrt{5/2}}3<\frac78 .
+$$
+
+The last comparison follows from $5/2<(13/8)^2$. Thus the explicit positive gap $7/8-(1+\sqrt{5/2})/3$ bounds the rate improvement from below in units of $Nb$. Divide by $L_{a=0}=D(R_*\Vert\Sigma)-D(P\Vert Q)$ for the genuine loss scale.
+
