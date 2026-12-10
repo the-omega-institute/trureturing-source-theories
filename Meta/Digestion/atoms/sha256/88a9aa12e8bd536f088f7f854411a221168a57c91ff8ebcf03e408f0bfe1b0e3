@@ -1,0 +1,17 @@
+## 1118. A strict quartic Petz deficit when the affinity condition fails
+
+Keep the retained-qubit Schur chart and the true loss of §1117. Write $j=\pm1$ for two classical environmental flags. The probabilities below specify the two diagonal entries in that order. Fix $k>0$, $b,J,z,\phi\in\mathbb R$ and $\eta\ge0$. For $t>0$ small set
+$$
+ \begin{gathered}
+ a=\frac{k^2}{1+k^2},\qquad q=\frac1{1+k^2},\qquad
+ c=\sqrt{aq}(1-\eta t^2),\qquad p=\begin{pmatrix}a&c\\c&q\end{pmatrix},\\
+ \tau_j=\frac12+jbt,\qquad
+ d_j=\frac12+j\big[(b+k/2)t+Jt^2\big],\qquad v_j=\tau_j+jzt^2,\\
+ d=\operatorname{diag}(d_j),\qquad S=\operatorname{diag}(s_j),\qquad
+ s_j=(1-t^2)v_j,\qquad
+ W=\operatorname{diag}\big(jt\sqrt{1-d_j}\,e^{\mathrm i\phi t}\big).
+ \end{gathered}
+\tag{1118.1}
+$$
+The physical source is $\rho=p\otimes\operatorname{diag}(\tau_j)$. The two positive conditional references have the same full supports for small $t$. The conditions of Lemma 1117.1 hold with $D=d$, because $\operatorname{Tr}\sqrt d W=0$ and $\operatorname{Tr}W^*W=t^2$.
+

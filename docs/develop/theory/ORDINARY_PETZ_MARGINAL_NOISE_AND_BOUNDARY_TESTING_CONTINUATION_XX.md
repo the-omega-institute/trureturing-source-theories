@@ -1109,3 +1109,87 @@ The difference of their outer products is $-(3jt/8)\begin{pmatrix}0&1\\1&2\end{p
 The lower bound six and the Schur coordinates have prior proofs in this programme. Theorem 1117.2 applies at finite environmental displacement in the collapsed chart and gives explicit slack for the arbitrary small conditional reference. The transfer to finite $\epsilon$ is pointwise. Joint sources outside the product class, the unrestricted coefficient and dimension-uniform compression under simultaneous spectral escape remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1118. A strict quartic Petz deficit when the affinity condition fails
+
+Keep the retained-qubit Schur chart and the true loss of §1117. Write $j=\pm1$ for two classical environmental flags. The probabilities below specify the two diagonal entries in that order. Fix $k>0$, $b,J,z,\phi\in\mathbb R$ and $\eta\ge0$. For $t>0$ small set
+$$
+ \begin{gathered}
+ a=\frac{k^2}{1+k^2},\qquad q=\frac1{1+k^2},\qquad
+ c=\sqrt{aq}(1-\eta t^2),\qquad p=\begin{pmatrix}a&c\\c&q\end{pmatrix},\\
+ \tau_j=\frac12+jbt,\qquad
+ d_j=\frac12+j\big[(b+k/2)t+Jt^2\big],\qquad v_j=\tau_j+jzt^2,\\
+ d=\operatorname{diag}(d_j),\qquad S=\operatorname{diag}(s_j),\qquad
+ s_j=(1-t^2)v_j,\qquad
+ W=\operatorname{diag}\big(jt\sqrt{1-d_j}\,e^{\mathrm i\phi t}\big).
+ \end{gathered}
+\tag{1118.1}
+$$
+The physical source is $\rho=p\otimes\operatorname{diag}(\tau_j)$. The two positive conditional references have the same full supports for small $t$. The conditions of Lemma 1117.1 hold with $D=d$, because $\operatorname{Tr}\sqrt d W=0$ and $\operatorname{Tr}W^*W=t^2$.
+
+**Theorem 1118.1 (Sharp minimum of the quartic gap in this family).** Let $Y_0$ and $\Delta_0$ be the actual collapsed return and entropy loss of Lemma 1117.1. Set $u=1+k^2$ and
+$$
+ b_*=-\frac{k(17k^2+44)}{72u},\qquad
+ F_*=\frac{k^2(35k^4+944k^2+288)}{144u^2}.
+$$
+Then
+$$
+ \begin{aligned}
+ 6\Delta_0-\|\rho-Y_0\|_1^2
+ &=t^4\left[
+ F_*+\frac{36k^2}{u}(b-b_*)^2+\frac8u J^2+
+ \frac{8k^2}{u}z^2+\frac{2k^2(k^2+3)}{u^2}\phi^2+
+ \frac{6k^2(k^2+2)}{u^2}\eta
+ \right]+O(t^5).
+ \end{aligned}
+\tag{1118.2}
+$$
+The remainder is uniform on compact sets of the parameters with $k>0$. The minimum $F_*>0$ is attained at $b=b_*$, $J=z=\phi=\eta=0$. The true finite score for the faithful reference in (1117.1) with $\epsilon=t^8$ has the same expansion for its signed gap. In particular its ratio tends to six from below. At $b=b_*$ and $0<k^2<95/13$, the large conditional pair has $D(\tau\Vert d)<4(1-\operatorname{Tr}\sqrt{\tau}\sqrt d)$ for sufficiently small $t$. One may take any fixed $\eta>0$ to make the source faithful as well.
+
+*Proof.* Define $w_j=jt\sqrt{1-d_j}\,e^{\mathrm i\phi t}$. The actual source-minus-return block has diagonal entries and upper off-diagonal entry
+$$
+ \begin{aligned}
+ x_j&=a(\tau_j-s_j),\\
+ y_j&=q(\tau_j-d_j)-a|w_j|^2-2c\sqrt{d_j}\,\Re w_j,\\
+ z_j^{\rm off}&=c(\tau_j-\sqrt{s_jd_j})-a\sqrt{s_j}\,\overline{w_j}.
+ \end{aligned}
+\tag{1118.3}
+$$
+The return has trace one by the physical decoder. The leading diagonal entry $x_j$ has order $t^2$, while the off-diagonal entry has leading term $-3ja t/4$. Thus the determinant in both blocks is strictly negative for small $t$. Put $f_j=(x_j-y_j)^2+4|z_j^{\rm off}|^2$. The full unhalved norm is $\sqrt{f_+}+\sqrt{f_-}$, with both flags kept at their actual masses.
+
+Write $f_j=Ct^2+B_jt^3+L_jt^4+O(t^5)$. Substituting (1118.1) in (1118.3) gives
+$$
+ C=\frac{9k^2}{4u},\qquad
+ B_\pm=\frac{3kJ}{u}\mp\frac{3k(5k^4-4k^2)}{8u^2}.
+$$
+The square of the total norm has expansion
+$$
+ 4Ct^2+2(B_++B_-)t^3+
+ \left[2(L_++L_-)-\frac{(B_+-B_-)^2}{4C}\right]t^4+O(t^5).
+\tag{1118.4}
+$$
+For a direct coefficient check, let $s=k/2$ and expand the binary probabilities and roots with the two signs $j$. The true loss is
+$$
+ \begin{aligned}
+ \Delta_0={}& a[-\log(1-t^2)+D(\tau\Vert v)]+qD(\tau\Vert d)\\
+ ={}&\tfrac32 a t^2+2qkJ t^3+
+ \left[\tfrac a2+2az^2+q(2J^2+2b^2 k^2+\tfrac43 b k^3+\tfrac14k^4)\right]t^4+O(t^5).
+ \end{aligned}
+$$
+In (1118.3), use the degree-three Taylor polynomials for $\sqrt{s_jd_j}$, $\sqrt{s_j}$, $\sqrt{1-d_j}$, $\cos(\phi t)$ and $\sin(\phi t)$. With $d_j=1/2+j[(b+s)t+Jt^2]$, the quadratic expression in (1118.4) gives the following quartic coefficient of $6\Delta_0-\|\rho-Y_0\|_1^2$ before completing the square:
+$$
+ \frac{k^2(36k^6+275k^4+352k^2+32)}{16u^3}
+ +\frac{36k^2}{u}b^2+\frac{k^3(17k^2+44)}{u^2}b
+ +\frac8u J^2+\frac{8k^2}{u}z^2+
+ \frac{2k^2(k^2+3)}{u^2}\phi^2+\frac{6k^2(k^2+2)}{u^2}\eta.
+$$
+The $t^2$ and $t^3$ coefficients cancel. Completing the square in $b$ gives (1118.2). The Taylor functions, including $\sqrt{f_j/t^2}$, are analytic near $t=0$ on the stated compact parameter ranges. The positive environmental floors allow uniform use of Lemma 1117.1. Its $O(\epsilon|\log\epsilon|)$ entropy and $O(\epsilon)$ trace errors for $\epsilon=t^8$ preserve the quartic gap and both true marginals.
+
+Finally,
+$$
+ D(\tau\Vert d)-4(1-\operatorname{Tr}\sqrt{\tau}\sqrt d)
+ =\left(\frac{bk^3}{3}+\frac{3k^4}{32}\right)t^4+O(t^5).
+$$
+At $b=b_*$ the coefficient is $k^4(13k^2-95)/(864u)$. For example at $k=1$ it is $-41/864$ and $F_*=1267/576$. This gives a sharp-six approaching family outside the affinity hypothesis of §1117. The general product-source bound outside this near-tracial family remains open.
+
+## 追加锚（本行以下为增补区）
