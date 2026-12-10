@@ -1,0 +1,75 @@
+### 476.1. Physical normalization and the exact signed-prefix identity
+
+Let $p>1$, $p'=p/(p-1)$, $s=1/p$, and $C=pp'/2$.  On two qubits
+in the order $00,01,10,11$, put
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e.
+$$
+
+The minus sign in the second CAR jump is retained throughout.  For finite
+actual fields $\beta_i\ge0$, write
+
+$$
+q_i=e^{-\beta_i},\qquad d_i=\frac{\operatorname{diag}(q_i,1)}{1+q_i},
+\qquad D=d_1\otimes d_2.
+$$
+
+For a finite cap $B\ge\max(\beta_1,\beta_2)$, use
+
+$$
+\alpha=
+\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)},
+\qquad \alpha(0)=\frac12.
+$$
+
+For a trace-one positive semidefinite density $\rho$, define
+
+$$
+L_t(\rho,J)=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),
+\qquad v_J=\operatorname{Tr}(\rho JJ^*),
+$$
+
+$$
+E_i(\rho)=\frac{C}{1+q_i}\left[v_{J_i}+q_i(1-v_{J_i})
+ -q_i^sL_{1-s}(\rho,J_i)-q_i^{1-s}L_s(\rho,J_i)\right],
+\qquad
+\Delta(\rho)=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+$$
+
+These are the ordinary-trace density coordinates of Wu (3.54).  Indeed, with
+$G=D^{1/(2p)}$, $X=G^{-1}\rho^{1/p}G^{-1}$, and
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$, sandwiching the positive generator
+$2q_iK_{J_i}+2K_{J_i^*}$ by $G$ gives these expressions.  Positive
+homogeneous rescaling of $X$ multiplies both original sides by the same
+positive mass.
+
+Let $\sigma=\operatorname{Tr}_2\rho$, and let
+$\delta_A(\sigma)=E_1(\sigma)-\alpha D_{\rm rel}(\sigma\Vert d_1)$.  The
+exact prefix excess from §474 is
+
+$$
+R(\rho)=\frac{C}{1+q_1}\left[q_1^s
+ \bigl(L_{1-s}(\sigma,e)-L_{1-s}(\rho,J_1)\bigr)
+ +q_1^{1-s}\bigl(L_s(\sigma,e)-L_s(\rho,J_1)\bigr)\right]\ge0.
+$$
+
+Put
+
+$$
+Q(\rho)=E_2(\rho)+R(\rho)
+ -\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d_2).
+$$
+
+The noncommutative relative-entropy chain rule gives the exact identity
+
+$$
+\Delta(\rho)=\delta_A(\sigma)+Q(\rho).
+\tag{476.1}
+$$
+
+Thus every later conditional comparison is matched to the same marginal
+$\sigma$; no independent marginal minimization is substituted for the
+actual prefix term.
+

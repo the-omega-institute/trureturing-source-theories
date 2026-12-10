@@ -1,0 +1,54 @@
+### 476.5. Replay, provenance, and physical scope
+
+The portable checker is the local `replay.py`; it uses only Python's standard
+library, Gaussian rational matrices, exact integer/Fraction comparisons,
+outward dyadic intervals on a $2^{120}$ grid, 80-term positive atanh
+logarithm series with a geometric tail, and exact integer square/cube-root
+bounds.  Running
+
+```text
+python3 -B replay.py
+```
+
+returned `PASS: global sharp coherent-code constant, exact matched full
+deficit, and full complex orbit.`  The run independently rechecked the
+three-band strict curvature bounds and unique Wronskian zero, the code-support
+power identities, the literal signed-generator readback, the actual
+noncommutative marginal/full deficit, and the entire faithful orbit.
+
+The replay read the fixed Theory checkout
+`/Users/macstudio/omega/trureturing-source-theories` at
+`c4643c87c452d22f73e199c5bd49ccd0b5d2461b`.  The inspected IX and IV source
+files have replay hashes
+
+$$
+\operatorname{SHA256}(\mathrm{IX})=
+\texttt{6f68a34aecc6c2adb9d1fe068bca56607887008e0a1c27ba815d36e2f3646ed7},
+$$
+
+$$
+\operatorname{SHA256}(\mathrm{IV})=
+\texttt{cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76}.
+$$
+
+The local proof and replay hashes are
+
+$$
+\operatorname{SHA256}(\texttt{proof.txt})=
+\texttt{653f9ef8f992a79f899154f1c481313ba07321806ada95f6a8ea1b2a19db4d9e4},
+$$
+
+$$
+\operatorname{SHA256}(\texttt{replay.py})=
+\texttt{1eb30a1047d57207a66238f11254d15fd79e9f766527c8e6f8233ec8a5710e95}.
+$$
+
+The source attribution remains Wu, arXiv:2610.33686v1, Conjecture 3.14 and
+Remark 3.15, equations (3.54)–(3.55).  Theorem 476.1, Theorem 476.2 and
+Theorem 476.3 are repo-derived and are not Lean/kernel proofs, official Wu
+acceptance, or a resolution of the original conjecture.  In particular, the
+negative conditional values in (476.19) are compensated by the actual
+positive prefix deficit in the full quantity; they are not counterexamples to
+Wu's full inequality.  The remaining arbitrary signed-system, arbitrary
+actual-field and arbitrary complex-input quantifiers remain open.
+
