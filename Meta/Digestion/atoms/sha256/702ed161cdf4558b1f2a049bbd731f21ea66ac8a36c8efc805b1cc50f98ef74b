@@ -1,0 +1,94 @@
+**Theorem 207.4 (Full finite-alphabet quotient for two orientations).**
+Allow each of the two orientations any nonempty finite set of parameter
+labels $(t_\ell,r_\ell)$ with $0<t_\ell<1$ and $r_\ell\ge t_\ell$,
+retaining both signs for every label. Give every critical and preparation
+edge the same $A\to B$ endpoints, the same compulsory $R$, and the same
+$L$. Then all conclusions of Theorem 207.2 hold for this entire finite
+alphabet. This theorem asserts a finite quotient, not formula (207.4)
+for multiple angles in one orientation.
+
+**Proof.** Put $a_\ell=r_\ell-t_\ell$. Minus and high plus still reset to
+the orientation's seed. After the first low plus, express a square phase
+in its most recent orientation by parked value $y$ and difference
+$b=y-x\ge0$. For a new low plus in the same orientation, (207.1) gives
+
+$$
+(y',b')=\begin{cases}(y,\max(b-t_\ell,a_\ell)),&y\ge a_\ell,\\
+(a_\ell,a_\ell),&y<a_\ell.
+\end{cases}
+\tag{207.8}
+$$
+For a new low plus in the other orientation the active cap wins, so
+
+$$
+y'=\max(y-b,a_\ell),\qquad b'=a_\ell.
+\tag{207.9}
+$$
+Every change of $b$ is a reset to one of finitely many $a_\ell$ or a
+subtraction of a positive $t_\ell$, remaining nonnegative. Starting from
+$b\le1$, between resets there are at most
+$\lfloor1/\min_\ell t_\ell\rfloor$ such subtractions. Include also the
+finitely many values obtained by the first low plus from each initial
+square seed. Thus the possible $b$ form a finite set $B\subset[0,1]$.
+
+Each change of $y$ leaves it unchanged, resets it to one of the finitely
+many $a_\ell$, or subtracts a member of $B\setminus\{0\}$.
+If this last set is nonempty its minimum $\delta$ is positive, so at most
+$\lfloor1/\delta\rfloor$ positive subtractions occur between resets of
+$y$. There are only finitely many ordered subtraction words of that bounded
+length from finite seeds. If the last set is empty only unchanged values
+and resets occur. Thus $y$, and hence $(x,y)$, range over finite sets.
+This also covers zero differences, irrational parameters and all ties.
+If there are no low labels, the reset argument alone suffices.
+
+Use the exact same physical-edge realization and finite initial states
+as in Theorem 207.2. Lemma 206.1's entrywise calculation applies label by
+label at common fee $T\ge3+\max_\ell(1-t_\ell)/3$, in particular $T=10$.
+With $m$ parameter labels, Alice's core and full adjacency matrices are
+$\left(\begin{smallmatrix}1&2m\\1&0\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&4m+1\\1&0\end{smallmatrix}\right)$;
+their squares are positive. Bob retains all nine directed edges. Thus
+these are actual finite primitive graph pairs. Exact finite-horizon
+optimization, all-start asymptotics, $K$-membership and closed-threshold
+decidability follow from the already proved finite graph argument.
+$\square$
+
+### 207.1. Executable verification, provenance and scope
+
+The [supplied pair proof](../../../replay/q61-207/proof.txt),
+[no-mixing proof](../../../replay/q61-207/no-mixing.txt),
+[finite-alphabet proof](../../../replay/q61-207/finite-alphabet-extension.txt),
+[supplied exact replay](../../../replay/q61-207/replay.py) and
+[independent physical-edge replay](../../../replay/q61-207/independent_replay.py)
+are retained with [provenance](../../../replay/q61-207/provenance.json).
+Run both Python scripts with `python3 -B` and assertions enabled from that
+bundle; only the standard library is required. The supplied replay checks
+literal rows, seams, all eight independently prescribed/free start roots,
+whole Bob paths, physical horizons and exact cycle certificates. The new
+replay shares only its exact scalar type and independently expands the
+matrices, constructs reachable physical states, compares literal horizons,
+and certifies the formula on 32 exact fixtures by feasible potentials and
+attaining tight cycles. It also checks multiple-label literal transitions
+and horizons, including zero-excess seams. Finite fixtures supplement the
+universal proofs; they do not establish them.
+
+The supplied Oracle receipt identifies a Pro review of the pair-level
+no-mixing argument. That review lacked the complete §206 dependencies and
+confused PR #1182 with a PR in a different repository. Here the fixed
+Theory SHA, original §206 text and actual physical-edge transfer were
+checked directly. No theorem relies on the Oracle's external locator or
+its conditional verdict. The root's earlier 32 independent literal
+cycle-mean comparisons are additional evidence; the newly executed
+32-fixture certificates above are separately reproducible.
+
+The manuscript's existing min-plus framework, §206.1's exact preparation
+elimination and §206.2's loop/start transfer are antecedents. The supplied
+research drafts originate the above-angle finite quotient, two-axis
+reset-segment no-mixing proof and finite-alphabet extension; this append
+provides their full integrated proof and independent replay. These are
+repository-derived results, with no exhaustive external novelty claim.
+No Lean/kernel or frozen acceptance is asserted. The region containing
+an axis with $r_i<t_i$, arbitrary primitive graph pairs, and general Q6.1
+and Q6.2 remain open here. The separate mixed-reset-axis and
+mixed-seam-rotation drafts are outside this append.
+

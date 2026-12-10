@@ -1,0 +1,99 @@
+**Theorem 207.3 (Closed no-mixing value for one angle per orientation).**
+For each high axis ($a_i\ge1$) set $w_i=1-a_i-t_i/3$. For each low axis
+($0\le a_i<1$) put
+
+$$
+\begin{aligned}
+s_i(k)&=\min(kt_i,1-a_i),\qquad N_i=\left\lceil(1-a_i)/t_i\right\rceil,\\
+h_i(k)&=\tfrac13-\max(1-t_i-s_i(k),a_i),\\
+w_i&=-t_i/3+\max\left(0,\max_{0\le k\le N_i}\frac{h_i(k)}{k+1}\right).
+\end{aligned}
+\tag{207.3}
+$$
+Then the actual eleven-edge free-terminal value from every prescribed/free
+pair of starts is
+
+$$
+V=\tfrac12\max(-2,w_X,w_Y),\qquad V_n=nV+O(1).
+\tag{207.4}
+$$
+Mixing the two orientations cannot strictly improve the best single-axis
+value with the physical loop retained. All maxima and the ceiling can be
+computed by finite exact comparisons at field inputs, retaining ties.
+
+**Proof.** At a high seed a plus has gain $w_i$ and a minus $w_i-2/3$.
+At any square phase the high-plus gain is $w_i+y-1\le w_i$, and the
+high-minus gain is exactly $2/3$ less. For a low seed $C_i$, $k$ plus
+actions give $(x,y)=(s_i(k),1)$ with gain $-kt_i/3$; the following minus
+has gain $-t_i/3+h_i(k)$ and returns to $C_i$. Pure plus has limiting
+gain $-t_i/3$ per pair. Once $k=N_i$, the numerator $h_i(k)$ is constant;
+positive ratios can only decrease afterwards, and nonpositive ratios are
+dominated by zero. These observations give all lower candidates in (207.3),
+realized by actual repeated single-axis words. Every square phase reaches
+$C_i$ after one minus; the initial $L$ or $RL$ handles every prescribed
+start. The loop has physical rate $-1$.
+
+For the upper bound put $w=\max(-2,w_X,w_Y)$. Let
+$c_i=w+t_i/3\ge0$ for a low axis and $c_i=0$ for a high axis.
+Center every pair gain by $w$. Mark every minus and high plus as a reset.
+We prove that any segment from the seed $C_i$ immediately after one reset
+through the next reset ending at $C_j$ has centered score at most $c_i-c_j$.
+Between resets there are only low plus actions; their centered gains are
+at most $-c_\ell\le0$ by (207.1).
+
+If the final reset is high, its centered gain is at most zero. The segment
+bound follows, whether the initial seed is low or high. If the initial
+seed is high and final reset low, there is only one available low
+orientation. Its first plus reads parked input zero and produces
+$(x,y)=(0,a_j)$, fixed under further plus actions. A direct low minus also
+reads parked zero. The final minus therefore has centered gain at most
+$-c_j-2/3$, proving this endpoint case.
+
+Now take two low endpoint axes. Starting at $C_i$, let $k$ count initial
+plus actions on $i$ before any orientation change and write $x=s_i(k)$.
+Their centered gain is $-kc_i$. The comparison block with the same
+$k$ plus actions followed immediately by $i$-minus has centered gain
+
+$$
+-(k+1)c_i+h_i(k)\le0,\qquad h_i(k)\ge x-2/3\ge-2/3.
+\tag{207.5}
+$$
+The first inequality is the single-axis maximum; the second follows from
+$a_i\le1-x$ and $1-t_i-x\le1-x$.
+For an arbitrary low-minus input its excess over $-t_j/3$ obeys
+
+$$
+g_j^-(u,y)+t_j/3\le y-2/3-a_j.
+\tag{207.6}
+$$
+This is immediate from the second entry in the minus minimum of (207.1).
+
+If a plus switch occurs, its new parked value is $\max(x,a_j)$ and its
+active value is that parked value minus $a_j$. Before reaching a floor,
+all later switched parked values are at most $x$. Once a floor is reached,
+the active value is zero and every later switch reaches its new floor.
+Same-axis plus actions leave these saturated phases fixed. At the final
+minus, therefore, either its parked input is at most $x$, or it equals its
+own floor, or it is zero when the final minus uses the opposite orientation
+to the last floor phase. Equations (207.5)–(207.6) bound its excess by
+$h_i(k)$ in every case. If the only switch is the final minus itself, its
+parked input is $x$, giving the same bound. If there is no switch, the
+comparison block in (207.5) applies directly. All other plus actions have
+nonpositive centered gains. Hence the segment score is at most
+
+$$
+-kc_i-c_j+h_i(k)\le c_i-c_j.
+\tag{207.7}
+$$
+
+Sum over reset segments; their endpoint potentials telescope. A prefix
+before the first reset has only low plus actions and one bounded reset,
+and a tail after the last reset has only low plus actions. Thus every
+critical word of $m$ pairs has gain at most $mw+O(1)$, uniformly over its
+length. If there are no resets, all its centered gains are nonpositive.
+The finitely many initial phases add a bounded constant. Lemma 206.2
+then bounds the original loop-retaining value by $w/2$. The lower words
+already constructed attain it, with bounded initial and partial-period
+cost at every sufficiently large physical horizon. Theorem 207.2 supplies
+the exact finite-horizon quotient. This proves (207.4). $\square$
+

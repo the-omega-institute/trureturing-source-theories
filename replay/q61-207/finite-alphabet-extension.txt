@@ -1,0 +1,42 @@
+Finite alphabet extension of the above-angle quotient
+
+The same finite quotient works when each of the two orientations carries
+an arbitrary finite number of critical +/- labels with different angle
+and toll pairs. Require 0<theta_l<1 and r_l>=theta_l for each label l.
+All critical and preparation edges still have the same A->B endpoints,
+with the same compulsory R and loop L. A single preparation fee as in
+(206.4), maximizing over all labels, gives the same-horizon elimination.
+With any critical edge present the Alice adjacency square is positive.
+
+Use a_l=r_l-theta_l. Every minus and every plus with a_l>=1 still
+resets to its orientation's seed. For the remaining plus words, after
+at least one step write y for the parked value of the most recent
+orientation and b=y-x>=0 for its difference from the active value.
+The literal plus formulas in proof.txt give the following transitions.
+
+For a new plus with the same orientation, if y>=a_l then
+  y'=y, b'=max(b-theta_l,a_l).
+If y<a_l then
+  y'=a_l, b'=a_l.
+
+For a plus with the other orientation, x=y-b<=y and the new active cap
+wins, so
+  y'=max(y-b,a_l), b'=a_l.
+
+There are only finitely many possible b. Every change is either a reset
+to a_l, or subtraction by a positive theta_l with b staying nonnegative.
+Starting from b<=1, each run since its last reset can contain at most
+floor(1/min_l theta_l) subtractions. Include the finitely many b's from
+the first plus applied to each finite initial seed. This makes the set
+of possible b finite, including the possibilities b=0 and branch ties.
+
+For y, each update either leaves y alone, resets it to one of the
+finitely many a_l, or subtracts one of the finitely many possible
+positive b. If any positive b occurs, its finite set has a positive
+minimum. At most floor(1/min_{b>0} b) strictly positive subtractions
+can occur since the last reset of y. Consequently y also ranges over a
+finite set, from finite seeds and a bounded number of differences.
+If no positive b occurs there are only unchanged values and resets.
+This proves finite reachability for the enlarged physical graph. The
+same duration-one realization, prescribed starts, maximum cycle mean,
+K-membership and exact closed-threshold algorithm apply unchanged.

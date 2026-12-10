@@ -1,0 +1,24 @@
+## 207. Finite above-angle quotients and the closed two-axis no-mixing value
+
+This append follows §206 at fixed Theory revision
+`09c8d757e653656ade1402a163469f97f895b2de`
+([Theory PR #1182](https://github.com/the-omega-institute/trureturing-source-theories/pull/1182)).
+It uses the literal matrices (206.1), $R$, $L$ and duration-one edges of
+§206.1. Each orientation initially has one parameter pair
+$0<t_i=\theta_i<1$, $r_i\ge t_i$, and $a_i=r_i-t_i\ge0$.
+There is no upper bound on either toll. The proofs hold for real inputs;
+exact algorithms assume inputs in $K=\mathbb Q(\sqrt2)$ with its positive
+real embedding. Equal or rational angles are allowed as well as unequal
+irrational angles. Both terminals remain free; either player's start can
+independently be prescribed or free.
+
+The source question is Meyerovitch and Young, *Rationality and computability
+of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1, §4, displayed game before (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+Alice selects one whole walk, then Bob selects one whole responding walk.
+As in §206, the displayed formula fixes Bob in $G$ and Alice in $H$.
+The results here answer both parts of Q6.1 for this above-angle family,
+including its finite-alphabet extension below, rather than arbitrary
+primitive graph pairs.
+

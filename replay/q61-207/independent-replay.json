@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "two_axis_exact_cycle_certificates": [
+    {
+      "fixture": 0,
+      "states": 43,
+      "edges": 103,
+      "value": "0"
+    },
+    {
+      "fixture": 1,
+      "states": 156,
+      "edges": 392,
+      "value": "(-1/9)+(1/15)*sqrt(2)"
+    },
+    {
+      "fixture": 2,
+      "states": 73,
+      "edges": 165,
+      "value": "(1/72)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 3,
+      "states": 44,
+      "edges": 92,
+      "value": "(1/24)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 4,
+      "states": 42,
+      "edges": 90,
+      "value": "(1/18)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 5,
+      "states": 43,
+      "edges": 91,
+      "value": "(1/48)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 6,
+      "states": 110,
+      "edges": 266,
+      "value": "(1/12)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 7,
+      "states": 88,
+      "edges": 200,
+      "value": "(-1/6)+(1/15)*sqrt(2)"
+    },
+    {
+      "fixture": 8,
+      "states": 42,
+      "edges": 90,
+      "value": "-1/16"
+    },
+    {
+      "fixture": 9,
+      "states": 43,
+      "edges": 91,
+      "value": "(0)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 10,
+      "states": 44,
+      "edges": 92,
+      "value": "(-1/24)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 11,
+      "states": 34,
+      "edges": 70,
+      "value": "(-1/12)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 12,
+      "states": 42,
+      "edges": 106,
+      "value": "0"
+    },
+    {
+      "fixture": 13,
+      "states": 52,
+      "edges": 108,
+      "value": "(-1/9)+(1/15)*sqrt(2)"
+    },
+    {
+      "fixture": 14,
+      "states": 42,
+      "edges": 90,
+      "value": "(1/48)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 15,
+      "states": 42,
+      "edges": 90,
+      "value": "-1/16"
+    },
+    {
+      "fixture": 16,
+      "states": 35,
+      "edges": 71,
+      "value": "(0)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 17,
+      "states": 36,
+      "edges": 72,
+      "value": "(-1/2)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 18,
+      "states": 34,
+      "edges": 74,
+      "value": "(1/12)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 19,
+      "states": 43,
+      "edges": 91,
+      "value": "(-1/6)+(1/15)*sqrt(2)"
+    },
+    {
+      "fixture": 20,
+      "states": 43,
+      "edges": 91,
+      "value": "-1/16"
+    },
+    {
+      "fixture": 21,
+      "states": 35,
+      "edges": 71,
+      "value": "(0)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 22,
+      "states": 34,
+      "edges": 70,
+      "value": "(-1/2)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 23,
+      "states": 34,
+      "edges": 70,
+      "value": "-1"
+    },
+    {
+      "fixture": 24,
+      "states": 34,
+      "edges": 74,
+      "value": "0"
+    },
+    {
+      "fixture": 25,
+      "states": 53,
+      "edges": 109,
+      "value": "(-1/9)+(1/15)*sqrt(2)"
+    },
+    {
+      "fixture": 26,
+      "states": 79,
+      "edges": 187,
+      "value": "(0)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 27,
+      "states": 34,
+      "edges": 70,
+      "value": "(-1/12)+(-1/30)*sqrt(2)"
+    },
+    {
+      "fixture": 28,
+      "states": 32,
+      "edges": 68,
+      "value": "-7/12"
+    },
+    {
+      "fixture": 29,
+      "states": 34,
+      "edges": 74,
+      "value": "0"
+    },
+    {
+      "fixture": 30,
+      "states": 33,
+      "edges": 73,
+      "value": "(1/12)+(-1/12)*sqrt(2)"
+    },
+    {
+      "fixture": 31,
+      "states": 134,
+      "edges": 330,
+      "value": "0"
+    }
+  ],
+  "finite_alphabet_literal_map_checks_states_edges": [
+    {
+      "map_checks_states_edges": [
+        584,
+        379,
+        1219
+      ],
+      "value": "(-1/6)+(7/60)*sqrt(2)",
+      "all_start_cycle_certificates": true
+    },
+    {
+      "map_checks_states_edges": [
+        112,
+        272,
+        728
+      ],
+      "value": "(-1/9)+(1/15)*sqrt(2)",
+      "all_start_cycle_certificates": true
+    },
+    {
+      "map_checks_states_edges": [
+        72,
+        60,
+        174
+      ],
+      "value": "(-1/6)+(7/60)*sqrt(2)",
+      "all_start_cycle_certificates": true
+    }
+  ],
+  "all_eight_starts": true,
+  "physical_time_and_free_terminals": true,
+  "scope": "above-angle two orientations; no finite-alphabet no-mixing claim"
+}

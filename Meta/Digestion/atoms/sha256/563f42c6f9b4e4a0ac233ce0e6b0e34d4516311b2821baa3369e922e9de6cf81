@@ -1,0 +1,36 @@
+**Lemma 207.1 (Literal above-angle pair maps, with every tie).**
+For a post-return row $s\mathbf1+(0,x,y)$ in local
+$(0,\mathrm{active},\mathrm{parked})$ indices, $0\le x,y\le1$, a critical
+edge followed by its compulsory return has normalized phase and scalar
+increment
+
+$$
+\begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
++&-t/3-\max(0,a-y)&\max(0,\min(x+t,y-a))&\max(y,\min(1,a))\\
+-&(1-t)/3+\min(x-(1-t),y-1-a)&0&1.
+\end{array}
+\tag{207.1}
+$$
+Every minus resets to its orientation's seed $C_i$, locally $(0,0,1)$.
+Every plus with $a\ge1$ also resets to that seed. The scalar increment
+already equals the minimum after the first physical edge; the return has
+minimum increment zero.
+
+**Proof.** Remove the common column shift $-t/3$ for plus. Directly from
+(206.1), the three output column minima are
+$(0,\min(1,x+t,y-a),y)$. Put $z=\min(1,x+t,y-a)$ and
+$\alpha=\max(0,-z)=\max(0,a-y)$. Applying $R$ and normalizing gives
+$(0,\max(0,z),\min(1,y+\alpha))$. Since $y\le1$, these are exactly the
+plus entries of (207.1). In particular if $a\ge1$ then $z\le0$ and the
+output is $(0,0,1)$.
+
+For minus put $q=1-t$ and remove the common shift $q/3$. The raw row is
+$(\min(0,x-q),m,y)$, where $m=\min(x-q,y-1-a)$:
+the other active-column term $t$ cannot improve $y-1-a\le0$.
+Here $m\le0$, $m\le\min(0,x-q)$, and $y-m\ge1$.
+Thus $R$ sends this row to $(m,m,m+1)$, giving the minus entries.
+The zero-cost outgoing edge from every Bob vertex and nonnegative entries
+of $R$ show that $R$ preserves every incoming minimum. All comparisons
+above are weak, so no branch tie has been discarded. $\square$
+

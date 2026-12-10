@@ -1,0 +1,665 @@
+Independent replay; Theory pin 09c8d757e653656ade1402a163469f97f895b2de, IV section 206
+proof.txt sha256 = 8246f20821d57cb759d7100a9f10c1efcb3d4b976e6084079a445c88d2e3bd2a
+
+FIXTURE genuinely intermediate unequal irrational angles
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1/7); ((0)+(1/2)*sqrt(2); 1/9)
+  core physical graph: 127 nodes, 303 edges; 44 A nodes (includes singular sources)
+  V = (-1/9)+(1/15)*sqrt(2) ; X-only = (-1/9)+(1/15)*sqrt(2) ; Y-only = (1/18)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X- R X+
+  local literal-row checks = 128 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+  exhaustive whole Bob path checks = 64
+  closed comparison V >= (-109/900)+(1/15)*sqrt(2) : True
+  closed comparison V >= (-1/9)+(1/15)*sqrt(2) : True
+  closed comparison V >= (-91/900)+(1/15)*sqrt(2) : False
+  closed comparison V >= 0 : False
+  PHYSICAL MATRICES (each entry is an actual Bob edge cost):
+    R : 0, 1, 1; 0, 0, 1; 0, 1, 0
+    L : -1, -1, -1; -1, -1, -1; -1, -1, -1
+    UI : -10, -9, -9; -10, -10, -9; -10, -9, -10
+    X+ : (0)+(-1/15)*sqrt(2), (1)+(-1/15)*sqrt(2), (1)+(-1/15)*sqrt(2); (0)+(-1/15)*sqrt(2), (0)+(2/15)*sqrt(2), (1)+(-1/15)*sqrt(2); (0)+(-1/15)*sqrt(2), (-1/7)+(-1/15)*sqrt(2), (0)+(-1/15)*sqrt(2)
+    UX+ : (-10)+(-1/15)*sqrt(2), (-9)+(-1/15)*sqrt(2), (-9)+(-1/15)*sqrt(2); (-10)+(-1/15)*sqrt(2), (-10)+(2/15)*sqrt(2), (-9)+(-1/15)*sqrt(2); (-10)+(-1/15)*sqrt(2), (-9)+(2/15)*sqrt(2), (-10)+(-1/15)*sqrt(2)
+    X- : (1/3)+(-1/15)*sqrt(2), (1/3)+(2/15)*sqrt(2), (4/3)+(-1/15)*sqrt(2); (-2/3)+(2/15)*sqrt(2), (-2/3)+(2/15)*sqrt(2), (4/3)+(-1/15)*sqrt(2); (1/3)+(-1/15)*sqrt(2), (-17/21)+(-1/15)*sqrt(2), (1/3)+(-1/15)*sqrt(2)
+    UX- : (-29/3)+(-1/15)*sqrt(2), (-29/3)+(2/15)*sqrt(2), (-26/3)+(-1/15)*sqrt(2); (-32/3)+(2/15)*sqrt(2), (-32/3)+(2/15)*sqrt(2), (-26/3)+(-1/15)*sqrt(2); (-29/3)+(-1/15)*sqrt(2), (-29/3)+(2/15)*sqrt(2), (-29/3)+(-1/15)*sqrt(2)
+    Y+ : (0)+(-1/6)*sqrt(2), (1)+(-1/6)*sqrt(2), (1)+(-1/6)*sqrt(2); (0)+(-1/6)*sqrt(2), (0)+(-1/6)*sqrt(2), (-1/9)+(-1/6)*sqrt(2); (0)+(-1/6)*sqrt(2), (1)+(-1/6)*sqrt(2), (0)+(1/3)*sqrt(2)
+    UY+ : (-10)+(-1/6)*sqrt(2), (-9)+(-1/6)*sqrt(2), (-9)+(-1/6)*sqrt(2); (-10)+(-1/6)*sqrt(2), (-10)+(-1/6)*sqrt(2), (-9)+(1/3)*sqrt(2); (-10)+(-1/6)*sqrt(2), (-9)+(-1/6)*sqrt(2), (-10)+(1/3)*sqrt(2)
+    Y- : (1/3)+(-1/6)*sqrt(2), (4/3)+(-1/6)*sqrt(2), (1/3)+(1/3)*sqrt(2); (1/3)+(-1/6)*sqrt(2), (1/3)+(-1/6)*sqrt(2), (-7/9)+(-1/6)*sqrt(2); (-2/3)+(1/3)*sqrt(2), (4/3)+(-1/6)*sqrt(2), (-2/3)+(1/3)*sqrt(2)
+    UY- : (-29/3)+(-1/6)*sqrt(2), (-26/3)+(-1/6)*sqrt(2), (-29/3)+(1/3)*sqrt(2); (-29/3)+(-1/6)*sqrt(2), (-29/3)+(-1/6)*sqrt(2), (-29/3)+(1/3)*sqrt(2); (-32/3)+(1/3)*sqrt(2), (-26/3)+(-1/6)*sqrt(2), (-32/3)+(1/3)*sqrt(2)
+  X-only attaining trace from C_X=(0,0,1):
+    X+ : phase ('0', '(0)+(1/5)*sqrt(2)', '1') ; increment (0)+(-1/15)*sqrt(2)
+    R : phase ('0', '(0)+(1/5)*sqrt(2)', '1') ; increment 0
+    X+ : phase ('0', '(0)+(2/5)*sqrt(2)', '1') ; increment (0)+(-1/15)*sqrt(2)
+    R : phase ('0', '(0)+(2/5)*sqrt(2)', '1') ; increment 0
+    X- : phase ('0', '0', '(2)+(-3/5)*sqrt(2)') ; increment (-2/3)+(8/15)*sqrt(2)
+    R : phase ('0', '0', '1') ; increment 0
+    total over six physical edges = (-2/3)+(2/5)*sqrt(2)
+  ACTUAL CORE GRAPH: node = (Alice vertex, normalized conditional Bob row); h is potential
+    0: A [0, 0, 0]; h=(1/9)+(-1/15)*sqrt(2)
+    1: B [0, 0, 0]; h=0
+    2: A [0, inf, inf]; h=0
+    3: A [inf, 0, inf]; h=0
+    4: A [inf, inf, 0]; h=0
+    5: B [0, inf, inf]; h=0
+    6: B [inf, 0, inf]; h=0
+    7: B [inf, inf, 0]; h=0
+    8: B [1/7, 0, 1/7]; h=0
+    9: B [(1/7)+(1/5)*sqrt(2), 0, 8/7]; h=0
+    10: B [1/9, 1/9, 0]; h=(1/3)+(-7/30)*sqrt(2)
+    11: B [(1/9)+(1/2)*sqrt(2), 10/9, 0]; h=0
+    12: B [0, 1, 1]; h=0
+    13: B [0, (0)+(1/5)*sqrt(2), 1]; h=(4/9)+(-2/15)*sqrt(2)
+    14: B [0, 1, (0)+(1/2)*sqrt(2)]; h=(4/9)+(-7/30)*sqrt(2)
+    15: B [0, 0, (2)+(-1/5)*sqrt(2)]; h=0
+    16: B [10/9, 10/9, 0]; h=0
+    17: B [8/7, 0, 8/7]; h=0
+    18: B [0, (2)+(-1/2)*sqrt(2), 0]; h=0
+    19: A [0, 1, 1]; h=(1/9)+(-1/15)*sqrt(2)
+    20: A [0, 0, 1]; h=1/3
+    21: A [0, 1, 0]; h=(1)+(-3/5)*sqrt(2)
+    22: A [0, 0, 1/7]; h=(1/9)+(-1/15)*sqrt(2)
+    23: A [0, 1/9, 0]; h=(4/9)+(-3/10)*sqrt(2)
+    24: A [0, (0)+(1/5)*sqrt(2), 1]; h=(5/9)+(-1/5)*sqrt(2)
+    25: A [0, 1, (0)+(1/2)*sqrt(2)]; h=(5/9)+(-3/10)*sqrt(2)
+    26: B [0, 6/7, 1]; h=(10/9)+(-11/15)*sqrt(2)
+    27: B [1/7, 0, 8/7]; h=(82/63)+(-11/15)*sqrt(2)
+    28: B [0, 1, 8/9]; h=0
+    29: B [1/9, 10/9, 0]; h=(8/9)+(-8/15)*sqrt(2)
+    30: B [0, 0, 1/7]; h=0
+    31: B [(0)+(1/5)*sqrt(2), 0, 8/7]; h=0
+    32: B [(16/63)+(1/2)*sqrt(2), 10/9, 0]; h=0
+    33: B [(16/63)+(1/5)*sqrt(2), 0, 8/7]; h=0
+    34: B [0, 1/9, 0]; h=0
+    35: B [(0)+(1/2)*sqrt(2), 10/9, 0]; h=0
+    36: B [0, (0)+(2/5)*sqrt(2), 1]; h=(2/3)+(-1/3)*sqrt(2)
+    37: B [0, 0, (2)+(-2/5)*sqrt(2)]; h=(0)+(1/15)*sqrt(2)
+    38: B [0, (0)+(1/5)*sqrt(2), (-1/9)+(1/5)*sqrt(2)]; h=(2/3)+(-13/30)*sqrt(2)
+    39: B [(10/9)+(-1/5)*sqrt(2), 10/9, 0]; h=0
+    40: B [0, (-1/7)+(1/2)*sqrt(2), (0)+(1/2)*sqrt(2)]; h=(2/3)+(-13/30)*sqrt(2)
+    41: B [(8/7)+(-1/2)*sqrt(2), 0, 8/7]; h=0
+    42: A [0, 6/7, 1]; h=(11/9)+(-4/5)*sqrt(2)
+    43: A [0, 1, 8/9]; h=(1/9)+(-1/15)*sqrt(2)
+    44: A [0, (0)+(2/5)*sqrt(2), 1]; h=(7/9)+(-2/5)*sqrt(2)
+    45: A [0, (0)+(1/5)*sqrt(2), (-1/9)+(1/5)*sqrt(2)]; h=(7/9)+(-1/2)*sqrt(2)
+    46: A [0, (-1/7)+(1/2)*sqrt(2), (0)+(1/2)*sqrt(2)]; h=(7/9)+(-1/2)*sqrt(2)
+    47: B [0, 6/7, 47/63]; h=0
+    48: B [16/63, 10/9, 0]; h=0
+    49: B [0, 47/63, 8/9]; h=0
+    50: B [16/63, 0, 8/7]; h=(19/63)+(-1/5)*sqrt(2)
+    51: B [0, (0)+(3/5)*sqrt(2), 1]; h=(8/9)+(-8/15)*sqrt(2)
+    52: B [0, 0, (2)+(-3/5)*sqrt(2)]; h=(2/9)+(1/15)*sqrt(2)
+    53: B [0, (0)+(2/5)*sqrt(2), (-1/9)+(2/5)*sqrt(2)]; h=0
+    54: B [(10/9)+(-2/5)*sqrt(2), 10/9, 0]; h=0
+    55: B [0, (-16/63)+(1/5)*sqrt(2), (-1/9)+(1/5)*sqrt(2)]; h=0
+    56: B [0, (-1/7)+(1/2)*sqrt(2), (-16/63)+(1/2)*sqrt(2)]; h=0
+    57: B [(79/63)+(-1/2)*sqrt(2), 10/9, 0]; h=0
+    58: A [0, 6/7, 47/63]; h=(1/9)+(-1/15)*sqrt(2)
+    59: A [0, 47/63, 8/9]; h=(1/9)+(-1/15)*sqrt(2)
+    60: A [0, (0)+(3/5)*sqrt(2), 1]; h=(1)+(-3/5)*sqrt(2)
+    61: A [0, (0)+(2/5)*sqrt(2), (-1/9)+(2/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    62: A [0, (-16/63)+(1/5)*sqrt(2), (-1/9)+(1/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    63: A [0, (-1/7)+(1/2)*sqrt(2), (-16/63)+(1/2)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    64: B [0, 38/63, 47/63]; h=0
+    65: B [25/63, 0, 8/7]; h=0
+    66: B [0, 47/63, 40/63]; h=0
+    67: B [23/63, 10/9, 0]; h=0
+    68: B [0, (0)+(3/5)*sqrt(2), (-1/9)+(3/5)*sqrt(2)]; h=0
+    69: B [(10/9)+(-3/5)*sqrt(2), 10/9, 0]; h=(1/3)+(-7/30)*sqrt(2)
+    70: B [0, (-16/63)+(2/5)*sqrt(2), (-1/9)+(2/5)*sqrt(2)]; h=0
+    71: B [(23/63)+(-1/5)*sqrt(2), 1/9, 0]; h=0
+    72: B [0, (-25/63)+(1/2)*sqrt(2), (-16/63)+(1/2)*sqrt(2)]; h=0
+    73: A [0, 38/63, 47/63]; h=(1/9)+(-1/15)*sqrt(2)
+    74: A [0, 47/63, 40/63]; h=(1/9)+(-1/15)*sqrt(2)
+    75: A [0, (0)+(3/5)*sqrt(2), (-1/9)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    76: A [0, (-16/63)+(2/5)*sqrt(2), (-1/9)+(2/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    77: A [0, (-25/63)+(1/2)*sqrt(2), (-16/63)+(1/2)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    78: B [0, 38/63, 31/63]; h=0
+    79: B [32/63, 10/9, 0]; h=0
+    80: B [0, 31/63, 40/63]; h=0
+    81: B [32/63, 0, 8/7]; h=0
+    82: B [0, (-16/63)+(3/5)*sqrt(2), (-1/9)+(3/5)*sqrt(2)]; h=0
+    83: B [(79/63)+(-3/5)*sqrt(2), 0, 8/7]; h=0
+    84: B [0, (-16/63)+(2/5)*sqrt(2), (-23/63)+(2/5)*sqrt(2)]; h=0
+    85: B [(86/63)+(-2/5)*sqrt(2), 10/9, 0]; h=0
+    86: B [0, (-25/63)+(1/2)*sqrt(2), (-32/63)+(1/2)*sqrt(2)]; h=0
+    87: B [(95/63)+(-1/2)*sqrt(2), 10/9, 0]; h=0
+    88: A [0, 38/63, 31/63]; h=(1/9)+(-1/15)*sqrt(2)
+    89: A [0, 31/63, 40/63]; h=(1/9)+(-1/15)*sqrt(2)
+    90: A [0, (-16/63)+(3/5)*sqrt(2), (-1/9)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    91: A [0, (-16/63)+(2/5)*sqrt(2), (-23/63)+(2/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    92: A [0, (-25/63)+(1/2)*sqrt(2), (-32/63)+(1/2)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    93: B [0, 22/63, 31/63]; h=0
+    94: B [0, 31/63, 8/21]; h=0
+    95: B [13/21, 10/9, 0]; h=0
+    96: B [0, (-16/63)+(3/5)*sqrt(2), (-23/63)+(3/5)*sqrt(2)]; h=0
+    97: B [(86/63)+(-3/5)*sqrt(2), 10/9, 0]; h=0
+    98: B [0, (-32/63)+(2/5)*sqrt(2), (-23/63)+(2/5)*sqrt(2)]; h=0
+    99: B [0, (-41/63)+(1/2)*sqrt(2), (-32/63)+(1/2)*sqrt(2)]; h=0
+    100: A [0, 22/63, 31/63]; h=(1/9)+(-1/15)*sqrt(2)
+    101: A [0, 31/63, 8/21]; h=(1/9)+(-1/15)*sqrt(2)
+    102: A [0, (-16/63)+(3/5)*sqrt(2), (-23/63)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    103: A [0, (-32/63)+(2/5)*sqrt(2), (-23/63)+(2/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    104: A [0, (-41/63)+(1/2)*sqrt(2), (-32/63)+(1/2)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    105: B [0, 22/63, 5/21]; h=0
+    106: B [16/21, 10/9, 0]; h=0
+    107: B [0, 5/21, 8/21]; h=0
+    108: B [0, (-32/63)+(3/5)*sqrt(2), (-23/63)+(3/5)*sqrt(2)]; h=0
+    109: B [(13/21)+(-2/5)*sqrt(2), 1/9, 0]; h=0
+    110: B [(16/21)+(-1/2)*sqrt(2), 1/9, 0]; h=0
+    111: A [0, 22/63, 5/21]; h=(1/9)+(-1/15)*sqrt(2)
+    112: A [0, 5/21, 8/21]; h=(1/9)+(-1/15)*sqrt(2)
+    113: A [0, (-32/63)+(3/5)*sqrt(2), (-23/63)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    114: B [0, 2/21, 5/21]; h=0
+    115: B [0, 5/21, 8/63]; h=0
+    116: B [55/63, 10/9, 0]; h=0
+    117: B [0, (-32/63)+(3/5)*sqrt(2), (-13/21)+(3/5)*sqrt(2)]; h=0
+    118: B [(34/21)+(-3/5)*sqrt(2), 10/9, 0]; h=0
+    119: A [0, 2/21, 5/21]; h=(1/9)+(-1/15)*sqrt(2)
+    120: A [0, 5/21, 8/63]; h=(1/9)+(-1/15)*sqrt(2)
+    121: A [0, (-32/63)+(3/5)*sqrt(2), (-13/21)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    122: B [1/63, 1/9, 0]; h=0
+    123: B [1/63, 0, 1/7]; h=0
+    124: B [0, (-16/21)+(3/5)*sqrt(2), (-13/21)+(3/5)*sqrt(2)]; h=0
+    125: A [0, (-16/21)+(3/5)*sqrt(2), (-13/21)+(3/5)*sqrt(2)]; h=(1/9)+(-1/15)*sqrt(2)
+    126: B [(55/63)+(-3/5)*sqrt(2), 1/9, 0]; h=0
+    0 --L, weight -1--> 0
+    0 --X+, weight (-1/7)+(-1/15)*sqrt(2)--> 8
+    0 --X-, weight (-17/21)+(-1/15)*sqrt(2)--> 9
+    0 --Y+, weight (-1/9)+(-1/6)*sqrt(2)--> 10
+    0 --Y-, weight (-7/9)+(-1/6)*sqrt(2)--> 11
+    1 --R, weight 0--> 0
+    2 --L, weight -1--> 0
+    2 --X+, weight (0)+(-1/15)*sqrt(2)--> 12
+    2 --X-, weight (1/3)+(-1/15)*sqrt(2)--> 13
+    2 --Y+, weight (0)+(-1/6)*sqrt(2)--> 12
+    2 --Y-, weight (1/3)+(-1/6)*sqrt(2)--> 14
+    3 --L, weight -1--> 0
+    3 --X+, weight (0)+(-1/15)*sqrt(2)--> 13
+    3 --X-, weight (-2/3)+(2/15)*sqrt(2)--> 15
+    3 --Y+, weight (-1/9)+(-1/6)*sqrt(2)--> 10
+    3 --Y-, weight (-7/9)+(-1/6)*sqrt(2)--> 16
+    4 --L, weight -1--> 0
+    4 --X+, weight (-1/7)+(-1/15)*sqrt(2)--> 8
+    4 --X-, weight (-17/21)+(-1/15)*sqrt(2)--> 17
+    4 --Y+, weight (0)+(-1/6)*sqrt(2)--> 14
+    4 --Y-, weight (-2/3)+(1/3)*sqrt(2)--> 18
+    5 --R, weight 0--> 19
+    6 --R, weight 0--> 20
+    7 --R, weight 0--> 21
+    8 --R, weight 0--> 22
+    9 --R, weight 0--> 20
+    10 --R, weight 0--> 23
+    11 --R, weight 0--> 21
+    12 --R, weight 0--> 19
+    13 --R, weight 0--> 24
+    14 --R, weight 0--> 25
+    15 --R, weight 0--> 20
+    16 --R, weight 0--> 21
+    17 --R, weight 0--> 20
+    18 --R, weight 0--> 21
+    19 --L, weight -1--> 0
+    19 --X+, weight (0)+(-1/15)*sqrt(2)--> 26
+    19 --X-, weight (4/21)+(-1/15)*sqrt(2)--> 27
+    19 --Y+, weight (0)+(-1/6)*sqrt(2)--> 28
+    19 --Y-, weight (2/9)+(-1/6)*sqrt(2)--> 29
+    20 --L, weight -1--> 0
+    20 --X+, weight (0)+(-1/15)*sqrt(2)--> 13
+    20 --X-, weight (-2/3)+(2/15)*sqrt(2)--> 15
+    20 --Y+, weight (-1/9)+(-1/6)*sqrt(2)--> 10
+    20 --Y-, weight (-7/9)+(-1/6)*sqrt(2)--> 16
+    21 --L, weight -1--> 0
+    21 --X+, weight (-1/7)+(-1/15)*sqrt(2)--> 8
+    21 --X-, weight (-17/21)+(-1/15)*sqrt(2)--> 17
+    21 --Y+, weight (0)+(-1/6)*sqrt(2)--> 14
+    21 --Y-, weight (-2/3)+(1/3)*sqrt(2)--> 18
+    22 --L, weight -1--> 0
+    22 --X+, weight (0)+(-1/15)*sqrt(2)--> 30
+    22 --X-, weight (-2/3)+(-1/15)*sqrt(2)--> 31
+    22 --Y+, weight (-1/9)+(-1/6)*sqrt(2)--> 10
+    22 --Y-, weight (-7/9)+(-1/6)*sqrt(2)--> 32
+    23 --L, weight -1--> 0
+    23 --X+, weight (-1/7)+(-1/15)*sqrt(2)--> 8
+    23 --X-, weight (-17/21)+(-1/15)*sqrt(2)--> 33
+    23 --Y+, weight (0)+(-1/6)*sqrt(2)--> 34
+    23 --Y-, weight (-2/3)+(-1/6)*sqrt(2)--> 35
+    24 --L, weight -1--> 0
+    24 --X+, weight (0)+(-1/15)*sqrt(2)--> 36
+    24 --X-, weight (-2/3)+(1/3)*sqrt(2)--> 37
+    24 --Y+, weight (0)+(-1/6)*sqrt(2)--> 38
+    24 --Y-, weight (-7/9)+(1/30)*sqrt(2)--> 39
+    25 --L, weight -1--> 0
+    25 --X+, weight (0)+(-1/15)*sqrt(2)--> 40
+    25 --X-, weight (-17/21)+(13/30)*sqrt(2)--> 41
+    25 --Y+, weight (0)+(-1/6)*sqrt(2)--> 28
+    25 --Y-, weight (2/9)+(-1/6)*sqrt(2)--> 29
+    26 --R, weight 0--> 42
+    27 --R, weight 0--> 20
+    28 --R, weight 0--> 43
+    29 --R, weight 0--> 21
+    30 --R, weight 0--> 22
+    31 --R, weight 0--> 20
+    32 --R, weight 0--> 21
+    33 --R, weight 0--> 20
+    34 --R, weight 0--> 23
+    35 --R, weight 0--> 21
+    36 --R, weight 0--> 44
+    37 --R, weight 0--> 20
+    38 --R, weight 0--> 45
+    39 --R, weight 0--> 21
+    40 --R, weight 0--> 46
+    41 --R, weight 0--> 20
+    42 --L, weight -1--> 0
+    42 --X+, weight (0)+(-1/15)*sqrt(2)--> 26
+    42 --X-, weight (4/21)+(-1/15)*sqrt(2)--> 27
+    42 --Y+, weight (0)+(-1/6)*sqrt(2)--> 47
+    42 --Y-, weight (5/63)+(-1/6)*sqrt(2)--> 48
+    43 --L, weight -1--> 0
+    43 --X+, weight (0)+(-1/15)*sqrt(2)--> 49
+    43 --X-, weight (5/63)+(-1/15)*sqrt(2)--> 50
+    43 --Y+, weight (0)+(-1/6)*sqrt(2)--> 28
+    43 --Y-, weight (2/9)+(-1/6)*sqrt(2)--> 29
+    44 --L, weight -1--> 0
+    44 --X+, weight (0)+(-1/15)*sqrt(2)--> 51
+    44 --X-, weight (-2/3)+(8/15)*sqrt(2)--> 52
+    44 --Y+, weight (0)+(-1/6)*sqrt(2)--> 53
+    44 --Y-, weight (-7/9)+(7/30)*sqrt(2)--> 54
+    45 --L, weight -1--> 0
+    45 --X+, weight (0)+(-1/15)*sqrt(2)--> 55
+    45 --X-, weight (-58/63)+(2/15)*sqrt(2)--> 33
+    45 --Y+, weight (0)+(-1/6)*sqrt(2)--> 38
+    45 --Y-, weight (-7/9)+(1/30)*sqrt(2)--> 35
+    46 --L, weight -1--> 0
+    46 --X+, weight (0)+(-1/15)*sqrt(2)--> 40
+    46 --X-, weight (-17/21)+(13/30)*sqrt(2)--> 31
+    46 --Y+, weight (0)+(-1/6)*sqrt(2)--> 56
+    46 --Y-, weight (-58/63)+(1/3)*sqrt(2)--> 57
+    47 --R, weight 0--> 58
+    48 --R, weight 0--> 21
+    49 --R, weight 0--> 59
+    50 --R, weight 0--> 20
+    51 --R, weight 0--> 60
+    52 --R, weight 0--> 20
+    53 --R, weight 0--> 61
+    54 --R, weight 0--> 21
+    55 --R, weight 0--> 62
+    56 --R, weight 0--> 63
+    57 --R, weight 0--> 21
+    58 --L, weight -1--> 0
+    58 --X+, weight (0)+(-1/15)*sqrt(2)--> 64
+    58 --X-, weight (-4/63)+(-1/15)*sqrt(2)--> 65
+    58 --Y+, weight (0)+(-1/6)*sqrt(2)--> 47
+    58 --Y-, weight (5/63)+(-1/6)*sqrt(2)--> 48
+    59 --L, weight -1--> 0
+    59 --X+, weight (0)+(-1/15)*sqrt(2)--> 49
+    59 --X-, weight (5/63)+(-1/15)*sqrt(2)--> 50
+    59 --Y+, weight (0)+(-1/6)*sqrt(2)--> 66
+    59 --Y-, weight (-2/63)+(-1/6)*sqrt(2)--> 67
+    60 --L, weight -1--> 0
+    60 --X+, weight (0)+(-1/15)*sqrt(2)--> 26
+    60 --X-, weight (4/21)+(-1/15)*sqrt(2)--> 27
+    60 --Y+, weight (0)+(-1/6)*sqrt(2)--> 68
+    60 --Y-, weight (-7/9)+(13/30)*sqrt(2)--> 69
+    61 --L, weight -1--> 0
+    61 --X+, weight (0)+(-1/15)*sqrt(2)--> 70
+    61 --X-, weight (-58/63)+(1/3)*sqrt(2)--> 33
+    61 --Y+, weight (0)+(-1/6)*sqrt(2)--> 53
+    61 --Y-, weight (-7/9)+(7/30)*sqrt(2)--> 54
+    62 --L, weight -1--> 0
+    62 --X+, weight (0)+(-1/15)*sqrt(2)--> 55
+    62 --X-, weight (-58/63)+(2/15)*sqrt(2)--> 31
+    62 --Y+, weight (-23/63)+(1/30)*sqrt(2)--> 71
+    62 --Y-, weight (-65/63)+(1/30)*sqrt(2)--> 32
+    63 --L, weight -1--> 0
+    63 --X+, weight (0)+(-1/15)*sqrt(2)--> 72
+    63 --X-, weight (-67/63)+(13/30)*sqrt(2)--> 33
+    63 --Y+, weight (0)+(-1/6)*sqrt(2)--> 56
+    63 --Y-, weight (-58/63)+(1/3)*sqrt(2)--> 57
+    64 --R, weight 0--> 73
+    65 --R, weight 0--> 20
+    66 --R, weight 0--> 74
+    67 --R, weight 0--> 21
+    68 --R, weight 0--> 75
+    69 --R, weight 0--> 21
+    70 --R, weight 0--> 76
+    71 --R, weight 0--> 23
+    72 --R, weight 0--> 77
+    73 --L, weight -1--> 0
+    73 --X+, weight (0)+(-1/15)*sqrt(2)--> 64
+    73 --X-, weight (-4/63)+(-1/15)*sqrt(2)--> 31
+    73 --Y+, weight (0)+(-1/6)*sqrt(2)--> 78
+    73 --Y-, weight (-11/63)+(-1/6)*sqrt(2)--> 79
+    74 --L, weight -1--> 0
+    74 --X+, weight (0)+(-1/15)*sqrt(2)--> 80
+    74 --X-, weight (-11/63)+(-1/15)*sqrt(2)--> 81
+    74 --Y+, weight (0)+(-1/6)*sqrt(2)--> 66
+    74 --Y-, weight (-2/63)+(-1/6)*sqrt(2)--> 67
+    75 --L, weight -1--> 0
+    75 --X+, weight (0)+(-1/15)*sqrt(2)--> 82
+    75 --X-, weight (-58/63)+(8/15)*sqrt(2)--> 83
+    75 --Y+, weight (0)+(-1/6)*sqrt(2)--> 68
+    75 --Y-, weight (-7/9)+(13/30)*sqrt(2)--> 69
+    76 --L, weight -1--> 0
+    76 --X+, weight (0)+(-1/15)*sqrt(2)--> 70
+    76 --X-, weight (-58/63)+(1/3)*sqrt(2)--> 31
+    76 --Y+, weight (0)+(-1/6)*sqrt(2)--> 84
+    76 --Y-, weight (-65/63)+(7/30)*sqrt(2)--> 85
+    77 --L, weight -1--> 0
+    77 --X+, weight (0)+(-1/15)*sqrt(2)--> 72
+    77 --X-, weight (-67/63)+(13/30)*sqrt(2)--> 31
+    77 --Y+, weight (0)+(-1/6)*sqrt(2)--> 86
+    77 --Y-, weight (-74/63)+(1/3)*sqrt(2)--> 87
+    78 --R, weight 0--> 88
+    79 --R, weight 0--> 21
+    80 --R, weight 0--> 89
+    81 --R, weight 0--> 20
+    82 --R, weight 0--> 90
+    83 --R, weight 0--> 20
+    84 --R, weight 0--> 91
+    85 --R, weight 0--> 21
+    86 --R, weight 0--> 92
+    87 --R, weight 0--> 21
+    88 --L, weight -1--> 0
+    88 --X+, weight (0)+(-1/15)*sqrt(2)--> 93
+    88 --X-, weight (-20/63)+(-1/15)*sqrt(2)--> 33
+    88 --Y+, weight (0)+(-1/6)*sqrt(2)--> 78
+    88 --Y-, weight (-11/63)+(-1/6)*sqrt(2)--> 79
+    89 --L, weight -1--> 0
+    89 --X+, weight (0)+(-1/15)*sqrt(2)--> 80
+    89 --X-, weight (-11/63)+(-1/15)*sqrt(2)--> 31
+    89 --Y+, weight (0)+(-1/6)*sqrt(2)--> 94
+    89 --Y-, weight (-2/7)+(-1/6)*sqrt(2)--> 95
+    90 --L, weight -1--> 0
+    90 --X+, weight (0)+(-1/15)*sqrt(2)--> 82
+    90 --X-, weight (-58/63)+(8/15)*sqrt(2)--> 31
+    90 --Y+, weight (0)+(-1/6)*sqrt(2)--> 96
+    90 --Y-, weight (-65/63)+(13/30)*sqrt(2)--> 97
+    91 --L, weight -1--> 0
+    91 --X+, weight (0)+(-1/15)*sqrt(2)--> 98
+    91 --X-, weight (-74/63)+(1/3)*sqrt(2)--> 33
+    91 --Y+, weight (0)+(-1/6)*sqrt(2)--> 84
+    91 --Y-, weight (-65/63)+(7/30)*sqrt(2)--> 35
+    92 --L, weight -1--> 0
+    92 --X+, weight (0)+(-1/15)*sqrt(2)--> 99
+    92 --X-, weight (-83/63)+(13/30)*sqrt(2)--> 33
+    92 --Y+, weight (0)+(-1/6)*sqrt(2)--> 86
+    92 --Y-, weight (-74/63)+(1/3)*sqrt(2)--> 35
+    93 --R, weight 0--> 100
+    94 --R, weight 0--> 101
+    95 --R, weight 0--> 21
+    96 --R, weight 0--> 102
+    97 --R, weight 0--> 21
+    98 --R, weight 0--> 103
+    99 --R, weight 0--> 104
+    100 --L, weight -1--> 0
+    100 --X+, weight (0)+(-1/15)*sqrt(2)--> 93
+    100 --X-, weight (-20/63)+(-1/15)*sqrt(2)--> 31
+    100 --Y+, weight (0)+(-1/6)*sqrt(2)--> 105
+    100 --Y-, weight (-3/7)+(-1/6)*sqrt(2)--> 106
+    101 --L, weight -1--> 0
+    101 --X+, weight (0)+(-1/15)*sqrt(2)--> 107
+    101 --X-, weight (-3/7)+(-1/15)*sqrt(2)--> 33
+    101 --Y+, weight (0)+(-1/6)*sqrt(2)--> 94
+    101 --Y-, weight (-2/7)+(-1/6)*sqrt(2)--> 95
+    102 --L, weight -1--> 0
+    102 --X+, weight (0)+(-1/15)*sqrt(2)--> 108
+    102 --X-, weight (-74/63)+(8/15)*sqrt(2)--> 33
+    102 --Y+, weight (0)+(-1/6)*sqrt(2)--> 96
+    102 --Y-, weight (-65/63)+(13/30)*sqrt(2)--> 97
+    103 --L, weight -1--> 0
+    103 --X+, weight (0)+(-1/15)*sqrt(2)--> 98
+    103 --X-, weight (-74/63)+(1/3)*sqrt(2)--> 31
+    103 --Y+, weight (-13/21)+(7/30)*sqrt(2)--> 109
+    103 --Y-, weight (-9/7)+(7/30)*sqrt(2)--> 32
+    104 --L, weight -1--> 0
+    104 --X+, weight (0)+(-1/15)*sqrt(2)--> 99
+    104 --X-, weight (-83/63)+(13/30)*sqrt(2)--> 31
+    104 --Y+, weight (-16/21)+(1/3)*sqrt(2)--> 110
+    104 --Y-, weight (-10/7)+(1/3)*sqrt(2)--> 32
+    105 --R, weight 0--> 111
+    106 --R, weight 0--> 21
+    107 --R, weight 0--> 112
+    108 --R, weight 0--> 113
+    109 --R, weight 0--> 23
+    110 --R, weight 0--> 23
+    111 --L, weight -1--> 0
+    111 --X+, weight (0)+(-1/15)*sqrt(2)--> 114
+    111 --X-, weight (-4/7)+(-1/15)*sqrt(2)--> 33
+    111 --Y+, weight (0)+(-1/6)*sqrt(2)--> 105
+    111 --Y-, weight (-3/7)+(-1/6)*sqrt(2)--> 35
+    112 --L, weight -1--> 0
+    112 --X+, weight (0)+(-1/15)*sqrt(2)--> 107
+    112 --X-, weight (-3/7)+(-1/15)*sqrt(2)--> 31
+    112 --Y+, weight (0)+(-1/6)*sqrt(2)--> 115
+    112 --Y-, weight (-34/63)+(-1/6)*sqrt(2)--> 116
+    113 --L, weight -1--> 0
+    113 --X+, weight (0)+(-1/15)*sqrt(2)--> 108
+    113 --X-, weight (-74/63)+(8/15)*sqrt(2)--> 31
+    113 --Y+, weight (0)+(-1/6)*sqrt(2)--> 117
+    113 --Y-, weight (-9/7)+(13/30)*sqrt(2)--> 118
+    114 --R, weight 0--> 119
+    115 --R, weight 0--> 120
+    116 --R, weight 0--> 21
+    117 --R, weight 0--> 121
+    118 --R, weight 0--> 21
+    119 --L, weight -1--> 0
+    119 --X+, weight (0)+(-1/15)*sqrt(2)--> 114
+    119 --X-, weight (-4/7)+(-1/15)*sqrt(2)--> 31
+    119 --Y+, weight (-1/63)+(-1/6)*sqrt(2)--> 122
+    119 --Y-, weight (-43/63)+(-1/6)*sqrt(2)--> 32
+    120 --L, weight -1--> 0
+    120 --X+, weight (-1/63)+(-1/15)*sqrt(2)--> 123
+    120 --X-, weight (-43/63)+(-1/15)*sqrt(2)--> 33
+    120 --Y+, weight (0)+(-1/6)*sqrt(2)--> 115
+    120 --Y-, weight (-34/63)+(-1/6)*sqrt(2)--> 35
+    121 --L, weight -1--> 0
+    121 --X+, weight (0)+(-1/15)*sqrt(2)--> 124
+    121 --X-, weight (-10/7)+(8/15)*sqrt(2)--> 33
+    121 --Y+, weight (0)+(-1/6)*sqrt(2)--> 117
+    121 --Y-, weight (-9/7)+(13/30)*sqrt(2)--> 35
+    122 --R, weight 0--> 23
+    123 --R, weight 0--> 22
+    124 --R, weight 0--> 125
+    125 --L, weight -1--> 0
+    125 --X+, weight (0)+(-1/15)*sqrt(2)--> 124
+    125 --X-, weight (-10/7)+(8/15)*sqrt(2)--> 31
+    125 --Y+, weight (-55/63)+(13/30)*sqrt(2)--> 126
+    125 --Y-, weight (-97/63)+(13/30)*sqrt(2)--> 32
+    126 --R, weight 0--> 23
+  roots (A free, B free, A Bob0/1/2, B Bob0/1/2) = [0, 1, 2, 3, 4, 5, 6, 7]
+
+FIXTURE swapped angle and toll orders
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/2)*sqrt(2); 1/9); ((0)+(1/5)*sqrt(2); 1/7)
+  core physical graph: 127 nodes, 303 edges; 44 A nodes (includes singular sources)
+  V = (-1/9)+(1/15)*sqrt(2) ; X-only = (1/18)+(-1/12)*sqrt(2) ; Y-only = (-1/9)+(1/15)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R Y+ R Y- R Y+
+  local literal-row checks = 128 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+  exhaustive whole Bob path checks = 64
+  closed comparison V >= (-109/900)+(1/15)*sqrt(2) : True
+  closed comparison V >= (-1/9)+(1/15)*sqrt(2) : True
+  closed comparison V >= (-91/900)+(1/15)*sqrt(2) : False
+  closed comparison V >= 0 : False
+
+FIXTURE r_X=r_Y=1 (a_i=1-theta_i)
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); (1)+(-1/5)*sqrt(2)); ((0)+(1/2)*sqrt(2); (1)+(-1/2)*sqrt(2))
+  core physical graph: 37 nodes, 81 edges; 11 A nodes (includes singular sources)
+  V = (0)+(-1/30)*sqrt(2) ; X-only = (0)+(-1/30)*sqrt(2) ; Y-only = (-1/3)+(1/6)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+
+  local literal-row checks = 120 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE rational sign/cap tie and zero value
+  (theta_X,a_X),(theta_Y,a_Y) = (1/2; 0); ((0)+(1/2)*sqrt(2); 1/4)
+  core physical graph: 59 nodes, 143 edges; 21 A nodes (includes singular sources)
+  V = 0 ; X-only = 0 ; Y-only = (1/48)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X- R X+
+  local literal-row checks = 104 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE both angles above 1/2
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/2)*sqrt(2); 1/5); ((1/2)+(1/5)*sqrt(2); 1/3)
+  core physical graph: 73 nodes, 161 edges; 22 A nodes (includes singular sources)
+  V = (1/30)+(-1/12)*sqrt(2) ; X-only = (1/30)+(-1/12)*sqrt(2) ; Y-only = (-1/12)+(-1/30)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X- R X+
+  local literal-row checks = 124 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE both a=0
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 0); ((0)+(1/2)*sqrt(2); 0)
+  core physical graph: 44 nodes, 104 edges; 15 A nodes (includes singular sources)
+  V = (1/24)+(-1/30)*sqrt(2) ; X-only = (1/24)+(-1/30)*sqrt(2) ; Y-only = (1/12)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X+ R X- R X+
+  local literal-row checks = 106 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE X a=0
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 0); ((0)+(1/2)*sqrt(2); 1/4)
+  core physical graph: 99 nodes, 239 edges; 35 A nodes (includes singular sources)
+  V = (1/24)+(-1/30)*sqrt(2) ; X-only = (1/24)+(-1/30)*sqrt(2) ; Y-only = (1/48)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X+ R X- R X+
+  local literal-row checks = 108 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE Y a=0
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1/4); ((0)+(1/2)*sqrt(2); 0)
+  core physical graph: 83 nodes, 199 edges; 29 A nodes (includes singular sources)
+  V = (1/72)+(-1/30)*sqrt(2) ; X-only = (1/72)+(-1/30)*sqrt(2) ; Y-only = (1/12)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X- R X+
+  local literal-row checks = 106 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE both a=1
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1); ((0)+(1/2)*sqrt(2); 1)
+  core physical graph: 35 nodes, 71 edges; 9 A nodes (includes singular sources)
+  V = (0)+(-1/30)*sqrt(2) ; X-only = (0)+(-1/30)*sqrt(2) ; Y-only = (0)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+
+  local literal-row checks = 100 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE X a=1; Y intermediate
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1); ((0)+(1/2)*sqrt(2); 1/4)
+  core physical graph: 43 nodes, 91 edges; 12 A nodes (includes singular sources)
+  V = (0)+(-1/30)*sqrt(2) ; X-only = (0)+(-1/30)*sqrt(2) ; Y-only = (1/48)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+
+  local literal-row checks = 104 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE Y a=1; X intermediate
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1/4); ((0)+(1/2)*sqrt(2); 1)
+  core physical graph: 49 nodes, 101 edges; 13 A nodes (includes singular sources)
+  V = (1/72)+(-1/30)*sqrt(2) ; X-only = (1/72)+(-1/30)*sqrt(2) ; Y-only = (0)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X- R X+
+  local literal-row checks = 104 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE X a>1; Y intermediate
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 2); ((0)+(1/2)*sqrt(2); 1/4)
+  core physical graph: 43 nodes, 91 edges; 12 A nodes (includes singular sources)
+  V = (1/48)+(-1/12)*sqrt(2) ; X-only = (-1/2)+(-1/30)*sqrt(2) ; Y-only = (1/48)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R Y- R Y+
+  local literal-row checks = 104 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE Y a>1; X intermediate
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1/4); ((0)+(1/2)*sqrt(2); 2)
+  core physical graph: 49 nodes, 101 edges; 13 A nodes (includes singular sources)
+  V = (1/72)+(-1/30)*sqrt(2) ; X-only = (1/72)+(-1/30)*sqrt(2) ; Y-only = (-1/2)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X- R X+
+  local literal-row checks = 104 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE both a>1
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 2); ((0)+(1/2)*sqrt(2); 3)
+  core physical graph: 35 nodes, 71 edges; 9 A nodes (includes singular sources)
+  V = (-1/2)+(-1/30)*sqrt(2) ; X-only = (-1/2)+(-1/30)*sqrt(2) ; Y-only = -1
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+
+  local literal-row checks = 100 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE small positive switch decrement
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); 1/40); ((0)+(1/2)*sqrt(2); 1/30)
+  core physical graph: 406 nodes, 1050 edges; 161 A nodes (includes singular sources)
+  V = (37/960)+(-1/30)*sqrt(2) ; X-only = (37/960)+(-1/30)*sqrt(2) ; Y-only = (3/40)+(-1/12)*sqrt(2)
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+ R X+ R X- R X+
+  local literal-row checks = 128 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 18
+  literal reset-block potential inequalities = 124
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE D=3+(-1/10)
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); (29/10)+(-1/15)*sqrt(2)); ((0)+(1/2)*sqrt(2); (3)+(-1/6)*sqrt(2))
+  core physical graph: 35 nodes, 71 edges; 9 A nodes (includes singular sources)
+  V = -19/20 ; X-only = -19/20 ; Y-only = -1
+  strict mixed-axis benefit = False
+  attaining physical cycle = R X+
+  local literal-row checks = 100 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE D=3+(0)
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); (3)+(-1/15)*sqrt(2)); ((0)+(1/2)*sqrt(2); (31/10)+(-1/6)*sqrt(2))
+  core physical graph: 35 nodes, 71 edges; 9 A nodes (includes singular sources)
+  V = -1 ; X-only = -1 ; Y-only = -1
+  strict mixed-axis benefit = False
+  attaining physical cycle = L
+  local literal-row checks = 100 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+FIXTURE D=3+(1/10)
+  (theta_X,a_X),(theta_Y,a_Y) = ((0)+(1/5)*sqrt(2); (31/10)+(-1/15)*sqrt(2)); ((0)+(1/2)*sqrt(2); (16/5)+(-1/6)*sqrt(2))
+  core physical graph: 35 nodes, 71 edges; 9 A nodes (includes singular sources)
+  V = -1 ; X-only = -1 ; Y-only = -1
+  strict mixed-axis benefit = False
+  attaining physical cycle = L
+  local literal-row checks = 100 ; cycle certificates and independent pure formula PASS
+  first-switch/fixed-phase/two-switch literal checks = 0
+  literal reset-block potential inequalities = 0
+  all 8 prescribed/free Bob and prescribed Alice starts: literal core and 11-edge horizons PASS
+
+PASS: exact graph closure, branch/seam rows, physical durations, starts, finite horizons, cycle certificates.
+No strict mixing benefit in these exact fixtures. The universal no-mixing proof is in audit.txt.

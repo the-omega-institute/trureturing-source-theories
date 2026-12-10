@@ -4479,3 +4479,339 @@ mathematics and executable exact arithmetic; no Lean/kernel or frozen
 acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+## 207. Finite above-angle quotients and the closed two-axis no-mixing value
+
+This append follows §206 at fixed Theory revision
+`09c8d757e653656ade1402a163469f97f895b2de`
+([Theory PR #1182](https://github.com/the-omega-institute/trureturing-source-theories/pull/1182)).
+It uses the literal matrices (206.1), $R$, $L$ and duration-one edges of
+§206.1. Each orientation initially has one parameter pair
+$0<t_i=\theta_i<1$, $r_i\ge t_i$, and $a_i=r_i-t_i\ge0$.
+There is no upper bound on either toll. The proofs hold for real inputs;
+exact algorithms assume inputs in $K=\mathbb Q(\sqrt2)$ with its positive
+real embedding. Equal or rational angles are allowed as well as unequal
+irrational angles. Both terminals remain free; either player's start can
+independently be prescribed or free.
+
+The source question is Meyerovitch and Young, *Rationality and computability
+of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1, §4, displayed game before (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+Alice selects one whole walk, then Bob selects one whole responding walk.
+As in §206, the displayed formula fixes Bob in $G$ and Alice in $H$.
+The results here answer both parts of Q6.1 for this above-angle family,
+including its finite-alphabet extension below, rather than arbitrary
+primitive graph pairs.
+
+**Lemma 207.1 (Literal above-angle pair maps, with every tie).**
+For a post-return row $s\mathbf1+(0,x,y)$ in local
+$(0,\mathrm{active},\mathrm{parked})$ indices, $0\le x,y\le1$, a critical
+edge followed by its compulsory return has normalized phase and scalar
+increment
+
+$$
+\begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
++&-t/3-\max(0,a-y)&\max(0,\min(x+t,y-a))&\max(y,\min(1,a))\\
+-&(1-t)/3+\min(x-(1-t),y-1-a)&0&1.
+\end{array}
+\tag{207.1}
+$$
+Every minus resets to its orientation's seed $C_i$, locally $(0,0,1)$.
+Every plus with $a\ge1$ also resets to that seed. The scalar increment
+already equals the minimum after the first physical edge; the return has
+minimum increment zero.
+
+**Proof.** Remove the common column shift $-t/3$ for plus. Directly from
+(206.1), the three output column minima are
+$(0,\min(1,x+t,y-a),y)$. Put $z=\min(1,x+t,y-a)$ and
+$\alpha=\max(0,-z)=\max(0,a-y)$. Applying $R$ and normalizing gives
+$(0,\max(0,z),\min(1,y+\alpha))$. Since $y\le1$, these are exactly the
+plus entries of (207.1). In particular if $a\ge1$ then $z\le0$ and the
+output is $(0,0,1)$.
+
+For minus put $q=1-t$ and remove the common shift $q/3$. The raw row is
+$(\min(0,x-q),m,y)$, where $m=\min(x-q,y-1-a)$:
+the other active-column term $t$ cannot improve $y-1-a\le0$.
+Here $m\le0$, $m\le\min(0,x-q)$, and $y-m\ge1$.
+Thus $R$ sends this row to $(m,m,m+1)$, giving the minus entries.
+The zero-cost outgoing edge from every Bob vertex and nonnegative entries
+of $R$ show that $R$ preserves every incoming minimum. All comparisons
+above are weak, so no branch tie has been discarded. $\square$
+
+**Theorem 207.2 (Finite physical quotient at every above-angle toll).**
+For the two-axis game, the optimized original eleven-edge score at every
+finite physical horizon is computed by a finite weighted graph, with exact
+initial states for all prescribed/free starts and every state an allowed
+terminal. At field inputs the graph is constructible in finite time, its
+maximum reachable cycle mean is the original limiting value in $K$, and
+comparison of that value with any supplied closed threshold in $K$
+terminates, including equality.
+
+**Proof.** Work first at Alice $A$ immediately after a return. Include zero
+and the finitely many square phases obtained by literally processing the
+first critical-return pair from each singular Bob start at $A$, and the
+first $R$ from each Bob start at $B$. By (206.3) all these phases lie in
+$[0,1]^2$. Minus and high-plus actions reset to one of the two seeds, so
+only consecutive low-plus actions ($a_i<1$) require a finiteness proof.
+
+For one low axis the first plus sets $y$ to $\max(y,a_i)$ and ensures
+$0\le x\le y-a_i$. Thereafter $y$ is fixed and
+$x\mapsto\min(x+t_i,y-a_i)$ reaches its cap in at most
+$\lceil1/t_i\rceil$ further steps. Thus there are finitely many phases
+before the first switch, including runs of arbitrary length.
+At a switch from $i$ to $j$, the local coordinates exchange. Since the old
+$x\le y$, the term $x-a_j$ beats $y+t_j$ in the new active cap. Writing
+$z=\max(x,a_j)$, the switched phase has new active $z-a_j$ and parked $z$.
+It is fixed under further $j$-plus actions. After this first switch every
+phase is saturated in this sense, and two switches from $i$ back to $i$
+update the parked value by
+
+$$
+y\longmapsto\max(y-a_i-a_j,a_i).
+\tag{207.2}
+$$
+If $a_i+a_j>0$, repeated switch pairs reach $a_i$ after finitely many
+steps. If $a_i+a_j=0$, the map is the identity. Each of the finitely many
+pre-switch phases therefore has a finite continuation set. If fewer than
+two axes are low, no alternation of low axes occurs. This proves finite
+forward reachability from the finite seed set, including all seams.
+
+For each reachable square phase put a node at Alice $A$. Keep each critical
+edge as ONE edge to its actual normalized intermediate row at Alice $B$;
+keep the subsequent $R$ as ONE edge back to $A$. The edge weights are
+increments of the row minimum. Retain $L$ with weight $-1$ to the zero
+phase. Add the singular initial states and their literal first actions;
+a start at $B$ has its literal initial $R$. A free Bob start is the zero
+row, while a prescribed start $h$ is the row zero at $h$ and $+\infty$
+elsewhere. A free Alice start takes the maximum over $A,B$ roots.
+
+Splitting Bob's complete walk at its last edge proves the conditional-row
+recursion (206.2). Normalization commutes with scalar shifts, so induction
+on physical time identifies each graph path weight with the minimum over
+all compatible whole Bob walks for that fixed Alice word. Maximizing graph
+path weights therefore gives the core optimum at exactly the same horizon.
+Every node is a terminal: an unmatched critical edge pays its literal
+one-edge minimum, unchanged by a hypothetical return. No realized Bob walk
+is observed when selecting the Alice word.
+
+Lemma 206.1 gives exact same-horizon equality with the eleven-edge game:
+a charged preparation and $R$ are entrywise dominated by $LL$, and a last
+unmatched preparation by $L$. The fee is $10$, exceeding
+$3+\max_i(1-t_i)/3$; duration and initial vertices are preserved and the
+changed final Alice vertex is free. Singular Bob starts respect entrywise
+order. Thus the quotient computes optimized scores, without claiming that
+all preparation-reachable physical rows themselves are finite.
+
+For a finite weighted graph, deleting cycles bounds every length-$n$ path
+by $n\lambda+O(1)$, where $\lambda$ is the maximum mean of its reachable
+cycles. A path to an attaining cycle followed by repetitions and a partial
+last repetition gives $n\lambda-O(1)$ at EVERY sufficiently large $n$,
+since every node is a legal free terminal. Thus no congruence of physical
+horizons is omitted. Lemma 206.2, or its explicit $L$ and $RL$ resets and
+bounded square-row discrepancy, gives the same limiting value from each
+of the prescribed roots. An attaining graph cycle is a legal repeated
+Alice word. Its partial periods and the finite initial word have bounded
+cost; no feedback strategy is used.
+
+At field inputs every normalized coordinate and weight stays in $K$.
+Exact forward reachability terminates by the proof above. Maximum cycle
+mean algorithms, or enumeration of finitely many simple cycles, use only
+field operations, comparisons and division by positive integers. Hence the
+mean belongs to $K$ and every closed threshold comparison is decidable.
+$\square$
+
+**Theorem 207.3 (Closed no-mixing value for one angle per orientation).**
+For each high axis ($a_i\ge1$) set $w_i=1-a_i-t_i/3$. For each low axis
+($0\le a_i<1$) put
+
+$$
+\begin{aligned}
+s_i(k)&=\min(kt_i,1-a_i),\qquad N_i=\left\lceil(1-a_i)/t_i\right\rceil,\\
+h_i(k)&=\tfrac13-\max(1-t_i-s_i(k),a_i),\\
+w_i&=-t_i/3+\max\left(0,\max_{0\le k\le N_i}\frac{h_i(k)}{k+1}\right).
+\end{aligned}
+\tag{207.3}
+$$
+Then the actual eleven-edge free-terminal value from every prescribed/free
+pair of starts is
+
+$$
+V=\tfrac12\max(-2,w_X,w_Y),\qquad V_n=nV+O(1).
+\tag{207.4}
+$$
+Mixing the two orientations cannot strictly improve the best single-axis
+value with the physical loop retained. All maxima and the ceiling can be
+computed by finite exact comparisons at field inputs, retaining ties.
+
+**Proof.** At a high seed a plus has gain $w_i$ and a minus $w_i-2/3$.
+At any square phase the high-plus gain is $w_i+y-1\le w_i$, and the
+high-minus gain is exactly $2/3$ less. For a low seed $C_i$, $k$ plus
+actions give $(x,y)=(s_i(k),1)$ with gain $-kt_i/3$; the following minus
+has gain $-t_i/3+h_i(k)$ and returns to $C_i$. Pure plus has limiting
+gain $-t_i/3$ per pair. Once $k=N_i$, the numerator $h_i(k)$ is constant;
+positive ratios can only decrease afterwards, and nonpositive ratios are
+dominated by zero. These observations give all lower candidates in (207.3),
+realized by actual repeated single-axis words. Every square phase reaches
+$C_i$ after one minus; the initial $L$ or $RL$ handles every prescribed
+start. The loop has physical rate $-1$.
+
+For the upper bound put $w=\max(-2,w_X,w_Y)$. Let
+$c_i=w+t_i/3\ge0$ for a low axis and $c_i=0$ for a high axis.
+Center every pair gain by $w$. Mark every minus and high plus as a reset.
+We prove that any segment from the seed $C_i$ immediately after one reset
+through the next reset ending at $C_j$ has centered score at most $c_i-c_j$.
+Between resets there are only low plus actions; their centered gains are
+at most $-c_\ell\le0$ by (207.1).
+
+If the final reset is high, its centered gain is at most zero. The segment
+bound follows, whether the initial seed is low or high. If the initial
+seed is high and final reset low, there is only one available low
+orientation. Its first plus reads parked input zero and produces
+$(x,y)=(0,a_j)$, fixed under further plus actions. A direct low minus also
+reads parked zero. The final minus therefore has centered gain at most
+$-c_j-2/3$, proving this endpoint case.
+
+Now take two low endpoint axes. Starting at $C_i$, let $k$ count initial
+plus actions on $i$ before any orientation change and write $x=s_i(k)$.
+Their centered gain is $-kc_i$. The comparison block with the same
+$k$ plus actions followed immediately by $i$-minus has centered gain
+
+$$
+-(k+1)c_i+h_i(k)\le0,\qquad h_i(k)\ge x-2/3\ge-2/3.
+\tag{207.5}
+$$
+The first inequality is the single-axis maximum; the second follows from
+$a_i\le1-x$ and $1-t_i-x\le1-x$.
+For an arbitrary low-minus input its excess over $-t_j/3$ obeys
+
+$$
+g_j^-(u,y)+t_j/3\le y-2/3-a_j.
+\tag{207.6}
+$$
+This is immediate from the second entry in the minus minimum of (207.1).
+
+If a plus switch occurs, its new parked value is $\max(x,a_j)$ and its
+active value is that parked value minus $a_j$. Before reaching a floor,
+all later switched parked values are at most $x$. Once a floor is reached,
+the active value is zero and every later switch reaches its new floor.
+Same-axis plus actions leave these saturated phases fixed. At the final
+minus, therefore, either its parked input is at most $x$, or it equals its
+own floor, or it is zero when the final minus uses the opposite orientation
+to the last floor phase. Equations (207.5)–(207.6) bound its excess by
+$h_i(k)$ in every case. If the only switch is the final minus itself, its
+parked input is $x$, giving the same bound. If there is no switch, the
+comparison block in (207.5) applies directly. All other plus actions have
+nonpositive centered gains. Hence the segment score is at most
+
+$$
+-kc_i-c_j+h_i(k)\le c_i-c_j.
+\tag{207.7}
+$$
+
+Sum over reset segments; their endpoint potentials telescope. A prefix
+before the first reset has only low plus actions and one bounded reset,
+and a tail after the last reset has only low plus actions. Thus every
+critical word of $m$ pairs has gain at most $mw+O(1)$, uniformly over its
+length. If there are no resets, all its centered gains are nonpositive.
+The finitely many initial phases add a bounded constant. Lemma 206.2
+then bounds the original loop-retaining value by $w/2$. The lower words
+already constructed attain it, with bounded initial and partial-period
+cost at every sufficiently large physical horizon. Theorem 207.2 supplies
+the exact finite-horizon quotient. This proves (207.4). $\square$
+
+**Theorem 207.4 (Full finite-alphabet quotient for two orientations).**
+Allow each of the two orientations any nonempty finite set of parameter
+labels $(t_\ell,r_\ell)$ with $0<t_\ell<1$ and $r_\ell\ge t_\ell$,
+retaining both signs for every label. Give every critical and preparation
+edge the same $A\to B$ endpoints, the same compulsory $R$, and the same
+$L$. Then all conclusions of Theorem 207.2 hold for this entire finite
+alphabet. This theorem asserts a finite quotient, not formula (207.4)
+for multiple angles in one orientation.
+
+**Proof.** Put $a_\ell=r_\ell-t_\ell$. Minus and high plus still reset to
+the orientation's seed. After the first low plus, express a square phase
+in its most recent orientation by parked value $y$ and difference
+$b=y-x\ge0$. For a new low plus in the same orientation, (207.1) gives
+
+$$
+(y',b')=\begin{cases}(y,\max(b-t_\ell,a_\ell)),&y\ge a_\ell,\\
+(a_\ell,a_\ell),&y<a_\ell.
+\end{cases}
+\tag{207.8}
+$$
+For a new low plus in the other orientation the active cap wins, so
+
+$$
+y'=\max(y-b,a_\ell),\qquad b'=a_\ell.
+\tag{207.9}
+$$
+Every change of $b$ is a reset to one of finitely many $a_\ell$ or a
+subtraction of a positive $t_\ell$, remaining nonnegative. Starting from
+$b\le1$, between resets there are at most
+$\lfloor1/\min_\ell t_\ell\rfloor$ such subtractions. Include also the
+finitely many values obtained by the first low plus from each initial
+square seed. Thus the possible $b$ form a finite set $B\subset[0,1]$.
+
+Each change of $y$ leaves it unchanged, resets it to one of the finitely
+many $a_\ell$, or subtracts a member of $B\setminus\{0\}$.
+If this last set is nonempty its minimum $\delta$ is positive, so at most
+$\lfloor1/\delta\rfloor$ positive subtractions occur between resets of
+$y$. There are only finitely many ordered subtraction words of that bounded
+length from finite seeds. If the last set is empty only unchanged values
+and resets occur. Thus $y$, and hence $(x,y)$, range over finite sets.
+This also covers zero differences, irrational parameters and all ties.
+If there are no low labels, the reset argument alone suffices.
+
+Use the exact same physical-edge realization and finite initial states
+as in Theorem 207.2. Lemma 206.1's entrywise calculation applies label by
+label at common fee $T\ge3+\max_\ell(1-t_\ell)/3$, in particular $T=10$.
+With $m$ parameter labels, Alice's core and full adjacency matrices are
+$\left(\begin{smallmatrix}1&2m\\1&0\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&4m+1\\1&0\end{smallmatrix}\right)$;
+their squares are positive. Bob retains all nine directed edges. Thus
+these are actual finite primitive graph pairs. Exact finite-horizon
+optimization, all-start asymptotics, $K$-membership and closed-threshold
+decidability follow from the already proved finite graph argument.
+$\square$
+
+### 207.1. Executable verification, provenance and scope
+
+The [supplied pair proof](../../../replay/q61-207/proof.txt),
+[no-mixing proof](../../../replay/q61-207/no-mixing.txt),
+[finite-alphabet proof](../../../replay/q61-207/finite-alphabet-extension.txt),
+[supplied exact replay](../../../replay/q61-207/replay.py) and
+[independent physical-edge replay](../../../replay/q61-207/independent_replay.py)
+are retained with [provenance](../../../replay/q61-207/provenance.json).
+Run both Python scripts with `python3 -B` and assertions enabled from that
+bundle; only the standard library is required. The supplied replay checks
+literal rows, seams, all eight independently prescribed/free start roots,
+whole Bob paths, physical horizons and exact cycle certificates. The new
+replay shares only its exact scalar type and independently expands the
+matrices, constructs reachable physical states, compares literal horizons,
+and certifies the formula on 32 exact fixtures by feasible potentials and
+attaining tight cycles. It also checks multiple-label literal transitions
+and horizons, including zero-excess seams. Finite fixtures supplement the
+universal proofs; they do not establish them.
+
+The supplied Oracle receipt identifies a Pro review of the pair-level
+no-mixing argument. That review lacked the complete §206 dependencies and
+confused PR #1182 with a PR in a different repository. Here the fixed
+Theory SHA, original §206 text and actual physical-edge transfer were
+checked directly. No theorem relies on the Oracle's external locator or
+its conditional verdict. The root's earlier 32 independent literal
+cycle-mean comparisons are additional evidence; the newly executed
+32-fixture certificates above are separately reproducible.
+
+The manuscript's existing min-plus framework, §206.1's exact preparation
+elimination and §206.2's loop/start transfer are antecedents. The supplied
+research drafts originate the above-angle finite quotient, two-axis
+reset-segment no-mixing proof and finite-alphabet extension; this append
+provides their full integrated proof and independent replay. These are
+repository-derived results, with no exhaustive external novelty claim.
+No Lean/kernel or frozen acceptance is asserted. The region containing
+an axis with $r_i<t_i$, arbitrary primitive graph pairs, and general Q6.1
+and Q6.2 remain open here. The separate mixed-reset-axis and
+mixed-seam-rotation drafts are outside this append.
+
+## 追加锚（本行以下为增补区）

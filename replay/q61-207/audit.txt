@@ -1,0 +1,5 @@
+Audit passes, including all order and seam cases. The audit also proves **no strict benefit from mixing axes** throughout this sector.
+
+The exact intermediate fixture has 127 states, 303 edges, and value \(-1/9+\sqrt2/15\). All 18 fixtures passed.
+
+Saved: [audit](audit.txt), [replay](replay.py), [results](replay.txt). No worktrees or repository edits.
