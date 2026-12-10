@@ -1013,3 +1013,267 @@ The previous dual expression (102.5) is the displayed formula for $\Gamma_{+,h}$
 The full small-$s$ floor rate $E+s$ remains open.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 104. A square-root floor modulus and an attained finite unknown-frame guarantee
+
+This section extends §103 at Theory commit `97bd0770435d32a2fafa72a84ced8481cf59fb66`. Keep the original real physical family, fixed contrast $0<h\le1$, positive-integer true block lengths $(\ell_b)_{b=1}^B$, total length $T$, and one frame shared throughout each original supply. Every endpoint sector retains its stationary factor $3^{-B}$; none is normalized. The new general perturbation estimate below keeps the literal denominator $\lambda+\mu+q$. Its finite implementation gives an actual real binary effect with worst conditional error below $0.003758467$ at $h=1$ and true supply $(150000,150000)$. It does not settle the remaining asymptotic small-$s$ floor bound.
+
+### 104.1. A direct amplitude modulus for the original floor
+
+Let $U_i,V_i$, $i=0,1$, be Hilbert–Schmidt synthesis operators from two fixed label spaces into the same physical space, preserving the original sector direct sum. Set
+
+$$
+A_i=U_iU_i^\ast,\quad C_i=V_iV_i^\ast,\quad
+J_i=U_i^\ast U_i,\quad H_i=V_i^\ast V_i,\quad D_i=U_i^\ast V_i,
+\qquad \mathcal L_iX=J_iX+XH_i+qX.
+$$
+
+There is no full-column-rank assumption. For the actual spectral floor of $(A_i,C_i)$,
+
+$$
+\sqrt{F_i(q)}=q\|\mathcal L_i^{-1}D_i\|_{\rm HS}.
+\tag{104.1}
+$$
+
+Indeed in singular bases the entries of $D_i$ are $\sqrt{\lambda_a\mu_b}\langle a_a,b_b\rangle$, and $\mathcal L_i^{-1}$ divides them by the original $\lambda_a+\mu_b+q$; zero singular modes contribute zero.
+
+**Theorem 104.1 (Square-root floor perturbation).** For $q>0$, put
+
+$$
+\varepsilon_U=\|U_1-U_0\|_{\rm HS},\qquad
+\varepsilon_V=\|V_1-V_0\|_{\rm HS},\qquad
+M=\max_{i=0,1}\{\|U_i\|_{\rm op}^2,\|V_i\|_{\rm op}^2\}.
+$$
+
+If $M=0$, both floors vanish. Otherwise
+
+$$
+\left|\sqrt{F_1(q)}-\sqrt{F_0(q)}\right|
+\le\sqrt q\left[\frac54+\frac12\log(1+M/q)\right]
+(\varepsilon_U+\varepsilon_V).
+\tag{104.2}
+$$
+
+*Proof.* Interpolate $U,V$ linearly; their squared operator norms remain at most $M$. Suppress the interpolation parameter and put $X=\mathcal L^{-1}(U^\ast V)$. The exact formula
+
+$$
+X=\int_0^\infty e^{-Js}U^\ast V e^{-Hs}e^{-qs}\,ds
+$$
+
+and operator Cauchy–Schwarz imply $\|X\|_{\rm op}\le1/2$, since $\int_0^\infty Je^{-(2J+q)s}\,ds=J/(2J+q)\le I/2$, and likewise for $H$. In singular bases, $q^2\lambda/(\lambda+\mu+q)^2\le q/4$ and its counterpart with $\mu$ give, for compatible $Y,Z$,
+
+$$
+q\|\mathcal L^{-1}(U^\ast Y)\|_{\rm HS}\le\frac{\sqrt q}2\|Y\|_{\rm HS},\qquad
+q\|\mathcal L^{-1}(ZV)\|_{\rm HS}\le\frac{\sqrt q}2\|Z\|_{\rm HS}.
+\tag{104.3}
+$$
+
+Writing $A=UU^\ast$, $C=VV^\ast$, the semigroup formula also gives the ordered, noncommutative factorizations
+
+$$
+UX=B_UV,\quad XV^\ast=U^\ast B_V,\qquad
+B_U=\int_0^\infty Ae^{-As}e^{-Cs}e^{-qs}\,ds,\quad
+B_V=\int_0^\infty e^{-As}e^{-Cs}Ce^{-qs}\,ds.
+$$
+
+The bound $\|Ae^{-As}\|\le\min(M,1/s)$, and the analogous bound for $C$, show
+
+$$
+\|B_U\|,\|B_V\|\le b:=1+\log(1+M/q).
+$$
+
+For clarity, integrate $M$ to $1/M$; on the remaining interval use $e^{-qs}\le(1+qs)^{-1}$ and $\int_{1/M}^\infty ds/[s(1+qs)]=\log(1+M/q)$. No $A,C$ factors are commuted.
+
+Differentiation gives all six terms
+
+$$
+\mathcal L\dot X=\dot U^\ast V+U^\ast\dot V
+-\dot U^\ast UX-U^\ast\dot UX-X\dot V^\ast V-XV^\ast\dot V.
+$$
+
+For each of $\|\dot U\|_{\rm HS},\|\dot V\|_{\rm HS}$, (104.3), the factorizations, and $\|X\|\le1/2$ give coefficients $1/2,b/2,1/4$, respectively. Thus
+
+$$
+q\|\dot X\|_{\rm HS}\le\sqrt q(3/4+b/2)
+(\|\dot U\|_{\rm HS}+\|\dot V\|_{\rm HS}).
+$$
+
+Integrate and apply the reverse triangle inequality in (104.1). Infinite prior label spaces follow by finite-rank approximation of the Hilbert–Schmidt syntheses; $q>0$ keeps the Sylvester inverse bounded. $\square$
+
+For the weighted physical Fourier syntheses of §85 against the same arbitrary independent Borel priors, the squared synthesis errors are precisely the squared amplitude tails. At $q=e^{-sT}$ with fixed $s\ge0$, (104.2) therefore gives
+
+$$
+\sqrt{F_{\rm original}(q)}
+\le\sqrt{F_{\rm Fourier}(q)}+
+\sqrt q\,O(1+sT)(\varepsilon_U+\varepsilon_V)
+\tag{104.4}
+$$
+
+whenever $M$ stays bounded. In particular this holds if the squared amplitude error is $e^{-ET+o(T)}$: the original trace-one syntheses imply $M\le(1+\max(\varepsilon_U,\varepsilon_V))^2$. A retained floor bound $e^{-(E+s)T+o(T)}$ at that same fixed $s$ then transfers to the original floor. A lower bound with exponent $E+s-\delta$, $\delta>0$, also transfers if the amplitude correction is exponentially smaller. These are conditional transfers, not proofs of the retained floor estimate. For positive Haar Fourier deletion the trace error is already the squared tail, so no improvement over that special case of §83 is claimed; §84's analytic quadrature bounds also retain their own scope.
+
+### 104.2. Positive physical meshes on the same amplitude label space
+
+Use full physical Haar priors. Take odd $N=2n+1$ and angles $t_j=\pi j/N$ on each original orientation circle. Each null sample has weight $1/(2N)$; for $h<1$ the same is true on each alternative circle, while at $h=1$ the merged alternative circle has weight $1/N$. Let $I_nv(t)$ interpolate the actual path vector with frequencies $-n,\ldots,n$ in $e^{2it}$.
+
+**Lemma 104.2 (Positive mesh coupling).** In every original endpoint sector,
+
+$$
+\int_0^\pi(I_nv)(I_nv)^\ast\,\frac{dt}{\pi}
+=\frac1N\sum_{j=0}^{N-1}v(t_j)v(t_j)^\ast.
+\tag{104.5}
+$$
+
+Thus interpolation on the original Haar label space synthesizes exactly the positive mesh mixture. Both it and the original mixture have trace one, so $M\le1$ in (104.2). With $\delta=0,h$ and $\kappa_\delta=r^2(1+\delta)^2\sinh(2)^2/(2a)$ from §85, the squared coupling error, and the squared pointwise interpolation error on either circle, obey
+
+$$
+\varepsilon_\delta^2\le\tau_\delta:=
+\frac{16\exp\{\kappa_\delta Ty^2-4(n+1)y\}}
+{(1-e^{-2y})^2},\qquad 0<y\le1.
+\tag{104.6}
+$$
+
+*Proof.* Discrete Parseval proves (104.5), since a product of degree-$n$ polynomials has no nonzero frequency divisible by $N$. For the vector including all original endpoint sectors on a fixed circle, §85 gives $\|\widehat v_k\|\le\exp(\kappa_\delta Ty^2/2-2|k|y)$. Interpolation aliases frequency $k$ to its residue in $[-n,n]$. Therefore $\|v-I_nv\|\le2\sum_{|k|>n}\|\widehat v_k\|$. Summing the geometric tails and squaring gives (104.6), uniformly pointwise and hence after integrating with the original orientation weights. The true stationary factors remain inside the vectors; there is no $9^B$ loss. $\square$
+
+The mesh designs an approximant or a fixed effect; it does not resample the unknown frame in the experiment. Nor does (104.5) identify class spectra with Fourier coefficients. The two-circle interactions and all endpoint masses remain. Linear $n/T$ with suitable positive slack gives squared error $e^{-ET+o(T)}$ uniformly over legal segmentations, but a uniform retained-mesh floor estimate is still needed for an asymptotic conclusion.
+
+### 104.3. An exact residual certificate without an eigenvalue cutoff
+
+Write $J_0,J_1,D$ for the positive mesh's true sector Grams, and $\mathcal L_qX=J_0X+XJ_1+qX$. Norms below include all sectors.
+
+**Proposition 104.3 (Two-sided original-continuum certificate).** For any finite trial matrix $X$, set
+
+$$
+a_q=q\|X\|_{\rm HS},\quad r_q=\|D-\mathcal L_qX\|_{\rm HS},\quad
+e_q=\sqrt q\left[\frac54+\frac12\log(1+1/q)\right]
+(\varepsilon_0+\varepsilon_1).
+$$
+
+Then the original full-Haar floor satisfies
+
+$$
+(a_q-r_q-e_q)_+^2\le F_H(q)\le(a_q+r_q+e_q)^2.
+\tag{104.7}
+$$
+
+If approximate Gram entries have absolute errors $d_0,d_1,d_D$ and the sector label dimensions are $m_0,m_1$, put $d=m_0d_0+m_1d_1$ and $r_{\rm mid}=\|\widetilde D-\widetilde J_0X-X\widetilde J_1-qX\|_{\rm HS}$. Its true residual satisfies
+
+$$
+r_q^2\le3\bigl[r_{\rm mid}^2+d^2\|X\|_{\rm HS}^2+m_0m_1d_D^2\bigr].
+\tag{104.8}
+$$
+
+*Proof.* Positivity of the true Grams gives $q\|\mathcal L_q^{-1}\|_{\rm HS\to HS}\le1$. Thus the exact mesh square-root floor differs from $a_q$ by at most $r_q$; apply (104.2) and (104.5). For (104.8), the two Gram perturbations contribute at most $d\|X\|_{\rm HS}$ and the cross perturbation at most $\sqrt{m_0m_1}d_D$. Square the sum of these and the midpoint residual using Cauchy–Schwarz. $\square$
+
+In particular the floor residual in (104.7) is not divided by $q$. The inverse retains suppression from either class's large eigenvalue. No full Gram inverse, one-sided support estimate, or discarded small eigenmode is used. Rounded entry matrices need not be positive: only the true Grams are used for positivity. Once a floating trial is frozen as a dyadic matrix, (104.8) is rational arithmetic.
+
+The exact physical Gram kernel used in the certificate is
+
+$$
+\langle v_z(M),v_z(N)\rangle
+=3^{-B}\prod_{b=1}^B\bigl(H^{\ell_b}\bigr)_{i_bj_b},
+\qquad H_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{104.9}
+$$
+
+For completeness, the implemented physical chart has $r=1/75$, $C=P+rQ$ as in the base model, and
+
+$$
+M_{\delta,\sigma;ij}(u)=C_{ij}+\sigma(1-\delta)B_{ij}
++(1+\delta)(r/3)\cos\bigl(u+2\pi(i+j)/3\bigr),
+$$
+
+where $B_{ii}=0$, $B_{ij}=r\sqrt3/6$ if $i-j=1\pmod3$ and its negative otherwise. Here $u=2t$ is the doubled physical angle, not a new complex-phase preparation. The code encloses each entry of $H$ at 120 dyadic bits and computes downward-rounded powers. If the base entry widths are at most $w$ ulps, every entry of $H^\ell$ has error at most $3\ell w+3(\ell-1)$ ulps: true $H$ is row substochastic by Cauchy–Schwarz, and each rounded $3\times3$ multiplication adds at most three ulps in row norm. This estimate propagates through binary powering and then through the original ordered block product in (104.9). The factor $3^{-B}$ and mesh label weights are enclosed as well.
+
+Sines and cosines use degree-100 Taylor enclosures with checked remainder, $\pi$ uses Machin's alternating arctangent series, and square roots use integer square root. Rational exponential series certify $\sinh2<363/100$, used in (104.6) with $a=24/25$; at $q=2^{-m}$, $\log(1+1/q)\le7(m+1)/10$. For the floor, if $t=q^2\|X\|_{\rm HS}^2$ and $z\ge(r_q+e_q)^2$, Young's inequality gives rational bounds $\max(0,(1-\eta)t-(1/\eta-1)z)$ and $(1+\eta)t+(1+1/\eta)z$, with $\eta=1/10000$. Thus every asserted final inequality has an exact rational certificate.
+
+### 104.4. The same real effect controls every unknown frame
+
+Let $A_N,C_N$ be the two real positive mesh mixtures. Decide the null with
+
+$$
+P_N=(A_N+C_N)^{-1/2}A_N(A_N+C_N)^{-1/2}
+\tag{104.10}
+$$
+
+on their support and complete by $I/2$ off it. This is an actual real binary effect on the original physical Hilbert space. Write $K_N$ for its mesh pair's energy at ridge zero. The variational identity of §86 gives, for $p>0$ and any trial $X$,
+
+$$
+K_N\le V_p(X)+\|D-\mathcal L_pX\|_{\rm HS}^2/p+R_Np/4,
+\qquad V_p(X)=2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle,
+\tag{104.11}
+$$
+
+where $R_N$ is the sum of the smaller sector ranks; at $h=1$, $R_N\le9^BN$. Indeed completing the square bounds the ridge-$p$ energy by the first two terms, and termwise $K_0-K_p\le R_Np/4$. This energy certificate is used for the measurement, not to replace the denominator-sensitive floor certificate.
+
+**Proposition 104.4 (Explicit all-frame error).** At $h=1$, for the same effect (104.10),
+
+$$
+\begin{aligned}
+\alpha_H(P_N)+\beta_H(P_N)&\le16K_N+2(\tau_0+\tau_1),\\
+\sup_{\text{both null circles}}\alpha(P_N;t)
+&\le\bigl(\sqrt{16NK_N}+\sqrt{\tau_0}\bigr)^2,\\
+\sup_{\text{alternative circle}}\beta(P_N;t)
+&\le\bigl(\sqrt{8NK_N}+\sqrt{\tau_1}\bigr)^2.
+\end{aligned}
+\tag{104.12}
+$$
+
+*Proof.* The supported grouped square-root bound gives mesh sum error $\alpha_N+\beta_N\le8K_N$. Applying the contraction square roots of the effects to the amplitude coupling, and squaring with $(x+y)^2\le2x^2+2y^2$, proves the Haar bound. For every vector trigonometric polynomial $w$ of degree $n$, Cauchy–Schwarz and Parseval give $\|w(t)\|^2\le N\int\|w(u)\|^2du/\pi$. Apply this to $(I-P_N)^{1/2}I_nv_0$ on either null circle, with the original endpoint direct sum, and to $P_N^{1/2}I_nv_1$ on the alternative circle. A null orientation has weight $1/2$, so its mean mesh error is at most $2\alpha_N\le16K_N$; the merged alternative has mean at most $\beta_N\le8K_N$. Add the pointwise error of (104.6) by the triangle inequality. $\square$
+
+A rational version of the last two bounds is $\min\{1,(101/100)16NK_N+101(\tau_0+\tau_1)\}$ and $\min\{1,(101/100)8NK_N+101(\tau_0+\tau_1)\}$, respectively. No Haar-domination constant or frame estimate is left unspecified.
+
+**Certificate 104.5 (Attained finite fixed-contrast guarantee).** Take $h=1$, the original true supply $(150000,150000)$, $T=300000$, $N=225$, $n=112$, and $y=3/20$. The saved exact certificates give
+
+$$
+\begin{gathered}
+0\le F_H(1/4)<1.055551\cdot10^{-8}
+ <\tfrac14\exp\!\left[-\frac{158}{3110321}\,300000\right],\\
+K_N<1.033682\cdot10^{-6},\qquad
+\alpha_H(P_N)+\beta_H(P_N)<1.653891\cdot10^{-5},\\
+\sup_{\rm null}\alpha(P_N)<0.003758467,\qquad
+\sup_{\rm alternative}\beta(P_N)<0.001879234.
+\end{gathered}
+\tag{104.13}
+$$
+
+Here $158/3110321\ge E_{\rm pair}(1)$ is the existing rigorous pair upper bound, so the finite floor benchmark is conservative. Its exact certified ratio is below $0.176$. The squared coupling bounds are $\tau_0<3.225\cdot10^{-24}$ and $\tau_1<1.732\cdot10^{-13}$. All displayed decimals in (104.13) are outward bounds on the saved fractions, not definitions of those fractions. The certified lower floor bound is zero; no positive lower bound is asserted for this mesh.
+
+*Verification.* The odd mesh is a multiple of three and is closed under global vertex permutations: a cyclic permutation shifts the angle by a multiple of $2\pi/3$, while reflection reverses the angle and exchanges the null orientations. The 14 global-$S_3$ orbits cover all 81 original endpoint tuples. This permits exact multiplicity reduction of the true Grams; it does not independently relabel blocks. The certificate evaluates (104.9) with both true lengths, freezes Sylvester trials as dyadics, and verifies (104.8), (104.7), and (104.11) with $p=2^{-40}$. Exact rational extraction of (104.12) gives (104.13). Thus a single specified physical effect has worst conditional error below $0.003758467$, over all original unknown frames on this legal supply. $\square$
+
+This same effect controls every pair of independent Borel priors, including singular, atomic, and supply-dependent priors on this finite experiment. If $a,b$ are the certified conditional upper bounds, the original any-effect energy inequality gives $K_\pi\le a+b$, and the original scalar denominator inequality gives $F_\pi(q)\le q(a+b)/4$ for every $q>0$. These latter floors have their own original prior spectra. The sharper numerical floor in (104.13) is specifically the full-Haar floor.
+
+### 104.5. Replay boundary and remaining scope
+
+The supporting payload consists of `proof.txt`, `replay.py`, `replay.json`, `certify_floor.py`, `certify_segmented.py`, the four `certified_haar*.json` files, `uniform_measurement.py`, `uniform_measurement_bounds.json`, and `evidence_audit.json`. The saved lemma replay reports 5809 exact rational checks: 80 modulus fixtures, 80 contraction checks, 24 noncommuting factorization identities, and 5625 weighted scalar resolvent inequalities. They corroborate the algebra; Theorem 104.1's proof establishes the general statement. The saved evidence audit reports 85 consistency checks, four completed physical certificates and 14 finite original-continuum floor intervals. The other saved supplies are $(100000)$, $(50000,50000)$ and $(300000)$; they are not needed for (104.13).
+
+The focused numerical replay mechanisms, from the evidence directory, are:
+
+```sh
+python3 -B replay.py > replay.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B certify_segmented.py \
+  --nodes 225 --supply 150000 150000 --powers 2 --shift 3/20 \
+  --output certified_haar_segmented_T300000.json
+python3 -B uniform_measurement.py certified_haar_segmented_T300000.json \
+  --output uniform_measurement_replayed.json
+```
+
+The final command reproduces the segmented row of `uniform_measurement_bounds.json`; its other rows use the other saved physical certificates. The scripts use SciPy only to select trials. No floating eigenspectrum or residual is trusted as an inequality. Regeneration of physical certificates reads source hashes from the configured Theory source path; pin that path to the stated source bytes when reproducing provenance. No numerical replay was rerun for this manuscript extraction.
+
+For exact payload identification, SHA-256 values are:
+
+| File | SHA-256 |
+| --- | --- |
+| `proof.txt` | `2a7f29c69b9cf807e76a3a0d853c90d0a74bd1cdb61d2b9d29653f152f9d1d49` |
+| `replay.py` | `47ee2dba3d1bd1026f5184ef40da8491a0723dd1253b34c40a7906839a8d38e4` |
+| `certify_floor.py` | `04dec15322f0c0effdd00e278cd17fcc36905d07f3dbae14846b893174083a18` |
+| `certify_segmented.py` | `92771402bb53e1cd2c46ada4d2b070ba0d71bd969c063e0c29ac3775174fb2d8` |
+| `certified_haar_segmented_T300000.json` | `803665f19e8ea03f677c6bc8a986eef81ddaf3561072b47d0ee1ddac60b10beb` |
+| `uniform_measurement.py` | `871717f425c2cfb2d6ebce4bab48b7fe76bf1933445ac8b3d43bd19c95bb2cc7` |
+| `uniform_measurement_bounds.json` | `be46bc593ec4323e7ffe4dc4af28f7625dce0920c452ffd5e33fd0b8bce58eb8` |
+
+The three manuscript hashes embedded in the certificates agree exactly with their bytes at the stated Theory pin: base `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, continuation I `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, and continuation II `61164815d799ce3790af6530004de5a6680b2b2e623d4b24580a0968d6c377b4`. This identifies source bytes without assuming that a moving checkout stayed at the pin.
+
+The general modulus, positive coupling, and residual estimates hold with the quantifiers stated above; the attained numerical guarantee is finite, at exactly $h=1$ and the stated true supply. Finitely many $q=2^{-m}$ tests do not establish any new fixed-$s$ asymptotic interval: $m\log2/T$ at a tested finite $T$ is not such an interval. The retained spectral estimate needed for a universal $E+s$ rate at arbitrary fixed contrast remains open. No physical counterexample, new full-rate minimax theorem, Lean/kernel verification, external review, or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

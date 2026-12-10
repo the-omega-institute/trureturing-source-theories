@@ -1,0 +1,19 @@
+### 104.1. A direct amplitude modulus for the original floor
+
+Let $U_i,V_i$, $i=0,1$, be Hilbert–Schmidt synthesis operators from two fixed label spaces into the same physical space, preserving the original sector direct sum. Set
+
+$$
+A_i=U_iU_i^\ast,\quad C_i=V_iV_i^\ast,\quad
+J_i=U_i^\ast U_i,\quad H_i=V_i^\ast V_i,\quad D_i=U_i^\ast V_i,
+\qquad \mathcal L_iX=J_iX+XH_i+qX.
+$$
+
+There is no full-column-rank assumption. For the actual spectral floor of $(A_i,C_i)$,
+
+$$
+\sqrt{F_i(q)}=q\|\mathcal L_i^{-1}D_i\|_{\rm HS}.
+\tag{104.1}
+$$
+
+Indeed in singular bases the entries of $D_i$ are $\sqrt{\lambda_a\mu_b}\langle a_a,b_b\rangle$, and $\mathcal L_i^{-1}$ divides them by the original $\lambda_a+\mu_b+q$; zero singular modes contribute zero.
+

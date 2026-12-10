@@ -1,0 +1,21 @@
+**Lemma 104.2 (Positive mesh coupling).** In every original endpoint sector,
+
+$$
+\int_0^\pi(I_nv)(I_nv)^\ast\,\frac{dt}{\pi}
+=\frac1N\sum_{j=0}^{N-1}v(t_j)v(t_j)^\ast.
+\tag{104.5}
+$$
+
+Thus interpolation on the original Haar label space synthesizes exactly the positive mesh mixture. Both it and the original mixture have trace one, so $M\le1$ in (104.2). With $\delta=0,h$ and $\kappa_\delta=r^2(1+\delta)^2\sinh(2)^2/(2a)$ from §85, the squared coupling error, and the squared pointwise interpolation error on either circle, obey
+
+$$
+\varepsilon_\delta^2\le\tau_\delta:=
+\frac{16\exp\{\kappa_\delta Ty^2-4(n+1)y\}}
+{(1-e^{-2y})^2},\qquad 0<y\le1.
+\tag{104.6}
+$$
+
+*Proof.* Discrete Parseval proves (104.5), since a product of degree-$n$ polynomials has no nonzero frequency divisible by $N$. For the vector including all original endpoint sectors on a fixed circle, §85 gives $\|\widehat v_k\|\le\exp(\kappa_\delta Ty^2/2-2|k|y)$. Interpolation aliases frequency $k$ to its residue in $[-n,n]$. Therefore $\|v-I_nv\|\le2\sum_{|k|>n}\|\widehat v_k\|$. Summing the geometric tails and squaring gives (104.6), uniformly pointwise and hence after integrating with the original orientation weights. The true stationary factors remain inside the vectors; there is no $9^B$ loss. $\square$
+
+The mesh designs an approximant or a fixed effect; it does not resample the unknown frame in the experiment. Nor does (104.5) identify class spectra with Fourier coefficients. The two-circle interactions and all endpoint masses remain. Linear $n/T$ with suitable positive slack gives squared error $e^{-ET+o(T)}$ uniformly over legal segmentations, but a uniform retained-mesh floor estimate is still needed for an asymptotic conclusion.
+

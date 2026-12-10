@@ -1,0 +1,4 @@
+## 104. A square-root floor modulus and an attained finite unknown-frame guarantee
+
+This section extends §103 at Theory commit `97bd0770435d32a2fafa72a84ced8481cf59fb66`. Keep the original real physical family, fixed contrast $0<h\le1$, positive-integer true block lengths $(\ell_b)_{b=1}^B$, total length $T$, and one frame shared throughout each original supply. Every endpoint sector retains its stationary factor $3^{-B}$; none is normalized. The new general perturbation estimate below keeps the literal denominator $\lambda+\mu+q$. Its finite implementation gives an actual real binary effect with worst conditional error below $0.003758467$ at $h=1$ and true supply $(150000,150000)$. It does not settle the remaining asymptotic small-$s$ floor bound.
+

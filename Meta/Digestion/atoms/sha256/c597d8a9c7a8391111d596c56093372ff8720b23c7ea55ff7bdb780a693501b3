@@ -1,0 +1,46 @@
+**Proposition 104.3 (Two-sided original-continuum certificate).** For any finite trial matrix $X$, set
+
+$$
+a_q=q\|X\|_{\rm HS},\quad r_q=\|D-\mathcal L_qX\|_{\rm HS},\quad
+e_q=\sqrt q\left[\frac54+\frac12\log(1+1/q)\right]
+(\varepsilon_0+\varepsilon_1).
+$$
+
+Then the original full-Haar floor satisfies
+
+$$
+(a_q-r_q-e_q)_+^2\le F_H(q)\le(a_q+r_q+e_q)^2.
+\tag{104.7}
+$$
+
+If approximate Gram entries have absolute errors $d_0,d_1,d_D$ and the sector label dimensions are $m_0,m_1$, put $d=m_0d_0+m_1d_1$ and $r_{\rm mid}=\|\widetilde D-\widetilde J_0X-X\widetilde J_1-qX\|_{\rm HS}$. Its true residual satisfies
+
+$$
+r_q^2\le3\bigl[r_{\rm mid}^2+d^2\|X\|_{\rm HS}^2+m_0m_1d_D^2\bigr].
+\tag{104.8}
+$$
+
+*Proof.* Positivity of the true Grams gives $q\|\mathcal L_q^{-1}\|_{\rm HS\to HS}\le1$. Thus the exact mesh square-root floor differs from $a_q$ by at most $r_q$; apply (104.2) and (104.5). For (104.8), the two Gram perturbations contribute at most $d\|X\|_{\rm HS}$ and the cross perturbation at most $\sqrt{m_0m_1}d_D$. Square the sum of these and the midpoint residual using Cauchy–Schwarz. $\square$
+
+In particular the floor residual in (104.7) is not divided by $q$. The inverse retains suppression from either class's large eigenvalue. No full Gram inverse, one-sided support estimate, or discarded small eigenmode is used. Rounded entry matrices need not be positive: only the true Grams are used for positivity. Once a floating trial is frozen as a dyadic matrix, (104.8) is rational arithmetic.
+
+The exact physical Gram kernel used in the certificate is
+
+$$
+\langle v_z(M),v_z(N)\rangle
+=3^{-B}\prod_{b=1}^B\bigl(H^{\ell_b}\bigr)_{i_bj_b},
+\qquad H_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{104.9}
+$$
+
+For completeness, the implemented physical chart has $r=1/75$, $C=P+rQ$ as in the base model, and
+
+$$
+M_{\delta,\sigma;ij}(u)=C_{ij}+\sigma(1-\delta)B_{ij}
++(1+\delta)(r/3)\cos\bigl(u+2\pi(i+j)/3\bigr),
+$$
+
+where $B_{ii}=0$, $B_{ij}=r\sqrt3/6$ if $i-j=1\pmod3$ and its negative otherwise. Here $u=2t$ is the doubled physical angle, not a new complex-phase preparation. The code encloses each entry of $H$ at 120 dyadic bits and computes downward-rounded powers. If the base entry widths are at most $w$ ulps, every entry of $H^\ell$ has error at most $3\ell w+3(\ell-1)$ ulps: true $H$ is row substochastic by Cauchy–Schwarz, and each rounded $3\times3$ multiplication adds at most three ulps in row norm. This estimate propagates through binary powering and then through the original ordered block product in (104.9). The factor $3^{-B}$ and mesh label weights are enclosed as well.
+
+Sines and cosines use degree-100 Taylor enclosures with checked remainder, $\pi$ uses Machin's alternating arctangent series, and square roots use integer square root. Rational exponential series certify $\sinh2<363/100$, used in (104.6) with $a=24/25$; at $q=2^{-m}$, $\log(1+1/q)\le7(m+1)/10$. For the floor, if $t=q^2\|X\|_{\rm HS}^2$ and $z\ge(r_q+e_q)^2$, Young's inequality gives rational bounds $\max(0,(1-\eta)t-(1/\eta-1)z)$ and $(1+\eta)t+(1+1/\eta)z$, with $\eta=1/10000$. Thus every asserted final inequality has an exact rational certificate.
+

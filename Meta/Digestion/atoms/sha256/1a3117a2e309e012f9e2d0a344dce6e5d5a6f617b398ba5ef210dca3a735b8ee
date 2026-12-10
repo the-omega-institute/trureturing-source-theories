@@ -1,0 +1,74 @@
+**Theorem 104.1 (Square-root floor perturbation).** For $q>0$, put
+
+$$
+\varepsilon_U=\|U_1-U_0\|_{\rm HS},\qquad
+\varepsilon_V=\|V_1-V_0\|_{\rm HS},\qquad
+M=\max_{i=0,1}\{\|U_i\|_{\rm op}^2,\|V_i\|_{\rm op}^2\}.
+$$
+
+If $M=0$, both floors vanish. Otherwise
+
+$$
+\left|\sqrt{F_1(q)}-\sqrt{F_0(q)}\right|
+\le\sqrt q\left[\frac54+\frac12\log(1+M/q)\right]
+(\varepsilon_U+\varepsilon_V).
+\tag{104.2}
+$$
+
+*Proof.* Interpolate $U,V$ linearly; their squared operator norms remain at most $M$. Suppress the interpolation parameter and put $X=\mathcal L^{-1}(U^\ast V)$. The exact formula
+
+$$
+X=\int_0^\infty e^{-Js}U^\ast V e^{-Hs}e^{-qs}\,ds
+$$
+
+and operator Cauchy–Schwarz imply $\|X\|_{\rm op}\le1/2$, since $\int_0^\infty Je^{-(2J+q)s}\,ds=J/(2J+q)\le I/2$, and likewise for $H$. In singular bases, $q^2\lambda/(\lambda+\mu+q)^2\le q/4$ and its counterpart with $\mu$ give, for compatible $Y,Z$,
+
+$$
+q\|\mathcal L^{-1}(U^\ast Y)\|_{\rm HS}\le\frac{\sqrt q}2\|Y\|_{\rm HS},\qquad
+q\|\mathcal L^{-1}(ZV)\|_{\rm HS}\le\frac{\sqrt q}2\|Z\|_{\rm HS}.
+\tag{104.3}
+$$
+
+Writing $A=UU^\ast$, $C=VV^\ast$, the semigroup formula also gives the ordered, noncommutative factorizations
+
+$$
+UX=B_UV,\quad XV^\ast=U^\ast B_V,\qquad
+B_U=\int_0^\infty Ae^{-As}e^{-Cs}e^{-qs}\,ds,\quad
+B_V=\int_0^\infty e^{-As}e^{-Cs}Ce^{-qs}\,ds.
+$$
+
+The bound $\|Ae^{-As}\|\le\min(M,1/s)$, and the analogous bound for $C$, show
+
+$$
+\|B_U\|,\|B_V\|\le b:=1+\log(1+M/q).
+$$
+
+For clarity, integrate $M$ to $1/M$; on the remaining interval use $e^{-qs}\le(1+qs)^{-1}$ and $\int_{1/M}^\infty ds/[s(1+qs)]=\log(1+M/q)$. No $A,C$ factors are commuted.
+
+Differentiation gives all six terms
+
+$$
+\mathcal L\dot X=\dot U^\ast V+U^\ast\dot V
+-\dot U^\ast UX-U^\ast\dot UX-X\dot V^\ast V-XV^\ast\dot V.
+$$
+
+For each of $\|\dot U\|_{\rm HS},\|\dot V\|_{\rm HS}$, (104.3), the factorizations, and $\|X\|\le1/2$ give coefficients $1/2,b/2,1/4$, respectively. Thus
+
+$$
+q\|\dot X\|_{\rm HS}\le\sqrt q(3/4+b/2)
+(\|\dot U\|_{\rm HS}+\|\dot V\|_{\rm HS}).
+$$
+
+Integrate and apply the reverse triangle inequality in (104.1). Infinite prior label spaces follow by finite-rank approximation of the Hilbert–Schmidt syntheses; $q>0$ keeps the Sylvester inverse bounded. $\square$
+
+For the weighted physical Fourier syntheses of §85 against the same arbitrary independent Borel priors, the squared synthesis errors are precisely the squared amplitude tails. At $q=e^{-sT}$ with fixed $s\ge0$, (104.2) therefore gives
+
+$$
+\sqrt{F_{\rm original}(q)}
+\le\sqrt{F_{\rm Fourier}(q)}+
+\sqrt q\,O(1+sT)(\varepsilon_U+\varepsilon_V)
+\tag{104.4}
+$$
+
+whenever $M$ stays bounded. In particular this holds if the squared amplitude error is $e^{-ET+o(T)}$: the original trace-one syntheses imply $M\le(1+\max(\varepsilon_U,\varepsilon_V))^2$. A retained floor bound $e^{-(E+s)T+o(T)}$ at that same fixed $s$ then transfers to the original floor. A lower bound with exponent $E+s-\delta$, $\delta>0$, also transfers if the amplitude correction is exponentially smaller. These are conditional transfers, not proofs of the retained floor estimate. For positive Haar Fourier deletion the trace error is already the squared tail, so no improvement over that special case of §83 is claimed; §84's analytic quadrature bounds also retain their own scope.
+
