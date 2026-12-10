@@ -1,0 +1,17 @@
+**Corollary 81.2 (Sharp fixed-budget coalescence order).** At fixed $N$, as the common pole spacing $\epsilon\downarrow0$, the optimal squared minimax risks for $Q$ and $K$ on the physical ball are each $\Theta_N(\epsilon^{4N+2})$. The upper bound uses the known mass and $N$ deterministic positive ages.
+
+*Proof.* Set $a=1/\epsilon$. The Gram ratio $b_N$ of the lower bound is the squared norm of the monic degree-$N$ orthogonal polynomial for $a x^{a-1}(1-x)\,dx$ on $[0,1]$. It satisfies
+
+$$
+b_N=\frac{aN!(N+1)!(a+N)}
+   {(a+2N+1)\,[(a+N)_{N+1}]^2},
+\qquad
+b_N\sim N!(N+1)!\epsilon^{2N+1},
+$$
+
+where $(x)_j=x(x+1)\cdots(x+j-1)$. To see this, divide the $N$-th derivative of $x^{a+N-1}(1-x)^{N+1}$ by $x^{a-1}(1-x)$. The quotient is a polynomial of degree $N$ with leading coefficient $(-1)^N\Gamma(a+2N+1)/\Gamma(a+N+1)$. Integration by parts $N$ times gives orthogonality to lower powers, with zero boundary terms. The squared norm of its monic normalization is its inner product with $x^N$. Integrating by parts again gives $aN!B(a+N,N+2)\Gamma(a+N+1)/\Gamma(a+2N+1)$, the displayed formula. Thus the causal lower bound has order $\epsilon^{4N+2}$.
+
+For the upper bound let $t_1,\ldots,t_N$ be the distinct positive roots of the monic orthogonal polynomial of degree $N$ for the measure $t e^{-t}\,dt$ on $(0,\infty)$. Include $t_0=0$. Let the weights $\omega_i$ be the $e^{-t}\,dt$ integrals of the Lagrange cardinal polynomials at these nodes. The resulting Gauss–Radau quadrature integrates every polynomial of degree at most $2N$. Indeed divide such a polynomial by $t\prod_{i=1}^N(t-t_i)$. The remainder is interpolated at the nodes, and the quotient has degree at most $N-1$, so orthogonality makes the integral of the divisible term zero. Applying exactness to the square of each cardinal polynomial shows $\omega_i>0$, and the weights sum to one.
+
+At each positive node recover $F_w(t_i)$ from the balanced heat observation. The value at zero is given by $F_w(0)=1$. Integrate $g_w(t)=e^t F_w(t)$ by the quadrature. The exact integral against $e^{-t}\,dt$ is $Q(w)$. Each term $e^{-j\epsilon t}$ in $g_w$ has remainder bounded by $(j\epsilon t)^{2N+1}/(2N+1)!$ after its degree-$2N$ Taylor polynomial, for all $t\ge0$. The polynomial terms cancel, and the integral and quadrature moments of order $2N+1$ are finite. Since $w_j\ge0$ and the weights sum to one, the uniform absolute error is $O_N(\epsilon^{2N+1})$. Clip the estimate to the known range $[1/(1+(2N+1)\epsilon),1]$ before computing $V/Q$. Inversion is uniformly Lipschitz there, giving the same squared-risk order. The lower bound applies to every admitted causal design. $\square$
+
