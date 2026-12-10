@@ -1,0 +1,97 @@
+**Theorem 1116.1 (integrated likelihood-threshold certificate).** For the commuting inputs and supported return in (1116.2)–(1116.3), define
+
+$$
+\begin{gathered}
+P_t=\mathbf1_{(t,\infty)}(A),\quad s_t=\operatorname{Tr}\sigma P_t,
+\quad B_t=K(P_t),\quad \Gamma_t=\sqrt\sigma B_t\sqrt\sigma,\\
+J_t=\operatorname{Tr}\sigma P_t(I-B_t)
+=\operatorname{Tr}(I-P_t)\Gamma_t
+=\sum_{\lambda_i>t\ge\lambda_j}J_{ij},\qquad h_t=\min(s_t,1-s_t).
+\end{gathered}
+\tag{1116.4}
+$$
+
+For $Q=\int_0^\infty J_t\,dt$ and $\eta=\int_0^\infty h_t\,dt$, the full residual satisfies $e\le Q+\sqrt{Q(4\eta-3Q)}$. In particular (1116.7) and (1116.9) give two computable trace certificates.
+
+**Proof.** For each threshold, $0\le\Gamma_t\le\sigma$, $\operatorname{Tr}\Gamma_t=s_t$, and $P_t\Gamma_tP_t\le\sigma P_t$. The leakage equality follows by subtracting $\operatorname{Tr}P_t\Gamma_t$ from the common trace $s_t$; the crossing formula follows from $K(I-P_t)=\sum_{\lambda_j\le t}K(P_j)$. The complementary projection has the same leakage $J_t$ and the negative residual, since $\mathcal R\Phi(\sigma)=\sigma$.
+
+For completeness, normalize $\omega=\sigma P_t/s_t$ and $\tau=\Gamma_t/s_t$ when $s_t>0$. With $r=J_t/s_t$, domination gives $\|\omega-P_t\tau P_t\|_1=r$. A pure density has
+$\|\tau-P_t\tau P_t\|_1=\sqrt{4r-3r^2}$, by the two eigenvalues of its full residual block. Convexity of trace norm and concavity of $r\mapsto\sqrt{4r-3r^2}$ prove the same upper bound for a mixed density. This estimate explicitly includes its off-diagonal blocks. Using whichever of $P_t,I-P_t$ has smaller mass gives
+
+$$
+\|\sigma P_t-\Gamma_t\|_1
+\le J_t+\sqrt{4h_tJ_t-3J_t^2},\qquad 0\le J_t\le h_t.
+\tag{1116.5}
+$$
+
+If $h_t=0$, both leakage and residual vanish. Define the finite scalar quantities
+
+$$
+\begin{aligned}
+Q&=\int_0^\infty J_t\,dt
+=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j),\\
+\eta&=\int_0^\infty h_t\,dt
+=\min_{b\in\mathbb R}\operatorname{Tr}\sigma|A-bI|
+\le\min\{1-m,M-1\}\le1,\\
+E_2&=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j)^2.
+\end{aligned}
+\tag{1116.6}
+$$
+
+The median identity for $\eta$ follows by splitting the absolute-deviation integral at a reference-weighted median; $b=m,M$ give its two displayed upper bounds. Layer cake is a finite matrix identity,
+$\rho-Y=\int_0^\infty(\sigma P_t-\Gamma_t)dt$. Integrating (1116.5) and applying Cauchy–Schwarz to $\sqrt{J_t}$ and $\sqrt{4h_t-3J_t}$ proves
+
+$$
+\boxed{\quad e\le Q+\sqrt{Q(4\eta-3Q)},\qquad
+e^2\le\min\left\{E_2,\frac{16}{3}\eta Q\right\},\quad 0\le Q\le\eta.\quad}
+\tag{1116.7}
+$$
+
+Here $e^2\le E_2$ is exactly Lemma 431.1. For the other squared bound use
+$(\sqrt r+\sqrt{4-3r})^2\le16/3$ at $r=Q/\eta$; Cauchy–Schwarz proves this inequality, with equality at $r=1/3$. The zero-$\eta$ case is exact recovery.
+
+Retaining the scalar integral before the last relaxation in §424 gives
+
+$$
+\begin{gathered}
+a\ge B_m:=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j)^2
+\int_0^\infty\frac{1+mu}{(1+\lambda_i u)^2(1+\lambda_j u)^2}\,du
+\ge Q\overline W,\\
+\overline W=Q^{-1}\sum_{\lambda_i>\lambda_j}
+J_{ij}(\lambda_i-\lambda_j)W(\lambda_j/\lambda_i),\\
+W(r)=(1-r)\int_0^\infty\frac{du}{(1+u)^2(1+ru)^2}
+=\frac{1-r^2+2r\log r}{(1-r)^2}\quad(0<r<1),\\
+W(0)=1,\qquad W(1)=0.
+\end{gathered}
+\tag{1116.8}
+$$
+
+The $m$ refinement is the unrelaxed comparison already in §431.2. For the displayed scalar evaluation, putting $v=u/(1+u)$ and then $w=1-(1-r)v$ reduces the integral to
+$(1-r)^{-3}\int_r^1(1-r/w)^2dw$; its primitive is $w-2r\log w-r^2/w$. Dominated convergence proves both endpoints from the integral, avoiding cancellation in the quotient formula. Positivity and the strict decrease of the factor $1-r$ show that $W$ decreases strictly on $[0,1]$.
+
+For a zero source eigenvalue use $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$: all $P_i,T_i,J_{ij},K$ and the reference supports stay fixed, while $\lambda_{i,\varepsilon}=(1-\varepsilon)\lambda_i+\varepsilon$. Actual entropies and full returns are continuous on these fixed finite supports. For each distinct pair the high likelihood has a positive limit; since $m_\varepsilon\le\lambda_{j,\varepsilon}$, the kernel in $B_m$ is bounded by $(1+\lambda_{i,\varepsilon}u)^{-2}$, a common integrable majorant near the limit. Thus $B_m$ also converges. In particular a positive-to-zero pair contributes $J_{ij}\lambda_i$ to $Q\overline W$, and no coincident-zero integral is assigned. Singular references are handled by the initial support restriction. Threshold endpoints are harmless in the finite integrals; their strict/open convention in (1116.4) is fixed throughout.
+
+When $Q>0$, $B_m\ge Q\overline W>0$, and the resulting range of certified actual scores includes
+
+$$
+\frac{e^2}{a}\le\min\left\{
+\frac{4(1-e^{-a})}{a},\ \frac{E_2}{B_m},\
+\frac{[Q+\sqrt{Q(4\eta-3Q)}]^2}{B_m}\right\}
+\le\frac{16\eta}{3\overline W}.
+\tag{1116.9}
+$$
+
+If $Q=0$, Lemma 431.1 gives $Y=\rho$, and data processing in both directions gives $a=0$.
+
+The example below uses the rational logarithm comparison
+
+$$
+2\sum_{k=0}^{n-1}\frac{z^{2k+1}}{2k+1}
+\le\log\frac{1+z}{1-z}
+\le2\sum_{k=0}^{n-1}\frac{z^{2k+1}}{2k+1}
++\frac{2z^{2n+1}}{(2n+1)(1-z^2)}
+\tag{1116.10}
+$$
+
+for $0\le z<1$. This follows by summing the odd terms of the logarithm series and bounding the positive remainder by a geometric series. The cubic Taylor bound gives $e^{7/10}>2$ and hence $\log 64<21/5$. Substitution in (1116.8) gives $W(1/64)>121/135$.
+
