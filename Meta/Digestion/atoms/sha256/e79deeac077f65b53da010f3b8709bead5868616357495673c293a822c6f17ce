@@ -1,0 +1,115 @@
+**Theorem 100.1 (Sharp contact for the defining hard threshold).** Continue §§91–99 at Theory pin `d7fee14d9398c4d1ecf3157c2051ba201190b762`, where §99 is merged. Use the following literal physical calibrated chart.
+
+(i) Keep preceding-volume Proposition 2.1 and (91.1): inverse temperature one, the connected real zero-onsite Jacobi half-line with hopping $t_{\rm ref}>0$ except for $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$, choosing $t_{\rm ref}$ sufficiently small and then $s_{\rm ref}$ sufficiently small as there. Erase site $1$, observe sites $1,2$, use four onsite and first-two-bond preparation coordinates, and form ordinary Petz from this same reference and retained compression. Work inside one compact faithful neighborhood strictly interior to its positive-bond analytic inverse chart $\mathcal F$.
+
+(ii) In the fixed $(H,L)$ orbital order choose $0<p<1/2$ sufficiently near, and distinct from, the reference occupation, and small fixed $a,b>0$, with $a<\xi$, such that the two limiting diagonal target pairs lie in that chart and
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad \beta=(1-p)^2,\quad
+\delta=\beta-\alpha>0,\quad \xi=\log(\beta/\alpha),\quad
+K=\operatorname{diag}(1-p,p),\\
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\quad
+I_1(a)=\log(1-p+pe^a)-pa
+=I_2(b)=\log[1+2V(\cosh b-1)]=I>0,\\
+g_1=\xi-a>0,\qquad g_2=\xi>g_1.
+\end{gathered}
+\tag{100.1}
+$$
+
+The four Fock entries are vacuum, high single, low single, double. Fix **any** $c>1$, put $t=c-1$, $(s_1,s_2)=(c,t)$, and fix $0<\varepsilon<1$, all before the copy limit. Let $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$, allowing either sign of $h_m$.
+
+(iii) With $\theta=\log[p/(1-p)]$ and $\ell(x)=(1+e^{-x})^{-1}$, use the literal preparations
+
+$$
+\begin{gathered}
+q_1(x)=(1-p,\ell(\theta+x)),\qquad
+q_2(x)=(\ell(-\theta+x),\ell(\theta+x)),\\
+L_{j,m}=\operatorname{Rot}(-s_jh_m)\operatorname{diag}q_j(t_{j,m})
+\operatorname{Rot}(-s_jh_m)^{\mathsf T},\qquad
+W_{j,m}=\mathcal F^{-1}(K,L_{j,m}),\quad \tau_{j,m}=\rho_{L_{j,m}},\\
+I_1(t_{1,m})+\delta(\xi-t_{1,m})\sin^2(ch_m)=I+v_{1,m},\\
+I_2(t_{2,m})+\delta\xi\sin^2(th_m)=I+v_{2,m}.
+\end{gathered}
+\tag{100.2}
+$$
+
+These exact equations define the nearby roots $t_{1,m}\to a$, $t_{2,m}\to b$. Retain all scalar sectors: with $Z_1(x)=1-p+pe^x$ and $Z_2(x)=1+2V(\cosh x-1)$,
+
+$$
+\begin{aligned}
+(u_1,B_1,A_1,w_1)&=(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1),\\
+(u_2,B_2,A_2,w_2)&=(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2),\\
+\tau_j&=u_j\oplus\bigl[\operatorname{Rot}(-s_jh)
+\operatorname{diag}(B_j,A_j)\operatorname{Rot}(-s_jh)^{\mathsf T}\bigr]\oplus w_j,
+\quad g_1(t_1)=\xi-t_1,\quad g_2(t_2)=\xi.
+\end{aligned}
+\tag{100.3}
+$$
+
+(iv) Keep exactly (97.1)–(97.5). For an individual particle pattern and Schur label $C=(\sigma,r)$ with counts $(n_0,l,n_2)$ and $d=l-2r$, use the multiplicity-inclusive baselines $p_{C,0},q_{j,C,0}$ of (97.1), and
+
+$$
+\begin{gathered}
+\ell_{1,C}=m\log Z_1(t_1)-t_1(n_2+r),\qquad
+\ell_{2,C}=m\log Z_2(t_2)-t_2(n_2-n_0),\\
+K_j(C,R)=\max\left\{0,\left\lceil
+\frac{R+\log(m+1)-\ell_{j,C}}{g_j(t_j)}\right\rceil\right\},\\
+T_m(R)=\bigoplus_C\operatorname{proj}
+\bigl(L_1(C,R)\cap L_2(C,R)\bigr)\otimes I_{v_{l,r}},\qquad
+L_j(C,R)=\operatorname{span}\{|k;j\rangle:K_j\le k\le d\},\\
+H_{\mathrm{hard},m}^{\varepsilon}
+=\sup\{R:\operatorname{Tr}\rho^{\otimes m}T_m(R)\ge1-\varepsilon\}.
+\end{gathered}
+\tag{100.4}
+$$
+
+Equivalently the defining inequality is $q_{j,C,k}/p_{C,0}\le e^{-R}/(m+1)$, including equality; $K_j>d$ gives the zero space. This is the orthogonal intersection projection. Effects $0\le T\le T_m(R)$ at this same defining threshold have the same optimal exponent. The reported $R$ is not an optimized cost of an effect selected from another, looser cutoff.
+
+For $0\le\zeta<\min\{g_1c^2,g_2t^2\}$ on the initial merged interval define
+
+$$
+\begin{gathered}
+\alpha_1=c^2-\zeta/g_1,\quad \alpha_2=t^2-\zeta/g_2,\quad
+\sqrt{\alpha_1}+\sqrt{\alpha_2}>1,\quad A=\alpha_1+\alpha_2,\quad\Delta=\alpha_1-\alpha_2,\\
+A=y^2-\tfrac12+\frac{\Delta^2}{2y^4},\qquad
+y>1,\quad |\Delta|<y^2,\quad
+\mu=\Delta/y^2,\quad \varrho=y+(1-\mu)/2.
+\end{gathered}
+\tag{100.5}
+$$
+
+There is a unique contact $J_c$ on this interval with $\varrho(J_c)=c$. Equivalently $\sigma_c$ is the unique root in $0<\sigma<\min\{1,t\}$ of the cubic equation
+
+$$
+g_1\sigma(c+1-\sigma)^2=g_2(1-\sigma)(t-\sigma)^2,
+\qquad J_c=g_1\sigma_c(c+1-\sigma_c)^2.
+\tag{100.6}
+$$
+
+With the bounds of Theorems 97.1 and 99.1, now evaluated at this fixed $c>1$,
+
+$$
+\begin{gathered}
+L_c=\frac{c^2-1}{g_1^{-1}+(c+1)/(tg_2)},\qquad
+U_c=\left[\frac1{g_1c^2}+\frac1{g_2t^2}\right]^{-1},\\
+L_c<J_c<U_c,\qquad
+\lim_{m\to\infty}\frac{mI-H_{\mathrm{hard},m}^{\varepsilon}}
+{\delta mh_m^2}=J_c.
+\end{gathered}
+\tag{100.7}
+$$
+
+More precisely, for every fixed real $\zeta$ and every deterministic $o(mh_m^2)$ threshold perturbation,
+
+$$
+R_m(\zeta)=mI-\delta\zeta mh_m^2+o(mh_m^2),\qquad
+\operatorname{Tr}\rho^{\otimes m}T_m(R_m(\zeta))\longrightarrow
+\begin{cases}0,&\zeta<J_c,\\1,&\zeta>J_c.\end{cases}
+\tag{100.8}
+$$
+
+Both original alternative costs are at most $e^{-R}$. The same coefficient and strict-side laws hold for the transferred uncut-defined projection in the actual common-cut experiment, with both actual alternative budgets and maximum rejection over both actual cut nulls, as specified in (100.27) below. Acceptance at equality $\zeta=J_c$ is unresolved.
+
+*Proof.* The physical inverse and ordinary Petz identification are preceding-volume Proposition 2.1 and (91.1). The exact-root proof (91.8)–(91.9) applies to every fixed $c>1$: $I_j'(t_{j,*})>0$, $\sin^2(s_jh)=O_c(h^2)$, and $t_j-t_{j,*}=O_c(h^2+\max|v_j|)$. Thus all targets converge to the same interior chart points and remain literal positive-bond preparations. The extra large-$c$ conditions (92.2) concern the separate positive-mean-defect and readout comparisons; those conclusions are not extended here.
+

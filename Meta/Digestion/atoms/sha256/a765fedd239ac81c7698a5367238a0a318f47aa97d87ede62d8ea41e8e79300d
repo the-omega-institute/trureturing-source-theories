@@ -1,0 +1,63 @@
+### 100.1. The actual Jordan domain and its signed comparison function
+
+For any positive merged masses in (100.5), the right side defining $y$ is strictly increasing on $y>\max\{1,\sqrt{|\Delta|}\}$. Its lower endpoint is $|\Delta|$ if $|\Delta|\ge1$, and $(1+\Delta^2)/2$ otherwise. Positivity and strict overlap give $A$ strictly above that endpoint (square $2\sqrt{\alpha_1\alpha_2}>1-A$ when $A<1$). This proves existence, uniqueness and smooth dependence. Put
+
+$$
+\eta=1/y,\quad R_0=(y+\Delta/y)/2,\quad Y_0=(y-\Delta/y)/2,
+\quad V_0=(1-\eta^2)Y_0,\qquad
+f(v)=-c+R_0v+\frac{V_0v}{1-\eta v},\quad\Omega=f(\mathbb D).
+\tag{100.9}
+$$
+
+Here $R_0,Y_0,V_0>0$ and $0<\eta<1$. The divided difference is $R_0+V_0/[(1-\eta v)(1-\eta u)]$. Both denominator factors have positive real part on a neighborhood of the closed disk, so their product cannot be negative real. The divided difference and its diagonal limit never vanish. Thus $f$ is univalent near $\overline{\mathbb D}$, with nonzero derivative and analytic Jordan image boundary. Direct calculation gives
+
+$$
+\begin{gathered}
+f(0)=-c,\quad f(\eta)=-t,\quad
+S(f(v))=f(1/v)=-c+R_0/v+V_0/(v-\eta),\\
+\operatorname{Res}_{-c}S=R_0f'(0)=\alpha_1,\qquad
+\operatorname{Res}_{-t}S=V_0f'(\eta)=\alpha_2,\qquad
+\int_\Omega H\,dA=\pi\sum_j\alpha_jH(-s_j).
+\end{gathered}
+\tag{100.10}
+$$
+
+The quadrature identity follows first for holomorphic functions from Cauchy–Green and residues. It holds for every harmonic function continuous on the closure: pull back to the disk, approximate continuous boundary data uniformly by trigonometric polynomials, extend harmonically, and push forward by $f^{-1}$. These approximants extend across the analytic boundary; the maximum principle gives uniform convergence, which passes both the integral and the node values to the limit.
+
+Use Euclidean area and Laplacian, $\partial_w=(\partial_x-i\partial_y)/2$. Let $H_\Omega$ denote the harmonic extension of boundary data $|w|^2$, and set
+
+$$
+\begin{gathered}
+b_1=f^{-1},\qquad b_2=\frac{f^{-1}-\eta}{1-\eta f^{-1}},\qquad
+\mathfrak u=H_\Omega-|w|^2+2\sum_j\alpha_j\log|b_j|,\\
+\Delta_w\mathfrak u=-4+4\pi\sum_j\alpha_j\delta_{-s_j},\qquad
+\mathfrak u|_{\partial\Omega}=0,\quad
+\partial_n\mathfrak u|_{\partial\Omega}=0,\quad
+\partial_w\mathfrak u=S(w)-\bar w.
+\end{gathered}
+\tag{100.11}
+$$
+
+For the normal derivative, Green's identity, with small circles excised at the logarithmic poles, and (100.10) give $\int_{\partial\Omega}H\partial_n\mathfrak u=0$ for every harmonic extension of smooth boundary data. Taking boundary data $\partial_n\mathfrak u$ makes this the integral of its square. The tangential derivative also vanishes. Consequently $\partial_w\mathfrak u+\bar w-S(w)$ has removable poles with zero boundary values; maximum modulus proves the last identity.
+
+We need the sign on the whole domain. An interior critical point $w=f(v)$ away from $v=0,\eta$ satisfies
+
+$$
+(1-\eta/v)(1-\eta\bar v)=-V_0/R_0,\qquad
+\operatorname{Im}[(1-\eta/v)(1-\eta\bar v)]
+=\frac{\eta\operatorname{Im}v}{|v|^2}
+(1+|v|^2-2\eta\operatorname{Re}v).
+\tag{100.12}
+$$
+
+The last parenthesis is $|v-\eta|^2+1-\eta^2>0$, so $v$ is real. The product is positive on $(-1,0)$ and $(\eta,1)$, and increases strictly from $-\infty$ to $0$ on $(0,\eta)$. There is exactly one critical point. At it write $E=1-\eta/v<0$, $F=1-\eta v>0$, so $V_0=-R_0EF$. Then
+
+$$
+S'(f(v))=\frac{F}{v^2E}<-1,\qquad
+\mathfrak u_{xx}=2(S'-1)<0,\quad
+\mathfrak u_{yy}=-2(S'+1)>0,\quad \mathfrak u_{xy}=0.
+\tag{100.13}
+$$
+
+Indeed $F+v^2E=1-2\eta v+v^2>0$. Thus the sole critical point is a saddle. Zero boundary values and negative-infinite node limits would force an interior maximum if $\mathfrak u$ were positive anywhere, or if it had an interior zero after positivity was excluded. Hence $\mathfrak u<0$ throughout $\Omega$ off the nodes. Extending it by zero gives a $C^1$, locally $C^{1,1}$ function away from those nodes, with no interface measure in its Laplacian. The positive Taylor coefficients of $f(v)+c$ show that the rightmost real part is $f(1)=-c+\varrho$.
+
