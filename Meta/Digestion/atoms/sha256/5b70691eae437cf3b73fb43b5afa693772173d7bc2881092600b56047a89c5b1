@@ -1,0 +1,33 @@
+**Corollary 1097.3 (Finite physical transfer and actual decision).** For every such original law use exactly $a_\varepsilon,b_\varepsilon$ of Theorem 1096.5, now summed over its original phases. Then
+$$
+|\Delta_\varepsilon-\Delta_0|=a_\varepsilon,\quad
+|e_\varepsilon-e_0|\le b_\varepsilon,\quad
+\boxed{e_\varepsilon\le\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon}.
+\tag{1097.5}
+$$
+The canceled recovery formula and supported-log calculation of §1096.5 use only the mean and uniform bounds over the unit circle. Consequently (1096.8) holds unchanged for all complex coherences and all these laws, uniformly in phase count, weights, source rank, and the orthogonal environmental sector dimensions of §1096.6. For bounded $\beta$, positive actual loss and (1096.9) imply $\limsup e_\varepsilon^2/\Delta_\varepsilon\le K_*$. For arbitrary tilt the sufficient computable conditions remain $a_\varepsilon=o(\Delta_\varepsilon)$ and $b_\varepsilon=o(\sqrt{\Delta_\varepsilon})$. These are explicit loss-scale windows, not a bare finite-$\varepsilon$ coefficient assertion.
+
+The actual equal-prior source-versus-own-return optimum is
+$$
+R_{\mathrm{opt},\varepsilon}=\tfrac12-e_\varepsilon/4
+\ge\max\{0,\tfrac12-[\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon]/4\}.
+$$
+On each original flag, deciding source with effect $V_z\mathbf1_{(0,\infty)}(R_z)V_z^*$ is a physical finite-reference test. Exactly as in §1096.7 its risk differs from $1/2-e_0/4$ by at most $b_\varepsilon/4$, and its excess over the actual optimum is at most $b_\varepsilon/2$. Moreover $\|Y_\varepsilon^{\otimes N}-Y_0^{\otimes N}\|_1\le Nb_\varepsilon$, so every $[0,1]$-loss risk transfers with error at most $Nb_\varepsilon/2$; $b_\varepsilon=o(\Delta_\varepsilon)$ suffices on bounded $N\Delta_\varepsilon$ windows. The original-sector read and conditional preparation of §1096.6 preserve the actual source, reference, and recomputed return exactly.
+
+### Exact finite-reference extremization
+
+The determinant condition for the finite ordinary return holds for every faithful qubit reference $B$. To see this, write $Q=\Phi_m(B)>0$ and
+$$
+C=B^{-1/2}AB^{-1/2},\qquad
+L=Q^{-1/2}\Phi_m(A)Q^{-1/2}.
+$$
+The positive unital map $X\mapsto Q^{-1/2}\Phi_m(B^{1/2}XB^{1/2})Q^{-1/2}$ sends $C$ to $L$. Therefore $\lambda_{\min}(C)I\le L\le\lambda_{\max}(C)I$. For every unit phase $z$, the top and bottom eigenvectors of $C$ give respectively a nonnegative and a nonpositive Rayleigh value for $C-V_z^*LV_z$. In dimension two this implies its determinant is nonpositive. Congruence by $B^{1/2}$ gives the same sign for $R_z=A-B^{1/2}V_z^*LV_zB^{1/2}$.
+
+The Bloch vector of this residual is affine in $(\Re z,\Im z)$, since conjugation of $L$ by $V_z$ multiplies its upper off-diagonal entry by $z$ and leaves its diagonal entries fixed. The exact spectral formula and two-phase attainment therefore apply at every faithful finite reference $B$. For each fixed mean the extremum uses the same actual retained pair and entropy loss, and it minimizes the equal-prior source–return risk. The sharp loss-normalized estimate above concerns the reference boundary and its stated finite loss-scale transfer.
+
+### A strict oblique phase example
+
+Take $p=1/3$, $c=-1/5+i/4$, $m=3/5$ and $\beta=d=5/3$. The actual source qubit is faithful. The phases $(4+3i)/5$ and $(7-24i)/25$ with weights $8/13$ and $5/13$ have mean $3/5$. Exact rational interval evaluations of the branch norms place their mean half residual above $23/50$, while the fair and antipodal laws both have mean half residual below $23/50$. Thus no maximizing chord in this fixture is fair or antipodal. Uniform reference convergence transfers the strict separation to actual faithful finite references for all sufficiently small positive reference parameters. Each comparison uses the same actual retained pair and entropy loss, so the strict order also separates their optimized Helstrom risks against their respective ordinary returns.
+
+The unrestricted ordinary Petz coefficient $C(2)$ and the loss-normalized optimum at arbitrary faithful references in this controlled model remain open.
+

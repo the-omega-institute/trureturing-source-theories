@@ -1,0 +1,28 @@
+**Theorem 1097.1 (Exact circle roof and two-phase optimizer).** For real $a\in\mathbb R^3$, $B\in\mathbb R^{3\times2}$ and $|\mu|<1$, let $g(z)=|a+Bz|$ on $|z|=1$. Then
+$$
+\boxed{\max_{\mathbb Ez=\mu}\mathbb E g(z)
+=\sqrt{|a+B\mu|^2+\gamma(1-|\mu|^2)}},\qquad
+\gamma=\lambda_{\max}(BB^{\mathsf T}-aa^{\mathsf T}).
+\tag{1097.1}
+$$
+A two-point law attains the maximum. Unless $g$ is the restriction of an affine function, this maximizing law is unique for every interior mean. At a boundary mean the only law is its point mass.
+
+Here is also an exact construction of the phases. Set $M=[a\ B]$, $J=\operatorname{diag}(-1,1,1)$, $C=M^{\mathsf T}M-\gamma J$, $v=(1,\mu)^{\mathsf T}$ and $F=\sqrt{v^{\mathsf T}Cv}$. In the nonaffine case, $F>0$ and
+$$
+H=\frac{Cv v^{\mathsf T}C}{F^2}-C=hh^{\mathsf T}
+$$
+is nonzero positive semidefinite of rank one. Choose a unit vector $n\in\mathbb R^2$ perpendicular to $(h_1,h_2)$, and put
+$$
+q_\pm=-\mu\cdot n\pm\sqrt{(\mu\cdot n)^2+1-|\mu|^2},\quad
+z_\pm=\mu+q_\pm n,\quad
+\pi_+=\frac{-q_-}{q_+-q_-},\quad \pi_-=\frac{q_+}{q_+-q_-}.
+\tag{1097.2}
+$$
+These are the two phases and their weights. In the affine case any chord through $\mu$ works.
+
+*Proof.* The compact convex hull of the graph of $g$ has a concave upper roof $F$ and an attained affine upper support $L$ at each interior mean. Optimizers are supported on its contact set. The nonnegative trigonometric polynomial $L^2-g^2$ has degree at most two. Unless identically zero, it has at most two distinct circle zeros, each of even multiplicity; an interior mean requires exactly two. If $\ell$ is an affine equation for their chord, comparison of the degree-four polynomials obtained by multiplying by the squared complex circle coordinate gives $L^2-g^2=k\ell^2$ on the circle with $k>0$. A quadratic vanishing on the circle is a multiple of $|z|^2-1$. Thus, for coefficient vectors $l,h$, including the affine case,
+$$
+S+\lambda J=ll^{\mathsf T}-hh^{\mathsf T},\qquad S=M^{\mathsf T}M.
+$$
+Evaluation at $(1,\mu)$ gives $F^2=|a+B\mu|^2-\lambda(1-|\mu|^2)$, and convexity gives $-\lambda\ge0$. For $S>0$, $S^{1/2}JS^{1/2}$ has two positive eigenvalues and one negative. The smaller positive root of $\det(S-\gamma J)=0$, if distinct, leaves a positive semidefinite matrix of rank two, contradicting the positive index at most one above. Hence $\gamma=-\lambda$ is the largest eigenvalue. The matrices $MJM^{\mathsf T}$ and $S^{1/2}JS^{1/2}$ have the same characteristic polynomial. Replace $S$ by $S+\delta I$ and pass to the limit to cover singular $S$, using uniform convergence of the boundary norms and their roofs. The contact argument proves uniqueness. Differentiating $F(v)=\sqrt{v^{\mathsf T}Cv}$ gives the supporting coefficients $Cv/F$ and the displayed rank-one $H$; its contact chord yields (1097.2). $\square$
+

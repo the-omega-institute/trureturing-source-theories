@@ -1,0 +1,92 @@
+**Theorem 1097.2 (Actual complex-phase experiment and sharp constant).** Keep $A,B_\varepsilon,\beta,m,s,d$ of Theorem 1096.1, allowing every physical complex $c$, and take any finite original law $\pi$ on $|z|=1$ with $\sum\pi_jz_j=m$. Define the actual states by
+$$
+\rho_\pi=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_{\varepsilon,\pi}=\bigoplus_j\pi_jV_{z_j}B_\varepsilon V_{z_j}^*.
+$$
+Their actual retained marginals remain $P=\Phi_m(A),Q_\varepsilon=\Phi_m(B_\varepsilon)$; both environmental marginals are $\operatorname{diag}(\pi_j)$. Their own ordinary Petz return has branches $T_{\varepsilon,z}=K_{\varepsilon,z}P K_{\varepsilon,z}^*$ of §1096.1. In particular the true loss is
+$$
+\Delta_\varepsilon=D(A\Vert B_\varepsilon)-D(P\Vert Q_\varepsilon),\qquad
+\Delta_0=C_m(c)+p\log d^2.
+$$
+It is independent of the law at the fixed mean, at every $\varepsilon>0$. No branch is normalized individually.
+
+For $R_z=A-T_{0,z}$, (1096.3) gives $\det R_z\le0$. Therefore its unhalved norm is the Euclidean norm of the real affine vector $((R_z)_{00}-(R_z)_{11},2\Re(R_z)_{01},2\Im(R_z)_{01})$. Applying (1097.1) gives the exact maximum residual over all these laws, with a two-phase maximizing law (1097.2). This optimizes a law at fixed actual retained pair; it asserts no compression channel for a prescribed law.
+
+Throughout this entire complex-coherence, all-phase boundary class,
+$$
+\boxed{e_0(\pi)^2\le K_*\Delta_0},\qquad
+\sup_{\Delta_0>0,\,A,\beta,m,\pi}\frac{e_0(\pi)^2}{\Delta_0}=K_*,\qquad
+K_*=\max_{0\le r\le1}\left(2+2r+\frac2{h(r)}\right)
+=5.05769147617487649477\ldots .
+\tag{1097.3}
+$$
+Here $h(r)=\operatorname{atanh}(r)/r$, $h(0)=1$, $1/h(1)=0$. The equality is a sharp supremum over the class, not an equality for each law.
+
+*Proof of the uniform sharp bound.* Put $t=m^2$, $w=1-d^{-1}$, $\alpha=1-d^{-2}=2w-w^2$, $k=\beta/d$, $q=c-pk$. Represent half the branch norm by the real scalar and complex component
+$$
+f(z)=\left(p\alpha+mk\Re[q(z-m)],\;cw+(q/d)(1-mz)\right)=a+b_xx+b_yy.
+$$
+Set $U=a+mb_x$, $V=ma+b_x$, $W=\sqrt{s}b_y$. Explicitly,
+$$
+U=(p\alpha,cw+sq/d),\quad V=(m\sqrt{s\alpha}\,u,mwc),\quad
+W=(-m\sqrt\alpha\,v,-im\sqrt{s}\,q/d).
+$$
+By (1097.1), the exact squared maximal half-norm is
+$$
+|U|^2+\lambda_{\max}(VV^{\mathsf T}+WW^{\mathsf T}-UU^{\mathsf T})
+\le |U|^2+|V|^2+|W|^2.
+$$
+For $0<p<1$, $c\ne0$, $\beta>0$, write $b=|c|^2/p$, $j=u^2/|c|^2$, $r=\sqrt{(2p-1)^2+4t|c|^2}$, $H=h(r)$ and $\ell=\log d^2$. Expansion gives
+$$
+\frac{e_0^2}{4}\le s(1+t\alpha j)|c|^2-2p\sqrt{s\alpha}(1-w)u
++p\{\alpha[p+tb(1-j)]+2tw^2b\}.
+\tag{1097.4}
+$$
+Also $\Delta_0\ge X^2+Z^2$, where $X=\sqrt{2Hs}|c|$, $Z=\sqrt{p\ell}$, by (1096.5). The quadratic in (1097.4), expressed in $X,Z$, is positive semidefinite: its diagonal entries are
+$$
+\frac{1+t\alpha j}{2H},\qquad
+\frac{\alpha[p+tb(1-j)]+2tw^2b}{\ell},
+$$
+and the squared off-diagonal is at most $p\alpha/(2H\ell)$, while the diagonals are at least $1/(2H)$ and $p\alpha/\ell$. Hence four times its trace bounds $e_0^2/\Delta_0$. The trace is affine in $j$; it suffices to bound its two endpoints.
+
+At $j=0$, $\ell\ge\alpha+2w^2$ gives the coefficient at most
+$$
+2/H+4(p+tb)\le2/H+2+2r\le K_*.
+$$
+Here $p+tb=1-(1-r^2)/(4p)\le(1+r)/2$. At $j=1$, put $T=tb$; the coefficient is
+$$
+F_1=\frac{2(1+t\alpha)}H+\frac{4(\alpha p+2w^2T)}\ell.
+$$
+For $0<w\le2/3$, $\alpha-2w^2\ge0$, so $\alpha p+2w^2T=2w^2+(\alpha-2w^2)p-w^2(1-r^2)/(2p)$ is increasing in $p$. Using $p\le(1+r)/2$ and $t\le1$ gives
+$$
+F_1\le2(1+\alpha)/H+(2+2r)\alpha/\ell.
+$$
+If $r\ge2/3$, the first four terms of the series for $h(2/3)$ give $H>6/5$, so $2/H\le1+r$. Then $\alpha/\ell\le1-\alpha/2$ proves $F_1\le2/H+2+2r$. If $r\le2/3$, the identity $\alpha/\ell=\int_0^1(1-\alpha)^x\,dx$ and its negative third derivative in $\alpha$ give
+$$
+F_1\le G(r,\alpha):=\frac{2(1+\alpha)}{1+r^2/3+r^4/5}
++(2+2r)(1-\alpha/2-\alpha^2/12)<101/20<K_*
+$$
+on $[0,2/3]\times[0,8/9]$. The following complete exact rational certificate proves the strict rectangle inequality. It uses 32 closed intervals $[i/48,(i+1)/48]$, bounds the denominator at the left endpoint and the positive second prefactor at the right endpoint, and maximizes the resulting concave quadratic at its clipped vertex:
+
+```python
+from fractions import Fraction as Q
+for i in range(32):
+    lo, hi = Q(i, 48), Q(i + 1, 48)
+    D = 1 + lo**2 / 3 + lo**4 / 5
+    E = 2 + 2 * hi
+    A, B, C = -E / 12, 2 / D - E / 2, 2 / D + E
+    v = min(Q(8, 9), max(Q(0), -B / (2 * A)))
+    assert A * v**2 + B * v + C < Q(101, 20)
+```
+
+For $w\ge2/3$, monotonicity of $\alpha/\ell$ gives $\alpha/\ell\le(8/9)/(2\log3)<5/12$. Also $2w^2/\ell\le5/12$: with $z=w-2/3$, the lower Taylor bound $-\log(1-w)\ge\log3+3z+9z^2/2$ implies
+$$
+-\log(1-w)-12w^2/5\ge\log3-16/15-z/5+21z^2/10
+\ge\log3-16/15-1/210>0,
+$$
+using $\log3\ge13/12$ from two atanh-series terms. Thus
+$$
+F_1\le4/H+(5/3)(p+T)\le4/H+(5/6)(1+r)<5.
+$$
+Indeed $H\ge1+r^2/3$ reduces the last strict inequality to $3-15r+25r^2-5r^3\ge3-15r+20r^2>0$. This completes both endpoints. If $c=0$, Jensen applied to the rank-one difference gives $e_0\le2p\sqrt\alpha$ and coefficient at most $4p$. If $\beta=0$, $e_0=2|c|\mathbb E|1-mz|\le2|c|\sqrt s$, and (1096.5) gives coefficient at most two. These cases include $p=0,1$ and zero loss. Thus no source-rank, mean, tilt, or phase-law endpoint is lost. The faithful fair path of Theorem 1096.3 gives the lower bound $K_*$ and attains it as a supremum, including on actual finite-reference states. $\square$
+

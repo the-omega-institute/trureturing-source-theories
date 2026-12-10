@@ -1,0 +1,16 @@
+**Corollary 1097.3 (Finite physical transfer and actual decision).** For every such original law use exactly $a_\varepsilon,b_\varepsilon$ of Theorem 1096.5, now summed over its original phases. Then
+$$
+|\Delta_\varepsilon-\Delta_0|=a_\varepsilon,\quad
+|e_\varepsilon-e_0|\le b_\varepsilon,\quad
+\boxed{e_\varepsilon\le\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon}.
+\tag{1097.5}
+$$
+The canceled recovery formula and supported-log calculation of §1096.5 use only the mean and uniform bounds over the unit circle. Consequently (1096.8) holds unchanged for all complex coherences and all these laws, uniformly in phase count, weights, source rank, and the orthogonal environmental sector dimensions of §1096.6. For bounded $\beta$, positive actual loss and (1096.9) imply $\limsup e_\varepsilon^2/\Delta_\varepsilon\le K_*$. For arbitrary tilt the sufficient computable conditions remain $a_\varepsilon=o(\Delta_\varepsilon)$ and $b_\varepsilon=o(\sqrt{\Delta_\varepsilon})$. These are explicit loss-scale windows, not a bare finite-$\varepsilon$ coefficient assertion.
+
+The actual equal-prior source-versus-own-return optimum is
+$$
+R_{\mathrm{opt},\varepsilon}=\tfrac12-e_\varepsilon/4
+\ge\max\{0,\tfrac12-[\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon]/4\}.
+$$
+On each original flag, deciding source with effect $V_z\mathbf1_{(0,\infty)}(R_z)V_z^*$ is a physical finite-reference test. Exactly as in §1096.7 its risk differs from $1/2-e_0/4$ by at most $b_\varepsilon/4$, and its excess over the actual optimum is at most $b_\varepsilon/2$. Moreover $\|Y_\varepsilon^{\otimes N}-Y_0^{\otimes N}\|_1\le Nb_\varepsilon$, so every $[0,1]$-loss risk transfers with error at most $Nb_\varepsilon/2$; $b_\varepsilon=o(\Delta_\varepsilon)$ suffices on bounded $N\Delta_\varepsilon$ windows. The original-sector read and conditional preparation of §1096.6 preserve the actual source, reference, and recomputed return exactly.
+

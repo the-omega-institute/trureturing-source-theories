@@ -1944,3 +1944,162 @@ An explicit bound is $K_{\mathbb R}\le 11/2$. Indeed $h(r)\ge1+r^2/3$ and $\tfra
 The unrestricted coefficient-six question $C(2)=6$ remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1097. Sharp complex-coherence, all-phase ordinary Petz reference boundary
+
+All trace norms are unhalved.
+
+**Theorem 1097.1 (Exact circle roof and two-phase optimizer).** For real $a\in\mathbb R^3$, $B\in\mathbb R^{3\times2}$ and $|\mu|<1$, let $g(z)=|a+Bz|$ on $|z|=1$. Then
+$$
+\boxed{\max_{\mathbb Ez=\mu}\mathbb E g(z)
+=\sqrt{|a+B\mu|^2+\gamma(1-|\mu|^2)}},\qquad
+\gamma=\lambda_{\max}(BB^{\mathsf T}-aa^{\mathsf T}).
+\tag{1097.1}
+$$
+A two-point law attains the maximum. Unless $g$ is the restriction of an affine function, this maximizing law is unique for every interior mean. At a boundary mean the only law is its point mass.
+
+Here is also an exact construction of the phases. Set $M=[a\ B]$, $J=\operatorname{diag}(-1,1,1)$, $C=M^{\mathsf T}M-\gamma J$, $v=(1,\mu)^{\mathsf T}$ and $F=\sqrt{v^{\mathsf T}Cv}$. In the nonaffine case, $F>0$ and
+$$
+H=\frac{Cv v^{\mathsf T}C}{F^2}-C=hh^{\mathsf T}
+$$
+is nonzero positive semidefinite of rank one. Choose a unit vector $n\in\mathbb R^2$ perpendicular to $(h_1,h_2)$, and put
+$$
+q_\pm=-\mu\cdot n\pm\sqrt{(\mu\cdot n)^2+1-|\mu|^2},\quad
+z_\pm=\mu+q_\pm n,\quad
+\pi_+=\frac{-q_-}{q_+-q_-},\quad \pi_-=\frac{q_+}{q_+-q_-}.
+\tag{1097.2}
+$$
+These are the two phases and their weights. In the affine case any chord through $\mu$ works.
+
+*Proof.* The compact convex hull of the graph of $g$ has a concave upper roof $F$ and an attained affine upper support $L$ at each interior mean. Optimizers are supported on its contact set. The nonnegative trigonometric polynomial $L^2-g^2$ has degree at most two. Unless identically zero, it has at most two distinct circle zeros, each of even multiplicity; an interior mean requires exactly two. If $\ell$ is an affine equation for their chord, comparison of the degree-four polynomials obtained by multiplying by the squared complex circle coordinate gives $L^2-g^2=k\ell^2$ on the circle with $k>0$. A quadratic vanishing on the circle is a multiple of $|z|^2-1$. Thus, for coefficient vectors $l,h$, including the affine case,
+$$
+S+\lambda J=ll^{\mathsf T}-hh^{\mathsf T},\qquad S=M^{\mathsf T}M.
+$$
+Evaluation at $(1,\mu)$ gives $F^2=|a+B\mu|^2-\lambda(1-|\mu|^2)$, and convexity gives $-\lambda\ge0$. For $S>0$, $S^{1/2}JS^{1/2}$ has two positive eigenvalues and one negative. The smaller positive root of $\det(S-\gamma J)=0$, if distinct, leaves a positive semidefinite matrix of rank two, contradicting the positive index at most one above. Hence $\gamma=-\lambda$ is the largest eigenvalue. The matrices $MJM^{\mathsf T}$ and $S^{1/2}JS^{1/2}$ have the same characteristic polynomial. Replace $S$ by $S+\delta I$ and pass to the limit to cover singular $S$, using uniform convergence of the boundary norms and their roofs. The contact argument proves uniqueness. Differentiating $F(v)=\sqrt{v^{\mathsf T}Cv}$ gives the supporting coefficients $Cv/F$ and the displayed rank-one $H$; its contact chord yields (1097.2). $\square$
+
+**Theorem 1097.2 (Actual complex-phase experiment and sharp constant).** Keep $A,B_\varepsilon,\beta,m,s,d$ of Theorem 1096.1, allowing every physical complex $c$, and take any finite original law $\pi$ on $|z|=1$ with $\sum\pi_jz_j=m$. Define the actual states by
+$$
+\rho_\pi=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_{\varepsilon,\pi}=\bigoplus_j\pi_jV_{z_j}B_\varepsilon V_{z_j}^*.
+$$
+Their actual retained marginals remain $P=\Phi_m(A),Q_\varepsilon=\Phi_m(B_\varepsilon)$; both environmental marginals are $\operatorname{diag}(\pi_j)$. Their own ordinary Petz return has branches $T_{\varepsilon,z}=K_{\varepsilon,z}P K_{\varepsilon,z}^*$ of §1096.1. In particular the true loss is
+$$
+\Delta_\varepsilon=D(A\Vert B_\varepsilon)-D(P\Vert Q_\varepsilon),\qquad
+\Delta_0=C_m(c)+p\log d^2.
+$$
+It is independent of the law at the fixed mean, at every $\varepsilon>0$. No branch is normalized individually.
+
+For $R_z=A-T_{0,z}$, (1096.3) gives $\det R_z\le0$. Therefore its unhalved norm is the Euclidean norm of the real affine vector $((R_z)_{00}-(R_z)_{11},2\Re(R_z)_{01},2\Im(R_z)_{01})$. Applying (1097.1) gives the exact maximum residual over all these laws, with a two-phase maximizing law (1097.2). This optimizes a law at fixed actual retained pair; it asserts no compression channel for a prescribed law.
+
+Throughout this entire complex-coherence, all-phase boundary class,
+$$
+\boxed{e_0(\pi)^2\le K_*\Delta_0},\qquad
+\sup_{\Delta_0>0,\,A,\beta,m,\pi}\frac{e_0(\pi)^2}{\Delta_0}=K_*,\qquad
+K_*=\max_{0\le r\le1}\left(2+2r+\frac2{h(r)}\right)
+=5.05769147617487649477\ldots .
+\tag{1097.3}
+$$
+Here $h(r)=\operatorname{atanh}(r)/r$, $h(0)=1$, $1/h(1)=0$. The equality is a sharp supremum over the class, not an equality for each law.
+
+*Proof of the uniform sharp bound.* Put $t=m^2$, $w=1-d^{-1}$, $\alpha=1-d^{-2}=2w-w^2$, $k=\beta/d$, $q=c-pk$. Represent half the branch norm by the real scalar and complex component
+$$
+f(z)=\left(p\alpha+mk\Re[q(z-m)],\;cw+(q/d)(1-mz)\right)=a+b_xx+b_yy.
+$$
+Set $U=a+mb_x$, $V=ma+b_x$, $W=\sqrt{s}b_y$. Explicitly,
+$$
+U=(p\alpha,cw+sq/d),\quad V=(m\sqrt{s\alpha}\,u,mwc),\quad
+W=(-m\sqrt\alpha\,v,-im\sqrt{s}\,q/d).
+$$
+By (1097.1), the exact squared maximal half-norm is
+$$
+|U|^2+\lambda_{\max}(VV^{\mathsf T}+WW^{\mathsf T}-UU^{\mathsf T})
+\le |U|^2+|V|^2+|W|^2.
+$$
+For $0<p<1$, $c\ne0$, $\beta>0$, write $b=|c|^2/p$, $j=u^2/|c|^2$, $r=\sqrt{(2p-1)^2+4t|c|^2}$, $H=h(r)$ and $\ell=\log d^2$. Expansion gives
+$$
+\frac{e_0^2}{4}\le s(1+t\alpha j)|c|^2-2p\sqrt{s\alpha}(1-w)u
++p\{\alpha[p+tb(1-j)]+2tw^2b\}.
+\tag{1097.4}
+$$
+Also $\Delta_0\ge X^2+Z^2$, where $X=\sqrt{2Hs}|c|$, $Z=\sqrt{p\ell}$, by (1096.5). The quadratic in (1097.4), expressed in $X,Z$, is positive semidefinite: its diagonal entries are
+$$
+\frac{1+t\alpha j}{2H},\qquad
+\frac{\alpha[p+tb(1-j)]+2tw^2b}{\ell},
+$$
+and the squared off-diagonal is at most $p\alpha/(2H\ell)$, while the diagonals are at least $1/(2H)$ and $p\alpha/\ell$. Hence four times its trace bounds $e_0^2/\Delta_0$. The trace is affine in $j$; it suffices to bound its two endpoints.
+
+At $j=0$, $\ell\ge\alpha+2w^2$ gives the coefficient at most
+$$
+2/H+4(p+tb)\le2/H+2+2r\le K_*.
+$$
+Here $p+tb=1-(1-r^2)/(4p)\le(1+r)/2$. At $j=1$, put $T=tb$; the coefficient is
+$$
+F_1=\frac{2(1+t\alpha)}H+\frac{4(\alpha p+2w^2T)}\ell.
+$$
+For $0<w\le2/3$, $\alpha-2w^2\ge0$, so $\alpha p+2w^2T=2w^2+(\alpha-2w^2)p-w^2(1-r^2)/(2p)$ is increasing in $p$. Using $p\le(1+r)/2$ and $t\le1$ gives
+$$
+F_1\le2(1+\alpha)/H+(2+2r)\alpha/\ell.
+$$
+If $r\ge2/3$, the first four terms of the series for $h(2/3)$ give $H>6/5$, so $2/H\le1+r$. Then $\alpha/\ell\le1-\alpha/2$ proves $F_1\le2/H+2+2r$. If $r\le2/3$, the identity $\alpha/\ell=\int_0^1(1-\alpha)^x\,dx$ and its negative third derivative in $\alpha$ give
+$$
+F_1\le G(r,\alpha):=\frac{2(1+\alpha)}{1+r^2/3+r^4/5}
++(2+2r)(1-\alpha/2-\alpha^2/12)<101/20<K_*
+$$
+on $[0,2/3]\times[0,8/9]$. The following complete exact rational certificate proves the strict rectangle inequality. It uses 32 closed intervals $[i/48,(i+1)/48]$, bounds the denominator at the left endpoint and the positive second prefactor at the right endpoint, and maximizes the resulting concave quadratic at its clipped vertex:
+
+```python
+from fractions import Fraction as Q
+for i in range(32):
+    lo, hi = Q(i, 48), Q(i + 1, 48)
+    D = 1 + lo**2 / 3 + lo**4 / 5
+    E = 2 + 2 * hi
+    A, B, C = -E / 12, 2 / D - E / 2, 2 / D + E
+    v = min(Q(8, 9), max(Q(0), -B / (2 * A)))
+    assert A * v**2 + B * v + C < Q(101, 20)
+```
+
+For $w\ge2/3$, monotonicity of $\alpha/\ell$ gives $\alpha/\ell\le(8/9)/(2\log3)<5/12$. Also $2w^2/\ell\le5/12$: with $z=w-2/3$, the lower Taylor bound $-\log(1-w)\ge\log3+3z+9z^2/2$ implies
+$$
+-\log(1-w)-12w^2/5\ge\log3-16/15-z/5+21z^2/10
+\ge\log3-16/15-1/210>0,
+$$
+using $\log3\ge13/12$ from two atanh-series terms. Thus
+$$
+F_1\le4/H+(5/3)(p+T)\le4/H+(5/6)(1+r)<5.
+$$
+Indeed $H\ge1+r^2/3$ reduces the last strict inequality to $3-15r+25r^2-5r^3\ge3-15r+20r^2>0$. This completes both endpoints. If $c=0$, Jensen applied to the rank-one difference gives $e_0\le2p\sqrt\alpha$ and coefficient at most $4p$. If $\beta=0$, $e_0=2|c|\mathbb E|1-mz|\le2|c|\sqrt s$, and (1096.5) gives coefficient at most two. These cases include $p=0,1$ and zero loss. Thus no source-rank, mean, tilt, or phase-law endpoint is lost. The faithful fair path of Theorem 1096.3 gives the lower bound $K_*$ and attains it as a supremum, including on actual finite-reference states. $\square$
+
+**Corollary 1097.3 (Finite physical transfer and actual decision).** For every such original law use exactly $a_\varepsilon,b_\varepsilon$ of Theorem 1096.5, now summed over its original phases. Then
+$$
+|\Delta_\varepsilon-\Delta_0|=a_\varepsilon,\quad
+|e_\varepsilon-e_0|\le b_\varepsilon,\quad
+\boxed{e_\varepsilon\le\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon}.
+\tag{1097.5}
+$$
+The canceled recovery formula and supported-log calculation of §1096.5 use only the mean and uniform bounds over the unit circle. Consequently (1096.8) holds unchanged for all complex coherences and all these laws, uniformly in phase count, weights, source rank, and the orthogonal environmental sector dimensions of §1096.6. For bounded $\beta$, positive actual loss and (1096.9) imply $\limsup e_\varepsilon^2/\Delta_\varepsilon\le K_*$. For arbitrary tilt the sufficient computable conditions remain $a_\varepsilon=o(\Delta_\varepsilon)$ and $b_\varepsilon=o(\sqrt{\Delta_\varepsilon})$. These are explicit loss-scale windows, not a bare finite-$\varepsilon$ coefficient assertion.
+
+The actual equal-prior source-versus-own-return optimum is
+$$
+R_{\mathrm{opt},\varepsilon}=\tfrac12-e_\varepsilon/4
+\ge\max\{0,\tfrac12-[\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon]/4\}.
+$$
+On each original flag, deciding source with effect $V_z\mathbf1_{(0,\infty)}(R_z)V_z^*$ is a physical finite-reference test. Exactly as in §1096.7 its risk differs from $1/2-e_0/4$ by at most $b_\varepsilon/4$, and its excess over the actual optimum is at most $b_\varepsilon/2$. Moreover $\|Y_\varepsilon^{\otimes N}-Y_0^{\otimes N}\|_1\le Nb_\varepsilon$, so every $[0,1]$-loss risk transfers with error at most $Nb_\varepsilon/2$; $b_\varepsilon=o(\Delta_\varepsilon)$ suffices on bounded $N\Delta_\varepsilon$ windows. The original-sector read and conditional preparation of §1096.6 preserve the actual source, reference, and recomputed return exactly.
+
+### Exact finite-reference extremization
+
+The determinant condition for the finite ordinary return holds for every faithful qubit reference $B$. To see this, write $Q=\Phi_m(B)>0$ and
+$$
+C=B^{-1/2}AB^{-1/2},\qquad
+L=Q^{-1/2}\Phi_m(A)Q^{-1/2}.
+$$
+The positive unital map $X\mapsto Q^{-1/2}\Phi_m(B^{1/2}XB^{1/2})Q^{-1/2}$ sends $C$ to $L$. Therefore $\lambda_{\min}(C)I\le L\le\lambda_{\max}(C)I$. For every unit phase $z$, the top and bottom eigenvectors of $C$ give respectively a nonnegative and a nonpositive Rayleigh value for $C-V_z^*LV_z$. In dimension two this implies its determinant is nonpositive. Congruence by $B^{1/2}$ gives the same sign for $R_z=A-B^{1/2}V_z^*LV_zB^{1/2}$.
+
+The Bloch vector of this residual is affine in $(\Re z,\Im z)$, since conjugation of $L$ by $V_z$ multiplies its upper off-diagonal entry by $z$ and leaves its diagonal entries fixed. The exact spectral formula and two-phase attainment therefore apply at every faithful finite reference $B$. For each fixed mean the extremum uses the same actual retained pair and entropy loss, and it minimizes the equal-prior source–return risk. The sharp loss-normalized estimate above concerns the reference boundary and its stated finite loss-scale transfer.
+
+### A strict oblique phase example
+
+Take $p=1/3$, $c=-1/5+i/4$, $m=3/5$ and $\beta=d=5/3$. The actual source qubit is faithful. The phases $(4+3i)/5$ and $(7-24i)/25$ with weights $8/13$ and $5/13$ have mean $3/5$. Exact rational interval evaluations of the branch norms place their mean half residual above $23/50$, while the fair and antipodal laws both have mean half residual below $23/50$. Thus no maximizing chord in this fixture is fair or antipodal. Uniform reference convergence transfers the strict separation to actual faithful finite references for all sufficiently small positive reference parameters. Each comparison uses the same actual retained pair and entropy loss, so the strict order also separates their optimized Helstrom risks against their respective ordinary returns.
+
+The unrestricted ordinary Petz coefficient $C(2)$ and the loss-normalized optimum at arbitrary faithful references in this controlled model remain open.
+
+## 追加锚（本行以下为增补区）
