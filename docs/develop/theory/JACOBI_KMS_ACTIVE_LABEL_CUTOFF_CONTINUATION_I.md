@@ -3369,3 +3369,143 @@ For the original common cut, run the uncut-defined projection at internal thresh
 The physical realization, Schur law and same-cut estimates retain the provenance of §§91–94. The additional argument is the two-zero disk bound and its transfer from coherent vectors to the actual thermal spin mixture. The accompanying `replay.py` checks full-sector block normalization and count marginals with rational arithmetic, exact finite polynomial Gram projections against (97.6), and symbolic identities (97.8)–(97.9). These bounded checks support the finite identities; the proof establishes the limits. No new literature priority, kernel verification or unrestricted optimality is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 98. Optimal deterministic splitting between aligned Schur axes
+
+Continue §§95–97 at Theory revision `7bcf7ed028b84c161f9a8ee2f097b3fabea9a026`. Keep the original four-sector physical states, exact entropy roots, and common cut. Thus $\delta=\beta-\alpha>0$, $g_1=\xi-a>0$, $g_2=\xi>0$, $s_1=c$, $s_2=c-1$, $v_{j,m}=o(h_m^2)$, $h_m\to0$, and $\sqrt m\,h_m^2\to\infty$. Fix the physical parameters and sufficiently large $c$ before the copy limit; the large-$c$ limit below is successive.
+
+Consider a finite deterministic partition of the $m$ copies into batches of sizes $n_b$, with $n_b/m\to p_b>0$ and $\sum_b p_b=1$. Batch $b$ uses §95's Schur occupation PVM at axis $-q_bh_m$, where every $q_b$ is fixed before $m\to\infty$. Classical postprocessing may use all batch outcomes. The same $h_m$ and exact moving tilts $t_{j,m}$ are used in every batch. Write $\ell_g(q;s)$ for (96.1), so losses below are divided by $\delta$, and put
+
+$$
+\ell_1(y)=\ell_{g_1}(c-y;c),\qquad
+\ell_2(y)=\ell_{g_2}(c-y;c-1),\qquad
+L_1=\ell_1(1)>0,\quad L_2=\ell_2(0)>0.
+\tag{98.1}
+$$
+
+**Theorem 98.1 (Exact optimum within finite fixed-axis splits).** For all sufficiently large fixed $c$, the exact supporting inequality is
+
+$$
+\frac{\ell_{g_1}(c-y;c)}{L_1}
++\frac{\ell_{g_2}(c-y;c-1)}{L_2}\ge1
+\qquad(y\in\mathbb R),
+\tag{98.2}
+$$
+
+with equality precisely at $y=0,1$. For any specified partition and axes, its optimum common exponent at fixed rejection $0<\varepsilon<1$ is
+
+$$
+H_{\mathbf p,\mathbf q,m}^{\varepsilon}
+=mI-\delta\max_{j=1,2}\left\{\sum_b p_b\ell_{g_j}(q_b;s_j)\right\}mh_m^2
++o(mh_m^2).
+\tag{98.3}
+$$
+
+The smallest loss coefficient among all such finite splits is
+
+$$
+\kappa_{\rm split}(c)=\delta S_c,\qquad
+S_c=\frac{L_1L_2}{L_1+L_2}.
+\tag{98.4}
+$$
+
+It is attained by exactly two aligned axes, with the following fractions fixed at this $c$:
+
+$$
+\begin{array}{c|c|c}
+q&\text{limiting copy fraction}&(\ell_{g_1}(q;c),\ell_{g_2}(q;c-1))\\ \hline
+c&\displaystyle p_0=\frac{L_1}{L_1+L_2}&(0,L_2)\\[2pt]
+c-1&\displaystyle p_1=\frac{L_2}{L_1+L_2}&(L_1,0).
+\end{array}
+\tag{98.5}
+$$
+
+For example take $n_0=\lfloor mp_0\rfloor$, $n_1=m-n_0$. Both label losses then converge to $S_c$. Any optimal split uses only these two axes, with total fractions (98.5), allowing repetition of an identical axis. Moreover $\kappa_{\rm split}(c)<\kappa_{\rm axes}(c)$, the best single-axis coefficient of §96. These statements also hold for the transferred readouts under the original common cut, with worst rejection over both actual cut nulls.
+
+*Proof.* Recall $k_g=\sqrt{Z_g}=2\sinh(g/2)$ and $f_g(r)=F(1,Z_gr^2)$. The saddle equation $x^2=Z_gr^2(1-x)$ gives the one-sided analytic solution
+
+$$
+x=\frac r2\bigl(\sqrt{4Z_g+Z_g^2r^2}-Z_gr\bigr),\qquad
+f_g(r)=2k_gr-\frac{Z_g}2r^2+R_g(r),\qquad
+R_g^{(i)}(r)=O(r^{3-i})\quad(i=0,1,2).
+\tag{98.6}
+$$
+
+For bounded $y$, put $q=c-y$ and $w=s-q$. Homogeneity of $F$ yields, on each fixed-sign side of $w=0$, up to that endpoint,
+
+$$
+\ell_g(q;s)=2gqw+2k_gq|w|+(g-\sinh g)w^2+O_{C^2}(c^{-1}).
+\tag{98.7}
+$$
+
+Indeed the remainder is $q^2R_g(|w|/q)$; differentiating twice in $y$ preserves the $O(c^{-1})$ bound on every fixed bounded interval. In §96's notation set
+
+$$
+\begin{aligned}
+A_+&=2(g_1+k_{g_1}),& B_-&=2(k_{g_2}-g_2),\\
+D_1&=A_+-g_1+\sinh g_1>0,&
+D_2&=\sinh g_2-g_2-B_->0.
+\end{aligned}
+\tag{98.8}
+$$
+
+For the last sign, $\sinh g+g>4\sinh(g/2)$ for $g>0$: the difference vanishes at zero and has derivative $2\cosh(g/2)(\cosh(g/2)-1)>0$. On $[0,1]$, (98.7) becomes
+
+$$
+\ell_1(y)=A_+cy-D_1y^2+O_{C^2}(c^{-1}),\qquad
+\ell_2(y)=B_-(c-1)(1-y)-D_2(1-y)^2+O_{C^2}(c^{-1}).
+\tag{98.9}
+$$
+
+Both functions are strictly concave for large $c$. Their exact endpoint values are $(\ell_1(0),\ell_1(1))=(0,L_1)$ and $(\ell_2(0),\ell_2(1))=(L_2,0)$. They therefore lie strictly above their respective endpoint chords in the interior, proving (98.2) on $[0,1]$ and its stated equality cases there.
+
+For the global step, the nonnegativity and tail bounds (96.5)–(96.6) imply that any point with the left side of (98.2) at most one has $\ell_j(y)\le L_j=O(c)$ and hence lies in a fixed bounded $y$ interval, independently of large $c$. On its part with $y<0$, (98.7) gives $\ell_2'(y)=-B_-c+O(1)<0$, so $\ell_2(y)>L_2$. On its part with $y>1$, it gives $\ell_1'(y)=A_+c+O(1)>0$, so $\ell_1(y)>L_1$. Both contradict the assumed bound. This establishes the exact global inequality.
+
+To prove (98.3), let $P_{b,m}$ and $Q_{j,b,m}$ be the exact full-outcome laws of batch $b$ under the uncut null and alternative $j$. Independence makes the full log likelihood
+
+$$
+\mathcal L_{j,m}=\sum_b\log\frac{P_{b,m}(\omega_b)}{Q_{j,b,m}(\omega_b)}
+=mI-\delta\sum_b p_b\ell_{g_j}(q_b;s_j)mh_m^2
++o_{\mathbb P}(mh_m^2).
+\tag{98.10}
+$$
+
+Here §95 applies to every batch because $\sqrt{n_b}\,h_m^2\to\infty$; its exact scalar, determinant and multiplicity factors are retained. Accepting when both scores exceed an internal threshold gives both original alternative costs by change of measure and attains (98.3). Conversely a binding label and §95's likelihood converse bound every classical postprocessing rule, proving the matching exponent.
+
+For $a_j=\sum_b p_b\ell_{g_j}(q_b;s_j)$, (98.2) gives $a_1/L_1+a_2/L_2\ge1$. Thus $\max_j a_j\ge S_c$, and (98.5) attains equality. Equality forces every positive-fraction axis into the equality set of (98.2) and then forces $a_1=a_2=S_c$, giving precisely the stated fractions. Every single axis has strictly larger maximum loss, including either endpoint. The compact localization of the $O(c)$ sublevels in §96 ensures that the single-axis infimum is attained, so the strict inequality persists after optimization. $\square$
+
+**Corollary 98.2 (A strictly positive constant correction).** With $y_*=B_-/(A_++B_-)$ as in §96,
+
+$$
+\begin{aligned}
+\lim_{c\to\infty}\frac{\kappa_{\rm axes}(c)-\kappa_{\rm split}(c)}{\delta}
+&=G_*:=y_*(1-y_*)\frac{B_-D_1+A_+D_2}{A_++B_-}\\
+&=\frac{A_+B_-(B_-D_1+A_+D_2)}{(A_++B_-)^3}>0.
+\end{aligned}
+\tag{98.11}
+$$
+
+In particular $\kappa_{\rm split}(c)=\delta cA_+B_-/(A_++B_-)+O(1)$: splitting preserves the leading linear term and reduces the next, constant term by $\delta G_*$.
+
+*Proof.* For large $c$, (98.9) makes $\ell_1$ strictly increasing and $\ell_2$ strictly decreasing on $[0,1]$. The exterior estimates above and §96's localization put the single-axis minimizer at their unique crossing $y_c\in(0,1)$, and §96 gives $y_c\to y_*$. Subtracting the exact endpoint chords in (98.9) gives uniformly on $[0,1]$
+
+$$
+\ell_1(y)-yL_1=D_1y(1-y)+O(c^{-1}),\qquad
+\ell_2(y)-(1-y)L_2=D_2y(1-y)+O(c^{-1}).
+\tag{98.12}
+$$
+
+At the crossing let $M_c=\ell_1(y_c)=\ell_2(y_c)=\kappa_{\rm axes}(c)/\delta$. Taking the supporting functional yields
+
+$$
+M_c-S_c=\frac{L_2D_1+L_1D_2}{L_1+L_2}\,y_c(1-y_c)+O(c^{-1}).
+\tag{98.13}
+$$
+
+Since $L_1/c\to A_+$ and $L_2/c\to B_-$, this proves (98.11). $\square$
+
+For the original common cut, retain the two uncut-defined PVMs and their fixed fractions (98.5), and accept when both full scores in (98.10) exceed $R+CmB_m$. The one-copy Loewner comparisons (92.23), tensored over all $m$ copies, give both actual cut costs at most $e^{-R}$. Under each actual cut null the rejection changes by at most $C\sqrt m B_m=o(1)$. The reverse Loewner comparison transfers the likelihood converse with exponent shift $CmB_m$. Since $B_m=o(m^{-1/2})$ and $\sqrt m\,h_m^2\to\infty$, this shift is $o(mh_m^2)$. Bracketing a fixed $\varepsilon$ by nearby rejection levels proves the same coefficient for the transferred cut readout, with worst rejection over the two actual nulls. All these comparisons act on the single full product-readout effect and retain the actual cut states.
+
+The physical realization, Schur score theorem and cutoff estimates are inherited from §§91–96. The added result is the global supporting inequality and the resulting optimum within finite deterministic fixed-axis splits with positive limiting fractions. Adaptive readouts, growing collections of vanishing-fraction batches and the unrestricted collective coefficient remain outside this theorem. The independent `axis-splitting-audit.txt` checks the analytic argument; the checked `replay-axis-splitting.json` records the one-sided symbolic expansion and 65-digit specimens at $(g_1,g_2)=(1/2,1)$, $c=20,80,320$, including 843 supporting-grid and 24 far-axis cases. Its positive loss improvements approach $G_*\simeq0.006532985218873432$. These bounded specimens supplement the proof of the global statement; no new formal verification or literature-priority claim is made.
+
+## 追加锚（本行以下为增补区）

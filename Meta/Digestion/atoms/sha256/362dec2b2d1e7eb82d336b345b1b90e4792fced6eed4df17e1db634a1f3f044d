@@ -1,0 +1,13 @@
+## 98. Optimal deterministic splitting between aligned Schur axes
+
+Continue §§95–97 at Theory revision `7bcf7ed028b84c161f9a8ee2f097b3fabea9a026`. Keep the original four-sector physical states, exact entropy roots, and common cut. Thus $\delta=\beta-\alpha>0$, $g_1=\xi-a>0$, $g_2=\xi>0$, $s_1=c$, $s_2=c-1$, $v_{j,m}=o(h_m^2)$, $h_m\to0$, and $\sqrt m\,h_m^2\to\infty$. Fix the physical parameters and sufficiently large $c$ before the copy limit; the large-$c$ limit below is successive.
+
+Consider a finite deterministic partition of the $m$ copies into batches of sizes $n_b$, with $n_b/m\to p_b>0$ and $\sum_b p_b=1$. Batch $b$ uses §95's Schur occupation PVM at axis $-q_bh_m$, where every $q_b$ is fixed before $m\to\infty$. Classical postprocessing may use all batch outcomes. The same $h_m$ and exact moving tilts $t_{j,m}$ are used in every batch. Write $\ell_g(q;s)$ for (96.1), so losses below are divided by $\delta$, and put
+
+$$
+\ell_1(y)=\ell_{g_1}(c-y;c),\qquad
+\ell_2(y)=\ell_{g_2}(c-y;c-1),\qquad
+L_1=\ell_1(1)>0,\quad L_2=\ell_2(0)>0.
+\tag{98.1}
+$$
+
