@@ -1,0 +1,50 @@
+### 202.3. Matching axis, whole Bob paths, cap and reachable square
+
+Choose $i_*$ in (202.1). On its comparison boundary the other coordinate
+is 1. The actual plus update remains $\min(x+\theta,1)$, with gain $-\theta/3$,
+because $1+\theta-r_{i_*,+}\ge1$, including equality $r_{i_*,+}=\theta$. Its actual minus
+update is exactly (202.3) with toll $r_*$. Both preserve the parked 1.
+An optimal seed cycle therefore gives a literal $i_*$-only period P and
+boundary row C such that
+
+$$
+F_P^{\rm actual}(C)=C+G\mathbf1,\qquad D=|P|,\qquad G/D=v=V_\theta(r_*).\tag{202.4}
+$$
+
+Every return is included in D. If $B_P(i,j)$ is the minimum whole-period
+Bob cost from i to j, (202.4) implies $B_P(i,j)\ge G+C_j-C_i$ for every i,j.
+This lower bound holds for every responding path and telescopes over
+periods. Equivalently, every $F_w$ on finite rows is sup-norm nonexpansive.
+The actual entry L, or RL from B, produces $-\mathbf1$ from every prescribed
+or free Bob start, within distance 2 of C. Repeating P changes this
+comparison error by at most 2 for arbitrarily many periods. Every final
+fragment has fewer than D edges of the chosen axis, whose costs are
+bounded uniformly for its plus toll in $[0,\theta]$. Thus $LP^\infty$ or $RLP^\infty$ has
+payoff at least $nv-O_{\theta,r_*}(1)$ at every physical horizon, against whole
+Bob responses and with terminal endpoint free. This proves (202.2)
+and all finite-horizon assertions without assuming boundary reachability.
+
+For the assignment cap, the diagonal assignment sum of every critical
+matrix is 0, regardless of its toll, so its minimum assignment mean is
+nonpositive. For the cheapest minus edge, the five other permutation
+sums, after removing the zero-sum column shifts, are
+$b-a,1,1-r_*,b+1,1-r_*-a$ with $a=q,b=1$; all are positive because $r_*<\theta$.
+This edge and R give an Alice cycle of assignment mean 0. Preparations
+have assignment mean -10 and L has mean -1. Hence the cap is exactly 0.
+Expensive critical edges may have negative assignment means; uniqueness
+of their diagonal minimizing assignment is not claimed.
+
+All preparation matrices are unchanged. With $x_j=\{j\theta\}$, the actual charged
+preparation grid of (200.13) is still, at time $1+4k$,
+
+$$
+(-1-20k)\mathbf1+\frac{(-(x_a+x_b),2x_a-x_b,2x_b-x_a)}3,\qquad 0\le a,b\le k.
+$$
+
+The two indices are independent, so these phases are dense in $[0,1]^2$.
+The return/loop property gives the opposite inclusion for all positive
+prefixes ending at A, even with arbitrarily expensive tolls. From B
+prepend R. This closure excludes a possible singular time-zero row.
+It is an eleven-edge assertion; no reachable-square claim is added for
+the six-edge core.
+

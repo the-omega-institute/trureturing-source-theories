@@ -1,0 +1,11 @@
+## 202. Unequal axis and sign tolls: an exact envelope attained on a cheapest axis
+
+The comparison source is the immutable Theory pin
+`932f45733072b5bcb6d5e967d68369e893883c43`, read by exact `git show SHA:path`.
+The relevant base and Continuations I–IV are byte-identical to the supplied
+unequal-toll proof's earlier pin `241b107f1f10c0b9ba4e1b6acd32ff4478d7e0bb`.
+The original source is Meyerovitch–Young, *Rationality and computability of
+the covering radius for sofic shifts*, arXiv:2603.21449v1, the displayed
+whole-walk game preceding equation (6) and Question 6.1. Bob walks in G,
+as in the display and payoff domain; the preceding prose's H is a typo.
+

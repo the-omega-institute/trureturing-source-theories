@@ -1,0 +1,37 @@
+### 202.5. Attribution and the first unhandled quantifier
+
+The whole-walk game and original question belong to Meyerovitch and
+Young. Base §§2–4 supply the physical coupled family, assignment bound
+and prior gap estimates. Base §§16–17,27,37, Continuation I §§63–65 and
+Continuation III §§181–187 supply the closed-reset, finite-cycle and
+physical-duration methods. The independent preparation grid is prior
+in Continuation I §66 and Continuation IV §195. Section 199 supplies
+sorted full-row comparison; §200 supplies the exact symmetric scalar
+algorithm, affine diagrams and quadratic bounds; §201 owns the Pell
+refinements, which transfer wherever their scalar parameter equals $r_*$.
+Continuation III §193 is a distinct primitive pair with scalar rewards
+and nonnegative off-diagonal increments, not this negative coupling.
+The two-state exact-controller results in §§63–65 and the certified
+edge-dependent clipping class in *Variable Positive Advances* §22 are
+also distinct antecedents, not new methods asserted here.
+
+The additional reduction is the unequal-toll entrywise envelope and its
+matching axis, supplied in `q61-asymmetric-toll/proof.txt` and the
+independently supplied `coordinator-sign-toll-proof.txt`; (202.1) makes
+explicit the larger scope justified by those inequalities. This is a
+repo-derived ordinary mathematical result, with no exhaustive external
+priority claim.
+
+A precise next unhandled family allows all cheapest-minus axes to have
+$r_{i,+}>\theta$: the same upper comparator remains available, but the actual
+boundary plus move can then be clipped by $1+\theta-r_{i,+}<1$, so this proof
+does not produce its matching period. Distinct rotation angles on X
+and Y likewise remove the signwise axis symmetry used above. These are
+missing hypotheses of this argument, not impossibility results.
+The first arbitrary-primitive-pair quantifier in Q6.1 is still beyond
+this family. In particular universal field membership remains open.
+Base Theorem 22.1 already excludes universal terminating exact output
+in representations with decidable zero comparison, even under a
+$K$-membership promise; that qualified obstruction is not restated as
+an unrestricted open algorithm question. No Q6.2 conclusion is made.
+

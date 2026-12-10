@@ -2708,3 +2708,288 @@ Live reads of Meyerovitch--Young, *Rationality and computability of the covering
 The original game and question are due to Tom Meyerovitch and Aidan Young. Pinned Theory base §§2–4 owns the physical coupled matrices, assignment cap and prior loss bracket/representation obstruction; the prior base/continuation sections own the closed reset, finite cycle and duration methods. The separately approved §199 owns the sorted full-row comparison and its actual whole-path transfer; §200 owns the finite exact symmetric-family algorithm. The supplied Pell classification owns (201.2), the semiconvergent odd return, its endpoint correction and integer-basis completeness method. This independent continuation adds the complete second-multiplier comparison (201.25)–(201.35) and the consequent distinct coefficients, not a new unrestricted answer to Question 6.1. No exhaustive priority claim or publication is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 202. Unequal axis and sign tolls: an exact envelope attained on a cheapest axis
+
+The comparison source is the immutable Theory pin
+`932f45733072b5bcb6d5e967d68369e893883c43`, read by exact `git show SHA:path`.
+The relevant base and Continuations I–IV are byte-identical to the supplied
+unequal-toll proof's earlier pin `241b107f1f10c0b9ba4e1b6acd32ff4478d7e0bb`.
+The original source is Meyerovitch–Young, *Rationality and computability of
+the covering radius for sofic shifts*, arXiv:2603.21449v1, the displayed
+whole-walk game preceding equation (6) and Question 6.1. Bob walks in G,
+as in the display and payoff domain; the preceding prose's H is a typo.
+
+### 202.1. Literal family and the exact parameter scope
+
+Keep all physical matrices, graphs and durations of §200.1. In particular,
+Bob is complete on three vertices; Alice has four critical $A\to B$ edges,
+the return $R:B\to A$, and the original loop $L:A\to A$ of cost -1. In the
+eleven-edge version keep the five preparation matrices and their fees
+unchanged. Each physical edge has duration one; a critical or preparation
+edge followed by R has duration two. Deleting only the five preparations
+gives the six-edge version.
+
+For axis $i\in\{X,Y\}$, replace h in its plus and minus critical matrices by
+$-r_{i,+}$ and $-r_{i,-}$, respectively. Put $K=\mathbb Q(\sqrt2)$ in its positive embedding.
+Assume
+
+$$
+\begin{gathered}
+\theta\in K\setminus\mathbb Q,\quad 0<\theta<1,\quad q=1-\theta,\\
+r_{i,+}\in K,\quad r_{i,+}\ge0,\qquad r_{i,-}\in K,\quad r_{i,-}>0,\\
+r_* =\min(r_{X,-},r_{Y,-})<\theta,\\
+\exists i_*:\quad r_{i_*,-}=r_*,\quad r_{i_*,+}\le\theta.
+\end{gathered}\tag{202.1}
+$$
+
+All tolls are finite. There is no upper bound on the other axis's tolls.
+The sufficient four-toll scope in the supplied sign-toll note,
+$0\le r_{i,+}\le\theta$ and $0<r_{i,-}<\theta$ on both axes, is included. In particular,
+setting $r_{i,+}=r_{i,-}=r_i$ proves the unequal-axis identity for every
+$r_X,r_Y>0$ with $\min(r_X,r_Y)<\theta$, including an arbitrarily expensive other
+axis. The original supplied theorem required both tolls below $\theta$.
+
+**Theorem 202.1.** Under (202.1), either literal game has original offline
+value
+
+$$
+V(\theta;r_{X,+},r_{X,-},r_{Y,+},r_{Y,-})=V_\theta(r_*)\in K.\tag{202.2}
+$$
+
+For every prescribed pair of starts, and with either or both starts free,
+the free-terminal finite values satisfy $H_n=nV_\theta(r_*)+O_{\theta,r_*}(1)$. An exact
+terminating algorithm returns the value, decides $V\ge z$ and $V=z$ for any $z\in K$,
+and produces an eventually periodic physical Alice word attaining this
+rate at all physical horizons. No axis-switching or nonperiodic word
+improves it. The error constants can be independent of all the other
+tolls in (202.1). The assignment cap remains 0, and
+$-\theta/6\le V_\theta(r_*)<0$. In the eleven-edge game the actual positive-prefix
+projective reachable closure at A remains exactly $[0,1]^2$. The value and
+period existence proof also holds for real irrational $\theta$ and real finite
+tolls satisfying the same inequalities; the algorithm assertion concerns
+the exact $K$ inputs above.
+
+### 202.2. All-word upper comparison and its physical transfer
+
+For an actual Alice word w, the endpoint row obeys
+
+$$
+F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w)=\min_j F_w(S)_j.
+$$
+
+Prescribed Bob start j uses $S_j=0$ and other entries $+\infty$; free start uses
+the zero row. Splitting a whole responding walk at its last edge proves
+this recurrence. Bob is never restarted at a return or period boundary.
+
+Form an upper comparison game by setting both plus tolls to 0 and both
+minus tolls to $r_*$. Every actual physical matrix is entrywise at most its
+comparison matrix: increasing a toll decreases its one coupling entry.
+For the same w and each same whole Bob response, the actual score is at
+most the comparison score. Taking Bob's minimum and then Alice's maximum
+therefore gives $H_n^{\rm actual}\le H_n^{\rm comparison}$, for every physical n and
+every start convention, with identical legal words and physical times.
+
+The comparison game is symmetric between axes separately for each sign.
+The sorted full-row proof in §§199.2,200.1 applies sign by sign: plus
+uses $r=0$, where its inequalities remain weakly valid; minus uses $r=r_*$.
+The optimized continuation is monotone in the full row and symmetric in
+the last two coordinates. Finite-horizon induction permits advancing a
+smaller coordinate. Raising the larger coordinate to 1 bounds every
+square-input core word above by the boundary row $(0,x,1)$, on which
+
+$$
+\begin{aligned}
+f_+(x)&=\min(x+\theta,1),&g_+(x)&=-\theta/3,\\
+f_-(x)&=(\min(x,1-r_*)-q)_+,&g_-(x)&=q/3-(q-x)_+.
+\end{aligned}\tag{202.3}
+$$
+
+These are exactly §200's scalar maps, although the comparison's plus
+physical matrix has toll 0. Thus its scalar optimum is $V_\theta(r_*)$.
+
+For completeness, the finite computation retains the closed uncut guards
+$[0,q]$ and $[q,1-r_*]$, with jumps $\theta$ and -q. Their open forbidden band
+$(1-r_*,1)$ is met uniformly within finite time by every irrational orbit:
+backward translates cover the circle, and compactness gives a finite
+subcover. Exact closed-interval preimage enumeration consequently reaches
+an empty depth N, retaining singleton intervals and both choices at q.
+At q, the literal outputs 1 and 0 remain distinct; $1-r_*$ is uncut.
+Every first strict cut occurs within N pairs and lands in
+$\{0,1,\theta-r_*\}$. Enumerate those finite literal arcs, recording actual gain G
+and duration $D=2|w|$. The maximum $G/D$ over vertex-simple seed cycles is v.
+All comparisons are exact in $K$. The adjusted loss $-g-(f-x)/3$ is zero
+on the uncut guards and positive on every strict cut. Its displacement
+term telescopes on cycles, so $v<0$; plus at seed 1 gives $v\ge-\theta/6$.
+Centered arc gains $G-vD$ have no positive cycle. Removing cycles leaves
+at most two arcs; initial and terminal incomplete pieces have uniformly
+bounded length. This proves the all-scalar-word bound $\mathrm{gain}\le vD+O(1)$.
+Sorted comparison transfers it to every two-coordinate core word.
+
+The remaining physical edges have the same treatment as §200.3, now
+inside the comparison game. After a return or loop the row is
+$s\mathbf1+(0,x,y),\ 0\le x,y\le1$. Every preparation pair outputs coordinates at
+most s-7. A minus critical pair outputs coordinates at least
+$s-2q/3-r_*>s-1$. It dominates a preparation pair by at least 6 at the
+same duration, and dominates L by $c=1-2q/3-r_*>q/3>0$ while taking one
+extra edge. Replacing p preparation pairs and b loops gives a core word
+of length $m+b$ and a row greater by at least $cb+6p$. Hence the original
+payoff is at most $v(m+b)+O(1)-cb-6p\le vm+O(1)$, since $v<0$.
+The first complete pair from a singular start is finite and ends in the
+square with scalar at most 2; an initial R from B has minimum 0.
+A final unmatched $A\to B$ edge raises the terminal minimum by at most 2.
+These bounded corrections handle all physical horizons and all starts.
+Consequently $H_n^{\rm actual}\le nv+O_{\theta,r_*}(1)$.
+
+### 202.3. Matching axis, whole Bob paths, cap and reachable square
+
+Choose $i_*$ in (202.1). On its comparison boundary the other coordinate
+is 1. The actual plus update remains $\min(x+\theta,1)$, with gain $-\theta/3$,
+because $1+\theta-r_{i_*,+}\ge1$, including equality $r_{i_*,+}=\theta$. Its actual minus
+update is exactly (202.3) with toll $r_*$. Both preserve the parked 1.
+An optimal seed cycle therefore gives a literal $i_*$-only period P and
+boundary row C such that
+
+$$
+F_P^{\rm actual}(C)=C+G\mathbf1,\qquad D=|P|,\qquad G/D=v=V_\theta(r_*).\tag{202.4}
+$$
+
+Every return is included in D. If $B_P(i,j)$ is the minimum whole-period
+Bob cost from i to j, (202.4) implies $B_P(i,j)\ge G+C_j-C_i$ for every i,j.
+This lower bound holds for every responding path and telescopes over
+periods. Equivalently, every $F_w$ on finite rows is sup-norm nonexpansive.
+The actual entry L, or RL from B, produces $-\mathbf1$ from every prescribed
+or free Bob start, within distance 2 of C. Repeating P changes this
+comparison error by at most 2 for arbitrarily many periods. Every final
+fragment has fewer than D edges of the chosen axis, whose costs are
+bounded uniformly for its plus toll in $[0,\theta]$. Thus $LP^\infty$ or $RLP^\infty$ has
+payoff at least $nv-O_{\theta,r_*}(1)$ at every physical horizon, against whole
+Bob responses and with terminal endpoint free. This proves (202.2)
+and all finite-horizon assertions without assuming boundary reachability.
+
+For the assignment cap, the diagonal assignment sum of every critical
+matrix is 0, regardless of its toll, so its minimum assignment mean is
+nonpositive. For the cheapest minus edge, the five other permutation
+sums, after removing the zero-sum column shifts, are
+$b-a,1,1-r_*,b+1,1-r_*-a$ with $a=q,b=1$; all are positive because $r_*<\theta$.
+This edge and R give an Alice cycle of assignment mean 0. Preparations
+have assignment mean -10 and L has mean -1. Hence the cap is exactly 0.
+Expensive critical edges may have negative assignment means; uniqueness
+of their diagonal minimizing assignment is not claimed.
+
+All preparation matrices are unchanged. With $x_j=\{j\theta\}$, the actual charged
+preparation grid of (200.13) is still, at time $1+4k$,
+
+$$
+(-1-20k)\mathbf1+\frac{(-(x_a+x_b),2x_a-x_b,2x_b-x_a)}3,\qquad 0\le a,b\le k.
+$$
+
+The two indices are independent, so these phases are dense in $[0,1]^2$.
+The return/loop property gives the opposite inclusion for all positive
+prefixes ending at A, even with arbitrarily expensive tolls. From B
+prepend R. This closure excludes a possible singular time-zero row.
+It is an eleven-edge assertion; no reachable-square claim is added for
+the six-edge core.
+
+### 202.4. Actual dominance failure and an exact nonzero fixture
+
+For $\theta=\sqrt2-1$, $r_X=3\theta/4$, $r_Y=\theta/2$ (each used for both signs), put
+$e=5\theta-2=5\sqrt2-7$, so $0<e<\theta/4$. The actual eleven-edge prefix
+
+$$
+w=L(U_{Y,+}R)(U_{Y,+}R)(U_{Y,-}R)(U_{Y,+}R)(U_{Y,-}R)
+$$
+
+gives $S=(s,s,s+e)$, $s=-51-e/3$, from every Bob start. At its strict phase
+$x=0<y=e$, the next plus pairs have sorted full rows
+
+$$
+\begin{aligned}
+X_+R:&\quad (s-\theta/3)\mathbf1+(0,e,e+\theta/4),\\
+Y_+R:&\quad (s-\theta/3)\mathbf1+(0,0,\theta/2).
+\end{aligned}
+$$
+
+The smaller-coordinate choice has a larger middle entry and a strictly
+smaller last entry. Full-row dominance fails on an actually reached
+strictly ordered row, independently of tie conventions. The five-pair
+continuation optimum also loses coordinate symmetry:
+
+$$
+\begin{gathered}
+b_5(0,1)=(-11+7\sqrt2)/12,\qquad b_5(1,0)=(7-5\sqrt2)/3,\\
+b_5(1,0)-b_5(0,1)=(13-9\sqrt2)/4>0.
+\end{gathered}
+$$
+
+Nevertheless the upper envelope and cheaper Y axis give the exact value
+$\tau=(7-5\sqrt2)/30<0$. The literal ten-edge period
+$P_Y=(Y_+R)(Y_-R)(Y_+R)(Y_+R)(Y_-R)$ satisfies
+$F_{P_Y}(0,1,\theta/2)=(0,1,\theta/2)+10\tau\mathbf1$. The constant-0 whole-period Bob
+path has exactly cost $10\tau$. The actual row after $LP_Y^2$, at time 21, is
+
+$$
+\bigl((-5-5\sqrt2)/6,\ (11-10\sqrt2)/3,\ (13-17\sqrt2)/6\bigr),
+$$
+
+and is itself an eigenrow for $P_Y$. The genuinely two-axis period with
+the same signs first on X and then on Y has duration 20 and rate
+$(23-31\sqrt2)/240$, strictly smaller by $(11-3\sqrt2)/80$.
+
+Independent rational-pair replay reconstructs all twelve seed arcs and
+the exact value, reruns the supplied main checker and callable solver,
+and checks both literal graph versions and all prescribed/free start
+conventions against whole Bob paths. It also verifies four distinct
+tolls $(\theta/8,3\theta/4,\theta,\theta/2)$ in order $(X+,X-,Y+,Y-)$, including the closed
+cheapest-axis plus endpoint, and arbitrary-expensive cases $(10,7,\theta/3,\theta/2)$
+and $(7,7,\theta/2,\theta/2)$. The proof supplies the universal quantifiers; these
+finite checks corroborate arithmetic. No Lean/kernel verification is
+asserted.
+
+### 202.5. Attribution and the first unhandled quantifier
+
+The whole-walk game and original question belong to Meyerovitch and
+Young. Base §§2–4 supply the physical coupled family, assignment bound
+and prior gap estimates. Base §§16–17,27,37, Continuation I §§63–65 and
+Continuation III §§181–187 supply the closed-reset, finite-cycle and
+physical-duration methods. The independent preparation grid is prior
+in Continuation I §66 and Continuation IV §195. Section 199 supplies
+sorted full-row comparison; §200 supplies the exact symmetric scalar
+algorithm, affine diagrams and quadratic bounds; §201 owns the Pell
+refinements, which transfer wherever their scalar parameter equals $r_*$.
+Continuation III §193 is a distinct primitive pair with scalar rewards
+and nonnegative off-diagonal increments, not this negative coupling.
+The two-state exact-controller results in §§63–65 and the certified
+edge-dependent clipping class in *Variable Positive Advances* §22 are
+also distinct antecedents, not new methods asserted here.
+
+The additional reduction is the unequal-toll entrywise envelope and its
+matching axis, supplied in `q61-asymmetric-toll/proof.txt` and the
+independently supplied `coordinator-sign-toll-proof.txt`; (202.1) makes
+explicit the larger scope justified by those inequalities. This is a
+repo-derived ordinary mathematical result, with no exhaustive external
+priority claim.
+
+A precise next unhandled family allows all cheapest-minus axes to have
+$r_{i,+}>\theta$: the same upper comparator remains available, but the actual
+boundary plus move can then be clipped by $1+\theta-r_{i,+}<1$, so this proof
+does not produce its matching period. Distinct rotation angles on X
+and Y likewise remove the signwise axis symmetry used above. These are
+missing hypotheses of this argument, not impossibility results.
+The first arbitrary-primitive-pair quantifier in Q6.1 is still beyond
+this family. In particular universal field membership remains open.
+Base Theorem 22.1 already excludes universal terminating exact output
+in representations with decidable zero comparison, even under a
+$K$-membership promise; that qualified obstruction is not restated as
+an unrestricted open algorithm question. No Q6.2 conclusion is made.
+
+### 202.6. Publication provenance and verification scope
+
+The audited comparison above remains byte-identical at the immutable Theory pin
+`fcf90aeb295cc0872ced612515756ed21bfa6052`. The author supplied the unequal-axis proof and the separate
+sign-toll note; the independent review supplied this complete section and
+checked the larger sufficient toll scope. The ordinary proof gives the
+all-word quantifiers. Exact finite replays corroborate its arithmetic and
+do not replace that proof. General Q6.1 and Q6.2 are not claimed solved.
+
+## 追加锚（本行以下为增补区）

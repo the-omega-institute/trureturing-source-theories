@@ -1,0 +1,55 @@
+### 202.4. Actual dominance failure and an exact nonzero fixture
+
+For $\theta=\sqrt2-1$, $r_X=3\theta/4$, $r_Y=\theta/2$ (each used for both signs), put
+$e=5\theta-2=5\sqrt2-7$, so $0<e<\theta/4$. The actual eleven-edge prefix
+
+$$
+w=L(U_{Y,+}R)(U_{Y,+}R)(U_{Y,-}R)(U_{Y,+}R)(U_{Y,-}R)
+$$
+
+gives $S=(s,s,s+e)$, $s=-51-e/3$, from every Bob start. At its strict phase
+$x=0<y=e$, the next plus pairs have sorted full rows
+
+$$
+\begin{aligned}
+X_+R:&\quad (s-\theta/3)\mathbf1+(0,e,e+\theta/4),\\
+Y_+R:&\quad (s-\theta/3)\mathbf1+(0,0,\theta/2).
+\end{aligned}
+$$
+
+The smaller-coordinate choice has a larger middle entry and a strictly
+smaller last entry. Full-row dominance fails on an actually reached
+strictly ordered row, independently of tie conventions. The five-pair
+continuation optimum also loses coordinate symmetry:
+
+$$
+\begin{gathered}
+b_5(0,1)=(-11+7\sqrt2)/12,\qquad b_5(1,0)=(7-5\sqrt2)/3,\\
+b_5(1,0)-b_5(0,1)=(13-9\sqrt2)/4>0.
+\end{gathered}
+$$
+
+Nevertheless the upper envelope and cheaper Y axis give the exact value
+$\tau=(7-5\sqrt2)/30<0$. The literal ten-edge period
+$P_Y=(Y_+R)(Y_-R)(Y_+R)(Y_+R)(Y_-R)$ satisfies
+$F_{P_Y}(0,1,\theta/2)=(0,1,\theta/2)+10\tau\mathbf1$. The constant-0 whole-period Bob
+path has exactly cost $10\tau$. The actual row after $LP_Y^2$, at time 21, is
+
+$$
+\bigl((-5-5\sqrt2)/6,\ (11-10\sqrt2)/3,\ (13-17\sqrt2)/6\bigr),
+$$
+
+and is itself an eigenrow for $P_Y$. The genuinely two-axis period with
+the same signs first on X and then on Y has duration 20 and rate
+$(23-31\sqrt2)/240$, strictly smaller by $(11-3\sqrt2)/80$.
+
+Independent rational-pair replay reconstructs all twelve seed arcs and
+the exact value, reruns the supplied main checker and callable solver,
+and checks both literal graph versions and all prescribed/free start
+conventions against whole Bob paths. It also verifies four distinct
+tolls $(\theta/8,3\theta/4,\theta,\theta/2)$ in order $(X+,X-,Y+,Y-)$, including the closed
+cheapest-axis plus endpoint, and arbitrary-expensive cases $(10,7,\theta/3,\theta/2)$
+and $(7,7,\theta/2,\theta/2)$. The proof supplies the universal quantifiers; these
+finite checks corroborate arithmetic. No Lean/kernel verification is
+asserted.
+
