@@ -1,0 +1,5 @@
+Wu–Yang, arXiv:1807.07237v2
+Exact-version URL: https://arxiv.org/pdf/1807.07237v2
+PDF SHA256: 5cdbd570a75f502971099f1d0a6f888448491f0f95cde8ad4d9909859a20acd7
+
+Independent source scope note, 11 December 2026. Proposition 1 and Remark 1, PDF p.14, give the established atomic moment-to-Wasserstein comparison and moment-matching sharpness. Theorem 1, p.6, and Proposition 7, p.24, give the known-variance Gaussian location-mixture sampling exponent; Theorem 2, p.7, concerns adaptation to cluster separation. Their data are iid mixture samples, whereas §87 uses additive Gaussian errors on chosen heat-transfer means. The physical reduction and same-history sequential measurement KL transfer are proved separately here.

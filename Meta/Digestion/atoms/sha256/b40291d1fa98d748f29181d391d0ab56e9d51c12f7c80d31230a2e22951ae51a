@@ -1,0 +1,12 @@
+**Theorem 87.3 (Exact deterministic adaptive scalar count).** With $A,b,\beta,\gamma$ and $J$ known as above, exactly $2m-1$ symmetric scalar queries are necessary and sufficient for deterministic exact identification of every grouped measure in $\mathcal M_m$. Any $2m-1$ distinct positive shifts suffice. The lower count is for this class without giving the scalar $\mathcal E$ as an additional exact datum.
+
+*Proof.* Sufficiency is Theorem 87.1 at zero error. For necessity restrict to the ordered, separated $m$-atom chart
+
+$$
+ u<\eta_1<\cdots<\eta_m<v,\qquad a_j>0,\qquad\sum a_j=A.
+$$
+
+It has dimension $m+(m-1)=2m-1$ and its points represent distinct measures. Each raw scalar at a fixed positive shift is analytic on this chart. Start with a connected analytic subchart in any nonempty open part. Along a common answer history the next query of a deterministic rule is fixed, irrespective of irregular dependence of the rule on other histories. Its restriction is either constant, losing no dimension, or nonconstant, in which case it has a regular local level subchart of codimension one. Keep such a subchart and freeze that answer. Fewer than $2m-1$ steps leave a positive-dimensional common-transcript subchart, hence two distinct measures with identical transcripts. Early stopping can be padded. No randomized exact-identification dimension theorem is inferred. $\square$
+
+The equal-capacity hard pair in Theorem 87.2 strengthens the noise lower bound. It does not assert that the dimension count in Theorem 87.3 stays unchanged if a new exact capacity datum is supplied.
+

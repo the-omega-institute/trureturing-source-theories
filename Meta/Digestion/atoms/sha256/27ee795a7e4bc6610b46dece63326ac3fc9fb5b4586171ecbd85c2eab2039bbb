@@ -1,0 +1,4 @@
+## 87. Pairwise capacity-mixture recovery in a common physical geometry
+
+The unknown-length and load-realization conclusions of §§84–86 concern canonical response data. This section instead fixes one physical realization class and proves a pairwise result across its grouped capacity mixtures, including collisions. Its Wasserstein loss is specified below; it is distinct from labelled parameter loss and from loss on the scalar total heat capacity.
+

@@ -1,0 +1,14 @@
+{
+  "section": 87,
+  "source_pin": "994c65af48c97001e1ddb5de5370c11f97109328",
+  "source_path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md",
+  "pinned_source_sha256": "54e3fb5cabf068ccd48caa9aa434b19ce2ecf7e3c7e939ca9004e5f47e4b757d",
+  "author_input_sha256": {
+    "pairwise-capacity-stability.txt": "32b701dafa3c0d2fdd6579090f7708d4a8c2655e54244c9cffcc04fc13085961",
+    "pairwise_exact_replay.py": "a820a2f1566810f60c029e751a04a39cc2f804062a8e662daa6942a49bb32b31",
+    "pairwise_exact_output.txt": "3b63f8e7f0f403b8313bf5727f93ed7c8670d4a1866dc231000f40416cd1781d"
+  },
+  "authorship": "Supplied research-line proofs/replays retained byte-for-byte; independent Codex ordinary audit and append preparation.",
+  "scope": "Ordinary analytic proof, finite exact consistency replay; no Lean/kernel certification or outside original-priority claim.",
+  "review_scope": "Supplied Pro review covers the two-port inverse only, not finite generic sampling, the junction scalar strengthening, or pairwise capacity/count/Gaussian conclusions."
+}

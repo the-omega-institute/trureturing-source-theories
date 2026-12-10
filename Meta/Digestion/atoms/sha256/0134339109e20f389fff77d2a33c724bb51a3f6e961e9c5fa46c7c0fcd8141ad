@@ -1,0 +1,31 @@
+**Theorem 87.4 (Minimax Wasserstein risk for Gaussian scalar readings).** Suppose each selected symmetric reading is
+
+$$
+ Y_i=T_\mu(z_i)+\sigma\xi_i,\qquad\xi_i\stackrel{\mathrm{iid}}\sim N(0,1),
+ \tag{87.14}
+$$
+
+where the fixed variance $\sigma^2>0$ is known, shifts may be selected adaptively with a private independent seed, and there are at most $N$ readings. With all physical class constants and $m$ fixed, the minimax expected $W_1$ risk satisfies
+
+$$
+ \inf_{\text{policies, estimators}}\sup_{\mu\in\mathcal M_m}
+ \mathbb E_\mu W_1(\widehat\mu,\mu)
+ \asymp \left(\frac{\sigma}{\sqrt N}\right)^{1/(2m-1)}
+ \asymp N^{-1/(4m-2)}\qquad(N\longrightarrow\infty).
+ \tag{87.15}
+$$
+
+The constants may depend on the fixed class, $m$ and the chosen upper-bound design. For $m\ge2$ the lower bound remains valid when restricting to the fixed capacity level through any interior $\eta_*$ in Theorem 87.2.
+
+*Proof.* For an upper bound distribute the $N$ queries as evenly as possible among any fixed $2m-1$ distinct shifts and form their sample means. For $N$ sufficiently large their vector error $e$ has $\mathbb E\|e\|^2\le K\sigma^2/N$. The space $\mathcal M_m$ is compact, as the image of the compact nonnegative weight simplex of mass $A$ times $J^m$. Its raw design image is compact. Choose a measurable minimum-distance fit, or select the first member of a countable dense physical list whose residual is within $\sigma/N$ of the measurable infimum of that list's residuals. Then the fitted and true mean vectors differ by at most $2\|e\|+\sigma/N$. Theorem 87.1 and Jensen's inequality give expected loss at most $K(\sigma/\sqrt N)^{1/(2m-1)}$.
+
+For the lower bound take the single pair (87.10), chosen before drawing the private seed. Include that seed and the selected shifts in the transcript. At the same numerical history the next-shift selection rule has the same kernel under both models. Conditional on the shift, the Gaussian means differ by at most $Ks^p$ uniformly over all positive shifts by (87.13), while the variances agree. Thus the per-reading conditional Gaussian KL is at most $K^2s^{2p}/(2\sigma^2)$. The seed and common selection kernels contribute zero KL. The chain rule gives
+
+$$
+ \operatorname{KL}(P_{\mu_s}^{(N)}\Vert P_{\nu_s}^{(N)})
+ \le\frac{NK^2s^{2p}}{2\sigma^2}.
+ \tag{87.16}
+$$
+
+Policies stopped within budget may be padded. Set $s=c(\sigma/\sqrt N)^{1/p}$ with $c>0$ small enough. The KL bound is a fixed small constant, so Pinsker's inequality and the two-point testing/loss bound force minimax expected loss at least a positive constant times $W_1(\mu_s,\nu_s)=As$. The same pair has the exact fixed capacity when $m\ge2$. This proves (87.15) for every measurable randomized adaptive policy. $\square$
+

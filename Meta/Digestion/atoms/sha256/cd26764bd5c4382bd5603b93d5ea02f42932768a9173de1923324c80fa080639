@@ -1,0 +1,41 @@
+### 87.1. The slice and its physical observations
+
+Fix an integer $m\ge1$, known $b,\beta,\gamma,A>0$, and a nondegenerate interval $J=[u,v]$ with $0<u<v<\infty$. Use the two known length-$\beta$ leads and four unit exterior masses and grounds from §83. Every hidden branch has two cables of common length $b$ and conductivity and density $a_j>0$, hub mass $a_j\eta_j$, hub ground $a_j\gamma$, and no extra load vertices. Assume $\sum a_j=A$ and $\eta_j\in J$. The observable parameter is the grouped finite measure
+
+$$
+ \mu=\sum_j a_j\delta_{\eta_j},\qquad
+ \mathcal M_m=\{\mu\ge0:\mu(J)=A,\ \#\operatorname{supp}\mu\le m\}.
+ \tag{87.1}
+$$
+
+All these measures can be realized on one fixed graph with exactly $m$ named hubs and $2m$ hidden cables: a measure with fewer atoms is realized by splitting its positive weights between repeated-profile branches until there are $m$ positive branches. Thus compactness arguments involving merged or zero-coordinate weights do not require a change of the underlying physical graph. Labels and within-profile splits remain invisible.
+
+For equal-mass measures use the unnormalized transport distance
+
+$$
+ W_1(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}\int|s-t|\,d\pi(s,t)
+ =\int_{\mathbb R}|\mu(({-\infty},t])-\nu(({-\infty},t])|\,dt.
+ \tag{87.2}
+$$
+
+Equivalently it is $A$ times the usual probability Wasserstein distance between $\mu/A$ and $\nu/A$. Inject unit currents simultaneously at both tips and read the left tip. With $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, $P=1+z^2$, $E=z\coth(\beta z)$, $C=z\operatorname{csch}(\beta z)$ and $V=P+E$, its raw scalar mean is
+
+$$
+ \begin{aligned}
+ T_\mu(z)&=\left[V-\frac{C^2}{V+S_\mu(z)}\right]^{-1},\\
+ S_\mu(z)&=AF-\frac{2G^2}{x}f_\mu(r(z)),\qquad
+ f_\mu(r)=\int_J\frac{d\mu(\eta)}{r+\eta},\\
+ r(z)&=\frac{\gamma+2F}{x}=\frac{\gamma}{z^2}+\frac{2\coth(bz)}{z},\qquad x=z^2.
+ \end{aligned}
+ \tag{87.3}
+$$
+
+This follows directly from hub elimination, not from a fitted mixing model. The function $r$ is positive and strictly decreasing because
+
+$$
+ r'(z)=-\frac{2\gamma}{z^3}-\frac{2\coth(bz)}{z^2}
+       -\frac{2b\operatorname{csch}^2(bz)}z<0.
+$$
+
+Thus distinct positive physical shifts give distinct positive Stieltjes arguments. At any finite set of shifts the raw and Stieltjes coordinates are uniformly bi-Lipschitz on $\mathcal M_m$: invert the scalar lead formula, then solve (87.3) for $f$. All denominators and the nonzero derivatives have uniform positive lower bounds on this compact physical class, at those fixed shifts. One symmetric simultaneous-current experiment is one scalar query here. If only individual impedance entries are allowed, $T_\mu=Z_{LL}+Z_{RL}$ uses two entries.
+

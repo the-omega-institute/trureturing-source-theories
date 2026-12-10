@@ -1041,3 +1041,228 @@ The input proof, finite generic-design proposal, junction-scalar strengthening a
 The [ordinary exact replay](../../../replay/passive-length-86/check_exact.py), run with `python3 -B replay/passive-length-86/check_exact.py` and SymPy 1.14, retains the supplied three-type pole calculation and adds the full positive seven-vertex physical reduction, both unit-current columns, matrix inversion, orientation distinction, common-weight deembedding normalization, finite primitive-root separation and exact projected-residue polynomials with their nonzero determinant. Original input bytes and the scoped Pro review/receipt accompany it. These finite checks supplement the quantified ordinary proof; they do not prove its arbitrary-length or generic-design quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 87. Pairwise capacity-mixture recovery in a common physical geometry
+
+The unknown-length and load-realization conclusions of §§84–86 concern canonical response data. This section instead fixes one physical realization class and proves a pairwise result across its grouped capacity mixtures, including collisions. Its Wasserstein loss is specified below; it is distinct from labelled parameter loss and from loss on the scalar total heat capacity.
+
+### 87.1. The slice and its physical observations
+
+Fix an integer $m\ge1$, known $b,\beta,\gamma,A>0$, and a nondegenerate interval $J=[u,v]$ with $0<u<v<\infty$. Use the two known length-$\beta$ leads and four unit exterior masses and grounds from §83. Every hidden branch has two cables of common length $b$ and conductivity and density $a_j>0$, hub mass $a_j\eta_j$, hub ground $a_j\gamma$, and no extra load vertices. Assume $\sum a_j=A$ and $\eta_j\in J$. The observable parameter is the grouped finite measure
+
+$$
+ \mu=\sum_j a_j\delta_{\eta_j},\qquad
+ \mathcal M_m=\{\mu\ge0:\mu(J)=A,\ \#\operatorname{supp}\mu\le m\}.
+ \tag{87.1}
+$$
+
+All these measures can be realized on one fixed graph with exactly $m$ named hubs and $2m$ hidden cables: a measure with fewer atoms is realized by splitting its positive weights between repeated-profile branches until there are $m$ positive branches. Thus compactness arguments involving merged or zero-coordinate weights do not require a change of the underlying physical graph. Labels and within-profile splits remain invisible.
+
+For equal-mass measures use the unnormalized transport distance
+
+$$
+ W_1(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}\int|s-t|\,d\pi(s,t)
+ =\int_{\mathbb R}|\mu(({-\infty},t])-\nu(({-\infty},t])|\,dt.
+ \tag{87.2}
+$$
+
+Equivalently it is $A$ times the usual probability Wasserstein distance between $\mu/A$ and $\nu/A$. Inject unit currents simultaneously at both tips and read the left tip. With $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, $P=1+z^2$, $E=z\coth(\beta z)$, $C=z\operatorname{csch}(\beta z)$ and $V=P+E$, its raw scalar mean is
+
+$$
+ \begin{aligned}
+ T_\mu(z)&=\left[V-\frac{C^2}{V+S_\mu(z)}\right]^{-1},\\
+ S_\mu(z)&=AF-\frac{2G^2}{x}f_\mu(r(z)),\qquad
+ f_\mu(r)=\int_J\frac{d\mu(\eta)}{r+\eta},\\
+ r(z)&=\frac{\gamma+2F}{x}=\frac{\gamma}{z^2}+\frac{2\coth(bz)}{z},\qquad x=z^2.
+ \end{aligned}
+ \tag{87.3}
+$$
+
+This follows directly from hub elimination, not from a fitted mixing model. The function $r$ is positive and strictly decreasing because
+
+$$
+ r'(z)=-\frac{2\gamma}{z^3}-\frac{2\coth(bz)}{z^2}
+       -\frac{2b\operatorname{csch}^2(bz)}z<0.
+$$
+
+Thus distinct positive physical shifts give distinct positive Stieltjes arguments. At any finite set of shifts the raw and Stieltjes coordinates are uniformly bi-Lipschitz on $\mathcal M_m$: invert the scalar lead formula, then solve (87.3) for $f$. All denominators and the nonzero derivatives have uniform positive lower bounds on this compact physical class, at those fixed shifts. One symmetric simultaneous-current experiment is one scalar query here. If only individual impedance entries are allowed, $T_\mu=Z_{LL}+Z_{RL}$ uses two entries.
+
+**Theorem 87.1 (Uniform pairwise finite-data modulus).** At any $p=2m-1$ distinct positive shifts $z_1,\ldots,z_p$, there is a constant $K$ depending only on this design and the fixed class such that for every $\mu,\nu\in\mathcal M_m$,
+
+$$
+ W_1(\mu,\nu)\le K\left(\max_i|T_\mu(z_i)-T_\nu(z_i)|\right)^{1/(2m-1)}.
+ \tag{87.4}
+$$
+
+In particular these readings identify every grouped measure exactly. Both measures may vary, their atoms may collide, their positive weights may tend to zero, and their support counts may differ.
+
+*Proof.* Put $\sigma=\mu-\nu$. After cancelling common atoms, write its $n\le2m$ distinct net atoms as $\eta_j$ with nonzero signed weights $w_j$. Its mass is zero. If $n\le1$ it vanishes. For $n\ge2$,
+
+$$
+ f_\sigma(r)=\frac{N(r)}{P_\sigma(r)},\qquad
+ P_\sigma(r)=\prod_{j=1}^n(r+\eta_j),\qquad \deg N\le n-2.
+ \tag{87.5}
+$$
+
+The degree drops because the leading numerator coefficient is $\sum w_j=0$. Let $\epsilon=\max_i|f_\sigma(r(z_i))|$. The factors $P_\sigma(r(z_i))$ are uniformly bounded above using $\eta_j\in J$ and $n\le2m$. Interpolate $N$ from any $n-1$ of these fixed distinct arguments. The corresponding finite interpolation matrices, one for each possible $n$, are fixed and invertible. Every coefficient of $N$ is therefore bounded by $K\epsilon$, uniformly in the unknown supports and their gaps.
+
+Write $P_\sigma=r^n+p_1r^{n-1}+\cdots+p_n$ and $M_\ell=\int\eta^\ell\,d\sigma$. Its coefficients $p_j$ are uniformly bounded. In the formal expansion at infinity,
+
+$$
+ f_\sigma(r)=\sum_{\ell\ge0}(-1)^\ell M_\ell r^{-\ell-1},
+$$
+
+the coefficient of $r^{n-1-\ell}$ in $P_\sigma f_\sigma=N$ is
+
+$$
+ \sum_{j=0}^{\min(n,\ell)}p_j(-1)^{\ell-j}M_{\ell-j},\qquad p_0=1.
+ \tag{87.6}
+$$
+
+Treat missing numerator coefficients, including negative powers, as zero. Starting with $M_0=0$, this triangular recursion proves $|M_\ell|\le K\epsilon$ for $0\le\ell\le2m-1$. Only finitely many uniformly bounded steps are used.
+
+Here is a direct moment-to-transport estimate. Order the net atoms, and let $H(t)=\sigma(({-\infty},t])$. It is zero outside $J$, constant on its $n-1$ atom gaps, and $|H|\le A$. Ignore gaps on which it is zero. There are $d\le n-2$ sign changes between the remaining gaps. Choose one root in the closed interval between each pair of successive nonzero gaps with opposite signs, at their common atom if they meet. Form the degree-$d$ monic polynomial with those roots, adjusting its overall sign so that
+
+$$
+ p_0(t)H(t)=|p_0(t)H(t)|\quad\hbox{almost everywhere}.
+$$
+
+The roots lie in $J$, so all coefficients are uniformly bounded. Integration by parts for this finite atomic measure gives
+
+$$
+ \int t^jH(t)\,dt=-\frac{M_{j+1}}{j+1},\qquad
+ \int|p_0H|=\int p_0H\le K\epsilon.
+ \tag{87.7}
+$$
+
+For $d=0$ this already bounds $W=\int|H|$. If $d\ge1$ and $W>0$, put $h=W/(4Ad)$. Removing the radius-$h$ neighbourhood of each root removes at most $2dhA=W/2$ of the integral of $|H|$. On the remainder $|p_0|\ge h^d$. Hence
+
+$$
+ K\epsilon\ge\frac W2\left(\frac{W}{4Ad}\right)^d,
+ \qquad W^{d+1}\le K'\epsilon.
+ \tag{87.8}
+$$
+
+Since $d+1\le2m-1$, this implies $W\le K\epsilon^{1/(2m-1)}$ for $\epsilon\le1$. The bound $W\le A(v-u)$ handles larger errors. Uniform fixed-shift deembedding in (87.3) now gives (87.4). $\square$
+
+The same proof yields a linear bound for $|\int\eta\,d(\mu-\nu)|$ in the finite data discrepancy. Thus (87.4) concerns the whole grouped capacity measure. It does not assign its slower exponent to the scalar physical total capacity
+
+$$
+ \mathcal E(\mu)=4+2\beta+2bA+\int\eta\,d\mu,
+ \tag{87.9}
+$$
+
+nor to a vector of named hub masses, which boundary data need not determine.
+
+### 87.2. Sharpness inside the same graph and capacity level
+
+**Theorem 87.2 (Sharp deterministic pairwise exponent).** The exponent $1/(2m-1)$ in Theorem 87.1 cannot be increased, even with access to the complete symmetric response on every positive shift. Under uniform additive raw error at most $\epsilon$, its minimax $W_1$ error has order $\epsilon^{1/(2m-1)}$ for small $\epsilon$. The lower bound applies to adaptive or privately randomized symmetric queries. For $m\ge2$ the lower pairs can lie on one fixed total physical capacity level in the common fixed $m$-branch graph.
+
+*Proof.* Let $p=2m-1$ and choose $\eta_*\in(u,v)$. For sufficiently small $s>0$ put
+
+$$
+ \eta_j(s)=\eta_*+(j-p/2)s,\quad 0\le j\le p,\qquad
+ \sigma_s=\frac{A}{2^{p-1}}\sum_{j=0}^p(-1)^j\binom pj\delta_{\eta_j(s)}.
+ \tag{87.10}
+$$
+
+Its positive and negative parts $\mu_s,\nu_s$ each have mass $A$ and exactly $m$ atoms. They are two physical models with the same $m$ hubs, cable lengths and normalized ground, each branch having strictly positive coefficients. Finite differences annihilate polynomials of degree below $p$, so their moments agree through degree $p-1=2m-2$. The partial-binomial identity $\sum_{j=0}^k(-1)^j\binom pj=(-1)^k\binom{p-1}k$ and (87.2) give exactly
+
+$$
+ W_1(\mu_s,\nu_s)=As.
+ \tag{87.11}
+$$
+
+For $m\ge2$, each measure's first moment is exactly $A\eta_*$, by the even/odd binomial first-moment sums and the centred grid. Equation (87.9) is therefore the same constant $4+2\beta+2bA+A\eta_*$ for both models and for every $s$. For $m=1$ this extra invariance is not asserted.
+
+For the uniform physical mean bound write
+
+$$
+ h(\eta,z)=F-\frac{2G^2}{\eta z^2+\gamma+2F}.
+$$
+
+Its $p$th derivative in $\eta$ is
+
+$$
+ \partial_\eta^ph=(-1)^{p+1}\frac{2p!G^2x^p}{(\eta x+\gamma+2F)^{p+1}}.
+ \tag{87.12}
+$$
+
+Uniformly for $z>0$ and $\eta\in J$, $G\le1/b$ and the denominator is at least $\min(u,\gamma)(1+x)$. Thus this derivative is uniformly bounded. The iterated integral formula for the $p$th finite difference in (87.10) proves
+
+$$
+ \sup_{z>0}|S_{\mu_s}(z)-S_{\nu_s}(z)|\le K s^p.
+$$
+
+On the segment between these positive branch sums, the lead map satisfies
+
+$$
+ \left|\frac{\partial T}{\partial S}\right|
+ =\frac{C^2T^2}{(V+S)^2}\le\beta^{-2},
+$$
+
+because $C\le1/\beta$, $T\le1/P$, $V+S\ge P$ and $P\ge1$. Consequently
+
+$$
+ \sup_{z>0}|T_{\mu_s}(z)-T_{\nu_s}(z)|\le K s^p.
+ \tag{87.13}
+$$
+
+The alternative pair is fixed before any seed or queries. Its midpoint response on every positive shift is a common bounded-error oracle for errors of size $Ks^p/2$. All adaptive rules, with their private seeds coupled, then receive the same history. The loss triangle inequality and (87.11), taking $s$ proportional to $\epsilon^{1/p}$, give the lower bound. This also rules out any larger inverse exponent for the full positive-shift curve. Theorem 87.1 and minimum-distance fitting to the compact fixed-design image give the matching upper bound. $\square$
+
+**Theorem 87.3 (Exact deterministic adaptive scalar count).** With $A,b,\beta,\gamma$ and $J$ known as above, exactly $2m-1$ symmetric scalar queries are necessary and sufficient for deterministic exact identification of every grouped measure in $\mathcal M_m$. Any $2m-1$ distinct positive shifts suffice. The lower count is for this class without giving the scalar $\mathcal E$ as an additional exact datum.
+
+*Proof.* Sufficiency is Theorem 87.1 at zero error. For necessity restrict to the ordered, separated $m$-atom chart
+
+$$
+ u<\eta_1<\cdots<\eta_m<v,\qquad a_j>0,\qquad\sum a_j=A.
+$$
+
+It has dimension $m+(m-1)=2m-1$ and its points represent distinct measures. Each raw scalar at a fixed positive shift is analytic on this chart. Start with a connected analytic subchart in any nonempty open part. Along a common answer history the next query of a deterministic rule is fixed, irrespective of irregular dependence of the rule on other histories. Its restriction is either constant, losing no dimension, or nonconstant, in which case it has a regular local level subchart of codimension one. Keep such a subchart and freeze that answer. Fewer than $2m-1$ steps leave a positive-dimensional common-transcript subchart, hence two distinct measures with identical transcripts. Early stopping can be padded. No randomized exact-identification dimension theorem is inferred. $\square$
+
+The equal-capacity hard pair in Theorem 87.2 strengthens the noise lower bound. It does not assert that the dimension count in Theorem 87.3 stays unchanged if a new exact capacity datum is supplied.
+
+### 87.3. Gaussian measurement noise and sequential policies
+
+**Theorem 87.4 (Minimax Wasserstein risk for Gaussian scalar readings).** Suppose each selected symmetric reading is
+
+$$
+ Y_i=T_\mu(z_i)+\sigma\xi_i,\qquad\xi_i\stackrel{\mathrm{iid}}\sim N(0,1),
+ \tag{87.14}
+$$
+
+where the fixed variance $\sigma^2>0$ is known, shifts may be selected adaptively with a private independent seed, and there are at most $N$ readings. With all physical class constants and $m$ fixed, the minimax expected $W_1$ risk satisfies
+
+$$
+ \inf_{\text{policies, estimators}}\sup_{\mu\in\mathcal M_m}
+ \mathbb E_\mu W_1(\widehat\mu,\mu)
+ \asymp \left(\frac{\sigma}{\sqrt N}\right)^{1/(2m-1)}
+ \asymp N^{-1/(4m-2)}\qquad(N\longrightarrow\infty).
+ \tag{87.15}
+$$
+
+The constants may depend on the fixed class, $m$ and the chosen upper-bound design. For $m\ge2$ the lower bound remains valid when restricting to the fixed capacity level through any interior $\eta_*$ in Theorem 87.2.
+
+*Proof.* For an upper bound distribute the $N$ queries as evenly as possible among any fixed $2m-1$ distinct shifts and form their sample means. For $N$ sufficiently large their vector error $e$ has $\mathbb E\|e\|^2\le K\sigma^2/N$. The space $\mathcal M_m$ is compact, as the image of the compact nonnegative weight simplex of mass $A$ times $J^m$. Its raw design image is compact. Choose a measurable minimum-distance fit, or select the first member of a countable dense physical list whose residual is within $\sigma/N$ of the measurable infimum of that list's residuals. Then the fitted and true mean vectors differ by at most $2\|e\|+\sigma/N$. Theorem 87.1 and Jensen's inequality give expected loss at most $K(\sigma/\sqrt N)^{1/(2m-1)}$.
+
+For the lower bound take the single pair (87.10), chosen before drawing the private seed. Include that seed and the selected shifts in the transcript. At the same numerical history the next-shift selection rule has the same kernel under both models. Conditional on the shift, the Gaussian means differ by at most $Ks^p$ uniformly over all positive shifts by (87.13), while the variances agree. Thus the per-reading conditional Gaussian KL is at most $K^2s^{2p}/(2\sigma^2)$. The seed and common selection kernels contribute zero KL. The chain rule gives
+
+$$
+ \operatorname{KL}(P_{\mu_s}^{(N)}\Vert P_{\nu_s}^{(N)})
+ \le\frac{NK^2s^{2p}}{2\sigma^2}.
+ \tag{87.16}
+$$
+
+Policies stopped within budget may be padded. Set $s=c(\sigma/\sqrt N)^{1/p}$ with $c>0$ small enough. The KL bound is a fixed small constant, so Pinsker's inequality and the two-point testing/loss bound force minimax expected loss at least a positive constant times $W_1(\mu_s,\nu_s)=As$. The same pair has the exact fixed capacity when $m\ge2$. This proves (87.15) for every measurable randomized adaptive policy. $\square$
+
+### 87.4. Established overlap, attribution and exact replay
+
+Y. Wu and P. Yang, *Optimal estimation of Gaussian mixtures via denoised method of moments*, [arXiv:1807.07237v2](https://arxiv.org/abs/1807.07237v2), Proposition 1 and Remark 1, p. 14, already give the $1/(2m-1)$ moment-to-$W_1$ comparison for two $m$-atomic probability measures and its sharpness by moment matching. The sign-polynomial proof in (87.7)–(87.8) is included to make that established ingredient explicit in the present normalization. Their Theorem 1, p. 6, and Proposition 7, p. 24, give the matching $N^{-1/(4m-2)}$ rate for iid samples from a Gaussian location mixture with known component variance; the unknown-component-variance case has a different rate. Their Theorem 2 concerns adaptation to cluster separation, rather than adaptive choice of physical measurement shifts.
+
+Here the observations (87.14) are additive Gaussian errors on chosen heat-transfer means, not iid samples from $\mu/A$ convolved with a Gaussian. The new work verified for this section is the exact physical Stieltjes reduction, uniform control from any $2m-1$ distinct physical samples, the common-geometry and fixed-capacity hard pair, the deterministic exact query count, and the same-history KL argument against sequential policies. The abstract exponent and the general moment-matching mechanism have the stated external antecedents. This is a repository-derived transfer to the calibrated model, with no outside original-priority, arbitrary-load-capacity, or Lean/kernel claim.
+
+The proof and original exact finite-difference replay were supplied by the requesting research line on 11 December 2026. The present ordinary Codex audit independently checked all quantified steps and centred the lower pair to keep one capacity level fixed as $s$ varies. The supplied Pro review of the two-port argument did not cover this section, its exact counts or its Gaussian lower bound. No broader independent-model consensus is asserted.
+
+The [ordinary exact replay](../../../replay/passive-length-87/check_exact.py), run with `python3 -B replay/passive-length-87/check_exact.py` and SymPy 1.14, retains the supplied $m=1,\ldots,5$ exact rational moment, Wasserstein and Stieltjes-gap checks. Independent additions check numerator interpolation and the triangular moment recurrence, sign polynomials including zero CDF gaps, centred equal-capacity pairs, the physical response identities, and exact ranks $1,3,5,7$ at actual heat shifts for separated count charts. Original inputs are preserved with it. Finite checks illustrate the ordinary proofs; the uniform, minimax and adaptive quantifiers rest on the written arguments.
+
+## 追加锚（本行以下为增补区）
