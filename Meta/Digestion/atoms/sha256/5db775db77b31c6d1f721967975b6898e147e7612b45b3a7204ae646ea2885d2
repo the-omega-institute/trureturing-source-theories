@@ -1,0 +1,12 @@
+**Theorem 66.2 (Integer lattice, first nonunit Smith factor, and CSS erasure).** The three boundaries of triangles through $0$ form a $\mathbb Z$-basis of $\ker B_1$: the tree consisting of the three edges incident to $0$ gives their fundamental cycles, and every integral circulation is determined by its three non-tree coordinates. In particular $c_2,c_3,c_4$ form this basis. Put $b_i=c_{i+1}$. Then
+$$
+d_i=-\sum_{j\ne i}b_j.
+$$
+Their integer span is the even-coordinate-sum sublattice of $\mathbb Z^3$. Indeed every generator has even coordinate sum, while the coefficient matrix is $I-\mathbf1\mathbf1^{\mathsf T}$, of determinant $-2$; hence the containment is equality. Consequently
+$$
+H_1(X_T;\mathbb Z)=0,\quad H_2(X_T;\mathbb Z)\cong\mathbb Z,\qquad H_1(X_Q;\mathbb Z)\cong\mathbb Z/2,\quad H_2(X_Q;\mathbb Z)=0.
+$$
+The Smith factors for the quadrilateral boundary map into the integral cycle lattice are $1,1,2$: its determinant has modulus $2$ and it has a $2\times2$ unit minor. Thus the first nonunit factor is $2$, and this $2$-primary obstruction is invisible to the common $\Delta _1$, even with exact integer matrix entries or all modulo-$p^k$ reads.
+
+Over $\mathbb F_2$, take the CSS code with one qubit per physical edge and checks from $B_1$ and $B_2$. The tetrahedral code has zero logical dimension, whereas the quadrilateral code has one encoded qubit. The fixed three physical edges of triangle $012$ support a nontrivial $Z$ logical in $X_Q$: the triangle is an odd-parity cycle, while every quadrilateral boundary has even edge parity. In $X_T$ the same chain is a face boundary. Therefore this identical three-edge erasure is uncorrectable in $X_Q$ and correctable in $X_T$, by the CSS erasure criterion (there is no supported nontrivial logical Pauli exactly when the erasure is correctable). The logical $Z$ class of any cycle on this gadget is measured by the sum of its six edge coefficients modulo $2$. The triangular witness shows why lower-degree heat data cannot determine which cycle is a physical stabilizer.
+

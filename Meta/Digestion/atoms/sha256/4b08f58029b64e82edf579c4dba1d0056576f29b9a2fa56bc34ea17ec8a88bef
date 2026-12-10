@@ -1,0 +1,24 @@
+**Theorem 66.1 (Exact heat equality and distinct index).** Let the common one-skeleton be the simple complete graph on vertices $0,1,2,3$, with all six edge conductances and all vertex, edge, and face masses equal to one. Orient every edge $i<j$ from $i$ to $j$. For $i<j<k$ put
+$$
+t_{ijk}=e_{jk}-e_{ik}+e_{ij}.
+$$
+Use the coherently oriented tetrahedron face boundaries
+$$
+c_1=t_{123},\qquad c_2=-t_{023},\qquad c_3=t_{013},\qquad c_4=-t_{012}.
+$$
+They satisfy $c_1+c_2+c_3+c_4=0$. Let $X_T$ be this tetrahedral boundary, and let $X_Q$ be the regular cellular complex with three faces whose boundaries are the four-edge simple cycles
+$$
+d_j=c_1+c_{j+1},\qquad j=1,2,3.
+$$
+The shared edge cancels in each sum, so each $d_j$ is a simple quadrilateral. Attach one polygonal disc along each cycle. The complexes have identical labeled physical vertices and edges.
+
+Writing $B_1$ for the common incidence matrix, the unit-cell upper stiffnesses agree exactly as integer matrices:
+$$
+\sum_j d_jd_j^{\mathsf T}
+=3c_1c_1^{\mathsf T}+c_1(c_2+c_3+c_4)^{\mathsf T}+(c_2+c_3+c_4)c_1^{\mathsf T}+\sum_{i=2}^4c_ic_i^{\mathsf T}
+=\sum_i c_ic_i^{\mathsf T}.
+$$
+Hence $\Delta _0=B_1B_1^{\mathsf T}$ and $\Delta _1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}$ agree, including every matrix entry. Therefore every full vertex/edge heat and resolvent matrix, every compressed port, every time derivative, and every directed current transfer function in these degrees agrees. The same holds for $(I+p\Delta _1)$ on every common current modulo $p^k$. The physical Kirchhoff metric graph on the same six positive cables, with common lengths and masses, has identical continuum vertex/edge graph heat data; the additional degree-two cochains are the actual cell operators of the two models.
+
+The vectors $c_i$ have squared norm $3$ and mutual inner products $-1$, so their Gram matrix is $4I_4-\mathbf1\mathbf1^{\mathsf T}$. The vectors $d_j$ have squared norm $4$ and are pairwise orthogonal. Thus the full degree-two heat traces are respectively $1+3e^{-4t}$ and $3e^{-4t}$. Their real Hodge indices are their Euler characteristics, namely $2$ and $1$. They are also the full heat supertraces for every $t$: the degree-zero and degree-one traces agree, while the base complexes have graded spectra $(0,4,4,4)$ and $(4,4,4,4,4,4)$, and the degree-two spectra are as above. In this two-point family, one degree-two trace at any positive time distinguishes the index. Every lower-degree deterministic or randomized observation has the same law under the pair, even adaptively; index testing from only those observations has equal-prior and minimax error $1/2$.
+

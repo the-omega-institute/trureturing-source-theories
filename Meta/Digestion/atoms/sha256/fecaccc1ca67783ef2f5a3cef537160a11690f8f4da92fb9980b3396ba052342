@@ -1,0 +1,13 @@
+**Corollary 66.5 (Extensive index separation with a uniform positive gap).** Let $G$ be a connected unit-conductance graph on $n$ vertices whose vertex Laplacian has first positive eigenvalue at least $\gamma>0$. At each vertex attach a copy of the $K_4$ gadget by identifying one vertex and keeping the other three vertices private. On the same labeled graph form the two complexes using tetrahedral faces at every gadget or quadrilateral faces at every gadget. The full vertex and edge heat matrices agree at every time. The indices differ by $n$, hence by $1/4$ per physical vertex. All degrees have positive spectrum bounded below by $\gamma/(\gamma+4)$ for every $G$ in the family. If the original graph degrees are bounded, the decorated graph degrees are bounded as well.
+
+*Proof.* The boundary identity of Theorem 66.1 holds on each disjoint gadget edge set and sums to give equality of the edge operators. Each gadget contributes one extra tetrahedral face, so the index difference is $n$. To check the spectral gap, separate the two mean-zero satellite coordinates in each gadget. Its three private vertices give eigenvalue $4$ on their mean-zero space. On the remaining coordinates use the base value and the normalized satellite average at each vertex. For an eigenvalue $\lambda$ of the base vertex Laplacian the operator on these two coordinates is
+
+$$
+\begin{pmatrix}
+\lambda+3&-\sqrt3\\
+-\sqrt3&1
+\end{pmatrix}.
+$$
+
+At $\lambda=0$ its eigenvalues are $0$ and $4$. For $\lambda>0$ their product is $\lambda$ and their sum is $\lambda+4$. The smaller root is at least $\lambda/(\lambda+4)\ge\gamma/(\gamma+4)$. In degree two the positive eigenvalues are $4$ by the orthogonal gadget face blocks. The images of the lower adjoint boundary and the upper boundary in degree one are orthogonal. On them the positive spectra come from degrees zero and two respectively by equality of the nonzero singular values of each boundary and its adjoint. The degree bound is the maximum of three and the base bound plus three. This proves the assertion. $\square$
+
