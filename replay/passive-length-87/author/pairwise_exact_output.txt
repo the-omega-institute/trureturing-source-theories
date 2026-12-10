@@ -1,0 +1,5 @@
+m=1: exact moments, W1=1/10, Stieltjes gap=9/265
+m=2: exact moments, W1=1/10, Stieltjes gap=243/1751120
+m=3: exact moments, W1=1/10, Stieltjes gap=2187/1411402720
+m=4: exact moments, W1=1/10, Stieltjes gap=59049/1946929237760
+m=5: exact moments, W1=1/10, Stieltjes gap=4782969/5546801398378240

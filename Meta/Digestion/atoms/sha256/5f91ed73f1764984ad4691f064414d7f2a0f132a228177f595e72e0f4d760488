@@ -1,0 +1,54 @@
+**Theorem 87.2 (Sharp deterministic pairwise exponent).** The exponent $1/(2m-1)$ in Theorem 87.1 cannot be increased, even with access to the complete symmetric response on every positive shift. Under uniform additive raw error at most $\epsilon$, its minimax $W_1$ error has order $\epsilon^{1/(2m-1)}$ for small $\epsilon$. The lower bound applies to adaptive or privately randomized symmetric queries. For $m\ge2$ the lower pairs can lie on one fixed total physical capacity level in the common fixed $m$-branch graph.
+
+*Proof.* Let $p=2m-1$ and choose $\eta_*\in(u,v)$. For sufficiently small $s>0$ put
+
+$$
+ \eta_j(s)=\eta_*+(j-p/2)s,\quad 0\le j\le p,\qquad
+ \sigma_s=\frac{A}{2^{p-1}}\sum_{j=0}^p(-1)^j\binom pj\delta_{\eta_j(s)}.
+ \tag{87.10}
+$$
+
+Its positive and negative parts $\mu_s,\nu_s$ each have mass $A$ and exactly $m$ atoms. They are two physical models with the same $m$ hubs, cable lengths and normalized ground, each branch having strictly positive coefficients. Finite differences annihilate polynomials of degree below $p$, so their moments agree through degree $p-1=2m-2$. The partial-binomial identity $\sum_{j=0}^k(-1)^j\binom pj=(-1)^k\binom{p-1}k$ and (87.2) give exactly
+
+$$
+ W_1(\mu_s,\nu_s)=As.
+ \tag{87.11}
+$$
+
+For $m\ge2$, each measure's first moment is exactly $A\eta_*$, by the even/odd binomial first-moment sums and the centred grid. Equation (87.9) is therefore the same constant $4+2\beta+2bA+A\eta_*$ for both models and for every $s$. For $m=1$ this extra invariance is not asserted.
+
+For the uniform physical mean bound write
+
+$$
+ h(\eta,z)=F-\frac{2G^2}{\eta z^2+\gamma+2F}.
+$$
+
+Its $p$th derivative in $\eta$ is
+
+$$
+ \partial_\eta^ph=(-1)^{p+1}\frac{2p!G^2x^p}{(\eta x+\gamma+2F)^{p+1}}.
+ \tag{87.12}
+$$
+
+Uniformly for $z>0$ and $\eta\in J$, $G\le1/b$ and the denominator is at least $\min(u,\gamma)(1+x)$. Thus this derivative is uniformly bounded. The iterated integral formula for the $p$th finite difference in (87.10) proves
+
+$$
+ \sup_{z>0}|S_{\mu_s}(z)-S_{\nu_s}(z)|\le K s^p.
+$$
+
+On the segment between these positive branch sums, the lead map satisfies
+
+$$
+ \left|\frac{\partial T}{\partial S}\right|
+ =\frac{C^2T^2}{(V+S)^2}\le\beta^{-2},
+$$
+
+because $C\le1/\beta$, $T\le1/P$, $V+S\ge P$ and $P\ge1$. Consequently
+
+$$
+ \sup_{z>0}|T_{\mu_s}(z)-T_{\nu_s}(z)|\le K s^p.
+ \tag{87.13}
+$$
+
+The alternative pair is fixed before any seed or queries. Its midpoint response on every positive shift is a common bounded-error oracle for errors of size $Ks^p/2$. All adaptive rules, with their private seeds coupled, then receive the same history. The loss triangle inequality and (87.11), taking $s$ proportional to $\epsilon^{1/p}$, give the lower bound. This also rules out any larger inverse exponent for the full positive-shift curve. Theorem 87.1 and minimum-distance fitting to the compact fixed-design image give the matching upper bound. $\square$
+

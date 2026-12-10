@@ -1,0 +1,67 @@
+**Theorem 87.1 (Uniform pairwise finite-data modulus).** At any $p=2m-1$ distinct positive shifts $z_1,\ldots,z_p$, there is a constant $K$ depending only on this design and the fixed class such that for every $\mu,\nu\in\mathcal M_m$,
+
+$$
+ W_1(\mu,\nu)\le K\left(\max_i|T_\mu(z_i)-T_\nu(z_i)|\right)^{1/(2m-1)}.
+ \tag{87.4}
+$$
+
+In particular these readings identify every grouped measure exactly. Both measures may vary, their atoms may collide, their positive weights may tend to zero, and their support counts may differ.
+
+*Proof.* Put $\sigma=\mu-\nu$. After cancelling common atoms, write its $n\le2m$ distinct net atoms as $\eta_j$ with nonzero signed weights $w_j$. Its mass is zero. If $n\le1$ it vanishes. For $n\ge2$,
+
+$$
+ f_\sigma(r)=\frac{N(r)}{P_\sigma(r)},\qquad
+ P_\sigma(r)=\prod_{j=1}^n(r+\eta_j),\qquad \deg N\le n-2.
+ \tag{87.5}
+$$
+
+The degree drops because the leading numerator coefficient is $\sum w_j=0$. Let $\epsilon=\max_i|f_\sigma(r(z_i))|$. The factors $P_\sigma(r(z_i))$ are uniformly bounded above using $\eta_j\in J$ and $n\le2m$. Interpolate $N$ from any $n-1$ of these fixed distinct arguments. The corresponding finite interpolation matrices, one for each possible $n$, are fixed and invertible. Every coefficient of $N$ is therefore bounded by $K\epsilon$, uniformly in the unknown supports and their gaps.
+
+Write $P_\sigma=r^n+p_1r^{n-1}+\cdots+p_n$ and $M_\ell=\int\eta^\ell\,d\sigma$. Its coefficients $p_j$ are uniformly bounded. In the formal expansion at infinity,
+
+$$
+ f_\sigma(r)=\sum_{\ell\ge0}(-1)^\ell M_\ell r^{-\ell-1},
+$$
+
+the coefficient of $r^{n-1-\ell}$ in $P_\sigma f_\sigma=N$ is
+
+$$
+ \sum_{j=0}^{\min(n,\ell)}p_j(-1)^{\ell-j}M_{\ell-j},\qquad p_0=1.
+ \tag{87.6}
+$$
+
+Treat missing numerator coefficients, including negative powers, as zero. Starting with $M_0=0$, this triangular recursion proves $|M_\ell|\le K\epsilon$ for $0\le\ell\le2m-1$. Only finitely many uniformly bounded steps are used.
+
+Here is a direct moment-to-transport estimate. Order the net atoms, and let $H(t)=\sigma(({-\infty},t])$. It is zero outside $J$, constant on its $n-1$ atom gaps, and $|H|\le A$. Ignore gaps on which it is zero. There are $d\le n-2$ sign changes between the remaining gaps. Choose one root in the closed interval between each pair of successive nonzero gaps with opposite signs, at their common atom if they meet. Form the degree-$d$ monic polynomial with those roots, adjusting its overall sign so that
+
+$$
+ p_0(t)H(t)=|p_0(t)H(t)|\quad\hbox{almost everywhere}.
+$$
+
+The roots lie in $J$, so all coefficients are uniformly bounded. Integration by parts for this finite atomic measure gives
+
+$$
+ \int t^jH(t)\,dt=-\frac{M_{j+1}}{j+1},\qquad
+ \int|p_0H|=\int p_0H\le K\epsilon.
+ \tag{87.7}
+$$
+
+For $d=0$ this already bounds $W=\int|H|$. If $d\ge1$ and $W>0$, put $h=W/(4Ad)$. Removing the radius-$h$ neighbourhood of each root removes at most $2dhA=W/2$ of the integral of $|H|$. On the remainder $|p_0|\ge h^d$. Hence
+
+$$
+ K\epsilon\ge\frac W2\left(\frac{W}{4Ad}\right)^d,
+ \qquad W^{d+1}\le K'\epsilon.
+ \tag{87.8}
+$$
+
+Since $d+1\le2m-1$, this implies $W\le K\epsilon^{1/(2m-1)}$ for $\epsilon\le1$. The bound $W\le A(v-u)$ handles larger errors. Uniform fixed-shift deembedding in (87.3) now gives (87.4). $\square$
+
+The same proof yields a linear bound for $|\int\eta\,d(\mu-\nu)|$ in the finite data discrepancy. Thus (87.4) concerns the whole grouped capacity measure. It does not assign its slower exponent to the scalar physical total capacity
+
+$$
+ \mathcal E(\mu)=4+2\beta+2bA+\int\eta\,d\mu,
+ \tag{87.9}
+$$
+
+nor to a vector of named hub masses, which boundary data need not determine.
+
