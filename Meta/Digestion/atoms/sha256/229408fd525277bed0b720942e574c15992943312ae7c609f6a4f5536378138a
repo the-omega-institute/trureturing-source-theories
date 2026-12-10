@@ -1,0 +1,58 @@
+**Proposition 482.3 (an exact table removed by the mixed cut).**
+The specified relaxation consisting of IV.255's balances and shared
+pair/loop budgets, all twelve IV.268 rank-two inequalities, the
+full continuous IV.270 spectator-Bloch constraints and IV.271's
+projected common occupations admits the nonnegative table
+$$
+ W=C=\frac18
+ \begin{pmatrix}
+ 0&1&1&4\\0&0&3&1\\2&1&0&1\\0&2&0&0
+ \end{pmatrix}.
+ \tag{482.9}
+$$
+Its row sums are $a=b=(3/4,1/2,1/2,1/4)$ and its column sums
+are $1-a$. Every loop is zero and every shared unordered pair
+mass is at most one. For target sets $01,02,03,12,13,23$,
+the two old cut expressions both take the values
+$4,3,2,2,2,3$, respectively.
+
+Assign all complex loop amplitudes zero. For every $i<k$, writing
+$x=W_{ik}$, $y=W_{ki}$ and
+$r_{ik}=1-(a_i-a_k)^2-x-y$, direct rational arithmetic gives
+$r_{ik}\ge0$ and $r_{ik}^2\ge4xy$. In pair order
+$01,02,03,12,13,23$ the remainders are
+$(13,9,4,8,9,13)/16$, and the squared margins
+$r_{ik}^2-4xy$ are $(169,49,16,16,49,169)/256$.
+This verifies the entire
+continuous constraint
+$(\sqrt{x}+\sqrt{y})^2+(a_i-a_k)^2\le1$ in both modes,
+and hence every rational linear Bloch/spectator cut of IV.271.
+A common occupation table, with occupation columns $00,01,10,11$,
+is
+$$
+ \frac14\begin{pmatrix}
+ 2&1&1&0\\1&1&1&1\\1&1&1&1\\0&1&1&2
+ \end{pmatrix}.
+ \tag{482.10}
+$$
+It is doubly stochastic and has the required two empty-occupation
+sums in each row, proving all projected common-occupation conditions.
+
+Nevertheless, on $A=\{0,1\}$, this relaxed table has
+$$
+ \begin{gathered}
+ S_w^+=S_c^+=9/8,\qquad S_w^-=S_c^-=5/8,\\
+ h_w=h_c=1/4,\quad q=1/2,\quad D_{\rm cut}=7/2,\\
+ S_w^++S_c^+-2=1/4,\qquad
+ D_{\rm cut}-F(1/2)=\sqrt3-1>0.
+ \tag{482.11}
+ \end{gathered}
+$$
+Both old rank-two rows on this cut are saturated at four.
+The new mixed row therefore removes this exact table, proving strict
+strengthening even after all the stated continuous pairwise constraints
+are imposed. No common physical eigenframe for (482.9) is possible.
+Neither the doubly stochastic table alone nor the older projected
+constraints asserted such a realization. This is a relaxation
+obstruction, with no negative full-deficit conclusion for a state.
+

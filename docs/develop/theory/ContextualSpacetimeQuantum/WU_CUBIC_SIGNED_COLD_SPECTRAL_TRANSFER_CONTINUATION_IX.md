@@ -3758,3 +3758,373 @@ $$
 Every split covers its parent, so these bounds prove (481.3) throughout the initial rectangle. The interval computation and independent replay certify the whole physical continuum in (481.1). The proof uses the literal signed deficit (479.2) of [Wu v1, Conjecture 3.14 and equation (3.54)](https://arxiv.org/abs/2610.33686v1). The remaining scope includes variable physical fields away from known regions, the rest of the noncollapsed orbit and the sharp norm/time statement.
 
 ## 追加锚（本行以下为增补区）
+
+## 482. A sharp upper simultaneous-charge profile and mixed signed spectral cuts
+
+This append continues §481 at immutable Theory pin
+`01a30edfd447a84cc9c557d145f9e78c822be673`. Its new content is the
+upper fixed-charge profile below and the simultaneous directed cuts
+that exclude an exact nonphysical transition table. The parity-block
+and determinant calculus is inherited from IV.267 and the rank-two
+volume's §34. The fixed-charge lower minimum follows from [Theory Reference and Control §32B, Theorem 32.4](017_032_REFERENCE_AND_CONTROL.md) and the earlier research
+`wu-cubic-unequal-near-diagonal/rank-two-spectral-reduction.txt`
+already implies the sharp lower profile by its Spin(6) reduction:
+at equal weights its fixed-charge minimum is
+$1+\min_{X_w+X_c=1,\ X_j\ge0}\sum_j h_j^2/X_j
+=1+(|h_w|+|h_c|)^2$,
+with the usual zero conventions. Moreover,
+`wu-unequal-2plus2-closure.txt` already proves the exact global
+single-mode minimization and full-deficit nonnegativity throughout the
+two-mode $2+2$ spectral sector, for every real exponent $s>1$ and
+every finite pair of actual fields. Those are credited prior results;
+no lower-profile or $2+2$ closure priority is claimed here.
+
+Keep ordinary trace, natural logarithms, occupation order
+$00,01,10,11$, and the literal anticommuting jumps
+$J_w=e\otimes I$, $J_c=Z\otimes e$, where
+$e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$.
+For any complex rank-two orthogonal projection $P$, define
+$$
+\begin{gathered}
+ P_j=J_jJ_j^*,\qquad h_j=\operatorname{Tr}(PP_j)-1,
+ \qquad q=|h_w|+|h_c|,\\
+ D_j=\|[P,J_j]\|_{\rm HS}^2,\qquad D_{\rm cut}=D_w+D_c,\\
+ S_j^+=\|PJ_j(I-P)\|_{\rm HS}^2,\qquad
+ S_j^-=\|(I-P)J_jP\|_{\rm HS}^2.
+ \tag{482.1}
+\end{gathered}
+$$
+These charges are occupations of the spectral cut, not density
+occupations or marginal eigenvalues. The CAR give exactly
+$S_j^++S_j^-=D_j$ and $S_j^+-S_j^-=2h_j$.
+
+**Theorem 482.1 (sharp upper profile at both prescribed charges).**
+The charge domain is precisely $q\le1$, and
+$$
+ D_{\rm cut}\le F(q):=
+ \begin{cases}
+ 4+2q^2-2\sqrt3\,q,&0\le q\le1/\sqrt3,\\
+ 3-q^2,&1/\sqrt3\le q\le1.
+ \end{cases}
+ \tag{482.2}
+$$
+For every prescribed real pair $(h_w,h_c)$ in that diamond there
+is a physical rank-two projection attaining (482.2). There is no
+reality, parity, temperature or two-block hypothesis.
+
+**Proof.** In row order $(00,11)\mid(01,10)$ write
+$$
+ H=2P-I=
+ \begin{pmatrix}uI+A&B\\ B^*&-uI+C\end{pmatrix},
+ \qquad A=A^*,\ C=C^*,\quad \operatorname{Tr}A=\operatorname{Tr}C=0.
+$$
+The diagonal equations of $H^2=I$ give $A^2=C^2=v^2I$,
+$v\ge0$, and compression gives $|u|+v\le1$. If
+$a_z=A_{00}$ and $c_z=C_{00}$, then
+$$
+ h_w=(a_z+c_z)/2,\quad h_c=(a_z-c_z)/2,\quad
+ q=\max(|a_z|,|c_z|)\le v\le1.
+$$
+The literal signed expansion in IV.267.3, equivalently direct
+multiplication by $\sum_j(K_{J_j}+K_{J_j^*})$, gives
+$$
+ \begin{aligned}
+ D_{\rm cut}&=2+2u^2-\operatorname{Re}\det B,\\
+ BB^*&=(1-u^2-v^2)I-2uA,\\
+ |\det B|&=\sqrt{(1-u^2-v^2)^2-4u^2v^2}.
+ \end{aligned}
+ \tag{482.3}
+$$
+Here $K_J(Y)=\{J^*J,Y\}/2-J^*YJ$. The determinant squared
+decreases with $v^2$ on the admissible interval, since its derivative
+is $-2(1+u^2-v^2)\le0$. Thus
+$$
+ D_{\rm cut}\le2+2u^2+
+ \sqrt{(1-u^2-q^2)^2-4u^2q^2},\qquad
+ 0\le u^2\le(1-q)^2.
+ \tag{482.4}
+$$
+With $z=1+q^2-u^2$ this is
+$4+2q^2-2z+\sqrt{z^2-4q^2}$ on $2q\le z\le1+q^2$.
+For $q>0$ its derivative in $z$ is
+$-2+z/\sqrt{z^2-4q^2}$, so the maximum is at
+$z=4q/\sqrt3$ when $q\le1/\sqrt3$, and at $z=1+q^2$
+otherwise. At $q=0$ the bound is $3+u^2\le4$.
+This proves (482.2).
+
+For attainment choose $u\ge0$ with
+$u^2=1+q^2-4q/\sqrt3$ on the first branch and $u=0$ on
+the second. Put
+$$
+ E=uI+qZ,\qquad
+ B=\operatorname{diag}\!\left(
+ \sqrt{1-(u+q)^2},-\sqrt{1-(u-q)^2}\right),\qquad
+ H=\begin{pmatrix}E&B\\B^*&-E\end{pmatrix}.
+ \tag{482.5}
+$$
+One has $u+q\le1$, so the roots are real; $H^2=I$,
+$\operatorname{Tr}H=0$ and $\det B\le0$ give equality.
+Independently conjugate the even and odd row planes by
+$U_e,U_o\in SU(2)$. The traceless diagonal blocks still have
+radius $q$, while their $00$ entries can be chosen as
+$h_w+h_c$ and $h_w-h_c$, respectively. Both lie in $[-q,q]$.
+The cross block becomes $U_eBU_o^*$, preserving its determinant
+and hence $D_{\rm cut}$. Therefore $P=(I+H)/2$ attains the bound
+at every prescribed pair, including $q=0,1$. $\square$
+
+**Corollary 482.2 (all mixed directions).** Independently for
+$\varepsilon_w,\varepsilon_c\in\{+1,-1\}$,
+$$
+ S_w^{\varepsilon_w}+S_c^{\varepsilon_c}
+ \le\frac{F(q)}2+\varepsilon_wh_w+\varepsilon_ch_c\le2.
+ \tag{482.6}
+$$
+The same upper-profile attainer realizes the first bound in all four
+directions at every charge pair. The difference $4-2q-F(q)$ is
+$2q(\sqrt3-1-q)$ on the first branch and $(1-q)^2$ on the second;
+it is positive for $0<q<1$. Combining this with
+$\varepsilon_wh_w+\varepsilon_ch_c\le q$ proves all
+four inequalities
+$$
+ S_w^++S_c^+\le2,\quad S_w^++S_c^-\le2,\quad
+ S_w^-+S_c^+\le2,\quad S_w^-+S_c^-\le2
+ \tag{482.7}
+$$
+hold, strictly in the interior $0<q<1$. The constant is sharp:
+the parity projections attain it at $q=0$.
+
+For any common complex eigenframe let
+$W^j_{ik}=|\langle\psi_i,J_j\psi_k\rangle|^2$, target first.
+For every two-element target set $A$, apply (482.7) to
+$P_A=\sum_{i\in A}|\psi_i\rangle\langle\psi_i|$, using
+$S_j^+(A)=\sum_{i\in A,k\notin A}W^j_{ik}$ and
+$S_j^-(A)=\sum_{i\in A,k\notin A}W^j_{ki}$.
+Thus all mixed directions hold on all six cuts; complementing
+$A$ reverses both signs. This imposes no two-block restriction.
+It also refines the older IV.267–268 bound to
+$$
+ 2S_w^++D_c\le F(q)+2h_w\le4.
+ \tag{482.8}
+$$
+On IV.268.3's sharp-slope family,
+$h_w=1-2p$, $h_c=0$ and $D_{\rm cut}=3-h_w^2$ near $p=0$,
+so its old left side is exactly $4-4p^2$. The new profile preserves
+the old sharp linear slope and resolves its quadratic slack.
+
+**Proposition 482.3 (an exact table removed by the mixed cut).**
+The specified relaxation consisting of IV.255's balances and shared
+pair/loop budgets, all twelve IV.268 rank-two inequalities, the
+full continuous IV.270 spectator-Bloch constraints and IV.271's
+projected common occupations admits the nonnegative table
+$$
+ W=C=\frac18
+ \begin{pmatrix}
+ 0&1&1&4\\0&0&3&1\\2&1&0&1\\0&2&0&0
+ \end{pmatrix}.
+ \tag{482.9}
+$$
+Its row sums are $a=b=(3/4,1/2,1/2,1/4)$ and its column sums
+are $1-a$. Every loop is zero and every shared unordered pair
+mass is at most one. For target sets $01,02,03,12,13,23$,
+the two old cut expressions both take the values
+$4,3,2,2,2,3$, respectively.
+
+Assign all complex loop amplitudes zero. For every $i<k$, writing
+$x=W_{ik}$, $y=W_{ki}$ and
+$r_{ik}=1-(a_i-a_k)^2-x-y$, direct rational arithmetic gives
+$r_{ik}\ge0$ and $r_{ik}^2\ge4xy$. In pair order
+$01,02,03,12,13,23$ the remainders are
+$(13,9,4,8,9,13)/16$, and the squared margins
+$r_{ik}^2-4xy$ are $(169,49,16,16,49,169)/256$.
+This verifies the entire
+continuous constraint
+$(\sqrt{x}+\sqrt{y})^2+(a_i-a_k)^2\le1$ in both modes,
+and hence every rational linear Bloch/spectator cut of IV.271.
+A common occupation table, with occupation columns $00,01,10,11$,
+is
+$$
+ \frac14\begin{pmatrix}
+ 2&1&1&0\\1&1&1&1\\1&1&1&1\\0&1&1&2
+ \end{pmatrix}.
+ \tag{482.10}
+$$
+It is doubly stochastic and has the required two empty-occupation
+sums in each row, proving all projected common-occupation conditions.
+
+Nevertheless, on $A=\{0,1\}$, this relaxed table has
+$$
+ \begin{gathered}
+ S_w^+=S_c^+=9/8,\qquad S_w^-=S_c^-=5/8,\\
+ h_w=h_c=1/4,\quad q=1/2,\quad D_{\rm cut}=7/2,\\
+ S_w^++S_c^+-2=1/4,\qquad
+ D_{\rm cut}-F(1/2)=\sqrt3-1>0.
+ \tag{482.11}
+ \end{gathered}
+$$
+Both old rank-two rows on this cut are saturated at four.
+The new mixed row therefore removes this exact table, proving strict
+strengthening even after all the stated continuous pairwise constraints
+are imposed. No common physical eigenframe for (482.9) is possible.
+Neither the doubly stochastic table alone nor the older projected
+constraints asserted such a realization. This is a relaxation
+obstruction, with no negative full-deficit conclusion for a state.
+
+**Four-level consequence with the physical coefficients.** Keep
+the full original functional (479.1)–(479.3): for
+$1\le r\le R<\infty$, $t_w=r$, $t_c=R$,
+$D=d_r\otimes d_R$, $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$,
+$G_0=D^{1/6}$, $X\succeq0$, $M=G_0XG_0$ and
+$T=\operatorname{Tr}M^3$, with $0\log0=0$,
+$$
+ \begin{aligned}
+ L_j&=\frac2{1+t_j^3}K_{J_j}
+       +\frac{2t_j^3}{1+t_j^3}K_{J_j^*},\\
+ \mathcal E_j(M)&=\frac98\operatorname{Tr}
+       (M^2G_0L_j(X)G_0)
+       =\sum_{i,k}C_{t_j}(x_i,x_k)W^j_{ik},\\
+ C_t(a,b)&=\gamma_t(ta-b)^2(ta+b),\qquad
+ \gamma_t=\frac9{4(1+t^3)},\\
+ \Delta(M)&=\sum_j\mathcal E_j(M)-\alpha(R)H_D(M),\qquad
+ \alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\quad
+ \alpha(1)=\frac12,\\
+ H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T
+          -\operatorname{Tr}(M^3\log D).
+ \end{aligned}
+ \tag{482.12}
+$$
+Both gains, the CAR sign and the common cap $3\log R$ remain physical.
+For $T>0$ the density is exactly $\rho=M^3/T$, with spectrum
+$x_i^3/T$, and its deficit is $\Delta(M)/T$.
+
+The symmetric cubic-difference coefficient is
+$c_t=\gamma_t t(t+1)/2=9t/[8(t^2-t+1)]$, so $c_r\ge c_R>0$.
+Using the inherited lower profile and $D_w\ge2|h_w|$ gives
+$$
+ c_rD_w+c_RD_c\ge
+ c_R(1+q^2)+2(c_r-c_R)|h_w|.
+ \tag{482.13}
+$$
+For an arbitrary sorted four-root spectrum
+$0\le x_0\le x_1\le x_2\le x_3$, take its upper rank-two
+spectral projection $P$, and put $d=x_2-x_1$. The actual symmetric
+component of the energy satisfies
+$$
+ \begin{aligned}
+ \mathcal E_{\rm sym}(M)
+ &:=\sum_{j,i,k}c_{t_j}(x_i-x_k)^2(x_i+x_k)W^j_{ik}\\
+ &\ge d^2(x_2+x_1)
+       \left[c_R(1+q^2)+2(c_r-c_R)|h_w|\right].
+ \end{aligned}
+ \tag{482.14}
+$$
+Indeed each crossing has high root at least $x_2$ and low root at
+most $x_1$; $(a-b)^2(a+b)$ increases with $a$ and decreases with
+$b$ for $a\ge b\ge0$. Sum both crossing directions; the within-cut
+terms are nonnegative. Ties give $d=0$ for every chosen
+cut. This deduction uses the older lower profile, rather than
+asserting a new lower orientation minimum. At actual odds $(2,16)$,
+$c_r=3/4$, $c_R=18/241$, while
+$\gamma_r=1/4$, $\gamma_R=9/16388$ and
+$\alpha=255/(1456\log2)$. Dividing (482.14) by $T>0$ gives
+the corresponding density-normalized symmetric-energy bound.
+
+For precision, the complete physical cell decomposes exactly as
+$$
+ \begin{aligned}
+ C_t(a,b)={}&c_t(a-b)^2(a+b)+e_t(a-b)^3
+              +a_t^0(a^3+b^3)+b_t^0(a^3-b^3),\\
+ e_t={}&\gamma_t t(t-1)/6,\qquad
+ a_t^0=\gamma_t(t^3+1)/2-c_t,\qquad
+ b_t^0=\gamma_t(t^3-1)/2-e_t.
+ \end{aligned}
+ \tag{482.15}
+$$
+Thus (482.14) bounds a genuine component of the four-level energy.
+The directed cubic term, occupation fields and full entropy in
+(482.12) still require joint control; neither (482.14) nor exclusion
+of (482.9) proves the unrestricted separated-odds deficit nonnegative.
+
+**Corollary 482.4 (quadratic separation at the Gibbs spectrum).**
+The negative relaxed Gibbs-spectrum witness of IV.275.1 is excluded
+by the upper branch of (482.2) with exact gap $529/160000$.
+More generally, keep the affine tables of (275.2), with
+$t=1/8+z/2$, for $1/12\le z<1/4$. The same physical cut excludes
+each such table.
+
+*Proof.* For $A=\{0,2\}$ the row sums and crossed entries give
+$$
+\begin{gathered}
+h_w=z-1,\qquad h_c=1/8-3z/2,\qquad
+D_w=2-2z,\qquad D_c=z+1/4,\\
+q=7/8+z/2,\qquad
+D_w+D_c=9/4-z=4-2q.
+\end{gathered}
+\tag{482.16}
+$$
+Here $q>1/\sqrt3$. The difference between the displayed cut mass
+and its physical upper bound is
+$$
+(D_w+D_c)-(3-q^2)=(1-q)^2=(1-4z)^2/64.
+\tag{482.17}
+$$
+At the original $z=27/200$, this equals $529/160000$.
+The true Gibbs-spectrum constants cancel against their diagonal Gibbs
+values. With roots $(2,1,1/8,1/16)$, the Gibbs empty occupation vectors
+in this order are $(0,1,0,1)$ and $(0,0,1,1)$. Subtract their row-field
+changes from the directed energy and divide by cubic mass
+$36873/4096$. The relaxed score in this family is
+$(1014343z-188416)/3491365072$, giving the value in IV.275.3 at
+$z=27/200$. The separation uses the quadratic term in the physical
+cut. IV.276 supplies a separate saturation constraint on this witness.
+$\square$
+
+At fixed signs of $h_w,h_c$, the two physical points $(q,D_{\rm cut})$
+equal to $(0,4)$ and $(1,2)$ have their full line segment in the convex
+hull. Hence all globally valid affine inequalities in these two
+coordinates hold on that segment. For an actual charge interval
+in the upper branch of (482.2), the tangent with rational parameter
+$q_0$ supplies the necessary affine row
+$$
+D_{\rm cut}\le3+q_0^2-2q_0q.
+\tag{482.18}
+$$
+Its excess over the exact branch is $(q-q_0)^2$. At
+$q_0=377/400$ it gives the exact gap in Corollary 482.4 while
+retaining rational coefficients.
+
+**Verification and attribution.** The supplied proof and exact replay
+are `proof.txt` and `rank_two_profile.py` in
+`petz-correlation-and-mps-band-dec10/wu` in the persistent
+crossdomain research tree.
+This publication review read the pinned Theory sections, checked the
+continuum optimization and arbitrary-charge attainment, and freshly
+ran the byte-identical replay with exit zero. Its JSON output exactly
+reproduced the supplied record. A separate Fraction/SymPy check in
+`wu-cut-publication/independent-check.py` verified the general attainer
+algebra, all six target sets and four directions, the old continuous
+constraints, the full physical cell decomposition and (482.14) on
+the same four-level physical fixture.
+
+The exact Gibbs-spectrum evaluation and the charge interval transfer have SHA-256 cda5b6292c88cd0cd2de28bcf459fce819e95c81b2d8b7531223247c66cdd8ef in the persistent research proof.
+
+The original replay also evaluates a nonparity complex physical frame
+with roots $(1/32,1/8,1/2,1)$, actual density spectrum
+$(1,64,4096,32768)/36929$ and odds $(2,16)$. Its mode energies agree
+exactly with the original $9/8$ generator formula, and its normalized
+full deficit has a 192-bit Arb enclosure strictly inside
+$(1.1604543814337897,1.1604543814337899)$. This is one physical
+convention check, without a uniform positivity assertion.
+
+Jinsong Wu retains attribution for the signed model, original
+functional, sharp one-mode theorem and Conjecture 3.14 in
+[Wu v1](https://arxiv.org/abs/2610.33686v1). The new deductions are
+the explicit upper simultaneous-charge profile, its attained mixed
+cuts and the exact relaxation obstruction. The physical parity
+reduction of §34, IV.255's budgets, IV.267–271's constraints and the
+prior Spin(6)/$2+2$ results retain their attribution and scope.
+The unrestricted three- and four-level separated-odds problem and
+the full sharp norm/time conjecture remain open. This is ordinary
+mathematical proof with exact replay, with no Lean/kernel or official
+acceptance claim.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,133 @@
+**Proposition 482.3 (an exact table removed by the mixed cut).**
+The specified relaxation consisting of IV.255's balances and shared
+pair/loop budgets, all twelve IV.268 rank-two inequalities, the
+full continuous IV.270 spectator-Bloch constraints and IV.271's
+projected common occupations admits the nonnegative table
+$$
+ W=C=\frac18
+ \begin{pmatrix}
+ 0&1&1&4\\0&0&3&1\\2&1&0&1\\0&2&0&0
+ \end{pmatrix}.
+ \tag{482.9}
+$$
+Its row sums are $a=b=(3/4,1/2,1/2,1/4)$ and its column sums
+are $1-a$. Every loop is zero and every shared unordered pair
+mass is at most one. For target sets $01,02,03,12,13,23$,
+the two old cut expressions both take the values
+$4,3,2,2,2,3$, respectively.
+
+Assign all complex loop amplitudes zero. For every $i<k$, writing
+$x=W_{ik}$, $y=W_{ki}$ and
+$r_{ik}=1-(a_i-a_k)^2-x-y$, direct rational arithmetic gives
+$r_{ik}\ge0$ and $r_{ik}^2\ge4xy$. In pair order
+$01,02,03,12,13,23$ the remainders are
+$(13,9,4,8,9,13)/16$, and the squared margins
+$r_{ik}^2-4xy$ are $(169,49,16,16,49,169)/256$.
+This verifies the entire
+continuous constraint
+$(\sqrt{x}+\sqrt{y})^2+(a_i-a_k)^2\le1$ in both modes,
+and hence every rational linear Bloch/spectator cut of IV.271.
+A common occupation table, with occupation columns $00,01,10,11$,
+is
+$$
+ \frac14\begin{pmatrix}
+ 2&1&1&0\\1&1&1&1\\1&1&1&1\\0&1&1&2
+ \end{pmatrix}.
+ \tag{482.10}
+$$
+It is doubly stochastic and has the required two empty-occupation
+sums in each row, proving all projected common-occupation conditions.
+
+Nevertheless, on $A=\{0,1\}$, this relaxed table has
+$$
+ \begin{gathered}
+ S_w^+=S_c^+=9/8,\qquad S_w^-=S_c^-=5/8,\\
+ h_w=h_c=1/4,\quad q=1/2,\quad D_{\rm cut}=7/2,\\
+ S_w^++S_c^+-2=1/4,\qquad
+ D_{\rm cut}-F(1/2)=\sqrt3-1>0.
+ \tag{482.11}
+ \end{gathered}
+$$
+Both old rank-two rows on this cut are saturated at four.
+The new mixed row therefore removes this exact table, proving strict
+strengthening even after all the stated continuous pairwise constraints
+are imposed. No common physical eigenframe for (482.9) is possible.
+Neither the doubly stochastic table alone nor the older projected
+constraints asserted such a realization. This is a relaxation
+obstruction, with no negative full-deficit conclusion for a state.
+
+**Four-level consequence with the physical coefficients.** Keep
+the full original functional (479.1)–(479.3): for
+$1\le r\le R<\infty$, $t_w=r$, $t_c=R$,
+$D=d_r\otimes d_R$, $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$,
+$G_0=D^{1/6}$, $X\succeq0$, $M=G_0XG_0$ and
+$T=\operatorname{Tr}M^3$, with $0\log0=0$,
+$$
+ \begin{aligned}
+ L_j&=\frac2{1+t_j^3}K_{J_j}
+       +\frac{2t_j^3}{1+t_j^3}K_{J_j^*},\\
+ \mathcal E_j(M)&=\frac98\operatorname{Tr}
+       (M^2G_0L_j(X)G_0)
+       =\sum_{i,k}C_{t_j}(x_i,x_k)W^j_{ik},\\
+ C_t(a,b)&=\gamma_t(ta-b)^2(ta+b),\qquad
+ \gamma_t=\frac9{4(1+t^3)},\\
+ \Delta(M)&=\sum_j\mathcal E_j(M)-\alpha(R)H_D(M),\qquad
+ \alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\quad
+ \alpha(1)=\frac12,\\
+ H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T
+          -\operatorname{Tr}(M^3\log D).
+ \end{aligned}
+ \tag{482.12}
+$$
+Both gains, the CAR sign and the common cap $3\log R$ remain physical.
+For $T>0$ the density is exactly $\rho=M^3/T$, with spectrum
+$x_i^3/T$, and its deficit is $\Delta(M)/T$.
+
+The symmetric cubic-difference coefficient is
+$c_t=\gamma_t t(t+1)/2=9t/[8(t^2-t+1)]$, so $c_r\ge c_R>0$.
+Using the inherited lower profile and $D_w\ge2|h_w|$ gives
+$$
+ c_rD_w+c_RD_c\ge
+ c_R(1+q^2)+2(c_r-c_R)|h_w|.
+ \tag{482.13}
+$$
+For an arbitrary sorted four-root spectrum
+$0\le x_0\le x_1\le x_2\le x_3$, take its upper rank-two
+spectral projection $P$, and put $d=x_2-x_1$. The actual symmetric
+component of the energy satisfies
+$$
+ \begin{aligned}
+ \mathcal E_{\rm sym}(M)
+ &:=\sum_{j,i,k}c_{t_j}(x_i-x_k)^2(x_i+x_k)W^j_{ik}\\
+ &\ge d^2(x_2+x_1)
+       \left[c_R(1+q^2)+2(c_r-c_R)|h_w|\right].
+ \end{aligned}
+ \tag{482.14}
+$$
+Indeed each crossing has high root at least $x_2$ and low root at
+most $x_1$; $(a-b)^2(a+b)$ increases with $a$ and decreases with
+$b$ for $a\ge b\ge0$. Sum both crossing directions; the within-cut
+terms are nonnegative. Ties give $d=0$ for every chosen
+cut. This deduction uses the older lower profile, rather than
+asserting a new lower orientation minimum. At actual odds $(2,16)$,
+$c_r=3/4$, $c_R=18/241$, while
+$\gamma_r=1/4$, $\gamma_R=9/16388$ and
+$\alpha=255/(1456\log2)$. Dividing (482.14) by $T>0$ gives
+the corresponding density-normalized symmetric-energy bound.
+
+For precision, the complete physical cell decomposes exactly as
+$$
+ \begin{aligned}
+ C_t(a,b)={}&c_t(a-b)^2(a+b)+e_t(a-b)^3
+              +a_t^0(a^3+b^3)+b_t^0(a^3-b^3),\\
+ e_t={}&\gamma_t t(t-1)/6,\qquad
+ a_t^0=\gamma_t(t^3+1)/2-c_t,\qquad
+ b_t^0=\gamma_t(t^3-1)/2-e_t.
+ \end{aligned}
+ \tag{482.15}
+$$
+Thus (482.14) bounds a genuine component of the four-level energy.
+The directed cubic term, occupation fields and full entropy in
+(482.12) still require joint control; neither (482.14) nor exclusion
+of (482.9) proves the unrestricted separated-odds deficit nonnegative.
+
