@@ -1,0 +1,22 @@
+**Theorem 197.1 (Sparse recurrent transport).** With extended directed shortest-path distances, including the empty path,
+
+$$
+D_j(n)\downarrow h_j:=\min_i\{d_i+\operatorname{dist}_{\Delta}(i,j)\}.
+\tag{197.7}
+$$
+
+Every $h_j$ is finite and $\min_j D_j(n)=m:=\min_i d_i$ at every time. If $\mu$ denotes arithmetic mean and $h^0=h-\mu(h)\mathbf1$, then
+
+$$
+\left\|A(n)-\mu(A(n))\mathbf1-C(n)+\mu(C(n))\mathbf1-P_nh^0\right\|_\infty\longrightarrow0.
+\tag{197.8}
+$$
+
+Actual projective tracking holds exactly when every vertex is zero-$\Delta$ reachable from $\{i:d_i=m\}$. Tracking from every finite input row holds exactly when the zero graph is strongly connected; this does not assert physical reachability of every finite row. If $d$ and all finite $\Delta$ entries belong to an effective ordered field $K$, the limit is computed by finite exact shortest-path arithmetic retaining the infinite entries. There is no atlas premise or general rate assertion.
+
+*Proof.* The zero diagonal in (197.5) makes each coordinate nonincreasing. Nonnegative slacks preserve the lower bound $m$ and a coordinate attaining $m$ remains there. Thus all coordinates have finite limits $\ell_j$. For finite $\Delta_{ij}$ choose $n_k\to\infty$ with finite $a_{ij}(n_k)\to\Delta_{ij}$. Equation (197.5) gives $\ell_j\le\ell_i+\Delta_{ij}$. Iterating along finite paths and using $\ell_i\le d_i$ gives $\ell_j\le h_j$.
+
+Conversely $h\le d$ and $h_j\le h_i+\Delta_{ij}$. If $D(n)\ge h$, every candidate in (197.5) is at least $h_j$; an infinite candidate satisfies this automatically. Induction gives $D(n)\ge h$, proving (197.7). Nonnegative cycles can be removed, so a finite shortest path has at most $d-1$ edges. Its value equals $m$ precisely for a zero path from an initial minimum. If the zero graph is not strongly connected, put $d_i=0$ at a vertex unable to reach some $j$, and put all other entries equal to one; then $h_j>0$. This proves both reachability assertions. Centering and undoing $P_n$ give (197.8); permutations preserve the norm of $h^0$, proving the tracking equivalence. Finite shortest paths prove the field assertion. $\square$
+
+Physical differences need not converge when $P_n$ varies. It is the transported discrepancy that converges monotonically. Payoffs in $K$ alone do not establish that the recurrent minima belong to $K$.
+

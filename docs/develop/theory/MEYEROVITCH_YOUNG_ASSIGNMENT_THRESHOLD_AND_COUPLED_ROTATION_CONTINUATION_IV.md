@@ -920,3 +920,393 @@ The audit reads the researcher's `proof.txt` and `replay.py` without changing th
 Unrestricted Q6.1, general field membership, completeness of finite face certificates, existence of arbitrary recurrent atlases, and reachability of a specified occupation by **arbitrary** infinite Alice words are not settled by this section. In particular the fixed-suffix arithmetic obstruction is not a new obstruction to the original closed-cap value problem.
 
 ## 追加锚（本行以下为增补区）
+
+## 197. Sparse physical support, recurrent permutation transport and the projected occupation
+
+This draft continues §196 at Theory source pin `d84a0912f6f5aa0cee8dabf015d5a3cf171b1ce5`. It extends its conditional attraction theorem to actual sparse Bob support at every physical step, with a supplied time-dependent tight assignment sequence. It also gives a nonatomic primitive sparse game using the original §195 rotation matrices. No finite atlas is a hypothesis of the abstract theorem, and no earlier manuscript bytes or conclusions are changed.
+
+Alice still fixes one whole legal physical word before Bob chooses a whole legal responding walk. Bob retains his physical vertex and has a free terminal vertex. Occupations below keep the prescribed actual prefix. The original exact-value and field-membership questions for arbitrary primitive graph pairs remain those of Meyerovitch and Young, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6).
+
+### 197.1. Actual infinite entries and complete-prefix feasibility
+
+Let both physical graphs be finite and primitive, with $d$ Bob states and finite physical edge-pair payoffs. Define $M_e(i,j)$ as the minimum over actual parallel Bob edges $i\to j$, and set it to $+\infty$ if there is no such edge. The literal prescribed-start row is zero at that start and infinite elsewhere. At each complete physical prefix its update and free-endpoint payoff are
+
+$$
+F_e(S)_j=\min_i\{S_i+M_e(i,j)\},\qquad W(S)=\min_j S_j.
+\tag{197.1}
+$$
+
+Splitting whole responding walks at their last edge proves this identity. In particular it does not restart Bob, insert transitions, or change the offline order of optimization.
+
+Choose a positive integer $L$ for which Bob's $L$th Boolean adjacency power is everywhere positive. After any legal physical prefix of length at least $L$, all literal endpoint scores are finite, for every prescribed Bob start. This follows from actual responding paths and finite paired payoffs, independently of the fixed Alice letters. The prefix and the proposed suffix must be legal as one complete Alice walk; its actual cost and duration are retained.
+
+If $p_-,p_+$ are the least and greatest physical payoffs, every actual row, and every trajectory from a finite virtual row, satisfies after $L$ steps
+
+$$
+\min A(n-L)+Lp_-\le A_j(n)\le\min A(n-L)+Lp_+,
+\qquad \operatorname{osc} A(n)\le L(p_+-p_-).
+\tag{197.2}
+$$
+
+For the upper bound, choose a least-score predecessor at time $n-L$ and one actual length-$L$ Bob path to each destination. Every response gives the lower bound on its final $L$ edges. Thus eventual compactness of centered rows follows at original physical times; this argument does not block the dynamics.
+
+### 197.2. Extended recurrent slacks in moving coordinates
+
+After a complete feasible prefix let $A(0)$ be the finite actual row. Fix one legal infinite physical Alice suffix $e_n$ and a finite reference trajectory $C(n+1)=F_{e_n}(C(n))$. Supply tight permutations from sources to destinations satisfying
+
+$$
+C_{\sigma_n(i)}(n+1)=C_i(n)+M_{e_n}(i,\sigma_n(i))\qquad\text{for every }i,n.
+\tag{197.3}
+$$
+
+These permutations are additional data, not a consequence of primitivity alone. They may vary with time. Set $P_0=\mathrm{id}$, $P_{n+1}=\sigma_n\circ P_n$, and use the convention $(Pz)_{P(i)}=z_i$. Define
+
+$$
+\begin{aligned}
+d_i&=A_i(0)-C_i(0),\\
+D_i(n)&=A_{P_n(i)}(n)-C_{P_n(i)}(n),\\
+a_{ij}(n)&=C_{P_n(i)}(n)+M_{e_n}(P_n(i),P_{n+1}(j))
+                         -C_{P_{n+1}(j)}(n+1).
+\end{aligned}
+\tag{197.4}
+$$
+
+Only finite reference quantities are subtracted. Thus missing transitions give actual $+\infty$, $a_{ij}(n)\ge0$, $a_{ii}(n)=0$, and relabelling the literal update gives exactly
+
+$$
+D_j(n+1)=\min_i\{D_i(n)+a_{ij}(n)\}.
+\tag{197.5}
+$$
+
+Assume the supplied extended recurrent matrix satisfies
+
+$$
+\Delta_{ij}\in[0,+\infty],\qquad
+a_{ij}(n)\ge\Delta_{ij}\quad\text{for every }n,\qquad
+\liminf_{n\to\infty}a_{ij}(n)=\Delta_{ij}.
+\tag{197.6}
+$$
+
+A finite minimum must recur arbitrarily late, and its recurrence need not be simultaneous with other entries. An infinite $\Delta_{ij}$ means absence at every suffix time. Global infima without recurrence, or a liminf without the all-time lower bound, do not give this hypothesis. Known finite exceptions may first be included in the actual/reference prefix, with the data recomputed for the remaining suffix.
+
+**Theorem 197.1 (Sparse recurrent transport).** With extended directed shortest-path distances, including the empty path,
+
+$$
+D_j(n)\downarrow h_j:=\min_i\{d_i+\operatorname{dist}_{\Delta}(i,j)\}.
+\tag{197.7}
+$$
+
+Every $h_j$ is finite and $\min_j D_j(n)=m:=\min_i d_i$ at every time. If $\mu$ denotes arithmetic mean and $h^0=h-\mu(h)\mathbf1$, then
+
+$$
+\left\|A(n)-\mu(A(n))\mathbf1-C(n)+\mu(C(n))\mathbf1-P_nh^0\right\|_\infty\longrightarrow0.
+\tag{197.8}
+$$
+
+Actual projective tracking holds exactly when every vertex is zero-$\Delta$ reachable from $\{i:d_i=m\}$. Tracking from every finite input row holds exactly when the zero graph is strongly connected; this does not assert physical reachability of every finite row. If $d$ and all finite $\Delta$ entries belong to an effective ordered field $K$, the limit is computed by finite exact shortest-path arithmetic retaining the infinite entries. There is no atlas premise or general rate assertion.
+
+*Proof.* The zero diagonal in (197.5) makes each coordinate nonincreasing. Nonnegative slacks preserve the lower bound $m$ and a coordinate attaining $m$ remains there. Thus all coordinates have finite limits $\ell_j$. For finite $\Delta_{ij}$ choose $n_k\to\infty$ with finite $a_{ij}(n_k)\to\Delta_{ij}$. Equation (197.5) gives $\ell_j\le\ell_i+\Delta_{ij}$. Iterating along finite paths and using $\ell_i\le d_i$ gives $\ell_j\le h_j$.
+
+Conversely $h\le d$ and $h_j\le h_i+\Delta_{ij}$. If $D(n)\ge h$, every candidate in (197.5) is at least $h_j$; an infinite candidate satisfies this automatically. Induction gives $D(n)\ge h$, proving (197.7). Nonnegative cycles can be removed, so a finite shortest path has at most $d-1$ edges. Its value equals $m$ precisely for a zero path from an initial minimum. If the zero graph is not strongly connected, put $d_i=0$ at a vertex unable to reach some $j$, and put all other entries equal to one; then $h_j>0$. This proves both reachability assertions. Centering and undoing $P_n$ give (197.8); permutations preserve the norm of $h^0$, proving the tracking equivalence. Finite shortest paths prove the field assertion. $\square$
+
+Physical differences need not converge when $P_n$ varies. It is the transported discrepancy that converges monotonically. Payoffs in $K$ alone do not establish that the recurrent minima belong to $K$.
+
+### 197.3. The closed cap and the exact physical projection test
+
+Assume additionally the all-original-edges cap
+
+$$
+\mu(F_eS)-\mu(S)\le\Lambda+U(\operatorname{dst}e)-U(\operatorname{src}e)
+\quad\text{for all finite }S\text{ and every physical }e,
+\tag{197.9}
+$$
+
+with equality along $C$. Finite-cost assignments still prove their usual column-sum inequalities with sparse matrices. Since means are permutation invariant, the nonnegative total actual suffix loss is exactly
+
+$$
+\sum_{n\ge0}\left[\Lambda+U(v_{n+1})-U(v_n)
+-\mu(A(n+1))+\mu(A(n))\right]=\mu(d)-\mu(h).
+\tag{197.10}
+$$
+
+Each summand is $\mu(D(n))-\mu(D(n+1))$, so this is the exact min-plus difference telescope. It is a suffix total, with the prefix already retained in $A(0)$. Bounded spread and reference equality give $W=N\Lambda+O(1)$ at every sufficiently large physical horizon, including the prefix. Applying the upper cap after the initial $L$ edges of arbitrary words gives the matching global bound. Thus the original value is $\Lambda$, including equality at the closed cap. Finite total loss need not mean eventual exact tightness.
+
+**Corollary 197.2 (Lifted and physical occupations).** Let $x_n=C(n)-\mu(C(n))\mathbf1$. If the reference empirical measures of $(e_n,x_n,P_n)$ converge to $\nu$, the actual empirical measures with $P_n$ adjoined converge to $\tau_*\nu$, where
+
+$$
+\tau(e,x,P)=(e,x+Ph^0,P).
+\tag{197.11}
+$$
+
+The same assertion holds on every subsequence with a reference lifted limit. Lifted equality $\tau_*\nu=\nu$ holds exactly when $h^0=0$. If $\pi$ forgets $P$, physical equality instead has the exact criterion
+
+$$
+\sum_P (T_{Ph^0})_*\nu_{e,P}=\sum_P\nu_{e,P}
+\quad\text{for every physical edge }e,
+\qquad T_v(x)=x+v,
+\tag{197.12}
+$$
+
+where $\nu_{e,P}$ are the finite, unnormalized coordinate measures of each edge/label fiber. The selected physical law $\pi_*\tau_*\nu$ is a stationary zero-loss occupation on the original closed physical relation.
+
+*Proof.* Equation (197.8), compactness from (197.2), and uniform continuity transfer empirical limits by (197.11). Conditional bounded coordinate means on any positive-mass label force $Ph^0=0$ if the lifted law is unchanged. Forgetting labels gives exactly (197.12). Actual source-target test sums telescope to bounded endpoint terms, giving physical stationarity. Each column update is a finite minimum of its allowed affine candidates, hence continuous. Its continuous nonnegative loss has vanishing mean by (197.10), giving support on the original closed zero-loss relation. $\square$
+
+This does not promise a unique occupation when the reference lacks one. A physical reference marginal alone need not determine its correlations with $P$. Nor is an autonomous stationary lift on $(e,x,P)$ asserted if the selected $\sigma_n$ is not determined by those data; an additional transition mark can record it when needed.
+
+Equivalently, the exact physical criterion is, for each $e$ and all real coordinate vectors $t$,
+
+$$
+\sum_P\bigl(e^{\mathrm i\langle t,Ph^0\rangle}-1\bigr)
+       \int e^{\mathrm i\langle t,x\rangle}\,d\nu_{e,P}(x)=0.
+\tag{197.13}
+$$
+
+Uniqueness of characteristic functions proves this equivalence. On compact support, comparison of all polynomial moments is equivalent as well. A nonzero $\sum_P\nu_{e,P}(\mathbb R^d)Ph^0$ is a first-moment obstruction, but its vanishing does not suffice. Differently labelled translations can exchange mass: on the centered line $(x,-x)$, take $h^0=(1,-1)$, one half of the mass uniformly on $x\in[0,1]$ with label identity and the other half uniformly on $[1,2]$ with label swap. The shifts $+1,-1$ exchange the intervals and preserve the physical law while changing the lifted law. This is a measure-level illustration, with no physical realization claim for these prescribed conditionals. In particular a fixed-shift mean argument cannot replace (197.12).
+
+### 197.4. Optional finite exact verification
+
+Theorem 197.1 requires neither an atlas nor a finite parametrization of $\nu$. If a finite lifted $K$-polyhedral description is supplied, covering every suffix time, with finite affine slacks on closed pieces, missing arcs kept infinite, and arbitrarily-late dense relative-interior recurrence on every selected piece, exact closed linear optimization computes $\Delta$. The stated coverage and recurrence verify (197.6), including unattained boundary minima. One-time singleton visits belong to the finite prefix. Base density by itself does not prove recurrence in an arbitrary permutation lift.
+
+Theorem 197.8 gives the finite equality test for supplied polyhedral occupation measures, including mixtures of different dimensions.
+
+### 197.5. A nonatomic sparse primitive extension of the original rotation family
+
+Keep exactly the eleven Alice edges and matrices $M_e$ of §195.1, including all preparation fees, the same modes $A,B$, and $\theta=\sqrt2-1$. Bob now has nine states $(i,r)\in\{0,1,2\}\times\mathbb Z/3$. Its only edges are
+
+$$
+\begin{aligned}
+(i,r)&\longrightarrow(j,r+1),&\text{payoff }&M_e(i,j),\\
+(i,r)&\longrightarrow(j,r),&\text{payoff }&M_e(i,j)+1.
+\end{aligned}
+\tag{197.14}
+$$
+
+There are $54$ Bob edges, $27$ absent ordered pairs and $594$ finite payoffs in $\tfrac13\mathbb Z[\sqrt2]$. Other entries are actual $+\infty$. Alice's adjacency is the original $\begin{pmatrix}6&4\\1&0\end{pmatrix}$, with positive square. Bob's adjacency is $J_3\otimes H$, where $H(r,s)=1$ for $s=r,r+1$. Its square is positive and its first power has missing entries, so its primitive exponent is exactly two. All durations are one.
+
+Let the fiber matrix be $\beta(r,r+1)=0$, $\beta(r,r)=1$, and $+\infty$ otherwise. Whole Bob walks are exactly pairs of base and fiber walks; hence for every physical word of length $N$ and prescribed start $(i_0,r_0)$,
+
+$$
+A^{\rm prod}_w(j,s)=A^{\rm base}_w(j)+f_N^{r_0}(s).
+\tag{197.15}
+$$
+
+The fiber free-endpoint minimum is zero at every horizon by advancing throughout. Thus the payoff of every Alice word equals its original §195 payoff exactly. In particular $V=0$, with the same $-5/3\le H_N\le4$ from $(A,(0,0))$ for every $N\ge1$. Other prescribed starts and free starts have the same value.
+
+Take the actual prefix $LL$ from $(A,(0,0))$. After one edge only six scores are finite; after two all nine are finite. A fiber walk of length $N$ with $\ell$ stays has displacement $N-\ell$ and cost $\ell$. For $N\ge2$ its minimum endpoint cost is the least residue
+
+$$
+f_N(s)=(N-s)\bmod3\in\{0,1,2\},\qquad
+A(0)_{i,r}=-2+f_2(r),\qquad f_2=(2,1,0).
+\tag{197.16}
+$$
+
+Use reference $C(0)_{i,r}=c(0,1)_i$, constant in $r$, with $c$ from §195.1. Use precisely the original boundary $X/R$ rotation: at move phase $t_k=\{k\theta\}$ choose $X_\theta$ below $q=1-\theta$ and $X_{\theta-1}$ otherwise, then take the physical $R$. At every reference step the tight source-to-destination assignment and its transported label are
+
+$$
+\sigma_n(i,r)=(i,r+1),\qquad P_n(i,r)=(i,r+n).
+\tag{197.17}
+$$
+
+Although $\sigma$ is constant here, $P_n$ is time dependent. Fixed mode relabellings cannot make the selected assignments coherent: an $X/R$ round trip acts at $A$ by the nonidentity shift by two, which relabelling only conjugates.
+
+**Proposition 197.3 (Sparse irrational rotation and projection obstruction).** This reference satisfies (197.6) at original physical times, with
+
+$$
+\begin{gathered}
+\Delta_{(i,r),(j,s)}=(\Delta_X)_{ij}+b(r,s),\qquad
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix},\\
+b(r,r)=0,\qquad b(r,r-1)=1,\qquad b(r,r+1)=+\infty.
+\end{gathered}
+\tag{197.18}
+$$
+
+Its exact limiting discrepancy and centered shift are
+
+$$
+h_{i,r}=-\frac83+f_2(r),\qquad
+h^0_{i,r}=f_2(r)-1=(1,0,-1)_r.
+\tag{197.19}
+$$
+
+The reference lifted occupation is the embedded original nonatomic $\nu_X$ with independent uniform label among the three $P$ values. The actual lifted law is its image under (197.11); the physical law is the mixture of its three cyclic fiber translations and differs from the reference physical law. The exact suffix loss is $2/3$, while both trajectories have physical payoff rate zero at all horizons.
+
+*Proof.* The transported slacks factor as $a_{(i,r),(j,s)}(n)=a^X_{ij}(n)+b(r,s)$. The original physical-step base slacks are the matrices in §196.4; their closed minima are $\Delta_X$. Thus all $27$ infinite entries in (197.18) are retained, and the entrywise lower bounds hold. To check recurrence in the lift, $X$ input times are $n=2k$ with label $2k\bmod3$. Fixing that label fixes $k\bmod3$, and phases on this subsequence rotate by $3\theta$, which is irrational. They are uniformly distributed and visit each branch arbitrarily late densely. At $R$ inputs, $n=2k+1$ and phase $t_{k+1}$ give the same argument. This proves lifted recurrence, including approaches to the never-attained closed seam $t=1$, and identifies the reference lifted law and label weights.
+
+The base initial discrepancy is $(-5/3,-5/3,-8/3)$ and the full discrepancy adds $f_2(r)$. The base zero graph is strongly connected, so its minimum $-8/3$ reaches every $i$ at fixed $r$. Also $f_2(s)\le f_2(r)+b(r,s)$; its nontrivial finite inequalities are $2\le1+1$, $1\le0+1$ and $0\le2+1$. Thus the proposed $h$ is a lower barrier below $d$, attained by zero paths at fixed $r$, proving (197.19). Its three zero components are indexed by $r$. Now $\mu(d)=-1$, $\mu(h)=-5/3$, giving suffix loss $2/3$.
+
+The global cap is $\Lambda=0$, $U=0$: sum the candidates $(i,r)\to(i,r+1)$. Their mean increment is zero on $X,Y,R$ and minus one on $L$ and preparations, exactly as in the original family. The value assertion also follows directly from (197.15). Writing $g_p(r)=((p+2-r)\bmod3)-1$, the limiting centered physical row on label $p$ is $c(t,1)_i+g_p(r)$. The base estimate in §196.5 gives error at most $72/n$ for every physical suffix horizon $n\ge174$. It estimates this oscillating translated row, rather than the unshifted reference.
+
+Finally define the continuous, label-free statistic
+
+$$
+J(z)=\frac19\sum_{i,r}\left(z_{i,r}-\frac13\sum_s z_{i,s}\right)^2.
+\tag{197.20}
+$$
+
+It is zero on every reference row, whereas exact (197.15) makes it $2/3$ on every actual row after $LL$, since the fiber contrasts are cyclic permutations of $(1,0,-1)$. Thus the physical projected laws differ. The mean shift cancels after averaging labels, so a first-moment test would miss this obstruction. All component face laws are nonatomic by irrational equidistribution. $\square$
+
+This example has an actual primitive sparse Bob graph, a prescribed feasible prefix, genuine irrational score occupations and nontrivial permutation transport. It keeps the original rotation matrices rather than replacing the source by an abstract continuous system. Its occupation obstruction occurs at the same attained closed cap and therefore is not a negative answer to the original value problem.
+
+### 197.6. A primitive sparse irrational rotation with a tight loop swap
+
+The following claims supplement the sparse transported recurrent-slack theorem above. Write $\bar S=S-\mu(S)\mathbf1$, with arithmetic mean over all physical Bob states. All times below are original physical times. The base matrices and closed guards are those of §§195–196 in Theory IV at source pin `d84a0912f6f5aa0cee8dabf015d5a3cf171b1ce5`.
+
+Put $K=\mathbb Q(\sqrt2)$, $\theta=\sqrt2-1$, $q=1-\theta$ and $H=10$. Alice has exactly $X_\theta,X_{\theta-1}:A\to B$, $R:B\to A$, and $L,T:A\to A$. Use $M_X^0(\delta),M_R,M_L$ from (195.1)–(195.2), and set $M_T(i,i)=0$, $M_T(i,j)=H$ for $i\ne j$. Bob's six vertices are $(i,s)$, $0\le i\le2$, $s\in\mathbb Z/2$, with physical payoff matrices
+
+$$
+\widehat M_e((i,s),(j,t))=
+\begin{cases}
+M_e(i,j),&t=1-s,\\
+H,&t=s,\ j=i,\\
++\infty,&t=s,\ j\ne i.
+\end{cases}
+$$
+
+Thus Bob has 24 of the 36 possible transitions. His adjacency, in layer order, is $\left(\begin{smallmatrix}I_3&J_3\\J_3&I_3\end{smallmatrix}\right)$; its square is positive. Alice's multiplicity adjacency is $\left(\begin{smallmatrix}2&2\\1&0\end{smallmatrix}\right)$ and also has positive square. Both physical graphs are primitive with exponent two.
+
+**Proposition 197.6 (Closed slacks and the exact transported layer gap).** Prescribe initial vertices $(A,(0,0))$ and the actual prefix $LL$. Its endpoint row, ordered by layers, is
+
+$$
+A(0)=(-2,-2,-2;H-1,H-1,H-1).
+$$
+
+Start the finite comparison at $B(0)=(c(0,1),c(0,1))$, where $c(t,1)=(-(t+1),2t-1,2-t)/3$. In triple $k\ge0$, use $X_\theta$ if $t_k=\{k\theta\}<q$, and $X_{\theta-1}$ otherwise, followed by the actual edges $R,T$. The reference is duplicated on the layers: its input phase is $t_k$ at $X$ and $t_{k+1}$ at both $R,T$.
+
+The assignment $S(i,s)=(i,1-s)$ is tight at every suffix edge. With $P_n=S^n$ and $P_0=I$, the transported recurrent slack matrix is
+
+$$
+\Delta=\begin{pmatrix}\Delta_X&\Gamma\\\Gamma&\Delta_X\end{pmatrix},\qquad
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix},
+\qquad
+\Gamma_{ij}=\begin{cases}\gamma_i,&i=j,\\+\infty,&i\ne j,\end{cases}
+$$
+
+$$
+\gamma_0=\gamma_2=H-q/3,\qquad \gamma_1=H-2\theta/3,
+\qquad \delta_*:=\min_i\gamma_i=H-2\theta/3>0.
+$$
+
+Every finite entry is an all-time lower bound and its arbitrarily late recurrent infimum; every infinite entry is always absent. The exact limit is
+
+$$
+D_{i,s}(n):=A(n)_{P_n(i,s)}-B(n)_{P_n(i,s)}\downarrow h_{i,s},
+\qquad
+h_{i,0}=-8/3,\quad h_{i,1}=-8/3+\delta_*.
+$$
+
+No fixed relabelling at each Alice mode turns the selected assignments into identity: the nonidentity permutation on the $T$ loop would have to be conjugate to identity.
+
+*Proof.* Two $L$ toggles reach every layer-zero destination with cost $-2$. A layer-one destination requires one toggle and one self-loop, of cost $H-1$; two self-loops cost $2H$. This proves the literal prefix from the prescribed start, without restarting Bob.
+
+For $X_\delta$ the within-transported-layer slacks at input phase $t$ are exactly
+
+$$
+\begin{pmatrix}0&b_\delta-t&0\\t-a_\delta&0&t\\1&1-t&0\end{pmatrix},
+\quad
+a_\delta=\max(0,-\delta),\quad b_\delta=\min(1,1-\delta),
+$$
+
+on the closed intervals $[0,q]$ and $[q,1]$ respectively. For $R$ they are $\left(\begin{smallmatrix}0&1-t&0\\t&0&t\\1&2-t&0\end{smallmatrix}\right)$ on $[0,1]$. Their closed minima give $\Delta_X$, including the $2\to1$ contact at $t=1$. At $T$ the diagonal slack is zero and every off-diagonal slack is $H+c_i(t,1)-c_j(t,1)\ge H-1$, so $T$ changes neither the reference nor these minima.
+
+A physical self-loop is a crossing between transported layers, at the same base index only. Its slack is $H-M_e(i,i)$. The two $X$ diagonals are $(-\delta,2\delta,-\delta)/3$, and $R,T$ have zero diagonal. Their maxima give the displayed $\gamma_i$. In particular $2\theta>q$ gives the stated true minimum. These positive slacks also verify that physical self-loops never defeat the selected reference assignment.
+
+At input position $r=0,1,2$ of triple $k$, $P_{3k+r}=S^{k+r}$. Each subsequence $t_{2\ell+\epsilon}$ is an equidistributed irrational rotation by $2\theta$. The same holds after the phase advance used at $R,T$. Thus each selected branch with either permutation label is visited arbitrarily late densely in its relative interior. All the closed minima, including seam minima not attained exactly, are consequently recurrent in the lift.
+
+Initially the differences are $(-5/3,-5/3,-8/3)$ in layer zero and $(H-2/3,H-2/3,H-5/3)$ in layer one. Their layer minima are $m_0=-8/3$ and $m_1=m_0+H+1$. The zero graph of $\Delta_X$ is strongly connected, so distances within a layer are zero. A crossing costs at least $\delta_*$, and zero paths to and from base index $1$ attain that cost. The sparse transported shortest-path theorem therefore gives $h=(m_0\mathbf1_3;(m_0+\delta_*)\mathbf1_3)$, since $m_1>m_0+\delta_*$. $\square$
+
+### 197.7. Cap equality, nontracking and the two physical projection outcomes
+
+Let $\eta$ be the unlabelled reference edge/input-centered-row law of $B$. Its row chart is $b(t)=(c(t,1),c(t,1))$. It assigns parameter density $dt/3$ to $X_\theta$ on $[0,q]$, $X_{\theta-1}$ on $[q,1]$, and each of $R,T$ on $[0,1]$. Endpoint choices have zero measure. In the lifted reference law, each of these pieces has half its mass at each of $P=I,S$.
+
+**Proposition 197.7 (Unequal and equal unlabelled laws with nonzero paired offset).** Define the centered layer vector
+
+$$
+u=\bigl((-\delta_*/2)\mathbf1_3;(+\delta_*/2)\mathbf1_3\bigr),
+\qquad \tau_v(e,z)=(e,z+v).
+$$
+
+For the single actual prefix and suffix in Proposition 197.6,
+
+$$
+\bar A(n)-\bar B(n)-P_nu\longrightarrow0,
+\qquad
+\eta_A=\tfrac12(\tau_u)_*\eta+\tfrac12(\tau_{-u})_*\eta\ne\eta.
+$$
+
+Indeed the difference of the layer-one and layer-zero coordinate means is zero under $\eta$ and has law $\tfrac12\delta_{\delta_*}+\tfrac12\delta_{-\delta_*}$ under $\eta_A$. The paired centered discrepancy has sup norm tending to $\delta_*/2$ and oscillation tending to $\delta_*$.
+
+In contrast, put $h^-=(\delta_*\mathbf1_3;0\mathbf1_3)$ and
+
+$$
+C^-(n)=B(n)+P_nh^-.
+$$
+
+This is another exact potential-tight reference for the same physical word. Its unlabelled empirical law is exactly $\eta_A$, while
+
+$$
+\bar A(n)-\bar C^-(n)-2P_nu\longrightarrow0.
+$$
+
+Thus its paired discrepancy has limiting sup norm $\delta_*$ and oscillation $2\delta_*$; its permutation-labelled occupation differs from the actual labelled occupation. The game nevertheless has exact value and global mean cap zero, with total actual suffix loss
+
+$$
+\mu(D(0))-\mu(h)=\frac76+\frac\theta3.
+$$
+
+Adding any $\lambda\in K$, $\lambda>0$, to every legal physical payoff gives exact value and cap $\lambda$, preserving all centered distinctions and this loss.
+
+*Proof.* The transported limit and the occupation pushforward statement of the abstract theorem give the first convergence. Parity equidistribution proved above makes the two translates equally weighted conditional on every original physical edge and phase branch. The layer-mean statistic proves inequality of the first pair of laws.
+
+Relative to $C^-$, transported slacks are $a_{ij}(n)+h^-_i-h^-_j$. Within layers they are unchanged; on a crossing their change is $\pm\delta_*$. Every finite crossing slack is at least $\delta_*$, so all new slacks are nonnegative, with the same zero selected assignment. This proves exact reference tightness on the closed guards. Its centered offset from $B$ is $-P_nu$, so forgetting $P$ interchanges the two equally weighted translates. Its physical law therefore equals $\eta_A$. The actual relative limit is $m_0\mathbf1+h^+-h^-$, where $h^+=(0\mathbf1_3;\delta_*\mathbf1_3)$; its centered version is $2u$. Conditioning on either positive-mass permutation label gives distinct coordinate means, proving labelled inequality.
+
+For every finite physical row, the layer-swap assignment bounds the mean increment by zero on $X,R,T$ and by $-1$ on $L$. This holds on every original Alice edge, independently of the reference. Every two-edge actual row is finite and has mean at most $2H=20$, so all words have free-end payoff at most $20$ thereafter. Conversely the lower barrier $D(n)\ge h$ gives $W(A(n))\ge-2/3-8/3=-10/3$ along the chosen suffix. Hence the original all-horizon value is zero. The reference has constant mean; permutation invariance of the arithmetic mean gives the loss telescope. Using $\mu(D(0))=(H-3)/2$ and $\mu(h)=-8/3+\delta_*/2$ yields the stated exact loss. A scalar payoff shift adds $\lambda$ times the full physical horizon to every walk, including both prefix edges and every $R,T$, proving the positive-cap assertion. $\square$
+
+### 197.8. A finite exact criterion after forgetting the permutation
+
+**Theorem 197.8 (Mixed-dimensional polytope comparison).** Suppose the supplied lifted reference occupation is a finite sum of measures
+
+$$
+w_\alpha\,(e_\alpha,\phi_\alpha,P_\alpha)_*
+\bigl(\mathbf1_{Q_\alpha}\,dy\bigr),
+$$
+
+where $Q_\alpha\subset\mathbb R^{r_\alpha}$ is a bounded full-dimensional $K$-polytope, $\phi_\alpha$ is an injective affine $K$-map into the physical centered score space, and $w_\alpha\ge0$ lies in $K$. For $r_\alpha=0$ the convention is a point mass. Densities are specified in these intrinsic parameter coordinates. Assume the abstract theorem's hypotheses and exact $K$ initial differences and finite recurrence minima, allowing its always-absent infinite arcs. Then equality of the actual and reference **unlabelled physical** occupations for this prefix and suffix is decidable by finite exact ordered-$K$ arithmetic.
+
+*Proof.* Compute $h$ by extended shortest paths and set $h^0=h-\mu(h)\mathbf1$. The abstract occupation formula replaces each actual image chart by $\phi_\alpha+P_\alpha h^0$ and then forgets $P_\alpha$; for the reference forget $P_\alpha$ directly. It remains to compare two explicit finite measures.
+
+Process each physical edge separately. Group the two lists of image polytopes by dimension and full affine span, using exact Gaussian elimination. These groups define mutually singular measure components. Indeed distinct equal-dimensional spans intersect in smaller dimension and give those intersections zero measure; a higher-dimensional component gives every lower-dimensional span zero measure. Remove the finitely many such null intersections and lower-dimensional spans from the appropriate components to obtain disjoint carriers. This argument includes lower-dimensional terms situated in the interiors, as well as on the boundaries, of larger polytopes. Equality is therefore equivalent to equality group by group.
+
+Dimension-zero groups reduce to sums of weights at identical points. For a positive-dimensional group choose a common affine $K$-coordinate chart of its span. If an input chart has linear coordinate matrix $T$, its density becomes $w_\alpha/|\det T|\in K$. These are coordinate Lebesgue densities; no Euclidean Hausdorff-volume conversion is required.
+
+Overlay the finitely many relative facet hyperplanes in that span. On every full-dimensional open arrangement cell all polytope indicators are constant, so compare the sums of their transformed densities. This is a finite test: enumerate sign patterns and decide open-cell feasibility by exact linear programming, for example by maximizing a common strict-inequality margin in a box strictly containing all supports. A positive margin identifies a nonempty open cell. Differences confined to arrangement boundaries have zero measure in this group; all explicitly supplied lower-dimensional terms are already tested in their own groups. The density tests are thus necessary and sufficient. $\square$
+
+The abstract theorem is needed here to identify the actual translated measure and compute $h$. Comparison of the two represented measures, including mixed dimensions and overlaps, is otherwise independent of the attraction theorem. This criterion asks about the supplied law, prefix and suffix; it supplies no search for a different realizing suffix or an arbitrary recurrent atlas.
+
+### 197.9. Quantitative recurrence and physical row convergence
+
+**Lemma 197.9 (Uniform-window estimate).** In the abstract transported recurrence on $d$ coordinates, suppose that for each $\varepsilon>0$, every window of $N(\varepsilon)$ steps contains, for every finite $\Delta_{ij}$, a time with $a_{ij}\le\Delta_{ij}+\varepsilon$. Then
+
+$$
+0\le D_j(n)-h_j\le(d-1)\varepsilon
+\qquad(n\ge(d-1)N(\varepsilon)).
+$$
+
+For the six-state fixture, $N(\varepsilon)=O(\varepsilon^{-1})$, so its transported row error is $O(n^{-1})$ in actual physical time, including every $R,T$. This also bounds the centered row error relative to the translated reference.
+
+*Proof.* The shortest-path lower barrier gives $D\ge h$. Choose a simple path realizing $h_j$ from some initial coordinate; it has at most $d-1$ finite arcs. Since every transported diagonal slack is zero, wait without increasing an upper bound and use the path's arcs in successive windows. The total extra cost is at most $(d-1)\varepsilon$, and later values cannot increase. The empty path covers the zero-length case.
+
+For the fixture every finite slack is affine on one of the fixed positive-length closed branch intervals. A minimum has an inward interval of length at least a fixed positive multiple of $\varepsilon$ on which its slack is within $\varepsilon$ of that minimum; a constant slack uses the whole branch. The parity return is the irrational rotation $2\theta=[0;\overline{1,4}]$. Its bounded continued-fraction coefficients give a uniform hitting bound $O(\varepsilon^{-1})$ for these intervals from every starting phase, by the rational-grid covering argument used in §§195–196. Passing to physical steps changes only the constant. Substituting $\varepsilon=C/n$ with a sufficiently large fixed $C$ proves the row estimate. If $0\le D-h\le a\mathbf1$, its centered sup norm is at most $a$, proving the centered-row assertion. $\square$
+
+Proposition 197.6 uses the sparse, permutation-transported extension of Theorem 196.1, after proving recurrence in this particular lift. Proposition 197.7 additionally uses the abstract occupation pushforward and loss telescope. Theorem 197.8 uses those results only to obtain its two input measures. Lemma 197.9 follows directly from the abstract difference recurrence, lower barrier and shortest-path formula; no finite atlas is needed for its first assertion. The finite replay corroborates arithmetic, not equidistribution or infinite-time convergence. These are ordinary mathematical deductions within the supplied recurrent subclass, not a resolution of unrestricted Q6.1 or general field membership.
+
+### 197.10. Source attribution, exact replay and remaining scope
+
+The original game and question are literature-attested in Meyerovitch and Young. The endpoint recurrence, assignment guard/permutation algebra and cap telescope are already in the inspected local Lean sources `MeyerovitchYoungQ61Complete.lean`, `MeyerovitchYoungQ61AssignmentGuards.lean` and `Q61CompactAssignmentSlack.lean`. The inspected rotation modules concern integrated slack and reflected rigidity. Sections 195–196 supply the original eleven-edge game, its value and boundary laws, the coherent recurrent theorem, the base recurrent matrix and the uniform rotation rate estimate. Those results retain their attribution.
+
+The present extended-infinity recurrence, time-dependent transport, physical projection criterion and sparse nonatomic product are `repo-derived` ordinary mathematical arguments in the accompanying corrected `proof.txt`. The input is preserved as `proof.original.txt`. The standalone exact `replay.py` uses integer pairs in $\mathbb Z[\sqrt2]$ with scores multiplied by three, actual infinite entries, and rational density comparisons. Its observed exit code is zero. It checks all $499$ legal Alice words through length three, including the empty word, from all nine prescribed Bob starts: $4,491$ endpoint comparisons against $845,541$ whole lawful Bob walks. It checks $18$ labelled closed-branch endpoint matrices, exact infinite recurrent entries and shortest paths, $8,192$ physical rotation suffix edges, $8,019$ comparisons with the $72/n$ residual bound, the exact variance obstruction, and $100$ synthetic extended recurrent schedules with independently time-varying permutations. It also checks why recurrence and the global lower bound are both needed, and verifies exact interval projection examples with cancellation. Finite replay corroborates the arithmetic; the displayed proofs establish the infinite-time statements.
+
+An independent Codex CLI audit checked the six-state construction, the projected-law equality and separation, the mixed-dimensional measure comparison and the uniform-window estimate. Its companion replay uses exact quadratic-field arithmetic on 6,144 physical suffix edges and checks tightness of the opposite-layer comparison row throughout.
+
+The abstract result is conditional on the specified actual prefix, suffix, tight assignments and extended recurrence. It does not provide an existence algorithm for those data, require a finite atlas, or classify occupations attainable by arbitrary Alice words. The finite verifier assumes its stated supplied polyhedral data. Unrestricted Q6.1 exact computation and field membership, existence/completeness of arbitrary recurrent atlases or finite face certificates, and unrestricted occupation reachability remain open here.
+
+## 追加锚（本行以下为增补区）

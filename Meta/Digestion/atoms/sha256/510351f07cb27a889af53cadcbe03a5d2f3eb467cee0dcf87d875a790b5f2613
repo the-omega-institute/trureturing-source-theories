@@ -1,0 +1,38 @@
+**Proposition 197.3 (Sparse irrational rotation and projection obstruction).** This reference satisfies (197.6) at original physical times, with
+
+$$
+\begin{gathered}
+\Delta_{(i,r),(j,s)}=(\Delta_X)_{ij}+b(r,s),\qquad
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix},\\
+b(r,r)=0,\qquad b(r,r-1)=1,\qquad b(r,r+1)=+\infty.
+\end{gathered}
+\tag{197.18}
+$$
+
+Its exact limiting discrepancy and centered shift are
+
+$$
+h_{i,r}=-\frac83+f_2(r),\qquad
+h^0_{i,r}=f_2(r)-1=(1,0,-1)_r.
+\tag{197.19}
+$$
+
+The reference lifted occupation is the embedded original nonatomic $\nu_X$ with independent uniform label among the three $P$ values. The actual lifted law is its image under (197.11); the physical law is the mixture of its three cyclic fiber translations and differs from the reference physical law. The exact suffix loss is $2/3$, while both trajectories have physical payoff rate zero at all horizons.
+
+*Proof.* The transported slacks factor as $a_{(i,r),(j,s)}(n)=a^X_{ij}(n)+b(r,s)$. The original physical-step base slacks are the matrices in §196.4; their closed minima are $\Delta_X$. Thus all $27$ infinite entries in (197.18) are retained, and the entrywise lower bounds hold. To check recurrence in the lift, $X$ input times are $n=2k$ with label $2k\bmod3$. Fixing that label fixes $k\bmod3$, and phases on this subsequence rotate by $3\theta$, which is irrational. They are uniformly distributed and visit each branch arbitrarily late densely. At $R$ inputs, $n=2k+1$ and phase $t_{k+1}$ give the same argument. This proves lifted recurrence, including approaches to the never-attained closed seam $t=1$, and identifies the reference lifted law and label weights.
+
+The base initial discrepancy is $(-5/3,-5/3,-8/3)$ and the full discrepancy adds $f_2(r)$. The base zero graph is strongly connected, so its minimum $-8/3$ reaches every $i$ at fixed $r$. Also $f_2(s)\le f_2(r)+b(r,s)$; its nontrivial finite inequalities are $2\le1+1$, $1\le0+1$ and $0\le2+1$. Thus the proposed $h$ is a lower barrier below $d$, attained by zero paths at fixed $r$, proving (197.19). Its three zero components are indexed by $r$. Now $\mu(d)=-1$, $\mu(h)=-5/3$, giving suffix loss $2/3$.
+
+The global cap is $\Lambda=0$, $U=0$: sum the candidates $(i,r)\to(i,r+1)$. Their mean increment is zero on $X,Y,R$ and minus one on $L$ and preparations, exactly as in the original family. The value assertion also follows directly from (197.15). Writing $g_p(r)=((p+2-r)\bmod3)-1$, the limiting centered physical row on label $p$ is $c(t,1)_i+g_p(r)$. The base estimate in §196.5 gives error at most $72/n$ for every physical suffix horizon $n\ge174$. It estimates this oscillating translated row, rather than the unshifted reference.
+
+Finally define the continuous, label-free statistic
+
+$$
+J(z)=\frac19\sum_{i,r}\left(z_{i,r}-\frac13\sum_s z_{i,s}\right)^2.
+\tag{197.20}
+$$
+
+It is zero on every reference row, whereas exact (197.15) makes it $2/3$ on every actual row after $LL$, since the fiber contrasts are cyclic permutations of $(1,0,-1)$. Thus the physical projected laws differ. The mean shift cancels after averaging labels, so a first-moment test would miss this obstruction. All component face laws are nonatomic by irrational equidistribution. $\square$
+
+This example has an actual primitive sparse Bob graph, a prescribed feasible prefix, genuine irrational score occupations and nontrivial permutation transport. It keeps the original rotation matrices rather than replacing the source by an abstract continuous system. Its occupation obstruction occurs at the same attained closed cap and therefore is not a negative answer to the original value problem.
+

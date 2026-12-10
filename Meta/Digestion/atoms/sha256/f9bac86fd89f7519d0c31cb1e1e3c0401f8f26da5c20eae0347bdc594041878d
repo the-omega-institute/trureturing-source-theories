@@ -1,0 +1,50 @@
+**Proposition 197.6 (Closed slacks and the exact transported layer gap).** Prescribe initial vertices $(A,(0,0))$ and the actual prefix $LL$. Its endpoint row, ordered by layers, is
+
+$$
+A(0)=(-2,-2,-2;H-1,H-1,H-1).
+$$
+
+Start the finite comparison at $B(0)=(c(0,1),c(0,1))$, where $c(t,1)=(-(t+1),2t-1,2-t)/3$. In triple $k\ge0$, use $X_\theta$ if $t_k=\{k\theta\}<q$, and $X_{\theta-1}$ otherwise, followed by the actual edges $R,T$. The reference is duplicated on the layers: its input phase is $t_k$ at $X$ and $t_{k+1}$ at both $R,T$.
+
+The assignment $S(i,s)=(i,1-s)$ is tight at every suffix edge. With $P_n=S^n$ and $P_0=I$, the transported recurrent slack matrix is
+
+$$
+\Delta=\begin{pmatrix}\Delta_X&\Gamma\\\Gamma&\Delta_X\end{pmatrix},\qquad
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix},
+\qquad
+\Gamma_{ij}=\begin{cases}\gamma_i,&i=j,\\+\infty,&i\ne j,\end{cases}
+$$
+
+$$
+\gamma_0=\gamma_2=H-q/3,\qquad \gamma_1=H-2\theta/3,
+\qquad \delta_*:=\min_i\gamma_i=H-2\theta/3>0.
+$$
+
+Every finite entry is an all-time lower bound and its arbitrarily late recurrent infimum; every infinite entry is always absent. The exact limit is
+
+$$
+D_{i,s}(n):=A(n)_{P_n(i,s)}-B(n)_{P_n(i,s)}\downarrow h_{i,s},
+\qquad
+h_{i,0}=-8/3,\quad h_{i,1}=-8/3+\delta_*.
+$$
+
+No fixed relabelling at each Alice mode turns the selected assignments into identity: the nonidentity permutation on the $T$ loop would have to be conjugate to identity.
+
+*Proof.* Two $L$ toggles reach every layer-zero destination with cost $-2$. A layer-one destination requires one toggle and one self-loop, of cost $H-1$; two self-loops cost $2H$. This proves the literal prefix from the prescribed start, without restarting Bob.
+
+For $X_\delta$ the within-transported-layer slacks at input phase $t$ are exactly
+
+$$
+\begin{pmatrix}0&b_\delta-t&0\\t-a_\delta&0&t\\1&1-t&0\end{pmatrix},
+\quad
+a_\delta=\max(0,-\delta),\quad b_\delta=\min(1,1-\delta),
+$$
+
+on the closed intervals $[0,q]$ and $[q,1]$ respectively. For $R$ they are $\left(\begin{smallmatrix}0&1-t&0\\t&0&t\\1&2-t&0\end{smallmatrix}\right)$ on $[0,1]$. Their closed minima give $\Delta_X$, including the $2\to1$ contact at $t=1$. At $T$ the diagonal slack is zero and every off-diagonal slack is $H+c_i(t,1)-c_j(t,1)\ge H-1$, so $T$ changes neither the reference nor these minima.
+
+A physical self-loop is a crossing between transported layers, at the same base index only. Its slack is $H-M_e(i,i)$. The two $X$ diagonals are $(-\delta,2\delta,-\delta)/3$, and $R,T$ have zero diagonal. Their maxima give the displayed $\gamma_i$. In particular $2\theta>q$ gives the stated true minimum. These positive slacks also verify that physical self-loops never defeat the selected reference assignment.
+
+At input position $r=0,1,2$ of triple $k$, $P_{3k+r}=S^{k+r}$. Each subsequence $t_{2\ell+\epsilon}$ is an equidistributed irrational rotation by $2\theta$. The same holds after the phase advance used at $R,T$. Thus each selected branch with either permutation label is visited arbitrarily late densely in its relative interior. All the closed minima, including seam minima not attained exactly, are consequently recurrent in the lift.
+
+Initially the differences are $(-5/3,-5/3,-8/3)$ in layer zero and $(H-2/3,H-2/3,H-5/3)$ in layer one. Their layer minima are $m_0=-8/3$ and $m_1=m_0+H+1$. The zero graph of $\Delta_X$ is strongly connected, so distances within a layer are zero. A crossing costs at least $\delta_*$, and zero paths to and from base index $1$ attain that cost. The sparse transported shortest-path theorem therefore gives $h=(m_0\mathbf1_3;(m_0+\delta_*)\mathbf1_3)$, since $m_1>m_0+\delta_*$. $\square$
+

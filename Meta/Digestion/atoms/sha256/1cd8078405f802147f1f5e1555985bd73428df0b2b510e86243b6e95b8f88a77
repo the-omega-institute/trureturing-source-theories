@@ -1,0 +1,4 @@
+### 197.7. Cap equality, nontracking and the two physical projection outcomes
+
+Let $\eta$ be the unlabelled reference edge/input-centered-row law of $B$. Its row chart is $b(t)=(c(t,1),c(t,1))$. It assigns parameter density $dt/3$ to $X_\theta$ on $[0,q]$, $X_{\theta-1}$ on $[q,1]$, and each of $R,T$ on $[0,1]$. Endpoint choices have zero measure. In the lifted reference law, each of these pieces has half its mass at each of $P=I,S$.
+

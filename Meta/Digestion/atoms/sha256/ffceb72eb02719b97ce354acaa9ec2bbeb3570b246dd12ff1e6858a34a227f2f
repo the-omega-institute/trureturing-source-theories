@@ -1,0 +1,6 @@
+## 197. Sparse physical support, recurrent permutation transport and the projected occupation
+
+This draft continues §196 at Theory source pin `d84a0912f6f5aa0cee8dabf015d5a3cf171b1ce5`. It extends its conditional attraction theorem to actual sparse Bob support at every physical step, with a supplied time-dependent tight assignment sequence. It also gives a nonatomic primitive sparse game using the original §195 rotation matrices. No finite atlas is a hypothesis of the abstract theorem, and no earlier manuscript bytes or conclusions are changed.
+
+Alice still fixes one whole legal physical word before Bob chooses a whole legal responding walk. Bob retains his physical vertex and has a free terminal vertex. Occupations below keep the prescribed actual prefix. The original exact-value and field-membership questions for arbitrary primitive graph pairs remain those of Meyerovitch and Young, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6).
+

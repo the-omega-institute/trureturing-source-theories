@@ -1,0 +1,39 @@
+### 197.2. Extended recurrent slacks in moving coordinates
+
+After a complete feasible prefix let $A(0)$ be the finite actual row. Fix one legal infinite physical Alice suffix $e_n$ and a finite reference trajectory $C(n+1)=F_{e_n}(C(n))$. Supply tight permutations from sources to destinations satisfying
+
+$$
+C_{\sigma_n(i)}(n+1)=C_i(n)+M_{e_n}(i,\sigma_n(i))\qquad\text{for every }i,n.
+\tag{197.3}
+$$
+
+These permutations are additional data, not a consequence of primitivity alone. They may vary with time. Set $P_0=\mathrm{id}$, $P_{n+1}=\sigma_n\circ P_n$, and use the convention $(Pz)_{P(i)}=z_i$. Define
+
+$$
+\begin{aligned}
+d_i&=A_i(0)-C_i(0),\\
+D_i(n)&=A_{P_n(i)}(n)-C_{P_n(i)}(n),\\
+a_{ij}(n)&=C_{P_n(i)}(n)+M_{e_n}(P_n(i),P_{n+1}(j))
+                         -C_{P_{n+1}(j)}(n+1).
+\end{aligned}
+\tag{197.4}
+$$
+
+Only finite reference quantities are subtracted. Thus missing transitions give actual $+\infty$, $a_{ij}(n)\ge0$, $a_{ii}(n)=0$, and relabelling the literal update gives exactly
+
+$$
+D_j(n+1)=\min_i\{D_i(n)+a_{ij}(n)\}.
+\tag{197.5}
+$$
+
+Assume the supplied extended recurrent matrix satisfies
+
+$$
+\Delta_{ij}\in[0,+\infty],\qquad
+a_{ij}(n)\ge\Delta_{ij}\quad\text{for every }n,\qquad
+\liminf_{n\to\infty}a_{ij}(n)=\Delta_{ij}.
+\tag{197.6}
+$$
+
+A finite minimum must recur arbitrarily late, and its recurrence need not be simultaneous with other entries. An infinite $\Delta_{ij}$ means absence at every suffix time. Global infima without recurrence, or a liminf without the all-time lower bound, do not give this hypothesis. Known finite exceptions may first be included in the actual/reference prefix, with the data recomputed for the remaining suffix.
+

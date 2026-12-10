@@ -1,0 +1,17 @@
+### 197.6. A primitive sparse irrational rotation with a tight loop swap
+
+The following claims supplement the sparse transported recurrent-slack theorem above. Write $\bar S=S-\mu(S)\mathbf1$, with arithmetic mean over all physical Bob states. All times below are original physical times. The base matrices and closed guards are those of §§195–196 in Theory IV at source pin `d84a0912f6f5aa0cee8dabf015d5a3cf171b1ce5`.
+
+Put $K=\mathbb Q(\sqrt2)$, $\theta=\sqrt2-1$, $q=1-\theta$ and $H=10$. Alice has exactly $X_\theta,X_{\theta-1}:A\to B$, $R:B\to A$, and $L,T:A\to A$. Use $M_X^0(\delta),M_R,M_L$ from (195.1)–(195.2), and set $M_T(i,i)=0$, $M_T(i,j)=H$ for $i\ne j$. Bob's six vertices are $(i,s)$, $0\le i\le2$, $s\in\mathbb Z/2$, with physical payoff matrices
+
+$$
+\widehat M_e((i,s),(j,t))=
+\begin{cases}
+M_e(i,j),&t=1-s,\\
+H,&t=s,\ j=i,\\
++\infty,&t=s,\ j\ne i.
+\end{cases}
+$$
+
+Thus Bob has 24 of the 36 possible transitions. His adjacency, in layer order, is $\left(\begin{smallmatrix}I_3&J_3\\J_3&I_3\end{smallmatrix}\right)$; its square is positive. Alice's multiplicity adjacency is $\left(\begin{smallmatrix}2&2\\1&0\end{smallmatrix}\right)$ and also has positive square. Both physical graphs are primitive with exponent two.
+

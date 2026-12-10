@@ -1,0 +1,6 @@
+### 197.4. Optional finite exact verification
+
+Theorem 197.1 requires neither an atlas nor a finite parametrization of $\nu$. If a finite lifted $K$-polyhedral description is supplied, covering every suffix time, with finite affine slacks on closed pieces, missing arcs kept infinite, and arbitrarily-late dense relative-interior recurrence on every selected piece, exact closed linear optimization computes $\Delta$. The stated coverage and recurrence verify (197.6), including unattained boundary minima. One-time singleton visits belong to the finite prefix. Base density by itself does not prove recurrence in an arbitrary permutation lift.
+
+Theorem 197.8 gives the finite equality test for supplied polyhedral occupation measures, including mixtures of different dimensions.
+

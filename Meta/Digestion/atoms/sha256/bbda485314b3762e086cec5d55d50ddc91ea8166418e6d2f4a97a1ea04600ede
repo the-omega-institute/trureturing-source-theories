@@ -1,0 +1,40 @@
+### 197.5. A nonatomic sparse primitive extension of the original rotation family
+
+Keep exactly the eleven Alice edges and matrices $M_e$ of §195.1, including all preparation fees, the same modes $A,B$, and $\theta=\sqrt2-1$. Bob now has nine states $(i,r)\in\{0,1,2\}\times\mathbb Z/3$. Its only edges are
+
+$$
+\begin{aligned}
+(i,r)&\longrightarrow(j,r+1),&\text{payoff }&M_e(i,j),\\
+(i,r)&\longrightarrow(j,r),&\text{payoff }&M_e(i,j)+1.
+\end{aligned}
+\tag{197.14}
+$$
+
+There are $54$ Bob edges, $27$ absent ordered pairs and $594$ finite payoffs in $\tfrac13\mathbb Z[\sqrt2]$. Other entries are actual $+\infty$. Alice's adjacency is the original $\begin{pmatrix}6&4\\1&0\end{pmatrix}$, with positive square. Bob's adjacency is $J_3\otimes H$, where $H(r,s)=1$ for $s=r,r+1$. Its square is positive and its first power has missing entries, so its primitive exponent is exactly two. All durations are one.
+
+Let the fiber matrix be $\beta(r,r+1)=0$, $\beta(r,r)=1$, and $+\infty$ otherwise. Whole Bob walks are exactly pairs of base and fiber walks; hence for every physical word of length $N$ and prescribed start $(i_0,r_0)$,
+
+$$
+A^{\rm prod}_w(j,s)=A^{\rm base}_w(j)+f_N^{r_0}(s).
+\tag{197.15}
+$$
+
+The fiber free-endpoint minimum is zero at every horizon by advancing throughout. Thus the payoff of every Alice word equals its original §195 payoff exactly. In particular $V=0$, with the same $-5/3\le H_N\le4$ from $(A,(0,0))$ for every $N\ge1$. Other prescribed starts and free starts have the same value.
+
+Take the actual prefix $LL$ from $(A,(0,0))$. After one edge only six scores are finite; after two all nine are finite. A fiber walk of length $N$ with $\ell$ stays has displacement $N-\ell$ and cost $\ell$. For $N\ge2$ its minimum endpoint cost is the least residue
+
+$$
+f_N(s)=(N-s)\bmod3\in\{0,1,2\},\qquad
+A(0)_{i,r}=-2+f_2(r),\qquad f_2=(2,1,0).
+\tag{197.16}
+$$
+
+Use reference $C(0)_{i,r}=c(0,1)_i$, constant in $r$, with $c$ from §195.1. Use precisely the original boundary $X/R$ rotation: at move phase $t_k=\{k\theta\}$ choose $X_\theta$ below $q=1-\theta$ and $X_{\theta-1}$ otherwise, then take the physical $R$. At every reference step the tight source-to-destination assignment and its transported label are
+
+$$
+\sigma_n(i,r)=(i,r+1),\qquad P_n(i,r)=(i,r+n).
+\tag{197.17}
+$$
+
+Although $\sigma$ is constant here, $P_n$ is time dependent. Fixed mode relabellings cannot make the selected assignments coherent: an $X/R$ round trip acts at $A$ by the nonidentity shift by two, which relabelling only conjugates.
+
