@@ -1,0 +1,81 @@
+**Proposition 1104.4 (Exact tilted complex oblique fixture).** Set
+
+$$
+x=\frac{16}{25},\quad t=\frac35,\quad \gamma=\frac{12}{25},\quad
+m=\frac34,\quad \eta=\frac{16}{25},\quad
+k=-\frac14,\quad y=\frac15.
+$$
+
+The actual source, reference and retained marginals are
+
+$$
+B=\begin{pmatrix}4/5&8/25\\8/25&1/5\end{pmatrix},\qquad
+A=\begin{pmatrix}17/40&-2/25-i/10\\-2/25+i/10&23/40\end{pmatrix},
+$$
+
+$$
+Q=\begin{pmatrix}4/5&6/25\\6/25&1/5\end{pmatrix},\qquad
+P=\begin{pmatrix}17/40&-3/50-3i/40\\-3/50+3i/40&23/40\end{pmatrix}.
+$$
+
+All four are faithful. In particular $\det B=36/625$, $\det Q=64/625$, the source Bloch radius squared is $881/10000$ and the retained source radius squared is $594/10000$. Positive square roots are
+
+$$
+\sqrt B=\frac1{5\sqrt{37}}\begin{pmatrix}26&8\\8&11\end{pmatrix},\qquad
+\sqrt Q=\frac1{5\sqrt{41}}\begin{pmatrix}28&6\\6&13\end{pmatrix}.
+$$
+
+In the orthonormal Bloch directions $((35,0,12)/37,(0,1,0))$, the actual residual vector for $z=c+iv$ is $M(1,c,v)^{\mathsf T}$, where
+
+$$
+M=\begin{pmatrix}-25/16&75/64&-3/16\\1/5&-9/80&-45/64\end{pmatrix}.
+$$
+
+The strictly positive affine support on the whole unit circle is
+
+$$
+\mathcal L(c,v)=\frac{10373-7752c+300v}{80\sqrt{4559}}.
+$$
+
+Indeed $10373^2>7752^2+300^2$, and the following exact identity holds when $c^2+v^2=1$:
+
+$$
+\boxed{\ \mathcal L(c,v)^2-|M(1,c,v)^{\mathsf T}|^2
+ =\frac{225}{256\cdot4559}\,[79(c-3/4)+4v]^2.\ }
+\tag{1104.10}
+$$
+
+Let $R_0=\sqrt{43943}$ and define
+
+$$
+Q_\pm=\frac{12\pm R_0}{25028},\qquad
+z_\pm=(3/4-4Q_\pm)+i79Q_\pm,\qquad
+\pi_+=\frac{R_0-12}{2R_0},\quad
+\pi_-=\frac{R_0+12}{2R_0}.
+$$
+
+Both weights are positive, both phases have modulus one and their original weighted mean is $3/4$. Both lie on the contact line in (1104.10). Therefore the original two-flag experiment attains
+
+$$
+\boxed{\ e_{\max}^2=\mathcal L(3/4,0)^2=\frac{4559}{6400}.\ }
+$$
+
+The actual branch traces are
+
+$$
+\operatorname{Tr}T_z=1-\frac{15}{16}(c-3/4)+\frac3{20}v,\qquad
+\operatorname{Tr}T_{z_\pm}=1+\frac{78}{5}Q_\pm.
+$$
+
+Their original-weighted mean is one, and each differs from one. Thus the returned environmental masses are exactly $\pi_\pm(1+78Q_\pm/5)$. The source and reference environmental masses remain $\pi_\pm$.
+
+The fair law has phases $3/4\pm i\sqrt7/4$ and weights $1/2$. The antipodal law has phases $+1,-1$ and weights $7/8,1/8$. Every phase of these two laws lies strictly off the contact line. Positivity of the affine support and (1104.10) give a strict residual decrease for each law. All three laws have the same actual $P,Q$ and the same true loss
+
+$$
+\Delta=f(\sqrt{881}/100)-f(\sqrt{594}/100)+\log(4/3)
+ +\frac{481h(\sqrt{481}/25)-369h(\sqrt{369}/25)}{2500}.
+\tag{1104.11}
+$$
+
+Each law keeps its own original flag states and recomputed ordinary return. The optimizing chord has the oblique equation $79(c-3/4)+4v=0$. $\square$
+

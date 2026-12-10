@@ -1,0 +1,167 @@
+**Theorem 1104.1 (Tilted source plane, exact physical roof and sharp four).** After a diagonal unitary, every faithful qubit reference has the form
+
+$$
+B=\frac{I+r(\xi X+\zeta Z)}2,\qquad
+0\le r<1,\quad \xi\ge0,\quad \xi^2+\zeta^2=1.
+$$
+
+Fix this real unit direction and take the two-dimensional source disk
+
+$$
+A=\frac{I+U(\xi X+\zeta Z)+yY}2,\qquad U^2+y^2\le1.
+$$
+
+At $r=0$ the real unit direction is an additional fixed choice defining the source plane. For $r>0$, put $x=r\xi$, $t=r\zeta$ and $k=U/r$. Then the source is exactly $(I+kxX+yY+ktZ)/2$. In particular, its real Bloch component remains parallel to the reference Bloch component. This theorem has two independent source coordinates $U,y$.
+
+Fix $0\le m<1$ and any finite original phase law satisfying
+
+$$
+\pi_j>0,\quad \sum_j\pi_j=1,\quad |z_j|=1,\quad
+\sum_j\pi_jz_j=m,\qquad V_z=\operatorname{diag}(1,z).
+$$
+
+In environment-first order, use the original states and channel
+
+$$
+\rho=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,\qquad
+\mathcal N=\operatorname{Tr}_E.
+$$
+
+Their retained marginals are $P=\Phi_m(A)$ and $Q=\Phi_m(B)>0$, where $\Phi_m$ preserves diagonal entries and multiplies off-diagonal entries by $m$. Both original environmental marginals are $\operatorname{diag}(\pi_j)$. Their ordinary Petz return is
+
+$$
+L=Q^{-1/2}PQ^{-1/2},\qquad
+T_z=\sqrt B\,V_z^*LV_z\sqrt B,\qquad
+Y_{\rm P}=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+
+Define the actual loss and residual by
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)
+       =D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\|\rho-Y_{\rm P}\|_1
+       =\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+Set
+
+$$
+s=1-m^2,\quad x=r\xi,\quad t=r\zeta,\quad
+\gamma=\sqrt{1-r^2},\quad q^2=m^2x^2+t^2,\quad
+\eta=\sqrt{1-q^2},\quad
+C_m=1+m^2-\frac{2m^2\gamma}{\eta}.
+$$
+
+Then the exact maximum over all such original finite laws is
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2
+ =\frac{s\xi^2(U-r)^2}{\eta^2}+C_my^2\ \le4\Delta.\ }
+\tag{1104.1}
+$$
+
+For $r>0$ the first term is $s x^2(k-1)^2/\eta^2$. A law with two original phase flags attains the maximum. At fixed $A,B,m$, the loss is independent of the law. It vanishes precisely when $\xi(U-r)=y=0$. Equivalently, either $A=B$ or both $A$ and $B$ are diagonal. Every other source in this disk has finite strictly positive loss.
+
+The coefficient four is the sharp supremum over these finite faithful-reference experiments. The same supremum holds with faithful $A$, $t\ne0$, $k\ne1$, $y\ne0$ and two original phase flags. These conditions allow simultaneous population drift, real-coherence drift and imaginary coherence.
+
+The returned marginals are the actual matrices
+
+$$
+\operatorname{Tr}_E Y_{\rm P}
+ =\sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*,\qquad
+\operatorname{Tr}_S Y_{\rm P}
+ =\operatorname{diag}\bigl(\pi_j\operatorname{Tr}T_{z_j}\bigr).
+$$
+
+In particular, each original weight remains in the return formula. Branches retain their traces, and only their original-weighted sum is constrained to be one.
+
+At the additional endpoint $m=1$, every positive-weight phase equals one. The return is exact and $e=\Delta=E=0$.
+
+**Proof of the exact roof.** Write $b=(x,0,t)$ and
+
+$$
+p=\gamma e_x+\frac{x b}{1+\gamma},\qquad
+w=|p|=\sqrt{1-t^2}>0,\qquad
+d=\frac{\xi(U-r)}{\eta^2}.
+$$
+
+The relevant square-root congruences are
+
+$$
+\sqrt B X\sqrt B=\frac{xI+p\cdot\boldsymbol\sigma}{2},\qquad
+\sqrt B Y\sqrt B=\frac{\gamma Y}{2},\qquad
+x\sqrt B X\sqrt B+t\sqrt B Z\sqrt B
+ =\frac{r^2I+b\cdot\boldsymbol\sigma}{2}.
+$$
+
+For $z=c+iv$, the Bloch vector of $A-T_z$ lies in the orthonormal directions $(p/w,e_y)$ and has coordinates $a+b_c c+b_v v$, where
+
+$$
+a=\binom{wd}{y},\qquad
+b_c=\binom{-mwd}{-m\gamma y/\eta},\qquad
+b_v=\binom{-mw y/\eta}{m\gamma d}.
+\tag{1104.2}
+$$
+
+For $r>0$ these formulas follow from
+
+$$
+P=kQ+\frac{1-k}{2}I+\frac{my}{2}Y,\qquad
+Q^{-1/2}YQ^{-1/2}=\frac{2Y}{\eta}.
+$$
+
+Their continuous extension at $r=0$, keeping $U,\xi,\zeta,y$ fixed, proves (1104.2) there as well. All denominators remain positive. Directly, the branch trace is
+
+$$
+\boxed{\ \operatorname{Tr}T_z
+ =1+mx d(c-m)+\frac{mxy}{\eta}v.\ }
+\tag{1104.3}
+$$
+
+Thus $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$, including branches whose individual traces differ from one.
+
+The finite-reference determinant lemma in XIX §1097, under “Exact finite-reference extremization”, applies to these very $A,B,P,Q,T_z$ and gives $\det(A-T_z)\le0$, including singular $A$. For a Hermitian qubit residual $(\tau I+v\cdot\boldsymbol\sigma)/2$, its full unhalved norm is $\max(|\tau|,|v|)$. The determinant sign gives $|v|\ge|\tau|$. Consequently (1104.2) computes the full norm while retaining the trace (1104.3).
+
+Apply Theorem 1097.1 to the affine vector in (1104.2), embedded in $\mathbb R^3$. Put
+
+$$
+G=b_cb_c^{\mathsf T}+b_vb_v^{\mathsf T}-aa^{\mathsf T}.
+$$
+
+Using $\eta^2=s w^2+m^2\gamma^2$, its off-diagonal entry and discriminant are
+
+$$
+G_{12}=-wdy,\qquad
+(G_{11}-G_{22})^2+4G_{12}^2
+ =\left(\eta^2d^2+\frac{w^2y^2}{\eta^2}\right)^2.
+$$
+
+Its two eigenvalues are
+
+$$
+\lambda=m^2\gamma^2d^2+\frac{m^2w^2y^2}{\eta^2}\ge0,\qquad
+\nu=-s w^2\left(d^2+\frac{y^2}{\eta^2}\right)\le0.
+$$
+
+The extra eigenvalue in $\mathbb R^3$ is zero. Hence the inherited circle theorem gives
+
+$$
+E^2=|a+mb_c|^2+s\lambda
+   =s\eta^2d^2+C_my^2,
+$$
+
+which proves the exact formula and two-phase attainment.
+
+There is also an explicit affine support for every instance. Let $M=[a\ b_c\ b_v]$, $J=\operatorname{diag}(-1,1,1)$, $C=M^{\mathsf T}M-\lambda J$ and $v_0=(1,m,0)^{\mathsf T}$. When $E>0$, the inherited supporting formula is
+
+$$
+\mathcal L(c,v)=\frac{(1,c,v)Cv_0}{E},\qquad
+\mathcal L(c,v)\ge|M(1,c,v)^{\mathsf T}|\quad(c^2+v^2=1),\qquad
+\mathcal L(m,0)=E.
+\tag{1104.4}
+$$
+
+The contact chord and its positive weights are given exactly by (1097.2). In the affine case any chord through the mean attains the roof. When $E=0$, every branch norm vanishes and the zero affine support applies. This extremizes original laws at a fixed retained pair. Each law uses its own original flag experiment and its own recomputed return.
+

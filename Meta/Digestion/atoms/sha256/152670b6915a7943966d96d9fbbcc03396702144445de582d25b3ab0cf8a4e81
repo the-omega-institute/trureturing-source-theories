@@ -1,0 +1,39 @@
+**Provenance and exact verification for §1104.** The two-dimensional tilted-plane roof, global supporting quadratic, positive comparison (1104.9), sharp four construction and finite oblique fixture were derived in the research workspace `complex-phase-mps-20261210/petz-nondiagonal`. Its `proof.txt` attributes the equatorial argument, tilted reduction and fixture to an independent local assistant. This append independently audits that proof and reruns its companion `replay.py` with `python3 -B replay.py`. The inherited determinant and circle results retain attribution to XIX §1097. The entropy representation and its zero-loss criterion retain attribution to XVIII Theorem 1078.1. XIX §1085 supplies the previously proved imaginary-only subcase. XIX §§1100–1103 concern the preceding diagonal-source results.
+
+The exact replay passed all checks. SymPy verifies the generic spectral discriminant, eigenvalues, roof, coefficient identity and scalar Bregman identity. It verifies the fixture's positive square roots, actual Petz branches, phase moments, original source and reference marginals, nontrivial branch traces, total returned trace and affine contact certificate. Rational series with explicit positive geometric tails enclose the actual fixture loss and score as
+
+$$
+0.406269295932131628890076671326
+ <\Delta<0.406269295932131628890076671327,
+$$
+
+$$
+1.753378257063755382209522167221
+ <e_{\max}^2/\Delta<1.753378257063755382209522167222.
+$$
+
+Specifically, for $0\le v<1$, the replay uses
+
+$$
+h(\sqrt v)=\sum_{j=0}^{N-1}\frac{v^j}{2j+1}+R_h,\qquad
+0\le R_h\le\frac{v^N}{(2N+1)(1-v)},
+$$
+
+$$
+f(\sqrt v)+\log2=\sum_{j=1}^{N}\frac{v^j}{2j(2j-1)}+R_f,\qquad
+0\le R_f\le\frac{v^{N+1}}{2(N+1)(2N+1)(1-v)}.
+$$
+
+It takes $N=320$ for (1104.11). For a positive logarithm, it reduces its argument to $2^k b$ with $1\le b\le2$, puts $w=(b-1)/(b+1)$ and uses
+
+$$
+\log b=2\sum_{j=0}^{63}\frac{w^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2w^{129}}{129(1-w^2)}.
+$$
+
+The finite $399/100$ witness uses this logarithm enclosure and a lower square-root enclosure obtained by integer square root at scale $10^{40}$. The resulting rational lower bound for $[E_{\rm rad}-(1+m)|y|]^2$ strictly exceeds $399/100$ times the displayed rational upper bound for the actual loss. Decimal values above render certified rational intervals.
+
+The research proof states $x>0$. Extending its quantifier to every faithful reference requires the diagonal and central endpoints and the corresponding zero-loss cases. The fixed-direction formulation of Theorem 1104.1 supplies that repair and keeps the source disk two-dimensional at $B=I/2$. An additional inline exact symbolic audit verifies the general physical residual (1104.2), the branch trace (1104.3), and the central formula $E^2=s(\xi^2U^2+y^2)$. The generic replay declares several symbols nonzero, so the continuous and direct endpoint arguments above provide those cases. The analytic inequalities are proved in this text. The replay checks algebra and explicit rational certificates.
+
+These are repository-derived ordinary mathematical results. Formal Lean acceptance remains unclaimed. An independent third displacement in the real $xz$ plane, arbitrary original coherent environments and the unrestricted ordinary Petz coefficient remain outside the source scope proved here. Two-phase attainment describes an optimizer over original laws at fixed $A,B,m$. A compression channel for a prescribed law requires a separate argument.
+

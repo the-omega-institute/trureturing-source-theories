@@ -1,0 +1,152 @@
+**Lemma 1104.2 (Global supporting quadratic on a two-variable disk).** Let
+
+$$
+f(R)=\frac{(1+R)\log((1+R)/2)+(1-R)\log((1-R)/2)}2,\qquad
+h(R)=\frac{\operatorname{atanh}R}{R},\quad h(0)=1.
+$$
+
+Extend $f$ evenly and continuously to $[-1,1]$. For $0\le a\le1$ define
+
+$$
+F_a(R)=f(R)-f(aR),\qquad H_a(R)=h(R)-a^2h(aR).
+$$
+
+For a fixed $0\le r<1$, put
+
+$$
+\gamma=\sqrt{1-r^2},\quad \eta=\sqrt{1-a^2r^2},\quad
+A_a=\frac{1-a^2}{\eta^2},\quad
+C_a=1+a^2-\frac{2a^2\gamma}{\eta}.
+$$
+
+For every $U^2+y^2\le1$, with $R=\sqrt{U^2+y^2}$, the following global inequality holds:
+
+$$
+\boxed{\ 4\bigl[F_a(R)-F_a(r)-rH_a(r)(U-r)\bigr]
+ \ge A_a(U-r)^2+C_ay^2.\ }
+\tag{1104.5}
+$$
+
+**Proof.** First, for $g(u)=u\operatorname{atanh}u$, $-1<u<1$ and $0\le b<1$,
+
+$$
+\mathcal B_g(u,b):=g(u)-g(b)-g'(b)(u-b)
+ \ge\frac{(u-b)^2}{2(1-b^2)}.
+\tag{1104.6}
+$$
+
+After subtracting the right side, the expression is
+
+$$
+u\bigl(\operatorname{atanh}u-\operatorname{atanh}b\bigr)
+ +\frac{b^2-u^2}{2(1-b^2)}.
+$$
+
+For $u\ge b$, bound the integral of $(1-v^2)^{-1}$ from $b$ to $u$ below by $(u-b)/(1-b^2)$. For $0\le u\le b$, bound its integral from $u$ to $b$ above by $(b-u)/(1-b^2)$. Both give a lower bound $(u-b)^2/[2(1-b^2)]\ge0$ for this expression. For $-b\le u\le0$ both summands are nonnegative. For $u=-c<-b$, the expression exceeds its value at $c$ by $2c\operatorname{atanh}b\ge0$. This proves (1104.6).
+
+The integral identity
+
+$$
+F_a(u)=\frac12\int_{a^2}^1\frac{g(\sqrt v\,u)}v\,dv
+$$
+
+uses the continuous integrand at $v=0$. Applying (1104.6) to its Bregman remainder at $r$ gives the signed radial inequality
+
+$$
+\mathcal B_{F_a}(u,r)
+ \ge\frac{(u-r)^2}{4}\int_{a^2}^1\frac{dv}{1-vr^2}
+ \ge\frac{A_a}{4}(u-r)^2.
+\tag{1104.7}
+$$
+
+Two coefficient inequalities will be used:
+
+$$
+C_a-A_a=a^2(1-\gamma/\eta)^2\ge0,\qquad C_a\le2H_a(r).
+\tag{1104.8}
+$$
+
+For the second, write $T=a^2$, $\eta_T=\sqrt{1-Tr^2}$ and
+
+$$
+K(T)=h(r)-Th(r\sqrt T)
+ -\frac{1+T-2T\gamma/\eta_T}{2}.
+$$
+
+Then $K(1)=0$. The identity $h(u)+uh'(u)=(1-u^2)^{-1}$ yields
+
+$$
+\begin{aligned}
+K'(T)
+ &=-\frac{h(r\sqrt T)+\eta_T^{-2}}2-\frac12
+   +\frac{\gamma}{\eta_T}
+   +\frac{T\gamma r^2}{2\eta_T^3}\\
+ &\le-\frac12h(r\sqrt T)\le-\frac12.
+\end{aligned}
+$$
+
+Indeed the two positive terms combine to $\gamma/(2\eta_T)+\gamma/(2\eta_T^3)$, bounded by $1/2+1/(2\eta_T^2)$. Thus $K(T)\ge(1-T)/2$, proving (1104.8). The power series of $h$ also shows that $H_a(R)$ is nondecreasing for $R\ge0$.
+
+Subtract the right side of (1104.5) divided by four from its bracket and denote the result by $J(R,U)$, using $y^2=R^2-U^2$. At fixed $R$,
+
+$$
+\partial_U J=\frac{C_a-A_a}{2}U+r\left(\frac{A_a}{2}-H_a(r)\right).
+$$
+
+If $R\le r$, this derivative is nonpositive throughout $-R\le U\le R$ by (1104.8). Hence $J(R,U)\ge J(R,R)\ge0$ by (1104.7). If $R\ge r$, then at fixed $U$,
+
+$$
+\partial_R J=R\bigl(H_a(R)-C_a/2\bigr)\ge0.
+$$
+
+Decrease $R$ to $\max(r,|U|)$. For $|U|\le r$, the remaining $J(r,U)$ decreases up to $U=r$ and equals zero there. For $|U|\ge r$, the remaining point has $y=0$ and (1104.7) applies to its signed coordinate $U$. This proves (1104.5). The case $a=1$ has $F_a=H_a=A_a=C_a=0$. All formulas at $r=0$ are continuous. Pure-source endpoints follow by continuity of $f$. $\square$
+
+**Proof of the actual loss comparison in Theorem 1104.1.** Define the scalar attenuation
+
+$$
+a=\sqrt{m^2\xi^2+\zeta^2},\qquad m\le a\le1,\qquad q=ar.
+$$
+
+The actual input and output source radii are
+
+$$
+R^2=U^2+y^2,\qquad S^2=a^2U^2+m^2y^2.
+$$
+
+The restriction of the actual dephasing entropy function in XVIII Theorem 1078.1 is
+
+$$
+\mathcal F(U,y)=f(R)-f(S)=F_a(R)+H_{\rm extra}(U,y),\qquad
+H_{\rm extra}=f(aR)-f(S).
+$$
+
+At the reference point $(r,0)$, $H_{\rm extra}$ and its gradient vanish. Since $d f(\sqrt v)/dv=h(\sqrt v)/2\ge1/2$,
+
+$$
+H_{\rm extra}(U,y)
+ \ge\frac{a^2-m^2}{2}y^2\ge0.
+$$
+
+The cited actual Bregman identity therefore gives exactly
+
+$$
+\Delta=F_a(R)-F_a(r)-rH_a(r)(U-r)+H_{\rm extra}(U,y).
+\tag{1104.9}
+$$
+
+Combining (1104.5) and (1104.9), with $1-a^2=s\xi^2$, yields
+
+$$
+4\Delta\ge\frac{s\xi^2(U-r)^2}{\eta^2}
+ +\bigl[C_a+2(a^2-m^2)\bigr]y^2\ge E^2,
+$$
+
+because
+
+$$
+C_a+2(a^2-m^2)-C_m
+ =(a^2-m^2)(3-2\gamma/\eta)\ge0.
+$$
+
+Here $a$ occurs inside the scalar comparison function. The physical phase mean remains $m$, the channel remains the original partial trace and the actual retained marginals remain $P,Q$. The zero-loss characterization follows from XVIII Theorem 1078.1. This includes diagonal references and the maximally mixed reference. For these endpoints (1104.1) gives respectively $E^2=sy^2$ and $E^2=s(\xi^2U^2+y^2)$. $\square$
+
