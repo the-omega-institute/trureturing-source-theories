@@ -1,0 +1,47 @@
+**Proposition 110.7 (Actual source cancellation and the limit of the obstruction).** Let $u_T,v_T$ be the coefficient vectors defining $U_T,V_T$ in (110.17), with their exact real positive weights $t^k$. Then the signed source (110.7) satisfies
+
+$$
+ \begin{aligned}
+ D(u_T-v_T)&=W_0^*(U_T-V_T),\\
+ \|D(u_T-v_T)\|^2
+ &\le\|U_T-V_T\|^2
+ \le C e^{-\Delta T}\|U_T+V_T\|^2.
+ \end{aligned}
+\tag{110.23}
+$$
+
+For the original TWO-SIDED projected source $D^>=P_0^>DP_1^>$, one likewise has
+
+$$
+ \begin{aligned}
+ \|D^>(u_T-v_T)\|^2
+ &\le\|WP_1^>(u_T-v_T)\|^2\\
+ &\le C e^{-\Delta T}\|WP_1^>(u_T+v_T)\|^2.
+ \end{aligned}
+\tag{110.24}
+$$
+
+*Proof.* The identity in (110.23) is $D=W_0^*W$. Since the original $Q_0=W_0W_0^*$ is a positive contraction, $\|W_0^*y\|\le\|y\|$. This proves (110.23). Insert the actual spectral projections on both sides of this identity and use that they are contractions. Theorem 110.6 then gives (110.24). No entrywise modulus or replacement positive source is used. $\square$
+
+The theorem disproves a uniform subexponential normalized-Fourier lower comparison already in the alternative class of this genuine joint Gram. It preserves the injectivity and disjoint-support conclusions of §107, the placement-probe conclusions of §108, the moment and positive-frame-test statements of §109, and the conditional finite comparison of Proposition 109.3. Equations (110.23)–(110.24) exhibit compensating cancellations in the actual source, so the Gram defect alone supplies neither a slower physical exponent nor a physical counterexample to the original floor target.
+
+Precisely, keep §109's original bands and projected-source masses
+
+$$
+ \begin{gathered}
+ P_{\delta,\nu,j}
+ =\mathbf1_{(2^{-j-1},2^{-j}]\cap(p,1]}(G_{\delta,\nu}),\qquad
+ 0\le j\le\lfloor ET/\log2\rfloor,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{1,\nu,l}\|_{\rm F}^2.
+ \end{gathered}
+$$
+
+Neither
+
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{110.25}
+$$
+
+nor a strict physical violation of that estimate is proved here. As in (109.12), one remainder must be uniform over sectors and bands on the specified sparse sequence. The particular obstruction (110.16) is proved at fixed $h=1$ on (110.1); it is not a theorem about every contrast, every sparse supply or non-Haar coefficient priors. The original source-weighted energy and $F_\pi(e^{-sT})\le e^{-(E_{\rm pair}+s)T+o(T)}$ target, including the requested interval $0<s\le E_{\rm pair}-g$ in the notation of the existing floor problem, remain unresolved by this append. No new value of $g$ is asserted. The existing transfer to allowed independent Borel priors remains conditional on its original energy hypothesis, and does not become a matching equality for every fixed prior pair. The parent-gap guarantee and original positive-real physical family are unchanged. A useful comparison may retain the signed source geometry or use packet or block preconditioning; independent column normalization with uniform subexponential loss is unavailable.
+

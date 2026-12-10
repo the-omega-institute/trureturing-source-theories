@@ -1,0 +1,57 @@
+**Definition 110.1 (The six-block physical sequence).** Fix $h=1$, $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)$ and the original independent probability Haar priors. For each positive integer $L$, take
+
+$$
+ T=6L,\qquad \mathcal S_L=(L,L,L,L,L,L),\qquad
+ z=((0,0),(0,0),(1,1),(1,1),(2,2),(2,2)),\qquad
+ \epsilon=0\in\mathbb F_2^9.
+\tag{110.1}
+$$
+
+An edge $(i,j)$ means $j\to i$. One physical frame is shared throughout all six blocks under each hypothesis. The sector is realizable for every $L$: repeat any closed length-$L$ path in each equal-endpoint pair. Keep the original path amplitude $3^{-3}\prod_e\sqrt{M_e}^{\,n_e}$, every legal-path multiplicity $N_z(n)$ and the sole stationary squared factor $3^{-6}=1/729$. The global parity weight is $\alpha_0=1$. The two null circles each have mass $1/2$, and the merged $h=1$ alternative circle has mass one; angular mass on each circle is $d\theta/(2\pi)$. No endpoint or parity substate is normalized, and both null orientations occupy the same physical sector.
+
+Use exactly Definition 94.1's chart. With $\omega=e^{2\pi\mathrm i/3}$, $P=\mathbf1\mathbf1^{\mathsf T}/3$, $C=P+r(I-P)$, $\mathsf A_{ij}=r\omega^{i+j}/6$ and $\mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2$, where $u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j$, it is
+
+$$
+ q_{\delta,\sigma,ij}(\zeta)
+ =C_{ij}+\sigma(1-\delta)\mathsf B_{ij}
+ +(1+\delta)(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}).
+\tag{110.2}
+$$
+
+In particular the alternative, with its duplicate orientation merged, is
+
+$$
+ q_{1,ij}(\zeta)=C_{ij}
+ +\frac{\omega^{i+j}\zeta+\omega^{-i-j}\zeta^{-1}}{225},
+ \qquad C_{ii}=\frac{77}{225},\quad C_{ij}=\frac{74}{225}\ (i\ne j).
+\tag{110.3}
+$$
+
+For an even aggregate count vector $n$, its full alternative coefficient feature is
+
+$$
+ f(\zeta)[n]=3^{-3}\sqrt{N_z(n)}\prod_e q_{1,e}(\zeta)^{n_e/2}
+ =\sum_{k=-T/2}^{T/2}a_k\zeta^k.
+\tag{110.4}
+$$
+
+Use the ORIGINAL cutoffs and surviving-index convention of §§92–94:
+
+$$
+ n_0=\lceil T/18000\rceil,\qquad n_1=\lceil T/9000\rceil,\qquad
+ I_\delta=\{k\in\mathbb Z:|k|\le n_\delta\}
+ \cap[-T/2+2,T/2-2].
+\tag{110.5}
+$$
+
+Thus the four distinct extreme indices $T/2,T/2-1,-T/2,-T/2+1$ are deleted before the central restriction. Empty low-degree spaces retain Definition 94.1's convention. Eventually $I_\delta=[-n_\delta,n_\delta]\cap\mathbb Z$. Let $W_0$ include both null orientations with their original $1/\sqrt2$ column factors, and let $W=W_1$ have columns $a_k$, $k\in I_1$. Write
+
+$$
+ Q_\delta=W_\delta W_\delta^*,\qquad
+ G_\delta=W_\delta^*W_\delta,\qquad G=G_1=W^*W,\qquad
+ J=\operatorname{diag}(G),\qquad D=W_0^*W.
+\tag{110.6}
+$$
+
+These are the original blocks of the same joint Gram $[W_0\ W]^*[W_0\ W]$, including all same-class and cross-orientation interactions.
+

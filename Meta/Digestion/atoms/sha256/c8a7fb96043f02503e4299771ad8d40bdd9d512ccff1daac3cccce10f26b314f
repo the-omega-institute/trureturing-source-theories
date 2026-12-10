@@ -1,0 +1,48 @@
+**Theorem 110.5 (An injective central Gram with an exponential defect).** On the sequence and sector of Definition 110.1, $J$ is positive definite and
+
+$$
+ \eta_T:=\lambda_{\min}(J^{-1/2}GJ^{-1/2})>0
+ \qquad(L\ge29).
+$$
+
+There is a constant $C>0$, independent of $L$, such that for all sufficiently large $L$,
+
+$$
+ 0<\eta_T\le CT e^{-\Delta T},\qquad
+ \Delta=\log(\rho_{\rm high}/\rho_{\rm low})>1/25000000.
+\tag{110.16}
+$$
+
+Thus no uniform subexponential lower bound for the normalized original central Fourier Grams can hold over the original physical sectors.
+
+*Proof.* Include all six eligible blocks in §106's adaptive set. Theorem 107.1 applies for $L\ge29$, since its retained-degree threshold is
+
+$$
+ n_*=\left\lfloor\frac{T-4-19\cdot6}{2}\right\rfloor-3=3L-62,
+$$
+
+and both central cutoffs in (110.5) lie below it. Its original joint injectivity implies $G\succ0$, hence $J\succ0$ and $\eta_T>0$. This uses the theorem's actual length and cutoff hypotheses, with the merged alternative circle; an exact short-supply kernel is not being used.
+
+The normalized-Gram variational identity is
+
+$$
+ \eta_T=\min_{x\ne0}\frac{\|Wx\|^2}{x^*Jx}.
+$$
+
+For the tests (110.13) the denominator
+
+$$
+ B_T=x_\theta^*Jx_\theta
+     =\sum_{|k|\le n}\|a_k\|^2t^{2k}
+$$
+
+does not depend on $\theta$. With $m=2n+1$, Cauchy–Schwarz gives $\|F_0\|^2\le mB_T$. Taking $x=x_{\pi/3}$ and applying Lemma 110.4 yields
+
+$$
+ \eta_T\le\frac{\|F_{\pi/3}\|^2}{B_T}
+ \le m\frac{\|F_{\pi/3}\|^2}{\|F_0\|^2}
+ \le C(2n+1)(\rho_{\rm low}/\rho_{\rm high})^T.
+$$
+
+Since $n=O(T)$, this is (110.16). More explicitly, the unit coefficient vector $b_T=J^{1/2}x_{\pi/3}/\sqrt{B_T}$ satisfies $\|WJ^{-1/2}b_T\|^2\le CT e^{-\Delta T}$. The defect belongs to the normalized actual columns with all complex mutual interactions retained. $\square$
+
