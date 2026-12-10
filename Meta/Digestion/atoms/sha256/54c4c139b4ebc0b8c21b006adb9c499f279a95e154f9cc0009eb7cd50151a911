@@ -1,0 +1,64 @@
+**Proposition 1121.2 (Quantitative tuned paths with independent rates).** In either chart take the pure retained state $p=\psi\psi^*$ with $\psi=(\sqrt a,\sqrt q)$ and the actual product source and reference (1121.1). Set
+
+$$
+ \nu=0,\qquad\lambda=1/2,\qquad\phi=0,\qquad
+ r=1/2+b_*t,
+$$
+
+where $b_*$ is the function of $k$ in Theorem 1118.1. As $h,s,e\downarrow0$ with arbitrary relative rates, the full finite-reference gap satisfies
+
+$$
+\begin{aligned}
+ \text{low chart: }\quad
+ 6\Delta_e-N_e
+ &=2h^2s^4+24eLh^2s^2+12e^2Ls^2
+       +o\big(h^2s^4+eLh^2s^2+e^2Ls^2\big),\\
+ \text{high chart: }\quad
+ 6\Delta_e-N_e
+ &=\frac{35}{144}h^2s^4+24eLh^2s^2
+       +o\big(h^2s^4+eLh^2s^2\big).
+\end{aligned}
+\tag{1121.12}
+$$
+
+The remainders are joint remainders, uniform over the relative rates. Each displayed leading sum is positive and its ratio to the corresponding actual gap tends to one.
+
+*Proof.* The scaled coefficient $b_*\ell$ is bounded, so $r$ remains in any prescribed compact interval containing $1/2$ for all small $s$. Also $v=r$ and $d=r+kt/2$ remain strictly between zero and one. These are the pure equality directions used in (1119.6), with the quartic tuning of Theorem 1118.1.
+
+The analytically normalized collapsed gap along these paths is even in $s$. Indeed replacing $s$ by $-s$ exchanges the two flags, including their probabilities and the signs of $W_j$. Its $s^2$ coefficient is determined by (1121.4). Uniform analyticity therefore gives
+
+$$
+ 6\Delta_0-N_0=h^2s^4[\gamma(h)+O(s^2)],
+$$
+
+where the exact coefficient functions are
+
+$$
+ \gamma_{\rm low}(h)=\frac{35h^4+944h^2+288}{144(1+h^2)^2},\qquad
+ \gamma_{\rm high}(h)=\frac{35+944h^2+288h^4}{144(1+h^2)^2}.
+$$
+
+Thus $\gamma_{\rm low}(h)=2+O(h^2)$ and $\gamma_{\rm high}(h)=35/144+O(h^2)$. Along the paths $A=2+o(1)$ and $|z|=O(s)$, uniformly as $h,s\to0$.
+
+In the high chart the finite-reference expansion in the proof of Theorem 1121.1 has error $O(h^2s^2[e+e^2L])$. This is $o(h^2s^2[s^2+eL])$ for arbitrary relative rates, because $e/(eL)=1/L\to0$ and $e^2L/(eL)=e\to0$. This proves its formula in (1121.12).
+
+In the low chart (1121.9) bounds the regular loss and norm errors by
+
+$$
+ O\big(s^2[eh^2+ehs+e^2]\big).
+$$
+
+Here $eh^2$ and $e^2$ are smaller by a factor $1/L$ than their corresponding logarithmic terms, and
+
+$$
+ ehs\le\frac{h^2s^2+e^2L}{2\sqrt L}.
+$$
+
+Hence that entire error is $o(s^2[h^2s^2+eLh^2+e^2L])$ uniformly in the relative rates. The exact expansion of $C/s^2$ contributes $12eLh^2A+12e^2L[1+O(h+e)]$ to the gap divided by $s^2$. Combining it with the collapsed coefficient gives the low-chart formula in (1121.12). $\square$
+
+The claims cover bounded shifts in these endpoint coordinates and compact environmental populations. Unbounded shifts, environmental flag-population escape, correlated sources and the general coefficient $C(2)$ remain open. The diagonal-population endpoint bound is already established in continuation I, Theorem 38.1.
+
+The physical Schur reference, ordinary Petz normalization and collapsed product loss retain their attribution to §§1117–1119. The endpoint estimates and joint tuned asymptotics here are repository-derived results. The source is the supplied `petz-endpoint-uniform-cones/proof.txt`, dated 10 December 2026, with SHA-256 `31a0de80f61a323f68b998c0b957390a1feca61420fa53de99fd4fb47b0db408`. The manuscript baseline is continuation XX at commit `feb393929d7ea4fc9ac041e751b5d92e5aac7c71`. The authoring agent expanded that supplied proof into the present ordinary proof and derived (1121.10) and the central finite derivative directly from (1121.7). No independent literature search or Lean formalization was performed for this append.
+
+The supplementary calculation `endpoint_uniform_replay.py` imports the existing `endpoint_check.physical` from `petz-endpoint-population-next/endpoint_check.py`, whose SHA-256 is `5235754c6e356ca8b0615ac61c2aef6fd4b5e01cea69afb60c012ff585d7a7b9`. It computes the actual finite loss and complete squared trace norm at 220 decimal digits for both charts, with $h=\delta^\alpha$, $s=\delta^\beta$, $e=\delta^\chi$, $\delta=10^{-n}$, $n\in\{1,3,6,12\}$ and $(\alpha,\beta,\chi)\in\{(1,1,8),(1,2,3),(3,1,1),(2,3,1),(3,1,3)\}$. The gap divided by its leading sum in (1121.12) approaches one in these samples. The low-chart $e^2L$ cases exhibit the expected slow logarithmic convergence. The saved output `endpoint_uniform_replay.out` records all 40 finite calculations, their leading-term shares, positive losses and gaps, and returned-trace checks. The command was `PYTHONDONTWRITEBYTECODE=1 python3 endpoint_uniform_replay.py`. These finite calculations supply supplementary evidence for the asymptotics. The uniform estimates are proved above.
+

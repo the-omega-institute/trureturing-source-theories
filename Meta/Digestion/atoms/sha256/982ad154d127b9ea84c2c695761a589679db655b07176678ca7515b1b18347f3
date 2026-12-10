@@ -1,0 +1,285 @@
+**Theorem 1121.1 (Controlled neighborhoods of both retained-population endpoints).** Fix $0<\xi<1/2$ and $0\le M<\infty$. There exist positive constants $h_0,s_0,e_0,c$, depending only on $\xi,M$, such that the following holds. Let $r\in[\xi,1-\xi]$, $|\nu|,|\lambda|\le M$, and let $\phi$ be arbitrary modulo $2\pi$. Independently choose $0<h<h_0$, $0<s<s_0$, $0<e<e_0$, and use either chart
+
+$$
+\begin{aligned}
+ \text{low chart: }&k=h,\quad t=s,\quad u=\nu s,\quad f=\lambda hs,\\
+ \text{high chart: }&k=h^{-1},\quad t=hs,\quad u=\nu hs,\quad f=\lambda s.
+\end{aligned}
+\tag{1121.2}
+$$
+
+Let $p$ be any retained density matrix with diagonal $(a,q)=(k^2,1)/(1+k^2)$ and any coherence allowed by positivity. With $L=|\log e|$, the actual finite reference and source in (1121.1) satisfy
+
+$$
+\begin{aligned}
+ \text{low chart: }&6\Delta_e-N_e
+ \ge c s^2\big[h^2(s^2+eL)+e^2L\big],\\
+ \text{high chart: }&6\Delta_e-N_e
+ \ge c h^2s^2(s^2+eL).
+\end{aligned}
+\tag{1121.3}
+$$
+
+The upper bounds on the three small parameters are independent. These charts include every bounded choice of $u/t$ and $f/(kt)$. In particular $\Delta_e>0$ throughout the stated positive parameter ranges.
+
+*Proof.* The fixed-diagonal argument from (1119.3) applies to the actual finite reference. The loss is affine in $p$, the residual is linear in $p$, and its squared norm is convex. It suffices to prove a uniform lower bound for the pure states at that diagonal. A retained diagonal rotation makes their vector $\psi=(\sqrt a,\sqrt q)$ and moves their relative phase to $W$. Write
+
+$$
+ c_0=\sqrt{aq},\qquad m=\sqrt{r(1-r)},\qquad
+ \ell=t/s=\begin{cases}1&\text{in the low chart},\\ h&\text{in the high chart}.
+ \end{cases}
+$$
+
+For each flag write $R_j=\tau_jp-K_jpK_j^*$ and define its real discriminant vector
+
+$$
+ X_j=\big((R_j)_{00}-(R_j)_{11},\ 2\Re(R_j)_{01},\ 2\Im(R_j)_{01}\big).
+$$
+
+Each $R_j$ is a difference of positive matrices of rank one. Its determinant is nonpositive, so $\|R_j\|_1=|X_j|$. This also holds for the collapsed return at $e=0$.
+
+First consider collapse. The vectors $X_j$ at $e=0$ are real analytic in $h,s$ and the local parameters on neighborhoods of the compact parameter sets in either chart. The source vector is $(h,1)/\sqrt{1+h^2}$ in the low chart and $(1,h)/\sqrt{1+h^2}$ in the high chart. At collapse $X_j$ vanishes when $s=0$ for every $h$. It also vanishes when $h=0$ for every $s$. In the low chart the latter identity follows from $d=r$ and the lower source endpoint. In the high chart it follows from $v=r$, $t=0$ and the upper source endpoint. Therefore $X_j/(hs)$ has an analytic extension. The collapsed loss is
+
+$$
+ \Delta_0=a[-\log(1-t^2)+D(\tau\Vert v)]+qD(\tau\Vert d).
+$$
+
+The binary divergences vanish quadratically in $u$ and $f$, respectively. Substitution of (1121.2) proves that $\Delta_0/(h^2s^2)$ extends analytically too. Consequently
+
+$$
+ G_0=\frac{6\Delta_0-N_0}{h^2s^2}
+$$
+
+extends continuously, including points where a normalized discriminant vector is zero.
+
+At $s=0$ use the quadratic identity (1119.4). Its variables satisfy
+
+$$
+ \frac{at^2}{h^2s^2}=\frac1{1+h^2},\qquad
+ \frac Ut=\frac\nu m,\qquad
+ \frac{\sqrt q\,V}{\sqrt a\,t}=\frac\lambda m,
+ \qquad U=u/m,\quad V=f/m.
+$$
+
+In units of $at^2$, the quadratic gap is
+
+$$
+\begin{aligned}
+ &6(1-4m^2)\left[1+\frac{\nu^2+\lambda^2}{2m^2}\right]\\
+ &\quad+8m^2\left[\left(\frac\nu m\right)^2+
+       \left(\frac\lambda m-\cos\phi\right)^2+
+       (3-2a)\sin^2\phi\right].
+\end{aligned}
+$$
+
+It has a uniform strictly positive margin away from fixed small neighborhoods of
+$r=1/2$, $\nu=0$, $(\lambda,\phi)=(1/2,0)$ or $(-1/2,\pi)$. This remains true at $h=0$, since $3-2a\ge1$. Compactness and the preceding continuity give $G_0\ge c_*>0$ outside those neighborhoods for all small enough $s$.
+
+In the positive-phase neighborhood use
+
+$$
+ x=r-1/2,\qquad z=(s,x,\nu,\lambda-1/2,\phi),
+$$
+
+with the small representative of $\phi$. At $z=0$, each squared collapsed discriminant divided by $h^2s^2$ has the value $9/[4(1+h^2)]$. This follows either from the first residuals used in (1119.4) or from the center values preceding (1119.6). Thus $G_0$ is analytic in $z$ in this neighborhood, uniformly down to $h=0$. Substitute $t=\ell s$, $y=\nu$, $w=k(\lambda-1/2)$ in (1119.6) and multiply by $t^2/(h^2s^2)$. Its quadratic Taylor polynomial becomes
+
+$$
+ \frac{36(x-b_*\ell s)^2+(F_*/a)\ell^2s^2+
+        8\nu^2+8(\lambda-1/2)^2+2(3-2a)\phi^2}{1+h^2},
+\tag{1121.4}
+$$
+
+where Theorem 1118.1 gives
+
+$$
+ b_*=-\frac{k(17k^2+44)}{72(1+k^2)},\qquad
+ F_*=\frac{k^2(35k^4+944k^2+288)}{144(1+k^2)^2}.
+$$
+
+The coefficient $b_*\ell$ stays bounded in both charts. The coefficient $(F_*/a)\ell^2$ extends to $h=0$ with values $2$ and $35/144$ in the low and high charts, respectively. It has a uniform positive lower bound. For each $h>0$, (1119.6) identifies the Taylor coefficients of the analytic normalized function. Those coefficients extend analytically to $h=0$, so the same polynomial holds there. Uniform Taylor remainder bounds now give
+
+$$
+ G_0\ge c_*|z|^2
+\tag{1121.5}
+$$
+
+on a sufficiently small fixed cone. Exchange of the two flags takes $(x,\nu,\lambda,\phi)$ to $(-x,-\nu,-\lambda,\phi+\pi)$ and proves the corresponding bound in the other cone.
+
+We next retain the genuine loss. The unnormalized matrix $M_j$ has a high eigenvalue $H_j$ and low eigenvalue $e^2L_j$. The functions $H_j,L_j$ are positive analytic functions near the chart closures and are bounded away from zero. Let $P_j$ be the low spectral projector, analytic in $e$. The scalar normalization of $Z_{e,j}$ cancels against $\log Q$. Define
+
+$$
+\begin{aligned}
+ C&=a-\sum_j\tau_j\langle\psi,P_j\psi\rangle,\\
+ D_{\rm reg}&=\sum_j\tau_j\log\tau_j
+ -\sum_j\tau_j\left\langle\psi,
+   [ (\log L_j)P_j+(\log H_j)(I-P_j)]\psi\right\rangle.
+\end{aligned}
+$$
+
+The exact loss is $\Delta_e=D_{\rm reg}-2LC$. At $e=0$ one has $C=0$ and $D_{\rm reg}=\Delta_0$.
+
+Both $C$ and $D_{\rm reg}$ are divisible analytically by $s^2$. Indeed at $s=0$ the reference is $Z_{e,j}=\tau_jQ$, so both functions vanish. For $e>0$, the first projector derivative at $\tau_jQ$ has the common homogeneity factor $1/\tau_j$. Its sum with weights $\tau_j$ vanishes because the reference increments sum to zero. The same homogeneity of the log derivative proves vanishing of the first derivative of the true loss. Subtracting its logarithmic term gives the corresponding vanishing for $D_{\rm reg}$. These identities extend to $e=0$ by analyticity. The exact derivative (1119.8) gives, in either chart,
+
+$$
+ C_e(0)=-\frac{2c_0tf\cos\phi}{\sqrt{d(1-d)}}=-h^2s^2A,
+ \qquad
+ A=\frac{2\lambda\cos\phi}{(1+h^2)\sqrt{d(1-d)}}.
+\tag{1121.6}
+$$
+
+Here $A$ is bounded throughout the parameter sets and has a uniform positive lower bound in both equality cones, including their endpoint closures.
+
+For the return, the two-by-two square root in (1119.5) can be written explicitly as
+
+$$
+\begin{gathered}
+ \alpha_j=s_j+|W_j|^2,\qquad g_j=\sqrt{s_jd_j},\\
+ K_j=\frac1{\sqrt{d_j+2eg_j+e^2\alpha_j}}
+ \begin{pmatrix}
+ g_j+e\alpha_j&e\overline W_j\sqrt{d_j}\\
+ W_j\sqrt{d_j}&d_j+eg_j
+ \end{pmatrix},\qquad
+ K_j(0)=\begin{pmatrix}\sqrt{s_j}&0\\W_j&\sqrt{d_j}\end{pmatrix}.
+\end{gathered}
+\tag{1121.7}
+$$
+
+This is analytic up to $e=0$. For every $e$, the residual vanishes at $s=0$, so $B_j=X_j/s$ extends analytically. With $B=(B_+,B_-)$, put
+
+$$
+ F(B)=(|B_+|+|B_-|)^2,\qquad N_e=s^2F(B).
+$$
+
+On bounded sets,
+
+$$
+ |F(B)-F(B')|\le C_1(|B|+|B'|)|B-B'|,
+\tag{1121.8}
+$$
+
+where $|B|$ is the Euclidean norm of the pair of vectors.
+
+Consider the high chart. At $h=0$, $M_j$ is diagonal with upper entry $e^2\tau_j$ and lower entry $d_j$, and the source is the upper endpoint. Its loss and residual vanish identically. Thus $B_j$ has a factor $h$ for every $e$. The first derivatives in $h$ of $C$ and $D_{\rm reg}$ also vanish there. The source derivative is off-diagonal, while the projector and regular logarithm at $h=0$ are diagonal. The diagonal derivative of the spectral projector is zero. For small $e$ the two eigenspaces are distinct, and the upper diagonal derivative of the regular logarithm is $(\partial_hv_j)/\tau_j$. Its weighted sum is zero since $\sum_jv_j=1$. The diagonal derivative of $p$ vanishes as well. Hence both analytic functions have factors $h^2s^2$.
+
+Analytic division and (1121.6) give the uniform estimates
+
+$$
+ \frac C{h^2s^2}=-eA+O(e^2),\qquad
+ \frac{D_{\rm reg}-\Delta_0}{h^2s^2}=O(e).
+$$
+
+The bounded analytic vectors $B_j/h$ change by $O(e)$. Applying (1121.8) to those vectors gives $(N_e-N_0)/(h^2s^2)=O(e)$, including points where one vector vanishes. Consequently
+
+$$
+ \frac{6\Delta_e-N_e}{h^2s^2}
+ =G_0+12eLA+O(e+e^2L).
+$$
+
+In the equality cones the positive $eL$ term absorbs the error for small $e$ and preserves (1121.5). Outside those cones $G_0$ has a fixed positive lower bound, which absorbs the entire $O(eL)$ change. Since $s^2+eL$ is bounded above, these two estimates give the high-chart assertion in (1121.3).
+
+In the low chart $B_j(h,0)=hV_j$ with $V_j$ analytic, and $B_j(h,e)-B_j(h,0)=O(e)$. At $h=0$ one has $d=r$ and the source is the lower endpoint. The lower diagonal entry of the low projector is
+
+$$
+ (P_j)_{11}=e^2\frac{|W_j|^2}{d_j}+O(e^4),\qquad
+ \sum_j\tau_j\frac{|W_j|^2}{d_j}=s^2.
+$$
+
+Thus the $e^2$ coefficient of $C$ at $h=0$ is exactly $-s^2$, for every $s$ and every other allowed local parameter. Divide analytically by $s^2$ before Taylor expansion in $e$. This gives
+
+$$
+ \frac C{s^2}=-eh^2A+e^2[-1+O(h+e)].
+$$
+
+The first $e$ derivative of $D_{\rm reg}/s^2$ has a factor $h$. At $h=0$ it is zero because the projector derivative is off-diagonal, the eigenvalues' regular terms are even in $e$, and the source is the lower endpoint. Hence
+
+$$
+ \frac{D_{\rm reg}-\Delta_0}{s^2}=O(he+e^2),\qquad
+ \frac{N_e-N_0}{s^2}=O(he+e^2),
+$$
+
+where the second estimate follows from (1121.8) and $B(h,0)=O(h)$. Outside the equality cones the gap divided by $s^2$ is therefore at least
+
+$$
+ c_*h^2-C_2eLh^2+12[1-O(h+e)]e^2L-C_2(he+e^2).
+$$
+
+Choose $e$ small so that the $eLh^2$ cost is absorbed. Young's inequality absorbs $C_2he$ into half the collapsed $h^2$ margin and a bounded multiple of $e^2$. The remaining $e^2$ costs are absorbed by $e^2L$ as $L\to\infty$.
+
+Inside the positive-phase cone we require the sharper estimate
+
+$$
+ \frac{|D_{\rm reg}-\Delta_0|+|N_e-N_0|}{s^2}
+ \le C_3\big[e h(h+|z|)+e^2\big].
+\tag{1121.9}
+$$
+
+For the regular term, direct differentiation of the low projector at $e=0$ gives
+
+$$
+ \left.\partial_eD_{\rm reg}\right|_{e=0}
+ =2c_0\sum_j\tau_j\frac{\Re W_j}{\sqrt{d_j}}
+                    \log\frac{s_j}{d_j}.
+$$
+
+After differentiation in $h$ at $h=0$, set $\nu=0$. Then $v=r$, $d=r$ at $h=0$, and $s_j/d_j=1-s^2$. The logarithm is independent of $j$ and
+
+$$
+ \sum_j\tau_j\frac{W_j}{\sqrt{d_j}}
+ =s e^{\mathrm i\phi}\big[\sqrt{r(1-r)}-\sqrt{r(1-r)}\big]=0.
+$$
+
+This cancellation holds for every small $s$ before division by $s^2$. The analytic coefficient of $h$ in $\partial_e(D_{\rm reg}/s^2)$ therefore vanishes at the cone center. It is bounded by $C_3(h+|z|)$, giving the regular part of (1121.9) with a uniform $O(e^2)$ remainder.
+
+The necessary central derivative for the norm can also be computed directly. From (1121.7), the collapsed low-chart residual entries for $\nu=0$ are
+
+$$
+\begin{aligned}
+ (R_j)_{00}&=\frac{h^2(\tau_j-s_j)}{1+h^2},\\
+ (R_j)_{11}&=\frac{\tau_j-d_j-h^2|W_j|^2
+                             -2h\sqrt{d_j}\Re W_j}{1+h^2},\\
+ (R_j)_{01}&=\frac{h(\tau_j-\sqrt{s_jd_j})
+                             -h^2\sqrt{s_j}\overline W_j}{1+h^2}.
+\end{aligned}
+$$
+
+Here $d_j=\tau_j+j\lambda hs$ and $s_j=(1-s^2)\tau_j$. Differentiating these entries in $h$ at zero and dividing their discriminant vector by $s$ gives
+
+$$
+ \left.V_j\right|_{h=0,\nu=0}
+ =\left(j(\lambda+2m\cos\phi),\
+        \frac{2\tau_j(1-\sqrt{1-s^2})}{s},\ 0\right),
+\tag{1121.10}
+$$
+
+where the second coordinate has its analytic value zero at $s=0$. For the finite derivative at $h=0$, the second column of (1121.7) has value $(0,\sqrt{d_j})^{\mathsf T}$ and $e$ derivative $(\overline W_j,0)^{\mathsf T}$ at $e=0$. Its residual derivative therefore has zero diagonal entries and upper off-diagonal entry $-\overline W_j\sqrt{d_j}$. Since $d_j=\tau_j$ at $h=0$,
+
+$$
+ \left.\partial_eB_j\right|_{h=e=0,\nu=0}
+ =(0,-2jm\cos\phi,2jm\sin\phi).
+$$
+
+At $z=0$ these two computations read
+
+$$
+ V_j=(3j/2,0,0),\qquad \partial_eB_j=(0,-j,0).
+$$
+
+In particular $|V_j|=3/2$, and $DF(V)[\partial_eB]=0$. Both $V_j$ stay bounded away from zero in a fixed small cone. For $0<e\le c_1h$ with a fixed sufficiently small $c_1$, the vectors along the Taylor segment remain nonzero after division by $h$. The Hessian of $F$ is homogeneous of degree zero and bounded on this set. Taylor's theorem gives an $O(e^2)$ remainder, including the bounded second derivative of $B$ paired with $DF(B)$. The first derivative is
+
+$$
+ \left.\partial_eF(B)\right|_{e=0}
+ =h\,DF(V)\left[\left.\partial_eB\right|_{e=0}\right].
+$$
+
+Its analytic coefficient after the factor $h$ vanishes at $h=0,z=0$ by the calculation above, and is bounded by $C_3(h+|z|)$. For $e\ge c_1h$ the global estimate $O(he+e^2)$ is already $O(e^2)$. This proves the norm part of (1121.9) for every relative rate of $e$ and $h$.
+
+Using (1121.9), the low-chart gap divided by $s^2$ inside the cone is at least
+
+$$
+ c_*h^2|z|^2+12eLh^2A+12[1-O(h+e)]e^2L
+       -C_4(eh^2+eh|z|+e^2).
+\tag{1121.11}
+$$
+
+The term $eh^2$ is absorbed by $eLh^2$. Young's inequality absorbs $eh|z|$ into half the quadratic margin and a bounded multiple of $e^2$. The $e^2L$ term absorbs every bounded $e^2$ cost. Since $|z|\ge s$, this gives the required low-chart lower bound inside the cone. The other cone follows by flag exchange. The outside-cone estimate gives the same bound there because $s^2+eL$ is uniformly bounded above. Finally convexity at fixed diagonal transfers the uniform lower bounds from pure $p$ to all allowed retained coherences. Their right sides are positive, proving $\Delta_e>0$. $\square$
+
