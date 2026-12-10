@@ -1,0 +1,4 @@
+## 1117. A sharp product-source bound for retained-qubit collapse
+
+The fixed-reference Schur coordinate and weighted square-root limit of §§655 and 660 lead to a finite, nonlinear bound for product sources. The small conditional reference may be arbitrary. The large conditional reference enters through its forward relative entropy and its square-root affinity. Logs are natural and trace norms are unhalved.
+

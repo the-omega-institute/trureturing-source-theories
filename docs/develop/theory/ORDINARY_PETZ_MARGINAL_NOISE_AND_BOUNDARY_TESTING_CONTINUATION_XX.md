@@ -1006,3 +1006,106 @@ The last comparison follows from $1-e^{-a}\ge a-a^2/2$. The upper bound $121905/
 Section 424 supplies the Petz transition matrix and the BKM comparison. Lemma 431.1 supplies the squared-difference estimate in (1116.7), and §431.2 retains the numerator $1+mu$ of the loss kernel. Section 433 uses the single-projection trace-norm estimate in its two-likelihood analysis. The integrated estimate uses both complementary thresholds and yields the median-deviation factor in (1116.7). For every fixed separation of likelihood ratios, the coefficient-four limit in §463 remains attainable by its three-likelihood family $x/(1-x),1,(1-x)/x$ as $x\downarrow 0$.
 
 ## 追加锚（本行以下为增补区）
+
+## 1117. A sharp product-source bound for retained-qubit collapse
+
+The fixed-reference Schur coordinate and weighted square-root limit of §§655 and 660 lead to a finite, nonlinear bound for product sources. The small conditional reference may be arbitrary. The large conditional reference enters through its forward relative entropy and its square-root affinity. Logs are natural and trace norms are unhalved.
+
+**Lemma 1117.1 (Physical collapse and true entropy loss).** Take positive definite environmental matrices $S,D$ of the same finite size, and any complex environmental matrix $W$, with
+$$
+ \operatorname{Tr}D=1,\qquad
+ \operatorname{Tr}S+\operatorname{Tr}W^*W=1,\qquad
+ \operatorname{Tr}\sqrt D W=0.
+$$
+For $\epsilon>0$ define
+$$
+ Z_\epsilon=\frac1{1+\epsilon^2}
+ \begin{pmatrix}
+ \epsilon^2(S+W^*W)&\epsilon W^*\sqrt D\\
+ \epsilon\sqrt D W&D
+ \end{pmatrix},\qquad
+ Q_\epsilon=\operatorname{Tr}_E Z_\epsilon
+   =\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\tag{1117.1}
+$$
+The Schur complement is positive, so $Z_\epsilon$ is a faithful density. For any actual source $\rho$ let $p=\operatorname{Tr}_E\rho$ and
+$$
+ K_\epsilon=\sqrt{Z_\epsilon}(Q_\epsilon^{-1/2}\otimes I),
+ \qquad K_0=\begin{pmatrix}\sqrt S&0\\W&\sqrt D\end{pmatrix}.
+$$
+As $\epsilon\downarrow0$, the complete ordinary return $Y_\epsilon=K_\epsilon(p\otimes I)K_\epsilon^*$ tends to $Y_0=K_0(p\otimes I)K_0^*$. The genuine discarded entropy tends to
+$$
+ \Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}p\log p
+         -\operatorname{Tr}\rho_{00}\log S-\operatorname{Tr}\rho_{11}\log D.
+\tag{1117.2}
+$$
+At fixed data the return error is $O(\epsilon)$ and the loss error is $O(\epsilon|\log\epsilon|)$, uniformly in $\rho$.
+
+**Proof.** Write the blocks of $\sqrt{(1+\epsilon^2)Z_\epsilon}$ as $X,U,U^*,V$. By continuity $X,U\to0$ and $V\to\sqrt D$. The identity $XU+UV=\epsilon W^*\sqrt D$ gives $U=O(\epsilon)$ by the bounded Sylvester inverse. Then $V^2=D-U^*U$ gives $V=\sqrt D+O(\epsilon^2)$. From $X^2+UU^*=\epsilon^2(S+W^*W)$ one has $X=O(\epsilon)$, followed by $U/\epsilon=W^*+O(\epsilon)$ from the same Sylvester identity. Positivity and the floor of $S$ give $X/\epsilon=\sqrt S+O(\epsilon)$. Right multiplication by the retained inverse root proves the claim about $K_\epsilon$.
+
+For the log, put $A=S+W^*W$ and $C=W^*\sqrt D$. The low spectral subspace is a graph with coordinate $X_\epsilon=O(\epsilon)$ over the first block, since the spectral projection has a fixed gap at $\epsilon=0$. Its invariant graph equation is
+$$
+ \epsilon C^*+DX_\epsilon
+   =X_\epsilon(\epsilon^2 A+\epsilon C X_\epsilon).
+$$
+Thus $X_\epsilon=-\epsilon D^{-1}C^*+O(\epsilon^3)$. Compressing to its orthonormal graph columns gives the low block $\epsilon^2(S+O(\epsilon^2))$. Its orthogonal complement has high block $D+O(\epsilon^2)$. The orthonormal graph change is $I+O(\epsilon)$, so the log of the matrix in (1117.1) before scalar normalization is
+$$
+ \operatorname{diag}(2\log\epsilon\, I+\log S,\log D)
+             +O(\epsilon|\log\epsilon|).
+$$
+The scalar normalization cancels against $\log Q_\epsilon$, and $2\log\epsilon$ cancels using $\operatorname{Tr}\rho_{00}=p_{00}$. This yields (1117.2). The constants are uniform when the data range over a compact set with positive floors for $S,D$. Finally $\operatorname{Tr}_E(K_0^*K_0)=I_2$, so $x\mapsto K_0(x\otimes I)K_0^*$ is CPTP on the full retained matrix algebra.
+
+**Theorem 1117.2 (Sharp six with arbitrary small conditional reference).** Let $\rho=p\otimes\tau$ with $\tau$ a faithful environmental density and $p$ any retained density. With $a=p_{00}$, $q=p_{11}$, put
+$$
+ \ell=\operatorname{Tr}W^*W,\quad L=-\log(1-\ell),\quad T=S/(1-\ell),\quad
+ E_T=D(\tau\Vert T),\quad E=D(\tau\Vert D),\quad b=\operatorname{Tr}\sqrt{\tau}\sqrt D.
+$$
+Then $\Delta_0=aL+aE_T+qE$. If $E\ge4(1-b)$, the full return satisfies, for $M=6\Delta_0-2aE_T$,
+$$
+ \|\rho-Y_0\|_1^2\le4\left[1-(1-M/8)_+^2\right]\le M.
+\tag{1117.3}
+$$
+For each fixed instance in this range with $\Delta_0>0$, the right side of the first inequality is strictly below $6\Delta_0$. Consequently the actual faithful reference in (1117.1), at every sufficiently small positive $\epsilon$, gives true score strictly below six.
+
+**Proof.** The formula for $\Delta_0$ follows by product entropy in (1117.2). The unit Hilbert–Schmidt amplitudes $F=\sqrt p\otimes\sqrt\tau$ and $G=K_0(\sqrt p\otimes I)$ have row states $\rho,Y_0$. Their overlap is
+$$
+ g=a\sqrt{1-\ell}\operatorname{Tr}\sqrt\tau\sqrt T
+    +qb+p_{01}\operatorname{Tr}\sqrt\tau W .
+$$
+The orthogonality to $\sqrt D$ gives $|\operatorname{Tr}\sqrt\tau W|\le\sqrt{\ell(1-b^2)}$. Spectral Jensen for relative entropy gives $E_T\ge -2\log\operatorname{Tr}\sqrt\tau\sqrt T\ge2(1-\operatorname{Tr}\sqrt\tau\sqrt T)$. Together with $|p_{01}|\le\sqrt{aq}$, $\ell\le L$ and $1-\sqrt{1-\ell}\le L/2$, this gives
+$$
+ 1-\Re g\le aE_T/2+
+   \left(\sqrt{aL/2}+\sqrt{qE/4}\right)^2
+ \le aE_T/2+3(aL+qE)/4=M/8 .
+$$
+Here the cross term uses $1-b^2\le2(1-b)\le E/2$. Purification and contraction give $\|\rho-Y_0\|_1^2\le4(1-|g|^2)$, which proves (1117.3). For $0<M<8$ the bound is $M-M^2/16$. For $M\ge8$ the bound is four, and for $M=0$ it is zero. Continuity from Lemma 1117.1 transfers the strict comparison at each fixed positive loss.
+
+The same proof with $k=E/(1-b)\ge2$ gives (1117.3) with $M=(4+8/k)(aL+qE)+4aE_T$. Use $k=\infty$ when $\tau=D$. A sufficient condition for the coefficient-six hypothesis is $D(\tau\Vert D)\ge D(D\Vert\tau)$. Indeed, expanding both relative entropies in joint spectral weights gives
+$$
+ D(\tau\Vert D)+D(D\Vert\tau)\ge8(1-b)
+$$
+from $(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$. The scalar inequality follows from $\log r\ge2(r-1)/(r+1)$ for $r=\sqrt{x/y}\ge1$ and symmetry. This also covers every pair interchanged by a unitary involution. For $\tau=I_2/2$ and any faithful qubit $D$, putting $\gamma=2\sqrt{\det D}$ gives $E=-\log\gamma$ and $b=\sqrt{(1+\gamma)/2}\ge\gamma^{1/4}$, which gives $E\ge4(1-b)$.
+
+**Proposition 1117.3 (Faithful rational family approaching six).** For rational $u>0$ sufficiently small put $t=2u/(1+u^2)$, $\gamma=(1-u^2)/(1+u^2)$, $\epsilon=t^8$ and $\alpha=t^4$. Take $\tau=I_2/2$ and
+$$
+ p=\begin{pmatrix}1/2&1/2-\alpha\\1/2-\alpha&1/2\end{pmatrix},\qquad
+ Z_\epsilon=\frac1{2(1+\epsilon^2)}
+ \begin{pmatrix}
+ \epsilon^2(1-t^3)&0&\epsilon t\gamma&0\\
+ 0&\epsilon^2(1+t^3)&0&-\epsilon t\gamma\\
+ \epsilon t\gamma&0&1+t&0\\
+ 0&-\epsilon t\gamma&0&1-t
+ \end{pmatrix}.
+\tag{1117.4}
+$$
+Both source and reference are faithful and rational. The genuine score tends to six through these physical pairs.
+
+**Proof.** Equation (1117.1) uses $D=\operatorname{diag}(1+t,1-t)/2$, $S=(1-t^2)I_2/2$ and $W=t\operatorname{diag}(\sqrt{(1-t)/2},-\sqrt{(1+t)/2})$. The retained marginals are $p$ and $Q_\epsilon$. Then $\ell=t^2$, $T=\tau$, and $\Delta_0=-(3/4)\log(1-t^2)=(3/4)t^2+O(t^4)$. First put $\alpha=0$. At each environmental coordinate $j=\pm1$, the source amplitude is $(1,1)^{\mathsf T}/2$ and the returned amplitude is
+$$
+ \frac12\begin{pmatrix}\gamma\\ jt\sqrt{1-jt}+\sqrt{1+jt}\end{pmatrix}.
+$$
+The difference of their outer products is $-(3jt/8)\begin{pmatrix}0&1\\1&2\end{pmatrix}+O(t^2)$, with trace norm $3\sqrt2\,t/4+O(t^2)$. Summing the two actual blocks gives $3t/\sqrt2+O(t^2)$. Restoring $\alpha=t^4$ perturbs the residual by at most $4t^4$ by trace-norm contraction. The environmental floors stay positive uniformly in $t$. With $\epsilon=t^8$, Lemma 1117.1 thus gives $\|\rho-Y_\epsilon\|_1^2=(9/2)t^2+O(t^3)$ and true loss $(3/4)t^2+o(t^2)$, giving the claimed limit. At $u=1/10000$ an exact rational interval replay of the positive roots and log series certifies $5.9999997<\|\rho-Y_\epsilon\|_1^2/\Delta_\epsilon<6$.
+
+The lower bound six and the Schur coordinates have prior proofs in this programme. Theorem 1117.2 applies at finite environmental displacement in the collapsed chart and gives explicit slack for the arbitrary small conditional reference. The transfer to finite $\epsilon$ is pointwise. Joint sources outside the product class, the unrestricted coefficient and dimension-uniform compression under simultaneous spectral escape remain open.
+
+## 追加锚（本行以下为增补区）
