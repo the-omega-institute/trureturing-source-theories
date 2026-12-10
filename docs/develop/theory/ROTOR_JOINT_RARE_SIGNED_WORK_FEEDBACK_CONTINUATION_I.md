@@ -3035,3 +3035,316 @@ The original standard-library replay was run independently and passed. Its exact
 The feedback upper bound remains (20.6). The inner scale $\alpha=O(A_j^2L_{A_j})$, sharpness of its logarithm, and any positive feedback lower bound remain open. Both mean constraints remain inequalities for the four charged classes; the exact passive optimizer's equal means do not assert equality of both charged mean budgets. No deterministic-cap or pathwise-exposure result follows from this section.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Exact vanishing-opportunity risks and signed-work equality feasibility
+
+This section continues the original physical work track at Theory revision `0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf`. It treats the different joint corner $U=mA_j^2$, $0\le m\le1$. The exact physical experiment, source authorship and separate armwise constraints of §§13–22 are retained. The previous fixed-positive-$U$ results are inputs, not new claims here.
+
+### 23.1. Exact physical quantities and preserved policy classes
+
+Use the exact tie (18.1)/(20.1): $L=1+\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$, $\kappa=8\log2/(gL)$, $B=327/100$, $b=B^2/(L\log2)$, $K_j=\kappa L^{-2j}$, $A=A_j=\exp(-g\mu j/2)$ and $w=A^2$. A physically admissible row means that the noise and conditional covariance matrices in Definition 1.1 and (15.7) are positive definite. All sufficiently large rows are admissible. Under each fixed unknown arm $h=0,1$, require separately
+
+$$
+\mathbb E_h\tau\le m,\qquad \mathbb E_h\tau<\infty,\qquad
+\mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\tag{23.1}
+$$
+
+The opportunity cap is exactly $U=mw$ in both arms. Purchase precedes the fresh run. A purchased run's kick may use its actual current first wrapped window; stopping follows completed runs and permits $\tau=0$. Only acquired wrapped positions, the independent disclosed seed, actions and acquired length are available. Momentum, work, real lifts and future observations remain latent. In $\mathcal I_j$ the seed prescribes the entire action sequence, while acquisition and decoding remain adaptive. In $\mathcal F_j$ the action can also depend on the observed history and current first window. The superscript $=$ replaces both chance inequalities by equalities, retaining both mean inequalities. No deterministic cap or exponential moment is imposed.
+
+Let $M_h(t,y;x)$ be the normalized full wrapped density (15.7):
+
+$$
+M_h(t,y;x)=\sum_{n\in\mathbb Z^2}
+\frac{\exp(-r_n^{\mathsf T}C_h^{-1}r_n/2)}{2\pi\sqrt{\det C_h}},\quad
+r_n=(t,y)^{\mathsf T}+n-h\sqrt{K_j}x e_2,\quad
+C_h=\Sigma_j+hK_jJ.
+\tag{23.2}
+$$
+
+Its first marginal $f_j(t)>0$ is common to the arms and independent of $x$. Put $P_h^x(y\mid t)=M_h(t,y;x)/f_j(t)$ and define
+
+$$
+\begin{aligned}
+\rho_j(t,x)&=\frac14\int_{\mathbb T}|P_1^x(y\mid t)-P_0^0(y\mid t)|\,dy,\\
+\rho_{0j}&=\int_{\mathbb T}f_j(t)\rho_j(t,0)\,dt,\\
+\rho_{Ij}&=\max_{|x|\le\sqrt b}\int_{\mathbb T}f_j(t)\rho_j(t,x)\,dt,\\
+\rho_{Fj}&=\int_{\mathbb T}f_j(t)\max_{|x|\le\sqrt b}\rho_j(t,x)\,dt.
+\end{aligned}
+\tag{23.3}
+$$
+
+These are physical total-variation coefficients, not the squared-information-rate maximum $d_j$ in (20.1). Positivity and continuity of the convergent Gaussian/Fourier series and compactness give the constant maximum and a Borel maximizing selector $x_F(t)$; the measurable maximum theorem applies, for example to the least point of each compact argmax. The common independent initial Haar readout may be ignored or used as extra randomization. Conditional randomization cannot improve (23.3), since the seed/action is observed and improvements then average.
+
+For the exact work law put $a=\sqrt b/2$ and $p_I=\Phi(a)$. To avoid collision with the rate maximum $d_j$, use $\mathfrak d_j(t)$ for a signed tail density:
+
+$$
+\begin{aligned}
+s_j&=j[L^{2j+3}+L^{-2j-3}],\\
+k_j(t\mid z)&=\operatorname{wrapped}N(\sqrt{K_j}z,s_j-K_j)(t),\\
+u_+(t)&=\mathbb P(Z>-a\mid Y_1=t),\qquad
+u_-(t)=\mathbb P(Z<a\mid Y_1=t),\\
+\mathfrak d_j(t)&=\int_{\mathbb R}[\mathbf1_{z\ge a}-\mathbf1_{z\le-a}]
+                  \phi(z)k_j(t\mid z)\,dz,\\
+p_{Fj}&=\int_{\mathbb T}f_j(t)\max(u_+(t),u_-(t))\,dt
+       =p_I+\frac12\int_{\mathbb T}|\mathfrak d_j(t)|\,dt.
+\end{aligned}
+\tag{23.4}
+$$
+
+Here $\phi$ is the standard Gaussian density. The joint density $\phi(z)k_j(t\mid z)$ is exactly (14.4), common to both arms and fresh at each purchase. No Haar replacement is made.
+
+### 23.2. Exact risks over all integrable stopping rules
+
+**Theorem 23.1 (Matched one-acquisition risk with unrestricted stopping converse).** For every physically admissible row, every $0\le m\le1$ and every $\alpha\in[0,1]$,
+
+$$
+\begin{aligned}
+R_j(mw)&=\frac12-m\rho_{0j},\\
+\mathcal I_j(mw,\alpha)&=\frac12-m\rho_{Ij}
+              &&\text{if }\alpha\ge mp_I,\\
+\mathcal F_j(mw,\alpha)&=\frac12-m\rho_{Fj}
+              &&\text{if }\alpha\ge mp_{Fj}.
+\end{aligned}
+\tag{23.5}
+$$
+
+The infima are attained by a disclosed seed mixture of zero and one acquisition, while the lower bounds range over every policy with both finite armwise means satisfying (23.1).
+
+Proof. For any two probability densities $q_0,q_1$, prior $p\in[0,1]$ and $g(p)=\min(p,1-p)$, write
+
+$$
+\delta(p)=g(p)-\int\min((1-p)q_0,pq_1).
+$$
+
+For $p\le1/2$, this equals $\int[pq_1-(1-p)q_0]_+\le p\int(q_1-q_0)_+$. For $p\ge1/2$ exchange the arms. Thus
+
+$$
+0\le\delta(p)\le\min(p,1-p)\operatorname{TV}(q_0,q_1)
+                   \le\tfrac12\operatorname{TV}(q_0,q_1),
+\tag{23.6}
+$$
+
+with equality in the last bound at $p=1/2$. The finite-stratum identity (13.11)–(13.12) supplies the true stopped-record posterior, including the disclosed seed and length. No extra length likelihood is appended. The fresh first window is arm independent and leaves this posterior unchanged. Conditional on the history before purchase, (23.6), averaged over that window, bounds the expected decrement by $\rho_{Fj}$ in feedback, $\rho_{Ij}$ for a seed-prescribed current action, and $\rho_{0j}$ for passive acquisition. The purchase decision itself can be arbitrary and history dependent.
+
+For precision, let $\mathscr G_i$ contain the seed and the first $i$ completed records, $\pi_i=\mathbb P(h=1\mid\mathscr G_i)$ and $B_i=g(\pi_i)$. Extend the physical experiment after stopping with unused fresh runs. The seed-prescribed sequence in $I$ extends unchanged to unused runs; in $F$ extend its measurable action kernel by $x=0$ after stopping. Set $\Delta_i=B_{i-1}-\mathbb E[B_i\mid\mathscr G_{i-1}]$. These conditional expected decrements are nonnegative and at most $\rho_{Cj}$; a realized $B_{i-1}-B_i$ need not be nonnegative. Since $\{\tau\ge i\}\in\mathscr G_{i-1}$, finite telescoping gives
+
+$$
+\frac12-\mathbb E_{\rm mix}B_{\tau\wedge n}
+ =\sum_{i=1}^n\mathbb E_{\rm mix}[\mathbf1_{\tau\ge i}\Delta_i]
+ \le\rho_{Cj}\mathbb E_{\rm mix}(\tau\wedge n).
+$$
+
+Both armwise means are finite, so $\tau<\infty$ almost surely. Bounded convergence on $B_{\tau\wedge n}$ and monotone convergence on the nonnegative conditional sums and counts give, for any decoder risk $r$,
+
+$$
+\frac12-r\le\frac12-\mathbb E_{\rm mix}B_\tau
+\le\rho_{Cj}\frac{\mathbb E_0\tau+\mathbb E_1\tau}{2}
+\le m\rho_{Cj}.
+\tag{23.7}
+$$
+
+On an independent disclosed seed coin of probability $m$, acquire one run and otherwise stop at zero. Use $x=0$, a constant maximizer or the Borel selector in (23.3), respectively, followed by the physical Bayes decoder. The risk is exactly $1/2-m\rho_{Cj}$ and both means equal $m$. The work bound proved next makes this policy chance feasible in the stated sectors. For $m=0$ stop immediately. This proves all assertions. $\square$
+
+### 23.3. Actual signed-work chance maximum and strict equality width
+
+**Theorem 23.2 (Common-policy exact rare chance frontier).** For every physically admissible row and $0\le m\le1$, every integrable stopped policy in class $C=I,F$ with both means at most $m$ satisfies
+
+$$
+\mathbb P_h(W>0)\le p_C\mathbb E_h\tau\le mp_C\quad(h=0,1),
+\qquad p_C=p_I\text{ or }p_{Fj}.
+\tag{23.8}
+$$
+
+A single admissible policy attains the upper bound simultaneously in both arms. Both exact common chance equalities at level $\alpha$ are feasible if and only if $0\le\alpha\le mp_C$.
+
+Proof. For $x>0$ a single contribution is positive precisely when $Z>-x/2$, and for $x<0$ precisely when $Z<|x|/2$. Each probability increases with the action magnitude; at $x=0$ it is zero. The best feedback action has magnitude $\sqrt b$ and chooses its sign according to $u_+(t)\ge u_-(t)$, equivalently $\mathfrak d_j(t)\ge0$. This is Borel and uses only the purchased run's actual first window. Since $u_+-u_-=\mathfrak d_j/f_j$ and both constant cap signs have unconditional chance $p_I$, (23.4) follows. The sign rule is the same in both arms. A seed-prescribed current action has chance at most $\Phi(|x|/2)\le p_I$ conditional on purchase, since its fresh $Z$ is standard normal.
+
+For every finite physical path, with all negative work and later cancellations included,
+
+$$
+\mathbf1_{W>0}\le\sum_{i=1}^{\tau}\mathbf1_{x_i^2+2x_iZ_i>0}.
+\tag{23.9}
+$$
+
+Condition at purchase, before the fresh pair $(Z_i,Y_{1,i})$, and use the preceding one-run bounds. Tonelli yields (23.8) separately in each original arm. We do not identify the two sides of (23.9) on general multirun paths.
+
+A zero/one-run seed mixture with probability $m$, constant cap action in $I$ or the sign rule in $F$, makes (23.8) equality under both arms. For any $0\le\alpha\le mp_C$, use instead the common seed probability $\alpha/p_C$; both chances are exactly $\alpha$ and both means equal $\alpha/p_C\le m$. Necessity is (23.8). $\square$
+
+**Theorem 23.3 (Strict full-kernel equality-class interval).** For $j\ge1$ whenever the physical covariances are admissible, put $k=2\pi\sqrt{K_j}$, $v=2\pi^2(s_j-K_j)$ and $\varepsilon_j=\exp(-v)$. Then
+
+$$
+p_{Fj}-p_I\ge\frac34 k\phi(a)\varepsilon_j>0.
+\tag{23.10}
+$$
+
+As $j\to\infty$ through admissible rows,
+
+$$
+p_{Fj}-p_I=\frac4\pi k\phi(a)\varepsilon_j[1+O(K_j+\varepsilon_j^3)].
+\tag{23.11}
+$$
+
+In particular, for every such row, $0<m\le1$ and $mp_I<\alpha\le mp_{Fj}$, a single original feedback policy attains both chance equalities within both original mean caps, while no independent schedule with arbitrary adaptive acquisition and finite armwise means can attain them at that same $m$ and $\alpha$.
+
+Proof. With $\widehat{\mathfrak d_j}(n)=\int_{\mathbb T}\mathfrak d_j(t)e^{-2\pi int}\,dt$, exact Gaussian periodization and oddness give
+
+$$
+\widehat{\mathfrak d_j}(0)=0,\qquad
+\widehat{\mathfrak d_j}(n)=-2i e^{-n^2v}I(nk),\qquad
+I(k)=\int_a^\infty\sin(kz)\phi(z)\,dz,\quad n\ge1.
+\tag{23.12}
+$$
+
+For $k\ge0$, $\sin(kz)\ge kz-(kz)^3/6$ and $|\sin(kz)|\le kz$ on $z\ge a>0$. Gaussian tail integration gives $\int_a^\infty z\phi(z)dz=\phi(a)$ and $\int_a^\infty z^3\phi(z)dz=(a^2+2)\phi(a)$. Consequently
+
+$$
+I(k)\ge k\phi(a)[1-k^2(a^2+2)/6],\qquad |I(k)|\le k\phi(a).
+$$
+
+Since $\|\mathfrak d_j\|_1\ge|\widehat{\mathfrak d_j}(1)|$, (23.4) implies
+
+$$
+p_{Fj}-p_I\ge e^{-v}k\phi(a)[1-k^2(a^2+2)/6].
+\tag{23.13}
+$$
+
+Here $k^2=8\log2\,L^{-2j-1}$. The exact bounds $L>12/5$ and $2/3<\log2<7/10$ imply for $j\ge1$
+
+$$
+k^2<\frac{175}{432},\qquad a^2<\frac{106929}{64000},\qquad
+\frac{175}{432}\left(\frac{106929}{64000}+2\right)<\frac32.
+$$
+
+Thus the bracket in (23.13) exceeds $3/4$. This proves strictness analytically, even when ordinary floating point underflows on $e^{-v}$.
+
+The $n=1$ Fourier pair is $4e^{-v}I(k)\sin(2\pi t)$, with $L^1$ norm $8e^{-v}I(k)/\pi$. The full $n\ge2$ tail has absolute norm at most $4k\phi(a)\sum_{n\ge2}ne^{-n^2v}=O(k\phi(a)e^{-4v})$ for $v\ge1$. For example $n^2\ge4+(n-2)$ reduces it to a geometric derivative series. Reverse triangle inequality and $I(k)=k\phi(a)[1+O(K_j)]$ now prove (23.11). Constants depend only on fixed $b$.
+
+For a concrete interior pair take $\alpha=m(p_I+p_{Fj})/2$. The feedback sign policy with seed probability $\alpha/p_{Fj}<m$ attains both chances. Equation (23.8) excludes every independent schedule at the exact same rare opportunity $U=mw$; adaptive acquisition cannot evade it. The endpoint $\alpha=mp_{Fj}$ is also attained. $\square$
+
+### 23.4. Uniform two-character evaluation before feedback maximization
+
+**Theorem 23.4 (Uniform physical risk evaluation at arbitrarily rare opportunity).** For the two exact frequencies $\xi_k=(m_k,n_k)$, $k=0,-1$, in (20.1), define
+
+$$
+\begin{aligned}
+a_{j,k}(x)&=\eta_{j,k}e^{-2\pi in_k\sqrt{K_j}x}-1,
+& r_{j,k}(x)&=|a_{j,k}(x)|,\\
+Z_j(x)&=\frac12\int_{\mathbb T^2}
+ |r_{j,0}(x)\cos(2\pi u)+r_{j,-1}(x)\cos(2\pi v)|\,du\,dv,
+& J_j&=\max_{|x|\le\sqrt b}Z_j(x)-Z_j(0).
+\end{aligned}
+\tag{23.14}
+$$
+
+One common physical action $x$ enters both harmonics. There are $\lambda>0$, $K<\infty$ and a row threshold, independent of $m$ and $\alpha$, such that uniformly for $0<m\le1$, $\alpha\ge mp_{Fj}$ and $\mathcal V_j\in\{\mathcal I_j,\mathcal F_j\}$,
+
+$$
+\begin{aligned}
+R_j(mw)-\mathcal V_j(mw,\alpha)
+ &=mA_j[J_j+O(e^{-\lambda j}+(j+1)L^{-j})],\\
+0\le\mathcal I_j(mw,\alpha)-\mathcal F_j(mw,\alpha)
+ &\le KmA_j[e^{-\lambda j}+(j+1)L^{-j}],\\
+R_j(mw)-\mathcal V_j(mw,\alpha)&\ge mA_j/16.
+\end{aligned}
+\tag{23.15}
+$$
+
+Proof. Multiplication by the unit $(-L)^j$ is integral unimodular, and $\{1,L^{-1}\}=\{1,L-2\}$ is an integral basis of $\mathbb Z[\sqrt2]$. Thus $\det(\xi_0,\xi_{-1})=\pm1$, $\gcd(n_0,n_{-1})=1$, and the exact inverse formulas in Lemma 2.2 imply $N_j=\min(|n_0|,|n_{-1}|)\asymp L^j$. The signed frequencies, not just their magnitudes, are retained in the phases.
+
+The full physical Fourier remainder proof of Lemma 2.2, at the exact tie with the exact finite-row coefficients retained, gives uniformly in $t,y,x$
+
+$$
+M_1(t,y;x)-M_0(t,y;0)
+ =2A_j\operatorname{Re}\sum_{k=0,-1}a_{j,k}(x)e^{2\pi i(m_kt+n_ky)}
+    +O(A_je^{-\lambda j}).
+\tag{23.16}
+$$
+
+All covariance corrections and other lattice points are in the displayed bound. Division by $f_j(t)=1+o(1)$ preserves it, reducing $\lambda$ if needed. The unimodular map makes both leading phases exactly independent Haar after integrating over $(t,y)$. The absolute-value Lipschitz inequality gives
+
+$$
+\rho_{0j}=A_jZ_j(0)+O(A_je^{-\lambda j}),\qquad
+\rho_{Ij}=A_j\max_x Z_j(x)+O(A_je^{-\lambda j}).
+\tag{23.17}
+$$
+
+To justify maximizing before integrating in feedback, a bound uniform in the current $t$ is essential. For $0\le r_0,r_1\le2$, the functions $G_r(u,v)=|r_0\cos(2\pi u)+r_1\cos(2\pi v)|$ have a common coordinatewise Lipschitz constant. Convolution with the product of normalized Fejer kernels of degree $N-1$ preserves their means and yields polynomials $P_{N,r}$ with
+
+$$
+\|P_{N,r}-G_r\|_\infty\le K\log(2N)/N,\quad N\ge2.
+\tag{23.18}
+$$
+
+Indeed $F_N(t)\le\min(N,1/(4N\|t\|^2))$; split its first distance moment at $1/N$ to obtain $O(\log(2N)/N)$, then use the common Lipschitz bound in each coordinate. This also covers vanishing $r_k$.
+
+Take $N=N_j$. Every nonzero integer resonance $q_0n_0+q_1n_{-1}=0$ is a multiple of $(n_{-1},-n_0)$, with at least one coordinate of magnitude $\ge N_j$. None occurs in a polynomial of coordinate degree at most $N_j-1$. Consequently for every phase pair $\theta_0,\theta_1$,
+
+$$
+\int_{\mathbb T}P_{N_j,r}(\theta_0+n_0y,\theta_1+n_{-1}y)dy
+ =\int_{\mathbb T^2}G_r.
+$$
+
+Combining this identity with (23.16)–(23.18), including the factor $1/2$ in (23.14), gives
+
+$$
+\sup_{t,x}|\rho_j(t,x)/A_j-Z_j(x)|
+ \le K[e^{-\lambda j}+(j+1)L^{-j}].
+\tag{23.19}
+$$
+
+Offsets may depend arbitrarily on $t,x$. Thus measurable maximization and integration are now justified, and $\rho_{Fj}=A_j\max_x Z_j(x)+O(A_j[e^{-\lambda j}+(j+1)L^{-j}])$. The exact risks (23.5) multiply every error by $m$, including for $m$ tending to zero faster than any power of $A_j$.
+
+Finally use the admissible large-row action $x_{\pi,j}=1/(2\sqrt{K_j}|n_0|)$, whose limiting first-mode phase $\pi$ is below $B=3.27$. It gives $r_{j,0}=1+\eta_{j,0}$, and Jensen in the other Haar phase gives $Z_j(x_{\pi,j})\ge(1+\eta_{j,0})/\pi$. Cauchy–Schwarz with both modes yields $Z_j(0)\le\sqrt{c_j}/4$, where $c_j=2\sum_k(1-\eta_{j,k})^2$. The exact frequencies give $\eta_{j,0}\to1/2$ and $c_j\to1/2+2(1-2^{-L^2})^2<5/2$. Eventually $\eta_{j,0}>49/100$ and $c_j<5/2<(8/5)^2$. Since $\pi<22/7$,
+
+$$
+J_j>\frac{149}{100}\frac7{22}-\frac25
+ =\frac{163}{2200}>\frac1{16},\qquad
+\frac{163}{2200}-\frac1{16}=\frac{51}{4400}>0.
+$$
+
+The uniform error is eventually smaller than that fixed slack. This proves the final bound for $I$; $F$ is at least as good. It is a gain over passive risk, not a positive feedback-versus-independent risk gap. $\square$
+
+### 23.5. Nonuniformity of the fixed-exposure law and limitations
+
+**Corollary 23.5 (Original-budget countercheck at coalescing opportunity).** For every positive sequence $m_j\to0$, put $U_j=m_jA_j^2$ and $\alpha_j=m_jp_{Fj}$. For both original chance-inequality values $\mathcal V_j=\mathcal I_j,\mathcal F_j$,
+
+$$
+\frac{R_j(U_j)-\mathcal V_j(U_j,\alpha_j)}{\alpha_j C_j(U_j)}\longrightarrow\infty,
+\tag{23.20}
+$$
+
+where $C_j$ is exactly (20.3), evaluated at the same $U_j$.
+
+Proof. Write $c=c_j,d=d_j$, which stay in fixed compact positive sets with $d-c$ bounded below. The definitions in (20.3) and $H(t)=t^2/2+O(t^4)$, $q_0(t)=1/2-t/4+O(t^3)$ give, uniformly for small $s>0$,
+
+$$
+\begin{aligned}
+\ell&=\sqrt{cs}[1+O(s)],&
+\lambda&=\frac{\sqrt c}{8\sqrt s}[1+O(s)],\\
+t_d&=\frac d{\sqrt c}\sqrt s[1+O(s)],&
+v_j(s)&=\frac dc s[1+O(s)],\\
+C_j(s)&=\frac{d-c}{8\sqrt c}\sqrt s+O(s^{3/2}).
+\end{aligned}
+$$
+
+Therefore $0<\alpha_j C_j(U_j)\le KA_jm_j^{3/2}$, while (23.15) gives numerator at least $m_jA_j/16$. Their ratio is at least $1/(16K\sqrt{m_j})\to\infty$. No relative decay condition on $m_j$ and $A_j$ is used. $\square$
+
+The equality-feasibility separation in Theorem 23.3 compares the exact same opportunity cap $U=mw$ and chance level in both classes. It does not claim a positive optimal-risk gap for chance inequalities, nor does it require equality of the mean caps. In its interior example feedback uses strictly less than $m$ mean runs, as permitted. The risk identities are not asserted for $\alpha<mp_C$ or $m>1$; the converse bounds (23.7) and (23.8) still hold, but the matching mixture need not. This is not a solution of every $U\to0$ regime.
+
+Replacing the actual first window by independent Haar would make $\mathfrak d_j=0$ and erase the strict width. Work is summed before its sign is tested; (23.9) does not discard negative contributions or identify one positive contribution with final positive total work. Adaptive acquisition never receives free previews. At $\alpha=0$ the positive conditional momentum density on each finite stopping stratum remains consistent with the prior zero-work theorem; there is no free nonzero kick.
+
+Sections 17–22 concern fixed positive exposure, with constants controlled on compact positive exposure sets. Corollary 23.5 identifies their nonuniform boundary rather than contradicting them. The fixed-$U$ inner feedback scale $\alpha=O(A_j^2[1+\log(1/A_j)])$, removal or sharpness of that logarithm, and a positive fixed-$U$ optimal feedback gap remain outstanding.
+
+### 23.6. Attribution, exact replay and evidence boundary
+
+This is a repo-derived continuation. The original model, covariance, authorship and physical Fourier estimates remain those of Definition 1.1, §6, (13.11)–(13.12), (14.4), (15.7) and (20.1)–(20.3). The [original derivation](../../../replay/rotor-opportunity-23/author/proof.txt), [original checker](../../../replay/rotor-opportunity-23/author/replay.py) and [bounded literature checks](../../../replay/rotor-opportunity-23/author/literature-check.txt) retain their exact bytes. The stopped-risk argument above explicitly telescopes conditional expected decrements, not necessarily nonnegative realized loss differences.
+
+The equal-prior TV/Bayes-risk identity is classical: M. D. Reid and R. C. Williamson, “Information, Divergence and Risk for Binary Experiments,” JMLR 12(22) (2011), 731–817, [publisher paper](https://www.jmlr.org/papers/v12/reid11a.html), including Figure 1, printed p. 734. Adaptive versus open-loop sensing has established antecedents in S. Nitinawarat, G. K. Atia and V. V. Veeravalli, “Controlled Sensing for Multihypothesis Testing,” IEEE TAC 58(10) (2013), 2451–2464, [author manuscript](https://arxiv.org/abs/1205.0858), including its sequential expected-sample-size/error setting. Those principles are not claimed as new.
+
+Feedback thermodynamics is established in T. Sagawa and M. Ueda, “Generalized Jarzynski Equality under Nonequilibrium Feedback Control,” PRL 104 (2010), 090602, [doi:10.1103/PhysRevLett.104.090602](https://doi.org/10.1103/PhysRevLett.104.090602), and D. Abreu and U. Seifert, “Extracting work from a single heat bath through feedback,” EPL 94 (2011), 10001, [doi:10.1209/0295-5075/94/10001](https://doi.org/10.1209/0295-5075/94/10001). Abstract/metadata checks do not establish a literature-priority claim. The recorded anti-bot responses from Project Euclid are failed access, not readings. The specific contribution here is the full-kernel rotor opportunity solution, uniform current-window control before maximization and exact signed-work equality-feasibility width under the original two caps.
+
+Run `python3 replay/rotor-opportunity-23/check_exact.py` from any directory. The portable standard-library checker reads bundled exact input bytes at the stated pin, checks their hashes and the preserved author artifacts, and verifies rational all-prior decrement cases, 7,204 finite fully adaptive stopping trees, seed attainment down to probability $10^{-40}$, signed-work cancellation implications, a common-arm finite chance illustration, exact Pell nonresonance, the Gaussian sine certificate, the two-mode gain slack and coalescing-opportunity algebra. The arbitrary stopping, measurable-selection and full Fourier-tail conclusions are proved above, not inferred from those finite checks. No physical TV maximizer computation, uncontrolled work simulation, Lean/kernel check, frozen coverage or official mathematical acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

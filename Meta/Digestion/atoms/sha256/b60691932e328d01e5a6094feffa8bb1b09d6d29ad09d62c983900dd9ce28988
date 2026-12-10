@@ -1,0 +1,51 @@
+**Theorem 23.3 (Strict full-kernel equality-class interval).** For $j\ge1$ whenever the physical covariances are admissible, put $k=2\pi\sqrt{K_j}$, $v=2\pi^2(s_j-K_j)$ and $\varepsilon_j=\exp(-v)$. Then
+
+$$
+p_{Fj}-p_I\ge\frac34 k\phi(a)\varepsilon_j>0.
+\tag{23.10}
+$$
+
+As $j\to\infty$ through admissible rows,
+
+$$
+p_{Fj}-p_I=\frac4\pi k\phi(a)\varepsilon_j[1+O(K_j+\varepsilon_j^3)].
+\tag{23.11}
+$$
+
+In particular, for every such row, $0<m\le1$ and $mp_I<\alpha\le mp_{Fj}$, a single original feedback policy attains both chance equalities within both original mean caps, while no independent schedule with arbitrary adaptive acquisition and finite armwise means can attain them at that same $m$ and $\alpha$.
+
+Proof. With $\widehat{\mathfrak d_j}(n)=\int_{\mathbb T}\mathfrak d_j(t)e^{-2\pi int}\,dt$, exact Gaussian periodization and oddness give
+
+$$
+\widehat{\mathfrak d_j}(0)=0,\qquad
+\widehat{\mathfrak d_j}(n)=-2i e^{-n^2v}I(nk),\qquad
+I(k)=\int_a^\infty\sin(kz)\phi(z)\,dz,\quad n\ge1.
+\tag{23.12}
+$$
+
+For $k\ge0$, $\sin(kz)\ge kz-(kz)^3/6$ and $|\sin(kz)|\le kz$ on $z\ge a>0$. Gaussian tail integration gives $\int_a^\infty z\phi(z)dz=\phi(a)$ and $\int_a^\infty z^3\phi(z)dz=(a^2+2)\phi(a)$. Consequently
+
+$$
+I(k)\ge k\phi(a)[1-k^2(a^2+2)/6],\qquad |I(k)|\le k\phi(a).
+$$
+
+Since $\|\mathfrak d_j\|_1\ge|\widehat{\mathfrak d_j}(1)|$, (23.4) implies
+
+$$
+p_{Fj}-p_I\ge e^{-v}k\phi(a)[1-k^2(a^2+2)/6].
+\tag{23.13}
+$$
+
+Here $k^2=8\log2\,L^{-2j-1}$. The exact bounds $L>12/5$ and $2/3<\log2<7/10$ imply for $j\ge1$
+
+$$
+k^2<\frac{175}{432},\qquad a^2<\frac{106929}{64000},\qquad
+\frac{175}{432}\left(\frac{106929}{64000}+2\right)<\frac32.
+$$
+
+Thus the bracket in (23.13) exceeds $3/4$. This proves strictness analytically, even when ordinary floating point underflows on $e^{-v}$.
+
+The $n=1$ Fourier pair is $4e^{-v}I(k)\sin(2\pi t)$, with $L^1$ norm $8e^{-v}I(k)/\pi$. The full $n\ge2$ tail has absolute norm at most $4k\phi(a)\sum_{n\ge2}ne^{-n^2v}=O(k\phi(a)e^{-4v})$ for $v\ge1$. For example $n^2\ge4+(n-2)$ reduces it to a geometric derivative series. Reverse triangle inequality and $I(k)=k\phi(a)[1+O(K_j)]$ now prove (23.11). Constants depend only on fixed $b$.
+
+For a concrete interior pair take $\alpha=m(p_I+p_{Fj})/2$. The feedback sign policy with seed probability $\alpha/p_{Fj}<m$ attains both chances. Equation (23.8) excludes every independent schedule at the exact same rare opportunity $U=mw$; adaptive acquisition cannot evade it. The endpoint $\alpha=mp_{Fj}$ is also attained. $\square$
+

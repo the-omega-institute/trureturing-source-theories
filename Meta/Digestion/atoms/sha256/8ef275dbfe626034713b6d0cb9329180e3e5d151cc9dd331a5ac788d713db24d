@@ -1,0 +1,23 @@
+**Theorem 23.2 (Common-policy exact rare chance frontier).** For every physically admissible row and $0\le m\le1$, every integrable stopped policy in class $C=I,F$ with both means at most $m$ satisfies
+
+$$
+\mathbb P_h(W>0)\le p_C\mathbb E_h\tau\le mp_C\quad(h=0,1),
+\qquad p_C=p_I\text{ or }p_{Fj}.
+\tag{23.8}
+$$
+
+A single admissible policy attains the upper bound simultaneously in both arms. Both exact common chance equalities at level $\alpha$ are feasible if and only if $0\le\alpha\le mp_C$.
+
+Proof. For $x>0$ a single contribution is positive precisely when $Z>-x/2$, and for $x<0$ precisely when $Z<|x|/2$. Each probability increases with the action magnitude; at $x=0$ it is zero. The best feedback action has magnitude $\sqrt b$ and chooses its sign according to $u_+(t)\ge u_-(t)$, equivalently $\mathfrak d_j(t)\ge0$. This is Borel and uses only the purchased run's actual first window. Since $u_+-u_-=\mathfrak d_j/f_j$ and both constant cap signs have unconditional chance $p_I$, (23.4) follows. The sign rule is the same in both arms. A seed-prescribed current action has chance at most $\Phi(|x|/2)\le p_I$ conditional on purchase, since its fresh $Z$ is standard normal.
+
+For every finite physical path, with all negative work and later cancellations included,
+
+$$
+\mathbf1_{W>0}\le\sum_{i=1}^{\tau}\mathbf1_{x_i^2+2x_iZ_i>0}.
+\tag{23.9}
+$$
+
+Condition at purchase, before the fresh pair $(Z_i,Y_{1,i})$, and use the preceding one-run bounds. Tonelli yields (23.8) separately in each original arm. We do not identify the two sides of (23.9) on general multirun paths.
+
+A zero/one-run seed mixture with probability $m$, constant cap action in $I$ or the sign rule in $F$, makes (23.8) equality under both arms. For any $0\le\alpha\le mp_C$, use instead the common seed probability $\alpha/p_C$; both chances are exactly $\alpha$ and both means equal $\alpha/p_C\le m$. Necessity is (23.8). $\square$
+

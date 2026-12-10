@@ -1,0 +1,29 @@
+**Corollary 23.5 (Original-budget countercheck at coalescing opportunity).** For every positive sequence $m_j\to0$, put $U_j=m_jA_j^2$ and $\alpha_j=m_jp_{Fj}$. For both original chance-inequality values $\mathcal V_j=\mathcal I_j,\mathcal F_j$,
+
+$$
+\frac{R_j(U_j)-\mathcal V_j(U_j,\alpha_j)}{\alpha_j C_j(U_j)}\longrightarrow\infty,
+\tag{23.20}
+$$
+
+where $C_j$ is exactly (20.3), evaluated at the same $U_j$.
+
+Proof. Write $c=c_j,d=d_j$, which stay in fixed compact positive sets with $d-c$ bounded below. The definitions in (20.3) and $H(t)=t^2/2+O(t^4)$, $q_0(t)=1/2-t/4+O(t^3)$ give, uniformly for small $s>0$,
+
+$$
+\begin{aligned}
+\ell&=\sqrt{cs}[1+O(s)],&
+\lambda&=\frac{\sqrt c}{8\sqrt s}[1+O(s)],\\
+t_d&=\frac d{\sqrt c}\sqrt s[1+O(s)],&
+v_j(s)&=\frac dc s[1+O(s)],\\
+C_j(s)&=\frac{d-c}{8\sqrt c}\sqrt s+O(s^{3/2}).
+\end{aligned}
+$$
+
+Therefore $0<\alpha_j C_j(U_j)\le KA_jm_j^{3/2}$, while (23.15) gives numerator at least $m_jA_j/16$. Their ratio is at least $1/(16K\sqrt{m_j})\to\infty$. No relative decay condition on $m_j$ and $A_j$ is used. $\square$
+
+The equality-feasibility separation in Theorem 23.3 compares the exact same opportunity cap $U=mw$ and chance level in both classes. It does not claim a positive optimal-risk gap for chance inequalities, nor does it require equality of the mean caps. In its interior example feedback uses strictly less than $m$ mean runs, as permitted. The risk identities are not asserted for $\alpha<mp_C$ or $m>1$; the converse bounds (23.7) and (23.8) still hold, but the matching mixture need not. This is not a solution of every $U\to0$ regime.
+
+Replacing the actual first window by independent Haar would make $\mathfrak d_j=0$ and erase the strict width. Work is summed before its sign is tested; (23.9) does not discard negative contributions or identify one positive contribution with final positive total work. Adaptive acquisition never receives free previews. At $\alpha=0$ the positive conditional momentum density on each finite stopping stratum remains consistent with the prior zero-work theorem; there is no free nonzero kick.
+
+Sections 17–22 concern fixed positive exposure, with constants controlled on compact positive exposure sets. Corollary 23.5 identifies their nonuniform boundary rather than contradicting them. The fixed-$U$ inner feedback scale $\alpha=O(A_j^2[1+\log(1/A_j)])$, removal or sharpness of that logarithm, and a positive fixed-$U$ optimal feedback gap remain outstanding.
+
