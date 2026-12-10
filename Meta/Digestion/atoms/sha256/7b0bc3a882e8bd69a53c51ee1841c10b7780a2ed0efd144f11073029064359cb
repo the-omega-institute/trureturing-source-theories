@@ -1,0 +1,11 @@
+**Theorem 195.2 (Boundary support).** Every stationary tight occupation has phase support in
+
+$$
+E=\{(x,1):0\le x\le1\}\ \cup\ \{(1,y):0\le y\le1\}.
+\tag{195.7}
+$$
+
+*Proof.* Stationarity gives $\int(M(T_ez)-M(z))\,d\nu=0$. On each closed guard the integrand is continuous and nonnegative, so it vanishes on that edge measure's support. The common source/target marginal support is compact. With finitely many continuous maps on compact domains, each of its points has an outgoing support edge, and every support edge lands in the same marginal support. Repeating gives an infinite tight path along which $M$ is constant. A starting value below $1$ contradicts Lemma 195.1. Hence the entire support has $M=1$. $\square$
+
+This is the elementary measure-to-path support principle of the base volume §27, with a new forced-boundary calculation for this physical coupled relation.
+

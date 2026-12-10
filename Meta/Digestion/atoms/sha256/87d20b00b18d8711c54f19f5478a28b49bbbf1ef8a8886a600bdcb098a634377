@@ -1,0 +1,72 @@
+### 195.1. The complete physical game, closed guards and prescribed starts
+
+Put $\theta=\sqrt2-1$ and $q=1-\theta$. For $\delta\in\{\theta,\theta-1\}$ define
+
+$$
+a_\delta=\max(0,-\delta),\qquad b_\delta=\min(1,1-\delta),\qquad
+ d_X(\delta)=\tfrac13(-\delta,2\delta,-\delta),
+$$
+
+$$
+C_X^h(\delta)=
+\begin{pmatrix}0&b_\delta&1\\-a_\delta&0&1\\0&h&0\end{pmatrix},
+\qquad M_X^h(\delta)(i,j)=C_X^h(\delta)(i,j)+d_X(\delta)_j,
+\quad h\in\{0,1\}.
+\tag{195.1}
+$$
+
+Obtain $M_Y^h(\delta)$ by interchanging indices $1,2$ in both rows and columns of $M_X^h(\delta)$. Also put
+
+$$
+M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+\qquad M_L(i,j)=-1.
+\tag{195.2}
+$$
+
+Alice has exactly the following eleven physical edges on vertices $A,B$; subtracting $1$ from a matrix means subtracting it from **every** entry.
+
+| Physical edges | Source and target | Bob cost matrix |
+|---|---|---|
+| $X_\delta,Y_\delta$, each $\delta\in\{\theta,\theta-1\}$ | $A\to B$ | $M_X^0(\delta),M_Y^0(\delta)$ |
+| $R$ | $B\to A$ | $M_R$ |
+| $L$ | $A\to A$ | $M_L$ |
+| $U_{X,\delta},U_{Y,\delta}$, each $\delta\in\{\theta,\theta-1\}$ | $A\to A$ | $M_X^1(\delta)-1,M_Y^1(\delta)-1$ |
+| $U_I$ | $A\to A$ | $M_R-1$ |
+
+Bob has vertices $0,1,2$ and exactly one physical edge for every ordered pair, including loops. Each matrix specifies all nine corresponding payoffs. Thus all $99$ payoffs are finite elements of $\tfrac13\mathbb Z[\sqrt2]$, all physical durations are one, and no Bob transition is deleted. Alice's Boolean support is still exactly $A\to A,A\to B,B\to A$; the preparation adds parallel loops only. Its multiplicity adjacency and square are
+
+$$
+\begin{pmatrix}6&4\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}40&24\\6&4\end{pmatrix}>0.
+$$
+
+Bob's adjacency is the all-one $3\times3$ matrix. Both original physical supports are therefore primitive.
+
+With the prescribed starts, let
+
+$$
+S(\varepsilon)=(0,+\infty,+\infty),\qquad
+S(we)_j=\min_i\{S(w)_i+M_e(i,j)\},\qquad W(w)=\min_jS(w)_j.
+\tag{195.3}
+$$
+
+Splitting a legal Bob walk at its last edge proves inductively that $S(w)_j$ is the minimum over whole Bob walks from $0$ ending at $j$. This keeps the offline order and the free final minimum. There is no Bob restart at returns, preparation boundaries or certificate boundaries. Every row is finite after its first physical edge.
+
+For finite rows write
+
+$$
+\mu(S)=\tfrac13(S_0+S_1+S_2),\qquad x=S_1-S_0,\quad y=S_2-S_0,
+\qquad c(x,y)=\tfrac13(-(x+y),2x-y,2y-x).
+$$
+
+The diagonal sums of every critical move and $R$ are zero. Comparing each true column minimum to its diagonal candidate gives $\mu(F_eS)\le\mu(S)$ on **all** finite rows. The preparation letters and $L$ have diagonal sum $-3$, and hence $\mu(F_eS)\le\mu(S)-1$. Equality for $X_\delta$ holds exactly on the closed guard
+
+$$
+0\le x,y\le1,\qquad 0\le x+\delta\le1,\qquad x\le y,
+\tag{195.4}
+$$
+
+and there its actual update is $(x,y)\mapsto(x+\delta,y)$. For $Y_\delta$ exchange $x,y$. For $R$ the equality guard is $[0,1]^2$ and the update is the identity. To see these are exact guards, subtract the column shifts in (195.1) and compare all off-diagonal candidates against the diagonal ones: they give $x\le b_\delta$, $x\ge a_\delta$, $0\le y\le1$, $x-y\le h$, and $y-x\le1$. For $h=0$ these are precisely (195.4). For $h=1$ on the square the coupling imposes no further restriction. This also verifies every endpoint and wrap tie. Preparations have that same diagonal rule with the additional scalar loss one.
+
+The supplied assignment cap is $\Lambda=0$, with vertex potential zero. Each critical guard is nonempty, so its diagonal assignment is minimizing and has weight zero. The preparation letters and $L$ have assignment weight $-1$: for $L$ every permutation has that weight, and for each preparation its shifted diagonal is attained on its nonempty guard. A critical move followed by $R$ gives an Alice cycle of assignment mean zero. Thus the maximum assignment-cycle mean is exactly zero.
+

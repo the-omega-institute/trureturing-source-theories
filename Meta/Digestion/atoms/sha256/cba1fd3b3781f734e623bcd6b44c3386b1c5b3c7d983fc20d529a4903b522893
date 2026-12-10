@@ -1,0 +1,6 @@
+**Theorem 195.5 (Finite certificates at a supplied closed assignment cap).** Consider a finite primitive physical game with complete Bob, a supplied assignment-cap potential certificate over $K$, and a supplied compact invariant $K$-polyhedral score-spread body. On every potential-tight physical edge, choose a minimizing assignment and its closed guard, carrying its actual affine permutation/translation map $T_e$. Supply finitely many nonempty closed $K$-polytopes $P_r$, positive constants $h_r\in K$, affine $K$-charts of their affine hulls, and tight physical edges $e_r$, such that:
+
+1. $P_r$ is contained in the closed guard of $e_r$.
+2. Both $P_r$ and $T_{e_r}(P_r)$ lie in the compact score body.
+3. At each actual Alice mode, the sum of source measures $h_r\operatorname{vol}_{P_r}|_{P_r}$ equals the sum of target pushforwards $T_{e_r,*}(h_r\operatorname{vol}_{P_r}|_{P_r})$.
+

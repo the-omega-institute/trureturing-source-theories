@@ -1,0 +1,22 @@
+**Source overlap.** The physical coupled matrices and smaller-coordinate schedule come from the [base volume, §§2–4](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md); its §27 already supplies the stationary-support principle. The [first continuation, §66](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md) supplies the actual same-time independent-index grid mechanism. The [second continuation, §§152–157](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md) already treats closed endpoints, observer complexity and exact positive-loss bounds. The [third continuation, §§181–183 and §§188–193](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md) distinguishes virtual viability from physical rows, sparse support, injective words, finite executable cycles, aperiodic optima and exact period gaps. Section 194 of this volume already gives arbitrary-primitive physical splicing, product-floor/ceiling equality tests and exact periodic enclosures. These antecedents are not claimed anew.
+
+The predecessor checkpoint is `../../q61-cartesian-wu-petz-20261210/q61/proof.txt`. The supplied proof records reads of the six Theory sources, including `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md`, and exact byte agreement at the present Theory pin with its earlier `97bd0770435d32a2fafa72a84ced8481cf59fb66` basis. It also records inspection of `MeyerovitchYoungQ61Complete.lean` and `MeyerovitchYoungQ61AssignmentGuards.lean` at observed main-checkout HEAD `ed6f4108e7507c3fe99788791ebb7cca289da1fb`, and statement-list inspection of `Q61Subcritical`, `Q61CycleValue`, `Q61FrequencyGap` and `Q61DFAIntersection`. The complete-matrix reduction, endpoint recurrence, closed assignment guards and telescoping losses already occur there. No Lean/kernel verification or independent review is claimed.
+
+The original offline game and questions are literature-attested in Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6). The owner reported a live metadata/original-HTML verification on 10 December 2026; this append does not claim a further live source check. The present classification, uniform hitting bound, same-support reachable preparation and sufficient face-circulation verifier are `repo-derived` from the supplied `proof.txt` and exact replay. No exhaustive literature-priority claim is made.
+
+For provenance, the supplied proof records SHA-256 hashes of the predecessor and source files:
+
+| Source | SHA-256 |
+|---|---|
+| Predecessor `proof.txt` | `b47853b05c343cab30c1a9c1154fc1e773380ec81a07070e4bf2d0446cc6f4c5` |
+| Assignment/coupled-rotation base volume | `70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9` |
+| Continuation I | `f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c` |
+| Continuation II | `b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215` |
+| Continuation III | `70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419` |
+| Continuation IV before this append | `b4f6be3b7693ed08472f26a3929a4ec4aabcdf848e35406f78e9f1366fd31fd3` |
+| `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md` | `17ce792eb4b22e141cab06e9e1edeb20287b9c06dbcb1d1a8bec11890a97ca8a` |
+| `MeyerovitchYoungQ61Complete.lean` | `93e9f5bfcf8a0870089e8765c616a1c1cc1887251c1f099b9a8795e78b5f9fde` |
+| `MeyerovitchYoungQ61AssignmentGuards.lean` | `64c51a4aed62d8c8eba7f6caf8639b0313929a53f823052c3b2d74fdd374c6a1` |
+
+The exact value output here is $V=0$ for the displayed original primitive game, also after prescribed starts and at its closed assignment cap. The deliverable is a sufficient finite certificate and a proved failure of volume-density and finite-atomic equality certificates. Completeness of finite face certificates for arbitrary inputs, exact unrestricted Q6.1 output and general field membership are not established by this section.
+

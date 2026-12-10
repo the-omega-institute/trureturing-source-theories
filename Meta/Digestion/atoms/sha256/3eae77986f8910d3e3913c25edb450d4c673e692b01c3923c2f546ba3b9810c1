@@ -1,0 +1,6 @@
+### 195.3. Forced boundary and the uniform $36/\eta$ physical hitting bound
+
+A stationary tight occupation is a probability measure $\nu$ on pairs $(e,z)$, with $e$ an actual physical edge and $z$ in its closed zero-loss guard, whose source mode/phase marginal equals its target mode/updated-phase marginal. This is an occupation of conditional endpoint **score rows**, not an online Bob policy. Preparations and $L$ have loss at least one and cannot occur. Mode balance gives mass $1/2$ to $A\to B$ moves and $1/2$ to $R$. Since $R$ is the identity, the normalized law $\rho$ at $A$ is stationary for the move relation (195.4).
+
+Put $M(x,y)=\max(x,y)$. An allowed move advances a smaller coordinate and leaves the other fixed, so $M$ never decreases, including on wrap branches. If an infinite tight move path had $M\le m<1$, a coordinate moved infinitely often would follow its initial phase plus $j\theta$ modulo one on its own successive moves. Irrational density contradicts that bound. More precisely:
+

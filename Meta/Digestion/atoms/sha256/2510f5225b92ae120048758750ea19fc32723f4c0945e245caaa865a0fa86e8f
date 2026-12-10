@@ -1,0 +1,17 @@
+**Theorem 195.3 (All stationary zero-loss occupations).** There are exactly two extremal stationary tight occupations $\nu_X,\nu_Y$. Every stationary tight occupation is
+
+$$
+\nu=\alpha\nu_X+(1-\alpha)\nu_Y,\qquad 0\le\alpha\le1.
+\tag{195.8}
+$$
+
+For $\nu_X$, the $A$-phase is uniform on $(x,1)$, $X$ rotates its first coordinate by $\theta$ modulo one, and $R$ returns it. For $\nu_Y$ exchange the coordinates and use $Y$. Each mode has mass $1/2$. Both laws are nonatomic and singular with respect to two-dimensional phase volume.
+
+*Proof.* At $(1,1)$ the only permitted moves use $\delta=\theta-1$: $X$ goes to $(\theta,1)$, and $Y$ to $(1,\theta)$. From either image the face axis is forced until any possible corner encounter. Its successive moving coordinates are $\{j\theta\}$ for $j\ge1$. They are distinct, never equal to $1$, and never equal to $q$, since the latter would make $(j+1)\theta$ an integer. Thus a positive corner atom splits between two axes, and any positive part forces at least that mass at infinitely many distinct successors by stationarity. A probability cannot do this, so the corner has zero mass.
+
+Consider any other atom on the top or right face. Away from the corner its axis is forced. At the cut $q$, both literal closed branches are permitted: the $+\theta$ branch lands at coordinate $1$, hence at the null corner; it must carry zero mass. All atomic flow at that cut would therefore take the $\theta-1$ branch to coordinate $0$. Everywhere else the forward image is unique. If the resulting sequence reaches the corner it contradicts zero corner mass. If it avoids the corner it contains infinitely many distinct points: repetition after $k>0$ moves would imply $k\theta\in\mathbb Z$, since each increment is $\theta$ minus an integer. Stationarity would again give infinitely many atoms of at least the original mass. This proves nonatomicity, explicitly including $(0,1),(1,0)$ and both face wrap cuts. In particular the two closed seam representatives cannot be used to manufacture a finite atomic circulation.
+
+The faces exchange no mass except at the now null corner. On the top, push its marginal to $\mathbb R/\mathbb Z$. Both wrap branches give rotation by $\theta$ there, so it is invariant under that rotation. For every nonzero integer $k$, invariance multiplies its $k$th Fourier coefficient by $e^{2\pi i k\theta}\ne1$; the coefficient must vanish. Trigonometric polynomials are uniformly dense in continuous circle functions, for example by Fejér convolution. These coefficients therefore identify the measure as its mass times Lebesgue measure. Nonatomicity makes the lift back to the closed interval unambiguous. The same argument applies to the right face. Mode balance fixes their $R$ copies. This proves (195.8); direct interval translation verifies existence of both extremal laws. $\square$
+
+For an actual tight path after $L$ or any grid prefix (195.5), both coordinates remain below $1$, so it never literally reaches $E$. Its empirical occupations have subsequential limits by compactness of the **original closed** relation, and every limit is classified by Theorem 195.3. Dense rank-two finite rows therefore do not force any positive phase volume for a stationary equality witness.
+
