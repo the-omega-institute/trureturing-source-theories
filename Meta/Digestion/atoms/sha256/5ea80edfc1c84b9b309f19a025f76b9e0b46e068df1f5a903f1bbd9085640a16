@@ -1,0 +1,53 @@
+### 195.7. Exact replay evidence, source overlap and attribution
+
+The local standard-library replay `replay.py` uses only exact integer pairs $a+b\sqrt2$, with scores and matrices multiplied by three. Signs are decided by integer signs and square comparison. The supplied `replay-output.json` and owner `owner-replay.json` are byte-identical and report `all_checks_passed: true`. The recorded invocation is `python3 -B replay.py > replay-output.json`, with exit code zero. These finite checks corroborate the displayed construction; they do not replace the infinite-path, compactness, classification or verifier proofs.
+
+| Exact check | Recorded result |
+|---|---|
+| Whole legal Alice words of lengths $0$–$3$ | $499$, each tested with free Bob start and each of the three prescribed Bob starts |
+| Endpoint recurrence versus whole Bob paths | $1,996$ endpoint-row comparisons against $72,330$ whole legal Bob vertex sequences |
+| Actual independent-index rows, $k=0,\ldots,12$ | $819$ rows; $(k+1)^2$ at physical time $1+2k$, including $169$ at time $25$ |
+| Literal critical closed guards and equality | $1,444$ checks, including endpoints, both wrap cuts and irrational phases |
+| Three-entry certificate | Exact interval translations and density balance, mass $1$, and closed endpoint guard checks |
+| Actual optimal prefix | $8,193$ physical edges; mean $-1$ after $L$ and payoff at least $-5/3$ at every checked prefix |
+
+The length-five sample has exact triple-scaled row $(-12-3\sqrt2,-15,-18+3\sqrt2)$. After the $8,193$-edge prefix the exact triple-scaled terminal row is
+
+$$
+(5788-4096\sqrt2,\ -4298+3038\sqrt2,\ -1499+1058\sqrt2),
+$$
+
+and its maximum phase is $-3362+2378\sqrt2<1$. The exact covering table below records the first convergent denominator $Q>3/\eta$, physical bound $4Q\le36/\eta$, and largest circular gap of the first $Q$ rotation points. Every displayed gap is strictly below its row's $\eta$, so its arbitrary translated point set hits the open top arc.
+
+| $\eta$ | $Q$ | Physical bound $4Q$ | Exact largest circular gap |
+|---|---:|---:|---|
+| $1/2$ | $12$ | $48$ | $10-7\sqrt2$ |
+| $1/4$ | $29$ | $116$ | $-24+17\sqrt2$ |
+| $1/8$ | $29$ | $116$ | $-24+17\sqrt2$ |
+| $1/16$ | $70$ | $280$ | $58-41\sqrt2$ |
+| $1/32$ | $169$ | $676$ | $-140+99\sqrt2$ |
+| $1/64$ | $408$ | $1,632$ | $338-239\sqrt2$ |
+| $1/128$ | $408$ | $1,632$ | $338-239\sqrt2$ |
+| $1/256$ | $985$ | $3,940$ | $-816+577\sqrt2$ |
+| $1/512$ | $2,378$ | $9,512$ | $1970-1393\sqrt2$ |
+| $1/1024$ | $5,741$ | $22,964$ | $-4756+3363\sqrt2$ |
+
+**Source overlap.** The physical coupled matrices and smaller-coordinate schedule come from the [base volume, §§2–4](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md); its §27 already supplies the stationary-support principle. The [first continuation, §66](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md) supplies the actual same-time independent-index grid mechanism. The [second continuation, §§152–157](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md) already treats closed endpoints, observer complexity and exact positive-loss bounds. The [third continuation, §§181–183 and §§188–193](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md) distinguishes virtual viability from physical rows, sparse support, injective words, finite executable cycles, aperiodic optima and exact period gaps. Section 194 of this volume already gives arbitrary-primitive physical splicing, product-floor/ceiling equality tests and exact periodic enclosures. These antecedents are not claimed anew.
+
+The predecessor checkpoint is `../../q61-cartesian-wu-petz-20261210/q61/proof.txt`. The supplied proof records reads of the six Theory sources, including `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md`, and exact byte agreement at the present Theory pin with its earlier `97bd0770435d32a2fafa72a84ced8481cf59fb66` basis. It also records inspection of `MeyerovitchYoungQ61Complete.lean` and `MeyerovitchYoungQ61AssignmentGuards.lean` at observed main-checkout HEAD `ed6f4108e7507c3fe99788791ebb7cca289da1fb`, and statement-list inspection of `Q61Subcritical`, `Q61CycleValue`, `Q61FrequencyGap` and `Q61DFAIntersection`. The complete-matrix reduction, endpoint recurrence, closed assignment guards and telescoping losses already occur there. No Lean/kernel verification or independent review is claimed.
+
+The original offline game and questions are literature-attested in Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6). The owner reported a live metadata/original-HTML verification on 10 December 2026; this append does not claim a further live source check. The present classification, uniform hitting bound, same-support reachable preparation and sufficient face-circulation verifier are `repo-derived` from the supplied `proof.txt` and exact replay. No exhaustive literature-priority claim is made.
+
+For provenance, the supplied proof records SHA-256 hashes of the predecessor and source files:
+
+| Source | SHA-256 |
+|---|---|
+| Predecessor `proof.txt` | `b47853b05c343cab30c1a9c1154fc1e773380ec81a07070e4bf2d0446cc6f4c5` |
+| Assignment/coupled-rotation base volume | `70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9` |
+| Continuation I | `f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c` |
+| Continuation II | `b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215` |
+| Continuation III | `70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419` |
+| Continuation IV before this append | `b4f6be3b7693ed08472f26a3929a4ec4aabcdf848e35406f78e9f1366fd31fd3` |
+| `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md` | `17ce792eb4b22e141cab06e9e1edeb20287b9c06dbcb1d1a8bec11890a97ca8a` |
+| `MeyerovitchYoungQ61Complete.lean` | `93e9f5bfcf8a0870089e8765c616a1c1cc1887251c1f099b9a8795e78b5f9fde` |
+| `MeyerovitchYoungQ61AssignmentGuards.lean` | `64c51a4aed62d8c8eba7f6caf8639b0313929a53f823052c3b2d74fdd374c6a1` |

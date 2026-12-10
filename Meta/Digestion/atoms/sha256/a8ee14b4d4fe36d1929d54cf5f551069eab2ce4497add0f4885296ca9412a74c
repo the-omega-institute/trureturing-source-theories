@@ -1,0 +1,32 @@
+### 195.2. Actual rank-two rows and the exact all-horizon value
+
+The physical first letter $L$ sends the prescribed-start row to $(-1,-1,-1)$. Given $k\ge0$ and independently $0\le a,b\le k$, follow it by $a$ balanced $U_X$ rotations, $k-a$ copies of $U_I$, then $b$ balanced $U_Y$ rotations and $k-b$ copies of $U_I$. At a coordinate phase below $q$ use $\delta=\theta$; otherwise use $\delta=\theta-1$. These choices are predetermined by $a,b$. Every phase lies in $[0,1)$, so each designated diagonal is an actual minimum. At the common physical time $1+2k$ the exact row is
+
+$$
+S(w_{kab})=(-1-2k)\mathbf1+c(x_a,x_b),\qquad x_j=\{j\theta\}.
+\tag{195.5}
+$$
+
+There are exactly $(k+1)^2$ different rows in this family at that time: the coefficient of $\sqrt2$ in $x_j$ is $j$. The normalized union is dense in $[0,1]^2$ by independent irrational rotations. In particular the actual length-five word
+
+$$
+L\,U_{X,\theta}\,U_I\,U_{Y,\theta}\,U_{Y,\theta}
+$$
+
+has phases $(\theta,2\theta)$, row $(-5-\theta,-5,-5+\theta)$ and payoff $-5-\theta$. The negative preparation scalar in (195.5) is retained; normalization does not erase its physical cost. The grid mechanism is inherited from continuation I §66. Its coexistence with entirely singular invariant equality occupations is the additional point here.
+
+Every physical entry has absolute value at most $4$. The first finite row has $\mu\le4$, and every later mean increment is nonpositive. Hence $W(w)\le4$ for every nonempty legal word. For a matching lower rate, take $L$, then at each visit to $A$ advance a smaller coordinate by $\theta$ modulo one with its critical $X$ or $Y$ letter, followed by $R$. Break ties by choosing $X$. This determines one infinite physical Alice word. The guards hold, the mean remains $-1$, and the phases stay in $[0,1)^2$. Since $\min c(x,y)\in[-2/3,0]$, at every positive physical horizon
+
+$$
+W(w_{[1,n]})\ge-5/3.
+$$
+
+Consequently, for $H_n=\max\{W(w):w\text{ starts at }A,\ |w|=n\}$,
+
+$$
+-5/3\le H_n\le4\quad(n\ge1),\qquad V=\lim_n H_n/n=0.
+\tag{195.6}
+$$
+
+Thus $V\ge\tau$ iff $\tau\le0$ for every $\tau\in K$, **including equality**. Adding $\tau$ to all $99$ payoffs shifts the value and supplied cap to $\tau$. The same smaller-coordinate continuation after any fixed prefix (195.5) keeps its actual mean $-1-2k$ and bounded terminal correction, so that row also has continuation rate zero without a Bob restart. Any prescribed Bob vertex is reset by the same actual $L$; an Alice start at $B$ permits one $R$ before $L$. These bounded prefixes, together with the uniform upper bound, give the same value for all prescribed starts and for the free-start game.
+

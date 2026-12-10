@@ -1,0 +1,6 @@
+## 195. Singular closed equality on a reachable rank-two grid and finite face-circulation certificates
+
+This section continues §194 at Theory pin `fa74617c5bfbc5cdd157c5f1bc29b0acd8067f1b`. All payoffs lie in $K=\mathbb Q(\sqrt2)$ with its positive embedding. Alice commits to one whole legal physical word; Bob, knowing that word, chooses one whole legal responding walk. Terminal vertices remain free. We prescribe Alice start $A$ and Bob start $0$ below, and prove that prescribing other starts does not change the value. The result concerns the original primitive physical game, with no replacement by an uncompiled continuous-state source.
+
+The new conclusion is a complete classification of stationary zero-loss score occupations for a concrete game with genuinely reachable, independent two-index rows. Every such occupation is a mixture of two nonatomic one-dimensional boundary laws. Thus equality certificates requiring density with respect to two-dimensional phase volume, or requiring finite atomic circulation, both miss the **same true closed cap** $V=0$. A finite certificate allowing lower-dimensional closed faces succeeds. This is an obstruction to those certificate schemes, not a new unrestricted Q6.1 decision or undecidability theorem.
+

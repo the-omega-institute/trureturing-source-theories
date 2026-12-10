@@ -424,3 +424,267 @@ The original offline definition and Question 6.1 are literature-attested in Tom 
 Question 6.1 asks for finite-time exact value output for arbitrary primitive $K$ inputs and asks whether their values always lie in $K$. The endpoint algorithms output an exact field value when $V$ equals one of the two synchronized product cycle bounds. In the interior they give strict field gaps and effective pressure approximation. The general field-membership question remains open. This minimizing sofic ground shift also does not identify the non-improvable-strategy shift in the paper's equation (19) or settle Question 6.2. [Original questions](https://arxiv.org/html/2603.21449v1#S6)
 
 ## 追加锚（本行以下为增补区）
+
+
+## 195. Singular closed equality on a reachable rank-two grid and finite face-circulation certificates
+
+This section continues §194 at Theory pin `fa74617c5bfbc5cdd157c5f1bc29b0acd8067f1b`. All payoffs lie in $K=\mathbb Q(\sqrt2)$ with its positive embedding. Alice commits to one whole legal physical word; Bob, knowing that word, chooses one whole legal responding walk. Terminal vertices remain free. We prescribe Alice start $A$ and Bob start $0$ below, and prove that prescribing other starts does not change the value. The result concerns the original primitive physical game, with no replacement by an uncompiled continuous-state source.
+
+The new conclusion is a complete classification of stationary zero-loss score occupations for a concrete game with genuinely reachable, independent two-index rows. Every such occupation is a mixture of two nonatomic one-dimensional boundary laws. Thus equality certificates requiring density with respect to two-dimensional phase volume, or requiring finite atomic circulation, both miss the **same true closed cap** $V=0$. A finite certificate allowing lower-dimensional closed faces succeeds. This is an obstruction to those certificate schemes, not a new unrestricted Q6.1 decision or undecidability theorem.
+
+### 195.1. The complete physical game, closed guards and prescribed starts
+
+Put $\theta=\sqrt2-1$ and $q=1-\theta$. For $\delta\in\{\theta,\theta-1\}$ define
+
+$$
+a_\delta=\max(0,-\delta),\qquad b_\delta=\min(1,1-\delta),\qquad
+ d_X(\delta)=\tfrac13(-\delta,2\delta,-\delta),
+$$
+
+$$
+C_X^h(\delta)=
+\begin{pmatrix}0&b_\delta&1\\-a_\delta&0&1\\0&h&0\end{pmatrix},
+\qquad M_X^h(\delta)(i,j)=C_X^h(\delta)(i,j)+d_X(\delta)_j,
+\quad h\in\{0,1\}.
+\tag{195.1}
+$$
+
+Obtain $M_Y^h(\delta)$ by interchanging indices $1,2$ in both rows and columns of $M_X^h(\delta)$. Also put
+
+$$
+M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+\qquad M_L(i,j)=-1.
+\tag{195.2}
+$$
+
+Alice has exactly the following eleven physical edges on vertices $A,B$; subtracting $1$ from a matrix means subtracting it from **every** entry.
+
+| Physical edges | Source and target | Bob cost matrix |
+|---|---|---|
+| $X_\delta,Y_\delta$, each $\delta\in\{\theta,\theta-1\}$ | $A\to B$ | $M_X^0(\delta),M_Y^0(\delta)$ |
+| $R$ | $B\to A$ | $M_R$ |
+| $L$ | $A\to A$ | $M_L$ |
+| $U_{X,\delta},U_{Y,\delta}$, each $\delta\in\{\theta,\theta-1\}$ | $A\to A$ | $M_X^1(\delta)-1,M_Y^1(\delta)-1$ |
+| $U_I$ | $A\to A$ | $M_R-1$ |
+
+Bob has vertices $0,1,2$ and exactly one physical edge for every ordered pair, including loops. Each matrix specifies all nine corresponding payoffs. Thus all $99$ payoffs are finite elements of $\tfrac13\mathbb Z[\sqrt2]$, all physical durations are one, and no Bob transition is deleted. Alice's Boolean support is still exactly $A\to A,A\to B,B\to A$; the preparation adds parallel loops only. Its multiplicity adjacency and square are
+
+$$
+\begin{pmatrix}6&4\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}40&24\\6&4\end{pmatrix}>0.
+$$
+
+Bob's adjacency is the all-one $3\times3$ matrix. Both original physical supports are therefore primitive.
+
+With the prescribed starts, let
+
+$$
+S(\varepsilon)=(0,+\infty,+\infty),\qquad
+S(we)_j=\min_i\{S(w)_i+M_e(i,j)\},\qquad W(w)=\min_jS(w)_j.
+\tag{195.3}
+$$
+
+Splitting a legal Bob walk at its last edge proves inductively that $S(w)_j$ is the minimum over whole Bob walks from $0$ ending at $j$. This keeps the offline order and the free final minimum. There is no Bob restart at returns, preparation boundaries or certificate boundaries. Every row is finite after its first physical edge.
+
+For finite rows write
+
+$$
+\mu(S)=\tfrac13(S_0+S_1+S_2),\qquad x=S_1-S_0,\quad y=S_2-S_0,
+\qquad c(x,y)=\tfrac13(-(x+y),2x-y,2y-x).
+$$
+
+The diagonal sums of every critical move and $R$ are zero. Comparing each true column minimum to its diagonal candidate gives $\mu(F_eS)\le\mu(S)$ on **all** finite rows. The preparation letters and $L$ have diagonal sum $-3$, and hence $\mu(F_eS)\le\mu(S)-1$. Equality for $X_\delta$ holds exactly on the closed guard
+
+$$
+0\le x,y\le1,\qquad 0\le x+\delta\le1,\qquad x\le y,
+\tag{195.4}
+$$
+
+and there its actual update is $(x,y)\mapsto(x+\delta,y)$. For $Y_\delta$ exchange $x,y$. For $R$ the equality guard is $[0,1]^2$ and the update is the identity. To see these are exact guards, subtract the column shifts in (195.1) and compare all off-diagonal candidates against the diagonal ones: they give $x\le b_\delta$, $x\ge a_\delta$, $0\le y\le1$, $x-y\le h$, and $y-x\le1$. For $h=0$ these are precisely (195.4). For $h=1$ on the square the coupling imposes no further restriction. This also verifies every endpoint and wrap tie. Preparations have that same diagonal rule with the additional scalar loss one.
+
+The supplied assignment cap is $\Lambda=0$, with vertex potential zero. Each critical guard is nonempty, so its diagonal assignment is minimizing and has weight zero. The preparation letters and $L$ have assignment weight $-1$: for $L$ every permutation has that weight, and for each preparation its shifted diagonal is attained on its nonempty guard. A critical move followed by $R$ gives an Alice cycle of assignment mean zero. Thus the maximum assignment-cycle mean is exactly zero.
+
+### 195.2. Actual rank-two rows and the exact all-horizon value
+
+The physical first letter $L$ sends the prescribed-start row to $(-1,-1,-1)$. Given $k\ge0$ and independently $0\le a,b\le k$, follow it by $a$ balanced $U_X$ rotations, $k-a$ copies of $U_I$, then $b$ balanced $U_Y$ rotations and $k-b$ copies of $U_I$. At a coordinate phase below $q$ use $\delta=\theta$; otherwise use $\delta=\theta-1$. These choices are predetermined by $a,b$. Every phase lies in $[0,1)$, so each designated diagonal is an actual minimum. At the common physical time $1+2k$ the exact row is
+
+$$
+S(w_{kab})=(-1-2k)\mathbf1+c(x_a,x_b),\qquad x_j=\{j\theta\}.
+\tag{195.5}
+$$
+
+There are exactly $(k+1)^2$ different rows in this family at that time: the coefficient of $\sqrt2$ in $x_j$ is $j$. The normalized union is dense in $[0,1]^2$ by independent irrational rotations. In particular the actual length-five word
+
+$$
+L\,U_{X,\theta}\,U_I\,U_{Y,\theta}\,U_{Y,\theta}
+$$
+
+has phases $(\theta,2\theta)$, row $(-5-\theta,-5,-5+\theta)$ and payoff $-5-\theta$. The negative preparation scalar in (195.5) is retained; normalization does not erase its physical cost. The grid mechanism is inherited from continuation I §66. Its coexistence with entirely singular invariant equality occupations is the additional point here.
+
+Every physical entry has absolute value at most $4$. The first finite row has $\mu\le4$, and every later mean increment is nonpositive. Hence $W(w)\le4$ for every nonempty legal word. For a matching lower rate, take $L$, then at each visit to $A$ advance a smaller coordinate by $\theta$ modulo one with its critical $X$ or $Y$ letter, followed by $R$. Break ties by choosing $X$. This determines one infinite physical Alice word. The guards hold, the mean remains $-1$, and the phases stay in $[0,1)^2$. Since $\min c(x,y)\in[-2/3,0]$, at every positive physical horizon
+
+$$
+W(w_{[1,n]})\ge-5/3.
+$$
+
+Consequently, for $H_n=\max\{W(w):w\text{ starts at }A,\ |w|=n\}$,
+
+$$
+-5/3\le H_n\le4\quad(n\ge1),\qquad V=\lim_n H_n/n=0.
+\tag{195.6}
+$$
+
+Thus $V\ge\tau$ iff $\tau\le0$ for every $\tau\in K$, **including equality**. Adding $\tau$ to all $99$ payoffs shifts the value and supplied cap to $\tau$. The same smaller-coordinate continuation after any fixed prefix (195.5) keeps its actual mean $-1-2k$ and bounded terminal correction, so that row also has continuation rate zero without a Bob restart. Any prescribed Bob vertex is reset by the same actual $L$; an Alice start at $B$ permits one $R$ before $L$. These bounded prefixes, together with the uniform upper bound, give the same value for all prescribed starts and for the free-start game.
+
+### 195.3. Forced boundary and the uniform $36/\eta$ physical hitting bound
+
+A stationary tight occupation is a probability measure $\nu$ on pairs $(e,z)$, with $e$ an actual physical edge and $z$ in its closed zero-loss guard, whose source mode/phase marginal equals its target mode/updated-phase marginal. This is an occupation of conditional endpoint **score rows**, not an online Bob policy. Preparations and $L$ have loss at least one and cannot occur. Mode balance gives mass $1/2$ to $A\to B$ moves and $1/2$ to $R$. Since $R$ is the identity, the normalized law $\rho$ at $A$ is stationary for the move relation (195.4).
+
+Put $M(x,y)=\max(x,y)$. An allowed move advances a smaller coordinate and leaves the other fixed, so $M$ never decreases, including on wrap branches. If an infinite tight move path had $M\le m<1$, a coordinate moved infinitely often would follow its initial phase plus $j\theta$ modulo one on its own successive moves. Irrational density contradicts that bound. More precisely:
+
+**Lemma 195.1 (Uniform hitting).** For $0<\eta\le1$, every infinite tight path sampled from $A$ satisfies $M>1-\eta$ within $36/\eta$ physical edges, uniformly in the starting phase and controller choices. Starting at $B$ costs at most one additional physical $R$.
+
+*Proof.* Choose the first continued-fraction denominator $Q$ of $\theta$ with $Q>3/\eta$. Its recurrence $Q_{\rm next}=2Q+Q_{\rm prev}$ gives $Q\le9/\eta$. For the convergent $p/Q$, the points with indices $j=0,\ldots,Q-1$ differ from their partners on the translated rational $Q$-grid by less than $1/Q$. The partners are distinct, so the covering radius is at most $3/(2Q)<\eta/2$. These $Q$ points therefore hit the open arc $(1-\eta,1)$ from every initial phase. In $2Q$ moves one coordinate has moved at least $Q$ times, so its initial and successive visited phases include that block. Including the returns uses at most $4Q\le36/\eta$ physical edges. If $M=1$ the conclusion already holds; as long as $M<1$, all representatives are the usual half-open ones. The target arc is open and avoids the seam. Thus neither choosing a closed wrap endpoint nor representing $0$ by $1$ creates an exception. $\square$
+
+**Theorem 195.2 (Boundary support).** Every stationary tight occupation has phase support in
+
+$$
+E=\{(x,1):0\le x\le1\}\ \cup\ \{(1,y):0\le y\le1\}.
+\tag{195.7}
+$$
+
+*Proof.* Stationarity gives $\int(M(T_ez)-M(z))\,d\nu=0$. On each closed guard the integrand is continuous and nonnegative, so it vanishes on that edge measure's support. The common source/target marginal support is compact. With finitely many continuous maps on compact domains, each of its points has an outgoing support edge, and every support edge lands in the same marginal support. Repeating gives an infinite tight path along which $M$ is constant. A starting value below $1$ contradicts Lemma 195.1. Hence the entire support has $M=1$. $\square$
+
+This is the elementary measure-to-path support principle of the base volume §27, with a new forced-boundary calculation for this physical coupled relation.
+
+### 195.4. Complete classification, seam atoms and anti-wrap
+
+**Theorem 195.3 (All stationary zero-loss occupations).** There are exactly two extremal stationary tight occupations $\nu_X,\nu_Y$. Every stationary tight occupation is
+
+$$
+\nu=\alpha\nu_X+(1-\alpha)\nu_Y,\qquad 0\le\alpha\le1.
+\tag{195.8}
+$$
+
+For $\nu_X$, the $A$-phase is uniform on $(x,1)$, $X$ rotates its first coordinate by $\theta$ modulo one, and $R$ returns it. For $\nu_Y$ exchange the coordinates and use $Y$. Each mode has mass $1/2$. Both laws are nonatomic and singular with respect to two-dimensional phase volume.
+
+*Proof.* At $(1,1)$ the only permitted moves use $\delta=\theta-1$: $X$ goes to $(\theta,1)$, and $Y$ to $(1,\theta)$. From either image the face axis is forced until any possible corner encounter. Its successive moving coordinates are $\{j\theta\}$ for $j\ge1$. They are distinct, never equal to $1$, and never equal to $q$, since the latter would make $(j+1)\theta$ an integer. Thus a positive corner atom splits between two axes, and any positive part forces at least that mass at infinitely many distinct successors by stationarity. A probability cannot do this, so the corner has zero mass.
+
+Consider any other atom on the top or right face. Away from the corner its axis is forced. At the cut $q$, both literal closed branches are permitted: the $+\theta$ branch lands at coordinate $1$, hence at the null corner; it must carry zero mass. All atomic flow at that cut would therefore take the $\theta-1$ branch to coordinate $0$. Everywhere else the forward image is unique. If the resulting sequence reaches the corner it contradicts zero corner mass. If it avoids the corner it contains infinitely many distinct points: repetition after $k>0$ moves would imply $k\theta\in\mathbb Z$, since each increment is $\theta$ minus an integer. Stationarity would again give infinitely many atoms of at least the original mass. This proves nonatomicity, explicitly including $(0,1),(1,0)$ and both face wrap cuts. In particular the two closed seam representatives cannot be used to manufacture a finite atomic circulation.
+
+The faces exchange no mass except at the now null corner. On the top, push its marginal to $\mathbb R/\mathbb Z$. Both wrap branches give rotation by $\theta$ there, so it is invariant under that rotation. For every nonzero integer $k$, invariance multiplies its $k$th Fourier coefficient by $e^{2\pi i k\theta}\ne1$; the coefficient must vanish. Trigonometric polynomials are uniformly dense in continuous circle functions, for example by Fejér convolution. These coefficients therefore identify the measure as its mass times Lebesgue measure. Nonatomicity makes the lift back to the closed interval unambiguous. The same argument applies to the right face. Mode balance fixes their $R$ copies. This proves (195.8); direct interval translation verifies existence of both extremal laws. $\square$
+
+For an actual tight path after $L$ or any grid prefix (195.5), both coordinates remain below $1$, so it never literally reaches $E$. Its empirical occupations have subsequential limits by compactness of the **original closed** relation, and every limit is classified by Theorem 195.3. Dense rank-two finite rows therefore do not force any positive phase volume for a stationary equality witness.
+
+**Corollary 195.4 (All near-optimal physical experiments).** If actual words $w_n$ from the prescribed starts have lengths tending to infinity and $W(w_n)/|w_n|\to0$, every subsequential empirical edge/input-phase limit, after omitting the one infinite initial row, has form (195.8). Preparations and $L$ have vanishing frequency, $R$ has frequency $1/2$, and all but $o(|w_n|)$ input phases lie in any prescribed positive-radius neighborhood of $E$.
+
+*Proof.* From the entry bound $4$, comparing two column minima bounds output spread by $8$ independently of the input. Thus all finite rows after the first edge lie in the compact invariant body
+
+$$
+D=\{(x,y):\max(0,x,y)-\min(0,x,y)\le8\}.
+$$
+
+The true mean loss $\ell_e(z)=\mu(z)-\mu(F_ez)$ is continuous, nonnegative, and at least one on preparations and $L$. The first finite mean is uniformly bounded; terminal mean differs from $W$ by at most $8$. Telescoping gives $\sum\ell_e=o(|w_n|)$. Empirical limits exist on the finite union of edge copies of $D$. For every continuous mode/phase test function, the target-minus-source sum telescopes to two bounded endpoint terms. Thus every limit is stationary and has integral loss zero, hence is supported on the actual closed zero-loss relation. Theorem 195.3 applies. The frequencies follow, and compact sets at positive distance from $E$ have limiting measure zero. The latter assertion concerns normalized phases, not their accumulated scalar costs; $\alpha$ may vary with the subsequence. $\square$
+
+### 195.5. A sufficient finite face-circulation certificate and exact verifier
+
+**Theorem 195.5 (Finite certificates at a supplied closed assignment cap).** Consider a finite primitive physical game with complete Bob, a supplied assignment-cap potential certificate over $K$, and a supplied compact invariant $K$-polyhedral score-spread body. On every potential-tight physical edge, choose a minimizing assignment and its closed guard, carrying its actual affine permutation/translation map $T_e$. Supply finitely many nonempty closed $K$-polytopes $P_r$, positive constants $h_r\in K$, affine $K$-charts of their affine hulls, and tight physical edges $e_r$, such that:
+
+1. $P_r$ is contained in the closed guard of $e_r$.
+2. Both $P_r$ and $T_{e_r}(P_r)$ lie in the compact score body.
+3. At each actual Alice mode, the sum of source measures $h_r\operatorname{vol}_{P_r}|_{P_r}$ equals the sum of target pushforwards $T_{e_r,*}(h_r\operatorname{vol}_{P_r}|_{P_r})$.
+
+Here coordinate volume uses the supplied chart, dimensions may differ, dimension zero means point mass, and the total mass must be finite and nonzero. Then the physical value equals the supplied cap, from each specified pair of physical starts and with free ends. All conditions on the supplied certificate have a finite exact verifier in $K$ arithmetic.
+
+*Proof of sufficiency.* The supplied assignment potential means that the per-edge assignment upper increment is at most the cap plus the target-minus-source vertex potential; on potential-tight edges it is exactly this increment. On the closed minimizing-assignment guard every designated column candidate is a true minimum. Thus the sum of the updated scores equals the old sum plus the chosen assignment sum, and normalization gives the stated affine permutation/translation $T_e$.
+
+The three conditions give a nonzero finite stationary tight occupation. Normalize it. The compact-support argument in Theorem 195.2 supplies an infinite tight **physical** word from a finite reference row. The assignment telescope makes its mean equal to length times cap plus bounded potential correction. Bounded spread changes mean to terminal minimum by a bounded amount.
+
+Connect the prescribed Alice vertex to the reference mode by an actual finite physical connector of positive length. The primitive Alice support permits such a connector, and complete Bob makes the prescribed-start row finite. Let $A_0$ be that actual finite endpoint row and $C_0$ the finite reference row at the same mode. For every same physical suffix $w$, monotonicity and additive equivariance imply
+
+$$
+\|F_w(A_0)-F_w(C_0)\|_\infty\le\|A_0-C_0\|_\infty.
+\tag{195.9}
+$$
+
+The minimum terminal coordinate obeys the same bound. The connector followed by prefixes of the tight word therefore has payoff length times cap plus $O(1)$ at every sufficiently large horizon. The assignment potential gives the matching upper bound. Bob still follows one whole path from its one prescribed initial vertex; the reference row is not identified with an actually reached phase. $\square$
+
+*Exact verifier.* Check the supplied cap/potential and assignments by finite assignment comparison and field inequalities. Verify affine maps, guard and body containments by exact linear algebra and linear feasibility over $K$; the supplied body's invariance is likewise checked on the finitely many affine minimizing-candidate pieces of each physical update. For circulation, group the source and image measures by dimension and by coincident affine hull. Transform each group to a common affine $K$-chart; coordinate change multiplies density by an absolute determinant or its reciprocal in $K$. Subdivide by all finitely many supporting hyperplanes and compare total constant densities on each nonempty relatively open full-dimensional arrangement cell of that hull. Boundaries of such cells have zero volume in that dimension. Distinct same-dimensional affine hulls intersect in lower-dimensional null sets. Contributions of different dimensions are mutually singular after removing their finitely many lower-dimensional supports, so they are checked separately; zero-dimensional masses are checked point by point. Triangulating polytopes into simplices computes their chart volumes in $K$, and checks finite nonzero total mass exactly. This is a terminating verifier, with no equality tolerance or typical-real-point construction.
+
+Closed containment is essential: it gives compact support and actual legal outgoing edges at seams and singleton contacts. Almost-everywhere containment in open guards would not establish that step. For sparse primitive Bob, the same sufficient construction is available after a supplied physical blocking length making every endpoint matrix finite, retaining each block's true physical duration. This example needs no blocking.
+
+For $\nu_X$ the entire certificate has three entries, each with density $1/2$ in coordinate $x$ on the top face:
+
+| Input mode | Physical edge | Input face | Target face |
+|---|---|---|---|
+| $A$ | $X_\theta$ | $(x,1),\ x\in[0,q]$ | $(x,1),\ x\in[\theta,1]$ |
+| $A$ | $X_{\theta-1}$ | $(x,1),\ x\in[q,1]$ | $(x,1),\ x\in[0,\theta]$ |
+| $B$ | $R$ | $(x,1),\ x\in[0,1]$ | $(x,1),\ x\in[0,1]$ |
+
+At $A$ the two outgoing intervals cover $[0,1]$ once almost everywhere and match the incoming $R$ interval. At $B$ their two translated images do the same. Total mass is $((q+\theta)+1)/2=1$. All six intervals are closed, and both physical choices at $x=q$ satisfy their true guards. Those contacts are preserved despite zero length. Swapping $x,y$ gives $\nu_Y$. This finite exact equality witness requires no executable periodic cycle.
+
+### 195.6. The precise certificate obstruction and remaining scope
+
+Consider a positive equality branch which enumerates phase polytopes with nonnegative densities relative to two-dimensional phase area, and accepts only after verifying a nonzero stationary zero-loss circulation at the supplied cap. It fails on (195.1)–(195.2): Theorem 195.2 puts every such measure on the area-zero set $E$. Every area-absolutely-continuous stationary tight measure is therefore zero, although the original game's exact value is its cap $0$. This remains true for arbitrary integrable densities and countably many cells, not only constant or polynomial density ansatzes.
+
+Replacing the densities by finite atomic circulation also fails, by Theorem 195.3. Equivalently, a nonzero finite atomic flow contains a positive directed cycle. A nonempty tight physical cycle must contain a move, and at least one coordinate moves $k>0$ times. Returning to its same literal coordinate would require $k\theta\in\mathbb Z$. This is impossible even with all closed seam contacts: every increment is $\theta$ minus an integer. Thus neither wrapping nor switching axes at the corner restores a finite cycle. A one-dimensional face certificate nevertheless proves this **same closed equality**, and shifting all entries gives the same statement at any supplied $K$ cap.
+
+Enumerating all finite face-circulation certificates with $K$ data is an effective positive semidecision for the sufficient class of Theorem 195.5. It can be dovetailed with exact finite-horizon positive-loss searches for strict subcap values. No completeness theorem for this certificate class is proved: stationary singular measures on nonpolyhedral supports are not excluded for other inputs. This section supplies neither a general finite-time exact-value algorithm for Q6.1 nor a new field-membership assertion nor a general undecidability reduction. In particular it does not reopen or replace the unrestricted zero-comparison obstruction recalled in §194.6; its new obstruction is specifically to the two certificate schemes above. The general field-membership question remains open.
+
+### 195.7. Exact replay evidence, source overlap and attribution
+
+The local standard-library replay `replay.py` uses only exact integer pairs $a+b\sqrt2$, with scores and matrices multiplied by three. Signs are decided by integer signs and square comparison. The supplied `replay-output.json` and owner `owner-replay.json` are byte-identical and report `all_checks_passed: true`. The recorded invocation is `python3 -B replay.py > replay-output.json`, with exit code zero. These finite checks corroborate the displayed construction; they do not replace the infinite-path, compactness, classification or verifier proofs.
+
+| Exact check | Recorded result |
+|---|---|
+| Whole legal Alice words of lengths $0$–$3$ | $499$, each tested with free Bob start and each of the three prescribed Bob starts |
+| Endpoint recurrence versus whole Bob paths | $1,996$ endpoint-row comparisons against $72,330$ whole legal Bob vertex sequences |
+| Actual independent-index rows, $k=0,\ldots,12$ | $819$ rows; $(k+1)^2$ at physical time $1+2k$, including $169$ at time $25$ |
+| Literal critical closed guards and equality | $1,444$ checks, including endpoints, both wrap cuts and irrational phases |
+| Three-entry certificate | Exact interval translations and density balance, mass $1$, and closed endpoint guard checks |
+| Actual optimal prefix | $8,193$ physical edges; mean $-1$ after $L$ and payoff at least $-5/3$ at every checked prefix |
+
+The length-five sample has exact triple-scaled row $(-12-3\sqrt2,-15,-18+3\sqrt2)$. After the $8,193$-edge prefix the exact triple-scaled terminal row is
+
+$$
+(5788-4096\sqrt2,\ -4298+3038\sqrt2,\ -1499+1058\sqrt2),
+$$
+
+and its maximum phase is $-3362+2378\sqrt2<1$. The exact covering table below records the first convergent denominator $Q>3/\eta$, physical bound $4Q\le36/\eta$, and largest circular gap of the first $Q$ rotation points. Every displayed gap is strictly below its row's $\eta$, so its arbitrary translated point set hits the open top arc.
+
+| $\eta$ | $Q$ | Physical bound $4Q$ | Exact largest circular gap |
+|---|---:|---:|---|
+| $1/2$ | $12$ | $48$ | $10-7\sqrt2$ |
+| $1/4$ | $29$ | $116$ | $-24+17\sqrt2$ |
+| $1/8$ | $29$ | $116$ | $-24+17\sqrt2$ |
+| $1/16$ | $70$ | $280$ | $58-41\sqrt2$ |
+| $1/32$ | $169$ | $676$ | $-140+99\sqrt2$ |
+| $1/64$ | $408$ | $1,632$ | $338-239\sqrt2$ |
+| $1/128$ | $408$ | $1,632$ | $338-239\sqrt2$ |
+| $1/256$ | $985$ | $3,940$ | $-816+577\sqrt2$ |
+| $1/512$ | $2,378$ | $9,512$ | $1970-1393\sqrt2$ |
+| $1/1024$ | $5,741$ | $22,964$ | $-4756+3363\sqrt2$ |
+
+**Source overlap.** The physical coupled matrices and smaller-coordinate schedule come from the [base volume, §§2–4](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md); its §27 already supplies the stationary-support principle. The [first continuation, §66](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md) supplies the actual same-time independent-index grid mechanism. The [second continuation, §§152–157](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md) already treats closed endpoints, observer complexity and exact positive-loss bounds. The [third continuation, §§181–183 and §§188–193](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md) distinguishes virtual viability from physical rows, sparse support, injective words, finite executable cycles, aperiodic optima and exact period gaps. Section 194 of this volume already gives arbitrary-primitive physical splicing, product-floor/ceiling equality tests and exact periodic enclosures. These antecedents are not claimed anew.
+
+The predecessor checkpoint is `../../q61-cartesian-wu-petz-20261210/q61/proof.txt`. The supplied proof records reads of the six Theory sources, including `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md`, and exact byte agreement at the present Theory pin with its earlier `97bd0770435d32a2fafa72a84ced8481cf59fb66` basis. It also records inspection of `MeyerovitchYoungQ61Complete.lean` and `MeyerovitchYoungQ61AssignmentGuards.lean` at observed main-checkout HEAD `ed6f4108e7507c3fe99788791ebb7cca289da1fb`, and statement-list inspection of `Q61Subcritical`, `Q61CycleValue`, `Q61FrequencyGap` and `Q61DFAIntersection`. The complete-matrix reduction, endpoint recurrence, closed assignment guards and telescoping losses already occur there. No Lean/kernel verification or independent review is claimed.
+
+The original offline game and questions are literature-attested in Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6). The owner reported a live metadata/original-HTML verification on 10 December 2026; this append does not claim a further live source check. The present classification, uniform hitting bound, same-support reachable preparation and sufficient face-circulation verifier are `repo-derived` from the supplied `proof.txt` and exact replay. No exhaustive literature-priority claim is made.
+
+For provenance, the supplied proof records SHA-256 hashes of the predecessor and source files:
+
+| Source | SHA-256 |
+|---|---|
+| Predecessor `proof.txt` | `b47853b05c343cab30c1a9c1154fc1e773380ec81a07070e4bf2d0446cc6f4c5` |
+| Assignment/coupled-rotation base volume | `70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9` |
+| Continuation I | `f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c` |
+| Continuation II | `b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215` |
+| Continuation III | `70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419` |
+| Continuation IV before this append | `b4f6be3b7693ed08472f26a3929a4ec4aabcdf848e35406f78e9f1366fd31fd3` |
+| `MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md` | `17ce792eb4b22e141cab06e9e1edeb20287b9c06dbcb1d1a8bec11890a97ca8a` |
+| `MeyerovitchYoungQ61Complete.lean` | `93e9f5bfcf8a0870089e8765c616a1c1cc1887251c1f099b9a8795e78b5f9fde` |
+| `MeyerovitchYoungQ61AssignmentGuards.lean` | `64c51a4aed62d8c8eba7f6caf8639b0313929a53f823052c3b2d74fdd374c6a1` |
+
+The exact value output here is $V=0$ for the displayed original primitive game, also after prescribed starts and at its closed assignment cap. The deliverable is a sufficient finite certificate and a proved failure of volume-density and finite-atomic equality certificates. Completeness of finite face certificates for arbitrary inputs, exact unrestricted Q6.1 output and general field membership are not established by this section.
+
+## 追加锚（本行以下为增补区）

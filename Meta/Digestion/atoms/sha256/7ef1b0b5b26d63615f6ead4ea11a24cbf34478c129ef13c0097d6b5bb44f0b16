@@ -1,0 +1,10 @@
+**Corollary 195.4 (All near-optimal physical experiments).** If actual words $w_n$ from the prescribed starts have lengths tending to infinity and $W(w_n)/|w_n|\to0$, every subsequential empirical edge/input-phase limit, after omitting the one infinite initial row, has form (195.8). Preparations and $L$ have vanishing frequency, $R$ has frequency $1/2$, and all but $o(|w_n|)$ input phases lie in any prescribed positive-radius neighborhood of $E$.
+
+*Proof.* From the entry bound $4$, comparing two column minima bounds output spread by $8$ independently of the input. Thus all finite rows after the first edge lie in the compact invariant body
+
+$$
+D=\{(x,y):\max(0,x,y)-\min(0,x,y)\le8\}.
+$$
+
+The true mean loss $\ell_e(z)=\mu(z)-\mu(F_ez)$ is continuous, nonnegative, and at least one on preparations and $L$. The first finite mean is uniformly bounded; terminal mean differs from $W$ by at most $8$. Telescoping gives $\sum\ell_e=o(|w_n|)$. Empirical limits exist on the finite union of edge copies of $D$. For every continuous mode/phase test function, the target-minus-source sum telescopes to two bounded endpoint terms. Thus every limit is stationary and has integral loss zero, hence is supported on the actual closed zero-loss relation. Theorem 195.3 applies. The frequencies follow, and compact sets at positive distance from $E$ have limiting measure zero. The latter assertion concerns normalized phases, not their accumulated scalar costs; $\alpha$ may vary with the subsequence. $\square$
+
