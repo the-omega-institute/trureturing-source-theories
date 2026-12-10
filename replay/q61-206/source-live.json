@@ -1,0 +1,14 @@
+{
+  "arxiv-current.html": {
+    "url": "https://arxiv.org/abs/2603.21449",
+    "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+    "bytes": 37843
+  },
+  "arxiv-v1.html": {
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "bytes": 676204
+  },
+  "checked_at_utc": "2026-12-10T22:47:45.487461+00:00",
+  "submission_history": "Submission history  From: Aidan Young PhD [ view email ]            [v1] \n        Sun, 22 Mar 2026 23:37:47 UTC (21 KB) \n \n   \n   \n      \n        \n       Full-text links: \n       Acces"
+}

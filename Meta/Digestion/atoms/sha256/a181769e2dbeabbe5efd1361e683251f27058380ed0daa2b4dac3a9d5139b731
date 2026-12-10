@@ -1,0 +1,54 @@
+### 206.1. Literal parameters, physical time and starts
+
+Take unequal irrational $\theta_X,\theta_Y\in K\cap(0,1)$ and arbitrary
+finite $r_X,r_Y\in K$, $r_i>0$. The comparisons below also hold for real
+parameters in these ranges. For local indices $(0,\mathrm{active},\mathrm{parked})$
+and $d=t$ or $t-1$, set
+
+$$
+C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+-\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+\tag{206.1}
+$$
+
+For $X$ use $t=\theta_X,r=r_X$; for $Y$ use its own parameters and exchange
+indices $1,2$ in both rows and columns. Retain
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Alice's four critical edges $X_\pm,Y_\pm$ go $A\to B$, her compulsory
+return $R$ goes $B\to A$, and $L$ goes $A\to A$. Bob has all nine directed
+edges on $0,1,2$. The eleven-edge game adds the four preparations obtained
+by replacing $-r$ in (206.1) by $1$ and subtracting $10$ from every entry,
+and $U_I=R-10:A\to B$. Every edge has duration one. Alice's two adjacency
+matrices are $\begin{pmatrix}1&4\\1&0\end{pmatrix}$ and
+$\begin{pmatrix}1&9\\1&0\end{pmatrix}$; their squares are positive, as is
+Bob's adjacency. These are actual primitive graph instances with all original
+labels, rather than an added dominated component.
+
+For an incoming conditional Bob row $S$ define
+
+$$
+F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+\tag{206.2}
+$$
+
+Initialize $S=0$ for free Bob start, or $S_h=0,S_i=+\infty$ for $i\ne h$
+for prescribed start $h$. Alice's start may independently be prescribed or
+free. Both terminal vertices are free throughout. Splitting a whole Bob
+walk at its last physical edge proves (206.2); no intermediate minimum
+restarts Bob. The maps preserve order, commute with scalar shifts and are
+nonexpansive in the sup norm on finite rows. Every return gives
+
+$$
+F_R(T)=s\mathbf1+(0,x,y),\qquad s=\min T,\quad 0\le x,y\le1.
+\tag{206.3}
+$$
+
+This follows directly from its three column minima, also for a nonempty
+singular input. In particular $R$ preserves the terminal minimum, and
+$L$ sends every row to $(\min S-1)\mathbf1$.
+

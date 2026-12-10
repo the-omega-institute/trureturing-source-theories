@@ -1,0 +1,61 @@
+{
+  "theory_commit": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "source_bytes_match_exact_pinned_blobs": true,
+  "files": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+      "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md",
+      "sha256": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md",
+      "sha256": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "sha256": "0c184fca58b725918676043c8c05cdd950f2eccb16b5774850a1e0e4d5a7214c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-and-q61-dec11-next/q61/proof.txt",
+      "sha256": "39686c2d49a609fe6dc5e70d961b05684438b49928409c50dfa1810a0b508cc8"
+    }
+  ],
+  "final_artifacts": [
+    {
+      "file": "proof.txt",
+      "sha256": "ca3bfa4ff11129712d03839e88014b1d6bf59eb62112e9ae1c83370b5ea22f4d",
+      "bytes": 23368
+    },
+    {
+      "file": "replay.py",
+      "sha256": "78db3b66faa5b0347bf33dff9ba8b00285924c58fceb52fb868627662c3f9291",
+      "bytes": 16935
+    },
+    {
+      "file": "replay-output.json",
+      "sha256": "76973c4b2f432892e7c405ffbf1f1cadaf903a5e447276794b86df356e4303b8",
+      "bytes": 1317
+    },
+    {
+      "file": "final.txt",
+      "sha256": "10533c93e33ceb237fa0941c9e1bd38abdc5a14d8d32b83291f8a8f3594b9f86",
+      "bytes": 2621
+    },
+    {
+      "file": "exploratory-sources.tar.gz",
+      "sha256": "ade8d6abac0a6fda2f72e5f626289a0f6cfb3900f5a59e8999a4b48a9118dcff",
+      "bytes": 2536
+    }
+  ],
+  "replay": "python3 -B replay.py: PASS, exit 0",
+  "initial_checkout_head": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "final_observed_checkout_head": "1c73d67f805b8e10eb88a9990f663fd51b91a5ff",
+  "basis": "Fixed requested pin; exact locally cached git blobs rechecked at final seal. The shared HEAD advanced independently."
+}

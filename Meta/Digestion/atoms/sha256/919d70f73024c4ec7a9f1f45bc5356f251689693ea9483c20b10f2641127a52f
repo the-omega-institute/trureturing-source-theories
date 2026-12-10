@@ -1,0 +1,22 @@
+## 206. Sharp all-toll preservation and exact high-toll optimization on the actual unequal-axis game
+
+This append uses the fixed antecedent Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`, including §§200 and 203–205.
+It retains the literal eleven-edge preparation game and its six-edge core.
+The restriction $r_i<\theta_i$ is now removed. The all-toll preservation
+boundary, whole offline response and exact high-toll reduction below are
+additional results; they do not settle arbitrary critical optimization or
+small-toll mixing.
+
+Meyerovitch and Young, *Rationality and computability of the covering radius
+for sofic shifts*, [arXiv:2603.21449v1, §4](https://arxiv.org/html/2603.21449v1#S4),
+define the finite game by Alice's whole walk followed by Bob's whole response.
+We use their displayed formula preceding (6), with Bob in $G$ and Alice in
+$H$, rather than the adjacent prose's $H/H$ typo. Their
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for finite-time exact output and membership in $K=\mathbb Q(\sqrt2)$
+for arbitrary primitive graphs. Both requests remain open in this append.
+Fresh independent downloads of the abstract and v1 HTML on 11 December 2026
+Singapore time matched the author's captured bytes; the abstract listed
+only v1, submitted 22 March 2026 at 23:37:47 UTC.
+

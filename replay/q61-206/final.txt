@@ -1,0 +1,12 @@
+Saved the [proof](proof.txt) and [exact replay](replay.py); replay **PASS**.
+
+For all positive tolls, proved
+\[
+V=\max(v_c,-1),\qquad
+V=v_c\iff \min_i(r_i-2\theta_i/3)\le3,
+\]
+including equality. Also obtained an exact five-state reduction when \(r_i\ge1+\theta_i\), covering all words, physical durations and free terminals.
+
+arXiv still lists only v1; fixed Theory pin verified. Mixing within \(0<r_i<\theta_i\) remains unresolved.
+
+No worktree, Lean or remote writes. Exploratory sources archived; loose probes cleaned.

@@ -1,0 +1,54 @@
+**Lemma 206.2 (Exact all-toll loop reduction).** Let $A_k$ be the optimized
+score from zero over $k$ critical-return pairs, with $A_0=0$. There exists
+a finite real $v_c$ such that
+
+$$
+2kv_c-1\le A_k\le2kv_c.
+\tag{206.5}
+$$
+
+For words starting and ending at Alice $A$ with free Bob start, the exact
+horizon-$n$ optimum is
+
+$$
+B_n=\max_{0\le k\le\lfloor n/2\rfloor}\{A_k-(n-2k)\}.
+\tag{206.6}
+$$
+
+For the original free-terminal game, from every independently
+prescribed/free pair of starts,
+
+$$
+V=\max(v_c,-1),\qquad V_n=nV+O(1).
+\tag{206.7}
+$$
+
+**Proof.** A pair word ending at minimum $s$ has its entire row between
+$s\mathbf1$ and $(s+1)\mathbf1$, by (206.3). Concatenation and monotonicity
+give $A_k+A_l\le A_{k+l}\le A_k+A_l+1$. Fekete's lemma for $A_k$ and
+$A_k+1$ gives the same normalized limit $2v_c$ and (206.5).
+
+Split any $A$-to-$A$ word into critical blocks separated by $b$ copies of
+$L$. The actual reset identity of $L$ gives exactly the sum of the block
+scores from zero, minus $b$. Superadditivity bounds this by $A_N-b$, where
+$N$ is the total pair count. One optimizing $N$-pair block followed by all
+$b$ loops attains this bound. This proves (206.6), without a restart or
+wordwise rearrangement assertion for arbitrary words. Equation (206.5)
+then gives $B_n=n\max(v_c,-1)+O(1)$: use $k=0$ if $v_c\le-1$, and
+$k=\lfloor n/2\rfloor$ otherwise, retaining the possible one-edge loop.
+
+For prescribed starts, process $R$ first from Alice $B$, or the first
+complete $A$-to-$A$ block of length at most two from $A$. The resulting
+finite row has form (206.3), with uniformly bounded initial scalar at the
+fixed parameters. Remove a possible final unmatched critical edge as well.
+Every matrix entry is bounded at the fixed input, so these deletions cost
+$O(1)$; the square-row discrepancy from its constant minimum is at most one
+for every subsequent suffix. This proves the upper bound for all original
+words. For the lower bound, $L$ from $A$, or $RL$ from $B$, produces the
+actual constant row $-\mathbf1$ from every Bob start. Append an optimizing
+critical word with at most one padding loop, or only loops. These are lawful
+words at every sufficiently large horizon and yield the matching lower
+bound. Small horizons are absorbed in the constant. Free Alice start takes
+the maximum of its two prescribed-start optima. Lemma 206.1 transfers the
+result to the eleven-edge game at the same horizons. $\square$
+

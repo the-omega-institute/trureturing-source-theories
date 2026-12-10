@@ -1,0 +1,38 @@
+{
+  "K_fixtures": {
+    "closed_boundary": {
+      "critical_value": "(-1)+(0)*sqrt(2)",
+      "original_value": "(-1)+(0)*sqrt(2)"
+    },
+    "high_toll_interior": {
+      "critical_value": "(-1/10)+(-1/12)*sqrt(2)",
+      "original_value": "(-1/10)+(-1/12)*sqrt(2)"
+    },
+    "strict_obstruction": {
+      "critical_value": "(-21/20)+(0)*sqrt(2)",
+      "original_value": "(-1)+(0)*sqrt(2)"
+    }
+  },
+  "all_word_quantifier": "analytic proof (14)--(20), not bounded enumeration",
+  "arithmetic": "exact rational and Q(sqrt(2))",
+  "counts": {
+    "K_all_plus_branch_eigenrows": 10,
+    "K_period_repetitions": 48,
+    "affine_domain_inequalities": 261,
+    "affine_native_column_minima": 24,
+    "affine_square_reset_path_inequalities": 54,
+    "all_start_finite_horizon_equalities": 144,
+    "exact_A_to_A_horizon_optima": 16,
+    "exact_all_word_phase_reductions": 340,
+    "exact_critical_horizon_optima": 4,
+    "exact_initial_return_horizon_optima": 16,
+    "exact_original_free_terminal_optima": 16,
+    "native_pair_formula_checks": 2000,
+    "original_Alice_words": 121008,
+    "primitive_Alice_graphs": 2,
+    "sharp_fee_boundary_and_obstruction": 6,
+    "whole_Bob_path_checks": 680
+  },
+  "status": "PASS",
+  "whole_unbounded_high_toll_domain": "fixed physical paths; affine coefficient certificate"
+}

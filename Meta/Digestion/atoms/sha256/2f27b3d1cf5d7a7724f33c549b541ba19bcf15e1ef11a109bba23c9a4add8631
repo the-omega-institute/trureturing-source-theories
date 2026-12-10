@@ -1,0 +1,46 @@
+**Lemma 206.3 (A single whole offline response with sign and switch costs).**
+Write $\rho_i=1-r_i+2\theta_i/3$, $p(X)=2,p(Y)=1$. For a $k$-pair critical
+word $w$, let $k_i$ count axes, $N_-$ minus signs and $S_w$ successive changes
+of axis. For every finite incoming row $S$,
+
+$$
+W(w;S)\le S_{p(i_1)}+\sum_i k_i\rho_i-\frac23N_--S_w-1.
+\tag{206.8}
+$$
+
+If both $r_i\ge1+\theta_i$, equality holds in (206.8) for every square
+input $s\mathbf1+(0,x,y)$, $0\le x,y\le1$.
+
+**Proof.** Start Bob at the first axis's parked vertex. For each critical
+edge take parked-to-active, of cost $-r_i+2d/3$. On the next $R$, go to the
+parked vertex of the next requested axis. This costs one for equal axes and
+zero for different axes. On the last $R$, take any zero-cost outgoing edge;
+its terminal is free. This is one matched whole responding walk, of cost
+
+$$
+S_{p(i_1)}+\sum_j(-r_{i_j}+2d_j/3)+k-1-S_w,
+$$
+
+which is exactly (206.8). Dependence on the next axis is permitted by the
+original offline order.
+
+For equality, write $r=1+t+z$, $z\ge0$. Direct column minima of the TWO
+physical updates on any square input give
+
+$$
+F_{i_\pm R}(S)=C_i+
+\left[S_{p(i)}+\rho_i-1-\frac23\mathbf1_{\pm=-}\right]\mathbf1,
+\qquad C_X=(0,0,1),\ C_Y=(0,1,0).
+\tag{206.9}
+$$
+
+Here the coupling edge followed by $R$ attains all three native output
+minima. For plus, after removing the common shift the active minimum uses
+$\min(x+t,1,y+t-r)=y-1-z\le0$, and the new parked coordinate is
+$\min(1,r-t)=1$. For minus, $\min(x,y-r)=y-r<1-t$ and the new parked
+coordinate is $\min(1,1-t+r)=1$. These inequalities include every competing
+physical path and all seam ties. After the first pair the phase is $C_i$;
+its parked coordinate for the next axis is one for equal axes, zero for
+unequal axes. Iterating (206.9) therefore makes (206.8) an equality for the
+whole word. $\square$
+
