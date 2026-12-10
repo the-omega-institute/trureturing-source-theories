@@ -1,0 +1,42 @@
+**Lemma 490.1 (directed capacities and the complex polar comparison).** Every such common frame satisfies nonnegativity, the eight balances $\sum_j(W_{ij}+W_{ji})=\sum_j(C_{ij}+C_{ji})=1$, the directed capacities $W_{ij}+C_{ij}\le1$, and
+
+$$
+|\sqrt{C_{21}}-\sqrt{C_{30}}|\le\sqrt{32(1-W_{10})},\qquad
+64W_{10}+C_{21}-2C_{30}\le64.
+\tag{490.5}
+$$
+
+**Proof.** For each literal jump $J$, $J^*J+JJ^*=I$; completeness of the frame proves the balances, including the diagonal's multiplicity two. The signed cross-CAR relations imply $AA^*+A^*A=I$ for $A=uJ_w+vJ_c$ whenever $|u|^2+|v|^2=1$. Thus $\|A\|_{\rm op}\le1$. Maximizing the squared matrix element over complex $(u,v)$ proves the directed capacity.
+
+Here is the polar argument from the supplied Pro direct certificate, including singular cases. Put $a=1-W_{10}$, and let $H=\operatorname{span}(e_0,e_2)$ be the warm-full plane. For $s=\|\Pi_H\psi_0\|>0$, choose $\theta_0=\Pi_H\psi_0/s$ and $\theta_1=J_w\theta_0$. Then $\theta_0=|1\rangle\otimes\varphi$, $\theta_1=|0\rangle\otimes\varphi$, and $W_{10}=s^2|\langle\psi_1,\theta_1\rangle|^2$. Each factor is at least $1-a$. Choose column phases so the overlaps are nonnegative. Since $2-2\sqrt{1-a}\le2a$,
+
+$$
+\|\psi_0-\theta_0\|^2+\|\psi_1-\theta_1\|^2\le4a.
+\tag{490.6}
+$$
+
+If $s=0$, then $a=1$; choose any unit $\theta_0\in H$, set $\theta_1=J_w\theta_0$, and phase-align the second column if its overlap is nonzero. The first column is orthogonal to $H$, so (490.6) still holds. Let $P_\varphi$ project onto $\operatorname{span}(\theta_0,\theta_1)=\mathbb C_w^2\otimes\varphi$. Completeness and rank two give
+
+$$
+\sum_{j=2,3}\|P_\varphi\psi_j\|^2
+=\sum_{i=0,1}\|(I-P_\varphi)\psi_i\|^2\le2a.
+\tag{490.7}
+$$
+
+Set $\Psi_c=[\psi_2\ \psi_3]$ and $B=(I-P_\varphi)\Psi_c$. Choose an isometry $F:\mathbb C^2\to\operatorname{ran}(I-P_\varphi)$ with $B=F|B|$. Even if $B$ is singular, an SVD extends the polar partial isometry between the equally dimensional unused kernel and cokernel. Put $[\theta_2\ \theta_3]=F$. Since $F^*\Psi_c=|B|$ and $0\le|B|\le I$,
+
+$$
+\begin{aligned}
+\|\Psi_c-F\|_{\rm HS}^2
+&=4-2\operatorname{Tr}|B|
+\le2\operatorname{Tr}(I-|B|^2)
+=2\operatorname{Tr}(\Psi_c^*P_\varphi\Psi_c)\le4a,\\
+\|\Psi-\Theta\|_{\rm HS}^2&\le8a.
+\end{aligned}
+\tag{490.8}
+$$
+
+Choose a unit $\xi\perp\varphi$. In the natural warm-ordered bases of $\mathbb C_w^2\otimes\varphi$ and $\mathbb C_w^2\otimes\xi$, the map $(I-P_\varphi)J_cP_\varphi$ is $b\operatorname{diag}(-1,1)$, where $b=\langle\xi,e\varphi\rangle$. Its matrix in the basis $(\theta_2,\theta_3)$ is $bQ^*\operatorname{diag}(-1,1)$ for a complex two-by-two unitary $Q$. The offdiagonal moduli of a two-by-two unitary coincide. Consequently $|\langle\theta_2,J_c\theta_1\rangle|=|\langle\theta_3,J_c\theta_0\rangle|$.
+
+Writing $d_i=\|\psi_i-\theta_i\|$, contraction of $J_c$ bounds each amplitude-modulus change at $(i,j)$ by $d_i+d_j$. Thus the difference in (490.5) is at most $\sum_i d_i\le2\sqrt{8a}$. Squaring $\sqrt{C_{21}}\le\sqrt{C_{30}}+\sqrt{32a}$ and using $(u+v)^2\le2u^2+2v^2$ proves the second assertion. This is valid at $a=0$ as well. $\square$
+

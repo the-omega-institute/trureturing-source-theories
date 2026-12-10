@@ -1082,3 +1082,375 @@ The §489 continuation worker supplied the spectral-slab proof and its exact 36-
 The literature model and one-mode sharp constant remain Jinsong Wu's arXiv:2610.33686v1; inherited full local Gibbs neighborhoods, the cold quartic law and all other repository inputs retain the precise attributions above. The precedence search is scoped to Theory revision `d00cec0879dbe482e6c63557eb7d136fc5bd4f9a` and the targeted manuscripts, not an exhaustive external novelty claim. These are ordinary analytic proofs with exact arithmetic; no Lean/kernel verification or official formalization acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 490. A direct certificate on a closed moving-field rectangle, quantitative orbit stability and a uniform spectral tube
+
+This append follows §§488–489, published in [Theory PR #1164](https://github.com/the-omega-institute/trureturing-source-theories/pull/1164). It gives an independent short proof and extends its parameter scope to an explicit closed rectangle. All preceding manuscript bytes, claim identities and attributions are retained. Throughout this section traces are ordinary, logarithms are natural, and norms labelled HS are Hilbert–Schmidt norms.
+
+### 490.1. The original physical functional and the common-frame polar lemma
+
+In physical tensor order (warm, cold), put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$ and $J_c=Z\otimes e$. Display matrices and spectra in the reference order $(e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$, so
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\\
+(r,R)\in\mathcal K=[19/10,21/10]\times[15,17],\qquad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=D_{r,R}=d_r\otimes d_R,\\
+x=(r,1,r/R,1/R),\quad m_i=x_i^3,\quad
+T=\sum_i m_i=(1+r^3)(1+R^{-3}),\qquad D=\operatorname{diag}(m_i)/T.
+\end{gathered}
+\tag{490.1}
+$$
+
+The actual fields are $3\log r$ and $3\log R$; the common cap is the actual $\beta=3\log R$. Wu v1 (3.55), with exponent $s=3$ and conjugate exponent $s'=3/2$, gives
+
+$$
+\alpha=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+f_c=\alpha(3\log R)=\frac{9(R^2-1)}{4(R^2+R+1)},\quad
+f_w=f_c\frac{\log r}{\log R},\quad \gamma_t=\frac9{4(1+t^3)}.
+\tag{490.2}
+$$
+
+For a positive observable $X$, write $G=D^{1/6}$, $Y=GXG$ and $S=\operatorname{Tr}Y^3$. Retain the original positive generator, in its physical bare representation,
+
+$$
+\begin{gathered}
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_t=\frac{2K_J+2t^3K_{J^*}}{1+t^3},\qquad L=L_r+L_R,\\
+\mathcal H_D(Y^3)=\operatorname{Tr}(Y^3\log Y^3)-S\log S-\operatorname{Tr}(Y^3\log D),\\
+\Delta_{\rm hom}(X)=\frac98\operatorname{Tr}(Y^2GL(X)G)-\alpha\mathcal H_D(Y^3),\qquad
+\Delta_{r,R}(\rho)=\Delta_{\rm hom}(D^{-1/6}\rho^{1/3}D^{-1/6}).
+\end{gathered}
+\tag{490.3}
+$$
+
+The last expression uses a trace-one density. In general $\rho=Y^3/S$ gives $\Delta_{\rm hom}(X)=S\Delta_{r,R}(\rho)$. The diagonal signed-Wick conjugation in the all-real volume's (15.2) commutes with $D$, so it transports this literal signed realization to Wu's original degree generator, preserving the deficit and scalar equality. No unsigned cold jump is substituted.
+
+For an arbitrary complex orthonormal frame $\Psi=(\psi_0,\ldots,\psi_3)$ define
+
+$$
+\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|,\quad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\quad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2,\quad
+\Phi=T\Delta_{r,R}(\rho_\Psi).
+\tag{490.4}
+$$
+
+**Lemma 490.1 (directed capacities and the complex polar comparison).** Every such common frame satisfies nonnegativity, the eight balances $\sum_j(W_{ij}+W_{ji})=\sum_j(C_{ij}+C_{ji})=1$, the directed capacities $W_{ij}+C_{ij}\le1$, and
+
+$$
+|\sqrt{C_{21}}-\sqrt{C_{30}}|\le\sqrt{32(1-W_{10})},\qquad
+64W_{10}+C_{21}-2C_{30}\le64.
+\tag{490.5}
+$$
+
+**Proof.** For each literal jump $J$, $J^*J+JJ^*=I$; completeness of the frame proves the balances, including the diagonal's multiplicity two. The signed cross-CAR relations imply $AA^*+A^*A=I$ for $A=uJ_w+vJ_c$ whenever $|u|^2+|v|^2=1$. Thus $\|A\|_{\rm op}\le1$. Maximizing the squared matrix element over complex $(u,v)$ proves the directed capacity.
+
+Here is the polar argument from the supplied Pro direct certificate, including singular cases. Put $a=1-W_{10}$, and let $H=\operatorname{span}(e_0,e_2)$ be the warm-full plane. For $s=\|\Pi_H\psi_0\|>0$, choose $\theta_0=\Pi_H\psi_0/s$ and $\theta_1=J_w\theta_0$. Then $\theta_0=|1\rangle\otimes\varphi$, $\theta_1=|0\rangle\otimes\varphi$, and $W_{10}=s^2|\langle\psi_1,\theta_1\rangle|^2$. Each factor is at least $1-a$. Choose column phases so the overlaps are nonnegative. Since $2-2\sqrt{1-a}\le2a$,
+
+$$
+\|\psi_0-\theta_0\|^2+\|\psi_1-\theta_1\|^2\le4a.
+\tag{490.6}
+$$
+
+If $s=0$, then $a=1$; choose any unit $\theta_0\in H$, set $\theta_1=J_w\theta_0$, and phase-align the second column if its overlap is nonzero. The first column is orthogonal to $H$, so (490.6) still holds. Let $P_\varphi$ project onto $\operatorname{span}(\theta_0,\theta_1)=\mathbb C_w^2\otimes\varphi$. Completeness and rank two give
+
+$$
+\sum_{j=2,3}\|P_\varphi\psi_j\|^2
+=\sum_{i=0,1}\|(I-P_\varphi)\psi_i\|^2\le2a.
+\tag{490.7}
+$$
+
+Set $\Psi_c=[\psi_2\ \psi_3]$ and $B=(I-P_\varphi)\Psi_c$. Choose an isometry $F:\mathbb C^2\to\operatorname{ran}(I-P_\varphi)$ with $B=F|B|$. Even if $B$ is singular, an SVD extends the polar partial isometry between the equally dimensional unused kernel and cokernel. Put $[\theta_2\ \theta_3]=F$. Since $F^*\Psi_c=|B|$ and $0\le|B|\le I$,
+
+$$
+\begin{aligned}
+\|\Psi_c-F\|_{\rm HS}^2
+&=4-2\operatorname{Tr}|B|
+\le2\operatorname{Tr}(I-|B|^2)
+=2\operatorname{Tr}(\Psi_c^*P_\varphi\Psi_c)\le4a,\\
+\|\Psi-\Theta\|_{\rm HS}^2&\le8a.
+\end{aligned}
+\tag{490.8}
+$$
+
+Choose a unit $\xi\perp\varphi$. In the natural warm-ordered bases of $\mathbb C_w^2\otimes\varphi$ and $\mathbb C_w^2\otimes\xi$, the map $(I-P_\varphi)J_cP_\varphi$ is $b\operatorname{diag}(-1,1)$, where $b=\langle\xi,e\varphi\rangle$. Its matrix in the basis $(\theta_2,\theta_3)$ is $bQ^*\operatorname{diag}(-1,1)$ for a complex two-by-two unitary $Q$. The offdiagonal moduli of a two-by-two unitary coincide. Consequently $|\langle\theta_2,J_c\theta_1\rangle|=|\langle\theta_3,J_c\theta_0\rangle|$.
+
+Writing $d_i=\|\psi_i-\theta_i\|$, contraction of $J_c$ bounds each amplitude-modulus change at $(i,j)$ by $d_i+d_j$. Thus the difference in (490.5) is at most $\sum_i d_i\le2\sqrt{8a}$. Squaring $\sqrt{C_{21}}\le\sqrt{C_{30}}+\sqrt{32a}$ and using $(u+v)^2\le2u^2+2v^2$ proves the second assertion. This is valid at $a=0$ as well. $\square$
+
+### 490.2. The moving-field sign theorem and its exact finite certificate
+
+**Theorem 490.2 (the entire complex moving Gibbs orbit on the closed rectangle).** For every $(r,R)\in\mathcal K$ and every complex orthonormal frame in (490.4), the original deficit with its actual cap satisfies
+
+$$
+T\Delta_{r,R}(\rho_\Psi)\ge
+\frac45(1-W_{10})+\frac1{5000}(1-W_{32})
++\frac1{1500}C_{30}+\frac45C_{02}\ge0.
+\tag{490.9}
+$$
+
+Equality $\Delta_{r,R}(\rho_\Psi)=0$ holds exactly at $\rho_\Psi=D_{r,R}$. For any positive overall scale in (490.3), equality is exactly $X=cI$, $c>0$.
+
+**Proof.** The modular identity $GJG^{-1}=t^{-1/2}J$ gives the directed energy cell
+
+$$
+\gamma_t(t^3x^3+y^3-t^2x^2y-txy^2)=\gamma_t(tx-y)^2(tx+y).
+\tag{490.10}
+$$
+
+Indeed $GL_t(G^{-1}YG^{-1})G=\{J^*J,Y\}/(1+t^3)+t^3\{JJ^*,Y\}/(1+t^3)-2tJ^*YJ/(1+t^3)-2t^2JYJ^*/(1+t^3)$; contracting with $(9/8)Y^2$ yields (490.10). This retains the rates and prefactor of the original physical functional.
+
+On the orbit, $\operatorname{Tr}\rho_\Psi\log\rho_\Psi=\operatorname{Tr}D\log D$, and $\log D=cI-3\log r\,J_wJ_w^*-3\log R\,J_cJ_c^*$. The reference empty occupations are $(0,1,0,1)$ and $(0,0,1,1)$. Hence, for $(t_w,f_w)=(r,f_w)$ and $(t_c,f_c)=(R,f_c)$, the exact Gibbs-centered functional is
+
+$$
+\begin{gathered}
+G^a_{ij}=\gamma_{t_a}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,\\
+K=f_w(1+R^{-3})+f_c(r^3+1)R^{-3},\qquad
+\Phi=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij}.
+\end{gathered}
+\tag{490.11}
+$$
+
+The entropy is exactly affine in these occupations on this spectral family. No entropy approximation is used. Half-diagonal centering sets $y_i^a=G^a_{ii}/2$ and $R^a_{ij}=G^a_{ij}-(G^a_{ii}+G^a_{jj})/2$. The balances give $\sum_{ij}(y_i+y_j)V_{ij}=\sum_i y_i$. For generic $(t,f)$, direct expansion yields
+
+$$
+R_{t,f}(x,y)=\frac{x-y}{2}\bigl[(\gamma_t(t^3+t^2+t-1)-f)x^2
++(\gamma_t(t^3-t^2+t-1)-f)xy
++(\gamma_t(t^3-t^2-t-1)-f)y^2\bigr].
+\tag{490.12}
+$$
+
+At the actual cold coefficient (490.2) this factors exactly as
+
+$$
+R^c(x,y)=(x-y)(Rx-y)(dx+ey),\quad
+d=\frac{9R^2(R+2)}{4(R+1)(R^4+R^2+1)},\quad
+e=\frac{9R(2R+1)}{4(R+1)(R^4+R^2+1)}.
+\tag{490.13}
+$$
+
+Both $d,e$ are positive. The ordered roots in (490.1) therefore give precisely three negative cold costs, $R^c_{10}=-p$, $R^c_{21}=-h$, $R^c_{32}=-q$, with
+
+$$
+\begin{gathered}
+p=(r-1)(R-r)(d+er),\quad
+h=(1-r/R)(r-1)(dr/R+e),\quad q=pR^{-3},\\
+\eta=(R+2)/(2R+1),\quad
+u=R^c_{30}=(r-1)(r-1/R)e(\eta+r),\\
+\nu-2h=(r-1)eB_c,\qquad
+B_c=r^2-\eta r-2+(2\eta r^2+r-\eta)/R.
+\end{gathered}
+\tag{490.14}
+$$
+
+All diagonal costs and $R^c_{20},R^c_{31}$ vanish; the six entries $i<j$ and the entry $30$ are positive. For example, $19/35\le\eta\le17/31$ gives $r^2-\eta r-2\ge1421/3100>0$ and $2\eta r^2+r-\eta\ge142977/27125>0$, already proving $B_c>0$ on the whole box.
+
+For the warm costs put $m=f_w/\gamma_r$ and
+
+$$
+\begin{gathered}
+c_0=(r^3+r^2+r-1-m)/2,\quad c_1=(r^3-r^2+r-1-m)/2,\\
+c_2=(r^3-r^2-r-1-m)/2,\quad Q(z)=c_0z^2+c_1z+c_2,\quad\tau=r/R,\\
+A=\frac98(r-1)^2(r+1)-\frac{f_w}2(r^3-1),\quad B=AR^{-3}.
+\end{gathered}
+\tag{490.15}
+$$
+
+The finite certificate below proves $c_0,c_1,Q(1),-Q(\tau)>0$. Thus $Q$ increases on $z\ge0$. Since $R^w(x,y)=\gamma_r(x-y)y^2Q(x/y)$, all six forward warm costs are positive. The four small reversed ratios at $20,30,21,31$ are respectively $1/R,1/(rR),r/R,1/R$, all at most $\tau$; their costs are positive too. The only negative warm entries are $R^w_{10}=-A$ and $R^w_{32}=-B$.
+
+At the Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$ and all other transitions vanish, so the exact centered constant is $K+\sum_{a,i}y_i^a=A+B$. Algebraically, if $s_t=\gamma_t(1+t^3-t^2-t)-f_t$, the identities $f_w+s_r(1+r^3)/2=A$ and $s_R/2+f_c/(1+R^3)=0$ prove this, including the cold thermal identity $f_c(R^3-1)=(9/4)(1+R^3-R^2-R)$.
+
+Charge only five upper rows: the two capacities $W_{10}+C_{10}\le1$, $W_{32}+C_{32}\le1$, the polar row in (490.5), and the redundant bounds $W_{10},W_{32}\le1$. Their nonnegative slack multipliers are
+
+$$
+(p,q,h,d_4,d_5),\qquad d_4=A-p-64h,\qquad d_5=(A-p)R^{-3}.
+\tag{490.16}
+$$
+
+Starting from the centered matrices, the residual $S$ has $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=\nu-2h$, and every other entry equals $R^a_{ij}$. Since $p+q+64h+d_4+d_5=A+B$, the full primal-dual identity, with zero constant remainder, is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+q(1-W_{32}-C_{32})\\
+&+h(64-64W_{10}-C_{21}+2C_{30})
++d_4(1-W_{10})+d_5(1-W_{32}).
+\end{aligned}
+\tag{490.17}
+$$
+
+Here are the certified lower bounds, rounded down to multiples of $10^{-6}$ from the exact interval minima. Every entry is strictly positive.
+
+| Expression | Uniform rational lower bound |
+| --- | ---: |
+| $c_0$ | $1195863/250000$ |
+| $c_1$ | $1167509/1000000$ |
+| $Q(1)$ | $5216909/1000000$ |
+| $-Q(r/R)$ | $3869/1000000$ |
+| $A-p$ | $120593/125000$ |
+| $d_4$ | $165261/200000$ |
+| $d_5$ | $21/100000$ |
+| $B_c$ | $108599/125000$ |
+| $\nu-2h$ | $673/1000000$ |
+| $R^c_{02}$ | $849923/1000000$ |
+| $p$ | $126719/1000000$ |
+| $h$ | $1387/1000000$ |
+
+For completeness, the finite continuum certificate is fully specified. Use all $512$ closed cells
+
+$$
+[19/10+i/320,19/10+(i+1)/320]\times[15+j/4,15+(j+1)/4],
+\quad0\le i<64,\quad0\le j<8.
+\tag{490.18}
+$$
+
+They cover every boundary as well as the interior. The [standard-library checker](../../../../replay/wu-moving-field-490/check_exact.py) evaluates (490.13)–(490.16) with closed rational intervals: four endpoint products for multiplication, exact reciprocal when zero is excluded, and exact interval powers. All denominators here are positive. At each rational log endpoint $t>0$, write $z=(t-1)/(t+1)$ and use
+
+$$
+S_{12}(t)=2\sum_{k=0}^{11}\frac{z^{2k+1}}{2k+1},\qquad
+|\log t-S_{12}(t)|\le\frac{2|z|^{25}}{25(1-z^2)}.
+\tag{490.19}
+$$
+
+The tail has the sign of $z$, by the convergent atanh series. Endpoint monotonicity encloses the interval log. For the cold field use $\log R=4\log2+\log(R/16)$. The relevant bounds are $|z|\le11/31$ for warm endpoints, $z=1/3$ for $\log2$, and $|z|\le1/31$ for $R/16$. The checker verifies endpoint error below $10^{-11}$ while retaining the full rational enclosures. Every cell passes all twelve strict inequalities in the table. These are interval bounds on continuum cells, rather than point samples. Sparse rational polynomial coefficient comparisons additionally prove the factorizations and constant identities after clearing positive denominators; literal four-by-four arithmetic checks the signed CAR relations.
+
+In particular $d_4>4/5$, $d_5>1/5000$, $\nu-2h>1/1500$, $R^c_{02}>4/5$. All 32 residuals in (490.17) are nonnegative, so retaining those four terms proves (490.9). At $(r,R)=(2,16)$ the checker reconstructs exactly
+
+$$
+\begin{gathered}
+T=36873/4096,\quad K=3161745/5963776,\quad A=639/416,\quad p=8496/53261,\\
+h=207/106522,\quad\nu=279/53261,\quad d_4=2134143/1704352,\\
+d_5=2346111/6981025792,\quad\nu-2h=72/53261,\quad R^c_{02}=34425/30848.
+\end{gathered}
+\tag{490.20}
+$$
+
+These match the original short Pro certificate. In particular the original point also has $\Phi\ge(5/4)(1-W_{10})+(1-W_{32})/3000+C_{30}/750+C_{02}$.
+
+If $\Phi=0$, (490.9) forces $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in contraction and Cauchy–Schwarz gives, up to column phases,
+
+$$
+\psi_0=|1\rangle\otimes\varphi,\quad\psi_1=|0\rangle\otimes\varphi,\quad
+\psi_2=|1\rangle\otimes\xi,\quad\psi_3=|0\rangle\otimes\xi,
+\qquad \varphi\perp\xi.
+\tag{490.21}
+$$
+
+Writing $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$, two-dimensional unitarity and the literal signed cold jump give $C_{02}=|\langle\varphi,e\xi\rangle|^2=|\beta_0|^4$. Thus $\varphi$ is cold-full and $\xi$ cold-empty up to phases, and $\rho_\Psi=D$. Conversely, the four Gibbs eigenvalues are distinct on $\mathcal K$; a frame representing $D$ has only these individual phases, and (490.11) vanishes. Finally $Y^3/S=D$ is equivalent to $X=S^{1/3}I$, proving the homogeneous equality assertion. $\square$
+
+### 490.3. Warm coherence and the sharp order of Gibbs-distance stability
+
+Let $P_w$ be the physical warm-full projector and let $\pi_w(\rho)=P_w\rho P_w+(I-P_w)\rho(I-P_w)$ be its pinching.
+
+**Corollary 490.3 (uniform quadratic coherence and quartic Gibbs distance).** On every orbit in Theorem 490.2,
+
+$$
+\Delta_{r,R}(\rho)\ge\frac{\|\rho-\pi_w(\rho)\|_{\rm HS}^2}{120000},\qquad
+\Delta_{r,R}(\rho)\ge\frac{\|\rho-D_{r,R}\|_{\rm HS}^4}{7\cdot10^{10}}.
+\tag{490.22}
+$$
+
+At the original odds $(2,16)$ the first denominator improves to $60000$. The quadratic coherence order and quartic Gibbs-distance order are sharp as local orders along the respective transverse and cold product rotations; no optimality of the displayed numerical constants is asserted.
+
+**Proof.** Put $a=1-W_{10}$, $b=1-W_{32}$ and $\varepsilon=a+b\in[0,2]$. The warm contractions imply $\|(I-P_w)\psi_0\|^2\le a$ and $\|(I-P_w)\psi_2\|^2\le b$. The spectral projector $Q=|\psi_0\rangle\langle\psi_0|+|\psi_2\rangle\langle\psi_2|$ commutes with $\rho$ and has rank two. Hence
+
+$$
+\|P_w-Q\|_{\rm HS}^2\le2\varepsilon,\qquad
+\|\rho-\pi_w(\rho)\|_{\rm HS}=\|[P_w,\rho]\|_{\rm HS}
+=\|[P_w-Q,\rho]\|_{\rm HS}\le\sqrt{2\varepsilon}.
+\tag{490.23}
+$$
+
+The last inequality follows entrywise in a $\rho$ eigenframe from the spectral diameter bound $\operatorname{diam}(\operatorname{spec}\rho)\le1$. Equation (490.9) gives $T\Delta\ge\varepsilon/5000$. Exactly, $T\le4330142/421875<12$, proving the first bound. At $(2,16)$, (490.20) gives $T\Delta\ge\varepsilon/3000$ and $T<10$.
+
+Use the full ideal frame $\Theta$ of Lemma 490.1, for which $\|\Psi-\Theta\|_{\rm HS}\le\sqrt{8a}$. Its last two columns lie in $\mathbb C_w^2\otimes\xi$. The warm-empty component of $\theta_2$ has norm at most $\sqrt b+2\sqrt a$, since the corresponding component of $\psi_2$ is at most $\sqrt b$ and (490.8) bounds the column error. The warm-full component of $\theta_3$ has the same norm by orthonormality in that two-plane. Phase-align these two columns with $|1\rangle\otimes\xi$ and $|0\rangle\otimes\xi$. The combined distance is at most $2(\sqrt b+2\sqrt a)$, using $2-2\sqrt{1-z^2}\le2z^2$. The resulting product frame $\Theta_*$ therefore satisfies
+
+$$
+\|\Psi-\Theta_*\|_{\rm HS}
+\le(\sqrt8+4)\sqrt a+2\sqrt b\le8\sqrt\varepsilon.
+\tag{490.24}
+$$
+
+Let $\rho_*$ be its state with the assigned Gibbs eigenvalues. It is $d_r$ tensored with the cold Gibbs density whose full line is $\varphi$. Write $p_0=|\langle0,\varphi\rangle|^2$. The ideal reverse cold amplitude at $02$ has modulus $p_0$; the actual modulus differs by at most the two column errors, bounded by $\sqrt2\|\Psi-\Theta_*\|_{\rm HS}\le12\sqrt\varepsilon$. Thus
+
+$$
+p_0^2\le2C_{02}+288\varepsilon,\quad
+\|\rho-\rho_*\|_{\rm HS}\le16\sqrt\varepsilon,\quad
+\|\rho_*-D\|_{\rm HS}\le\sqrt{2p_0}.
+\tag{490.25}
+$$
+
+The middle estimate follows by subtracting the two unitary conjugations of the diagonal density, whose operator norm is at most one. The last uses the two-level cold eigenvalue gap and $\|d_r\|_{\rm HS}\le1$. Since $(u+v)^4\le8(u^4+v^4)$ and $\varepsilon^2\le2\varepsilon$,
+
+$$
+\|\rho-D\|_{\rm HS}^4
+\le8(16^4\varepsilon^2+4p_0^2)
+\le1057792\varepsilon+64C_{02}
+\le1100000\varepsilon+64C_{02}.
+\tag{490.26}
+$$
+
+Now use $T\Delta\ge\varepsilon/5000+(4/5)C_{02}$, $T<12$, and the exact inequalities $1100000\cdot60000<7\cdot10^{10}$ and $64\cdot15<7\cdot10^{10}$. This proves the second bound in (490.22).
+
+The original cold product calculation is retained explicitly. Let $\varphi_\theta=\cos\theta|1\rangle+\sin\theta|0\rangle$, $\xi_\theta=-\sin\theta|1\rangle+\cos\theta|0\rangle$, and form (490.21) from this cold basis. With $z=\sin^2\theta$, the literal signed cold probabilities are $C_{ii}=z(1-z)$ for all four $i$, $C_{20}=C_{31}=(1-z)^2$, $C_{02}=C_{13}=z^2$, and all others zero. Both minus signs in the warm-full block are retained before taking moduli; $W_{10}=W_{32}=1$.
+
+After cancellation of the warm factor, the unnormalized cold energy is
+$\gamma_R[(1+R^3)(R-1)^2(R+1)z(1-z)+(R^2-1)^2(R^2+1)z^2]$ and its entropy charge is $f_c(R^3-1)z$. Dividing their difference by $1+R^3$ gives exactly
+
+$$
+\begin{aligned}
+\Delta_{r,R}(\rho_\theta)
+&=\frac{9R(R^2-1)^2}{4(1+R^3)^2}\sin^4\theta,\\
+\|\rho_\theta-D\|_{\rm HS}^2
+&=2\operatorname{Tr}(d_r^2)\left(\frac{R^3-1}{R^3+1}\right)^2\sin^2\theta.
+\end{aligned}
+\tag{490.27}
+$$
+
+The coefficients are positive on $\mathcal K$, proving the sharp quartic local order. Rotating two distinct Gibbs eigenvectors of opposite warm occupations gives nonzero first-order warm coherence. The deficit is analytic and stationary at Gibbs; its upper order is quadratic, and the first bound in (490.22) supplies the matching positive quadratic lower order. This proves the other order assertion. The [corollary checker](../../../../replay/wu-moving-field-490/check_bounds.py) independently verifies the constants and the cold polynomial identities; the norm arguments above supply their geometric justification. $\square$
+
+### 490.4. A spectral tube uniform over the compact field rectangle
+
+**Corollary 490.4 (uniform all-eigenframe spectral tube).** There exists $\delta_{\mathcal K}>0$ such that, for every $(r,R)\in\mathcal K$ and every trace-one density $\rho$ whose descending eigenvalues are $\lambda_i$, the condition
+
+$$
+\max_{0\le i\le3}\left|\lambda_i^{1/3}-\frac{x_i(r,R)}{T(r,R)^{1/3}}\right|<\delta_{\mathcal K}
+\tag{490.28}
+$$
+
+implies $\Delta_{r,R}(\rho)\ge0$, with equality exactly at $\rho=D_{r,R}$. The radius is independent of the complex eigenframe. It may be chosen so all such densities are faithful. This corollary asserts existence of a positive uniform radius, without a numerical value.
+
+**Proof.** The inherited [all-real Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes), due to the uniform-saturation-crossing author and physical-source recheck credited there, gives a common local observable radius at $n=2$, exponent $3$, and cap bounded by $3\log17$. It applies to
+
+$$
+X=D^{-1/6}\rho^{1/3}D^{-1/6},\qquad
+\widehat X=X/\operatorname{Tr}(DX),
+\tag{490.29}
+$$
+
+with strict positivity off the scalar ray when $\|\widehat X-I\|_{\rm op}$ is sufficiently small. The signed-Wick conjugation noted after (490.3) preserves this hypothesis and conclusion.
+
+If no radius in (490.28) existed, choose a sequence $(r_n,R_n)\in\mathcal K$ and non-Gibbs densities $\rho_n$ with $\Delta_{r_n,R_n}(\rho_n)\le0$, whose cube-root spectral distances tend to zero. Compactness of $\mathcal K$ and $U(4)$ gives a subsequence with limiting parameters and eigenframe. The Gibbs roots have a uniform positive minimum, so this sequence and its limit are faithful after discarding finitely many terms. The limiting state is on the limiting moving Gibbs orbit. Continuity of the original functional and Theorem 490.2 force that limit to be the physical Gibbs density. Consequently the continuous normalization (490.29) tends to $I$. The inherited uniform local theorem now gives strict positivity for every sufficiently late non-Gibbs member, a contradiction. A radius below half the minimum Gibbs cube root ensures the asserted faithfulness. $\square$
+
+The inherited Theorem 15.1 concerns a neighborhood of the Gibbs state/ray in state or observable space. Corollary 490.4 covers every orientation of every spectrum in a uniform tube around the moving Gibbs spectra, including orientations far from the Gibbs density. X.Corollary 489.1, published in #1164, already gives an explicit radius $10^{-15}$ in its unnormalized root coordinates at the single fixed odds $(2,16)$. The present tube has a uniform existential radius over $\mathcal K$; the fixed-parameter explicit radius is not asserted throughout the rectangle. Neither transfer assumes a warm-classical comparison at cold odds below $16$.
+
+### 490.5. Sources, proof credit, exact replay and remaining scope
+
+The literature model, entropy, coefficient, signed-spin formulation, one-mode result and conjecture belong to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.2), (2.4), (3.20)–(3.27), (3.54)–(3.55). Wu's crossing-range theorem and tracial case, and the repository's equal-actual-odds Theorem 33.1, retain their stated scope and priority. The symbol $r$ here denotes warm cubic root odds, rather than Wu's target exponent. The original Wu HTML consulted by the author has SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`.
+
+The direct five-upper-row identity, directed capacities and original polar comparison with constant $64$ are from the supplied Pro direct answer, preserved [verbatim](../../../../replay/wu-moving-field-490/oracle/direct-answer.txt). Its preserved streaming evidence records task `4c468656-6687-4e34-8996-8a610d48d1a1`, model label `chatgpt-6-pro`, observed switcher `gpt_6_pro` and effort `pro`. This is a direct proof contribution at $(2,16)$, rather than a purported Pro review of the later moving rectangle. The local Codex rectangle author supplied the exact moving-field proof, cold factorization, sign analysis, closed interval certificate and Gibbs-only equality. The complete [author manuscript](../../../../replay/wu-moving-field-490/author/manuscript.txt), original checker and passing output are preserved without editing their bytes. The publication writer replayed the checker, integrated the author proof into §490, and rederived the quantitative corollary and compactness transfer from the supplied [stability note](../../../../replay/wu-moving-field-490/author/stability-transfer.txt), checking their constants and the literal cold rotation separately.
+
+The new parameter-box certificate is independent of the localization/Hessian route in §§488–489. The earlier local Gibbs theorems and cold quartic flat directions, including VI.403.1, VI.404.1/408.1, VI.406.1, all-real Theorem 15.1 and VII.454.2, retain their original credit. Theorem 490.2 adds a direct proof over an explicit moving-field rectangle; Corollary 490.3 supplies uniform quantitative bounds on those entire orbits, and Corollary 490.4 transfers to a uniform spectral tube using the already published local theorem. None is presented as the first local Gibbs neighborhood or the first cold quartic law. Source precedence is scoped to the supplied Wu v1 and targeted Theory sources, rather than an exhaustive literature novelty claim.
+
+From the repository root, with assertions enabled, run:
+
+```sh
+python3 -B replay/wu-moving-field-490/check_exact.py
+python3 -B replay/wu-moving-field-490/check_bounds.py
+```
+
+Both need only Python's standard library. The first reports PASS for all 512 closed rational cells and reconstructs the original point exactly; the second reports PASS for the corollary constants and cold polynomial identities. The [provenance manifest](../../../../replay/wu-moving-field-490/provenance.json) records original artifact hashes, publication roles, model evidence and exact replay outputs. These finite checks support the displayed analytic proofs; they do not by themselves certify the universal polar or compactness arguments. No Lean/kernel verification or official formalization acceptance is claimed.
+
+Outside the spectral tube, arbitrary four-root spectra still introduce an additional spectral entropy term; the thermal zeros, exact dual constant and charge scalings used here need not persist. The field pairs outside $\mathcal K$, other exponents, more modes and Wu's unrestricted Conjecture 3.14 remain outstanding. Existing historical claims and ledger dispositions are preserved.
+
+## 追加锚（本行以下为增补区）

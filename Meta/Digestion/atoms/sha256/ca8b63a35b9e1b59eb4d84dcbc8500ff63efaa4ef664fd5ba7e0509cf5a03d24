@@ -1,0 +1,23 @@
+**Corollary 490.4 (uniform all-eigenframe spectral tube).** There exists $\delta_{\mathcal K}>0$ such that, for every $(r,R)\in\mathcal K$ and every trace-one density $\rho$ whose descending eigenvalues are $\lambda_i$, the condition
+
+$$
+\max_{0\le i\le3}\left|\lambda_i^{1/3}-\frac{x_i(r,R)}{T(r,R)^{1/3}}\right|<\delta_{\mathcal K}
+\tag{490.28}
+$$
+
+implies $\Delta_{r,R}(\rho)\ge0$, with equality exactly at $\rho=D_{r,R}$. The radius is independent of the complex eigenframe. It may be chosen so all such densities are faithful. This corollary asserts existence of a positive uniform radius, without a numerical value.
+
+**Proof.** The inherited [all-real Theorem 15.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#15-a-common-local-wu-neighborhood-through-saturation-changes), due to the uniform-saturation-crossing author and physical-source recheck credited there, gives a common local observable radius at $n=2$, exponent $3$, and cap bounded by $3\log17$. It applies to
+
+$$
+X=D^{-1/6}\rho^{1/3}D^{-1/6},\qquad
+\widehat X=X/\operatorname{Tr}(DX),
+\tag{490.29}
+$$
+
+with strict positivity off the scalar ray when $\|\widehat X-I\|_{\rm op}$ is sufficiently small. The signed-Wick conjugation noted after (490.3) preserves this hypothesis and conclusion.
+
+If no radius in (490.28) existed, choose a sequence $(r_n,R_n)\in\mathcal K$ and non-Gibbs densities $\rho_n$ with $\Delta_{r_n,R_n}(\rho_n)\le0$, whose cube-root spectral distances tend to zero. Compactness of $\mathcal K$ and $U(4)$ gives a subsequence with limiting parameters and eigenframe. The Gibbs roots have a uniform positive minimum, so this sequence and its limit are faithful after discarding finitely many terms. The limiting state is on the limiting moving Gibbs orbit. Continuity of the original functional and Theorem 490.2 force that limit to be the physical Gibbs density. Consequently the continuous normalization (490.29) tends to $I$. The inherited uniform local theorem now gives strict positivity for every sufficiently late non-Gibbs member, a contradiction. A radius below half the minimum Gibbs cube root ensures the asserted faithfulness. $\square$
+
+The inherited Theorem 15.1 concerns a neighborhood of the Gibbs state/ray in state or observable space. Corollary 490.4 covers every orientation of every spectrum in a uniform tube around the moving Gibbs spectra, including orientations far from the Gibbs density. X.Corollary 489.1, published in #1164, already gives an explicit radius $10^{-15}$ in its unnormalized root coordinates at the single fixed odds $(2,16)$. The present tube has a uniform existential radius over $\mathcal K$; the fixed-parameter explicit radius is not asserted throughout the rectangle. Neither transfer assumes a warm-classical comparison at cold odds below $16$.
+

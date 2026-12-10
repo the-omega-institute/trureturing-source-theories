@@ -1,0 +1,548 @@
+WU'S ORIGINAL CUBIC SIGNED TWO-CAR DEFICIT ON A MOVING GIBBS ORBIT
+An exact five-upper-row certificate on [19/10,21/10] x [15,17]
+11 December 2026
+
+The result is global in the complex eigenframe and restricted to the moving
+Gibbs spectrum. It preserves the actual two fields, the actual cold cap,
+and the positive generator. Its inputs are Wu v1 and Theory X.487, and the
+short positive certificate and common-frame polar argument in the supplied
+Pro answer, close-adversarial/oracle-direct-answer.txt. The extension here
+is a finite exact certificate for the full closed two-parameter rectangle;
+it does not use the other workers' 12-row compact small-parameter argument.
+
+1. Statement, original functional, and normalization
+
+Throughout, Tr is ordinary trace and log is the natural logarithm. Work in
+the physical two-qubit space, with warm coordinate first. Put
+
+  e = |0><1|,  Z = diag(1,-1),  J_w = e tensor I,  J_c = Z tensor e.
+
+For displaying spectra and transition tables use the ordered reference basis
+
+  (e_0,e_1,e_2,e_3) = (|11>,|01>,|10>,|00>).
+
+Thus the literal matrices in this order are
+
+  J_w = E_10 + E_32,       J_c = -E_20 + E_31.                 (1)
+
+No unsigned replacement of J_c is made. Let
+
+  19/10 <= r <= 21/10,       15 <= R <= 17,
+  d_t = diag(1,t^3)/(1+t^3),     D = d_r tensor d_R,
+  x = (r,1,r/R,1/R),         m_i = x_i^3,
+  T = sum_i m_i = (1+r^3)(1+R^(-3)).                           (2)
+
+In the reference order, D = diag(m_0,m_1,m_2,m_3)/T. For every complex
+orthonormal frame (psi_0,...,psi_3), define
+
+  rho = T^(-1) sum_i m_i |psi_i><psi_i|,
+  W_ij = |<psi_i,J_w psi_j>|^2,
+  C_ij = |<psi_i,J_c psi_j>|^2,
+  q_i^w = sum_j W_ij,       q_i^c = sum_j C_ij.                (3)
+
+The actual fields are 3 log r and 3 log R, with the original common cap
+beta = 3 log R. Wu v1 (3.55), at s=3 and s'=3/2, gives exactly
+
+  alpha = 3(R^2-1)/(4(R^2+R+1) log R),
+  f_c = alpha (3 log R) = 9(R^2-1)/(4(R^2+R+1)),
+  f_w = alpha (3 log r) = f_c log r/log R,
+  gamma_t = 9/(4(1+t^3)).                                    (4)
+
+For clarity, the original positive generator and homogeneous functional
+are fixed as follows, with G = D^(1/6), Y = GXG, S = Tr Y^3:
+
+  K_J(X) = {J*J,X}/2 - J* X J,
+  L_t = 2 K_J/(1+t^3) + 2t^3 K_(J*)/(1+t^3),
+  L = L_r + L_R,
+  H_D(Y) = Tr(Y^3 log Y^3) - S log S - Tr(Y^3 log D),
+  Delta_hom(X) = (9/8) Tr(Y^2 G L(X) G) - alpha H_D(Y).        (5)
+
+Here {A,B}=AB+BA; the first mode uses J_w and the second uses J_c.
+For S>0 let Delta_rel(rho)=Delta_hom(X)/S where rho=Y^3/S.
+The normalized functional only depends on rho. In particular, for (3),
+put Phi = T Delta_rel(rho). We prove the stronger uniform estimate
+
+  Phi >= (4/5)(1-W_10) + (1/5000)(1-W_32)
+                         + (1/1500) C_30 + (4/5) C_02 >= 0. (6)
+
+Equality holds exactly when rho=D. In the original observable variables,
+on this spectral scope and allowing any positive overall scale, equality
+is exactly the positive scalar ray X=cI, c>0.
+
+To derive the transition functional from (5), use the actual modular
+identity GJG^(-1)=t^(-1/2)J, with N=J*J and Q=JJ*. It gives
+
+  G L_t(G^(-1)Y G^(-1)) G
+    = {N,Y}/(1+t^3) + t^3 {Q,Y}/(1+t^3)
+       - 2t J*YJ/(1+t^3) - 2t^2 JYJ*/(1+t^3).
+
+Contracting against (9/8)Y^2 and using a Y eigenframe gives the directed
+energy cell
+
+  gamma_t(t^3 x^3+y^3-t^2 x^2 y-t x y^2)
+    = gamma_t(t x-y)^2(t x+y).                               (7)
+
+This is the same normalization as X.(487.3)-(487.4), with the actual
+rates 2/(1+t^3), 2t^3/(1+t^3) and prefactor 9/8. For (3), rho and D
+are isospectral, so Tr rho log rho = Tr D log D. Moreover
+
+  log D = cI - (3 log r) J_w J_w* - (3 log R) J_c J_c*
+
+for a scalar c. At the Gibbs frame the empty occupations are
+q^(w,0)=(0,1,0,1), q^(c,0)=(0,0,1,1). Consequently
+
+  T D_rel(rho||D)
+    = sum_i m_i[3 log r (q_i^w-q_i^(w,0))
+                              +3 log R (q_i^c-q_i^(c,0))].
+
+Define, for a=w,c with (t_a,f_a)=(r,f_w),(R,f_c),
+
+  G^a_ij = gamma_(t_a)(t_a x_i-x_j)^2(t_a x_i+x_j)-f_a x_i^3,
+  K = f_w(1+R^(-3)) + f_c(r^3+1)R^(-3).
+
+Then the exact original orbit functional is
+
+  Phi = K + sum_ij G^w_ij W_ij + sum_ij G^c_ij C_ij.          (8)
+
+No entropy approximation or surrogate objective occurs in (8).
+
+2. The only frame constraints used
+
+Nonnegativity and eight CAR balances are
+
+  W_ij,C_ij >= 0,
+  sum_j(W_ij+W_ji)=1,  sum_j(C_ij+C_ji)=1,   i=0,...,3.      (9)
+
+The diagonal occurs twice. Indeed, J*J+JJ*=I for each literal jump;
+completeness of the frame turns row and column sums into the two
+expectations of JJ* and J*J.
+
+There are two charged directed joint caps,
+
+  W_10+C_10 <= 1,              W_32+C_32 <= 1.               (10)
+
+For every complex u,v with |u|^2+|v|^2=1, the signed cross-CAR relations
+give AA*+A*A=I for A=uJ_w+vJ_c. Hence ||A||<=1. Taking the supremum of
+|u<psi_i,J_w psi_j>+v<psi_i,J_c psi_j>|^2 over such pairs proves
+W_ij+C_ij<=1 for every directed pair. Only (10) is charged. It also
+implies the redundant bounds W_10<=1, W_32<=1.
+
+The additional common-frame row is
+
+  64 W_10 + C_21 - 2 C_30 <= 64.                             (11)
+
+Its proof, including the singular polar case and complex phases, follows.
+This proof is the supplied Pro argument, restated here to keep the
+certificate self-contained.
+
+Let a=1-W_10 in [0,1], and H=span(e_0,e_2), L=span(e_1,e_3).
+J_w maps H unitarily to L and is zero on L. If s=||Pi_H psi_0||>0,
+set theta_0=Pi_H psi_0/s and theta_1=J_w theta_0. If s=0, choose any
+unit theta_0 in H and set theta_1=J_w theta_0; then a=1. In both cases
+
+  theta_0=|1> tensor phi,   theta_1=|0> tensor phi,
+  W_10=s^2 |<psi_1,theta_1>|^2.
+
+Both factors are at most one, so each is at least 1-a. After choosing
+the phase of psi_1, the corresponding overlaps are nonnegative. Thus
+
+  ||psi_0-theta_0||^2 + ||psi_1-theta_1||^2 <= 4a.            (12)
+
+This follows from 2-2 sqrt(1-a)<=2a for each term, and also holds for
+s=0. Let P project onto span(theta_0,theta_1)=C_w^2 tensor phi.
+Since each theta_i lies in ran P,
+
+  sum_(j=2,3) ||P psi_j||^2
+     = sum_(i=0,1) ||(I-P)psi_i||^2 <= 2a.                  (13)
+
+The equality uses the completeness of the literal common frame.
+
+Put Psi=[psi_2 psi_3], B=(I-P)Psi. Then
+B*B=I_2-Psi*P Psi, so 0<=B*B<=I_2. Choose an isometry F from C^2
+onto ran(I-P) with B=F|B|. It exists even if B is singular: extend its
+polar partial isometry from the kernel to the equally dimensional
+cokernel. Put [theta_2 theta_3]=F. Since F*Psi=|B|,
+
+  sum_(j=2,3) ||psi_j-theta_j||^2
+     = 4-2 Tr|B| = 2 Tr(I-|B|)
+     <= 2 Tr(I-|B|^2) = 2 Tr(Psi*P Psi) <= 4a.              (14)
+
+Here 1-z<=1-z^2 for 0<=z<=1. Combining (12)-(14) gives
+
+  sum_(i=0,...,3) ||psi_i-theta_i||^2 <= 8a.                (15)
+
+Choose a unit phi_perp perpendicular to phi, and put
+h'=|1> tensor phi_perp, l'=|0> tensor phi_perp. For
+b=<phi_perp,e phi>, the map (I-P)J_cP has matrix b diag(-1,1) in the
+bases (theta_0,theta_1), (h',l'). For some complex 2x2 unitary Q,
+[theta_2 theta_3]=[h' l']Q. Hence the matrix of its cold amplitudes is
+b Q* diag(-1,1). The offdiagonal moduli of a 2x2 unitary are equal, so
+
+  |<theta_2,J_c theta_1>| = |<theta_3,J_c theta_0>|.          (16)
+
+This retains the original minus sign in (1). If d_i=||psi_i-theta_i||,
+the contraction bound ||J_c||=1 and the reverse triangle inequality
+give an amplitude-modulus error at (i,j) of at most d_i+d_j. Thus
+
+  |sqrt(C_21)-sqrt(C_30)| <= sum_i d_i <= sqrt(32a).
+
+Finally (s+t)^2<=2s^2+2t^2 implies
+C_21<=2C_30+64a, which is exactly (11). There is no small-angle or
+real-frame assumption.
+
+3. Half-diagonal centering and the cold factorization
+
+For either mode set
+
+  y_i^a=G^a_ii/2,
+  R^a_ij=G^a_ij-(G^a_ii+G^a_jj)/2.                          (17)
+
+By (9), sum_ij(y_i+y_j)V_ij=sum_i y_i, including diagonal multiplicity.
+So these are exactly the eight equality multipliers. For generic
+parameters t,f, put gamma=9/(4(1+t^3)) and
+s=gamma(1+t^3-t^2-t)-f. Direct expansion gives
+
+  R_(t,f)(x,y)
+    = (x-y)[(gamma(t^3+t^2+t-1)-f)x^2
+             +(gamma(t^3-t^2+t-1)-f)xy
+             +(gamma(t^3-t^2-t-1)-f)y^2]/2.                (18)
+
+For the cold mode, using the exact f_c from (4), this factors further:
+
+  R^c(x,y) = (x-y)(R x-y)(d x+e y),
+  d = 9R^2(R+2)/(4(R+1)(R^4+R^2+1)),
+  e = 9R(2R+1)/(4(R+1)(R^4+R^2+1)).                       (19)
+
+Here d,e>0; d/e=R a where a=(R+2)/(2R+1). The checker proves (18),
+(19), and the identities below by polynomial coefficient comparison
+after clearing the displayed positive denominators. These are identities
+in the parameters, not sampled identities.
+
+The roots are strictly ordered x_0>x_1>x_2>x_3>0. Formula (19) now
+gives the complete cold sign pattern without any interval calculation:
+
+  negative: R^c_10=-p, R^c_21=-h, R^c_32=-q;
+  zero:     all four diagonal entries, R^c_20, R^c_31;
+  positive: all six entries i<j, and R^c_30=u,
+
+where
+
+  p=(r-1)(R-r)(d+e r),
+  h=(1-r/R)(r-1)(d r/R+e),
+  q=p R^(-3),
+  u=(r-1)(r-1/R)e(a+r).                                    (20)
+
+The only cold coefficient reduced by (11) will be at 30. It remains
+strictly positive, since
+
+  u-2h = (r-1)e B_c,
+  B_c = r^2-a r-2+(2a r^2+r-a)/R.                          (21)
+
+This also has a simple whole-box analytic sign proof. Since
+19/35<=a<=17/31, on the entire rectangle
+
+  r^2-a r-2 >= 361/100-(17/31)(21/10)-2 = 1421/3100 > 0,
+  2a r^2+r-a >= 2(19/35)(361/100)+19/10-17/31
+              = 142977/27125 > 0.                         (22)
+
+Thus (21) is positive independently of the finer interval certificate.
+
+4. Warm signs and the attained-direction charge
+
+Put gamma=gamma_r, m=f_w/gamma and
+
+  c_0=(r^3+r^2+r-1-m)/2,
+  c_1=(r^3-r^2+r-1-m)/2,
+  c_2=(r^3-r^2-r-1-m)/2,
+  Q(z)=c_0 z^2+c_1 z+c_2,       tau=r/R.                    (23)
+
+Then R^w(x,y)=gamma(x-y)y^2 Q(x/y). Section 6 certifies, uniformly,
+
+  c_0>0, c_1>0, Q(1)>0, Q(tau)<0.                         (24)
+
+Thus Q is strictly increasing on z>=0, and every entry with x>y has
+positive centered warm cost. For the four small reversed edges
+
+  (i,j)=(2,0),(3,0),(2,1),(3,1),
+
+their root ratios are 1/R,1/(rR),r/R,1/R, respectively, all at most
+tau. Hence Q(x/y)<0 while x-y<0: these four costs too are positive.
+The only remaining warm offdiagonal entries are 10 and 32. Exactly,
+
+  R^w_10=-A,
+  A=(9/8)(r-1)^2(r+1)-f_w(r^3-1)/2,
+  R^w_32=-B,        B=A R^(-3).                            (25)
+
+In particular both complementary charges, warm B and cold q, have the
+same R^(-3) scaling. Section 6 proves A-p-64h>0, hence A>0. We have
+proved the complete warm sign pattern: four diagonal zeros, precisely
+the two negatives in (25), and ten positive offdiagonal entries.
+
+At the Gibbs frame the only nonzero transitions are
+
+  W_10=W_32=C_20=C_31=1.                                    (26)
+
+The energy terms in (8) vanish there, and K was the Gibbs-centered
+entropy constant. Equations (17), (19), (25) therefore give the exact
+constant identity
+
+  K + sum_(a,i) y_i^a = A+B,
+  Phi = A+B + sum_ij R^w_ij W_ij + sum_ij R^c_ij C_ij.      (27)
+
+For a direct algebraic check, put s_t=gamma_t(1+t^3-t^2-t)-f_t.
+Then G^a_ii=s_(t_a) m_i. The two identities
+
+  f_w+s_r(1+r^3)/2=A,
+  s_R/2+f_c/(1+R^3)=0                                      (28)
+
+prove (27) after multiplication by 1+R^(-3). Both are checked
+symbolically. The second is exactly the thermal identity
+f_c(R^3-1)=(9/4)(1+R^3-R^2-R). No constant is rounded or discarded.
+
+5. The full small positive certificate
+
+Use the five upper rows in this order:
+
+  B_1 V=W_10+C_10 <= 1,
+  B_2 V=W_32+C_32 <= 1,
+  B_3 V=64W_10+C_21-2C_30 <= 64,
+  B_4 V=W_10 <= 1,
+  B_5 V=W_32 <= 1.
+
+Their nonnegative slack multipliers are exactly
+
+  d_1=p,       d_2=q=p R^(-3),       d_3=h,
+  d_4=A-p-64h,                      d_5=(A-p)R^(-3).         (29)
+
+For a minimization dual whose upper-row multipliers are nonpositive,
+take z=-d. With equality multipliers (17), the residual coefficients
+are S=G-E^T y+B^T d=R+B^T d. Here is the complete residual description:
+
+  Warm: S^w_10=S^w_32=0; all other entries equal R^w_ij.
+
+  Cold: S^c_10=S^c_21=S^c_32=0;
+        S^c_30=u-2h>0; all other entries equal R^c_ij.
+
+Thus every one of the 32 residuals is nonnegative. In particular
+S^c_02=R^c_02>0. The constant is exact because
+
+  p+q+64h+d_4+d_5=A+B.                                     (30)
+
+The complete primal-dual identity, with zero dual deficit constant, is
+
+  Phi = sum_ij S^w_ij W_ij + sum_ij S^c_ij C_ij
+         +p(1-W_10-C_10)+q(1-W_32-C_32)
+         +h(64-64W_10-C_21+2C_30)
+         +d_4(1-W_10)+d_5(1-W_32).                         (31)
+
+All terms on the right are nonnegative for every actual complex frame.
+This uses only the eight balances, two directed joint caps, the single
+polar row, two redundant warm upper bounds, and coordinate nonnegativity.
+There are no loop-Gram variables, Hessian/localization estimates, Taylor
+remainders, optimizer output, or repaired negative residuals in this proof.
+
+6. The exact finite rectangle certificate
+
+The accompanying check_exact.py is a self-contained Python standard-library
+checker using fractions.Fraction. It proves the structural identities by
+sparse rational polynomial arithmetic, checks the literal signed CAR
+matrices, and encloses all the functions in (23)-(25),(29) on closed
+rational cells. No floating-point arithmetic participates.
+
+The fixed grid consists of exactly the 512 closed rectangles
+
+  [19/10+i/320,19/10+(i+1)/320]
+       x [15+j/4,15+(j+1)/4],     0<=i<64, 0<=j<8.          (32)
+
+Their union is the entire closed requested rectangle. Shared boundaries
+and all four outer edges are included. For each input interval, the
+checker evaluates the displayed formulas using inclusion-preserving
+rational interval arithmetic. Multiplication uses all four endpoint
+products; reciprocal is used only when zero is excluded. Powers use
+the true endpoint bounds, with zero included for even powers when needed.
+Every division used here is by a strictly positive interval.
+
+For a rational endpoint t>0 put z=(t-1)/(t+1). The logarithm is enclosed
+using the exact convergent series and its explicit tail bound
+
+  S_12(t)=2 sum_(k=0,...,11) z^(2k+1)/(2k+1),
+  |log t-S_12(t)| <= b(t)
+        =2 |z|^25/(25(1-z^2)).                             (33)
+
+The tail is nonnegative for z>=0 and nonpositive for z<0. This follows
+by bounding every omitted denominator below by 25 and summing the
+geometric series in z^2; it also covers z=0. For an interval [l,u],
+monotonicity of log gives the lower endpoint enclosure from l and the
+upper endpoint enclosure from u. For cold endpoints use exactly
+
+  log R=4 log 2+log(R/16).                                  (34)
+
+In (33), |z|<=11/31 for warm endpoints, z=1/3 for log 2, and
+|z|<=1/31 for log(R/16). The checker also verifies that the endpoint
+log errors in either warm or reduced cold calculations are <10^(-11).
+This error bound is not used to accept a rounded value: the full rational
+enclosures (33) are used throughout the grid.
+
+These are the actual uniform lower bounds returned by the finite replay.
+They are the minima of the interval lower endpoints over all 512 cells,
+then rounded down rationally to multiples of 10^(-6):
+
+  expression                            certified lower bound
+  ----------------------------------------------------------------
+  c_0                                   1195863/250000
+  c_1                                   1167509/1000000
+  Q(1)                                  5216909/1000000
+  -Q(r/R)                               3869/1000000
+  A-p                                   120593/125000
+  d_4=A-p-64h                           165261/200000
+  d_5=(A-p)R^(-3)                       21/100000
+  B_c                                   108599/125000
+  u-2h                                  673/1000000
+  R^c_02                                849923/1000000
+  p                                     126719/1000000
+  h                                     1387/1000000
+
+All bounds are strictly positive. The checker asserts each cell succeeds;
+there is no subdivision selected from numerical samples and no exception
+for boundary cells. This is a finite interval proof for continuum cells,
+not a finite set of point evaluations. The essential scalar sign tests
+are c_0,c_1,Q(1),-Q(r/R),d_4,d_5,u-2h,R^c_02>0; the remaining entries in
+the table provide additional positive margins. Cold p,h,q are also
+positive directly from (20).
+
+In particular, exact rational comparisons give
+
+  d_4>4/5,    d_5>1/5000,    u-2h>1/1500,    R^c_02>4/5.  (35)
+
+Retain the four corresponding terms in (31) to obtain (6). For the
+trace-one deficit Delta_rel, the right side of (6) is divided by T>0.
+The claim in (6) is therefore in the precise unnormalized root convention
+of X.487, without silently transferring constants between normalizations.
+
+As a rational reconstruction check, at (r,R)=(2,16) the script obtains
+
+  T=36873/4096,             K=3161745/5963776,
+  A=639/416,               p=8496/53261,
+  h=207/106522,            u=279/53261,
+  d_4=2134143/1704352,
+  d_5=2346111/6981025792,
+  u-2h=72/53261,           R^c_02=34425/30848.
+
+These agree exactly with the supplied short Pro positive certificate.
+The generic polynomial checks and continuum interval argument, rather
+than this single rational reconstruction, establish the moving-box result.
+
+Run from this directory:
+
+  python3 -B check_exact.py
+
+The final run exits zero and prints status PASS, 512 cells, 12 atanh
+terms, the table above, and the four uniform coefficients in (6).
+receipt.json preserves its actual stdout. The checker reads no external
+files, imports no third-party modules, starts no optimizer or compiler,
+and performs no network, Git, or file-writing operations. Its finite
+arithmetic complements the universal analytic arguments in Sections 1-5
+and the equality proof below; finite calculations alone are not claimed
+to certify a universal complex polar-decomposition lemma.
+
+7. Gibbs-only equality on the entire complex orbit
+
+If Phi=0, (6) forces W_10=W_32=1 and C_02=C_30=0. From
+
+  1=W_10 <= ||J_w psi_0||^2=||Pi_H psi_0||^2 <= 1
+
+we obtain psi_0 in H. Equality in Cauchy-Schwarz makes psi_1 equal
+J_w psi_0 up to phase. Likewise psi_2 is in H and psi_3 equals J_w psi_2
+up to phase. After independent phase choices,
+
+  psi_0=|1> tensor phi,       psi_1=|0> tensor phi,
+  psi_2=|1> tensor chi,       psi_3=|0> tensor chi,            (36)
+
+where (phi,chi) is a complex orthonormal basis of the cold qubit. Write
+phi=alpha_0|1>+beta_0|0>. Two-dimensional unitarity gives
+|<1,chi>|^2=|beta_0|^2. The literal signed cold jump now gives
+
+  C_02=|<phi,e chi>|^2=|beta_0|^4.                           (37)
+
+Hence beta_0=0: phi is cold-full and chi cold-empty, each up to phase.
+Equation (36) is the Gibbs reference frame up to four individual phases.
+Therefore rho=D. Conversely, the four eigenvalues in (2) are distinct
+because 1<r<R. Any frame for rho=D with these assigned eigenvalues is
+that reference frame up to phases, so (26) holds and (8) is zero.
+This proves both directions of the equality characterization. The unused
+additional equality condition C_30=0 is consistent and is not needed
+to infer (37).
+
+Finally, if rho=Y^3/S=D, positivity gives Y=S^(1/3)D^(1/3), so
+X=G^(-1)Y G^(-1)=S^(1/3)I. The converse follows from L(I)=0 and
+H_D(S^(1/3)D^(1/3))=0. Thus the observable equality in the theorem is
+the original Gibbs/scalar equality, not a table-only equality in an
+artificial outer relaxation.
+
+8. Scope, precedence, and the remaining obstruction
+
+For each point of the full closed rectangle, the spectrum moves with
+the actual Gibbs density D(r,R). Every U in U(4) and every complex
+frame on its orbit is included, with no phase, loop, occupation, distance,
+or small-angle restriction. At the rectangle's center this includes the
+entire orbit of diag(32768,4096,8,1)/36873 in the reference order.
+
+The model, sharp one-mode coefficient, and original conjecture are due
+to Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, especially (2.2),
+(2.4), (3.20)-(3.27), and (3.54)-(3.55). Wu's crossing range
+p<=2<=r and the tracial case, already recorded in Theorem 3.12 and
+Remark 3.15, retain their priority. Here r denotes warm cubic root odds,
+not Wu's target exponent in that crossing-range notation.
+
+Theory X.487 fixes the original cubic transition functional at (2,16),
+its normalization and existing sector certificate. Its referenced earlier
+results retain their stated hypotheses and attribution: equal actual odds
+(Theorem 33.1), local-in-exponent results, generic unequal-odds local
+Gibbs results and their cold flat directions, repeated-middle spectra,
+Gibbs-marginal and occupation sectors. No new local Gibbs theorem, new
+Hessian kernel, replacement of those results, or disjointness from every
+previous sufficient region is claimed. The supplied Pro answer contributes
+the five-row direct certificate and universal polar comparison (11);
+the present proof certifies that certificate across the explicit rectangle.
+
+This result is not a claim for arbitrary trace-one states, arbitrary
+four-root spectra, all field pairs, arbitrary signed-spin systems, or
+Wu's unrestricted hypercontractivity Conjecture 3.14. The full signed-spin
+program quantifies over more modes, all allowed signs, exponents and
+positive inputs. No Lean/kernel verification, official acceptance, or
+external novelty adjudication is claimed here.
+
+The remaining mathematical obstruction is precise: off this moving
+isospectral family, the entropy contributes an additional spectral
+constant. At any other fixed spectrum it still has an affine transition
+representation, but the reference Gibbs transition table no longer gives
+a zero deficit at those masses. Cold thermal zeros R^c_20=R^c_31=0, the
+exact dual constant in (27), the two R^(-3) charge scalings, and this
+warm/cold sign pattern need not persist. A general-spectrum proof must
+control that spectral constant and the altered costs while retaining
+the actual cap and generator. For odds outside this box, the polar row
+remains valid but the displayed coefficient-sign tests have not been
+certified here. Failure of this particular finite certificate would not
+be a negative physical example or a refutation of Wu.
+
+Source bytes actually read, without modifying the shared checkout:
+
+  Wu v1 HTML:
+  docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html
+  SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892
+
+  Theory X:
+  docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+  SHA256 14a511f41a494cedab04f2e420e5a2d24dd15a8e9daf11d15fb66c2419d44518
+
+  Supplied short Pro certificate:
+  ../close-adversarial/oracle-direct-answer.txt
+  SHA256 36f296d06357f2ab73309f11bad6e776b170601bd89426df8eab503afeda9e5d
+
+The parameter diagnostic ../wu-direct-parameters/pro_direct_probe.py was
+read to identify the suggested box; its floating-point output is not an
+input to any sign decision in this proof. All new deliverables stay in
+wu-direct-rectangle. No Git/remote mutation, Lean invocation, worktree,
+or temporary build material was created.

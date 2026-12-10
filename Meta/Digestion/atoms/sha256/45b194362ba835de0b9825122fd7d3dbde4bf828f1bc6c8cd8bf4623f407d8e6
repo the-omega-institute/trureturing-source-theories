@@ -1,0 +1,67 @@
+**Corollary 490.3 (uniform quadratic coherence and quartic Gibbs distance).** On every orbit in Theorem 490.2,
+
+$$
+\Delta_{r,R}(\rho)\ge\frac{\|\rho-\pi_w(\rho)\|_{\rm HS}^2}{120000},\qquad
+\Delta_{r,R}(\rho)\ge\frac{\|\rho-D_{r,R}\|_{\rm HS}^4}{7\cdot10^{10}}.
+\tag{490.22}
+$$
+
+At the original odds $(2,16)$ the first denominator improves to $60000$. The quadratic coherence order and quartic Gibbs-distance order are sharp as local orders along the respective transverse and cold product rotations; no optimality of the displayed numerical constants is asserted.
+
+**Proof.** Put $a=1-W_{10}$, $b=1-W_{32}$ and $\varepsilon=a+b\in[0,2]$. The warm contractions imply $\|(I-P_w)\psi_0\|^2\le a$ and $\|(I-P_w)\psi_2\|^2\le b$. The spectral projector $Q=|\psi_0\rangle\langle\psi_0|+|\psi_2\rangle\langle\psi_2|$ commutes with $\rho$ and has rank two. Hence
+
+$$
+\|P_w-Q\|_{\rm HS}^2\le2\varepsilon,\qquad
+\|\rho-\pi_w(\rho)\|_{\rm HS}=\|[P_w,\rho]\|_{\rm HS}
+=\|[P_w-Q,\rho]\|_{\rm HS}\le\sqrt{2\varepsilon}.
+\tag{490.23}
+$$
+
+The last inequality follows entrywise in a $\rho$ eigenframe from the spectral diameter bound $\operatorname{diam}(\operatorname{spec}\rho)\le1$. Equation (490.9) gives $T\Delta\ge\varepsilon/5000$. Exactly, $T\le4330142/421875<12$, proving the first bound. At $(2,16)$, (490.20) gives $T\Delta\ge\varepsilon/3000$ and $T<10$.
+
+Use the full ideal frame $\Theta$ of Lemma 490.1, for which $\|\Psi-\Theta\|_{\rm HS}\le\sqrt{8a}$. Its last two columns lie in $\mathbb C_w^2\otimes\xi$. The warm-empty component of $\theta_2$ has norm at most $\sqrt b+2\sqrt a$, since the corresponding component of $\psi_2$ is at most $\sqrt b$ and (490.8) bounds the column error. The warm-full component of $\theta_3$ has the same norm by orthonormality in that two-plane. Phase-align these two columns with $|1\rangle\otimes\xi$ and $|0\rangle\otimes\xi$. The combined distance is at most $2(\sqrt b+2\sqrt a)$, using $2-2\sqrt{1-z^2}\le2z^2$. The resulting product frame $\Theta_*$ therefore satisfies
+
+$$
+\|\Psi-\Theta_*\|_{\rm HS}
+\le(\sqrt8+4)\sqrt a+2\sqrt b\le8\sqrt\varepsilon.
+\tag{490.24}
+$$
+
+Let $\rho_*$ be its state with the assigned Gibbs eigenvalues. It is $d_r$ tensored with the cold Gibbs density whose full line is $\varphi$. Write $p_0=|\langle0,\varphi\rangle|^2$. The ideal reverse cold amplitude at $02$ has modulus $p_0$; the actual modulus differs by at most the two column errors, bounded by $\sqrt2\|\Psi-\Theta_*\|_{\rm HS}\le12\sqrt\varepsilon$. Thus
+
+$$
+p_0^2\le2C_{02}+288\varepsilon,\quad
+\|\rho-\rho_*\|_{\rm HS}\le16\sqrt\varepsilon,\quad
+\|\rho_*-D\|_{\rm HS}\le\sqrt{2p_0}.
+\tag{490.25}
+$$
+
+The middle estimate follows by subtracting the two unitary conjugations of the diagonal density, whose operator norm is at most one. The last uses the two-level cold eigenvalue gap and $\|d_r\|_{\rm HS}\le1$. Since $(u+v)^4\le8(u^4+v^4)$ and $\varepsilon^2\le2\varepsilon$,
+
+$$
+\|\rho-D\|_{\rm HS}^4
+\le8(16^4\varepsilon^2+4p_0^2)
+\le1057792\varepsilon+64C_{02}
+\le1100000\varepsilon+64C_{02}.
+\tag{490.26}
+$$
+
+Now use $T\Delta\ge\varepsilon/5000+(4/5)C_{02}$, $T<12$, and the exact inequalities $1100000\cdot60000<7\cdot10^{10}$ and $64\cdot15<7\cdot10^{10}$. This proves the second bound in (490.22).
+
+The original cold product calculation is retained explicitly. Let $\varphi_\theta=\cos\theta|1\rangle+\sin\theta|0\rangle$, $\xi_\theta=-\sin\theta|1\rangle+\cos\theta|0\rangle$, and form (490.21) from this cold basis. With $z=\sin^2\theta$, the literal signed cold probabilities are $C_{ii}=z(1-z)$ for all four $i$, $C_{20}=C_{31}=(1-z)^2$, $C_{02}=C_{13}=z^2$, and all others zero. Both minus signs in the warm-full block are retained before taking moduli; $W_{10}=W_{32}=1$.
+
+After cancellation of the warm factor, the unnormalized cold energy is
+$\gamma_R[(1+R^3)(R-1)^2(R+1)z(1-z)+(R^2-1)^2(R^2+1)z^2]$ and its entropy charge is $f_c(R^3-1)z$. Dividing their difference by $1+R^3$ gives exactly
+
+$$
+\begin{aligned}
+\Delta_{r,R}(\rho_\theta)
+&=\frac{9R(R^2-1)^2}{4(1+R^3)^2}\sin^4\theta,\\
+\|\rho_\theta-D\|_{\rm HS}^2
+&=2\operatorname{Tr}(d_r^2)\left(\frac{R^3-1}{R^3+1}\right)^2\sin^2\theta.
+\end{aligned}
+\tag{490.27}
+$$
+
+The coefficients are positive on $\mathcal K$, proving the sharp quartic local order. Rotating two distinct Gibbs eigenvectors of opposite warm occupations gives nonzero first-order warm coherence. The deficit is analytic and stationary at Gibbs; its upper order is quadratic, and the first bound in (490.22) supplies the matching positive quadratic lower order. This proves the other order assertion. The [corollary checker](../../../../replay/wu-moving-field-490/check_bounds.py) independently verifies the constants and the cold polynomial identities; the norm arguments above supply their geometric justification. $\square$
+
