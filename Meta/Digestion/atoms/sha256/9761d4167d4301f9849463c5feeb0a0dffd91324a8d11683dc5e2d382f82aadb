@@ -1,0 +1,83 @@
+### 1125.1. The product pairing with its diagonal budget
+
+Use the exact amplitudes $U,V$ of Theory XV (980.3), with product source $\rho_0$ and reference $\sigma$. Thus $UU^\dagger=\rho_0$, $VV^\dagger=Y$, and both amplitudes have Hilbert–Schmidt norm one. Put
+
+$$
+b=\|DV\|_2^2=\operatorname{Tr}YD^2,
+\qquad \|DU\|_2^2=a.
+$$
+
+Theorem 980.1, applicable to this actual product experiment, gives
+
+$$
+|b-a|\le\|Y-\rho_0\|_1\le\sqrt{6\Delta_0}.
+\tag{1125.6}
+$$
+
+Suppose first $q_L<q_H$ are the eigenvalues of $Q$. Set $x=\tfrac12\log(q_H/q_L)$ and $\gamma=x/\sinh x$. In the physical rows $i=(y,\alpha,l)$ of (982.10), use their exact Gram $G_i$, leverage $k_i=\boldsymbol1^{\mathsf T}G_i^{-1}\boldsymbol1$, and $z_i=\lambda_y/(q_Ht_l)$. The finite energy and amplitude identities (982.11) give, by the same row Cauchy–Schwarz argument as (982.12),
+
+$$
+|\operatorname{Tr}(\rho_0-Y)D|^2
+\le\Delta_0\mathcal B_D,\qquad
+\mathcal B_D=\sum_i k_i|(DU)_i+(DV)_i|^2.
+\tag{1125.7}
+$$
+
+This step uses Hermiticity of $D$ to express the pairing as the real amplitude pairing. Neither a unitary $D$ nor a separately optimal product trace sign is required.
+
+For $0<\gamma\le17/50$, discard only the nonnegative tangent deficit in (982.15). With $j(k)=k/(3-k)$ this says
+
+$$
+j(k_i)\le\frac89-\frac{5\gamma}{36}+\frac{z_i}{9}.
+$$
+
+The exact Young identity (980.14), equivalently the identity immediately preceding (982.17), is
+
+$$
+3j(k)|u|^2+3|w|^2-k|u+w|^2
+=(3-k)|w-j(k)u|^2\ge0.
+$$
+
+The exact moment in (982.16), before its final bound, now reads
+
+$$
+\sum_i|(DU)_i|^2=a,\qquad
+\sum_i z_i|(DU)_i|^2=\frac{M}{q_H},\qquad
+M=\operatorname{Tr}\sigma D(P\otimes I_E)D.
+\tag{1125.8}
+$$
+
+Indeed the single factor $t_l$ in the squared source column cancels the denominator $t_l$ in $z_i$; the complete source columns then sum to $P\otimes I_E$. Because $D=\bigoplus_jD_j$ and the reference flags are rank one,
+
+$$
+M=\sum_jt_j\operatorname{Tr}M_jD_jPD_j
+\le\sum_jt_j\operatorname{Tr}D_jPD_j
+=\operatorname{Tr}\rho_0D^2=a.
+\tag{1125.9}
+$$
+
+Here $M_j\preceq I_R$ and $D_jPD_j\succeq0$. This is the matched-flag improvement of the source moment; replacing it by $M\le1$ would lose the required test budget. Young's identity gives
+
+$$
+\mathcal B_D\le3b+\left(\frac83-\frac{5\gamma}{12}\right)a
++\frac{M}{3q_H}\le3(a+b),
+\tag{1125.10}
+$$
+
+since $1/q_H=1+q_L/q_H$ and $q_L/q_H\le\gamma$, as in (980.17). For $\gamma\ge17/50$, the exact bound $k_i\le2/(1+\gamma)$ instead gives
+
+$$
+\mathcal B_D\le\frac4{1+\gamma}(a+b)\le3(a+b).
+$$
+
+At $q_L=q_H$, combine the coincident poles as in §980; the one-pole inverse energy coefficient is at most one, and $\mathcal B_D\le2(a+b)$. Therefore (1125.6)–(1125.10) prove in every case
+
+$$
+|\operatorname{Tr}(\rho_0-Y)D|^2
+\le\Delta_0[6a+3\sqrt{6\Delta_0}],
+\qquad
+|\operatorname{Tr}(\rho_0-Y)D|
+\le\sqrt{6\Delta_0a}+C_0\Delta_0^{3/4}.
+\tag{1125.11}
+$$
+

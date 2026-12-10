@@ -1,0 +1,40 @@
+### 1125.3. Uniform gap and finite-loss support passage
+
+For the pinched product experiment both actual environment marginals are $\tau$. Theory XV Theorem 982.1 therefore supplies one absolute $c_*<6$ with
+$\|\rho_0-Y\|_1^2\le c_*\Delta_0$. At $\Delta>0$, put $\theta=\chi/\Delta$. The triangle inequality and quantum Pinsker give
+
+$$
+\frac{\|\rho-Y\|_1}{\sqrt\Delta}
+\le\sqrt{c_*(1-\theta)}+\sqrt{2\theta}.
+\tag{1125.15}
+$$
+
+Choose $0<\theta_0<1$ so small that $A_*:=\sqrt{c_*}+\sqrt{2\theta_0}<\sqrt6$. This bounds the normalized error by $A_*$ when $\theta\le\theta_0$. For $\theta\ge\theta_0$, (1125.2) bounds it by
+
+$$
+\sqrt{6-4\theta_0}+C_0\Delta^{1/4}+\frac23\sqrt\Delta.
+\tag{1125.16}
+$$
+
+Let $g=\sqrt6-\max\{A_*,\sqrt{6-4\theta_0}\}>0$ and choose $d_0>0$ with $C_0d_0^{1/4}+2\sqrt{d_0}/3\le g/2$. Both regimes then have normalized error at most $\sqrt6-g/2$. Set $\varepsilon=6-(\sqrt6-g/2)^2>0$. At zero loss, (1125.4), Pinsker and Theorem 980.1 give zero error. This proves (1125.3) for faithful reference. This two-regime argument is needed because the separate-root comparison (1125.15) alone does not bound the whole interval strictly below six.
+
+For singular $\sigma$, retain only positive flags and regularize precisely by
+
+$$
+M_{j,u}=(1-u)M_j+uQ,\qquad
+\sigma_u=(1-u)\sigma+u(Q\otimes\tau),\qquad 0<u<1.
+\tag{1125.17}
+$$
+
+Every $M_{j,u}$ is faithful, its trace is one, and both actual reference marginals remain $Q,\tau$. Keep $\rho,\rho_0,P$ fixed. The identity
+$D(\rho\Vert Q\otimes\tau)=\chi+D(P\Vert Q)$ is finite. Convexity in the second argument, applied separately to $\rho_0$ and $\rho$, gives
+
+$$
+0\le\Delta_{0,u}\le(1-u)\Delta_0,\qquad
+\Delta_u=\Delta_{0,u}+\chi\le\Delta,
+\qquad \Delta_{0,u}\longrightarrow\Delta_0.
+\tag{1125.18}
+$$
+
+For the convergence, lower semicontinuity gives the matching lower bound; the displayed convexity upper bound gives the upper limit. Thus $\Delta_u\to\Delta$, and square-root continuity in finite dimension gives $Y_u\to Y$. The faithful inequalities pass to the limit with the same constants. In particular $\Delta_u\le\Delta$ keeps every small-loss approximant inside the very same radius $d_0$. Singular $P$ already carries zero amplitude columns and is covered by the support argument (1125.12). No regularization of the actual source or its marginals is used. $\square$
+

@@ -1,0 +1,59 @@
+**Proposition 1125.3 (Squeezed Poisson testing penalty at the genuine loss scale).** Let $r_{N,b}^{\rm coh}$ be the optimal equal-prior error for testing $\rho_b^{\otimes N}$ against $Y_b^{\otimes N}$, and let $r_{N,b}^{\rm flag}$ be the optimal error after completely reading each environment flag, with arbitrary collective retained measurements still allowed. For $k\ge0$ set
+
+$$
+n_k=\|R_*^{\otimes k}-S_*^{\otimes k}\|_1,\qquad
+m_k=\|U_*^{\otimes k}-S_*^{\otimes k}\|_1,\qquad n_0=m_0=0.
+$$
+
+Then
+
+$$
+\begin{aligned}
+r_{N,b}^{\rm coh}&=\frac12-\frac14\sum_{k=0}^N
+{N\choose k}b^k(1-b)^{N-k}n_k,\\
+r_{N,b}^{\rm flag}&=\frac12-\frac14\sum_{k=0}^N
+{N\choose k}b^k(1-b)^{N-k}m_k.
+\end{aligned}
+\tag{1125.24}
+$$
+
+Writing $\mu=Nb$, define $r_{\rm coh}^{\rm Pois}(\mu)$ and $r_{\rm flag}^{\rm Pois}(\mu)$ by replacing the binomial law with $e^{-\mu}\mu^k/k!$ in these expressions. For either experiment $\alpha\in\{\mathrm{coh},\mathrm{flag}\}$ there is the quantitative squeeze
+
+$$
+\left|r_{N,b}^{\alpha}-r_{\alpha}^{\rm Pois}(Nb)\right|
+\le\frac12\min\{1,Nb^2\}.
+\tag{1125.25}
+$$
+
+For the testing penalty $G_{N,b}=r_{N,b}^{\rm flag}-r_{N,b}^{\rm coh}$,
+
+$$
+\frac{Nb(1-b)^{N-1}}{16}\le G_{N,b}
+\le\frac{1-(1-b)^N}{2},\qquad
+\left|G_{N,b}-G_{\rm Pois}(Nb)\right|
+\le\frac12\min\{1,Nb^2\}.
+\tag{1125.26}
+$$
+
+Hence if $b\to0$ and $Nb\to\lambda>0$,
+
+$$
+\begin{gathered}
+N\Delta_b\longrightarrow\lambda L,\qquad
+G_{N,b}\longrightarrow G_{\rm Pois}(\lambda),\\
+G_{\rm Pois}(\lambda)
+=\frac14e^{-\lambda}\sum_{k\ge1}\frac{\lambda^k}{k!}(n_k-m_k),\qquad
+\frac{\lambda e^{-\lambda}}{16}
+\le G_{\rm Pois}(\lambda)\le\frac{1-e^{-\lambda}}2.
+\end{gathered}
+\tag{1125.27}
+$$
+
+Equivalently, at fixed positive limiting original loss budget $N\Delta_b\to\Lambda$, this lower bound is $(\Lambda/L)e^{-\Lambda/L}/16$.
+
+*Proof.* The two actual hypotheses have the same common density $P$ and the same common/rare weights. Measuring only the common/rare pattern preserves both states. Given $k$ rare positions, the remaining factors are common $P$ registers and the quantum marks are $R_*^{\otimes k},S_*^{\otimes k}$. Their conditional Helstrom errors give (1125.24), with a pattern measurement followed by its conditional Helstrom test attaining the bound. This is exactly the common-core mechanism of Theory XII Proposition 933.2. After full flag readout its marks are $U_*,S_*$; $U_*$ denotes the resulting flag-diagonal state, including the recorded flag.
+
+The binomial and Poisson count laws have total variation distance at most $\min\{1,Nb^2\}$ by Proposition 933.2. Each conditional error lies in $[0,1/2]$, proving (1125.25). Data processing gives $0\le m_k\le n_k\le2$. The conditional penalty $(n_k-m_k)/4$ lies in $[0,1/2]$, is zero at $k=0$, and is at least $1/16$ at $k=1$ by (1125.22). Applying these facts to the binomial law proves the first two bounds of (1125.26), and applying the same total variation estimate directly to this conditional penalty proves its last bound. Finally $Nb^2\to0$ and Poisson laws are continuous in their mean in total variation, giving (1125.27). The loss scale throughout is the original $\Delta_b=b(L_0+L_{\rm coh})$, including source coherence. No pinched loss is substituted for that benchmark. $\square$
+
+The construction of Proposition 1125.2 also has an explicit noncommuting extension. Keep its entire reference $\sigma_b=(1-b)Q\oplus b\Sigma$ fixed, set $a=1/16$, $P_a=(I_2+aX)/2$, and replace the source by $\rho_{b,a}=(1-b)P_a\oplus bR_a$, where $R_a=R+a(X\oplus X\oplus X)/6$. The perturbation has norm $a/6=1/96<1/24=\lambda_{\min}(R)$; after retained partial transpose it has the same norm, smaller than the negative witness magnitude $1/12$. Thus the source remains faithful and NPT. Its retained marginal is exactly $P_a$, its actual environment marginal is unchanged, and its pinched rare state is $U_a=P_a\otimes I_3/3$; moreover $[P_a,Q]\ne0$. The actual ordinary return is $Y_{b,a}=(1-b)P_a\oplus bS_a$, with $S_a=\mathcal R_{\Sigma,Q}(P_a)$. This rare recovery map is trace preserving because $\operatorname{Tr}_E\Sigma=Q$, so both hypotheses retain rare probability $b$, and $\Delta_{b,a}=b[D(R_a\Vert\Sigma)-D(P_a\Vert Q)]>0$ exactly (pinching leaves the strictly positive coherence term $D(R_a\Vert U_a)$). The same offdiagonal contraction gives $\|R_a-S_a\|_1\ge1/2$, whereas trace contraction and $\|P_a-I_2/2\|_1=a$ give $\|U_a-S_a\|_1\le\|I_6/6-S\|_1+2a=3/8$. The common-core marked Poisson formula of Proposition 1125.3 and Theory XII §933.2 therefore applies with these modified marks: when $Nb\to\lambda>0$, full flag readout has limiting equal-prior optimal risk at least $\lambda e^{-\lambda}/32$ greater than coherent observation. This compares the full original source to its actual ordinary return at the same retained $Q$ and exact loss, with no replacement of the benchmark.
+

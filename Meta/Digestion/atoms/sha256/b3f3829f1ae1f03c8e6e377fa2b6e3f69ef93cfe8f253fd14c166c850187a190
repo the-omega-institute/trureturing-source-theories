@@ -1,0 +1,48 @@
+### 1125.2. The complementary variance and Bernstein correction
+
+If $\rho_0$ is singular, let $S_0$ project onto its support and set $\widehat H=S_0HS_0$ as an operator on that support. The source is supported there as well. Compression preserves the pairing and zero mean, and
+
+$$
+\|\widehat H\|_\infty\le2,\qquad
+\widehat v:=\operatorname{Tr}\rho_0\widehat H^2
+\le\operatorname{Tr}\rho_0H^2=v\le1-a.
+\tag{1125.12}
+$$
+
+In particular compression need not preserve variance exactly. For $u\ge0$, the supported Gibbs variational inequality and Golden–Thompson give
+
+$$
+u\operatorname{Tr}\rho\widehat H
+\le\chi+\log\operatorname{Tr}\exp(\log\rho_0+u\widehat H)
+\le\chi+\log\operatorname{Tr}\rho_0e^{u\widehat H}.
+$$
+
+For $m\ge2$, functional calculus gives
+$|\operatorname{Tr}\rho_0\widehat H^m|\le2^{m-2}\widehat v$, and $m!\ge2\cdot3^{m-2}$. Summing the Taylor series and using $\log(1+w)\le w$ yields
+
+$$
+\log\operatorname{Tr}\rho_0e^{u\widehat H}
+\le\frac{u^2\widehat v}{2(1-2u/3)},\qquad 0\le u<3/2.
+\tag{1125.13}
+$$
+
+For $\chi,\widehat v>0$, take $s=\sqrt{2\chi/\widehat v}$ and $u=s/(1+2s/3)$. Substitution in $\chi/u+u\widehat v/[2(1-2u/3)]$ gives exactly
+
+$$
+\operatorname{Tr}(\rho-\rho_0)H
+\le\sqrt{2\chi\widehat v}+\frac23\chi
+\le\sqrt{2\chi(1-a)}+\frac23\chi.
+\tag{1125.14}
+$$
+
+If $\chi=0$, the source equals $\rho_0$. If $\widehat v=0$, faithfulness of $\rho_0$ on its support makes $\widehat H=0$, so the pairing is zero. These handle the endpoints without dividing by zero. The linear correction is $2\chi/3$; it is retained in the finite estimate.
+
+Adding (1125.11) and (1125.14) in the same test (1125.5), then applying Cauchy–Schwarz to the two roots, gives
+
+$$
+\sqrt{6\Delta_0a}+\sqrt{2\chi(1-a)}
+\le\sqrt{6\Delta_0+2\chi}=\sqrt{6\Delta-4\chi}.
+$$
+
+This proves (1125.2) for faithful reference.
+
