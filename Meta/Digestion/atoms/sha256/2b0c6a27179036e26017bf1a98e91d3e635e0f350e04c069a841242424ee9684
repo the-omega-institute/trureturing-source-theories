@@ -1,0 +1,24 @@
+## 106. Adaptive four-edge selectors for every sparse segmented supply
+
+Reciprocal visiting weights combine legal four-edge shortenings to extend the covariance comparison of Theorem 99.2 to every sparse supply. The same path maps give a collective unambiguous measurement on the original physical states.
+
+Fix $0<h\le1$ independently of $T$, and keep
+$$
+ M(W,\delta)=P+r(I-P)+r(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T}),\quad
+ P=\mathbf1\mathbf1^{\mathsf T}/3,\quad r=1/75,\quad \delta\in\{0,h\}.
+$$
+The tensor remains $\sqrt{M_{ij}}\,|i\rangle\langle j|$, with edge $j\to i$, positive entry band $[8/25,79/225]$, length-one injectivity and parent-gap lower bound $41/81$. A legal supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ has positive integer lengths and $T=\sum_b\ell_b$. Each hypothesis retains one full $O(2)$ frame throughout the supply; its frame prior is independent of the other hypothesis's prior. In the original endpoint tuple $z=((i_b,j_b))_b$, actual path amplitudes are $3^{-B/2}\prod_{\rm edges}\sqrt{M_{ij}}$. Thus their cross kernel is still
+$$
+ 3^{-B}\prod_b[\mathsf H(M,N)^{\ell_b}]_{i_bj_b},\qquad
+ \mathsf H(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{106.1}
+$$
+There is no stationary preparation at an internal cut and no normalization of an endpoint sector. Set $E=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,N\in\mathcal M_h}\rho(\mathsf H(M,N))>0$, with the accepted bound $E\le158h^2/3110321$.
+
+Use exactly Definition 94.1's central syntheses $W_{\delta,\nu}$, original labels and weights, where $\nu=(z,\epsilon)$, $n=2m+\epsilon$ and $\alpha_\epsilon=(8/25)^{|\epsilon|}$. Both null orientations have mass $1/2$; both alternative orientations have mass $1/2$ for $h<1$, while their duplicate circle at $h=1$ has mass one. All orientations share the same physical sector. Suppressing $\nu$, put
+$$
+ G_\delta=W_\delta^*W_\delta,\quad D=W_0^*W_h,\quad
+ G=\begin{pmatrix}G_0&D\\D^*&G_h\end{pmatrix}.
+$$
+In particular, neither the same-class orientation interactions nor the original cross source $D$ are discarded.
+

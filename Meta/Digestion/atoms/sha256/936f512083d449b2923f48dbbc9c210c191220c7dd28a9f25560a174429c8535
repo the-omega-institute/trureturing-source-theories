@@ -1,0 +1,56 @@
+**Theorem 106.1 (Finite adaptive comparison).** There is an explicit $c_{\rm sel}(h)>0$, depending only on $h$, such that every original sector satisfies
+$$
+ \begin{gathered}
+ G\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm vis},B_h^{\rm vis}),\\
+ E_{\delta,\nu}^{\rm del}:=B_{\delta,\nu}^{\rm ad}-B_{\delta,\nu}^{\rm vis}\succeq0,\qquad
+ \sum_{\delta,\nu}\operatorname{Tr}E_{\delta,\nu}^{\rm del}\le\varepsilon_{\mathcal S},\\
+ \varepsilon_{\mathcal S}=2^{m_A+1}(17/25)^{\sum_{a\in A}\ell_a-4},\\
+ G\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm ad},B_h^{\rm ad})
+       -c_{\rm sel}(h)\varepsilon_{\mathcal S}I.
+ \end{gathered}
+\tag{106.4}
+$$
+
+*Proof.* For $d_v=q_{vv}$, $L=77/75$, $\omega=e^{2\pi\mathrm i/3}$, put
+$$
+ \tau=L^{-1}\sum_vd_v,\qquad x=(2/r)\sum_v\omega^vd_v,\qquad
+ y=(2/r)\sum_v\omega^{-v}d_v.
+$$
+On every original orientation circle $\tau=1$ and $xy=(1+\delta)^2$. Thus
+$$
+ s_0=\frac{(1+h)^2\tau^2-xy}{(1+h)^2-1},\qquad
+ s_h=\frac{xy-\tau^2}{(1+h)^2-1}
+\tag{106.5}
+$$
+are class indicators. They are real homogeneous quadratics in the three loop variables, since $xy=(4/r^2)(\sum_vd_v^2-\sum_{u<v}d_ud_v)$. Write $s_\delta(q)=\sum_{|s|=2}c_{\delta,s}q^s$ over the six loop monomials, and set $\Gamma_\delta=\sum_s|c_{\delta,s}|$, $c_{\rm sel}(h)=(\Gamma_0^2+\Gamma_h^2)^{-1}$. In particular
+$$
+ \Gamma_0=45000+4(75/77)^2,\quad \Gamma_1=45000+(75/77)^2,\quad
+ c_{\rm sel}(1)=35153041/142384824369140625.
+$$
+
+For a visiting shorter row $e'$ in summand $b$, insert $2s_v$ loops at the first occurrence of each vertex $v$ in block $b$. Removing these initial inserted loops recovers the shorter path. This is an injection of actual legal paths, so, with $e=e'+2s$ in block $b$, $N_{\mathcal S,z}(e)\ge N_{\mathcal S^{-b},z}(e')>0$. Endpoints and GLOBAL parity are unchanged. Define from original refined rows to the direct sum of visiting shortened rows
+$$
+ (R_su)[b,e']=\sqrt{w_b(e')\,
+       N_{\mathcal S^{-b},z}(e')/N_{\mathcal S,z}(e)}\,u[e].
+\tag{106.6}
+$$
+For fixed $b$, the count map $e'\mapsto e$ is injective. Insertion at already visited vertices preserves the entire visiting set, so each contributing preimage of a fixed $e$ has weight $1/K(e)$ and multiplicity ratio at most one. There are at most $K(e)$ such $b$. Its squared column-fiber norm is therefore at most one; distinct original rows have disjoint output fibers. Consequently $\|R_s\|\le1$, with no factor growing with $B$.
+
+The multiplicity square roots cancel exactly when $R_s$ acts on a refined physical polynomial: the output is $q^s$ times the visiting weighted shorter amplitude. Thus $L_\delta=\sum_sc_{\delta,s}R_sJ$ has norm at most $\Gamma_\delta$ and
+$$
+ L_0W_0=Z_0^{\rm vis},\quad L_0W_h=0,\qquad
+ L_hW_0=0,\quad L_hW_h=Z_h^{\rm vis},\qquad
+ (Z_\delta^{\rm vis})^*Z_\delta^{\rm vis}=B_\delta^{\rm vis}.
+$$
+The row maps are angle independent, so coefficient extraction retains every original $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}$. Apply both maps to $W_0u+W_hv$ and sum their squared norms to prove the first line of (106.4).
+
+The removed rows have positive $w_b$ and $V_b=0$ precisely when $K=0$, with weight $1/m_A$. Parseval bounds their retained-column trace by the full coefficient trace. Pointwise,
+$$
+ \alpha_\epsilon\prod_eq_e^{n'_e-\epsilon_e}\le\prod_eq_e^{n'_e}
+$$
+because $q_e\ge8/25$. Summing endpoints and parity therefore bounds the deleted trace by actual unconditioned path probabilities on each genuine shortening, with the stationary factor $3^{-B}$ retained. A stationary block of length $\ell$ misses a specified vertex with probability at most $(2/3)(17/25)^\ell$. Union over three vertices gives a nonvisiting probability at most $2(17/25)^\ell$. Conditional on the single fixed physical frame the true blocks are independent, and hence on $\mathcal S^{-b}$
+$$
+ \Pr(K=0)\le2^{m_A}(17/25)^{\sum_{a\in A}\ell_a-4}.
+$$
+Average over $b$ with weight $1/m_A$ and the original orientation/Haar masses, and sum the two classes. This proves the trace bound. Each positive local deletion operator has norm at most this global trace, proving the last line of (106.4). $\square$
+

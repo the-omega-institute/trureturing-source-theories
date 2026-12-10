@@ -1545,3 +1545,220 @@ It reads §104 from the local Git object database at the exact Theory pin, with 
 The present independent audit accepts the mathematical argument in `proof.txt`, with its unspecified additive constant made explicit, its sharpness restricted to order for general matrices, and its classical attribution supplied here. No external reviewer, oracle, new asymptotic MPS exponent, MPS lower witness, optimal leading constant, or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 106. Adaptive four-edge selectors for every sparse segmented supply
+
+Reciprocal visiting weights combine legal four-edge shortenings to extend the covariance comparison of Theorem 99.2 to every sparse supply. The same path maps give a collective unambiguous measurement on the original physical states.
+
+Fix $0<h\le1$ independently of $T$, and keep
+$$
+ M(W,\delta)=P+r(I-P)+r(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T}),\quad
+ P=\mathbf1\mathbf1^{\mathsf T}/3,\quad r=1/75,\quad \delta\in\{0,h\}.
+$$
+The tensor remains $\sqrt{M_{ij}}\,|i\rangle\langle j|$, with edge $j\to i$, positive entry band $[8/25,79/225]$, length-one injectivity and parent-gap lower bound $41/81$. A legal supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ has positive integer lengths and $T=\sum_b\ell_b$. Each hypothesis retains one full $O(2)$ frame throughout the supply; its frame prior is independent of the other hypothesis's prior. In the original endpoint tuple $z=((i_b,j_b))_b$, actual path amplitudes are $3^{-B/2}\prod_{\rm edges}\sqrt{M_{ij}}$. Thus their cross kernel is still
+$$
+ 3^{-B}\prod_b[\mathsf H(M,N)^{\ell_b}]_{i_bj_b},\qquad
+ \mathsf H(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+\tag{106.1}
+$$
+There is no stationary preparation at an internal cut and no normalization of an endpoint sector. Set $E=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,N\in\mathcal M_h}\rho(\mathsf H(M,N))>0$, with the accepted bound $E\le158h^2/3110321$.
+
+Use exactly Definition 94.1's central syntheses $W_{\delta,\nu}$, original labels and weights, where $\nu=(z,\epsilon)$, $n=2m+\epsilon$ and $\alpha_\epsilon=(8/25)^{|\epsilon|}$. Both null orientations have mass $1/2$; both alternative orientations have mass $1/2$ for $h<1$, while their duplicate circle at $h=1$ has mass one. All orientations share the same physical sector. Suppressing $\nu$, put
+$$
+ G_\delta=W_\delta^*W_\delta,\quad D=W_0^*W_h,\quad
+ G=\begin{pmatrix}G_0&D\\D^*&G_h\end{pmatrix}.
+$$
+In particular, neither the same-class orientation interactions nor the original cross source $D$ are discarded.
+
+### 106.1. The adaptive covariance and its finite comparison
+
+Let $A$ be any nonempty subset of $\{b:\ell_b\ge5\}$ and set $m_A=|A|$. For $b\in A$, let $\mathcal S^{-b}$ shorten exactly block $b$ by four edges. This is a genuine supply with the same $B$ positive-length blocks and endpoints. On every shortening keep the original length-$T$ column labels, cutoff and weights, setting coefficients outside the shorter polynomial degree to zero. Do not reround the cutoff or apply a second shorter-degree deletion.
+
+Refine count rows into per-block counts $e=(n^{(1)},\ldots,n^{(B)})$. The actual multiplicities satisfy
+$$
+ N_z(e)=\prod_bN_{i_b,j_b}(n^{(b)}),\quad
+ \sum_{e:\sum_bn^{(b)}=n}N_z(e)=N_z(n).
+$$
+Hence $(Ju)[e]=\sqrt{N_z(e)/N_z(n)}u[n]$ is an isometry. The refined polynomial amplitude is $3^{-B/2}\sqrt{N_z(e)}\prod_{i,j}q_{ij}^{m_{ij}}$ with the same common angle and GLOBAL mask. Refinement is an analysis map, not a measurement of the counts.
+
+For a refined row $e'$ of $\mathcal S^{-b}$, let $V_a(e')$ indicate that block $a$ visits all three vertices, including its initial vertex, and put $K(e')=\sum_{a\in A}V_a(e')$. Define
+$$
+ w_b(e')=
+ \begin{cases}
+  1/K(e'),&V_b(e')=1,\\
+  1/m_A,&K(e')=0,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\tag{106.2}
+$$
+Visiting is determined by a block's counts and endpoints. For one fixed tuple of block counts the formal weights sum to one; this identity does not identify or normalize the different shortened supplies.
+
+Let $Z_{\delta,b}^-$ be the refined shortening's synthesis on the original label space. With diagonal row multipliers, define
+$$
+ B_\delta^{\rm ad}=\sum_{b\in A}(Z_{\delta,b}^-)^*w_bZ_{\delta,b}^-,\qquad
+ B_\delta^{\rm vis}=\sum_{b\in A}(Z_{\delta,b}^-)^*w_bV_bZ_{\delta,b}^-.
+\tag{106.3}
+$$
+These are unnormalized weighted shortened covariances, not a new preparation or a physically accessible flag.
+
+**Theorem 106.1 (Finite adaptive comparison).** There is an explicit $c_{\rm sel}(h)>0$, depending only on $h$, such that every original sector satisfies
+$$
+ \begin{gathered}
+ G\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm vis},B_h^{\rm vis}),\\
+ E_{\delta,\nu}^{\rm del}:=B_{\delta,\nu}^{\rm ad}-B_{\delta,\nu}^{\rm vis}\succeq0,\qquad
+ \sum_{\delta,\nu}\operatorname{Tr}E_{\delta,\nu}^{\rm del}\le\varepsilon_{\mathcal S},\\
+ \varepsilon_{\mathcal S}=2^{m_A+1}(17/25)^{\sum_{a\in A}\ell_a-4},\\
+ G\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm ad},B_h^{\rm ad})
+       -c_{\rm sel}(h)\varepsilon_{\mathcal S}I.
+ \end{gathered}
+\tag{106.4}
+$$
+
+*Proof.* For $d_v=q_{vv}$, $L=77/75$, $\omega=e^{2\pi\mathrm i/3}$, put
+$$
+ \tau=L^{-1}\sum_vd_v,\qquad x=(2/r)\sum_v\omega^vd_v,\qquad
+ y=(2/r)\sum_v\omega^{-v}d_v.
+$$
+On every original orientation circle $\tau=1$ and $xy=(1+\delta)^2$. Thus
+$$
+ s_0=\frac{(1+h)^2\tau^2-xy}{(1+h)^2-1},\qquad
+ s_h=\frac{xy-\tau^2}{(1+h)^2-1}
+\tag{106.5}
+$$
+are class indicators. They are real homogeneous quadratics in the three loop variables, since $xy=(4/r^2)(\sum_vd_v^2-\sum_{u<v}d_ud_v)$. Write $s_\delta(q)=\sum_{|s|=2}c_{\delta,s}q^s$ over the six loop monomials, and set $\Gamma_\delta=\sum_s|c_{\delta,s}|$, $c_{\rm sel}(h)=(\Gamma_0^2+\Gamma_h^2)^{-1}$. In particular
+$$
+ \Gamma_0=45000+4(75/77)^2,\quad \Gamma_1=45000+(75/77)^2,\quad
+ c_{\rm sel}(1)=35153041/142384824369140625.
+$$
+
+For a visiting shorter row $e'$ in summand $b$, insert $2s_v$ loops at the first occurrence of each vertex $v$ in block $b$. Removing these initial inserted loops recovers the shorter path. This is an injection of actual legal paths, so, with $e=e'+2s$ in block $b$, $N_{\mathcal S,z}(e)\ge N_{\mathcal S^{-b},z}(e')>0$. Endpoints and GLOBAL parity are unchanged. Define from original refined rows to the direct sum of visiting shortened rows
+$$
+ (R_su)[b,e']=\sqrt{w_b(e')\,
+       N_{\mathcal S^{-b},z}(e')/N_{\mathcal S,z}(e)}\,u[e].
+\tag{106.6}
+$$
+For fixed $b$, the count map $e'\mapsto e$ is injective. Insertion at already visited vertices preserves the entire visiting set, so each contributing preimage of a fixed $e$ has weight $1/K(e)$ and multiplicity ratio at most one. There are at most $K(e)$ such $b$. Its squared column-fiber norm is therefore at most one; distinct original rows have disjoint output fibers. Consequently $\|R_s\|\le1$, with no factor growing with $B$.
+
+The multiplicity square roots cancel exactly when $R_s$ acts on a refined physical polynomial: the output is $q^s$ times the visiting weighted shorter amplitude. Thus $L_\delta=\sum_sc_{\delta,s}R_sJ$ has norm at most $\Gamma_\delta$ and
+$$
+ L_0W_0=Z_0^{\rm vis},\quad L_0W_h=0,\qquad
+ L_hW_0=0,\quad L_hW_h=Z_h^{\rm vis},\qquad
+ (Z_\delta^{\rm vis})^*Z_\delta^{\rm vis}=B_\delta^{\rm vis}.
+$$
+The row maps are angle independent, so coefficient extraction retains every original $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}$. Apply both maps to $W_0u+W_hv$ and sum their squared norms to prove the first line of (106.4).
+
+The removed rows have positive $w_b$ and $V_b=0$ precisely when $K=0$, with weight $1/m_A$. Parseval bounds their retained-column trace by the full coefficient trace. Pointwise,
+$$
+ \alpha_\epsilon\prod_eq_e^{n'_e-\epsilon_e}\le\prod_eq_e^{n'_e}
+$$
+because $q_e\ge8/25$. Summing endpoints and parity therefore bounds the deleted trace by actual unconditioned path probabilities on each genuine shortening, with the stationary factor $3^{-B}$ retained. A stationary block of length $\ell$ misses a specified vertex with probability at most $(2/3)(17/25)^\ell$. Union over three vertices gives a nonvisiting probability at most $2(17/25)^\ell$. Conditional on the single fixed physical frame the true blocks are independent, and hence on $\mathcal S^{-b}$
+$$
+ \Pr(K=0)\le2^{m_A}(17/25)^{\sum_{a\in A}\ell_a-4}.
+$$
+Average over $b$ with weight $1/m_A$ and the original orientation/Haar masses, and sum the two classes. This proves the trace bound. Each positive local deletion operator has norm at most this global trace, proving the last line of (106.4). $\square$
+
+### 106.2. All original ridges and the remaining weighted source
+
+**Corollary 106.2 (Sparse supplies and Schur feedback).** Choose $A=\{b:\ell_b\ge5\}$. On each specified sequence $B=o(T)$, eventually $m_A\ge1$ and
+$$
+ \varepsilon_{\mathcal S}\le2^{B+1}(17/25)^{T-4B-4}
+       =\exp[-\log(25/17)T+o(T)].
+\tag{106.7}
+$$
+This positive deletion error is beyond the pair rate since $\log(25/17)>8/25>E$. There is no assumption on a linear longest block or on $B\log T$. The remainder is for the specified sequence, not asserted uniform over all sparse sequences. If all $\ell_b\le4$, the finite construction has no eligible shortening; such supplies cannot persist when $B=o(T)$.
+
+Use the original $\bar d_T,M_T,t_j=2^{-j}$ of §§94.4–94.5. Since $t_j\ge e^{-ET}/(2\bar d_T)$ and $\log\bar d_T=o(T)$, uniformly for $1\le j\le M_T$, eventually
+$$
+ G+t_jI\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm ad},B_h^{\rm ad})+(t_j/2)I.
+\tag{106.8}
+$$
+With $A_\delta(t)=G_\delta+tI$, the actual Schur complements obey, for every $t>0$,
+$$
+ S_h(t)=A_h(t)-D^*A_0(t)^{-1}D\succeq tI+c_{\rm sel}(h)B_h^{\rm vis},\qquad
+ S_0(t)\succeq tI+c_{\rm sel}(h)B_0^{\rm vis}.
+\tag{106.9}
+$$
+At all the $t_j$ they also exceed $C_\delta^{\rm ad}(t_j):=c_{\rm sel}(h)B_\delta^{\rm ad}+(t_j/2)I$. These statements follow by minimizing the joint quadratic form over the other class; the full original $D$ and Schur feedback remain present.
+
+For $H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}$, put
+$$
+ \begin{aligned}
+ \psi_\nu^{\rm ad}(t_j)=2t_j^2\min\{&\|A_0(t_j)^{-1}D_\nu[C_h^{\rm ad}(t_j)]^{-1/2}\|_{\rm F}^2,\\
+                                  &\|[C_0^{\rm ad}(t_j)]^{-1/2}D_\nu A_h(t_j)^{-1}\|_{\rm F}^2\}.
+ \end{aligned}
+\tag{106.10}
+$$
+Then
+$$
+ t_j^3\|H_\nu(t_j)\|_{\rm F}^2\le\psi_\nu^{\rm ad}(t_j),\qquad
+ \Xi_T(M_T)\le\Psi_T^{\rm ad}:=\sum_\nu\sum_{j=1}^{M_T}\psi_\nu^{\rm ad}(t_j).
+\tag{106.11}
+$$
+Indeed, $U=C_h^{1/2}S_h^{-1}C_h^{1/2}$ is a positive contraction and
+$H=-A_0^{-1}DC_h^{-1/2}UC_h^{-1/2}$, with $C_h\succeq(t_j/2)I$. This proves the first term of (106.10); the symmetric factorization proves the second. No Loewner inequality is squared. The exact visiting version uses $C_\delta^{\rm vis}(t)=tI+c_{\rm sel}(h)B_\delta^{\rm vis}$ and omits the factor two.
+
+All comparisons survive any common class-preserving label compression by congruence. In particular, retain the ORIGINAL above-ridge projections $P_\delta^>=\mathbf1_{(p_*,1]}(G_\delta)$, $p_*=e^{-ET}$, and compress $D$ and the shortened matrices by these same projections. Use this compressed joint Gram's own resolvent and Schur complements. They need not equal compressions of the original inverse.
+
+The exact remaining task has two useful formulations. The estimate
+$$
+ \Psi_T^{\rm ad}\le e^{-ET+o(T)}
+ \quad\text{or its above-ridge version}\quad
+ (\Psi_T^{\rm ad})^>\le e^{-ET+o(T)}
+\tag{106.12}
+$$
+is SUFFICIENT for the unchanged original rate target; its necessity is not established. It requires control of the displayed inverse-weighted original source, including genuinely small eigenmodes of $B_\delta^{\rm ad}$. In contrast, the following spectral-window condition is equivalent to the rate bound on the above-ridge $K_{p_*}$ in §§94.4–94.5. With the original bands
+$$
+ \begin{gathered}
+ J_T=\lfloor ET/\log2\rfloor,\quad
+ P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p_*,1]}(G_{\delta,\nu}),\quad 0\le j\le J_T,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{h,\nu,l}\|_{\rm F}^2,
+ \end{gathered}
+$$
+one must prove
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{106.13}
+$$
+with one remainder uniform over the original sectors and bands on the specified supply sequence. For $m=\min(j,l)$, the actual denominator is $2^{-m-1}<\lambda+\mu+p_*\le3\,2^{-m}$, so that band's contribution to $K_{p_*}$ lies between $2^mZ/3$ and $2^{m+1}Z$. There are $e^{o(T)}$ bands and sectors. Discarding class eigenvalues at most $p_*$ costs at most $p_*\bar d_T=e^{-ET+o(T)}$. This extends the proof of Theorem 97.1 to the present segmented setting. The original bare overlap bound $\sum_\nu\|D_\nu\|_{\rm F}^2\le R^{2B}e^{-ET}$ does not contain the extra weights in (106.13). Neither (106.12) nor (106.13) follows from (106.4).
+
+### 106.3. Direct unpinched transfer and a conclusive physical POVM
+
+The same maps also act on the original unpinched physical states. In the count-average basis their coordinates are $3^{-B/2}\sqrt{N_z(n)}\prod_eq_e^{n_e/2}$. Insertion of $2s$ loops again multiplies a shorter coordinate by $q^s$ after the multiplicity cancellation. No parity factor is removed or replaced. The contraction and selector identities therefore hold pointwise for every physical frame, before any parity measurement.
+
+For arbitrary independent Borel priors, define the actual syntheses $U_\delta=\bigoplus_zU_{\delta,z}$, where each summand maps a separate copy of $L^2(\pi_\delta)$ into its original physical endpoint sector. The same prior is used throughout each supply; these sector label copies introduce no resampling. Then $U_\delta U_\delta^*$ is exactly the original physical mixture, with no spurious endpoint coherences. Equations (106.3)–(106.4) hold for $\mathcal G=[U_0\ U_h]^*[U_0\ U_h]$ and the corresponding genuinely shortened physical syntheses, using the same row weights. Here the deleted trace equals the weighted path probability before the elementary probability bound; Parseval and the coefficient sandwich are unnecessary. Integration of the pointwise identities proves this for moving, atomic and singular priors as well.
+
+**Proposition 106.3 (An attained unambiguous measurement).** Regard $L_0,L_h$ as maps on the original physical path space through its count-average isometry, extended by zero on its orthogonal complement. Their coefficients are real and they preserve endpoints. The effects
+$$
+ E_0=c_{\rm sel}(h)L_0^*L_0,\qquad
+ E_h=c_{\rm sel}(h)L_h^*L_h,\qquad E_?=I-E_0-E_h
+\tag{106.14}
+$$
+form a real collective POVM. For every frame, $\operatorname{Tr}(\rho_0E_h)=\operatorname{Tr}(\rho_hE_0)=0$. In the direct physical version, its correct conclusive probability is $c_{\rm sel}(h)\operatorname{Tr}B_\delta^{\rm vis}$. For any chosen $A$, the correct conclusive probability is at least
+$$
+ \frac{c_{\rm sel}(h)}{m_A}\sum_{b\in A}[1-2(17/25)^{\ell_b-4}]_+ .
+\tag{106.15}
+$$
+The operator norm bounds imply positivity of $E_?$. The selectors annihilate the opposing class at every frame. For each shortening, $w_bV_b\ge V_b/m_A$, and the stationary path law has visiting probability at least $[1-2(17/25)^{\ell_b-4}]_+$. Summing these probabilities proves (106.15).
+
+For a specified $B=o(T)$ sequence, put $L_T=\max\{5,\lfloor\sqrt{T/B}\rfloor\}$ and choose $A=\{b:\ell_b\ge L_T\}$. Then $L_T\to\infty$ and the total length outside $A$ is at most $B L_T=o(T)$. Consequently the deletion bound still has rate $\log(25/17)$, and the correct conclusive probability is at least $c_{\rm sel}(h)(1-o(1))$, uniformly over physical frames.
+
+There is also an exact unpinched version of the Schur reduction. Restrict each sector's original Haar label space to $\operatorname{ran}U_{\delta,z}^*$, and compress its physical shortened covariances by that same projection. This loses no original state or source. By Lemma 86.1 the two class dimensions sum to at most $2D_T$, $D_T=9^B\binom{T+8}{8}$, whose logarithm is $o(T)$ on sparse supplies. The general finite-Gram arguments of §§94.3–94.4 and (106.8)–(106.11) apply with $2D_T$ replacing $\bar d_T$ and the full original Haar cross source $\mathcal D=U_0^*U_h$. Its bare overlap remains at most $R^{2B}e^{-ET}$. A rate-$E$ bound for this direct physical inverse-weighted source sum would yield $K_H\le e^{-ET+o(T)}$ and the minimax conclusion of Theorem 86.2. This supplies a second exact physical formulation of the missing estimate, not its proof.
+
+### 106.4. Support, binary detector and exact replay scope
+
+If $W_0u=W_hv$, (106.4) applied to $(u,-v)$ gives $B_0^{\rm vis}u=B_h^{\rm vis}v=0$. If a shared physical vector $x$ lies in both original above-ridge supports, its canonical label preimages satisfy $\|u\|^2,\|v\|^2\le\|x\|^2/p_*$ and
+$$
+ u^*B_0^{\rm ad}u,\ v^*B_h^{\rm ad}v
+       \le(\varepsilon_{\mathcal S}/p_*)\|x\|^2
+       =e^{-[\log(25/17)-E]T+o(T)}\|x\|^2.
+\tag{106.16}
+$$
+This confines an intersection to exponentially shallow directions of the actual shortened covariances. It proves neither its absence on all sparse supplies nor the missing weighted-source estimate. Theorem 96.1's one-block central injectivity remains available in its stated scope.
+
+For the sharp binary-error target the detector remains the supported square-root effect $(Q_0+Q_h)^{-1/2}Q_0(Q_0+Q_h)^{-1/2}$ sectorwise after the original parity instrument, completed to a positive contraction. Its homogeneous sum error is at most $8K(Q_0,Q_h)$. Conjugate Fourier labels stay together, giving real physical effects. A proof of (106.12) or (106.13), followed by §§90–94's physical Haar domination and deletion estimates, would yield the original collective minimax exponent $E$ and the uniform upper target $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$ for allowed independent priors. The direct unpinched route above gives the same conditional conclusion. No matching equality for every prior pair is implied; the accepted full-Haar rate $E+2s$ on its small interval is unchanged. No new full small-$s$ exponent or strict physical exponent defect is proved here.
+
+The proof and exact replay were independently audited against Definition 94.1 and §§97–105 at Theory revision 9d4207f25453317b28583c47ab0f3a10d6810de0. The replay verifies 18 selector identities, 159390 legal-path multiplicity and parity checks, 159174 contraction fibers on the supplies $(6,6),(7,5),(1,6,2),(5,5),(8)$ and 1296 scalar window checks. The largest squared fiber norm is one. Arithmetic uses integers, rational numbers and $\mathbb Q(i,\sqrt3)$.
+
+For the $h=1$, $(6,6)$ matrix fixture, the endpoints are $((0,0),(0,0))$, the global mask is all even, and the nine original columns have $k=-1,0,1$ on components $+,-,1$. The stationary factor $1/9$ is included. Only orientation roots are exposed by the congruence $S=\operatorname{diag}(1/\sqrt2,\ldots,1/\sqrt2,1,1,1)$; actual matrices are $SGS$ and $SB S$. Exact positive LDL pivots give joint rank nine and class ranks six and three, hence zero central support intersection for this finite fixture. However, $B^{\rm vis}=0$ here: a two-edge closed shortened block cannot visit all three vertices. Its second LDL check, $G-c_{\rm sel}(1)B^{\rm vis}>0$, is consequently identical to the first and is not a nonzero covariance-comparison test. The weighted deleted trace is exactly $1166589636679135493/840756269531250000000$, below $8(17/25)^8$. The all-length result follows from the path injection, contraction and probability bounds.
+
+## 追加锚（本行以下为增补区）
