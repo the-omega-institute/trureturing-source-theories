@@ -1,0 +1,64 @@
+**Lemma 1110.1 (Full-state operational sandwich).** For arbitrary finite-dimensional density matrices $\rho,Y$, define their affinity and root fidelity by
+
+$$
+a=\operatorname{Tr}\sqrt\rho\sqrt Y,\qquad
+f=\|\sqrt\rho\sqrt Y\|_1.
+$$
+
+Their optimal equal-prior risk at $N$ iid copies obeys
+
+$$
+\frac{1-\sqrt{1-f^{2N}}}{2}
+\le R_N
+=\inf_{0\le E\le I}
+\frac{\operatorname{Tr}\rho^{\otimes N}(I-E)+\operatorname{Tr}Y^{\otimes N}E}{2}
+\le\frac{a^N}{2}.
+\tag{1110.1}
+$$
+
+*Proof.* Maximizing $\operatorname{Tr}E(\rho-Y)$ over $0\le E\le I$ gives the positive spectral projection, hence $R_1=1/2-\|\rho-Y\|_1/4$.
+
+For completeness the affinity estimate has an elementary proof. Put $S=\sqrt\rho$, $T=\sqrt Y$, $D_0=S-T$, and $U=\operatorname{sign}D_0$. Trace-norm duality gives
+
+$$
+\|\rho-Y\|_1\ge\operatorname{Tr}U(SD_0+D_0T)
+=\operatorname{Tr}|D_0|(S+T)
+\ge\operatorname{Tr}D_0^2=2-2a.
+$$
+
+For the last inequality diagonalize $D_0$. On an eigenvector with eigenvalue $d_i$, positivity gives $\langle S+T\rangle\ge|\langle S-T\rangle|=|d_i|$; multiply by $|d_i|$ and sum. This is the required Powers–Størmer estimate.
+
+Polar decomposition of $\sqrt\rho\sqrt Y$ supplies vectorized square-root purifications with overlap $f$. Their pure-state half trace distance is $\sqrt{1-f^2}$. Partial trace is trace-norm contractive, by duality with $K\mapsto K\otimes I$, so $\|\rho-Y\|_1/2\le\sqrt{1-f^2}$. This proves the needed upper Fuchs–van de Graaf distance estimate. Both $a$ and $f$ tensorize, yielding (1110.1). The bound on the infimum bounds every effect, including effects that mix flags. $\square$
+
+For (1109.11), undoing the same controlled rotations on both hypotheses gives the actual overlaps
+
+$$
+a_k(h)=\sum_iw_{k,i}\operatorname{Tr}\sqrt{A_h}\sqrt{T_{z_{k,i}}(h)},\qquad
+f_k(h)=\sum_iw_{k,i}\|\sqrt{A_h}\sqrt{T_{z_{k,i}}(h)}\|_1.
+\tag{1110.2}
+$$
+
+Here $T_z(h)$ is subnormalized in each block. For a trace-one qubit $A$ and any positive qubit $T$, put $s_A=\sqrt{\det A}$, $s_T=\sqrt{\det T}$ and $t=\operatorname{Tr}T$. The exact formulas are
+
+$$
+\begin{aligned}
+\|\sqrt A\sqrt T\|_1^2
+&=\operatorname{Tr}AT+2s_As_T,\\
+\operatorname{Tr}\sqrt A\sqrt T
+&=\frac{\operatorname{Tr}AT+s_T+s_At+2s_As_T}
+{\sqrt{(1+2s_A)(t+2s_T)}}.
+\end{aligned}
+\tag{1110.3}
+$$
+
+The second follows by multiplying $\sqrt A=(A+s_AI)/\sqrt{1+2s_A}$ and $\sqrt T=(T+s_TI)/\sqrt{t+2s_T}$. These formulas retain every branch trace correction.
+
+The actual optimal collective measurement can also be specified without forming it numerically. Pinch an effect to the original flag tuples; both hypotheses are block diagonal, so this preserves its two expectations and $0\le E\le I$. At tuple $(z_1,\ldots,z_N)$, choose source on the positive spectral subspace of
+
+$$
+A_h^{\otimes N}-\bigotimes_{r=1}^N T_{z_r}(h),
+\tag{1110.4}
+$$
+
+and restore the controlled rotations. The original tuple weight is the product of its original $\pi_{ij}$, whereas the returned tuple trace also contains $\prod_r\operatorname{Tr}T_{z_r}(h)$. This is an optimal full mixed-state test. A rank-one formula or a normalized conditional-branch risk is unnecessary.
+

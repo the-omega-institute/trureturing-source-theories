@@ -1,0 +1,49 @@
+**Theorem 1112.2 (An exactly loss-matched critical sequence).** There is a single positive constant $\mathcal L$, with
+
+$$
+11.884321034732448406<\mathcal L<11.884321034732448407,
+$$
+
+such that for every sufficiently large integer $N$ there is a unique sufficiently small $h_N>0$ satisfying $N\Delta(h_N)=\mathcal L$ exactly. The same two fixed laws (1109.8) and common weights (1109.10) then satisfy
+
+$$
+Nh_N^2\longrightarrow32,\quad
+e_L(h_N)=e_H(h_N)=13h_N/100,\quad
+\limsup_N R_{H,N}(h_N)<1/25<7/100<\liminf_N R_{L,N}(h_N).
+\tag{1112.5}
+$$
+
+*Proof.* Faithful analyticity gives $\Delta(h)=\kappa h^2+O(h^3)$. Put $r=|b|$, $q_0=|Mb|$ and $H_0(r)=\operatorname{atanh}(r)/r$. Its actual coefficient is
+
+$$
+\begin{aligned}
+\kappa=\frac12\bigg\{
+&H_0(r)|d|^2+[\gamma^{-2}-H_0(r)]\frac{(b\cdot d)^2}{r^2}\\
+&-H_0(q_0)|Md|^2-[\eta^{-2}-H_0(q_0)]\frac{(Mb\cdot Md)^2}{q_0^2}
+\bigg\}.
+\end{aligned}
+\tag{1112.6}
+$$
+
+The independent reduced-log certificate gives
+
+$$
+0.371385032335389012<\kappa<0.371385032335389013.
+$$
+
+Define the exact constant $\mathcal L=32\kappa$, using (1112.6), rather than a rounded decimal target. Since $\Delta'(h)=2\kappa h+O(h^2)>0$ on some positive neighborhood, the intermediate value theorem gives the stated unique small solution for every sufficiently large $N$. It tends to zero, and dividing $N\Delta(h_N)=32\kappa$ by $\kappa$ proves $Nh_N^2\to32$.
+
+These solutions eventually lie in the explicit window (1109.2). For the strict limiting statements one can use the actual local coefficients:
+
+$$
+\begin{aligned}
+\limsup_N R_{H,N}(h_N)&\le\tfrac12e^{-32c_H}<\tfrac12e^{-64/25}<1/25,\\
+\liminf_N R_{L,N}(h_N)&\ge\tfrac12(1-\sqrt{1-e^{-64b_L}})
+>\tfrac12(1-\sqrt{13/18})>7/100.
+\end{aligned}
+$$
+
+Here $71/20<e^{32/25}<18/5$, certified with the same positive exponential series, suffices. Uniform faithful Taylor remainders give $NO(h_N^3)=o(1)$ directly. No assertion of a Gaussian limiting risk or exact optimal Chernoff exponent is needed. $\square$
+
+Along this sequence the flags, weights and two phase assignments remain constant, as does the prescribed true total loss $\mathcal L$. The source $A_{h_N}$, retained source $P_{h_N}$, and common residual $13h_N/100$ vary with $N$ while agreeing between the two experiments at each $N$. The finite total loss (1109.4) is different from $\mathcal L$; it is evaluated at the fixed finite choice (1109.3). The exact-loss theorem gives an eventual sequence, not a numerical threshold for its first $N$.
+

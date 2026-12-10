@@ -1,0 +1,4 @@
+## 1109. Explicit faithful full-Bloch separation on common original flags
+
+Section 1108 already proves qualitative separation of matched one-copy ordinary Petz risks, a rank-one pair with different risks at every larger copy number, and faithful continuation for any prescribed finite set of copy numbers. The contribution here is a different, explicitly specified faithful rank-three pair, directed rational risk gaps, a finite common-loss witness, and a certified uniform range of local parameters. This does not replace or strengthen §1108's assertion of inequality at every integer $N\ge2$ for its rank-one pair.
+

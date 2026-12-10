@@ -1,0 +1,191 @@
+**Theorem 1109.1 (Faithful quantitative collective separation).** There are two assignments of phases, denoted $L$ and $H$, to sixteen common fixed positive classical flags, and a faithful qubit source $A_h=B+hD$, for which the following hold for every $0<h\le1/100$.
+
+The channel is the same original partial trace. The two experiments have identical retained source/reference pair, original source/reference environmental marginals, and full original source/reference spectra. Their true relative-entropy losses agree exactly, and their actual one-copy residuals are
+
+$$
+e_L(h)=e_H(h)=\frac{13}{100}h.
+\tag{1109.1}
+$$
+
+All these equalities compare the two experiments at the same $h$. The returned environmental and retained marginals are their actual Petz marginals; equality of those returned marginals is not asserted. The full affine Bloch residual has rank three for every $h>0$.
+
+Let $R_{k,N}(h)$ be the optimal risk for testing the actual original source of experiment $k$ against its own ordinary Petz return at $N$ iid copies. For every integer $N\ge1$,
+
+$$
+\begin{gathered}
+0<h\le\frac1{2000},\qquad
+\frac{127}{4}\le Nh^2\le\frac{129}{4}
+\quad\Longrightarrow\quad
+R_{H,N}(h)<\frac1{25}<\frac7{100}<R_{L,N}(h),\\
+0<h\le\frac1{2000}
+\quad\Longrightarrow\quad
+\frac{R_{H,N}(h)}{R_{L,N}(h)}
+\le2\exp\!\left(-\frac{Nh^2}{25}\right).
+\end{gathered}
+\tag{1109.2}
+$$
+
+The lower bound applies to every collective POVM in experiment $L$. The upper bound is attained or improved by the actual Helstrom effect in experiment $H$.
+
+In particular, the entirely finite choice
+
+$$
+h=\frac1{2000},\qquad N=128000000,
+\qquad e_L=e_H=\frac{13}{200000}
+\tag{1109.3}
+$$
+
+obeys (1109.2), with the same strictly positive true total loss in both experiments and
+
+$$
+11.947882744024045115
+<N\Delta(h)<
+11.947882744024045116.
+\tag{1109.4}
+$$
+
+*Proof.* The explicit laws and physical states are constructed below. Lemma 1110.1 proves the all-POVM inequalities. Proposition 1111.1 gives uniform overlap estimates on the entire interval $[0,1/2000]$ and proves (1109.2). Section 1112 evaluates the true finite loss independently of those overlap estimates. None of these steps requires forming a matrix of size exponential in $N$.
+
+Put
+
+$$
+\begin{gathered}
+b=(14/15,0,-14/75),\qquad d=(9/10,-3/10,3/10),\\
+B=\frac{I+b\cdot\boldsymbol\sigma}{2},\qquad
+D=\frac{d\cdot\boldsymbol\sigma}{2},\qquad A_h=B+hD,\\
+m=\frac{38161}{38365},\quad M=\operatorname{diag}(m,m,1),\quad
+q=Mb,\quad Q=\frac{I+q\cdot\boldsymbol\sigma}{2},\\
+\gamma=\frac{23}{75},\qquad \eta=\frac{36989}{115095}.
+\end{gathered}
+\tag{1109.5}
+$$
+
+The Pauli convention is $Y_{01}=-i$. Exact substitution gives $|b|^2+\gamma^2=|q|^2+\eta^2=1$. The matrices $B,Q,A_{1/100}$ have positive upper-left entry and determinant. The affine segment from $B$ to $A_{1/100}$ is therefore faithful. In particular $A_h$ and $P_h=\Phi_m(A_h)$ are faithful throughout this segment.
+
+The physical roots, inherited from §1107.1, are
+
+$$
+\sqrt B=\frac{(1+\gamma)I+b\cdot\boldsymbol\sigma}{2\sqrt{1+\gamma}},
+\qquad
+Q^{-1/2}=\frac{(1+\eta)I-q\cdot\boldsymbol\sigma}{\eta\sqrt{1+\eta}}.
+$$
+
+For $V_z=\operatorname{diag}(1,z)$, define
+
+$$
+\begin{gathered}
+L_D=Q^{-1/2}\Phi_m(D)Q^{-1/2},\quad
+W_z=\sqrt B\,V_z^*L_DV_z\sqrt B,\quad R_z=D-W_z,\\
+T_z(h)=\sqrt B\,V_z^*Q^{-1/2}P_hQ^{-1/2}V_z\sqrt B
+       =B+hW_z,\qquad A_h-T_z(h)=hR_z.
+\end{gathered}
+\tag{1109.6}
+$$
+
+For the rational phases below, $W_z$ and $R_z$ have rational real and imaginary entries: the root scalars cancel in their congruences. Every $T_z(h)$ is faithful, since $P_h$ is faithful and the congruence is invertible. The exact replay additionally checks the selected returned endpoints at $h=1/100$.
+
+For real rational $u$, write $z(u)=(1+iu)/(1-iu)$. In the indicated order, take
+
+$$
+\begin{aligned}
+u_L&=(0,1/12,1/8,-1/4),&
+z_L&=(1,(143+24i)/145,(63+16i)/65,(15-8i)/17),\\
+u_H&=(0,1/25,8,-1/25),&
+z_H&=(1,(312+25i)/313,(-63+16i)/65,(312-25i)/313).
+\end{aligned}
+\tag{1109.7}
+$$
+
+For each selected phase, $\det R_z<0$. Hence, writing
+$R_z=(\alpha_zI+v_z\cdot\boldsymbol\sigma)/2$, its actual norm is
+$\ell_z=\|R_z\|_1=|v_z|$, the positive square root of a positive rational. Define the exact four weights of each law by
+
+$$
+\begin{pmatrix}
+1&1&1&1\\
+\Re z_1&\Re z_2&\Re z_3&\Re z_4\\
+\Im z_1&\Im z_2&\Im z_3&\Im z_4\\
+\ell_{z_1}&\ell_{z_2}&\ell_{z_3}&\ell_{z_4}
+\end{pmatrix}
+\begin{pmatrix}w_1\\w_2\\w_3\\w_4\end{pmatrix}
+=\begin{pmatrix}1\\m\\0\\13/100\end{pmatrix}.
+\tag{1109.8}
+$$
+
+This is an exact algebraic specification, rather than a definition by rounded numerical weights. To see explicitly what its certificate proves, let $C$ be the first three rows of the displayed matrix, put
+
+$$
+p=C_{1:3}^{-1}(1,m,0)^{\mathsf T},\qquad
+n=-C_{1:3}^{-1}C_4,
+$$
+
+where $C_{1:3}$ comprises the first three columns. Then
+
+$$
+t=\frac{13/100-\sum_{i=1}^3p_i\ell_{z_i}}
+        {\ell_{z_4}+\sum_{i=1}^3n_i\ell_{z_i}},\qquad
+w=(p_1+n_1t,p_2+n_2t,p_3+n_3t,t).
+\tag{1109.9}
+$$
+
+All coefficients $p_i,n_i$ are rational. Integer-square-root brackets prove that the denominator is separated from zero and every weight is positive. An independent audit uses the last three columns as its pivot instead. For orientation, the weights are
+
+$$
+\begin{aligned}
+w_L&\simeq(0.909895385535154275,0.005365898451490577,
+0.054397383842506513,0.030341332170848634),\\
+w_H&\simeq(0.739324602452318122,0.125682363669250489,
+0.002280994887670580,0.132712038990760807).
+\end{aligned}
+$$
+
+Their defining identities give exactly $\sum_iw_{k,i}=1$, $\sum_iw_{k,i}z_{k,i}=m$ and $\sum_iw_{k,i}\ell_{z_{k,i}}=13/100$. Equation (1109.6) proves (1109.1) for all the indicated $h$.
+
+To obtain the same original flags in the same order, use labels $(i,j)$ with common positive weights
+
+$$
+\pi_{ij}=w_{L,i}w_{H,j},\qquad 1\le i,j\le4.
+\tag{1109.10}
+$$
+
+Experiment $L$ assigns $z_{L,i}$ to label $(i,j)$ and experiment $H$ assigns $z_{H,j}$. Write this assigned phase as $z_{k,ij}$. On the common system/environment space define
+
+$$
+\begin{aligned}
+\rho_{k,h}&=\bigoplus_{i,j}\pi_{ij}V_{z_{k,ij}}A_hV_{z_{k,ij}}^*,\\
+\sigma_k&=\bigoplus_{i,j}\pi_{ij}V_{z_{k,ij}}BV_{z_{k,ij}}^*,\\
+Y_{k,h}&=\bigoplus_{i,j}\pi_{ij}V_{z_{k,ij}}T_{z_{k,ij}}(h)V_{z_{k,ij}}^*.
+\end{aligned}
+\tag{1109.11}
+$$
+
+The first moments give $\operatorname{Tr}_E\rho_{k,h}=P_h$ and $\operatorname{Tr}_E\sigma_k=Q$. Direct substitution in the ordinary Petz map for $\sigma_k$ and $\operatorname{Tr}_E$ proves that its return of $P_h$ is exactly $Y_{k,h}$. Its trace is one, since
+
+$$
+\sum_{i,j}\pi_{ij}\operatorname{Tr}T_{z_{k,ij}}(h)
+=\operatorname{Tr}(Q^{-1/2}P_hQ^{-1/2}Q)=1.
+\tag{1109.12}
+$$
+
+The original environmental marginals are both $\operatorname{diag}(\pi_{ij})$. The returned mass at label $(i,j)$ is
+
+$$
+\pi_{ij}\bigl(1+h\operatorname{Tr}W_{z_{k,ij}}\bigr),
+\tag{1109.13}
+$$
+
+and all selected trace slopes are nonzero. Their law averages vanish exactly. For example the slope at $z=1$ in both lists is $6500983011574716/162561889082940625$. Thus even at finite positive $h$ the returned masses are not reset to the original masses. Its retained marginal is precisely $\sum_{i,j}\pi_{ij}V_zT_z(h)V_z^*$.
+
+Each block's original eigenvalues are $\pi_{ij}$ times the eigenvalues of $A_h$ or of $B$. The two full original spectra therefore agree. The unused index in each experiment is an independent classical split: appending it conditionally according to the other law, and discarding it, are reciprocal state-preserving channels on both hypotheses. These channels tensorize. Consequently the four-phase calculations give exactly the sixteen-flag testing risks at every copy number.
+
+Finally write $v_z=v_0+(\Re z)v_c+(\Im z)v_s$. The formulas of §1107.1 apply with source displacement $hd$. Already for the unscaled tangent $d$, the exact determinant is
+
+$$
+\det[v_0\ v_c\ v_s]
+=-\frac{9959420017467403861251684156093806301219806622}
+        {23228096289585093425038032116480820855712890625}\ne0.
+\tag{1109.14}
+$$
+
+At displacement $hd$ it is multiplied by $h^3$. In particular $d_y=-3/10$ and $b_zd_x-b_xd_z=-56/125$ are both nonzero. The example is faithful and genuinely has all three Bloch directions. $\square$
+

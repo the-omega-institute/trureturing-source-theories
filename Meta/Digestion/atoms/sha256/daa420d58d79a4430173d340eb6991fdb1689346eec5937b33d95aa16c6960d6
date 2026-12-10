@@ -1,0 +1,4 @@
+# Ordinary Petz marginal noise and boundary testing, continuation XX
+
+This volume continues [Continuation XIX](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md), through §1108, at Theory source `254d08ed01e0c8b08a34ce1c3d6fef6c53d07dba`. It gives faithful quantitative collective-testing bounds for the same controlled-phase partial-trace experiment. Logarithms are natural, trace norms are unhalved, and testing priors are equal. The statements are ordinary finite-dimensional mathematics with exact arithmetic certificates; no Lean verification or formal acceptance is asserted. The volume follows the append-only Theory source convention and ends with its terminal append anchor.
+
