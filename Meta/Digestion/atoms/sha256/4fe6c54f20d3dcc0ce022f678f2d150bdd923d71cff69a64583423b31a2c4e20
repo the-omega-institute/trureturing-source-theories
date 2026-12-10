@@ -1,0 +1,6 @@
+## 69. Sharp critical Gaussian noise for private randomized causal physical heat sensing
+
+This section extends Theorem 68.1 to critical Gaussian measurement noise on the same actual positive spectral-ball family. It uses the physical construction and scalar reduction in §68, “The physical experiment and its exact scalar reduction,” and Theorem 67.1; the null-polynomial bounds (68.1)–(68.5); and the positive Radau construction (68.24)–(68.27). The noiseless affine-fibre conditioning and section-radius identity are those in the proof of Passive Metric Graph Diffusion, Theorem 81.1, used at the end of Theorem 67.1. We give their required frozen-noise extension below. The Gaussian conditioning formula (68.11) concerns a different, noiseless auxiliary experiment and is not used as a posterior formula for the present noisy observations.
+
+The append-only source baseline is `fa74617c5bfbc5cdd157c5f1bc29b0acd8067f1b`, manuscript `docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`. This addition leaves §§67–68 unchanged.
+

@@ -1,0 +1,25 @@
+### 69.7. Zero critical noise, Kron transfer, and the one-read coefficient
+
+If $\kappa=0$, simulate any noisy policy by a noiseless policy that privately generates its independent Gaussian innovations and adds them to each actual physical scalar before applying the original decision rule. The seed may contain those innovations from the start. Its fixed-input loss distribution is exactly that of the noisy policy. Hence its minimax risk cannot be below the noiseless risk of Theorem 68.1 with $p=2$. The resulting liminf is $R^2b^2/M$. Equation (69.4), with $\sigma_\epsilon=o(\epsilon^D)$, supplies the matching limsup. This also covers sequences having exactly zero measurement variance.
+
+The transfer at the end of §68 applies pathwise to the present observations. Project any matrix estimate onto the Frobenius-unit $V$ line, clip its scalar to $[1,1+D\epsilon]$, and invert. Since inversion is 1-Lipschitz there, the resulting scalar estimate satisfies
+
+$$
+|\widehat Q-Q|\leq\|\widehat K-K\|_F.
+$$
+
+Conversely clip a scalar estimate to $I_\epsilon$ and output $V/\widehat Q$. Inversion on $I_\epsilon$ has Lipschitz constant $(1+D\epsilon)^2$, so
+
+$$
+\mathfrak R_Q(\epsilon,\sigma_\epsilon)
+\leq\mathfrak R_K(\epsilon,\sigma_\epsilon)
+\leq(1+D\epsilon)^4\mathfrak R_Q(\epsilon,\sigma_\epsilon).
+                                                               \tag{69.28}
+$$
+
+These transformations preserve the observation policy and its seed independence, proving the Kron limit for every $\kappa\geq0$.
+
+Finally, for $N=1$ one has $D=3$, $q=4$, $R=1/8$, $b=2$, $M=20$, $P_1(t)=t-2$, $r_1=2$, and $\omega_0^0=\omega_1^0=1/2$. Thus $R^2b^2/M=1/320$ and $\mathcal V_1=(e^2/2)^2=e^4/4$, proving (69.3). $\square$
+
+The additional deduction here is the critical-noise coefficient for the full Borel private causal class on the existing physical family. The Radau design and noiseless sharp coefficient are inherited from §§67–68; the affine-section argument is inherited from Passive Metric Graph Diffusion, Theorem 81.1. The fixed smooth endpoint priors, frozen-noise shared subprobability, directional score, and within/between variance argument together supply the noisy extension. The statement is a squared expected-risk asymptotic for fixed $N$ and finite $\kappa$; no absolute-loss noisy coefficient or uniform-in-$N$ limit is asserted.
+

@@ -1,0 +1,77 @@
+### 69.5. Directional Gaussian score for arbitrary causal actions
+
+Assume now $\kappa>0$, so $\sigma_\epsilon>0$ for all sufficiently small $\epsilon$. The vectors
+
+$$
+B_\ell=P_H\bigl(\tbinom j\ell\bigr)_{j=0}^D,
+\qquad 1\leq\ell\leq D,
+$$
+
+form a basis of $H$. Indeed, a linear combination of the unprojected binomial columns with indices $1,\ldots,D$ can be constant only if it is zero, by evaluating at $j=0$ and using the triangular binomial matrix. Let $g_k\in H$ be its dual basis, $B_\ell\cdot g_k=\delta_{\ell k}$. Use the $N$ deterministic directions $d_k^{\rm par}=\epsilon^{-k}g_k$, $1\leq k\leq N$. The binomial identity for $b(x)$ gives
+
+$$
+b(x)\cdot g_k=(x-1)^k.
+$$
+
+Newton interpolation on $j=0,\ldots,D$, together with (69.9), expands $P_Ha$ as $\sum_{\ell=1}^D(-\epsilon)^\ell m_\ell(\epsilon)B_\ell$. Hence the target derivative vector and the physical mean derivative row are
+
+$$
+u_{\epsilon,k}=a\cdot d_k^{\rm par}
+=(-1)^km_k(\epsilon)\longrightarrow(-1)^kk!,
+$$
+
+$$
+v_\epsilon(t)_k=e^{-t}
+ \left(\frac{e^{-\epsilon t}-1}{\epsilon}\right)^k.
+                                                               \tag{69.18}
+$$
+
+For all $t>0$, $|v_\epsilon(t)_k|\leq e^{-t}t^k$, uniformly bounded independently of $\epsilon$. This bound controls even unbounded ages on bad transcripts.
+
+Under either sign, condition on the seed and write the joint density in $w,z_1,\ldots,z_N$ as the prior times the product of sequential Gaussian likelihoods. At a fixed recorded reply history, each $t_i=t_i(\xi,z_1,\ldots,z_{i-1})$ is fixed when differentiating in $w$. Thus its directional derivative contributes only the derivative of the physical mean. No derivative of a Borel action is taken. The likelihood score in these directions is
+
+$$
+S^{\rm lik}=\sum_{i=1}^N
+ v_\epsilon(t_i)^{\mathsf T}
+ \frac{Z_i-F_w(t_i)}{\sigma_\epsilon^2}.
+$$
+
+Each summand has conditional mean zero given $w,\xi$ and the preceding replies. Martingale orthogonality, including orthogonality to the prior score, gives the exact joint score covariance
+
+$$
+I_\pm=J_\pm+\sigma_\epsilon^{-2}
+ \mathbb E_\pm\sum_{i=1}^N
+             v_\epsilon(t_i)^{\mathsf T}v_\epsilon(t_i),
+\qquad
+\|J_\pm\|\leq C_Nh_\epsilon^{-2}\epsilon^{-2N}.          \tag{69.19}
+$$
+
+The bound on $J_\pm$ follows from the finite Fisher information of $f$ and $\|d_k^{\rm par}\|=O(\epsilon^{-N})$. As $D=2N+1$,
+$\sigma_\epsilon^2\|J_\pm\|=O(h_\epsilon^{-2}\epsilon^{2D-2N})=o(1)$.
+By (69.10), (69.12), and the global bound in (69.18),
+
+$$
+\sigma_\epsilon^2 I_\pm\longrightarrow G^{\mathsf T}G,
+\qquad G_{ik}=e^{-r_i}(-r_i)^k,\quad1\leq i,k\leq N.     \tag{69.20}
+$$
+
+The Gram limit is independent of the order of the actual ages. The matrix $G$ is invertible, since its nodes are distinct and nonzero.
+
+For completeness, apply integration by parts in $w$ to the joint density under either sign. If $T(Y)$ is any bounded estimator given that sign, then
+
+$$
+\mathbb E_\pm[(T(Y)-Q)S]=u_\epsilon,
+\qquad S=S^{\rm prior}+S^{\rm lik}.
+$$
+
+The estimator is constant in $w$ when the reply vector and seed are held fixed; the derivative of $Q$ is $u_\epsilon$. Boundary terms vanish by (69.11). The finite prior information and the uniformly bounded physical mean derivatives justify Fubini and differentiation of the likelihood. Taking $T=\mathbb E_\pm[Q\mid Y]$ is legitimate, since $Q\in I_\epsilon$ and this estimator is bounded. Vector Cauchy–Schwarz yields the directional van Trees inequality
+
+$$
+\mathbb E_\pm\operatorname{Var}(Q\mid Y,\pm)
+\geq u_\epsilon^{\mathsf T}I_\pm^{-1}u_\epsilon
+=\sigma_\epsilon^2(\mathcal V_N+o(1)).                   \tag{69.21}
+$$
+
+To identify the last constant, let $u_{0,k}=(-1)^kk!$. The vector $c$ solving $G^{\mathsf T}c=u_0$ has $c_i=\omega_i^0e^{r_i}$, since Radau exactness for $t^k$, $1\leq k\leq N$, states
+$\sum_{i=1}^N\omega_i^0(-r_i)^k=(-1)^kk!$. The prescribed zero node contributes nothing to these moments. Therefore $u_0^{\mathsf T}(G^{\mathsf T}G)^{-1}u_0=\|c\|_2^2=\mathcal V_N$.
+

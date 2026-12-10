@@ -1,0 +1,45 @@
+### 69.2. Uniform affine sections after freezing the measurement noise
+
+For the lower bound it suffices to consider any sequence of policies whose worst-input risk is at most $C_0\epsilon^{2D}$. We may clip their terminal scalar estimates to $I_\epsilon=[(1+D\epsilon)^{-1},1]$. Complete each stopped policy to $N$ actual physical calls at a fixed positive age, retaining all replies but leaving its original output unchanged. This is an admissible policy with the same risk. Its seed and all $N$ replies form the data $Y$; its ages are Borel functions of these data. This completion can only supply additional information for the Bayes lower bounds.
+
+Let $U$ be the uniform probability on $\mathcal B$. Freeze the seed $\xi$ and the entire independent vector $E=(E_1,\ldots,E_N)$. The $i$th reply is now an affine-linear read of $w$, with known offset $\sigma_\epsilon E_i$ and row $e^{-t_i}b(e^{-\epsilon t_i})$, chosen from earlier replies. Write
+
+$$
+S_Y=\{h\in H:b(e^{-\epsilon t_i})\cdot h=0, 1\leq i\leq N\},
+\qquad r_Y=P_{S_Y}a.
+$$
+
+The factors $e^{-t_i}$ are strictly positive, so they do not change this kernel. Conditional on $\xi,E,Y$, the uniform input remains uniform on its affine section of the ball. If that section has dimension $m$ and radius $\rho$, then
+
+$$
+\operatorname{Var}_U(Q\mid\xi,E,Y)
+=\frac{\rho^2}{m+2}\|r_Y\|_2^2.                         \tag{69.5}
+$$
+
+Here and below conditional identities are asserted almost everywhere. To verify the extension of the noiseless lemma, start with the uniform ball. At a conditioned history the next affine row and its offset are fixed. Subtracting that offset and conditioning a uniform ball section on a linear coordinate leaves the uniform measure on the next section. A dependent row changes nothing. This is an induction using one-dimensional linear disintegration, valid for Borel actions; the history selects a row but adds no constraint within a fibre. It is precisely the affine-section argument in Passive Metric Graph Diffusion, Theorem 81.1, with fixed offsets inserted. Giving $E$ to an estimator only improves its information. Consequently the expectation of (69.5) is at most $C_0\epsilon^{2D}$.
+
+For a useful radius tail, continue the independent coordinates for analysis to rank exactly $N$. At each of the original stages, if its row is redundant on the section then add one arbitrary unit coordinate in the remaining space; otherwise use its independent component. Previously added coordinates may make a later original row redundant, in which case add another coordinate. Choose auxiliary directions Borel measurably by projecting a fixed ordered basis and taking its first nonzero projection. These are analytical extra observations, not physical calls. After $N$ stages the refined section has radius $\rho_N\leq\rho$ and dimension $D-N$.
+
+At dimension $m$ the coordinate $z$ of a uniform radius-$\rho$ ball has density proportional to $(\rho^2-z^2)^{(m-1)/2}$ on $(-\rho,\rho)$. Its conditional law depends on the history only through $m,\rho$, regardless of the adapted direction. Iterating this density is the same as revealing $N$ fixed orthonormal coordinates of a uniform $D$-ball. Equivalently, integrating its last $D-N$ coordinates gives
+
+$$
+\frac{\rho_N^2}{R^2}\sim
+\operatorname{Beta}\left(\frac{D-N}{2}+1,\frac N2\right),
+                                                               \tag{69.6}
+$$
+
+at every fixed seed and noise vector. This strengthens the one-step radius identity used in Theorem 81.1; it is derived from the same conditional uniform-section law, not an independence assertion about the physical ages.
+
+Since $m+2\leq D+2$, (69.5) gives
+$\mathbb E_U[\rho_N^2\|r_Y\|_2^2]\leq(D+2)C_0\epsilon^{2D}$.
+On $\rho_N\geq R\epsilon^{1/4}$ and $\|r_Y\|_2>\epsilon^{D-1/2}$ the integrand exceeds $R^2\epsilon^{2D-1/2}$. Markov's inequality and the beta lower tail therefore yield
+
+$$
+\mathbb P_U\{\|r_Y\|_2>\epsilon^{D-1/2}\}
+=O(\epsilon^{1/2})+
+ O\left(\epsilon^{((D-N)/2+1)/2}\right)
+=O(\epsilon^{1/2}).                                     \tag{69.7}
+$$
+
+Probabilities include seed and noise. Call the complementary, data-measurable event $G_\epsilon$.
+

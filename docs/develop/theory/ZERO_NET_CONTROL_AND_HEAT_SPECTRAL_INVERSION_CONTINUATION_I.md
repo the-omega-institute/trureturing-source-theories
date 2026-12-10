@@ -1401,3 +1401,440 @@ This proves the Kron constants and completes the proof. $\square$
 The conclusion is an asymptotic expected-risk statement for each fixed $N$ on the specified actual physical family. It includes seeds producing no reads, random stopping and arbitrarily large positive finite ages. The age cutoff used in the proof is a censoring device for the auxiliary experiment, not a restriction on admissible physical strategies. The hard physical prior is fixed independently before the private seed, and the final lower bound is a supremum over fixed inputs of expected private-seed loss.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 69. Sharp critical Gaussian noise for private randomized causal physical heat sensing
+
+This section extends Theorem 68.1 to critical Gaussian measurement noise on the same actual positive spectral-ball family. It uses the physical construction and scalar reduction in §68, “The physical experiment and its exact scalar reduction,” and Theorem 67.1; the null-polynomial bounds (68.1)–(68.5); and the positive Radau construction (68.24)–(68.27). The noiseless affine-fibre conditioning and section-radius identity are those in the proof of Passive Metric Graph Diffusion, Theorem 81.1, used at the end of Theorem 67.1. We give their required frozen-noise extension below. The Gaussian conditioning formula (68.11) concerns a different, noiseless auxiliary experiment and is not used as a posterior formula for the present noisy observations.
+
+The append-only source baseline is `fa74617c5bfbc5cdd157c5f1bc29b0acd8067f1b`, manuscript `docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`. This addition leaves §§67–68 unchanged.
+
+**Theorem 69.1 (The full causal critical-noise squared constant).** Fix $N\geq1$ and retain the physical family of Theorem 68.1, with
+
+$$
+D=2N+1,\qquad q=D+1,\qquad R=\frac1{2q},\qquad
+H=\mathbf1^\perp,\qquad w_*=q^{-1}\mathbf1,
+$$
+
+$$
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\},\qquad
+a_j=(1+j\epsilon)^{-1},\qquad Q(w)=a\cdot w,\qquad K(w)=V/Q(w).
+$$
+
+Here $V=\frac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ has Frobenius norm one. At each actual chosen age $t_i\in(0,\infty)$ the observation is
+
+$$
+Z_i=F_w(t_i)+\sigma_\epsilon E_i,
+\qquad F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t},
+\qquad E_i\overset{\rm iid}{\sim}\mathcal N(0,1).             \tag{69.1}
+$$
+
+Each fresh $E_i$ is independent of the input, private seed and earlier noise. In particular the error enters the physical scalar before normalization: $e^{t_i}Z_i=b(e^{-\epsilon t_i})\cdot w+\sigma_\epsilon e^{t_i}E_i$, where $b(x)=(1,x,\ldots,x^D)$.
+
+Allow every jointly Borel private randomized causal policy with at most $N$ reads, arbitrary positive finite ages, repetitions and stopping, and every Borel terminal estimate. The input is fixed before the seed and all measurement noise. Let $\mathfrak R_Q(\epsilon,\sigma_\epsilon)$ be the infimum of the worst-fixed-input expected squared scalar loss over this class, and define $\mathfrak R_K$ using squared Frobenius loss. Suppose
+
+$$
+\frac{\sigma_\epsilon}{\epsilon^D}\longrightarrow\kappa\in[0,\infty).
+$$
+
+Let $r_1,\ldots,r_N$ and $\omega_0^0,\ldots,\omega_N^0$ be the positive free nodes and weights of the $e^{-t}\,dt$ Gauss–Radau rule with prescribed node $r_0=0$, constructed in (68.24)–(68.25). Put
+
+$$
+b=N!(N+1)!,\qquad M=\binom{2D}{D},\qquad
+\mathcal V_N=\sum_{i=1}^N(\omega_i^0e^{r_i})^2.
+$$
+
+Then
+
+$$
+\boxed{\quad
+\lim_{\epsilon\downarrow0}\frac{\mathfrak R_Q(\epsilon,\sigma_\epsilon)}{\epsilon^{2D}}
+=\lim_{\epsilon\downarrow0}\frac{\mathfrak R_K(\epsilon,\sigma_\epsilon)}{\epsilon^{2D}}
+=\frac{R^2b^2}{M}+\kappa^2\mathcal V_N.
+\quad}                                                        \tag{69.2}
+$$
+
+A deterministic fixed design attains this coefficient. For $N=1$, the exact coefficient is
+
+$$
+\frac1{320}+\frac{e^4}{4}\kappa^2.                            \tag{69.3}
+$$
+
+The result also holds when the full physical heat matrix is observed with independent isotropic Gaussian matrix errors of covariance $\sigma_\epsilon^2I$ in the Frobenius inner product. Projection onto $V$ gives (69.1); the orthogonal components are independent ancillary Gaussian observations and may be included among the private coins.
+
+**Proof.** Constants may depend on the fixed $N$. We first prove the scalar result.
+
+### 69.1. The positive physical upper design
+
+Use exactly the $\epsilon$-dependent positive weights and free nodes in (68.26)–(68.27), with $x_0=1$, $x_i=1-\epsilon y_i$, $t_i=-\epsilon^{-1}\log x_i$, and
+
+$$
+A^{\rm app}=\sum_{i=0}^N\omega_i b(x_i),\qquad
+a-A^{\rm app}=\epsilon^D\alpha_\epsilon C,
+\qquad C=\operatorname{coeff}[(X-1)^D].
+$$
+
+There $\|C\|_2^2=M$, $\alpha_\epsilon\to-b/M$, $t_i\to r_i$, and $\omega_i\to\omega_i^0$. The known mass at zero costs no read. Replace each physical reading in the centered estimator of §68 by $Z_i$:
+
+$$
+\widehat Q=a\cdot w_*+
+\sum_{i=1}^N\omega_i\bigl(e^{t_i}Z_i-b(x_i)\cdot w_*\bigr).
+$$
+
+Its deterministic error is $-\epsilon^D\alpha_\epsilon C\cdot(w-w_*)$, and its noise variance is $\sigma_\epsilon^2\sum_i(\omega_ie^{t_i})^2$. Centering and independence of the noises eliminate the cross term. Thus, before optional clipping,
+
+$$
+\sup_{w\in\mathcal B}\mathbb E(\widehat Q-Q)^2
+=R^2\epsilon^{2D}\alpha_\epsilon^2M
+ +\sigma_\epsilon^2\sum_{i=1}^N(\omega_ie^{t_i})^2.           \tag{69.4}
+$$
+
+This proves the upper bound and exhibits why physical noise carries the factor $e^{2r_i}$.
+
+### 69.2. Uniform affine sections after freezing the measurement noise
+
+For the lower bound it suffices to consider any sequence of policies whose worst-input risk is at most $C_0\epsilon^{2D}$. We may clip their terminal scalar estimates to $I_\epsilon=[(1+D\epsilon)^{-1},1]$. Complete each stopped policy to $N$ actual physical calls at a fixed positive age, retaining all replies but leaving its original output unchanged. This is an admissible policy with the same risk. Its seed and all $N$ replies form the data $Y$; its ages are Borel functions of these data. This completion can only supply additional information for the Bayes lower bounds.
+
+Let $U$ be the uniform probability on $\mathcal B$. Freeze the seed $\xi$ and the entire independent vector $E=(E_1,\ldots,E_N)$. The $i$th reply is now an affine-linear read of $w$, with known offset $\sigma_\epsilon E_i$ and row $e^{-t_i}b(e^{-\epsilon t_i})$, chosen from earlier replies. Write
+
+$$
+S_Y=\{h\in H:b(e^{-\epsilon t_i})\cdot h=0, 1\leq i\leq N\},
+\qquad r_Y=P_{S_Y}a.
+$$
+
+The factors $e^{-t_i}$ are strictly positive, so they do not change this kernel. Conditional on $\xi,E,Y$, the uniform input remains uniform on its affine section of the ball. If that section has dimension $m$ and radius $\rho$, then
+
+$$
+\operatorname{Var}_U(Q\mid\xi,E,Y)
+=\frac{\rho^2}{m+2}\|r_Y\|_2^2.                         \tag{69.5}
+$$
+
+Here and below conditional identities are asserted almost everywhere. To verify the extension of the noiseless lemma, start with the uniform ball. At a conditioned history the next affine row and its offset are fixed. Subtracting that offset and conditioning a uniform ball section on a linear coordinate leaves the uniform measure on the next section. A dependent row changes nothing. This is an induction using one-dimensional linear disintegration, valid for Borel actions; the history selects a row but adds no constraint within a fibre. It is precisely the affine-section argument in Passive Metric Graph Diffusion, Theorem 81.1, with fixed offsets inserted. Giving $E$ to an estimator only improves its information. Consequently the expectation of (69.5) is at most $C_0\epsilon^{2D}$.
+
+For a useful radius tail, continue the independent coordinates for analysis to rank exactly $N$. At each of the original stages, if its row is redundant on the section then add one arbitrary unit coordinate in the remaining space; otherwise use its independent component. Previously added coordinates may make a later original row redundant, in which case add another coordinate. Choose auxiliary directions Borel measurably by projecting a fixed ordered basis and taking its first nonzero projection. These are analytical extra observations, not physical calls. After $N$ stages the refined section has radius $\rho_N\leq\rho$ and dimension $D-N$.
+
+At dimension $m$ the coordinate $z$ of a uniform radius-$\rho$ ball has density proportional to $(\rho^2-z^2)^{(m-1)/2}$ on $(-\rho,\rho)$. Its conditional law depends on the history only through $m,\rho$, regardless of the adapted direction. Iterating this density is the same as revealing $N$ fixed orthonormal coordinates of a uniform $D$-ball. Equivalently, integrating its last $D-N$ coordinates gives
+
+$$
+\frac{\rho_N^2}{R^2}\sim
+\operatorname{Beta}\left(\frac{D-N}{2}+1,\frac N2\right),
+                                                               \tag{69.6}
+$$
+
+at every fixed seed and noise vector. This strengthens the one-step radius identity used in Theorem 81.1; it is derived from the same conditional uniform-section law, not an independence assertion about the physical ages.
+
+Since $m+2\leq D+2$, (69.5) gives
+$\mathbb E_U[\rho_N^2\|r_Y\|_2^2]\leq(D+2)C_0\epsilon^{2D}$.
+On $\rho_N\geq R\epsilon^{1/4}$ and $\|r_Y\|_2>\epsilon^{D-1/2}$ the integrand exceeds $R^2\epsilon^{2D-1/2}$. Markov's inequality and the beta lower tail therefore yield
+
+$$
+\mathbb P_U\{\|r_Y\|_2>\epsilon^{D-1/2}\}
+=O(\epsilon^{1/2})+
+ O\left(\epsilon^{((D-N)/2+1)/2}\right)
+=O(\epsilon^{1/2}).                                     \tag{69.7}
+$$
+
+Probabilities include seed and noise. Call the complementary, data-measurable event $G_\epsilon$.
+
+### 69.3. Small residuals force the actual Radau nodes
+
+This is a deterministic implication for every realized list on $G_\epsilon$, including lists with repeated nodes. Set
+
+$$
+x_i=e^{-\epsilon t_i},\qquad y_i=(1-x_i)/\epsilon,
+\qquad g_\epsilon(y)=\prod_{i=1}^N(y-y_i).
+$$
+
+For $0\leq k<N$ the polynomial
+
+$$
+P_k(X)=(1-X)^{k+1}\prod_{i=1}^N(x_i-X)
+$$
+
+has degree at most $2N$, coefficient vector in $S_Y$, and uniformly bounded coefficient norm, since its roots lie in $[0,1]$. The moment representation of §67 and (68.3) gives, with $\widetilde\nu_\epsilon$ the pushforward of $\mu_\epsilon(dx)=\epsilon^{-1}x^{\epsilon^{-1}-1}dx$ under $y=(1-x)/\epsilon$,
+
+$$
+\left|\int y^{k+1}g_\epsilon(y)\,
+             \widetilde\nu_\epsilon(dy)\right|
+\leq C_N\epsilon^{N-k-1/2}.                             \tag{69.8}
+$$
+
+Indeed $P_k(X)=\epsilon^{N+k+1}y^{k+1}g_\epsilon(y)$ and its moment pairs its coefficient vector with $r_Y$. The moments of $\widetilde\nu_\epsilon$ are
+
+$$
+m_j(\epsilon)=\frac{j!}{\prod_{\ell=1}^j(1+\ell\epsilon)}
+\longrightarrow j!,                                   \tag{69.9}
+$$
+
+as in §67 and (68.27). In the notation of (68.6), $y\widetilde\nu_\epsilon(dy)=\nu_\epsilon(dy)$; these two measures are distinguished here to avoid a shift of one in the moments.
+
+Write $g_\epsilon(y)=y^N+\sum_{\ell=0}^{N-1}\gamma_\ell y^\ell$. Equations (69.8) are a linear system for $\gamma$, with matrix
+$[m_{k+\ell+1}(\epsilon)]_{0\leq k,\ell<N}$ and right-hand side tending to $[-(k+N+1)!]_k$. The limiting matrix is the positive definite Gram matrix for $ye^{-y}dy$. Its inverse is uniformly bounded, so the coefficients converge uniformly on $G_\epsilon$ to those of the monic orthogonal polynomial $P_N$ in (68.24). Convergence of the roots of a monic polynomial, and the positive simple roots proved there, give
+
+$$
+\{y_1,\ldots,y_N\}\longrightarrow\{r_1,\ldots,r_N\},
+\qquad
+\{t_1,\ldots,t_N\}\longrightarrow\{r_1,\ldots,r_N\},       \tag{69.10}
+$$
+
+as unordered lists, uniformly on this event. The second assertion follows from $t_i=-\epsilon^{-1}\log(1-\epsilon y_i)=y_i+O(\epsilon)$ on bounded lists. Thus the good-event ages lie in a fixed compact subinterval of $(0,\infty)$ and are eventually distinct. No age bound or regularity has been imposed on the policy outside this event.
+
+### 69.4. Two fixed physical endpoint priors and transport on frozen-noise fibres
+
+Take $\epsilon<1$ and put
+
+$$
+\ell_\epsilon=1+\log(1/\epsilon),\qquad
+h_\epsilon=R/\ell_\epsilon,\qquad
+c_\epsilon=(R-h_\epsilon)/\sqrt M.
+$$
+
+On $H$, choose the normalized radial density
+$f(u)=c_D(1-\|u\|_2^2)_+^2$. Define two input densities, with respect to $D$-dimensional Lebesgue measure on $w_*+H$, by
+
+$$
+\pi_\pm(w)=h_\epsilon^{-D}
+ f\left(\frac{w-(w_*\pm c_\epsilon C)}{h_\epsilon}\right).
+                                                               \tag{69.11}
+$$
+
+Both are supported in $\mathcal B$ by the triangle inequality. They are chosen before and independently of seed and noise. Their density ratios to $U$ are $O(\ell_\epsilon^D)$; hence (69.7) implies
+
+$$
+\mathbb P_\pm(G_\epsilon^c)
+=O(\ell_\epsilon^D\epsilon^{1/2})=o(1).                 \tag{69.12}
+$$
+
+The function $f$ is continuously differentiable and globally Lipschitz when extended by zero. Its Fisher information is finite: on the unit ball, $\|\nabla f\|^2/f$ is a constant multiple of $\|u\|^2$. The boundary density and its first derivative vanish.
+
+For the actual completed list set
+
+$$
+d_Y=\operatorname{coeff}\left[(X-1)\prod_{i=1}^N(X-x_i)^2\right].
+$$
+
+The exact bounds (68.1)–(68.5), valid without separation, give
+
+$$
+d_Y\in S_Y,\qquad \|d_Y\|_2\leq\sqrt M,\qquad
+-a\cdot d_Y\geq b_\epsilon,
+\qquad b_\epsilon/\epsilon^D\to b.                       \tag{69.13}
+$$
+
+On $G_\epsilon$, (68.2) and (69.10) additionally give
+$\|d_Y-C\|_2\leq C_N\epsilon$.
+
+Fix $\xi,E$ again, and run the affine experiment on the entire affine space $w_*+H$. Policies are Borel functions of real histories; if their initial specification omits null or infeasible histories, choose a fixed legal Borel continuation there. For positive noise every reply vector already has a strictly positive Gaussian likelihood, and such a version has no effect on the model. Define
+
+$$
+\Phi_{\xi,E}(w)=w-2c_\epsilon d_{Y(w)}.                  \tag{69.14}
+$$
+
+This map preserves the entire transcript at fixed $\xi,E$. At the first read the change is in its kernel. The identical reply fixes the same next action; the change is also in that row's kernel. Induction proves equality of every reply, age and stopping decision. Thus $d_Y$ is unchanged, the inverse is $w\mapsto w+2c_\epsilon d_{Y(w)}$, and both maps are Borel.
+
+Moreover $\Phi_{\xi,E}$ preserves Lebesgue measure. Here is the needed justification for arbitrary Borel branching. Disintegrate ambient Lebesgue measure successively along each newly independent linear coordinate. After conditioning earlier coordinates the next row is fixed, so this is ordinary orthogonal-coordinate Fubini on the remaining affine space. Dependent rows impose no new coordinate; split into the finitely many possible rank patterns. At the end, the transverse measure and any linear rescaling factors depend only on the transcript, while the conditional fibre measure is its intrinsic Lebesgue measure. This construction is justified first on nonnegative functions on bounded sets and then by monotone convergence. The map (69.14) fixes every transverse coordinate and translates the remaining affine fibre by its fixed vector $-2c_\epsilon d_Y$. Translation preserves that fibre measure. Successive disintegration therefore preserves the ambient integral. No derivative of the adaptive action, smooth change of variables, or continuity of the policy is required.
+
+On triples $(\xi,E,w)$ give the plus law the restricted density
+
+$$
+\mathbf1_{G_\epsilon(Y(w))}
+\min\{\pi_+(w),\pi_-(\Phi_{\xi,E}(w))\},                \tag{69.15}
+$$
+
+relative to the product seed/noise law and Lebesgue measure. Pair $w$ with $\Phi_{\xi,E}(w)$. This is a coupling subprobability: its plus marginal is dominated by the full plus input/seed/noise law, and its minus marginal by the full minus law, by measure preservation. Whenever its density is positive both inputs are physical. The ambient extension is only used to define a measure-preserving map.
+
+On $G_\epsilon$ the displacement in the two centered prior coordinates is
+
+$$
+\bigl[\Phi(w)-(w_*-c_\epsilon C)\bigr]
+-\bigl[w-(w_*+c_\epsilon C)\bigr]
+=2c_\epsilon(C-d_Y)=O(\epsilon).
+$$
+
+The global Lipschitz constant of either density is $O(h_\epsilon^{-D-1})$. Integrating their pointwise difference over the plus support, of volume $O(h_\epsilon^D)$, bounds the extra lost mass by $O(\epsilon/h_\epsilon)$. This bound holds at every fixed seed/noise on the good part; the discarded bad part is controlled after averaging by (69.12). Consequently the mass $L_\epsilon$ of (69.15) satisfies
+
+$$
+L_\epsilon\geq1-o(1)-O(\epsilon/h_\epsilon)=1-o(1).      \tag{69.16}
+$$
+
+Both paired inputs have the same observed data. Their common data image is a subprobability $\lambda_\epsilon$, dominated by both full sign data laws $P_+,P_-$. On each pair,
+
+$$
+Q(\Phi(w))-Q(w)=-2c_\epsilon a\cdot d_Y
+\geq2c_\epsilon b_\epsilon.                             \tag{69.17}
+$$
+
+The coupling may use hidden seed/noise values for its construction; the actual endpoint priors (69.11) do not depend on them.
+
+### 69.5. Directional Gaussian score for arbitrary causal actions
+
+Assume now $\kappa>0$, so $\sigma_\epsilon>0$ for all sufficiently small $\epsilon$. The vectors
+
+$$
+B_\ell=P_H\bigl(\tbinom j\ell\bigr)_{j=0}^D,
+\qquad 1\leq\ell\leq D,
+$$
+
+form a basis of $H$. Indeed, a linear combination of the unprojected binomial columns with indices $1,\ldots,D$ can be constant only if it is zero, by evaluating at $j=0$ and using the triangular binomial matrix. Let $g_k\in H$ be its dual basis, $B_\ell\cdot g_k=\delta_{\ell k}$. Use the $N$ deterministic directions $d_k^{\rm par}=\epsilon^{-k}g_k$, $1\leq k\leq N$. The binomial identity for $b(x)$ gives
+
+$$
+b(x)\cdot g_k=(x-1)^k.
+$$
+
+Newton interpolation on $j=0,\ldots,D$, together with (69.9), expands $P_Ha$ as $\sum_{\ell=1}^D(-\epsilon)^\ell m_\ell(\epsilon)B_\ell$. Hence the target derivative vector and the physical mean derivative row are
+
+$$
+u_{\epsilon,k}=a\cdot d_k^{\rm par}
+=(-1)^km_k(\epsilon)\longrightarrow(-1)^kk!,
+$$
+
+$$
+v_\epsilon(t)_k=e^{-t}
+ \left(\frac{e^{-\epsilon t}-1}{\epsilon}\right)^k.
+                                                               \tag{69.18}
+$$
+
+For all $t>0$, $|v_\epsilon(t)_k|\leq e^{-t}t^k$, uniformly bounded independently of $\epsilon$. This bound controls even unbounded ages on bad transcripts.
+
+Under either sign, condition on the seed and write the joint density in $w,z_1,\ldots,z_N$ as the prior times the product of sequential Gaussian likelihoods. At a fixed recorded reply history, each $t_i=t_i(\xi,z_1,\ldots,z_{i-1})$ is fixed when differentiating in $w$. Thus its directional derivative contributes only the derivative of the physical mean. No derivative of a Borel action is taken. The likelihood score in these directions is
+
+$$
+S^{\rm lik}=\sum_{i=1}^N
+ v_\epsilon(t_i)^{\mathsf T}
+ \frac{Z_i-F_w(t_i)}{\sigma_\epsilon^2}.
+$$
+
+Each summand has conditional mean zero given $w,\xi$ and the preceding replies. Martingale orthogonality, including orthogonality to the prior score, gives the exact joint score covariance
+
+$$
+I_\pm=J_\pm+\sigma_\epsilon^{-2}
+ \mathbb E_\pm\sum_{i=1}^N
+             v_\epsilon(t_i)^{\mathsf T}v_\epsilon(t_i),
+\qquad
+\|J_\pm\|\leq C_Nh_\epsilon^{-2}\epsilon^{-2N}.          \tag{69.19}
+$$
+
+The bound on $J_\pm$ follows from the finite Fisher information of $f$ and $\|d_k^{\rm par}\|=O(\epsilon^{-N})$. As $D=2N+1$,
+$\sigma_\epsilon^2\|J_\pm\|=O(h_\epsilon^{-2}\epsilon^{2D-2N})=o(1)$.
+By (69.10), (69.12), and the global bound in (69.18),
+
+$$
+\sigma_\epsilon^2 I_\pm\longrightarrow G^{\mathsf T}G,
+\qquad G_{ik}=e^{-r_i}(-r_i)^k,\quad1\leq i,k\leq N.     \tag{69.20}
+$$
+
+The Gram limit is independent of the order of the actual ages. The matrix $G$ is invertible, since its nodes are distinct and nonzero.
+
+For completeness, apply integration by parts in $w$ to the joint density under either sign. If $T(Y)$ is any bounded estimator given that sign, then
+
+$$
+\mathbb E_\pm[(T(Y)-Q)S]=u_\epsilon,
+\qquad S=S^{\rm prior}+S^{\rm lik}.
+$$
+
+The estimator is constant in $w$ when the reply vector and seed are held fixed; the derivative of $Q$ is $u_\epsilon$. Boundary terms vanish by (69.11). The finite prior information and the uniformly bounded physical mean derivatives justify Fubini and differentiation of the likelihood. Taking $T=\mathbb E_\pm[Q\mid Y]$ is legitimate, since $Q\in I_\epsilon$ and this estimator is bounded. Vector Cauchy–Schwarz yields the directional van Trees inequality
+
+$$
+\mathbb E_\pm\operatorname{Var}(Q\mid Y,\pm)
+\geq u_\epsilon^{\mathsf T}I_\pm^{-1}u_\epsilon
+=\sigma_\epsilon^2(\mathcal V_N+o(1)).                   \tag{69.21}
+$$
+
+To identify the last constant, let $u_{0,k}=(-1)^kk!$. The vector $c$ solving $G^{\mathsf T}c=u_0$ has $c_i=\omega_i^0e^{r_i}$, since Radau exactness for $t^k$, $1\leq k\leq N$, states
+$\sum_{i=1}^N\omega_i^0(-r_i)^k=(-1)^kk!$. The prescribed zero node contributes nothing to these moments. Therefore $u_0^{\mathsf T}(G^{\mathsf T}G)^{-1}u_0=\|c\|_2^2=\mathcal V_N$.
+
+### 69.6. The same mixture supplies the missing-signal term and the noise term
+
+Give the two fixed priors equal probability, with latent sign $A\in\{+,-\}$. Write $m_\pm(Y)=\mathbb E_\pm[Q\mid Y]$. The law of total conditional variance gives the exact integrated decomposition
+
+$$
+\mathbb E\operatorname{Var}(Q\mid Y)
+=\frac12\sum_{s\in\{+,-\}}
+       \mathbb E_s\operatorname{Var}(Q\mid Y,s)
+ +B_\epsilon^{\rm between}.                             \tag{69.22}
+$$
+
+The first term is at least $\sigma_\epsilon^2(\mathcal V_N+o(1))$ by (69.21). To control the second term we must use the full-prior means $m_\pm$, not means conditioned on the coupling.
+
+Let $\alpha_\pm$ be the input/seed/noise marginals of the coupling (69.15), and let $\mathbb P_\pm$ denote the corresponding full joint laws. Both discarded nonnegative measures $\mathbb P_\pm-\alpha_\pm$ have mass $1-L_\epsilon=o(1)$. Conditional mean-square optimality and the actual policy's risk bound give
+
+$$
+\mathbb E_\pm(Q-m_\pm(Y))^2\leq C_0\epsilon^{2D},
+\qquad \mathbb E_\pm(Q-m_\pm(Y))=0.
+$$
+
+Consequently Cauchy–Schwarz on the discarded measures gives
+
+$$
+\left|\int(Q-m_\pm(Y))\,d\alpha_\pm\right|
+=\left|\int(Q-m_\pm(Y))\,d(\mathbb P_\pm-\alpha_\pm)\right|
+\leq \sqrt{C_0}\epsilon^D\sqrt{1-L_\epsilon}
+=o(\epsilon^D).                                         \tag{69.23}
+$$
+
+Integrate (69.17) over the coupling, subtract these two residual integrals, and use its common data image. We obtain
+
+$$
+\int(m_--m_+)\,d\lambda_\epsilon
+\geq2c_\epsilon b_\epsilon L_\epsilon-o(\epsilon^D).
+                                                               \tag{69.24}
+$$
+
+This estimate retains an error negligible on the target scale, even though the prior radii decrease only logarithmically.
+
+For the exact between-sign expression, take $\mu=P_++P_-$, and write $p_\pm=dP_\pm/d\mu$ and $l=d\lambda_\epsilon/d\mu$. Then $p_++p_-=1$ almost everywhere and $p_\pm\geq l$. Bayes' formula gives
+
+$$
+B_\epsilon^{\rm between}
+=\int\frac{p_+p_-}{2(p_++p_-)}(m_--m_+)^2\,d\mu.
+                                                               \tag{69.25}
+$$
+
+For nonnegative $p_+,p_-\geq l$, their harmonic product satisfies $p_+p_-/(p_++p_-)\geq l/2$. Thus (69.25), Cauchy–Schwarz under $\lambda_\epsilon$, and (69.24) imply
+
+$$
+\begin{aligned}
+B_\epsilon^{\rm between}
+&\geq\frac14\int(m_--m_+)^2\,d\lambda_\epsilon\\
+&\geq\frac{1}{4L_\epsilon}
+       \left(\int(m_--m_+)\,d\lambda_\epsilon\right)^2\\
+&\geq\left(\frac{R^2b^2}{M}-o(1)\right)\epsilon^{2D}.
+\end{aligned}                                                 \tag{69.26}
+$$
+
+For the last step the lower bound in (69.24) is positive for small $\epsilon$, $c_\epsilon\to R/\sqrt M$, and $b_\epsilon/\epsilon^D\to b$. Both lower terms belong to the single mixture Bayes risk in (69.22). Adding (69.21) and (69.26), rather than adding separate minimax lower bounds, proves
+
+$$
+\sup_{w\in\mathcal B}\mathbb E(\widehat Q-Q(w))^2
+\geq\left(\frac{R^2b^2}{M}
+        +\kappa^2\mathcal V_N-o(1)\right)\epsilon^{2D}.   \tag{69.27}
+$$
+
+All priors used in this bound are fixed independently before seed and noise. For minimax quantifiers, along any sequence $\epsilon\downarrow0$ choose policies within $\epsilon^{2D+1}$ of the infimum. The upper bound (69.4) makes their normalized risks bounded, so the entire preceding argument applies. No optimizer or seedwise selection of a hard input is assumed. This proves (69.2) for $\kappa>0$.
+
+### 69.7. Zero critical noise, Kron transfer, and the one-read coefficient
+
+If $\kappa=0$, simulate any noisy policy by a noiseless policy that privately generates its independent Gaussian innovations and adds them to each actual physical scalar before applying the original decision rule. The seed may contain those innovations from the start. Its fixed-input loss distribution is exactly that of the noisy policy. Hence its minimax risk cannot be below the noiseless risk of Theorem 68.1 with $p=2$. The resulting liminf is $R^2b^2/M$. Equation (69.4), with $\sigma_\epsilon=o(\epsilon^D)$, supplies the matching limsup. This also covers sequences having exactly zero measurement variance.
+
+The transfer at the end of §68 applies pathwise to the present observations. Project any matrix estimate onto the Frobenius-unit $V$ line, clip its scalar to $[1,1+D\epsilon]$, and invert. Since inversion is 1-Lipschitz there, the resulting scalar estimate satisfies
+
+$$
+|\widehat Q-Q|\leq\|\widehat K-K\|_F.
+$$
+
+Conversely clip a scalar estimate to $I_\epsilon$ and output $V/\widehat Q$. Inversion on $I_\epsilon$ has Lipschitz constant $(1+D\epsilon)^2$, so
+
+$$
+\mathfrak R_Q(\epsilon,\sigma_\epsilon)
+\leq\mathfrak R_K(\epsilon,\sigma_\epsilon)
+\leq(1+D\epsilon)^4\mathfrak R_Q(\epsilon,\sigma_\epsilon).
+                                                               \tag{69.28}
+$$
+
+These transformations preserve the observation policy and its seed independence, proving the Kron limit for every $\kappa\geq0$.
+
+Finally, for $N=1$ one has $D=3$, $q=4$, $R=1/8$, $b=2$, $M=20$, $P_1(t)=t-2$, $r_1=2$, and $\omega_0^0=\omega_1^0=1/2$. Thus $R^2b^2/M=1/320$ and $\mathcal V_1=(e^2/2)^2=e^4/4$, proving (69.3). $\square$
+
+The additional deduction here is the critical-noise coefficient for the full Borel private causal class on the existing physical family. The Radau design and noiseless sharp coefficient are inherited from §§67–68; the affine-section argument is inherited from Passive Metric Graph Diffusion, Theorem 81.1. The fixed smooth endpoint priors, frozen-noise shared subprobability, directional score, and within/between variance argument together supply the noisy extension. The statement is a squared expected-risk asymptotic for fixed $N$ and finite $\kappa$; no absolute-loss noisy coefficient or uniform-in-$N$ limit is asserted.
+
+## 追加锚（本行以下为增补区）

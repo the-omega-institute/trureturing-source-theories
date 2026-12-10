@@ -1,0 +1,43 @@
+### 69.3. Small residuals force the actual Radau nodes
+
+This is a deterministic implication for every realized list on $G_\epsilon$, including lists with repeated nodes. Set
+
+$$
+x_i=e^{-\epsilon t_i},\qquad y_i=(1-x_i)/\epsilon,
+\qquad g_\epsilon(y)=\prod_{i=1}^N(y-y_i).
+$$
+
+For $0\leq k<N$ the polynomial
+
+$$
+P_k(X)=(1-X)^{k+1}\prod_{i=1}^N(x_i-X)
+$$
+
+has degree at most $2N$, coefficient vector in $S_Y$, and uniformly bounded coefficient norm, since its roots lie in $[0,1]$. The moment representation of §67 and (68.3) gives, with $\widetilde\nu_\epsilon$ the pushforward of $\mu_\epsilon(dx)=\epsilon^{-1}x^{\epsilon^{-1}-1}dx$ under $y=(1-x)/\epsilon$,
+
+$$
+\left|\int y^{k+1}g_\epsilon(y)\,
+             \widetilde\nu_\epsilon(dy)\right|
+\leq C_N\epsilon^{N-k-1/2}.                             \tag{69.8}
+$$
+
+Indeed $P_k(X)=\epsilon^{N+k+1}y^{k+1}g_\epsilon(y)$ and its moment pairs its coefficient vector with $r_Y$. The moments of $\widetilde\nu_\epsilon$ are
+
+$$
+m_j(\epsilon)=\frac{j!}{\prod_{\ell=1}^j(1+\ell\epsilon)}
+\longrightarrow j!,                                   \tag{69.9}
+$$
+
+as in §67 and (68.27). In the notation of (68.6), $y\widetilde\nu_\epsilon(dy)=\nu_\epsilon(dy)$; these two measures are distinguished here to avoid a shift of one in the moments.
+
+Write $g_\epsilon(y)=y^N+\sum_{\ell=0}^{N-1}\gamma_\ell y^\ell$. Equations (69.8) are a linear system for $\gamma$, with matrix
+$[m_{k+\ell+1}(\epsilon)]_{0\leq k,\ell<N}$ and right-hand side tending to $[-(k+N+1)!]_k$. The limiting matrix is the positive definite Gram matrix for $ye^{-y}dy$. Its inverse is uniformly bounded, so the coefficients converge uniformly on $G_\epsilon$ to those of the monic orthogonal polynomial $P_N$ in (68.24). Convergence of the roots of a monic polynomial, and the positive simple roots proved there, give
+
+$$
+\{y_1,\ldots,y_N\}\longrightarrow\{r_1,\ldots,r_N\},
+\qquad
+\{t_1,\ldots,t_N\}\longrightarrow\{r_1,\ldots,r_N\},       \tag{69.10}
+$$
+
+as unordered lists, uniformly on this event. The second assertion follows from $t_i=-\epsilon^{-1}\log(1-\epsilon y_i)=y_i+O(\epsilon)$ on bounded lists. Thus the good-event ages lie in a fixed compact subinterval of $(0,\infty)$ and are eventually distinct. No age bound or regularity has been imposed on the policy outside this event.
+

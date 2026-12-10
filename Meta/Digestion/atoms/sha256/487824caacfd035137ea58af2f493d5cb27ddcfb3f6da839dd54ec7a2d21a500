@@ -1,0 +1,69 @@
+### 69.6. The same mixture supplies the missing-signal term and the noise term
+
+Give the two fixed priors equal probability, with latent sign $A\in\{+,-\}$. Write $m_\pm(Y)=\mathbb E_\pm[Q\mid Y]$. The law of total conditional variance gives the exact integrated decomposition
+
+$$
+\mathbb E\operatorname{Var}(Q\mid Y)
+=\frac12\sum_{s\in\{+,-\}}
+       \mathbb E_s\operatorname{Var}(Q\mid Y,s)
+ +B_\epsilon^{\rm between}.                             \tag{69.22}
+$$
+
+The first term is at least $\sigma_\epsilon^2(\mathcal V_N+o(1))$ by (69.21). To control the second term we must use the full-prior means $m_\pm$, not means conditioned on the coupling.
+
+Let $\alpha_\pm$ be the input/seed/noise marginals of the coupling (69.15), and let $\mathbb P_\pm$ denote the corresponding full joint laws. Both discarded nonnegative measures $\mathbb P_\pm-\alpha_\pm$ have mass $1-L_\epsilon=o(1)$. Conditional mean-square optimality and the actual policy's risk bound give
+
+$$
+\mathbb E_\pm(Q-m_\pm(Y))^2\leq C_0\epsilon^{2D},
+\qquad \mathbb E_\pm(Q-m_\pm(Y))=0.
+$$
+
+Consequently Cauchy–Schwarz on the discarded measures gives
+
+$$
+\left|\int(Q-m_\pm(Y))\,d\alpha_\pm\right|
+=\left|\int(Q-m_\pm(Y))\,d(\mathbb P_\pm-\alpha_\pm)\right|
+\leq \sqrt{C_0}\epsilon^D\sqrt{1-L_\epsilon}
+=o(\epsilon^D).                                         \tag{69.23}
+$$
+
+Integrate (69.17) over the coupling, subtract these two residual integrals, and use its common data image. We obtain
+
+$$
+\int(m_--m_+)\,d\lambda_\epsilon
+\geq2c_\epsilon b_\epsilon L_\epsilon-o(\epsilon^D).
+                                                               \tag{69.24}
+$$
+
+This estimate retains an error negligible on the target scale, even though the prior radii decrease only logarithmically.
+
+For the exact between-sign expression, take $\mu=P_++P_-$, and write $p_\pm=dP_\pm/d\mu$ and $l=d\lambda_\epsilon/d\mu$. Then $p_++p_-=1$ almost everywhere and $p_\pm\geq l$. Bayes' formula gives
+
+$$
+B_\epsilon^{\rm between}
+=\int\frac{p_+p_-}{2(p_++p_-)}(m_--m_+)^2\,d\mu.
+                                                               \tag{69.25}
+$$
+
+For nonnegative $p_+,p_-\geq l$, their harmonic product satisfies $p_+p_-/(p_++p_-)\geq l/2$. Thus (69.25), Cauchy–Schwarz under $\lambda_\epsilon$, and (69.24) imply
+
+$$
+\begin{aligned}
+B_\epsilon^{\rm between}
+&\geq\frac14\int(m_--m_+)^2\,d\lambda_\epsilon\\
+&\geq\frac{1}{4L_\epsilon}
+       \left(\int(m_--m_+)\,d\lambda_\epsilon\right)^2\\
+&\geq\left(\frac{R^2b^2}{M}-o(1)\right)\epsilon^{2D}.
+\end{aligned}                                                 \tag{69.26}
+$$
+
+For the last step the lower bound in (69.24) is positive for small $\epsilon$, $c_\epsilon\to R/\sqrt M$, and $b_\epsilon/\epsilon^D\to b$. Both lower terms belong to the single mixture Bayes risk in (69.22). Adding (69.21) and (69.26), rather than adding separate minimax lower bounds, proves
+
+$$
+\sup_{w\in\mathcal B}\mathbb E(\widehat Q-Q(w))^2
+\geq\left(\frac{R^2b^2}{M}
+        +\kappa^2\mathcal V_N-o(1)\right)\epsilon^{2D}.   \tag{69.27}
+$$
+
+All priors used in this bound are fixed independently before seed and noise. For minimax quantifiers, along any sequence $\epsilon\downarrow0$ choose policies within $\epsilon^{2D+1}$ of the infimum. The upper bound (69.4) makes their normalized risks bounded, so the entire preceding argument applies. No optimizer or seedwise selection of a hard input is assumed. This proves (69.2) for $\kappa>0$.
+
