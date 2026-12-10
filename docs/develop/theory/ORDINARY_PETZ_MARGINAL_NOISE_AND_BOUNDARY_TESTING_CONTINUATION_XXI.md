@@ -2768,3 +2768,224 @@ Hessian scope, unresolved ratio ranges and absence of Lean/kernel
 acceptance remain as stated above.
 
 ## 追加锚（本行以下为增补区）
+
+## 1140. Joint Petz testing with diverging rare occupations
+
+Use the same source, ordinary return, original marginals, and notation
+as in Theorem 1138.1. Let $m$ be the actual copy number and let the
+one-copy parameters tend to their limits along any joint path of
+that theorem. Write $\xi=B/(A+B)$.
+
+**Theorem 1140.1 (The full copy window for the matched two-pole pair).**
+If $m\Delta F(s)\to\ell\in[0,\infty]$, the actual binary experiments
+$(\rho^{\otimes m},Y^{\otimes m})$ converge, in both directions of
+maximum label-wise trace-distance simulation by channels, to the
+pure qubit pair with overlap $e^{-\ell/2}$. The optimal equal-prior
+error converges to $(1-\sqrt{1-e^{-\ell}})/2$.
+The theorem covers all rates of $mB$, including divergence.
+
+*Proof.* First take $\ell<\infty$. The active sector has weight
+$w=A+B$ under both actual hypotheses, and the two inactive levels
+agree exactly. The active return determinant is $AB(1-\chi^2)$.
+Its smaller eigenvalue $B'$ therefore satisfies
+$$
+ 0\le B-B'\le \frac{AB\chi^2}{A-B}\le C B\chi^2
+$$
+for small $t$, since $a\ge a_0>0$. The first inequality and upper
+bound follow by rationalizing the difference of discriminants.
+Replace the active return eigenvalues by $A,B$ in their own
+eigenbasis. This costs exactly $B-B'$ in trace distance per copy.
+At the full copy level the cost is $O(mB\chi^2)=o(1)$.
+Indeed, with $\nu=k/(1+k)$ and $d=b\epsilon^2/a$ from (1138.4),
+its uniform two-pole estimates give
+$$
+ mB\chi^2=(mA\chi^2\nu^2)d(1+k)^2,\qquad
+ A\chi^2\nu^2=\Delta F(s)(1+o(1)).
+\tag{1140.1}
+$$
+The first factor stays bounded by the assumed window. The second
+factor tends to zero since $d\to0$, $dk^2=B/A\to0$ and
+$dk=\sqrt{d\cdot dk^2}$. This estimate covers both spectral-ratio
+endpoints. The unmodified source remains the first hypothesis.
+
+Read the orthogonal pattern of active sectors and the two inactive
+levels. It has the same distribution under both hypotheses.
+Given $K$ active positions, the normalized active pair consists
+of $D_\xi^{\otimes K}$ and its conjugate by $V^{\otimes K}$,
+where $D_\xi=\operatorname{diag}(1-\xi,\xi)$ and $V$ maps the source
+eigenvectors to the return eigenvectors. Use the Schur decomposition
+already used for the physical two-orbital models in
+[Jacobi KMS Active Label Cutoff Continuation I](JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md),
+(89.4) and §92.4, also used in its §§97 and 100.
+For the sector with index $j$ the symmetric degree is $p_j=K-2j$
+and the multiplicity is $\binom Kj-\binom K{j-1}$.
+The diagonal level with index $i$ has physical eigenvalue
+$$
+ (1-\xi)^{K-j-i}\xi^{j+i},\qquad 0\le i\le p_j.
+$$
+The common multiplicity state is maximally mixed and the rotation
+acts in the symmetric representation, since its determinant phase
+on the remaining factor cancels in the conjugation. The Schur
+sector label has the same distribution in both hypotheses.
+Conditional on that label, the number law is proportional to
+$(\xi/(1-\xi))^i$. Its mass outside $i=0$ is at most $\xi/(1-\xi)$,
+uniformly in $K$ and $j$, by summing the truncated geometric series.
+Replace the spin state and its conjugate by their respective
+highest weight vectors. Each full experiment changes in trace
+distance by at most $\xi/(1-\xi)=o(1)$ after averaging over the
+common labels.
+
+Let $\delta_\psi$ be the defect of the overlap squared between the
+dominant source and return eigenvectors of the actual active block.
+The pure conditional overlap in degree $p_j$ is
+$(1-\delta_\psi)^{p_j/2}$. Also
+$w\delta_\psi=\Delta F(s)(1+o(1))$ by the exact eigenspace calculation
+in §1138. In the source product number basis the total excitation
+count is binomial of mean $K\xi$. Every level in Schur sector $j$
+has $j+i$ excitations. Consequently $\mathbb E[j\mid K]\le K\xi$.
+For $\ell>0$ there are arbitrarily many copies, $K/(mw)\to1$ in
+probability since $w\ge a_0/2$ eventually, and $j/K\to0$ in
+probability by Markov's inequality. Hence $p_j/(mw)\to1$ and the
+pure conditional overlap converges in probability to $e^{-\ell/2}$.
+At $\ell=0$, $p_j\le K$ gives
+$\mathbb E[p_j\delta_\psi]\le mw\delta_\psi\to0$, so the
+overlap converges in probability to one.
+
+The two-way pure-state channels of §1138 apply with the common
+pattern and Schur labels. Compress the span of the two conditional
+vectors to a qubit in each sector and discard the flags. For the
+inverse draw the labels from their common distribution, insert
+the known inactive factors and multiplicity state, and apply the
+inverse isometry on the two-vector span. In a one-dimensional
+span use the channel that prepares its common vector. In either
+direction the error from replacing the conditional overlap by
+$e^{-\ell/2}$ is at most the mean trace distance of their pure
+qubit representatives, which tends to zero by bounded continuity.
+The trace-distance costs of both earlier replacements also vanish,
+so the channels compare the two actual unmodified hypotheses.
+
+For $\ell=\infty$ take $m'\le m$ copies with
+$m'\Delta F(s)\to L$ for any fixed $L>0$, by rounding down $L/[\Delta F(s)]$.
+The error over $m$ copies is at most the error for this finite window.
+Let $L$ tend to infinity to obtain zero limiting equal-prior error.
+A Helstrom measurement gives the channel to orthogonal pure labels
+with both label errors tending to zero, since their average does.
+The inverse channel prepares the indexed actual states from the
+orthogonal labels. This gives the equivalence at infinity. $\square$
+
+For a concrete divergent rare-count path, fix $\ell>0$ and take
+$t=m^{-1/3}$, $\epsilon^2=t/(1-t)$ and $\chi^2=4\ell/(am)$.
+Then $s=1$ and (1140.1) gives $m\Delta F(1)\to\ell$. With fixed
+$a<1$, $mB$ grows on the order of $m^{2/3}$. Taking
+$b=m^{-1/6}$ also lets $p$ tend to purity and gives $mB$ of order
+$m^{1/2}$. Both paths use the actual positive-reference Petz maps
+and the same matched-marginal construction.
+
+The two-pole calculation of §1138 and the Schur occupation
+representation of the Jacobi sections cited above supply
+the exact ingredients. The independent GPT Pro audit checked
+the endpoint-uniform comparison (1140.1), the Schur argument
+and both channels. The mathematical proof here retains the
+one-copy hypotheses of Theorem 1138.1.
+
+### 1140.1. Exact directed comparison of the limiting experiments
+
+**Corollary 1140.2 (Attained directed deficiency).** For binary
+experiments write the directed deficiency from $\mathcal E$ to
+$\mathcal F$ as the infimum, over one channel, of the maximum
+label-wise trace distance to the corresponding states of
+$\mathcal F$. For two actual sequences of Theorem 1140.1 with
+$\ell_1\le\ell_2$, the deficiency in the direction $1$ to $2$
+converges to
+$$
+ \frac{\sqrt{1-e^{-\ell_2}}-\sqrt{1-e^{-\ell_1}}}{2}.
+\tag{1140.2}
+$$
+The reverse deficiency converges to zero.
+
+*Proof.* By the two-way comparisons, replacing a sequence by
+its limiting pair changes either directed deficiency by $o(1)$.
+This follows by composing the simulating channels and using
+trace-distance contractivity and the triangle inequality in
+both directions. Write $c_i=e^{-\ell_i/2}$ and $d_i=\sqrt{1-c_i^2}$.
+In a suitable qubit basis the two pure states in experiment $i$
+have Bloch vectors $(\pm d_i,0,c_i)$. Their trace distance is $d_i$.
+Any channel from the first experiment with maximum label error
+$e$ can supply states at most $2e+d_1$ apart, by the triangle
+inequality and contractivity. Thus $e\ge(d_2-d_1)/2$.
+
+If $c_1>0$, take the channel that sends $\rho$ to
+$(1-p)\rho+p X\rho X$, with $X$ the Pauli operator and
+$p=(1-c_2/c_1)/2$. Its output Bloch vectors are $(\pm d_1,0,c_2)$.
+Their distances from their corresponding targets are each
+$(d_2-d_1)/2$. If $c_1=0$, both pairs are orthogonal and identical
+up to basis choice. In the reverse direction with $c_1>0$, map
+the two normalized vectors of experiment $2$ isometrically to
+the target vectors of experiment $1$ tensored with auxiliary
+vectors of overlap $c_2/c_1$. Their inner products agree, so
+an isometry on the span exists. Trace out the auxiliary system.
+The orthogonal endpoint uses the same basis identification.
+This gives the exact reverse simulation and proves (1140.2). $\square$
+
+The comparison can retain the same source and the same exact
+entropy loss for both experiments even when $mB\to\infty$.
+Take fixed $a\in(0,1)$, $t=m^{-1/3}$, $\lambda>0$ and
+$0<s_1<s_2<\infty$. Set
+$\epsilon_i^2=t/[(1-t)s_i]$ and choose $\chi_i$ so that
+$\Delta_i=\lambda/m$. The diagonal resolvent formula of §1138
+is continuous and strictly increasing in $\chi_i^2$, with
+positive limiting coefficient at each fixed $s_i$. Thus
+this choice exists for large $m$ and $\chi_i\to0$.
+The common source is $p\otimes\tau$ and the two paired experiments
+have $\ell_i=\lambda F(s_i)$. The attained limit in (1140.2) is
+strictly positive because $F$ is strictly increasing.
+
+## 追加锚（本行以下为增补区）
+
+### 1140.2. Physical chart, channel convention and provenance
+
+The original chart is exactly (1138.1)--(1138.4):
+$\rho=p\otimes\tau$, the faithful reference is $\sigma$, and $Y$ is
+its ordinary Petz return in (1138.3). The marginal identities are
+(1138.2), imposed on $\rho$ and $\sigma$. No new marginal identity
+for $Y$ is required. The one-copy hypotheses are
+$a+b=1$, $a,b>0$, $a\ge a_0>0$ and $t,\epsilon,\chi\to0$
+through positive values with $\chi\le1/8$. Here $A=a(1-t)$,
+$B=bt$, $k=\sqrt{t/[\epsilon^2(1-t)]}$, $s=k^2$, and
+$d=b\epsilon^2/a$; in particular $dk^2=B/A$.
+The new notation $\nu=k/(1+k)$ is local to §1140. Equation
+(1140.1) uses (1138.7)--(1138.11), and the eigenvector estimate
+used above is precisely (1138.16). The proof of that one-copy
+estimate does not use the sufficient condition $NB\to0$ in the
+earlier collective Theorems 1138.2--1138.3. Theorem 1140.1 replaces
+that collective condition while retaining the physical chart.
+
+Trace distance throughout §1140 means
+$T(\alpha,\beta)=\|\alpha-\beta\|_1/2$. Its limiting ordered pair
+is exactly $\mathcal E_\ell$ in (1138.18). Each comparison uses
+one CPTP map for both hypothesis labels. The Schur index ranges
+over $0\le j\le\lfloor K/2\rfloor$, with
+$\binom K{-1}=0$. On a zero-active pattern $K=j=p_j=0$ and the
+conditional spin vector is common. On the complement of a
+two-vector span the forward compression is completed by a fixed
+state-preparation channel, as in §1138.4. The reverse channel
+prepares the multiplicity state $I_{M_j}/\dim M_j$, as well as the
+inactive factors and common classical labels. Thus every stated
+error controls the maximum of the two label-wise trace distances
+on the original tensor carrier, including the one-dimensional spans.
+
+The continuation author supplied the Schur extension. An independent
+GPT Pro review accepted its spectral repair, uniform endpoint
+estimates, conditional spin purification and forward and reverse
+CPTP comparisons. The coordinating author independently verified
+the physical sector weights and supplied the attained directed
+deficiency proof in Corollary 1140.2, using random Pauli conjugation
+and the reverse Gram-matrix isometry. The final publication audit
+checked these arguments against the published physical chart and
+the label-wise trace-distance convention. The Jacobi decomposition
+is reused with its actual spin multiplicities and determinant
+factor; no identification with a classical occupation-only
+experiment is assumed. These are ordinary mathematical proofs,
+without a claim of Lean kernel verification.
+
+## 追加锚（本行以下为增补区）

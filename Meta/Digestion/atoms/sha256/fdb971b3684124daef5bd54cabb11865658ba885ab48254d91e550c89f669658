@@ -1,0 +1,50 @@
+**Corollary 1140.2 (Attained directed deficiency).** For binary
+experiments write the directed deficiency from $\mathcal E$ to
+$\mathcal F$ as the infimum, over one channel, of the maximum
+label-wise trace distance to the corresponding states of
+$\mathcal F$. For two actual sequences of Theorem 1140.1 with
+$\ell_1\le\ell_2$, the deficiency in the direction $1$ to $2$
+converges to
+$$
+ \frac{\sqrt{1-e^{-\ell_2}}-\sqrt{1-e^{-\ell_1}}}{2}.
+\tag{1140.2}
+$$
+The reverse deficiency converges to zero.
+
+*Proof.* By the two-way comparisons, replacing a sequence by
+its limiting pair changes either directed deficiency by $o(1)$.
+This follows by composing the simulating channels and using
+trace-distance contractivity and the triangle inequality in
+both directions. Write $c_i=e^{-\ell_i/2}$ and $d_i=\sqrt{1-c_i^2}$.
+In a suitable qubit basis the two pure states in experiment $i$
+have Bloch vectors $(\pm d_i,0,c_i)$. Their trace distance is $d_i$.
+Any channel from the first experiment with maximum label error
+$e$ can supply states at most $2e+d_1$ apart, by the triangle
+inequality and contractivity. Thus $e\ge(d_2-d_1)/2$.
+
+If $c_1>0$, take the channel that sends $\rho$ to
+$(1-p)\rho+p X\rho X$, with $X$ the Pauli operator and
+$p=(1-c_2/c_1)/2$. Its output Bloch vectors are $(\pm d_1,0,c_2)$.
+Their distances from their corresponding targets are each
+$(d_2-d_1)/2$. If $c_1=0$, both pairs are orthogonal and identical
+up to basis choice. In the reverse direction with $c_1>0$, map
+the two normalized vectors of experiment $2$ isometrically to
+the target vectors of experiment $1$ tensored with auxiliary
+vectors of overlap $c_2/c_1$. Their inner products agree, so
+an isometry on the span exists. Trace out the auxiliary system.
+The orthogonal endpoint uses the same basis identification.
+This gives the exact reverse simulation and proves (1140.2). $\square$
+
+The comparison can retain the same source and the same exact
+entropy loss for both experiments even when $mB\to\infty$.
+Take fixed $a\in(0,1)$, $t=m^{-1/3}$, $\lambda>0$ and
+$0<s_1<s_2<\infty$. Set
+$\epsilon_i^2=t/[(1-t)s_i]$ and choose $\chi_i$ so that
+$\Delta_i=\lambda/m$. The diagonal resolvent formula of §1138
+is continuous and strictly increasing in $\chi_i^2$, with
+positive limiting coefficient at each fixed $s_i$. Thus
+this choice exists for large $m$ and $\chi_i\to0$.
+The common source is $p\otimes\tau$ and the two paired experiments
+have $\ell_i=\lambda F(s_i)$. The attained limit in (1140.2) is
+strictly positive because $F$ is strictly increasing.
+

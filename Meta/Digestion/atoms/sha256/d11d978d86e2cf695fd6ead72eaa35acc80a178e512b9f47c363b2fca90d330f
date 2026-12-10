@@ -1,0 +1,46 @@
+### 1140.2. Physical chart, channel convention and provenance
+
+The original chart is exactly (1138.1)--(1138.4):
+$\rho=p\otimes\tau$, the faithful reference is $\sigma$, and $Y$ is
+its ordinary Petz return in (1138.3). The marginal identities are
+(1138.2), imposed on $\rho$ and $\sigma$. No new marginal identity
+for $Y$ is required. The one-copy hypotheses are
+$a+b=1$, $a,b>0$, $a\ge a_0>0$ and $t,\epsilon,\chi\to0$
+through positive values with $\chi\le1/8$. Here $A=a(1-t)$,
+$B=bt$, $k=\sqrt{t/[\epsilon^2(1-t)]}$, $s=k^2$, and
+$d=b\epsilon^2/a$; in particular $dk^2=B/A$.
+The new notation $\nu=k/(1+k)$ is local to §1140. Equation
+(1140.1) uses (1138.7)--(1138.11), and the eigenvector estimate
+used above is precisely (1138.16). The proof of that one-copy
+estimate does not use the sufficient condition $NB\to0$ in the
+earlier collective Theorems 1138.2--1138.3. Theorem 1140.1 replaces
+that collective condition while retaining the physical chart.
+
+Trace distance throughout §1140 means
+$T(\alpha,\beta)=\|\alpha-\beta\|_1/2$. Its limiting ordered pair
+is exactly $\mathcal E_\ell$ in (1138.18). Each comparison uses
+one CPTP map for both hypothesis labels. The Schur index ranges
+over $0\le j\le\lfloor K/2\rfloor$, with
+$\binom K{-1}=0$. On a zero-active pattern $K=j=p_j=0$ and the
+conditional spin vector is common. On the complement of a
+two-vector span the forward compression is completed by a fixed
+state-preparation channel, as in §1138.4. The reverse channel
+prepares the multiplicity state $I_{M_j}/\dim M_j$, as well as the
+inactive factors and common classical labels. Thus every stated
+error controls the maximum of the two label-wise trace distances
+on the original tensor carrier, including the one-dimensional spans.
+
+The continuation author supplied the Schur extension. An independent
+GPT Pro review accepted its spectral repair, uniform endpoint
+estimates, conditional spin purification and forward and reverse
+CPTP comparisons. The coordinating author independently verified
+the physical sector weights and supplied the attained directed
+deficiency proof in Corollary 1140.2, using random Pauli conjugation
+and the reverse Gram-matrix isometry. The final publication audit
+checked these arguments against the published physical chart and
+the label-wise trace-distance convention. The Jacobi decomposition
+is reused with its actual spin multiplicities and determinant
+factor; no identification with a classical occupation-only
+experiment is assumed. These are ordinary mathematical proofs,
+without a claim of Lean kernel verification.
+
