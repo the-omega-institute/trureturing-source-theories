@@ -1,0 +1,30 @@
+**Theorem 82.1 (Complete boundary fibre and hidden self separation).** The complete boundary curves determine the unordered branch triples $\{(a_j,\eta_j,\gamma_j):j=1,2\}$ whenever $(\eta_1,\gamma_1)\ne(\eta_2,\gamma_2)$. Only exchange of the two hidden branch labels remains. At a common pair $(\eta,\gamma)$ the entire fibre is exactly
+$$
+0<a_1<A,\qquad a_2=A-a_1,\qquad
+\eta_1=\eta_2=\eta,\quad\gamma_1=\gamma_2=\gamma.
+\tag{82.4}
+$$
+Every off-diagonal entry of the entire six-vertex impedance, and every self entry outside $\{h_1,h_2\}$, is constant on this interval. One self reading at $h_1$ at any prescribed positive shift recovers its labelled split with a locally Lipschitz inverse.
+
+*Proof.* Formula (82.3) recovers $A,R$. The meromorphic function $F=z\coth(bz)$ is transcendental over $\mathbb R(z)$. For a putative nonzero polynomial relation, the identity theorem extends it from a positive interval. At each of the infinitely many poles $z=n\pi i/b$, $n\ne0$, away from the finitely many coefficient poles, division by the highest power of $F$ forces its highest nonzero rational coefficient to vanish. A rational function has finitely many zeros, a contradiction. Clearing denominators therefore lifts equality of two $R$ curves to equality of rational functions in an independent variable $X$ over $\mathbb R(z)$:
+$$
+\sum_{j=1}^2\frac{a_j}{2X+\eta_jz^2+\gamma_j}
+=\sum_{j=1}^2\frac{a'_j}{2X+\eta'_jz^2+\gamma'_j}.
+$$
+Distinct pairs have distinct poles, whose residues are $a_j/2$. Positivity excludes cancellation; coincident poles retain exactly their sum. This proves the complete alternatives and their converses.
+
+For (82.4), write $d=\eta x+\gamma+2F$ and order the other vertices as $R_0=(p_L,p_R,v_L,v_R)$. Let $e=(0,0,1,1)^T$. The rest block is $C_0(A)$, the hidden diagonals are $a_jd$, and their coupling columns are $-a_jGe$. With $S=C_0(A)-AG^2ee^T/d>0$, block inversion gives
+$$
+\begin{aligned}
+Z_{R_0R_0}&=S^{-1},& Z_{h_jR_0}&=(G/d)e^TS^{-1},\\
+Z_{h_1h_2}&=(G/d)^2e^TS^{-1}e,&
+Z_{h_jh_j}&=1/(a_jd)+(G/d)^2e^TS^{-1}e.
+\end{aligned}
+\tag{82.5}
+$$
+These formulas prove every stated invariance. For two splits with the same base, at a fixed shift and $H=Z_{h_1h_1}$,
+$$
+|a_1-a'_1|=a_1a'_1d\,|H-H'|.
+$$
+On a compact positive split interval this gives the Lipschitz bound and deterministic minimax norm rate $\Theta(\varepsilon)$ under absolute self-reading error $\varepsilon$, by inversion and midpoint noise. $\square$
+

@@ -1,0 +1,61 @@
+**Theorem 82.3 (Sharp finite boundary modulus).** Fix any positive common-pair reference $p_0$ and any interval $I\subset(0,\infty)$ with nonempty interior. There exist five distinct shifts $z_1,\ldots,z_5\in I$, a positive neighborhood $N$ of $p_0$, and $K<\infty$ such that the six raw readings
+$$
+\mathcal B(p)=\bigl(Y(z_1),C(z_1),C(z_2),C(z_3),C(z_4),C(z_5)\bigr)
+$$
+satisfy, for every $p\in N$,
+$$
+\operatorname{dist}(p,\mathcal F_0)\le K\|\mathcal B(p)-\mathcal B(p_0)\|^{1/2},
+\tag{82.7}
+$$
+where $\mathcal F_0$ is the reference fibre (82.4), locally restricted to a positive chart. This is a reference-centred distance estimate, with no recovery of its split. The exponent is sharp even using both entire boundary curves, when differences are measured by
+$$
+d_\infty(p,q)=\sup_{z>0}\bigl(\|\Lambda_B(p,z)-\Lambda_B(q,z)\|_{\rm op}
++\|Z_{BB}(p,z)-Z_{BB}(q,z)\|_{\rm op}\bigr).
+$$
+It stays sharp on the exact level $\mathcal E(p)=\mathcal E(p_0)$. Parameter distances may instead use the physical conductivity, mass and ground tuple, since the displayed coordinates are locally smoothly equivalent to that tuple on this class.
+
+*Proof.* Deembedding (82.3), including the one-cross version at subsequent shifts, controls $|A-A_0|$ and the five values of $H=R/A$ by $K\delta$, where $\delta=\|\mathcal B(p)-\mathcal B(p_0)\|$. Put $t=a_1/A$ and
+$$
+\bar\eta=t\eta_1+(1-t)\eta_2,\quad\bar\gamma=t\gamma_1+(1-t)\gamma_2,
+\quad\nu=(\eta_1-\eta_2,\gamma_1-\gamma_2),\quad
+\mu=(\bar\eta-\eta,\bar\gamma-\gamma).
+$$
+With $\bar d=\bar\eta x+\bar\gamma+2F$ and $h=\nu_\eta x+\nu_\gamma$, the exact identity is
+$$
+H=\frac1{\bar d}+\frac{t(1-t)h^2}{\bar d\,d_1d_2},
+\qquad d_1=\bar d+(1-t)h,\quad d_2=\bar d-th.
+\tag{82.8}
+$$
+For $d_*=\eta x+\gamma+2F$, at finitely many fixed shifts it yields
+$$
+H-d_*^{-1}=-\frac{\mu_\eta x+\mu_\gamma}{d_*^2}
++\frac{t(1-t)(\nu_\eta x+\nu_\gamma)^2}{d_*^3}
++O(|\mu|^2+|\mu||\nu|^2+|\nu|^3).
+$$
+The five analytic functions $x/d_*^2,1/d_*^2,x^2/d_*^3,x/d_*^3,1/d_*^3$ are independent on every open positive interval. Multiplying a relation by $d_*^3$ gives $(\alpha x+\beta)(\eta x+\gamma+2F)+q_2(x)=0$. A nonzero $\alpha x+\beta$ would make $F$ rational; otherwise all polynomial coefficients vanish. Their evaluation vectors therefore span $\mathbb R^5$ on the interior of $I$, giving five distinct points with invertible evaluation matrix.
+
+Invert that matrix in the expansion. On a small positive chart $t(1-t)$ has a positive lower bound; the two diagonal square coefficients control $|\nu|^2$. The remainder is at most $K\rho(|\mu|+|\nu|^2)$ on a chart of radius $\rho$. Shrinking it absorbs the remainder and gives
+$$
+|\mu|+|\nu|^2\le K\delta.
+$$
+The point of $\mathcal F_0$ with the same $t$ is within $K(|A-A_0|+|\mu|+|\nu|)$, proving (82.7) for all nuisance variations as well.
+
+For sharpness fix $A=A_0,t=t_0$, set $\gamma_j=\gamma$, and take
+$$
+\eta_1=\eta+(1-t)q,\qquad\eta_2=\eta-tq,\qquad 0\le q\le q_0.
+\tag{82.9}
+$$
+For sufficiently small $q_0>0$ all parameters remain positive and (82.6) is exactly constant. Distance to $\mathcal F_0$ is comparable to $q$, whereas
+$$
+R(q,z)-R(0,z)=\frac{At(1-t)q^2z^4}{d_*d_1d_2}.
+$$
+Uniformly in $z>0$, $d_j,d_*\ge c_0(1+z^2)$ and $G\le1/b$, so $|\Delta r|\le Kq^2$. In (82.1), $c\le1/\beta$ and both loaded junction matrices are at least $PI$. Their resolvent identity gives $\|\Delta\Lambda_B\|\le Kq^2$ uniformly. Since $\Lambda_B\ge PI$, a second resolvent identity gives the same bound for $\Delta Z_{BB}$. Thus $d_\infty(p(q),p_0)\le Kq^2$, ruling out any exponent larger than $1/2$.
+
+On this one-sided slice a single fixed positive $C(z_*)$ gives deterministic minimax norm rate $\Theta(\sqrt\varepsilon)$ for absolute raw error $\varepsilon$. Indeed $R'(q,z_*)\ge c_1q$ for small $q\ge0$, and $\partial C/\partial r=c^2/(VD_s-c^2)^2>0$. Hence $|C(q)-C(q')|\ge c_2|q-q'|^2$; clipping and inversion give the upper bound. Comparing $q=0$ with $q=k\sqrt\varepsilon$ and using the midpoint of the full curves gives the lower bound even for finite adaptive or randomized scalar acquisition under uniform additive error. This rate concerns the specified injective slice.
+
+A hidden cross reading behaves differently. Set $\Delta=VD_s-c^2$ and $W=c/\Delta>0$. Block inversion gives $X=Z_{h_1p_L}=GW/d_1$. Along (82.9), $R'(0)=W'(0)=0$ and
+$$
+X'(0)=-GW(0)(1-t)z_*^2/d_*^2<0.
+$$
+It therefore gives Lipschitz recovery on a sufficiently small slice. It still cannot recover the common-pair scale split, by (82.5). $\square$
+

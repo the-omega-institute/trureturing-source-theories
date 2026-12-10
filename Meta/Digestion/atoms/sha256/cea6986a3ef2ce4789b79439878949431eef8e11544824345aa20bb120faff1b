@@ -1,0 +1,20 @@
+## 82. Hidden diamond branches: full boundary fibres and six physical readings
+
+We use the physical conormal and total-current convention of §§67 and 74. The coincident-pole residue argument of §76.2, the twin redistribution of §69.4, and the star classifications and self-reading results of §§74–80, particularly Theorem 79.1, are antecedents. The following combines those mechanisms on a fixed hidden diamond and establishes its finite boundary modulus and labelled inverse. The claims are ordinary analytic proofs.
+
+Fix known lengths $b,\beta>0$. The named vertices are the boundary tips $p_L,p_R$, junctions $v_L,v_R$, and hidden vertices $h_1,h_2$. The edges are $p_Lv_L,p_Rv_R$ of length $\beta$ and $v_Lh_j,h_jv_R$ of length $b$, for $j=1,2$. There are no other edges. At each tip and junction the known atomic mass and ground are both one. The two leads have known $\kappa=\mu=1$. On both edges of branch $j$ put $\kappa=\mu=a_j$, and at its hidden vertex put
+$$
+m_{h_j}=a_j\eta_j,\qquad g_{h_j}=a_j\gamma_j.
+$$
+The six coordinates $p=(a_1,a_2,\eta_1,\eta_2,\gamma_1,\gamma_2)$ range independently over $(0,\infty)^6$. In particular the normalized hidden ground is $\gamma_j/\eta_j$. All lengths, support and edge diffusivities are fixed.
+
+The heat norm and closed energy form on continuous edgewise $H^1$ functions are
+$$
+\|u\|_H^2=\sum_e\int_e\mu_e|u_e|^2+\sum_i m_i|u_i|^2,
+\qquad
+\mathfrak a(u,u)=\sum_e\int_e\kappa_e|u'_e|^2+\sum_i g_i|u_i|^2.
+$$
+At shift $s=z^2>0$ the cable equation is $\kappa u''=s\mu u$. Summed outward conormal currents plus $(m_i z^2+g_i)u_i$ equal the applied total current. Write $K(z)u=I$ and $Z(z)=K(z)^{-1}$. Each scalar $Z_{ij}$ means current injection at $j$ and temperature observation at $i$, with zero initial state and zero currents elsewhere. A known causal pulse with nonzero Laplace transform at $s$ realizes this reading by division by that transform. A hidden cross reading requires a temperature sensor at the hidden vertex; its self reading requires current injection there as well.
+
+Let $B=(p_L,p_R)$. The total-current boundary DtN matrix $\Lambda_B$ prescribes both tip temperatures with zero internal currents; $Z_{BB}=\Lambda_B^{-1}$. The convention excluding tip storage and ground subtracts the known $(z^2+1)I$, and satisfies the same equality and difference claims below.
+
