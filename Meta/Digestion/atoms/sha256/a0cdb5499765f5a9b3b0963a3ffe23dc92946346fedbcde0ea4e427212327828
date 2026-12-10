@@ -1,0 +1,123 @@
+**Lemma 1145.1 (Global logarithmic-mean certificate).**
+Put $f(u)=\sinh(u)/u$, continued at zero, and, for real $u,h$, put
+$A=f(u)$, $B=f'(u)$, $C=\cosh u$, $S=\sinh u$, $t=u+h$,
+$F=f(t)$, $T=A\cosh h+B\sinh h$ and
+$J=C\cosh h+(2/3)S\sinh h$. Then
+$$
+T\ge F,\qquad J\ge F,\qquad (T-F)(J-F)\ge(F-A)^2. \tag{1145.1}
+$$
+
+**Proof.** The formula $f(u)=\frac12\int_{-1}^1e^{ux}\,dx$
+and the endpoint chord
+$e^{hx}\le\cosh h+x\sinh h$ give $T\ge F$, strictly if $h\ne0$.
+Write $E=(T-F)(J-F)-(F-A)^2$, $D=tE$, and set
+$$
+\begin{gathered}
+K_s=(2AS/3+BC)/2,\quad K_c=(AC+2BS/3)/2,\\
+E_1(v)=v\sinh(2v)-\cosh(2v)+1,\quad
+E_2(v)=\cosh v-1-(\cosh(2v)-1)/4,\\
+O_1(v)=v\cosh(2v)-3\sinh(2v)/2+2v,\quad
+O_2(v)=\sinh v-\sinh(2v)/8-3v/4.
+\end{gathered}
+$$
+The exact identity is
+$$
+D=K_sE_1(h)+2AS E_2(h)+K_cO_1(h)+2AC O_2(h). \tag{1145.2}
+$$
+Indeed cancelling $F^2$ gives
+$D=(u+h)TJ-\sinh(u+h)(T+J-2A)-(u+h)A^2$.
+Substitute $C=A+uB$, $S=uA$ and the addition formulas; its
+$h\cosh(2h)$ and $h\sinh(2h)$ coefficients are $K_c,K_s$.
+The remaining coefficients give exactly (1145.2). Equivalently the
+remaining linear, $\cosh(2h)$ and $\sinh(2h)$ coefficients are fixed
+by contact through order three. With $k=f'(u)/u$ continued at zero,
+$f-f''=2k$, $f+uf'=C$ and $S=3uk+u^2k'$ give
+$T-F=kh^2+(k'/3)h^3+O(h^4)$ and
+$J-F=uB+(2S/3-B)h+O(h^2)$; both the quadratic and cubic
+coefficients of $E$ vanish. All formulas extend through $u=0$.
+
+Simultaneous sign reversal permits $u\ge0$. First let $h\ge0$.
+The inequality $B/A\ge\tanh(u)/3$ reduces to
+$3\sinh(2u)\le2u(\cosh(2u)+2)$.
+Its linear and cubic coefficients agree, and the coefficient of
+$u^{2j+1}$ on the right minus left is
+$2^{2j+1}(2j-2)/(2j+1)!\ge0$ for $j\ge1$.
+Thus $K_s\ge AS/2$ and $K_c\ge AC/2$.
+For even $m\ge4$ and odd $m\ge5$, respectively, the derivatives
+of the right side of (1145.2) at zero are
+$$
+\begin{aligned}
+&2^{m-1}(m-2)K_s-2(2^{m-2}-1)AS\ge0,\\
+&2^{m-1}(m-3)K_c-2(2^{m-3}-1)AC\ge0.
+\end{aligned}
+$$
+After inserting the half-product bounds the remaining factors are
+$2^{m-2}(m-4)+2$ and $2^{m-2}(m-4)+2$, respectively.
+Earlier derivatives vanish. The entire power series proves $D\ge0$.
+
+Next let $h=-v$, $0<v\le u$, and keep $v$ fixed. For $u>0$ set
+$R=\coth u-1/u$ and $\lambda=\tanh u$; both belong to $(0,1)$.
+Dividing (1145.2) by $AC$ gives
+$$
+\frac{D}{AC}=\frac{2\lambda/3+R}{2}E_1(v)
+-\frac{1+2R\lambda/3}{2}O_1(v)+2\lambda E_2(v)-2O_2(v). \tag{1145.3}
+$$
+This equals zero at $u=v$. The positive power series of $E_1$ gives,
+with $X=O_1(v)/E_1(v)$ and $Z=(\cosh v-1)^2/E_1(v)$,
+$$
+0\le X\le\min(1,2v/5),\qquad 0\le Z\le3/8. \tag{1145.4}
+$$
+For $X\le2v/5$, the ratio of the $(2j+1)$-coefficient of $O_1$
+to the $2j$-coefficient of $E_1$ is $2/(2j+1)\le2/5$, $j\ge2$.
+For $X\le1$, $(E_1-O_1)''=e^{2v}-(1+4v)e^{-2v}\ge0$,
+and its value and derivative vanish at zero. For $Z$, the relevant
+coefficients are $(2^{2j-1}-2)/(2j)!$ and
+$(j-1)2^{2j}/(2j)!$; their ratio is $3/8$ at $j=2$ and at most
+$1/4$ thereafter. Also $E_2(v)=-(\cosh v-1)^2/2$.
+
+An all-degree bound, with limiting values at zero, is
+$$
+\frac{R'}{\lambda'}=\cosh^2u\left(u^{-2}-\sinh^{-2}u\right)
+\ge P(u):=\frac13+\frac{4u^2}{15}+\frac{u^4}{25}. \tag{1145.5}
+$$
+After multiplication by $u^2\sinh^2u$, the difference is
+$$
+\frac{\cosh(4u)-1}{8}-\frac23u^2\cosh(2u)-\frac{u^2}{3}
+-\frac{2u^4}{15}(\cosh(2u)-1)-\frac{u^6}{50}(\cosh(2u)-1).
+$$
+Coefficients through degree six vanish. For even $m\ge8$ multiply
+the coefficient by $m!/2^{m-6}$; it becomes
+$2^{m+3}-(32/3)(m)_2-(8/15)(m)_4-(1/50)(m)_6$.
+At $m=8,10,12$ this is $2272/15,1520,58592/5>0$.
+For $m\ge12$ every falling factorial increases, on replacing $m$
+by $m+2$, by a factor at most
+$(m+2)(m+1)/[(m-4)(m-5)]\le13/4<4$;
+the leading power increases by four. This proves (1145.5) by induction.
+
+The derivative of (1145.3), divided by $\lambda'E_1(v)/2$, is
+$$
+\frac{R'}{\lambda'}(1-2\lambda X/3)+(2/3)(1-RX)-2Z.
+$$
+By (1145.4)--(1145.5) it is at least
+$P(u)(1-2X/3)+(2/3)(1-X)-3/4$.
+For $u\ge5/2$ this is at least $P(5/2)/3-3/4>0$,
+since $P(5/2)=57/16$. On $[0,5/2]$ use $X\le2u/5$.
+The resulting polynomial
+$P(u)(1-4u/15)-1/12-4u/15$ has degree-five Bernstein
+coefficients, on that interval,
+$1/4,13/180,11/180,19/180,293/720,7/16$, all positive.
+Here the Bernstein basis is
+$\binom5j(2u/5)^j(1-2u/5)^{5-j}$; substitution verifies the
+displayed coefficients. Thus $D\ge0$ for $u>v$ and $E\ge0$
+for $t>0$, with $t=0$ by continuity.
+
+Finally, as functions of $t$, the coefficients of $\sinh t$ in
+$T,J$ are $AC(R-\tanh u)\le0$ and $-SC/3\le0$.
+The first sign follows from $\sinh u\cosh u\ge u$.
+Changing nonnegative $t$ to $-t$ therefore increases both $T,J$
+and fixes $F$. For the proved nonnegative-$t$ case, $J-F\ge0$
+follows from $E\ge0$ when $h\ne0$, since $T-F>0$.
+At $h=0$, $J-F=C-A\ge0$ directly. Both nonnegative factors
+can only increase on this flip. This proves all real branches and
+all three assertions of (1145.1). $\square$
+

@@ -1,0 +1,71 @@
+**Theorem 1146.3 (One common reference and cyclic radius transfer).**
+Fix $L\ge3$, $\omega=e^{2\pi i/L}$ and $0<\gamma<1$. In (1146.1)
+use two flags $u=v=(1/2,1/2)$ and, for label $0\le j<L$, put
+$z_+=\gamma\omega^j/2$, $z_-=-\gamma\omega^j/2$.
+Every source $\rho_{j,b}$ is faithful, has actual retained state
+$Q=\operatorname{diag}(a,b)$ and environment $I_2/2$, and has the
+same actual return and reference $\sigma_b=Q\otimes I_2/2$.
+Let $\delta_{N,b}$ be the infimum of
+$\max_j\mathsf T(\Phi(Q^{\otimes N}),\rho_{j,b}^{\otimes N})$
+over one CPTP map $\Phi$. For $0<b\le1/4$, $Nb\le M$,
+$$
+|\delta_{N,b}-R_L(Nb\gamma^2)|\le C_Mb.
+\tag{1146.12}
+$$
+Here $R_L$ is the inherited cyclic radius of XIV Corollary 966.2.
+It is zero at zero and positive otherwise; in particular
+$Nb\to\kappa$ gives limit $R_L(\kappa\gamma^2)$. The forward
+deficiency of the physical partial trace is exactly zero.
+
+**Proof.** Each physical block is one half of a qubit with upper-right
+entry $\pm\gamma\omega^j\sqrt{ab}$. This normalized qubit has determinant
+$ab(1-\gamma^2)>0$. Reading the sign and applying
+$Z=\operatorname{diag}(1,-1)$ on the minus branch gives exactly
+$M_{\gamma\omega^{-j},b}$ after discarding the sign. Conversely
+sample a fair sign and apply the same $Z$ on the minus branch.
+These CPTP maps restore every finite sign string and are common to
+all labels. The negative exponent preserves the specified physical
+label in the convention of (252.1).
+
+Theorem 252.1 now compares all $N$-copy labels, with error $C_Mb$
+in each direction, to coherent amplitudes
+$\sqrt\lambda\omega^{-j}$, $\lambda=Nb\gamma^2$, tensor the same
+$\operatorname{Pois}(Nb(1-\gamma^2))$. That count is exactly
+discardable and independently preparable. A channel from a constant
+experiment prepares precisely one arbitrary density. Two-way CPTP
+simulation with maximum label error $\epsilon$ changes the optimal
+common-state half-trace radius by at most $\epsilon$, by applying
+each channel to an arbitrary candidate center. This proves (1146.12).
+The exact retained identities follow by summing the two opposite
+coherences; the forward partial trace produces $Q$ at every label.
+
+For explicit proof of the reused optimization, at $\lambda>0$ put
+$p_r=e^{-\lambda}\sum_{n\equiv r\ (L)}\lambda^n/n!>0$.
+Normalize the residue-$r$ projection of $|\sqrt\lambda\rangle$ as
+$|r;\lambda\rangle$. The labeled orbit is
+$|\psi_j\rangle=\sum_r\sqrt{p_r}\omega^{-jr}|r;\lambda\rangle$.
+Projection/reset onto this span fixes every orbit state; twirling a
+center by its cyclic diagonal unitary cannot increase its maximum
+distance. A diagonal center has weights $q_r$. The trace-zero
+difference $|\psi_0\rangle\langle\psi_0|-\operatorname{diag}(q)$
+has at most one positive eigenvalue, so its half-trace norm is at
+most $R>0$ exactly when
+$\sum_r p_r/(q_r+R)\le1$, by congruence with
+$(\operatorname{diag}(q)+RI)^{-1/2}$. Consequently
+$$
+\min_{q\ge0,\ \sum q=1}\sum_r\frac{p_r}{q_r+R_L}=1,
+\qquad q_r=(C\sqrt{p_r}-R_L)_+,
+\tag{1146.13}
+$$
+where normalization fixes $C$. Strict convexity gives this unique
+diagonal minimizer by the active/inactive derivative conditions.
+The minimized value decreases continuously and strictly from
+$(\sum_r\sqrt{p_r})^2>1$ at $R\downarrow0$ to a value below one
+at $R=1$, so its positive root is unique. At $\lambda=0$ the common
+vacuum gives radius zero; coherent-state trace continuity handles
+this endpoint and all finite $\lambda$ limits. Prepare the center,
+independently sample the common Poisson count, and apply the common
+inverse Schur and sign channels to obtain a finite physical
+reconstruction with the upper bound in (1146.12). The forward map
+on any center proves the reverse bound. $\square$
+

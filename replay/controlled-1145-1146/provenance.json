@@ -1,0 +1,298 @@
+{
+  "source_pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "native_apps": [
+    "1145",
+    "1146"
+  ],
+  "author_inputs_exact": {
+    "proof.txt": "93ac9851386d7dec5353c4fe595caf1cc055224ec166ebd338ea24eaa775a022",
+    "hyperbolic-proof.txt": "84bec354abf7eb1707bb885c5c191fe841c6aedbf5a5f5dcbc70dba4e5a9f792",
+    "matrix-closure-notes.txt": "5bcff69f4c03155d519ff068baa980e5e71b906c6347c0ec2163dcd15f7a2bad",
+    "oracle-proof-review.txt": "5a2aaac6d631066adfed920805d51b95cac0ecab65be38ce22d86a7918d5bab5",
+    "oracle-receipt.json": "ec4115eeb96670f8a3e0e561b8352c0e72ef2587f4861c4a24856e32679ab108",
+    "hyperbolic-oracle-proof.txt": "df4154d0bfba5e422a5bd17b148144c02467fbe59e57bf8d16532360fb587faa",
+    "hyperbolic-oracle-receipt.json": "e1dca56eb0e3f8d7747999208dac2b8d561a01b5e7fc271066b1e3bfd5acfe46",
+    "hyperbolic_exact.py": "6e155c28dfdb26d642191a0d7386473294bea030b1edf8e88ae70c664e163177",
+    "hyperbolic_exact_output.txt": "c5055d781170b788b5b01cd723338f3832cbb9769f4dafaad66daf1198e22222",
+    "collective.txt": "0a0a67935202280a4b628798c51d838c7fa59c5568b6c8c5475a58abd6539074",
+    "phase-deficiency.txt": "159470c9c446525841126b5a300a372769e3cfb50bf469c584ff89550a112c22"
+  },
+  "portable_files": {
+    "controlled/hyperbolic_exact_output.txt": "c5055d781170b788b5b01cd723338f3832cbb9769f4dafaad66daf1198e22222",
+    "controlled/hyperbolic-oracle-proof.txt": "df4154d0bfba5e422a5bd17b148144c02467fbe59e57bf8d16532360fb587faa",
+    "controlled/collective.txt": "0a0a67935202280a4b628798c51d838c7fa59c5568b6c8c5475a58abd6539074",
+    "controlled/hyperbolic-oracle-receipt.json": "e1dca56eb0e3f8d7747999208dac2b8d561a01b5e7fc271066b1e3bfd5acfe46",
+    "controlled/hyperbolic-proof.txt": "84bec354abf7eb1707bb885c5c191fe841c6aedbf5a5f5dcbc70dba4e5a9f792",
+    "controlled/hyperbolic_exact.py": "6e155c28dfdb26d642191a0d7386473294bea030b1edf8e88ae70c664e163177",
+    "controlled/oracle-receipt.json": "ec4115eeb96670f8a3e0e561b8352c0e72ef2587f4861c4a24856e32679ab108",
+    "controlled/matrix-closure-notes.txt": "5bcff69f4c03155d519ff068baa980e5e71b906c6347c0ec2163dcd15f7a2bad",
+    "controlled/oracle-proof-review.txt": "5a2aaac6d631066adfed920805d51b95cac0ecab65be38ce22d86a7918d5bab5",
+    "controlled/proof.txt": "93ac9851386d7dec5353c4fe595caf1cc055224ec166ebd338ea24eaa775a022",
+    "controlled/phase-deficiency.txt": "159470c9c446525841126b5a300a372769e3cfb50bf469c584ff89550a112c22",
+    "audit/matrix-audit-replay.py": "ad2481d9ef154f148cc64ab681d345bcbd88c2cd20e3dd357691126403bb76ef",
+    "audit/scalar-audit.txt": "f250f76582253b411e9a168049e7aca1376abb3a4d5a8e46a878d20fb2088b59",
+    "audit/independent_replay.py": "e27641773fad359843eb58ff59ab87316c4927da75a593b1dce4ada95e21d032",
+    "audit/matrix-audit-replay.json": "a4d264efd2d3aab3cf6ab8e78db9140eedb8f6354450a3fa9a461e78d23179b0",
+    "audit/replay.json": "7b39c4bb8f5a5df7ec690e56a2b6b8d792815dd4815a6e8fa3878fb6e1ed29fb",
+    "audit/decision-replay.json": "2b3f6f3f3cd70bccf35865ced79ff52560eabd354fb0256c48de1b015a2f1d17",
+    "audit/matrix-audit-proof.txt": "9ccf45da5c8fb353b33a664b8932d179fd0f38ea7ee15a7b4447e57638ac6eae",
+    "audit/decision_replay.py": "f16e492afcf9a4e744bce72ee8a05aa82894c0f4a3a1126ce7ee20166323b91f",
+    "audit/scalar-audit.py": "d68a57d3724629358a92f9d04bee256c5a1b132a348d5fce59dc0a1994036fbe",
+    "audit/scalar-audit.json": "ebfd255a84e60cb21e97acd29c4f3ee3aa0c5920aefea5fe96ef99ea573e95d6"
+  },
+  "commands": [
+    "python3 -B audit/scalar-audit.py",
+    "python3 -B audit/matrix-audit-replay.py",
+    "python3 -B audit/independent_replay.py",
+    "python3 -B audit/decision_replay.py"
+  ],
+  "requirements": "Python 3 with assertions enabled and SymPy 1.14.0; no Lean, network or repository needed for replay.",
+  "attribution": "Verified GPT Pro supplied exact matrix entropy/quadratic reduction; root hyperbolic-proof.txt supplies the independent global scalar closure. Prior controlled-review proofs/replays are retained unchanged.",
+  "exploratory_exclusion": "hyperbolic-oracle-proof.txt is retained only as historical input. Its local Taylor-contact and endpoint-integrability arguments are erroneous and are not used in either app.",
+  "scope": "Analytic proofs establish the quantified claims. Exact algebra and finite certified examples supplement them; no Lean/kernel, frozen coverage or unrestricted C(2) acceptance.",
+  "pinned_antecedents": {
+    "pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+    "sources": [
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md",
+        "pin_sha256": "b951d27aa07ee94c27c07c1e5ed48e01de1e7235717711b623a6a1d01424cfee",
+        "pin_bytes": 299439,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "227": {
+            "sha256": "194121e514a183cd25b3299501972d3cc416fc48307cdf11e29a5a396f5f17b4",
+            "bytes": 3641,
+            "matches_working_range": true
+          },
+          "245": {
+            "sha256": "5309d588262697ed58d8e463021d0c0dccaac3310a2ab458274190c20b293916",
+            "bytes": 3349,
+            "matches_working_range": true
+          },
+          "246": {
+            "sha256": "4f6acfe40662070d62ade1d1682ae8af3e2fbace61c2d5ef15e40d5212bbf8ef",
+            "bytes": 5135,
+            "matches_working_range": true
+          },
+          "247": {
+            "sha256": "788a23fa3629044ae911fa717d667ccb9acf4e99c1526fa5fd62d90eab748931",
+            "bytes": 5273,
+            "matches_working_range": true
+          },
+          "248": {
+            "sha256": "b6c37dca65b98469dc4cc77f713d7f73ee999d71ecaff26accf3d89b0cad6a45",
+            "bytes": 3571,
+            "matches_working_range": true
+          },
+          "249": {
+            "sha256": "a2f39b1a3c048be2bc1bd5ebb10c9ec14cc5ac0683ac04e8bf756aa533b22051",
+            "bytes": 4104,
+            "matches_working_range": true
+          },
+          "250": {
+            "sha256": "64b91c92ad294490dcd8284dc1de8f94149ec0a714a58287a05c783cd8df3bc8",
+            "bytes": 3031,
+            "matches_working_range": true
+          },
+          "251": {
+            "sha256": "91cf14c425027064667990e6750c8de282ee6363b3a0aaaabf5c1d6caa5887f9",
+            "bytes": 3814,
+            "matches_working_range": true
+          },
+          "252": {
+            "sha256": "9821204be78b35370a99730d25aa6296c464f5f5b23fbe7ad3dc16fa17e85eaa",
+            "bytes": 1857,
+            "matches_working_range": true
+          },
+          "253": {
+            "sha256": "fb4c801777484aa6cd9477c3bfde0d86b9490a018e99a8b63ffa68d69c267299",
+            "bytes": 3859,
+            "matches_working_range": true
+          },
+          "254": {
+            "sha256": "25c0564f8f4aa017c54f93c86c2bb453a461f63c42de1352e54b290febbc5529",
+            "bytes": 2914,
+            "matches_working_range": true
+          },
+          "255": {
+            "sha256": "2318be82ccd94b5b5edec1cd3c0e54f75c798981d966de5050bdf75414f76d1f",
+            "bytes": 3159,
+            "matches_working_range": true
+          },
+          "256": {
+            "sha256": "007f9b0808ff160e7d0e6825c720114f8eff55a9c2f3b008010509992be04fee",
+            "bytes": 1506,
+            "matches_working_range": true
+          },
+          "257": {
+            "sha256": "eb6901abad61bcb87ec34b75818e0500191c10daa579a672631067a9505c29c8",
+            "bytes": 1884,
+            "matches_working_range": true
+          },
+          "258": {
+            "sha256": "582a2b0def2c17532cdb0ed1ae01019ae644fa0b52db651ec0e25dadde2d9113",
+            "bytes": 2408,
+            "matches_working_range": true
+          },
+          "259": {
+            "sha256": "83008be5890b105a00ee395a7d554acff2c4726727429a058b0c1959d4622967",
+            "bytes": 2307,
+            "matches_working_range": true
+          },
+          "260": {
+            "sha256": "acdb3ebce04f898814e31e1a885dcd41ecf6c31520e2706493280617f22e7164",
+            "bytes": 3523,
+            "matches_working_range": true
+          },
+          "261": {
+            "sha256": "2e426e743818cd28a2c8de74d79cc8d309bcecdad9bbd34751ec1567b4d05eea",
+            "bytes": 2846,
+            "matches_working_range": true
+          },
+          "262": {
+            "sha256": "c79f6f61a95d9ba8d64ead6c28a097b1a09f6f9f7f1890a2045ac9466df1b4f9",
+            "bytes": 3583,
+            "matches_working_range": true
+          },
+          "263": {
+            "sha256": "5fca09e7389d717446ff4ac1bcf5cd4dcf80b309e4c13e5b7d982ecea718c8d1",
+            "bytes": 2166,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XI.md",
+        "pin_sha256": "38b271b71dc72aef8a256483a30b1c1d59f0f0aa57d37034960ef90a49941ecb",
+        "pin_bytes": 575629,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "870": {
+            "sha256": "db66be3c58c3a8e26747c8e0023f5d078c0247c96e51e6e0154a98147a3dff8e",
+            "bytes": 6322,
+            "matches_working_range": true
+          },
+          "872": {
+            "sha256": "c07763181b6b69bffa9a9f29383aa34f94bb99594feb9ebc727e5b3b8d154603",
+            "bytes": 5608,
+            "matches_working_range": true
+          },
+          "873": {
+            "sha256": "12f060b3564c8302de48773e7687c821be7f05f9e1b21d152b6b13e335bbcaec",
+            "bytes": 4115,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md",
+        "pin_sha256": "57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8",
+        "pin_bytes": 205065,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "966": {
+            "sha256": "a9c8b53d0a4ad10de5c19c88baa48996a71c83c6fc47eefb216a979c230a2c8f",
+            "bytes": 9173,
+            "matches_working_range": true
+          },
+          "968": {
+            "sha256": "a9ba3bd130b3cbfb3b540ae4e0abe4736fd20c69ceeda3f74f79eb0f5738584d",
+            "bytes": 5657,
+            "matches_working_range": true
+          },
+          "969": {
+            "sha256": "c5ae04f4d8361c192bb7d591547a63c5ac6283e97f5d10f99bfeb89dd6a59fa6",
+            "bytes": 5688,
+            "matches_working_range": true
+          },
+          "970": {
+            "sha256": "2754020e5e1d450a2524afbe6d415b0acc70bb490f1debd9faa3c43da3e911e5",
+            "bytes": 5545,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md",
+        "pin_sha256": "988c3d27c107ea0466574d1522db44c959d41181dcd943babcc6bf2e2bf89dee",
+        "pin_bytes": 175005,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "980": {
+            "sha256": "91f94d1020193ad788eaaf84d24702c97df3199f01d5475917cb0f0d1e12afaa",
+            "bytes": 15780,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVII.md",
+        "pin_sha256": "bc46d2e4542b4312872bfe0f1ef95344396b41bef2cf65b0acae3ed9ee57c89f",
+        "pin_bytes": 253805,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "1033": {
+            "sha256": "1aafa6e274c9787a73d856aa35ab8cd744190695add16bf5ca3d6cca6216f1d8",
+            "bytes": 8090,
+            "matches_working_range": true
+          },
+          "1039": {
+            "sha256": "d3fec2776ca95a454684a77f3ee0ee7b63336b5077f37ed3317a5cfb2666ec87",
+            "bytes": 3213,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md",
+        "pin_sha256": "8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22",
+        "pin_bytes": 290540,
+        "working_is_pinned_bytes": true,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "1125": {
+            "sha256": "7fb3329fe6f2dcf69c8de4fec45db1819c35d2bd207c63e1b89ac02ec6c4eb8e",
+            "bytes": 28153,
+            "matches_working_range": true
+          }
+        }
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md",
+        "pin_sha256": "5beb73a854dc731f03aa31c996fe443d8df9d476fe63cd499418d2f80fd0f760",
+        "pin_bytes": 165926,
+        "working_is_pinned_bytes": false,
+        "working_contains_pinned_bytes": true,
+        "sections": {
+          "1140": {
+            "sha256": "ac07d0c16d8589b84b599a06ac208763ea5706ff6cf5eef69081af811a25e99e",
+            "bytes": 8803,
+            "matches_working_range": true
+          },
+          "1143": {
+            "sha256": "c4caa387f2e66afe77eb97e493b7a7b3dddb3087316bff69ac702daf7ab0fefb",
+            "bytes": 11903,
+            "matches_working_range": true
+          }
+        }
+      }
+    ]
+  },
+  "flag_replay_comparison": {
+    "all_mathematical_certificates_byte_equivalent": true,
+    "sole_changed_metadata": "proof_sha256; original input later acquired the balanced-population section IV",
+    "old_proof_sha256": "95eb7157e547e7af0484b1448b6cacf21fbe3366706a0c63a51b2f6485849b9b",
+    "current_proof_sha256": "93ac9851386d7dec5353c4fe595caf1cc055224ec166ebd338ea24eaa775a022"
+  },
+  "q61_delivery": {
+    "receipt_sha256": "d9818aabc1a0388adbca83dafffa43ce91610fd383a7f1de5039f835d6cd4c15",
+    "merge": "09c8d757e653656ade1402a163469f97f895b2de",
+    "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1930#issuecomment-7604125475",
+    "tree_removed": true
+  }
+}

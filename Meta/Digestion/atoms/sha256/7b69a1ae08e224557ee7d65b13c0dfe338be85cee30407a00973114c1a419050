@@ -1,0 +1,77 @@
+**Lemma 1145.3 (Sharp finite matched coefficient two).**
+For every block state above, including singular diagonal blocks, put
+$\eta_0=A/p$, $\eta_1=D/r$ when $p,r>0$ and
+$Y_\eta=\mathcal R_\eta(P)$. At a zero population choose its conditional
+density arbitrarily and define its weighted entropy and relative-entropy
+terms to be zero. Then
+$$
+\|\rho-Y_\eta\|_1^2\le2g. \tag{1145.8}
+$$
+The constant two is sharp uniformly over this matched class.
+
+**Proof.** First take $A,D>0$. Let $\mathcal T$ be the linear tangent
+of $\operatorname{LM}$ at $(p,r)$ applied to $L_A,R_D$, and set
+$$
+\begin{gathered}
+\mathcal G(X)=\sqrt A X\sqrt D,\quad S=\sqrt{A/p}\sqrt{D/r},\\
+\mathcal J=(1/3+1/(12p))L_A+(1/3+1/(12r))R_D,\\
+\mathcal B=\mathcal T-\mathcal M,\qquad
+\mathcal H=\mathcal M-(\ell/\sqrt{pr})\mathcal G.
+\end{gathered}
+$$
+These superoperators commute in the joint spectral basis of $L_A,R_D$.
+For an eigenvalue pair $x,y>0$, put
+$u=\frac12\log(p/r)$ and $h=\frac12\log(x/y)-u$.
+The entries of $\mathcal M,\mathcal T,\mathcal J,
+(\ell/\sqrt{pr})\mathcal G$ are respectively
+$\sqrt{xy}$ times $F,T,J,A$ of Lemma 1145.1.
+For example $p=e^u/(2\cosh u)$ and
+$\partial_p\ell=(f(u)+f'(u))e^{-u}/2$ verify the tangent;
+the other entries follow by substitution. Therefore
+$$
+\mathcal H^2\preceq\mathcal B(\mathcal J-\mathcal M),\qquad
+\mathcal B\succeq0,\quad\mathcal J-\mathcal M\succeq0. \tag{1145.9}
+$$
+For a unitary $U$ set
+$\alpha=\langle U,S\rangle$, $s=\langle I,\mathcal MI\rangle$,
+$\nu=\langle U,\mathcal MU\rangle$, $z=\langle I,\mathcal MU\rangle$.
+Euler homogeneity gives $\langle I,\mathcal TI\rangle=\ell$;
+unitarity gives $\langle U,\mathcal JU\rangle=1/2$ exactly.
+Cauchy in the simultaneous eigenbasis in (1145.9) yields
+$$
+|z-\ell\bar\alpha|^2\le(\ell-s)(1/2-\nu). \tag{1145.10}
+$$
+Put $K=\mathcal M^{-1}-|I\rangle\langle I|/\ell\succeq0$;
+positivity follows from $s\le\ell$ and weighted Cauchy.
+For $s<\ell$, its inverse is
+$K^{-1}=\mathcal M+|\mathcal MI\rangle\langle\mathcal MI|/(\ell-s)$.
+With $b=U-\bar\alpha I$, direct expansion gives
+$$
+\langle b,K^{-1}b\rangle
+=\nu-\ell|\alpha|^2+\frac{|z-\ell\bar\alpha|^2}{\ell-s}
+\le\frac12-\ell|\alpha|^2\le\frac12. \tag{1145.11}
+$$
+Thus $|\langle U,C-cS\rangle|^2=|\langle b,C\rangle|^2
+\le Q_p(C)/2$. If $s=\ell$, positivity of $\mathcal B$ gives
+$\mathcal BI=0$, and (1145.9) gives $\mathcal HI=0$.
+Consequently $\mathcal MI=\ell S$ and $\langle I,\mathcal Mb\rangle=0$.
+It follows that $K(\mathcal Mb)=b$. Positive quadratic Cauchy gives
+$$
+|\langle b,C\rangle|^2\le Q_p(C)\langle b,\mathcal Mb\rangle,
+\qquad \langle b,\mathcal Mb\rangle=\nu-\ell|\alpha|^2\le1/2.
+$$
+This treats the endpoint directly. Maximizing over unitary $U$, the
+trace-norm duality gives $Q_p(C)\ge2\|C-cS\|_1^2$.
+The matched residual has zero diagonal blocks and off-diagonal block
+$C-cS$, so its trace norm is $2\|C-cS\|_1$.
+Lemma 1145.2 proves (1145.8).
+
+For semidefinite $A,D$ at fixed $p,r>0$, replace the source by
+$(1-\epsilon)\rho+\epsilon\operatorname{diag}(pI/m,rI/m)$.
+Finite-dimensional entropy and square roots are continuous, so both
+sides of (1145.8) converge. If $p=0$ or $r=0$, positivity deletes
+the off-diagonal block and matching recovers the source exactly.
+Finally $A=D=I_2/4$, $C=t\operatorname{diag}(1,-1)$, $|t|<1/4$,
+has $c=0$, squared error $16t^2$ and $g=8t^2+O(t^4)$ by the
+scalar logarithm expansion. Its ratio tends to two. $\square$
+

@@ -1,0 +1,1063 @@
+{
+  "theory_pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "input_sha256": {
+    "proof.txt": "93ac9851386d7dec5353c4fe595caf1cc055224ec166ebd338ea24eaa775a022",
+    "collective.txt": "0a0a67935202280a4b628798c51d838c7fa59c5568b6c8c5475a58abd6539074",
+    "phase-deficiency.txt": "159470c9c446525841126b5a300a372769e3cfb50bf469c584ff89550a112c22"
+  },
+  "replay_sha256": "f16e492afcf9a4e744bce72ee8a05aa82894c0f4a3a1126ce7ee20166323b91f",
+  "arithmetic_dependency_sha256": "e27641773fad359843eb58ff59ab87316c4927da75a593b1dce4ada95e21d032",
+  "symbolic_identities": [
+    "exact conditional M_(conj(w)/sqrt(uv), beta) identification",
+    "conditional Poisson intensity, before count averaging",
+    "conditional coherent amplitude, with lower-left phase",
+    "common count intensity expectation",
+    "weighted pure-pair Helstrom characteristic polynomial",
+    "weighted pure-pair trace-norm discriminant",
+    "active-prefix radius quadratic",
+    "active KKT gradient is common",
+    "active normalization",
+    "phase conjugation L=3, label=0",
+    "phase conjugation L=3, label=1",
+    "phase conjugation L=3, label=2",
+    "residue Fourier filter L=3, r=0, n=0",
+    "residue Fourier filter L=3, r=0, n=1",
+    "residue Fourier filter L=3, r=0, n=2",
+    "residue Fourier filter L=3, r=1, n=0",
+    "residue Fourier filter L=3, r=1, n=1",
+    "residue Fourier filter L=3, r=1, n=2",
+    "residue Fourier filter L=3, r=2, n=0",
+    "residue Fourier filter L=3, r=2, n=1",
+    "residue Fourier filter L=3, r=2, n=2",
+    "phase conjugation L=4, label=0",
+    "phase conjugation L=4, label=1",
+    "phase conjugation L=4, label=2",
+    "phase conjugation L=4, label=3",
+    "residue Fourier filter L=4, r=0, n=0",
+    "residue Fourier filter L=4, r=0, n=1",
+    "residue Fourier filter L=4, r=0, n=2",
+    "residue Fourier filter L=4, r=0, n=3",
+    "residue Fourier filter L=4, r=1, n=0",
+    "residue Fourier filter L=4, r=1, n=1",
+    "residue Fourier filter L=4, r=1, n=2",
+    "residue Fourier filter L=4, r=1, n=3",
+    "residue Fourier filter L=4, r=2, n=0",
+    "residue Fourier filter L=4, r=2, n=1",
+    "residue Fourier filter L=4, r=2, n=2",
+    "residue Fourier filter L=4, r=2, n=3",
+    "residue Fourier filter L=4, r=3, n=0",
+    "residue Fourier filter L=4, r=3, n=1",
+    "residue Fourier filter L=4, r=3, n=2",
+    "residue Fourier filter L=4, r=3, n=3",
+    "phase conjugation L=5, label=0",
+    "phase conjugation L=5, label=1",
+    "phase conjugation L=5, label=2",
+    "phase conjugation L=5, label=3",
+    "phase conjugation L=5, label=4",
+    "residue Fourier filter L=5, r=0, n=0",
+    "residue Fourier filter L=5, r=0, n=1",
+    "residue Fourier filter L=5, r=0, n=2",
+    "residue Fourier filter L=5, r=0, n=3",
+    "residue Fourier filter L=5, r=0, n=4",
+    "residue Fourier filter L=5, r=1, n=0",
+    "residue Fourier filter L=5, r=1, n=1",
+    "residue Fourier filter L=5, r=1, n=2",
+    "residue Fourier filter L=5, r=1, n=3",
+    "residue Fourier filter L=5, r=1, n=4",
+    "residue Fourier filter L=5, r=2, n=0",
+    "residue Fourier filter L=5, r=2, n=1",
+    "residue Fourier filter L=5, r=2, n=2",
+    "residue Fourier filter L=5, r=2, n=3",
+    "residue Fourier filter L=5, r=2, n=4",
+    "residue Fourier filter L=5, r=3, n=0",
+    "residue Fourier filter L=5, r=3, n=1",
+    "residue Fourier filter L=5, r=3, n=2",
+    "residue Fourier filter L=5, r=3, n=3",
+    "residue Fourier filter L=5, r=3, n=4",
+    "residue Fourier filter L=5, r=4, n=0",
+    "residue Fourier filter L=5, r=4, n=1",
+    "residue Fourier filter L=5, r=4, n=2",
+    "residue Fourier filter L=5, r=4, n=3",
+    "residue Fourier filter L=5, r=4, n=4",
+    "phase conjugation L=6, label=0",
+    "phase conjugation L=6, label=1",
+    "phase conjugation L=6, label=2",
+    "phase conjugation L=6, label=3",
+    "phase conjugation L=6, label=4",
+    "phase conjugation L=6, label=5",
+    "residue Fourier filter L=6, r=0, n=0",
+    "residue Fourier filter L=6, r=0, n=1",
+    "residue Fourier filter L=6, r=0, n=2",
+    "residue Fourier filter L=6, r=0, n=3",
+    "residue Fourier filter L=6, r=0, n=4",
+    "residue Fourier filter L=6, r=0, n=5",
+    "residue Fourier filter L=6, r=1, n=0",
+    "residue Fourier filter L=6, r=1, n=1",
+    "residue Fourier filter L=6, r=1, n=2",
+    "residue Fourier filter L=6, r=1, n=3",
+    "residue Fourier filter L=6, r=1, n=4",
+    "residue Fourier filter L=6, r=1, n=5",
+    "residue Fourier filter L=6, r=2, n=0",
+    "residue Fourier filter L=6, r=2, n=1",
+    "residue Fourier filter L=6, r=2, n=2",
+    "residue Fourier filter L=6, r=2, n=3",
+    "residue Fourier filter L=6, r=2, n=4",
+    "residue Fourier filter L=6, r=2, n=5",
+    "residue Fourier filter L=6, r=3, n=0",
+    "residue Fourier filter L=6, r=3, n=1",
+    "residue Fourier filter L=6, r=3, n=2",
+    "residue Fourier filter L=6, r=3, n=3",
+    "residue Fourier filter L=6, r=3, n=4",
+    "residue Fourier filter L=6, r=3, n=5",
+    "residue Fourier filter L=6, r=4, n=0",
+    "residue Fourier filter L=6, r=4, n=1",
+    "residue Fourier filter L=6, r=4, n=2",
+    "residue Fourier filter L=6, r=4, n=3",
+    "residue Fourier filter L=6, r=4, n=4",
+    "residue Fourier filter L=6, r=4, n=5",
+    "residue Fourier filter L=6, r=5, n=0",
+    "residue Fourier filter L=6, r=5, n=1",
+    "residue Fourier filter L=6, r=5, n=2",
+    "residue Fourier filter L=6, r=5, n=3",
+    "residue Fourier filter L=6, r=5, n=4",
+    "residue Fourier filter L=6, r=5, n=5",
+    "phase conjugation L=7, label=0",
+    "phase conjugation L=7, label=1",
+    "phase conjugation L=7, label=2",
+    "phase conjugation L=7, label=3",
+    "phase conjugation L=7, label=4",
+    "phase conjugation L=7, label=5",
+    "phase conjugation L=7, label=6",
+    "residue Fourier filter L=7, r=0, n=0",
+    "residue Fourier filter L=7, r=0, n=1",
+    "residue Fourier filter L=7, r=0, n=2",
+    "residue Fourier filter L=7, r=0, n=3",
+    "residue Fourier filter L=7, r=0, n=4",
+    "residue Fourier filter L=7, r=0, n=5",
+    "residue Fourier filter L=7, r=0, n=6",
+    "residue Fourier filter L=7, r=1, n=0",
+    "residue Fourier filter L=7, r=1, n=1",
+    "residue Fourier filter L=7, r=1, n=2",
+    "residue Fourier filter L=7, r=1, n=3",
+    "residue Fourier filter L=7, r=1, n=4",
+    "residue Fourier filter L=7, r=1, n=5",
+    "residue Fourier filter L=7, r=1, n=6",
+    "residue Fourier filter L=7, r=2, n=0",
+    "residue Fourier filter L=7, r=2, n=1",
+    "residue Fourier filter L=7, r=2, n=2",
+    "residue Fourier filter L=7, r=2, n=3",
+    "residue Fourier filter L=7, r=2, n=4",
+    "residue Fourier filter L=7, r=2, n=5",
+    "residue Fourier filter L=7, r=2, n=6",
+    "residue Fourier filter L=7, r=3, n=0",
+    "residue Fourier filter L=7, r=3, n=1",
+    "residue Fourier filter L=7, r=3, n=2",
+    "residue Fourier filter L=7, r=3, n=3",
+    "residue Fourier filter L=7, r=3, n=4",
+    "residue Fourier filter L=7, r=3, n=5",
+    "residue Fourier filter L=7, r=3, n=6",
+    "residue Fourier filter L=7, r=4, n=0",
+    "residue Fourier filter L=7, r=4, n=1",
+    "residue Fourier filter L=7, r=4, n=2",
+    "residue Fourier filter L=7, r=4, n=3",
+    "residue Fourier filter L=7, r=4, n=4",
+    "residue Fourier filter L=7, r=4, n=5",
+    "residue Fourier filter L=7, r=4, n=6",
+    "residue Fourier filter L=7, r=5, n=0",
+    "residue Fourier filter L=7, r=5, n=1",
+    "residue Fourier filter L=7, r=5, n=2",
+    "residue Fourier filter L=7, r=5, n=3",
+    "residue Fourier filter L=7, r=5, n=4",
+    "residue Fourier filter L=7, r=5, n=5",
+    "residue Fourier filter L=7, r=5, n=6",
+    "residue Fourier filter L=7, r=6, n=0",
+    "residue Fourier filter L=7, r=6, n=1",
+    "residue Fourier filter L=7, r=6, n=2",
+    "residue Fourier filter L=7, r=6, n=3",
+    "residue Fourier filter L=7, r=6, n=4",
+    "residue Fourier filter L=7, r=6, n=5",
+    "residue Fourier filter L=7, r=6, n=6",
+    "phase conjugation L=8, label=0",
+    "phase conjugation L=8, label=1",
+    "phase conjugation L=8, label=2",
+    "phase conjugation L=8, label=3",
+    "phase conjugation L=8, label=4",
+    "phase conjugation L=8, label=5",
+    "phase conjugation L=8, label=6",
+    "phase conjugation L=8, label=7",
+    "residue Fourier filter L=8, r=0, n=0",
+    "residue Fourier filter L=8, r=0, n=1",
+    "residue Fourier filter L=8, r=0, n=2",
+    "residue Fourier filter L=8, r=0, n=3",
+    "residue Fourier filter L=8, r=0, n=4",
+    "residue Fourier filter L=8, r=0, n=5",
+    "residue Fourier filter L=8, r=0, n=6",
+    "residue Fourier filter L=8, r=0, n=7",
+    "residue Fourier filter L=8, r=1, n=0",
+    "residue Fourier filter L=8, r=1, n=1",
+    "residue Fourier filter L=8, r=1, n=2",
+    "residue Fourier filter L=8, r=1, n=3",
+    "residue Fourier filter L=8, r=1, n=4",
+    "residue Fourier filter L=8, r=1, n=5",
+    "residue Fourier filter L=8, r=1, n=6",
+    "residue Fourier filter L=8, r=1, n=7",
+    "residue Fourier filter L=8, r=2, n=0",
+    "residue Fourier filter L=8, r=2, n=1",
+    "residue Fourier filter L=8, r=2, n=2",
+    "residue Fourier filter L=8, r=2, n=3",
+    "residue Fourier filter L=8, r=2, n=4",
+    "residue Fourier filter L=8, r=2, n=5",
+    "residue Fourier filter L=8, r=2, n=6",
+    "residue Fourier filter L=8, r=2, n=7",
+    "residue Fourier filter L=8, r=3, n=0",
+    "residue Fourier filter L=8, r=3, n=1",
+    "residue Fourier filter L=8, r=3, n=2",
+    "residue Fourier filter L=8, r=3, n=3",
+    "residue Fourier filter L=8, r=3, n=4",
+    "residue Fourier filter L=8, r=3, n=5",
+    "residue Fourier filter L=8, r=3, n=6",
+    "residue Fourier filter L=8, r=3, n=7",
+    "residue Fourier filter L=8, r=4, n=0",
+    "residue Fourier filter L=8, r=4, n=1",
+    "residue Fourier filter L=8, r=4, n=2",
+    "residue Fourier filter L=8, r=4, n=3",
+    "residue Fourier filter L=8, r=4, n=4",
+    "residue Fourier filter L=8, r=4, n=5",
+    "residue Fourier filter L=8, r=4, n=6",
+    "residue Fourier filter L=8, r=4, n=7",
+    "residue Fourier filter L=8, r=5, n=0",
+    "residue Fourier filter L=8, r=5, n=1",
+    "residue Fourier filter L=8, r=5, n=2",
+    "residue Fourier filter L=8, r=5, n=3",
+    "residue Fourier filter L=8, r=5, n=4",
+    "residue Fourier filter L=8, r=5, n=5",
+    "residue Fourier filter L=8, r=5, n=6",
+    "residue Fourier filter L=8, r=5, n=7",
+    "residue Fourier filter L=8, r=6, n=0",
+    "residue Fourier filter L=8, r=6, n=1",
+    "residue Fourier filter L=8, r=6, n=2",
+    "residue Fourier filter L=8, r=6, n=3",
+    "residue Fourier filter L=8, r=6, n=4",
+    "residue Fourier filter L=8, r=6, n=5",
+    "residue Fourier filter L=8, r=6, n=6",
+    "residue Fourier filter L=8, r=6, n=7",
+    "residue Fourier filter L=8, r=7, n=0",
+    "residue Fourier filter L=8, r=7, n=1",
+    "residue Fourier filter L=8, r=7, n=2",
+    "residue Fourier filter L=8, r=7, n=3",
+    "residue Fourier filter L=8, r=7, n=4",
+    "residue Fourier filter L=8, r=7, n=5",
+    "residue Fourier filter L=8, r=7, n=6",
+    "residue Fourier filter L=8, r=7, n=7",
+    "phase conjugation L=9, label=0",
+    "phase conjugation L=9, label=1",
+    "phase conjugation L=9, label=2",
+    "phase conjugation L=9, label=3",
+    "phase conjugation L=9, label=4",
+    "phase conjugation L=9, label=5",
+    "phase conjugation L=9, label=6",
+    "phase conjugation L=9, label=7",
+    "phase conjugation L=9, label=8",
+    "residue Fourier filter L=9, r=0, n=0",
+    "residue Fourier filter L=9, r=0, n=1",
+    "residue Fourier filter L=9, r=0, n=2",
+    "residue Fourier filter L=9, r=0, n=3",
+    "residue Fourier filter L=9, r=0, n=4",
+    "residue Fourier filter L=9, r=0, n=5",
+    "residue Fourier filter L=9, r=0, n=6",
+    "residue Fourier filter L=9, r=0, n=7",
+    "residue Fourier filter L=9, r=0, n=8",
+    "residue Fourier filter L=9, r=1, n=0",
+    "residue Fourier filter L=9, r=1, n=1",
+    "residue Fourier filter L=9, r=1, n=2",
+    "residue Fourier filter L=9, r=1, n=3",
+    "residue Fourier filter L=9, r=1, n=4",
+    "residue Fourier filter L=9, r=1, n=5",
+    "residue Fourier filter L=9, r=1, n=6",
+    "residue Fourier filter L=9, r=1, n=7",
+    "residue Fourier filter L=9, r=1, n=8",
+    "residue Fourier filter L=9, r=2, n=0",
+    "residue Fourier filter L=9, r=2, n=1",
+    "residue Fourier filter L=9, r=2, n=2",
+    "residue Fourier filter L=9, r=2, n=3",
+    "residue Fourier filter L=9, r=2, n=4",
+    "residue Fourier filter L=9, r=2, n=5",
+    "residue Fourier filter L=9, r=2, n=6",
+    "residue Fourier filter L=9, r=2, n=7",
+    "residue Fourier filter L=9, r=2, n=8",
+    "residue Fourier filter L=9, r=3, n=0",
+    "residue Fourier filter L=9, r=3, n=1",
+    "residue Fourier filter L=9, r=3, n=2",
+    "residue Fourier filter L=9, r=3, n=3",
+    "residue Fourier filter L=9, r=3, n=4",
+    "residue Fourier filter L=9, r=3, n=5",
+    "residue Fourier filter L=9, r=3, n=6",
+    "residue Fourier filter L=9, r=3, n=7",
+    "residue Fourier filter L=9, r=3, n=8",
+    "residue Fourier filter L=9, r=4, n=0",
+    "residue Fourier filter L=9, r=4, n=1",
+    "residue Fourier filter L=9, r=4, n=2",
+    "residue Fourier filter L=9, r=4, n=3",
+    "residue Fourier filter L=9, r=4, n=4",
+    "residue Fourier filter L=9, r=4, n=5",
+    "residue Fourier filter L=9, r=4, n=6",
+    "residue Fourier filter L=9, r=4, n=7",
+    "residue Fourier filter L=9, r=4, n=8",
+    "residue Fourier filter L=9, r=5, n=0",
+    "residue Fourier filter L=9, r=5, n=1",
+    "residue Fourier filter L=9, r=5, n=2",
+    "residue Fourier filter L=9, r=5, n=3",
+    "residue Fourier filter L=9, r=5, n=4",
+    "residue Fourier filter L=9, r=5, n=5",
+    "residue Fourier filter L=9, r=5, n=6",
+    "residue Fourier filter L=9, r=5, n=7",
+    "residue Fourier filter L=9, r=5, n=8",
+    "residue Fourier filter L=9, r=6, n=0",
+    "residue Fourier filter L=9, r=6, n=1",
+    "residue Fourier filter L=9, r=6, n=2",
+    "residue Fourier filter L=9, r=6, n=3",
+    "residue Fourier filter L=9, r=6, n=4",
+    "residue Fourier filter L=9, r=6, n=5",
+    "residue Fourier filter L=9, r=6, n=6",
+    "residue Fourier filter L=9, r=6, n=7",
+    "residue Fourier filter L=9, r=6, n=8",
+    "residue Fourier filter L=9, r=7, n=0",
+    "residue Fourier filter L=9, r=7, n=1",
+    "residue Fourier filter L=9, r=7, n=2",
+    "residue Fourier filter L=9, r=7, n=3",
+    "residue Fourier filter L=9, r=7, n=4",
+    "residue Fourier filter L=9, r=7, n=5",
+    "residue Fourier filter L=9, r=7, n=6",
+    "residue Fourier filter L=9, r=7, n=7",
+    "residue Fourier filter L=9, r=7, n=8",
+    "residue Fourier filter L=9, r=8, n=0",
+    "residue Fourier filter L=9, r=8, n=1",
+    "residue Fourier filter L=9, r=8, n=2",
+    "residue Fourier filter L=9, r=8, n=3",
+    "residue Fourier filter L=9, r=8, n=4",
+    "residue Fourier filter L=9, r=8, n=5",
+    "residue Fourier filter L=9, r=8, n=6",
+    "residue Fourier filter L=9, r=8, n=7",
+    "residue Fourier filter L=9, r=8, n=8",
+    "phase conjugation L=10, label=0",
+    "phase conjugation L=10, label=1",
+    "phase conjugation L=10, label=2",
+    "phase conjugation L=10, label=3",
+    "phase conjugation L=10, label=4",
+    "phase conjugation L=10, label=5",
+    "phase conjugation L=10, label=6",
+    "phase conjugation L=10, label=7",
+    "phase conjugation L=10, label=8",
+    "phase conjugation L=10, label=9",
+    "residue Fourier filter L=10, r=0, n=0",
+    "residue Fourier filter L=10, r=0, n=1",
+    "residue Fourier filter L=10, r=0, n=2",
+    "residue Fourier filter L=10, r=0, n=3",
+    "residue Fourier filter L=10, r=0, n=4",
+    "residue Fourier filter L=10, r=0, n=5",
+    "residue Fourier filter L=10, r=0, n=6",
+    "residue Fourier filter L=10, r=0, n=7",
+    "residue Fourier filter L=10, r=0, n=8",
+    "residue Fourier filter L=10, r=0, n=9",
+    "residue Fourier filter L=10, r=1, n=0",
+    "residue Fourier filter L=10, r=1, n=1",
+    "residue Fourier filter L=10, r=1, n=2",
+    "residue Fourier filter L=10, r=1, n=3",
+    "residue Fourier filter L=10, r=1, n=4",
+    "residue Fourier filter L=10, r=1, n=5",
+    "residue Fourier filter L=10, r=1, n=6",
+    "residue Fourier filter L=10, r=1, n=7",
+    "residue Fourier filter L=10, r=1, n=8",
+    "residue Fourier filter L=10, r=1, n=9",
+    "residue Fourier filter L=10, r=2, n=0",
+    "residue Fourier filter L=10, r=2, n=1",
+    "residue Fourier filter L=10, r=2, n=2",
+    "residue Fourier filter L=10, r=2, n=3",
+    "residue Fourier filter L=10, r=2, n=4",
+    "residue Fourier filter L=10, r=2, n=5",
+    "residue Fourier filter L=10, r=2, n=6",
+    "residue Fourier filter L=10, r=2, n=7",
+    "residue Fourier filter L=10, r=2, n=8",
+    "residue Fourier filter L=10, r=2, n=9",
+    "residue Fourier filter L=10, r=3, n=0",
+    "residue Fourier filter L=10, r=3, n=1",
+    "residue Fourier filter L=10, r=3, n=2",
+    "residue Fourier filter L=10, r=3, n=3",
+    "residue Fourier filter L=10, r=3, n=4",
+    "residue Fourier filter L=10, r=3, n=5",
+    "residue Fourier filter L=10, r=3, n=6",
+    "residue Fourier filter L=10, r=3, n=7",
+    "residue Fourier filter L=10, r=3, n=8",
+    "residue Fourier filter L=10, r=3, n=9",
+    "residue Fourier filter L=10, r=4, n=0",
+    "residue Fourier filter L=10, r=4, n=1",
+    "residue Fourier filter L=10, r=4, n=2",
+    "residue Fourier filter L=10, r=4, n=3",
+    "residue Fourier filter L=10, r=4, n=4",
+    "residue Fourier filter L=10, r=4, n=5",
+    "residue Fourier filter L=10, r=4, n=6",
+    "residue Fourier filter L=10, r=4, n=7",
+    "residue Fourier filter L=10, r=4, n=8",
+    "residue Fourier filter L=10, r=4, n=9",
+    "residue Fourier filter L=10, r=5, n=0",
+    "residue Fourier filter L=10, r=5, n=1",
+    "residue Fourier filter L=10, r=5, n=2",
+    "residue Fourier filter L=10, r=5, n=3",
+    "residue Fourier filter L=10, r=5, n=4",
+    "residue Fourier filter L=10, r=5, n=5",
+    "residue Fourier filter L=10, r=5, n=6",
+    "residue Fourier filter L=10, r=5, n=7",
+    "residue Fourier filter L=10, r=5, n=8",
+    "residue Fourier filter L=10, r=5, n=9",
+    "residue Fourier filter L=10, r=6, n=0",
+    "residue Fourier filter L=10, r=6, n=1",
+    "residue Fourier filter L=10, r=6, n=2",
+    "residue Fourier filter L=10, r=6, n=3",
+    "residue Fourier filter L=10, r=6, n=4",
+    "residue Fourier filter L=10, r=6, n=5",
+    "residue Fourier filter L=10, r=6, n=6",
+    "residue Fourier filter L=10, r=6, n=7",
+    "residue Fourier filter L=10, r=6, n=8",
+    "residue Fourier filter L=10, r=6, n=9",
+    "residue Fourier filter L=10, r=7, n=0",
+    "residue Fourier filter L=10, r=7, n=1",
+    "residue Fourier filter L=10, r=7, n=2",
+    "residue Fourier filter L=10, r=7, n=3",
+    "residue Fourier filter L=10, r=7, n=4",
+    "residue Fourier filter L=10, r=7, n=5",
+    "residue Fourier filter L=10, r=7, n=6",
+    "residue Fourier filter L=10, r=7, n=7",
+    "residue Fourier filter L=10, r=7, n=8",
+    "residue Fourier filter L=10, r=7, n=9",
+    "residue Fourier filter L=10, r=8, n=0",
+    "residue Fourier filter L=10, r=8, n=1",
+    "residue Fourier filter L=10, r=8, n=2",
+    "residue Fourier filter L=10, r=8, n=3",
+    "residue Fourier filter L=10, r=8, n=4",
+    "residue Fourier filter L=10, r=8, n=5",
+    "residue Fourier filter L=10, r=8, n=6",
+    "residue Fourier filter L=10, r=8, n=7",
+    "residue Fourier filter L=10, r=8, n=8",
+    "residue Fourier filter L=10, r=8, n=9",
+    "residue Fourier filter L=10, r=9, n=0",
+    "residue Fourier filter L=10, r=9, n=1",
+    "residue Fourier filter L=10, r=9, n=2",
+    "residue Fourier filter L=10, r=9, n=3",
+    "residue Fourier filter L=10, r=9, n=4",
+    "residue Fourier filter L=10, r=9, n=5",
+    "residue Fourier filter L=10, r=9, n=6",
+    "residue Fourier filter L=10, r=9, n=7",
+    "residue Fourier filter L=10, r=9, n=8",
+    "residue Fourier filter L=10, r=9, n=9",
+    "flag read/Z/discard is exactly inverse to fair restoration",
+    "forward finite flag map Kraus completeness",
+    "reverse finite flag map Kraus completeness"
+  ],
+  "schur_sector_cases": 81,
+  "exact_prefix_examples": [
+    {
+      "name": "one active",
+      "p": [
+        "49/50",
+        "1/100",
+        "1/100"
+      ],
+      "compatible_prefixes": [
+        {
+          "k": 1,
+          "R": "sqrt(2)/10",
+          "q": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two active",
+      "p": [
+        "100/137",
+        "36/137",
+        "1/137"
+      ],
+      "compatible_prefixes": [
+        {
+          "k": 2,
+          "R": "121/548 + sqrt(15737)/548",
+          "q": [
+            "sqrt(15737)/2192 + 1491/2192",
+            "701/2192 - sqrt(15737)/2192",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all active",
+      "p": [
+        "9/17",
+        "4/17",
+        "4/17"
+      ],
+      "compatible_prefixes": [
+        {
+          "k": 3,
+          "R": "32/51",
+          "q": [
+            "31/51",
+            "10/51",
+            "10/51"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "uniform orthogonal",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "compatible_prefixes": [
+        {
+          "k": 4,
+          "R": "3/4",
+          "q": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zero active-boundary weight",
+      "p": [
+        "15/16",
+        "3/80",
+        "1/40"
+      ],
+      "compatible_prefixes": [
+        {
+          "k": 1,
+          "R": "1/4",
+          "q": [
+            "1",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "k": 2,
+          "R": "1/4",
+          "q": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "poisson_residue_prefix_cases": [
+    {
+      "active_residues": [
+        0,
+        1
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "radius": {
+        "lower": "256363327113059820205653851560454891165727888253574151524989460836109973100174037129119255902585270402254040337849943077/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "128181663556529910102826925780227445582863944126787075762494730418054986550087018564559627951292635201127020168924971547/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "display": [
+          "0.0992790547841906482",
+          "0.0992790547841906482"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "319656464781108437217684146953541364016150481057737709159250971480013518489245297975737675836829852307390311915779420187/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "upper": "2557251718248867497741473175628330912129203848461901673274007771840108147913962383805901406694638818459122495326235361557/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.990319232832509112",
+            "0.990319232832509112"
+          ]
+        },
+        {
+          "lower": "24998159838041091914445996374680962200501944367321839556651584700539474102878810823743946585499012976780676646512131835/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "3124769979755136489305749546835120275062743045915229944581448087567434262859851352967993323187376622097584580814016483/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "display": [
+            "0.00968076716749088761",
+            "0.00968076716749088761"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "L": 3,
+      "lambda": "1/100"
+    },
+    {
+      "active_residues": [
+        0,
+        1,
+        2
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "radius": {
+        "lower": "1647542781846958503867255326585129492564410372892925201558322385578875143032560305320365386805611200258984576827971576149/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "51485711932717453245851728955785296642637824152903912548697574549339848219767509541261418337675350008093268025874111755/80695308690215893426747474125094121072803306025913234775958104891895238188026287332176417290004307232371974124148359168",
+        "display": [
+          "0.638026085634888568",
+          "0.638026085634888568"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "1242031692701435361921201017929844063916857495679835164088218254568186561481225621404612736159525580170611341515995276079/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "1242031692701435361921201017929844063916857495679835164088218254568186561481225621404612736159525580170611341515995276113/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.480988189114219161",
+            "0.480988189114219161"
+          ]
+        },
+        {
+          "lower": "540740839188564922388994528966701902672466327650978810459782813484928055133236659026372568763439623415031115426158189549/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "upper": "1081481678377129844777989057933403805344932655301957620919565626969856110266473318052745137526879246830062230852316379131/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.418813720374094383",
+            "0.418813720374094383"
+          ]
+        },
+        {
+          "lower": "258736507008343382956729096139764005067915641847430727822875475002604950269142255172287479593733004435229599604435838151/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "258736507008343382956729096139764005067915641847430727822875475002604950269142255172287479593733004435229599604435838181/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.100198090511686456",
+            "0.100198090511686456"
+          ]
+        }
+      ],
+      "L": 3,
+      "lambda": "1"
+    },
+    {
+      "active_residues": [
+        0,
+        1
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "radius": {
+        "lower": "765276292137473224491431991418023092328182445366473662456477468762059909694338335998622015748378041305921954321162644291/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "47829768258592076530714499463626443270511402835404603903529841797628744355896145999913875984273627581620122145072665269/161390617380431786853494948250188242145606612051826469551916209783790476376052574664352834580008614464743948248296718336",
+        "display": [
+          "0.296360278155744372",
+          "0.296360278155744372"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "589853497435521024908159219044660518614606575040818160192912780282277768760283905200103516838495111967391197578771878819/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "upper": "2359413989742084099632636876178642074458426300163272640771651121129111075041135620800414067353980447869564790315087515319/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.913704754045756724",
+            "0.913704754045756724"
+          ]
+        },
+        {
+          "lower": "13927243021551530626455143489023112491954968291621929503688014713221034185981598364326955370384836472896148853603748629/161390617380431786853494948250188242145606612051826469551916209783790476376052574664352834580008614464743948248296718336",
+          "upper": "222835888344824490023282295824369799871279492665950872059008235411536546975705573829231285926157383566338381657659978091/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.0862952459542432756",
+            "0.0862952459542432756"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "L": 4,
+      "lambda": "1/10"
+    },
+    {
+      "active_residues": [
+        0,
+        1,
+        2
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radius": {
+        "lower": "1762953765432823852107341819776768771256896340508244235452120200043591024160512722297642693904341907987384579202123184699/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "1762953765432823852107341819776768771256896340508244235452120200043591024160512722297642693904341907987384579202123184719/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "display": [
+          "0.682720049826831521",
+          "0.682720049826831521"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "1151334841838576577171850263536992313489708249091374142804774339711173277119828575827142819026426438950819221830761708013/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "143916855229822072146481282942124039186213531136421767850596792463896659639978571978392852378303304868852402728845213509/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "display": [
+            "0.445864999978839027",
+            "0.445864999978839027"
+          ]
+        },
+        {
+          "lower": "1141281713831635865386401194166697858426179138596384705648466012181868443207422367887552200009226003464376978656415979535/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "570640856915817932693200597083348929213089569298192352824233006090934221603711183943776100004613001732188489328207989797/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "display": [
+            "0.441971833754976642",
+            "0.441971833754976642"
+          ]
+        },
+        {
+          "lower": "289633322416696147097667714299321702413818405141464664377419004647605901689590250914950334244485389020706971485569805745/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "72408330604174036774416928574830425603454601285366166094354751161901475422397562728737583561121347255176742871392451449/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "display": [
+            "0.112163166266184331",
+            "0.112163166266184331"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "L": 5,
+      "lambda": "1"
+    },
+    {
+      "active_residues": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "order": [
+        2,
+        3,
+        4,
+        1,
+        5,
+        0,
+        6
+      ],
+      "radius": {
+        "lower": "2099961304116698290597503470028699037823396220643688245029779330143964257115774452174882258711435233664116082429266714651/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "1049980652058349145298751735014349518911698110321844122514889665071982128557887226087441129355717616832058041214633357341/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "display": [
+          "0.813229316781875622",
+          "0.813229316781875622"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "lower": "94955133047648442869987186813504362562181895599412317729918398663084719512303338992050365341582801063415016113994598591/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "upper": "189910266095296885739974373627008725124363791198824635459836797326169439024606677984100730683165602126830032227989197227/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "display": [
+            "0.147088992205505866",
+            "0.147088992205505866"
+          ]
+        },
+        {
+          "lower": "437873078642312638984906410674395574049847179450705519528107298343334106632220751509188143853235301009969073775106432153/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "upper": "109468269660578159746226602668598893512461794862676379882026824585833526658055187877297035963308825252492268443776608051/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "display": [
+            "0.339140748816079926",
+            "0.339140748816079926"
+          ]
+        },
+        {
+          "lower": "863315394797185384597874391190000435651346064937290378114232366091145976609742715171641181896691723017169681287387565007/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "431657697398592692298937195595000217825673032468645189057116183045572988304871357585820590948345861508584840643693782553/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "display": [
+            "0.334326821785652733",
+            "0.334326821785652733"
+          ]
+        },
+        {
+          "lower": "57920974226813019451035401526275355041242223324109103092567349888811819261680452558928302788830537768141909834896083689/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "upper": "115841948453626038902070803052550710082484446648218206185134699777623638523360905117856605577661075536283819669792167401/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "display": [
+            "0.179443437192761474",
+            "0.179443437192761474"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "lower": "0",
+          "upper": "0",
+          "display": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "L": 7,
+      "lambda": "3"
+    },
+    {
+      "active_residues": [
+        1,
+        2,
+        0,
+        3,
+        7,
+        4,
+        6,
+        5
+      ],
+      "order": [
+        1,
+        2,
+        0,
+        3,
+        7,
+        4,
+        6,
+        5
+      ],
+      "radius": {
+        "lower": "1127885357221928715511122540952704492439178087194579391362253573773032318009302868178990710466119708266253241030735522779/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "upper": "140985669652741089438890317619088061554897260899322423920281696721629039751162858522373838808264963533281655128841941723/161390617380431786853494948250188242145606612051826469551916209783790476376052574664352834580008614464743948248296718336",
+        "display": [
+          "0.873567943050915258",
+          "0.873567943050915258"
+        ]
+      },
+      "q_by_original_residue": [
+        {
+          "lower": "210028735850406490288477772909821696039474888062298238345915883348749283791712585219394442903920513451898066279344908151/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "upper": "52507183962601622572119443227455424009868722015574559586478970837187320947928146304848610725980128362974516569836235499/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+          "display": [
+            "0.162671116868061466",
+            "0.162671116868061466"
+          ]
+        },
+        {
+          "lower": "458999757792868780900593478450033555574668061022886234156051404290825323410252364091275321429466625057921761583193856587/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "458999757792868780900593478450033555574668061022886234156051404290825323410252364091275321429466625057921761583193924947/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.177751875094645901",
+            "0.177751875094645901"
+          ]
+        },
+        {
+          "lower": "105178541909731465914088515998364093145247330642279454805841256860459628996902526600247456531670290822996797514062323263/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "upper": "105178541909731465914088515998364093145247330642279454805841256860459628996902526600247456531670290822996797514062340189/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "display": [
+            "0.162925428406106500",
+            "0.162925428406106500"
+          ]
+        },
+        {
+          "lower": "162518002903180139129015154100441706928773501557223406414550635298602574717598438238273948741843145207384227965174058543/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "upper": "325036005806360278258030308200883413857547003114446812829101270597205149435196876476547897483686290414768455930348183155/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.125873180812062688",
+            "0.125873180812062688"
+          ]
+        },
+        {
+          "lower": "56332455600273745352696074455554173313551590528988006252045941879672142499580414125896790962009279220091618041717289809/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+          "upper": "225329822401094981410784297822216693254206362115952025008183767518688569998321656503587163848037116880366472166869223607/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.0872610448404913225",
+            "0.0872610448404913225"
+          ]
+        },
+        {
+          "lower": "91365883457950907503448178004443486901859645933141680097432079057190788263374250113286779244261334229745906523329428961/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "upper": "91365883457950907503448178004443486901859645933141680097432079057190788263374250113286779244261334229745906523329460783/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+          "display": [
+            "0.0707645563144651515",
+            "0.0707645563144651515"
+          ]
+        },
+        {
+          "lower": "225030406379576833898890730205474678224515547521802913978944486352486988034413476296128297380310679096284435632874310289/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "225030406379576833898890730205474678224515547521802913978944486352486988034413476296128297380310679096284435632874374657/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.0871450932340805698",
+            "0.0871450932340805698"
+          ]
+        },
+        {
+          "lower": "324350479451367055947414391502416794955110428494137870748317475527722931040873044195754402715592261331286910997863818781/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "upper": "324350479451367055947414391502416794955110428494137870748317475527722931040873044195754402715592261331286910997863884835/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "display": [
+            "0.125607704430086401",
+            "0.125607704430086401"
+          ]
+        }
+      ],
+      "L": 8,
+      "lambda": "10"
+    }
+  ],
+  "physical_limit_helstrom_cases": [
+    {
+      "name": "aligned, unequal marked rates",
+      "kappa": "2",
+      "source_rates": [
+        "11/10",
+        "2/5"
+      ],
+      "return_rates": [
+        "24/25",
+        "27/50"
+      ],
+      "rotation_A": "1/50",
+      "pure_overlap_squared": {
+        "lower": "310124801514784485763000029461011328584516956940412471011927851607993296159645393194470615034309306258092043301618851115/322781234760863573706989896500376484291213224103652939103832419567580952752105149328705669160017228929487896496593436672",
+        "upper": "2480998412118275886104000235688090628676135655523299768095422812863946369277163145555764920274474450064736346412950808921/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "display": [
+          "0.960789439152323209",
+          "0.960789439152323209"
+        ]
+      },
+      "count_cutoff_per_flag": 26,
+      "risk": {
+        "lower": "249279515303576412379496678647153601708800171851864665259515865265749772867729965269002374869707592260812072532260326401/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+        "upper": "997118061214305649517986714865708186735077225926331098126971310145100410189408320732564616301500019309723135069126908359/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "display": [
+          "0.386143134200874767",
+          "0.386143134200874767"
+        ]
+      },
+      "tail_risk_upper": "1108375119599506154075489748355631004251142617876157102968015215655001417875684917708601261331/10328999512347634358623676688012047497318823171316894051322637426162590488067364778518581413120551325743612687890989973504"
+    },
+    {
+      "name": "aligned, one zero source rate",
+      "kappa": "2",
+      "source_rates": [
+        "7/8",
+        "0"
+      ],
+      "return_rates": [
+        "14/25",
+        "63/200"
+      ],
+      "rotation_A": "9/200",
+      "pure_overlap_squared": {
+        "lower": "2359998691746452852492999922589330652535609911626119536887573771056887036272786096048929164815992913212409606813431049309/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "1179999345873226426246499961294665326267804955813059768443786885528443518136393048024464582407996456606204803406715524655/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "display": [
+          "0.913931185271228187",
+          "0.913931185271228187"
+        ]
+      },
+      "count_cutoff_per_flag": 26,
+      "risk": {
+        "lower": "358273344276409115256010842150476111480903624138598876798864999774557251015315520465745402514786973048602870646486338573/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "upper": "179136672138204557628005421075411388822739954234708390482512701557390021520630548072255901389000342376050291265728972351/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+        "display": [
+          "0.277489291270169644",
+          "0.277489291270169644"
+        ]
+      },
+      "tail_risk_upper": "2773329316610274646543233329283226721782336207564605430131202073476069081268573273293279401/10328999512347634358623676688012047497318823171316894051322637426162590488067364778518581413120551325743612687890989973504"
+    },
+    {
+      "name": "complex, unequal total rates",
+      "kappa": "2",
+      "source_rates": [
+        "451/450",
+        "9091/12800"
+      ],
+      "return_rates": [
+        "303/250",
+        "2727/4000"
+      ],
+      "rotation_A": "2713/46080",
+      "pure_overlap_squared": {
+        "lower": "2295405068976667475130013585029312144309938960682073561592014081495378987025572551435327790547518708943284847070927369521/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "upper": "1147702534488333737565006792514656072154969480341036780796007040747689493512786275717663895273759354471642423535463684761/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "display": [
+          "0.888916711142318419",
+          "0.888916711142318419"
+        ]
+      },
+      "count_cutoff_per_flag": 26,
+      "risk": {
+        "lower": "422187290169815424578803561364340460074973381815574286893142413228070145432797169343473988021482423189650944565621394639/1291124939043454294827959586001505937164852896414611756415329678270323811008420597314822676640068915717951585986373746688",
+        "upper": "211093645084907712289401781516654371659881980385381822057750345816593075363770263603000772752500939424907940147754414421/645562469521727147413979793000752968582426448207305878207664839135161905504210298657411338320034457858975792993186873344",
+        "display": [
+          "0.326991817292754056",
+          "0.326991817292754056"
+        ]
+      },
+      "tail_risk_upper": "6675873132979162315820757428889433113535712011044844139401001908080563102688466284597502087517/5164499756173817179311838344006023748659411585658447025661318713081295244033682389259290706560275662871806343945494986752"
+    }
+  ],
+  "scope": "Ordinary proofs. Published Schur comparison and XIV 966.2 radius are reused. Finite exact checks do not replace their analytic quantifiers."
+}

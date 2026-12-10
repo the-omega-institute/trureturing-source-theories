@@ -1,0 +1,61 @@
+**Theorem 1145.4 (All-population controlled-reference bound).**
+Let $\sigma=\operatorname{diag}(q_0\tau_0,q_1\tau_1)$ be a controlled
+reference, $q_0,q_1>0$, and let $\rho$ be any joint state with finite
+$D(\rho\Vert\sigma)$. Set $P=\operatorname{Tr}_E\rho$,
+$Q=\operatorname{diag}(q_0,q_1)$, $Y=\mathcal R_\tau(P)$ and
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$.
+For $p,r>0$ use the preceding $g,\eta_a$ and put
+$d=pD(\eta_0\Vert\tau_0)+rD(\eta_1\Vert\tau_1)$.
+Then
+$$
+\Delta=g+d,\qquad
+\|\rho-Y\|_1\le\sqrt{2g}+2\sqrt{1-e^{-d}},\qquad
+\|\rho-Y\|_1^2\le6\Delta. \tag{1145.12}
+$$
+The last inequality includes zero populations, singular sources and
+singular environmental reference blocks, every finite environment,
+and every complex coherence and correlation. It also holds on the
+supported retained algebra when a reference population is zero.
+
+**Proof.** The block logarithm of the reference and the scalar diagonal
+logarithm of $Q$ cancel their $q_a$ terms and give $\Delta=g+d$.
+Also $g=D(\rho\Vert A\oplus D)-D(P\Vert\operatorname{diag}(p,r))\ge0$
+by data processing, with the usual supported convention.
+To change the conditional reference, use canonical purifications
+$|\sqrt{\eta_a}\rangle_{EF}$ and $|\sqrt{\tau_a}\rangle_{EF}$.
+The isometries $|a\rangle\mapsto|a\rangle|\sqrt{\eta_a}\rangle$
+and the corresponding $\tau$ map applied to one purification of $P$
+produce purifications of $Y_\eta,Y$ with overlap
+$\mathcal A=\sum_a p_a\operatorname{Tr}\sqrt{\eta_a}\sqrt{\tau_a}$.
+For densities $V,W$, spectral weights
+$V_i|\langle v_i,w_j\rangle|^2$ sum to one; Jensen for the
+exponential applied to $\log V_i-\log W_j$ gives
+$\operatorname{Tr}\sqrt V\sqrt W\ge e^{-D(V\Vert W)/2}$.
+Zero weights are omitted and finite support excludes an infinite
+logarithm with positive weight. A second Jensen gives
+$\mathcal A\ge e^{-d/2}$. The pure-state trace-distance formula
+and partial-trace contraction imply
+$\|Y_\eta-Y\|_1\le2\sqrt{1-e^{-d}}$.
+Lemma 1145.3 and the triangle inequality prove the middle bound.
+Cauchy gives its square at most $6(g+1-e^{-d})\le6(g+d)$.
+
+For completeness, there is a joint supported limit, not an assumption
+of general joint relative-entropy continuity. At fixed $p,r>0$ take
+the source regularization in Lemma 1145.3 and simultaneously take
+$\tau_{a,\epsilon}=(1-\epsilon)\tau_a+\epsilon I/m$.
+Then $\eta_{a,\epsilon}=(1-\epsilon)\eta_a+\epsilon I/m$.
+Finite source support implies $\operatorname{supp}\eta_a
+\subseteq\operatorname{supp}\tau_a$. Entropies converge, the fixed
+supported trace $\operatorname{Tr}\eta_a\log\tau_{a,\epsilon}$
+converges spectrally, and the remaining trace perturbation is at most
+$2\epsilon|\log(\epsilon/m)|\to0$.
+Thus $d_\epsilon\to d$, $g_\epsilon\to g$ and the actual loss
+converges. The actual return converges by square-root continuity.
+If $p=0$ or $r=0$, positivity leaves a single environmental density
+and the loss and error are respectively $D(\eta_a\Vert\tau_a)$
+and $\|\eta_a-\tau_a\|_1$; natural-log Pinsker gives coefficient two.
+If a $q_a$ is zero, finite support forces the same single-fiber case.
+Infinite joint loss with finite retained loss makes the final bound
+vacuous; no undefined difference of two infinite entropies is used.
+$\square$
+

@@ -1,0 +1,24 @@
+## 1145. Finite six for every controlled retained-qubit reference
+
+This append is compared with Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. Throughout, logarithms
+are natural and trace norms are full, without a factor of one half.
+The reference is controlled in one fixed retained basis:
+$\sigma=\operatorname{diag}(q_0\tau_0,q_1\tau_1)$, where the $\tau_a$
+are environmental densities on an arbitrary finite-dimensional space.
+They need not commute; the source need not have any classical flags.
+For $q_0,q_1>0$, its actual ordinary Petz map for partial trace is
+$\mathcal R_\tau(X)_{ab}=X_{ab}\sqrt{\tau_a}\sqrt{\tau_b}$.
+Kraus operators $L_j|a\rangle=|a\rangle\sqrt{\tau_a}|j\rangle$
+give this formula and $\sum_jL_j^*L_j=I$, so the map is CPTP.
+
+III §227 already separates diagonal cost from coherence loss, and
+XVII §1033 already gives the diagonal-flag Petz experiment and violations
+of the ordinary exponential fidelity bound. XV §980 treats all product
+sources against much broader references; XVII §1039 treats retained-classical
+sources. XX §1125 instead requires a product after environment pinching.
+The present result allows every complex coherent correlated source but
+requires a controlled reference. In particular, when the retained
+reference is scalar, commutation with $Q\otimes I$ does not imply this
+controlled hypothesis. No unrestricted $C(2)$ or sharpness of six is claimed.
+

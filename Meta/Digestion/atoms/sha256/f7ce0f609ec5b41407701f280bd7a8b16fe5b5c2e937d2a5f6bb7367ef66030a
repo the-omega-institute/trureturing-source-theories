@@ -1,0 +1,47 @@
+**Corollary 1146.4 (Finite prefix evaluation of the inherited radius).**
+For $\lambda>0$, sort the $p_r$ decreasingly, retaining the original residue indices.
+For a prefix $A$ with $k$ elements put
+$S=\sum_{r\in A}\sqrt{p_r}$ and $V=\sum_{r\notin A}p_r$.
+A compatible prefix has positive root $R$ and weights
+$$
+\begin{gathered}
+kR^2+(1-S^2-kV)R-V=0,\\
+q_r=(1+kR)\sqrt{p_r}/S-R\quad(r\in A),\qquad
+q_r=0\quad(r\notin A),
+\tag{1146.14}
+\end{gathered}
+$$
+with $(1+kR)\sqrt{p_r}/S>R$ on $A$ and at most $R$ off $A$.
+Checking the $L$ prefixes therefore evaluates $R_L$ and a center.
+At a zero threshold weight use weak inclusion; adjacent compatible
+prefixes describe the same center. If $V=0$, take
+$R=(S^2-1)/L>0$, excluding the extraneous zero root.
+Moreover $R_L(\lambda)\to1-1/L$ as $\lambda\to\infty$.
+
+**Proof.** The active multiplier in (1146.13) normalizes to
+$(1+kR)/S$. Its objective is $S^2/(1+kR)+V/R$;
+setting it to one gives (1146.14). Monotonicity of $\sqrt{p_r}$
+forces an active prefix. For all-active data the nonzero root is
+the one stated. Reassign its weights to their original residues.
+The Fourier filter gives
+$p_r=L^{-1}\sum_{h=0}^{L-1}\omega^{-hr}
+\exp(\lambda(\omega^h-1))\to1/L$.
+At uniform weights symmetry gives $q_r=1/L$ and
+$R=1-1/L$; continuity of the finite pure-state radius gives the
+limit. $\square$
+
+No new Schur LAN, general Helstrom formula or abstract cyclic
+optimizer is claimed. XIV §§968–970 concern reconstruction through
+a classical record, a different restriction from the unrestricted
+common CPTP preparation above. Pairwise Gram identifications alone
+would not prove a cyclic claim; the one closed-disk channel pair is
+essential. The uniformity here fixes positive profiles and bounded
+$Nb$, and asserts neither moving-profile/support uniformity nor an
+unbounded-intensity rate. These decision statements imply no
+unrestricted Petz $C(2)$ theorem. The accompanying exact replay
+supplements the proofs; no Lean/kernel acceptance is asserted.
+This `repo-derived` transfer was drafted and audited by a separate Codex
+seat and integrated by the root using the Theory writing/ingestion skills;
+both are in the same model family. The cited earlier source mechanisms
+and their credit are retained, without an external novelty claim.
+

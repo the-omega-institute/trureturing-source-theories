@@ -1,0 +1,82 @@
+**Theorem 1146.1 (Uniform common maps on all physical coherence labels).**
+Write $x=Nb$, $\lambda_i=xv_i$, and
+$$
+L_\eta(q)=\operatorname{Pois}(q(1-|\eta|^2))\otimes
+ |\sqrt q\eta\rangle\langle\sqrt q\eta|,
+\qquad |\eta|\le1.
+\tag{1146.2}
+$$
+For fixed $u,v$ and $M<\infty$, one CPTP map in each direction
+compares the actual $N$-copy family consisting of all
+$\rho_b(z),Y_b(z)$ in (1146.1) with
+$$
+\mathcal E_{0,x}(z)=\bigotimes_i L_{\bar z_i/g_i}(\lambda_i),
+\qquad
+\mathcal E_{1,x}(z)=\bigotimes_i L_{\bar z}(\lambda_i),
+\tag{1146.3}
+$$
+with maximum label-wise half-trace error at most
+$C_{M,u,v}\sqrt b$, for all $N\ge0$, $Nb\le M$ and sufficiently
+small $b>0$. The maps are independent of $z$. The same assertion
+therefore holds for any finite or continuous subset of these labels,
+with no source-rank restriction.
+
+**Proof.** In the convention of III (252.1), the normalized flag-$i$
+qubit is exactly $M_{\eta_i,\beta_i}$ with
+$$
+\beta_i=bv_i/d_i,\qquad
+\eta_{0i}=\bar z_i/g_i,\quad\eta_{1i}=\bar z.
+\tag{1146.4}
+$$
+The upper-right entry of $M_{\eta,\beta}$ is
+$\bar\eta\sqrt{\beta(1-\beta)}$. This verifies the phase and
+normalization in (1146.4). Positivity and
+$|z|\le\sum_i g_i\le1$ place all parameters in the closed disk.
+Read the common iid flag string, with counts $n_i$, reorder its
+qubits, and apply the fixed $\mathcal F_{n_i}$ of Theorem 252.1.
+Since $\beta_i=O_{u,v}(b)$ and
+$n_i\beta_i\le C_{u,v}Nb$, the sum of its conditional simulation
+errors is $O_{M,u,v}(b)$, uniformly in every $\eta_i$. Empty groups
+use the vacuum channel. The inherited inverse is CPTP on its full
+count/oscillator input, restores the exact maximally mixed Schur
+multiplicity, and resets out-of-range counts and oscillator tails.
+
+Let $X_i=n_i\beta_i$ under the common multinomial law. Exactly,
+$$
+\mathbb E X_i=\lambda_i,\qquad
+\operatorname{Var}X_i=\beta_i^2Nd_i(1-d_i).
+\tag{1146.5}
+$$
+Poisson addition and coherent overlap give, for all $q,q'\ge0$,
+$$
+\mathsf T(L_\eta(q),L_\eta(q'))
+\le |q-q'|+|\sqrt q-\sqrt{q'}|.
+\tag{1146.6}
+$$
+Here the first term couples the count by adding an independent Poisson
+variable, and the second follows from
+$\mathsf T(|\alpha\rangle,|\alpha'\rangle)
+=\sqrt{1-e^{-|\alpha-\alpha'|^2}}\le|\alpha-\alpha'|$.
+For $N>0$, Cauchy–Schwarz and (1146.5) give
+$$
+\begin{aligned}
+\mathbb E|X_i-\lambda_i|&\le\beta_i\sqrt{Nd_i(1-d_i)}
+=O_{M,u,v}(\sqrt b),\\
+\mathbb E|\sqrt{X_i}-\sqrt{\lambda_i}|
+&\le\frac{\mathbb E|X_i-\lambda_i|}{\sqrt{\lambda_i}}
+\le\sqrt{\beta_i}=O_{u,v}(\sqrt b).
+\end{aligned}
+\tag{1146.7}
+$$
+The case $N=0$ is exact. Tensor-product triangle inequalities and
+averaging compare the forward output with (1146.3); discard the
+observed string afterwards. Conversely sample that string from
+$d^{\otimes N}$ independently of the label, apply each
+$\mathcal G_{n_i}$ to its fixed-intensity count/oscillator input,
+and restore its original ordering and every flag. Apply (1146.6) on
+the identical carriers, then contract through $\mathcal G_{n_i}$.
+The same average bound proves the reverse claim. No conditional
+division by a zero sector mass, eigenbasis operation depending on a
+label, or postselection occurs. All estimates are uniform on the
+entire product disk, which proves the asserted label scope. $\square$
+

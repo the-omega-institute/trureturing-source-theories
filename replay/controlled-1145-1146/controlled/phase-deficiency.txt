@@ -1,0 +1,34 @@
+Exact shared-randomization deficiency for an arbitrary cyclic family on the controlled physical source
+
+Take L>=3, omega=exp(2 pi i/L), and fixed 0<gamma<1. Use u=v=(1/2,1/2) in proof.txt and actual coherences z_+=gamma*omega^j/2, z_-=-gamma*omega^j/2, j=0,...,L-1. Every joint source rho_j,b is faithful for 0<b<1. Its exact retained marginal is diag(1-b,b), and its environmental marginal is I_2/2. Use the common product reference Q tensor I_2/2 with Q=diag(1-b,b), so physical partial trace and ordinary Petz return give the same retained and returned density in every label. There is no fake channel connecting sources.
+
+Define reverse deficiency of the retained experiment relative to the original as the infimum over common CPTP maps of the max over labels of the half full trace error. At N b->kappa in [0,infty), this deficiency has an explicit exact limit described below. The forward deficiency is zero by the actual partial trace.
+
+1. Exact finite flag inverse and a common local limit. Read the sign flag and conjugate the conditional qubit by retained Z in the minus case; then discard the flag. Conversely sample the sign fairly and apply the same conjugation. These two fixed maps work for all labels, and carry the problem exactly onto the N-copy states M_(gamma omega^j,b) of Theory III §252, with diagonal a,b and off-diagonal sqrt(ab)*gamma*omega^j. The comparison Theorem 252.1 supplies one forward and one reverse map on the entire physical closed disk of amplitudes, with errors O_M(b) for Nb<=M. The common Poisson count has mean Nb*(1-gamma²). It is independent of label and of the coherent state, so it can be sampled or discarded without changing the deficiency. Thus the limiting decision problem is the L equally spaced coherent pure states of amplitudes sqrt(kappa)*gamma*omega^j, up to conjugating these phases depending on the eigenvector convention. This common-channel argument is stronger than matching separate pairs and gives the quantitative error O_M(b) to the radius at intensity Nb*gamma².
+
+The compressed experiment is a single fixed density for all labels, so reverse reconstruction on it is exactly arbitrary state preparation of one common center. The optimal error is the half-trace Chebyshev radius of the set of original states. A pair of common CPTP maps with label-uniform error epsilon changes this radius by at most epsilon, applying each map to a nearly optimal center with trace contraction. This justifies using the common limit for deficiency, for all labels at once.
+
+2. Exact finite-dimensional radius formula. Write lambda=kappa gamma². If lambda=0 the radius is zero. Otherwise set
+ p_r(lambda)=exp(-lambda) sum_{n>=0, n congruent r modulo L} lambda^n/n!,   0<=r<L.
+Photon numbers in different residues give orthogonal vectors. Normalize each projection of coherent state |sqrt(lambda)> onto the residue sector, so on the resulting L-dimensional span the orbit is |psi_j>=sum_r sqrt(p_r) omega^(jr)|r>. A CPTP projection onto this span can preserve its states while sending outside mass to any fixed inside state. It contracts distances. Average the center under phase rotation; the maximum distance cannot increase. The averaged center is diagonal q because the L characters on the span are distinct. All distances to the orbit then agree.
+
+With u=(sqrt(p_r)), the matrix uu* - diag(q) has trace zero and at most one positive eigenvalue, since its restriction to u-perp is negative semidefinite. Therefore the half full trace distance is its top eigenvalue. For R>0 this eigenvalue is at most R exactly when
+ sum_r p_r/(q_r+R)<=1.
+This is the rank-one Schur test after conjugating by diag(q+R)^(-1/2). Thus the optimum radius R(lambda) is the unique positive solution of
+ min_{q_r>=0, sum q_r=1} sum_r p_r/(q_r+R)=1.
+The minimized function is continuous and strictly decreasing in R>0, tends to (sum sqrt(p_r))²>1 as R down to zero, and is <1 for R sufficiently large. Alternatively the limit at zero follows directly by optimizing the positive q, with strictly positive p causing divergence if a coordinate q tends to zero.
+
+The minimizing q is explicit. For the active indices A, with q_r>0, define k=|A|, S=sum_{r in A} sqrt(p_r), V=sum_{r outside A} p_r. Lagrange conditions, or strict convexity of reciprocal, give
+ q_r=max(0, (1+k R)*sqrt(p_r)/S - R).
+Thus the active set is found by ordering the p_r and checking at most L prefixes. On each compatible active set the exact radius solves
+ k R²+(1-S²-k V) R - V = 0,
+ and the active inequalities are q_r>0 on the prefix and (1+k R)*sqrt(p_r)/S <=R elsewhere. These follow from S²/(1+k R)+V/R=1. They cover ties by allowing zero weights at the active boundary. All L labels and arbitrary common reconstruction channels are included. In the equal p_r case R=1-1/L, consistent with exact orthogonal labels. As lambda tends to infinity the finite cyclic Poisson law tends to uniform by its finite Fourier expansion, hence R tends to 1-1/L.
+
+3. Tightness and actual marginal constraints. The attaining center is the diagonal q in the residue span, composed with the common reverse simulator of Theorem 252.1 and exact physical flag restoration. Contractivity of the common forward map and covariance of the pure orbit prove the matching lower bound. Reference and every physical source have the same actual environmental marginal, and partial trace loses all label information exactly even at finite b. For finite gamma>0 and kappa>0 the radius is strictly positive. This supplies a multi-hypothesis obstruction from the physical rank-two partial trace with a matching common reconstruction, beyond separate pairwise comparisons.
+
+Antecedent. Theory III §252 constructs the common Poisson–coherent simulator. The new step is the physical same-retained multi-label realization, exact convex radius of its cyclic pure orbit, and the attaining common reconstruction. This does not claim novelty for Schur–Weyl or coherent-state limits. Read nearby decision and multi-label sections before publishing.
+
+4. A finite intensity where every two-label reconstruction is easier.
+For L=3, the exact Poisson residue probabilities are
+ p_r(lambda)=[1+2 exp(-3lambda/2) cos(sqrt(3)*lambda/2-2 pi r/3)]/3
+by the finite Fourier projection of exp(lambda omega^k). For any invariant center, the rank-one effect projecting onto psi_j yields error at least 1-sum_r p_r q_r>=1-max_r p_r. If lambda>(2/3) log 4 then max_r p_r<1/2, so the proved three-label reverse deficiency is strictly greater than 1/2. Each two-label subexperiment has reverse deficiency at most 1/2 by preparing the midpoint of the two label states, since the retained state is constant. By the common-channel trace approximation, this strict separation persists at all sufficiently small positive b along the same intensity window. It takes place on faithful physical states with both marginals fixed and with a single shared actual partial trace.

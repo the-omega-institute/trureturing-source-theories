@@ -1,0 +1,1 @@
+Exact even–odd identity, derivative coefficient induction, and Bernstein bound verified

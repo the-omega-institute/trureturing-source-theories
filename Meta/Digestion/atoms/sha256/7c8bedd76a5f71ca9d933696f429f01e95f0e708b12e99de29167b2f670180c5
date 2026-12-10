@@ -1,0 +1,42 @@
+## 1146. Common physical maps for controlled flags and a cyclic decision transfer
+
+This independent decision app uses the fixed Theory pin
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. Its inputs are
+`controlled/collective.txt` IV and the independently audited
+`controlled-review/decision-transfer-app.txt`. It does not depend on
+the new scalar closure in §1145. Theory III §§245–250 already supply
+unequal-rate Poisson-times-pure binary limits and their Helstrom sum;
+III §§252–256 supply the common closed-disk Schur channel pair;
+XI §§870,872–873 and XXI §1140 supply earlier physical decision
+transfers. XIV Corollary 966.2 already proves the cyclic trace-radius
+equation and clipped square-root optimizer reused below. The additions
+are their explicit transfer to this actual flag-dependent ordinary
+return, a uniform common-map bound for arbitrary label families, a
+faithful cyclic source with one common reference, and the finite
+active-prefix evaluation of the inherited optimizer. Use
+$\mathsf T(X,Y)=\|X-Y\|_1/2$ and natural logarithms.
+
+Fix positive probability profiles $u,v$ on $m$ flags, $0<b<1$,
+$a=1-b$, $g_i=\sqrt{u_iv_i}$, $d_i=au_i+bv_i$, and
+$|z_i|^2\le u_iv_i$. Put $z=\sum_i z_i$, $t=|z|^2$. On a retained
+qubit and discarded flag, the actual source, reference and return are
+$$
+\begin{gathered}
+\rho_b(z)=\bigoplus_i R_i,\quad
+R_i=\begin{pmatrix}au_i&\sqrt{ab}z_i\\
+ \sqrt{ab}\bar z_i&bv_i\end{pmatrix},\qquad
+\sigma_b=\bigoplus_i\operatorname{diag}(au_i,bv_i),\\
+Q=\operatorname{diag}(a,b),\quad P=\operatorname{Tr}_E\rho_b(z),\quad
+Y_b(z)=\mathcal R_{\sigma_b}(P)=\bigoplus_i
+\begin{pmatrix}au_i&\sqrt{ab}g_i z\\
+ \sqrt{ab}g_i\bar z&bv_i\end{pmatrix}.
+\tag{1146.1}
+\end{gathered}
+$$
+Indeed $\sqrt{\sigma_b}(Q^{-1/2}PQ^{-1/2}\otimes I)
+\sqrt{\sigma_b}$ gives the last blocks directly. Both hypotheses have
+flag law $d$, equal to the reference environment marginal; their
+retained coherences are respectively $\sqrt{ab}z$ and
+$\sqrt{ab}(\sum_i g_i)z$, which generally differ. These are finite
+physical identities, including singular source cells.
+
