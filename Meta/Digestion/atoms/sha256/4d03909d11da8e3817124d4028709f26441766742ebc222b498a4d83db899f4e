@@ -1,0 +1,25 @@
+**Proposition 1128.2 (Exact full dual and marginal-preserving Riesz assembly).** For every full Hermitian test $T$, with environmental $2\times2$ blocks $T_{jk}$ and $\bar T=\sum_j\tau_jT_{jj}$, the exact squared dual on all gauge-reduced admissible tangents is
+$$
+Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+ +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk}).
+\tag{1128.12}
+$$
+If $n=\dim E\ge2$, in particular
+$$
+\sup_{(H,S,W)\ne0}\frac{\|M\|_1^2}{L}
+=\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T),
+\tag{1128.13}
+$$
+where the left side has $\operatorname{Tr}_EH=\operatorname{Tr}_BH=0$ and $\operatorname{Tr}S=\operatorname{Tr}W=0$. For $n=1$ the gauge-reduced tangent space is zero and $Q=0$.
+
+*Proof.* The BKM cost splits orthogonally into diagonal environmental modes and unordered pairs, giving (1128.10). For diagonal modes rescale $(H_{jj},S_{jj},W_{jj})$ by $\tau_j$. All six real scalar coordinates then have the same cost $\lambda_p$ and zero weighted means. Their exact projection subtracts the common Riesz vector at $\bar T$, yielding
+$\sum_j\tau_jq_p(T_{jj}-\bar T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)$.
+
+Explicitly put $(A_j,s_j,w_j)=\mathcal R_p(T_{jj}-\bar T)$ and set
+$$
+H_{jj}=\tau_jA_j,\quad S_{jj}=\tau_js_j,\quad W_{jj}=\tau_jw_j.
+$$
+For each $j<k$ use $\xi=2G^{-1}\ell(T_{jk})$, set $H_{jk}=X$, $H_{kj}=X^*$, $S_{jk}=s$, $S_{kj}=\bar s$, $W_{jk}=w$, $W_{kj}=\bar v$. Real linearity of $\mathcal R_p$ gives $\sum_j\tau_j(A_j,s_j,w_j)=0$. Every $X$ and $A_j$ has retained trace zero. Consequently both partial traces of $H$ vanish, $S$ is Hermitian traceless and $W$ is complex traceless. These are the actual constraints, including their imaginary components.
+
+The assembled vector has $L=Q_{p,\tau}(T)$ and $\operatorname{Tr}TM=Q_{p,\tau}(T)$. This proves exactness, and finite-dimensional trace duality proves (1128.13). Unitary changes within a degenerate eigenspace merely change these coordinates and preserve the full form. $\square$
+

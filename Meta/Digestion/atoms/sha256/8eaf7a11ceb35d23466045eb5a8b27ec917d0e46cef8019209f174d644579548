@@ -1,0 +1,16 @@
+## 1128. Noncommuting common-base reference collapse with matched original marginals
+
+This section extends the chart of §1126 by allowing coherence between environmental eigenvectors in the original reference. All spaces are finite dimensional, traces are ordinary, logarithms are natural, and trace norms are unhalved. The scalar weighted-test lemma and equality coefficient are inherited from §1126 and XVIII Theorem 1079.2. The conclusions below are fixed-instance boundary Hessian statements.
+
+Write
+$$
+p=\begin{pmatrix}a&c\\c&b\end{pmatrix}>0,\quad a+b=1,\quad c\ge0,
+\qquad \tau>0,\quad \operatorname{Tr}\tau=1,
+$$
+$$
+r=\sqrt{(2a-1)^2+4c^2}<1,\qquad
+K(r)=2+2r+\frac{2r}{\operatorname{atanh}r},\quad K(0)=4,
+\qquad m(x,y)=\int_0^1x^s y^{1-s}\,ds.
+$$
+A retained diagonal unitary puts every faithful qubit in this form without restricting the complex reference or source coordinates. Put $B_A=\mathrm D\log_A$, $\Omega_A=B_A^{-1}$ and $J_\tau=\mathrm D\sqrt{\tau}$. Thus $\Omega_A(V)=\int_0^1A^sVA^{1-s}\,ds$ and, with $T=\sqrt\tau$, $TJ_\tau(V)+J_\tau(V)T=V$.
+

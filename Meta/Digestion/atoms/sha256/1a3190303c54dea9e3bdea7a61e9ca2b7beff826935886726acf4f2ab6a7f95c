@@ -1,0 +1,64 @@
+**Theorem 1128.3 (Diagonal retained state, or tracial environment).** All tangents in Theorem 1128.1 obey
+$$
+\|M\|_1^2\le K(r)L
+\tag{1128.14}
+$$
+if either $c=0$ with arbitrary faithful $\tau$, or $\tau=I_n/n$ with arbitrary faithful $p$. In the first case the stronger proved coefficient is
+$$
+\|M\|_1^2\le C_a L,\qquad
+C_a=\begin{cases}4a+4m(a,b),&a\ge b,\\2+4a,&a\le b.\end{cases}
+\tag{1128.15}
+$$
+For $L>0$ these are bounds on the limits of the actual finite ratios $\|\rho_{t^4,t}-Y_{t^4,t}\|_1^2/\Delta_{t^4,t}$. At every $0\le r<1$, $K(r)$ is attained in the tracial-environment class by $p=\operatorname{diag}((1+r)/2,(1-r)/2)$. For that same fixed $p$ it is a supremum over varying faithful environments even under $[\tau,W]\ne0$ at every approximant. This does not assert sharpness at every individually fixed nontracial $\tau$ or coherent $p$.
+
+*Proof for diagonal $p$.* Gauge $D=0$ and write
+$$
+H=\begin{pmatrix}A&Z^*\\Z&-A\end{pmatrix},\quad
+V_0=A-aS,\quad V_1=-A,\quad
+M=\begin{pmatrix}V_0&C^*\\C&V_1\end{pmatrix},\quad C=Z-a\tau^{-1/2}W\tau^{1/2}.
+$$
+Completion of squares gives exactly
+$$
+L=\frac{\|V_0\|_B^2}{2a}+\frac{\|V_1\|_B^2}{2b}
+ +\sum_{ij}\frac{|Z_{ij}|^2}{m(b\tau_i,a\tau_j)}
+ +a\sum_{ij}\frac{|W_{ij}|^2}{\tau_i}.
+$$
+For one Hermitian contraction $T=\left(\begin{smallmatrix}T_0&U^*\\U&T_1\end{smallmatrix}\right)$, dropping only linear trace constraints bounds its squared dual by
+$$
+2a\operatorname{Tr}T_0\Omega_\tau(T_0)+2b\operatorname{Tr}T_1\Omega_\tau(T_1)
++4\sum_{ij}m(a\tau_j,b\tau_i)|U_{ij}|^2
++4a\sum_{ij}\tau_j|U_{ij}|^2.
+$$
+Set $c_0=\operatorname{Tr}\tau U^*U$, $c_1=\operatorname{Tr}\tau UU^*$. Both belong to $[0,1]$. The contraction block inequalities, $m(x,y)\le(x+y)/2$, and joint concavity and homogeneity of $m$ bound this dual by
+$$
+2+2(ac_0-bc_1)+4m(ac_0,bc_1).
+\tag{1128.16}
+$$
+The mean bound here is $\sum m(a\tau_j,b\tau_i)|U_{ij}|^2\le m(ac_0,bc_1)$, obtained also by integrating weighted Hölder. The expression increases in $c_0$, so set $c_0=1$. As a function of $y=bc_1$, its derivative is $-2+4\partial_y m(a,y)$, nonnegative for $y\le a$ and nonpositive for $y\ge a$. Its maximum is (1128.15). For $a\ge b$, $C_a=K(2a-1)$; for $a\le b$, $C_a\le4\le K(|2a-1|)$. Trace duality proves the assertions.
+
+*Proof for tracial $\tau$.* When $x=y$, the involution
+$$
+(X,s,w,v)\longmapsto(X^*,\bar s,\bar v,\bar w)
+$$
+preserves the pair cost and takes the residual to its adjoint. Its fixed real sector has $X=X^*$, $s\in\mathbb R$, $v=\bar w$ and cost $2\lambda_p/x$; its residual is $N_p$. The anti-fixed sector is $i$ times that sector, and the sectors are orthogonal for the real cost. Hence, for $Z=A+iB$ with $A,B$ Hermitian,
+$$
+q_{xx}(Z)=2x[q_p(A)+q_p(B)]
+\le xK(r)\operatorname{Tr}p(ZZ^*+Z^*Z).
+\tag{1128.17}
+$$
+This includes every complex pair direction. Apply (1128.9) to the centered diagonal blocks in (1128.12), and (1128.17) to its pairs. For $\tau=I_n/n$ and a single full contraction,
+$$
+Q_{p,\tau}(T)\le K(r)\left[\operatorname{Tr}(p\otimes\tau)T^2-\operatorname{Tr}p\bar T^2\right]\le K(r).
+$$
+Proposition 1128.2 proves (1128.14).
+
+*Sharpness and genuinely noncommuting finite references.* Fix $a=(1+r)/2$, $b=1-a$, $m=m(a,b)$ and $p=\operatorname{diag}(a,b)$. At $\tau=I_2/2$, choose $S=D=0$, $W=X_E/2$, $H=-mX_B\otimes X_E/2$. Then $L=a+m$, $\|M\|_1=2(a+m)$, giving $4(a+m)=K(r)$. An environmental unitary identifies this with the older fair-phase equality.
+
+For $0<\delta<1/2$ instead use $\tau_\delta=\operatorname{diag}(u,v)$, $u=1/2+\delta$, $v=1/2-\delta$, with the same tangents. Both original environment marginals are exactly $\tau_\delta$, whereas $[\tau_\delta,W]\ne0$. The reference is positive for $|t|<2\sqrt{uv}$ and the source for $|t|m/2<bv$. Directly
+$$
+L_\delta=\frac{m^2}{4}\left[\frac1{m(bu,av)}+\frac1{m(bv,au)}\right]
++\frac a4\left(\frac1u+\frac1v\right),\qquad
+\|M_\delta\|_1=2m+a\left(\sqrt{u/v}+\sqrt{v/u}\right).
+$$
+These tend to $a+m$ and $2(a+m)$ as $\delta\to0$. One explicit sequence is $t_n=\delta_n=b/[8(n+1)]$, $n\ge1$, $\epsilon_n=t_n^4$. All its states are faithful. The preceding local estimates are uniform on this compact neighborhood of $I_2/2$, so its actual finite ratios tend to $K(r)$. $\square$
+

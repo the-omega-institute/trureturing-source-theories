@@ -1,0 +1,30 @@
+**Proposition 1128.4 (Failure of the pairwise weighted extension).** The proposed shortcut
+$$
+q_{xy}(Z)\le K(r)\,[x\operatorname{Tr}pZZ^*+y\operatorname{Tr}pZ^*Z]
+\tag{1128.18}
+$$
+is false, even at $p=I_2/2$. Take $x=1/10$, $y=9/10$, $Z=|1\rangle\langle0|$. Formula (1128.11) gives exactly
+$$
+q_{xy}(Z)=4[m(9/20,1/20)+9/20]
+=\frac95+\frac8{5\log9}>2,
+\qquad x\operatorname{Tr}pZZ^*+y\operatorname{Tr}pZ^*Z=\tfrac12.
+\tag{1128.19}
+$$
+The strict inequality follows from $\log9<8$, while $K(0)=4$.
+
+Its full Hermitian pair test has norm one. With $m_*=m(9/20,1/20)$ its Riesz tangent has $X=2m_*|1\rangle\langle0|$, $s=0$, $W_{jk}=-2\sqrt{xy}=-3/5$, $W_{kj}=0$, all diagonal modes zero. Assemble $X,X^*$ as in Proposition 1128.2. All original marginal constraints hold, and
+$$
+L=\|M\|_1=q_{xy}(Z),\qquad \frac{\|M\|_1^2}{L}=q_{xy}(Z)<4.
+$$
+For example $\log9>2$ proves the last strict inequality. Thus the false budget has an actual physical Riesz tangent, but supplies no violation of Theorem 1128.3. Restricting $Z$ to be Hermitian misses the failure: at $Z=X$ Pauli, $q_{xy}(Z)=2+16/(5\log9)<4$, with weighted budget one.
+
+For general coherent $p$ and nontracial $\tau$, the exact live question is
+$$
+\max_{T=T^*,\,-I\le T\le I}
+\left\{\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+ +4\sum_{j<k}\ell(T_{jk})^*G(p;\tau_j,\tau_k)^{-1}\ell(T_{jk})\right\}
+\ \le\ K(r).
+\tag{1128.20}
+$$
+No outcome for (1128.20) is asserted here. It is equivalent to the fixed-$p,\tau$ Hessian bound by (1128.13). A strict violation supplies an admissible Riesz vector with $L=Q$, $\operatorname{Tr}TM=Q$ and $\|M\|_1^2/L\ge Q>K(r)$. Inserting that fixed vector in (1128.1), with any desired fixed $D$ restored by (1128.5), gives strict finite physical violations for sufficiently small nonzero $t$. The failed shortcut (1128.18) does not establish such a violation.
+

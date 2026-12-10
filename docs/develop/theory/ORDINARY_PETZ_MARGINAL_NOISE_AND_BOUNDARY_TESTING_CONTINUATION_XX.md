@@ -3854,3 +3854,325 @@ The common-core count reduction is Theory XII Proposition 933.2, with antecedent
 The quantum Chernoff input is the standard finite-dimensional theorem of [Audenaert et al., quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027) and [Nussbaum–Szkoła, quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), already used in XIX §1098. Local library overlap includes `FiniteDeficiencyRiskTransfer` for classical bounded-loss risk transport; that result does not supply the quantum asymptotics proved here. This append follows independent direct proof review and exact $6\times6$ matrix and $3\times3$ polynomial replay. It asserts an unrestricted common CPTP reverse simulation exponent for this binary family; it makes no claim of exact finite optimal deficiency, an environment-only decoder, or a global Petz coefficient.
 
 ## 追加锚（本行以下为增补区）
+
+## 1128. Noncommuting common-base reference collapse with matched original marginals
+
+This section extends the chart of §1126 by allowing coherence between environmental eigenvectors in the original reference. All spaces are finite dimensional, traces are ordinary, logarithms are natural, and trace norms are unhalved. The scalar weighted-test lemma and equality coefficient are inherited from §1126 and XVIII Theorem 1079.2. The conclusions below are fixed-instance boundary Hessian statements.
+
+Write
+$$
+p=\begin{pmatrix}a&c\\c&b\end{pmatrix}>0,\quad a+b=1,\quad c\ge0,
+\qquad \tau>0,\quad \operatorname{Tr}\tau=1,
+$$
+$$
+r=\sqrt{(2a-1)^2+4c^2}<1,\qquad
+K(r)=2+2r+\frac{2r}{\operatorname{atanh}r},\quad K(0)=4,
+\qquad m(x,y)=\int_0^1x^s y^{1-s}\,ds.
+$$
+A retained diagonal unitary puts every faithful qubit in this form without restricting the complex reference or source coordinates. Put $B_A=\mathrm D\log_A$, $\Omega_A=B_A^{-1}$ and $J_\tau=\mathrm D\sqrt{\tau}$. Thus $\Omega_A(V)=\int_0^1A^sVA^{1-s}\,ds$ and, with $T=\sqrt\tau$, $TJ_\tau(V)+J_\tau(V)T=V$.
+
+### 1128.1. The physical paths, Schur logarithm and exact gauge
+
+**Theorem 1128.1 (Actual marginal-matched collapse).** Fix $p,\tau$, Hermitian traceless $S,D$, arbitrary complex traceless $W$, and $H=H^*$ satisfying
+$$
+\operatorname{Tr}_E H=0,\qquad \operatorname{Tr}_B H=D.
+$$
+For $\epsilon>0$ define
+$$
+\begin{split}
+A(t)=\tau+tS,\quad B(t)=\tau+tD,\quad
+C_\epsilon=\frac{\epsilon^2(S-D)}{1+\epsilon^2},\quad R=p\otimes\tau,\\
+\rho_{\epsilon,t}=R+t(H+p\otimes C_\epsilon),\qquad
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2 A(t)&\epsilon tW^*\\\epsilon tW&B(t)\end{pmatrix},
+\qquad Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\end{split}
+\tag{1128.1}
+$$
+These are faithful density matrices on one fixed sufficiently small $t$-interval, uniformly in $\epsilon>0$, and exactly
+$$
+\operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+\operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_{\epsilon,t}=\operatorname{Tr}_B\sigma_{\epsilon,t}
+=\tau+t(D+C_\epsilon).
+\tag{1128.2}
+$$
+The last identity includes every off-diagonal environmental entry. Use the actual ordinary return and loss
+$$
+Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+\Delta_{\epsilon,t}=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon).
+$$
+Here $\operatorname{Tr}Y_{\epsilon,t}=1$; equality with either original marginal of the return is not required.
+
+Set $U=J_\tau(S)$, $V=J_\tau(D)$ and
+$$
+\begin{split}
+L={}&\tfrac12\operatorname{Tr}HB_R(H)
+ -\operatorname{Tr}H_{00}B_\tau(S)-\operatorname{Tr}H_{11}B_\tau(D)\\
+ &+\tfrac a2\operatorname{Tr}SB_\tau(S)
+  +\tfrac b2\operatorname{Tr}DB_\tau(D)
+  +a\operatorname{Tr}W^*\tau^{-1}W,\\
+F_{00}={}&aS,\qquad
+F_{01}=c(UT+TV)+aTW^*T^{-1},\qquad F_{10}=F_{01}^*,\\
+F_{11}={}&bD+c(T^{-1}WT+TW^*T^{-1}),\qquad M=H-F.
+\end{split}
+\tag{1128.3}
+$$
+Along $\epsilon=t^4$, for $t\ne0$ tending to zero,
+$$
+\Delta_{t^4,t}=t^2L+o(t^2),\qquad
+\rho_{t^4,t}-Y_{t^4,t}=tM+o(t).
+\tag{1128.4}
+$$
+Both $L$ and $M$ are unchanged by
+$$
+(H,S,D,W)\longmapsto(H-p\otimes D,S-D,0,W).
+\tag{1128.5}
+$$
+They have $L\ge0$, with $L=0$ precisely when $H=p\otimes D$, $S=D$, $W=0$. In that case the finite paths are products with the same environmental density, and their loss and residual vanish identically.
+
+*Proof.* The partial traces of (1128.1) give (1128.2) and normalization directly. Reference positivity follows from $B(t)>0$ and
+$$
+A_{\rm eff}(t)=\tau+tS-t^2W^*B(t)^{-1}W>0.
+$$
+These matrices have fixed positive floors for small $|t|$. The source stays in a fixed positive neighborhood of $R$, since $C_\epsilon$ is uniformly bounded.
+
+For the unnormalized reference write its square root as
+$\left(\begin{smallmatrix}\epsilon X&\epsilon Z^*\\\epsilon Z&V_\epsilon\end{smallmatrix}\right)$.
+Its equations are
+$$
+X^2+Z^*Z=A,\qquad Z^*V_\epsilon+\epsilon XZ^*=tW^*,\qquad
+V_\epsilon^2+\epsilon^2ZZ^*=B.
+$$
+At $\epsilon=0$, solve successively for $V_\epsilon=\sqrt B$, $Z=tB^{-1/2}W$, $X=\sqrt{A_{\rm eff}}$. The linearized equations are invertible in that order, using the positive Sylvester operators for $V_\epsilon$ and $X$. The implicit function theorem, on a small closed $t$-interval, gives a uniform $O(\epsilon)$ error and therefore
+$$
+\sqrt{\sigma_{\epsilon,t}}(Q_\epsilon^{-1/2}\otimes I)
+=\begin{pmatrix}\sqrt{A_{\rm eff}(t)}&0\\
+ tB(t)^{-1/2}W&\sqrt{B(t)}\end{pmatrix}+O(\epsilon).
+\tag{1128.6}
+$$
+In particular the order is $B^{-1/2}W$.
+
+The low spectral subspace is the graph of $-\epsilon B^{-1}tW+O(\epsilon^3)$. Its orthonormal compression is $\epsilon^2[A_{\rm eff}+O(\epsilon^2)]$; the high compression is $B+O(\epsilon^2)$. The orthonormalizing unitary is $I+O(\epsilon)$. Positive floors and functional calculus on these separated clusters imply
+$$
+\log\bigl((1+\epsilon^2)\sigma_{\epsilon,t}\bigr)
+=\operatorname{diag}(2\log\epsilon\,I+\log A_{\rm eff},\log B)
+ +O(\epsilon(1+|\log\epsilon|)).
+\tag{1128.7}
+$$
+The scalar normalization cancels that of $Q_\epsilon$. The divergent term cancels exactly because $\operatorname{Tr}\rho_{00}=a$. The finite source correction is $O(|t|\epsilon^2)$. Hence the loss differs by $o(t^2)$, at $\epsilon=t^4$, from
+$$
+\operatorname{Tr}(R+tH)\log(R+tH)-\operatorname{Tr}p\log p
+-\operatorname{Tr}\bigl[(R+tH)_{00}\log A_{\rm eff}+(R+tH)_{11}\log B\bigr].
+$$
+Use $\operatorname{Tr}\tau B_\tau(X)=\operatorname{Tr}X$ and
+$\operatorname{Tr}\tau\,\mathrm D^2\log_\tau[X,X]=-\operatorname{Tr}XB_\tau(X)$.
+The latter follows by differentiating the former identity at $\tau$ in direction $X$. Taylor expansion gives exactly (1128.3). Expansion of (1128.6) gives $F$ and (1128.4).
+
+For the gauge use $B_R(p\otimes D)=I\otimes B_\tau(D)$ and $H_{00}+H_{11}=D$ in the cost. In the return derivative a common increment $D$ of $S,D$ adds exactly $p\otimes D$, by $TJ_\tau(D)+J_\tau(D)T=D$.
+After gauging, put $A=H_{00}=-H_{11}$ and $\|X\|_B^2=\operatorname{Tr}XB_\tau(X)$ for Hermitian $X$. Retained pinching and BKM monotonicity give
+$$
+L=\tfrac12\left[\operatorname{Tr}HB_R(H)-(a^{-1}+b^{-1})\|A\|_B^2\right]
+ +\frac{\|A-aS\|_B^2}{2a}+\frac{\|A\|_B^2}{2b}
+ +a\|\tau^{-1/2}W\|_{\rm HS}^2.
+\tag{1128.8}
+$$
+Every term is nonnegative, and equality forces $A=S=W=H=0$. Undoing the gauge gives the stated product paths. $\square$
+
+### 1128.2. Exact complex-pair dual and its physical representative
+
+Work in the $D=0$ gauge and an eigenbasis $\tau=\operatorname{diag}(\tau_j)$. Define the scalar real space $u=(A,s,w)$, where $A=A^*$, $\operatorname{Tr}A=0$, $s\in\mathbb R$, $w\in\mathbb C$, with
+$$
+\begin{split}
+\lambda_p(u)&=\tfrac12\operatorname{Tr}AB_p(A)-sA_{00}+\tfrac a2s^2+a|w|^2,\\
+N_p(u)&=A-\begin{pmatrix}as&cs/2+a\bar w\\cs/2+aw&2c\operatorname{Re}w\end{pmatrix},\\
+q_p(D)&=\sup_{u\ne0}\frac{(\operatorname{Tr}DN_p(u))^2}{\lambda_p(u)}
+\le K(r)\operatorname{Tr}pD^2\qquad(D=D^*).
+\end{split}
+\tag{1128.9}
+$$
+The last inequality is exactly Lemma 1126.1, including scalar and imaginary test coordinates, after its common-shift gauge. Let $\mathcal R_p(D)$ be its Riesz vector: for the real polarization $\lambda_p(u,v)$,
+$\lambda_p(\mathcal R_p(D),u)=\operatorname{Tr}DN_p(u)$. It has cost and paired value $q_p(D)$ and is real linear in $D$. Positivity follows also from (1128.8) without the global mean constraints.
+
+For one pair $j<k$, put $x=\tau_j$, $y=\tau_k$. In environment-first order write
+$$
+H_{jk}=X=\begin{pmatrix}h&z\\q&-h\end{pmatrix},\qquad
+S_{jk}=s,\quad W_{jk}=w,\quad \overline{W_{kj}}=v,
+\qquad \xi=(h,z,q,s,w,v)\in\mathbb C^6.
+$$
+Here $w,v$ are independent. Let $p_i,u_i$ be a spectral resolution of $p$, and define
+$$
+\mathcal B_{x,y}(X)=\sum_{i,l}
+ \frac{\langle u_i,Xu_l\rangle}{m(p_i x,p_l y)}u_i u_l^*,\qquad
+\alpha=\frac{\sqrt x}{\sqrt x+\sqrt y},\quad\beta=1-\alpha.
+$$
+The pair cost and residual are precisely
+$$
+\begin{split}
+L_{xy}&=\operatorname{Tr}X^*\mathcal B_{x,y}(X)
+-\frac{2\operatorname{Re}(\bar h s)}{m(x,y)}
++\frac{a|s|^2}{m(x,y)}+\frac{a|w|^2}{x}+\frac{a|v|^2}{y},\\
+M_{xy}&=X-\begin{pmatrix}
+as&c\beta s+a\sqrt{x/y}\,v\\
+c\alpha s+a\sqrt{y/x}\,w&c(\sqrt{y/x}\,w+\sqrt{x/y}\,v)
+\end{pmatrix}.
+\end{split}
+\tag{1128.10}
+$$
+The denominator is $m(p_i\tau_j,p_l\tau_k)$, rather than a product of two means.
+
+For an explicit inverse set $E_0=\operatorname{diag}(1,-1)$, $E_1=|0\rangle\langle1|$, $E_2=|1\rangle\langle0|$. The real symmetric matrix $G=G(p;x,y)>0$ has
+$$
+G_{uv}=\operatorname{Tr}E_u^*\mathcal B_{x,y}(E_v)\ (0\le u,v\le2),\quad
+G_{03}=G_{30}=-1/m(x,y),\quad G_{33}=a/m(x,y),\quad G_{44}=a/x,\quad G_{55}=a/y,
+$$
+with all remaining entries zero. Define
+$$
+\begin{gathered}
+O_0=E_0,\quad O_1=E_1,\quad O_2=E_2,\quad
+O_3=-\begin{pmatrix}a&c\beta\\c\alpha&0\end{pmatrix},\\
+O_4=-\begin{pmatrix}0&0\\a\sqrt{y/x}&c\sqrt{y/x}\end{pmatrix},\qquad
+O_5=-\begin{pmatrix}0&a\sqrt{x/y}\\0&c\sqrt{x/y}\end{pmatrix},\\
+\ell_u(Z)=\operatorname{Tr}O_u^*Z,\qquad
+q_{xy}(Z)=4\ell(Z)^*G^{-1}\ell(Z).
+\end{gathered}
+\tag{1128.11}
+$$
+Thus $L_{xy}=\xi^*G\xi$, $M_{xy}=\sum_u\xi_uO_u$, and $q_{xy}$ is the exact squared dual of $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$. Its Riesz vector is $\xi=2G^{-1}\ell(Z)$, with cost and paired value both $q_{xy}(Z)$. Strict positivity of $G$ follows by embedding a single pair in (1128.8). Hermitian assembly places $X,X^*$ in source blocks $jk,kj$, and $Z,Z^*$ in test blocks $jk,kj$; it does not replace $X$ or $Z$ by its Hermitian part.
+
+**Proposition 1128.2 (Exact full dual and marginal-preserving Riesz assembly).** For every full Hermitian test $T$, with environmental $2\times2$ blocks $T_{jk}$ and $\bar T=\sum_j\tau_jT_{jj}$, the exact squared dual on all gauge-reduced admissible tangents is
+$$
+Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+ +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk}).
+\tag{1128.12}
+$$
+If $n=\dim E\ge2$, in particular
+$$
+\sup_{(H,S,W)\ne0}\frac{\|M\|_1^2}{L}
+=\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T),
+\tag{1128.13}
+$$
+where the left side has $\operatorname{Tr}_EH=\operatorname{Tr}_BH=0$ and $\operatorname{Tr}S=\operatorname{Tr}W=0$. For $n=1$ the gauge-reduced tangent space is zero and $Q=0$.
+
+*Proof.* The BKM cost splits orthogonally into diagonal environmental modes and unordered pairs, giving (1128.10). For diagonal modes rescale $(H_{jj},S_{jj},W_{jj})$ by $\tau_j$. All six real scalar coordinates then have the same cost $\lambda_p$ and zero weighted means. Their exact projection subtracts the common Riesz vector at $\bar T$, yielding
+$\sum_j\tau_jq_p(T_{jj}-\bar T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)$.
+
+Explicitly put $(A_j,s_j,w_j)=\mathcal R_p(T_{jj}-\bar T)$ and set
+$$
+H_{jj}=\tau_jA_j,\quad S_{jj}=\tau_js_j,\quad W_{jj}=\tau_jw_j.
+$$
+For each $j<k$ use $\xi=2G^{-1}\ell(T_{jk})$, set $H_{jk}=X$, $H_{kj}=X^*$, $S_{jk}=s$, $S_{kj}=\bar s$, $W_{jk}=w$, $W_{kj}=\bar v$. Real linearity of $\mathcal R_p$ gives $\sum_j\tau_j(A_j,s_j,w_j)=0$. Every $X$ and $A_j$ has retained trace zero. Consequently both partial traces of $H$ vanish, $S$ is Hermitian traceless and $W$ is complex traceless. These are the actual constraints, including their imaginary components.
+
+The assembled vector has $L=Q_{p,\tau}(T)$ and $\operatorname{Tr}TM=Q_{p,\tau}(T)$. This proves exactness, and finite-dimensional trace duality proves (1128.13). Unitary changes within a degenerate eigenspace merely change these coordinates and preserve the full form. $\square$
+
+### 1128.3. Two bounded cases and the sharp universal coefficient
+
+**Theorem 1128.3 (Diagonal retained state, or tracial environment).** All tangents in Theorem 1128.1 obey
+$$
+\|M\|_1^2\le K(r)L
+\tag{1128.14}
+$$
+if either $c=0$ with arbitrary faithful $\tau$, or $\tau=I_n/n$ with arbitrary faithful $p$. In the first case the stronger proved coefficient is
+$$
+\|M\|_1^2\le C_a L,\qquad
+C_a=\begin{cases}4a+4m(a,b),&a\ge b,\\2+4a,&a\le b.\end{cases}
+\tag{1128.15}
+$$
+For $L>0$ these are bounds on the limits of the actual finite ratios $\|\rho_{t^4,t}-Y_{t^4,t}\|_1^2/\Delta_{t^4,t}$. At every $0\le r<1$, $K(r)$ is attained in the tracial-environment class by $p=\operatorname{diag}((1+r)/2,(1-r)/2)$. For that same fixed $p$ it is a supremum over varying faithful environments even under $[\tau,W]\ne0$ at every approximant. This does not assert sharpness at every individually fixed nontracial $\tau$ or coherent $p$.
+
+*Proof for diagonal $p$.* Gauge $D=0$ and write
+$$
+H=\begin{pmatrix}A&Z^*\\Z&-A\end{pmatrix},\quad
+V_0=A-aS,\quad V_1=-A,\quad
+M=\begin{pmatrix}V_0&C^*\\C&V_1\end{pmatrix},\quad C=Z-a\tau^{-1/2}W\tau^{1/2}.
+$$
+Completion of squares gives exactly
+$$
+L=\frac{\|V_0\|_B^2}{2a}+\frac{\|V_1\|_B^2}{2b}
+ +\sum_{ij}\frac{|Z_{ij}|^2}{m(b\tau_i,a\tau_j)}
+ +a\sum_{ij}\frac{|W_{ij}|^2}{\tau_i}.
+$$
+For one Hermitian contraction $T=\left(\begin{smallmatrix}T_0&U^*\\U&T_1\end{smallmatrix}\right)$, dropping only linear trace constraints bounds its squared dual by
+$$
+2a\operatorname{Tr}T_0\Omega_\tau(T_0)+2b\operatorname{Tr}T_1\Omega_\tau(T_1)
++4\sum_{ij}m(a\tau_j,b\tau_i)|U_{ij}|^2
++4a\sum_{ij}\tau_j|U_{ij}|^2.
+$$
+Set $c_0=\operatorname{Tr}\tau U^*U$, $c_1=\operatorname{Tr}\tau UU^*$. Both belong to $[0,1]$. The contraction block inequalities, $m(x,y)\le(x+y)/2$, and joint concavity and homogeneity of $m$ bound this dual by
+$$
+2+2(ac_0-bc_1)+4m(ac_0,bc_1).
+\tag{1128.16}
+$$
+The mean bound here is $\sum m(a\tau_j,b\tau_i)|U_{ij}|^2\le m(ac_0,bc_1)$, obtained also by integrating weighted Hölder. The expression increases in $c_0$, so set $c_0=1$. As a function of $y=bc_1$, its derivative is $-2+4\partial_y m(a,y)$, nonnegative for $y\le a$ and nonpositive for $y\ge a$. Its maximum is (1128.15). For $a\ge b$, $C_a=K(2a-1)$; for $a\le b$, $C_a\le4\le K(|2a-1|)$. Trace duality proves the assertions.
+
+*Proof for tracial $\tau$.* When $x=y$, the involution
+$$
+(X,s,w,v)\longmapsto(X^*,\bar s,\bar v,\bar w)
+$$
+preserves the pair cost and takes the residual to its adjoint. Its fixed real sector has $X=X^*$, $s\in\mathbb R$, $v=\bar w$ and cost $2\lambda_p/x$; its residual is $N_p$. The anti-fixed sector is $i$ times that sector, and the sectors are orthogonal for the real cost. Hence, for $Z=A+iB$ with $A,B$ Hermitian,
+$$
+q_{xx}(Z)=2x[q_p(A)+q_p(B)]
+\le xK(r)\operatorname{Tr}p(ZZ^*+Z^*Z).
+\tag{1128.17}
+$$
+This includes every complex pair direction. Apply (1128.9) to the centered diagonal blocks in (1128.12), and (1128.17) to its pairs. For $\tau=I_n/n$ and a single full contraction,
+$$
+Q_{p,\tau}(T)\le K(r)\left[\operatorname{Tr}(p\otimes\tau)T^2-\operatorname{Tr}p\bar T^2\right]\le K(r).
+$$
+Proposition 1128.2 proves (1128.14).
+
+*Sharpness and genuinely noncommuting finite references.* Fix $a=(1+r)/2$, $b=1-a$, $m=m(a,b)$ and $p=\operatorname{diag}(a,b)$. At $\tau=I_2/2$, choose $S=D=0$, $W=X_E/2$, $H=-mX_B\otimes X_E/2$. Then $L=a+m$, $\|M\|_1=2(a+m)$, giving $4(a+m)=K(r)$. An environmental unitary identifies this with the older fair-phase equality.
+
+For $0<\delta<1/2$ instead use $\tau_\delta=\operatorname{diag}(u,v)$, $u=1/2+\delta$, $v=1/2-\delta$, with the same tangents. Both original environment marginals are exactly $\tau_\delta$, whereas $[\tau_\delta,W]\ne0$. The reference is positive for $|t|<2\sqrt{uv}$ and the source for $|t|m/2<bv$. Directly
+$$
+L_\delta=\frac{m^2}{4}\left[\frac1{m(bu,av)}+\frac1{m(bv,au)}\right]
++\frac a4\left(\frac1u+\frac1v\right),\qquad
+\|M_\delta\|_1=2m+a\left(\sqrt{u/v}+\sqrt{v/u}\right).
+$$
+These tend to $a+m$ and $2(a+m)$ as $\delta\to0$. One explicit sequence is $t_n=\delta_n=b/[8(n+1)]$, $n\ge1$, $\epsilon_n=t_n^4$. All its states are faithful. The preceding local estimates are uniform on this compact neighborhood of $I_2/2$, so its actual finite ratios tend to $K(r)$. $\square$
+
+### 1128.4. A false pair budget and the exact remaining obstruction
+
+**Proposition 1128.4 (Failure of the pairwise weighted extension).** The proposed shortcut
+$$
+q_{xy}(Z)\le K(r)\,[x\operatorname{Tr}pZZ^*+y\operatorname{Tr}pZ^*Z]
+\tag{1128.18}
+$$
+is false, even at $p=I_2/2$. Take $x=1/10$, $y=9/10$, $Z=|1\rangle\langle0|$. Formula (1128.11) gives exactly
+$$
+q_{xy}(Z)=4[m(9/20,1/20)+9/20]
+=\frac95+\frac8{5\log9}>2,
+\qquad x\operatorname{Tr}pZZ^*+y\operatorname{Tr}pZ^*Z=\tfrac12.
+\tag{1128.19}
+$$
+The strict inequality follows from $\log9<8$, while $K(0)=4$.
+
+Its full Hermitian pair test has norm one. With $m_*=m(9/20,1/20)$ its Riesz tangent has $X=2m_*|1\rangle\langle0|$, $s=0$, $W_{jk}=-2\sqrt{xy}=-3/5$, $W_{kj}=0$, all diagonal modes zero. Assemble $X,X^*$ as in Proposition 1128.2. All original marginal constraints hold, and
+$$
+L=\|M\|_1=q_{xy}(Z),\qquad \frac{\|M\|_1^2}{L}=q_{xy}(Z)<4.
+$$
+For example $\log9>2$ proves the last strict inequality. Thus the false budget has an actual physical Riesz tangent, but supplies no violation of Theorem 1128.3. Restricting $Z$ to be Hermitian misses the failure: at $Z=X$ Pauli, $q_{xy}(Z)=2+16/(5\log9)<4$, with weighted budget one.
+
+For general coherent $p$ and nontracial $\tau$, the exact live question is
+$$
+\max_{T=T^*,\,-I\le T\le I}
+\left\{\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+ +4\sum_{j<k}\ell(T_{jk})^*G(p;\tau_j,\tau_k)^{-1}\ell(T_{jk})\right\}
+\ \le\ K(r).
+\tag{1128.20}
+$$
+No outcome for (1128.20) is asserted here. It is equivalent to the fixed-$p,\tau$ Hessian bound by (1128.13). A strict violation supplies an admissible Riesz vector with $L=Q$, $\operatorname{Tr}TM=Q$ and $\|M\|_1^2/L\ge Q>K(r)$. Inserting that fixed vector in (1128.1), with any desired fixed $D$ restored by (1128.5), gives strict finite physical violations for sufficiently small nonzero $t$. The failed shortcut (1128.18) does not establish such a violation.
+
+### Attribution, antecedent correction and scope
+
+The comparison uses Theory `848ad96e9694eb20f394e0378a319afa109dfa3b` and main `afdc9ccd278f7cfd67a5a18f18b44399e9dfad2c`. XVII §1040 treats a common base commuting with its tracial perturbation algebra; §§1041–1043 treat separated noncommuting diagonal reference blocks with their stated differential or spectral conditions. Their common row/column budget is reused above. The diagonal bound is also a matched-marginal specialization of the corrected §1042 coefficient, choosing its actual diagonal blocks to be $A(t),B(t)$ and swapping retained order. XX §1126 supplies the exact scalar covariance, its centering, and the source-only complex interflag projection. The new reference-pair modes, their marginal-preserving full inverse dual, and the tracial amplification above extend those calculations; neither the scalar constant nor its optimized value is new.
+
+For clarity, in the populations $(p_0,q_0)$ of XVII §§1042–1043, their displayed formula $4[q_0+m(\min(p_0,q_0),q_0)]$ omits the unused diagonal budget when $p_0>q_0$. Their own optimization and lower witnesses give instead $4[q_0+m(p_0,q_0)]$ for $p_0\le q_0$, and $2+4q_0$ for $p_0\ge q_0$. The proof of (1128.15) computes the optimization directly and does not invoke that erroneous displayed formula.
+
+At the main pin, `PetzProjectedHessian`, `PetzWeightedHessianOptimum` and `PetzDiagonalBKMOptimum` supply weighted constrained-coordinate antecedents. `NoncommutingQubit/PetzTangentPhysical` concerns a tangent at one faithful reference, rather than this joint moving-reference collapse. `UmegakiBKMPath` and `LogarithmicMeanSandwich` supply the corresponding analytic kernel antecedents. `PetzPhysicalMarginalMismatch` records why actual returned marginals cannot be substituted for original ones. These scoped comparisons make no claim of exhaustive library or literature novelty.
+
+The bounds are pointwise for each fixed finite faithful datum and its fixed tangents. No uniform finite-loss remainder over escaping dimension, spectra or tangent norms is claimed. The sharpness sequence has the uniformity justified in its own compact neighborhood. Neither (1128.14) nor the exact remaining problem proves or refutes an unrestricted upper bound on $C(2)$ or resolves $C(2)=6$.
+
+## 追加锚（本行以下为增补区）

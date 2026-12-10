@@ -1,0 +1,108 @@
+**Theorem 1128.1 (Actual marginal-matched collapse).** Fix $p,\tau$, Hermitian traceless $S,D$, arbitrary complex traceless $W$, and $H=H^*$ satisfying
+$$
+\operatorname{Tr}_E H=0,\qquad \operatorname{Tr}_B H=D.
+$$
+For $\epsilon>0$ define
+$$
+\begin{split}
+A(t)=\tau+tS,\quad B(t)=\tau+tD,\quad
+C_\epsilon=\frac{\epsilon^2(S-D)}{1+\epsilon^2},\quad R=p\otimes\tau,\\
+\rho_{\epsilon,t}=R+t(H+p\otimes C_\epsilon),\qquad
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2 A(t)&\epsilon tW^*\\\epsilon tW&B(t)\end{pmatrix},
+\qquad Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\end{split}
+\tag{1128.1}
+$$
+These are faithful density matrices on one fixed sufficiently small $t$-interval, uniformly in $\epsilon>0$, and exactly
+$$
+\operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+\operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_{\epsilon,t}=\operatorname{Tr}_B\sigma_{\epsilon,t}
+=\tau+t(D+C_\epsilon).
+\tag{1128.2}
+$$
+The last identity includes every off-diagonal environmental entry. Use the actual ordinary return and loss
+$$
+Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+\Delta_{\epsilon,t}=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon).
+$$
+Here $\operatorname{Tr}Y_{\epsilon,t}=1$; equality with either original marginal of the return is not required.
+
+Set $U=J_\tau(S)$, $V=J_\tau(D)$ and
+$$
+\begin{split}
+L={}&\tfrac12\operatorname{Tr}HB_R(H)
+ -\operatorname{Tr}H_{00}B_\tau(S)-\operatorname{Tr}H_{11}B_\tau(D)\\
+ &+\tfrac a2\operatorname{Tr}SB_\tau(S)
+  +\tfrac b2\operatorname{Tr}DB_\tau(D)
+  +a\operatorname{Tr}W^*\tau^{-1}W,\\
+F_{00}={}&aS,\qquad
+F_{01}=c(UT+TV)+aTW^*T^{-1},\qquad F_{10}=F_{01}^*,\\
+F_{11}={}&bD+c(T^{-1}WT+TW^*T^{-1}),\qquad M=H-F.
+\end{split}
+\tag{1128.3}
+$$
+Along $\epsilon=t^4$, for $t\ne0$ tending to zero,
+$$
+\Delta_{t^4,t}=t^2L+o(t^2),\qquad
+\rho_{t^4,t}-Y_{t^4,t}=tM+o(t).
+\tag{1128.4}
+$$
+Both $L$ and $M$ are unchanged by
+$$
+(H,S,D,W)\longmapsto(H-p\otimes D,S-D,0,W).
+\tag{1128.5}
+$$
+They have $L\ge0$, with $L=0$ precisely when $H=p\otimes D$, $S=D$, $W=0$. In that case the finite paths are products with the same environmental density, and their loss and residual vanish identically.
+
+*Proof.* The partial traces of (1128.1) give (1128.2) and normalization directly. Reference positivity follows from $B(t)>0$ and
+$$
+A_{\rm eff}(t)=\tau+tS-t^2W^*B(t)^{-1}W>0.
+$$
+These matrices have fixed positive floors for small $|t|$. The source stays in a fixed positive neighborhood of $R$, since $C_\epsilon$ is uniformly bounded.
+
+For the unnormalized reference write its square root as
+$\left(\begin{smallmatrix}\epsilon X&\epsilon Z^*\\\epsilon Z&V_\epsilon\end{smallmatrix}\right)$.
+Its equations are
+$$
+X^2+Z^*Z=A,\qquad Z^*V_\epsilon+\epsilon XZ^*=tW^*,\qquad
+V_\epsilon^2+\epsilon^2ZZ^*=B.
+$$
+At $\epsilon=0$, solve successively for $V_\epsilon=\sqrt B$, $Z=tB^{-1/2}W$, $X=\sqrt{A_{\rm eff}}$. The linearized equations are invertible in that order, using the positive Sylvester operators for $V_\epsilon$ and $X$. The implicit function theorem, on a small closed $t$-interval, gives a uniform $O(\epsilon)$ error and therefore
+$$
+\sqrt{\sigma_{\epsilon,t}}(Q_\epsilon^{-1/2}\otimes I)
+=\begin{pmatrix}\sqrt{A_{\rm eff}(t)}&0\\
+ tB(t)^{-1/2}W&\sqrt{B(t)}\end{pmatrix}+O(\epsilon).
+\tag{1128.6}
+$$
+In particular the order is $B^{-1/2}W$.
+
+The low spectral subspace is the graph of $-\epsilon B^{-1}tW+O(\epsilon^3)$. Its orthonormal compression is $\epsilon^2[A_{\rm eff}+O(\epsilon^2)]$; the high compression is $B+O(\epsilon^2)$. The orthonormalizing unitary is $I+O(\epsilon)$. Positive floors and functional calculus on these separated clusters imply
+$$
+\log\bigl((1+\epsilon^2)\sigma_{\epsilon,t}\bigr)
+=\operatorname{diag}(2\log\epsilon\,I+\log A_{\rm eff},\log B)
+ +O(\epsilon(1+|\log\epsilon|)).
+\tag{1128.7}
+$$
+The scalar normalization cancels that of $Q_\epsilon$. The divergent term cancels exactly because $\operatorname{Tr}\rho_{00}=a$. The finite source correction is $O(|t|\epsilon^2)$. Hence the loss differs by $o(t^2)$, at $\epsilon=t^4$, from
+$$
+\operatorname{Tr}(R+tH)\log(R+tH)-\operatorname{Tr}p\log p
+-\operatorname{Tr}\bigl[(R+tH)_{00}\log A_{\rm eff}+(R+tH)_{11}\log B\bigr].
+$$
+Use $\operatorname{Tr}\tau B_\tau(X)=\operatorname{Tr}X$ and
+$\operatorname{Tr}\tau\,\mathrm D^2\log_\tau[X,X]=-\operatorname{Tr}XB_\tau(X)$.
+The latter follows by differentiating the former identity at $\tau$ in direction $X$. Taylor expansion gives exactly (1128.3). Expansion of (1128.6) gives $F$ and (1128.4).
+
+For the gauge use $B_R(p\otimes D)=I\otimes B_\tau(D)$ and $H_{00}+H_{11}=D$ in the cost. In the return derivative a common increment $D$ of $S,D$ adds exactly $p\otimes D$, by $TJ_\tau(D)+J_\tau(D)T=D$.
+After gauging, put $A=H_{00}=-H_{11}$ and $\|X\|_B^2=\operatorname{Tr}XB_\tau(X)$ for Hermitian $X$. Retained pinching and BKM monotonicity give
+$$
+L=\tfrac12\left[\operatorname{Tr}HB_R(H)-(a^{-1}+b^{-1})\|A\|_B^2\right]
+ +\frac{\|A-aS\|_B^2}{2a}+\frac{\|A\|_B^2}{2b}
+ +a\|\tau^{-1/2}W\|_{\rm HS}^2.
+\tag{1128.8}
+$$
+Every term is nonnegative, and equality forces $A=S=W=H=0$. Undoing the gauge gives the stated product paths. $\square$
+

@@ -1,0 +1,61 @@
+### 1128.2. Exact complex-pair dual and its physical representative
+
+Work in the $D=0$ gauge and an eigenbasis $\tau=\operatorname{diag}(\tau_j)$. Define the scalar real space $u=(A,s,w)$, where $A=A^*$, $\operatorname{Tr}A=0$, $s\in\mathbb R$, $w\in\mathbb C$, with
+$$
+\begin{split}
+\lambda_p(u)&=\tfrac12\operatorname{Tr}AB_p(A)-sA_{00}+\tfrac a2s^2+a|w|^2,\\
+N_p(u)&=A-\begin{pmatrix}as&cs/2+a\bar w\\cs/2+aw&2c\operatorname{Re}w\end{pmatrix},\\
+q_p(D)&=\sup_{u\ne0}\frac{(\operatorname{Tr}DN_p(u))^2}{\lambda_p(u)}
+\le K(r)\operatorname{Tr}pD^2\qquad(D=D^*).
+\end{split}
+\tag{1128.9}
+$$
+The last inequality is exactly Lemma 1126.1, including scalar and imaginary test coordinates, after its common-shift gauge. Let $\mathcal R_p(D)$ be its Riesz vector: for the real polarization $\lambda_p(u,v)$,
+$\lambda_p(\mathcal R_p(D),u)=\operatorname{Tr}DN_p(u)$. It has cost and paired value $q_p(D)$ and is real linear in $D$. Positivity follows also from (1128.8) without the global mean constraints.
+
+For one pair $j<k$, put $x=\tau_j$, $y=\tau_k$. In environment-first order write
+$$
+H_{jk}=X=\begin{pmatrix}h&z\\q&-h\end{pmatrix},\qquad
+S_{jk}=s,\quad W_{jk}=w,\quad \overline{W_{kj}}=v,
+\qquad \xi=(h,z,q,s,w,v)\in\mathbb C^6.
+$$
+Here $w,v$ are independent. Let $p_i,u_i$ be a spectral resolution of $p$, and define
+$$
+\mathcal B_{x,y}(X)=\sum_{i,l}
+ \frac{\langle u_i,Xu_l\rangle}{m(p_i x,p_l y)}u_i u_l^*,\qquad
+\alpha=\frac{\sqrt x}{\sqrt x+\sqrt y},\quad\beta=1-\alpha.
+$$
+The pair cost and residual are precisely
+$$
+\begin{split}
+L_{xy}&=\operatorname{Tr}X^*\mathcal B_{x,y}(X)
+-\frac{2\operatorname{Re}(\bar h s)}{m(x,y)}
++\frac{a|s|^2}{m(x,y)}+\frac{a|w|^2}{x}+\frac{a|v|^2}{y},\\
+M_{xy}&=X-\begin{pmatrix}
+as&c\beta s+a\sqrt{x/y}\,v\\
+c\alpha s+a\sqrt{y/x}\,w&c(\sqrt{y/x}\,w+\sqrt{x/y}\,v)
+\end{pmatrix}.
+\end{split}
+\tag{1128.10}
+$$
+The denominator is $m(p_i\tau_j,p_l\tau_k)$, rather than a product of two means.
+
+For an explicit inverse set $E_0=\operatorname{diag}(1,-1)$, $E_1=|0\rangle\langle1|$, $E_2=|1\rangle\langle0|$. The real symmetric matrix $G=G(p;x,y)>0$ has
+$$
+G_{uv}=\operatorname{Tr}E_u^*\mathcal B_{x,y}(E_v)\ (0\le u,v\le2),\quad
+G_{03}=G_{30}=-1/m(x,y),\quad G_{33}=a/m(x,y),\quad G_{44}=a/x,\quad G_{55}=a/y,
+$$
+with all remaining entries zero. Define
+$$
+\begin{gathered}
+O_0=E_0,\quad O_1=E_1,\quad O_2=E_2,\quad
+O_3=-\begin{pmatrix}a&c\beta\\c\alpha&0\end{pmatrix},\\
+O_4=-\begin{pmatrix}0&0\\a\sqrt{y/x}&c\sqrt{y/x}\end{pmatrix},\qquad
+O_5=-\begin{pmatrix}0&a\sqrt{x/y}\\0&c\sqrt{x/y}\end{pmatrix},\\
+\ell_u(Z)=\operatorname{Tr}O_u^*Z,\qquad
+q_{xy}(Z)=4\ell(Z)^*G^{-1}\ell(Z).
+\end{gathered}
+\tag{1128.11}
+$$
+Thus $L_{xy}=\xi^*G\xi$, $M_{xy}=\sum_u\xi_uO_u$, and $q_{xy}$ is the exact squared dual of $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$. Its Riesz vector is $\xi=2G^{-1}\ell(Z)$, with cost and paired value both $q_{xy}(Z)$. Strict positivity of $G$ follows by embedding a single pair in (1128.8). Hermitian assembly places $X,X^*$ in source blocks $jk,kj$, and $Z,Z^*$ in test blocks $jk,kj$; it does not replace $X$ or $Z$ by its Hermitian part.
+
