@@ -1,0 +1,4 @@
+### Verification and attribution for §1126
+
+An independent Codex CLI reviewer checked the constrained dual against the original finite correlated chart and proved the sharp weighted budget. Its audit and physical replay have SHA-256 fingerprints bac6e52b57df7ee7e0703ccebbf5eaaaac359ae29a9ebee677241544c79c59e0 and 2ff4b633e6720526e5eec1628a03230851bacf335ea08d0cc0d7fd07a1f4eac7. A separate derivation of the Schur comparison checked its polynomial on the full square using a nonnegative array of Bernstein coefficients. The exact algebra replay for that comparison has SHA-256 fingerprint a206892bd2182296c0d6e496fd53e3032ba874f8834c77e12fce1f67f591f904. The scalar maximizing radius and diagonal equalities retain their attribution to Theory XVIII Theorem 1079.2.
+

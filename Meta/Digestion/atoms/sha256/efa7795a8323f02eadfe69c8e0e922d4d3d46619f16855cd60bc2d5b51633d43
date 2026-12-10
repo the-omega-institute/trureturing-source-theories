@@ -1,0 +1,6 @@
+## 1126. Sharp Hessian coefficient with correlated conditional sources and original interflag coherence
+
+**Append navigation and attribution.** The base Theory revision is `8f3882e78f341127857b37ffde30572b94f546d6`. Section 1125 treats finite sources whose flag pinching is a product. Here the pinching may itself be correlated to first order, simultaneously with arbitrary complex original source coherence between flags. The conclusion is a sharp fixed-instance boundary Hessian theorem, not a uniform finite-loss extension of §1125. The scalar equality profile and its optimized value are inherited from Theory XVIII Theorem 1079.2 (and its antecedent 1078.3). The additional result is that no conditional or interflag coordinate in the chart below improves that value. The weighted covariance argument gives the exact coefficient for the enlarged tangent class.
+
+Use natural logarithms, ordinary traces and unhalved trace norms. All partial traces refer to the actual retained qubit B and the actual environment E. Blocks are displayed in flag-first order.
+

@@ -1,0 +1,77 @@
+**Theorem 1126.2 (Sharp mixed conditional/interflag Hessian bound).** Every tangent in (1126.1) obeys
+
+$$
+\|M\|_1^2\le K(r)L.
+\tag{1126.16}
+$$
+
+The coefficient is sharp after optimizing the orientation of $p$ at each fixed Bloch radius $r$, uniformly over all finite flag spaces and positive flag laws. Its sharp uniform value is the prior scalar constant
+
+$$
+K_*:=\max_{0\le r\le1}\left(2+2r+\frac{2r}{\operatorname{atanh}r}\right)
+=5.05769147617487649477314308521642223554\ldots<\frac{16}3<6,
+\tag{1126.17}
+$$
+
+with continuous endpoint values four. In particular the enlarged chart does not increase the scalar benchmark of §1079.2.
+
+*Proof.* Let $T=T^*$ be one arbitrary test on the full physical space. Put $D=\Pi T=\bigoplus_jT_j$, $H=T-D$, and $\bar T=\sum_j\tau_jT_j$. In the independent coordinates (1126.9), (1126.1) is exactly zero weighted means for $h_{0,j},v_j,w_j$, modulo the immaterial common population shifts. Orthogonal projection in their common cost metric therefore gives the exact conditional dual
+
+$$
+q_{\rm diag}(T)=\sum_j\tau_jq(T_j-\bar T)
+=\sum_j\tau_jq(T_j)-q(\bar T).
+\tag{1126.18}
+$$
+
+This uses the common weighted-mean constraints, rather than optimizing the conditional branches independently.
+
+For $j<k$, define
+$\Omega_{jk}(S)=\int_0^1(\tau_jp)^sS(\tau_kp)^{1-s}\,ds$ and
+$m_{jk}=m(\tau_j,\tau_k)$, where $m(v,w)=(v-w)/(\log v-\log w)$ is the logarithmic mean. Since $\Omega_{jk}(I)=m_{jk}p$, projection onto the full complex constraint $\operatorname{Tr}X_{jk}=0$ yields
+
+$$
+q_{\rm joint}(T)=q_{\rm diag}(T)
++4\sum_{j<k}\left[\operatorname{Tr}T_{jk}^*\Omega_{jk}(T_{jk})
+ -m_{jk}|\operatorname{Tr}pT_{jk}|^2\right].
+\tag{1126.19}
+$$
+
+This is exactly the squared dual of $(\operatorname{Tr}TM)^2/L$ on all of (1126.1). The factor four comes from pairing $2\operatorname{Re}\operatorname{Tr}T_{jk}^*X_{jk}$ with cost $\operatorname{Tr}X_{jk}^*B_{jk}(X_{jk})$. The projected representative is proportional to
+$\Omega_{jk}(T_{jk})-m_{jk}(\operatorname{Tr}pT_{jk})p$; its trace is zero as a complex number. Thus both real and imaginary environment constraints are included.
+
+For a contraction $T$, retain its single common covariance budget
+
+$$
+A=\operatorname{Tr}RD^2,\qquad V_{\rm off}=\operatorname{Tr}RH^2,
+\qquad A+V_{\rm off}=\operatorname{Tr}RT^2\le1.
+$$
+
+The logarithmic mean is at most the arithmetic mean, so $\Omega_R\preceq J_R$ in the Hilbert–Schmidt quadratic forms. Dropping only the nonnegative projection deficit in (1126.19) gives
+$q_{\rm off}(T)\le2\operatorname{Tr}H\Omega_R(H)\le2V_{\rm off}$.
+Lemma 1126.1 and the exact centering in (1126.18) give
+
+$$
+\begin{split}
+q_{\rm joint}(T)
+&\le K(r)[A-\operatorname{Tr}p\bar T^2]+2V_{\rm off}\\
+&=K(r)\operatorname{Tr}RT^2-[K(r)-2]V_{\rm off}
+ -K(r)\operatorname{Tr}p\bar T^2
+\le K(r).
+\end{split}
+\tag{1126.20}
+$$
+
+All terms concern the same full complex test. In particular no separately optimized trace norms are added. Trace duality now proves (1126.16). If $L=0$, (1126.9) and the faithful BKM metric imply $h_0=v=w=X=0$; hence $H_j=s_jp,d_j=s_j$. The finite paths are then products with the same moving flag law, so their loss and residual vanish identically.
+
+For sharpness take two fair flags, $p=\operatorname{diag}(a,1-a)$, $a=(1+r)/2$, $s=d=0$, $w_+=-1,w_-=1$, $H_+=\left(\begin{smallmatrix}0&m\\m&0\end{smallmatrix}\right)$, $H_-=-H_+$, $m=\ell/2$, and $X=0$. All common constraints hold, and
+$L=a+m$, $\|M\|_1=2(a+m)$, giving equality with $4a+4m=K(r)$. This is the older scalar equality profile of §1079.2, now shown optimal in the enlarged chart. If nonzero original complex interflag coherence is required, add any nonzero admissible complex block multiplied by a parameter tending to zero; continuity yields the same supremum. Equality is not asserted at a nonzero coherent perturbation.
+
+Writing $r=\tanh v$, the unique positive maximizing root satisfies
+$\sinh(2v)=2v(v+1)$. Uniqueness follows because
+$(\sinh(2v)-2v)/(2v^2)$ is a strictly increasing positive power series from zero to infinity. It gives
+$v_*=1.15230149385671252678\ldots$, $r_*=0.81851507927815725888\ldots$, and (1126.17). This scalar optimization is also inherited from §§1078.3,1079.2. The strict comparison with $16/3$ needs no decimal enclosure: $3^n\ge2n+1$ in the positive series gives $\operatorname{atanh}r\ge r/(1-r^2/3)$, hence $K(r)\le4+2r-2r^2/3<16/3$ for $r<1$. At the continuous endpoint $r=1$, $K=4$; compactness therefore gives $K_*<16/3$. $\square$
+
+For every fixed positive-cost tangent, (1126.6) gives
+$\lim_{t\to0}e_{t^4,t}^2/\Delta_{t^4,t}=\|M\|_1^2/L\le K_*$.
+The first-order coefficient for $e/\sqrt\Delta$ is therefore $\sqrt{K_*}$. These statements retain both actual environment marginals, the original collapsing reference, every retained-qubit coordinate and all original interflag coherence. No uniform finite radius under changing flag dimension or spectral floors is claimed. Higher-order tangent degeneracies need their own expansion. Neither §1125's product-pinching hypotheses nor the unrestricted correlated $C(2)$ problem are removed by this boundary theorem.
+
