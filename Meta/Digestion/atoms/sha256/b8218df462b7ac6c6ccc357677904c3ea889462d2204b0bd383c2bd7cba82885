@@ -1,0 +1,7 @@
+**Example 82.2 (Full boundary aliases of identical total heat capacity).** Take $b=1$, $\beta=1/3$, $\eta_j=\gamma_j=1$, and branch scales $(a_1,a_2)=(1,3)$ or $(2,2)$. The same fixed graph has strictly positive masses, grounds, conductivities and densities in both systems. The hidden mass pairs differ even after permutation. Including distributed cable heat, the total capacity is
+$$
+\mathcal E(p)=4+a_1\eta_1+a_2\eta_2+2bA+2\beta,
+\tag{82.6}
+$$
+so both capacities are exactly $50/3$. Their full boundary DtN and impedance agree at every positive shift, as do all off-diagonal vertex impulse responses at every heat age. In fact the bounded current injection $J$ into atom coordinates is $I_i\mapsto I_i/m_i$ and its Hilbert adjoint reads temperature. For the closed-form generator $L_H$, the continuous kernel $J^*e^{-tL_H}J$ has Laplace transform $K(\sqrt{s})^{-1}$. Laplace uniqueness and continuity give the time assertion, including $t=0$; convolution gives equality for locally integrable causal currents. For the two displayed systems, squared Euclidean loss on the sorted hidden mass pair has exact minimax risk $\|(1,3)-(2,2)\|^2/4=1/2$ without hidden self access. The constant midpoint attains it; identical transcript laws give the lower bound, also under adaptive or randomized invariant observations.
+

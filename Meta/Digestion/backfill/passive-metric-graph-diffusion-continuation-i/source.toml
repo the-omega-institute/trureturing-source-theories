@@ -1,0 +1,5 @@
+source_id = "passive-metric-graph-diffusion-continuation-i"
+path = "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

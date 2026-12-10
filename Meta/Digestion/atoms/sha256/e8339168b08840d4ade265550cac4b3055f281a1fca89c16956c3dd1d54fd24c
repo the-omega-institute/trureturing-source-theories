@@ -1,0 +1,40 @@
+### Physical reduction
+
+Put
+$$
+\begin{gathered}
+x=z^2,\quad F=z\coth(bz),\quad G=z\operatorname{csch}(bz),\quad
+\ell=z\coth(\beta z),\quad c=z\operatorname{csch}(\beta z),\\
+P=x+1,\quad V=P+\ell,\quad A=a_1+a_2,\quad
+d_j=\eta_jx+\gamma_j+2F,\\
+R=a_1/d_1+a_2/d_2,\quad U=P+AF,\quad r=G^2R.
+\end{gathered}
+$$
+An interval contributes the exact conormal block $az\left(\begin{smallmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{smallmatrix}\right)$. Its eigenvalues $az\tanh(bz/2)$ and $az\coth(bz/2)$ are positive. Adding the positive atomic terms proves $K>0$. Eliminating $h_1,h_2$ gives the junction block $UI-rJ$, with $J$ the two-by-two all-ones matrix. Consequently
+$$
+\Lambda_B=VI-c^2[(U+\ell)I-rJ]^{-1}.
+\tag{82.1}
+$$
+Set
+$$
+D_a=U+\ell,\quad D_s=U-2r+\ell,\qquad
+T_a=(V-c^2/D_a)^{-1},\quad T_s=(V-c^2/D_s)^{-1}.
+$$
+The boundary self and cross readings are
+$$
+Y=Z_{p_Lp_L}=(T_s+T_a)/2,\qquad C=Z_{p_Rp_L}=(T_s-T_a)/2>0.
+\tag{82.2}
+$$
+All denominators are positive. Indeed $d_j>2F$ and $F^2-G^2=x$ imply $AF-2r>Ax/F>0$. Thus the junction Schur matrix is at least $PI$. Also $\Lambda_B\ge PI$: minimizing the full positive quadratic form over internal coordinates retains the fixed tip atomic contribution $P\|u_B\|^2$.
+
+At each positive shift the full boundary matrix gives the analytic deembedding
+$$
+\begin{gathered}
+T_a=Y-C,\quad T_s=Y+C,\qquad
+D_a=\frac{c^2}{V-1/T_a},\quad D_s=\frac{c^2}{V-1/T_s},\\
+A=\frac{D_a-\ell-P}{F},\qquad r=(D_a-D_s)/2,\qquad R=r/G^2.
+\end{gathered}
+\tag{82.3}
+$$
+Every denominator is strictly positive at physical data. If $A$ is already known, one raw $C$ at another shift suffices: compute $D_a,T_a$ from $A$, set $T_s=T_a+2C$, and recover $D_s,R$. These operations use raw impedance entries, not a partially inverted boundary block.
+

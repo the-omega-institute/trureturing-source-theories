@@ -1,0 +1,33 @@
+**Theorem 82.4 (Globally identifying six-reading analytic inverse).** For any two fixed distinct positive shifts $z_1,z_2$, the six raw scalars
+$$
+Y_1=Z_{p_Lp_L}(z_1),\quad C_i=Z_{p_Rp_L}(z_i)\ (i=1,2),\quad
+X_i=Z_{h_1p_L}(z_i)\ (i=1,2),\quad H_1=Z_{h_1h_1}(z_1)
+\tag{82.10}
+$$
+determine all six labelled positive parameters globally. Their inverse is analytic near every physical datum, including coincident branch profiles. It is locally Lipschitz, with deterministic minimax norm rate $\Theta(\varepsilon)$ on a sufficiently small compact neighborhood with nonempty interior, for error at most $\varepsilon$ in each reading. Six is minimal among fixed smooth scalar observation maps admitting local Lipschitz recovery on the open six-parameter class; this is a total scalar count, not a count of additional sensors or an adaptive lower bound.
+
+*Proof.* Use $Y_1,C_1$ to recover $A,R_1$, then $A,C_2$ to recover $R_2$, by (82.3). All modal quantities are now known at both shifts. Define
+$$
+\Delta_i=V_iD_{si}-c_i^2>0,\qquad W_i=c_i/\Delta_i,\qquad Q_i=2V_i/\Delta_i.
+$$
+The sum of junction temperatures from unit tip current is $W_i$: it equals $(c_i/D_{si})T_{si}$. Also $Q_i=e^TZ_{R_0R_0}e$, since eliminating the tips gives junction symmetric eigenvalue $D_{si}-c_i^2/V_i$. For arbitrary branch profiles, block inversion gives
+$$
+X_i=\frac{G_iW_i}{d_{1i}},\qquad
+H_1=\frac1{a_1d_{11}}+\left(\frac{G_1}{d_{11}}\right)^2Q_1.
+$$
+Consequently recover successively
+$$
+\begin{gathered}
+d_{1i}=G_iW_i/X_i,\qquad
+a_1=\{d_{11}[H_1-(G_1/d_{11})^2Q_1]\}^{-1},\qquad a_2=A-a_1,\\
+d_{2i}=\frac{a_2}{R_i-a_1/d_{1i}},\qquad
+\eta_jz_i^2+\gamma_j=d_{ji}-2F_i\quad(i=1,2).
+\end{gathered}
+\tag{82.11}
+$$
+The brackets equal $1/(a_1d_{11})>0$, and $R_i-a_1/d_{1i}=a_2/d_{2i}>0$. Every other division is positive at physical data; the last two-by-two determinant is $z_1^2-z_2^2\ne0$. These formulas recover $\eta_j,\gamma_j$, hence $m_{h_j}=a_j\eta_j$ and $g_{h_j}=a_j\gamma_j$. The measured vertex $h_1$ fixes the branch numbering, with no root-order convention.
+
+The formulas extend analytically to an open neighborhood of each physical datum with denominators bounded away from zero. They define a local left inverse and hence give local Lipschitz bounds. On a sufficiently small compact parameter neighborhood, minimum-distance fitting gives the $O(\varepsilon)$ noise bound. Varying $a_1$ alone changes physical parameters linearly and the six fixed analytic readings by at most that order; midpoint noise at separation proportional to $\varepsilon$ gives the matching lower bound. Finally, if a smooth map into $\mathbb R^m$ has a local Lipschitz inverse, applying its inverse inequality to $p_0+th$ and letting $t\to0$ forces an injective derivative. Thus $m\ge6$, and (82.10) attains the count. $\square$
+
+The scope is this fixed six-edge positive class with absolutely calibrated total-current readings. The boundary estimate is distance to one exact fibre; full labelled pairwise recovery uses the hidden cross and self experiments. No time-domain noise rate, arbitrary hidden-graph classification, or formal kernel certification is inferred from the formulas or from numerical replay.
+
