@@ -1,0 +1,4 @@
+### 196.7. A primitive interior-face fixture and the precise prefix quantifier
+
+For a separate game use Alice edges $X_\theta,X_{\theta-1}:A\to B$, $R:B\to A$, and $L:A\to A$, with matrices $M_X^1(\theta),M_X^1(\theta-1),M_R,M_L$ from (195.1)–(195.2), **without** preparation fees on the two $X$ moves. Bob is the same complete three-state graph. Alice's adjacency $\begin{pmatrix}1&2\\1&0\end{pmatrix}$ has positive square $\begin{pmatrix}3&2\\1&2\end{pmatrix}$, so both physical graphs are primitive. Every edge obeys the cap $0$; the diagonal sum is zero for $X,R$ and $-3$ for $L$. The actual word $L$ followed by $X/R$ rotation on $y=0$ gives rate $0$, so the exact physical value is again $0$.
+

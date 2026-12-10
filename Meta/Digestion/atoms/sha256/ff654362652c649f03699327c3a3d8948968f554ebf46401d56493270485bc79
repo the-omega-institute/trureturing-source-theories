@@ -1,0 +1,47 @@
+**Proposition 196.6 (A specified face can fail after every finite prefix).** For $c\in K$, $0<c<1$, the reference $c(t,c)$ driven by the same phase-zero $X/R$ rotation has a uniform tight face law and recurrent slack matrix
+
+$$
+\Delta_c=\begin{pmatrix}0&0&1-c\\0&0&1-c\\c&c&0\end{pmatrix}.
+\tag{196.10}
+$$
+
+After a finite actual prefix ending at $A$, write its row, up to a common scalar, as $(0,x,y)$. Under this fixed suffix its limiting physical height is exactly
+
+$$
+y_\infty=\operatorname{clip}_{[0,1]}\bigl(y-\min(0,x)\bigr).
+\tag{196.11}
+$$
+
+For $c=1/2$ no finite legal actual prefix after which this suffix is legal can make the suffix's occupation limit equal the supplied $y=1/2$ reference law. This conclusion concerns the displayed suffix; it does not exclude that occupation as a limit of other infinite words.
+
+*Proof.* For $X_\delta$ at $c(t,c)$ the slack matrix is
+
+$$
+\begin{pmatrix}
+0&b_\delta-t&1-c\\
+t-a_\delta&0&1+t-c\\
+c&1+c-t&0
+\end{pmatrix},
+$$
+
+and for $R$ it is $\begin{pmatrix}0&1-t&1-c\\t&0&1+t-c\\c&1+c-t&0\end{pmatrix}$. Closed branch minima and irrational recurrence give (196.10). Its zero components are $\{0,1\}$ and $\{2\}$, and its shortest-path matrix is itself. If the actual row is $s\mathbf1+(0,x,y)$, then subtracting $C(0)=c(0,c)$ gives $d=(s+c/3)\mathbf1+(0,x,y-c)$. Put $u=s+c/3+\min(0,x)$ and $v=y-\min(0,x)$. Formula (196.3) gives
+
+$$
+h_0=h_1=u+\min(0,v),\qquad
+h_2=u+\min(v,1)-c.
+$$
+
+The translated face therefore has $x$-coordinate $t$ and height $c+h_2-h_0=\operatorname{clip}_{[0,1]}(v)$, proving (196.11). After $L$ specifically,
+
+$$
+d=h=(-1+c/3,-1+c/3,-1-2c/3).
+$$
+
+This offset is nonconstant, total suffix loss is zero, and the actual row remains on $y=0$. At $c=1/2$ the exact offset is $(-5/6,-5/6,-4/3)$.
+
+Put $\mathcal R=\mathbb Z[\theta]=\mathbb Z[\sqrt2]$. Within **each** physical matrix, the difference of any two entries lies in $\mathcal R$: the apparent thirds are a common scalar modulo $\mathcal R$. Thus the first finite literal row has all coordinate differences in $\mathcal R$. If a finite row has this property, subtracting the two selected minimizing-parent candidates in its next update preserves it. Induction proves $x,y\in\mathcal R$ after every nonempty finite prefix. Taking a minimum or clipping selects one of finitely many elements of $\mathcal R$, so (196.11) belongs to $\mathcal R$. But $1/2\notin\mathcal R$, by rational independence of $1,\sqrt2$ and integrality of their coefficients. Corollary 196.2 therefore excludes equality of these occupation laws, not merely pointwise phase equality.
+
+For completeness the empty prefix has an infinite initial row, outside the finite-row formulation of (196.11). Its first $X_\theta,R$ pair produces actual phases $(1,1)$ and reference phase $t_0=\theta$. The same calculation with reference start $t_0$ gives $y_\infty=\operatorname{clip}_{[0,1]}(y-\min(0,x-t_0))=1$, so it too fails to select $c=1/2$. Prefixes ending at $B$ do not admit this suffix until an actual $R$ has been included. $\square$
+
+One may add the four charged preparation loops and charged identity loop from §195 at $A$. Their phase differences still belong to $\mathcal R$, and the actual prefixes (195.5) make the reachable phases dense in $[0,1]^2$. Thus the entire $y=1/2$ reference support lies in reachable closure, while the same fixed-suffix exclusion holds after every finite prefix. This is compatible with cap equality and says nothing against infinitely many changing preparation stages or arbitrary near-optimal words.
+

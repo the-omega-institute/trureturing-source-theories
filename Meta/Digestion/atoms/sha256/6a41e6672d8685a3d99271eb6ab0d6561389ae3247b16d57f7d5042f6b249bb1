@@ -1,0 +1,12 @@
+### 196.2. The physically selected translated law and exact total loss
+
+Assume additionally a supplied assignment-cap potential on **every original physical edge**:
+
+$$
+\mu(F_eS)-\mu(S)\le\Lambda+U(\operatorname{dst}e)-U(\operatorname{src}e)
+\quad\hbox{for every finite }S.
+\tag{196.5}
+$$
+
+Assume equality along the reference suffix, bounded centered reference rows, and convergence of its empirical physical edge/input-centered-row occupations to a probability $\nu$. Complete Bob bounds the spread of every actual row after one step uniformly, by comparing columns of the finitely many finite matrices.
+

@@ -1,0 +1,16 @@
+**Lemma 196.4 (Uniform $72/n$ bound).** For the $X/R$ reference word above, from any finite actual input row,
+
+$$
+\operatorname{osc}(A(n)-C(n))\le\frac{72}{n}
+\qquad\hbox{for every integer }n\ge174,
+\tag{196.9}
+$$
+
+where $n$ counts physical suffix edges, including every $R$. The centered-row error is at most the same bound. The $Y/R$ word satisfies the same estimate. For the word following $L$, this also bounds the remaining mean loss before its exact total $2/3$.
+
+*Proof.* For $0<\eta\le\theta/2$, choose the first continued-fraction denominator $Q>3/\eta$. As in Lemma 195.1, $Q\le9/\eta$, and every $Q$ consecutive rotation phases hit every open interval of length $\eta$. Indeed the translated rational $Q$-grid approximation has covering radius less than $3/(2Q)<\eta/2$.
+
+Within each $Q$-move block, $0\to1$ has slack below $\eta$ at $t\in(q-\eta,q)$ on $X_\theta$; $1\to0$ does so at $t\in(q,q+\eta)$ on $X_{\theta-1}$; and $2\to1$ does so at $t\in(1-\eta,1)$ on that same minus branch. The arc $0\to2$ has slack zero on every $X$ move. These intervals lie inside their respective branches since $\eta\le\theta/2$. This contact graph is strongly connected.
+
+A coordinate initially at $m=\min D(0)$ stays at $m$. At the start of a block, if a nonempty set of coordinates is already at most $m+r\eta$, an outgoing contact to its complement reaches a new coordinate at most $m+(r+1)\eta$ during that block. Reached values never increase. With three coordinates, two complete blocks suffice to put all values in $[m,m+2\eta]$. They use $4Q\le36/\eta$ physical edges. Set $\eta=36/n$; then $4Q\le n$ and the oscillation is at most $2\eta=72/n$. The restriction on $\eta$ holds for $n\ge174$; exactly, $36/174=6/29<(\sqrt2-1)/2$ follows from $41^2<2\cdot29^2$. Centering cannot increase the sup norm beyond the oscillation. $\square$
+

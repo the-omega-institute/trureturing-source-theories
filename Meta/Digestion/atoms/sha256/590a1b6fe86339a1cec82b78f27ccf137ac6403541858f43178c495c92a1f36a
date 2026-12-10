@@ -1,0 +1,27 @@
+### 196.1. Exact limiting offsets and zero-contact reachability
+
+Let Bob have $d$ states with complete physical support, including loops, and finite matrices $M_e$. A nonempty legal physical prefix from the prescribed Bob vertex produces a finite actual row $A(0)$. Fix a legal infinite Alice suffix $e_0,e_1,\ldots$ starting at the prefix's terminal Alice mode. As in (195.3),
+
+$$
+F_e(S)_j=\min_i\{S_i+M_e(i,j)\},\qquad W(S)=\min_jS_j.
+$$
+
+Induction on the word length identifies this recurrence with the minimum over whole Bob walks ending at each vertex; no minimizing Bob walk is fixed in advance. Take a finite reference trajectory $C(n+1)=F_{e_n}(C(n))$ for which the designated diagonal is always minimizing. Define its literal column slacks by
+
+$$
+a_{ij}(n)=C_i(n)+M_{e_n}(i,j)-C_j(n+1)\ge0,
+\qquad a_{jj}(n)=0.
+\tag{196.1}
+$$
+
+Assume a supplied finite matrix $\Delta\ge0$, with zero diagonal, satisfies
+
+$$
+a_{ij}(n)\ge\Delta_{ij}\quad\hbox{for every }n,
+\qquad \liminf_{n\to\infty}a_{ij}(n)=\Delta_{ij}
+\quad\hbox{for every }i,j.
+\tag{196.2}
+$$
+
+The second condition requires each infimum to recur arbitrarily late. The entries need not approach their infima simultaneously.
+
