@@ -1,0 +1,44 @@
+**Lemma 1117.1 (Physical collapse and true entropy loss).** Take positive definite environmental matrices $S,D$ of the same finite size, and any complex environmental matrix $W$, with
+$$
+ \operatorname{Tr}D=1,\qquad
+ \operatorname{Tr}S+\operatorname{Tr}W^*W=1,\qquad
+ \operatorname{Tr}\sqrt D W=0.
+$$
+For $\epsilon>0$ define
+$$
+ Z_\epsilon=\frac1{1+\epsilon^2}
+ \begin{pmatrix}
+ \epsilon^2(S+W^*W)&\epsilon W^*\sqrt D\\
+ \epsilon\sqrt D W&D
+ \end{pmatrix},\qquad
+ Q_\epsilon=\operatorname{Tr}_E Z_\epsilon
+   =\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\tag{1117.1}
+$$
+The Schur complement is positive, so $Z_\epsilon$ is a faithful density. For any actual source $\rho$ let $p=\operatorname{Tr}_E\rho$ and
+$$
+ K_\epsilon=\sqrt{Z_\epsilon}(Q_\epsilon^{-1/2}\otimes I),
+ \qquad K_0=\begin{pmatrix}\sqrt S&0\\W&\sqrt D\end{pmatrix}.
+$$
+As $\epsilon\downarrow0$, the complete ordinary return $Y_\epsilon=K_\epsilon(p\otimes I)K_\epsilon^*$ tends to $Y_0=K_0(p\otimes I)K_0^*$. The genuine discarded entropy tends to
+$$
+ \Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}p\log p
+         -\operatorname{Tr}\rho_{00}\log S-\operatorname{Tr}\rho_{11}\log D.
+\tag{1117.2}
+$$
+At fixed data the return error is $O(\epsilon)$ and the loss error is $O(\epsilon|\log\epsilon|)$, uniformly in $\rho$.
+
+**Proof.** Write the blocks of $\sqrt{(1+\epsilon^2)Z_\epsilon}$ as $X,U,U^*,V$. By continuity $X,U\to0$ and $V\to\sqrt D$. The identity $XU+UV=\epsilon W^*\sqrt D$ gives $U=O(\epsilon)$ by the bounded Sylvester inverse. Then $V^2=D-U^*U$ gives $V=\sqrt D+O(\epsilon^2)$. From $X^2+UU^*=\epsilon^2(S+W^*W)$ one has $X=O(\epsilon)$, followed by $U/\epsilon=W^*+O(\epsilon)$ from the same Sylvester identity. Positivity and the floor of $S$ give $X/\epsilon=\sqrt S+O(\epsilon)$. Right multiplication by the retained inverse root proves the claim about $K_\epsilon$.
+
+For the log, put $A=S+W^*W$ and $C=W^*\sqrt D$. The low spectral subspace is a graph with coordinate $X_\epsilon=O(\epsilon)$ over the first block, since the spectral projection has a fixed gap at $\epsilon=0$. Its invariant graph equation is
+$$
+ \epsilon C^*+DX_\epsilon
+   =X_\epsilon(\epsilon^2 A+\epsilon C X_\epsilon).
+$$
+Thus $X_\epsilon=-\epsilon D^{-1}C^*+O(\epsilon^3)$. Compressing to its orthonormal graph columns gives the low block $\epsilon^2(S+O(\epsilon^2))$. Its orthogonal complement has high block $D+O(\epsilon^2)$. The orthonormal graph change is $I+O(\epsilon)$, so the log of the matrix in (1117.1) before scalar normalization is
+$$
+ \operatorname{diag}(2\log\epsilon\, I+\log S,\log D)
+             +O(\epsilon|\log\epsilon|).
+$$
+The scalar normalization cancels against $\log Q_\epsilon$, and $2\log\epsilon$ cancels using $\operatorname{Tr}\rho_{00}=p_{00}$. This yields (1117.2). The constants are uniform when the data range over a compact set with positive floors for $S,D$. Finally $\operatorname{Tr}_E(K_0^*K_0)=I_2$, so $x\mapsto K_0(x\otimes I)K_0^*$ is CPTP on the full retained matrix algebra.
+

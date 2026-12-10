@@ -1,0 +1,22 @@
+**Proposition 1117.3 (Faithful rational family approaching six).** For rational $u>0$ sufficiently small put $t=2u/(1+u^2)$, $\gamma=(1-u^2)/(1+u^2)$, $\epsilon=t^8$ and $\alpha=t^4$. Take $\tau=I_2/2$ and
+$$
+ p=\begin{pmatrix}1/2&1/2-\alpha\\1/2-\alpha&1/2\end{pmatrix},\qquad
+ Z_\epsilon=\frac1{2(1+\epsilon^2)}
+ \begin{pmatrix}
+ \epsilon^2(1-t^3)&0&\epsilon t\gamma&0\\
+ 0&\epsilon^2(1+t^3)&0&-\epsilon t\gamma\\
+ \epsilon t\gamma&0&1+t&0\\
+ 0&-\epsilon t\gamma&0&1-t
+ \end{pmatrix}.
+\tag{1117.4}
+$$
+Both source and reference are faithful and rational. The genuine score tends to six through these physical pairs.
+
+**Proof.** Equation (1117.1) uses $D=\operatorname{diag}(1+t,1-t)/2$, $S=(1-t^2)I_2/2$ and $W=t\operatorname{diag}(\sqrt{(1-t)/2},-\sqrt{(1+t)/2})$. The retained marginals are $p$ and $Q_\epsilon$. Then $\ell=t^2$, $T=\tau$, and $\Delta_0=-(3/4)\log(1-t^2)=(3/4)t^2+O(t^4)$. First put $\alpha=0$. At each environmental coordinate $j=\pm1$, the source amplitude is $(1,1)^{\mathsf T}/2$ and the returned amplitude is
+$$
+ \frac12\begin{pmatrix}\gamma\\ jt\sqrt{1-jt}+\sqrt{1+jt}\end{pmatrix}.
+$$
+The difference of their outer products is $-(3jt/8)\begin{pmatrix}0&1\\1&2\end{pmatrix}+O(t^2)$, with trace norm $3\sqrt2\,t/4+O(t^2)$. Summing the two actual blocks gives $3t/\sqrt2+O(t^2)$. Restoring $\alpha=t^4$ perturbs the residual by at most $4t^4$ by trace-norm contraction. The environmental floors stay positive uniformly in $t$. With $\epsilon=t^8$, Lemma 1117.1 thus gives $\|\rho-Y_\epsilon\|_1^2=(9/2)t^2+O(t^3)$ and true loss $(3/4)t^2+o(t^2)$, giving the claimed limit. At $u=1/10000$ an exact rational interval replay of the positive roots and log series certifies $5.9999997<\|\rho-Y_\epsilon\|_1^2/\Delta_\epsilon<6$.
+
+The lower bound six and the Schur coordinates have prior proofs in this programme. Theorem 1117.2 applies at finite environmental displacement in the collapsed chart and gives explicit slack for the arbitrary small conditional reference. The transfer to finite $\epsilon$ is pointwise. Joint sources outside the product class, the unrestricted coefficient and dimension-uniform compression under simultaneous spectral escape remain open.
+

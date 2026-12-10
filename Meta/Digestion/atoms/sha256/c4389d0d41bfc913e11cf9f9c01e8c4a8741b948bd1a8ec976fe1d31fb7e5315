@@ -1,0 +1,31 @@
+**Theorem 1117.2 (Sharp six with arbitrary small conditional reference).** Let $\rho=p\otimes\tau$ with $\tau$ a faithful environmental density and $p$ any retained density. With $a=p_{00}$, $q=p_{11}$, put
+$$
+ \ell=\operatorname{Tr}W^*W,\quad L=-\log(1-\ell),\quad T=S/(1-\ell),\quad
+ E_T=D(\tau\Vert T),\quad E=D(\tau\Vert D),\quad b=\operatorname{Tr}\sqrt{\tau}\sqrt D.
+$$
+Then $\Delta_0=aL+aE_T+qE$. If $E\ge4(1-b)$, the full return satisfies, for $M=6\Delta_0-2aE_T$,
+$$
+ \|\rho-Y_0\|_1^2\le4\left[1-(1-M/8)_+^2\right]\le M.
+\tag{1117.3}
+$$
+For each fixed instance in this range with $\Delta_0>0$, the right side of the first inequality is strictly below $6\Delta_0$. Consequently the actual faithful reference in (1117.1), at every sufficiently small positive $\epsilon$, gives true score strictly below six.
+
+**Proof.** The formula for $\Delta_0$ follows by product entropy in (1117.2). The unit Hilbert–Schmidt amplitudes $F=\sqrt p\otimes\sqrt\tau$ and $G=K_0(\sqrt p\otimes I)$ have row states $\rho,Y_0$. Their overlap is
+$$
+ g=a\sqrt{1-\ell}\operatorname{Tr}\sqrt\tau\sqrt T
+    +qb+p_{01}\operatorname{Tr}\sqrt\tau W .
+$$
+The orthogonality to $\sqrt D$ gives $|\operatorname{Tr}\sqrt\tau W|\le\sqrt{\ell(1-b^2)}$. Spectral Jensen for relative entropy gives $E_T\ge -2\log\operatorname{Tr}\sqrt\tau\sqrt T\ge2(1-\operatorname{Tr}\sqrt\tau\sqrt T)$. Together with $|p_{01}|\le\sqrt{aq}$, $\ell\le L$ and $1-\sqrt{1-\ell}\le L/2$, this gives
+$$
+ 1-\Re g\le aE_T/2+
+   \left(\sqrt{aL/2}+\sqrt{qE/4}\right)^2
+ \le aE_T/2+3(aL+qE)/4=M/8 .
+$$
+Here the cross term uses $1-b^2\le2(1-b)\le E/2$. Purification and contraction give $\|\rho-Y_0\|_1^2\le4(1-|g|^2)$, which proves (1117.3). For $0<M<8$ the bound is $M-M^2/16$. For $M\ge8$ the bound is four, and for $M=0$ it is zero. Continuity from Lemma 1117.1 transfers the strict comparison at each fixed positive loss.
+
+The same proof with $k=E/(1-b)\ge2$ gives (1117.3) with $M=(4+8/k)(aL+qE)+4aE_T$. Use $k=\infty$ when $\tau=D$. A sufficient condition for the coefficient-six hypothesis is $D(\tau\Vert D)\ge D(D\Vert\tau)$. Indeed, expanding both relative entropies in joint spectral weights gives
+$$
+ D(\tau\Vert D)+D(D\Vert\tau)\ge8(1-b)
+$$
+from $(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$. The scalar inequality follows from $\log r\ge2(r-1)/(r+1)$ for $r=\sqrt{x/y}\ge1$ and symmetry. This also covers every pair interchanged by a unitary involution. For $\tau=I_2/2$ and any faithful qubit $D$, putting $\gamma=2\sqrt{\det D}$ gives $E=-\log\gamma$ and $b=\sqrt{(1+\gamma)/2}\ge\gamma^{1/4}$, which gives $E\ge4(1-b)$.
+
