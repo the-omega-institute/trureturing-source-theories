@@ -1,0 +1,89 @@
+**Theorem 200.2 (Quadratic order, not an optimal coefficient).** Let $0<\theta<1$ be any irrational whose continued-fraction partial quotients are at most an integer $A_*$. For either literal physical game above, every real $0<r<\theta/2$ satisfies
+
+$$
+\frac{r^2}{576(A_*+1)}\le -V_\theta(r)\le\frac{r^2}{4}.
+\tag{200.15}
+$$
+
+All separately prescribed or free starts have this same value. In particular, for $\theta=\sqrt2-1$, one may take $A_*=2$ and obtain
+
+$$
+\frac{r^2}{1728}\le -V_\theta(r)\le\frac{r^2}{4}
+\qquad(0<r<\theta/2).
+\tag{200.16}
+$$
+
+Thus $-V_\theta(r)=\Theta_\theta(r^2)$ for all sufficiently small real tolls, not merely along field inputs or convergents. At $r=0$ the uncut boundary rotation and the cap give $V_\theta(0)=0$.
+
+*Proof of the lower bound on the gap.* A convergent $P/Q$ has $|\theta-P/Q|<1/Q^2$. The $Q$ points of a phase-translated rational orbit form a $1/Q$ grid; moving each by less than $1/Q$ shows that the corresponding irrational orbit segment has covering radius strictly less than $3/(2Q)$. Choose $N$ to be the first convergent denominator at least $12/r$. The denominator recurrence gives
+
+$$
+N<12(A_*+1)/r,
+\qquad\{z+j\theta:0\le j<N\}\text{ is an }r/8\text{-net for every }z.
+\tag{200.17}
+$$
+
+For either scalar action and every interval input, including contacts, (200.6)–(200.8) give
+
+$$
+d_{\mathbb R/\mathbb Z}(f_a(x),x+\theta)\le3\ell_a(x).
+\tag{200.18}
+$$
+
+On uncut steps the distance is zero. The discrepancies at plus cuts and high minus cuts are respectively $x-q=3\ell$ and $x-1+r=3\ell$. At a low minus cut the circle distance is at most $q-x=3\ell/2$. These bounds include $0,1$ and avoid any false choice of a fixed circle representative.
+
+Suppose an arbitrary $N$-step scalar trajectory had total loss less than $r/24$. By (200.18), its input at each time $t<N$ is within $r/8$ of the ideal orbit $x_0+t\theta$. The net (200.17) has a point within $r/8$ of $1-r/2$, so some actual input satisfies
+
+$$
+1-3r/4<x_t<1-r/4.
+$$
+
+The circle ball is strictly inside $(0,1)$, so these are the actual interval representatives. Such a state lies in the forbidden band and exceeds $q$. A minus action loses more than $r/12$. A plus action loses more than $(\theta-3r/4)/3>5r/12$, since $\theta>2r$. Either contradicts the assumed total budget. Therefore every $N$-block, for every initial state and sign word, loses at least $r/24$. Telescoping (200.8), a word of $k$ pairs has
+
+$$
+\sum_{j<k}g_j=\frac{x_0-x_k}{3}-\sum_{j<k}\ell_j
+\le-\frac{kr}{24N}+\frac13+\frac r{24}.
+\tag{200.19}
+$$
+
+The physical slope is $-r/(48N)$, because each pair has two edges. Full-row dominance and the replacements in (200.12) apply to this negative slope. The bounded prefix and terminal estimates above give, safely,
+
+$$
+H_m\le-\frac{mr}{48N}+12\qquad(m\ge1)
+\tag{200.20}
+$$
+
+for every original physical word and every start convention. To check the constant, the core remainder in (200.19) is less than one; discarding at most three initial edges and one final edge costs at most $2$ in initial minimum and $2$ in terminal gain, plus at most four times $r/(48N)<1$. Short horizons obey the same loose bound directly. Division by $m$ and (200.17) prove the left side of (200.15). This proof never assumes a positive minimum loss at all strict cuts; such a minimum would be false.
+
+*The precise prior quadratic upper.* Let $x_j=\{j\theta\}$ and prescribe plus when $x_j<q$, minus when $x_j>q$. Irrationality excludes $x_j=q$. At $r=0$ the boundary comparison rows
+
+$$
+C_j=-\tfrac{x_j}{3}\mathbf1+(0,x_j,1)
+$$
+
+evolve exactly by these pairs. At positive $r$ the same pair on $C_j$ is componentwise at least $C_{j+1}-e_j\mathbf1$, where $e_j=(x_j-1+r)_+$. On plus steps nothing changes; on minus steps only the active output can drop, by exactly $e_j$. Equality $x_j=1-r$ has $e_j=0$. Iterating by monotonicity gives
+
+$$
+F_{\text{first }k\text{ pairs}}(C_0)\ge C_k-\sum_{j<k}e_j\mathbf1.
+\tag{200.21}
+$$
+
+The actual $L$ row satisfies $-\mathbf1\ge C_0-2\mathbf1$. Thus this is a physical whole-response lower bound after a real entry, with a bounded terminal row. Equidistribution gives mean loss per pair
+
+$$
+\lim_{k\to\infty}\frac1k\sum_{j<k}e_j
+=\int_0^1(x-1+r)_+\,dx=r^2/2.
+$$
+
+Dividing by **two physical edges** proves $V_\theta(r)\ge-r^2/4$. Entry from $B$ and a partial last pair have bounded cost. This is the prior equidistribution/monotonicity mechanism, here written on a fixed boundary comparison word to make the arbitrary-irrational and all-real-toll extension explicit. It is not a new quadratic upper estimate. Together with the previous argument it proves (200.15). ∎
+
+At the comparison pin, base Theorem 3.2 already states, for $\theta=\sqrt2-1$ and field $0<r\le1$, the following precise bracket for its original six-edge value $V_{\rm base}(h)$:
+
+$$
+\frac{r}{12\left\lceil120(1+\log(10/r))/r\right\rceil}
+\le -V_{\rm base}(-r)\le r^2/4.
+\tag{200.22}
+$$
+
+For $0<r<\theta$, Theorem 200.1 identifies $V_{\rm base}(-r)$ with the eleven-edge $V_\theta(r)$. The new lower estimate removes the logarithmic loss on the stated small-toll interval. Formula (200.22), with its original range and exact upper constant, is retained as prior content, not silently replaced outside the range of Theorem 200.2.
+

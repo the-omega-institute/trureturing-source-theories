@@ -1,0 +1,76 @@
+### 200.1. Literal physical matrices, full Bob walks and full-row dominance
+
+Here are all costs, so the parameter change does not leave any physical edge implicit. Bob has vertices $0,1,2$ and all nine directed edges, including loops. For $d\in\{\theta,-q\}$ put
+
+$$
+a_d=\max(0,-d),\quad b_d=\min(1,1-d),\quad
+D(d)=\tfrac13(-d,2d,-d),\qquad
+C_X^h(d)=\begin{pmatrix}0&b_d&1\\-a_d&0&1\\0&h&0\end{pmatrix},
+\qquad M_X^h(d)_{ij}=C_X^h(d)_{ij}+D(d)_j.
+\tag{200.3}
+$$
+
+Obtain $M_Y^h(d)$ by exchanging indices $1,2$ in both rows and columns, and set
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Alice has the four critical edges $X_d,Y_d:A\to B$ with $h=-r$, the four preparation edges $U_{X,d},U_{Y,d}:A\to B$ with matrices $M_X^1(d)-10,M_Y^1(d)-10$, the edge $U_I:A\to B$ with $R-10$, the return $R:B\to A$, and $L:A\to A$. Every physical edge has duration one; each subtraction of $10$ applies to every entry. A critical or preparation move followed by its required return has duration **two**, while $L$ has duration **one**. Alice's adjacency is $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$ with positive square; without preparations it is $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$ with positive square. Bob's adjacency is positive.
+
+For prescribed Bob start $j$, initialize $S_j=0$, $S_i=+\infty$ for $i\ne j$; for free Bob start use the zero row. For each actual Alice word use
+
+$$
+F_e(S)_v=\min_u(S_u+M_e(u,v)),\qquad W(w)=\min_vF_w(S)_v.
+\tag{200.4}
+$$
+
+Splitting a whole Bob walk at its last edge proves that (200.4) is its true minimum to each endpoint, followed by the free-terminal minimum. No return or reset restarts Bob. On finite rows every $F_w$ is monotone, commutes with common scalar shifts and is sup-norm nonexpansive, uniformly in the word length.
+
+Every positive prefix ending at $A$ ends in $R$ or $L$. The return's zeroth coordinate is the input minimum and its other coordinates lie between that minimum and it plus one. Thus its row is $s\mathbf1+(0,x,y)$ with $0\le x,y\le1$. Direct column minima in (200.3) give the following exact $X$-pair output $s\mathbf1+(g,g+x',g+y')$:
+
+$$
+\begin{array}{c|c|c|c}
+ &g&x'&y'\\ \hline
++&-\theta/3&\min(x+\theta,1,y+\theta-r)&y\\
+-&q/3-a&(u-q)_+&\min(1,y+a)
+\end{array}
+\qquad u=\min(x,y-r),\quad a=(q-u)_+.
+\tag{200.5}
+$$
+
+For $Y$ exchange $x,y$ and the output coordinates. For plus, before $R$ the row after removing $s-\theta/3$ is $(0,\min(q,x,y-r)+\theta,y)$, already in the square because $r<\theta$. For minus, before $R$ and after removing $s+q/3$ it is $(\min(0,x-q),u-q,y)$. Applying $R$ gives zeroth coordinate $-a$, first coordinate $u-q$, and normalized second coordinate $\min(1,y+a)$, proving (200.5), including ties.
+
+The full-row dominance of Lemma 199.2 uses only $0<r<\theta$, not $r=\theta/2$ or the particular irrational angle. To verify this parameter scope, suppose $x\le y$. For plus put
+
+$$
+A=\min(x+\theta,1,y+\theta-r),\quad
+B=\min(y+\theta,1,x+\theta-r).
+$$
+
+Advancing the smaller coordinate gives sorted last-two differences $(\min(A,y),\max(A,y))$, versus $(x,B)$ for advancing the larger one; $B\ge x$, $A\ge x$. If $B\le y$ the comparison follows, and otherwise $B$ is at most each argument defining $A$, so $B\le A$. The scalar gains agree. For minus put $u=\min(x,y-r)$, $v=x-r$, $a=(q-u)_+$ and $b=(q-v)_+$. Then
+
+$$
+0\le u-v=\min(r,y-x)\le y-x,\qquad 0\le b-a\le y-x.
+$$
+
+The gains obey $q/3-a\ge q/3-b$, and the already sorted difference pairs
+
+$$
+((u-q)_+,\min(1,y+a)),\qquad
+((v-q)_+,\min(1,x+b))
+$$
+
+are componentwise ordered. Indeed the active difference decreases from its input coordinate, the parked difference increases, and $y+a\ge x+b$. Adding the ordered gains proves a comparison of the **full raw score rows**, rather than merely their normalized differences.
+
+For any fixed remaining number of critical pairs the optimized terminal minimum is monotone in raw scores and symmetric under exchanging indices $1,2$. Finite-horizon induction therefore permits an optimal action to advance a smaller coordinate at each pair. A sorted input $(0,x,y)$ is dominated by $(0,x,1)$. On this boundary choose the first coordinate on ties; the parked coordinate stays exactly $1$. Consequently every two-score core optimum is bounded above by the following scalar boundary optimum:
+
+$$
+f_+(x)=\min(x+\theta,1),\quad g_+(x)=-\theta/3;
+\qquad
+f_-(x)=\max(0,\min(x,1-r)-q),\quad g_-(x)=q/3-(q-x)_+.
+\tag{200.6}
+$$
+
+A boundary row is a comparison row, with no literal reachability assumption. Conversely any fixed boundary word transfers to every actual finite input with a bounded raw-score discrepancy by nonexpansiveness. These are value comparisons; they do not identify the actual two-coordinate wordwise state with one scalar.
+
