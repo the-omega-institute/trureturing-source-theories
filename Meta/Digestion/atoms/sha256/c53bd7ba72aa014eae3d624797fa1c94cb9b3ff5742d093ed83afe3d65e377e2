@@ -1,0 +1,58 @@
+**Theorem 101.1 (Gaussian refinement of the defining hard cutoff).** Continue the literal physical chart and preparations (i)–(iv) of Theorem 100.1, with all four Fock masses, ordinary Petz from the same reference and retained compression, and the exact intersection projection and threshold supremum (100.4). The original family satisfies (92.2); the extension to another fixed $c>1$ has precisely Theorem 100.1's physical admissibility hypotheses. Fix $c$ before taking limits. Retain the full regime
+
+$$
+h_m\to0,\qquad L_m:=\sqrt m\,h_m^2\to\infty,\qquad
+v_{j,m}=o(h_m^2).
+\tag{101.1}
+$$
+
+Either sign of $h_m$ is allowed. Use the **actual roots** $t_{j,m}$ of (100.2), $g_{1,m}=\xi-t_{1,m}$, $g_{2,m}=\xi$, and $s_1=c,s_2=c-1$. Let $J_c,y,\mu$ be the planar contact of (100.5)–(100.6), put $\gamma_j^*=s_j^2-J_c/g_j$, and write
+
+$$
+\nu_1=\frac{1-1/y}{2(y-\mu)}>0,\qquad
+\nu_2=\frac{1+1/y}{2(y-\mu)}>0,\qquad
+q_j=\frac{\nu_j/g_j}{\nu_1/g_1+\nu_2/g_2}.
+\tag{101.2}
+$$
+
+Here $g_1=\xi-a$, $g_2=\xi$. Define the smooth local spherical tip $\eta_e(\omega_1,\omega_2;\gamma_1,\gamma_2)$ by the construction below, for background $p_e(w)=e^{-1}\log(1+e|w|^2)$, $p_0(w)=|w|^2$. Set
+
+$$
+\begin{gathered}
+\omega_{j,m}=-\frac{\tan(s_jh_m)}{h_m},\qquad
+\bar\gamma_{j,m}(R)=\frac{R-mI_j(t_{j,m})}{m\delta h_m^2g_{j,m}},\\
+\eta_{h_m^2}(\omega_{1,m},\omega_{2,m};
+\bar\gamma_{1,m}(\bar R_m),\bar\gamma_{2,m}(\bar R_m))=0,\\
+\bar R_m=mI-\delta J_cmh_m^2+o(mh_m^2).
+\end{gathered}
+\tag{101.3}
+$$
+
+There is a unique local solution $\bar R_m$ for all sufficiently large $m$. This is a deterministic, exact finite-$m$ geometric centering convention; it retains the full entropy roots and angles. It omits only the cutoff's $\log(m+1)$ and bounded thermal correction, both negligible at the scale $\sqrt m$. With $\Phi$ the standard normal distribution function, put
+
+$$
+\begin{gathered}
+Q=(y-1)g_2+(y+1)g_1,\qquad
+q_1=\frac{(y-1)g_2}{Q},\quad q_2=\frac{(y+1)g_1}{Q},\\
+\sigma_{\mathrm{hard},c}^2
+=V\big[(q_1a+q_2b)^2+(q_2b)^2\big]>0.
+\end{gathered}
+\tag{101.4}
+$$
+
+Then for every fixed $s\in\mathbb R$ and $0<\varepsilon<1$,
+
+$$
+\begin{aligned}
+\operatorname{Tr}\rho^{\otimes m}
+ [I-T_m(\bar R_m+\sqrt m\,s)]
+&\longrightarrow\Phi(s/\sigma_{\mathrm{hard},c}),\\
+H_{\mathrm{hard},m}^{\varepsilon}
+&=\bar R_m+\sqrt m\,\sigma_{\mathrm{hard},c}\Phi^{-1}(\varepsilon)
++o(\sqrt m).
+\end{aligned}
+\tag{101.5}
+$$
+
+For the original common cut of §100.4 with $B_m=o(m^{-1/2})$, choose one sufficient constant $C$ for both actual cut alternatives and use $\widehat T_m(R)=T_m(R+CmB_m)$. Both actual costs are at most $e^{-R}$ at every finite $m$; (101.5) holds under each actual cut null and for their maximum rejection, and for the corresponding transferred threshold supremum. The standard deviation in (101.4) is distinct from the contact parameter $\sigma_c$ in (100.6).
+

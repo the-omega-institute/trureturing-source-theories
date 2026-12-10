@@ -4121,3 +4121,268 @@ The weighted method is Hörmander, *$L^2$-estimates and existence theorems for t
 Derivation provenance is the owner's `two-node-owner-proof.txt` and `two-node-matching-owner-proof.txt` in `jacobi-weighted-bargmann`; consolidation uses the independently approved `jacobi-two-node-matching-review/section-100-matching-proof.txt` and its `terminal.txt`, and the publication-style converse in `jacobi-two-node-review/theory-append.txt`. The mathematical proof is given above, including the all-$c$ endpoint argument and finite-degree construction. The scoped addition is the exact contact coefficient and its literal testing transfer, with classical geometry and $L^2$ methods fully attributed; no worldwide priority, formal verification or official acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 101. The exact spherical-contact Gaussian law for the hard threshold
+
+**Theorem 101.1 (Gaussian refinement of the defining hard cutoff).** Continue the literal physical chart and preparations (i)–(iv) of Theorem 100.1, with all four Fock masses, ordinary Petz from the same reference and retained compression, and the exact intersection projection and threshold supremum (100.4). The original family satisfies (92.2); the extension to another fixed $c>1$ has precisely Theorem 100.1's physical admissibility hypotheses. Fix $c$ before taking limits. Retain the full regime
+
+$$
+h_m\to0,\qquad L_m:=\sqrt m\,h_m^2\to\infty,\qquad
+v_{j,m}=o(h_m^2).
+\tag{101.1}
+$$
+
+Either sign of $h_m$ is allowed. Use the **actual roots** $t_{j,m}$ of (100.2), $g_{1,m}=\xi-t_{1,m}$, $g_{2,m}=\xi$, and $s_1=c,s_2=c-1$. Let $J_c,y,\mu$ be the planar contact of (100.5)–(100.6), put $\gamma_j^*=s_j^2-J_c/g_j$, and write
+
+$$
+\nu_1=\frac{1-1/y}{2(y-\mu)}>0,\qquad
+\nu_2=\frac{1+1/y}{2(y-\mu)}>0,\qquad
+q_j=\frac{\nu_j/g_j}{\nu_1/g_1+\nu_2/g_2}.
+\tag{101.2}
+$$
+
+Here $g_1=\xi-a$, $g_2=\xi$. Define the smooth local spherical tip $\eta_e(\omega_1,\omega_2;\gamma_1,\gamma_2)$ by the construction below, for background $p_e(w)=e^{-1}\log(1+e|w|^2)$, $p_0(w)=|w|^2$. Set
+
+$$
+\begin{gathered}
+\omega_{j,m}=-\frac{\tan(s_jh_m)}{h_m},\qquad
+\bar\gamma_{j,m}(R)=\frac{R-mI_j(t_{j,m})}{m\delta h_m^2g_{j,m}},\\
+\eta_{h_m^2}(\omega_{1,m},\omega_{2,m};
+\bar\gamma_{1,m}(\bar R_m),\bar\gamma_{2,m}(\bar R_m))=0,\\
+\bar R_m=mI-\delta J_cmh_m^2+o(mh_m^2).
+\end{gathered}
+\tag{101.3}
+$$
+
+There is a unique local solution $\bar R_m$ for all sufficiently large $m$. This is a deterministic, exact finite-$m$ geometric centering convention; it retains the full entropy roots and angles. It omits only the cutoff's $\log(m+1)$ and bounded thermal correction, both negligible at the scale $\sqrt m$. With $\Phi$ the standard normal distribution function, put
+
+$$
+\begin{gathered}
+Q=(y-1)g_2+(y+1)g_1,\qquad
+q_1=\frac{(y-1)g_2}{Q},\quad q_2=\frac{(y+1)g_1}{Q},\\
+\sigma_{\mathrm{hard},c}^2
+=V\big[(q_1a+q_2b)^2+(q_2b)^2\big]>0.
+\end{gathered}
+\tag{101.4}
+$$
+
+Then for every fixed $s\in\mathbb R$ and $0<\varepsilon<1$,
+
+$$
+\begin{aligned}
+\operatorname{Tr}\rho^{\otimes m}
+ [I-T_m(\bar R_m+\sqrt m\,s)]
+&\longrightarrow\Phi(s/\sigma_{\mathrm{hard},c}),\\
+H_{\mathrm{hard},m}^{\varepsilon}
+&=\bar R_m+\sqrt m\,\sigma_{\mathrm{hard},c}\Phi^{-1}(\varepsilon)
++o(\sqrt m).
+\end{aligned}
+\tag{101.5}
+$$
+
+For the original common cut of §100.4 with $B_m=o(m^{-1/2})$, choose one sufficient constant $C$ for both actual cut alternatives and use $\widehat T_m(R)=T_m(R+CmB_m)$. Both actual costs are at most $e^{-R}$ at every finite $m$; (101.5) holds under each actual cut null and for their maximum rejection, and for the corresponding transferred threshold supremum. The standard deviation in (101.4) is distinct from the contact parameter $\sigma_c$ in (100.6).
+
+### 101.1. Exact spherical nodes, residues and sign
+
+*Proof.* Near the positive merged planar contact of §100 use
+
+$$
+\begin{gathered}
+f(v)=B+Rv+\frac{Uv}{1-qv},\quad R,U>0,\quad0<q<1,\\
+B=-c,\quad q=1/y,\quad
+R=(y+\Delta/y)/2,\quad U=(1-q^2)(y-\Delta/y)/2,
+\quad\Delta=\gamma_1^*-\gamma_2^*,\\
+N(v)=Bv(v-q)+R(v-q)+Uv,\qquad
+D_e(v)=v(v-q)+e f(v)N(v),\qquad M_e(v)=\frac{N(v)}{D_e(v)}.
+\end{gathered}
+\tag{101.6}
+$$
+
+The divided difference $R+U/[(1-qv)(1-qu)]$ cannot vanish on the closed disk: the product in its denominator cannot be a negative real number, since each factor has argument of magnitude strictly below $\pi/2$. The same argument gives $f'\ne0$. These properties persist on a slightly larger disk and a small parameter chart. Fix $1<r<1/q$ uniformly there. The denominator $D_e$ is holomorphic on $|v|\le r$. On $|v|=r$, uniformly on a compact chart, $|efN|<|v(v-q)|$ for small $e$. Rouché gives exactly two zeros in that disk. At $e=0$ they are the simple zeros $0,q$, with $N(0)=-qR\ne0$, $N(q)=qU\ne0$. Real IFT supplies two distinct simple real roots $v_1,v_2$ inside the unit disk; $N(v_j)f'(v_j)\ne0$. Thus these, and only these, give genuine poles in the domain. Clearing $1-qv$ can give a quartic equation; any other zeros lie outside $|v|\le r$.
+
+Prescribe the two nodes and residues by the square real map
+
+$$
+(B,R,U,q)\longmapsto
+\left(f(v_1),f(v_2),
+\frac{N(v_1)f'(v_1)}{D_e'(v_1)},
+\frac{N(v_2)f'(v_2)}{D_e'(v_2)}\right).
+\tag{101.7}
+$$
+
+At $e=0$ it has an explicit smooth right inverse: for nodes $x_1<x_2$, let $\ell=x_2-x_1$, apply §100.1's scalar inverse to charges $\gamma_j/\ell^2$ at nodes $0,1$, then multiply the resulting map by $\ell$ and translate by $x_1$. Values scale by $\ell$, residues by $\ell^2$. Differentiating this right inverse proves that the square Jacobian is invertible. Parametric IFT therefore gives the unique nearby map for every small $e$ and nearby prescribed $(\omega_1,\omega_2,\gamma_1,\gamma_2)$, smoothly and uniformly on a compact chart. Define $\Omega=f(\mathbb D)$ and $\eta_e=f(1)$.
+
+On the unit circle $M_e(v)=\overline{f(v)}/(1+e|f(v)|^2)$. Hence $S_e=M_e\circ f^{-1}$ is meromorphic on $\Omega$, with precisely the prescribed nodes and residues. Write $a_e(w)=(1+e|w|^2)^{-2}$. Cauchy–Green and residues give
+
+$$
+\partial_w p_e=\frac{\bar w}{1+e|w|^2},\qquad
+\int_\Omega H a_e\,dA
+=\frac1{2i}\int_{\partial\Omega}HS_e\,dw
+=\pi\sum_j\gamma_jH(\omega_j).
+\tag{101.8}
+$$
+
+This holds first for analytic $H$ across the closure and then for all harmonic extensions of continuous boundary data: approximate their disk boundary values uniformly by trigonometric polynomials and transport their harmonic extensions through $f^{-1}$. Taking real and imaginary parts gives the rule for the approximants, and uniform convergence gives the claim. In particular $\pi^{-1}\int_\Omega a_e=\gamma_1+\gamma_2$. For exact spin charges $\gamma_j=K_j/(dh^2)$, the normalized spherical area is
+
+$$
+\frac1\pi\int_{h\Omega}\frac{dA(z)}{(1+|z|^2)^2}
+=h^2\sum_j\gamma_j=\frac{K_1+K_2}{d}<1.
+\tag{101.9}
+$$
+
+This fixes the residue and capacity normalization, including the factors $\pi,h^2,d$.
+
+Let $H_\Omega[p_e]$ be harmonic extension and $\mathcal B_j$ the transported disk Blaschke factors with zeros $\omega_j$. Define
+
+$$
+u=H_\Omega[p_e]-p_e+2\sum_j\gamma_j\log|\mathcal B_j|,
+\qquad \Delta u=-4a_e+4\pi\sum_j\gamma_j\delta_{\omega_j}.
+\tag{101.10}
+$$
+
+Here $u=0$ on the boundary. Green's identity with harmonic extensions of arbitrary continuous boundary data, using (101.8) and the source terms, gives $\int_{\partial\Omega}H\partial_nu=0$, hence $\partial_nu=0$ pointwise. Thus $\nabla u=0$ there. Equivalently $\partial_wu+\partial_wp_e-S_e$ is holomorphic with zero boundary data, so it vanishes: there is no omitted holomorphic term.
+
+At $e=0$, §100.1 proves $u<0$ off the nodes. This sign persists uniformly: on a compact core away from nodes and boundary it follows by smooth dependence; near node $j$ the expression is $2\gamma_j\log|w-\omega_j|$ plus a uniformly bounded smooth part, with $\gamma_j$ bounded below. In a source-free boundary collar all derivatives through order three are uniform. Differentiating $\nabla u=0$ tangentially annihilates the tangent column of its Hessian, so its trace yields $\partial_{nn}u=-4a_e$. Consequently
+
+$$
+u(\zeta-t n(\zeta))=-2a_e(\zeta)t^2+O(t^3),\qquad t\downarrow0,
+\tag{101.11}
+$$
+
+uniformly in the chart. This is negative on a uniform interior collar, completing the sign proof. Extend $u$ by zero outside $\Omega$; the matching value and gradient introduce no interface measure, and the extension is locally $C^{1,1}$ away from the sources.
+
+All nonconstant Taylor coefficients of $f$ are positive, so its unique rightmost point is $\eta_e=f(1)$, with outward normal $+1$. The compact family has a uniform tubular radius. If $\eta_e>0$ tends to zero, the origin is at interior normal distance $\eta_e$ and $u\le-c_0\eta_e^2$ on every disk about zero of radius $o(\eta_e)$. If $\eta_e<0$, the disk $|w|<|\eta_e|/2$ misses the entire domain, since $\operatorname{Re}w\le\eta_e$ on $\overline\Omega$. No convexity assumption is used.
+
+### 101.2. Uniform transition in the exact finite-degree spaces
+
+Put $n=dh^2$ and take the **exact charges** $\gamma_j=K_j/n$, with integer orders $K_j$, in that chart. By §99.1 the actual two tail spaces intersect in
+
+$$
+\mathcal M_d=P\mathbb C[z]_{\le d-K},\quad
+P=\prod_j(z+\tan(s_jh))^{K_j},\quad K=K_1+K_2,
+\qquad
+\|p\|_d^2=\frac{d+1}{\pi}\int|p|^2(1+|z|^2)^{-d-2}dA.
+\tag{101.12}
+$$
+
+Indeed the rotated number-$k$ polynomial has the factors $(1+z_jz)^{d-k}(z-z_j)^k$, $z_j=-\tan(s_jh)$; tail membership is exactly vanishing to order $K_j$ at that same node. Eventually $K<d$. Let $e_{d,k}=\sqrt{\binom dk}z^k$ and $\Pi_d$ be projection onto $\mathcal M_d$.
+
+If $\eta:=\eta_{h^2}>0$ and $n\eta^2\to\infty$, the exact evaluation bound for a unit spin polynomial is $|p(hw)|^2\le\exp(np_{h^2}(w))$. Apply maximum modulus to $p(hw)e^{-nG(w)/2}/\prod_j\mathcal B_j(w)^{K_j}$, where $\operatorname{Re}G=H_\Omega[p_{h^2}]$. The node singularities are removable and the boundary modulus is at most one. Thus $|p(hw)|^2\le\exp(n[p_{h^2}+u])$. On $|w|=n^{-1/2}=o(\eta)$ use (101.11); Cauchy's coefficient bound at $|z|=d^{-1/2}$ gives, for fixed $k$,
+
+$$
+\langle e_{d,k},\Pi_de_{d,k}\rangle\le C_k e^{-c_0n\eta^2}.
+\tag{101.13}
+$$
+
+The prefactor is bounded because $d^k/\binom dk\to k!$.
+
+For $\eta<0$ put $t=|\eta|$ and suppose $nt^2\to\infty$. Use the global weight with **$\lambda=1$**,
+
+$$
+\begin{gathered}
+\phi_0=(d+2)\log(1+|z|^2)-2\log|P|,\qquad
+\phi=\phi_0+n u(z/h)\le\phi_0,\\
+\phi_{z\bar z}=\frac{d+2-d\mathbf1_{h\Omega}}{(1+|z|^2)^2}>0,\qquad
+\phi(z)=2(d+2-K)\log|z|+O(1)\quad(|z|\to\infty).
+\end{gathered}
+\tag{101.14}
+$$
+
+The source logarithms cancel exactly, and zero extension gives a global real $C^1$, locally $C^{1,1}$ weight. Its inside curvature numerator is $2$ (Laplacian numerator $8$); on the cutoff derivative support outside the hole it remains $d+2$.
+
+Choose one smooth radial $\chi$ equal to one on $|w|\le1/4$, zero for $|w|\ge1/2$, and set $q_{\rm loc}=\chi(z/(ht))e_{d,k}/P$, extended by zero. Its support misses $h\Omega$ and all nodes. The support-local weighted estimate (100.19) gives $\bar\partial F=\bar\partial q_{\rm loc}$ and
+
+$$
+\frac{d+1}{\pi}\int |F|^2e^{-\phi}dA
+\le\frac C{nt^2}\Pr_{d,k}\{|z|\ge |h|t/4\}
+\le\frac{C_k}{(nt^2)^2}.
+\tag{101.15}
+$$
+
+Here $\Pr_{d,k}$ is the exact radial spin law; its $x=|z|^2$ density is $(d+1)\binom dk x^k(1+x)^{-d-2}dx$, and $\mathbb Ex=(k+1)/(d-k)$. Markov proves the second inequality. For completeness the estimate used is $\int|F|^2e^{-\phi}\le\int|\bar\partial q_{\rm loc}|^2e^{-\phi}/\phi_{z\bar z}$. The integration-by-parts, Hahn–Banach and Riesz proof in (100.19) needs no global curvature lower bound. Convolution by a positive mollifier and local weak compactness recover it for this $C^{1,1}$ weight; on the derivative support weights and curvatures converge smoothly, staying comparable to $d$. No extra quadratic term at infinity is added.
+
+The entire function $q=q_{\rm loc}-F$ is in $L^2(e^{-\phi})$. By (101.14), circle orthogonality and Tonelli, a nonzero coefficient of degree $l$ requires convergence of $\int^\infty r^{2l-2(d+2-K)+1}dr$. This diverges for $l\ge d+1-K$, logarithmically at equality. Therefore $\deg q\le d-K$ exactly. The trial $Pq=\chi e_{d,k}-PF$ belongs to the actual space (101.12); $\phi\le\phi_0$ bounds $\|PF\|_d^2$ by (101.15). Hence
+
+$$
+1-\langle e_{d,k},\Pi_de_{d,k}\rangle
+\le C_k\big[(nt^2)^{-1}+(nt^2)^{-2}\big].
+\tag{101.16}
+$$
+
+These estimates are uniform on the compact chart for bounded $k$. For $d/m\to\delta$ and $|\eta|\ge b_0/L_m$ with fixed $b_0>0$,
+$n\eta^2\ge(\delta/2)b_0^2/h_m^2\to\infty$ and $n^{-1/2}/(b_0/L_m)=O(|h_m|/b_0)\to0$. They therefore prove a uniform step on this shrinking band: acceptance tends to zero on its positive side and to one on its negative side. The actual null number law is $e^{-\xi k}/\sum_{r=0}^de^{-\xi r}$, with tail at $k>L$ at most $e^{-\xi(L+1)}/(1-e^{-\xi})$. First truncate $k$, then exhaust this uniform tail. This proves the same statement for the actual conditional thermal acceptance. All scalings hold for either sign of $h$.
+
+### 101.3. Exact centering, joint scores and both cut nulls
+
+Write $R=mI-\delta\zeta mh_m^2$. The exact entropy equations give
+
+$$
+\bar\gamma_{j,m}(R)=\frac{\sin^2(s_jh_m)}{h_m^2}
+-\frac\zeta{g_{j,m}}-\frac{v_{j,m}}{\delta h_m^2g_{j,m}}.
+\tag{101.17}
+$$
+
+Near $J_c$ this converges in $C^1$ in $\zeta$ to $s_j^2-\zeta/g_j$. The limiting tip derivative is $-\sum_j\nu_j/g_j<0$ by (100.14). The local zero exists uniquely and satisfies (101.3); its charges converge to $\gamma_j^*>0$ and its charge derivatives converge to $\nu_j$. Formula (101.3), rather than its leading expansion, is needed: omitted corrections can be of order $mh_m^4$, which need not be $o(\sqrt m)$ under (101.1).
+
+Under the unconditioned block marginal $p_{C,0}Z_d$, couple the actual thermal number $k$ as in (92.16)–(92.18). Exactly,
+
+$$
+\begin{gathered}
+(N_0,N_H,N_L,N_2)\sim\operatorname{Mult}_m(V,\beta,\alpha,V),\qquad
+N_H=r+d-k,\quad N_L=r+k,\\
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\\
+\ell_{1,C}-mI_1(t_{1,m})
+=-t_{1,m}(N_2+N_L-mp)+t_{1,m}k,\\
+\ell_{2,C}-mI_2(t_{2,m})=-t_{2,m}(N_2-N_0).
+\end{gathered}
+\tag{101.18}
+$$
+
+The $+t_1k$ term is tight, not an independence assumption. Set $X_{j,C}=(\ell_{j,C}-mI_j(t_{j,m}))/\sqrt m$. Contracting $\operatorname{diag}\pi-\pi\pi^{\mathsf T}$, $\pi=(V,\beta,\alpha,V)$, with rows $-t_1(0,0,1,1)$ and $-t_2(-1,0,0,1)$ gives raw single-copy covariance
+
+$$
+\begin{pmatrix}
+t_1^2(V+\alpha)(1-V-\alpha)&t_1t_2V\\
+t_1t_2V&2t_2^2V
+\end{pmatrix}.
+\qquad
+(X_{1,C},X_{2,C})\Rightarrow(X_1,X_2)\sim N(0,\Sigma),\quad
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix}.
+\tag{101.19}
+$$
+
+The simplification uses $V+\alpha=p$. Both vacuum/double sectors and the positive cross covariance are essential.
+
+At $R=\bar R_m+\sqrt m\,s$, the exact ceiling formula (100.4) has positive cutoffs with probability tending to one. With $\bar\gamma_j=\bar\gamma_{j,m}(\bar R_m)$,
+
+$$
+\begin{aligned}
+L_m\left[\frac{K_j}{dh_m^2}-\bar\gamma_j\right]
+&=L_m\left(\frac{m\delta}d-1\right)\bar\gamma_j
++\frac m d\frac{s-X_{j,C}}{g_{j,m}}+o_{\mathbb P}(1)\\
+&=\frac{s-X_{j,C}}{\delta g_j}+o_{\mathbb P}(1),\\
+L_m\eta_C&\Rightarrow A_0(s-Z),\qquad
+A_0=\frac{\nu_1/g_1+\nu_2/g_2}{\delta}>0,\qquad
+Z=q_1X_1+q_2X_2.
+\end{aligned}
+\tag{101.20}
+$$
+
+The $d$ fluctuation term is $O_{\mathbb P}(h_m^2)$, the log term is $O(\log m/\sqrt m)$, and the ceiling term is $O(m^{-1/2})$. The tip's uniform quadratic remainder multiplied by $L_m$ is $O_{\mathbb P}(L_m^{-1})$. Thus this expansion retains all larger deterministic terms while controlling the shrinking random gap.
+
+Contracting the full $\Sigma$ proves $\operatorname{Var}Z=\sigma_{\mathrm{hard},c}^2$. Equivalently the single-copy projected score is $-(q_1a+q_2b)(Q_L-p)-q_2b(Q_H-(1-p))$ for independent $Q_L\sim\operatorname{Bern}(p)$, $Q_H\sim\operatorname{Bern}(1-p)$. In particular the variance exceeds the independent-*score* formula $q_1^2Va^2+2q_2^2Vb^2$ by $2q_1q_2Vab>0$.
+
+Apply the uniform spin step outside $|L_m\eta_C|\le b_0$ on the probability-tending-to-one compact chart. The remaining accepted mass lies between zero and the probability of this strip. By (101.20), its limiting upper bound tends to zero as $b_0\downarrow0$, since $Z$ is nondegenerate Gaussian. Acceptance tends to $\Pr(Z>s)$, proving the first line of (101.5). The decreasing nesting of $T_m(R)$ brackets the threshold supremum between any two fixed displacements around $\sigma_{\mathrm{hard},c}\Phi^{-1}(\varepsilon)$, proving the second line even with finite cutoff jumps. Positivity makes the full projection maximize acceptance among $0\le T\le T_m(R)$ at that same defining threshold.
+
+The original finite-budget argument of §97 applies unchanged. For the actual cut, (100.26) gives both tensor Loewner cost comparisons and, separately for $k=1,2$,
+$\sup_{0\le T\le I}|\operatorname{Tr}T(\widehat\rho_{k,m}^{\otimes m}-\rho^{\otimes m})|\le C\sqrt m B_m=o(1)$. The internal positive shift $CmB_m$ pays both actual costs and is $o(\sqrt m)$. Monotone bracketing transfers (101.5) to that shift, then the separate null bounds transfer the same law to each actual cut null and their maximum. The same quantile argument gives the transferred supremum. This requires neither equality of the cut nulls nor $mB_m\to0$. $\square$
+
+### 101.4. Placement, attribution and replay
+
+The source audit at Theory `f488576b6892ac45b47d90e82a8ba20a05af94d5` found the two Jacobi manuscripts byte-identical to the earlier `d7fee14d9398c4d1ecf3157c2051ba201190b762` inputs. The raw covariance already appears in preceding-volume §23, and §§89.14 and 91.19. Those results, §80's distinct cutoff-contact problem, and §100's fixed-gap theorem do not give (101.5) for this supercritical same-side hard intersection. The new conclusion here is the explicit projected-variance Gaussian law at its exact spherical center, including the original common-cut transfer.
+
+Spherical residue quadrature is classical: Gustafsson–Tkachev, [arXiv:1101.0799v1, §4, (12)–(14)](https://arxiv.org/html/1101.0799v1). The weighted method and growth-forced polynomial degree retain §100.5's attribution to Hörmander, [Acta Math. 113 (1965), 89–152](https://doi.org/10.1007/BF02391775), Berman [math/0702357v2](https://arxiv.org/html/math/0702357v2), Ross–Singer [1312.1145v3](https://arxiv.org/html/1312.1145v3), and Hedenmalm–Wennman [1805.00854v2, §3.5](https://arxiv.org/html/1805.00854v2). The latter also treats spherical area and Gaussian interfaces. The bounded collected comparison corpus additionally includes Coman–Marinescu [1601.00241v2](https://arxiv.org/html/1601.00241v2), Hedenmalm–Makarov [1106.2971v3](https://arxiv.org/html/1106.2971v3), and Gustafsson–Roos [1605.03102v1](https://arxiv.org/html/1605.03102v1). Their general kernel/obstacle methods are antecedents; no general new interface theorem or worldwide priority is claimed.
+
+The accompanying `replay.py` checks exact residue, covariance, radial-degree and divisor identities, and small numerical spherical/contact and discrete score fixtures. These supplement the proof. Numerical scalar fixtures do not certify an inverse-chart radius or physical admissibility. The result evaluates precisely (100.4) and its transferred class. It supplies neither the unrestricted testing optimum, a whole-power-mixture coefficient, a spectral intersection rebuilt from cut states, nor a conditional edge kernel on $|\eta|=O(n^{-1/2})$. A merely leading planar centering need not have the law (101.5) throughout (101.1). This is ordinary mathematics, with no Lean/kernel or official-acceptance claim.
+
+## 追加锚（本行以下为增补区）
