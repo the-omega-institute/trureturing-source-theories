@@ -3240,3 +3240,132 @@ Positivity follows already from $\gamma_{1/2}>0$ for large $c$. The mean convers
 The independent bounded replay `replay.py` checks the saddle against its concave entropy maximization, symbolic derivatives and the small-$r$ expansion, both axis tails, finite-$c$ localization, and direct high-precision $2\times2$ weighted means including endpoint weights and equal gaps. It also supplies a rational Taylor-bound certificate of the strict slope comparison for the scalar example $(g_1,g_2)=(9/10,1)$. Its saved `replay.json` supplements the proof; sampled grids do not establish its global or uniform quantifiers. No build, formal acceptance or new literature-priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 97. A quadratic loss obstruction for exact simultaneous spectral supports
+
+Continue the physical family (92.3)–(92.4) at Theory pin `45b1d91f8dd9cb2052605a3bb2564d8b20841425`. Keep the original four-dimensional null, both literal ordinary Petz returns, exact entropy roots, and all scalar sectors. Thus $\rho=\operatorname{diag}(V,\beta,\alpha,V)$, $\delta=\beta-\alpha>0$, $\xi=\log(\beta/\alpha)$, $g_1=\xi-a>0$, $g_2=\xi>0$, $s_1=c$, $s_2=c-1$, $h_m\to0$, $\sqrt m h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$. The admissible $c>2$ is fixed before the copy limit. Increasing $c$ below means a successive limit of such physical families, with $p,a,b$ fixed.
+
+We study a specified hard-support construction. It differs from both an arbitrary effect satisfying two global costs and the common rotated-axis readout in §§95–96. Write $C=(\sigma,r)$ for an individual vacuum/single/double pattern with counts $(n_0,l,n_2)$ and Schur label $d=l-2r$. Its spin multiplicity is $v_{l,r}=\binom lr-\binom l{r-1}$. Including that multiplicity, define
+
+$$
+\begin{aligned}
+p_{C,0}&=V^{n_0+n_2}v_{l,r}(\alpha\beta)^r\beta^d,\\
+q_{j,C,0}&=u_j^{n_0}w_j^{n_2}v_{l,r}(A_jB_j)^r B_j^d,
+& q_{j,C,k}&=q_{j,C,0}e^{-g_j(t_j)k}.
+\end{aligned}
+\tag{97.1}
+$$
+
+Here $(u_j,B_j,A_j,w_j)$ are exactly (92.4); $q_{j,C,k}$ is a block eigenvalue multiplied by the spin multiplicity, in alternative $j$'s own axis. In particular it is not the probability of its null-axis number outcome in (92.16).
+
+Let $L_j(C,R)$ be the span of the alternative-$j$ number vectors satisfying $q_{j,C,k}/p_{C,0}\le e^{-R}/(m+1)$, and put
+
+$$
+\Pi_{\mathrm{hard},m}(R)=\bigoplus_C
+\operatorname{proj}\bigl(L_1(C,R)\cap L_2(C,R)\bigr)\otimes I_{v_{l,r}}.
+\tag{97.2}
+$$
+
+This is an orthogonal intersection projection, not a product of the two spectral projections. Each block costs at most $(d+1)p_{C,0}e^{-R}/(m+1)$ under either alternative. Since $d+1\le m+1$ and $\sum_Cp_{C,0}\le1$, both original costs are at most $e^{-R}$. The same holds for every effect between zero and this projection.
+
+**Theorem 97.1 (Hard-support obstruction).** Define the sufficient obstruction threshold
+
+$$
+\Gamma_{\mathrm{hard}}(c)=
+\frac{c^2-1}{g_1^{-1}+(c+1)((c-1)g_2)^{-1}}.
+\tag{97.3}
+$$
+
+For every fixed $\zeta<\Gamma_{\mathrm{hard}}(c)$, the null acceptance of (97.2) at $R=mI-\delta\zeta mh_m^2$ tends to zero. This remains true after any deterministic $o(mh_m^2)$ perturbation of its defining log cutoff. Consequently, for each fixed $0\le\lambda_{\mathrm{hard}}<g_1g_2/(g_1+g_2)$, acceptance tends to zero at $\zeta=\lambda_{\mathrm{hard}}c^2$ for all sufficiently large fixed $c$. It also tends to zero for every $\zeta(c)=O(c)$ whose implied constant is fixed before increasing $c$.
+
+*Proof.* The exact block baseline scores, with no scalar factor suppressed, are
+
+$$
+\ell_{1,C}:=\log(p_{C,0}/q_{1,C,0})=m\log Z_1(t_1)-t_1(n_2+r),\qquad
+\ell_{2,C}=m\log Z_2(t_2)-t_2(n_2-n_0).
+\tag{97.4}
+$$
+
+Couple the null block marginal to its number $k$. By (92.16)–(92.18), $k$ is uniformly tight, $N_H=r+d-k$, $N_L=r+k$, and their full occupation-count marginal is multinomial with masses $(V,\beta,\alpha,V)$. Thus $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$ and $\ell_{j,C}=mI_j(t_j)+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$ under this unconditioned block marginal. These are not claims about a distribution conditioned on acceptance. Exact calibration gives $I_j(t_j)=I-\delta g_js_j^2h_m^2+o(h_m^2)$.
+
+The actual integer lower occupation cutoff is
+
+$$
+K_j(C,R)=\max\left\{0,\left\lceil
+\frac{R+\log(m+1)-\ell_{j,C}}{g_j(t_j)}\right\rceil\right\},
+\qquad
+\frac{K_j}{dh_m^2}\xrightarrow{\mathbb P}
+\vartheta_j:=\left(s_j^2-\frac{\zeta}{g_j}\right)_+.
+\tag{97.5}
+$$
+
+If $K_j>d$ the span is empty. At the thresholds (97.3), both $\vartheta_j$ are strictly positive; typical blocks eventually have $K_1+K_2\le d$. The errors in (97.5), the ceiling and $\log(m+1)$ are negligible because $\sqrt m=o(mh_m^2)$.
+
+Rotate the first alternative axis to zero. The two high coherent centers and the null center are $z_1=0$, $z_2=\tan h_m$, $z_0=\tan(ch_m)$. Simultaneous reflection handles $h_m<0$. In the spin-polynomial model $f(z)=\sum_{k=0}^d a_kz^k$ has norm $\sum_k|a_k|^2/\binom dk$. A vector in the intersection has zeros of multiplicity at least $K_j$ at $z_j$, by the rotated monomial basis. Cauchy–Schwarz gives $|f(z)|\le(1+|z|^2)^{d/2}$ for unit $f$.
+
+Fix $R_*>c$ and put $\varrho=R_*|h_m|$. For $b_j(z)=\varrho(z-z_j)/(\varrho^2-\overline z_jz)$, the quotient $f/\prod_jb_j^{K_j}$ is analytic in the disk: its apparent poles at $z_j$ are removable. Each $b_j$ has modulus one on the boundary. The maximum modulus principle therefore gives
+
+$$
+\frac{|f(z)|^2}{(1+|z|^2)^d}
+\le\left(\frac{1+\varrho^2}{1+|z|^2}\right)^d
+\prod_j|b_j(z)|^{2K_j}.
+\tag{97.6}
+$$
+
+The supremum over unit $f$ in the intersection is the squared norm of the coherent vector's projection there. At $z=z_0$, the log of the right side divided by $dh_m^2$ converges in probability to
+
+$$
+E(R_*,c)=R_*^2-c^2+
+2\vartheta_1\log(c/R_*)+
+2\vartheta_2\log\frac{R_*(c-1)}{R_*^2-c}.
+\tag{97.7}
+$$
+
+This limit is uniform in every fixed $O(d^{-1/2})$ neighborhood of $z_0$, since $\sqrt d|h_m|\to\infty$, and is stable under the $o(1)$ threshold errors in (97.5).
+
+With the positive thresholds in question, $E(c,c)=0$ and
+
+$$
+\left.\partial_{R_*}E(R_*,c)\right|_{R_*=c}
+=\frac2c\left[g_1^{-1}+\frac{c+1}{(c-1)g_2}\right]
+\bigl(\zeta-\Gamma_{\mathrm{hard}}(c)\bigr).
+\tag{97.8}
+$$
+
+It is strictly negative under (97.3), so a fixed $R_*>c$ sufficiently close to $c$ makes (97.7) negative. Notice $\Gamma_{\mathrm{hard}}(c)<\min\{g_1c^2,g_2(c-1)^2\}$, as needed above. Also
+
+$$
+\frac{\Gamma_{\mathrm{hard}}(c)}{c^2}\longrightarrow
+\frac{g_1g_2}{g_1+g_2}.
+\tag{97.9}
+$$
+
+Equivalently, at $\zeta=\lambda_{\mathrm{hard}}c^2$ and $R_*=tc$, the successive large-$c$ limit of $E/c^2$ is $t^2-1-2A\log t$, with $A=2-\lambda_{\mathrm{hard}}(g_1^{-1}+g_2^{-1})$. If $A>1$, its minimum for $t>1$ is $A-1-A\log A<0$ at $t=\sqrt A$. For $\zeta=O(c)$ this gives $1-2\log2<0$ at $t=\sqrt2$. All disk, axis and family constants are chosen before $m\to\infty$. At $\lambda_{\mathrm{hard}}=g_1g_2/(g_1+g_2)$ this limiting disk expression is nonnegative; no boundary acceptance law or necessity of the threshold is asserted.
+
+It remains to treat the mixed null. Rotate the polynomial to the null center, using local coordinate $w$. The circle $|w|=d^{-1/2}$ maps into the uniform neighborhood used in (97.7). For typical blocks, (97.6) bounds the squared normalized modulus there by $e^{-\eta dh_m^2}$ for some fixed $\eta>0$. Cauchy's coefficient bound and $(1+1/d)^d\le e$ give, for each fixed $k\le L$, uniformly over unit $f$ in the rotated intersection,
+
+$$
+\frac{|a_k|^2}{\binom dk}
+\le e\,\frac{d^k}{\binom dk}e^{-\eta dh_m^2}
+\le C_L e^{-\eta dh_m^2}.
+\tag{97.10}
+$$
+
+Taking the supremum bounds the projected null $k$-number state's squared norm. Conditional on $C$, the actual null is the truncated geometric mixture with ratio $\alpha/\beta<1$, tensored with the normalized multiplicity identity. Its tail above $L$ is at most $(\alpha/\beta)^{L+1}/(1-\alpha/\beta)$, uniformly in $C$. First let $m\to\infty$ on typical blocks, whose marginal probability tends to one; then let $L\to\infty$. This proves vanishing acceptance for the full mixed physical null. Subordinate effects and deterministic $o(mh_m^2)$ log-cutoff perturbations obey the same bound. $\square$
+
+For precision about bound direction, let $H_{\mathrm{hard},m}^\varepsilon$ be the best reported exponent obtainable from (97.2) and its subordinate effects at rejection at most $\varepsilon$. Nesting in $R$ and Theorem 97.1 imply
+
+$$
+\liminf_{c\to\infty}\frac1{c^2}\liminf_{m\to\infty}
+\frac{mI-H_{\mathrm{hard},m}^\varepsilon}{\delta mh_m^2}
+\ge\frac{g_1g_2}{g_1+g_2}.
+\tag{97.11}
+$$
+
+This is an upper bound on the hard construction's exponent, equivalently a lower bound on its loss. The attained rotated-axis exponents in §§95–96 give an upper bound $O(c)$ on the unrestricted collective loss. The hard-support obstruction is therefore a restriction of this construction, and supplies no new lower bound on unrestricted loss or on the whole-power-mixture entropy loss of §93. It does not determine an optimal quadratic coefficient for hard supports.
+
+For the original common cut, run the uncut-defined projection at internal threshold $R+CmB_m$, with $B_m=o(m^{-1/2})$. The tensor Loewner comparisons (92.23) give both actual cut costs at most $e^{-R}$. The acceptance under either actual cut null differs from the uncut acceptance by at most $C\sqrt m B_m=o(1)$. Since $mB_m=o(mh_m^2)$, the same obstruction and restricted-loss bound hold for this transferred construction. This statement concerns that uncut-defined test in the actual cut experiment; it does not assert that the cut states have the same exact spectral intersections. A signed cutoff perturbation preserves the obstruction, but a negative tightening must be accounted for in the reported budget. Equal cut nulls, exact cut Schur symmetry and $mB_m=o(1)$ are unnecessary.
+
+The physical realization, Schur law and same-cut estimates retain the provenance of §§91–94. The additional argument is the two-zero disk bound and its transfer from coherent vectors to the actual thermal spin mixture. The accompanying `replay.py` checks full-sector block normalization and count marginals with rational arithmetic, exact finite polynomial Gram projections against (97.6), and symbolic identities (97.8)–(97.9). These bounded checks support the finite identities; the proof establishes the limits. No new literature priority, kernel verification or unrestricted optimality is claimed.
+
+## 追加锚（本行以下为增补区）

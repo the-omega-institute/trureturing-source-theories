@@ -1,0 +1,27 @@
+## 97. A quadratic loss obstruction for exact simultaneous spectral supports
+
+Continue the physical family (92.3)–(92.4) at Theory pin `45b1d91f8dd9cb2052605a3bb2564d8b20841425`. Keep the original four-dimensional null, both literal ordinary Petz returns, exact entropy roots, and all scalar sectors. Thus $\rho=\operatorname{diag}(V,\beta,\alpha,V)$, $\delta=\beta-\alpha>0$, $\xi=\log(\beta/\alpha)$, $g_1=\xi-a>0$, $g_2=\xi>0$, $s_1=c$, $s_2=c-1$, $h_m\to0$, $\sqrt m h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$. The admissible $c>2$ is fixed before the copy limit. Increasing $c$ below means a successive limit of such physical families, with $p,a,b$ fixed.
+
+We study a specified hard-support construction. It differs from both an arbitrary effect satisfying two global costs and the common rotated-axis readout in §§95–96. Write $C=(\sigma,r)$ for an individual vacuum/single/double pattern with counts $(n_0,l,n_2)$ and Schur label $d=l-2r$. Its spin multiplicity is $v_{l,r}=\binom lr-\binom l{r-1}$. Including that multiplicity, define
+
+$$
+\begin{aligned}
+p_{C,0}&=V^{n_0+n_2}v_{l,r}(\alpha\beta)^r\beta^d,\\
+q_{j,C,0}&=u_j^{n_0}w_j^{n_2}v_{l,r}(A_jB_j)^r B_j^d,
+& q_{j,C,k}&=q_{j,C,0}e^{-g_j(t_j)k}.
+\end{aligned}
+\tag{97.1}
+$$
+
+Here $(u_j,B_j,A_j,w_j)$ are exactly (92.4); $q_{j,C,k}$ is a block eigenvalue multiplied by the spin multiplicity, in alternative $j$'s own axis. In particular it is not the probability of its null-axis number outcome in (92.16).
+
+Let $L_j(C,R)$ be the span of the alternative-$j$ number vectors satisfying $q_{j,C,k}/p_{C,0}\le e^{-R}/(m+1)$, and put
+
+$$
+\Pi_{\mathrm{hard},m}(R)=\bigoplus_C
+\operatorname{proj}\bigl(L_1(C,R)\cap L_2(C,R)\bigr)\otimes I_{v_{l,r}}.
+\tag{97.2}
+$$
+
+This is an orthogonal intersection projection, not a product of the two spectral projections. Each block costs at most $(d+1)p_{C,0}e^{-R}/(m+1)$ under either alternative. Since $d+1\le m+1$ and $\sum_Cp_{C,0}\le1$, both original costs are at most $e^{-R}$. The same holds for every effect between zero and this projection.
+
