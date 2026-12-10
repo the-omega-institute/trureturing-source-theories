@@ -1,0 +1,45 @@
+### 92.5. The original common cut, both actual nulls, and provenance
+
+Delete the same bond $(N_m,N_m+1)$ in the reference and both actual input Hamiltonians, and compute ordinary Petz using that cut reference. For both actual cut nulls $\widehat\rho_k$ and returns $\widehat\tau_j$, the inherited uniform compact-chart estimates give
+
+$$
+\|\widehat\rho_k-\rho\|+\|\widehat\tau_j-\tau_j\|\le CB_m,
+\qquad B_m=o(m^{-1/2}),\qquad B_m=o(h_m^2).
+\tag{92.20}
+$$
+
+For every positive effect density $e$, faithfulness bounds the changes in its outcome probabilities by $CB_m\operatorname{Tr}e$, its log likelihood by $CB_m$, and the unperturbed log likelihood absolutely by $C$. Since $\int\operatorname{Tr}e=4$, uniformly over all POVMs and $k,j$,
+
+$$
+|D(P_{\widehat\rho_k}^E\Vert P_{\widehat\tau_j}^E)-d_j(E)|\le CB_m.
+\tag{92.21}
+$$
+
+The cut states remain gauge invariant. Apply (92.10)–(92.13) directly to their actual conditional likelihoods under either cut null. The bounds (92.7) gain $CB_m$, the history mixing bound gains $CB_m$, and the final exponent gains only $O(mB_m)=o(\sqrt m)=o(mh^2)$. Thus the causal converse holds under each actual null separately, with no tensor-total-variation estimate of order $mB_m$.
+
+For causal attainment put $P_k=\operatorname{diag}\widehat\rho_k$, $Q_j=\operatorname{diag}\widehat\tau_j$ and $\mu_{kj}=D(P_k\Vert Q_j)=\mu_j+O(B_m)$. Accept the one diagonal projection on
+
+$$
+\bigcup_{k=1,2}\ \bigcap_{j=1,2}
+\left\{\sum_{n=1}^m\log\frac{P_k(w_n)}{Q_j(w_n)}\ge R+\log2\right\}.
+\tag{92.22}
+$$
+
+Each branch costs at most $e^{-R}/2$ under either actual alternative. Under null $k$ its own branch has rejection at most $\varepsilon$ at $R=m\min_{k,j}\mu_{kj}-\sqrt{2mV_*/\varepsilon}-\log2$. This proves the cut causal equality with both nulls.
+
+For the collective construction, faithfulness gives
+
+$$
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,\qquad
+D(\widehat\rho_k\Vert\rho)=O(B_m^2),\qquad
+\sup_{0\le T\le I}|\operatorname{Tr}(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})T|
+\le C\sqrt m B_m=o(1).
+\tag{92.23}
+$$
+
+The entropy estimate follows from smoothness and the vanishing trace-one first variation; tensorization and Pinsker prove the final bound. Run the uncut collective projection with rejection at most $\varepsilon/2$ and lower its announced exponent by $CmB_m$. Tensor Loewner order gives both actual cut budgets, and (92.23) gives rejection at most $\varepsilon$ under each cut null eventually. The coefficient is unchanged. Equal cut nulls, exact cut Schur symmetry and $mB_m=o(1)$ are unnecessary. Exact cut entropies $U_{kj}=I+v_j+O(B_m)$ may replace the corresponding centers at this scale. Since $B_m=o(|h|)$, all leading order-$|h|$ commutators also survive the cut.
+
+The physical inverse, full Fock formula and uniform cut estimates retain the provenance of preceding-volume Proposition 2.1, §§5,13,23 and this continuation's §§87,89–91, including [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The Schur decomposition and geometric null excitation law are inherited from preceding-volume §23, with [Keyl–Werner](https://arxiv.org/abs/quant-ph/0102027v1); preceding-volume §46 already exhibits collective spin improvement over repeated orbital measurement in a different scaling. The geometric-mean framework remains attributed to [Mosonyi–Szilágyi–Weiner](https://arxiv.org/html/2011.04645v2#S4.SS1) and [Frenkel–Mosonyi–Vrana–Weiner](https://arxiv.org/html/2503.13379v5), with the earlier vanishing-angle model in [Ordinary Petz continuation X, §§783–788](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_X.md). The scoped literature and source searches recorded in §91.4 are reused; no new exhaustive novelty search is claimed. The additions here are the uniform general-POVM estimates, the seed-aware adaptive converse, the sharp causal coefficient, and the evaluated collective PVM bound for this exactly tuned supercritical family with both actual cut nulls. No arithmetic-mixture variance or mixture spectral theorem enters this section.
+
+The research proof was independently audited. Exact finite tensor-word checks verify the normalization in (92.16), and rational full-sector checks verify Schur probability normalization and multinomial count marginals. Those checks support the finite identities; the analytic arguments establish the asymptotic and physical conclusions. The unrestricted collective optimum and the boundary causal risk at $\gamma=\kappa_2$ remain outside the result.
+

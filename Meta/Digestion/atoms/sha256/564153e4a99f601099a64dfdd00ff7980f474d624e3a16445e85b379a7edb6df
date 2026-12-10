@@ -1,0 +1,76 @@
+### 92.1. Physical family and coefficients
+
+Keep the connected real half-line reference, erasure of site $1$, observation on sites $1,2$, six preparation coordinates, ordinary Petz map and compact faithful inverse chart $\mathcal F$ of (91.1). Use exactly the reordered original null and full Fock carrier of (91.2), (91.7):
+
+$$
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\quad
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha>0,\quad\xi=\log(\beta/\alpha).
+$$
+
+The basis is vacuum, high single, low single, double. Fix the sufficiently small positive $a,b$ of (91.3), with $a<\xi$ and $I_1(a)=I_2(b)=I$. Define
+
+$$
+\begin{aligned}
+K_1&=\beta+\alpha-\alpha e^a-\beta e^{-a},&
+A&=\delta(\xi-a)-K_1,&r_*&=\sqrt{A/(\delta\xi)}.
+\end{aligned}
+\tag{92.1}
+$$
+
+Here $0<A<\delta\xi$, as proved below. Fix once and for all
+
+$$
+c>\max\{2,(1-r_*)^{-1},3+2|Q|/P\},
+\tag{92.2}
+$$
+
+where $P,Q$ are (91.4). This retains §91's positive geometric-mean defect. It is a choice of family before taking limits; no conclusion for an arbitrary previously fixed smaller $c$ is implicit.
+
+Let $h=h_m\to0$, $K_m=\sqrt m\,h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$. Set $s_1=c$, $s_2=c-1$, $\phi_j=-s_jh$, and choose the actual tilts by the exact equations
+
+$$
+\begin{aligned}
+D(\rho\Vert\tau_{1,m})&=I_1(t_{1,m})+\delta(\xi-t_{1,m})\sin^2(ch)=I+v_{1,m},\\
+D(\rho\Vert\tau_{2,m})&=I_2(t_{2,m})+\delta\xi\sin^2((c-1)h)=I+v_{2,m}.
+\end{aligned}
+\tag{92.3}
+$$
+
+As in (91.5), with $\theta=\log(p/(1-p))$ and $\ell(x)=(1+e^{-x})^{-1}$, these are literal collar preparations
+
+$$
+q_1(t)=(1-p,\ell(\theta+t)),\quad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\quad
+L_j=\operatorname{Rot}(\phi_j)\operatorname{diag}q_j(t_j)\operatorname{Rot}(\phi_j)^{\mathsf T},
+\quad W_j=\mathcal F^{-1}(K,L_j),\quad K=\operatorname{diag}(1-p,p).
+$$
+
+Write $\tau_j=u_j\oplus M_j\oplus w_j$, $M_j=\operatorname{Rot}(\phi_j)\operatorname{diag}(B_j,A_j)\operatorname{Rot}(\phi_j)^{\mathsf T}$. With $Z_1(t)=1-p+pe^t$, $Z_2(t)=1+2V(\cosh t-1)$, their unrotated full Fock masses are
+
+$$
+(u_1,B_1,A_1,w_1)=(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1),\quad
+(u_2,B_2,A_2,w_2)=(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2).
+\tag{92.4}
+$$
+
+In particular $g_1(t)=\log(B_1/A_1)=\xi-t$ and $g_2(t)=\xi$ identically, including at the moving tilts. The implicit function theorem in (92.3) gives $t_j-t_{j,*}=O(h^2+|v_j|)$, $(t_{1,*},t_{2,*})=(a,b)$, since $I_j'(t_{j,*})>0$. The family remains in the original compact chart. Both null-return commutators and the mutual return commutator have nonzero order-$|h|$ terms, as in (91.12); positive pre-cut bonds and physical-site nonproductness persist.
+
+A causal single-copy protocol chooses any POVM on the next copy from the previous classical record and private randomness, and retains no quantum system across copies. Classical memory, ancillary systems local to one copy, outcome cardinalities, stopping and final randomized decisions are unrestricted. Assume measurable conditional probability kernels; standard Borel outcome spaces suffice. Let $H_m^{\rm causal}(\varepsilon)$ be the supremum common $R$ attainable with null rejection at most $\varepsilon$ and each alternative acceptance at most $e^{-R}$; define $H_m^{\rm all}$ by allowing all collective effects. For a cut use the maximum rejection over both actual cut Gibbs nulls and both actual cut Petz costs.
+
+**Theorem 92.1.** For every fixed $0<\varepsilon<1$, both uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+\begin{aligned}
+H_m^{\rm causal}(\varepsilon)&=mI-\kappa_2mh_m^2+o(mh_m^2),&
+\kappa_2&=\delta\xi(c-1)^2,\\
+H_m^{\rm all}(\varepsilon)&\ge mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2),&
+0&<\kappa_{\rm spin}<\kappa_2,\\
+\kappa_{\rm spin}&=\max_{j=1,2}\delta(g_j-1+e^{-g_j})s_j^2,&
+(g_1,g_2)&=(\xi-a,\xi).
+\end{aligned}
+\tag{92.5}
+$$
+
+The lower bound is realized by one sequence of common collective accepting projections. It does not identify the optimal unrestricted collective coefficient. Exact tuning with $v_j=0$, bounded $\sqrt m$-scale center drifts, and §91's switching drifts $o(h_m^2)$ all satisfy the hypotheses. Arbitrary drifts merely tending to zero need not permit the center $mI$ in (92.5).
+

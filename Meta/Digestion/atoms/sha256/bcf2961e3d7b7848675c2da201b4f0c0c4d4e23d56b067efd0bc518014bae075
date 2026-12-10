@@ -1,0 +1,64 @@
+### 92.3. Causal converse and matching occupation rule
+
+Include the private randomness and the final decision coin in the transcript. One may condition on a complete independent private seed realizing the policy kernels, so that each $E_n$ is predictable; equivalently reveal each fresh draw before its measurement. Seed kernels are hypothesis independent and have likelihood ratio one. Work with the joint seed/outcome laws $\mathbb P,\mathbb Q_j$. Feasibility is required for these joint laws, with no claim that rejection or cost bounds hold separately for each seed. Conditional martingale bounds are uniform in the seed and integrate to the joint law.
+
+For acceptance event $\mathcal A$, the exact transcript likelihoods under the null are
+
+$$
+L_j=\log\frac{d\mathbb P}{d\mathbb Q_j}
+=\sum_{n=1}^m\log\frac{\operatorname{Tr}\rho E_n(Y_n)}{\operatorname{Tr}\tau_jE_n(Y_n)},\qquad
+\mathbb E_{\mathbb P}[\ell_{j,n}\mid\text{past, seed}]=d_j(E_n).
+\tag{92.10}
+$$
+
+The policy is identical at the same history under every hypothesis. Uniform faithfulness bounds $|\ell_{j,n}|\le L$ independently of protocol and outcomes. Hence $\mathbb E|L_j-\sum_nd_j(E_n)|^2\le4L^2m$. Put $w_m=\sqrt m\sqrt{K_m}$, so $w_m=o(mh_m^2)$ and $w_m/\sqrt m\to\infty$. The union of the two martingale exceptional events has probability at most $8L^2/K_m$. Also, if $\mathbb Q_j(\mathcal A)\le e^{-R}$,
+
+$$
+\mathbb P(\mathcal A\cap\{L_j<R-w_m\})\le e^{-w_m}.
+\tag{92.11}
+$$
+
+Thus if $\mathbb P(\mathcal A)\ge1-\varepsilon$, an event of probability at least $1-\varepsilon-2e^{-w_m}-8L^2/K_m>0$ satisfies, simultaneously along the same realized history,
+
+$$
+R-2w_m\le\sum_nd_1(E_n),\qquad R-2w_m\le\sum_nd_2(E_n).
+\tag{92.12}
+$$
+
+Fix $C_0>\kappa_2+1$. Values $R<mI-C_0mh^2$ already obey the desired converse. Otherwise the first inequality (92.7) on (92.12) forces
+
+$$
+\frac{k}{m}\sum_nM(E_n)\le C|h|+|v_1|+C_0h^2+2w_m/m=O(|h|).
+$$
+
+The second inequality on that same history now gives
+
+$$
+R\le2w_m+m(I+v_2)-m\delta\xi\sin^2((c-1)h)
+       +Ch^2\sum_nM(E_n)+Cmh^4
+=mI-\kappa_2mh^2+o(mh^2).
+\tag{92.13}
+$$
+
+Errors are deterministic and uniform over every feasible protocol. This proves the upper bound on the supremum; replacing pathwise scores by unconditional mean scores would not establish it.
+
+For equality, measure the fixed four orbital occupations on every copy, and put $\mu_j=D((V,\beta,\alpha,V)\Vert\operatorname{diag}\tau_j)$. With $x=\sin^2\phi_j$,
+
+$$
+\mu_j-I_j(t_j)=-\beta\log(1-(1-A_j/B_j)x)
+                         -\alpha\log(1+(B_j/A_j-1)x).
+\tag{92.14}
+$$
+
+Its linear coefficient is $(\beta-\alpha e^{t_1})(1-e^{-t_1})$ for label $1$ and exactly zero for label $2$, at every $t_2$. Equations (92.3)–(92.4) imply
+
+$$
+\mu_1=I-c^2Ah^2+o(h^2),\qquad
+\mu_2=I-\kappa_2h^2+o(h^2),\qquad c^2A<\kappa_2.
+\tag{92.15}
+$$
+
+To check the signs, $K_1=(\beta-\alpha e^a)(1-e^{-a})>0$. For $f(t)=\delta(\xi-t)-[\beta+\alpha-\alpha e^t-\beta e^{-t}]$, $f(\xi)=f'(\xi)=0$ and $f''(t)=\alpha e^t+\beta e^{-t}>0$. Hence $A=f(a)>0$, while $A<\delta\xi$; (92.2) proves the final inequality in (92.15).
+
+Accept the single diagonal projection on words for which both classical log scores are at least $R$. Exact classical change of measure gives both costs at most $e^{-R}$. Uniform one-copy variance bound $V_*$ and Chebyshev give rejection at most $\varepsilon$ at $R=m\min_j\mu_j-\sqrt{2mV_*/\varepsilon}$. Since $\sqrt m=o(mh^2)$, this proves the causal equality. In particular causal optimal rejection at $mI-\gamma mh^2$ tends to one for $\gamma<\kappa_2$ and to zero for $\gamma>\kappa_2$; no boundary law is asserted.
+

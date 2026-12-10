@@ -2297,3 +2297,305 @@ An additional independent 90-digit audit computes the full $4\times4$ mean by sp
 The coefficient inside (91.31), the mixture spectral law for general nonbracketing pairs, and the limit at fixed positive coherence remain open. The proofs above and the accompanying replays are the basis for the statements in this section.
 
 ## 追加锚（本行以下为增补区）
+
+## 92. Sharp causal single-copy loss and a strict collective improvement
+
+Continue §91 at Theory revision `acf968f672cecf7b679d27e54b9b0148b909a307`. For its two-coherent physical family, with the constant specified below fixed before the array, the exact causal single-copy coefficient can be evaluated. One explicit collective particle-pattern/Schur/number PVM has a strictly smaller loss coefficient. This evaluates the entire causal class, while providing an attainable bound for unrestricted collective measurements.
+
+### 92.1. Physical family and coefficients
+
+Keep the connected real half-line reference, erasure of site $1$, observation on sites $1,2$, six preparation coordinates, ordinary Petz map and compact faithful inverse chart $\mathcal F$ of (91.1). Use exactly the reordered original null and full Fock carrier of (91.2), (91.7):
+
+$$
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\quad
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha>0,\quad\xi=\log(\beta/\alpha).
+$$
+
+The basis is vacuum, high single, low single, double. Fix the sufficiently small positive $a,b$ of (91.3), with $a<\xi$ and $I_1(a)=I_2(b)=I$. Define
+
+$$
+\begin{aligned}
+K_1&=\beta+\alpha-\alpha e^a-\beta e^{-a},&
+A&=\delta(\xi-a)-K_1,&r_*&=\sqrt{A/(\delta\xi)}.
+\end{aligned}
+\tag{92.1}
+$$
+
+Here $0<A<\delta\xi$, as proved below. Fix once and for all
+
+$$
+c>\max\{2,(1-r_*)^{-1},3+2|Q|/P\},
+\tag{92.2}
+$$
+
+where $P,Q$ are (91.4). This retains §91's positive geometric-mean defect. It is a choice of family before taking limits; no conclusion for an arbitrary previously fixed smaller $c$ is implicit.
+
+Let $h=h_m\to0$, $K_m=\sqrt m\,h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$. Set $s_1=c$, $s_2=c-1$, $\phi_j=-s_jh$, and choose the actual tilts by the exact equations
+
+$$
+\begin{aligned}
+D(\rho\Vert\tau_{1,m})&=I_1(t_{1,m})+\delta(\xi-t_{1,m})\sin^2(ch)=I+v_{1,m},\\
+D(\rho\Vert\tau_{2,m})&=I_2(t_{2,m})+\delta\xi\sin^2((c-1)h)=I+v_{2,m}.
+\end{aligned}
+\tag{92.3}
+$$
+
+As in (91.5), with $\theta=\log(p/(1-p))$ and $\ell(x)=(1+e^{-x})^{-1}$, these are literal collar preparations
+
+$$
+q_1(t)=(1-p,\ell(\theta+t)),\quad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\quad
+L_j=\operatorname{Rot}(\phi_j)\operatorname{diag}q_j(t_j)\operatorname{Rot}(\phi_j)^{\mathsf T},
+\quad W_j=\mathcal F^{-1}(K,L_j),\quad K=\operatorname{diag}(1-p,p).
+$$
+
+Write $\tau_j=u_j\oplus M_j\oplus w_j$, $M_j=\operatorname{Rot}(\phi_j)\operatorname{diag}(B_j,A_j)\operatorname{Rot}(\phi_j)^{\mathsf T}$. With $Z_1(t)=1-p+pe^t$, $Z_2(t)=1+2V(\cosh t-1)$, their unrotated full Fock masses are
+
+$$
+(u_1,B_1,A_1,w_1)=(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1),\quad
+(u_2,B_2,A_2,w_2)=(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2).
+\tag{92.4}
+$$
+
+In particular $g_1(t)=\log(B_1/A_1)=\xi-t$ and $g_2(t)=\xi$ identically, including at the moving tilts. The implicit function theorem in (92.3) gives $t_j-t_{j,*}=O(h^2+|v_j|)$, $(t_{1,*},t_{2,*})=(a,b)$, since $I_j'(t_{j,*})>0$. The family remains in the original compact chart. Both null-return commutators and the mutual return commutator have nonzero order-$|h|$ terms, as in (91.12); positive pre-cut bonds and physical-site nonproductness persist.
+
+A causal single-copy protocol chooses any POVM on the next copy from the previous classical record and private randomness, and retains no quantum system across copies. Classical memory, ancillary systems local to one copy, outcome cardinalities, stopping and final randomized decisions are unrestricted. Assume measurable conditional probability kernels; standard Borel outcome spaces suffice. Let $H_m^{\rm causal}(\varepsilon)$ be the supremum common $R$ attainable with null rejection at most $\varepsilon$ and each alternative acceptance at most $e^{-R}$; define $H_m^{\rm all}$ by allowing all collective effects. For a cut use the maximum rejection over both actual cut Gibbs nulls and both actual cut Petz costs.
+
+**Theorem 92.1.** For every fixed $0<\varepsilon<1$, both uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+\begin{aligned}
+H_m^{\rm causal}(\varepsilon)&=mI-\kappa_2mh_m^2+o(mh_m^2),&
+\kappa_2&=\delta\xi(c-1)^2,\\
+H_m^{\rm all}(\varepsilon)&\ge mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2),&
+0&<\kappa_{\rm spin}<\kappa_2,\\
+\kappa_{\rm spin}&=\max_{j=1,2}\delta(g_j-1+e^{-g_j})s_j^2,&
+(g_1,g_2)&=(\xi-a,\xi).
+\end{aligned}
+\tag{92.5}
+$$
+
+The lower bound is realized by one sequence of common collective accepting projections. It does not identify the optimal unrestricted collective coefficient. Exact tuning with $v_j=0$, bounded $\sqrt m$-scale center drifts, and §91's switching drifts $o(h_m^2)$ all satisfy the hypotheses. Arbitrary drifts merely tending to zero need not permit the center $mI$ in (92.5).
+
+### 92.2. Uniform inequalities for arbitrary one-copy POVMs
+
+All states are gauge invariant. Refining any POVM by particle sector reproduces the original outcome statistics on forgetting the sector, and therefore reproduces any causal protocol. Dominate a refined POVM by its trace measure. In the middle sector its positive matrix density is
+
+$$
+E_y=\begin{pmatrix}a_y&z_y\\\overline z_y&b_y\end{pmatrix},\quad
+|z_y|^2\le a_yb_y,\quad
+\int a_y=\int b_y=1,\quad\int z_y=0,\qquad
+M(E)=\int\frac{a_yb_y}{a_y+b_y}\in[0,1/2],
+\tag{92.6}
+$$
+
+with $0/0=0$. Integrals include general outcome spaces and complex effects. Write $d_j(E)=D(P_\rho^E\Vert P_{\tau_j}^E)$ including both scalar sectors. Uniform constants $k>0,C$ give
+
+$$
+\begin{aligned}
+d_1(E)&\le I+v_1-kM(E)+C|h|,\\
+d_2(E)&\le I+v_2-\delta\xi\sin^2((c-1)h)
+                  +C\{h^2M(E)+h^4\}.
+\end{aligned}
+\tag{92.7}
+$$
+
+For the first inequality, first set the rotation to zero at the actual $t=t_1$. Put $p_y=\beta a_y+\alpha b_y$, $\lambda_y=\beta a_y/p_y$, $u=1/Z_1(t)$ and $v=e^t/Z_1(t)$. The exact entropy lost by merging the two middle coordinates is
+
+$$
+p_y[\log(\lambda_yu+(1-\lambda_y)v)-\lambda_y\log u-(1-\lambda_y)\log v]
+\ge\frac{\alpha}{2}(1-e^{-t})^2\frac{a_yb_y}{a_y+b_y}.
+\tag{92.8}
+$$
+
+Indeed $(-\log)''\ge1/v^2$ on $[u,v]$ and $p_y\lambda_y(1-\lambda_y)=\alpha\beta a_yb_y/p_y\ge\alpha a_yb_y/(a_y+b_y)$. Thus $d_1(E;t,0)\le I_1(t)-kM(E)$ with $k=\alpha(1-e^{-a/2})^2/2$ eventually. A uniform eigenvalue floor makes the change of every nonzero effect's log denominator $O(|h|)$ under rotation, uniformly over its size and direction. Integrate against its null probability and use (92.3) to prove the first line of (92.7).
+
+For the second, (92.4) gives $M_2=Z_2(t_2)^{-1}\operatorname{Rot}(\phi_2)\operatorname{diag}(\beta,\alpha)\operatorname{Rot}(\phi_2)^{\mathsf T}$ for every actual $t_2$. Set
+
+$$
+\Delta_y=\delta[(b_y-a_y)\sin^2\phi_2+2\operatorname{Re}z_y\sin\phi_2\cos\phi_2].
+$$
+
+Then $\int\Delta_y=0$, $|\Delta_y/p_y|\le C|h|$, and exactly
+
+$$
+d_2(E)-I_2(t_2)=-\int p_y\log(1+\Delta_y/p_y)
+\le C\int\frac{\Delta_y^2}{p_y}
+\le C(h^4+h^2M(E)).
+\tag{92.9}
+$$
+
+The last bound uses $p_y\ge\alpha(a_y+b_y)$ and $|z_y|^2\le a_yb_y$; the linear term cancels using both diagonal normalizations and $\int z_y=0$. Equation (92.3) proves the second line of (92.7). The $O(h^4)$ gain can be present even when $M=0$.
+
+### 92.3. Causal converse and matching occupation rule
+
+Include the private randomness and the final decision coin in the transcript. One may condition on a complete independent private seed realizing the policy kernels, so that each $E_n$ is predictable; equivalently reveal each fresh draw before its measurement. Seed kernels are hypothesis independent and have likelihood ratio one. Work with the joint seed/outcome laws $\mathbb P,\mathbb Q_j$. Feasibility is required for these joint laws, with no claim that rejection or cost bounds hold separately for each seed. Conditional martingale bounds are uniform in the seed and integrate to the joint law.
+
+For acceptance event $\mathcal A$, the exact transcript likelihoods under the null are
+
+$$
+L_j=\log\frac{d\mathbb P}{d\mathbb Q_j}
+=\sum_{n=1}^m\log\frac{\operatorname{Tr}\rho E_n(Y_n)}{\operatorname{Tr}\tau_jE_n(Y_n)},\qquad
+\mathbb E_{\mathbb P}[\ell_{j,n}\mid\text{past, seed}]=d_j(E_n).
+\tag{92.10}
+$$
+
+The policy is identical at the same history under every hypothesis. Uniform faithfulness bounds $|\ell_{j,n}|\le L$ independently of protocol and outcomes. Hence $\mathbb E|L_j-\sum_nd_j(E_n)|^2\le4L^2m$. Put $w_m=\sqrt m\sqrt{K_m}$, so $w_m=o(mh_m^2)$ and $w_m/\sqrt m\to\infty$. The union of the two martingale exceptional events has probability at most $8L^2/K_m$. Also, if $\mathbb Q_j(\mathcal A)\le e^{-R}$,
+
+$$
+\mathbb P(\mathcal A\cap\{L_j<R-w_m\})\le e^{-w_m}.
+\tag{92.11}
+$$
+
+Thus if $\mathbb P(\mathcal A)\ge1-\varepsilon$, an event of probability at least $1-\varepsilon-2e^{-w_m}-8L^2/K_m>0$ satisfies, simultaneously along the same realized history,
+
+$$
+R-2w_m\le\sum_nd_1(E_n),\qquad R-2w_m\le\sum_nd_2(E_n).
+\tag{92.12}
+$$
+
+Fix $C_0>\kappa_2+1$. Values $R<mI-C_0mh^2$ already obey the desired converse. Otherwise the first inequality (92.7) on (92.12) forces
+
+$$
+\frac{k}{m}\sum_nM(E_n)\le C|h|+|v_1|+C_0h^2+2w_m/m=O(|h|).
+$$
+
+The second inequality on that same history now gives
+
+$$
+R\le2w_m+m(I+v_2)-m\delta\xi\sin^2((c-1)h)
+       +Ch^2\sum_nM(E_n)+Cmh^4
+=mI-\kappa_2mh^2+o(mh^2).
+\tag{92.13}
+$$
+
+Errors are deterministic and uniform over every feasible protocol. This proves the upper bound on the supremum; replacing pathwise scores by unconditional mean scores would not establish it.
+
+For equality, measure the fixed four orbital occupations on every copy, and put $\mu_j=D((V,\beta,\alpha,V)\Vert\operatorname{diag}\tau_j)$. With $x=\sin^2\phi_j$,
+
+$$
+\mu_j-I_j(t_j)=-\beta\log(1-(1-A_j/B_j)x)
+                         -\alpha\log(1+(B_j/A_j-1)x).
+\tag{92.14}
+$$
+
+Its linear coefficient is $(\beta-\alpha e^{t_1})(1-e^{-t_1})$ for label $1$ and exactly zero for label $2$, at every $t_2$. Equations (92.3)–(92.4) imply
+
+$$
+\mu_1=I-c^2Ah^2+o(h^2),\qquad
+\mu_2=I-\kappa_2h^2+o(h^2),\qquad c^2A<\kappa_2.
+\tag{92.15}
+$$
+
+To check the signs, $K_1=(\beta-\alpha e^a)(1-e^{-a})>0$. For $f(t)=\delta(\xi-t)-[\beta+\alpha-\alpha e^t-\beta e^{-t}]$, $f(\xi)=f'(\xi)=0$ and $f''(t)=\alpha e^t+\beta e^{-t}>0$. Hence $A=f(a)>0$, while $A<\delta\xi$; (92.2) proves the final inequality in (92.15).
+
+Accept the single diagonal projection on words for which both classical log scores are at least $R$. Exact classical change of measure gives both costs at most $e^{-R}$. Uniform one-copy variance bound $V_*$ and Chebyshev give rejection at most $\varepsilon$ at $R=m\min_j\mu_j-\sqrt{2mV_*/\varepsilon}$. Since $\sqrt m=o(mh^2)$, this proves the causal equality. In particular causal optimal rejection at $mI-\gamma mh^2$ tends to one for $\gamma<\kappa_2$ and to zero for $\gamma>\kappa_2$; no boundary law is asserted.
+
+### 92.4. An actual collective PVM and its coefficient
+
+Measure the vacuum/single/double pattern, then Schur spin on its $l$ single slots. In the block $d=l-2r$, $0\le r\le\lfloor l/2\rfloor$, the carrier is $\operatorname{Sym}^d(\mathbb C^2)$ with multiplicity $v_{l,r}=\binom lr-\binom l{r-1}$. A middle matrix $M$ acts as $(\det M)^r\operatorname{Sym}^dM$ tensored with the multiplicity identity. Measure null-axis excitation $k=0,\ldots,d$ on that carrier. All these projections form one label-independent PVM. It includes entangled projections (for example the two-single-slot singlet); it acts on the original tensor carrier.
+
+For each individual pattern with counts $n_0,n_2,l$, its exact probabilities are
+
+$$
+\begin{aligned}
+p_C&=V^{n_0+n_2}v_{l,r}(\beta\alpha)^r\beta^{d-k}\alpha^k,\\
+q_{j,C}&=u_j^{n_0}w_j^{n_2}v_{l,r}(B_jA_j)^rF_{d,k}(M_j),\\
+F_{d,k}\!\begin{pmatrix}b'&x\\\bar x&a'\end{pmatrix}
+&=\sum_{v=0}^{\min(k,d-k)}\binom{d-k}{v}\binom{k}{v}
+(b')^{d-k-v}(a')^{k-v}|x|^{2v}.
+\end{aligned}
+\tag{92.16}
+$$
+
+The symmetric $k$ vector is the sum of all $\binom dk$ words with $k$ low letters, divided by $\sqrt{\binom dk}$. For each word, choosing $v$ swaps in each direction gives $\binom{d-k}{v}\binom{k}{v}$ words paired with it. Summing over the starting words and dividing by $\binom dk$ proves (92.16), with no further normalization factor. Complex off-diagonals contribute $|x|^{2v}$. Pattern aggregation only multiplies both probabilities by the same multinomial factor.
+
+For fixed integer $L$ and $k\le\min(L,d)$, uniform positive diagonal floors and (92.16) give
+
+$$
+\log F_{d,k}(M_j)=d\log b'_j+O_L(1+\log(m+1)),\qquad
+b'_j=B_j[1-(1-e^{-g_j(t_j)})\sin^2\phi_j].
+\tag{92.17}
+$$
+
+The $v=0$ term bounds $F/(b')^d$ below by a positive fixed-$L$ constant; the at most $L+1$ terms bound it above by $C_L(d+1)^L$.
+
+Under the null, conditional on the pattern and $d$, $k$ has the exact truncated geometric law with ratio $q=\alpha/\beta<1$. Thus $\mathbb P\{k>L\}\le q^{L+1}/(1-q)$ uniformly. The PVM refines the four occupation-count projections, with
+
+$$
+N_H=r+d-k,\quad N_L=r+k,\quad d=N_H-N_L+2k.
+$$
+
+Their marginal is exactly the multinomial law with masses $(V,\beta,\alpha,V)$, so $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$. Let $L_j^0$ be the zero-rotation score on these same counts; then $L_j^0=mI_j(t_j)+O_{\mathbb P}(\sqrt m)$ jointly for both labels. For the actual rotated PVM scores $L_j^{\rm spin}=\log(p_C/q_{j,C})$, (92.16)–(92.17) give on $k\le L$
+
+$$
+\begin{aligned}
+L_j^{\rm spin}
+&=L_j^0-d\log[1-(1-e^{-g_j(t_j)})\sin^2\phi_j]
+          +O_L(1+\log(m+1))\\
+&=mI-\delta(g_j-1+e^{-g_j})s_j^2mh^2+o_{\mathbb P}(mh^2).
+\end{aligned}
+\tag{92.18}
+$$
+
+The second line means that the probability of a deviation greater than $\eta mh^2$, intersected with $\{k\le L\}$, tends to zero for every $\eta>0$. Errors are $O(mh^4)$, $O(m|t_j-t_{j,*}|h^2)$, $O_{\mathbb P}(\sqrt m)$, $O_{\mathbb P}(\sqrt m h^2)$ and $O_L(\log m)$, all $o(mh^2)$; $mv_j=o(mh^2)$. No condition on $\sqrt m h^4$ is used.
+
+Choose fixed $L$ with geometric tail below $\varepsilon/4$. Accept on the PVM outcomes with $k\le L$ and both exact scores at least $R=mI-(\kappa_{\rm spin}+\eta)mh^2$. Each alternative cost is at most $e^{-R}$ by change of measure on this single PVM, and rejection is below $\varepsilon$ eventually. A deterministic decreasing choice $\eta_m\downarrow0$, chosen along sufficiently late rows, proves the collective lower bound in (92.5).
+
+Strictness follows from $0<g-1+e^{-g}<g$ for $g>0$, and the exact identity
+
+$$
+\delta(1-e^{-(\xi-a)})-K_1
+=\frac{(\beta-\alpha e^a)^2}{\beta e^a}>0.
+\tag{92.19}
+$$
+
+Indeed $\kappa_1^{\rm spin}<c^2A<\kappa_2$, while $0<\kappa_2^{\rm spin}<\kappa_2$. The actual collective projection therefore improves the optimal causal exponent by at least $(\kappa_2-\kappa_{\rm spin})mh^2+o(mh^2)$.
+
+### 92.5. The original common cut, both actual nulls, and provenance
+
+Delete the same bond $(N_m,N_m+1)$ in the reference and both actual input Hamiltonians, and compute ordinary Petz using that cut reference. For both actual cut nulls $\widehat\rho_k$ and returns $\widehat\tau_j$, the inherited uniform compact-chart estimates give
+
+$$
+\|\widehat\rho_k-\rho\|+\|\widehat\tau_j-\tau_j\|\le CB_m,
+\qquad B_m=o(m^{-1/2}),\qquad B_m=o(h_m^2).
+\tag{92.20}
+$$
+
+For every positive effect density $e$, faithfulness bounds the changes in its outcome probabilities by $CB_m\operatorname{Tr}e$, its log likelihood by $CB_m$, and the unperturbed log likelihood absolutely by $C$. Since $\int\operatorname{Tr}e=4$, uniformly over all POVMs and $k,j$,
+
+$$
+|D(P_{\widehat\rho_k}^E\Vert P_{\widehat\tau_j}^E)-d_j(E)|\le CB_m.
+\tag{92.21}
+$$
+
+The cut states remain gauge invariant. Apply (92.10)–(92.13) directly to their actual conditional likelihoods under either cut null. The bounds (92.7) gain $CB_m$, the history mixing bound gains $CB_m$, and the final exponent gains only $O(mB_m)=o(\sqrt m)=o(mh^2)$. Thus the causal converse holds under each actual null separately, with no tensor-total-variation estimate of order $mB_m$.
+
+For causal attainment put $P_k=\operatorname{diag}\widehat\rho_k$, $Q_j=\operatorname{diag}\widehat\tau_j$ and $\mu_{kj}=D(P_k\Vert Q_j)=\mu_j+O(B_m)$. Accept the one diagonal projection on
+
+$$
+\bigcup_{k=1,2}\ \bigcap_{j=1,2}
+\left\{\sum_{n=1}^m\log\frac{P_k(w_n)}{Q_j(w_n)}\ge R+\log2\right\}.
+\tag{92.22}
+$$
+
+Each branch costs at most $e^{-R}/2$ under either actual alternative. Under null $k$ its own branch has rejection at most $\varepsilon$ at $R=m\min_{k,j}\mu_{kj}-\sqrt{2mV_*/\varepsilon}-\log2$. This proves the cut causal equality with both nulls.
+
+For the collective construction, faithfulness gives
+
+$$
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,\qquad
+D(\widehat\rho_k\Vert\rho)=O(B_m^2),\qquad
+\sup_{0\le T\le I}|\operatorname{Tr}(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})T|
+\le C\sqrt m B_m=o(1).
+\tag{92.23}
+$$
+
+The entropy estimate follows from smoothness and the vanishing trace-one first variation; tensorization and Pinsker prove the final bound. Run the uncut collective projection with rejection at most $\varepsilon/2$ and lower its announced exponent by $CmB_m$. Tensor Loewner order gives both actual cut budgets, and (92.23) gives rejection at most $\varepsilon$ under each cut null eventually. The coefficient is unchanged. Equal cut nulls, exact cut Schur symmetry and $mB_m=o(1)$ are unnecessary. Exact cut entropies $U_{kj}=I+v_j+O(B_m)$ may replace the corresponding centers at this scale. Since $B_m=o(|h|)$, all leading order-$|h|$ commutators also survive the cut.
+
+The physical inverse, full Fock formula and uniform cut estimates retain the provenance of preceding-volume Proposition 2.1, §§5,13,23 and this continuation's §§87,89–91, including [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The Schur decomposition and geometric null excitation law are inherited from preceding-volume §23, with [Keyl–Werner](https://arxiv.org/abs/quant-ph/0102027v1); preceding-volume §46 already exhibits collective spin improvement over repeated orbital measurement in a different scaling. The geometric-mean framework remains attributed to [Mosonyi–Szilágyi–Weiner](https://arxiv.org/html/2011.04645v2#S4.SS1) and [Frenkel–Mosonyi–Vrana–Weiner](https://arxiv.org/html/2503.13379v5), with the earlier vanishing-angle model in [Ordinary Petz continuation X, §§783–788](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_X.md). The scoped literature and source searches recorded in §91.4 are reused; no new exhaustive novelty search is claimed. The additions here are the uniform general-POVM estimates, the seed-aware adaptive converse, the sharp causal coefficient, and the evaluated collective PVM bound for this exactly tuned supercritical family with both actual cut nulls. No arithmetic-mixture variance or mixture spectral theorem enters this section.
+
+The research proof was independently audited. Exact finite tensor-word checks verify the normalization in (92.16), and rational full-sector checks verify Schur probability normalization and multinomial count marginals. Those checks support the finite identities; the analytic arguments establish the asymptotic and physical conclusions. The unrestricted collective optimum and the boundary causal risk at $\gamma=\kappa_2$ remain outside the result.
+
+## 追加锚（本行以下为增补区）
