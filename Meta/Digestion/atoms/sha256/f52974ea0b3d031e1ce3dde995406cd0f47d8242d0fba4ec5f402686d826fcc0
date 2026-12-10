@@ -1,0 +1,4 @@
+## 68. The sharp private-randomized causal constant on the positive spectral ball
+
+This section resolves the randomized-constant question left open in §67. The input family, exact physical readouts and loss normalization are unchanged. Every input is fixed before the private seed. In the lower-bound argument the prior is sampled independently before that seed, and all random coins used by the algorithm are included in a seed sampled before any observation.
+

@@ -1,0 +1,47 @@
+### Censoring and sign confusion
+
+Define a censored version of the same policy. Just before it would make its first query with $y>Y_\epsilon$, stop and record a censor marker, without observing the proposed read. Ordinary stopping and completion remain distinguishable from censoring. Pad terminal histories with fixed constants to a horizon of $N$ stages. Include the seed and queried ages in the transcript. On uncensored completions the original and censored experiments agree exactly, and by (68.13) the mixture censoring probability is $O(\epsilon^{p/4})$.
+
+Let $\mathsf P_+$ and $\mathsf P_-$ be the censored transcript laws conditional on the two signs. Their seed marginals are identical. Consider a common prefix at which the policy permits another read. Let $W_{\rm prev}$ be its previous row span and
+
+$$
+W_{\rm new}=\operatorname{span}(W_{\rm prev},e),\qquad
+L_{\rm prev}=H\cap W_{\rm prev}^{\perp},\qquad
+g=P_{L_{\rm prev}}e.
+$$
+
+There are at most $N$ rows after adding this query and all have $y\leq Y_\epsilon$. Apply (68.2) to their polynomial $d_{\rm new}$, padded with $x=1$. Since $d_{\rm new}\perp W_{\rm new}$,
+
+$$
+\|P_{W_{\rm new}}u\|_2
+=\frac{R-m_\epsilon}{\sqrt M}\|P_{W_{\rm new}}C\|_2
+\leq C_N\epsilon Y_\epsilon.                           \tag{68.14}
+$$
+
+Also $g\in W_{\rm new}$, because
+$g=e-P_{W_{\rm prev}}e$.
+
+By (68.11), the two predictive laws for the next centered scalar have equal variance $\sigma^2\|g\|_2^2$ and means differing by $2g\cdot u$. For $g\neq0$, their conditional KL divergence is
+
+$$
+\frac{2(g\cdot u)^2}{\sigma^2\|g\|_2^2}
+\leq C_N\left(\frac{\epsilon Y_\epsilon}{\sigma}\right)^2.
+                                                               \tag{68.15}
+$$
+
+For $g=0$, both laws are the identical point mass at the known observation. Stops, censor markers and padding are identical deterministic kernels at a common prefix.
+
+Induction shows mutual absolute continuity of all finite-prefix laws, using the equal positive Gaussian variances or the identical point masses at each stage. The conditional KL chain rule thus applies. At every fixed seed, sum (68.15) over at most $N$ reads, then integrate over the identical seed distribution. Pinsker's inequality gives
+
+$$
+\begin{aligned}
+\operatorname{KL}(\mathsf P_+\|\mathsf P_-)
+&\leq C_N\left(\frac{\epsilon Y_\epsilon}{\sigma}\right)^2,\\
+\operatorname{TV}(\mathsf P_+,\mathsf P_-)
+&\leq C_N\frac{\epsilon Y_\epsilon}{\sigma}
+=O(\epsilon^{1/8})=o(1).
+\end{aligned}                                         \tag{68.16}
+$$
+
+The bound contains no inverse spacing between ages. It remains valid for arbitrarily close nodes, exact branching and repeated queries. The truncated prior has not been used in this Gaussian conditioning or KL argument.
+

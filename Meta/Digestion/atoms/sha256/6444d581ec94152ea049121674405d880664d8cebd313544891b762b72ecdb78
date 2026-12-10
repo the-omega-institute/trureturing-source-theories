@@ -1,0 +1,69 @@
+### One physical prior and its auxiliary Gaussian experiment
+
+Fix $p\in\{1,2\}$. The deterministic construction supplied later gives an upper bound $O(\epsilon^{pD})$. It is therefore enough for the lower bound to consider sequences of strategies with
+
+$$
+\sup_{w\in\mathcal B}
+ \mathbb E_\xi|\widehat Q-Q(w)|^p\leq C_0\epsilon^{pD}. \tag{68.8}
+$$
+
+Approximate minimizers satisfy this with a fixed $C_0$. Existence of an optimal strategy is unnecessary.
+
+For all sufficiently small $\epsilon$, set
+
+$$
+m_\epsilon=\epsilon^{1/4},\qquad
+\sigma=\epsilon^{1/2},\qquad
+u=(R-m_\epsilon)\frac C{\sqrt M}.
+$$
+
+Let $S$ be a fair sign and let $Z$ be an independent standard isotropic Gaussian on the $D$-dimensional space $H$. Both are independent of the algorithm's private seed. Define
+
+$$
+v=Su+\sigma Z,\qquad w=w_*+v,\qquad
+E_\epsilon=\{\|Z\|_2\leq\epsilon^{-1/4}\}.
+$$
+
+The physical prior is the law conditioned on $E_\epsilon$. On that event
+
+$$
+\|v\|_2\leq R-\epsilon^{1/4}
+             +\epsilon^{1/2}\epsilon^{-1/4}=R.
+$$
+
+It is thus a prior over actual positive physical instances. It is sampled independently before the private seed. Conditioning does not change the fair sign or seed independence.
+
+Temporarily use the unconditioned Gaussian mixture as an auxiliary linear experiment. On vectors outside $\mathcal B$ only the algebraic readings $b(x)\cdot(w_*+v)$ and the affine target $a\cdot(w_*+v)$ are used. No physical network is asserted there. A Borel causal policy is interpreted on all real readout histories. If originally specified only on feasible histories, it can be extended with a fixed legal continuation, preserving its physical behavior. Feasibility of a finite prefix is Borel: the linear constraints in the compact ball are feasible precisely when their minimum-norm centered solution is consistent and has norm at most $R$.
+
+Clip the scalar terminal estimate to $I_\epsilon$. This does not increase physical loss. For every auxiliary draw and every policy,
+
+$$
+|\widehat Q-a\cdot(w_*+Su+\sigma Z)|^p
+\leq C_N(1+\|Z\|_2)^p.
+$$
+
+Finite-dimensional Gaussian tails give, for some fixed $c,C>0$,
+
+$$
+\mathbb E[(1+\|Z\|_2)^p\mathbf1_{E_\epsilon^c}]
++\mathbb P(E_\epsilon^c)
+\leq C e^{-c\epsilon^{-1/2}}.                           \tag{68.9}
+$$
+
+If $B_p$ and $B_p^{\rm tr}$ denote the unconditioned and conditioned Bayes losses of this clipped policy, respectively, then
+
+$$
+B_p=\mathbb P(E_\epsilon)B_p^{\rm tr}
+       +\mathbb E[\text{loss}\,\mathbf1_{E_\epsilon^c}].
+$$
+
+On the physical event the clipped loss is bounded uniformly. Hence
+
+$$
+|B_p-B_p^{\rm tr}|
+\leq C e^{-c\epsilon^{-1/2}}
+=o(\epsilon^L)\quad\text{for every fixed }L.             \tag{68.10}
+$$
+
+The estimate is uniform in policies and seeds. In particular (68.8) implies $B_p=O(\epsilon^{pD})$.
+

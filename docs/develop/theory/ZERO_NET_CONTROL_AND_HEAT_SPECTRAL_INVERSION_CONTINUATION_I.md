@@ -695,3 +695,709 @@ $$
 This applies to $Q$ and, by the inversion separation on the same physical interval as in §81, to $K$. The deterministic attaining design is an admissible randomized strategy and gives the squared upper bound with leading constant $R^2b^2/M$. The exact effect of randomizing the ages remains open. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 68. The sharp private-randomized causal constant on the positive spectral ball
+
+This section resolves the randomized-constant question left open in §67. The input family, exact physical readouts and loss normalization are unchanged. Every input is fixed before the private seed. In the lower-bound argument the prior is sampled independently before that seed, and all random coins used by the algorithm are included in a seed sampled before any observation.
+
+**Theorem 68.1 (Full causal randomization does not improve the leading constant).** Fix $N\geq1$, and put
+
+$$
+q=2N+2,\qquad D=q-1=2N+1,\qquad n=q+2,\qquad
+R=\frac1{2q},\qquad \gamma=1-\frac1{4n}.
+$$
+
+For $0<\epsilon\leq1/(4nD)$, use the actual labelled complete-network family of Passive Metric Graph Diffusion §81 and §67, with known poles
+$\lambda_j=1+j\epsilon$, $0\leq j\leq D$, and spectral weights
+
+$$
+\mathcal B=\{w_*+v:v\in H,\ \|v\|_2\leq R\},\qquad
+w_*=\frac1q\mathbf1,\qquad H=\mathbf1^\perp\subset\mathbb R^q.
+$$
+
+Every vertex mass is one. The network has no grounds, every conductance is at least $3/(4n)$, and its exact spectral gap is $\gamma$. The spectral weights satisfy $w_j\geq1/(2q)>0$.
+
+A strategy may use an arbitrary private seed, arbitrary Borel causal choices of positive finite ages, repetitions, early stopping and arbitrary Borel terminal estimation, with at most $N$ full two-port heat reads on each run. The seed is independent of the input and sampled before observations. There is no upper bound on the allowed ages. All later algorithmic randomness may be encoded in the initial seed.
+
+Write
+
+$$
+a_j=(1+j\epsilon)^{-1},\qquad
+Q(w)=a\cdot w,\qquad
+K(w)=\frac{V}{Q(w)},\qquad
+V=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix},
+\qquad \|V\|_F=1.
+$$
+
+For $p\in\{1,2\}$, define
+
+$$
+\mathfrak M_{Q,p}(\epsilon)
+=\inf_{\mathcal A}\sup_{w\in\mathcal B}
+ \mathbb E_\xi|\widehat Q_{\mathcal A}(w,\xi)-Q(w)|^p,
+$$
+
+and define $\mathfrak M_{K,p}$ by replacing the scalar loss with
+$\|\widehat K_{\mathcal A}-K(w)\|_F^p$. The supremum is over fixed physical inputs, and the expectation is over the independent private seed $\xi$.
+
+For each fixed $N$, as $\epsilon\downarrow0$,
+
+$$
+\boxed{\quad
+\mathfrak M_{Q,p}(\epsilon)
+=\mathfrak M_{K,p}(\epsilon)(1+o(1))
+=\left(\frac{R\,N!(N+1)!}
+ {\sqrt{\binom{4N+2}{2N+1}}}\right)^p
+ \epsilon^{p(2N+1)}(1+o(1)).
+\quad}
+$$
+
+A deterministic fixed-age design with positive coefficients on its normalized physical readings attains the constant, with final clipping permitted. Thus private causal randomization improves neither leading constant.
+
+**Proof.** All constants below may depend on the fixed $N$, and none depends on the strategy, the realized ages or their separation.
+
+### The physical experiment and its exact scalar reduction
+
+For completeness the physical family can be realized directly. In $\mathbb R^n$, let
+
+$$
+z=n^{-1/2}\mathbf1,\qquad
+e=(1,-1,0,\ldots,0)/\sqrt2.
+$$
+
+Let $s$ have its two port entries equal to $\sqrt{q/(2n)}$ and its $q$ hidden entries equal to $-\sqrt{2/(qn)}$. Then $z,s,e$ are orthonormal. Choose a fixed orthonormal frame $E$ for $\{z,s\}^{\perp}$ whose first column is $e$. For $w\in\mathcal B$, put
+
+$$
+h_w=(\sqrt{w_j})_{j=0}^D,\qquad
+b_w=e_1-h_w,\qquad
+U_w=I-\frac{2b_wb_w^{\mathsf T}}{b_w^{\mathsf T}b_w},
+$$
+
+and
+
+$$
+L_w=\gamma ss^{\mathsf T}
+ +EU_w\operatorname{diag}(\lambda_0,\ldots,\lambda_D)
+ U_w^{\mathsf T}E^{\mathsf T}.
+$$
+
+Here $e_1$ is the first coordinate vector of $\mathbb R^q$. Positivity of all $w_j$ implies $b_w\neq0$, and the Householder formula gives $U_we_1=h_w$. The spectrum of $L_w$ is
+
+$$
+\{0,\gamma,\lambda_0,\ldots,\lambda_D\}.
+$$
+
+Moreover
+
+$$
+\|L_w-(I-zz^{\mathsf T})\|_{\rm op}
+\leq\frac1{4n}.
+$$
+
+Every off-diagonal entry is consequently at most $-3/(4n)$, and $L_w\mathbf1=0$. Thus $L_w$ is the Laplacian of the asserted labelled complete conductance network with unit vertex masses and no grounds.
+
+Let $J$ insert the two labelled ports, and let $O$ be the two-by-two all-ones matrix. The columns of $E$ other than its first have zero port entries. Spectral calculus therefore gives the full physical heat matrix
+
+$$
+\mathcal H_w(t)=J^{\mathsf T}e^{-tL_w}J
+=\frac On+\frac q{2n}e^{-\gamma t}O+F_w(t)V,
+\qquad
+F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t}.
+$$
+
+Since $\langle V,O\rangle_F=0$ and $\|V\|_F=1$, its sole unknown scalar is exactly $F_w(t)=\langle V,\mathcal H_w(t)\rangle_F$. At a chosen positive finite $t$, multiplying this scalar by $e^t$ gives
+
+$$
+b(x)\cdot w,\qquad b(x)=(1,x,\ldots,x^D),\qquad
+x=e^{-\epsilon t}\in(0,1).
+$$
+
+Conversely that scalar and the known age determine the full matrix. The mass reading $b(1)\cdot w=1$ is known without a query.
+
+The normalized balanced current is $e$. Its DC dissipation is
+$e^{\mathsf T}L_w^\dagger e=\sum_jw_j/\lambda_j=Q(w)$.
+The hidden principal block is positive definite, and its two-port Schur complement is $K(w)=V/Q(w)$. In particular
+
+$$
+I_\epsilon:=\left[\frac1{1+D\epsilon},1\right]
+$$
+
+contains every physical $Q(w)$. This verifies the actual experiment and the current normalization used in the theorem.
+
+### A uniform polynomial bound, including large ages
+
+Let $C$ be the coefficient vector, in ascending powers, of
+$(X-1)^D$, and set
+
+$$
+M=\|C\|_2^2=\sum_{j=0}^D\binom Dj^2=\binom{2D}{D}.
+$$
+
+For any list of $k\leq N$ actual nodes, append $N-k$ copies of $1$. This padding uses known mass and does not add a physical query. Put
+
+$$
+y_i=\frac{1-x_i}{\epsilon},\qquad
+Y=\max_{1\leq i\leq N}y_i,\qquad
+d=\operatorname{coeff}\left[(X-1)\prod_{i=1}^N(X-x_i)^2\right].
+$$
+
+When no read was made all padded $y_i$ are zero. Let
+
+$$
+e(x)=P_Hb(x),\qquad
+W=\operatorname{span}\{e(x_i):i\text{ is an actual read}\},
+\qquad L=H\cap W^\perp,\qquad r=P_La.
+$$
+
+The polynomial defining $d$ vanishes at $1$ and at every observed node, so $d\in L$. Its roots all lie in $[0,1]$, and the modulus of each coefficient is an elementary symmetric function of those roots. Consequently
+
+$$
+\|d\|_2\leq\sqrt M.                                      \tag{68.1}
+$$
+
+Replacing its $2N$ roots $x_i$, counted twice, by $1$ one at a time also gives
+
+$$
+\|d-C\|_2\leq C_N\sum_{i=1}^N(1-x_i)
+\leq C'_N\epsilon Y.                                    \tag{68.2}
+$$
+
+Indeed changing a single root from $x$ to $1$ changes the polynomial by $(1-x)$ times a monic polynomial of degree $D-1$ whose roots are in $[0,1]$. Its coefficient norm is uniformly bounded. This argument requires neither distinct nodes nor a lower bound on their separation.
+
+Introduce the probability measure
+
+$$
+\mu_\epsilon(dx)=\epsilon^{-1}x^{\epsilon^{-1}-1}\,dx
+\quad\text{on }(0,1),
+$$
+
+whose $j$th moment is $a_j$, and the positive monic minimum
+
+$$
+b_\epsilon
+=\min_{\substack{P\text{ monic}\\\deg P=N}}
+ \int_0^1(1-x)P(x)^2\,\mu_\epsilon(dx).
+$$
+
+Then
+
+$$
+-a\cdot d
+=\int_0^1(1-x)\prod_{i=1}^N(x-x_i)^2\,\mu_\epsilon(dx)
+\geq b_\epsilon.                                       \tag{68.3}
+$$
+
+The sign in this formula will be used below.
+
+Here is the exact normalization of the minimum. With $A=1/\epsilon$, let
+
+$$
+\rho(x)=x^{A-1}(1-x),\quad
+g_N(x)=x^{A+N-1}(1-x)^{N+1},\quad
+\kappa_N=(-1)^N\frac{\Gamma(A+2N+1)}{\Gamma(A+N+1)}.
+$$
+
+The polynomial
+
+$$
+P_N^{(A)}(x)=\frac{g_N^{(N)}(x)}{\kappa_N\rho(x)}
+$$
+
+is monic of degree $N$. Integrating by parts $N$ times proves that it is orthogonal to all lower-degree polynomials for $\rho(x)\,dx$. All boundary terms vanish since the derivatives of $g_N$ of order at most $N-1$ vanish at both endpoints. Orthogonality identifies it as the unique monic minimizer. A further integration by parts gives
+
+$$
+\begin{aligned}
+b_\epsilon
+&=A\int_0^1\rho(x)P_N^{(A)}(x)^2\,dx\\
+&=\frac{A(-1)^NN!}{\kappa_N}\int_0^1g_N(x)\,dx\\
+&=\frac{A\,N!(N+1)!\Gamma(A+N)\Gamma(A+N+1)}
+ {(A+2N+1)\Gamma(A+2N+1)^2}\\
+&=\frac{N!(N+1)!\epsilon^D}
+ {(1+N\epsilon)(1+(2N+1)\epsilon)
+  \prod_{j=N+1}^{2N}(1+j\epsilon)^2}.
+\end{aligned}                                         \tag{68.4}
+$$
+
+In particular, with $b=N!(N+1)!$,
+
+$$
+b_\epsilon=b\epsilon^D(1+o(1)).                         \tag{68.5}
+$$
+
+
+We need an additional uniform bound when some ages are large. Let $\nu_\epsilon$ be the pushforward under $y=(1-x)/\epsilon$ of
+$\epsilon^{-1}(1-x)\mu_\epsilon(dx)$. For every integer $m\geq0$,
+
+$$
+\int y^m\,\nu_\epsilon(dy)
+=\frac{(m+1)!}{\prod_{j=1}^{m+1}(1+j\epsilon)}.           \tag{68.6}
+$$
+
+This follows from the beta integral. Thus the moment Gram matrix through degree $N$ converges to that for $y e^{-y}\,dy$, which is positive definite because the integral of a nonzero polynomial square is strictly positive. Its smallest eigenvalue is bounded below for all sufficiently small $\epsilon$.
+
+Write $p_y(y)=\prod_i(y-y_i)$. Changing variables in (68.3) gives
+
+$$
+-a\cdot d=\epsilon^D\int p_y(y)^2\,\nu_\epsilon(dy).
+$$
+
+The leading two coefficients of $p_y$ are $1$ and
+$-\sum_i y_i$. Since all $y_i\geq0$, uniform Gram positivity yields
+
+$$
+-a\cdot d\geq c_N\epsilon^D(1+Y^2),
+\qquad
+\|r\|_2\geq c'_N\epsilon^D(1+Y^2).                     \tag{68.7}
+$$
+
+For the second inequality use $d\in L$, $a\cdot d=r\cdot d$, and (68.1). These statements hold for every realized list, including lists chosen causally from prior readouts.
+
+### One physical prior and its auxiliary Gaussian experiment
+
+Fix $p\in\{1,2\}$. The deterministic construction supplied later gives an upper bound $O(\epsilon^{pD})$. It is therefore enough for the lower bound to consider sequences of strategies with
+
+$$
+\sup_{w\in\mathcal B}
+ \mathbb E_\xi|\widehat Q-Q(w)|^p\leq C_0\epsilon^{pD}. \tag{68.8}
+$$
+
+Approximate minimizers satisfy this with a fixed $C_0$. Existence of an optimal strategy is unnecessary.
+
+For all sufficiently small $\epsilon$, set
+
+$$
+m_\epsilon=\epsilon^{1/4},\qquad
+\sigma=\epsilon^{1/2},\qquad
+u=(R-m_\epsilon)\frac C{\sqrt M}.
+$$
+
+Let $S$ be a fair sign and let $Z$ be an independent standard isotropic Gaussian on the $D$-dimensional space $H$. Both are independent of the algorithm's private seed. Define
+
+$$
+v=Su+\sigma Z,\qquad w=w_*+v,\qquad
+E_\epsilon=\{\|Z\|_2\leq\epsilon^{-1/4}\}.
+$$
+
+The physical prior is the law conditioned on $E_\epsilon$. On that event
+
+$$
+\|v\|_2\leq R-\epsilon^{1/4}
+             +\epsilon^{1/2}\epsilon^{-1/4}=R.
+$$
+
+It is thus a prior over actual positive physical instances. It is sampled independently before the private seed. Conditioning does not change the fair sign or seed independence.
+
+Temporarily use the unconditioned Gaussian mixture as an auxiliary linear experiment. On vectors outside $\mathcal B$ only the algebraic readings $b(x)\cdot(w_*+v)$ and the affine target $a\cdot(w_*+v)$ are used. No physical network is asserted there. A Borel causal policy is interpreted on all real readout histories. If originally specified only on feasible histories, it can be extended with a fixed legal continuation, preserving its physical behavior. Feasibility of a finite prefix is Borel: the linear constraints in the compact ball are feasible precisely when their minimum-norm centered solution is consistent and has norm at most $R$.
+
+Clip the scalar terminal estimate to $I_\epsilon$. This does not increase physical loss. For every auxiliary draw and every policy,
+
+$$
+|\widehat Q-a\cdot(w_*+Su+\sigma Z)|^p
+\leq C_N(1+\|Z\|_2)^p.
+$$
+
+Finite-dimensional Gaussian tails give, for some fixed $c,C>0$,
+
+$$
+\mathbb E[(1+\|Z\|_2)^p\mathbf1_{E_\epsilon^c}]
++\mathbb P(E_\epsilon^c)
+\leq C e^{-c\epsilon^{-1/2}}.                           \tag{68.9}
+$$
+
+If $B_p$ and $B_p^{\rm tr}$ denote the unconditioned and conditioned Bayes losses of this clipped policy, respectively, then
+
+$$
+B_p=\mathbb P(E_\epsilon)B_p^{\rm tr}
+       +\mathbb E[\text{loss}\,\mathbf1_{E_\epsilon^c}].
+$$
+
+On the physical event the clipped loss is bounded uniformly. Hence
+
+$$
+|B_p-B_p^{\rm tr}|
+\leq C e^{-c\epsilon^{-1/2}}
+=o(\epsilon^L)\quad\text{for every fixed }L.             \tag{68.10}
+$$
+
+The estimate is uniform in policies and seeds. In particular (68.8) implies $B_p=O(\epsilon^{pD})$.
+
+### Exact conditioning for adaptive Gaussian reads
+
+Fix the seed for the moment. Center and normalize each observed scalar so it is $e(x)\cdot v$, where $e(x)=P_Hb(x)$. At any reached history, let $W$ be the span of observed rows and $L=H\cap W^\perp$. The readings determine a unique $v_{\rm obs}\in W$ with those row values, the minimum-norm solution of their linear constraints.
+
+For either sign $s$, the exact conditional law is
+
+$$
+\mathcal L(v\mid S=s,\text{history},\xi)
+=
+\mathcal N_H\!\left(v_{\rm obs}+sP_Lu,\ \sigma^2P_L\right).
+                                                               \tag{68.11}
+$$
+
+This formula remains valid for Borel adaptive policies and at their stopping times.
+
+To verify it, the empty history has $W=\{0\}$, $L=H$ and the asserted initial law. At a conditioned history the next row $e$ is already fixed. Put $g=P_Le$. If $g\neq0$, the new scalar is a linear observation of the Gaussian in (68.11). Conditioning removes the component of variance along $g$, leaving covariance
+$\sigma^2P_{L\cap g^\perp}$. If its observed value is $z$, the new minimum-norm solution is
+
+$$
+v_{\rm obs,new}
+=v_{\rm obs}
++\frac{z-e\cdot v_{\rm obs}}{\|g\|_2^2}g.
+$$
+
+The conditional mean is precisely
+
+$$
+v_{\rm obs,new}+sP_{L\cap g^\perp}u.
+$$
+
+If $g=0$, the observation is already determined and the law is unchanged. This proves (68.11) by induction. The row selection, a stop decision or a censor marker is a function of the conditioned history and seed, and imposes no additional constraint along its affine fiber. Repeated and dependent rows fall under $g=0$. Projections and minimum-norm solutions are Borel functions of the finite row matrix, so these formulas specify measurable conditional kernels.
+
+This is a statement about conditional kernels almost everywhere under each sign law. It does not assume Gaussian conditioning at arbitrary null histories. Nor does it treat adaptive rows as independent of the unknown vector.
+
+At the final original transcript, put $r=P_La$. Formula (68.11) gives
+
+$$
+\operatorname{Var}(Q\mid S,\text{transcript},\xi)
+=\sigma^2\|r\|_2^2.
+$$
+
+The best absolute loss for a one-dimensional Gaussian of standard deviation $\tau$ is $\sqrt{2/\pi}\tau$, attained at its mean, and its best squared loss is $\tau^2$. Even an estimator given the sign therefore has conditional loss at least
+
+$$
+k_p\sigma^p\|r\|_2^p,\qquad
+k_1=\sqrt{2/\pi},\quad k_2=1.
+$$
+
+The actual estimator has no more information. Since its auxiliary Bayes loss is $O(\epsilon^{pD})$,
+
+$$
+\mathbb E\|r\|_2^p
+\leq C\frac{\epsilon^{pD}}{\sigma^p}.                    \tag{68.12}
+$$
+
+All expectations here and below include sign, Gaussian and seed unless another law is specified.
+
+### Large ages have small probability under this same prior
+
+Set
+
+$$
+Y_\epsilon=\epsilon^{-3/8}.
+$$
+
+For the original policy let $Y_{\max}$ be the largest realized $y$, with value zero for no reads. Apply the pathwise bound (68.7) inside (68.12). It follows that
+
+$$
+\begin{aligned}
+\mathbb P\{Y_{\max}>Y_\epsilon\}
+&\leq\frac{C}{\sigma^p(1+Y_\epsilon^2)^p}\\
+&=O(\epsilon^{p/4}).
+\end{aligned}                                         \tag{68.13}
+$$
+
+This is the unconditioned Gaussian sign mixture that will also be used for sign confusion. It is not a probability estimate imported from another prior. In particular no independence between realized ages and earlier readouts has been assumed.
+
+### Censoring and sign confusion
+
+Define a censored version of the same policy. Just before it would make its first query with $y>Y_\epsilon$, stop and record a censor marker, without observing the proposed read. Ordinary stopping and completion remain distinguishable from censoring. Pad terminal histories with fixed constants to a horizon of $N$ stages. Include the seed and queried ages in the transcript. On uncensored completions the original and censored experiments agree exactly, and by (68.13) the mixture censoring probability is $O(\epsilon^{p/4})$.
+
+Let $\mathsf P_+$ and $\mathsf P_-$ be the censored transcript laws conditional on the two signs. Their seed marginals are identical. Consider a common prefix at which the policy permits another read. Let $W_{\rm prev}$ be its previous row span and
+
+$$
+W_{\rm new}=\operatorname{span}(W_{\rm prev},e),\qquad
+L_{\rm prev}=H\cap W_{\rm prev}^{\perp},\qquad
+g=P_{L_{\rm prev}}e.
+$$
+
+There are at most $N$ rows after adding this query and all have $y\leq Y_\epsilon$. Apply (68.2) to their polynomial $d_{\rm new}$, padded with $x=1$. Since $d_{\rm new}\perp W_{\rm new}$,
+
+$$
+\|P_{W_{\rm new}}u\|_2
+=\frac{R-m_\epsilon}{\sqrt M}\|P_{W_{\rm new}}C\|_2
+\leq C_N\epsilon Y_\epsilon.                           \tag{68.14}
+$$
+
+Also $g\in W_{\rm new}$, because
+$g=e-P_{W_{\rm prev}}e$.
+
+By (68.11), the two predictive laws for the next centered scalar have equal variance $\sigma^2\|g\|_2^2$ and means differing by $2g\cdot u$. For $g\neq0$, their conditional KL divergence is
+
+$$
+\frac{2(g\cdot u)^2}{\sigma^2\|g\|_2^2}
+\leq C_N\left(\frac{\epsilon Y_\epsilon}{\sigma}\right)^2.
+                                                               \tag{68.15}
+$$
+
+For $g=0$, both laws are the identical point mass at the known observation. Stops, censor markers and padding are identical deterministic kernels at a common prefix.
+
+Induction shows mutual absolute continuity of all finite-prefix laws, using the equal positive Gaussian variances or the identical point masses at each stage. The conditional KL chain rule thus applies. At every fixed seed, sum (68.15) over at most $N$ reads, then integrate over the identical seed distribution. Pinsker's inequality gives
+
+$$
+\begin{aligned}
+\operatorname{KL}(\mathsf P_+\|\mathsf P_-)
+&\leq C_N\left(\frac{\epsilon Y_\epsilon}{\sigma}\right)^2,\\
+\operatorname{TV}(\mathsf P_+,\mathsf P_-)
+&\leq C_N\frac{\epsilon Y_\epsilon}{\sigma}
+=O(\epsilon^{1/8})=o(1).
+\end{aligned}                                         \tag{68.16}
+$$
+
+The bound contains no inverse spacing between ages. It remains valid for arbitrarily close nodes, exact branching and repeated queries. The truncated prior has not been used in this Gaussian conditioning or KL argument.
+
+### Sharp residual alignment on common transcripts
+
+Consider an uncensored completed transcript, and use its original final $W,L,r,v_{\rm obs}$ and polynomial $d$. By (68.11) the two conditional target means are
+
+$$
+m_s=a\cdot w_*+a\cdot v_{\rm obs}+s h,\qquad
+h=\frac{R-m_\epsilon}{\sqrt M}\,r\cdot C.
+$$
+
+Since $d\in L$, (68.2) and the sign in (68.3) imply
+
+$$
+\begin{aligned}
+|h|
+&=\frac{R-m_\epsilon}{\sqrt M}|r\cdot C|\\
+&\geq\frac{R-m_\epsilon}{\sqrt M}
+ \bigl(b_\epsilon-C_N\epsilon Y_\epsilon\|r\|_2\bigr).
+\end{aligned}                                         \tag{68.17}
+$$
+
+Indeed $r\cdot d=a\cdot d\leq-b_\epsilon$, and the error in replacing $d$ by $C$ is at most $\|r\|_2\|d-C\|_2$. This supplies the required alignment with the fixed prior direction $C$.
+
+Choose the constant $C_N$ in (68.17), and define, on original terminal transcripts,
+
+$$
+B_\epsilon
+=\frac{C_N\epsilon Y_\epsilon\|r\|_2}{\epsilon^D}.
+$$
+
+Equation (68.12) gives
+
+$$
+\|B_\epsilon\|_{L^p}
+\leq C_N\frac{\epsilon Y_\epsilon}{\sigma}
+=O(\epsilon^{1/8}).
+$$
+
+Consequently
+
+$$
+\mathbb P\{B_\epsilon>\epsilon^{1/16}\}
+=O(\epsilon^{p/16}).                                   \tag{68.18}
+$$
+
+Let $G_\epsilon$ be the set of censored transcripts that are uncensored completions and satisfy $B_\epsilon\leq\epsilon^{1/16}$. On that set $B_\epsilon$ is a function of the observed rows, so its definition is common to both signs. Original and censored probabilities agree on these completions. If
+$\bar{\mathsf P}=(\mathsf P_++\mathsf P_-)/2$, then (68.13) and (68.18) imply
+
+$$
+\bar{\mathsf P}(G_\epsilon)=1-o(1).
+$$
+
+Moreover (68.17) gives, everywhere on this set,
+
+$$
+|h|\geq H_\epsilon
+:=\frac{R-m_\epsilon}{\sqrt M}
+ \bigl(b_\epsilon-\epsilon^{1/16}\epsilon^D\bigr)
+=\frac{R b_\epsilon}{\sqrt M}(1-o(1)).                 \tag{68.19}
+$$
+
+The expression in parentheses is positive for all sufficiently small $\epsilon$, by (68.5).
+
+Let $\Lambda$ be the common part of the two censored laws: relative to $\mathsf P_++\mathsf P_-$, its density is the minimum of their two densities. With total variation defined as half the $L^1$ density difference,
+
+$$
+\Lambda(G_\epsilon)
+\geq\bar{\mathsf P}(G_\epsilon)
+      -\operatorname{TV}(\mathsf P_+,\mathsf P_-)
+=1-o(1).                                               \tag{68.20}
+$$
+
+On uncensored completed histories the original and censored joint laws, including the latent vector, have identical restrictions. Thus (68.11) gives the conditional target means for the original loss on this common set.
+
+The terminal output $z$ is the same function of a seed-inclusive common transcript under either sign. Conditional Jensen gives
+
+$$
+\mathbb E[|z-Q|^p\mid S=s,\text{transcript}]
+\geq |z-m_s|^p.
+$$
+
+For any real $z,m_+,m_-$ and $p=1,2$,
+
+$$
+\frac{|z-m_+|^p+|z-m_-|^p}{2}
+\geq\left|\frac{m_+-m_-}{2}\right|^p
+=|h|^p.                                                \tag{68.21}
+$$
+
+This follows from convexity, applying it to $z-m_+$ and $m_--z$. The factor is the $p$th power of the half-separation. For squared loss it is one quarter of the squared full separation.
+
+Restrict the original unconditioned Bayes loss to these completions, dominate each sign law from below by $\Lambda$, and use (68.19)–(68.21). This yields
+
+$$
+B_p\geq
+ \frac12\int_{G_\epsilon}
+       (|z-m_+|^p+|z-m_-|^p)\,d\Lambda
+\geq H_\epsilon^p\Lambda(G_\epsilon)
+=\left(\frac{R b_\epsilon}{\sqrt M}\right)^p(1-o(1)).
+                                                               \tag{68.22}
+$$
+
+There is no further factor of two from the sign probabilities or the common part. The tail comparison (68.10) transfers (68.22) to the physical truncated prior. That prior is independent of and sampled before the seed, so its Bayes loss is at most the supremum of the expected losses over fixed physical inputs.
+
+It follows that every sequence satisfying (68.8) has physical worst-input risk at least
+
+$$
+\left(\frac{Rb}{\sqrt M}\right)^p\epsilon^{pD}(1-o(1)).
+                                                               \tag{68.23}
+$$
+
+For complete minimax quantifiers, along any sequence $\epsilon_\ell\downarrow0$ select a strategy within $\epsilon_\ell^{pD+1}$ of the infimum. The forthcoming upper bound gives (68.8), and (68.23) yields the desired liminf. Thus no exact optimizer, fixed age cap or seedwise choice of hard input is required.
+
+### The matching positive fixed design
+
+We reproduce the attaining construction to make the upper constant explicit. Let $P_N(y)$ be the monic polynomial orthogonal to all polynomials of degree less than $N$ for $y e^{-y}\,dy$ on $(0,\infty)$. It has the Rodrigues formula
+
+$$
+P_N(y)=(-1)^Ny^{-1}e^y
+ \frac{d^N}{dy^N}(y^{N+1}e^{-y}).
+$$
+
+It is monic, and integration by parts proves orthogonality, with all boundary terms zero. Since $P_N-y^N$ has degree less than $N$,
+
+$$
+\begin{aligned}
+\int_0^\infty yP_N(y)^2e^{-y}\,dy
+&=\int_0^\infty yP_N(y)y^Ne^{-y}\,dy\\
+&=N!\int_0^\infty y^{N+1}e^{-y}\,dy\\
+&=N!(N+1)!=b.
+\end{aligned}                                         \tag{68.24}
+$$
+
+The roots $r_1,\ldots,r_N$ are positive and distinct. Indeed, if fewer than $N$ roots changed sign inside $(0,\infty)$, multiply $P_N$ by the product of those sign-changing factors. The product has one sign throughout that interval and nonzero weighted integral, contradicting orthogonality to the lower-degree multiplier. Thus there are $N$ distinct simple roots in that interval.
+
+Take the nodes $r_0=0,r_1,\ldots,r_N$, their degree-$N$ Lagrange polynomials $\ell_i$, and weights
+
+$$
+\omega_i^0=\int_0^\infty\ell_i(y)e^{-y}\,dy.
+$$
+
+This quadrature is exact through degree $2N$. To see this, divide any polynomial of degree at most $2N$ by $yP_N(y)$. The quotient has degree at most $N-1$ and its divided term has zero integral by orthogonality. That term also vanishes at the nodes. The remaining polynomial has degree at most $N$, so its integral equals the interpolatory quadrature. Applying this exactness to $\ell_i^2$ shows
+
+$$
+\omega_i^0=\int_0^\infty\ell_i(y)^2e^{-y}\,dy>0.
+$$
+
+Finally $yP_N(y)^2$ is monic of degree $D$ and vanishes at all nodes. Equation (68.24) and lower-degree exactness imply the exact $D$th-moment defect
+
+$$
+D!-\sum_{i=0}^N\omega_i^0r_i^D=b.                      \tag{68.25}
+$$
+
+
+For $\epsilon>0$ seek real weights $\omega_0,\ldots,\omega_N$, free nodes $y_1,\ldots,y_N$, and a scalar $\alpha$, with $y_0=0$, such that, with $x_i=1-\epsilon y_i$,
+
+$$
+A_j^{\rm app}=\sum_{i=0}^N\omega_i x_i^j,\qquad
+a_j-A_j^{\rm app}=\epsilon^D\alpha C_j
+\quad(0\leq j\leq D).                                  \tag{68.26}
+$$
+
+The normalized binomial differences are
+
+$$
+m_k(\epsilon)=
+ \epsilon^{-k}\sum_{j=0}^k(-1)^j\binom kj a_j
+=\frac{k!}{\prod_{j=1}^k(1+j\epsilon)},
+\qquad 0\leq k\leq D,
+$$
+
+where $m_0=1$. Put
+$\beta_k=\sum_{j=0}^k(-1)^j\binom kj C_j$.
+Then $\beta_D=-M$, because $D$ is odd. Equations (68.26) are equivalent, for positive $\epsilon$, to
+
+$$
+\sum_{i=0}^N\omega_i y_i^k
+=m_k(\epsilon)-\alpha\epsilon^{D-k}\beta_k,
+\qquad 0\leq k\leq D.                                  \tag{68.27}
+$$
+
+These equations are smooth through $\epsilon=0$. There their first $2N+1$ equations are solved by $\omega_i=\omega_i^0$ and $y_i=r_i$, and (68.25) solves the last one with
+$\alpha=-b/M$.
+
+The Jacobian of the first $2N+1$ equations in the $N+1$ weights and $N$ free nodes is invertible. Its transpose sends a polynomial of degree at most $2N$ to its value at zero, its values at $r_1,\ldots,r_N$, and its derivatives there multiplied by the positive weights. A kernel polynomial has a zero at zero and double zeros at $N$ distinct positive nodes, so it must vanish. The derivatives of these equations in $\alpha$ are zero at $\epsilon=0$, whereas the last equation, written with all terms on the left, has $\alpha$-derivative $\beta_D=-M\neq0$. The full Jacobian is therefore invertible.
+
+The implicit function theorem gives smooth real solutions with positive weights, positive distinct free $y_i$, and
+
+$$
+y_i\longrightarrow r_i,\qquad
+\alpha_\epsilon\longrightarrow-\frac bM.
+$$
+
+For sufficiently small positive $\epsilon$, every $x_i=1-\epsilon y_i$ for $i\geq1$ belongs to $(0,1)$. Hence
+
+$$
+t_i=-\frac{\log(1-\epsilon y_i)}{\epsilon}>0
+$$
+
+is an actual finite physical age, with $t_i\to r_i$. The node $x_0=1$ uses known mass and is not an extra read. The binomial transform is invertible for each positive $\epsilon$, so the coefficient residual in (68.26) is exact.
+
+Using these $N$ fixed ages, form the centered estimate
+
+$$
+\begin{aligned}
+\widehat Q
+&=a\cdot w_*+A^{\rm app}\cdot(w-w_*)\\
+&=a\cdot w_*+\sum_{i=1}^N\omega_i
+ \bigl(e^{t_i}F_w(t_i)-b(x_i)\cdot w_*\bigr).
+\end{aligned}
+$$
+
+All observation coefficients $\omega_i$ are positive. Before final clipping, the coefficients on the original physical scalar heat readings are the positive numbers $\omega_ie^{t_i}$. Since $\|w-w_*\|_2\leq R$, (68.26) gives
+
+$$
+|\widehat Q-Q(w)|
+\leq R\epsilon^D|\alpha_\epsilon|\sqrt M
+=\frac{Rb}{\sqrt M}\epsilon^D(1+o(1)).
+$$
+
+Clipping to $I_\epsilon$ preserves this bound. Taking its $p$th power supplies the matching upper bound for each $p=1,2$. Together with (68.23), this proves the asserted scalar constants.
+
+### Exact physical transfer to Kron loss
+
+The transfer uses only physical targets and avoids any reciprocal of an auxiliary Gaussian target. For an arbitrary matrix estimate, project onto $V$ in the Frobenius inner product, clip the resulting scalar to $[1,1+D\epsilon]$, and call it $\widehat\kappa$. Since the true scalar is $\kappa=1/Q$,
+
+$$
+|\widehat\kappa-\kappa|
+\leq\|\widehat K-K\|_F.
+$$
+
+Set $\widehat Q=1/\widehat\kappa$. Inversion is 1-Lipschitz on that interval, giving the pathwise inequality
+
+$$
+|\widehat Q-Q|\leq\|\widehat K-K\|_F.
+$$
+
+Conversely clip any scalar estimate to $I_\epsilon$ and output $V/\widehat Q$. Inversion has Lipschitz constant $(1+D\epsilon)^2$ on $I_\epsilon$, so
+
+$$
+\left\|\frac V{\widehat Q}-\frac VQ\right\|_F
+\leq(1+D\epsilon)^2|\widehat Q-Q|.
+$$
+
+Both transformations preserve the query policy and seed independence. For each positive $\epsilon$ and each $p=1,2$,
+
+$$
+\mathfrak M_{Q,p}(\epsilon)
+\leq\mathfrak M_{K,p}(\epsilon)
+\leq(1+D\epsilon)^{2p}\mathfrak M_{Q,p}(\epsilon).
+$$
+
+This proves the Kron constants and completes the proof. $\square$
+
+The conclusion is an asymptotic expected-risk statement for each fixed $N$ on the specified actual physical family. It includes seeds producing no reads, random stopping and arbitrarily large positive finite ages. The age cutoff used in the proof is a censoring device for the auxiliary experiment, not a restriction on admissible physical strategies. The hard physical prior is fixed independently before the private seed, and the final lower bound is a supremum over fixed inputs of expected private-seed loss.
+
+## 追加锚（本行以下为增补区）

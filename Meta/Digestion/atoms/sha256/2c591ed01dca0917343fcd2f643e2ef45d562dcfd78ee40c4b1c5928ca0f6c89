@@ -1,0 +1,68 @@
+### The physical experiment and its exact scalar reduction
+
+For completeness the physical family can be realized directly. In $\mathbb R^n$, let
+
+$$
+z=n^{-1/2}\mathbf1,\qquad
+e=(1,-1,0,\ldots,0)/\sqrt2.
+$$
+
+Let $s$ have its two port entries equal to $\sqrt{q/(2n)}$ and its $q$ hidden entries equal to $-\sqrt{2/(qn)}$. Then $z,s,e$ are orthonormal. Choose a fixed orthonormal frame $E$ for $\{z,s\}^{\perp}$ whose first column is $e$. For $w\in\mathcal B$, put
+
+$$
+h_w=(\sqrt{w_j})_{j=0}^D,\qquad
+b_w=e_1-h_w,\qquad
+U_w=I-\frac{2b_wb_w^{\mathsf T}}{b_w^{\mathsf T}b_w},
+$$
+
+and
+
+$$
+L_w=\gamma ss^{\mathsf T}
+ +EU_w\operatorname{diag}(\lambda_0,\ldots,\lambda_D)
+ U_w^{\mathsf T}E^{\mathsf T}.
+$$
+
+Here $e_1$ is the first coordinate vector of $\mathbb R^q$. Positivity of all $w_j$ implies $b_w\neq0$, and the Householder formula gives $U_we_1=h_w$. The spectrum of $L_w$ is
+
+$$
+\{0,\gamma,\lambda_0,\ldots,\lambda_D\}.
+$$
+
+Moreover
+
+$$
+\|L_w-(I-zz^{\mathsf T})\|_{\rm op}
+\leq\frac1{4n}.
+$$
+
+Every off-diagonal entry is consequently at most $-3/(4n)$, and $L_w\mathbf1=0$. Thus $L_w$ is the Laplacian of the asserted labelled complete conductance network with unit vertex masses and no grounds.
+
+Let $J$ insert the two labelled ports, and let $O$ be the two-by-two all-ones matrix. The columns of $E$ other than its first have zero port entries. Spectral calculus therefore gives the full physical heat matrix
+
+$$
+\mathcal H_w(t)=J^{\mathsf T}e^{-tL_w}J
+=\frac On+\frac q{2n}e^{-\gamma t}O+F_w(t)V,
+\qquad
+F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t}.
+$$
+
+Since $\langle V,O\rangle_F=0$ and $\|V\|_F=1$, its sole unknown scalar is exactly $F_w(t)=\langle V,\mathcal H_w(t)\rangle_F$. At a chosen positive finite $t$, multiplying this scalar by $e^t$ gives
+
+$$
+b(x)\cdot w,\qquad b(x)=(1,x,\ldots,x^D),\qquad
+x=e^{-\epsilon t}\in(0,1).
+$$
+
+Conversely that scalar and the known age determine the full matrix. The mass reading $b(1)\cdot w=1$ is known without a query.
+
+The normalized balanced current is $e$. Its DC dissipation is
+$e^{\mathsf T}L_w^\dagger e=\sum_jw_j/\lambda_j=Q(w)$.
+The hidden principal block is positive definite, and its two-port Schur complement is $K(w)=V/Q(w)$. In particular
+
+$$
+I_\epsilon:=\left[\frac1{1+D\epsilon},1\right]
+$$
+
+contains every physical $Q(w)$. This verifies the actual experiment and the current normalization used in the theorem.
+
