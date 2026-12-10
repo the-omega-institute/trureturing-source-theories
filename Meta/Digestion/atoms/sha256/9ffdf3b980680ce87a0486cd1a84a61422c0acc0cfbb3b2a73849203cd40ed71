@@ -1,0 +1,55 @@
+### 103.1. The literal calibrated family and one physical cut
+
+Retain preceding-volume Proposition 2.1, (91.1), and Theorem 100.1(i)–(iii): inverse temperature one; a connected zero-onsite Jacobi reference with sufficiently small hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$; erasure of site $1$; observation on physical sites $1,2$; and the analytic inverse chart $\mathcal F$ on four onsite and first-two-bond preparation coordinates. Work in one compact faithful interior subchart with positive preparation bonds. Use natural logarithms and the fixed $(H,L)$ order of (91.2). Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad\delta=\beta-\alpha>0,
+\quad\xi=\log(\beta/\alpha),\quad\theta=\log[p/(1-p)],\\
+K=\operatorname{diag}(1-p,p),\qquad\rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(x)=\log(1-p+pe^x)-px,\quad I_2(x)=\log[1+2V(\cosh x-1)],\\
+I_1(a)=I_2(b)=I>0,\qquad0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}
+\tag{103.1}
+$$
+
+Here $p<1/2$, $a,b$ satisfy the inherited smallness and chart hypotheses. Fix admissible $C>2$ sufficiently large and finite $D\ge0$ **before** $m\to\infty$. Let $\Lambda=\{1,2\}\times[C,C+D]$, $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and $M_m=mh_m^2$. Either sign of $h_m$ is allowed. Set $s_1(c)=c$, $s_2(c)=c-1$. For every $c$ take the unique nearby exact roots
+
+$$
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I.
+\tag{103.2}
+$$
+
+With $\ell(x)=(1+e^{-x})^{-1}$, let $q_1(x)=(1-p,\ell(\theta+x))$, $q_2(x)=(\ell(-\theta+x),\ell(\theta+x))$, and
+
+$$
+\begin{gathered}
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j(c,m))
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(K,L_{j,c,m}),\qquad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(X)=\det(I-X)\oplus[X-\det(X)I_2]\oplus\det X.
+\end{gathered}
+\tag{103.3}
+$$
+
+All vacuum, single and double sectors are retained. In the return's own axis its four masses are exactly $(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1)$ or $(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2)$, where $Z_j$ are the partition functions in (103.1). Hence $D(\rho\Vert\tau_{j,c,m})=I_j(t_j)+\delta g_j(t_j)\sin^2(s_jh_m)=I$, with $g_1(t)=\xi-t$, $g_2(t)=\xi$. Equation (103.2), rather than a finite Taylor compensation, is used throughout.
+
+Every uncut preparation has observed Gibbs state $\rho$ and its **own actual ordinary Petz return** $\tau_{j,c,m}$. To cut, delete $(N_m,N_m+1)$ in the reference and **every** preparation, and recompute ordinary Petz using that cut reference and its retained compression. Denote the actual observed densities by $\widehat\rho_{\lambda,m}$ and $\widehat\tau_{\lambda,m}$. The cut nulls need not coincide. Compactness and the implicit function theorem give $t_1\to a$, $t_2\to b$ uniformly and one common physical chart for all sufficiently large $m$. In physical sites $`\langle a_1^*a_2\rangle=p-1/2<0`$ for the uncut input, and the return covariance is $-(q_{j,H}(t_j)-q_{j,L}(t_j))\cos(2s_j(c)h_m)/2$, nonzero uniformly for large $m$; a gauge-invariant product on the physical sites has zero such covariance. Thus these states are spatially correlated. Positive middle gaps and the axis difference $h_m$ give noncommutation of $\rho$ with either return and of the two returns at the same $c$ for large $m$.
+
+The uniform same-bond contour and faithful-collar estimates of preceding-volume §§5,52 and (92.23),(100.26) give constants $K_0,\kappa,C_0>0$, depending on fixed $C,D$, with
+
+$$
+\begin{gathered}
+\sup_\lambda\|\widehat\rho_{\lambda,m}-\rho\|\le K_0B_m,\qquad
+ e^{-K_0B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}
+ \preceq e^{K_0B_m}\tau_{\lambda,m},\\
+\eta_m:=\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le\min(1,K_0\sqrt m B_m),\qquad B_m\le C_0e^{-\kappa(N_m-4)}.
+\end{gathered}
+\tag{103.4}
+$$
+
+Here $D_{\rm tr}=\frac12\|\cdot\|_1$. The square-root tensor estimate follows from the faithful quadratic relative-entropy bound and Pinsker. Assume $B_m=o(m^{-1/2})$; a sufficient condition is $N_m-4-(\log m)/(2\kappa)\to+\infty$. This sufficient contour rate is not asserted necessary for this family, which omits the reference label of §52's sharper criterion. In particular $mB_m=o(\sqrt m)=o(M_m)$ and $B_m=o(|h_m|)$, so the leading commutators survive the cut. The constants and $c$ derivatives are uniform on the compact chart.
+

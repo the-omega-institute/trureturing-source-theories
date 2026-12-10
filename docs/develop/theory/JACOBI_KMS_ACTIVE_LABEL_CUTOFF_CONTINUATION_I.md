@@ -4545,3 +4545,248 @@ The spectrum near the unrestricted transition and the unrestricted
 testing coefficient remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 103. A physical continuum with complete hard rejection and vanishing soft rejection
+
+This append continues §§91–102 at Theory pin `0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf`. It preserves §102 and all preceding bytes. Its main conclusion is rejection $1$ versus $0$ for a positive-width continuum at the **exact** two-node spherical contact, with every original family cost and worst rejection over its actual cut nulls. The hard object is the uncut-defined simultaneous spectral intersection transferred to the common-cut experiment; exact intersections rebuilt from the cut densities are outside the claim. The unrestricted optimal $mh_m^2$ coefficient remains open.
+
+### 103.1. The literal calibrated family and one physical cut
+
+Retain preceding-volume Proposition 2.1, (91.1), and Theorem 100.1(i)–(iii): inverse temperature one; a connected zero-onsite Jacobi reference with sufficiently small hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$; erasure of site $1$; observation on physical sites $1,2$; and the analytic inverse chart $\mathcal F$ on four onsite and first-two-bond preparation coordinates. Work in one compact faithful interior subchart with positive preparation bonds. Use natural logarithms and the fixed $(H,L)$ order of (91.2). Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad\delta=\beta-\alpha>0,
+\quad\xi=\log(\beta/\alpha),\quad\theta=\log[p/(1-p)],\\
+K=\operatorname{diag}(1-p,p),\qquad\rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(x)=\log(1-p+pe^x)-px,\quad I_2(x)=\log[1+2V(\cosh x-1)],\\
+I_1(a)=I_2(b)=I>0,\qquad0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}
+\tag{103.1}
+$$
+
+Here $p<1/2$, $a,b$ satisfy the inherited smallness and chart hypotheses. Fix admissible $C>2$ sufficiently large and finite $D\ge0$ **before** $m\to\infty$. Let $\Lambda=\{1,2\}\times[C,C+D]$, $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and $M_m=mh_m^2$. Either sign of $h_m$ is allowed. Set $s_1(c)=c$, $s_2(c)=c-1$. For every $c$ take the unique nearby exact roots
+
+$$
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I.
+\tag{103.2}
+$$
+
+With $\ell(x)=(1+e^{-x})^{-1}$, let $q_1(x)=(1-p,\ell(\theta+x))$, $q_2(x)=(\ell(-\theta+x),\ell(\theta+x))$, and
+
+$$
+\begin{gathered}
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j(c,m))
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(K,L_{j,c,m}),\qquad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(X)=\det(I-X)\oplus[X-\det(X)I_2]\oplus\det X.
+\end{gathered}
+\tag{103.3}
+$$
+
+All vacuum, single and double sectors are retained. In the return's own axis its four masses are exactly $(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1)$ or $(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2)$, where $Z_j$ are the partition functions in (103.1). Hence $D(\rho\Vert\tau_{j,c,m})=I_j(t_j)+\delta g_j(t_j)\sin^2(s_jh_m)=I$, with $g_1(t)=\xi-t$, $g_2(t)=\xi$. Equation (103.2), rather than a finite Taylor compensation, is used throughout.
+
+Every uncut preparation has observed Gibbs state $\rho$ and its **own actual ordinary Petz return** $\tau_{j,c,m}$. To cut, delete $(N_m,N_m+1)$ in the reference and **every** preparation, and recompute ordinary Petz using that cut reference and its retained compression. Denote the actual observed densities by $\widehat\rho_{\lambda,m}$ and $\widehat\tau_{\lambda,m}$. The cut nulls need not coincide. Compactness and the implicit function theorem give $t_1\to a$, $t_2\to b$ uniformly and one common physical chart for all sufficiently large $m$. In physical sites $`\langle a_1^*a_2\rangle=p-1/2<0`$ for the uncut input, and the return covariance is $-(q_{j,H}(t_j)-q_{j,L}(t_j))\cos(2s_j(c)h_m)/2$, nonzero uniformly for large $m$; a gauge-invariant product on the physical sites has zero such covariance. Thus these states are spatially correlated. Positive middle gaps and the axis difference $h_m$ give noncommutation of $\rho$ with either return and of the two returns at the same $c$ for large $m$.
+
+The uniform same-bond contour and faithful-collar estimates of preceding-volume §§5,52 and (92.23),(100.26) give constants $K_0,\kappa,C_0>0$, depending on fixed $C,D$, with
+
+$$
+\begin{gathered}
+\sup_\lambda\|\widehat\rho_{\lambda,m}-\rho\|\le K_0B_m,\qquad
+ e^{-K_0B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}
+ \preceq e^{K_0B_m}\tau_{\lambda,m},\\
+\eta_m:=\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le\min(1,K_0\sqrt m B_m),\qquad B_m\le C_0e^{-\kappa(N_m-4)}.
+\end{gathered}
+\tag{103.4}
+$$
+
+Here $D_{\rm tr}=\frac12\|\cdot\|_1$. The square-root tensor estimate follows from the faithful quadratic relative-entropy bound and Pinsker. Assume $B_m=o(m^{-1/2})$; a sufficient condition is $N_m-4-(\log m)/(2\kappa)\to+\infty$. This sufficient contour rate is not asserted necessary for this family, which omits the reference label of §52's sharper criterion. In particular $mB_m=o(\sqrt m)=o(M_m)$ and $B_m=o(|h_m|)$, so the leading commutators survive the cut. The constants and $c$ derivatives are uniform on the compact chart.
+
+### 103.2. An all-effects spectral criterion with every family cost
+
+**Theorem 103.1 (Finite spectral bounds and slack-exact criterion).** Let $\pi_m(R)$ be the infimum over **all** effects $0\preceq T\preceq I$ on the full physical Fock tensor power satisfying $\operatorname{Tr}\widehat\tau_{\lambda,m}^{\otimes m}T\le e^{-R}$ for **every** $\lambda\in\Lambda$, of $\sup_\lambda\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}(I-T)$. One label is chosen for the entire row, not separately on each copy. Use the common pattern/Schur blocks $B=(\sigma,r)$ of (97.1), with degree $d=l-2r$, multiplicity $v_B$, and multiplicity-inclusive null top weight $p_{B,0}$. Define
+
+$$
+Z_m|_B=(p_{B,0}/v_B)I_B,\qquad\rho^{\otimes m}\preceq Z_m,\qquad z_m=\operatorname{Tr}Z_m\le m+1.
+\tag{103.5}
+$$
+
+Choose a mesh of $[C,C+D]$ with spacing at most $m^{-2}$ containing its endpoints, with $J_m$ total branch/mesh labels; $J_m=O_{C,D}(m^2)$ and $J_m=2$ at $D=0$. For suitable finite $L$ and a common density floor $\gamma>0$, put $e_m=L/(\gamma m)$, and
+
+$$
+\begin{gathered}
+\Omega_m=J_m^{-1}\sum_{j,r}\widehat\tau_{j,c_r,m}^{\otimes m},\quad
+G_m=Z_m^{-1/2}\Omega_mZ_m^{-1/2},\quad b_m=\log(J_mz_m)+e_m=O(\log(m+1)),\\
+F_m(t)=\operatorname{Tr}\rho^{\otimes m}1_{(e^{-t},\infty)}(G_m),\qquad
+V_m(R)=1_{[0,e^{-(R+b_m)}]}(G_m).
+\end{gathered}
+\tag{103.6}
+$$
+
+For every real $R$ and $v>0$,
+
+$$
+F_m(R-v)-2e^{-v/2}-e^{-v}-\eta_m\le\pi_m(R)
+\le F_m(R+b_m)+\eta_m.
+\tag{103.7}
+$$
+
+The displayed $V_m(R)$ meets every actual family cost at finite $m$. If $a_m/\log(m+1)\to\infty$, $R_m$ is any real sequence, and $\varepsilon\in[0,1]$, the following are equivalent: there exist $d_m=o(a_m)$ and family-feasible effects at threshold $R_m+d_m$ with limsup worst rejection at most $\varepsilon$; there exist $u_m=o(a_m)$ with $\limsup F_m(R_m+u_m)\le\varepsilon$. Both $a_m=\sqrt m$ and $a_m=M_m$ qualify. If $F_m(R_m+a_mx)\to F(x)$ for every $x$ with continuous $F$, then $\pi_m(R_m+a_mx)\to F(x)$; a unique exponent coefficient at level $\varepsilon$ further requires a unique strict crossing, not a plateau.
+
+*Proof.* A gauge-invariant two-mode density is $1\oplus2\oplus1$. On a pattern, its tensor power decomposes as $(\det M)^r\operatorname{Sym}^d(M)\otimes I_{v_B}$, including the vacuum/double scalars. Thus $Z_m$ is positive and commutes with every actual cut return power and their mixture, while (103.5) follows from the null geometric spin weights and $\sum_Bp_{B,0}\le1$. Uniform bounded derivatives imply $\|\widehat\tau_j(c)-\widehat\tau_j(c_r)\|\le Lm^{-2}$. The density floor then gives $\widehat\tau_j(c)^{\otimes m}\preceq e^{e_m}\widehat\tau_j(c_r)^{\otimes m}$, in both directions. Therefore every family power is bounded by $e^{e_m}J_m\Omega_m$. Centrality and spectral compression give
+
+$$
+\operatorname{Tr}\widehat\tau_\lambda^{\otimes m}V_m(R)
+\le e^{e_m}J_me^{-(R+b_m)}\operatorname{Tr}Z_mV_m(R)\le e^{-R}.
+$$
+
+Its ideal rejection is $F_m(R+b_m)$; (103.4) gives the upper bound. Conversely, any feasible $T$ has $\operatorname{Tr}\Omega_mT\le e^{-R}$. For $E=1_{(e^{-R+v},\infty)}(G_m)$, centrality implies $\Omega_m\succeq e^{-R+v}Z_mE$ and hence $\operatorname{Tr}\rho^{\otimes m}ETE\le\operatorname{Tr}Z_mETE\le e^{-v}$. Splitting $\sqrt T\sqrt{\rho^{\otimes m}}$ through $E$ and $I-E$, the Hilbert–Schmidt triangle inequality gives
+
+$$
+\sqrt{\operatorname{Tr}\rho^{\otimes m}T}\le e^{-v/2}+\sqrt{1-F_m(R-v)}.
+$$
+
+Squaring and transporting every null proves the lower bound without requiring $T$ to commute with any hypothesis. For the equivalence, use $V_m$ at threshold $R_m+u_m-b_m$ in one direction; in the other take any $v_m\to\infty$ with $v_m=o(a_m)$ and set $u_m=d_m-v_m$. For the profile limit bracket shifted arguments between $x\pm\epsilon$, use (103.7), monotonicity and continuity, then let $\epsilon\downarrow0$. The mixture is of whole powers on the true quantum carrier; replacing it by a power of a one-copy average or by joint classical likelihoods changes the experiment. $\square$
+
+### 103.3. An actual collective readout, uniformly over the continuum
+
+**Theorem 103.2 (Sharp coefficient for the stated PVM).** Fix $q\in\mathbb R$ before the copy limit. Measure particle patterns, Schur labels, and occupation in the axis at angle $-qh_m$ on every spin carrier, with all scalar and multiplicity factors. This is a collective physical PVM. Define $K_g=1-e^{-g}$, $Z_g=e^g+e^{-g}-2$, $k_g=\sqrt{Z_g}=2\sinh(g/2)$ and
+
+$$
+\begin{gathered}
+\Phi(A,z)=\max_{0\le x\le A}\{x(1+\log(z/x))+AH(x/A)\},\quad
+H(t)=-t\log t-(1-t)\log(1-t),\\
+\Phi(A,0)=\Phi(0,z)=0,\qquad
+\ell_g(q;s)=(g-K_g)(s-q)^2+2gq(s-q)+\Phi(q^2,Z_g(s-q)^2),\\
+L_D(C,q)=\sup_{j=1,2,\ c\in[C,C+D]}\ell_{g_j}(q;s_j(c)).
+\end{gathered}
+\tag{103.8}
+$$
+
+For every fixed $0<\varepsilon<1$, the optimal exponent over all classical postprocessings of this PVM with every actual family cost and worst actual cut-null rejection at most $\varepsilon$ is
+
+$$
+H_{\rm PVM,m}^{\varepsilon}(C,D,q)=mI-\delta L_D(C,q)M_m+o(M_m).
+\tag{103.9}
+$$
+
+It is an attainable lower bound on the unrestricted exponent.
+
+*Proof.* In a spin block, if $b',a'$ are the rotated middle diagonal entries and $\zeta=|b_{\rm off}|^2/(b'a')$, the exact number diagonal is
+
+$$
+(b')^{d-k}(a')^k\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki\zeta^i.
+\tag{103.10}
+$$
+
+The unchanged null law gives $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$, and $k/(dh_m^2)\to q^2$ in probability by the occupation mean and variance in §95; for $q=0$, $k=O_{\mathbb P}(1)$. Uniformly in $c$, $\zeta/h_m^2\to Z_{g_j}(s_j(c)-q)^2$. For deterministic typical blocks with $T=dh_m^2$, $k/T\to A$, and $\log(d+1)=o(T)$, the positive sum's logarithm divided by $T$ converges to $\Phi(A,z)$. Indeed, uniformly over $0\le i\le k$, Stirling and falling-factor errors are $O(\log(d+1))+O(k^2/d)=o(T)$, giving the variational expression in (103.8). On compact $z$ sets away from zero these errors are uniform. At zero the normalized log sum is zero; both it and the continuous limiting $\Phi$ increase with $z$. A finite $z$ grid and continuity at zero prove uniform convergence including every alignment $s_j(c)=q$. At $A=0$ the same upper variational bound tends to zero. Thus one common typical event controls all labels; no union of polynomially many exceptional events is needed.
+
+Include the full pattern scalar and determinant baseline scores from (97.4). They are uniformly $mI_j(t_j)+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$ under the unconditioned null block law. Exact calibration gives $I_j(t_j)=I-\delta g_js_j(c)^2h_m^2+o(h_m^2)$ uniformly. The null's own rotated correction is zero: the saddle equation $x^2=z(A-x)$ at $A=q^2,z=Z_\xi q^2$ has $x=A(1-e^{-\xi})$, giving $-\xi A-K_\xi A+\Phi(A,Z_\xi A)=0$. Equation (103.10) now gives, for the exact measured laws $P_m,Q_{j,c,m}$,
+
+$$
+\sup_{j,c}\left|\frac{\log(P_m/Q_{j,c,m})-mI}{M_m}
++\delta\ell_{g_j}(q;s_j(c))\right|\xrightarrow{P_m}0.
+\tag{103.11}
+$$
+
+Only $\sqrt m=o(M_m)$ is needed, with no extra $\sqrt{\log m}$ condition. Accept when $\inf_{j,c}\log(P_m/Q_{j,c,m})\ge R$; continuity on the compact interval makes this measurable, and change of measure bounds each cost by $e^{-R}$. Equation (103.11) gives acceptance tending to one below (103.9) by any fixed positive multiple of $M_m$. Conversely, choose a maximizing label in (103.8). For any postprocessing $t\in[0,1]$ at cost $e^{-R}$, its accepted $P_m$ mass on $\{\log(P_m/Q)<R-\gamma\}$ is at most $e^{-\gamma}$. Taking $\gamma$ proportional to $M_m$ excludes every larger coefficient for any $\varepsilon<1$. Tensor Loewner comparison shifts the internal threshold by $K_0mB_m=o(M_m)$; uniform null transport is $o(1)$. These comparisons transfer both bounds to every actual cut alternative and the worst actual cut null. $\square$
+
+**Corollary 103.3 (Successive large-displacement endpoint switch within this readout class).** Hold $D$ fixed, take the copy limit at fixed $C,D,q$, and only then let $C\to\infty$. Put
+
+$$
+\begin{gathered}
+A_1=2(g_1+k_{g_1}),\quad A_2=2(g_2+k_{g_2}),\quad B_2=2(k_{g_2}-g_2)>0,\\
+L_A(D)=\frac{A_1B_2(D+1)}{A_1+B_2},\quad
+L_B(D)=\frac{A_2B_2D}{A_2+B_2},\quad
+D_* =\frac{A_1(A_2+B_2)}{B_2(A_2-A_1)}.
+\end{gathered}
+$$
+
+Then $\inf_q\delta L_D(C,q)=\delta C\max\{L_A(D),L_B(D)\}+O_D(1)$. Every $o(C)$ near-minimizing sequence satisfies
+
+$$
+q-C\longrightarrow y_D=\max\left\{\frac{A_1D-B_2}{A_1+B_2},\frac{A_2(D-1)-B_2}{A_2+B_2}\right\}.
+\tag{103.12}
+$$
+
+The leading binding endpoint labels are $(2,C),(1,C+D)$ for $D<D_*$, and $(2,C),(2,C+D)$ for $D>D_*$; all three bind at equality. These are leading endpoint identities, without finite-row active-set uniqueness or unrestricted optimality.
+
+*Proof.* The trial $q=C$ has $L_D(C,C)=O_D(C)$. The single label $(1,C)$ and the tail bounds (96.5)–(96.6) confine all $O(C)$ competitors to $q=C+O_D(1)$. For bounded $y,v$, homogeneity and the saddle expansion $\Phi(1,Z_gr^2)=2k_gr-Z_gr^2/2+O(r^3)$ give, uniformly including $v=y$,
+
+$$
+\ell_g(C+y;C+v)/C=2g(v-y)+2k_g|v-y|+O_D(C^{-1}).
+$$
+
+Each limiting branch is convex in $v$, so its interval supremum is at an endpoint. Positive and negative slopes both grow strictly with $g$. An optimum lies in $[-1,D]$, where the four-endpoint maximum reduces to $\max\{B_2(1+y),A_1(D-y),A_2(D-1-y)\}$. The omitted branch-one left endpoint is dominated by the branch-two left if $y\ge0$, and by its own right if $y<0$; the negative branch-two right value when $y>D-1$ is dominated by its own left. The increasing line crosses the maximum of the two decreasing lines uniquely, at (103.12), with height $\max(L_A,L_B)$. The sign of $L_A-L_B$ is the sign of $D_*-D$. Localization and the uniform $O(C^{-1})$ error prove the assertion. At $D=0$ this recovers §96's single-axis coefficient; it does not improve §98's two-axis split. $\square$
+
+### 103.4. Exact hard collapse and the contact comparison
+
+**Theorem 103.4 (Whole-interval hard cutoff and hard-versus-soft separation).** Use the continuum version of (97.2), with every original pattern, multiplicity and scalar weight. In block $B$ put
+
+$$
+\ell_{j,B}(c)=\log[p_{B,0}/q_{j,B,0}(c)],\qquad
+K_{j,B}(c,R)=\max\left(0,\left\lceil\frac{R+\log(m+1)-\ell_{j,B}(c)}{g_j(t_j(c,m))}\right\rceil\right).
+$$
+
+The permitted subspace is the span of own-axis numbers $k\ge K$, or zero if $K>d$. If $D>0$ and $h_m\ne0$, its exact simultaneous intersection in that block is
+
+$$
+\begin{cases}
+I_B,&\displaystyle\min_{j,c}\ell_{j,B}(c)\ge R+\log(m+1),\\
+0,&\text{otherwise}.
+\end{cases}
+\tag{103.13}
+$$
+
+Thus it is a central block selector, with equality assigned to the full block. Let $T_{\rm int,m}(R)$ be this defining projection and $\widehat T_{\rm int,m}(R)=T_{\rm int,m}(R+K_0mB_m)$ with a sufficient uniform constant in (103.4). It meets every actual cut cost at threshold $R$. For $0<\varepsilon<1$, its best defining threshold, including effects subordinate at that threshold, satisfies
+
+$$
+H_{\rm int,m}^\varepsilon=mI-\delta Q_D(C)M_m+o(M_m),\qquad
+Q_D(C)=\max\{g_1(C+D)^2,g_2(C+D-1)^2\}.
+\tag{103.14}
+$$
+
+Let $\bar R_{C,m}$ be **exactly** the spherical centering (101.3) for the two labels at $c=C$, with the actual roots (103.2) and $v_{1,m}=v_{2,m}=0$. It obeys $\bar R_{C,m}=mI-\delta J_CM_m+o(M_m)$, but this expansion does not replace the centering. For every fixed finite $D>0$, all sufficiently large admissible fixed $C$, and every fixed real $s$, at $R'_m=\bar R_{C,m}+\sqrt m\,s$,
+
+$$
+\inf_{\lambda\in\Lambda}\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}
+ (I-\widehat T_{\rm int,m}(R'_m))\longrightarrow1,\qquad
+\pi_m(R'_m)\longrightarrow0.
+\tag{103.15}
+$$
+
+The explicit soft projection $V_m(R'_m)$ of (103.6) meets every actual family cost and has worst rejection tending to zero. At $D=0$ the two-node hard coefficient is $J_C$ and its contact rejection is instead $\Phi_{\rm N}(s/\sigma_{\rm hard,C})$ by §101, while the soft rejection still tends to zero for large $C$. Here $\Phi_{\rm N}$ is the standard normal CDF, distinct from the saddle function in (103.8).
+
+*Proof.* If all $K$ are zero there is no restriction. Otherwise continuity supplies a relative open $c$ interval, also from an endpoint witness, on which some branch has $K\ge1$. A vector in the intersection is orthogonal to the highest coherent spin vector at every angle $-s_j(c)h_m$ there. After dividing its overlap by a nonzero cosine factor on a sufficiently small subinterval, the overlap is a polynomial of degree at most $d$ in the tangent of that angle. The tangent varies injectively there. Vanishing on the interval forces this polynomial and the vector to be zero; equivalently $d+1$ distinct angles give a nonsingular Vandermonde system. For $d=0$, any positive $K$ already kills the block. This proves the exact rule (103.13), without a conditioning estimate or an asymptotic approximation to the intersection.
+
+The per-label cost proof after (97.2) applies to any intersection: each block costs at most $(d+1)p_{B,0}e^{-R}/(m+1)$ and $\sum_Bp_{B,0}\le1$. Hence every uncut family cost is at most $e^{-R}$; (103.4) proves all cut costs after tightening. The complete baseline identities are
+
+$$
+\ell_{1,B}(c)=m\log Z_1(t_1)-t_1(n_2+r),\qquad
+\ell_{2,B}(c)=m\log Z_2(t_2)-t_2(n_2-n_0).
+$$
+
+Under the original unconditioned null block marginal $p_{B,0}\sum_{k=0}^de^{-\xi k}$, occupation coupling gives these scores uniformly as $mI_j(t_j)+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$. The same null counts work for every $c$. Using (103.2),
+
+$$
+\min_{j,c}\ell_{j,B}(c)=mI-\delta Q_D(C)M_m+o_{\mathbb P}(M_m).
+$$
+
+Both $s_j(c)>0$ increase with $c$, giving the displayed right-endpoint maximum. Since $\log(m+1)=o(M_m)$, (103.13) has acceptance tending to one below (103.14) by any fixed positive multiple of $M_m$, and to zero above it. Nesting and any fixed $\varepsilon\in(0,1)$ prove the threshold formula. A subordinate effect cannot increase acceptance. Uniform trace transport and $mB_m=o(M_m)$ prove both bounds for the actual experiment and its worst null.
+
+The positive contact residues of (100.5)–(100.6) give $J_C<\min\{g_1C^2,g_2(C-1)^2\}\le Q_D(C)$. Thus the exact $R'_m$, even after the $o(\sqrt m)$ cut tightening, is above (103.14) by a positive multiple of $M_m$, proving uniform hard rejection one. For the soft side, $L_D(C,C)=O_D(C)$ by Theorem 103.2, whereas (100.7) gives $J_C/C^2\to g_1g_2/(g_1+g_2)>0$. Choose large fixed $C$ and $L_D(C,C)<\zeta<J_C$. The PVM construction gives effects at $R_{\rm strong,m}=mI-\delta\zeta M_m$ with every actual family cost and worst rejection tending to zero. This proves $\pi_m(R'_m)\to0$ since $R_{\rm strong,m}-R'_m=\delta(J_C-\zeta)M_m+o(M_m)>0$ eventually. To obtain the particular $V_m(R'_m)$, apply the lower bound (103.7) at $R_{\rm strong,m}$ with $v_m\to\infty$, $v_m=o(M_m)$. It forces $F_m(R_{\rm strong,m}-v_m)\to0$; monotonicity and $b_m=o(M_m)$ give $F_m(R'_m+b_m)\to0$. The upper bound and the exact finite cost proof for $V_m$ finish (103.15). $\square$
+
+For clarity about the width limit, the hard coefficient at zero width is $J_C$, whereas $\lim_{D\downarrow0}Q_D(C)=Q_0(C)=\max\{g_1C^2,g_2(C-1)^2\}>J_C$. This is a strict discontinuity for the defining **exact spectral intersection**. The finite-row collapse holds even for any sequence $D_m>0$ tending to zero; uniform estimates on one fixed enclosing interval give the coefficient $Q_0(C)$ with no lower bound on its rate of decay. Taking the width to zero first instead restores the two-node construction and its Gaussian contact law. No continuity or discontinuity of the unrestricted optimal coefficient follows. The finite mesh belongs only to the soft mixture; substituting a mesh for the hard continuum would change (103.13).
+
+### 103.5. Attribution, verification and open boundary
+
+The inverse physical realization and same-cut control belong to preceding-volume Proposition 2.1 and §§5,52, and §§91–92,100 here. Gaussian ordinary Petz retains [Swingle–Wang, Eq. (7), §III](https://arxiv.org/abs/1811.04956). The envelope and spectral triangle mechanism retain §§75,97,102 and the published universal Schur antecedent [Hayashi, §II](https://arxiv.org/abs/0806.1091). Whole-power composite mixtures are established in [Berta–Brandão–Hirche, Theorem 1.1](https://arxiv.org/abs/1709.07268); noncommuting compound-testing phenomena in [Mosonyi–Szilágyi–Weiner, §IV.A](https://arxiv.org/abs/2011.04645). The spin polynomial/Vandermonde argument is classical algebra, not a new coherent-state spanning theorem; the coherent-state antecedent is Radcliffe, J. Phys. A 4 (1971), 313–323, DOI [10.1088/0305-4470/4/3/009](https://doi.org/10.1088/0305-4470/4/3/009). The addition is the uniform exactly calibrated physical continuum, its slack-exact all-effects criterion, the evaluated specified-readout switch, and the exact continuum hard collapse and contact separation. No exhaustive worldwide priority claim is made.
+
+The author proof and 72-check exact SymPy replay were independently inspected and the replay rerun. A separate exact audit checks the full Fock mass normalizations, entropy rotation penalty, multiplicity-inclusive envelope and baseline identities, and finite coherent spanning. Portable scripts are [author replay](../../../replay/jacobi-103/replay.py) and [independent audit](../../../replay/jacobi-103/independent_check.py). The author's two-site positive-hopping Gibbs/Petz example checks finite physical algebra, not the calibrated half-line chart or the continuous/asymptotic quantifiers; those follow from the proofs and inherited analytic chart. The reported checks are supporting exact algebra, not Lean/kernel verification.
+
+The copy limit always precedes the displayed large-$C$ optimization, with $D$ fixed there; the separate zero-width order distinction is stated above. No exchange of $m,C$ limits, growing $D$, fixed nonvanishing $h_m$, arbitrary unbounded preparation set, or unrestricted least-favorable label is evaluated. The all-effects theorem retains the genuine quantum mixture spectrum and its necessary $o(a_m)$ slack. Neither the restricted PVM coefficient nor $J_C$ or $Q_D(C)$ is identified with the unrestricted optimal loss or entropy coefficient. These remain outstanding mathematical targets.
+
+## 追加锚（本行以下为增补区）

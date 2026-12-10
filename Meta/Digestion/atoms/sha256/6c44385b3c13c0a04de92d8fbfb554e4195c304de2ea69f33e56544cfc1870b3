@@ -1,0 +1,57 @@
+**Theorem 103.4 (Whole-interval hard cutoff and hard-versus-soft separation).** Use the continuum version of (97.2), with every original pattern, multiplicity and scalar weight. In block $B$ put
+
+$$
+\ell_{j,B}(c)=\log[p_{B,0}/q_{j,B,0}(c)],\qquad
+K_{j,B}(c,R)=\max\left(0,\left\lceil\frac{R+\log(m+1)-\ell_{j,B}(c)}{g_j(t_j(c,m))}\right\rceil\right).
+$$
+
+The permitted subspace is the span of own-axis numbers $k\ge K$, or zero if $K>d$. If $D>0$ and $h_m\ne0$, its exact simultaneous intersection in that block is
+
+$$
+\begin{cases}
+I_B,&\displaystyle\min_{j,c}\ell_{j,B}(c)\ge R+\log(m+1),\\
+0,&\text{otherwise}.
+\end{cases}
+\tag{103.13}
+$$
+
+Thus it is a central block selector, with equality assigned to the full block. Let $T_{\rm int,m}(R)$ be this defining projection and $\widehat T_{\rm int,m}(R)=T_{\rm int,m}(R+K_0mB_m)$ with a sufficient uniform constant in (103.4). It meets every actual cut cost at threshold $R$. For $0<\varepsilon<1$, its best defining threshold, including effects subordinate at that threshold, satisfies
+
+$$
+H_{\rm int,m}^\varepsilon=mI-\delta Q_D(C)M_m+o(M_m),\qquad
+Q_D(C)=\max\{g_1(C+D)^2,g_2(C+D-1)^2\}.
+\tag{103.14}
+$$
+
+Let $\bar R_{C,m}$ be **exactly** the spherical centering (101.3) for the two labels at $c=C$, with the actual roots (103.2) and $v_{1,m}=v_{2,m}=0$. It obeys $\bar R_{C,m}=mI-\delta J_CM_m+o(M_m)$, but this expansion does not replace the centering. For every fixed finite $D>0$, all sufficiently large admissible fixed $C$, and every fixed real $s$, at $R'_m=\bar R_{C,m}+\sqrt m\,s$,
+
+$$
+\inf_{\lambda\in\Lambda}\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}
+ (I-\widehat T_{\rm int,m}(R'_m))\longrightarrow1,\qquad
+\pi_m(R'_m)\longrightarrow0.
+\tag{103.15}
+$$
+
+The explicit soft projection $V_m(R'_m)$ of (103.6) meets every actual family cost and has worst rejection tending to zero. At $D=0$ the two-node hard coefficient is $J_C$ and its contact rejection is instead $\Phi_{\rm N}(s/\sigma_{\rm hard,C})$ by §101, while the soft rejection still tends to zero for large $C$. Here $\Phi_{\rm N}$ is the standard normal CDF, distinct from the saddle function in (103.8).
+
+*Proof.* If all $K$ are zero there is no restriction. Otherwise continuity supplies a relative open $c$ interval, also from an endpoint witness, on which some branch has $K\ge1$. A vector in the intersection is orthogonal to the highest coherent spin vector at every angle $-s_j(c)h_m$ there. After dividing its overlap by a nonzero cosine factor on a sufficiently small subinterval, the overlap is a polynomial of degree at most $d$ in the tangent of that angle. The tangent varies injectively there. Vanishing on the interval forces this polynomial and the vector to be zero; equivalently $d+1$ distinct angles give a nonsingular Vandermonde system. For $d=0$, any positive $K$ already kills the block. This proves the exact rule (103.13), without a conditioning estimate or an asymptotic approximation to the intersection.
+
+The per-label cost proof after (97.2) applies to any intersection: each block costs at most $(d+1)p_{B,0}e^{-R}/(m+1)$ and $\sum_Bp_{B,0}\le1$. Hence every uncut family cost is at most $e^{-R}$; (103.4) proves all cut costs after tightening. The complete baseline identities are
+
+$$
+\ell_{1,B}(c)=m\log Z_1(t_1)-t_1(n_2+r),\qquad
+\ell_{2,B}(c)=m\log Z_2(t_2)-t_2(n_2-n_0).
+$$
+
+Under the original unconditioned null block marginal $p_{B,0}\sum_{k=0}^de^{-\xi k}$, occupation coupling gives these scores uniformly as $mI_j(t_j)+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$. The same null counts work for every $c$. Using (103.2),
+
+$$
+\min_{j,c}\ell_{j,B}(c)=mI-\delta Q_D(C)M_m+o_{\mathbb P}(M_m).
+$$
+
+Both $s_j(c)>0$ increase with $c$, giving the displayed right-endpoint maximum. Since $\log(m+1)=o(M_m)$, (103.13) has acceptance tending to one below (103.14) by any fixed positive multiple of $M_m$, and to zero above it. Nesting and any fixed $\varepsilon\in(0,1)$ prove the threshold formula. A subordinate effect cannot increase acceptance. Uniform trace transport and $mB_m=o(M_m)$ prove both bounds for the actual experiment and its worst null.
+
+The positive contact residues of (100.5)–(100.6) give $J_C<\min\{g_1C^2,g_2(C-1)^2\}\le Q_D(C)$. Thus the exact $R'_m$, even after the $o(\sqrt m)$ cut tightening, is above (103.14) by a positive multiple of $M_m$, proving uniform hard rejection one. For the soft side, $L_D(C,C)=O_D(C)$ by Theorem 103.2, whereas (100.7) gives $J_C/C^2\to g_1g_2/(g_1+g_2)>0$. Choose large fixed $C$ and $L_D(C,C)<\zeta<J_C$. The PVM construction gives effects at $R_{\rm strong,m}=mI-\delta\zeta M_m$ with every actual family cost and worst rejection tending to zero. This proves $\pi_m(R'_m)\to0$ since $R_{\rm strong,m}-R'_m=\delta(J_C-\zeta)M_m+o(M_m)>0$ eventually. To obtain the particular $V_m(R'_m)$, apply the lower bound (103.7) at $R_{\rm strong,m}$ with $v_m\to\infty$, $v_m=o(M_m)$. It forces $F_m(R_{\rm strong,m}-v_m)\to0$; monotonicity and $b_m=o(M_m)$ give $F_m(R'_m+b_m)\to0$. The upper bound and the exact finite cost proof for $V_m$ finish (103.15). $\square$
+
+For clarity about the width limit, the hard coefficient at zero width is $J_C$, whereas $\lim_{D\downarrow0}Q_D(C)=Q_0(C)=\max\{g_1C^2,g_2(C-1)^2\}>J_C$. This is a strict discontinuity for the defining **exact spectral intersection**. The finite-row collapse holds even for any sequence $D_m>0$ tending to zero; uniform estimates on one fixed enclosing interval give the coefficient $Q_0(C)$ with no lower bound on its rate of decay. Taking the width to zero first instead restores the two-node construction and its Gaussian contact law. No continuity or discontinuity of the unrestricted optimal coefficient follows. The finite mesh belongs only to the soft mixture; substituting a mesh for the hard continuum would change (103.13).
+

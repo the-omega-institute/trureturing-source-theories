@@ -1,0 +1,28 @@
+**Corollary 103.3 (Successive large-displacement endpoint switch within this readout class).** Hold $D$ fixed, take the copy limit at fixed $C,D,q$, and only then let $C\to\infty$. Put
+
+$$
+\begin{gathered}
+A_1=2(g_1+k_{g_1}),\quad A_2=2(g_2+k_{g_2}),\quad B_2=2(k_{g_2}-g_2)>0,\\
+L_A(D)=\frac{A_1B_2(D+1)}{A_1+B_2},\quad
+L_B(D)=\frac{A_2B_2D}{A_2+B_2},\quad
+D_* =\frac{A_1(A_2+B_2)}{B_2(A_2-A_1)}.
+\end{gathered}
+$$
+
+Then $\inf_q\delta L_D(C,q)=\delta C\max\{L_A(D),L_B(D)\}+O_D(1)$. Every $o(C)$ near-minimizing sequence satisfies
+
+$$
+q-C\longrightarrow y_D=\max\left\{\frac{A_1D-B_2}{A_1+B_2},\frac{A_2(D-1)-B_2}{A_2+B_2}\right\}.
+\tag{103.12}
+$$
+
+The leading binding endpoint labels are $(2,C),(1,C+D)$ for $D<D_*$, and $(2,C),(2,C+D)$ for $D>D_*$; all three bind at equality. These are leading endpoint identities, without finite-row active-set uniqueness or unrestricted optimality.
+
+*Proof.* The trial $q=C$ has $L_D(C,C)=O_D(C)$. The single label $(1,C)$ and the tail bounds (96.5)–(96.6) confine all $O(C)$ competitors to $q=C+O_D(1)$. For bounded $y,v$, homogeneity and the saddle expansion $\Phi(1,Z_gr^2)=2k_gr-Z_gr^2/2+O(r^3)$ give, uniformly including $v=y$,
+
+$$
+\ell_g(C+y;C+v)/C=2g(v-y)+2k_g|v-y|+O_D(C^{-1}).
+$$
+
+Each limiting branch is convex in $v$, so its interval supremum is at an endpoint. Positive and negative slopes both grow strictly with $g$. An optimum lies in $[-1,D]$, where the four-endpoint maximum reduces to $\max\{B_2(1+y),A_1(D-y),A_2(D-1-y)\}$. The omitted branch-one left endpoint is dominated by the branch-two left if $y\ge0$, and by its own right if $y<0$; the negative branch-two right value when $y>D-1$ is dominated by its own left. The increasing line crosses the maximum of the two decreasing lines uniquely, at (103.12), with height $\max(L_A,L_B)$. The sign of $L_A-L_B$ is the sign of $D_*-D$. Localization and the uniform $O(C^{-1})$ error prove the assertion. At $D=0$ this recovers §96's single-axis coefficient; it does not improve §98's two-axis split. $\square$
+
