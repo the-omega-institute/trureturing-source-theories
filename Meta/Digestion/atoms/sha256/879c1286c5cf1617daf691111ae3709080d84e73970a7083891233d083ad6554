@@ -1,0 +1,13 @@
+### 108.1. The true placement transfer and the source obstruction
+
+For any original frame $N$ use $H(M_*,N)_{ij}=\sqrt{(M_*)_{ij}N_{ij}}$. For a selected subset $I$, let $R_{I,\kappa}(H)$ sum the actual remaining path products over all gaps, with the original outer endpoints, the selected slot endpoints fixed at zero and total gap parity $\kappa$. The gap sum has no stationary normalization. Put $\bar R_{n,\kappa}$ equal to the average over $|I|=n$. Multiplying the original probe and nonprobe amplitudes gives
+$$
+ \langle\beta_n,\Pi_\epsilon v_{N,z}\rangle
+ =3^{-B}\big(\sqrt{F_c(N)}g(N)\big)^n
+     \bar R_{n,\epsilon\oplus((n\bmod2)\eta)}(H(M_*,N)).
+\tag{108.4}
+$$
+Each term retains the gap transfer of its own placement. To obtain $r_{\delta,n}$ for Definition 94.1, divide the right side by the existing parity radical $\prod_e N_e^{\epsilon_e/2}$ and integrate against the original Fourier labels with their original $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}$. Both physical orientation circles remain in this integral where they are distinct. An exact replay on both orientations for each of two contrasts verified 16 endpoint and supply cases and checked the parity products independently by original word enumeration.
+
+An original above-ridge band pair $X=P_{0,j}DP_{h,l}$ has $p$ and both band eigenvalues bounded by $2^{-\min(j,l)}$. Consequently the sums of its squared moments in (108.2) are at most $3\cdot 2^{-\min(j,l)}\|X\|_{\rm F}^2$. The remaining quantitative task is to lower-bound the capture of the signed source by these moments, retaining the placement and parity dependence in (108.4). Equations (108.1)–(108.4) already control physically normalized energy at linear probe degrees. The positive linear spectral sub-band in (106.13) remains open.
+
