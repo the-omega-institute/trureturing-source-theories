@@ -1,0 +1,49 @@
+### 204.3. Physical attainment and the duration-aware transfer
+
+For $C=(0,a-u,1)$, multiplication of the ten physical matrices gives
+$$
+ F_P(C)=C+10\tau\mathbf1.
+ \tag{204.10}
+$$
+At the pair boundaries the active coordinate is, successively,
+$a-u,2a-u,3a-u-1,4a-u-1,5a-u-1,a-u$; the other coordinate stays at $1$.
+The pair gains are $-a/3,(1-a)/3,-a/3,-a/3,(1-a)/3$.
+The final minus retains its actual coupling cut. The replay below proves
+this identity parametrically at every physical edge by a specified affine
+minimizer and inequalities against all competitors.
+
+If $B_P(i,j)$ is the minimum whole-period Bob cost, (204.10) implies
+$B_P(i,j)\ge10\tau+C_j-C_i$ for every $i,j$. This inequality
+telescopes along every whole Bob walk. Independently, nonexpansiveness
+transfers the exact eigenrow to every actual finite starting row with
+bounded error for all repetitions. From any prescribed Bob start, $L$
+from $A$, or $RL$ from $B$, gives the constant row $-\mathbf1$.
+Final incomplete periods have bounded length and cost. This proves
+attainment at every physical horizon.
+
+Every positive prefix ending at $A$ has row $s\mathbf1+(0,x,y)$ with
+$0\le x,y\le1$, because it ends in $R$ or $L$. Every charged
+preparation pair has all output coordinates at most $s-7$, while the
+actual $X_-R$ pair has all coordinates at least $s-2(1-a)/3-u$.
+Replacing a preparation pair by this critical pair therefore gains at
+least $6$ at the same duration. Replacing $L$, whose output is
+$(s-1)\mathbf1$, gains at least
+$$
+ c=1-2(1-a)/3-u\ge119/300>0
+$$
+and adds one physical edge. Successive substitutions propagate their
+improvements by monotonicity and additive equivariance. An $A$-to-$A$
+word of duration $m$, with $B$ loops and $Q$ preparation pairs, becomes
+a pure critical word of duration $m+B$, so (204.9) gives
+$$
+ W(\mathrm{old};S)\le s+\tau(m+B)+1/3-cB-6Q
+ \le s+\tau m+1/3,
+ \tag{204.11}
+$$
+using $\tau<0$. A singular prescribed-start row becomes finite after
+the first complete pair or initial $R/L$. There are only finitely many
+such bounded prefixes. An unmatched final $A\to B$ edge changes the
+terminal minimum by a uniformly bounded amount. Equations
+(204.9)–(204.11) prove the full-game and all-start assertions, including
+the original one-edge duration of $L$.
+

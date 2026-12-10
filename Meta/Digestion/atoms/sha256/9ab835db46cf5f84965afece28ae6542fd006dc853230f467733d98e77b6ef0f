@@ -1,0 +1,36 @@
+### 204.1. Literal matrices and whole responding walks
+
+Bob has vertices $0,1,2$ and all nine transitions, including loops.
+For an axis with angle $t$, toll $r$, and increment $d=t$ or $t-1$, put
+$$
+ C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+ -\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+ M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+ \tag{204.4}
+$$
+Obtain $M_Y$ by exchanging indices $1,2$ in both rows and columns,
+using $t=b,r=v$. Retain
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad
+ L_{ij}=-1.
+$$
+Alice has four critical edges $X_\pm,Y_\pm:A\to B$, $R:B\to A$,
+and $L:A\to A$. The eleven-edge version adds four $A\to B$
+preparations obtained by replacing the coupling $-r$ in (204.4) by $1$
+and subtracting $10$ from every entry, and $U_I=R-10:A\to B$.
+Every physical edge has duration one. Both Alice graphs are primitive,
+as is Bob's complete graph. Since $0<r<t<1$ on each axis, the same
+assignment calculation as §203 gives the assignment-cycle cap zero.
+
+For a conditional Bob row $S$, the exact update and terminal score are
+$$
+ F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+ \tag{204.5}
+$$
+Free Bob start means $S=(0,0,0)$; a prescribed start means one zero and
+two infinities. Splitting at the last physical Bob edge proves (204.5)
+by induction over whole responding walks. No return or period boundary
+restarts Bob. Finite-row maps are monotone, additively equivariant and
+nonexpansive in the sup norm. Let $A_e=M_e\otimes R$, with min-plus
+product: this abbreviation always retains duration two.
+

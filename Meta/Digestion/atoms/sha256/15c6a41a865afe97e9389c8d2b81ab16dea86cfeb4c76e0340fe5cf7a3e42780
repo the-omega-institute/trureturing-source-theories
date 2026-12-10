@@ -1,0 +1,9 @@
+## 204. An exact no-mixing region with four independent parameters
+
+This append uses the literal physical family of §203 at Theory revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`. It extends the sufficient
+no-mixing region by allowing the certificate columns to depend on the
+parameters. The eleven column templates and the raw-row potential method
+are inherited from §203.2. The new assertion is the following explicit
+four-parameter region and its exact scalar comparison.
+

@@ -1,0 +1,81 @@
+### 204.2. The all-raw-row certificate
+
+Put $\rho=2\tau$. The entries in the next table are $30c_{ji}$.
+$$
+\begin{array}{c|rrr}
+j&30c_{j0}&30c_{j1}&30c_{j2}\\\hline
+0&0&0&0\\
+1&6&-24+30a&-24+30a-30u\\
+2&6+10a-10b&-24+10a+20b-30v&-24+10a+20b\\
+3&2&-28+60a&-28+30a-30u\\
+4&2+10a-10b&-28+40a-30u+20b-30v&-28+40a-30u+20b\\
+5&2+10a-10b&-28+40a+20b-30v&-28+40a-30u+20b-30v\\
+6&12+20a-20b&-48+20a+40b-30v&-48+20a+40b\\
+7&8&-52+90a&-52+90a-30u\\
+8&8+20a-20b&-52+50a-30u+40b-30v&-52+50a-30u+40b\\
+9&4&-56+120a&-56+90a-30u\\
+10&10&-80+150a&-80+150a-30u
+\end{array}
+\tag{204.6}
+$$
+The dominator table, ordered $X_+,X_-,Y_+,Y_-$, is
+$$
+\begin{array}{c|rrrr}
+j&D_{X+}&D_{X-}&D_{Y+}&D_{Y-}\\\hline
+0&0&1&0&2\\1&3&10&4&6\\2&1&10&0&6\\3&0&7&4&6\\
+4&0&10&0&8\\5&3&10&0&6\\6&1&10&0&6\\7&9&10&2&6\\
+8&1&10&0&6\\9&0&10&2&6\\10&9&10&2&6
+\end{array}
+\tag{204.7}
+$$
+For every source coordinate $i$, choose one whole-pair Bob path
+$i\to k\to l$. In the following literal table each entry is the three
+two-digit pairs $kl$, ordered by $i=0,1,2$; its four columns have the
+same action order as (204.7).
+
+```text
+j    X+         X-         Y+         Y-
+0    00/00/00   00/00/10   00/00/00   00/20/00
+1    00/11/22   11/11/11   00/22/22   22/22/22
+2    00/11/11   11/11/11   00/11/00   00/22/22
+3    00/00/22   00/11/11   00/22/22   22/22/22
+4    00/11/11   11/11/11   00/11/00   00/22/22
+5    00/11/22   11/11/11   00/22/22   22/22/22
+6    01/11/11   11/11/11   01/11/01   01/22/22
+7    00/11/22   11/11/11   00/22/22   22/22/22
+8    01/11/11   11/11/11   01/11/01   01/22/22
+9    00/00/22   00/11/11   00/22/22   22/22/22
+10   02/11/22   11/11/11   02/22/22   22/22/22
+```
+
+Close $v<b$ to $v\le b$. This polytope has the sixteen vertices obtained
+by taking endpoint values of $a,u,b$ in (204.1) and $v=1/2$ or $v=b$.
+For the specified paths, each of the 132 affine expressions
+$$
+ \rho+c_{D_e(j),i}-M_e(i,k)-R(k,l)-c_{jl}
+ \tag{204.8}
+$$
+is nonnegative at every vertex, and hence throughout the polytope.
+Every nonidentically-zero expression is at least $1/150$. The same
+vertex check gives $c_{ji}\le1/3$. Thus
+$$
+ A_e\otimes c_j\le\rho\mathbf1+c_{D_e(j)}.
+$$
+The chosen path need not remain minimizing: an actual minimum is at most
+its cost. This is an affine path certificate, not the invalid inference
+that a concave minimum's upper bound follows from its vertex values.
+
+Define $\mathcal H(S)=\max_j\min_i(S_i+c_{ji})$. Since $c_0=0$,
+$$
+ \min S\le\mathcal H(S)\le\min S+1/3,
+ \qquad\mathcal H(F_{eR}(S))\le\rho+\mathcal H(S).
+$$
+The last inequality follows from row/column duality and (204.8).
+Consequently every $k$-pair word, with arbitrary signs and axes, obeys
+$$
+ W(w;S)\le k\rho+\min S+1/3.
+ \tag{204.9}
+$$
+This proves the unrestricted word quantifier, with no period-length,
+switch-count or reachable-state cutoff.
+

@@ -3302,3 +3302,431 @@ all-word proof and the exact half-interval certificate retain the scopes
 stated above; general weighted Q6.1 remains unresolved.
 
 ## 追加锚（本行以下为增补区）
+## 204. An exact no-mixing region with four independent parameters
+
+This append uses the literal physical family of §203 at Theory revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`. It extends the sufficient
+no-mixing region by allowing the certificate columns to depend on the
+parameters. The eleven column templates and the raw-row potential method
+are inherited from §203.2. The new assertion is the following explicit
+four-parameter region and its exact scalar comparison.
+
+**Theorem 204.1.** Write $a=\theta_X$, $u=r_X$, $b=\theta_Y$, $v=r_Y$.
+Suppose
+$$
+ \frac{41}{100}\le a\le\frac{21}{50},\qquad
+ \frac15\le u\le\frac{21}{100},\qquad
+ \frac8{15}\le b\le\frac58,\qquad \frac12\le v<b.
+ \tag{204.1}
+$$
+In both the six-edge and eleven-edge games of §203, the original offline
+values, with every separately prescribed or free initial-vertex convention
+and free terminals, satisfy
+$$
+ V=V_X=\tau=\frac{2-5a}{30},\qquad
+ V_Y=\lambda=\frac{1-2b}{12},\qquad
+ V_X-V_Y\ge\frac1{450}>0.
+ \tag{204.2}
+$$
+The scalar policies $V_X,V_Y$ retain Bob's entire three-vertex graph;
+only Alice's critical choices are restricted to the indicated axis.
+Charged preparations and the original loop are allowed. No word mixing
+the axes improves on the X-only period
+$$
+ P=(X_+R)(X_-R)(X_+R)(X_+R)(X_-R),\qquad |P|=10.
+ \tag{204.3}
+$$
+More precisely, every finite-horizon optimum is $H_n=n\tau+O(1)$.
+The actual word $LP^\infty$ from $A$, or $RLP^\infty$ from $B$, attains
+this rate against whole offline Bob walks. The constants may be chosen
+uniformly on (204.1). The proof works for real parameters; to obtain the
+inputs of §203 impose its additional field hypotheses
+$a,b\in\mathbb Q(\sqrt2)\setminus\mathbb Q$ and
+$u,v\in\mathbb Q(\sqrt2)$.
+
+The region has nonempty interior in all four parameters. For example,
+$$
+ a=\sqrt2-1,\quad u=(\sqrt2-1)/2,\quad
+ b=(1+\sqrt2)/4,\quad v=1/2
+$$
+belongs to it, and gives
+$$
+ V=\frac{7-5\sqrt2}{30},\quad
+ V_Y=\frac{1-\sqrt2}{24},\quad V-V_Y=\frac{23-15\sqrt2}{120}>0.
+$$
+This is a sufficient region, not a claim of maximality or universal
+no-mixing for every unequal-angle/toll input.
+
+### 204.1. Literal matrices and whole responding walks
+
+Bob has vertices $0,1,2$ and all nine transitions, including loops.
+For an axis with angle $t$, toll $r$, and increment $d=t$ or $t-1$, put
+$$
+ C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+ -\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+ M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+ \tag{204.4}
+$$
+Obtain $M_Y$ by exchanging indices $1,2$ in both rows and columns,
+using $t=b,r=v$. Retain
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad
+ L_{ij}=-1.
+$$
+Alice has four critical edges $X_\pm,Y_\pm:A\to B$, $R:B\to A$,
+and $L:A\to A$. The eleven-edge version adds four $A\to B$
+preparations obtained by replacing the coupling $-r$ in (204.4) by $1$
+and subtracting $10$ from every entry, and $U_I=R-10:A\to B$.
+Every physical edge has duration one. Both Alice graphs are primitive,
+as is Bob's complete graph. Since $0<r<t<1$ on each axis, the same
+assignment calculation as §203 gives the assignment-cycle cap zero.
+
+For a conditional Bob row $S$, the exact update and terminal score are
+$$
+ F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+ \tag{204.5}
+$$
+Free Bob start means $S=(0,0,0)$; a prescribed start means one zero and
+two infinities. Splitting at the last physical Bob edge proves (204.5)
+by induction over whole responding walks. No return or period boundary
+restarts Bob. Finite-row maps are monotone, additively equivariant and
+nonexpansive in the sup norm. Let $A_e=M_e\otimes R$, with min-plus
+product: this abbreviation always retains duration two.
+
+### 204.2. The all-raw-row certificate
+
+Put $\rho=2\tau$. The entries in the next table are $30c_{ji}$.
+$$
+\begin{array}{c|rrr}
+j&30c_{j0}&30c_{j1}&30c_{j2}\\\hline
+0&0&0&0\\
+1&6&-24+30a&-24+30a-30u\\
+2&6+10a-10b&-24+10a+20b-30v&-24+10a+20b\\
+3&2&-28+60a&-28+30a-30u\\
+4&2+10a-10b&-28+40a-30u+20b-30v&-28+40a-30u+20b\\
+5&2+10a-10b&-28+40a+20b-30v&-28+40a-30u+20b-30v\\
+6&12+20a-20b&-48+20a+40b-30v&-48+20a+40b\\
+7&8&-52+90a&-52+90a-30u\\
+8&8+20a-20b&-52+50a-30u+40b-30v&-52+50a-30u+40b\\
+9&4&-56+120a&-56+90a-30u\\
+10&10&-80+150a&-80+150a-30u
+\end{array}
+\tag{204.6}
+$$
+The dominator table, ordered $X_+,X_-,Y_+,Y_-$, is
+$$
+\begin{array}{c|rrrr}
+j&D_{X+}&D_{X-}&D_{Y+}&D_{Y-}\\\hline
+0&0&1&0&2\\1&3&10&4&6\\2&1&10&0&6\\3&0&7&4&6\\
+4&0&10&0&8\\5&3&10&0&6\\6&1&10&0&6\\7&9&10&2&6\\
+8&1&10&0&6\\9&0&10&2&6\\10&9&10&2&6
+\end{array}
+\tag{204.7}
+$$
+For every source coordinate $i$, choose one whole-pair Bob path
+$i\to k\to l$. In the following literal table each entry is the three
+two-digit pairs $kl$, ordered by $i=0,1,2$; its four columns have the
+same action order as (204.7).
+
+```text
+j    X+         X-         Y+         Y-
+0    00/00/00   00/00/10   00/00/00   00/20/00
+1    00/11/22   11/11/11   00/22/22   22/22/22
+2    00/11/11   11/11/11   00/11/00   00/22/22
+3    00/00/22   00/11/11   00/22/22   22/22/22
+4    00/11/11   11/11/11   00/11/00   00/22/22
+5    00/11/22   11/11/11   00/22/22   22/22/22
+6    01/11/11   11/11/11   01/11/01   01/22/22
+7    00/11/22   11/11/11   00/22/22   22/22/22
+8    01/11/11   11/11/11   01/11/01   01/22/22
+9    00/00/22   00/11/11   00/22/22   22/22/22
+10   02/11/22   11/11/11   02/22/22   22/22/22
+```
+
+Close $v<b$ to $v\le b$. This polytope has the sixteen vertices obtained
+by taking endpoint values of $a,u,b$ in (204.1) and $v=1/2$ or $v=b$.
+For the specified paths, each of the 132 affine expressions
+$$
+ \rho+c_{D_e(j),i}-M_e(i,k)-R(k,l)-c_{jl}
+ \tag{204.8}
+$$
+is nonnegative at every vertex, and hence throughout the polytope.
+Every nonidentically-zero expression is at least $1/150$. The same
+vertex check gives $c_{ji}\le1/3$. Thus
+$$
+ A_e\otimes c_j\le\rho\mathbf1+c_{D_e(j)}.
+$$
+The chosen path need not remain minimizing: an actual minimum is at most
+its cost. This is an affine path certificate, not the invalid inference
+that a concave minimum's upper bound follows from its vertex values.
+
+Define $\mathcal H(S)=\max_j\min_i(S_i+c_{ji})$. Since $c_0=0$,
+$$
+ \min S\le\mathcal H(S)\le\min S+1/3,
+ \qquad\mathcal H(F_{eR}(S))\le\rho+\mathcal H(S).
+$$
+The last inequality follows from row/column duality and (204.8).
+Consequently every $k$-pair word, with arbitrary signs and axes, obeys
+$$
+ W(w;S)\le k\rho+\min S+1/3.
+ \tag{204.9}
+$$
+This proves the unrestricted word quantifier, with no period-length,
+switch-count or reachable-state cutoff.
+
+### 204.3. Physical attainment and the duration-aware transfer
+
+For $C=(0,a-u,1)$, multiplication of the ten physical matrices gives
+$$
+ F_P(C)=C+10\tau\mathbf1.
+ \tag{204.10}
+$$
+At the pair boundaries the active coordinate is, successively,
+$a-u,2a-u,3a-u-1,4a-u-1,5a-u-1,a-u$; the other coordinate stays at $1$.
+The pair gains are $-a/3,(1-a)/3,-a/3,-a/3,(1-a)/3$.
+The final minus retains its actual coupling cut. The replay below proves
+this identity parametrically at every physical edge by a specified affine
+minimizer and inequalities against all competitors.
+
+If $B_P(i,j)$ is the minimum whole-period Bob cost, (204.10) implies
+$B_P(i,j)\ge10\tau+C_j-C_i$ for every $i,j$. This inequality
+telescopes along every whole Bob walk. Independently, nonexpansiveness
+transfers the exact eigenrow to every actual finite starting row with
+bounded error for all repetitions. From any prescribed Bob start, $L$
+from $A$, or $RL$ from $B$, gives the constant row $-\mathbf1$.
+Final incomplete periods have bounded length and cost. This proves
+attainment at every physical horizon.
+
+Every positive prefix ending at $A$ has row $s\mathbf1+(0,x,y)$ with
+$0\le x,y\le1$, because it ends in $R$ or $L$. Every charged
+preparation pair has all output coordinates at most $s-7$, while the
+actual $X_-R$ pair has all coordinates at least $s-2(1-a)/3-u$.
+Replacing a preparation pair by this critical pair therefore gains at
+least $6$ at the same duration. Replacing $L$, whose output is
+$(s-1)\mathbf1$, gains at least
+$$
+ c=1-2(1-a)/3-u\ge119/300>0
+$$
+and adds one physical edge. Successive substitutions propagate their
+improvements by monotonicity and additive equivariance. An $A$-to-$A$
+word of duration $m$, with $B$ loops and $Q$ preparation pairs, becomes
+a pure critical word of duration $m+B$, so (204.9) gives
+$$
+ W(\mathrm{old};S)\le s+\tau(m+B)+1/3-cB-6Q
+ \le s+\tau m+1/3,
+ \tag{204.11}
+$$
+using $\tau<0$. A singular prescribed-start row becomes finite after
+the first complete pair or initial $R/L$. There are only finitely many
+such bounded prefixes. An unmatched final $A\to B$ edge changes the
+terminal minimum by a uniformly bounded amount. Equations
+(204.9)–(204.11) prove the full-game and all-start assertions, including
+the original one-edge duration of $L$.
+
+### 204.4. The exact Y-only value
+
+Raising the parked X coordinate to $1$ increases a square raw row
+componentwise, so monotonicity bounds every Y-only word by its scalar
+boundary comparison. On $(0,1,z)$ write $q=1-b$ and $s=b-v$. The maps are
+$$
+ +:\quad z'=\min(z+b,1),\quad g=-b/3;
+ \qquad
+ -:\quad z'=\max(0,\min(z,1-v)-q),\quad g=q/3-(q-z)_+.
+$$
+Strict cuts reset to $0,1,s$. Here
+$0<s\le b-1/2\le1/8<q$, and $b>1-v$. From $0$ or $s$, plus is
+uncut and its output exceeds both $q$ and $1-v$, so either next sign
+cuts. Minus from these seeds cuts immediately. Both signs from $1$
+cut immediately. Thus the complete first-strict-cut graph is
+$$
+\begin{array}{cc|c|r|c|c}
+\mathrm{src}&\mathrm{dst}&w&D&G&
+ \lambda D+h(\mathrm{src})-h(\mathrm{dst})-G\\\hline
+0&0&-&2&-2q/3&5/6-b\\
+0&1&++&4&-2b/3&1/6\\
+0&s&+-&4&(1-2b)/3&0\\
+1&1&+&2&-b/3&1/6\\
+1&s&-&2&q/3&0\\
+s&0&-&2&s-2q/3&v+5/6-2b\\
+s&1&++&4&-2b/3&1/6\\
+s&s&+-&4&(1-2b)/3&0
+\end{array}
+\tag{204.12}
+$$
+Here $h(0)=h(s)=0$, $h(1)=1/6$, and $D$ is physical duration.
+All slacks are nonnegative. At any real input, an uncut minus reaches
+$[0,s]$, and an ensuing uncut plus leaves both uncut guards; an uncut
+plus already leaves both guards. There are at most two consecutive
+uncut steps. Therefore the initial and unfinished pieces are bounded,
+and telescoping (204.12) gives the upper rate $\lambda$.
+
+The four-edge period $Q=(Y_+R)(Y_-R)$ has the physical eigenrow
+$$
+ F_Q(0,1,b-v)=(0,1,b-v)+4\lambda\mathbf1.
+$$
+Its edgewise equality is checked below. Nonexpansiveness and $L/RL$
+give attainment from every start. The same preparation/loop replacement
+works with $Y_-R$, because $1-2q/3-v>q/3>0$. Thus $V_Y=\lambda$
+even with preparations and loops. Finally
+$-1/300\le\tau\le-1/600$ and $\lambda\le-1/180$, giving the
+gap $1/450$ in (204.2).
+
+### 204.5. Portable exact replay and source comparison
+
+Save the following complete block as `q61_204_replay.py` and run
+`python3 -B q61_204_replay.py` with assertions enabled. It needs only
+the standard library and the mathematical data printed here. Affine
+vectors have order $(1,a,u,b,v)$. Every Bellman witness is a literal
+entry of the path table above. Each eigenperiod branch is chosen at
+one rational interior point, then proved on the whole polytope by
+affine equality and all-vertex inequalities; no sampled trajectory
+is used as proof.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+assert __debug__, 'Assertions must be enabled'
+Z=(F(0),)*5
+def K(x): return (F(x),)+Z[1:]
+def add(x,y): return tuple(a+b for a,b in zip(x,y))
+def mul(x,t): return tuple(a*F(t) for a in x)
+def sub(x,y): return add(x,mul(y,-1))
+def val(x,p): return x[0]+sum(a*b for a,b in zip(x[1:],p))
+a,u,b,v=[tuple(F(j==i+1) for j in range(5)) for i in range(4)]
+one=K(1)
+vertices=[(aa,uu,bb,vv)
+ for aa,uu,bb in product(map(F,['41/100','21/50']),
+                         map(F,['1/5','21/100']),map(F,['8/15','5/8']))
+ for vv in (F(1,2),bb)]
+def nn(x): assert all(val(x,p)>=0 for p in vertices), x
+R=[[K(x) for x in r] for r in ((0,1,1),(0,0,1),(0,1,0))]
+def native(t,r,sign,axis):
+ d=t if sign==0 else sub(t,one)
+ aa=Z if sign==0 else mul(d,-1)
+ bb=sub(one,d) if sign==0 else one
+ shifts=[mul(d,F(-1,3)),mul(d,F(2,3)),mul(d,F(-1,3))]
+ C=[[Z,bb,one],[mul(aa,-1),Z,one],[Z,mul(r,-1),Z]]
+ M=[[add(C[i][j],shifts[j]) for j in range(3)] for i in range(3)]
+ ix=(0,1,2) if axis==0 else (0,2,1)
+ return [[M[i][j] for j in ix] for i in ix]
+M=[native(a,u,0,0),native(a,u,1,0),native(b,v,0,1),native(b,v,1,1)]
+C=[
+ [[0,0,0,0,0]]*3,
+ [[6,0,0,0,0],[-24,30,0,0,0],[-24,30,-30,0,0]],
+ [[6,10,0,-10,0],[-24,10,0,20,-30],[-24,10,0,20,0]],
+ [[2,0,0,0,0],[-28,60,0,0,0],[-28,30,-30,0,0]],
+ [[2,10,0,-10,0],[-28,40,-30,20,-30],[-28,40,-30,20,0]],
+ [[2,10,0,-10,0],[-28,40,0,20,-30],[-28,40,-30,20,-30]],
+ [[12,20,0,-20,0],[-48,20,0,40,-30],[-48,20,0,40,0]],
+ [[8,0,0,0,0],[-52,90,0,0,0],[-52,90,-30,0,0]],
+ [[8,20,0,-20,0],[-52,50,-30,40,-30],[-52,50,-30,40,0]],
+ [[4,0,0,0,0],[-56,120,0,0,0],[-56,90,-30,0,0]],
+ [[10,0,0,0,0],[-80,150,0,0,0],[-80,150,-30,0,0]]]
+C=[[tuple(F(z,30) for z in x) for x in c] for c in C]
+D=[[0,1,0,2],[3,10,4,6],[1,10,0,6],[0,7,4,6],
+   [0,10,0,8],[3,10,0,6],[1,10,0,6],[9,10,2,6],
+   [1,10,0,6],[0,10,2,6],[9,10,2,6]]
+paths='''00/00/00 00/00/10 00/00/00 00/20/00
+00/11/22 11/11/11 00/22/22 22/22/22
+00/11/11 11/11/11 00/11/00 00/22/22
+00/00/22 00/11/11 00/22/22 22/22/22
+00/11/11 11/11/11 00/11/00 00/22/22
+00/11/22 11/11/11 00/22/22 22/22/22
+01/11/11 11/11/11 01/11/01 01/22/22
+00/11/22 11/11/11 00/22/22 22/22/22
+01/11/11 11/11/11 01/11/01 01/22/22
+00/00/22 00/11/11 00/22/22 22/22/22
+02/11/22 11/11/11 02/22/22 22/22/22'''
+paths=[line.split() for line in paths.splitlines()]
+rho=mul(sub(K(2),mul(a,5)),F(1,15)); vx=mul(rho,F(1,2))
+vy=mul(sub(one,mul(b,2)),F(1,12))
+assert len(C)==len(D)==len(paths)==11 and C[0]==[Z]*3
+slacks=[]
+for j in range(11):
+ for x in C[j]: nn(sub(K(F(1,3)),x))
+ for e in range(4):
+  for i,kl in enumerate(paths[j][e].split('/')):
+   k,l=map(int,kl)
+   slack=sub(add(rho,C[D[j][e]][i]),add(add(M[e][i][k],R[k][l]),C[j][l]))
+   nn(slack); slacks.append(slack)
+assert len(slacks)==132
+assert min(val(s,p) for s in slacks if s!=Z for p in vertices)==F(1,150)
+center=tuple(map(F,['207/500','207/1000','3/5','11/20']))
+def eigen(initial,labels,gain):
+ row=initial
+ for label in labels:
+  mat=R if label=='R' else M[label]
+  out=[]
+  for j in range(3):
+   candidates=[add(row[i],mat[i][j]) for i in range(3)]
+   branch=min(candidates,key=lambda x:val(x,center))
+   for x in candidates: nn(sub(x,branch))
+   out.append(branch)
+  row=out
+ assert row==[add(x,gain) for x in initial]
+eigen([Z,sub(a,u),one],[0,'R',1,'R',0,'R',0,'R',1,'R'],mul(vx,10))
+eigen([Z,one,sub(b,v)],[2,'R',3,'R'],mul(vy,4))
+q=sub(one,b); seed=sub(b,v); h=[Z,K(F(1,6)),Z]
+arcs=[(0,0,mul(q,F(-2,3)),2),(0,1,mul(b,F(-2,3)),4),
+ (0,2,mul(sub(one,mul(b,2)),F(1,3)),4),(1,1,mul(b,F(-1,3)),2),
+ (1,2,mul(q,F(1,3)),2),(2,0,sub(seed,mul(q,F(2,3))),2),
+ (2,1,mul(b,F(-2,3)),4),(2,2,mul(sub(one,mul(b,2)),F(1,3)),4)]
+for src,dst,g,duration in arcs: nn(sub(add(mul(vy,duration),sub(h[src],h[dst])),g))
+nn(sub(sub(vx,vy),K(F(1,450))))
+assert all(val(vx,p)<0 for p in vertices)
+print('PASS: 2112 exact Bellman vertex checks; minimum nonzero slack 1/150')
+print('PASS: 14 native eigenperiod edges, 8 Y arcs, strict gap >= 1/450')
+```
+
+Independent recheck on 11 December 2026 ran the supplied frozen checker,
+regenerated and compared all 44 path/slack entries, and ran this portable
+checker. The supplied frozen certificate has SHA-256
+`1a75cf7e67baf4ba7d039e01e8a6cd4c30593e94cead6a0e61b0e679c7f71950`;
+the supplied checker has SHA-256
+`51386d78def5a9fb6456803921162250a1e850dfa7959aecd23163a58a7834bc`.
+These external files are not needed by the embedded replay.
+
+The immutable comparison read exact blobs at the stated pin from
+`/Users/macstudio/omega/trureturing-source-theories`, rather than its
+different checked-out HEAD. The base volume SHA-256 is
+`70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9`;
+Continuation III is
+`70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419`;
+Continuation IV is
+`26a7b361b080fc067f531a30a81a417f641c302d28cf0afea1d52c2fe1badfb0`.
+Section 202 requires a common angle; §203.2 fixes the complementary-angle
+slice. Its unchanged potential has no open angular chamber. The present
+parameter-dependent columns certify (204.1), including the different
+quadratic Y angle above. No preceding source statement is changed.
+
+Meyerovitch and Young, arXiv:2603.21449v1, own the original problem.
+The captured original HTML (SHA-256
+`584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543`)
+was independently checked at the displayed finite game preceding (6)
+and Question 6.1. Its displayed order is max over whole Alice walks,
+then min over whole Bob walks; that definition resolves the adjacent
+prose's graph-name typo. The primitive graphs, native durations,
+conditional starts and free terminals here preserve that definition.
+The base volume and §§182–183, 199–203 supply the raw-row, closed-reset
+and duration-aware antecedents. This is an ordinary mathematical proof
+with exact rational verification, not Lean/kernel verification or an
+exhaustive external priority claim. Exact optimization for every
+unequal-angle/toll input, a profitable mixed-axis example elsewhere,
+and general field membership in Q6.1 remain unresolved.
+
+### 204.6. Origin and publication verification
+
+The continuation author supplied the four-parameter construction and
+parameter-dependent certificate; a separate reviewer independently
+checked its original physical game, source comparisons, all-word proof,
+literal path entries and exact replay, and prepared this publication
+appendix. The Theory writer also ran the portable code printed in §204.5:
+all 2,112 exact Bellman vertex checks, 14 native eigenperiod edges and
+eight Y arcs passed, with minimum nonzero slack $1/150$ and gap
+at least $1/450$. The bound follows from the full affine certificates
+and analytic transfer, without a finite-word cutoff.
+Writing and scoped intake use the repository's `theory-volume-template`
+and `codex-theory-ingest` skills. The unresolved quantifiers listed in
+§204.5 and the absence of Lean/kernel acceptance are retained.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,48 @@
+### 204.4. The exact Y-only value
+
+Raising the parked X coordinate to $1$ increases a square raw row
+componentwise, so monotonicity bounds every Y-only word by its scalar
+boundary comparison. On $(0,1,z)$ write $q=1-b$ and $s=b-v$. The maps are
+$$
+ +:\quad z'=\min(z+b,1),\quad g=-b/3;
+ \qquad
+ -:\quad z'=\max(0,\min(z,1-v)-q),\quad g=q/3-(q-z)_+.
+$$
+Strict cuts reset to $0,1,s$. Here
+$0<s\le b-1/2\le1/8<q$, and $b>1-v$. From $0$ or $s$, plus is
+uncut and its output exceeds both $q$ and $1-v$, so either next sign
+cuts. Minus from these seeds cuts immediately. Both signs from $1$
+cut immediately. Thus the complete first-strict-cut graph is
+$$
+\begin{array}{cc|c|r|c|c}
+\mathrm{src}&\mathrm{dst}&w&D&G&
+ \lambda D+h(\mathrm{src})-h(\mathrm{dst})-G\\\hline
+0&0&-&2&-2q/3&5/6-b\\
+0&1&++&4&-2b/3&1/6\\
+0&s&+-&4&(1-2b)/3&0\\
+1&1&+&2&-b/3&1/6\\
+1&s&-&2&q/3&0\\
+s&0&-&2&s-2q/3&v+5/6-2b\\
+s&1&++&4&-2b/3&1/6\\
+s&s&+-&4&(1-2b)/3&0
+\end{array}
+\tag{204.12}
+$$
+Here $h(0)=h(s)=0$, $h(1)=1/6$, and $D$ is physical duration.
+All slacks are nonnegative. At any real input, an uncut minus reaches
+$[0,s]$, and an ensuing uncut plus leaves both uncut guards; an uncut
+plus already leaves both guards. There are at most two consecutive
+uncut steps. Therefore the initial and unfinished pieces are bounded,
+and telescoping (204.12) gives the upper rate $\lambda$.
+
+The four-edge period $Q=(Y_+R)(Y_-R)$ has the physical eigenrow
+$$
+ F_Q(0,1,b-v)=(0,1,b-v)+4\lambda\mathbf1.
+$$
+Its edgewise equality is checked below. Nonexpansiveness and $L/RL$
+give attainment from every start. The same preparation/loop replacement
+works with $Y_-R$, because $1-2q/3-v>q/3>0$. Thus $V_Y=\lambda$
+even with preparations and loops. Finally
+$-1/300\le\tau\le-1/600$ and $\lambda\le-1/180$, giving the
+gap $1/450$ in (204.2).
+

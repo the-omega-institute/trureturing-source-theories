@@ -1,0 +1,15 @@
+### 204.6. Origin and publication verification
+
+The continuation author supplied the four-parameter construction and
+parameter-dependent certificate; a separate reviewer independently
+checked its original physical game, source comparisons, all-word proof,
+literal path entries and exact replay, and prepared this publication
+appendix. The Theory writer also ran the portable code printed in §204.5:
+all 2,112 exact Bellman vertex checks, 14 native eigenperiod edges and
+eight Y arcs passed, with minimum nonzero slack $1/150$ and gap
+at least $1/450$. The bound follows from the full affine certificates
+and analytic transfer, without a finite-word cutoff.
+Writing and scoped intake use the repository's `theory-volume-template`
+and `codex-theory-ingest` skills. The unresolved quantifiers listed in
+§204.5 and the absence of Lean/kernel acceptance are retained.
+
