@@ -1,0 +1,44 @@
+**Lemma 198.5 (Supporting scalar error and state bound for (198.5)).** Let $G,H$ be arbitrary finite primitive physical directed multigraphs, $d=|V_G|$, and let $b\ge1$ make Bob's Boolean adjacency power positive. Write $p_-,p_+$ for the least and greatest actual physical edge-pair payoffs and $\Omega=p_+-p_-$. For $h\in K$, $h>0$, the reachable graph of (198.5), initialized at $(v,0)$ for every Alice vertex $v$, is finite. If $r_h$ is its maximum reachable cycle mean, then
+
+$$
+r_h\le V\le r_h+h,
+\qquad
+|\mathcal S_h|\le |V_H|\,d\bigl(\lfloor b\Omega/h+b\rfloor+1\bigr)^{d-1}.
+\tag{198.10}
+$$
+
+It has at most $d\bigl(\lfloor b\Omega/h+b\rfloor+1\bigr)^{d-1}|E_H|$ edges, retaining every parallel physical Alice label. A reachable cycle and a finite potential certify the two scalar endpoints. These conclusions validate the particular quantizer in Proposition 198.3; they do not assert a new general approximation theorem or improve the earlier sparse state bound.
+
+*Proof.* Along a fixed whole legal word let $z_t$ be the quantized normalized row, $s_t$ the sum of its recorded minima, and $B_t=s_t\mathbf1+z_t$. Flooring, monotonicity and additive homogeneity give
+
+$$
+F_{e_{t+1}}(B_t)-h\mathbf1\le B_{t+1}\le F_{e_{t+1}}(B_t),
+\qquad B_t\le A_t\le B_t+th\mathbf1.
+$$
+
+Since $\min z_t=0$, this implies $s_t\le F(w[1:t])\le s_t+th$ for every word and every prefix.
+
+For any finite starting row $U$ and any $b$ actual Alice edges, unrounded evolution has each coordinate between $\min U+bp_-$ and $\min U+bp_+$. The upper bound uses an actual length-$b$ Bob path from a minimizing coordinate of $U$ to each terminal vertex. Compare the rounded and unrounded evolutions over only their last $b$ steps, from the same rounded starting row. Their coordinate discrepancies lie between $-bh$ and zero, so rounded spread is at most $b\Omega+bh$. At $t<b$, backwards Bob paths into every terminal vertex and the literal zero start give spread at most $t\Omega+th$. Thus every reachable $z$ has coordinates $k_jh$ with $\min k_j=0$ and $0\le k_j\le\lfloor b\Omega/h+b\rfloor$. Choosing a zero coordinate proves the row count. Every physical outgoing Alice edge gives one deterministic transition, proving the edge count. Missing Bob transitions remain infinite throughout.
+
+Subtract $r_h$ from every reachable graph edge weight $m$. Every cycle has nonpositive reduced weight. The maximum reduced weight of a finite path starting at $s$, including the empty path, defines a finite $H(s)\in K$: deleting nonpositive cycles leaves a simple path. Every transition $s\to s'$ satisfies
+
+$$
+m\le r_h+H(s)-H(s').
+\tag{198.11}
+$$
+
+Telescoping and the wordwise bound yield $F(w)\le |w|(r_h+h)+\operatorname{osc}H$, hence the upper endpoint. Follow a physical access path to an attaining graph cycle and repeat its physical labels. The rounded scalar has rate $r_h$ at every horizon, including terminal fragments, and the true offline payoff is at least that scalar. This proves the lower endpoint without restarting Bob between cycles. $\square$
+
+At $h=\varepsilon\Omega$, $\Omega>0$, the state bound in (198.10) is $|V_H|d(\lfloor b/\varepsilon+b\rfloor+1)^{d-1}$. If $\Omega=0$, the value is exactly the common payoff. For decreasing $h_n=\Omega2^{-n}$, taking running maxima of $r_{h_n}$ and running minima of $r_{h_n}+h_n$ gives nested scalar intervals of width at most $\Omega2^{-n}$. This says nothing about Hausdorff convergence of their normalized state sets; Proposition 198.3 disproves that implication for this very quantizer.
+
+The sharper antecedent is Theorem 116.1: retaining exact per-Alice-edge baselines and rounding only the within-edge variation $W$ gives
+
+$$
+|V_H|\,d\bigl(1+b\lfloor W/h\rfloor\bigr)^{d-1},\qquad W\le\Omega.
+\tag{198.12}
+$$
+
+Proposition 117.1 already gives its Bellman upper potential and physical periodic lower witness, and Corollary 119.1 already proves polynomial bit time in the input length and $1+W/h$ for fixed $d$. Its bound is no larger than (198.10). Section 194 independently supplies arbitrary-primitive physical splicing, effective pressure enclosures and periodic whole-word certificates. The new use of the score quantizer here is its explicit geometric counterexample, together with a direct check that scalar certification survives that failure. Cycle-mean computation itself is standard: R. M. Karp, *A characterization of the minimum cycle mean in a digraph*, Discrete Mathematics 23 (1978), 309–311, [DOI 10.1016/0012-365X(78)90011-0](https://doi.org/10.1016/0012-365X(78)90011-0).
+
+For comparison, on fixed physical graphs $\|P-P'\|_\infty\le\eta$ gives $|F_P(w)-F_{P'}(w)|\le |w|\eta$ and therefore $|V(P)-V(P')|\le\eta$. Scalar value is Lipschitz even though the true orbit closure in Proposition 198.1 is discontinuous.
+

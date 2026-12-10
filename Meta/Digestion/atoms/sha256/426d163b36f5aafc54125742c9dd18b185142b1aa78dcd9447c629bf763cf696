@@ -1,0 +1,16 @@
+**Proposition 198.2 (Saturated local-error reachability need not converge).** Fix the integer game $N=M_0$ from Proposition 198.1, and put $\Phi(X)=(X\otimes N)^0$, where the superscript denotes min-normalization. Its true matrix orbit after the first edge is $\{N\}$. For every $\delta>0$ there is a finite $\delta$-pseudoorbit from $N$ to the zero matrix, at distance one from that true class, within $[0,1]^4$.
+
+*Proof.* For $0\le c\le1$, the matrix $J_c=\begin{pmatrix}0&c\\c&0\end{pmatrix}$ satisfies $\Phi(J_c)=J_c$. Choose $k$ with $1/k\le\delta$ and set $X_j=J_{1-j/k}$ for $0\le j\le k$. Then $X_0=N$, $X_k=J_0$, and $\|X_{j+1}-\Phi(X_j)\|_\infty=1/k$. At $\delta=1/k$ all these states are exact mesh nodes. $\square$
+
+Thus an outer mesh graph containing every edge $X\to Y$ with $\|Y-\Phi(X)\|_\infty\le\delta$, saturated over all times from $N$, has Hausdorff error at least one at every mesh $1/k$. The row version is $x\mapsto\operatorname{clip}(x,[-1,1])$ for $x=A_1-A_0$: the true free-start row stays zero, while arbitrarily small local errors can traverse its interval of fixed points. The obstruction is to unbounded-time shadowing, not to finite-time error estimates or exact invariant certificates.
+
+The deterministic score quantizer is more restrictive than that outer graph, but it too can fail geometrically on one fixed exact input. At each edge, for a normalized row $z$ set
+
+$$
+y=F_e(z),\qquad m=\min_j y_j,\qquad
+Q_h(e,z)_j=h\left\lfloor\frac{y_j-m}{h}\right\rfloor.
+\tag{198.5}
+$$
+
+The exact minimum $m$ is retained as a scalar edge weight. This is rounding of normalized coordinates after each physical update; it is distinct from the payoff-table rounding of Theorem 116.1.
+

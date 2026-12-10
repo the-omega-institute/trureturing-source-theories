@@ -1,0 +1,31 @@
+### 198.6. Physical replay fixtures, source checks and remaining scope
+
+The supplied exact replay uses rational pairs $a+b\sqrt2$, sign comparisons by squares, and actual infinite entries for absent Bob transitions. Its rotation fixture has one-vertex Alice with two loops, complete two-state Bob, $\theta=\sqrt2-1$, and matrices
+
+$$
+M_\delta=\begin{pmatrix}-\delta/2&1-\delta/2\\\delta/2&\delta/2\end{pmatrix},
+\qquad \delta\in\{\theta,\theta-1\}.
+\tag{198.13}
+$$
+
+The difference update is $x\mapsto\operatorname{clip}(x+\delta,[0,1])$. Choosing the two increments to maintain $x_n=\{n\theta\}$ gives a whole predetermined Alice word with zero coordinate mean and bounded endpoint row. The diagonal candidate sum is zero on either edge, so the mean never increases on any word. Hence its independently known value is zero; this fixture is a sanity check, not a new exact-value class.
+
+The genuinely sparse fixture has Bob support $0\to0,0\to1,1\to2,2\to0$, with primitive exponent four, and Alice edges $A\to A$, $A\to B$, $B\to A$. In that order its literal matrices are
+
+$$
+\begin{pmatrix}\sqrt2-1&1/3&+\infty\\+\infty&+\infty&1+\sqrt2\\-2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}2/3&1-\sqrt2&+\infty\\+\infty&+\infty&-1\\\sqrt2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}-1&2&+\infty\\+\infty&+\infty&1-\sqrt2\\1/2&+\infty&+\infty\end{pmatrix}.
+\tag{198.14}
+$$
+
+It exercises the last-$b$-step bound without completing Bob's graph or changing physical time. The observed certificate sizes are:
+
+| Physical fixture | Relative mesh $\varepsilon=h/\Omega$ | Reachable states | Bound (198.10) | Edges |
+| --- | --- | --- | --- | --- |
+| Rotation | $1/2$ | 1 | 8 | 2 |
+| Rotation | $1/4$ | 3 | 12 | 6 |
+| Rotation | $1/8$ | 6 | 20 | 12 |
+| Rotation | $1/16$ | 6 | 36 | 12 |
+| Sparse | $1/2$ | 6 | 1,014 | 11 |
+| Sparse | $1/4$ | 14 | 2,646 | 24 |

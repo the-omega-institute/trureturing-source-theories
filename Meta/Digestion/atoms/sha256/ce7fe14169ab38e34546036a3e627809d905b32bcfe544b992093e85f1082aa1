@@ -1,0 +1,26 @@
+**Proposition 198.4 (Fixed game, prefix and recurrent matrix, arbitrarily delayed attraction).** Take one-vertex Alice with loops $P,N,R$, complete two-state Bob, and
+
+$$
+M_P=\begin{pmatrix}0&1\\0&1\end{pmatrix},\qquad
+M_N=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+M_R=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\tag{198.8}
+$$
+
+The actual free-start prefix $P$ produces $A(0)=(0,1)$. Fix $C(0)=0$, identity tight assignments, and, for each integer $T\ge0$, the whole legal suffix $N^TRRR\cdots$. The reference remains $C(n)=0$, all slacks are nonnegative, and their entrywise infimum and liminf are the same fixed matrix $\Delta=0$. Its zero graph is strongly connected. Nevertheless
+
+$$
+A(n)-C(n)=
+\begin{cases}
+(0,1),&0\le n\le T,\\
+(0,0),&n\ge T+1.
+\end{cases}
+\tag{198.9}
+$$
+
+*Proof.* The matrix $N$ fixes $(0,1)$, whereas $R$ sends it to zero. Both fix the reference zero row with tight diagonal candidates. Off-diagonal slacks equal one during $N$ and zero at every $R$, which verifies the all-time lower bound and recurrent-infimum hypotheses of §§196–197. Their shortest-path limit is zero, and the literal updates give (198.9). $\square$
+
+For any claimed convergence time based only on this fixed game, prefix row, $\Delta$ and centered accuracy less than $1/2$, choose $T$ at least that time. The centered error is still $(-1/2,1/2)$. Thus there is no rate uniform over all such legal suffixes, even though every suffix here is eventually constant and computable. The window regulator $N(\varepsilon)$ in Lemma 197.9 is additional information.
+
+A global tight cap does not repair the missing rate. Replace $M_P$ by $M_P-\tfrac12\mathbf1$. Every physical matrix then has designated diagonal sum zero, so its candidate inequalities make the coordinate mean nonincreasing on every word. The words $N^n$ attain zero, giving the original value $V=0$. The prefix row is now $(-1/2,1/2)$, stays there for $T$ suffix steps, and becomes $(-1/2,-1/2)$ at the first $R$. The reference, recurrent matrix and centered error through time $T$ are unchanged.
+

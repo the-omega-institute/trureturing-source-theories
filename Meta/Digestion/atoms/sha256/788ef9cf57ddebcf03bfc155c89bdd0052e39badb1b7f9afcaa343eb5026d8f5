@@ -1,0 +1,6 @@
+## 198. Literal min-plus orbit nonuniformity and the geometric limits of scalar rounding
+
+This section follows §197 at fixed Theory revision `45b1d91f8dd9cb2052605a3bb2564d8b20841425`. Put $K=\mathbb Q(\sqrt2)$ with its positive real embedding. The new conclusions are explicit obstructions to geometric approximation of actual localized classes and to a suffix-uniform attraction rate. The supporting scalar construction is compared with the already stronger finite-precision results of [Continuation II, §§116–120](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md#116-finite-precision-with-exact-per-edge-baselines); neither sparse-Bob approximation nor its fixed-dimension complexity is claimed anew.
+
+The exact-output obstruction is already [base Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#22-undecidability-of-exact-value-with-a-fixed-payoff-alphabet): no general terminating exact-value algorithm with decidable zero comparison exists, even on the specified primitive fixed-alphabet family under the promise $V\in K$. That repository theorem is distinct from the still-unresolved membership question: does every arbitrary primitive $K$ input have $V\in K$? The present results do not resolve that question.
+
