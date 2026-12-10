@@ -1,0 +1,68 @@
+**Theorem 96.1.** Set
+
+$$
+A_+=2(g_1+k_{g_1}),\qquad B_-=2(k_{g_2}-g_2)>0,\qquad
+L_*={A_+B_-\over A_++B_-},\qquad y_*={B_-\over A_++B_-}.
+$$
+
+Then
+
+$$
+\kappa_{\rm axes}(c):=\delta\inf_{q\in\mathbb R}
+ \max_{j=1,2}\ell_{g_j}(q;s_j)
+ =\delta cL_*+O(1).
+\tag{96.2}
+$$
+
+Every sequence whose maximum cost is within $o(c)$ of this infimum satisfies $c-q\to y_*$. In particular the leading optimizing displacement is unique and lies strictly between the two alternative axes. The null axis $q=0$ instead has loss of order $c^2$. These are statements about this fixed-axis PVM family and its optimal classical decision rule, inherited from §95, rather than the unrestricted collective optimum.
+
+*Proof.* Put $f_g(r)=F(1,Z_gr^2)$ and
+$H_g(r)=(g-K_g)r^2-2gr+f_g(r)$. For $r>0$ let $x=x(r)$ solve $x^2=Z_gr^2(1-x)$. Implicit differentiation gives
+
+$$
+f_g'(r)={2x\over r},\qquad
+f_g''(r)=-{2Z_g(1-x)\over2-x},\qquad
+f_g'''(r)={2Z_gx'(r)\over(2-x)^2}>0.
+\tag{96.3}
+$$
+
+The endpoint identities, including their signs, are
+
+$$
+\begin{gathered}
+x(1)=K_g,\quad f_g(1)=K_g+g,\quad f_g'(1)=2K_g,\\
+H_g(0)=H_g(1)=H_g'(1)=0,\qquad H_g'(0+)=2(k_g-g)>0,\\
+H_g''(0+)=2(g-\sinh g)<0,\qquad
+H_g''(1)=2\{g-2\tanh(g/2)\}>0.
+\end{gathered}
+\tag{96.4}
+$$
+
+Thus $H_g''$ strictly increases, with one zero in $(0,1)$. Consequently $H_g'$ first decreases and then increases; it is negative just left of $1$ and has precisely one zero inside $(0,1)$. It follows that $H_g>0$ on $(0,1)$. The quotient by $r(1-r)^2$ has positive continuous endpoint limits $H_g'(0+)$ and $H_g''(1)/2$. Hence some $d_g>0$ satisfies
+
+$$
+H_g(r)\ge d_gr(1-r)^2\quad(0\le r\le1),\qquad
+H_g(r)\ge\tfrac12H_g''(1)(r-1)^2\quad(r\ge1).
+\tag{96.5}
+$$
+
+For every $s>0$, (96.1) is nonnegative and vanishes exactly at $q=s$. Indeed, for $0\le q\le s$ it is at least $(g-K_g)(s^2-q^2)$. For $q>s$, set $r=(q-s)/q\in(0,1)$; for $q<0$, set $Q=-q$ and $r=(s+Q)/Q>1$. Homogeneity and (96.5) give, respectively,
+
+$$
+\ell_g(q;s)=q^2H_g(r)\ge d_g{s^2(q-s)\over q},\qquad
+\ell_g(q;s)=Q^2H_g(r)\ge\tfrac12H_g''(1)s^2.
+\tag{96.6}
+$$
+
+These estimates control both unbounded tails without claiming coercivity. The trial $q=c$ has maximum cost $O(c)$. Any axis with maximum cost at most $Cc$ must therefore obey $|q-c|\le C'$: use the first alternative alone, exclude $q<0$ and $q\ge2c$ by their quadratic lower bounds, and on $[0,c]$ and $[c,2c]$ use lower bounds $(g_1-K_{g_1})c(c-q)$ and $d_{g_1}c(q-c)/2$. For sufficiently large $c$ this also confines the infimum to a compact interval where it is attained.
+
+Finally $f_g(r)=2k_gr-Z_gr^2/2+O(r^3)$ as $r\downarrow0$. Write $y=c-q$, $w_1=y$, $w_2=y-1$. On every fixed bounded $y$ interval, homogeneity yields uniformly
+
+$$
+{\ell_{g_j}(c-y;s_j)\over c}
+=2g_jw_j+2k_{g_j}|w_j|+O(c^{-1}).
+\tag{96.7}
+$$
+
+The maximum of the two limiting functions strictly decreases on $(-\infty,0]$ and strictly increases on $[1,\infty)$. On $[0,1]$ it equals $\max\{A_+y,B_-(1-y)\}$, with unique minimum $L_*$ at $y_*$. Localization and the uniform error prove (96.2) and convergence of every $o(c)$ near-minimizer. $\square$
+

@@ -3099,3 +3099,144 @@ For the common cut the faithful Loewner comparison (92.20) bounds every outcome 
 The Schur representation and the original cutoff comparison are inherited from §§91–93. The accompanying rotated-axis proof and replay check the finite binomial coefficients, saddle limits and faithful cutoff comparisons. The entropy coefficient for arbitrary collective measurements remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 96. Optimal large-shift coefficient among fixed Schur occupation axes
+
+Continue §§91–94 at Theory pin `45b1d91f8dd9cb2052605a3bb2564d8b20841425` and use §95's fixed-axis score theorem and its transfer to both actual cut nulls. Keep the physical parameter $p$, put $\delta=\beta-\alpha>0$, $g_1=\xi-a>0$, $g_2=\xi$, and use the same exact entropy calibration. Here $c>1$ may be any sufficiently large fixed family parameter. The copy limit is always taken first, with the common measurement axis $-qh_m$ and both $c,q$ fixed; only subsequently is $c\to\infty$ considered. Axes depending on the copy index are outside this optimization.
+
+Write $K_g=1-e^{-g}$, $Z_g=e^g+e^{-g}-2$ and $k_g=\sqrt{Z_g}=2\sinh(g/2)>g$. In the notation of §95, its exact loss coefficient divided by $\delta$ is
+
+$$
+\ell_g(q;s)=(g-K_g)(s-q)^2+2gq(s-q)
+                  +F(q^2,Z_g(s-q)^2),\qquad s_1=c,\quad s_2=c-1.
+\tag{96.1}
+$$
+
+Here $F(0,z)=F(A,0)=0$ and, for $A,z>0$,
+$F(A,z)=x+A\log(A/(A-x))$, where $x^2=z(A-x)$ and $0<x<A$; $F$ is homogeneous of degree one. This also follows directly by maximizing $x(1+\log(z/x))+A\mathcal H(x/A)$, where $\mathcal H(t)=-t\log t-(1-t)\log(1-t)$.
+
+**Theorem 96.1.** Set
+
+$$
+A_+=2(g_1+k_{g_1}),\qquad B_-=2(k_{g_2}-g_2)>0,\qquad
+L_*={A_+B_-\over A_++B_-},\qquad y_*={B_-\over A_++B_-}.
+$$
+
+Then
+
+$$
+\kappa_{\rm axes}(c):=\delta\inf_{q\in\mathbb R}
+ \max_{j=1,2}\ell_{g_j}(q;s_j)
+ =\delta cL_*+O(1).
+\tag{96.2}
+$$
+
+Every sequence whose maximum cost is within $o(c)$ of this infimum satisfies $c-q\to y_*$. In particular the leading optimizing displacement is unique and lies strictly between the two alternative axes. The null axis $q=0$ instead has loss of order $c^2$. These are statements about this fixed-axis PVM family and its optimal classical decision rule, inherited from §95, rather than the unrestricted collective optimum.
+
+*Proof.* Put $f_g(r)=F(1,Z_gr^2)$ and
+$H_g(r)=(g-K_g)r^2-2gr+f_g(r)$. For $r>0$ let $x=x(r)$ solve $x^2=Z_gr^2(1-x)$. Implicit differentiation gives
+
+$$
+f_g'(r)={2x\over r},\qquad
+f_g''(r)=-{2Z_g(1-x)\over2-x},\qquad
+f_g'''(r)={2Z_gx'(r)\over(2-x)^2}>0.
+\tag{96.3}
+$$
+
+The endpoint identities, including their signs, are
+
+$$
+\begin{gathered}
+x(1)=K_g,\quad f_g(1)=K_g+g,\quad f_g'(1)=2K_g,\\
+H_g(0)=H_g(1)=H_g'(1)=0,\qquad H_g'(0+)=2(k_g-g)>0,\\
+H_g''(0+)=2(g-\sinh g)<0,\qquad
+H_g''(1)=2\{g-2\tanh(g/2)\}>0.
+\end{gathered}
+\tag{96.4}
+$$
+
+Thus $H_g''$ strictly increases, with one zero in $(0,1)$. Consequently $H_g'$ first decreases and then increases; it is negative just left of $1$ and has precisely one zero inside $(0,1)$. It follows that $H_g>0$ on $(0,1)$. The quotient by $r(1-r)^2$ has positive continuous endpoint limits $H_g'(0+)$ and $H_g''(1)/2$. Hence some $d_g>0$ satisfies
+
+$$
+H_g(r)\ge d_gr(1-r)^2\quad(0\le r\le1),\qquad
+H_g(r)\ge\tfrac12H_g''(1)(r-1)^2\quad(r\ge1).
+\tag{96.5}
+$$
+
+For every $s>0$, (96.1) is nonnegative and vanishes exactly at $q=s$. Indeed, for $0\le q\le s$ it is at least $(g-K_g)(s^2-q^2)$. For $q>s$, set $r=(q-s)/q\in(0,1)$; for $q<0$, set $Q=-q$ and $r=(s+Q)/Q>1$. Homogeneity and (96.5) give, respectively,
+
+$$
+\ell_g(q;s)=q^2H_g(r)\ge d_g{s^2(q-s)\over q},\qquad
+\ell_g(q;s)=Q^2H_g(r)\ge\tfrac12H_g''(1)s^2.
+\tag{96.6}
+$$
+
+These estimates control both unbounded tails without claiming coercivity. The trial $q=c$ has maximum cost $O(c)$. Any axis with maximum cost at most $Cc$ must therefore obey $|q-c|\le C'$: use the first alternative alone, exclude $q<0$ and $q\ge2c$ by their quadratic lower bounds, and on $[0,c]$ and $[c,2c]$ use lower bounds $(g_1-K_{g_1})c(c-q)$ and $d_{g_1}c(q-c)/2$. For sufficiently large $c$ this also confines the infimum to a compact interval where it is attained.
+
+Finally $f_g(r)=2k_gr-Z_gr^2/2+O(r^3)$ as $r\downarrow0$. Write $y=c-q$, $w_1=y$, $w_2=y-1$. On every fixed bounded $y$ interval, homogeneity yields uniformly
+
+$$
+{\ell_{g_j}(c-y;s_j)\over c}
+=2g_jw_j+2k_{g_j}|w_j|+O(c^{-1}).
+\tag{96.7}
+$$
+
+The maximum of the two limiting functions strictly decreases on $(-\infty,0]$ and strictly increases on $[1,\infty)$. On $[0,1]$ it equals $\max\{A_+y,B_-(1-y)\}$, with unique minimum $L_*$ at $y_*$. Localization and the uniform error prove (96.2) and convergence of every $o(c)$ near-minimizer. $\square$
+
+### 96.1. Comparison with the optimized weighted geometric-mean converse
+
+Let $C_{\rm PM}(c)$ denote §93.3's optimized weighted Kubo–Ando geometric-mean lower bound on the loss, for this same exactly centered family. Remove the common rotation $R(-ch)$ and the scalar determinants of the two middle blocks. With $u_j=g_j/2$, put $X=\operatorname{diag}(e^{u_1},e^{-u_1})$, $Y(h)=R(h)\operatorname{diag}(e^{u_2},e^{-u_2})R(h)^{\mathsf T}$ and
+
+$$
+E_\lambda(h)=\log(X\#_\lambda Y(h))-(1-\lambda)\log X-\lambda\log Y(h).
+$$
+
+This traceless real symmetric matrix is jointly analytic in $h$, the positive gaps and $\lambda$ in a neighborhood of $[0,1]$. Indeed all matrix functions are analytic on uniformly positive spectra, including $C^\lambda=\exp(\lambda\log C)$; repeated eigenvalues and endpoint weights introduce no singularity. Reflection parity gives, uniformly for $\lambda\in[0,1]$ and gaps in a compact positive set,
+
+$$
+(E_\lambda)_{HL}=\gamma_\lambda h+O(h^3),\qquad
+(E_\lambda)_{HH}=\eta_\lambda h^2+O(h^4),
+\tag{96.8}
+$$
+
+where $\gamma_\lambda,\eta_\lambda$ are continuous and bounded. Set $d=u_2-u_1=a/2$ and $u_\lambda=(1-\lambda)u_1+\lambda u_2$. Divided differences in the defining congruence give explicitly
+
+$$
+\gamma_\lambda=2\left\{
+ {u_\lambda\sinh u_2\over\sinh u_\lambda}
+ {\sinh(\lambda d)\over\sinh d}-\lambda u_2\right\}.
+\tag{96.9}
+$$
+
+For example, the congruence core at $h=0$ is $\operatorname{diag}(e^d,e^{-d})$ and its off-diagonal derivative is $2\sinh u_2$; the power and logarithm divided differences are $\sinh(\lambda d)/\sinh d$ and $u_\lambda/\sinh u_\lambda$. The quotient at $d=0$ is $\lambda$. Thus $\gamma_\lambda=0$ for equal gaps and at $\lambda=0,1$, uniformly and without excluding any weight. For $d>0$ it is strictly positive at interior weights: write $S(t)=\sinh(t)/t$, $S(0)=1$. The derivative of $\log S$ strictly increases, and the equal-length intervals $[u_\lambda,u_2]$ and $[\lambda d,d]$ differ by the positive translation $u_1$. Formula (96.9) consequently gives the useful uniform bound
+
+$$
+0\le\gamma_\lambda\le2u_2\{S(u_2)/S(u_1)-1\}\longrightarrow0
+\quad(a\downarrow0).
+\tag{96.10}
+$$
+
+Conjugating back, its $HH$ entry is
+$(E_\lambda)_{HH}\cos(2ch)+(E_\lambda)_{HL}\sin(2ch)$. Scalar sectors and removed determinants have zero log defect. Therefore the entropy deficit coefficient and its optimized value are
+
+$$
+C_\lambda(c)=\delta(2c\gamma_\lambda+\eta_\lambda),\qquad
+{C_{\rm PM}(c)\over c}=2\delta\max_{0\le\lambda\le1}\gamma_\lambda+O(c^{-1}).
+\tag{96.11}
+$$
+
+The $h$ remainder is uniform in $\lambda$ for each fixed $c$; no remainder uniform in unbounded $c$ is needed or asserted. The exactly calibrated tilt displacements $O_c(h^2+\max_j|v_j|)$ change the defect by $O_c((h^2+\max_j|v_j|)h^2)$, uniformly in $\lambda$, and so preserve this coefficient when $v_j=o(h^2)$. The same actual-cut transfer as in §§93,95 applies.
+
+As $a\downarrow0$ with $\xi$ fixed,
+$L_*\to(k_\xi^2-\xi^2)/k_\xi>0$, whereas $\max_\lambda\gamma_\lambda\to0$. Choose sufficiently small **positive** physical $a$, its tied $b$, and then sufficiently large fixed $c$ (also satisfying the earlier family lower bounds). Equations (96.2), (96.10)–(96.11) prove
+
+$$
+0<C_{\rm PM}(c)<\kappa_{\rm axes}(c).
+\tag{96.12}
+$$
+
+Positivity follows already from $\gamma_{1/2}>0$ for large $c$. The mean converse bounds loss from below; the optimized fixed-axis PVM gives an attainable loss above that bound. Their strict separation does not prove a gap for the unrestricted collective optimum or evaluate the whole-power mixture entropy coefficient. The weighted-mean framework retains the attribution in §§91,93 to Mosonyi–Szilágyi–Weiner and Frenkel–Mosonyi–Vrana–Weiner; the addition here is the scalar global optimization and this scoped comparison.
+
+The independent bounded replay `replay.py` checks the saddle against its concave entropy maximization, symbolic derivatives and the small-$r$ expansion, both axis tails, finite-$c$ localization, and direct high-precision $2\times2$ weighted means including endpoint weights and equal gaps. It also supplies a rational Taylor-bound certificate of the strict slope comparison for the scalar example $(g_1,g_2)=(9/10,1)$. Its saved `replay.json` supplements the proof; sampled grids do not establish its global or uniform quantifiers. No build, formal acceptance or new literature-priority claim is made.
+
+## 追加锚（本行以下为增补区）

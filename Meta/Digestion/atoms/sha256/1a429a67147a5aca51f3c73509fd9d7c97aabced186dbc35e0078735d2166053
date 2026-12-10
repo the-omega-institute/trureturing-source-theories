@@ -1,0 +1,15 @@
+## 96. Optimal large-shift coefficient among fixed Schur occupation axes
+
+Continue §§91–94 at Theory pin `45b1d91f8dd9cb2052605a3bb2564d8b20841425` and use §95's fixed-axis score theorem and its transfer to both actual cut nulls. Keep the physical parameter $p$, put $\delta=\beta-\alpha>0$, $g_1=\xi-a>0$, $g_2=\xi$, and use the same exact entropy calibration. Here $c>1$ may be any sufficiently large fixed family parameter. The copy limit is always taken first, with the common measurement axis $-qh_m$ and both $c,q$ fixed; only subsequently is $c\to\infty$ considered. Axes depending on the copy index are outside this optimization.
+
+Write $K_g=1-e^{-g}$, $Z_g=e^g+e^{-g}-2$ and $k_g=\sqrt{Z_g}=2\sinh(g/2)>g$. In the notation of §95, its exact loss coefficient divided by $\delta$ is
+
+$$
+\ell_g(q;s)=(g-K_g)(s-q)^2+2gq(s-q)
+                  +F(q^2,Z_g(s-q)^2),\qquad s_1=c,\quad s_2=c-1.
+\tag{96.1}
+$$
+
+Here $F(0,z)=F(A,0)=0$ and, for $A,z>0$,
+$F(A,z)=x+A\log(A/(A-x))$, where $x^2=z(A-x)$ and $0<x<A$; $F$ is homogeneous of degree one. This also follows directly by maximizing $x(1+\log(z/x))+A\mathcal H(x/A)$, where $\mathcal H(t)=-t\log t-(1-t)\log(1-t)$.
+
