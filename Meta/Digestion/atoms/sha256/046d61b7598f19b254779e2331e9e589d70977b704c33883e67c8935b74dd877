@@ -1,0 +1,14 @@
+## 1144. Uniform finite ordinary recovery on the entire retained off-diagonal slice
+
+This append follows §1143 at Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. It removes the
+different-environment-label restriction of I Theorem 40.1 for a retained
+qubit, keeping its explicit finite coefficient and fidelity estimate.
+The environmental block may be any complex traceless matrix, including
+nonnormal matrices with nonzero diagonal entries in a simple-spectrum
+environmental eigenbasis. The added step is integrated cancellation from
+the actual marginal, followed by a retained parity comparison. The
+two-block root estimate and positive diagonal spectral law are inherited
+from I §40; XIV Lemma 952.2 supplies the general product-source loss
+cancellation antecedent. No existing manuscript bytes or claims change.
+

@@ -1,0 +1,47 @@
+### 1144.1. Provenance, replay and remaining scope
+
+The research author's unchanged [proof](../../../replay/petz-1144/proof.txt),
+[exact/ball replay](../../../replay/petz-1144/replay.py) and
+[output](../../../replay/petz-1144/replay-output.txt) preserve the original
+derivation and scoped source audit at the stated pin. The author exited
+before the single publication writer began. The writer independently
+audited uniformity, integrated rather than pointwise cancellation, both
+actual marginals, parity, noncommuting block-root inequalities, singular
+sources and the purification argument. The supplied replay output was
+reproduced byte for byte. The independently written
+[fidelity audit](../../../replay/petz-1144/independent_check.py) uses
+verified Rump left/right diagonalization at 1024 bits, rather than the
+author's 768-bit polynomial spectral projectors. It encloses
+$F(\rho,Y)=\operatorname{Tr}\sqrt{\sqrt\rho Y\sqrt\rho}$ for the actual
+two states, checks $F>\gamma$ and the trace bound against that fidelity,
+and checks the root estimates, entropy difference and exact rational
+resolvent/parity identities. The 12 cases use
+$t=2/5,1/8,1/32,1/128$ in all three ratio regimes. They are arithmetic
+replays; the all-parameter proof is Theorem 1144.1.
+
+In the [bundle](../../../replay/petz-1144/provenance.json), run
+`python3 -B replay.py` and `python3 -B independent_check.py` with
+assertions enabled. Dependencies are Python 3, SymPy 1.14.0 and
+python-flint 0.6.0; only verified eigensolvers and outward Arb/Acb balls
+enter numerical assertions. The replay covers faithful sample sources;
+the analytic proof includes singular $p$.
+
+This result is repo-derived from I §40 and XIV §952; the positive
+spectral law and purification estimate retain their earlier attribution.
+The author's fresh literature check distinguishes Carlen–Vershynina,
+[*Recovery and the Data Processing Inequality for quasi-entropies*,
+(1.6)](https://arxiv.org/html/1710.08080v3), a quartic estimate with a
+modular-norm dependent constant, and Wilde,
+[*Recoverability in quantum information theory*, Theorem 4,
+(3.18)–(3.20)](https://arxiv.org/html/1505.04661v5), which takes an
+infimum over rotated Petz maps. The present statement fixes rotation
+zero and computes the ordinary square-root sandwich. The publication
+writer checked the repository antecedents; no additional fresh
+full-text literature access or external priority is claimed here.
+
+Arbitrary correlated sources $H$, diagonal conditional shifts $S,D$,
+the full finite adaptive $K(r)$ comparison and unrestricted $C(2)=6$
+remain open in this discussion. A score above six within this
+product-source off-diagonal slice must have relative radius greater
+than $1/5$. No Lean/kernel acceptance or frozen coverage is asserted.
+

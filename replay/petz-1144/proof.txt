@@ -1,0 +1,390 @@
+FINITE ORDINARY PETZ ON THE ENTIRE OFF-DIAGONAL RETAINED SLICE
+11 December 2026. Ordinary mathematical proof; no formal acceptance claim.
+
+Result and evidence change
+
+Theorem A below removes the different-environment-label restriction from
+Theory I Theorem 40.1, for a retained qubit. The off-diagonal environmental
+matrix is now any complex traceless matrix, including nonnormal matrices
+with simultaneous diagonal and off-diagonal entries in a simple-spectrum
+environmental eigenbasis. The coefficient is the same explicit finite
+4(1+chi)/(1-chi). In particular there is a genuine finite coefficient-six
+region chi <= 1/5, and a uniform limiting coefficient four as chi -> 0.
+The reference parameter, environmental spectrum, dimension, and retained
+source are all allowed to move independently. No collapsed quadratic is
+substituted for an actual loss. This supplies a finite analytic inequality
+on the physical H=S=D=0 slice of XXI (1128.1), with coherent retained
+sources allowed. It does not cover arbitrary conditional diagonal shifts
+S,D or arbitrary correlated sources H, and does not settle C(2)=6.
+
+1. Fixed source audit and precise antecedents
+
+The shared Theory checkout was read only at HEAD
+63a3e9fc7fc0e0445a585a5aa36f9329e873ff51, in
+/Users/macstudio/omega/trureturing-source-theories. It was clean when checked.
+No worktree, checkout change, Lean invocation, or remote write was used.
+
+The source comparisons made before selecting this claim were:
+
+* XXI Theorems 1142.1--1142.2: the all-environmental-ratio adaptive
+  physical tangent theorem, with a pointwise finite-path conclusion, at
+  retained radius 11/20 <= r <= 13/20. It is not a uniform finite theorem.
+* XXI Theorem 1143.1 and Proposition 1143.2: failure of uniform replacement
+  by the collapsed physical Hessian; its already known two-pole finite
+  factor-four check. None of those counterexamples is claimed again here.
+* The supplied strengthening.txt, section 1137: relative error bounds
+  for the exactly collapsed limits, uniform in retained population. Its
+  selection of small positive reference parameters is per datum, not a
+  uniform finite-reference theorem over arbitrary moving spectra.
+* I Theorem 38.1: positive spectral laws, notably commuting product-source
+  retained marginals; also the earlier spectral-compression hypothesis.
+* I Theorem 40.1: the same block-root estimate used below, but its H changes
+  BOTH retained and environmental labels. That excludes the nonzero
+  environmental diagonal entries admitted here when tau has simple
+  spectrum. The original proof cancels its linear resolvent term for
+  each integration parameter. Here it need only cancel after integration.
+* XIII Theorem 944.3: general perturbations at a tracial environment,
+  coefficient 6+O(chi), via a two-pole evaluation lemma.
+* XIV Theorem 952.1 and Lemma 952.2: arbitrary faithful tau and general
+  product-source perturbations, coefficient 6+O(chi), with actual loss
+  resolvent cancellation. XIV Theorems 963.1 and 967.1 concern trace
+  transfer from a finite-reference Sylvester tangent, not the explicit
+  strict finite-six conclusion below on this whole slice.
+* XX sections 1117--1125: different nonlinear/collapsed/two-flag and
+  product-pinching statements. In particular the general finite two-flag
+  neighborhood is not a uniform arbitrary nonnormal environmental block
+  theorem with no spectral floor. XIX Theorem 1100.1 instead assumes
+  reference/environment commutation and averaged square-root commutation.
+
+The main repository was inspected read only at observed HEAD
+325e132d6188ddf5851bc832acd7c518d1837189. In
+D5/S3/Quantum/Recovery/PetzSupportedLinearRank.lean the theorem
+ordinary_petz_traceNorm_sq_le_four_linear_rank gives the actual CPTP
+ordinary Petz coefficient 4*(nu_+(P)+nu_+(Q)-1), hence at most twelve at
+retained rank two, not the unrestricted coefficient six. The companion
+PetzSupportedLogisticBound.lean has the physical strip/logistic bound.
+Mathlib at observed HEAD 56a005855ea17e0b0958f73ec801ae140b0a1679
+was searched in Analysis and Probability for Petz, recoverability,
+quantum-relative entropy, and data processing. The hits there were
+classical decision/risk statements, not this recovery inequality. This
+was a scoped source check, not a claim about every possible identifier.
+
+Original literature texts freshly checked:
+
+Carlen--Vershynina, Recovery and the Data Processing Inequality for
+quasi-entropies, arXiv:1710.08080v3,
+https://arxiv.org/html/1710.08080v3, Introduction (1.6): quartic trace
+stability with a modular-operator-norm dependent coefficient. It does
+not give the dimension/spectrum independent quadratic finite coefficient
+claimed here. Their log-resolvent formula is a standard antecedent.
+
+Wilde, Recoverability in quantum information theory,
+arXiv:1505.04661v5, https://arxiv.org/html/1505.04661v5,
+Theorem 4, (3.18)--(3.20): an infimum over rotated Petz maps in the
+squared-fidelity expression. It does not fix rotation zero. We do fix
+rotation zero and compute the ordinary square-root sandwich throughout.
+
+The new scope is repo-derived from I 40 and XIV 952, with the source
+cancellation made explicit. The block-root estimate itself, the scalar
+spectral law, and purification estimate are inherited tools. No external
+priority claim or new general recovery theorem is asserted.
+
+2. Physical finite family and theorem
+
+Let E be any finite-dimensional nonzero complex Hilbert space, tau>0 an
+environmental density, Q=diag(q0,q1)>0 a retained-qubit density, and p>=0
+ANY retained density, allowing singular p and arbitrary complex coherence.
+Let V be any complex environmental matrix such that
+
+  Tr V=0,             chi=||tau^(-1/2) V tau^(-1/2)||_op < 1.
+
+Define, in retained-first order,
+
+  Sigma=Q tensor tau,
+  J = [[0, sqrt(q0*q1) V], [sqrt(q0*q1) V*, 0]],
+  sigma=Sigma+J,                  rho=p tensor tau.                 (2.1)
+
+Here V* is the adjoint; V is not assumed Hermitian or normal. Both
+original environmental marginals are exactly tau; the actual retained
+marginals are p and Q. Whitened J has norm chi and is off-diagonal in
+retained blocks, so
+
+  (1-chi)Sigma <= sigma <= (1+chi)Sigma,
+
+and sigma is a faithful density. The channel is the physical partial
+trace N=Tr_E. Its ordinary Petz map is
+
+  R_sigma(X)=sqrt(sigma)(Q^(-1/2)XQ^(-1/2) tensor I)sqrt(sigma).
+
+Its Kraus operators are sqrt(sigma)(Q^(-1/2) tensor |e>) for an
+orthonormal environmental basis. Their adjoint squares sum to I, using
+Tr_E sigma=Q. Thus this is genuinely CPTP, on the full retained algebra,
+and R_sigma(Q)=sigma. Set
+
+  Y=R_sigma(p),   Delta=D(rho||sigma)-D(p||Q),   e=||rho-Y||_1,
+
+with natural logarithms and full unhalved trace norm. Any certified upper
+bound for the norm chi, still below one, can replace chi in the statements
+and proof. We do not prescribe
+or replace either returned marginal.
+
+THEOREM A. At every finite tuple above,
+
+  gamma=(1+chi)exp[-Delta/(2(1-chi))]-chi,
+
+  F(rho,Y) >= max(0,gamma),
+  e^2 <= 4[1-max(0,gamma)^2],
+  e^2 <= 4(1+chi)/(1-chi) Delta.                                  (2.2)
+
+F denotes root fidelity. In particular chi<=1/5 implies e^2<=6 Delta;
+if Delta>0 this last comparison is strict. These statements are uniform
+in all dimensions and spectra, in p, and at zero loss. The ordinary Petz
+map tensorizes; for every positive integer n,
+
+  (1/2)||rho^(tensor n)-Y^(tensor n)||_1
+       <= sqrt[1-max(0,gamma)^(2n)].                               (2.3)
+
+There is no displacement limit in (2.2).
+
+3. The integrated cancellation keeps the actual finite reference
+
+Product logarithms, on the support of p when necessary, give exactly
+
+  Delta=Tr rho(log Sigma-log sigma).                              (3.1)
+
+Let B_U denote the Frechet derivative of log at U>0. One has
+
+  B_(Q tensor tau)(p tensor tau) = B_Q(p) tensor I.                 (3.2)
+
+Indeed, in an eigenbasis of tau, its j-th environmental block has entries
+p_ab tau_j times the divided difference of log at q_a tau_j,q_b tau_j.
+That divided difference is tau_j^(-1) times its value at q_a,q_b.
+The same formula holds at a=b by continuity. All other environmental
+entries vanish. Self-adjointness of B_Sigma in the trace inner product
+therefore gives
+
+  Tr rho B_Sigma(J)
+     =Tr[(B_Q(p) tensor I)J]
+     =Tr B_Q(p) Tr_E J=0.                                        (3.3)
+
+This uses the ACTUAL marginal, not entrywise environmental diagonality.
+The integrand of (3.3) generally does not vanish separately at each
+resolvent parameter; replacing integrated cancellation by pointwise
+cancellation would be incorrect for the added family.
+
+Put G=(Sigma+sI)^(-1), G1=(sigma+sI)^(-1), s>=0. The exact identity is
+
+  G1-G=-GJG + GJG1JG.
+
+Both terms are integrable in finite dimension. At infinity they are
+O(s^(-2)) and O(s^(-3)); near zero the faithful reference controls them.
+Consequently (3.1)--(3.3) prove the exact positive loss formula
+
+  Delta = integral_0^infinity Tr rho C(s) ds,
+  C(s)=GJG1JG >=0.                                               (3.4)
+
+No reference parameter is sent to zero here.
+
+Let Z=diag(I_E,-I_E). The positive G commutes with Z and J anticommutes
+with it. Set X=G^(1/2)JG^(1/2), U=G^(1/2)JG, T=(I-X^2)^(-1).
+The product G^(1/2)Sigma^(1/2) is a contraction, so ||X||<=chi. Then
+
+  C=U* (I+X)^(-1) U = C_even+C_odd,
+  C_even=U* T U,
+  C_odd=-U* X T U,
+  -chi C_even <= C_odd <= chi C_even.                            (3.5)
+
+C_even is retained-block diagonal, and C_odd retained-block off-diagonal.
+Let p_d=diag(p00,p11), rho_d=p_d tensor tau, and
+Delta_d=Tr rho_d(log Sigma-log sigma). Equation (3.3) holds also for p_d.
+The parity in (3.5) therefore gives
+
+  Delta_d = integral Tr rho_d C_even
+          = integral Tr rho C_even >=0,
+  (1-chi)Delta_d <= Delta <= (1+chi)Delta_d.                       (3.6)
+
+The inequality traces Loewner order against the positive rho, so it is
+valid at every retained coherence and phase. In particular it is NOT
+an estimate obtained by dropping the retained off-diagonal entries of
+rho in the original noncommuting loss.
+
+4. Exact block-root comparison
+
+Write A=sqrt(Sigma)=diag(A0,A1), Ai=sqrt(qi)sqrt(tau), and
+
+  B=sqrt(sigma)=[[B0,S],[S*,B1]],   Ei=Ai-Bi,
+  s0=||S||_2^2, ei=||Ei||_2^2, di=ei+s0.
+
+The symbol s0 here is a scalar norm, not the resolvent parameter.
+From B^2=sigma,
+
+  B0^2+SS*=A0^2,          B1^2+S*S=A1^2.                         (4.1)
+
+Hence 0<=Bi<=Ai. Set c=sqrt(1-chi^2), delta=1-c. The Schur complement
+of [[chi^2 I, tau^(-1/2)V tau^(-1/2)],
+     [(tau^(-1/2)V tau^(-1/2))*,I]] is nonnegative. Congruence proves
+sigma>=c^2 diag(A0^2,0), and the exchanged version as well.
+Square-root monotonicity and compression imply Bi>=c Ai. Thus
+
+  0<=Ei<=delta Ai,    di=2 Tr Ai Ei,    ei<=delta di/2.             (4.2)
+
+The trace identity follows by tracing (4.1). The last inequality follows
+from Tr Ei^2<=delta Tr Ei Ai, with no commutation assumption.
+
+Let T0=(B-A)^2. Its diagonal block traces are di, and
+
+  (T0)01= -E0 S-S E1.
+
+Schatten Cauchy--Schwarz gives
+
+  ||(T0)01||_1 <= sqrt(s0)(sqrt(e0)+sqrt(e1))
+                  <= chi sqrt(d0*d1).                            (4.3)
+
+For the last step, if d0*d1>0 put ei/di=sin^2(theta_i).
+Then 0<=theta_i<=arcsin sqrt(delta/2); dividing the first bound by
+sqrt(d0*d1) gives sin(theta0+theta1). The maximum on this interval is
+sin(2 arcsin sqrt(delta/2))=sqrt(delta(2-delta))=chi.
+If either di=0, S=0 and the assertion is immediate. This is exactly
+the inherited two-block positive-root estimate of I Theorem 40.1.
+
+Put K=(Q^(-1/2)pQ^(-1/2)) tensor I, ki=pii/qi, and Kd=diag(k0I,k1I).
+The off-diagonal block of K is scalar, with modulus <=sqrt(k0*k1).
+Using (4.3) and scalar AM--GM gives
+
+  h=Tr K T0 = ||(B-A)sqrt(K)||_2^2,
+  hd=Tr Kd T0=k0*d0+k1*d1,
+  |h-hd|<=2chi sqrt(k0*d0*k1*d1)<=chi hd.                         (4.4)
+
+This remains valid for singular p and zero ki.
+
+5. The positive diagonal law and actual recovery
+
+Use product eigenvectors u_i of Sigma and eigenvectors v_j of sigma,
+with eigenvalues a_i>0, lambda_j>0. Write r_i=(rho_d)ii. The numbers
+
+  w_ij=r_i |<u_i,v_j>|^2,          y_ij=lambda_j/a_i
+
+form a positive probability law (discard zero-weight terms). Since
+Tr_E sigma=Q,
+
+  E y=Tr Kd sigma=1,
+  E log y=-Delta_d,
+  hd=2(1-E sqrt(y)).                                             (5.1)
+
+Consequently the elementary inequality -log y>=2(1-sqrt y), and
+exponential Jensen, give respectively
+
+  hd<=Delta_d,
+  hd<=2(1-exp(-Delta_d/2)).                                      (5.2)
+
+All quantities here retain the actual joint spectral ratios
+lambda_j/a_i. There is no substitution of a collapsed ratio.
+
+The amplitudes F0=A sqrt(K), F1=B sqrt(K) have squared HS norms one
+and row states rho,Y. Their real overlap is
+
+  Re Tr F0*F1=1-h/2.
+
+Vectorizing gives unit purifications. The trace norm between their
+rank-one projections is 2 sqrt(1-|Tr F0*F1|^2); partial trace contracts
+that norm. In particular e^2<=4h and
+F(rho,Y)>=max(0,1-h/2). Combine (3.6), (4.4), and (5.2):
+
+  h <= (1+chi)/(1-chi) Delta,
+  h <= 2(1+chi)(1-exp[-Delta/(2(1-chi))]).                        (5.3)
+
+These prove (2.2). If Delta>0, 1-exp(-x)<x in the second line of
+(5.3) makes the linear comparison strict. If Delta=0 then h=e=0.
+Tensor the same purifications to prove (2.3). This completes the proof.
+
+6. Application to the requested physical chart and moving ratios
+
+For arbitrary epsilon>0 set Q=diag(epsilon^2,1)/(1+epsilon^2). Put
+
+  sigma_(epsilon,t) = 1/(1+epsilon^2)
+       [[epsilon^2 tau, epsilon t W*],
+        [epsilon t W, tau]],       rho=p tensor tau,               (6.1)
+
+with W any complex traceless matrix. This is precisely H=S=D=0 in
+XXI's physical marginal-matched chart, not a redefined tangent. Here
+chi=|t| ||tau^(-1/2)W tau^(-1/2)||. Theorem A applies directly,
+uniformly in epsilon and tau. In particular, if chi<=1/5,
+
+  ||rho-Y_(epsilon,t)||_1^2 <=6 Delta_(epsilon,t),                 (6.2)
+
+strictly at positive loss. For ANY sequence in this slice with chi->0
+and positive loss, even with arbitrary changing dimensions, source
+spectra and environmental ratios,
+
+  limsup ||rho-Y||_1^2/Delta <=4.                                 (6.3)
+
+This includes the exact schedule epsilon=t^4 but does not require it.
+The claim concerns the actual finite return and actual entropy loss.
+It neither reconstructs nor contradicts the failed uniform replacement
+by the collapsed Hessian in 1143.
+
+A concrete coherent, nonnormal moving-ratio family used in replay is
+
+  p = [[1/2,(9+12i)/50],[(9-12i)/50,1/2]],    spec(p)={4/5,1/5},
+  tau_v=diag(1,v^2)/(1+v^2),                  0<v<1,
+  W_v=1/[4(1+v^2)] [[v^2,v],[i v,-v^2]],
+  epsilon=t^4,                              0<t<=2/5.             (6.4)
+
+Here Tr W_v=0 and
+
+  tau_v^(-1/2)W_v tau_v^(-1/2)
+       = (1/4)[[v^2,1],[i,-1]],
+  ||tau_v^(-1/2)W_v tau_v^(-1/2)||<=1/2.
+
+The last bound is the sum of the diagonal norm (<=1/4) and off-diagonal
+norm (=1/4). Thus chi<=t/2<=1/5. The retained source radius is exactly
+3/5, with noncommuting retained marginals for epsilon!=1. W_v is
+nonnormal and [W_v,tau_v]!=0; both its diagonal entries are nonzero.
+Because tau_v has simple spectrum, a change of environmental eigenbasis
+cannot remove those diagonal entries. This family is outside I 40.1's
+entry restriction, outside XIX 1100.1's environmental commutation, and
+outside the already checked rank-one two-pole family in XXI 1143.
+
+The actual cross-block spectral ratio is
+
+  (tau_v)11/[epsilon^2(tau_v)00] = v^2/epsilon^2.                 (6.5)
+
+Choosing v=t^2,t^4,t^8 makes this ratio respectively t^(-4),1,t^8.
+All finite states remain faithful, both original environmental marginals
+are tau_v exactly, and Theorem A gives (6.2)--(6.3) throughout all three
+regimes. One may also conjugate both states by I tensor U, for any
+unitary U, to obtain any off-diagonal representation of that same full
+environmental marginal; CPTP, norm, entropy, and all conclusions persist.
+
+7. Replay and remaining gap
+
+Run in this directory:
+
+  python3 -B replay.py
+
+Dependencies already present locally: Python 3, SymPy 1.14.0 and
+python-flint 0.6.0. The replay checks exact rational matrix identities,
+faithfulness, Kraus trace preservation, both original marginals,
+retained radius, nonnormality, and noncommutation. It uses Arb/Acb
+outward balls at 768 bits and the verified Rump eigensolver, never the
+approximate eigensolver. From isolated eigenvalue enclosures it builds
+spectral projectors by polynomial interpolation and encloses the actual
+positive square root and actual matrix logarithm. It recomputes Y,
+Delta, full trace residual, and the nonlinear and linear bounds.
+Three independent moving-ratio regimes are checked at four finite
+values each, including the certified radius endpoint chi<=1/5; these are arithmetic replays, not the proof of the
+all-parameter inequality. The all-parameter proof is sections 2--6.
+The result also prints the loss and finite-reference ratio enclosures,
+so the moving reference has not been hidden by a limiting surrogate.
+
+What remains: finite coefficient six on the full physical coherent
+chart with arbitrary S,D,H; a uniform finite adaptive K(r) comparison
+on that full chart; arbitrary-rank strict-excess preserving compression;
+and the unrestricted genuine CPTP equality C(2)=6. No claim in this
+file resolves those gaps. The evidence change is the explicit finite
+six region for every traceless retained-off-diagonal block at arbitrary
+moving spectra, including the newly admitted within-environment
+coherence. Any strict score above six in this product-source slice
+must have relative reference radius exceeding 1/5. Broader sources
+and diagonal conditional deformations remain available obstruction
+locations. Publication is left to the root coordinator.

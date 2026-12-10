@@ -3738,3 +3738,297 @@ No exhaustive novelty claim, Lean/kernel acceptance or frozen coverage
 is asserted; the mathematical claims remain available for formalization.
 
 ## 追加锚（本行以下为增补区）
+
+## 1144. Uniform finite ordinary recovery on the entire retained off-diagonal slice
+
+This append follows §1143 at Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. It removes the
+different-environment-label restriction of I Theorem 40.1 for a retained
+qubit, keeping its explicit finite coefficient and fidelity estimate.
+The environmental block may be any complex traceless matrix, including
+nonnormal matrices with nonzero diagonal entries in a simple-spectrum
+environmental eigenbasis. The added step is integrated cancellation from
+the actual marginal, followed by a retained parity comparison. The
+two-block root estimate and positive diagonal spectral law are inherited
+from I §40; XIV Lemma 952.2 supplies the general product-source loss
+cancellation antecedent. No existing manuscript bytes or claims change.
+
+**Theorem 1144.1 (Exact finite bound for arbitrary traceless off-diagonal blocks).**
+Let $E$ be any nonzero finite-dimensional complex Hilbert space,
+$\tau>0$ an environmental density, $Q=\operatorname{diag}(q_0,q_1)>0$
+a retained-qubit density, and $p\ge0$ any retained density, including
+singular or coherent $p$. Let $V$ be any complex matrix on $E$ with
+$\operatorname{Tr}V=0$ and
+$\chi=\|\tau^{-1/2}V\tau^{-1/2}\|_{\rm op}<1$. In retained-first order set
+$$
+\begin{gathered}
+\Sigma=Q\otimes\tau,\qquad
+J=\begin{pmatrix}0&\sqrt{q_0q_1}V\\
+                  \sqrt{q_0q_1}V^*&0\end{pmatrix},\qquad
+\sigma=\Sigma+J,\qquad \rho=p\otimes\tau,\\
+\mathcal R_\sigma(X)=\sqrt\sigma
+ ((Q^{-1/2}XQ^{-1/2})\otimes I_E)\sqrt\sigma,\qquad
+Y=\mathcal R_\sigma(p),\\
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\qquad
+e=\|\rho-Y\|_1,\qquad
+\gamma=(1+\chi)\exp\!\left(-\frac{\Delta}{2(1-\chi)}\right)-\chi.
+\end{gathered}\tag{1144.1}
+$$
+Here logarithms are natural, the trace norm is full and unhalved, and
+$F(\rho,Y)=\|\sqrt\rho\sqrt Y\|_1$ is root fidelity. Both original
+environmental marginals are exactly $\tau$, and the actual retained
+marginals are $p,Q$. The reference is faithful, the displayed ordinary
+Petz map is CPTP on the full retained algebra, and
+$$
+\begin{gathered}
+F(\rho,Y)\ge\max(0,\gamma),\qquad
+e^2\le4[1-\max(0,\gamma)^2],\\
+e^2\le\frac{4(1+\chi)}{1-\chi}\Delta.
+\end{gathered}\tag{1144.2}
+$$
+Thus $\chi\le1/5$ gives $e^2\le6\Delta$, strictly at positive loss;
+zero loss gives exact recovery. All constants are uniform in dimension,
+spectra and $p$, with no spectral floor. A certified upper bound for
+$\chi$ below one may replace it throughout. The ordinary map tensorizes:
+for every positive integer $n$,
+$$
+\frac12\|\rho^{\otimes n}-Y^{\otimes n}\|_1
+\le\sqrt{1-\max(0,\gamma)^{2n}}.\tag{1144.3}
+$$
+No marginal of the returned state $Y$ is prescribed or replaced.
+
+**Proof.** The whitened perturbation has norm $\chi$, so
+$(1-\chi)\Sigma\preceq\sigma\preceq(1+\chi)\Sigma$.
+The retained off-diagonal form and $\operatorname{Tr}V=0$ give both
+marginal identities and trace one. For an environmental orthonormal
+basis the Kraus operators are
+$L_j=\sqrt\sigma(Q^{-1/2}\otimes|j\rangle)$, with
+$\sum_jL_j^*L_j=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I$.
+Thus the map is CPTP and $\mathcal R_\sigma(Q)=\sigma$.
+
+Product logarithms, restricted to the support of $p$ if necessary, give
+$\Delta=\operatorname{Tr}\rho(\log\Sigma-\log\sigma)$ exactly.
+Let $\mathcal B_U$ be the Fréchet derivative of logarithm at $U>0$.
+In an eigenbasis of $\tau$, the divided difference at
+$q_a\tau_j,q_b\tau_j$ is $\tau_j^{-1}$ times that at $q_a,q_b$,
+including coincident eigenvalues by continuity. Hence
+$$
+\mathcal B_\Sigma(\rho)=\mathcal B_Q(p)\otimes I_E,\qquad
+\operatorname{Tr}\rho\mathcal B_\Sigma(J)
+=\operatorname{Tr}(\mathcal B_Q(p)\otimes I_E)J=0.
+\tag{1144.4}
+$$
+The second equality uses self-adjointness of the derivative in the
+trace inner product and the actual identity $\operatorname{Tr}_EJ=0$.
+Its resolvent integrand generally does not vanish pointwise.
+For $G=(\Sigma+sI)^{-1}$ and $G_1=(\sigma+sI)^{-1}$,
+$$
+G_1-G=-GJG+GJG_1JG,\qquad
+\Delta=\int_0^\infty\operatorname{Tr}\rho C(s)\,ds,
+\quad C(s)=GJG_1JG\succeq0.\tag{1144.5}
+$$
+The two terms are integrable: they are $O(s^{-2})$ and $O(s^{-3})$
+at infinity and finite near zero. Equation (1144.4) cancels the first
+integral without taking a reference limit.
+
+Put $Z=\operatorname{diag}(I_E,-I_E)$,
+$X=G^{1/2}JG^{1/2}$, $U=G^{1/2}JG$ and $T=(I-X^2)^{-1}$.
+The operator $G^{1/2}\Sigma^{1/2}$ is a contraction, so $\|X\|\le\chi$.
+Since $G$ commutes with $Z$ and $J$ anticommutes with it,
+$$
+\begin{gathered}
+C=U^*(I+X)^{-1}U=C_{\rm even}+C_{\rm odd},\\
+C_{\rm even}=U^*TU,\qquad C_{\rm odd}=-U^*XTU,\qquad
+-\chi C_{\rm even}\preceq C_{\rm odd}\preceq\chi C_{\rm even}.
+\end{gathered}\tag{1144.6}
+$$
+Here $C_{\rm even}$ is retained-block diagonal and $C_{\rm odd}$ is
+off-diagonal. Let $p_d=\operatorname{diag}(p_{00},p_{11})$,
+$\rho_d=p_d\otimes\tau$ and
+$\Delta_d=\operatorname{Tr}\rho_d(\log\Sigma-\log\sigma)$.
+The same integrated cancellation applies to $p_d$. Parity and positivity
+of $\rho$ therefore give
+$$
+\Delta_d=\int\operatorname{Tr}\rho_d C_{\rm even}
+         =\int\operatorname{Tr}\rho C_{\rm even}\ge0,\qquad
+(1-\chi)\Delta_d\le\Delta\le(1+\chi)\Delta_d.
+\tag{1144.7}
+$$
+This traces a Loewner comparison against the full positive $\rho$;
+it does not discard its coherence in the original loss.
+
+For completeness retain the exact block-root argument of I §40. Write
+$$
+A=\sqrt\Sigma=\operatorname{diag}(A_0,A_1),\quad
+A_i=\sqrt{q_i}\sqrt\tau,\quad
+B=\sqrt\sigma=\begin{pmatrix}B_0&S\\S^*&B_1\end{pmatrix},\quad
+E_i=A_i-B_i.
+$$
+From $B^2=\sigma$,
+$B_0^2+SS^*=A_0^2$ and $B_1^2+S^*S=A_1^2$, hence
+$0\preceq B_i\preceq A_i$. Put $c=\sqrt{1-\chi^2}$ and $\delta=1-c$.
+The Schur complement with whitened off-diagonal block
+$\tau^{-1/2}V\tau^{-1/2}$ proves
+$\sigma\succeq c^2\operatorname{diag}(A_0^2,0)$ and its exchanged
+version. Square-root monotonicity and compression give $B_i\succeq cA_i$.
+With $s_0=\|S\|_2^2$, $e_i=\|E_i\|_2^2$ and $d_i=e_i+s_0$,
+$$
+0\preceq E_i\preceq\delta A_i,\qquad
+d_i=2\operatorname{Tr}A_iE_i,\qquad e_i\le\delta d_i/2.
+\tag{1144.8}
+$$
+The trace identity follows from the squared block identities. The last
+inequality is $\operatorname{Tr}E_i^2\le\delta\operatorname{Tr}E_iA_i$;
+no commutation of $E_i,A_i$ is assumed.
+
+For $T_0=(B-A)^2$ the diagonal block traces are $d_i$ and
+$(T_0)_{01}=-E_0S-SE_1$. Schatten Cauchy–Schwarz gives
+$$
+\|(T_0)_{01}\|_1\le\sqrt{s_0}(\sqrt{e_0}+\sqrt{e_1})
+\le\chi\sqrt{d_0d_1}.\tag{1144.9}
+$$
+If $d_0d_1>0$, put $e_i/d_i=\sin^2\theta_i$ with
+$0\le\theta_i\le\arcsin\sqrt{\delta/2}$. Dividing the first bound
+by $\sqrt{d_0d_1}$ gives $\sin(\theta_0+\theta_1)$, at most
+$\sqrt{\delta(2-\delta)}=\chi$ because the angle sum is at most
+$\pi/2$. If a $d_i$ vanishes, then $S=0$ and the assertion follows.
+
+Set $K=(Q^{-1/2}pQ^{-1/2})\otimes I_E$,
+$k_i=p_{ii}/q_i$, and $K_d=\operatorname{diag}(k_0I_E,k_1I_E)$.
+Positivity of $p$ bounds the scalar off-diagonal coefficient of $K$
+by $\sqrt{k_0k_1}$. Equation (1144.9) and scalar AM–GM imply
+$$
+\begin{gathered}
+h=\operatorname{Tr}KT_0=\|(B-A)\sqrt K\|_2^2,\qquad
+h_d=\operatorname{Tr}K_dT_0=k_0d_0+k_1d_1,\\
+|h-h_d|\le2\chi\sqrt{k_0d_0k_1d_1}\le\chi h_d.
+\end{gathered}\tag{1144.10}
+$$
+This includes zero $k_i$ and singular $p$.
+
+Choose product eigenvectors $u_i$ of $\Sigma$ with eigenvalues $a_i>0$
+and eigenvectors $v_j$ of $\sigma$ with eigenvalues $\lambda_j>0$.
+Write $r_i=(\rho_d)_{ii}$. The weights
+$w_{ij}=r_i|\langle u_i,v_j\rangle|^2$ form a probability law and,
+for $y_{ij}=\lambda_j/a_i$, satisfy
+$$
+\mathbb Ey=\operatorname{Tr}K_d\sigma=1,\qquad
+\mathbb E\log y=-\Delta_d,\qquad
+h_d=2(1-\mathbb E\sqrt y).
+$$
+Thus $-\log y\ge2(1-\sqrt y)$ and exponential Jensen yield
+$$
+h_d\le\Delta_d,\qquad
+h_d\le2(1-e^{-\Delta_d/2}).\tag{1144.11}
+$$
+These are the actual joint spectral ratios, with no collapsed surrogate.
+
+The amplitudes $F_0=A\sqrt K$, $F_1=B\sqrt K$ have squared
+Hilbert–Schmidt norms one and row states $\rho,Y$. Their real overlap
+is $\operatorname{Re}\operatorname{Tr}F_0^*F_1=1-h/2$.
+Vectorization gives unit purifications; pure-state trace distance and
+partial-trace contraction give $e^2\le4h$ and
+$F(\rho,Y)\ge\max(0,1-h/2)$. Equations (1144.7), (1144.10) and
+(1144.11) give
+$$
+h\le\frac{1+\chi}{1-\chi}\Delta,\qquad
+h\le2(1+\chi)\left(1-e^{-\Delta/[2(1-\chi)]}\right).
+\tag{1144.12}
+$$
+They prove (1144.2), including the nonlinear trace bound by the same
+purification overlap. At positive loss, $1-e^{-x}<x$ makes the linear
+comparison strict. At zero loss $h=e=0$. Tensor the purifications and
+the explicit ordinary Petz map to obtain (1144.3). $\square$
+
+**Corollary 1144.2 (Moving ratios in the physical chart).**
+In the physical chart (1128.1), restrict to $H=S=D=0$ and write
+$$
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2\tau&\epsilon tW^*\\
+                \epsilon tW&\tau\end{pmatrix},\qquad
+\rho=p\otimes\tau,\qquad
+\chi=|t|\|\tau^{-1/2}W\tau^{-1/2}\|<1,
+\tag{1144.13}
+$$
+where $\epsilon>0$, $t$ is real and $\operatorname{Tr}W=0$. For $\chi\le1/5$ the
+actual finite error satisfies $e^2\le6\Delta$, strictly at positive
+loss. For any sequence on this slice with $\chi\to0$ and positive loss,
+even with changing dimensions, sources and spectra,
+$\limsup e^2/\Delta\le4$.
+
+**Proof.** Apply Theorem 1144.1 with
+$Q=\operatorname{diag}(\epsilon^2,1)/(1+\epsilon^2)$ and $V=tW^*$.
+All conclusions follow at each finite tuple. In particular,
+no uniform replacement of the collapsed Hessian of §1143 is needed.
+For the exact replay, take real $0<t\le2/5$, $0<v<1$, and
+$$
+\begin{gathered}
+p=\begin{pmatrix}1/2&(9+12i)/50\\(9-12i)/50&1/2\end{pmatrix},\quad
+\tau_v=\frac{\operatorname{diag}(1,v^2)}{1+v^2},\quad
+W_v=\frac1{4(1+v^2)}\begin{pmatrix}v^2&v\\iv&-v^2\end{pmatrix},\\
+\epsilon=t^4,\qquad v=t^2,\ t^4,\ \text{or }t^8.
+\end{gathered}\tag{1144.14}
+$$
+The source has eigenvalues $4/5,1/5$ and retained radius $3/5$.
+The whitened environmental block is
+$\frac14\left(\begin{smallmatrix}v^2&1\\i&-1\end{smallmatrix}\right)$,
+whose norm is at most $1/2$ by splitting diagonal and off-diagonal
+parts. Thus $\chi\le t/2\le1/5$. The traceless $W_v$ is nonnormal,
+does not commute with $\tau_v$, and has nonzero environmental diagonal
+entries. Since $\tau_v$ has simple spectrum, an environmental eigenbasis
+change cannot remove those entries. This family is outside I 40.1's
+entry restriction and XIX 1100.1's environmental commutation hypothesis.
+The actual ratio $(\tau_v)_{11}/[\epsilon^2(\tau_v)_{00}]$ is respectively
+$t^{-4},1,t^8$. Both original environmental marginals remain exactly
+$\tau_v$. Simultaneous conjugation by $I\otimes U$ for any environmental
+unitary preserves the claims, including for nondiagonal representations
+of that full marginal. $\square$
+
+### 1144.1. Provenance, replay and remaining scope
+
+The research author's unchanged [proof](../../../replay/petz-1144/proof.txt),
+[exact/ball replay](../../../replay/petz-1144/replay.py) and
+[output](../../../replay/petz-1144/replay-output.txt) preserve the original
+derivation and scoped source audit at the stated pin. The author exited
+before the single publication writer began. The writer independently
+audited uniformity, integrated rather than pointwise cancellation, both
+actual marginals, parity, noncommuting block-root inequalities, singular
+sources and the purification argument. The supplied replay output was
+reproduced byte for byte. The independently written
+[fidelity audit](../../../replay/petz-1144/independent_check.py) uses
+verified Rump left/right diagonalization at 1024 bits, rather than the
+author's 768-bit polynomial spectral projectors. It encloses
+$F(\rho,Y)=\operatorname{Tr}\sqrt{\sqrt\rho Y\sqrt\rho}$ for the actual
+two states, checks $F>\gamma$ and the trace bound against that fidelity,
+and checks the root estimates, entropy difference and exact rational
+resolvent/parity identities. The 12 cases use
+$t=2/5,1/8,1/32,1/128$ in all three ratio regimes. They are arithmetic
+replays; the all-parameter proof is Theorem 1144.1.
+
+In the [bundle](../../../replay/petz-1144/provenance.json), run
+`python3 -B replay.py` and `python3 -B independent_check.py` with
+assertions enabled. Dependencies are Python 3, SymPy 1.14.0 and
+python-flint 0.6.0; only verified eigensolvers and outward Arb/Acb balls
+enter numerical assertions. The replay covers faithful sample sources;
+the analytic proof includes singular $p$.
+
+This result is repo-derived from I §40 and XIV §952; the positive
+spectral law and purification estimate retain their earlier attribution.
+The author's fresh literature check distinguishes Carlen–Vershynina,
+[*Recovery and the Data Processing Inequality for quasi-entropies*,
+(1.6)](https://arxiv.org/html/1710.08080v3), a quartic estimate with a
+modular-norm dependent constant, and Wilde,
+[*Recoverability in quantum information theory*, Theorem 4,
+(3.18)–(3.20)](https://arxiv.org/html/1505.04661v5), which takes an
+infimum over rotated Petz maps. The present statement fixes rotation
+zero and computes the ordinary square-root sandwich. The publication
+writer checked the repository antecedents; no additional fresh
+full-text literature access or external priority is claimed here.
+
+Arbitrary correlated sources $H$, diagonal conditional shifts $S,D$,
+the full finite adaptive $K(r)$ comparison and unrestricted $C(2)=6$
+remain open in this discussion. A score above six within this
+product-source off-diagonal slice must have relative radius greater
+than $1/5$. No Lean/kernel acceptance or frozen coverage is asserted.
+
+## 追加锚（本行以下为增补区）

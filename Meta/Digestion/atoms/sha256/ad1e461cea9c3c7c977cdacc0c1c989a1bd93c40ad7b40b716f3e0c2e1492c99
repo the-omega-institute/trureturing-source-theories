@@ -1,0 +1,187 @@
+**Theorem 1144.1 (Exact finite bound for arbitrary traceless off-diagonal blocks).**
+Let $E$ be any nonzero finite-dimensional complex Hilbert space,
+$\tau>0$ an environmental density, $Q=\operatorname{diag}(q_0,q_1)>0$
+a retained-qubit density, and $p\ge0$ any retained density, including
+singular or coherent $p$. Let $V$ be any complex matrix on $E$ with
+$\operatorname{Tr}V=0$ and
+$\chi=\|\tau^{-1/2}V\tau^{-1/2}\|_{\rm op}<1$. In retained-first order set
+$$
+\begin{gathered}
+\Sigma=Q\otimes\tau,\qquad
+J=\begin{pmatrix}0&\sqrt{q_0q_1}V\\
+                  \sqrt{q_0q_1}V^*&0\end{pmatrix},\qquad
+\sigma=\Sigma+J,\qquad \rho=p\otimes\tau,\\
+\mathcal R_\sigma(X)=\sqrt\sigma
+ ((Q^{-1/2}XQ^{-1/2})\otimes I_E)\sqrt\sigma,\qquad
+Y=\mathcal R_\sigma(p),\\
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\qquad
+e=\|\rho-Y\|_1,\qquad
+\gamma=(1+\chi)\exp\!\left(-\frac{\Delta}{2(1-\chi)}\right)-\chi.
+\end{gathered}\tag{1144.1}
+$$
+Here logarithms are natural, the trace norm is full and unhalved, and
+$F(\rho,Y)=\|\sqrt\rho\sqrt Y\|_1$ is root fidelity. Both original
+environmental marginals are exactly $\tau$, and the actual retained
+marginals are $p,Q$. The reference is faithful, the displayed ordinary
+Petz map is CPTP on the full retained algebra, and
+$$
+\begin{gathered}
+F(\rho,Y)\ge\max(0,\gamma),\qquad
+e^2\le4[1-\max(0,\gamma)^2],\\
+e^2\le\frac{4(1+\chi)}{1-\chi}\Delta.
+\end{gathered}\tag{1144.2}
+$$
+Thus $\chi\le1/5$ gives $e^2\le6\Delta$, strictly at positive loss;
+zero loss gives exact recovery. All constants are uniform in dimension,
+spectra and $p$, with no spectral floor. A certified upper bound for
+$\chi$ below one may replace it throughout. The ordinary map tensorizes:
+for every positive integer $n$,
+$$
+\frac12\|\rho^{\otimes n}-Y^{\otimes n}\|_1
+\le\sqrt{1-\max(0,\gamma)^{2n}}.\tag{1144.3}
+$$
+No marginal of the returned state $Y$ is prescribed or replaced.
+
+**Proof.** The whitened perturbation has norm $\chi$, so
+$(1-\chi)\Sigma\preceq\sigma\preceq(1+\chi)\Sigma$.
+The retained off-diagonal form and $\operatorname{Tr}V=0$ give both
+marginal identities and trace one. For an environmental orthonormal
+basis the Kraus operators are
+$L_j=\sqrt\sigma(Q^{-1/2}\otimes|j\rangle)$, with
+$\sum_jL_j^*L_j=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I$.
+Thus the map is CPTP and $\mathcal R_\sigma(Q)=\sigma$.
+
+Product logarithms, restricted to the support of $p$ if necessary, give
+$\Delta=\operatorname{Tr}\rho(\log\Sigma-\log\sigma)$ exactly.
+Let $\mathcal B_U$ be the Fréchet derivative of logarithm at $U>0$.
+In an eigenbasis of $\tau$, the divided difference at
+$q_a\tau_j,q_b\tau_j$ is $\tau_j^{-1}$ times that at $q_a,q_b$,
+including coincident eigenvalues by continuity. Hence
+$$
+\mathcal B_\Sigma(\rho)=\mathcal B_Q(p)\otimes I_E,\qquad
+\operatorname{Tr}\rho\mathcal B_\Sigma(J)
+=\operatorname{Tr}(\mathcal B_Q(p)\otimes I_E)J=0.
+\tag{1144.4}
+$$
+The second equality uses self-adjointness of the derivative in the
+trace inner product and the actual identity $\operatorname{Tr}_EJ=0$.
+Its resolvent integrand generally does not vanish pointwise.
+For $G=(\Sigma+sI)^{-1}$ and $G_1=(\sigma+sI)^{-1}$,
+$$
+G_1-G=-GJG+GJG_1JG,\qquad
+\Delta=\int_0^\infty\operatorname{Tr}\rho C(s)\,ds,
+\quad C(s)=GJG_1JG\succeq0.\tag{1144.5}
+$$
+The two terms are integrable: they are $O(s^{-2})$ and $O(s^{-3})$
+at infinity and finite near zero. Equation (1144.4) cancels the first
+integral without taking a reference limit.
+
+Put $Z=\operatorname{diag}(I_E,-I_E)$,
+$X=G^{1/2}JG^{1/2}$, $U=G^{1/2}JG$ and $T=(I-X^2)^{-1}$.
+The operator $G^{1/2}\Sigma^{1/2}$ is a contraction, so $\|X\|\le\chi$.
+Since $G$ commutes with $Z$ and $J$ anticommutes with it,
+$$
+\begin{gathered}
+C=U^*(I+X)^{-1}U=C_{\rm even}+C_{\rm odd},\\
+C_{\rm even}=U^*TU,\qquad C_{\rm odd}=-U^*XTU,\qquad
+-\chi C_{\rm even}\preceq C_{\rm odd}\preceq\chi C_{\rm even}.
+\end{gathered}\tag{1144.6}
+$$
+Here $C_{\rm even}$ is retained-block diagonal and $C_{\rm odd}$ is
+off-diagonal. Let $p_d=\operatorname{diag}(p_{00},p_{11})$,
+$\rho_d=p_d\otimes\tau$ and
+$\Delta_d=\operatorname{Tr}\rho_d(\log\Sigma-\log\sigma)$.
+The same integrated cancellation applies to $p_d$. Parity and positivity
+of $\rho$ therefore give
+$$
+\Delta_d=\int\operatorname{Tr}\rho_d C_{\rm even}
+         =\int\operatorname{Tr}\rho C_{\rm even}\ge0,\qquad
+(1-\chi)\Delta_d\le\Delta\le(1+\chi)\Delta_d.
+\tag{1144.7}
+$$
+This traces a Loewner comparison against the full positive $\rho$;
+it does not discard its coherence in the original loss.
+
+For completeness retain the exact block-root argument of I §40. Write
+$$
+A=\sqrt\Sigma=\operatorname{diag}(A_0,A_1),\quad
+A_i=\sqrt{q_i}\sqrt\tau,\quad
+B=\sqrt\sigma=\begin{pmatrix}B_0&S\\S^*&B_1\end{pmatrix},\quad
+E_i=A_i-B_i.
+$$
+From $B^2=\sigma$,
+$B_0^2+SS^*=A_0^2$ and $B_1^2+S^*S=A_1^2$, hence
+$0\preceq B_i\preceq A_i$. Put $c=\sqrt{1-\chi^2}$ and $\delta=1-c$.
+The Schur complement with whitened off-diagonal block
+$\tau^{-1/2}V\tau^{-1/2}$ proves
+$\sigma\succeq c^2\operatorname{diag}(A_0^2,0)$ and its exchanged
+version. Square-root monotonicity and compression give $B_i\succeq cA_i$.
+With $s_0=\|S\|_2^2$, $e_i=\|E_i\|_2^2$ and $d_i=e_i+s_0$,
+$$
+0\preceq E_i\preceq\delta A_i,\qquad
+d_i=2\operatorname{Tr}A_iE_i,\qquad e_i\le\delta d_i/2.
+\tag{1144.8}
+$$
+The trace identity follows from the squared block identities. The last
+inequality is $\operatorname{Tr}E_i^2\le\delta\operatorname{Tr}E_iA_i$;
+no commutation of $E_i,A_i$ is assumed.
+
+For $T_0=(B-A)^2$ the diagonal block traces are $d_i$ and
+$(T_0)_{01}=-E_0S-SE_1$. Schatten Cauchy–Schwarz gives
+$$
+\|(T_0)_{01}\|_1\le\sqrt{s_0}(\sqrt{e_0}+\sqrt{e_1})
+\le\chi\sqrt{d_0d_1}.\tag{1144.9}
+$$
+If $d_0d_1>0$, put $e_i/d_i=\sin^2\theta_i$ with
+$0\le\theta_i\le\arcsin\sqrt{\delta/2}$. Dividing the first bound
+by $\sqrt{d_0d_1}$ gives $\sin(\theta_0+\theta_1)$, at most
+$\sqrt{\delta(2-\delta)}=\chi$ because the angle sum is at most
+$\pi/2$. If a $d_i$ vanishes, then $S=0$ and the assertion follows.
+
+Set $K=(Q^{-1/2}pQ^{-1/2})\otimes I_E$,
+$k_i=p_{ii}/q_i$, and $K_d=\operatorname{diag}(k_0I_E,k_1I_E)$.
+Positivity of $p$ bounds the scalar off-diagonal coefficient of $K$
+by $\sqrt{k_0k_1}$. Equation (1144.9) and scalar AM–GM imply
+$$
+\begin{gathered}
+h=\operatorname{Tr}KT_0=\|(B-A)\sqrt K\|_2^2,\qquad
+h_d=\operatorname{Tr}K_dT_0=k_0d_0+k_1d_1,\\
+|h-h_d|\le2\chi\sqrt{k_0d_0k_1d_1}\le\chi h_d.
+\end{gathered}\tag{1144.10}
+$$
+This includes zero $k_i$ and singular $p$.
+
+Choose product eigenvectors $u_i$ of $\Sigma$ with eigenvalues $a_i>0$
+and eigenvectors $v_j$ of $\sigma$ with eigenvalues $\lambda_j>0$.
+Write $r_i=(\rho_d)_{ii}$. The weights
+$w_{ij}=r_i|\langle u_i,v_j\rangle|^2$ form a probability law and,
+for $y_{ij}=\lambda_j/a_i$, satisfy
+$$
+\mathbb Ey=\operatorname{Tr}K_d\sigma=1,\qquad
+\mathbb E\log y=-\Delta_d,\qquad
+h_d=2(1-\mathbb E\sqrt y).
+$$
+Thus $-\log y\ge2(1-\sqrt y)$ and exponential Jensen yield
+$$
+h_d\le\Delta_d,\qquad
+h_d\le2(1-e^{-\Delta_d/2}).\tag{1144.11}
+$$
+These are the actual joint spectral ratios, with no collapsed surrogate.
+
+The amplitudes $F_0=A\sqrt K$, $F_1=B\sqrt K$ have squared
+Hilbert–Schmidt norms one and row states $\rho,Y$. Their real overlap
+is $\operatorname{Re}\operatorname{Tr}F_0^*F_1=1-h/2$.
+Vectorization gives unit purifications; pure-state trace distance and
+partial-trace contraction give $e^2\le4h$ and
+$F(\rho,Y)\ge\max(0,1-h/2)$. Equations (1144.7), (1144.10) and
+(1144.11) give
+$$
+h\le\frac{1+\chi}{1-\chi}\Delta,\qquad
+h\le2(1+\chi)\left(1-e^{-\Delta/[2(1-\chi)]}\right).
+\tag{1144.12}
+$$
+They prove (1144.2), including the nonlinear trace bound by the same
+purification overlap. At positive loss, $1-e^{-x}<x$ makes the linear
+comparison strict. At zero loss $h=e=0$. Tensor the purifications and
+the explicit ordinary Petz map to obtain (1144.3). $\square$
+
