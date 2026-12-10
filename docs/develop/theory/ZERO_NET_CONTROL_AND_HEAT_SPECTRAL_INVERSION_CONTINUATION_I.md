@@ -443,3 +443,68 @@ approach $\sqrt{k}\,\delta$. At $\delta=0$ the response uniquely
 determines the target. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 66. A common positive one-skeleton with different integral and CSS topology
+
+**Theorem 66.1 (Exact heat equality and distinct index).** Let the common one-skeleton be the simple complete graph on vertices $0,1,2,3$, with all six edge conductances and all vertex, edge, and face masses equal to one. Orient every edge $i<j$ from $i$ to $j$. For $i<j<k$ put
+$$
+t_{ijk}=e_{jk}-e_{ik}+e_{ij}.
+$$
+Use the coherently oriented tetrahedron face boundaries
+$$
+c_1=t_{123},\qquad c_2=-t_{023},\qquad c_3=t_{013},\qquad c_4=-t_{012}.
+$$
+They satisfy $c_1+c_2+c_3+c_4=0$. Let $X_T$ be this tetrahedral boundary, and let $X_Q$ be the regular cellular complex with three faces whose boundaries are the four-edge simple cycles
+$$
+d_j=c_1+c_{j+1},\qquad j=1,2,3.
+$$
+The shared edge cancels in each sum, so each $d_j$ is a simple quadrilateral. Attach one polygonal disc along each cycle. The complexes have identical labeled physical vertices and edges.
+
+Writing $B_1$ for the common incidence matrix, the unit-cell upper stiffnesses agree exactly as integer matrices:
+$$
+\sum_j d_jd_j^{\mathsf T}
+=3c_1c_1^{\mathsf T}+c_1(c_2+c_3+c_4)^{\mathsf T}+(c_2+c_3+c_4)c_1^{\mathsf T}+\sum_{i=2}^4c_ic_i^{\mathsf T}
+=\sum_i c_ic_i^{\mathsf T}.
+$$
+Hence $\Delta _0=B_1B_1^{\mathsf T}$ and $\Delta _1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}$ agree, including every matrix entry. Therefore every full vertex/edge heat and resolvent matrix, every compressed port, every time derivative, and every directed current transfer function in these degrees agrees. The same holds for $(I+p\Delta _1)$ on every common current modulo $p^k$. The physical Kirchhoff metric graph on the same six positive cables, with common lengths and masses, has identical continuum vertex/edge graph heat data; the additional degree-two cochains are the actual cell operators of the two models.
+
+The vectors $c_i$ have squared norm $3$ and mutual inner products $-1$, so their Gram matrix is $4I_4-\mathbf1\mathbf1^{\mathsf T}$. The vectors $d_j$ have squared norm $4$ and are pairwise orthogonal. Thus the full degree-two heat traces are respectively $1+3e^{-4t}$ and $3e^{-4t}$. Their real Hodge indices are their Euler characteristics, namely $2$ and $1$. They are also the full heat supertraces for every $t$: the degree-zero and degree-one traces agree, while the base complexes have graded spectra $(0,4,4,4)$ and $(4,4,4,4,4,4)$, and the degree-two spectra are as above. In this two-point family, one degree-two trace at any positive time distinguishes the index. Every lower-degree deterministic or randomized observation has the same law under the pair, even adaptively; index testing from only those observations has equal-prior and minimax error $1/2$.
+
+**Theorem 66.2 (Integer lattice, first nonunit Smith factor, and CSS erasure).** The three boundaries of triangles through $0$ form a $\mathbb Z$-basis of $\ker B_1$: the tree consisting of the three edges incident to $0$ gives their fundamental cycles, and every integral circulation is determined by its three non-tree coordinates. In particular $c_2,c_3,c_4$ form this basis. Put $b_i=c_{i+1}$. Then
+$$
+d_i=-\sum_{j\ne i}b_j.
+$$
+Their integer span is the even-coordinate-sum sublattice of $\mathbb Z^3$. Indeed every generator has even coordinate sum, while the coefficient matrix is $I-\mathbf1\mathbf1^{\mathsf T}$, of determinant $-2$; hence the containment is equality. Consequently
+$$
+H_1(X_T;\mathbb Z)=0,\quad H_2(X_T;\mathbb Z)\cong\mathbb Z,\qquad H_1(X_Q;\mathbb Z)\cong\mathbb Z/2,\quad H_2(X_Q;\mathbb Z)=0.
+$$
+The Smith factors for the quadrilateral boundary map into the integral cycle lattice are $1,1,2$: its determinant has modulus $2$ and it has a $2\times2$ unit minor. Thus the first nonunit factor is $2$, and this $2$-primary obstruction is invisible to the common $\Delta _1$, even with exact integer matrix entries or all modulo-$p^k$ reads.
+
+Over $\mathbb F_2$, take the CSS code with one qubit per physical edge and checks from $B_1$ and $B_2$. The tetrahedral code has zero logical dimension, whereas the quadrilateral code has one encoded qubit. The fixed three physical edges of triangle $012$ support a nontrivial $Z$ logical in $X_Q$: the triangle is an odd-parity cycle, while every quadrilateral boundary has even edge parity. In $X_T$ the same chain is a face boundary. Therefore this identical three-edge erasure is uncorrectable in $X_Q$ and correctable in $X_T$, by the CSS erasure criterion (there is no supported nontrivial logical Pauli exactly when the erasure is correctable). The logical $Z$ class of any cycle on this gadget is measured by the sum of its six edge coefficients modulo $2$. The triangular witness shows why lower-degree heat data cannot determine which cycle is a physical stabilizer.
+
+**Theorem 66.3 (Matched counts and all global graded heat traces).** Take two distinctly labeled $K_4$ gadgets joined only at vertex $0$, with disjoint edge sets. In the first complex use $X_T$ on the left and $X_Q$ on the right. In the second, swap the face types. Both complexes are connected, have the same labeled graph and cell counts, and have identical $\Delta _0$ and $\Delta _1$ on the full common physical bases. In degree two the operators are direct sums because the face supports are edge-disjoint. Swapping the types preserves the spectrum and therefore every positive-time heat trace and the Hodge index. Nevertheless the same left triangle $012$ has different homology classes and erasure correctability.
+
+For the correctable model, the left gadget has no $H_1$ over $\mathbb F_2$. A closed $Z$ string supported there is an actual left face boundary. An $X$ string supported there and orthogonal to all left face boundaries is a left vertex coboundary. Its potential extends as a constant on the right, agreeing at the shared vertex. Hence both operators are stabilizers. In the other model the triangle is nontrivial by odd edge parity on the left, since right boundaries use disjoint edge coordinates. This preserves all cell counts, all graded heat traces, and every labeled vertex/edge response, while changing the actual support of a logical erasure.
+
+All constructions persist on any common connected weighted graph base attached at vertices with disjoint decoration edges, with unit face and edge masses on the decorations and equal shared graph data on the base. Arbitrarily many common-label gadgets therefore give a direct sum of independent $\mathbb Z/2$ Smith obstructions and independent CSS erasure tests. The statement concerns scalar graph-cable observations and the specified discrete cellular Hodge models.
+
+**Corollary 66.4 (Minimum distinguishing erasure and the limit for triangle fillings).** In the quadrilateral complex, the edge cochain $z=e_{01}+e_{23}$ over $\mathbb F_2$ is a nonzero logical $X$ of weight two. The two-gadget comparison admits a minimum distinguishing erasure of size two, given by these same two edges in the left gadget. In the class of simple graphs with fixed labeled vertex and edge metrics and positive scalar face weights, the full edge Hodge operator determines every triangle filling and its weights. Four vertices are minimal for the polygonal ambiguity of Theorem 66.1.
+
+*Proof.* The edges $01,23$ are absent together from $d_1$ and present together in $d_2,d_3$. The cochain $z$ is therefore closed, and it pairs to one with the triangle $012$. It is a nonzero cohomology class and its parity recovers the homology class of any cycle on the quadrilateral gadget. Every edge has distinct endpoints and occurs in some face in both models. A single edge supports neither a closed nonzero chain nor a closed nonzero cochain. The same statements apply in a wedge. In the swapped model with a tetrahedral left gadget, any closed left chain bounds on the left and any closed left cochain is a left coboundary. Its vertex potential extends as a constant on the right from the shared vertex. Hence erasing the two left edges is correctable in this model. The quadrilateral model has the supported logical $X$, so the erasure fails there. In particular the isolated quadrilateral code has parameters $[[6,1,2]]$.
+
+For the last assertion subtract the known lower stiffness from the full edge Hodge operator and undo the fixed positive edge metric factors. Any two distinct adjacent edges determine at most one triangle. Their upper stiffness entry is its positive coefficient times its known incidence sign when present, and zero when absent. These entries determine every triangle and its weight. A simple graph on at most three vertices permits only triangle boundaries among simple polygonal boundaries. Thus such a graph cannot give this ambiguity. $\square$
+
+**Corollary 66.5 (Extensive index separation with a uniform positive gap).** Let $G$ be a connected unit-conductance graph on $n$ vertices whose vertex Laplacian has first positive eigenvalue at least $\gamma>0$. At each vertex attach a copy of the $K_4$ gadget by identifying one vertex and keeping the other three vertices private. On the same labeled graph form the two complexes using tetrahedral faces at every gadget or quadrilateral faces at every gadget. The full vertex and edge heat matrices agree at every time. The indices differ by $n$, hence by $1/4$ per physical vertex. All degrees have positive spectrum bounded below by $\gamma/(\gamma+4)$ for every $G$ in the family. If the original graph degrees are bounded, the decorated graph degrees are bounded as well.
+
+*Proof.* The boundary identity of Theorem 66.1 holds on each disjoint gadget edge set and sums to give equality of the edge operators. Each gadget contributes one extra tetrahedral face, so the index difference is $n$. To check the spectral gap, separate the two mean-zero satellite coordinates in each gadget. Its three private vertices give eigenvalue $4$ on their mean-zero space. On the remaining coordinates use the base value and the normalized satellite average at each vertex. For an eigenvalue $\lambda$ of the base vertex Laplacian the operator on these two coordinates is
+
+$$
+\begin{pmatrix}
+\lambda+3&-\sqrt3\\
+-\sqrt3&1
+\end{pmatrix}.
+$$
+
+At $\lambda=0$ its eigenvalues are $0$ and $4$. For $\lambda>0$ their product is $\lambda$ and their sum is $\lambda+4$. The smaller root is at least $\lambda/(\lambda+4)\ge\gamma/(\gamma+4)$. In degree two the positive eigenvalues are $4$ by the orthogonal gadget face blocks. The images of the lower adjoint boundary and the upper boundary in degree one are orthogonal. On them the positive spectra come from degrees zero and two respectively by equality of the nonzero singular values of each boundary and its adjoint. The degree bound is the maximum of three and the base bound plus three. This proves the assertion. $\square$
+
+## 追加锚（本行以下为增补区）
