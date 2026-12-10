@@ -1,0 +1,12 @@
+#### Exceptional detour rows: $39+5$
+
+If $e$ is $ac$ or $cb$, omit one outside second reading on a path of $ad$ (or $db$). If $e$ is $ad$ or $db$, omit one on $ac$ (or $cb$). Read the other nineteen second samples, for $39$ queries.
+
+On an unmarked branch there is at most one changed paired path $g$, possibly accompanied by the omitted path $f$. A single changed path must be on $e$ with error $\delta$; a lone change on $f$ cannot satisfy (1). If both change, then
+
+$$
+\delta D_e=\alpha D_f+\beta D_g,\qquad \alpha,\beta\ne0.
+$$
+
+If $g$ shares a row with $e$ or $f$, two-edge forest elimination forces an excluded zero coefficient. Otherwise three distinct source edges occur. Every vertex in their support must have degree at least two, since an incident lone nonzero coefficient cannot cancel even over a composite ring. Hence the three edges would form a triangle. The chosen rows $e,f$ have no common triangle, a contradiction. Thus the complete list is the four cost-two currents obtained by subtracting $\delta$ from exactly one of the four paths of $e$. All outside coefficients, including the coefficient with one reading, are therefore known. Continuation (U) applies directly, using the two endpoint verticals and fresh long-path capacity, and needs at most five more queries. Hence this branch costs at most $39+5=44$.
+

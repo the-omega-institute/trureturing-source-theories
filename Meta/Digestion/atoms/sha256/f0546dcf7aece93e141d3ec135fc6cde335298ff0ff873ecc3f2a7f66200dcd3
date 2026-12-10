@@ -1,0 +1,8 @@
+**Theorem 51.1 (exact native three-substitution full-current cap and equivalent modular Hodge response).** For every integer $d\ge 2$, consider the literal native prism whose rows are $ab,ac,cb,ad,db$, whose path lengths are $(U,P,L,Q)=(4,5,4,5)$, and whose four original single-use verticals are retained. If one whole word differs from an integral physical circulation in at most three actual coordinates, and every query reads a fresh original physical segment or original vertical, then
+
+$$
+A_3^{\mathrm{cur}}(d)=A_3^{\mathrm{cur,zr}}(d)=44.
+$$
+
+At every prime-power precision $p^k$, the full modular Hodge response on the same retained complex has the same cap, namely $44$.
+

@@ -1,0 +1,29 @@
+#### Exceptional common row: $38+6$
+
+Let $e=ab$. Omit the second readings of $U_{ac}$ and $L_{ad}$ and read the other eighteen second samples, for $38$ queries. On the unmarked branch, the normalized replies are $\delta$ on $U_{ab}$ and zero on all other sampled paths. The two omitted coefficient errors have weight one and every other error has weight two. A support of three changed coefficients costs at least four. With no paired change, the only possible rows are $ac$ and $ad$, which cannot sum to $\delta D_{ab}$ by leaf elimination. With one paired change and one omitted change, the triangle argument forces the paired row to be $cb$ (for a change on $U_{ac}$) or $db$ (for a change on $L_{ad}$). For either detour with middle vertex $v\in\{c,d\}$, the exact equation is $x(\mathbf e_v-\mathbf e_a)+y(\mathbf e_b-\mathbf e_v)=\delta(\mathbf e_b-\mathbf e_a)$. The $a$ and $b$ components are $-x=-\delta$ and $y=\delta$. Both equations have unit coefficients in every modulus.
+
+The complete list of normalized integral-current shapes, scaled by $\delta$, is
+
+$$
+\begin{aligned}
+Z&=0,\\
+A&=U_{ab}-P_{ab},\\
+B&=U_{ab}-L_{ab},\\
+C&=U_{ab}-Q_{ab},\\
+C_j&=U_{ab}-U_{ac}-j_{cb},\quad j\in\{U,P,L,Q\},\\
+D_j&=U_{ab}-L_{ad}-j_{db},\quad j\in\{U,P,L,Q\}.
+\end{aligned}
+$$
+
+Undisplayed horizontal coefficients are zero and all verticals are the forced $V=-D(U+P)$. The first four shapes have discrepancy count two and hence at most one future error; the eight triangle shapes have count three and hence no further error. Their source totals are respectively $0$, $(1,-1,-1,0,0)$, and $(1,0,0,-1,-1)$, with the last two in the ordered rows $(ab,ac,cb,ad,db)$. Since $D_{ab}=D_{ac}+D_{cb}=D_{ad}+D_{db}$ over the integers, these source totals have zero incidence. On the upper copy the imbalance $D(U+P)$ is canceled by the verticals $-D(U+P)$. On the lower copy the verticals have opposite sign, giving total imbalance $D(U+P+L+Q)=0$. Every shape is thus an actual integral circulation. Scaling an integral representative of $\delta$ and adding an integral lift of $C$ proves admissibility for every modulus, including nonunit $\delta$.
+
+After subtracting $C$, every coordinate used below has only two relevant honest values. Read the bit $1$ when the reply equals the displayed bit-one value and $0$ otherwise (a third residue is conservatively read as $0$):
+
+| coordinate | bit $0$ | bit $1$ |
+|---|---:|---:|
+| $U_{ab},V_a$ | $0$ | $\delta$ |
+| $V_b$ | $-\delta$ | $0$ |
+| $P_{ab},L_{ab},Q_{ab},U_{ac},L_{ad},U_{cb},L_{cb},U_{db},L_{db}$ | $-\delta$ | $0$ |
+
+A virtual bit mismatch implies an actual coordinate mismatch, so the true row candidate has at most one virtual lie and each triangle candidate has none.
+

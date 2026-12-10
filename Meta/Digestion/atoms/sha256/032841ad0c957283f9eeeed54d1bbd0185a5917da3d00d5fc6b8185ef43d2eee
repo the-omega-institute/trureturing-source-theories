@@ -1,0 +1,4 @@
+#### Static verification boundary
+
+The independent checker `python3 -I -B closing_replay.py` reconstructs all twelve integer currents, verifies their source boundaries and forced verticals, checks the decision tree on all $64$ six-bit streams, and verifies every legal virtual error. It checks all weighted error supports of size at most three for $d=2,\ldots,9$ and all nonzero $\delta$, replaying all compatible static physical words, including every possible additional error among all $56$ fresh physical edges and every changed residue. The saved run reports $36$ modulus/delta cases, $46{,}128$ legal static physical words, zero incorrect full-current answers, zero repeated physical coordinates, and maximum continuation depth six. These finite checks corroborate the proof; universality follows from the support classification and the tree argument.
+

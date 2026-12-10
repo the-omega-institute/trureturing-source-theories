@@ -1,0 +1,16 @@
+##### Explicit six-query decision tree
+
+Every `READ` is one fresh physical segment of the named path or the named original vertical.
+
+1. Read $V_a$ and call its bit $b$. If $b=0$, set $(R,S,O)=(U_{ab},P_{ab},U_{ac})$ and $(N_0,N_1)=(Z,A)$. If $b=1$, set $(R,S,O)=(L_{ab},Q_{ab},L_{ad})$ and $(N_0,N_1)=(B,C)$.
+2. Read $R$. If its bit is $0$, read $R$ again. If the new bit is $0$, output $N_0$; if it is $1$, read $S$ and output $N_1$ for bit $0$ and $N_0$ for bit $1$.
+3. If the first $R$ bit is $1$, read $S$. If its bit is $0$, output $N_1$. If its bit is $1$, read $O$.
+4. If $O$ has bit $0$, read $V_b$. For $b=0$ the candidate family is $C_j$; for $b=1$ it is $D_j$. If $V_b$ has bit $0$, read $L_{cb}$ (when $b=0$) or $L_{db}$ (when $b=1$): final bit $0$ identifies $j=L$ and bit $1$ identifies $j=Q$. If $V_b$ has bit $1$, read $U_{cb}$ or $U_{db}$: final bit $0$ identifies $j=U$ and bit $1$ identifies $j=P$.
+5. If $O$ has bit $1$, read $V_b$. If its bit is $0$, read $L_{ab}$ and output $B$ for bit $0$ and $C$ for bit $1$. If its bit is $1$, read $U_{ab}$ and output $Z$ for bit $0$ and $A$ for bit $1$.
+
+Triangle candidates are saturated, hence truthful. For $C_j$ the first bit is $0$, while for $D_j$ it is $1; in either family $R=S=1$ and $O=0$. The $V_b$ bit separates upper partners $j=U,P$ from lower partners $j=L,Q$, and the final indicated path separates the two members of each pair. Thus all eight triangles are identified in six probes.
+
+For the row candidates, the truthful first $V_a$ selects the correct pair. Within that pair, $N_0$ has $(R,S)=(0,1)$ and $N_1$ has $(R,S)=(1,0)$. A lie on the first or repeated $R$, or on $S$, is repaired before or at the transition to $O$; a candidate reaching $O$ has already spent its sole lie, so it must answer $O=1$. If the first $V_a$ lies, the same conclusion holds because $R=S=1$ is then truthful. Consequently $V_b$ and the final read are truthful on every long branch. For $Z,A$, $V_b=1$ and $U_{ab}$ distinguishes them; for $B,C$, $V_b=0$ and $L_{ab}$ distinguishes them. This proves correctness for every candidate with at most one virtual lie.
+
+The tree uses at most six continuation queries (early branches use at most four). No path is read beyond its remaining capacity: $U_{ab}$ and $L_{ab}$ are never read three times, $P_{ab}$ and $Q_{ab}$ at most once additionally, omitted paths at most once additionally, and $V_a,V_b$ are distinct original edges. Therefore the common-row branch costs at most $38+6=44$.
+

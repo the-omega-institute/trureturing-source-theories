@@ -1,0 +1,26 @@
+#### Initial policy
+
+Read one segment from each of the twenty horizontal paths, for $20$ queries, and normalize the replies as $r$. Put
+
+$$
+\gamma_1=D(\text{row sums of }r).
+$$
+
+If $\gamma_1$ is not $\delta D_e$ for a row $e$ and nonzero $\delta$, read all twenty second samples. If a pair is marked, apply (M), for a total of at most $44$. If no pair is marked, at most one path coefficient can differ from its paired reply, at cost two. Such a difference would give a nonzero column syndrome, so in the zero-syndrome case there is no difference and the full current, including $V=-DS$, is known after forty queries.
+
+If $\gamma_1=\delta D_e$, then $e$ and the nonzero $delta$ are unique: the two nonzero coordinates of a nonzero multiple of a simple-graph incidence column identify the endpoints, and the signed entry identifies $delta$. Whenever a partial stage below produces any marked pair, finish all missing second readings to reach forty and invoke (M), again giving at most $44$.
+
+On an unmarked partial stage subtract the comparison current $C$ whose horizontal coefficients are $r$ except that $U_e$ is decreased by $delta$. Then
+
+$$
+DT_C=\gamma_1-\delta D_e=0,\qquad V_C=-DS_C,
+$$
+
+and an integral lift exists. After subtraction all stage replies are zero except the reply on $U_e$, which is $delta$. Let $\varepsilon_i$ be (stage reply minus honest coefficient) on path $i$. Conservation gives
+
+$$
+\sum_i D_{\operatorname{row}(i)}\varepsilon_i=\delta D_e.\tag{1}
+$$
+
+A path with two agreeing replies costs two substitutions when changed; an omitted-second path costs one. Equation (1), together with the substitution budget, classifies every compatible current.
+
