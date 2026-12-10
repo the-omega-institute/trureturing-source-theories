@@ -1,0 +1,49 @@
+## 90. Uniform physical triangular testing beyond the critical row
+
+This section extends the physical experiment of §§86–89 at Theory revision `5dda60f4b1f048bcf32158c1260d9bce641bd496`. It does not revise those sections. The tied critical case is already evaluated by Theorem 89.1: (89.2) gives $G_s(x,x-kc;\lambda)$ and (89.3) gives $kc/2+x_s(\varepsilon;\lambda-kc)$ for every fixed finite $k=\lim\sqrt m\,h_m^2$. Corollary 89.2, (89.17)–(89.21), already proves its strict readout gap, compound sign gap, binary equivalence and binary-order switch. The commuting alternating-label example in §4 of the preceding volume and its closed-bracketing critical-angle mechanism in §24 are also prior results. The extension here is a quantitative comparison uniform over two independent thresholds for every $h_m\to0$, followed by exact physical entropy calibration and an explicit quartic residual after linear compensation.
+
+Keep the connected positive-hopping Jacobi half-line, fixed reference $H_0$, inverse temperature one, erased site $1$, observation on sites $1$–$2$, fixed orbitals and ordinary Petz map. Write $\mathcal F(W)=(K_W,L_W)$ for the six-real-coordinate collar chart of §86. Fix
+
+$$
+0<p<\tfrac12,\quad \alpha=p^2,\quad\beta=(1-p)^2,\quad
+V=p(1-p),\quad\delta=\beta-\alpha>0,\quad
+\xi=\log(\beta/\alpha),\quad K=\operatorname{diag}(p,1-p),
+\qquad P=(V,\alpha,\beta,V).
+$$
+
+At row $m$ choose occupation vectors $q_{1,m},q_{2,m}$ and real $h_m$, and prepare literally
+
+$$
+\begin{aligned}
+W_{1,m}&=\mathcal F^{-1}(K,\operatorname{diag}(q_{1,m})),\\
+W_{2,m}&=\mathcal F^{-1}\left(K,
+\begin{pmatrix}q_{2,m,+}&h_m\\h_m&q_{2,m,-}\end{pmatrix}\right).
+\end{aligned}
+\tag{90.1}
+$$
+
+All pairs must remain in one compact faithful neighborhood strictly inside the original positive-bond chart. Their common uncut observed Gibbs null is $\rho=\operatorname{diag}P$. For each label separately put
+
+$$
+(u_i,A_i,B_i,v_i)=
+((1-q_{i,+})(1-q_{i,-}),q_{i,+}(1-q_{i,-}),
+(1-q_{i,+})q_{i,-},q_{i,+}q_{i,-}).
+$$
+
+With row subscripts suppressed and $z=h^2$, the actual ordinary Petz returns are
+
+$$
+\begin{aligned}
+\tau_1&=\operatorname{diag}(u_1,A_1,B_1,v_1),\\
+\tau_2&=(u_2-z)\oplus M_z\oplus(v_2-z),\qquad
+M_z=\begin{pmatrix}A_2+z&h\\h&B_2+z\end{pmatrix},\\
+\det M_z&=(u_2-z)(v_2-z).
+\end{aligned}
+\tag{90.2}
+$$
+
+These follow from the same fermionic density formula as (87.1); no density or recovery is substituted. Require a uniform positive lower bound on $B_i-A_i$ and on all state eigenvalues. In particular $\eta_1=\log(B_1/A_1)$ has a positive lower bound. This holds near the original small positive tilts with $a<\xi$ and their sufficiently small two-coordinate perturbations.
+
+Write the limiting logit shifts as $t_i=(t_{i,+},t_{i,-})$, where
+$q_{i,+}=\ell(\theta+t_{i,+})$, $q_{i,-}=\ell(-\theta+t_{i,-})$ and $\theta=\log(p/(1-p))$. Require $t_1,t_2$ to be linearly independent. The original $t_1=(a,0)$, $t_2=(s b,s b)$ satisfies this condition. Shrink the compact neighborhood so that the covariance below has spectrum in a fixed interval $[v_*,v^*]$ with $v_*>0$. Constants throughout depend on this neighborhood and $p$, not on the thresholds, copy count or row selected within it.
+

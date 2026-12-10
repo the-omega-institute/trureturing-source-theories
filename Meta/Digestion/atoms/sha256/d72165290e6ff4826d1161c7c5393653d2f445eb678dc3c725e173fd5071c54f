@@ -1,0 +1,283 @@
+**Theorem 90.1 (Uniform two-budget all-collective comparison and one common cut).**
+
+Define the true Umegaki centers and the null-basis score covariance by
+
+$$
+\begin{aligned}
+f_{i,m}(w)&=\log P(w)-\langle w|\log\tau_{i,m}|w\rangle,\\
+D_{i,m}&=\mathbb E_P f_{i,m}=D(\rho\Vert\tau_{i,m}),\\
+\Sigma_m&=\operatorname{Cov}_P(f_{1,m},f_{2,m}),\\
+\Gamma_\Sigma(x_1,x_2)&=\Pr\{Z_1\le x_1\ \text{or}\ Z_2\le x_2\},
+\qquad Z\sim N(0,\Sigma).
+\end{aligned}
+\tag{90.3}
+$$
+
+For arbitrary real $R_1,R_2$, let
+
+$$
+\pi_m(R_1,R_2)=
+\min_{\substack{0\le T\le I\\
+\operatorname{Tr}(T\tau_{1,m}^{\otimes m})\le e^{-R_1}\\
+\operatorname{Tr}(T\tau_{2,m}^{\otimes m})\le e^{-R_2}}}
+\operatorname{Tr}((I-T)\rho^{\otimes m}).
+$$
+
+The minimization is over the full collective Fock algebra. If $z_m=h_m^2\to0$, then
+
+$$
+\sup_{R_1,R_2\in\mathbb R}
+\left|\pi_m(R_1,R_2)-
+\Gamma_{\Sigma_m}\left(
+\frac{R_1-mD_{1,m}}{\sqrt m},
+\frac{R_2-mD_{2,m}}{\sqrt m}\right)\right|
+\le C\left[(z_m+m^{-1})^{1/3}+
+\frac{\log(m+1)}{\sqrt m}\right].
+\tag{90.4}
+$$
+
+One explicit collective projection meets both separate budgets and attains the upper comparison in the proof. No restriction on $\sqrt m\,z_m$ or on relative threshold drift is imposed. The rate is sufficient, without an optimality claim.
+
+For a single physical cut $N_m$, shared by the reference, both preparations and, when compared, both signs and calibrations, delete the same bond $(N_m,N_m+1)$ and compute ordinary Petz with that cut reference. Let $B_{\mathrm{cut},m}$ be the maximum actual one-copy symbol error. Define $\widehat\pi_m(R_1,R_2)$ using both actual cut return budgets and objective
+
+$$
+\max_{i=1,2}\operatorname{Tr}((I-T)\rho_{i,N_m}^{\otimes m}),
+$$
+
+where $\rho_{i,N_m}$ are the two actual cut Gibbs nulls. Then (90.4) holds for $\widehat\pi_m$ with the additional error $C\sqrt m\,B_{\mathrm{cut},m}$. In particular the original window $B_{\mathrm{cut},m}=o(m^{-1/2})$ is unchanged.
+
+*Proof.* At a diagonal limiting row, with independent occupations $X_+\sim\operatorname{Bernoulli}(p)$ and $X_-\sim\operatorname{Bernoulli}(1-p)$, the centered scores are
+
+$$
+f_i-\mathbb E_P f_i=-t_{i,+}(X_+-p)-t_{i,-}(X_--(1-p)).
+$$
+
+Consequently
+
+$$
+\Sigma_*=V\begin{pmatrix}
+\|t_1\|^2&t_1\cdot t_2\\t_1\cdot t_2&\|t_2\|^2
+\end{pmatrix}.
+\tag{90.5}
+$$
+
+Linear independence makes this positive definite. Continuity of the faithful matrix logarithm gives the asserted uniform covariance floor, bounded scores and bounded whitened third moments. For $h\ne0$, $P(w)e^{-f_2(w)}$ is not asserted to be a normalized physical outcome law. The scores will identify block-center fluctuations only; they are not used for a physical cost change of measure.
+
+Use the complete common sector/Schur reduction from (89.4), retaining every multiplicity. A block $C=(n_0,n_2,n,j)$ has $n_0+n_2+n=m$, $d=2j$, $k_0=n/2-j$, spin dimension $d+1$, and multiplicity
+
+$$
+D_C=\frac{m!}{n_0!n_2!n!}
+\left[\binom n{k_0}-\binom n{k_0-1}\right].
+\tag{90.6}
+$$
+
+Out-of-range binomial coefficients are zero. Grouping the scalar-sector patterns is a unitary identification retaining the full multinomial factor. The dimensions sum to $4^m$. All three state powers are identities on the multiplicity spaces. Pinching an arbitrary effect to these common central blocks preserves every cost and null risk. Within each block, taking its normalized partial trace over the multiplicity space and tensoring back with the multiplicity identity also preserves those traces and the effect bounds. Thus the converse may use spin effects $T_C$ with the factors $D_C$ below, without restricting the original all-effects optimization.
+
+In the old basis $|j,-j+l\rangle$, $0\le l\le d$, define
+
+$$
+\begin{aligned}
+r_C&=V^{n_0+n_2}(\alpha\beta)^{k_0}\beta^d,\\
+s_{1,C}&=u_1^{n_0}v_1^{n_2}(A_1B_1)^{k_0}B_1^d,\\
+W_j(t)&=\sum_{l=0}^d e^{-tl},\qquad
+p_C=D_Cr_CW_j(\xi).
+\end{aligned}
+$$
+
+The null and label-1 eigenvalues are $r_Ce^{-\xi l}$ and $s_{1,C}e^{-\eta_1l}$. Here $p_C$ is the actual null block mass, $\sum_Cp_C=1$, and $\sum_CD_Cr_C\le1$. Conditional on $C$, the null law of $l$ is $e^{-\xi l}/W_j(\xi)$. With $q_0=e^{-\xi}<1$,
+
+$$
+\begin{aligned}
+\mathbb E(l\mid C)&\le\frac{q_0}{(1-q_0)^2},&
+\mathbb E(l^2\mid C)&\le\frac{q_0(1+q_0)}{(1-q_0)^3},&
+\Pr(l>L\mid C)&\le C e^{-\xi L}.
+\end{aligned}
+\tag{90.7}
+$$
+
+These bounds include $j=0$. For label 2 put $\Delta=B_2-A_2>0$ and
+
+$$
+\begin{aligned}
+\mu_\pm&=\frac{A_2+B_2+2z\pm\sqrt{\Delta^2+4z}}2,
+&\eta_2&=\log(\mu_+/\mu_-),\\
+\cos\phi&=\frac\Delta{\sqrt{\Delta^2+4z}},
+&\sin\phi&=\frac{2h}{\sqrt{\Delta^2+4z}},\\
+s_{2,C}&=(u_2-z)^{n_0}(v_2-z)^{n_2}
+[(u_2-z)(v_2-z)]^{k_0}\mu_+^d.
+\end{aligned}
+\tag{90.8}
+$$
+
+Let $K_1=l$ and let $K_2$ be the rotated excitation operator, so the actual label-2 eigenvalues are $s_{2,C}e^{-\eta_2r}$, $0\le r\le d$. Define
+
+$$
+\kappa_1=0,\qquad\kappa_2=j(1-\cos\phi),\qquad
+Y_i(C)=\log(r_C/s_{i,C})+\eta_i\kappa_i.
+\tag{90.9}
+$$
+
+In each old excitation vector, rotation of $J_z$ gives exactly
+
+$$
+\begin{aligned}
+\mathbb E(K_2\mid C,l)&=\kappa_2+l\cos\phi,\\
+\operatorname{Var}(K_2\mid C,l)&=
+\frac{\sin^2\phi}{2}[j(j+1)-(-j+l)^2].
+\end{aligned}
+\tag{90.10}
+$$
+
+Indeed $\langle J_x\rangle=0$ and $\langle J_x^2\rangle=[j(j+1)-(-j+l)^2]/2$. Since the second moment about $\kappa_2$ adds $l^2\cos^2\phi$, averaging (90.10) with (90.7), using $j\le m/2$ and $\sin^2\phi\le Cz$, proves, for the normalized null spin state $\rho_C$,
+
+$$
+\operatorname{Tr}\rho_C[\eta_i(K_i-\kappa_i)]^2
+\le C(1+mz),\qquad i=1,2.
+\tag{90.11}
+$$
+
+This is uniform over all blocks, not a fixed-$l$ estimate with its $l$ dependence suppressed. The critical restriction $mz=O(\sqrt m)$ used in §89 is unnecessary for (90.11).
+
+Couple $C$ with its old excitation $l$. The counts
+
+$$
+N_{00}=n_0,\quad N_{11}=n_2,\quad
+N_{10}=k_0+l,\quad N_{01}=k_0+d-l
+$$
+
+have exactly law $\operatorname{Multinomial}(m,P)$. To see this, fix $n_0,n_2$ and $k=N_{10}$. Summing the spin multiplicities over $0\le k_0\le\min(k,n-k)$ telescopes to $\binom nk$; each corresponding null eigenvalue is $V^{n_0+n_2}\alpha^k\beta^{n-k}$. Multiplication by $m!/(n_0!n_2!n!)$ gives the multinomial mass.
+
+Thus $S_i=\sum_wN_wf_{i,m}(w)$ is a sum of $m$ independent score copies, and tensor additivity of the logarithms gives the exact identities
+
+$$
+S_1=Y_1+(\eta_1-\xi)l,\qquad
+S_2=Y_2+(\eta_2\cos\phi-\xi)l.
+\tag{90.12}
+$$
+
+For label 2 the old-basis diagonal expectation of the block logarithm is $\log s_{2,C}-\eta_2(\kappa_2+l\cos\phi)$, whereas the log null is $\log r_C-\xi l$. This proves (90.12) without positing a joint spectral law for noncommuting log likelihoods. Its coefficients are uniformly bounded; hence for $g\ge1$,
+
+$$
+\Pr\{\max_i|S_i-Y_i|>g\}\le Ce^{-cg}.
+\tag{90.13}
+$$
+
+We next give finite-row testing bounds for arbitrary $R_1,R_2$ and $g\ge\max(1,\log(m+1))$. Retain central blocks with $Y_1\ge R_1+g$. In each retained block use
+
+$$
+T_C=\mathbf1\{s_{2,C}e^{-\eta_2K_2}\le r_Ce^{-R_2-g}\},
+\tag{90.14}
+$$
+
+and use zero elsewhere, with multiplicity identity throughout. This is one collective projection. Because $\eta_1>0$, the largest label-1 eigenvalue in a retained block is $s_{1,C}\le r_Ce^{-R_1-g}$; the analogous label-2 bound holds on (90.14). Separately for each budget,
+
+$$
+\operatorname{Tr}(T\tau_{i,m}^{\otimes m})
+\le e^{-R_i-g}\sum_CD_Cr_C(d+1)
+\le(m+1)e^{-R_i-g}\le e^{-R_i}.
+\tag{90.15}
+$$
+
+If also $Y_2\ge R_2+2g$, rejection implies $\eta_2(K_2-\kappa_2)<-g$. Applying (90.11) conditionally and summing with the actual masses $p_C$ gives
+
+$$
+\pi_m(R_1,R_2)
+\le\Pr\{Y_1<R_1+2g\ \text{or}\ Y_2<R_2+2g\}
++C(1+mz)/g^2.
+\tag{90.16}
+$$
+
+For the converse take any feasible effect and pinch only to the common central blocks. Call a block bad when some $Y_i\le R_i-2g$, and assign one witnessing label $i(C)$, resolving ties arbitrarily. In that block set
+$P_C=\mathbf1\{\eta_i(K_i-\kappa_i)\le g\}$. For the unnormalized spin restrictions $\omega_C=\rho^{\otimes m}|_C$ and $\nu_{i,C}=\tau_{i,m}^{\otimes m}|_C$,
+
+$$
+\nu_{i,C}\ge r_Ce^{-R_i+g}P_C,
+\qquad P_C\omega_CP_C\le r_CP_C.
+\tag{90.17}
+$$
+
+Here the first inequality follows from the actual alternative eigenvalues and the bad-block condition; the second follows from $\omega_C\le r_CI$. Include multiplicities in all traces below. Equation (90.11) bounds the omitted null mass by
+
+$$
+\vartheta=\sum_{C\,\mathrm{bad}}D_C
+\operatorname{Tr}((I-P_C)\omega_C)\le C(1+mz)/g^2.
+$$
+
+For each assigned label, (90.17) and its original budget give
+
+$$
+\begin{aligned}
+A&=\sum_{C\,\mathrm{bad}}D_C
+\operatorname{Tr}(T_CP_C\omega_CP_C)\\
+&\le\sum_{i=1}^2e^{R_i-g}
+\sum_{C:i(C)=i}D_C\operatorname{Tr}(T_C\nu_{i,C})
+\le2e^{-g}.
+\end{aligned}
+$$
+
+No commutation of $P_C$ with $\omega_C$ was assumed. Insert $P_C+(I-P_C)$ in $\sqrt{T_C}\sqrt{\omega_C}$ and use the Hilbert–Schmidt triangle inequality in the direct sum of bad blocks. The two squared norms are $A$ and at most $\vartheta$, respectively, since $T_C\le I$. Therefore the accepted null mass in all bad blocks is at most
+
+$$
+(\sqrt{2e^{-g}}+\sqrt\vartheta)^2
+\le4e^{-g}+2\vartheta.
+\tag{90.18}
+$$
+
+This retains a quadratic error in discarded square-root mass; a separate gentle-measurement estimate would lose the stated rate. Acceptance elsewhere is at most its null mass. Thus for every collective effect,
+
+$$
+\pi_m(R_1,R_2)
+\ge\Pr\{Y_1\le R_1-2g\ \text{or}\ Y_2\le R_2-2g\}
+-4e^{-g}-C(1+mz)/g^2.
+\tag{90.19}
+$$
+
+Equations (90.13), (90.16) and (90.19) replace $Y_i$ by $S_i$ with thresholds $R_i\pm3g$ and remainder $C[(1+mz)/g^2+e^{-cg}]$.
+
+The fixed-dimensional convex-set Berry–Esseen bound applies to the whitened independent score sums, uniformly in the row: see Bentkus, “On the dependence of the Berry–Esseen bound on dimension”, *Journal of Statistical Planning and Inference* **113** (2003), 385–402. In dimension two its bound is a universal constant times
+$2^{1/4}\mathbb E\|\Sigma_m^{-1/2}(f_m-D_m)\|^3/\sqrt m$.
+The complement of the union of the two lower threshold halfspaces is a convex upper orthant, so the theorem applies also to that union, with either open or closed boundary conventions. All hypotheses were checked above. Each Gaussian marginal density is bounded by $(2\pi v_*)^{-1/2}$, so moving both thresholds by $3g/\sqrt m$ changes $\Gamma$ by at most $Cg/\sqrt m$, independently of their location. Consequently
+
+$$
+\sup_{R_1,R_2}|\pi_m-\Gamma_{\Sigma_m}|
+\le C\left[\frac g{\sqrt m}+\frac{1+mz}{g^2}
++e^{-cg}+m^{-1/2}\right].
+\tag{90.20}
+$$
+
+Here and in this display only, the Gaussian arguments are those in (90.4). Choose
+$g=\max(1,2\log(m+1)+m^{1/6}(1+mz)^{1/3})$.
+The first two terms are bounded by $C[(z+m^{-1})^{1/3}+\log(m+1)/\sqrt m]$; $e^{-cg}\le Cm^{-1/3}$ follows from $g\ge m^{1/6}$. This proves (90.4) for every $z_m\to0$.
+
+For the physical cut, the uniform compact-chart estimates used in Theorem 87.5 give $B_{\mathrm{cut},m}\le C_0e^{-c_0(N_m-4)}$. Smoothness and uniform faithfulness give, for each actual cut return,
+
+$$
+e^{-CB_{\mathrm{cut},m}}\tau_{i,m}
+\le\tau_{i,N_m}\le
+e^{CB_{\mathrm{cut},m}}\tau_{i,m}.
+$$
+
+Tensor order supplies the separate cost inclusions with $\delta_m=C_1mB_{\mathrm{cut},m}$. Each cut null is $O(B_{\mathrm{cut},m})$ from $\rho$; relative entropy is $O(B_{\mathrm{cut},m}^2)$, since its linear term on trace-one perturbations vanishes. Tensorization and Pinsker bound the null-risk error for every effect and each cut null by $e_m=C_2\sqrt m B_{\mathrm{cut},m}$. Hence
+
+$$
+\begin{aligned}
+\pi_m(R_1-\delta_m,R_2-\delta_m)-e_m
+&\le\widehat\pi_m(R_1,R_2)\\
+&\le\pi_m(R_1+\delta_m,R_2+\delta_m)+e_m.
+\end{aligned}
+\tag{90.21}
+$$
+
+The maximum over both actual cut nulls obeys these same inequalities because each null risk differs from the common uncut risk by at most $e_m$. The projection (90.14) constructed at thresholds $R_i+\delta_m$ meets both actual cut budgets at $R_i$. Gaussian marginal density bounds convert $\delta_m$ to an additional $C\delta_m/\sqrt m$ error, proving
+
+$$
+\sup_{R_1,R_2}|\widehat\pi_m-\Gamma_{\Sigma_m}|
+\le C\left[(z_m+m^{-1})^{1/3}+\frac{\log(m+1)}{\sqrt m}
++\sqrt m B_{\mathrm{cut},m}\right]=:\mathcal E_m.
+\tag{90.22}
+$$
+
+For example a single $N_m\ge4+(1/2+\eta)\log(m)/c_0$, $\eta>0$, suffices for the original cutoff window. There is no exact finite-cut Schur reduction or equality of cut nulls in this argument. Every spin sector, scalar weight and geometric tail was retained before applying the physical comparison. $\square$
+
+For nonzero $h_m$, (90.2) gives commutator entries $(2p-1)h_m$ and $(A_1-B_1)h_m$, uniformly nonzero to first order. They survive the cut if additionally $B_{\mathrm{cut},m}=o(|h_m|)$. This is automatic for the supercritical powers below under the original cutoff window, but must be checked separately for arbitrarily tiny coherence. The nonzero limiting physical-site hopping expectations preserve nonproductness, and the inverse chart preserves positive pre-deletion bonds. Theorem 90.1 permits $h_m=0$ as well; a noncommutativity claim requires nonzero coherence. The diagonal first label is essential to the construction. This is not a theorem for two arbitrary coherent alternatives or a fixed nonzero limiting coherence.
+

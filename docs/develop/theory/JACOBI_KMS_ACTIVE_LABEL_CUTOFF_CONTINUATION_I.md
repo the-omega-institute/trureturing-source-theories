@@ -1274,3 +1274,574 @@ When $k=0$, (89.2) reduces to $G_s(x,x;\lambda)$ and (89.3) reduces to $x_s(\var
 The spin argument specializes §§18–20 of the preceding volume to this sign pair, where label 1 can be controlled on the common reducing blocks before the rotated label-2 projection. The physical chart, half-line estimates and ordinary fermionic Gaussian Petz formula retain their predecessor provenance, including [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The supplied 10 December 2026 research proof and the owner's converse give the derivation. Formalization and official acceptance remain outstanding. This result evaluates this physical family for fixed finite $k$. It does not resolve the general two-coherent-label problem or general composite quantum Stein asymptotics.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 90. Uniform physical triangular testing beyond the critical row
+
+This section extends the physical experiment of §§86–89 at Theory revision `5dda60f4b1f048bcf32158c1260d9bce641bd496`. It does not revise those sections. The tied critical case is already evaluated by Theorem 89.1: (89.2) gives $G_s(x,x-kc;\lambda)$ and (89.3) gives $kc/2+x_s(\varepsilon;\lambda-kc)$ for every fixed finite $k=\lim\sqrt m\,h_m^2$. Corollary 89.2, (89.17)–(89.21), already proves its strict readout gap, compound sign gap, binary equivalence and binary-order switch. The commuting alternating-label example in §4 of the preceding volume and its closed-bracketing critical-angle mechanism in §24 are also prior results. The extension here is a quantitative comparison uniform over two independent thresholds for every $h_m\to0$, followed by exact physical entropy calibration and an explicit quartic residual after linear compensation.
+
+Keep the connected positive-hopping Jacobi half-line, fixed reference $H_0$, inverse temperature one, erased site $1$, observation on sites $1$–$2$, fixed orbitals and ordinary Petz map. Write $\mathcal F(W)=(K_W,L_W)$ for the six-real-coordinate collar chart of §86. Fix
+
+$$
+0<p<\tfrac12,\quad \alpha=p^2,\quad\beta=(1-p)^2,\quad
+V=p(1-p),\quad\delta=\beta-\alpha>0,\quad
+\xi=\log(\beta/\alpha),\quad K=\operatorname{diag}(p,1-p),
+\qquad P=(V,\alpha,\beta,V).
+$$
+
+At row $m$ choose occupation vectors $q_{1,m},q_{2,m}$ and real $h_m$, and prepare literally
+
+$$
+\begin{aligned}
+W_{1,m}&=\mathcal F^{-1}(K,\operatorname{diag}(q_{1,m})),\\
+W_{2,m}&=\mathcal F^{-1}\left(K,
+\begin{pmatrix}q_{2,m,+}&h_m\\h_m&q_{2,m,-}\end{pmatrix}\right).
+\end{aligned}
+\tag{90.1}
+$$
+
+All pairs must remain in one compact faithful neighborhood strictly inside the original positive-bond chart. Their common uncut observed Gibbs null is $\rho=\operatorname{diag}P$. For each label separately put
+
+$$
+(u_i,A_i,B_i,v_i)=
+((1-q_{i,+})(1-q_{i,-}),q_{i,+}(1-q_{i,-}),
+(1-q_{i,+})q_{i,-},q_{i,+}q_{i,-}).
+$$
+
+With row subscripts suppressed and $z=h^2$, the actual ordinary Petz returns are
+
+$$
+\begin{aligned}
+\tau_1&=\operatorname{diag}(u_1,A_1,B_1,v_1),\\
+\tau_2&=(u_2-z)\oplus M_z\oplus(v_2-z),\qquad
+M_z=\begin{pmatrix}A_2+z&h\\h&B_2+z\end{pmatrix},\\
+\det M_z&=(u_2-z)(v_2-z).
+\end{aligned}
+\tag{90.2}
+$$
+
+These follow from the same fermionic density formula as (87.1); no density or recovery is substituted. Require a uniform positive lower bound on $B_i-A_i$ and on all state eigenvalues. In particular $\eta_1=\log(B_1/A_1)$ has a positive lower bound. This holds near the original small positive tilts with $a<\xi$ and their sufficiently small two-coordinate perturbations.
+
+Write the limiting logit shifts as $t_i=(t_{i,+},t_{i,-})$, where
+$q_{i,+}=\ell(\theta+t_{i,+})$, $q_{i,-}=\ell(-\theta+t_{i,-})$ and $\theta=\log(p/(1-p))$. Require $t_1,t_2$ to be linearly independent. The original $t_1=(a,0)$, $t_2=(s b,s b)$ satisfies this condition. Shrink the compact neighborhood so that the covariance below has spectrum in a fixed interval $[v_*,v^*]$ with $v_*>0$. Constants throughout depend on this neighborhood and $p$, not on the thresholds, copy count or row selected within it.
+
+**Theorem 90.1 (Uniform two-budget all-collective comparison and one common cut).**
+
+Define the true Umegaki centers and the null-basis score covariance by
+
+$$
+\begin{aligned}
+f_{i,m}(w)&=\log P(w)-\langle w|\log\tau_{i,m}|w\rangle,\\
+D_{i,m}&=\mathbb E_P f_{i,m}=D(\rho\Vert\tau_{i,m}),\\
+\Sigma_m&=\operatorname{Cov}_P(f_{1,m},f_{2,m}),\\
+\Gamma_\Sigma(x_1,x_2)&=\Pr\{Z_1\le x_1\ \text{or}\ Z_2\le x_2\},
+\qquad Z\sim N(0,\Sigma).
+\end{aligned}
+\tag{90.3}
+$$
+
+For arbitrary real $R_1,R_2$, let
+
+$$
+\pi_m(R_1,R_2)=
+\min_{\substack{0\le T\le I\\
+\operatorname{Tr}(T\tau_{1,m}^{\otimes m})\le e^{-R_1}\\
+\operatorname{Tr}(T\tau_{2,m}^{\otimes m})\le e^{-R_2}}}
+\operatorname{Tr}((I-T)\rho^{\otimes m}).
+$$
+
+The minimization is over the full collective Fock algebra. If $z_m=h_m^2\to0$, then
+
+$$
+\sup_{R_1,R_2\in\mathbb R}
+\left|\pi_m(R_1,R_2)-
+\Gamma_{\Sigma_m}\left(
+\frac{R_1-mD_{1,m}}{\sqrt m},
+\frac{R_2-mD_{2,m}}{\sqrt m}\right)\right|
+\le C\left[(z_m+m^{-1})^{1/3}+
+\frac{\log(m+1)}{\sqrt m}\right].
+\tag{90.4}
+$$
+
+One explicit collective projection meets both separate budgets and attains the upper comparison in the proof. No restriction on $\sqrt m\,z_m$ or on relative threshold drift is imposed. The rate is sufficient, without an optimality claim.
+
+For a single physical cut $N_m$, shared by the reference, both preparations and, when compared, both signs and calibrations, delete the same bond $(N_m,N_m+1)$ and compute ordinary Petz with that cut reference. Let $B_{\mathrm{cut},m}$ be the maximum actual one-copy symbol error. Define $\widehat\pi_m(R_1,R_2)$ using both actual cut return budgets and objective
+
+$$
+\max_{i=1,2}\operatorname{Tr}((I-T)\rho_{i,N_m}^{\otimes m}),
+$$
+
+where $\rho_{i,N_m}$ are the two actual cut Gibbs nulls. Then (90.4) holds for $\widehat\pi_m$ with the additional error $C\sqrt m\,B_{\mathrm{cut},m}$. In particular the original window $B_{\mathrm{cut},m}=o(m^{-1/2})$ is unchanged.
+
+*Proof.* At a diagonal limiting row, with independent occupations $X_+\sim\operatorname{Bernoulli}(p)$ and $X_-\sim\operatorname{Bernoulli}(1-p)$, the centered scores are
+
+$$
+f_i-\mathbb E_P f_i=-t_{i,+}(X_+-p)-t_{i,-}(X_--(1-p)).
+$$
+
+Consequently
+
+$$
+\Sigma_*=V\begin{pmatrix}
+\|t_1\|^2&t_1\cdot t_2\\t_1\cdot t_2&\|t_2\|^2
+\end{pmatrix}.
+\tag{90.5}
+$$
+
+Linear independence makes this positive definite. Continuity of the faithful matrix logarithm gives the asserted uniform covariance floor, bounded scores and bounded whitened third moments. For $h\ne0$, $P(w)e^{-f_2(w)}$ is not asserted to be a normalized physical outcome law. The scores will identify block-center fluctuations only; they are not used for a physical cost change of measure.
+
+Use the complete common sector/Schur reduction from (89.4), retaining every multiplicity. A block $C=(n_0,n_2,n,j)$ has $n_0+n_2+n=m$, $d=2j$, $k_0=n/2-j$, spin dimension $d+1$, and multiplicity
+
+$$
+D_C=\frac{m!}{n_0!n_2!n!}
+\left[\binom n{k_0}-\binom n{k_0-1}\right].
+\tag{90.6}
+$$
+
+Out-of-range binomial coefficients are zero. Grouping the scalar-sector patterns is a unitary identification retaining the full multinomial factor. The dimensions sum to $4^m$. All three state powers are identities on the multiplicity spaces. Pinching an arbitrary effect to these common central blocks preserves every cost and null risk. Within each block, taking its normalized partial trace over the multiplicity space and tensoring back with the multiplicity identity also preserves those traces and the effect bounds. Thus the converse may use spin effects $T_C$ with the factors $D_C$ below, without restricting the original all-effects optimization.
+
+In the old basis $|j,-j+l\rangle$, $0\le l\le d$, define
+
+$$
+\begin{aligned}
+r_C&=V^{n_0+n_2}(\alpha\beta)^{k_0}\beta^d,\\
+s_{1,C}&=u_1^{n_0}v_1^{n_2}(A_1B_1)^{k_0}B_1^d,\\
+W_j(t)&=\sum_{l=0}^d e^{-tl},\qquad
+p_C=D_Cr_CW_j(\xi).
+\end{aligned}
+$$
+
+The null and label-1 eigenvalues are $r_Ce^{-\xi l}$ and $s_{1,C}e^{-\eta_1l}$. Here $p_C$ is the actual null block mass, $\sum_Cp_C=1$, and $\sum_CD_Cr_C\le1$. Conditional on $C$, the null law of $l$ is $e^{-\xi l}/W_j(\xi)$. With $q_0=e^{-\xi}<1$,
+
+$$
+\begin{aligned}
+\mathbb E(l\mid C)&\le\frac{q_0}{(1-q_0)^2},&
+\mathbb E(l^2\mid C)&\le\frac{q_0(1+q_0)}{(1-q_0)^3},&
+\Pr(l>L\mid C)&\le C e^{-\xi L}.
+\end{aligned}
+\tag{90.7}
+$$
+
+These bounds include $j=0$. For label 2 put $\Delta=B_2-A_2>0$ and
+
+$$
+\begin{aligned}
+\mu_\pm&=\frac{A_2+B_2+2z\pm\sqrt{\Delta^2+4z}}2,
+&\eta_2&=\log(\mu_+/\mu_-),\\
+\cos\phi&=\frac\Delta{\sqrt{\Delta^2+4z}},
+&\sin\phi&=\frac{2h}{\sqrt{\Delta^2+4z}},\\
+s_{2,C}&=(u_2-z)^{n_0}(v_2-z)^{n_2}
+[(u_2-z)(v_2-z)]^{k_0}\mu_+^d.
+\end{aligned}
+\tag{90.8}
+$$
+
+Let $K_1=l$ and let $K_2$ be the rotated excitation operator, so the actual label-2 eigenvalues are $s_{2,C}e^{-\eta_2r}$, $0\le r\le d$. Define
+
+$$
+\kappa_1=0,\qquad\kappa_2=j(1-\cos\phi),\qquad
+Y_i(C)=\log(r_C/s_{i,C})+\eta_i\kappa_i.
+\tag{90.9}
+$$
+
+In each old excitation vector, rotation of $J_z$ gives exactly
+
+$$
+\begin{aligned}
+\mathbb E(K_2\mid C,l)&=\kappa_2+l\cos\phi,\\
+\operatorname{Var}(K_2\mid C,l)&=
+\frac{\sin^2\phi}{2}[j(j+1)-(-j+l)^2].
+\end{aligned}
+\tag{90.10}
+$$
+
+Indeed $\langle J_x\rangle=0$ and $\langle J_x^2\rangle=[j(j+1)-(-j+l)^2]/2$. Since the second moment about $\kappa_2$ adds $l^2\cos^2\phi$, averaging (90.10) with (90.7), using $j\le m/2$ and $\sin^2\phi\le Cz$, proves, for the normalized null spin state $\rho_C$,
+
+$$
+\operatorname{Tr}\rho_C[\eta_i(K_i-\kappa_i)]^2
+\le C(1+mz),\qquad i=1,2.
+\tag{90.11}
+$$
+
+This is uniform over all blocks, not a fixed-$l$ estimate with its $l$ dependence suppressed. The critical restriction $mz=O(\sqrt m)$ used in §89 is unnecessary for (90.11).
+
+Couple $C$ with its old excitation $l$. The counts
+
+$$
+N_{00}=n_0,\quad N_{11}=n_2,\quad
+N_{10}=k_0+l,\quad N_{01}=k_0+d-l
+$$
+
+have exactly law $\operatorname{Multinomial}(m,P)$. To see this, fix $n_0,n_2$ and $k=N_{10}$. Summing the spin multiplicities over $0\le k_0\le\min(k,n-k)$ telescopes to $\binom nk$; each corresponding null eigenvalue is $V^{n_0+n_2}\alpha^k\beta^{n-k}$. Multiplication by $m!/(n_0!n_2!n!)$ gives the multinomial mass.
+
+Thus $S_i=\sum_wN_wf_{i,m}(w)$ is a sum of $m$ independent score copies, and tensor additivity of the logarithms gives the exact identities
+
+$$
+S_1=Y_1+(\eta_1-\xi)l,\qquad
+S_2=Y_2+(\eta_2\cos\phi-\xi)l.
+\tag{90.12}
+$$
+
+For label 2 the old-basis diagonal expectation of the block logarithm is $\log s_{2,C}-\eta_2(\kappa_2+l\cos\phi)$, whereas the log null is $\log r_C-\xi l$. This proves (90.12) without positing a joint spectral law for noncommuting log likelihoods. Its coefficients are uniformly bounded; hence for $g\ge1$,
+
+$$
+\Pr\{\max_i|S_i-Y_i|>g\}\le Ce^{-cg}.
+\tag{90.13}
+$$
+
+We next give finite-row testing bounds for arbitrary $R_1,R_2$ and $g\ge\max(1,\log(m+1))$. Retain central blocks with $Y_1\ge R_1+g$. In each retained block use
+
+$$
+T_C=\mathbf1\{s_{2,C}e^{-\eta_2K_2}\le r_Ce^{-R_2-g}\},
+\tag{90.14}
+$$
+
+and use zero elsewhere, with multiplicity identity throughout. This is one collective projection. Because $\eta_1>0$, the largest label-1 eigenvalue in a retained block is $s_{1,C}\le r_Ce^{-R_1-g}$; the analogous label-2 bound holds on (90.14). Separately for each budget,
+
+$$
+\operatorname{Tr}(T\tau_{i,m}^{\otimes m})
+\le e^{-R_i-g}\sum_CD_Cr_C(d+1)
+\le(m+1)e^{-R_i-g}\le e^{-R_i}.
+\tag{90.15}
+$$
+
+If also $Y_2\ge R_2+2g$, rejection implies $\eta_2(K_2-\kappa_2)<-g$. Applying (90.11) conditionally and summing with the actual masses $p_C$ gives
+
+$$
+\pi_m(R_1,R_2)
+\le\Pr\{Y_1<R_1+2g\ \text{or}\ Y_2<R_2+2g\}
++C(1+mz)/g^2.
+\tag{90.16}
+$$
+
+For the converse take any feasible effect and pinch only to the common central blocks. Call a block bad when some $Y_i\le R_i-2g$, and assign one witnessing label $i(C)$, resolving ties arbitrarily. In that block set
+$P_C=\mathbf1\{\eta_i(K_i-\kappa_i)\le g\}$. For the unnormalized spin restrictions $\omega_C=\rho^{\otimes m}|_C$ and $\nu_{i,C}=\tau_{i,m}^{\otimes m}|_C$,
+
+$$
+\nu_{i,C}\ge r_Ce^{-R_i+g}P_C,
+\qquad P_C\omega_CP_C\le r_CP_C.
+\tag{90.17}
+$$
+
+Here the first inequality follows from the actual alternative eigenvalues and the bad-block condition; the second follows from $\omega_C\le r_CI$. Include multiplicities in all traces below. Equation (90.11) bounds the omitted null mass by
+
+$$
+\vartheta=\sum_{C\,\mathrm{bad}}D_C
+\operatorname{Tr}((I-P_C)\omega_C)\le C(1+mz)/g^2.
+$$
+
+For each assigned label, (90.17) and its original budget give
+
+$$
+\begin{aligned}
+A&=\sum_{C\,\mathrm{bad}}D_C
+\operatorname{Tr}(T_CP_C\omega_CP_C)\\
+&\le\sum_{i=1}^2e^{R_i-g}
+\sum_{C:i(C)=i}D_C\operatorname{Tr}(T_C\nu_{i,C})
+\le2e^{-g}.
+\end{aligned}
+$$
+
+No commutation of $P_C$ with $\omega_C$ was assumed. Insert $P_C+(I-P_C)$ in $\sqrt{T_C}\sqrt{\omega_C}$ and use the Hilbert–Schmidt triangle inequality in the direct sum of bad blocks. The two squared norms are $A$ and at most $\vartheta$, respectively, since $T_C\le I$. Therefore the accepted null mass in all bad blocks is at most
+
+$$
+(\sqrt{2e^{-g}}+\sqrt\vartheta)^2
+\le4e^{-g}+2\vartheta.
+\tag{90.18}
+$$
+
+This retains a quadratic error in discarded square-root mass; a separate gentle-measurement estimate would lose the stated rate. Acceptance elsewhere is at most its null mass. Thus for every collective effect,
+
+$$
+\pi_m(R_1,R_2)
+\ge\Pr\{Y_1\le R_1-2g\ \text{or}\ Y_2\le R_2-2g\}
+-4e^{-g}-C(1+mz)/g^2.
+\tag{90.19}
+$$
+
+Equations (90.13), (90.16) and (90.19) replace $Y_i$ by $S_i$ with thresholds $R_i\pm3g$ and remainder $C[(1+mz)/g^2+e^{-cg}]$.
+
+The fixed-dimensional convex-set Berry–Esseen bound applies to the whitened independent score sums, uniformly in the row: see Bentkus, “On the dependence of the Berry–Esseen bound on dimension”, *Journal of Statistical Planning and Inference* **113** (2003), 385–402. In dimension two its bound is a universal constant times
+$2^{1/4}\mathbb E\|\Sigma_m^{-1/2}(f_m-D_m)\|^3/\sqrt m$.
+The complement of the union of the two lower threshold halfspaces is a convex upper orthant, so the theorem applies also to that union, with either open or closed boundary conventions. All hypotheses were checked above. Each Gaussian marginal density is bounded by $(2\pi v_*)^{-1/2}$, so moving both thresholds by $3g/\sqrt m$ changes $\Gamma$ by at most $Cg/\sqrt m$, independently of their location. Consequently
+
+$$
+\sup_{R_1,R_2}|\pi_m-\Gamma_{\Sigma_m}|
+\le C\left[\frac g{\sqrt m}+\frac{1+mz}{g^2}
++e^{-cg}+m^{-1/2}\right].
+\tag{90.20}
+$$
+
+Here and in this display only, the Gaussian arguments are those in (90.4). Choose
+$g=\max(1,2\log(m+1)+m^{1/6}(1+mz)^{1/3})$.
+The first two terms are bounded by $C[(z+m^{-1})^{1/3}+\log(m+1)/\sqrt m]$; $e^{-cg}\le Cm^{-1/3}$ follows from $g\ge m^{1/6}$. This proves (90.4) for every $z_m\to0$.
+
+For the physical cut, the uniform compact-chart estimates used in Theorem 87.5 give $B_{\mathrm{cut},m}\le C_0e^{-c_0(N_m-4)}$. Smoothness and uniform faithfulness give, for each actual cut return,
+
+$$
+e^{-CB_{\mathrm{cut},m}}\tau_{i,m}
+\le\tau_{i,N_m}\le
+e^{CB_{\mathrm{cut},m}}\tau_{i,m}.
+$$
+
+Tensor order supplies the separate cost inclusions with $\delta_m=C_1mB_{\mathrm{cut},m}$. Each cut null is $O(B_{\mathrm{cut},m})$ from $\rho$; relative entropy is $O(B_{\mathrm{cut},m}^2)$, since its linear term on trace-one perturbations vanishes. Tensorization and Pinsker bound the null-risk error for every effect and each cut null by $e_m=C_2\sqrt m B_{\mathrm{cut},m}$. Hence
+
+$$
+\begin{aligned}
+\pi_m(R_1-\delta_m,R_2-\delta_m)-e_m
+&\le\widehat\pi_m(R_1,R_2)\\
+&\le\pi_m(R_1+\delta_m,R_2+\delta_m)+e_m.
+\end{aligned}
+\tag{90.21}
+$$
+
+The maximum over both actual cut nulls obeys these same inequalities because each null risk differs from the common uncut risk by at most $e_m$. The projection (90.14) constructed at thresholds $R_i+\delta_m$ meets both actual cut budgets at $R_i$. Gaussian marginal density bounds convert $\delta_m$ to an additional $C\delta_m/\sqrt m$ error, proving
+
+$$
+\sup_{R_1,R_2}|\widehat\pi_m-\Gamma_{\Sigma_m}|
+\le C\left[(z_m+m^{-1})^{1/3}+\frac{\log(m+1)}{\sqrt m}
++\sqrt m B_{\mathrm{cut},m}\right]=:\mathcal E_m.
+\tag{90.22}
+$$
+
+For example a single $N_m\ge4+(1/2+\eta)\log(m)/c_0$, $\eta>0$, suffices for the original cutoff window. There is no exact finite-cut Schur reduction or equality of cut nulls in this argument. Every spin sector, scalar weight and geometric tail was retained before applying the physical comparison. $\square$
+
+For nonzero $h_m$, (90.2) gives commutator entries $(2p-1)h_m$ and $(A_1-B_1)h_m$, uniformly nonzero to first order. They survive the cut if additionally $B_{\mathrm{cut},m}=o(|h_m|)$. This is automatic for the supercritical powers below under the original cutoff window, but must be checked separately for arbitrarily tiny coherence. The nonzero limiting physical-site hopping expectations preserve nonproductness, and the inverse chart preserves positive pre-deletion bonds. Theorem 90.1 permits $h_m=0$ as well; a noncommutativity claim requires nonzero coherence. The diagonal first label is essential to the construction. This is not a theorem for two arbitrary coherent alternatives or a fixed nonzero limiting coherence.
+
+**Corollary 90.2 (Exact physical calibration, coupled crossings and changing worst labels).**
+
+In the sign subfamily fix sufficiently small $a,b>0$ with $I_1(a)=I_2(b)=I$, where
+
+$$
+\begin{aligned}
+I_1(a)&=\log(1-p+pe^a)-pa,\\
+Z(b)&=1+2V(\cosh b-1),\qquad I_2(b)=\log Z(b),\\
+D(b,z)&=D(\rho\Vert\tau_2^s(b,\sqrt z)).
+\end{aligned}
+$$
+
+For any $u_m,v_m\to0$ and any $z_m\to0$, unique nearby actual tilts satisfy
+
+$$
+I_1(a_m)=I+u_m,\qquad D(b_m,z_m)=I+v_m.
+\tag{90.23}
+$$
+
+Implement these tilts through (90.1), with one common cut as above. If $\sqrt m\,u_m\to d_1$ and $\sqrt m\,v_m\to d_2$ are finite, then
+
+$$
+\begin{aligned}
+\widehat\pi_{s,m}(mI+\sqrt m\,x,mI+\sqrt m\,x)
+&\longrightarrow\Gamma_{\Sigma_s}(x-d_1,x-d_2),\\
+\Sigma_s&=V\begin{pmatrix}a^2&s ab\\s ab&2b^2\end{pmatrix}.
+\end{aligned}
+\tag{90.24}
+$$
+
+The common-budget exponent $\widehat H_{s,m}(\varepsilon)$ has coefficient $x_{\varepsilon,s}(d_1,d_2)$, the unique crossing of (90.24) at $\varepsilon\in(0,1)$. Both labels contribute strictly at finite drifts, and $x_{\varepsilon,+}>x_{\varepsilon,-}$. In particular exact calibration $u_m=v_m=0$ restores the coupled law for every $h_m=o(1)$, including $h_m=H m^{-1/10}$.
+
+*Proof.* Swapping $s$ swaps the vacuum and double masses while fixing the middle matrix, so $D(b,z)$ is exactly sign independent. The faithful matrix logarithm is analytic; conjugation by a middle diagonal sign matrix sends $h$ to $-h$, so this entropy is analytic in $(b,z)$ near $(b,0)$. Now $D(b,0)=I_2(b)$ and $\partial_bD(b,0)=I_2'(b)>0$; also $I_1'(a)>0$. The implicit function theorem gives the exact physical roots (90.23), eventually within the same chart. With $c_b=\partial_zD(b,0)$,
+
+$$
+b_m=b+\frac{v_m-c_bz_m}{I_2'(b)}
++O((|v_m|+z_m)^2).
+\tag{90.25}
+$$
+
+This expansion describes the roots; it does not replace their exact definition. Equation (90.5) yields $\Sigma_m\to\Sigma_s$, and (90.22) proves (90.24). Positive definiteness gives strictly positive coordinate derivatives of $\Gamma$ at finite thresholds. Its diagonal crossing is unique, continuous and strict, with limits zero and one at the two infinities. Thresholds just below and above this crossing bracket the exponent; equivalently use error levels $\varepsilon\pm\eta$ then let $\eta\downarrow0$. The derivative of $\Phi_2$ in correlation is its positive bivariate density. Since the correlations are $s/\sqrt2$, the plus union probability is strictly smaller, and its crossing strictly larger.
+
+For finite drift perturbations $e=(e_1,e_2)$, monotonicity, translation covariance and implicit differentiation give
+
+$$
+\begin{aligned}
+\min_i e_i&\le x_{\varepsilon,s}(d+e)-x_{\varepsilon,s}(d)
+\le\max_i e_i,\\
+\partial_{d_i}x_{\varepsilon,s}
+&=\frac{\partial_i\Gamma_{\Sigma_s}}
+{\partial_1\Gamma_{\Sigma_s}+\partial_2\Gamma_{\Sigma_s}}\in(0,1),
+\end{aligned}
+\tag{90.26}
+$$
+
+where derivatives are evaluated at the crossing. Thus one-copy entropy errors $o(m^{-1/2})$ preserve the coefficient. On compact drift sets the crossing density has a positive lower bound; local smooth dependence on positive definite covariance then bounds the normalized finite-row exponent error by $C(\mathcal E_m+\|\Sigma_m-\Sigma_s\|)$ plus the normalized calibration error.
+
+For an explicit changing-label construction put $q_\varepsilon=\Phi^{-1}(\varepsilon)$, $r_m=m^{-1/4}$, $h_m=H m^{-1/10}$ with $H>0$, and $\sigma_1=a\sqrt V$, $\sigma_2=b\sqrt{2V}$. In (90.23) use
+
+$$
+(u_m,v_m)=
+\begin{cases}
+(-\sigma_1q_\varepsilon/\sqrt m,r_m),&m\text{ even},\\
+(r_m,-\sigma_2q_\varepsilon/\sqrt m),&m\text{ odd}.
+\end{cases}
+\tag{90.27}
+$$
+
+On each parity the inactive normalized center tends to $+\infty$. Theorem 90.1 is uniform at these diverging thresholds, so the risk at $mI+\sqrt m\,x$ tends on that parity to the active marginal with unique crossing $x=0$. Bracketing on both parities yields
+
+$$
+\widehat H_{s,m}(\varepsilon)=mI+o(\sqrt m).
+\tag{90.28}
+$$
+
+The marginal testing comparisons used here also hold with one constraint alone: for label 2 use (90.14) in every block and the one-label version of (90.17)–(90.19); for label 1 use its diagonal likelihood test and the same converse. The cut comparison remains valid. Hence the unique asymptotically worst marginal label is 1 on even rows and 2 on odd rows. If either fixed label is deleted, then on the parity where that deleted label was worst the retained binary risk at $mI+A\sqrt m$ tends to zero for each fixed $A$, so its normalized exponent correction diverges positively. This is the preceding commuting switching idea realized in the actual noncommuting supercritical physical family; it asserts no exact finite-row redundancy of the other constraint. $\square$
+
+**Proposition 90.3 (Unretuned supercritical drift collapses the compound sign gap).**
+
+Retain the source tilts $I_1(a_m)=I+\lambda/(2\sqrt m)$ and $I_2(b_m)=I-\lambda/(2\sqrt m)$, but suppose $z_m\to0$ and $\sqrt m\,z_m\to\infty$. Then the compound exponent for either sign has the label-1 binary coefficient
+$\lambda/2+\sigma_1\Phi^{-1}(\varepsilon)$; the difference of the sign exponents divided by $\sqrt m$ tends to zero.
+
+*Proof.* The already computed coefficient in (89.2) is
+
+$$
+c_b=\frac{Z(Z-1)}V+\frac{Z^2\xi}\delta>0,\qquad
+D(b_m,z_m)=I_2(b_m)+c_{b_m}z_m+O(z_m^2),\quad Z=Z(b).
+$$
+
+Uniform analyticity near fixed $b>0$ gives the exact relative center separation
+
+$$
+\Delta_m=\sqrt m(D_{2,m}-D_{1,m})
+=-\lambda+c_b\sqrt m\,z_m(1+o(1))\longrightarrow+\infty.
+\tag{90.29}
+$$
+
+At $R=mD_{1,m}+\sqrt m\,x$, the Gaussian union differs from its first marginal by a quantity between zero and
+$\Phi((x-\Delta_m)/\sigma_{2,m})$, where $\sigma_{i,m}^2=(\Sigma_m)_{ii}$. Thus (90.22) gives
+
+$$
+\left|\widehat\pi_{s,m}(R,R)-\Phi(x/\sigma_{1,m})\right|
+\le\mathcal E_m+\Phi((x-\Delta_m)/\sigma_{2,m}).
+\tag{90.30}
+$$
+
+The marginal variances are uniformly positive and bounded. They are the same under both signs: label 1 is unchanged and the second score merely exchanges its scalar outcomes. Both sign Gaussian risks lie in the same interval of length at most the displayed tail, so
+
+$$
+|\widehat\pi_{+,m}(R,R)-\widehat\pi_{-,m}(R,R)|
+\le2\mathcal E_m+\Phi((x-\Delta_m)/\sigma_{2,m})\longrightarrow0.
+\tag{90.31}
+$$
+
+The first marginal converges to its nondegenerate Gaussian, and strict crossing brackets give the claimed common exponent coefficient and vanishing normalized sign gap. This does not contradict (89.19), which concerns each fixed finite effective drift and supplies no uniform positive gap as that drift diverges. The failure follows from actual testing comparisons, not a virtual likelihood. $\square$
+
+**Theorem 90.4 (The quartic crossover after linear physical compensation).**
+
+Fix sufficiently small positive $b$ and its tied $a$. Expand the actual entropy as
+
+$$
+\begin{aligned}
+D(b,z)&=I_2(b)+c_bz+d_bz^2+O_b(z^3),\\
+A_b&=c_b/I_2'(b),\qquad b_{\mathrm{lin}}(z)=b-A_bz,\\
+E_b&=d_b-c_b'A_b+\tfrac12I_2''(b)A_b^2.
+\end{aligned}
+\tag{90.32}
+$$
+
+For all sufficiently small fixed $b>0$, $E_b>0$. Use actual preparations at $a$ and $b_{\mathrm{lin}}(z_m)$, with $z_m=h_m^2\to0$ and the same common physical cutoff. At $R=mI+\sqrt m\,x$ their risks have the following limits:
+
+$$
+\widehat\pi_{s,m}(R,R)\longrightarrow
+\begin{cases}
+\Gamma_{\Sigma_s}(x,x),&\sqrt m\,z_m^2\to0,\\
+\Gamma_{\Sigma_s}(x,x-E_bH^4),&h_m=H m^{-1/8},\ H>0,\\
+\Phi(x/\sigma_1),&\sqrt m\,z_m^2\to\infty.
+\end{cases}
+\tag{90.33}
+$$
+
+At the middle boundary the exponent crossing obeys
+
+$$
+0<x_{\varepsilon,s}(0,E_bH^4)-x_{\varepsilon,s}(0,0)<E_bH^4.
+\tag{90.34}
+$$
+
+In the last regime the normalized compound sign gap again collapses. Exact physical compensation removes this residual for every $z_m\to0$.
+
+*Proof.* The coefficients can be evaluated without an unresolved operator covariance. At fixed $b$ put
+
+$$
+\begin{aligned}
+u&=Ve^{-b}/Z,&v&=Ve^b/Z,& A&=\alpha/Z,&B&=\beta/Z,\\
+\Delta&=B-A,&Q(z)&=\sqrt{\Delta^2+4z},&
+\mu_\pm(z)&=(A+B+2z\pm Q(z))/2,\\
+H_P&=2V\log V+\alpha\log\alpha+\beta\log\beta.
+\end{aligned}
+$$
+
+The exact entropy is
+
+$$
+D(b,z)=H_P-\tfrac12\log[(u-z)(v-z)]
+-\frac{\delta\Delta}{2Q(z)}\log\frac{\mu_+(z)}{\mu_-(z)}.
+\tag{90.35}
+$$
+
+Indeed the middle diagonal log entries are half the log determinant plus or minus $\Delta/(2Q)$ times the log eigenvalue ratio. After weighting them by $\alpha,\beta$, the scalar contributions combine with the determinant term because $V+(\alpha+\beta)/2=1/2$. This proves (90.35), for either sign, directly from the actual return.
+
+For explicit second-order evaluation define
+
+$$
+\begin{aligned}
+F_1&=\frac{1+1/\Delta}{B}-\frac{1-1/\Delta}{A},\\
+F_2&=-\frac{1/B+1/A}{\Delta^3}
+-\frac{(1+1/\Delta)^2}{2B^2}
++\frac{(1-1/\Delta)^2}{2A^2}.
+\end{aligned}
+$$
+
+Here $F_1,F_2$ are respectively the $z$ and $z^2$ coefficients of $\log(\mu_+/\mu_-)$, whose constant is $\xi$. Expanding $\Delta/Q=1-2z/\Delta^2+6z^2/\Delta^4+O(z^3)$ in (90.35) gives
+
+$$
+d_b=\frac{1/u^2+1/v^2}{4}
+-\frac\delta2\left[F_2-\frac{2F_1}{\Delta^2}
++\frac{6\xi}{\Delta^4}\right].
+\tag{90.36}
+$$
+
+Together with the explicit $c_b$ in Proposition 90.3, this specifies every coefficient in (90.32). Taylor expansion in the physical parameter $b$ now yields
+
+$$
+D(b_{\mathrm{lin}}(z),z)=I+E_bz^2+O_b(z^3).
+\tag{90.37}
+$$
+
+To prove its positive sign, let $c_0=\xi/\delta>0$. Analyticity at $b=0$ and the explicit $c_b$ give
+
+$$
+\begin{aligned}
+c_b&=c_0+O(b^2),&c_b'&=O(b),&d_b&=O(1),\\
+I_2'(b)&=2Vb+O(b^3),&I_2''(b)&=2V+O(b^2).
+\end{aligned}
+$$
+
+Substitution in (90.32) gives
+
+$$
+E_b=\frac{c_0^2}{4Vb^2}+O(1)>0
+\tag{90.38}
+$$
+
+for all sufficiently small positive $b$. Fix such a $b$ before $m\to\infty$. Uniformity as $b\downarrow0$ is not claimed; the limiting Gaussian would degenerate there. Although $A_b$ grows as $b\downarrow0$, for fixed $b$ the actual displacement $A_bz_m$ tends to zero and eventually stays inside the faithful positive-bond chart.
+
+The exact centers are $D_{1,m}=I$ and $D_{2,m}=I+E_bz_m^2+O_b(z_m^3)$. Also $\Sigma_m\to\Sigma_s$. Applying (90.22) proves the first two limits in (90.33). At the boundary, the second threshold is strictly lower than $x$, and its Gaussian coordinate derivative is positive. Integrating the derivative in (90.26), which lies strictly between zero and one along the finite segment, gives (90.34). This is a strict observable shift, not just an upper Taylor remainder.
+
+In the last regime, even when higher normalized Taylor terms diverge, their ratio to $E_bz_m^2$ is $O_b(z_m)\to0$. The center separation therefore tends positively to infinity. The tail argument (90.30)–(90.31) proves the singleton limit and collapse of the sign gap.
+
+Finally the exact implicit root in (90.23) with target $I$ has expansion
+
+$$
+b_{\mathrm{exact}}(z)=b-A_bz-
+\frac{E_b}{I_2'(b)}z^2+O_b(z^3).
+\tag{90.39}
+$$
+
+Its exact, rather than truncated, definition sets $D(b_{\mathrm{exact}}(z),z)=I$ throughout a neighborhood of zero, so Corollary 90.2 applies to every $z_m\to0$. For example $h_m=m^{-1/10}$ has $\sqrt m\,h_m^4=m^{1/10}\to\infty$: linear compensation loses the second label, whereas exact physical calibration retains the coupled law. The graph, reference, recovery, common cut and collective cost constraints remain the same. $\square$
+
+The derivation is from the supplied 10 December 2026 research `proof.txt`; this section reviews and expands its conditional block estimates. The physical inverse chart, ordinary half-line Petz identification and uniform cutoff estimates retain the provenance of §§86–89 and the preceding volume, including [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The Schur reduction is the one already used in §§18–24 of that volume and §89, with [Keyl and Werner, arXiv:quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1). The additional probabilistic input is the dimension-two convex-set Berry–Esseen theorem cited in the proof. The quantitative triangular extension and nonlinear compensation mechanism are research-derived here; no worldwide priority claim is made.
+
+The accompanying research replay output reports complete sector dimensions and trace sums through $m=8$, the generic two-coordinate score/block coupling, independent spin rotation moments, actual unequal-budget projection costs through $m=48$, a dense-effect compression check, and independent 75-digit differentiation through $z^2$. The $m=16$ cost example uses the zero projection; the $m=32,48$ examples have nonzero null acceptance. These are algebraic checks, not finite-row optimal-risk computations or physical-chart radius certificates. At the illustrative algebraic point $p=2/5$, $e^b=11/10$, the reported coefficients are $c_b=4.0814741492620885385$, $A_b=89.274148852113619143$, $E_b=1867.1807600693598751$. For $H=.05$ the predicted residual is $.01166987975043349922$, approached by direct exact-entropy evaluations. Positivity for sufficiently small fixed physical $b$ is proved by (90.38), independently of these samples.
+
+The supplied proof also records a limited read-only Lean overlap check at main-repository revision `daf04fa13a62a9074156964c869efd5ed44e1406`: `ReferencePetzChannel.lean`, `PetzCoreTraceStability.lean` and `SupportAwareRelativeEntropy.lean` provide nearby finite channel or trace-log ingredients, not a formal verification of this physical triangular theorem. That prior inspection is not an exhaustive non-overlap certificate. This section claims no Lean formalization, freezing, official acceptance, optimal error rate, fixed-coherence limit, theorem for two arbitrary coherent labels, or enlarged cutoff window. Exact finite-copy binary ROC equivalence across signs remains the uncut statement of Theorem 87.1 and Corollary 89.2; the cut statements use (90.21), not an asserted exact cut symmetry.
+
+## 追加锚（本行以下为增补区）
