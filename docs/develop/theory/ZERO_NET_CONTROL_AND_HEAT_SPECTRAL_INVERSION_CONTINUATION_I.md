@@ -3318,3 +3318,342 @@ $$
 *Proof.* In the orthonormal basis of §71 the first column of the bias matrix is $\alpha^{-4}/\sqrt5$ times the all-ones vector. Its second column has entries $t_0-b_\alpha/2-c_\ell b_\alpha$ with $b_\alpha=2/\alpha^4$. Its squared operator norm is bounded below by the squared norm of its first column and by the minimum squared norm of its second column. The choice $t_0=b_\alpha(\bar c+1/2)$ centers the second column and makes the columns orthogonal, attaining the maximum of these two lower bounds. The positive Radau node $2/\alpha$ and weight $1/(2\alpha)$ give the noise term. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 73. Exact all-degree heat ambiguity with arbitrary cyclic torsion and CSS distances
+
+This appendix extends the common-positive-graph phenomenon of §66 without
+changing its statements or bytes. Its construction is derived here from a
+binary moment identity and actual oriented edge boundaries. In particular,
+it does not identify a discrete cellular Hodge operator with a continuum
+metric-graph operator. All cells have unit mass, and all physical graph
+edges have unit positive conductance and length.
+
+**Theorem 73.1 (Arbitrary cyclic torsion behind the same heat data).** For
+every integer $m\geq2$, there are finite connected regular polygonal CW
+complexes $A_m,B_m$ on one labeled simple graph of maximum degree four,
+with identical cell counts, such that their degree-zero and degree-one
+cellular Hodge matrices agree entry by entry, and their degree-two spectra
+and all graded heat traces agree. Nevertheless,
+$$
+H_1(A_m;\mathbb Z)\cong\mathbb Z/m,\qquad H_1(B_m;\mathbb Z)=0.
+$$
+More precisely, put $d=m+1$. There are $3d+1$ vertices, $4d+1$ edges and
+$2m+1$ faces, each face of length $2d+1$. Both complexes have
+$H_0\cong\mathbb Z$, $H_2\cong\mathbb Z^{m-1}$ and real Hodge index $m$.
+The Smith factors of the boundary map into the integral cycle lattice
+are $1$ repeated $d$ times followed by $m$ for $A_m$, and $d+1$ unit
+factors for $B_m$. For every prime $p$ and $k\geq1$, with
+$R=\mathbb Z/p^k$, their cellular homology satisfies
+$$
+H_1(A_m;R)\cong R/mR\cong\mathbb Z/p^{\min(v_p(m),k)},
+\qquad H_1(B_m;R)=0.
+\tag{73.1}
+$$
+The cyclic group of order one means the zero group.
+
+*Proof.* Take vertices $v_0,\ldots,v_d$. Between $v_{i-1}$ and $v_i$
+put two paths of length two with private interior vertices, called the
+baseline and alternate paths. Orient their edges forward. Add the
+return edge $v_d\to v_0$. The graph is simple; its interior stage
+endpoints have degree four, its two end endpoints degree three, and
+all subdivision vertices degree two. Let $c$ be the cycle following
+all baseline paths and the return edge. Let $b_i$ be the alternate
+path minus the baseline path at stage $i$.
+
+Delete the return edge and the first alternate edge at every stage.
+The remaining graph is a spanning tree: the baseline chain connects
+all endpoints, and each alternate interior vertex is a leaf. The
+coefficients of $c,b_1,\ldots,b_d$ on the deleted chords form the
+identity matrix. Every integral flow is determined by its chord
+coefficients, since a flow supported on a tree is zero by pruning
+leaves. Thus these cycles are a $\mathbb Z$-basis of $\ker B_1$.
+The same argument holds over every coefficient ring.
+
+For $x\in\{0,1\}^d$ attach a disc with oriented boundary
+$$
+f_x=c+\sum_{i=1}^d x_i b_i.
+\tag{73.2}
+$$
+This chooses one of the two forward paths at each stage and then the
+return edge, so it is an injectively attached simple polygon of length
+$2d+1$. Repetition of a boundary for distinct discs is allowed in a
+regular CW complex: each individual closed disc is embedded, even
+when two distinct face closures share their entire boundary. No
+simplicial or stronger face-intersection condition is asserted.
+
+The multiset of face patterns in $A_m$ is $m$ copies of $0$ and one
+copy of $\mathbf1-e_i$ for every $i=1,\ldots,d$. In $B_m$ it is one
+copy of $0$, one copy of every $e_i$, and $m-1$ copies of $\mathbf1$.
+Both multisets have $n=2m+1$ members. In each multiset, for every $i$
+and every distinct $i,j$,
+$$
+\sum_x x_i=\sum_x x_i^2=m,\qquad
+\sum_x x_i x_j=m-1.
+$$
+Indeed the corresponding counts in $A_m$ are $d-1$ and $d-2$; in
+$B_m$ they are $1+(m-1)$ and $m-1$. Therefore, writing $J_d$ for the
+all-ones matrix, the common feature Gram matrix is exactly
+$$
+G_m=\sum_x\begin{pmatrix}1\\x\end{pmatrix}
+             \begin{pmatrix}1&x^{\mathsf T}\end{pmatrix}
+=\begin{pmatrix}
+2m+1&m\mathbf1^{\mathsf T}\\
+m\mathbf1&I_d+(m-1)J_d
+\end{pmatrix}.
+\tag{73.3}
+$$
+The lower-right diagonal is $m$ and its off-diagonal entries are
+$m-1$. This explicit block corrects the displayed shorthand in the
+external review, whose accompanying entry counts were correct.
+
+Let $T$ be the actual edge matrix with columns $c,b_1,\ldots,b_d$,
+and let $C_A,C_B$ have columns $(1,x)$. The literal face matrices are
+$B_{2,A}=TC_A$ and $B_{2,B}=TC_B$, so
+$$
+B_{2,A}B_{2,A}^{\mathsf T}=TG_mT^{\mathsf T}
+=B_{2,B}B_{2,B}^{\mathsf T}.
+\tag{73.4}
+$$
+Consequently $L_0=B_1B_1^{\mathsf T}$ and
+$L_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}$ agree on the full common
+vertex and edge bases. For $L_2=B_2^{\mathsf T}B_2$, the nonzero
+spectra are the nonzero spectra of the common matrix (73.4), including
+multiplicity. The equal number of faces also makes the zero
+multiplicities equal. Thus $\operatorname{tr}(e^{-tL_j})$ agrees for
+every $t>0$ and $j=0,1,2$, and so does their alternating sum.
+
+The zero-pattern face generates $c$ in both models. After subtracting
+it from the other face columns, the remaining $b$-coordinate image
+in $A_m$ is generated by the columns of $K=J_d-I_d$. Column
+differences give all $e_i-e_j$, and every column has coordinate sum
+$m$. Hence the image is exactly
+$$
+\{z\in\mathbb Z^d:\textstyle\sum_i z_i\in m\mathbb Z\}.
+\tag{73.5}
+$$
+For completeness this argument works over any commutative ring $R$:
+$\sum_i(Kv)_i=m\sum_i v_i$, and if $\sum_i z_i=mt$, then
+$v=t\mathbf1-z$ satisfies $Kv=z$, since $d=m+1$.
+The coordinate sum therefore identifies the cokernel with $R/mR$.
+In $B_m$, the columns $c,c+b_1,\ldots,c+b_d$ generate the entire
+cycle module. Taking $R=\mathbb Z$ gives the integral assertions and
+Smith factors; taking $R=\mathbb Z/p^k$ gives (73.1) directly, without
+using a Hodge decomposition in finite characteristic. The full
+integer face rank is $d+1=m+2$, so its kernel has free rank $m-1$.
+The Euler characteristic is $(3d+1)-(4d+1)+(2m+1)=m$.
+As an additional check, the lower-right block in (73.3) has eigenvalues
+$1$ on $\mathbf1^\perp$ and $m^2$ on $\mathbf1$; its Schur complement
+is $m$, giving $\det G_m=m^3$. $\square$
+
+**Theorem 73.2 (Exact CSS support distances).** Over $\mathbb F_p$,
+use the oriented edge CSS code with vertex checks $B_1$ and face
+checks $B_2^{\mathsf T}$; the commutation relation is $B_1B_2=0$.
+When $p\mid m$, $A_m$ encodes one qudit and has exact distances
+$$
+d_Z=4,\qquad d_X=d=m+1,\qquad d_{\rm code}=\min\{4,m+1\}.
+\tag{73.6}
+$$
+The smallest edge erasure correctable in $B_m$ and uncorrectable in
+$A_m$ has this same size, including $m=2$. The code for $B_m$
+encodes zero qudits; when $p\nmid m$ both codes encode zero qudits.
+
+*Proof.* Logical $Z$ classes are $\ker B_1/\operatorname{im}B_2$.
+For $A_m$ at $p\mid m$, (73.5) sends every $b_i$ to the same nonzero
+generator and $c$ to zero. Each $b_i$ has four-edge support, giving
+$d_Z\leq4$. Any nonzero flow on a finite graph has a cycle in its
+support: a support forest has a leaf at which the nonzero incident
+coefficient cannot have zero boundary. A simple cycle contained in
+one stage is its four-edge diamond. Every other simple cycle must
+use the return edge and one length-two path at all $d$ stages,
+hence has length $2d+1$. The graph has girth four, proving $d_Z=4$.
+
+Logical $X$ classes are $\ker B_2^{\mathsf T}/\operatorname{im}B_1^{\mathsf T}$.
+The evaluation pairing with homology is perfect over $\mathbb F_p$:
+a cochain zero on every cycle is a vertex coboundary by integration
+along the spanning tree. Thus a nontrivial $X$ class pairs nontrivially
+with every $b_i$, as their classes are the same generator. The $d$
+diamonds have disjoint edge supports, so such a cochain uses at least
+one edge in every stage. Conversely place coefficient one on the
+first forward alternate edge of every stage and zero on all other
+edges. This cochain pairs to zero with $c$ and to one with every
+$b_i$. Every $A_m$ face has either zero or $m$ alternate paths, so
+the cochain annihilates all faces modulo $p$ and has weight exactly
+$d$. This proves the $X$ assertion.
+
+For a CSS code, an edge erasure is correctable exactly when its
+support contains neither a nontrivial logical $X$ nor a nontrivial
+logical $Z$. Indeed a supported commuting Pauli has independent
+$X$ and $Z$ components satisfying these two conditions; if both
+classes vanish it is a stabilizer. Equivalently every supported
+operator compresses to a scalar on the code, by expanding in the
+Pauli basis. Thus the minimum uncorrectable support is (73.6).
+For a one-dimensional code space every operator compresses to a
+scalar, so every erasure is correctable in $B_m$. The assertion is
+about recovery of encoded information, not recovery of an arbitrary
+physical state. The zero-logical statements follow from (73.1).
+$\square$
+
+**Theorem 73.3 (Distinct-boundary parity-tag realization).** The same
+cyclic ambiguity, identical lower-degree matrices and all graded
+heat traces, as well as the exact distances (73.6), can be realized
+with no repeated polygon boundary within either model. Set
+$$
+q=\lceil\log_2(4m)\rceil,\quad D=d+3q,\quad
+N=4(2m+1)4^q.
+\tag{73.7}
+$$
+The common graph has $3D+1$ vertices and $4D+1$ edges, maximum
+degree four, and $N$ faces of length $2D+1$ in either model.
+Their integral $H_1$ groups remain $\mathbb Z/m$ and zero;
+both have $H_2\cong\mathbb Z^{N-D-1}$ and index $N-D$.
+
+*Proof.* First multiply every old multiplicity by four. Append
+$3q$ diamond stages before the return edge, and split their bits
+into $q$ triples. A tag $z\in\{0,1\}^{3q}$ has syndrome
+$\sigma(z)\in\{0,1\}^q$, the parity of each triple. Each syndrome
+fibre has exactly $4^q$ elements. For a main pattern $x$ of scaled
+multiplicity $M_x$, choose $M_x$ distinct syndromes and include all
+tags in those fibres, once each, as faces $(x,z)$. This is possible
+because $M_x\leq4m\leq2^q$.
+
+At $x=0$ in $A_m$, and $x=\mathbf1$ in $B_m$, require the chosen
+syndromes to include zero and all $q$ unit vectors. These patterns
+have scaled multiplicities $4m$ and $4(m-1)$ respectively, and
+$q+1\leq4(m-1)$: at $m=2$ equality holds, while $q$ rises by at most
+one when $m$ increases by one and the right side rises by four.
+There are no duplicates because different main patterns or different
+tag fibres are disjoint, and every tag within a fibre is used once.
+
+Within a parity-constrained triple, every bit is fair and every two
+distinct bits are independent fair bits; one prescribed bit pair
+has a unique completion for either parity. Different triples are
+independent within a fixed syndrome. Thus, in every syndrome fibre,
+the count, each tag-bit sum, and each distinct tag-pair product sum
+are $4^q$, $4^q/2$, and $4^q/4$, independent of syndrome. All old
+moments are multiplied by $4\cdot4^q$; each mixed old/tag moment is
+one half of the corresponding new old-bit sum. Hence the full
+feature Gram matrices still agree. Applying the actual enlarged
+edge matrix $T$ proves (73.4) for the enlarged graphs. Equal face
+counts give the degree-two spectral and heat-trace equality.
+
+Let $L'$ be the new integer boundary lattice in the basis
+$c,b_1,\ldots,b_d,t_1,\ldots,t_{3q}$. Its projection onto the old
+coordinates is exactly the old lattice $L$: every old pattern is
+still represented, and scaling its number of copies changes no
+generating span. At the special main pattern, both the zero tag and
+every tag with a single one are included by the required syndromes.
+Subtracting its zero-tag boundary from each single-one boundary
+produces every $t_j$. Therefore $0\oplus\mathbb Z^{3q}\subset L'$,
+and the projected equality implies
+$$
+L'=L\oplus\mathbb Z^{3q}.
+\tag{73.8}
+$$
+This proves the integral and arbitrary-ring quotient assertions;
+the face rank is $D+1$ and gives the stated free kernel rank.
+
+For $p\mid m$, old diamond classes remain the same nonzero generator,
+while tag diamonds are boundaries by (73.8). The graph still has
+girth four, and an old diamond attains $d_Z=4$. Every nonzero
+cohomology class must meet all $d$ old diamonds. The old alternate-edge
+cochain, extended by zero on tags, annihilates every lifted face and
+still has weight $d$, proving the exact $X$ distance. $\square$
+
+**Corollary 73.4 (Any two finite abelian groups on a common graph).**
+For any two prescribed finite abelian groups $G,H$, there are connected
+regular polygonal CW complexes on the same unit positive simple graph
+of maximum degree at most four, with equal cell counts, identical
+$L_0,L_1$, and equal spectra in every degree, whose integral first
+homology groups are respectively $G,H$. All face boundaries may be
+chosen distinct within either model. For $R=\mathbb Z/p^k$ the first
+homology groups are $G\otimes R$ and $H\otimes R$.
+
+*Proof.* Express $G$ and $H$ as sums of cyclic groups of orders at
+least two, with an empty list for the trivial group. For each entry
+of the concatenated lists install its Theorem 73.1 gadget (or its
+Theorem 73.3 distinct-boundary version). In the first model use type
+$A$ on the $G$ list and type $B$ on the $H$ list; reverse these
+choices in the second. Make a path with one private attachment vertex
+for each gadget, and attach that gadget's initial endpoint by a new
+bridge to its private path vertex. If both lists are empty, a single
+vertex suffices.
+
+Path vertices have degree at most three; each gadget endpoint had
+degree three and now has degree four. The graph remains simple.
+Every flow is zero on bridges, since summing its boundary on either
+side of a bridge forces that bridge coefficient to vanish. Its cycle
+module is thus the direct sum of gadget cycle modules over $\mathbb Z$
+and over $R$, with face images supported in the respective summands.
+This proves the asserted homology and its modular version.
+Each block's upper edge Gram matrix is unchanged, so the common
+$B_1$ gives identical global $L_0,L_1$ even though their lower terms
+need not be block diagonal. The face supports of distinct gadgets
+are edge disjoint; hence $L_2$ is block diagonal, and replacing $A$
+by $B$ preserves each block's spectrum and dimension. The per-gadget
+cell counts agree. Distinct loops within a gadget remain distinct,
+and different gadgets use disjoint edges. $\square$
+
+### 73.5. Observation scope, geometric limits, provenance and replay
+
+The allowed observations are arbitrary entries or compressions of the
+common $L_0,L_1$ and their real heat, resolvent and current responses,
+together with the graded heat traces. They may also include the common
+physical Kirchhoff metric graph with fixed lengths, conductances and
+masses: this is literally the same graph in each pair. Integer matrix
+responses, polynomial operations and inverses when defined may be
+reduced modulo $p^k$ and still agree. No division by factorials in a
+finite ring is presumed, and (73.1) is a cellular homology statement,
+not an assertion equating modular Laplacian kernels with homology.
+
+An adaptive deterministic or privately randomized experiment built
+from precisely these common response maps, using the same noise
+kernel under both models, has identical history laws by induction
+on its queries. Any binary test from that data has equal-prior
+error $1/2$, and randomized minimax testing error is $1/2$.
+This restricted class does not supply the integral face matrix, its
+image lattice, face-resolved degree-two matrix entries, arbitrary
+stabilizer queries, or face-dependent twisted/local-system probes.
+Theorem 73.1 asserts equality of degree-two spectra and traces, not
+identity of its labeled face matrices. CSS codes are constructed
+using their actual checks, not decoded from heat observations.
+
+The degree bound four controls the one-skeleton only. In the base
+family each face has length $2d+1$ and the return edge is incident
+to all $2m+1$ faces (baseline and alternate stage edges have incidences
+$m+1$ and $m$). In the distinct-boundary lift the return edge is
+incident to all $N$ faces. Thus neither face length nor edge-to-face
+incidence is uniformly bounded. No uniformly sparse CSS check family,
+simplicial realization with the same operators, or external priority
+claim follows. The finite abelian corollary does not concern arbitrary
+nonabelian groups. The earlier §66 is retained as its own result.
+
+The research input is [the retained derivation](../../../replay/hodge-torsion-73/author/derivation.txt).
+The base and distinct-boundary lift were reviewed through an observed
+GPT Pro response, task `4639694e-c2b7-4977-98a2-a022883544e8`;
+[the exact review](../../../replay/hodge-torsion-73/author/oracle-review.txt)
+and its task receipt are preserved with their source hashes. The review's
+block shorthand was not used as a proof: (73.3) is reconstructed from
+the stated counts and actual edge matrices. A separate publication-time
+mathematical audit checked the all-ring quotient, distances, tag kernel,
+bridge attachment and observation limitations; its audit is retained
+with the replay. These are ordinary written proofs and exact arithmetic
+checks, not Lean verification or frozen coverage. The literature search
+reported in the review did not establish external priority, and none
+is claimed here.
+
+Run the [portable exact replay](../../../replay/hodge-torsion-73/check_exact.py)
+with `python3 replay/hodge-torsion-73/check_exact.py`; it uses only the
+Python standard library. Its [expected output](../../../replay/hodge-torsion-73/exact-output.json)
+records actual oriented edge matrices, face regularity, Gram identities,
+Smith witnesses, prime-power quotient orders, and exact CSS rank/support
+checks for $m=2,3,4,5$ (exhaustive subdistance supports for $m=2,3$).
+It enumerates all parity-tag faces for $m=2,3$, checking distinctness,
+every first and second moment and every tag-basis lattice witness,
+and constructs an actual bridged comparison for
+$\mathbb Z/2\oplus\mathbb Z/4$ versus $\mathbb Z/3\oplus\mathbb Z/2$.
+The symbolic part verifies the scalar count identities in $\mathbb Z[m]$
+and the exact three-bit parity moments. The arbitrary-parameter claims
+follow from the proofs above; they are not extrapolated from these
+finite runs. No floating-point spectral comparison is used.
+
+## 追加锚（本行以下为增补区）
