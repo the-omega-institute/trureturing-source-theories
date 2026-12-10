@@ -1,0 +1,26 @@
+**Theorem 107.1 (Injectivity for adaptive shortened covariances).** Let the true supply have $B$ blocks of total length $T$. Suppose the eligible set in (106.2) contains a block $b_0$ of length at least $29$. Set
+$$
+ n_*=\left\lfloor\frac{T-4-19B}{2}\right\rfloor-3 .
+\tag{107.1}
+$$
+If $n_*\ge0$, retain arbitrary subsets of the original columns with $|k|\le n_*$ in each distinct orientation of each class. In every original realizable endpoint and parity sector, the actual $B_\delta^{\rm vis}$ and $B_\delta^{\rm ad}$ are positive definite on the retained class label spaces. The original joint synthesis at these cutoffs is injective, and the retained coefficient substates have disjoint ranges. On every specified sequence $B=o(T)$ with all eligible blocks included, these statements apply eventually to both central cutoffs of Definition 94.1. They hold at $h=1$ with its merged alternative circle and at $0<h<1$ with all four orientation circles.
+
+*Proof.* Choose any original path tuple for the sector and record its per-block parity masks $\epsilon_b$. Shorten $b_0$ by four, leaving the other lengths intact. These lengths preserve each original length parity. In every resulting block of length $L_b\ge19$, use the connected baseline from §95 with its original endpoints and mask $\epsilon_b$. Namely, correct half the divergence deficit with at most one edge and add the four edges of the bidirectional star to the doubled-count part. The resulting baseline has length at most $19$, the correct length parity and visits all three vertices. Euler trails with its endpoints realize every filling by doubled loops or doubled directed cycles. For $L_b<19$, keep the chosen original path. This choice exists because $L_{b_0}\ge25$.
+
+If $D_b$ is half the remaining length after taking the baseline in a long block and zero in a short block, then
+$$
+ \sum_bD_b\ge\frac{T-4-19B}{2},\qquad D_{b_0}\ge3 .
+$$
+Reserve three units at $b_0$. After removing the row's positive multiplicity, stationary and visiting weight factors, each baseline gives a fixed positive Laurent product $F_{\delta,\sigma}$ on the real circle of that orientation. In the aggregate polynomial, the factor from $(\sum_b\epsilon_b-\epsilon)/2$ is included in this product. That vector is a nonnegative integer vector since $\epsilon$ is the aggregate parity. This keeps exactly the global parity and original Fourier labels.
+
+For $\delta<1$, take the order of the two directed triangle products so that their difference in orientation $\sigma$ is $\sigma\Delta_\delta$, where
+$$
+ \Delta_\delta=\frac{(1-\delta)r\big[(1-r)^2-r^2\delta\big]}{3\sqrt3}>0 .
+\tag{107.2}
+$$
+To see the formula, let $c=(1-r)/3$, let $x_0,x_1,x_2$ be the off-diagonal symmetric cosine contributions of amplitude $(1+\delta)r/3$, and put $j=\sigma(1-\delta)r/(2\sqrt3)$. The triangle factors are $c+x_i+j$ and $c+x_i-j$. Their product difference is $2j[\sum_{i<k}(c+x_i)(c+x_k)+j^2]$. Use $\sum_i x_i=0$ and $\sum_{i<k}x_i x_k=-(1+\delta)^2r^2/12$ to obtain (107.2).
+
+The triangle difference divided by $\Delta_\delta$, together with the constant cubic $(\sum_i q_{ii}/(1+2r))^3$, gives the two orientation indicators by a half-sum and a half-difference. They use the reserved three units at $b_0$. For $\delta=1$ use only the constant cubic on the merged circle. By (95.5), the remaining loop units span every Laurent polynomial through degree $\sum_bD_b-3$ on each indicated orientation. Each loop monomial can be allocated to the blocks with their remaining capacities, since each block has all three loop choices when its capacity is positive. Every term is a genuine tuple of shorter paths, with the masks and endpoints already prescribed. Each of its rows in the $b_0$ summand has $V_{b_0}=1$ and positive reciprocal visiting weight.
+
+A null label for $B_\delta^{\rm vis}$ annihilates all these rows. Write its orientation labels as Laurent polynomials $X_\sigma$ of degree at most $n_*$. For each orientation use the isolated row combination with polynomial $\overline{X_\sigma}$. The absence of row pairings implies that $\int F_{\delta,\sigma}|X_\sigma|^2\,d\theta/(2\pi)=0$, with the positive original orientation and parity weights divided out. Since $F_{\delta,\sigma}$ is strictly positive, all labels vanish. Positivity of $B_\delta^{\rm ad}-B_\delta^{\rm vis}$ gives the same injectivity there. The joint comparison in Theorem 106.1 applies at any of these original column cutoffs, as it is a row identity before Fourier selection. It gives positive definiteness of the joint Gram and therefore disjoint ranges. Finally $\max_b\ell_b\to\infty$ and $n_*=(1/2-o(1))T$ on any specified sparse sequence. This gives the statement for the original two central cutoffs.
+

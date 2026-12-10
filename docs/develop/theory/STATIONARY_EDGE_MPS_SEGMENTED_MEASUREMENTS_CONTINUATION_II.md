@@ -1762,3 +1762,59 @@ The proof and exact replay were independently audited against Definition 94.1 an
 For the $h=1$, $(6,6)$ matrix fixture, the endpoints are $((0,0),(0,0))$, the global mask is all even, and the nine original columns have $k=-1,0,1$ on components $+,-,1$. The stationary factor $1/9$ is included. Only orientation roots are exposed by the congruence $S=\operatorname{diag}(1/\sqrt2,\ldots,1/\sqrt2,1,1,1)$; actual matrices are $SGS$ and $SB S$. Exact positive LDL pivots give joint rank nine and class ranks six and three, hence zero central support intersection for this finite fixture. However, $B^{\rm vis}=0$ here: a two-edge closed shortened block cannot visit all three vertices. Its second LDL check, $G-c_{\rm sel}(1)B^{\rm vis}>0$, is consequently identical to the first and is not a nonzero covariance-comparison test. The weighted deleted trace is exactly $1166589636679135493/840756269531250000000$, below $8(17/25)^8$. The all-length result follows from the path injection, contraction and probability bounds.
 
 ## 追加锚（本行以下为增补区）
+
+## 107. Joint injectivity after a narrow Fourier deletion on sparse segmented supplies
+
+Keep the physical positive-real model, all genuine stationary blocks, the global parity instrument and the Haar coefficients of Definition 94.1 and §106. As in §93, the full coefficient substates are formed before the optional deletion of extreme Laurent columns. Fix $0<h\le1$. The cutoff below applies to the weighted covariance in the actual shortened supply, including its original orientation masses.
+
+**Theorem 107.1 (Injectivity for adaptive shortened covariances).** Let the true supply have $B$ blocks of total length $T$. Suppose the eligible set in (106.2) contains a block $b_0$ of length at least $29$. Set
+$$
+ n_*=\left\lfloor\frac{T-4-19B}{2}\right\rfloor-3 .
+\tag{107.1}
+$$
+If $n_*\ge0$, retain arbitrary subsets of the original columns with $|k|\le n_*$ in each distinct orientation of each class. In every original realizable endpoint and parity sector, the actual $B_\delta^{\rm vis}$ and $B_\delta^{\rm ad}$ are positive definite on the retained class label spaces. The original joint synthesis at these cutoffs is injective, and the retained coefficient substates have disjoint ranges. On every specified sequence $B=o(T)$ with all eligible blocks included, these statements apply eventually to both central cutoffs of Definition 94.1. They hold at $h=1$ with its merged alternative circle and at $0<h<1$ with all four orientation circles.
+
+*Proof.* Choose any original path tuple for the sector and record its per-block parity masks $\epsilon_b$. Shorten $b_0$ by four, leaving the other lengths intact. These lengths preserve each original length parity. In every resulting block of length $L_b\ge19$, use the connected baseline from §95 with its original endpoints and mask $\epsilon_b$. Namely, correct half the divergence deficit with at most one edge and add the four edges of the bidirectional star to the doubled-count part. The resulting baseline has length at most $19$, the correct length parity and visits all three vertices. Euler trails with its endpoints realize every filling by doubled loops or doubled directed cycles. For $L_b<19$, keep the chosen original path. This choice exists because $L_{b_0}\ge25$.
+
+If $D_b$ is half the remaining length after taking the baseline in a long block and zero in a short block, then
+$$
+ \sum_bD_b\ge\frac{T-4-19B}{2},\qquad D_{b_0}\ge3 .
+$$
+Reserve three units at $b_0$. After removing the row's positive multiplicity, stationary and visiting weight factors, each baseline gives a fixed positive Laurent product $F_{\delta,\sigma}$ on the real circle of that orientation. In the aggregate polynomial, the factor from $(\sum_b\epsilon_b-\epsilon)/2$ is included in this product. That vector is a nonnegative integer vector since $\epsilon$ is the aggregate parity. This keeps exactly the global parity and original Fourier labels.
+
+For $\delta<1$, take the order of the two directed triangle products so that their difference in orientation $\sigma$ is $\sigma\Delta_\delta$, where
+$$
+ \Delta_\delta=\frac{(1-\delta)r\big[(1-r)^2-r^2\delta\big]}{3\sqrt3}>0 .
+\tag{107.2}
+$$
+To see the formula, let $c=(1-r)/3$, let $x_0,x_1,x_2$ be the off-diagonal symmetric cosine contributions of amplitude $(1+\delta)r/3$, and put $j=\sigma(1-\delta)r/(2\sqrt3)$. The triangle factors are $c+x_i+j$ and $c+x_i-j$. Their product difference is $2j[\sum_{i<k}(c+x_i)(c+x_k)+j^2]$. Use $\sum_i x_i=0$ and $\sum_{i<k}x_i x_k=-(1+\delta)^2r^2/12$ to obtain (107.2).
+
+The triangle difference divided by $\Delta_\delta$, together with the constant cubic $(\sum_i q_{ii}/(1+2r))^3$, gives the two orientation indicators by a half-sum and a half-difference. They use the reserved three units at $b_0$. For $\delta=1$ use only the constant cubic on the merged circle. By (95.5), the remaining loop units span every Laurent polynomial through degree $\sum_bD_b-3$ on each indicated orientation. Each loop monomial can be allocated to the blocks with their remaining capacities, since each block has all three loop choices when its capacity is positive. Every term is a genuine tuple of shorter paths, with the masks and endpoints already prescribed. Each of its rows in the $b_0$ summand has $V_{b_0}=1$ and positive reciprocal visiting weight.
+
+A null label for $B_\delta^{\rm vis}$ annihilates all these rows. Write its orientation labels as Laurent polynomials $X_\sigma$ of degree at most $n_*$. For each orientation use the isolated row combination with polynomial $\overline{X_\sigma}$. The absence of row pairings implies that $\int F_{\delta,\sigma}|X_\sigma|^2\,d\theta/(2\pi)=0$, with the positive original orientation and parity weights divided out. Since $F_{\delta,\sigma}$ is strictly positive, all labels vanish. Positivity of $B_\delta^{\rm ad}-B_\delta^{\rm vis}$ gives the same injectivity there. The joint comparison in Theorem 106.1 applies at any of these original column cutoffs, as it is a row identity before Fourier selection. It gives positive definiteness of the joint Gram and therefore disjoint ranges. Finally $\max_b\ell_b\to\infty$ and $n_*=(1/2-o(1))T$ on any specified sparse sequence. This gives the statement for the original two central cutoffs.
+
+**Corollary 107.2 (Trace cost of the deletion).** On each such sparse sequence retain all $|k|\le n_*$ in the full coefficient substates. The positive deletion in class $\delta$ has total trace
+$$
+ \operatorname{Tr}(S_\delta-S_\delta^{\le n_*})
+ \le\exp\!\left[-T\log\!\frac{2}{r(1+\delta)}+o(T)\right].
+\tag{107.3}
+$$
+Thus a positive deletion of trace at most $e^{-T\log75+o(T)}$ across the two classes gives disjoint coefficient supports uniformly over the actual sectors. The same cutoff also applies after the §92 deletion.
+
+*Proof.* In an original sector write $d=(T-|\epsilon|)/2$. Factor each row of the full Laurent product as its leading term $H[n]z^d$ times $d$ quadratics in $z^{-1}$. Their constant coefficients are one. The degree-one ratios in modulus are at most $158/(1+\delta)\le158$, and the degree-two ratio in modulus is one. Thus the coefficient at distance $j$ from the top is at most
+$$
+ |H[n]|\,320^j\sum_{\ell=0}^j\binom{d}{\ell}.
+$$
+Indeed at most $j$ factors can leave degree zero. For $\ell$ such factors there are at most $2^\ell$ choices of nonconstant degree, each with modulus at most $158^\ell$. The negative edge has the conjugate bound. For every deleted index $j=O(B+1)$, so the multiplier is $e^{o(T)}$ by the binomial entropy bound when $B=o(T)$. The sum of squared leading terms with the original parity and orientation weights has the bound $144^9[r(1+\delta)/2]^T$ from the legal-path multiplicity calculation in §92. Apply the rowwise bound and sum the $O(B+1)$ deleted indices. This yields (107.3).
+
+**Finite kernel tests.** Exact path-count examples show why Theorem 107.1 requires a length condition. At $h=1$ with supply $(10)$, closed endpoint $0$ and global parity zero, the genuine visiting shortening to length six retains only the two doubled directed triangle rows. Both orientation and alternative coefficients of degree $-1$ then vanish in the visiting synthesis. The original squared cross pairing of the null $+$ and alternative degree-$-1$ unit coordinates equals
+$$
+ \frac12\left(\frac{14873949580004981}{11823135040283203125000}\right)^2>0.
+$$
+At $h=1/2$ with supply $(10,1,2)$, endpoints $((0,0),(1,0),(2,1))$ and odd edges $10,21,22$, use $u=v=(-1,0,0,1,0,0)^\mathsf T$ in the original $(+,-1),(+,0),(+,1),(-,-1),(-,0),(-,1)$ labels. Both adaptive shortenings annihilate the respective vectors, while their original cross pairing is
+$$
+ u^*D v=\frac12\,\frac{5057921340406528}{1731904546916484832763671875}>0 .
+$$
+The first example has nonzero visiting covariances, and the second includes the restored nonvisiting rows. These pairings provide finite obstructions to a uniform, positive quadratic form comparison on all original labels. They use the actual stationary, parity and orientation factors. Theorem 107.1 removes the exact kernel obstruction after its stated deletion on sparse supplies. The remaining rate question concerns quantitative small positive eigenvalues and the inverse-weighted original source in (106.13).
+
+## 追加锚（本行以下为增补区）
