@@ -1,0 +1,84 @@
+### 1139.2. Exact rank expansion and continuous certificate
+
+For vectors $V_1,\ldots,V_k$ define
+$\Phi_T(V_1\wedge\cdots\wedge V_k)$ as the coefficient of
+$z_1\cdots z_k$ in
+$\det(T+\sum_jz_jV_jV_j^T)$, and put $\Phi_T(1)=\det T$.
+Multilinearity gives
+$$
+\begin{aligned}
+ P_+={}&\det T+4x\Phi_T(F)+4y\Phi_T(G)
+                      +16xy\Phi_T(F\wedge G),\\
+ P_-={}&\Phi_T(R)+4x\Phi_T(F\wedge R)+4y\Phi_T(G\wedge R)
+                      +16xy\Phi_T(F\wedge G\wedge R),\\
+ d\det(a\mathcal M)={}&dP_+-4ahP_-.
+\end{aligned}
+\tag{1139.8}
+$$
+The source rank-one update occurs at most once. The matrix $T$ has only
+one off-diagonal pair, in the two outside coordinates. Every occurrence
+of a cross coordinate in a minor contributes a factor $\theta$; paired
+minors replace these by powers of $uv$. Therefore (1139.8) is a
+polynomial in $u$ of degree at most eight, with scalar coefficients
+depending on $r,\eta$. The replay independently proves the displayed
+special wedge minors and the general three-update determinant identity
+by exact integer polynomial expansion, not by evaluation at sample
+points. Its Kronecker encoding is injective because every individual
+variable degree is less than eight.
+
+For scalar enclosures the replay uses intervals whose endpoints are
+integers divided by $2^{160}$. Addition, multiplication, reciprocals
+and division round outwards by integer floor and ceiling division.
+Logarithms use binary range reduction and
+$\log t=2\operatorname{atanh}((t-1)/(t+1))$ on $1\le t\le2$.
+The 70-term positive series has tail at most
+$z^{141}/(141(1-z^2))$. Exponentials use the degree-40 Taylor polynomial
+at $\eta/128$ with tail at most
+$(\eta/128)^{41}/(41!(1-(\eta/128)/42))$, followed by seven squarings.
+Coincident logarithmic-mean arguments use their exact equality value.
+Separate monotonicity of the mean encloses variable arguments.
+
+Two further enclosure steps deserve explicit justification. Writing
+$n_\pm$ as averages of $\alpha^t\beta^{1-t}$ and
+$\beta^t\alpha^{1-t}$ against the probability density proportional
+to $e^{\eta t}$ shows that $n_+$ increases and $n_-$ decreases with
+$\eta$. For example its derivative is the covariance with $t$;
+the covariance of two increasing functions is nonnegative, by the
+double-integral identity. Also
+$h=\tanh(\eta/2)/\eta$ decreases for $\eta>0$, and $x$ increases.
+Thus endpoint enclosures in $\eta$ remain valid for every radius in
+the interval. For $b_\pm$, the replay intersects the direct formula
+with its interval first-order Taylor enclosure in $r$ about the box
+center. It uses the exact derivatives
+$$
+ \Lambda'=2/(1-r^2),\quad
+ m'=(\Lambda-r\Lambda')/\Lambda^2,
+$$
+and differentiates $b_\pm$ directly. Finally the intersection
+$\gamma\in[0,1]$ uses its proved bound, not a numerical truncation.
+
+Each partition leaf is a closed box in $(r,\eta,u)$. On a leaf,
+substitute $u=u_0+(u_1-u_0)t$, $0\le t\le1$. For power coefficients
+$p_j$, the degree-$n$ Bernstein coefficients are enclosed by
+$$
+ b_k=\sum_{j=0}^kp_j\binom kj/\binom nj.
+$$
+The Bernstein basis is nonnegative and sums to one. Thus a strictly
+positive lower endpoint for every $b_k$ proves the lower bound on the
+entire leaf, with $r,\eta$ enclosed throughout. All 1,075 leaves pass
+without any additional Bernstein subdivision. The stored binary tree
+has 2,149 nodes: `0` means certify the current box; `1,2,3` bisect,
+respectively, $r,\eta,u$ at the exact midpoint and visit left before
+right. Verification requires that the traversal exhaust the whole
+initial box and consumes every tree entry. The minimum coefficient
+lower bound is exactly the rational number in (1139.2).
+
+This proves the normalized positive-ratio assertion. Exchanging $x,y$
+and replacing $Z$ by $Z^*$ exchanges the two cross coordinates and
+$F,G$, giving negative ratios. Homogeneity restores arbitrary common
+scale of $x,y$. A retained diagonal unitary restores the coherence
+phase and conjugates the gap unitarily. Real positive definiteness
+controls arbitrary complex $z$, since
+$z^*\mathcal Mz=(\operatorname{Re}z)^T\mathcal M\operatorname{Re}z
++(\operatorname{Im}z)^T\mathcal M\operatorname{Im}z$.
+

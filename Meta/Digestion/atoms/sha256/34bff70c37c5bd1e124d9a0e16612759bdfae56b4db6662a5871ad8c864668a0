@@ -1,0 +1,46 @@
+**Theorem 1139.1 (A compact radius–ratio region, all orientations).**
+Let $p$ be any faithful qubit of radius $r$, with arbitrary orientation
+and coherence phase. Use precisely the adaptive weight $\mathcal A_p$
+of (1132.1). For arbitrary positive environmental eigenvalues $x,y$,
+$$
+ \frac{11}{20}\le r\le\frac{13}{20},\qquad
+ 2\le|\log(x/y)|\le8
+ \quad\Longrightarrow\quad
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z
+ \quad(Z\in M_2(\mathbb C)).
+ \tag{1139.1}
+$$
+For $x+y=1$, every orientation $0\le u\le1$ satisfies the stronger
+strict full-matrix assertion
+$$
+ \mathcal M>0,\qquad
+ d\det(a\mathcal M)\ge
+ \frac{445130551164504513614723081194980882175287}
+ {1461501637330902918203684832716283019655932542976}
+ >\frac1{4000000}.
+ \tag{1139.2}
+$$
+Here $a=p_{00}$ and $d$ is defined below. The proof verifies 1,075
+closed continuous parameter boxes covering the entire stated region;
+they are not samples of radii, ratios or orientations.
+
+For the full physical consequence, suppose a fixed finite faithful
+environmental density $\tau$ has eigenvalues $\tau_j$ such that every
+pair satisfies either $\tau_j=\tau_k$ or
+$2\le|\log(\tau_j/\tau_k)|\le8$. Then every admissible physical
+tangent of Theorem 1128.1, with both original marginal constraints,
+obeys
+$$
+ \max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+ \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},\qquad
+ K(r)=4\left(\frac{1+r}{2}+\frac r{\log((1+r)/(1-r))}\right).
+ \tag{1139.3}
+$$
+This includes a two-level environment with log-ratio in the certified
+interval and arbitrary eigenvalue multiplicities. It does not assert
+(1139.3) for an arbitrary environmental spectrum merely because its
+largest ratio is in that interval: every pair must have a proved budget.
+The balanced pairs use Theorem 1132.1. Other previously proved pair
+regions may likewise be combined when they cover every pair.
+

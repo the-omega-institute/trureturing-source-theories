@@ -1869,3 +1869,902 @@ matched chart, and the separately chosen reference parameters in
 §§1136–1137 retain their stated quantifiers.
 
 ## 追加锚（本行以下为增补区）
+## 1139. An exact compact certificate for every retained orientation
+
+This ordinary mathematical append uses Theory revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`, specifically the original
+physical tangent of §1128, the adaptive weight of §1129, and the exact
+four-coordinate gap (1132.6). The proof and replay below are independent
+of the three intervening non-certificate Petz appends. No assertion from
+those sections is used. All traces are ordinary, logarithms natural,
+and trace norms unhalved.
+
+**Theorem 1139.1 (A compact radius–ratio region, all orientations).**
+Let $p$ be any faithful qubit of radius $r$, with arbitrary orientation
+and coherence phase. Use precisely the adaptive weight $\mathcal A_p$
+of (1132.1). For arbitrary positive environmental eigenvalues $x,y$,
+$$
+ \frac{11}{20}\le r\le\frac{13}{20},\qquad
+ 2\le|\log(x/y)|\le8
+ \quad\Longrightarrow\quad
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z
+ \quad(Z\in M_2(\mathbb C)).
+ \tag{1139.1}
+$$
+For $x+y=1$, every orientation $0\le u\le1$ satisfies the stronger
+strict full-matrix assertion
+$$
+ \mathcal M>0,\qquad
+ d\det(a\mathcal M)\ge
+ \frac{445130551164504513614723081194980882175287}
+ {1461501637330902918203684832716283019655932542976}
+ >\frac1{4000000}.
+ \tag{1139.2}
+$$
+Here $a=p_{00}$ and $d$ is defined below. The proof verifies 1,075
+closed continuous parameter boxes covering the entire stated region;
+they are not samples of radii, ratios or orientations.
+
+For the full physical consequence, suppose a fixed finite faithful
+environmental density $\tau$ has eigenvalues $\tau_j$ such that every
+pair satisfies either $\tau_j=\tau_k$ or
+$2\le|\log(\tau_j/\tau_k)|\le8$. Then every admissible physical
+tangent of Theorem 1128.1, with both original marginal constraints,
+obeys
+$$
+ \max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+ \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},\qquad
+ K(r)=4\left(\frac{1+r}{2}+\frac r{\log((1+r)/(1-r))}\right).
+ \tag{1139.3}
+$$
+This includes a two-level environment with log-ratio in the certified
+interval and arbitrary eigenvalue multiplicities. It does not assert
+(1139.3) for an arbitrary environmental spectrum merely because its
+largest ratio is in that interval: every pair must have a proved budget.
+The balanced pairs use Theorem 1132.1. Other previously proved pair
+regions may likewise be combined when they cover every pair.
+
+### 1139.1. Exact physical gap, scaling and positive base
+
+First use real retained gauge and normalize $x+y=1$. Put
+$$
+\begin{gathered}
+ \alpha=(1+r)/2,\quad\beta=(1-r)/2,\quad
+ \Lambda=\log(\alpha/\beta),\quad m=r/\Lambda,\\
+ u=\cos^2(\omega/2),\quad v=1-u,\quad
+ \theta=\sqrt{uv},\quad a=\alpha u+\beta v,\quad
+ b_+=4(\alpha-m)/\Lambda,\quad b_-=4(m-\beta)/\Lambda,\\
+ \delta=2\beta rv/a,\qquad
+ \mathcal A_p=4pEp/a+b_+P_++b_-P_-+\delta I,
+ \quad E=|0\rangle\langle0|,\quad
+ \operatorname{Tr}\mathcal A_p=4(\alpha+m).
+\end{gathered}
+\tag{1139.4}
+$$
+Here $P_\pm$ are the spectral projections of $p$. For
+$m(s,t)=\int_0^1s^q t^{1-q}\,dq$, define
+$$
+\begin{gathered}
+ h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+ n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+ f_+=(\alpha\sqrt x+\beta\sqrt y)/(\sqrt x+\sqrt y),\quad
+ f_-=(\beta\sqrt x+\alpha\sqrt y)/(\sqrt x+\sqrt y),\\
+ F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\quad
+ G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T,\\
+ R=(a\alpha,\theta(f_+-n_+),\theta(f_--n_-),a\beta)^T,
+ \qquad d=a^2+\gamma uv,\\
+ S=\begin{pmatrix}\alpha\beta&0&0&-\alpha\beta\\
+ 0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta\end{pmatrix}.
+\end{gathered}
+$$
+Joint concavity and homogeneity of the logarithmic mean give
+$0\le\gamma\le1$, and hence $d\ge a^2>0$. With
+$B=\operatorname{diag}(b_+,xb_++yb_-,xb_-+yb_+,b_-)$, the matrix is
+exactly the original gap
+$$
+ \mathcal M=B+\delta I+\frac4a(xFF^T+yGG^T)
+                  -4h(S+RR^T/d).
+ \tag{1139.5}
+$$
+The coordinates are $(Z_{++},Z_{+-},Z_{-+},Z_{--})$, all complex and
+independent. No Hermitian-test restriction, deleted cross coordinate,
+or source relaxation has been made.
+
+For clarity, the underlying pair dual has the original retained trace
+constraint $\operatorname{Tr}X=0$, with arbitrary complex $X$ and
+independent complex $s_0,w,w'$. In the original retained basis, if $c=p_{01}$ and
+$\mathcal B_{xy}(X)=\sum_{i,l}P_iXP_l/m(p_ix,p_ly)$, its cost is
+$$
+ L_{xy}=\operatorname{Tr}X^*\mathcal B_{xy}(X)
+ -2\operatorname{Re}(\overline{X_{00}}s_0)/h
+ +a|s_0|^2/h+a|w|^2/x+a|w'|^2/y.
+$$
+Its residual is
+$$
+ X-\begin{pmatrix}
+ as_0&c\dfrac{\sqrt y}{\sqrt x+\sqrt y}s_0+a\sqrt{x/y}\,w'\\
+ c\dfrac{\sqrt x}{\sqrt x+\sqrt y}s_0+a\sqrt{y/x}\,w&
+ c(\sqrt{y/x}\,w+\sqrt{x/y}\,w')
+ \end{pmatrix}.
+$$
+The squared dual uses pairing $2\operatorname{Re}\operatorname{Tr}Z^*$
+against this residual, divided by $L_{xy}$. Completing these independent
+squares gives (1139.5), as in (1132.2)–(1132.6).
+
+We give the positive-base argument explicitly, so that a determinant
+certificate has its necessary inertia justification. The two cross
+diagonals of $B-4hS$ are strictly positive when $x\ne y$. Indeed,
+$$
+ b_+=4\int_0^1t\alpha^t\beta^{1-t}\,dt,\qquad
+ b_-=4\int_0^1(1-t)\alpha^t\beta^{1-t}\,dt,
+$$
+and strict weighted arithmetic–geometric mean gives
+$$
+ xb_++yb_->4m(\alpha x,\beta y)=4hn_+,
+ \qquad xb_-+yb_+>4m(\beta x,\alpha y)=4hn_-.
+$$
+For the outside coordinates use $h\le1/2$, so their block is bounded
+below by
+$$
+ D_0=\operatorname{diag}(b_+,b_-)
+       -2\alpha\beta\begin{pmatrix}1&-1\\-1&1\end{pmatrix}>0.
+ \tag{1139.6}
+$$
+Here is a proof of the last strict inequality at every $0<r<1$.
+Set $g=1-2m$ and $G_0=1-\sqrt{1-r^2}$. The integral formula implies
+$\sqrt{\alpha\beta}\le m\le1/2$, so $0\le g\le G_0<r^2$.
+Also $b_\pm=(1-g)(r\pm g)/r>0$ and
+$$
+ \det D_0=(1-g)f(g),\qquad
+ f(g)=r^2-g-g^2(1-g)/r^2.
+$$
+On $[0,G_0]$, $f'(g)=-1+(3g^2-2g)/r^2<0$, because
+$3g^2-2g\le g<r^2$. Using $r^2=G_0(2-G_0)$ gives
+$f(G_0)=G_0(1-G_0)^2/(2-G_0)>0$. Thus $\det D_0>0$.
+Conjugating its rank-one subtraction by the inverse square root of
+$\operatorname{diag}(b_+,b_-)$ leaves $I-tt^T$, whose only nonunit eigenvalue is positive by this
+determinant calculation. This proves (1139.6).
+
+Consequently $B+\delta I-4hS>0$ at all orientations whenever
+$x\ne y$, including $u=0,1$. Put
+$$
+ T=a(B+\delta I-4hS),\qquad C=T+4xFF^T+4yGG^T>0.
+$$
+Then
+$$
+ a\mathcal M=C-\frac{4ah}{d}RR^T.
+ \tag{1139.7}
+$$
+Congruence by $C^{-1/2}$ gives an identity matrix minus one positive
+rank-one form. It has three eigenvalues equal to one, and the sign
+of its fourth eigenvalue is the sign of its determinant. Thus
+$\det(a\mathcal M)>0$ is sufficient for $\mathcal M>0$ here.
+We do not use determinant positivity as a general matrix criterion.
+
+### 1139.2. Exact rank expansion and continuous certificate
+
+For vectors $V_1,\ldots,V_k$ define
+$\Phi_T(V_1\wedge\cdots\wedge V_k)$ as the coefficient of
+$z_1\cdots z_k$ in
+$\det(T+\sum_jz_jV_jV_j^T)$, and put $\Phi_T(1)=\det T$.
+Multilinearity gives
+$$
+\begin{aligned}
+ P_+={}&\det T+4x\Phi_T(F)+4y\Phi_T(G)
+                      +16xy\Phi_T(F\wedge G),\\
+ P_-={}&\Phi_T(R)+4x\Phi_T(F\wedge R)+4y\Phi_T(G\wedge R)
+                      +16xy\Phi_T(F\wedge G\wedge R),\\
+ d\det(a\mathcal M)={}&dP_+-4ahP_-.
+\end{aligned}
+\tag{1139.8}
+$$
+The source rank-one update occurs at most once. The matrix $T$ has only
+one off-diagonal pair, in the two outside coordinates. Every occurrence
+of a cross coordinate in a minor contributes a factor $\theta$; paired
+minors replace these by powers of $uv$. Therefore (1139.8) is a
+polynomial in $u$ of degree at most eight, with scalar coefficients
+depending on $r,\eta$. The replay independently proves the displayed
+special wedge minors and the general three-update determinant identity
+by exact integer polynomial expansion, not by evaluation at sample
+points. Its Kronecker encoding is injective because every individual
+variable degree is less than eight.
+
+For scalar enclosures the replay uses intervals whose endpoints are
+integers divided by $2^{160}$. Addition, multiplication, reciprocals
+and division round outwards by integer floor and ceiling division.
+Logarithms use binary range reduction and
+$\log t=2\operatorname{atanh}((t-1)/(t+1))$ on $1\le t\le2$.
+The 70-term positive series has tail at most
+$z^{141}/(141(1-z^2))$. Exponentials use the degree-40 Taylor polynomial
+at $\eta/128$ with tail at most
+$(\eta/128)^{41}/(41!(1-(\eta/128)/42))$, followed by seven squarings.
+Coincident logarithmic-mean arguments use their exact equality value.
+Separate monotonicity of the mean encloses variable arguments.
+
+Two further enclosure steps deserve explicit justification. Writing
+$n_\pm$ as averages of $\alpha^t\beta^{1-t}$ and
+$\beta^t\alpha^{1-t}$ against the probability density proportional
+to $e^{\eta t}$ shows that $n_+$ increases and $n_-$ decreases with
+$\eta$. For example its derivative is the covariance with $t$;
+the covariance of two increasing functions is nonnegative, by the
+double-integral identity. Also
+$h=\tanh(\eta/2)/\eta$ decreases for $\eta>0$, and $x$ increases.
+Thus endpoint enclosures in $\eta$ remain valid for every radius in
+the interval. For $b_\pm$, the replay intersects the direct formula
+with its interval first-order Taylor enclosure in $r$ about the box
+center. It uses the exact derivatives
+$$
+ \Lambda'=2/(1-r^2),\quad
+ m'=(\Lambda-r\Lambda')/\Lambda^2,
+$$
+and differentiates $b_\pm$ directly. Finally the intersection
+$\gamma\in[0,1]$ uses its proved bound, not a numerical truncation.
+
+Each partition leaf is a closed box in $(r,\eta,u)$. On a leaf,
+substitute $u=u_0+(u_1-u_0)t$, $0\le t\le1$. For power coefficients
+$p_j$, the degree-$n$ Bernstein coefficients are enclosed by
+$$
+ b_k=\sum_{j=0}^kp_j\binom kj/\binom nj.
+$$
+The Bernstein basis is nonnegative and sums to one. Thus a strictly
+positive lower endpoint for every $b_k$ proves the lower bound on the
+entire leaf, with $r,\eta$ enclosed throughout. All 1,075 leaves pass
+without any additional Bernstein subdivision. The stored binary tree
+has 2,149 nodes: `0` means certify the current box; `1,2,3` bisect,
+respectively, $r,\eta,u$ at the exact midpoint and visit left before
+right. Verification requires that the traversal exhaust the whole
+initial box and consumes every tree entry. The minimum coefficient
+lower bound is exactly the rational number in (1139.2).
+
+This proves the normalized positive-ratio assertion. Exchanging $x,y$
+and replacing $Z$ by $Z^*$ exchanges the two cross coordinates and
+$F,G$, giving negative ratios. Homogeneity restores arbitrary common
+scale of $x,y$. A retained diagonal unitary restores the coherence
+phase and conjugates the gap unitarily. Real positive definiteness
+controls arbitrary complex $z$, since
+$z^*\mathcal Mz=(\operatorname{Re}z)^T\mathcal M\operatorname{Re}z
++(\operatorname{Im}z)^T\mathcal M\operatorname{Im}z$.
+
+### 1139.3. Full physical assembly and the original marginals
+
+The balanced scalar budget is already Theorem 1132.1. For one full
+Hermitian contraction $T$, not independently chosen block tests,
+Proposition 1128.2 gives
+$$
+ Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
+               +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk}),\qquad
+ \bar T=\sum_j\tau_jT_{jj}.
+$$
+When every pair is covered, the scalar and pair budgets imply
+$$
+ Q_{p,\tau}(T)\le\operatorname{Tr}(\mathcal A_p\otimes\tau)T^2
+ \le\operatorname{Tr}\mathcal A_p=K(r).
+$$
+Only the nonnegative centering term has been dropped. The trace-zero
+source constraint and the independent complex $w,w'$ remain those of
+the original pair dual. The reduced assembly has both partial traces
+of $H$ zero and weighted scalar mean zero. Undo the gauge
+$(H,S,D,W)\mapsto(H-p\otimes D,S-D,0,W)$ to recover general
+$H=H^*$ with $\operatorname{Tr}_EH=0$ and $\operatorname{Tr}_BH=D$,
+Hermitian traceless $S,D$, and arbitrary complex traceless $W$.
+Here $L_{\rm phys},M_{\rm phys}$ mean exactly (1128.3), equivalently
+(1132.21); the gauge preserves both. Trace duality proves (1139.3).
+
+For explicit physical hypotheses, the finite paths are precisely
+$$
+\begin{gathered}
+ C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2),\qquad
+ \rho_{\epsilon,t}=p\otimes\tau+t(H+p\otimes C_\epsilon),\\
+ \sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2(\tau+tS)&\epsilon tW^*\\
+                 \epsilon tW&\tau+tD\end{pmatrix},\qquad
+ Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\end{gathered}
+$$
+They are faithful densities for a sufficiently small fixed interval
+of $t$, uniformly in $\epsilon>0$, as in Theorem 1128.1. Their exact
+original marginal identities are
+$$
+ \operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+ \operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho_{\epsilon,t}
+ =\operatorname{Tr}_B\sigma_{\epsilon,t}=\tau+t(D+C_\epsilon).
+$$
+The environmental identity includes off-diagonal entries. No marginal
+condition is imposed on the Petz return. For the actual ordinary return
+$$
+ Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+ \Delta=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon),
+$$
+Theorem 1128.1 gives, along $\epsilon=t^4$,
+$\Delta=t^2L_{\rm phys}+o(t^2)$ and
+$\rho-Y=tM_{\rm phys}+o(t)$. If $L_{\rm phys}>0$, the limiting actual
+ratio $\|\rho-Y\|_1^2/\Delta$ is bounded by $K(r)$. If
+$L_{\rm phys}=0$, the inherited exact characterization is
+$H=p\otimes D$, $S=D$, $W=0$: these are product paths with zero loss
+and residual. The result is a fixed-instance boundary Hessian bound,
+not a nonlinear universal bound or a solution of the full Petz problem.
+
+### 1139.4. Embedded exact replay, pin and independent audit
+
+Save the next two blocks verbatim as `replay.py` and `certificate.json`
+in the same directory. Run `python3 -B replay.py --verify` with
+assertions enabled. The standard-library replay checks universal
+polynomial identities, recomputes every interval coefficient, verifies
+coverage of the full initial box and reproduces the exact lower bound.
+No repository, numerical package, network access, external lemma file,
+or missing partition data is needed. Running without arguments instead
+regenerates the bounded partition and certificate.
+
+The replay is the supplied exact implementation, embedded verbatim.
+Its interval primitives derive from §1129.3; its low-rank determinant
+expansion and compact certificate concern the full matrix (1132.6).
+The source hashes in the JSON identify antecedent blobs; the audit
+checked these against exact `git show` reads at the stated pin, rather
+than treating the strings as proof of source identity. The replay
+itself needs no source checkout to perform the mathematical verification.
+
+```python
+#!/usr/bin/env python3
+"""Full four-coordinate compact Petz certificate; exact outward integers only.
+Interval primitives adapted from pinned Theory section 1129.3.
+See result.txt. Run python3 -B replay.py; --verify checks certificate.json.
+"""
+import json
+from fractions import Fraction as F
+from itertools import combinations, permutations
+from math import comb
+import sys
+from pathlib import Path
+from functools import lru_cache
+
+assert __debug__, 'Assertions must be enabled'
+
+BITS = 160
+SCALE = 1 << BITS
+
+
+def ceildiv(a, b):
+    return -((-a)//b)
+
+
+class I:
+    def __init__(self, x=0, hi=None, raw=False):
+        if raw:
+            self.lo, self.hi = x, hi
+        elif isinstance(x, I):
+            self.lo, self.hi = x.lo, x.hi
+        else:
+            assert not isinstance(x,float), 'Floating point is not accepted'
+            q = F(x)
+            self.lo = q.numerator*SCALE//q.denominator
+            self.hi = ceildiv(q.numerator*SCALE, q.denominator)
+        assert self.lo <= self.hi
+
+    def __add__(self, other):
+        y = I(other)
+        return I(self.lo+y.lo, self.hi+y.hi, raw=True)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return I(-self.hi, -self.lo, raw=True)
+
+    def __sub__(self, other):
+        return self + (-I(other))
+
+    def __rsub__(self, other):
+        return I(other) + (-self)
+
+    def __mul__(self, other):
+        y = I(other)
+        vals = [self.lo*y.lo, self.lo*y.hi, self.hi*y.lo, self.hi*y.hi]
+        return I(min(vals)//SCALE, ceildiv(max(vals), SCALE), raw=True)
+
+    __rmul__ = __mul__
+
+    def reciprocal(self):
+        assert self.lo*self.hi > 0
+        return I(SCALE*SCALE//self.hi, ceildiv(SCALE*SCALE, self.lo), raw=True)
+
+    def __truediv__(self, other):
+        return self*I(other).reciprocal()
+
+    def __rtruediv__(self, other):
+        return I(other)*self.reciprocal()
+
+    def __pow__(self, n):
+        assert isinstance(n, int) and n >= 0
+        out = I(1); base = self
+        while n:
+            if n % 2: out = out*base
+            base = base*base; n //= 2
+        return out
+
+
+def atanh_series(z, count=70):
+    """0 <= z <= 1/3; sum through power 2*count-1, bound the tail."""
+    assert 0 <= z.lo and 3*z.hi <= SCALE+3
+    power = z; z2 = z*z; total = I(0)
+    for k in range(count):
+        total = total + power/F(2*k+1)
+        power = power*z2
+    tail = power/(F(2*count+1)*(1-z2))
+    return I(total.lo, total.hi+tail.hi, raw=True)
+
+
+LOG2 = 2*atanh_series(I(F(1,3)))
+
+
+def log_endpoint(q):
+    """An exact rational interval for log(q), for any positive Fraction."""
+    q = F(q); assert q > 0
+    k = q.numerator.bit_length()-q.denominator.bit_length()
+    unit = F(2)**k
+    while q < unit: k -= 1; unit /= 2
+    while q >= 2*unit: k += 1; unit *= 2
+    v = q/unit
+    z = I((v-1)/(v+1))
+    return k*LOG2+2*atanh_series(z)
+
+
+def exp_interval(t):
+    """0 <= t <= 64.  Taylor at t/128, then seven exact squarings."""
+    assert t.lo >= 0 and t.hi <= 64*SCALE
+    z = t/128; term = I(1); total = term
+    for k in range(1, 41):
+        term = term*z/k
+        total = total+term
+    nextterm = term*z/41
+    tail = nextterm/(1-z/42)
+    out = I(total.lo, total.hi+tail.hi, raw=True)
+    for _ in range(7): out = out*out
+    return out
+
+
+def mean_endpoint(u, v):
+    """m(u,v) at positive rational endpoints; the equality case is exact."""
+    u, v = F(u), F(v)
+    assert u > 0 and v > 0
+    if u == v: return I(u)
+    if u < v: u, v = v, u
+    return I(u-v)/log_endpoint(u/v)
+
+
+def mean_interval(u, v):
+    """The logarithmic mean increases separately in both inputs."""
+    low = mean_endpoint(F(u.lo, SCALE), F(v.lo, SCALE))
+    high = mean_endpoint(F(u.hi, SCALE), F(v.hi, SCALE))
+    return I(low.lo, high.hi, raw=True)
+
+
+def log_interval(v):
+    low=log_endpoint(F(v.lo,SCALE));high=log_endpoint(F(v.hi,SCALE))
+    return I(low.lo,high.hi,raw=True)
+
+
+def box(lo, hi):
+    return I(I(lo).lo, I(hi).hi, raw=True)
+
+
+class P:
+    """Power polynomial in u with outward interval coefficients."""
+    def __init__(self, value=0):
+        self.c = value.c if isinstance(value, P) else (
+            list(value) if isinstance(value, (list, tuple)) else [I(value)])
+
+    def __add__(self, other):
+        b=P(other).c
+        return P([(self.c[k] if k<len(self.c) else I(0)) +
+                  (b[k] if k<len(b) else I(0))
+                  for k in range(max(len(self.c),len(b)))])
+    __radd__=__add__
+
+    def __neg__(self): return P([-x for x in self.c])
+    def __sub__(self, other): return self+-P(other)
+    def __rsub__(self, other): return P(other)+-self
+
+    def __mul__(self, other):
+        b=P(other).c
+        out=[I(0) for _ in range(len(self.c)+len(b)-1)]
+        for j,x in enumerate(self.c):
+            for k,y in enumerate(b): out[j+k]=out[j+k]+x*y
+        return P(out)
+    __rmul__=__mul__
+
+    def __pow__(self, n):
+        out=P(1)
+        for _ in range(n): out=out*self
+        return out
+
+
+ROWS=tuple(range(4))
+
+
+def permutation_sign(p):
+    return -1 if sum(p[i]>p[j] for i in range(len(p))
+                    for j in range(i+1,len(p)))%2 else 1
+
+
+def determinant(m):
+    n=len(m)
+    return sum((permutation_sign(p)*product(m[i][p[i]] for i in range(n))
+                for p in permutations(range(n))), P(0))
+
+
+def product(values):
+    out=P(1)
+    for value in values: out=out*value
+    return out
+
+
+def rank_fast(T,wedge,S,wrap=P):
+    """Exact complementary-minor formula; cross theta factors give S**k."""
+    t0,t1,t2,t3=[T[i][i] for i in ROWS]; c=T[0][3]
+    J=t0*t3-c*c
+    out=wrap(0); k=len(next(iter(wedge)))
+    for size in range(3):
+        for cross in combinations((1,2),size):
+            l=k-size
+            if not 0<=l<=2: continue
+            crossfactor=wrap(1)
+            for i in (1,2):
+                if i not in cross: crossfactor=crossfactor*T[i][i]
+            crossfactor=crossfactor*S**size
+            if l==0:
+                w=wedge.get(cross,wrap(0)); term=J*w*w
+            elif l==1:
+                w=wedge.get(tuple(sorted((0,)+cross)),wrap(0))
+                z=wedge.get(tuple(sorted((3,)+cross)),wrap(0))
+                term=t3*w*w+t0*z*z+c*w*z*(2*(-1)**(size+1))
+            else:
+                w=wedge.get(tuple(sorted((0,3)+cross)),wrap(0)); term=w*w
+            out=out+crossfactor*term
+    return out
+
+
+def wedges(A,B,r,a,U,V,p,q,gamma,wrap=P):
+    f={(0,):U*A,(1,):wrap(A),(2,):wrap(B),(3,):V*B}
+    g={(0,):U*A,(1,):wrap(B),(2,):wrap(A),(3,):V*B}
+    rr={(0,):a*A,(1,):wrap(p),(2,):wrap(q),(3,):a*B}
+    fg={(0,1):-U*(A*r),(0,2):U*(A*r),(1,2):wrap(r),
+        (1,3):V*(B*r),(2,3):-V*(B*r)}
+    def with_r(c1,c2):
+        return {(0,1):(U*p-a*c1)*A,(0,2):(U*q-a*c2)*A,
+                (0,3):a*(2*U-1)*(A*B), (1,2):wrap(c1*q-c2*p),
+                (1,3):(a*c1-V*p)*B,(2,3):(a*c2-V*q)*B}
+    fgr={(0,1,2):(a-U*gamma)*(A*r),
+         (0,1,3):-a*(2*U-1)*(A*B*r),
+         (0,2,3):a*(2*U-1)*(A*B*r),
+         (1,2,3):(a-V*gamma)*(B*r)}
+    return f,g,rr,fg,with_r(A,B),with_r(B,A),fgr
+
+
+@lru_cache(maxsize=256)
+def scalars(rlo,rhi,elo,ehi):
+    r=box(rlo,rhi); A=(1+r)/2; B=(1-r)/2
+    lam=log_interval(A/B); m=r/lam
+    bp=4*(A-m)/lam; bm=4*(m-B)/lam
+    rc=(rlo+rhi)/2; half=(rhi-rlo)/2
+    lc=log_endpoint((1+rc)/(1-rc)); mc=rc/lc
+    lp=2/(1-r*r); mp=(lam-r*lp)/(lam*lam)
+    dbp=4*((F(1,2)-mp)/lam-(A-m)*lp/(lam*lam))
+    dbm=4*((mp+F(1,2))/lam-(m-B)*lp/(lam*lam))
+    bpc=4*((1+rc)/2-mc)/lc; bmc=4*(mc-(1-rc)/2)/lc
+    bp_taylor=bpc+dbp*box(-half,half); bm_taylor=bmc+dbm*box(-half,half)
+    bp=I(max(bp.lo,bp_taylor.lo),min(bp.hi,bp_taylor.hi),raw=True)
+    bm=I(max(bm.lo,bm_taylor.lo),min(bm.hi,bm_taylor.hi),raw=True)
+    def at(e):
+        ex=exp_interval(I(e))
+        xx=box(F(ex.lo,SCALE+ex.lo),F(ex.hi,SCALE+ex.hi)); yy=1-xx
+        hh=(2*xx-1)/e
+        return xx,hh,mean_interval(A*xx,B*yy)/hh,mean_interval(B*xx,A*yy)/hh
+    xl,hl,npl,nml=at(elo); xh,hh,nph,nmh=at(ehi)
+    x=I(xl.lo,xh.hi,raw=True); y=1-x
+    h=I(hh.lo,hl.hi,raw=True)
+    # Exponential tilting makes n+ increasing and n- decreasing in eta.
+    np=I(npl.lo,nph.hi,raw=True); nm=I(nmh.lo,nml.hi,raw=True)
+    gamma=1-np-nm
+    gamma=I(max(0,gamma.lo),min(SCALE,gamma.hi),raw=True)
+    root=exp_interval(box(elo,ehi)/2)
+    tanh=box(F(root.lo-SCALE,root.lo+SCALE),F(root.hi-SCALE,root.hi+SCALE))
+    fp=(1+r*tanh)/2; fm=(1-r*tanh)/2
+    return r,A,B,bp,bm,x,y,h,np,nm,gamma,fp-np,fm-nm
+
+
+def coefficients(rlo,rhi,elo,ehi,ulo=F(0),uhi=F(1)):
+    U=P([I(ulo),I(uhi-ulo)]); V=1-U; S=U*V
+    r,A,B,bp,bm,x,y,h,np,nm,gamma,p,q=scalars(rlo,rhi,elo,ehi)
+    a=P(B)+U*r
+    reserve=V*(2*B*r)
+    base=[bp-4*h*A*B, x*bp+y*bm-4*h*np,
+          x*bm+y*bp-4*h*nm,bm-4*h*A*B]
+    T=[[P(0) for _ in ROWS] for _ in ROWS]
+    for i in ROWS: T[i][i]=a*base[i]+reserve
+    T[0][3]=T[3][0]=a*(4*h*A*B)
+    # Exact stripped minors of [F,G], [F,R], [G,R], [F,G,R].
+    f,g,rr,fg,fr,gr,fgr=wedges(A,B,r,a,U,V,p,q,gamma)
+    d=a*a+S*gamma
+    pos=determinant(T)+rank_fast(T,f,S)*(4*x)+rank_fast(T,g,S)*(4*y)+rank_fast(T,fg,S)*(16*x*y)
+    neg=rank_fast(T,rr,S)+rank_fast(T,fr,S)*(4*x)+rank_fast(T,gr,S)*(4*y)+rank_fast(T,fgr,S)*(16*x*y)
+    cleared=d*pos-a*neg*(4*h)
+    assert len(cleared.c)<=9, len(cleared.c)
+    return cleared.c
+
+
+def bernstein(c):
+    n=len(c)-1
+    return [sum((c[j]*F(comb(k,j),comb(n,j)) for j in range(k+1)),I(0))
+            for k in range(n+1)]
+
+
+def split_bernstein(b):
+    left=[b[0]]; right=[b[-1]]
+    while len(b)>1:
+        b=[(b[j]+b[j+1])/2 for j in range(len(b)-1)]
+        left.append(b[0]); right.append(b[-1])
+    return left,list(reversed(right))
+
+
+def orientation_bound(c,depth=12):
+    stack=[(bernstein(c),0)]; margin=SCALE; used=0; maxdepth=0
+    while stack:
+        b,k=stack.pop()
+        if min(v.lo for v in b)>0:
+            margin=min(margin,min(v.lo for v in b)); used+=1; maxdepth=max(maxdepth,k)
+        elif k==depth: return None
+        else:
+            l,r=split_bernstein(b); stack.extend([(r,k+1),(l,k+1)])
+    return margin,used,maxdepth
+
+
+class E:
+    """Sparse exact integer polynomial used only for universal identities.
+
+    Variables map to z**(8**j). Individual degrees below 8 make this
+    Kronecker substitution injective; no point sampling is involved.
+    """
+    def __init__(self,v=0):
+        self.c=v.c if isinstance(v,E) else (v if isinstance(v,dict) else ({0:v} if v else {}))
+    def __add__(self,v):
+        c=dict(self.c)
+        for j,b in E(v).c.items(): c[j]=c.get(j,0)+b
+        return E({j:b for j,b in c.items() if b})
+    __radd__=__add__
+    def __neg__(self): return E({j:-b for j,b in self.c.items()})
+    def __sub__(self,v): return self+-E(v)
+    def __rsub__(self,v): return E(v)+-self
+    def __mul__(self,v):
+        c={}
+        for i,a in self.c.items():
+            for j,b in E(v).c.items(): c[i+j]=c.get(i+j,0)+a*b
+        return E({j:b for j,b in c.items() if b})
+    __rmul__=__mul__
+    def __pow__(self,n):
+        out=E(1)
+        for _ in range(n): out=out*self
+        return out
+    def __eq__(self,v): return self.c==E(v).c
+
+
+def exact_det(M):
+    out=E(0)
+    for perm in permutations(range(len(M))):
+        term=E(permutation_sign(perm))
+        for i,j in enumerate(perm): term=term*M[i][j]
+        out=out+term
+    return out
+
+
+def algebra_check():
+    # The special F,G,R minors: individual degrees <= 6 < 8.
+    A,a,u,p,q=[E({8**j:1}) for j in range(5)]
+    B=1-A; r=A-B; v=1-u
+    ws=wedges(A,B,r,a,u,v,p,q,p+q,E)
+    raw=[[A*u,A*u,A*a],[A,B,p],[B,A,q],[B*v,B*v,B*a]]
+    columns=[(0,),(1,),(2,),(0,1),(0,2),(1,2),(0,1,2)]
+    for cols,w in zip(columns,ws):
+        for rows in combinations(ROWS,len(cols)):
+            assert exact_det([[raw[i][j] for j in cols] for i in rows])==w.get(rows,E(0))
+    # An independent direct 4x4 determinant with arbitrary three rank
+    # vectors and arbitrary update coefficients. Individual degrees:
+    # t_i<=1,c<=2,theta<=4,z_i<=4,v_ij<=2, all below 8.
+    var=[E({8**j:1}) for j in range(21)]
+    t0,t1,t2,t3,c,theta=var[:6]
+    z=var[6:9]; vv=[var[9+4*j:13+4*j] for j in range(3)]
+    T=[[E(0) for _ in ROWS] for _ in ROWS]
+    for i,t in enumerate((t0,t1,t2,t3)): T[i][i]=t
+    T[0][3]=T[3][0]=c
+    full=[[T[i][j]+sum((z[k]*vv[k][i]*vv[k][j]*
+           theta**(int(i in (1,2))+int(j in (1,2))) for k in range(3)),E(0))
+           for j in ROWS] for i in ROWS]
+    rhs=exact_det(T)
+    for size in (1,2,3):
+        for cols in combinations(range(3),size):
+            w={rows:exact_det([[vv[j][i] for j in cols] for i in rows])
+               for rows in combinations(ROWS,size)}
+            mult=E(1)
+            for j in cols: mult=mult*z[j]
+            rhs=rhs+mult*rank_fast(T,w,theta*theta,E)
+    assert exact_det(full)==rhs
+    print('PASS: universal exact wedge and three-update determinant identities',flush=True)
+
+
+PIN='b60c382267a0c59f46b34fef0d3574097a77049d'
+SOURCES={
+    'ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md':
+        '8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22',
+    'ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md':
+        'c484b366c15bde3759dd9244eec8c4c8d7ce089cfc1f17d3e1d3a601c06b8545'}
+DOMAIN=(F(11,20),F(13,20),F(2),F(8),F(0),F(1))
+CERT=Path(__file__).with_name('certificate.json')
+
+
+def children(bounds,axis):
+    lo,hi=bounds[2*axis:2*axis+2]; mid=(lo+hi)/2
+    left=list(bounds); right=list(bounds)
+    left[2*axis+1]=mid; right[2*axis]=mid
+    return tuple(left),tuple(right)
+
+
+def choose_axis(b):
+    r0,r1,e0,e1,u0,u1=b
+    if u1-u0>F(1,8): return 2
+    return 0 if (r1-r0)*10>e1-e0 else 1
+
+
+def generate():
+    stack=[DOMAIN]; tree=[]; margin=SCALE; leaves=0; tried=0; orient=0; depth=0
+    while stack:
+        b=stack.pop(); tried+=1
+        c=coefficients(*b)
+        positive=orientation_bound(c,3)
+        if positive:
+            tree.append('0'); leaves+=1
+            margin=min(margin,positive[0]); orient+=positive[1]; depth=max(depth,positive[2])
+        else:
+            axis=choose_axis(b)
+            assert b[2*axis+1]-b[2*axis]>F(1,1<<24),b
+            tree.append(str(axis+1)); l,r=children(b,axis); stack.extend((r,l))
+        if tried%2000==0:
+            print('evaluations',tried,'certified boxes',leaves,'pending',len(stack),flush=True)
+    cert=dict(theory_revision=PIN,source_sha256=SOURCES,bits=BITS,domain=list(map(str,DOMAIN)),
+              polynomial='d det(a M)',degree_bound=8,
+              tree=''.join(tree),boxes=leaves,orientation_bernstein_leaves=orient,
+              orientation_max_depth=depth,
+              determinant_lower_numerator=str(margin),denominator=str(SCALE))
+    CERT.write_text(json.dumps(cert,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in cert.items() if k!='tree'},indent=2))
+
+
+def verify():
+    cert=json.loads(CERT.read_text())
+    assert cert['theory_revision']==PIN and cert['bits']==BITS
+    assert cert['source_sha256']==SOURCES and cert['polynomial']=='d det(a M)'
+    assert cert['domain']==list(map(str,DOMAIN)) and cert['degree_bound']==8
+    assert cert['denominator']==str(SCALE)
+    stack=[DOMAIN]; leaves=0; margin=SCALE; orient=0; depth=0
+    for code in cert['tree']:
+        assert stack,'extra tree nodes'
+        b=stack.pop()
+        if code=='0':
+            out=orientation_bound(coefficients(*b),3)
+            assert out is not None,('not certified',b)
+            leaves+=1; margin=min(margin,out[0]); orient+=out[1]; depth=max(depth,out[2])
+        else:
+            assert code in '123'
+            axis=int(code)-1; l,r=children(b,axis); stack.extend((r,l))
+    assert not stack,'incomplete cover'
+    assert leaves==cert['boxes'] and orient==cert['orientation_bernstein_leaves']
+    assert depth==cert['orientation_max_depth']
+    assert margin==int(cert['determinant_lower_numerator']) and margin>0
+    assert margin*4000000>SCALE
+    # Theorem 1133.1's uniform analytic tail on this radius interval.
+    assert log_endpoint(F(33,7)).hi<I(F(25,16)).lo
+    print('PASS:',leaves,'closed boxes;',orient,'Bernstein leaves; degree <= 8')
+    print('r in [11/20,13/20], 2 <= |eta| <= 8, 0 <= u <= 1; all phases')
+    print('d det(a M) >=',str(F(margin,SCALE)),flush=True)
+    print('In particular d det(a M) > 1/4000000.')
+    print('Theorem 1133.1 also covers |eta| >= 41 on this radius interval.')
+
+
+if __name__=='__main__':
+    args=sys.argv[1:]
+    algebra_check()
+    if args and args[0]=='--probe':
+        vals=list(map(F,args[1:]))
+        c=coefficients(*vals)
+        print('degree',len(c)-1,'orientation',orientation_bound(c))
+        print('Bernstein lower:',[str(F(v.lo,SCALE)) for v in bernstein(c)])
+    elif args==['--verify']: verify()
+    elif not args: generate()
+    else: raise SystemExit('usage: replay.py [--verify | --probe rlo rhi elo ehi [ulo uhi]]')
+
+
+
+```
+
+```json
+{
+  "theory_revision": "b60c382267a0c59f46b34fef0d3574097a77049d",
+  "bits": 160,
+  "domain": [
+    "11/20",
+    "13/20",
+    "2",
+    "8",
+    "0",
+    "1"
+  ],
+  "polynomial": "d det(a M)",
+  "degree_bound": 8,
+  "tree": "3332221212100100210010012100100210010021210010021001001210010021001001212100100210010012002002121001002100012002002121001002100100121001002100100221210010021001001210010021001002102001002221212120001002100100121001002100100212100100210010012100100210010012121001002100012002002121000210001200200212100100210010012100100210010022121001002100100121000210002100100322212121200200100212002001001210010021001002121200200100212002001001210010021001001212100100210010012002002121001002100100120020021210010021001001210010021001002212100100210010012100021000210010022212121200200120020021200200120020012100100210010021212002001200200212002001200200121001002100100121210010021001001200200212100100210010012002002121001002100100121001002100100221210010021001001200210002100100332221212121000210001200200212100021000120020012100100210010021212100021000120020021210002100012002001210010021001001212100100210010012002002121001002100100120020021210010021001001210010021001002212100100210010012002002100100222121212100100210010012100021000212100100210010012100021000121200200100212002001002121210010021001001210002100021210010021001001210002100012120020010021200200100121210010021001001210002100021210010021001001210002100021212002001002120020010012100100210010022121001002100100121000210002100100322212121212002001002120020010012100100210010021212002001002120020010012100100210010012121000210001200200212100021000120020021212120020010021200200100121001002100100212120020010021200200100121001002100100121210002100012002002121000210001200200121210010021001001210010021001002121001002100100121001002100100212120020010021200200100121001002100100221210010021001001210010021000210010022212121212002001200200212002001200200121200200100212002001002121200200120020021200200120020012120020010021200200100121210010021001001200200212100100210010012002002121212002001200200212002001200200121200200100212002001002121200200120020021200200120020012120020010021200200100121210010021001001200200212100100210010012002001212120020010021200200100121001002100100212120020010021200200100121001002100100212121000210001002120020010012100100210010022121001002100100121001002100100212000100",
+  "boxes": 1075,
+  "orientation_bernstein_leaves": 1075,
+  "orientation_max_depth": 0,
+  "determinant_lower_numerator": "445130551164504513614723081194980882175287",
+  "denominator": "1461501637330902918203684832716283019655932542976",
+  "source_sha256": {
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md": "8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md": "c484b366c15bde3759dd9244eec8c4c8d7ce089cfc1f17d3e1d3a601c06b8545"
+  }
+}
+
+```
+
+An independent recheck on 11 December 2026 ran the bounded replay to
+its successful terminal exit and reviewed the interval enclosures,
+universal determinant identities, positive-base inertia argument,
+full complex coordinates, homogeneity, phase, and both original
+marginal constraints. The source `replay.py` SHA-256 is
+`80c531a1d706d38efd60f7ea18ca025ab89255f710dcfe478b5a58698276cd6e`;
+the supplied `certificate.json` SHA-256 is
+`7b36863d92e015e42bdfa6378472aa981e229d0fa8b4410f259a83e01e19cd62`.
+Exact blobs at the pin were independently hashed: Continuation XX is
+`8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22`;
+Continuation XXI is
+`c484b366c15bde3759dd9244eec8c4c8d7ce089cfc1f17d3e1d3a601c06b8545`.
+All immutable source reads used
+`/Users/macstudio/omega/trureturing-source-theories`; its checked-out
+HEAD was not substituted for the requested revision.
+
+The antecedent coherent box in §1129 fixes a narrow orientation range;
+the present certificate includes every orientation over the entire
+radius and ratio intervals in (1139.1). Theorem 1132.1 supplies balanced
+pairs and a qualitative adjacent strip. Theorem 1133.1 supplies the
+analytic tail $|\eta|\ge16(1+\Lambda)$, which is at most $41$ here:
+the replay verifies $\log(33/7)<25/16$. Sections 1134–1135 concern
+sufficiently large retained log ratio and do not by themselves certify
+this explicit compact radius band. Thus (1139.1) adds a finite explicit
+intermediate-ratio region relative to the pin. It does not fill all
+ratios: after removing antecedent strips, unresolved compact ranges
+may remain within $0<|\eta|<2$ and $8<|\eta|<16(1+\Lambda)$.
+The coefficient lower bound applies to $d\det(a\mathcal M)$, not
+directly to the least eigenvalue of $\mathcal M$.
+
+This is an ordinary proof with exact integer/rational verification;
+no Lean/kernel verification, sharpness claim, or exhaustive external
+priority claim is made. No repository mutation, build, worktree,
+remote write or use of the three non-certificate appends was required.
+
+### 1139.5. Origin and exact delivery data
+
+The continuation author supplied the compact-region determinant
+certificate and replay. A separate reviewer independently checked the
+pinned sources, full physical hypotheses and analytic proof, ran the
+bounded 1,075-region replay to its terminal success, and prepared the
+publication appendix above. The embedded Python block is byte-for-byte
+the supplied replay (SHA-256 as stated in §1139.4), and its JSON data
+exactly reproduce the complete supplied certificate. The Theory writer
+verified both identities before publication. The exact interval and
+Bernstein gates certify closed continuous regions, rather than a
+numerical sampling of orientations or ratios.
+Writing and scoped intake use the repository's `theory-volume-template`
+and `codex-theory-ingest` skills. The pairwise environmental hypothesis,
+Hessian scope, unresolved ratio ranges and absence of Lean/kernel
+acceptance remain as stated above.
+
+## 追加锚（本行以下为增补区）
