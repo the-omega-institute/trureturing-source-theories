@@ -1,0 +1,66 @@
+**Theorem 73.3 (Distinct-boundary parity-tag realization).** The same
+cyclic ambiguity, identical lower-degree matrices and all graded
+heat traces, as well as the exact distances (73.6), can be realized
+with no repeated polygon boundary within either model. Set
+$$
+q=\lceil\log_2(4m)\rceil,\quad D=d+3q,\quad
+N=4(2m+1)4^q.
+\tag{73.7}
+$$
+The common graph has $3D+1$ vertices and $4D+1$ edges, maximum
+degree four, and $N$ faces of length $2D+1$ in either model.
+Their integral $H_1$ groups remain $\mathbb Z/m$ and zero;
+both have $H_2\cong\mathbb Z^{N-D-1}$ and index $N-D$.
+
+*Proof.* First multiply every old multiplicity by four. Append
+$3q$ diamond stages before the return edge, and split their bits
+into $q$ triples. A tag $z\in\{0,1\}^{3q}$ has syndrome
+$\sigma(z)\in\{0,1\}^q$, the parity of each triple. Each syndrome
+fibre has exactly $4^q$ elements. For a main pattern $x$ of scaled
+multiplicity $M_x$, choose $M_x$ distinct syndromes and include all
+tags in those fibres, once each, as faces $(x,z)$. This is possible
+because $M_x\leq4m\leq2^q$.
+
+At $x=0$ in $A_m$, and $x=\mathbf1$ in $B_m$, require the chosen
+syndromes to include zero and all $q$ unit vectors. These patterns
+have scaled multiplicities $4m$ and $4(m-1)$ respectively, and
+$q+1\leq4(m-1)$: at $m=2$ equality holds, while $q$ rises by at most
+one when $m$ increases by one and the right side rises by four.
+There are no duplicates because different main patterns or different
+tag fibres are disjoint, and every tag within a fibre is used once.
+
+Within a parity-constrained triple, every bit is fair and every two
+distinct bits are independent fair bits; one prescribed bit pair
+has a unique completion for either parity. Different triples are
+independent within a fixed syndrome. Thus, in every syndrome fibre,
+the count, each tag-bit sum, and each distinct tag-pair product sum
+are $4^q$, $4^q/2$, and $4^q/4$, independent of syndrome. All old
+moments are multiplied by $4\cdot4^q$; each mixed old/tag moment is
+one half of the corresponding new old-bit sum. Hence the full
+feature Gram matrices still agree. Applying the actual enlarged
+edge matrix $T$ proves (73.4) for the enlarged graphs. Equal face
+counts give the degree-two spectral and heat-trace equality.
+
+Let $L'$ be the new integer boundary lattice in the basis
+$c,b_1,\ldots,b_d,t_1,\ldots,t_{3q}$. Its projection onto the old
+coordinates is exactly the old lattice $L$: every old pattern is
+still represented, and scaling its number of copies changes no
+generating span. At the special main pattern, both the zero tag and
+every tag with a single one are included by the required syndromes.
+Subtracting its zero-tag boundary from each single-one boundary
+produces every $t_j$. Therefore $0\oplus\mathbb Z^{3q}\subset L'$,
+and the projected equality implies
+$$
+L'=L\oplus\mathbb Z^{3q}.
+\tag{73.8}
+$$
+This proves the integral and arbitrary-ring quotient assertions;
+the face rank is $D+1$ and gives the stated free kernel rank.
+
+For $p\mid m$, old diamond classes remain the same nonzero generator,
+while tag diamonds are boundaries by (73.8). The graph still has
+girth four, and an old diamond attains $d_Z=4$. Every nonzero
+cohomology class must meet all $d$ old diamonds. The old alternate-edge
+cochain, extended by zero on tags, annihilates every lifted face and
+still has weight $d$, proving the exact $X$ distance. $\square$
+

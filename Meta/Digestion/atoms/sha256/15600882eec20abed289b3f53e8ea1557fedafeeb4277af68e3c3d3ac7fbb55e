@@ -1,0 +1,9 @@
+## 73. Exact all-degree heat ambiguity with arbitrary cyclic torsion and CSS distances
+
+This appendix extends the common-positive-graph phenomenon of §66 without
+changing its statements or bytes. Its construction is derived here from a
+binary moment identity and actual oriented edge boundaries. In particular,
+it does not identify a discrete cellular Hodge operator with a continuum
+metric-graph operator. All cells have unit mass, and all physical graph
+edges have unit positive conductance and length.
+

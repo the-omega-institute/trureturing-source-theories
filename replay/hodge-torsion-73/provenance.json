@@ -1,0 +1,21 @@
+{
+  "source": "zero-net-control-and-heat-spectral-inversion-continuation-i",
+  "section": 73,
+  "baseline": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+  "review_task": "4639694e-c2b7-4977-98a2-a022883544e8",
+  "review_model_observed": "gpt_6_pro/pro",
+  "review_correction": "Displayed lower-right shorthand is a typo; reconstructed block is I+(m-1)J, diagonal m and off-diagonal m-1.",
+  "original_artifacts_sha256": {
+    "author/derivation.txt": "23a5859f30c9b1920f23ac1b47d63f13117cbd3e8cb9be25aee8f8cb7e7e64e3",
+    "author/oracle-answer.sse": "9a7edab1849bb3229f5e0e99b8e4815574a7fec6ee3c6960efdd4aa2460eb7fe",
+    "author/oracle-ask.json": "a3559699318564064b7783e48fc56c12d746d77b4ccd1e0f54779bc502724cfc",
+    "author/oracle-receipt.json": "dac217051729576adf1404c32a89abc4fccce97fae649b2589b494dbc29a3e5e",
+    "author/oracle-review.txt": "4d20f46ba58c7bf7da15beddb96cf9519557f986171da6abdd14b313846a0e85"
+  },
+  "replay_sha256": {
+    "check_exact.py": "4691c7cc9672894e66d2631fea4d55d1f27c839b276793db67e33651a5f47616",
+    "exact-output.json": "a0f65ac0f570f9278ca81ce2bffcacc3b80b57a4720d335c0afc2def875e6217",
+    "independent-review.txt": "72be438d5de7965dcac2ceb4e06b9e819fc4e041335b8fe75002266a1fccfddb"
+  },
+  "scope": "Written proofs plus portable exact arithmetic; no Lean/kernel acceptance, frozen coverage, LDPC or external priority claim."
+}

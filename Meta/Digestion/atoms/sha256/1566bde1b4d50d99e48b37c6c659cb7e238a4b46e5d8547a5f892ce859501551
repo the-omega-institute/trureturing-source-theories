@@ -1,0 +1,48 @@
+**Theorem 73.2 (Exact CSS support distances).** Over $\mathbb F_p$,
+use the oriented edge CSS code with vertex checks $B_1$ and face
+checks $B_2^{\mathsf T}$; the commutation relation is $B_1B_2=0$.
+When $p\mid m$, $A_m$ encodes one qudit and has exact distances
+$$
+d_Z=4,\qquad d_X=d=m+1,\qquad d_{\rm code}=\min\{4,m+1\}.
+\tag{73.6}
+$$
+The smallest edge erasure correctable in $B_m$ and uncorrectable in
+$A_m$ has this same size, including $m=2$. The code for $B_m$
+encodes zero qudits; when $p\nmid m$ both codes encode zero qudits.
+
+*Proof.* Logical $Z$ classes are $\ker B_1/\operatorname{im}B_2$.
+For $A_m$ at $p\mid m$, (73.5) sends every $b_i$ to the same nonzero
+generator and $c$ to zero. Each $b_i$ has four-edge support, giving
+$d_Z\leq4$. Any nonzero flow on a finite graph has a cycle in its
+support: a support forest has a leaf at which the nonzero incident
+coefficient cannot have zero boundary. A simple cycle contained in
+one stage is its four-edge diamond. Every other simple cycle must
+use the return edge and one length-two path at all $d$ stages,
+hence has length $2d+1$. The graph has girth four, proving $d_Z=4$.
+
+Logical $X$ classes are $\ker B_2^{\mathsf T}/\operatorname{im}B_1^{\mathsf T}$.
+The evaluation pairing with homology is perfect over $\mathbb F_p$:
+a cochain zero on every cycle is a vertex coboundary by integration
+along the spanning tree. Thus a nontrivial $X$ class pairs nontrivially
+with every $b_i$, as their classes are the same generator. The $d$
+diamonds have disjoint edge supports, so such a cochain uses at least
+one edge in every stage. Conversely place coefficient one on the
+first forward alternate edge of every stage and zero on all other
+edges. This cochain pairs to zero with $c$ and to one with every
+$b_i$. Every $A_m$ face has either zero or $m$ alternate paths, so
+the cochain annihilates all faces modulo $p$ and has weight exactly
+$d$. This proves the $X$ assertion.
+
+For a CSS code, an edge erasure is correctable exactly when its
+support contains neither a nontrivial logical $X$ nor a nontrivial
+logical $Z$. Indeed a supported commuting Pauli has independent
+$X$ and $Z$ components satisfying these two conditions; if both
+classes vanish it is a stabilizer. Equivalently every supported
+operator compresses to a scalar on the code, by expanding in the
+Pauli basis. Thus the minimum uncorrectable support is (73.6).
+For a one-dimensional code space every operator compresses to a
+scalar, so every erasure is correctable in $B_m$. The assertion is
+about recovery of encoded information, not recovery of an arbitrary
+physical state. The zero-logical statements follow from (73.1).
+$\square$
+

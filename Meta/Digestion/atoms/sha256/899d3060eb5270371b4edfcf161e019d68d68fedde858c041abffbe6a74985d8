@@ -1,0 +1,34 @@
+**Corollary 73.4 (Any two finite abelian groups on a common graph).**
+For any two prescribed finite abelian groups $G,H$, there are connected
+regular polygonal CW complexes on the same unit positive simple graph
+of maximum degree at most four, with equal cell counts, identical
+$L_0,L_1$, and equal spectra in every degree, whose integral first
+homology groups are respectively $G,H$. All face boundaries may be
+chosen distinct within either model. For $R=\mathbb Z/p^k$ the first
+homology groups are $G\otimes R$ and $H\otimes R$.
+
+*Proof.* Express $G$ and $H$ as sums of cyclic groups of orders at
+least two, with an empty list for the trivial group. For each entry
+of the concatenated lists install its Theorem 73.1 gadget (or its
+Theorem 73.3 distinct-boundary version). In the first model use type
+$A$ on the $G$ list and type $B$ on the $H$ list; reverse these
+choices in the second. Make a path with one private attachment vertex
+for each gadget, and attach that gadget's initial endpoint by a new
+bridge to its private path vertex. If both lists are empty, a single
+vertex suffices.
+
+Path vertices have degree at most three; each gadget endpoint had
+degree three and now has degree four. The graph remains simple.
+Every flow is zero on bridges, since summing its boundary on either
+side of a bridge forces that bridge coefficient to vanish. Its cycle
+module is thus the direct sum of gadget cycle modules over $\mathbb Z$
+and over $R$, with face images supported in the respective summands.
+This proves the asserted homology and its modular version.
+Each block's upper edge Gram matrix is unchanged, so the common
+$B_1$ gives identical global $L_0,L_1$ even though their lower terms
+need not be block diagonal. The face supports of distinct gadgets
+are edge disjoint; hence $L_2$ is block diagonal, and replacing $A$
+by $B$ preserves each block's spectrum and dimension. The per-gadget
+cell counts agree. Distinct loops within a gadget remain distinct,
+and different gadgets use disjoint edges. $\square$
+

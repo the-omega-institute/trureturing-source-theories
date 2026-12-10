@@ -1,0 +1,180 @@
+Independent mathematical audit of heat/Hodge/Smith/CSS construction
+
+Scope: read-only review of hodge/derivation.txt and hodge/oracle-review.txt.
+No repository files, worktrees, Lean projects, or other owners' state were changed.
+This is a mathematical audit, not a literature-priority certification.
+
+Verdict: The construction and distinct-boundary lift are correct with the explicit
+observation and resource restrictions below. The Pro displayed lower-right block
+is a typo. The correct block is I+(m-1)J, diagonal m and off-diagonal m-1.
+
+1. Actual graph and regularity.
+For d=m+1, label the d+1 junctions v_0,...,v_d, two private interior
+vertices a_i,b_i per stage, the four forward edges through a_i and b_i,
+and the return v_d -> v_0. Counts are V=3d+1, E=4d+1. This is simple,
+connected, and maximum degree four. Delete the return and one edge of
+each alternate path. The remaining graph is connected with V-1 edges,
+so is a tree. On the deleted chords the cycles c,b_1,...,b_d have the
+identity coefficient matrix; hence they are an integral cycle-lattice
+basis. Every c+sum x_i b_i, x binary, traverses exactly one length-two
+path in each stage followed by the return. It is a simple embedded
+loop of length 2d+1. Attaching separate discs along these embeddings
+gives a finite regular CW complex even if different discs have the
+same boundary. This does not assert simplicial/polyhedral-complex
+intersection properties.
+
+2. Symbolic Gram and actual Hodge operators.
+For A, F_A consists of m copies of (1,0) and the d columns
+(1,1-e_i). For B it consists of (1,0), d columns (1,e_i), and
+m-1 columns (1,1). Both have n=2m+1 columns, coordinate sums m,
+coordinate square sums m, and pair sums m-1. Therefore
+
+G = F_A F_A^T = F_B F_B^T
+  = [[2m+1, m 1^T], [m 1, I+(m-1)J]].
+
+The bottom block has determinant m^2 and inverse
+I-((m-1)/m^2)J. Its Schur complement is m. Thus det G=m^3>0,
+which independently checks full real rank d+1.
+If S=[c b_1 ... b_d] is the actual E-by-(d+1) cycle matrix,
+then B_2=S F and B_2 B_2^T=S G S^T. Thus literal L_0=B_1 B_1^T
+and L_1=B_1^T B_1+B_2 B_2^T agree in common physical vertex/edge
+bases. Literal L_2=B_2^T B_2 need not agree. Its positive eigenvalues
+are those of the common B_2 B_2^T and its dimension n is common,
+so all degree-two spectra, graded heat traces, and heat supertraces
+agree. Here beta_0=1, beta_1=0, beta_2=m-1 and Euler index=m.
+The metric-cable graph is itself identical; no equality between
+metric and discrete Hodge operators is required or inferred.
+
+3. Integral and arbitrary coefficient-ring quotient.
+The B columns c and c+b_i span the entire cycle lattice.
+The A image is Z c plus (J-I)Z^d. Column differences give every
+e_i-e_j and each column has coordinate sum m. More explicitly,
+over ANY commutative ring R the image of J-I consists exactly of
+b with sum(b) in mR. One containment is sum((J-I)v)=m sum(v).
+For the converse, if sum(b)=m t, put v=t 1-b. Since d=m+1,
+sum(v)=t and (J-I)v=b. Summation therefore gives
+coker_R(J-I) = R/(m). No multiplicity-induced rescaling occurs:
+individual face columns are generators, not their sum.
+Over Z the nonzero Smith factors of A are d unit factors and m;
+those of B are d+1 unit factors. H_1(A;Z)=Z/m and H_1(B;Z)=0,
+while H_2 in both models is free of rank m-1.
+For R=Z/p^k, H_1(A;R)=R/(m), with additive order
+p^min(v_p(m),k), and H_1(B;R)=0. This follows either directly
+from the ring argument (the graph-cycle splitting is integral)
+or from UCT using torsion-free H_0. If H_2 over R is mentioned,
+its correct formula is R^(m-1) plus ann_R(m) for A and R^(m-1)
+for B. In particular H_2(A;F_p) has dimension m when p divides m.
+Finite-characteristic homology must not be inferred from the common
+Hodge-matrix nullspaces; the real Hodge theorem is not available there.
+
+4. Exact CSS distances and erasures.
+For p dividing m, the standard oriented-edge CSS complex over F_p
+has one logical qudit in A and zero in B. In H_1(A;F_p), [c]=0
+and every [b_i] is the same nonzero generator. Every b_i uses four
+edges and is a Z logical. A nonzero flow support has no degree-one
+vertex and contains a simple cycle. The graph's only simple cycles
+are individual stage diamonds and full-chain-return cycles, of
+length at least min(4,2d+1)=4. Hence d_Z=4.
+By the perfect field homology-cohomology pairing, every nonzero
+cohomology class pairs nontrivially with every b_i. Their edge
+supports are disjoint, giving X weight at least d. Put coefficient
+1 on one alternate forward edge in each of the d stages and zero
+elsewhere. It pairs with c by zero and each b_i by one. It pairs
+with every A face by either 0 or m=0 in F_p, so is a cocycle of
+weight d and nonzero class. Thus d_X=d=m+1 exactly.
+The smallest uncorrectable/differentiating erasure support has size
+min(4,m+1), including m=2 where this is 3. For B the code dimension
+is one, and every known-location erasure is correctable by recovery
+that can reprepare its fixed state. For p not dividing m both codes
+have zero logical dimension; finite-distance claims above are not
+being made in that case. General mixed Pauli logicals do not lower
+the erasure threshold: any nontrivial component is itself supported
+inside the erasure set and has X or Z weight at least its distance.
+
+5. Distinct-boundary parity-tag lift.
+Set q=ceil(log_2(4m)), t=3q, D=d+t. Scale old multiplicities by 4.
+For a main pattern x of scaled multiplicity M_x, choose M_x distinct
+q-bit parity syndromes and take the entire size-4^q tag fiber for
+each. The bound M_x<=4m<=2^q guarantees feasibility. At the special
+pattern x=0 in A and x=1 in B include syndrome 0 and every unit
+syndrome. Required counts fit because q+1<=4(m-1): equality holds
+at m=2 and the left side grows by at most one per m increment,
+whereas the right side grows by four.
+Every three-bit block of fixed parity has uniform one-bit marginals
+and uniform two-bit marginals. Different blocks are independent.
+Thus every parity fiber has tag count 4^q, one-bit counts 4^q/2,
+and distinct-pair counts 4^q/4. Main-tag cross counts depend only
+on main coordinate sums. This proves equality of all feature Gram
+entries, hence equality of the actual edge Gram matrices, regardless
+of the permitted syndrome choices. Each (main pattern,tag word)
+occurs only once, and distinct words specify distinct simple loops.
+The face count is N=4(2m+1)4^q, V=3D+1, E=4D+1, and each face
+length is 2D+1.
+The zero-tag and each single-tag boundary exist at the special main
+pattern. Their differences are exactly the individual tag-cycle
+basis vectors. Hence the new face lattice contains the full Z^t
+tag summand. Its main projection is exactly the ORIGINAL face
+lattice, since every original column occurs as the projection of
+some individual lifted face. Consequently the new lattice is the
+old lattice direct-summed with Z^t, not a finite-index scaling.
+The same argument works over every coefficient ring. Smith torsion
+and the cyclic quotient are unchanged. Real beta_2=N-D-1.
+Tag diamond classes are boundaries; original diamond classes still
+all equal the nonzero generator when p divides m. The same support
+lower bound and the same X witness, zero on tag edges, prove
+exactly d_Z=4 and d_X=d. Blocklength is 4D+1, not 4d+1.
+
+6. Arbitrary finite abelian group bridge attachment.
+For two prescribed finite abelian groups choose cyclic decompositions
+with orders >=2 and install one gadget for each summand in BOTH lists.
+In model 1 choose A exactly on first-list gadgets and B on second-list
+gadgets; in model 2 reverse choices. Use a common path with distinct
+attachment vertices and one bridge from each such vertex to an
+endpoint of its gadget. The path vertices have degree at most three;
+gadget endpoints have degree three before the bridge and four after.
+Internal gadget junctions already have degree at most four. Thus the
+uniform degree bound is FOUR, not merely five. Any cycle has zero
+bridge coefficient; cycle lattices and face images split into direct
+sums over gadgets. The two integral H_1 groups are precisely the
+prescribed groups. Both use the same common graph and numbers of
+faces. B_2 B_2^T remains a sum of the same disjoint edge blocks;
+B_1 is identical including bridges, so L_0,L_1 agree. L_2 spectra
+and traces agree blockwise. The empty-summand case is accommodated
+by a common contractible graph. This assertion is for arbitrary finite
+ABELIAN groups; H_1 cannot realize arbitrary nonabelian groups.
+
+7. Necessary observation and resource scope.
+Allowed observations may be arbitrary adaptive procedures whose
+responses depend only on the common labeled L_0,L_1 matrices,
+common physical metric-cable graph, and graded heat TRACE functions.
+By induction on a transcript, adaptive choices do not distinguish
+the models. The statement does not permit an integral/modular
+B_2-image-membership oracle, face-resolved B_2, full labeled L_2
+responses, or arbitrary CSS-check access. A purported modular heat
+operation must be explicitly defined and depend only on the common
+reduced operator; unrestricted exponential division by factorials
+in Z/p^k is not automatically meaningful.
+Graph degree four is uniform, but face length and per-edge face
+incidence are unbounded. In the base, the return edge is incident to
+all 2m+1 faces, baseline edges to m+1 faces, and alternate edges to m.
+In the lift, the return incidence is N. No bounded-face-incidence,
+bounded-face-length, CSS LDPC, or general inverse-reconstruction
+claim follows. The result extends the stated base comparison;
+this audit establishes no external priority and does not alter §66.
+
+8. Independent exact finite audit actually executed.
+An independently written Python standard-library calculation built
+actual oriented edge lists, all base binary face patterns, feature
+outer products, and actual edge-support outer products. It checked
+B_1 B_2=0 by exact integer vertex divergence for every face.
+For every m=2,3,4,5,6,7, base feature Gram equality, the corrected
+symbolic entry formula, actual edge Gram equality, and counts passed.
+Counts (V,E,F): (10,13,5), (13,17,7), (16,21,9), (19,25,11),
+(22,29,13), (25,33,15).
+The same independently written code exhaustively generated the
+specified parity fibers and checked distinctness, zero/single-tag
+boundary presence, exact feature Gram equality, exact ACTUAL edge
+Gram equality and boundary divergence for m=2 (q=3,N=1280) and
+m=3 (q=4,N=7168). All checks passed. These finite checks supplement
+the all-m symbolic and lattice arguments above; they do not replace
+them and do not certify literature novelty.

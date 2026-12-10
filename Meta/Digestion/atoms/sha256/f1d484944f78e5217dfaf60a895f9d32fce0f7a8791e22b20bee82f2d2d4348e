@@ -1,0 +1,97 @@
+**Corollary 73.4 (Any two finite abelian groups on a common graph).**
+For any two prescribed finite abelian groups $G,H$, there are connected
+regular polygonal CW complexes on the same unit positive simple graph
+of maximum degree at most four, with equal cell counts, identical
+$L_0,L_1$, and equal spectra in every degree, whose integral first
+homology groups are respectively $G,H$. All face boundaries may be
+chosen distinct within either model. For $R=\mathbb Z/p^k$ the first
+homology groups are $G\otimes R$ and $H\otimes R$.
+
+*Proof.* Express $G$ and $H$ as sums of cyclic groups of orders at
+least two, with an empty list for the trivial group. For each entry
+of the concatenated lists install its Theorem 73.1 gadget (or its
+Theorem 73.3 distinct-boundary version). In the first model use type
+$A$ on the $G$ list and type $B$ on the $H$ list; reverse these
+choices in the second. Make a path with one private attachment vertex
+for each gadget, and attach that gadget's initial endpoint by a new
+bridge to its private path vertex. If both lists are empty, a single
+vertex suffices.
+
+Path vertices have degree at most three; each gadget endpoint had
+degree three and now has degree four. The graph remains simple.
+Every flow is zero on bridges, since summing its boundary on either
+side of a bridge forces that bridge coefficient to vanish. Its cycle
+module is thus the direct sum of gadget cycle modules over $\mathbb Z$
+and over $R$, with face images supported in the respective summands.
+This proves the asserted homology and its modular version.
+Each block's upper edge Gram matrix is unchanged, so the common
+$B_1$ gives identical global $L_0,L_1$ even though their lower terms
+need not be block diagonal. The face supports of distinct gadgets
+are edge disjoint; hence $L_2$ is block diagonal, and replacing $A$
+by $B$ preserves each block's spectrum and dimension. The per-gadget
+cell counts agree. Distinct loops within a gadget remain distinct,
+and different gadgets use disjoint edges. $\square$
+
+### 73.5. Observation scope, geometric limits, provenance and replay
+
+The allowed observations are arbitrary entries or compressions of the
+common $L_0,L_1$ and their real heat, resolvent and current responses,
+together with the graded heat traces. They may also include the common
+physical Kirchhoff metric graph with fixed lengths, conductances and
+masses: this is literally the same graph in each pair. Integer matrix
+responses, polynomial operations and inverses when defined may be
+reduced modulo $p^k$ and still agree. No division by factorials in a
+finite ring is presumed, and (73.1) is a cellular homology statement,
+not an assertion equating modular Laplacian kernels with homology.
+
+An adaptive deterministic or privately randomized experiment built
+from precisely these common response maps, using the same noise
+kernel under both models, has identical history laws by induction
+on its queries. Any binary test from that data has equal-prior
+error $1/2$, and randomized minimax testing error is $1/2$.
+This restricted class does not supply the integral face matrix, its
+image lattice, face-resolved degree-two matrix entries, arbitrary
+stabilizer queries, or face-dependent twisted/local-system probes.
+Theorem 73.1 asserts equality of degree-two spectra and traces, not
+identity of its labeled face matrices. CSS codes are constructed
+using their actual checks, not decoded from heat observations.
+
+The degree bound four controls the one-skeleton only. In the base
+family each face has length $2d+1$ and the return edge is incident
+to all $2m+1$ faces (baseline and alternate stage edges have incidences
+$m+1$ and $m$). In the distinct-boundary lift the return edge is
+incident to all $N$ faces. Thus neither face length nor edge-to-face
+incidence is uniformly bounded. No uniformly sparse CSS check family,
+simplicial realization with the same operators, or external priority
+claim follows. The finite abelian corollary does not concern arbitrary
+nonabelian groups. The earlier §66 is retained as its own result.
+
+The research input is [the retained derivation](../../../replay/hodge-torsion-73/author/derivation.txt).
+The base and distinct-boundary lift were reviewed through an observed
+GPT Pro response, task `4639694e-c2b7-4977-98a2-a022883544e8`;
+[the exact review](../../../replay/hodge-torsion-73/author/oracle-review.txt)
+and its task receipt are preserved with their source hashes. The review's
+block shorthand was not used as a proof: (73.3) is reconstructed from
+the stated counts and actual edge matrices. A separate publication-time
+mathematical audit checked the all-ring quotient, distances, tag kernel,
+bridge attachment and observation limitations; its audit is retained
+with the replay. These are ordinary written proofs and exact arithmetic
+checks, not Lean verification or frozen coverage. The literature search
+reported in the review did not establish external priority, and none
+is claimed here.
+
+Run the [portable exact replay](../../../replay/hodge-torsion-73/check_exact.py)
+with `python3 replay/hodge-torsion-73/check_exact.py`; it uses only the
+Python standard library. Its [expected output](../../../replay/hodge-torsion-73/exact-output.json)
+records actual oriented edge matrices, face regularity, Gram identities,
+Smith witnesses, prime-power quotient orders, and exact CSS rank/support
+checks for $m=2,3,4,5$ (exhaustive subdistance supports for $m=2,3$).
+It enumerates all parity-tag faces for $m=2,3$, checking distinctness,
+every first and second moment and every tag-basis lattice witness,
+and constructs an actual bridged comparison for
+$\mathbb Z/2\oplus\mathbb Z/4$ versus $\mathbb Z/3\oplus\mathbb Z/2$.
+The symbolic part verifies the scalar count identities in $\mathbb Z[m]$
+and the exact three-bit parity moments. The arbitrary-parameter claims
+follow from the proofs above; they are not extrapolated from these
+finite runs. No floating-point spectral comparison is used.
+
