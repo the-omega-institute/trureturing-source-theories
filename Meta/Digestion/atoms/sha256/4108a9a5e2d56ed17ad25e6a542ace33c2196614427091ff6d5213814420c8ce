@@ -1,0 +1,80 @@
+### 1129.1. The explicit operator weight and full complex Schur form
+
+Write $E=|0\rangle\langle0|$, $a=p_{00}$, $c=p_{01}$, and
+$$
+u=\frac1{1+\kappa^2},\quad v=\frac{\kappa^2}{1+\kappa^2},\quad
+\theta=\frac{\kappa}{1+\kappa^2},\quad
+r=\alpha-\beta,\quad \Lambda=\log(\alpha/\beta),\quad m_p=r/\Lambda.
+$$
+Let $P_+,P_-$ be the spectral projections of $p$. Define
+$$
+\begin{split}
+b_+&=\frac{4(\alpha-m_p)}{\Lambda},\qquad
+b_-=\frac{4(m_p-\beta)}{\Lambda},\qquad
+\delta=\frac{2\beta rv}{a},\\
+W_p&=\frac{4pEp}{a},\qquad
+\mathcal A_p=W_p+b_+P_++b_-P_-+\delta I.
+\end{split}
+\tag{1129.3}
+$$
+Since $\beta<m_p<\alpha$, this weight is positive. Moreover
+$$
+\operatorname{Tr}(b_+P_++b_-P_-)=4m_p,\qquad
+\operatorname{Tr}W_p+2\delta=4\alpha,\qquad
+\operatorname{Tr}\mathcal A_p=4(\alpha+m_p)=K(r).
+\tag{1129.4}
+$$
+For the middle identity use $a=\alpha u+\beta v$, $c=r\theta$ and $c^2=a(1-a)-\alpha\beta$. Thus the trace is an algebraic identity, not a numerical fit.
+
+We prove the two local budgets
+$$
+q_p(D)\le\operatorname{Tr}\mathcal A_pD^2\quad(D=D^*),\qquad
+q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z
+\quad(x,y>0,\ Z\in M_2(\mathbb C)).
+\tag{1129.5}
+$$
+For their exact reduction normalize $x+y=1$, and work in the ordered eigenbasis $(+, -)$ of $p$, with reference vector $e=(\sqrt u,\sqrt v)^T$. Set
+$$
+\begin{gathered}
+h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+f_+=\frac{\alpha\sqrt x+\beta\sqrt y}{\sqrt x+\sqrt y},\qquad
+f_-=\frac{\beta\sqrt x+\alpha\sqrt y}{\sqrt x+\sqrt y},\\
+R=(a\alpha,\ \theta(f_+-n_+),\ \theta(f_--n_-),\ a\beta)^T,\qquad
+d=a^2+\gamma\theta^2,\\
+S=\begin{pmatrix}
+\alpha\beta&0&0&-\alpha\beta\\
+0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta
+\end{pmatrix},\\
+F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\qquad
+G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T.
+\end{gathered}
+\tag{1129.6}
+$$
+Superadditivity of $m$ gives $0\le\gamma\le1$, hence $d\ge a^2$. For $z=(Z_{++},Z_{+-},Z_{-+},Z_{--})^T$, the pair gap in (1129.5) is exactly $z^*\mathcal Mz$, where
+$$
+\begin{split}
+\mathcal M={}&\operatorname{diag}\bigl(b_++\delta,
+ xb_++yb_-+\delta,\ xb_-+yb_++\delta,\ b_-+\delta\bigr)\\
+&+\frac4a(xFF^T+yGG^T)-4h(S+RR^T/d).
+\end{split}
+\tag{1129.7}
+$$
+Here all four test coordinates are complex. To derive the source term directly from (1128.10), let $\Omega=\mathcal B_{x,y}^{-1}$. In this eigenbasis $\Omega/h=\operatorname{diag}(\alpha,n_+,n_-,\beta)$ as an operator on matrix entries. The trace-zero inverse is $\Omega_0=\Omega-h|p\rangle\langle p|$, so $\Omega_0/h=S$. Completing the source square shifts $X$ by $s\Omega_0(E)/h$; its remaining scalar cost is $(d/h)|s|^2$, because
+$$
+a-\langle E,\Omega_0(E)\rangle/h=a^2+\gamma uv.
+$$
+The remaining residual vector is $F_s-\Omega_0(E)/h=R$, where $F_s=(\sqrt x\,pE+\sqrt y\,Ep)/(\sqrt x+\sqrt y)$. Inversion with the physical pairing $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$ therefore gives $4hz^*(S+RR^T/d)z$.
+
+The independent complex coordinates $w,v$ of (1128.10) contribute, in the original retained basis,
+$$
+q^W_{xy}(Z)=\frac4a\bigl[x|aZ_{01}+cZ_{11}|^2+y|aZ_{10}+cZ_{11}|^2\bigr].
+$$
+Their $W_p$ budget minus this expression is exactly
+$$
+\frac4a\bigl[x|e^*pZe|^2+y|e^*Zpe|^2\bigr]
+=\frac4a z^*(xFF^T+yGG^T)z,
+$$
+where the last expression uses the eigenbasis. This proves (1129.7), including its orientation and factors, without a Hermitian restriction on $X,Z$ or an identification of $w$ with $v$. A real symmetric positive $\mathcal M$ controls arbitrary complex $z$.
+
