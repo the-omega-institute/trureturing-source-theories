@@ -1,0 +1,82 @@
+### 477.1. Original physical convention and the reused endpoint theorem
+
+Use ordinary traces and natural logarithms, and retain the literal CAR
+jumps
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e.
+$$
+
+For any real $p>1$, set $s=1/p$, $p'=p/(p-1)$ and $C=pp'/2$.
+For finite actual fields $\beta_i\ge0$ and a finite common cap
+$B\ge\max(\beta_1,\beta_2)$, put
+
+$$
+\eta_i=e^{-\beta_i},\qquad
+d_i=\frac{\operatorname{diag}(\eta_i,1)}{1+\eta_i},\qquad
+D=d_1\otimes d_2,
+$$
+
+$$
+\alpha=
+\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)},
+\qquad \alpha(0)=\frac12.
+$$
+
+For a density $\rho$, define
+
+$$
+L_t(\rho,J)=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),\qquad
+v_i=\operatorname{Tr}(\rho J_iJ_i^*),
+$$
+
+$$
+E_i(\rho)=\frac{C}{1+\eta_i}
+\left[v_i+\eta_i(1-v_i)
+-\eta_i^sL_{1-s}(\rho,J_i)-\eta_i^{1-s}L_s(\rho,J_i)\right],
+$$
+
+$$
+\Delta(\rho)=E_1(\rho)+E_2(\rho)
+-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{477.1}
+$$
+
+This is the normalized physical form of Wu's original (3.54), with the
+coefficient (3.55), not an independently relaxed entropy/energy model.
+The original positive observable is
+
+$$
+X=D^{-1/(2p)}\rho^{1/p}D^{-1/(2p)}.
+$$
+
+Homogeneous mass rescaling multiplies the original deficit by that same
+positive mass. The actual jumps, fields, Gibbs reference and exponent
+remain coupled throughout.
+
+The precise endpoint input is IX.472.1–472.2: for any complex orthonormal
+last-qubit basis $\xi_0,\xi_1$,
+
+$$
+\rho=\sum_b\pi_b\sigma_b\otimes|\xi_b\rangle\langle\xi_b|,
+\qquad \tau=\sum_b\pi_b|\xi_b\rangle\langle\xi_b|,
+$$
+
+$$
+\Delta(\rho)\ge
+\sum_b\pi_b\delta_1(\sigma_b)+\delta_2(\tau)\ge0.
+\tag{477.2}
+$$
+
+Each one-mode deficit uses its actual field and the same $\alpha$.
+Earlier mixed traces split along the last labels. In the last mixed
+trace the remaining factor is
+$\operatorname{Tr}(\sigma_b^tZ\sigma_c^{1-t}Z)\in[0,1]$,
+by positivity and Schatten Hölder. Thus its negative coefficient gives
+the required comparison with the actual last marginal. Entropy splits
+over the same orthogonal labels. Wu's one-mode Theorem 3.1 and the
+cap comparison in IX.472 give the final sign. Zero weights follow by
+continuity. This recalls the exact reused argument rather than assuming
+that independently assigned spectra have a known endpoint sign.
+

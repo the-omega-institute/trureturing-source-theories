@@ -1,0 +1,62 @@
+### 477.4. A two-coherent-corner fixture and a full faithful ball
+
+Specialize only in this subsection to $p=3$ and actual root odds
+$(u_1,u_2)=(16,64)$:
+
+$$
+\beta_1=12\log2,\qquad \beta_2=B=18\log2,\qquad
+\eta_1=1/4096,\qquad\eta_2=1/262144.
+$$
+
+Take
+
+$$
+P=|v\rangle\langle v|,\quad v=(3/5,4i/5)^T,\qquad
+T=|t\rangle\langle t|,\quad t=(5/13,12(3-4i)/65)^T,
+$$
+
+$$
+U=\begin{pmatrix}3/5&-4/5\\4i/5&3i/5\end{pmatrix}.
+$$
+
+In the reordered code/complement basis form the positive root matrix
+$(I+15P)\oplus(2I+T)$; convert to occupation coordinates, then
+conjugate by $I\otimes U$ to obtain $M$. Set
+
+$$
+\rho_0=M^3/4132,\qquad
+\operatorname{spec}(\rho_0)=(4096,1,27,8)/4132.
+\tag{477.12}
+$$
+
+Both corners are nonzero. The exact actual phase and interference are
+
+$$
+F=\frac{82944}{2640625}>0,\qquad
+G_{1/3}=\frac{(16-1)(3^2-2^2)+(16^2-1)(3-2)}{4132}
+=\frac{330}{4132},
+$$
+
+$$
+\kappa=\frac94\frac{1/64+1/4096}{1+1/262144},\qquad
+\Delta(\rho_0)-\mathcal B=2\kappa\frac{330}{4132}
+\frac{82944}{2640625}>0.
+\tag{477.13}
+$$
+
+Exact outward rational evaluation gives
+
+$$
+\delta_A(\sigma_0)>\frac{327}{1000},\qquad
+Q_{\rm cond}(\rho_0)<-\frac{42}{1000},\qquad
+\Delta(\rho_0)>\frac{28}{100},\qquad
+\min\operatorname{spec}(\sigma_0)>\frac13.
+\tag{477.14}
+$$
+
+Indicative values, not used for certificate decisions, are
+$R=0.05434813597299\ldots$,
+$\delta_A=0.32839701568266\ldots$,
+$Q_{\rm cond}=-0.04261556363265\ldots$ and
+$\Delta=0.28578145205001\ldots$.
+

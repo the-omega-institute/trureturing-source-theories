@@ -1,0 +1,51 @@
+**Theorem 477.1 (exact interpolation and all-real physical sign sector).**
+For every real $p>1$, all finite nonnegative actual fields and every
+finite common cap as above,
+
+$$
+\boxed{\quad\Delta(\rho)=\mathcal B(w,v)+2\kappa G_sF.\quad}
+\tag{477.7}
+$$
+
+All four endpoint deficits are nonnegative. Hence $F\ge0$ implies
+$\Delta(\rho)\ge0$. If either corner is zero or either block has zero
+spectral gap, the interference vanishes and every last rotation and
+phase is covered. The four eigenvalues can be arbitrary and distinct.
+
+*Proof.* Equations (477.3), (477.5) and the diagonal terms in (477.6)
+are their independent endpoint averages. The affine occupations have
+the same property. Every endpoint has the same full spectrum, so the
+intrinsic spectral entropy is constant. The Gibbs logarithm depends
+only on the actual occupations and therefore interpolates too. The
+two negative mixed-trace coefficients in (477.1) turn the correction
+$-2G_sF$ into the **positive** correction $+2\kappa G_sF$.
+
+If an endpoint's block diagonals are $(h_0,h_1)$ and $(k_0,k_1)$,
+that endpoint is exactly
+
+$$
+\operatorname{diag}(h_0,k_1)\otimes|\xi_0\rangle\langle\xi_0|
++\operatorname{diag}(k_0,h_1)\otimes|\xi_1\rangle\langle\xi_1|.
+\tag{477.8}
+$$
+
+Use (477.2), with weights $h_0+k_1$, $k_0+h_1$ and the corresponding
+normalized displayed prefix blocks. Thus each endpoint has the actual
+last-classical sign. Finally $G_s\ge0$ by the ordered block spectra.
+Continuity, with $0\log0=0$, includes singular and scalar blocks.
+$\square$
+
+When both gaps and $z,y,d,f$ are nonzero, variation of the relative
+corner phase makes $F$ a nonzero cosine: the sufficient sector covers
+exactly a closed half-circle. On the adverse half-circle the exact
+remaining condition is
+
+$$
+2\kappa G_s(-F)\le\mathcal B(w,v).
+\tag{477.9}
+$$
+
+The theorem does not assert that (477.9) always holds. The phase solver
+itself was already present in IV.197–208; the endpoint signs used here
+come from IX.472.1–472.2.
+

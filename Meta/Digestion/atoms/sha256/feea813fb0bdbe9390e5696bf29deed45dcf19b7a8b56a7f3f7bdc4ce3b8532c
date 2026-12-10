@@ -1,0 +1,25 @@
+**Theorem 477.2 (matched physical recovery).** Under precisely the
+fields and real exponents of Theorem 477.1,
+
+$$
+Q_{\rm cond}(\rho)=\mathcal B(w,v)+2\kappa G_sF-\delta_A(\sigma).
+\tag{477.11}
+$$
+
+In the favorable sector,
+
+$$
+\max\{0,-Q_{\rm cond}(\rho)\}\le\delta_A(\sigma).
+$$
+
+When the conditional term is negative, the exact unpaid remainder
+after this actual marginal surplus pays its debt is
+$\mathcal B+2\kappa G_sF\ge0$. An explicit lower surplus is obtained
+by substituting (477.2), with the conditionals in (477.8), into
+$\mathcal B$.
+
+*Proof.* Substitute (477.7) into (477.10) and use the one-mode sign for
+$\delta_A$. No conditional minimum is paired with a different state's
+marginal. In particular the actual marginal entropy is not replaced
+by an independent endpoint average. $\square$
+
