@@ -1,0 +1,62 @@
+### 487.6. Source precedence, extension significance and replay evidence
+
+The original norm/time threshold is Wu's (3.53):
+
+$$
+ \|\Phi_t\|_{p\to r}\le1
+ \quad\Longleftrightarrow\quad
+ e^{-2t}\le\frac{B_p(\beta)}{B_r(\beta)},\qquad
+ B_s(\beta)=\frac{\sinh(\beta/(2s'))}{\sinh(\beta/(2s))},\quad
+ B_s(0)=s-1.
+ \tag{487.34}
+$$
+
+Conjecture 3.14 asks this for $1<p\le r<\infty$ and bounded $A$. Wu v1 already proves the crossing range $p\le2\le r$ in Theorem 3.12 and the tracial case in Remark 3.15. The sufficient signed-spin program (3.54) quantifies over every finite signed-spin system with $1\le\mu_j^4\le e^\beta$, every commutation-sign choice, every $1<s<\infty$ and every positive invertible input. The present result concerns exponent three, one pair of actual CAR fields and the precise four-root sector above. It does not prove that signed-spin program, a new norm/time threshold, or the unrestricted conjecture.
+
+The pinned Theory supplies the following precedence and boundaries.
+
+| Input | Exact role and retained attribution |
+| --- | --- |
+| IV.255,267–268,270–277 | Original transition costs and entropy, shared budgets, sharp projection coupling, spectator-Bloch family, occupation elimination, saturation identities and stability constant $288$. |
+| Reference and Control §32B, Theorem 32.4, and the prior Spin(6) reduction cited by IX.482–485 | The full weighted fixed-charge lower minimum, including its equal-weight lower profile. These lower profiles are inherited. |
+| IX.482 | The sharp upper profile and mixed-direction interpretation. |
+| IX.484 | Exact loop-Gram equivalence with both directed-root capacities, and the existing rational lower floor. |
+| IX.485 | The equivalence of all weights to one simultaneous closed perspective intersection per cut. |
+| IX.486 | The joined negative table, its exact score, and its already established nilpotency and adjoint-CAR exclusion. |
+| `wu-coupled-car-diagonal-closure/coordinator-real-disk-criterion.txt` and `coordinator-annuli-reduction.txt` | Supplied structural inputs for the eleven real disk directions and the two-complex-variable annulus reduction, independently rederived in Propositions 487.2–487.3. |
+| `wu-coupled-car-diagonal-closure/proof.txt` and its two replay scripts | The sector dual certificate, equality reduction, rational Gaussian physical frame and phase-coupling fixtures audited here. |
+
+The earlier all-exponent $2+2$ closure concerns spectra with only two distinct levels. Theorem 33.1 in the rank-two and unequal-temperature volume concerns equal actual odds. Reference and Control Theorem 32.6 is local in exponent near two. None of those hypotheses establishes the present cubic claim at unequal odds $(2,16)$ with four distinct roots. The all-complex upper and lower slabs IV.(256.1), (259.1) require $c\ge3/20$ and $c\ge73/500$, respectively; here $c=1/8<73/500$. The result therefore reaches below those slabs. Existing repeated-middle results, Gibbs neighborhoods and the other physical sectors retain their exact hypotheses and attribution. No disjointness from every previously proved physical sector is asserted.
+
+The new sign information is an exact nonnegative sector and complete equality classification for the **whole joined outer relaxation**, with a relatively open physical subset having both loop Grams of rank two. The stronger lifted relaxation (487.5) is defined and its shared-edge feasibility boundaries are analyzed, but its unrestricted sign is not decided. The old exact negative value and floor remain
+
+$$
+ -\frac1{20000000000}
+ <-\frac{7359289369922495097461687}{147609972588454871040000000000000000}
+ \le\inf_{\mathcal R_{\rm join}}\Delta_{\rm rel}
+ \le-\frac{76931065113793}{1830480810868736000000000000}
+ <-\frac1{25000000000000}<0.
+ \tag{487.35}
+$$
+
+This section neither rounds that value to zero nor improves the global floor. The old negative table is outside (487.8) and outside $\mathcal R_{\rm diag}$. No physical negative table is supplied.
+
+There are three distinct convex-duality uses: IX.485 separates the closed upward perspective epigraph for one weighted cut; (487.22) separates the compact shared-incidence disk image; (487.17) is a positive combination of inherited supporting rows plus explicit transition residuals. The disk image is a different convex set from the weighted epigraph. Neither convexification removes annular holes or supplies common phases for (487.27).
+
+The [independent portable finite replay](../../wu-shared-car-sector-487/audit_replay.py) uses only the Python standard library. Run `python3 -B docs/develop/wu-shared-car-sector-487/audit_replay.py` from the repository root. It reads the existing SHA-pinned cut rows at `docs/develop/theory/wu-warm-coherence-evidence/sharp/bloch-cuts.json`, imports no author checker, invokes no optimizer, Git, network or compiler, writes no files, and prints a deterministic exact JSON receipt. Its assertions reconstruct the original rates, all $32$ dual coefficients, the constant identity, sector subtraction, equality slacks, all twenty graph triples, the complex incidence right inverse, the scalar and phase obstructions, the actual unitary frame and all finite checks described above. The universal claims also use the analytic arguments in this section; finite point checks alone are not asserted to prove them. Both author replays were separately executed and reproduced their entire saved JSON byte for byte.
+
+The immutable source objects at the stated Theory pin are:
+
+| Object | Git blob ID or source | SHA-256 of complete bytes |
+| --- | --- | --- |
+| Continuation IV | `5fe61ee946c2a1628130a3eebd2b157733a1aaba` | `cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76` |
+| Continuation IX | `68d14fdc17df4c4a50412431c72406a238f78d8a` | `873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7` |
+| `wu-warm-coherence-evidence/sharp/bloch-cuts.json` | `07f5f9f6dfc681568001e69c725e85ec1bf8168a` ($51$ rows) | `3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6` |
+| Wu v1 official HTML | Cached version-specific primary source | `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892` |
+
+The proof under audit has SHA-256 `14ee8e501e9d6ce449ab0ff6287523cc3473bbe69b1950221088de0b33f4efaf`; its author scripts have hashes `fee90abd54513d6733747a03f6b51362c9b48a5ec683b7a9300235d5d5b617f9` and `90e0ba39b9ae45efe005544bfb5a55a1d7e944efa381a80170a44637a6272193`. These complete source objects, the sealed proof and original author scripts and outputs remain in the durable private review archive, where their hashes and both author replays were verified. The public companion verifies the existing cut-row bytes and reconstructs the arithmetic independently; literal expected values replace only comparisons with the archived author outputs. Every mathematical output field matches the approved independent audit exactly; only the input-provenance map changes. The adjacent [exact output](../../wu-shared-car-sector-487/audit-output.json) records the rational results, and [publication evidence](../../wu-shared-car-sector-487/evidence.json) records the public replay, manuscript and original review hashes without a circular self-hash.
+
+The provenance is serial: the supplied closure packet carries the mathematical construction; a separate Codex review rederived the certificate and incidence results, read the exact pinned Theory and cached Wu v1, executed the original replays, and implemented an independent rational replay. The review used the local `theory-volume-template` for the native volume layout. No additional Pro, sshx or multi-model approval is represented. The source search covered the pinned Wu volumes and Reference and Control for the cited precedence; it was not an exhaustive external literature search. Wu's original results are `literature-attested`; this sector certificate, its equality analysis and the edge-feasibility continuation are `repo-derived`, with the supplied coordinator reductions and earlier Theory results credited above. No literature-wide priority, newer arXiv version, kernel verification or official acceptance is asserted.
+
+The full physical Gibbs-spectrum sign outside this sector, unrestricted physical three- and four-level positivity, the arbitrary-sign finite-system inequality (3.54), and the remaining norm/time quantifiers of Conjecture 3.14 remain outstanding.
+

@@ -1,0 +1,21 @@
+### 487.3. Shared-edge disks: complete complex duality and eleven real cuts
+
+Use unordered edges in the order $01,02,03,12,13,23$, and let $B_{ie}=1$ if vertex $i$ is incident to edge $e$, zero otherwise. This is a nonoriented incidence matrix. For the adjoint relation in (487.5) put
+
+$$
+ u_{ij}=A^w_{ij}\overline{A^c_{ij}}+A^w_{ji}\overline{A^c_{ji}},
+ \qquad d_i=-2z_i^w\overline{z_i^c}.
+ \tag{487.20}
+$$
+
+The same $u_{ij}$ occurs at both vertices, so the relation is $Bu=d$. Given offdiagonal squared magnitudes, its exact independent edge range is
+
+$$
+ L_{ij}\le|u_{ij}|\le R_{ij},\quad
+ L_{ij}=\left|\sqrt{W_{ij}C_{ij}}-\sqrt{W_{ji}C_{ji}}\right|,
+ \quad R_{ij}=\sqrt{W_{ij}C_{ij}}+\sqrt{W_{ji}C_{ji}}.
+ \tag{487.21}
+$$
+
+This follows by adding two complex numbers of those prescribed magnitudes; every intermediate modulus is attained, including zero-radius and tangent cases. The disk relaxation discards only the lower bounds.
+

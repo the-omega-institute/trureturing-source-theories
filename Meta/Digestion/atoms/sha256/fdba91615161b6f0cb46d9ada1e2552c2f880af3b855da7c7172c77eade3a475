@@ -1,0 +1,55 @@
+**Proposition 487.3 (two complex variables solve the one-relation edge problem).** For arbitrary $d\in\mathbb C^4$ put $p=(d_0+d_1+d_2-d_3)/2$. Every solution of $Bu=d$ is uniquely parametrized by its first two edge coordinates $a=u_{01}$, $b=u_{02}$ as
+
+$$
+ (u_{01},u_{02},u_{03},u_{12},u_{13},u_{23})
+ =(a,b,d_0-a-b,p-a-b,d_1-p+b,d_2-p+a).
+ \tag{487.24}
+$$
+
+Consequently the exact annulus problem is obtained by imposing all six lower and upper modulus bounds on these six expressions. Equivalently, writing $\mathcal A(z;L,R)=\{w:L\le|w-z|\le R\}$, let
+
+$$
+ \begin{aligned}
+ A&=\mathcal A(0;L_{01},R_{01})\cap\mathcal A(p-d_2;L_{23},R_{23}),\\
+ C&=\mathcal A(d_0;L_{03},R_{03})\cap\mathcal A(p;L_{12},R_{12}),\\
+ E&=\mathcal A(0;L_{02},R_{02})\cap\mathcal A(p-d_1;L_{13},R_{13}).
+ \end{aligned}
+ \tag{487.25}
+$$
+
+Feasibility is exactly $(A+E)\cap C\ne\varnothing$. For disks set all lower radii to zero; for single products such as same-mode nilpotency set lower and upper radii equal.
+
+Proof. Substituting (487.24) verifies the four equations. Conversely, after choosing $u_{01},u_{02}$, the vertex equations successively determine the displayed other coordinates. Both complex kernel directions are free, so no solution is lost. Formula (487.25) just groups opposite-edge constraints on $a$, $b$, and $a+b$. With only one adjoint relation imposed, phases on different unordered edges are independent, and the two prescribed summand lengths realize every point of (487.21). Thus this is exact feasibility for that one shared adjoint edge relation, including its per-edge amplitudes. It does not establish the simultaneous equations (487.5) or physical realizability. $\square$
+
+Here are three precise separations of the different feasibility questions.
+
+First, take abstract scalar charges $d=(1,1,-1,-1)$ and all six outer radii equal to $1/3$. Every vertex passes its own triangle test with equality. But $y=(1,1,-1,-1)$ in (487.22) has left side $4$ and right side $4/3$, a strict gap $8/3$. Thus independent vertex allocations need not have shared endpoints.
+
+Second, let $d=0$, with $L=R=1$ on edges $01,02,12$ and all other radii zero. The disk system accepts zero. Each nonisolated vertex can separately cancel its two unit edge values. The shared nonoriented triangle matrix, however, has determinant $-2$, so its only homogeneous solution is zero, violating the three unit inner radii. This separates shared disks from shared annuli. Both examples are abstract edge-support data; no joined Wu transition table producing them is asserted.
+
+Third, on a single edge write
+
+$$
+ a=A^w_{ij},\quad b=A^w_{ji},\quad c=A^c_{ij},\quad d=A^c_{ji},\quad
+ p_w=ab,\quad p_c=cd,\quad v=ad+bc,\quad u=a\bar c+b\bar d.
+$$
+
+Expansion gives the exact identity
+
+$$
+ |v|^2-|u|^2=(|a|^2-|b|^2)(|d|^2-|c|^2).
+ \tag{487.26}
+$$
+
+The interference terms coincide. With all four magnitudes one, independent direct and adjoint annuli are both $[0,2]$, but the proposal $u=0$, $v=2$ violates (487.26). Even that identity is insufficient for joint phases. At unit magnitudes, $p_w=p_c=1$ forces $b=\bar a$, $d=\bar c$, and hence $u=v$. The proposal $u=6/5$, $v=-6/5$ passes both annuli and (487.26), but cannot have common phases. Each prescribed sign separately is realized with $a=b=1$, $c=(\pm3+4i)/5$, $d=\bar c$, which gives $u=v=\pm6/5$. The analogous values $u=1$, $v=-1$ use $c=e^{i\pi/3}$ and $c=e^{2i\pi/3}$ separately. These unit-magnitude fixtures are solely edge algebra; their total pair mass is four, already exceeding the physical shared budget one. They are not transition witnesses for $\mathcal R_{\rm join}$.
+
+The actual lifted diagonal problem couples four shared-incidence systems:
+
+$$
+ Bp_w=-(z^w)^2,\qquad Bp_c=-(z^c)^2,\qquad
+ Bv=-2z^wz^c,\qquad Bu=-2z^w\overline{z^c}.
+ \tag{487.27}
+$$
+
+Products on the right are componentwise. The nilpotency edge moduli are $\sqrt{V^a_{ij}V^a_{ji}}$. Direct-CAR annuli use the two lengths $\sqrt{W_{ij}C_{ji}}$, $\sqrt{W_{ji}C_{ij}}$; adjoint-CAR annuli use (487.21). A collection of independent disk or annulus solutions of these systems cannot replace the four shared edge phases. The one-edge examples establish exactly that algebraic scope boundary, without claiming a strict nesting example inside the joined transition set.
+

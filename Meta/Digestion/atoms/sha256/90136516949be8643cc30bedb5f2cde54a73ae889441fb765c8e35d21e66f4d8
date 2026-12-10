@@ -1,0 +1,76 @@
+**Theorem 487.1 (sign and equality on an explicit loop sector).** For every $V\in\mathcal R_{\rm join}$, put $L_0=195468722176$ and
+
+$$
+ \begin{aligned}
+ L_0H(V)={}&274174633620W_{00}+146206194204W_{11}\\
+ &-15284565564C_{00}-13148063700C_{11}
+   +632978376C_{22}-68740824C_{33}.
+ \end{aligned}
+ \tag{487.7}
+$$
+
+Then $\Phi\ge H(V)$. In the sector
+
+$$
+ C_{00}+C_{11}+C_{33}\le9(W_{00}+W_{11}),
+ \tag{487.8}
+$$
+
+one has the explicit bound
+
+$$
+ \Delta_{\rm rel}\ge
+ \frac{8645104128(W_{00}+W_{11})+632978376C_{22}}{L_0T}\ge0.
+ \tag{487.9}
+$$
+
+In particular, the entire cold-zero-loop slice is included, with offdiagonal transitions subject to the unchanged joined constraints. Equality in (487.8) is possible exactly at the transition table
+
+$$
+ W_{10}=W_{32}=C_{20}=C_{31}=1,
+ \qquad\text{all other entries zero}.
+ \tag{487.10}
+$$
+
+The same conclusions hold on $\mathcal R_{\rm diag}$. For physical densities, the zero density-normalized deficit in this sector occurs exactly at
+
+$$
+ D=\frac{\operatorname{diag}(1,8)}9\otimes
+       \frac{\operatorname{diag}(1,4096)}{4097}.
+ \tag{487.11}
+$$
+
+Proof. For a two-element cut $A$ write $D_a$ for its total unoriented crossing mass, $h_a=\sum_{i\in A}q_i^a-1$, $H_a=h_a+1$ and $q=|h_w|+|h_c|\le1$. The inherited profiles give, for each $\varepsilon\in\{-1,1\}^2$, the valid linear rows
+
+$$
+ \begin{aligned}
+ U(A;\varepsilon):\quad D_w+D_c+2\varepsilon_wH_w+2\varepsilon_cH_c
+ &\le4+2(\varepsilon_w+\varepsilon_c),\\
+ L(A;\varepsilon):\quad-D_w-D_c+2\varepsilon_wH_w+2\varepsilon_cH_c
+ &\le2(\varepsilon_w+\varepsilon_c).
+ \end{aligned}
+ \tag{487.12}
+$$
+
+Indeed, $D_w+D_c\ge1+q^2\ge2q$. For the upper row use $D_w+D_c\le F(q)\le4-2q$ from (482.2). On the high branch the last comparison is $3-q^2\le4-2q$. On the low branch its difference is $2q(q+1-\sqrt3)\le0$, since $q\le1/\sqrt3\le\sqrt3-1$. Finally $\varepsilon_wh_w+\varepsilon_ch_c\le q$.
+
+One further row is the inherited spectator tangent
+
+$$
+ P:\quad C_{01}+C_{10}-2(q_0^w-q_1^w)\le2.
+ \tag{487.13}
+$$
+
+For example it follows from the full warm-loop capacity of pair $01$ by discarding its nonnegative loop-sum square and directed-root cross term, then using $y^2\ge-2y-1$. It is also IV.(271.2) with $a=c$, $b=w$, $t=-1$. This use of a weaker tangent does not weaken the imposed full capacities.
+
+Take seven upper rows $B_j\cdot V\le b_j$ in the following order, and the positive multipliers $Z_j$ shown:
+
+| Row | $b_j$ | $Z_j$ |
+| --- | ---: | ---: |
+| $P$ | $2$ | $44635062768$ |
+| $U(01;+,-)$ | $4$ | $2987516103$ |
+| $L(01;+,-)$ | $0$ | $3493910373$ |
+| $U(03;-,-)$ | $0$ | $358695666$ |
+| $U(13;+,-)$ | $4$ | $14493528$ |
+| $U(13;+,+)$ | $8$ | $22158234$ |
+| $U(23;+,+)$ | $8$ | $316685028$ |
