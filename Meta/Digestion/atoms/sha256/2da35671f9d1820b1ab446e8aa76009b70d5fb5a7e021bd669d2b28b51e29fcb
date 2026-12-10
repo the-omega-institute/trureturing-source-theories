@@ -1,0 +1,117 @@
+**Proposition 485.2 (a survivor of every weighted lower profile).**
+Let $\mathcal R_W$ be precisely $\mathcal R$ of Proposition 483.1
+with (483.9) imposed for every nonnegative weight pair on every
+two-element target set. Put $N=200000000000000$. The tables
+$$
+ NW=\begin{pmatrix}
+11908&0&10&10\\
+199999991971178&11741&6&8005080\\
+8004882&166&69694271183&16299874\\
+104&88&199860587152696&69694271074
+\end{pmatrix},\qquad
+ NC=\begin{pmatrix}
+53425714888&45802&1730650&12505768\\
+0&52128288497&0&13626560\\
+199893134280338&69774687864&18537144348&11753336\\
+7666&199825955062780&3259116&87001892387
+\end{pmatrix} \tag{485.2}
+$$
+belong to $\mathcal R_W$, yet at roots $u=(2,1,1/8,1/16)$,
+exponent $3$, and root odds $(2,16)$ their formal original deficit is
+$$
+ \Delta_{\rm rel}
+ =-\frac{20776588461840173}{1047409521600000000000000}
+ <-\frac1{51000000}. \tag{485.3}
+$$
+
+*Exact certificate.* Define $q_i^j=\sum_kV^j_{ik}$ and, for each cut
+$A$, $S_j^+=\sum_{i\in A,k\notin A}V^j_{ik}$,
+$S_j^-=\sum_{i\in A,k\notin A}V^j_{ki}$,
+$D_j=S_j^++S_j^-$, $h_j=\sum_{i\in A}q_i^j-1$.
+All eight balances hold, giving $S_j^+-S_j^-=2h_j$.
+The following exact joint points have the indicated strict residual
+lower bounds, componentwise:
+
+| Cuts $A$ | Joint $x$ | $(-P_w,-P_c,-P_d)$ greater than |
+| --- | --- | --- |
+| $01,23$ | $7/100000000$ | $(7/10^{16},1/10^{11},7/10^{11})$ |
+| $02,13$ | $5729/5730$ | $(1/10^7,5/10^{12},6/10^8)$ |
+| $03,12$ | $1/2$ | $(7/10,7/10,6/25)$ |
+
+Complementation preserves $D$ and negates $h$. Thus Lemma 485.1
+certifies every weight on all six cuts. The joint points are auxiliary
+per-cut certificates; their compatibility across cuts is not asserted.
+
+Exact substitution also verifies 32 nonnegative entries, ten shared
+budgets, twelve IV.268 rows, twenty-eight common-occupation rows,
+all six sharp upper profiles (482.2), all twenty-four refined mixed
+directions (482.6), eight individual loop bounds, eight separate loop
+polygons, and all ninety-six relabelled IV.277 bounds with constant
+$288$. Every entry is below one, so the exact-saturation implications
+of IV.270.7 and IV.276 have false antecedents. All twelve IV.275.1
+inequalities retain both directed square roots and have slack at least
+$10^{-11}$. They imply every real-parameter spectator tangent and
+positive-scale Bloch row (IV.271.1–2); the literal $170+51$ finite rows
+also have minimum slack $511/50000000000000$, unchanged by IV.272
+balance shifts. The constant-$288$ stability minimum is
+$114397910300816706670199/10^{28}$.
+
+For reproducibility, all quantities above are rational except the
+explicitly bounded square roots. The pairwise radical predicate is
+the sign-safe procedure in §483, now with margin $10^{-11}$; separate
+loop polygons use its integer-square-root enclosures. Four upper
+profiles use $3-q^2$. For the other two,
+$r=4+2q^2-D_w-D_c\ge0$ and $r^2\ge12q^2$ exactly.
+For every sign pair,
+$S_w^{\varepsilon_w}+S_c^{\varepsilon_c}
+=(D_w+D_c)/2+\varepsilon_wh_w+\varepsilon_ch_c$,
+so the sharp upper test gives the refined mixed bound literally.
+
+The actual fields are $(3\log2,12\log2)$, with cap $12\log2$ and
+$\alpha=255/(1456\log2)$. Use exactly (483.4), with
+$m_i=u_i^3$, $T=36873/4096$, Gibbs empty occupations
+$(0,1,0,1)$ and $(0,0,1,1)$, and
+$\gamma_t=9/[4(1+t^3)]$. The entropy numerator remains
+$(12399/4096)\log2$; its product with $\alpha$ is exactly
+$3161745/5963776$. Both original rates, the $9/8$ prefactor, and
+both mixed powers are preserved. Expanding each directed cost as
+$\gamma_t(t^3m_i+m_j-t^2u_i^2u_j-tu_iu_j^2)$ independently gives
+$$
+ T\Delta_{\rm rel}
+ =-\frac{62329765385520519}{349051289600000000000000}.
+ \tag{485.4}
+$$
+Division by $T>0$ proves (485.3), without rounded logarithms. $\square$
+
+**Physical boundary and attribution.** Table (485.2) still violates
+the already proved complementary-loop row (483.7):
+$$
+ W_{01}+W_{10}-C_{22}+\tfrac12C_{33}-1
+ =\frac{49911546047}{400000000000000}>\frac1{10000}.
+ \tag{485.5}
+$$
+The nonlinear complementary condition (483.5) is likewise violated
+by more than $1/10000$. Thus the phase-eliminated spectator system
+passes, while no physical common frame realizes this table. No common
+loop-phase Gram feasibility is claimed. The original Gibbs orbit,
+general four-level positivity and Wu's conjecture remain undecided.
+The prior Spin(6) minimum and all-exponent, arbitrary-field $2+2$
+closure retain their attribution; four distinct roots do not fall
+within that two-level theorem. Jinsong Wu retains attribution for
+the original functional, model, one-mode theorem and conjecture.
+
+**Exact evidence.** The preserved author proof, interval replay and
+direct-perspective replay, together with the independent review
+`audit_replay.py`, all support this scoped result. The two author
+replays reproduced their complete saved JSON; the review replay
+uses sealed rational inputs and imports no author checker.
+Evidence is retained in the persistent research directory
+`next-frontiers-dec10/wu-full-weighted-profile-review`:
+`sealed/witness.json` SHA-256
+`3601607f329ebe53ac041b3958ffda911806f7349e7df1c1e346d8e6420a1570`;
+`audit-output.json` SHA-256
+`73d6969f1d74536b71a5e8daad1598d9e6d754d5c73aa0717adec6c50c4142cd`.
+The exact scripts, source pins and provenance are sealed in
+`evidence.json`. No floating search is used as proof, and no
+Lean/kernel, official acceptance or physical counterexample is claimed.
+

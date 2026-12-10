@@ -1,0 +1,17 @@
+**Physical boundary and attribution.** Table (485.2) still violates
+the already proved complementary-loop row (483.7):
+$$
+ W_{01}+W_{10}-C_{22}+\tfrac12C_{33}-1
+ =\frac{49911546047}{400000000000000}>\frac1{10000}.
+ \tag{485.5}
+$$
+The nonlinear complementary condition (483.5) is likewise violated
+by more than $1/10000$. Thus the phase-eliminated spectator system
+passes, while no physical common frame realizes this table. No common
+loop-phase Gram feasibility is claimed. The original Gibbs orbit,
+general four-level positivity and Wu's conjecture remain undecided.
+The prior Spin(6) minimum and all-exponent, arbitrary-field $2+2$
+closure retain their attribution; four distinct roots do not fall
+within that two-level theorem. Jinsong Wu retains attribution for
+the original functional, model, one-mode theorem and conjecture.
+
