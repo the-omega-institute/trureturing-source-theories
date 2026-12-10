@@ -1,0 +1,144 @@
+**Theorem 1143.1 (Uniform-collapse obstruction at a common source radius).**
+Use the exact physical chart and original marginal constraints of
+§1139.3, with source retained radius $r=3/5$. Restrict the admissible
+data further by requiring each of
+$$
+ \|(p\otimes\tau)^{-1/2}H(p\otimes\tau)^{-1/2}\|,\quad
+ \|\tau^{-1/2}S\tau^{-1/2}\|,\quad
+ \|\tau^{-1/2}D\tau^{-1/2}\|,\quad
+ \|\tau^{-1/2}W\tau^{-1/2}\|
+$$
+to be at most one. Write $L=L_{\rm phys}>0$, $M=M_{\rm phys}$,
+$\Delta=D(\rho\Vert\sigma)-D(p\Vert Q_\epsilon)$, and let $Y$ be
+the actual ordinary Petz return, always with $\epsilon=t^4$.
+There is no nonnegative function $\omega(t)\to0$ and common $t_0>0$
+making either of the following hold for every such datum and every
+$0<t<t_0$ for which the states are faithful:
+$$
+ \left|\frac{\Delta}{t^2L}-1\right|\le\omega(t),\tag{O1}
+$$
+$$
+ \|\rho-Y-tM\|_1\le\omega(t)t\sqrt L.\tag{O2}
+$$
+Nor are there constants $c_0,t_0>0$ such that, for all these data and
+all such $t$,
+$$
+ \Delta\ge c_0t^2L.\tag{O3}
+$$
+These failures already occur with a two-dimensional environment,
+$H=S=D=0$, the same $p=\operatorname{diag}(4/5,1/5)$, and reference
+relative Loewner radius exactly $t$. The datum may vary with $t$;
+no assertion for a fixed datum is negated.
+
+**Proof.** Put $a=4/5$, $b=1/5$, choose any complex $q$ with $|q|=1$,
+and, for $m=8$ or $16$ and $0<t<1/16$, set
+$$
+ \begin{gathered}
+ \epsilon=t^4,\quad \mu=(1+t^m)^{-1},\quad
+ \nu=t^m(1+t^m)^{-1},\quad \tau=\operatorname{diag}(\mu,\nu),\\
+ W=q\sqrt{\mu\nu}|L\rangle\langle H|,\qquad
+ \rho=p\otimes\tau,\qquad
+ \sigma=\frac1{1+\epsilon^2}
+ \begin{pmatrix}\epsilon^2\tau&\epsilon tW^*\\
+                 \epsilon tW&\tau\end{pmatrix},\qquad
+ Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+ \end{gathered}\tag{1143.1}
+$$
+The displacement in the original chart is $t$; it has not been
+absorbed into the unscaled tangent $W$. Here $C_\epsilon=0$,
+$\operatorname{Tr}W=0$ and $\|\tau^{-1/2}W\tau^{-1/2}\|=1$.
+The exact full original marginals are
+$$
+ \operatorname{Tr}_E\rho=p,\qquad
+ \operatorname{Tr}_E\sigma=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho=\operatorname{Tr}_B\sigma=\tau.
+ \tag{1143.2}
+$$
+In particular the common fixed radius $3/5$ is that of the source
+retained marginal in both regimes. The reference retained marginal
+is $Q_\epsilon$, with radius $(1-t^8)/(1+t^8)$, not $p$.
+All finite states are faithful: the reference Schur complement,
+after removing its positive scalar factor, is
+$\tau-t^2W^*\tau^{-1}W=\operatorname{diag}(\mu(1-t^2),\nu)>0$.
+For $Z=Q_\epsilon\otimes\tau$, the whitened increment has only
+the two active entries $t\bar q,tq$, hence eigenvalues $t,-t,0,0$:
+$$
+ (1-t)Z\preceq\sigma\preceq(1+t)Z.\tag{1143.3}
+$$
+The source increment is zero. Thus all scaled relative tangent norms
+shrink to zero. The complex coordinates $W_{LH}$ and
+$\overline{W_{HL}}$ remain independent; no Hermiticity of $W$ is
+imposed. Simultaneous conjugation by $I\otimes U$ transports (1143.2)
+including every offdiagonal environmental entry.
+
+For clarity, the exact computations inherited from (1138.5)–(1138.10)
+are given here with the present displacement. Define
+$$
+ \begin{gathered}
+ u=\epsilon^2\mu,\quad v=\nu,\quad k=\sqrt{v/u},\quad s=k^2,
+ \quad A=a\mu,\quad B=b\nu,\quad d=b\epsilon^2/a,\quad
+ c=\sqrt{1-t^2},\\
+ C=\begin{pmatrix}u&t\sqrt{uv}\bar q\\t\sqrt{uv}q&v\end{pmatrix},
+ \qquad \sqrt C=\frac{C+c\sqrt{uv}I}{\sqrt{u+v+2c\sqrt{uv}}}.
+ \end{gathered}
+$$
+The root identity follows by squaring; its positive numerator selects
+the positive square root. On the active rows $(0H,1L)$,
+$Y=\sqrt C\operatorname{diag}(a/\epsilon^2,b)\sqrt C$;
+the other rows return exactly $a\nu,b\mu$. Direct multiplication gives
+$$
+ \begin{gathered}
+ (Y-\rho)_{\rm active}=\begin{pmatrix}-z&y\bar q\\yq&z\end{pmatrix},\\
+ y=\frac{At k[1+ck+d(k^2+ck)]}{1+k^2+2ck},\qquad
+ z=\frac{At^2k^2(1-d)}{1+k^2+2ck},\qquad
+ e^2:=\|\rho-Y\|_1^2=4(y^2+z^2).
+ \end{gathered}\tag{1143.4}
+$$
+Thus $\operatorname{Tr}Y=1$ and the residual has trace zero. The
+returned marginals are $\operatorname{diag}(a-z,b+z)$ and
+$\operatorname{diag}(\mu-z,\nu+z)$; they do not replace (1143.2).
+Product logarithms cancel from the actual entropy loss, giving
+$$
+ \Delta=A(\log u-(\log C)_{11})
+             +B(\log v-(\log C)_{22}).\tag{1143.5}
+$$
+Set $h_1(s)=s(s-1-\log s)/(s-1)^2$, $h_1(1)=1/2$, and
+$h_2=1-h_1$. Both are positive. The resolvent identity in (1138.10)
+has multiplicative factor
+$[1-t^2uv/((u+x)(v+x))]^{-1}\in[1,(1-t^2)^{-1}]$.
+Since $h_1(s)=\int_0^\infty s/[(1+x)^2(s+x)]\,dx$, it yields
+$$
+ t^2(Ah_1(s)+Bh_2(s))\le\Delta
+ \le\frac{t^2(Ah_1(s)+Bh_2(s))}{1-t^2}.\tag{1143.6}
+$$
+The original unscaled physical tangent quantities (1128.3) are
+$L=A$ and $M_{\rm active}=\left(\begin{smallmatrix}0&-A\bar q\\-Aq&0\end{smallmatrix}\right)$.
+Consequently $\|M\|_1=2A$ and
+$\|\rho-Y-tM\|_1^2=4[(tA-y)^2+z^2]$.
+
+For $m=8$, $k=s=1$, $B/A=d=t^8/4$, and exactly
+$$
+ y=(A+B)t/2,\quad z=(A-B)(1-c)/2,\quad
+ \Delta=-(A+B)\log(1-t^2)/2.
+$$
+Since $A\to a$, $B\to0$, this proves
+$$
+ \frac{\Delta}{t^2L}\to\frac12,\qquad
+ \frac{\|\rho-Y-tM\|_1}{t\sqrt L}\to\sqrt a,\qquad
+ \frac{e^2}{\Delta}\to2a=\frac85.\tag{1143.7}
+$$
+These limits disprove (O1) and (O2), including any proposed normalized
+remainder $Ct$. For $m=16$, $s=t^8$, $k=t^4$,
+$B/A=t^{16}/4$. As $h_1(s)\sim s\log(1/s)$, (1143.6) gives
+$$
+ \frac{\Delta}{t^2L}\sim8t^8\log(1/t)\to0,\qquad
+ \frac{\|\rho-Y-tM\|_1}{t\sqrt L}\to2\sqrt a,\qquad
+ \frac{e^2}{\Delta}\sim\frac{a}{2\log(1/t)}\to0.
+ \tag{1143.8}
+$$
+Indeed (1143.4) gives $y/(At)\sim t^4$, $z/(At)=O(t^9)$.
+For every proposed $c_0,t_0>0$, choose $t<\min(t_0,1/16)$
+sufficiently small in this second family. Then $\Delta<c_0t^2L$,
+which negates (O3). Faithfulness and (1143.2)–(1143.3) hold throughout.
+$\square$
+

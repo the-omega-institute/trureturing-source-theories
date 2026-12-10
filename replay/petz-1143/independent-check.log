@@ -1,0 +1,10 @@
+PASS direct spectral log: 8 6 loss ratio 0.500244180366395 finite score 1.5996094385616797
+PASS direct spectral log: 8 10 loss ratio 0.5000009536749227 finite score 1.5999984741220639
+PASS direct spectral log: 8 16 loss ratio 0.5000000002328306 finite score 1.599999999627471
+PASS direct spectral log: 8 24 loss ratio 0.5000000000000036 finite score 1.5999999999999943
+PASS direct spectral log: 16 6 loss ratio 2.426228935173678e-11 finite score 0.11972074726480973
+PASS direct spectral log: 16 10 loss ratio 1.035629816017066e-20 finite score 0.06543083034564841
+PASS direct spectral log: 16 16 loss ratio 6.182360120123204e-35 finite score 0.03894002256782017
+PASS direct spectral log: 16 24 loss ratio 5.160662700506514e-54 finite score 0.02528862995583062
+PASS: eight direct spectral-log losses; exact finite scores <4;
+independent square roots, trace-zero residuals and purification bounds.

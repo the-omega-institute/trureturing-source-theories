@@ -1,0 +1,22 @@
+### 1143.1. The boundary that fails and the estimate that survives
+
+If $\epsilon,\tau,W$ are held fixed and displacement is denoted $x$,
+the finite-reference quadratic is
+$L_\epsilon=Ah_1(\nu/(\epsilon^2\mu))+Bh_2(\nu/(\epsilon^2\mu))$.
+The same resolvent proof gives, for every $0<x<1$,
+$$
+ 1\le\frac{\Delta_{\epsilon,x}}{x^2L_\epsilon}
+       \le(1-x^2)^{-1}.\tag{1143.10}
+$$
+Thus the actual finite-reference BKM remainder remains uniform here.
+For fixed $\tau$, $\epsilon\to0$ gives $L_\epsilon\to A=L$;
+on the simultaneous paths its ratio to $L$ tends instead to $1/2$
+or zero. The broken step is the uniform replacement of $L_\epsilon$
+by the collapsed quadratic, not the BKM identity or relative Loewner
+comparison. This family has $L>0$, so is never the zero-cost product
+exception in Theorem 1142.2. Its finite score is at most four, whereas
+$K(3/5)=4(4/5+(3/5)/\log4)>4$. The obstruction neither refutes an
+actual finite $K(r)$ inequality by other methods nor decides the
+unrestricted nonlinear ordinary-Petz coefficient $C(2)$ (including
+the conjectural value six).
+
