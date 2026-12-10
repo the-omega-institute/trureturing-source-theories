@@ -1,0 +1,22 @@
+## 1115. Exact simultaneous matching of finitely many ordinary Petz collective risks
+
+This section extends [XIX, §1108](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md), using the physical carrier and scalar risk formula of its original §1098. The source pin is `254d08ed01e0c8b08a34ce1c3d6fef6c53d07dba`. No result from another section of continuation XX is assumed. Logarithms are natural, trace norms are unhalved, priors are equal, and copies are iid within each fixed experiment.
+
+Keep the finite faithful reference data of (1098.15):
+
+$$
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix},\qquad m=\frac35.
+$$
+
+For $A_\delta=\operatorname{diag}(1-\delta,\delta)$, $V_z=\operatorname{diag}(1,z)$ and $K_z=B^{1/2}V_z^*Q^{-1/2}$, put $T_{\delta,z}=K_zA_\delta K_z^*$. Given $d$ original labelled phases of mean $m$, each with weight $1/d$, the actual source, reference and ordinary Petz return for the channel $\operatorname{Tr}_E$ are
+
+$$
+\rho_\delta=\bigoplus_{j=1}^d\frac1d V_{z_j}A_\delta V_{z_j}^*,\qquad
+\sigma=\bigoplus_{j=1}^d\frac1d V_{z_j}BV_{z_j}^*,\qquad
+Y_\delta=\bigoplus_{j=1}^d\frac1d V_{z_j}T_{\delta,z_j}V_{z_j}^*.
+\tag{1115.1}
+$$
+
+The blocks retain their actual traces. In particular no conditional return is normalized separately.
+

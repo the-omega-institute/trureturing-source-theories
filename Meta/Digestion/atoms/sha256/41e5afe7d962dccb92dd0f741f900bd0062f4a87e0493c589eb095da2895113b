@@ -1,0 +1,230 @@
+**Theorem 1115.1 (Prescribed finite risk equalities and inequalities).** Let $S,T$ be finite disjoint subsets of the positive integers, with $1\in S$; $T$ may be empty. There are a finite even $d$ and two phase assignments to the same $d$ original labels, all of weight exactly $1/d$, such that their rank-one experiments (1115.1) satisfy
+
+$$
+\begin{aligned}
+R_{N,0}&=\widetilde R_{N,0} &&(N\in S),\\
+R_{N,0}&\ne\widetilde R_{N,0} &&(N\in T),\\
+\xi_0&\ne\widetilde\xi_0,\qquad
+\xi_\delta=\lim_{N\to\infty}-\frac1N\log R_{N,\delta}.
+\end{aligned}
+\tag{1115.2}
+$$
+
+For every sufficiently small $\delta>0$ there are faithful phase experiments converging to these two assignments for which
+
+$$
+R_{N,\delta}=\widetilde R_{N,\delta}=R_{N,0}\quad(N\in S),\qquad
+R_{N,\delta}\ne\widetilde R_{N,\delta}\quad(N\in T),\qquad
+\xi_\delta\ne\widetilde\xi_\delta.
+\tag{1115.3}
+$$
+
+At each $\delta$, including zero, the two experiments have the same source $I_d/d\otimes A_\delta$, retained pair $A_\delta,Q$, strictly positive true relative-entropy loss, original source and reference environmental marginals $I_d/d$, and full reference spectrum. The loss is equal between the experiments at each $\delta$; its value need not be constant in $\delta$. No common direction of the strict risk inequalities is asserted, and $d$ may depend on $S,T$.
+
+*Proof.* Write the exact affine data from (1098.17), also used in (1108.3), as
+
+$$
+\begin{gathered}
+R=\frac{108}{169},\qquad b=\frac{209853}{866125},\qquad
+q=R+b=\frac{763353}{866125},\qquad o(a)=Ra+b,\\
+L=\frac{4177}{5125}<1<U=\frac{8917}{5125},\qquad
+x(a)=\frac{1106443-866125a}{400530}.
+\end{gathered}
+$$
+
+For any $n$ coordinates $a_i\in(L,U)$, use the $d=2n$ separately labelled phases
+
+$$
+z_{i,\pm}=x(a_i)\pm i\sqrt{1-x(a_i)^2},\qquad
+\pi_{i,\pm}=\frac1{2n}.
+$$
+
+Here $a_i$ is the actual conditional return trace at $\delta=0$, and $o(a_i)$ its unnormalized overlap with $A_0$. Since $x$ is affine and $x(1)=m$, the complete phase mean is $m$ exactly when $\mu(\mathbf a)=n^{-1}\sum_i a_i=1$. Choose an open interval $I$ about one with closure inside $(L,U)$ and $0<o(a)<a$ on its closure; this is possible because $0<o(1)=q<1$.
+
+For $N\ge1$ define
+
+$$
+\begin{aligned}
+G_N(a_1,\ldots,a_N)
+ &=\sqrt{\left(1+\prod_{j=1}^N a_j\right)^2-4\prod_{j=1}^N o(a_j)},\\
+J_N(\mathbf a)
+ &=n^{-N}\sum_{i_1,\ldots,i_N=1}^nG_N(a_{i_1},\ldots,a_{i_N}),\\
+f_s(a)&=o(a)a^{-s},\qquad
+M(s,\mathbf a)=\frac1n\sum_i f_s(a_i),\qquad
+C(\mathbf a)=\min_{0\le s\le1}M(s,\mathbf a).
+\end{aligned}
+\tag{1115.4}
+$$
+
+Indeed, if $t=\prod a_j$ and $j=\prod o(a_j)$, then $0<j<t$ and the radicand is $(1-t)^2+4(t-j)>0$. Thus every fixed $J_N$ is real analytic on $I^n$, including $N=1$. On the mean-one slice, Theorem 1098.2 gives the actual optimal collective risk $R_{N,0}=1/2-J_N/4$ and exponent $\xi_0=-\log C$. Its attaining effects read the original flag tuple and use the positive spectral projection in each source-minus-return block. We use these published formulas without repeating their derivation.
+
+*Independent derivative coordinates.* Put $c_N=q^{N-1}$ and
+
+$$
+P_N(x)=(1+x)^2-4c_N(Rx+b),\qquad
+H_N(x)=G_N(x,1,\ldots,1)=\sqrt{P_N(x)},\qquad
+s_0=\frac{R-b}{2q}=\frac{38183}{169634}\in(0,1).
+$$
+
+On $I$, the $k=2+|S\cup T|$ functions
+
+$$
+1,\qquad H_N'\quad(N\in S\cup T),\qquad f_{s_0}'
+\tag{1115.5}
+$$
+
+are linearly independent. To check the actual derivatives and their branch points, differentiate:
+
+$$
+\begin{aligned}
+H_N'(x)&=\frac{1+x-2c_NR}{\sqrt{P_N(x)}},\\
+H_N''(x)P_N(x)^{3/2}&=4c_N(R-b-c_NR^2),\\
+\operatorname{disc}(P_N)&=16c_N(c_NR^2-R+b),\\
+b-R(1-R)&=\frac{1701657}{146375125}>0,\qquad
+R-b-qR^2=\frac{36446103}{989495845}>0.
+\end{aligned}
+\tag{1115.6}
+$$
+
+For $N=1$ the discriminant is positive; for $N\ge2$, $0<c_N\le q$ makes it negative. Every $P_N$ therefore has two simple roots. Distinct $N$ have disjoint root sets: subtracting their polynomials forces any common root to be $-b/R$, where $P_N=(1-b/R)^2\ne0$. Also $P_N(0)=1-4c_Nb\ge1-4b=26713/866125>0$.
+
+Continue a putative linear relation among (1115.5) from $I$ along complex paths avoiding zero and the finitely many roots. Near a root $z$ of $P_N$, its derivative $H_N'$ has a nonzero inverse-square-root term, since $P_N'(z)\ne0$. All other terms have analytic local branches there. Its coefficient must vanish. Doing this for every $N$, including $N=1$, leaves only the constant and $f_{s_0}'$. But
+
+$$
+f_s'(x)=R(1-s)x^{-s}-sb x^{-s-1}
+$$
+
+is nonconstant for $s=s_0>0$, as its behavior at zero shows. The last two coefficients vanish too. Only local analytic continuations are used; no common global branch cut is required. Consequently there are $k$ distinct nodes $x_1,\ldots,x_k\in I$ whose evaluation matrix for (1115.5) is invertible: otherwise all evaluation vectors would lie in a proper subspace and give an identically zero nontrivial relation.
+
+*A nontrivial empirical carrier and its minimizer.* Use these nodes as variable controls. At the base point add $M$ copies of each $1-\epsilon+d_M$ and $1+\epsilon+d_M$, where
+
+$$
+d_M=-\frac{\sum_{i=1}^k(x_i-1)}{2M},\qquad n=k+2M.
+$$
+
+The complete empirical mean is exactly one. For fixed small $\epsilon>0$ and large $M$, all coordinates lie in $I$, and their uniform law converges to $\nu_\epsilon=(\delta_{1-\epsilon}+\delta_{1+\epsilon})/2$. This two-point law has objective
+
+$$
+M_\epsilon(s)=\frac{f_s(1-\epsilon)+f_s(1+\epsilon)}2
+=q+\frac{\epsilon^2}{2}\{qs^2+(b-R)s\}+O(\epsilon^4).
+\tag{1115.7}
+$$
+
+The remainder is uniform together with two derivatives in $s\in[0,1]$, by Taylor expansion on a compact positive $a$-interval. The limiting quadratic has its unique minimizer at $s_0$. Thus the two-point minimizing power tends to $s_0$ and is interior for small positive $\epsilon$. It is unique because
+
+$$
+\partial_s^2 M_\epsilon(s)
+=\mathbb E_{\nu_\epsilon}[o(a)a^{-s}(\log a)^2]>0.
+$$
+
+For fixed such $\epsilon$, the finite empirical objectives converge in $C^2([0,1])$ to $M_\epsilon$. Their minimizers therefore converge to its unique interior minimizer. The finite objectives are strictly convex as well: the two filler values differ, so at least one is different from one. For all sufficiently large finite $M$, the actual minimizing power $s_*$ is consequently unique and interior. The analytic implicit function theorem makes $s_*$ and $C$ analytic near this finite base point. No optimizer at the collapsed law $\delta_1$ is selected.
+
+Freeze the $2M$ fillers and vary only the $k$ controls. If $\nu$ is the complete finite empirical law, exact differentiation and the envelope identity give
+
+$$
+\begin{aligned}
+\partial_{x_i}\mu&=1/n,\\
+\partial_{x_i}J_N&=\frac Nn\,
+\mathbb E_{\nu^{\otimes(N-1)}}[\partial_1G_N(x_i,A_2,\ldots,A_N)],\\
+\partial_{x_i}C&=\frac1n f_{s_*}'(x_i).
+\end{aligned}
+\tag{1115.8}
+$$
+
+The second formula counts all occurrences of the control in a tuple, including repeated labels; for $N=1$ the expectation is simply $H_1'(x_i)$. Multiply the rows by $n$, $n/N$ and $n$, respectively. First $M\to\infty$ at fixed $\epsilon$ replaces the expectations by those for $\nu_\epsilon$ and the minimizer by its two-point minimizer. Then $\epsilon\downarrow0$ gives exactly the invertible evaluation matrix (1115.5). Choose $\epsilon$ sufficiently small first and $M$ sufficiently large next. The actual finite Jacobian of
+
+$$
+\Phi:\mathbf x\longmapsto
+\bigl(\mu,(J_N)_{N\in S\cup T},C\bigr)
+$$
+
+is invertible. These are analytic auxiliary coordinates off $\mu=1$; the physical experiments are their mean-one slice.
+
+The inverse function theorem supplies an open output neighborhood. In it fix $\mu=1$ and all $J_N$ for $N\in S$, and change $C$ and every $J_N$ for $N\in T$ by sufficiently small nonzero amounts. Its inverse gives two interior phase assignments proving (1115.2), on the same $d=2(k+2M)$ equally weighted original labels.
+
+*Exact faithful continuation.* Reorder the local output coordinates as $y=(\mu,(J_N)_{N\in S})$ and $v=((J_N)_{N\in T},C)$. The two assignments have common $y_0$ and distinct fixed values $v_1,v_2$. Write $\mathbf a_h(y)$ for the complete coordinates obtained by the local inverse at $(y,v_h)$, including the frozen fillers. Choose a common small closed ball $B_r(y_0)$ on which both inverses are defined with images compactly contained in $I^n$.
+
+For every coordinate vector in these images define
+
+$$
+J_{N,\delta}(\mathbf a)=\frac1{d^N}
+\sum_{j_1,\ldots,j_N=1}^d
+\left\|A_\delta^{\otimes N}
+-T_{\delta,z_{j_1}}\otimes\cdots\otimes T_{\delta,z_{j_N}}\right\|_1.
+\tag{1115.9}
+$$
+
+Here $a_i$ continues to label the phases; at positive $\delta$ it is not the actual branch trace. To define (1115.9) off $\mu=1$, keep the displayed $Q$ fixed in $K_z$. This is a continuous auxiliary matrix extension, not a claim that $Q$ is the retained reference there. On $\mu=1$ it is exactly the physical full tensor trace norm, with all original flags, and $J_{N,0}=J_N$ throughout the auxiliary domain.
+
+Define on the ball
+
+$$
+F_{\delta,h}(y)=
+\bigl(\mu(\mathbf a_h(y)),(J_{N,\delta}(\mathbf a_h(y)))_{N\in S}\bigr).
+$$
+
+Finite matrix and trace-norm continuity on this compact domain gives
+
+$$
+F_{0,h}(y)=y,\qquad
+e_{\delta,h}:=\sup_{y\in B_r(y_0)}\|F_{\delta,h}(y)-y\|\longrightarrow0.
+$$
+
+For sufficiently small $\delta>0$, the continuous map $y\mapsto y+y_0-F_{\delta,h}(y)$ sends $B_r(y_0)$ into itself, since its distance from $y_0$ is at most $e_{\delta,h}<r$. Brouwer's fixed-point theorem gives a point $y_{\delta,h}$ with
+
+$$
+F_{\delta,h}(y_{\delta,h})=y_0,\qquad
+\|y_{\delta,h}-y_0\|\le e_{\delta,h}\longrightarrow0.
+\tag{1115.10}
+$$
+
+The first coordinate enforces mean one exactly, restoring the actual Petz interpretation and trace-one normalization. The other coordinates give $J_{N,\delta}=J_{N,0}$ for every $N\in S$ in both experiments, proving the equalities in (1115.3). This argument works for every sufficiently small $\delta$ and requires neither differentiability of the tensor trace norm at zero eigenvalues nor a continuous choice of fixed points. Finite trace-norm continuity preserves all the strict inequalities in $T$.
+
+*Chernoff continuity at the support boundary.* For either converging assignment the faithful physical objective is
+
+$$
+D_\delta(s)=\frac1d\sum_{j=1}^d
+\operatorname{Tr}\bigl(A_\delta^sT_{\delta,z_j(\delta)}^{1-s}\bigr),\qquad 0\le s\le1.
+$$
+
+At rank one it is $M(s,\mathbf a_h(y_0))$, with a strictly interior minimizing power $s_h$. Use the support convention $X^0=\mathbf1_{\operatorname{supp}X}$. For $0<\delta<1/2$, retain in each nonnegative double spectral expansion the term
+
+$$
+(1-\delta)^s\lambda_{\delta,j}^{1-s}
+\langle0,\Pi_{\delta,j}0\rangle,
+$$
+
+where $\lambda_{\delta,j}$ and $\Pi_{\delta,j}$ are the top return eigenvalue and projection. For an original label $j$, write $a_j^0=\operatorname{Tr}T_{0,z_j}$; each coordinate $a_i$ occurs on two such labels. The eigenvalue and projection converge to $a_j^0>0$ and $T_{0,z_j}/a_j^0$. Thus the average $L_\delta(s)$ of these retained terms satisfies
+
+$$
+D_\delta(s)\ge L_\delta(s),\qquad
+\sup_{0\le s\le1}|L_\delta(s)-M(s,\mathbf a_h(y_0))|\longrightarrow0.
+$$
+
+Uniformity follows from the positive limiting bases, the spectral gap $a_j^0>0$, and the finite number of flags. Therefore $\liminf\min_sD_\delta(s)\ge C(\mathbf a_h(y_0))$. At the fixed interior power $s_h$, positive fractional matrix powers are continuous even as an eigenvalue tends to zero, so
+
+$$
+\limsup_{\delta\downarrow0}\min_sD_\delta(s)
+\le\lim_{\delta\downarrow0}D_\delta(s_h)
+=C(\mathbf a_h(y_0)).
+$$
+
+The minima converge and are positive; hence their negative logarithms converge. By the finite-dimensional quantum Chernoff theorem cited in §1098, these are the operational collective exponents. Their rank-one strict gap survives. This does not assert uniform convergence of the full $D_\delta$: its faithful endpoint values are one, while its supported rank-one endpoint values are smaller.
+
+Finally $K_z$ is invertible, so all source and return blocks are faithful for $0<\delta<1$. At mean one the retained pair is $A_\delta,Q$, both original environmental marginals are $I_d/d$, and the reference eigenvalues are those of $B/d$, each repeated $d$ times. The common exact loss is
+
+$$
+\Delta_\delta=D(A_\delta\Vert B)-D(A_\delta\Vert Q)
+=\operatorname{Tr}A_\delta(\log Q-\log B).
+$$
+
+Its positive rank-one value is certified by (1098.18), and continuity makes it positive for all sufficiently small $\delta$. This establishes every physical constraint and completes (1115.3). $\square$
+
+### Attribution and scope for §1115
+
+The simultaneous finite-set control construction and Brouwer continuation originate in the supplied `complex-phase-mps-20261210/petz-matched-helstrom/matched-finite-risk-profile.txt`, dated 10 December 2026. Its inherited `proof.txt` supplies the faithful leading-eigencomponent argument, already published in XIX §1108. The supplied earlier Pro `oracle-review.txt` is an audit of this finite-set proposal, not an additional mathematical hypothesis. The independent audit corrects its two-point Taylor coefficient to (1115.7) and supplies the explicit off-mean extension and compact-domain continuation above. No additional oracle was consulted.
+
+The physical lifting, exact coefficients and positive-loss certificate retain attribution to §§1098.1 and 1098.5; the rank-one collective risk, exponent and attaining effects to §1098.2; and the faithful quantum Chernoff input to §1098.6 and its cited literature. Section 1108 already matches one-copy risk with a fixed six-flag rank-one pair separating every larger finite risk, and transfers any finite collection of those strict gaps to faithful sources. The addition here is exact simultaneous matching at an arbitrary prescribed finite set of copy counts, while independently separating another finite set and the exponent in the same physical family. No general novelty claim for matched-risk statistical experiments is made.
+
+This is an ordinary mathematical proof. Exact rational arithmetic and symbolic differentiation checked (1115.6) and the Taylor coefficient in (1115.7); the existence and continuation quantifiers follow from the proof, not numerical tests. No uniform flag bound, prescribed direction of the strict gaps, matching of the return environmental marginals, or faithful infinite-set assertion is claimed. No Lean validation, ingestion or publication is claimed.
+
