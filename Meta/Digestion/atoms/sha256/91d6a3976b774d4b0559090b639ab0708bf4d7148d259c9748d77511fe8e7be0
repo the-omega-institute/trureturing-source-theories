@@ -1,0 +1,8 @@
+**Theorem 194.4 (Decidable equality at the exact field-valued floor).** One has $a_*\in K$ and $V\ge a_*$. The following conditions are equivalent:
+
+1. Every lawful finite Alice word belongs to $\mathcal L_0$.
+2. $Y_0$ is the full two-sided Alice edge shift.
+3. $V=a_*$.
+4. $|F(w)-a_*|w||\le R$ for every lawful finite Alice word.
+5. Every closed Alice word has $r(u)=a_*$.
+

@@ -1,0 +1,30 @@
+**Lemma 194.1 (Physical splicing and signed pressure enclosures).** Every lawful concatenation satisfies
+
+$$
+0\le F(uv)-F(u)-F(v)\le C.
+\tag{194.2}
+$$
+
+For every $\beta\in\mathbb R$, the limit $\mathcal P(\beta)=\lim_n g_n(\beta)/n$ exists. At each $n\ge1$ it lies in the explicit interval
+
+$$
+\frac{g_n(\beta)-|\beta|D}{n+a}
+\ \le\ \mathcal P(\beta)\ \le\
+\frac{g_n(\beta)+|\beta|C}{n}.
+\tag{194.3}
+$$
+
+The interval width is at most $[a(H_0+|\beta|M)+|\beta|(C+D)]/n$. Exact finite Bob dynamic programming and enclosing exponential and logarithmic arithmetic therefore approximate $\mathcal P(\beta)$ effectively for $K$ payoffs and computable $\beta$.
+
+*Proof.* Splitting any one Bob response gives the lower inequality in (194.2). For the upper, take optimal responses to $u$ and $v$. If $|v|\ge b$, replace the first $b$ edges of the second response by a bridge from the first response's terminal vertex to its vertex at time $b$. The increase is at most $b\Omega$. If $|v|<b$, extend the first response by any legal $|v|$-edge continuation. Its excess over the free optimum for $v$ is at most $|v|\Omega$. These are full lawful Bob walks.
+
+Writing $B=|\beta|C$, unique splitting of Alice words gives $Z_{n+m}\le e^B Z_nZ_m$. Subadditivity of $g_n+B$ proves existence of the finite limit. Insert fixed $a$-edge Alice bridges between $k$ freely chosen length-$n$ words. Reading the blocks at their fixed positions recovers the input words, so the construction is injective. The total payoff differs from the sum of block payoffs by at most $(k-1)D$. For $\beta\ge0$ use the lower payoff bound. For $\beta<0$ use the upper payoff bound. In either case
+
+$$
+Z_{kn+(k-1)a}(\beta)\ge e^{-(k-1)|\beta|D}Z_n(\beta)^k.
+$$
+
+Taking $k\to\infty$ proves the lower endpoint in (194.3). Subadditivity proves the upper endpoint. Finally $g_n\le n(H_0+|\beta|M)$ gives the width bound. Each Bob update preserves its physical vertex and minimizes over legal incoming edges, so it computes the minimum in (194.1) exactly. $\square$
+
+Prescribing a Bob start changes $F(w)$ by a quantity in $[0,C]$, by the same initial-segment replacement. For a prescribed Alice start, prepend a fixed $a$-edge bridge to each free-start word. The map is injective and changes its score by at most $aM+C$. At the same length the restricted partition sum lies below the free one. These comparisons preserve limiting pressure and game value for every prescribed pair of starts, with terminal vertices free. The stationary laws below live on $X$, rather than on a start-conditioned ensemble.
+

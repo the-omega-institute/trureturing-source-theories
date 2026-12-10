@@ -1,0 +1,21 @@
+**Theorem 194.6 (Global pressure rigidity).** The following conditions are equivalent: $V=a_*$, pressure is affine on a nontrivial interval, pressure is affine on all of $\mathbb R$, and $\mu_{\beta_0}=\mu_{\beta_1}$ for some distinct real temperatures. In this case
+
+$$
+\mathcal P(\beta)=h_{\rm top}(X)+\beta a_*,
+$$
+
+and every temperature gives the same unique maximal-entropy law on $X$. Otherwise $V>a_*$, pressure is strictly convex on the entire real line, and every two distinct temperatures have distinct invariant laws. For $K$ inputs the subset algorithm (194.13) decides which alternative holds.
+
+*Proof.* At the floor, Theorem 194.4 bounds every $F(w)-a_*|w|$ uniformly. Summing the exponential weights proves the displayed affine formula, and (194.6) identifies every equilibrium as the unique maximal-entropy law.
+
+If pressure is affine between $\beta_0<\beta_1$, an optimizer at an interior temperature optimizes at both endpoints. Uniqueness gives a common equilibrium law. Whenever two temperatures have a common law, divide their Gibbs bounds to obtain
+
+$$
+|F(w)-v|w||\le
+\frac{\log K_{\beta_0}+\log K_{\beta_1}}{\beta_1-\beta_0},\qquad
+v=\frac{\mathcal P(\beta_1)-\mathcal P(\beta_0)}{\beta_1-\beta_0}.
+\tag{194.18}
+$$
+
+Every closed-word rate then equals $v$. The product-cycle word $u_*$ fixes $v=a_*$. Theorem 194.4 yields $V=a_*$. A convex function which fails strict convexity has an affine interval, so these implications prove the dichotomy. The two periodic rates in (194.12) certify the strict branch. $\square$
+

@@ -1,0 +1,12 @@
+### 194.2. A short construction of the invariant Gibbs law
+
+For an invariant probability $\eta$, write $f_n(x)=F(x_0\cdots x_{n-1})$. Integrating (194.2) proves
+
+$$
+\mathcal A(\eta)=\lim_n\frac1n\int f_n\,d\eta,\qquad
+0\le\mathcal A(\eta)-\frac1n\int f_n\,d\eta\le\frac Cn.
+\tag{194.4}
+$$
+
+Thus $\mathcal A$ is continuous and affine on the compact space of invariant laws.
+

@@ -1,0 +1,86 @@
+**Theorem 194.2 (Gibbs construction and unique signed finite-temperature equilibrium).** For every fixed real $\beta$, there is a unique invariant equilibrium law $\mu_\beta$. It is ergodic and satisfies, with $K_\beta\ge1$ independent of $n$ and $w$,
+
+$$
+K_\beta^{-1}\le
+\mu_\beta([w])\exp\{n\mathcal P(\beta)-\beta F(w)\}
+\le K_\beta
+\qquad(w\in\mathcal W_n(H)).
+\tag{194.5}
+$$
+
+More precisely,
+
+$$
+\mathcal P(\beta)=\max_{\eta\ {
+m invariant}}
+\{h(\eta)+\beta\mathcal A(\eta)\},\qquad
+\mathcal P'(\beta)=\mathcal A(\mu_\beta).
+\tag{194.6}
+$$
+
+The map $\beta\mapsto\mu_\beta$ is weakly continuous. The construction and uniqueness hold at zero and at negative temperatures as well as at positive temperatures.
+
+*Proof.* Fix $\beta$, abbreviate $\mathcal P(\beta)=p$, and put $B=|\beta|C$. Equation (194.3) gives $np-B\le g_n\le np+ap+|\beta|D$. Since $|p|\le H_0+|\beta|M$, choose $L\ge1$ so that
+
+$$
+L^{-1}\le e^{-np}Z_n\le L\qquad(n\ge0).
+\tag{194.7}
+$$
+
+Give length-$N$ words their actual finite law $e^{\beta F(w)}/Z_N$, and extend each word by a chosen lawful infinite tail. Call the resulting measure $\nu_N$. A weak limit of $N^{-1}\sum_{i=0}^{N-1}(T^i)_*\nu_N$ is invariant, since shifting the average changes its total variation by at most $2/N$.
+
+Fix a length-$n$ word $w$ at offset $i$ and put $k=N-i-n\ge0$. Splitting into prefix, $w$, and suffix bounds its $\nu_N$ probability above by
+
+$$
+e^{\beta F(w)+2B}\frac{Z_iZ_k}{Z_N}
+\le L^3e^{2B}e^{\beta F(w)-np}.
+$$
+
+If $i,k\ge a$, take arbitrary words of lengths $i-a$ and $k-a$ and insert two fixed $a$-edge bridges around $w$. Choose a fixed endpoint when an arbitrary word is empty. The two free words occupy known positions, so this map is injective. Four uses of (194.2) give the lower bound
+
+$$
+e^{\beta F(w)-|\beta|(2aM+4C)}\frac{Z_{i-a}Z_{k-a}}{Z_N}
+\ge L^{-3}e^{-|\beta|(2aM+4C)-2ap}e^{\beta F(w)-np}.
+$$
+
+For fixed $n$, the proportion of offsets outside these bounds tends to zero. The inequalities pass to each invariant weak limit on clopen cylinders and prove (194.5).
+
+This Gibbs law is ergodic. For lawful words $u,v$, insert one fixed $a$-edge bridge $g$. The Gibbs bounds and (194.2) give
+
+$$
+\mu([u]\cap T^{-(|u|+a)}[v])
+\ge\mu([ugv])\ge\kappa\mu([u])\mu([v]),\qquad
+\kappa=\min\{1,K_\beta^{-3}e^{-ap-|\beta|D}\}>0.
+\tag{194.8}
+$$
+
+Summing over distinct pairs extends this bound to unions of fixed-length cylinders. If an invariant set and its complement both had positive measure, approximate them by such unions. Their intersection after the indicated shift has measure bounded above by the approximation errors, by invariance, while (194.8) gives a positive lower limit. This contradiction proves ergodicity.
+
+Let $H_n(\eta)$ be the length-$n$ block entropy and $D_n(\eta\Vert\mu)$ the block relative entropy. Taking logarithms in (194.5) yields
+
+$$
+\left|D_n(\eta\Vert\mu)+H_n(\eta)+\beta\int f_n\,d\eta-np\right|
+\le\log K_\beta.
+\tag{194.9}
+$$
+
+Divide by $n$ and use nonnegativity of relative entropy to obtain the variational upper bound. Taking $\eta=\mu$ gives equality. If another invariant $\eta$ attains equality, then $H_n(\eta)\ge nh(\eta)$ and (194.4) imply $D_n(\eta\Vert\mu)\le\log K_\beta+|\beta|C$ for every $n$. Binary coarse graining gives, for every finite cylinder union $U$,
+
+$$
+\eta(U)\log\frac1{\mu(U)}\le\log K_\beta+|\beta|C+\log2.
+$$
+
+Approximate open sets by finite cylinder unions and use outer regularity. This bound implies $\eta\ll\mu$. Birkhoff averages of the countably many cylinder indicators equal their $\mu$ means on one $\mu$-full, hence $\eta$-full, set. Integration using invariance of $\eta$ gives $\eta([w])=\mu([w])$ for every cylinder. Thus $\eta=\mu$. Uniqueness also shows that the full sequence of averaged finite laws converges to $\mu_\beta$.
+
+Entropy is upper semicontinuous on a finite-alphabet edge shift. Compactness, uniqueness, and continuity of $\mathcal A$ therefore give $\mu_{\beta+t}\to\mu_\beta$. For $t>0$, variational comparison gives
+
+$$
+\mathcal A(\mu_\beta)\le
+\frac{\mathcal P(\beta+t)-\mathcal P(\beta)}t
+\le\mathcal A(\mu_{\beta+t}).
+$$
+
+The reversed comparison handles $t<0$ and proves differentiability. $\square$
+
+This construction is a direct finite-alphabet instance of almost-additive thermodynamic formalism. Here the cylinder variation of each $\beta f_n$ is zero and its almost-additive error is at most $|\beta|C$. For the broader theory see Anna Mummert, *The thermodynamic formalism for almost-additive sequences*, DCDS 16(2) (2006), 435–454, [DOI 10.3934/dcds.2006.16.435](https://doi.org/10.3934/dcds.2006.16.435). The proof above supplies the Gibbs and uniqueness steps used here.
+

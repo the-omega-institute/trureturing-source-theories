@@ -1,0 +1,26 @@
+### 194.7. Physical examples, overlap and the remaining original question
+
+For a concrete strict branch, take one-vertex Alice with distinct loops $A,B$ and complete two-vertex Bob, including loops. Add $\sqrt2$ to every entry of the literal matrices
+
+$$
+M_A=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+M_B=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+$$
+
+The joint floor is $a_*=\sqrt2$. The zero-$A$ edges switch Bob states and the sole zero-$B$ edge loops at state $0$. Its projected $Y_0$ is the even shift, in which successive $B$ symbols have an even number of intervening $A$ symbols. Its right-resolving adjacency is $\begin{pmatrix}1&1\\1&0\end{pmatrix}$, so (194.15) equals $\log((1+\sqrt5)/2)$. Every word of length at most two has a zero lift, while $BAB$ does not. Repeating $BAB$ forces at least one unit of residual cost per period, and Bob's constant state-$0$ response matches that bound. Thus $r(BAB)=\sqrt2+1/3$, whereas $r(B)=\sqrt2$. This verifies a nontrivial sofic lower ground face and strict pressure using actual whole-word responses.
+
+For an affine branch on the same two primitive graphs, add $\sqrt2$ to every entry of
+
+$$
+M_A=\begin{pmatrix}0&0\\1&1\end{pmatrix},\qquad
+M_B=\begin{pmatrix}1&1\\0&0\end{pmatrix}.
+$$
+
+Bob can use the current letter to choose its source state and the next letter to choose its destination state, since he sees the whole word. Every word has a zero lift. Hence $F(w)=\sqrt2|w|$, $V=\sqrt2$, and $\mathcal P(\beta)=\beta\sqrt2+\log2$. Every $\mu_\beta$ is fair Bernoulli. A prescribed Bob start adds at most one residual unit. The offline information structure is essential to this example.
+
+The specialized antecedents are [Continuation I, §§67–97](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#67-zero-temperature-pressure-of-the-same-nonuniform-game). In particular §§67–70 already prove bounded-defect pressure, ground-support and language results for their fixed nonuniform game. §§71–78 prove its renewal pressure, stationary equilibrium, strict convexity, testing and zero-temperature selection. §§79 and 81–96 extend particular physical witnesses and sharpen finite-word testing, score resolution and binning. Section 97 treats exact finite physical search and cycle drift for specified two-state families. The present append supplies the general primitive-pair construction, the terminating test at the joint minimum-cycle floor, its exact sofic minimizing ground face, and the exponent for actual invariant cylinder observations. It does not replace those specialized formulas or their sharper asymptotics. Section 193 concerns its explicitly perturbed rotation pair, while the hypotheses of §§194.1–194.5 allow arbitrary primitive pairs.
+
+The original offline definition and Question 6.1 are literature-attested in Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1). Almost-additive thermodynamic formalism is broader prior theory, as cited after Theorem 194.2. The applications and proofs in this append are `repo-derived`. They synthesize the supplied `proof.txt`, `gibbs-proof.txt`, `rigidity.txt`, and `oracle-review.txt`, with the two displayed examples from the supplied `examples.txt`. The supplied review audits the thermodynamic argument and warns that finite approximation alone does not decide equality. The separate zero-reduced-cost argument above supplies precisely the floor decision. No broad literature-priority claim is made.
+
+Question 6.1 asks for finite-time exact value output for arbitrary primitive $K$ inputs and asks whether their values always lie in $K$. The endpoint algorithms output an exact field value when $V$ equals one of the two synchronized product cycle bounds. In the interior they give strict field gaps and effective pressure approximation. The general field-membership question remains open. This minimizing sofic ground shift also does not identify the non-improvable-strategy shift in the paper's equation (19) or settle Question 6.2. [Original questions](https://arxiv.org/html/2603.21449v1#S6)
+

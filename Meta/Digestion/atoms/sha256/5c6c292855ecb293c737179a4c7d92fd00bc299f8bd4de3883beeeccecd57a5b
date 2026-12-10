@@ -1,0 +1,27 @@
+### 194.1. The original offline game and finite pressure intervals
+
+We follow the displayed finite-game definition immediately before Meyerovitch and Young's equation (6). Alice chooses $w\in\mathcal W_n(H)$ first. Bob knows the whole word and chooses $q\in\mathcal W_n(G)$. Both starts and both terminal vertices are free. Thus
+
+$$
+F(w)=\min_{q\in\mathcal W_n(G)}\sum_{t=1}^n P(q_t,w_t),\qquad
+V_n=\max_{w\in\mathcal W_n(H)}F(w),\qquad
+V=\lim_{n\to\infty}\frac{V_n}{n}.
+\tag{194.1}
+$$
+
+Equation (6) is this limiting normalized value. It does not assert $V_n=nV$. The preceding source prose puts Bob in $H$, whereas its displayed formula puts him in $G$, consistently with $P:\mathcal E_G\times\mathcal E_H\to\mathbb R$. We use the displayed formula. [Original §4 and equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+
+Let $X$ be Alice's one-sided edge shift, with shift $T$. Its invariant laws have unique two-sided stationary extensions. Choose positive common connecting lengths $a$ for $H$ and $b$ for $G$. Put
+
+$$
+M=\max|P|,\quad \Omega=\max P-\min P,\quad C=b\Omega,\quad
+D=aM+2C,\quad H_0=\log|\mathcal E_H|.
+$$
+
+Set $F(\varepsilon)=0$. For each real $\beta$ define
+
+$$
+Z_n(\beta)=\sum_{w\in\mathcal W_n(H)}e^{\beta F(w)},\qquad
+g_n(\beta)=\log Z_n(\beta),\qquad Z_0(\beta)=1.
+$$
+
