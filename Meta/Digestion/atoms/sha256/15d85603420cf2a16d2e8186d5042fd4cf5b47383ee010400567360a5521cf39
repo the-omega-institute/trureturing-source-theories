@@ -1,0 +1,51 @@
+### 205.8. Portable replay, independent review and provenance
+
+The unmodified author [proof](../../../replay/q61-205/proof.txt) and
+[exact checker](../../../replay/q61-205/check_certificate.py) are preserved
+as portable source artifacts. From the repository root run
+`python3 -B replay/q61-205/check_certificate.py` with assertions enabled.
+The checker requires only the Python standard library, imports no prior
+checker or derivation, writes no files and uses no floating arithmetic.
+Its SHA-256 is
+`84288443720bf444b8baf37a90ad61887ff919abd79d8a97858bb00d7a9355a9`;
+the exact author proof SHA-256 is
+`39686c2d49a609fe6dc5e70d961b05684438b49928409c50dfa1810a0b508cc8`.
+The local paths in that original proof record historical provenance;
+the replay has no dependency on those paths.
+
+The replay passes 4,140 exact rational vertex inequalities, including
+540 Bellman checks for all sixty fixed paths, both closed scalar
+certificates, all eight physical eigenperiod edges and all eleven
+physical matrices with their original preparation fees. Closing (205.1)
+gives the product of two triangles with vertices
+$(1/2,1/6),(1/2,1/2),(5/6,5/6)$, hence nine product vertices. Each
+specified path slack is affine, so vertex nonnegativity proves the full
+parameter quantifier. Each eigenperiod update supplies an attaining
+predecessor and all its competitor inequalities. No concave minimum is
+declared bounded above merely from its vertex samples.
+
+The continuation author supplied the upper-angle cone, five-column
+axis-dependent certificate and proof. The Theory writer independently
+checked the analytic all-word induction, componentwise duration transfer,
+all original controls and endpoints, and replayed the exact source.
+A separate writer reconstruction, importing no author code, verified
+540 fixed-path slacks, 540 full native pair minima, 72 physical period
+updates, 1,080 replacement corner component comparisons and 243
+singular-start complete blocks over the nine vertices. The affine
+vertex span has rank five. These finite checks support the displayed
+proof; the all-word and endpoint conclusions follow from its analytic
+induction and bounds.
+
+The original game and open questions belong to Tom Meyerovitch and
+Aidan Young. The base volume and §§182–183,199–204 supply the scalar/reset,
+finite raw-row column and physical-transfer antecedents. The author
+read and reused the prior §204 proof for those conventions and methods;
+that prior theorem is not presented as new here. The captured original
+arXiv v1 HTML was checked at the whole-walk finite game and Q6.1, without
+claiming a live latest-version or exhaustive priority check. The author's
+bounded discovery inspection is not an upper-bound proof. This addition
+is ordinary mathematics with exact finite replay, without Lean/kernel
+acceptance. General exact optimization for unequal-axis quadruples
+outside the proved regimes, profitable mixing there, general K membership
+in Q6.1 and Question 6.2 remain unresolved.
+

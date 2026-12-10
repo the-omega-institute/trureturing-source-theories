@@ -1,0 +1,42 @@
+### 205.1. Literal physical matrices and offline controls
+
+Bob's vertices are $0,1,2$, with all nine directed edges including loops.
+For an X critical edge use its own $t,r$, set $d=t$ or $t-1$, and put
+$$
+ C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+ -\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+ M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+ \tag{205.5}
+$$
+For Y use its parameters and exchange indices $1,2$ in both rows and
+columns. Retain
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+Alice's critical edges go $A\to B$, $R$ goes $B\to A$, and $L$ goes
+$A\to A$. The eleven-edge game adds the four preparations obtained by
+replacing the coupling $-r$ by $1$ and subtracting $10$ from every entry,
+and $U_I=R-10:A\to B$. The six-edge game removes only these five edges.
+Every physical edge has duration one. Every nonfinal $A\to B$ edge has
+its compulsory return $R$. Alice's adjacency matrices are
+$\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$; their squares
+are positive. Both Alice graphs and Bob's graph are primitive.
+
+Initialize $S=(0,0,0)$ for free Bob start, or one zero and two infinities
+for a prescribed start. The exact updates and terminal score are
+$$
+ F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+ \tag{205.6}
+$$
+Splitting a whole Bob walk at its last edge proves this recursion.
+Alice's maximization remains outside Bob's whole-walk minimum, as in the
+display preceding equation (6) of the original v1 paper. No return,
+replacement or period boundary restarts Bob. On finite rows the maps are
+monotone and additively equivariant. Write $A_e=M_e\otimes R$, always
+retaining its physical duration two. For a column $c$,
+$$
+ (A_ec)_i=\min_{k,l}(M_e(i,k)+R(k,l)+c_l).
+ \tag{205.7}
+$$
+

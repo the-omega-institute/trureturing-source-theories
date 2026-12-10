@@ -1,0 +1,46 @@
+### 205.5. Charged preparations, loops and duration transfer
+
+After every positive prefix ending at $A$, even from a singular prescribed
+Bob start, the row has the form $s\mathbf1+(0,x,y)$ with $0\le x,y\le1$.
+For $R$, the zeroth output is the input minimum and the other outputs lie
+between that minimum and it plus one; $L$ gives a constant row.
+
+Choose a replacement axis with parameters $t,r$ and put
+$$
+ c=1-2(1-t)/3-r\ge(1-t)/3\ge1/18.
+ \tag{205.14}
+$$
+Every critical-minus entry is at least $-2(1-t)/3-r$; hence its actual
+two-edge pair has each output at least $s-1+c$. Replacing the one-edge
+loop, whose output is $(s-1)\mathbf1$, gains at least $c$ componentwise
+and adds one physical edge. Each charged preparation entry is at most
+$-8$, so its pair output on the square row is at most $(s-7)\mathbf1$.
+Replacing any such pair by the chosen critical-minus pair gains at least
+$6$ in every component at the same physical duration two. Every entry's
+original fee $-10$ is retained in this comparison.
+
+For an $A$-to-$A$ word of duration $m$ containing $B$ loops and $P$
+preparation pairs, perform these replacements successively. Every block
+ends at $A$, so the square-row condition remains valid. Monotonicity and
+additive equivariance accumulate the gains: the resulting pure critical
+word has duration $m+B$ and dominates the original output by $cB+6P$.
+Choose the smaller-angle axis $h$ and let $\tau=V_h$. By (205.4),
+$$
+ W(\mathrm{old};S)\le s+\tau m+1/3-(c-\tau)B-6P
+                 \le s+\tau m+1/3.
+ \tag{205.15}
+$$
+For a scalar restriction choose its own axis and its three-column upper
+certificate; the same transfer holds with $\tau=V_i$, while all five
+original preparations remain available.
+
+If $a<b$ and the original word has $N_Y$ Y critical pairs, replacements
+on X preserve that count. The stronger axis-frequency bound gives
+$$
+ W(\mathrm{old};S)\le s+V_Xm+1/3
+       -(b-a)N_Y/3-(c-V_X)B-6P.
+ \tag{205.16}
+$$
+All three penalties are strictly positive per counted block for fixed
+unequal angles. Exchange X,Y if $b<a$.
+

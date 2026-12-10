@@ -1,0 +1,22 @@
+### 205.3. All-word and complete scalar upper certificates
+
+For a finite row put $H(S)=\max_{0\le j\le4}\min_i(S_i+(c_j)_i)$.
+The zero column and the entry bound imply
+$\min S\le H(S)\le\min S+1/3$. Row/column duality and (205.9) give
+$$
+\begin{aligned}
+ H(F_{eR}(S))
+ &=\max_j\min_i(S_i+(A_ec_j)_i)\\
+ &\le\rho_{\operatorname{axis}(e)}
+        +\max_j\min_i(S_i+(c_{D_e(j)})_i)\\
+ &\le\rho_{\operatorname{axis}(e)}+H(S).
+\end{aligned}
+ \tag{205.11}
+$$
+Iteration proves (205.4), with the sum of the actual axis rates and just
+one boundary allowance. This has no finite-word cutoff or reachability
+assumption. The columns $\{c_0,c_1,c_3\}$ are closed under the two X
+dominators; $\{c_0,c_2,c_4\}$ are closed under the Y dominators. Each
+subset therefore supplies its own complete scalar upper certificate at
+the same physical parameters, costs and endpoints.
+

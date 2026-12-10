@@ -1,0 +1,352 @@
+**Theorem 205.1 (Upper-angle cone and axis-frequency certificate).**
+Write $a=\theta_X,u=r_X,b=\theta_Y,v=r_Y$. On each axis assume
+$$
+ \frac12\le\theta_i<\frac56,\qquad
+ 2\theta_i-\frac56\le r_i<\theta_i.
+ \tag{205.1}
+$$
+For the literal inputs impose additionally $a,b\in K\setminus\mathbb Q$,
+$a\ne b$, and $u,v\in K$. In both the six-edge and eleven-edge games,
+for every separately prescribed or free Alice/Bob start and free terminals,
+$$
+ V_X=\frac{1-2a}{12},\qquad V_Y=\frac{1-2b}{12},\qquad
+ V=\max(V_X,V_Y)=\frac{1-2\min(a,b)}{12}\in K.
+ \tag{205.2}
+$$
+Here a scalar restriction restricts only Alice's critical choices to its
+axis; Bob keeps his entire graph, and all original charged preparations
+and the loop remain allowed. The proof works throughout the real region
+(205.1), including equal angles as an auxiliary extension.
+
+The smaller-angle axis $h$ attains the value with the four-physical-edge
+period $Q_h=(h_+R)(h_-R)$. The actual words $LQ_h^\infty$ from $A$ and
+$RLQ_h^\infty$ from $B$ attain this rate. Every corresponding finite-horizon
+optimum satisfies
+$$
+ nV-5\le H_n\le nV+7,
+ \tag{205.3}
+$$
+uniformly on (205.1); the same bounds hold for the scalar restrictions
+with $V$ replaced by $V_i$. More strongly, for every finite raw Bob row
+$S$ and every critical-pair word $w$ with $k_X,k_Y$ pairs of the two axes,
+$$
+ W(w;S)\le 2k_XV_X+2k_YV_Y+\min S+\frac13.
+ \tag{205.4}
+$$
+Signs, ordering, switches, length and terminal Bob vertex are unrestricted.
+For unequal angles an asymptotically optimal full physical word has zero
+density of critical pairs on the larger-angle axis, loops and preparations.
+Sparse mixtures may still attain the value.
+
+This region has interior in all four independent parameters. It is disjoint
+from (204.1), which has one angle below $1/2$, and uses a four-edge period
+instead of that region's ten-edge period. No maximality, universal
+no-mixing theorem or general Q6.1 resolution is asserted.
+
+### 205.1. Literal physical matrices and offline controls
+
+Bob's vertices are $0,1,2$, with all nine directed edges including loops.
+For an X critical edge use its own $t,r$, set $d=t$ or $t-1$, and put
+$$
+ C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+ -\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+ M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+ \tag{205.5}
+$$
+For Y use its parameters and exchange indices $1,2$ in both rows and
+columns. Retain
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+Alice's critical edges go $A\to B$, $R$ goes $B\to A$, and $L$ goes
+$A\to A$. The eleven-edge game adds the four preparations obtained by
+replacing the coupling $-r$ by $1$ and subtracting $10$ from every entry,
+and $U_I=R-10:A\to B$. The six-edge game removes only these five edges.
+Every physical edge has duration one. Every nonfinal $A\to B$ edge has
+its compulsory return $R$. Alice's adjacency matrices are
+$\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$; their squares
+are positive. Both Alice graphs and Bob's graph are primitive.
+
+Initialize $S=(0,0,0)$ for free Bob start, or one zero and two infinities
+for a prescribed start. The exact updates and terminal score are
+$$
+ F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+ \tag{205.6}
+$$
+Splitting a whole Bob walk at its last edge proves this recursion.
+Alice's maximization remains outside Bob's whole-walk minimum, as in the
+display preceding equation (6) of the original v1 paper. No return,
+replacement or period boundary restarts Bob. On finite rows the maps are
+monotone and additively equivariant. Write $A_e=M_e\otimes R$, always
+retaining its physical duration two. For a column $c$,
+$$
+ (A_ec)_i=\min_{k,l}(M_e(i,k)+R(k,l)+c_l).
+ \tag{205.7}
+$$
+
+### 205.2. Five affine columns and sixty whole-pair paths
+
+Put $\rho_X=(1-2a)/6=2V_X$, $\rho_Y=(1-2b)/6=2V_Y$, and
+$$
+ E_X=u+5/6-2a,\quad E_Y=v+5/6-2b,\quad
+ F_X=5/6-a,\quad F_Y=5/6-b,\quad
+ C_X=b-a+u,\quad C_Y=a-b+v.
+$$
+The certificate columns are
+$$
+\begin{aligned}
+ c_0&=(0,0,0),\\
+ c_1&=(1/6,a-5/6,a-u-5/6),\\
+ c_2&=(1/6,b-v-5/6,b-5/6),\\
+ c_3&=(1/3,2a-5/3,2a-u-5/3),\\
+ c_4&=(1/3,2b-v-5/3,2b-5/3).
+\end{aligned}
+ \tag{205.8}
+$$
+Every entry is at most $1/3$. We claim the twenty componentwise inequalities
+$$
+ A_ec_j\le\rho_{\operatorname{axis}(e)}\mathbf1+c_{D_e(j)}.
+ \tag{205.9}
+$$
+The dominator table and fixed literal paths are as follows. In a path code
+$kl$, source $i$ traverses $i\to k$ on the critical edge and $k\to l$ on
+$R$. Each cell lists the paths for sources $0,1,2$ in that order.
+
+```text
+j        D_X+ D_X- D_Y+ D_Y-
+0          0    1    0    2
+1          0    3    0    4
+2          0    3    0    4
+3          0    3    0    4
+4          0    3    0    4
+
+j        X+          X-          Y+          Y-
+0     00/00/00    00/00/10    00/00/00    00/20/00
+1     00/00/00    00/11/11    00/00/00    00/22/22
+2     00/00/00    00/11/11    00/00/00    00/22/22
+3     02/02/02    02/11/11    02/02/02    02/22/22
+4     01/01/01    01/11/11    01/01/01    01/22/22
+```
+
+For each fixed path its affine slack is
+$$
+ s_{jei}=\rho_{\operatorname{axis}(e)}+(c_{D_e(j)})_i
+            -M_e(i,k)-R(k,l)-(c_j)_l.
+ \tag{205.10}
+$$
+Writing $T(x)=(x,x,x)$, direct substitution gives every slack:
+
+```text
+j       X+           X-                Y+           Y-
+0     T(1/6)        T(0)              T(1/6)        T(0)
+1     T(0)          T(0)              T(0)          (0,C_X,C_X)
+2     T(0)          (0,C_Y,C_Y)       T(0)          T(0)
+3     T(E_X)        (E_X,F_X,F_X)     T(E_X)        (E_X,E_X+b,E_X+b)
+4     T(E_Y)        (E_Y,E_Y+a,E_Y+a) T(E_Y)        (E_Y,F_Y,F_Y)
+```
+
+The cone gives $E_X,E_Y,F_X,F_Y\ge0$, and
+$C_X=E_X+a+b-5/6\ge1/6$, $C_Y=E_Y+a+b-5/6\ge1/6$.
+All sixty slacks are nonnegative. The native minimum (205.7) is at most
+each specified whole-pair cost, proving (205.9) throughout the real cone.
+The paths need not minimize throughout that cone.
+
+### 205.3. All-word and complete scalar upper certificates
+
+For a finite row put $H(S)=\max_{0\le j\le4}\min_i(S_i+(c_j)_i)$.
+The zero column and the entry bound imply
+$\min S\le H(S)\le\min S+1/3$. Row/column duality and (205.9) give
+$$
+\begin{aligned}
+ H(F_{eR}(S))
+ &=\max_j\min_i(S_i+(A_ec_j)_i)\\
+ &\le\rho_{\operatorname{axis}(e)}
+        +\max_j\min_i(S_i+(c_{D_e(j)})_i)\\
+ &\le\rho_{\operatorname{axis}(e)}+H(S).
+\end{aligned}
+ \tag{205.11}
+$$
+Iteration proves (205.4), with the sum of the actual axis rates and just
+one boundary allowance. This has no finite-word cutoff or reachability
+assumption. The columns $\{c_0,c_1,c_3\}$ are closed under the two X
+dominators; $\{c_0,c_2,c_4\}$ are closed under the Y dominators. Each
+subset therefore supplies its own complete scalar upper certificate at
+the same physical parameters, costs and endpoints.
+
+### 205.4. Matching four-edge physical periods
+
+In local coordinates $(0,\mathrm{active},\mathrm{parked})$ set
+$C=(0,t-r,1)$, $z=2t-r$, and $G=(1-2t)/3$. Direct native column minima give
+$$
+ C\xrightarrow{M_+}(0,z,1)-t\mathbf1/3
+ \xrightarrow{R}(0,z,1)-t\mathbf1/3
+ \xrightarrow{M_-}C+G\mathbf1
+ \xrightarrow{R}C+G\mathbf1.
+ \tag{205.12}
+$$
+Indeed $0\le t-r\le1$, $0\le z\le5/6<1$,
+$z\ge1-r$ because $2t\ge1$, and $z\ge1-t$ because
+$3t-r-1\ge2t-1\ge0$. Attaining predecessor triples at the four edges
+are $(0,1,0),(0,1,0),(0,2,0),(0,1,0)$; all competing predecessors satisfy
+the corresponding inequalities, including ties. Exchange $1,2$ for Y.
+Thus $F_{Q_h}(C_h)=C_h+4V_h\mathbf1$, where
+$C_X=(0,a-u,1)$ and $C_Y=(0,1,b-v)$ here denote eigenrows, distinct from
+the cross slacks in §205.2.
+
+If $B_{Q_h}(p,q)$ is the minimum cost of a whole four-edge Bob response,
+the eigenrow equality implies, for every $p,q$,
+$$
+ B_{Q_h}(p,q)\ge4V_h+(C_h)_q-(C_h)_p.
+ \tag{205.13}
+$$
+These inequalities telescope across periods without resetting intermediate
+Bob vertices. For every Bob start, $L$ from $A$, or $RL$ from $B$, gives
+exactly $(-1,-1,-1)$. Since $0\le C_h\le1$, this row is at least
+$C_h-2\mathbf1$. After $k$ periods the row is at least
+$C_h+(4kV_h-2)\mathbf1$. At most three further physical edges remain;
+critical entries are at least $-1$ and $R$ entries are nonnegative, so
+the remainder costs at most three. Since $V_h\le0$ and the prefix has
+length one or two, the score is at least $nV_h-5$ at every horizon.
+The one-edge prefix from $B$ is $R$ itself, with score zero.
+
+### 205.5. Charged preparations, loops and duration transfer
+
+After every positive prefix ending at $A$, even from a singular prescribed
+Bob start, the row has the form $s\mathbf1+(0,x,y)$ with $0\le x,y\le1$.
+For $R$, the zeroth output is the input minimum and the other outputs lie
+between that minimum and it plus one; $L$ gives a constant row.
+
+Choose a replacement axis with parameters $t,r$ and put
+$$
+ c=1-2(1-t)/3-r\ge(1-t)/3\ge1/18.
+ \tag{205.14}
+$$
+Every critical-minus entry is at least $-2(1-t)/3-r$; hence its actual
+two-edge pair has each output at least $s-1+c$. Replacing the one-edge
+loop, whose output is $(s-1)\mathbf1$, gains at least $c$ componentwise
+and adds one physical edge. Each charged preparation entry is at most
+$-8$, so its pair output on the square row is at most $(s-7)\mathbf1$.
+Replacing any such pair by the chosen critical-minus pair gains at least
+$6$ in every component at the same physical duration two. Every entry's
+original fee $-10$ is retained in this comparison.
+
+For an $A$-to-$A$ word of duration $m$ containing $B$ loops and $P$
+preparation pairs, perform these replacements successively. Every block
+ends at $A$, so the square-row condition remains valid. Monotonicity and
+additive equivariance accumulate the gains: the resulting pure critical
+word has duration $m+B$ and dominates the original output by $cB+6P$.
+Choose the smaller-angle axis $h$ and let $\tau=V_h$. By (205.4),
+$$
+ W(\mathrm{old};S)\le s+\tau m+1/3-(c-\tau)B-6P
+                 \le s+\tau m+1/3.
+ \tag{205.15}
+$$
+For a scalar restriction choose its own axis and its three-column upper
+certificate; the same transfer holds with $\tau=V_i$, while all five
+original preparations remain available.
+
+If $a<b$ and the original word has $N_Y$ Y critical pairs, replacements
+on X preserve that count. The stronger axis-frequency bound gives
+$$
+ W(\mathrm{old};S)\le s+V_Xm+1/3
+       -(b-a)N_Y/3-(c-V_X)B-6P.
+ \tag{205.16}
+$$
+All three penalties are strictly positive per counted block for fixed
+unequal angles. Exchange X,Y if $b<a$.
+
+### 205.6. Original starts, free endpoints and uniform constants
+
+Every physical entry lies in $[-11,2]$ even on the closed cone.
+From Alice start $B$, remove the initial $R$; from start $A$, remove
+the first complete $A$-to-$A$ block, either $L$ or an edge followed by
+$R$. This prefix has length $\ell\le2$, produces a finite square row,
+and has $s\le4$, uniformly for every Bob start. A word too short for
+this block has length one and score at most two. Remove also a possible
+last unmatched $A\to B$ edge of length $d\le1$. Its addition increases
+an upper bound on the terminal minimum by at most two: choose a minimal
+input component, then any of its outgoing edges, all costing at most two.
+The intervening word obeys (205.15). Since $-1/18\le\tau\le0$,
+$$
+ W(w)\le4+\tau(n-\ell-d)+1/3+2
+       \le n\tau+6+1/3+3/18<n\tau+7.
+ \tag{205.17}
+$$
+The short cases also satisfy this bound. The same argument applies to
+each scalar restriction. Taking maxima over whole Alice words and minima
+over the allowed Bob starts preserves these uniform inequalities; taking
+either start free preserves them as well. Together with §205.4 this proves
+(205.2)–(205.3) for the original offline finite game, including odd horizons.
+Only bounded prefix/suffix pieces were removed, so (205.16) retains a
+uniformly bounded boundary term for arbitrary starts and free terminals.
+Any positive asymptotic physical density of its penalized types would
+therefore contradict attainment of $V_X$. This proves the density assertion.
+
+### 205.7. Literal unequal-axis K fixture
+
+Take
+$$
+ a=\sqrt2/2,\quad u=3/5,\qquad
+ b=1/2+\sqrt2/5,\quad v=3/4.
+$$
+Both angles are irrational, distinct elements of $K$, and the fixture
+satisfies all cone inequalities strictly. Exact ordered arithmetic gives
+$$
+ V=V_X=(1-\sqrt2)/12,\qquad V_Y=-\sqrt2/30,\qquad
+ V_X-V_Y=(5-3\sqrt2)/60>0.
+$$
+The last sign follows from $25>18$. The attained physical period is
+$X_+RX_-R$. Both scalar values use these exact same four parameters.
+
+### 205.8. Portable replay, independent review and provenance
+
+The unmodified author [proof](../../../replay/q61-205/proof.txt) and
+[exact checker](../../../replay/q61-205/check_certificate.py) are preserved
+as portable source artifacts. From the repository root run
+`python3 -B replay/q61-205/check_certificate.py` with assertions enabled.
+The checker requires only the Python standard library, imports no prior
+checker or derivation, writes no files and uses no floating arithmetic.
+Its SHA-256 is
+`84288443720bf444b8baf37a90ad61887ff919abd79d8a97858bb00d7a9355a9`;
+the exact author proof SHA-256 is
+`39686c2d49a609fe6dc5e70d961b05684438b49928409c50dfa1810a0b508cc8`.
+The local paths in that original proof record historical provenance;
+the replay has no dependency on those paths.
+
+The replay passes 4,140 exact rational vertex inequalities, including
+540 Bellman checks for all sixty fixed paths, both closed scalar
+certificates, all eight physical eigenperiod edges and all eleven
+physical matrices with their original preparation fees. Closing (205.1)
+gives the product of two triangles with vertices
+$(1/2,1/6),(1/2,1/2),(5/6,5/6)$, hence nine product vertices. Each
+specified path slack is affine, so vertex nonnegativity proves the full
+parameter quantifier. Each eigenperiod update supplies an attaining
+predecessor and all its competitor inequalities. No concave minimum is
+declared bounded above merely from its vertex samples.
+
+The continuation author supplied the upper-angle cone, five-column
+axis-dependent certificate and proof. The Theory writer independently
+checked the analytic all-word induction, componentwise duration transfer,
+all original controls and endpoints, and replayed the exact source.
+A separate writer reconstruction, importing no author code, verified
+540 fixed-path slacks, 540 full native pair minima, 72 physical period
+updates, 1,080 replacement corner component comparisons and 243
+singular-start complete blocks over the nine vertices. The affine
+vertex span has rank five. These finite checks support the displayed
+proof; the all-word and endpoint conclusions follow from its analytic
+induction and bounds.
+
+The original game and open questions belong to Tom Meyerovitch and
+Aidan Young. The base volume and §§182–183,199–204 supply the scalar/reset,
+finite raw-row column and physical-transfer antecedents. The author
+read and reused the prior §204 proof for those conventions and methods;
+that prior theorem is not presented as new here. The captured original
+arXiv v1 HTML was checked at the whole-walk finite game and Q6.1, without
+claiming a live latest-version or exhaustive priority check. The author's
+bounded discovery inspection is not an upper-bound proof. This addition
+is ordinary mathematics with exact finite replay, without Lean/kernel
+acceptance. General exact optimization for unequal-axis quadruples
+outside the proved regimes, profitable mixing there, general K membership
+in Q6.1 and Question 6.2 remain unresolved.
+

@@ -1,0 +1,27 @@
+### 205.6. Original starts, free endpoints and uniform constants
+
+Every physical entry lies in $[-11,2]$ even on the closed cone.
+From Alice start $B$, remove the initial $R$; from start $A$, remove
+the first complete $A$-to-$A$ block, either $L$ or an edge followed by
+$R$. This prefix has length $\ell\le2$, produces a finite square row,
+and has $s\le4$, uniformly for every Bob start. A word too short for
+this block has length one and score at most two. Remove also a possible
+last unmatched $A\to B$ edge of length $d\le1$. Its addition increases
+an upper bound on the terminal minimum by at most two: choose a minimal
+input component, then any of its outgoing edges, all costing at most two.
+The intervening word obeys (205.15). Since $-1/18\le\tau\le0$,
+$$
+ W(w)\le4+\tau(n-\ell-d)+1/3+2
+       \le n\tau+6+1/3+3/18<n\tau+7.
+ \tag{205.17}
+$$
+The short cases also satisfy this bound. The same argument applies to
+each scalar restriction. Taking maxima over whole Alice words and minima
+over the allowed Bob starts preserves these uniform inequalities; taking
+either start free preserves them as well. Together with §205.4 this proves
+(205.2)–(205.3) for the original offline finite game, including odd horizons.
+Only bounded prefix/suffix pieces were removed, so (205.16) retains a
+uniformly bounded boundary term for arbitrary starts and free terminals.
+Any positive asymptotic physical density of its penalized types would
+therefore contradict attainment of $V_X$. This proves the density assertion.
+

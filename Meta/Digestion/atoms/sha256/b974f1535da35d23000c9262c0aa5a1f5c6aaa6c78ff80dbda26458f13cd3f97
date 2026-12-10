@@ -1,0 +1,16 @@
+### 205.7. Literal unequal-axis K fixture
+
+Take
+$$
+ a=\sqrt2/2,\quad u=3/5,\qquad
+ b=1/2+\sqrt2/5,\quad v=3/4.
+$$
+Both angles are irrational, distinct elements of $K$, and the fixture
+satisfies all cone inequalities strictly. Exact ordered arithmetic gives
+$$
+ V=V_X=(1-\sqrt2)/12,\qquad V_Y=-\sqrt2/30,\qquad
+ V_X-V_Y=(5-3\sqrt2)/60>0.
+$$
+The last sign follows from $25>18$. The attained physical period is
+$X_+RX_-R$. Both scalar values use these exact same four parameters.
+
