@@ -4386,3 +4386,162 @@ Spherical residue quadrature is classical: Gustafsson–Tkachev, [arXiv:1101.079
 The accompanying `replay.py` checks exact residue, covariance, radial-degree and divisor identities, and small numerical spherical/contact and discrete score fixtures. These supplement the proof. Numerical scalar fixtures do not certify an inverse-chart radius or physical admissibility. The result evaluates precisely (100.4) and its transferred class. It supplies neither the unrestricted testing optimum, a whole-power-mixture coefficient, a spectral intersection rebuilt from cut states, nor a conditional edge kernel on $|\eta|=O(n^{-1/2})$. A merely leading planar centering need not have the law (101.5) throughout (101.1). This is ordinary mathematics, with no Lean/kernel or official-acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 102. Exponentially small positive spectrum at the spherical contact
+
+**Theorem 102.1 (Gaussian mass in the small positive spectrum).**
+Use the original physical family, exact entropy roots, and two aligned-axis
+split of Theorems 98.1, 100.1 and 101.1. Fix an admissible $c$ for which
+Theorem 98.1 applies and $S_c<J_c$. This includes all sufficiently large
+fixed $c$, since $S_c=O(c)$ by (98.4) and Corollary 98.2, and $J_c$ has positive
+quadratic leading coefficient by (100.7). Put $M_m=mh_m^2$. For each fixed
+$s\in\mathbb R$, use $R'_m=\bar R_m+\sqrt m\,s$ with the exact centering
+(101.3). In every original Schur block let $P_{j,m}$ project onto the
+alternative-$j$ occupation numbers below $K_j(C,R'_m)$ of (100.4).
+Include the original multiplicities and take the direct sums over all
+blocks. For
+$$
+ A_m=P_{1,m}+P_{2,m},\qquad
+ 0<\lambda<\delta(J_c-S_c),
+$$
+the three spectral masses have limits
+$$
+\begin{aligned}
+ \operatorname{Tr}\rho^{\otimes m}1_{\{0\}}(A_m)
+   &\longrightarrow 1-\Phi(s/\sigma_{\mathrm{hard},c}),\\
+ \operatorname{Tr}\rho^{\otimes m}1_{(0,\exp(-\lambda M_m)]}(A_m)
+   &\longrightarrow \Phi(s/\sigma_{\mathrm{hard},c}),\\
+ \operatorname{Tr}\rho^{\otimes m}1_{(\exp(-\lambda M_m),\infty)}(A_m)
+   &\longrightarrow 0 .
+\end{aligned}
+\tag{102.1}
+$$
+Here $\sigma_{\mathrm{hard},c}$ is exactly (101.4). Both actual cut nulls
+from (100.26) have the same three limits. For them the forbidden
+projections can also use $R'_m+CmB_m$, the defining transfer shift of
+Theorem 101.1. Within any block the small positive spectrum in (102.1) consists
+of eigenvalues $1-\sigma$ with $\sigma\in[1-\exp(-\lambda M_m),1)$ a
+nontrivial singular value between the two forbidden subspaces.
+
+**Proof.** Set $\rho_m=\rho^{\otimes m}$ and let $W_m$ be the block-scalar
+operator with eigenvalue $p_{C,0}/v_{l,r}$ on the whole block, as in
+(97.1). Its tensor multiplicity is the original one, so that
+$\rho_m\preceq W_m$. In the forbidden subspace of alternative $j$, each
+individual eigenvalue of $\tau_{j,m}^{\otimes m}$ is at least the
+corresponding scalar $e^{-R'_m}W_m/(m+1)$, by (97.1) and (100.4). Thus
+$$
+ \tau_{j,m}^{\otimes m}\succeq
+ \frac{e^{-R'_m}}{m+1}W_mP_{j,m},\qquad j=1,2.
+\tag{102.2}
+$$
+All factors on the right commute, since $W_m$ is central in this block
+decomposition. If the integer cutoff exceeds the block degree, the
+same inequality holds on the whole block. An empty forbidden subspace
+gives zero on that block.
+
+Choose $\zeta$ with $S_c<\zeta<J_c-\lambda/\delta$ and put
+$R_m=mI-\delta\zeta M_m$. The actual two-batch occupation test of §98,
+accepting on both score inequalities at $R_m$, gives an effect $U_m$ with
+$$
+ 0\preceq U_m\preceq I,\quad
+ \operatorname{Tr}\tau_{j,m}^{\otimes m}U_m\le e^{-R_m}
+ \quad(j=1,2),\qquad
+ \operatorname{Tr}\rho_m U_m\longrightarrow 1.
+\tag{102.3}
+$$
+Indeed both likelihood scores equal
+$mI-\delta S_cM_m+o_{\mathbb P}(M_m)$ by (98.10) and (98.5). Their
+difference from $R_m$ is asymptotically a positive multiple of $M_m$
+in probability.
+The likelihood threshold guarantees the cost separately for each
+original alternative. The same split with its threshold shifted by a
+sufficient $CmB_m$ satisfies both actual cut costs and has the same
+acceptance under both actual cut nulls by (100.26).
+
+For any feasible effect at $R_m$, (102.2) implies
+$$
+ \operatorname{Tr} W_m A_m U_m\le
+ 2(m+1)e^{-(R_m-R'_m)}.
+\tag{102.4}
+$$
+Write $D_m=1_{(\exp(-\lambda M_m),\infty)}(A_m)$. Spectral calculus
+gives $D_m\preceq e^{\lambda M_m}A_m$. Centrality of $W_m$ and
+$\rho_m\preceq W_m$ therefore imply
+$$
+ \operatorname{Tr}\rho_mD_mU_mD_m
+ \le \operatorname{Tr}W_mD_m U_m
+ \le 2(m+1)e^{\lambda M_m-(R_m-R'_m)}
+ \longrightarrow0 .
+\tag{102.5}
+$$
+Here $R_m-R'_m=\delta(J_c-\zeta)M_m+o(M_m)$ by (101.3) and
+$\sqrt m=o(M_m)$, so the strict difference absorbs the prefactor.
+Splitting $\sqrt{U_m}\sqrt{\rho_m}$ through $D_m$ and $I-D_m$ and
+applying the Hilbert–Schmidt triangle inequality yields
+$$
+ \sqrt{\operatorname{Tr}\rho_mU_m}
+ \le \sqrt{\operatorname{Tr}\rho_mD_mU_mD_m}
+      +\sqrt{\operatorname{Tr}\rho_m(I-D_m)} .
+$$
+Equations (102.3) and (102.5) thus prove the third limit in (102.1).
+The kernel projection of $A_m$ is exactly the hard intersection
+$T_m(R'_m)$ in (100.4). Theorem 101.1 gives its stated Gaussian limit.
+Subtracting both spectral masses from one gives the remaining line.
+
+The same argument permits a deterministic $O(mB_m)$ shift in $R'_m$:
+it is $o(\sqrt m)$ by (100.26), so the hard rejection limit follows by
+nesting between any fixed neighboring Gaussian thresholds. The
+exponential margin in (102.5) persists. Each spectral projector is
+an effect. The trace-distance estimate (100.26) transfers every
+uncut null spectral mass to each actual cut null separately.
+
+For the last claim, choose orthonormal columns in the two forbidden
+subspaces and take their concatenation $C$. The nonzero eigenvalues
+of $CC^*=A_m$ are those of $C^*C$. The latter has identity diagonal
+blocks and off-diagonal block equal to the overlap matrix. Singular
+value decomposition gives $1+\sigma$ and $1-\sigma$ for each paired
+singular value, with additional eigenvalues one in any excess
+dimension. Hence a positive eigenvalue below one comes from
+$0<\sigma<1$. This uses the true finite-spin overlap, including all
+physical scalar sectors through (102.2). $\square$
+
+**Corollary 102.2 (A feasible spectral test of the arithmetic mixture).**
+Let $S_m=(\tau_{1,m}^{\otimes m}+\tau_{2,m}^{\otimes m})/2$ and
+$G_m=W_m^{-1/2}S_m W_m^{-1/2}$. At the same threshold $R'_m$, the
+projection
+$$
+ V_m=1_{\{G_m\le e^{-R'_m}/[2(m+1)]\}}
+\tag{102.6}
+$$
+costs at most $e^{-R'_m}$ under each original alternative at every
+finite $m$, and its null acceptance tends to one. Use internal
+threshold $R'_m+CmB_m$ in (102.6) for the actual cut experiment.
+Both actual cost bounds hold at the announced threshold $R'_m$, and
+acceptance tends to one under each of its two actual cut nulls.
+
+**Proof.** The weight $W_m$ commutes with $S_m$ and has trace at most
+$m+1$. Indeed a block contributes $(d+1)p_{C,0}$, and
+$\sum_C p_{C,0}\le1$ by (97.1). On $V_m$ the compression of $S_m$ is
+bounded above by $e^{-R'_m}W_m/[2(m+1)]$. Its cost under the mixture
+is therefore at most $e^{-R'_m}/2$, and each individual cost is at
+most twice the mixture cost. On the orthogonal complement $D_m=I-V_m$
+the spectral inequality is the opposite. It gives
+$$
+ \operatorname{Tr}\rho_m D_m U_m D_m
+ \le 2(m+1)e^{R'_m}\operatorname{Tr}S_m U_m
+ \le 2(m+1)e^{-(R_m-R'_m)} .
+$$
+Use (102.3) and the same Hilbert–Schmidt split to obtain
+$\operatorname{Tr}\rho_m V_m\to1$. Both estimates permit the indicated
+shift, and (100.26) transfers the shifted test to the two full cut
+alternatives and nulls. $\square$
+
+The rank-one principal-angle formula in preceding-volume §77 gives a
+smallest-angle extremum. The present proof gives the spectral mass
+under each actual null, using the split testing attainment in §98 and
+the hard contact law in §101. The same comparison attains unit
+arithmetic-mixture spectral acceptance at the hard contact thresholds.
+The spectrum near the unrestricted transition and the unrestricted
+testing coefficient remain open.
+
+## 追加锚（本行以下为增补区）

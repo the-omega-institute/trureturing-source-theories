@@ -1,0 +1,39 @@
+**Corollary 102.2 (A feasible spectral test of the arithmetic mixture).**
+Let $S_m=(\tau_{1,m}^{\otimes m}+\tau_{2,m}^{\otimes m})/2$ and
+$G_m=W_m^{-1/2}S_m W_m^{-1/2}$. At the same threshold $R'_m$, the
+projection
+$$
+ V_m=1_{\{G_m\le e^{-R'_m}/[2(m+1)]\}}
+\tag{102.6}
+$$
+costs at most $e^{-R'_m}$ under each original alternative at every
+finite $m$, and its null acceptance tends to one. Use internal
+threshold $R'_m+CmB_m$ in (102.6) for the actual cut experiment.
+Both actual cost bounds hold at the announced threshold $R'_m$, and
+acceptance tends to one under each of its two actual cut nulls.
+
+**Proof.** The weight $W_m$ commutes with $S_m$ and has trace at most
+$m+1$. Indeed a block contributes $(d+1)p_{C,0}$, and
+$\sum_C p_{C,0}\le1$ by (97.1). On $V_m$ the compression of $S_m$ is
+bounded above by $e^{-R'_m}W_m/[2(m+1)]$. Its cost under the mixture
+is therefore at most $e^{-R'_m}/2$, and each individual cost is at
+most twice the mixture cost. On the orthogonal complement $D_m=I-V_m$
+the spectral inequality is the opposite. It gives
+$$
+ \operatorname{Tr}\rho_m D_m U_m D_m
+ \le 2(m+1)e^{R'_m}\operatorname{Tr}S_m U_m
+ \le 2(m+1)e^{-(R_m-R'_m)} .
+$$
+Use (102.3) and the same Hilbert–Schmidt split to obtain
+$\operatorname{Tr}\rho_m V_m\to1$. Both estimates permit the indicated
+shift, and (100.26) transfers the shifted test to the two full cut
+alternatives and nulls. $\square$
+
+The rank-one principal-angle formula in preceding-volume §77 gives a
+smallest-angle extremum. The present proof gives the spectral mass
+under each actual null, using the split testing attainment in §98 and
+the hard contact law in §101. The same comparison attains unit
+arithmetic-mixture spectral acceptance at the hard contact thresholds.
+The spectrum near the unrestricted transition and the unrestricted
+testing coefficient remain open.
+
