@@ -1,0 +1,29 @@
+**Theorem 1132.1 (Every balanced pair and a uniform adjacent ratio strip).** The weight (1132.1) satisfies
+
+$$
+q_p(D)\le\operatorname{Tr}\mathcal A_pD^2\quad(D=D^*),\qquad
+q_{xx}(Z)\le x\operatorname{Tr}\mathcal A_p(ZZ^*+Z^*Z)\quad(x>0,\ Z\in M_2(\mathbb C))
+\tag{1132.3}
+$$
+
+for every faithful $p$, including $r=0$, and every coherence phase. For $0<r<1$ the normalized balanced gap is positive definite except at $\omega=0$, where exactly its two cross coordinates have zero eigenvalue.
+
+For every $I=[r_0,r_1]\subset(0,1)$ there are $\varepsilon_I,c_I>0$ such that, for $x+y=1$, $\eta=\log(x/y)$, every orientation and $|\eta|\le\varepsilon_I$, the exact full complex pair gap satisfies
+
+$$
+\mathcal M(r,\omega,\eta)\succeq c_I\bigl[\sin^2(\omega/2)+\eta^2\bigr]I_4.
+\tag{1132.4}
+$$
+
+In particular the pair budget with $x\ne y$ in (1129.5) holds on this strip. For every $R<1$ there is also $\varepsilon(R)>0$ such that both budgets hold simultaneously at all $0\le r\le R$, every orientation and phase, and $|\log(x/y)|\le\varepsilon(R)$, without an asserted positive uniform matrix gap at $r=0$.
+
+Consequently, for each fixed finite faithful environmental density $\tau$, every admissible physical tangent of Theorem 1128.1 obeys
+
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+\|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},
+\tag{1132.5}
+$$
+
+whenever either $\tau=I_n/n$ and $p$ is any faithful qubit, or $r\in I$ and $\log(\lambda_{\max}(\tau)/\lambda_{\min}(\tau))\le\varepsilon_I$. The latter condition may instead use $0\le r\le R$ and $\varepsilon(R)$. Environment dimension is arbitrary and finite. These are bounds for the physical Hessian with both original marginal constraints, and for its pointwise limiting actual ratio. They do not assert a nonlinear universal bound on $C(2)$.
+
