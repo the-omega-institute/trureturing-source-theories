@@ -1,0 +1,188 @@
+**Theorem 1106.1 (Exact physical roof and sharp fixed-reference score).** Fix
+
+$$
+B=\frac{I+rX}{2},\qquad A=\frac{I+rX+yY+wZ}{2},\qquad
+0<r<1,\quad y,w\in\mathbb R,\quad r^2+y^2+w^2\le1.
+$$
+
+For any $0\le m<1$, take an arbitrary finite original law
+
+$$
+\pi_j>0,\qquad \sum_j\pi_j=1,\qquad |z_j|=1,\qquad
+\sum_j\pi_jz_j=m,\qquad V_z=\operatorname{diag}(1,z).
+$$
+
+In environment-first order, the original states, retained marginals and ordinary Petz return are
+
+$$
+\begin{aligned}
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,&
+\sigma_\pi&=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,&
+\mathcal N&=\operatorname{Tr}_E,\\
+P&=\Phi_m(A)=\frac{I+mrX+myY+wZ}{2},&
+Q&=\Phi_m(B)=\frac{I+mrX}{2}>0,\\
+L&=Q^{-1/2}PQ^{-1/2},&
+T_z&=\sqrt B\,V_z^*LV_z\sqrt B,&
+Y_\pi&=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+\end{aligned}
+\tag{1106.1}
+$$
+
+Both original environmental marginals are $\operatorname{diag}(\pi_j)$. Define
+
+$$
+\Delta=D(\rho_\pi\Vert\sigma_\pi)-D(P\Vert Q)
+      =D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\|\rho_\pi-Y_\pi\|_1
+      =\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+Set
+
+$$
+\gamma=\sqrt{1-r^2},\quad \eta=\sqrt{1-m^2r^2},\quad
+s=1-m^2,\quad C=1+m^2-\frac{2m^2\gamma}{\eta},\quad
+D=1-\frac{\gamma}{\eta},\quad
+h(u)=\frac{\operatorname{atanh}u}{u},\quad h(0)=1,
+$$
+
+and write
+
+$$
+\alpha=h(r)-m^2h(mr)>0,\qquad \beta=h(r)-h(mr)>0.
+$$
+
+Then
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2=Cy^2+D^2w^2,\qquad
+2\Delta\ge\alpha y^2+\beta w^2.\ }
+\tag{1106.2}
+$$
+
+The two original phases $m\pm i\sqrt{s}$ with weights $1/2$ attain the roof, including $m=0$ and $yw\ne0$. At each fixed $r,m$, the exact score supremum over the nonzero source displacements and all original finite laws is
+
+$$
+\boxed{\ K(r,m)=
+\sup_{\substack{0<y^2+w^2\le1-r^2\\\pi\ \mathrm{as\ above}}}
+\frac{e(\pi)^2}{\Delta}
+=\max\left\{\frac{2C}{\alpha},\frac{2D^2}{\beta}\right\}\le4.\ }
+\tag{1106.3}
+$$
+
+The same supremum holds if $A$ is required to be faithful and both $y,w$ are required to be nonzero. The loss is finite and is zero precisely at $y=w=0$. The supremum over $r,m$ equals four, even under these faithful simultaneous-displacement requirements.
+
+Every return in (1106.1) retains its actual branch trace. Its actual marginals are
+
+$$
+\operatorname{Tr}_E Y_\pi=\sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*,\qquad
+\operatorname{Tr}_S Y_\pi=\operatorname{diag}(\pi_j\operatorname{Tr}T_{z_j}).
+\tag{1106.4}
+$$
+
+The phase-law maximum permits the original environmental law to vary between experiments. A prescribed law remains subject to its own phases and weights.
+
+*Proof of the physical roof.* The positive square-root identities are
+
+$$
+\sqrt B=\frac{(1+\gamma)I+rX}{2\sqrt{1+\gamma}},\qquad
+Q^{-1/2}=\frac{(1+\eta)I-mrX}{\eta\sqrt{1+\eta}},
+$$
+
+$$
+\begin{aligned}
+Q^{-1/2}YQ^{-1/2}&=2Y/\eta,&
+Q^{-1/2}ZQ^{-1/2}&=2Z/\eta,\\
+\sqrt B X\sqrt B&=(rI+X)/2,&
+\sqrt B Y\sqrt B&=\gamma Y/2,&
+\sqrt B Z\sqrt B&=\gamma Z/2.
+\end{aligned}
+$$
+
+Since $P-Q=(myY+wZ)/2$, the branch residual vanishes at zero displacement. For $z=u+iv$ the identity $V_z^*YV_z=uY+vX$ gives exactly
+
+$$
+A-T_z=\frac{\tau_z I+\mathbf q_z\cdot\boldsymbol\sigma}{2},\qquad
+\tau_z=-\frac{mryv}{\eta},\qquad
+\mathbf q_z=\left(-\frac{myv}{\eta},\;
+y\left(1-\frac{m\gamma u}{\eta}\right),\;Dw\right).
+\tag{1106.5}
+$$
+
+In particular,
+
+$$
+\operatorname{Tr}T_z=1+\frac{mryv}{\eta},\qquad
+\sum_j\pi_j\operatorname{Tr}T_{z_j}=1.
+$$
+
+All $T_z$ are positive, because they are congruences of $L\ge0$. The source constraint even gives $P>0$ here: its squared radius is at most $1-sr^2<1$. To check the full norm without discarding the trace, observe
+
+$$
+|\mathbf q_z|^2-\tau_z^2
+=\frac{\gamma^2m^2y^2v^2}{\eta^2}
+ +y^2\left(1-\frac{m\gamma u}{\eta}\right)^2+D^2w^2\ge0.
+\tag{1106.6}
+$$
+
+Thus $\det(A-T_z)\le0$ and $\|A-T_z\|_1=|\mathbf q_z|$. This directly verifies the inherited finite-reference determinant mechanism of §1097 on this disk.
+
+Use $\mathbb Eu=m$, $\mathbb Ev=0$ and $\operatorname{Var}(u)+\mathbb Ev^2=s$. Exact expansion gives
+
+$$
+\begin{aligned}
+\mathbb E|\mathbf q_z|^2
+&=y^2\left[\left(1-\frac{m^2\gamma}{\eta}\right)^2
+ +\frac{m^2}{\eta^2}\bigl(\gamma^2\operatorname{Var}(u)+\mathbb Ev^2\bigr)\right]+D^2w^2\\
+&=Cy^2+D^2w^2-\frac{m^2r^2y^2}{\eta^2}\operatorname{Var}(u).
+\end{aligned}
+$$
+
+Cauchy–Schwarz proves the upper roof. For the fair phases, $u=m$ and $v^2=s$ in both branches, so the variance vanishes and both branch norms coincide. Both inequalities are equalities. This is the closed-form specialization of §1097's general circle roof. $\square$
+
+*Proof of the entropy inequality and fixed-reference optimum.* Let $f$ be the negative binary entropy in XVIII Theorem 1078.1, and put
+
+$$
+G(v)=f(\sqrt v),\qquad H(v)=h(\sqrt v)
+=\sum_{j=0}^{\infty}\frac{v^j}{2j+1},\qquad G'(v)=H(v)/2.
+$$
+
+The entropy gradients at $B$ and $Q$ have only an $X$ component. The Bregman linear term of XVIII Theorem 1078.1 therefore vanishes on $A-B=(yY+wZ)/2$. With $Y_0=y^2$, $W_0=w^2$, the actual loss is exactly
+
+$$
+\begin{aligned}
+\Psi(Y_0,W_0)
+={}&G(r^2+Y_0+W_0)-G(m^2r^2+m^2Y_0+W_0)\\
+ &-G(r^2)+G(m^2r^2).
+\end{aligned}
+\tag{1106.7}
+$$
+
+For an interior source, along the segment $(\lambda Y_0,\lambda W_0)$ define
+
+$$
+a_\lambda=r^2+\lambda(Y_0+W_0),\qquad
+b_\lambda=m^2r^2+\lambda(m^2Y_0+W_0).
+$$
+
+Then $a_\lambda\ge b_\lambda$, and the positive series for $H$ gives $H'(a_\lambda)\ge H'(b_\lambda)\ge0$. The two partial derivatives are
+
+$$
+2\Psi_Y=H(a_\lambda)-m^2H(b_\lambda),\qquad
+2\Psi_W=H(a_\lambda)-H(b_\lambda).
+$$
+
+Their derivatives with respect to $\lambda$ are, respectively,
+
+$$
+(Y_0+W_0)H'(a_\lambda)-m^2(m^2Y_0+W_0)H'(b_\lambda)\ge0,
+$$
+
+$$
+(Y_0+W_0)H'(a_\lambda)-(m^2Y_0+W_0)H'(b_\lambda)\ge0.
+$$
+
+Integrating the gradient along the segment proves $2\Delta\ge\alpha y^2+\beta w^2$. Continuity of $f$ gives the same inequality when $A$ is pure. Both coefficients are strictly positive, because $r>0$ and $m<1$. This also proves the zero-loss assertion.
+
+Combining this supporting quadratic with the roof gives the upper bound in (1106.3). On each displacement axis, take its nonzero coordinate to zero at fixed $r,m$ and use the fair phases. Differentiability of (1106.7) at the reference gives the corresponding quotient $2C/\alpha$ or $2D^2/\beta$. These paths are faithful. To require both coordinates to be nonzero, choose the other coordinate of smaller order along the maximizing axis. The same limit proves the stated supremum. Finally, XIX §1085 gives $C\le2\alpha$. The following population estimate gives $2D^2/\beta<3/2$, proving the uniform four bound. $\square$
+

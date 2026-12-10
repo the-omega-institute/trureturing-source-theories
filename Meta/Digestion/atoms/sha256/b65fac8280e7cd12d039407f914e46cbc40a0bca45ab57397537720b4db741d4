@@ -1,0 +1,23 @@
+**Exact finite check.** A faithful simultaneous-displacement fixture is
+
+$$
+r=\frac35,\quad m=\frac{25}{39},\quad y=\frac15,\quad w=\frac14,
+\quad \gamma=\frac45,\quad \eta=\frac{12}{13},\quad
+z_\pm=\frac{25\pm8i\sqrt{14}}{39},\quad \pi_\pm=\frac12.
+$$
+
+Here $r^2+y^2+w^2<1$. Its original retained and environmental marginals are exactly those in (1106.1). The two return traces are
+
+$$
+\operatorname{Tr}T_{z_\pm}=1\pm\frac{2\sqrt{14}}{117}.
+$$
+
+Both branches have the same squared full trace norm
+
+$$
+Cy^2+D^2w^2=\frac{13259}{456300},\qquad
+\det A=\frac{43}{320},\quad \det B=\frac4{25}.
+$$
+
+Their original-weighted returned traces sum to one. The companion exact replay checks these statements by multiplying the positive square roots and the original return matrices, and independently evaluates the whole-state ordinary Petz formula for partial trace. It verifies both original environmental marginals, both retained marginals and the actual returned marginals. It also checks the generic identities (1106.5)–(1106.6), the exact second-moment deficit and the positive coefficients in (1106.9).
+

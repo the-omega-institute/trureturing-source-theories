@@ -1,0 +1,26 @@
+**Proposition 1106.4 (Sharp four for real sources with $|u|\ge r$).** In the same physical experiment, take $A=(I+uX+wZ)/2$ with $u^2+w^2\le1$ and $|u|\ge r$. Then the all-law maximum obeys $E^2\le4\Delta$. Its loss-normalized supremum is four even over faithful sources with $w\ne0$.
+
+Set $d=(u-r)/\eta^2$ and $c=Dw$. Combining the $w=0$ branch formula of (1104.2) with the $Z$ displacement in (1106.5) gives the affine residual Bloch coefficients
+$$
+a=(d,0,c),\qquad b_1=(-md,0,0),\qquad b_2=(0,m\gamma d,0).
+$$
+The signed Gram matrix of Theorem 1097.1 has $Y$ eigenvalue $m^2\gamma^2d^2$ and the block
+$$
+\begin{pmatrix}
+ -sd^2 & -dc\\
+ -dc&-c^2
+\end{pmatrix}.
+$$
+The larger eigenvalue $\lambda\ge0$ of this block satisfies $\lambda(\lambda+sd^2+c^2)=m^2d^2c^2$, giving $s\lambda\le m^2c^2$. The case $d=0$ follows directly from $\lambda=0$. The circle formula gives
+$$
+ E^2=s^2d^2+c^2+s\max(m^2\gamma^2d^2,\lambda)
+ \le s\eta^2 d^2+(1+m^2)c^2.
+$$
+The first term is the exact $w=0$ roof of Theorem 1104.1 and is bounded by $4\Delta(u,0)$. The reference gradient in the actual Bregman loss has zero $Z$ component. Thus, with $H(v)=h(\sqrt v)$,
+$$
+ \Delta(u,w)-\Delta(u,0)
+ =\frac12\int_0^{w^2}[H(u^2+t)-H(m^2u^2+t)]\,dt
+ \ge\frac{w^2}2[h(r)-h(mr)].
+$$
+Here $H'$ is nonnegative and nondecreasing, and the power series for $h(v)-h(mv)$ is nondecreasing in $v\ge0$. Proposition 1106.2 gives $2D^2\le\frac32[h(r)-h(mr)]$, so $(1+m^2)c^2$ is bounded by three times this loss increment. The result extends to pure sources by continuity. For sharpness use the faithful examples with $u=-r$ and $w=0$ from Theorem 1104.1 at zero reference population displacement. Their ratio tends to four by taking $m\uparrow1$ at fixed $r$ and then $r\uparrow1$. At each selected finite pair one may perturb $w$ to a sufficiently small nonzero value since the reference is faithful, the loss is positive and the ratio is continuous. Exact rational matrix replay at $(r,m)=(3/5,25/39)$ checks the supplemental affine identities including the branch trace. $\square$
+

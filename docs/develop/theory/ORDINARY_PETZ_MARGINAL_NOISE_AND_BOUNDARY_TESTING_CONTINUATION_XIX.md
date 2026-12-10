@@ -3925,3 +3925,337 @@ The minimum uses phases $1,-1$ with weights $32/39,7/39$, and the maximum uses $
 The lower-envelope proof and fixture are ordinary mathematical arguments, independently replayed with exact symbolic algebra and supplementary numerical checks. The upper envelope, determinant mechanism and physical Helstrom interpretation retain their attribution to §1097; no unrestricted ordinary-Petz coefficient or fixed-environment compression theorem is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 1106. Sharp population and phase disk at an equatorial nondiagonal reference
+
+Use natural logarithms, unhalved trace norms and the standard Pauli matrices, with $Y_{01}=-i$. The read-only Theory source for this section is commit `4b377cb8d7a324708a75c71b8180b118f9c814d3`. The physical experiment is the original phase-flag partial trace of §§1097 and 1104–1105. The new source disk fixes the real coherence at its reference value and allows independent imaginary coherence and population displacement.
+
+**Theorem 1106.1 (Exact physical roof and sharp fixed-reference score).** Fix
+
+$$
+B=\frac{I+rX}{2},\qquad A=\frac{I+rX+yY+wZ}{2},\qquad
+0<r<1,\quad y,w\in\mathbb R,\quad r^2+y^2+w^2\le1.
+$$
+
+For any $0\le m<1$, take an arbitrary finite original law
+
+$$
+\pi_j>0,\qquad \sum_j\pi_j=1,\qquad |z_j|=1,\qquad
+\sum_j\pi_jz_j=m,\qquad V_z=\operatorname{diag}(1,z).
+$$
+
+In environment-first order, the original states, retained marginals and ordinary Petz return are
+
+$$
+\begin{aligned}
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,&
+\sigma_\pi&=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,&
+\mathcal N&=\operatorname{Tr}_E,\\
+P&=\Phi_m(A)=\frac{I+mrX+myY+wZ}{2},&
+Q&=\Phi_m(B)=\frac{I+mrX}{2}>0,\\
+L&=Q^{-1/2}PQ^{-1/2},&
+T_z&=\sqrt B\,V_z^*LV_z\sqrt B,&
+Y_\pi&=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+\end{aligned}
+\tag{1106.1}
+$$
+
+Both original environmental marginals are $\operatorname{diag}(\pi_j)$. Define
+
+$$
+\Delta=D(\rho_\pi\Vert\sigma_\pi)-D(P\Vert Q)
+      =D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\|\rho_\pi-Y_\pi\|_1
+      =\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+Set
+
+$$
+\gamma=\sqrt{1-r^2},\quad \eta=\sqrt{1-m^2r^2},\quad
+s=1-m^2,\quad C=1+m^2-\frac{2m^2\gamma}{\eta},\quad
+D=1-\frac{\gamma}{\eta},\quad
+h(u)=\frac{\operatorname{atanh}u}{u},\quad h(0)=1,
+$$
+
+and write
+
+$$
+\alpha=h(r)-m^2h(mr)>0,\qquad \beta=h(r)-h(mr)>0.
+$$
+
+Then
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2=Cy^2+D^2w^2,\qquad
+2\Delta\ge\alpha y^2+\beta w^2.\ }
+\tag{1106.2}
+$$
+
+The two original phases $m\pm i\sqrt{s}$ with weights $1/2$ attain the roof, including $m=0$ and $yw\ne0$. At each fixed $r,m$, the exact score supremum over the nonzero source displacements and all original finite laws is
+
+$$
+\boxed{\ K(r,m)=
+\sup_{\substack{0<y^2+w^2\le1-r^2\\\pi\ \mathrm{as\ above}}}
+\frac{e(\pi)^2}{\Delta}
+=\max\left\{\frac{2C}{\alpha},\frac{2D^2}{\beta}\right\}\le4.\ }
+\tag{1106.3}
+$$
+
+The same supremum holds if $A$ is required to be faithful and both $y,w$ are required to be nonzero. The loss is finite and is zero precisely at $y=w=0$. The supremum over $r,m$ equals four, even under these faithful simultaneous-displacement requirements.
+
+Every return in (1106.1) retains its actual branch trace. Its actual marginals are
+
+$$
+\operatorname{Tr}_E Y_\pi=\sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*,\qquad
+\operatorname{Tr}_S Y_\pi=\operatorname{diag}(\pi_j\operatorname{Tr}T_{z_j}).
+\tag{1106.4}
+$$
+
+The phase-law maximum permits the original environmental law to vary between experiments. A prescribed law remains subject to its own phases and weights.
+
+*Proof of the physical roof.* The positive square-root identities are
+
+$$
+\sqrt B=\frac{(1+\gamma)I+rX}{2\sqrt{1+\gamma}},\qquad
+Q^{-1/2}=\frac{(1+\eta)I-mrX}{\eta\sqrt{1+\eta}},
+$$
+
+$$
+\begin{aligned}
+Q^{-1/2}YQ^{-1/2}&=2Y/\eta,&
+Q^{-1/2}ZQ^{-1/2}&=2Z/\eta,\\
+\sqrt B X\sqrt B&=(rI+X)/2,&
+\sqrt B Y\sqrt B&=\gamma Y/2,&
+\sqrt B Z\sqrt B&=\gamma Z/2.
+\end{aligned}
+$$
+
+Since $P-Q=(myY+wZ)/2$, the branch residual vanishes at zero displacement. For $z=u+iv$ the identity $V_z^*YV_z=uY+vX$ gives exactly
+
+$$
+A-T_z=\frac{\tau_z I+\mathbf q_z\cdot\boldsymbol\sigma}{2},\qquad
+\tau_z=-\frac{mryv}{\eta},\qquad
+\mathbf q_z=\left(-\frac{myv}{\eta},\;
+y\left(1-\frac{m\gamma u}{\eta}\right),\;Dw\right).
+\tag{1106.5}
+$$
+
+In particular,
+
+$$
+\operatorname{Tr}T_z=1+\frac{mryv}{\eta},\qquad
+\sum_j\pi_j\operatorname{Tr}T_{z_j}=1.
+$$
+
+All $T_z$ are positive, because they are congruences of $L\ge0$. The source constraint even gives $P>0$ here: its squared radius is at most $1-sr^2<1$. To check the full norm without discarding the trace, observe
+
+$$
+|\mathbf q_z|^2-\tau_z^2
+=\frac{\gamma^2m^2y^2v^2}{\eta^2}
+ +y^2\left(1-\frac{m\gamma u}{\eta}\right)^2+D^2w^2\ge0.
+\tag{1106.6}
+$$
+
+Thus $\det(A-T_z)\le0$ and $\|A-T_z\|_1=|\mathbf q_z|$. This directly verifies the inherited finite-reference determinant mechanism of §1097 on this disk.
+
+Use $\mathbb Eu=m$, $\mathbb Ev=0$ and $\operatorname{Var}(u)+\mathbb Ev^2=s$. Exact expansion gives
+
+$$
+\begin{aligned}
+\mathbb E|\mathbf q_z|^2
+&=y^2\left[\left(1-\frac{m^2\gamma}{\eta}\right)^2
+ +\frac{m^2}{\eta^2}\bigl(\gamma^2\operatorname{Var}(u)+\mathbb Ev^2\bigr)\right]+D^2w^2\\
+&=Cy^2+D^2w^2-\frac{m^2r^2y^2}{\eta^2}\operatorname{Var}(u).
+\end{aligned}
+$$
+
+Cauchy–Schwarz proves the upper roof. For the fair phases, $u=m$ and $v^2=s$ in both branches, so the variance vanishes and both branch norms coincide. Both inequalities are equalities. This is the closed-form specialization of §1097's general circle roof. $\square$
+
+*Proof of the entropy inequality and fixed-reference optimum.* Let $f$ be the negative binary entropy in XVIII Theorem 1078.1, and put
+
+$$
+G(v)=f(\sqrt v),\qquad H(v)=h(\sqrt v)
+=\sum_{j=0}^{\infty}\frac{v^j}{2j+1},\qquad G'(v)=H(v)/2.
+$$
+
+The entropy gradients at $B$ and $Q$ have only an $X$ component. The Bregman linear term of XVIII Theorem 1078.1 therefore vanishes on $A-B=(yY+wZ)/2$. With $Y_0=y^2$, $W_0=w^2$, the actual loss is exactly
+
+$$
+\begin{aligned}
+\Psi(Y_0,W_0)
+={}&G(r^2+Y_0+W_0)-G(m^2r^2+m^2Y_0+W_0)\\
+ &-G(r^2)+G(m^2r^2).
+\end{aligned}
+\tag{1106.7}
+$$
+
+For an interior source, along the segment $(\lambda Y_0,\lambda W_0)$ define
+
+$$
+a_\lambda=r^2+\lambda(Y_0+W_0),\qquad
+b_\lambda=m^2r^2+\lambda(m^2Y_0+W_0).
+$$
+
+Then $a_\lambda\ge b_\lambda$, and the positive series for $H$ gives $H'(a_\lambda)\ge H'(b_\lambda)\ge0$. The two partial derivatives are
+
+$$
+2\Psi_Y=H(a_\lambda)-m^2H(b_\lambda),\qquad
+2\Psi_W=H(a_\lambda)-H(b_\lambda).
+$$
+
+Their derivatives with respect to $\lambda$ are, respectively,
+
+$$
+(Y_0+W_0)H'(a_\lambda)-m^2(m^2Y_0+W_0)H'(b_\lambda)\ge0,
+$$
+
+$$
+(Y_0+W_0)H'(a_\lambda)-(m^2Y_0+W_0)H'(b_\lambda)\ge0.
+$$
+
+Integrating the gradient along the segment proves $2\Delta\ge\alpha y^2+\beta w^2$. Continuity of $f$ gives the same inequality when $A$ is pure. Both coefficients are strictly positive, because $r>0$ and $m<1$. This also proves the zero-loss assertion.
+
+Combining this supporting quadratic with the roof gives the upper bound in (1106.3). On each displacement axis, take its nonzero coordinate to zero at fixed $r,m$ and use the fair phases. Differentiability of (1106.7) at the reference gives the corresponding quotient $2C/\alpha$ or $2D^2/\beta$. These paths are faithful. To require both coordinates to be nonzero, choose the other coordinate of smaller order along the maximizing axis. The same limit proves the stated supremum. Finally, XIX §1085 gives $C\le2\alpha$. The following population estimate gives $2D^2/\beta<3/2$, proving the uniform four bound. $\square$
+
+**Proposition 1106.2 (Exact global population coefficient and zero-mean reduction).** In the population-only direction $y=0$, the sharp score coefficient over all $r,m,w$ and original finite phase laws is
+
+$$
+\boxed{\ K_{\mathrm{pop}}
+=\max_{0<g<1}\frac{2(1-g)^2}{h(\sqrt{1-g^2})-1}
+<\frac32.\ }
+\tag{1106.8}
+$$
+
+For each fixed $t=\log(\eta/\gamma)>0$, the coefficient $2D^2/\beta$ is maximized at $m=0$. Every value in the variational maximum is approached by faithful original experiments with $m=0$, $r=\sqrt{1-g^2}$ and $w\to0$, $w\ne0$. In this direction the residual is independent of the phase law.
+
+*Proof.* Multiplying the differentiated series for $H$ by $1-v$ gives
+
+$$
+J(v):=(1-v)H'(v)
+=\frac13+\sum_{k=1}^{\infty}\frac{v^k}{(2k+1)(2k+3)}.
+\tag{1106.9}
+$$
+
+Hence $J$ is strictly increasing on $[0,1)$ and $J(v)\ge1/3$. At a fixed $t>0$, write $u=\gamma^2$. The admissible range is $0<u\le e^{-2t}$, since
+
+$$
+r^2=1-u,\qquad m^2r^2=1-u e^{2t}\ge0.
+$$
+
+A change of variables in $\beta=\int_{m^2r^2}^{r^2}H'(v)\,dv$ gives
+
+$$
+\beta=\int_0^{2t}J(1-u e^z)\,dz.
+\tag{1106.10}
+$$
+
+This denominator strictly decreases with $u$. Its minimum is at $u=e^{-2t}$, which is exactly $m=0$. The numerator $2D^2=2(1-e^{-t})^2$ depends only on $t$. Therefore the reduction to $m=0$ is exact, and $g=e^{-t}$ yields (1106.8).
+
+The displayed function is positive and continuous for $0<g<1$. It tends to zero at both endpoints: as $g\uparrow1$, use $h(r)-1\sim r^2/3$ with $r^2=1-g^2$; as $g\downarrow0$, use $h(\sqrt{1-g^2})\to\infty$. Thus its maximum is attained in the interior. The fixed-reference axis limit in Theorem 1106.1 proves sharpness for the actual loss, with source positivity preserved.
+
+For the explicit uniform bound, (1106.10) gives $\beta\ge2t/3$. Also
+
+$$
+\frac{d}{dt}(1-e^{-t})^2=2e^{-t}(1-e^{-t})\le\frac12,
+$$
+
+so $(1-e^{-t})^2<t/2$ for every $t>0$. Consequently $2D^2/\beta<3/2$. Since the global maximum in (1106.8) is attained, it too is strictly less than $3/2$. $\square$
+
+**Proposition 1106.3 (Sharp four with both displacements moving).** Let $\tau\downarrow0$ and choose the original fair two-flag experiment with
+
+$$
+\gamma=\tau^2,\quad r=\sqrt{1-\tau^4},\quad
+s=\tau^6,\quad m=\sqrt{1-\tau^6},\quad
+y=\tau^4,\quad w=\tau^5.
+\tag{1106.11}
+$$
+
+Then $A,B$ are faithful, $yw\ne0$, $\Delta>0$, and $e^2/\Delta\to4$.
+
+*Proof.* The source constraint is strict for all sufficiently small positive $\tau$, because
+
+$$
+1-r^2-y^2-w^2=\tau^4-\tau^8-\tau^{10}>0.
+$$
+
+Here
+
+$$
+\eta^2=\tau^4+\tau^6-\tau^{10},\qquad
+t=\log(\eta/\gamma)=\tfrac12\log(1+\tau^2-\tau^6)\sim\tau^2/2.
+$$
+
+The series in (1106.9) has $J(v)\to1/2$ as $v\uparrow1$, by telescoping its coefficients. Both arguments in (1106.10) approach one uniformly, so $\beta\sim t$. Since $h(mr)=O(\log(1/\tau))$,
+
+$$
+\alpha=\beta+s h(mr)\sim t,\qquad
+C=s+2m^2(1-e^{-t})\sim2t,\qquad D^2=O(t^2).
+$$
+
+On the radius-squared ranges in (1106.7), $1-v$ is bounded below by a positive constant times $\tau^4$. The elementary series bound $H'(v)\le1/[2(1-v)]$ gives a uniform $O(\tau^{-4})$ bound. Taylor's formula along the segment therefore yields
+
+$$
+2\Delta=\alpha y^2+\beta w^2
+ +O\bigl((y^2+w^2)^2\tau^{-4}\bigr)
+\sim t y^2,
+$$
+
+because the error is $O(\tau^{12})=o(t y^2)$ and $w^2/y^2=\tau^2$. The exact fair roof is $e^2=Cy^2+D^2w^2\sim2t y^2$. This proves the score limit four using the actual finite positive loss. If instead $y=w=\tau^4$, the same argument gives score limit two, as in the research proof. $\square$
+
+**Exact finite check.** A faithful simultaneous-displacement fixture is
+
+$$
+r=\frac35,\quad m=\frac{25}{39},\quad y=\frac15,\quad w=\frac14,
+\quad \gamma=\frac45,\quad \eta=\frac{12}{13},\quad
+z_\pm=\frac{25\pm8i\sqrt{14}}{39},\quad \pi_\pm=\frac12.
+$$
+
+Here $r^2+y^2+w^2<1$. Its original retained and environmental marginals are exactly those in (1106.1). The two return traces are
+
+$$
+\operatorname{Tr}T_{z_\pm}=1\pm\frac{2\sqrt{14}}{117}.
+$$
+
+Both branches have the same squared full trace norm
+
+$$
+Cy^2+D^2w^2=\frac{13259}{456300},\qquad
+\det A=\frac{43}{320},\quad \det B=\frac4{25}.
+$$
+
+Their original-weighted returned traces sum to one. The companion exact replay checks these statements by multiplying the positive square roots and the original return matrices, and independently evaluates the whole-state ordinary Petz formula for partial trace. It verifies both original environmental marginals, both retained marginals and the actual returned marginals. It also checks the generic identities (1106.5)–(1106.6), the exact second-moment deficit and the positive coefficients in (1106.9).
+
+**Attribution, overlap and scope.** The disk theorem, supporting loss quadratic, fixed-$r,m$ optimum and simultaneous-displacement sharpness originate in `complex-phase-mps-20261210/petz-equatorial-transverse/proof.txt`, dated 10 December 2026. The zero-mean population reduction and improved bound are proposed in its companion `population-refinement.txt`. This append independently audits both arguments and supplies a local exact symbolic matrix replay. The physical determinant and general circle-envelope mechanisms retain attribution to XIX §1097 and §1105. The entropy Bregman identity retains attribution to XVIII Theorem 1078.1. The $w=0$ roof, fixed-reference coefficient and uniform four inequality retain attribution to XIX §1085.
+
+At this equatorial reference, §1104's source disk is $(I+UX+yY)/2$. Its intersection with the present disk has $w=0$ and $U=r$. Thus nonzero $w$ is an actual population displacement outside that earlier disk. Section 1105 already provides general upper and lower phase envelopes, so the roof here is an evaluated specialization with an additional sharp loss comparison. The diagonal-source statements of §§1101–1103 do not cover the present population-only line, whose real coherence remains $r>0$.
+
+Theorem 1106.1 fixes the real source coherence to $r$. Proposition 1106.4 treats a separate real source slice with variable real coherence and population. The exact replay verifies algebra and a finite physical fixture. Its decimal stationary-point and sharpness-path evaluations are supplementary numerical checks. The inequalities and asymptotic limits are proved above, and formal Lean acceptance is unclaimed.
+
+**Proposition 1106.4 (Sharp four for real sources with $|u|\ge r$).** In the same physical experiment, take $A=(I+uX+wZ)/2$ with $u^2+w^2\le1$ and $|u|\ge r$. Then the all-law maximum obeys $E^2\le4\Delta$. Its loss-normalized supremum is four even over faithful sources with $w\ne0$.
+
+Set $d=(u-r)/\eta^2$ and $c=Dw$. Combining the $w=0$ branch formula of (1104.2) with the $Z$ displacement in (1106.5) gives the affine residual Bloch coefficients
+$$
+a=(d,0,c),\qquad b_1=(-md,0,0),\qquad b_2=(0,m\gamma d,0).
+$$
+The signed Gram matrix of Theorem 1097.1 has $Y$ eigenvalue $m^2\gamma^2d^2$ and the block
+$$
+\begin{pmatrix}
+ -sd^2 & -dc\\
+ -dc&-c^2
+\end{pmatrix}.
+$$
+The larger eigenvalue $\lambda\ge0$ of this block satisfies $\lambda(\lambda+sd^2+c^2)=m^2d^2c^2$, giving $s\lambda\le m^2c^2$. The case $d=0$ follows directly from $\lambda=0$. The circle formula gives
+$$
+ E^2=s^2d^2+c^2+s\max(m^2\gamma^2d^2,\lambda)
+ \le s\eta^2 d^2+(1+m^2)c^2.
+$$
+The first term is the exact $w=0$ roof of Theorem 1104.1 and is bounded by $4\Delta(u,0)$. The reference gradient in the actual Bregman loss has zero $Z$ component. Thus, with $H(v)=h(\sqrt v)$,
+$$
+ \Delta(u,w)-\Delta(u,0)
+ =\frac12\int_0^{w^2}[H(u^2+t)-H(m^2u^2+t)]\,dt
+ \ge\frac{w^2}2[h(r)-h(mr)].
+$$
+Here $H'$ is nonnegative and nondecreasing, and the power series for $h(v)-h(mv)$ is nondecreasing in $v\ge0$. Proposition 1106.2 gives $2D^2\le\frac32[h(r)-h(mr)]$, so $(1+m^2)c^2$ is bounded by three times this loss increment. The result extends to pure sources by continuity. For sharpness use the faithful examples with $u=-r$ and $w=0$ from Theorem 1104.1 at zero reference population displacement. Their ratio tends to four by taking $m\uparrow1$ at fixed $r$ and then $r\uparrow1$. At each selected finite pair one may perturb $w$ to a sufficiently small nonzero value since the reference is faithful, the loss is positive and the ratio is continuous. Exact rational matrix replay at $(r,m)=(3/5,25/39)$ checks the supplemental affine identities including the branch trace. $\square$
+
+## 追加锚（本行以下为增补区）
