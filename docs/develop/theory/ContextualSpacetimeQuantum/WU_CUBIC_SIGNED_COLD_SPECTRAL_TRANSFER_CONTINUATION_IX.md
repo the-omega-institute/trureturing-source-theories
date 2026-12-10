@@ -4320,3 +4320,351 @@ published constant 288 and exposed (483.9)'s scope boundary.
 This is ordinary mathematical proof with exact arithmetic.
 
 ## 追加锚（本行以下为增补区）
+
+## 484. Exact simultaneous loop Grams, a rational Gibbs floor, and a remaining CAR separator
+
+Continue §483 with its ordinary trace, natural logarithms,
+target-first transitions, literal jumps $J_w=e\otimes I$ and
+$J_c=Z\otimes e$, and unchanged original cubic functional.
+The earlier Theory baseline is immutable commit
+`13e41d709adab6ecb323c571257cb22668f1ad3f`, IV.270–277 and
+IX.482. Define $\mathcal R_G$ by adjoining the simultaneous
+loop conditions below, in both modes, to precisely $\mathcal R$
+of Proposition 483.1. Thus the published stability constant is
+$288$. Write $\mathcal R_G^{\rm wt}$ when the full inherited
+weighted family (483.9) is added on every cut. The earlier
+negative table's weighted exclusion is already established in §483;
+it is not a witness for either new system.
+
+**Theorem 484.1 (exact loop-phase feasibility).** Fix one loop
+mode $b$, let $a$ be the other mode, and set
+$\ell_i=V^b_{ii}\ge0$, $S=\sum_i\ell_i$ and
+$q_i^b=\sum_jV^b_{ij}$. Define the full capacities
+$$
+ \kappa_{ij}=1-(q_i^b-q_j^b)^2
+ -\bigl(\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}}\bigr)^2,
+ \qquad
+ k_p=\min(\kappa_{ij},\kappa_{kl}),
+ \tag{484.1}
+$$
+where the three complementary partitions $p$ are
+$01|23,02|13,03|12$, in that order. Put
+$$
+ \begin{gathered}
+ A=(\ell_0-\ell_1-\ell_2+\ell_3)/2,\quad
+ B=(\ell_0-\ell_1+\ell_2-\ell_3)/2,\\
+ C=(\ell_0+\ell_1-\ell_2-\ell_3)/2,\qquad
+ G(d)=\begin{pmatrix}d_1&A&B\\A&d_2&C\\B&C&d_3\end{pmatrix}.
+ \end{gathered}
+ \tag{484.2}
+$$
+There exist complex numbers $z_i$ with $|z_i|^2=\ell_i$,
+$\sum_i z_i=0$, and $|z_i+z_j|^2\le\kappa_{ij}$ for all
+six pairs if and only if
+$$
+ 0\le d_p\le k_p,\qquad \sum_p d_p=S,\qquad
+ G(d)\succeq0,\qquad \det G(d)=0.
+ \tag{484.3}
+$$
+This is exact simultaneous feasibility of the loop part of IV.270.3.
+It does not reconstruct offdiagonal amplitudes or one physical frame.
+
+**Proof.** Let $u=z_0+z_1$, $v=z_0+z_2$, $w=z_0+z_3$.
+Their real Gram, viewing $\mathbb C$ as $\mathbb R^2$, has
+trace $S$ and offdiagonals (484.2). Complementary sums are negatives,
+so each diagonal obeys both corresponding capacities. Conversely,
+a PSD $3\times3$ Gram with zero determinant factors in real
+dimension at most two. Identify its factors with $u,v,w\in\mathbb C$
+and set
+$$
+ (z_0,z_1,z_2,z_3)=\tfrac12
+ (u+v+w,\ u-v-w,\ -u+v-w,\ -u-v+w).
+ \tag{484.4}
+$$
+Expansion using (484.2) and $\sum d_p=S$ gives every
+$|z_i|^2=\ell_i$, and the sum vanishes. The diagonal bounds give
+all six capacities. This includes ranks zero and one and zero loops.
+In (484.1) the cross term $2\sqrt{V^a_{ij}V^a_{ji}}$ is essential:
+omitting it gives only an outer relaxation unless its product is zero.
+For rational data, use the specified nonnegative algebraic square
+roots; no choice of root signs is allowed. $\square$
+
+**Proposition 484.2 (the rank budget, including endpoints).** Let
+$\mathcal F$ be (484.3) with only the determinant equation removed.
+If $\mathcal F$ is empty there is no loop solution. Otherwise set
+$$
+ K=\begin{pmatrix}k_1&A&B\\A&k_2&C\\B&C&k_3\end{pmatrix},
+ \quad \delta=k_1+k_2+k_3-S,\quad
+ M=\max(k_2k_3-C^2,k_1k_3-B^2,k_1k_2-A^2).
+ \tag{484.5}
+$$
+Then $K\succeq0$. If $K$ is singular, every member of
+$\mathcal F$ has rank at most two. If $K\succ0$, a member
+of rank at most two exists exactly when
+$$
+ \det K\le\delta M.
+ \tag{484.6}
+$$
+Convex feasibility remains required; (484.6) alone is not sufficient.
+
+**Proof.** For $G\in\mathcal F$, $K-G=\operatorname{diag}(k-d)
+\succeq0$. Thus $0\preceq G\preceq K$, proving the assertion
+for singular $K$, including $K=0$. For positive definite $K$ put
+$$
+ t_*={1\over\max_i(K^{-1})_{ii}}={\det K\over M}>0.
+$$
+If $r_i=k_i-d_i\ge0$, then $\sum_i r_i=\delta$.
+The largest eigenvalue of
+$K^{-1/2}\operatorname{diag}(r)K^{-1/2}$ is at most its trace,
+which is at most $\delta/t_*$. Hence $\delta<t_*$ makes
+every such $G$ positive definite.
+
+Conversely choose $i$ maximizing $(K^{-1})_{ii}$. Whitening or
+the rank-one determinant lemma shows $K-t_*E_{ii}\succeq0$
+is singular, and in particular $t_*\le k_i$. Nonempty
+$\mathcal F$ gives $0\le\delta\le\sum_i k_i$. If
+$\delta\ge t_*$, start with $r=t_*e_i$ and distribute the
+remaining mass within the available capacities $k-r$. Thus
+$0\le r\le k$, $\sum r_i=\delta$, and $r_i\ge t_*$.
+The matrix $H=K-\operatorname{diag}(r)$ has the required trace,
+box and offdiagonals. A kernel vector of $K-t_*E_{ii}$ has
+nonpositive quadratic form for $H$, so $H$ is not positive definite.
+If a feasible $G$ is already singular we are done. Otherwise the
+segment from $G$ to $H$ first meets the PSD boundary in a singular
+member of $\mathcal F$. This also covers $\delta=t_*$.
+Zero trace forces $G=0$; zero caps force their rows to vanish.
+No inverse or division by a vanishing cap is used in these cases.
+$\square$
+
+The rank constraint can be strict even with feasible convex data:
+$\ell_i=1/16$ and $k_1=k_2=k_3=3/32$ give $A=B=C=0$ and
+the PSD filling $d_p=1/12$, but
+$\det K-\delta M=9/16384>0$. Any diagonal rank-two Gram
+has trace at most $3/16<1/4$. This is scalar Gram/capacity data;
+no transition table producing those capacities is asserted.
+
+**Proposition 484.3 (an exact rational floor, with four PSD rows).**
+At the literal roots $x=(2,1,1/8,1/16)$ and actual root odds
+$(2,16)$, let $\Delta_{\rm rel}=\Phi/T$ be exactly (483.4),
+where $T=36873/4096$. On either $\mathcal S=\mathcal R_G$
+or $\mathcal S=\mathcal R_G^{\rm wt}$,
+$$
+ -\frac1{20000000000}
+ <-\frac{7359289369922495097461687}
+          {147609972588454871040000000000000000}
+ \le\inf_{\mathcal S}\Delta_{\rm rel}\le0.
+ \tag{484.7}
+$$
+The assertion is a near-zero lower bound, not nonnegativity.
+
+**Finite certificate and proof.** Use the 38 nonnegative variables
+$v=(W\text{ row-major},C\text{ row-major},d^w_1,d^w_2,d^w_3,
+d^c_1,d^c_2,d^c_3)$. Write
+$\Phi=c\cdot v+3161745/5963776$, with zero Gram costs and
+$$
+ c^a_{ij}=\frac9{4(1+t_a^3)}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,
+ \quad(t_w,t_c)=(2,16),\quad
+ (f_w,f_c)=(765/1456,765/364).
+ \tag{484.8}
+$$
+Let $Ev=b$ be the eight balances, ordered by mode then index,
+followed by the two identities $\sum_p d^a_p-\sum_iV^a_{ii}=0$.
+Thus $b=(1,1,1,1,1,1,1,1,0,0)$. Define these upper-row forms:
+$$
+ \begin{aligned}
+ P_{ij}&=W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1,\\
+ Q_{b;ij}(t)&=d^b_{p(ij)}+V^a_{ij}+V^a_{ji}
+                 +2t(q_i^b-q_j^b)\le1+t^2,\quad a\ne b,\\
+ L(s)&=C_{00}+(2s-1)q_0^c\le s^2,\\
+ H_a(v_*)&=-v_*^TG^av_*\le0.
+ \end{aligned}
+ \tag{484.9}
+$$
+Here $p(ij)$ denotes the complementary partition containing $ij$.
+The $Q$ rows follow from (484.1) by dropping its nonnegative
+oriented-root cross term and using $y^2\ge2ty-t^2$.
+The $L$ row follows from $C_{00}\le q_0^c(1-q_0^c)$.
+The $H$ rows are necessary PSD tests. Only these tangent rows use
+dropped terms; exact phase feasibility is still (484.1)–(484.3).
+
+Put
+$$
+ \begin{aligned}
+ u_w&=(0,-475187/524288,-1),\\
+ u_1&=(1,-4865/1048576,-11325/1048576),\\
+ u_2&=(1,-1309/262144,1629/1048576),\\
+ u_3&=(1,-229/65536,113015/524288).
+ \end{aligned}
+$$
+For $Bv\le b'$ take the following nine rows, in this order.
+The last column specifies $z_j=-Z_j/10^{18}\le0$.
+
+| Upper row | $b'_j$ | $Z_j$ |
+| --- | ---: | ---: |
+| $P_{01}$ | $1$ | $159523539505484480$ |
+| $P_{23}$ | $1$ | $32444341862046$ |
+| $Q_{w;12}(1)$ | $2$ | $653056896321955$ |
+| $H_w(u_w)$ | $0$ | $3657872660622309$ |
+| $L(37/1048576)$ | $1369/1099511627776$ | $360199773539445212$ |
+| $Q_{c;01}(1/1048576)$ | $1099511627777/1099511627776$ | $364582434613959505$ |
+| $H_c(u_1)$ | $0$ | $32813012946265437$ |
+| $H_c(u_2)$ | $0$ | $226519634988985558$ |
+| $H_c(u_3)$ | $0$ | $42627812522671$ |
+
+Use $y=Y/10^{18}$, with the equality multipliers
+$$
+ \begin{aligned}
+ Y=(&0,0,-278489186849631,182659093186266,\\
+    &-3455428172957467,-1154824291036293,\\
+    &-649353763855720,641726548934644,\\
+    &-3004815764300355,-6354995546807).
+ \end{aligned}
+$$
+Expanding the rows in (484.9) gives the exact residual and constant
+$$
+ \begin{gathered}
+ s=c-E^Ty-B^Tz,\qquad
+ \eta=\max(0,\max_n(-s_n))
+ =\frac{5570488584079}{39093744435200000000000000000},\\
+ \beta=\frac{3161745}{5963776}+b\cdot y+b'\cdot z
+ =-\frac{1796260114171642670007}{4002222325104640000000000000000}.
+ \end{gathered}
+ \tag{484.10}
+$$
+Balances imply total transition mass four. The two trace identities
+and the four shared loop budgets $W_{ii}+C_{ii}\le1/4$ imply
+total Gram-diagonal mass at most one. Therefore $\sum_n v_n\le5$,
+and, since $z\le0$,
+$$
+ \Phi\ge\beta+s\cdot v\ge\beta-5\eta.
+ \tag{484.11}
+$$
+Division by the exact $T$ gives the middle bound in (484.7).
+Its gap above $-1/20000000000$ is exactly
+$21209259500248454538313/
+147609972588454871040000000000000000>0$.
+The four loop budgets used for this mass estimate are additional to
+the nine displayed upper rows. In particular this is four PSD tests,
+not a certificate using only four inequalities. The residual repair
+$5\eta$ is retained, and the lower proof needs no rank restriction.
+
+The physical frame $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$
+has $W_{10}=W_{32}=C_{20}=C_{31}=1$, all other entries zero.
+The cold amplitudes at $20,31$ are respectively $-1,+1$.
+All loops and Grams vanish, its occupations are precisely those in
+(483.4), and every occupied directed energy cell is zero.
+It realizes Gibbs equality, including the weighted profiles, proving
+the upper bound for both systems. $\square$
+
+**Proposition 484.4 (a positive phase-feasible table separated by CAR).**
+Both systems admit $W=C=V$, where
+$$
+ V=\frac1{16}\begin{pmatrix}
+ 1&0&0&7\\7&1&0&0\\0&7&1&0\\0&0&7&1
+ \end{pmatrix},\qquad
+ z^w=z^c=\tfrac14(1,i,-1,-i).
+ \tag{484.12}
+$$
+Each occupation equals $1/2$. In each mode the complementary Gram
+is $\operatorname{diag}(1/8,0,1/8)$ and the three full caps are
+$(9/16,1,9/16)$. All phases in (484.12) therefore satisfy
+(484.1)–(484.3), with trace zero and the correct loop squares.
+Every reverse oriented offdiagonal product is zero.
+
+For all six cuts, $h_w=h_c=0$, and each $D_j$ is $7/8$ or $7/4$.
+Thus the upper, lower and refined signed profiles hold. The full
+weighted family (483.9) holds by the feasible choice
+$X_w=X_c=1/2$, since $X_j+h_j^2/X_j=1/2\le D_j$.
+Direct rational substitution also checks all eight balances, ten
+shared budgets, twelve old rank-two rows, twenty-eight projected
+occupations, all $221$ selected affine rows and their balance shifts,
+twelve continuous pairwise rows, eight individual loop bounds and
+eight loop polygons. All $96$ published stability rows with constant
+$288$ hold. No transition is saturated, so IV.276's saturation
+implications are vacuous. Its exact score is positive:
+$$
+ \Delta_{\rm rel}=\frac{34115059}{51343604}>0.
+ \tag{484.13}
+$$
+
+For a physical common frame write
+$A^a_{ij}=\langle\psi_i,J_a\psi_j\rangle$ and
+$z_i^a=A^a_{ii}$. The diagonal of the literal identity
+$J_wJ_c+J_cJ_w=0$ is
+$$
+ 2z_i^wz_i^c+
+ \sum_{j\ne i}(A^w_{ij}A^c_{ji}+A^c_{ij}A^w_{ji})=0.
+$$
+Taking absolute values gives the necessary common-frame inequality
+$$
+ 2\sqrt{W_{ii}C_{ii}}\le
+ \sum_{j\ne i}\left(\sqrt{W_{ij}C_{ji}}+
+                         \sqrt{C_{ij}W_{ji}}\right).
+ \tag{484.14}
+$$
+On (484.12) the right side is zero and the left side is $1/8$
+for every $i$. The table is therefore nonphysical despite full loop
+feasibility and the inherited weighted profiles. Already
+$(J_a)^2=0$ gives the same-mode necessary inequality
+$$
+ V^a_{ii}\le\sum_{j\ne i}\sqrt{V^a_{ij}V^a_{ji}},
+ \tag{484.15}
+$$
+which fails by $1/16$. Thus this example also fails a single-mode
+amplitude condition; it does not isolate a failure visible only by
+coupling otherwise realizable modes. Young's inequality gives, for
+positive $s_j$, the valid affine row
+$V_{ii}\le\tfrac12\sum_{j\ne i}(s_jV_{ij}+s_j^{-1}V_{ji})$.
+At $i=0$, $s_1=16,s_2=1,s_3=1/16$ yields
+$$
+ V_{00}\le8V_{01}+V_{10}/32+(V_{02}+V_{20})/2
+                    +V_{03}/32+8V_{30},
+ \tag{484.16}
+$$
+with exact excess $9/256$ on (484.12). These are structural
+separators, without a negative physical deficit. $\square$
+
+**Scope, replay and attribution.** The first unresolved sign claim is
+$\Phi\ge0$ under precisely $\mathcal R_G$, or under its weighted
+version. The positive separator and the negative rational floor do
+not decide it. Adding (484.14) or (484.15) changes the relaxation;
+a positivity proof for that smaller set would not imply positivity
+for the present one. No physical four-level theorem or resolution of
+Wu's Conjecture 3.14 is inferred.
+
+For exact weighted feasibility one may use the three polynomials
+in the author's proof, with the inherited charge domain
+$|h_w|+|h_c|\le1$ retained. At $X_w=0$ or $1$ that domain and
+the closed perspective convention are needed when interpreting
+multiplication by $X_w(1-X_w)$; they are already present here.
+The numerical proposals did not impose the full weighted family.
+Only the floor, Gibbs equality and the displayed positive separator
+have been established for both versions.
+
+The supplied proof and finite certificate are `proof.txt`,
+`rational-lower-certificate.json` and `exact_replay.py` in
+`next-frontiers-dec10/wu-common-loop-gram`. Fresh bounded replay
+reproduces `exact-output.json` exactly. The independent
+`wu-common-loop-gram-review/independent_replay.py` separately
+reconstructs all certificate coefficients, checks the repaired
+normalized bound, the quadratic Gram identities, endpoint fixtures,
+literal signed jumps, all inherited classes on (484.12), and its
+CAR/nilpotency gaps. General Gram/rank existence is proved above;
+finite fixtures do not replace that proof. The recorded exploratory
+runs comprised $10+20+24+12$ starts and two outer runs of at most
+$35$ and $140$ solves. They are bounded discovery work; proposals
+with nonzero feasibility residuals prove neither sign nor feasibility.
+
+The loop-Gram idea and inverse reconstruction are credited to the
+prior `wu-gibbs-spectrum-all-cuts/loop-gram-owner-checkpoint.txt`.
+The full directed-root correction, rank budget, rational floor and
+explicit phase-feasible obstruction are this continuation's additions.
+Gram factorization, the determinant lemma, CAR and triangle/Young
+inequalities are standard. The inherited weighted Spin(6) profiles,
+all-exponent $2+2$ theorem and IV.270–277 retain their prior attribution.
+Jinsong Wu retains attribution for the model, original functional,
+sharp one-mode theorem and Conjecture 3.14. This is ordinary
+mathematical proof with exact arithmetic; no literature-wide priority,
+Lean/kernel verification or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

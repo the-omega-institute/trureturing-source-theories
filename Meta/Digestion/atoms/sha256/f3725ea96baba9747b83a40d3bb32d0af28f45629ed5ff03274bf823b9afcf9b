@@ -1,0 +1,43 @@
+**Scope, replay and attribution.** The first unresolved sign claim is
+$\Phi\ge0$ under precisely $\mathcal R_G$, or under its weighted
+version. The positive separator and the negative rational floor do
+not decide it. Adding (484.14) or (484.15) changes the relaxation;
+a positivity proof for that smaller set would not imply positivity
+for the present one. No physical four-level theorem or resolution of
+Wu's Conjecture 3.14 is inferred.
+
+For exact weighted feasibility one may use the three polynomials
+in the author's proof, with the inherited charge domain
+$|h_w|+|h_c|\le1$ retained. At $X_w=0$ or $1$ that domain and
+the closed perspective convention are needed when interpreting
+multiplication by $X_w(1-X_w)$; they are already present here.
+The numerical proposals did not impose the full weighted family.
+Only the floor, Gibbs equality and the displayed positive separator
+have been established for both versions.
+
+The supplied proof and finite certificate are `proof.txt`,
+`rational-lower-certificate.json` and `exact_replay.py` in
+`next-frontiers-dec10/wu-common-loop-gram`. Fresh bounded replay
+reproduces `exact-output.json` exactly. The independent
+`wu-common-loop-gram-review/independent_replay.py` separately
+reconstructs all certificate coefficients, checks the repaired
+normalized bound, the quadratic Gram identities, endpoint fixtures,
+literal signed jumps, all inherited classes on (484.12), and its
+CAR/nilpotency gaps. General Gram/rank existence is proved above;
+finite fixtures do not replace that proof. The recorded exploratory
+runs comprised $10+20+24+12$ starts and two outer runs of at most
+$35$ and $140$ solves. They are bounded discovery work; proposals
+with nonzero feasibility residuals prove neither sign nor feasibility.
+
+The loop-Gram idea and inverse reconstruction are credited to the
+prior `wu-gibbs-spectrum-all-cuts/loop-gram-owner-checkpoint.txt`.
+The full directed-root correction, rank budget, rational floor and
+explicit phase-feasible obstruction are this continuation's additions.
+Gram factorization, the determinant lemma, CAR and triangle/Young
+inequalities are standard. The inherited weighted Spin(6) profiles,
+all-exponent $2+2$ theorem and IV.270–277 retain their prior attribution.
+Jinsong Wu retains attribution for the model, original functional,
+sharp one-mode theorem and Conjecture 3.14. This is ordinary
+mathematical proof with exact arithmetic; no literature-wide priority,
+Lean/kernel verification or official acceptance is claimed.
+

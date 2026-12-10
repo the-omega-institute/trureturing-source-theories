@@ -1,0 +1,53 @@
+**Theorem 484.1 (exact loop-phase feasibility).** Fix one loop
+mode $b$, let $a$ be the other mode, and set
+$\ell_i=V^b_{ii}\ge0$, $S=\sum_i\ell_i$ and
+$q_i^b=\sum_jV^b_{ij}$. Define the full capacities
+$$
+ \kappa_{ij}=1-(q_i^b-q_j^b)^2
+ -\bigl(\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}}\bigr)^2,
+ \qquad
+ k_p=\min(\kappa_{ij},\kappa_{kl}),
+ \tag{484.1}
+$$
+where the three complementary partitions $p$ are
+$01|23,02|13,03|12$, in that order. Put
+$$
+ \begin{gathered}
+ A=(\ell_0-\ell_1-\ell_2+\ell_3)/2,\quad
+ B=(\ell_0-\ell_1+\ell_2-\ell_3)/2,\\
+ C=(\ell_0+\ell_1-\ell_2-\ell_3)/2,\qquad
+ G(d)=\begin{pmatrix}d_1&A&B\\A&d_2&C\\B&C&d_3\end{pmatrix}.
+ \end{gathered}
+ \tag{484.2}
+$$
+There exist complex numbers $z_i$ with $|z_i|^2=\ell_i$,
+$\sum_i z_i=0$, and $|z_i+z_j|^2\le\kappa_{ij}$ for all
+six pairs if and only if
+$$
+ 0\le d_p\le k_p,\qquad \sum_p d_p=S,\qquad
+ G(d)\succeq0,\qquad \det G(d)=0.
+ \tag{484.3}
+$$
+This is exact simultaneous feasibility of the loop part of IV.270.3.
+It does not reconstruct offdiagonal amplitudes or one physical frame.
+
+**Proof.** Let $u=z_0+z_1$, $v=z_0+z_2$, $w=z_0+z_3$.
+Their real Gram, viewing $\mathbb C$ as $\mathbb R^2$, has
+trace $S$ and offdiagonals (484.2). Complementary sums are negatives,
+so each diagonal obeys both corresponding capacities. Conversely,
+a PSD $3\times3$ Gram with zero determinant factors in real
+dimension at most two. Identify its factors with $u,v,w\in\mathbb C$
+and set
+$$
+ (z_0,z_1,z_2,z_3)=\tfrac12
+ (u+v+w,\ u-v-w,\ -u+v-w,\ -u-v+w).
+ \tag{484.4}
+$$
+Expansion using (484.2) and $\sum d_p=S$ gives every
+$|z_i|^2=\ell_i$, and the sum vanishes. The diagonal bounds give
+all six capacities. This includes ranks zero and one and zero loops.
+In (484.1) the cross term $2\sqrt{V^a_{ij}V^a_{ji}}$ is essential:
+omitting it gives only an outer relaxation unless its product is zero.
+For rational data, use the specified nonnegative algebraic square
+roots; no choice of root signs is allowed. $\square$
+
