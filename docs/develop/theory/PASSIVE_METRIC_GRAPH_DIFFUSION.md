@@ -4861,3 +4861,89 @@ $$
 After division by $X$ and passage to infinity the first sum vanishes. The evaluation vectors span $\mathbb R^r$ as stated. In Example 79.5 the parameters are $k_i\in\{3,5\}$, $t_\ell\in\{1,2\}$ and the actual shifts are $z_n=n\log 2$. The replay bounds the sign of its rational determinant using $56/81<\log 2<1123/1620$.
 
 ## 追加锚（本行以下为增补区）
+
+## 81. A fixed positive spectral prior for arbitrarily chosen heat ages
+
+**Theorem 81.1 (A fixed hard positive prior gives a lower bound for private causal heat sensing).** Fix $N\ge1$, put $q=2N+2$, $d=q-1$, $n=q+2$, and choose
+$$
+0<\varepsilon\le {1\over4n(q-1)},\qquad \gamma=1-{1\over4n},\qquad R={1\over2q}.
+$$
+Set $\lambda_j=1+j\varepsilon$ for $0\le j<q$ and
+$$
+B=\left\{w:\sum_jw_j=1,\ \left\|w-{1\over q}{\bf1}\right\|_2\le R\right\}.
+$$
+There is a labelled complete $n$-vertex family $L_w$, $w\in B$, with every mass equal to one, no grounds, conductances at least $3/(4n)$, and common exact spectral gap $\gamma$. Its full physical two-port heat matrix is observed noiselessly. Its balanced unit-current DC dissipation and static two-port Kron matrix are
+$$
+Q(w)=\sum_j{w_j\over\lambda_j},\qquad K(w)={V\over Q(w)},\qquad V={1\over2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+Draw $w$ uniformly from $B$, independently before the algorithm’s private seed. Allow arbitrary Borel causal positive ages, repetitions, stopping, and randomized estimation, subject only to at most $N$ reads of the full two-by-two heat matrix. Define
+$$
+G_{ab}={\varepsilon\over(1+(a+b)\varepsilon)(1+(a+b+1)\varepsilon)},\quad0\le a,b\le N,
+$$
+let $G_-$ be its leading $N$-square principal submatrix, and put
+$$
+b_N={\det G\over\det G_-}>0,\qquad \delta_N={b_N\over2^{2N+1}},\qquad C_N={R^2\delta_N^2\over d+2}>0.
+$$
+Then every such algorithm satisfies
+$$
+\mathbb E_{w,\mathrm{seed}}(\widehat Q-Q(w))^2\ge C_N.
+$$
+Consequently its worst-case risk on this family is at least $C_N$, the same bound holds for squared Frobenius error in estimating $K(w)$, and
+$$
+\mathbb P_{w,\mathrm{seed}}\{\widehat Q=Q(w)\}=0.
+$$
+Thus a full-volume set of fixed inputs has zero probability of exact recovery for each algorithm. Conversely, every fixed countable subfamily of distinct $w$’s is identified almost surely by one read at a privately sampled age with a density on any prescribed nonempty open positive band. This contrast is asserted only for the experiment just stated.
+
+**Proof.** Let $z=n^{-1/2}{\bf1}$, $e=(1,-1,0,\ldots,0)/\sqrt2$, and let $s$ have port entries $\sqrt{q/(2n)}$ and hidden entries $-\sqrt{2/(qn)}$. Choose an orthonormal frame $E$ for $\{z,s\}^{\perp}$ whose first column is $e$. For $v_w=(\sqrt{w_j})_j$, set $u=e_1-v_w$ and
+$$
+U_w=I-{2uu^T\over u^Tu},\qquad L_w=\gamma ss^T+EU_w\operatorname{diag}(\lambda_j)U_w^TE^T.
+$$
+Since $w_j\ge1/(2q)$, $u\ne0$ and $U_we_1=v_w$. The spectrum off $z$ is $\{\gamma,\lambda_0,\ldots,\lambda_{q-1}\}$, while $\|L_w-(I-zz^T)\|_{\rm op}\le1/(4n)$. Hence every off-diagonal entry is at most $-3/(4n)$, giving a strictly positive complete conductance network with fixed masses and ports.
+
+Spectral calculus gives, with $J$ inserting the two ports,
+$$
+H_w(t)=J^Te^{-tL_w}J={O\over n}+{q\over2n}e^{-\gamma t}O+F_w(t)V,\qquad F_w(t)=\sum_jw_je^{-\lambda_jt},
+$$
+where $O$ is the all-ones two-by-two matrix. Thus each full read supplies exactly the scalar $F_w(t)=\operatorname{tr}(VH_w(t))$. Integrating the balanced component yields $Q(w)=e^TL_w^\dagger e=\sum_jw_j/\lambda_j$; the hidden principal block is positive definite, so its Schur complement is $K(w)=V/Q(w)$.
+
+For queried ages $t_1,\ldots,t_k$, pad to $N$ values and put $x_i=e^{-\varepsilon t_i}$ and
+$$
+p(X)=(X-1)\prod_{i=1}^N(X-x_i)^2=\sum_{j=0}^{q-1}c_jX^j.
+$$
+Then $c$ annihilates normalization and all reads. Moreover $\|c\|_2\le2^{2N+1}$ and
+$$
+-a\cdot c={1\over\varepsilon}\int_0^1X^{1/\varepsilon-1}(1-X)\prod_i(X-x_i)^2\,dX,qquad a_j={1\over\lambda_j}.
+$$
+The right side is the squared norm of the monic degree-$N$ polynomial $\prod_i(X-x_i)$ for the positive weight above. Its monomial Gram matrix is $G$; minimizing over lower coefficients gives the Schur complement $b_N=\det G/\det G_->0$. Therefore, for the common null space $S$ of normalization and reads,
+$$
+\|P_Sa\|_2\ge {|a\cdot c|\over\|c\|_2}\ge\delta_N.
+$$
+
+Freeze the private seed. Points in the same affine fibre give identical noiseless replies and hence identical transcripts under the fixed causal policy. Conditional on any transcript, a uniform ball in the normalization hyperplane remains uniform on an affine section; the next Borel-chosen age is therefore fixed under that conditioning. Induction applies even for discontinuous causal policies, repetitions, and stopping. If the current section has radius $\rho$ and dimension $m$, a nonredundant read leaves radius $\sqrt{\rho^2-Y^2}$ and dimension $m-1$, and
+$$
+\mathbb E\left[{\rho_{\rm next}^2\over m_{\rm next}+2}\middle|\text{transcript}\right]={\rho^2\over m+2};
+$$
+redundant reads preserve the ratio. Padding stopped procedures to horizon $N$ and iterating gives $\mathbb E[\rho^2/(m+2)]=R^2/(d+2)$. Hence the conditional variance of $Q$ is $\rho^2\|P_Sa\|_2^2/(m+2)$, at least $\rho^2\delta_N^2/(m+2)$. Conditional mean-square optimality proves the stated bound after averaging seeds. The same conditional laws are nonatomic along $Q$, proving exact recovery has probability zero and, by Fubini, the fixed-input full-volume assertion.
+
+For $K$, write $\kappa=1/Q$, so $1\le\kappa\le\lambda_{q-1}$. For any matrix estimate set $\widehat\kappa=\operatorname{tr}(V\widehat K)$ and clip it to this interval. Clipping cannot increase error, and $\kappa\mapsto1/\kappa$ is 1-Lipschitz there, so $\|\widehat K-K\|_F^2\ge(\widehat Q-Q)^2$. The bound follows.
+
+Finally, for distinct $w,w'$, $F_w(t)-F_{w'}(t)=e^{-t}\sum_j(w_j-w'_j)e^{-j\varepsilon t}$ is a nonzero polynomial in $e^{-\varepsilon t}$ and has finitely many positive zeros. A density on any open positive band avoids each collision set almost surely; a countable union remains null. A fixed enumeration and first matching value give a Borel one-read decoder for every member of any countable family. Thus the continuous prior, chosen before the seed, is essential to this quantitative noiseless lower bound. $\square$
+
+**Corollary 81.2 (Sharp fixed-budget coalescence order).** At fixed $N$, as the common pole spacing $\epsilon\downarrow0$, the optimal squared minimax risks for $Q$ and $K$ on the physical ball are each $\Theta_N(\epsilon^{4N+2})$. The upper bound uses the known mass and $N$ deterministic positive ages.
+
+*Proof.* Set $a=1/\epsilon$. The Gram ratio $b_N$ of the lower bound is the squared norm of the monic degree-$N$ orthogonal polynomial for $a x^{a-1}(1-x)\,dx$ on $[0,1]$. It satisfies
+
+$$
+b_N=\frac{aN!(N+1)!(a+N)}
+   {(a+2N+1)\,[(a+N)_{N+1}]^2},
+\qquad
+b_N\sim N!(N+1)!\epsilon^{2N+1},
+$$
+
+where $(x)_j=x(x+1)\cdots(x+j-1)$. To see this, divide the $N$-th derivative of $x^{a+N-1}(1-x)^{N+1}$ by $x^{a-1}(1-x)$. The quotient is a polynomial of degree $N$ with leading coefficient $(-1)^N\Gamma(a+2N+1)/\Gamma(a+N+1)$. Integration by parts $N$ times gives orthogonality to lower powers, with zero boundary terms. The squared norm of its monic normalization is its inner product with $x^N$. Integrating by parts again gives $aN!B(a+N,N+2)\Gamma(a+N+1)/\Gamma(a+2N+1)$, the displayed formula. Thus the causal lower bound has order $\epsilon^{4N+2}$.
+
+For the upper bound let $t_1,\ldots,t_N$ be the distinct positive roots of the monic orthogonal polynomial of degree $N$ for the measure $t e^{-t}\,dt$ on $(0,\infty)$. Include $t_0=0$. Let the weights $\omega_i$ be the $e^{-t}\,dt$ integrals of the Lagrange cardinal polynomials at these nodes. The resulting Gauss–Radau quadrature integrates every polynomial of degree at most $2N$. Indeed divide such a polynomial by $t\prod_{i=1}^N(t-t_i)$. The remainder is interpolated at the nodes, and the quotient has degree at most $N-1$, so orthogonality makes the integral of the divisible term zero. Applying exactness to the square of each cardinal polynomial shows $\omega_i>0$, and the weights sum to one.
+
+At each positive node recover $F_w(t_i)$ from the balanced heat observation. The value at zero is given by $F_w(0)=1$. Integrate $g_w(t)=e^t F_w(t)$ by the quadrature. The exact integral against $e^{-t}\,dt$ is $Q(w)$. Each term $e^{-j\epsilon t}$ in $g_w$ has remainder bounded by $(j\epsilon t)^{2N+1}/(2N+1)!$ after its degree-$2N$ Taylor polynomial, for all $t\ge0$. The polynomial terms cancel, and the integral and quadrature moments of order $2N+1$ are finite. Since $w_j\ge0$ and the weights sum to one, the uniform absolute error is $O_N(\epsilon^{2N+1})$. Clip the estimate to the known range $[1/(1+(2N+1)\epsilon),1]$ before computing $V/Q$. Inversion is uniformly Lipschitz there, giving the same squared-risk order. The lower bound applies to every admitted causal design. $\square$
+
+## 追加锚（本行以下为增补区）
