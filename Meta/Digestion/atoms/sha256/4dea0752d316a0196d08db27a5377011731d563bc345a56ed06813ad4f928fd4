@@ -1,0 +1,69 @@
+### 53.5. Exact six to acquire the nonconstant CSS label
+
+The upper bound is the original six-query full-current tree of §51,
+followed by (53.5). The lower bound uses saved, independently checkable
+finite induction certificates. This is a finite structural proof,
+separate from finite residue sampling.
+
+On the twelve integer shapes, every physical coordinate has one value
+or two consecutive integer values. Replace a two-value column by its
+binary rank vector, identify complementary vectors, and deduplicate.
+Include the constant vector. The twenty horizontal types and four
+original verticals give $19$ question types, including the constant;
+off-mask coordinates add only that constant type. Nonzero scaling
+keeps the two honest symbols distinct for every modulus. Grant
+unlimited fresh copies of every type, even of vertical types. This
+relaxes physical access and is used only for lower bounds.
+
+For $p=2$ the target vector is (53.5) modulo two; for odd $p$ its three
+distinct values are $-1,0,1$. Since $\delta$ is a unit modulo $p$,
+these are exactly the actual-label distinctions. No additional case
+is needed for a larger prime or precision exponent.
+
+A state is $(c,h)$, with $c_i\in\{0,1,2,3,4\}$ recording total
+prefix-plus-continuation discrepancies, clipped at four, and $h$
+queries left. A candidate is live iff $c_i\le3$. The initial costs
+are $(2,2,2,2,3,3,3,3,3,3,3,3)$. On partition $q$ and reply $r$,
+
+$$
+S(c,q,r)_i=\min\{4,c_i+\mathbf1_{q_i\ne r}\}.
+\tag{53.6}
+$$
+
+A state is ambiguous when its live candidates include two different
+target labels, not merely two currents. Each saved depth-five lower
+DAG contains its root; every saved state is ambiguous; at positive
+depth it supplies one reply $r_q$ for every question $q$, with
+$(S(c,q,r_q),h-1)$ also saved. At depth zero it is still ambiguous.
+Induction on $h$ proves failure against every policy at that state.
+There are $7{,}254$ states for the binary CSS target and $7{,}253$
+for the odd-prime CSS target. Their roots therefore prove that five
+queries fail even with unlimited copies of all question types.
+
+The standard-library checker reconstructs the integer currents,
+targets, partitions and root. It checks the exact question lists,
+unique state keys, cost and horizon ranges, ambiguity at every node,
+all reply-list lengths, and every prescribed successor. State rows
+have layout $[c_0,\ldots,c_{n-1},h,\mathrm{replies}]$ for the relevant
+candidate count $n$. Its default certificate checker never calls
+the minimax solver; the optional generation mode is not needed.
+
+At a nonconstant coordinate undo any complementation and return the
+corresponding honest symbol. At a constant coordinate the second
+symbol may be any different residue. For every surviving candidate,
+assign these replies to the distinct queried original coordinates and
+its honest values everywhere else. This is one static whole word
+with total discrepancy at most three, including the prescribed prefix.
+It extends by zero off-mask if no off-mask errors are requested.
+Thus the lower bound does not posit an adversary that changes the
+received word during a run. Combined with the §51 tree, it proves
+exact six for acquisition of the actual nonconstant CSS label.
+
+The five other saved DAGs independently corroborate full-current six
+and the adaptive supplement entries; their state counts are
+$7{,}264$ (full), $140$ (zero), $140$ (binary one), $51$ (odd one),
+and $1$ (odd minus one). They are unnecessary for the direct four/five
+proof above. Physical upper trees are checked separately with the
+actual unused-segment capacities and single-use verticals. The relaxed
+unlimited game supplies no physical upper-bound claim.
+

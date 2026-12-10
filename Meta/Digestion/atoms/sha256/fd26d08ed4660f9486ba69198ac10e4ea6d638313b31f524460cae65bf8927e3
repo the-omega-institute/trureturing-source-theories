@@ -1,0 +1,88 @@
+### 53.1. Inherited geometry, input and access model
+
+Keep the scalar mixed-relator realization $X$ of Theorem 5, Theorem 15.1
+and §30.2: its literal mask, off-mask survivor $u$, digit-stage relations,
+graph cylinder, private word discs, oriented simplices and integer
+boundaries $B_1,B_2$. Keep the flat $A_5$ connection, frames and
+conductances. The native mask has $78$ vertices and $94$ original edges:
+rows $(ab,ac,cb,ad,db)$, four internally private paths $(U,P,L,Q)$ of
+lengths $(4,5,4,5)$ on each row, and one original vertical per source
+vertex. With head-positive source incidence $D$, its circulations obey
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+\tag{53.1}
+$$
+
+The input is one integral circulation, reduced modulo $d=p^k$, for any
+prime $p$ and $k\ge1$. One received word on the fixed finite ambient edge
+set differs from that same input, extended by zero off the mask, in at
+most three actual coordinates. Input and word are fixed before any
+private seed. A query reads a fresh original coordinate, with arbitrary
+replacement residues allowed; off-mask errors consume the same budget.
+Repeated samples of a path below always mean different original segments.
+
+In the inherited prime-power specialization, §§30.2 and 43.5 give
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/p^k[u],\qquad
+i_*[z]=p^{k-1}H(z)[u],\qquad H(z)=\sum_e(U_e+Q_e).
+\tag{53.2}
+$$
+
+For $p^a$-level edge qudits, $a\ge1$, the actual supported logical-$Z$
+label of an integral mask cycle is
+
+$$
+\ell_a(z)=p^{k-1}H(z)[u]\in\mathbb Z/p^{\min(k,a)}[u].
+\tag{53.3}
+$$
+
+The supported logical-$X$ quotient is trivial. The supported $Z$ label is
+identically zero for $a<k$ and has image of order $p$ for $a\ge k$.
+These are inherited composite-coefficient CSS facts, not new support or
+geometry claims. A clean label in the theorem means exact classical
+side information; it is not an additional substituted edge query or a
+quantum recovery operation.
+
+Fix any known integral comparison circulation $b$. Use precisely the
+§51 common-row prefix: two prescribed original segments on every
+horizontal path except $U_{ac}$ and $L_{ad}$, on each of which only one
+segment is read. No vertical is read. After subtracting $b$, the $38$
+replies are $\delta$ on $U_{ab}$ and zero elsewhere, with
+$0\ne\delta\in\mathbb Z/p^k$. This conditions on the entire fibre
+compatible with that transcript, not on an arbitrary restricted list.
+
+By the support classification of §51, the exact residue currents are
+$b+\delta w$, where the twelve integer shapes, in the order used below,
+are
+
+$$
+\begin{aligned}
+Z&=0,&A&=U_{ab}-P_{ab},&B&=U_{ab}-L_{ab},&C&=U_{ab}-Q_{ab},\\
+C_j&=U_{ab}-U_{ac}-j_{cb},&&&j&\in(U,P,L,Q),\\
+D_j&=U_{ab}-L_{ad}-j_{db},&&&j&\in(U,P,L,Q).
+\end{aligned}
+\tag{53.4}
+$$
+
+Every vertical is forced by (53.1). The four row shapes have prefix cost
+two and at most one future error; each triangle has prefix cost three
+and no future errors. All twelve currents are distinct for every
+nonzero $\delta$, including nonunits. Their integral gains are
+
+$$
+(0,1,1,0,-1,0,0,-1,0,1,1,0).
+\tag{53.5}
+$$
+
+For clarity, the inherited completeness argument uses weights two on
+paired paths and one on the two omitted-second paths. Three changed
+coefficients cost at least four. The omitted paths alone cannot supply
+$\delta D_{ab}$ on a forest. A single paired change is on $ab$; a paired
+change with an omitted path must complete its triangle through $ab$.
+Endpoint equations force both coefficients to be $\delta$, with no
+division. Every shape lifts integrally, and so does every comparison
+current: lift source-cycle coefficients $x,y$ with totals
+$(-x-y,x,x,y,y)$, lift $U,P,L$, and set $Q=T-U-P-L$, $V=-D(U+P)$.
+

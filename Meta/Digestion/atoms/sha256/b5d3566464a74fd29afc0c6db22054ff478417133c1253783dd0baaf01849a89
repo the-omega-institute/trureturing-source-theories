@@ -1,0 +1,65 @@
+### 53.3. Four adaptive queries, and the obstruction to three
+
+For $h=0$ set $N_0=Z,N_1=C$, and subtract $b$ from every reply.
+On $V_a$ call equality to $\delta$ bit one; on every other coordinate
+in this tree call equality to $-\delta$ bit one. Send all other residues
+to bit zero. On this fibre every honest prediction is one of those two
+named symbols, so a virtual mismatch always implies an actual error.
+
+1. Read the original $V_a$, obtaining $\beta$. For $\beta=0$ read a
+   fresh $O=U_{ac}$; for $\beta=1$ read a fresh $O=L_{ad}$.
+2. If $O=0$, read a fresh $Q_{ab}$. If its bit equals $\beta$, output
+   $N_\beta$. Otherwise read a different fresh $Q_{ab}$ and output
+   $N_{\text{last bit}}$.
+3. If $O=1$ and $\beta=0$, read $L_{cb}$: bit one identifies $C_L$.
+   Otherwise read $P_{cb}$: bit one identifies $C_P$, bit zero identifies
+   $Z$.
+4. If $O=1$ and $\beta=1$, read $Q_{db}$: bit one identifies $D_Q$.
+   Otherwise read $U_{db}$: bit one identifies $D_U$, bit zero identifies
+   $C$.
+
+The saturated triangles answer truthfully: $C_P,C_L$ have
+$(\beta,O)=(0,1)$ and $D_U,D_Q$ have $(1,1)$, and the partner tests
+separate them. A row shape honestly has $O=0$. If it reports $O=1$,
+its only future lie was there, so $V_a$ and partner replies are truthful
+and the tree returns the right row shape. If $O=0$, all triangles are
+excluded. Honest $V_a$ and $Q_{ab}$ bits both equal the row index.
+Agreement certifies that index, since the other row would require two
+lies. Disagreement exhausts the possible lie, and the second fresh
+$Q_{ab}$ reading is truthful. The cap is four, using available original
+segments and one vertical.
+
+For $p=2,h=1$, replace
+
+$$
+\begin{aligned}
+(Z,C,C_P,C_L,D_U,D_Q)&\longmapsto(A,B,C_U,C_Q,D_P,D_L),\\
+Q_{ab}&\longmapsto L_{ab},\\
+(L_{cb},P_{cb})&\longmapsto(Q_{cb},U_{cb}),\\
+(Q_{db},U_{db})&\longmapsto(L_{db},P_{db}).
+\end{aligned}
+$$
+
+Direct substitution in (53.1) gives the same truth table. Two fresh
+$L_{ab}$ segments remain. For odd $p,h=1$ restrict this tree by deleting
+$C_U,C_Q$; the upper bound is still four. For odd $p,h=-1$, one fresh
+$U_{cb}$ distinguishes the two saturated triangles, and zero queries
+cannot distinguish their full currents.
+
+For the lower bound, on each selected fibre every original coordinate
+is constant or has two honest consecutive integer values, scaled by
+$\delta$ and translated by $b$. The two values remain distinct modulo
+$p^k$, even for characteristic two. Restrict replies to those two values;
+at a constant coordinate choose any other residue for the second reply.
+Off-mask coordinates are constant. A deterministic depth-three policy
+has at most eight binary transcripts, padding early stops with fresh
+coordinates if necessary. Each of the two row shapes has four legal
+transcripts: all truthful, or one flipped reply at any of the three
+queries. Each triangle contributes one truthful transcript. Distinct
+full currents require disjoint transcript sets. The six-object fibres
+need $2\cdot4+4=12$ transcripts and the odd-one fibre needs
+$2\cdot4+2=10$, both exceeding eight. Each transcript is realized by a
+static whole word on the distinct queried coordinates, with at most one
+extra substitution for a row shape. This proves every adaptive lower
+bound in the table without a minimax search.
+

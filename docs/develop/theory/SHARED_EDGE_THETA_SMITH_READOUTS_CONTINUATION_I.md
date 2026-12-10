@@ -2062,3 +2062,491 @@ For the §51 common-row upper tree it checks all $64$ six-bit streams, with $24$
 For each tested $(d,\delta)$ the normalized $38$-query fibre has exactly $12+224(d-1)$ static completions: the four cost-two row objects allow either no extra substitution or one at any of the $56$ unused original coordinates with any different residue, while the eight cost-three triangles allow none. These are complete physical words fixed before the tree starts. The translated baselines are specified samples, not exhaustive baseline enumeration. The sixteen lower-bound DAGs are checked by the modulus-independent local induction (52.3); the witness file additionally records two static completions for each displayed five-query physical trace. The finite residue replays corroborate the universal argument; they do not constitute exhaustive global native-word enumeration, nor is universality inferred from the tested moduli. The new result is the conditional theorem above, with unrestricted exact $44$ sourced to §51.
 
 ## 追加锚（本行以下为增补区）
+
+## 53. Clean supported CSS labels: four adaptive versus five fixed physical supplements
+
+This section extends §§51–52 at shared Theory source pin
+`254d08ed01e0c8b08a34ce1c3d6fef6c53d07dba`. It adds conditional clean-label
+supplement minima and an exact CSS-label continuation on the specified
+two-omission fibre. The unrestricted full-current/full-response cap $44$,
+the $38+6$ physical construction, and its exact-six sharpness remain the
+results of §§51–52. No existing statement or manuscript byte is revised.
+
+### 53.1. Inherited geometry, input and access model
+
+Keep the scalar mixed-relator realization $X$ of Theorem 5, Theorem 15.1
+and §30.2: its literal mask, off-mask survivor $u$, digit-stage relations,
+graph cylinder, private word discs, oriented simplices and integer
+boundaries $B_1,B_2$. Keep the flat $A_5$ connection, frames and
+conductances. The native mask has $78$ vertices and $94$ original edges:
+rows $(ab,ac,cb,ad,db)$, four internally private paths $(U,P,L,Q)$ of
+lengths $(4,5,4,5)$ on each row, and one original vertical per source
+vertex. With head-positive source incidence $D$, its circulations obey
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+\tag{53.1}
+$$
+
+The input is one integral circulation, reduced modulo $d=p^k$, for any
+prime $p$ and $k\ge1$. One received word on the fixed finite ambient edge
+set differs from that same input, extended by zero off the mask, in at
+most three actual coordinates. Input and word are fixed before any
+private seed. A query reads a fresh original coordinate, with arbitrary
+replacement residues allowed; off-mask errors consume the same budget.
+Repeated samples of a path below always mean different original segments.
+
+In the inherited prime-power specialization, §§30.2 and 43.5 give
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/p^k[u],\qquad
+i_*[z]=p^{k-1}H(z)[u],\qquad H(z)=\sum_e(U_e+Q_e).
+\tag{53.2}
+$$
+
+For $p^a$-level edge qudits, $a\ge1$, the actual supported logical-$Z$
+label of an integral mask cycle is
+
+$$
+\ell_a(z)=p^{k-1}H(z)[u]\in\mathbb Z/p^{\min(k,a)}[u].
+\tag{53.3}
+$$
+
+The supported logical-$X$ quotient is trivial. The supported $Z$ label is
+identically zero for $a<k$ and has image of order $p$ for $a\ge k$.
+These are inherited composite-coefficient CSS facts, not new support or
+geometry claims. A clean label in the theorem means exact classical
+side information; it is not an additional substituted edge query or a
+quantum recovery operation.
+
+Fix any known integral comparison circulation $b$. Use precisely the
+§51 common-row prefix: two prescribed original segments on every
+horizontal path except $U_{ac}$ and $L_{ad}$, on each of which only one
+segment is read. No vertical is read. After subtracting $b$, the $38$
+replies are $\delta$ on $U_{ab}$ and zero elsewhere, with
+$0\ne\delta\in\mathbb Z/p^k$. This conditions on the entire fibre
+compatible with that transcript, not on an arbitrary restricted list.
+
+By the support classification of §51, the exact residue currents are
+$b+\delta w$, where the twelve integer shapes, in the order used below,
+are
+
+$$
+\begin{aligned}
+Z&=0,&A&=U_{ab}-P_{ab},&B&=U_{ab}-L_{ab},&C&=U_{ab}-Q_{ab},\\
+C_j&=U_{ab}-U_{ac}-j_{cb},&&&j&\in(U,P,L,Q),\\
+D_j&=U_{ab}-L_{ad}-j_{db},&&&j&\in(U,P,L,Q).
+\end{aligned}
+\tag{53.4}
+$$
+
+Every vertical is forced by (53.1). The four row shapes have prefix cost
+two and at most one future error; each triangle has prefix cost three
+and no future errors. All twelve currents are distinct for every
+nonzero $\delta$, including nonunits. Their integral gains are
+
+$$
+(0,1,1,0,-1,0,0,-1,0,1,1,0).
+\tag{53.5}
+$$
+
+For clarity, the inherited completeness argument uses weights two on
+paired paths and one on the two omitted-second paths. Three changed
+coefficients cost at least four. The omitted paths alone cannot supply
+$\delta D_{ab}$ on a forest. A single paired change is on $ab$; a paired
+change with an omitted path must complete its triangle through $ab$.
+Endpoint equations force both coefficients to be $\delta$, with no
+division. Every shape lifts integrally, and so does every comparison
+current: lift source-cycle coefficients $x,y$ with totals
+$(-x-y,x,x,y,y)$, lift $U,P,L$, and set $Q=T-U-P-L$, $V=-D(U+P)$.
+
+### 53.2. Exact conditional minima at every prime power
+
+**Theorem 53.1 (Clean-label physical supplements and label acquisition).**
+On the full prefix fibre (53.4), the following deterministic minima also
+hold for pointwise almost-sure exact private randomized policies with a
+uniform hard cap.
+
+If $a<k$, or if $p\mid\delta$, the actual label is constant on this fibre.
+Its acquisition needs zero further queries. Giving that label leaves the
+exact adaptive full-current and full ambient Hodge-response continuation
+equal to six, as in §§51–52. For $a<k$ the constant is zero; for
+$p\mid\delta$ and $a\ge k$ it is $\ell_a(b)$, which may be nonzero.
+
+If $a\ge k$ and $p\nmid\delta$, subtracting $\ell_a(b)$ and using the
+unit $\delta\bmod p$ identifies the relative gain $h=H(w)\bmod p$.
+The exact additional physical-query minima for the full residue current,
+or equivalently its full ambient response, are:
+
+| prime and supplied relative label | complete candidate fibre | adaptive | fixed |
+|---|---|---:|---:|
+| every $p$, $h=0$ | $Z,C,C_P,C_L,D_U,D_Q$ | 4 | 5 |
+| $p=2$, $h=1$ | $A,B,C_U,C_Q,D_P,D_L$ | 4 | 5 |
+| odd $p$, $h=1$ | $A,B,D_P,D_L$ | 4 | 4 |
+| odd $p$, $h=-1$ | $C_U,C_Q$ | 1 | 1 |
+
+Here a fixed supplement is chosen after the prefix and clean label are
+known, and before any supplement replies. Thus the worst conditional
+adaptive supplement is four, and its fixed counterpart is five. Without
+being given the clean label, acquiring the nonconstant actual CSS label
+from the same prefix has exact adaptive continuation six, although
+acquiring the full current also has cap six by §§51–52. These are
+conditional minima; no new unrestricted global CSS cap is asserted.
+
+*Proof of the p-adic split.* Formula (53.3) gives relative label
+$p^{k-1}\delta H(w)[u]$. It vanishes if $a<k$ or $p\mid\delta$.
+Otherwise the relative label is equivalent to $H(w)\bmod p$, yielding
+exactly the displayed fibres by (53.5). The only division is by the
+unit $\delta\bmod p$ in $\mathbb F_p$. In particular, no cancellation
+of a nonunit modulo $p^k$ occurs. A constant supplied label adds no
+information, so the §52 two-omission sharpness and §51 upper tree leave
+full recovery at six. The remaining minima are proved next.
+
+### 53.3. Four adaptive queries, and the obstruction to three
+
+For $h=0$ set $N_0=Z,N_1=C$, and subtract $b$ from every reply.
+On $V_a$ call equality to $\delta$ bit one; on every other coordinate
+in this tree call equality to $-\delta$ bit one. Send all other residues
+to bit zero. On this fibre every honest prediction is one of those two
+named symbols, so a virtual mismatch always implies an actual error.
+
+1. Read the original $V_a$, obtaining $\beta$. For $\beta=0$ read a
+   fresh $O=U_{ac}$; for $\beta=1$ read a fresh $O=L_{ad}$.
+2. If $O=0$, read a fresh $Q_{ab}$. If its bit equals $\beta$, output
+   $N_\beta$. Otherwise read a different fresh $Q_{ab}$ and output
+   $N_{\text{last bit}}$.
+3. If $O=1$ and $\beta=0$, read $L_{cb}$: bit one identifies $C_L$.
+   Otherwise read $P_{cb}$: bit one identifies $C_P$, bit zero identifies
+   $Z$.
+4. If $O=1$ and $\beta=1$, read $Q_{db}$: bit one identifies $D_Q$.
+   Otherwise read $U_{db}$: bit one identifies $D_U$, bit zero identifies
+   $C$.
+
+The saturated triangles answer truthfully: $C_P,C_L$ have
+$(\beta,O)=(0,1)$ and $D_U,D_Q$ have $(1,1)$, and the partner tests
+separate them. A row shape honestly has $O=0$. If it reports $O=1$,
+its only future lie was there, so $V_a$ and partner replies are truthful
+and the tree returns the right row shape. If $O=0$, all triangles are
+excluded. Honest $V_a$ and $Q_{ab}$ bits both equal the row index.
+Agreement certifies that index, since the other row would require two
+lies. Disagreement exhausts the possible lie, and the second fresh
+$Q_{ab}$ reading is truthful. The cap is four, using available original
+segments and one vertical.
+
+For $p=2,h=1$, replace
+
+$$
+\begin{aligned}
+(Z,C,C_P,C_L,D_U,D_Q)&\longmapsto(A,B,C_U,C_Q,D_P,D_L),\\
+Q_{ab}&\longmapsto L_{ab},\\
+(L_{cb},P_{cb})&\longmapsto(Q_{cb},U_{cb}),\\
+(Q_{db},U_{db})&\longmapsto(L_{db},P_{db}).
+\end{aligned}
+$$
+
+Direct substitution in (53.1) gives the same truth table. Two fresh
+$L_{ab}$ segments remain. For odd $p,h=1$ restrict this tree by deleting
+$C_U,C_Q$; the upper bound is still four. For odd $p,h=-1$, one fresh
+$U_{cb}$ distinguishes the two saturated triangles, and zero queries
+cannot distinguish their full currents.
+
+For the lower bound, on each selected fibre every original coordinate
+is constant or has two honest consecutive integer values, scaled by
+$\delta$ and translated by $b$. The two values remain distinct modulo
+$p^k$, even for characteristic two. Restrict replies to those two values;
+at a constant coordinate choose any other residue for the second reply.
+Off-mask coordinates are constant. A deterministic depth-three policy
+has at most eight binary transcripts, padding early stops with fresh
+coordinates if necessary. Each of the two row shapes has four legal
+transcripts: all truthful, or one flipped reply at any of the three
+queries. Each triangle contributes one truthful transcript. Distinct
+full currents require disjoint transcript sets. The six-object fibres
+need $2\cdot4+4=12$ transcripts and the odd-one fibre needs
+$2\cdot4+2=10$, both exceeding eight. Each transcript is realized by a
+static whole word on the distinct queried coordinates, with at most one
+extra substitution for a row shape. This proves every adaptive lower
+bound in the table without a minimax search.
+
+### 53.4. Five fixed queries in the six-object fibres
+
+For $h=0$ query fresh $U_{ab},Q_{ab},U_{ac},L_{ad},V_b$. The following
+table lists integer prediction coefficients $w_q$; actual predictions
+are $b_q+\delta w_q$, without division by $\delta$ in the residue ring.
+
+| shape | $U_{ab}$ | $Q_{ab}$ | $U_{ac}$ | $L_{ad}$ | $V_b$ | remaining errors |
+|---|---:|---:|---:|---:|---:|---:|
+| $Z$ | 0 | 0 | 0 | 0 | 0 | 1 |
+| $C$ | 1 | -1 | 0 | 0 | -1 | 1 |
+| $C_P$ | 1 | 0 | -1 | 0 | 0 | 0 |
+| $C_L$ | 1 | 0 | -1 | 0 | -1 | 0 |
+| $D_U$ | 1 | 0 | 0 | -1 | 0 | 0 |
+| $D_Q$ | 1 | 0 | 0 | -1 | -1 | 0 |
+
+Fixed queried words for two shapes with future allowances $r_i,r_j$
+must have Hamming distance at least $r_i+r_j+1$. Necessity follows by
+splitting any smaller differing support into substitutions for the two
+static completions; sufficiency is the Hamming triangle inequality.
+The table has row-row distance three, row-triangle distance at least
+two, and triangle-triangle distance at least one. Thus five suffice for
+arbitrary replacements, using actual original capacities.
+
+To rule out four, let $S$ consist of types
+$\{U_{ab},Q_{ab},V_a,V_b\}$, exactly where $Z,C$ differ. Their one-error
+balls force at least three queries in $S$, leaving at most one outside.
+If $V_b$ is absent, separating $C_P,C_L$ requires a query in
+$\{P_{cb},L_{cb},V_c\}$, and separating $D_U,D_Q$ requires one in
+$\{U_{db},Q_{db},V_d\}$. These disjoint sets lie outside $S$, which
+is impossible with one outside query. Hence $V_b$ must be queried.
+
+The distance-two requirement for $C_P,Z$ forces a $U_{ab}$ query,
+and that for $D_Q,C$ forces a $Q_{ab}$ query. With exactly three in
+$S$, they are $U_{ab},Q_{ab},V_b$. The one outside query would have
+to lie in both $\{U_{ac},P_{cb}\}$ and $\{L_{ad},Q_{db}\}$ to give
+the second distances, an impossibility. With all four in $S$, these
+pairs force two $U_{ab}$ readings, two $Q_{ab}$ readings and $V_b$,
+already five queries. Thus four fixed queries fail.
+
+The substitutions in §53.3 give the binary-one case, with fixed set
+$P_{ab},L_{ab},U_{ac},L_{ad},V_b$. The prediction column for $P_{ab}$
+is obtained by the known affine symbol translation $P_{ab}+\delta$;
+this is not a new physical observable. The same distance argument
+applies. For odd $p,h=1$, the four original queries
+$P_{ab},L_{ab},L_{ad},V_b$ pass the unequal-radius distance test, and
+the adaptive lower bound already rules out three fixed queries.
+The odd-minus-one minimum is one as above.
+
+The six-object zero-relative-label fibre need not have actual label
+zero: take the integral baseline $b=A$, with $H(b)=1$. Its six currents
+then have the same nonzero label $p^{k-1}[u]$, while remaining distinct
+currents and full responses. This retains the four/five separation
+within one nonzero supported class.
+
+### 53.5. Exact six to acquire the nonconstant CSS label
+
+The upper bound is the original six-query full-current tree of §51,
+followed by (53.5). The lower bound uses saved, independently checkable
+finite induction certificates. This is a finite structural proof,
+separate from finite residue sampling.
+
+On the twelve integer shapes, every physical coordinate has one value
+or two consecutive integer values. Replace a two-value column by its
+binary rank vector, identify complementary vectors, and deduplicate.
+Include the constant vector. The twenty horizontal types and four
+original verticals give $19$ question types, including the constant;
+off-mask coordinates add only that constant type. Nonzero scaling
+keeps the two honest symbols distinct for every modulus. Grant
+unlimited fresh copies of every type, even of vertical types. This
+relaxes physical access and is used only for lower bounds.
+
+For $p=2$ the target vector is (53.5) modulo two; for odd $p$ its three
+distinct values are $-1,0,1$. Since $\delta$ is a unit modulo $p$,
+these are exactly the actual-label distinctions. No additional case
+is needed for a larger prime or precision exponent.
+
+A state is $(c,h)$, with $c_i\in\{0,1,2,3,4\}$ recording total
+prefix-plus-continuation discrepancies, clipped at four, and $h$
+queries left. A candidate is live iff $c_i\le3$. The initial costs
+are $(2,2,2,2,3,3,3,3,3,3,3,3)$. On partition $q$ and reply $r$,
+
+$$
+S(c,q,r)_i=\min\{4,c_i+\mathbf1_{q_i\ne r}\}.
+\tag{53.6}
+$$
+
+A state is ambiguous when its live candidates include two different
+target labels, not merely two currents. Each saved depth-five lower
+DAG contains its root; every saved state is ambiguous; at positive
+depth it supplies one reply $r_q$ for every question $q$, with
+$(S(c,q,r_q),h-1)$ also saved. At depth zero it is still ambiguous.
+Induction on $h$ proves failure against every policy at that state.
+There are $7{,}254$ states for the binary CSS target and $7{,}253$
+for the odd-prime CSS target. Their roots therefore prove that five
+queries fail even with unlimited copies of all question types.
+
+The standard-library checker reconstructs the integer currents,
+targets, partitions and root. It checks the exact question lists,
+unique state keys, cost and horizon ranges, ambiguity at every node,
+all reply-list lengths, and every prescribed successor. State rows
+have layout $[c_0,\ldots,c_{n-1},h,\mathrm{replies}]$ for the relevant
+candidate count $n$. Its default certificate checker never calls
+the minimax solver; the optional generation mode is not needed.
+
+At a nonconstant coordinate undo any complementation and return the
+corresponding honest symbol. At a constant coordinate the second
+symbol may be any different residue. For every surviving candidate,
+assign these replies to the distinct queried original coordinates and
+its honest values everywhere else. This is one static whole word
+with total discrepancy at most three, including the prescribed prefix.
+It extends by zero off-mask if no off-mask errors are requested.
+Thus the lower bound does not posit an adversary that changes the
+received word during a run. Combined with the §51 tree, it proves
+exact six for acquisition of the actual nonconstant CSS label.
+
+The five other saved DAGs independently corroborate full-current six
+and the adaptive supplement entries; their state counts are
+$7{,}264$ (full), $140$ (zero), $140$ (binary one), $51$ (odd one),
+and $1$ (odd minus one). They are unnecessary for the direct four/five
+proof above. Physical upper trees are checked separately with the
+actual unused-segment capacities and single-use verticals. The relaxed
+unlimited game supplies no physical upper-bound claim.
+
+### 53.6. Full ambient response and private randomness
+
+Use the unchanged boundaries and literal zero extension $i$ of
+§§39, 43.5 and 45.8. Put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\tag{53.7}
+$$
+
+The finite geometric identity gives $GA_p=A_pG=I$ modulo $p^k$,
+including $p=2,k=1$. For an integral mask cycle,
+
+$$
+B_1i(z)=0,\qquad A_pi(z)-i(z)=B_2\bigl(pB_2^{\mathsf T}i(z)\bigr).
+\tag{53.8}
+$$
+
+The latter is an actual integral boundary before reduction, so it
+also preserves the actual CSS class. The output maps
+$z\mapsto A_pi(z)$ and $y\mapsto\operatorname{res}_{\rm mask}(Gy)$
+are inverse on the response image and use no queries. They preserve
+the same integral input, whole corrupted word, prefix, supplied
+label, seed and original coordinate positions. Hence every minimum
+above transfers exactly to the full ambient response, including its
+off-mask output coordinates. No transformed-coordinate oracle,
+harmonic projection or new Hodge construction is introduced.
+
+For fixed finite ambient set, modulus and CSS level, the relevant
+residue-current/static-word pairs, including their actual supplied
+labels, are finite. Choose an integral representative for each residue
+current; the label here is determined by that residue. Intersect
+the probability-one correctness and uniform-hard-cap events over
+all pairs compatible with the prefix. Any seed in this intersection
+gives a deterministic policy with the same cap, contradicting any
+of the deterministic lower bounds if a smaller cap were possible.
+This establishes the randomized claims without choosing the actual
+experimental word after its seed. All upper policies are deterministic.
+
+### 53.7. Exact replay evidence, attribution and limits
+
+The supplied persistent packet is
+`complex-phase-mps-20261210/smith-hodge-minimal-probes`: `proof.txt`,
+`replay.py`, `certificates.json`, `static_witnesses.json`,
+`replay_result.json`, `ambient_replay.py`, `ambient_geometry.py`,
+and `ambient_result.json`. The proof has SHA-256
+`150f20c44b23c3b590de8845be2a5a732ef66fa2627c1816df25a8a91b84755b`;
+the saved certificate has SHA-256
+`47ec51f6b6a8a00f33485a111f4371f8759186e7bf87b09d806a92f0481786e5`.
+The proof and original reports name earlier source pin
+`7d5db07d93915abc55faa0bcd920ad5dcbac8893`. Read-only exact-blob
+comparison found both relevant Theory volumes byte-identical there
+and at the shared pin of this section. The main-volume SHA-256 is
+`474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717`;
+Continuation I has SHA-256
+`195f225feada671f5ee7ae278dc626b1a327d91f10c50669a5c741719a6e4fc0`.
+At that pin its highest numbered section is §52, so §53 is unused.
+The evidence pins are retained, not silently relabeled.
+
+Both default replays were rerun in isolated Python with bytecode
+disabled and receipt writes intercepted in memory. Regenerated
+`static_witnesses.json`, `replay_result.json` and `ambient_result.json`
+matched the saved files byte-for-byte. The local `audit_replay.py`
+repeats these comparisons; `audit-physical-result.json` and
+`audit-ambient-result.json` record their successful outcomes. No
+certificate generation, build, kernel compilation or publication
+was performed for this audit.
+
+The physical replay covers $(p,k)=(2,1),(2,2),(2,3),(2,4),(3,1),
+(3,2),(3,3),(5,1),(5,2),(7,1)$ and every nonzero $\delta$ at those
+precisions: $96$ complete weighted-support classifications. It
+reconstructs the $78$-vertex/$94$-edge mask and forced integer
+verticals. For each $(p^k,\delta)$ it enumerates exactly
+$12+224(p^k-1)$ whole static $94$-edge completions of the normalized
+prefix: the four cost-two row shapes allow no extra error or one
+error at any of $56$ unused coordinates with any different residue;
+the eight saturated triangles allow none. Counts are $372{,}096$
+normalized instances and $372{,}096$ instances after the specified
+integral translations, totaling $744{,}192$. No incorrect target or
+repeated physical coordinate was found. The translated baselines
+are specified samples, not all integral translations.
+
+The default run also checks all seven lower DAGs and their physical
+upper trees. Full/CSS games have $19$ relaxed types; the four
+supplement games have $11,11,7,2$ types. Exhaustive capacity-respecting
+fixed-query tests reject respectively $1{,}418$, $1{,}418$, $136$ and
+$1$ useful type multisets below the displayed achieving fixed caps.
+Constant or otherwise useless coordinates cannot improve fixed
+Hamming distances, so omitting them from this enumeration is sound.
+An explicit three-query lower-bound trace at original zero-based
+positions $(90,91,2)=(V_a,V_b,\text{third }U_{ab})$ has normalized
+replies $(0,0,1)$. The saved completions are $Z$, with errors
+$\{0,1,2\}$, and $C_P$, with errors $\{18,40,41\}$. Both have
+relative label zero and three actual substitutions. This single
+trace illustrates ambiguity; the DAG or transcript count supplies
+the bound against every question choice.
+
+The ambient constructor is inherited verbatim from the §43.6 replay
+`fixed-mass-petz-wu-20261209/smith/runner/ad629a6e72c89d6d7e34b88e/attempt-1/replay.py`,
+whose SHA-256 is
+`c673102c321c65a54f61a652104921117600830be264062a2ffd22169af9324a`.
+Exact source-segment comparison confirmed every retained function
+and the mask class, including `concrete_complex`, unchanged. This
+is the same §43.6 generated instance, not a claim of identity with
+an unspecified earlier archived face list. Its exact ordered
+edge/face digest is
+`ad7b21993efe6cfa87739f75f85f2dfed617ee00284142122ada5e2993d93596`.
+It has $2{,}303$ vertices, $7{,}930$ edges and $5{,}628$ triangles,
+the inherited flat $A_5$ image of order $60$, and a $20$-generator
+presentation with nineteen unit Smith factors and nine. The latter
+follows from determinant nine and rank nineteen modulo three, not
+a numerical Smith reduction of the full ambient boundary matrix.
+
+On this one order-nine complex the ambient run checks all twelve
+new witness shapes in $14$ operator/syndrome cases, for $168$ full
+responses. The tested precisions are $(2,1),(2,2),(2,4),(3,1),(3,2),
+(3,3),(5,2)$, with distinct syndromes from
+$\{1,p,p^{k-1}\}\setminus\{0,p^k\}$. Each case has twelve distinct
+responses; the checker verifies $B_1x=B_1y=0$, explicit triangular
+fillings for $y-x$, and the full geometric inverse on every ambient
+edge. At $p=3,k=2,\delta=1$, the baseline $A$ gives six distinct
+currents/responses with the same actual nine-level label $3[u]$.
+No inverse or chain-identity failure occurred. Tests of the Hodge
+operator at other primes do not give this order-nine complex new
+nontrivial CSS labels at those primes.
+
+Universality over primes and exponents comes from the inherited
+family, support classification, direct trees and distance arguments,
+the modulus-independent DAG induction, and (53.7)–(53.8). The finite
+residue checks are corroboration. They do not enumerate every global
+native word, off-mask substituted word, or integral baseline. The
+proof covers arbitrary off-mask substitutions by the same budget
+and static-extension argument. The ambient run checks the stated
+witness vectors, not every ambient vector or every member of the
+prime-power family.
+
+All geometry, integral lifts, marked inclusion and composite CSS
+interpretation are credited to §§5, 15, 30.2 and 43.5; the response
+and its inverse to §§39, 43.5 and 45.8; the earlier fixed and
+one-substitution distinctions to §§40–41 and 43; the cap-$44$ tree
+to §51; and exact-six full-current sharpness and the certificate
+method to §52. The new claims here are the clean-label supplement
+table and exact-six nonconstant CSS acquisition on (53.4). External
+context is the CSS construction of Calderbank–Shor and Steane
+(DOIs `10.1103/PhysRevA.54.1098`, `10.1098/rspa.1996.0136`) and
+combinatorial Hodge theory of Horak–Jost and Jiang–Lim–Yao–Ye
+(`10.1016/j.aim.2013.05.007`, `10.1007/s10107-010-0419-x`). Those
+works are context, not sources of the sharp supplement minima.
+
+This is an ordinary mathematical proof with exact finite certificates,
+not Lean/kernel verification or a literature-priority claim. It
+settles no identified external open problem and makes no claim about
+arbitrary-prefix supplement formulae, unrestricted clean-label query
+complexity, or an efficient quantum correction channel. The audit
+and append draft were prepared from the supplied proof and exact
+reports without delegation, oracle use, builds or repository mutation.
+
+## 追加锚（本行以下为增补区）
