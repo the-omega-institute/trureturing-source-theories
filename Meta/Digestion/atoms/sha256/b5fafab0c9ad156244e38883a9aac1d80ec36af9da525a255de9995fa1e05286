@@ -1,0 +1,46 @@
+**Lemma 91.2 (Weighted comparison and finite-row spectral converse).** Suppose $0\le T\le I$ on the full $4^m$-dimensional carrier and
+
+$$
+\operatorname{Tr}T\tau_{j,m}^{\otimes m}\le e^{-R_j},\qquad j=1,2.
+\tag{91.13}
+$$
+
+Then $\operatorname{Tr}TG_m^{\otimes m}\le e^{-\bar R}$, where $\bar R=(R_1+R_2)/2$. If $V_*$ bounds $V(\rho,G_m)$ and $d=\bar R-mD(\rho\Vert G_m)>0$, every such effect has rejection $\alpha=\operatorname{Tr}\rho^{\otimes m}(I-T)$ satisfying
+
+$$
+\alpha\ge
+\left[\sqrt{\left(1-\frac{4mV_*}{d^2}\right)_+}-e^{-d/4}\right]_+^2.
+\tag{91.14}
+$$
+
+At every fixed $0<\varepsilon<1$, the necessary halfspace for $\alpha\le\varepsilon$ is
+
+$$
+\bar R\le mD(\rho\Vert G_m)
++\sqrt{mV(\rho,G_m)}\,q_\varepsilon
++O_\varepsilon(\log(m+1)),\qquad q_\varepsilon=\Phi^{-1}(\varepsilon).
+\tag{91.15}
+$$
+
+*Proof.* The literature-attested weighted mean $A\#_\lambda B=A^{1/2}(A^{-1/2}BA^{-1/2})^\lambda A^{1/2}$ is tensor multiplicative, positively homogeneous with weights $(1-\lambda,\lambda)$ and bounded by $(1-\lambda)A+\lambda B$. Consequently the two original inequalities imply, for every $0\le\lambda\le1$,
+
+$$
+\operatorname{Tr}T(\tau_{1,m}\#_\lambda\tau_{2,m})^{\otimes m}
+\le e^{-[(1-\lambda)R_1+\lambda R_2]}.
+\tag{91.16}
+$$
+
+Apply the arithmetic bound to $e^{R_1}\tau_1^{\otimes m}$ and $e^{R_2}\tau_2^{\otimes m}$; taking its trace against $T$ gives at most one. The case $\lambda=1/2$ is the claimed midpoint cost. This retains the separate exponential weights exactly. It neither restricts $T$ to commute with a state nor replaces the physical budgets by a single assumed mixture constraint.
+
+Let $(r_a,|a\rangle)$ and $(s_b,|b\rangle)$ be spectral pairs of $r,S$. The masses $r_a|\langle a,b\rangle|^2$ form a probability law on $\log(r_a/s_b)$ even if $\operatorname{Tr}S<1$. Its mean and variance are exactly $D(r\Vert S)$ and $V(r,S)$, by expanding both moments. Under tensor powers its variable $L_m$ is an independent sum within each row.
+
+If $\operatorname{Tr}S^{\otimes m}T\le e^{-R}$, split each overlap on $\{L_m\le R-g\}$ into its $I-T$ and $T$ parts. The weighted $\ell^2$ triangle inequality, $(I-T)^2\le I-T$, $T^2\le T$, and $r_a\le e^{R-g}s_b$ there give
+
+$$
+\sqrt{\Pr\{L_m\le R-g\}}
+\le\sqrt{\operatorname{Tr}r^{\otimes m}(I-T)}+e^{-g/2}.
+\tag{91.17}
+$$
+
+Using $r=\rho$, $S=G_m$, $R=\bar R$, $g=d/2$ and Chebyshev proves (91.14). Uniform faithfulness bounds all log-eigenvalue ratios and third centered moments. The variance has the positive limit computed below. Berry–Esseen in (91.17), with $g=2\log(m+1)$, and inversion near the fixed interior Gaussian quantile prove (91.15). $\square$
+

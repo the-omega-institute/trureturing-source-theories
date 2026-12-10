@@ -1,0 +1,95 @@
+**Theorem 91.3 (Exact-center risk one under the original common cutoff).** Suppose
+
+$$
+h_m\to0,\qquad \sqrt m\,h_m^2\to\infty.
+\tag{91.18}
+$$
+
+For any bounded threshold displacements $x_{1,m},x_{2,m}$, the infimum rejection under (91.13) with $R_j=mD_{j,m}+\sqrt m\,x_{j,m}$ tends to one. This infimum is over every collective effect. Each binary optimum at its own threshold, in contrast, tends to $\Phi(x_j/\sigma_j)$ whenever $x_{j,m}\to x_j$, where
+
+$$
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix},\qquad
+\sigma_1=a\sqrt V,\quad\sigma_2=b\sqrt{2V},\qquad
+\sigma_G^2=\frac{\Sigma_{11}+2\Sigma_{12}+\Sigma_{22}}4>0.
+\tag{91.19}
+$$
+
+Delete exactly the same bond $(N_m,N_m+1)$ in the reference and both actual input Hamiltonians (91.5), and form ordinary Petz from that cut reference and its actual retained compression. Let $\widehat\rho_{k,m}$ be both actual cut Gibbs nulls and $\widehat\tau_{j,m}$ both actual cut returns. If the original uniform cutoff error satisfies
+
+$$
+B_m=B_{\mathrm{cut},m}=o(m^{-1/2}),
+\tag{91.20}
+$$
+
+the same risk-one conclusion holds for
+
+$$
+\widehat\pi_m(R_1,R_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}T\widehat\tau_{j,m}^{\otimes m}\le e^{-R_j},\ j=1,2}}
+\max_{k=1,2}\operatorname{Tr}\widehat\rho_{k,m}^{\otimes m}(I-T).
+\tag{91.21}
+$$
+
+It also holds with each threshold centered at any selected exact cut entropy $U_{kj,m}=D(\widehat\rho_{k,m}\Vert\widehat\tau_{j,m})$, including $U_{jj,m}$ and $\min_kU_{kj,m}$. Every actual cut null separately has rejection tending to one uniformly over feasible effects.
+
+*Proof.* In the uncut problem the exact deficit in Lemma 91.2 is
+
+$$
+d=mJ_m+\frac{\sqrt m}{2}(x_{1,m}+x_{2,m}).
+\tag{91.22}
+$$
+
+By (91.6) and (91.18), $d/\sqrt m\to\infty$, so (91.14) forces rejection to one, uniformly on bounded displacement sets. The zero effect is feasible, giving the matching upper bound one. In particular the acceptance is at most $O((mh_m^4)^{-1})+2e^{-c_0mh_m^2}$ for a fixed $c_0>0$ on these sets.
+
+At zero angle the centered eigenvalue scores are $-a(X_+-p)$ and $-b(X_++X_--1)$ under the independent original orbital occupations. This gives (91.19), and continuity yields $V(\rho,G_m)\to\sigma_G^2$ and $V(\rho,\tau_{j,m})\to\sigma_j^2$.
+
+The binary direct construction is the one of [Ke Li, §3.2 and Theorem 5](https://arxiv.org/abs/1208.1400v3), already used in preceding-volume §12. Explicitly, for the tensor null eigenpairs $(r_a,|a\rangle)$ put $P_a=\mathbf1\{S^{\otimes m}\le r_ae^{-R}\}$ and let $T$ project onto the span of $P_a|a\rangle$. Ordering $r_a$ increasingly makes the ranges nested. Gram–Schmidt adds at most one vector of $S^{\otimes m}$ expectation $r_ae^{-R}$ for each $a$, so the total cost is at most $e^{-R}$. Since the span contains each $P_a|a\rangle$, rejection is at most $\Pr\{L_m<R\}$. Together with (91.17) and uniform Berry–Esseen this gives the rowwise binary limit and
+
+$$
+H_{j,\mathrm{bin},m}(\varepsilon)
+=mD_{j,m}+\sqrt m\,\sigma_jq_\varepsilon+o(\sqrt m).
+\tag{91.23}
+$$
+
+For cutting, the uniform estimates of preceding-volume §§5,13 and Theorem 87.5 give one-copy density errors $O(B_m)$ on our compact chart, with $B_m\le C_0e^{-c_0(N_m-4)}$. The cut matrices are the actual outputs of (91.1) with its cut reference factors. Define at their exact values
+
+$$
+\widehat G_m=\widehat\tau_{1,m}\#\widehat\tau_{2,m},\qquad
+\widehat J_{k,m}=rac{U_{k1,m}+U_{k2,m}}2
+-D(\widehat\rho_{k,m}\Vert\widehat G_m).
+\tag{91.24}
+$$
+
+Faithful log and mean calculus is locally Lipschitz, so uniformly in $k,j$,
+
+$$
+\begin{aligned}
+U_{kj,m}&=D_{j,m}+O(B_m),\\
+D(\widehat\rho_{k,m}\Vert\widehat G_m)&=D(\rho\Vert G_m)+O(B_m),\\
+\widehat J_{k,m}&=J_m+O(B_m)=\kappa h_m^2(1+o(1)).
+\end{aligned}
+\tag{91.25}
+$$
+
+The last equality uses $B_m/h_m^2=(\sqrt m B_m)/(\sqrt m h_m^2)\to0$. Apply the weighted comparison and spectral converse directly to these actual cut matrices, once for each actual null. Its deficit is (91.22) plus $O(mB_m)=o(\sqrt m)$. The variances stay bounded and tend to (91.19). This proves the stated conclusion for both actual nulls and for all listed exact cut centers. A necessary cut halfspace at worst rejection at most $\varepsilon$ is, for each $k$,
+
+$$
+\bar R\le mD(\widehat\rho_{k,m}\Vert\widehat G_m)
++\sqrt{mV(\widehat\rho_{k,m},\widehat G_m)}\,q_\varepsilon
++O_\varepsilon(\log(m+1)).
+\tag{91.26}
+$$
+
+For the binary achievable coefficient, positivity and the density errors imply the one-copy orders $e^{-CB_m}\tau_{j,m}\le\widehat\tau_{j,m}\le e^{CB_m}\tau_{j,m}$. Tensoring gives threshold shifts $CmB_m=o(\sqrt m)$. Each cut null has relative entropy $D(\widehat\rho_{k,m}\Vert\rho)=O(B_m^2)$: its linear variation vanishes on trace-one perturbations. Tensorization and Pinsker bound the risk change for every effect, for each $k$, by $C\sqrt m B_m=o(1)$. Bracketing the target level by $\varepsilon\pm\eta$ and then $\eta\downarrow0$ gives
+
+$$
+\widehat H_{j,\mathrm{bin},m}(\varepsilon)
+=mD_{j,m}+\sqrt m\,\sigma_jq_\varepsilon+o(\sqrt m),
+\tag{91.27}
+$$
+
+where the binary problem retains both actual cut nulls and only alternative $j$. Any listed exact cut center can replace $D_{j,m}$ here. This argument uses $\sqrt m B_m=o(1)$, not $mB_m=o(1)$. Neither equal cut nulls nor exact cut Schur symmetry is assumed. Also $B_m=o(|h_m|)$ under (91.18)–(91.20), so all order-$h_m$ commutators in (91.12) survive cutting, for either actual null. Nonproductness and positive pre-deletion bonds persist. $\square$
+
+For exact zero displacements, each marginal risk tends to $1/2$. A putative two-score Gaussian union law with covariance (91.19) would give $3/4-\arcsin(1/\sqrt2)/(2\pi)=5/8$; the actual compound risk tends to one. This is an existence obstruction for the specified nonbracketing family, not a claim about all two-coherent or bracketing families.
+

@@ -1,0 +1,4 @@
+### 91.2. Separate budgets and a converse for all collective effects
+
+For positive definite $r,S$ with $\operatorname{Tr}r=1$, use $D(r\Vert S)=\operatorname{Tr}r(\log r-\log S)$ even when $S$ has trace below one. Set $V(r,S)=\operatorname{Tr}r(\log r-\log S-D(r\Vert S)I)^2$. No normalization of $G_m$ is made.
+

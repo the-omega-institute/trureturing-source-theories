@@ -1,0 +1,104 @@
+**Theorem 91.1 (Two physical coherent returns with exact entropy calibration).** Let $h_m\to0$ and $v_{j,m}\to0$. There are unique nearby positive tilts $t_{1,m}\to a$, $t_{2,m}\to b$ such that the actual preparations
+
+$$
+\begin{aligned}
+\phi_{1,m}&=-ch_m,&\phi_{2,m}&=-(c-1)h_m,\\
+L_{j,m}&=\operatorname{Rot}(\phi_{j,m})
+               \operatorname{diag}q_j(t_{j,m})
+               \operatorname{Rot}(\phi_{j,m})^{\mathsf T},\\
+W_{j,m}&=\mathcal F^{-1}(K,L_{j,m}),&
+\tau_{j,m}&=\rho_{L_{j,m}}
+\end{aligned}
+\tag{91.5}
+$$
+
+have common uncut Gibbs null $\rho$, ordinary Petz alternatives $\tau_{j,m}$, and exact centers $D_{j,m}=D(\rho\Vert\tau_{j,m})=I+v_{j,m}$. For the unnormalized midpoint mean $G_m=\tau_{1,m}\#\tau_{2,m}$,
+
+$$
+J_m:=\frac{D_{1,m}+D_{2,m}}2-D(\rho\Vert G_m)
+=\kappa h_m^2(1+o(1)).
+\tag{91.6}
+$$
+
+For all sufficiently small nonzero $h_m$, both alternatives fail to commute with $\rho$ and with one another. Both null-to-return angles are nonzero fixed multiples of $h_m$. The physical-site hopping expectations have nonzero limits, and all pre-deletion bonds are positive.
+
+*Proof.* The actual quasi-free density of any two-mode symbol is
+
+$$
+\rho_L=\det(I-L)\ \oplus\ [L-\det(L)I_2]\ \oplus\ \det L.
+\tag{91.7}
+$$
+
+Thus each density in (91.5) is $s_{0,j}\oplus M_j\oplus s_{2,j}$ with
+$M_j=\operatorname{Rot}(\phi_j)\operatorname{diag}(B_j,A_j)\operatorname{Rot}(\phi_j)^{\mathsf T}$. It has trace one, and no scalar sector is omitted. Since $t_j\to(a,b)$ and $h\to0$, both targets eventually lie in the same compact chart. Applying its inverse realizes the prescribed pair of Gibbs and returned symbols with one actual initial Hamiltonian per label; prescribing $L_j$ does not change the recovery map.
+
+Rotation invariance of the eigenvalues and scalar sectors gives the exact full-density entropies
+
+$$
+\begin{aligned}
+E_1(t,h)&=I_1(t)+\delta(\xi-t)\sin^2(ch),\\
+E_2(t,h)&=I_2(t)+\delta\xi\sin^2((c-1)h).
+\end{aligned}
+\tag{91.8}
+$$
+
+The log expectation changes by $-\delta g_j\sin^2\phi_j$. Both $I_j'$ are positive at $a,b$, and $\partial_tE_1=I_1'(t)-\delta\sin^2(ch)$ stays positive nearby. The implicit function theorem gives the exact equations $E_j(t_{j,m},h_m)=I+v_{j,m}$ and displacement
+
+$$
+\max_j|t_{j,m}-t_{j,*}|=O(h_m^2+\max_j|v_{j,m}|),
+\qquad(t_{1,*},t_{2,*})=(a,b).
+\tag{91.9}
+$$
+
+These equations, not a finite Taylor compensation, define the preparations.
+
+For completeness the coefficient in (91.6) is the coefficient already derived in preceding-volume §25. Scalar logs of $G$ average exactly, and $\det(M_1\#M_2)=\sqrt{\det M_1\det M_2}$, so the middle log defect is traceless and
+
+$$
+J=\operatorname{Tr}\rho\!\left(\log G-rac{\log\tau_1+\log\tau_2}{2}\right)
+=\delta\left(\log(M_1\#M_2)-\frac{\log M_1+\log M_2}{2}\right)_{HH}.
+$$
+
+Divide $M_j$ by $\sqrt{\det M_j}$. For determinant-one positive $2\times2$ matrices $X,Y$, Cayley–Hamilton gives
+
+$$
+X\#Y=\frac{X+Y}{\sqrt{\det(X+Y)}}.
+\tag{91.10}
+$$
+
+Indeed for $C=X^{-1/2}YX^{-1/2}$, $\det C=1$ and $C^{1/2}=(I+C)/\sqrt{2+\operatorname{Tr}C}$. The removed scalar factors cancel in the log defect.
+
+Rotate the first high orbital to zero; put $\omega=\phi_2-\phi_1$ and $\zeta=-\phi_1$. The traceless vectors of the determinant-one summands have lengths $\sinh u_1,\sinh u_2$ and doubled angles $0,2\omega$. Their sum has doubled angle $2w\omega+O(\omega^3)$. Its determinant-normalized mean has positive log eigenvalue
+
+$$
+H-2w(1-w)\sinh H\cosh H\,\omega^2+O(\omega^4).
+$$
+
+Taking its high-null expectation and subtracting $[u_1\cos(2\zeta)+u_2\cos(2\zeta-2\omega)]/2$ gives
+
+$$
+P\zeta\omega+Q\omega^2+O((|\zeta|+|\omega|)^4).
+\tag{91.11}
+$$
+
+The pure $\zeta^2$ term cancels. Analyticity and simultaneous angle reversal give the uniform fourth-order remainder near the positive limiting gaps. In (91.5), $\zeta=ch$, $\omega=h$, hence
+
+$$
+J_m=\kappa h_m^2+
+O\!\left(h_m^4+\max_j|t_{j,m}-t_{j,*}|h_m^2\right),
+$$
+
+which proves (91.6). The null angle zero lies outside the interval between the two leading returned angles. This nonbracketing position and the unequal positive gaps produce the positive sign; no such sign is asserted for every geometry.
+
+The operator norms of the commutators are
+
+$$
+\begin{aligned}
+\|[\tau_1,\tau_2]\|&=	frac12(B_1-A_1)(B_2-A_2)|\sin(2h)|,\\
+\|[\rho,\tau_j]\|&=	frac12\delta(B_j-A_j)|\sin(2\phi_j)|.
+\end{aligned}
+\tag{91.12}
+$$
+
+Their leading coefficients are nonzero. The limiting orbital gaps are nonzero, so the site hopping covariances in the original two sites are nonzero. Gauge-invariant product states have zero such hopping expectation. Positive bonds and faithfulness persist inside the fixed inverse neighborhood. $\square$
+

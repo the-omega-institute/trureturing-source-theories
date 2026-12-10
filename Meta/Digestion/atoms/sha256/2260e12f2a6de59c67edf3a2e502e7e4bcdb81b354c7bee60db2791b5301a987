@@ -1,0 +1,75 @@
+### 91.1. Literal physical preparations and a positive angular defect
+
+Keep the reference and inverse branch of Proposition 2.1 of the [preceding volume](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md): inverse temperature one, a real zero-onsite connected Jacobi half-line with positive hopping $t$ except for $0<s<t$ on $(4,5)$, erasure of site $1$, observation on sites $1,2$, and four onsite plus first-two-bond preparation coordinates $W$. Write $E$ for retained inclusion, $O$ for observed inclusion, and
+
+$$
+\begin{aligned}
+D_0&=f(H_0),& C_W&=f(H_0+W),& B_0&=E^*D_0E,\\
+A_0&=g(D_0)E\,g(B_0)^{-1},&
+R_W&=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+f(x)&=(1+e^x)^{-1},&g(x)&=\sqrt{x(1-x)},&
+\mathcal F(W)&=(O^*C_WO,O^*R_WO).
+\end{aligned}
+\tag{91.1}
+$$
+
+Here $W$ is understood as its collar-supported embedding. The same reference and retained space occur for both labels. Proposition 2.1 identifies (91.1) with the ordinary normal half-line Petz return, and gives the local analytic inverse of $\mathcal F$. Its finite fermionic formula retains the attribution to [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). Work in one compact faithful neighborhood strictly inside this positive-bond inverse chart.
+
+Choose $p<1/2$ sufficiently near, and distinct from, the reference symmetric-orbital occupation. Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad\beta=(1-p)^2,
+\quad\delta=\beta-\alpha>0,\\
+\xi=\log(\beta/\alpha),\quad\theta=\log(p/(1-p)),
+\quad\ell(y)=(1+e^{-y})^{-1}.
+\end{gathered}
+$$
+
+Order the orbitals as $(H,L)=(u_-,u_+)$. Use the explicit Fock basis vacuum, $a_-^*|0\rangle$, $a_+^*|0\rangle$, $a_-^*a_+^*|0\rangle$, rather than assigning occupation digits from two different orbital orders. Then
+
+$$
+K=\operatorname{diag}(1-p,p),\qquad
+\rho=\rho_K=\operatorname{diag}(V,\beta,\alpha,V).
+\tag{91.2}
+$$
+
+This is the fixed basis reordering of the original $\operatorname{diag}(V,\alpha,\beta,V)$, not a change of null state. All operators and effects use that same reordering.
+
+Choose sufficiently small fixed $a,b>0$, with $a<\xi$, so that both diagonal target pairs lie in the chart and
+
+$$
+I_1(a)=\log(1-p+pe^a)-pa
+=I_2(b)=\log\!\bigl(1+2V(\cosh b-1)\bigr)=I>0.
+\tag{91.3}
+$$
+
+For spectral occupation pairs in $(H,L)$ order set
+
+$$
+q_1(t)=(1-p,\ell(\theta+t)),\qquad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)).
+$$
+
+If $q=(q_H,q_L)$, write
+
+$$
+s_0=(1-q_H)(1-q_L),\quad s_2=q_Hq_L,\quad
+B=q_H(1-q_L),\quad A=q_L(1-q_H).
+$$
+
+The middle log gaps of the two families are respectively $g_1(t)=\xi-t$ and $g_2(t)=\xi$. Define constants at the fixed limiting tilts by
+
+$$
+\begin{aligned}
+u_1&=(\xi-a)/2,&u_2&=\xi/2,&H&=(u_1+u_2)/2,\\
+w&=\frac{\sinh u_2}{\sinh u_1+\sinh u_2},&
+w_0&=\frac{u_2}{u_1+u_2},&P&=4H(w-w_0),\\
+Q&=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H,\\
+c&=3+\frac{2|Q|}{P},&\kappa&=\delta(Pc+Q).
+\end{aligned}
+\tag{91.4}
+$$
+
+Both $P$ and $\kappa$ are strictly positive. Indeed $u_2>u_1>0$ and $\sinh(u)/u$ strictly increases, so $w>w_0$. Also $Pc+Q=3P+2|Q|+Q\ge3P+|Q|>0$. The possibly large constant $c$ is fixed before taking the copy limit.
+
