@@ -1,0 +1,17 @@
+**Proposition 106.3 (An attained unambiguous measurement).** Regard $L_0,L_h$ as maps on the original physical path space through its count-average isometry, extended by zero on its orthogonal complement. Their coefficients are real and they preserve endpoints. The effects
+$$
+ E_0=c_{\rm sel}(h)L_0^*L_0,\qquad
+ E_h=c_{\rm sel}(h)L_h^*L_h,\qquad E_?=I-E_0-E_h
+\tag{106.14}
+$$
+form a real collective POVM. For every frame, $\operatorname{Tr}(\rho_0E_h)=\operatorname{Tr}(\rho_hE_0)=0$. In the direct physical version, its correct conclusive probability is $c_{\rm sel}(h)\operatorname{Tr}B_\delta^{\rm vis}$. For any chosen $A$, the correct conclusive probability is at least
+$$
+ \frac{c_{\rm sel}(h)}{m_A}\sum_{b\in A}[1-2(17/25)^{\ell_b-4}]_+ .
+\tag{106.15}
+$$
+The operator norm bounds imply positivity of $E_?$. The selectors annihilate the opposing class at every frame. For each shortening, $w_bV_b\ge V_b/m_A$, and the stationary path law has visiting probability at least $[1-2(17/25)^{\ell_b-4}]_+$. Summing these probabilities proves (106.15).
+
+For a specified $B=o(T)$ sequence, put $L_T=\max\{5,\lfloor\sqrt{T/B}\rfloor\}$ and choose $A=\{b:\ell_b\ge L_T\}$. Then $L_T\to\infty$ and the total length outside $A$ is at most $B L_T=o(T)$. Consequently the deletion bound still has rate $\log(25/17)$, and the correct conclusive probability is at least $c_{\rm sel}(h)(1-o(1))$, uniformly over physical frames.
+
+There is also an exact unpinched version of the Schur reduction. Restrict each sector's original Haar label space to $\operatorname{ran}U_{\delta,z}^*$, and compress its physical shortened covariances by that same projection. This loses no original state or source. By Lemma 86.1 the two class dimensions sum to at most $2D_T$, $D_T=9^B\binom{T+8}{8}$, whose logarithm is $o(T)$ on sparse supplies. The general finite-Gram arguments of §§94.3–94.4 and (106.8)–(106.11) apply with $2D_T$ replacing $\bar d_T$ and the full original Haar cross source $\mathcal D=U_0^*U_h$. Its bare overlap remains at most $R^{2B}e^{-ET}$. A rate-$E$ bound for this direct physical inverse-weighted source sum would yield $K_H\le e^{-ET+o(T)}$ and the minimax conclusion of Theorem 86.2. This supplies a second exact physical formulation of the missing estimate, not its proof.
+

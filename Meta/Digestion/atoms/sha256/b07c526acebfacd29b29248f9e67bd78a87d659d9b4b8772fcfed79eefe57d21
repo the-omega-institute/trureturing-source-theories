@@ -1,0 +1,62 @@
+**Corollary 106.2 (Sparse supplies and Schur feedback).** Choose $A=\{b:\ell_b\ge5\}$. On each specified sequence $B=o(T)$, eventually $m_A\ge1$ and
+$$
+ \varepsilon_{\mathcal S}\le2^{B+1}(17/25)^{T-4B-4}
+       =\exp[-\log(25/17)T+o(T)].
+\tag{106.7}
+$$
+This positive deletion error is beyond the pair rate since $\log(25/17)>8/25>E$. There is no assumption on a linear longest block or on $B\log T$. The remainder is for the specified sequence, not asserted uniform over all sparse sequences. If all $\ell_b\le4$, the finite construction has no eligible shortening; such supplies cannot persist when $B=o(T)$.
+
+Use the original $\bar d_T,M_T,t_j=2^{-j}$ of §§94.4–94.5. Since $t_j\ge e^{-ET}/(2\bar d_T)$ and $\log\bar d_T=o(T)$, uniformly for $1\le j\le M_T$, eventually
+$$
+ G+t_jI\succeq c_{\rm sel}(h)\operatorname{diag}(B_0^{\rm ad},B_h^{\rm ad})+(t_j/2)I.
+\tag{106.8}
+$$
+With $A_\delta(t)=G_\delta+tI$, the actual Schur complements obey, for every $t>0$,
+$$
+ S_h(t)=A_h(t)-D^*A_0(t)^{-1}D\succeq tI+c_{\rm sel}(h)B_h^{\rm vis},\qquad
+ S_0(t)\succeq tI+c_{\rm sel}(h)B_0^{\rm vis}.
+\tag{106.9}
+$$
+At all the $t_j$ they also exceed $C_\delta^{\rm ad}(t_j):=c_{\rm sel}(h)B_\delta^{\rm ad}+(t_j/2)I$. These statements follow by minimizing the joint quadratic form over the other class; the full original $D$ and Schur feedback remain present.
+
+For $H_\nu(t)=[(G_\nu+tI)^{-1}]_{01}$, put
+$$
+ \begin{aligned}
+ \psi_\nu^{\rm ad}(t_j)=2t_j^2\min\{&\|A_0(t_j)^{-1}D_\nu[C_h^{\rm ad}(t_j)]^{-1/2}\|_{\rm F}^2,\\
+                                  &\|[C_0^{\rm ad}(t_j)]^{-1/2}D_\nu A_h(t_j)^{-1}\|_{\rm F}^2\}.
+ \end{aligned}
+\tag{106.10}
+$$
+Then
+$$
+ t_j^3\|H_\nu(t_j)\|_{\rm F}^2\le\psi_\nu^{\rm ad}(t_j),\qquad
+ \Xi_T(M_T)\le\Psi_T^{\rm ad}:=\sum_\nu\sum_{j=1}^{M_T}\psi_\nu^{\rm ad}(t_j).
+\tag{106.11}
+$$
+Indeed, $U=C_h^{1/2}S_h^{-1}C_h^{1/2}$ is a positive contraction and
+$H=-A_0^{-1}DC_h^{-1/2}UC_h^{-1/2}$, with $C_h\succeq(t_j/2)I$. This proves the first term of (106.10); the symmetric factorization proves the second. No Loewner inequality is squared. The exact visiting version uses $C_\delta^{\rm vis}(t)=tI+c_{\rm sel}(h)B_\delta^{\rm vis}$ and omits the factor two.
+
+All comparisons survive any common class-preserving label compression by congruence. In particular, retain the ORIGINAL above-ridge projections $P_\delta^>=\mathbf1_{(p_*,1]}(G_\delta)$, $p_*=e^{-ET}$, and compress $D$ and the shortened matrices by these same projections. Use this compressed joint Gram's own resolvent and Schur complements. They need not equal compressions of the original inverse.
+
+The exact remaining task has two useful formulations. The estimate
+$$
+ \Psi_T^{\rm ad}\le e^{-ET+o(T)}
+ \quad\text{or its above-ridge version}\quad
+ (\Psi_T^{\rm ad})^>\le e^{-ET+o(T)}
+\tag{106.12}
+$$
+is SUFFICIENT for the unchanged original rate target; its necessity is not established. It requires control of the displayed inverse-weighted original source, including genuinely small eigenmodes of $B_\delta^{\rm ad}$. In contrast, the following spectral-window condition is equivalent to the rate bound on the above-ridge $K_{p_*}$ in §§94.4–94.5. With the original bands
+$$
+ \begin{gathered}
+ J_T=\lfloor ET/\log2\rfloor,\quad
+ P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p_*,1]}(G_{\delta,\nu}),\quad 0\le j\le J_T,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{h,\nu,l}\|_{\rm F}^2,
+ \end{gathered}
+$$
+one must prove
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{106.13}
+$$
+with one remainder uniform over the original sectors and bands on the specified supply sequence. For $m=\min(j,l)$, the actual denominator is $2^{-m-1}<\lambda+\mu+p_*\le3\,2^{-m}$, so that band's contribution to $K_{p_*}$ lies between $2^mZ/3$ and $2^{m+1}Z$. There are $e^{o(T)}$ bands and sectors. Discarding class eigenvalues at most $p_*$ costs at most $p_*\bar d_T=e^{-ET+o(T)}$. This extends the proof of Theorem 97.1 to the present segmented setting. The original bare overlap bound $\sum_\nu\|D_\nu\|_{\rm F}^2\le R^{2B}e^{-ET}$ does not contain the extra weights in (106.13). Neither (106.12) nor (106.13) follows from (106.4).
+

@@ -1,0 +1,6 @@
+### 106.3. Direct unpinched transfer and a conclusive physical POVM
+
+The same maps also act on the original unpinched physical states. In the count-average basis their coordinates are $3^{-B/2}\sqrt{N_z(n)}\prod_eq_e^{n_e/2}$. Insertion of $2s$ loops again multiplies a shorter coordinate by $q^s$ after the multiplicity cancellation. No parity factor is removed or replaced. The contraction and selector identities therefore hold pointwise for every physical frame, before any parity measurement.
+
+For arbitrary independent Borel priors, define the actual syntheses $U_\delta=\bigoplus_zU_{\delta,z}$, where each summand maps a separate copy of $L^2(\pi_\delta)$ into its original physical endpoint sector. The same prior is used throughout each supply; these sector label copies introduce no resampling. Then $U_\delta U_\delta^*$ is exactly the original physical mixture, with no spurious endpoint coherences. Equations (106.3)–(106.4) hold for $\mathcal G=[U_0\ U_h]^*[U_0\ U_h]$ and the corresponding genuinely shortened physical syntheses, using the same row weights. Here the deleted trace equals the weighted path probability before the elementary probability bound; Parseval and the coefficient sandwich are unnecessary. Integration of the pointwise identities proves this for moving, atomic and singular priors as well.
+

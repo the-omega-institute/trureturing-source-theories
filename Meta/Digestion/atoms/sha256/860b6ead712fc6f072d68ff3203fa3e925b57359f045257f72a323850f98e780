@@ -1,0 +1,17 @@
+### 106.4. Support, binary detector and exact replay scope
+
+If $W_0u=W_hv$, (106.4) applied to $(u,-v)$ gives $B_0^{\rm vis}u=B_h^{\rm vis}v=0$. If a shared physical vector $x$ lies in both original above-ridge supports, its canonical label preimages satisfy $\|u\|^2,\|v\|^2\le\|x\|^2/p_*$ and
+$$
+ u^*B_0^{\rm ad}u,\ v^*B_h^{\rm ad}v
+       \le(\varepsilon_{\mathcal S}/p_*)\|x\|^2
+       =e^{-[\log(25/17)-E]T+o(T)}\|x\|^2.
+\tag{106.16}
+$$
+This confines an intersection to exponentially shallow directions of the actual shortened covariances. It proves neither its absence on all sparse supplies nor the missing weighted-source estimate. Theorem 96.1's one-block central injectivity remains available in its stated scope.
+
+For the sharp binary-error target the detector remains the supported square-root effect $(Q_0+Q_h)^{-1/2}Q_0(Q_0+Q_h)^{-1/2}$ sectorwise after the original parity instrument, completed to a positive contraction. Its homogeneous sum error is at most $8K(Q_0,Q_h)$. Conjugate Fourier labels stay together, giving real physical effects. A proof of (106.12) or (106.13), followed by §§90–94's physical Haar domination and deletion estimates, would yield the original collective minimax exponent $E$ and the uniform upper target $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$ for allowed independent priors. The direct unpinched route above gives the same conditional conclusion. No matching equality for every prior pair is implied; the accepted full-Haar rate $E+2s$ on its small interval is unchanged. No new full small-$s$ exponent or strict physical exponent defect is proved here.
+
+The proof and exact replay were independently audited against Definition 94.1 and §§97–105 at Theory revision 9d4207f25453317b28583c47ab0f3a10d6810de0. The replay verifies 18 selector identities, 159390 legal-path multiplicity and parity checks, 159174 contraction fibers on the supplies $(6,6),(7,5),(1,6,2),(5,5),(8)$ and 1296 scalar window checks. The largest squared fiber norm is one. Arithmetic uses integers, rational numbers and $\mathbb Q(i,\sqrt3)$.
+
+For the $h=1$, $(6,6)$ matrix fixture, the endpoints are $((0,0),(0,0))$, the global mask is all even, and the nine original columns have $k=-1,0,1$ on components $+,-,1$. The stationary factor $1/9$ is included. Only orientation roots are exposed by the congruence $S=\operatorname{diag}(1/\sqrt2,\ldots,1/\sqrt2,1,1,1)$; actual matrices are $SGS$ and $SB S$. Exact positive LDL pivots give joint rank nine and class ranks six and three, hence zero central support intersection for this finite fixture. However, $B^{\rm vis}=0$ here: a two-edge closed shortened block cannot visit all three vertices. Its second LDL check, $G-c_{\rm sel}(1)B^{\rm vis}>0$, is consequently identical to the first and is not a nonzero covariance-comparison test. The weighted deleted trace is exactly $1166589636679135493/840756269531250000000$, below $8(17/25)^8$. The all-length result follows from the path injection, contraction and probability bounds.
+

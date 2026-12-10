@@ -1,0 +1,31 @@
+### 106.1. The adaptive covariance and its finite comparison
+
+Let $A$ be any nonempty subset of $\{b:\ell_b\ge5\}$ and set $m_A=|A|$. For $b\in A$, let $\mathcal S^{-b}$ shorten exactly block $b$ by four edges. This is a genuine supply with the same $B$ positive-length blocks and endpoints. On every shortening keep the original length-$T$ column labels, cutoff and weights, setting coefficients outside the shorter polynomial degree to zero. Do not reround the cutoff or apply a second shorter-degree deletion.
+
+Refine count rows into per-block counts $e=(n^{(1)},\ldots,n^{(B)})$. The actual multiplicities satisfy
+$$
+ N_z(e)=\prod_bN_{i_b,j_b}(n^{(b)}),\quad
+ \sum_{e:\sum_bn^{(b)}=n}N_z(e)=N_z(n).
+$$
+Hence $(Ju)[e]=\sqrt{N_z(e)/N_z(n)}u[n]$ is an isometry. The refined polynomial amplitude is $3^{-B/2}\sqrt{N_z(e)}\prod_{i,j}q_{ij}^{m_{ij}}$ with the same common angle and GLOBAL mask. Refinement is an analysis map, not a measurement of the counts.
+
+For a refined row $e'$ of $\mathcal S^{-b}$, let $V_a(e')$ indicate that block $a$ visits all three vertices, including its initial vertex, and put $K(e')=\sum_{a\in A}V_a(e')$. Define
+$$
+ w_b(e')=
+ \begin{cases}
+  1/K(e'),&V_b(e')=1,\\
+  1/m_A,&K(e')=0,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\tag{106.2}
+$$
+Visiting is determined by a block's counts and endpoints. For one fixed tuple of block counts the formal weights sum to one; this identity does not identify or normalize the different shortened supplies.
+
+Let $Z_{\delta,b}^-$ be the refined shortening's synthesis on the original label space. With diagonal row multipliers, define
+$$
+ B_\delta^{\rm ad}=\sum_{b\in A}(Z_{\delta,b}^-)^*w_bZ_{\delta,b}^-,\qquad
+ B_\delta^{\rm vis}=\sum_{b\in A}(Z_{\delta,b}^-)^*w_bV_bZ_{\delta,b}^-.
+\tag{106.3}
+$$
+These are unnormalized weighted shortened covariances, not a new preparation or a physically accessible flag.
+
