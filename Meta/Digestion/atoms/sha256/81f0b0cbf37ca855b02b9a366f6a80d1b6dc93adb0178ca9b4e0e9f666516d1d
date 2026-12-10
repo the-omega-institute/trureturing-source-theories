@@ -1,0 +1,81 @@
+**Theorem 1098.2 (Exact finite-copy risk and elementary asymptotic exponent).** Test $\rho_\pi^{\otimes N}$ against $Y_\pi^{\otimes N}$ with equal priors. For $N$ independent flags drawn under $\pi$, put
+
+$$
+t=\prod_{i=1}^N a_i,\qquad j=\prod_{i=1}^N o_i.
+$$
+
+The exact optimal Bayes risk and its exponent are
+
+$$
+\boxed{R_N(\pi)=\mathbb E_{\pi^{\otimes N}}
+\frac{1+t-\sqrt{(1+t)^2-4j}}4},
+\qquad
+\boxed{\lim_{N\to\infty}-\frac1N\log R_N(\pi)
+=-\log\min_{0\le s\le1}M_\pi(s)},
+\tag{1098.4}
+$$
+
+$$
+M_\pi(s)=\mathbb E_\pi[o a^{-s}]
+=\mathbb E_\pi[(ra+b)a^{-s}].
+$$
+
+An optimal physical test reads the original flag tuple and then uses the positive spectral projection of the source-minus-return difference in that block, with the conditional rotations restored. The fair conjugate phases $m\pm i\sqrt{1-m^2}$ give $a=1$, $o=q$, and hence
+
+$$
+R_N(\mathrm{fair})=\frac{1-\sqrt{1-q^N}}2,
+\qquad \xi_{\mathrm{fair}}=-\log q.
+\tag{1098.5}
+$$
+
+*Proof.* In a flag tuple the unweighted source is a unit rank-one projector and the unweighted return has trace $t$ and squared overlap $j$ with that source. Their difference has at most two nonzero eigenvalues,
+
+$$
+\lambda_\pm=\frac{1-t\pm\sqrt{(1+t)^2-4j}}2.
+$$
+
+Here $0\le j\le t$, so the two signs are opposite or one eigenvalue is zero; the unhalved trace norm is $\sqrt{(1+t)^2-4j}$. Helstrom's binary minimum-error identity [H], summed with the original weights $\prod_i\pi_i$, gives (1098.4), because $\mathbb E t=1$. This is the rank-two Helstrom calculation for subnormalized branches; the two trace-one states are the full direct sums. Rationalization gives
+
+$$
+\frac{j}{2(1+t)}
+\le\frac{1+t-\sqrt{(1+t)^2-4j}}4
+=\frac{j}{1+t+\sqrt{(1+t)^2-4j}}
+\le\frac{j}{1+t}.
+\tag{1098.6}
+$$
+
+Here is a direct proof of the exponent, including minimizing powers at either endpoint. Write $K_N=\mathbb E[j/(1+t)]$. For fixed $s\in[0,1]$, tilt each physical flag weight to
+
+$$
+\widehat\pi_{s,j}=\frac{\pi_j o_j a_j^{-s}}{M_\pi(s)},
+\qquad Z=\sum_{i=1}^N\log a_i.
+$$
+
+Flags with $o_j=0$ receive zero tilted weight. Positivity of $L$ and $q$ ensures $M_\pi(s)>0$, and exactly
+
+$$
+K_N=M_\pi(s)^N\mathbb E_s\frac{e^{sZ}}{1+e^Z}.
+\tag{1098.7}
+$$
+
+The last integrand is at most one. Take a minimizer $s_*$. Differentiation shows that the tilted mean $\mu_*=-M_\pi'(s_*)/M_\pi(s_*)$ of $\log a$ is zero for $0<s_*<1$, nonpositive for $s_*=0$, and nonnegative for $s_*=1$. For any $\eta>0$, the law of large numbers gives probability tending to one to, respectively,
+
+$$
+|Z|\le\eta N,\qquad Z\le\eta N,\qquad Z\ge-\eta N.
+$$
+
+On the appropriate event, $e^{s_*Z}/(1+e^Z)\ge e^{-\eta N}/2$. Combining this with $K_N/2\le R_N\le K_N$ sandwiches the exponential rate between $-\log M_\pi(s_*)$ and $-\log M_\pi(s_*)+\eta$; let $\eta\downarrow0$.
+
+The power convention is $X^0=\mathbf1_{\operatorname{supp}X}$. With this convention,
+
+$$
+\operatorname{Tr}(\rho_\pi^sY_\pi^{1-s})=M_\pi(s)
+\quad(0\le s\le1),\qquad
+M_\pi(0)=q,\quad M_\pi(1)=\mathbb E(o/a).
+\tag{1098.8}
+$$
+
+Indeed $(|w\rangle\langle w|)^{1-s}=a^{-s}|w\rangle\langle w|$, including $s=1$ with the support convention. This also identifies (1098.4) with the known quantum Chernoff exponent [QC]; the rate proof above is elementary in this rank-one model. $\square$
+
+For the degenerate cases omitted from Theorem 1098.1, a diagonal $B$, $m=0$, or $m=1$ gives $a=1$ and constant $o=q$. Formula (1098.5) still applies. For a diagonal $B$ or $m=1$ one has $q=1$ and $R_N=1/2$. The asymptotic prefactor $1/4$ for a constant law used below requires $q<1$.
+

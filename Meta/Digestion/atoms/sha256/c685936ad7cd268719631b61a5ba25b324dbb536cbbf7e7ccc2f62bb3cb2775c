@@ -1,0 +1,8 @@
+### Sources and scope for §1098
+
+[H] C. W. Helstrom, *Quantum Detection and Estimation Theory*, Academic Press, 1976, binary minimum-error discrimination. The rank-two eigenvalue specialization, including unequal branch traces, is derived in Theorem 1098.2.
+
+[QC] K. M. R. Audenaert, J. Calsamiglia, R. Muñoz-Tapia, E. Bagan, Ll. Masanes, A. Acín and F. Verstraete, *The Quantum Chernoff Bound*, [quant-ph/0610027v1](https://arxiv.org/abs/quant-ph/0610027v1). The finite-dimensional i.i.d. collective testing exponent is used in Theorem 1098.6. The converse attribution is also to M. Nussbaum and A. Szkoła, *The Chernoff lower bound for symmetric quantum hypothesis testing*, [quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), as in §§1088–1089. Chernoff theory and Helstrom's identity are established results.
+
+The scalar reduction, all-laws threshold, envelope, exact witness, faithful-source argument and boundary prefactors here develop the supplied `proof.txt` and `replay.py` dated 10 December 2026, using the physical definitions of §§1096–1097 at the pinned revision above. The audit independently recomputed the positive square roots, original block traces and tensor risks, and checked the endpoint powers and convex-envelope argument. The rational data (1098.17) agree with the supplied replay. These are ordinary mathematical proofs awaiting Lean validation. The scope is the stated rank-one controlled phase model, its specified faithful-source perturbation, and the displayed boundary transfer windows. The unrestricted ordinary Petz coefficient and the arbitrary-faithful-reference loss-normalized optimum left open in §1097 remain open.
+

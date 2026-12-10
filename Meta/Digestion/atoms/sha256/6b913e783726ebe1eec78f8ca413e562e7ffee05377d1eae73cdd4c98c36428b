@@ -1,0 +1,43 @@
+**Theorem 1098.4 (Optimized convex envelope and at most three phases).** At fixed $B,m$ the largest attainable exponent is
+
+$$
+\boxed{\max_\pi\xi(\pi)
+=-\log\min_{0\le s\le1}E(s)},\qquad
+E(s)=\operatorname{co}_{[L,U]} f_s(1),\qquad
+f_s(t)=(rt+b)t^{-s},
+\tag{1098.12}
+$$
+
+where $\operatorname{co}$ is the greatest convex minorant. The maximum is attained by a finite phase law with at most three phases. The following rules determine this envelope exactly.
+
+At $s=0$, $f_s$ is affine. At $s=1$, $f_s=r+b/t$ is convex for $b\ge0$ and concave for $b<0$. For $0<s<1$,
+
+$$
+f_s''(t)=s t^{-s-2}\{(1+s)b-(1-s)rt\}.
+\tag{1098.13}
+$$
+
+If $f_s$ is convex throughout, its envelope is itself. If it is concave throughout, its envelope is its chord from $L$ to $U$. In the remaining case set
+
+$$
+c_s=\frac{(1+s)b}{(1-s)r}\in(L,U),\qquad
+D_s(y)=f_s(U)-f_s(y)-(U-y)f_s'(y).
+$$
+
+If $D_s(L)\le0$, set $\ell=L$. Otherwise $\ell$ is the unique zero of $D_s$ in $(L,c_s)$. The envelope is $f_s$ on $[L,\ell]$ and the chord from $\ell$ to $U$ on $[\ell,U]$. Consequently the optimizing mean-one law can be chosen as $a=1$ whenever the envelope equals $f_s$ at one; otherwise $\ell<1$ and its weights are
+
+$$
+\mathbb P(a=\ell)=\frac{U-1}{U-\ell},\qquad
+\mathbb P(a=U)=\frac{1-\ell}{U-\ell},\qquad
+E(s)=\frac{(U-1)f_s(\ell)+(1-\ell)f_s(U)}{U-\ell}.
+\tag{1098.14}
+$$
+
+For the wholly concave case use $\ell=L$ in (1098.14).
+
+*Proof.* For any convex minorant $g\le f_s$, Jensen gives $\mathbb E f_s(a)\ge g(1)$. The point and chord laws just displayed attain the proposed envelope values, so they give the exact minimum over mean-one laws.
+
+It remains to justify the mixed-curvature envelope. One has $D_s'(y)=-(U-y)f_s''(y)<0$ on $(L,c_s)$ and $D_s(c_s)<0$, the latter by strict concavity between $c_s$ and $U$. These facts prove the asserted existence and uniqueness of $\ell$. The slope of the chord from $\ell$ to $U$ equals $f_s'(\ell)$ at an interior root and is at most $f_s'(L)$ when $\ell=L$. The derivative of $f_s$ minus that chord slope first increases, up to $c_s$, and then decreases. It starts nonnegative; since the difference vanishes at both chord endpoints, it stays nonnegative as a function value between them. Thus the chord lies below $f_s$. The proposed piecewise function is convex, with matching slopes at an interior $\ell$. Every convex minorant lies below $f_s$ on $[L,\ell]$ and below the endpoint chord on $[\ell,U]$, proving maximality.
+
+The probability measures on $[L,U]$ with mean one form a compact set. The integrand $f_s(t)$ is continuous jointly on the compact rectangle, so the joint minimum over this set and $s\in[0,1]$ exists. Minimizing first over the law gives (1098.12); the displayed envelope laws show that a finite law attains it. The point $a=U$ corresponds to $x=-1$, hence to the single phase $-1$. The other point $a=\ell$ lifts to at most two conjugate phases. A point mass at $a=1$ lifts to the fair conjugates. This proves the three-phase bound for the optimized exponent. $\square$
+

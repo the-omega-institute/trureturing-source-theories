@@ -1,0 +1,66 @@
+**Theorem 1098.1 (Normalized physical experiment and scalar reduction).** Let $A=|0\rangle\langle0|$, let $B>0$ be a qubit density with nonzero off-diagonal entry, and let $0<m<1$. A diagonal change of basis makes that entry real and positive while preserving $A$ and all phase rotations. For a finite original law $\pi=(\pi_j,z_j)$ with $\pi_j>0$, $|z_j|=1$ and $\sum_j\pi_jz_j=m$, use the actual experiment of §1097.2:
+
+$$
+\begin{aligned}
+V_z&=\operatorname{diag}(1,z),\qquad Q=\Phi_m(B)>0,\qquad P=\Phi_m(A)=A,\\
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_\pi=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,\\
+Y_\pi&=\sqrt{\sigma_\pi}(I_E\otimes Q^{-1/2}AQ^{-1/2})\sqrt{\sigma_\pi}.
+\end{aligned}
+\tag{1098.1}
+$$
+
+Undoing the same conditional $V_{z_j}$ on both tested states gives source block $\pi_jA$ and its own ordinary Petz return block $\pi_j|w_{z_j}\rangle\langle w_{z_j}|$, where
+
+$$
+\begin{aligned}
+w_z&=B^{1/2}V_z^*Q^{-1/2}|0\rangle,\\
+B^{1/2}&=\begin{pmatrix}u&k\\k&v\end{pmatrix},\qquad
+Q^{-1/2}|0\rangle=\begin{pmatrix}g\\h\end{pmatrix},\qquad
+u,v,k,g>0,\quad h<0.
+\end{aligned}
+$$
+
+Put $x=\Re z$, $a(x)=\|w_z\|^2$ and $o(x)=|\langle0,w_z\rangle|^2$. Both are affine in $x$, and
+
+$$
+\begin{aligned}
+a'(x)&=2k(u+v)gh<0,\qquad o(x)=r a(x)+b,\\
+r&=\frac{u}{u+v}>0,\qquad
+b=\frac{(uv-k^2)(ug^2-vh^2)}{u+v},\\
+L&=a(1),\qquad U=a(-1),\qquad 0<L<1<U,\\
+\mathbb E_\pi a&=1,\qquad 0\le o\le a,\qquad
+\mathbb E_\pi o=r+b=:q\in(0,1).
+\end{aligned}
+\tag{1098.2}
+$$
+
+The source and reference environmental marginals are $\operatorname{diag}(\pi_j)$; the return environmental marginal is $\operatorname{diag}(\pi_ja_j)$. In particular $Y_\pi$ has trace one. Every finite law on $[L,U]$ with mean one is realized by such a phase law. The retained source and reference and the loss
+
+$$
+\Delta=D(\rho_\pi\Vert\sigma_\pi)-D(A\Vert Q)
+=D(A\Vert B)-D(A\Vert Q)
+\tag{1098.3}
+$$
+
+are fixed by $B,m$.
+
+*Proof.* The positive square-root formula for a real positive $2\times2$ matrix gives the displayed signs. Direct multiplication gives
+
+$$
+\begin{aligned}
+w_z&=(ug+kh\bar z,\;kg+vh\bar z)^{\mathsf T},\\
+a(x)&=(u^2+k^2)g^2+(v^2+k^2)h^2+2k(u+v)ghx,\\
+o(x)&=u^2g^2+k^2h^2+2ukghx.
+\end{aligned}
+$$
+
+Subtracting $ra$ gives $b$. Invertibility gives $a(x)>0$. Since $\mathbb E_\pi V_zBV_z^*=Q$,
+
+$$
+\mathbb E_\pi a
+=\operatorname{Tr}\!\left(Q^{-1/2}AQ^{-1/2}Q\right)=1.
+$$
+
+Thus $a(m)=1$, and strict decrease with $-1<m<1$ gives $L<1<U$. The inequality $o\le a$ is the squared-component bound. At $z=m+i\sqrt{1-m^2}$ both components of $w_z$ have nonzero imaginary parts, so $0<o(m)<a(m)=1$, proving $0<q<1$. Conversely, invert the affine map $a(x)$; a mean-one law becomes a law on $[-1,1]$ with mean $m$. Replace each $x$ by equal weights on $x\pm i\sqrt{1-x^2}$, merging coincident endpoints. This preserves the real mean and makes the imaginary mean zero. Taking partial traces and using direct-sum relative entropy proves the marginal and loss identities. All blocks retain their actual traces. $\square$
+
