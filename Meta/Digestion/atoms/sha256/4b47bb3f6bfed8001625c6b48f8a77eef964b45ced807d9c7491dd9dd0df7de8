@@ -1,0 +1,77 @@
+**Theorem 478.1 (every finite positive temperature).** For every finite
+real $r>1$ and every $|\omega|=1$, all sufficiently small $c>0$ in
+(478.3) with $d_0=c+c^3$ give
+
+$$
+Q(\rho)<0<\Delta(\rho).
+\tag{478.7}
+$$
+
+The densities are faithful, correlated and separable, with four distinct
+eigenvalues that are not a product of two positive two-level spectra.
+
+*Proof.* First set $d_0=c$ and write
+
+$$
+v=\frac{3c+c^3}{1+3c^2},\qquad
+\tau=\frac{r^3-1}{r^3+1},\qquad \sigma_v=\frac{I+vX_\omega}{2}.
+$$
+
+Then $\rho=a\sigma_v\otimes|0\rangle\langle0|
++bZ\sigma_vZ\otimes|1\rangle\langle1|$, with
+$a=(1+r^3)^{-1}$, $b=r^3a$. Its last marginal is exactly $d$,
+$E_2=0$, $E_1=E_A(\sigma_v)$, and its full relative entropy is
+$D_{\rm rel}(\sigma_v\Vert d)$. Its actual prefix marginal is
+$\sigma_{-\tau v}$. Writing $\delta(v)=\delta_A(\sigma_v)$, an even
+function, (478.2) therefore gives
+
+$$
+\begin{aligned}
+Q&=\delta(v)-\delta(\tau v),\\
+\delta(v)&=\delta(0)+\frac{A-2\alpha}{4}v^2
++\left(\frac{7A}{108}-\frac{\alpha}{12}\right)v^4+O(v^6).
+\end{aligned}
+\tag{478.8}
+$$
+
+For every $r>1$ one has $A<2\alpha$. Indeed, with $t=\log r>0$,
+clearing positive denominators makes this exactly
+
+$$
+\begin{aligned}
+F(t)&=3\sinh t(2\cosh t-1)-t(2\cosh t+1)\\
+&=\sum_{n\ge1}\frac{6\cdot4^n-4n-5}{(2n+1)!}t^{2n+1}>0.
+\end{aligned}
+\tag{478.9}
+$$
+
+The first numerator is $15$ and successive increments are
+$18\cdot4^n-4>0$. This is a convergent entire-series proof, not a
+temperature grid check. Since $v=3c+O(c^3)$, at each fixed finite $r>1$,
+
+$$
+Q=\frac94(A-2\alpha)(1-\tau^2)c^2+O(c^4)<0
+\tag{478.10}
+$$
+
+for sufficiently small positive $c$. All functions in (478.6) are
+real analytic near $c=d_0=0$. Their first derivatives vanish there,
+so replacing $d_0=c$ by $c+c^3$ changes $Q$ only by $O(c^4)$;
+$E_2$ itself is $O(c^6)$. The negative quadratic coefficient persists.
+
+For fixed $r>1$ and small $c$, the roots have order
+$1-c<1+c<r(1-d_0)<r(1+d_0)$. Their extreme-minus-middle product is
+
+$$
+(1-c)r(1+d_0)-(1+c)r(1-d_0)=2rc^3>0.
+\tag{478.11}
+$$
+
+Cubing and dividing by $T^2$ preserves this strict sign for the density
+eigenvalue products. A sorted product of two positive two-level spectra
+necessarily satisfies $\lambda_1\lambda_4=\lambda_2\lambda_3$,
+so this spectrum is nonpaired. Finally, §33.1 gives strict full
+positivity: $\rho\ne D$, since its first empty occupation is $1/2$
+whereas that of $D$ is $a<1/2$. The original observable is consequently
+off the scalar equality ray. $\square$
+

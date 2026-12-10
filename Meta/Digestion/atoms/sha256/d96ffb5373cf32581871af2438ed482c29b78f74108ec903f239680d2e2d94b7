@@ -1,0 +1,93 @@
+### 478.5. Exact replay, independent audit, provenance and remaining scope
+
+The supplied research artifacts are in the persistent directory
+`/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/complex-phase-mps-20261210/wu-full-remaining`:
+`proof.txt`, `replay.py`, `asymptotic.py` and `replay-output.json`.
+The ordinary certificate command is `python3 -B replay.py`, requiring
+SymPy. The independent audit ran the replay with its output writers
+captured in memory and reproduced the supplied JSON exactly, including
+the separately asserted sixth-order series. The audited input hashes are
+
+```text
+proof.txt          6e2ccf388d386fb7b9fb4af332ab7df49aa27109df1bca34909cf6638b8a14d3
+replay.py          545497e0261c5535cd76674817dbef4c7420f9a5e8780b27fec731d3b73ad47f
+asymptotic.py      9739f33749e6865a9bf9c7feef9fb682447d7b7fe852ed5a1bed43f1c42efeb0
+replay-output.json da1910c45b595356c6ceb0dc940ed00dce913ec01f52cecc7d689c453f4f217c
+```
+
+The replay verifies the literal signed complex polynomial traces and
+recomputes the finite witness energies directly from the same matrices.
+An additional independent audit evaluated Wu's original generator
+with $a=(1+r^3)^{-1}$, $b=r^3a$,
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$ and rates $2a,2b$.
+The original $9/8$ symmetric-embedding expression divided by the root
+mass gives exactly
+
+$$
+E_1=\frac{3055963450101201103}{18230763394243029547736},\qquad
+E_2=\frac{515150500000}{458047930280356117386867},
+$$
+
+agreeing with (478.6). In contrast the unsigned last jump gives
+$51525353525150500000/458047930280356117386867$ at the same input.
+The signed original model is essential to the certificate.
+
+All replay sign decisions use outward dyadic intervals on the
+$2^{-200}$ grid. Cube roots are bracketed by exact integer comparisons.
+For a positive rational $x=2^kq$, $1\le q\le2$, use
+$z=(q-1)/(q+1)$ and
+
+$$
+\log q=2\sum_{j=0}^{179}\frac{z^{2j+1}}{2j+1}+\varepsilon,
+\qquad
+0\le\varepsilon\le\frac{2z^{361}}{361(1-z^2)}.
+$$
+
+Range reduction and all arithmetic round outward. The reported
+energy/entropy intervals have width less than $2^{-170}$; finite
+acceptance comparisons are rational. The unrestricted-$k$ quartic
+check is symbolic. Analyticity proves its continuum interpretation,
+and the resolvent proof supplies the full noncommuting ball;
+neither conclusion rests on sampled perturbations.
+
+The supplied replay records its research pin
+`4b377cb8d7a324708a75c71b8180b118f9c814d3`. Read-only exact-pin comparison
+verified that IX and the §33 manuscript have identical bytes at that
+pin and the requested publication base
+`600e06b53817a4078631085485a272fb3a9f8c95`.
+Their respective SHA-256 values at both pins are
+`5a39d3c8e869f0a0f98291b4559ff7ba1c18f7550c8f7723695692d50b5b29c3`
+and `d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511`.
+The overlap audit read IX.474–477 and §33, searched the pinned Wu
+volumes for the conditional and near-heat claims, and distinguished
+VII.449's quadratic root-projection obstruction from the exact
+actual-marginal subtraction (478.2). The inherited conditional sign
+failure, matching identity and ball technique are credited above;
+the new claims are the every-positive-temperature quantifier,
+nonpaired openings and near-heat coefficient with its finite ball.
+This is a scoped repository overlap check, not an exhaustive
+outside-literature priority determination.
+
+The independent source check on 10 December 2026 read the official
+[arXiv abstract](https://arxiv.org/abs/2610.33686) and
+[v1 HTML](https://arxiv.org/html/2610.33686v1).
+The submission history lists only v1, submitted 24 October 2026.
+Jinsong Wu retains attribution for *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+the signed model, Theorem 3.1, (2.4), Conjecture 3.14, and
+Remark 3.15 (3.54)–(3.55). The original exact time equation is unchanged:
+for real $1<p\le q<\infty$, $e^{-2t}\le B_p(\beta)/B_q(\beta)$.
+Here $r$ denotes thermal root odds, not an output norm exponent.
+
+Theorems 478.1–478.3 are repo-derived ordinary mathematical deductions
+from the supplied research artifacts, independently audited and
+transcribed by Codex using the repository Theory volume template.
+The phase family is locally rephasable; no claim of an intrinsic
+complex phase invariant is made. The ball admits arbitrary complex
+perturbations. No Lean/kernel run, freezing, official acceptance,
+oracle consultation or publication is claimed. The negative $Q$
+is compensated by the same state's actual positive marginal surplus;
+the full original Wu deficit stays positive. The unrestricted
+actual-field, exponent, mode-count and signed-system conjecture
+retains its original scope.
+
