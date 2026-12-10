@@ -1,0 +1,103 @@
+**Theorem 110.6 (Nearly collinear packets survive the actual ridge).** For $j=0,1,2$ define the physical packets of original central columns
+
+$$
+ U_j=\sum_{\substack{|k|\le n\\k\equiv j\ (6)}}t^k a_k,
+ \qquad
+ V_j=\sum_{\substack{|k|\le n\\k\equiv j+3\ (6)}}t^k a_k.
+\tag{110.17}
+$$
+
+Choose $j_T$ maximizing $\|U_j+V_j\|^2$ among these three choices, taking the smallest $j$ in a tie, and put $U_T=U_{j_T}$, $V_T=V_{j_T}$. For a constant $C>0$ independent of $L$, eventually both packets are nonzero and
+
+$$
+ \|U_T-V_T\|^2\le C e^{-\Delta T}\|U_T+V_T\|^2,
+ \qquad
+ \operatorname{Re}\left\langle\frac{U_T}{\|U_T\|},
+                             \frac{V_T}{\|V_T\|}\right\rangle
+ \ge1-C e^{-\Delta T}.
+\tag{110.18}
+$$
+
+Let $p=e^{-ET}$ and use the ORIGINAL projections
+
+$$
+ \Pi_1^>=\mathbf1_{(p,1]}(Q_1),\qquad
+ P_\delta^>=\mathbf1_{(p,1]}(G_\delta).
+\tag{110.19}
+$$
+
+The same conclusions hold, with a changed constant, for $\Pi_1^>U_T$ and $\Pi_1^>V_T$, using the same selected $j_T$. This is a statement on the original physical spectral support; it does not identify either packet as an eigenvector or place it in one dyadic spectral band.
+
+*Proof.* Cyclically relabel the three vertices and permute the three equal-endpoint block pairs back to the order in (110.1). This is a genuine unitary on this physical sector and its count-average representation. The exact chart identity
+
+$$
+ q_{\delta,\sigma,i+1,j+1}(\zeta)
+ =q_{\delta,\sigma,ij}(\omega^2\zeta)
+$$
+
+has indices modulo three and holds for both null orientations and the alternative. The $a_k$ consequently belong to distinct unitary eigenspaces when their indices are distinct modulo three, so $\langle a_k,a_l\rangle=0$ unless $k-l\in3\mathbb Z$. Only this discrete physical symmetry is used. In particular,
+
+$$
+ F_0=\sum_{j=0}^2(U_j+V_j),\qquad
+ F_{\pi/3}=\sum_{j=0}^2e^{\mathrm i j\pi/3}(U_j-V_j),
+$$
+
+and the three summands in either sum are mutually orthogonal. Therefore
+
+$$
+ \|U_T+V_T\|^2\ge\|F_0\|^2/3,\qquad
+ \|U_T-V_T\|^2\le\|F_{\pi/3}\|^2.
+$$
+
+Lemma 110.4 proves the first inequality in (110.18). If its relative bound is $\varepsilon_T=C e^{-\Delta T}$, then
+
+$$
+ \min(\|U_T\|,\|V_T\|)
+ \ge\tfrac12(1-\sqrt{\varepsilon_T})\|U_T+V_T\|.
+$$
+
+Thus both packets are nonzero eventually. For $\varepsilon_T\le1/4$, the triangle inequality and $|\|U_T\|-\|V_T\||\le\|U_T-V_T\|$ give
+
+$$
+ \left\|\frac{U_T}{\|U_T\|}-\frac{V_T}{\|V_T\|}\right\|
+ \le8\sqrt{\varepsilon_T},\qquad
+ 1-\operatorname{Re}\left\langle\frac{U_T}{\|U_T\|},
+                                  \frac{V_T}{\|V_T\|}\right\rangle
+ \le32\varepsilon_T.
+$$
+
+For the ridge assertion, functional calculus of the SAME synthesis gives $\Pi_1^>W=WP_1^>$ and, for every coefficient vector $c$,
+
+$$
+ \|(I-\Pi_1^>)Wc\|^2\le p\|c\|^2.
+\tag{110.20}
+$$
+
+Each test $x_\theta$, each packet coefficient vector, and the sum of the two selected packet coefficient vectors has squared coefficient norm at most
+
+$$
+ \sum_{|k|\le n}t^{2k}\le C e^{T/45000},
+$$
+
+because $y=\log t<1/10$. Theorem 55.1 supplies the unchanged pair lower bound $E\ge2/49375>1/45000$. The absolute squared loss in (110.20) is therefore at most
+
+$$
+ C e^{-(2/49375-1/45000)T}
+ =C e^{-13T/711000}.
+\tag{110.21}
+$$
+
+Meanwhile $\|U_T+V_T\|^2\ge c\rho_{\rm high}^T$. Since $\Pi_1^>$ is orthogonal, its projected squared sum norm is this norm minus its squared loss, and remains at least a positive constant times $\rho_{\rm high}^T$. Projection can only decrease the difference norm. Their ratio therefore still satisfies (110.18), which also gives eventual nonvanishing and the unit-normalization conclusion after projection. The discrete unitary commutes with $Q_1$ and its spectral projections, although no continuous angle-shift covariance is required. $\square$
+
+The coefficient test itself also has a precise Rayleigh scale. The geometric sum gives $\|x_{\pi/3}\|^2=\exp(2yT/9000+O(1))$, so Lemma 110.4 implies
+
+$$
+ \frac{\|Wx_{\pi/3}\|^2}{\|x_{\pi/3}\|^2}
+ =e^{-\xi T+O(1)},\qquad
+ \xi=\frac{2\log(11/10)}{9000}-\log\rho_{\rm low},\qquad
+ \frac1{60000}<\xi<\frac1{45000}<E.
+\tag{110.22}
+$$
+
+Indeed $\log(11/10)>1/11$ and (110.11) gives $\log\rho_{\rm low}<\rho_{\rm low}-1<1/500000$, whence $\xi>1/49500-1/500000=901/49500000>1/60000$. The upper bound uses $\log(11/10)<1/10$ and $\rho_{\rm low}>1$. This Rayleigh scale is above the ridge, but a Rayleigh quotient does not locate a vector in one spectral band. The packets in (110.17) are coherent combinations of two residue classes; no assertion that two individual original columns become collinear is made.
+

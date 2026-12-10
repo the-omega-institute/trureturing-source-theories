@@ -1,0 +1,48 @@
+**Lemma 110.4 (The original central deletion preserves both growth rates).** Set $n=n_1=\lceil T/9000\rceil$, $y=\log(11/10)$, and define actual central-column combinations
+
+$$
+ x_\theta[k]=t^k e^{\mathrm i k\theta},\qquad
+ F_\theta=W x_\theta=\sum_{|k|\le n}a_k t^k e^{\mathrm i k\theta}.
+\tag{110.13}
+$$
+
+For all sufficiently large $L$, these use precisely the original surviving central labels, and
+
+$$
+ \begin{gathered}
+ \|f(t e^{\mathrm i\theta})-F_\theta\|
+ \le C e^{-T/80000}\quad\hbox{uniformly in real }\theta,\\
+ c\rho_{\rm high}^T\le\|F_0\|^2\le C\rho_{\rm high}^T,\qquad
+ c\rho_{\rm low}^T\le\|F_{\pi/3}\|^2\le C\rho_{\rm low}^T.
+ \end{gathered}
+\tag{110.14}
+$$
+
+*Proof.* Use Lemma 93.1 with $Y=2/5$, the alternative class and the original weights $\alpha_0=w_1=1$. The estimates in Theorem 93.2 give
+
+$$
+ a_*=597/625,\qquad
+ \log(1+g_1(Y))\le\overline g
+ :=\frac{81r^2}{400a_*}=\frac3{79600},\qquad
+ \sum_k\|a_k\|^2e^{\pm2kY}\le C e^{\overline g T}.
+$$
+
+The summed-sector estimate bounds this one original sector because all summands are nonnegative. Cauchy–Schwarz and the geometric sum on each tail, using $0<y<1/10<Y$, yield
+
+$$
+ \left\|\sum_{|k|>n}a_k t^k e^{\mathrm i k\theta}\right\|
+ \le C\exp\!\left[\left(\frac{\overline g}2
+                          -\frac{Y-y}{9000}\right)T\right].
+$$
+
+The exact rational slack is
+
+$$
+ \frac{2(Y-y)}{9000}-\overline g
+ >\frac1{15000}-\frac3{79600}
+ =\frac{173}{5970000}>\frac1{40000}.
+\tag{110.15}
+$$
+
+This proves the absolute norm bound in (110.14). The extreme Laurent deletions in (110.5) are outside the central interval eventually. Since $\rho_{\rm high}>\rho_{\rm low}>1$, the exponentially decaying absolute tail cannot alter either two-sided growth bound (110.9). Thus (110.14) follows. Complex evaluation specifies coefficients of literal physical columns; it introduces no new complex transition matrix or physical frame. $\square$
+

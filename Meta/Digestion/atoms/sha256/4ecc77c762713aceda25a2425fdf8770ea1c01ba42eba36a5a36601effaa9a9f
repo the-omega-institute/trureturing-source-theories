@@ -1,0 +1,4 @@
+## 110. Exponential ill-conditioning of the original central Fourier synthesis
+
+This append gives a physical obstruction to the uniform subexponential normalized-Fourier hypothesis proposed after (109.11). At fixed $h=1$, six true stationary blocks already give an injective original central synthesis whose normalized Fourier Gram has an exponentially small positive eigenvalue. Explicit coherent packets of these columns remain nearly collinear after the original above-ridge physical projection. Proposition 109.3, in §109.4, remains a valid conditional finite comparison; the new result rules out its proposed uniform subexponential coercivity hypothesis. The source-weighted estimate (109.12) and the original $E_{\rm pair}+s$ floor target remain open.
+

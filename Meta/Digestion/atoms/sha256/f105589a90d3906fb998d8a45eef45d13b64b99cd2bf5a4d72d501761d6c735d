@@ -1,0 +1,49 @@
+**Lemma 110.3 (Strict angular Perron gap).** Put $u=t+t^{-1}=221/110$, $v=t-t^{-1}=21/110$ and
+
+$$
+ \begin{gathered}
+ x=\frac{77+u}{225},\qquad w=\frac{74+u}{225},\\
+ y_0=\frac{\sqrt{(154-u)^2+3v^2}}{450},\qquad
+ z_0=\frac{\sqrt{(148-u)^2+3v^2}}{450},\\
+ s_0=\frac{\sqrt{(154+u)^2+3v^2}}{450},\qquad
+ b_0=\frac{77-u}{225},\quad c_0=\frac{74-u}{225},\quad
+ d_0=\frac{\sqrt{(148+u)^2+3v^2}}{450}.
+ \end{gathered}
+$$
+
+The exact matrices and their Perron roots are
+
+$$
+ \begin{gathered}
+ K_{\rm high}=K_0=
+ \begin{pmatrix}x&z_0&z_0\\z_0&y_0&w\\z_0&w&y_0\end{pmatrix},\qquad
+ K_{\rm low}=K_{\pi/3}=
+ \begin{pmatrix}s_0&c_0&d_0\\c_0&s_0&d_0\\d_0&d_0&b_0\end{pmatrix},\\
+ \rho_{\rm high}
+ =\frac{x+y_0+w+\sqrt{(x-y_0-w)^2+8z_0^2}}2,\\
+ \rho_{\rm low}
+ =\frac{s_0+c_0+b_0+\sqrt{(s_0+c_0-b_0)^2+8d_0^2}}2.
+ \end{gathered}
+\tag{110.10}
+$$
+
+They satisfy the strict rational enclosures
+
+$$
+ \begin{aligned}
+ 1.000001642415099&<\rho_{\rm high}<1.000001642415100,\\
+ 1.000001598970007&<\rho_{\rm low}<1.000001598970008.
+ \end{aligned}
+\tag{110.11}
+$$
+
+Every terminating decimal here denotes an exact rational number. Consequently
+
+$$
+ \Delta:=\log(\rho_{\rm high}/\rho_{\rm low})
+ >\frac{43445091}{1000001642415099}>\frac1{25000000}.
+\tag{110.12}
+$$
+
+*Proof.* Substitute (110.3) at $t$ and $t e^{\mathrm i\pi/3}$ and square each entry modulus. This gives the two matrices in (110.10). Their positive Perron eigenvectors have forms $(a,b,b)$ and $(a,a,b)$, respectively; the indicated two-dimensional restrictions give the displayed radical formulas. The supplied exact replay brackets each square root by rational endpoints using integer square roots at denominator $10^{60}$ and checks the enclosing squares by integer arithmetic. Its outward enclosures imply (110.11); all $18$ entrywise squared-modulus identities are also checked exactly. Finally $\log(A/B)\ge1-B/A$ for $A\ge B>0$. Insert the lower bound for $\rho_{\rm high}$ and upper bound for $\rho_{\rm low}$ from (110.11). Their numerator difference at common denominator $10^{15}$ is $43445091$, giving (110.12) by rational comparison. $\square$
+

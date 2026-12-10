@@ -2045,3 +2045,430 @@ Indeed $c/[2^d(2t+p)]\le K_{\rm ev}\le c/(2t+p)$ and $c/(2t+1/(m+1)+p)\le K_{\rm
 The physical replay uses identity projections on its finite original labels and diagnostic ridges $0,1/1000$, not $e^{-ET}$; these fixtures have no nonempty original above-ridge bands. They verify finite identities and (109.11)'s certificates, not (109.7)'s asymptotics or (109.12). The asymptotic theorems rest on the displayed analytic proofs. No independent external reviewer, literature priority, Lean/kernel verification, official acceptance or solved $E+s$ exponent is claimed. Only this durable append was created; no Git or Lean mutation, build, worktree, PR, external message, download or disposable tree was made.
 
 ## 追加锚（本行以下为增补区）
+
+## 110. Exponential ill-conditioning of the original central Fourier synthesis
+
+This append gives a physical obstruction to the uniform subexponential normalized-Fourier hypothesis proposed after (109.11). At fixed $h=1$, six true stationary blocks already give an injective original central synthesis whose normalized Fourier Gram has an exponentially small positive eigenvalue. Explicit coherent packets of these columns remain nearly collinear after the original above-ridge physical projection. Proposition 109.3, in §109.4, remains a valid conditional finite comparison; the new result rules out its proposed uniform subexponential coercivity hypothesis. The source-weighted estimate (109.12) and the original $E_{\rm pair}+s$ floor target remain open.
+
+### 110.1. One original sector and its unchanged signed source
+
+**Definition 110.1 (The six-block physical sequence).** Fix $h=1$, $r=1/75$, $a=24/25$, $R=79/72$, $E=E_{\rm pair}(1)$ and the original independent probability Haar priors. For each positive integer $L$, take
+
+$$
+ T=6L,\qquad \mathcal S_L=(L,L,L,L,L,L),\qquad
+ z=((0,0),(0,0),(1,1),(1,1),(2,2),(2,2)),\qquad
+ \epsilon=0\in\mathbb F_2^9.
+\tag{110.1}
+$$
+
+An edge $(i,j)$ means $j\to i$. One physical frame is shared throughout all six blocks under each hypothesis. The sector is realizable for every $L$: repeat any closed length-$L$ path in each equal-endpoint pair. Keep the original path amplitude $3^{-3}\prod_e\sqrt{M_e}^{\,n_e}$, every legal-path multiplicity $N_z(n)$ and the sole stationary squared factor $3^{-6}=1/729$. The global parity weight is $\alpha_0=1$. The two null circles each have mass $1/2$, and the merged $h=1$ alternative circle has mass one; angular mass on each circle is $d\theta/(2\pi)$. No endpoint or parity substate is normalized, and both null orientations occupy the same physical sector.
+
+Use exactly Definition 94.1's chart. With $\omega=e^{2\pi\mathrm i/3}$, $P=\mathbf1\mathbf1^{\mathsf T}/3$, $C=P+r(I-P)$, $\mathsf A_{ij}=r\omega^{i+j}/6$ and $\mathsf B=r(uv^{\mathsf T}-vu^{\mathsf T})/2$, where $u_j-\mathrm i v_j=\sqrt{2/3}\,\omega^j$, it is
+
+$$
+ q_{\delta,\sigma,ij}(\zeta)
+ =C_{ij}+\sigma(1-\delta)\mathsf B_{ij}
+ +(1+\delta)(\mathsf A_{ij}\zeta+\overline{\mathsf A}_{ij}\zeta^{-1}).
+\tag{110.2}
+$$
+
+In particular the alternative, with its duplicate orientation merged, is
+
+$$
+ q_{1,ij}(\zeta)=C_{ij}
+ +\frac{\omega^{i+j}\zeta+\omega^{-i-j}\zeta^{-1}}{225},
+ \qquad C_{ii}=\frac{77}{225},\quad C_{ij}=\frac{74}{225}\ (i\ne j).
+\tag{110.3}
+$$
+
+For an even aggregate count vector $n$, its full alternative coefficient feature is
+
+$$
+ f(\zeta)[n]=3^{-3}\sqrt{N_z(n)}\prod_e q_{1,e}(\zeta)^{n_e/2}
+ =\sum_{k=-T/2}^{T/2}a_k\zeta^k.
+\tag{110.4}
+$$
+
+Use the ORIGINAL cutoffs and surviving-index convention of §§92–94:
+
+$$
+ n_0=\lceil T/18000\rceil,\qquad n_1=\lceil T/9000\rceil,\qquad
+ I_\delta=\{k\in\mathbb Z:|k|\le n_\delta\}
+ \cap[-T/2+2,T/2-2].
+\tag{110.5}
+$$
+
+Thus the four distinct extreme indices $T/2,T/2-1,-T/2,-T/2+1$ are deleted before the central restriction. Empty low-degree spaces retain Definition 94.1's convention. Eventually $I_\delta=[-n_\delta,n_\delta]\cap\mathbb Z$. Let $W_0$ include both null orientations with their original $1/\sqrt2$ column factors, and let $W=W_1$ have columns $a_k$, $k\in I_1$. Write
+
+$$
+ Q_\delta=W_\delta W_\delta^*,\qquad
+ G_\delta=W_\delta^*W_\delta,\qquad G=G_1=W^*W,\qquad
+ J=\operatorname{diag}(G),\qquad D=W_0^*W.
+\tag{110.6}
+$$
+
+These are the original blocks of the same joint Gram $[W_0\ W]^*[W_0\ W]$, including all same-class and cross-orientation interactions.
+
+**Proposition 110.2 (Exact source and physical modulus transfer).** On the single $512$-state memory of Proposition 94.2, let
+
+$$
+ \begin{aligned}
+ R_e(x)e_\eta&=x_e^{\eta_e}e_{\eta\mathbin\oplus e},\qquad
+ \mathcal T(x)_{ij}=R_{(i,j)}(x),\\
+ \Psi_{z,0}(x)&=e_0^*\left[\prod_{b=1}^6
+       (\mathcal T(x)^L)_{v_bv_b}\right]e_0,
+ \qquad (v_1,\ldots,v_6)=(0,0,1,1,2,2).
+ \end{aligned}
+$$
+
+The original signed cross source is exactly
+
+$$
+ D_{(\sigma,k),l}
+ =\frac1{729\sqrt2}[\zeta^{-k}\xi^l]\,
+ \Psi_{z,0}\big((q_{0,\sigma,e}(\zeta)q_{1,e}(\xi))_e\big),
+ \qquad \sigma=\pm1,\quad k\in I_0,\quad l\in I_1.
+\tag{110.7}
+$$
+
+For $t=11/10$ and real $\theta$, set $K_{\theta,ij}=|q_{1,ij}(t e^{\mathrm i\theta})|$. Let $H_{v,\eta}(\theta)$ be the sum of $K_\theta$ path products over one genuine length-$L$ path from $v$ to $v$ with directed-count parity $\eta$. Then
+
+$$
+ \begin{aligned}
+ \|f(t e^{\mathrm i\theta})\|^2
+ &=3^{-6}\sum_{\eta_1\oplus\cdots\oplus\eta_6=0}
+                  \prod_{b=1}^6H_{v_b,\eta_b}(\theta),\\
+ 3^{-6}512^{-3}\prod_{v=0}^2[(K_\theta^L)_{vv}]^2
+ &\le\|f(t e^{\mathrm i\theta})\|^2
+ \le3^{-6}\prod_{v=0}^2[(K_\theta^L)_{vv}]^2.
+ \end{aligned}
+\tag{110.8}
+$$
+
+In particular, for each of the two fixed angles $\theta=0,\pi/3$, there are positive constants independent of $L$ such that, for all sufficiently large $L$,
+
+$$
+ c_\theta\rho(K_\theta)^T
+ \le\|f(t e^{\mathrm i\theta})\|^2
+ \le C_\theta\rho(K_\theta)^T.
+\tag{110.9}
+$$
+
+*Proof.* Successive uses of an edge in $R_e$ have weights $1,x_e,1,x_e,\ldots$. The same memory crosses all six true blocks, so its terminal zero state selects precisely the globally even aggregate counts. Proposition 94.2 gives (110.7), including the NEGATIVE first Fourier index and the original null-circle factor $1/\sqrt2$. This formula retains all complex signs and phases.
+
+For (110.8), the squared modulus of a coordinate in (110.4) is $3^{-6}N_z(n)\prod_e K_{\theta,e}^{n_e}$. Expand the count multiplicity into the actual legal path tuples and group them by their six local parity masks. This is a proof decomposition, with no added measurement, local parity conditioning or preparation. For the upper bound forget the global parity restriction. For the lower bound retain tuples having equal parity in each equal-endpoint pair. Their contribution is $3^{-6}\prod_v\sum_\eta H_{v,\eta}^2$. Since there are at most $512$ masks and $\sum_\eta H_{v,\eta}=(K_\theta^L)_{vv}$, Cauchy–Schwarz gives the lower bound. Each $K_\theta$ is a fixed strictly positive $3\times3$ matrix, so its diagonal powers are bounded above and below by positive multiples of $\rho(K_\theta)^L$ for large $L$. This proves (110.9). The modulus transfer computes a same-class norm; it does not replace the signed source (110.7) by a positive matrix. $\square$
+
+### 110.2. An exact Perron certificate inside the original cutoff
+
+**Lemma 110.3 (Strict angular Perron gap).** Put $u=t+t^{-1}=221/110$, $v=t-t^{-1}=21/110$ and
+
+$$
+ \begin{gathered}
+ x=\frac{77+u}{225},\qquad w=\frac{74+u}{225},\\
+ y_0=\frac{\sqrt{(154-u)^2+3v^2}}{450},\qquad
+ z_0=\frac{\sqrt{(148-u)^2+3v^2}}{450},\\
+ s_0=\frac{\sqrt{(154+u)^2+3v^2}}{450},\qquad
+ b_0=\frac{77-u}{225},\quad c_0=\frac{74-u}{225},\quad
+ d_0=\frac{\sqrt{(148+u)^2+3v^2}}{450}.
+ \end{gathered}
+$$
+
+The exact matrices and their Perron roots are
+
+$$
+ \begin{gathered}
+ K_{\rm high}=K_0=
+ \begin{pmatrix}x&z_0&z_0\\z_0&y_0&w\\z_0&w&y_0\end{pmatrix},\qquad
+ K_{\rm low}=K_{\pi/3}=
+ \begin{pmatrix}s_0&c_0&d_0\\c_0&s_0&d_0\\d_0&d_0&b_0\end{pmatrix},\\
+ \rho_{\rm high}
+ =\frac{x+y_0+w+\sqrt{(x-y_0-w)^2+8z_0^2}}2,\\
+ \rho_{\rm low}
+ =\frac{s_0+c_0+b_0+\sqrt{(s_0+c_0-b_0)^2+8d_0^2}}2.
+ \end{gathered}
+\tag{110.10}
+$$
+
+They satisfy the strict rational enclosures
+
+$$
+ \begin{aligned}
+ 1.000001642415099&<\rho_{\rm high}<1.000001642415100,\\
+ 1.000001598970007&<\rho_{\rm low}<1.000001598970008.
+ \end{aligned}
+\tag{110.11}
+$$
+
+Every terminating decimal here denotes an exact rational number. Consequently
+
+$$
+ \Delta:=\log(\rho_{\rm high}/\rho_{\rm low})
+ >\frac{43445091}{1000001642415099}>\frac1{25000000}.
+\tag{110.12}
+$$
+
+*Proof.* Substitute (110.3) at $t$ and $t e^{\mathrm i\pi/3}$ and square each entry modulus. This gives the two matrices in (110.10). Their positive Perron eigenvectors have forms $(a,b,b)$ and $(a,a,b)$, respectively; the indicated two-dimensional restrictions give the displayed radical formulas. The supplied exact replay brackets each square root by rational endpoints using integer square roots at denominator $10^{60}$ and checks the enclosing squares by integer arithmetic. Its outward enclosures imply (110.11); all $18$ entrywise squared-modulus identities are also checked exactly. Finally $\log(A/B)\ge1-B/A$ for $A\ge B>0$. Insert the lower bound for $\rho_{\rm high}$ and upper bound for $\rho_{\rm low}$ from (110.11). Their numerator difference at common denominator $10^{15}$ is $43445091$, giving (110.12) by rational comparison. $\square$
+
+**Lemma 110.4 (The original central deletion preserves both growth rates).** Set $n=n_1=\lceil T/9000\rceil$, $y=\log(11/10)$, and define actual central-column combinations
+
+$$
+ x_\theta[k]=t^k e^{\mathrm i k\theta},\qquad
+ F_\theta=W x_\theta=\sum_{|k|\le n}a_k t^k e^{\mathrm i k\theta}.
+\tag{110.13}
+$$
+
+For all sufficiently large $L$, these use precisely the original surviving central labels, and
+
+$$
+ \begin{gathered}
+ \|f(t e^{\mathrm i\theta})-F_\theta\|
+ \le C e^{-T/80000}\quad\hbox{uniformly in real }\theta,\\
+ c\rho_{\rm high}^T\le\|F_0\|^2\le C\rho_{\rm high}^T,\qquad
+ c\rho_{\rm low}^T\le\|F_{\pi/3}\|^2\le C\rho_{\rm low}^T.
+ \end{gathered}
+\tag{110.14}
+$$
+
+*Proof.* Use Lemma 93.1 with $Y=2/5$, the alternative class and the original weights $\alpha_0=w_1=1$. The estimates in Theorem 93.2 give
+
+$$
+ a_*=597/625,\qquad
+ \log(1+g_1(Y))\le\overline g
+ :=\frac{81r^2}{400a_*}=\frac3{79600},\qquad
+ \sum_k\|a_k\|^2e^{\pm2kY}\le C e^{\overline g T}.
+$$
+
+The summed-sector estimate bounds this one original sector because all summands are nonnegative. Cauchy–Schwarz and the geometric sum on each tail, using $0<y<1/10<Y$, yield
+
+$$
+ \left\|\sum_{|k|>n}a_k t^k e^{\mathrm i k\theta}\right\|
+ \le C\exp\!\left[\left(\frac{\overline g}2
+                          -\frac{Y-y}{9000}\right)T\right].
+$$
+
+The exact rational slack is
+
+$$
+ \frac{2(Y-y)}{9000}-\overline g
+ >\frac1{15000}-\frac3{79600}
+ =\frac{173}{5970000}>\frac1{40000}.
+\tag{110.15}
+$$
+
+This proves the absolute norm bound in (110.14). The extreme Laurent deletions in (110.5) are outside the central interval eventually. Since $\rho_{\rm high}>\rho_{\rm low}>1$, the exponentially decaying absolute tail cannot alter either two-sided growth bound (110.9). Thus (110.14) follows. Complex evaluation specifies coefficients of literal physical columns; it introduces no new complex transition matrix or physical frame. $\square$
+
+### 110.3. Exponential failure of normalized-Fourier coercivity
+
+**Theorem 110.5 (An injective central Gram with an exponential defect).** On the sequence and sector of Definition 110.1, $J$ is positive definite and
+
+$$
+ \eta_T:=\lambda_{\min}(J^{-1/2}GJ^{-1/2})>0
+ \qquad(L\ge29).
+$$
+
+There is a constant $C>0$, independent of $L$, such that for all sufficiently large $L$,
+
+$$
+ 0<\eta_T\le CT e^{-\Delta T},\qquad
+ \Delta=\log(\rho_{\rm high}/\rho_{\rm low})>1/25000000.
+\tag{110.16}
+$$
+
+Thus no uniform subexponential lower bound for the normalized original central Fourier Grams can hold over the original physical sectors.
+
+*Proof.* Include all six eligible blocks in §106's adaptive set. Theorem 107.1 applies for $L\ge29$, since its retained-degree threshold is
+
+$$
+ n_*=\left\lfloor\frac{T-4-19\cdot6}{2}\right\rfloor-3=3L-62,
+$$
+
+and both central cutoffs in (110.5) lie below it. Its original joint injectivity implies $G\succ0$, hence $J\succ0$ and $\eta_T>0$. This uses the theorem's actual length and cutoff hypotheses, with the merged alternative circle; an exact short-supply kernel is not being used.
+
+The normalized-Gram variational identity is
+
+$$
+ \eta_T=\min_{x\ne0}\frac{\|Wx\|^2}{x^*Jx}.
+$$
+
+For the tests (110.13) the denominator
+
+$$
+ B_T=x_\theta^*Jx_\theta
+     =\sum_{|k|\le n}\|a_k\|^2t^{2k}
+$$
+
+does not depend on $\theta$. With $m=2n+1$, Cauchy–Schwarz gives $\|F_0\|^2\le mB_T$. Taking $x=x_{\pi/3}$ and applying Lemma 110.4 yields
+
+$$
+ \eta_T\le\frac{\|F_{\pi/3}\|^2}{B_T}
+ \le m\frac{\|F_{\pi/3}\|^2}{\|F_0\|^2}
+ \le C(2n+1)(\rho_{\rm low}/\rho_{\rm high})^T.
+$$
+
+Since $n=O(T)$, this is (110.16). More explicitly, the unit coefficient vector $b_T=J^{1/2}x_{\pi/3}/\sqrt{B_T}$ satisfies $\|WJ^{-1/2}b_T\|^2\le CT e^{-\Delta T}$. The defect belongs to the normalized actual columns with all complex mutual interactions retained. $\square$
+
+### 110.4. Explicit physical packets and the original above-ridge projection
+
+**Theorem 110.6 (Nearly collinear packets survive the actual ridge).** For $j=0,1,2$ define the physical packets of original central columns
+
+$$
+ U_j=\sum_{\substack{|k|\le n\\k\equiv j\ (6)}}t^k a_k,
+ \qquad
+ V_j=\sum_{\substack{|k|\le n\\k\equiv j+3\ (6)}}t^k a_k.
+\tag{110.17}
+$$
+
+Choose $j_T$ maximizing $\|U_j+V_j\|^2$ among these three choices, taking the smallest $j$ in a tie, and put $U_T=U_{j_T}$, $V_T=V_{j_T}$. For a constant $C>0$ independent of $L$, eventually both packets are nonzero and
+
+$$
+ \|U_T-V_T\|^2\le C e^{-\Delta T}\|U_T+V_T\|^2,
+ \qquad
+ \operatorname{Re}\left\langle\frac{U_T}{\|U_T\|},
+                             \frac{V_T}{\|V_T\|}\right\rangle
+ \ge1-C e^{-\Delta T}.
+\tag{110.18}
+$$
+
+Let $p=e^{-ET}$ and use the ORIGINAL projections
+
+$$
+ \Pi_1^>=\mathbf1_{(p,1]}(Q_1),\qquad
+ P_\delta^>=\mathbf1_{(p,1]}(G_\delta).
+\tag{110.19}
+$$
+
+The same conclusions hold, with a changed constant, for $\Pi_1^>U_T$ and $\Pi_1^>V_T$, using the same selected $j_T$. This is a statement on the original physical spectral support; it does not identify either packet as an eigenvector or place it in one dyadic spectral band.
+
+*Proof.* Cyclically relabel the three vertices and permute the three equal-endpoint block pairs back to the order in (110.1). This is a genuine unitary on this physical sector and its count-average representation. The exact chart identity
+
+$$
+ q_{\delta,\sigma,i+1,j+1}(\zeta)
+ =q_{\delta,\sigma,ij}(\omega^2\zeta)
+$$
+
+has indices modulo three and holds for both null orientations and the alternative. The $a_k$ consequently belong to distinct unitary eigenspaces when their indices are distinct modulo three, so $\langle a_k,a_l\rangle=0$ unless $k-l\in3\mathbb Z$. Only this discrete physical symmetry is used. In particular,
+
+$$
+ F_0=\sum_{j=0}^2(U_j+V_j),\qquad
+ F_{\pi/3}=\sum_{j=0}^2e^{\mathrm i j\pi/3}(U_j-V_j),
+$$
+
+and the three summands in either sum are mutually orthogonal. Therefore
+
+$$
+ \|U_T+V_T\|^2\ge\|F_0\|^2/3,\qquad
+ \|U_T-V_T\|^2\le\|F_{\pi/3}\|^2.
+$$
+
+Lemma 110.4 proves the first inequality in (110.18). If its relative bound is $\varepsilon_T=C e^{-\Delta T}$, then
+
+$$
+ \min(\|U_T\|,\|V_T\|)
+ \ge\tfrac12(1-\sqrt{\varepsilon_T})\|U_T+V_T\|.
+$$
+
+Thus both packets are nonzero eventually. For $\varepsilon_T\le1/4$, the triangle inequality and $|\|U_T\|-\|V_T\||\le\|U_T-V_T\|$ give
+
+$$
+ \left\|\frac{U_T}{\|U_T\|}-\frac{V_T}{\|V_T\|}\right\|
+ \le8\sqrt{\varepsilon_T},\qquad
+ 1-\operatorname{Re}\left\langle\frac{U_T}{\|U_T\|},
+                                  \frac{V_T}{\|V_T\|}\right\rangle
+ \le32\varepsilon_T.
+$$
+
+For the ridge assertion, functional calculus of the SAME synthesis gives $\Pi_1^>W=WP_1^>$ and, for every coefficient vector $c$,
+
+$$
+ \|(I-\Pi_1^>)Wc\|^2\le p\|c\|^2.
+\tag{110.20}
+$$
+
+Each test $x_\theta$, each packet coefficient vector, and the sum of the two selected packet coefficient vectors has squared coefficient norm at most
+
+$$
+ \sum_{|k|\le n}t^{2k}\le C e^{T/45000},
+$$
+
+because $y=\log t<1/10$. Theorem 55.1 supplies the unchanged pair lower bound $E\ge2/49375>1/45000$. The absolute squared loss in (110.20) is therefore at most
+
+$$
+ C e^{-(2/49375-1/45000)T}
+ =C e^{-13T/711000}.
+\tag{110.21}
+$$
+
+Meanwhile $\|U_T+V_T\|^2\ge c\rho_{\rm high}^T$. Since $\Pi_1^>$ is orthogonal, its projected squared sum norm is this norm minus its squared loss, and remains at least a positive constant times $\rho_{\rm high}^T$. Projection can only decrease the difference norm. Their ratio therefore still satisfies (110.18), which also gives eventual nonvanishing and the unit-normalization conclusion after projection. The discrete unitary commutes with $Q_1$ and its spectral projections, although no continuous angle-shift covariance is required. $\square$
+
+The coefficient test itself also has a precise Rayleigh scale. The geometric sum gives $\|x_{\pi/3}\|^2=\exp(2yT/9000+O(1))$, so Lemma 110.4 implies
+
+$$
+ \frac{\|Wx_{\pi/3}\|^2}{\|x_{\pi/3}\|^2}
+ =e^{-\xi T+O(1)},\qquad
+ \xi=\frac{2\log(11/10)}{9000}-\log\rho_{\rm low},\qquad
+ \frac1{60000}<\xi<\frac1{45000}<E.
+\tag{110.22}
+$$
+
+Indeed $\log(11/10)>1/11$ and (110.11) gives $\log\rho_{\rm low}<\rho_{\rm low}-1<1/500000$, whence $\xi>1/49500-1/500000=901/49500000>1/60000$. The upper bound uses $\log(11/10)<1/10$ and $\rho_{\rm low}>1$. This Rayleigh scale is above the ridge, but a Rayleigh quotient does not locate a vector in one spectral band. The packets in (110.17) are coherent combinations of two residue classes; no assertion that two individual original columns become collinear is made.
+
+### 110.5. The signed source cancels with the packets; the weighted band remains open
+
+**Proposition 110.7 (Actual source cancellation and the limit of the obstruction).** Let $u_T,v_T$ be the coefficient vectors defining $U_T,V_T$ in (110.17), with their exact real positive weights $t^k$. Then the signed source (110.7) satisfies
+
+$$
+ \begin{aligned}
+ D(u_T-v_T)&=W_0^*(U_T-V_T),\\
+ \|D(u_T-v_T)\|^2
+ &\le\|U_T-V_T\|^2
+ \le C e^{-\Delta T}\|U_T+V_T\|^2.
+ \end{aligned}
+\tag{110.23}
+$$
+
+For the original TWO-SIDED projected source $D^>=P_0^>DP_1^>$, one likewise has
+
+$$
+ \begin{aligned}
+ \|D^>(u_T-v_T)\|^2
+ &\le\|WP_1^>(u_T-v_T)\|^2\\
+ &\le C e^{-\Delta T}\|WP_1^>(u_T+v_T)\|^2.
+ \end{aligned}
+\tag{110.24}
+$$
+
+*Proof.* The identity in (110.23) is $D=W_0^*W$. Since the original $Q_0=W_0W_0^*$ is a positive contraction, $\|W_0^*y\|\le\|y\|$. This proves (110.23). Insert the actual spectral projections on both sides of this identity and use that they are contractions. Theorem 110.6 then gives (110.24). No entrywise modulus or replacement positive source is used. $\square$
+
+The theorem disproves a uniform subexponential normalized-Fourier lower comparison already in the alternative class of this genuine joint Gram. It preserves the injectivity and disjoint-support conclusions of §107, the placement-probe conclusions of §108, the moment and positive-frame-test statements of §109, and the conditional finite comparison of Proposition 109.3. Equations (110.23)–(110.24) exhibit compensating cancellations in the actual source, so the Gram defect alone supplies neither a slower physical exponent nor a physical counterexample to the original floor target.
+
+Precisely, keep §109's original bands and projected-source masses
+
+$$
+ \begin{gathered}
+ P_{\delta,\nu,j}
+ =\mathbf1_{(2^{-j-1},2^{-j}]\cap(p,1]}(G_{\delta,\nu}),\qquad
+ 0\le j\le\lfloor ET/\log2\rfloor,\\
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{1,\nu,l}\|_{\rm F}^2.
+ \end{gathered}
+$$
+
+Neither
+
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{110.25}
+$$
+
+nor a strict physical violation of that estimate is proved here. As in (109.12), one remainder must be uniform over sectors and bands on the specified sparse sequence. The particular obstruction (110.16) is proved at fixed $h=1$ on (110.1); it is not a theorem about every contrast, every sparse supply or non-Haar coefficient priors. The original source-weighted energy and $F_\pi(e^{-sT})\le e^{-(E_{\rm pair}+s)T+o(T)}$ target, including the requested interval $0<s\le E_{\rm pair}-g$ in the notation of the existing floor problem, remain unresolved by this append. No new value of $g$ is asserted. The existing transfer to allowed independent Borel priors remains conditional on its original energy hypothesis, and does not become a matching equality for every fixed prior pair. The parent-gap guarantee and original positive-real physical family are unchanged. A useful comparison may retain the signed source geometry or use packet or block preconditioning; independent column normalization with uniform subexponential loss is unavailable.
+
+### 110.6. Source, exact replay, provenance and verification boundary
+
+**Source and literature status.** This is a `repo-derived` append adapting the local research note *Exponential ill-conditioning of the actual central Fourier columns*, dated 10 December 2026, at `../mps/proof.txt` relative to the drafting directory. Its SHA-256 is `4a30ad4f79c80714bf6fa21acf2fea18d1aabcc16ea2e2be95702ca0d5bc66d1`. The supplied proof records research Theory pin `634fd959672d107a9d245a7db8196cda17c8a147`; drafting read the requested shared checkout `/Users/macstudio/omega/trureturing-source-theories` at `01a30edfd447a84cc9c557d145f9e78c822be673` without mutation. All THREE complete Theory-volume byte digests at the drafting pin equal the digests recorded in the research input `../mps/source-pins.json`: base volume `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, Continuation I `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, and this Continuation II before appending `7a7ad59fe9fca5428f6f8edb6fe5a6ce9779fc13dbd67570bb4b6c68974b1233`. Thus the different commit labels do not conceal a change to §§55,93–94,106–109. The source's preceding research proof at `../../petz-rare-flag-and-mps-dec10/mps/proof.txt` remains an attributed input recorded by its pin file; this append does not reassign its authorship. No external literature search or priority claim is made.
+
+**Exact certificate.** The supplied replay is `../mps/normalized_fourier_obstruction.py`, SHA-256 `337c32e51d778cc1fb171a937793b083b1bd7af1222e893b40cf522fa41a6308`. Its preserved `../mps/normalized-fourier-replay.json` has SHA-256 `87a3d882c657ca724d327ec1f8e4dab4063175c43b5cdcceffee3418a14905fa`. The drafting worker imported the replay with bytecode disabled, called its certificate functions without calling its output-writing main, and reconstructed EVERY field of that JSON exactly, including the hashes of its two imported research-code dependencies. The checks cover the rational Perron enclosures and log-gap certificate, $18$ modulus identities, $27$ exact cyclic chart identities, the tail and ridge slacks, and four actual signed-source controls at supplies $(1,1,1,1,1,1)$ and $(2,2,2,2,2,2)$, with endpoints (110.1), one global even mask, stationary factor $1/729$ and both null orientations.
+
+These small controls evaluate the FULL coefficient pairing, before the extreme or central deletions. Specifically they compare a literal shared-memory evaluation of $\langle f_{0,\sigma}(t),f_1(t e^{\mathrm i\pi/3})\rangle$ with an independent legal aggregate-count dynamic program, then restore the original source factor $1/\sqrt2$. The stored field basis is $(1,\mathrm i,\sqrt3,\mathrm i\sqrt3)$; the length-two controls have a nonzero $\mathrm i\sqrt3$ component, which is retained. They are not assertions of nonempty central or above-ridge bands at these small sizes. Their peak shared-memory state set has $56$ cells and their largest independent aggregate-count control has $189$ rows. No large-$T$ Gram, floating spectral eigensolver, Sylvester inverse or exponential path enumeration is used. The asymptotic claims rest on (110.8)–(110.24), rather than extrapolation from the finite probes. The proof's preliminary floating exploration is not used as certificate evidence.
+
+**Independent review.** A separate Codex CLI audit reproduced the physical Perron transfer, angular gap, central deletion, above-ridge packet comparison and signed-source evaluations without importing the author's verification code. It approved the stated obstruction. The audit and its exact replay output have SHA-256 fingerprints 69ebd223389644bb49e11fae27cdfdfd79689b7d335c5c884142ba7a533eaab7 and 1d5a001018f5a393fed55ea82f23ab8ce6d692639fa25c69210c146dfba0f7e6, respectively. The section gives an ordinary mathematical proof. The source-weighted spectral-band problem specified in (110.25) remains open.
+
+## 追加锚（本行以下为增补区）

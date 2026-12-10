@@ -1,0 +1,49 @@
+**Proposition 110.2 (Exact source and physical modulus transfer).** On the single $512$-state memory of Proposition 94.2, let
+
+$$
+ \begin{aligned}
+ R_e(x)e_\eta&=x_e^{\eta_e}e_{\eta\mathbin\oplus e},\qquad
+ \mathcal T(x)_{ij}=R_{(i,j)}(x),\\
+ \Psi_{z,0}(x)&=e_0^*\left[\prod_{b=1}^6
+       (\mathcal T(x)^L)_{v_bv_b}\right]e_0,
+ \qquad (v_1,\ldots,v_6)=(0,0,1,1,2,2).
+ \end{aligned}
+$$
+
+The original signed cross source is exactly
+
+$$
+ D_{(\sigma,k),l}
+ =\frac1{729\sqrt2}[\zeta^{-k}\xi^l]\,
+ \Psi_{z,0}\big((q_{0,\sigma,e}(\zeta)q_{1,e}(\xi))_e\big),
+ \qquad \sigma=\pm1,\quad k\in I_0,\quad l\in I_1.
+\tag{110.7}
+$$
+
+For $t=11/10$ and real $\theta$, set $K_{\theta,ij}=|q_{1,ij}(t e^{\mathrm i\theta})|$. Let $H_{v,\eta}(\theta)$ be the sum of $K_\theta$ path products over one genuine length-$L$ path from $v$ to $v$ with directed-count parity $\eta$. Then
+
+$$
+ \begin{aligned}
+ \|f(t e^{\mathrm i\theta})\|^2
+ &=3^{-6}\sum_{\eta_1\oplus\cdots\oplus\eta_6=0}
+                  \prod_{b=1}^6H_{v_b,\eta_b}(\theta),\\
+ 3^{-6}512^{-3}\prod_{v=0}^2[(K_\theta^L)_{vv}]^2
+ &\le\|f(t e^{\mathrm i\theta})\|^2
+ \le3^{-6}\prod_{v=0}^2[(K_\theta^L)_{vv}]^2.
+ \end{aligned}
+\tag{110.8}
+$$
+
+In particular, for each of the two fixed angles $\theta=0,\pi/3$, there are positive constants independent of $L$ such that, for all sufficiently large $L$,
+
+$$
+ c_\theta\rho(K_\theta)^T
+ \le\|f(t e^{\mathrm i\theta})\|^2
+ \le C_\theta\rho(K_\theta)^T.
+\tag{110.9}
+$$
+
+*Proof.* Successive uses of an edge in $R_e$ have weights $1,x_e,1,x_e,\ldots$. The same memory crosses all six true blocks, so its terminal zero state selects precisely the globally even aggregate counts. Proposition 94.2 gives (110.7), including the NEGATIVE first Fourier index and the original null-circle factor $1/\sqrt2$. This formula retains all complex signs and phases.
+
+For (110.8), the squared modulus of a coordinate in (110.4) is $3^{-6}N_z(n)\prod_e K_{\theta,e}^{n_e}$. Expand the count multiplicity into the actual legal path tuples and group them by their six local parity masks. This is a proof decomposition, with no added measurement, local parity conditioning or preparation. For the upper bound forget the global parity restriction. For the lower bound retain tuples having equal parity in each equal-endpoint pair. Their contribution is $3^{-6}\prod_v\sum_\eta H_{v,\eta}^2$. Since there are at most $512$ masks and $\sum_\eta H_{v,\eta}=(K_\theta^L)_{vv}$, Cauchy–Schwarz gives the lower bound. Each $K_\theta$ is a fixed strictly positive $3\times3$ matrix, so its diagonal powers are bounded above and below by positive multiples of $\rho(K_\theta)^L$ for large $L$. This proves (110.9). The modulus transfer computes a same-class norm; it does not replace the signed source (110.7) by a positive matrix. $\square$
+
