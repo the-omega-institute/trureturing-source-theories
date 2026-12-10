@@ -1,0 +1,4 @@
+## 1101. Sharp diagonal-source finite-reference phase slice
+
+**本批导航。** 本批在 Theory XIX §1100（commit `ccf08d36fd17c3e91da2ab34443f9536b2920239`）之上增补：§1101 gives the exact mixed-source bound and its source-dependent sharp coefficient; §1102 gives the finite-phase optimizer and a faithful optimizer transition. The exponential estimate is inherited from XVI §992.2 through XIX §1100. The determinant-sign and circle-roof antecedents are the finite-reference constructions of XIX §1097. The present batch keeps the controlled-phase, diagonal-source, finite-reference quantifiers and the whole physical ordinary Petz return.
+

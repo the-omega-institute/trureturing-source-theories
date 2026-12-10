@@ -1,0 +1,2 @@
+**产地。** The statements were derived from `proof.txt` in the finite-reference Petz research workspace, with the parent source read at commit `ccf08d36fd17c3e91da2ab34443f9536b2920239`. Exact rational identities, physical return matrices, branch traces, optimizer transitions, arbitrary-law checks, and high-precision sharpness checks are recorded in `validation.txt`; these are mathematical and numerical checks, not Lean acceptance.
+

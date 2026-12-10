@@ -1,0 +1,41 @@
+**定理 1102.1（有限相位优化器）。** Write $U=\sqrt B=\begin{pmatrix}a&b\\b&g\end{pmatrix}$ and $L=Q^{-1/2}AQ^{-1/2}=\begin{pmatrix}l&k\\k&n\end{pmatrix}$. For $z=x+iy$, $x^2+y^2=1$, put
+
+$$
+r_0=2p-1-(a^2-b^2)l-(b^2-g^2)n,\quad r_1=-2b(a-g)k,
+$$
+
+$$
+h_0=-b(al+gn),\quad h_1=-k(ag+b^2),\quad h_2=-k(ag-b^2).
+$$
+
+Then the actual branch residual satisfies
+
+$$
+\|A-T_z\|_1^2=q_2x^2+q_1x+q_0,
+$$
+
+where
+
+$$
+q_2=4b^2k^2(a+g)^2,\quad q_1=2r_0r_1+8h_0h_1,\quad q_0=r_0^2+4h_0^2+4h_2^2.
+$$
+
+Let $D_{\rm curv}=4q_2q_0-q_1^2$. The exact maximum over all finite phase laws with complex mean $m$ is
+
+$$
+E_{\max}=\begin{cases}
+\sqrt{q_2m^2+q_1m+q_0},&D_{\rm curv}\le0,\\[2mm]
+\frac{1+m}{2}\sqrt{q_2+q_1+q_0}+\frac{1-m}{2}\sqrt{q_2-q_1+q_0},&D_{\rm curv}\ge0.
+\end{cases}
+$$
+
+The first case is attained by the fair conjugate phases $m\pm i\sqrt{1-m^2}$ with weights $1/2$; the second by the antipodal phases $+1,-1$ with weights $(1+m)/2,(1-m)/2$. At equality the two formulas coincide.
+
+**证明。** The determinant inequality $\det(A-T_z)\le0$ follows from the positive unital map
+
+$$
+\Psi(X)=Q^{-1/2}\Phi(B^{1/2}XB^{1/2})Q^{-1/2}
+$$
+
+applied to $B^{-1/2}AB^{-1/2}$; its two extremal Rayleigh values have opposite signs, and congruence by $B^{1/2}$ preserves the determinant sign. This is precisely the determinant antecedent of XIX §1097. Expanding the real Bloch coordinates of $A-T_z$ gives the displayed quadratic. Its square root has constant second-derivative sign determined by $D_{\rm curv}$, so Jensen gives the fair optimizer in the concave case and the endpoint chord gives the antipodal optimizer in the convex case. Both laws satisfy the full complex mean constraint. The actual loss used with this optimizer is still $\Delta=\operatorname{Tr}A(\log Q-\log B)$; the independent circle-roof comparison is the §1097 antecedent, not a replacement for the physical return.
+

@@ -3134,3 +3134,200 @@ $$
 The left side converges to $\operatorname{Tr}(P\log J)$. The kernel weight on the right is zero and the positive spectrum is finite, so the right side converges to $\tfrac12\operatorname{Tr}[P\,\mathbb E_\tau(\log_+T)]$. This trace inequality and $[J,Q]=0$ give $\operatorname{Tr}[P\log(JQ^{-1/2})]\ge-\Delta/2$. The amplitudes, scalar Jensen, and tensor-power calculation in Theorem 1100.1 now give the bounds. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+
+## 1101. Sharp diagonal-source finite-reference phase slice
+
+**本批导航。** 本批在 Theory XIX §1100（commit `ccf08d36fd17c3e91da2ab34443f9536b2920239`）之上增补：§1101 gives the exact mixed-source bound and its source-dependent sharp coefficient; §1102 gives the finite-phase optimizer and a faithful optimizer transition. The exponential estimate is inherited from XVI §992.2 through XIX §1100. The determinant-sign and circle-roof antecedents are the finite-reference constructions of XIX §1097. The present batch keeps the controlled-phase, diagonal-source, finite-reference quantifiers and the whole physical ordinary Petz return.
+
+**定理 1101.1（混合源的精确有限参考界）。** Fix
+
+$$
+A=\operatorname{diag}(p,1-p),\quad 0<p<1,
+$$
+
+$$
+B=B_{\varepsilon}=\frac1S\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\quad
+S=1+\beta^2+\varepsilon^2,
+$$
+
+with $\beta\ge0$, $\varepsilon>0$, and let $\pi_j>0$, $\sum_j\pi_j=1$, $|z_j|=1$, $\sum_j\pi_jz_j=m$ for $0\le m<1$. Put $V_z=\operatorname{diag}(1,z)$, $Q=\sum_j\pi_jV_{z_j}BV_{z_j}^*$ and
+
+$$
+\rho=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+Y=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*,
+$$
+
+$$
+T_z=B^{1/2}V_z^*Q^{-1/2}AQ^{-1/2}V_zB^{1/2}.
+$$
+
+Thus $Y$ is the whole ordinary Petz return for the actual partial trace, with no branch renormalization. Define the unhalved residual and actual loss by
+
+$$
+e=\|\rho-Y\|_1=\sum_j\pi_j\|A-T_{z_j}\|_1,
+\qquad
+\Delta=D(A\Vert B)-D(A\Vert Q)=\operatorname{Tr}A(\log Q-\log B).
+$$
+
+Then $\operatorname{Tr}Y=1$, every displayed state and returned block is faithful, and
+
+$$
+\boxed{e^2\le4\bigl(1-e^{-\Delta}\bigr)\le4\Delta},
+\qquad
+\boxed{e^2\le4\max(p,1-p)\,\Delta}.
+$$
+
+In particular, the exactly mixed source $p=1/2$ has the coefficient-two bound $e^2\le2\Delta$ at every finite reference and every admissible finite phase law.
+
+For each fixed $0<p<1$ and each fixed $0\le m<1$, the coefficient $4\max(p,1-p)$ is sharp when the finite physical parameters and the finite phase law vary.
+
+**证明。** Let $\Phi(X)=\sum_j\pi_jV_{z_j}XV_{z_j}^*$. Since $A$ is diagonal, $\Phi(A)=A$ and $Q=\Phi(B)$. If $b_-<b_+$ are the eigenvalues of $B$ and $E$ is the upper spectral projection, write $B=b_-I+(b_+-b_-)E$ and $H=\Phi(E)$. Then $0\le H\le I$ and
+
+$$
+Q=b_-I+(b_+-b_-)H,
+\qquad
+\Phi(f(B))=f(b_-)(I-H)+f(b_+)H.
+$$
+
+Consequently $\Phi(\sqrt B)$ and $\Phi(\log B)$ are spectral functions of the actual $Q$. If $Q=\sum_kq_kF_k$, set $\alpha_k=\operatorname{Tr}(AF_k)$ and $\theta_k=(q_k-b_-)/(b_+-b_-)$. Choosing $k$ with probability $\alpha_k$ and then $b_+$ with probability $\theta_k$ gives a genuine scalar law for $W=\sqrt{b/q_k}$ satisfying
+
+$$
+\mathbb EW^2=1,
+\qquad
+\mathbb E\log W=-\Delta/2,
+\qquad
+f:=\mathbb EW=\operatorname{Tr}A\,\Phi(\sqrt B)Q^{-1/2}.
+$$
+
+The first equality uses the actual phase average; the logarithmic equality uses $V_z^*AV_z=A$. Scalar Jensen and Cauchy--Schwarz give $e^{-\Delta/2}\le f\le1$.
+
+Take Hilbert--Schmidt amplitudes
+
+$$
+X=\bigoplus_j\sqrt{\pi_j}\sqrt A,qquad
+Z=\bigoplus_j\sqrt{\pi_j}\,V_{z_j}\sqrt B,V_{z_j}^*Q^{-1/2}\sqrt A.
+$$
+
+Then $XX^*=\rho$, $ZZ^*=Y$, both Hilbert--Schmidt norms are one, and $\operatorname{Tr}X^*Z=f$. Vectorization gives purifications with overlap $f$; partial-trace contractivity yields $e^2\le4(1-f^2)\le4(1-e^{-\Delta})$. This is the exponential bound inherited from XVI §992.2 and XIX §1100, applied to the actual return and actual loss.
+
+For the source-dependent coefficient assume $p\ge1/2$ and write $A=t|0\rangle\langle0|+(1-t)I/2$, $t=2p-1$. At fixed $B,m$ and fixed original law, $e(A)$ is convex and $\Delta(A)$ is linear. The pole bound from the preceding argument and the exact mixed-source calculation
+
+$$
+e(I/2)^2\le2\Delta(I/2)
+$$
+
+give, with the two nonnegative losses $D_0,D_{1/2}$,
+
+$$
+e(A)\le t\sqrt{4D_0}+(1-t)\sqrt{2D_{1/2}}
+\le\sqrt{\bigl(4t+2(1-t)\bigr)\Delta(A)}=\sqrt{4p\,\Delta(A)}.
+$$
+
+For $p\le1/2$ use $|1\rangle\langle1|$ and obtain $4(1-p)$. The mixed-source estimate follows because $\det T_z=1/(4d^2)$, where $d=\sqrt{1+(1-m^2)\beta^2}$, and $\det(I/2-T_z)\le0$; hence
+
+$$
+\|I/2-T_z\|_1=\sqrt{(\operatorname{Tr}T_z)^2-d^{-2}}.
+$$
+
+The trace is affine in $\operatorname{Re}z$, has mean one, and the square-root function is concave, so $e(I/2)^2\le1-d^{-2}\le\log d^2=2\Delta(I/2)$. The determinant sign is the two-dimensional antecedent developed in XIX §1097; no normalized branch or altered marginal is introduced here.
+
+For sharpness at fixed $p,m$, when $p\ge1/2$ use the fair law, let $\beta\to0^+$ and $\varepsilon=\beta^3$. The finite-reference boundary formulas of XIX §§1096--1099 give
+
+$$
+e=2p\beta\sqrt{1-m^2}/d+O(\beta^3),
+\qquad
+\Delta=p\log d^2+O(\beta^6(1+|\log\beta|)),
+$$
+
+so $e^2/\Delta\to4p$. For $p\le1/2$, conjugate by $J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and take $\varepsilon=(1+\beta^2)/\beta^3$, giving the limit $4(1-p)$. At $p=1/2$ the mixed-source formula gives the sharp limit two. Every member with $\beta,\varepsilon>0$ remains faithful.
+
+**命题 1101.2（实际物理返回的量纲与边界）。** In the preceding theorem the original retained marginal is $A$, the reference retained marginal is the actual $Q$, and the environmental marginal of both original and reference is $\operatorname{diag}(\pi_j)$. The return has actual block traces $\operatorname{Tr}T_{z_j}$, which need not equal one; its environmental marginal is therefore generally changed. The identity $\operatorname{Tr}Y=\operatorname{Tr}(AQ^{-1/2}QQ^{-1/2})=1$ is the only normalization used.
+
+The theorem concerns diagonal sources and the controlled-phase family for every finite positive reference parameter and every finite phase law with the stated mean. It does not assert the unrestricted coefficient for nondiagonal sources, coherent source rotations, or arbitrary environments.
+
+## 1102. Exact finite-phase optimizer and faithful transition
+
+**定理 1102.1（有限相位优化器）。** Write $U=\sqrt B=\begin{pmatrix}a&b\\b&g\end{pmatrix}$ and $L=Q^{-1/2}AQ^{-1/2}=\begin{pmatrix}l&k\\k&n\end{pmatrix}$. For $z=x+iy$, $x^2+y^2=1$, put
+
+$$
+r_0=2p-1-(a^2-b^2)l-(b^2-g^2)n,\quad r_1=-2b(a-g)k,
+$$
+
+$$
+h_0=-b(al+gn),\quad h_1=-k(ag+b^2),\quad h_2=-k(ag-b^2).
+$$
+
+Then the actual branch residual satisfies
+
+$$
+\|A-T_z\|_1^2=q_2x^2+q_1x+q_0,
+$$
+
+where
+
+$$
+q_2=4b^2k^2(a+g)^2,\quad q_1=2r_0r_1+8h_0h_1,\quad q_0=r_0^2+4h_0^2+4h_2^2.
+$$
+
+Let $D_{\rm curv}=4q_2q_0-q_1^2$. The exact maximum over all finite phase laws with complex mean $m$ is
+
+$$
+E_{\max}=\begin{cases}
+\sqrt{q_2m^2+q_1m+q_0},&D_{\rm curv}\le0,\\[2mm]
+\frac{1+m}{2}\sqrt{q_2+q_1+q_0}+\frac{1-m}{2}\sqrt{q_2-q_1+q_0},&D_{\rm curv}\ge0.
+\end{cases}
+$$
+
+The first case is attained by the fair conjugate phases $m\pm i\sqrt{1-m^2}$ with weights $1/2$; the second by the antipodal phases $+1,-1$ with weights $(1+m)/2,(1-m)/2$. At equality the two formulas coincide.
+
+**证明。** The determinant inequality $\det(A-T_z)\le0$ follows from the positive unital map
+
+$$
+\Psi(X)=Q^{-1/2}\Phi(B^{1/2}XB^{1/2})Q^{-1/2}
+$$
+
+applied to $B^{-1/2}AB^{-1/2}$; its two extremal Rayleigh values have opposite signs, and congruence by $B^{1/2}$ preserves the determinant sign. This is precisely the determinant antecedent of XIX §1097. Expanding the real Bloch coordinates of $A-T_z$ gives the displayed quadratic. Its square root has constant second-derivative sign determined by $D_{\rm curv}$, so Jensen gives the fair optimizer in the concave case and the endpoint chord gives the antipodal optimizer in the convex case. Both laws satisfy the full complex mean constraint. The actual loss used with this optimizer is still $\Delta=\operatorname{Tr}A(\log Q-\log B)$; the independent circle-roof comparison is the §1097 antecedent, not a replacement for the physical return.
+
+**命题 1102.2（忠实优化器转变的精确见证）。** Take
+
+$$
+\beta=24/7,\quad\varepsilon=25/7,\quad m=7/24,
+$$
+
+so that
+
+$$
+B=\frac1{50}\begin{pmatrix}25&24\\24&25\end{pmatrix},\quad
+Q=\frac1{50}\begin{pmatrix}25&7\\7&25\end{pmatrix},\quad
+\sqrt B=\frac1{\sqrt{50}}\begin{pmatrix}4&3\\3&4\end{pmatrix},\quad
+Q^{-1/2}=\frac5{24}\begin{pmatrix}7&-1\\-1&7\end{pmatrix}.
+$$
+
+For every $p$, $\Delta=\log(24/7)$, and with $r=2p-1$,
+
+$$
+q_0=\frac{166464r^2+362401}{331776},\quad q_1=-\frac{4375}{6912},\quad q_2=\frac{49}{576},
+$$
+
+$$
+D_{\rm curv}=\frac{49(17r-7)(17r+7)}{82944}.
+$$
+
+Therefore the fair optimizer is exact for $5/17\le p\le12/17$, and the antipodal optimizer is exact outside that interval. For $p=3/4$, the antipodal law has weights $31/48,17/48$ and
+
+$$
+E_{\max}=\frac{31\sqrt{222241}+17\sqrt{642241}}{27648}\approx1.02133779555.
+$$
+
+Its actual returned branch traces are $\operatorname{Tr}T_+=457/576$ and $\operatorname{Tr}T_-=793/576$; their original-weighted mean is one. The fair law has the same $A,Q,\Delta$ but a smaller residual. Thus the transition is a faithful finite-reference effect and does not reset the return environment weights.
+
+## 1103. Provenance, scope and verification
+
+**文献表态。** The exponential fidelity and tensor-power estimate is inherited from XVI §992.2 and XIX §1100. The source-independent two-value mechanism is inherited from XIX §1100. The exact diagonal-source mixed coefficient, its fixed-$p,m$ sharpness, the finite-phase quadratic optimizer, and the faithful fair/antipodal transition are the new assertions of this batch. The determinant-sign and circle-roof antecedents are attributed to XIX §1097.
+
+**产地。** The statements were derived from `proof.txt` in the finite-reference Petz research workspace, with the parent source read at commit `ccf08d36fd17c3e91da2ab34443f9536b2920239`. Exact rational identities, physical return matrices, branch traces, optimizer transitions, arbitrary-law checks, and high-precision sharpness checks are recorded in `validation.txt`; these are mathematical and numerical checks, not Lean acceptance.
+
+**本批不主张的。** No claim is made for nondiagonal sources, coherent source rotations, arbitrary environments, or the unrestricted ordinary-Petz coefficient outside this controlled-phase diagonal-source slice. No Lean compilation or formal theorem registration is claimed.
+
+## 追加锚（本行以下为增补区）

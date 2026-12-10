@@ -1,0 +1,4 @@
+**命题 1101.2（实际物理返回的量纲与边界）。** In the preceding theorem the original retained marginal is $A$, the reference retained marginal is the actual $Q$, and the environmental marginal of both original and reference is $\operatorname{diag}(\pi_j)$. The return has actual block traces $\operatorname{Tr}T_{z_j}$, which need not equal one; its environmental marginal is therefore generally changed. The identity $\operatorname{Tr}Y=\operatorname{Tr}(AQ^{-1/2}QQ^{-1/2})=1$ is the only normalization used.
+
+The theorem concerns diagonal sources and the controlled-phase family for every finite positive reference parameter and every finite phase law with the stated mean. It does not assert the unrestricted coefficient for nondiagonal sources, coherent source rotations, or arbitrary environments.
+
