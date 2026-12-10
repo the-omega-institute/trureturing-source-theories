@@ -1,0 +1,22 @@
+## 1124. Quantitative stability and the sharp loss power at the ordinary Petz coefficient six
+
+This append uses Theory XV §§980 and 982 and Theory XX Theorem 1118.1 at shared source revision `a231c6f0ff7f54363a0f94f5fc653dd47f669be3`. Theorem 980.1 already proves the global finite product-source coefficient six, including finite-loss supported singular data. Equations (982.14)–(982.26) already prove qualitative spectral matching, amplitude matching and vanishing loss along a near-six sequence. Those rows precede the paired-marginal obstruction and use only the actual retained marginal. Here we quantify their matching estimates, obtain a nonlinear finite-loss deficit, and prove optimality of its loss power. No prior theorem is rederived or reclassified.
+
+Use ordinary traces, natural logarithms and the unhalved trace norm. Let $H=\mathbb C^2$, let $E$ be any finite-dimensional environment, and let $Q>0$ be a retained density. Let $Z\succeq0$ be a joint density with $\operatorname{Tr}_E Z=Q$, and let $p,\tau$ be retained and environmental densities. Put
+
+$$
+\begin{gathered}
+\rho=p\otimes\tau,\qquad
+Y=\sqrt Z\,(Q^{-1/2}pQ^{-1/2}\otimes I_E)\sqrt Z,\\
+\Delta=D(\rho\Vert Z)-D(p\Vert Q)<\infty,\qquad
+A=\|\rho-Y\|_1,\qquad
+\delta=6-\frac{A^2}{\Delta}\quad(\Delta>0),\\
+q_L=\lambda_{\min}(Q),\qquad q_H=\lambda_{\max}(Q),\qquad
+ e=\sqrt{q_L/q_H},\\
+\gamma(Q)=\frac{2e\log(1/e)}{1-e^2},\qquad \gamma(Q)=1\text{ if }e=1.
+\end{gathered}
+\tag{1124.1}
+$$
+
+In particular $\delta\ge0$ by Theorem 980.1. The source environment $\tau$ is free; it need not equal $\operatorname{Tr}_H Z$.
+

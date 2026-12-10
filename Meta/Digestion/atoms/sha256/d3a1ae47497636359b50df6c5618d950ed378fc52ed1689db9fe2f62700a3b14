@@ -1,0 +1,183 @@
+**Corollary 1124.3 (Sharp environment mismatch near coefficient six).** In the finite product-source setting of Theorem 1124.1, let
+$$
+ \sigma=\operatorname{Tr}_H Z,\qquad
+ d_E=\|\sqrt\sigma-\sqrt\tau\|_2,
+ \qquad \delta=6-\frac{\|\rho-Y\|_1^2}{\Delta},\quad \Delta>0.
+$$
+Here $\|\cdot\|_2$ is the ordinary Hilbert–Schmidt norm, $\rho=p\otimes\tau$, $\operatorname{Tr}_E Z=Q>0$, and $Y$ is the entire ordinary Petz return. There are absolute constants $C>0$ and $\delta_*>0$, independent of dimension, ranks and spectral floors, such that
+$$
+ \frac{d_E}{\sqrt\Delta}\ge\frac1{\sqrt6}-C\sqrt\delta
+ \qquad(0\le\delta\le\delta_*).
+$$
+The assertion includes faithful data and all finite-loss supported singular $Z,\tau,p$. The coefficient $1/\sqrt6$ is optimal: the actual finite two-flag low-chart family of Proposition 1121.2 and Theorem 1122.1 has $\delta\to0$ and $d_E/\sqrt\Delta\to1/\sqrt6$. It can also be approached with faithful source states.
+
+*Proof.* First assume $Z,\tau>0$, allowing singular $p$. Use the physical columns $U,V$, the single Hermitian unitary trace sign $T$ of $Y-\rho$, and the exact row Grams $G_i$ from Theory XV (982.9)–(982.12), with its joint reference $B$ renamed $Z$. Write
+$$
+ h=\sqrt\Delta,\quad C=V-U=C_L+C_H,\quad W=U+V,
+ \quad z_i=\frac{\lambda_y}{\tau_lq_H},\quad
+ \xi_i=(TU)_i,\quad w_i=|\xi_i|^2,
+ \quad \boldsymbol c_i=((C_L)_i,(C_H)_i)^{\mathsf T}.
+$$
+The letter $C$ in $C_L+C_H$ denotes the amplitude difference; constants in estimates below are absolute. The quantitative estimates in the proof of Theorem 1124.1, obtained before imposing any environment-marginal equality, give
+$$
+ \gamma\le12\delta,\qquad e:=\sqrt{q_L/q_H}\le\gamma,\qquad
+ \sum_i d(z_i)w_i\le\delta/3,\qquad
+ \|TV-TU\|_2^2\le C\delta,\qquad
+ 6-\delta\le D_T\le6.
+$$
+Here $d$ is precisely the nonnegative tangent deficit (982.14), and $D_T$ is (982.12).
+
+We first quantify the physical amplitude conclusions (982.21)–(982.26). The energy vector $(G_i^{1/2}\boldsymbol c_i)_i$ has norm $h$, the dual vector $(G_i^{-1/2}\boldsymbol1(TW)_i)_i$ has norm $\sqrt{D_T}$, and their real scalar product is $\|Y-\rho\|_1$. Their normalized squared distance is consequently at most
+$$
+ 2\left[1-\sqrt{1-\delta/6}\right]\le C\delta.
+$$
+Since $G_i\succeq(1-\gamma)I$, this proves the quantitative form of (982.21):
+$$
+ \sum_i\left\|\frac{\boldsymbol c_i}{h}
+       -\frac{G_i^{-1}\boldsymbol1(TW)_i}{\sqrt{D_T}}\right\|^2
+ \le C\delta.
+$$
+Put $v_0=(1,1/2)^{\mathsf T}$. The local Gram estimate used in Theorem 1124.1 gives
+$$
+ \|G_i^{-1}\boldsymbol1-v_0\|
+ \le C(|z_i-1|+\gamma)\quad\text{on }[1/2,2].
+$$
+Indeed there $G_i$ differs by $O(\gamma)$ from
+$\operatorname{diag}(1,1+2I(z_i^{-1/2}))$, whose inverse applied to $\boldsymbol1$ is smooth in $z_i$ and equals $v_0$ at one. Globally $\|G_i^{-1}\boldsymbol1\|\le\sqrt2/(1-\gamma)$. The quadratic lower bound for $d(z)$ near one and its positive floor outside $[1/2,2]$, both from (982.14), therefore imply
+$$
+ \sum_i\|(G_i^{-1}\boldsymbol1-v_0)\xi_i\|^2\le C\delta.
+$$
+Combining these estimates with $TW=2TU+O_{\|\cdot\|_2}(\sqrt\delta)$ and $D_T=6+O(\delta)$ yields the quantitative form of (982.22):
+$$
+ \left\|\frac{C_L}{h}-\frac2{\sqrt6}TU\right\|_2
+ +\left\|\frac{C_H}{h}-\frac1{\sqrt6}TU\right\|_2
+ \le C\sqrt\delta.
+$$
+
+For localization, let $F$ have the columns
+$F_{\alpha,l}=\sqrt{p_\alpha}\psi_\alpha\otimes|l\rangle$.
+Equation (982.23) is the exact physical identity
+$$
+ \left(\frac{\sqrt Z\,TF}{\sqrt{q_H}}\right)_i
+   =\sqrt{z_i}\,\xi_i,\qquad FF^*=p\otimes I_E\preceq I.
+$$
+The scalar estimate $(\sqrt z-1)^2\le C d(z)$ holds for every $z>0$: near one use the strictly positive quadratic tangent deficit in (982.14), at zero use its positive floor, and at infinity use $d(z)/z\to1/9$. Thus the quantitative version of (982.24) is
+$$
+ \left\|\frac{\sqrt Z\,TF}{\sqrt{q_H}}-TU\right\|_2^2
+ =\sum_i(\sqrt{z_i}-1)^2w_i\le C\delta.
+$$
+The retained-marginal estimate (982.25) remains exact:
+$$
+ \left\|\Pi_L\frac{\sqrt Z\,TF}{\sqrt{q_H}}\right\|_2^2
+ \le\frac{\operatorname{Tr}(\Pi_L Z)}{q_H}=e^2.
+$$
+Consequently $\|\Pi_L TU\|_2\le C\sqrt\delta$. With the four physical block norms named as in (982.26)–(982.27), we obtain
+$$
+ \begin{gathered}
+ x_0=\|\Pi_L C_L\|_2,\quad y_0=\|\Pi_H C_L\|_2,\quad
+ z_0=\|\Pi_L C_H\|_2,\quad w_0=\|\Pi_H C_H\|_2,\\
+ x_0/h,\ z_0/h=O(\sqrt\delta),\qquad
+ y_0/h=2/\sqrt6+O(\sqrt\delta),\qquad
+ w_0/h=1/\sqrt6+O(\sqrt\delta).
+ \end{gathered}
+$$
+All these estimates use the actual source columns and the same $T$.
+
+We now apply the deterministic block estimate to the actual reference environment. Write
+$$
+ \sqrt Z=\begin{pmatrix}S&K\\K^*&L\end{pmatrix},\qquad k_0=\|K\|_2.
+$$
+The identity corresponding to (982.5) is
+$$
+ S^2+KK^*+K^*K+L^2=\sigma,
+$$
+with $\sigma=\operatorname{Tr}_H Z$. Set
+$E_\sigma=S-\sqrt{q_L}\sqrt\sigma$ and
+$F_\sigma=L-\sqrt{q_H}\sqrt\sigma$.
+The inverse Sylvester argument (982.5)–(982.7), applied with this $\sigma$, gives
+$$
+ \|F_\sigma\|_2\le(1+2e)\|E_\sigma\|_2+\sqrt2\,k_0.
+$$
+Define instead $E_\tau=S-\sqrt{q_L}\sqrt\tau$ and
+$F_\tau=L-\sqrt{q_H}\sqrt\tau$. Two triangle inequalities give
+$$
+ \|F_\tau\|_2\le(1+2e)\|E_\tau\|_2+\sqrt2\,k_0
+  +\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]d_E.
+$$
+This step uses no commutation of the environmental matrices and no spectral-floor bound.
+
+Put $a_p=\sqrt{\operatorname{Tr}(p\Pi_L)/q_L}$ and
+$b_p=\sqrt{\operatorname{Tr}(p\Pi_H)/q_H}$. The actual source-column identities (982.27) read here
+$$
+ x_0=a_p\|E_\tau\|_2,\qquad y_0=a_pk_0,\qquad
+ z_0=b_pk_0,\qquad w_0=b_p\|F_\tau\|_2.
+$$
+Multiplying the preceding block inequality by $a_pb_pk_0$, exactly as in (982.28), gives without any division by a possibly zero factor
+$$
+ y_0w_0\le(1+2e)x_0z_0+\sqrt2\,y_0z_0
+ +y_0b_p\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]d_E.
+$$
+For sufficiently small $\delta$, $y_0/h$ is bounded below by a positive absolute constant. Moreover
+$$
+ b_p\big[\sqrt{q_H}+(1+2e)\sqrt{q_L}\big]
+ =\sqrt{\operatorname{Tr}(p\Pi_H)}[1+(1+2e)e]
+ \le1+O(\delta).
+$$
+Divide by $y_0h$ and use the four block estimates. It follows that
+$$
+ \frac1{\sqrt6}-C\sqrt\delta
+ \le\frac{w_0}{h}-\sqrt2\frac{z_0}{h}
+       -(1+2e)\frac{x_0z_0}{y_0h}
+ \le[1+O(\delta)]\frac{d_E}{h}.
+$$
+After adjusting the absolute constant this is the asserted lower bound.
+
+For supported singular data, finite loss implies
+$\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$.
+Restrict the environment to $\operatorname{supp}\sigma$ and use exactly (980.18):
+$$
+ \tau_\varepsilon=(1-\varepsilon)\tau+\varepsilon\sigma,
+ \qquad
+ Z_\varepsilon=(1-\varepsilon)Z+\varepsilon(Q\otimes\sigma).
+$$
+These are faithful on the restricted spaces, their actual reference marginals remain $Q,\sigma$, and their genuine losses tend to $\Delta>0$ by the convexity and lower-semicontinuity argument following (980.18). Their ordinary returns and sources converge, so $\delta_\varepsilon\to\delta$ and
+$\|\sqrt\sigma-\sqrt{\tau_\varepsilon}\|_2\to d_E$.
+Prove the faithful estimate on a slightly larger deficit interval and choose $\delta_*$ inside it. Passing to the limit then proves the same bound at every stated singular instance, including the endpoint of the chosen interval.
+
+Finally take the actual low chart in (1122.1)–(1122.2):
+$$
+ k=h_1,\quad t=s,\quad
+ \psi=\frac{(h_1,1)^{\mathsf T}}{\sqrt{1+h_1^2}},\quad p=\psi\psi^*,
+ \quad r=\frac12+b_*(h_1)s,\quad v=r,\quad d=r+\frac{h_1s}{2},
+ \quad e=h_1^4s^8,
+$$
+where $h_1,s\downarrow0$ and
+$b_*(k)=-k(17k^2+44)/[72(1+k^2)]$.
+This $h_1$ is the chart population parameter, not $h=\sqrt\Delta$ above. At every sufficiently small positive stage the joint reference is faithful, its retained marginal is exactly $Q_e$, and $\tau=(r,1-r)$ is faithful. Also $e^2|\log e|=o(h_1^2)$, so the true finite-loss limits (1122.4) give
+$$
+ \frac{\Delta}{h_1^2s^2}\longrightarrow\frac32,
+ \qquad \frac{\|\rho-Y_e\|_1^2}{\Delta}\longrightarrow6.
+$$
+Use the actual reference flag masses, rather than the returned flag masses $q_j$ of (1122.7). From (1122.2), with $S_j=(1-s^2)\tau_j$ and $w_j=js\sqrt{1-d_j}$, they are
+$$
+ \sigma_j=\operatorname{Tr}Z_{e,j}
+ =\frac{d_j+e^2(S_j+w_j^2)}{1+e^2}.
+$$
+In fact $S_j+w_j^2=\tau_j+s^2(1-d_j-\tau_j)$, so
+$$
+ \sigma_j-\tau_j
+ =\frac{j h_1s/2+e^2s^2(1-d_j-\tau_j)}{1+e^2}
+ =j\frac{h_1s}{2}+o(h_1s).
+$$
+Since $r\to1/2$, the scalar square-root Taylor formula at the two actual source flag probabilities gives
+$$
+ \begin{aligned}
+ d_E^2
+ &=\sum_{j=\pm1}(\sqrt{\sigma_j}-\sqrt{\tau_j})^2\\
+ &=\frac{h_1^2s^2}{16}
+      \left(\frac1r+\frac1{1-r}\right)+o(h_1^2s^2)
+ =\frac14h_1^2s^2+o(h_1^2s^2).
+ \end{aligned}
+$$
+Thus $d_E^2/\Delta\to(1/4)/(3/2)=1/6$, proving the claimed sharp coefficient in the true finite family. If a faithful retained source is desired, at each finite stage replace $p$ by $(1-\eta)p+\eta I_H/2$. The true loss is affine in $p$, the return is linear in $p$, and the trace norm is continuous. Choose $\eta>0$ sufficiently small at that stage that the loss changes by $o(h_1^2s^2)$ and the residual norm by $o(h_1s)$. The environment marginals and $d_E$ are unchanged. This yields fully faithful sources with the same limits. $\square$
+

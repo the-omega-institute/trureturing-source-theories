@@ -1,0 +1,29 @@
+**Corollary 1124.2 (Finite nonlinear deficit and optimal loss power).** There is an absolute $c>0$ such that throughout the entire product-source class (1124.1), including finite-loss supported singular states and zero loss,
+
+$$
+A^2\le\bigl[6-c\min\{\Delta,1\}\bigr]\Delta.
+\tag{1124.17}
+$$
+
+The first power of $\Delta$ inside the coefficient deficit is optimal: for every $0\le\alpha<1$, no positive universal constant can replace $c\min\{\Delta,1\}$ by $c_\alpha\min\{\Delta^\alpha,1\}$ at positive loss. Equivalently the quadratic small-loss order of $6\Delta-A^2$ cannot be replaced by any smaller power of $\Delta$ with a positive universal lower constant.
+
+*Proof.* If $0\le\delta\le\delta_0$, Theorem 1124.1 gives $\delta\ge\Delta/C\ge C^{-1}\min\{\Delta,1\}$. If $\delta>\delta_0$, then $\delta\ge\delta_0\min\{\Delta,1\}$. Choose $c\le\min\{C^{-1},\delta_0\}$. At $\Delta=0$, Theorem 980.1 gives $A=0$.
+
+For sharpness use the tuned $k=1$ family of Theorem 1118.1: $b=b_*=-61/144$, $J=z=\phi=\eta=0$, and the faithful reference parameter $\epsilon=t^8$. The true finite loss and unhalved squared error satisfy
+
+$$
+\Delta=\frac34t^2+o(t^2),\qquad
+6\Delta-A^2=\frac{1267}{576}t^4+o(t^4).
+\tag{1124.18}
+$$
+
+Here $p$ is pure, which is allowed. If a faithful source is desired with the same coefficient, replace the parameter $\eta=0$ in (1118.1) by any positive $\eta(t)\to0$. The uniform expansion in Theorem 1118.1 preserves (1124.18), and $p$ is then faithful for every $t>0$. Both $Z$ and $\tau$ remain faithful as well. Thus along actual finite faithful data
+
+$$
+\frac{\delta}{\Delta}
+=\frac{6\Delta-A^2}{\Delta^2}
+\longrightarrow\frac{1267}{324}>0.
+$$
+
+For $\alpha<1$ this implies $\delta/\Delta^\alpha\to0$, ruling out the proposed stronger power. $\square$
+
