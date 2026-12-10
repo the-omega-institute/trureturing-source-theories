@@ -1,0 +1,39 @@
+## 1136. Dimension-independent relative errors in the matched Petz collapse
+
+Use the actual reference and source of (1128.1) in the $D=0$ chart,
+and absorb the displacement $t$ into $H,S,W$. Thus $`H=H^*`$ and
+$`S=S^*`$, while $W$ is arbitrary complex. Let $R=p\otimes\tau$,
+$a=p_{00}>0$, $b=1-a$, and $T=\sqrt\tau$. Keep $\operatorname{Tr}_E H=0$,
+$\operatorname{Tr}_B H=0$ and the original trace conditions on $S,W$.
+Set
+
+$$
+ \chi=\max\{\|R^{-1/2}HR^{-1/2}\|,
+             \|\tau^{-1/2}S\tau^{-1/2}\|,
+             \|\tau^{-1/2}W\tau^{-1/2}\|\},\qquad
+ Q=W^*\tau^{-1}W,\qquad A=\tau+S-Q .
+$$
+
+In particular $S,W$ are traceless. With
+$C_\epsilon=\epsilon^2S/(1+\epsilon^2)$, the actual paths are
+
+$$
+\begin{gathered}
+\rho_\epsilon=R+H+p\otimes C_\epsilon,\qquad
+\sigma_\epsilon=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2(\tau+S)&\epsilon W^*\\\epsilon W&\tau\end{pmatrix},\\
+\operatorname{Tr}_E\rho_\epsilon=p,\qquad
+\operatorname{Tr}_E\sigma_\epsilon=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_\epsilon=\operatorname{Tr}_B\sigma_\epsilon
+=\tau+C_\epsilon,
+\end{gathered}
+$$
+
+
+Here $Q_\epsilon$ is the retained reference of (1128.1), distinct
+from the Schur correction $Q$. The environmental identity holds
+entry by entry, including off-diagonal entries.
+
+Use the Hermitian $p$ in the real gauge of §1128. The phase
+unitaries of §1132 give the complex gauge as well.
+

@@ -1,0 +1,93 @@
+### 1136.2. Square-root errors of general positive matrices
+
+For any Hermitian $V$ with $-e\tau\preceq V\preceq e\tau$, $e<1$,
+write $K=\sqrt{\tau+V}-T$, $J_\tau=\mathrm D\sqrt\tau$ and
+$J=J_\tau(V)-K$. Let $R_s=(\tau+sI)^{-1}$ and
+$R'_s=(\tau+V+sI)^{-1}$. The square-root integral and the resolvent
+identity give
+
+$$
+ J=\frac1\pi\int_0^\infty\sqrt s\,R_s V R'_s V R_s\,ds\succeq0 .
+\tag{1136.6}
+$$
+
+Since $R'_s\preceq(1-e)^{-1}R_s$ and $V R_s V\preceq
+V\tau^{-1}V\preceq e^2\tau$, this proves
+$J\preceq e^2T/[2(1-e)]$, using $J_\tau(\tau)=T/2$.
+The exact square-root equation gives
+$TJ+JT=K^2$, so $\operatorname{Tr}TJ=\|K\|_2^2/2$.
+For an eigenvalue $t_i$ of $T$,
+$t_i\sqrt s/(t_i^2+s)\le1/2$. Apply this in the trace of the
+resolvent upper bound in (1136.6), in the eigenbasis of $\tau$.
+It gives
+
+$$
+ \|K\|_2^2=2\operatorname{Tr}TJ
+ \le\frac{\|V\|_\tau^2}{\pi(1-e)} .
+$$
+
+Moreover $\operatorname{Tr}J^2\le e^2\operatorname{Tr}TJ/[2(1-e)]$
+by the preceding Loewner bound and positivity of $J$. Thus
+
+$$
+ \|J\|_2\le \frac{e}{2\sqrt{1-e}}\|K\|_2 .
+\tag{1136.7}
+$$
+
+All these bounds use the ordinary Hilbert–Schmidt norm.
+
+Apply (1136.6)–(1136.7) with $V=S-Q$ and $e=2\chi$.
+By (1136.5),
+$\|S\|_\tau\le\|X\|_\tau/a+\|Z\|_\tau\le C\sqrt L/a$
+and $\|Q\|_\tau\le\chi\sqrt{L/a}$.
+Also $\|J_\tau(Q)\|_2\le\|Q\|_\tau/\sqrt 2$ because the squared
+Sylvester divided difference $1/(\sqrt u+\sqrt v)^2$ is at most
+$1/[2m(u,v)]$. Hence for $K=\sqrt A-T$,
+
+$$
+ \|K\|_2\le C\sqrt L/a,\qquad
+ \|K-J_\tau(S)\|_2\le C\chi\sqrt L/a .
+\tag{1136.8}
+$$
+
+Expand the block product for $Y_0$ in (1136.3). The difference
+$Y_0-R-F$, with $F$ from (1128.3), has diagonal blocks $-aQ$ and
+$`aT^{-1}WW^*T^{-1}`$. Its upper off-diagonal block is
+
+$$
+ c\bigl(K-J_\tau(S)\bigr)T+aK W^*T^{-1}.
+$$
+
+Here $|c|\le\sqrt a$, $\|T\|_2=1$ and
+$`\|W^*T^{-1}\|_2=\sqrt{\operatorname{Tr}Q}\le\chi`$.
+The sum of trace norms of the diagonal blocks is
+$2a\operatorname{Tr}Q\le2\chi\sqrt{aL}$ because
+$\operatorname{Tr}Q\le L/a$ as well. Hilbert–Schmidt
+Cauchy–Schwarz on the two products gives a trace norm at most
+$C\chi\sqrt L/\sqrt a$ for the upper off-diagonal block. Its
+adjoint gives the other block. This proves the second estimate
+in (1136.1).
+
+Now apply the adaptive Hessian bound $\|M\|_1\le\sqrt{K(r)L}$
+and the lower bound on $\Delta_0$ in (1136.1). This gives (1136.2).
+For each datum with $L>0$, (1136.3) and (1128.2) allow a positive
+reference parameter small enough that
+
+$$
+|\Delta_\epsilon-\Delta_0|\le\xi L,\qquad
+\|(\rho_\epsilon-Y_\epsilon)-((R+H)-Y_0)\|_1\le\xi\sqrt L
+$$
+
+
+for any prescribed $\xi>0$. Along a sequence choose $\xi_n\downarrow0$
+and then choose each reference parameter separately, with
+$0<\epsilon_n<1/n$, to satisfy these two inequalities. Since
+$\chi_n/a_n\to0$, the loss denominator is positive for all sufficiently
+large $n$, and these normalized errors change the bound (1136.2)
+by $o(1)$. No dimension-uniform rate of collapse in $\epsilon$ is used.
+If also $r\to1$,
+$K(r)=4(\alpha+r/\Lambda)\to4$. This yields the asserted actual
+finite ratios with the stated reference choice. The comparison
+depends on this choice in joint limits and concerns the matched
+$D=0$ chart. $\square$
+

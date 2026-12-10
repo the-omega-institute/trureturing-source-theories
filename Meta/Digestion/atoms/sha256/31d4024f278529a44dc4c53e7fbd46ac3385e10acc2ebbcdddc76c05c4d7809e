@@ -1,0 +1,14 @@
+### 1136.3. Provenance and scope of the relative estimate
+
+This is a `repo-derived` extension of the physical collapse in §1128,
+the adaptive Hessian bound (1132.5), and its all-ratio near-boundary
+region in Theorem 1135.1. The continuation author supplied the ordinary
+proof; the sole Theory writer independently checked the entropy
+decomposition, metric comparisons, square-root remainder and physical
+paths, and clarified the separately chosen reference parameters. The
+writing and intake use the repository's `theory-volume-template` and
+`codex-theory-ingest` skills. This is ordinary mathematics without
+Lean verification. The result retains the matched $D=0$ scope and
+does not assert a uniform collapse rate for arbitrary simultaneous
+reference-parameter choices or a global nonlinear Petz bound.
+
