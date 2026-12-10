@@ -1,0 +1,71 @@
+### 202.2. All-word upper comparison and its physical transfer
+
+For an actual Alice word w, the endpoint row obeys
+
+$$
+F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w)=\min_j F_w(S)_j.
+$$
+
+Prescribed Bob start j uses $S_j=0$ and other entries $+\infty$; free start uses
+the zero row. Splitting a whole responding walk at its last edge proves
+this recurrence. Bob is never restarted at a return or period boundary.
+
+Form an upper comparison game by setting both plus tolls to 0 and both
+minus tolls to $r_*$. Every actual physical matrix is entrywise at most its
+comparison matrix: increasing a toll decreases its one coupling entry.
+For the same w and each same whole Bob response, the actual score is at
+most the comparison score. Taking Bob's minimum and then Alice's maximum
+therefore gives $H_n^{\rm actual}\le H_n^{\rm comparison}$, for every physical n and
+every start convention, with identical legal words and physical times.
+
+The comparison game is symmetric between axes separately for each sign.
+The sorted full-row proof in §§199.2,200.1 applies sign by sign: plus
+uses $r=0$, where its inequalities remain weakly valid; minus uses $r=r_*$.
+The optimized continuation is monotone in the full row and symmetric in
+the last two coordinates. Finite-horizon induction permits advancing a
+smaller coordinate. Raising the larger coordinate to 1 bounds every
+square-input core word above by the boundary row $(0,x,1)$, on which
+
+$$
+\begin{aligned}
+f_+(x)&=\min(x+\theta,1),&g_+(x)&=-\theta/3,\\
+f_-(x)&=(\min(x,1-r_*)-q)_+,&g_-(x)&=q/3-(q-x)_+.
+\end{aligned}\tag{202.3}
+$$
+
+These are exactly §200's scalar maps, although the comparison's plus
+physical matrix has toll 0. Thus its scalar optimum is $V_\theta(r_*)$.
+
+For completeness, the finite computation retains the closed uncut guards
+$[0,q]$ and $[q,1-r_*]$, with jumps $\theta$ and -q. Their open forbidden band
+$(1-r_*,1)$ is met uniformly within finite time by every irrational orbit:
+backward translates cover the circle, and compactness gives a finite
+subcover. Exact closed-interval preimage enumeration consequently reaches
+an empty depth N, retaining singleton intervals and both choices at q.
+At q, the literal outputs 1 and 0 remain distinct; $1-r_*$ is uncut.
+Every first strict cut occurs within N pairs and lands in
+$\{0,1,\theta-r_*\}$. Enumerate those finite literal arcs, recording actual gain G
+and duration $D=2|w|$. The maximum $G/D$ over vertex-simple seed cycles is v.
+All comparisons are exact in $K$. The adjusted loss $-g-(f-x)/3$ is zero
+on the uncut guards and positive on every strict cut. Its displacement
+term telescopes on cycles, so $v<0$; plus at seed 1 gives $v\ge-\theta/6$.
+Centered arc gains $G-vD$ have no positive cycle. Removing cycles leaves
+at most two arcs; initial and terminal incomplete pieces have uniformly
+bounded length. This proves the all-scalar-word bound $\mathrm{gain}\le vD+O(1)$.
+Sorted comparison transfers it to every two-coordinate core word.
+
+The remaining physical edges have the same treatment as §200.3, now
+inside the comparison game. After a return or loop the row is
+$s\mathbf1+(0,x,y),\ 0\le x,y\le1$. Every preparation pair outputs coordinates at
+most s-7. A minus critical pair outputs coordinates at least
+$s-2q/3-r_*>s-1$. It dominates a preparation pair by at least 6 at the
+same duration, and dominates L by $c=1-2q/3-r_*>q/3>0$ while taking one
+extra edge. Replacing p preparation pairs and b loops gives a core word
+of length $m+b$ and a row greater by at least $cb+6p$. Hence the original
+payoff is at most $v(m+b)+O(1)-cb-6p\le vm+O(1)$, since $v<0$.
+The first complete pair from a singular start is finite and ends in the
+square with scalar at most 2; an initial R from B has minimum 0.
+A final unmatched $A\to B$ edge raises the terminal minimum by at most 2.
+These bounded corrections handle all physical horizons and all starts.
+Consequently $H_n^{\rm actual}\le nv+O_{\theta,r_*}(1)$.
+

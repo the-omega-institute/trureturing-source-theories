@@ -1,0 +1,30 @@
+### 202.1. Literal family and the exact parameter scope
+
+Keep all physical matrices, graphs and durations of §200.1. In particular,
+Bob is complete on three vertices; Alice has four critical $A\to B$ edges,
+the return $R:B\to A$, and the original loop $L:A\to A$ of cost -1. In the
+eleven-edge version keep the five preparation matrices and their fees
+unchanged. Each physical edge has duration one; a critical or preparation
+edge followed by R has duration two. Deleting only the five preparations
+gives the six-edge version.
+
+For axis $i\in\{X,Y\}$, replace h in its plus and minus critical matrices by
+$-r_{i,+}$ and $-r_{i,-}$, respectively. Put $K=\mathbb Q(\sqrt2)$ in its positive embedding.
+Assume
+
+$$
+\begin{gathered}
+\theta\in K\setminus\mathbb Q,\quad 0<\theta<1,\quad q=1-\theta,\\
+r_{i,+}\in K,\quad r_{i,+}\ge0,\qquad r_{i,-}\in K,\quad r_{i,-}>0,\\
+r_* =\min(r_{X,-},r_{Y,-})<\theta,\\
+\exists i_*:\quad r_{i_*,-}=r_*,\quad r_{i_*,+}\le\theta.
+\end{gathered}\tag{202.1}
+$$
+
+All tolls are finite. There is no upper bound on the other axis's tolls.
+The sufficient four-toll scope in the supplied sign-toll note,
+$0\le r_{i,+}\le\theta$ and $0<r_{i,-}<\theta$ on both axes, is included. In particular,
+setting $r_{i,+}=r_{i,-}=r_i$ proves the unequal-axis identity for every
+$r_X,r_Y>0$ with $\min(r_X,r_Y)<\theta$, including an arbitrarily expensive other
+axis. The original supplied theorem required both tolls below $\theta$.
+
