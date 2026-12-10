@@ -1572,3 +1572,71 @@ The published [portable exact replay](../../../replay/passive-length-88/check_ex
 The separate implementation-owned `independent_physical_check.py` recomputes the positive leaves directly from masses, grounds and conductance edges for $n=1,2,3,7$, including their complete characteristic polynomials and exact hub resolvents. It also checks the actual hyperbolic cable boundary matrices at $s=1$ and derives the reflected continuous Dirichlet shooting characteristic. This independently supports use of (88.19) as the fixed-realization limitation. All-$n$ and continuous conclusions rest on the analytic proofs above. Finite Galerkin spectra are not substituted for the continuous spectra (88.13)–(88.16). This is repository-derived mathematics; no external original-problem priority, Lean/kernel certification, publication, or additional model consensus is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 89. Fixed DC calibration and a zero-ground reference
+
+This section continues the calibrated Robin-reference geometry of §85. It uses the single-branch symmetric observation and notation (85.3)–(85.5), with known $a,\beta,b_0$ and reference load $L_0=\gamma_0$. The two results below have different candidate-ground hypotheses.
+
+**Theorem 89.1 (Fixed positive DC ground gives linear two-shift length recovery).** Fix $\gamma_0>0$ and require every candidate to satisfy
+
+$$
+ L(x)=\gamma_0+\eta x+\sum_j c_jx/(x+\lambda_j),\qquad
+ \eta\ge0,\quad c_j,\lambda_j>0,
+$$
+
+with any finite number of terms, without coefficient compactness or a pole-count bound. At any two fixed distinct positive symmetric shifts, all sufficiently nearby lengths satisfy $|b-b_0|\le C\delta$, for sufficiently small maximum raw discrepancy $\delta$. The constants are independent of the number, positions and residues of the passive poles. Two is the exact deterministic scalar count for distinguishing the reference length in a two-sided neighbourhood when hub mass may open. The exponent one is sharp even with the full positive-shift symmetric curve. Anchored Gaussian testing at fixed known positive variance has cost $\Theta(\sigma^2r^{-2})$ to a fixed target error, with the lower bound against randomized adaptive symmetric policies.
+
+*Proof.* Order the two physical squared shifts as $0<x_0<x_1$ and set $s=b_0-b$. Uniform local raw-to-load inversion (85.5) applies at the same candidate length and gives $|L(x_i)-H_s(x_i)|\le C\delta$. At these fixed shifts,
+
+$$
+ H_s(x)=\gamma_0+s(2x-\gamma_0^2/2)+O(s^2),
+$$
+
+with a uniform remainder. If $s<0$, then $H_s(x_1)-H_s(x_0)=2s(x_1-x_0)+O(s^2)\le-c|s|$, whereas $L$ is nondecreasing. This forces $\delta\ge c'|s|$. If $s>0$, the candidate ratio
+
+$$
+ R_L(x)=\frac{L(x)-\gamma_0}{x}
+ =\eta+\sum_j\frac{c_j}{x+\lambda_j}
+$$
+
+is nonincreasing. The target ratio instead satisfies
+
+$$
+ \frac{H_s(x_1)-\gamma_0}{x_1}-\frac{H_s(x_0)-\gamma_0}{x_0}
+ =\frac{s\gamma_0^2}{2}\left(\frac1{x_0}-\frac1{x_1}\right)+O(s^2)\ge cs.
+$$
+
+The two ratio errors are bounded by $C\delta/x_i$, giving the other sign of the linear bound. The strict positivity of $\gamma_0$ is essential here.
+
+For one fixed query at $x>0$, if $2x-\gamma_0^2/2\ne0$, choose the sign of a small nonzero $s$ making $H_s(x)>\gamma_0$. Then the affine load $L=\gamma_0+\eta x$ with $\eta=[H_s(x)-\gamma_0]/x>0$ matches that query exactly at the different length. At the exceptional shift $x=\gamma_0^2/4$ the reference reflection coefficient is zero and $H_s(x)=\gamma_0$ for every $s$; the constant candidate load matches at every length. A deterministic one-query rule chooses a fixed shift before receiving data, so the lower count follows, including such policies. The two-sided length neighbourhood matters to this assertion.
+
+For sharpness retain $L=\gamma_0$ and vary only $b$ near $b_0$. Its branch response is smoothly extendible in $z$ down to zero for $z\in[0,1]$, with uniformly bounded $b$ derivative. For $z\ge1$ the reflection formula has $|\rho_0|\le1$, $q=e^{-2bz}\le e^{-b_0z}$ for $b\ge b_0/2$, and a denominator bounded away from zero, so $|\partial_b\psi|\le Cz^2e^{-b_0z}$ there. The lead derivative bound (85.9) gives $\sup_{z>0}|T_b-T_{b_0}|\le C|b-b_0|$. The midpoint oracle proves the full-curve linear lower bound. For any alternative with $r\le|b-b_0|\le s_0$, either its raw discrepancy is within the fixed inversion ball and is at least $cr$, or it exceeds that ball's fixed radius and is again at least $c'r$. Repeating the two fixed shifts and thresholding their sample-mean discrepancy at half this gap gives the Gaussian upper testing cost. This single load-fixed alternative has uniform mean gap $Cr$ before any seed; the conditional Gaussian KL chain bound is $Cn r^2/\sigma^2$. The two-point test proves the lower cost for arbitrary adaptive randomized policies. $\square$
+
+**Theorem 89.2 (Optional nonnegative-ground reference extension of §85).** Permit a massless, ungrounded reference hub with $L_0=0$, while retaining the positive outside grounds. Candidates have $\gamma\ge0$ free, at most $k$ positive passive poles, and either $\eta\ge0$ or $\eta=0$ identically. Then the reference-centred length exponents, deterministic anchored exact counts, and adaptive Gaussian testing powers in (85.1)–(85.3) remain respectively
+
+$$
+ (p,N)=(4k+3,2k+3)\quad\hbox{or}\quad(4k+1,2k+2).
+$$
+
+The lower competitors can even have strictly positive ground. This does not impose the fixed-zero-ground constraint on every candidate and does not extend the positive-ground oriented grouping theorem to zero ground.
+
+*Proof.* At $\gamma_0=0$, the exact transported target is $H_s(x)=2\sqrt{x}\tanh(s\sqrt{x})$. For $s>0$ it is nonnegative, $H_s(0)=0$, and the spectral representation (85.6) holds with Robin parameter $v=0$ and the same fixed infinite-support positive measure $\mu_0$. Positive-axis physical inverses remain valid: each cable conormal block is positive at $z>0$, and the outside atoms retain their positive masses and grounds. Fixed-shift inverse neighbourhoods therefore remain uniform at this reference. For $s<0$, $H_s(x)<0$ at every fixed positive $x$ and $|H_s(x)|\ge c_x|s|$ for small $|s|$, while every candidate load is nonnegative. This gives a stronger linear obstruction on that side.
+
+For $s>0$, the divided-difference lower estimate (85.7), normalized pole compactification and positive squared-polynomial integrals apply literally with $\mu_v=\mu_0$; no positivity of $H_s(0)$ was needed in that estimate. Positive Radau or Gauss quadrature gives the same attaining load with ground zero and uniform full-curve error $O(s^p)$. Add a positive constant $s^p$ to that load if strictly positive ground is required. Formula (85.9) bounds the additional full-curve error by $Cs^p$, so the bounded-error and seed-independent Gaussian lower arguments are unchanged.
+
+It remains to prove a strictly positive free ground for exact interpolation at $N-1$ shifts, since its previous proof used $\gamma_0>0$. Take $D_s(u)=\prod_{i=0}^{N-2}(1+s^2x_iu)$ and $d\nu_s=d\mu_0/D_s$. Apply degree-$2k$ Radau or degree-$(2k-1)$ Gauss quadrature with positive weights $w_r$ and nodes $u_r$, respectively. The slope identities (85.11) still hold exactly after setting $W_r=w_rD_s(u_r)$. Matching the base shift needs the constant
+
+$$
+ \gamma_s=2s x_0\left[\int P_0(u)\,d\nu_s(u)-\sum_rw_rP_0(u_r)\right],\qquad
+ P_0(u)=\prod_{i\ne0}(1+s^2x_i u).
+$$
+
+The degree of $P_0$ is exactly one more than the quadrature exactness, and its leading coefficient is positive. For Radau the monic polynomial $u\pi_k(u)^2$ of that degree vanishes at every node, is nonnegative for $u\ge0$ and has a strictly positive integral. For Gauss use $\pi_k(u)^2$. Subtracting an appropriate multiple of this polynomial from $P_0$ lowers the degree to the exactness range. Thus the displayed quadrature error is strictly positive and $\gamma_s>0$. This includes $k=0$: Radau has its single zero node and positive degree-one error, whereas the empty Gaussian rule has positive degree-zero integral. Every slope and the base shift are then matched exactly by an admissible positive-ground load at a different length. Following a deterministic reference transcript gives the same anchored exact-count lower bound. The fixed-shift upper count and the Gaussian upper and lower tests follow as in §85. $\square$
+
+### 89.3. Sources and exact replay
+
+The two input proofs were supplied in one-dirichlet-scalar.txt and fixed-ground-calibration.txt on 11 December 2026. The independent Codex audit reconstructed the arguments, corrected the retained-lead term for the junction scalar in Theorem 86.5, and checked the free positive-ground interpolation in CG2. The supplied Pro review did not audit these additions. Exact finite calculations in check_secondary.py verify the projected pole determinant, a genuine three-way scalar series, transported derivatives, the known lead correction, and positive-ground exact interpolation identities for both quadrature types. These are ordinary proof checks; they do not assert formal certification or outside priority.
+
+The [portable secondary exact replay](../../../replay/passive-length-89/check_exact.py) preserves `check_secondary.py` byte-for-byte and includes its checks for the preceding junction-scalar result as well as these calibration claims. The finite quadrature checks supplement the all-order analytic proof; their finite spectral stand-in is not the continuous Robin spectral measure. The positive fixed ground in Theorem 89.1 and the free nonnegative candidate ground in Theorem 89.2 are separate hypotheses.
+
+## 追加锚（本行以下为增补区）

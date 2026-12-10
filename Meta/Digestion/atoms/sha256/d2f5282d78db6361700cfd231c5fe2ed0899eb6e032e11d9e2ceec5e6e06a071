@@ -1,0 +1,6 @@
+### 89.3. Sources and exact replay
+
+The two input proofs were supplied in one-dirichlet-scalar.txt and fixed-ground-calibration.txt on 11 December 2026. The independent Codex audit reconstructed the arguments, corrected the retained-lead term for the junction scalar in Theorem 86.5, and checked the free positive-ground interpolation in CG2. The supplied Pro review did not audit these additions. Exact finite calculations in check_secondary.py verify the projected pole determinant, a genuine three-way scalar series, transported derivatives, the known lead correction, and positive-ground exact interpolation identities for both quadrature types. These are ordinary proof checks; they do not assert formal certification or outside priority.
+
+The [portable secondary exact replay](../../../replay/passive-length-89/check_exact.py) preserves `check_secondary.py` byte-for-byte and includes its checks for the preceding junction-scalar result as well as these calibration claims. The finite quadrature checks supplement the all-order analytic proof; their finite spectral stand-in is not the continuous Robin spectral measure. The positive fixed ground in Theorem 89.1 and the free nonnegative candidate ground in Theorem 89.2 are separate hypotheses.
+

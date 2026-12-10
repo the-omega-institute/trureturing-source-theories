@@ -1,0 +1,21 @@
+**Theorem 89.2 (Optional nonnegative-ground reference extension of §85).** Permit a massless, ungrounded reference hub with $L_0=0$, while retaining the positive outside grounds. Candidates have $\gamma\ge0$ free, at most $k$ positive passive poles, and either $\eta\ge0$ or $\eta=0$ identically. Then the reference-centred length exponents, deterministic anchored exact counts, and adaptive Gaussian testing powers in (85.1)–(85.3) remain respectively
+
+$$
+ (p,N)=(4k+3,2k+3)\quad\hbox{or}\quad(4k+1,2k+2).
+$$
+
+The lower competitors can even have strictly positive ground. This does not impose the fixed-zero-ground constraint on every candidate and does not extend the positive-ground oriented grouping theorem to zero ground.
+
+*Proof.* At $\gamma_0=0$, the exact transported target is $H_s(x)=2\sqrt{x}\tanh(s\sqrt{x})$. For $s>0$ it is nonnegative, $H_s(0)=0$, and the spectral representation (85.6) holds with Robin parameter $v=0$ and the same fixed infinite-support positive measure $\mu_0$. Positive-axis physical inverses remain valid: each cable conormal block is positive at $z>0$, and the outside atoms retain their positive masses and grounds. Fixed-shift inverse neighbourhoods therefore remain uniform at this reference. For $s<0$, $H_s(x)<0$ at every fixed positive $x$ and $|H_s(x)|\ge c_x|s|$ for small $|s|$, while every candidate load is nonnegative. This gives a stronger linear obstruction on that side.
+
+For $s>0$, the divided-difference lower estimate (85.7), normalized pole compactification and positive squared-polynomial integrals apply literally with $\mu_v=\mu_0$; no positivity of $H_s(0)$ was needed in that estimate. Positive Radau or Gauss quadrature gives the same attaining load with ground zero and uniform full-curve error $O(s^p)$. Add a positive constant $s^p$ to that load if strictly positive ground is required. Formula (85.9) bounds the additional full-curve error by $Cs^p$, so the bounded-error and seed-independent Gaussian lower arguments are unchanged.
+
+It remains to prove a strictly positive free ground for exact interpolation at $N-1$ shifts, since its previous proof used $\gamma_0>0$. Take $D_s(u)=\prod_{i=0}^{N-2}(1+s^2x_iu)$ and $d\nu_s=d\mu_0/D_s$. Apply degree-$2k$ Radau or degree-$(2k-1)$ Gauss quadrature with positive weights $w_r$ and nodes $u_r$, respectively. The slope identities (85.11) still hold exactly after setting $W_r=w_rD_s(u_r)$. Matching the base shift needs the constant
+
+$$
+ \gamma_s=2s x_0\left[\int P_0(u)\,d\nu_s(u)-\sum_rw_rP_0(u_r)\right],\qquad
+ P_0(u)=\prod_{i\ne0}(1+s^2x_i u).
+$$
+
+The degree of $P_0$ is exactly one more than the quadrature exactness, and its leading coefficient is positive. For Radau the monic polynomial $u\pi_k(u)^2$ of that degree vanishes at every node, is nonnegative for $u\ge0$ and has a strictly positive integral. For Gauss use $\pi_k(u)^2$. Subtracting an appropriate multiple of this polynomial from $P_0$ lowers the degree to the exactness range. Thus the displayed quadrature error is strictly positive and $\gamma_s>0$. This includes $k=0$: Radau has its single zero node and positive degree-one error, whereas the empty Gaussian rule has positive degree-zero integral. Every slope and the base shift are then matched exactly by an admissible positive-ground load at a different length. Following a deterministic reference transcript gives the same anchored exact-count lower bound. The fixed-shift upper count and the Gaussian upper and lower tests follow as in §85. $\square$
+

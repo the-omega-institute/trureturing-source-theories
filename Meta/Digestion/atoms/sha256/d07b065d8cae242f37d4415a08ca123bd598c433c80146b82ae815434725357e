@@ -1,0 +1,4 @@
+## 89. Fixed DC calibration and a zero-ground reference
+
+This section continues the calibrated Robin-reference geometry of §85. It uses the single-branch symmetric observation and notation (85.3)–(85.5), with known $a,\beta,b_0$ and reference load $L_0=\gamma_0$. The two results below have different candidate-ground hypotheses.
+

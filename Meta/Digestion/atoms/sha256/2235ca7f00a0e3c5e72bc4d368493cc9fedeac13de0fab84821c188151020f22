@@ -1,0 +1,35 @@
+**Theorem 89.1 (Fixed positive DC ground gives linear two-shift length recovery).** Fix $\gamma_0>0$ and require every candidate to satisfy
+
+$$
+ L(x)=\gamma_0+\eta x+\sum_j c_jx/(x+\lambda_j),\qquad
+ \eta\ge0,\quad c_j,\lambda_j>0,
+$$
+
+with any finite number of terms, without coefficient compactness or a pole-count bound. At any two fixed distinct positive symmetric shifts, all sufficiently nearby lengths satisfy $|b-b_0|\le C\delta$, for sufficiently small maximum raw discrepancy $\delta$. The constants are independent of the number, positions and residues of the passive poles. Two is the exact deterministic scalar count for distinguishing the reference length in a two-sided neighbourhood when hub mass may open. The exponent one is sharp even with the full positive-shift symmetric curve. Anchored Gaussian testing at fixed known positive variance has cost $\Theta(\sigma^2r^{-2})$ to a fixed target error, with the lower bound against randomized adaptive symmetric policies.
+
+*Proof.* Order the two physical squared shifts as $0<x_0<x_1$ and set $s=b_0-b$. Uniform local raw-to-load inversion (85.5) applies at the same candidate length and gives $|L(x_i)-H_s(x_i)|\le C\delta$. At these fixed shifts,
+
+$$
+ H_s(x)=\gamma_0+s(2x-\gamma_0^2/2)+O(s^2),
+$$
+
+with a uniform remainder. If $s<0$, then $H_s(x_1)-H_s(x_0)=2s(x_1-x_0)+O(s^2)\le-c|s|$, whereas $L$ is nondecreasing. This forces $\delta\ge c'|s|$. If $s>0$, the candidate ratio
+
+$$
+ R_L(x)=\frac{L(x)-\gamma_0}{x}
+ =\eta+\sum_j\frac{c_j}{x+\lambda_j}
+$$
+
+is nonincreasing. The target ratio instead satisfies
+
+$$
+ \frac{H_s(x_1)-\gamma_0}{x_1}-\frac{H_s(x_0)-\gamma_0}{x_0}
+ =\frac{s\gamma_0^2}{2}\left(\frac1{x_0}-\frac1{x_1}\right)+O(s^2)\ge cs.
+$$
+
+The two ratio errors are bounded by $C\delta/x_i$, giving the other sign of the linear bound. The strict positivity of $\gamma_0$ is essential here.
+
+For one fixed query at $x>0$, if $2x-\gamma_0^2/2\ne0$, choose the sign of a small nonzero $s$ making $H_s(x)>\gamma_0$. Then the affine load $L=\gamma_0+\eta x$ with $\eta=[H_s(x)-\gamma_0]/x>0$ matches that query exactly at the different length. At the exceptional shift $x=\gamma_0^2/4$ the reference reflection coefficient is zero and $H_s(x)=\gamma_0$ for every $s$; the constant candidate load matches at every length. A deterministic one-query rule chooses a fixed shift before receiving data, so the lower count follows, including such policies. The two-sided length neighbourhood matters to this assertion.
+
+For sharpness retain $L=\gamma_0$ and vary only $b$ near $b_0$. Its branch response is smoothly extendible in $z$ down to zero for $z\in[0,1]$, with uniformly bounded $b$ derivative. For $z\ge1$ the reflection formula has $|\rho_0|\le1$, $q=e^{-2bz}\le e^{-b_0z}$ for $b\ge b_0/2$, and a denominator bounded away from zero, so $|\partial_b\psi|\le Cz^2e^{-b_0z}$ there. The lead derivative bound (85.9) gives $\sup_{z>0}|T_b-T_{b_0}|\le C|b-b_0|$. The midpoint oracle proves the full-curve linear lower bound. For any alternative with $r\le|b-b_0|\le s_0$, either its raw discrepancy is within the fixed inversion ball and is at least $cr$, or it exceeds that ball's fixed radius and is again at least $c'r$. Repeating the two fixed shifts and thresholding their sample-mean discrepancy at half this gap gives the Gaussian upper testing cost. This single load-fixed alternative has uniform mean gap $Cr$ before any seed; the conditional Gaussian KL chain bound is $Cn r^2/\sigma^2$. The two-point test proves the lower cost for arbitrary adaptive randomized policies. $\square$
+
