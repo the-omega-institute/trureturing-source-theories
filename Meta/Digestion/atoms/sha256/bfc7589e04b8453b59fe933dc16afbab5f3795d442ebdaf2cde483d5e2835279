@@ -1,0 +1,55 @@
+### 200.6. Correct one-sided records and genuinely periodic return certificates
+
+The following supplementary construction retains the full one-sided record sequence; an alternating subsequence of convergents need not be that sequence. Define
+
+$$
+\delta(n)=\lceil n\theta\rceil-n\theta=1-\{n\theta\},
+$$
+
+and let $(n_j,\delta_j)$ be **all** successive strict descending records, beginning with $(1,q)$. Density makes them infinite with $\delta_j\downarrow0$. Set
+
+$$
+\gamma=\frac1{4(A_*+1)},\qquad D=6(A_*+1),\qquad C=D/\gamma=24(A_*+1)^2.
+$$
+
+For every $m\ge1$ and integer $p$, $|m\theta-p|>\gamma/m$. Indeed choose the first convergent denominator $Q\ge2m$, so $Q<2(A_*+1)m$. Coprimality and $Q>m$ give the nonzero integer $mP-Qp$. The convergent estimate yields
+
+$$
+1\le|mP-Qp|<Q|m\theta-p|+m/Q,
+$$
+
+whence $|m\theta-p|>1/(2Q)>\gamma/m$.
+
+To beat record $\delta_j$, take the first convergent denominator $Q\ge6/\delta_j$. Its orbit has covering radius less than $\delta_j/4$. Targeting $1-\delta_j/2$ gives some $1\le n<Q$ with $0<\delta(n)<\delta_j$. Thus
+
+$$
+n_{j+1}<D/\delta_j,\qquad
+\delta_{j+1}>\gamma/n_{j+1}>(\gamma/D)\delta_j.
+\tag{200.23}
+$$
+
+For $0<r<\min(\theta/2,q/(2C))$, choose the last record with $\delta_j\ge r$ before the first record strictly below $r$. Equality $\delta_j=r$ is expressly permitted. Write $(n,\delta)=(n_j,\delta_j)$. Then
+
+$$
+r\le\delta<Cr<q,\qquad
+\frac{\gamma}{Cr}<n<\frac D r.
+\tag{200.24}
+$$
+
+The lower time bound follows from $\delta>\gamma/n$; the upper follows by applying the preceding bound in (200.23) to the preceding record, whose distance is greater than or equal to $r$. The smallness assumption ensures that a preceding record exists.
+
+Starting at seed $0$, follow the ordinary rotation signs for $n-1$ pairs. For $1\le k<n$, strict record minimality gives $\{k\theta\}<1-\delta\le1-r$, so every such input is uncut. The last input is literally
+
+$$
+\{(n-1)\theta\}=q-\delta\in[0,q).
+$$
+
+Use minus instead of plus there. It is a strict low cut to seed $0$, with adjusted loss $2\delta/3$. The total gain is therefore $-2\delta/3$ and the actual physical period has duration $2n$, giving rate
+
+$$
+-\frac{\delta}{3n}.
+\tag{200.25}
+$$
+
+The row $(0,0,1)$ is an eigenrow of that literal period. Entry by $L$ or $RL$ and nonexpansiveness give a genuinely eventually periodic strategy against every whole Bob response. The record choice and all guard tests retain equality $\delta=r$; the forbidden band is open. This produces periods of duration $\Theta_\theta(1/r)$ with loss $O_\theta(r^2)$. For example (200.24) gives the weaker constant $-V_\theta(r)\le768(A_*+1)^5r^2$; the sharper prior $r^2/4$ in (200.15) remains the value bound used above. For $\theta=\sqrt2-1$, record time $7$ already illustrates why convergents alone cannot be used as the full record list.
+

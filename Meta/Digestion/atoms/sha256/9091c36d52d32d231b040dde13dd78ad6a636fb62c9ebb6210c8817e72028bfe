@@ -1,0 +1,33 @@
+### 200.3. Preparations, the one-edge loop, arbitrary starts and the reachable square
+
+Every unshifted preparation entry is at most $2$. From $s\mathbf1+(0,x,y)$ a preparation pair therefore has zeroth output at most $s-8$ and every output at most $s-7$. In contrast (200.5) gives every coordinate of a critical $X_-$ pair at least
+
+$$
+s-2q/3-r>s-1,
+\qquad c=1-2q/3-r>q/3>0.
+\tag{200.11}
+$$
+
+It dominates a preparation pair by at least $6$ at the same duration, and dominates $L$ by at least $c$ while taking **one extra physical edge**. Replace these letters successively in a word beginning and ending at $A$. Monotonicity and scalar equivariance propagate the comparisons through all later literal edges. If the original word has length $m$, $b$ loops and $p$ preparation pairs, the resulting pure core word has length $m+b$ and its row exceeds the old row by at least $(cb+6p)\mathbf1$. Applying (200.9) gives
+
+$$
+W(w)\le v(m+b)+C_{\theta,r}-cb-6p\le vm+C_{\theta,r}.
+\tag{200.12}
+$$
+
+The same replacement works for any negative core upper slope. In particular the extra elapsed time is kept and has the correct sign; a pair is never counted as a one-edge loop.
+
+From a prescribed singular Bob start, the first complete pair has finite row, zeroth coordinate at most $2$, and ends in the square. An initial $L$ already gives $-\mathbf1$. From Alice start $B$ the first $R$ gives a finite square row with minimum zero. A final unmatched $A\to B$ edge adds at most $2$ to the upper bound, because every entry is at most $2$. These bounded prefix and suffix corrections prove $H_n\le nv+O_{\theta,r}(1)$ for every start convention. The period lower bound proves the matching lower estimate and hence $V_\theta(r)=v$. Exact order in $K$ now decides every closed threshold, including equality. The same proof, using no preparation in the lower strategy, proves equality of the six- and eleven-edge values.
+
+For completeness the original two-score closure is retained. After $L$, take $a$ balanced $U_X$ rotation pairs, then $k-a$ copies of $U_IR$, followed by $b$ balanced $U_Y$ rotation pairs and $k-b$ copies of $U_IR$, where $0\le a,b\le k$. Balanced signs advance a coordinate by $\theta$ modulo one, and $U_IR$ fixes the projective square. With $x_j=\{j\theta\}$ the **actual charged row** at physical time $1+4k$ is
+
+$$
+(-1-20k)\mathbf1+
+\tfrac13\bigl(-(x_a+x_b),\ 2x_a-x_b,\ 2x_b-x_a\bigr).
+\tag{200.13}
+$$
+
+Irrationality makes the independent grids dense in $[0,1]^2$. The physical return/loop property gives the opposite inclusion. From start $B$ prepend $R$; the same claim holds after a bounded time shift and for every Bob start. This is the normalized closure of positive prefixes at $A$, excluding a possible singular time-zero row. It is not a finite reachable state graph.
+
+Each critical matrix has diagonal assignment mean zero. The residual nontrivial permutation cycle sums are $b_d-a_d$, $1$, $1-r$, $b_d+1$, and $1-r-a_d$, all positive since $0<r<\theta$; column offsets have zero total. The return likewise has unique minimizing diagonal assignment of mean zero. Preparations have mean $-10$, and $L$ mean $-1$. The assignment cap is therefore exactly zero throughout (200.1).
+

@@ -1,0 +1,15 @@
+### 200.4. Finite affine parameter cells away from zero
+
+Fix $\theta$ and $[r_-,r_+]\subset(0,\theta)$ as in Theorem 200.1. For every parameter in this interval, its uncut guards are contained in those at $r_-$. The closed-interval computation at $r_-$ thus uniformly bounds all uncut prefix lengths. Only finitely many candidate seed-arc words need be considered.
+
+Along a candidate arc each uncut state is its seed plus a known sum of $\theta$ and $-q$, hence affine in $r$ with coefficients in $K$. Guard membership, the final strict-cut test and the branch of $g_-$ are affine comparisons. Their finitely many roots partition the interval into open cells and singleton contacts on which the arc list is fixed and every arc reward is affine. Cycle durations are fixed positive integers, so (200.7) is a maximum of finitely many affine functions on each such cell. Subdividing at their crossings gives a finite affine diagram with field breakpoints. Identically equal comparisons cause no division or omitted equality cell.
+
+Each literal physical payoff is Lipschitz in $r$ with constant at most one. Hence the same fixed-horizon max-over-Alice, min-over-whole-Bob payoff changes by at most $n|r-r'|$. Dividing by $n$ and using the proved limits yields
+
+$$
+|V_\theta(r)-V_\theta(r')|\le|r-r'|.
+\tag{200.14}
+$$
+
+This proves continuity across all cell endpoints, including changes from strict cuts to closed contacts. No uniform finite diagram near $r=0$ is asserted, consistently with base Theorem 4.1.
+

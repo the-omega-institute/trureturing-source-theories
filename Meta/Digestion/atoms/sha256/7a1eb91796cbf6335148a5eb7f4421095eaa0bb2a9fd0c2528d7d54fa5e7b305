@@ -1,0 +1,12 @@
+## 200. Exact values throughout the symmetric negative-margin family and quadratic toll loss
+
+This section follows §199 immediately. The common Theory comparison pin is `72c91e79a2a028ee7da85f8c01a6087cc24dfdb0`; its Continuation IV ends at §198, so the separately retained §199 is the immediate predecessor, not part of that pinned blob. Neither its bytes nor any preceding text are revised here. The original source remains Meyerovitch–Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, displayed game preceding equation (6) and Question 6.1. Alice chooses a whole walk, then Bob minimizes over whole legal responding walks, with free terminal vertices. The v1 status was supplied as freshly confirmed; no new live literature search is claimed.
+
+Put $K=\mathbb Q(\sqrt2)$ in its positive real embedding. In §199's literal physical matrices, now allow independent parameters
+
+$$
+\theta\in K\setminus\mathbb Q,\qquad 0<\theta<1,\qquad
+r\in K,\quad 0<r<\theta,\qquad q=1-\theta.
+\tag{200.1}
+$$
+

@@ -1,0 +1,13 @@
+**Theorem 200.1 (The whole symmetric negative-margin family).** For every input (200.1), a terminating exact algorithm computes the original offline value $V_\theta(r)\in K$, decides $V_\theta(r)\ge z$ for every supplied $z\in K$, including equality, and returns an eventually periodic physical Alice strategy attaining that value from each prescribed pair of starts. Either or both starts may instead be free. The assignment cap is $0$, while
+
+$$
+-\theta/6\le V_\theta(r)<0.
+\tag{200.2}
+$$
+
+For the eleven-edge game the actual positive-prefix projective reachable closure at $A$ is exactly $[0,1]^2$, for every start convention. Removing just the five preparation edges preserves the same value and attainment, yielding the six-edge core of base Definition 3.1 with its original loop cost $-1$.
+
+For fixed irrational $\theta\in K$, the function $r\mapsto V_\theta(r)$ is continuous and finitely piecewise affine on every compact interval $[r_-,r_+]\subset(0,\theta)$ with field endpoints. All breakpoints and affine coefficients belong to $K$ and are effectively computable, retaining singleton equality cells. This is a local statement away from $r=0$.
+
+The finite-cycle existence argument and continuity also hold as ordinary mathematics for every real irrational $0<\theta<1$ and real $0<r<\theta$. The exact finite encoding assertion above concerns the field inputs (200.1).
+
