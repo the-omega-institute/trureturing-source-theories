@@ -1,0 +1,59 @@
+**Proposition 486.1 (a negative point in precisely the joined relaxation).** Let $\mathcal R_{\rm join}=\mathcal R_G^{\rm wt}$ mean exactly §484's system: §483.1's retained scalar conditions with constant $288$, both modes of (484.1)–(484.3), and the full weighted family (483.9) on all six cuts, equivalently Lemma 485.1. The amplitude conditions (484.14)–(484.15), and the diagonal adjoint CAR below, are outside this definition. At roots $x=(2,1,1/8,1/16)$, actual root odds $(2,16)$, exponent $3$, and common cap $12\log2$,
+
+$$
+ -\frac1{20000000000}<\inf_{\mathcal R_{\rm join}}\Delta_{\rm rel}
+ \le-\frac{76931065113793}{1830480810868736000000000000}
+ <-\frac1{25000000000000}<0.
+ \tag{486.1}
+$$
+
+Both real loop Grams of the displayed witness have rank one. The displayed negative value is a feasible value, without an optimality claim.
+
+*Proof.* Set $N=524288000000000000$ and divide these integer matrices by $N$:
+
+$$
+ NW=\begin{pmatrix}
+ 125000&0&0&1\\
+ 524287999999749999&125000&0&0\\
+ 0&1&512000000&0\\
+ 0&0&524287998975999999&512000000
+ \end{pmatrix},\quad
+ NC=\begin{pmatrix}
+ 131072000000&65536&0&0\\
+ 0&130816125000&131072&0\\
+ 524287737855934464&511243928&130432781250&65536\\
+ 0&524287737856309464&767062500&130688281250
+ \end{pmatrix}. \tag{486.2}
+$$
+
+Write $V^w=W,V^c=C$, $q_i^a=\sum_jV^a_{ij}$ and $L=4096000$. Simultaneous real loops and Gram factors, in partition order $01|23,02|13,03|12$, are
+
+$$
+ z^w=L^{-1}(2,-2,128,-128),\quad z^c=L^{-1}(2048,-2046,2043,-2045),
+ \qquad u^w=L^{-1}(0,130,-126),\quad u^c=L^{-1}(2,4091,3),\quad G^a=u^a(u^a)^T.
+ \tag{486.3}
+$$
+
+Each loop vector sums to zero and has squares $V^a_{ii}$. The nonzero outer products are PSD of rank one, have trace $\sum_iV^a_{ii}$, and have exactly (484.2)'s offdiagonals; (484.4) reconstructs the four stated loops.
+For each mode $b$ and each $i<j$, put $a\ne b$, $\delta=10^{-14}$ and
+
+$$
+ R_{b;ij}=1-V^a_{ij}-V^a_{ji}-(q_i^b-q_j^b)^2-(z_i^b+z_j^b)^2,\quad r_{b;ij}=R_{b;ij}-\delta.
+$$
+
+Direct rational substitution in all twelve cases gives $r_{b;ij}>1/(5\cdot10^{12})$ and $r_{b;ij}^2-4V^a_{ij}V^a_{ji}>1/(2\cdot10^{25})$. Since $r_{b;ij}\ge0$, these are sign-safe certificates that
+
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2+(q_i^b-q_j^b)^2+(z_i^b+z_j^b)^2\le1-10^{-14}.
+ \tag{486.4}
+$$
+
+Thus both directed roots and both capacities of every complementary partition are retained. In particular the positive directed products on cold pairs $12,23$ have not been discarded. The reverse triangle inequality gives the entire phase-blind family IV.275.1; IV.271's tangent/Young argument then gives all its affine rows.
+
+For a cut $A$, put $S_a^+=\sum_{i\in A,j\notin A}V^a_{ij}$, $S_a^-=\sum_{i\in A,j\notin A}V^a_{ji}$, $D_a=S_a^++S_a^-$, $h_a=\sum_{i\in A}q_i^a-1$ and $q=|h_w|+|h_c|$. All eight balances hold, hence $S_a^+-S_a^-=2h_a$. The following joint points give componentwise lower bounds on $(-P_w,-P_c,-P_d)$ in (485.1):
+
+| Cuts $A$ | $X_w$ | Residuals at least |
+| --- | --- | --- |
+| $01,23$ | $0$ | $(0,1/(5\cdot10^{12}),0)$ |
+| $02,13$ | $999999999/1000000000$ | $(7/10^{18},1/10^{18},8/10^{19})$ |
+| $03,12$ | $1/2$ | $(7/10,7/10,6/25)$ |

@@ -1,0 +1,14 @@
+**Proposition 486.2 (two additional physical separators).** No common physical eigenframe realizes (486.2). This follows separately from same-mode nilpotency in either mode, and from the cross-mode diagonal adjoint CAR.
+
+*Proof.* Write $A^a_{ij}=\langle\psi_i,J_a\psi_j\rangle$. The diagonal of $(J_a)^2=0$ gives $V^a_{ii}\le\sum_{j\ne i}\sqrt{V^a_{ij}V^a_{ji}}$. At $i=0$ the right side vanishes in both modes, with positive excesses $W_{00}=1/4194304000000$ and $C_{00}=1/4000000$.
+The literal jumps also satisfy $\{J_w,J_c^*\}=0$. Its diagonal in any common frame is
+
+$$
+ 2z_i^w\overline{z_i^c}+\sum_{j\ne i}(A^w_{ij}\overline{A^c_{ij}}+\overline{A^c_{ji}}A^w_{ji})=0,
+ \quad\text{hence}\quad
+ 2\sqrt{W_{ii}C_{ii}}\le\sum_{j\ne i}(\sqrt{W_{ij}C_{ij}}+\sqrt{W_{ji}C_{ji}}).
+ \tag{486.6}
+$$
+
+At $i=0$ all products on the right are zero, while the left is $1/2048000000>0$. This exclusion is independent of any chosen phases. Adding either separator changes the joined relaxation and excludes this point; no sign for that smaller set is inferred. $\square$
+
