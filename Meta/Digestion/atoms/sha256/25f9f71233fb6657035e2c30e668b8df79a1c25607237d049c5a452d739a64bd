@@ -1,0 +1,27 @@
+### 1119.2. The two equality directions
+
+Near the first direction put $x=r-1/2$, $y=u/t$, $w=f/t-k/2$, with $t>0$ and $\phi$ close to zero. The two squared discriminants divided by $t^2$ are analytic, and their center values for $\epsilon=0$ are $9a/4>0$. The square of the full norm divided by $t^2$ is consequently analytic in this cone. At $\epsilon=0$, let $G_0$ be the gap divided by $t^2$. Its quadratic Taylor polynomial in $(t,x,y,w,\phi)$ is
+$$
+ \frac{36k^2}{1+k^2}(x-b_*t)^2+F_*t^2+
+ \frac{8k^2}{1+k^2}y^2+\frac8{1+k^2}w^2+
+ \frac{2k^2(k^2+3)}{(1+k^2)^2}\phi^2 .
+\tag{1119.6}
+$$
+Here $b_*,F_*$ are as in Theorem 1118.1. To identify the polynomial, apply (1118.2) with pure $p$ and $(x,y,w,\phi)=(bt,zt,Jt,\phi_1t)$ in every direction $(b,z,J,\phi_1)$. This determines the degree-at-most-two Taylor polynomial on an open set of directions, hence determines it everywhere. It is uniformly positive definite on the compact interval for $a$.
+
+The finite normalized gap has the exact expression
+$$
+ G_\epsilon=G_0+\epsilon E(\epsilon,t,x,y,w,\phi)
+       +12\epsilon\log\epsilon\,\mathcal C_*,
+ \qquad \mathcal C_*=\mathcal C/(\epsilon t^2),
+\tag{1119.7}
+$$
+with $E$ and $\mathcal C_*$ analytic and bounded. This follows from the normalization just proved and analytic subtraction at $\epsilon=0$. The derivative of the low projector at collapse has zero diagonal and upper off-diagonal entry $-\overline W_j/\sqrt{d_j}$. Hence the signed coefficient is
+$$
+ \left.\frac{\mathcal C}{\epsilon}\right|_{\epsilon=0}
+ =2ct\cos\phi\left[r\sqrt{\frac{1-d}{d}}-(1-r)\sqrt{\frac d{1-d}}\right]
+ =-\frac{2ct f\cos\phi}{\sqrt{d(1-d)}}.
+\tag{1119.8}
+$$
+At the cone center the analytically extended $\mathcal C_*$ equals $-2a$. Uniformly in the compact interval for $a$, it stays below $-\eta$ after shrinking the cone and the $\epsilon$ interval. The positive term in (1119.7) then absorbs the bounded $\epsilon E$ and leaves a positive multiple of $\epsilon|\log\epsilon|$. Together with the quadratic lower bound from (1119.6) and $t$ comparable to $R$ in the cone, this gives (1119.2). Swapping the two flags shifts the relative phase by $\pi$ and takes the second direction to the first. Outside both cones the uniform strictly positive normalized margin already implies (1119.2) after shrinking the neighborhood. At $R=0$ the true loss and residual vanish. Convexity at fixed diagonal now proves the assertion for all retained coherences.
+

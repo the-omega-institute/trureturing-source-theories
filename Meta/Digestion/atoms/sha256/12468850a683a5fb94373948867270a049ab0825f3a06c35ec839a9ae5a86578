@@ -1,0 +1,20 @@
+### 1119.1. The signed correction for finite retention
+
+For small $\epsilon$ write the eigenvalues of $Z_{\epsilon,j}$ as $\epsilon^2 L_j,H_j$, with $L_j,H_j$ positive analytic functions of $\epsilon^2$ and the other coordinates. The larger eigenvalue $H_j$ remains simple near $\epsilon=0$, and the determinant gives $L_j=s_jd_j/[(1+\epsilon^2)^2H_j]$. With $P_j$ the low spectral projector, analytic in $\epsilon$, the log decomposes as
+$$
+ \log Z_{\epsilon,j}=2\log\epsilon\,P_j+(\log L_j)P_j+(\log H_j)(I-P_j).
+$$
+Thus (1119.3) is $\mathcal D+2\log\epsilon\,\mathcal C$, with $\mathcal D$ and $\mathcal C=a-\sum_j\tau_j\operatorname{Tr}pP_j$ analytic and $\mathcal C(0)=0$. At $\epsilon=0$ the analytic term is the collapsed loss.
+
+The two analytic terms vanish at $R=0$ along with their first perturbation derivatives. To check this for $\mathcal C$, at $R=0$ the flag reference is $\tau_j Q$. At fixed $\epsilon>0$ the derivative of its low projector is $1/\tau_j$ times the projector derivative at $Q$ applied to the same matrix increment. Its average with weights $\tau_j$ vanishes because the sum of the increments of $Z_{\epsilon,j}$ is zero. The same homogeneity of the log derivative proves vanishing of the first derivative of (1119.3). Subtraction gives the result for $\mathcal D$, including $\epsilon=0$ by analyticity. After scaling each direction by $R$, both $\mathcal D/R^2$ and $\mathcal C/(\epsilon R^2)$ extend analytically in the radial and local direction coordinates. To see the simultaneous division, remove the two radial Taylor terms first and then use vanishing of the entire $\mathcal C$ at $\epsilon=0$. Compactness gives bounded coefficients. In particular the normalized true loss is continuous across $\epsilon=0$.
+
+For the return, the right-normalized square root is analytic at collapse. The two-by-two root formula gives
+$$
+ K_j=\frac{\sqrt{1+\epsilon^2}}{\sqrt{\operatorname{Tr} Z_{\epsilon,j}
+       +2\epsilon\sqrt{s_jd_j}/(1+\epsilon^2)}}
+ \left(Z_{\epsilon,j}+\frac{\epsilon\sqrt{s_jd_j}}{1+\epsilon^2}I\right)
+ \operatorname{diag}(1/\epsilon,1).
+\tag{1119.5}
+$$
+The first column of the middle factor is divisible by $\epsilon$. The value at $\epsilon=0$ is the triangular $K_0$ in Lemma 1117.1. At $R=0$, $K_j=\sqrt{\tau_j}I$, so the residual divided by $R$ extends continuously in the radial and direction coordinates. These extensions transfer the uniform strictly positive quadratic margin away from the two directions in (1119.4) to all small $\epsilon$ and $R$.
+

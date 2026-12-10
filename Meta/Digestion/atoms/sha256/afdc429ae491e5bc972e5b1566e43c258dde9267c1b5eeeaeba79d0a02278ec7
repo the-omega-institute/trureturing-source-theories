@@ -1,0 +1,14 @@
+## 1119. A uniform finite-reference Petz bound for two classical flags
+
+Use the two-flag Schur chart of §§1117–1118 with source $\rho=p\otimes\operatorname{diag}(r,1-r)$, retained diagonal $(a,1-a)$, and environmental diagonal laws $\tau=(r,1-r)$, $d=(d,1-d)$ and $v=(v,1-v)$. For $j=\pm1$, label the entries of these laws by $j$ and set
+$$
+ s_j=(1-t^2)v_j,\qquad W_j=jt\sqrt{1-d_j}\,e^{\mathrm i\phi},\qquad
+ Z_{\epsilon,j}=\frac1{1+\epsilon^2}
+ \begin{pmatrix}
+ \epsilon^2(s_j+|W_j|^2)&\epsilon\overline W_j\sqrt{d_j}\\
+ \epsilon W_j\sqrt{d_j}&d_j
+ \end{pmatrix}.
+\tag{1119.1}
+$$
+The reference $Z_\epsilon$ consists of these two flagged blocks. Its actual retained marginal is $Q=\operatorname{diag}(\epsilon^2,1)/(1+\epsilon^2)$. Put $u=v-r$, $f=d-r$ and $R^2=t^2+u^2+f^2$.
+
