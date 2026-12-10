@@ -1,0 +1,4 @@
+### 196.4. Exact selection of both boundary laws in the unchanged §195 game
+
+Use exactly the eleven Alice edges, all nine Bob transitions, matrices, starts $(A,0)$ and cap $0$ of (195.1)–(195.4). Put $\theta=\sqrt2-1$ and $q=1-\theta$. After the actual first letter $L$, the row is $A(0)=(-1,-1,-1)$. Start the virtual comparison at $C(0)=c(0,1)$, and use only $X$ moves, each followed by the physical $R$. At phase $t_k=\{k\theta\}$ select $X_\theta$ if $t_k<q$ and $X_{\theta-1}$ otherwise. This fixes one infinite physical word independently of Bob's response.
+

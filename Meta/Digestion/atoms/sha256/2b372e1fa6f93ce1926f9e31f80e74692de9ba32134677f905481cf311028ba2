@@ -1,0 +1,16 @@
+**Theorem 196.5 (All mixtures from one literal continuing row).** Every law $\alpha\nu_X+(1-\alpha)\nu_Y$, $0\le\alpha\le1$, is the empirical occupation limit of one predetermined actual infinite physical word from $(A,0)$ whose payoff rate is $0$ at all horizons. Thus the physically obtainable stationary tight occupations in this game are exactly the simplex classified in Theorem 195.3.
+
+*Proof.* Begin with the actual $L$. At stage $k$, use the first $\lfloor\alpha k\rfloor$ moves of the $X$ reference rotation from phase zero, each followed by $R$, then the first $k-\lfloor\alpha k\rfloor$ moves of the $Y$ reference rotation from phase zero, each followed by $R$. Omit empty blocks. Only the comparison reference is restarted; all matrices act on the same continuing actual row.
+
+The actual input spread is at most $8$ by §195, and each reference spread is at most $1$. The nonnegative loss on any initial segment of one block is at most $\mu(d)-\min d\le\operatorname{osc}(d)\le9$, by (196.4). Through stage $K$ there are $K(K+1)$ physical suffix edges and loss at most $18K$; a partial next stage adds at most $18$. The actual terminal mean differs from its minimum by at most $8$. Hence $W/n\to0$ at every physical horizon.
+
+For any continuous edge/centered-score test function, Lemma 196.4 allows a fixed initial segment of each block to be discarded, with uniformly small subsequent discrepancy independently of the actual input row. The reference empirical law of a block converges to its uniform face law by irrational equidistribution. Both block lengths tend to infinity for $0<\alpha<1$; at the endpoints only one kind is present. The fraction of $X$ moves is
+
+$$
+\frac{\sum_{k\le K}\lfloor\alpha k\rfloor}{\sum_{k\le K}k}\longrightarrow\alpha.
+$$
+
+A partial stage has $O(K)$ edges against $O(K^2)$ preceding edges, so it cannot change the full empirical limit. This proves sufficiency. Necessity is the classification and near-optimal-limit result already proved in Theorem 195.3 and Corollary 195.4. $\square$
+
+The assertion is existence for every real $\alpha$. It does not assert an effective encoding of noncomputable $\alpha$, nor a finite $K$-density certificate for a mixture with arbitrary real coefficients. Exact point reachability of a boundary, occupation realizability, and support containment in reachable closure remain distinct.
+

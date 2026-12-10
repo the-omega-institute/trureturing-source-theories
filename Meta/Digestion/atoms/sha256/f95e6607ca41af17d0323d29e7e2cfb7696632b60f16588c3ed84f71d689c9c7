@@ -1,0 +1,6 @@
+### 196.3. A finite exact test on supplied recurrent polyhedral atlases
+
+Suppose a supplied coherent tight atlas has finitely many $K$-polyhedral branch pieces, affine reference rows and physical updates over $K$, and a proved orbit dense arbitrarily late within each selected positive-dimensional branch. Irrational rotations with the displayed cyclic physical returns below have this property. A dense reachable set alone does not prove it for a product or skew atlas.
+
+The slacks are affine on every branch. Exact linear optimization over the **closed** pieces computes their global minima $\Delta_{ij}$; branch recurrence verifies (196.2), even when a minimizing seam is never visited exactly. With a supplied $K$ reference start and literal finite $K$ input row, (196.3) and finite zero-arc reachability therefore decide which translated occupation this suffix selects, using finite exact $K$ arithmetic. A singleton branch visited just once must instead be processed as part of the finite prefix; it cannot supply a recurrent minimum. This is an effective test for the stated supplied recurrent subclass, not an existence algorithm for arbitrary atlases or arbitrary Q6.1 inputs.
+

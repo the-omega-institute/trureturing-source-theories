@@ -1,0 +1,27 @@
+**Proposition 196.3 (Boundary slack matrix and exact suffix loss).** The recurrent physical-step slack matrix is
+
+$$
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix}.
+\tag{196.8}
+$$
+
+Here $d=(-2/3,-2/3,-5/3)$, $h=(-5/3)\mathbf1$, and the exact total loss after $L$ is $2/3$. The actual occupation converges to the specific extremal law $\nu_X$ of Theorem 195.3. Swapping coordinates $1,2$ gives $\nu_Y$ and the same total loss.
+
+*Proof.* For input $c(t,1)$, the $X_\delta$ slacks are
+
+$$
+\begin{pmatrix}
+0&b_\delta-t&0\\
+t-a_\delta&0&t\\
+1&1-t&0
+\end{pmatrix},
+$$
+
+on $t\in[0,q]$ for $\delta=\theta$ and $t\in[q,1]$ for $\delta=\theta-1$. The $R$ slacks on $c(t,1)$ are
+
+$$
+\begin{pmatrix}0&1-t&0\\t&0&t\\1&2-t&0\end{pmatrix},\qquad t\in[0,1].
+$$
+
+Their entrywise closed minima give (196.8). Irrational recurrence verifies (196.2) in physical time, including both move and return phases. The zero graph is strongly connected: $2\to1\to0$ and $0\to2$ suffice. In particular the contact $2\to1$ at the closed endpoint $t=1$ is used even though this orbit never hits $1$. Formula (196.3) gives $h$; (196.7) gives $-1-(-5/3)=2/3$. Irrational equidistribution identifies the reference occupation as $\nu_X$, and Corollary 196.2 transfers it physically. At every suffix horizon $A_j\ge C_j-5/3$, hence $\mu(A)\ge-5/3$ and $W\ge-7/3$. $\square$
+

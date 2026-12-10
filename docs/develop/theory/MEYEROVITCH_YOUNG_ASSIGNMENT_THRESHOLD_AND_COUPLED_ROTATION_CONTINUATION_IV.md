@@ -688,3 +688,235 @@ For provenance, the supplied proof records SHA-256 hashes of the predecessor and
 The exact value output here is $V=0$ for the displayed original primitive game, also after prescribed starts and at its closed assignment cap. The deliverable is a sufficient finite certificate and a proved failure of volume-density and finite-atomic equality certificates. Completeness of finite face certificates for arbitrary inputs, exact unrestricted Q6.1 output and general field membership are not established by this section.
 
 ## 追加锚（本行以下为增补区）
+
+## 196. Exact recurrent-slack attraction, physical occupation selection and a fixed-suffix boundary
+
+This append follows §195 at Theory source pin `4c87724bcbb9f6807104ba8dfe3ca3d8bd1f9f55`. The paper first lets Alice fix her whole physical word and then lets Bob minimize over whole legal responding walks with free endpoints. Here we retain the same offline order and prescribe both initial vertices, keeping Bob's terminal vertex free. The new conclusions concern the exact occupation selected by a **specified suffix** and the realizability of the occupations in Theorem 195.3. They do not decide unrestricted Question 6.1. The original question and conventions are those of Meyerovitch and Young, [arXiv:2603.21449v1, §§4 and 6](https://arxiv.org/html/2603.21449v1#S6).
+
+For the limiting game value, prescribed initial vertices give the same value as free initial vertices on primitive graphs. An Alice prefix of fixed length can reach any chosen Alice start with a uniformly bounded payoff contribution. Every Bob continuation starts at some legal vertex, so its cost is bounded below by the free-start minimum on the suffix. In the other direction, a fixed primitive length for Bob lets him reach whichever start minimizes the remaining suffix, uniformly bounding the contribution of the initial segment. These comparisons use only bounded edge payoffs and apply after division by the physical horizon. The occupation conclusions below keep the prescribed actual prefix.
+
+### 196.1. Exact limiting offsets and zero-contact reachability
+
+Let Bob have $d$ states with complete physical support, including loops, and finite matrices $M_e$. A nonempty legal physical prefix from the prescribed Bob vertex produces a finite actual row $A(0)$. Fix a legal infinite Alice suffix $e_0,e_1,\ldots$ starting at the prefix's terminal Alice mode. As in (195.3),
+
+$$
+F_e(S)_j=\min_i\{S_i+M_e(i,j)\},\qquad W(S)=\min_jS_j.
+$$
+
+Induction on the word length identifies this recurrence with the minimum over whole Bob walks ending at each vertex; no minimizing Bob walk is fixed in advance. Take a finite reference trajectory $C(n+1)=F_{e_n}(C(n))$ for which the designated diagonal is always minimizing. Define its literal column slacks by
+
+$$
+a_{ij}(n)=C_i(n)+M_{e_n}(i,j)-C_j(n+1)\ge0,
+\qquad a_{jj}(n)=0.
+\tag{196.1}
+$$
+
+Assume a supplied finite matrix $\Delta\ge0$, with zero diagonal, satisfies
+
+$$
+a_{ij}(n)\ge\Delta_{ij}\quad\hbox{for every }n,
+\qquad \liminf_{n\to\infty}a_{ij}(n)=\Delta_{ij}
+\quad\hbox{for every }i,j.
+\tag{196.2}
+$$
+
+The second condition requires each infimum to recur arbitrarily late. The entries need not approach their infima simultaneously.
+
+**Theorem 196.1 (Exact recurrent-slack limit).** Put $d_j=A_j(0)-C_j(0)$, $m=\min_jd_j$, and let $\operatorname{dist}_\Delta(i,j)$ be the shortest directed path weight for $\Delta$, including the empty path at $i=j$. Then, along this same physical suffix,
+
+$$
+D_j(n):=A_j(n)-C_j(n)\ \downarrow\
+h_j:=\min_i\{d_i+\operatorname{dist}_\Delta(i,j)\}.
+\tag{196.3}
+$$
+
+Consequently the centered actual row approaches the centered reference row translated by $h-\mu(h)\mathbf1$, where $\mu$ is the arithmetic mean. It shadows the reference itself if and only if every vertex is reachable from $\{i:d_i=m\}$ using zero-$\Delta$ arcs. Shadowing from **every finite input row** holds if and only if the zero-arc graph is strongly connected. These are statements about all finite rows, not an assertion that all such rows are physically reachable. If $d$ and $\Delta$ have entries in $K=\mathbb Q(\sqrt2)$, then $h$ is exactly computable in $K$.
+
+*Proof.* Subtraction of the actual reference recurrence gives exactly
+
+$$
+D_j(n+1)=\min_i\{D_i(n)+a_{ij}(n)\}.
+\tag{196.4}
+$$
+
+The zero diagonal makes each coordinate nonincreasing. Nonnegative slacks and a coordinate attaining the minimum show that $\min_jD_j(n)=m$ for all $n$. Thus each coordinate has a finite limit $L_j\le d_j$. For fixed $i,j$, choose $n_k\to\infty$ with $a_{ij}(n_k)\to\Delta_{ij}$. Equation (196.4) gives $L_j\le L_i+\Delta_{ij}$. Iterating along paths gives $L_j\le h_j$.
+
+Conversely $h_j\le d_j$ and $h_j\le h_i+\Delta_{ij}$. If $D(n)\ge h$, every candidate in (196.4) is at least $h_i+\Delta_{ij}\ge h_j$, so induction gives $D(n)\ge h$ and hence $L=h$. Nonnegative weights allow removal of cycles, so shortest paths need at most $d-1$ edges. All $h_j\ge m$, and equality holds precisely when a zero-weight path starts at an initial minimizing coordinate. This proves the first reachability criterion. If the zero graph is not strongly connected, choose $i$ unable to reach some $j$ and take $d_i=0$, all other $d_k=1$. Then $h_i=0<h_j$. Strong connectivity gives the converse. Finite shortest-path arithmetic proves the field claim. $\square$
+
+The same proof applies to **coherent assignments**: choose one coordinate relabelling at each Alice mode so that every selected assignment becomes identity between its source and target labels. Use these labels throughout (196.1)–(196.4), and undo them at each mode in the conclusions. An arbitrary permutation cocycle is not included without a separately verified recurrent lift satisfying these hypotheses.
+
+For sparse Bob the assertion may be applied to supplied genuine physical blocks whose endpoint matrices are all finite and whose selected assignments and recurrent slacks satisfy the same hypotheses. It then gives the limit at block endpoints. Retain all block durations; intermediate occupations must be obtained by the actual physical prefix maps within each block. An endpoint translation must not simply be imposed at every intermediate sparse step. A finite block alphabet gives bounded durations and permits unfolding to physical time. No unconditional sparse one-step extension, or automatic recurrence after a permutation lift, is asserted.
+
+### 196.2. The physically selected translated law and exact total loss
+
+Assume additionally a supplied assignment-cap potential on **every original physical edge**:
+
+$$
+\mu(F_eS)-\mu(S)\le\Lambda+U(\operatorname{dst}e)-U(\operatorname{src}e)
+\quad\hbox{for every finite }S.
+\tag{196.5}
+$$
+
+Assume equality along the reference suffix, bounded centered reference rows, and convergence of its empirical physical edge/input-centered-row occupations to a probability $\nu$. Complete Bob bounds the spread of every actual row after one step uniformly, by comparing columns of the finitely many finite matrices.
+
+**Corollary 196.2 (Occupation selection and finite exact repair).** The actual trajectory after the specified literal prefix has occupation limit
+
+$$
+\nu_h=(e,z\mapsto(e,z+h-\mu(h)\mathbf1))_*\nu.
+\tag{196.6}
+$$
+
+For coherent labels use the corresponding translation at each mode. This law equals the supplied $\nu$ if and only if $h$ is scalar, equivalently the reachability criterion in Theorem 196.1 holds. The translated law is always a physically realized stationary zero-loss occupation on the original **closed** tight relation. Its total suffix loss is exactly
+
+$$
+\sum_{n\ge0}\left[\Lambda+U(v_{n+1})-U(v_n)
+-\bigl(\mu(A(n+1))-\mu(A(n))\bigr)\right]
+=\mu(d)-\mu(h).
+\tag{196.7}
+$$
+
+If the supplied occupation is a finite face-circulation certificate over $K$ and $h\in K^d$, its translated pieces are another finite such certificate, after enlarging an old score body if necessary.
+
+*Proof.* Uniform continuity on the bounded score body and the centered convergence in Theorem 196.1 give (196.6). If a positive-mass mode's bounded conditional law equals its translate, integration of its centered coordinates makes that translation zero. This proves the iff claim, including for coherent relabellings.
+
+Each summand in (196.7) equals $\mu(D(n))-\mu(D(n+1))$ because the reference is potential-tight. Telescoping and (196.3) prove the identity. Telescoping continuous mode/score test functions along the actual trajectory proves stationarity. The loss is continuous and nonnegative; its average tends to zero, so the limiting law is supported on the original closed zero-loss relation. One may also verify the designated guards directly from $h_j\le h_i+\Delta_{ij}\le h_i+a_{ij}(n)$ and then take closure. No open-endpoint replacement is made.
+
+At each mode the source and target certificate coordinates receive the same translation, preserving conservation. Translation preserves the supplied chart densities and $K$-polytope structure. Any pieces outside an old supplied body lie in the closure of actual rows, so a standard complete-matrix spread body contains them and is invariant. This proves the repair assertion. $\square$
+
+Both the reference suffix and its physical realization have $W=n\Lambda+O(1)$ at every sufficiently large physical horizon. The actual prefix's cost and duration remain in the bounded term. The global upper potential and this lower word prove value $\Lambda$. In particular, failure to shadow **one supplied occupation** is not a new negative test for cap equality: the same word realizes its translated replacement at the same cap. Finite total loss does not imply eventual exact tightness.
+
+### 196.3. A finite exact test on supplied recurrent polyhedral atlases
+
+Suppose a supplied coherent tight atlas has finitely many $K$-polyhedral branch pieces, affine reference rows and physical updates over $K$, and a proved orbit dense arbitrarily late within each selected positive-dimensional branch. Irrational rotations with the displayed cyclic physical returns below have this property. A dense reachable set alone does not prove it for a product or skew atlas.
+
+The slacks are affine on every branch. Exact linear optimization over the **closed** pieces computes their global minima $\Delta_{ij}$; branch recurrence verifies (196.2), even when a minimizing seam is never visited exactly. With a supplied $K$ reference start and literal finite $K$ input row, (196.3) and finite zero-arc reachability therefore decide which translated occupation this suffix selects, using finite exact $K$ arithmetic. A singleton branch visited just once must instead be processed as part of the finite prefix; it cannot supply a recurrent minimum. This is an effective test for the stated supplied recurrent subclass, not an existence algorithm for arbitrary atlases or arbitrary Q6.1 inputs.
+
+### 196.4. Exact selection of both boundary laws in the unchanged §195 game
+
+Use exactly the eleven Alice edges, all nine Bob transitions, matrices, starts $(A,0)$ and cap $0$ of (195.1)–(195.4). Put $\theta=\sqrt2-1$ and $q=1-\theta$. After the actual first letter $L$, the row is $A(0)=(-1,-1,-1)$. Start the virtual comparison at $C(0)=c(0,1)$, and use only $X$ moves, each followed by the physical $R$. At phase $t_k=\{k\theta\}$ select $X_\theta$ if $t_k<q$ and $X_{\theta-1}$ otherwise. This fixes one infinite physical word independently of Bob's response.
+
+**Proposition 196.3 (Boundary slack matrix and exact suffix loss).** The recurrent physical-step slack matrix is
+
+$$
+\Delta_X=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix}.
+\tag{196.8}
+$$
+
+Here $d=(-2/3,-2/3,-5/3)$, $h=(-5/3)\mathbf1$, and the exact total loss after $L$ is $2/3$. The actual occupation converges to the specific extremal law $\nu_X$ of Theorem 195.3. Swapping coordinates $1,2$ gives $\nu_Y$ and the same total loss.
+
+*Proof.* For input $c(t,1)$, the $X_\delta$ slacks are
+
+$$
+\begin{pmatrix}
+0&b_\delta-t&0\\
+t-a_\delta&0&t\\
+1&1-t&0
+\end{pmatrix},
+$$
+
+on $t\in[0,q]$ for $\delta=\theta$ and $t\in[q,1]$ for $\delta=\theta-1$. The $R$ slacks on $c(t,1)$ are
+
+$$
+\begin{pmatrix}0&1-t&0\\t&0&t\\1&2-t&0\end{pmatrix},\qquad t\in[0,1].
+$$
+
+Their entrywise closed minima give (196.8). Irrational recurrence verifies (196.2) in physical time, including both move and return phases. The zero graph is strongly connected: $2\to1\to0$ and $0\to2$ suffice. In particular the contact $2\to1$ at the closed endpoint $t=1$ is used even though this orbit never hits $1$. Formula (196.3) gives $h$; (196.7) gives $-1-(-5/3)=2/3$. Irrational equidistribution identifies the reference occupation as $\nu_X$, and Corollary 196.2 transfers it physically. At every suffix horizon $A_j\ge C_j-5/3$, hence $\mu(A)\ge-5/3$ and $W\ge-7/3$. $\square$
+
+### 196.5. Uniform physical rate, including returns
+
+**Lemma 196.4 (Uniform $72/n$ bound).** For the $X/R$ reference word above, from any finite actual input row,
+
+$$
+\operatorname{osc}(A(n)-C(n))\le\frac{72}{n}
+\qquad\hbox{for every integer }n\ge174,
+\tag{196.9}
+$$
+
+where $n$ counts physical suffix edges, including every $R$. The centered-row error is at most the same bound. The $Y/R$ word satisfies the same estimate. For the word following $L$, this also bounds the remaining mean loss before its exact total $2/3$.
+
+*Proof.* For $0<\eta\le\theta/2$, choose the first continued-fraction denominator $Q>3/\eta$. As in Lemma 195.1, $Q\le9/\eta$, and every $Q$ consecutive rotation phases hit every open interval of length $\eta$. Indeed the translated rational $Q$-grid approximation has covering radius less than $3/(2Q)<\eta/2$.
+
+Within each $Q$-move block, $0\to1$ has slack below $\eta$ at $t\in(q-\eta,q)$ on $X_\theta$; $1\to0$ does so at $t\in(q,q+\eta)$ on $X_{\theta-1}$; and $2\to1$ does so at $t\in(1-\eta,1)$ on that same minus branch. The arc $0\to2$ has slack zero on every $X$ move. These intervals lie inside their respective branches since $\eta\le\theta/2$. This contact graph is strongly connected.
+
+A coordinate initially at $m=\min D(0)$ stays at $m$. At the start of a block, if a nonempty set of coordinates is already at most $m+r\eta$, an outgoing contact to its complement reaches a new coordinate at most $m+(r+1)\eta$ during that block. Reached values never increase. With three coordinates, two complete blocks suffice to put all values in $[m,m+2\eta]$. They use $4Q\le36/\eta$ physical edges. Set $\eta=36/n$; then $4Q\le n$ and the oscillation is at most $2\eta=72/n$. The restriction on $\eta$ holds for $n\ge174$; exactly, $36/174=6/29<(\sqrt2-1)/2$ follows from $41^2<2\cdot29^2$. Centering cannot increase the sup norm beyond the oscillation. $\square$
+
+### 196.6. Every classified mixture is physically realizable
+
+**Theorem 196.5 (All mixtures from one literal continuing row).** Every law $\alpha\nu_X+(1-\alpha)\nu_Y$, $0\le\alpha\le1$, is the empirical occupation limit of one predetermined actual infinite physical word from $(A,0)$ whose payoff rate is $0$ at all horizons. Thus the physically obtainable stationary tight occupations in this game are exactly the simplex classified in Theorem 195.3.
+
+*Proof.* Begin with the actual $L$. At stage $k$, use the first $\lfloor\alpha k\rfloor$ moves of the $X$ reference rotation from phase zero, each followed by $R$, then the first $k-\lfloor\alpha k\rfloor$ moves of the $Y$ reference rotation from phase zero, each followed by $R$. Omit empty blocks. Only the comparison reference is restarted; all matrices act on the same continuing actual row.
+
+The actual input spread is at most $8$ by §195, and each reference spread is at most $1$. The nonnegative loss on any initial segment of one block is at most $\mu(d)-\min d\le\operatorname{osc}(d)\le9$, by (196.4). Through stage $K$ there are $K(K+1)$ physical suffix edges and loss at most $18K$; a partial next stage adds at most $18$. The actual terminal mean differs from its minimum by at most $8$. Hence $W/n\to0$ at every physical horizon.
+
+For any continuous edge/centered-score test function, Lemma 196.4 allows a fixed initial segment of each block to be discarded, with uniformly small subsequent discrepancy independently of the actual input row. The reference empirical law of a block converges to its uniform face law by irrational equidistribution. Both block lengths tend to infinity for $0<\alpha<1$; at the endpoints only one kind is present. The fraction of $X$ moves is
+
+$$
+\frac{\sum_{k\le K}\lfloor\alpha k\rfloor}{\sum_{k\le K}k}\longrightarrow\alpha.
+$$
+
+A partial stage has $O(K)$ edges against $O(K^2)$ preceding edges, so it cannot change the full empirical limit. This proves sufficiency. Necessity is the classification and near-optimal-limit result already proved in Theorem 195.3 and Corollary 195.4. $\square$
+
+The assertion is existence for every real $\alpha$. It does not assert an effective encoding of noncomputable $\alpha$, nor a finite $K$-density certificate for a mixture with arbitrary real coefficients. Exact point reachability of a boundary, occupation realizability, and support containment in reachable closure remain distinct.
+
+### 196.7. A primitive interior-face fixture and the precise prefix quantifier
+
+For a separate game use Alice edges $X_\theta,X_{\theta-1}:A\to B$, $R:B\to A$, and $L:A\to A$, with matrices $M_X^1(\theta),M_X^1(\theta-1),M_R,M_L$ from (195.1)–(195.2), **without** preparation fees on the two $X$ moves. Bob is the same complete three-state graph. Alice's adjacency $\begin{pmatrix}1&2\\1&0\end{pmatrix}$ has positive square $\begin{pmatrix}3&2\\1&2\end{pmatrix}$, so both physical graphs are primitive. Every edge obeys the cap $0$; the diagonal sum is zero for $X,R$ and $-3$ for $L$. The actual word $L$ followed by $X/R$ rotation on $y=0$ gives rate $0$, so the exact physical value is again $0$.
+
+**Proposition 196.6 (A specified face can fail after every finite prefix).** For $c\in K$, $0<c<1$, the reference $c(t,c)$ driven by the same phase-zero $X/R$ rotation has a uniform tight face law and recurrent slack matrix
+
+$$
+\Delta_c=\begin{pmatrix}0&0&1-c\\0&0&1-c\\c&c&0\end{pmatrix}.
+\tag{196.10}
+$$
+
+After a finite actual prefix ending at $A$, write its row, up to a common scalar, as $(0,x,y)$. Under this fixed suffix its limiting physical height is exactly
+
+$$
+y_\infty=\operatorname{clip}_{[0,1]}\bigl(y-\min(0,x)\bigr).
+\tag{196.11}
+$$
+
+For $c=1/2$ no finite legal actual prefix after which this suffix is legal can make the suffix's occupation limit equal the supplied $y=1/2$ reference law. This conclusion concerns the displayed suffix; it does not exclude that occupation as a limit of other infinite words.
+
+*Proof.* For $X_\delta$ at $c(t,c)$ the slack matrix is
+
+$$
+\begin{pmatrix}
+0&b_\delta-t&1-c\\
+t-a_\delta&0&1+t-c\\
+c&1+c-t&0
+\end{pmatrix},
+$$
+
+and for $R$ it is $\begin{pmatrix}0&1-t&1-c\\t&0&1+t-c\\c&1+c-t&0\end{pmatrix}$. Closed branch minima and irrational recurrence give (196.10). Its zero components are $\{0,1\}$ and $\{2\}$, and its shortest-path matrix is itself. If the actual row is $s\mathbf1+(0,x,y)$, then subtracting $C(0)=c(0,c)$ gives $d=(s+c/3)\mathbf1+(0,x,y-c)$. Put $u=s+c/3+\min(0,x)$ and $v=y-\min(0,x)$. Formula (196.3) gives
+
+$$
+h_0=h_1=u+\min(0,v),\qquad
+h_2=u+\min(v,1)-c.
+$$
+
+The translated face therefore has $x$-coordinate $t$ and height $c+h_2-h_0=\operatorname{clip}_{[0,1]}(v)$, proving (196.11). After $L$ specifically,
+
+$$
+d=h=(-1+c/3,-1+c/3,-1-2c/3).
+$$
+
+This offset is nonconstant, total suffix loss is zero, and the actual row remains on $y=0$. At $c=1/2$ the exact offset is $(-5/6,-5/6,-4/3)$.
+
+Put $\mathcal R=\mathbb Z[\theta]=\mathbb Z[\sqrt2]$. Within **each** physical matrix, the difference of any two entries lies in $\mathcal R$: the apparent thirds are a common scalar modulo $\mathcal R$. Thus the first finite literal row has all coordinate differences in $\mathcal R$. If a finite row has this property, subtracting the two selected minimizing-parent candidates in its next update preserves it. Induction proves $x,y\in\mathcal R$ after every nonempty finite prefix. Taking a minimum or clipping selects one of finitely many elements of $\mathcal R$, so (196.11) belongs to $\mathcal R$. But $1/2\notin\mathcal R$, by rational independence of $1,\sqrt2$ and integrality of their coefficients. Corollary 196.2 therefore excludes equality of these occupation laws, not merely pointwise phase equality.
+
+For completeness the empty prefix has an infinite initial row, outside the finite-row formulation of (196.11). Its first $X_\theta,R$ pair produces actual phases $(1,1)$ and reference phase $t_0=\theta$. The same calculation with reference start $t_0$ gives $y_\infty=\operatorname{clip}_{[0,1]}(y-\min(0,x-t_0))=1$, so it too fails to select $c=1/2$. Prefixes ending at $B$ do not admit this suffix until an actual $R$ has been included. $\square$
+
+One may add the four charged preparation loops and charged identity loop from §195 at $A$. Their phase differences still belong to $\mathcal R$, and the actual prefixes (195.5) make the reachable phases dense in $[0,1]^2$. Thus the entire $y=1/2$ reference support lies in reachable closure, while the same fixed-suffix exclusion holds after every finite prefix. This is compatible with cap equality and says nothing against infinitely many changing preparation stages or arbitrary near-optimal words.
+
+### 196.8. Source overlap, independent audit and remaining scope
+
+The endpoint recurrence, complete-matrix bounded transfer, compact stationary-support argument, assignment telescope and sufficient face-circulation certificates are antecedents: see the [base volume, §§2 and 27](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md), [continuation III, §§181–183](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md), and §195 above. Section 195 already supplies this eleven-edge physical game, its exact value, boundary classification, uniform rotation covering estimate, and failure of volume-density and finite-atomic certificates. Those conclusions are not claimed anew.
+
+The added results are the exact recurrent-slack vector and its iff test, the selected physical translation and exact total loss, the uniform physical $72/n$ shadowing estimate, realizability of **every** classified mixture from the prescribed literal starts, and the separate interior-face fixed-suffix obstruction despite dense reachable closure. These results are `repo-derived` from the supplied `proof.txt`, with ordinary mathematical proofs independently audited for this append. No exhaustive literature-priority claim is made. The external question is literature-attested in Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §6](https://arxiv.org/html/2603.21449v1#S6).
+
+The audit reads the researcher's `proof.txt` and `replay.py` without changing them and reads the shared Theory source at the exact pin above with `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`. Its independent exact replay is recorded separately. Finite replay corroborates fixture arithmetic; the infinite-time conclusions rest on the displayed proofs. No build, Lean/kernel verification, Git change, worktree, publication or oracle is part of this audit.
+
+Unrestricted Q6.1, general field membership, completeness of finite face certificates, existence of arbitrary recurrent atlases, and reachability of a specified occupation by **arbitrary** infinite Alice words are not settled by this section. In particular the fixed-suffix arithmetic obstruction is not a new obstruction to the original closed-cap value problem.
+
+## 追加锚（本行以下为增补区）

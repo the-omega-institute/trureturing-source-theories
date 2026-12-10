@@ -1,0 +1,26 @@
+**Corollary 196.2 (Occupation selection and finite exact repair).** The actual trajectory after the specified literal prefix has occupation limit
+
+$$
+\nu_h=(e,z\mapsto(e,z+h-\mu(h)\mathbf1))_*\nu.
+\tag{196.6}
+$$
+
+For coherent labels use the corresponding translation at each mode. This law equals the supplied $\nu$ if and only if $h$ is scalar, equivalently the reachability criterion in Theorem 196.1 holds. The translated law is always a physically realized stationary zero-loss occupation on the original **closed** tight relation. Its total suffix loss is exactly
+
+$$
+\sum_{n\ge0}\left[\Lambda+U(v_{n+1})-U(v_n)
+-\bigl(\mu(A(n+1))-\mu(A(n))\bigr)\right]
+=\mu(d)-\mu(h).
+\tag{196.7}
+$$
+
+If the supplied occupation is a finite face-circulation certificate over $K$ and $h\in K^d$, its translated pieces are another finite such certificate, after enlarging an old score body if necessary.
+
+*Proof.* Uniform continuity on the bounded score body and the centered convergence in Theorem 196.1 give (196.6). If a positive-mass mode's bounded conditional law equals its translate, integration of its centered coordinates makes that translation zero. This proves the iff claim, including for coherent relabellings.
+
+Each summand in (196.7) equals $\mu(D(n))-\mu(D(n+1))$ because the reference is potential-tight. Telescoping and (196.3) prove the identity. Telescoping continuous mode/score test functions along the actual trajectory proves stationarity. The loss is continuous and nonnegative; its average tends to zero, so the limiting law is supported on the original closed zero-loss relation. One may also verify the designated guards directly from $h_j\le h_i+\Delta_{ij}\le h_i+a_{ij}(n)$ and then take closure. No open-endpoint replacement is made.
+
+At each mode the source and target certificate coordinates receive the same translation, preserving conservation. Translation preserves the supplied chart densities and $K$-polytope structure. Any pieces outside an old supplied body lie in the closure of actual rows, so a standard complete-matrix spread body contains them and is invariant. This proves the repair assertion. $\square$
+
+Both the reference suffix and its physical realization have $W=n\Lambda+O(1)$ at every sufficiently large physical horizon. The actual prefix's cost and duration remain in the bounded term. The global upper potential and this lower word prove value $\Lambda$. In particular, failure to shadow **one supplied occupation** is not a new negative test for cap equality: the same word realizes its translated replacement at the same cap. Finite total loss does not imply eventual exact tightness.
+

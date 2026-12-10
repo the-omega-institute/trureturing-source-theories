@@ -1,0 +1,25 @@
+**Theorem 196.1 (Exact recurrent-slack limit).** Put $d_j=A_j(0)-C_j(0)$, $m=\min_jd_j$, and let $\operatorname{dist}_\Delta(i,j)$ be the shortest directed path weight for $\Delta$, including the empty path at $i=j$. Then, along this same physical suffix,
+
+$$
+D_j(n):=A_j(n)-C_j(n)\ \downarrow\
+h_j:=\min_i\{d_i+\operatorname{dist}_\Delta(i,j)\}.
+\tag{196.3}
+$$
+
+Consequently the centered actual row approaches the centered reference row translated by $h-\mu(h)\mathbf1$, where $\mu$ is the arithmetic mean. It shadows the reference itself if and only if every vertex is reachable from $\{i:d_i=m\}$ using zero-$\Delta$ arcs. Shadowing from **every finite input row** holds if and only if the zero-arc graph is strongly connected. These are statements about all finite rows, not an assertion that all such rows are physically reachable. If $d$ and $\Delta$ have entries in $K=\mathbb Q(\sqrt2)$, then $h$ is exactly computable in $K$.
+
+*Proof.* Subtraction of the actual reference recurrence gives exactly
+
+$$
+D_j(n+1)=\min_i\{D_i(n)+a_{ij}(n)\}.
+\tag{196.4}
+$$
+
+The zero diagonal makes each coordinate nonincreasing. Nonnegative slacks and a coordinate attaining the minimum show that $\min_jD_j(n)=m$ for all $n$. Thus each coordinate has a finite limit $L_j\le d_j$. For fixed $i,j$, choose $n_k\to\infty$ with $a_{ij}(n_k)\to\Delta_{ij}$. Equation (196.4) gives $L_j\le L_i+\Delta_{ij}$. Iterating along paths gives $L_j\le h_j$.
+
+Conversely $h_j\le d_j$ and $h_j\le h_i+\Delta_{ij}$. If $D(n)\ge h$, every candidate in (196.4) is at least $h_i+\Delta_{ij}\ge h_j$, so induction gives $D(n)\ge h$ and hence $L=h$. Nonnegative weights allow removal of cycles, so shortest paths need at most $d-1$ edges. All $h_j\ge m$, and equality holds precisely when a zero-weight path starts at an initial minimizing coordinate. This proves the first reachability criterion. If the zero graph is not strongly connected, choose $i$ unable to reach some $j$ and take $d_i=0$, all other $d_k=1$. Then $h_i=0<h_j$. Strong connectivity gives the converse. Finite shortest-path arithmetic proves the field claim. $\square$
+
+The same proof applies to **coherent assignments**: choose one coordinate relabelling at each Alice mode so that every selected assignment becomes identity between its source and target labels. Use these labels throughout (196.1)–(196.4), and undo them at each mode in the conclusions. An arbitrary permutation cocycle is not included without a separately verified recurrent lift satisfying these hypotheses.
+
+For sparse Bob the assertion may be applied to supplied genuine physical blocks whose endpoint matrices are all finite and whose selected assignments and recurrent slacks satisfy the same hypotheses. It then gives the limit at block endpoints. Retain all block durations; intermediate occupations must be obtained by the actual physical prefix maps within each block. An endpoint translation must not simply be imposed at every intermediate sparse step. A finite block alphabet gives bounded durations and permits unfolding to physical time. No unconditional sparse one-step extension, or automatic recurrence after a permutation lift, is asserted.
+
