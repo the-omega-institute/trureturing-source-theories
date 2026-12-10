@@ -1,0 +1,11 @@
+{
+  "source_pin": "ed02d70776e2339770bc308f4013072d01cbc2f5",
+  "dependency": "existing compact-tail proof; read-only, not regenerated here",
+  "sha256": {
+    "proof.txt": "d2b309042a85c13556863194ce8f45aaeb8f00ba3a9ecdfd236783897c94b0d8",
+    "analytic_verify.py": "35068a2b52378587809f8829764e0d5d0e5120a97d393a90c3e67161a61c7c14",
+    "exact-certificate.json": "5e524f9006c18783e4a6c84dfb260cc89e4f3bd966f99bf1ed62c7b54ec31070",
+    "exact-verification.txt": "024757c050600e130b51531c012f04b20e2d9035a188a1ab258a4d42522595b8",
+    "published_replay.py": "0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad"
+  }
+}
