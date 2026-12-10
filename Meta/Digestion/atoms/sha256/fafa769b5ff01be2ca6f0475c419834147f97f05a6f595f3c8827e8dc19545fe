@@ -1,0 +1,37 @@
+**Theorem 84.3 (Sharp collided fixed-fibre modulus).** On a fixed-order positive chart as above, allow reference groups of identical pairs. Write $p_g=3+2k_g$ for each group's profile dimension, including length, and $\mathcal F_*$ for the reference fibre. At most $\sum_g(p_g+1)(p_g+2)/2$ distinct symmetric shifts in any open positive band give
+
+$$
+ \operatorname{dist}(\theta,\mathcal F_*)\le C\delta^{1/2}
+ \tag{84.8}
+$$
+
+near the reference, where $\delta$ is maximum raw discrepancy. Singleton groups give exponent one. If a group is collided, the exponent $1/2$ is sharp even for both complete boundary operators uniformly over all positive shifts, at exactly fixed total physical capacity in a fixed realization. On a specified one-sided contrast slice the minimax norm error is $\Theta(\sqrt\epsilon)$. The displayed sample count is an upper bound, not an optimal collision count.
+
+*Proof.* Write profile $t_j=t_g^*+\mu_g+h_j$, with $A_g=\sum_{j\in g}a_j$, $\sum a_jh_j=0$, and $C_g=\sum a_jh_jh_j^T\succeq0$. At finitely many shifts, Taylor expansion gives
+
+$$
+ S-S_* =\sum_g\left[u_g\psi_g+v_g\cdot\nabla\psi_g+\tfrac12\nabla^2\psi_g:C_g\right]+E,
+ \quad u_g=A_g-A_g^*,\quad v_g=A_g\mu_g,
+ \tag{84.9}
+$$
+
+where $|E|\le C\sum_g(|\mu_g|^2+|\mu_g|\operatorname{tr}C_g+\sum_{j\in g}a_j|h_j|^3)$. We prove the displayed linear curve has zero kernel for unrestricted $u_g,v_g$ and positive semidefinite $C_g$. At a maximal exclusive divisor, the third-pole coefficient of the second directional derivative is $4zr B[w]^2$, up to a common nonzero divisor-coordinate factor, with $B[w]=dr[w]+2zr\,db[w]$. Factor $C_g=\sum_n w_nw_n^T$. The highest pole forces $\sum_n B[w_n]^2=0$ in $\mathbb R(z)$. Although the chosen divisor can be complex, substitution $q=r$ leaves this real rational sum of squares. Evaluating at real $z$ outside its finitely many poles kills each summand. Equation (84.7) then kills every $w_n$, hence $C_g$. The double pole kills $v_g$, and the simple pole kills $u_g$. Peel all groups.
+
+The coefficient functions in (84.9) span a space of dimension at most the asserted count; choose that many or fewer evaluations injective on their span. On the compact cone slice $\sum_g(|u_g|+|v_g|+\operatorname{tr}C_g)=1$, the evaluated linear curve has positive minimum norm by its zero-kernel property. On a chart of profile radius $\rho$, the remainder is bounded by $C\rho\sum_g(|\mu_g|+\operatorname{tr}C_g)$. Use (84.4), shrink $\rho$, and absorb it to obtain
+
+$$
+ \sum_g\left(|A_g-A_g^*|+|\mu_g|+\operatorname{tr}C_g\right)\le C\delta.
+$$
+
+Reset each profile to $t_g^*$ and rescale weights by $A_g^*/A_g$. The distance moved is bounded by $C\sum_g(|A_g-A_g^*|+|\mu_g|+\sqrt{\operatorname{tr}C_g})$, proving (84.8). Singleton covariances vanish. Subtracting two positive semidefinite covariances would destroy this cone argument: the assertion is distance to the fixed fibre.
+
+For sharpness change only two collided hub coordinates to $\eta_j(s)=\eta^*+s\xi_j$, where $\sum a_j\xi_j=0$ and some $\xi_j\ne0$. Keep satellite data fixed. Actual capacity stays exactly fixed, and distance to $\mathcal F_*$ is comparable to $|s|$. With their common $F,G$ and $D=L^*(z^2)+2F$,
+
+$$
+ \sum_j\frac{a_j}{D+s\xi_jz^2}-\sum_j\frac{a_j}{D}
+ =s^2\sum_j\frac{a_j\xi_j^2z^4}{D^2(D+s\xi_jz^2)}.
+ \tag{84.10}
+$$
+
+Every denominator is bounded below by a constant times $1+z^2$, uniformly for small $s$, and $G\le1/b$. Thus the symmetric junction eigenvalue changes by $O(s^2)$ uniformly in $z>0$, and its antisymmetric eigenvalue is unchanged. The lead Schur formula $\Lambda_B=VI-C^2K_v^{-1}$ has $K_v\succeq VI$ and $\Lambda_B\succeq PI$. Since $C\le1/\beta$, two resolvent identities bound both boundary operator changes by $Cs^2$ at every positive shift. On $s\ge0$ small, any one fixed symmetric sample has derivative at least $cs$, by (84.10) and the negative derivative in (84.4); integration gives a square-root inverse. Its uniform-curve midpoint oracle gives the matching bounded-noise lower bound, including randomized adaptive boundary probing. An open collided neighbourhood still has the weight-split ambiguity and no vanishing labelled boundary-only risk. $\square$
+

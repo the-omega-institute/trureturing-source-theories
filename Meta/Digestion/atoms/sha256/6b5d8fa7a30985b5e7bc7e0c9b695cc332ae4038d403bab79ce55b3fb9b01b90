@@ -1,0 +1,41 @@
+### 84.1. Physical realization and one symmetric scalar
+
+One realization of a summand has conductance $a c$, leaf mass $a c/\lambda$, and zero leaf ground; the hub has mass $a\eta$ and ground $a\gamma$. An explicit realization with strictly positive grounds uses a sufficiently small $\kappa>0$ and, for every leaf,
+
+$$
+ K_i=a(1+\kappa)c_i,\qquad
+ M_i=\frac{a(1+\kappa)^2c_i}{\lambda_i},\qquad
+ G_i=a\kappa(1+\kappa)c_i,\qquad
+ G_h=a\left(\gamma-\kappa\sum_i c_i\right)>0.
+ \tag{84.2}
+$$
+
+Indeed the leaf Schur term is $K_i-K_i^2/(M_i x+G_i+K_i)=a[\kappa c_i+c_i x/(x+\lambda_i)]$. These edges carry no distributed heat capacity. Replacing them by positive-density metric cables does not preserve this rational formula. More generally, a finite load with positive internal mass matrix $M$ and grounded stiffness $K>0$ has Schur load $\eta x+d-v^T(K+xM)^{-1}v$. Diagonalizing $M^{-1/2}KM^{-1/2}$ gives $\eta x+d-\sum R_i/(x+\lambda_i)$ with $R_i\ge0$. When its static effective ground is positive, this is (84.1), with $c_i=R_i/\lambda_i$ after omitting zero residues. This is a response representation, with no inference about an arbitrary hidden network's topology.
+
+The cable solution with endpoint temperatures $U,W$ is
+
+$$
+ u(t)=\frac{U\sinh(z(b-t))+W\sinh(zt)}{\sinh(zb)}.
+$$
+
+Its entering endpoint currents $(-a u'(0),a u'(b))$ give the conormal block $az\left(\begin{smallmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{smallmatrix}\right)$. Put $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, and $q=e^{-2bz}$. Eliminating one hub and its load gives $aFI-aG^2J/(L+2F)$ at the junctions. Its symmetric eigenvalue is $a\psi_{b,L}$, where
+
+$$
+ \psi_{b,L}=F-\frac{2G^2}{L+2F}
+ =z\frac{(L+2z)+(L-2z)q}{(L+2z)-(L-2z)q},\qquad L=L(z^2).
+ \tag{84.3}
+$$
+
+Its antisymmetric eigenvalue is $aF$. Zeros of $L-2z$ are removable in the physical formula. Since $F^2-G^2=z^2$ and $L>0$, the branch Schur matrix is positive.
+
+Write $P=1+z^2$, $E=z\coth(\beta z)$, $C=z\operatorname{csch}(\beta z)$, $V=P+E$, and $S=\sum_j a_j\psi_{b_j,L_j}$. Inject unit current simultaneously at both boundary tips and read the left tip temperature. This one scalar is
+
+$$
+ T_s=\left[V-\frac{C^2}{V+S}\right]^{-1},\qquad
+ S=\frac{C^2}{V-T_s^{-1}}-V,\qquad
+ \frac{\partial T_s}{\partial S}=-\frac{C^2T_s^2}{(V+S)^2}<0.
+ \tag{84.4}
+$$
+
+All physical inverse denominators are positive. Each finite set of readings is locally analytically equivalent to the corresponding $S$ values. The scalar counts below use this simultaneous-current experiment: if only individual impedance entries may be recorded, $T_s=Z_{p_Lp_L}+Z_{p_Rp_L}$ uses two entries.
+

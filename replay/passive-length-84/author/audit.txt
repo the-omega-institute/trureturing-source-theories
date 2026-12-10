@@ -1,0 +1,143 @@
+Independent mathematical audit — 11 December 2026
+
+Verdict. Claims I–III of derivation.txt are sound as ordinary analytic
+mathematics, with the scope/wording corrections below. The proposed rational
+effective-load extension is also sound. Its proof must replace pairwise
+disjointness of divisors by maximal-exponent primitive-root peeling. Shared
+smaller divisors actually occur, even with positive decorations on both
+branches. append.txt gives a self-contained replacement proof. This is an
+independent reconstruction/check by another invocation of the same model
+family, not independent-model consensus or Lean/kernel certification.
+
+Source and provenance. I read the exact git objects at
+994c65af48c97001e1ddb5de5370c11f97109328 in the supplied shared checkout.
+The entire continuation file is also unchanged from that pin in the present
+checkout, whose HEAD is later. The pinned section-83 suffix has SHA256
+42bc86fe06ba5e4eb19ea19dc65bb5142dd474662f7757639bb3ed108a619258.
+Section 83 already supplies physical total-current conventions, known-common-
+length grouping, local simplex fibres, finite collision moduli, and scalar
+dimension arguments. Section 82 supplies the two-branch version. In the
+preceding pinned volume, §§76.5 and 79.3 already treat variable length slots
+and finite local scalar counts for a different, calibrated heat-star
+geometry; §79.2 exhibits persistent root coincidence there. Thus the result
+is not the first unknown-length heat-network inverse theorem, nor the first
+argument coping with coincident roots. The contribution checked here is the
+parallel two-edge geometry with unknown branch lengths, one symmetric
+boundary response, and the rational-load peeling proof. No external priority
+search or general unknown-graph classification was performed or is claimed.
+
+I. Physical formula and exact fibres: PASS.
+The cable conormals are (-a u'(0), a u'(b)), giving the block
+a z [[coth(bz),-csch(bz)],[-csch(bz),coth(bz)]]. Hub elimination gives
+a F I-a G^2/(l+2F) J. Its symmetric eigenvalue is
+a psi=a[F-2G^2/(l+2F)], not the antisymmetric eigenvalue aF.
+Exactly
+  psi=z[(l+2z)+(l-2z)e^(-2bz)]/[(l+2z)-(l-2z)e^(-2bz)].
+The denominator is positive on the physical axis after the uncancelled
+physical interpretation. Division by l-2z is only a field device; its zeros
+are removable in psi. Current (1,1) at the two tips, with one tip temperature
+recorded, gives the scalar T_s and the stated analytic deembedding. Its
+derivative with respect to S is negative and nonzero.
+
+The Laurent-torus embedding is valid for arbitrary finite positive lengths,
+including rational relations: use a rational basis of their span and clear
+denominators in lattice coordinates, not an independent variable for each
+length. Finite distinct exponential rates are independent over R(z).
+For affine l=eta z^2+gamma the original disjoint-divisor proof works:
+the two monic quadratic zero polynomials must coincide, including their
+multiplicities. The rational-load proof below does not assume this property.
+The global result recovers unordered distinct (b,l) and total a per type.
+It is labelled only after choosing a local separated assignment chart;
+global branch permutations and positive splits of identical types remain.
+
+II. Derivative, nonlinear inverse, scalar count: PASS with qualifications.
+The top double-pole condition is exactly
+  2 dl = db (l^2-4z^2).
+For the proposed loads, dl=O(z^2), while l^2 has leading eta^2 z^4.
+Thus db=0, dl=0; ordered distinct load poles then force every canonical
+load-coordinate differential to vanish. Simple poles then force da=0.
+Peeling proves this even at shared smaller divisors. At distinct branch
+types, D=sum_j(4+2k_j) finite symmetric scalar samples can therefore be
+chosen in any open positive band with an invertible Jacobian. D=4m for
+the original affine model. The local analytic inverse and Lipschitz rate
+follow from the inverse function theorem, not merely curve injectivity.
+
+Count the experiment correctly: each sample injects unit current at BOTH
+tips and reads one temperature. If only single-tip impedance entries are
+permitted, T_s=Z_LL+Z_RL uses two measured entries; the asserted D-read
+protocol is not automatically a D-entry protocol. This audit uses the
+simultaneous-current experiment explicitly allowed in derivation.txt.
+
+The deterministic adaptive lower bound is valid without regularity of the
+selection rule. Along an equal-transcript analytic chart the next query is
+fixed; a nonconstant analytic scalar has a regular local level reducing
+dimension by one, or is constant and loses no dimension. Fewer than D
+reads leave aliases inside every open parameter set. This is a dimension
+lower bound for scalar analytic queries on the canonical parameter class,
+not a restriction on the number of sensors, not a global labelled inverse,
+and not a measurable/randomized almost-sure theorem. The stronger random
+claim in §83 is not imported without its additional disintegration proof.
+
+III. Collision modulus: PASS, reference-centred only.
+The third pole of Hess psi:C is proportional to
+  sum_n (dr[w_n]+2zr db[w_n])^2,  C=sum_n w_n w_n^T >=0.
+At an exclusive maximal divisor the coefficient is a real rational
+sum of squares despite the divisor itself possibly being complex. It
+vanishes only termwise. The same high-frequency condition kills C, then
+the double pole kills the mean, then the simple pole kills the group total.
+Induct and use finite evaluations plus a compact cone slice to absorb the
+Taylor remainder. At most 10g symmetric samples suffice in the affine
+case; the generalized upper bound is sum_g (d_g+1)(d_g+2)/2, d_g=3+2k_g.
+These are upper counts, not optimal collision counts. This is cone
+injectivity at zero, not injectivity on differences of two PSD cones.
+Consequently it proves distance to the fixed reference fibre, not pairwise
+recovery throughout a neighbourhood. Singleton groups give exponent one.
+
+An opposite weighted eta perturbation in two collided branches preserves
+actual capacity and has distance of order s, while both full boundary
+DtN and impedance change uniformly by O(s^2) over every z>0. Positive
+atomic terms and the two resolvent identities justify the uniform claim.
+Thus exponent 1/2 is sharp; a one-sided injective slice has the stated
+square-root noise rate. There is no vanishing labelled boundary-only risk
+on a neighbourhood containing a nontrivial weight simplex.
+
+Rational-load extension and necessary physical qualifications.
+1. Realize c x/(x+lambda) by a leaf conductance a c, mass a c/lambda,
+   and zero leaf ground. For strictly positive grounds choose k=c+delta,
+   leaf mass a k^2/(c lambda), ground a k delta/c, and reduce hub ground
+   by a delta, with sum delta<gamma. All physical coefficients are positive.
+   These are hybrid metric cables plus ideal lumped conductance edges;
+   they are NOT additional strictly positive-density metric cables. Such
+   cables have transcendental transfer and do not give this exact rational
+   load. The model extension must say which edge class it allows.
+2. Explicit shared-divisor example, b_2=2b_1:
+   l_1=x+2+x/(x+2),
+   l_2=x/2+1+(2/3)x/(x+1)+(1/2)x/(x+2)+(4/3)x/(x+4)
+      =l_1/2+2x/l_1.
+   Then r_2=r_1^2. With Y=e^(-2b_1 z), Y=r_1 is shared, but
+   Y=-r_1 tends to -1 and is exclusive to the larger exponent 2.
+3. Ordered distinct lambda and positive c recover the unique minimal
+   rational partial-fraction representation, not an arbitrary microscopic
+   network. With the SAME l=x+2+x/(x+2), fully positive realizations have
+   normalized (hub ground, edge, leaf mass, leaf ground)
+   (3/2,3/2,9/8,3/4) or (1,2,2,2), with hub mass one.
+   Their total lumped capacities are 17/8 and 3. Therefore load recovery
+   alone does not recover actual capacity across unspecified realizations.
+   Capacity invariance of weight splitting holds after a fixed normalized
+   realization has been chosen per type. The sharpness path preserves
+   capacity even in the positive-ground realization, by changing only
+   the hub eta values. Do not extend §83's every-off-diagonal invariance
+   to new satellite ports; such readings can expose internal scale terms.
+
+Reproduction and disposition.
+Run python3 -B replay.py. replay-output.txt records an actual successful run
+with SymPy 1.14.0, using exact rational algebra only. Checks include the
+cable ODE/conormal signs, full positive physical matrix, load realizations,
+the persistent common divisor, double/triple pole coefficients, exact rank-8
+and rank-16 Jacobians at actual commensurate-length shifts, and the exact
+capacity-preserving quadratic contrast identity. Finite examples supplement
+the quantified analytic proof in append.txt; they do not replace it.
+No worktree, repo write, Lean invocation, external post, or new Markdown
+file was made. Only these requested local deliverables were created; no
+temporary build tree or downloaded material remains to clean up. Publication
+and final scope remain with the requesting root.

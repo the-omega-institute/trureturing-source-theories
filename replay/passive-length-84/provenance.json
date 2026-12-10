@@ -1,0 +1,20 @@
+{
+  "section": 84,
+  "source_pin": "994c65af48c97001e1ddb5de5370c11f97109328",
+  "source_path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md",
+  "author_input_sha256": {
+    "audit.txt": "4c98ba772d855a6d01f586e162656bb66d2bd3df4fb322e2fafe853b2f3c0ae2",
+    "append.txt": "c2a79bb76b0d7634c0016084d9a64fd5b4f1524ffdc87d0140d579370b156753",
+    "general-load-kernel.txt": "aff6568f4b5bfd4332e6c66e9fc62f13bd8cbef457a9de5b00647a65437bd957",
+    "replay.py": "1ee8a7993cd2e07d53159b09a22ad7f1a48eec587dd64c72ae592eab68eeb16e",
+    "replay-output.txt": "99e8f6347d3cf1ab8d3577ea0e2721a2d62b09d3ffbe90e1f266dc8e1e74a504"
+  },
+  "scope": "Ordinary analytic proof; finite symbolic checks illustrate the written proof. No Lean/kernel certification or outside original-priority claim.",
+  "authorship": "Input proof and replay supplied by requesting research line. Section publication independently audited and drafted by Codex; supplied original bytes preserved.",
+  "audit": "CLI audit of section 84 belongs to the same model family; Pro review covers only the allowed-central-mass exponent, with physical transfer explicitly completed in section 85; exact counts and Gaussian transfer separately reviewed by publication audit.",
+  "pinned_snapshot_sha256": "54e3fb5cabf068ccd48caa9aa434b19ce2ecf7e3c7e939ca9004e5f47e4b757d",
+  "replay_adapter": "Original mathematical assertions unchanged; absolute local Git-object read replaced by the byte-identical pinned snapshot with SHA256 verification.",
+  "publication_draft_sha256": "c45b0077ec3b82aa5a0cc6420bb7d5221ac4e5bfb388251b3969e44af46ba78b",
+  "publication_audit_sha256": "1bc2a89ed24356e3f950b8e90bfde5696f97ecac0edd8306d85580dbf014a3a0",
+  "independent_checks": "Supplied physical replay passed, exact rank 8 and 16; primitive-root proof extended at z=0."
+}

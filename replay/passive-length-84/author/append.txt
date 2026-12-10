@@ -1,0 +1,395 @@
+Unknown parallel heat-path lengths and canonical rational hub loads
+
+This is an ordinary analytic continuation of the physical model in pinned
+Theory §83. It does not assert formal kernel certification, external
+priority, or uniqueness among arbitrary hidden graphs. In addition to the
+metric cables, the rational-load version explicitly permits ideal lumped
+thermal conductance edges and positive lumped capacities.
+
+1. Physical model and the single symmetric experiment.
+
+Retain the known length-beta leads p_L v_L and p_R v_R, with conductivity
+and density one, and known unit mass and ground at all four outside
+vertices. Branch j consists of two cables v_L h_j and h_j v_R of the same
+unknown length b_j>0, with conductivity and density a_j>0. Its normalized
+effective load at h_j is
+
+  l_j(x)=eta_j x+gamma_j+sum_{i=1}^{k_j} c_ji x/(x+lambda_ji),  x=z^2,
+  eta_j,gamma_j,c_ji>0,   0<lambda_j1<...<lambda_jk_j.
+
+The sum may be empty. For local parameter assertions, all k_j are fixed;
+the canonical dimension is D=sum_j(4+2k_j), including each a_j and b_j.
+All extra load-network currents are zero in the boundary experiment.
+
+Here is an exact positive realization. Give the hub mass a eta and ground
+a gamma. For each summand, attach a leaf through a conductance a c, give
+the leaf mass a c/lambda, and ground zero. Eliminating that leaf contributes
+a c x/(x+lambda). To make every ground strictly positive, choose delta_i>0
+with sum_i delta_i<gamma and put k_i=c_i+delta_i. Give leaf i conductance
+a k_i, mass a k_i^2/(c_i lambda_i), and ground a k_i delta_i/c_i; give the
+hub ground a(gamma-sum_i delta_i). The leaf Schur contribution is
+
+  a[k_i-k_i^2/(k_i^2 x/(c_i lambda_i)+k_i delta_i/c_i+k_i)]
+       =a[delta_i+c_i x/(x+lambda_i)].
+
+Thus the effective load is exactly as stated. These lumped edges have no
+distributed heat capacity; replacing them by positive-density metric
+cables is a different model and is not justified by this realization.
+
+At shift z^2 the cable solution with endpoint temperatures U,W is
+[U sinh(z(b-t))+W sinh(zt)]/sinh(zb). Its entering currents are
+(-a u'(0),a u'(b)), giving the positive conormal block
+
+  a z [[coth(bz),-csch(bz)],[-csch(bz),coth(bz)]].
+
+Write F_j=z coth(b_j z), G_j=z csch(b_j z), and d_j=l_j(z^2)+2F_j.
+After its load satellites and hub have been eliminated, branch j contributes
+
+  a_j F_j I-a_j G_j^2 J/d_j
+
+at the junctions, with J the two-by-two all-ones matrix. Its antisymmetric
+eigenvalue is a_j F_j and its symmetric eigenvalue is a_j psi_j, where
+
+  psi_{b,l}(z)=F-2G^2/(l+2F)
+             =z[(l+2z)+(l-2z)q]/[(l+2z)-(l-2z)q],   q=e^(-2bz).       (1)
+
+Indeed F=z(1+q)/(1-q) and G^2=4z^2q/(1-q)^2; the common factor 1-q
+cancels. All expressions have their physical continuous interpretation
+when l-2z=0. In particular d_j>0 and psi_j>F_j-G_j^2/F_j=z^2/F_j>0.
+
+Set P=1+z^2, ell=z coth(beta z), c=z csch(beta z), V=P+ell, and
+S=sum_j a_j psi_j. Inject unit total current at each tip simultaneously
+and read the temperature at p_L. Symmetry makes the scalar response
+
+  T(z)=[V-c^2/(P+ell+S)]^(-1),
+  S=c^2/(V-1/T)-P-ell.                                             (2)
+
+All denominators are strictly positive at physical data. The second formula
+is analytic near each physical scalar datum and
+dT/dS=-c^2 T^2/(P+ell+S)^2 is nonzero. Thus one temperature sample in this
+specified two-tip experiment is one scalar reading. If only single-tip
+impedance-entry experiments are allowed, T=Z_LL+Z_RL requires two entries;
+the scalar counts below refer to the simultaneous-current protocol.
+
+2. An exclusive divisor at a maximal length.
+
+Let K=R(z). For any finite collection of the lengths under consideration,
+choose a Q-basis beta_1,...,beta_r of their span and scale it so that
+b=n_b dot beta with n_b in Z^r. The functions X_i=e^(-2 beta_i z) are
+algebraically independent over K. To prove this, a cleared Laurent relation
+would be a finite sum of distinct real exponentials with rational
+coefficients. Divide by its largest exponential and the leading power of
+its nonzero rational coefficient at positive infinity. All other terms
+vanish exponentially and a nonzero constant remains, a contradiction.
+Consequently equality of analytic responses on any positive open interval
+is equality in K(X_1,...,X_r). This handles all commensurabilities without
+assigning independent variables to rationally related lengths.
+
+For a load l put
+
+  r_l(z)=(l(z^2)+2z)/(l(z^2)-2z).
+
+It is a nonzero nonconstant rational function, with
+r_l=1+4/(eta z)+O(z^(-2)) at infinity. Formula (1) becomes
+psi=z+2z q/(r_l-q). Over an algebraic closure of K, write n_b=N n_0
+with n_0 primitive, oriented so b>0 and N>0. A unimodular change of Laurent
+coordinates makes Y=X^{n_0} a coordinate, and q=Y^N. Its denominator
+has the distinct simple divisors Y=alpha, alpha^N=r_l. Divisors on different
+rational lines of the lattice cannot coincide: restriction at Y=alpha
+leaves any genuinely transverse monomial nonconstant.
+
+Within one rational line choose the largest currently represented N and
+one profile l at that exponent. In a complex neighbourhood of infinity,
+choose the root germ
+
+  alpha(z)=zeta_N r_l(z)^(1/N),
+
+where zeta_N is a primitive Nth root of unity and the second factor tends
+to one. For N=1 take zeta_1=1. If a second denominator Y^M-r_h shares this
+divisor, then alpha^M=r_h. Passing to infinity gives zeta_N^M=1, hence
+N divides M. Maximality gives M=N, and then r_h=r_l. Since
+
+  l=2z(r_l+1)/(r_l-1),
+
+the loads coincide exactly. Thus this divisor is exclusive to the one
+group with that maximal length and load. The same argument applies to
+the remaining groups after removing that group. Different root branches
+at smaller exponents may coincide; their disjointness is unnecessary.
+
+For comparison, when l=eta z^2+gamma alone the stronger pairwise
+disjointness property holds. Sharing between exponents N,M implies
+r_1^M=r_2^N. The zeros of eta z^2+2z+gamma lie strictly in the left
+half-plane, its reflected poles strictly in the right, and neither
+cancels. Equal zero supports force equal monic quadratics: there are
+either two simple roots or one double root. Therefore eta and gamma
+agree, and any nonzero zero valuation forces M=N. This shorter affine
+argument must not be used for the general rational loads.
+
+3. Global canonical fibre theorem.
+
+The entire symmetric scalar curve T, or its values on any positive open
+interval, determines exactly the distinct pairs (b,l) and their totals
+A_{b,l}=sum_{j:(b_j,l_j)=(b,l)} a_j. This remains true when comparing two
+finite models with different numbers of branches. It determines l in
+its unique minimal representation: eta is its slope at infinity,
+gamma=l(0), its poles are the -lambda_i, and
+c_i=-Res_{x=-lambda_i}l(x)/lambda_i. Positivity and distinct ordered
+lambda_i exclude cancelled or redundant summands.
+
+Proof. Group the two models' identical pairs and subtract their S curves.
+At a maximal exclusive divisor from Section 2, psi has a genuine simple
+pole: its numerator at q=r is 2zr, a nonzero element of the coefficient
+field. The coefficient difference of that group is therefore zero.
+Remove it and repeat on every line. This proves linear independence of
+the distinct functions psi_{b,l}, hence equality of all type totals.
+The converse follows at once from S=sum a psi and (2).
+
+For fixed labels and branch orders, near a reference keep each branch
+assigned to its reference type. The local fibre is precisely the product
+of positive fixed-total weight simplices, one per identical (b,l), of
+dimension m-g for g types. Globally there are also assignments/permutations
+of labels; there is no global labelled recovery from this symmetric data.
+
+The recovered objects are canonical effective loads, not arbitrary
+microscopic realizations. For example l=x+2+x/(x+2), with hub mass one,
+has fully positive normalized realizations
+
+  (hub ground, conductance, leaf mass, leaf ground)
+       =(3/2,3/2,9/8,3/4),   or   (1,2,2,2).
+
+Their total lumped capacities are 17/8 and 3 although their loads agree.
+Thus actual total capacity is not an invariant across unspecified load
+realizations. If the zero-leaf-ground realization is fixed as part of
+the model, the capacity is
+
+  E=4+2beta+sum_j a_j[2b_j+eta_j+sum_i c_ji/lambda_ji],                (3)
+
+and is constant on each fibre. The same invariance holds for any fixed
+normalized realization chosen once per type and scaled by a_j. No
+off-diagonal invisibility assertion is made at added satellite ports.
+
+4. Nonlinear derivative and the local scalar count.
+
+Suppose all branch types (b_j,l_j) at a reference are distinct. Then
+D=sum_j(4+2k_j) distinct shifts can be chosen in any prescribed positive
+open interval so that the corresponding D symmetric samples T give a
+local analytic inverse for all labelled canonical coordinates. Its
+inverse is locally Lipschitz. On a sufficiently small compact full
+neighbourhood the deterministic minimax parameter error for absolute
+sample error epsilon is Theta(epsilon).
+
+Proof. In taking derivatives at a reference, fix the lattice of its
+actual lengths. A varying length need not remain in that lattice;
+its derivative is nevertheless the literal function dq=-2z q db in
+K(X), so no assumption of locally preserved commensurability is used.
+For a canonical load variation,
+
+  dl=deta z^2+dgamma+sum_i[dc_i z^2/(z^2+lambda_i)
+                      -c_i z^2 dlambda_i/(z^2+lambda_i)^2],
+  dr=-4z dl/(l-2z)^2.
+
+The top double pole of dpsi=2z(r dq-q dr)/(r-q)^2, at q=r, vanishes
+exactly when B=dr+2zr db=0, equivalently
+
+  2 dl=db(l^2-4z^2).                                               (4)
+
+The left side is O(z^2), whereas the coefficient of z^4 on the right
+is db eta^2. Hence db=0 and dl=0. At x=-lambda_i, the double principal
+part of dl is c_i lambda_i dlambda_i; then its simple principal part
+is -lambda_i dc_i. Thus all dlambda_i, dc_i vanish, and finally deta
+and dgamma vanish. This also proves the independence of the load's
+canonical coordinate differentials.
+
+Given a zero linear combination of all parameter derivatives, choose
+a maximal exclusive divisor. Its double pole forces all profile-direction
+coordinates of that group to zero by (4); its simple pole then forces da=0.
+Peeling proves injectivity of the entire D-dimensional derivative.
+The derivative functions are real analytic on every positive interval.
+Their evaluation vectors span R^D there, for otherwise a nonzero linear
+combination would vanish on the interval. Choose D independent evaluations,
+with distinct shifts. Equation (2) multiplies the corresponding Jacobian
+rows by nonzero factors. The inverse function theorem gives a local
+analytic, hence Lipschitz, inverse. Minimum-distance fitting on a small
+compact neighbourhood gives O(epsilon) error. A short parameter segment
+has data separation O(its length) at these fixed shifts; midpoint error
+at separation proportional to epsilon gives the matching lower bound.
+
+Fewer than D fixed smooth scalar observations cannot have a local
+Lipschitz inverse: its inverse inequality on theta+t v forces an injective
+derivative as t tends to zero. More generally, no deterministic adaptive
+strategy using fewer than D scalar reads from the analytic physical
+query family identifies every point of any open canonical parameter set.
+Here a query may specify a positive shift and a named-vertex impedance
+entry or the symmetric experiment above. For fixed queries these are
+analytic functions of the positive coordinates, by physical conormals,
+Schur complements and positive matrix inversion.
+
+For the adaptive assertion begin with a connected analytic chart inside
+the open parameter set. Along a common transcript, the next query is
+fixed even if its selection rule is arbitrarily irregular. If its
+restriction is constant, retain a chart of the same dimension. Otherwise
+choose a point of nonzero differential and a connected local regular
+level chart, reducing dimension by one. Inductively freeze each answer
+and retain that common-transcript chart. Fewer than D reads leave positive
+dimension, hence two different parameters with the same transcript and
+estimate. Early stopping can be padded by ignored reads. This is a
+deterministic exact dimension statement; no almost-sure randomized or
+measurable-disintegration assertion is needed or inferred.
+
+5. Finite collision modulus and its sharp exponent.
+
+Fix a positive reference with g distinct types, group profile dimensions
+d_g=3+2k_g, and their local fibre F_*. In any prescribed positive open
+interval one can choose at most
+
+  sum_g (d_g+1)(d_g+2)/2                                           (5)
+
+distinct symmetric scalar sample shifts such that, for nearby parameters,
+
+  dist(theta,F_*) <= C delta^(1/2),                                (6)
+
+where delta is maximum discrepancy of those raw samples from the
+reference. If all groups are singletons, the exponent is one. For affine
+loads (5) is at most 10g, and the noncollision count in Section 4 is 4m.
+No optimality is asserted for the collided upper count (5).
+
+Proof. Within each group write a_j>0, A_g=sum a_j,
+t_j=(b_j,eta_j,gamma_j,c_ji,lambda_ji),
+mu_g=A_g^(-1)sum a_j(t_j-t_g^*),
+h_j=t_j-t_g^*-mu_g, and C_g=sum a_j h_j h_j^T. Then C_g is PSD and
+sum a_j h_j=0. At any finitely many fixed shifts, Taylor expansion first
+about t_g^*+mu_g and then about t_g^* gives
+
+  S-S_* = sum_g [u_g psi_g+v_g dot grad psi_g
+                         +(1/2) Hess psi_g:C_g]+E,
+  u_g=A_g-A_g^*,  v_g=A_g mu_g,
+  |E| <= C sum_g[|mu_g|^2+|mu_g| tr C_g+sum_{j in g}a_j |h_j|^3].    (7)
+
+All coefficients on the right are evaluated at the reference. Positive
+weights remain bounded away from zero in a small compact chart.
+
+The linear curve map in (7) has zero kernel on the cone C_g>=0, with
+u_g,v_g unrestricted. To prove this choose a maximal exclusive divisor.
+For a real direction w, the highest, third-order pole of the second
+directional derivative of psi=z+2zq/(r-q) has numerator
+
+  4zq(dr[w]-dq[w])^2,
+
+which at q=r equals 4zr B[w]^2 with B as in (4). Write
+C_g=sum_n w_n w_n^T. No other group has this divisor. A zero curve
+therefore forces sum_n B[w_n]^2=0 as a real rational identity in z.
+The possibly complex root germ introduces only a common nonzero local
+factor, since q=r for every summand. Evaluate at real z outside the
+finitely many rational poles: a sum of real squares can vanish only
+termwise. Thus all B[w_n]=0. Equation (4) and canonical independence
+give every w_n=0, hence C_g=0. The remaining double pole forces v_g=0,
+and the remaining simple pole forces u_g=0. Remove that group and
+repeat. This proves the cone-kernel assertion despite shared smaller
+divisors.
+
+The coefficient functions in (7) span a finite-dimensional real space
+of dimension at most (5). Choose that many or fewer distinct evaluations
+injective on this space in the prescribed interval. On the compact set
+sum_g(|u_g|+|v_g|+tr C_g)=1 with C_g>=0, the evaluated linear curve
+has a strictly positive minimum norm by the just-proved zero-kernel
+assertion. Hence this coefficient norm is bounded by a constant times
+the finite evaluation norm. On a chart of profile radius rho, the
+remainder in (7) is at most C rho sum_g(|mu_g|+tr C_g). Equation (2)
+controls finite S discrepancies by raw discrepancies. Shrinking rho
+absorbs E, giving
+
+  sum_g[|A_g-A_g^*|+|mu_g|+tr C_g] <= C delta.                       (8)
+
+Reset every profile in group g to t_g^* and rescale its current weights
+by A_g^*/A_g. This reaches F_* while moving the parameters by at most
+C sum_g(|A_g-A_g^*|+|mu_g|+sqrt(tr C_g)). This proves (6). Singleton
+groups have h_j=0 and C_g=0, giving exponent one. Notice that subtracting
+two PSD matrices would destroy the cone property: this proof concerns
+distance to the fixed fibre, not pairwise recovery across arbitrary
+nearby fibres.
+
+If a group contains two branches, the exponent 1/2 is sharp even for
+both full boundary operators at every z>0 and on an exact total-capacity
+level. Keep b_j,a_j,gamma_j,c_ji,lambda_ji fixed. In those two branches
+set eta_j(s)=eta^*+s xi_j with sum a_j xi_j=0 and nonzero xi_j. For
+small s all coefficients remain positive, the true distance to F_* is
+comparable to |s|, and capacity is exactly constant. This last assertion
+uses either (3) or any fixed satellite realization while only hub
+capacities a_j eta_j are changed.
+
+For their common F,G and D=l^*(z^2)+2F, the exact identity is
+
+  Delta R=sum_j a_j/(D+s xi_j z^2)-sum_j a_j/D
+         =s^2 sum_j a_j xi_j^2 z^4/[D^2(D+s xi_j z^2)].              (9)
+
+Uniformly over z>0, these denominators are bounded below by a positive
+constant times 1+z^2. Also G<=1/b. The antisymmetric junction eigenvalue
+is unchanged; the symmetric eigenvalue changes by -2G^2 Delta R=O(s^2)
+uniformly in z. The two loaded junction eigenvalues are at least P+ell,
+and the boundary DtN is at least PI: minimizing the positive physical
+quadratic form over all internal variables retains the tip atomic term.
+Since c<=1/beta, the resolvent identity in
+
+  Lambda_B=V I-c^2 K_v^(-1)
+
+gives sup_{z>0} ||Delta Lambda_B|| <= C s^2. A second resolvent identity
+using Lambda_B>=PI gives sup_{z>0} ||Delta Z_BB|| <= C s^2. No larger
+exponent in a fixed-reference boundary modulus is therefore possible.
+
+On the one-sided slice 0<=s<=s_0, any one fixed positive symmetric
+sample has T'(s)>=c s for sufficiently small s_0, since (9) has a
+strictly positive quadratic coefficient and dT/dS<0. Integration gives
+|T(s)-T(t)|>=c' |s-t|^2. Clipping and inversion give O(sqrt(epsilon))
+parameter error under absolute sample error epsilon. Taking s=0 and
+s=k sqrt(epsilon), the uniform full-operator bound supplies a common
+midpoint oracle and the matching lower bound, even for finite adaptive
+or randomized boundary queries under bounded additive error. Thus the
+specified injective slice has minimax norm rate Theta(sqrt(epsilon)).
+This does not remove the fixed weight-split ambiguity on an open collided
+neighbourhood. It is not full labelled boundary recovery there.
+
+6. A persistent shared divisor and finite exact replay.
+
+Take b_1=b, b_2=2b and
+
+  l_1=x+2+x/(x+2)=(x+1)(x+4)/(x+2),
+  l_2=x/2+1+(2/3)x/(x+1)+(1/2)x/(x+2)+(4/3)x/(x+4)
+     =l_1/2+2x/l_1.
+
+Both loads have strictly positive parameters and ordered distinct poles.
+Their r functions satisfy r_2=r_1^2. With Y=e^(-2bz), the denominator
+divisors Y=r_1 and Y^2=r_2 share Y=r_1 permanently. The larger-length
+primitive branch Y=-r_1 tends to -1 and is exclusive, as Section 2
+requires. Indeed
+
+  psi_{2b,l_2}(Y)=(psi_{b,l_1}(Y)+psi_{b,l_1}(-Y))/2.
+
+The term with -Y is not another admissible shorter positive-load branch:
+it would require r=-r_1 tending to -1 rather than 1. Shared smaller
+divisors therefore do not create an alias.
+
+The accompanying replay.py uses exact SymPy algebra. It verifies (1),
+the actual cable ODE and conormal signs, (2), and a full positive physical
+matrix; checks both load realizations and the capacity counterexample;
+computes the exact common divisor in Q(z)[Y]; checks the highest double
+and triple poles and (4); and verifies (9). At actual shifts z=1,...,8,
+b_1=log 2, b_2=2 log 2, it verifies a rank-eight affine Jacobian. At
+z=1,...,16 it verifies the full rank-sixteen Jacobian of the decorated
+shared-divisor example, with a_1=2,a_2=3. Derivatives are with respect to
+the independent physical lengths b_j, not the integer length exponents.
+All these evaluations are rational because e^(-2 n log(2) z)=4^(-nz).
+replay-output.txt records the successful exact run. These finite checks
+are reproducible illustrations; the quantified assertions rest on the
+analytic arguments above.
+
+Source overlap and scope. The total-current conormals, Schur reduction,
+fixed-common-length fibres and collision methods are antecedents in
+pinned §§82–83; variable-length slot inverses and persistent root
+coincidence already occur in §§76.5 and 79 of the preceding volume, in
+a different geometry. Here the additional result is recovery from the
+single symmetric boundary curve in this fixed parallel placement with
+unknown branch lengths, including arbitrary rational relations, and
+the maximal primitive-root extension to the specified canonical loads.
+No recovery of arbitrary hidden load-network topology, no port-wide
+off-diagonal invariance for added satellites, no global labelled inverse,
+and no randomized dimension theorem is asserted.
