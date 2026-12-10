@@ -1,0 +1,11 @@
+### Exact finite-reference extremization
+
+The determinant condition for the finite ordinary return holds for every faithful qubit reference $B$. To see this, write $Q=\Phi_m(B)>0$ and
+$$
+C=B^{-1/2}AB^{-1/2},\qquad
+L=Q^{-1/2}\Phi_m(A)Q^{-1/2}.
+$$
+The positive unital map $X\mapsto Q^{-1/2}\Phi_m(B^{1/2}XB^{1/2})Q^{-1/2}$ sends $C$ to $L$. Therefore $\lambda_{\min}(C)I\le L\le\lambda_{\max}(C)I$. For every unit phase $z$, the top and bottom eigenvectors of $C$ give respectively a nonnegative and a nonpositive Rayleigh value for $C-V_z^*LV_z$. In dimension two this implies its determinant is nonpositive. Congruence by $B^{1/2}$ gives the same sign for $R_z=A-B^{1/2}V_z^*LV_zB^{1/2}$.
+
+The Bloch vector of this residual is affine in $(\Re z,\Im z)$, since conjugation of $L$ by $V_z$ multiplies its upper off-diagonal entry by $z$ and leaves its diagonal entries fixed. The exact spectral formula and two-phase attainment therefore apply at every faithful finite reference $B$. For each fixed mean the extremum uses the same actual retained pair and entropy loss, and it minimizes the equal-prior source–return risk. The sharp loss-normalized estimate above concerns the reference boundary and its stated finite loss-scale transfer.
+
