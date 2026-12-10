@@ -1,0 +1,33 @@
+**Theorem 1119.1 (A uniform neighborhood of all compact two-flag product sources).** For any $0<\eta,\xi<1/2$ there are $\delta,\epsilon_0,c_{\eta,\xi}>0$ such that whenever $\eta\le a\le1-\eta$, $\xi\le r\le1-\xi$, $0\le t$, $R<\delta$ and $0<\epsilon\le\epsilon_0$, the full ordinary return satisfies
+$$
+ 6\Delta_\epsilon-\|\rho-Y_\epsilon\|_1^2
+ \ge c_{\eta,\xi}R^2\left(R^2+(r-1/2)^2+\epsilon|\log\epsilon|\right).
+\tag{1119.2}
+$$
+The bound holds for every relative phase, every retained state with the given diagonal, and arbitrarily small genuine loss. The quantity $\Delta_\epsilon$ is the actual entropy loss for the physical partial trace. The same estimate at $\epsilon=0$ holds with the collapsed return and loss of Lemma 1117.1 and with the log term omitted. The coefficient six is sharp in these neighborhoods by the faithful sequences of Theorem 1118.1.
+
+*Proof.* At fixed reference and retained diagonal, both the residual and the true loss are affine in $p$. For the loss this follows by cancelling the $\operatorname{Tr}p\log p$ terms, which gives
+$$
+ \Delta_\epsilon=\sum_j\tau_j\log\tau_j+
+ \operatorname{Tr}p\log Q-\sum_j\tau_j\operatorname{Tr}p\log Z_{\epsilon,j}.
+\tag{1119.3}
+$$
+The squared norm of the residual is convex in $p$. The extreme points at fixed diagonal are pure. A retained diagonal rotation puts their vectors in the form $\psi=(\sqrt a,\sqrt{1-a})$ and moves the relative phase to $W$. It is enough to prove the uniform bound there. Write $q=1-a$ and $c=\sqrt{aq}$.
+
+For the collapsed model let $m=\sqrt{r(1-r)}$ and introduce $U=u/m$, $V=f/m$. The quadratic loss is
+$$
+ Q_2=at^2+\tfrac12(aU^2+qV^2).
+$$
+The quadratic squared return error is $4m^2 B_2$ with
+$$
+ B_2=aU^2+(\sqrt q V+2\sqrt a\,t\cos\phi)^2+4a^2t^2\sin^2\phi.
+$$
+Indeed, the two first residuals have opposite signs, with entries up to a common sign given by $m[aU,\ c(U+V)/2+at e^{-\mathrm i\phi},\ qV+2ct\cos\phi]$. For pure $p$ both source and return in each flag are positive matrices of rank one, so the full trace norm is the square root of the discriminant $(x-y)^2+4|z|^2$ in each flag. Rotate its real two coordinates by the orthogonal vectors $(\sqrt a,-\sqrt q)$ and $(\sqrt q,\sqrt a)$. This gives the displayed formula for $B_2$, with the imaginary coordinate contributing its squared norm. Directly,
+$$
+ 6Q_2-B_2=2aU^2+
+ 2(\sqrt q V-\sqrt a\,t\cos\phi)^2+
+ 2a(3-2a)t^2\sin^2\phi.
+\tag{1119.4}
+$$
+The full quadratic gap is $6(1-4m^2)Q_2+4m^2(6Q_2-B_2)$. On the compact unit sphere of directions in $(t,u,f)$, with $t\ge0$, its zeros require $r=1/2$, $u=0$, $f=\pm kt/2$, and $\phi=0$ or $\pi$ respectively, where $k=\sqrt{a/q}$. There is no zero with $t=0$. Away from small neighborhoods of these directions and $r=1/2$, the normalized quadratic gap has a uniform positive lower bound. The collapsed loss and discriminants admit uniform expansions there even if one discriminant vanishes, by continuity of the normalized first residuals and the norm.
+

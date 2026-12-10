@@ -1,0 +1,80 @@
+**Theorem 1119.1 (A uniform neighborhood of all compact two-flag product sources).** For any $0<\eta,\xi<1/2$ there are $\delta,\epsilon_0,c_{\eta,\xi}>0$ such that whenever $\eta\le a\le1-\eta$, $\xi\le r\le1-\xi$, $0\le t$, $R<\delta$ and $0<\epsilon\le\epsilon_0$, the full ordinary return satisfies
+$$
+ 6\Delta_\epsilon-\|\rho-Y_\epsilon\|_1^2
+ \ge c_{\eta,\xi}R^2\left(R^2+(r-1/2)^2+\epsilon|\log\epsilon|\right).
+\tag{1119.2}
+$$
+The bound holds for every relative phase, every retained state with the given diagonal, and arbitrarily small genuine loss. The quantity $\Delta_\epsilon$ is the actual entropy loss for the physical partial trace. The same estimate at $\epsilon=0$ holds with the collapsed return and loss of Lemma 1117.1 and with the log term omitted. The coefficient six is sharp in these neighborhoods by the faithful sequences of Theorem 1118.1.
+
+*Proof.* At fixed reference and retained diagonal, both the residual and the true loss are affine in $p$. For the loss this follows by cancelling the $\operatorname{Tr}p\log p$ terms, which gives
+$$
+ \Delta_\epsilon=\sum_j\tau_j\log\tau_j+
+ \operatorname{Tr}p\log Q-\sum_j\tau_j\operatorname{Tr}p\log Z_{\epsilon,j}.
+\tag{1119.3}
+$$
+The squared norm of the residual is convex in $p$. The extreme points at fixed diagonal are pure. A retained diagonal rotation puts their vectors in the form $\psi=(\sqrt a,\sqrt{1-a})$ and moves the relative phase to $W$. It is enough to prove the uniform bound there. Write $q=1-a$ and $c=\sqrt{aq}$.
+
+For the collapsed model let $m=\sqrt{r(1-r)}$ and introduce $U=u/m$, $V=f/m$. The quadratic loss is
+$$
+ Q_2=at^2+\tfrac12(aU^2+qV^2).
+$$
+The quadratic squared return error is $4m^2 B_2$ with
+$$
+ B_2=aU^2+(\sqrt q V+2\sqrt a\,t\cos\phi)^2+4a^2t^2\sin^2\phi.
+$$
+Indeed, the two first residuals have opposite signs, with entries up to a common sign given by $m[aU,\ c(U+V)/2+at e^{-\mathrm i\phi},\ qV+2ct\cos\phi]$. For pure $p$ both source and return in each flag are positive matrices of rank one, so the full trace norm is the square root of the discriminant $(x-y)^2+4|z|^2$ in each flag. Rotate its real two coordinates by the orthogonal vectors $(\sqrt a,-\sqrt q)$ and $(\sqrt q,\sqrt a)$. This gives the displayed formula for $B_2$, with the imaginary coordinate contributing its squared norm. Directly,
+$$
+ 6Q_2-B_2=2aU^2+
+ 2(\sqrt q V-\sqrt a\,t\cos\phi)^2+
+ 2a(3-2a)t^2\sin^2\phi.
+\tag{1119.4}
+$$
+The full quadratic gap is $6(1-4m^2)Q_2+4m^2(6Q_2-B_2)$. On the compact unit sphere of directions in $(t,u,f)$, with $t\ge0$, its zeros require $r=1/2$, $u=0$, $f=\pm kt/2$, and $\phi=0$ or $\pi$ respectively, where $k=\sqrt{a/q}$. There is no zero with $t=0$. Away from small neighborhoods of these directions and $r=1/2$, the normalized quadratic gap has a uniform positive lower bound. The collapsed loss and discriminants admit uniform expansions there even if one discriminant vanishes, by continuity of the normalized first residuals and the norm.
+
+### 1119.1. The signed correction for finite retention
+
+For small $\epsilon$ write the eigenvalues of $Z_{\epsilon,j}$ as $\epsilon^2 L_j,H_j$, with $L_j,H_j$ positive analytic functions of $\epsilon^2$ and the other coordinates. The larger eigenvalue $H_j$ remains simple near $\epsilon=0$, and the determinant gives $L_j=s_jd_j/[(1+\epsilon^2)^2H_j]$. With $P_j$ the low spectral projector, analytic in $\epsilon$, the log decomposes as
+$$
+ \log Z_{\epsilon,j}=2\log\epsilon\,P_j+(\log L_j)P_j+(\log H_j)(I-P_j).
+$$
+Thus (1119.3) is $\mathcal D+2\log\epsilon\,\mathcal C$, with $\mathcal D$ and $\mathcal C=a-\sum_j\tau_j\operatorname{Tr}pP_j$ analytic and $\mathcal C(0)=0$. At $\epsilon=0$ the analytic term is the collapsed loss.
+
+The two analytic terms vanish at $R=0$ along with their first perturbation derivatives. To check this for $\mathcal C$, at $R=0$ the flag reference is $\tau_j Q$. At fixed $\epsilon>0$ the derivative of its low projector is $1/\tau_j$ times the projector derivative at $Q$ applied to the same matrix increment. Its average with weights $\tau_j$ vanishes because the sum of the increments of $Z_{\epsilon,j}$ is zero. The same homogeneity of the log derivative proves vanishing of the first derivative of (1119.3). Subtraction gives the result for $\mathcal D$, including $\epsilon=0$ by analyticity. After scaling each direction by $R$, both $\mathcal D/R^2$ and $\mathcal C/(\epsilon R^2)$ extend analytically in the radial and local direction coordinates. To see the simultaneous division, remove the two radial Taylor terms first and then use vanishing of the entire $\mathcal C$ at $\epsilon=0$. Compactness gives bounded coefficients. In particular the normalized true loss is continuous across $\epsilon=0$.
+
+For the return, the right-normalized square root is analytic at collapse. The two-by-two root formula gives
+$$
+ K_j=\frac{\sqrt{1+\epsilon^2}}{\sqrt{\operatorname{Tr} Z_{\epsilon,j}
+       +2\epsilon\sqrt{s_jd_j}/(1+\epsilon^2)}}
+ \left(Z_{\epsilon,j}+\frac{\epsilon\sqrt{s_jd_j}}{1+\epsilon^2}I\right)
+ \operatorname{diag}(1/\epsilon,1).
+\tag{1119.5}
+$$
+The first column of the middle factor is divisible by $\epsilon$. The value at $\epsilon=0$ is the triangular $K_0$ in Lemma 1117.1. At $R=0$, $K_j=\sqrt{\tau_j}I$, so the residual divided by $R$ extends continuously in the radial and direction coordinates. These extensions transfer the uniform strictly positive quadratic margin away from the two directions in (1119.4) to all small $\epsilon$ and $R$.
+
+### 1119.2. The two equality directions
+
+Near the first direction put $x=r-1/2$, $y=u/t$, $w=f/t-k/2$, with $t>0$ and $\phi$ close to zero. The two squared discriminants divided by $t^2$ are analytic, and their center values for $\epsilon=0$ are $9a/4>0$. The square of the full norm divided by $t^2$ is consequently analytic in this cone. At $\epsilon=0$, let $G_0$ be the gap divided by $t^2$. Its quadratic Taylor polynomial in $(t,x,y,w,\phi)$ is
+$$
+ \frac{36k^2}{1+k^2}(x-b_*t)^2+F_*t^2+
+ \frac{8k^2}{1+k^2}y^2+\frac8{1+k^2}w^2+
+ \frac{2k^2(k^2+3)}{(1+k^2)^2}\phi^2 .
+\tag{1119.6}
+$$
+Here $b_*,F_*$ are as in Theorem 1118.1. To identify the polynomial, apply (1118.2) with pure $p$ and $(x,y,w,\phi)=(bt,zt,Jt,\phi_1t)$ in every direction $(b,z,J,\phi_1)$. This determines the degree-at-most-two Taylor polynomial on an open set of directions, hence determines it everywhere. It is uniformly positive definite on the compact interval for $a$.
+
+The finite normalized gap has the exact expression
+$$
+ G_\epsilon=G_0+\epsilon E(\epsilon,t,x,y,w,\phi)
+       +12\epsilon\log\epsilon\,\mathcal C_*,
+ \qquad \mathcal C_*=\mathcal C/(\epsilon t^2),
+\tag{1119.7}
+$$
+with $E$ and $\mathcal C_*$ analytic and bounded. This follows from the normalization just proved and analytic subtraction at $\epsilon=0$. The derivative of the low projector at collapse has zero diagonal and upper off-diagonal entry $-\overline W_j/\sqrt{d_j}$. Hence the signed coefficient is
+$$
+ \left.\frac{\mathcal C}{\epsilon}\right|_{\epsilon=0}
+ =2ct\cos\phi\left[r\sqrt{\frac{1-d}{d}}-(1-r)\sqrt{\frac d{1-d}}\right]
+ =-\frac{2ct f\cos\phi}{\sqrt{d(1-d)}}.
+\tag{1119.8}
+$$
+At the cone center the analytically extended $\mathcal C_*$ equals $-2a$. Uniformly in the compact interval for $a$, it stays below $-\eta$ after shrinking the cone and the $\epsilon$ interval. The positive term in (1119.7) then absorbs the bounded $\epsilon E$ and leaves a positive multiple of $\epsilon|\log\epsilon|$. Together with the quadratic lower bound from (1119.6) and $t$ comparable to $R$ in the cone, this gives (1119.2). Swapping the two flags shifts the relative phase by $\pi$ and takes the second direction to the first. Outside both cones the uniform strictly positive normalized margin already implies (1119.2) after shrinking the neighborhood. At $R=0$ the true loss and residual vanish. Convexity at fixed diagonal now proves the assertion for all retained coherences.
+
