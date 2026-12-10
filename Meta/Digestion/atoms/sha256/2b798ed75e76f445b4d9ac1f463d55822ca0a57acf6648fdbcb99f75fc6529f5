@@ -1,0 +1,4 @@
+## 1131. Reverse compact strips and all orientations at small spectrum radius
+
+This append uses Theory `241b107f1f10c0b9ba4e1b6acd32ff4478d7e0bb`, continuation XX through §1130, blob `b159c103d78808b779b90718e2f63a2a2afcf236`. It extends the regions where the adaptive weight works; earlier open-scope statements retain their historical meaning. Traces are ordinary, logarithms natural, and trace norms unhalved. The cost and residual are exactly (1128.3), with both original marginal constraints.
+
