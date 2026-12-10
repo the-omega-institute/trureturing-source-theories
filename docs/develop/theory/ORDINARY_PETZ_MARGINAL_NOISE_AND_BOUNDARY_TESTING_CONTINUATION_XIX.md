@@ -1480,3 +1480,467 @@ The Schur–Weyl spin decomposition writes $(\mathbb C^2)^{\otimes N}$ as a dire
 The block probabilities $w_j$ agree for the two labels. Since $J_z\le jI$ on spin $j$, they satisfy $\mathbb E_{w} j\ge N(1/2-p)$ and $j\le N/2$. Thus $2j/N\to1$ in probability. Also $\varphi/\delta\to1$ and $\log\cos(\varphi/2)=-\varphi^2/8+O(\varphi^4)$. The weighted sum of the pure block distances therefore converges to $\sqrt{1-e^{-c/4}}$. This trace-norm formula is achieved by reading the spin summand and using its binary Helstrom effect. The preceding trace-distance bounds transfer the limiting error to the original states. Finally the finite entropy estimate and $E/\lambda\to0$ give $N\Delta'\to0$, so the two compressed labels have vanishing distance by Pinsker. The contraction lower bound and the constant midpoint preparation of the original pair sandwich the defect at half the limiting original distance. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1096. Sharp all-tilt fair binary reference-boundary bound and finite physical transfer
+
+This section uses natural logarithms and unhalved trace norms. It gives an ordinary mathematical proof. Theorem 1078.3 bounds the opposite-pure-reference chart at mean zero. Theorem 1079.2 gives the sharp small-tilt coefficient at arbitrary mean, and Theorem 1082.1 treats a joint near-unitary limit at fixed source and finite tilt. The bound below holds throughout the fair binary reference-boundary normal form, at every finite tilt and every mean below one, with arbitrary physical complex source coherence. It imposes no small-loss condition. Section 1095 concerns a different diagonal-reference BKM slice and its program and copy scales.
+
+**Theorem 1096.1 (Actual experiment and boundary quantities).** Let
+
+$$
+0\le p\le1,\qquad c=u+iv,\qquad |c|^2\le p(1-p),\qquad
+\beta\ge0,\qquad 0\le m<1,\qquad s=1-m^2,
+$$
+
+$$
+A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\qquad
+S=1+\beta^2+\varepsilon^2,\qquad
+B_\varepsilon=S^{-1}\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\qquad \varepsilon>0.
+$$
+
+Put $z_\pm=m\pm i\sqrt{s}$ and $V_z=\operatorname{diag}(1,z)$. In environment-first order take the actual states
+
+$$
+\rho=\tfrac12V_{z_+}AV_{z_+}^*\oplus\tfrac12V_{z_-}AV_{z_-}^*,\qquad
+\sigma_\varepsilon=\tfrac12V_{z_+}B_\varepsilon V_{z_+}^*\oplus\tfrac12V_{z_-}B_\varepsilon V_{z_-}^*.
+$$
+
+Their actual retained marginals are $P=\Phi_m(A)$ and $Q_\varepsilon=\Phi_m(B_\varepsilon)$, where $\Phi_m$ preserves the diagonal and multiplies the off-diagonal entries by $m$. Both actual environmental marginals are $I_2/2$. In particular,
+
+$$
+\det B_\varepsilon=\varepsilon^2/S^2>0,\qquad
+\det Q_\varepsilon=\varepsilon^2d^2/S^2>0,\qquad
+d=\sqrt{1+s\beta^2}.
+$$
+
+Recompute the ordinary Petz return from this reference and its own marginal:
+
+$$
+\begin{aligned}
+L_\varepsilon&=Q_\varepsilon^{-1/2}P Q_\varepsilon^{-1/2},\\
+Y_\varepsilon&=\sqrt{\sigma_\varepsilon}(I_E\otimes L_\varepsilon)\sqrt{\sigma_\varepsilon},\\
+K_{\varepsilon,z}&=\sqrt{B_\varepsilon}V_z^*Q_\varepsilon^{-1/2},\qquad
+T_{\varepsilon,z}=K_{\varepsilon,z}P K_{\varepsilon,z}^*.
+\end{aligned}
+$$
+
+Then
+
+$$
+Y_\varepsilon=\bigoplus_{j=\pm}\tfrac12V_{z_j}T_{\varepsilon,z_j}V_{z_j}^*,\qquad
+e_\varepsilon=\|\rho-Y_\varepsilon\|_1=\tfrac12\sum_{j=\pm}\|A-T_{\varepsilon,z_j}\|_1,
+$$
+
+$$
+\Delta_\varepsilon=D(\rho\Vert\sigma_\varepsilon)-D(P\Vert Q_\varepsilon)
+=D(A\Vert B_\varepsilon)-D(P\Vert Q_\varepsilon).
+$$
+
+Write $\ell=\log d^2$ and
+
+$$
+K_{0,z}=\begin{pmatrix}d^{-1}&0\\\beta(1-m\bar z)/d&\bar z\end{pmatrix},\qquad
+T_{0,z}=K_{0,z}P K_{0,z}^*,\qquad
+e_0=\tfrac12\sum_{j=\pm}\|A-T_{0,z_j}\|_1,
+$$
+
+$$
+\begin{aligned}
+\Delta_0&=C_m(c)+p\ell,\\
+C_m(c)&=f\!\left(\sqrt{(2p-1)^2+4|c|^2}\right)
+-f\!\left(\sqrt{(2p-1)^2+4m^2|c|^2}\right),\\
+f(r)&=\tfrac12\bigl[(1+r)\log((1+r)/2)+(1-r)\log((1-r)/2)\bigr].
+\end{aligned}
+$$
+
+With $0\log0=0$, these are the limits of the actual residual and loss as $\varepsilon\downarrow0$ at fixed $p,c,\beta,m$. Each $T_{\varepsilon,z}$ and $T_{0,z}$ is positive, and its mean trace is one. Individual branches need not have trace one.
+
+*Proof.* Partial traces of the displayed blocks give both pairs of actual marginals. Taking the positive square root in each reference block gives the stated return. Direct-sum relative entropy gives the loss identity. Theorem 1079.1 gives $K_{0,z}$ and $\Delta_0$, including singular sources. The return has trace $\operatorname{Tr}(Q_\varepsilon L_\varepsilon)=1$, and the mean boundary trace follows by convergence. The boundary formulas describe a limit of faithful references. They do not assert that the singular reference at $\varepsilon=0$ supports a generic source. $\square$
+
+**Theorem 1096.2 (Sharp all-tilt, all-mean fair binary bound).** Throughout Theorem 1096.1,
+
+$$
+\boxed{e_0^2\le K_*\Delta_0},\qquad
+K_*=\max_{0\le r\le1}\left(2+2r+\frac2{h(r)}\right)
+=5.05769147617487649477\ldots<6,
+$$
+
+where $h(r)=\operatorname{atanh}(r)/r$, $h(0)=1$, and $1/h(1)=0$. The constant is sharp over this class. If $0<p<1$, $c\ne0$, and $\beta>0$, the more precise bound is
+
+$$
+e_0^2\le\left[\frac2H+
+\max\left\{4p+\frac{4m^2v^2}{p},\frac{2|c|^2}{p}\right\}\right]\Delta_0,
+\qquad H=h(r),\qquad r=\sqrt{(2p-1)^2+4m^2|c|^2}.
+\tag{1096.1}
+$$
+
+*Proof.* First establish the branch determinant before using a trace-norm formula. For any unit phase $z=x+iy$, put $R_z=A-T_{0,z}$. Multiplication gives
+
+$$
+\begin{aligned}
+(R_z)_{00}&=p(1-d^{-2}),\\
+(R_z)_{01}&=c(1-mz/d)-p\beta(1-mz)/d^2,\\
+(R_z)_{11}&=-p\beta^2|1-mz|^2/d^2
+-2\beta m\operatorname{Re}[c(z-m)]/d.
+\end{aligned}
+\tag{1096.2}
+$$
+
+Define
+
+$$
+a_z=|1-mz/d|^2>0,\qquad b_z=|1-mz|^2,
+$$
+
+$$
+G_z=m^2/d+d^{-2}-mx(d^{-1}+d^{-2})+imy(d^{-1}-d^{-2}).
+$$
+
+Using $x^2+y^2=1$ gives
+
+$$
+|G_z|^2-a_zb_z/d^2=-(d^2-1)s b_z/d^4.
+$$
+
+Completing the square in the determinant therefore yields
+
+$$
+\boxed{\det R_z=-a_z\left|c-\frac{\beta pG_z}{a_z}\right|^2
+-\frac{\beta^2p^2(d^2-1)s b_z}{d^4a_z}\le0.}
+\tag{1096.3}
+$$
+
+For a Hermitian two-dimensional matrix with nonpositive determinant, its eigenvalues have opposite signs or one is zero. Hence
+
+$$
+\|R_z\|_1^2=((R_z)_{00}-(R_z)_{11})^2+4|(R_z)_{01}|^2.
+$$
+
+This formula does not require a traceless branch.
+
+Now put $w=1-d^{-1}\in[0,1)$ and $\alpha=1-d^{-2}=2w-w^2$. Substitute the fair phases in (1096.2) and use (1096.3). Averaging the two signs cancels the odd terms and gives the exact mean squared identity
+
+$$
+\begin{aligned}
+\frac18\sum_{j=\pm}\|R_{z_j}\|_1^2
+&=(s+m^2w^2)u^2+(s+2m^2w)v^2
+-2p\sqrt{s\alpha}(1-w)u+p^2\alpha\\
+&=(1-w^2)s|c|^2-2p\sqrt{s\alpha}(1-w)u
++\alpha(p^2+m^2v^2)+w^2|c|^2.
+\end{aligned}
+\tag{1096.4}
+$$
+
+The second equality uses $s+m^2=1$. Cauchy–Schwarz bounds $e_0^2/4$ by either side of (1096.4). This step replaces the square of the mean norm by the mean squared norm.
+
+The exact entropy derivative gives
+
+$$
+C_m(c)=2|c|^2\int_{m^2}^1
+h\!\left(\sqrt{(2p-1)^2+4t|c|^2}\right)dt
+\ge2sH|c|^2.
+\tag{1096.5}
+$$
+
+The nonnegative series of $h$ proves monotonicity. Improper integration proves the same identity at a pure nondiagonal source. Here $r<1$ for $0<p<1$ and $m<1$.
+
+Set
+
+$$
+X=\sqrt{2Hs}|c|,\qquad Z=\sqrt{p\ell},\qquad
+J=p+m^2v^2/p,\qquad b=|c|^2/p.
+$$
+
+The last line of (1096.4) equals $(X,Z)M(X,Z)^{\mathsf T}$, where
+
+$$
+M=\begin{pmatrix}
+\dfrac{1-w^2}{2H}&-\dfrac{\sqrt{p\alpha}(1-w)}{\sqrt{2H\ell}}\dfrac{u}{|c|}\\
+-\dfrac{\sqrt{p\alpha}(1-w)}{\sqrt{2H\ell}}\dfrac{u}{|c|}&\dfrac{\alpha J+w^2b}{\ell}
+\end{pmatrix}.
+$$
+
+Both diagonal entries are nonnegative, and
+
+$$
+(1-w^2)(\alpha J+w^2b)\ge p\alpha(1-w)^2u^2/|c|^2
+$$
+
+because $J\ge p$, $u^2\le|c|^2$, and $1-w^2\ge(1-w)^2$. Thus $M$ is positive semidefinite, and its largest eigenvalue is at most its trace. The logarithmic series gives
+
+$$
+\ell=-2\log(1-w)\ge2w+w^2=\alpha+2w^2,\qquad
+M_{22}\le\max\{J,b/2\}.
+$$
+
+Combining these inequalities with $X^2+Z^2\le\Delta_0$ proves (1096.1).
+
+Physical positivity gives $b\le1-p$ and $p\le(1+r)/2$. Also,
+
+$$
+4p+4m^2v^2/p
+\le4p+\frac{r^2-(2p-1)^2}{p}
+=4+\frac{r^2-1}{p}\le2+2r.
+$$
+
+The other alternative obeys $2/H+2b\le2+2(1-p)\le4$. Since $K_*\ge4$, (1096.1) proves the claimed universal constant in this class.
+
+The omitted divisions cause no endpoint gap. If $c=0$, the fair branches give $e_0^2=4p^2\alpha\le4p\Delta_0$. If $\beta=0$, then $e_0^2=4s|c|^2$ and (1096.5) applies. At $p=0$ both boundary quantities vanish. At $p=1$ the diagonal-source calculation applies. These cases cover every source rank. $\square$
+
+**Theorem 1096.3 (Sharpness on faithful finite-reference states).** For every fixed $0<p<1$ and $m<1$, put $H_p=h(|2p-1|)$, choose $c=-\beta/(2H_p)$, and let $\beta\downarrow0$. Then
+
+$$
+\Delta_0=s\beta^2\left(p+\frac1{2H_p}\right)+O(\beta^4),\qquad
+e_0^2=4s\beta^2\left(p+\frac1{2H_p}\right)^2+O(\beta^4).
+$$
+
+Taking $\varepsilon=s^2\beta^4>0$ in the actual states of Theorem 1096.1 gives
+
+$$
+\frac{e_\varepsilon^2}{\Delta_\varepsilon}\longrightarrow4p+\frac2{H_p}.
+$$
+
+Both joint states and both retained and environmental marginals are faithful at every sufficiently small finite point. The retained reference has rank two throughout the path.
+
+*Proof.* The source is faithful for sufficiently small $\beta$. Its coherence is real, so conjugation interchanges the two branches and their trace norms agree. Expanding (1096.4), (1096.5), and $\ell=\log(1+s\beta^2)$ proves the boundary expansions. The finite estimates in Theorem 1079.1 give an $O(\varepsilon)$ residual error and an $O((\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|))$ loss error. At fixed $s>0$ the chosen positive $\varepsilon$ makes them negligible relative to $\beta$ and $\beta^2$, respectively. Thus the same quotient holds on the actual finite-reference states.
+
+Maximizing $p$ gives $K_*$. For completeness, $J_0(r)=r/\operatorname{atanh}r$ satisfies
+
+$$
+J_0''(r)=\frac{2(r-\operatorname{atanh}r)}{(1-r^2)^2\operatorname{atanh}(r)^3}<0\qquad(0<r<1).
+$$
+
+The unique maximizing $r_*$ solves
+
+$$
+\operatorname{atanh}(r_*)^2+\operatorname{atanh}(r_*)
+=\frac{r_*}{1-r_*^2},\qquad
+r_*=0.81851507927815725887\ldots .
+$$
+
+The half $p\le1/2$ gives a coefficient at most four. The rational enclosures of Corollary 1078.4 place $K_*$ strictly between $5.05769147617487649477$ and $5.05769147617487649478$. This proves sharpness of the stated constant through actual faithful states, rather than only sharpness of a quadratic majorant. $\square$
+
+**Corollary 1096.4 (Arbitrary phase laws in an opposite-coherence sector).** Assume $0\le\beta\le1$ and $c$ is real with $c\le0$. Replace the fair law by any finite law $\pi=\sum_j\pi_j\delta_{z_j}$ with $\pi_j>0$, $|z_j|=1$, and $\sum_j\pi_jz_j=m$. Use the original phases to define the actual source, reference, return, and boundary residual by the corresponding weighted direct sums. Then
+
+$$
+e_0(\pi)=\sum_j\pi_j\|R_{z_j}\|_1\le e_0(\text{fair}),\qquad
+e_0(\pi)^2\le K_*\Delta_0.
+$$
+
+The constant is sharp over this larger sector. The conclusion allows any finite number of phases.
+
+*Proof.* For real $c$, (1096.2) and (1096.3) show that the branch norm depends only on $x=\operatorname{Re}z$ and equals $\sqrt{q_0+q_1x+q_2x^2}$. One explicit expansion is
+
+$$
+\begin{aligned}
+L&=2m(\beta c/d-p\beta^2/d^2),& a_0&=2p\alpha-mL,\\
+b_0&=c-p\beta/d^2,& c_0&=m(p\beta/d^2-c/d),\\
+q_0&=a_0^2+4(b_0^2+c_0^2),&q_1&=2a_0L+8b_0c_0,\qquad q_2=L^2.
+\end{aligned}
+$$
+
+Using $d^2=1+(1-m^2)\beta^2$ gives
+
+$$
+q_2=\frac{4\beta^2m^2(\beta p-dc)^2}{d^4},
+$$
+
+$$
+4q_0q_2-q_1^2
+=-\frac{64m^2(\beta p-dc)^2}{d^6}
+\bigl[\beta^2p^2-2\beta pc+J_c c^2\bigr],\qquad
+J_c=d^2(1-\beta^2)+\beta^2m^2(2d-1).
+\tag{1096.6}
+$$
+
+The sector assumptions make $J_c$ and the bracket nonnegative. If $p\beta>0$, (1096.3) is strictly negative, so the branch norm is positive on $[-1,1]$. Its second derivative is $(4q_0q_2-q_1^2)/(4(q_0+q_1x+q_2x^2)^{3/2})$, which is nonpositive. Jensen's inequality, with $\mathbb E x=m$, proves the comparison. The fair branches have equal norm. At $\beta=0$ the norm is $2|c|\sqrt{1+m^2-2mx}$, which is also concave. At $p=0$ it vanishes, and at $m=0$ it is constant. Theorem 1096.2 proves the bound, and the sharp family of Theorem 1096.3 lies in this sector. $\square$
+
+**Theorem 1096.5 (Finite-reference certificate and uniform loss-scale removal).** For the original physical fair law, or any original law in Corollary 1096.4, define
+
+$$
+b_\varepsilon=\sum_j\pi_j\|T_{\varepsilon,z_j}-T_{0,z_j}\|_1,\qquad
+a_\varepsilon=\left|\operatorname{Tr}(P\log Q_\varepsilon)-\operatorname{Tr}(A\log B_\varepsilon)-p\ell\right|.
+$$
+
+For the fair law $\pi_\pm=1/2$. All quantities use the same actual source and reference as the residual being bounded. Exactly,
+
+$$
+|\Delta_\varepsilon-\Delta_0|=a_\varepsilon,\qquad
+|e_\varepsilon-e_0|\le b_\varepsilon,\qquad
+\boxed{e_\varepsilon\le\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon.}
+\tag{1096.7}
+$$
+
+For every finite $M$ there are constants $C_M$ and $\varepsilon_M>0$ such that, uniformly over $\beta\le M$, every physical $p,c$, every $m\in[0,1)$, and $0<\varepsilon\le\varepsilon_M$,
+
+$$
+b_\varepsilon\le C_M\varepsilon,\qquad
+a_\varepsilon\le C_M(\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|).
+\tag{1096.8}
+$$
+
+The constants do not depend on phase count, phase weights, source rank, or the environmental block ranks in Theorem 1096.6. Consequently, along any sequence in the stated class with positive actual loss, $\beta\le M$, and
+
+$$
+\varepsilon^2=o(\Delta_\varepsilon),\qquad
+(\varepsilon^2+\beta|c|\varepsilon)(1+|\log\varepsilon|)=o(\Delta_\varepsilon),
+\tag{1096.9}
+$$
+
+one has $\limsup e_\varepsilon^2/\Delta_\varepsilon\le K_*<6$. For unbounded tilt the exact computable conditions $a_\varepsilon=o(\Delta_\varepsilon)$ and $b_\varepsilon=o(\sqrt{\Delta_\varepsilon})$ still imply the same conclusion.
+
+*Proof.* Subtract the exact entropy expressions for $\Delta_\varepsilon$ and $\Delta_0$. The source entropy terms cancel and give $a_\varepsilon$. The triangle inequality gives the residual comparison. Apply Theorem 1096.2 or Corollary 1096.4 to obtain (1096.7).
+
+The uniform estimates follow from the canceled calculation of Theorem 1079.1. Explicitly,
+
+$$
+K_{\varepsilon,z}=\sqrt{\frac{S+2\varepsilon d}{S+2\varepsilon}}
+(SB_\varepsilon+\varepsilon I)V_z^*(SQ_\varepsilon+\varepsilon dI)^{-1}.
+$$
+
+The determinant in the inverse is $\varepsilon d(S+2\varepsilon d)$. Every numerator entry has a factor $\varepsilon$. After cancellation the denominator is bounded below by one. On compact tilt ranges the resulting expression has uniformly bounded derivatives through $\varepsilon=0$ and $m=1$, uniformly over unit phases. Since $P$ is a density, this gives a uniform $O_M(\varepsilon)$ trace-norm error for every branch and hence for any weighted sum.
+
+For the uniform entropy estimate, set $L=1+\beta^2$, $S=L+\epsilon^2$, and
+$$
+M_a=\begin{pmatrix}\epsilon^2&a\beta\epsilon\\a\beta\epsilon&L\end{pmatrix},
+\qquad a\in\{1,m\}.
+$$
+The actual matrices $B_\epsilon$ and $Q_\epsilon$ are $M_1/S$ and $M_m/S$. Write $\nu_\pm$ for the eigenvalues of $M_a$. Rayleigh bounds and trace give $0<\nu_-\le\epsilon^2$ and $L\le\nu_+\le L+\epsilon^2$. Since $\det M_a=\epsilon^2(L-a^2\beta^2)$, the normalized small eigenvalue $\lambda_-=\nu_-/S$ satisfies
+$$
+\log\lambda_-=\log(\epsilon^2/L^2)+\log(L-a^2\beta^2)+O_M(\epsilon^2),
+\qquad \log(1-\lambda_-)=O_M(\epsilon^2)
+$$
+uniformly for bounded $\beta\le M$. The small spectral projector is $(\nu_+I-M_a)/(\nu_+-\nu_-)$. Its off-diagonal entry is $O_M(\beta\epsilon)$. Rationalizing the quadratic discriminant gives
+$$
+0\le \nu_+-L\le \frac{a^2\beta^2\epsilon^2}{L-\epsilon^2}.
+$$
+Thus its top diagonal differs from one by $O_M(\epsilon^2)$ and the other is $O_M(\epsilon^2)$. Its weight in $A$ at $a=1$, or in $P$ at $a=m$, equals $p+O_M(\epsilon^2+\beta|c|\epsilon)$. In the difference of the two supported-log traces the common $p\log(\epsilon^2/L^2)$ cancels, leaving $p\log d^2$ with a uniform error $O_M((\epsilon^2+\beta|c|\epsilon)(1+|\log \epsilon|))$. This argument only uses bounded source entries and holds at the rank-one source boundary. Weighted branch bounds give independence from the number of phases. Squaring (1096.7) under (1096.9), or under the two exact error conditions, proves the normalized conclusion. $\square$
+
+At fixed positive boundary loss, (1096.9) holds as $\varepsilon\downarrow0$ on a bounded tilt range. The sharp faithful path in Theorem 1096.3 also satisfies it. These are sufficient removal criteria. They impose an explicit loss-scale condition and do not establish a bare coefficient $K_*$ at every finite $\varepsilon$ or cover every simultaneous spectral collapse.
+
+**Theorem 1096.6 (Exact environmental CPTP equivalence on the actual triple).** Let $\tau=\bigoplus_j\tau_j$ be a finite environmental density with $\operatorname{Tr}\tau_j=\pi_j>0$, and let $U=\bigoplus_jz_jI_j$. In retained-first order set
+
+$$
+W=\operatorname{diag}(I,U),\qquad
+\rho_\tau=W(A\otimes\tau)W^*,\qquad
+\sigma_{\varepsilon,\tau}=W(B_\varepsilon\otimes\tau)W^*.
+$$
+
+For the fair theorem use two blocks of trace $1/2$ and phases $z_\pm$. For Corollary 1096.4 use its original phase blocks and weights. The actual retained marginals are $P,Q_\varepsilon$, and both actual environmental marginals are $\tau$. The channel that measures the blocks and records the original flag, and the reverse channel that prepares $\tau_j/\pi_j$ conditional on flag $j$, recover exactly the source, reference, and recomputed ordinary return in both directions. Thus the loss, trace residual, and attainable decision risks at every tensor power agree exactly with those of the original flag experiment. The statements allow moving environmental dimensions and ranks.
+
+*Proof.* Let $\Pi_j$ project onto block $j$. The environmental maps are
+
+$$
+\mathcal C(H)=\sum_j\operatorname{Tr}(\Pi_jH)|j\rangle\langle j|,\qquad
+\mathcal D(F)=\sum_j\langle j|F|j\rangle\,\tau_j/\pi_j.
+$$
+
+Both maps are CPTP on their full matrix algebras. The actual states have blocks $V_{z_j}AV_{z_j}^*\otimes\tau_j$ and $V_{z_j}B_\varepsilon V_{z_j}^*\otimes\tau_j$. The ordinary return, recomputed from the latter reference and $Q_\varepsilon$, has blocks
+
+$$
+V_{z_j}T_{\varepsilon,z_j}V_{z_j}^*\otimes\tau_j.
+$$
+
+Indeed the positive square root factors within each block, and $\sqrt{\tau_j}I\sqrt{\tau_j}=\tau_j$. Applying $\mathcal C$ gives the weighted original flag blocks, and applying $\mathcal D$ recovers these three matrices exactly. Tensoring the channels and pulling back tests proves equality of attainable risks. Trace-norm contraction and relative-entropy data processing in both directions give equality of the scores. $\square$
+
+The fair class therefore has an exact two-flag environmental representation. In Corollary 1096.4 the exact representation keeps the original phase count. The comparison with the fair residual changes no physical input in that corollary. It supplies an upper bound and does not assert an exact two-flag compressor for every phase law. For arbitrary coherent environments with the two prescribed phases, Theorem 1076.1 still gives the same boundary residual upper bound by its same-input decoder. The shared environmental marginal and two-way equality asserted here use the stated block-diagonal class.
+
+**Theorem 1096.7 (Actual source–return decision and copy-scale transfer).** Test $\rho$ against its own recomputed ordinary return $Y_\varepsilon$, with equal priors. The exact optimal risk is
+
+$$
+R_{\mathrm{opt},\varepsilon}=\frac12-\frac{e_\varepsilon}{4}
+\ge\max\left\{0,\frac12-\frac{\sqrt{K_*(\Delta_\varepsilon+a_\varepsilon)}+b_\varepsilon}{4}\right\}.
+\tag{1096.10}
+$$
+
+On flag $j$, the retained effect $V_{z_j}\mathbf1_{(0,\infty)}(R_{z_j})V_{z_j}^*$ defines a physical test on the actual finite-reference states, deciding source on that event. At fixed $A,\beta,m$ and original phase law, this test is independent of $\varepsilon$. Its risk $R_{\mathrm{bdry},\varepsilon}$ satisfies
+
+$$
+\left|R_{\mathrm{bdry},\varepsilon}-\left(\frac12-\frac{e_0}{4}\right)\right|\le b_\varepsilon/4,\qquad
+0\le R_{\mathrm{bdry},\varepsilon}-R_{\mathrm{opt},\varepsilon}\le b_\varepsilon/2.
+\tag{1096.11}
+$$
+
+Let $Y_0=\bigoplus_j\pi_jV_{z_j}T_{0,z_j}V_{z_j}^*$. This is a density on the same physical carrier, and
+
+$$
+\|Y_\varepsilon^{\otimes N}-Y_0^{\otimes N}\|_1\le Nb_\varepsilon\qquad(N\ge1).
+\tag{1096.12}
+$$
+
+The source is unchanged. Every decision risk with loss in $[0,1]$ transfers between these two source–return experiments with error at most $Nb_\varepsilon/2$. In particular, $b_\varepsilon=o(\Delta_\varepsilon)$ suffices on bounded $N\Delta_\varepsilon$ windows. The sharp path of Theorem 1096.3 satisfies this stronger condition.
+
+*Proof.* Helstrom's identity gives (1096.10) from (1096.7). The weighted mean of $\operatorname{Tr}R_z$ is zero, so the limiting source-minus-return event probability for the displayed effect is $e_0/2$. Also $\|Y_\varepsilon-Y_0\|_1=b_\varepsilon$ and both returns have trace one. Thus the probability of any event changes by at most $b_\varepsilon/2$, which gives the first risk bound in (1096.11). The inequality $|e_\varepsilon-e_0|\le b_\varepsilon$ gives its excess-risk bound. A telescoping expansion of the two tensor powers proves (1096.12), since each factor is a density. Half the trace norm controls every $[0,1]$-valued loss, which proves the risk transfer. Theorem 1096.6 transfers the tests exactly to its environmental block realizations. No branch is conditionally normalized in this argument. $\square$
+
+### Exact phase extremization for real source coherence
+
+Keep the reference boundary above and make $c=u$ real in the basis where the reference coherence is real. Allow any finite phase law on the unit circle with mean $m$. Its retained pair and its exact entropy loss at any positive reference parameter $\epsilon$ are determined by $m$, since each joint block conjugates the same source and reference matrices and the phase weights are common to the two states.
+
+Write $x=\Re z$ and set
+$$
+L=2m(\beta u/d-p\beta^2/d^2),\qquad A_0=2p\alpha-mL,\qquad
+B=u-p\beta/d^2,\qquad C=m(p\beta/d^2-u/d),
+$$
+with $\alpha=1-d^{-2}$. The boundary residual in a branch has diagonal difference $A_0+Lx$ and off-diagonal entry $B+Cz$. The determinant identity thus gives
+$$
+\|R_z\|_1=\sqrt{Q(x)},\qquad
+Q(x)=(A_0+Lx)^2+4(B^2+C^2+2BCx).
+$$
+If $Q(x)=q_2x^2+q_1x+q_0$, set $D=4q_2q_0-q_1^2$. Whenever the norm is positive, the second derivative of $\sqrt Q$ equals $D/(4Q^{3/2})$. It is positive throughout the interval when $p\beta>0$ by the strict determinant inequality, and the cases $\beta=0$ or $p=0$ follow from $Q=4u^2(1+m^2-2mx)$ or a zero residual, respectively. Therefore
+$$
+\max_{\mathbb E z=m}\mathbb E\|R_z\|_1=
+\begin{cases}
+\sqrt{Q(m)},&D\le0,\\[2pt]
+\dfrac{1+m}{2}\sqrt{Q(1)}+\dfrac{1-m}{2}\sqrt{Q(-1)},&D\ge0.
+\end{cases}
+$$
+The values agree at $D=0$. Concavity gives the first formula and the endpoint chord of a convex function gives the second. The first is attained at $m\pm i\sqrt{1-m^2}$ with equal weights. The second is attained at $1,-1$ with weights $(1\pm m)/2$. Both laws have the required complex mean, and they attain every maximum in this real-coherence boundary class.
+
+For fixed $p\beta>0$ and $D\ne0$, the same phase support remains optimal for all sufficiently small positive $\epsilon$. Indeed the exact finite-phase block is
+$$
+T_{\epsilon,z}=\sqrt{B_\epsilon}V_z^*L_\epsilon V_z\sqrt{B_\epsilon}.
+$$
+Write $\sqrt{B_\epsilon}=\begin{psmallmatrix}a&b\\b&g\end{psmallmatrix}$ and $L_\epsilon=\begin{psmallmatrix}l&k\\k&n\end{psmallmatrix}$ with real entries. For $z=x+i y$, direct multiplication gives
+$$
+\begin{aligned}
+(T_{\epsilon,z})_{00}&=a^2l+b^2n+2abkx,\\
+(T_{\epsilon,z})_{11}&=b^2l+g^2n+2bgkx,\\
+(T_{\epsilon,z})_{01}&=ab l+bg n+k(ag+b^2)x+i k(ag-b^2)y.
+\end{aligned}
+$$
+Using $y^2=1-x^2$, the squared trace norm is a quadratic in $x$ whenever the determinant of the residual is negative. The boundary determinant is uniformly negative on the compact circle for the fixed parameters, and the canceled finite-reference formula gives uniform convergence over that circle. The three coefficients converge to those of $Q$, so the nonzero curvature sign is preserved for sufficiently small $\epsilon$. The same concavity or chord proof then gives the exact finite optimizer in its indicated phase class.
+
+For $p=1/4$, $m=3/5$, $d=\beta=5/3$ and $u=1/3$, the source is faithful and
+$$
+Q(x)=x^2/100+x/125+4627/22500,\qquad D=4591/562500>0.
+$$
+The antipodal law strictly improves the residual at the same retained pair and the same entropy loss. This strict comparison also holds on the actual faithful finite inputs for sufficiently small positive $\epsilon$ by convergence, and the finite interval replay at $\epsilon=10^{-6}$ certifies it directly. The optimal equal-prior error when each source is tested against its recomputed ordinary return is $1/2-e_\epsilon/4$. It is strictly smaller for the antipodal law in this fixture. This two-phase characterization sharpens the general three-phase extremization of §1077 for the real-coherence boundary. The sharp all-tilt coefficient for the antipodal branch and the general complex-coherence extremization remain open.
+
+For real coherence the antipodal branch also has a uniform coefficient strictly below six. Set $w=1-1/d$ and $\ell=\log d^2$. At $u=0$, each branch residual is $p(|0\rangle\langle0|-v_zv_z^*)$ with $v_z=(1,\beta(1-m\bar z))^{\mathsf T}/d$. Its norm is $p\sqrt{(1+\|v_z\|^2)^2-4/d^2}$. The square root here is concave in $\|v_z\|^2$, and $\mathbb E\|v_z\|^2=1$. Consequently the averaged diagonal-source residual is at most $2p\sqrt\alpha$.
+
+For an antipodal phase let $g_z=1-mz$. Then $z-m=zg_z$ and $1-mz/d=w+g_z/d$. The boundary residual difference between the source with coherence $u$ and its diagonal source has norm
+$$
+2|u|\sqrt{(w+g_z/d)^2+(\beta m g_z/d)^2}
+\le 2|u|\left(w+\frac{g_z}{d}\sqrt{1+\beta^2m^2}\right).
+$$
+Average using $\mathbb E g_z=s$ and $s(1+\beta^2m^2)\le d^2$. Including the diagonal part gives $e_{\mathrm{anti}}/2\le p\sqrt\alpha+|u|w+|u|\sqrt s$.
+
+Source positivity and $\ell\ge\alpha+2w^2$ yield
+$$
+p\sqrt\alpha+|u|w\le\sqrt{p\ell}\sqrt{(1+p)/2}.
+$$
+Together with $C_m(u)\ge 2s h(r)u^2$ for $r=\sqrt{(2p-1)^2+4m^2u^2}$, Cauchy–Schwarz gives
+$$
+e_{\mathrm{anti}}^2\le(2+2p+2/h(r))\Delta_0
+\le(3+r+2/h(r))\Delta_0.
+$$
+The fair coefficient is at most the same expression since $2+2r\le 3+r$. The exact phase extremization therefore gives, for every real-coherence phase law,
+$$
+e_0^2\le K_{\mathbb R}\Delta_0,\qquad
+K_{\mathbb R}=\max_{0\le r\le1}\bigl(3+r+2/h(r)\bigr)<6 .
+$$
+An explicit bound is $K_{\mathbb R}\le 11/2$. Indeed $h(r)\ge1+r^2/3$ and $\tfrac{11}{2}-[3+r+6/(3+r^2)]$ has numerator $(1-r)(r^2-3r/2+3/2)\ge0$ over denominator $3+r^2$. The finite-loss transfer estimates above are uniform in the phase law because the reference expansion only uses its mean and the canceled recovery formula is uniform on the unit circle. Thus the same sufficient small-reference criterion controls these actual real-coherence experiments with coefficient $K_{\mathbb R}$. The optimal coefficient across phase laws lies between the fair coefficient $K_*$ and this upper bound. Both original marginals remain the actual marginals of each particular law.
+
+The unrestricted coefficient-six question $C(2)=6$ remains open.
+
+## 追加锚（本行以下为增补区）

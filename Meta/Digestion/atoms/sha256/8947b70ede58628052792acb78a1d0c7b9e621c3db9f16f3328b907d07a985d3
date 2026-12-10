@@ -1,0 +1,35 @@
+**Corollary 1096.4 (Arbitrary phase laws in an opposite-coherence sector).** Assume $0\le\beta\le1$ and $c$ is real with $c\le0$. Replace the fair law by any finite law $\pi=\sum_j\pi_j\delta_{z_j}$ with $\pi_j>0$, $|z_j|=1$, and $\sum_j\pi_jz_j=m$. Use the original phases to define the actual source, reference, return, and boundary residual by the corresponding weighted direct sums. Then
+
+$$
+e_0(\pi)=\sum_j\pi_j\|R_{z_j}\|_1\le e_0(\text{fair}),\qquad
+e_0(\pi)^2\le K_*\Delta_0.
+$$
+
+The constant is sharp over this larger sector. The conclusion allows any finite number of phases.
+
+*Proof.* For real $c$, (1096.2) and (1096.3) show that the branch norm depends only on $x=\operatorname{Re}z$ and equals $\sqrt{q_0+q_1x+q_2x^2}$. One explicit expansion is
+
+$$
+\begin{aligned}
+L&=2m(\beta c/d-p\beta^2/d^2),& a_0&=2p\alpha-mL,\\
+b_0&=c-p\beta/d^2,& c_0&=m(p\beta/d^2-c/d),\\
+q_0&=a_0^2+4(b_0^2+c_0^2),&q_1&=2a_0L+8b_0c_0,\qquad q_2=L^2.
+\end{aligned}
+$$
+
+Using $d^2=1+(1-m^2)\beta^2$ gives
+
+$$
+q_2=\frac{4\beta^2m^2(\beta p-dc)^2}{d^4},
+$$
+
+$$
+4q_0q_2-q_1^2
+=-\frac{64m^2(\beta p-dc)^2}{d^6}
+\bigl[\beta^2p^2-2\beta pc+J_c c^2\bigr],\qquad
+J_c=d^2(1-\beta^2)+\beta^2m^2(2d-1).
+\tag{1096.6}
+$$
+
+The sector assumptions make $J_c$ and the bracket nonnegative. If $p\beta>0$, (1096.3) is strictly negative, so the branch norm is positive on $[-1,1]$. Its second derivative is $(4q_0q_2-q_1^2)/(4(q_0+q_1x+q_2x^2)^{3/2})$, which is nonpositive. Jensen's inequality, with $\mathbb E x=m$, proves the comparison. The fair branches have equal norm. At $\beta=0$ the norm is $2|c|\sqrt{1+m^2-2mx}$, which is also concave. At $p=0$ it vanishes, and at $m=0$ it is constant. Theorem 1096.2 proves the bound, and the sharp family of Theorem 1096.3 lies in this sector. $\square$
+
