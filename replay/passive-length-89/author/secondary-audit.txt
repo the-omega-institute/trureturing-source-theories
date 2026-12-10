@@ -1,0 +1,73 @@
+Independent secondary ordinary audit — 11 December 2026
+
+1. one-dirichlet-scalar.txt: PASS with one physical loading correction.
+
+The exact scalar strengthening is valid for uv!=0 and u²!=v². The two
+asymmetric projected residues yield (u+vr)² and (v+ur)² with r of formal
+order one and nonzero leading coefficient, so no nonzero real polynomial
+relation can vanish after evaluating at r. In a mixed pole, evenness of the
+loads forces q_D(xi)=-1, all transverse exponents zero, and D=L0/2. The
+derivative ratio is F'_D/F'_L=(1+t)²/(2t)=r²/2. The third polynomial is
+(u+v)²(1+r²/2)/2. The determinant of all three coefficient rows is exactly
+3uv(u-v)(u+v)^3/2, nonzero under the hypotheses. This proves the required
+same-pole orientation separation, then longest-half peeling.
+
+The proposed subtraction P(u²+v²) is correct for the branch assembly after
+the leads are removed. If retaining the original physical leads with zero
+applied remote-tip currents, the tip temperature is (C/V) times its junction
+temperature. The required junction loading is therefore P+E-C²/V. The new
+Theorem 86.5 uses this corrected known subtraction and explicitly changes
+the controlled ports to the junctions. No single remote-tip scalar theorem
+is inferred. Generic 2D-shift grouped identification transfers to this scalar
+by the existing normalized-pair proof after the known term is subtracted.
+
+2. fixed-ground-calibration.txt: PASS on the stated positive fixed ground.
+
+For s<0, target H_s is decreasing across two fixed shifts by order |s| while
+all passive candidates are nondecreasing. For s>0, (L-gamma0)/x is
+nonincreasing, while (H_s-gamma0)/x increases across those shifts by
+s gamma0²(1/x0-1/x1)/2+O(s²). Fixed-shift local load inversion has bounds
+independent of all hidden coefficients and orders, so |s|<=C raw error.
+One exact shift is insufficient on a two-sided length neighbourhood: the
+opening affine hub mass matches whenever H_s(x)>gamma0; at the exceptional
+shift x=gamma0²/4 the reflection coefficient vanishes and the constant load
+matches every length. The matching all-shift linear lower pair keeps the
+load fixed and changes b only. Gaussian anchored testing has cost r^-2 by
+the same-history KL bound. All constants require gamma0>0; this must not be
+silently extended to fixed-zero-ground candidates.
+
+3. Optional zero-reference extension: PASS with candidate ground free >=0.
+
+Here H_s=2 sqrt(x) tanh(s sqrt(x)), H_s(0)=0, and the spectral measure is the
+same fixed infinite-support measure mu_0. Negative s gives a negative target
+against nonnegative candidates. Positive s uses the §85 positive divided
+difference, normalized-pole compactness and Radau/Gauss moment obstructions
+unchanged. Zero-ground quadrature attains the same uniform exponent; adding
+s^p produces a strictly positive ground without changing that order.
+
+Exact interpolation needs a new proof because gamma0>0 no longer supplies
+the free constant's positivity. Relative to the modified positive measure
+nu_s, the intercept error involves P0=product_{i!=0}(1+s²x_i u), of degree
+exactly one beyond quadrature exactness and with positive leading coefficient.
+Subtract that multiple of u*pi_k² for Radau or pi_k² for Gauss. The remaining
+polynomial is integrated exactly; the nodal polynomial vanishes at nodes and
+has positive integral. Thus gamma_s>0, including the k=0 rules. Counts and
+Gaussian testing exponents follow with one pair chosen before any seed.
+This permits zero ground at the reference and variable nonnegative candidate
+ground. It neither asserts fixed-zero-ground calibration nor changes the
+positive-ground assumptions of the global oriented uniqueness theorem.
+
+Disposition and verification
+
+The junction result is incorporated in unsubmitted section86.txt as 86.5,
+with the source/provenance and ordinary replay updated. The calibration
+theorems CG1–CG2 have full proofs in calibration-followup.txt and are held
+separately from the two scoped §86/§87 publications, as authorized. No
+unresolved secondary statement holds either completed primary result.
+
+check_secondary.py passed with SymPy 1.14.0: exact determinant, derivative/
+current ratios, an actual three-way scalar residue series, retained-lead
+subtraction, transported derivative/neutral shift, and both positive-ground
+interpolation rules in finite cases. secondary-exact-output.txt preserves
+the real successful output. The quantified conclusions rest on the ordinary
+written proof. The supplied Pro review covers none of these additions.

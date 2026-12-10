@@ -1,0 +1,18 @@
+{
+  "section": 89,
+  "author_input_sha256": {
+    "calibration-followup.txt": "a0d8aad1ef495db821d25548191a37822a812f717051d3cf99d5ef79ed2268f6",
+    "secondary-audit.txt": "ad181e72aa9942b9eba4b81b6c164606fdabae14ad75466a16a8c23b6bc60cb3",
+    "check_secondary.py": "cd3ae6721b44a6436753fc66cccd1240ec762b1fac5f3e43de184cf690530f84",
+    "fixed-ground-calibration.txt": "3a23fd55051ce5c46f37e9b76728e1b3d1cd783276c99093251ea1383984f8c1",
+    "one-dirichlet-scalar.txt": "bbe47a52589e2b7efa63a9d867c9fb8efeeb189494d6c38ad539c4e80876a39c"
+  },
+  "replay_scripts": [
+    "check_secondary.py"
+  ],
+  "authorship": "Research-line original inputs retained byte-for-byte; Codex native append preparation and ordinary intake audit.",
+  "scope": "Ordinary analytic proofs plus exact finite replay; no Lean/kernel certification or external original-priority claim.",
+  "native_draft_sha256": "1c11582284384653450a706fb81601e70674ba2c08293f8ac1c38e5dba4d9131",
+  "draft_edits": "CG1 and CG2 become Theorems 89.1 and 89.2; chapter/provenance headings, replay link and final append anchor supplied; proof bytes preserved.",
+  "review_scope": "Independent secondary ordinary Codex audit; supplied Pro review did not audit these additions."
+}
