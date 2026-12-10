@@ -1,0 +1,245 @@
+PUBLIC ANTECEDENT CHECK, 11 DECEMBER 2026
+Retrieved primary papers and one expressly identified textbook-style source. PDFs parsed in memory; no downloaded files remain.
+
+Knill and Laflamme, Theory of quantum error-correcting codes, Physical Review A 55, 900 (1997)
+https://arxiv.org/pdf/quant-ph/9604034
+PDF SHA256 756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950
+PDF pages 34
+PDF page 13; exact extracted term 'Theorem 3.2'
+ has proved
+the most useful so far for ﬁnding good codes by systematic sea rches such as
+that in [15] or by exploiting linear techniques from the clas sical theory of
+error-correcting codes [12, 13].
+Theorem 3.2 The code C can be extended to an A-correcting code iﬀ for
+all basis elements |iL⟩, |jL⟩(i ⁄=j) and operators Aa, Ab in A
+⟨iL|A†
+aAb|iL⟩ = ⟨jL|A†
+aAb|jL⟩ (19)
+and
+⟨iL|A†
+aAb|jL⟩ = 0 . (20)
+These conditions are more general than the ones given in [22] which
+are suﬃcient but not necessary. Since they are independent o f a recovery
+operator, we can deﬁne an A-correcting code as one which satisﬁes Eq.(19)
+and Eq.(20) for any one (and therefore every) basis of the cod e.
+13
+
+Hostens, Dehaene and De Moor, Stabilizer states and Clifford operations for systems of arbitrary dimensions and modular arithmetic, Physical Review A 71, 042315 (2005)
+https://arxiv.org/pdf/quant-ph/0408190
+PDF SHA256 b48cf81d89050ccf9372d5be713c098088fd3a0d371e9be2a9901d09ef07c831
+PDF pages 11
+PDF page 1; exact extracted term 'arbitrary dimension'
+or
+Katholieke Universiteit Leuven, ESAT-SCD, Belgium
+(Dated: October 23, 2018)
+We describe generalizations of the Pauli group, the Cliﬀord group and stabilizer states for qudits
+in a Hilbert space of arbitrary dimension d. We examine a link with modular arithmetic, which
+yields an eﬃcient way of representing the Pauli group and the Cliﬀord group with matrices over
+Zd. We further show how a Cliﬀord operation can be eﬃciently dec omposed into one and two-qudit
+operations. We also focus in detail on standard basis expans ions of stabilizer states.
+PACS numbers: 03.67.-a
+I. INTRODUCTION
+We study stabilizer states and Cliﬀord operations for
+systems built from qudits (systems with a d-dimensional
+Hilbert space). We work in a matrix framework using
+modular arithmetic, generalizing results for qubits from
+Ref. [1]. We put special emphasis on the less studied case
+where d is not prime.
+The stabilizer formalism has already proved to be use-
+ful in many applications such as quantum error correc-
+tion, entanglement distillation and quantum computa-
+tion [2, 3, 4, 5].
+The n-qud it generalized Pauli group and Cliﬀord
+group and the related concepts of stabilizer codes and
+states have been studied in various levels of detail in a
+number of papers [6, 7, 8, 9, 10, 11, 12, 13, 14, 15].
+Our motivation is not so much the study of stabilizer
+codes and their error correcting capacities, but the study
+of mathematically interesting states and operations that
+could play a role in quantum algorithms. Although it is
+well known that building quantum algorithms with sta-
+bilizer states and Cliﬀord operations only is not suﬃcient
+to disallow eﬃcient simulation on a classical computer,
+we think it is likely that the rich structure of this formal-
+ism will play a role in future quantum algorithms. Due
+to this focus, we pay attention to describing and realizing
+Cliﬀord operations in more detail than is usually needed
+for coding applications. (To specify a Cliﬀord operation
+”completely” (that is, up
+TERM NOT FOUND: nonprime
+PDF page 1; exact extracted term 'not prime'
+with a d-dimensional
+Hilbert space). We work in a matrix framework using
+modular arithmetic, generalizing results for qubits from
+Ref. [1]. We put special emphasis on the less studied case
+where d is not prime.
+The stabilizer formalism has already proved to be use-
+ful in many applications such as quantum error correc-
+tion, entanglement distillation and quantum computa-
+tion [2, 3, 4, 5].
+The n-qud it generalized Pauli group and Cliﬀord
+group and the related concepts of stabilizer codes and
+states have been studied in various levels of detail in a
+number of papers [6, 7, 8, 9, 10, 11, 12, 13, 14, 15].
+Our motivation is not so much the study of stabilizer
+codes and their error correcting capacities, but the study
+of mathematically interesting states and operations that
+could play a role in quantum algorithms. Although it is
+well known that building quantum algorithms with sta-
+bilizer states and Cliﬀord operations only is not suﬃcient
+to disallow eﬃcient simulation on a classical computer,
+we think it is likely that the rich structure of this formal-
+ism will play a role in future quantum algorithms. Due
+to this focus, we pay attention to describing and realizing
+Cliﬀord operations in more detail than is usually needed
+for coding applications. (To specify a Cliﬀord operation
+”completely” (that is, up to only a global phase), one has
+to specify the image under conjugation of 2 n independent
+Pauli operations including the resulting phase, whereas
+to realize an encoding operator for a k-dimenional code,
+only k images are needed and the phases are of minor
+importance.)
+Next to presenting known results in an often diﬀerent,
+and in our opinion practical language, we also present
+results not contained in the references above.
+We give a description of an n-qudit Cliﬀord operation
+by a 2 n × 2n matrix C with entries in Zd and a 2 n-
+∗Electronic address: erik.hostens@esat.kuleuven.ac.be
+dimensional vector h with entries in Z2d and derive nec-
+essary and suﬃcient conditions fo
+PDF page 1; exact extracted term 'modular arithmetic'
+arXiv:quant-ph/0408190v2  22 Feb 2005
+Stabilizer states and Cliﬀord operations for systems of arb itrary dimensions,
+and modular arithmetic.
+Erik Hostens, ∗ Jeroen Dehaene, and Bart De Moor
+Katholieke Universiteit Leuven, ESAT-SCD, Belgium
+(Dated: October 23, 2018)
+We describe generalizations of the Pauli group, the Cliﬀord group and stabilizer states for qudits
+in a Hilbert space of arbitrary dimension d. We examine a link with modular arithmetic, which
+yields an eﬃcient way of representing the Pauli group and the Cliﬀord group with matrices over
+Zd. We further show how a Cliﬀord operation can be eﬃciently dec omposed into one and two-qudit
+operations. We also focus in detail on standard basis expans ions of stabilizer states.
+PACS numbers: 03.67.-a
+I. INTRODUCTION
+We study stabilizer states and Cliﬀord operations for
+systems built from qudits (systems with a d-dimensional
+Hilbert space). We work in a matrix framework using
+modular arithmetic, generalizing results for qubits from
+Ref. [1]. We put special emphasis on the less studied case
+where d is not prime.
+The stabilizer formalism has already proved to be use-
+ful in many applications such as quantum error correc-
+tion, entanglement distillation and quantum computa-
+tion [2, 3, 4, 5].
+The n-qud it generalized Pauli group and Cliﬀord
+group and the related concepts of stabilizer codes and
+states have been studied in various levels of detail in a
+number of papers [6, 7, 8, 9, 10, 11, 12, 13, 14, 15].
+Our motivation is not so much the study of stabilizer
+codes and their error correcting capacities, but the study
+of mathematically interesting states and operations that
+could play a role in quantum algorithms. Although it is
+well known that building quantum algorithms with sta-
+bilizer states and Cliﬀord operations only is not suﬃcient
+to disallow eﬃcient simulation on a classical computer,
+we think it is likely that the rich structure of t
+
+Dennis, Kitaev, Landahl and Preskill, Topological quantum memory, Journal of Mathematical Physics 43, 4452 (2002)
+https://arxiv.org/pdf/quant-ph/0110143
+PDF SHA256 1be59bbc46ec6abd33b1e9bf0ad2e2a5ed905e03337a3f46d89ceaa4e984db59
+PDF pages 39
+PDF page 5; exact extracted term 'The distance d'
+g
+encoded operations ¯X1 and ¯X2, as shown in Fig 3.
+A Pauli operator acting on n qubits is said to have
+weightw if the identity I acts on n −w qubits and non-
+trivial Pauli matrices act on w qubits. The distance d
+of a stabilizer code is the weight of the minimal-weight
+Pauli operator that preserves the code subspace and acts
+nontrivially within the code subspace. If an encoded
+state is damaged by the action of a Pauli operator whose
+weight is less than half the code distance, then we can re-
+cover from the error successfully by applying the minimal
+weight Pauli operator that returns the damaged state to
+the code subspace (which can be determined by measur-
+ing the check operators). For a toric code, the distance
+5
+PDF page 5; exact extracted term 'homologically trivial'
+sor product of X’s acting on a cycle of the
+dual lattice.
+Cycles are of two distinct types. A 1-cycle is homo-
+logically trivial if it can be expressed as the boundary of
+a 2-chain (Fig. 2a). Thus, a homologically trivial cycle
+on our square lattice has an interior that can be “tiled”
+by plaquettes, and a product of Z’s acting on the links
+of the cycle can be expressed as a product of the en-
+closed plaquette operators. This operator is therefore a
+product of the check operators — it is contained in the
+code stabilizer and acts trivially on the code subspace.
+Similarly, a product of X’s acting on links that comprise
+a homologically trivial cycle of the dual lattice is also a
+product of check operators. Furthermore, any element of
+the stabilizer group of the toric code (any product of the
+generators) can be expressed as a product of Z’s acting
+on a homologically trivial cycle of the lattice times X’s
+acting on a homologically trivial cycle of the dual lattice.
+C
+(a) (b)
+C
+FIG. 2. Cycles on the lattice. ( a) A homologically trivial
+cycle bounds a region that can be tiled by plaquettes. The
+corresponding tensor product of Z’s lies in the stabilizer of
+the toric code. ( b) A homologically nontrivial cycle is not
+a boundary. The corresponding tensor product of Z’s com-
+mutes with the stabilizer but is not contained in it. It is a
+logical operation that acts nontrivially in the code subspa ce.
+But a cycle could be homologically nontrivial, that is,
+not the boundary of anything (Fig. 2b). A product of Z’s
+corresponding to a nontrivial cycle commutes with the
+code stabilizer (because it is a cycle), but is not contained
+in the stabilizer (because the cycle is nontrivial). There-
+fore, while this operator preserves the code subspace, it
+acts nontrivially on encoded quantum information. As-
+sociated with the two fundamental nontrivial cycles of
+the torus, then, are the encoded operations ¯Z1 and ¯Z2
+acting on the two encoded qubits. Associated with the
+two dual cycles of the 
+
+Guruswami, Introduction to coding theory, lecture 1, January 2010 (expository notes, not a research-priority source)
+https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf
+PDF SHA256 9948552eeea3d451644cb0c5196a18f391ab197c0c23cd06b476e0350b1d0df8
+PDF pages 11
+PDF page 5; exact extracted term 'symbol erasures'
+1. C has minimum distance 2t + 1.
+2. C can be used to correct all t symbol errors.
+3. C can be used to detect all 2t symbol errors.
+4. C can be used to correct all 2t symbol erasures. (In the erasure model, some symbols are
+erased and the rest are intact, and we know the locations of the erasures. The goal is to
+ﬁll in the values of the erased positions, using the values of the unerased positions and the
+redundancy of the code.)
+3 Linear codes
+A general code might have no structure and not admit any representation other than listing the
+entire codebook. We now focus on an important subclass of codes with additional structure called
+linear codes. Many of the important and widely used codes are linear.
+Linear codes are deﬁned over alphabets Σ which are ﬁnite ﬁelds. Throughout, we will denote by Fq
+the ﬁnite ﬁeld with q elements, where q is a prime power. (Later on in the course, it is valuable to
+have a good grasp of the basic properties of ﬁnite ﬁelds and ﬁeld extensions. For now, we can safely
+think of q as a prime, in which case Fq is just {0, 1,...,q − 1} with addition and multiplication
+deﬁned modulo q.)
+Deﬁnition 7 (Linear code) If Σ is a ﬁeld and C⊂ Σn is a subspace of Σn then C is said to be
+a linear code.
+AsC is a subspace, there exists a basis c1,c 2,...,c k wherek is the dimension of the subspace. Any
+codeword can be expressed as the linear combination of these basis vectors. We can write these
+vectors in matrix form as the columns of an×k matrix. Such a matrix is called a generator matrix.
+Deﬁnition 8 (Generator matrix and encoding) LetC⊆ Fn
+q be a linear code of dimension k.
+A matrix G∈ Fn×k
+q is said to be a generator matrix for C if its k columns span C.
+The generator matrix G provides a way to encode a message x∈ Fk
+q (thought of as a column vector)
+as the codeword Gx∈ C⊆ Fn
+q . Thus a linear code has an encoding map E : Fk
+q→ Fn
+q which is a
+linear transformation x→Gx.
+Comment: Many coding texts deﬁne the “transpose” v

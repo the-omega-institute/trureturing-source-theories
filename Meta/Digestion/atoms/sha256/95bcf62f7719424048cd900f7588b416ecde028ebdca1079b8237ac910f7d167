@@ -1,0 +1,13 @@
+## 56. Shared-edge recovery at every fixed stretch: capped allocation and ambient CSS separation
+
+This section extends the joint-detour fixed theorem of the main volume
+from stretch tied to substitution budget to an independently fixed stretch.
+It also separates two actual ambient realizations with the same abstract
+Smith and whole-mask CSS data. The scalar and conditional adaptive results
+of §§44–55 keep their original targets and attributions.
+The supplied research manuscript is preserved verbatim in
+[the author bundle](../../../replay/smith-fixed-stretch-56/author/proof.txt),
+with its [antecedent extracts](../../../replay/smith-fixed-stretch-56/author/antecedents.txt).
+The present append supplies an independently audited, self-contained statement
+and proof; it makes no claim of external priority or Lean acceptance.
+

@@ -1,0 +1,21 @@
+{
+  "author_original_directory": "finite-petz-breadth-dec11/smith",
+  "research_source_pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+  "authorship": "Original theorem, proof and author replay: Smith research task in this wave. Independently reconstructed editorial append, mathematical audit and check_independent.py: Smith delivery task. No external priority asserted.",
+  "license": "Original artifacts retain their provenance without a new license override; repository source license applies to the added editorial material.",
+  "original_artifacts_sha256": {
+    "author/antecedents.txt": "d40e48924732c86d6e2affcd59cbb8face87a62733c9d695d0711f1873f29af0",
+    "author/proof.txt": "27af5f811c27ba39f7d01de76a6cd296fe8464a3d6466daefdf18cae6ca7bdcb",
+    "author/receipt.txt": "c4cd8a0d88c09386d4b146c6a1fdd0dfce5b008827f4b776dae25749b1de6c69",
+    "author/replay.py": "bc9c4a0f3070660c15c1a11a1293b171c4be7b75bdc4e21dd3e21052959b3fa6",
+    "author/replay_launch_failure.txt": "f9fe760baff8594e628c088aab85e5910c49f54f5d9cbd3d4faabb34f47848d0",
+    "author/replay_result.json": "761968731b7cf0839dc9757738d83123beb60d4496f9f6a450886a7d951054d6"
+  },
+  "replay_sha256": {
+    "check_independent.py": "6bd979dc16f1e0ac0141d5033aae8a3a0a89ae74c3a3a6d04e7294022b74ce6f",
+    "independent-output.json": "d835e386918a0bbc414d0ca85d2c948c8bdaf1cf3bc98fbe90e64a37fdadf785",
+    "independent-review.txt": "f7a9ddb5c9faf4928620dcfbdf3d4854b5ee2e3e1527b826a8ce3087caacb110"
+  },
+  "author_rerun_byte_identical": true,
+  "scope": "Finite exact replays support the complete arbitrary-parameter ordinary proofs. No Lean/kernel/frozen acceptance; no preserved A5 or bounded check-weight assertion."
+}

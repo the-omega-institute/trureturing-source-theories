@@ -1,0 +1,16 @@
+Initial replay launch, before the one completed replay; exit status 1.
+The system Python has no int.bit_count. The launch reached the binary
+group replay after the allocation and literal-circuit checks, then failed
+at its first use of that runtime method. No mathematical assertion failed.
+The same bounded replay was resumed from a fresh process after replacing
+the two population-count calls by bin(integer).count('1'). No test scope
+or theorem was changed. This file preserves the actual technical boundary.
+
+Traceback (most recent call last):
+  File "replay.py", line 406, in <module>
+    if __name__=='__main__':main()
+  File "replay.py", line 395, in main
+    'complete_binary_replay':binary_group_replay(),
+  File "replay.py", line 158, in binary_group_replay
+    live=[t for t,c in codes if ((received^c)&full).bit_count()<=6]
+AttributeError: 'int' object has no attribute 'bit_count'

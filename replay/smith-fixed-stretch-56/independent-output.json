@@ -1,0 +1,150 @@
+{
+  "actual_ambient": [
+    {
+      "actual_integer_smith_factors": [
+        2,
+        2
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 1,
+      "edges": 2613,
+      "euclidean_row_operations": 0,
+      "full_response_off_mask": 0,
+      "k": 1,
+      "model": "D",
+      "p": 2,
+      "source_circuit_integral_orders": [
+        2,
+        2
+      ],
+      "triangles": 1990,
+      "unit_pivots": 1988,
+      "vertices": 624
+    },
+    {
+      "actual_integer_smith_factors": [
+        2,
+        2
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 2,
+      "edges": 2733,
+      "euclidean_row_operations": 0,
+      "full_response_off_mask": 0,
+      "k": 1,
+      "model": "A",
+      "p": 2,
+      "source_circuit_integral_orders": [
+        2,
+        1
+      ],
+      "triangles": 2080,
+      "unit_pivots": 2078,
+      "vertices": 654
+    },
+    {
+      "actual_integer_smith_factors": [
+        4,
+        4
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 1,
+      "edges": 2901,
+      "euclidean_row_operations": 0,
+      "full_response_off_mask": 4,
+      "k": 2,
+      "model": "D",
+      "p": 2,
+      "source_circuit_integral_orders": [
+        2,
+        2
+      ],
+      "triangles": 2206,
+      "unit_pivots": 2204,
+      "vertices": 696
+    },
+    {
+      "actual_integer_smith_factors": [
+        4,
+        4
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 2,
+      "edges": 3141,
+      "euclidean_row_operations": 0,
+      "full_response_off_mask": 4,
+      "k": 2,
+      "model": "A",
+      "p": 2,
+      "source_circuit_integral_orders": [
+        2,
+        1
+      ],
+      "triangles": 2386,
+      "unit_pivots": 2384,
+      "vertices": 756
+    },
+    {
+      "actual_integer_smith_factors": [
+        9,
+        9
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 1,
+      "edges": 3333,
+      "euclidean_row_operations": 0,
+      "full_response_off_mask": 4,
+      "k": 2,
+      "model": "D",
+      "p": 3,
+      "source_circuit_integral_orders": [
+        3,
+        3
+      ],
+      "triangles": 2530,
+      "unit_pivots": 2528,
+      "vertices": 804
+    },
+    {
+      "actual_integer_smith_factors": [
+        9,
+        9
+      ],
+      "actual_mask_supported_X_field_dimension": 0,
+      "connector_integral_order": 3,
+      "edges": 3693,
+      "euclidean_row_operations": 4,
+      "full_response_off_mask": 4,
+      "k": 2,
+      "model": "A",
+      "p": 3,
+      "source_circuit_integral_orders": [
+        3,
+        1
+      ],
+      "triangles": 2800,
+      "unit_pivots": 2798,
+      "vertices": 894
+    }
+  ],
+  "coefficient_tower": {
+    "character_normalization_checked": true,
+    "prime_power_cases": 60
+  },
+  "decoder": {
+    "mixed_K4": true,
+    "moduli": [
+      2,
+      3,
+      4
+    ],
+    "physical_decoder_words": 3711
+  },
+  "optimization": {
+    "branch_quotient_hyperplane_cases": 875,
+    "capped_cases": 1110,
+    "hyperplane_cases": 324
+  },
+  "scope": "Independent bounded exact checks; arbitrary parameters follow from manuscript proofs.",
+  "status": "PASS"
+}

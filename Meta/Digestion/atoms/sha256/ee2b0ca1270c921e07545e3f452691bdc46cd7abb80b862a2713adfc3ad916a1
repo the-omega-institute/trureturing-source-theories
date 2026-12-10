@@ -1,0 +1,91 @@
+**Theorem 56.3 (Identical abstract Smith and whole-mask CSS towers).**
+For every prime $p$ and integer $k\ge1$ put $n=p^k$, $c=p^{k-1}$.
+There are finite simplicial complexes $X_D,X_A$ containing exactly the
+same physical mask $G$ such that
+
+$$
+H_1(X_D;\mathbb Z)=H_1(X_A;\mathbb Z)=(\mathbb Z/n)^2,
+\qquad i_{D*}[z]=c(x,y),\quad i_{A*}[z]=c(H,x).
+$$
+
+Their nonunit integral Smith factors are $n,n$ and their abstract
+mask inclusions agree after a unimodular domain change, with image
+$(c\mathbb Z/n)^2$ and cokernel $(\mathbb Z/c)^2$.
+Put a cyclic $q=p^a$ dimensional qudit on every actual ambient edge,
+for every $a\ge1$, with vertex coboundary X checks and actual triangle
+boundary Z checks. Both codes have dimension $p^{2\min(k,a)}$.
+The mask-supported logical Z group is zero for $a<k$ and $(\mathbb Z/p)^2$
+for $a\ge k$; its logical X group is zero for every $a$.
+Erasure of the entire mask is therefore correctable exactly when $a<k$.
+Nevertheless, erasure of the identical $2s+1$ coordinates of a single
+upper $U-P$ connector is correctable in $X_D$ and uncorrectable in
+$X_A$ whenever $a\ge k$.
+
+Proof. The maps $f_D=(x,y)$ and $f_A=(H,x)$ from the integral mask
+cycle lattice to $\mathbb Z^2$ are onto. Two P-only source circuits
+give the standard basis for $f_D$. An upper row connector and the
+first P-only source circuit give it for $f_A$; these witnesses have zero verticals.
+The mask has cycle rank $b=3m+2$. Take its spanning-tree fundamental
+circuits $\gamma_j$, and extend the tree by a private anchor path
+to two disjoint off-mask three-edge survivor circles $u_1,u_2$.
+For either $f$ attach one word disc for each rim
+
+$$
+\gamma_j u_1^{-cf(\gamma_j)_1}u_2^{-cf(\gamma_j)_2},
+$$
+
+and attach two more for $u_i^n$. Base all walks along the tree.
+To realize this by actual simplices, first take a triangulated graph
+cylinder and place each rim at its own positive height. For a rim
+walk $(v_j)_{j\bmod\ell}$ introduce private occurrence vertices $z_j$,
+the triangles $(v_j,v_{j+1},z_{j+1})$ and $(v_j,z_{j+1},z_j)$,
+and a fan triangulation of the private polygon $(z_j)$.
+Adjacent rim vertices differ and $\ell\ge3$; repeated rim vertices
+and edges at different occurrences cause no duplicate simplex because
+the occurrence vertices are private. This is a disc with its boundary
+attached by the specified walk. Its interior is embedded.
+The bottom mask, including each single vertical, is unchanged.
+The cylinder retracts to the extended graph, and the relative attachment
+sequence gives exactly one rim relation per disc on first homology.
+Every $\gamma_j$ relation has its own unit pivot. Eliminate them;
+the only remaining relations are $nu_1=nu_2=0$. This proves the stated
+homology and actual inclusion maps. Since each $f$ is onto a free group,
+it splits integrally and has primitive rank two, proving the abstract
+inclusion assertion. These domain identifications do not preserve supports.
+No equality of the two ambient boundary matrices, mixed $A_5$ representation,
+bounded check weight, or efficient direct-power construction is asserted.
+
+Let $g=p^{\min(k,a)}$. Since $H_0(X;\mathbb Z)=\mathbb Z$ is free,
+the coefficient exact sequence gives $H_1(X;\mathbb Z/q)=(\mathbb Z/g)^2$.
+Writing $B_1,B_2$ for actual integer boundaries, $B_1B_2=0$ proves check
+commutation. The projector rank is
+
+$$
+\frac{q^{|E(X)|}}{|\operatorname{im}B_1^T|\,|\operatorname{im}B_2|}
+=\frac{|\ker B_1|}{|\operatorname{im}B_2|}=g^2.
+$$
+
+Equality of the image sizes of $B_1$ and $B_1^T$ follows from integer
+Smith form or finite character duality; $\mathbb Z/p^a$ is not treated
+as a field. Mask-supported cycles lift integrally and have logical
+class $cf(z)\in(\mathbb Z/g)^2$, giving the asserted Z group.
+A mask-supported ambient cocycle vanishes on both off-mask survivor
+circles, which generate integral first homology. Its Hom class is zero;
+the degree-one universal-coefficient theorem has no Ext term since
+$H_0$ is free. Thus it is an ambient coboundary. This also holds on
+every subset of the mask and proves the X assertion.
+
+Cyclic generalized Paulis span the full operator algebra. A Pauli
+not centralizing the checks has zero code compression by conjugation.
+A centralizing Pauli is scalar exactly when its homological and
+cohomological logical classes vanish. For a nonzero Z class a character
+of $(\mathbb Z/g)^2$ in $\mathbb Z/q$ detects it and gives an X logical
+with nontrivial commutation phase. In particular a generator character
+has value $q/g$, not necessarily one, on a survivor.
+Knill–Laflamme scalar compression therefore proves the whole-mask claim
+in every cyclic prime-power dimension, including $p=2,k=1$.
+Finally a cycle supported on the upper connector is a multiple of it.
+It has $(x,y)=(0,0)$ and $(H,x)=(1,0)$ for the unit multiple.
+Its X logical group is already zero. Its class is zero in $X_D$ and
+nonzero of order $p$ in $X_A$ for $a\ge k$, proving the proper-subset separation.
+

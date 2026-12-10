@@ -1,0 +1,51 @@
+### 56.1. Original coordinates, coefficient rings and static words
+
+Fix integers $s\ge1$, $r_1,r_2\ge2$ and a finite source theta whose
+three internally disjoint branches from $a$ to $b$ have lengths
+$(1,r_1,r_2)$. Attach any finite forest meeting the core only at its
+roots, with no new source cycle. Let $m$ count all source edges.
+Replace each row by private paths $(U,P,L,Q)$ of lengths
+$(s,s+1,s,s+1)$ in the upper, upper, lower and lower layers.
+Each source vertex has exactly one actual lower-to-upper vertical.
+Every original segment is a separate physical coordinate.
+Orient core rows from $a$ to $b$ and write $D$ for head-positive
+source incidence. A mask circulation is exactly a word satisfying
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+$$
+
+Leaf elimination gives zero forest totals and constant core branch
+totals $(x_0,x_1,x_2)=(-x-y,x,y)$. Put $H=\sum_f(U_f+Q_f)$.
+Every solution over $R=\mathbb Z/d$, $d\ge2$, lifts integrally:
+lift $x,y$, use these integral branch totals and zero forest totals,
+lift $U,P,L$ independently, and set $Q=T-U-P-L$, $V=-D(U+P)$.
+No division or saturation assertion over a finite ring is needed.
+
+Fix one finite ambient edge set. The integral input, an erasure set
+of size at most $e$, and a complete received word on its complement
+with at most $t$ substituted coordinates are fixed before any private
+seed. Honest off-mask input is zero. A query reads one fresh original
+coordinate, returning its fixed residue or the erasure flag $\bot$.
+Off-mask corruption consumes the same budgets. A fixed readout chooses
+its set before any replies. Here $t,e$ are arbitrary nonnegative integers.
+
+Two inputs with different targets and projected Hamming distance $L$
+share a legal queried transcript exactly when $L\le2t+e$.
+Necessity follows by deleting the at most $e$ flagged positions and
+using the triangle inequality. For sufficiency erase up to $e$
+differing positions and split the remaining at most $2t$ between two
+sets of size at most $t$, selecting the opposite candidate's replies
+on each part. Extend unqueried positions honestly separately for the
+two candidates. Both full instances are static. Consequently the
+required distance is $K=2t+e+1$.
+
+The targets below are $(x,y)\in R^2$, its reduction in
+$(\mathbb Z/r)^2$ for a fixed divisor $r>1$ of $d$, and the joint zero
+test of either pair. A mark $c(x,y)\in(\mathbb Z/n)^2$ of common order
+$r=n/\gcd(n,c)>1$ is equivalent to that quotient when $r\mid d$.
+Order-one marks are constant and require zero queries. If $r\nmid d$,
+zero and $d$ times a unit source circuit have the same entire residue
+word but different marks and zero statuses, so recovery is impossible
+even with no corruption. Raw integer totals are not finite-precision targets.
+
