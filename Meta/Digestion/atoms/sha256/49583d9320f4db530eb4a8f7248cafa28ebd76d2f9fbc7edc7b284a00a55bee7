@@ -1,0 +1,4 @@
+## 22. Exact renewal calibration, passive derivatives and the common cubic coefficient
+
+This section continues §§19–21 at Theory revision `877b20837965dd2edb045f4fc2e008fae88ac0ea`. Their physical experiment, original-arm constraints and source attributions are retained. The relevant inherited feedback bound is (20.5)–(20.6), of order $\alpha A_j^2[1+\log(1/A_j)]$; the earlier $\alpha\sqrt{A_j}$ bound is already superseded.
+

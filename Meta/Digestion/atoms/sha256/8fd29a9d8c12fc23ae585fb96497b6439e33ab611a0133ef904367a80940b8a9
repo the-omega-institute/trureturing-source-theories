@@ -1,0 +1,31 @@
+### 22.4. A nonzero coefficient and verification scope
+
+For $t=H^{-1}(as/2)$ and $Q=t+\sinh t$, direct differentiation gives
+
+$$
+f_a''(s)=\frac{a^2(1+\cosh t)^2}{8Q^3},\qquad
+f_a'''(s)=\frac{af_a''(s)}{2H'(t)}
+\left[2\tanh(t/2)-\frac{3(1+\cosh t)}Q\right],\qquad
+v_j'(s)=\frac{d_j}{c_j}\left[\frac{1+\cosh\ell_j(s)}{1+\cosh t_{d,j}(s)}\right]^2.
+\tag{22.14}
+$$
+
+At $U=1/2$, the exact rational series certificate in the research replay encloses the limiting quantities by
+$2.42<c<2.44$, $6.428<d<6.573$, $1.15<\ell<1.18$, $2.2<t_d<2.31$, $v>0.535$, $f_c''>1/4$, $v'<7/10$ and $f_c'''<0$. Both harmonics enter these bounds: with $\eta=2^{-L^2}\in(0.017,0.018)$, $c=1/2+2(1-\eta)^2$, while evaluation at $\sqrt{L\log2}\,x=\pi<3.27$ gives $d\ge13/2-4\eta$, and $|\cos|\le1$ gives $d\le13/2+4\eta+2\eta^2$. Positive exponential and logarithmic series with explicit geometric tails certify the stated rational enclosures. Both terms in (22.12) are negative, so
+
+$$
+T(1/2)<-\frac12\frac14\left(\frac7{200}\right)^2\frac3{10}
+=-\frac{147}{3200000}<-\frac1{25000}.
+\tag{22.15}
+$$
+
+Continuity in the exact row rates gives $T_j(1/2)<-1/25000$ eventually. Its numerical limit is approximately $-0.000274475234784700277$. Thus the common cubic coefficient can be nonzero; this is not a positive feedback-gap example, nor a general sign assertion for $T_j(U)$.
+
+The result is repo-derived from the local research packet `rotor-feedback-opportunity-scale/proof.txt`, with its `replay.py` and `terminal.txt`, independently audited against the immutable Theory pin above. The rotor model and its source credit remain those of the preceding manuscript's §6 and §§12–17. The new steps here are the exact-row exponential-tilt proxy, individual-law cancellation, transfer to every supporting price and passive derivative, and the common cubic coefficient. The optimizer and exponential renewal estimates are inherited from §21, not new existence claims.
+
+The equilibrium excess formula $\pi_F(dy)=\mathbb P(H>y)\,dy/\mathbb EH$ and, for $q>0$, its moment formula $\pi_F(Y^q)=\mathbb EH^{q+1}/[(q+1)\mathbb EH]$ are classical renewal results, applied here to bounded positive nonarithmetic heights; see W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, second edition, Wiley (1971), Chapter XI, on renewal theory. D. Blackwell, “A renewal theorem,” *Duke Mathematical Journal* **15** (1948), 145–150, [doi:10.1215/S0012-7094-48-01517-8](https://doi.org/10.1215/S0012-7094-48-01517-8), supplies the classical renewal-increment limit $U(x+h)-U(x)\to h/\mathbb EH$ for each fixed $h>0$ when the positive heights are nonarithmetic and have finite mean. These classical qualitative limits alone do not give row-uniform exponential error. The latter is supplied here by the explicit common residual-life minorization and contraction (21.14)–(21.15); strong Markov subtraction gives (21.25). In particular no uniform positive lower bound on the scaled increment drift is assumed: that drift tends to zero. No new renewal theorem or literature-priority claim is made.
+
+The original standard-library replay was run independently and passed. Its exact rational sign certificate and formal polynomial cubic identity are exact checks; its 72-digit two-mode envelope and asymmetric test-law checks are numerical consistency evidence. It neither computes the physical stationary excess laws or exact supporting prices nor simulates stopped-work chances. The analytic proof supplies that transfer. The independent audit also checks the fourth-order entropy polynomials and tilt algebra by rational Fourier and power-series arithmetic. No new Lean/kernel or official-acceptance claim is made.
+
+The feedback upper bound remains (20.6). The inner scale $\alpha=O(A_j^2L_{A_j})$, sharpness of its logarithm, and any positive feedback lower bound remain open. Both mean constraints remain inequalities for the four charged classes; the exact passive optimizer's equal means do not assert equality of both charged mean budgets. No deterministic-cap or pathwise-exposure result follows from this section.
+

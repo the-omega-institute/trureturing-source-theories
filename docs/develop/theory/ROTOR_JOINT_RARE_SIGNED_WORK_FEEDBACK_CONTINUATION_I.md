@@ -2841,3 +2841,197 @@ The source checkpoint reports nearby generic Lean stopping and drift results, to
 The inner feedback window $\alpha=O(A_j^2\log(1/A_j))$, sharpness of the logarithm and positive feedback lower bounds remain open. Equation (21.35) alone gives a vanishing $A_j^2$-normalized secant for coalescing exposures. An $\alpha_j^2$ normalization at $\alpha_j=o(A_j)$ requires further control. The present theorem resolves the common quadratic value at $\alpha_j\sim kA_j$ with exact finite-row centering and all physical constraints.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Exact renewal calibration, passive derivatives and the common cubic coefficient
+
+This section continues §§19–21 at Theory revision `877b20837965dd2edb045f4fc2e008fae88ac0ea`. Their physical experiment, original-arm constraints and source attributions are retained. The relevant inherited feedback bound is (20.5)–(20.6), of order $\alpha A_j^2[1+\log(1/A_j)]$; the earlier $\alpha\sqrt{A_j}$ bound is already superseded.
+
+### 22.1. Scope and exact passive statement
+
+Use exactly the parameters, both finite-row harmonics and common physical charge $q=x^2$ of (20.1). Put $A=A_j$, $w=A^2$, $L_A=1+\log(1/A)$, $c=c_j$ and $d=d_j$. All $f_{c,j},f_{d,j},\ell_j,\lambda_j,v_j,C_j,u_j,B_j$ retain (20.3)–(20.4); $R_j(s)=R_j(s,s)$ is the exact passive two-cap value. For each original arm $h=0,1$, admissibility means
+
+$$
+\mathbb E_h(w\tau)\le U,\qquad \mathbb E_h\tau<\infty,\qquad
+\mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i\le\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\tag{22.1}
+$$
+
+A superscript $=$ imposes both actual chance equalities, retaining both mean inequalities. Purchases precede fresh runs; kicks may use the purchased run's actual first wrapped window; stopping follows completed runs and allows $\tau=0$. Only wrapped positions, the independent seed and acquired length are observed. The arm is fixed, momentum and work remain latent, every later signed cancellation is included, and reset energy stays outside the impulse account. In $\mathcal I_j$ the seed prescribes the whole infinite action schedule; acquisition and decoding remain adaptive. No deterministic cap or exponential stopping moment is imposed.
+
+Let $\pi_j^+$ be the stationary excess law of the walk $X_j/A$ under arm $1$, and $\pi_j^-$ that of $-X_j/A$ under arm $0$, as constructed in (21.13)–(21.15). Set $\chi_{\pm,j}=\operatorname{Var}_{\pi_j^\pm}Y$. Retain the distinct exact-row coefficients $\beta_{h,j}$ of (21.9)–(21.11), including both diagonal attenuations, and define
+
+$$
+\mathcal E_j(s)=\frac{\lambda_j(s)}{2c_j}(\chi_{+,j}+\chi_{-,j})
+-\frac{\lambda_j(s)s}{c_j}(\beta_{0,j}+\beta_{1,j}).
+\tag{22.2}
+$$
+
+**Theorem 22.1 (Every-price calibration and passive derivative correction).** For every compact interval $I\subset(0,\infty)$, there are $j_I,K_I$ such that, for every $j\ge j_I$, $s,t\in I$, every $(-\mu_0,-\mu_1)\in\partial R_j(s,s)$ and every scalar $g\in\partial R_j(s)$,
+
+$$
+\begin{aligned}
+\max_{h=0,1}|2\mu_h-\lambda_j(s)|&\le K_I A^2,\\
+|R_j(s)-f_{c,j}(s)-w\mathcal E_j(s)|&\le K_I A^3,\\
+|g-f_{c,j}'(s)-w\mathcal E_j'(s)|&\le K_I A^3,\\
+|e_j(t)-e_j(s)-w[\mathcal E_j(t)-\mathcal E_j(s)]|
+&\le K_I A^3|t-s|,\qquad e_j=R_j-f_{c,j}.
+\end{aligned}
+\tag{22.3}
+$$
+
+In particular $|g-f_{c,j}'(s)|\le K_I A^2$ and $|e_j(t)-e_j(s)|\le K_I A^2|t-s|$, without a row-dependent lower bound on $|t-s|$. Moreover $\mathcal E_j\to E$ in every fixed compact $C^m$ norm, where $E$ is (21.33). Thus $(g-f_{c,j}')/w\to E'$ uniformly over all the displayed scalar subgradients.
+
+### 22.2. A smooth proxy for actual physical exits
+
+We prove Theorem 22.1 using the full exact-row excess laws. For each sign put
+
+$$
+L_\pm=\pi_j^\pm(e^{-AY}),\quad h_\pm=-\log L_\pm,\quad
+m_\pm=\pi_j^\pm(Y),\quad n_\pm=\frac{\pi_j^\pm(Ye^{-AY})}{L_\pm},\quad
+\delta_h=\frac{D_{h,j}}w=\frac c2+\beta_{h,j}w+O(w^2).
+\tag{22.4}
+$$
+
+For an actual passive exit from $(-a,b)$ in a compact positive threshold set, write $Y_+,Y_-$ for the upper and lower scaled excesses. Equation (21.25) approximates their favorable-arm side expectations by the corresponding $\pi_j^\pm$ expectations with error $O(\|g\|_\infty\varepsilon_A)$, where $\varepsilon_A=e^{-\gamma_I/A}$. Stopped likelihood change of measure gives the exact identities
+
+$$
+\begin{aligned}
+\mathbb E_0[g(Y_+);\mathrm{upper}]&=e^{-b}\mathbb E_1[g(Y_+)e^{-AY_+};\mathrm{upper}],\\
+\mathbb E_1[g(Y_-);\mathrm{lower}]&=e^{-a}\mathbb E_0[g(Y_-)e^{-AY_-};\mathrm{lower}].
+\end{aligned}
+\tag{22.5}
+$$
+
+Define effective thresholds $\bar a=a+h_-$, $\bar b=b+h_+$, and set
+
+$$
+k_-=e^{-\bar a},\quad k_+=e^{-\bar b},\quad
+l=\frac{1-k_+}{1-k_+k_-},\quad u_*=\frac{1-k_-}{1-k_+k_-},\quad
+e_0=k_+u_*,\quad e_1=k_-l,\quad \bar r=\frac{e_0+e_1}2.
+\tag{22.6}
+$$
+
+The two likelihood normalizations give the actual four side probabilities as these expressions plus $O(\varepsilon_A)$. Signed Wald summation and (22.5) give the smooth proxy means
+
+$$
+\begin{aligned}
+\bar M_0&=\frac{(a+Am_-)l-(b+An_+)e_0}{\delta_0},\\
+\bar M_1&=\frac{(b+Am_+)u_*-(a+An_-)e_1}{\delta_1}.
+\end{aligned}
+\tag{22.7}
+$$
+
+The actual scaled means and risk differ from $(\bar M_0,\bar M_1)$ and $\bar r$ by $O_I(\varepsilon_A)$, uniformly over all these thresholds. This uses bounded test functions on $[0,4]$, not derivatives of a physical overshoot law. Both $\delta_h$ stay bounded below.
+
+For any probability law on $[0,4]$, with mean $m$ and variance $\chi$,
+
+$$
+-\log\mathbb Ee^{-AY}=Am-\tfrac12A^2\chi+O(A^3),\qquad
+\frac{\mathbb EYe^{-AY}}{\mathbb Ee^{-AY}}=m-A\chi+O(A^2).
+\tag{22.8}
+$$
+
+Consequently $Am_\pm-h_\pm=w\chi_{\pm,j}/2+O(A^3)$ and $An_\pm-h_\pm=-w\chi_{\pm,j}/2+O(A^3)$, separately for each exact law. Let $M_c$ be the ideal two-mean map (18.10), in effective thresholds. For every fixed $m$,
+$\|\bar M-M_c\|_{C^m}\le K_{I,m}w$. Here all rowwise excess constants are fixed; derivatives are only in the two thresholds. This establishes the cancellation without assuming physical arm reflection or equality of the two KL drifts.
+
+The uniformly invertible Jacobian (19.7) gives a local smooth inverse $\bar z_j$ near the diagonal exposure set. Put $\bar R_j(u_0,u_1)=\bar r(\bar z_j(u_0,u_1))$. The exact optimal exit of (21.22)–(21.24) has both means exactly $s$ and thresholds $\ell_j(s)+O(A)$. Its effective thresholds $z^*$ therefore obey
+
+$$
+z^*=\bar z_j(s,s)+O_I(\varepsilon_A),\qquad
+R_j(s)=\bar R_j(s,s)+O_I(\varepsilon_A).
+\tag{22.9}
+$$
+
+Take any exact supporting pair $\mu$. By exact duality, this optimal exit minimizes the priced objective. Comparison with every neighboring physical exit shows that $\bar r+\mu\cdot\bar M$ is minimized at $z^*$ up to $O_I(\varepsilon_A)$. Its second derivatives are uniformly bounded, using the inherited price-sum bound. Two-sided differences at displacement $\sqrt{\varepsilon_A}$ bound its gradient by $K_I\sqrt{\varepsilon_A}$. Inversion of $D\bar M$ yields
+$\mu_h=-\partial_{u_h}\bar R_j(s,s)+O_I(\sqrt{\varepsilon_A})$ for every supporting pair. The ideal partial derivatives are $-\lambda_j(s)/2$, and the proxy differs in $C^1$ by $O(w)$, proving the first line of (22.3).
+
+On a slightly enlarged exposure interval, (22.9) and convexity similarly trap every scalar subgradient between secants at displacement $\sqrt{\varepsilon_A}$. Hence
+$g=\frac d{ds}\bar R_j(s,s)+O_I(\sqrt{\varepsilon_A})$. No differentiability of the exact value is assumed.
+
+At effective thresholds $(\ell,\ell)$, let $q_*=q_0(\ell)$. The order-$w$ corrections to the ideal means are
+
+$$
+B_0=\frac{(1-q_*)\chi_{-,j}+q_*\chi_{+,j}-2s\beta_{0,j}}c,\qquad
+B_1=\frac{(1-q_*)\chi_{+,j}+q_*\chi_{-,j}-2s\beta_{1,j}}c.
+\tag{22.10}
+$$
+
+The ideal risk differential is $d\bar r=-(\lambda_j/2)(dM_{c,0}+dM_{c,1})$. Restoring both means to $s$ therefore changes risk by $w\lambda_j(B_0+B_1)/2=w\mathcal E_j(s)$. The remainder is $O_{C^m}(A^3)$ in effective thresholds and, by smooth inversion, in exposure. Equations (22.9) and the subgradient comparison prove the value and derivative lines of (22.3); exponential errors are smaller than every fixed power of $A$. Local absolute continuity of the finite convex value proves the last line by integration, even for arbitrarily small displacements.
+
+Finally (21.13)–(21.16) give $\chi_{+,j},\chi_{-,j}\to\chi$, and $\beta_{h,j}\to\beta_h$. Since $H'(\ell)(1+\cosh\ell)=\ell+\sinh\ell$, (22.2) converges in compact $C^m$ norms to exactly (21.33). This completes the proof. $\square$
+
+### 22.3. Uniform physical values and the cubic coefficient
+
+**Theorem 22.2 (Common cubic value with exact finite-row centering).** For every fixed $U>0$ there exist $j_0(U)$, $\alpha_0(U)>0$ and $K_U<\infty$ such that, for every $j\ge j_0(U)$ and every $0<\alpha\le\alpha_0(U)$, simultaneously for $\mathcal V_j\in\{\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}\}$,
+
+$$
+\left|R_j(U)-\mathcal V_j(U,\alpha)-\alpha C_j(U)+\alpha^2D_j(U)-\alpha^3T_j(U)\right|
+\le K_U[\alpha^4+\alpha A_j^2L_{A_j}],
+\tag{22.11}
+$$
+
+where $D_j=\tfrac12 f_{c,j}''(U)[U-v_j(U)]^2$ and
+
+$$
+T_j(U)=-\frac16 f_{c,j}'''(U)[U-v_j(U)]^3
+-\frac12 f_{c,j}''(U)[U-v_j(U)]^2[1-v_j'(U)].
+\tag{22.12}
+$$
+
+Dropping the bounded cubic term gives the quadratic remainder $K_U[\alpha^3+\alpha A_j^2L_{A_j}]$. All constants can be chosen locally uniformly in $U$. No lower bound on $\alpha/A_j$ or on $\alpha/A_j^2$ is required for these inequalities.
+
+**Proof.** The exact identity (20.37) and Theorem 22.1 give
+$R_j(U)-B_j=G_j+O_U(\alpha w)$, since $|u_j-U|\le K_U\alpha$ and $|e_j|\le K_Uw$. Applying (20.5) gives, for all four classes,
+$R_j(U)-\mathcal V_j=G_j+O_U(\alpha wL_A)$. There is no unmultiplied passive-baseline error.
+
+Keep the exact row rates fixed. Write $a(s)=s-v_j(s)$ and $k(s)=f_{c,j}''(s)$. Equal marginal prices and the exposure equation imply
+
+$$
+C_j'(s)=-k(s)a(s),\quad
+(u_j)_\alpha=\frac{a(u_j)}{1-\alpha+\alpha v_j'(u_j)},\quad
+(G_j)_\alpha=C_j(u_j),\quad
+(G_j)_{\alpha\alpha}=-\frac{k(u_j)a(u_j)^2}{1-\alpha+\alpha v_j'(u_j)}.
+\tag{22.13}
+$$
+
+At $\alpha=0$ the third derivative is
+$-f_{c,j}'''(U)a(U)^3-3f_{c,j}''(U)a(U)^2[1-v_j'(U)]$.
+The implicit allocation and all needed derivatives stay uniformly bounded on the fixed small-$\alpha$ interval. Taylor's theorem with a uniform fourth derivative bound proves (22.11)–(22.12). The physical converse and exact-chance attainment are precisely those of (20.24)–(20.33): four two-mean-calibrated fast exits, two passive-prefix single-kick corrections, and one passive branch. Their common seed weights solve both original-arm work chances exactly; each branch has finite armwise mean. Nothing in the present argument changes that construction or restricts the causal converse. $\square$
+
+For every positive sequence $\alpha_j\to0$, the quadratic asymptotic follows if $A_j^2L_{A_j}=o(\alpha_j)$, including powers $\alpha_j=A_j^r$ with $0<r<2$ and scales smaller than $A_j$. The cubic asymptotic with remainder $o(\alpha_j^3)$ follows if $A_j^2L_{A_j}=o(\alpha_j^2)$, including powers $0<r<1$. In the latter window both actual feedback gaps are $o(\alpha_j^3)$ by the inherited (20.6). These are sufficient windows. The uniform inequality still holds below them, where its error need not resolve a quadratic or cubic coefficient. The result is a joint asymptotic; it does not assert a cubic Taylor expansion of a physical optimum at each fixed row as $\alpha\downarrow0$.
+
+Replacing $C_j,D_j,T_j$ by their limiting coefficients costs the separate $O_U(\alpha L^{-2j})$ error of (18.35)–(18.37). For a limiting-coefficient cubic law it suffices additionally that $L^{-2j}=o(\alpha_j^2)$. The finite-row assertion needs no such comparison.
+
+### 22.4. A nonzero coefficient and verification scope
+
+For $t=H^{-1}(as/2)$ and $Q=t+\sinh t$, direct differentiation gives
+
+$$
+f_a''(s)=\frac{a^2(1+\cosh t)^2}{8Q^3},\qquad
+f_a'''(s)=\frac{af_a''(s)}{2H'(t)}
+\left[2\tanh(t/2)-\frac{3(1+\cosh t)}Q\right],\qquad
+v_j'(s)=\frac{d_j}{c_j}\left[\frac{1+\cosh\ell_j(s)}{1+\cosh t_{d,j}(s)}\right]^2.
+\tag{22.14}
+$$
+
+At $U=1/2$, the exact rational series certificate in the research replay encloses the limiting quantities by
+$2.42<c<2.44$, $6.428<d<6.573$, $1.15<\ell<1.18$, $2.2<t_d<2.31$, $v>0.535$, $f_c''>1/4$, $v'<7/10$ and $f_c'''<0$. Both harmonics enter these bounds: with $\eta=2^{-L^2}\in(0.017,0.018)$, $c=1/2+2(1-\eta)^2$, while evaluation at $\sqrt{L\log2}\,x=\pi<3.27$ gives $d\ge13/2-4\eta$, and $|\cos|\le1$ gives $d\le13/2+4\eta+2\eta^2$. Positive exponential and logarithmic series with explicit geometric tails certify the stated rational enclosures. Both terms in (22.12) are negative, so
+
+$$
+T(1/2)<-\frac12\frac14\left(\frac7{200}\right)^2\frac3{10}
+=-\frac{147}{3200000}<-\frac1{25000}.
+\tag{22.15}
+$$
+
+Continuity in the exact row rates gives $T_j(1/2)<-1/25000$ eventually. Its numerical limit is approximately $-0.000274475234784700277$. Thus the common cubic coefficient can be nonzero; this is not a positive feedback-gap example, nor a general sign assertion for $T_j(U)$.
+
+The result is repo-derived from the local research packet `rotor-feedback-opportunity-scale/proof.txt`, with its `replay.py` and `terminal.txt`, independently audited against the immutable Theory pin above. The rotor model and its source credit remain those of the preceding manuscript's §6 and §§12–17. The new steps here are the exact-row exponential-tilt proxy, individual-law cancellation, transfer to every supporting price and passive derivative, and the common cubic coefficient. The optimizer and exponential renewal estimates are inherited from §21, not new existence claims.
+
+The equilibrium excess formula $\pi_F(dy)=\mathbb P(H>y)\,dy/\mathbb EH$ and, for $q>0$, its moment formula $\pi_F(Y^q)=\mathbb EH^{q+1}/[(q+1)\mathbb EH]$ are classical renewal results, applied here to bounded positive nonarithmetic heights; see W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, second edition, Wiley (1971), Chapter XI, on renewal theory. D. Blackwell, “A renewal theorem,” *Duke Mathematical Journal* **15** (1948), 145–150, [doi:10.1215/S0012-7094-48-01517-8](https://doi.org/10.1215/S0012-7094-48-01517-8), supplies the classical renewal-increment limit $U(x+h)-U(x)\to h/\mathbb EH$ for each fixed $h>0$ when the positive heights are nonarithmetic and have finite mean. These classical qualitative limits alone do not give row-uniform exponential error. The latter is supplied here by the explicit common residual-life minorization and contraction (21.14)–(21.15); strong Markov subtraction gives (21.25). In particular no uniform positive lower bound on the scaled increment drift is assumed: that drift tends to zero. No new renewal theorem or literature-priority claim is made.
+
+The original standard-library replay was run independently and passed. Its exact rational sign certificate and formal polynomial cubic identity are exact checks; its 72-digit two-mode envelope and asymmetric test-law checks are numerical consistency evidence. It neither computes the physical stationary excess laws or exact supporting prices nor simulates stopped-work chances. The analytic proof supplies that transfer. The independent audit also checks the fourth-order entropy polynomials and tilt algebra by rational Fourier and power-series arithmetic. No new Lean/kernel or official-acceptance claim is made.
+
+The feedback upper bound remains (20.6). The inner scale $\alpha=O(A_j^2L_{A_j})$, sharpness of its logarithm, and any positive feedback lower bound remain open. Both mean constraints remain inequalities for the four charged classes; the exact passive optimizer's equal means do not assert equality of both charged mean budgets. No deterministic-cap or pathwise-exposure result follows from this section.
+
+## 追加锚（本行以下为增补区）

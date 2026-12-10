@@ -1,0 +1,21 @@
+### 22.1. Scope and exact passive statement
+
+Use exactly the parameters, both finite-row harmonics and common physical charge $q=x^2$ of (20.1). Put $A=A_j$, $w=A^2$, $L_A=1+\log(1/A)$, $c=c_j$ and $d=d_j$. All $f_{c,j},f_{d,j},\ell_j,\lambda_j,v_j,C_j,u_j,B_j$ retain (20.3)–(20.4); $R_j(s)=R_j(s,s)$ is the exact passive two-cap value. For each original arm $h=0,1$, admissibility means
+
+$$
+\mathbb E_h(w\tau)\le U,\qquad \mathbb E_h\tau<\infty,\qquad
+\mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i\le\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\tag{22.1}
+$$
+
+A superscript $=$ imposes both actual chance equalities, retaining both mean inequalities. Purchases precede fresh runs; kicks may use the purchased run's actual first wrapped window; stopping follows completed runs and allows $\tau=0$. Only wrapped positions, the independent seed and acquired length are observed. The arm is fixed, momentum and work remain latent, every later signed cancellation is included, and reset energy stays outside the impulse account. In $\mathcal I_j$ the seed prescribes the whole infinite action schedule; acquisition and decoding remain adaptive. No deterministic cap or exponential stopping moment is imposed.
+
+Let $\pi_j^+$ be the stationary excess law of the walk $X_j/A$ under arm $1$, and $\pi_j^-$ that of $-X_j/A$ under arm $0$, as constructed in (21.13)–(21.15). Set $\chi_{\pm,j}=\operatorname{Var}_{\pi_j^\pm}Y$. Retain the distinct exact-row coefficients $\beta_{h,j}$ of (21.9)–(21.11), including both diagonal attenuations, and define
+
+$$
+\mathcal E_j(s)=\frac{\lambda_j(s)}{2c_j}(\chi_{+,j}+\chi_{-,j})
+-\frac{\lambda_j(s)s}{c_j}(\beta_{0,j}+\beta_{1,j}).
+\tag{22.2}
+$$
+

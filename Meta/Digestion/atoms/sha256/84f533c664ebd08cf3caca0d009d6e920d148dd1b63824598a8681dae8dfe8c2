@@ -1,0 +1,15 @@
+**Theorem 22.1 (Every-price calibration and passive derivative correction).** For every compact interval $I\subset(0,\infty)$, there are $j_I,K_I$ such that, for every $j\ge j_I$, $s,t\in I$, every $(-\mu_0,-\mu_1)\in\partial R_j(s,s)$ and every scalar $g\in\partial R_j(s)$,
+
+$$
+\begin{aligned}
+\max_{h=0,1}|2\mu_h-\lambda_j(s)|&\le K_I A^2,\\
+|R_j(s)-f_{c,j}(s)-w\mathcal E_j(s)|&\le K_I A^3,\\
+|g-f_{c,j}'(s)-w\mathcal E_j'(s)|&\le K_I A^3,\\
+|e_j(t)-e_j(s)-w[\mathcal E_j(t)-\mathcal E_j(s)]|
+&\le K_I A^3|t-s|,\qquad e_j=R_j-f_{c,j}.
+\end{aligned}
+\tag{22.3}
+$$
+
+In particular $|g-f_{c,j}'(s)|\le K_I A^2$ and $|e_j(t)-e_j(s)|\le K_I A^2|t-s|$, without a row-dependent lower bound on $|t-s|$. Moreover $\mathcal E_j\to E$ in every fixed compact $C^m$ norm, where $E$ is (21.33). Thus $(g-f_{c,j}')/w\to E'$ uniformly over all the displayed scalar subgradients.
+
