@@ -1,0 +1,33 @@
+**命题 1102.2（忠实优化器转变的精确见证）。** Take
+
+$$
+\beta=24/7,\quad\varepsilon=25/7,\quad m=7/24,
+$$
+
+so that
+
+$$
+B=\frac1{50}\begin{pmatrix}25&24\\24&25\end{pmatrix},\quad
+Q=\frac1{50}\begin{pmatrix}25&7\\7&25\end{pmatrix},\quad
+\sqrt B=\frac1{\sqrt{50}}\begin{pmatrix}4&3\\3&4\end{pmatrix},\quad
+Q^{-1/2}=\frac5{24}\begin{pmatrix}7&-1\\-1&7\end{pmatrix}.
+$$
+
+For every $p$, $\Delta=\log(24/7)$, and with $r=2p-1$,
+
+$$
+q_0=\frac{166464r^2+362401}{331776},\quad q_1=-\frac{4375}{6912},\quad q_2=\frac{49}{576},
+$$
+
+$$
+D_{\rm curv}=\frac{49(17r-7)(17r+7)}{82944}.
+$$
+
+Therefore the fair optimizer is exact for $5/17\le p\le12/17$, and the antipodal optimizer is exact outside that interval. For $p=3/4$, the antipodal law has weights $31/48,17/48$ and
+
+$$
+E_{\max}=\frac{31\sqrt{222241}+17\sqrt{642241}}{27648}\approx1.02133779555.
+$$
+
+Its actual returned branch traces are $\operatorname{Tr}T_+=457/576$ and $\operatorname{Tr}T_-=793/576$; their original-weighted mean is one. The fair law has the same $A,Q,\Delta$ but a smaller residual. Thus the transition is a faithful finite-reference effect and does not reset the return environment weights.
+

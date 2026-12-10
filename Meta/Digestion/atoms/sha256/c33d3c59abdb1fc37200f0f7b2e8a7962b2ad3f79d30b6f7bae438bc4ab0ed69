@@ -1,0 +1,8 @@
+## 1103. Provenance, scope and verification
+
+**文献表态。** The exponential fidelity and tensor-power estimate is inherited from XVI §992.2 and XIX §1100. The source-independent two-value mechanism is inherited from XIX §1100. The exact diagonal-source mixed coefficient, its fixed-$p,m$ sharpness, the finite-phase quadratic optimizer, and the faithful fair/antipodal transition are the new assertions of this batch. The determinant-sign and circle-roof antecedents are attributed to XIX §1097.
+
+**产地。** The statements were derived from `proof.txt` in the finite-reference Petz research workspace, with the parent source read at commit `ccf08d36fd17c3e91da2ab34443f9536b2920239`. Exact rational identities, physical return matrices, branch traces, optimizer transitions, arbitrary-law checks, and high-precision sharpness checks are recorded in `validation.txt`; these are mathematical and numerical checks, not Lean acceptance.
+
+**本批不主张的。** No claim is made for nondiagonal sources, coherent source rotations, arbitrary environments, or the unrestricted ordinary-Petz coefficient outside this controlled-phase diagonal-source slice. No Lean compilation or formal theorem registration is claimed.
+
