@@ -1,0 +1,11 @@
+### 203.3. Publication provenance
+
+This append follows the exact published §202 in Theory PR #1149, merge
+`c70d209a2c945b8517626b9f229553e4a3eb7e16`. All preceding manuscript bytes and append anchors are retained.
+The independent audit and terminal validation are sealed in
+`q61-mixed-angle-review/delivery-manifest.json`; the original author proof
+and the ready append retain their recorded SHA-256 identities. Only the
+display-math delimiters were converted for this publication. The ordinary
+all-word proof and the exact half-interval certificate retain the scopes
+stated above; general weighted Q6.1 remains unresolved.
+

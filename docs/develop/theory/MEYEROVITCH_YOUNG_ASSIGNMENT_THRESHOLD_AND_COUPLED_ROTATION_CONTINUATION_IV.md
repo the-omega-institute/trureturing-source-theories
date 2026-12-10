@@ -2993,3 +2993,312 @@ all-word quantifiers. Exact finite replays corroborate its arithmetic and
 do not replace that proof. General Q6.1 and Q6.2 are not claimed solved.
 
 ## 追加锚（本行以下为增补区）
+
+## 203. Unequal-axis last-cut charts and an exact all-word negative-value family
+
+This ordinary mathematical append follows §202, whose sequential publication
+must finish before this draft is appended. It is prepared against Theory commit
+`932f45733072b5bcb6d5e967d68369e893883c43`, whose Continuation IV contains
+§§199–201. No preceding section is revised. Meyerovitch and Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+arXiv:2603.21449v1, supply the displayed offline game preceding equation (6)
+and Question 6.1: Alice chooses a whole walk before Bob minimizes over whole
+responding walks. Both terminal vertices are free.
+
+Use the literal matrices (200.3), with local parameters
+$$
+ \theta_X,\theta_Y\in K\setminus\mathbb Q,\quad
+ 0<\theta_i<1,\quad\theta_X\ne\theta_Y,\quad
+ r_i\in K,\quad0<r_i<\theta_i,\qquad K=\mathbb Q(\sqrt2).
+$$
+On axis i the two critical matrices have d=theta_i or theta_i-1 and h=-r_i.
+Its two preparations use h=1 and subtract 10 from every entry. Retain U_I=R-10,
+R and the cost -1 loop L. Thus this specifies all eleven physical edges and
+all 99 costs. Removing only the five preparations gives the six-edge core.
+A move followed by R has duration two; L has duration one. Initialize the
+conditional Bob row at zero for free start, or with zero at the prescribed
+vertex and infinity elsewhere. The native update is S'_j=min_i(S_i+M_e(i,j)).
+
+**Theorem 203.1 (Effective uniform lifespan, exact charts and strict subcap).**
+For every such input there is an effective integer B bounding all consecutive
+zero-loss critical-pair words from EVERY real square row
+s*1+(0,x,y), 0<=x,y<=1. After the first positive-loss pair, every later
+pair-boundary iterate of that consecutive critical-pair run lies in an effective
+finite union of closed K segments. The exact
+chart transitions preserve the requested physical labels, singleton contacts,
+native affine scalar gains and durations. An effective epsilon in K, epsilon>0,
+gives a strict negative upper bound for the value. Both the six-edge and
+eleven-edge values equal the critical-pair value v<0 for every prescribed or
+free initial-vertex convention, with free terminals. The lifespan and physical
+transfer also hold for real irrational angles and real tolls; the field
+hypotheses supply the exact algorithms and K-valued loss floor.
+
+*Proof.* Put q_i=1-theta_i. In local active/parked coordinates (x,y), let
+u=min(x,y-r), a=(q-u)_+. Direct native column minima, including R, give
+$$
+ \begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
+ +&-\theta/3&\min(x+\theta,1,y+\theta-r)&y\\
+ -&q/3-a&(u-q)_+&\min(1,y+a).
+ \end{array}
+$$
+The output is (s+g)*1+(0,x',y'). For Y exchange the coordinate indices, using
+its own local parameters. For the mean raw score mu=(S_0+S_1+S_2)/3 the losses are
+$$
+ \ell_+=(x+\theta-x')/3,\qquad
+ \ell_-=(x-u+a+(y+a-1)_+)/3.
+$$
+They are nonnegative. Their zero sets are precisely x<=y-r with, respectively,
+x<=q and x>=q. These are CLOSED guards for each requested sign. At separated
+x=q both signs are uncut, with literal outputs 1 and 0. A strict cut means the
+complement of the requested sign's own guard.
+
+For one axis, scalar closed guards [0,q] and [q,1-r] with translations theta
+and -q contain every uncut constant-axis run. All input circle phases avoid
+the open arc (1-r,1). Its backward irrational-rotation translates cover the
+circle and have a finite subcover. Exact closed-interval pullback search,
+retaining singleton survivors, therefore reaches an empty depth H_i and
+bounds all real-start scalar runs by H_i-1. The circle argument does not
+identify literal endpoints 0 and 1 in the physical system.
+
+An uncut step moves the smaller coordinate and leaves the other parked, so
+max(x,y) cannot decrease. At a switch to axis j, the preceding move has raised
+the maximum by at least r_j. Distinct switches charge distinct moves. Hence,
+with r_min=min(r_X,r_Y), the safe bound
+$$
+ B=(1+\lfloor1/r_{\min}\rfloor)\max(H_X,H_Y)
+$$
+holds for all starts. Irrationality is used separately for the two axes.
+
+Write d_i=theta_i-r_i. A strict X-plus image has x'=1 or x'=y+d_X. A strict
+X-minus image has x'=0 if u<q_X; otherwise a=0 and coupling gives
+x'=y+d_X-1. The corresponding Y images exchange coordinates. Thus the strict
+images lie on the eight square segments
+$$
+ x=0,\ x=1,\ y=0,\ y=1,\quad
+ x-y=d_X,\ x-y=d_X-1,\ y-x=d_Y,\ y-x=d_Y-1.
+$$
+Translate these segments along every closed-guard uncut suffix of length at
+most B. This gives at most 8(4^(B+1)-1)/3 closed segments or singletons, and
+the last strict cut of an actual word proves containment of every later core
+iterate. Extra chart points are allowed; reachability is not asserted for them.
+
+Use x(t)=a_x*t+b_x, y(t)=a_y*t+b_y with directions (1,0),(0,1),(1,1), and
+canonical t=x when a_x=1, otherwise t=y. Split at source ends and the local
+equalities x=q_i, y=q_i+r_i, x=y-r_i and y-x=theta_i. Keep each cut point as
+a singleton and each intervening open interval. All literal minima agree at
+ties. Each target parameter is sigma*t+c with sigma in {-1,0,1}; the gain is
+the actual affine g above. Summing gains reconstructs the entire raw score
+row. For a final unmatched edge e, use the literal one-edge terminal minimum
+s+min_(i,j)((0,x(t),y(t))_i+M_e(i,j)). A start at B first processes R. This
+preserves whole Bob responses, free terminals and odd horizons.
+
+Set H=B+1. For each H-word the total continuous loss is positive on the compact
+square; zero would make every step uncut. The minimum over all words and inputs
+is epsilon>0. Exact affine subdivision and linear minimization over closed K
+polygons compute epsilon in K. This is a BLOCK floor; individual strict losses
+need not be bounded away from zero. Thus v<=-epsilon/(2H)<0.
+
+For completeness, let A_k be the optimized free-terminal payoff of k critical
+pairs from the zero row. Square normalization and monotonicity give
+$$
+ A_k+A_l\le A_{k+l}\le A_k+A_l+1.
+$$
+Superadditivity of A_k and subadditivity of A_k+1 yield a common limit 2v and
+2kv-1<=A_k<=2kv. Consequently every square input satisfies W(w)<=s+2kv+1.
+The fixed X-minus pair has every output coordinate at least s-1+c, where
+c=1-2q_X/3-r_X>q_X/3>0. L outputs (s-1)*1. Every preparation pair has all
+coordinates at most s-7, since uncharged entries are <=2, the fee is 10,
+and R preserves constant upper bounds. Replacing preparations by X-minus
+gains at least 6 with the same duration. Replacing L gains c and ADDS one edge.
+For an A-to-A word of physical length m with b loops and p preparation pairs,
+the resulting pure critical word has length m+b. Therefore
+$$
+ W(\mathrm{old})\le s+v(m+b)+1-cb-6p\le s+vm+1.
+$$
+This time-aware replacement proves the full-game upper bound. Singular-start
+prefixes and unmatched terminal edges have bounded cost. For the lower bound
+use L, or RL from B, followed by optimizing critical words. Native maps are
+monotone, additively equivariant and sup-norm nonexpansive, so any virtual
+period transfers to these actual finite rows with bounded error. This proves
+the value assertions. The atlas has O(4^B) branches with O(B) field operations
+per history; no polynomial bound in original input size is claimed. QED.
+
+**Theorem 203.2 (An exact unequal-angle half-interval).** Put
+$$
+ \alpha=\sqrt2-1,\quad q=2-\sqrt2,\quad
+ \theta_X=\alpha,\ r_X=\alpha/2,\quad\theta_Y=q,\quad q/2\le r_Y<q.
+$$
+Then, in both physical games and for every initial-vertex convention,
+$$
+ V=V_X=\tau=\frac{7-5\sqrt2}{30}>V_Y(r_Y),\qquad
+ V_Y(q/2)=\frac{\sqrt2-2}{60}.
+$$
+This also holds as ordinary mathematics for every real r_Y in that interval.
+
+*Proof.* It suffices first to bound all critical words at r_Y=q/2. Set rho=2tau.
+Use columns c_j from the following table. Each displayed triple is divided by 30.
+$$
+\begin{array}{c|rrr|rrrr}
+j&30c_{j0}&30c_{j1}&30c_{j2}&D_{X+}&D_{X-}&D_{Y+}&D_{Y-}\\\hline
+0&0&0&0&0&1&0&2\\
+1&6&-24+30\alpha&-24+15\alpha&3&7&4&1\\
+2&-4+20\alpha&-19+5\alpha&-4-10\alpha&5&1&0&6\\
+3&2&-28+60\alpha&-28+15\alpha&0&7&0&1\\
+4&-8+20\alpha&-38+50\alpha&-8+5\alpha&0&1&0&8\\
+5&-8+20\alpha&-23+35\alpha&-23+20\alpha&0&7&0&1\\
+6&-8+40\alpha&-23-5\alpha&-8-20\alpha&1&0&0&1\\
+7&8&-52+90\alpha&-52+75\alpha&9&1&2&1\\
+8&-12+40\alpha&-27+10\alpha&-12-5\alpha&1&0&0&6\\
+9&4&-56+120\alpha&-56+75\alpha&0&10&0&0\\
+10&10&-80+150\alpha&-80+135\alpha&3&1&2&0
+\end{array}
+$$
+Here D_a identifies a dominator column for the source row j. Let A_a be the
+literal critical matrix followed by R, with min-plus multiplication. Direct
+exact comparison gives
+$$
+ A_a c_j-\rho\mathbf1\le c_{D_a(j)}\quad(j=0,\ldots,10; a=X+,X-,Y+,Y-).
+$$
+For an explicit way to verify all comparisons, permute to local coordinates
+(0,active,parked), set b=R*c, and use the following actual row minima for
+beta=theta_i, r=r_i:
+$$
+ A_+c=-\beta/3+(b_0,\min(b_0,\beta+b_1),\min(b_2,\beta-r+b_1)),
+$$
+$$
+ A_-c=(1-\beta)/3+
+ (\min(b_0,\beta+b_1),b_1-(1-\beta),
+   \min(b_2,b_1-(1-\beta)-r)).
+$$
+Together with the table these are 132 explicit K inequalities; all their exact
+nonnegative slacks are retained in the audited certificate. No approximation
+or fixed-point stopping criterion enters the comparison.
+
+Zero is a column and every column entry is <=1/3. Hence
+$$
+ \min S\le\mathcal H(S):=\max_j\min_i(S_i+c_{ji})\le\min S+1/3.
+$$
+Native row/column duality and the domination table imply
+H(F_a(S))<=rho+H(S). Telescoping bounds EVERY k-pair word by
+W(w;S)<=2k*tau+min S+1/3, without a period restriction.
+
+For the matching lower bound, direct multiplication of all ten physical
+matrices gives
+$$
+ P=(X+R)(X-R)(X+R)(X+R)(X-R),\qquad
+ F_P(0,\alpha/2,1)=(0,\alpha/2,1)+10\tau\mathbf1.
+$$
+Use L or RL and then this fixed physical word forever. Nonexpansiveness bounds
+the discrepancy from the virtual row uniformly over all repetitions and
+terminal fragments. Thus this word attains tau against whole legal Bob walks.
+Theorem 203.1 separately transfers the upper bound to preparations and loops
+at their actual durations.
+
+For an independent Y-only optimum, park the other coordinate at 1. Strict cuts
+reset the active coordinate to seeds z_0=0, z_1=1, z_2=q/2. The scalar closed-
+guard lifespan is finite. The COMPLETE first-strict-cut arc table at r_Y=q/2
+is below; every sign denotes its native Y edge followed by R, and s=sqrt(2).
+$$
+\begin{array}{cc|c|c|c}
+u&v&\text{sign word}&\text{gain}&\text{physical duration}\\\hline
+0&0&-& (2-2s)/3&2\\
+0&1&++&(-4+2s)/3&4\\
+0&0&+--&(8-6s)/3&6\\
+0&1&+-++&(-7+4s)/3&8\\
+0&2&+-+-&(-6+4s)/3&8\\
+1&1&+&(-2+s)/3&2\\
+1&2&-&(-1+s)/3&2\\
+2&0&-&(10-7s)/6&2\\
+2&1&++&(-4+2s)/3&4\\
+2&2&+-&(-3+2s)/3&4
+\end{array}
+$$
+Put lambda=(s-2)/60 and
+h=(0,22/15-9s/10,26/15-6s/5). For every listed arc (u,v,g,d), exact comparison
+g-lambda*d<=h_u-h_v proves the upper rate lambda. The cycle 0->2->0, with
+sign word +-+-- and duration ten, has gain 10lambda. All pre-first-cut pieces
+have bounded duration, so V_Y(q/2)=lambda. Comparing any finite initial row to
+the parked-row process by nonexpansiveness proves this is the original Y-only
+optimum. The loop extension uses the same duration-aware replacement proof,
+choosing Y-minus as the replacement. Consequently
+$$
+ \tau-V_Y(q/2)=\frac{16-11\sqrt2}{60}>0
+$$
+since 256>242.
+
+Increasing r_Y decreases exactly the literal critical Y coupling entry; every
+other game matrix stays fixed. Thus H remains an upper potential, the same
+X word retains its lower rate, and V_Y(r_Y)<=V_Y(q/2)<tau. This proves the
+whole half-interval, with its closed lower endpoint. QED.
+
+**Certificate scope.** For fixed X, the same eleven columns and rho, the exact
+all-raw-row Bellman parameter set within 0<r_Y<theta_Y<1 is precisely
+theta_Y=q, r_Y>=q/2. For the displayed table, source column zero under Y-minus
+already forces theta_Y>=q, theta_Y<=q and r_Y>=q/2. Allowing any of the same
+eleven columns as dominator gives the identical set, by finite exact
+decomposition of the actual row-minimum inequalities above (214 angle cuts,
+including all singleton cells). This is the maximal set for this unchanged H:
+if w=A_a*c-rho has no componentwise dominator in the column list, S=-w gives
+H_c(F_a(S))=rho and H(S)<0, contradicting the proposed Bellman inequality.
+This calculation supplies no open angular neighbourhood for the unchanged
+certificate and makes no claim about other potentials or values outside it.
+
+**Decision consequences, attribution and remaining question.** For actual K
+starts in the critical-pair game the pre-first-cut tree is finite. On its charts,
+all maps have the form
+t' in {t+c,-t+c,c}. Clearing denominators places actual parameters in
+D^-1 Z[sqrt(2)]. Write Dt=i+{n*alpha}, with bounded integer track i and integer
+index n. Each nonconstant map gives n'=+/-n+q_c; constant maps have fixed
+indices. The prior folded rotation-word interpretation, retaining open cells
+and exact cut hits, therefore decides actual core K-point reachability and
+finiteness. On the finite branch, exact native cycle gain/physical-duration
+optimization gives a K value and an attaining eventual period. This does not
+optimize an infinite weighted graph. Constant maps can have infinite reverse
+degree, so the injective reverse-boundary-witness proof cannot be copied to
+them unchanged.
+
+The full preparation orbit remains distinct from the core atlas. After L,
+choose a balanced X preparation count a and a balanced Y count b independently
+in 0,...,k, padding each block with U_I pairs. At physical time 1+4k the actual
+row is (-1-20k)*1+c({a*theta_X},{b*theta_Y}), where
+c(x,y)=(-(x+y),2x-y,2y-x)/3. The (k+1)^2 distinct rows and their union's density
+give the full reachable square closure, also after prescribed-start prefixes.
+
+The original problem belongs to Meyerovitch–Young. The base volume's Remark
+4.2, Theorem 6.1 and Proposition 6.2 own the earlier dimension and line-chart
+constructions; Continuation III §§182–183 own the scalar closed-guard and
+finite-score decisions. The common-clock skew results retain their separate
+hypotheses. Sections 199–201 supply the native pair conventions, symmetric
+scalar optimization and physical transfer antecedents. The present last-cut
+specialization and unequal-angle value family extend that machinery. No
+exhaustive external priority claim or Lean/kernel verification is made.
+
+The independent audit imports no supplied checker implementation and verifies
+all 44 Bellman inequalities, both complete scalar reset graphs, every physical
+edge of the X eigenperiod, and all 876 atoms of a 66-chart unequal-angle atlas
+fixture with theta_Y=2alpha and r_X=r_Y=alpha/2. It independently proves the
+fixture's first empty all-real uncut depth is nine. Supplied replays also pass.
+The first remaining quantifier is exact subcap optimization, closed K-threshold
+decisions and membership in K for EVERY unequal-angle/toll quadruple. Neither
+universal no-mixing nor a mixed-axis improvement counterexample is established.
+The base Theorem 22.1 unrestricted exact-output obstruction retains its scope;
+general field membership and Question 6.2 are not resolved here.
+
+Evidence: author proof SHA-256
+82fdc84d08273e2b3cecb72175e55562732ff894262b67398c31e0c89ed8c42e;
+captured-hashes.json, audit.txt, independent-check.py, independent-result.json,
+and the captured native family/chart certificates in q61-mixed-angle-review.
+
+### 203.3. Publication provenance
+
+This append follows the exact published §202 in Theory PR #1149, merge
+`c70d209a2c945b8517626b9f229553e4a3eb7e16`. All preceding manuscript bytes and append anchors are retained.
+The independent audit and terminal validation are sealed in
+`q61-mixed-angle-review/delivery-manifest.json`; the original author proof
+and the ready append retain their recorded SHA-256 identities. Only the
+display-math delimiters were converted for this publication. The ordinary
+all-word proof and the exact half-interval certificate retain the scopes
+stated above; general weighted Q6.1 remains unresolved.
+
+## 追加锚（本行以下为增补区）
