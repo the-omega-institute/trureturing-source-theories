@@ -1,0 +1,87 @@
+### 100.3. Finite charges, a global metric, and polynomial sufficiency
+
+Fix $\zeta>J_c$ close enough that the masses remain positive and merged. The domain lies strictly left of zero. By smooth dependence choose a fixed $0<\lambda<1$ sufficiently close to one that replacing its masses by $\alpha_j/\lambda$ retains that strict spatial margin. Consider any deterministic sequence $h\to0$, $n=dh^2\to\infty$, $K_j/n\to\alpha_j$. Set
+
+$$
+\begin{gathered}
+z_j=-\tan(s_jh),\quad\omega_j=z_j/h,\quad
+\ell_h=\omega_2-\omega_1=1+O_c(h^2)>0,\quad
+\gamma_j=\frac{K_j}{n\lambda\ell_h^2},\\
+\Omega_{d,h}=\omega_1+\ell_h\Omega^\gamma,\qquad
+u_{d,h}(w)=\lambda\ell_h^2\mathfrak u^\gamma((w-\omega_1)/\ell_h),\\
+\Delta_wu_{d,h}=-4\lambda\mathbf1_{\Omega_{d,h}}
++4\pi\sum_j(K_j/n)\delta_{\omega_j}.
+\end{gathered}
+\tag{100.17}
+$$
+
+Here $\Omega^\gamma,\mathfrak u^\gamma$ are (100.9)–(100.13) translated to nodes $0,1$, with masses $\gamma_j$, and extended by zero. These exact domains are uniformly bounded, uniformly separated to the left of zero, and $u_{d,h}\le0$ with zero boundary value and gradient. Its node singularity is exactly $2(K_j/n)\log|w-\omega_j|$. Both factors $\lambda$ and $\ell_h^2$ in the charges are necessary.
+
+For $K_\Sigma=K_1+K_2<d$ and $P(z)=\prod_j(z-z_j)^{K_j}$ define
+
+$$
+\begin{gathered}
+\phi_0=(d+2)\log(1+|z|^2)-2\log|P(z)|,\qquad
+\phi=\phi_0+n u_{d,h}(z/h),\\
+\phi_{z\bar z}=\frac{d+2}{(1+|z|^2)^2}
+-d\lambda\mathbf1_{h\Omega_{d,h}},\qquad
+\phi\le\phi_0,\quad\phi=\phi_0\ \text{off }h\Omega_{d,h},\\
+\phi(z)=2(d+2-K_\Sigma)\log|z|+O(1)\quad(|z|\to\infty).
+\end{gathered}
+\tag{100.18}
+$$
+
+The logarithms cancel exactly, since $n(K_j/n)\log|z/h-\omega_j|=K_j\log|z-z_j|-K_j\log|h|$. Define the remaining smooth expression at each node. Boundary value and gradient matching give a global real $C^1$, locally $C^{1,1}$ weight, with no residual Dirac or interface measures. On its modified region $|z|=O(|h|)$, curvature is at least $d(1-\lambda)/2$ eventually; elsewhere it is $(d+2)/(1+|z|^2)^2>0$.
+
+For clarity, the precise weighted $L^2$ estimate used here is
+
+$$
+\bar\partial F=f,\qquad
+\int_{\mathbb C}|F|^2e^{-\psi}\,dA
+\le\int_{\mathbb C}\frac{|f|^2}{\psi_{z\bar z}}e^{-\psi}\,dA,
+\qquad\bar\partial=\partial/\partial\bar z.
+\tag{100.19}
+$$
+
+For smooth strictly subharmonic $\psi$ and compactly supported $f$, this is the planar Hörmander estimate. Its normalization and hypotheses follow directly from weighted integration by parts on compactly supported forms $a\,d\bar z$:
+$\|\bar\partial_\psi^*(a\,d\bar z)\|_\psi^2=\|\bar\partial a\|_\psi^2+\int\psi_{z\bar z}|a|^2e^{-\psi}$.
+Inverse-curvature Cauchy–Schwarz bounds the functional $\bar\partial_\psi^*a\mapsto\langle f,a\rangle_\psi$; Hahn–Banach and Riesz give $F$ and its distributional equation. No global curvature infimum is required. For the present $\phi$, convolve with a nonnegative compactly supported smooth mollifier. The smooth weights remain strictly subharmonic. For each finite block let the smoothing scale tend to zero: on the support used below weights and curvatures converge smoothly with a common positive lower bound. Local weak $L^2$ compactness on an exhaustion and lower semicontinuity give (100.19) for $\phi$. No quadratic term altering growth at infinity is added.
+
+Use the exact spin norm (99.6), also for measurable functions when taking its integral. Its polynomial model and exact divisor characterization were proved in §99.1:
+
+$$
+\|p\|_d^2=\frac{d+1}{\pi}\int_{\mathbb C}|p|^2(1+|z|^2)^{-d-2}\,dA,
+\quad e_{d,k}(z)=\sqrt{\binom dk}z^k,\quad
+\mathcal M_d=P\mathbb C[z]_{\le d-K_\Sigma}.
+\tag{100.20}
+$$
+
+Fix $k$. Choose $\chi\in C_c^\infty(\mathbb C)$ equal to one on $|w|\le r_0$, supported in $|w|<r_1$, $0\le\chi\le1$, with the closed $r_1$-disk uniformly disjoint from $\Omega_{d,h}$. The smooth compactly supported $q_{\rm loc}=\chi(z/h)e_{d,k}/P$ has no node singularities. Its $\bar\partial$ is supported on $A_h=\{r_0|h|\le|z|\le r_1|h|\}$. There $\phi=\phi_0$, curvature is comparable to $d$, and $|\bar\partial\chi(z/h)|\le C/|h|$. Equation (100.19) gives
+
+$$
+\bar\partial F=\bar\partial q_{\rm loc},\qquad
+\int|F|^2e^{-\phi}\,dA
+\le\frac Cn\int_{A_h}|e_{d,k}|^2(1+|z|^2)^{-d-2}\,dA.
+\tag{100.21}
+$$
+
+All $P$ factors cancel exactly on this annulus. The function $q=q_{\rm loc}-F$ has finite $L^2(e^{-\phi}dA)$ norm and is entire by the distributional Cauchy–Riemann equation: local mollifications are holomorphic on smaller disks, converge in $L^2_{\rm loc}$, and the holomorphic mean-value bound gives their locally uniform holomorphic limit. For each finite block (100.18) compares this weight at infinity to $|z|^{-2(d+2-K_\Sigma)}$, with positive block-dependent constants. Circle orthogonality and Tonelli applied to $q=\sum a_lz^l$ require convergence of $\int_{r_*}^\infty r^{2l-2(d+2-K_\Sigma)+1}\,dr$ for every nonzero $a_l$. It diverges for $l\ge d+1-K_\Sigma$, including logarithmically at equality. Therefore
+
+$$
+\deg q\le d-K_\Sigma,\qquad p_{d,k}=Pq\in\mathcal M_d,\qquad
+\|PF\|_d^2\le\frac Cn\frac{d+1}{\pi}
+\int_{A_h}|e_{d,k}|^2(1+|z|^2)^{-d-2}\,dA.
+\tag{100.22}
+$$
+
+The integral norm of $PF$ makes no holomorphic assertion about $F$. For $x=|z|^2$, the exact normalized radial law of $e_{d,k}$ is
+
+$$
+(d+1)\binom dk x^k(1+x)^{-d-2}\,dx,\qquad
+\mathbb E x=\frac{k+1}{d-k},\qquad
+\|e_{d,k}-p_{d,k}\|_d^2=O_k(n^{-1})\longrightarrow0.
+\tag{100.23}
+$$
+
+Indeed the radial mean follows from the beta integral. Markov bounds the mass outside $r_0|h|$ by $(k+1)/[(d-k)r_0^2h^2]=O_k(n^{-1})$. Thus the cutoff tail is $O_k(n^{-1})$ in squared norm and (100.22) is $O_k(n^{-2})$; use $p_{d,k}=\chi e_{d,k}-PF$. This proves fixed-number projection tending to one with only $dh^2\to\infty$, without a power-of-$d$ loss or an additional $dh^2/\log d$ hypothesis. For larger $\zeta>J_c$, nesting from a fixed nearby $\zeta'\in(J_c,\zeta)$ extends sufficiency even after topology changes or a charge vanishes.
+

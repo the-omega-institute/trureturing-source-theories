@@ -1,0 +1,56 @@
+### 100.4. The opposite strict side and restoration of the experiment
+
+Fix $0\le\zeta<J_c$. Form the exact-charge domains (100.17) with $\lambda=1$. They converge to the domain (100.9), whose real interval $(f(\eta),f(1))$ contains zero. Pulling the Dirichlet data back by the convergent rational maps to the fixed unit circle, the Poisson formula gives convergence of their harmonic extensions on compact sets. Thus the strict sign above gives $u_{d,h}\le-\epsilon_0<0$ on a fixed small disk about zero. Let $H_{d,h}$ be the harmonic extension of $|w|^2$ and let $G_{d,h}$ be a holomorphic function with real part $H_{d,h}$; simple connectedness ensures its existence. Let $b_{j,d,h}$ be the exact-node Blaschke factors. For every unit $p\in\mathcal M_d$, the spin evaluation bound $|p(hw)|^2\le(1+h^2|w|^2)^d\le e^{n|w|^2}$ makes
+$p(hw)e^{-nG_{d,h}(w)/2}/\prod_j b_{j,d,h}(w)^{K_j}$ analytic with boundary modulus at most one. Its node singularities are removable. Maximum modulus gives
+
+$$
+|p(hw)|^2\le e^{n(|w|^2+u_{d,h}(w))},\qquad
+\frac{|[z^k]p|^2}{\binom dk}
+\le C\frac{d^k}{\binom dk}e^{-\epsilon_0 n}
+\longrightarrow0\quad(k\text{ fixed}).
+\tag{100.24}
+$$
+
+For the second inequality use Cauchy's estimate on $|z|=d^{-1/2}$, where $|w|=n^{-1/2}$, and $d^k/\binom dk\to k!$. Taking the supremum over unit $p$ gives fixed-number projection tending to zero. Negative $\zeta$ follows from nesting at $\zeta=0$. Smooth dependence also proves stability under $o(1)$ charge errors. All formulas use $\omega_j=-\tan(s_jh)/h$, even in $h$; $z=hw$ is holomorphic for either sign and all estimates use $h^2$ or $|h|$.
+
+We reuse, without duplicating, the full physical block-law proof (97.4)–(97.5), its coupling (92.16)–(92.18), and (99.13). Under the original **unconditioned** null marginal $p_{C,0}Z_d$, $Z_d=\sum_{k=0}^de^{-\xi k}$, they give
+
+$$
+\begin{gathered}
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\qquad
+\ell_{j,C}=mI-\delta g_js_j^2mh_m^2+o_{\mathbb P}(mh_m^2),\\
+\frac{K_j}{dh_m^2}\xrightarrow{\mathbb P}(s_j^2-\zeta/g_j)_+,\qquad
+\Pr\{k>L\mid C\}\le\frac{e^{-\xi(L+1)}}{1-e^{-\xi}}.
+\end{gathered}
+\tag{100.25}
+$$
+
+These identities retain every vacuum/double factor and spin multiplicity. Count errors, ceilings and $\log(m+1)$ are negligible because $\sqrt m=o(mh_m^2)$; higher Taylor terms are $o(mh_m^2)$ since $h_m\to0$. There is no assumption $\sqrt m\,h_m^4\to0$. The deterministic arguments apply on probability-tending-to-one parameter neighborhoods: otherwise choose a contradicting sequence of bad blocks converging to the asserted limits. First apply (100.23) or (100.24) for finitely many $k\le L$, then exhaust the thermal tail in (100.25), exactly as in §99.2. Bounded conditional acceptance permits averaging and proves (100.8) for the actual mixed null.
+
+The finite budget proof following (97.2) applies unchanged: each block costs at most $(d+1)p_{C,0}e^{-R}/(m+1)$, $d+1\le m+1$, and $\sum_Cp_{C,0}\le1$. Positivity makes the projection maximize acceptance over $0\le T\le T_m(R)$. Nesting brackets (100.4) between thresholds at any $\zeta_-<J_c<\zeta_+$; then $\zeta_\pm\to J_c$ proves (100.7) for every fixed $0<\varepsilon<1$, without a boundary law.
+
+For the actual cut delete the same remote bond $(N_m,N_m+1)$ in the reference and both preparation Hamiltonians, and recompute ordinary Petz with the cut reference and its actual retained compression. Let $\widehat\rho_{k,m}$, $\widehat\tau_{j,m}$, $k,j=1,2$, be the resulting actual nulls and alternatives. Take the inherited uniform collar bound $B_m\le C_0e^{-c_0(N_m-4)}=o(m^{-1/2})$. Equations (92.23), (99.16), and the proof of §99.4 give
+
+$$
+e^{-CB_m}\tau_{j,m}\le\widehat\tau_{j,m}\le e^{CB_m}\tau_{j,m},\qquad
+\sup_{0\le T\le I}|\operatorname{Tr}T(\widehat\rho_{k,m}^{\otimes m}-\rho^{\otimes m})|
+\le C\sqrt m B_m=o(1).
+\tag{100.26}
+$$
+
+The second estimate uses the faithful-chart bound $D(\widehat\rho_{k,m}\Vert\rho)=O(B_m^2)$, tensorization and Pinsker, as proved there. Choose the same sufficiently large $C$ for both labels and run
+
+$$
+\begin{gathered}
+\widehat T_m(R)=T_m(R+CmB_m),\qquad
+\operatorname{Tr}\widehat\tau_{j,m}^{\otimes m}\widehat T_m(R)\le e^{-R}
+\quad(j=1,2),\\
+\max_{k=1,2}\operatorname{Tr}\widehat\rho_{k,m}^{\otimes m}
+(I-\widehat T_m(R_m(\zeta)))\longrightarrow
+\begin{cases}1,&\zeta<J_c,\\0,&\zeta>J_c.\end{cases}
+\end{gathered}
+\tag{100.27}
+$$
+
+Tensor Loewner order gives both actual costs, and (100.26) transfers acceptance separately to both actual nulls. Since $mB_m=o(mh_m^2)$, the internal positive shift is covered by (100.25). Monotonicity under each actual null makes $\widehat T_m(R)$ minimize worst rejection among its subordinate effects; the same bracketing gives coefficient $J_c$. Each actual cut entropy center differs from $I$ by $O(B_m)=o(h_m^2)$, so it may replace $I$ at this scale. No equality of the cut nulls, exact cut Schur symmetry, or condition $mB_m\to0$ is used. This is the transferred construction; no intersection rebuilt from cut densities is asserted. $\square$
+

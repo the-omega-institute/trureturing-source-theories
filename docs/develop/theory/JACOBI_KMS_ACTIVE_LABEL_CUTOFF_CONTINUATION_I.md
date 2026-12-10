@@ -3738,3 +3738,386 @@ A bounded primary-source comparison on 10 December 2026 read Mosonyi–Szilágyi
 Independent symbolic checks verify (99.4), (99.5), (99.14) and (99.15). Exact rational spin fixtures verify both same-side forbidden eigenspaces and the finite projection identities; a full four-sector exact-root diagnostic and bounded three-vector Gram quadratures supplement the analytic proof. These are research checks, not Lean/kernel verification or official acceptance. A fixed-$c$ optimal hard coefficient and boundary law, soft spectral leakage, and the unrestricted mixture coefficient remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 100. The exact two-node hard-support loss coefficient
+
+**Theorem 100.1 (Sharp contact for the defining hard threshold).** Continue §§91–99 at Theory pin `d7fee14d9398c4d1ecf3157c2051ba201190b762`, where §99 is merged. Use the following literal physical calibrated chart.
+
+(i) Keep preceding-volume Proposition 2.1 and (91.1): inverse temperature one, the connected real zero-onsite Jacobi half-line with hopping $t_{\rm ref}>0$ except for $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$, choosing $t_{\rm ref}$ sufficiently small and then $s_{\rm ref}$ sufficiently small as there. Erase site $1$, observe sites $1,2$, use four onsite and first-two-bond preparation coordinates, and form ordinary Petz from this same reference and retained compression. Work inside one compact faithful neighborhood strictly interior to its positive-bond analytic inverse chart $\mathcal F$.
+
+(ii) In the fixed $(H,L)$ orbital order choose $0<p<1/2$ sufficiently near, and distinct from, the reference occupation, and small fixed $a,b>0$, with $a<\xi$, such that the two limiting diagonal target pairs lie in that chart and
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad \beta=(1-p)^2,\quad
+\delta=\beta-\alpha>0,\quad \xi=\log(\beta/\alpha),\quad
+K=\operatorname{diag}(1-p,p),\\
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\quad
+I_1(a)=\log(1-p+pe^a)-pa
+=I_2(b)=\log[1+2V(\cosh b-1)]=I>0,\\
+g_1=\xi-a>0,\qquad g_2=\xi>g_1.
+\end{gathered}
+\tag{100.1}
+$$
+
+The four Fock entries are vacuum, high single, low single, double. Fix **any** $c>1$, put $t=c-1$, $(s_1,s_2)=(c,t)$, and fix $0<\varepsilon<1$, all before the copy limit. Let $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and $v_{j,m}=o(h_m^2)$, allowing either sign of $h_m$.
+
+(iii) With $\theta=\log[p/(1-p)]$ and $\ell(x)=(1+e^{-x})^{-1}$, use the literal preparations
+
+$$
+\begin{gathered}
+q_1(x)=(1-p,\ell(\theta+x)),\qquad
+q_2(x)=(\ell(-\theta+x),\ell(\theta+x)),\\
+L_{j,m}=\operatorname{Rot}(-s_jh_m)\operatorname{diag}q_j(t_{j,m})
+\operatorname{Rot}(-s_jh_m)^{\mathsf T},\qquad
+W_{j,m}=\mathcal F^{-1}(K,L_{j,m}),\quad \tau_{j,m}=\rho_{L_{j,m}},\\
+I_1(t_{1,m})+\delta(\xi-t_{1,m})\sin^2(ch_m)=I+v_{1,m},\\
+I_2(t_{2,m})+\delta\xi\sin^2(th_m)=I+v_{2,m}.
+\end{gathered}
+\tag{100.2}
+$$
+
+These exact equations define the nearby roots $t_{1,m}\to a$, $t_{2,m}\to b$. Retain all scalar sectors: with $Z_1(x)=1-p+pe^x$ and $Z_2(x)=1+2V(\cosh x-1)$,
+
+$$
+\begin{aligned}
+(u_1,B_1,A_1,w_1)&=(V,\beta,\alpha e^{t_1},Ve^{t_1})/Z_1(t_1),\\
+(u_2,B_2,A_2,w_2)&=(Ve^{-t_2},\beta,\alpha,Ve^{t_2})/Z_2(t_2),\\
+\tau_j&=u_j\oplus\bigl[\operatorname{Rot}(-s_jh)
+\operatorname{diag}(B_j,A_j)\operatorname{Rot}(-s_jh)^{\mathsf T}\bigr]\oplus w_j,
+\quad g_1(t_1)=\xi-t_1,\quad g_2(t_2)=\xi.
+\end{aligned}
+\tag{100.3}
+$$
+
+(iv) Keep exactly (97.1)–(97.5). For an individual particle pattern and Schur label $C=(\sigma,r)$ with counts $(n_0,l,n_2)$ and $d=l-2r$, use the multiplicity-inclusive baselines $p_{C,0},q_{j,C,0}$ of (97.1), and
+
+$$
+\begin{gathered}
+\ell_{1,C}=m\log Z_1(t_1)-t_1(n_2+r),\qquad
+\ell_{2,C}=m\log Z_2(t_2)-t_2(n_2-n_0),\\
+K_j(C,R)=\max\left\{0,\left\lceil
+\frac{R+\log(m+1)-\ell_{j,C}}{g_j(t_j)}\right\rceil\right\},\\
+T_m(R)=\bigoplus_C\operatorname{proj}
+\bigl(L_1(C,R)\cap L_2(C,R)\bigr)\otimes I_{v_{l,r}},\qquad
+L_j(C,R)=\operatorname{span}\{|k;j\rangle:K_j\le k\le d\},\\
+H_{\mathrm{hard},m}^{\varepsilon}
+=\sup\{R:\operatorname{Tr}\rho^{\otimes m}T_m(R)\ge1-\varepsilon\}.
+\end{gathered}
+\tag{100.4}
+$$
+
+Equivalently the defining inequality is $q_{j,C,k}/p_{C,0}\le e^{-R}/(m+1)$, including equality; $K_j>d$ gives the zero space. This is the orthogonal intersection projection. Effects $0\le T\le T_m(R)$ at this same defining threshold have the same optimal exponent. The reported $R$ is not an optimized cost of an effect selected from another, looser cutoff.
+
+For $0\le\zeta<\min\{g_1c^2,g_2t^2\}$ on the initial merged interval define
+
+$$
+\begin{gathered}
+\alpha_1=c^2-\zeta/g_1,\quad \alpha_2=t^2-\zeta/g_2,\quad
+\sqrt{\alpha_1}+\sqrt{\alpha_2}>1,\quad A=\alpha_1+\alpha_2,\quad\Delta=\alpha_1-\alpha_2,\\
+A=y^2-\tfrac12+\frac{\Delta^2}{2y^4},\qquad
+y>1,\quad |\Delta|<y^2,\quad
+\mu=\Delta/y^2,\quad \varrho=y+(1-\mu)/2.
+\end{gathered}
+\tag{100.5}
+$$
+
+There is a unique contact $J_c$ on this interval with $\varrho(J_c)=c$. Equivalently $\sigma_c$ is the unique root in $0<\sigma<\min\{1,t\}$ of the cubic equation
+
+$$
+g_1\sigma(c+1-\sigma)^2=g_2(1-\sigma)(t-\sigma)^2,
+\qquad J_c=g_1\sigma_c(c+1-\sigma_c)^2.
+\tag{100.6}
+$$
+
+With the bounds of Theorems 97.1 and 99.1, now evaluated at this fixed $c>1$,
+
+$$
+\begin{gathered}
+L_c=\frac{c^2-1}{g_1^{-1}+(c+1)/(tg_2)},\qquad
+U_c=\left[\frac1{g_1c^2}+\frac1{g_2t^2}\right]^{-1},\\
+L_c<J_c<U_c,\qquad
+\lim_{m\to\infty}\frac{mI-H_{\mathrm{hard},m}^{\varepsilon}}
+{\delta mh_m^2}=J_c.
+\end{gathered}
+\tag{100.7}
+$$
+
+More precisely, for every fixed real $\zeta$ and every deterministic $o(mh_m^2)$ threshold perturbation,
+
+$$
+R_m(\zeta)=mI-\delta\zeta mh_m^2+o(mh_m^2),\qquad
+\operatorname{Tr}\rho^{\otimes m}T_m(R_m(\zeta))\longrightarrow
+\begin{cases}0,&\zeta<J_c,\\1,&\zeta>J_c.\end{cases}
+\tag{100.8}
+$$
+
+Both original alternative costs are at most $e^{-R}$. The same coefficient and strict-side laws hold for the transferred uncut-defined projection in the actual common-cut experiment, with both actual alternative budgets and maximum rejection over both actual cut nulls, as specified in (100.27) below. Acceptance at equality $\zeta=J_c$ is unresolved.
+
+*Proof.* The physical inverse and ordinary Petz identification are preceding-volume Proposition 2.1 and (91.1). The exact-root proof (91.8)–(91.9) applies to every fixed $c>1$: $I_j'(t_{j,*})>0$, $\sin^2(s_jh)=O_c(h^2)$, and $t_j-t_{j,*}=O_c(h^2+\max|v_j|)$. Thus all targets converge to the same interior chart points and remain literal positive-bond preparations. The extra large-$c$ conditions (92.2) concern the separate positive-mean-defect and readout comparisons; those conclusions are not extended here.
+
+### 100.1. The actual Jordan domain and its signed comparison function
+
+For any positive merged masses in (100.5), the right side defining $y$ is strictly increasing on $y>\max\{1,\sqrt{|\Delta|}\}$. Its lower endpoint is $|\Delta|$ if $|\Delta|\ge1$, and $(1+\Delta^2)/2$ otherwise. Positivity and strict overlap give $A$ strictly above that endpoint (square $2\sqrt{\alpha_1\alpha_2}>1-A$ when $A<1$). This proves existence, uniqueness and smooth dependence. Put
+
+$$
+\eta=1/y,\quad R_0=(y+\Delta/y)/2,\quad Y_0=(y-\Delta/y)/2,
+\quad V_0=(1-\eta^2)Y_0,\qquad
+f(v)=-c+R_0v+\frac{V_0v}{1-\eta v},\quad\Omega=f(\mathbb D).
+\tag{100.9}
+$$
+
+Here $R_0,Y_0,V_0>0$ and $0<\eta<1$. The divided difference is $R_0+V_0/[(1-\eta v)(1-\eta u)]$. Both denominator factors have positive real part on a neighborhood of the closed disk, so their product cannot be negative real. The divided difference and its diagonal limit never vanish. Thus $f$ is univalent near $\overline{\mathbb D}$, with nonzero derivative and analytic Jordan image boundary. Direct calculation gives
+
+$$
+\begin{gathered}
+f(0)=-c,\quad f(\eta)=-t,\quad
+S(f(v))=f(1/v)=-c+R_0/v+V_0/(v-\eta),\\
+\operatorname{Res}_{-c}S=R_0f'(0)=\alpha_1,\qquad
+\operatorname{Res}_{-t}S=V_0f'(\eta)=\alpha_2,\qquad
+\int_\Omega H\,dA=\pi\sum_j\alpha_jH(-s_j).
+\end{gathered}
+\tag{100.10}
+$$
+
+The quadrature identity follows first for holomorphic functions from Cauchy–Green and residues. It holds for every harmonic function continuous on the closure: pull back to the disk, approximate continuous boundary data uniformly by trigonometric polynomials, extend harmonically, and push forward by $f^{-1}$. These approximants extend across the analytic boundary; the maximum principle gives uniform convergence, which passes both the integral and the node values to the limit.
+
+Use Euclidean area and Laplacian, $\partial_w=(\partial_x-i\partial_y)/2$. Let $H_\Omega$ denote the harmonic extension of boundary data $|w|^2$, and set
+
+$$
+\begin{gathered}
+b_1=f^{-1},\qquad b_2=\frac{f^{-1}-\eta}{1-\eta f^{-1}},\qquad
+\mathfrak u=H_\Omega-|w|^2+2\sum_j\alpha_j\log|b_j|,\\
+\Delta_w\mathfrak u=-4+4\pi\sum_j\alpha_j\delta_{-s_j},\qquad
+\mathfrak u|_{\partial\Omega}=0,\quad
+\partial_n\mathfrak u|_{\partial\Omega}=0,\quad
+\partial_w\mathfrak u=S(w)-\bar w.
+\end{gathered}
+\tag{100.11}
+$$
+
+For the normal derivative, Green's identity, with small circles excised at the logarithmic poles, and (100.10) give $\int_{\partial\Omega}H\partial_n\mathfrak u=0$ for every harmonic extension of smooth boundary data. Taking boundary data $\partial_n\mathfrak u$ makes this the integral of its square. The tangential derivative also vanishes. Consequently $\partial_w\mathfrak u+\bar w-S(w)$ has removable poles with zero boundary values; maximum modulus proves the last identity.
+
+We need the sign on the whole domain. An interior critical point $w=f(v)$ away from $v=0,\eta$ satisfies
+
+$$
+(1-\eta/v)(1-\eta\bar v)=-V_0/R_0,\qquad
+\operatorname{Im}[(1-\eta/v)(1-\eta\bar v)]
+=\frac{\eta\operatorname{Im}v}{|v|^2}
+(1+|v|^2-2\eta\operatorname{Re}v).
+\tag{100.12}
+$$
+
+The last parenthesis is $|v-\eta|^2+1-\eta^2>0$, so $v$ is real. The product is positive on $(-1,0)$ and $(\eta,1)$, and increases strictly from $-\infty$ to $0$ on $(0,\eta)$. There is exactly one critical point. At it write $E=1-\eta/v<0$, $F=1-\eta v>0$, so $V_0=-R_0EF$. Then
+
+$$
+S'(f(v))=\frac{F}{v^2E}<-1,\qquad
+\mathfrak u_{xx}=2(S'-1)<0,\quad
+\mathfrak u_{yy}=-2(S'+1)>0,\quad \mathfrak u_{xy}=0.
+\tag{100.13}
+$$
+
+Indeed $F+v^2E=1-2\eta v+v^2>0$. Thus the sole critical point is a saddle. Zero boundary values and negative-infinite node limits would force an interior maximum if $\mathfrak u$ were positive anywhere, or if it had an interior zero after positivity was excluded. Hence $\mathfrak u<0$ throughout $\Omega$ off the nodes. Extending it by zero gives a $C^1$, locally $C^{1,1}$ function away from those nodes, with no interface measure in its Laplacian. The positive Taylor coefficients of $f(v)+c$ show that the rightmost real part is $f(1)=-c+\varrho$.
+
+### 100.2. Unique contact and strict comparison for every $c>1$
+
+Differentiation of (100.5) gives
+
+$$
+d\varrho=\frac{dA-d\Delta/y}{2(y-\mu)},\qquad
+\partial_{\alpha_1}\varrho=\frac{1-1/y}{2(y-\mu)}>0,\qquad
+\partial_{\alpha_2}\varrho=\frac{1+1/y}{2(y-\mu)}>0.
+\tag{100.14}
+$$
+
+Therefore $\varrho$ decreases strictly with $\zeta$. At zero, $y^2=A+(1-\mu^2)/2>c^2+t^2$, so $\varrho>c$. At the first positive endpoint of the positive merged interval there are just three possibilities. If both masses stay positive and their square-root sum reaches one, $y\to1$ and $\varrho\to1+\sqrt{\alpha_2}<1+t=c$. If $\alpha_2\to0$ first, $\alpha_1\ge1$ there and $\varrho\to\sqrt{\alpha_1}<c$. If $\alpha_1\to0$ first, $\alpha_2\ge1$ and $\varrho\to1+\sqrt{\alpha_2}<c$. The inequalities use the positive endpoint parameter, hence $\alpha_j<s_j^2$; coincident touching/zero endpoints have the same limits. Thus contact is unique and strictly inside the positive merged regime, without an assumption about geometry at $U_c$.
+
+At contact put $\sigma=c-y=(1-\mu)/2$ and $\mathfrak b=\sigma(1-\sigma)>0$. Then $0<\sigma<\min\{1,t\}$ and
+
+$$
+\begin{gathered}
+\alpha_1=(1-\sigma)(y^2-\sigma),\qquad
+\alpha_2=\sigma(y^2-1+\sigma),\\
+c^2-\alpha_1=\sigma(y+1)^2,\qquad
+t^2-\alpha_2=(1-\sigma)(y-1)^2,\\
+\left[g_1^{-1}+\frac{c+1}{tg_2}\right](J_c-L_c)
+=\frac{\sigma^2(y+1-\sigma)}t>0,\\
+\frac{\alpha_1}{c^2}+\frac{\alpha_2}{t^2}-1
+=\frac{\mathfrak b(y^2-1+\mathfrak b)}{c^2t^2}
+=1-J_c\left[\frac1{g_1c^2}+\frac1{g_2t^2}\right]>0.
+\end{gathered}
+\tag{100.15}
+$$
+
+This proves both strict bounds in (100.7). Equality of the two gap-weighted deficits gives (100.6). Conversely any root in its stated interval gives these positive contact masses with $y=c-\sigma>1$. The ratio $(1-\sigma)(t-\sigma)^2/[\sigma(c+1-\sigma)^2]$ decreases strictly from infinity to zero on that interval: its logarithmic derivative is $-1/(1-\sigma)-1/\sigma-4/[(c-\sigma)^2-1]<0$. Thus (100.6) selects precisely this contact for all $c>1$.
+
+For an exact auxiliary finite-spin/planar coefficient example,
+
+$$
+\begin{gathered}
+c=3,\quad g_1=9/49,\quad g_2=1,\quad \sigma_c=1/2,\quad
+J_c=9/8,\quad\alpha_1=\alpha_2=23/8,\\
+y=5/2,\quad\eta=2/5,\quad R_0=Y_0=5/4,\quad V_0=21/20,
+\qquad L_c=72/67<9/8<324/277=U_c.
+\end{gathered}
+\tag{100.16}
+$$
+
+Its equal-charge quadrature domain is the classical Neumann oval. This is an exact scalar model example; no verified inverse-chart radius places these particular gap values in the literal collar. The physical theorem uses (i)–(iii), rather than inferring physical admissibility from this example.
+
+### 100.3. Finite charges, a global metric, and polynomial sufficiency
+
+Fix $\zeta>J_c$ close enough that the masses remain positive and merged. The domain lies strictly left of zero. By smooth dependence choose a fixed $0<\lambda<1$ sufficiently close to one that replacing its masses by $\alpha_j/\lambda$ retains that strict spatial margin. Consider any deterministic sequence $h\to0$, $n=dh^2\to\infty$, $K_j/n\to\alpha_j$. Set
+
+$$
+\begin{gathered}
+z_j=-\tan(s_jh),\quad\omega_j=z_j/h,\quad
+\ell_h=\omega_2-\omega_1=1+O_c(h^2)>0,\quad
+\gamma_j=\frac{K_j}{n\lambda\ell_h^2},\\
+\Omega_{d,h}=\omega_1+\ell_h\Omega^\gamma,\qquad
+u_{d,h}(w)=\lambda\ell_h^2\mathfrak u^\gamma((w-\omega_1)/\ell_h),\\
+\Delta_wu_{d,h}=-4\lambda\mathbf1_{\Omega_{d,h}}
++4\pi\sum_j(K_j/n)\delta_{\omega_j}.
+\end{gathered}
+\tag{100.17}
+$$
+
+Here $\Omega^\gamma,\mathfrak u^\gamma$ are (100.9)–(100.13) translated to nodes $0,1$, with masses $\gamma_j$, and extended by zero. These exact domains are uniformly bounded, uniformly separated to the left of zero, and $u_{d,h}\le0$ with zero boundary value and gradient. Its node singularity is exactly $2(K_j/n)\log|w-\omega_j|$. Both factors $\lambda$ and $\ell_h^2$ in the charges are necessary.
+
+For $K_\Sigma=K_1+K_2<d$ and $P(z)=\prod_j(z-z_j)^{K_j}$ define
+
+$$
+\begin{gathered}
+\phi_0=(d+2)\log(1+|z|^2)-2\log|P(z)|,\qquad
+\phi=\phi_0+n u_{d,h}(z/h),\\
+\phi_{z\bar z}=\frac{d+2}{(1+|z|^2)^2}
+-d\lambda\mathbf1_{h\Omega_{d,h}},\qquad
+\phi\le\phi_0,\quad\phi=\phi_0\ \text{off }h\Omega_{d,h},\\
+\phi(z)=2(d+2-K_\Sigma)\log|z|+O(1)\quad(|z|\to\infty).
+\end{gathered}
+\tag{100.18}
+$$
+
+The logarithms cancel exactly, since $n(K_j/n)\log|z/h-\omega_j|=K_j\log|z-z_j|-K_j\log|h|$. Define the remaining smooth expression at each node. Boundary value and gradient matching give a global real $C^1$, locally $C^{1,1}$ weight, with no residual Dirac or interface measures. On its modified region $|z|=O(|h|)$, curvature is at least $d(1-\lambda)/2$ eventually; elsewhere it is $(d+2)/(1+|z|^2)^2>0$.
+
+For clarity, the precise weighted $L^2$ estimate used here is
+
+$$
+\bar\partial F=f,\qquad
+\int_{\mathbb C}|F|^2e^{-\psi}\,dA
+\le\int_{\mathbb C}\frac{|f|^2}{\psi_{z\bar z}}e^{-\psi}\,dA,
+\qquad\bar\partial=\partial/\partial\bar z.
+\tag{100.19}
+$$
+
+For smooth strictly subharmonic $\psi$ and compactly supported $f$, this is the planar Hörmander estimate. Its normalization and hypotheses follow directly from weighted integration by parts on compactly supported forms $a\,d\bar z$:
+$\|\bar\partial_\psi^*(a\,d\bar z)\|_\psi^2=\|\bar\partial a\|_\psi^2+\int\psi_{z\bar z}|a|^2e^{-\psi}$.
+Inverse-curvature Cauchy–Schwarz bounds the functional $\bar\partial_\psi^*a\mapsto\langle f,a\rangle_\psi$; Hahn–Banach and Riesz give $F$ and its distributional equation. No global curvature infimum is required. For the present $\phi$, convolve with a nonnegative compactly supported smooth mollifier. The smooth weights remain strictly subharmonic. For each finite block let the smoothing scale tend to zero: on the support used below weights and curvatures converge smoothly with a common positive lower bound. Local weak $L^2$ compactness on an exhaustion and lower semicontinuity give (100.19) for $\phi$. No quadratic term altering growth at infinity is added.
+
+Use the exact spin norm (99.6), also for measurable functions when taking its integral. Its polynomial model and exact divisor characterization were proved in §99.1:
+
+$$
+\|p\|_d^2=\frac{d+1}{\pi}\int_{\mathbb C}|p|^2(1+|z|^2)^{-d-2}\,dA,
+\quad e_{d,k}(z)=\sqrt{\binom dk}z^k,\quad
+\mathcal M_d=P\mathbb C[z]_{\le d-K_\Sigma}.
+\tag{100.20}
+$$
+
+Fix $k$. Choose $\chi\in C_c^\infty(\mathbb C)$ equal to one on $|w|\le r_0$, supported in $|w|<r_1$, $0\le\chi\le1$, with the closed $r_1$-disk uniformly disjoint from $\Omega_{d,h}$. The smooth compactly supported $q_{\rm loc}=\chi(z/h)e_{d,k}/P$ has no node singularities. Its $\bar\partial$ is supported on $A_h=\{r_0|h|\le|z|\le r_1|h|\}$. There $\phi=\phi_0$, curvature is comparable to $d$, and $|\bar\partial\chi(z/h)|\le C/|h|$. Equation (100.19) gives
+
+$$
+\bar\partial F=\bar\partial q_{\rm loc},\qquad
+\int|F|^2e^{-\phi}\,dA
+\le\frac Cn\int_{A_h}|e_{d,k}|^2(1+|z|^2)^{-d-2}\,dA.
+\tag{100.21}
+$$
+
+All $P$ factors cancel exactly on this annulus. The function $q=q_{\rm loc}-F$ has finite $L^2(e^{-\phi}dA)$ norm and is entire by the distributional Cauchy–Riemann equation: local mollifications are holomorphic on smaller disks, converge in $L^2_{\rm loc}$, and the holomorphic mean-value bound gives their locally uniform holomorphic limit. For each finite block (100.18) compares this weight at infinity to $|z|^{-2(d+2-K_\Sigma)}$, with positive block-dependent constants. Circle orthogonality and Tonelli applied to $q=\sum a_lz^l$ require convergence of $\int_{r_*}^\infty r^{2l-2(d+2-K_\Sigma)+1}\,dr$ for every nonzero $a_l$. It diverges for $l\ge d+1-K_\Sigma$, including logarithmically at equality. Therefore
+
+$$
+\deg q\le d-K_\Sigma,\qquad p_{d,k}=Pq\in\mathcal M_d,\qquad
+\|PF\|_d^2\le\frac Cn\frac{d+1}{\pi}
+\int_{A_h}|e_{d,k}|^2(1+|z|^2)^{-d-2}\,dA.
+\tag{100.22}
+$$
+
+The integral norm of $PF$ makes no holomorphic assertion about $F$. For $x=|z|^2$, the exact normalized radial law of $e_{d,k}$ is
+
+$$
+(d+1)\binom dk x^k(1+x)^{-d-2}\,dx,\qquad
+\mathbb E x=\frac{k+1}{d-k},\qquad
+\|e_{d,k}-p_{d,k}\|_d^2=O_k(n^{-1})\longrightarrow0.
+\tag{100.23}
+$$
+
+Indeed the radial mean follows from the beta integral. Markov bounds the mass outside $r_0|h|$ by $(k+1)/[(d-k)r_0^2h^2]=O_k(n^{-1})$. Thus the cutoff tail is $O_k(n^{-1})$ in squared norm and (100.22) is $O_k(n^{-2})$; use $p_{d,k}=\chi e_{d,k}-PF$. This proves fixed-number projection tending to one with only $dh^2\to\infty$, without a power-of-$d$ loss or an additional $dh^2/\log d$ hypothesis. For larger $\zeta>J_c$, nesting from a fixed nearby $\zeta'\in(J_c,\zeta)$ extends sufficiency even after topology changes or a charge vanishes.
+
+### 100.4. The opposite strict side and restoration of the experiment
+
+Fix $0\le\zeta<J_c$. Form the exact-charge domains (100.17) with $\lambda=1$. They converge to the domain (100.9), whose real interval $(f(\eta),f(1))$ contains zero. Pulling the Dirichlet data back by the convergent rational maps to the fixed unit circle, the Poisson formula gives convergence of their harmonic extensions on compact sets. Thus the strict sign above gives $u_{d,h}\le-\epsilon_0<0$ on a fixed small disk about zero. Let $H_{d,h}$ be the harmonic extension of $|w|^2$ and let $G_{d,h}$ be a holomorphic function with real part $H_{d,h}$; simple connectedness ensures its existence. Let $b_{j,d,h}$ be the exact-node Blaschke factors. For every unit $p\in\mathcal M_d$, the spin evaluation bound $|p(hw)|^2\le(1+h^2|w|^2)^d\le e^{n|w|^2}$ makes
+$p(hw)e^{-nG_{d,h}(w)/2}/\prod_j b_{j,d,h}(w)^{K_j}$ analytic with boundary modulus at most one. Its node singularities are removable. Maximum modulus gives
+
+$$
+|p(hw)|^2\le e^{n(|w|^2+u_{d,h}(w))},\qquad
+\frac{|[z^k]p|^2}{\binom dk}
+\le C\frac{d^k}{\binom dk}e^{-\epsilon_0 n}
+\longrightarrow0\quad(k\text{ fixed}).
+\tag{100.24}
+$$
+
+For the second inequality use Cauchy's estimate on $|z|=d^{-1/2}$, where $|w|=n^{-1/2}$, and $d^k/\binom dk\to k!$. Taking the supremum over unit $p$ gives fixed-number projection tending to zero. Negative $\zeta$ follows from nesting at $\zeta=0$. Smooth dependence also proves stability under $o(1)$ charge errors. All formulas use $\omega_j=-\tan(s_jh)/h$, even in $h$; $z=hw$ is holomorphic for either sign and all estimates use $h^2$ or $|h|$.
+
+We reuse, without duplicating, the full physical block-law proof (97.4)–(97.5), its coupling (92.16)–(92.18), and (99.13). Under the original **unconditioned** null marginal $p_{C,0}Z_d$, $Z_d=\sum_{k=0}^de^{-\xi k}$, they give
+
+$$
+\begin{gathered}
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\qquad
+\ell_{j,C}=mI-\delta g_js_j^2mh_m^2+o_{\mathbb P}(mh_m^2),\\
+\frac{K_j}{dh_m^2}\xrightarrow{\mathbb P}(s_j^2-\zeta/g_j)_+,\qquad
+\Pr\{k>L\mid C\}\le\frac{e^{-\xi(L+1)}}{1-e^{-\xi}}.
+\end{gathered}
+\tag{100.25}
+$$
+
+These identities retain every vacuum/double factor and spin multiplicity. Count errors, ceilings and $\log(m+1)$ are negligible because $\sqrt m=o(mh_m^2)$; higher Taylor terms are $o(mh_m^2)$ since $h_m\to0$. There is no assumption $\sqrt m\,h_m^4\to0$. The deterministic arguments apply on probability-tending-to-one parameter neighborhoods: otherwise choose a contradicting sequence of bad blocks converging to the asserted limits. First apply (100.23) or (100.24) for finitely many $k\le L$, then exhaust the thermal tail in (100.25), exactly as in §99.2. Bounded conditional acceptance permits averaging and proves (100.8) for the actual mixed null.
+
+The finite budget proof following (97.2) applies unchanged: each block costs at most $(d+1)p_{C,0}e^{-R}/(m+1)$, $d+1\le m+1$, and $\sum_Cp_{C,0}\le1$. Positivity makes the projection maximize acceptance over $0\le T\le T_m(R)$. Nesting brackets (100.4) between thresholds at any $\zeta_-<J_c<\zeta_+$; then $\zeta_\pm\to J_c$ proves (100.7) for every fixed $0<\varepsilon<1$, without a boundary law.
+
+For the actual cut delete the same remote bond $(N_m,N_m+1)$ in the reference and both preparation Hamiltonians, and recompute ordinary Petz with the cut reference and its actual retained compression. Let $\widehat\rho_{k,m}$, $\widehat\tau_{j,m}$, $k,j=1,2$, be the resulting actual nulls and alternatives. Take the inherited uniform collar bound $B_m\le C_0e^{-c_0(N_m-4)}=o(m^{-1/2})$. Equations (92.23), (99.16), and the proof of §99.4 give
+
+$$
+e^{-CB_m}\tau_{j,m}\le\widehat\tau_{j,m}\le e^{CB_m}\tau_{j,m},\qquad
+\sup_{0\le T\le I}|\operatorname{Tr}T(\widehat\rho_{k,m}^{\otimes m}-\rho^{\otimes m})|
+\le C\sqrt m B_m=o(1).
+\tag{100.26}
+$$
+
+The second estimate uses the faithful-chart bound $D(\widehat\rho_{k,m}\Vert\rho)=O(B_m^2)$, tensorization and Pinsker, as proved there. Choose the same sufficiently large $C$ for both labels and run
+
+$$
+\begin{gathered}
+\widehat T_m(R)=T_m(R+CmB_m),\qquad
+\operatorname{Tr}\widehat\tau_{j,m}^{\otimes m}\widehat T_m(R)\le e^{-R}
+\quad(j=1,2),\\
+\max_{k=1,2}\operatorname{Tr}\widehat\rho_{k,m}^{\otimes m}
+(I-\widehat T_m(R_m(\zeta)))\longrightarrow
+\begin{cases}1,&\zeta<J_c,\\0,&\zeta>J_c.\end{cases}
+\end{gathered}
+\tag{100.27}
+$$
+
+Tensor Loewner order gives both actual costs, and (100.26) transfers acceptance separately to both actual nulls. Since $mB_m=o(mh_m^2)$, the internal positive shift is covered by (100.25). Monotonicity under each actual null makes $\widehat T_m(R)$ minimize worst rejection among its subordinate effects; the same bracketing gives coefficient $J_c$. Each actual cut entropy center differs from $I$ by $O(B_m)=o(h_m^2)$, so it may replace $I$ at this scale. No equality of the cut nulls, exact cut Schur symmetry, or condition $mB_m\to0$ is used. This is the transferred construction; no intersection rebuilt from cut densities is asserted. $\square$
+
+### 100.5. Placement and attribution
+
+The evaluated candidate in this paper is precisely §97's defining-threshold hard intersection projection, together with its subordinate effects. Sections 95–98 already give other readouts with attainable loss $O(c)$; (100.7) evaluates the quadratic-loss candidate, not the unrestricted collective optimum or the whole-power-mixture entropy coefficient of §93. Acceptance at critical contact remains unresolved. For this original moving experiment, finite-threshold equality between the full unrestricted operator-spectral acceptance and the comparison-envelope prediction also remains unresolved. Theorem 100.1 closes the fixed-$c$ coefficient question left open in §99 while retaining Theorems 97.1 and 99.1 and their successive large-$c$ consequences. Preceding-volume §§23–26 and §§77–80 retain their earlier bracketing, mean-converse and finite-Gram results; their proofs are not repeated.
+
+The physical inverse and ordinary fermionic Petz formula retain the attribution of preceding-volume Proposition 2.1 and (91.1), including Swingle–Wang, [arXiv:1811.04956v3, Eq. (7), §III](https://arxiv.org/html/1811.04956v3). The geometric-mean comparison is Mosonyi–Szilágyi–Weiner, *On the error exponents of binary state discrimination with composite hypotheses*, IEEE Trans. Inf. Theory 68 (2022), 1032–1067, [Lemma IV.1 and (IV.95)–(IV.97)](https://arxiv.org/html/2011.04645v2); its geometric mean is a generally unnormalized positive comparison operator for a converse. Their Theorem IV.3 uses a doubled, symmetrized state construction. The weighted comparison-operator framework is further developed by Frenkel–Mosonyi–Vrana–Weiner, [arXiv:2503.13379v5, §§II, IV–V](https://arxiv.org/html/2503.13379v5). These results do not evaluate (100.4).
+
+Rational quadrature domains, Schwarz residues and the equal-charge Neumann oval are classical: Aharonov–Shapiro, *Domains on which analytic functions satisfy quadrature identities*, J. Analyse Math. 30 (1976), 39–73; Gustafsson, *Quadrature identities and the Schottky double*, Acta Appl. Math. 1 (1983), 209–240. The inspected primary exposition Gustafsson–Tkachev, [arXiv:1101.0799v1, §4, Proposition 1, §7.2, (21)–(24)](https://arxiv.org/html/1101.0799v1), supplies that attribution and the two-disk/Neumann-oval comparison. Equations (100.9)–(100.13) prove the particular univalence, harmonic extension and global sign needed here; harmonic quadrature alone is not used to select an obstacle solution.
+
+The weighted method is Hörmander, *$L^2$-estimates and existence theorems for the $\bar\partial$ operator*, Acta Math. 113 (1965), 89–152, [doi:10.1007/BF02391775](https://doi.org/10.1007/BF02391775). The exact planar estimate is derived in (100.19). Close primary precedents are Berman, [arXiv:math/0702357v2, proof of Theorem 3.7, (3.17), Theorem 3.9](https://arxiv.org/html/math/0702357v2); Ross–Singer, [arXiv:1312.1145v3, Theorem 3.3, (3.6)–(3.7)](https://arxiv.org/html/1312.1145v3); and Hedenmalm–Wennman, [arXiv:1805.00854v2, §3.5](https://arxiv.org/html/1805.00854v2). They use cutoff correction, inverse local curvature and growth forcing polynomial degree. Ross–Singer's Proposition 2.13 uses the normalized logarithm of a holomorphic section as a singular plurisubharmonic potential with a prescribed lower bound on its Lelong number. Our $\mathfrak u$ is the signed comparison function (100.11). Their fixed-potential/divisor asymptotics are not invoked for this moving finite-spin array.
+
+Derivation provenance is the owner's `two-node-owner-proof.txt` and `two-node-matching-owner-proof.txt` in `jacobi-weighted-bargmann`; consolidation uses the independently approved `jacobi-two-node-matching-review/section-100-matching-proof.txt` and its `terminal.txt`, and the publication-style converse in `jacobi-two-node-review/theory-append.txt`. The mathematical proof is given above, including the all-$c$ endpoint argument and finite-degree construction. The scoped addition is the exact contact coefficient and its literal testing transfer, with classical geometry and $L^2$ methods fully attributed; no worldwide priority, formal verification or official acceptance is claimed.
+
+## 追加锚（本行以下为增补区）
