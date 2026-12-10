@@ -1,0 +1,33 @@
+**Corollary 1105.2 (Actual phase-flag Petz risks).** Fix any qubit density $A$, any faithful qubit density $R$, and any $0\le m<1$. For each finite law $\pi_j>0$, $\sum_j\pi_j=1$, $|z_j|=1$, $\sum_j\pi_jz_j=m$, put $V_z=\operatorname{diag}(1,z)$ and
+$$
+\rho_\pi=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_\pi=\bigoplus_j\pi_jV_{z_j}RV_{z_j}^*.
+$$
+The actual channel is partial trace over the flags. With $\Phi_m$ denoting multiplication of off-diagonal entries by $m$, define
+$$
+P=\Phi_m(A),\quad Q=\Phi_m(R)>0,\quad L=Q^{-1/2}PQ^{-1/2},
+$$
+$$
+T_z=R^{1/2}V_z^*LV_zR^{1/2},\qquad
+Y_\pi=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+Here $Y_\pi$ is the whole ordinary Petz return for this actual reference and channel. No block is renormalized. Write the Bloch vector of $A-T_z$ as $a+B(\Re z,\Im z)^{\mathsf T}$, using $(\operatorname{Tr}XH,\operatorname{Tr}YH,\operatorname{Tr}ZH)$ for a Hermitian $H$, with $Y_{01}=-i$. Define $\gamma_i$ as in Theorem 1105.1 and set $b=|a+B(m,0)^{\mathsf T}|^2$. Over all such finite physical laws the exact set of optimal equal-prior, one-copy source-versus-own-return risks is
+$$
+\boxed{\left[\frac12-\frac14\sqrt{b+(1-m^2)\gamma_1},\;
+\frac12-\frac14\sqrt{b+(1-m^2)\gamma_2}\right].}
+\tag{1105.3}
+$$
+Every point is realized by two actual flags and their actual Helstrom measurement.
+
+*Proof.* The positive unital map
+$$
+H\longmapsto Q^{-1/2}\Phi_m(R^{1/2}HR^{1/2})Q^{-1/2}
+$$
+sends $R^{-1/2}AR^{-1/2}$ to $L$. Its extremal eigenvalue bounds imply that, for every unit phase $z$, the difference $R^{-1/2}AR^{-1/2}-V_z^*LV_z$ has a nonnegative and a nonpositive Rayleigh value. In dimension two its determinant is nonpositive, as is $\det(A-T_z)$ by congruence. This is the finite-reference argument of §1097. Thus $\|A-T_z\|_1$ equals the length of its affine Bloch vector, including singular sources. Trace-norm additivity gives $e_\pi=\|\rho_\pi-Y_\pi\|_1=\sum_j\pi_j\|A-T_{z_j}\|_1$. Apply (1105.2) and Helstrom's formula $R_{\rm opt}=1/2-e_\pi/4$. On flag $j$, the effect deciding source is $V_{z_j}\mathbf1_{(0,\infty)}(A-T_{z_j})V_{z_j}^*$.
+
+For every law the source and reference retained marginals are exactly $P,Q$, and their two environmental marginals both equal $\operatorname{diag}(\pi_j)$. Their true relative-entropy loss is the fixed finite quantity
+$$
+\Delta=D(A\Vert R)-D(P\Vert Q).
+$$
+The environmental law can vary between experiments. The return keeps its actual environmental weights $\pi_j\operatorname{Tr}T_{z_j}$ and actual retained marginal; its total trace is exactly $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$. Thus (1105.3) optimizes phase laws at the fixed actual retained pair and loss. A prescribed environmental law imposes an additional restriction. If $\gamma_2>0$, the lower residual strictly exceeds its barycentric norm $\sqrt b$, so that norm cannot even be approached by admissible finite laws. $\square$
+

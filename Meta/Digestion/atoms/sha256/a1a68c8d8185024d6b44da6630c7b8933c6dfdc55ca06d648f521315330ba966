@@ -1,0 +1,25 @@
+**Example 1105.3 (A strict faithful finite-reference fixture).** Take
+$$
+R=(I+\tfrac35X)/2,\qquad A=(I+\tfrac12Z)/2,\qquad m=25/39.
+$$
+Here $\sqrt{1-(3/5)^2}=4/5$, $\sqrt{1-m^2(3/5)^2}=12/13$, and exact physical multiplication gives
+$$
+a=(-169/240,0,1/15)^{\mathsf T},\qquad
+B=\begin{pmatrix}65/144&0\\0&-13/36\\0&0\end{pmatrix}.
+$$
+Consequently
+$$
+\det S=\frac{28561}{241864704}>0,\quad
+\gamma_1=\frac{169}{1296},\quad
+\gamma_2=\frac{\sqrt{24029041}-4804}{32400},\qquad
+0<\gamma_2<\gamma_1.
+$$
+The strict inequalities follow from $4804^2<24029041<9029^2$. The residual endpoints are
+$$
+e_{\min}=\frac{4\sqrt{8857}+7\sqrt{2713}}{1755},\qquad
+e_{\max}=\sqrt{19/75}.
+$$
+The minimum uses phases $1,-1$ with weights $32/39,7/39$, and the maximum uses $m\pm i\sqrt{1-m^2}$ with equal weights. To check these identifications directly, the squared branch norm, as a quadratic in $c=\Re z$, has $4q_2q_0-q_1^2=-1183/5400<0$, so its positive square root is strictly concave in $c$. Both retained marginals and $\Delta=\log(15/13)$ remain fixed. The actual returned branch trace is $169/144-13c/48$; for the antipodal law its environmental weights are $20/27,7/27$. The attained risk interval is approximately $[0.3741694261,0.3944370642]$. Both strict lower separation and nontrivial interval therefore occur in the same faithful finite-reference experiment.
+
+The lower-envelope proof and fixture are ordinary mathematical arguments, independently replayed with exact symbolic algebra and supplementary numerical checks. The upper envelope, determinant mechanism and physical Helstrom interpretation retain their attribution to §1097; no unrestricted ordinary-Petz coefficient or fixed-environment compression theorem is asserted.
+

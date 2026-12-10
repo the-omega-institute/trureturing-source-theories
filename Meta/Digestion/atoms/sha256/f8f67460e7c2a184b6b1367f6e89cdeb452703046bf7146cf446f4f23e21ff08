@@ -1,0 +1,4 @@
+## 1105. Lower circle envelope and the full physical one-copy risk interval
+
+Use Euclidean norms and unhalved trace norms. The upper circle envelope and finite-reference determinant argument used below are from XIX §1097 at commit `4856f0c93b931641177010912fe0220803a16759`. The lower envelope is the complementary assertion proved here.
+

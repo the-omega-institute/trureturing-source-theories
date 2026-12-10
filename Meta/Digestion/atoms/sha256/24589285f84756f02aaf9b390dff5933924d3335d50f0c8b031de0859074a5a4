@@ -1,0 +1,37 @@
+**Theorem 1105.1 (Lower circle envelope).** Let $a\in\mathbb R^3$, $B\in\mathbb R^{3\times2}$, $|\mu|<1$, and $g(z)=|a+Bz|$ for $z\in\mathbb R^2$, $|z|=1$. Write
+$$
+M=[a\ B],\quad S=M^{\mathsf T}M,\quad J=\operatorname{diag}(-1,1,1),\qquad
+\gamma_i=\lambda_i(BB^{\mathsf T}-aa^{\mathsf T}),\quad i=1,2,3,
+$$
+with eigenvalues ordered decreasingly. Then $\gamma_2\ge0$ and
+$$
+\boxed{\min_{\mathbb Ez=\mu}\mathbb E g(z)
+=\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_2}.}
+\tag{1105.1}
+$$
+The domain consists of all finite probability laws on the circle. A law on two distinct endpoints of a chord through $\mu$, with both weights positive, attains the minimum. If $S>0$ and the two positive roots of $\det(S-\gamma J)=0$ are distinct, the minimizing probability measure is unique. At $|\mu|=1$ the only law is the point mass at $\mu$.
+
+*Proof.* First take $S>0$. The symmetric matrix $T=S^{-1/2}JS^{-1/2}$ has two positive eigenvalues and one negative. Put $\gamma=1/\lambda_{\max}(T)$. Then
+$$
+C=S-\gamma J=S^{1/2}(I-\gamma T)S^{1/2}\ge0
+$$
+is singular. The roots of $\det(S-\gamma J)=0$ are the eigenvalues of $S^{1/2}JS^{1/2}=T^{-1}$. Its characteristic polynomial equals that of $MJM^{\mathsf T}$ by the matrix product identity. Thus $\gamma$ is its smaller positive eigenvalue, namely $\gamma_2$.
+
+For $v=(1,\mu)^{\mathsf T}$ and $u_z=(1,z)^{\mathsf T}$, the circle identity $u_z^{\mathsf T}Ju_z=0$ gives $g(z)=|C^{1/2}u_z|$. Jensen gives $\mathbb Eg\ge|C^{1/2}v|$, whose square is the expression in (1105.1).
+
+Choose $0\ne k=(k_0,k')\in\ker C$. Since $k^{\mathsf T}Sk=\gamma k^{\mathsf T}Jk>0$, $|k'|>|k_0|$. Hence $d=k'-k_0\mu\ne0$. Let $\mu+t_\pm d$ be its circle intersections, with $t_-<0<t_+$. Along this chord
+$$
+u_z=(1-tk_0)v+tk.
+$$
+The scale $1-tk_0$ is strictly positive: it is one at $t=0$, and a zero, when $k_0\ne0$, would give the exterior point $z=k'/k_0$. Thus the weights $t_+/(t_+-t_-)$ and $-t_-/(t_+-t_-)$ attain equality. Also $C^{1/2}v\ne0$, since every nonzero kernel vector has positive $J$ form, whereas $v^{\mathsf T}Jv<0$. When the two positive roots are distinct, $\ker C=\mathbb Rk$. Equality in the Euclidean triangle inequality forces every positively weighted $u_z$ into $\{\alpha v+\beta k:\alpha\ge0\}$; its first-coordinate-one slice is precisely this chord. Its two endpoints and mean determine the law uniquely, up to labels and repeated copies of the same atom.
+
+For singular $S$, use $S+\delta I$. Its circle function is $\sqrt{g^2+2\delta}$, differing uniformly from $g$ by at most $\sqrt{2\delta}$. Therefore its finite-law minimum converges uniformly in $\mu$ to the infimum for $g$. The ordered eigenvalues of $(S+\delta I)^{1/2}J(S+\delta I)^{1/2}$ converge to those of $S^{1/2}JS^{1/2}$, which have the same characteristic polynomial as $MJM^{\mathsf T}$ even when singular. This proves the value in (1105.1) and $\gamma_2\ge0$. Normalize the attaining chord directions and take a subsequence in the compact circle. At a fixed interior mean, endpoints and positive weights depend continuously on direction, so their limit is a two-point attainer. This includes zero functions, vanishing envelope values and degenerate limiting kernels. Strict convexity of the disk proves the boundary-mean assertion. $\square$
+
+Together with §1097.1, the full attained set is
+$$
+\left[\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_2},\;
+\sqrt{|a+B\mu|^2+(1-|\mu|^2)\gamma_1}\right].
+\tag{1105.2}
+$$
+Indeed chord value is continuous in its direction, and both extrema have chord attainments. Connectedness of the direction circle gives every intermediate value with two distinct phases and positive weights.
+
