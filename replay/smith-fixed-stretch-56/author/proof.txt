@@ -1,0 +1,639 @@
+SHARED-EDGE TWO-CYCLE RECOVERY AT EVERY FIXED STRETCH
+Sharp fixed readouts, actual CSS recovery, and a Smith/erasure-profile separation
+11 December 2026
+
+RESULT AND PRECISE SCOPE
+
+Fix a physical stretch s>=1, two detour lengths r1,r2>=2, any finite
+forest attached to the source theta without creating another source
+cycle, a prime p and a precision k>=1. The source branches have lengths
+(1,r1,r2); their common branch is one actual edge, not two copies. A
+source row is replaced by private paths (U,P,L,Q) of lengths
+(s,s+1,s,s+1), and each source vertex has one actual shared vertical.
+Let t>=0 be a substitution budget and e>=0 a flagged-erasure budget.
+Put
+
+ K=2t+e+1,  lambda=s(1+min(r1,r2)),
+ M_s(K)=max(ceil(3K/2), 2K-s).                              (A)
+
+The exact minimum number of FIXED ORIGINAL-COORDINATE queries for the
+two source-cycle totals is
+
+             4 M_s(K)  if K<=lambda;  infinity otherwise. (B)
+
+The same minimum holds for any common nontrivial quotient of both
+totals, its joint zero test, and the pair of corresponding integral
+torsion marks when their order divides the physical reply modulus.
+Private randomization with pointwise almost-sure correctness and one
+uniform almost-sure hard cap does not improve this FIXED minimum.
+An explicit decoder is given below. No exact adaptive minimum is claimed.
+
+There are two explicit simplicial realizations of this SAME physical
+mask, with identical nonunit integral Smith factors, identical abstract
+mask-inclusion data, and identical whole-mask CSS erasure profiles at
+EVERY prime-power qudit dimension, but different proper-subset erasure
+data and different robust recovery possibilities. Their mask classes are
+respectively
+
+ p^(k-1)(x,y) and p^(k-1)(H,x) in (Z/p^k)^2.               (C)
+
+For qudit dimension p^a, a>=k, (B) is also the exact minimum number of
+retained mask qudits for quantum recovery in the first realization,
+with protected off-mask qudits, permanent erasure of the other mask
+qudits, and the stated t unknown errors and e additional flagged
+erasures on retained qudits. In the second realization recovery is
+impossible even retaining the entire mask whenever 2t+e>=2s+1.
+
+Full ambient modular Hodge responses are retained as full vectors.
+Their recovery is equivalent to full-current recovery on EACH actual
+ambient complex; both are impossible when 2t+e>=2s+1. They are not
+identified with the two-cycle class.
+
+Concrete new fixed-stretch cases: for two source squares sharing an
+edge, s=4 and r1=r2=3, six substitutions require exactly 88 fixed
+queries for the cycle pair, and seven require 104; eight are impossible.
+The mask has 132 original edges. Full current/full ambient response
+are already impossible at five substitutions. These statements hold
+for every p,k, including p=2,k=1 and nonunit input coefficients.
+
+1. IMMUTABLE SOURCES AND THE MISSING CASE
+
+Theory source repository, read-only HEAD and requested pin:
+  0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf.
+Main-volume path: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md.
+Continuation path: same basename followed by _CONTINUATION_I.md.
+The initial read-only status was clean. Git review used
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. No history search, object
+fetch, repository mutation or main-trureturing access was needed.
+
+Read the requested predecessor
+petz-smith-jacobi-dec11/smith/nonconserved_proof.txt. Its eleven-query
+conditional theorem is already present as continuation section 55 at
+the requested pin. That theorem is not relabelled as a new result here.
+
+Specific antecedents in this pin:
+ * Main Theorem 1 proves 12t+8 for the cycle pair when s=t>=1, its
+   pairwise branch-distance mechanism, and integral lifting.
+ * Main Theorem 19.3 proves the isolated native s=4,t=5 case, 72.
+ * Sections 32--34 give circuit/distance and quantum-recovery mechanisms
+   for the SCALAR inclusion cH; sections 39--41 give the full modular
+   response and fixed-current comparison.
+ * Theorem 5 supplies the graph-cylinder/private-disc construction and
+   the scalar and three-survivor integer presentations. Its unit-pivot
+   construction is reused with TWO annotations here, explicitly changing
+   the ambient realization while keeping every physical mask edge.
+ * Sections 43--55 contain adaptive scalar/current and prescribed-prefix
+   results. They do not give (B) for all radii at fixed stretch, nor the
+   paired two-survivor separation (C).
+
+The genuinely missing extension is the complete capped-branch solution
+at fixed s and arbitrary t,e, with its two-survivor CSS specialization
+and the concrete same-Smith, same-whole-mask-profile separation. The
+case s=t and the native 72 count are recovered checks, not new cases.
+This is a repo-relative contribution. The general distance and
+Knill--Laflamme principles and the general fact that algebraic invariant
+factors need not determine Hamming distance are not claimed as new.
+
+2. PHYSICAL WORDS, INTEGRAL LIFTS AND TARGETS
+
+Orient each core branch from a to b, forest rows arbitrarily, and each
+vertical from lower to upper. Let D be head-positive source incidence.
+Coefficients are constant on a private path, with
+
+ T=U+P+L+Q,   DT=0,   S=U+P,   V=-DS.                   (2.1)
+
+Leaf elimination gives T=0 on forest rows. On core branches T has
+constant values (x0,x1,x2), with x0+x1+x2=0. Write x=x1,y=x2. Put
+H=sum_rows(U+Q), in these fixed working orientations. Reversing any
+physical coordinate just applies its known sign to replies.
+
+Every solution of (2.1) over R=Z/d, d>=2, is an allowed integral input
+modulo d: lift x,y to integers and use (-x-y,x,y) on the branches,
+zero on forest rows; lift U,P,L independently; set Q=T-U-P-L and
+V=-D(U+P) over Z. Thus no saturation or field assumption is hidden.
+
+Take a fixed finite ambient coordinate set containing the mask. The
+integral input, one erasure set E of size <=e, and ONE complete received
+word on its complement, differing from the honest input at <=t actual
+coordinates, are fixed before any private seed. Honest off-mask input
+values are zero. A query to E returns the special symbol bottom; other
+queries return the fixed residue. A coordinate is queried at most once.
+Errors or erasures off the selected set consume the global budgets too.
+The e=0 specialization is exactly the inherited static-word model.
+
+For a nonadaptive scheme a fixed set Q is chosen before replies. The
+target is (x,y) in R^2, or (x,y) in (Z/r)^2 for a fixed divisor r>1 of d,
+or its joint zero test. An integral mark c(x,y) in (Z/n)^2 has order
+r=n/gcd(n,c). When r|d it is equivalent to the quotient target. If r=1
+it is constant and needs zero queries. If r does not divide d, zero
+and d times a unit source circuit have the same entire honest residue
+word and different marks and zero statuses: recovery is impossible
+even with t=e=0. The raw INTEGER pair is not a finite-precision target.
+
+For two candidates with distinct targets let their projected distance
+on Q be L. They can share a legal queried transcript exactly when
+L<=2t+e. In one direction remove their at most e common erased positions
+and apply the triangle inequality on the rest. In the other, erase
+min(e,L) differing positions and divide the remaining <=2t differences
+into two sets of size <=t. Choose the common replies from the opposite
+candidate on the two respective parts. Complete unqueried positions
+honestly separately for each candidate. Both full words and their
+common erasure pattern are static; neither is chosen during an actual
+experiment. This proves the distance criterion K=2t+e+1.
+
+3. THE CAPPED THREE-BRANCH OPTIMIZATION
+
+Let capacities C0<=C1<=C2 be positive integers. Nonnegative integer
+weights Wi<=Ci satisfying Wi+Wj>=K for every i!=j exist exactly when
+K<=C0+C1. In the feasible case their minimum sum is
+
+       M=max(ceil(3K/2),2K-C0).                          (3.1)
+
+Necessity of feasibility follows from the two smallest capacities.
+Summing all three pair inequalities gives sum Wi>=ceil(3K/2).
+Summing the two inequalities involving W0 gives sum Wi>=2K-W0,
+hence the second bound in (3.1).
+
+For attainment put a=min(C0,floor(K/2)) and take
+
+                  (W0,W1,W2)=(a,K-a,K-a).              (3.2)
+
+When C0<floor(K/2), feasibility supplies K-C0<=C1<=C2, and
+the sum is 2K-C0, the larger bound. Otherwise a=floor(K/2).
+For even K all three weights are K/2 and fit. For odd K=2h+1,
+the weights are (h,h+1,h+1). If C0=h, feasibility forces C1>=h+1;
+if C0>=h+1 this is automatic. Their sum is ceil(3K/2).
+This proves all cases, including K=1. For the shared-edge theta the
+capacities are s,sr1,sr2, with the detours reordered if necessary.
+
+4. SHARP FIXED PHYSICAL QUERY COUNT
+
+Necessity, allowing vertical, tree and ambient queries. In the upper
+layer, assign to row f the lesser of its query counts on U_f and P_f;
+sum these minima on each core branch to obtain Wi. For any pair of
+branches choose, row by row, the cheaper upper path and route a signed
+unit source circuit on the chosen paths. This is a genuine integral
+mask circulation. It stays entirely in one layer, so V=0; its forest
+and off-mask coefficients are zero. It changes the joint cycle target
+by a unit, also after passing to any nontrivial quotient or mark, and
+has exactly Wi+Wj queried support positions. The distance criterion
+therefore forces every pair sum to be >=K. Each row minimum is <=s,
+since U has only s segments. The sum of the two path query counts on
+each row is at least twice its minimum. Section 3 therefore forces
+at least 2M_s(K) upper horizontal queries. Applying the identical
+argument to L,Q forces another 2M_s(K) lower horizontal queries.
+No vertical, forest or off-mask query can help these witnesses.
+If K>lambda the full mask already fails this necessary condition.
+
+Attainment. Use (3.2) with C0=s. Distribute Wi on the rows of branch
+i as integers wf in [0,s]; for example fill successive rows up to s.
+On EACH of the four original paths of row f, query wf distinct
+segments. Query no vertical, forest or off-mask coordinate. This is
+a legal set with 4 sum Wi=4M_s(K) original queries.
+
+For any horizontal-only set, put wf equal to the minimum of its FOUR
+path counts on row f and Wi=sum_branch_i wf. Its exact projected
+distance for the joint cycle target or any nontrivial common quotient is
+
+                       min_(i!=j)(Wi+Wj).               (4.1)
+
+Indeed a residue difference with different target has nonzero totals
+on at least two branches. On every row of such a branch at least one
+path coefficient is nonzero, costing >=wf queried discrepancies.
+This uses only a sum equation, not division by a nonunit. Conversely
+route a signed unit circuit on the minimizing pair, choosing a cheapest
+path independently on each row and setting the ACTUAL verticals to
+-D(U+P). Those verticals may be nonzero, but none is queried. This is
+an integral lift and achieves the asserted distance. It also compares
+zero with a target-nonzero input, so it proves the zero-test assertion.
+Our allocation gives (4.1)>=K. This proves (B) for all d>=2 and hence
+all prime powers, with arbitrary t,e and arbitrary attached forests.
+
+Exact characterization of minimizers. Every optimal fixed set contains
+only core horizontals and has equal counts wf on all four paths of
+each row, with sum wf=M_s(K), wf<=s, and all branch pair sums >=K.
+For proof, the lower bound has already used the entire allowed query
+count on core horizontals, so all other queries vanish. Equality in
+each layer's count/minimum inequality makes its two path counts equal,
+and both layer weight sums equal M_s(K). Apply (4.1) to the rowwise
+minimum of these two layer weights. Section 3 makes the sum of these
+minima at least M_s(K). Since each layer sum is already M_s(K), the
+two weights agree on every row. The converse follows from (4.1).
+This describes all optimal QUERY COUNTS; positions within a constant
+path may be any distinct original segments.
+
+5. AN EXPLICIT DECODER AND RANDOM-SEED QUANTIFIERS
+
+For each row f and copy j<=wf, sum the four replies in its j-th
+U,P,L,Q group. These groups use disjoint original coordinates. Mark
+a group erased if at least one of its four queries is erased; otherwise
+its sum is a reported copy of that row's true T_f. At most e groups
+are erased. At most t other group sums are wrong, since a wrong sum
+requires at least one actual substituted physical coordinate. Multiple
+errors can cancel inside a group, which only reduces this number.
+
+This is a repeated zero-sum triple with branch block lengths Wi.
+Enumerate x,y in R, put x0=-x-y, and retain pairs whose branch values
+disagree with at most t unerased group sums. The true pair survives.
+Different pairs differ on at least two whole branch blocks, hence
+on at least K positions before erasures and at least 2t+1 afterwards.
+They cannot both survive. Return the unique pair and then its quotient
+or mark. This finite decoder is complete; no polynomial complexity in
+log d is claimed or required. Reducing replies modulo r first is also
+valid and cannot increase the error budget.
+
+The same argument shows exactly which physical group words are tested
+by the replay; it is not an assumption of a row-sum oracle. Every sum
+is computed after four separately charged original-coordinate queries.
+
+For a fixed finite ambient edge set, ring and budgets there are finitely
+many residue inputs, erasure sets and received words. Choose one integral
+representative per residue input, which suffices when r|d. Intersect
+their probability-one correctness and uniform hard-cap events for a
+private randomized fixed readout. A seed in this finite intersection
+defines one deterministic fixed readout correct on ALL pairs with the
+same cap. It obeys the lower bound. The deterministic construction
+attains it. This does not give an adaptive query-count lower bound.
+The full-word impossibility above, in contrast, applies to EVERY
+adaptive policy and every private seed as well: its two static instances
+return the same whole word and the same erasure flags.
+
+6. TWO ACTUAL AMBIENT COMPLEXES WITH THE SAME ABSTRACT SMITH DATA
+
+Here take d=n=p^k and c=p^(k-1). Define two integer homomorphisms on
+the integral mask cycle lattice L:
+
+            f_D(z)=(x(z),y(z)),   f_A(z)=(H(z),x(z)).     (6.1)
+
+Both are onto Z^2. For f_D, a source circuit B1-B0 routed entirely
+through P paths gives (1,0), and B2-B0 gives (0,1). For f_A, a row
+connector U-P gives (1,0), and the first P-only source circuit gives
+(0,1). All forced verticals are included (and vanish in these particular
+witnesses). Thus both annotation maps have Smith factors 1,1 before
+the common multiplication by c.
+
+Explicit construction, not an assumed quotient oracle. Choose a spanning
+tree of the connected physical G and its integral fundamental circuits
+gamma_1,...,gamma_b, where b=3m+2 if the attached forest has been counted
+in m. Extend the tree along a private anchor path to two disjoint
+off-mask three-edge circles u1,u2. For model D or A, put a_j=f(gamma_j).
+Attach one word disc with rim
+
+                 gamma_j u1^(-c a_j1) u2^(-c a_j2)      (6.2)
+
+for every j, and one disc with rim u_i^n for each i. All loops are based
+using the tree; the tree excursions have zero abelianization. A finite
+digit-stage replacement of powers is possible as in Theory Theorem 5,
+but is unnecessary for existence or the small replay; no uniform check-
+weight or complexity claim is made for this direct-power version.
+
+For an explicit simplicial realization take a graph cylinder on this
+extended graph, put each relator at a separate positive level, and
+attach its disc there. For a rim walk v0,...,v_(l-1), use l new private
+vertices z_j, the triangles
+ (v_j,v_(j+1),z_(j+1)), (v_j,z_(j+1),z_j),
+with cyclic indices, and triangulate the private polygon (z_j) by a fan.
+Adjacent rim vertices are distinct and l>=3; rim repetitions at different
+positions are allowed because all z_j are private. The strip and polygon
+are a triangulated disc before the rim is attached, with its interior
+embedded. The bottom graph G is unchanged, including every private
+path segment and single vertical. Each disc adds exactly its rim relation
+on first homology and no other relation; the cylinder retracts onto the
+extended graph. This follows either by the relative homology sequence
+of disc attachment, or by abelianizing the resulting loop presentation.
+
+In the integral presentation, each relation (6.2) has its own unit
+coefficient on gamma_j. Eliminate these b generators. The remaining
+relations are exactly n u1=0, n u2=0. Consequently, for BOTH models,
+
+ H1(X;Z)=(Z/n)^2,        i_*[z]=c f(z).                 (6.3)
+
+These are actual integral boundary quotients, not just equal group orders.
+The nonunit factors are n,n (omit unit factors when n is a unit, which
+does not occur here). Since f is onto, the image of the mask inclusion
+is (c Z/n)^2 and, after a unimodular choice of domain basis, the inclusion
+is diagonal c,c,0,...,0 into (Z/n)^2. Thus the two inclusions have the
+same abstract domain, target and Smith data. The cokernel is
+(Z/c)^2, with the convention Z/1=0. Their domain identifications do
+not preserve physical supports. No claim is made that their actual
+boundary matrices or their physical support-labelled inclusions agree.
+There is no claim of retaining the original mixed A5 representation:
+the new constructions use the basic unit relators stated explicitly.
+
+7. THE FULL COEFFICIENT AND CSS ERASURE TOWER
+
+Put one cyclic q=p^a dimensional qudit, a>=1, on EVERY actual edge of
+either constructed X. Vertex coboundaries are X checks and actual
+triangle boundaries are Z checks. They commute since B1 B2=0. Let
+g=p^min(k,a). Since H0(X;Z)=Z is free, the coefficient exact sequence
+gives H1(X;Z/q)=(Z/g)^2. The code dimension is
+
+                         p^(2 min(k,a)).                 (7.1)
+
+For completeness, the commuting-check projector has rank
+q^|edges|/(|im B1^T| |im B2|)=|ker B1|/|im B2|=|H1(X;Z/q)|.
+The equality of image sizes for B1 and B1^T follows directly from
+their integer Smith forms, or finite character duality. This argument
+does not treat Z/p^a as a field.
+
+A mask-supported Z centralizer is a graph cycle modulo q and lifts
+integrally by (2.1). Its logical class is c f(z) in (Z/g)^2. Surjectivity
+of f proves that its supported logical-Z group is
+
+             0 if a<k;      (Z/p)^2 if a>=k.             (7.2)
+
+A mask-supported X centralizer is an ambient cocycle. It vanishes
+on the two off-mask survivor circles. These generate integral first
+homology, so its homomorphism H1(X;Z)->Z/q is zero. The degree-one
+universal-coefficient sequence has no Ext(H0,Z/q) term; hence that
+cocycle is an ambient coboundary. Its supported logical-X group is
+zero for every a. This also proves the assertion on every subset of G.
+
+Generalized X,Z operators span the full operator algebra in every cyclic
+dimension. A Pauli failing to commute with a check has zero code
+compression, by conjugation with that check and its nontrivial phase.
+A centralizing Pauli is scalar on the code exactly when its logical
+class is zero. Nonzero Z logicals are nonscalar: a character of the finite
+homology group detecting their class supplies a cocycle X logical with
+nontrivial commutation phase. Such a character exists also over Z/q
+because all these group exponents divide q. The erasure form of the
+Knill--Laflamme criterion therefore proves, for BOTH models,
+
+             erasure of all G is correctable iff a<k.    (7.3)
+
+Thus the integral nonunit factors, the abstract inclusion image and
+cokernel, code dimension at EVERY a, both supported logical groups,
+and whole-mask correctability at EVERY a all agree. For k=1 the
+whole-mask erasure is uncorrectable at every a>=1, as the formula says.
+
+But their proper-subset erasure data differ explicitly. Let C be the
+actual support of a single U-P row connector, of size 2s+1. Every graph
+cycle supported on C is a multiple of that connector and has x=y=0.
+For model D its supported Z class is zero, and its X quotient is zero
+by the preceding argument. Erasure of C is exactly correctable. For
+model A the unit connector has H=1,x=0 and hence nonzero class c(1,0)
+whenever a>=k. Erasure of C is uncorrectable. The erased physical set
+is identical in the two masks; no new coordinate or virtual edge is used.
+This is a strict separation, not a claim that complete subset-erasure
+data would fail to determine distance. In fact such complete data WOULD
+distinguish these examples, already on C.
+
+8. EXACT RETAINED-QUDIT RECOVERY AND A RECOVERY PRESCRIPTION
+
+Consider model D, a>=k. Fix retained mask set Q. The other mask qudits
+are erased; all off-mask qudits are protected. Additionally permit t
+unknown arbitrary errors on retained qudits and e flagged erasures
+there. Erasure flags are supplied to recovery; unknown errors need
+not be Pauli errors. The error span for a fixed flag pattern contains
+all Paulis on erased qudits times Paulis on <=t further retained
+positions. Products of pairs of errors span Paulis on the permanent
+erasure set, the flagged set, and <=2t additional retained positions.
+Conversely any such last support splits into two sets of size <=t.
+
+All supported X logicals on G are trivial. A product in this family
+has nonscalar compression exactly when its Z part is a mask cycle
+with nonzero c(x,y) and at most 2t+e support hits in Q. The exact
+class distance is therefore the classical projected distance in
+sections 2--4, using the actual homology map (6.3). Universal exact
+quantum recovery exists iff that distance is >=K. This proves that
+(B) is also the SHARP number of retained mask qudits. This is a
+quantum erasure/error correction statement with protected ambient
+qudits, not an interpretation of adaptive classical querying as a
+quantum measurement protocol. For a<k the whole mask is correctable
+already, so zero retained mask qudits suffice for this model.
+
+An explicit finite recovery prescription is available, rather than only
+an appeal to a named criterion. For each known flag pattern take a
+finite Kraus/error basis E_j for the indicated erasure-and-error family
+and the actual code projector P. The proved scalar-compression identity
+is P E_i^* E_j P=alpha_ij P. Diagonalize the positive semidefinite
+matrix alpha. On each positive-eigenvalue direction form the normalized
+linear combination F_l; then V_l=F_l P is an isometry from the code
+and V_l^* V_m=delta_lm P. The ranges Pi_l=V_l V_l^* are orthogonal.
+For any fixed code density operator sigma define
+
+ R(Y)=sum_l V_l^* Y V_l + Tr((I-sum_l Pi_l)Y) sigma.       (8.1)
+
+This map is completely positive and trace preserving and corrects
+every trace-preserving noise whose Kraus operators belong to that
+error span. The usual expansion of each E_j in the normalized F_l
+shows that the first term returns the original code density matrix;
+the second term completes the map off the error ranges. Null Gram
+directions annihilate the code and need no inverse. Thus (8.1) also
+handles degeneracy and composite-dimensional codes.
+
+For model A, the connector C has nonzero supported logical class and
+|C|=2s+1. If 2t+e>=2s+1, even Q=G fails the same product criterion.
+No quantum recovery on the full code exists for that family. The
+classical version has an equally explicit obstruction: erase up to e
+positions of C and split its remaining support into two sets of size
+<=t to form a common static word for zero and the unit connector.
+Their full ambient classes differ. This prevents class recovery by
+any adaptive coordinate policy, including randomized zero-error ones.
+
+Combining (A)--(B) with this obstruction yields a strict finite-versus-
+impossible separation whenever
+
+                    2s+2 <= K <= lambda.                (8.2)
+
+For a>=k, the classical ambient-class target in model D is equivalent
+to (x,y) modulo p; its fixed count remains (B). Model A is impossible
+on the same physical mask and budgets. Their global data in section 7
+still coincide. In the native 94-edge mask s=4,r1=r2=2,t=5,e=0,
+model D needs exactly 72 fixed reads/retained qudits; model A is
+impossible. The 72 classical detour value is inherited; the paired
+two-survivor CSS realization and profile separation are the added result.
+
+9. FULL AMBIENT MOD p^k RESPONSE: NO DROPPED COORDINATES
+
+For EITHER actual simplicial complex, on all its actual oriented edges
+use its own integer boundary maps and unit simplex metrics:
+
+ Delta=B1^T B1+B2 B2^T,   A=I+p Delta,
+ G=sum_(j=0)^(k-1) (-p Delta)^j over Z/p^k.               (9.1)
+
+The geometric series gives AG=GA=I, including p=2 and k=1. For a cycle
+x=i(z), B1B2=0 gives
+
+             A x-x=B2(p B2^T x).                         (9.2)
+
+It follows that the full response is a cycle in the same ACTUAL
+ambient homology class. A is local to edges sharing a vertex or a
+triangle; G has adjacency radius at most k-1. The target is ALL of
+A i(z), with its possibly nonzero off-mask coordinates. Probes still
+read ORIGINAL INPUT coordinates and never transformed coordinates.
+Knowing z computes this full response; knowing the full response,
+apply G and restrict to G to recover z. These query-free operations
+preserve the precise input, static corrupted word, flags and seed.
+
+Zero and the connector have different full responses by invertibility.
+When 2t+e>=2s+1 the same common static physical word from section 8
+therefore proves full-response impossibility in both models. In the
+window (8.2) the recoverable target is a two-cycle class (or the raw
+cycle pair), while the full response remains impossible. No rational
+projection, ambient coordinate truncation, harmonic replacement or
+division by a nonunit is involved. The ambient matrices of the two
+models need not coincide and are never silently identified.
+
+10. NUMERICAL CONSEQUENCES AND COUNTERCHECKS
+
+For pure substitutions e=0 the shared-edge formula simplifies to
+
+ N_t = 12t+8                  for 0<=t<=s,
+       16t+8-4s               for s<t<=floor((lambda-1)/2),
+       infinity               for larger t.              (10.1)
+
+At t=s both formulas agree. When the displayed upper endpoint is
+smaller than s, only applicable branches are used (for r_i>=2 it
+is at least s except the harmless s=1 boundary, where it also equals s).
+The source-tree attachments make no difference. At t=0 the value is
+eight, including s=1. For s=4,r1=r2=2 the sequence is
+ 8,20,32,44,56,72,infinity,... .
+For s=4,r1=r2=3 it is
+ 8,20,32,44,56,72,88,104,infinity,... .
+For this last mask the source has seven rows and six vertices, so
+there are 7*18+6=132 physical edges. At t=6 use branch weights
+(4,9,9), total 22; put row weights 4 on ab, (4,4,1) on each detour.
+At t=7 use (4,11,11) and (4,4,3). All selected path counts are <=4,
+including on the shorter U,L paths. No single physical vertical is
+replicated or assumed readable twice.
+
+At t=8 the shortest unit source circuit, of length lambda=16, admits
+a common entire word split 8 against 8 with zero. Thus even an adaptive
+policy reading the whole 132-edge mask cannot recover the pair.
+By contrast a row connector has length 9; already t=5 can split it
+4 against 5. Scaling that connector by ANY nonzero delta modulo p^k
+retains every support position, even when delta is a nonunit. It may
+kill a p-torsion class if p|delta, so the class-impossibility witness
+uses a UNIT delta. These are different statements and are not confused.
+
+Other required counterchecks:
+ * Even K (nonzero erasure budget) uses ceil(3K/2), not 3t+2.
+ * Off-mask response coordinates are retained; off-mask input errors
+   consume budgets but cannot help either lower witness.
+ * A mask containing only a connector has zero cycle pair although
+   its current and full response can be nonzero.
+ * The scalar H and pair (H,x) are distinct targets from (x,y).
+ * Equal whole-mask erasure towers do not mean equal erasure data
+   on all proper subsets; C explicitly separates the latter.
+ * No exact adaptive count, unique integral representative, unchanged
+   A5 holonomy, bounded-check-weight claim, or Lean proof is asserted.
+
+11. PUBLISHED ANTECEDENTS AND NOVELTY BOUNDARY
+
+The following concrete primary sources were retrieved as PDFs and
+examined, with extraction locations and SHA256 digests in antecedents.txt:
+
+[KL] E. Knill and R. Laflamme, Theory of quantum error-correcting codes,
+Physical Review A 55, 900--911 (1997), arXiv:quant-ph/9604034,
+Theorem 3.2, PDF page 13, equations (19)--(20). This is the necessary
+and sufficient scalar-compression criterion reused in sections 7--8;
+the recovery prescription (8.1) is its standard constructive proof.
+  https://arxiv.org/abs/quant-ph/9604034
+
+[HDM] E. Hostens, J. Dehaene and B. De Moor, Stabilizer states and
+Clifford operations for systems of arbitrary dimensions and modular
+arithmetic, Physical Review A 71, 042315 (2005),
+arXiv:quant-ph/0408190v2, introduction and Pauli formalism. It explicitly
+treats nonprime cyclic dimensions with modular arithmetic. It is an
+antecedent for that formalism, not a theorem about these theta masks.
+  https://arxiv.org/abs/quant-ph/0408190
+
+[DKLP] E. Dennis, A. Kitaev, A. Landahl and J. Preskill, Topological
+quantum memory, Journal of Mathematical Physics 43, 4452--4505 (2002),
+arXiv:quant-ph/0110143, PDF pages 5--6: homologically
+trivial cycles act as stabilizers; shortest nontrivial cycles control
+code distance. The lattice and field setting there does not supply the
+fixed-stretch cyclic-ring query formula (B) or the paired presentations
+(6.1)--(6.3). Its general homological-distance mechanism is reused.
+  https://arxiv.org/abs/quant-ph/0110143
+
+As an expository crosscheck, V. Guruswami's Introduction to Coding
+Theory lecture 1, PDF page 5, lists the standard distance/error/erasure
+equivalences. Its linear-code section is over finite fields; the proof
+here separately establishes the needed cyclic-ring and quotient cases.
+  https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf
+
+None of these cited locations states the capped physical allocation,
+its all-optimal-count characterization, or the explicit paired
+two-survivor construction with its whole-mask/proper-subset distinction.
+This bounded antecedent check does NOT establish worldwide priority.
+In particular, the general observation that Smith factors omit physical
+support information is elementary coding theory, not a priority claim.
+The contribution claimed here is the complete sharp specialization and
+its fully specified physical/ambient separation relative to the pin.
+
+12. ONE EXACT REPLAY AND EVIDENCE BOUNDARY
+
+The one completed replay uses this command:
+  python3 -I -B replay.py > replay_result.json
+
+The standard-library replay performs bounded exact checks, not a
+parameter search for a theorem:
+ * exhaustive capped-three-weight optimization for sorted capacities
+   1<=C0<=C1<=C2<=12, including infeasible K and both parities;
+ * actual simple mask-circuit enumeration, with original segment IDs
+   reconstructed after suppression of private degree-two vertices;
+   several stretches, unequal detours, and attached source leaves;
+ * every feasible K on those masks, with moduli 2,3,4,8,9,25 where
+   specified in the code, comparing exact circuit distances;
+ * all binary radius-six grouped STATIC words for all four pairs on
+   the 88-query readout, plus a complete small mixed-erasure replay;
+ * an explicit 88-query physical mod-nine received word with six
+   original substituted IDs, decoded by enumeration of all 81 pairs;
+ * a full static word at distances four and five from zero and the
+   connector, with different alternate ambient-class labels;
+ * actual simplicial cylinder/private-disc lists for both models at
+   (p,k)=(2,2),(3,2), preserving every original mask edge, checking
+   B1B2=0, full-vector modular inversion, the boundary identity (9.2),
+   and recording nonzero off-mask response counts and full-vector hashes;
+ * exact small coefficient-tower checks, with primitive annotation
+   minors checked and the PRESENTATION unit-elimination certificate
+   explicitly distinguished from a numerical full-boundary Smith run.
+
+The initial launch exited before binary-word and ambient verification
+because this system Python lacks int.bit_count. The two calls were
+replaced by the equivalent bin(integer).count('1') and the SAME bounded
+replay restarted; no search scope changed. replay_launch_failure.txt
+preserves that launch failure. "One replay" here means one completed
+exact validation, not a claim of a successful first process launch.
+
+The universal conclusions follow from sections 2--9, not from finite
+modulus extrapolation or from reconstructing a convenient contracted
+oracle. The replay's small ambient models use s=1,r1=r2=2; the 88-query
+example uses s=4,r1=r2=3. They are separate parameter checks, not a
+claim that the same ambient matrix was built at both sizes. No complete
+large ambient Smith computation, Lean/kernel check, external acceptance
+or independent second-agent audit is claimed.
+
+Recorded completed replay: exit 0 on Python 3.9.6, all assertions passed.
+  364 capacity triples, 161,070 weight tuples, 4,459 threshold cases;
+  131,050 actual simple circuits across the five stated masks;
+  440,224 complete binary grouped static input/word pairs at radius six;
+  172 complete small mixed-erasure input/word pairs;
+  120 small model/coefficient cases;
+  four actual simplicial ambient complexes, respectively
+    (p=2,D): 696 vertices, 2901 edges, 2206 triangles;
+    (p=2,A): 756 vertices, 3141 edges, 2386 triangles;
+    (p=3,D): 804 vertices, 3333 edges, 2530 triangles;
+    (p=3,A): 894 vertices, 3693 edges, 2800 triangles.
+The ambient full-response checks include nonzero off-mask coordinates.
+The saved 88-query physical example decodes to (1,0) modulo nine.
+The alternate-class common full word has distances (4,5) from its
+two distinct inputs. No assertion failed in the completed replay.
+
+SHA256 replay.py:
+  bc9c4a0f3070660c15c1a11a1293b171c4be7b75bdc4e21dd3e21052959b3fa6
+SHA256 replay_result.json:
+  761968731b7cf0839dc9757738d83123beb60d4496f9f6a450886a7d951054d6
+SHA256 antecedents.txt:
+  d40e48924732c86d6e2affcd59cbb8face87a62733c9d695d0711f1873f29af0
+These identify the executed script, full result and retrieved extracts.
+The Theory HEAD was rechecked at the requested pin after completion;
+the two cited manuscripts had no differences from that pin.
+
+All output files are in the user-authorized persistent smith directory.
+Only this directory was written. No repository, remote, worktree or
+Lean operation was performed. Literature PDFs were processed in memory;
+there are no download, extraction, cache or worktree temporaries to
+clean. proof.txt is mathematical content; final.txt is the short handoff.

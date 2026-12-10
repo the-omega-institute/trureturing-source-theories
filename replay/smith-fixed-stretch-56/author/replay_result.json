@@ -1,0 +1,915 @@
+{
+  "actual_simplicial_ambient_checks": [
+    {
+      "actual_B1B2_zero": true,
+      "all_coordinates_retained": true,
+      "annotation_2minor_gcd": 1,
+      "edges": 2901,
+      "full_response_checks": [
+        {
+          "amplitude": 1,
+          "full_response_sha256": "e7f879bcbdd62a7b08c44d00ee7b67f9cf4f83d9bbfc52b9dfb6a9e0185f5bdd",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "d7728acb73cbcfcb1887400f07fde301dcd01413c3302b5f9092ddfbc3837db3",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "7084a62165a2c2a0454c552a329920aa8d4742d556132416f7f563488b74d1c3",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "023bf7ec12eb59bacda6a1b26a12648527e1c665b496a49cd2d135bf21538281",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "9184ee591536ec673234ebcd55577e32c8c0d8d6f83f1cfb0e726340a6af892d",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "34b60a9babe2b1c2ad07e82f4e086d323b1c502c616d1863ff72657042ba20fe",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "6bc66b013b9d7a24492d824fd49b58992acb3ed98403532493fa39c58131d4ca",
+          "off_mask_nonzero": 4
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "bfa4cb925366028780e12b2a1aa6c1310b22d6596961384196848d1fc97e7efd",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "701640e8689dafdb94036014ef702a7e93d671afcc3f76b5018d5bd7586e3c2a",
+          "off_mask_nonzero": 4
+        }
+      ],
+      "k": 2,
+      "kind": "detour",
+      "mask_coordinates": 34,
+      "p": 2,
+      "presentation_nonunit_smith_factors": [
+        4,
+        4
+      ],
+      "presentation_note": "Unit elimination certificate, not a numerical Smith reduction of the full ambient matrix.",
+      "triangles": 2206,
+      "vertices": 696
+    },
+    {
+      "actual_B1B2_zero": true,
+      "all_coordinates_retained": true,
+      "annotation_2minor_gcd": 1,
+      "edges": 3141,
+      "full_response_checks": [
+        {
+          "amplitude": 1,
+          "full_response_sha256": "a3398df550976d898293768d1df72d6b274d522073add65a493719cba3f10ba7",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "ea5a2262ac3991b4ec6e747416469c45911004931973180b3a5e0ba8792a1510",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "64b7b505144281d1a51678e806ad8df25e835c2d39f7833ccbf6b0938703ef0d",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "c82766cdb8066fab13e5a857f53f328fedbf4e00580f806b5ee5e82c750dff76",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "3fb08f4027d168dd534fca49574c0931f8dcd47d182266a5693102ac662d8972",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "3a01fb31fcbe746ab48f7f9ebebd7923a8378bb50fd2be3a621fbe94517965a9",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "3a48d576b72632224ef9567e9f69c93d866dcc0d3044e223b4187222fba79332",
+          "off_mask_nonzero": 4
+        },
+        {
+          "amplitude": 2,
+          "full_response_sha256": "98f08ca838db5340902368c9deb2be345ec18cfa89a1387adf64ddd8d9374292",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "825885a617e0fd5ea9a09995aa95c443b8f6a9ee0232fb3b6acc4fcfdab6c1ed",
+          "off_mask_nonzero": 4
+        }
+      ],
+      "k": 2,
+      "kind": "alternate",
+      "mask_coordinates": 34,
+      "p": 2,
+      "presentation_nonunit_smith_factors": [
+        4,
+        4
+      ],
+      "presentation_note": "Unit elimination certificate, not a numerical Smith reduction of the full ambient matrix.",
+      "triangles": 2386,
+      "vertices": 756
+    },
+    {
+      "actual_B1B2_zero": true,
+      "all_coordinates_retained": true,
+      "annotation_2minor_gcd": 1,
+      "edges": 3333,
+      "full_response_checks": [
+        {
+          "amplitude": 1,
+          "full_response_sha256": "02e4bdd0408efe4662be395354d780d658af1f2b8b2211377316bdc64082ca4b",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "e38955c16420714a0e21a5262ec9eafa1bd35237550af2ddc46567c1b1ef3cad",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "96dd493e528b73188394c8749dc9dd71e7943c508d719eea014a8f44a56e847d",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "d8d383d0603dd4c8ebc957f87d2bede6f10545a76d169681ac4bf0cd2dcc0b81",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "62ddcbd22fa1c688f2189c341fc19f4514143060418176496d6e091f9e2e1e31",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "41d3a73d8b3ca5679928b4902a89e8b6f128677aeee0c5eda29e510beba7b92e",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "d1e1429323a582b56f2075e0453b06db7e6a1703f24ee454c49a609dc9ff3b21",
+          "off_mask_nonzero": 4
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "c503d6cdf034f06399baaa040131ab73eb7ede555e9d8f5adeaee74997e5091c",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "6788da206b7782663f208a8812fdc6cd934b9ee4c18071aaf67313aa554f95ed",
+          "off_mask_nonzero": 4
+        }
+      ],
+      "k": 2,
+      "kind": "detour",
+      "mask_coordinates": 34,
+      "p": 3,
+      "presentation_nonunit_smith_factors": [
+        9,
+        9
+      ],
+      "presentation_note": "Unit elimination certificate, not a numerical Smith reduction of the full ambient matrix.",
+      "triangles": 2530,
+      "vertices": 804
+    },
+    {
+      "actual_B1B2_zero": true,
+      "all_coordinates_retained": true,
+      "annotation_2minor_gcd": 1,
+      "edges": 3693,
+      "full_response_checks": [
+        {
+          "amplitude": 1,
+          "full_response_sha256": "0f83e14229647971a1142e2a3395adf02084806d8625f8545c66838bc21c8f08",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "883516b96740245d16465915af9e7fdb3d6643b71e4d292c82ec7d8b5c06f419",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "c0ea913168c0ff997e9dc800800cfa6132e4e175c4e6bc8fce5e15363ad8bf65",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "3a587aac654bb6fb5870c0e892d2921276649973e1b7ea44b2cf39c06378c260",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "86e6d23ccc8dd29cab551c40cd9bcd8c4990716e343724b46c88d2e32673c1d7",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "c948d794c95b5787c8be70c2cf557ac2e022e23c79a593d832b107e6ef310286",
+          "off_mask_nonzero": 10
+        },
+        {
+          "amplitude": 1,
+          "full_response_sha256": "a6602a190329c700a9668b89554bcd3b58e1fe07f752bbf1cbaa5064733183fc",
+          "off_mask_nonzero": 4
+        },
+        {
+          "amplitude": 3,
+          "full_response_sha256": "658c1749e4a2b10c0e4f63ee13dbb4be97931b257431e5a02280206f5f2dab3e",
+          "off_mask_nonzero": 0
+        },
+        {
+          "amplitude": 8,
+          "full_response_sha256": "4e8b9f3018b5a35eb372beb9d149dc653997cf2095cf1cf36783ba6916431f05",
+          "off_mask_nonzero": 4
+        }
+      ],
+      "k": 2,
+      "kind": "alternate",
+      "mask_coordinates": 34,
+      "p": 3,
+      "presentation_nonunit_smith_factors": [
+        9,
+        9
+      ],
+      "presentation_note": "Unit elimination certificate, not a numerical Smith reduction of the full ambient matrix.",
+      "triangles": 2800,
+      "vertices": 894
+    }
+  ],
+  "all_assertions_passed": true,
+  "allocation": {
+    "all_match": true,
+    "capacity_triples": 364,
+    "threshold_cases": 4459,
+    "weight_tuples": 161070
+  },
+  "coefficient_tower": {
+    "css_dimension": "p^(2 min(k,a))",
+    "model_coefficient_cases": 120,
+    "supported_X": "0; proved from off-mask survivors, not numerically inferred",
+    "supported_Z": "0 if a<k, (Z/p)^2 if a>=k",
+    "whole_mask_erasure_condition": "a < k"
+  },
+  "complete_binary_replay": {
+    "binary_length": 22,
+    "branch_weights": [
+      4,
+      9,
+      9
+    ],
+    "complete_static_group_words": 440224,
+    "explanation": "All binary group words at radius six, for all four detour pairs. Groups are disjoint original four-edge reads; every group error is realizable by one static physical substitution.",
+    "mixed_K4_static_words": 172,
+    "queries": 88
+  },
+  "literal_circuit_checks": [
+    {
+      "alternate_class_distance": 3,
+      "detour_distance": 3,
+      "leaves": 0,
+      "original_edges": 34,
+      "r1": 2,
+      "r2": 2,
+      "s": 1,
+      "simple_circuits": 1566,
+      "thresholds": [
+        {
+          "K": 1,
+          "queries": 8
+        },
+        {
+          "K": 2,
+          "queries": 12
+        },
+        {
+          "K": 3,
+          "queries": 20
+        }
+      ]
+    },
+    {
+      "alternate_class_distance": 5,
+      "detour_distance": 6,
+      "leaves": 0,
+      "original_edges": 54,
+      "r1": 2,
+      "r2": 2,
+      "s": 2,
+      "simple_circuits": 1566,
+      "thresholds": [
+        {
+          "K": 1,
+          "queries": 8
+        },
+        {
+          "K": 2,
+          "queries": 12
+        },
+        {
+          "K": 3,
+          "queries": 20
+        },
+        {
+          "K": 4,
+          "queries": 24
+        },
+        {
+          "K": 5,
+          "queries": 32
+        },
+        {
+          "K": 6,
+          "queries": 40
+        }
+      ]
+    },
+    {
+      "alternate_class_distance": 9,
+      "detour_distance": 12,
+      "leaves": 0,
+      "original_edges": 94,
+      "r1": 2,
+      "r2": 2,
+      "s": 4,
+      "simple_circuits": 1566,
+      "thresholds": [
+        {
+          "K": 1,
+          "queries": 8
+        },
+        {
+          "K": 2,
+          "queries": 12
+        },
+        {
+          "K": 3,
+          "queries": 20
+        },
+        {
+          "K": 4,
+          "queries": 24
+        },
+        {
+          "K": 5,
+          "queries": 32
+        },
+        {
+          "K": 6,
+          "queries": 36
+        },
+        {
+          "K": 7,
+          "queries": 44
+        },
+        {
+          "K": 8,
+          "queries": 48
+        },
+        {
+          "K": 9,
+          "queries": 56
+        },
+        {
+          "K": 10,
+          "queries": 64
+        },
+        {
+          "K": 11,
+          "queries": 72
+        },
+        {
+          "K": 12,
+          "queries": 80
+        }
+      ]
+    },
+    {
+      "alternate_class_distance": 9,
+      "detour_distance": 16,
+      "leaves": 0,
+      "original_edges": 132,
+      "r1": 3,
+      "r2": 3,
+      "s": 4,
+      "simple_circuits": 30794,
+      "thresholds": [
+        {
+          "K": 1,
+          "queries": 8
+        },
+        {
+          "K": 2,
+          "queries": 12
+        },
+        {
+          "K": 3,
+          "queries": 20
+        },
+        {
+          "K": 4,
+          "queries": 24
+        },
+        {
+          "K": 5,
+          "queries": 32
+        },
+        {
+          "K": 6,
+          "queries": 36
+        },
+        {
+          "K": 7,
+          "queries": 44
+        },
+        {
+          "K": 8,
+          "queries": 48
+        },
+        {
+          "K": 9,
+          "queries": 56
+        },
+        {
+          "K": 10,
+          "queries": 64
+        },
+        {
+          "K": 11,
+          "queries": 72
+        },
+        {
+          "K": 12,
+          "queries": 80
+        },
+        {
+          "K": 13,
+          "queries": 88
+        },
+        {
+          "K": 14,
+          "queries": 96
+        },
+        {
+          "K": 15,
+          "queries": 104
+        },
+        {
+          "K": 16,
+          "queries": 112
+        }
+      ]
+    },
+    {
+      "alternate_class_distance": 5,
+      "detour_distance": 6,
+      "leaves": 2,
+      "original_edges": 98,
+      "r1": 2,
+      "r2": 4,
+      "s": 2,
+      "simple_circuits": 95558,
+      "thresholds": [
+        {
+          "K": 1,
+          "queries": 8
+        },
+        {
+          "K": 2,
+          "queries": 12
+        },
+        {
+          "K": 3,
+          "queries": 20
+        },
+        {
+          "K": 4,
+          "queries": 24
+        },
+        {
+          "K": 5,
+          "queries": 32
+        },
+        {
+          "K": 6,
+          "queries": 40
+        }
+      ]
+    }
+  ],
+  "physical_static_example": {
+    "alternate_ambiguous_full_word_mod9": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alternate_labels_mod9": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "alternate_word_distances": [
+      4,
+      5
+    ],
+    "changed_physical_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "decoded_detours": [
+      1,
+      0
+    ],
+    "error_budget": 6,
+    "full_received_word_mod9": [
+      1,
+      3,
+      1,
+      3,
+      0,
+      2,
+      8,
+      8,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "k": 2,
+    "original_mask_edges": 132,
+    "original_query_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      54,
+      58,
+      63,
+      67,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      108,
+      112,
+      117,
+      121
+    ],
+    "p": 3,
+    "query_count": 88,
+    "r1": 3,
+    "r2": 3,
+    "s": 4
+  },
+  "theory_pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf"
+}

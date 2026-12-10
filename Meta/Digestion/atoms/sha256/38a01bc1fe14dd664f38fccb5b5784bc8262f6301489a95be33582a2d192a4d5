@@ -1,0 +1,33 @@
+**Theorem 56.5 (Full-vector response and strict separation).** On each
+of its own actual ambient complexes, over $\mathbb Z/p^k$, set
+
+$$
+\Delta=B_1^TB_1+B_2B_2^T,\qquad A=I+p\Delta,\qquad
+J=\sum_{j=0}^{k-1}(-p\Delta)^j.
+$$
+
+The target consisting of the entire vector $Ai(z)$ is equivalent to
+the full input current $z$, by query-free inverse maps using $J$.
+All off-mask response coordinates are retained. Both targets are
+impossible in either model whenever $2t+e\ge2s+1$.
+Thus for $2s+2\le K\le\lambda$, model $D$ has finite exact pair/class
+readout cost $4M_s(K)$ and the same retained-qudit cost for every $a\ge k$, while model $A$
+class recovery and both models' full-current/full-response recovery
+are impossible under the same physical corruption budgets.
+
+Proof. The finite geometric series gives $AJ=JA=I$, also for $p=2$
+and $k=1$. For a cycle $i(z)$,
+$Ai(z)-i(z)=B_2(pB_2^Ti(z))$, so the response is a cycle in its actual
+ambient class. Knowing the current computes all of $Ai(z)$; knowing
+the full response, apply $J$ and restrict to the original mask.
+These operations preserve the input oracle, static word, flags and seed.
+$A$ is local to edges sharing a vertex or triangle, and $J$ has that
+adjacency radius at most $k-1$. The connector and zero have different
+full responses by invertibility. When $2t+e\ge2s+1$, erase and split
+their support as in §56.1 to obtain a common entire static word.
+This excludes even adaptive policies for full current and response,
+and excludes model $A$ class recovery. Theorem 56.4 gives its quantum
+counterpart. No truncated response, rational projection, harmonic
+replacement, nonunit division, or identification of the two ambient
+matrices occurs.
+

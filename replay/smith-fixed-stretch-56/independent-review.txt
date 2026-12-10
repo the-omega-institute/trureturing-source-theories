@@ -1,0 +1,105 @@
+PASS — independent Smith fixed-stretch mathematical audit, 11 December 2026.
+
+Audited input: author proof.txt SHA256
+27af5f811c27ba39f7d01de76a6cd296fe8464a3d6466daefdf18cae6ca7bdcb.
+The original proof, exact replay, completed JSON, antecedent extracts and
+the earlier Python compatibility launch failure are preserved unchanged.
+The editorial append is a new section 56, not a rewrite of a published atom.
+
+1. Hyperplane and capped allocation. The branch totals belong to the
+integer hyperplane x0+x1+x2=0. Over every Z/d a nonzero target difference
+has at least two nonzero branch totals, and every row with nonzero total
+has a nonzero path coefficient. Thus a row costs at least the minimum
+four-path count; a signed unit branch-pair circuit attains that bound.
+There is no finite-field or unit-division premise. Two single-layer unit
+circuits give the lower bound even with actual vertical and ambient
+queries. The three inequalities give ceil(3K/2), while the smallest cap
+gives 2K-C0. Allocation (a,K-a,K-a) with a=min(C0,floor(K/2)) is feasible
+exactly for K<=C0+C1, including K=1 and the odd C0=floor(K/2) boundary.
+Equality of both layer charges and the sum of rowwise minima proves the
+all-optimal-count description. Source forests have zero totals by leaf
+elimination and cannot help a lower witness.
+
+2. Static errors/erasures and decoder. K=2t+e+1 follows by triangle
+inequality after flags and the converse static split. The full word and
+flag set are completed before any seed, separately for each witness.
+Every group consumes four distinct original-coordinate queries, and
+disjointness charges at most t corrupted sums and e flagged groups.
+The repeated zero-sum branch code has the same distance. Enumeration is
+finite at all moduli, including composite ones and nonunit amplitudes.
+Randomized fixed readouts reduce by finite intersection of probability-one
+events, with a common hard cap. No adaptive finite optimum is asserted.
+The infeasible regime has a common ENTIRE word and hence excludes adaptive
+policies too. Nonconstant mark order must divide reply modulus; otherwise
+the same residue word can represent different integral marks. Trivial
+marks are explicitly excluded from the positive query formula.
+
+3. Actual ambient construction. Surjectivity of both annotations is
+witnessed by P-only source circuits and U-P connector, not assumed from
+rank over one field. Private occurrence strips make the noninjective word
+attachments into honest finite simplicial complexes without identifying
+bottom mask coordinates. Separate heights and private z vertices prevent
+duplicate triangles. Cylinder retraction plus relative disc attachment
+gives precisely the word relations. Each gamma pivot is a unit, leaving
+n u1=n u2=0 and inclusion c f. Thus abstract Smith/inclusion data coincide
+while physical support labels differ. There is no claimed preservation
+of the earlier mixed A5 construction, bounded incidence or algorithmic size.
+
+4. CSS at all p^a. H0 is free, so tensor coefficients give (Z/g)^2,
+g=p^min(k,a). The cyclic commuting-check projector rank is g^2 without
+field dimension arguments. Integral mask lifting gives supported Z image
+c f mod g, trivial for a<k and (Z/p)^2 for a>=k. A supported X cocycle
+vanishes on off-mask survivors, hence induces zero Hom(H1,Z/q), and is
+a coboundary because Ext(H0,Z/q)=0. Finite characters separate nonzero
+logical Z classes; a survivor character has value q/g, not generally 1.
+Scalar compression of the full cyclic Pauli basis proves the entire
+mask-erasure tower. The connector alone distinguishes the proper-subset
+profiles: zero class in D and exact order p in A when a>=k. Equal full
+subset data are never claimed.
+
+5. Quantum mixed recovery. Pairwise products of noise on permanent
+erasures, a known flag pattern and <=t unknown retained positions span
+exactly Paulis on those erased sets and <=2t further positions. Every
+such support splits into two allowed errors. Varying flags of size <=e
+therefore gives the projected-distance criterion. X logicals on G are
+trivial, so only the specified supported Z classes matter. This is
+recovery of the full ambient code with protected off-mask qudits, not a
+classical-query measurement protocol. The displayed recovery channel
+follows by diagonalizing the positive Gram matrix and treats null
+directions correctly. For a>=k the connector forbids model A recovery
+when 2t+e>=2s+1, even if every mask qudit is retained. The editorial
+theorem and request explicitly retain a>=k here; below k both models'
+whole masks are correctable, so the opposite quantifier would be false.
+
+6. Hodge distinction. Each actual complex uses its own integer B1,B2
+and full edge vector. I+p Delta has the finite geometric inverse at
+every prime, k>=1. For cycles the difference is an actual B2 boundary;
+the invertible full response still contains the full current, not just
+the two-cycle class. Original input coordinates, static word, flags and
+seed stay the same under query-free target inversion. Off-mask outputs
+are retained and can be nonzero. The unit connector gives full-current
+and full-response impossibility at the stated threshold in both models.
+
+7. Independent execution. Author replay rerun exit 0, byte-identical
+to its submitted replay_result.json (SHA256 761968731b7cf0839dc9757738d83123beb60d4496f9f6a450886a7d951054d6).
+check_independent.py imports no author code. It independently enumerates
+bounded capped allocations and quotient hyperplanes over 2,3,4,6;
+realizes 3,711 mixed decoder words on charged original coordinates;
+checks character normalization in 60 coefficient cases; and constructs
+six actual simplicial complexes at (p,k)=(2,1),(2,2),(3,2). It checks
+integer B1B2=0 and transports witnesses through an exact reduction of
+the actual chord/triangle integer presentation. Residual Smith factors
+are n,n. Connector orders are 1 versus p; source circuit orders and
+mask-supported X field quotients also agree with the proof. One fill-in
+column (3,-2,-3) requires four Euclidean row operations to expose its
+primitive unit; that is a checker implementation detail, not a proof
+failure. The full-vector inverse passes, with nonzero off-mask output
+at k=2. Arbitrary-parameter claims follow from the full proofs, not samples.
+
+8. Scope/attribution. Preserve all prior bytes, numbering and claims;
+use request #1067 (fixed joint detour readouts and CSS), not #1298's
+different exact four-substitution adaptive scalar target. Append an exact
+pinned delivery comment without changing either request body or implying
+formalization completion. Standard error/erasure, homological distance,
+cyclic stabilizer and Knill-Laflamme principles retain their cited
+antecedents. No worldwide novelty, Lean/kernel or frozen coverage claimed.

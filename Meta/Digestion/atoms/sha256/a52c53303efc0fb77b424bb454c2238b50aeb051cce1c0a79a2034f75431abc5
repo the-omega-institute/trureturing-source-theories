@@ -1,0 +1,63 @@
+### 56.6. Concrete counts, antecedents and reproducible evidence
+
+For pure substitutions the exact pair count is $12t+8$ for $0\le t\le s$,
+then $16t+8-4s$ for $s<t\le\lfloor(\lambda-1)/2\rfloor$, and infinite
+thereafter. For $s=4,r_1=r_2=2$ this gives
+$8,20,32,44,56,72,\infty,\ldots$; the $72$ value is inherited from
+main-volume Theorem 19.3. For two source squares sharing one edge,
+$s=4,r_1=r_2=3$, the mask has $7\cdot18+6=132$ original edges and
+the sequence is $8,20,32,44,56,72,88,104,\infty,\ldots$.
+At six substitutions use branch weights $(4,9,9)$ and row weights
+$4;(4,4,1);(4,4,1)$. At seven use $(4,11,11)$ and
+$4;(4,4,3);(4,4,3)$. Full current and full ambient response already
+fail at five substitutions because the connector has nine edges.
+Nonzero nonunit multiples retain its entire current support, while
+class impossibility uses a unit multiple so that its order-$p$ class survives.
+
+The distance/error-erasure and homological CSS mechanisms are standard:
+[Knill and Laflamme, Theorem 3.2](https://arxiv.org/abs/quant-ph/9604034)
+provides scalar compression and constructive recovery;
+[Hostens, Dehaene and De Moor](https://arxiv.org/abs/quant-ph/0408190)
+provides cyclic composite-dimensional Pauli formalism; and
+[Dennis, Kitaev, Landahl and Preskill](https://arxiv.org/abs/quant-ph/0110143)
+explains supported homological logicals and distance. The bounded
+antecedent extracts preserve exact locations and PDF hashes. The new
+claim here is the fixed-stretch capped physical allocation and the
+specified paired two-survivor realization relative to the existing
+source, not a priority claim about those general principles.
+
+Portable standard-library commands from the repository root are:
+
+```sh
+python3 -I -B replay/smith-fixed-stretch-56/author/replay.py
+python3 -I -B replay/smith-fixed-stretch-56/check_independent.py
+```
+
+The independently rerun author output is byte-identical to
+[the submitted result](../../../replay/smith-fixed-stretch-56/author/replay_result.json):
+364 capacity triples, 161,070 weight tuples, 4,459 thresholds,
+131,050 actual simple circuits, 440,224 binary grouped static words,
+172 small mixed-erasure words, 120 coefficient/model cases and four
+actual simplicial ambient complexes. The grouped words use four
+separately charged original coordinates per group. The ambient checks
+keep full vectors, including nonzero off-mask response entries.
+The author's recorded Python compatibility launch failure is preserved;
+it does not alter the completed result or theorem scope.
+
+The [independent checker](../../../replay/smith-fixed-stretch-56/check_independent.py)
+imports no author code. It separately exhausts bounded capped allocations,
+row hyperplanes over moduli $2,3,4,6$, mixed physical grouped decoders,
+and normalized characters in the coefficient tower. It independently
+constructs actual simplicial boundaries at $(p,k)=(2,1),(2,2),(3,2)$
+for both models, checks $B_1B_2=0$, contracts a graph tree, and performs
+integral unit and Euclidean row operations on the triangle relations.
+The residual rank-two presentations have Smith factors $p^k,p^k$;
+transporting the actual connector through the same operations gives
+order one in $D$ and order $p$ in $A$. It also checks the full-vector
+Hodge inverse. This additional audit is distinct from the author's
+presentation-only Smith certificate. Exact results, original bytes and
+hash provenance are included in the replay bundle.
+Finite checks corroborate the arbitrary-parameter proofs above; they
+do not establish them by sampling. Existing unrestricted adaptive
+questions, frozen coverage and Lean/kernel acceptance remain outstanding.
+

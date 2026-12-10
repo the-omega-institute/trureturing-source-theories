@@ -1,0 +1,79 @@
+**Theorem 56.2 (Exact fixed original-coordinate count).** In the model
+of §56.1 let
+
+$$
+\lambda=s(1+\min(r_1,r_2)),\qquad
+M_s(K)=\max\{\lceil3K/2\rceil,\ 2K-s\}.
+$$
+
+For every $d\ge2$, the exact fixed-query count for each nonconstant
+pair target and joint zero test specified there is $4M_s(K)$ if
+$K\le\lambda$, and is infinite otherwise. The same count holds for
+pointwise almost-sure zero-error private randomized fixed readouts
+with a single uniform almost-sure hard cap. Every optimal fixed set
+consists of core horizontals, with the same count $w_f\le s$ on all
+four paths of row $f$, $\sum_f w_f=M_s(K)$, and branch sums obeying
+all three pair constraints. Positions within each constant path are arbitrary.
+
+Proof. In each upper-layer row take the smaller query count on $U,P$,
+and sum these minima along each core branch to obtain $W_i$.
+For any two branches, route a signed unit circuit entirely in the
+upper layer through a cheaper path on each row. This is an integral
+circulation, has zero vertical, forest and off-mask coefficients,
+and changes the pair target by a unit, also in every nontrivial quotient.
+Its queried support is $W_i+W_j$, so all pair sums must be at least $K$.
+Since each row minimum is at most $s$, branch capacities are
+$(s,sr_1,sr_2)$, with detours reordered if necessary.
+Lemma 56.1 forces at least $2M_s(K)$ upper horizontal queries.
+The lower-layer $L,Q$ witnesses force another $2M_s(K)$.
+Vertical, forest and ambient queries cannot help these witnesses.
+If $K>\lambda$, even the full mask fails the condition.
+
+For attainment distribute the lemma's $W_i$ along branch rows as
+integers $0\le w_f\le s$, filling successive rows up to $s$ if desired.
+Query $w_f$ distinct segments of each of the four paths in row $f$.
+For an arbitrary horizontal-only set, let $w_f$ instead be the minimum
+of its four path counts. Its exact projected pair distance is
+
+$$
+\min_{i\ne j}(W_i+W_j),\qquad W_i=\sum_{f\in B_i}w_f.
+$$
+
+Indeed a difference with different quotient target has nonzero branch
+totals on at least two branches. On every row of each such branch,
+at least one of the four path coefficients is nonzero, costing at least
+$w_f$ discrepancies. This is the hyperplane equation
+$x_0+x_1+x_2=0$ and the row sum equation, without division by a nonunit.
+Conversely route a unit circuit on a minimizing pair through a cheapest
+of all four paths on each row and set the actual verticals to $-D(U+P)$.
+Those verticals are unqueried. This integral witness attains the distance
+and compares zero with a nonzero target, so the zero tests have the same minimum.
+The proposed allocation therefore attains $4M_s(K)$.
+
+At optimal size all lower-bound charges exhaust the available queries:
+there are no noncore queries, both layer weight sums are $M_s(K)$,
+and the two path counts in each layer agree row by row.
+Apply the preceding distance formula to the rowwise minimum of these
+two layer counts. Its sum is at least $M_s(K)$ by Lemma 56.1 and
+at most each layer sum, so the layers agree on every row.
+This proves the asserted characterization; its converse follows from distance.
+
+For the decoder, group the $j$-th selected $U,P,L,Q$ coordinates of
+each row and add their four separately charged replies. Flag a group
+if any member is erased. The groups are disjoint, so at most $e$ are
+flagged and at most $t$ unflagged sums are wrong. Enumerate $(x,y)\in R^2$
+and retain pairs whose repeated branch values $(-x-y,x,y)$ disagree
+with at most $t$ unflagged sums. The true pair survives. Any two pairs
+differ on at least $K$ groups before flags and $2t+1$ afterward,
+so exactly one survives. Reduce replies modulo $r$ first for a quotient.
+No polynomial bound in $\log d$ is claimed for this finite decoder.
+
+There are finitely many residue inputs, erasure sets and full received
+words on the fixed ambient edge set. Choose one integral representative
+per input. Intersect their correctness and uniform hard-cap events of
+probability one. A seed in this finite intersection gives a deterministic
+fixed readout with the same cap, to which the lower bound applies.
+This argument asserts no exact adaptive count. When $K>\lambda$,
+the shortest unit source circuit and zero share an entire legal word,
+so that impossibility also excludes adaptive and randomized recovery.
+
