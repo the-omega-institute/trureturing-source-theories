@@ -1,0 +1,134 @@
+I can obtain an exact integral reduction that preserves the full two-variable problem, including negative  $u$ , negative  $h$ , and the unequal-population regime. It also identifies a stronger sufficient inequality whose failure would not, by itself, disprove your conjecture.I do not have a rigorous proof of that remaining integral inequality or a certified counterexample. I would not regard the numerical positivity as sufficient to close (20).1. Exact integral representationThe key identity is
+$$f(u)=\frac12\int_{-1}^{1}e^{ux}\,dx,
+\qquad
+f'(u)=\frac12\int_{-1}^{1}xe^{ux}\,dx.$$
+Introduce the endpoint chord
+$$\ell_h(x)=\cosh h+x\sinh h.$$
+Then
+$$F=\frac12\int_{-1}^1e^{ux}e^{hx}\,dx,$$
+and
+$$T=\frac12\int_{-1}^1e^{ux}\ell_h(x)\,dx.$$
+Consequently, defining
+$$A=T-F,\qquad C=F-f(u),$$
+gives the exact formulas
+$$\boxed{
+A=\frac12\int_{-1}^1
+e^{ux}\bigl(\ell_h(x)-e^{hx}\bigr)\,dx
+}$$
+and
+$$\boxed{
+C=\frac12\int_{-1}^1
+e^{ux}(e^{hx}-1)\,dx.
+}$$
+For  $h\ne0$ , strict convexity of the exponential gives
+$$\ell_h(x)-e^{hx}>0
+\qquad(-1<x<1).$$
+Thus
+$$\boxed{T-F>0\quad(h\ne0).}$$
+This holds for every real  $u$ , without any restriction on its sign.2. The exact Cauchy–Schwarz reductionUse the positive measure
+$$d\mu_u(x)=\frac12e^{ux}\,dx$$
+and put
+$$g_h(x)=\ell_h(x)-e^{hx},
+\qquad
+q_h(x)=e^{hx}-1.$$
+Then
+$$A=\int g_h\,d\mu_u,\qquad
+C=\int q_h\,d\mu_u.$$
+Weighted Cauchy–Schwarz gives
+$$\boxed{
+C^2\le A
+\int_{-1}^1
+\frac{(e^{hx}-1)^2}
+{\cosh h+x\sinh h-e^{hx}}
+\,d\mu_u(x).
+}$$
+The endpoint singularities in the displayed quotient are removable in the integral: both numerator and denominator vanish quadratically at the endpoints.Define
+$$\mathcal R(u,h)=
+\frac12\int_{-1}^1
+e^{ux}
+\frac{(e^{hx}-1)^2}
+{\cosh h+x\sinh h-e^{hx}}\,dx.$$
+We therefore obtain
+$$\boxed{(F-f(u))^2\le (T-F)\mathcal R(u,h).}$$
+This gives a particularly useful sufficient condition for your conjecture:
+$$\boxed{\mathcal R(u,h)\le J-F.}\tag{R}$$
+In fact, the original conjecture is precisely
+$$\boxed{
+J-F\ge
+\frac{C^2}{A}
+\qquad(h\ne0).
+}\tag{20'}$$
+Condition (R) is stronger than (20'), because it replaces the squared ratio of two integrals by the integral of the pointwise squared ratio.That distinction matters: failure of (R) would not establish a counterexample to (20').3. An exact decomposition of the remaining difficultyThere is another useful identity:
+$$J-T
+=
+\left(\cosh u-f(u)\right)\cosh h
++
+\left(\frac23\sinh u-f'(u)\right)\sinh h.$$
+Hence
+$$\boxed{
+J-F=(T-F)+(J-T).
+}$$
+The original inequality is therefore equivalent to
+$$\boxed{
+A^2+A(J-T)-C^2\ge0.
+}\tag{*}$$
+This is an especially compact formulation of the problem.The first term  $A^2$  is always nonnegative. The difficulty is the competition between  $A(J-T)$  and  $C^2$ .Importantly,  $J-T$  need not be treated as an independently positive quantity. The desired inequality can hold even where that difference is negative.4. Baseline contact and the local obstructionYour contact identity can be verified exactly.Differentiating  $f$  gives
+$$f''(u)=
+\frac{\sinh u}{u}
+-\frac{2\cosh u}{u^2}
++\frac{2\sinh u}{u^3}.$$
+Therefore
+$$f(u)-f''(u)=\frac{2f'(u)}u$$
+for  $u\ne0$ . Also,
+$$f(u)+uf'(u)=\cosh u.$$
+Combining these,
+$$\boxed{
+f(u)+
+\frac{2f'(u)^2}{f(u)-f''(u)}
+=\cosh u.
+}$$
+The identity extends continuously to  $u=0$ .Thus the baseline contact is exact, not merely an asymptotic coincidence.For the local expansion, write
+$$A=a_1h+a_2h^2+O(h^3),$$
+
+$$C=c_1h+c_2h^2+O(h^3),$$
+
+$$J-F=b_1h+b_2h^2+O(h^3).$$
+Direct differentiation yields
+$$a_1=0,\qquad
+a_2=\frac{f(u)-f''(u)}2,$$
+
+$$c_1=f'(u),\qquad c_2=\frac{f''(u)}2,$$
+and
+$$b_1=\frac23\sinh u-f'(u).$$
+The coefficient of  $h^2$  in the conjectured difference is
+$$a_2b_1-c_1^2.$$
+Using the contact identity, this becomes
+$$\frac{f-f''}{2}
+\left(\frac23\sinh u-f'\right)-f'^2.$$
+Since
+$$f-f''=\frac{2f'}u,$$
+the coefficient simplifies to
+$$\boxed{
+\frac{f'(u)}u
+\left(\frac23\sinh u-f'(u)-uf'(u)\right).
+}$$
+Using  $f+uf'=\cosh u$ , this is
+$$\boxed{
+\frac{f'(u)}u
+\left(\frac23\sinh u-\cosh u+f(u)\right).
+}$$
+This coefficient is nonnegative for real  $u$ . In particular, the local expansion does not reveal a second-order obstruction.At  $u=0$ , the coefficient vanishes, so that case requires higher-order analysis.5. What remains to be provedThe problem has now been reduced to a single global scalar inequality:
+$$\boxed{
+\left[
+\frac12\int_{-1}^1e^{ux}
+(\ell_h(x)-e^{hx})\,dx
+\right]
+\left[
+J-\frac{\sinh(u+h)}{u+h}
+\right]
+\ge
+\left[
+\frac12\int_{-1}^1e^{ux}(e^{hx}-1)\,dx
+\right]^2.
+}$$
+The integral representation establishes positivity of the first factor, but does not yet establish the required lower bound on the second factor.There are three particularly important requirements for a complete proof:Control the second factor globally, rather than assuming  $J-T\ge0$ .Retain the dependence on both  $u$  and  $h$ ; a proof based only on the symmetric population  $u=0$  cannot settle the problem.Handle the degenerate contact  $h=0$  and the large- $|u|$ , large- $|h|$  regimes uniformly.Verdict: The proposed scalar inequality remains unresolved by this derivation. I have established an exact positive-integral representation, a rigorous Cauchy–Schwarz sufficient condition, and an equivalent compact formulation (*). None of these is yet a proof of (20), and I have not found a certified negative example.The most promising next step is to prove (*) directly, rather than insist on the stronger condition (R). That retains the cancellation between the two integrated quantities, which is precisely what the baseline contact identity suggests is essential.

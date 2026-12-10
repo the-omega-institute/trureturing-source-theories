@@ -1,0 +1,68 @@
+**Corollary 1146.2 (Marked Poisson/pure limit and actual binary risk).**
+Suppose $b\downarrow0$, $Nb\to\kappa\in[0,\infty)$ and the physical
+$z_i$ converge. Put
+$$
+s_i=v_i-|z_i|^2/u_i,\quad y_i=(1-t)v_i,\quad
+A=\sum_i|z_i-g_i z|^2/u_i,\quad c=e^{-\kappa A/2}.
+\tag{1146.8}
+$$
+The actual source/return pair converges in both randomization
+directions to independent product Poisson laws with means
+$\kappa s_i$, respectively $\kappa y_i$, tensor a pure pair of
+overlap modulus $c$. If $p_l,q_l$ are the two product Poisson masses
+on $l\in\mathbb N_0^m$, its optimal equal-prior error is
+$$
+R_\kappa=\frac14\sum_l\left[p_l+q_l-
+ \sqrt{(p_l+q_l)^2-4p_lq_lc^2}\right].
+\tag{1146.9}
+$$
+Zero means, $c=1$, and bounded $N$ at $\kappa=0$ are included.
+For fixed aligned $z_i=u_i z$ and
+$0<t\le\min_i(v_i/u_i)<1$, set $w=(v-tu)/(1-t)$. The actual
+data-processing loss obeys
+$$
+\Delta/b\longrightarrow tD(u\Vert v)+(1-t)D(w\Vert v).
+\tag{1146.10}
+$$
+
+**Proof.** Continuity in (1146.2) and Theorem 1146.1 give the common
+carrier limit. Its coherent amplitudes are
+$\sqrt\kappa\bar z_i/\sqrt{u_i}$ and
+$\sqrt\kappa\sqrt{v_i}\bar z$. Their squared separation is
+$\kappa A$, so their product overlap modulus is $c$. A common
+isometry on the two-vector span, with a compression/reset extension,
+identifies this pair with $(1,0)$ and $(c,\sqrt{1-c^2})$.
+At $c=1$ prepare their common line. On each marked-count block the
+weighted pure-state difference has trace norm
+$\sqrt{(p+q)^2-4pqc^2}$, by its two eigenvalues; the formula also
+holds if either weight is zero. Helstrom's formula, summed over the
+blocks, proves (1146.9). Composing a limiting test with the forward
+map attains the limiting risk physically; the reverse map proves the
+matching bound by contraction.
+
+For completeness put $r_i=|z_i|^2/u_i$ and $S_i=v_i-r_i$.
+The two block eigenvalues are $bS_i+O(b^2)$ and
+$au_i+br_i+O(b^2)$; the retained ones are
+$b(1-t)+O(b^2)$ and $a+bt+O(b^2)$. Expanding the large eigenvalue
+entropy and using the modulus of continuity of $q\log q$ at zero
+for the small one yields
+$$
+\begin{aligned}
+\Delta/b={}&(\sum_i r_i-t)\log(1/b)
+ +\sum_i[r_i(\log u_i+1)+S_i\log S_i-v_i\log v_i]\\
+ &-t-(1-t)\log(1-t)+o(1).
+\end{aligned}
+\tag{1146.11}
+$$
+The remainder from $O(b^2)$ small-eigenvalue errors is
+$O(b|\log b|)$ after division by $b$, including $S_i=0$.
+For aligned data $r_i=tu_i$, $S_i=(1-t)w_i$, and
+$v=tu+(1-t)w$; substitution proves (1146.10) with $0\log0=0$.
+Their marked rates are $\kappa(1-t)w_i$ and
+$\kappa(1-t)v_i$, while
+$A=t\sum_i(\sqrt{u_i}-\sqrt{v_i})^2$.
+Thus different marks and a nonzero pure rotation coexist when
+$u\ne v$, $\kappa>0$. Measuring the original retained basis and
+flag gives identical laws for the two actual hypotheses at every
+finite $b$, directly from (1146.1). $\square$
+

@@ -1,0 +1,29 @@
+{
+  "status": "exact-algebra-passed; analytic proof audited separately",
+  "source_sha256": {
+    "hyperbolic-proof.txt": "84bec354abf7eb1707bb885c5c191fe841c6aedbf5a5f5dcbc70dba4e5a9f792",
+    "hyperbolic-oracle-proof.txt": "df4154d0bfba5e422a5bd17b148144c02467fbe59e57bf8d16532360fb587faa",
+    "hyperbolic_exact.py": "6e155c28dfdb26d642191a0d7386473294bea030b1edf8e88ae70c664e163177",
+    "hyperbolic_exact_output.txt": "c5055d781170b788b5b01cd723338f3832cbb9769f4dafaad66daf1198e22222"
+  },
+  "root_decomposition_residual": "0",
+  "contact_h0_to_h3": "0",
+  "polynomial_scaled_coefficients": {
+    "8": "2272/15",
+    "10": "1520",
+    "12": "58592/5"
+  },
+  "ratio_induction_gap_at_m_12_plus_w": "9*w**2 + 87*w",
+  "bernstein": [
+    "1/4",
+    "13/180",
+    "11/180",
+    "19/180",
+    "293/720",
+    "7/16"
+  ],
+  "operator_tangent_and_J_residuals": "0",
+  "author_replay_stdout": "Exact even\u2013odd identity, derivative coefficient induction, and Bernstein bound verified\n",
+  "author_replay_stderr": "",
+  "analytic_audit": "scalar-audit.txt"
+}

@@ -1,0 +1,88 @@
+**Lemma 1145.2 (Exact entropy reduction at every power).**
+Let $\rho=\left(\begin{smallmatrix}A&C\\C^*&D\end{smallmatrix}\right)$
+be a state, initially with $A,D>0$, and let
+$p=\operatorname{Tr}A>0$, $r=\operatorname{Tr}D>0$, $p+r=1$,
+$c=\operatorname{Tr}C$, $P=\operatorname{Tr}_E\rho$.
+Put $\ell=\operatorname{LM}(p,r)$, where
+$\operatorname{LM}(x,y)=\int_0^1x^ty^{1-t}dt$, and define on
+Hilbert--Schmidt space, with inner product conjugate-linear first,
+$$
+\begin{gathered}
+\mathcal M(X)=\int_0^1 A^tXD^{1-t}dt,\qquad
+Q_p(C)=\langle C,\mathcal M^{-1}C\rangle-|c|^2/\ell,\\
+g=H(P)-H(\rho)+pH(A/p)+rH(D/r),\\
+I_n(x,y)=\int_0^\infty(x+s)^{-n}(y+s)^{-n}ds.
+\end{gathered}
+$$
+Then
+$$
+g\ge Q_p(C)+\sum_{n\ge2}\frac{I_n(p,r)}n
+\left(\|C\|_1^{2n}-|c|^{2n}\right)\ge Q_p(C). \tag{1145.6}
+$$
+
+**Proof.** Write $\widehat\rho=A\oplus D$ and
+$\widehat P=\operatorname{diag}(p,r)$. Determinant integration
+at equal trace, followed by $-\log(1-x)=\sum_{n\ge1}x^n/n$, gives
+$$
+H(\widehat\rho)-H(\rho)=\sum_{n\ge1}\frac{F_n}{n},\quad
+F_n=\int_0^\infty\operatorname{Tr}
+\left[((A+s)^{-1}C(D+s)^{-1}C^*)^n\right]ds.
+$$
+For justification, $\int_0^\infty[\log\det(\widehat\rho+s)
+-\log\det(\rho+s)]ds=\operatorname{Tr}\rho\log\rho
+-\operatorname{Tr}\widehat\rho\log\widehat\rho$ by integrating
+each scalar logarithm and using equality of traces and dimensions.
+The block determinant ratio is $\det(I-K_sK_s^*)$, where
+$K_s=(A+s)^{-1/2}C(D+s)^{-1/2}$; for $s>0$ its squared
+singular values are less than one by block positivity. All expansion
+terms are nonnegative, so monotone convergence applies. The same
+calculation for $P$ gives coefficients $|c|^{2n}I_n(p,r)$.
+These entropy series are finite even for a singular source.
+
+We prove $F_n\ge\|C\|_1^{2n}I_n(p,r)$ without a commutation
+assumption. A polar rotation of $A$ and the left carrier of $C$
+preserves $F_n,p,r,\|C\|_1$; only in this estimate take $C=K>0$.
+Set $X=K^{-1/2}(A+s)K^{-1/2}$ and
+$Z=K^{-1/2}(D+s)K^{-1/2}$. The integrand is
+$\operatorname{Tr}(X^{-1}Z^{-1})^n$. For arbitrary $X,Z>0$,
+$$
+\operatorname{Tr}(X^{-1}Z^{-1})^n\ge\sum_i(X_{ii}Z_{ii})^{-n}. \tag{1145.7}
+$$
+Here is a minmax proof of the indexed step. If
+$W=\left(\begin{smallmatrix}E&B\\B^*&F\end{smallmatrix}\right)\succeq0$,
+choose the paired left/right singular vectors of the largest $j$
+singular values of $B$. On their equal-sum $j$-dimensional span,
+write a unit vector as $(u,v)/\sqrt2$, with $u,v$ unit and
+$\operatorname{Re}u^*Bv\ge s_j(B)$. Positivity at $(u,-v)$
+gives $u^*Eu+v^*Fv\ge2\operatorname{Re}u^*Bv$.
+Thus the Rayleigh quotient at $(u,v)/\sqrt2$ is at least $2s_j(B)$;
+minmax gives $\lambda_j(W)\ge2s_j(B)$.
+Now balance $X'=RXR$, $Z'=R^{-1}ZR^{-1}$ with positive
+diagonal $R_{ii}^4=Z_{ii}/X_{ii}$. The product $X'Z'=RXZR^{-1}$
+has unchanged eigenvalues. Apply the indexed step to
+$W=\left(\begin{smallmatrix}\sqrt{X'}\\\sqrt{Z'}\end{smallmatrix}\right)
+ (\sqrt{X'},\sqrt{Z'})$, whose nonzero eigenvalues are those
+of $X'+Z'$ and whose off-diagonal block is $\sqrt{X'}\sqrt{Z'}$.
+Its squared singular values are the eigenvalues of $X'Z'$.
+Taking inverse powers and summing yields
+$\operatorname{Tr}(X^{-1}Z^{-1})^n\ge2^{2n}\operatorname{Tr}(X'+Z')^{-2n}$.
+Spectral Jensen for $x^{-2n}$ on each diagonal entry and
+$(X'+Z')_{ii}=2\sqrt{X_{ii}Z_{ii}}$ prove (1145.7).
+
+In an eigenbasis of $K$, with eigenvalues $k_i$, let $a_i,d_i$
+be the diagonal entries of the rotated $A,D$. Integration gives
+$F_n\ge\sum_i k_i^{2n}I_n(a_i,d_i)$.
+The integrand defining $I_n$ is jointly convex: its Hessian has
+positive diagonal entries and determinant equal to its positive
+common factor times $n^2((n+1)^2-n^2)>0$.
+Also $I_n$ is homogeneous of degree $1-2n$. Jensen with weights
+$k_i/k$, $k=\sum_i k_i$, gives
+$\sum_i k_iI_n(a_i/k_i,d_i/k_i)\ge kI_n(p/k,r/k)
+=k^{2n}I_n(p,r)$. Singular $K$ follows by replacing it with
+$K+\epsilon I$ at fixed faithful diagonals and passing by continuity
+in this estimate, which needs no block positivity. The $n=1$ term
+is exactly $\langle C,\mathcal M^{-1}C\rangle$ by the joint
+left/right spectral basis, and $I_1(p,r)=1/\ell$.
+Keep this term exactly, bound all higher terms, and subtract the two
+finite entropy series. Since $|c|\le\|C\|_1$, (1145.6) follows. $\square$
+

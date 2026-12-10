@@ -1,0 +1,112 @@
+**Corollary 1145.5 (Exact sharp matched-flag constants and their collapse).**
+Fix positive probability profiles $u,v$, $a=1-b$, $0<b<1$, and
+$g_i=\sqrt{u_iv_i}$. The physical source and reference are
+$$
+\rho=\bigoplus_i\begin{pmatrix}au_i&x_i\\\bar x_i&bv_i\end{pmatrix},
+\quad \sigma=\bigoplus_i\operatorname{diag}(au_i,bv_i),\quad
+|x_i|^2\le ab u_iv_i.
+$$
+Their environmental marginals agree exactly. Put $x=\sum_i x_i$,
+$h_i=1/\operatorname{LM}(au_i,bv_i)$, $h=1/\operatorname{LM}(a,b)$,
+$E(x)=\sum_i h_i|x_i|^2-h|x|^2$. The least nonnegative valid
+constant in $e^2\le K\Delta$ for this fixed datum is
+$$
+K=\sup_{E(x)>0}\frac{4(\sum_i|x_i-g_ix|)^2}{E(x)}\le2, \tag{1145.13}
+$$
+where an empty supremum means zero. If $u\ne v$, set
+$\alpha_i=1/h_i$, $A_*=\sum_i\alpha_i$, $k=1/A_*-h>0$,
+$\bar f=\sum_i\alpha_i f_i/A_*$. Then exactly
+$$
+K=4\max_{|f_i|\le1}\left[\sum_i\alpha_i|f_i-\bar f|^2
++\frac{|\bar f-\sum_i g_if_i|^2}{k}\right]. \tag{1145.14}
+$$
+For $u=v$, $K=(4/h)[1-(2\max_i u_i-1)_+^2]$.
+For fixed $u\ne v$, with $d_0=D(u\Vert v)$ and
+$A_0=\sum_i|u_i-g_i|$,
+$$
+K(1-b,b;u,v)=\frac{4A_0^2}{d_0}
++O_{u,v}(1/\log(1/b)),\qquad \frac{4A_0^2}{d_0}<2. \tag{1145.15}
+$$
+The supremum of these limits over distinct positive profiles is two.
+For a fixed product profile $K\to0$. These exact constants control
+all allowed complex coherences uniformly, including arbitrarily fast
+amplitude shrinkage and singular source blocks.
+
+**Proof.** The Petz residual has error $2\sum_i|x_i-g_ix|$.
+The actual loss is the coherence gap of Lemma 1145.2. In the
+scalar blocks its full determinant expansion has coefficients
+$I_n(au_i,bv_i)|x_i|^{2n}/n$. The merging defect at every power
+is nonnegative. One direct proof combines gamma integrals to obtain
+$$
+I_n(A,B)=\frac{(2n-2)!}{((n-1)!)^2}
+\int_0^1\frac{[t(1-t)]^{n-1}}{[tA+(1-t)B]^{2n-1}}dt.
+$$
+The integrand times $|X|^{2n}$ is the convex homogeneous
+perspective of $|X|^{2n}$ on the complex plane, hence subadditive.
+Consequently $\Delta\ge E$. Its quadratic integrand is exactly
+$\sum_i|x_i-d_i x/d|^2/d_i$, where
+$d_i=t a u_i+(1-t)b v_i$, $d=t a+(1-t)b$.
+Its nullspace is zero unless $u=v$, in which case it is
+$x_i=u_ix$. Such null directions are recovered exactly.
+Every other complex direction can be scaled to faithful physical
+blocks; then $\Delta(\epsilon x)=\epsilon^2E(x)+O(\epsilon^4)$.
+This proves equality in (1145.13), and Lemma 1145.3 gives $K\le2$.
+
+At fixed $x$, minimize $E$ to get $x_i=\alpha_i x/A_*$ and
+minimum $k|x|^2$; the nullspace statement proves $k>0$ when
+$u\ne v$. Write $x_i=\alpha_i x/A_*+y_i$, $\sum_i y_i=0$.
+Then $E=\sum_i|y_i|^2/\alpha_i+k|x|^2$.
+Dualizing the residual sum with complex tests $|f_i|\le1$ and
+these two orthogonal quadratic summands gives (1145.14).
+For $u=v$, quotient by the null direction to get
+$(4/h)\max_{|f_i|=1}(1-|\sum_i u_if_i|^2)$.
+A positive quadratic form attains its maximum on this distinguished
+boundary by maximizing each coordinate disk successively. The polygon
+inequality, with its planar attainer, gives the displayed formula.
+
+Let $L=\log(1/b)$, $l_i=\log(u_i/v_i)$. At fixed profiles,
+$h_i=(L+l_i+O(bL))/u_i$, $h=L+O(bL)$, so
+$$
+\begin{gathered}
+\alpha_i=u_i/L-u_il_i/L^2+O(L^{-3}+b/L),\\
+A_*=L^{-1}-d_0L^{-2}+O(L^{-3}+b/L),\quad
+k=d_0+O(L^{-1}+bL),\quad
+\bar f=\sum_i u_if_i+O(L^{-1}).
+\end{gathered}
+$$
+All errors are uniform on the test polydisk. In (1145.14) the
+variance is $O(L^{-1})$, and the other term is
+$|\sum_i(u_i-g_i)f_i|^2/d_0+O(L^{-1})$.
+Its maximum is $A_0^2/d_0$, proving the exact uniform rate.
+
+For strictness put $s_i=\sqrt{v_i/u_i}$ and
+$\psi(s)=s^2-1-2\log s$. The derivative of
+$\psi(s)-12(s-1)^2/(s^2+5)$ equals
+$2(s-1)^3(s^3+3s^2+15s+25)/[s(s^2+5)^2]$.
+The difference has strict minimum zero at one. Weighted Cauchy and
+$\sum_i u_i s_i^2=1$ imply $A_0^2<d_0/2$ for distinct profiles.
+For $u=(1/2,1/2)$, $v=((1+\delta)/2,(1-\delta)/2)$,
+$A_0^2=(1-\sqrt{1-\delta^2})/2$ and
+$d_0=-\log(1-\delta^2)/2$, so $4A_0^2/d_0\to2$.
+For product profiles $h\sim L$ and the quotient formula tends to zero.
+The exact variational identity, rather than an additive entropy
+remainder, makes every assertion uniform in physical amplitude. $\square$
+
+The matrix entropy reduction and quadratic dual were supplied in the
+verified GPT Pro review [conversation](https://chatgpt.com/c/6b1b2c86-ca58-83ec-887a-06b9fe888eac).
+The global scalar closure is the separate root derivation
+`hyperbolic-proof.txt`; the proof above includes its full certificate.
+The later exploratory Pro scalar reduction is not used. The sharp
+flag constants retain the original `controlled/proof.txt` derivation
+and independent `controlled-review` audit. This is `repo-derived` work,
+prepared with the Theory writing/ingestion skills. The root implementation
+and three independent Codex audits, in the same model family, checked
+scalar, matrix and decision components in parallel; the root integrated
+their proofs and checked the final statements. No sshx consensus is claimed.
+Exact author replay and
+independent symbolic audits accompany the portable evidence; they
+supplement these analytic proofs and assert no Lean/kernel acceptance.
+The fixed-profile rate is not a rate uniform over changing profiles,
+supports or dimensions. Six is an upper bound for the controlled class;
+the unrestricted coherent-reference problem remains separate.
+

@@ -4032,3 +4032,802 @@ product-source off-diagonal slice must have relative radius greater
 than $1/5$. No Lean/kernel acceptance or frozen coverage is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 1145. Finite six for every controlled retained-qubit reference
+
+This append is compared with Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. Throughout, logarithms
+are natural and trace norms are full, without a factor of one half.
+The reference is controlled in one fixed retained basis:
+$\sigma=\operatorname{diag}(q_0\tau_0,q_1\tau_1)$, where the $\tau_a$
+are environmental densities on an arbitrary finite-dimensional space.
+They need not commute; the source need not have any classical flags.
+For $q_0,q_1>0$, its actual ordinary Petz map for partial trace is
+$\mathcal R_\tau(X)_{ab}=X_{ab}\sqrt{\tau_a}\sqrt{\tau_b}$.
+Kraus operators $L_j|a\rangle=|a\rangle\sqrt{\tau_a}|j\rangle$
+give this formula and $\sum_jL_j^*L_j=I$, so the map is CPTP.
+
+III §227 already separates diagonal cost from coherence loss, and
+XVII §1033 already gives the diagonal-flag Petz experiment and violations
+of the ordinary exponential fidelity bound. XV §980 treats all product
+sources against much broader references; XVII §1039 treats retained-classical
+sources. XX §1125 instead requires a product after environment pinching.
+The present result allows every complex coherent correlated source but
+requires a controlled reference. In particular, when the retained
+reference is scalar, commutation with $Q\otimes I$ does not imply this
+controlled hypothesis. No unrestricted $C(2)$ or sharpness of six is claimed.
+
+**Lemma 1145.1 (Global logarithmic-mean certificate).**
+Put $f(u)=\sinh(u)/u$, continued at zero, and, for real $u,h$, put
+$A=f(u)$, $B=f'(u)$, $C=\cosh u$, $S=\sinh u$, $t=u+h$,
+$F=f(t)$, $T=A\cosh h+B\sinh h$ and
+$J=C\cosh h+(2/3)S\sinh h$. Then
+$$
+T\ge F,\qquad J\ge F,\qquad (T-F)(J-F)\ge(F-A)^2. \tag{1145.1}
+$$
+
+**Proof.** The formula $f(u)=\frac12\int_{-1}^1e^{ux}\,dx$
+and the endpoint chord
+$e^{hx}\le\cosh h+x\sinh h$ give $T\ge F$, strictly if $h\ne0$.
+Write $E=(T-F)(J-F)-(F-A)^2$, $D=tE$, and set
+$$
+\begin{gathered}
+K_s=(2AS/3+BC)/2,\quad K_c=(AC+2BS/3)/2,\\
+E_1(v)=v\sinh(2v)-\cosh(2v)+1,\quad
+E_2(v)=\cosh v-1-(\cosh(2v)-1)/4,\\
+O_1(v)=v\cosh(2v)-3\sinh(2v)/2+2v,\quad
+O_2(v)=\sinh v-\sinh(2v)/8-3v/4.
+\end{gathered}
+$$
+The exact identity is
+$$
+D=K_sE_1(h)+2AS E_2(h)+K_cO_1(h)+2AC O_2(h). \tag{1145.2}
+$$
+Indeed cancelling $F^2$ gives
+$D=(u+h)TJ-\sinh(u+h)(T+J-2A)-(u+h)A^2$.
+Substitute $C=A+uB$, $S=uA$ and the addition formulas; its
+$h\cosh(2h)$ and $h\sinh(2h)$ coefficients are $K_c,K_s$.
+The remaining coefficients give exactly (1145.2). Equivalently the
+remaining linear, $\cosh(2h)$ and $\sinh(2h)$ coefficients are fixed
+by contact through order three. With $k=f'(u)/u$ continued at zero,
+$f-f''=2k$, $f+uf'=C$ and $S=3uk+u^2k'$ give
+$T-F=kh^2+(k'/3)h^3+O(h^4)$ and
+$J-F=uB+(2S/3-B)h+O(h^2)$; both the quadratic and cubic
+coefficients of $E$ vanish. All formulas extend through $u=0$.
+
+Simultaneous sign reversal permits $u\ge0$. First let $h\ge0$.
+The inequality $B/A\ge\tanh(u)/3$ reduces to
+$3\sinh(2u)\le2u(\cosh(2u)+2)$.
+Its linear and cubic coefficients agree, and the coefficient of
+$u^{2j+1}$ on the right minus left is
+$2^{2j+1}(2j-2)/(2j+1)!\ge0$ for $j\ge1$.
+Thus $K_s\ge AS/2$ and $K_c\ge AC/2$.
+For even $m\ge4$ and odd $m\ge5$, respectively, the derivatives
+of the right side of (1145.2) at zero are
+$$
+\begin{aligned}
+&2^{m-1}(m-2)K_s-2(2^{m-2}-1)AS\ge0,\\
+&2^{m-1}(m-3)K_c-2(2^{m-3}-1)AC\ge0.
+\end{aligned}
+$$
+After inserting the half-product bounds the remaining factors are
+$2^{m-2}(m-4)+2$ and $2^{m-2}(m-4)+2$, respectively.
+Earlier derivatives vanish. The entire power series proves $D\ge0$.
+
+Next let $h=-v$, $0<v\le u$, and keep $v$ fixed. For $u>0$ set
+$R=\coth u-1/u$ and $\lambda=\tanh u$; both belong to $(0,1)$.
+Dividing (1145.2) by $AC$ gives
+$$
+\frac{D}{AC}=\frac{2\lambda/3+R}{2}E_1(v)
+-\frac{1+2R\lambda/3}{2}O_1(v)+2\lambda E_2(v)-2O_2(v). \tag{1145.3}
+$$
+This equals zero at $u=v$. The positive power series of $E_1$ gives,
+with $X=O_1(v)/E_1(v)$ and $Z=(\cosh v-1)^2/E_1(v)$,
+$$
+0\le X\le\min(1,2v/5),\qquad 0\le Z\le3/8. \tag{1145.4}
+$$
+For $X\le2v/5$, the ratio of the $(2j+1)$-coefficient of $O_1$
+to the $2j$-coefficient of $E_1$ is $2/(2j+1)\le2/5$, $j\ge2$.
+For $X\le1$, $(E_1-O_1)''=e^{2v}-(1+4v)e^{-2v}\ge0$,
+and its value and derivative vanish at zero. For $Z$, the relevant
+coefficients are $(2^{2j-1}-2)/(2j)!$ and
+$(j-1)2^{2j}/(2j)!$; their ratio is $3/8$ at $j=2$ and at most
+$1/4$ thereafter. Also $E_2(v)=-(\cosh v-1)^2/2$.
+
+An all-degree bound, with limiting values at zero, is
+$$
+\frac{R'}{\lambda'}=\cosh^2u\left(u^{-2}-\sinh^{-2}u\right)
+\ge P(u):=\frac13+\frac{4u^2}{15}+\frac{u^4}{25}. \tag{1145.5}
+$$
+After multiplication by $u^2\sinh^2u$, the difference is
+$$
+\frac{\cosh(4u)-1}{8}-\frac23u^2\cosh(2u)-\frac{u^2}{3}
+-\frac{2u^4}{15}(\cosh(2u)-1)-\frac{u^6}{50}(\cosh(2u)-1).
+$$
+Coefficients through degree six vanish. For even $m\ge8$ multiply
+the coefficient by $m!/2^{m-6}$; it becomes
+$2^{m+3}-(32/3)(m)_2-(8/15)(m)_4-(1/50)(m)_6$.
+At $m=8,10,12$ this is $2272/15,1520,58592/5>0$.
+For $m\ge12$ every falling factorial increases, on replacing $m$
+by $m+2$, by a factor at most
+$(m+2)(m+1)/[(m-4)(m-5)]\le13/4<4$;
+the leading power increases by four. This proves (1145.5) by induction.
+
+The derivative of (1145.3), divided by $\lambda'E_1(v)/2$, is
+$$
+\frac{R'}{\lambda'}(1-2\lambda X/3)+(2/3)(1-RX)-2Z.
+$$
+By (1145.4)--(1145.5) it is at least
+$P(u)(1-2X/3)+(2/3)(1-X)-3/4$.
+For $u\ge5/2$ this is at least $P(5/2)/3-3/4>0$,
+since $P(5/2)=57/16$. On $[0,5/2]$ use $X\le2u/5$.
+The resulting polynomial
+$P(u)(1-4u/15)-1/12-4u/15$ has degree-five Bernstein
+coefficients, on that interval,
+$1/4,13/180,11/180,19/180,293/720,7/16$, all positive.
+Here the Bernstein basis is
+$\binom5j(2u/5)^j(1-2u/5)^{5-j}$; substitution verifies the
+displayed coefficients. Thus $D\ge0$ for $u>v$ and $E\ge0$
+for $t>0$, with $t=0$ by continuity.
+
+Finally, as functions of $t$, the coefficients of $\sinh t$ in
+$T,J$ are $AC(R-\tanh u)\le0$ and $-SC/3\le0$.
+The first sign follows from $\sinh u\cosh u\ge u$.
+Changing nonnegative $t$ to $-t$ therefore increases both $T,J$
+and fixes $F$. For the proved nonnegative-$t$ case, $J-F\ge0$
+follows from $E\ge0$ when $h\ne0$, since $T-F>0$.
+At $h=0$, $J-F=C-A\ge0$ directly. Both nonnegative factors
+can only increase on this flip. This proves all real branches and
+all three assertions of (1145.1). $\square$
+
+**Lemma 1145.2 (Exact entropy reduction at every power).**
+Let $\rho=\left(\begin{smallmatrix}A&C\\C^*&D\end{smallmatrix}\right)$
+be a state, initially with $A,D>0$, and let
+$p=\operatorname{Tr}A>0$, $r=\operatorname{Tr}D>0$, $p+r=1$,
+$c=\operatorname{Tr}C$, $P=\operatorname{Tr}_E\rho$.
+Put $\ell=\operatorname{LM}(p,r)$, where
+$\operatorname{LM}(x,y)=\int_0^1x^ty^{1-t}dt$, and define on
+Hilbert--Schmidt space, with inner product conjugate-linear first,
+$$
+\begin{gathered}
+\mathcal M(X)=\int_0^1 A^tXD^{1-t}dt,\qquad
+Q_p(C)=\langle C,\mathcal M^{-1}C\rangle-|c|^2/\ell,\\
+g=H(P)-H(\rho)+pH(A/p)+rH(D/r),\\
+I_n(x,y)=\int_0^\infty(x+s)^{-n}(y+s)^{-n}ds.
+\end{gathered}
+$$
+Then
+$$
+g\ge Q_p(C)+\sum_{n\ge2}\frac{I_n(p,r)}n
+\left(\|C\|_1^{2n}-|c|^{2n}\right)\ge Q_p(C). \tag{1145.6}
+$$
+
+**Proof.** Write $\widehat\rho=A\oplus D$ and
+$\widehat P=\operatorname{diag}(p,r)$. Determinant integration
+at equal trace, followed by $-\log(1-x)=\sum_{n\ge1}x^n/n$, gives
+$$
+H(\widehat\rho)-H(\rho)=\sum_{n\ge1}\frac{F_n}{n},\quad
+F_n=\int_0^\infty\operatorname{Tr}
+\left[((A+s)^{-1}C(D+s)^{-1}C^*)^n\right]ds.
+$$
+For justification, $\int_0^\infty[\log\det(\widehat\rho+s)
+-\log\det(\rho+s)]ds=\operatorname{Tr}\rho\log\rho
+-\operatorname{Tr}\widehat\rho\log\widehat\rho$ by integrating
+each scalar logarithm and using equality of traces and dimensions.
+The block determinant ratio is $\det(I-K_sK_s^*)$, where
+$K_s=(A+s)^{-1/2}C(D+s)^{-1/2}$; for $s>0$ its squared
+singular values are less than one by block positivity. All expansion
+terms are nonnegative, so monotone convergence applies. The same
+calculation for $P$ gives coefficients $|c|^{2n}I_n(p,r)$.
+These entropy series are finite even for a singular source.
+
+We prove $F_n\ge\|C\|_1^{2n}I_n(p,r)$ without a commutation
+assumption. A polar rotation of $A$ and the left carrier of $C$
+preserves $F_n,p,r,\|C\|_1$; only in this estimate take $C=K>0$.
+Set $X=K^{-1/2}(A+s)K^{-1/2}$ and
+$Z=K^{-1/2}(D+s)K^{-1/2}$. The integrand is
+$\operatorname{Tr}(X^{-1}Z^{-1})^n$. For arbitrary $X,Z>0$,
+$$
+\operatorname{Tr}(X^{-1}Z^{-1})^n\ge\sum_i(X_{ii}Z_{ii})^{-n}. \tag{1145.7}
+$$
+Here is a minmax proof of the indexed step. If
+$W=\left(\begin{smallmatrix}E&B\\B^*&F\end{smallmatrix}\right)\succeq0$,
+choose the paired left/right singular vectors of the largest $j$
+singular values of $B$. On their equal-sum $j$-dimensional span,
+write a unit vector as $(u,v)/\sqrt2$, with $u,v$ unit and
+$\operatorname{Re}u^*Bv\ge s_j(B)$. Positivity at $(u,-v)$
+gives $u^*Eu+v^*Fv\ge2\operatorname{Re}u^*Bv$.
+Thus the Rayleigh quotient at $(u,v)/\sqrt2$ is at least $2s_j(B)$;
+minmax gives $\lambda_j(W)\ge2s_j(B)$.
+Now balance $X'=RXR$, $Z'=R^{-1}ZR^{-1}$ with positive
+diagonal $R_{ii}^4=Z_{ii}/X_{ii}$. The product $X'Z'=RXZR^{-1}$
+has unchanged eigenvalues. Apply the indexed step to
+$W=\left(\begin{smallmatrix}\sqrt{X'}\\\sqrt{Z'}\end{smallmatrix}\right)
+ (\sqrt{X'},\sqrt{Z'})$, whose nonzero eigenvalues are those
+of $X'+Z'$ and whose off-diagonal block is $\sqrt{X'}\sqrt{Z'}$.
+Its squared singular values are the eigenvalues of $X'Z'$.
+Taking inverse powers and summing yields
+$\operatorname{Tr}(X^{-1}Z^{-1})^n\ge2^{2n}\operatorname{Tr}(X'+Z')^{-2n}$.
+Spectral Jensen for $x^{-2n}$ on each diagonal entry and
+$(X'+Z')_{ii}=2\sqrt{X_{ii}Z_{ii}}$ prove (1145.7).
+
+In an eigenbasis of $K$, with eigenvalues $k_i$, let $a_i,d_i$
+be the diagonal entries of the rotated $A,D$. Integration gives
+$F_n\ge\sum_i k_i^{2n}I_n(a_i,d_i)$.
+The integrand defining $I_n$ is jointly convex: its Hessian has
+positive diagonal entries and determinant equal to its positive
+common factor times $n^2((n+1)^2-n^2)>0$.
+Also $I_n$ is homogeneous of degree $1-2n$. Jensen with weights
+$k_i/k$, $k=\sum_i k_i$, gives
+$\sum_i k_iI_n(a_i/k_i,d_i/k_i)\ge kI_n(p/k,r/k)
+=k^{2n}I_n(p,r)$. Singular $K$ follows by replacing it with
+$K+\epsilon I$ at fixed faithful diagonals and passing by continuity
+in this estimate, which needs no block positivity. The $n=1$ term
+is exactly $\langle C,\mathcal M^{-1}C\rangle$ by the joint
+left/right spectral basis, and $I_1(p,r)=1/\ell$.
+Keep this term exactly, bound all higher terms, and subtract the two
+finite entropy series. Since $|c|\le\|C\|_1$, (1145.6) follows. $\square$
+
+**Lemma 1145.3 (Sharp finite matched coefficient two).**
+For every block state above, including singular diagonal blocks, put
+$\eta_0=A/p$, $\eta_1=D/r$ when $p,r>0$ and
+$Y_\eta=\mathcal R_\eta(P)$. At a zero population choose its conditional
+density arbitrarily and define its weighted entropy and relative-entropy
+terms to be zero. Then
+$$
+\|\rho-Y_\eta\|_1^2\le2g. \tag{1145.8}
+$$
+The constant two is sharp uniformly over this matched class.
+
+**Proof.** First take $A,D>0$. Let $\mathcal T$ be the linear tangent
+of $\operatorname{LM}$ at $(p,r)$ applied to $L_A,R_D$, and set
+$$
+\begin{gathered}
+\mathcal G(X)=\sqrt A X\sqrt D,\quad S=\sqrt{A/p}\sqrt{D/r},\\
+\mathcal J=(1/3+1/(12p))L_A+(1/3+1/(12r))R_D,\\
+\mathcal B=\mathcal T-\mathcal M,\qquad
+\mathcal H=\mathcal M-(\ell/\sqrt{pr})\mathcal G.
+\end{gathered}
+$$
+These superoperators commute in the joint spectral basis of $L_A,R_D$.
+For an eigenvalue pair $x,y>0$, put
+$u=\frac12\log(p/r)$ and $h=\frac12\log(x/y)-u$.
+The entries of $\mathcal M,\mathcal T,\mathcal J,
+(\ell/\sqrt{pr})\mathcal G$ are respectively
+$\sqrt{xy}$ times $F,T,J,A$ of Lemma 1145.1.
+For example $p=e^u/(2\cosh u)$ and
+$\partial_p\ell=(f(u)+f'(u))e^{-u}/2$ verify the tangent;
+the other entries follow by substitution. Therefore
+$$
+\mathcal H^2\preceq\mathcal B(\mathcal J-\mathcal M),\qquad
+\mathcal B\succeq0,\quad\mathcal J-\mathcal M\succeq0. \tag{1145.9}
+$$
+For a unitary $U$ set
+$\alpha=\langle U,S\rangle$, $s=\langle I,\mathcal MI\rangle$,
+$\nu=\langle U,\mathcal MU\rangle$, $z=\langle I,\mathcal MU\rangle$.
+Euler homogeneity gives $\langle I,\mathcal TI\rangle=\ell$;
+unitarity gives $\langle U,\mathcal JU\rangle=1/2$ exactly.
+Cauchy in the simultaneous eigenbasis in (1145.9) yields
+$$
+|z-\ell\bar\alpha|^2\le(\ell-s)(1/2-\nu). \tag{1145.10}
+$$
+Put $K=\mathcal M^{-1}-|I\rangle\langle I|/\ell\succeq0$;
+positivity follows from $s\le\ell$ and weighted Cauchy.
+For $s<\ell$, its inverse is
+$K^{-1}=\mathcal M+|\mathcal MI\rangle\langle\mathcal MI|/(\ell-s)$.
+With $b=U-\bar\alpha I$, direct expansion gives
+$$
+\langle b,K^{-1}b\rangle
+=\nu-\ell|\alpha|^2+\frac{|z-\ell\bar\alpha|^2}{\ell-s}
+\le\frac12-\ell|\alpha|^2\le\frac12. \tag{1145.11}
+$$
+Thus $|\langle U,C-cS\rangle|^2=|\langle b,C\rangle|^2
+\le Q_p(C)/2$. If $s=\ell$, positivity of $\mathcal B$ gives
+$\mathcal BI=0$, and (1145.9) gives $\mathcal HI=0$.
+Consequently $\mathcal MI=\ell S$ and $\langle I,\mathcal Mb\rangle=0$.
+It follows that $K(\mathcal Mb)=b$. Positive quadratic Cauchy gives
+$$
+|\langle b,C\rangle|^2\le Q_p(C)\langle b,\mathcal Mb\rangle,
+\qquad \langle b,\mathcal Mb\rangle=\nu-\ell|\alpha|^2\le1/2.
+$$
+This treats the endpoint directly. Maximizing over unitary $U$, the
+trace-norm duality gives $Q_p(C)\ge2\|C-cS\|_1^2$.
+The matched residual has zero diagonal blocks and off-diagonal block
+$C-cS$, so its trace norm is $2\|C-cS\|_1$.
+Lemma 1145.2 proves (1145.8).
+
+For semidefinite $A,D$ at fixed $p,r>0$, replace the source by
+$(1-\epsilon)\rho+\epsilon\operatorname{diag}(pI/m,rI/m)$.
+Finite-dimensional entropy and square roots are continuous, so both
+sides of (1145.8) converge. If $p=0$ or $r=0$, positivity deletes
+the off-diagonal block and matching recovers the source exactly.
+Finally $A=D=I_2/4$, $C=t\operatorname{diag}(1,-1)$, $|t|<1/4$,
+has $c=0$, squared error $16t^2$ and $g=8t^2+O(t^4)$ by the
+scalar logarithm expansion. Its ratio tends to two. $\square$
+
+**Theorem 1145.4 (All-population controlled-reference bound).**
+Let $\sigma=\operatorname{diag}(q_0\tau_0,q_1\tau_1)$ be a controlled
+reference, $q_0,q_1>0$, and let $\rho$ be any joint state with finite
+$D(\rho\Vert\sigma)$. Set $P=\operatorname{Tr}_E\rho$,
+$Q=\operatorname{diag}(q_0,q_1)$, $Y=\mathcal R_\tau(P)$ and
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$.
+For $p,r>0$ use the preceding $g,\eta_a$ and put
+$d=pD(\eta_0\Vert\tau_0)+rD(\eta_1\Vert\tau_1)$.
+Then
+$$
+\Delta=g+d,\qquad
+\|\rho-Y\|_1\le\sqrt{2g}+2\sqrt{1-e^{-d}},\qquad
+\|\rho-Y\|_1^2\le6\Delta. \tag{1145.12}
+$$
+The last inequality includes zero populations, singular sources and
+singular environmental reference blocks, every finite environment,
+and every complex coherence and correlation. It also holds on the
+supported retained algebra when a reference population is zero.
+
+**Proof.** The block logarithm of the reference and the scalar diagonal
+logarithm of $Q$ cancel their $q_a$ terms and give $\Delta=g+d$.
+Also $g=D(\rho\Vert A\oplus D)-D(P\Vert\operatorname{diag}(p,r))\ge0$
+by data processing, with the usual supported convention.
+To change the conditional reference, use canonical purifications
+$|\sqrt{\eta_a}\rangle_{EF}$ and $|\sqrt{\tau_a}\rangle_{EF}$.
+The isometries $|a\rangle\mapsto|a\rangle|\sqrt{\eta_a}\rangle$
+and the corresponding $\tau$ map applied to one purification of $P$
+produce purifications of $Y_\eta,Y$ with overlap
+$\mathcal A=\sum_a p_a\operatorname{Tr}\sqrt{\eta_a}\sqrt{\tau_a}$.
+For densities $V,W$, spectral weights
+$V_i|\langle v_i,w_j\rangle|^2$ sum to one; Jensen for the
+exponential applied to $\log V_i-\log W_j$ gives
+$\operatorname{Tr}\sqrt V\sqrt W\ge e^{-D(V\Vert W)/2}$.
+Zero weights are omitted and finite support excludes an infinite
+logarithm with positive weight. A second Jensen gives
+$\mathcal A\ge e^{-d/2}$. The pure-state trace-distance formula
+and partial-trace contraction imply
+$\|Y_\eta-Y\|_1\le2\sqrt{1-e^{-d}}$.
+Lemma 1145.3 and the triangle inequality prove the middle bound.
+Cauchy gives its square at most $6(g+1-e^{-d})\le6(g+d)$.
+
+For completeness, there is a joint supported limit, not an assumption
+of general joint relative-entropy continuity. At fixed $p,r>0$ take
+the source regularization in Lemma 1145.3 and simultaneously take
+$\tau_{a,\epsilon}=(1-\epsilon)\tau_a+\epsilon I/m$.
+Then $\eta_{a,\epsilon}=(1-\epsilon)\eta_a+\epsilon I/m$.
+Finite source support implies $\operatorname{supp}\eta_a
+\subseteq\operatorname{supp}\tau_a$. Entropies converge, the fixed
+supported trace $\operatorname{Tr}\eta_a\log\tau_{a,\epsilon}$
+converges spectrally, and the remaining trace perturbation is at most
+$2\epsilon|\log(\epsilon/m)|\to0$.
+Thus $d_\epsilon\to d$, $g_\epsilon\to g$ and the actual loss
+converges. The actual return converges by square-root continuity.
+If $p=0$ or $r=0$, positivity leaves a single environmental density
+and the loss and error are respectively $D(\eta_a\Vert\tau_a)$
+and $\|\eta_a-\tau_a\|_1$; natural-log Pinsker gives coefficient two.
+If a $q_a$ is zero, finite support forces the same single-fiber case.
+Infinite joint loss with finite retained loss makes the final bound
+vacuous; no undefined difference of two infinite entropies is used.
+$\square$
+
+**Corollary 1145.5 (Exact sharp matched-flag constants and their collapse).**
+Fix positive probability profiles $u,v$, $a=1-b$, $0<b<1$, and
+$g_i=\sqrt{u_iv_i}$. The physical source and reference are
+$$
+\rho=\bigoplus_i\begin{pmatrix}au_i&x_i\\\bar x_i&bv_i\end{pmatrix},
+\quad \sigma=\bigoplus_i\operatorname{diag}(au_i,bv_i),\quad
+|x_i|^2\le ab u_iv_i.
+$$
+Their environmental marginals agree exactly. Put $x=\sum_i x_i$,
+$h_i=1/\operatorname{LM}(au_i,bv_i)$, $h=1/\operatorname{LM}(a,b)$,
+$E(x)=\sum_i h_i|x_i|^2-h|x|^2$. The least nonnegative valid
+constant in $e^2\le K\Delta$ for this fixed datum is
+$$
+K=\sup_{E(x)>0}\frac{4(\sum_i|x_i-g_ix|)^2}{E(x)}\le2, \tag{1145.13}
+$$
+where an empty supremum means zero. If $u\ne v$, set
+$\alpha_i=1/h_i$, $A_*=\sum_i\alpha_i$, $k=1/A_*-h>0$,
+$\bar f=\sum_i\alpha_i f_i/A_*$. Then exactly
+$$
+K=4\max_{|f_i|\le1}\left[\sum_i\alpha_i|f_i-\bar f|^2
++\frac{|\bar f-\sum_i g_if_i|^2}{k}\right]. \tag{1145.14}
+$$
+For $u=v$, $K=(4/h)[1-(2\max_i u_i-1)_+^2]$.
+For fixed $u\ne v$, with $d_0=D(u\Vert v)$ and
+$A_0=\sum_i|u_i-g_i|$,
+$$
+K(1-b,b;u,v)=\frac{4A_0^2}{d_0}
++O_{u,v}(1/\log(1/b)),\qquad \frac{4A_0^2}{d_0}<2. \tag{1145.15}
+$$
+The supremum of these limits over distinct positive profiles is two.
+For a fixed product profile $K\to0$. These exact constants control
+all allowed complex coherences uniformly, including arbitrarily fast
+amplitude shrinkage and singular source blocks.
+
+**Proof.** The Petz residual has error $2\sum_i|x_i-g_ix|$.
+The actual loss is the coherence gap of Lemma 1145.2. In the
+scalar blocks its full determinant expansion has coefficients
+$I_n(au_i,bv_i)|x_i|^{2n}/n$. The merging defect at every power
+is nonnegative. One direct proof combines gamma integrals to obtain
+$$
+I_n(A,B)=\frac{(2n-2)!}{((n-1)!)^2}
+\int_0^1\frac{[t(1-t)]^{n-1}}{[tA+(1-t)B]^{2n-1}}dt.
+$$
+The integrand times $|X|^{2n}$ is the convex homogeneous
+perspective of $|X|^{2n}$ on the complex plane, hence subadditive.
+Consequently $\Delta\ge E$. Its quadratic integrand is exactly
+$\sum_i|x_i-d_i x/d|^2/d_i$, where
+$d_i=t a u_i+(1-t)b v_i$, $d=t a+(1-t)b$.
+Its nullspace is zero unless $u=v$, in which case it is
+$x_i=u_ix$. Such null directions are recovered exactly.
+Every other complex direction can be scaled to faithful physical
+blocks; then $\Delta(\epsilon x)=\epsilon^2E(x)+O(\epsilon^4)$.
+This proves equality in (1145.13), and Lemma 1145.3 gives $K\le2$.
+
+At fixed $x$, minimize $E$ to get $x_i=\alpha_i x/A_*$ and
+minimum $k|x|^2$; the nullspace statement proves $k>0$ when
+$u\ne v$. Write $x_i=\alpha_i x/A_*+y_i$, $\sum_i y_i=0$.
+Then $E=\sum_i|y_i|^2/\alpha_i+k|x|^2$.
+Dualizing the residual sum with complex tests $|f_i|\le1$ and
+these two orthogonal quadratic summands gives (1145.14).
+For $u=v$, quotient by the null direction to get
+$(4/h)\max_{|f_i|=1}(1-|\sum_i u_if_i|^2)$.
+A positive quadratic form attains its maximum on this distinguished
+boundary by maximizing each coordinate disk successively. The polygon
+inequality, with its planar attainer, gives the displayed formula.
+
+Let $L=\log(1/b)$, $l_i=\log(u_i/v_i)$. At fixed profiles,
+$h_i=(L+l_i+O(bL))/u_i$, $h=L+O(bL)$, so
+$$
+\begin{gathered}
+\alpha_i=u_i/L-u_il_i/L^2+O(L^{-3}+b/L),\\
+A_*=L^{-1}-d_0L^{-2}+O(L^{-3}+b/L),\quad
+k=d_0+O(L^{-1}+bL),\quad
+\bar f=\sum_i u_if_i+O(L^{-1}).
+\end{gathered}
+$$
+All errors are uniform on the test polydisk. In (1145.14) the
+variance is $O(L^{-1})$, and the other term is
+$|\sum_i(u_i-g_i)f_i|^2/d_0+O(L^{-1})$.
+Its maximum is $A_0^2/d_0$, proving the exact uniform rate.
+
+For strictness put $s_i=\sqrt{v_i/u_i}$ and
+$\psi(s)=s^2-1-2\log s$. The derivative of
+$\psi(s)-12(s-1)^2/(s^2+5)$ equals
+$2(s-1)^3(s^3+3s^2+15s+25)/[s(s^2+5)^2]$.
+The difference has strict minimum zero at one. Weighted Cauchy and
+$\sum_i u_i s_i^2=1$ imply $A_0^2<d_0/2$ for distinct profiles.
+For $u=(1/2,1/2)$, $v=((1+\delta)/2,(1-\delta)/2)$,
+$A_0^2=(1-\sqrt{1-\delta^2})/2$ and
+$d_0=-\log(1-\delta^2)/2$, so $4A_0^2/d_0\to2$.
+For product profiles $h\sim L$ and the quotient formula tends to zero.
+The exact variational identity, rather than an additive entropy
+remainder, makes every assertion uniform in physical amplitude. $\square$
+
+The matrix entropy reduction and quadratic dual were supplied in the
+verified GPT Pro review [conversation](https://chatgpt.com/c/6b1b2c86-ca58-83ec-887a-06b9fe888eac).
+The global scalar closure is the separate root derivation
+`hyperbolic-proof.txt`; the proof above includes its full certificate.
+The later exploratory Pro scalar reduction is not used. The sharp
+flag constants retain the original `controlled/proof.txt` derivation
+and independent `controlled-review` audit. This is `repo-derived` work,
+prepared with the Theory writing/ingestion skills. The root implementation
+and three independent Codex audits, in the same model family, checked
+scalar, matrix and decision components in parallel; the root integrated
+their proofs and checked the final statements. No sshx consensus is claimed.
+Exact author replay and
+independent symbolic audits accompany the portable evidence; they
+supplement these analytic proofs and assert no Lean/kernel acceptance.
+The fixed-profile rate is not a rate uniform over changing profiles,
+supports or dimensions. Six is an upper bound for the controlled class;
+the unrestricted coherent-reference problem remains separate.
+
+## 追加锚（本行以下为增补区）
+
+## 1146. Common physical maps for controlled flags and a cyclic decision transfer
+
+This independent decision app uses the fixed Theory pin
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`. Its inputs are
+`controlled/collective.txt` IV and the independently audited
+`controlled-review/decision-transfer-app.txt`. It does not depend on
+the new scalar closure in §1145. Theory III §§245–250 already supply
+unequal-rate Poisson-times-pure binary limits and their Helstrom sum;
+III §§252–256 supply the common closed-disk Schur channel pair;
+XI §§870,872–873 and XXI §1140 supply earlier physical decision
+transfers. XIV Corollary 966.2 already proves the cyclic trace-radius
+equation and clipped square-root optimizer reused below. The additions
+are their explicit transfer to this actual flag-dependent ordinary
+return, a uniform common-map bound for arbitrary label families, a
+faithful cyclic source with one common reference, and the finite
+active-prefix evaluation of the inherited optimizer. Use
+$\mathsf T(X,Y)=\|X-Y\|_1/2$ and natural logarithms.
+
+Fix positive probability profiles $u,v$ on $m$ flags, $0<b<1$,
+$a=1-b$, $g_i=\sqrt{u_iv_i}$, $d_i=au_i+bv_i$, and
+$|z_i|^2\le u_iv_i$. Put $z=\sum_i z_i$, $t=|z|^2$. On a retained
+qubit and discarded flag, the actual source, reference and return are
+$$
+\begin{gathered}
+\rho_b(z)=\bigoplus_i R_i,\quad
+R_i=\begin{pmatrix}au_i&\sqrt{ab}z_i\\
+ \sqrt{ab}\bar z_i&bv_i\end{pmatrix},\qquad
+\sigma_b=\bigoplus_i\operatorname{diag}(au_i,bv_i),\\
+Q=\operatorname{diag}(a,b),\quad P=\operatorname{Tr}_E\rho_b(z),\quad
+Y_b(z)=\mathcal R_{\sigma_b}(P)=\bigoplus_i
+\begin{pmatrix}au_i&\sqrt{ab}g_i z\\
+ \sqrt{ab}g_i\bar z&bv_i\end{pmatrix}.
+\tag{1146.1}
+\end{gathered}
+$$
+Indeed $\sqrt{\sigma_b}(Q^{-1/2}PQ^{-1/2}\otimes I)
+\sqrt{\sigma_b}$ gives the last blocks directly. Both hypotheses have
+flag law $d$, equal to the reference environment marginal; their
+retained coherences are respectively $\sqrt{ab}z$ and
+$\sqrt{ab}(\sum_i g_i)z$, which generally differ. These are finite
+physical identities, including singular source cells.
+
+**Theorem 1146.1 (Uniform common maps on all physical coherence labels).**
+Write $x=Nb$, $\lambda_i=xv_i$, and
+$$
+L_\eta(q)=\operatorname{Pois}(q(1-|\eta|^2))\otimes
+ |\sqrt q\eta\rangle\langle\sqrt q\eta|,
+\qquad |\eta|\le1.
+\tag{1146.2}
+$$
+For fixed $u,v$ and $M<\infty$, one CPTP map in each direction
+compares the actual $N$-copy family consisting of all
+$\rho_b(z),Y_b(z)$ in (1146.1) with
+$$
+\mathcal E_{0,x}(z)=\bigotimes_i L_{\bar z_i/g_i}(\lambda_i),
+\qquad
+\mathcal E_{1,x}(z)=\bigotimes_i L_{\bar z}(\lambda_i),
+\tag{1146.3}
+$$
+with maximum label-wise half-trace error at most
+$C_{M,u,v}\sqrt b$, for all $N\ge0$, $Nb\le M$ and sufficiently
+small $b>0$. The maps are independent of $z$. The same assertion
+therefore holds for any finite or continuous subset of these labels,
+with no source-rank restriction.
+
+**Proof.** In the convention of III (252.1), the normalized flag-$i$
+qubit is exactly $M_{\eta_i,\beta_i}$ with
+$$
+\beta_i=bv_i/d_i,\qquad
+\eta_{0i}=\bar z_i/g_i,\quad\eta_{1i}=\bar z.
+\tag{1146.4}
+$$
+The upper-right entry of $M_{\eta,\beta}$ is
+$\bar\eta\sqrt{\beta(1-\beta)}$. This verifies the phase and
+normalization in (1146.4). Positivity and
+$|z|\le\sum_i g_i\le1$ place all parameters in the closed disk.
+Read the common iid flag string, with counts $n_i$, reorder its
+qubits, and apply the fixed $\mathcal F_{n_i}$ of Theorem 252.1.
+Since $\beta_i=O_{u,v}(b)$ and
+$n_i\beta_i\le C_{u,v}Nb$, the sum of its conditional simulation
+errors is $O_{M,u,v}(b)$, uniformly in every $\eta_i$. Empty groups
+use the vacuum channel. The inherited inverse is CPTP on its full
+count/oscillator input, restores the exact maximally mixed Schur
+multiplicity, and resets out-of-range counts and oscillator tails.
+
+Let $X_i=n_i\beta_i$ under the common multinomial law. Exactly,
+$$
+\mathbb E X_i=\lambda_i,\qquad
+\operatorname{Var}X_i=\beta_i^2Nd_i(1-d_i).
+\tag{1146.5}
+$$
+Poisson addition and coherent overlap give, for all $q,q'\ge0$,
+$$
+\mathsf T(L_\eta(q),L_\eta(q'))
+\le |q-q'|+|\sqrt q-\sqrt{q'}|.
+\tag{1146.6}
+$$
+Here the first term couples the count by adding an independent Poisson
+variable, and the second follows from
+$\mathsf T(|\alpha\rangle,|\alpha'\rangle)
+=\sqrt{1-e^{-|\alpha-\alpha'|^2}}\le|\alpha-\alpha'|$.
+For $N>0$, Cauchy–Schwarz and (1146.5) give
+$$
+\begin{aligned}
+\mathbb E|X_i-\lambda_i|&\le\beta_i\sqrt{Nd_i(1-d_i)}
+=O_{M,u,v}(\sqrt b),\\
+\mathbb E|\sqrt{X_i}-\sqrt{\lambda_i}|
+&\le\frac{\mathbb E|X_i-\lambda_i|}{\sqrt{\lambda_i}}
+\le\sqrt{\beta_i}=O_{u,v}(\sqrt b).
+\end{aligned}
+\tag{1146.7}
+$$
+The case $N=0$ is exact. Tensor-product triangle inequalities and
+averaging compare the forward output with (1146.3); discard the
+observed string afterwards. Conversely sample that string from
+$d^{\otimes N}$ independently of the label, apply each
+$\mathcal G_{n_i}$ to its fixed-intensity count/oscillator input,
+and restore its original ordering and every flag. Apply (1146.6) on
+the identical carriers, then contract through $\mathcal G_{n_i}$.
+The same average bound proves the reverse claim. No conditional
+division by a zero sector mass, eigenbasis operation depending on a
+label, or postselection occurs. All estimates are uniform on the
+entire product disk, which proves the asserted label scope. $\square$
+
+**Corollary 1146.2 (Marked Poisson/pure limit and actual binary risk).**
+Suppose $b\downarrow0$, $Nb\to\kappa\in[0,\infty)$ and the physical
+$z_i$ converge. Put
+$$
+s_i=v_i-|z_i|^2/u_i,\quad y_i=(1-t)v_i,\quad
+A=\sum_i|z_i-g_i z|^2/u_i,\quad c=e^{-\kappa A/2}.
+\tag{1146.8}
+$$
+The actual source/return pair converges in both randomization
+directions to independent product Poisson laws with means
+$\kappa s_i$, respectively $\kappa y_i$, tensor a pure pair of
+overlap modulus $c$. If $p_l,q_l$ are the two product Poisson masses
+on $l\in\mathbb N_0^m$, its optimal equal-prior error is
+$$
+R_\kappa=\frac14\sum_l\left[p_l+q_l-
+ \sqrt{(p_l+q_l)^2-4p_lq_lc^2}\right].
+\tag{1146.9}
+$$
+Zero means, $c=1$, and bounded $N$ at $\kappa=0$ are included.
+For fixed aligned $z_i=u_i z$ and
+$0<t\le\min_i(v_i/u_i)<1$, set $w=(v-tu)/(1-t)$. The actual
+data-processing loss obeys
+$$
+\Delta/b\longrightarrow tD(u\Vert v)+(1-t)D(w\Vert v).
+\tag{1146.10}
+$$
+
+**Proof.** Continuity in (1146.2) and Theorem 1146.1 give the common
+carrier limit. Its coherent amplitudes are
+$\sqrt\kappa\bar z_i/\sqrt{u_i}$ and
+$\sqrt\kappa\sqrt{v_i}\bar z$. Their squared separation is
+$\kappa A$, so their product overlap modulus is $c$. A common
+isometry on the two-vector span, with a compression/reset extension,
+identifies this pair with $(1,0)$ and $(c,\sqrt{1-c^2})$.
+At $c=1$ prepare their common line. On each marked-count block the
+weighted pure-state difference has trace norm
+$\sqrt{(p+q)^2-4pqc^2}$, by its two eigenvalues; the formula also
+holds if either weight is zero. Helstrom's formula, summed over the
+blocks, proves (1146.9). Composing a limiting test with the forward
+map attains the limiting risk physically; the reverse map proves the
+matching bound by contraction.
+
+For completeness put $r_i=|z_i|^2/u_i$ and $S_i=v_i-r_i$.
+The two block eigenvalues are $bS_i+O(b^2)$ and
+$au_i+br_i+O(b^2)$; the retained ones are
+$b(1-t)+O(b^2)$ and $a+bt+O(b^2)$. Expanding the large eigenvalue
+entropy and using the modulus of continuity of $q\log q$ at zero
+for the small one yields
+$$
+\begin{aligned}
+\Delta/b={}&(\sum_i r_i-t)\log(1/b)
+ +\sum_i[r_i(\log u_i+1)+S_i\log S_i-v_i\log v_i]\\
+ &-t-(1-t)\log(1-t)+o(1).
+\end{aligned}
+\tag{1146.11}
+$$
+The remainder from $O(b^2)$ small-eigenvalue errors is
+$O(b|\log b|)$ after division by $b$, including $S_i=0$.
+For aligned data $r_i=tu_i$, $S_i=(1-t)w_i$, and
+$v=tu+(1-t)w$; substitution proves (1146.10) with $0\log0=0$.
+Their marked rates are $\kappa(1-t)w_i$ and
+$\kappa(1-t)v_i$, while
+$A=t\sum_i(\sqrt{u_i}-\sqrt{v_i})^2$.
+Thus different marks and a nonzero pure rotation coexist when
+$u\ne v$, $\kappa>0$. Measuring the original retained basis and
+flag gives identical laws for the two actual hypotheses at every
+finite $b$, directly from (1146.1). $\square$
+
+**Theorem 1146.3 (One common reference and cyclic radius transfer).**
+Fix $L\ge3$, $\omega=e^{2\pi i/L}$ and $0<\gamma<1$. In (1146.1)
+use two flags $u=v=(1/2,1/2)$ and, for label $0\le j<L$, put
+$z_+=\gamma\omega^j/2$, $z_-=-\gamma\omega^j/2$.
+Every source $\rho_{j,b}$ is faithful, has actual retained state
+$Q=\operatorname{diag}(a,b)$ and environment $I_2/2$, and has the
+same actual return and reference $\sigma_b=Q\otimes I_2/2$.
+Let $\delta_{N,b}$ be the infimum of
+$\max_j\mathsf T(\Phi(Q^{\otimes N}),\rho_{j,b}^{\otimes N})$
+over one CPTP map $\Phi$. For $0<b\le1/4$, $Nb\le M$,
+$$
+|\delta_{N,b}-R_L(Nb\gamma^2)|\le C_Mb.
+\tag{1146.12}
+$$
+Here $R_L$ is the inherited cyclic radius of XIV Corollary 966.2.
+It is zero at zero and positive otherwise; in particular
+$Nb\to\kappa$ gives limit $R_L(\kappa\gamma^2)$. The forward
+deficiency of the physical partial trace is exactly zero.
+
+**Proof.** Each physical block is one half of a qubit with upper-right
+entry $\pm\gamma\omega^j\sqrt{ab}$. This normalized qubit has determinant
+$ab(1-\gamma^2)>0$. Reading the sign and applying
+$Z=\operatorname{diag}(1,-1)$ on the minus branch gives exactly
+$M_{\gamma\omega^{-j},b}$ after discarding the sign. Conversely
+sample a fair sign and apply the same $Z$ on the minus branch.
+These CPTP maps restore every finite sign string and are common to
+all labels. The negative exponent preserves the specified physical
+label in the convention of (252.1).
+
+Theorem 252.1 now compares all $N$-copy labels, with error $C_Mb$
+in each direction, to coherent amplitudes
+$\sqrt\lambda\omega^{-j}$, $\lambda=Nb\gamma^2$, tensor the same
+$\operatorname{Pois}(Nb(1-\gamma^2))$. That count is exactly
+discardable and independently preparable. A channel from a constant
+experiment prepares precisely one arbitrary density. Two-way CPTP
+simulation with maximum label error $\epsilon$ changes the optimal
+common-state half-trace radius by at most $\epsilon$, by applying
+each channel to an arbitrary candidate center. This proves (1146.12).
+The exact retained identities follow by summing the two opposite
+coherences; the forward partial trace produces $Q$ at every label.
+
+For explicit proof of the reused optimization, at $\lambda>0$ put
+$p_r=e^{-\lambda}\sum_{n\equiv r\ (L)}\lambda^n/n!>0$.
+Normalize the residue-$r$ projection of $|\sqrt\lambda\rangle$ as
+$|r;\lambda\rangle$. The labeled orbit is
+$|\psi_j\rangle=\sum_r\sqrt{p_r}\omega^{-jr}|r;\lambda\rangle$.
+Projection/reset onto this span fixes every orbit state; twirling a
+center by its cyclic diagonal unitary cannot increase its maximum
+distance. A diagonal center has weights $q_r$. The trace-zero
+difference $|\psi_0\rangle\langle\psi_0|-\operatorname{diag}(q)$
+has at most one positive eigenvalue, so its half-trace norm is at
+most $R>0$ exactly when
+$\sum_r p_r/(q_r+R)\le1$, by congruence with
+$(\operatorname{diag}(q)+RI)^{-1/2}$. Consequently
+$$
+\min_{q\ge0,\ \sum q=1}\sum_r\frac{p_r}{q_r+R_L}=1,
+\qquad q_r=(C\sqrt{p_r}-R_L)_+,
+\tag{1146.13}
+$$
+where normalization fixes $C$. Strict convexity gives this unique
+diagonal minimizer by the active/inactive derivative conditions.
+The minimized value decreases continuously and strictly from
+$(\sum_r\sqrt{p_r})^2>1$ at $R\downarrow0$ to a value below one
+at $R=1$, so its positive root is unique. At $\lambda=0$ the common
+vacuum gives radius zero; coherent-state trace continuity handles
+this endpoint and all finite $\lambda$ limits. Prepare the center,
+independently sample the common Poisson count, and apply the common
+inverse Schur and sign channels to obtain a finite physical
+reconstruction with the upper bound in (1146.12). The forward map
+on any center proves the reverse bound. $\square$
+
+**Corollary 1146.4 (Finite prefix evaluation of the inherited radius).**
+For $\lambda>0$, sort the $p_r$ decreasingly, retaining the original residue indices.
+For a prefix $A$ with $k$ elements put
+$S=\sum_{r\in A}\sqrt{p_r}$ and $V=\sum_{r\notin A}p_r$.
+A compatible prefix has positive root $R$ and weights
+$$
+\begin{gathered}
+kR^2+(1-S^2-kV)R-V=0,\\
+q_r=(1+kR)\sqrt{p_r}/S-R\quad(r\in A),\qquad
+q_r=0\quad(r\notin A),
+\tag{1146.14}
+\end{gathered}
+$$
+with $(1+kR)\sqrt{p_r}/S>R$ on $A$ and at most $R$ off $A$.
+Checking the $L$ prefixes therefore evaluates $R_L$ and a center.
+At a zero threshold weight use weak inclusion; adjacent compatible
+prefixes describe the same center. If $V=0$, take
+$R=(S^2-1)/L>0$, excluding the extraneous zero root.
+Moreover $R_L(\lambda)\to1-1/L$ as $\lambda\to\infty$.
+
+**Proof.** The active multiplier in (1146.13) normalizes to
+$(1+kR)/S$. Its objective is $S^2/(1+kR)+V/R$;
+setting it to one gives (1146.14). Monotonicity of $\sqrt{p_r}$
+forces an active prefix. For all-active data the nonzero root is
+the one stated. Reassign its weights to their original residues.
+The Fourier filter gives
+$p_r=L^{-1}\sum_{h=0}^{L-1}\omega^{-hr}
+\exp(\lambda(\omega^h-1))\to1/L$.
+At uniform weights symmetry gives $q_r=1/L$ and
+$R=1-1/L$; continuity of the finite pure-state radius gives the
+limit. $\square$
+
+No new Schur LAN, general Helstrom formula or abstract cyclic
+optimizer is claimed. XIV §§968–970 concern reconstruction through
+a classical record, a different restriction from the unrestricted
+common CPTP preparation above. Pairwise Gram identifications alone
+would not prove a cyclic claim; the one closed-disk channel pair is
+essential. The uniformity here fixes positive profiles and bounded
+$Nb$, and asserts neither moving-profile/support uniformity nor an
+unbounded-intensity rate. These decision statements imply no
+unrestricted Petz $C(2)$ theorem. The accompanying exact replay
+supplements the proofs; no Lean/kernel acceptance is asserted.
+This `repo-derived` transfer was drafted and audited by a separate Codex
+seat and integrated by the root using the Theory writing/ingestion skills;
+both are in the same model family. The cited earlier source mechanisms
+and their credit are retained, without an external novelty claim.
+
+## 追加锚（本行以下为增补区）

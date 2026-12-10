@@ -1,0 +1,68 @@
+Global log-mean inequality closing the matched controlled ordinary Petz bound
+
+Let f(u)=sinh(u)/u with f(0)=1, and write A=f(u), B=f'(u), C=cosh u, S=sinh u, t=u+h. Define F=f(t), T=A cosh h+B sinh h, J=C cosh h+(2/3)S sinh h. For all real u,h,
+                  (T-F)(J-F)>=(F-A)^2.                       (1)
+The formula includes all degenerate cases by continuity.
+
+1. Exact even and odd decomposition.
+Set E=(T-F)(J-F)-(F-A)^2 and D=t E. Put K_s=(2 A S/3+B C)/2 and K_c=(A C+2 B S/3)/2. Define
+ E1(v)=v sinh(2v)-cosh(2v)+1,
+ E2(v)=cosh(v)-1-(cosh(2v)-1)/4=-(cosh(v)-1)^2/2,
+ O1(v)=v cosh(2v)-(3/2) sinh(2v)+2v,
+ O2(v)=sinh(v)-sinh(2v)/8-3v/4.
+Then
+ D=K_s E1(h)+2 A S E2(h)+K_c O1(h)+2 A C O2(h).             (2)
+For derivation, cancel the squares of F in E to obtain
+ D=(u+h) T J - sinh(u+h)(T+J-2A) - (u+h) A².
+Here T J has cosh(2h) and sinh(2h) coefficients K_c,K_s. After expanding, the only functions beyond those in (2) are a linear polynomial, cosh(2h) and sinh(2h); their coefficients match because the first four Taylor coefficients at h=0 vanish. For this contact verification let k(u)=f'(u)/u continued at zero. The identities f-f''=2k, f+u f'=cosh u and sinh u=3u k+u² k' give
+ T-F=k h²+(k'/3)h³+O(h^4),   J-F=uB+((2/3)S-B)h+O(h²).
+Substituting F-A=B h+f''(u)h²/2+O(h³) shows both the h² and h³ coefficients of E vanish. Constant and linear contact are immediate. In (2) E1,E2 have order four and O1,O2 have order five. This establishes the exact decomposition, including u=0.
+
+2. Increasing nonnegative t.
+By the simultaneous sign symmetry assume u>=0. If h>=0, all Taylor coefficients of D in h are nonnegative. In fact B/A=coth u-1/u>=tanh(u)/3, with continuous meanings at zero. Multiply this inequality by 3u sinh u cosh u to reduce it to 3 sinh(2u)<=(2u)(cosh(2u)+2), which follows coefficientwise from the odd Taylor series. Thus K_s>=A S/2. Also K_c>=A C/2. For any even derivative order m>=4 of (2) at zero the value is
+ 2^(m-1)(m-2)K_s - 2(2^(m-2)-1) A S >=0.
+For odd m>=5 the value is
+ 2^(m-1)(m-3)K_c - 2(2^(m-3)-1) A C >=0.
+Each inequality follows by replacing its K by the stated half product. The earlier derivatives vanish. The entire series proves D>=0 and E>=0 when t>0, with t=0 by continuity.
+
+3. Decreasing nonnegative t.
+Write h=-v, 0<v<=u. Fix v as u varies, and let R=coth u-1/u and lambda=tanh u. For u>0 one has 0<R<=1 and 0<lambda<=1; the upper bound on R follows from exp(2u)>1+2u. Divide (2) by A C. The result for h=-v is
+ ((2/3)lambda+R) E1(v)/2 - [1+(2/3)R lambda] O1(v)/2
+       +2 lambda E2(v)-2 O2(v).                              (3)
+At u=v it is zero because t=0. We show it is increasing in u on [v,infty).
+
+Set X=O1(v)/E1(v), Z=(cosh v-1)^2/E1(v), where E1(v)>0 from its positive even series. Exact scalar bounds are
+                0<=X<=min(1,2v/5),     0<=Z<=3/8.            (4)
+For O1<=2v E1/5 compare its (2j+1)-st coefficient with the (2j)-th coefficient of E1 for j>=2: their ratio is 2/(2j+1). For O1<=E1, the second derivative of E1-O1 equals exp(2v)-(1+4v)exp(-2v)>=0, and its value and first derivative vanish at zero. For the second ratio compare coefficient (2^(2j-1)-2)/(2j)! of (cosh v-1)^2 with (j-1)2^(2j)/(2j)! of E1 for j>=2. The ratio is 3/8 at j=2 and at most 1/4 thereafter.
+
+Write r_prime=R'/lambda'=cosh²u*(u^(-2)-sinh(u)^(-2)). An explicit polynomial lower bound on u>=0 is
+               r_prime >= P(u):=1/3+4u²/15+u⁴/25.            (5)
+Multiply (5) by u² sinh²u. The difference is
+ (cosh(4u)-1)/8 -(2/3)u² cosh(2u)-u²/3
+               -(2/15)u⁴(cosh(2u)-1) -(1/50)u⁶(cosh(2u)-1).
+The coefficients through degree six vanish. For even m>=8, multiply the coefficient by m! / 2^(m-6). It is
+ 2^(m+3)-(32/3)(m)_2-(8/15)(m)_4-(1/50)(m)_6,
+ where (m)_j=m(m-1)...(m-j+1). This is positive at m=8,10,12 with values 2272/15, 1520, 58592/5. For m>=12 each falling factorial grows by a factor at most (m+2)(m+1)/[(m-4)(m-5)]<=13/4<4 when m is replaced by m+2, while the leading power grows by 4. This proves (5).
+
+Divide the derivative of (3) by lambda' E1(v)/2. It is
+ r_prime[1-(2/3)lambda X]+(2/3)[1-R X]-2Z.
+By (4) and (5) this is at least P(u)(1-2X/3)+(2/3)(1-X)-3/4. On u>=5/2 use X<=1 and P(u)>=P(5/2)=57/16 to see strict positivity. On 0<=u<=5/2 use X<=2v/5<=2u/5 to lower-bound it by
+ P(u)(1-4u/15)-1/12-4u/15.
+Its degree-five Bernstein coefficients on [0,5/2] are
+ 1/4, 13/180, 11/180, 19/180, 293/720, 7/16,
+all strictly positive. The derivative is therefore nonnegative. Since (3) starts at zero at u=v, D>=0 at u>v, and continuity proves E>=0 also at t=0.
+
+4. Sign reversal of t.
+For u>=0 and t>=0, rewriting T as a combination of cosh(t),sinh(t), its sinh coefficient is A C(R-lambda)<=0 because sinh u cosh u>=u. The sinh coefficient of J is -S C/3<=0. Thus changing t to -t increases both T,J and preserves F. Moreover T-F is nonnegative always, by the endpoint chord bound for the uniform integral formula for f. For the already proved t>=0 cases J-F>=0 when T-F>0 by (1); at T=F one has h=0 and J-F=cosh u-f(u)>=0. Hence the flip can only increase the product, proving (1) completely.
+
+5. Consequence for the quadratic matched bound in Pro's exact reduction.
+Set p=Tr A_env,r=Tr D_env with p+r=1, lambda_0=LM(p,r), and use Hilbert–Schmidt superoperators M(X)=integral_0^1 A_env^s X D_env^(1-s) ds and G(X)=sqrt(A_env) X sqrt(D_env). Left/right multiplication commute, so all scalar inequalities apply in their joint spectral basis. Let T_op be the linear tangent of the logarithmic mean at (p,r), and J_op=(1/3+1/(12p)) L_A+(1/3+1/(12r)) R_D. For each positive spectral pair x,y set u=log(p/r)/2, h=log(x/y)/2-u. Then the pointwise scalar entries of M,T_op,J_op, and (lambda_0/sqrt(pr))*G are sqrt(xy) times F,T,J,A, respectively. Thus if B_op=T_op-M and H_op=M-(lambda_0/sqrt(pr))*G, (1) gives
+           H_op² <= B_op (J_op-M),   B_op>=0.
+Both RHS factors are positive, with h=0 interpreted by continuity. Cauchy in their simultaneous eigenbasis gives for every unitary U
+ |<I,H_op U>|² <= <I,B_op I> * <U,(J_op-M) U>
+                = (lambda_0-s)*(1/2-u_M),
+ where s=<I,M I> and u_M=<U,M U>. The equalities use the actual diagonal traces p,r and unitarity. Since S_env=sqrt(A_env/p)sqrt(D_env/r), <I,H_op U>=<I,M U>-lambda_0 <S_env,U>. Insert this into equation (20) of the independently obtained Pro reduction to bound the quadratic dual by 1/2 - lambda_0|<U,S_env>|²<=1/2. Handle lambda_0=s either by approximation with distinct positive diagonal blocks or directly on the range with limiting projection. Thus
+ Q_p(C_env)>=2||C_env-Tr(C_env) S_env||_1²
+ for all populations, finite dimensions and arbitrary correlated sources, including singular by continuity.
+
+The independently obtained all-degree determinant bound (Pro equations (8)–(10)), after source and proof verification, upgrades the quadratic estimate to exact finite matched coefficient two, uniformly with arbitrary environment conditionals, then the conditional-reference purification comparison gives e²<=6 Delta for every controlled-reference partial trace. This argument closes the entire controlled-reference subclass. A fully coherent reference off-diagonal in the retained coordinates is the remaining separate general direction. Pro established the precise quadratic reduction; the scalar proof above is the root derivation and its full identity and coefficients admit exact replay.

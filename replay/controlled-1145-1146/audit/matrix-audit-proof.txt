@@ -1,0 +1,239 @@
+Independent matrix audit of the controlled-reference closure
+Audit date: 2026-12-11. This is a proof supplement, not a new publication.
+Sources audited: ../controlled/oracle-proof-review.txt (the exact entropy
+reduction and quadratic dual), ../controlled/matrix-closure-notes.txt, and
+the operator consequences in ../controlled/hyperbolic-proof.txt. The
+opening and closing claims of the older Pro response describe its earlier
+unresolved stage; the root scalar lemma supplies its missing inequality.
+
+All inner products are <X,Y>=Tr X*Y, conjugate-linear in the first slot.
+Let rho=[[A,C],[C*,D]] be a state on C^2 tensor C^m, p=Tr A,
+r=Tr D, p+r=1, c=Tr C, and P=Tr_E rho. Initially A,D>0 and p,r>0.
+Write ell=LM(p,r), M(X)=integral_0^1 A^t X D^(1-t)dt,
+S=sqrt(A/p)sqrt(D/r), and K=M^-1-ell^-1 |I><I|.
+
+1. Self-contained indexed inverse inequality, including the minmax step.
+For a positive 2m by 2m matrix W=[[E,B],[B*,F]], take singular pairs
+(u_k,v_k) of B for k=1,...,j, with B v_k=s_k u_k and
+B* u_k=s_k v_k, singular values sorted decreasingly. For coefficients
+alpha with sum |alpha_k|^2=1 put u=sum alpha_k u_k and v=sum alpha_k v_k.
+Then ||u||=||v||=1 and Re<u,Bv>=sum |alpha_k|^2 s_k>=s_j.
+Positivity on (u,-v) gives <u,Eu>+<v,Fv>>=2 Re<u,Bv>.
+Consequently the Rayleigh quotient of W on (u,v)/sqrt(2) is at least
+2s_j. These vectors form a j-dimensional subspace. The ordinary
+Courant--Fischer minmax formula proves 2s_j(B)<=lambda_j(W).
+
+For X,Z>0 choose positive diagonal R with R_ii^4=Z_ii/X_ii and set
+X'=RXR, Z'=R^-1 Z R^-1. The product X'Z'=R XZ R^-1 has the same
+positive spectrum as XZ. Apply the preceding inequality to
+W=[sqrt(X');sqrt(Z')][sqrt(X'),sqrt(Z')]. Its off-diagonal block is
+sqrt(X')sqrt(Z'); its nonzero eigenvalues, in decreasing order, are
+lambda_j(X'+Z'). Moreover s_j(sqrt(X')sqrt(Z'))^2=lambda_j(X'Z').
+Thus for each integer n>=1,
+
+ Tr(X^-1 Z^-1)^n >= 2^(2n) Tr(X'+Z')^(-2n)
+                   >= 2^(2n) sum_i (X'_ii+Z'_ii)^(-2n)
+                   = sum_i (X_ii Z_ii)^(-n).                 (A1)
+
+The second inequality is scalar Jensen applied in the spectral measure
+of each coordinate vector to the convex function t->t^(-2n). In the
+first step the inverse product has the inverses of the positive product
+eigenvalues; their order is immaterial after summing. No commuting
+assumption on X,Z or on A,D occurs anywhere in this argument.
+
+2. Exact entropy expansion and every matrix power.
+Let rho_t=[[A,tC],[tC*,D]] with 0<=t<1. If rho>=0, rho_t>0. Put
+K_s=(A+sI)^(-1/2)C(D+sI)^(-1/2). Schur complementation gives
+
+ det(rho_t+sI)/[det(A+sI)det(D+sI)]=det(I-t^2 K_s K_s*).
+
+Integrating the negative logarithm over s>0 yields
+
+ H(A direct_sum D)-H(rho_t)
+ =sum_(n>=1) t^(2n) F_n(A,D,C)/n,
+ F_n=integral_0^infinity Tr[((A+sI)^-1 C(D+sI)^-1 C*)^n]ds. (A2)
+
+For the integration identity, an antiderivative of log det(T+sI) is
+Tr[(T+sI)log(T+sI)-(T+sI)]. The difference of the two antiderivatives
+vanishes at infinity because the dimensions and traces agree. At zero
+it gives exactly the displayed entropy difference, with the stated sign.
+The logarithmic power expansion has nonnegative terms (it is the trace
+of powers of the positive K_s K_s*) and Tonelli applies. The replacement
+tC with t<1 ensures strictness; t increases to one by entropy continuity.
+
+Put I_n(a,d)=integral_0^infinity (a+s)^(-n)(d+s)^(-n)ds. For every C,
+
+ F_n(A,D,C)>=||C||_1^(2n) I_n(p,r).                         (A3)
+
+Indeed extend the polar partial isometry in C=V|C| to a unitary. Replacing
+A with V*AV and C with |C| leaves F_n and p,r unchanged; it need not
+preserve c, which is irrelevant for (A3). Initially take K0=|C|>0 and
+X=K0^(-1/2)(A+sI)K0^(-1/2), Z=K0^(-1/2)(D+sI)K0^(-1/2).
+The integrand is Tr(X^-1 Z^-1)^n. In an eigenbasis of K0 with eigenvalues
+k_i, (A1) gives F_n>=sum_i k_i^(2n)I_n(a_i,d_i), where a_i=A_ii,
+d_i=D_ii. The integrand of I_n has Hessian entries
+
+ f_aa=n(n+1)(a+s)^(-n-2)(d+s)^(-n),
+ f_dd=n(n+1)(a+s)^(-n)(d+s)^(-n-2),
+ f_ad=n^2(a+s)^(-n-1)(d+s)^(-n-1).
+
+Its Hessian determinant is n^2(2n+1)(a+s)^(-2n-2)(d+s)^(-2n-2)>0.
+Thus I_n is jointly convex and homogeneous of degree 1-2n. With
+k=sum k_i, Jensen with weights k_i/k gives
+
+ sum k_i^(2n) I_n(a_i,d_i)
+ =sum k_i I_n(a_i/k_i,d_i/k_i)
+ >=k I_n(p/k,r/k)=k^(2n)I_n(p,r).
+
+For singular K0 approximate it by K0+eta I at fixed A,D. This use of (A3)
+does not require positivity of the block source. Continuity follows from
+the faithful A,D resolvent bounds: on bounded s the inverses are bounded,
+and at infinity the integrand is O(s^(-2n)), uniformly for C in a bounded
+neighborhood. Thus (A3) is valid without a spurious physicality condition.
+
+The scalar two by two expansion has n-th term |c|^(2n) I_n(p,r)/n.
+The n=1 matrix term is exactly <C,M^-1 C>, since diagonalizing A,D gives
+I_1(a_i,d_j)=(log a_i-log d_j)/(a_i-d_j)=LM(a_i,d_j)^-1.
+Consequently, for
+g=H(P)-H(rho)+pH(A/p)+rH(D/r),
+
+ g>=<C,KC>+sum_(n>=2) I_n(p,r)/n
+                  [||C||_1^(2n)-|c|^(2n)]>=<C,KC>.         (A4)
+
+Both original entropy series converge, including at a singular rho;
+subtracting convergent partial sums is legitimate. Every higher gap in
+(A4) is nonnegative by (A3) and |Tr C|<=||C||_1. One never changes the
+actual complex c in the n=1 coefficient or in the scalar entropy series.
+
+3. Exact finite quadratic dual and the endpoint s=ell.
+Let T be the linear tangent to LM at (p,r), viewed on the commuting
+positive Hilbert--Schmidt operators L_A,R_D. Joint concavity of LM follows
+by integrating the concave functions x^t y^(1-t); Euler homogeneity then
+gives T-M>=0. Define
+
+ J=(1/3+1/(12p))L_A+(1/3+1/(12r))R_D,
+ B=T-M, H=M-ell/sqrt(pr) sqrt(L_A R_D).
+
+For x,y>0 let u=log(p/r)/2 and h=log(x/y)/2-u. Division by sqrt(xy)
+identifies the eigenvalues of M,T,J,ell/sqrt(pr)sqrt(L_A R_D) with
+F,T_scalar,J_scalar,f(u) of the root hyperbolic lemma, respectively.
+For completeness, LM_p=(f(u)+f'(u))e^(-u)/2 and
+LM_r=(f(u)-f'(u))e^u/2. The J identity uses
+2sqrt(pr)cosh u=p+r=1. Therefore the root lemma gives
+
+ H^2<=B(J-M), B>=0, J-M>=0.                                (A5)
+
+For a unitary U put s=<I,MI>, v=<U,MU>, z=<I,MU>,
+alpha=<U,S>, and b=U-conj(alpha)I. Trace cyclicity and unitarity give
+
+ <I,TI>=<U,TU>=ell, <I,JI>=<U,JU>=1/2,
+ <I,HU>=z-ell conj(alpha).
+
+Weighted Cauchy in the common eigenbasis in (A5) proves
+
+ |z-ell conj(alpha)|^2<=(ell-s)(1/2-v).                     (A6)
+
+In particular s<=ell and v<=1/2. The rank-one Cauchy inequality
+|<I,C>|^2<=s<C,M^-1 C> implies K>=0. If s<ell, K>0 and
+Sherman--Morrison gives
+
+ K^-1=M+M|I><I|M/(ell-s),
+ <b,K^-1 b>=v-ell|alpha|^2
+              +|z-ell conj(alpha)|^2/(ell-s)
+           <=1/2-ell|alpha|^2<=1/2.                       (A7)
+
+This is an identity of finite quadratic forms, rather than a formal
+variational expression. Quadratic Cauchy gives
+|<U,C-cS>|^2=|<b,C>|^2<=<C,KC>/2.
+
+If s=ell, positivity of B and <I,BI>=0 give BI=0. Since all operators
+in (A5) commute, (A5) implies HI=0, or MI=ell S. Then
+<I,Mb>=z-ell conj(alpha)=0 and K(Mb)=b. Apply the ordinary positive
+quadratic Cauchy inequality for K to Mb and C:
+
+ |<b,C>|^2<=<C,KC><Mb,KMb>
+          =<C,KC><b,Mb>,
+ <b,Mb>=v-ell|alpha|^2<=1/2.                              (A8)
+
+Thus the same finite bound holds at s=ell without division, inverse of a
+singular operator, or unproved continuity of an inverse. Unitary
+trace-norm duality yields
+
+ <C,KC>>=2||C-cS||_1^2.
+
+The residual rho-Y_sigma has zero diagonal blocks and off-diagonal
+C-cS, so its full unhalved trace norm is 2||C-cS||_1. Equations (A4),
+(A7),(A8) prove ||rho-Y_sigma||_1^2<=2g for every faithful A,D and
+arbitrary physical C, complex or otherwise.
+
+4. Actual controlled reference, and joint supported limits.
+Let the actual reference be q tau_0 direct_sum (1-q)tau_1 with 0<q<1
+and environmental density matrices tau_a. Its ordinary Petz return is
+(Y_tau)_ab=P_ab sqrt(tau_a)sqrt(tau_b); q cancels exactly.
+When finite, the actual DPI loss is exactly
+
+ Delta=g+d, d=pD(A/p||tau_0)+rD(D/r||tau_1).                 (A9)
+
+This follows by writing the block diagonal log of the actual reference
+and the diagonal log of Q=diag(q,1-q), cancelling q terms, and using
+H(A direct_sum D)=H(p,r)+pH(A/p)+rH(D/r). In particular g is the DPI
+loss of pinching followed by partial trace, and is nonnegative.
+
+Canonical square-root purifications define isometries
+V_eta|a>=|a>|sqrt(eta_a)>; tracing their ancillary copy gives precisely
+Y_eta. On a common purification of P their overlap is
+A0=sum_a p_a Tr sqrt(sigma_a)sqrt(tau_a). In eigenbases of sigma,tau,
+the weights lambda_i |<i,j>|^2 sum to one and Jensen gives
+Tr sqrt(sigma)sqrt(tau)>=exp[-D(sigma||tau)/2]. Thus
+A0>=exp(-d/2), including supported singular states by limits. Pure-state
+trace distance followed by contraction gives
+
+ ||Y_sigma-Y_tau||_1<=2sqrt(1-exp(-d)),
+ e<=sqrt(2g)+2sqrt(1-exp(-d)),
+ e^2<=6[g+1-exp(-d)]<=6(g+d)=6Delta.                       (A10)
+
+The last step is the scalar Cauchy inequality
+(sqrt(2)x+2y)^2<=6(x^2+y^2), x,y>=0.
+
+The semidefinite cases are genuine supported limits. For p,r>0 put
+
+ rho_eps=(1-eps)rho+eps diag(pI/m,rI/m),
+ tau_a,eps=(1-eps)tau_a+eps I/m.
+
+This is one joint source/reference approximation with fixed p,r, not an
+appeal to false generic joint continuity of relative entropy. Assume the
+finite-loss support conditions sigma_a=sigma_a restricted to supp tau_a.
+Then ||log tau_a,eps||<=|log(eps/m)|. Since
+sigma_a,eps=(1-eps)sigma_a+eps I/m,
+
+ |Tr[(sigma_a,eps-sigma_a)log tau_a,eps]|
+ <=2eps|log(eps/m)| ->0.
+
+On supp tau_a the spectral logarithms of tau_a,eps converge to log tau_a;
+the fixed supported trace Tr sigma_a log tau_a,eps therefore converges.
+Finite-dimensional entropy is continuous, so
+D(sigma_a,eps||tau_a,eps)->D(sigma_a||tau_a). Hence d_eps->d,
+g_eps->g and the actual Delta_eps->Delta by (A9). Square-root continuity
+and P_eps->P give Y_tau,eps(P_eps)->Y_tau(P) and e_eps->e. This proves
+(A10) at arbitrary singular supported source/reference blocks jointly.
+For faithful tau, the same source mixture alone extends the matched
+bound. Infinite d with supported retained marginal gives an infinite
+RHS and needs no approximation.
+
+If p=0 or r=0, positivity forces C=0 and the state occupies one retained
+fiber. The actual loss is that fiber's environmental relative entropy
+and its return replaces the environmental state by tau_a. Quantum
+Pinsker proves the stronger e^2<=2Delta directly. If q=0 or q=1, restrict
+to the support of Q as required by the ordinary supported Petz map; a
+finite actual loss forces the same one-fiber case. Data with an
+infinity-minus-infinity loss outside this support are not a defined
+instance of the theorem. No arbitrary-path continuity at a changing
+support or population is asserted or needed.
+
+Audit outcome: all matrix identities, all-degree inequalities, exact
+finite duals including s=ell, conjugations, trace factors, and these
+chosen joint supported limits pass. The only external mathematical
+input for the general-population matched step is the root scalar lemma,
+which is audited separately. Matched coefficient two is sharp via
+A=D=I_2/4, C=t diag(1,-1): e^2=16t^2 and g=8t^2+O(t^4). This does not
+claim sharpness of six, or unrestricted C(2) for coherent references.

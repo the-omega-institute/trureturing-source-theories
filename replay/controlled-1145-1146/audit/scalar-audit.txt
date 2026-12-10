@@ -1,0 +1,166 @@
+Independent scalar and commuting-superoperator audit
+
+Conclusion. The ROOT proof hyperbolic-proof.txt establishes the stated
+inequality for ALL real u,h. No scalar proof gap was found. The h<0,
+t=u+h>=0 argument is valid, including its derivative polynomial bound,
+and the t<0 reflection is valid. The tangent and J translation, including
+the value 1/2 on unitary witnesses, is exact. This is an ordinary analytic
+proof and an exact algebra replay; it is not Lean/kernel verification.
+
+1. Exact identity and contact.
+Write A=f(u), B=f'(u), C=cosh(u), S=sinh(u). The relations uA=S,
+uB=C-A suffice for the full identity D=(u+h)E in equation (2).
+Specifically, TJ has cosh(2h),sinh(2h),constant coefficients
+Kc,Ks,Lc=(AC-2BS/3)/2. Expanding sinh(u+h)(T+J-2A) leaves
+the respective coefficients
+ [AS+BC+5SC/3]/2,
+ [BS+2S^2/3+AC+C^2]/2,
+ [AS+SC/3-BC]/2,
+plus -2AS cosh(h)-2AC sinh(h).
+The root RHS has cosh(2h),sinh(2h),constant,h coefficients
+ -Ks-AS/2, -3Kc/2-AC/4, Ks-3AS/2, 2Kc-3AC/2.
+They agree using uA=S,uB=C-A and AC-BS=A^2. The h*cosh(2h),
+h*sinh(2h),cosh(h),sinh(h) coefficients agree immediately.
+This proves the identity directly, without the contact shortcut.
+
+For completeness k=f'/u extends analytically through zero, k(0)=1/3.
+The identities f-f''=2k, f+uf'=C, S=3uk+u^2k' all hold.
+The h^2 coefficient of E is kuB-B^2=0. The h^3 coefficient is
+k(2S/3-B)+uk'B/3-Bf''
+ =2B(S-3uk-u^2k')/(3u)=0.
+Constant and linear coefficients vanish. Thus all contact claims are
+correct. E2=-(cosh(h)-1)^2/2 is exact. E1,E2 begin at order 4,
+O1,O2 at order 5, with no division issue at u=0.
+
+2. u>=0,h>=0.
+Simultaneous (u,h)->(-u,-h) fixes A,F,T,J, so u>=0 suffices.
+R=B/A=coth(u)-1/u >= tanh(u)/3. After multiplication by the
+positive factor 3u sinh(u)cosh(u), this is
+ 2u(cosh(2u)+2)-3sinh(2u)>=0.
+Its linear and cubic coefficients vanish, and every odd coefficient
+of degree m>=5 is 2^m(m-3)/m! >0. [The coefficient is expressed
+with m the odd degree; direct evaluation gives m=5:8/15.]
+Consequently Ks>=AS/2; Kc>=AC/2 follows from B,S>=0.
+At even m>=4 the derivative of D at zero is exactly
+ 2^(m-1)(m-2)Ks-2(2^(m-2)-1)AS.
+Replacing Ks by AS/2 gives AS[2^(m-2)(m-4)+2]>=0.
+At odd m>=5 its derivative is exactly
+ 2^(m-1)(m-3)Kc-2(2^(m-3)-1)AC.
+Replacing Kc by AC/2 gives AC[2^(m-2)(m-4)+2]>0.
+All lower derivatives vanish, so the entire series is nonnegative.
+For t=u+h>0 divide D>=0 by t. The corner t=0 is continuous.
+
+3. h=-v<0 and t=u-v>=0.
+For u>0, 0<R<=1 and 0<lambda=tanh(u)<=1. R>0 follows from
+u cosh(u)>sinh(u); R<1 from e^(2u)>1+2u. Both lambda and R have
+positive derivatives. Dividing D by AC gives exactly root equation (3).
+At u=v it is zero, since D=tE and E is continuous at t=0.
+
+For j>=2, the v^(2j) coefficient of E1 is
+ (j-1)2^(2j)/(2j)! >0.
+The v^(2j+1) coefficient of O1 is 2(j-1)2^(2j)/(2j+1)!.
+Thus 0<=O1/E1<=2v/5. Also
+ (E1-O1)''=e^(2v)-(1+4v)e^(-2v)>=0;
+the initial value and first derivative vanish. Hence O1/E1<=1.
+The v^(2j) coefficient of (cosh(v)-1)^2 is
+ (2^(2j-1)-2)/(2j)!.
+Its ratio to the E1 coefficient is 3/8 at j=2, and <1/4 for
+j>=3. Hence 0<=Z=(cosh(v)-1)^2/E1<=3/8. These are valid for
+v>0, where E1>0; v=0 belongs to the contact case separately.
+
+R'/lambda'=cosh(u)^2(1/u^2-1/sinh(u)^2).
+Subtract P(u)=1/3+4u^2/15+u^4/25 and multiply by u^2sinh(u)^2.
+The root displayed hyperbolic expression is exact. Its coefficients
+through degree 6 vanish. At even degree m>=8, multiplied by
+m!/2^(m-6), the coefficient is exactly
+ 2^(m+3)-(32/3)(m)_2-(8/15)(m)_4-(1/50)(m)_6.
+Its values at m=8,10,12 are 2272/15,1520,58592/5, all positive.
+For m>=12 the largest growth ratio of the three falling factorials
+under m->m+2 is at order 6:
+ (m+2)(m+1)/[(m-4)(m-5)]<=13/4<4.
+Indeed 13(m-4)(m-5)-4(m+2)(m+1), at m=12+w, is
+9w^2+87w>=0. The positive leading exponential grows by exactly 4,
+so induction proves positivity of all subsequent even coefficients.
+This establishes R'/lambda'>=P for u>0 and by the u=0 limit.
+
+Differentiate (3) at FIXED v and divide by lambda'E1/2>0:
+ (R'/lambda')[1-(2/3)lambda X]+(2/3)(1-RX)-2Z,
+where X=O1/E1. Since 0<=X,lambda,R<=1, this is bounded below by
+ P(u)(1-2X/3)+(2/3)(1-X)-3/4.
+For u>=5/2 this is >=P(u)/3-3/4>=7/16>0, since
+P(5/2)=57/16. For v<=u<=5/2 use X<=2v/5<=2u/5. Both coefficients
+of X are negative and 1-4u/15>0, so the lower bound is
+ P(u)(1-4u/15)-1/12-4u/15.
+Its degree-5 Bernstein coefficients on [0,5/2] are EXACTLY
+1/4,13/180,11/180,19/180,293/720,7/16. All positive; the Bernstein
+basis is nonnegative and sums to one. This proves the strict derivative
+bound. Starting from D/(AC)=0 at u=v gives D>=0 for u>v. Divide
+by t=u-v>0, then extend to t=0 by continuity. No sign error occurs
+when h<0: the odd O1,O2 terms have exactly the minus signs in (3).
+
+4. t<0.
+Hold u>=0 fixed and compare t=s>=0 with t=-s. In coordinates t,
+ T=(AC-BS)cosh(t)+(BC-AS)sinh(t),
+ J=(C^2-2S^2/3)cosh(t)-(SC/3)sinh(t).
+Since BC-AS=AC(R-lambda), and
+R-lambda=1/(SC)-1/u<=0 for u>0 (SC>=u), both sinh coefficients
+are nonpositive. Thus reflection increases T and J and fixes F=f(t).
+For ALL real u,h,
+ T-F=(1/2) integral_-1^1 e^(ux)[cosh(h)+x sinh(h)-e^(hx)]dx>=0.
+The endpoint chord bounds the exponential, strictly in the interior
+when h!=0, so equality holds exactly when h=0. For already proved
+t>=0 and h!=0, the scalar inequality forces J-F>=0. At h=0,
+J-F=C-A>=0, as seen coefficientwise from cosh(u)-sinh(u)/u.
+The reflection increases two initially nonnegative factors, hence
+increases their product while fixing (F-A)^2. This covers all t<0,
+including the case u=0 by continuity. No division by negative t is used.
+
+5. Exact superoperator translation.
+Let p,r>0,p+r=1,u=(log(p/r))/2 and ell=LM(p,r)=sqrt(pr)f(u).
+The logarithmic mean tangent coefficients are
+ d_p ell=e^(-u)(A+B)/2, d_r ell=e^u(A-B)/2.
+For x,y>0,t=(log(x/y))/2,h=t-u, division by sqrt(xy) gives
+ tangent=A cosh(h)+B sinh(h)=T,
+ LM(x,y)/sqrt(xy)=F,
+ [(1/3+1/(12p))x+(1/3+1/(12r))y]/sqrt(xy)
+ = (2/3)cosh(t)+(cosh(u)/3)cosh(h)
+ =cosh(u)cosh(h)+(2/3)sinh(u)sinh(h)=J.
+Finally (ell/sqrt(pr))*sqrt(xy)/sqrt(xy)=A.
+This verifies every coefficient in the claimed commuting operator
+inequality H^2<=(T_op-M)(J_op-M). The first factor is nonnegative
+by the chord bound; the second by the scalar proof and the h=0 case.
+
+The operators L_A and R_D are commuting positive self-adjoint on
+complex Hilbert--Schmidt space. Therefore their joint eigenbasis
+permits pointwise application without requiring A,D to commute.
+Weighted Cauchy--Schwarz, with H=0 where T_op-M=0, gives
+ |<I,H U>|^2 <= <I,(T_op-M)I><U,(J_op-M)U>.
+Euler homogeneity gives <I,T_op I>=ell. For every unitary U,
+ <U,J_op U>=(1/3+1/(12p))p+(1/3+1/(12r))r=1/2.
+With s=<I,M I>,u_M=<U,M U>, the RHS is
+ (ell-s)(1/2-u_M).
+Because G(I)=sqrt(A)sqrt(D)=sqrt(pr)S_env and the operators are
+HS self-adjoint, <I,H U>=<I,M U>-ell<S_env,U> with the stated
+conjugate-first convention. All these equalities are exact; the
+finite-RHS quadratic dual and its s=ell endpoint are audited by
+the separate matrix proof reviewer.
+
+6. Source separation and replay limitations.
+The independent exact script scalar-audit.py reproduces the root
+identities, derivative polynomial, coefficient induction reduction,
+Bernstein values, and superoperator coefficients. It hashes original
+source bytes and runs the AUTHOR hyperbolic_exact.py unchanged. Its
+source decomposition uses exponential Laurent variables, while its
+coefficient checks independently derive from hyperbolic functions.
+The all-degree analytic induction and sign arguments are proved above.
+
+The exploratory hyperbolic-oracle-proof.txt is NOT a proof of closure.
+It explicitly says it has not proved the result and contains errors:
+(a) It omits the nonzero constant J(0)-F(0)=cosh(u)-f(u) in its local
+expansion, so its claimed h^2 coefficient and sign discussion are wrong.
+(b) For h!=0, its q_h(x)^2/g_h(x) has a NONZERO endpoint numerator
+(e^(+/-h)-1)^2 and a simple zero denominator. Hence its integral
+diverges logarithmically at both endpoints; they are not removable.
+That failed Cauchy--Schwarz reduction is neither needed nor used.
+The root even--odd closure is independently valid and supplies the
+missing scalar proof for the separate exact matrix reduction.

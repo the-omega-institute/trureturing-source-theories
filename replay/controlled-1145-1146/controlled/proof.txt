@@ -1,0 +1,65 @@
+Matched classical flags for a controlled Petz reference. Exact finite score and its sharp rare-population limit.
+
+Model. Fix m>=1 and strictly positive probability vectors u,v of length m. A retained qubit and an environmental flag have a faithful reference that is diagonal in both systems. Given retained weights Q=diag(q_0,q_1)>0, its reference conditionals are u in retained state 0 and v in retained state 1. Let a=1-b with 0<b<1. The source is block diagonal in the environmental flags, with unnormalized complex Hermitian blocks
+ R_i=[[a u_i,x_i],[conj(x_i),b v_i]],   |x_i|²<=ab u_i v_i.
+The actual channel is partial trace over the flag. Put x=sum x_i, P=sum R_i. Thus P has diagonal a,b. The actual ordinary Petz return has flag blocks with the same diagonal and offdiagonal c_i x, c_i=sqrt(u_i v_i). The exact trace error is e=2 sum_i |x_i-c_i x|. The true entropy loss equals
+ Delta=sum_i C(a u_i,b v_i;x_i)-C(a,b;x),
+ C(A,B;X)=Tr T log T-A log A-B log B, T=[[A,X],[conj(X),B]].
+The q_0,q_1 terms cancel exactly. If Q=diag(a,b), the true environmental marginals of reference and source agree. The formulas include complex and singular source blocks, and the reference is strictly positive for every finite b. When x is nonzero and Q is nonscalar, P and Q do not commute.
+
+I. Finite reduction to the exact quadratic score.
+For A,B>0, with |X|²<=AB, determinant integration gives
+ C(A,B;X)=int_0^infty -log(1-|X|²/[(A+s)(B+s)]) ds
+          =sum_{n>=1} |X|^(2n) I_n(A,B)/n.
+Here I_n=int_0^infty [(A+s)(B+s)]^(-n) ds. The first equality follows by integrating log det of the two matrices up to M and passing to infinity, since their traces agree. The identity also holds for a zero eigenvalue by continuity or direct integration of log s near zero. Nonnegative series terms justify the second equality. For n>=1, the elementary beta integral gives
+ I_n(A,B)=(2n-2)!/((n-1)!)² int_0^1 [t(1-t)]^(n-1) [t A+(1-t) B]^(-(2n-1)) dt.
+It follows by expressing (A+s)^(-n)(B+s)^(-n) with a common affine denominator and then integrating in s. Alternatively integrate two gamma kernels after writing their times in radial and fractional coordinates. For every t, the map (X,d)->|X|^(2n)/d^(2n-1) is a convex homogeneous perspective over the real two-dimensional complex X space. Thus each term of the loss series separately obeys the flag merging inequality. Consequently
+ Delta>= E=sum_i h_i|x_i|² - h |x|²,
+ h_i=int_0^1 [t a u_i+(1-t)b v_i]^(-1)dt,
+ h=int_0^1 [t a+(1-t)b]^(-1)dt.
+For each t the quadratic difference inside the integral is exactly
+ sum_i |x_i-d_i x/d|²/d_i,   d_i=t a u_i+(1-t)b v_i, d=sum d_i.
+Thus E=0 implies x_i=0, or u=v and x_i=u_i x for every i. In either case the error also vanishes.
+
+At every fixed a,b,u,v, the exact supremum of e²/Delta over positive-loss physical sources equals the supremum of 4(sum|x_i-c_i x|)²/E over complex nonzero directions with E>0. The upper bound follows from the series. For the reverse bound scale any direction by epsilon to realize faithful source blocks, and use Delta/epsilon²->E from the convergent series or the analytic finite matrix Taylor expansion. No uniform expansion across reference spectra is used.
+
+There is an explicit dual formula for the fixed-profile coefficient. Set alpha_i=1/h_i, A_* =sum alpha_i, alpha=1/h. For u!=v the variance display implies A_*<alpha, since the minimizing x_i for fixed x is alpha_i x/A_* and is nonzero when x!=0. With f_i any complex tests of modulus at most one and f_bar=sum alpha_i f_i/A_*, the coefficient is four times the maximum of
+ sum_i alpha_i |f_i-f_bar|² + |f_bar-sum c_i f_i|²/(1/A_*-1/alpha).
+To see this write x_i=alpha_i x/A_*+y_i with sum y_i=0, so E=sum |y_i|²/alpha_i+(1/A_*-1/alpha)|x|². Represent the sum of moduli as a maximum real linear functional over the f_i and apply the exact dual norm of this orthogonal quadratic sum. If u=v, only the centered first term remains and the product reference identity Delta=D(rho||P tensor diag(u)) gives the exact finite Pinsker bound e²<=2 Delta.
+
+II. Sharp uniform rare-population statement at each pair of fixed profiles.
+As b goes to zero, at fixed u,v the supremum of the true score over all positive-loss coherences has limsup at most two. Equivalently the upper bound is (2+o_{u,v}(1)) Delta for every physical coherence, including ones vanishing faster than any prescribed scale. For u=v use the exact identity above. For u!=v put
+ x_i=sqrt(ab) z_i, z=sum z_i, t=|z|²,
+ h_i^z=z_i-u_i z, V=sum |h_i^z|²/u_i,
+ d_0=D(u||v)>0, ell=log(1/b), L=max_i |log(u_i/v_i)|.
+For fixed profiles h_i=(ell+log(u_i/v_i)+O_{u,v}(b ell))/u_i and h=ell+O(b ell). Thus, uniformly over complex z_i,
+ E/(ab) >= ell V+t d_0-2 L sqrt(tV)-L V-O_{u,v}(b ell)(t+V).
+Young's inequality with a growing parameter such as ell^(1/2) then gives
+ E/(ab) >= t(d_0-o_{u,v}(1)) + V(ell-o_{u,v}(ell)).
+Meanwhile e/(2 sqrt(ab)) <= sqrt V+sqrt t A_0, with A_0=sum |u_i-sqrt(u_i v_i)|. Cauchy in these two coefficients gives limsup of the score at most 4 A_0²/d_0, a bound uniform in the amplitudes.
+
+For strictly positive u,v the sharp scalar estimate is A_0²<=D(u||v)/2. Put s_i=sqrt(v_i/u_i). The expectation under u of s_i² is 1. For psi(s)=s²-1-2 log s, Taylor's integral formula and Jensen with density 2(1-h) on [0,1] give
+ psi(s)/(s-1)² = 1+int_0^1 2(1-h)/(1+h(s-1))² dh >= 1+9/(s+2)².
+The ratio is interpreted continuously at s=1. Also
+ (s²+5)[(s+2)²+9]-12(s+2)²=(s-1)²(s²+6s+17)>=0.
+Hence (s-1)²/psi(s)<=(s²+5)/12 with continuous value at 1. Weighted Cauchy and normalization give A_0²<=E_u psi/2=D(u||v)/2. This proves the asymptotic coefficient two. The exact limiting fixed-profile supremum for u!=v is in fact 4 A_0²/d_0: use infinitesimal coherences in the aligned direction z_i=u_i z. Then E/(ab)=|z|²(d_0+o(1)) and e²/(ab)=4|z|² A_0². Taking u=(1/2,1/2), v=((1+d)/2,(1-d)/2), then d->0 gives A_0²/d_0->1/2 by elementary Taylor expansion. Thus two is attained as a nested sharp supremum by true physical faithful pairs with both environmental marginals matched. The limits at fixed profiles do not assert a uniform rate as profiles and their supports simultaneously move.
+
+III. Nonlinear critical coefficient and the same physical limit.
+At fixed z_i write s_i=v_i-|z_i|²/u_i>=0 and s=1-|z|². The smaller eigenvalue of R_i is b s_i+O_{u,v}(b²), uniformly in the allowed z_i, and its larger one exceeds a u_i by b |z_i|²/u_i+O_{u,v}(b²). Apply the same formulas to P with u=v=1. The uniform continuity modulus of y log y at zero handles even s_i=0. The resulting expansion is
+ Delta/b=V log(1/b)+sum_i [ (|z_i|²/u_i)(log u_i+1)+s_i log s_i-v_i log v_i ]
+                 -t-(1-t)log(1-t)+o_{u,v}(1).
+It uses 0 log 0=0. Fixed misalignment V>0 gives score tending to zero. In the aligned sector z_i=u_i z, if 0<t<1 let w_i=(v_i-t u_i)/(1-t)>=0, and v=t u+(1-t)w. Then
+ Delta/b -> t D(u||v)+(1-t)D(w||v),    e²/b -> 4t A_0².
+The first coefficient is the mutual information of the actual classical experiment with prior t and conditional laws u,w, with no change of source or reference. At t=1 positivity forces u=v, so the aligned source is recovered exactly. At a fixed t in (0,1), for symmetric profiles used above and d->0 the score tends to 2(1-t); moving t down to zero approaches the coefficient two. The nonlinear law preserves vanishing residual cells, shifts with nonzero V, and the finite reference throughout.
+
+Relation to prior source. Pin 63a3e9fc7fc0e0445a585a5aa36f9329e873ff51. Theory XV §980 establishes finite six for product sources and XVII §1039 extends it to sources classical on the retained system. The sources here may have noncommuting qubit flag blocks and both marginals are physical. Theory XXI §1143 uses a coherent reference and a localized two-pole kernel to disprove frozen-Hessian uniformity. The present exact flag-merging power expansion gives a variational characterization and a sharp fixed-profile collapse for a different sector, retaining the coherent source. General correlated C(2), the full noncommuting controlled-reference problem, and uniformity under simultaneous motion of the flag profiles remain separate questions.
+
+IV. Sharp uniform finite coefficient two at equal retained populations.
+
+For a=b=1/2, with arbitrary matched flag profiles u,v, every physical complex source obeys e²<=2 Delta at every coherence amplitude. The uniform constant is sharp among positive-loss sources, even faithful sources with two flags. There is a strict smaller bound 2[W+(1-W)/4] whenever u!=v, where w_i=2 LM(a u_i,b v_i) and W=sum w_i<1. Here LM is the logarithmic mean.
+
+To verify the finite coefficient, start with the exact dual formula in I. For all a,b put w_i=alpha_i/alpha, W=sum w_i, X=sum w_i f_i, Y=sum c_i f_i. Algebra gives the dual quantity divided by alpha exactly as
+ sum_i w_i |f_i|² - |Y|² + |X-Y|²/(1-W).
+Indeed f_bar=X/W and the square term after division is |X-WY|²/[W(1-W)], so subtract |X|²/W and complete the square in Y. At equal a=b, alpha=1/2 and c_i=2 sqrt((a u_i)(b v_i)). For any x,y>0 the sharp scalar bounds are
+ sqrt(xy) <= LM(x,y) <= ((x+y)/2+2 sqrt(xy))/3.
+Divide by sqrt(xy), use r=log(x/y)/2, and compare the coefficients in sinh(r)/r and (cosh(r)+2)/3. The constant terms agree, and for degrees 2j>=2 the coefficient comparison is 3<=2j+1. Thus 0<=w_i-c_i and 3w_i<=(a u_i+b v_i)+2c_i. Summing gives sum (w_i-c_i)<= (1-W)/2. Since |f_i|<=1, the dual divided by alpha is at most W+(1-W)/4. Multiply by 4 alpha=2 to get the claimed bound. If u=v use the product reference identity from I. For sharpness set u=v=(1/2,1/2), arbitrary faithful retained reference Q, and x_+=epsilon=-x_- so x=0. The exact quadratic coefficient is h_i=4 at each i, hence e²/Delta tends to 16 epsilon²/(8 epsilon²)=2 as epsilon goes to zero. To preserve the original environmental marginal one can choose the actual Q=diag(1/2,1/2).

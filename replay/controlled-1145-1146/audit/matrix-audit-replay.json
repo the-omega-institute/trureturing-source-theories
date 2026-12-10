@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "method": "exact SymPy algebra and rational matrix examples",
+  "limitations": "The analytic minmax, entropy integration, operator Cauchy and supported limits are proved in matrix-audit-proof.txt; finite examples do not replace them.",
+  "checks": {
+    "all_degree_integrand_hessian_determinant": true,
+    "perspective_homogeneity": true,
+    "finite_Sherman_Morrison_complex_dual": true,
+    "endpoint_quadratic_form": true,
+    "diagonal_balancing_similarity": true,
+    "exact_noncommuting_inverse_power_examples": {
+      "1": "1613/33840",
+      "2": "17967479/1145145600",
+      "3": "138302644517/38751727104000",
+      "4": "928124934562991/1311358445199360000",
+      "5": "5844274742861894093/44376369785546342400000",
+      "6": "35602597303158495056039/1501696353542888226816000000"
+    },
+    "polar_rotation_unitary": true,
+    "complex_polar_rotation_power_1": true,
+    "complex_polar_rotation_power_2": true,
+    "complex_polar_rotation_power_3": true,
+    "complex_polar_rotation_power_4": true,
+    "actual_J_trace_half": true
+  }
+}
