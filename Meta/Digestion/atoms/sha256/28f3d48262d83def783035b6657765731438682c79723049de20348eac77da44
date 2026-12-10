@@ -1,0 +1,21 @@
+## 479. A sharp four-endpoint full-deficit criterion, an all-phase unequal-field root box, and a uniform complex matrix tube
+
+This section continues IX.477–478 at the read-only Theory source pin
+`45b1d91f8dd9cb2052605a3bb2564d8b20841425`. It is an append after the
+existing terminal anchor; all preceding manuscript bytes and attribution
+are retained. IX.472 supplies the physical last-classical endpoint sign,
+IX.477 supplies the exact signed two-block interpolation, and IX.474 and
+IX.478 distinguish the full deficit from its prefix-paid conditional
+term. The new conclusions are a sharp coupled test for the entire
+two-corner orbit, a quantitative continuum region paying both phase
+half-circles at unequal actual fields, and a uniform tube in arbitrary
+complex Hermitian directions.
+
+The equal-actual-field all-input result of Theorem 33.1 and the
+existential all-input near-diagonal continuation of Corollary 34.7 in
+[the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+are inherited. That volume's §§35–36 also already give repeated-root
+and four-root regions with their own hypotheses. No claim that every
+point below escapes every previous sufficient region, or of exhaustive
+outside-literature priority, is made.
+

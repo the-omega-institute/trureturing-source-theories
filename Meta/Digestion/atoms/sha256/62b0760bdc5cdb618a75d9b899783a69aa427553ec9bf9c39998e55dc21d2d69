@@ -1,0 +1,69 @@
+### 479.5. An exact complex adverse-phase replay through the original generator
+
+The retained literal-matrix replay uses the central roots and
+
+$$
+r=\frac{441}{400},\quad R=\frac{11881}{10000},\quad
+t=\frac9{25},\quad w=\frac9{25},\quad v=\frac{25}{169}.
+$$
+
+All entries are Gaussian rational. More explicitly, put
+
+$$
+\begin{gathered}
+\xi=\frac{5+12i}{13},\qquad \omega=\frac{3+4i}{5},\qquad
+\omega_2=\overline\xi^{\,2}\omega,\\
+U=\begin{pmatrix}3/5&-4\overline\xi/5\\4\xi/5&3/5\end{pmatrix},\qquad
+P=pp^*,\quad p=(3/5,4\omega/5)^{\mathsf T},\qquad
+Q=qq^*,\quad q=(5/13,12\omega_2/13)^{\mathsf T}.
+\end{gathered}
+\tag{479.22}
+$$
+
+Then
+
+$$
+F=-\frac{20736}{528125}
+=-|d_0f_0|\sqrt{w(1-w)v(1-v)},\qquad
+\operatorname{spec}\rho=
+\frac{(287496,421875,884736,1000000)}{2594107}.
+\tag{479.23}
+$$
+
+The two exact unnormalized physical energies are
+
+$$
+\frac{805202498279871}{6327618612250000},\qquad
+\frac{102855424014538241049}{1131074796830322500000}.
+$$
+
+The full original deficit lies in the outward rational interval
+
+$$
+\frac{43049901266267651385465703563}{633825300114114700748351602688}
+\ \le\Delta(M)\le\
+\frac{10762475316566912846366426055}{158456325028528675187087900672}.
+\tag{479.24}
+$$
+
+The replay evaluates each energy both by literal signed mixed traces
+and directly as $(9/8)\operatorname{Tr}(M^2G_0L_j(X)G_0)$.
+Since $\sqrt r=21/20$ and $\sqrt R=109/100$, the scalar factor in
+$G_0$ cancels from this expression. The diagonal representative
+$\operatorname{diag}(1,109/100,21/20,2289/2000)$ makes the generator
+comparison exact rational complex matrix arithmetic; no matrix-power
+or eigensolver approximation enters. It also verifies both actual
+occupation interpolations, the signed energy interpolation, the adverse
+phase, and the entropy from the same four roots.
+
+At this point $D_{01}<k/2$, so the crude condition
+$\min D_{ij}\ge k/2$ fails, while the coupled criterion succeeds.
+This is only a failure of that crude sufficient bound. It is not a
+negative full deficit or a new obstruction to Wu's conjecture.
+The separate exact replay `audit-coupling.py` checks the signed
+interpolation at $(r,R)=(23/20,6/5)$ with
+$U=\bigl(\begin{smallmatrix}3/5&-4\overline\omega/5\\
+4\omega/5&3/5\end{smallmatrix}\bigr)$,
+$p=(3/5,4i/5)^{\mathsf T}$ and
+$q=(5/13,12\omega/13)^{\mathsf T}$, retaining the same central roots.
+

@@ -1,0 +1,61 @@
+**Theorem 479.3 (full complex matrix tube).** Fix any fields (479.9)
+and any anchor $M_0$ of Theorem 479.2, with largest root $h$. For any
+Hermitian $N\in M_4(\mathbb C)$ satisfying
+
+$$
+\|N-M_0\|_{\rm op}\le10^{-7}h,
+\tag{479.20}
+$$
+
+$N$ is positive definite and its full original physical deficit obeys
+
+$$
+\Delta(N)>\frac9{10000}h^3.
+\tag{479.21}
+$$
+
+There is no block, parity, phase, fixed-spectrum or marginal restriction
+on $N$. The strict-radius tube is open in all 16 real Hermitian root
+directions. Its normalized densities $N^3/\operatorname{Tr}N^3$ give
+open regions in all 15 trace-one directions. Their four eigenvalues
+are always the actual eigenvalues of $N$ cubed and divided by
+$\operatorname{Tr}N^3$, and remain distinct and nonpaired.
+
+*Proof.* Scale $h=1$. Weyl's inequality and convexity place the whole
+segment from $M_0$ to $N$ above $3I/5$ and below operator norm
+$L=11/10$. For matrices on this segment with distance $z$, cubic
+telescoping bounds an occupation trace against a rank-two projection
+by $6L^2z$. Each mixed trace
+$\operatorname{Tr}(M^2JMJ^*)$ or
+$\operatorname{Tr}(MJM^2J^*)$ changes by at most $12L^2z$.
+The general trace polynomial (479.3a) therefore changes across both
+modes by at most
+
+$$
+2\frac98\left(\frac{11}{10}\right)^2
+\left[6\left(\left(\frac65\right)^3+1\right)
+       +12\left(\left(\frac65\right)^2+\frac65\right)\right]z
+=130.81068z\le131z.
+$$
+
+The intrinsic entropy gradient is $3M^2\log(M^3/T)$, of norm less
+than $3L^2\cdot4=14.52$, since
+$T/(\min\operatorname{spec}M)^3\le4(11/10)^3/(3/5)^3<e^4$.
+The Gibbs part has gradient
+$-(M^2\log D+M\log D\,M+\log D\,M^2)$, of norm less than
+$3L^2\cdot3=10.89$. Dimension-four trace pairing bounds the full
+entropy change by at most $4(14.52+10.89)z\le102z$. Thus
+
+$$
+|\Delta(N)-\Delta(M_0)|\le182z\le200z,
+\qquad
+\Delta(N)>\frac{19}{20000}-\frac{200}{10^7}
+=\frac{93}{100000}>\frac9{10000}.
+$$
+
+The root gaps and product defect stated after (479.12) remain strict
+under these Weyl perturbations. Congruence by $G_0^{-1}$ realizes the
+original positive observable. Cubing and normalization are open on the
+positive cone, giving the asserted full density neighborhoods. Restore
+the factor $h^3$ by homogeneity. $\square$
+
