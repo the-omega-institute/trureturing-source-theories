@@ -1,0 +1,38 @@
+**Corollary 93.2 (Actual same-cut transfer).** Delete the same bond in the reference and both preparation Hamiltonians, and form ordinary Petz with that cut reference as in Theorem 91.3. Let $\widehat\rho_{k,m}$ and $\widehat\tau_{j,m}$ be the two actual cut nulls and returns, and let $\widehat H_m^\varepsilon$ require acceptance at least $1-\varepsilon$ under **both** $\widehat\rho_{k,m}^{\otimes m}$ while minimizing the maximum of the two costs $\operatorname{Tr}\widehat\tau_{j,m}^{\otimes m}T$. If $B_m=o(m^{-1/2})$ is the inherited uniform one-copy cut error, then
+
+$$
+\begin{gathered}
+\widehat\Omega_m=\tfrac12\bigl(\widehat\tau_{1,m}^{\otimes m}+\widehat\tau_{2,m}^{\otimes m}\bigr),
+\qquad \widehat D_{k,m}=D(\widehat\rho_{k,m}^{\otimes m}\Vert\widehat\Omega_m),\\
+|\widehat D_{k,m}-D_m(h_m)|=O(mB_m),\\
+\widehat H_m^\varepsilon=D_m(h_m)+O_\varepsilon(\sqrt m)
+=\widehat D_{k,m}+O_\varepsilon(\sqrt m),\qquad k=1,2.
+\end{gathered}
+\tag{93.12}
+$$
+
+In particular, if $h_m\to0$ and $\sqrt m\,h_m^2\to\infty$, then
+
+$$
+\frac{mI-\widehat H_m^\varepsilon}{mh_m^2}
+=\frac{mI-D_m(h_m)}{mh_m^2}+o(1)
+=\frac{mI-\widehat D_{k,m}}{mh_m^2}+o(1).
+\tag{93.13}
+$$
+
+*Proof.* The density errors and common faithful floor from §91 imply
+$e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j$, hence the corresponding whole-power and mixture orders with exponent $CmB_m$. Also $D(\widehat\rho_k\Vert\rho)=O(B_m^2)$ by faithful second-order entropy calculus on trace-zero perturbations. Tensorization and Pinsker therefore change every effect's acceptance under each null by at most $\eta_m=C\sqrt m B_m=o(1)$. For all sufficiently large $m$,
+
+$$
+H_m^{\varepsilon-\eta_m}(h_m)-CmB_m
+\le\widehat H_m^\varepsilon
+\le H_m^{\varepsilon+\eta_m}(h_m)+CmB_m.
+\tag{93.14}
+$$
+
+The lower bound uses a single uncut test accepting both cut nulls; the upper bound uses either cut-null constraint. Apply (93.11), uniformly for error levels in a compact subinterval of $(0,1)$, and use $mB_m=o(\sqrt m)$.
+
+For the entropy estimate, (93.1) gives
+$\|\log\Omega_m-I_i\otimes\log\Omega_{m-1}\|_\infty\le\|\log\rho\|_\infty+L$.
+Replace one factor of $\rho^{\otimes m}$ at a time by $\widehat\rho_k$. Its trace-zero difference pairs to zero with the site-independent term, leaving $O(B_m)$ per replacement. The additive null entropy changes by $O(mB_m)$ as well. Finally, the mixture orders give $\|\log\widehat\Omega_m-\log\Omega_m\|_\infty\le CmB_m$. This proves (93.12); division by $mh_m^2$ proves (93.13). Equal cut nulls, exact cut Schur symmetry and $mB_m\to0$ are unnecessary. $\square$
+
