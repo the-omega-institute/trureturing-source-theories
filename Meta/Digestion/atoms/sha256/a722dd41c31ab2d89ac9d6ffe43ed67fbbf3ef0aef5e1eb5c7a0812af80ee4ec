@@ -1,0 +1,81 @@
+**Theorem 23.4 (Uniform physical risk evaluation at arbitrarily rare opportunity).** For the two exact frequencies $\xi_k=(m_k,n_k)$, $k=0,-1$, in (20.1), define
+
+$$
+\begin{aligned}
+a_{j,k}(x)&=\eta_{j,k}e^{-2\pi in_k\sqrt{K_j}x}-1,
+& r_{j,k}(x)&=|a_{j,k}(x)|,\\
+Z_j(x)&=\frac12\int_{\mathbb T^2}
+ |r_{j,0}(x)\cos(2\pi u)+r_{j,-1}(x)\cos(2\pi v)|\,du\,dv,
+& J_j&=\max_{|x|\le\sqrt b}Z_j(x)-Z_j(0).
+\end{aligned}
+\tag{23.14}
+$$
+
+One common physical action $x$ enters both harmonics. There are $\lambda>0$, $K<\infty$ and a row threshold, independent of $m$ and $\alpha$, such that uniformly for $0<m\le1$, $\alpha\ge mp_{Fj}$ and $\mathcal V_j\in\{\mathcal I_j,\mathcal F_j\}$,
+
+$$
+\begin{aligned}
+R_j(mw)-\mathcal V_j(mw,\alpha)
+ &=mA_j[J_j+O(e^{-\lambda j}+(j+1)L^{-j})],\\
+0\le\mathcal I_j(mw,\alpha)-\mathcal F_j(mw,\alpha)
+ &\le KmA_j[e^{-\lambda j}+(j+1)L^{-j}],\\
+R_j(mw)-\mathcal V_j(mw,\alpha)&\ge mA_j/16.
+\end{aligned}
+\tag{23.15}
+$$
+
+Proof. Multiplication by the unit $(-L)^j$ is integral unimodular, and $\{1,L^{-1}\}=\{1,L-2\}$ is an integral basis of $\mathbb Z[\sqrt2]$. Thus $\det(\xi_0,\xi_{-1})=\pm1$, $\gcd(n_0,n_{-1})=1$, and the exact inverse formulas in Lemma 2.2 imply $N_j=\min(|n_0|,|n_{-1}|)\asymp L^j$. The signed frequencies, not just their magnitudes, are retained in the phases.
+
+The full physical Fourier remainder proof of Lemma 2.2, at the exact tie with the exact finite-row coefficients retained, gives uniformly in $t,y,x$
+
+$$
+M_1(t,y;x)-M_0(t,y;0)
+ =2A_j\operatorname{Re}\sum_{k=0,-1}a_{j,k}(x)e^{2\pi i(m_kt+n_ky)}
+    +O(A_je^{-\lambda j}).
+\tag{23.16}
+$$
+
+All covariance corrections and other lattice points are in the displayed bound. Division by $f_j(t)=1+o(1)$ preserves it, reducing $\lambda$ if needed. The unimodular map makes both leading phases exactly independent Haar after integrating over $(t,y)$. The absolute-value Lipschitz inequality gives
+
+$$
+\rho_{0j}=A_jZ_j(0)+O(A_je^{-\lambda j}),\qquad
+\rho_{Ij}=A_j\max_x Z_j(x)+O(A_je^{-\lambda j}).
+\tag{23.17}
+$$
+
+To justify maximizing before integrating in feedback, a bound uniform in the current $t$ is essential. For $0\le r_0,r_1\le2$, the functions $G_r(u,v)=|r_0\cos(2\pi u)+r_1\cos(2\pi v)|$ have a common coordinatewise Lipschitz constant. Convolution with the product of normalized Fejer kernels of degree $N-1$ preserves their means and yields polynomials $P_{N,r}$ with
+
+$$
+\|P_{N,r}-G_r\|_\infty\le K\log(2N)/N,\quad N\ge2.
+\tag{23.18}
+$$
+
+Indeed $F_N(t)\le\min(N,1/(4N\|t\|^2))$; split its first distance moment at $1/N$ to obtain $O(\log(2N)/N)$, then use the common Lipschitz bound in each coordinate. This also covers vanishing $r_k$.
+
+Take $N=N_j$. Every nonzero integer resonance $q_0n_0+q_1n_{-1}=0$ is a multiple of $(n_{-1},-n_0)$, with at least one coordinate of magnitude $\ge N_j$. None occurs in a polynomial of coordinate degree at most $N_j-1$. Consequently for every phase pair $\theta_0,\theta_1$,
+
+$$
+\int_{\mathbb T}P_{N_j,r}(\theta_0+n_0y,\theta_1+n_{-1}y)dy
+ =\int_{\mathbb T^2}G_r.
+$$
+
+Combining this identity with (23.16)–(23.18), including the factor $1/2$ in (23.14), gives
+
+$$
+\sup_{t,x}|\rho_j(t,x)/A_j-Z_j(x)|
+ \le K[e^{-\lambda j}+(j+1)L^{-j}].
+\tag{23.19}
+$$
+
+Offsets may depend arbitrarily on $t,x$. Thus measurable maximization and integration are now justified, and $\rho_{Fj}=A_j\max_x Z_j(x)+O(A_j[e^{-\lambda j}+(j+1)L^{-j}])$. The exact risks (23.5) multiply every error by $m$, including for $m$ tending to zero faster than any power of $A_j$.
+
+Finally use the admissible large-row action $x_{\pi,j}=1/(2\sqrt{K_j}|n_0|)$, whose limiting first-mode phase $\pi$ is below $B=3.27$. It gives $r_{j,0}=1+\eta_{j,0}$, and Jensen in the other Haar phase gives $Z_j(x_{\pi,j})\ge(1+\eta_{j,0})/\pi$. Cauchy–Schwarz with both modes yields $Z_j(0)\le\sqrt{c_j}/4$, where $c_j=2\sum_k(1-\eta_{j,k})^2$. The exact frequencies give $\eta_{j,0}\to1/2$ and $c_j\to1/2+2(1-2^{-L^2})^2<5/2$. Eventually $\eta_{j,0}>49/100$ and $c_j<5/2<(8/5)^2$. Since $\pi<22/7$,
+
+$$
+J_j>\frac{149}{100}\frac7{22}-\frac25
+ =\frac{163}{2200}>\frac1{16},\qquad
+\frac{163}{2200}-\frac1{16}=\frac{51}{4400}>0.
+$$
+
+The uniform error is eventually smaller than that fixed slack. This proves the final bound for $I$; $F$ is at least as good. It is a gain over passive risk, not a positive feedback-versus-independent risk gap. $\square$
+

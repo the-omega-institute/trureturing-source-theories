@@ -1,0 +1,55 @@
+### 23.1. Exact physical quantities and preserved policy classes
+
+Use the exact tie (18.1)/(20.1): $L=1+\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$, $\kappa=8\log2/(gL)$, $B=327/100$, $b=B^2/(L\log2)$, $K_j=\kappa L^{-2j}$, $A=A_j=\exp(-g\mu j/2)$ and $w=A^2$. A physically admissible row means that the noise and conditional covariance matrices in Definition 1.1 and (15.7) are positive definite. All sufficiently large rows are admissible. Under each fixed unknown arm $h=0,1$, require separately
+
+$$
+\mathbb E_h\tau\le m,\qquad \mathbb E_h\tau<\infty,\qquad
+\mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\tag{23.1}
+$$
+
+The opportunity cap is exactly $U=mw$ in both arms. Purchase precedes the fresh run. A purchased run's kick may use its actual current first wrapped window; stopping follows completed runs and permits $\tau=0$. Only acquired wrapped positions, the independent disclosed seed, actions and acquired length are available. Momentum, work, real lifts and future observations remain latent. In $\mathcal I_j$ the seed prescribes the entire action sequence, while acquisition and decoding remain adaptive. In $\mathcal F_j$ the action can also depend on the observed history and current first window. The superscript $=$ replaces both chance inequalities by equalities, retaining both mean inequalities. No deterministic cap or exponential moment is imposed.
+
+Let $M_h(t,y;x)$ be the normalized full wrapped density (15.7):
+
+$$
+M_h(t,y;x)=\sum_{n\in\mathbb Z^2}
+\frac{\exp(-r_n^{\mathsf T}C_h^{-1}r_n/2)}{2\pi\sqrt{\det C_h}},\quad
+r_n=(t,y)^{\mathsf T}+n-h\sqrt{K_j}x e_2,\quad
+C_h=\Sigma_j+hK_jJ.
+\tag{23.2}
+$$
+
+Its first marginal $f_j(t)>0$ is common to the arms and independent of $x$. Put $P_h^x(y\mid t)=M_h(t,y;x)/f_j(t)$ and define
+
+$$
+\begin{aligned}
+\rho_j(t,x)&=\frac14\int_{\mathbb T}|P_1^x(y\mid t)-P_0^0(y\mid t)|\,dy,\\
+\rho_{0j}&=\int_{\mathbb T}f_j(t)\rho_j(t,0)\,dt,\\
+\rho_{Ij}&=\max_{|x|\le\sqrt b}\int_{\mathbb T}f_j(t)\rho_j(t,x)\,dt,\\
+\rho_{Fj}&=\int_{\mathbb T}f_j(t)\max_{|x|\le\sqrt b}\rho_j(t,x)\,dt.
+\end{aligned}
+\tag{23.3}
+$$
+
+These are physical total-variation coefficients, not the squared-information-rate maximum $d_j$ in (20.1). Positivity and continuity of the convergent Gaussian/Fourier series and compactness give the constant maximum and a Borel maximizing selector $x_F(t)$; the measurable maximum theorem applies, for example to the least point of each compact argmax. The common independent initial Haar readout may be ignored or used as extra randomization. Conditional randomization cannot improve (23.3), since the seed/action is observed and improvements then average.
+
+For the exact work law put $a=\sqrt b/2$ and $p_I=\Phi(a)$. To avoid collision with the rate maximum $d_j$, use $\mathfrak d_j(t)$ for a signed tail density:
+
+$$
+\begin{aligned}
+s_j&=j[L^{2j+3}+L^{-2j-3}],\\
+k_j(t\mid z)&=\operatorname{wrapped}N(\sqrt{K_j}z,s_j-K_j)(t),\\
+u_+(t)&=\mathbb P(Z>-a\mid Y_1=t),\qquad
+u_-(t)=\mathbb P(Z<a\mid Y_1=t),\\
+\mathfrak d_j(t)&=\int_{\mathbb R}[\mathbf1_{z\ge a}-\mathbf1_{z\le-a}]
+                  \phi(z)k_j(t\mid z)\,dz,\\
+p_{Fj}&=\int_{\mathbb T}f_j(t)\max(u_+(t),u_-(t))\,dt
+       =p_I+\frac12\int_{\mathbb T}|\mathfrak d_j(t)|\,dt.
+\end{aligned}
+\tag{23.4}
+$$
+
+Here $\phi$ is the standard Gaussian density. The joint density $\phi(z)k_j(t\mid z)$ is exactly (14.4), common to both arms and fresh at each purchase. No Haar replacement is made.
+

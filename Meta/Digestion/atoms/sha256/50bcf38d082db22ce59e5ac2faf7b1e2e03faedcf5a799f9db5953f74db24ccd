@@ -1,0 +1,50 @@
+**Theorem 23.1 (Matched one-acquisition risk with unrestricted stopping converse).** For every physically admissible row, every $0\le m\le1$ and every $\alpha\in[0,1]$,
+
+$$
+\begin{aligned}
+R_j(mw)&=\frac12-m\rho_{0j},\\
+\mathcal I_j(mw,\alpha)&=\frac12-m\rho_{Ij}
+              &&\text{if }\alpha\ge mp_I,\\
+\mathcal F_j(mw,\alpha)&=\frac12-m\rho_{Fj}
+              &&\text{if }\alpha\ge mp_{Fj}.
+\end{aligned}
+\tag{23.5}
+$$
+
+The infima are attained by a disclosed seed mixture of zero and one acquisition, while the lower bounds range over every policy with both finite armwise means satisfying (23.1).
+
+Proof. For any two probability densities $q_0,q_1$, prior $p\in[0,1]$ and $g(p)=\min(p,1-p)$, write
+
+$$
+\delta(p)=g(p)-\int\min((1-p)q_0,pq_1).
+$$
+
+For $p\le1/2$, this equals $\int[pq_1-(1-p)q_0]_+\le p\int(q_1-q_0)_+$. For $p\ge1/2$ exchange the arms. Thus
+
+$$
+0\le\delta(p)\le\min(p,1-p)\operatorname{TV}(q_0,q_1)
+                   \le\tfrac12\operatorname{TV}(q_0,q_1),
+\tag{23.6}
+$$
+
+with equality in the last bound at $p=1/2$. The finite-stratum identity (13.11)–(13.12) supplies the true stopped-record posterior, including the disclosed seed and length. No extra length likelihood is appended. The fresh first window is arm independent and leaves this posterior unchanged. Conditional on the history before purchase, (23.6), averaged over that window, bounds the expected decrement by $\rho_{Fj}$ in feedback, $\rho_{Ij}$ for a seed-prescribed current action, and $\rho_{0j}$ for passive acquisition. The purchase decision itself can be arbitrary and history dependent.
+
+For precision, let $\mathscr G_i$ contain the seed and the first $i$ completed records, $\pi_i=\mathbb P(h=1\mid\mathscr G_i)$ and $B_i=g(\pi_i)$. Extend the physical experiment after stopping with unused fresh runs. The seed-prescribed sequence in $I$ extends unchanged to unused runs; in $F$ extend its measurable action kernel by $x=0$ after stopping. Set $\Delta_i=B_{i-1}-\mathbb E[B_i\mid\mathscr G_{i-1}]$. These conditional expected decrements are nonnegative and at most $\rho_{Cj}$; a realized $B_{i-1}-B_i$ need not be nonnegative. Since $\{\tau\ge i\}\in\mathscr G_{i-1}$, finite telescoping gives
+
+$$
+\frac12-\mathbb E_{\rm mix}B_{\tau\wedge n}
+ =\sum_{i=1}^n\mathbb E_{\rm mix}[\mathbf1_{\tau\ge i}\Delta_i]
+ \le\rho_{Cj}\mathbb E_{\rm mix}(\tau\wedge n).
+$$
+
+Both armwise means are finite, so $\tau<\infty$ almost surely. Bounded convergence on $B_{\tau\wedge n}$ and monotone convergence on the nonnegative conditional sums and counts give, for any decoder risk $r$,
+
+$$
+\frac12-r\le\frac12-\mathbb E_{\rm mix}B_\tau
+\le\rho_{Cj}\frac{\mathbb E_0\tau+\mathbb E_1\tau}{2}
+\le m\rho_{Cj}.
+\tag{23.7}
+$$
+
+On an independent disclosed seed coin of probability $m$, acquire one run and otherwise stop at zero. Use $x=0$, a constant maximizer or the Borel selector in (23.3), respectively, followed by the physical Bayes decoder. The risk is exactly $1/2-m\rho_{Cj}$ and both means equal $m$. The work bound proved next makes this policy chance feasible in the stated sectors. For $m=0$ stop immediately. This proves all assertions. $\square$
+
