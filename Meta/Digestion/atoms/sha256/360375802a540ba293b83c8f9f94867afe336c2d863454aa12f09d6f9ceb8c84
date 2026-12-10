@@ -1,0 +1,55 @@
+### 479.2. The exact coupled criterion for all corner angles and phases
+
+Let $U=(\xi_0,\xi_1)$ be any complex two-by-two unitary. In the ordered
+basis
+
+$$
+u_0=|0,\xi_0\rangle,\quad u_1=|1,\xi_1\rangle,\quad
+v_0=|0,\xi_1\rangle,\quad v_1=|1,\xi_0\rangle,
+$$
+
+take the root matrix $M=H\oplus K$, with
+
+$$
+\begin{gathered}
+H=bI+(a-b)P,\qquad K=dI+(c-d)Q,\qquad
+a\ge b\ge0,\quad c\ge d\ge0,\\
+w=P_{00},\quad v=Q_{00},\quad z=P_{01},\quad y=Q_{01},\qquad
+|z|^2=w(1-w),\quad |y|^2=v(1-v),\\
+U^*eU=\begin{pmatrix}a_0&d_0\\f_0&-a_0\end{pmatrix},\qquad
+F=\operatorname{Re}(d_0\overline{f_0}\,\overline z y),\\
+\mathcal G=(a-b)(c-d)(a+b+c+d),\qquad
+\kappa(R)=\frac{9R}{4(R^2-R+1)}.
+\end{gathered}
+\tag{479.4}
+$$
+
+Here $P,Q$ are independent complex rank-one orthogonal projections.
+The root spectrum is exactly $(a,b,c,d)$ and
+$T=a^3+b^3+c^3+d^3$. Define $D_{ij}$ to be the four full, unnormalized
+deficits (479.2) obtained by replacing $P,Q$, independently, by
+$\operatorname{diag}(1,0)$ for label zero and
+$\operatorname{diag}(0,1)$ for label one, keeping $U$, the assigned
+roots, both actual fields and the cap fixed. These are the same physical
+last-classical endpoints as IX.477.8; IX.472 and Wu's one-mode
+Theorem 3.1 give $D_{ij}\ge0$.
+
+Applying IX.477.3–477.7 to $\rho=M^3/T$ and multiplying by $T$ gives
+
+$$
+\begin{aligned}
+\Delta(M)={}&D_{00}wv+D_{01}w(1-v)+D_{10}(1-w)v
+                         +D_{11}(1-w)(1-v)\\
+&+2\kappa\mathcal G F.
+\end{aligned}
+\tag{479.5}
+$$
+
+Indeed $TG_{1/3}$ in IX.477 is
+$(a-b)(c^2-d^2)+(a^2-b^2)(c-d)=\mathcal G$.
+All four endpoints and the interior have the same four density
+eigenvalues. Both actual occupations interpolate with the displayed
+weights, so the Gibbs contribution interpolates and the intrinsic
+entropy is constant. The signed cross term comes from the negative
+CAR string of $J_2$; an unsigned replacement is not admissible.
+

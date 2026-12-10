@@ -1,0 +1,79 @@
+### 479.1. Root coordinates, actual fields and the original common cap
+
+Use occupation order $00,01,10,11$, ordinary traces and natural
+logarithms. The exponent in Wu's original (3.54) is $s=3$; this is
+$p=3$ and fractional power $1/p=1/3$ in IX.477. For real finite
+$1\le r\le R$, set
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e,\\
+q_1=r,\quad q_2=R,\qquad
+\beta_1=3\log r,\quad \beta_2=3\log R,\quad
+\beta_{\rm cap}=3\log R,\\
+d_q=\frac{\operatorname{diag}(1,q^3)}{1+q^3},\qquad
+D=d_r\otimes d_R,\qquad G_0=D^{1/6},\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_j=\frac{2}{1+q_j^3}K_{J_j}
+       +\frac{2q_j^3}{1+q_j^3}K_{J_j^*},\\
+\alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+\alpha(1)=\frac12.
+\end{gathered}
+\tag{479.1}
+$$
+
+Thus the original parameters satisfy
+$\mu_j^4=e^{\beta_j}=q_j^3\le e^{\beta_{\rm cap}}$.
+The cold actual field attains the cap. Relative to (34.1), only the
+mode labels are exchanged: its first jump is the present $J_2$ with
+field $R$, and its second is the present $J_1$ with field $r$.
+There is no change of signed generator or Gibbs tensor order.
+
+For $X\succeq0$ put $M=G_0XG_0$, $T=\operatorname{Tr}M^3$ and
+
+$$
+\begin{aligned}
+\mathcal E_j(M)&=\frac98\operatorname{Tr}
+  \bigl(M^2G_0L_j(X)G_0\bigr),\\
+H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T
+             -\operatorname{Tr}(M^3\log D),\\
+\Delta(M)&=\mathcal E_1(M)+\mathcal E_2(M)-\alpha(R)H_D(M).
+\end{aligned}
+\tag{479.2}
+$$
+
+This is the original unnormalized (3.54) deficit with coefficient
+(3.55), including the $9/8$ symmetric-embedding factor. If $T>0$,
+$\rho=M^3/T$ has $H_D(M)=T D_{\rm rel}(\rho\Vert D)$, and
+$\Delta_{\rm dens}(\rho):=\Delta(M)/T$ is exactly IX.477.1. Every positive root matrix is
+physical through $X=G_0^{-1}MG_0^{-1}$. Its density spectrum consists
+of its actual root cubes divided by $T$. Scaling $M$ by $h>0$ scales
+$\Delta$ by $h^3$, since the logarithmic scale terms cancel. The
+convention $0\log0=0$ includes singular inputs and the zero deficit
+at $M=0$.
+
+For later estimates, (34.3)–(34.4) give, in any complex eigenframe $V$
+with root eigenvalues $x_i$,
+
+$$
+\mathcal E_j(M)=\sum_{i,k}C_{q_j}(x_i,x_k)
+                  |(V^*J_jV)_{ik}|^2,\qquad
+C_q(x,y)=\gamma_q(qx-y)^2(qx+y),\qquad
+\gamma_q=\frac9{4(1+q^3)}.
+\tag{479.3}
+$$
+
+Equivalently, for any root matrix let
+$v_j=\operatorname{Tr}(M^3J_jJ_j^*)$. Then
+
+$$
+\mathcal E_j(M)=\gamma_{q_j}\left[q_j^3v_j+T-v_j
+ -q_j^2\operatorname{Tr}(M^2J_jMJ_j^*)
+ -q_j\operatorname{Tr}(MJ_jM^2J_j^*)\right].
+\tag{479.3a}
+$$
+
+The jump, Gibbs field, entropy and spectrum always belong to the same
+physical input. In particular, none is optimized independently.
+

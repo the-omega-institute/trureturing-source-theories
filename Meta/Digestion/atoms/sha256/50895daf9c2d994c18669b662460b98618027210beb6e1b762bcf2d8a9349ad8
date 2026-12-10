@@ -1,0 +1,223 @@
+**Theorem 479.2 (all last bases, both corners and all phases).** Suppose
+
+$$
+\frac{21}{20}\le R\le\frac65,\qquad 1\le r\le R.
+\tag{479.9}
+$$
+
+For every $U\in U(2)$ and all independent complex projections $P,Q$ in
+(479.4), let the assigned root eigenvalues of $M/h$, where $h>0$ is
+the largest root, be $(1,b,c,d)$ with
+
+$$
+\left|b-\frac34\right|\le10^{-6},\qquad
+\left|c-\frac{24}{25}\right|\le10^{-6},\qquad
+\left|d-\frac{33}{50}\right|\le10^{-6}.
+\tag{479.10}
+$$
+
+Then the original unnormalized deficit satisfies
+
+$$
+\Delta(M)>\frac{19}{20000}h^3.
+\tag{479.11}
+$$
+
+At the central roots $(1,3/4,24/25,33/50)$ the stronger bound is
+$\Delta(M)\ge h^3/1000$. Every last-basis phase and both corner phases
+are included, on both the favorable and adverse phase half-circles.
+The three normalized nonmaximal roots vary independently; $h$ restores
+the fourth homogeneous root parameter. The sorted physical density
+spectrum is exactly
+
+$$
+\frac{(d^3,b^3,c^3,1)}{1+b^3+c^3+d^3}.
+\tag{479.12}
+$$
+
+The density deficit is $\Delta_{\rm dens}(\rho)=\Delta(M)/T$ with
+$T=h^3(1+b^3+c^3+d^3)$; the constants in (479.11) refer to the
+unnormalized root functional, not to a different trace convention.
+
+These four levels are positive and distinct. Their normalized root
+gaps are at least $39999/10^6$, and $d-bc<-59/1000$ throughout
+(479.10). A product of two positive two-level spectra necessarily has
+equal extreme and middle products; cubing preserves the strict defect
+here. Hence the spectra are nonpaired. The field domain includes
+$r=1$, every intermediate warm field under each cap in (479.9), and
+strictly unequal actual fields $r<R$. A generic $U(4)$ eigenframe need
+not have the block form (479.4); that structural hypothesis remains
+part of this theorem.
+
+*Proof of the central-root bound.* By homogeneity take $h=1$, and set
+
+$$
+T=\frac{2594107}{1000000},\qquad
+\mathcal G=\frac{1011}{4000},\qquad m=\frac1{1000},\qquad
+t=|U_{00}|^2\in[0,1].
+$$
+
+Only $t$ enters the endpoint deficits, while the remaining phases of
+$U$ stay in $F$. Unitarity gives $|d_0f_0|=t(1-t)$.
+Here are the complete endpoint polynomials needed for the certificate.
+For labels $(i,j)$ put $(h_0,h_1)=(a,b)$ or $(b,a)$ according as
+$i=0$ or $1$, and $(k_0,k_1)=(c,d)$ or $(d,c)$ according as
+$j=0$ or $1$. Define
+
+$$
+\begin{aligned}
+v_1&=h_0^3+k_0^3,\\
+v_2(t)&=h_1^3+k_0^3+t(h_0^3+k_1^3-h_1^3-k_0^3),\\
+L_{11}&=h_0k_1^2+k_0h_1^2,&
+L_{12}&=h_0^2k_1+k_0^2h_1,\\
+X_1&=h_0k_0^2+k_1h_1^2,&Y_1&=h_1k_1^2+k_0h_0^2,\\
+X_2&=h_0^2k_0+k_1^2h_1,&Y_2&=h_1^2k_1+k_0^2h_0,\\
+L_{21}(t)&=Y_1+(T-2Y_1)t+(X_1+Y_1-T)t^2,\\
+L_{22}(t)&=Y_2+(T-2Y_2)t+(X_2+Y_2-T)t^2.
+\end{aligned}
+\tag{479.13}
+$$
+
+The $v_j$ here are unnormalized empty-occupation masses, and the
+$L_{jk}$ are the corresponding unnormalized mixed traces. Directly
+from the original generator and full entropy,
+
+$$
+\begin{aligned}
+E_1&=\gamma_r[r^3v_1+T-v_1-r^2L_{12}-rL_{11}],\\
+E_2&=\gamma_R[R^3v_2+T-v_2-R^2L_{22}-RL_{21}],\\
+H(t)&=\sum_{x\in\{a,b,c,d\}}x^3\log(x^3)-T\log T
+       +T[\log(1+r^3)+\log(1+R^3)]\\
+&\hspace{1em}-3\log r\,(T-v_1)-3\log R\,(T-v_2(t)),\\
+D_{ij}(t)&=E_1+E_2-\alpha(R)H(t).
+\end{aligned}
+\tag{479.14}
+$$
+
+The finite exact certificate proves, for the central roots only and
+throughout (479.9) and $0\le t\le1$,
+
+$$
+\begin{gathered}
+D_{ij}(t)-m>0\quad(i,j\in\{0,1\}),\\
+[D_{00}(t)-m][D_{11}(t)-m]
+             -[\kappa(R)\mathcal Gt(1-t)]^2>0.
+\end{gathered}
+\tag{479.15}
+$$
+
+The second condition is a stronger sufficient condition than the sharp
+four-endpoint test (479.6), not an equivalent replacement for it.
+Its positive-definite matrix
+
+$$
+\begin{pmatrix}
+D_{00}-m&-\kappa\mathcal Gt(1-t)\\
+-\kappa\mathcal Gt(1-t)&D_{11}-m
+\end{pmatrix}
+$$
+
+on $(\sqrt{wv},\sqrt{(1-w)(1-v)})$ pays the entire worst-phase
+interference. The remaining two weights have positive coefficients
+$D_{01}-m,D_{10}-m$. All four weights sum to one, so (479.5) gives
+$\Delta(M)\ge m$ for every corner angle and phase.
+
+The arithmetic is outward dyadic interval arithmetic with denominator
+$2^{100}$; no floating-point sign decides acceptance. For a positive
+rational logarithm, reduce by powers of two to $1\le q\le2$, put
+$z=(q-1)/(q+1)$ and use
+
+$$
+\log q=2\sum_{j=0}^{79}\frac{z^{2j+1}}{2j+1}+\varepsilon,\qquad
+0\le\varepsilon\le\frac{2z^{161}}{161(1-z^2)}.
+\tag{479.16}
+$$
+
+Products use all four endpoint products, and reciprocals exclude zero.
+The coefficient $\alpha$ decreases because its inverse is proportional
+to $b[\coth(b/6)+\coth(b/3)]$, $b=3\log R$, and each $u\coth u$
+increases by $\sinh(2u)>2u$. Also $\kappa'(R)$ has the sign of
+$1-R^2$. These give the endpoint enclosures used for both coefficients.
+
+For $p(t)=\sum_{i=0}^na_it^i$, its degree-$n$ Bernstein coefficient is
+$B_k=\sum_{i\le k}a_i\binom{k}{i}/\binom{n}{i}$.
+The minimum lower coefficient bounds $p$ from below. Exact de Casteljau
+subdivision at $1/2$, to depth at most seven, is used when needed.
+This proves the four quadratic and one quartic inequalities in
+(479.15), with outward rounding in every coefficient operation.
+
+Start from the closed rectangle
+$[1,6/5]\times[21/20,6/5]$ in $(r,R)$ and bisect the larger side of
+every uncertified cell. Discard only $r_{\rm lower}>R_{\rm upper}$,
+which excludes no physical $r\le R$ point. Crossing cells are checked
+on their entire rectangle. The terminal construction tested 59,535
+physical-intersecting tree nodes and accepted 29,621 closed rectangles,
+with an empty queue. Reconstruction discards exactly 294 strictly
+nonphysical rectangles and proves coverage without holes. In endpoint
+order $00,01,10,11$, followed by the quartic, the minimum positive
+certified lower bounds are exactly
+
+$$
+\begin{gathered}
+\frac{45095809600188115870578324581}{316912650057057350374175801344},\qquad
+\frac{487384931768258652675183}{1267650600228229401496703205376},\\
+\frac{545392106944279600864041}{1267650600228229401496703205376},\qquad
+\frac{71688794676055337955796304281}{1267650600228229401496703205376},\\
+\frac{68273464318866264843861}{1267650600228229401496703205376}.
+\end{gathered}
+\tag{479.17}
+$$
+
+Thus the certificate establishes an analytic continuum bound, rather
+than a grid of sampled signs.
+
+*Independent-root thickening.* Fix any complex eigenframe, and vary
+its roots along a segment in $[3/5,1]$, with all displacements bounded
+by $\epsilon>0$. Differentiating (479.3) gives
+
+$$
+\partial_xC_q=\gamma_q q(qx-y)(3qx+y),\qquad
+\partial_yC_q=-\gamma_q(qx-y)(qx+3y).
+$$
+
+For $1\le q\le6/5$ and $3/5\le x,y\le1$,
+$|qx-y|\le3/5$ and
+$|\partial_xC_q|+|\partial_yC_q|\le6561/1000$.
+Each literal jump has total spectral weight
+$\operatorname{Tr}(J_jJ_j^*)=2$, so both energies together change by
+at most $(6561/250)\epsilon$.
+For fixed eigenvectors $\psi_i$, the exact full entropy derivative is
+
+$$
+\frac{\partial H_D}{\partial x_i}
+=3x_i^2\left[\log\frac{x_i^3}{T}
+              -\langle\psi_i,\log D\,\psi_i\rangle\right].
+\tag{479.18}
+$$
+
+Here $x_i^3/T\ge27/500$ and
+$\min\operatorname{spec}D\ge(125/341)^2$.
+Both bracketed logarithmic terms lie strictly between $-3$ and zero;
+use $e^3>1553/80>500/27$ and $e^{3/2}>29/8>341/125$.
+The entropy change is therefore less than $36\epsilon$. Since
+$\alpha\le1/2$,
+
+$$
+|\Delta(M')-\Delta(M)|
+<\frac{11061}{250}\epsilon<45\epsilon.
+\tag{479.19}
+$$
+
+The bound is uniform in every complex eigenframe. Every segment from
+the central roots to (479.10) stays in $[3/5,1]$. Consequently
+
+$$
+\Delta(M)>\frac1{1000}-\frac{45}{10^6}
+=\frac{191}{200000}>\frac{19}{20000}.
+$$
+
+Homogeneity restores $h^3$ and proves (479.11). At the same actual
+fields, any larger finite common cap only decreases $\alpha$; since
+$H_D\ge0$, all these sign bounds continue to hold. This cap extension
+does not enlarge the certified actual-field band. $\square$
+

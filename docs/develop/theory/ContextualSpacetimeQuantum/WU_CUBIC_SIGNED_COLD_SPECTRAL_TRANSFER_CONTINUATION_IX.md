@@ -2979,3 +2979,677 @@ actual-field, exponent, mode-count and signed-system conjecture
 retains its original scope.
 
 ## 追加锚（本行以下为增补区）
+
+## 479. A sharp four-endpoint full-deficit criterion, an all-phase unequal-field root box, and a uniform complex matrix tube
+
+This section continues IX.477–478 at the read-only Theory source pin
+`45b1d91f8dd9cb2052605a3bb2564d8b20841425`. It is an append after the
+existing terminal anchor; all preceding manuscript bytes and attribution
+are retained. IX.472 supplies the physical last-classical endpoint sign,
+IX.477 supplies the exact signed two-block interpolation, and IX.474 and
+IX.478 distinguish the full deficit from its prefix-paid conditional
+term. The new conclusions are a sharp coupled test for the entire
+two-corner orbit, a quantitative continuum region paying both phase
+half-circles at unequal actual fields, and a uniform tube in arbitrary
+complex Hermitian directions.
+
+The equal-actual-field all-input result of Theorem 33.1 and the
+existential all-input near-diagonal continuation of Corollary 34.7 in
+[the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+are inherited. That volume's §§35–36 also already give repeated-root
+and four-root regions with their own hypotheses. No claim that every
+point below escapes every previous sufficient region, or of exhaustive
+outside-literature priority, is made.
+
+### 479.1. Root coordinates, actual fields and the original common cap
+
+Use occupation order $00,01,10,11$, ordinary traces and natural
+logarithms. The exponent in Wu's original (3.54) is $s=3$; this is
+$p=3$ and fractional power $1/p=1/3$ in IX.477. For real finite
+$1\le r\le R$, set
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e,\\
+q_1=r,\quad q_2=R,\qquad
+\beta_1=3\log r,\quad \beta_2=3\log R,\quad
+\beta_{\rm cap}=3\log R,\\
+d_q=\frac{\operatorname{diag}(1,q^3)}{1+q^3},\qquad
+D=d_r\otimes d_R,\qquad G_0=D^{1/6},\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_j=\frac{2}{1+q_j^3}K_{J_j}
+       +\frac{2q_j^3}{1+q_j^3}K_{J_j^*},\\
+\alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+\alpha(1)=\frac12.
+\end{gathered}
+\tag{479.1}
+$$
+
+Thus the original parameters satisfy
+$\mu_j^4=e^{\beta_j}=q_j^3\le e^{\beta_{\rm cap}}$.
+The cold actual field attains the cap. Relative to (34.1), only the
+mode labels are exchanged: its first jump is the present $J_2$ with
+field $R$, and its second is the present $J_1$ with field $r$.
+There is no change of signed generator or Gibbs tensor order.
+
+For $X\succeq0$ put $M=G_0XG_0$, $T=\operatorname{Tr}M^3$ and
+
+$$
+\begin{aligned}
+\mathcal E_j(M)&=\frac98\operatorname{Tr}
+  \bigl(M^2G_0L_j(X)G_0\bigr),\\
+H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T
+             -\operatorname{Tr}(M^3\log D),\\
+\Delta(M)&=\mathcal E_1(M)+\mathcal E_2(M)-\alpha(R)H_D(M).
+\end{aligned}
+\tag{479.2}
+$$
+
+This is the original unnormalized (3.54) deficit with coefficient
+(3.55), including the $9/8$ symmetric-embedding factor. If $T>0$,
+$\rho=M^3/T$ has $H_D(M)=T D_{\rm rel}(\rho\Vert D)$, and
+$\Delta_{\rm dens}(\rho):=\Delta(M)/T$ is exactly IX.477.1. Every positive root matrix is
+physical through $X=G_0^{-1}MG_0^{-1}$. Its density spectrum consists
+of its actual root cubes divided by $T$. Scaling $M$ by $h>0$ scales
+$\Delta$ by $h^3$, since the logarithmic scale terms cancel. The
+convention $0\log0=0$ includes singular inputs and the zero deficit
+at $M=0$.
+
+For later estimates, (34.3)–(34.4) give, in any complex eigenframe $V$
+with root eigenvalues $x_i$,
+
+$$
+\mathcal E_j(M)=\sum_{i,k}C_{q_j}(x_i,x_k)
+                  |(V^*J_jV)_{ik}|^2,\qquad
+C_q(x,y)=\gamma_q(qx-y)^2(qx+y),\qquad
+\gamma_q=\frac9{4(1+q^3)}.
+\tag{479.3}
+$$
+
+Equivalently, for any root matrix let
+$v_j=\operatorname{Tr}(M^3J_jJ_j^*)$. Then
+
+$$
+\mathcal E_j(M)=\gamma_{q_j}\left[q_j^3v_j+T-v_j
+ -q_j^2\operatorname{Tr}(M^2J_jMJ_j^*)
+ -q_j\operatorname{Tr}(MJ_jM^2J_j^*)\right].
+\tag{479.3a}
+$$
+
+The jump, Gibbs field, entropy and spectrum always belong to the same
+physical input. In particular, none is optimized independently.
+
+### 479.2. The exact coupled criterion for all corner angles and phases
+
+Let $U=(\xi_0,\xi_1)$ be any complex two-by-two unitary. In the ordered
+basis
+
+$$
+u_0=|0,\xi_0\rangle,\quad u_1=|1,\xi_1\rangle,\quad
+v_0=|0,\xi_1\rangle,\quad v_1=|1,\xi_0\rangle,
+$$
+
+take the root matrix $M=H\oplus K$, with
+
+$$
+\begin{gathered}
+H=bI+(a-b)P,\qquad K=dI+(c-d)Q,\qquad
+a\ge b\ge0,\quad c\ge d\ge0,\\
+w=P_{00},\quad v=Q_{00},\quad z=P_{01},\quad y=Q_{01},\qquad
+|z|^2=w(1-w),\quad |y|^2=v(1-v),\\
+U^*eU=\begin{pmatrix}a_0&d_0\\f_0&-a_0\end{pmatrix},\qquad
+F=\operatorname{Re}(d_0\overline{f_0}\,\overline z y),\\
+\mathcal G=(a-b)(c-d)(a+b+c+d),\qquad
+\kappa(R)=\frac{9R}{4(R^2-R+1)}.
+\end{gathered}
+\tag{479.4}
+$$
+
+Here $P,Q$ are independent complex rank-one orthogonal projections.
+The root spectrum is exactly $(a,b,c,d)$ and
+$T=a^3+b^3+c^3+d^3$. Define $D_{ij}$ to be the four full, unnormalized
+deficits (479.2) obtained by replacing $P,Q$, independently, by
+$\operatorname{diag}(1,0)$ for label zero and
+$\operatorname{diag}(0,1)$ for label one, keeping $U$, the assigned
+roots, both actual fields and the cap fixed. These are the same physical
+last-classical endpoints as IX.477.8; IX.472 and Wu's one-mode
+Theorem 3.1 give $D_{ij}\ge0$.
+
+Applying IX.477.3–477.7 to $\rho=M^3/T$ and multiplying by $T$ gives
+
+$$
+\begin{aligned}
+\Delta(M)={}&D_{00}wv+D_{01}w(1-v)+D_{10}(1-w)v
+                         +D_{11}(1-w)(1-v)\\
+&+2\kappa\mathcal G F.
+\end{aligned}
+\tag{479.5}
+$$
+
+Indeed $TG_{1/3}$ in IX.477 is
+$(a-b)(c^2-d^2)+(a^2-b^2)(c-d)=\mathcal G$.
+All four endpoints and the interior have the same four density
+eigenvalues. Both actual occupations interpolate with the displayed
+weights, so the Gibbs contribution interpolates and the intrinsic
+entropy is constant. The signed cross term comes from the negative
+CAR string of $J_2$; an unsigned replacement is not admissible.
+
+**Theorem 479.1 (sharp four-endpoint criterion).** Fix $U$, the assigned
+roots and the fields in (479.1). Put
+
+$$
+A=D_{00},\quad B=D_{01},\quad C=D_{10},\quad D_*=D_{11},\qquad
+k=\kappa\mathcal G|d_0f_0|.
+$$
+
+Then the full original deficit is nonnegative for every pair of corner
+angles $w,v\in[0,1]$ and all complex corner phases if and only if
+
+$$
+\boxed{\quad k\le\sqrt{AD_*}+\sqrt{BC}.\quad}
+\tag{479.6}
+$$
+
+A strict failure constructs a negative full original deficit. For
+strictly positive endpoints, the minimum of
+$\Delta(M)/\sqrt{w(1-w)v(1-v)}$ over interior angles and adverse phase is
+$2(\sqrt{AD_*}+\sqrt{BC}-k)$, attained at
+
+$$
+\frac{w}{1-w}=\sqrt{\frac{D_*C}{AB}},\qquad
+\frac{v}{1-v}=\sqrt{\frac{D_*B}{AC}},\qquad
+F=-|d_0f_0|\sqrt{w(1-w)v(1-v)}.
+\tag{479.7}
+$$
+
+*Proof.* Independent corner phases realize the stated adverse value
+without changing $U$, any root or any actual field. For interior angles
+let $s_0=\sqrt{w(1-w)v(1-v)}$ and
+
+$$
+x=\sqrt{\frac{wv}{(1-w)(1-v)}},\qquad
+y_0=\sqrt{\frac{w(1-v)}{(1-w)v}}.
+$$
+
+These positive variables are independent, because
+$w/(1-w)=xy_0$ and $v/(1-v)=x/y_0$. The worst phase in (479.5) gives
+
+$$
+\frac{\Delta(M)}{s_0}=Ax+\frac{D_*}{x}+By_0+\frac{C}{y_0}-2k.
+\tag{479.8}
+$$
+
+Separate AM–GM proves (479.6) and (479.7). Boundary angles follow by
+continuity. If an endpoint vanishes, the corresponding infimum is
+approached as $x$ or $y_0$ tends to zero or infinity; a strict failure
+still yields finite interior witnesses. If $k=0$, nonnegative endpoints
+suffice directly, including scalar blocks and extreme last bases.
+$\square$
+
+For an exact test without square roots set $U_0=AD_*+BC$. If
+$k^2\le U_0$, (479.6) holds automatically. Otherwise it is equivalent to
+$4ABCD_*-(k^2-U_0)^2\ge0$. No failed instance of the full-deficit
+criterion is claimed here. The criterion itself is valid at every
+finite field pair (479.1); the quantitative certificate below has the
+narrower domain explicitly stated there.
+
+### 479.3. A quantified unequal-field continuum region with four independent roots
+
+**Theorem 479.2 (all last bases, both corners and all phases).** Suppose
+
+$$
+\frac{21}{20}\le R\le\frac65,\qquad 1\le r\le R.
+\tag{479.9}
+$$
+
+For every $U\in U(2)$ and all independent complex projections $P,Q$ in
+(479.4), let the assigned root eigenvalues of $M/h$, where $h>0$ is
+the largest root, be $(1,b,c,d)$ with
+
+$$
+\left|b-\frac34\right|\le10^{-6},\qquad
+\left|c-\frac{24}{25}\right|\le10^{-6},\qquad
+\left|d-\frac{33}{50}\right|\le10^{-6}.
+\tag{479.10}
+$$
+
+Then the original unnormalized deficit satisfies
+
+$$
+\Delta(M)>\frac{19}{20000}h^3.
+\tag{479.11}
+$$
+
+At the central roots $(1,3/4,24/25,33/50)$ the stronger bound is
+$\Delta(M)\ge h^3/1000$. Every last-basis phase and both corner phases
+are included, on both the favorable and adverse phase half-circles.
+The three normalized nonmaximal roots vary independently; $h$ restores
+the fourth homogeneous root parameter. The sorted physical density
+spectrum is exactly
+
+$$
+\frac{(d^3,b^3,c^3,1)}{1+b^3+c^3+d^3}.
+\tag{479.12}
+$$
+
+The density deficit is $\Delta_{\rm dens}(\rho)=\Delta(M)/T$ with
+$T=h^3(1+b^3+c^3+d^3)$; the constants in (479.11) refer to the
+unnormalized root functional, not to a different trace convention.
+
+These four levels are positive and distinct. Their normalized root
+gaps are at least $39999/10^6$, and $d-bc<-59/1000$ throughout
+(479.10). A product of two positive two-level spectra necessarily has
+equal extreme and middle products; cubing preserves the strict defect
+here. Hence the spectra are nonpaired. The field domain includes
+$r=1$, every intermediate warm field under each cap in (479.9), and
+strictly unequal actual fields $r<R$. A generic $U(4)$ eigenframe need
+not have the block form (479.4); that structural hypothesis remains
+part of this theorem.
+
+*Proof of the central-root bound.* By homogeneity take $h=1$, and set
+
+$$
+T=\frac{2594107}{1000000},\qquad
+\mathcal G=\frac{1011}{4000},\qquad m=\frac1{1000},\qquad
+t=|U_{00}|^2\in[0,1].
+$$
+
+Only $t$ enters the endpoint deficits, while the remaining phases of
+$U$ stay in $F$. Unitarity gives $|d_0f_0|=t(1-t)$.
+Here are the complete endpoint polynomials needed for the certificate.
+For labels $(i,j)$ put $(h_0,h_1)=(a,b)$ or $(b,a)$ according as
+$i=0$ or $1$, and $(k_0,k_1)=(c,d)$ or $(d,c)$ according as
+$j=0$ or $1$. Define
+
+$$
+\begin{aligned}
+v_1&=h_0^3+k_0^3,\\
+v_2(t)&=h_1^3+k_0^3+t(h_0^3+k_1^3-h_1^3-k_0^3),\\
+L_{11}&=h_0k_1^2+k_0h_1^2,&
+L_{12}&=h_0^2k_1+k_0^2h_1,\\
+X_1&=h_0k_0^2+k_1h_1^2,&Y_1&=h_1k_1^2+k_0h_0^2,\\
+X_2&=h_0^2k_0+k_1^2h_1,&Y_2&=h_1^2k_1+k_0^2h_0,\\
+L_{21}(t)&=Y_1+(T-2Y_1)t+(X_1+Y_1-T)t^2,\\
+L_{22}(t)&=Y_2+(T-2Y_2)t+(X_2+Y_2-T)t^2.
+\end{aligned}
+\tag{479.13}
+$$
+
+The $v_j$ here are unnormalized empty-occupation masses, and the
+$L_{jk}$ are the corresponding unnormalized mixed traces. Directly
+from the original generator and full entropy,
+
+$$
+\begin{aligned}
+E_1&=\gamma_r[r^3v_1+T-v_1-r^2L_{12}-rL_{11}],\\
+E_2&=\gamma_R[R^3v_2+T-v_2-R^2L_{22}-RL_{21}],\\
+H(t)&=\sum_{x\in\{a,b,c,d\}}x^3\log(x^3)-T\log T
+       +T[\log(1+r^3)+\log(1+R^3)]\\
+&\hspace{1em}-3\log r\,(T-v_1)-3\log R\,(T-v_2(t)),\\
+D_{ij}(t)&=E_1+E_2-\alpha(R)H(t).
+\end{aligned}
+\tag{479.14}
+$$
+
+The finite exact certificate proves, for the central roots only and
+throughout (479.9) and $0\le t\le1$,
+
+$$
+\begin{gathered}
+D_{ij}(t)-m>0\quad(i,j\in\{0,1\}),\\
+[D_{00}(t)-m][D_{11}(t)-m]
+             -[\kappa(R)\mathcal Gt(1-t)]^2>0.
+\end{gathered}
+\tag{479.15}
+$$
+
+The second condition is a stronger sufficient condition than the sharp
+four-endpoint test (479.6), not an equivalent replacement for it.
+Its positive-definite matrix
+
+$$
+\begin{pmatrix}
+D_{00}-m&-\kappa\mathcal Gt(1-t)\\
+-\kappa\mathcal Gt(1-t)&D_{11}-m
+\end{pmatrix}
+$$
+
+on $(\sqrt{wv},\sqrt{(1-w)(1-v)})$ pays the entire worst-phase
+interference. The remaining two weights have positive coefficients
+$D_{01}-m,D_{10}-m$. All four weights sum to one, so (479.5) gives
+$\Delta(M)\ge m$ for every corner angle and phase.
+
+The arithmetic is outward dyadic interval arithmetic with denominator
+$2^{100}$; no floating-point sign decides acceptance. For a positive
+rational logarithm, reduce by powers of two to $1\le q\le2$, put
+$z=(q-1)/(q+1)$ and use
+
+$$
+\log q=2\sum_{j=0}^{79}\frac{z^{2j+1}}{2j+1}+\varepsilon,\qquad
+0\le\varepsilon\le\frac{2z^{161}}{161(1-z^2)}.
+\tag{479.16}
+$$
+
+Products use all four endpoint products, and reciprocals exclude zero.
+The coefficient $\alpha$ decreases because its inverse is proportional
+to $b[\coth(b/6)+\coth(b/3)]$, $b=3\log R$, and each $u\coth u$
+increases by $\sinh(2u)>2u$. Also $\kappa'(R)$ has the sign of
+$1-R^2$. These give the endpoint enclosures used for both coefficients.
+
+For $p(t)=\sum_{i=0}^na_it^i$, its degree-$n$ Bernstein coefficient is
+$B_k=\sum_{i\le k}a_i\binom{k}{i}/\binom{n}{i}$.
+The minimum lower coefficient bounds $p$ from below. Exact de Casteljau
+subdivision at $1/2$, to depth at most seven, is used when needed.
+This proves the four quadratic and one quartic inequalities in
+(479.15), with outward rounding in every coefficient operation.
+
+Start from the closed rectangle
+$[1,6/5]\times[21/20,6/5]$ in $(r,R)$ and bisect the larger side of
+every uncertified cell. Discard only $r_{\rm lower}>R_{\rm upper}$,
+which excludes no physical $r\le R$ point. Crossing cells are checked
+on their entire rectangle. The terminal construction tested 59,535
+physical-intersecting tree nodes and accepted 29,621 closed rectangles,
+with an empty queue. Reconstruction discards exactly 294 strictly
+nonphysical rectangles and proves coverage without holes. In endpoint
+order $00,01,10,11$, followed by the quartic, the minimum positive
+certified lower bounds are exactly
+
+$$
+\begin{gathered}
+\frac{45095809600188115870578324581}{316912650057057350374175801344},\qquad
+\frac{487384931768258652675183}{1267650600228229401496703205376},\\
+\frac{545392106944279600864041}{1267650600228229401496703205376},\qquad
+\frac{71688794676055337955796304281}{1267650600228229401496703205376},\\
+\frac{68273464318866264843861}{1267650600228229401496703205376}.
+\end{gathered}
+\tag{479.17}
+$$
+
+Thus the certificate establishes an analytic continuum bound, rather
+than a grid of sampled signs.
+
+*Independent-root thickening.* Fix any complex eigenframe, and vary
+its roots along a segment in $[3/5,1]$, with all displacements bounded
+by $\epsilon>0$. Differentiating (479.3) gives
+
+$$
+\partial_xC_q=\gamma_q q(qx-y)(3qx+y),\qquad
+\partial_yC_q=-\gamma_q(qx-y)(qx+3y).
+$$
+
+For $1\le q\le6/5$ and $3/5\le x,y\le1$,
+$|qx-y|\le3/5$ and
+$|\partial_xC_q|+|\partial_yC_q|\le6561/1000$.
+Each literal jump has total spectral weight
+$\operatorname{Tr}(J_jJ_j^*)=2$, so both energies together change by
+at most $(6561/250)\epsilon$.
+For fixed eigenvectors $\psi_i$, the exact full entropy derivative is
+
+$$
+\frac{\partial H_D}{\partial x_i}
+=3x_i^2\left[\log\frac{x_i^3}{T}
+              -\langle\psi_i,\log D\,\psi_i\rangle\right].
+\tag{479.18}
+$$
+
+Here $x_i^3/T\ge27/500$ and
+$\min\operatorname{spec}D\ge(125/341)^2$.
+Both bracketed logarithmic terms lie strictly between $-3$ and zero;
+use $e^3>1553/80>500/27$ and $e^{3/2}>29/8>341/125$.
+The entropy change is therefore less than $36\epsilon$. Since
+$\alpha\le1/2$,
+
+$$
+|\Delta(M')-\Delta(M)|
+<\frac{11061}{250}\epsilon<45\epsilon.
+\tag{479.19}
+$$
+
+The bound is uniform in every complex eigenframe. Every segment from
+the central roots to (479.10) stays in $[3/5,1]$. Consequently
+
+$$
+\Delta(M)>\frac1{1000}-\frac{45}{10^6}
+=\frac{191}{200000}>\frac{19}{20000}.
+$$
+
+Homogeneity restores $h^3$ and proves (479.11). At the same actual
+fields, any larger finite common cap only decreases $\alpha$; since
+$H_D\ge0$, all these sign bounds continue to hold. This cap extension
+does not enlarge the certified actual-field band. $\square$
+
+### 479.4. A uniform tube in every complex Hermitian direction
+
+**Theorem 479.3 (full complex matrix tube).** Fix any fields (479.9)
+and any anchor $M_0$ of Theorem 479.2, with largest root $h$. For any
+Hermitian $N\in M_4(\mathbb C)$ satisfying
+
+$$
+\|N-M_0\|_{\rm op}\le10^{-7}h,
+\tag{479.20}
+$$
+
+$N$ is positive definite and its full original physical deficit obeys
+
+$$
+\Delta(N)>\frac9{10000}h^3.
+\tag{479.21}
+$$
+
+There is no block, parity, phase, fixed-spectrum or marginal restriction
+on $N$. The strict-radius tube is open in all 16 real Hermitian root
+directions. Its normalized densities $N^3/\operatorname{Tr}N^3$ give
+open regions in all 15 trace-one directions. Their four eigenvalues
+are always the actual eigenvalues of $N$ cubed and divided by
+$\operatorname{Tr}N^3$, and remain distinct and nonpaired.
+
+*Proof.* Scale $h=1$. Weyl's inequality and convexity place the whole
+segment from $M_0$ to $N$ above $3I/5$ and below operator norm
+$L=11/10$. For matrices on this segment with distance $z$, cubic
+telescoping bounds an occupation trace against a rank-two projection
+by $6L^2z$. Each mixed trace
+$\operatorname{Tr}(M^2JMJ^*)$ or
+$\operatorname{Tr}(MJM^2J^*)$ changes by at most $12L^2z$.
+The general trace polynomial (479.3a) therefore changes across both
+modes by at most
+
+$$
+2\frac98\left(\frac{11}{10}\right)^2
+\left[6\left(\left(\frac65\right)^3+1\right)
+       +12\left(\left(\frac65\right)^2+\frac65\right)\right]z
+=130.81068z\le131z.
+$$
+
+The intrinsic entropy gradient is $3M^2\log(M^3/T)$, of norm less
+than $3L^2\cdot4=14.52$, since
+$T/(\min\operatorname{spec}M)^3\le4(11/10)^3/(3/5)^3<e^4$.
+The Gibbs part has gradient
+$-(M^2\log D+M\log D\,M+\log D\,M^2)$, of norm less than
+$3L^2\cdot3=10.89$. Dimension-four trace pairing bounds the full
+entropy change by at most $4(14.52+10.89)z\le102z$. Thus
+
+$$
+|\Delta(N)-\Delta(M_0)|\le182z\le200z,
+\qquad
+\Delta(N)>\frac{19}{20000}-\frac{200}{10^7}
+=\frac{93}{100000}>\frac9{10000}.
+$$
+
+The root gaps and product defect stated after (479.12) remain strict
+under these Weyl perturbations. Congruence by $G_0^{-1}$ realizes the
+original positive observable. Cubing and normalization are open on the
+positive cone, giving the asserted full density neighborhoods. Restore
+the factor $h^3$ by homogeneity. $\square$
+
+### 479.5. An exact complex adverse-phase replay through the original generator
+
+The retained literal-matrix replay uses the central roots and
+
+$$
+r=\frac{441}{400},\quad R=\frac{11881}{10000},\quad
+t=\frac9{25},\quad w=\frac9{25},\quad v=\frac{25}{169}.
+$$
+
+All entries are Gaussian rational. More explicitly, put
+
+$$
+\begin{gathered}
+\xi=\frac{5+12i}{13},\qquad \omega=\frac{3+4i}{5},\qquad
+\omega_2=\overline\xi^{\,2}\omega,\\
+U=\begin{pmatrix}3/5&-4\overline\xi/5\\4\xi/5&3/5\end{pmatrix},\qquad
+P=pp^*,\quad p=(3/5,4\omega/5)^{\mathsf T},\qquad
+Q=qq^*,\quad q=(5/13,12\omega_2/13)^{\mathsf T}.
+\end{gathered}
+\tag{479.22}
+$$
+
+Then
+
+$$
+F=-\frac{20736}{528125}
+=-|d_0f_0|\sqrt{w(1-w)v(1-v)},\qquad
+\operatorname{spec}\rho=
+\frac{(287496,421875,884736,1000000)}{2594107}.
+\tag{479.23}
+$$
+
+The two exact unnormalized physical energies are
+
+$$
+\frac{805202498279871}{6327618612250000},\qquad
+\frac{102855424014538241049}{1131074796830322500000}.
+$$
+
+The full original deficit lies in the outward rational interval
+
+$$
+\frac{43049901266267651385465703563}{633825300114114700748351602688}
+\ \le\Delta(M)\le\
+\frac{10762475316566912846366426055}{158456325028528675187087900672}.
+\tag{479.24}
+$$
+
+The replay evaluates each energy both by literal signed mixed traces
+and directly as $(9/8)\operatorname{Tr}(M^2G_0L_j(X)G_0)$.
+Since $\sqrt r=21/20$ and $\sqrt R=109/100$, the scalar factor in
+$G_0$ cancels from this expression. The diagonal representative
+$\operatorname{diag}(1,109/100,21/20,2289/2000)$ makes the generator
+comparison exact rational complex matrix arithmetic; no matrix-power
+or eigensolver approximation enters. It also verifies both actual
+occupation interpolations, the signed energy interpolation, the adverse
+phase, and the entropy from the same four roots.
+
+At this point $D_{01}<k/2$, so the crude condition
+$\min D_{ij}\ge k/2$ fails, while the coupled criterion succeeds.
+This is only a failure of that crude sufficient bound. It is not a
+negative full deficit or a new obstruction to Wu's conjecture.
+The separate exact replay `audit-coupling.py` checks the signed
+interpolation at $(r,R)=(23/20,6/5)$ with
+$U=\bigl(\begin{smallmatrix}3/5&-4\overline\omega/5\\
+4\omega/5&3/5\end{smallmatrix}\bigr)$,
+$p=(3/5,4i/5)^{\mathsf T}$ and
+$q=(5/13,12\omega/13)^{\mathsf T}$, retaining the same central roots.
+
+### 479.6. Exact replay evidence, attribution and the remaining original problem
+
+The persistent research directory is
+`/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/jacobi-entropy-q61-wu-20261210/wu`.
+It retains `proof.txt`, `audit-coupled.txt`, `certificate.py`, the accepted
+rectangles in `certificate.json`, `verify-coverage.py`, `replay.py`,
+`audit-coupling.py` and their terminal outputs. In that directory the
+original reproduction commands are
+
+```text
+python3 -B certificate.py
+python3 -B verify-coverage.py
+python3 -B replay.py
+python3 -B audit-coupling.py
+```
+
+The continuum checker and coverage reconstruction use only Python's
+standard library; the two literal-matrix replays additionally use
+SymPy. The supplied construction and all three accompanying jobs ended
+with exit status zero. The present manuscript review independently
+recomputed every one of the 29,621 accepted cells using the retained
+exact checker, reproduced all five lower bounds (479.17), and
+reconstructed the full bisection coverage and its 294 nonphysical
+discards. It also reran both literal-matrix scripts and reproduced the
+saved JSON outputs exactly. The independent mathematical review traced
+the sharp AM–GM criterion, the physical endpoint formulas, the interval
+and Bernstein enclosures, the root perturbation estimate and the
+noncommuting matrix tube. This is ordinary exact-arithmetic and
+analytic evidence, not a Lean/kernel or official acceptance claim.
+
+The audited research bytes have the following SHA-256 values:
+
+```text
+proof.txt          4d4bd3d9d079ee8ab92f68bf6c50000abf0d0e0bedfd8e315533eba0487e27ca
+audit-coupled.txt  69346f28fbef6e0663363cb21e7b1163add07dda72ed0d7fa12e4cfc241d8463
+certificate.py     af45061628c364ae4e1ac54f0b8a337c3a83ba0d91867210a92e4413f534762a
+certificate.json   6ae07411a5a7c5db2517cc017aab2a3ef2a0ea2ec3b7bb19f277fa9fd1991459
+replay.py          969b38a58d2edf8a1182c976a283c4ab6aa4032ab641676bb8ab234ec8a1d7cf
+audit-coupling.py  6559cb8ad7f1207870e636534eaf05bd630f7af3f0535b38417fdb2432a0b450
+```
+
+All Theory reads used `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+At the fixed pin, this IX manuscript has SHA-256
+`c3c4d489ae0a355c9501b90c428dcd4f325b13e28a9f56628148ddce41883e1c`,
+and the rank-two and unequal-temperature volume has SHA-256
+`d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511`.
+Both agree with the supplied research source record. The recorded
+original-source check on 10 December 2026 read the official
+[arXiv abstract](https://arxiv.org/abs/2610.33686) and
+[v1 HTML](https://arxiv.org/html/2610.33686v1); it found only v1,
+submitted 24 October 2026, with unchanged fetched bytes. This manuscript
+review does not claim an additional exhaustive literature search.
+
+Jinsong Wu retains attribution for *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, the
+signed model, the symmetric embedding, Theorem 3.1, Conjecture 3.14,
+and Remark 3.15, equations (3.54)–(3.55). Theorems 479.1–479.3 are
+repo-derived deductions from the supplied proof and independent audit,
+reviewed and transcribed by Codex using the Theory volume template.
+The endpoint sign and signed interpolation are inherited, not claimed
+as new. The finite certificate proves (479.15) only at its fixed
+central roots; the independently varying root box and the full complex
+tube follow from the analytic estimates (479.19)–(479.21).
+
+For the normalized physical density and its own actual marginal
+$\sigma=\operatorname{Tr}_2\rho$, IX.474 and IX.477.10 retain the
+identity
+
+$$
+\Delta_{\rm dens}(\rho)=\delta_A(\sigma)+Q_{\rm cond}(\rho).
+\tag{479.25}
+$$
+
+Theorems 479.2–479.3 prove positivity of the left side. They assert no
+sign for $Q_{\rm cond}$ and do not freeze or independently optimize
+the marginal surplus. IX.478's every-positive-temperature negative
+prefix-paid conditional examples therefore remain intact, as do its
+positive full deficits. A failed prefix inequality is not a failed
+full original inequality.
+
+The unrestricted two-CAR-mode cubic inequality for all complex inputs
+at arbitrary separated actual odds remains unresolved here, including
+the unrestricted benchmark $(r,R)=(2,16)$. So do the remaining original
+quantifiers over finite signed-spin systems, exchange signs, mode
+counts, all actual parameters below a finite common cap and exponents
+$1<s<\infty$. The original norm-time statement is unchanged: for
+$1<p\le q<\infty$,
+
+$$
+e^{-2\tau}\le\frac{B_p(\beta)}{B_q(\beta)},\qquad
+B_u(\beta)=\frac{\sinh(\beta/(2u'))}{\sinh(\beta/(2u))},\qquad
+u'=\frac{u}{u-1},\qquad B_u(0)=u-1.
+\tag{479.26}
+$$
+
+Here $r,R$ are thermal root odds, not output norm exponents, and
+$t=|U_{00}|^2$ is a basis parameter, not semigroup time $\tau$.
+A scoped $s=3$ sign theorem does not prove the unrestricted sharp
+norm contraction or resolve Conjecture 3.14. No Lean/kernel run,
+freezing, official acceptance or publication is claimed by this draft.
+
+## 追加锚（本行以下为增补区）

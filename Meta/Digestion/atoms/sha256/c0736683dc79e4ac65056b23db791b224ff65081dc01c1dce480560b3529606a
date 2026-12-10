@@ -1,0 +1,101 @@
+### 479.6. Exact replay evidence, attribution and the remaining original problem
+
+The persistent research directory is
+`/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/jacobi-entropy-q61-wu-20261210/wu`.
+It retains `proof.txt`, `audit-coupled.txt`, `certificate.py`, the accepted
+rectangles in `certificate.json`, `verify-coverage.py`, `replay.py`,
+`audit-coupling.py` and their terminal outputs. In that directory the
+original reproduction commands are
+
+```text
+python3 -B certificate.py
+python3 -B verify-coverage.py
+python3 -B replay.py
+python3 -B audit-coupling.py
+```
+
+The continuum checker and coverage reconstruction use only Python's
+standard library; the two literal-matrix replays additionally use
+SymPy. The supplied construction and all three accompanying jobs ended
+with exit status zero. The present manuscript review independently
+recomputed every one of the 29,621 accepted cells using the retained
+exact checker, reproduced all five lower bounds (479.17), and
+reconstructed the full bisection coverage and its 294 nonphysical
+discards. It also reran both literal-matrix scripts and reproduced the
+saved JSON outputs exactly. The independent mathematical review traced
+the sharp AM–GM criterion, the physical endpoint formulas, the interval
+and Bernstein enclosures, the root perturbation estimate and the
+noncommuting matrix tube. This is ordinary exact-arithmetic and
+analytic evidence, not a Lean/kernel or official acceptance claim.
+
+The audited research bytes have the following SHA-256 values:
+
+```text
+proof.txt          4d4bd3d9d079ee8ab92f68bf6c50000abf0d0e0bedfd8e315533eba0487e27ca
+audit-coupled.txt  69346f28fbef6e0663363cb21e7b1163add07dda72ed0d7fa12e4cfc241d8463
+certificate.py     af45061628c364ae4e1ac54f0b8a337c3a83ba0d91867210a92e4413f534762a
+certificate.json   6ae07411a5a7c5db2517cc017aab2a3ef2a0ea2ec3b7bb19f277fa9fd1991459
+replay.py          969b38a58d2edf8a1182c976a283c4ab6aa4032ab641676bb8ab234ec8a1d7cf
+audit-coupling.py  6559cb8ad7f1207870e636534eaf05bd630f7af3f0535b38417fdb2432a0b450
+```
+
+All Theory reads used `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+At the fixed pin, this IX manuscript has SHA-256
+`c3c4d489ae0a355c9501b90c428dcd4f325b13e28a9f56628148ddce41883e1c`,
+and the rank-two and unequal-temperature volume has SHA-256
+`d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511`.
+Both agree with the supplied research source record. The recorded
+original-source check on 10 December 2026 read the official
+[arXiv abstract](https://arxiv.org/abs/2610.33686) and
+[v1 HTML](https://arxiv.org/html/2610.33686v1); it found only v1,
+submitted 24 October 2026, with unchanged fetched bytes. This manuscript
+review does not claim an additional exhaustive literature search.
+
+Jinsong Wu retains attribution for *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, the
+signed model, the symmetric embedding, Theorem 3.1, Conjecture 3.14,
+and Remark 3.15, equations (3.54)–(3.55). Theorems 479.1–479.3 are
+repo-derived deductions from the supplied proof and independent audit,
+reviewed and transcribed by Codex using the Theory volume template.
+The endpoint sign and signed interpolation are inherited, not claimed
+as new. The finite certificate proves (479.15) only at its fixed
+central roots; the independently varying root box and the full complex
+tube follow from the analytic estimates (479.19)–(479.21).
+
+For the normalized physical density and its own actual marginal
+$\sigma=\operatorname{Tr}_2\rho$, IX.474 and IX.477.10 retain the
+identity
+
+$$
+\Delta_{\rm dens}(\rho)=\delta_A(\sigma)+Q_{\rm cond}(\rho).
+\tag{479.25}
+$$
+
+Theorems 479.2–479.3 prove positivity of the left side. They assert no
+sign for $Q_{\rm cond}$ and do not freeze or independently optimize
+the marginal surplus. IX.478's every-positive-temperature negative
+prefix-paid conditional examples therefore remain intact, as do its
+positive full deficits. A failed prefix inequality is not a failed
+full original inequality.
+
+The unrestricted two-CAR-mode cubic inequality for all complex inputs
+at arbitrary separated actual odds remains unresolved here, including
+the unrestricted benchmark $(r,R)=(2,16)$. So do the remaining original
+quantifiers over finite signed-spin systems, exchange signs, mode
+counts, all actual parameters below a finite common cap and exponents
+$1<s<\infty$. The original norm-time statement is unchanged: for
+$1<p\le q<\infty$,
+
+$$
+e^{-2\tau}\le\frac{B_p(\beta)}{B_q(\beta)},\qquad
+B_u(\beta)=\frac{\sinh(\beta/(2u'))}{\sinh(\beta/(2u))},\qquad
+u'=\frac{u}{u-1},\qquad B_u(0)=u-1.
+\tag{479.26}
+$$
+
+Here $r,R$ are thermal root odds, not output norm exponents, and
+$t=|U_{00}|^2$ is a basis parameter, not semigroup time $\tau$.
+A scoped $s=3$ sign theorem does not prove the unrestricted sharp
+norm contraction or resolve Conjecture 3.14. No Lean/kernel run,
+freezing, official acceptance or publication is claimed by this draft.
+

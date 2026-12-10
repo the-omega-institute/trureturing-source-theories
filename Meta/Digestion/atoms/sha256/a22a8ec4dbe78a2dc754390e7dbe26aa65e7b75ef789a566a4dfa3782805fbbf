@@ -1,0 +1,59 @@
+**Theorem 479.1 (sharp four-endpoint criterion).** Fix $U$, the assigned
+roots and the fields in (479.1). Put
+
+$$
+A=D_{00},\quad B=D_{01},\quad C=D_{10},\quad D_*=D_{11},\qquad
+k=\kappa\mathcal G|d_0f_0|.
+$$
+
+Then the full original deficit is nonnegative for every pair of corner
+angles $w,v\in[0,1]$ and all complex corner phases if and only if
+
+$$
+\boxed{\quad k\le\sqrt{AD_*}+\sqrt{BC}.\quad}
+\tag{479.6}
+$$
+
+A strict failure constructs a negative full original deficit. For
+strictly positive endpoints, the minimum of
+$\Delta(M)/\sqrt{w(1-w)v(1-v)}$ over interior angles and adverse phase is
+$2(\sqrt{AD_*}+\sqrt{BC}-k)$, attained at
+
+$$
+\frac{w}{1-w}=\sqrt{\frac{D_*C}{AB}},\qquad
+\frac{v}{1-v}=\sqrt{\frac{D_*B}{AC}},\qquad
+F=-|d_0f_0|\sqrt{w(1-w)v(1-v)}.
+\tag{479.7}
+$$
+
+*Proof.* Independent corner phases realize the stated adverse value
+without changing $U$, any root or any actual field. For interior angles
+let $s_0=\sqrt{w(1-w)v(1-v)}$ and
+
+$$
+x=\sqrt{\frac{wv}{(1-w)(1-v)}},\qquad
+y_0=\sqrt{\frac{w(1-v)}{(1-w)v}}.
+$$
+
+These positive variables are independent, because
+$w/(1-w)=xy_0$ and $v/(1-v)=x/y_0$. The worst phase in (479.5) gives
+
+$$
+\frac{\Delta(M)}{s_0}=Ax+\frac{D_*}{x}+By_0+\frac{C}{y_0}-2k.
+\tag{479.8}
+$$
+
+Separate AM–GM proves (479.6) and (479.7). Boundary angles follow by
+continuity. If an endpoint vanishes, the corresponding infimum is
+approached as $x$ or $y_0$ tends to zero or infinity; a strict failure
+still yields finite interior witnesses. If $k=0$, nonnegative endpoints
+suffice directly, including scalar blocks and extreme last bases.
+$\square$
+
+For an exact test without square roots set $U_0=AD_*+BC$. If
+$k^2\le U_0$, (479.6) holds automatically. Otherwise it is equivalent to
+$4ABCD_*-(k^2-U_0)^2\ge0$. No failed instance of the full-deficit
+criterion is claimed here. The criterion itself is valid at every
+finite field pair (479.1); the quantitative certificate below has the
+narrower domain explicitly stated there.
+
