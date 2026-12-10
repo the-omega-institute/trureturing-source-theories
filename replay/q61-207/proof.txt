@@ -1,0 +1,72 @@
+Exact Q6.1 reduction throughout the above-angle toll quadrant
+
+Use the literal primitive eleven-edge game, duration-one conventions and
+notation of Theory IV §206 (PR #1182, merge 09c8d757e653656ade1402a163469f97f895b2de).
+Let 0<theta_i<1 and r_i >= theta_i on both axes i=X,Y, with no upper bound
+on the tolls. Every original finite horizon is exactly computable by a finite
+weighted graph, including prescribed Alice and Bob starts and free terminals.
+The value is in Q(sqrt(2)) for field inputs, with a terminating algorithm for
+comparison to a closed threshold. In this quadrant the graph remains finite
+at r_i=theta_i and covers unequal irrational angles.
+
+Write t=theta_i, q=1-t and a=r_i-t>=0. Use local post-return coordinates
+(0,x,y) in [0,1]^2, where x is active and y parked. Remove the constant
+-d/3 from the first physical edge M_i(d). For plus, its literal output row
+is (0, min(1,x+t,y-a), y). R preserves its minimum, and normalization after R
+gives the exact pair map and gain
+
+ y' = max(y,min(1,a)),
+ x' = max(0,min(x+t,y-a)),
+ gain = -t/3 - max(0,a-y).
+
+For minus, the row before R is
+(min(0,x-q), min(x-q,y-1-a), y). Indeed the other term t in the second
+column cannot beat y-1-a<=0. Its second component m is the minimum, and
+y-m>=1. Thus R gives (0,0,1) after normalization, with gain q/3+m.
+These formulas include all ties. In particular every minus resets to the
+axis seed C_i, and a plus with a>=1 also resets to C_i.
+
+It remains to bound the reachable states along words of plus actions with
+a_i<1. Start from any one of the finitely many seed rows. The first run of
+one axis has only finitely many phases. The first application replaces y by
+max(y,a_i). That parked value remains constant, and each subsequent step
+changes x to min(x+t,y-a_i), reaching the cap after at most
+ceil(1/t) further steps. The first step also ensures y>=a_i and x<=y-a_i.
+
+At a switch from i to j the local coordinates exchange x,y. Since x<=y,
+the j-plus cap x-a_j wins over y+theta_j. Its new parked value is
+z=max(x,a_j), and its new active value is exactly z-a_j. The phase is
+therefore already fixed under any further j-plus. At each subsequent
+switch the parked value updates from y to max(y-a_i,a_j), where i is the
+old axis. Two switches from axis i back to i update its parked value by
+
+ y -> max(y-a_i-a_j,a_i).
+
+If a_i+a_j>0 this reaches a_i in finitely many switch pairs. If the sum
+vanishes the map is the identity. Thus from each of the finitely many
+phases before the first switch, the whole subsequent alternation reaches
+only finitely many phases. If at most one axis has a_i<1, there are no
+switches inside these runs. Every other action resets to a finite seed.
+This proves termination of exact forward reachability in all seam cases.
+
+For original starts, Alice at B must take R before a new pair. Alice at A
+with prescribed Bob start begins from the singular row supported at that
+vertex. Keep its first critical edge and first return literal, or take L
+and start at the zero phase. These finitely many initial actions add finite
+initial phase seeds. During any original horizon, every L changes the
+scalar by -1 and resets to zero. Preparation elimination is exact at the
+same horizon by Lemma 206.1. For each finite reachable A phase include each
+critical edge and its actual intermediate normalized B row as a separate
+one-edge transition, and the corresponding R transition. R preserves the
+minimum, so an odd terminal pays exactly the correct one-edge score.
+Add L and the finite initial transients. The weights are actual increments
+of the conditional minimum, so dynamic programming on this weighted graph
+matches the original max-over-walks/min-over-whole-Bob-walks score at every
+horizon. A finite graph maximum cycle mean on the reachable part gives
+the asymptotic value. An attaining cycle means a legal repeated Alice word,
+not a policy conditioned on any realized Bob walk. Arbitrary remainders
+have bounded cost, and L permits padding at A, so the value applies to every
+sufficiently large horizon. All branch comparisons and cycle means are
+exact in Q(sqrt(2)) on the stated inputs. This solves both questions of
+Q6.1 for the above-angle toll quadrant of this family. Other primitive
+graph pairs and the remaining mixed-angle toll domain stay open.

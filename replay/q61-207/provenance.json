@@ -1,0 +1,43 @@
+{
+  "theory_pin": "09c8d757e653656ade1402a163469f97f895b2de",
+  "theory_pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1182",
+  "fixed_manuscript_sha256": "ea5aecd65193077acc379cf91e8d56d051eab0f737c6178d53883d0122c8a7e5",
+  "original_paper": "Meyerovitch and Young, Rationality and computability of the covering radius for sofic shifts",
+  "original_version": "arXiv:2603.21449v1",
+  "original_game": "https://arxiv.org/html/2603.21449v1#S4.E6",
+  "original_question": "https://arxiv.org/html/2603.21449v1#S6.Thmlemma1",
+  "prior_exact_source_artifacts": "https://github.com/the-omega-institute/trureturing-source-theories/blob/09c8d757e653656ade1402a163469f97f895b2de/replay/q61-206/provenance.json",
+  "attribution": "Supplied q61-above-angle proof, no-mixing and finite-alphabet drafts; integrated proof and separate literal-edge verification by this publication owner. Existing section 206 and its cited antecedents retain their original attribution.",
+  "oracle": {
+    "receipt": {
+      "task_id": "44d79013-fa97-4cd0-932d-3844b5a58037",
+      "conversation_id": null,
+      "pool": "chrono-chatgpt-pro-pool",
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro",
+      "chatgpt_url": "https://chatgpt.com/c/6b1b38dd-8f14-83ec-8a20-6fc6d51499d9",
+      "usage_estimated": true
+    },
+    "answer_sha256": "a3a9e3f0f3ac41d5801ffc3420bfdbd11a4b8c0236466bdc042bbc41872e1166",
+    "role": "Pair-level review only; wrong-repository PR lookup and missing full section 206 dependencies resolved by pinned source and direct proof."
+  },
+  "scope": "Finite quotient throughout above-angle tolls; closed no-mixing for one label per orientation; full finite-alphabet quotient with exactly two orientations.",
+  "excluded": "Mixed-reset-axis and mixed-seam-rotation drafts, sub-angle domain, arbitrary primitive graph pairs and general Q6.1/Q6.2.",
+  "validation": {
+    "supplied_replay_output_byte_identical": true,
+    "new_replay": "Independent expanded physical matrices; exact potentials and attainable cycles for 32 fixtures; three multi-label quotient fixtures; all roots and literal horizons.",
+    "kernel": "Ordinary proof and executable exact arithmetic, no Lean or frozen acceptance."
+  },
+  "artifact_sha256": {
+    "audit.txt": "9ce7b3d63515a5c94651852fd417daea64614ea66eece23b5ed13a65be8281c1",
+    "no-mixing.txt": "9b24159e1867e7f5343b3001bc3939e9264a98582e177f63834f1220ef85c9a9",
+    "replay.txt": "3169bb461132b15254ab25d2423a836b99bf76fc9761fa928ecec338d960842b",
+    "independent_replay.py": "c57c91896c60a15681840f5a0f22704a7b4b683ad66e673ed28fe85ac01b2cca",
+    "replay.py": "93c62321da49ea013c788137c4000cc6a9b797b025e8f89ac27be2c82081fd72",
+    "finite-alphabet-extension.txt": "99bf8d7805f184309befe372d1862a75a5bc52e3845854b87ba62b69f16d5380",
+    "independent-review.txt": "aa0c58a54b763fd7bf0c73026f9dd71ffb1f72608b97275fc8cbc22af1d0b076",
+    "proof.txt": "8246f20821d57cb759d7100a9f10c1efcb3d4b976e6084079a445c88d2e3bd2a",
+    "independent-replay.json": "0df46db62a9e480c7b0291d832d49822ae1340b45d25cd236918f7bb0f92e0f4"
+  }
+}

@@ -1,0 +1,71 @@
+Independent mathematical review for Theory IV section 207
+Fixed Theory source: 09c8d757e653656ade1402a163469f97f895b2de.
+The full section 206 was read from that exact Git object before publication
+work, including physical matrices, charged preparations, loop transfer,
+prescribed initial rows and free terminals.
+
+1. Literal pair maps. Expanding the first physical edge gives plus raw row
+(0,min(1,x+t,y-a),y)-t/3. Negative active minimum is -(a-y)_+;
+the physical return gives precisely the floor formula in Lemma 207.1.
+For minus the raw active column m=min(x-q,y-1-a) is minimum, and y-m>=1.
+The actual return therefore produces (m,m,m+1)+q/3. Weak inequalities
+cover cap ties, floor ties, a=0, a=1 and arbitrarily large a.
+
+2. Finite quotient. Reset edges leave only low-plus words to analyze.
+For one angle per axis a switch saturates, and two subsequent switches
+subtract a_X+a_Y until a floor, or are the identity when both excesses
+vanish. The first run and first switch contribute only finitely many seeds.
+For a finite alphabet, same-orientation difference b either resets or
+subtracts one of finitely many positive angles. Positive subtraction runs
+are bounded since 0<=b<=1. Hence possible b are finite. Parked y similarly
+subtracts positive members of this finite set between resets. Their minimum
+is positive whenever the set is nonempty. This proves finite reachability
+without any rational discretization or uniform seam bound.
+
+3. Closed no-mixing. Let w=max(-2,w_X,w_Y) and set c_i=w+t_i/3 for
+low axes, zero for high. All intervening low pluses have centered gain
+<=-c_i. High final resets have nonpositive centered gain. High-to-low
+segments have parked input zero before the low reset. Low-to-low segments
+compare initial k pluses to their own-axis minus: h_i(k)<=(k+1)c_i,
+h_i(k)>=s_i(k)-2/3, h_i(k)>=-2/3. A switched final minus has excess
+<=y-2/3-a_j. Before a floor y<=s_i(k); afterwards y is its own floor
+or zero. Thus the total centered segment is <=c_i-c_j. Endpoint potentials
+telescope, proving the all-word bound; this is not an inference from finite
+fixtures. Pure repeated reset blocks, pure plus and physical L give the
+matching lower value. The ceiling bound preserves negative/zero numerators
+and every comparison tie. The closed formula is only asserted for ONE
+parameter label per orientation.
+
+4. Physical starts and horizons. Conditional rows retain min over the
+whole Bob walk. Every physical critical edge has its own normalized B
+row and scalar minimum increment, followed by actual R with zero increment
+of the minimum. Odd horizons may end at that B node. All nodes are free
+terminals, so a path to a maximum cycle followed by complete and partial
+periods realizes its mean up to bounded error at every sufficiently large
+integer physical horizon. There is no additional periodicity or padding
+assumption. Prescribed singular starts are processed literally; L or RL
+resets to zero. The normalized square row is within one of its minimum,
+which is uniformly preserved under every suffix. This also proves identical
+limiting values for every root. The entrywise preparation replacement is
+exact at the same horizon and initial vertices; only the free final Alice
+vertex can change for a final unmatched preparation. Full alphabet
+preparation fees and actual primitive adjacency are checked in the proof.
+
+5. Oracle. Read the receipt and answer once available. The pair-level
+no-mixing audit agrees, but its external PR lookup used the wrong repository
+and it lacked the supplied full section 206. Its two physical transfer
+questions are resolved directly by items 1 and 4 and the pinned section 206.
+No external-model verdict is used as a proof or accepted source locator.
+
+6. Execution. The supplied 18-fixture exact replay reran with byte-identical
+output and source. The new standard-library replay shares only exact scalar
+arithmetic, independently expands literal matrices and constructs physical
+states. It checks all eight prescribed/free roots, literal finite horizons,
+entrywise preparation elimination, 32 closed-form upper potentials and
+reachable attaining tight cycles, and three finite-alphabet models with
+literal difference maps, exact maximum means and all-start certificates.
+These exact finite checks supplement the preceding mathematical arguments.
+
+Conclusion: PASS for the above-angle finite quotient, two-axis closed
+no-mixing formula, and finite-alphabet quotient with two orientations.
+Mixed-reset-axis and mixed-seam-rotation drafts were not incorporated.

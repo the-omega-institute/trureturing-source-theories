@@ -1,0 +1,39 @@
+### 207.1. Executable verification, provenance and scope
+
+The [supplied pair proof](../../../replay/q61-207/proof.txt),
+[no-mixing proof](../../../replay/q61-207/no-mixing.txt),
+[finite-alphabet proof](../../../replay/q61-207/finite-alphabet-extension.txt),
+[supplied exact replay](../../../replay/q61-207/replay.py) and
+[independent physical-edge replay](../../../replay/q61-207/independent_replay.py)
+are retained with [provenance](../../../replay/q61-207/provenance.json).
+Run both Python scripts with `python3 -B` and assertions enabled from that
+bundle; only the standard library is required. The supplied replay checks
+literal rows, seams, all eight independently prescribed/free start roots,
+whole Bob paths, physical horizons and exact cycle certificates. The new
+replay shares only its exact scalar type and independently expands the
+matrices, constructs reachable physical states, compares literal horizons,
+and certifies the formula on 32 exact fixtures by feasible potentials and
+attaining tight cycles. It also checks multiple-label literal transitions
+and horizons, including zero-excess seams. Finite fixtures supplement the
+universal proofs; they do not establish them.
+
+The supplied Oracle receipt identifies a Pro review of the pair-level
+no-mixing argument. That review lacked the complete §206 dependencies and
+confused PR #1182 with a PR in a different repository. Here the fixed
+Theory SHA, original §206 text and actual physical-edge transfer were
+checked directly. No theorem relies on the Oracle's external locator or
+its conditional verdict. The root's earlier 32 independent literal
+cycle-mean comparisons are additional evidence; the newly executed
+32-fixture certificates above are separately reproducible.
+
+The manuscript's existing min-plus framework, §206.1's exact preparation
+elimination and §206.2's loop/start transfer are antecedents. The supplied
+research drafts originate the above-angle finite quotient, two-axis
+reset-segment no-mixing proof and finite-alphabet extension; this append
+provides their full integrated proof and independent replay. These are
+repository-derived results, with no exhaustive external novelty claim.
+No Lean/kernel or frozen acceptance is asserted. The region containing
+an axis with $r_i<t_i$, arbitrary primitive graph pairs, and general Q6.1
+and Q6.2 remain open here. The separate mixed-reset-axis and
+mixed-seam-rotation drafts are outside this append.
+

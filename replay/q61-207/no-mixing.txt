@@ -1,0 +1,69 @@
+Closed no-mixing formula on the two-axis above-angle quadrant
+
+Beyond the finite quotient in proof.txt, the value is the maximum of two
+explicit single-axis values and the physical loop value. This result uses
+one angle per orientation. Let t_i=theta_i, q_i=1-t_i and a_i=r_i-t_i>=0.
+Call the axis low when a_i<1 and high when a_i>=1. In pair-time units set
+  for high i: w_i=1-a_i-t_i/3;
+  for low i:  s_i(k)=min(k t_i,1-a_i),
+              h_i(k)=1/3-max(q_i-s_i(k),a_i),
+              w_i=-t_i/3+max(0,max_{0<=k<=ceil((1-a_i)/t_i)} h_i(k)/(k+1)).
+Then V=(1/2)max(-2,w_X,w_Y) in the actual eleven-edge game, from every
+specified start. These are finite exact field comparisons even at ties.
+
+To verify the one-axis values, use the pair maps in proof.txt. When i is
+high, every action resets to C_i and the plus self-loop has score w_i.
+A minus scores lower by 2/3. When i is low, a minus resets to C_i. At C_i
+the next k successive plus signs produce x=s_i(k), y=1 and gain -k t_i/3.
+The following minus has gain -t_i/3+h_i(k). For plus only, the limiting
+pair gain is -t_i/3. Once s_i(k) reaches its cap, the numerator h_i(k)
+is constant and no longer increases the maximized positive ratio.
+All proposed lower values are realized by actual words. A start can
+reach C_i after a single minus from any square row. For a free terminal,
+Lemma 206.2 supplies both bounded transients and the loop competitor.
+
+Let w=max(-2,w_X,w_Y). For a low axis put c_i=w+t_i/3>=0. For a high axis
+put c_i=0. Center each pair gain by w. Mark every minus and every high
+plus as a reset. Each segment from the seed C_i immediately after one
+reset through the next reset ending at C_j has centered score <=c_i-c_j.
+
+If the final reset is high, its gain is at most w, since the local parked
+value is <=1 and a high plus has gain w_j+y-1. A high minus is at least
+2/3 worse. All intervening actions are low plus signs, with nonpositive
+centered gains. Thus the segment bound holds. If the initial seed is
+high and the final reset low, any intervening low plus immediately has
+parked input zero and lands at a saturated low phase with parked a_j
+and active zero. Only that low axis is available between resets. If
+there are no intervening actions, the final low minus also reads parked
+value zero. In each case the low minus has centered gain at most -c_j-2/3.
+
+For two low endpoint axes, start with k plus signs on i before any
+orientation change. Their total centered gain is -kc_i. Set x=s_i(k).
+The unmixed comparison word ending immediately with i-minus costs
+-(k+1)c_i+h_i(k)<=0. Its excess term satisfies h_i(k)>=x-2/3, since
+a_i<=1-x and q_i-x<=1-x. Also h_i(k)>=-2/3.
+
+If there is a plus switch before the final minus, the first one reads
+parked x and produces a saturated phase. Before reaching any floor
+a_l, the parked coordinate at all later switched phases is at most x.
+When a floor is reached, active becomes zero and every later switch
+lands at its new floor. Subsequent same-axis plus signs leave these
+saturated phases fixed. The final low minus on any axis j has excess,
+above -t_j/3, at most y_j-2/3-a_j. If no floor occurred, y_j<=x
+after the first plus switch. If a floor occurred, y_j=a_j for the same
+orientation and y_j=0 for the opposite one. Therefore the final excess
+is at most h_i(k). If the only switch is at the final minus itself,
+it reads y_j=x and the same bound holds. When there is no switch at
+all the claim follows directly from the one-axis comparison word.
+All intervening noninitial plus gains are nonpositive after centering.
+Consequently a switched segment has centered gain at most
+-k c_i - c_j + h_i(k) <= c_i-c_j, as asserted.
+
+Summing over consecutive reset segments telescopes. A prefix before
+the first reset, or a tail after the last reset, contains only low
+plus signs apart from at most one marked action, so each costs at most
+a bounded positive constant after centering. Thus every critical word
+has gain at most length-in-pairs times w plus a bounded transient.
+When w=-2 the L loop gives physical rate -1. Otherwise an attaining
+single-axis word gives w/2. The exact physical horizon quotient still
+allows axis switches and is supplied separately by proof.txt.

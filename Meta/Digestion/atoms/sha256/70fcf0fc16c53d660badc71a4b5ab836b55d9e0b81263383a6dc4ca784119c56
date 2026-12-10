@@ -1,0 +1,82 @@
+**Theorem 207.2 (Finite physical quotient at every above-angle toll).**
+For the two-axis game, the optimized original eleven-edge score at every
+finite physical horizon is computed by a finite weighted graph, with exact
+initial states for all prescribed/free starts and every state an allowed
+terminal. At field inputs the graph is constructible in finite time, its
+maximum reachable cycle mean is the original limiting value in $K$, and
+comparison of that value with any supplied closed threshold in $K$
+terminates, including equality.
+
+**Proof.** Work first at Alice $A$ immediately after a return. Include zero
+and the finitely many square phases obtained by literally processing the
+first critical-return pair from each singular Bob start at $A$, and the
+first $R$ from each Bob start at $B$. By (206.3) all these phases lie in
+$[0,1]^2$. Minus and high-plus actions reset to one of the two seeds, so
+only consecutive low-plus actions ($a_i<1$) require a finiteness proof.
+
+For one low axis the first plus sets $y$ to $\max(y,a_i)$ and ensures
+$0\le x\le y-a_i$. Thereafter $y$ is fixed and
+$x\mapsto\min(x+t_i,y-a_i)$ reaches its cap in at most
+$\lceil1/t_i\rceil$ further steps. Thus there are finitely many phases
+before the first switch, including runs of arbitrary length.
+At a switch from $i$ to $j$, the local coordinates exchange. Since the old
+$x\le y$, the term $x-a_j$ beats $y+t_j$ in the new active cap. Writing
+$z=\max(x,a_j)$, the switched phase has new active $z-a_j$ and parked $z$.
+It is fixed under further $j$-plus actions. After this first switch every
+phase is saturated in this sense, and two switches from $i$ back to $i$
+update the parked value by
+
+$$
+y\longmapsto\max(y-a_i-a_j,a_i).
+\tag{207.2}
+$$
+If $a_i+a_j>0$, repeated switch pairs reach $a_i$ after finitely many
+steps. If $a_i+a_j=0$, the map is the identity. Each of the finitely many
+pre-switch phases therefore has a finite continuation set. If fewer than
+two axes are low, no alternation of low axes occurs. This proves finite
+forward reachability from the finite seed set, including all seams.
+
+For each reachable square phase put a node at Alice $A$. Keep each critical
+edge as ONE edge to its actual normalized intermediate row at Alice $B$;
+keep the subsequent $R$ as ONE edge back to $A$. The edge weights are
+increments of the row minimum. Retain $L$ with weight $-1$ to the zero
+phase. Add the singular initial states and their literal first actions;
+a start at $B$ has its literal initial $R$. A free Bob start is the zero
+row, while a prescribed start $h$ is the row zero at $h$ and $+\infty$
+elsewhere. A free Alice start takes the maximum over $A,B$ roots.
+
+Splitting Bob's complete walk at its last edge proves the conditional-row
+recursion (206.2). Normalization commutes with scalar shifts, so induction
+on physical time identifies each graph path weight with the minimum over
+all compatible whole Bob walks for that fixed Alice word. Maximizing graph
+path weights therefore gives the core optimum at exactly the same horizon.
+Every node is a terminal: an unmatched critical edge pays its literal
+one-edge minimum, unchanged by a hypothetical return. No realized Bob walk
+is observed when selecting the Alice word.
+
+Lemma 206.1 gives exact same-horizon equality with the eleven-edge game:
+a charged preparation and $R$ are entrywise dominated by $LL$, and a last
+unmatched preparation by $L$. The fee is $10$, exceeding
+$3+\max_i(1-t_i)/3$; duration and initial vertices are preserved and the
+changed final Alice vertex is free. Singular Bob starts respect entrywise
+order. Thus the quotient computes optimized scores, without claiming that
+all preparation-reachable physical rows themselves are finite.
+
+For a finite weighted graph, deleting cycles bounds every length-$n$ path
+by $n\lambda+O(1)$, where $\lambda$ is the maximum mean of its reachable
+cycles. A path to an attaining cycle followed by repetitions and a partial
+last repetition gives $n\lambda-O(1)$ at EVERY sufficiently large $n$,
+since every node is a legal free terminal. Thus no congruence of physical
+horizons is omitted. Lemma 206.2, or its explicit $L$ and $RL$ resets and
+bounded square-row discrepancy, gives the same limiting value from each
+of the prescribed roots. An attaining graph cycle is a legal repeated
+Alice word. Its partial periods and the finite initial word have bounded
+cost; no feedback strategy is used.
+
+At field inputs every normalized coordinate and weight stays in $K$.
+Exact forward reachability terminates by the proof above. Maximum cycle
+mean algorithms, or enumeration of finitely many simple cycles, use only
+field operations, comparisons and division by positive integers. Hence the
+mean belongs to $K$ and every closed threshold comparison is decidable.
+$\square$
+
