@@ -1,0 +1,67 @@
+**Theorem 1127.2 (Strict coherent advantage and exact reverse simulation exponent).** Let $r_{N,b,a}^{\rm coh}$ test $\rho_{b,a}^{\otimes N}$ against $Y_{b,a}^{\otimes N}$, and let $r_{N,b,a}^{\rm flag}$ be the optimal error after completely reading each environment flag, including arbitrary collective retained measurements. Set
+
+$$
+q_a^{\rm coh}=q(R_a,S_a),\qquad q_a^{\rm flag}=q(U_a,S_a).
+$$
+
+Then $0<q_a^{\rm coh}<q_a^{\rm flag}<1$. For every $b\to0$, $Nb\to\infty$,
+
+$$
+\frac{-\log r_{N,b,a}^{\alpha}}{Nb}\longrightarrow1-q_a^{\alpha}
+\qquad(\alpha\in\{\mathrm{coh},\mathrm{flag}\}).
+\tag{1127.6}
+$$
+
+Let $\mathsf E_{N,b,a}=(\rho_{b,a}^{\otimes N},Y_{b,a}^{\otimes N})$, let $\mathsf F_{N,b,a}$ be its fully flag-read experiment, and define the reverse deficiency by
+
+$$
+\delta_{N,b,a}=\inf_{\Lambda\ {\rm CPTP}}
+\max_{i=0,1}\frac12\|\Lambda(F_i)-E_i\|_1.
+$$
+
+The forward deficiency is zero, and the finite bounds and reverse exponent are
+
+$$
+\begin{gathered}
+r_{N,b,a}^{\rm flag}-r_{N,b,a}^{\rm coh}
+\le\delta_{N,b,a}\le2r_{N,b,a}^{\rm flag},\\
+\lim\frac{-\log\delta_{N,b,a}}{Nb}=1-q_a^{\rm flag},\qquad
+\lim\frac{-\log\delta_{N,b,a}}{N\Delta_{b,a}}
+=\frac{1-q_a^{\rm flag}}{L_a}.
+\end{gathered}
+\tag{1127.7}
+$$
+
+A common physical test-and-prepare channel attains this exponent. These bounds identify the asymptotic exponent, not the exact finite optimal deficiency.
+
+*Proof.* Each $S_a$ is faithful and flag block diagonal. Its three block traces are exactly $3/8,1/3,7/24$: the diagonal entries are those of $S_*$ because $Q,Q_j$ are diagonal and $P_a$ has unchanged diagonal. Thus $S_a\ne U_a$, whose block traces are all $1/3$.
+
+For $0<s<1$, the positive-matrix resolvent formula gives
+
+$$
+U_a^s-\Pi(R_a^s)
+=\frac{\sin\pi s}{\pi}\int_0^\infty t^s
+\left[\Pi((R_a+tI)^{-1})-(U_a+tI)^{-1}\right]dt.
+\tag{1127.8}
+$$
+
+The integral converges. In each flag block, the compressed inverse is the inverse Schur complement and dominates the inverse of the diagonal block. The integrand is therefore positive semidefinite. Since $R_a$ has a nonzero off-diagonal flag block, at least one Schur correction is nonzero for every $t>0$. Hence (1127.8) is nonzero. Pairing with the faithful flag-diagonal $S_a^{1-s}$ proves
+
+$$
+\operatorname{Tr}R_a^sS_a^{1-s}
+<\operatorname{Tr}U_a^sS_a^{1-s}\qquad(0<s<1).
+\tag{1127.9}
+$$
+
+The faithful distinct pair $U_a,S_a$ has endpoint coefficients one and an interior coefficient less than one, so a minimizing $s$ is interior. Evaluating (1127.9) there proves the strict Chernoff comparison. At $a=0$ it is also visible explicitly:
+
+$$
+\operatorname{Tr}R_*^sS_*^{1-s}
+=\left[\frac13(5/12)^s+\frac23(1/24)^s\right]\sum_i(S_*)_{ii}^{1-s}
+<(1/6)^s\sum_i(S_*)_{ii}^{1-s},
+$$
+
+by strict scalar Jensen. Proposition 1127.1 now proves (1127.6) and $r^{\rm coh}/r^{\rm flag}\to0$ exponentially at speed $Nb$.
+
+Actual flag pinching gives zero forward deficiency. Pull the optimal coherent binary effect back through any proposed reverse channel. Each conditional error changes by at most its corresponding half trace distance, so $r^{\rm flag}\le r^{\rm coh}+\max_i\|\Lambda(F_i)-E_i\|_1/2$. This proves the lower bound in (1127.7), even for channels mixing count patterns. For the upper bound perform the flag experiment's optimal equal-prior test and prepare the corresponding actual coherent $N$-copy hypothesis. Its two conditional test errors $e_i$ obey $\max_i e_i\le2r^{\rm flag}$. The prepared output under label $i$ is $(1-e_i)E_i+e_iE_{1-i}$, with half trace error at most $e_i$. This is one CPTP channel for both labels, acting on the whole readout output. Together with the lower bound and $r^{\rm coh}/r^{\rm flag}\to0$, it proves the exponent for both the optimum and this channel. Finally use the unchanged identity $N\Delta_{b,a}=NbL_a$. The coherent and flag testing rates at that same loss scale are respectively $(1-q_a^{\rm coh})/L_a$ and $(1-q_a^{\rm flag})/L_a$. $\square$
+

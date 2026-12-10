@@ -1,0 +1,53 @@
+**Proposition 1127.3 (Exact cubic and first small-count penalty).** For $d>0$ let $\ell(d)$ be the unique positive root of
+
+$$
+z^3-(d^2+3/64)z-1/256=0.
+\tag{1127.10}
+$$
+
+On the unperturbed marks,
+
+$$
+n_1:=\|R_*-S_*\|_1=2[\ell(1/24)+\ell(1/12)]>1,\qquad
+m_1:=\|U_*-S_*\|_1=1/4.
+\tag{1127.11}
+$$
+
+For the Poisson risk penalty $G_a(\lambda)$ of Proposition 1125.3 and its modified marks,
+
+$$
+\begin{gathered}
+G_0(\lambda)\ge\frac{n_1-1/4}{4}\lambda e^{-\lambda},\qquad
+G_0(\lambda)=\frac{n_1-1/4}{4}\lambda+O(\lambda^2),\\
+\frac{n_1-1/4}{4}>\frac3{16},\qquad
+G_{1/16}(\lambda)\ge\frac{n_1-1/2}{4}\lambda e^{-\lambda}
+>\frac18\lambda e^{-\lambda}\quad(\lambda>0).
+\end{gathered}
+\tag{1127.12}
+$$
+
+*Proof.* Reorder the six coordinates into $(0,3,4)$ and $(1,2,5)$ and rephase the second group by $\operatorname{diag}(1,1,-1)$. Then $R_*-S_*$ is the direct sum of two real symmetric blocks with off-diagonal entries $1/8$ and diagonals $(d,0,-d)$, up to reversal, for $d=1/24,1/12$. Each has trace zero, squared trace $2d^2+6/64$ and determinant $1/256$. Its characteristic polynomial is (1127.10); explicitly these are $z^3-7z/144-1/256$ and $z^3-31z/576-1/256$. Hermiticity, positive determinant and zero trace imply exactly one positive eigenvalue and two negative ones. Thus each block has trace norm twice its positive root. The polynomial at $z=1/4$ is $-d^2/4<0$, so each positive root exceeds $1/4$. This proves (1127.11).
+
+For every $k$, pinching gives $n_k\ge m_k$, so retaining only the $k=1$ term in the exact Poisson penalty of (1125.27) proves the first lower bound. The bounded conditional penalties and the $k\ge2$ probability $O(\lambda^2)$ give its exact derivative at zero. Also $\|R_a-R_*\|_1=a$, $\|U_a-U_*\|_1=a$, and $\|S_a-S_*\|_1\le a$ by trace contraction of the actual rare recovery map. Hence
+
+$$
+\|R_a-S_a\|_1-\|U_a-S_a\|_1\ge n_1-1/4-4a.
+$$
+
+Set $a=1/16$ and again retain the one-count term. At fixed original loss budget $N\Delta_{b,a}\to\Lambda$, the intensity in these formulas is $\lambda=\Lambda/L_a$, using the full coherent loss. $\square$
+
+### Explicit separation of the two growing-count exponents
+
+At $a=0$, each diagonal overlap $U_i^sS_i^{1-s}$ is at least $\min\{U_i,S_i\}$. Consequently $q_0^{\rm flag}\ge1-\|U-S\|_1/2=7/8$. Evaluate the coherent coefficient at $s=1/2$ and use $\sum_i\sqrt{S_i}\le\sqrt6$. This gives
+$$
+q_0^{\rm coh}\le\frac{1+\sqrt{5/2}}3<\frac78 .
+$$
+
+The last comparison follows from $5/2<(13/8)^2$. Thus the explicit positive gap $7/8-(1+\sqrt{5/2})/3$ bounds the rate improvement from below in units of $Nb$. Divide by $L_{a=0}=D(R_*\Vert\Sigma)-D(P\Vert Q)$ for the genuine loss scale.
+
+### Attribution and scope for §1127
+
+The common-core count reduction is Theory XII Proposition 933.2, with antecedents in I §69 and V §386. Strict noncommuting Poisson risk gaps and small-intensity derivatives already occur in V §387, and testing lower bounds for reverse simulation in V §388. The two-sided deficiency argument and exact large-intensity reverse exponents already occur for different physical families in III §§249–250 and VIII §§648–649. Their intensity exponents follow a fixed-intensity physical limit. Here the exact binomial identity proves the simultaneous limit for every $b\to0$, $Nb\to\infty$ on the specific matched NPT family of §1125, with fixed marks and the original physical loss. The exact rare-block cubic supplies its sharper small-count coefficient. These are repository-derived applications, with no general-method or literature-priority claim.
+
+The quantum Chernoff input is the standard finite-dimensional theorem of [Audenaert et al., quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027) and [Nussbaum–Szkoła, quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), already used in XIX §1098. Local library overlap includes `FiniteDeficiencyRiskTransfer` for classical bounded-loss risk transport; that result does not supply the quantum asymptotics proved here. This append follows independent direct proof review and exact $6\times6$ matrix and $3\times3$ polynomial replay. It asserts an unrestricted common CPTP reverse simulation exponent for this binary family; it makes no claim of exact finite optimal deficiency, an environment-only decoder, or a global Petz coefficient.
+
