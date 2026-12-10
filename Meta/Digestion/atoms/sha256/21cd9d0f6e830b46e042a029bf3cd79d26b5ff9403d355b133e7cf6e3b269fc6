@@ -1,0 +1,136 @@
+### 20.6. Seven physical branches and the matching upper bound
+
+Choose a maximizer $q_j^\dagger$ of the joint function $F_j$ and prescribe $x_j=\sqrt{q_j^\dagger}$ on every acquired fast run. The uniform gap $d_j-c_j\ge k_*$ and bound $F_j(q)-c_j\le Kq$ ensure $q_j^\dagger\ge q_*>0$. The actual fixed-action likelihood increments are independent and identically distributed under each arm, with (20.7) at rate $d_j$.
+
+First calibrate both exact fast mean exposures to $(v,v)$, where $v=v_j(u)$. The proof of Theorem 19.1 applies to this fixed-action experiment with $c_j$ replaced by $d_j$. To spell out the calibration, let $t=t_{d,j}(u)$, $\lambda=\lambda_j(u)$, and $D_0=-\mathbb E_0X$, $D_1=\mathbb E_1X$. For any finite-armwise-mean rule in this iid experiment, its exact terminal likelihood satisfies
+
+$$
+\mathbb E_{\mathrm{mix}}H(|\Lambda|)
+=\frac{D_0m_0+D_1m_1}{2w},\qquad
+D_h=d_jw/2+O(w^2).
+$$
+
+The scalar function $q_0(t')+(2\lambda/d_j)H(t')$ has derivative zero at $t$. Consequently every actual likelihood exit from $(-a,b)$ with $(a,b)=(t,t)+O_U(A)$ has
+
+$$
+r_{a,b}+\frac\lambda2(m_{a,b,0}+m_{a,b,1})
+=f_{d,j}(v)+\lambda v+O_U(w).
+\tag{20.25}
+$$
+
+This uses smooth fit and bounded overshoot, not neglect of overshoot. The exact physical mean vector is $M_d(a,b)+O_U(A)$, where
+
+$$
+\begin{aligned}
+e_0&=\frac{e^a-1}{e^{a+b}-1},\qquad
+e_1=\frac{e^b-1}{e^{a+b}-1},\\
+M_{d,0}(a,b)&=\frac2{d_j}[a-(a+b)e_0],\\
+M_{d,1}(a,b)&=\frac2{d_j}[b-(a+b)e_1].
+\end{aligned}
+$$
+
+At $(t,t)$ it equals $(v,v)$. Its Jacobian is
+
+$$
+J_d=\frac1{d_j}
+\begin{pmatrix}
+H'(t)+z_t&H'(t)-z_t\\
+H'(t)-z_t&H'(t)+z_t
+\end{pmatrix},\qquad z_t=1-t/\sinh t>0.
+\tag{20.26}
+$$
+
+The eigenvalues $2H'(t)/d_j$ and $2z_t/d_j$ are uniformly bounded away from zero. For $\varepsilon\in\{-1,1\}^2$, take four threshold pairs
+
+$$
+(a_\varepsilon,b_\varepsilon)=(t,t)+TAJ_d^{-1}\varepsilon.
+$$
+
+Their exact mean displacements from $(v,v)$ are $TA\varepsilon+e_\varepsilon$, with $\|e_\varepsilon\|_\infty\le K_0A+K_1T^2A^2$ uniformly. Choose $T=4(K_0+1)$ once, and then $j_0$ so that $K_1T^2A\le1$. With $\rho=T-K_0-1>0$, the support-function argument in (19.8) puts $[-\rho A,\rho A]^2$ inside their exact convex hull. Common nonnegative seed weights $\theta_\varepsilon$ therefore make both means exactly $v$. They depend on the two known physical laws, not on which unknown arm is true. Mixing (20.25) gives
+
+$$
+m_{\mathrm{fast},0}=m_{\mathrm{fast},1}=v,
+\qquad r_{\mathrm{fast}}=f_{d,j}(v)+O_U(w).
+\tag{20.27}
+$$
+
+Each exit has finite armwise mean at most $K_U/w$ by the truncated signed-drift argument. Its positive thresholds stay bounded away from zero and $|X|\le K_XA$, so every path takes at least $k_1/A$ runs. Hence $Q\ge k_2/A$. Each kick ignores its current first window, so the fresh physical $Z$ is standard normal and independent of the past before its run. The nonnegative physical martingale $\exp(-W_n/4+Q_n/8)$ and Fatou at the actual likelihood stop imply, for the four-exit mixture as well,
+
+$$
+1-e^{-k_3/A}\le p_h:=\mathbb P_h(W_{\mathrm{fast}}>0)\le1,
+\qquad h=0,1.
+\tag{20.28}
+$$
+
+No Gaussian stopped-work law has been used.
+
+For the two correction branches fix $V_*>0$, $a_*>0$ and an allowed nonzero $x_*$. Acquire $N=\lfloor V_*/w\rfloor$ actual passive runs. On the completed-prefix event $B_+=\{a_*<\Lambda_N<2a_*\}$, respectively $B_-=\{-2a_*<\Lambda_N<-a_*\}$, purchase one additional run, apply the prescribed kick $x_*$ ignoring its first window, and stop; otherwise stop at $N$. Each branch's infinite schedule is zero through $N$, $x_*$ at $N+1$, and zero thereafter. Only acquisition is adaptive. Their exact chance vectors are
+
+$$
+\begin{aligned}
+\mathbf v_+=(a_+,b_+)&=\Phi(|x_*|/2)(\mathbb P_0(B_+),\mathbb P_1(B_+)),\\
+\mathbf v_-=(a_-,b_-)&=\Phi(|x_*|/2)(\mathbb P_0(B_-),\mathbb P_1(B_-)),\\
+\mathbb E_h(w\tau_\pm)&=w[N+\mathbb P_h(B_\pm)]\le V_*+w.
+\end{aligned}
+\tag{20.29}
+$$
+
+The normal factor is exact for this one fresh kick. Likelihood tilting and the deterministic-prefix physical CLT, as proved in (15.21) and (18.27), give $b_+>a_+>0$, $a_->b_->0$, and a uniform nondegenerate chance cone with $(1,1)$ strictly in its interior. No physical arm-reflection symmetry is assumed. In particular, after enlarging the row threshold, $D_{\mathrm{cone}}=b_+a_--a_+b_-$ is bounded below by a fixed positive constant and the interior margin can be chosen uniformly.
+
+Assign total fast mass $\beta=\alpha(1-A^3)$ and put $z_h=\alpha-\beta p_h$. Equation (20.28) gives, uniformly over arbitrary positive $\alpha$,
+
+$$
+\frac{(z_0,z_1)}{\alpha A^3}
+=(1,1)+O(e^{-k_3/A}/A^3).
+$$
+
+Use the exact correction masses
+
+$$
+r_+=\frac{a_-z_1-b_-z_0}{D_{\mathrm{cone}}},
+\qquad
+r_-=\frac{b_+z_0-a_+z_1}{D_{\mathrm{cone}}}.
+\tag{20.30}
+$$
+
+The uniform cone margin makes these nonnegative for all sufficiently large $j$, and $r_++r_-=O_U(\alpha A^3)$. They solve
+
+$$
+\beta(p_0,p_1)+r_+\mathbf v_++r_-\mathbf v_-=(\alpha,\alpha)
+\tag{20.31}
+$$
+
+under the two original physical laws. This changes only the numerical reserve mass from the earlier $\alpha(1-A)$ construction; it does not change the work event.
+
+Let $m_\pm=\max_{h=0,1}\mathbb E_h(w\tau_\pm)$ be the exact maximum correction means, and define
+
+$$
+\pi=1-\beta-r_+-r_->0,
+\qquad
+u_{\mathrm{phys}}=\frac{U-\beta v-r_+m_+-r_-m_-}{\pi}.
+\tag{20.32}
+$$
+
+From (20.4), (20.27) and (20.30), $u_{\mathrm{phys}}-u=O_U(\alpha A^3)$; it stays positive in the same fixed exposure neighborhood. On the final passive branch use a policy feasible at both caps $u_{\mathrm{phys}}$ with risk approaching $R_j(u_{\mathrm{phys}})$. For each original arm the total scaled mean is at most
+
+$$
+\pi u_{\mathrm{phys}}+\beta v+r_+m_++r_-m_-=U.
+$$
+
+Passive work is identically zero, so (20.31) enforces both actual chance equalities exactly. All seven top-level branches have finite mean separately under both arms. Their schedules are seed prescribed, and the seed is disclosed to the decoder.
+
+The passive infimum need not be attained. If desired it can be approached by finite-horizon policies with finite seed support: truncate an integrable passive policy, so its means decrease and its risk converges; approximate its seed mixture in the risk and two finite mean coordinates by a finite mixture; then use an arbitrarily small $\tau=0$ seed mass to remove any cap excess. The risk still converges to the same infimum. This approximation of a feasible passive branch neither restricts the original classes to bounded horizons nor adds physical charged branches.
+
+By §19 the exact passive value is uniformly Lipschitz on this neighborhood. Correction risks are at most $1/2$ with their Bayes decoders. Letting the passive approximation error vanish, the mixture risk is at most
+
+$$
+\begin{aligned}
+\pi R_j(u_{\mathrm{phys}})+\beta r_{\mathrm{fast}}+(r_++r_-)/2
+&\le(1-\alpha)R_j(u)+\alpha f_{d,j}(v)+K_U\alpha w\\
+&=B_j(U,\alpha)+K_U\alpha w.
+\end{aligned}
+\tag{20.33}
+$$
+
+This proves the upper half of (20.5) in $\mathcal I_j^{=}$. Its construction is feasible in every other class. The converse (20.24) applies to every class, and the inclusions $\mathcal F_j\le\mathcal I_j$ and $\mathcal F_j^{=}\le\mathcal I_j^{=}$ prove (20.6), enlarging $K_U$ once if necessary. This completes the proof of Theorem 20.1. $\square$
+

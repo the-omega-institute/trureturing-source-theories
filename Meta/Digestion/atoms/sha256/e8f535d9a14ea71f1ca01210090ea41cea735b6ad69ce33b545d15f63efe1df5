@@ -1,0 +1,67 @@
+**Corollary 20.2 (Microscopic no-feedback window).** For every positive sequence $\alpha_j\to0$ satisfying
+
+$$
+A_j^2\log(1/A_j)=o(\alpha_j),
+\tag{20.34}
+$$
+
+both actual feedback gaps obey
+
+$$
+\mathcal I_j(U,\alpha_j)-\mathcal F_j(U,\alpha_j)=o(\alpha_j^2),
+\qquad
+\mathcal I_j^{=}(U,\alpha_j)-\mathcal F_j^{=}(U,\alpha_j)=o(\alpha_j^2).
+\tag{20.35}
+$$
+
+This includes $\alpha_j\sim kA_j$ for every fixed $k>0$, every power $\alpha_j=A_j^r$ with $0<r<2$, and the portion of $\alpha_j=O(A_j)$ with $A_j^2\log(1/A_j)\ll\alpha_j$. At $\alpha=kA_j$, the common-envelope error in (20.6) is $O_U(A_j^3\log(1/A_j))=o(\alpha^2)$.
+
+**Proof.** Divide either gap bound in (20.6) by $\alpha_j^2$. The result is at most $K_UA_j^2L_{A_j}/\alpha_j$, which tends to zero under (20.34). For $\alpha_j\sim kA_j$ it is $O_U(A_j\log(1/A_j))$, and for $\alpha_j=A_j^r$ it is $O_U(A_j^{2-r}\log(1/A_j))$. $\square$
+
+These compare unrestricted and seed-prescribed optimal values, including both exact-chance classes, rather than merely two selected policies or activation/unsigned-charge surrogates. They exclude a positive quadratic feedback coefficient in the stated window. They do not identify a common quadratic correction to the passive-centered value.
+
+To isolate that remaining question, set
+
+$$
+e_j(s)=R_j(s)-f_{c,j}(s),\qquad
+G_j=f_{c,j}(U)-(1-\alpha)f_{c,j}(u)-\alpha f_{d,j}(v_j(u)).
+$$
+
+Theorem 19.1 gives
+
+$$
+|e_j(s)|\le K_UA_j^2,
+\qquad |e_j(t)-e_j(s)|\le K_UA_j|t-s|.
+\tag{20.36}
+$$
+
+The exact centering identity is
+
+$$
+R_j(U)-B_j=G_j+e_j(U)-e_j(u)+\alpha e_j(u).
+\tag{20.37}
+$$
+
+The smooth calculation (18.31) gives
+
+$$
+G_j=\alpha C_j(U)-\alpha^2D_j(U)+O_U(\alpha^3),
+\qquad D_j(U)=\frac12 f_{c,j}''(U)[U-v_j(U)]^2\ge0.
+$$
+
+It is strictly positive when $U\ne v_j(U)$; no positivity at a possible degeneracy is presumed. Combining (20.6), (20.36) and (20.37) proves, uniformly for all four classes,
+
+$$
+\begin{aligned}
+R_j(U)-\mathcal V_j(U,\alpha)
+={}&\alpha C_j(U)-\alpha^2D_j(U)\\
+&+e_j(U)-e_j(u)
++O_U(\alpha^3+\alpha A_j^2L_{A_j}).
+\end{aligned}
+\tag{20.38}
+$$
+
+When $\alpha_j\sim kA_j$, both displayed remainder terms are $o(\alpha_j^2)$, but the common passive secant $e_j(U)-e_j(u)$ is bounded only by $O_U(\alpha_jA_j)=O_U(\alpha_j^2)$. Its normalized value or sign is not asserted. An actual passive-value derivative estimate or smooth asymptotic expansion would be needed to eliminate it. Thus (20.38) does not extend the old smooth-coefficient quadratic formula throughout $\alpha=O(A_j)$; it identifies the obstruction as passive and common to all four classes. No physical renewal law has been posited to remove it.
+
+The inner feedback scale $\alpha=O(A_j^2\log(1/A_j))$ remains unresolved, as do sharpness of the logarithm and any positive feedback lower bound. Replacing finite-row $C_j,D_j$ by limiting coefficients introduces the separate inherited Pell error $O_U(\alpha E_j)$ with $E_j=L^{-2j}$, as in (18.35)–(18.37). It cannot be absorbed into $A_j$ or $w_j$; any limiting-coefficient quadratic assertion additionally requires $E_j=o(\alpha_j)$. The exact-rate envelope and gap claims (20.4)–(20.6), (20.34)–(20.35) need no such assumption and no comparison between $\alpha_j$ and the first-window decoupling error.
+

@@ -1739,3 +1739,569 @@ The result is `repo-derived`. Its physical inputs are the [likelihood and Fourie
 The §18 notes on the physical observation boundary, exact chance correction, finite-mean stopping, and the separate Pell error remain inherited. The earlier positivity witness for $D(1/2)$ also remains inherited. The new argument proves neither a positive feedback gap nor optimality of the remaining $O_U(\alpha A_j)$ order, and it adds no equality requirement on the original mean caps. It leaves the other model extensions listed in §18.2 outside its scope.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 20. Exact-price cancellation and a microscopic no-feedback window
+
+This section continues [§19 at Theory pin `5dda60f4b1f048bcf32158c1260d9bce641bd496`](https://github.com/the-omega-institute/trureturing-source-theories/blob/5dda60f4b1f048bcf32158c1260d9bce641bd496/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md#19-smooth-fit-passive-calibration-and-the-larger-quadratic-window). The estimates (19.1)–(19.2), exact duality (19.10), and exact passive splice (19.13) remain inputs. We sharpen the common exact-passive envelope and both feedback gaps from $O_U(\alpha A_j)$ to $O_U(\alpha A_j^2[1+\log(1/A_j)])$. This resolves the feedback part of the residual in (19.22) when $A_j^2\log(1/A_j)=o(\alpha_j)$, including $\alpha_j\sim kA_j$ for fixed $k>0$. A common passive secant remains explicit; the argument does not identify its quadratic limit. Existing manuscript bytes and earlier statements are left unchanged.
+
+### 20.1. Physical constraints, exact finite rates and the repriced envelope
+
+Retain exactly the parameters in (18.1), the two finite harmonics in (18.3), and the physical classes in (18.2). In particular, with $L=1+\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$, $\kappa=(2\sqrt2)^2\log2/(gL)$, $B=3.27$, $b=B^2/(L\log2)$ and $K_j=\kappa L^{-2j}$, put
+
+$$
+\begin{aligned}
+A&=A_j=e^{-g\mu j/2},\qquad w=A^2,\qquad L_A=1+\log(1/A),\\
+(-L)^j(n_k-m_kL)&=L^k,\qquad k=0,-1,\\
+\eta_{j,k}&=e^{-gK_jm_kn_k},\qquad
+\omega_{j,k}=2\pi\sqrt{K_j}|n_k|,\\
+F_j(q)&=2\sum_{k=0,-1}
+[1+\eta_{j,k}^2-2\eta_{j,k}\cos(\omega_{j,k}\sqrt q)],\\
+c_j&=F_j(0),\qquad d_j=\max_{0\le q\le b}F_j(q).
+\end{aligned}
+\tag{20.1}
+$$
+
+One physical charge $q=x^2$ enters both harmonics. No limiting rate replaces $c_j$ or $d_j$. Uniformly for large $j$, there are fixed positive constants such that $c_*\le c_j<d_j\le d_*$, $d_j-c_j\ge k_*$ and $F_j(q)-c_j\le Kq$.
+
+For each original arm $h=0,1$, every admissible policy satisfies
+
+$$
+\begin{aligned}
+\mathbb E_h(w\tau)&\le U,\qquad \mathbb E_h\tau<\infty,\\
+\mathbb P_h(W>0)&\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\end{aligned}
+\tag{20.2}
+$$
+
+A superscript $=$ imposes both actual chance equalities, leaving both mean exposure constraints as inequalities. The unknown arm is fixed with equal prior; purchased runs are fresh physical preparations under it. Both arms execute each impulse before the boundary rule; arm $0$ resets the shifted momentum and arm $1$ continues it. Reset energy is outside this impulse account. Momentum and realized work are latent, all later negative work and signed cancellations are retained, and the available data are wrapped positions, seed and acquired length. Purchase precedes the fresh run; a purchased run's kick may use its actual first window; stopping follows completed runs and allows $\tau=0$. In $\mathcal I_j$, the seed prescribes the whole infinite action schedule, while acquisition and decoding remain adaptive. There is no deterministic run cap or exponential stopping-moment requirement.
+
+Use $H(t)=t\tanh(t/2)$, $q_0(t)=(1+e^t)^{-1}$ and $f_a(s)=q_0(H^{-1}(as/2))$. As in (18.4)–(18.5), let
+
+$$
+\begin{aligned}
+\ell&=H^{-1}(c_js/2),\qquad
+\lambda_j(s)=\frac{c_j}{4(\ell+\sinh\ell)},\\
+t_{d,j}(s)+\sinh t_{d,j}(s)&=\frac{d_j}{4\lambda_j(s)},\qquad
+v_j(s)=\frac{2H(t_{d,j}(s))}{d_j},\\
+C_j(s)&=f_{c,j}(s)+\lambda_j(s)s
+-f_{d,j}(v_j(s))-\lambda_j(s)v_j(s).
+\end{aligned}
+\tag{20.3}
+$$
+
+Here $R_j(s)=R_j(s,s)$ is the exact physical passive two-cap value. For fixed $U>0$, define the nearby solution and envelope by
+
+$$
+\begin{aligned}
+(1-\alpha)u+\alpha v_j(u)&=U,\qquad u=u_j(U,\alpha),\\
+B_j(U,\alpha)&=(1-\alpha)R_j(u)+\alpha f_{d,j}(v_j(u)).
+\end{aligned}
+\tag{20.4}
+$$
+
+The implicit function theorem applies uniformly on a fixed compact positive exposure neighborhood: the derivative in $u$ is $1+O_U(\alpha)$. Choose $\alpha_0>0$ and a uniform row threshold so that every $u$ stays in the smaller interval of Theorem 19.1. All constants below are independent of $j$, $0<\alpha\le\alpha_0$, the reference exposure in that interval, the exact supporting subgradient and the policy or beneficial intervention history. They may depend on $U$ and on the fixed physical and correction parameters. Thresholds, rates and prices lie in fixed compact positive sets; a single choice of the smooth cutoff below suffices for all of them.
+
+**Theorem 20.1 (Exact-passive common envelope).** There are $j_0$, $\alpha_0>0$ and $K_U<\infty$ such that, for every $j\ge j_0$ and $0<\alpha\le\alpha_0$, simultaneously for $\mathcal V_j\in\{\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}\}$,
+
+$$
+B_j-K_U\alpha A_j^2L_{A_j}
+\le\mathcal V_j(U,\alpha)
+\le B_j+K_U\alpha A_j^2.
+\tag{20.5}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+0\le\mathcal I_j-\mathcal F_j&\le K_U\alpha A_j^2L_{A_j},\\
+0\le\mathcal I_j^{=}-\mathcal F_j^{=}&\le K_U\alpha A_j^2L_{A_j},\\
+R_j(U)-\mathcal V_j(U,\alpha)
+&=R_j(U)-B_j(U,\alpha)+O_U(\alpha A_j^2L_{A_j}).
+\end{aligned}
+\tag{20.6}
+$$
+
+The upper construction has seven top-level physical seed branches: four calibrated constant-maximizing-kick exits, two actual passive-prefix single-kick chance corrections, and one passive branch approaching its exact infimum. Each branch has finite mean separately under each arm. The construction belongs to $\mathcal I_j^{=}$ and solves both actual chance equalities exactly. There is no row-dependent lower bound on $\alpha$ in (20.5).
+
+### 20.2. Signed posterior moments and boundary-valid curvature comparison
+
+We first prove the sharper verification input used in the converse. Let $X$ be the exact observable one-run log-likelihood increment from the normalized wrapped density (15.7), at the actual chosen action. The strong conditional moment input (8.3), conditional on the past and the current first window, is
+
+$$
+\begin{aligned}
+|X|&\le K A,\\
+\mathbb E_hX&=(2h-1)wF_j(x^2)/2+O(w^2),\\
+\mathbb E_hX^2&=wF_j(x^2)+O(w^2),\\
+\mathbb E_hX^3&=O(w^2),\qquad
+\mathbb E_h|X|^4=O(w^2).
+\end{aligned}
+\tag{20.7}
+$$
+
+These retain the exact finite rates. The cubic cancellation comes from the exact-tie square-lattice Fourier shells, as in the discussion after (19.3). It is a signed third-moment assertion; replacing it with the absolute cubic estimate $O(wA)$ loses the improvement.
+
+At interim posterior $p$, let $D=\operatorname{logistic}(\operatorname{logit}p+X)-p$ and $z(p)=p^2(1-p)^2$. The first window has a common law and adds no likelihood. Exact posterior martingality and Taylor expansion of the logistic function, whose fixed-order derivatives are uniformly bounded, give
+
+$$
+\begin{aligned}
+\mathbb E_{\mathrm{mix}}D&=0,\qquad |D|\le KA,\\
+\mathbb E_{\mathrm{mix}}D^2&=z(p)wF_j(x^2)+O(w^2),\\
+\mathbb E_{\mathrm{mix}}D^3&=O(w^2),\qquad
+\mathbb E_{\mathrm{mix}}D^4=O(w^2).
+\end{aligned}
+\tag{20.8}
+$$
+
+For example, $D^2=z(p)X^2+p(1-p)\operatorname{logistic}''(\operatorname{logit}p)X^3+O(X^4)$ and $D^3=p^3(1-p)^3X^3+O(X^4)$. First apply (20.7) under each arm and then average with the true interim posterior weights. Endpoint values follow by continuity; all error bounds are uniform in $p$ and the interim history.
+
+Suppose $k(p)>0$ is affine and uniformly bounded above and below. Let $\phi$ be a concave $C^1$ stopping potential with absolutely continuous derivative, equal to $g_0(p)=\min(p,1-p)$ outside its compact continuation interval, and satisfying $\phi''=-2k/(az)$ inside. Choose a fixed smooth cutoff $0\le\chi\le1$, equal to one on all continuation intervals considered here and supported in $(0,1)$. Set
+
+$$
+G(p)=16+\chi(p)[1/z(p)-16],\qquad G(0)=G(1)=16,
+\qquad V''(p)=-2k(p)G(p)/a.
+$$
+
+The function $G$ is smooth and bounded, $G\ge0$, and $zG\le1$. The residual $\phi-V$ is convex: its almost-everywhere second derivative is zero in continuation and nonnegative outside. Smooth fit excludes derivative atoms. Jensen's inequality therefore gives the exact comparison
+
+$$
+\mathbb E_{\mathrm{mix}}[\phi(p+D)-\phi(p)]
+\ge\mathbb E_{\mathrm{mix}}[V(p+D)-V(p)].
+$$
+
+Taylor-expand the smooth $V$ through degree three. Its fourth derivative is uniformly bounded. Equation (20.8) yields
+
+$$
+\mathbb E_{\mathrm{mix}}\Delta\phi
+\ge-\frac{k(p)}aG(p)z(p)wF_j(x^2)-Kw^2
+\ge-\frac{k(p)}a wF_j(x^2)-Kw^2.
+\tag{20.9}
+$$
+
+This holds through crossings of either free boundary. It neither smooths the physical stopping rule nor assumes any boundary-occupation estimate.
+
+### 20.3. Asymmetric potentials at the exact two supporting prices
+
+Fix a reference $s$ and any $(-\mu_0,-\mu_1)\in\partial R_j(s,s)$. By (19.1) and (19.10),
+
+$$
+\begin{aligned}
+S&=\mu_0+\mu_1,\qquad \mu_h>0,\qquad
+|2\mu_h-\lambda_j(s)|\le K_UA,\\
+\inf_{\mathrm{passive}}[r+\mu_0m_0+\mu_1m_1]
+&=R_j(s)+sS,\qquad m_h=\mathbb E_h(w\tau).
+\end{aligned}
+\tag{20.10}
+$$
+
+Put $k(p)=2[(1-p)\mu_0+p\mu_1]$. For every $a\in[c_j,d_j]$, define local endpoints $l_a<1/2<r_a$ by
+
+$$
+\int_{l_a}^{r_a}\frac{k(p)}{z(p)}\,dp=a,
+\qquad
+\int_{l_a}^{r_a}\frac{p\,k(p)}{z(p)}\,dp=\frac a2.
+\tag{20.11}
+$$
+
+At symmetric prices $\mu_0=\mu_1=\lambda/2$, where $\lambda=\lambda_j(s)$, these endpoints are $l_a=q_0(t_a)$ and $r_a=1-l_a$, with $t_a+\sinh t_a=a/(4\lambda)$. For $Q(p)=k(p)/z(p)$, the endpoint Jacobian is
+
+$$
+\begin{pmatrix}-Q(l)&Q(r)\\-lQ(l)&rQ(r)\end{pmatrix},
+\qquad \det=-(r-l)Q(l)Q(r)\ne0.
+\tag{20.12}
+$$
+
+The implicit function theorem and compactness give smooth endpoints with uniformly bounded fixed-order derivatives on one fixed neighborhood of the entire symmetric parameter set, uniformly for $a\in[c_j,d_j]$. Define
+
+$$
+\phi_a^\mu(p)=
+\begin{cases}
+p-\dfrac2a\displaystyle\int_{l_a}^{p}(p-t)\dfrac{k(t)}{z(t)}\,dt,
+&l_a\le p\le r_a,\\
+g_0(p),&p\notin[l_a,r_a].
+\end{cases}
+\tag{20.13}
+$$
+
+The two endpoint equations give matching values and derivatives at $r_a$; matching at $l_a$ is immediate. Thus $\phi_a^\mu$ is concave, $C^1$, uniformly $C^{1,1}$, and at most $g_0$, with curvature $-2k/(az)$ in continuation.
+
+Differentiating (20.11) at fixed $\mu$ gives
+
+$$
+l_a'=\frac{1/2-r_a}{(r_a-l_a)Q(l_a)}<0,
+\qquad
+r_a'=\frac{1/2-l_a}{(r_a-l_a)Q(r_a)}>0.
+$$
+
+Hence the $d_j$ continuation interval strictly contains the $c_j$ interval. The difference $\Delta_\mu=\phi_{c_j}^\mu-\phi_{d_j}^\mu$ is nonnegative, rises on the left strip and falls on the right strip. In the $c_j$ interval,
+
+$$
+\Delta_\mu''(p)
+=-\frac{2k(p)}{z(p)}\left(\frac1{c_j}-\frac1{d_j}\right)
+\le-k_\Delta<0.
+$$
+
+There is a unique maximizer $p_*$, equal to $1/2$ at symmetric prices. Smooth dependence and uniform strict concavity give
+
+$$
+\begin{aligned}
+|p_*-1/2|&\le K_U|\mu_1-\mu_0|,\\
+0\le C(\mu)-\Delta_\mu(1/2)&\le K_U|\mu_1-\mu_0|^2\le K_Uw,
+\qquad C(\mu)=\max_p\Delta_\mu(p).
+\end{aligned}
+\tag{20.14}
+$$
+
+These are statements about explicit comparison potentials, not replacements of the physical observation kernel by a diffusion.
+
+### 20.4. The exact passive priced marker to order $w$
+
+Let $V_\mu(p)$ be the exact physical passive Lagrange value at prior $p$, over rules of finite mean under each arm, with per-run posterior price $wk(p)$. Its prior-$p$ objective is the terminal Bayes loss plus $2(1-p)\mu_0\mathbb E_0(w\tau)+2p\mu_1\mathbb E_1(w\tau)$. In particular,
+
+$$
+V_\mu(1/2)=R_j(s)+sS.
+$$
+
+For an already purchased first window $t$, omit its sunk price and put $e_\mu(p,t)=\mathbb E_{\mathrm{passive}}[V_\mu(p'_0)\mid p,Y_1=t]$. We claim
+
+$$
+|V_\mu(p)-\phi_{c_j}^\mu(p)|\le K_Uw,
+\qquad
+|e_\mu(p,t)-\phi_{c_j}^\mu(p)|\le K_Uw
+\tag{20.15}
+$$
+
+uniformly in $p,t$ and all the exact prices in (20.10).
+
+For the lower bound, sum (20.9) for $x=0$ through the rule truncated at $n$. Terminal $g_0$ dominates $\phi_{c_j}^\mu$. Bounded potentials and finite means justify passage to the actual stop. Near-minimizers may be restricted to total priced cost at most $g_0(p)+\varepsilon\le1$, since immediate stopping is admissible. Nonnegative terminal risk and $k\ge k_{\min}>0$ then give $\mathbb E_{\mathrm{mix}}(w\tau)\le1/k_{\min}$. The accumulated defect $Kw^2\mathbb E_{\mathrm{mix}}\tau$ is $O_U(w)$. No restriction is imposed on other admissible policies.
+
+For the upper bound, stop the actual passive posterior upon exit from $(l_{c_j},r_{c_j})$, immediately if already outside. Extend the continuation formula smoothly to a fixed compact neighborhood of this interval. Before exit, (20.8) and the exact continuation curvature imply
+
+$$
+wk(p)+\mathbb E_{\mathrm{mix}}\Delta\phi_{\mathrm{ext}}=O_U(w^2).
+\tag{20.16}
+$$
+
+This physical exit has $\mathbb E_h\tau\le K_U/w$ separately for both arms. Indeed, the signed log-likelihood drift is $c_jw/2+O(w^2)>0$, and the stopped signed log odds are bounded above by a fixed threshold span plus $K_XA$. Truncated Wald summation bounds $\mathbb E_h(\tau\wedge n)$ uniformly and then gives the finite mean. Its posterior overshoot is at most $K_UA$; smooth fit gives $|g_0(p_\tau)-\phi_{\mathrm{ext}}(p_\tau)|\le K_UA^2$. Summing (20.16) proves the upper bound, uniformly even when the start approaches a boundary.
+
+Finally, the derivative of $\phi_{c_j}^\mu$ is uniformly Lipschitz. Conditional on the purchased first window, $\mathbb E(p'_0-p)=0$ and $\mathbb E(p'_0-p)^2=O(w)$. Thus $\mathbb E\phi_{c_j}^\mu(p'_0)=\phi_{c_j}^\mu(p)+O_U(w)$, proving the interim assertion in (20.15). No equilibrium excess distribution, renewal limit or differentiability of a physical overshoot law has been assumed.
+
+### 20.5. Price sensitivity and exact cancellation in the converse
+
+At $\mu^*=(\lambda/2,\lambda/2)$, $\lambda=\lambda_j(s)$, the central potential values are
+
+$$
+\phi_{c_j}^{\mu^*}(1/2)=f_{c,j}(s)+\lambda s,
+\qquad
+\phi_{d_j}^{\mu^*}(1/2)=f_{d,j}(v_j(s))+\lambda v_j(s).
+$$
+
+Each partial derivative in $\mu_0,\mu_1$ of the first value is $s$, and of the second is $v_j(s)$. To see this, reflection equates the partial derivatives at symmetric prices. On the symmetric path the value at rate $a$ is
+
+$$
+J_a(\lambda)=q_0(t_a)+\frac{2\lambda}{a}H(t_a),
+\qquad t_a+\sinh t_a=\frac a{4\lambda}.
+$$
+
+Threshold stationarity cancels the $t_a$ derivative, so $J_a'(\lambda)=2H(t_a)/a$. Differentiation on this path is $(\partial_{\mu_0}+\partial_{\mu_1})/2$, proving the assertions. Uniform Taylor expansion, (20.10) and (20.14) yield
+
+$$
+C(\mu)=C_j(s)+(s-v_j(s))[S-\lambda_j(s)]+O_U(w).
+\tag{20.17}
+$$
+
+The linear price term is essential. We neither strengthen $S-\lambda=O_U(A)$ nor assume differentiability of $R_j$ or physical arm-reflection symmetry.
+
+Use the exact first-intervention splice (19.13). At the first proposed nonzero kick, the history $\xi$ contains seed, passive prefix, purchased first window and posterior. Let $N$ count remaining acquired runs including the current one, and let $D_\xi$ be the exact interim passive marker minus the proposed continuation's expected terminal Bayes loss and future running prices. Both omit the already sunk current acquisition price. Then
+
+$$
+r+\mu_0\mathbb E_0(w\tau)+\mu_1\mathbb E_1(w\tau)
+\ge R_j(s)+sS
+-\mathbb E_{\mathrm{mix}}[\mathbf1_{\{\text{first intervention},D_\xi>0\}}D_\xi].
+\tag{20.18}
+$$
+
+The inherited conditional physical arguments (18.18)–(18.20), recalled in (19.14)–(19.15), give on $D_\xi>0$
+
+$$
+\begin{aligned}
+\mathbb E_\xi(wN)&\le K_*,\qquad
+r_\xi:=\mathbb P_\xi(W>0)\ge r_*>0,\\
+\mathbb P_\xi(Q>H_0)&\le r_\xi+e^{-H_0/8}+\delta_j\mathbb E_\xi N,
+\qquad Q=\sum x_i^2,\\
+\delta_j&=16e^{-g(\mathfrak s_j-K_j)/2},\qquad
+\mathfrak s_j=j[L^{2j+3}+L^{-2j-3}].
+\end{aligned}
+\tag{20.19}
+$$
+
+These bounds concern the original conditional physical law. For the positive lower bound, condition on a finite transcript and the arm: latent momentum has a normalized product tilt of standard Gaussians, with factors $1+O(A)$ and reciprocal product moment at most $e^{CwN}$. The fixed first-window marginal cancels. Under the reference product, $W$ is $N(Q,4Q)$ and $Q>0$, so its positive-work probability is at least $1/2$. Cauchy–Schwarz and then Jensen with the finite-mean bound give $r_*>0$. This does not assert a Gaussian law for actual stopped work. The charge-tail coupling changes only first-window dependence and retains the normalized physical second-window kernel. Its mismatch probability is at most $\delta_j\mathbb E_\xi N$; on matched paths momenta, actions and all signed work terms coincide. A nonnegative auxiliary work martingale, truncation and Fatou prove the tail bound even when auxiliary paths do not stop. No exponential stopping moment is required.
+
+Apply (20.9) to the actual controlled posterior. Since $c_j\le F_j(x^2)\le d_j$ and $F_j(x^2)-c_j\le Kx^2$,
+
+$$
+\begin{aligned}
+wk(p)+\mathbb E\Delta\phi_{d_j}^\mu&\ge-K_Uw^2,\\
+wk(p)+\mathbb E\Delta\phi_{c_j}^\mu&\ge-K_Uw(w+x^2).
+\end{aligned}
+\tag{20.20}
+$$
+
+Switch from $\phi_{c_j}^\mu$ to $\phi_{d_j}^\mu$ just before the first proposed charge that would make $Q$ exceed $H_0$. There is at most one switch, with loss at most $C(\mu)$ on $\{Q>H_0\}$; charge assigned to the $c_j$ potential is at most $H_0$ pathwise. Summing through the actual remaining stop accumulates at most $K_U[w\mathbb E_\xi(wN)+wH_0]$ in defects. The sunk current price is $O_U(w)$, and (20.15) costs $O_U(w)$. Bounded potentials and finite means justify all truncation limits. Equations (20.19)–(20.20) imply
+
+$$
+D_\xi\le C(\mu)r_\xi
++K_U[w+wH_0+e^{-H_0/8}+\delta_j/w].
+\tag{20.21}
+$$
+
+Choose $H_0=16\log(1/A)\ge1$. Then $e^{-H_0/8}=w$ and $\delta_j/w=o(A^m)$ for every fixed $m>0$. With $r_\xi\ge r_*$,
+
+$$
+D_\xi\le[C(\mu)+K_UwL_A]r_\xi.
+$$
+
+Before this unique intervention all work is zero. Thus the average of $r_\xi$ over its beneficial histories is at most $[\mathbb P_0(W>0)+\mathbb P_1(W>0)]/2\le\alpha$, with every later signed cancellation included in final $W$. Insert this bound in (20.18), then use both separate mean caps and $\mu_h\ge0$:
+
+$$
+r\ge R_j(s)+(s-U)S-\alpha C(\mu)-K_U\alpha wL_A.
+\tag{20.22}
+$$
+
+Take $s=u$ from (20.4). Its exact exposure identity gives $u-U=\alpha[u-v_j(u)]$. Keeping the linear term of (20.17) produces the exact cancellation
+
+$$
+(u-U)S-\alpha(u-v_j(u))(S-\lambda_j(u))
+=\alpha(u-v_j(u))\lambda_j(u).
+\tag{20.23}
+$$
+
+Substitute (20.3) into (20.22):
+
+$$
+\begin{aligned}
+r&\ge R_j(u)-\alpha f_{c,j}(u)
++\alpha f_{d,j}(v_j(u))-K_U\alpha wL_A\\
+&\ge B_j(U,\alpha)-K_U\alpha wL_A.
+\end{aligned}
+\tag{20.24}
+$$
+
+Only in the final line do we use $|R_j(u)-f_{c,j}(u)|\le K_Uw$, already multiplied by $\alpha$. No unmultiplied passive-baseline error enters, even for arbitrarily small positive $\alpha\ll w$. This is the lower half of Theorem 20.1 for every class.
+
+### 20.6. Seven physical branches and the matching upper bound
+
+Choose a maximizer $q_j^\dagger$ of the joint function $F_j$ and prescribe $x_j=\sqrt{q_j^\dagger}$ on every acquired fast run. The uniform gap $d_j-c_j\ge k_*$ and bound $F_j(q)-c_j\le Kq$ ensure $q_j^\dagger\ge q_*>0$. The actual fixed-action likelihood increments are independent and identically distributed under each arm, with (20.7) at rate $d_j$.
+
+First calibrate both exact fast mean exposures to $(v,v)$, where $v=v_j(u)$. The proof of Theorem 19.1 applies to this fixed-action experiment with $c_j$ replaced by $d_j$. To spell out the calibration, let $t=t_{d,j}(u)$, $\lambda=\lambda_j(u)$, and $D_0=-\mathbb E_0X$, $D_1=\mathbb E_1X$. For any finite-armwise-mean rule in this iid experiment, its exact terminal likelihood satisfies
+
+$$
+\mathbb E_{\mathrm{mix}}H(|\Lambda|)
+=\frac{D_0m_0+D_1m_1}{2w},\qquad
+D_h=d_jw/2+O(w^2).
+$$
+
+The scalar function $q_0(t')+(2\lambda/d_j)H(t')$ has derivative zero at $t$. Consequently every actual likelihood exit from $(-a,b)$ with $(a,b)=(t,t)+O_U(A)$ has
+
+$$
+r_{a,b}+\frac\lambda2(m_{a,b,0}+m_{a,b,1})
+=f_{d,j}(v)+\lambda v+O_U(w).
+\tag{20.25}
+$$
+
+This uses smooth fit and bounded overshoot, not neglect of overshoot. The exact physical mean vector is $M_d(a,b)+O_U(A)$, where
+
+$$
+\begin{aligned}
+e_0&=\frac{e^a-1}{e^{a+b}-1},\qquad
+e_1=\frac{e^b-1}{e^{a+b}-1},\\
+M_{d,0}(a,b)&=\frac2{d_j}[a-(a+b)e_0],\\
+M_{d,1}(a,b)&=\frac2{d_j}[b-(a+b)e_1].
+\end{aligned}
+$$
+
+At $(t,t)$ it equals $(v,v)$. Its Jacobian is
+
+$$
+J_d=\frac1{d_j}
+\begin{pmatrix}
+H'(t)+z_t&H'(t)-z_t\\
+H'(t)-z_t&H'(t)+z_t
+\end{pmatrix},\qquad z_t=1-t/\sinh t>0.
+\tag{20.26}
+$$
+
+The eigenvalues $2H'(t)/d_j$ and $2z_t/d_j$ are uniformly bounded away from zero. For $\varepsilon\in\{-1,1\}^2$, take four threshold pairs
+
+$$
+(a_\varepsilon,b_\varepsilon)=(t,t)+TAJ_d^{-1}\varepsilon.
+$$
+
+Their exact mean displacements from $(v,v)$ are $TA\varepsilon+e_\varepsilon$, with $\|e_\varepsilon\|_\infty\le K_0A+K_1T^2A^2$ uniformly. Choose $T=4(K_0+1)$ once, and then $j_0$ so that $K_1T^2A\le1$. With $\rho=T-K_0-1>0$, the support-function argument in (19.8) puts $[-\rho A,\rho A]^2$ inside their exact convex hull. Common nonnegative seed weights $\theta_\varepsilon$ therefore make both means exactly $v$. They depend on the two known physical laws, not on which unknown arm is true. Mixing (20.25) gives
+
+$$
+m_{\mathrm{fast},0}=m_{\mathrm{fast},1}=v,
+\qquad r_{\mathrm{fast}}=f_{d,j}(v)+O_U(w).
+\tag{20.27}
+$$
+
+Each exit has finite armwise mean at most $K_U/w$ by the truncated signed-drift argument. Its positive thresholds stay bounded away from zero and $|X|\le K_XA$, so every path takes at least $k_1/A$ runs. Hence $Q\ge k_2/A$. Each kick ignores its current first window, so the fresh physical $Z$ is standard normal and independent of the past before its run. The nonnegative physical martingale $\exp(-W_n/4+Q_n/8)$ and Fatou at the actual likelihood stop imply, for the four-exit mixture as well,
+
+$$
+1-e^{-k_3/A}\le p_h:=\mathbb P_h(W_{\mathrm{fast}}>0)\le1,
+\qquad h=0,1.
+\tag{20.28}
+$$
+
+No Gaussian stopped-work law has been used.
+
+For the two correction branches fix $V_*>0$, $a_*>0$ and an allowed nonzero $x_*$. Acquire $N=\lfloor V_*/w\rfloor$ actual passive runs. On the completed-prefix event $B_+=\{a_*<\Lambda_N<2a_*\}$, respectively $B_-=\{-2a_*<\Lambda_N<-a_*\}$, purchase one additional run, apply the prescribed kick $x_*$ ignoring its first window, and stop; otherwise stop at $N$. Each branch's infinite schedule is zero through $N$, $x_*$ at $N+1$, and zero thereafter. Only acquisition is adaptive. Their exact chance vectors are
+
+$$
+\begin{aligned}
+\mathbf v_+=(a_+,b_+)&=\Phi(|x_*|/2)(\mathbb P_0(B_+),\mathbb P_1(B_+)),\\
+\mathbf v_-=(a_-,b_-)&=\Phi(|x_*|/2)(\mathbb P_0(B_-),\mathbb P_1(B_-)),\\
+\mathbb E_h(w\tau_\pm)&=w[N+\mathbb P_h(B_\pm)]\le V_*+w.
+\end{aligned}
+\tag{20.29}
+$$
+
+The normal factor is exact for this one fresh kick. Likelihood tilting and the deterministic-prefix physical CLT, as proved in (15.21) and (18.27), give $b_+>a_+>0$, $a_->b_->0$, and a uniform nondegenerate chance cone with $(1,1)$ strictly in its interior. No physical arm-reflection symmetry is assumed. In particular, after enlarging the row threshold, $D_{\mathrm{cone}}=b_+a_--a_+b_-$ is bounded below by a fixed positive constant and the interior margin can be chosen uniformly.
+
+Assign total fast mass $\beta=\alpha(1-A^3)$ and put $z_h=\alpha-\beta p_h$. Equation (20.28) gives, uniformly over arbitrary positive $\alpha$,
+
+$$
+\frac{(z_0,z_1)}{\alpha A^3}
+=(1,1)+O(e^{-k_3/A}/A^3).
+$$
+
+Use the exact correction masses
+
+$$
+r_+=\frac{a_-z_1-b_-z_0}{D_{\mathrm{cone}}},
+\qquad
+r_-=\frac{b_+z_0-a_+z_1}{D_{\mathrm{cone}}}.
+\tag{20.30}
+$$
+
+The uniform cone margin makes these nonnegative for all sufficiently large $j$, and $r_++r_-=O_U(\alpha A^3)$. They solve
+
+$$
+\beta(p_0,p_1)+r_+\mathbf v_++r_-\mathbf v_-=(\alpha,\alpha)
+\tag{20.31}
+$$
+
+under the two original physical laws. This changes only the numerical reserve mass from the earlier $\alpha(1-A)$ construction; it does not change the work event.
+
+Let $m_\pm=\max_{h=0,1}\mathbb E_h(w\tau_\pm)$ be the exact maximum correction means, and define
+
+$$
+\pi=1-\beta-r_+-r_->0,
+\qquad
+u_{\mathrm{phys}}=\frac{U-\beta v-r_+m_+-r_-m_-}{\pi}.
+\tag{20.32}
+$$
+
+From (20.4), (20.27) and (20.30), $u_{\mathrm{phys}}-u=O_U(\alpha A^3)$; it stays positive in the same fixed exposure neighborhood. On the final passive branch use a policy feasible at both caps $u_{\mathrm{phys}}$ with risk approaching $R_j(u_{\mathrm{phys}})$. For each original arm the total scaled mean is at most
+
+$$
+\pi u_{\mathrm{phys}}+\beta v+r_+m_++r_-m_-=U.
+$$
+
+Passive work is identically zero, so (20.31) enforces both actual chance equalities exactly. All seven top-level branches have finite mean separately under both arms. Their schedules are seed prescribed, and the seed is disclosed to the decoder.
+
+The passive infimum need not be attained. If desired it can be approached by finite-horizon policies with finite seed support: truncate an integrable passive policy, so its means decrease and its risk converges; approximate its seed mixture in the risk and two finite mean coordinates by a finite mixture; then use an arbitrarily small $\tau=0$ seed mass to remove any cap excess. The risk still converges to the same infimum. This approximation of a feasible passive branch neither restricts the original classes to bounded horizons nor adds physical charged branches.
+
+By §19 the exact passive value is uniformly Lipschitz on this neighborhood. Correction risks are at most $1/2$ with their Bayes decoders. Letting the passive approximation error vanish, the mixture risk is at most
+
+$$
+\begin{aligned}
+\pi R_j(u_{\mathrm{phys}})+\beta r_{\mathrm{fast}}+(r_++r_-)/2
+&\le(1-\alpha)R_j(u)+\alpha f_{d,j}(v)+K_U\alpha w\\
+&=B_j(U,\alpha)+K_U\alpha w.
+\end{aligned}
+\tag{20.33}
+$$
+
+This proves the upper half of (20.5) in $\mathcal I_j^{=}$. Its construction is feasible in every other class. The converse (20.24) applies to every class, and the inclusions $\mathcal F_j\le\mathcal I_j$ and $\mathcal F_j^{=}\le\mathcal I_j^{=}$ prove (20.6), enlarging $K_U$ once if necessary. This completes the proof of Theorem 20.1. $\square$
+
+### 20.7. Vanishing quadratic feedback and the residual common passive secant
+
+**Corollary 20.2 (Microscopic no-feedback window).** For every positive sequence $\alpha_j\to0$ satisfying
+
+$$
+A_j^2\log(1/A_j)=o(\alpha_j),
+\tag{20.34}
+$$
+
+both actual feedback gaps obey
+
+$$
+\mathcal I_j(U,\alpha_j)-\mathcal F_j(U,\alpha_j)=o(\alpha_j^2),
+\qquad
+\mathcal I_j^{=}(U,\alpha_j)-\mathcal F_j^{=}(U,\alpha_j)=o(\alpha_j^2).
+\tag{20.35}
+$$
+
+This includes $\alpha_j\sim kA_j$ for every fixed $k>0$, every power $\alpha_j=A_j^r$ with $0<r<2$, and the portion of $\alpha_j=O(A_j)$ with $A_j^2\log(1/A_j)\ll\alpha_j$. At $\alpha=kA_j$, the common-envelope error in (20.6) is $O_U(A_j^3\log(1/A_j))=o(\alpha^2)$.
+
+**Proof.** Divide either gap bound in (20.6) by $\alpha_j^2$. The result is at most $K_UA_j^2L_{A_j}/\alpha_j$, which tends to zero under (20.34). For $\alpha_j\sim kA_j$ it is $O_U(A_j\log(1/A_j))$, and for $\alpha_j=A_j^r$ it is $O_U(A_j^{2-r}\log(1/A_j))$. $\square$
+
+These compare unrestricted and seed-prescribed optimal values, including both exact-chance classes, rather than merely two selected policies or activation/unsigned-charge surrogates. They exclude a positive quadratic feedback coefficient in the stated window. They do not identify a common quadratic correction to the passive-centered value.
+
+To isolate that remaining question, set
+
+$$
+e_j(s)=R_j(s)-f_{c,j}(s),\qquad
+G_j=f_{c,j}(U)-(1-\alpha)f_{c,j}(u)-\alpha f_{d,j}(v_j(u)).
+$$
+
+Theorem 19.1 gives
+
+$$
+|e_j(s)|\le K_UA_j^2,
+\qquad |e_j(t)-e_j(s)|\le K_UA_j|t-s|.
+\tag{20.36}
+$$
+
+The exact centering identity is
+
+$$
+R_j(U)-B_j=G_j+e_j(U)-e_j(u)+\alpha e_j(u).
+\tag{20.37}
+$$
+
+The smooth calculation (18.31) gives
+
+$$
+G_j=\alpha C_j(U)-\alpha^2D_j(U)+O_U(\alpha^3),
+\qquad D_j(U)=\frac12 f_{c,j}''(U)[U-v_j(U)]^2\ge0.
+$$
+
+It is strictly positive when $U\ne v_j(U)$; no positivity at a possible degeneracy is presumed. Combining (20.6), (20.36) and (20.37) proves, uniformly for all four classes,
+
+$$
+\begin{aligned}
+R_j(U)-\mathcal V_j(U,\alpha)
+={}&\alpha C_j(U)-\alpha^2D_j(U)\\
+&+e_j(U)-e_j(u)
++O_U(\alpha^3+\alpha A_j^2L_{A_j}).
+\end{aligned}
+\tag{20.38}
+$$
+
+When $\alpha_j\sim kA_j$, both displayed remainder terms are $o(\alpha_j^2)$, but the common passive secant $e_j(U)-e_j(u)$ is bounded only by $O_U(\alpha_jA_j)=O_U(\alpha_j^2)$. Its normalized value or sign is not asserted. An actual passive-value derivative estimate or smooth asymptotic expansion would be needed to eliminate it. Thus (20.38) does not extend the old smooth-coefficient quadratic formula throughout $\alpha=O(A_j)$; it identifies the obstruction as passive and common to all four classes. No physical renewal law has been posited to remove it.
+
+The inner feedback scale $\alpha=O(A_j^2\log(1/A_j))$ remains unresolved, as do sharpness of the logarithm and any positive feedback lower bound. Replacing finite-row $C_j,D_j$ by limiting coefficients introduces the separate inherited Pell error $O_U(\alpha E_j)$ with $E_j=L^{-2j}$, as in (18.35)–(18.37). It cannot be absorbed into $A_j$ or $w_j$; any limiting-coefficient quadratic assertion additionally requires $E_j=o(\alpha_j)$. The exact-rate envelope and gap claims (20.4)–(20.6), (20.34)–(20.35) need no such assumption and no comparison between $\alpha_j$ and the first-window decoupling error.
+
+### 20.8. Sources, provenance and verification boundary
+
+The result is `repo-derived`, continuing [Theorems 19.1–19.2 and the residual (19.22) at the stated pin](https://github.com/the-omega-institute/trureturing-source-theories/blob/5dda60f4b1f048bcf32158c1260d9bce641bd496/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md). The physical inputs are the [strong conditional moments (8.3), stopped likelihood and latent-product comparison (13.11)–(13.14), first-window decoupling and work tail (14.5), (14.9), exact finite-row density (15.3)–(15.7), and physical correction branches (15.20)–(15.21)](https://github.com/the-omega-institute/trureturing-source-theories/blob/e37d731e8449a505792a125e4c0d7a7f3ddb88c5/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md). The exact duality, physical mean map, first-intervention splice, conditional chance proof, exposure equation and Taylor calculation are inherited from §18, and the improved passive values and every-subgradient estimates from §19.
+
+This section is adapted from the local analytic research checkpoint `complex-phase-mps-20261210/pell-rotor/proof.txt`, read in full together with its standard-library `replay.py`. The new steps are the signed posterior moment upgrade, convex curvature decomposition, asymmetric endpoint system, $O_U(w)$ exact priced marker, retained linear-price term and its cancellation, fast two-mean calibration, and smaller exact chance reserve. The accompanying replay checks endpoint equations and Jacobian, curvature and maximal-gap behavior, price derivatives and cancellation, scalar smooth fit, chance-cone algebra, exact passive centering and asymptotic orders. Its numerical transcendental checks are consistency evidence, not interval certificates or physical simulations; it does not numerically evaluate the exact $R_j$, supporting prices, overshoot laws or physical chance probabilities.
+
+The research checkpoint reports a read-only Lean source audit: nearby Pell arithmetic, reset-clock and divergence identities do not formalize this stopping experiment or supply the new arguments. This contribution makes no new Lean/kernel, frozen-declaration or official-acceptance claim. The extension preserves latent signed work, the two separate original-arm mean inequalities, the two chance conditions, finite-armwise-mean admissibility and the physical observation boundary. It proves no positive feedback lower bound, no common normalized passive-secant limit, and no result for the other model extensions excluded in §18. It requires no build, oracle, publication, ledger operation or shared-source modification to prepare this append block.
+
+## 追加锚（本行以下为增补区）
