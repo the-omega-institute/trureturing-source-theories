@@ -1,0 +1,26 @@
+**Proposition 109.3 (Normalized-Fourier sufficient comparison).** On the actual retained Fourier/orientation coordinates put $J_\delta=\operatorname{diag}(G_\delta)$. A zero diagonal coordinate may be omitted because positivity of the FULL joint Gram forces its entire row, including $D$, to vanish. Suppose exact Hermitian comparisons on the remaining coordinates give $G_\delta\succeq\eta_\delta J_\delta$, with $0<\eta_\delta\le1$ and $\eta=\min(\eta_0,\eta_h)$. For $\mathcal L_pX=AX+XC+pX$ on the unprojected original matrix space,
+$$
+ \begin{aligned}
+ K_p&=\langle D,\mathcal L_p^{-1}D\rangle_{\rm HS}\\
+ &\le\sum_{k,l}\frac{|D_{kl}|^2}{\eta(J_{0,kk}+J_{h,ll})+p}
+ \le\eta^{-1}\sum_{k,l}\frac{|D_{kl}|^2}{J_{0,kk}+J_{h,ll}+p}.
+ \end{aligned}
+\tag{109.11}
+$$
+Quadratic-form inverse order proves the first inequality, and $\eta\le1$ proves the second. The normalized matrix $J_\delta^{-1/2}G_\delta J_\delta^{-1/2}$ is exactly the Gram of the normalized physical Fourier columns. Its lower bound requires all complex off-diagonal entries and original orientation interactions. Nonzero column dependencies can make a positive $\eta$ impossible; it is a hypothesis, not a consequence of normalization. This is an unprojected comparison, never a compression of an inverse.
+
+Thus $\eta\ge e^{-o(T)}$ and a rate-$E$ upper bound on the final scalar score in (109.11), uniformly over original sectors, would suffice for the missing energy bound through the existing transfer. Neither asymptotic requirement is established by column tails or (109.7)–(109.8).
+
+More intrinsically, retain exactly §106.2's bands
+$$
+ P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p,1]}(G_{\delta,\nu}),
+ \quad 0\le j\le\lfloor ET/\log2\rfloor,\quad
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{h,\nu,l}\|_{\rm F}^2.
+$$
+The exact remaining obstruction is the unproved estimate
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{109.12}
+$$
+with one remainder uniform over sectors and bands on the specified sequence. The corresponding band contribution to $K_p^>$ lies between $2^{\min(j,l)}Z/3$ and $2^{\min(j,l)+1}Z$. There are only $e^{o(T)}$ terms, so (109.12) is equivalent to $K_p^>\le e^{-ET+o(T)}$. At depth $\xi T$, it asks for $Z\le e^{-(E+\xi)T+o(T)}$; the flat global positive-moment rates supply no such localization. Nor does Theorem 109.2 establish capture of this signed source by §108's placement tests. No desired exponent or physical exponent defect follows here. If the missing bound is proved, §§90–94,106 give the original collective minimax exponent $E$ and $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$ for the allowed independent priors; this is not a matching equality for each prior pair.
+

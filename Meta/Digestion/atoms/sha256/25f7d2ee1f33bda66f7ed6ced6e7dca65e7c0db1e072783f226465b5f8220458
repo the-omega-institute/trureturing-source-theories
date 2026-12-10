@@ -1,0 +1,57 @@
+**Theorem 109.1 (Finite bounds and uniform growing-degree rate).** Suppose $T\ge10$ and
+$$
+ 128(3b^2/a^3)^B\kappa^{T-3B}\le1.
+\tag{109.4}
+$$
+For integers $m\ge2$ put
+$$
+ L_m=e^{-ET-1/36}(2\pi mT)^{-m}c_*^m
+       (a/9)^{B(m-2)}(a^2/(9b))^{2B}.
+$$
+In every original affine parity sector and for all integers $i,j\ge0$,
+$$
+ L_{i+j+4}-(i+j+4)\tau_T-2R^{2B}e^{-2ET}
+ \le t_{ij}^>\le R^{2B}e^{-ET}.
+\tag{109.5}
+$$
+Consequently, if integers $d_T\ge0$ obey
+$$
+ (d_T+4)\{B+\log[(d_T+4)T]\}=o(T),
+\tag{109.6}
+$$
+then, uniformly in the original sectors and $0\le i+j\le d_T$,
+$$
+ t_{ij}^>=e^{-ET+o(T)}.
+\tag{109.7}
+$$
+With $\mathcal L_p^>X=G_0^>X+XG_h^>+pX$, the actual Sylvester moments likewise satisfy
+$$
+ \mu_k^>:=\langle D^>,(\mathcal L_p^>)^kD^>\rangle_{\rm HS}
+ =\sum_{i+j+l=k}\frac{k!}{i!j!l!}p^l t_{ij}^>
+ =e^{-ET+o(T)},\qquad 0\le k\le d_T.
+\tag{109.8}
+$$
+Remainders refer to the fixed $h$ and specified sparse sequence, with the displayed uniformities; they are not uniform over all sparse sequences. Condition (109.4) is eventual on every such sequence. In particular the above-ridge bare source is eventually nonzero; no specified deeper band is asserted nonzero.
+
+*Proof.* For the original unnormalized real overlap $H_z(M,N)$, the Perron bound and the single global parity estimate of §§86,90 give
+$$
+ H_z(M,N)\ge(a^2/(9b))^B\rho(\mathsf H(M,N))^T,
+ \quad H_z(M,M)\ge(a/9)^B,\quad H_{z,\epsilon}(M,N)\ge H_z(M,N)/128
+$$
+under (109.4). Thus every affine sector is realizable eventually. The FULL coefficient feature is
+$$
+ F_{\delta,\sigma}(\theta)=\sqrt{\alpha_\epsilon}f_{\delta,\sigma}(\theta)
+ =\frac{\sqrt{\alpha_\epsilon}}{b_{\delta,\epsilon}(\theta)}\Pi_\epsilon v_{M,z},
+ \qquad R^{-9/2}\le\frac{\sqrt{\alpha_\epsilon}}{b_{\delta,\epsilon}(\theta)}\le1.
+$$
+Its count coordinates and real-angle kernels are positive, and its true Haar integral is $S_\delta$. Choose an actual pair attaining $E$. At these reference frames the cross kernel is at least $c_*(a^2/(9b))^Be^{-ET/2}$, and each identical-frame same-class kernel is at least $c_*(a/9)^B$. Since $|q'_e|\le2r/3$, $q_e\ge a/3$ and $\sum m_e\le T/2$, every nonzero feature coordinate has $|\partial_\theta\log F[n]|\le T/72$. Restrict each of the $m=u+v$ variables in the true cyclic integral for $\operatorname{Tr}(S_0^uS_h^v)$, $u,v\ge1$, to an arc of radius $1/(mT)$ about its class reference on its chosen actual circle. Each arc has original probability at least $(2\pi mT)^{-1}$, including an unmerged circle's half mass. The product changes by at most the lower factor $e^{-1/36}$; there are two cross links and $m-2$ same-class links. Hence $\operatorname{Tr}(S_0^uS_h^v)\ge L_m$.
+
+For positive contractions, telescoping powers in trace norm gives an absolute deletion error at most $(u+v)\tau_T$ on replacing $S$ by $Q$. No operator monotonicity of noncommuting powers is used. For the original ridge deletion and $u,v\ge2$, functional calculus within each class gives
+$$
+ 0\le\operatorname{Tr}(Q_0^uQ_h^v)
+   -\operatorname{Tr}((Q_0^>)^u(Q_h^>)^v)
+ \le[p^{u-1}+p^{v-1}]\operatorname{Tr}(Q_0Q_h)
+ \le2R^{2B}e^{-2ET}.
+$$
+Use $t_{ij}^>\ge t_{i+1,j+1}^>$ for the lower bound (109.5); the upper bound is the original bare overlap bound. Under (109.6), $\log L_m=-ET-o(T)$ uniformly in the required range, whereas both deletion errors have strictly faster rates. Finally the commuting left and right multiplication operators give (109.8): retain $t_{k0}^>$ for its lower bound and use $(2+p)^kR^{2B}e^{-ET}$ for its upper bound. Positivity was used before Fourier deletion, with the actual signed source recovered by exact trace identities. $\square$
+

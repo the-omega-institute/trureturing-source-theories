@@ -1,0 +1,41 @@
+### 109.1. Physical conventions and the original projections
+
+Fix $0<h\le1$ and a specified legal supply sequence $\mathcal S=(\ell_1,\ldots,\ell_B)$, with positive integer lengths, $T=\sum_b\ell_b\to\infty$ and $B=o(T)$. Set
+$$
+ r=1/75,\quad a=24/25,\quad b=79/75,\quad R=b/a=79/72,
+ \quad E=E_{\rm pair}(h)>0,\quad p=e^{-ET},
+$$
+$$
+ \kappa=(125/128)^{1/4},\quad c_*=R^{-9}/128,\quad
+ \Gamma=917h^2/17910000,\qquad E\le158h^2/3110321<\Gamma.
+\tag{109.1}
+$$
+Keep the real stationary model of §§90,106: one frame throughout each supply, edge $(i,j)$ meaning $j\to i$, path amplitude $3^{-B/2}\prod\sqrt{M_{ij}}$, every original endpoint tuple $z$ and one GLOBAL count-parity mask $\epsilon$. There is no preparation at an internal cut or normalization of an endpoint sector. The coefficient states here use the original independent probability Haar frames: angular mass $d\theta/(2\pi)$, two circles of mass $1/2$ in each class when $h<1$, and the duplicate alternative circle merged to mass one at $h=1$. The two orientations occupy the same physical sector. These moment statements do not replace Haar by arbitrary priors; the existing physical transfer, when its energy hypothesis is proved, applies to independent Borel priors, including moving, atomic and singular ones.
+
+In sector $\nu=(z,\epsilon)$ let $S_\delta$ be the FULL coefficient substate of §93, and let $W_\delta$ be exactly Definition 94.1's central synthesis, with columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}a_{\delta,\sigma,z,\epsilon,k}$, $\alpha_\epsilon=(8/25)^{|\epsilon|}$ and the original surviving index set. Write
+$$
+ Q_\delta=W_\delta W_\delta^*,\quad
+ \Delta_\delta=S_\delta-Q_\delta\succeq0,\quad d_{\delta,\nu}=\operatorname{Tr}\Delta_\delta,
+ \quad A=G_0=W_0^*W_0,\ C=G_h=W_h^*W_h,\ D=W_0^*W_h.
+$$
+For $T\ge10$, §§92–93 give
+$$
+ \sum_{\delta,\nu}d_{\delta,\nu}\le\tau_T
+ :=4\,144^9(1+79^2T^2)75^{-T}+4(200/199)^9e^{-\Gamma T}.
+\tag{109.2}
+$$
+All $S_\delta,Q_\delta$ are positive contractions. Define the ORIGINAL spectral projections and physical substates by
+$$
+ P_\delta^>=\mathbf1_{(p,1]}(G_\delta),\quad
+ G_\delta^>=G_\delta|_{\operatorname{ran}P_\delta^>},\quad
+ D^>=P_0^>DP_h^>,\quad Q_\delta^>=W_\delta P_\delta^>W_\delta^*.
+$$
+Source matrices on projected spaces are understood as maps between these ranges. In particular
+$$
+ t_{ij}=\operatorname{Tr}(Q_0^{i+1}Q_h^{j+1})
+       =\operatorname{Tr}(D^*A^iDC^j)\ge0,\qquad
+ t_{ij}^>=\operatorname{Tr}((D^>)^*(G_0^>)^iD^>(G_h^>)^j).
+\tag{109.3}
+$$
+This trace identity does not commute the two physical states. $D$ retains the negative first Fourier index in (94.1), every complex phase and every orientation interaction; it is never replaced entrywise by a positive source.
+
