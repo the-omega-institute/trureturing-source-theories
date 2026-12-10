@@ -1,0 +1,77 @@
+**Theorem 74.2 (Positive walk comparison and exact fourth-order port).**
+Fix either isolated $A_m$ or $B_m$ above, a finite fibre rank $f\geq1$,
+and a flat $U(f)$ connection. Flat means identity holonomy around every
+attached polygon, with reverse edge transport the unitary inverse.
+Let $v$ be either private interior vertex of any original diamond.
+Let $U$ be its oriented holonomy, based at $v$, and write $L_U=D-A_U$
+for the ordinary unit-weight graph connection vertex Laplacian. Here
+$D(x,x)=\deg(x)I_f$ and $A_U(y,x)$ is transport along $x\to y$.
+Let $L_0$ be the scalar graph Laplacian and define
+$$
+H_v(t)=f(e^{-tL_0})_{vv}
+       -\operatorname{Re}\operatorname{tr}(e^{-tL_U})_{vv}.
+\tag{74.3}
+$$
+For every $t>0$,
+$$
+H_v(t)\geq e^{-4t}\frac{t^4}{12}
+                  (f-\operatorname{Re}\operatorname{tr}U),\qquad
+\lim_{t\downarrow0}\frac{H_v(t)}{t^4}
+       =\frac{f-\operatorname{Re}\operatorname{tr}U}{12}.
+\tag{74.4}
+$$
+In an isolated $A_m$ the following are equivalent: $U=I_f$; the entire
+representation is trivial; $H_v(t)=0$ for some $t>0$; $H_v(t)=0$ for
+every $t>0$. In an isolated $B_m$ every flat connection has $H_v=0$.
+
+*Proof.* Gauge every spanning-tree edge to identity. The remaining
+transports are precisely a representation of the presentation (74.2),
+and conversely any such representation gives a flat connection on the
+actual graph. Vertex gauge transforms conjugate the diagonal heat block
+at $v$ and do not change its trace. Thus (74.1) gives one generator $U$
+with $U^m=I_f$ in $A_m$, and trivial holonomy in $B_m$. A private-vertex
+diamond holonomy is conjugate to this generator or its inverse; both
+have the same real trace. The tag relations have already killed every
+tag generator.
+
+Set $M_U=4I-L_U$. Its hold at $x$ has scalar weight $4-\deg(x)\geq0$;
+an edge step has weight one and its directed unitary transport. Every
+closed step walk $w$ of length $j$ based at $v$ contributes its ordered
+holonomy times the nonnegative scalar weight
+$a(w)=\prod_{\text{holds at }x}(4-\deg(x))$. Use the same walks and
+weights for $M_0=4I-L_0$. Then
+$$
+H_v(t)=e^{-4t}\sum_{j=0}^{\infty}\frac{t^j}{j!}
+ \sum_{w:v\to v,\ |w|=j}a(w)
+ \bigl(f-\operatorname{Re}\operatorname{tr}\operatorname{Hol}(w)\bigr).
+\tag{74.5}
+$$
+Every summand is nonnegative: the eigenvalues of a unitary matrix have
+real parts at most one. This comparison uses one common graph and tree
+gauge, not signs of the holds in the unshifted expansion of $-L_U$.
+
+For completeness, the quadratic form is
+$\sum_{\{x,y\}}\|s_y-U_{yx}s_x\|^2$, so $0\leq L_U\leq8I$ and
+$\|M_U\|\leq4$; the scalar analogue holds as well. Also the scalar row
+sums of $M_0$ are four. The absolute weighted walk sum at length $j$ is
+therefore bounded by $2f4^j$. This proves absolute convergence of
+(74.5), justifies pairing reversed walks and taking the Taylor limit,
+and bounds the tail after length four by $O_f(t^5)$.
+
+The graph is simple and triangle-free. Every simple cycle is either a
+single four-edge diamond or uses the return edge and a forward path at
+every stage, of length $2D+1\geq7$, where $D=d$ or $d+3q$.
+The private vertex $v$ belongs to exactly one four-cycle. Remove holds
+from a walk of length at most four. A repeated-vertex closed edge walk
+that is not that four-cycle reduces by immediate backtrack cancellation
+to the empty word: splitting at a repeated vertex leaves shorter closed
+walks, and the girth is four. Its holonomy is identity. The only possible
+nonidentity terms through length four are consequently the two
+orientations of the chosen diamond, each with weight one and holonomy
+$U,U^{-1}$. Their total deficit is
+$2(f-\operatorname{Re}\operatorname{tr}U)$. Dividing by $4!=24$
+gives (74.4), and keeping those two positive summands gives its all-time
+lower bound. If $U=I_f$, Theorem 74.1 kills every generator, making every
+walk holonomy trivial. If $U\ne I_f$, its trace deficit is positive,
+so (74.4) is strict at every positive time. $\square$
+

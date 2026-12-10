@@ -3657,3 +3657,249 @@ follow from the proofs above; they are not extrapolated from these
 finite runs. No floating-point spectral comparison is used.
 
 ## 追加锚（本行以下为增补区）
+
+## 74. All-time one-port flat-connection detection on the same degree-four diamonds
+
+This appendix uses exactly the graph and polygonal complexes of §73,
+including its distinct-boundary lift, for every integer $m\geq2$.
+It adds an actively supplied flat unitary connection to the observation
+data. The equal untwisted full lower-degree heat matrices and all graded
+heat traces of §73 remain equal. No previous statement is rewritten.
+
+**Theorem 74.1 (Exact fundamental groups, including distinct boundaries).**
+For the base complexes of Theorem 73.1 and the distinct-boundary complexes
+of Theorem 73.3,
+$$
+\pi_1(A_m)\cong C_m,\qquad \pi_1(B_m)=1.
+\tag{74.1}
+$$
+Every original diamond represents the same generator of $C_m$, with the
+alternate-minus-baseline orientation; its order is exactly $m$. Every
+tag diamond is trivial in the lifted fundamental group. In a bridge-tree
+assembly of Corollary 73.4 the fundamental group is the free product of
+the selected $C_m$ factors. Its abelianization is the direct sum used
+there, and the fundamental group itself need not be abelian.
+
+*Proof.* Use the actual spanning tree of §73: delete the return edge and
+the first alternate edge of each stage. Collapsing it gives a bouquet
+with original chord generators $g_1,\ldots,g_d$, $d=m+1$, and return
+generator $c$. A face pattern $x$ reads, in stage order,
+$$
+r_x=g_1^{x_1}\cdots g_d^{x_d}c.
+\tag{74.2}
+$$
+These are noncommutative attaching words, not just their exponent sums.
+The zero-pattern face gives $c=1$ in both base models. In $A_m$ let
+$r_i=g_1\cdots\widehat{g_i}\cdots g_d$. For consecutive indices put
+$P=g_1\cdots g_{i-1}$ and $S=g_{i+2}\cdots g_d$. The two relations
+$Pg_{i+1}S=1$ and $Pg_iS=1$ imply $g_{i+1}=g_i$ by cancellation.
+Thus all generators equal $g$, and every remaining relation is $g^m=1$.
+Conversely sending every $g_i$ to the generator of $C_m$ and $c$ to one
+satisfies every attaching word. Together with the surjection from
+$\langle g\mid g^m\rangle$ this gives inverse maps, proving both the
+presentation and exact order. In $B_m$, the zero and singleton faces give
+$c=g_i=1$; the all-one faces add no generator.
+
+In the lift append tag generators $t_1,\ldots,t_{3q}$ before $c$ in
+(74.2). At the special repeated old pattern specified in Theorem 73.3,
+both zero tag and each single-one tag occur. Their words are $Pc$ and
+$Pt_jc$ with the identical old prefix $P$. Cancelling these two relations
+forces $t_j=1$, without commuting any letters. After eliminating all
+tags, the remaining relators are exactly the old relators, possibly
+repeated, since every old pattern occurs. Scaling multiplicities did not
+replace any relator by its fourth power. This proves (74.1) in the lift.
+
+Contract the connecting tree in a bridge assembly. The gadget subcomplexes
+then meet at a point, so their presentations have disjoint generators
+and relators. This is their free product. Abelianization recovers the
+direct sum; bridges create no additional generator. $\square$
+
+**Theorem 74.2 (Positive walk comparison and exact fourth-order port).**
+Fix either isolated $A_m$ or $B_m$ above, a finite fibre rank $f\geq1$,
+and a flat $U(f)$ connection. Flat means identity holonomy around every
+attached polygon, with reverse edge transport the unitary inverse.
+Let $v$ be either private interior vertex of any original diamond.
+Let $U$ be its oriented holonomy, based at $v$, and write $L_U=D-A_U$
+for the ordinary unit-weight graph connection vertex Laplacian. Here
+$D(x,x)=\deg(x)I_f$ and $A_U(y,x)$ is transport along $x\to y$.
+Let $L_0$ be the scalar graph Laplacian and define
+$$
+H_v(t)=f(e^{-tL_0})_{vv}
+       -\operatorname{Re}\operatorname{tr}(e^{-tL_U})_{vv}.
+\tag{74.3}
+$$
+For every $t>0$,
+$$
+H_v(t)\geq e^{-4t}\frac{t^4}{12}
+                  (f-\operatorname{Re}\operatorname{tr}U),\qquad
+\lim_{t\downarrow0}\frac{H_v(t)}{t^4}
+       =\frac{f-\operatorname{Re}\operatorname{tr}U}{12}.
+\tag{74.4}
+$$
+In an isolated $A_m$ the following are equivalent: $U=I_f$; the entire
+representation is trivial; $H_v(t)=0$ for some $t>0$; $H_v(t)=0$ for
+every $t>0$. In an isolated $B_m$ every flat connection has $H_v=0$.
+
+*Proof.* Gauge every spanning-tree edge to identity. The remaining
+transports are precisely a representation of the presentation (74.2),
+and conversely any such representation gives a flat connection on the
+actual graph. Vertex gauge transforms conjugate the diagonal heat block
+at $v$ and do not change its trace. Thus (74.1) gives one generator $U$
+with $U^m=I_f$ in $A_m$, and trivial holonomy in $B_m$. A private-vertex
+diamond holonomy is conjugate to this generator or its inverse; both
+have the same real trace. The tag relations have already killed every
+tag generator.
+
+Set $M_U=4I-L_U$. Its hold at $x$ has scalar weight $4-\deg(x)\geq0$;
+an edge step has weight one and its directed unitary transport. Every
+closed step walk $w$ of length $j$ based at $v$ contributes its ordered
+holonomy times the nonnegative scalar weight
+$a(w)=\prod_{\text{holds at }x}(4-\deg(x))$. Use the same walks and
+weights for $M_0=4I-L_0$. Then
+$$
+H_v(t)=e^{-4t}\sum_{j=0}^{\infty}\frac{t^j}{j!}
+ \sum_{w:v\to v,\ |w|=j}a(w)
+ \bigl(f-\operatorname{Re}\operatorname{tr}\operatorname{Hol}(w)\bigr).
+\tag{74.5}
+$$
+Every summand is nonnegative: the eigenvalues of a unitary matrix have
+real parts at most one. This comparison uses one common graph and tree
+gauge, not signs of the holds in the unshifted expansion of $-L_U$.
+
+For completeness, the quadratic form is
+$\sum_{\{x,y\}}\|s_y-U_{yx}s_x\|^2$, so $0\leq L_U\leq8I$ and
+$\|M_U\|\leq4$; the scalar analogue holds as well. Also the scalar row
+sums of $M_0$ are four. The absolute weighted walk sum at length $j$ is
+therefore bounded by $2f4^j$. This proves absolute convergence of
+(74.5), justifies pairing reversed walks and taking the Taylor limit,
+and bounds the tail after length four by $O_f(t^5)$.
+
+The graph is simple and triangle-free. Every simple cycle is either a
+single four-edge diamond or uses the return edge and a forward path at
+every stage, of length $2D+1\geq7$, where $D=d$ or $d+3q$.
+The private vertex $v$ belongs to exactly one four-cycle. Remove holds
+from a walk of length at most four. A repeated-vertex closed edge walk
+that is not that four-cycle reduces by immediate backtrack cancellation
+to the empty word: splitting at a repeated vertex leaves shorter closed
+walks, and the girth is four. Its holonomy is identity. The only possible
+nonidentity terms through length four are consequently the two
+orientations of the chosen diamond, each with weight one and holonomy
+$U,U^{-1}$. Their total deficit is
+$2(f-\operatorname{Re}\operatorname{tr}U)$. Dividing by $4!=24$
+gives (74.4), and keeping those two positive summands gives its all-time
+lower bound. If $U=I_f$, Theorem 74.1 kills every generator, making every
+walk holonomy trivial. If $U\ne I_f$, its trace deficit is positive,
+so (74.4) is strict at every positive time. $\square$
+
+**Corollary 74.3 (Sharp finite-order gap and minimum fibre rank).**
+On either isolated version of $A_m$, a nonidentity flat source satisfies
+$$
+\begin{aligned}
+f-\operatorname{Re}\operatorname{tr}U
+ &\geq\delta_m:=1-\cos(2\pi/m)\geq 8/m^2,\\
+H_v(t)&\geq e^{-4t}t^4\delta_m/12
+       \geq \frac{2e^{-4t}t^4}{3m^2}\quad(t>0).
+\end{aligned}
+\tag{74.6}
+$$
+For the normalized one-port return $y_U(t)=f^{-1}\operatorname{tr}
+(e^{-tL_U})_{vv}$, the separation from the known scalar return is at
+least $g_t=e^{-4t}t^4\delta_m/(12f)$ at every fixed positive time. Declare
+the source trivial precisely when
+$y_U(t)>(e^{-tL_0})_{vv}-g_t/2$. One such exact scalar reading decides
+trivial versus nontrivial holonomy on the isolated gadget. Rank one
+suffices and is the minimum positive fibre
+rank. For every fixed rank $f$, the minimal leading deficit is exactly
+$\delta_m/12$, attained by $U=\operatorname{diag}
+(e^{2\pi i/m},1,\ldots,1)$. This representation has exact order $m$.
+
+*Proof.* Since $U^m=I_f$, its eigenvalues are $m$th roots of unity. A
+nonidentity eigenvalue has deficit at least $\delta_m$, and all other
+eigenvalue deficits are nonnegative. Moreover
+$\delta_m=2\sin^2(\pi/m)\geq8/m^2$ by concavity of sine on
+$[0,\pi/2]$. Equation (74.4) proves the claims and the attaining example.
+The power four is exact since its leading coefficient is positive; the
+all-time lower bound itself need not be an equality at positive time.
+Both the trivial source and this nontrivial source occur on the same
+$A_m$, so zero queries cannot decide between them, including for private
+randomized policies required to be correct almost surely on every fixed
+source. Thus the exact noiseless scalar query cap is one. For $m>2$,
+a primitive line character and its conjugate have distinct oriented
+phases but the same scalar returns at all vertices and times: their
+Laplacians are complex conjugates and diagonal scalar heat entries are
+real. Thus this identity decision does not in general recover the
+oriented phase.
+$\square$
+
+**Proposition 74.4 (Bridge locality and its precise zero-test boundary).**
+In a bridge-tree assembly of §73, (74.5) and the local coefficient (74.4)
+still hold at a private original-diamond vertex. That coefficient detects
+only its local generator. However $H_v(t)=0$ at any positive time is
+equivalent to triviality of the entire connected assembly's holonomy
+representation. In particular a trivial local generator does not imply
+zero return deficit when a remote factor is active.
+
+*Proof.* The common graph still has degree at most four, and bridges
+belong to no cycle. The local four-cycle argument is unchanged. If a
+remote based loop has nonidentity holonomy, join $v$ to it by an edge
+path and return along the reversed path. This is a finite closed walk
+at $v$ with conjugate nonidentity holonomy and edge weight one. Its term
+in (74.5) is strictly positive for every $t>0$. Conversely a trivial
+representation makes every term zero. With all remote factors trivial,
+the isolated local zero criterion is recovered. There is no assertion
+that a one-port all-time zero test isolates one factor against arbitrary
+remote sources, or that the global fundamental group is the finite
+abelian homology group. $\square$
+
+### 74.5. Prior detector, observation scope, provenance and replay
+
+The earlier detector is [Smith/CSS Theory §30](SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md#30-torsion-logical-flux-from-one-scalar-heat-return),
+published in [PR #955](https://github.com/the-omega-institute/trureturing-source-theories/pull/955)
+and requested in [#1862](https://github.com/the-omega-institute/trureturing-requests/issues/1862).
+It uses a marked three-edge circle in a triangulated cylinder, a cubic
+local coefficient and a short-time remainder separator, allowing remote
+nontrivial flat sources even in its local zero sector. Here the exact
+cyclic presentation, four-edge private diamond and nonnegative shifted
+walk comparison give an all-time separator on the very complexes with
+identical untwisted lower heat and all graded traces in §73. Its
+distinct-boundary lift is included, without changing its positive graph.
+Proposition 74.4 records why the isolated criterion has a different remote
+source qualification from that earlier short-time theorem.
+
+The added observable is the scalar trace return for an actively supplied
+connection known to be flat on the chosen complex. For example the
+primitive character of $A_m$ is not a flat connection on $B_m$.
+Under that flatness promise a positive deficit excludes isolated $B_m$;
+both models admit the zero-deficit trivial source.
+This requires extra connection/flatness access beyond §73's untwisted
+oracle; no identical-data test is claimed within that oracle. Degree-two
+traces here remain the untwisted ones of §73. The connection operator is
+the finite graph vertex Laplacian. No fourth-time derivative or Taylor
+coefficient for a metric-cable heat kernel is asserted. Face lengths
+and edge-face incidence continue to grow as in §73.
+
+The author input is retained verbatim as
+[flat-connection-transfer.txt](../../../replay/hodge-connection-74/author/flat-connection-transfer.txt),
+from the same research wave as §73. The present publication audit
+reconstructed the noncommutative cancellation and walk argument, checked
+the prior detector at its current source, and made explicit the fixed
+rank attaining example and global bridge zero criterion. It also uses
+the sharper $\|4I-L_U\|\leq4$ bound; the input's bound eight suffices.
+No flaw requiring a correction of §73 or of the input's scoped theorem
+was found. Fundamental-group presentations, tree gauge and unitary walk
+comparison are standard ingredients proved here in the required form;
+no literature-wide priority or new external review is claimed.
+
+Run the standard-library [exact replay](../../../replay/hodge-connection-74/check_exact.py)
+with `python3 replay/hodge-connection-74/check_exact.py`.
+It verifies source-section and author hashes, actual graph/tree words,
+free-word cancellation witnesses, nonnegative shifted-walk weights and
+signed unshifted coefficients for representative $m$, both private paths,
+and the distinct-boundary lift. It checks the exact group-ring
+fourth-order coefficient and a bridge example with zero local fourth
+coefficient but a later remote contribution. The arbitrary-$m$,
+all-rank and all-time claims follow from the complete proofs above,
+not numerical heat samples or extrapolation from finite replay.
+No Lean/kernel verification or frozen coverage is claimed.
+
+## 追加锚（本行以下为增补区）

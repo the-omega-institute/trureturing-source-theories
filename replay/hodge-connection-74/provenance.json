@@ -1,0 +1,30 @@
+{
+  "authorship": "Original connection-transfer proof: same Hodge research wave as \u00a773. Publication audit, \u00a774 and exact replay: connection delivery task.",
+  "source_73_merge": "994c65af48c97001e1ddb5de5370c11f97109328",
+  "prior_detector_merge": "22fc20edb87656977b7acd853e634fcc7de55574",
+  "author_sha256": {
+    "author/flat-connection-transfer.txt": "fc2f775bcad238adff300681fb0a0a8fc1a0fd76db895b895d7de936724872e0"
+  },
+  "source_sections": [
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "section": 73,
+      "sha256": "2b00ad39736f8e96fa5cd636e461db343f4af48b857f063f30430deeb2655240"
+    },
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "section": 74,
+      "sha256": "d4969f7ab2523b2be52af52ce9b7784f628e0f1388c9f796d4d4d08cd57a5316"
+    },
+    {
+      "path": "docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md",
+      "section": 30,
+      "sha256": "aaafc754cc732c556d0a33d7d006e1da04871f599f85c8c560019104bb6e303e"
+    }
+  ],
+  "scope": "Written universal proof plus exact finite replay, without Lean/kernel/frozen or external-priority claim.",
+  "license": "Original source provenance retained; no license override.",
+  "source_files_sha256": {
+    "replay/hodge-torsion-73/check_exact.py": "4691c7cc9672894e66d2631fea4d55d1f27c839b276793db67e33651a5f47616"
+  }
+}

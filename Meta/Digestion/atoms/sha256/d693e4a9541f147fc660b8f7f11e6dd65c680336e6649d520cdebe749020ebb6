@@ -1,0 +1,48 @@
+**Theorem 74.1 (Exact fundamental groups, including distinct boundaries).**
+For the base complexes of Theorem 73.1 and the distinct-boundary complexes
+of Theorem 73.3,
+$$
+\pi_1(A_m)\cong C_m,\qquad \pi_1(B_m)=1.
+\tag{74.1}
+$$
+Every original diamond represents the same generator of $C_m$, with the
+alternate-minus-baseline orientation; its order is exactly $m$. Every
+tag diamond is trivial in the lifted fundamental group. In a bridge-tree
+assembly of Corollary 73.4 the fundamental group is the free product of
+the selected $C_m$ factors. Its abelianization is the direct sum used
+there, and the fundamental group itself need not be abelian.
+
+*Proof.* Use the actual spanning tree of §73: delete the return edge and
+the first alternate edge of each stage. Collapsing it gives a bouquet
+with original chord generators $g_1,\ldots,g_d$, $d=m+1$, and return
+generator $c$. A face pattern $x$ reads, in stage order,
+$$
+r_x=g_1^{x_1}\cdots g_d^{x_d}c.
+\tag{74.2}
+$$
+These are noncommutative attaching words, not just their exponent sums.
+The zero-pattern face gives $c=1$ in both base models. In $A_m$ let
+$r_i=g_1\cdots\widehat{g_i}\cdots g_d$. For consecutive indices put
+$P=g_1\cdots g_{i-1}$ and $S=g_{i+2}\cdots g_d$. The two relations
+$Pg_{i+1}S=1$ and $Pg_iS=1$ imply $g_{i+1}=g_i$ by cancellation.
+Thus all generators equal $g$, and every remaining relation is $g^m=1$.
+Conversely sending every $g_i$ to the generator of $C_m$ and $c$ to one
+satisfies every attaching word. Together with the surjection from
+$\langle g\mid g^m\rangle$ this gives inverse maps, proving both the
+presentation and exact order. In $B_m$, the zero and singleton faces give
+$c=g_i=1$; the all-one faces add no generator.
+
+In the lift append tag generators $t_1,\ldots,t_{3q}$ before $c$ in
+(74.2). At the special repeated old pattern specified in Theorem 73.3,
+both zero tag and each single-one tag occur. Their words are $Pc$ and
+$Pt_jc$ with the identical old prefix $P$. Cancelling these two relations
+forces $t_j=1$, without commuting any letters. After eliminating all
+tags, the remaining relators are exactly the old relators, possibly
+repeated, since every old pattern occurs. Scaling multiplicities did not
+replace any relator by its fourth power. This proves (74.1) in the lift.
+
+Contract the connecting tree in a bridge assembly. The gadget subcomplexes
+then meet at a point, so their presentations have disjoint generators
+and relators. This is their free product. Abelianization recovers the
+direct sum; bridges create no additional generator. $\square$
+

@@ -1,0 +1,64 @@
+Publication mathematical audit of §74 (11 December 2026).
+
+PASS. The original connection-transfer text is preserved with its SHA-256.
+The audit compared the published §73 (PR #1168, merge 994c65af48c97001e1ddb5de5370c11f97109328)
+and the actual prior detector in Smith/CSS §30 (PR #955, request #1862).
+No external reviewer or separate agent is represented by this audit.
+
+1. The spanning tree deletes the return edge and first alternate edge per
+stage. Actual face words are ordered g_i letters followed by c; their
+exponent vectors alone would not prove the fundamental group. Adjacent
+omitted-generator relators cancel to g_(i+1)=g_i without commutation.
+All remaining A relations are g^m. Mapping every g_i to a generator of
+C_m is the inverse witness, proving exact order, not a quotient bound.
+Zero/singleton faces kill the B group. In the distinct lift paired zero
+and one-bit tags kill each tag noncommutatively at a common old pattern.
+Every old word remains, even after multiplicity scaling. No power of a
+relator has been substituted for a repeated face.
+
+2. All physical edge weights are one; degree is at most four. M=4I-L
+has nonnegative scalar holds and unitary directed moves. Every closed
+walk has deficit a(w)(f-Re tr Hol(w)) >= 0. Scalar row sums four give
+absolute bounds 2f*4^j; alternatively 0<=L<=8 gives ||M||<=4. Hence
+the common shifted exponential is justified globally in time. The
+source's weaker norm bound eight is sufficient and creates no flaw.
+
+3. There is no triangle, and the only four-cycle through a chosen
+private vertex is its diamond. Removing holds and cancelling backtracks
+leaves only its two orientations at order four. Their total deficit
+is 2(f-Re tr U), divided by 4!, giving the exact coefficient 1/12.
+All later shifted walk deficits are nonnegative, proving strict
+separation at every positive time, without a small-time tail threshold.
+
+4. For any rank f>=1, U^m=I. A nonidentity eigenphase costs at least
+delta_m=1-cos(2*pi/m)=2*sin(pi/m)^2 >= 8/m^2. Other eigenphase
+deficits are nonnegative. Diag(exp(2*pi*i/m),1,...,1) attains the fixed
+rank leading minimum delta_m/12 and has exact order m. The normalized
+trace separation divides by f. A scalar character attains this at f=1;
+the scalar matrix exp(2*pi*i/m)*I_f has f times this deficit if f>1.
+
+5. Isolated pi_1=C_m makes local U=I equivalent to triviality of the
+entire representation. Bridge assembly changes pi_1 to a free product,
+not the direct-sum abelianization. The local fourth coefficient still
+depends only on local U; a remotely active generator yields a positive
+closed walk deficit at every positive time even when local U=I. In
+general connected assembly the all-time zero criterion detects global
+representation triviality. The explicit replay has its first remote
+contribution at length 12, with zero local length-four coefficient.
+
+6. The observable is active flat graph connection heat. It supplies
+additional flatness/connection access; a primitive A character is not
+flat on B. It does not infer that access from common untwisted L0,L1
+or all graded traces, and it does not assert metric-cable derivatives.
+The earlier §30 has a cubic local term on a different triangulated
+cylinder and a small-time separator against remote sources. No A5
+factor, bounded face incidence, oriented-label recovery, external
+priority, Lean/kernel verification or frozen coverage is claimed here.
+
+Exact standard-library replay corroborates representative m, all private
+original-diamond ports, complete distinct polygon words for m=2,3,
+noncommutative cancellation witnesses, signed powers through degree
+eight, the shifted nonnegative weights, and the remote bridge example.
+It checks current source hashes and compares actual graphs/patterns
+with §73's published replay. Arbitrary m, rank and time are established
+by the universal written proof, not extrapolated from finite samples.
