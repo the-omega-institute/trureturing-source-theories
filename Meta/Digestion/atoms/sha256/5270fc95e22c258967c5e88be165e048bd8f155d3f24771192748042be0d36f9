@@ -1,0 +1,4 @@
+## 194. Gibbs laws, decidable product-floor equality and matched testing for every primitive pair
+
+This append follows §193 at Theory revision `c4643c87c452d22f73e199c5bd49ccd0b5d2461b`. It treats arbitrary finite primitive directed multigraphs with their actual edge identities and finite real payoffs. Exact algorithms below assume payoffs in $K=\mathbb Q(\sqrt2)$ with its positive real embedding. All logarithms are natural.
+

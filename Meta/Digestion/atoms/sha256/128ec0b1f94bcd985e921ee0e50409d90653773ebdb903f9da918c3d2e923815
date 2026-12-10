@@ -1,0 +1,46 @@
+**Theorem 194.7 (Exact matched Bayes exponent for invariant cylinder observations).** Fix $\beta_0<\beta_1$ and positive fixed priors $\pi_0+\pi_1=1$. Observe the first $n$ actual Alice edges under either $\mu_{\beta_0}$ or $\mu_{\beta_1}$. Their optimal binary Bayes error is
+
+$$
+E_n=\sum_{w\in\mathcal W_n(H)}
+\min\{\pi_0\mu_{\beta_0}([w]),\pi_1\mu_{\beta_1}([w])\}.
+$$
+
+For $\beta_s=(1-s)\beta_0+s\beta_1$, one has the exact limit
+
+$$
+\lim_{n\to\infty}-\frac1n\log E_n
+=\max_{0\le s\le1}
+\bigl[(1-s)\mathcal P(\beta_0)+s\mathcal P(\beta_1)-\mathcal P(\beta_s)\bigr].
+\tag{194.19}
+$$
+
+It is positive exactly when $V>a_*$. For $K$ payoffs and computable temperatures it is an effectively approximable real, using (194.3) and a finite mesh in $s$.
+
+*Proof.* Write the bracket in (194.19) as $C_s$. The Gibbs bounds show that $\sum_w\mu_{\beta_0}([w])^{1-s}\mu_{\beta_1}([w])^s$ has logarithmic rate $-C_s$. The inequality $\min\{x,y\}\le x^{1-s}y^s$ gives the error exponent lower bound $\max_s C_s$.
+
+In the strict branch $C_s$ is strictly concave, vanishes at the endpoints, and has its unique maximum at $s_*\in(0,1)$. Put $\beta_*=\beta_{s_*}$ and $v=[\mathcal P(\beta_1)-\mathcal P(\beta_0)]/(\beta_1-\beta_0)$. Differentiability gives $\mathcal P'(\beta_*)=v$. Under $\mu_*:=\mu_{\beta_*}$, the Gibbs bounds give, for real $t$,
+
+$$
+\lim_n\frac1n\log\mathbb E_{\mu_*}e^{t f_n}
+=\mathcal P(\beta_*+t)-\mathcal P(\beta_*).
+$$
+
+Exponential Markov bounds at small positive and negative $t$, using the derivative at zero, imply $\mu_*(|f_n/n-v|\le\delta)\to1$ for every $\delta>0$. On this typical set, division of Gibbs estimates gives, for $i=0,1$,
+
+$$
+\pi_i\mu_{\beta_i}([w])\ge
+\frac{\pi_i}{K_{\beta_i}K_{\beta_*}}
+e^{-n(C_{s_*}+|\beta_i-\beta_*|\delta)}\mu_*([w]).
+$$
+
+Sum the minimum over the typical set and let $\delta\downarrow0$. This gives the matching exponent upper bound. In the affine branch both laws coincide, so $E_n=\min\{\pi_0,\pi_1\}$ and the exponent is zero. Finally $|\mathcal P(\beta)-\mathcal P(\beta')|\le M|\beta-\beta'|$. Thus $C_s$ is Lipschitz with constant at most $2M|\beta_1-\beta_0|$, and the finite pressure intervals and a mesh approximate its maximum. $\square$
+
+These hypotheses are the actual invariant cylinder laws. Their likelihood ratio satisfies
+
+$$
+\log\frac{\mu_{\beta_1}([w])}{\mu_{\beta_0}([w])}
+=(\beta_1-\beta_0)F(w)-n[\mathcal P(\beta_1)-\mathcal P(\beta_0)]+O(1),
+$$
+
+uniformly in the word and horizon. The prior adds the constant $\log(\pi_1/\pi_0)$. The exact likelihood test therefore has a uniformly bounded ambiguity band in the payoff threshold, or $O(1/n)$ in the normalized payoff. This does not identify these cylinders with the finite laws $e^{\beta F(w)}/Z_n$ used to construct them. Nor does an exponential-rate formula determine a sharp testing prefactor.
+

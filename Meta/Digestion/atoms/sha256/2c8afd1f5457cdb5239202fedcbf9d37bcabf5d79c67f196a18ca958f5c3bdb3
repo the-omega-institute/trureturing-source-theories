@@ -1,0 +1,53 @@
+**Theorem 194.5 (Minimizing laws and exact negative-temperature ground entropy).** For every invariant Alice law $\eta$, interpreted through its two-sided extension,
+
+$$
+\mathcal A(\eta)=a_*\quad\Longleftrightarrow\quad\eta(Y_0)=1.
+\tag{194.14}
+$$
+
+In particular $\min_\eta\mathcal A(\eta)=a_*$. As $t\to+\infty$,
+
+$$
+\mathcal P(-t)+t a_*\ \downarrow\ h_{\rm top}(Y_0).
+\tag{194.15}
+$$
+
+Every weak accumulation point of $\mu_{-t}$ is a maximal-entropy invariant law on $Y_0$. For $K$ inputs, a finite integer labelled-graph computation gives $h_{\rm top}(Y_0)=\log\rho$ exactly, with $\rho\ge1$ an explicitly specified algebraic integer.
+
+*Proof.* Zero lifts bound every score on $Y_0$ within $R$ of $na_*$, proving sufficiency in (194.14). For necessity, take any lawful word $w\notin\mathcal L_0$ of length $L$. In a fixed Bob lift of a length-$n$ Alice block, every contained occurrence of $w$ uses a positive reduced edge. Each edge belongs to at most $L$ such occurrences. Therefore, with $N_w$ counting all contained occurrences,
+
+$$
+F(x_0\cdots x_{n-1})-na_*
+\ge\frac{\gamma}{L}N_w(x_0\cdots x_{n-1})-R.
+$$
+
+Integrate and divide by $n\to\infty$. Invariance gives
+
+$$
+\mathcal A(\eta)-a_*\ge\frac{\gamma}{L}\eta([w]).
+\tag{194.16}
+$$
+
+If $\mathcal A(\eta)=a_*$, every word outside $\mathcal L_0$ has zero cylinder mass. The compactness argument in Theorem 194.4 identifies paths all of whose blocks lie in $\mathcal L_0$ with $Y_0$. This proves necessity, including transient zero components. The projected minimum-mean product cycle makes $Y_0$ nonempty and supplies a minimizing law.
+
+Let $h_-=\max_{\mathcal A=a_*}h=h_{\rm top}(Y_0)$. The variational principle gives
+
+$$
+\mathcal P(-t)+ta_*=
+\max_\eta\{h(\eta)-t(\mathcal A(\eta)-a_*)\}\ge h_-.
+$$
+
+The right side is nonincreasing in $t$. For its optimizer, $t(\mathcal A(\mu_{-t})-a_*)\le H_0-h_-$. Every accumulation point therefore minimizes $\mathcal A$. Upper semicontinuity of entropy gives the upper limit $h_-$ and shows that every such limit has entropy $h_-$.
+
+For the exact entropy computation, retain product vertices reachable from a directed cycle and from which a directed cycle is reachable in $J_0$. This keeps precisely the bi-extensible part, including bridges between cyclic components. Label its edges by the physical Alice edges and determinize with subsets of Bob vertices, starting with every permitted Alice vertex and its permitted Bob subset. Keep all reachable nonempty subsets. Each state has at most one successor per physical Alice edge. The integer adjacency entry counts the distinct physical edge labels taking one state to another. This right-resolving presentation counts words without counting their different Bob lifts. Its reachable recurrent blocks have spectral radii whose maximum $\rho$ gives the language growth and hence $h_{\rm top}(Y_0)=\log\rho$. Exact field comparisons construct $J_0$, and an integer characteristic polynomial and root isolation specify $\rho$. $\square$
+
+At positive temperature the analogous general variational conclusion is
+
+$$
+\mathcal P(t)-tV\ \downarrow\
+\max_{\mathcal A(\eta)=V}h(\eta).
+\tag{194.17}
+$$
+
+The same compactness proof applies with $V-\mathcal A$ in place of $\mathcal A-a_*$. It selects maximal-entropy maximizing laws along accumulation subsequences. Unlike (194.15), (194.17) does not supply a finite sofic presentation or an exact entropy algorithm for the maximizing face of an arbitrary pair.
+

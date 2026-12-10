@@ -1,0 +1,28 @@
+### 194.6. Exact equality at the synchronized product ceiling
+
+Let $b_*$ be the maximum cycle mean of the same synchronized product. For exact $K$ payoffs, shortest-path arithmetic after subtracting the payoffs from $b_*$ gives a vertex potential $d_+$ and nonnegative reduced costs
+
+$$
+c_+(f,e)=b_*-P(f,e)+d_+(\operatorname{src}(f,e))-d_+(\operatorname{dst}(f,e)).
+$$
+
+Call an Alice edge $e$ safe if $c_+(f,e)=0$ for every Bob edge $f$. Write $X_+$ for the two-sided shift of the safe Alice subgraph. Take a primitive exponent $B$ such that Bob can join any two vertices at every length at least $B$. Let $U(w)$ count unsafe edges in $w$ and, when any reduced cost is positive, let $\gamma_+$ be the least positive one. Then for a length-$n$ Alice word with free-endpoint Bob,
+
+$$
+\frac{\gamma_+}{B+1}U(w)-\operatorname{osc}(d_+)
+\le nb_*-F(w)
+\le \bigl(\max c_+\bigr)U(w)+\operatorname{osc}(d_+).
+$$
+
+The left inequality follows by choosing unsafe positions greedily with spacing at least $B+1$. Each selection removes at most $B+1$ unsafe positions. At every selected position choose a Bob edge of positive reduced cost. The intervening gaps give legal connectors between all selected edges. Extend the resulting Bob path at its two free ends. Its reduced cost is at least $\gamma_+$ times the number of selected positions. The right inequality holds along every actual Bob path. The potential telescope varies by at most its oscillation. For a prescribed Bob start the same proof discards the first $B$ positions before choosing the witnesses, changing the bound by a constant. If all reduced costs vanish, the telescope alone gives the result.
+
+Thus for any invariant Alice law $\eta$, the asymptotic expected payoff is $b_*$ exactly when $\eta$ is supported on $X_+$. The original game attains its upper joint threshold $b_*$ exactly when the safe subgraph contains a directed cycle. A safe cycle gives an actual periodic Alice strategy. If there is no safe cycle, every block of $|V_H|$ Alice edges contains an unsafe edge, so
+
+$$
+V \le b_*-\frac{\gamma_+}{(B+1)|V_H|}.
+$$
+
+Exact cycle-mean arithmetic in $K$ and a directed cycle search therefore decide the closed threshold $V\ge b_*$ and give an explicit separation margin in the strict case. When equality holds, the maximal entropy of the positive-temperature ground face is the logarithm of the Perron spectral radius of the safe edge graph. This calculation uses the same recovered physical edges as the threshold test. The two cycle means bound the original value.
+
+The two endpoint criteria should be read with the original scope of Q6.1. For unrestricted instances the first volume's Theorem 22.1 gives undecidability of zero comparison even under the promise that the value belongs to $K$. The present lower and upper thresholds are derived from the input's synchronized product. The general field-membership question remains open.
+

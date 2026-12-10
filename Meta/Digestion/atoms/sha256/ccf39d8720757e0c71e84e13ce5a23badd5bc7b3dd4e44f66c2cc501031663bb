@@ -1,0 +1,28 @@
+**Lemma 194.3 (Whole-word periodic certificates).** The rate $r(u)$ is the minimum cycle mean of $B_u$, divided by $d$. It belongs to $K$ for $K$ inputs and is exactly computable. Closing any length-$n$ Alice word $w$ by an $a$-edge bridge gives a closed word $u$ with
+
+$$
+\left|(n+a)r(u)-F(w)\right|\le aM+2C.
+\tag{194.10}
+$$
+
+Moreover $V$ exists, equals $\sup_u r(u)$, and equals $\max_\eta\mathcal A(\eta)$.
+
+*Proof.* The support of $B_u$ is the Boolean $d$th power of Bob's primitive adjacency, hence is primitive. A minimizing length-$m$ macro path decomposes into directed cycles and a residual simple path. Removing that bounded residual gives the minimum-cycle-mean lower bound up to $O(1)$. Repeating a minimizing cycle and taking a terminal fragment gives the reverse bound. This proves the formula for $r(u)$ with $O(1/m)$ normalized error. Primitive macro connectors handle each prescribed Bob start. In $K$, finite minima, sums and division by cycle lengths stay in $K$.
+
+Iterating (194.2) on $u^m$ gives $F(u)\le d r(u)\le F(u)+C$. Also $|F(u)-F(w)|\le aM+C$, proving (194.10). The inequality $V_{n+m}\le V_n+V_m+C$ gives existence of $V$. Repeating a closed $u$ at all horizons, with bounded terminal fragments, gives $V\ge r(u)$. Closing maximizing words and using (194.10) gives the reverse supremum equality. Finally, for $\beta>0$,
+
+$$
+\beta V_n\le g_n(\beta)\le\beta V_n+nH_0.
+$$
+
+Take $n\to\infty$, then $\beta\to\infty$, and use (194.6). The entropy bound $0\le h(\eta)\le H_0$ proves $V=\max_\eta\mathcal A(\eta)$. $\square$
+
+Form the actual synchronized product $J=G\times H$. Its vertices are $(j,i)$ and its edges are pairs $(f,e)$ of physical Bob and Alice edges, with weight $P(f,e)$. It is primitive. Let $a_*$ be its minimum cycle mean. Subtract $a_*$ and take shortest-path distances $d$ from a new source with zero arcs to every product vertex. There are no negative cycles. Thus the exact reduced costs satisfy
+
+$$
+c(f,e)=P(f,e)-a_*+d(\operatorname{src}(f,e))-d(\operatorname{dst}(f,e))\ge0.
+\tag{194.11}
+$$
+
+Put $R=\max d-\min d$. Let $J_0$ retain every product vertex and just the zero-$c$ edges, labelled by their actual Alice edge $e$. Let $\mathcal L_0$ consist of labels of its finite paths with all starting and terminal vertices allowed. Let $Y_0$ be the two-sided projection of its bi-infinite paths. We distinguish $\mathcal L_0$ from $\mathcal L(Y_0)$ because finite zero paths can be transient.
+

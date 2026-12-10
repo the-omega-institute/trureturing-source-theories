@@ -1,0 +1,4 @@
+### 194.3. Exact physical periods and the joint product floor
+
+For a closed Alice word $u$ of length $d$, let $B_u(j,j')$ be the minimum total payoff of a Bob walk from $j$ to $j'$ over that entire word. Set an entry to $+\infty$ when its endpoints are infeasible. Define $r(u)=\lim_m F(u^m)/(md)$.
+
