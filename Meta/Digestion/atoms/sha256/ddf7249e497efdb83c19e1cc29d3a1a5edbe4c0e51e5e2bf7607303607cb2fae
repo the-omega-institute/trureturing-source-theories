@@ -1,0 +1,100 @@
+**Theorem 52.1 (One-omission common-row continuation).** Retain the literal native prism, path orientations, lengths $(4,5,4,5)$, original single-use verticals, and three-static-substitution access model of §§45 and 51. Let $d\ge2$, let $0\ne\delta\in R=\mathbb Z/d$, and choose any one of the sixteen paths $f$ outside row $ab$. Condition on the following unmarked $39$-query transcript: one original segment from every horizontal path, followed by a second distinct segment from every path except $f$, with reply $\delta$ on both sampled segments of $U_{ab}$ and zero on every other sampled coordinate. No vertical has been queried. The exact additional hard cap for the entire residue current is six, both deterministically and with pointwise almost-sure exact private randomness. The same holds after translation by any fixed integral comparison circulation reduced modulo $d$.
+
+At every prime power $d=p^k$, the exact additional cap is also six for the full physical modular Hodge response $A_pi(z)$ on the same retained complex of §45.8, with the same prefix and original coordinate oracle. Consequently this fixed-prefix architecture has exact total cap $45$, although the unrestricted cap is $44$ by §51.
+
+*Proof.* Use head-positive incidence $D$ on the ordered source rows $(ab,ac,cb,ad,db)$. The honest path coefficients and actual verticals satisfy
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P).
+$$
+
+A path symbol below denotes coefficient one along every original segment of that path; undisplayed horizontal coefficients vanish and all four verticals are forced by this formula. Write $g$ for the other detour row in the triangle through $ab$ and the row of $f$: the pairs of detour rows are $(ac,cb)$ and $(ad,db)$. The exact compatible-current list is
+
+$$
+\begin{aligned}
+W_0&=0,& W_1&=U_{ab}-P_{ab},\\
+W_2&=U_{ab}-L_{ab},& W_3&=U_{ab}-Q_{ab},\\
+W_{4+j}&=U_{ab}-f-j_g,&&j\in(U,P,L,Q),
+\end{aligned}
+\tag{52.1}
+$$
+
+scaled by $\delta$, with prefix costs $(2,2,2,2,3,3,3,3)$. The indexing $4+j$ means $4,5,6,7$ in the displayed path order.
+
+To see completeness, let $r$ be the pathwise prefix reply and $\varepsilon=r-\text{honest coefficient}$. Conservation requires
+
+$$
+\sum_i D_{\operatorname{row}(i)}\varepsilon_i=\delta D_{ab}.
+\tag{52.2}
+$$
+
+Changing a twice-sampled path costs two actual substitutions; changing $f$ costs one. Budget three permits at most one changed paired path, possibly together with $f$. A single change must be on $ab$, with error $\delta$, giving the four row objects. Two changes cannot have coincident source rows: leaf elimination on the remaining two-edge forest would force a forbidden zero coefficient. With distinct rows, any leaf of the three-edge source support likewise forces a nonzero coefficient to vanish. The support must therefore be the triangle through $ab$ and the row of $f$, and the paired path lies on $g$. The endpoint equations force both errors to equal $\delta$. This proves (52.1), over every ring $R$, without division by $\delta$.
+
+These are literal integral-current shapes. Their source totals are zero for the row shapes and either $(1,-1,-1,0,0)$ or $(1,0,0,-1,-1)$ for a triangle. Their incidence vanishes over the integers, and the displayed forced verticals cancel the upper and lower imbalances. Scaling by an integral representative of $\delta$ gives integral lifts. More generally, an arbitrary comparison circulation lifts by lifting its source-cycle coefficients and $U,P,L$, then setting $Q=T-U-P-L$ and $V=-D(U+P)$. Translation subtracts that same current from the replies and honest word on every coordinate, preserving exact discrepancy counts.
+
+For the lower bound, every physical coordinate on the eight integer shapes (52.1) has either one honest value or two consecutive integer values. Scaling by nonzero $\delta$ leaves the two values distinct even when $\delta$ is a nonunit or has order two. Replace a two-value question by its binary prediction vector on $(W_0,\ldots,W_7)$, and identify complementary vectors. Include the constant vector as well. There are thirteen question types for each $f$: twelve nonconstant partitions and one constant partition. Grant unlimited fresh copies of every type, including vertical types. This relaxation gives the questioner at least as much power as the original physical oracle.
+
+Here is a reconstructible finite adversary test. Construct the twenty horizontal columns and four vertical columns of (52.1) using $V=-D(U+P)$. For each column, sort its distinct values, replace them by ranks $0,1$ (the single value has rank zero), canonicalize its prediction vector $v$ as $\min_{\rm lex}(v,1-v)$, deduplicate, and sort lexicographically to obtain $Q_f$. A state is $(c,h)$, where $c\in\{0,1,2,3,4\}^8$ records total discrepancy costs clipped at four and $h$ is the number of questions remaining. Define
+
+$$
+\begin{aligned}
+L(c)&=\{i:c_i\le3\},\\
+S(c,q,r)_i&=\min\{4,c_i+\mathbf1_{q_i\ne r}\},\\
+\operatorname{Win}(c,h)&=\text{true}\quad\text{if }|L(c)|\le1,\\
+\operatorname{Win}(c,0)&=\text{false}\quad\text{if }|L(c)|\ge2,\\
+\operatorname{Win}(c,h)&=\bigvee_{q\in Q_f}\ \bigwedge_{r\in\{0,1\}}
+  \operatorname{Win}(S(c,q,r),h-1)\quad(h>0, |L(c)|\ge2).
+\end{aligned}
+\tag{52.3}
+$$
+
+For every $f$, the root $((2,2,2,2,3,3,3,3),5)$ loses. The supplied `one_omission_certificate.json` certifies this by a finite inductive DAG rather than requiring trust in a minimax search. A game records `omitted`, the eight integer `words`, the sorted `questions`, its `root`, and `states`. A state row has layout $[c_0,\ldots,c_7,h,\text{replies}]$. Reconstruct the words and questions as above; verify that the root is present, state keys are unique, every state has at least two live objects, and costs and horizons are in range. At $h=0$ the reply list is empty. At positive $h$ it has one binary reply $r_q$ for every $q\in Q_f$, and every child $(S(c,q,r_q),h-1)$ is present. Induction on $h$ proves every recorded state losing. This is a local certificate check, independent of the winning-state solver.
+
+For example, for $f=U_{ac}$, in the object order (52.1), $Q_f$ is the following compact list of binary vectors:
+
+```text
+00000000 00000001 00000010 00000011 00000100
+00001000 00001111 00010000 00100000 00110000
+00110011 01000000 01111111
+```
+
+At the root the stored replies in this order are twelve zeros followed by one. The sixteen DAGs contain $27{,}856$ states altogether: $1{,}620$ each when $f$ is upper ($U$ or $P$), and $1{,}862$ each when it is lower ($L$ or $Q$). Thus the check covers every one of the sixteen choices, rather than a symmetry assumption about omissions.
+
+To map the binary adversary back to the original problem, undo the possible complementation and return the corresponding honest coordinate value scaled by $\delta$. At a constant question the adversary can return the common value; the other reply cannot restore a lost distinction. Along an actual policy, all queried original coordinates are distinct. Each surviving current extends the finite transcript to a static whole word by using the recorded replies on queried coordinates and its honest values everywhere else. Its total discrepancies are exactly its unclipped cost, at most three: every nonzero difference used here is $\pm\delta$. At least two distinct full currents survive five further questions. Consequently no five-query physical continuation identifies the current.
+
+The second supplied certificate, `one_omission_witnesses.json`, gives sixteen concrete physical traces, each with two ambiguous integral-current/static-word completions. For a small example take $f=U_{ac}$. Query its second segment, then $V_a,V_b$, then fresh third segments of $U_{ab},P_{ab}$. The normalized replies may be
+
+$$
+(0,0,0,0,-\delta).
+$$
+
+Both $0$ and $\delta(U_{ab}-P_{ab})$ remain compatible. Number all original horizontal segments starting at zero, by rows $(ab,ac,cb,ad,db)$ and paths $(U,P,L,Q)$ with lengths $(4,5,4,5)$; the verticals $V_a,V_b,V_c,V_d$ are positions $90,91,92,93$. This trace is at positions $(19,90,91,2,6)$. The zero current's static completion has mismatches $\{0,1,6\}$; the other current's completion has mismatches $\{2,4,5\}$. Set every other unqueried coordinate honestly for each current. These exact mismatch counts persist under every nonzero scaling modulo every $d$. The example illustrates a branch; the full DAG, not this single trace, supplies a reply against every question choice.
+
+For the matching upper bound, execute the following physical continuation, using the established policy of §§50–51. First query the omitted second segment of $f$.
+
+If it differs from the first reply, the stage now has forty queries and a marked pair. Apply the marked full-current continuation of Theorem 50.1, which uses at most four more original coordinates; this branch costs at most five additional queries. This is the proved marked policy, including its §45.6 cases. In its formerly exceptional list, two fresh marked-path readings leave either the singleton candidate or saturated candidates; an original endpoint vertical and one fresh partner segment finish. All these capacities are available after the forty-query stage.
+
+If the new reply agrees, all twenty paths have two agreeing readings. Any change of coefficient costs two, so conservation leaves exactly the four row objects in (52.1), each with prefix cost two and at most one future substitution. The outside coefficients are known. Normalize each of the two distinct endpoint verticals of $ab$ by subtracting the known outside incidence and applying the fixed sign, so each honestly reports the same upper sum $S_{ab}$. Query both actual endpoint verticals. The row objects have upper sum zero for $W_0,W_1$, and $\delta$ for $W_2,W_3$.
+
+If the two normalized replies agree, at least one is honest and the common value identifies the pair. Query three fresh segments of $P_{ab}$ for the pair $W_0,W_1$, or of $Q_{ab}$ for the pair $W_2,W_3$. Their majority identifies the full current despite the one possible remaining substitution. Each long path has exactly three unused segments. If the two vertical replies disagree, every survivor has spent its last substitution on a vertical; three truthful fresh segments, one each on $P_{ab},L_{ab},Q_{ab}$, distinguish the four row objects. Thus this branch uses at most $1+2+3=6$ additional original queries. No transformed-coordinate query, repeated vertical, or extra short-path capacity is assumed. Together with the lower bound this proves exact six.
+
+The certificate lower bound also gives exact six for the specified two-omission $38$-query common-row stage of §51. Restrict its twelve candidates to the four row objects and the four $U_{ac}$ triangles. They have the same prefix costs as above. Every coordinate of the additional omitted path $L_{ad}$ is constant on this subfamily, already available with unlimited multiplicity in the relaxed game. Five queries still fail; the literal six-query tree of §51 supplies the upper bound. This sharpness assertion leaves attribution of that tree and of unrestricted exact $44$ with §51.
+
+For private randomness, at each fixed modulus the residue currents and static received words on the fixed finite ambient edge set form a finite collection. Choose integral lifts, and intersect the probability-one correctness and uniform-cap events for all allowed input/word pairs compatible with this prefix. A seed in that intersection would turn any randomized five-query continuation into a deterministic one, contradicting the certificate. This reasoning never chooses an experiment's actual input or word after seeing its seed.
+
+Finally retain the actual complex $X$, integer boundary maps $B_1,B_2$, and literal mask zero-extension $i$ of §§39 and 45.8. Since the mask is an oriented subgraph, $B_1i(z)=0$ for a mask circulation and mask restriction composed with $i$ is the identity. At precision $p^k$ put
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+$$
+
+The finite geometric identity gives $A_pG=GA_p=I$ modulo $p^k$, and
+
+$$
+A_pi(z)-i(z)=B_2\bigl(pB_2^{\mathsf T}i(z)\bigr).
+$$
+
+Thus the output maps $z\mapsto A_pi(z)$ and $y\mapsto\operatorname{res}_{\rm mask}(Gy)$ are mutually inverse on the response image and require no queries. They preserve the identical prefix, integral input, static corrupted word, seed, error budget, and original physical query positions. The new conditional exact-six result, its fixed-prefix total $45$, and the stated two-omission sharpness therefore transfer exactly to the full ambient physical Hodge response at every prime power. Distinct witness currents have distinct full responses. This is not a scalar-class transfer or a query oracle for transformed coordinates, and it does not recover a unique integral representative. $\square$
+

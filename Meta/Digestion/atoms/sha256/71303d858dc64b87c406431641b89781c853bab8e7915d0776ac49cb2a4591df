@@ -1,0 +1,4 @@
+## 52. Exact six-query continuation after one common-row omission
+
+The unrestricted full-current cap $44$ is already Theorem 51.1, at Theory source pin `fa74617c5bfbc5cdd157c5f1bc29b0acd8067f1b`. This section adds a conditional obstruction for a different prefix: omitting only one outside second reading on the exceptional common row still costs $39+6=45$. It does not give an unrestricted lower bound of $45$. In particular, the two-omission $38+6$ construction remains the construction of §51.
+
