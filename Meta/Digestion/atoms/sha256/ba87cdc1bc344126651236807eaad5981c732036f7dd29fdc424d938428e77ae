@@ -1,0 +1,24 @@
+## 1121. Controlled Petz neighborhoods at both retained-population endpoints
+
+This section extends the two-flag product-source estimates of §§1118–1119 to two controlled neighborhoods in which the retained population approaches either endpoint. Use the faithful reference (1119.1), with $e$ in place of $\epsilon$. Thus $j=\pm1$, $\tau=(r,1-r)$, $v=(v,1-v)$, $d=(d,1-d)$ and
+
+$$
+\begin{gathered}
+ s_j=(1-t^2)v_j,\qquad W_j=jt\sqrt{1-d_j}\,e^{\mathrm i\phi},\\
+ M_j=(1+e^2)Z_{e,j}=
+ \begin{pmatrix}
+ e^2(s_j+|W_j|^2)&e\overline W_j\sqrt{d_j}\\
+ eW_j\sqrt{d_j}&d_j
+ \end{pmatrix},\qquad
+ Q=\frac{\operatorname{diag}(e^2,1)}{1+e^2},\\
+ \rho=\bigoplus_j\tau_jp,\qquad
+ K_j=\sqrt{Z_{e,j}}Q^{-1/2},\qquad
+ Y_e=\bigoplus_jK_jpK_j^*,\\
+ \Delta_e=D(\rho\Vert Z_e)-D(p\Vert Q),\qquad
+ N_e=\|\rho-Y_e\|_1^2.
+\end{gathered}
+\tag{1121.1}
+$$
+
+The channel is the partial trace of the classical flag. Both flags retain their actual masses in the ordinary Petz return. Logarithms are natural and the trace norm is unhalved. Put $u=v-r$ and $f=d-r$.
+
