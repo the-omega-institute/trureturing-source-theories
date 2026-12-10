@@ -1,0 +1,4 @@
+## 70. Several shifted resolvents from the same physical heat readings
+
+This section estimates several balanced resolvent values from one common list of physical heat readings. The positive spectral-ball family and its physical scalar reduction are those of [Passive Metric Graph Diffusion, Theorem 81.1](PASSIVE_METRIC_GRAPH_DIFFUSION.md) and §§67–69 above. The source baseline is `31a862a84bd7e1ac951d480007b601ce1fc9e89c`, manuscript `docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`. The result below is an ordinary mathematical proof, developed from the supplied research text `proof.txt`; it asserts a matched order for fixed budgets and shifts, without asserting a new sharp constant.
+

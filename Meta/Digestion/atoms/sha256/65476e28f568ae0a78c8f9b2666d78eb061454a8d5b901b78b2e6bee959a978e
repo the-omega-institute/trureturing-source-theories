@@ -1,0 +1,13 @@
+### 70.8. Reciprocal targets and scope
+
+Positivity and unit mass put each target in the exact physical interval
+
+$$
+I_{\ell,\epsilon}=
+\left[\frac1{\alpha_\ell+D\epsilon},\frac1{\alpha_\ell}\right].
+$$
+
+Clip a scalar estimate to this interval before inversion. Clipping cannot increase its squared error, and inversion has Lipschitz constant at most $(\alpha_\ell+D\epsilon)^2$. Conversely clip an estimate of $1/Q_\ell$ to $[\alpha_\ell,\alpha_\ell+D\epsilon]$ and invert, with Lipschitz constant at most $\alpha_\ell^{-2}$. These constants are uniform for small $\epsilon$. Apply these transformations componentwise and sum the squared inequalities to transfer both minimax bounds between the joint $Q$ and reciprocal targets. Projecting a matrix estimate onto the Frobenius-unit $V$ line gives the corresponding lower transfer for $V/Q_\ell$; outputting $V$ times a scalar estimate gives the upper transfer. Every transformation preserves the observation policy and its causal, fixed-before-seed quantifiers. This completes the proof. $\square$
+
+The new deduction is the simultaneous shifted-target exponent $d=N+1+\lfloor N/L\rfloor$, obtained by balanced multiple orthogonality together with a uniform joint residual obstruction and the physical causal noise test. The positive graph and uniform-ball affine-section method are inherited from Passive Metric Graph Diffusion §81 and §§68–69. The multiple Laguerre polynomial of the second kind is classical, as attributed in §70.2. All claims here concern squared expected loss, fixed finite $N,L$ and distinct fixed shifts; no uniformity in growing budgets, growing numbers of targets or merging shifts is asserted.
+

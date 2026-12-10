@@ -1,0 +1,66 @@
+### 70.3. Exact moments and a positive-root balanced design
+
+Write $v(x)=(1,x,\ldots,x^D)$. The known mass is $v(1)\cdot w=1$, and the normalized physical reading at age $t$ has row $v(x)$, $x=e^{-\epsilon t}$. For every $\ell$,
+
+$$
+a_\ell(j)=\frac1\epsilon\int_0^1 x^{\alpha_\ell/\epsilon-1}x^j\,dx.
+$$
+
+Let $\nu_{\ell,\epsilon}$ be the pushforward of $\epsilon^{-1}x^{\alpha_\ell/\epsilon-1}dx$ under $y=(1-x)/\epsilon$. Its density and all nonnegative integer moments are exactly
+
+$$
+\nu_{\ell,\epsilon}(dy)
+=(1-\epsilon y)^{\alpha_\ell/\epsilon-1}
+ \mathbf1_{(0,1/\epsilon)}(y)\,dy,
+$$
+
+$$
+M_{\ell,k}(\epsilon)
+=\int y^k\,d\nu_{\ell,\epsilon}
+=\epsilon^{-k-1}B(\alpha_\ell/\epsilon,k+1)
+=\frac{k!}{\prod_{j=0}^k(\alpha_\ell+j\epsilon)}
+\longrightarrow\frac{k!}{\alpha_\ell^{k+1}}.                \tag{70.7}
+$$
+
+The beta integral gives the equality, including $M_{\ell,0}=1/\alpha_\ell$. The limiting moments are those of $e^{-\alpha_\ell y}dy$.
+
+Choose a balanced multi-index with $n_\ell\in\{m,m+1\}$ and $\sum_\ell n_\ell=N$. Define the monic degree-$N$ polynomial $g_\epsilon$ by the exact equations
+
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y)=0,
+\qquad 0\leq k<n_\ell.                                   \tag{70.8}
+$$
+
+Its coefficient matrix tends, by (70.7), to the invertible matrix in (70.6). For small $\epsilon$ it is invertible, and $g_\epsilon$ converges coefficientwise to that classical multiple Laguerre polynomial. Its $N$ roots $y_i(\epsilon)$ are distinct, real and positive for small $\epsilon$. Indeed put disjoint positive intervals around the simple limiting roots, with opposite signs at each pair of endpoints. Coefficient convergence and the intermediate value theorem put a real root in each interval, accounting for all $N$ roots and proving their convergence and simplicity. Thus
+
+$$
+x_i=1-\epsilon y_i\in(0,1),\qquad
+t_i=-\epsilon^{-1}\log(1-\epsilon y_i)>0,
+\qquad t_i\longrightarrow r_i>0.                         \tag{70.9}
+$$
+
+These are actual finite positive physical ages.
+
+Let $S$ be the orthogonal complement in $\mathbb R^q$ of $v(1),v(x_1),\ldots,v(x_N)$. A basis of $S$ is given by the coefficient vectors $p_k$ of
+
+$$
+P_k(X)=(1-X)^{k+1}\prod_{i=1}^N(x_i-X),
+\qquad 0\leq k<D-N.                                     \tag{70.10}
+$$
+
+Every annihilating polynomial has the $N+1$ distinct roots $1,x_1,\ldots,x_N$, hence is divisible by their product; the powers of $1-X$ span the quotient space. Also $P_k$ tends to $(1-X)^{N+k+1}$. These limiting coefficient vectors are independent, so the basis Gram matrix and its inverse remain bounded. Substitution in the moment representation gives the exact identity
+
+$$
+a_\ell\cdot p_k
+=\epsilon^{N+k+1}
+ \int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y).        \tag{70.11}
+$$
+
+This is zero for $k<n_\ell$. All other integrals here are bounded by (70.7) and boundedness of the coefficients of $g_\epsilon$. If $r_\ell=P_Sa_\ell$, the Gram formula
+$\|r_\ell\|_2^2=b_\ell^{\mathsf T}\operatorname{Gram}(p_k)^{-1}b_\ell$, with $(b_\ell)_k=a_\ell\cdot p_k$, proves
+
+$$
+\|r_\ell\|_2=O(\epsilon^{N+1+n_\ell})=O(\epsilon^d).
+                                                               \tag{70.12}
+$$
+

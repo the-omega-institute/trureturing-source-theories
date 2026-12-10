@@ -1,0 +1,66 @@
+### 70.7. Physical Gaussian testing under arbitrary causal actions
+
+Suppose $\sigma>0$. Define the projected binomial basis and its dual by
+
+$$
+B_k=P_H\bigl(\tbinom jk\bigr)_{j=0}^D,\quad1\leq k\leq D,
+\qquad B_k\cdot g_r=\delta_{kr},\quad g_r\in H.
+$$
+
+These $B_k$ are a basis: a linear combination of the unprojected columns that is constant is zero at $j=0$, and then zero in every coefficient by the triangular binomial matrix. The binomial expansion of $x^j$ gives the exact identities
+
+$$
+v(x)\cdot g_1=x-1,\qquad
+F_{g_1}(t)=e^{-t}(e^{-\epsilon t}-1),\qquad
+ a_\ell\cdot g_1=-\frac{\epsilon}{\alpha_\ell(\alpha_\ell+\epsilon)}.
+                                                               \tag{70.22}
+$$
+
+Here $F_{g_1}$ denotes the linear heat functional applied to a direction. The last equality follows by integrating the first against $\epsilon^{-1}x^{\alpha_\ell/\epsilon-1}dx$.
+
+Choose two fixed physical inputs $w_\pm=w_*\pm s g_1$, with
+
+$$
+s=c_0\min\{1,\sigma/\epsilon\},
+$$
+
+where $c_0>0$ will be small enough that $s\|g_1\|_2\leq R$. Let $P_\pm$ be the laws of seed and transcript under any admitted causal policy. Complete stopped runs to $N$ physical calls at a fixed positive age, preserving their original output. At a common recorded seed and history the two laws choose exactly the same next age, however discontinuous that Borel choice is. Their conditional reply laws are Gaussians of variance $\sigma^2$ with mean difference $2sF_{g_1}(t)$. Since
+
+$$
+|F_{g_1}(t)|\leq\epsilon t e^{-t}\leq\epsilon/e
+\qquad(t>0),
+$$
+
+the sequential chain rule for relative entropy yields
+
+$$
+\operatorname{KL}(P_+\|P_-)
+\leq\frac{2Ns^2\epsilon^2}{e^2\sigma^2}
+\leq\frac18                                                   \tag{70.23}
+$$
+
+after reducing $c_0$ if necessary. The seed has the same law under both inputs and contributes zero relative entropy. Independent ancillary matrix coordinates also contribute zero. Marginalizing the extra completed replies can only reduce relative entropy. This proves the bound uniformly for the original stopped policies, without differentiating their actions or bounding their ages.
+
+The first target separation is exactly
+
+$$
+\delta=|Q_1(w_+)-Q_1(w_-)|
+=\frac{2s\epsilon}{\alpha_1(\alpha_1+\epsilon)}
+\geq c_1\min\{\epsilon,\sigma\}.                           \tag{70.24}
+$$
+
+Turn any vector estimator into the test choosing the nearer of these two first-coordinate target values, with a fixed tie rule. On a testing error its squared first-coordinate error is at least $\delta^2/4$. With equal input probabilities, its average squared vector loss is at least
+
+$$
+\frac{\delta^2}{8}\bigl(1-\|P_+-P_-\|_{\mathrm{TV}}\bigr).
+$$
+
+Pinsker's inequality and (70.23) give total variation at most $1/4$, so
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)
+\geq c_2\min\{\epsilon^2,\sigma^2\}.                       \tag{70.25}
+$$
+
+For $\sigma=0$ this inequality is trivial. Combining (70.21) and (70.25) uses only $\max\{a,b\}\geq(a+b)/2$, and proves the lower bound of (70.2). No assertion that separate sharp constants add is needed for this order result.
+

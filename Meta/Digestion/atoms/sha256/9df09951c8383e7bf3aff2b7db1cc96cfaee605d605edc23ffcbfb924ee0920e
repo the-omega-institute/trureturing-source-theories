@@ -1,0 +1,48 @@
+### 70.4. Bounded coefficients for raw physical readings
+
+The projection onto the observed row space has a unique representation
+
+$$
+a_\ell=c_{\ell0}\mathbf1+
+ \sum_{i=1}^N c_{\ell i}e^{-t_i}v(x_i)+r_\ell.
+                                                               \tag{70.13}
+$$
+
+The coefficients of the raw physical readings, $c_{\ell i}$, are uniformly bounded. To verify this without assuming stability of the coalescing rows, let
+
+$$
+\Delta^k f(0)=\sum_{j=0}^k(-1)^{k-j}\binom kj f(j).
+$$
+
+For $1\leq k\leq N$, $\Delta^k\mathbf1=0$,
+$\Delta^k v(x)(0)=(x-1)^k$, and the exact moment representation gives
+$\Delta^k a_\ell(0)=(-\epsilon)^kM_{\ell,k}(\epsilon)$.
+Apply this functional to (70.13) and divide by $(-\epsilon)^k$. Then
+
+$$
+M_{\ell,k}(\epsilon)
+=\sum_{i=1}^N c_{\ell i}e^{-t_i}y_i^k
+ +O(\epsilon^{d-k}),\qquad 1\leq k\leq N.                 \tag{70.14}
+$$
+
+The residual estimate follows from (70.12) and the fixed norm of each difference functional. The matrix $(y_i^k)_{1\leq k,i\leq N}$ tends to an invertible matrix: its determinant is a nonzero Vandermonde determinant times $\prod_i r_i$. Since $d>N$, the right-hand error is bounded and tends to zero, the exact moments are bounded, and $e^{t_i}$ stays bounded by (70.9). This proves the coefficient claim.
+
+Use the centered affine estimator
+
+$$
+\widehat Q_\ell
+=a_\ell\cdot w_*+
+ \sum_{i=1}^N c_{\ell i}\bigl(Z_i-F_{w_*}(t_i)\bigr).
+$$
+
+For $w=w_*+h$ its bias is $-r_\ell\cdot h$, of magnitude at most $R\|r_\ell\|_2$. Its noise variance is exactly $\sigma^2\sum_i c_{\ell i}^2$. Therefore
+
+$$
+\sup_{w\in\mathcal B}\mathbb E\|\widehat{\mathbf Q}-\mathbf Q(w)\|_2^2
+=O(\epsilon^{2d}+\sigma^2).                               \tag{70.15}
+$$
+
+Errors across targets may be correlated, but squared Euclidean loss sums their individual second moments. In particular the noise here is physical: rewriting the estimator in normalized readings would give coefficients $c_{\ell i}e^{-t_i}$ and variances $\sigma^2e^{2t_i}$, yielding exactly the same expression.
+
+Alternatively $\|P_Ha_\ell\|_2=O(\epsilon)$, as follows by subtracting the constant vector $\alpha_\ell^{-1}\mathbf1$. The constant estimate $\mathbf Q(w_*)$ has worst-case risk $O(\epsilon^2)$. Use (70.15) for $\sigma\leq\epsilon$ and this constant estimate otherwise. This proves the upper bound in (70.2).
+

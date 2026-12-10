@@ -1838,3 +1838,410 @@ Finally, for $N=1$ one has $D=3$, $q=4$, $R=1/8$, $b=2$, $M=20$, $P_1(t)=t-2$, $
 The additional deduction here is the critical-noise coefficient for the full Borel private causal class on the existing physical family. The Radau design and noiseless sharp coefficient are inherited from §§67–68; the affine-section argument is inherited from Passive Metric Graph Diffusion, Theorem 81.1. The fixed smooth endpoint priors, frozen-noise shared subprobability, directional score, and within/between variance argument together supply the noisy extension. The statement is a squared expected-risk asymptotic for fixed $N$ and finite $\kappa$; no absolute-loss noisy coefficient or uniform-in-$N$ limit is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 70. Several shifted resolvents from the same physical heat readings
+
+This section estimates several balanced resolvent values from one common list of physical heat readings. The positive spectral-ball family and its physical scalar reduction are those of [Passive Metric Graph Diffusion, Theorem 81.1](PASSIVE_METRIC_GRAPH_DIFFUSION.md) and §§67–69 above. The source baseline is `31a862a84bd7e1ac951d480007b601ce1fc9e89c`, manuscript `docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`. The result below is an ordinary mathematical proof, developed from the supplied research text `proof.txt`; it asserts a matched order for fixed budgets and shifts, without asserting a new sharp constant.
+
+**Theorem 70.1 (Joint shifted-resolvent squared risk under physical Gaussian noise).** Fix integers $N\geq1$ and $L\geq1$, and distinct fixed numbers $\alpha_1,\ldots,\alpha_L\geq1$. Set
+
+$$
+D=2N+1,\qquad q=D+1,\qquad n=q+2,\qquad
+R=\frac1{2q},\qquad \gamma=1-\frac1{4n},
+$$
+
+$$
+H=\mathbf1^\perp\subset\mathbb R^q,\qquad
+w_*=q^{-1}\mathbf1,\qquad
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\}.
+$$
+
+Use the actual labelled positive complete-network family constructed below, with unit vertex masses, no grounds, fixed ports, and known poles $\lambda_j=1+j\epsilon$, $0\leq j\leq D$. Its conductances are at least $3/(4n)$ and its exact gap is $\gamma$ for $0<\epsilon\leq1/(4nD)$. Each reading is
+
+$$
+Z_i=F_w(t_i)+\sigma E_i,\qquad
+F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t},\qquad
+E_i\overset{\mathrm{iid}}\sim\mathcal N(0,1).                 \tag{70.1}
+$$
+
+Noise is added to the raw physical scalar, before multiplication by $e^{t_i}$. The seed, input and fresh measurement errors are independent. Allow all jointly Borel private causal policies with at most $N$ positive finite ages, including arbitrary large ages, repetitions, stopping, and Borel terminal estimates. The physical input is fixed before the seed and noise. For
+
+$$
+a_\ell(j)=\frac1{\alpha_\ell+j\epsilon},\qquad
+Q_\ell(w)=a_\ell\cdot w,\qquad
+\mathbf Q(w)=(Q_1(w),\ldots,Q_L(w)),
+$$
+
+let
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)
+=\inf_{\mathcal A}\sup_{w\in\mathcal B}
+ \mathbb E\|\widehat{\mathbf Q}_{\mathcal A}-\mathbf Q(w)\|_2^2.
+$$
+
+Put $m=\lfloor N/L\rfloor$ and $d=N+1+m$. There are constants $c,C,\epsilon_0>0$, depending only on $N,L$ and the fixed shifts, such that, simultaneously for $0<\epsilon<\epsilon_0$ and every $\sigma\geq0$,
+
+$$
+\boxed{\quad
+c\bigl(\epsilon^{2d}+\min\{\sigma^2,\epsilon^2\}\bigr)
+\leq\mathfrak R_{N,L}(\epsilon,\sigma)
+\leq C\bigl(\epsilon^{2d}+\min\{\sigma^2,\epsilon^2\}\bigr).
+\quad}                                                        \tag{70.2}
+$$
+
+The same order holds for the joint vector $(1/Q_\ell)_\ell$ under squared Euclidean loss, and for $(V/Q_\ell)_\ell$ under the sum of squared Frobenius losses, where
+
+$$
+V=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad \|V\|_F=1.
+$$
+
+It also holds if each full physical heat matrix has fresh isotropic Gaussian error of covariance $\sigma^2 I$ in its Frobenius space. A deterministic fixed-age design attains the order when $\sigma\leq\epsilon$; the known center suffices when $\sigma>\epsilon$.
+
+For $L=1$, $d=2N+1$, in agreement with the single-target order. For every $L\geq2$, $d<2N+1$: estimating the targets jointly from the same budget has a worse noiseless coalescence exponent than estimating any one target alone. When $L>N$, $m=0$ and $d=N+1$.
+
+**Proof.** All constants below may depend on the fixed parameters but not on the policy, realized ages, $\epsilon$ or $\sigma$.
+
+### 70.1. The actual positive graph and its several resolvents
+
+Here is the physical realization, included to fix all normalizations. In $\mathbb R^n$ let
+
+$$
+z=n^{-1/2}\mathbf1,\qquad e=(1,-1,0,\ldots,0)/\sqrt2.
+$$
+
+Let $s$ have its two port entries equal to $\sqrt{q/(2n)}$ and its $q$ hidden entries equal to $-\sqrt{2/(qn)}$. The vectors $z,s,e$ are orthonormal. Fix an orthonormal frame $E$ of $\{z,s\}^\perp$ with first column $e$. For $w\in\mathcal B$ put
+
+$$
+h_w=(\sqrt{w_j})_{j=0}^D,\qquad b_w=e_1-h_w,\qquad
+U_w=I-\frac{2b_wb_w^{\mathsf T}}{b_w^{\mathsf T}b_w},
+$$
+
+$$
+L_w=\gamma ss^{\mathsf T}
+ +EU_w\operatorname{diag}(1,1+\epsilon,\ldots,1+D\epsilon)
+       U_w^{\mathsf T}E^{\mathsf T}.                         \tag{70.3}
+$$
+
+Since $w_j\geq1/(2q)>0$ and $\sum_jw_j=1$, $b_w\neq0$ and $U_we_1=h_w$. The spectrum is $\{0,\gamma,1,1+\epsilon,\ldots,1+D\epsilon\}$, and
+
+$$
+L_w\mathbf1=0,\qquad
+\|L_w-(I-zz^{\mathsf T})\|_{\mathrm{op}}\leq\frac1{4n}.
+$$
+
+Thus every off-diagonal entry is at most $-3/(4n)$: assigning conductance $-(L_w)_{ab}$ to each edge gives a strictly positive complete graph with the stated masses and gap. The labelled topology, ports and spectral poles are fixed for each $\epsilon$; $w$ parametrizes the unknown conductances.
+
+Let $J$ insert the two ports and let $O$ be the two-by-two all-ones matrix. Every column of $E$ other than its first has zero port entries, since it is orthogonal to $z,s,e$. Spectral calculus gives
+
+$$
+\mathcal H_w(t)=J^{\mathsf T}e^{-tL_w}J
+=\frac On+\frac q{2n}e^{-\gamma t}O+F_w(t)V.                \tag{70.4}
+$$
+
+The $O$ terms are known, $\langle O,V\rangle_F=0$, and $\|V\|_F=1$. Projection onto $V$ is exactly (70.1). Under isotropic matrix noise the orthogonal coordinates, after subtracting their known means, are independent ancillary Gaussians. They can be generated from private coins as needed, so using them in future causal actions is included in the scalar policy class. Conversely a matrix policy can ignore them.
+
+For $\alpha_\ell>1$ the balanced element of the resolvent of this same graph is
+
+$$
+e^{\mathsf T}(L_w+(\alpha_\ell-1)I)^{-1}e
+=\sum_{j=0}^D\frac{w_j}{\alpha_\ell+j\epsilon}=Q_\ell(w).
+                                                               \tag{70.5}
+$$
+
+At $\alpha_\ell=1$ the corresponding expression is $e^{\mathsf T}L_w^\dagger e$. Equivalently, for all shifts,
+
+$$
+Q_\ell(w)=\int_0^\infty e^{-(\alpha_\ell-1)t}F_w(t)\,dt.
+$$
+
+In particular these are several targets of one physical network, measured through one common heat experiment. For positive shifts $V/Q_\ell$ is the inverse on the balanced port line; only at zero shift do we identify it with the ungrounded two-port Kron matrix of §§68–69.
+
+### 70.2. The classical multiple Laguerre fact, with proof
+
+For a multi-index $\mathbf n=(n_1,\ldots,n_L)$ of nonnegative integers with total $K\geq1$, consider
+
+$$
+\mathcal F_{\mathbf n}
+=\{y^k e^{-\alpha_\ell y}:0\leq k<n_\ell,\ 1\leq\ell\leq L\}.
+$$
+
+These $K$ functions are linearly independent, and any nonzero real linear combination has at most $K-1$ zeros on $(0,\infty)$, counting multiplicity. Independence follows by arranging the distinct exponents in increasing order, dividing a putative identity by its slowest exponential, and letting $y\to\infty$: its polynomial coefficient tends to zero and hence is identically zero. Repeat for the remaining groups.
+
+For the zero count induct on $K$. Divide a nonzero combination by one active positive exponential $e^{-\alpha_r y}$ and differentiate. The polynomial in that group loses one degree, and every other group retains its degree bound, since differentiating $p(y)e^{-(\alpha_\ell-\alpha_r)y}$ gives a polynomial of the same degree when $\ell\neq r$. After multiplying back by $e^{-\alpha_r y}$, the derivative belongs to a family of total size $K-1$. If it vanishes identically, the divided function is a nonzero constant and has no zeros. Otherwise induction and Rolle's theorem with multiplicities give at most $K-1$ zeros for the original function. This applies to any finite selection of zeros, and so excludes an infinite set as well.
+
+There is consequently a unique monic degree-$K$ polynomial $g$ satisfying
+
+$$
+\int_0^\infty y^{k+1}g(y)e^{-\alpha_\ell y}\,dy=0,
+\qquad 0\leq k<n_\ell.                                   \tag{70.6}
+$$
+
+Here are both the nonsingularity and root arguments. Suppose a nonzero real polynomial $p$ of degree less than $K$ satisfied all these equations in place of $g$. Let $r<K$ be the number of its sign-change points in $(0,\infty)$. Choose a componentwise smaller multi-index of total $r+1$. Its exponential-polynomial space has dimension $r+1$, so it contains a nonzero function $f$ vanishing at the $r$ points. The zero count forces these to be all its zeros, each simple. Choose its overall sign so that $p f$ is nonnegative and positive on an interval. The imposed moments give $\int_0^\infty y p(y)f(y)\,dy=0$, whereas the sign gives a strictly positive integral. This contradiction proves that the square coefficient matrix for (70.6) is invertible. Apply the same argument to its monic solution if it has fewer than $K$ sign changes. It must have $K$ such changes, hence exactly $K$ simple roots, all positive. The argument also proves that no nonzero polynomial of degree less than $K$ can satisfy the system of total size $K$; in particular a degree-$N$ polynomial cannot satisfy a system of total size $N+1$.
+
+The monic polynomial in (70.6) is the **classical type-II multiple Laguerre polynomial of the second kind**, with weights $y^{\beta}e^{-\alpha_\ell y}$ and common parameter $\beta=1$. This family and terminology are classical; see W. Van Assche and E. Coussement, “Some classical multiple orthogonal polynomials,” *Journal of Computational and Applied Mathematics* **127** (2001), 317–347. The zero and nonsingularity facts needed here have been proved above. The application below is the balanced multi-index construction for this joint physical inference problem.
+
+### 70.3. Exact moments and a positive-root balanced design
+
+Write $v(x)=(1,x,\ldots,x^D)$. The known mass is $v(1)\cdot w=1$, and the normalized physical reading at age $t$ has row $v(x)$, $x=e^{-\epsilon t}$. For every $\ell$,
+
+$$
+a_\ell(j)=\frac1\epsilon\int_0^1 x^{\alpha_\ell/\epsilon-1}x^j\,dx.
+$$
+
+Let $\nu_{\ell,\epsilon}$ be the pushforward of $\epsilon^{-1}x^{\alpha_\ell/\epsilon-1}dx$ under $y=(1-x)/\epsilon$. Its density and all nonnegative integer moments are exactly
+
+$$
+\nu_{\ell,\epsilon}(dy)
+=(1-\epsilon y)^{\alpha_\ell/\epsilon-1}
+ \mathbf1_{(0,1/\epsilon)}(y)\,dy,
+$$
+
+$$
+M_{\ell,k}(\epsilon)
+=\int y^k\,d\nu_{\ell,\epsilon}
+=\epsilon^{-k-1}B(\alpha_\ell/\epsilon,k+1)
+=\frac{k!}{\prod_{j=0}^k(\alpha_\ell+j\epsilon)}
+\longrightarrow\frac{k!}{\alpha_\ell^{k+1}}.                \tag{70.7}
+$$
+
+The beta integral gives the equality, including $M_{\ell,0}=1/\alpha_\ell$. The limiting moments are those of $e^{-\alpha_\ell y}dy$.
+
+Choose a balanced multi-index with $n_\ell\in\{m,m+1\}$ and $\sum_\ell n_\ell=N$. Define the monic degree-$N$ polynomial $g_\epsilon$ by the exact equations
+
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y)=0,
+\qquad 0\leq k<n_\ell.                                   \tag{70.8}
+$$
+
+Its coefficient matrix tends, by (70.7), to the invertible matrix in (70.6). For small $\epsilon$ it is invertible, and $g_\epsilon$ converges coefficientwise to that classical multiple Laguerre polynomial. Its $N$ roots $y_i(\epsilon)$ are distinct, real and positive for small $\epsilon$. Indeed put disjoint positive intervals around the simple limiting roots, with opposite signs at each pair of endpoints. Coefficient convergence and the intermediate value theorem put a real root in each interval, accounting for all $N$ roots and proving their convergence and simplicity. Thus
+
+$$
+x_i=1-\epsilon y_i\in(0,1),\qquad
+t_i=-\epsilon^{-1}\log(1-\epsilon y_i)>0,
+\qquad t_i\longrightarrow r_i>0.                         \tag{70.9}
+$$
+
+These are actual finite positive physical ages.
+
+Let $S$ be the orthogonal complement in $\mathbb R^q$ of $v(1),v(x_1),\ldots,v(x_N)$. A basis of $S$ is given by the coefficient vectors $p_k$ of
+
+$$
+P_k(X)=(1-X)^{k+1}\prod_{i=1}^N(x_i-X),
+\qquad 0\leq k<D-N.                                     \tag{70.10}
+$$
+
+Every annihilating polynomial has the $N+1$ distinct roots $1,x_1,\ldots,x_N$, hence is divisible by their product; the powers of $1-X$ span the quotient space. Also $P_k$ tends to $(1-X)^{N+k+1}$. These limiting coefficient vectors are independent, so the basis Gram matrix and its inverse remain bounded. Substitution in the moment representation gives the exact identity
+
+$$
+a_\ell\cdot p_k
+=\epsilon^{N+k+1}
+ \int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y).        \tag{70.11}
+$$
+
+This is zero for $k<n_\ell$. All other integrals here are bounded by (70.7) and boundedness of the coefficients of $g_\epsilon$. If $r_\ell=P_Sa_\ell$, the Gram formula
+$\|r_\ell\|_2^2=b_\ell^{\mathsf T}\operatorname{Gram}(p_k)^{-1}b_\ell$, with $(b_\ell)_k=a_\ell\cdot p_k$, proves
+
+$$
+\|r_\ell\|_2=O(\epsilon^{N+1+n_\ell})=O(\epsilon^d).
+                                                               \tag{70.12}
+$$
+
+### 70.4. Bounded coefficients for raw physical readings
+
+The projection onto the observed row space has a unique representation
+
+$$
+a_\ell=c_{\ell0}\mathbf1+
+ \sum_{i=1}^N c_{\ell i}e^{-t_i}v(x_i)+r_\ell.
+                                                               \tag{70.13}
+$$
+
+The coefficients of the raw physical readings, $c_{\ell i}$, are uniformly bounded. To verify this without assuming stability of the coalescing rows, let
+
+$$
+\Delta^k f(0)=\sum_{j=0}^k(-1)^{k-j}\binom kj f(j).
+$$
+
+For $1\leq k\leq N$, $\Delta^k\mathbf1=0$,
+$\Delta^k v(x)(0)=(x-1)^k$, and the exact moment representation gives
+$\Delta^k a_\ell(0)=(-\epsilon)^kM_{\ell,k}(\epsilon)$.
+Apply this functional to (70.13) and divide by $(-\epsilon)^k$. Then
+
+$$
+M_{\ell,k}(\epsilon)
+=\sum_{i=1}^N c_{\ell i}e^{-t_i}y_i^k
+ +O(\epsilon^{d-k}),\qquad 1\leq k\leq N.                 \tag{70.14}
+$$
+
+The residual estimate follows from (70.12) and the fixed norm of each difference functional. The matrix $(y_i^k)_{1\leq k,i\leq N}$ tends to an invertible matrix: its determinant is a nonzero Vandermonde determinant times $\prod_i r_i$. Since $d>N$, the right-hand error is bounded and tends to zero, the exact moments are bounded, and $e^{t_i}$ stays bounded by (70.9). This proves the coefficient claim.
+
+Use the centered affine estimator
+
+$$
+\widehat Q_\ell
+=a_\ell\cdot w_*+
+ \sum_{i=1}^N c_{\ell i}\bigl(Z_i-F_{w_*}(t_i)\bigr).
+$$
+
+For $w=w_*+h$ its bias is $-r_\ell\cdot h$, of magnitude at most $R\|r_\ell\|_2$. Its noise variance is exactly $\sigma^2\sum_i c_{\ell i}^2$. Therefore
+
+$$
+\sup_{w\in\mathcal B}\mathbb E\|\widehat{\mathbf Q}-\mathbf Q(w)\|_2^2
+=O(\epsilon^{2d}+\sigma^2).                               \tag{70.15}
+$$
+
+Errors across targets may be correlated, but squared Euclidean loss sums their individual second moments. In particular the noise here is physical: rewriting the estimator in normalized readings would give coefficients $c_{\ell i}e^{-t_i}$ and variances $\sigma^2e^{2t_i}$, yielding exactly the same expression.
+
+Alternatively $\|P_Ha_\ell\|_2=O(\epsilon)$, as follows by subtracting the constant vector $\alpha_\ell^{-1}\mathbf1$. The constant estimate $\mathbf Q(w_*)$ has worst-case risk $O(\epsilon^2)$. Use (70.15) for $\sigma\leq\epsilon$ and this constant estimate otherwise. This proves the upper bound in (70.2).
+
+### 70.5. A uniform joint residual bound for every age list
+
+Now take any list of at most $N$ actual ages. Pad it to $N$ nodes with $x=1$, using known mass without making another physical call. All actual nodes lie in $(0,1)$, repetitions are permitted, and padded nodes lie at $1$. Define $S$ by the actual observation rows and mass row, and put
+
+$$
+g_\epsilon(y)=\prod_{i=1}^N\left(y-\frac{1-x_i}{\epsilon}\right).
+$$
+
+Use the polynomials (70.10) for $0\leq k\leq m$. Their degrees satisfy $N+1+k\leq d\leq D$. Their coefficient vectors lie in $S$, even with repetitions or padding, and their norms are uniformly bounded: all their root factors have roots in $[0,1]$, so their coefficient $\ell^1$ norms are at most $2^{N+k+1}$. Identity (70.11) holds unchanged.
+
+We claim that for every such list, uniformly for small $\epsilon$,
+
+$$
+\max_{1\leq\ell\leq L}\|P_Sa_\ell\|_2\geq c\epsilon^d.
+                                                               \tag{70.16}
+$$
+
+If this failed, choose a sequence $\epsilon\downarrow0$ and lists for which every residual is $o(\epsilon^d)$. Pair with the bounded coefficient vectors above and divide (70.11) by $\epsilon^{N+k+1}$. For every $\ell$ and $0\leq k\leq m$ this gives
+
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y)
+=o(\epsilon^{m-k})=o(1).                                 \tag{70.17}
+$$
+
+Select the $N$ equations indexed by the balanced multi-index of (70.8). Writing $g_\epsilon=y^N+\sum_{j<N}\eta_jy^j$, their coefficient matrix has the same invertible limit as before. Thus these equations force the coefficients $\eta_j$ to converge to those of the monic balanced limiting polynomial. This conclusion does not assume bounded ages or bounded $y_i$.
+
+There is an index $\ell_0$ with $n_{\ell_0}=m$, since $N<L(m+1)$. Equation (70.17) for that index at $k=m$ forces one additional limiting moment to vanish. Together with the balanced equations it is a system of total size $N+1$ for a degree-$N$ polynomial. Section 70.2 rules this out. This contradiction proves (70.16), including arbitrarily late times, repetitions, padding and stopping.
+
+### 70.6. A fixed-before-seed prior for the full Borel causal lower bound
+
+First take noiseless readings. Draw $w$ uniformly on $\mathcal B$, independently before the private seed. Freeze that seed. Given a transcript, the conditional law of $w$ is uniform on its affine section of the ball. To prove the assertion, start with the uniform ball; at each conditioned history the next Borel action is fixed. Conditioning its linear read leaves the uniform measure on the resulting affine section by ordinary linear disintegration. A dependent row changes nothing. Induction proves the assertion for all stages, including Borel branching and stopping: within a fibre earlier replies, chosen ages and stopping decisions are identical. All conditional claims are almost everywhere.
+
+If the final section has radius $\rho$, dimension $h$ and direction space $S$, then $D-N\leq h\leq D$ and its covariance is $\rho^2P_S/(h+2)$. Hence
+
+$$
+\operatorname{tr}\operatorname{Cov}(\mathbf Q\mid\text{seed, transcript})
+=\frac{\rho^2}{h+2}\sum_{\ell=1}^L\|P_Sa_\ell\|_2^2.
+                                                               \tag{70.18}
+$$
+
+The expected section-radius factor is exactly
+
+$$
+\mathbb E\frac{\rho^2}{h+2}=\frac{R^2}{D+2}.               \tag{70.19}
+$$
+
+Indeed a uniform radius-$\rho$ ball of dimension $h$ has coordinate second moment $\rho^2/(h+2)$. An independent linear read, after normalization on that section, reveals a coordinate $z$ and leaves radius squared $\rho^2-z^2$ and dimension $h-1$. Thus the expected new ratio is
+$(\rho^2-\rho^2/(h+2))/(h+1)=\rho^2/(h+2)$. Redundant reads preserve the ratio. Iterate for at most $N$ stages, padding stopped runs by stages that reveal nothing, and average the seed.
+
+For completeness the stronger radius statement used in §69 also holds here. Continue the coordinate analysis to exactly $N$ independent coordinates, adding at each stage a unit coordinate in the remaining section if the actual read is redundant there. Subsequent physical actions still use their original histories; the added coordinates are only analytical information. Borel auxiliary directions can be selected by projecting an ordered fixed basis and taking its first nonzero projection. A uniform $h$-ball coordinate has density proportional to $(\rho^2-z^2)^{(h-1)/2}$, so the conditional normalized coordinate law depends only on $h$, regardless of the adapted direction. Iterating gives the same refined radius law as $N$ fixed orthonormal coordinates of a uniform $D$-ball:
+
+$$
+\rho_N\leq\rho,\qquad
+\frac{\rho_N^2}{R^2}\sim
+\operatorname{Beta}\left(\frac{D-N}{2}+1,\frac N2\right).
+                                                               \tag{70.20}
+$$
+
+The beta formula follows by integrating out the remaining $D-N$ coordinates: the squared norm of the revealed coordinates divided by $R^2$ has law $\operatorname{Beta}(N/2,(D-N)/2+1)$. In particular $\mathbb E\rho^2\geq R^2(D-N+2)/(D+2)>0$. Either this fact with $h+2\leq D+2$, or the exact identity (70.19), suffices below.
+
+Conditional mean-square optimality, (70.16), (70.18) and (70.19) give Bayes risk at least $c\epsilon^{2d}R^2/(D+2)$. This is a minimax lower bound because the prior is fixed before the seed; no hard input has been chosen after seeing a policy's random coins.
+
+For any $\sigma\geq0$, a noiseless causal policy can simulate a noisy one by generating independent seed-side Gaussians and adding $\sigma E_i$ to each raw physical read before applying its next action. Its loss distribution at every fixed input is unchanged. Therefore
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)\geq c\epsilon^{2d}.
+                                                               \tag{70.21}
+$$
+
+### 70.7. Physical Gaussian testing under arbitrary causal actions
+
+Suppose $\sigma>0$. Define the projected binomial basis and its dual by
+
+$$
+B_k=P_H\bigl(\tbinom jk\bigr)_{j=0}^D,\quad1\leq k\leq D,
+\qquad B_k\cdot g_r=\delta_{kr},\quad g_r\in H.
+$$
+
+These $B_k$ are a basis: a linear combination of the unprojected columns that is constant is zero at $j=0$, and then zero in every coefficient by the triangular binomial matrix. The binomial expansion of $x^j$ gives the exact identities
+
+$$
+v(x)\cdot g_1=x-1,\qquad
+F_{g_1}(t)=e^{-t}(e^{-\epsilon t}-1),\qquad
+ a_\ell\cdot g_1=-\frac{\epsilon}{\alpha_\ell(\alpha_\ell+\epsilon)}.
+                                                               \tag{70.22}
+$$
+
+Here $F_{g_1}$ denotes the linear heat functional applied to a direction. The last equality follows by integrating the first against $\epsilon^{-1}x^{\alpha_\ell/\epsilon-1}dx$.
+
+Choose two fixed physical inputs $w_\pm=w_*\pm s g_1$, with
+
+$$
+s=c_0\min\{1,\sigma/\epsilon\},
+$$
+
+where $c_0>0$ will be small enough that $s\|g_1\|_2\leq R$. Let $P_\pm$ be the laws of seed and transcript under any admitted causal policy. Complete stopped runs to $N$ physical calls at a fixed positive age, preserving their original output. At a common recorded seed and history the two laws choose exactly the same next age, however discontinuous that Borel choice is. Their conditional reply laws are Gaussians of variance $\sigma^2$ with mean difference $2sF_{g_1}(t)$. Since
+
+$$
+|F_{g_1}(t)|\leq\epsilon t e^{-t}\leq\epsilon/e
+\qquad(t>0),
+$$
+
+the sequential chain rule for relative entropy yields
+
+$$
+\operatorname{KL}(P_+\|P_-)
+\leq\frac{2Ns^2\epsilon^2}{e^2\sigma^2}
+\leq\frac18                                                   \tag{70.23}
+$$
+
+after reducing $c_0$ if necessary. The seed has the same law under both inputs and contributes zero relative entropy. Independent ancillary matrix coordinates also contribute zero. Marginalizing the extra completed replies can only reduce relative entropy. This proves the bound uniformly for the original stopped policies, without differentiating their actions or bounding their ages.
+
+The first target separation is exactly
+
+$$
+\delta=|Q_1(w_+)-Q_1(w_-)|
+=\frac{2s\epsilon}{\alpha_1(\alpha_1+\epsilon)}
+\geq c_1\min\{\epsilon,\sigma\}.                           \tag{70.24}
+$$
+
+Turn any vector estimator into the test choosing the nearer of these two first-coordinate target values, with a fixed tie rule. On a testing error its squared first-coordinate error is at least $\delta^2/4$. With equal input probabilities, its average squared vector loss is at least
+
+$$
+\frac{\delta^2}{8}\bigl(1-\|P_+-P_-\|_{\mathrm{TV}}\bigr).
+$$
+
+Pinsker's inequality and (70.23) give total variation at most $1/4$, so
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)
+\geq c_2\min\{\epsilon^2,\sigma^2\}.                       \tag{70.25}
+$$
+
+For $\sigma=0$ this inequality is trivial. Combining (70.21) and (70.25) uses only $\max\{a,b\}\geq(a+b)/2$, and proves the lower bound of (70.2). No assertion that separate sharp constants add is needed for this order result.
+
+### 70.8. Reciprocal targets and scope
+
+Positivity and unit mass put each target in the exact physical interval
+
+$$
+I_{\ell,\epsilon}=
+\left[\frac1{\alpha_\ell+D\epsilon},\frac1{\alpha_\ell}\right].
+$$
+
+Clip a scalar estimate to this interval before inversion. Clipping cannot increase its squared error, and inversion has Lipschitz constant at most $(\alpha_\ell+D\epsilon)^2$. Conversely clip an estimate of $1/Q_\ell$ to $[\alpha_\ell,\alpha_\ell+D\epsilon]$ and invert, with Lipschitz constant at most $\alpha_\ell^{-2}$. These constants are uniform for small $\epsilon$. Apply these transformations componentwise and sum the squared inequalities to transfer both minimax bounds between the joint $Q$ and reciprocal targets. Projecting a matrix estimate onto the Frobenius-unit $V$ line gives the corresponding lower transfer for $V/Q_\ell$; outputting $V$ times a scalar estimate gives the upper transfer. Every transformation preserves the observation policy and its causal, fixed-before-seed quantifiers. This completes the proof. $\square$
+
+The new deduction is the simultaneous shifted-target exponent $d=N+1+\lfloor N/L\rfloor$, obtained by balanced multiple orthogonality together with a uniform joint residual obstruction and the physical causal noise test. The positive graph and uniform-ball affine-section method are inherited from Passive Metric Graph Diffusion §81 and §§68–69. The multiple Laguerre polynomial of the second kind is classical, as attributed in §70.2. All claims here concern squared expected loss, fixed finite $N,L$ and distinct fixed shifts; no uniformity in growing budgets, growing numbers of targets or merging shifts is asserted.
+
+## 追加锚（本行以下为增补区）

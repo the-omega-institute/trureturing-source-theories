@@ -1,0 +1,24 @@
+### 70.2. The classical multiple Laguerre fact, with proof
+
+For a multi-index $\mathbf n=(n_1,\ldots,n_L)$ of nonnegative integers with total $K\geq1$, consider
+
+$$
+\mathcal F_{\mathbf n}
+=\{y^k e^{-\alpha_\ell y}:0\leq k<n_\ell,\ 1\leq\ell\leq L\}.
+$$
+
+These $K$ functions are linearly independent, and any nonzero real linear combination has at most $K-1$ zeros on $(0,\infty)$, counting multiplicity. Independence follows by arranging the distinct exponents in increasing order, dividing a putative identity by its slowest exponential, and letting $y\to\infty$: its polynomial coefficient tends to zero and hence is identically zero. Repeat for the remaining groups.
+
+For the zero count induct on $K$. Divide a nonzero combination by one active positive exponential $e^{-\alpha_r y}$ and differentiate. The polynomial in that group loses one degree, and every other group retains its degree bound, since differentiating $p(y)e^{-(\alpha_\ell-\alpha_r)y}$ gives a polynomial of the same degree when $\ell\neq r$. After multiplying back by $e^{-\alpha_r y}$, the derivative belongs to a family of total size $K-1$. If it vanishes identically, the divided function is a nonzero constant and has no zeros. Otherwise induction and Rolle's theorem with multiplicities give at most $K-1$ zeros for the original function. This applies to any finite selection of zeros, and so excludes an infinite set as well.
+
+There is consequently a unique monic degree-$K$ polynomial $g$ satisfying
+
+$$
+\int_0^\infty y^{k+1}g(y)e^{-\alpha_\ell y}\,dy=0,
+\qquad 0\leq k<n_\ell.                                   \tag{70.6}
+$$
+
+Here are both the nonsingularity and root arguments. Suppose a nonzero real polynomial $p$ of degree less than $K$ satisfied all these equations in place of $g$. Let $r<K$ be the number of its sign-change points in $(0,\infty)$. Choose a componentwise smaller multi-index of total $r+1$. Its exponential-polynomial space has dimension $r+1$, so it contains a nonzero function $f$ vanishing at the $r$ points. The zero count forces these to be all its zeros, each simple. Choose its overall sign so that $p f$ is nonnegative and positive on an interval. The imposed moments give $\int_0^\infty y p(y)f(y)\,dy=0$, whereas the sign gives a strictly positive integral. This contradiction proves that the square coefficient matrix for (70.6) is invertible. Apply the same argument to its monic solution if it has fewer than $K$ sign changes. It must have $K$ such changes, hence exactly $K$ simple roots, all positive. The argument also proves that no nonzero polynomial of degree less than $K$ can satisfy the system of total size $K$; in particular a degree-$N$ polynomial cannot satisfy a system of total size $N+1$.
+
+The monic polynomial in (70.6) is the **classical type-II multiple Laguerre polynomial of the second kind**, with weights $y^{\beta}e^{-\alpha_\ell y}$ and common parameter $\beta=1$. This family and terminology are classical; see W. Van Assche and E. Coussement, “Some classical multiple orthogonal polynomials,” *Journal of Computational and Applied Mathematics* **127** (2001), 317–347. The zero and nonsingularity facts needed here have been proved above. The application below is the balanced multi-index construction for this joint physical inference problem.
+
