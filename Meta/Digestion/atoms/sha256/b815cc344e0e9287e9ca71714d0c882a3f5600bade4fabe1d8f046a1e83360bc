@@ -1,0 +1,20 @@
+**Proposition 88.7 (Isoadmittant physical loads can carry arbitrarily many extra eigenvalues).**
+
+For every integer $n\ge1$, take a hub of mass and ground one, and $n$ leaves. Each leaf has mass $1/n$, ground $1/n$, and a finite conductance $3/n$ to the hub. All these physical parameters are strictly positive. The hub load, total capacity, and hub impulse heat are independent of $n$, but the complete spectrum is not:
+
+$$
+ \begin{aligned}
+ \ell_n(s)&=s+4-\frac9{s+4},\qquad C_n=2,\qquad k_n=1,\\
+ T_{hh,n}(s)&=\frac1{\ell_n(s)}
+     =\frac12\left(\frac1{s+1}+\frac1{s+7}\right),\\
+ H_{hh,n}(t)&=\frac12(e^{-t}+e^{-7t}),\\
+ \operatorname{Spec}_{\rm mult}(L_n)&=\{1,7\}\uplus\{4\}^{\uplus(n-1)},\\
+ \operatorname{Tr}e^{-tL_n}&=e^{-t}+e^{-7t}+(n-1)e^{-4t}.
+ \end{aligned}
+ \tag{88.19}
+$$
+
+*Proof.* The clamped internal blocks and coupling are $M=I_n/n$, $K=4I_n/n$, $b=3\mathbf1/n$. Hence $A=4I_n$, $v=3\mathbf1/\sqrt n$, and $\|v\|^2=9$, so elimination gives the first line of (88.19) and visible rank one. In the mass-normalized full space, the hub and the normalized constant leaf vector have matrix $\left(\begin{smallmatrix}4&-3\\-3&4\end{smallmatrix}\right)$, with eigenvalues $1,7$ and equal squared hub weights $1/2$. The orthogonal leaf complement has dimension $n-1$ and matrix $4I$. This proves the spectral and boundary formulas exactly. The static effective ground is $\ell_n(0)=7/4>0$, and the total capacity is $1+n/n=2$.
+
+In particular $n=1$ and $n=2$ have the same physical boundary heat and capacity, while their total heat traces differ by exactly $e^{-4t}$. Attaching either load to the same cable hub leaves all exterior boundary transfers identical and adds the same $n-1$ uncoupled eigenvalues $4$; their zero-mean leaf modes have zero hub temperature. This is a delimiter on the fixed-realization hypothesis, not an extension of it: grouping arbitrary isoadmittant internal networks may discard genuine internal spectral multiplicity. Theorem 88.3 groups copies of a specified normalized realization; it does not infer that realization from $\ell$.
+

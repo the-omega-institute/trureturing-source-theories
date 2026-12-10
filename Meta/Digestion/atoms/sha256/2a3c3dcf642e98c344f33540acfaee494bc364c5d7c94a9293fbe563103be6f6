@@ -1,0 +1,29 @@
+**Proposition 88.6 (Visible passive poles are precisely an internal Krylov rank).**
+
+For a finite internal lumped attachment to one hub, let $M>0$ be its internal mass matrix, $K>0$ its stiffness block with the hub clamped, and $b$ the hub coupling vector. Write the full shifted block as $\left(\begin{smallmatrix}\eta s+d&-b^*\\-b&K+sM\end{smallmatrix}\right)$, with $\eta\ge0$, and set
+
+$$
+ A=M^{-1/2}KM^{-1/2}>0,\qquad v=M^{-1/2}b,\qquad
+ \ell(s)=\eta s+d-\langle v,(s+A)^{-1}v\rangle.
+ \tag{88.17}
+$$
+
+The assumption $K>0$ holds, for example, if every internal conductance component is connected to the clamped hub or to a positive ground. To be in the canonical positive-ground load class also require $\gamma=\ell(0)>0$. Let $P_\lambda$ be the spectral projections of $A$ and let $k$ be the number of distinct eigenvalues $\lambda>0$ with $P_\lambda v\ne0$. Then
+
+$$
+ \begin{aligned}
+ \ell(s)&=\eta s+\gamma+
+   \sum_{\lambda:P_\lambda v\ne0}\frac{c_\lambda s}{s+\lambda},
+       &c_\lambda&=\frac{\|P_\lambda v\|^2}{\lambda}>0,\\
+ k&=\dim\mathcal K(A,v),
+       &\mathcal K(A,v)&=\operatorname{span}\{v,Av,A^2v,\ldots\}.
+ \end{aligned}
+ \tag{88.18}
+$$
+
+The distinct poles are at $s=-\lambda$, not at positive shifts. The moment Hankel sections $H_{ij}=\langle v,A^{i+j}v\rangle$, $0\le i<p$, $0\le j<q$, have rank $k$ whenever $p,q\ge k$. Square sections are positive semidefinite; the leading $k$ by $k$ section is positive definite for $k>0$, and all larger square sections are singular. If the internal dimension is $m$, the clamped internal subspace invisible to the hub has dimension $m-k$ and is reducing for $A$.
+
+*Proof.* The spectral expansion gives $\langle v,A^rv\rangle=\sum_\lambda\lambda^r\|P_\lambda v\|^2$ and the Schur expansion in (88.17). Subtract its value at zero to obtain the first line of (88.18). The vectors $P_\lambda v$ for visible $\lambda$ are mutually orthogonal and nonzero. The first $k$ powers $A^jv$ span them by the invertible Vandermonde matrix on the $k$ distinct eigenvalues, proving the dimension formula, including eigenvalues of repeated multiplicity. The Hankel factorization is $V_p\operatorname{diag}(\|P_\lambda v\|^2)V_q^T$, where $(V_p)_{i\lambda}=\lambda^i$. Equivalently a square section is the Gram matrix of the corresponding Krylov vectors. This proves all rank and definiteness statements. When $k=0$, $v=0$ and every section is zero.
+
+The cyclic space is $A$-invariant, and self-adjointness makes its orthogonal complement invariant as well. That complement has zero hub coupling and dimension $m-k$. These statements concern the finite internal attachment, not the cyclic space of the entire cable generator. Consequently a bound on the number of canonical visible poles is exactly a bound on this internal Krylov rank. Identifying that budget does not by itself prove a length-recovery exponent or a new threshold theorem.
+

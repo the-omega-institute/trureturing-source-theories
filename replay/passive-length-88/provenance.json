@@ -1,0 +1,20 @@
+{
+  "section": 88,
+  "author_input_sha256": {
+    "append.txt": "09953f8a0f22a3b32183c5cae2b3cd049544e469c7931d0422a6e9c110d54d32",
+    "implementation88-audit.txt": "b49c00cbe0a72f79ea15e2782590f269402d0e4d59627cce283d894ff8f484c2",
+    "boundary-and-dark-spectrum.txt": "278c0d870c47483f994f139e3f7d9a2c579668e42da3d819d19f0537f6e57598",
+    "form-domain-clarification.txt": "fe4a621e72c7c591c69a416074472d6f1c7238bc4f7ee3066ea3bd4cd1849f1a",
+    "tests_dark_replay.py": "c817d2c42a0b641ee5b9f4c57ab60622004e648c661f09c23265ea0cdb15f359",
+    "independent_physical_check.py": "8be90d617567e3fae3721c911fa3efa81af2f9871ab38ff799d970a276eea4d7"
+  },
+  "replay_scripts": [
+    "tests_dark_replay.py",
+    "independent_physical_check.py"
+  ],
+  "authorship": "Research-line original inputs retained byte-for-byte; Codex native append preparation and ordinary intake audit.",
+  "scope": "Ordinary analytic proofs plus exact finite replay; no Lean/kernel certification or external original-priority claim.",
+  "native_draft_sha256": "e070176439221e46e255ea94db49a80f7179cd6722d0ab0db23bf66d573c6477",
+  "draft_edits": "Seven headings converted to unique native bold statement leads; portable replay link added; proofs and hypotheses preserved.",
+  "review_scope": "Two prior Codex CLI views and GPT Pro view, with scope comments addressed; only Theorem 86.1 supplies the unequal-half inverse consequence."
+}
