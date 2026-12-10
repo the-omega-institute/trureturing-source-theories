@@ -1,0 +1,71 @@
+### 201.3. Independently audited first scale
+
+For $a=1$, retain $\ell\le8t$. The proof of this discard rule is as follows. The first-hit enumeration gives
+
+$$
+\begin{array}{c|cc|cc}
+j& (A,B)_{J_0}&E_{J_0}&(A,B)_{J_s}&E_{J_s}\\\hline
+\text{even}&(1,1)&-q&(0,1)&\theta\\
+\text{odd}&(0,1)&-\theta&(1,1)&q.
+\end{array}
+\tag{201.16}
+$$
+
+For $j\ge10$ this enumeration is proved complete by the box/order bounds immediately below, applied first just to $|E|<1$. The corresponding $sH$ return satisfies $D\le d_st/(6N_s)<t^2/12$; indeed $d_s/u_s=\theta^2$ and
+
+$$
+N_st=\frac{u_s}{2\sqrt2}(1+\theta^2t^2),\qquad
+4\sqrt2\theta^2<1,
+\tag{201.17}
+$$
+
+where the last inequality is $288<289$. Every improving simple cycle has total pair length $<15/t$, by (201.14), hence total $\ell<15t/2$. No arc with $\ell>8t$ can improve the exhibited return.
+
+Any retained cut has $|E|\le9$ and $0\le m\le Q+1$, so $m/n_0<16$. With $v=\epsilon E=A-\theta B$ and $\alpha=n_1/n_0\ge2$,
+
+$$
+B=\frac{m/n_0-v}{\alpha+\theta},\qquad
+|B|<\frac{25}{2+\theta}<11,\quad |A|<9+11\theta<14.
+\tag{201.18}
+$$
+
+Use the safe closed box $|A|\le14,|B|\le11$. For the difference of two distinct vectors, the nonzero algebraic integer $\Delta u=\Delta A+\lambda\Delta B$ has integer norm of magnitude at least one and conjugate magnitude $<28+22\theta<38$. Thus $|\Delta u|>1/38$. For $j\ge10$, $n_0\ge Q_9=2378$ and $t\le\theta^{10}<1/6000$, giving
+
+$$
+\operatorname{sgn}(\Delta m)=\operatorname{sgn}(\Delta u),\qquad
+|\Delta m|>n_0/38-22t>2.
+\tag{201.19}
+$$
+
+This includes comparison with zero, proves positivity of actual times, and stabilizes every offset of one or two pairs. Minimizing $u>0$ under (201.15) in the box gives exactly (201.16).
+
+The following rules determine every retained arc. Write $d=\ell/t$, $n=An_0+Bn_1+c$.
+
+$$
+\begin{array}{c|c|c|c|c|c}
+\text{source}&\text{type}&\text{target}&E&d&c\\\hline
+0&P&1&E>0&E&0\\
+0&L&0&E<0&-2E&0\\
+0&H&s&-a<E<0&a+E&1\\
+s&P&1&E>a&E-a&-1\\
+s&L&0&E<a&2(a-E)&-1\\
+s&H&s&0<E<a&E&0\\
+1&H&s&\text{immediate}&a&1.
+\end{array}
+\tag{201.20}
+$$
+
+For P/L from $0$, $m=n$; for P/L from $s$, $m=n+1$. Their safe-prefix tests are respectively $m\le J_0+1$, $m\le J_s+1$. By (201.19) these are precisely $u\le u(J_0)$, $u\le u(J_s)$. For H from $0$, $m=n-1$, while for H from $s$, $m=n$; use the first-hit vectors. These offsets follow by substituting the actual pre-action phases $\{(n-1)\theta\}$, respectively $\{n\theta-r\}$, into (201.8).
+
+For reproducibility the complete retained P/L vectors at $a=1$ are
+
+| Parity | Source/type | All $(A,B)$ |
+| --- | --- | --- |
+| even | $0P$ | $(-2,1),(-4,2),(-6,3),(-1,1),(-3,2),(-5,3),(0,1),(-2,2),(-4,3)$ |
+| even | $0L$ | $(3,-1),(1,0),(2,0),(3,0),(1,1)$ |
+| even | $sP$ | $(-7,3),(-2,1),(-4,2),(-6,3),(-1,1),(-3,2),(-5,3)$ |
+| even | $sL$ | $(1,0),(2,0),(0,1)$ |
+| odd | $0P$ | $(5,-2),(3,-1),(1,0),(6,-2),(4,-1),(2,0),(7,-2)$ |
+| odd | $0L$ | $(-2,1),(-1,1),(-3,2),(0,1)$ |
+| odd | $sP$ | $(5,-2),(3,-1),(6,-2),(4,-1),(2,0),(7,-2),(5,-1),(3,0),(8,-2)$ |
+| odd | $sL$ | $(-2,1),(-1,1),(0,1),(-2,2),(1,1)$ |

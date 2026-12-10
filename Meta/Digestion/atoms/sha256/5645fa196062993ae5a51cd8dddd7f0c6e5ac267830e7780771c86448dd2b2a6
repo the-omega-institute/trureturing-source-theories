@@ -1,0 +1,55 @@
+**Theorem 201.1.** Let $Q_0=1,Q_1=2,Q_{j+1}=2Q_j+Q_{j-1}$. For every integer $j\ge2$,
+
+$$
+\frac{D(\theta^j)}{\theta^{2j}}
+=\frac{3\sqrt2-4}{3(1+\theta^{2j+2})}.
+\tag{201.2}
+$$
+
+For every integer $k\ge1$, put $t=\theta^{2k}$. Then
+
+$$
+D(3t/2)=\frac{t(7/2-2\sqrt2)}{6Q_{2k}},
+\qquad
+\frac{D(3t/2)}{(3t/2)^2}
+=\frac{44-30\sqrt2}{27(1+\theta^2t^2)}.
+\tag{201.3}
+$$
+
+For (201.2), an optimal cycle is the $s\to s$ high-minus return, where $s=\theta-r$. Its pair length and threefold adjusted loss are
+
+$$
+(N,\ell)=
+\begin{cases}
+(Q_j,\theta r),&j\text{ even},\\
+(Q_j+Q_{j-1},qr),&j\text{ odd}.
+\end{cases}
+\tag{201.4}
+$$
+
+For (201.3), the optimal simple reset cycle is the mixed cycle
+
+$$
+0\xrightarrow{H}s\xrightarrow{L}0,
+\quad
+(n_H,\ell_H)=(Q_{2k-1}+1,t/2),
+\quad
+(n_L,\ell_L)=(Q_{2k}-Q_{2k-1}-1,\theta^2t).
+\tag{201.5}
+$$
+
+Its physical period has $2Q_{2k}$ edges. Both conclusions hold for every prescribed pair of starts and also free starts, with free terminal vertices, all physical preparations and loops, and arbitrary sign and axis choices in the competing game.
+
+In particular,
+
+$$
+\lim_{k\to\infty}\frac{D(\theta^{2k})}{\theta^{4k}}
+=C_1:=\frac{3\sqrt2-4}{3},
+\qquad
+\lim_{k\to\infty}\frac{D(3\theta^{2k}/2)}{(3\theta^{2k}/2)^2}
+=C_2:=\frac{44-30\sqrt2}{27}<C_1.
+\tag{201.6}
+$$
+
+Thus $D(r)/r^2$ has no limit at $0^+$, even along field-valued $r$. This does not decide the unrestricted original Question 6.1: every value displayed here belongs to $\mathbb Q(\sqrt2)$.
+

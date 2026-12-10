@@ -1,0 +1,11 @@
+### 201.6. Finite transients, physical eigenrows and the distinct limits
+
+The independent literal enumerator evaluates both actions from each seed, continuing exactly on zero loss and otherwise recording the first strict cut. It handles every $k<5$ without assuming the stabilized lattice diagram; $k=5$ is an additional literal corroboration.
+
+| $k$ | All first-cut arcs | Retained arcs, $\ell\le16t$ | All retained simple cycles | Optimal pairs |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 10 | 9 | 5 |
+| 2 | 34 | 23 | 36 | 29 |
+| 3 | 174 | 23 | 36 | 169 |
+| 4 | 990 | 23 | 36 | 985 |
+| 5 | 5746 | 23 | 36 | 5741 |

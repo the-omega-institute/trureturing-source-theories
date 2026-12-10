@@ -1,0 +1,64 @@
+### 201.4. The second multiplier: first hits, a proved discard bound and all retained arcs
+
+Now $j=2k$, $t=\theta^{2k}$, $a=3/2$, $\epsilon=-1$, $\sigma=1$. The normalization (201.11) remains by $t$, so the first-hit thresholds are exactly
+
+$$
+-3/2<E<0,\qquad 0<E<3/2.
+\tag{201.25}
+$$
+
+For the covering-bound first hits, $|E|<3/2$ and $m\le Q$; (201.18) already puts them in a fixed box. The ordering argument in the larger box below then proves their complete first-hit enumeration at every $j\ge10$:
+
+$$
+(A,B,E,u)_{J_0}=(1,0,-1,1),\qquad
+(A,B,E,u)_{J_s}=(-1,1,\sqrt2,\sqrt2).
+\tag{201.26}
+$$
+
+Thus $J_0=n_0$, $J_s=n_1-n_0$. H at the first 0-forbidden point gives $(n,\ell)=(n_0+1,t/2)$. For the $s\to0$ arc, use the L cut one pair before the first $s$-forbidden input: its pre-action state is $q-(3/2-\sqrt2)t<q$, its length is $J_s-1=n_1-n_0-1>0$, and its loss is $2(3/2-\sqrt2)t=\theta^2t$. Its whole prefix is uncut by first-hit minimality. This proves feasibility of (201.5) before discarding anything.
+
+Write $d_*:=1/2+\theta^2=7/2-2\sqrt2>0$. The candidate has
+
+$$
+D\le\frac{d_*t}{6n_1}<\frac{t^2}{6},
+\qquad d_*<\frac{\lambda}{2\sqrt2}<n_1t.
+\tag{201.27}
+$$
+
+Any simple cycle improving it has total pair length $<15/t$, by (201.14). Its total loss therefore obeys
+
+$$
+\sum\ell<6\frac{t^2}{6}\frac{15}{t}=15t.
+\tag{201.28}
+$$
+
+Retaining $0<\ell\le16t$ is consequently a proved discard rule. At $j\ge10$ the immediate $1P$ has $\ell=\theta>16t$, so only $1H$ survives there.
+
+For every retained arc (201.20) gives $|E|<18$ and $m\le Q+1$. Using $m/n_0<16$ again,
+
+$$
+|B|<\frac{34}{2+\theta}<15,\qquad |A|<18+15\theta<25.
+\tag{201.29}
+$$
+
+Use the closed integer box $|A|\le25,|B|\le15$. The conjugate of a nonzero difference $\Delta u$ has magnitude $<50+30\theta<63$, so $|\Delta u|>1/63$. For $j\ge10$,
+
+$$
+\operatorname{sgn}(\Delta m)=\operatorname{sgn}(\Delta u),\qquad
+|\Delta m|>n_0/63-30t>2.
+\tag{201.30}
+$$
+
+This proves stabilized positivity, first-hit order and all one-pair offsets uniformly for every $k\ge5$. No observation of a finite trend is used. Applying (201.20), (201.26), $0<d\le16$, and the exact safe-prefix tests gives the following COMPLETE P/L lists:
+
+| Source/type | All $(A,B)$ |
+| --- | --- |
+| $0P$ | $(-12,5),(-7,3),(-2,1),(-9,4),(-4,2)$ |
+| $0L$ | $(5,-2),(3,-1),(1,0)$ |
+| $sP$ | $(-12,5),(-7,3),(-2,1),(-14,6),(-9,4),(-4,2),(-11,5),(-6,3)$ |
+| $sL$ | $(5,-2),(3,-1),(1,0),(-1,1)$ |
+
+Add $0H:(A,B,c,d)=(1,0,1,1/2)$, $sH:(-1,1,0,\sqrt2)$, and immediate $1H:(0,0,1,3/2)$. There are exactly 23 arcs.
+
+This also exhausts equality endpoints. Every $E$ in (201.11) is an algebraic integer in $\mathbb Z[\sqrt2]$. Hence $E=3/2$ and $E=-3/2$ are impossible, since a rational algebraic integer is an integer. The only $E=0$ pair is $m=p=0$. Seed $0$ cannot reach $q$ at positive time by irrationality. A $q$ or seam contact from $s$ would require $E=3/2$, while a contact with $1-r$ requires $E=-3/2$ from $0$ or positive-time $E=0$ from $s$. None occurs. Literal seed $1$ still has its immediate physical cuts. Thus there is no missing seam-return arc at the second scale. Zero-loss cuts are excluded, and cutoff equality is retained.
+

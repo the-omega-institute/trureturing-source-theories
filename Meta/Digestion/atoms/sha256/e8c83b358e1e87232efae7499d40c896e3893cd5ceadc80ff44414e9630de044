@@ -1,0 +1,36 @@
+### 201.1. Physical scalar reduction and closed endpoints
+
+The §199 full-score-row dominance and §200 family argument reduce the value to the boundary comparison row $C_x=(0,x,1)$. Its actual pair maps and scalar gains are
+
+$$
+\begin{array}{c|c|c|c}
+ &f(x)&g(x)&\text{closed uncut guard}\\\hline
++&\min(x+\theta,1)&-\theta/3&[0,q]\\
+-&\max(0,\min(x,1-r)-q)&q/3-(q-x)_+&[q,1-r].
+\end{array}
+\tag{201.7}
+$$
+
+Set $\ell=-3g(x)-(f(x)-x)$. An uncut step has $\ell=0$; the strict cuts are
+
+$$
+\begin{array}{c|c|c|c}
+\text{type}&\text{strict condition}&\text{target}&\ell\\\hline
+P&x>q&1&x-q\\
+L&x<q&0&2(q-x)\\
+H&x>1-r&s&x-1+r.
+\end{array}
+\tag{201.8}
+$$
+
+The displacement correction telescopes on a seed cycle. Consequently
+
+$$
+D(r)=\min_{\text{seed cycles}}\frac{\sum_e\ell(e)}{6\sum_e n(e)},
+\tag{201.9}
+$$
+
+where $n(e)$ counts pairs in a first-strict-cut arc. Every cycle ratio is a duration-weighted average of vertex-simple cycle ratios, so at most three arcs suffice. All cut losses are strictly positive.
+
+At literal seed $1$, both outgoing arcs have one pair: $P$ to $1$ with $\ell=\theta$, and $H$ to $s$ with $\ell=r$. In particular one may not reduce this seed to $0\pmod1$ before testing the physical guards. At $q$, both actions are uncut: plus produces literal $1$, minus literal $0$. At $1-r$, minus is uncut. These endpoint conventions are used throughout.
+

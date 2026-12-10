@@ -1,0 +1,47 @@
+### 201.5. All mixed cycles and exact comparison for every sufficiently large k
+
+Set
+
+$$
+\rho=\frac{d_*}{\lambda}=\frac{11\sqrt2-15}{2},\qquad
+h(0)=h(1)=0,\quad h(s)=\frac12-\rho=8-\frac{11\sqrt2}{2}.
+\tag{201.31}
+$$
+
+Substitution into the 23 listed arcs gives the exact potential inequality
+
+$$
+d-\rho u+h(\mathrm{src})-h(\mathrm{dst})\ge0.
+\tag{201.32}
+$$
+
+Exactly two arc slacks are zero: $0H$ and the last $sL$, the arcs in (201.5). Every other slack is strictly positive. For example the two zero identities are $1/2-\rho-h(s)=0$ and $\theta^2-\rho\sqrt2+h(s)=0$. All slacks are recorded as exact rational pairs in the certificate.
+
+There are exactly 36 vertex-simple cycles: 4 self-cycles, 12 two-arc cycles and 20 three-arc cycles. For any such cycle, let $d,A,B,u,n_{\rm cyc}$ be its totals as above. Its offset sum is zero by (201.22), and $u>0$; the only zero-$u$ arc is $1H$, which is not itself a cycle. The mixed candidate has $A_*=0,B_*=1,u_*=\lambda,n_*=n_1$. Define
+
+$$
+M=d\lambda-d_*u,\qquad N=d-d_*B.
+$$
+
+The exact comparison of physical cycle rates is
+
+$$
+\begin{aligned}
+\frac{dt}{6n_{\rm cyc}}\ge\frac{d_*t}{6n_1}
+&\Longleftrightarrow dn_1-d_*n_{\rm cyc}\ge0\\
+&\Longleftrightarrow F(z):=M+z(2\sqrt2N-M)\ge0,
+\qquad z=t^2.
+\end{aligned}
+\tag{201.33}
+$$
+
+The last equivalence multiplies by the positive $2\sqrt2t$ and uses (201.12); it retains every physical pair. Exact enumeration checks $F(0)\ge0$ and $F(\theta^{20})\ge0$ for ALL 36 cycles. The unique zero at either endpoint is the mixed cycle (201.5). Among the 35 others,
+
+$$
+\min M=6-\frac52\sqrt2>0,\qquad
+\min F(\theta^{20})=279667080-197754487\sqrt2>0.
+\tag{201.34}
+$$
+
+Their norms are respectively $47/2>0$ and $1378460062>0$, with positive rational and negative irrational coefficient, proving positivity by integer-square comparison. Since $F$ is affine, (201.33) holds throughout the CLOSED interval $0\le z\le\theta^{20}$, including equality endpoints. This proves optimality for every $k\ge5$, not merely the limiting comparison. It includes every mixed two- and three-arc cycle.
+

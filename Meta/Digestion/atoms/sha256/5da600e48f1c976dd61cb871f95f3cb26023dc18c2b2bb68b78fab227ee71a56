@@ -1,0 +1,14 @@
+## 201. Exact Pell scales and a second physical subsequence with a different quadratic coefficient
+
+This section uses Theory revision `72c91e79a2a028ee7da85f8c01a6087cc24dfdb0`, the separately approved §199 (`q61-review/section-199.txt`), and the separate §200 symmetric-family proof (`q61-symmetric-family/proof.txt`). The shared pinned Continuation IV itself ends at §198. The first formula below and its finite-lattice method are due to the supplied `q61-pell-classification/proof.txt`; they have been independently audited and exactly replayed. The extension here is the second multiplier, its complete mixed-cycle comparison, and the resulting nonconvergence.
+
+Write
+
+$$
+\theta=\sqrt2-1,\quad q=1-\theta,\quad \lambda=1+\sqrt2=\theta^{-1},
+\qquad D(r)=-V(r),
+\tag{201.1}
+$$
+
+where $V(r)$ is the original free-terminal offline value of the eleven-edge physical symmetric family of §200 at fixed $\theta$. Every critical sign is followed by its actual return $R$: one pair has **two physical edges**. No Bob endpoint is fixed or restarted at a certificate boundary.
+

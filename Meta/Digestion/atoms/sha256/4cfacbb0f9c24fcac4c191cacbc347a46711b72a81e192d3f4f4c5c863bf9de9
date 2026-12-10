@@ -1,0 +1,43 @@
+### 201.6. Finite transients, physical eigenrows and the distinct limits
+
+The independent literal enumerator evaluates both actions from each seed, continuing exactly on zero loss and otherwise recording the first strict cut. It handles every $k<5$ without assuming the stabilized lattice diagram; $k=5$ is an additional literal corroboration.
+
+| $k$ | All first-cut arcs | Retained arcs, $\ell\le16t$ | All retained simple cycles | Optimal pairs |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 10 | 9 | 5 |
+| 2 | 34 | 23 | 36 | 29 |
+| 3 | 174 | 23 | 36 | 169 |
+| 4 | 990 | 23 | 36 | 985 |
+| 5 | 5746 | 23 | 36 | 5741 |
+
+The mixed candidate is present at every scale, satisfies (201.27), and every retained simple cycle has rate at least its rate by exact cross multiplication. Thus (201.28) proves the same discard rule in the transient graphs. For $k=3,4,5$, the full retained literal arc set also equals the 23-arc normalized prediction, including every loss, duration and endpoint. These finite checks and the uniform proof for $k\ge5$ prove (201.3) for every $k\ge1$.
+
+For each $k=1,\ldots,5$, the checker additionally multiplies the literal critical matrix and actual $R$ for every sign of the mixed period. The result is the exact identity
+
+$$
+F_{\mathcal P}(0,0,1)=(0,0,1)-\frac{d_*t}{3}\mathbf1,
+\qquad |\mathcal P|=2Q_{2k}.
+\tag{201.35}
+$$
+
+For all $k$, the same identity follows symbolically from the exact pair formulas and the return $0\to s\to0$. It concerns a fixed physical Alice word and the min-plus minimum over all whole Bob responses. Starting from the actual $L$ row $-\mathbf1\ge(0,0,1)-2\mathbf1$, monotonicity and additive equivariance propagate a bounded discrepancy through repeated periods. An initial $RL$ handles Alice start $B$, and $L$ handles every Bob start. Bounded partial periods handle every terminal horizon. The matching upper bound for the whole eleven-edge game is precisely the §200 dominance/replacement/reset argument, so no preparation, loop or axis-switch competitor is omitted.
+
+Finally (201.12) gives, at even $j=2k$,
+
+$$
+Q_{2k}t=\frac{\lambda+\theta t^2}{2\sqrt2}
+=\frac{\lambda}{2\sqrt2}(1+\theta^2t^2).
+\tag{201.36}
+$$
+
+Substitution in the mixed-cycle rate $d_*t/(6Q_{2k})$ yields (201.3). The first-scale identity was proved in §201.3. The difference of the two limit constants is
+
+$$
+C_1-C_2=\frac{57\sqrt2-80}{27}>0,
+\tag{201.37}
+$$
+
+since $2\cdot57^2=6498>6400=80^2$. The two subsequences tend to zero through valid field parameters $0<r<\theta$. Therefore a single quadratic coefficient does not exist. The two parities of $r=\theta^j$ nevertheless have the SAME limit; the nonconvergence requires changing the multiplier as in (201.3).
+
+For the compact multiplier interval $a\in[1,3/2]$, the profiles $a\mapsto D(a\theta^{2k})/(a\theta^{2k})^2$ have the different limiting values $C_1,C_2$ at its two endpoints. They consequently cannot converge uniformly to a constant. This implication needs no full scale-profile classification.
+
