@@ -1,0 +1,64 @@
+### 94.1. Charge grouping for a bounded, possibly stopped block
+
+Condition on the past and the block's private seed. Refine by each accessed input's vacuum/single/double sector just before access, retaining the extra record but letting the controller ignore it. Every input state commutes with these projectors, so all original risks are preserved. Write $E_{n,\sigma,y}$ for positive leaf-effect densities on the $n$ used copies, including their complete internal classical record. A trace-dominating measure handles arbitrary outcomes; integrals below include all leaves. Causality gives the padded effect identity
+
+$$
+\sum_{n=1}^K\sum_\sigma\int
+ E_{n,\sigma,y}\otimes I_{4^{K-n}}=I_{4^K},\qquad
+\sum_{n,\sigma}\int\operatorname{Tr}E_{n,\sigma,y}\le4^K.
+\tag{94.2}
+$$
+
+The padding is an identity on unaccessed inputs, not a physical enlargement of the block. Individual stopping lengths or patterns need not be complete.
+
+For a pattern $\sigma$ with $n_0$ vacuum, $n_2$ double and $l$ single slots, put
+
+$$
+F_\sigma=V^{n_0+n_2}D^{\otimes l},\quad D=\operatorname{diag}(\beta,\alpha).
+$$
+
+Let $P_q$ project onto total low charge $q$ in the single slots. Its null eigenvalue is $f_q=V^{n_0+n_2}\beta^{l-q}\alpha^q\ge\alpha^K$. For a leaf effect $E$ set $a_q=\operatorname{Tr}(P_qEP_q)$, $T=\operatorname{Tr}E=\sum_q a_q$, and
+
+$$
+M=\sum_{n,\sigma}\int\sum_{q<r}\frac{a_qa_r}{T},\qquad 0/0=0.
+\tag{94.3}
+$$
+
+Then $0\le M\le4^K/2$. Coherence within a degenerate charge eigenspace incurs no penalty. Write $d_j$ for the relative entropy of the full block record under $\rho$ against $\tau_j$, and $\bar n=\mathbb E_\rho N$. Uniform constants $k_K>0,C_K<\infty$ give
+
+$$
+\begin{aligned}
+d_1&\le I_1(t_1)\bar n-k_KM+C_K|h|,\\
+d_2&\le I_2(t_2)\bar n+C_K(h^2M+h^4).
+\end{aligned}
+\tag{94.4}
+$$
+
+For the first bound, initially set the rotation to zero at the actual $t=t_1$. On charge $q$ the alternative/null ratio is exactly
+
+$$
+r_q=Z_1(t)^{-n}e^{t(n_2+q)}.
+$$
+
+For $p_q=f_qa_q$, $p_E=\sum_qp_q$ and $w_q=p_q/p_E$, merging charges loses
+
+$$
+p_E\left[\log\sum_qw_qr_q-\sum_qw_q\log r_q\right]
+\ge\frac{1}{2U_K^2p_E}\sum_{q<r}p_qp_r(r_q-r_r)^2
+\ge k_K\sum_{q<r}\frac{a_qa_r}{T}.
+\tag{94.5}
+$$
+
+Indeed, on a compact positive tilt interval about $a$, all $r_q\le U_K$, and the minimum $\eta_K$ of their distinct-charge gaps over $n\le K$ and all patterns is positive. Strong Jensen for $-\log$, $p_E\le T$ and $f_q\ge\alpha^K$ allow $k_K=\alpha^{2K}\eta_K^2/(2U_K^2)$. Zero effects and patterns with only one charge contribute zero.
+
+To evaluate the fully charge-resolved entropy for stopped blocks, expose the null's independent latent occupation words $W_i$. The aligned label-1 score on each used input is $\log Z_1(t)-tX$, where $X$ is low-orbital occupation and $\mathbb E_\rho X=p$. The diagonal leaf factor cancels between hypotheses, and the leaf score depends only on $n,\sigma,q$. Because $\{N\ge i\}$ is decided without input $i$, the bounded stopping identity, for any one-copy score $\zeta$, is
+
+$$
+\mathbb E_\rho\sum_{i=1}^N\zeta(W_i)
+=\sum_{i=1}^K\mathbb E_\rho[1_{\{N\ge i\}}\zeta(W_i)]
+=\mathbb E_\rho\zeta(W_1)\,\bar n.
+\tag{94.6}
+$$
+
+It remains valid when earlier inputs remain quantum inside the block: conditional on the earlier hidden words and instrument outcomes, the next input is still independent. This gives $I_1(t)\bar n$. Equation (94.5) subtracts $k_KM$. Uniform tensor eigenvalue floors for $n\le K$ make every nonzero leaf's log denominator change by $O_K(|h|)$ under rotation. Integrating against its null probability proves the first bound in (94.4).
+

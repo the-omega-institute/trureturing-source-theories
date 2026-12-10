@@ -1,0 +1,10 @@
+**Theorem 94.1.** For every fixed $K\ge1$ and $0<\varepsilon<1$, uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+H_m^{\le K}(\varepsilon)
+=mI-\kappa_2mh_m^2+o(mh_m^2).
+\tag{94.1}
+$$
+
+The upper error is uniform over this entire protocol class for the fixed family and $K$. The unchanged occupation PVM of §92.3 attains (94.1). The unchanged physical collective PVM of §92.4 still attains $mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2)$, with $0<\kappa_{\rm spin}<\kappa_2$. Consequently every fixed block cap has the same strict separation from that actual collective benchmark.
+

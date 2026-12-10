@@ -1,0 +1,51 @@
+### 94.3. The actual adaptive transcript
+
+Include private seeds, all refined block records and the final decision coin in the transcript; their policy kernels are identical at the same history under all hypotheses. After final termination discard remaining inputs in trivial one-copy blocks, whose extra records are ignored. There are at most $m$ nonempty blocks. Append zero-input empty slots only to obtain $m$ indices; pathwise $\sum_bN_b=m$.
+
+For joint transcript laws $\mathbb P,\mathbb Q_j$, let $\ell_{j,b}$ be the conditional log likelihood of block $b$ and $d_{j,b}=\mathbb E_\mathbb P(\ell_{j,b}\mid\mathscr F_{b-1})$. Uniform faithfulness gives $|\ell_{j,b}|\le C_K$, also for stopped leaves. Set $a_j=I_j(t_j)$ and define the centered martingale sum
+
+$$
+Z_j=\sum_b\left\{\ell_{j,b}-a_jN_b
+-\mathbb E_\mathbb P[\ell_{j,b}-a_jN_b\mid\mathscr F_{b-1}]\right\},
+\qquad\mathbb E_\mathbb P Z_j^2\le C_Km.
+\tag{94.11}
+$$
+
+This compensates the random used-copy count inside a block; one cannot replace $\sum_b\mathbb E(N_b\mid\mathscr F_{b-1})$ by $m$ pathwise. With $S=\sum_bM_b$, (94.4), (92.3) and the realized count give
+
+$$
+\begin{aligned}
+L_1=\log\frac{d\mathbb P}{d\mathbb Q_1}
+&\le m(I+v_1)-k_KS+C_Km|h|+Z_1,\\
+L_2=\log\frac{d\mathbb P}{d\mathbb Q_2}
+&\le mI_2(t_2)+C_Kh^2S+C_Kmh^4+Z_2.
+\end{aligned}
+\tag{94.12}
+$$
+
+Use §92's $w_m=\sqrt m\sqrt{K_m}$, so $w_m=o(mh^2)$ and $w_m/\sqrt m\to\infty$. Chebyshev bounds the probability of either $|Z_j|>w_m$ by $C_K/K_m=o(1)$. For an accepting event $\mathcal A$ with $\mathbb Q_j(\mathcal A)\le e^{-R}$, exact change of measure gives
+
+$$
+\mathbb P(\mathcal A\cap\{L_j<R-w_m\})\le e^{-w_m}.
+\tag{94.13}
+$$
+
+If $\mathbb P(\mathcal A)\ge1-\varepsilon$, a set of probability at least $1-\varepsilon-2e^{-w_m}-C_K/K_m>0$ therefore satisfies both likelihood lower bounds and both martingale bounds on the same history. Fix $C_0>\kappa_2+1$. If $R<mI-C_0mh^2$ the converse already holds. Otherwise the first line of (94.12) on that set forces
+
+$$
+\frac Sm\le k_K^{-1}\{C_K|h|+|v_1|+C_0h^2+2w_m/m\}=O_K(|h|).
+$$
+
+Substitution in its second line and the exact label-2 tuning give
+
+$$
+\begin{aligned}
+R&\le m[I+v_2-\delta\xi\sin^2((c-1)h)]
+       +O_K(m|h|^3+mh^4)+2w_m\\
+ &=mI-\kappa_2mh^2+o(mh^2).
+\end{aligned}
+\tag{94.14}
+$$
+
+All errors are deterministic and uniform in the protocol, seed law and outcome spaces. This proves the upper bound for the supremum. No separate feasibility for individual seeds, unconditional average-score converse, or condition $\sqrt m\,h_m^4\to0$ is used.
+

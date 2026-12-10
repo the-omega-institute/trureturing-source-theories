@@ -1,0 +1,19 @@
+### 94.4. Attainment, both actual cut nulls, and scope
+
+The four-outcome occupation PVM repeated one copy at a time belongs to every class $K\ge1$. Its exact scores, common accepting projection and bounded-variance argument are already proved in (92.14)–(92.15): $\mu_1=I-c^2Ah^2+o(h^2)$, $\mu_2=I-\kappa_2h^2+o(h^2)$, with $c^2A<\kappa_2$. Accepting when both scores exceed $m\min_j\mu_j-O_\varepsilon(\sqrt m)$ gives the matching exponent, since $\sqrt m=o(mh^2)$.
+
+For the common physical cut, use the whole-effect estimates (92.20), (92.23). Uniformly in either actual cut null and in every accepting effect $T$,
+
+$$
+\begin{gathered}
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,\\
+\left|\operatorname{Tr}T(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})\right|
+\le C\sqrt m B_m=o(1),\qquad k=1,2.
+\end{gathered}
+\tag{94.15}
+$$
+
+Every stopped adaptive protocol is such an effect, and applying the same instrument to the other experiment preserves its block cap and causality. Thus a cut-feasible exponent $R$ at level $\varepsilon$ gives an uncut-feasible exponent $R-CmB_m$ at any fixed level $\varepsilon'$ with $\varepsilon<\varepsilon'<1$, eventually. Conversely run the uncut occupation rule at level $\varepsilon/2$ and lower its reported exponent by $CmB_m$; it meets both actual cut null constraints and both actual alternative budgets eventually. Since $mB_m=o(\sqrt m)=o(mh^2)$, the cut coefficient is unchanged. This uses both actual nulls without assuming they coincide, and requires neither exact cut Schur symmetry nor $mB_m=o(1)$.
+
+Finally §92.4's same particle-pattern/Schur/null-axis-number PVM and §92.5's transfer already prove the stated collective benchmark and its strict inequality. Its physical realization, exact probabilities, constants and provenance are inherited, rather than asserted anew. The new ingredients here are (94.3)–(94.10) for bounded coherent blocks and the used-count-compensated adaptive transcript. Exact finite checks include a stopped block retaining quantum input and measuring a complex entangled PVM; its perturbations cancel over all leaves while failing to cancel at individual stopping lengths. These checks support the finite identities, while the analytic proof supplies the quantifiers. No mixture-variance result is used. Constants and late-row thresholds may depend on the fixed $K$; growing block caps, persistent coherent memory, the unrestricted collective optimum and a boundary risk law remain outside this result.
+

@@ -2838,3 +2838,211 @@ The same bounds hold for the normalized loss of $D_m(h_m)$ and of each $\widehat
 The supplied 10 December 2026 `mixture-variance-proof.txt` is the derivation for this application. Its bounded source comparison already identifies the exact Efron–Stein and Li antecedents; no new literature search or worldwide novelty claim is made here. Its saved independent replay reports checks of complex GNS projections, local logarithms, spectral-pair moments and tests, whole-power mixtures and exact four-sector roots. Those finite numerical checks are supplementary: the proofs above establish the finite theorem and triangular cut transfer, while the physical realization and uniform cut estimates retain the verified provenance of §91. No new replay run, Lean formalization or formal acceptance is claimed by this append.
 
 ## 追加锚（本行以下为增补区）
+
+## 94. Every fixed coherent-block bound has the same sharp loss
+
+Continue §92 at Theory revision `6401ac3a685d891fc0a6f8ce2d85c33e02db996f`. Keep exactly its physical states (92.3)–(92.4), compact faithful collar chart, fixed constant $c$ from (92.2), and coefficients $\kappa_2,\kappa_{\rm spin}$ from (92.5). In particular $h_m\to0$, $K_m=\sqrt m\,h_m^2\to\infty$ and $v_{j,m}=o(h_m^2)$. No preparation, reference, recovery map or measurement carrier is changed.
+
+Fix an integer $K\ge1$, independently of $m$. A protocol accesses the independent inputs in successive fresh blocks of at most $K$ copies. It may choose each block instrument from its entire preceding classical record and hypothesis-independent private randomness. Arbitrary joint operations and fresh ancillas are allowed inside a block. Between blocks only classical information survives: no quantum output, persistent ancillary memory or shared entangled ancillary state connects blocks. Measurable kernels, standard Borel outcomes, unrestricted classical memory, early termination and randomized final decisions are allowed.
+
+The block may also stop internally at a random $1\le N\le K$, provided it is a causal instrument: the decision to access input $i$ occurs before that access. Accessing an input counts it, even if its outcome is later ignored. Thus an inspected input cannot be declared unused. The cap $K$ here is fixed; §92's scale $K_m$ diverges.
+
+Let $H_m^{\le K}(\varepsilon)$ denote the optimum common exponent in this class, with the same risks as in §92. For the original common cut, rejection is maximized over its two actual cut Gibbs nulls and the two budgets concern its actual ordinary Petz returns.
+
+**Theorem 94.1.** For every fixed $K\ge1$ and $0<\varepsilon<1$, uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+H_m^{\le K}(\varepsilon)
+=mI-\kappa_2mh_m^2+o(mh_m^2).
+\tag{94.1}
+$$
+
+The upper error is uniform over this entire protocol class for the fixed family and $K$. The unchanged occupation PVM of §92.3 attains (94.1). The unchanged physical collective PVM of §92.4 still attains $mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2)$, with $0<\kappa_{\rm spin}<\kappa_2$. Consequently every fixed block cap has the same strict separation from that actual collective benchmark.
+
+### 94.1. Charge grouping for a bounded, possibly stopped block
+
+Condition on the past and the block's private seed. Refine by each accessed input's vacuum/single/double sector just before access, retaining the extra record but letting the controller ignore it. Every input state commutes with these projectors, so all original risks are preserved. Write $E_{n,\sigma,y}$ for positive leaf-effect densities on the $n$ used copies, including their complete internal classical record. A trace-dominating measure handles arbitrary outcomes; integrals below include all leaves. Causality gives the padded effect identity
+
+$$
+\sum_{n=1}^K\sum_\sigma\int
+ E_{n,\sigma,y}\otimes I_{4^{K-n}}=I_{4^K},\qquad
+\sum_{n,\sigma}\int\operatorname{Tr}E_{n,\sigma,y}\le4^K.
+\tag{94.2}
+$$
+
+The padding is an identity on unaccessed inputs, not a physical enlargement of the block. Individual stopping lengths or patterns need not be complete.
+
+For a pattern $\sigma$ with $n_0$ vacuum, $n_2$ double and $l$ single slots, put
+
+$$
+F_\sigma=V^{n_0+n_2}D^{\otimes l},\quad D=\operatorname{diag}(\beta,\alpha).
+$$
+
+Let $P_q$ project onto total low charge $q$ in the single slots. Its null eigenvalue is $f_q=V^{n_0+n_2}\beta^{l-q}\alpha^q\ge\alpha^K$. For a leaf effect $E$ set $a_q=\operatorname{Tr}(P_qEP_q)$, $T=\operatorname{Tr}E=\sum_q a_q$, and
+
+$$
+M=\sum_{n,\sigma}\int\sum_{q<r}\frac{a_qa_r}{T},\qquad 0/0=0.
+\tag{94.3}
+$$
+
+Then $0\le M\le4^K/2$. Coherence within a degenerate charge eigenspace incurs no penalty. Write $d_j$ for the relative entropy of the full block record under $\rho$ against $\tau_j$, and $\bar n=\mathbb E_\rho N$. Uniform constants $k_K>0,C_K<\infty$ give
+
+$$
+\begin{aligned}
+d_1&\le I_1(t_1)\bar n-k_KM+C_K|h|,\\
+d_2&\le I_2(t_2)\bar n+C_K(h^2M+h^4).
+\end{aligned}
+\tag{94.4}
+$$
+
+For the first bound, initially set the rotation to zero at the actual $t=t_1$. On charge $q$ the alternative/null ratio is exactly
+
+$$
+r_q=Z_1(t)^{-n}e^{t(n_2+q)}.
+$$
+
+For $p_q=f_qa_q$, $p_E=\sum_qp_q$ and $w_q=p_q/p_E$, merging charges loses
+
+$$
+p_E\left[\log\sum_qw_qr_q-\sum_qw_q\log r_q\right]
+\ge\frac{1}{2U_K^2p_E}\sum_{q<r}p_qp_r(r_q-r_r)^2
+\ge k_K\sum_{q<r}\frac{a_qa_r}{T}.
+\tag{94.5}
+$$
+
+Indeed, on a compact positive tilt interval about $a$, all $r_q\le U_K$, and the minimum $\eta_K$ of their distinct-charge gaps over $n\le K$ and all patterns is positive. Strong Jensen for $-\log$, $p_E\le T$ and $f_q\ge\alpha^K$ allow $k_K=\alpha^{2K}\eta_K^2/(2U_K^2)$. Zero effects and patterns with only one charge contribute zero.
+
+To evaluate the fully charge-resolved entropy for stopped blocks, expose the null's independent latent occupation words $W_i$. The aligned label-1 score on each used input is $\log Z_1(t)-tX$, where $X$ is low-orbital occupation and $\mathbb E_\rho X=p$. The diagonal leaf factor cancels between hypotheses, and the leaf score depends only on $n,\sigma,q$. Because $\{N\ge i\}$ is decided without input $i$, the bounded stopping identity, for any one-copy score $\zeta$, is
+
+$$
+\mathbb E_\rho\sum_{i=1}^N\zeta(W_i)
+=\sum_{i=1}^K\mathbb E_\rho[1_{\{N\ge i\}}\zeta(W_i)]
+=\mathbb E_\rho\zeta(W_1)\,\bar n.
+\tag{94.6}
+$$
+
+It remains valid when earlier inputs remain quantum inside the block: conditional on the earlier hidden words and instrument outcomes, the next input is still independent. This gives $I_1(t)\bar n$. Equation (94.5) subtracts $k_KM$. Uniform tensor eigenvalue floors for $n\le K$ make every nonzero leaf's log denominator change by $O_K(|h|)$ under rotation. Integrating against its null probability proves the first bound in (94.4).
+
+### 94.2. The derivative bound and stopping cancellation
+
+At every actual $t=t_2$, the aligned alternative on $\sigma$ is $s_{n,\sigma}F_\sigma$, where
+
+$$
+s_{n,\sigma}=Z_2(t)^{-n}e^{t(n_2-n_0)}.
+$$
+
+Its aligned score is a sum of particle-pattern scores of mean $I_2(t)$ under $\rho$; (94.6) gives baseline $I_2(t)\bar n$. With $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, $G_l=\sum_iJ_i$, $U_l(\phi)=\operatorname{Rot}(\phi)^{\otimes l}$ and $\phi=\phi_2$, write
+
+$$
+U_lF_\sigma U_l^*-F_\sigma
+=\phi A_\sigma+B_\sigma,\qquad
+A_\sigma=[G_l,F_\sigma],\quad\|B_\sigma\|\le C_Kh^2.
+\tag{94.7}
+$$
+
+The Hermitian derivative $A_\sigma$ has no charge blocks except $|q-r|=1$. Positivity of $E$ gives
+
+$$
+\|P_qEP_r\|_1\le\sqrt{a_qa_r},\qquad
+|\operatorname{Tr}(EA_\sigma)|^2\le C_K\sum_{q<r}a_qa_r.
+\tag{94.8}
+$$
+
+For the first inequality factor $E=X^*X$ and apply the Schatten product inequality to $(XP_q)^*(XP_r)$; the second follows by summing charge blocks and finite Cauchy–Schwarz. Thus intra-charge coherence does not create a first-order derivative term.
+
+Put $p_y=\operatorname{Tr}(F_\sigma E)$ and $\Delta_y=\operatorname{Tr}[(U_lF_\sigma U_l^*-F_\sigma)E]$. Then $p_y\ge\alpha^KT$ and $|\Delta_y/p_y|\le C_K|h|$. Crucially,
+
+$$
+\sum_{n,\sigma}\int\Delta_y=0.
+\tag{94.9}
+$$
+
+To see this for internal stopping, use (94.2) on the trace-one rotated null
+$\widetilde\rho=V\oplus\operatorname{Rot}(\phi)D\operatorname{Rot}(\phi)^*\oplus V$
+and on $\rho$. Their full stopped leaf probabilities each sum to one. This proves the unweighted cancellation in (94.9); normalization of the alternatives alone would give only a weighted cancellation and would not suffice.
+
+Since the alternative leaf probability is $s_{n,\sigma}(p_y+\Delta_y)$, exactly
+
+$$
+\begin{aligned}
+d_2-I_2(t_2)\bar n
+&=-\sum_{n,\sigma}\int p_y\log(1+\Delta_y/p_y)\\
+&\le C_K\sum_{n,\sigma}\int\frac{\Delta_y^2}{p_y}
+\le C_K(h^2M+h^4).
+\end{aligned}
+\tag{94.10}
+$$
+
+Here $-\log(1+x)\le-x+Cx^2$ for $|x|\le1/2$, (94.9) removes the linear term, and (94.7)–(94.8) and (94.2) give the last bound. This proves (94.4). The $h^4$ remainder is retained: even a two-single-slot Schur measurement with $M=0$ can have positive quartic gain.
+
+### 94.3. The actual adaptive transcript
+
+Include private seeds, all refined block records and the final decision coin in the transcript; their policy kernels are identical at the same history under all hypotheses. After final termination discard remaining inputs in trivial one-copy blocks, whose extra records are ignored. There are at most $m$ nonempty blocks. Append zero-input empty slots only to obtain $m$ indices; pathwise $\sum_bN_b=m$.
+
+For joint transcript laws $\mathbb P,\mathbb Q_j$, let $\ell_{j,b}$ be the conditional log likelihood of block $b$ and $d_{j,b}=\mathbb E_\mathbb P(\ell_{j,b}\mid\mathscr F_{b-1})$. Uniform faithfulness gives $|\ell_{j,b}|\le C_K$, also for stopped leaves. Set $a_j=I_j(t_j)$ and define the centered martingale sum
+
+$$
+Z_j=\sum_b\left\{\ell_{j,b}-a_jN_b
+-\mathbb E_\mathbb P[\ell_{j,b}-a_jN_b\mid\mathscr F_{b-1}]\right\},
+\qquad\mathbb E_\mathbb P Z_j^2\le C_Km.
+\tag{94.11}
+$$
+
+This compensates the random used-copy count inside a block; one cannot replace $\sum_b\mathbb E(N_b\mid\mathscr F_{b-1})$ by $m$ pathwise. With $S=\sum_bM_b$, (94.4), (92.3) and the realized count give
+
+$$
+\begin{aligned}
+L_1=\log\frac{d\mathbb P}{d\mathbb Q_1}
+&\le m(I+v_1)-k_KS+C_Km|h|+Z_1,\\
+L_2=\log\frac{d\mathbb P}{d\mathbb Q_2}
+&\le mI_2(t_2)+C_Kh^2S+C_Kmh^4+Z_2.
+\end{aligned}
+\tag{94.12}
+$$
+
+Use §92's $w_m=\sqrt m\sqrt{K_m}$, so $w_m=o(mh^2)$ and $w_m/\sqrt m\to\infty$. Chebyshev bounds the probability of either $|Z_j|>w_m$ by $C_K/K_m=o(1)$. For an accepting event $\mathcal A$ with $\mathbb Q_j(\mathcal A)\le e^{-R}$, exact change of measure gives
+
+$$
+\mathbb P(\mathcal A\cap\{L_j<R-w_m\})\le e^{-w_m}.
+\tag{94.13}
+$$
+
+If $\mathbb P(\mathcal A)\ge1-\varepsilon$, a set of probability at least $1-\varepsilon-2e^{-w_m}-C_K/K_m>0$ therefore satisfies both likelihood lower bounds and both martingale bounds on the same history. Fix $C_0>\kappa_2+1$. If $R<mI-C_0mh^2$ the converse already holds. Otherwise the first line of (94.12) on that set forces
+
+$$
+\frac Sm\le k_K^{-1}\{C_K|h|+|v_1|+C_0h^2+2w_m/m\}=O_K(|h|).
+$$
+
+Substitution in its second line and the exact label-2 tuning give
+
+$$
+\begin{aligned}
+R&\le m[I+v_2-\delta\xi\sin^2((c-1)h)]
+       +O_K(m|h|^3+mh^4)+2w_m\\
+ &=mI-\kappa_2mh^2+o(mh^2).
+\end{aligned}
+\tag{94.14}
+$$
+
+All errors are deterministic and uniform in the protocol, seed law and outcome spaces. This proves the upper bound for the supremum. No separate feasibility for individual seeds, unconditional average-score converse, or condition $\sqrt m\,h_m^4\to0$ is used.
+
+### 94.4. Attainment, both actual cut nulls, and scope
+
+The four-outcome occupation PVM repeated one copy at a time belongs to every class $K\ge1$. Its exact scores, common accepting projection and bounded-variance argument are already proved in (92.14)–(92.15): $\mu_1=I-c^2Ah^2+o(h^2)$, $\mu_2=I-\kappa_2h^2+o(h^2)$, with $c^2A<\kappa_2$. Accepting when both scores exceed $m\min_j\mu_j-O_\varepsilon(\sqrt m)$ gives the matching exponent, since $\sqrt m=o(mh^2)$.
+
+For the common physical cut, use the whole-effect estimates (92.20), (92.23). Uniformly in either actual cut null and in every accepting effect $T$,
+
+$$
+\begin{gathered}
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,\\
+\left|\operatorname{Tr}T(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})\right|
+\le C\sqrt m B_m=o(1),\qquad k=1,2.
+\end{gathered}
+\tag{94.15}
+$$
+
+Every stopped adaptive protocol is such an effect, and applying the same instrument to the other experiment preserves its block cap and causality. Thus a cut-feasible exponent $R$ at level $\varepsilon$ gives an uncut-feasible exponent $R-CmB_m$ at any fixed level $\varepsilon'$ with $\varepsilon<\varepsilon'<1$, eventually. Conversely run the uncut occupation rule at level $\varepsilon/2$ and lower its reported exponent by $CmB_m$; it meets both actual cut null constraints and both actual alternative budgets eventually. Since $mB_m=o(\sqrt m)=o(mh^2)$, the cut coefficient is unchanged. This uses both actual nulls without assuming they coincide, and requires neither exact cut Schur symmetry nor $mB_m=o(1)$.
+
+Finally §92.4's same particle-pattern/Schur/null-axis-number PVM and §92.5's transfer already prove the stated collective benchmark and its strict inequality. Its physical realization, exact probabilities, constants and provenance are inherited, rather than asserted anew. The new ingredients here are (94.3)–(94.10) for bounded coherent blocks and the used-count-compensated adaptive transcript. Exact finite checks include a stopped block retaining quantum input and measuring a complex entangled PVM; its perturbations cancel over all leaves while failing to cancel at individual stopping lengths. These checks support the finite identities, while the analytic proof supplies the quantifiers. No mixture-variance result is used. Constants and late-row thresholds may depend on the fixed $K$; growing block caps, persistent coherent memory, the unrestricted collective optimum and a boundary risk law remain outside this result.
+
+## 追加锚（本行以下为增补区）
