@@ -1,0 +1,31 @@
+§88 implementation audit — 11 December 2026
+Status: local Theory-ready append; publication remains with root behind §87.
+
+Inputs: goal.json; only conclusion fields from arch-result.json, oracle-result.json, tests-result.json.
+Author proofs: ../cable-length/boundary-and-dark-spectrum.txt; form-domain-clarification.txt.
+Writing rules: theory-volume-template/SKILL.md and APPEND.md, read before drafting.
+Reviewed source: 38099afa641af9bd3919fc3a08e6e0b467909298, maximum section 84.
+Current local Theory source: a735a947e4fb2beb47b57d7f437612dea5886486, maximum section 85.
+Reserved predecessors: §86 (native delivery), §87 (prepared); this append uses §88.
+
+Seven analytic claims (88.1–88.7): explicit dense closed conductive domains; quantitative finite heat trace;
+precise time/shift analytic continuation and Laplace uniqueness; onto weighted-copy unitary and both domain
+inclusions; exact additive Dirichlet multiplicities; full-spectrum/boundary-heat pair with terminal-swap
+obstruction and actual continuous boundary and spectral equations; visible Krylov/Hankel rank; positive
+isoadmittant leaves with identical hub heat but different complete spectra.
+Only the unequal-half inverse-classification consequence depends on Theorem 86.1.
+
+Authentic finite replay: byte-identical private copy; /opt/homebrew/bin/python3.12 -B tests_dark_replay.py,
+run in implementation88-replay, exit 0, all 82 exact assertions pass. Continuous proof kept separate.
+Independent physical recomputation: /opt/homebrew/bin/python3.12 -B implementation88-replay/independent_physical_check.py,
+exit 0; direct positive leaves n=1,2,3,7, full polynomials and hub resolvents; actual cable matrix at s=1;
+Dirichlet transfer characteristic and reflection. All-n assertion proved analytically in 88.7.
+Additional exact rational check at lambda=0: grouped 15-variable matching determinant equals
+product of cable lengths times the 7-vertex determinant; the latter is positive definite.
+All ten hashed input/evidence files unchanged; no peer evidence edited.
+
+No Lean, worktree, repository write, remote write, or publication performed. No .md file created.
+No disposable downloads, caches, or build trees created; retained delivery/evidence are intentional.
+Research append and audit are mirrored into the runner attempt by this worker; runner need not copy them.
+Append SHA-256: 09953f8a0f22a3b32183c5cae2b3cd049544e469c7931d0422a6e9c110d54d32
+Authentic replay SHA-256: c817d2c42a0b641ee5b9f4c57ab60622004e648c661f09c23265ea0cdb15f359

@@ -1,0 +1,68 @@
+**Theorem 88.3 (An onto weighted copy unitary on the entire form domains).**
+
+Fix a normalized physical branch realization $g$, including its oriented cable coefficients, lengths, internal vertices, positive internal masses, grounds, finite conductances, and the precise placement of every attachment. Its ambient space is
+
+$$
+ H_g=L^2((0,b_g),\rho_g^-dy)\oplus L^2((0,c_g),\rho_g^+dy)
+       \oplus\!\bigoplus_{v\text{ internal}:m_v>0}\mathbb C_{m_v}.
+$$
+
+Let $V_g$ impose edgewise $H^1$ regularity and the internal ideal-junction constraints of Lemma 88.1, with the exterior endpoint traces free, and let $q_g$ be its normalized form. Write $\Gamma_g:V_g\to\mathbb C^2$ for those two traces. Define
+
+$$
+ V_g^D=\ker\Gamma_g,\qquad L_g^D\text{ as the operator of }q_g|_{V_g^D}\text{ on }H_g.
+ \tag{88.6}
+$$
+
+There are no extra independent atomic coordinates at these two endpoints; their shared physical atoms belong to the exterior once. A zero-mass hub is a trace, not an additional coordinate. In particular $V_g^D$ is dense in $H_g$.
+
+Suppose group $g$ has $n_g$ copies with weights $a_{gj}>0$. A copy has Hilbert norm $a_{gj}\|\cdot\|_{H_g}^2$ and form $a_{gj}q_g$: every branch-owned conductivity, distributed density, atomic mass, ground, and finite internal conductance is scaled by this same factor. Copies have no shared internal atoms or inter-copy conductances. They meet the same two exterior junctions by equality of endpoint traces, without separate finite contact resistances. For a fixed exterior space, form, and trace map $(H_{\rm ext},V_{\rm ext},q_{\rm ext},\gamma_{\rm ext})$, the full domain is exactly
+
+$$
+ \begin{aligned}
+ H_{\rm full}&=H_{\rm ext}\oplus\bigoplus_{g,j}a_{gj}H_g,\\
+ V_{\rm full}&=\{(u,(f_{gj})):\ u\in V_{\rm ext},\ f_{gj}\in V_g,
+                 \ \Gamma_g f_{gj}=\gamma_{\rm ext}u\text{ for every }g,j\},\\
+ q_{\rm full}[u,f]&=q_{\rm ext}[u]+\sum_{g,j}a_{gj}q_g[f_{gj}].
+ \end{aligned}
+ \tag{88.7}
+$$
+
+Here $aH_g$ denotes the same vector space with inner product multiplied by $a$. Let $A_g=\sum_j a_{gj}$ and form the grouped system by retaining one branch $g$ of weight $A_g$, with the exterior unchanged. There is a unitary $U$ from the full ambient space onto
+
+$$
+ H_{\rm grouped}\oplus\bigoplus_g H_g^{\oplus(n_g-1)}
+$$
+
+that fixes the exterior, maps $V_{\rm full}$ onto $V_{\rm grouped}\oplus\bigoplus_g(V_g^D)^{\oplus(n_g-1)}$, and satisfies
+
+$$
+ UL_{\rm full}U^{-1}
+   =L_{\rm grouped}\ \oplus\!\bigoplus_g (L_g^D)^{\oplus(n_g-1)}.
+ \tag{88.8}
+$$
+
+*Proof.* Treat a group at a time and temporarily omit $g$. On $\mathbb C^n$ use $\langle x,y\rangle_a=\sum_j a_j\overline{x_j}y_j$. Choose an orthonormal basis $e_\alpha$, $1\le\alpha\le n-1$, of $\{x:\sum_j a_jx_j=0\}$. On all of $\bigoplus_j a_jH_g$ define
+
+$$
+ \bar f=\frac{1}{A}\sum_j a_jf_j,\qquad
+ w_\alpha=\sum_j a_j\overline{e_{\alpha j}}f_j,
+ \qquad
+ f_j=\bar f+\sum_{\alpha=1}^{n-1}e_{\alpha j}w_\alpha.
+ \tag{88.9}
+$$
+
+The displayed inverse is defined for arbitrary $\bar f\in H_g$ and $w_\alpha\in H_g$. The weighted orthogonal-basis identity gives
+
+$$
+ \sum_j a_j\|f_j\|_{H_g}^2
+       =A\|\bar f\|_{H_g}^2+\sum_\alpha\|w_\alpha\|_{H_g}^2,
+ \qquad
+ \sum_j a_jq_g[f_j]=Aq_g[\bar f]+\sum_\alpha q_g[w_\alpha].
+ \tag{88.10}
+$$
+
+The first identity proves an onto ambient Hilbert isometry, with the average in $AH_g$, rather than an unweighted average channel. The second follows from the same polarized identity applied to each cable gradient, ground value, and finite-conductance difference.
+
+For a full-domain vector all $\Gamma_gf_j$ equal $\gamma_{\rm ext}u$. Thus $\Gamma_g\bar f=\gamma_{\rm ext}u$ and $\Gamma_gw_\alpha=0$. Conversely, any grouped-domain average and arbitrary $w_\alpha\in V_g^D$ reconstruct by (88.9) full-domain copies with exactly the required common endpoint traces and internal constraints. This proves both domain inclusions. Extend by the identity on the exterior and apply the construction to every group. The forms, including their entire domains, now agree under $U$. The representation theorem for closed forms proves (88.8); no assertion about differential expressions alone is being used.
+

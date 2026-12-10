@@ -1,0 +1,4 @@
+## 88. Boundary heat, copy multiplicities, and visible passive order
+
+This section continues the same finite passive cable graph and physical total-current convention. It distinguishes the canonical grouped boundary data from the complete spectrum of a physical realization. The unequal-half grouped classification used below is precisely the dependency on Theorem 86.1; the operator decomposition, spectral example, and finite-load rank proof do not require that inverse theorem. These are ordinary analytic proofs supplied as Theory reference input; Lean formalization remains open. No existing statement or source byte is changed.
+

@@ -1,0 +1,28 @@
+**Proposition 88.7 (Isoadmittant physical loads can carry arbitrarily many extra eigenvalues).**
+
+For every integer $n\ge1$, take a hub of mass and ground one, and $n$ leaves. Each leaf has mass $1/n$, ground $1/n$, and a finite conductance $3/n$ to the hub. All these physical parameters are strictly positive. The hub load, total capacity, and hub impulse heat are independent of $n$, but the complete spectrum is not:
+
+$$
+ \begin{aligned}
+ \ell_n(s)&=s+4-\frac9{s+4},\qquad C_n=2,\qquad k_n=1,\\
+ T_{hh,n}(s)&=\frac1{\ell_n(s)}
+     =\frac12\left(\frac1{s+1}+\frac1{s+7}\right),\\
+ H_{hh,n}(t)&=\frac12(e^{-t}+e^{-7t}),\\
+ \operatorname{Spec}_{\rm mult}(L_n)&=\{1,7\}\uplus\{4\}^{\uplus(n-1)},\\
+ \operatorname{Tr}e^{-tL_n}&=e^{-t}+e^{-7t}+(n-1)e^{-4t}.
+ \end{aligned}
+ \tag{88.19}
+$$
+
+*Proof.* The clamped internal blocks and coupling are $M=I_n/n$, $K=4I_n/n$, $b=3\mathbf1/n$. Hence $A=4I_n$, $v=3\mathbf1/\sqrt n$, and $\|v\|^2=9$, so elimination gives the first line of (88.19) and visible rank one. In the mass-normalized full space, the hub and the normalized constant leaf vector have matrix $\left(\begin{smallmatrix}4&-3\\-3&4\end{smallmatrix}\right)$, with eigenvalues $1,7$ and equal squared hub weights $1/2$. The orthogonal leaf complement has dimension $n-1$ and matrix $4I$. This proves the spectral and boundary formulas exactly. The static effective ground is $\ell_n(0)=7/4>0$, and the total capacity is $1+n/n=2$.
+
+In particular $n=1$ and $n=2$ have the same physical boundary heat and capacity, while their total heat traces differ by exactly $e^{-4t}$. Attaching either load to the same cable hub leaves all exterior boundary transfers identical and adds the same $n-1$ uncoupled eigenvalues $4$; their zero-mean leaf modes have zero hub temperature. This is a delimiter on the fixed-realization hypothesis, not an extension of it: grouping arbitrary isoadmittant internal networks may discard genuine internal spectral multiplicity. Theorem 88.3 groups copies of a specified normalized realization; it does not infer that realization from $\ell$.
+
+### 88.8. Sources, proof scope, and exact finite replay
+
+The author inputs are `cable-length/boundary-and-dark-spectrum.txt` and `boundary-spectrum-review/form-domain-clarification.txt` in the persistent research directory `finite-petz-breadth-dec11`. Codex synthesized this append on 11 December 2026 from those proofs and the conclusion fields of the independent architecture, GPT Pro oracle, and tests returns. The reviews shared Theory pin `38099afa641af9bd3919fc3a08e6e0b467909298`, whose continuation-I snapshot ends at §84. The locally pinned published continuation subsequently ends at §85, at `a735a947e4fb2beb47b57d7f437612dea5886486`; §§86–87 are the preceding delivery line. The only unequal-half classification dependency in this append is explicitly on Theorem 86.1. Its source review does not amount to a proof of that theorem here.
+
+The published [portable exact replay](../../../replay/passive-length-88/check_exact.py) runs byte-identical copies of the two supplied scripts in an isolated disposable directory. Original proofs, audit, and draft are retained with their hashes in that replay bundle. The implementation-owned directory `boundary-spectrum-review/implementation88-replay` preserves a byte-identical copy of the independent `tests_dark_replay.py` (SHA-256 `c817d2c42a0b641ee5b9f4c57ab60622004e648c661f09c23265ea0cdb15f359`). Running `python3 -B tests_dark_replay.py` from that evidence directory reproduces 82 exact assertions with Python 3.12 and SymPy 1.14. It checks the consistent cable integral mass and stiffness on a conforming piecewise-linear subspace, onto finite splitting matrices, complete 16-dimensional generalized characteristic polynomials, full boundary transfer matrices at three rational shifts, seven boundary heat Taylor coefficients, unequal positive weights, positive hub mass, and a negative check with an unscaled copy ground. The simultaneous exact mass and energy congruences fixing the physical sources establish all-time finite-system equality; the sampled shifts alone are not such a certificate. The Galerkin source injection is its mass-matrix Riesz vector, as required for total current.
+
+The separate implementation-owned `independent_physical_check.py` recomputes the positive leaves directly from masses, grounds and conductance edges for $n=1,2,3,7$, including their complete characteristic polynomials and exact hub resolvents. It also checks the actual hyperbolic cable boundary matrices at $s=1$ and derives the reflected continuous Dirichlet shooting characteristic. This independently supports use of (88.19) as the fixed-realization limitation. All-$n$ and continuous conclusions rest on the analytic proofs above. Finite Galerkin spectra are not substituted for the continuous spectra (88.13)–(88.16). This is repository-derived mathematics; no external original-problem priority, Lean/kernel certification, publication, or additional model consensus is asserted.
+

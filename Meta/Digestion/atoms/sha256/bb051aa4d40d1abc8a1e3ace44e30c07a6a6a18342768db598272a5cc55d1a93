@@ -1,0 +1,24 @@
+**Proposition 88.2 (Exact positive-time and positive-shift boundary data are equivalent).**
+
+Assume the two tip atoms have positive masses. Let $r_i$ be the total-current Riesz vector: its only nonzero coordinate is $1/m_i$ at tip $i$, so $\langle r_i,u\rangle_H=u_i$. For unit tip masses write $r_i=e_i$. Define the physical impulse heat matrix and raw impedance by
+
+$$
+ H_{ij}(t)=\langle r_i,e^{-tL}r_j\rangle_H,\qquad
+ T_{ij}(s)=\langle r_i,(L+s)^{-1}r_j\rangle_H,
+ \qquad t,s>0.
+ \tag{88.4}
+$$
+
+For two models with the same observation convention, equality of their full matrices $H$ on any nonempty open interval in $(0,\infty)$ is equivalent to equality of $T$ on any nonempty open interval in $(0,\infty)$, and either equality implies equality for every positive time and every positive shift. The earlier notation $T(z)$ means $T(s)$ at $s=z^2$.
+
+*Proof.* The spectral theorem defines each entry of $H(t)$ holomorphically for $\Re t>0$. On every compact positive-time band, the bounds on $\lambda^n e^{-t\lambda}$ justify differentiation under its finite spectral measure. Hence equality on an open real time interval extends throughout that half-plane and in particular to all $t>0$. The norm-convergent resolvent identity gives
+
+$$
+ T_{ij}(s)=\int_0^{\infty}e^{-st}H_{ij}(t)\,dt,\qquad s>0.
+ \tag{88.5}
+$$
+
+Conversely, a resolvent entry is holomorphic for $\Re s>0$. Equality on an open positive-shift interval therefore extends first to that half-plane, before applying uniqueness of the Laplace transform. The heat entries are bounded and continuous for $t\ge0$, so this uniqueness gives equality for every $t>0$, not just almost everywhere. Neither $r_i\in V$ nor observation of invisible eigenvectors is required. These are equivalences for exact data, with no assertion of stable analytic continuation from noisy data.
+
+Under the physical geometry and canonical passive-load hypotheses of Theorem 86.1, the common exact heat data therefore identify exactly its distinct oriented triples $(b,c,\ell)$ and grouped weights $A_{b,c,\ell}$. Indeed apply (88.5) and then that theorem; its converse returns the heat data by the preceding uniqueness argument. This unequal-half inverse conclusion depends on §86, not on the equal-half result at the reviewed §84 pin. The proof above establishes the time/shift equivalence itself without any inverse-classification assumption.
+

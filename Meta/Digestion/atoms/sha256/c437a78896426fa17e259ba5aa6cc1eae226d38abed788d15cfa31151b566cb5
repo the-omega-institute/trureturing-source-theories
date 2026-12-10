@@ -1,0 +1,97 @@
+**Theorem 88.5 (A physical pair with identical full spectrum and boundary heat).**
+
+Use two leads of length $\beta=1/3$ and conductivity and density one, and four exterior atoms $p_L,p_R,v_L,v_R$, each of mass and ground one. A normalized branch $(b,c,\gamma)$ has two cables of lengths $b,c$, conductivity and density one, meeting at a massless hub with Robin ground $\gamma$. Take
+
+$$
+ P=(1,2,3),\qquad Q=(2,1,3),\qquad X=(3,1,5).
+$$
+
+A branch of weight $a$ scales both cable coefficients and its ground by $a$. Define the two physical models by the following actual copies:
+
+| Model | $P$ weights | $Q$ weights | $X$ weights |
+| --- | --- | --- | --- |
+| $\mathcal G_1$ | $1/2,1/2$ | $4$ | $2$ |
+| $\mathcal G_2$ | $1$ | $2,2$ | $2$ |
+
+They are not isomorphic as metric/material graphs, even allowing exchange of the two terminals. Nevertheless they have identical full boundary heat matrices for every $t>0$, identical complete spectral multisets with all multiplicities, identical finite heat traces, and physical total capacity $83/3$.
+
+The common boundary data are explicitly as follows. For $s=z^2>0$, put $F_d=z\coth(dz)$, $G_d=z\operatorname{csch}(dz)$, and
+
+$$
+ \begin{aligned}
+ B(b,c,\gamma;s)
+  &=\begin{pmatrix}F_b&0\\0&F_c\end{pmatrix}
+       -\frac{1}{\gamma+F_b+F_c}
+        \begin{pmatrix}G_b^2&G_bG_c\\G_bG_c&G_c^2\end{pmatrix},\\
+ S(s)&=B(1,2,3;s)+4B(2,1,3;s)+2B(3,1,5;s),\\
+ V(s)&=1+s+F_{1/3},\qquad C(s)=G_{1/3},\\
+ T_1(s)&=T_2(s)=\left[V(s)I-C(s)^2\big(V(s)I+S(s)\big)^{-1}\right]^{-1}.
+ \end{aligned}
+ \tag{88.12}
+$$
+
+The common $H(t)$ is the unique bounded continuous matrix whose Laplace transform is (88.12). Thus these are the full physical transfer data, not a scalar surrogate or a finite list of matched samples.
+
+The actual extra continuous spectrum is also explicit. Let $D$ be $-d^2/dy^2$ on $(0,3)$, with $u(0)=u(3)=0$, continuous $u$ at $y=1$, and
+
+$$
+ u'(1+)-u'(1-)=3u(1).
+$$
+
+Its eigenvalues are the simple positive numbers $k^2$ satisfying
+
+$$
+ k\sin(3k)+3\sin k\sin(2k)=0,\qquad k>0.
+ \tag{88.13}
+$$
+
+There is no eigenvalue at zero: the normalized characteristic $\sin(3k)/k+3\sin k\sin(2k)/k^2$ has limit $9$ there. In particular every $(n\pi)^2$, $n\ge1$, occurs once in $D$, alongside the other positive roots of (88.13). With $L_G$ the single grouped graph of weights $(1,4,2)$,
+
+$$
+ \operatorname{Spec}_{\rm mult}(L_1)
+   =\operatorname{Spec}_{\rm mult}(L_2)
+   =\operatorname{Spec}_{\rm mult}(L_G)\uplus\operatorname{Spec}_{\rm mult}(D),
+ \qquad
+ m(\lambda;L_i)=m(\lambda;L_G)+\mathbf1_{\{\lambda\in\operatorname{Spec}(D)\}}.
+ \tag{88.14}
+$$
+
+For an entirely explicit specification of the common grouped spectrum, use its seven vertices $p_L,p_R,v_L,v_R,h_P,h_Q,h_X$ and eight cables. The two leads have lengths $1/3$ and weight one; the $P,Q,X$ cable pairs have lengths $(1,2),(2,1),(3,1)$ and weights $1,4,2$, respectively. Orient every cable from its first listed endpoint to its second. For each edge $e:v\to w$, with length $l$ and weight $a$, introduce the initial derivative $d_e$. At $\lambda=k^2$, its matching equations are
+
+$$
+ \begin{aligned}
+ u_w&=\cos(kl)u_v+\frac{\sin(kl)}{k}d_e,\\
+ j_{e,v}&=-a d_e,\qquad
+ j_{e,w}=a\big[-k\sin(kl)u_v+\cos(kl)d_e\big],\\
+ 0&=\sum_{e\ni v}j_{e,v}+(g_v-\lambda m_v)u_v.
+ \end{aligned}
+ \tag{88.15}
+$$
+
+The four exterior pairs are $(m_v,g_v)=(1,1)$; the hub pairs are $(0,3),(0,12),(0,10)$. Thus (88.15) is a specified $15$-unknown entire matching system (seven temperatures and eight derivatives). The grouped eigenvalues are exactly the positive $\lambda$ where it has a nonzero solution, with multiplicity equal to its kernel dimension. This specification includes cable resonances and loses no modes through a Schur denominator. Equivalently, form the seven-vertex matrix $J_G(k)$ by adding each cable block $ak\left(\begin{smallmatrix}\cot(kl)&-\csc(kl)\\-\csc(kl)&\cot(kl)\end{smallmatrix}\right)$ and the vertex diagonal $g_v-k^2m_v$. An entire characteristic, interpreted by removing its apparent cable poles, is
+
+$$
+ \Delta_G(k^2)=
+ \left(\frac{\sin(k/3)}k\right)^2
+ \left(\frac{\sin k}k\right)^3
+ \left(\frac{\sin(2k)}k\right)^2
+ \frac{\sin(3k)}k\det J_G(k).
+ \tag{88.16}
+$$
+
+At every zero, use the full matching system (88.15) for the multiplicity. Equations (88.13)–(88.16) specify the continuous spectrum and its addition rule independently of a Galerkin replay.
+
+*Proof.* Hub elimination gives $B$, and elimination of the two junctions gives (88.12), with all inverses justified by positive-shift form positivity. Both models have grouped weights $(1,4,2)$. Theorem 88.3 gives $L_1\simeq L_G\oplus L_P^D$ and $L_2\simeq L_G\oplus L_Q^D$, with the tip vectors in the first summand. Reflection $y\mapsto3-y$ maps the entire normalized $P$ realization to $Q$ and is a unitary between their Dirichlet spaces, forms, and domains. Composing the two copy unitaries with this reflection gives a unitary between $L_1$ and $L_2$ that fixes both tip vectors. This proves the all-time and complete-spectrum assertions, including coincidences.
+
+For (88.13), propagate the initial state $(u(0),u'(0))=(0,1)$ across the length-one cable, the jump matrix $\left(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\right)$, and the length-two cable. Its final value is $\sin(3k)/k+3\sin k\sin(2k)/k^2$. A Dirichlet eigenfunction has nonzero initial derivative, and the scalar shooting solution is unique; each eigenspace is one-dimensional. Positivity excludes $k=0$. Formula (88.15) follows from $u_e(y)=u_v\cos(ky)+d_e\sin(ky)/k$ and the physical conormal signs. Its kernel is in bijection with the eigenspace for every $k$, including $\sin(kl)=0$. Eliminating the eight derivatives when their sine factors are nonzero gives (88.16), up to a constant nonzero sign; the original entire matching determinant removes all apparent poles.
+
+The capacity is
+
+$$
+ 4+\frac23+1(1+2)+4(2+1)+2(3+1)=\frac{83}{3}.
+$$
+
+For physical nonisomorphism, the junctions are the degree-five vertices with the two terminal leads. The unique hidden path of total length four is $X$. Its marked grounded hub lies at distances $(3,1)$ from the ordered junctions. A junction exchange would require the absent reflected path $(1,3,5)$, so it cannot be a metric/material isomorphism. With junctions fixed, the counts of oriented $P,Q,X$ paths are $(2,1,1)$ and $(1,2,1)$, respectively, which also forbids an isomorphism. This obstruction already works at the level of marked lengths and does not rely on a comparison of abstract Hilbert spaces.
+
+One can instead give every normalized hub mass one, retaining the same grounds and copy weights. The same proof then gives positive hub masses, capacity $104/3$, the load $s+\gamma$ in (88.12), and the extra Dirichlet equation $k\sin(3k)+(3-k^2)\sin k\sin(2k)=0$. Both the hub coordinate and its mass are reflected. The massless and positive-mass examples each compare two actual physical models within that chosen realization.
+

@@ -1,0 +1,20 @@
+**Corollary 88.4 (Exact spectral multiplicities and boundary-invisible summands).**
+
+For every numerical eigenvalue $\lambda$, denote its multiplicity in a specified operator by $m(\lambda;\cdot)$, assigning zero when it is absent. Under Theorem 88.3,
+
+$$
+ \begin{aligned}
+ m(\lambda;L_{\rm full})
+  &=m(\lambda;L_{\rm grouped})
+       +\sum_g(n_g-1)m(\lambda;L_g^D),\\
+ \operatorname{Tr}e^{-tL_{\rm full}}
+  &=\operatorname{Tr}e^{-tL_{\rm grouped}}
+       +\sum_g(n_g-1)\operatorname{Tr}e^{-tL_g^D},\qquad t>0.
+ \end{aligned}
+ \tag{88.11}
+$$
+
+Every boundary vector maps to $(r_i,0)$, so all compressed bounded spectral functions agree with those of the grouped system. In particular the entire physical boundary heat and resolvent matrices are unchanged. The physical total capacity is $C_{\rm ext}+\sum_g A_gC_g$, where $C_g$ includes all normalized cable and internal atomic capacities. For two systems with this same grouped physical operator, their complete spectral multisets coincide if and only if their added Dirichlet multisets coincide at every $\lambda$, with the multiplicities in (88.11).
+
+*Proof.* These are direct consequences of (88.8), the spectral theorem, and the finite trace bound (88.3). The dimension of the specified boundary-invisible deviation eigenspace is exactly $\sum_g(n_g-1)m(\lambda;L_g^D)$. This need not be the whole boundary-invisible eigenspace: the grouped operator can itself have invisible eigenvectors, and grouped or other Dirichlet eigenvalues may coincide at the same $\lambda$. Formula (88.11) adds those occurrences rather than assuming spectral disjointness. Likewise, the number of extra operator copies is $n_g-1$, even when a normalized Dirichlet eigenvalue has multiplicity greater than one.
+

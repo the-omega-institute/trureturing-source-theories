@@ -1266,3 +1266,309 @@ The proof and original exact finite-difference replay were supplied by the reque
 The [ordinary exact replay](../../../replay/passive-length-87/check_exact.py), run with `python3 -B replay/passive-length-87/check_exact.py` and SymPy 1.14, retains the supplied $m=1,\ldots,5$ exact rational moment, Wasserstein and Stieltjes-gap checks. Independent additions check numerator interpolation and the triangular moment recurrence, sign polynomials including zero CDF gaps, centred equal-capacity pairs, the physical response identities, and exact ranks $1,3,5,7$ at actual heat shifts for separated count charts. Original inputs are preserved with it. Finite checks illustrate the ordinary proofs; the uniform, minimax and adaptive quantifiers rest on the written arguments.
 
 ## 追加锚（本行以下为增补区）
+
+## 88. Boundary heat, copy multiplicities, and visible passive order
+
+This section continues the same finite passive cable graph and physical total-current convention. It distinguishes the canonical grouped boundary data from the complete spectrum of a physical realization. The unequal-half grouped classification used below is precisely the dependency on Theorem 86.1; the operator decomposition, spectral example, and finite-load rank proof do not require that inverse theorem. These are ordinary analytic proofs supplied as Theory reference input; Lean formalization remains open. No existing statement or source byte is changed.
+
+**Lemma 88.1 (Conductive form domains and a finite positive-time heat trace).**
+
+Take finitely many finite cables $e=[0,l_e]$, with real conductivity and density satisfying $0<\kappa_{e,-}\le\kappa_e\le\kappa_{e,+}<\infty$ and $0<\rho_{e,-}\le\rho_e\le\rho_{e,+}<\infty$. Include one coordinate for each physical atom of mass $m_v>0$, and no coordinate for a massless vertex. Shared exterior junction and tip atoms are counted once. Thus
+
+$$
+ H=\bigoplus_e L^2((0,l_e),\rho_e\,dy)\ \oplus\!\bigoplus_{v:m_v>0}\!\mathbb C_{m_v},
+ \qquad
+ \|u\|_H^2=\sum_e\int_0^{l_e}\rho_e|u_e|^2\,dy+\sum_{v:m_v>0}m_v|u_v|^2.
+ \tag{88.1}
+$$
+
+The form domain $V$ consists of edgewise $H^1$ functions and the atomic coordinates, with all cable traces at an ideal junction equal to one common temperature. If that junction has positive mass, the common trace equals its atomic coordinate. A massless hub still has this common trace. A finite lumped conductance $c_{vw}>0$ contributes $c_{vw}|u_v-u_w|^2$ and imposes no equality of temperatures. Purely lumped internal nodes have their own positive-mass coordinates. With nonnegative finite grounds $g_v$, including grounds at massless cable vertices, set
+
+$$
+ q[u]=\sum_e\int_0^{l_e}\kappa_e|u'_e|^2\,dy
+       +\sum_v g_v|u_v|^2+\sum_{vw\text{ finite conductance}}c_{vw}|u_v-u_w|^2,
+ \qquad D(q)=V.
+ \tag{88.2}
+$$
+
+This is a densely defined closed nonnegative form and defines a self-adjoint generator $L\ge0$. It has compact resolvent. If $N_a$ is the number of positive-mass atoms, $N_e$ the number of cables, and $d_e=\kappa_{e,-}/\rho_{e,+}$, then, for every $t>0$,
+
+$$
+ \operatorname{Tr}e^{-tL}
+ \le N_a+\sum_e\sum_{n=0}^{\infty}
+        \exp\!\left[-t d_e\left(\frac{\pi n}{l_e}\right)^2\right]
+ \le N_a+N_e+\sum_e\frac{l_e}{2\sqrt{\pi d_e t}}<\infty.
+ \tag{88.3}
+$$
+
+*Proof.* The norm $(q[u]+\|u\|_H^2)^{1/2}$ is equivalent on $V$ to the product of the cable $H^1$ norms and the finite atomic norms. All trace constraints are closed in that product norm; all the remaining finite energy terms are continuous in it. This proves closure. To prove density in $H$, approximate the edge $L^2$ data by smooth functions, prescribe the desired finitely many atomic values, and lift their required endpoint and hub traces in intervals of arbitrarily small length. Those lifts have arbitrarily small $L^2$ norm; density does not require their energies to remain bounded. Internal finite conductances impose no additional trace constraint. Compactness follows from the compact interval $H^1\hookrightarrow L^2$ embeddings and the finite atomic summand.
+
+For the quantitative bound, enlarge $V$ to the unconstrained product of cable $H^1$ domains and atomic spaces, discard all ground and lumped-conductance terms, and put the zero form on its atomic summand. The resulting direct sum has Neumann cable generators and $N_a$ zero eigenvalues. Domain inclusion and form domination give the min-max comparison with $L$. On cable $e$, the Rayleigh quotient is bounded below by $d_e\int|u'|^2/\int|u|^2$, so its $n$th Neumann eigenvalue is at least $d_e(\pi n/l_e)^2$, starting at $n=0$. Finally, $\sum_{n\ge1}e^{-a n^2}\le\int_0^{\infty}e^{-a r^2}\,dr$. This proves (88.3); compact resolvent alone would not have supplied that heat-trace assertion. Anchoring every connected component by a positive ground gives strict positivity; the nonnegative version already suffices for all positive-shift statements below.
+
+**Proposition 88.2 (Exact positive-time and positive-shift boundary data are equivalent).**
+
+Assume the two tip atoms have positive masses. Let $r_i$ be the total-current Riesz vector: its only nonzero coordinate is $1/m_i$ at tip $i$, so $\langle r_i,u\rangle_H=u_i$. For unit tip masses write $r_i=e_i$. Define the physical impulse heat matrix and raw impedance by
+
+$$
+ H_{ij}(t)=\langle r_i,e^{-tL}r_j\rangle_H,\qquad
+ T_{ij}(s)=\langle r_i,(L+s)^{-1}r_j\rangle_H,
+ \qquad t,s>0.
+ \tag{88.4}
+$$
+
+For two models with the same observation convention, equality of their full matrices $H$ on any nonempty open interval in $(0,\infty)$ is equivalent to equality of $T$ on any nonempty open interval in $(0,\infty)$, and either equality implies equality for every positive time and every positive shift. The earlier notation $T(z)$ means $T(s)$ at $s=z^2$.
+
+*Proof.* The spectral theorem defines each entry of $H(t)$ holomorphically for $\Re t>0$. On every compact positive-time band, the bounds on $\lambda^n e^{-t\lambda}$ justify differentiation under its finite spectral measure. Hence equality on an open real time interval extends throughout that half-plane and in particular to all $t>0$. The norm-convergent resolvent identity gives
+
+$$
+ T_{ij}(s)=\int_0^{\infty}e^{-st}H_{ij}(t)\,dt,\qquad s>0.
+ \tag{88.5}
+$$
+
+Conversely, a resolvent entry is holomorphic for $\Re s>0$. Equality on an open positive-shift interval therefore extends first to that half-plane, before applying uniqueness of the Laplace transform. The heat entries are bounded and continuous for $t\ge0$, so this uniqueness gives equality for every $t>0$, not just almost everywhere. Neither $r_i\in V$ nor observation of invisible eigenvectors is required. These are equivalences for exact data, with no assertion of stable analytic continuation from noisy data.
+
+Under the physical geometry and canonical passive-load hypotheses of Theorem 86.1, the common exact heat data therefore identify exactly its distinct oriented triples $(b,c,\ell)$ and grouped weights $A_{b,c,\ell}$. Indeed apply (88.5) and then that theorem; its converse returns the heat data by the preceding uniqueness argument. This unequal-half inverse conclusion depends on §86, not on the equal-half result at the reviewed §84 pin. The proof above establishes the time/shift equivalence itself without any inverse-classification assumption.
+
+**Theorem 88.3 (An onto weighted copy unitary on the entire form domains).**
+
+Fix a normalized physical branch realization $g$, including its oriented cable coefficients, lengths, internal vertices, positive internal masses, grounds, finite conductances, and the precise placement of every attachment. Its ambient space is
+
+$$
+ H_g=L^2((0,b_g),\rho_g^-dy)\oplus L^2((0,c_g),\rho_g^+dy)
+       \oplus\!\bigoplus_{v\text{ internal}:m_v>0}\mathbb C_{m_v}.
+$$
+
+Let $V_g$ impose edgewise $H^1$ regularity and the internal ideal-junction constraints of Lemma 88.1, with the exterior endpoint traces free, and let $q_g$ be its normalized form. Write $\Gamma_g:V_g\to\mathbb C^2$ for those two traces. Define
+
+$$
+ V_g^D=\ker\Gamma_g,\qquad L_g^D\text{ as the operator of }q_g|_{V_g^D}\text{ on }H_g.
+ \tag{88.6}
+$$
+
+There are no extra independent atomic coordinates at these two endpoints; their shared physical atoms belong to the exterior once. A zero-mass hub is a trace, not an additional coordinate. In particular $V_g^D$ is dense in $H_g$.
+
+Suppose group $g$ has $n_g$ copies with weights $a_{gj}>0$. A copy has Hilbert norm $a_{gj}\|\cdot\|_{H_g}^2$ and form $a_{gj}q_g$: every branch-owned conductivity, distributed density, atomic mass, ground, and finite internal conductance is scaled by this same factor. Copies have no shared internal atoms or inter-copy conductances. They meet the same two exterior junctions by equality of endpoint traces, without separate finite contact resistances. For a fixed exterior space, form, and trace map $(H_{\rm ext},V_{\rm ext},q_{\rm ext},\gamma_{\rm ext})$, the full domain is exactly
+
+$$
+ \begin{aligned}
+ H_{\rm full}&=H_{\rm ext}\oplus\bigoplus_{g,j}a_{gj}H_g,\\
+ V_{\rm full}&=\{(u,(f_{gj})):\ u\in V_{\rm ext},\ f_{gj}\in V_g,
+                 \ \Gamma_g f_{gj}=\gamma_{\rm ext}u\text{ for every }g,j\},\\
+ q_{\rm full}[u,f]&=q_{\rm ext}[u]+\sum_{g,j}a_{gj}q_g[f_{gj}].
+ \end{aligned}
+ \tag{88.7}
+$$
+
+Here $aH_g$ denotes the same vector space with inner product multiplied by $a$. Let $A_g=\sum_j a_{gj}$ and form the grouped system by retaining one branch $g$ of weight $A_g$, with the exterior unchanged. There is a unitary $U$ from the full ambient space onto
+
+$$
+ H_{\rm grouped}\oplus\bigoplus_g H_g^{\oplus(n_g-1)}
+$$
+
+that fixes the exterior, maps $V_{\rm full}$ onto $V_{\rm grouped}\oplus\bigoplus_g(V_g^D)^{\oplus(n_g-1)}$, and satisfies
+
+$$
+ UL_{\rm full}U^{-1}
+   =L_{\rm grouped}\ \oplus\!\bigoplus_g (L_g^D)^{\oplus(n_g-1)}.
+ \tag{88.8}
+$$
+
+*Proof.* Treat a group at a time and temporarily omit $g$. On $\mathbb C^n$ use $\langle x,y\rangle_a=\sum_j a_j\overline{x_j}y_j$. Choose an orthonormal basis $e_\alpha$, $1\le\alpha\le n-1$, of $\{x:\sum_j a_jx_j=0\}$. On all of $\bigoplus_j a_jH_g$ define
+
+$$
+ \bar f=\frac{1}{A}\sum_j a_jf_j,\qquad
+ w_\alpha=\sum_j a_j\overline{e_{\alpha j}}f_j,
+ \qquad
+ f_j=\bar f+\sum_{\alpha=1}^{n-1}e_{\alpha j}w_\alpha.
+ \tag{88.9}
+$$
+
+The displayed inverse is defined for arbitrary $\bar f\in H_g$ and $w_\alpha\in H_g$. The weighted orthogonal-basis identity gives
+
+$$
+ \sum_j a_j\|f_j\|_{H_g}^2
+       =A\|\bar f\|_{H_g}^2+\sum_\alpha\|w_\alpha\|_{H_g}^2,
+ \qquad
+ \sum_j a_jq_g[f_j]=Aq_g[\bar f]+\sum_\alpha q_g[w_\alpha].
+ \tag{88.10}
+$$
+
+The first identity proves an onto ambient Hilbert isometry, with the average in $AH_g$, rather than an unweighted average channel. The second follows from the same polarized identity applied to each cable gradient, ground value, and finite-conductance difference.
+
+For a full-domain vector all $\Gamma_gf_j$ equal $\gamma_{\rm ext}u$. Thus $\Gamma_g\bar f=\gamma_{\rm ext}u$ and $\Gamma_gw_\alpha=0$. Conversely, any grouped-domain average and arbitrary $w_\alpha\in V_g^D$ reconstruct by (88.9) full-domain copies with exactly the required common endpoint traces and internal constraints. This proves both domain inclusions. Extend by the identity on the exterior and apply the construction to every group. The forms, including their entire domains, now agree under $U$. The representation theorem for closed forms proves (88.8); no assertion about differential expressions alone is being used.
+
+**Corollary 88.4 (Exact spectral multiplicities and boundary-invisible summands).**
+
+For every numerical eigenvalue $\lambda$, denote its multiplicity in a specified operator by $m(\lambda;\cdot)$, assigning zero when it is absent. Under Theorem 88.3,
+
+$$
+ \begin{aligned}
+ m(\lambda;L_{\rm full})
+  &=m(\lambda;L_{\rm grouped})
+       +\sum_g(n_g-1)m(\lambda;L_g^D),\\
+ \operatorname{Tr}e^{-tL_{\rm full}}
+  &=\operatorname{Tr}e^{-tL_{\rm grouped}}
+       +\sum_g(n_g-1)\operatorname{Tr}e^{-tL_g^D},\qquad t>0.
+ \end{aligned}
+ \tag{88.11}
+$$
+
+Every boundary vector maps to $(r_i,0)$, so all compressed bounded spectral functions agree with those of the grouped system. In particular the entire physical boundary heat and resolvent matrices are unchanged. The physical total capacity is $C_{\rm ext}+\sum_g A_gC_g$, where $C_g$ includes all normalized cable and internal atomic capacities. For two systems with this same grouped physical operator, their complete spectral multisets coincide if and only if their added Dirichlet multisets coincide at every $\lambda$, with the multiplicities in (88.11).
+
+*Proof.* These are direct consequences of (88.8), the spectral theorem, and the finite trace bound (88.3). The dimension of the specified boundary-invisible deviation eigenspace is exactly $\sum_g(n_g-1)m(\lambda;L_g^D)$. This need not be the whole boundary-invisible eigenspace: the grouped operator can itself have invisible eigenvectors, and grouped or other Dirichlet eigenvalues may coincide at the same $\lambda$. Formula (88.11) adds those occurrences rather than assuming spectral disjointness. Likewise, the number of extra operator copies is $n_g-1$, even when a normalized Dirichlet eigenvalue has multiplicity greater than one.
+
+**Theorem 88.5 (A physical pair with identical full spectrum and boundary heat).**
+
+Use two leads of length $\beta=1/3$ and conductivity and density one, and four exterior atoms $p_L,p_R,v_L,v_R$, each of mass and ground one. A normalized branch $(b,c,\gamma)$ has two cables of lengths $b,c$, conductivity and density one, meeting at a massless hub with Robin ground $\gamma$. Take
+
+$$
+ P=(1,2,3),\qquad Q=(2,1,3),\qquad X=(3,1,5).
+$$
+
+A branch of weight $a$ scales both cable coefficients and its ground by $a$. Define the two physical models by the following actual copies:
+
+| Model | $P$ weights | $Q$ weights | $X$ weights |
+| --- | --- | --- | --- |
+| $\mathcal G_1$ | $1/2,1/2$ | $4$ | $2$ |
+| $\mathcal G_2$ | $1$ | $2,2$ | $2$ |
+
+They are not isomorphic as metric/material graphs, even allowing exchange of the two terminals. Nevertheless they have identical full boundary heat matrices for every $t>0$, identical complete spectral multisets with all multiplicities, identical finite heat traces, and physical total capacity $83/3$.
+
+The common boundary data are explicitly as follows. For $s=z^2>0$, put $F_d=z\coth(dz)$, $G_d=z\operatorname{csch}(dz)$, and
+
+$$
+ \begin{aligned}
+ B(b,c,\gamma;s)
+  &=\begin{pmatrix}F_b&0\\0&F_c\end{pmatrix}
+       -\frac{1}{\gamma+F_b+F_c}
+        \begin{pmatrix}G_b^2&G_bG_c\\G_bG_c&G_c^2\end{pmatrix},\\
+ S(s)&=B(1,2,3;s)+4B(2,1,3;s)+2B(3,1,5;s),\\
+ V(s)&=1+s+F_{1/3},\qquad C(s)=G_{1/3},\\
+ T_1(s)&=T_2(s)=\left[V(s)I-C(s)^2\big(V(s)I+S(s)\big)^{-1}\right]^{-1}.
+ \end{aligned}
+ \tag{88.12}
+$$
+
+The common $H(t)$ is the unique bounded continuous matrix whose Laplace transform is (88.12). Thus these are the full physical transfer data, not a scalar surrogate or a finite list of matched samples.
+
+The actual extra continuous spectrum is also explicit. Let $D$ be $-d^2/dy^2$ on $(0,3)$, with $u(0)=u(3)=0$, continuous $u$ at $y=1$, and
+
+$$
+ u'(1+)-u'(1-)=3u(1).
+$$
+
+Its eigenvalues are the simple positive numbers $k^2$ satisfying
+
+$$
+ k\sin(3k)+3\sin k\sin(2k)=0,\qquad k>0.
+ \tag{88.13}
+$$
+
+There is no eigenvalue at zero: the normalized characteristic $\sin(3k)/k+3\sin k\sin(2k)/k^2$ has limit $9$ there. In particular every $(n\pi)^2$, $n\ge1$, occurs once in $D$, alongside the other positive roots of (88.13). With $L_G$ the single grouped graph of weights $(1,4,2)$,
+
+$$
+ \operatorname{Spec}_{\rm mult}(L_1)
+   =\operatorname{Spec}_{\rm mult}(L_2)
+   =\operatorname{Spec}_{\rm mult}(L_G)\uplus\operatorname{Spec}_{\rm mult}(D),
+ \qquad
+ m(\lambda;L_i)=m(\lambda;L_G)+\mathbf1_{\{\lambda\in\operatorname{Spec}(D)\}}.
+ \tag{88.14}
+$$
+
+For an entirely explicit specification of the common grouped spectrum, use its seven vertices $p_L,p_R,v_L,v_R,h_P,h_Q,h_X$ and eight cables. The two leads have lengths $1/3$ and weight one; the $P,Q,X$ cable pairs have lengths $(1,2),(2,1),(3,1)$ and weights $1,4,2$, respectively. Orient every cable from its first listed endpoint to its second. For each edge $e:v\to w$, with length $l$ and weight $a$, introduce the initial derivative $d_e$. At $\lambda=k^2$, its matching equations are
+
+$$
+ \begin{aligned}
+ u_w&=\cos(kl)u_v+\frac{\sin(kl)}{k}d_e,\\
+ j_{e,v}&=-a d_e,\qquad
+ j_{e,w}=a\big[-k\sin(kl)u_v+\cos(kl)d_e\big],\\
+ 0&=\sum_{e\ni v}j_{e,v}+(g_v-\lambda m_v)u_v.
+ \end{aligned}
+ \tag{88.15}
+$$
+
+The four exterior pairs are $(m_v,g_v)=(1,1)$; the hub pairs are $(0,3),(0,12),(0,10)$. Thus (88.15) is a specified $15$-unknown entire matching system (seven temperatures and eight derivatives). The grouped eigenvalues are exactly the positive $\lambda$ where it has a nonzero solution, with multiplicity equal to its kernel dimension. This specification includes cable resonances and loses no modes through a Schur denominator. Equivalently, form the seven-vertex matrix $J_G(k)$ by adding each cable block $ak\left(\begin{smallmatrix}\cot(kl)&-\csc(kl)\\-\csc(kl)&\cot(kl)\end{smallmatrix}\right)$ and the vertex diagonal $g_v-k^2m_v$. An entire characteristic, interpreted by removing its apparent cable poles, is
+
+$$
+ \Delta_G(k^2)=
+ \left(\frac{\sin(k/3)}k\right)^2
+ \left(\frac{\sin k}k\right)^3
+ \left(\frac{\sin(2k)}k\right)^2
+ \frac{\sin(3k)}k\det J_G(k).
+ \tag{88.16}
+$$
+
+At every zero, use the full matching system (88.15) for the multiplicity. Equations (88.13)–(88.16) specify the continuous spectrum and its addition rule independently of a Galerkin replay.
+
+*Proof.* Hub elimination gives $B$, and elimination of the two junctions gives (88.12), with all inverses justified by positive-shift form positivity. Both models have grouped weights $(1,4,2)$. Theorem 88.3 gives $L_1\simeq L_G\oplus L_P^D$ and $L_2\simeq L_G\oplus L_Q^D$, with the tip vectors in the first summand. Reflection $y\mapsto3-y$ maps the entire normalized $P$ realization to $Q$ and is a unitary between their Dirichlet spaces, forms, and domains. Composing the two copy unitaries with this reflection gives a unitary between $L_1$ and $L_2$ that fixes both tip vectors. This proves the all-time and complete-spectrum assertions, including coincidences.
+
+For (88.13), propagate the initial state $(u(0),u'(0))=(0,1)$ across the length-one cable, the jump matrix $\left(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\right)$, and the length-two cable. Its final value is $\sin(3k)/k+3\sin k\sin(2k)/k^2$. A Dirichlet eigenfunction has nonzero initial derivative, and the scalar shooting solution is unique; each eigenspace is one-dimensional. Positivity excludes $k=0$. Formula (88.15) follows from $u_e(y)=u_v\cos(ky)+d_e\sin(ky)/k$ and the physical conormal signs. Its kernel is in bijection with the eigenspace for every $k$, including $\sin(kl)=0$. Eliminating the eight derivatives when their sine factors are nonzero gives (88.16), up to a constant nonzero sign; the original entire matching determinant removes all apparent poles.
+
+The capacity is
+
+$$
+ 4+\frac23+1(1+2)+4(2+1)+2(3+1)=\frac{83}{3}.
+$$
+
+For physical nonisomorphism, the junctions are the degree-five vertices with the two terminal leads. The unique hidden path of total length four is $X$. Its marked grounded hub lies at distances $(3,1)$ from the ordered junctions. A junction exchange would require the absent reflected path $(1,3,5)$, so it cannot be a metric/material isomorphism. With junctions fixed, the counts of oriented $P,Q,X$ paths are $(2,1,1)$ and $(1,2,1)$, respectively, which also forbids an isomorphism. This obstruction already works at the level of marked lengths and does not rely on a comparison of abstract Hilbert spaces.
+
+One can instead give every normalized hub mass one, retaining the same grounds and copy weights. The same proof then gives positive hub masses, capacity $104/3$, the load $s+\gamma$ in (88.12), and the extra Dirichlet equation $k\sin(3k)+(3-k^2)\sin k\sin(2k)=0$. Both the hub coordinate and its mass are reflected. The massless and positive-mass examples each compare two actual physical models within that chosen realization.
+
+**Proposition 88.6 (Visible passive poles are precisely an internal Krylov rank).**
+
+For a finite internal lumped attachment to one hub, let $M>0$ be its internal mass matrix, $K>0$ its stiffness block with the hub clamped, and $b$ the hub coupling vector. Write the full shifted block as $\left(\begin{smallmatrix}\eta s+d&-b^*\\-b&K+sM\end{smallmatrix}\right)$, with $\eta\ge0$, and set
+
+$$
+ A=M^{-1/2}KM^{-1/2}>0,\qquad v=M^{-1/2}b,\qquad
+ \ell(s)=\eta s+d-\langle v,(s+A)^{-1}v\rangle.
+ \tag{88.17}
+$$
+
+The assumption $K>0$ holds, for example, if every internal conductance component is connected to the clamped hub or to a positive ground. To be in the canonical positive-ground load class also require $\gamma=\ell(0)>0$. Let $P_\lambda$ be the spectral projections of $A$ and let $k$ be the number of distinct eigenvalues $\lambda>0$ with $P_\lambda v\ne0$. Then
+
+$$
+ \begin{aligned}
+ \ell(s)&=\eta s+\gamma+
+   \sum_{\lambda:P_\lambda v\ne0}\frac{c_\lambda s}{s+\lambda},
+       &c_\lambda&=\frac{\|P_\lambda v\|^2}{\lambda}>0,\\
+ k&=\dim\mathcal K(A,v),
+       &\mathcal K(A,v)&=\operatorname{span}\{v,Av,A^2v,\ldots\}.
+ \end{aligned}
+ \tag{88.18}
+$$
+
+The distinct poles are at $s=-\lambda$, not at positive shifts. The moment Hankel sections $H_{ij}=\langle v,A^{i+j}v\rangle$, $0\le i<p$, $0\le j<q$, have rank $k$ whenever $p,q\ge k$. Square sections are positive semidefinite; the leading $k$ by $k$ section is positive definite for $k>0$, and all larger square sections are singular. If the internal dimension is $m$, the clamped internal subspace invisible to the hub has dimension $m-k$ and is reducing for $A$.
+
+*Proof.* The spectral expansion gives $\langle v,A^rv\rangle=\sum_\lambda\lambda^r\|P_\lambda v\|^2$ and the Schur expansion in (88.17). Subtract its value at zero to obtain the first line of (88.18). The vectors $P_\lambda v$ for visible $\lambda$ are mutually orthogonal and nonzero. The first $k$ powers $A^jv$ span them by the invertible Vandermonde matrix on the $k$ distinct eigenvalues, proving the dimension formula, including eigenvalues of repeated multiplicity. The Hankel factorization is $V_p\operatorname{diag}(\|P_\lambda v\|^2)V_q^T$, where $(V_p)_{i\lambda}=\lambda^i$. Equivalently a square section is the Gram matrix of the corresponding Krylov vectors. This proves all rank and definiteness statements. When $k=0$, $v=0$ and every section is zero.
+
+The cyclic space is $A$-invariant, and self-adjointness makes its orthogonal complement invariant as well. That complement has zero hub coupling and dimension $m-k$. These statements concern the finite internal attachment, not the cyclic space of the entire cable generator. Consequently a bound on the number of canonical visible poles is exactly a bound on this internal Krylov rank. Identifying that budget does not by itself prove a length-recovery exponent or a new threshold theorem.
+
+**Proposition 88.7 (Isoadmittant physical loads can carry arbitrarily many extra eigenvalues).**
+
+For every integer $n\ge1$, take a hub of mass and ground one, and $n$ leaves. Each leaf has mass $1/n$, ground $1/n$, and a finite conductance $3/n$ to the hub. All these physical parameters are strictly positive. The hub load, total capacity, and hub impulse heat are independent of $n$, but the complete spectrum is not:
+
+$$
+ \begin{aligned}
+ \ell_n(s)&=s+4-\frac9{s+4},\qquad C_n=2,\qquad k_n=1,\\
+ T_{hh,n}(s)&=\frac1{\ell_n(s)}
+     =\frac12\left(\frac1{s+1}+\frac1{s+7}\right),\\
+ H_{hh,n}(t)&=\frac12(e^{-t}+e^{-7t}),\\
+ \operatorname{Spec}_{\rm mult}(L_n)&=\{1,7\}\uplus\{4\}^{\uplus(n-1)},\\
+ \operatorname{Tr}e^{-tL_n}&=e^{-t}+e^{-7t}+(n-1)e^{-4t}.
+ \end{aligned}
+ \tag{88.19}
+$$
+
+*Proof.* The clamped internal blocks and coupling are $M=I_n/n$, $K=4I_n/n$, $b=3\mathbf1/n$. Hence $A=4I_n$, $v=3\mathbf1/\sqrt n$, and $\|v\|^2=9$, so elimination gives the first line of (88.19) and visible rank one. In the mass-normalized full space, the hub and the normalized constant leaf vector have matrix $\left(\begin{smallmatrix}4&-3\\-3&4\end{smallmatrix}\right)$, with eigenvalues $1,7$ and equal squared hub weights $1/2$. The orthogonal leaf complement has dimension $n-1$ and matrix $4I$. This proves the spectral and boundary formulas exactly. The static effective ground is $\ell_n(0)=7/4>0$, and the total capacity is $1+n/n=2$.
+
+In particular $n=1$ and $n=2$ have the same physical boundary heat and capacity, while their total heat traces differ by exactly $e^{-4t}$. Attaching either load to the same cable hub leaves all exterior boundary transfers identical and adds the same $n-1$ uncoupled eigenvalues $4$; their zero-mean leaf modes have zero hub temperature. This is a delimiter on the fixed-realization hypothesis, not an extension of it: grouping arbitrary isoadmittant internal networks may discard genuine internal spectral multiplicity. Theorem 88.3 groups copies of a specified normalized realization; it does not infer that realization from $\ell$.
+
+### 88.8. Sources, proof scope, and exact finite replay
+
+The author inputs are `cable-length/boundary-and-dark-spectrum.txt` and `boundary-spectrum-review/form-domain-clarification.txt` in the persistent research directory `finite-petz-breadth-dec11`. Codex synthesized this append on 11 December 2026 from those proofs and the conclusion fields of the independent architecture, GPT Pro oracle, and tests returns. The reviews shared Theory pin `38099afa641af9bd3919fc3a08e6e0b467909298`, whose continuation-I snapshot ends at §84. The locally pinned published continuation subsequently ends at §85, at `a735a947e4fb2beb47b57d7f437612dea5886486`; §§86–87 are the preceding delivery line. The only unequal-half classification dependency in this append is explicitly on Theorem 86.1. Its source review does not amount to a proof of that theorem here.
+
+The published [portable exact replay](../../../replay/passive-length-88/check_exact.py) runs byte-identical copies of the two supplied scripts in an isolated disposable directory. Original proofs, audit, and draft are retained with their hashes in that replay bundle. The implementation-owned directory `boundary-spectrum-review/implementation88-replay` preserves a byte-identical copy of the independent `tests_dark_replay.py` (SHA-256 `c817d2c42a0b641ee5b9f4c57ab60622004e648c661f09c23265ea0cdb15f359`). Running `python3 -B tests_dark_replay.py` from that evidence directory reproduces 82 exact assertions with Python 3.12 and SymPy 1.14. It checks the consistent cable integral mass and stiffness on a conforming piecewise-linear subspace, onto finite splitting matrices, complete 16-dimensional generalized characteristic polynomials, full boundary transfer matrices at three rational shifts, seven boundary heat Taylor coefficients, unequal positive weights, positive hub mass, and a negative check with an unscaled copy ground. The simultaneous exact mass and energy congruences fixing the physical sources establish all-time finite-system equality; the sampled shifts alone are not such a certificate. The Galerkin source injection is its mass-matrix Riesz vector, as required for total current.
+
+The separate implementation-owned `independent_physical_check.py` recomputes the positive leaves directly from masses, grounds and conductance edges for $n=1,2,3,7$, including their complete characteristic polynomials and exact hub resolvents. It also checks the actual hyperbolic cable boundary matrices at $s=1$ and derives the reflected continuous Dirichlet shooting characteristic. This independently supports use of (88.19) as the fixed-realization limitation. All-$n$ and continuous conclusions rest on the analytic proofs above. Finite Galerkin spectra are not substituted for the continuous spectra (88.13)–(88.16). This is repository-derived mathematics; no external original-problem priority, Lean/kernel certification, publication, or additional model consensus is asserted.
+
+## 追加锚（本行以下为增补区）
