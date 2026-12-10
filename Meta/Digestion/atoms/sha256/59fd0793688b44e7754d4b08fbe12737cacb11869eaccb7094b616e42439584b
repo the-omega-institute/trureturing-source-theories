@@ -1,0 +1,150 @@
+**Theorem 19.1 (Smooth-fit calibration).** Fix $U>0$. On nested fixed compact exposure intervals about $U$, for all sufficiently large $j$,
+
+$$
+\begin{aligned}
+|R_j(s)-f_{c,j}(s)|&\le K_U A_j^2,\\
+\sup_{(-\mu_0,-\mu_1)\in\partial R_j(s,s)}
+\max_{h=0,1}|2\mu_h-\lambda_j(s)|&\le K_U A_j.
+\end{aligned}
+\tag{19.1}
+$$
+
+On the smaller interval, for every $s,t$,
+
+$$
+\left|[R_j(t)-R_j(s)]-[f_{c,j}(t)-f_{c,j}(s)]\right|
+\le K_U A_j|t-s|.
+\tag{19.2}
+$$
+
+The constants and row threshold are uniform in $s,t$ and in the choice of subgradient.
+
+**Proof.** Put $A=A_j$, $w=A^2$, $c=c_j$, $\ell=H^{-1}(cs/2)$ and $\lambda=\lambda_j(s)$. Choose the outer exposure interval inside $(0,\infty)$. Then $c$, $\ell$ and $\lambda$ range over fixed compact positive intervals. All constants below are uniform there.
+
+For the exact passive one-run log likelihood $X$, (8.3) and (12.3) of the preceding manuscript give
+
+$$
+|X|\le K_XA,
+\qquad D_0:=-\mathbb E_0X=\frac{cw}{2}+O(w^2),
+\qquad D_1:=\mathbb E_1X=\frac{cw}{2}+O(w^2).
+\tag{19.3}
+$$
+
+This precision retains both exact finite-row harmonics. The square-lattice Fourier proof cancels the cubic unit-character terms and the unit-diagonal terms at each fixed first window. Its $O(w^2)$ drift error is stronger than the $O(wA)$ estimate used in §18.
+
+Take any passive finite-armwise-mean rule with its Bayes decoder. Write $m_h=\mathbb E_h(w\tau)$ and $\Lambda=\sum_{i\le\tau}X_i$. The stopped-stratum likelihood identities (13.11)–(13.12) identify its exact posterior as $p=(1+e^{-\Lambda})^{-1}$, including the seed and acquired length. Bounded increments and finite means justify Wald summation. Thus, under the equal-prior physical mixture,
+
+$$
+\begin{aligned}
+\mathbb E_{\mathrm{mix}}H(|\Lambda|)
+&=\mathbb E_{\mathrm{mix}}[(2p-1)\Lambda]\\
+&=\frac{\mathbb E_1\Lambda-\mathbb E_0\Lambda}{2}
+=\frac{D_0m_0+D_1m_1}{2w}.
+\end{aligned}
+\tag{19.4}
+$$
+
+Define
+
+$$
+B_s(t)=q_0(t)+\frac{2\lambda}{c}H(t),
+\qquad J_s=f_{c,j}(s)+\lambda s.
+$$
+
+The identity $-q_0'(t)/H'(t)=1/[2(t+\sinh t)]$ shows that $B_s$ has its unique minimum $J_s$ at $t=\ell$. Smooth fit gives $B_s'(\ell)=0$ and $B_s(t)-J_s=O((t-\ell)^2)$ near $\ell$, uniformly in $s,j$. If $r$ is the rule's exact Bayes risk, (19.4) gives the exact identity
+
+$$
+r+\frac\lambda2(m_0+m_1)
+=\mathbb E_{\mathrm{mix}}B_s(|\Lambda|)
++\sum_{h=0,1}\gamma_hm_h,
+\qquad
+\gamma_h=\frac\lambda2-\frac{\lambda D_h}{cw}=O(w).
+\tag{19.5}
+$$
+
+For $m_h\le s$, the global minimum of $B_s$ yields $r\ge f_{c,j}(s)-K_Uw$. This proves the passive lower bound. A different decoder only increases risk.
+
+We construct the matching upper bound using four actual passive exits. Let $M(a,b)$ denote the ideal two-mean vector in (18.10). The physical exit from $(-a,b)$ has exact mean vector
+
+$$
+m^{\mathrm{phys}}(a,b)=M(a,b)+O(A)
+\tag{19.6}
+$$
+
+uniformly on a fixed compact positive threshold neighborhood. Each exit has $\mathbb E_h\tau\le K_U/w$ and overshoot at most $K_XA$. Truncated signed-likelihood summation proves the mean bound directly from (19.3).
+
+At $(a,b)=(\ell,\ell)$, $M=(s,s)$. Put $h_\ell=H'(\ell)$ and $z_\ell=1-\ell/\sinh\ell$. Its Jacobian is
+
+$$
+J=\frac1c
+\begin{pmatrix}
+h_\ell+z_\ell&h_\ell-z_\ell\\
+h_\ell-z_\ell&h_\ell+z_\ell
+\end{pmatrix}.
+\tag{19.7}
+$$
+
+Its eigenvalues $2h_\ell/c$ and $2z_\ell/c$ stay uniformly positive. In particular, $J^{-1}$ is uniformly bounded. For $v\in\{-1,1\}^2$, take
+
+$$
+(a_v,b_v)=(\ell,\ell)+TAJ^{-1}v,
+\qquad
+d_v=m^{\mathrm{phys}}(a_v,b_v)-(s,s).
+$$
+
+Uniform Taylor expansion and (19.6) give
+
+$$
+d_v=TAv+e_v,
+\qquad \|e_v\|_\infty\le K_0A+K_1T^2A^2.
+\tag{19.8}
+$$
+
+Choose $T=4(K_0+1)$ once, independently of $s,j$, and then choose a uniform row threshold so that $K_1T^2A\le1$. Set $\rho=T-K_0-1>0$. For every $n\in\mathbb R^2$,
+
+$$
+\max_v n\cdot d_v\ge\rho A\|n\|_1.
+$$
+
+The support-function criterion therefore places $[-\rho A,\rho A]^2$ inside the convex hull of the four exact $d_v$. Choose common seed weights $\theta_v\ge0$ with $\sum_v\theta_v=1$ and $\sum_v\theta_vd_v=0$. Their physical mixture has both means exactly $s$. The weights use the two known physical laws and do not depend on the unknown true arm.
+
+Every terminal path of each exit obeys $||\Lambda|-\ell|\le K_UA$. Apply smooth fit in (19.5), retaining the exact means $m_{v,h}$ and risk $r_v$:
+
+$$
+r_v+\frac\lambda2(m_{v,0}+m_{v,1})=J_s+O_U(w).
+\tag{19.9}
+$$
+
+Mix with $\theta_v$. The calibrated means cancel the price term exactly and give risk $f_{c,j}(s)+O_U(w)$. This proves the first bound in (19.1). We have imposed equal means only on this auxiliary passive construction.
+
+Seed mixing makes the exact passive value finite, convex and nonincreasing on the positive quadrant. Let $(-\mu_0,-\mu_1)$ be any exact two-price subgradient. Identity (18.7) gives, without assuming attainment,
+
+$$
+\inf_{\mathrm{passive}}[r+\mu_0m_0+\mu_1m_1]
+=R_j(s)+s(\mu_0+\mu_1),
+\qquad \mu_h\ge0.
+\tag{19.10}
+$$
+
+Put $\delta_h=\mu_h-\lambda/2$. Apply (19.10) to each exit and subtract (19.9). The already proved value bound gives
+
+$$
+\delta\cdot d_v\ge-K_Uw.
+$$
+
+The inequality holds on their convex hull. Evaluate it at the point with coordinates $-\rho A\operatorname{sgn}(\delta_h)$ to obtain
+
+$$
+\rho A(|\delta_0|+|\delta_1|)\le K_Uw.
+$$
+
+This proves the price bound for every subgradient, uniformly throughout the outer exposure interval. Both prices are uniformly positive eventually.
+
+Finally, on a smaller interval, convexity traps every scalar subgradient of $R_j(s)=R_j(s,s)$ between secants of length $h$. The uniform value bound and bounded $f_{c,j}''$ give
+
+$$
+|g-f_{c,j}'(s)|\le K_U(h+w/h).
+$$
+
+Set $h=A$, keeping both endpoints in the outer interval. Local absolute continuity of finite convex functions lets us integrate this $O_U(A)$ slope bound and proves (19.2), even when $|t-s|$ is arbitrarily smaller than $w$. $\square$
+

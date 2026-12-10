@@ -1,0 +1,17 @@
+## 19. Smooth-fit passive calibration and the larger quadratic window
+
+This section sharpens the error in §18 from $O_U(\alpha\sqrt{A_j})$ to $O_U(\alpha A_j)$. It uses the exact-tie experiment (18.1), both finite-row harmonics (18.3), the functions and prices (18.4)–(18.5), and the repriced envelope (18.21)–(18.22). All references to §18 use the [pinned continuation and its proofs](https://github.com/the-omega-institute/trureturing-source-theories/blob/668cfaf27bab02226195811d4a6873e345b6fe26/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md#18-repriced-rare-work-envelopes-and-the-common-quadratic-coefficient). The stronger physical drift estimate comes from (8.3), also recorded in (12.3)–(12.4), of the [preceding manuscript](https://github.com/the-omega-institute/trureturing-source-theories/blob/e37d731e8449a505792a125e4c0d7a7f3ddb88c5/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md).
+
+We retain every physical quantifier in (18.2). For each $h=0,1$, policies satisfy
+
+$$
+\mathbb E_h[w_j\tau]\le U,
+\qquad \mathbb E_h\tau<\infty,
+\qquad \mathbb P_h(W>0)\le\alpha,
+\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),
+\qquad |x_i|\le\sqrt b.
+$$
+
+A superscript $=$ replaces both chance inequalities by exact equalities and keeps both mean inequalities. Purchases precede fresh runs, actions may use the purchased run's first wrapped window, and stopping follows completed runs, including $\tau=0$. The seed, wrapped positions and acquired length are the only disclosed data. Both arms execute the impulse before their boundary rule, and reset energy stays outside the work account. We retain all later negative work and cancellation. The class $\mathcal I_j$ requires the seed to prescribe the infinite action schedule and permits adaptive acquisition and decoding. We impose no deterministic run cap or exponential stopping moment.
+
