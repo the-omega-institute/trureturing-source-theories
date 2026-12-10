@@ -196,3 +196,278 @@ The formulas extend analytically to an open neighborhood of each physical datum 
 The scope is this fixed six-edge positive class with absolutely calibrated total-current readings. The boundary estimate is distance to one exact fibre; full labelled pairwise recovery uses the hidden cross and self experiments. No time-domain noise rate, arbitrary hidden-graph classification, or formal kernel certification is inferred from the formulas or from numerical replay.
 
 ## 追加锚（本行以下为增补区）
+
+## 83. Arbitrarily many hidden parallel heat paths
+
+Fix $m\ge2$, positive known lengths $b,\beta$, and named vertices
+
+\[
+B=\{p_L,p_R\},\qquad V=\{v_L,v_R\},\qquad H=\{h_1,\ldots,h_m\}.
+\]
+
+The leads $p_Lv_L,p_Rv_R$ have length $\beta$ and conductivity and
+density one. The two length-$b$ edges of each path $v_Lh_jv_R$ both
+have conductivity and density $a_j>0$. The four outside atoms have
+known mass and ground one; the hidden atom has mass $a_j\eta_j$ and
+ground $a_j\gamma_j$, where all $3m$ parameters are independent and
+positive. The raw scalar $Z_{ij}(z)$ is temperature at named vertex
+$i$ per unit total current at named vertex $j$, at Laplace shift
+$z^2>0$, with zero initial state and zero unused currents. Ports in
+this section are these named vertices.
+
+Put
+
+\[
+F=z\coth(bz),\quad G=z\operatorname{csch}(bz),\quad
+\ell=z\coth(\beta z),\quad c=z\operatorname{csch}(\beta z),\quad
+P=1+z^2,\quad V_0=P+\ell,
+\]
+\[
+A=\sum_j a_j,\qquad d_j=2F+\eta_jz^2+\gamma_j,\qquad
+R=\sum_j\frac{a_j}{d_j}.
+\]
+
+**Theorem 83.1 (Full boundary fibre and supplementary self information).**
+The entire boundary DtN, equivalently boundary impedance, determines
+exactly the distinct pairs $(\eta_g,\gamma_g)$ and their positive
+totals $A_g=\sum_{j\in g}a_j$. Globally the fibre consists of all
+assignments of the named branches onto those profiles with those totals.
+Near a reference with $G_0$ distinct profiles it is the local part of a
+product of positive fixed-total simplices of dimension $m-G_0$.
+Every off-diagonal named-vertex impedance and every self impedance
+outside $H$ is constant on this local fibre. Exactly $m_g-1$ distinct
+hidden self labels per group recover its weights; each chosen label
+needs only one sample at any positive shift. Fewer labels cannot suffice
+even with deterministic adaptive access and complete curves at the
+queried labels. Under an independent smooth interior prior on the
+simplices, any measurable privately randomized rule has probability zero
+of exact recovery on the event that some group has two unread labels.
+The entire fibre preserves the actual total heat capacity
+
+\[
+4+2\beta+2b\sum_g A_g+\sum_g A_g\eta_g.
+\]
+
+*Proof.* Exact cable elimination gives, with $J$ the two-by-two
+all-ones matrix,
+
+\[
+K_v=(P+AF+\ell)I-G^2RJ,\qquad
+\Lambda_B=V_0I-c^2K_v^{-1}.
+\tag{83.1}
+\]
+
+For boundary self and cross $Y,C$, write $T_a=Y-C,T_s=Y+C$. Then
+
+\[
+D_\alpha=\frac{c^2}{V_0-1/T_\alpha},\quad
+A=\frac{D_a-P-\ell}{F},\quad
+R=\frac{D_a-D_s}{2G^2}.
+\tag{83.2}
+\]
+
+The infinitely many poles of $F$ prove its transcendence over
+$\mathbb R(z)$. Partial fractions in $X=2F$, treated as an
+indeterminate over that field, recover exactly the distinct linear
+poles $X+\eta_gz^2+\gamma_g$ and positive residues $A_g$.
+Conversely these determine (83.1). If $Z_R$ is the inverse after
+eliminating the hidden atoms and $e$ sums the two junction coordinates,
+block inversion gives
+
+\[
+Z_{h_j,R}=\frac G{d_j}e^TZ_R,\quad
+Z_{h_i,h_j}=\frac{G^2}{d_id_j}e^TZ_Re\ (i\ne j),\quad
+Z_{h_j,h_j}=\frac1{a_jd_j}+\left(\frac G{d_j}\right)^2e^TZ_Re.
+\tag{83.3}
+\]
+
+Only the indicated hidden self term depends on an individual weight on
+the fibre. Two unread weights in a group can exchange a small positive
+amount without changing a transcript. For the randomized claim fix the
+seed and an ordered list of self labels. All replies and the replayed
+estimate depend only on its read coordinates. If two coordinates in a
+group remain unread, Fubini on the remaining simplex section makes exact
+agreement null. There are finitely many such lists at finite budget;
+integrate over the independent seed. The capacity formula follows from
+the cable integrals and atomic masses. □
+
+**Theorem 83.2 (Exactly $3m$ raw scalars, including measurable adaptation).**
+Any two distinct positive shifts $z_1,z_2$ give a global labelled
+analytic inverse from the $3m$ scalars
+
+\[
+Y(z_1),\ C(z_1),\ C(z_2),\qquad
+Z_{h_jp_L}(z_1),\ Z_{h_jp_L}(z_2),\ Z_{h_jh_j}(z_1)\quad(j<m).
+\tag{83.4}
+\]
+
+The inverse is locally Lipschitz at every positive point, including all
+collisions. No deterministic adaptive rule with fewer scalars identifies
+every point of any open positive neighborhood, even without regularity
+of its query-selection rule. More strongly, for every Borel adaptive
+rule and estimator with fewer than $3m$ reads and a standard Borel
+private seed, any absolutely continuous parameter prior independent of
+that seed gives zero
+probability of exact recovery. Thus $3m$ is sharp also for measurable
+randomized exact recovery on the full open class.
+
+*Proof.* The three boundary reads give $A,R_1,R_2$: with $A$ known,
+one new cross gives $T_s=T_a+2C$. Set
+
+\[
+W_i=\frac{c_i}{V_{0,i}D_{s,i}-c_i^2},\qquad
+Q_i=\frac{2V_{0,i}}{V_{0,i}D_{s,i}-c_i^2}.
+\]
+
+For $j<m$, (83.3) gives
+
+\[
+d_{j,i}=\frac{G_iW_i}{Z_{h_jp_L}(z_i)},\qquad
+a_j=\left\{d_{j,1}\left[Z_{h_jh_j}(z_1)
+-\left(\frac{G_1}{d_{j,1}}\right)^2Q_1\right]\right\}^{-1}.
+\]
+
+Recover $a_m=A-\sum_{j<m}a_j$ and
+
+\[
+d_{m,i}=\frac{a_m}{R_i-\sum_{j<m}a_j/d_{j,i}},
+\]
+
+then solve $\eta_jz_i^2+\gamma_j=d_{j,i}-2F_i$. Every denominator is
+positive at physical data and the final determinant is $z_1^2-z_2^2\ne0$.
+
+For the deterministic lower bound, restrict successively to connected
+analytic charts having one common transcript. The next query is fixed
+there. Its scalar is either constant or admits a local regular level
+chart, reducing dimension by at most one. Fewer than $3m$ levels leave
+distinct positive parameters with the same transcript.
+
+For randomness one needs more than the existence of these aliases.
+Fix the seed. Initially the parameter law has a coordinate density.
+Inductively condition on the history and an auxiliary countable chart
+label. On each connected analytic chart the next fixed scalar is either
+constant, retaining its coordinate density and dimension, or nonconstant.
+In the latter case its critical set is analytic and null; scalar coarea
+disintegrates the density into densities on regular analytic levels,
+of dimension one less. This construction is measurable for arbitrary
+Borel-selected shifts: treat the frozen shifts and answer values as
+independent parameters in a countable implicit-function chart cover,
+with a Borel partition of overlaps. In a pivot coordinate the fibre
+integration weight is $1/|\partial_i f|$, jointly Borel in those
+parameters. Constancy on a connected chart is the countable condition
+that all first derivatives vanish at its rational coordinate points.
+Retain constant components rather than dividing by their zero
+Jacobians. These observations give the induction also when posterior
+components have different dimensions or atomic next-answer laws.
+After $n<3m$ reads every posterior component has positive dimension
+and a coordinate density. It assigns zero mass to the single estimate
+fixed by the history. Pad stopping rules with ignored reads, then
+integrate over the independent seed. □
+
+**Theorem 83.3 (Sharp partial-collision modulus and physical noise).**
+At a positive reference with $G_0$ distinct profiles, $6G_0$ distinct
+shifts in any prescribed nonempty open positive band, one boundary self
+at the first shift, and crosses at all these shifts give
+
+\[
+\operatorname{dist}(\theta,\mathcal F_*)\le C\delta^{1/2}
+\]
+
+for nearby parameters, where $\delta$ is maximum raw discrepancy from
+the reference. If every group is a singleton the exponent is one.
+If a group is collided, the square-root exponent is sharp even with
+both entire boundary operators at all positive shifts and exact total
+capacity. On a positive one-sided injective contrast slice the minimax
+norm error under absolute raw error $\epsilon$ is
+$\Theta(\sqrt\epsilon)$. For full labelled recovery using (83.4), on a
+small compact positive neighborhood it is $\Theta(\epsilon)$; the
+lower bound holds for every randomized adaptive finite-budget vertex
+strategy with arbitrary positive shifts.
+
+*Proof.* For group $g$, write $a_j=A_gt_j$,
+$(\eta_j,\gamma_j)=(\eta_g^*,\gamma_g^*)+\nu_g+h_j$, and
+$\sum t_jh_j=0$. With $D_g=2F+\eta_g^*z^2+\gamma_g^*$, reciprocal
+expansion gives
+
+\[
+R-R_*=\sum_g\left[
+\frac{A_g-A_g^*}{D_g}-\frac{A_g\nu_g(z)}{D_g^2}
++\frac{A_g\sum_jt_jh_j(z)^2}{D_g^3}\right]+E,
+\]
+
+where at the chosen shifts
+$|E|\le C\sum_g(|\nu_g|^2+|\nu_g|\sum_j|h_j|^2+\sum_j|h_j|^3)$.
+The six functions per group
+
+\[
+D_g^{-1},\ z^2D_g^{-2},\ D_g^{-2},\quad
+z^4D_g^{-3},\ z^2D_g^{-3},\ D_g^{-3}
+\]
+
+are independent: in the indeterminate $2F$, successive principal
+parts at each distinct pole force their coefficients to vanish. Choose
+an invertible evaluation matrix in the prescribed band. Its inverse,
+the positive diagonal sums of contrast squares, and absorption of $E$
+give
+
+\[
+\sum_g\left(|A_g-A_g^*|+|\nu_g|+\sum_j|h_j|^2\right)\le C\delta.
+\]
+
+Restore $A_g^*$ while retaining $t_j$, and set all profiles to their
+reference values, to obtain the asserted distance bound.
+
+For sharpness vary only two collided η's by $s\xi_j$, with
+$\sum a_j\xi_j=0$. Capacity is fixed and distance to the fibre is
+comparable to $|s|$. The exact identity is
+
+\[
+R(s,z)-R(0,z)=\sum_{j=1,2}
+\frac{a_js^2\xi_j^2z^4}{D_g^2(D_g+s\xi_jz^2)}.
+\tag{83.5}
+\]
+
+All these denominators are bounded below by $c_0(1+z^2)$. Since
+$G\le1/b$, $c\le1/\beta$, $K_v\succeq(P+\ell)I$, and
+$\Lambda_B\succeq PI$, two applications of the resolvent identity in
+(83.1) bound both entire boundary changes uniformly by $Cs^2$.
+At any fixed shift $R''(0)>0$ and
+$\partial C/\partial R=G^2c^2/(V_0D_s-c^2)^2>0$.
+On $s\ge0$ small, one cross therefore has a square-root inverse,
+giving the slice upper rate. Its all-shift midpoint oracle at
+$s=0,k\sqrt\epsilon$ gives the matching lower rate for any adaptive
+or randomized boundary acquisition. For singleton groups, a short
+profile variation has parameter distance of order $|s|$ and finite
+raw discrepancy $O(|s|)$, so no exponent greater than one is possible.
+
+Finally the literal nodal mass and ground matrices are uniformly
+positive on a compact positive chart. The positive cable blocks give
+$K_\theta(z)\succeq c(1+z^2)I$. The bounds
+$z\coth(Lz)\le z+1/L$ and $z\operatorname{csch}(Lz)\le1/L$
+give — by the resolvent identity —
+
+\[
+\sup_{z>0}\|Z_\theta(z)-Z_{\theta'}(z)\|
+\le C\|\theta-\theta'\|.
+\]
+
+Two parameters separated by $k\epsilon$ thus have one common midpoint
+oracle at every named pair and shift. The norm-loss triangle inequality
+gives the lower rate, and (83.4) gives the upper rate. □
+
+These are reference-fibre moduli and specified-slice minimax rates;
+boundary-only labelled estimation on an aliased neighborhood has a
+nonvanishing ambiguity. Cross-invisibility does not extend to arbitrary
+points inside a cable, where its Dirichlet Green term scales as $1/a_j$.
+Nor do these conclusions assert a support-uniform result for unknown
+hidden graphs, unequal unknown lengths, or independent per-edge materials.
+The exact $3m$ lower count concerns the full open class without free
+capacity information. The proof extends the star and two-centre grouping,
+finite-evaluation, and regular-level methods of §§79–80; the randomized
+step uses the conditional coarea method of §8 with the constant-component
+case included. Sources: the retained Codex proofs
+`next-frontiers-dec10/heat/proof.txt`,
+`next-frontiers-dec10/heat-many-branches/proof.txt`, and the independent
+review `next-frontiers-dec10/heat-many-branches-review/audit.txt`.
+
+## 追加锚（本行以下为增补区）

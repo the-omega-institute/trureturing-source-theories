@@ -1,0 +1,106 @@
+**Theorem 83.3 (Sharp partial-collision modulus and physical noise).**
+At a positive reference with $G_0$ distinct profiles, $6G_0$ distinct
+shifts in any prescribed nonempty open positive band, one boundary self
+at the first shift, and crosses at all these shifts give
+
+\[
+\operatorname{dist}(\theta,\mathcal F_*)\le C\delta^{1/2}
+\]
+
+for nearby parameters, where $\delta$ is maximum raw discrepancy from
+the reference. If every group is a singleton the exponent is one.
+If a group is collided, the square-root exponent is sharp even with
+both entire boundary operators at all positive shifts and exact total
+capacity. On a positive one-sided injective contrast slice the minimax
+norm error under absolute raw error $\epsilon$ is
+$\Theta(\sqrt\epsilon)$. For full labelled recovery using (83.4), on a
+small compact positive neighborhood it is $\Theta(\epsilon)$; the
+lower bound holds for every randomized adaptive finite-budget vertex
+strategy with arbitrary positive shifts.
+
+*Proof.* For group $g$, write $a_j=A_gt_j$,
+$(\eta_j,\gamma_j)=(\eta_g^*,\gamma_g^*)+\nu_g+h_j$, and
+$\sum t_jh_j=0$. With $D_g=2F+\eta_g^*z^2+\gamma_g^*$, reciprocal
+expansion gives
+
+\[
+R-R_*=\sum_g\left[
+\frac{A_g-A_g^*}{D_g}-\frac{A_g\nu_g(z)}{D_g^2}
++\frac{A_g\sum_jt_jh_j(z)^2}{D_g^3}\right]+E,
+\]
+
+where at the chosen shifts
+$|E|\le C\sum_g(|\nu_g|^2+|\nu_g|\sum_j|h_j|^2+\sum_j|h_j|^3)$.
+The six functions per group
+
+\[
+D_g^{-1},\ z^2D_g^{-2},\ D_g^{-2},\quad
+z^4D_g^{-3},\ z^2D_g^{-3},\ D_g^{-3}
+\]
+
+are independent: in the indeterminate $2F$, successive principal
+parts at each distinct pole force their coefficients to vanish. Choose
+an invertible evaluation matrix in the prescribed band. Its inverse,
+the positive diagonal sums of contrast squares, and absorption of $E$
+give
+
+\[
+\sum_g\left(|A_g-A_g^*|+|\nu_g|+\sum_j|h_j|^2\right)\le C\delta.
+\]
+
+Restore $A_g^*$ while retaining $t_j$, and set all profiles to their
+reference values, to obtain the asserted distance bound.
+
+For sharpness vary only two collided η's by $s\xi_j$, with
+$\sum a_j\xi_j=0$. Capacity is fixed and distance to the fibre is
+comparable to $|s|$. The exact identity is
+
+\[
+R(s,z)-R(0,z)=\sum_{j=1,2}
+\frac{a_js^2\xi_j^2z^4}{D_g^2(D_g+s\xi_jz^2)}.
+\tag{83.5}
+\]
+
+All these denominators are bounded below by $c_0(1+z^2)$. Since
+$G\le1/b$, $c\le1/\beta$, $K_v\succeq(P+\ell)I$, and
+$\Lambda_B\succeq PI$, two applications of the resolvent identity in
+(83.1) bound both entire boundary changes uniformly by $Cs^2$.
+At any fixed shift $R''(0)>0$ and
+$\partial C/\partial R=G^2c^2/(V_0D_s-c^2)^2>0$.
+On $s\ge0$ small, one cross therefore has a square-root inverse,
+giving the slice upper rate. Its all-shift midpoint oracle at
+$s=0,k\sqrt\epsilon$ gives the matching lower rate for any adaptive
+or randomized boundary acquisition. For singleton groups, a short
+profile variation has parameter distance of order $|s|$ and finite
+raw discrepancy $O(|s|)$, so no exponent greater than one is possible.
+
+Finally the literal nodal mass and ground matrices are uniformly
+positive on a compact positive chart. The positive cable blocks give
+$K_\theta(z)\succeq c(1+z^2)I$. The bounds
+$z\coth(Lz)\le z+1/L$ and $z\operatorname{csch}(Lz)\le1/L$
+give — by the resolvent identity —
+
+\[
+\sup_{z>0}\|Z_\theta(z)-Z_{\theta'}(z)\|
+\le C\|\theta-\theta'\|.
+\]
+
+Two parameters separated by $k\epsilon$ thus have one common midpoint
+oracle at every named pair and shift. The norm-loss triangle inequality
+gives the lower rate, and (83.4) gives the upper rate. □
+
+These are reference-fibre moduli and specified-slice minimax rates;
+boundary-only labelled estimation on an aliased neighborhood has a
+nonvanishing ambiguity. Cross-invisibility does not extend to arbitrary
+points inside a cable, where its Dirichlet Green term scales as $1/a_j$.
+Nor do these conclusions assert a support-uniform result for unknown
+hidden graphs, unequal unknown lengths, or independent per-edge materials.
+The exact $3m$ lower count concerns the full open class without free
+capacity information. The proof extends the star and two-centre grouping,
+finite-evaluation, and regular-level methods of §§79–80; the randomized
+step uses the conditional coarea method of §8 with the constant-component
+case included. Sources: the retained Codex proofs
+`next-frontiers-dec10/heat/proof.txt`,
+`next-frontiers-dec10/heat-many-branches/proof.txt`, and the independent
+review `next-frontiers-dec10/heat-many-branches-review/audit.txt`.
+
