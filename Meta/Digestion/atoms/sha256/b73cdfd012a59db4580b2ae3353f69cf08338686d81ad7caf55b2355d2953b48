@@ -1,0 +1,28 @@
+### 104.5. Replay boundary and remaining scope
+
+The supporting payload consists of `proof.txt`, `replay.py`, `replay.json`, `certify_floor.py`, `certify_segmented.py`, the four `certified_haar*.json` files, `uniform_measurement.py`, `uniform_measurement_bounds.json`, and `evidence_audit.json`. The saved lemma replay reports 5809 exact rational checks: 80 modulus fixtures, 80 contraction checks, 24 noncommuting factorization identities, and 5625 weighted scalar resolvent inequalities. They corroborate the algebra; Theorem 104.1's proof establishes the general statement. The saved evidence audit reports 85 consistency checks, four completed physical certificates and 14 finite original-continuum floor intervals. The other saved supplies are $(100000)$, $(50000,50000)$ and $(300000)$; they are not needed for (104.13).
+
+The focused numerical replay mechanisms, from the evidence directory, are:
+
+```sh
+python3 -B replay.py > replay.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B certify_segmented.py \
+  --nodes 225 --supply 150000 150000 --powers 2 --shift 3/20 \
+  --output certified_haar_segmented_T300000.json
+python3 -B uniform_measurement.py certified_haar_segmented_T300000.json \
+  --output uniform_measurement_replayed.json
+```
+
+The final command reproduces the segmented row of `uniform_measurement_bounds.json`; its other rows use the other saved physical certificates. The scripts use SciPy only to select trials. No floating eigenspectrum or residual is trusted as an inequality. Regeneration of physical certificates reads source hashes from the configured Theory source path; pin that path to the stated source bytes when reproducing provenance. No numerical replay was rerun for this manuscript extraction.
+
+For exact payload identification, SHA-256 values are:
+
+| File | SHA-256 |
+| --- | --- |
+| `proof.txt` | `2a7f29c69b9cf807e76a3a0d853c90d0a74bd1cdb61d2b9d29653f152f9d1d49` |
+| `replay.py` | `47ee2dba3d1bd1026f5184ef40da8491a0723dd1253b34c40a7906839a8d38e4` |
+| `certify_floor.py` | `04dec15322f0c0effdd00e278cd17fcc36905d07f3dbae14846b893174083a18` |
+| `certify_segmented.py` | `92771402bb53e1cd2c46ada4d2b070ba0d71bd969c063e0c29ac3775174fb2d8` |
+| `certified_haar_segmented_T300000.json` | `803665f19e8ea03f677c6bc8a986eef81ddaf3561072b47d0ee1ddac60b10beb` |
+| `uniform_measurement.py` | `871717f425c2cfb2d6ebce4bab48b7fe76bf1933445ac8b3d43bd19c95bb2cc7` |
+| `uniform_measurement_bounds.json` | `be46bc593ec4323e7ffe4dc4af28f7625dce0920c452ffd5e33fd0b8bce58eb8` |

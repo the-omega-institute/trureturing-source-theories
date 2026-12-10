@@ -1,0 +1,4 @@
+### 104.3. An exact residual certificate without an eigenvalue cutoff
+
+Write $J_0,J_1,D$ for the positive mesh's true sector Grams, and $\mathcal L_qX=J_0X+XJ_1+qX$. Norms below include all sectors.
+

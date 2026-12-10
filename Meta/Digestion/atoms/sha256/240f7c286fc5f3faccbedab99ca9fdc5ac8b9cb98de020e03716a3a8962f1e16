@@ -1,0 +1,17 @@
+**Proposition 104.4 (Explicit all-frame error).** At $h=1$, for the same effect (104.10),
+
+$$
+\begin{aligned}
+\alpha_H(P_N)+\beta_H(P_N)&\le16K_N+2(\tau_0+\tau_1),\\
+\sup_{\text{both null circles}}\alpha(P_N;t)
+&\le\bigl(\sqrt{16NK_N}+\sqrt{\tau_0}\bigr)^2,\\
+\sup_{\text{alternative circle}}\beta(P_N;t)
+&\le\bigl(\sqrt{8NK_N}+\sqrt{\tau_1}\bigr)^2.
+\end{aligned}
+\tag{104.12}
+$$
+
+*Proof.* The supported grouped square-root bound gives mesh sum error $\alpha_N+\beta_N\le8K_N$. Applying the contraction square roots of the effects to the amplitude coupling, and squaring with $(x+y)^2\le2x^2+2y^2$, proves the Haar bound. For every vector trigonometric polynomial $w$ of degree $n$, Cauchy–Schwarz and Parseval give $\|w(t)\|^2\le N\int\|w(u)\|^2du/\pi$. Apply this to $(I-P_N)^{1/2}I_nv_0$ on either null circle, with the original endpoint direct sum, and to $P_N^{1/2}I_nv_1$ on the alternative circle. A null orientation has weight $1/2$, so its mean mesh error is at most $2\alpha_N\le16K_N$; the merged alternative has mean at most $\beta_N\le8K_N$. Add the pointwise error of (104.6) by the triangle inequality. $\square$
+
+A rational version of the last two bounds is $\min\{1,(101/100)16NK_N+101(\tau_0+\tau_1)\}$ and $\min\{1,(101/100)8NK_N+101(\tau_0+\tau_1)\}$, respectively. No Haar-domination constant or frame estimate is left unspecified.
+

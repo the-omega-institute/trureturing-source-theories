@@ -1,0 +1,20 @@
+**Certificate 104.5 (Attained finite fixed-contrast guarantee).** Take $h=1$, the original true supply $(150000,150000)$, $T=300000$, $N=225$, $n=112$, and $y=3/20$. The saved exact certificates give
+
+$$
+\begin{gathered}
+0\le F_H(1/4)<1.055551\cdot10^{-8}
+ <\tfrac14\exp\!\left[-\frac{158}{3110321}\,300000\right],\\
+K_N<1.033682\cdot10^{-6},\qquad
+\alpha_H(P_N)+\beta_H(P_N)<1.653891\cdot10^{-5},\\
+\sup_{\rm null}\alpha(P_N)<0.003758467,\qquad
+\sup_{\rm alternative}\beta(P_N)<0.001879234.
+\end{gathered}
+\tag{104.13}
+$$
+
+Here $158/3110321\ge E_{\rm pair}(1)$ is the existing rigorous pair upper bound, so the finite floor benchmark is conservative. Its exact certified ratio is below $0.176$. The squared coupling bounds are $\tau_0<3.225\cdot10^{-24}$ and $\tau_1<1.732\cdot10^{-13}$. All displayed decimals in (104.13) are outward bounds on the saved fractions, not definitions of those fractions. The certified lower floor bound is zero; no positive lower bound is asserted for this mesh.
+
+*Verification.* The odd mesh is a multiple of three and is closed under global vertex permutations: a cyclic permutation shifts the angle by a multiple of $2\pi/3$, while reflection reverses the angle and exchanges the null orientations. The 14 global-$S_3$ orbits cover all 81 original endpoint tuples. This permits exact multiplicity reduction of the true Grams; it does not independently relabel blocks. The certificate evaluates (104.9) with both true lengths, freezes Sylvester trials as dyadics, and verifies (104.8), (104.7), and (104.11) with $p=2^{-40}$. Exact rational extraction of (104.12) gives (104.13). Thus a single specified physical effect has worst conditional error below $0.003758467$, over all original unknown frames on this legal supply. $\square$
+
+This same effect controls every pair of independent Borel priors, including singular, atomic, and supply-dependent priors on this finite experiment. If $a,b$ are the certified conditional upper bounds, the original any-effect energy inequality gives $K_\pi\le a+b$, and the original scalar denominator inequality gives $F_\pi(q)\le q(a+b)/4$ for every $q>0$. These latter floors have their own original prior spectra. The sharper numerical floor in (104.13) is specifically the full-Haar floor.
+

@@ -1,0 +1,4 @@
+### 104.2. Positive physical meshes on the same amplitude label space
+
+Use full physical Haar priors. Take odd $N=2n+1$ and angles $t_j=\pi j/N$ on each original orientation circle. Each null sample has weight $1/(2N)$; for $h<1$ the same is true on each alternative circle, while at $h=1$ the merged alternative circle has weight $1/N$. Let $I_nv(t)$ interpolate the actual path vector with frequencies $-n,\ldots,n$ in $e^{2it}$.
+

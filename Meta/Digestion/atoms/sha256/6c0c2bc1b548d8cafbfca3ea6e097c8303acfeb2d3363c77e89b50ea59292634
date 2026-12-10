@@ -1,0 +1,19 @@
+### 104.4. The same real effect controls every unknown frame
+
+Let $A_N,C_N$ be the two real positive mesh mixtures. Decide the null with
+
+$$
+P_N=(A_N+C_N)^{-1/2}A_N(A_N+C_N)^{-1/2}
+\tag{104.10}
+$$
+
+on their support and complete by $I/2$ off it. This is an actual real binary effect on the original physical Hilbert space. Write $K_N$ for its mesh pair's energy at ridge zero. The variational identity of §86 gives, for $p>0$ and any trial $X$,
+
+$$
+K_N\le V_p(X)+\|D-\mathcal L_pX\|_{\rm HS}^2/p+R_Np/4,
+\qquad V_p(X)=2\operatorname{Re}\langle D,X\rangle-\langle X,\mathcal L_pX\rangle,
+\tag{104.11}
+$$
+
+where $R_N$ is the sum of the smaller sector ranks; at $h=1$, $R_N\le9^BN$. Indeed completing the square bounds the ridge-$p$ energy by the first two terms, and termwise $K_0-K_p\le R_Np/4$. This energy certificate is used for the measurement, not to replace the denominator-sensitive floor certificate.
+
