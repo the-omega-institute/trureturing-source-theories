@@ -1,0 +1,52 @@
+**Theorem 481.1 (A full original deficit bound on a rank-opening box).** At actual root odds $(r,R)=(2,16)$, normalize the roots so that
+$$
+ a=1,\qquad 0\le b\le1/4,\qquad 0\le d\le1/4,\qquad d\le c\le1 .
+\tag{481.1}
+$$
+For all physical $U,P,Q$ of (479.4), put $w=P_{00}$ and $v=Q_{00}$. The original deficit satisfies
+$$
+ \Delta(M)\ge \frac{wv+(1-w)(1-v)}{32}.
+\tag{481.2}
+$$
+For a common positive scaling of the four roots, multiply the right side by the cube of the scale. This gives one region containing two zero roots, independently opening roots, and four distinct positive roots.
+
+**Proof.** On (481.1), the two opposite endpoint deficits satisfy
+$$
+ D_{00}(t)>1,\qquad D_{11}(t)>\frac1{16},\qquad 0\le t=|U_{00}|^2\le1 .
+\tag{481.3}
+$$
+The exact certificate below proves these inequalities. The other two endpoints are nonnegative by the physical last-classical theorem in §472. For $0\le b,d\le1/4$ and $d\le c\le1$,
+$$
+ (1-b)(c-d)(1+b+c+d)\le c(1+c)\le2.
+$$
+Indeed decreasing $b$ to zero and then decreasing $d$ to zero can only increase that product. Thus $k$ from (479.6) is at most $18/241$, using $t(1-t)\le1/4$ and $\kappa(16)=36/241$. Subtract $1/32$ from the two opposite endpoints in (479.5). Their remaining diagonal factors exceed $31/32$ and $1/32$, and
+$$
+ \frac{31}{32^2}-\left(\frac{18}{241}\right)^2>0 .
+$$
+The associated two-by-two matrix with off-diagonal entry $-k$ is positive definite. Evaluate it at $(\sqrt{wv},\sqrt{(1-w)(1-v)})$. This pays the adverse phase term while leaving the subtracted amount and both nonnegative other endpoint terms, proving (481.2).
+
+**Exact interval certificate for (481.3).** Use precisely the endpoint polynomials (479.13)–(479.14) for labels $(i,j)=(0,0)$ and $(1,1)$. Set $S=T\log T-\sum_x x^3\log(x^3)$, with zero terms defined by continuity. In the two polynomials the term $\alpha(R)S$ is constant in $t$. The function $S$ is nondecreasing in each root cube, since its partial derivative is $\log(T/x^3)\ge0$ on positive coordinates and it extends continuously to the faces. On a root box use its lower corner for this term. For the remaining coefficients use interval arithmetic on the root box.
+
+For reproducibility, compute the power coefficients using the following grouping, with the symbols $v_1,v_2,L_{jk}$ from (479.13):
+$$
+\begin{aligned}
+ C_T&=\gamma_r+\gamma_R-\alpha(R)\bigl[\log(1+r^{-3})+\log(1+R^{-3})\bigr],\\
+ C_q&=\gamma_q(q^3-1)-3\alpha(R)\log q,\qquad q\in\{r,R\},\\
+ P(t)&=\bigl[C_T T+C_r v_1-\gamma_r(r^2L_{12}+rL_{11})+\alpha(R)S\bigr]
+       +C_Rv_2(t)-\gamma_R R^2L_{22}(t)-\gamma_R R L_{21}(t).
+\end{aligned}
+$$
+Use the interval lower endpoint of the enclosed $\alpha(R)S$ from the lower corner as a constant. Subtract the specified floor from the constant coefficient of $P$ after its coefficients are formed.
+
+The calculation uses outward dyadic intervals with denominator $2^{100}$. For every scalar interval operation round the lower endpoint down and the upper one up. To evaluate a positive rational logarithm write its argument as $2^j q$ with $1\le q\le2$. For $z=(q-1)/(q+1)$ use the first 80 terms of $2\sum_{k\ge0}z^{2k+1}/(2k+1)$ and an upper remainder $2z^{161}/[161(1-z^2)]$. Add $j\log2$, using the same series at $z=1/3$. This evaluates all logarithms in the fixed coefficients and at the lower corners.
+
+Start with the rectangle $[0,1/4]\times[0,1]\times[0,1/4]$ in $(b,c,d)$, including the whole physical subset $d\le c$. For each box form the interval coefficients of the quadratic polynomials $D_{00}(t)-1$ and $D_{11}(t)-1/16$. For each quadratic with power coefficients $p_0,p_1,p_2$, use Bernstein coefficients $p_0,p_0+p_1/2,p_0+p_1+p_2$. The minimum of their lower endpoints bounds the polynomial below. Whenever the bound is nonpositive, bisect the Bernstein interval at its midpoint by de Casteljau averaging, with at most six bisections on each branch. Accept a root box when both polynomials thereby have positive lower bounds throughout $[0,1]$. Otherwise halve the root coordinate of largest width relative to its initial width, breaking ties in the order $b,c,d$, and apply the same test to both halves.
+
+This exact recursion terminates with 2621 tested boxes and 1311 accepted leaves, with maximum root depth 17. The minimum certified excesses over the asserted endpoint floors, one for each polynomial, are
+$$
+ \frac{116909221765175874495089161685}{633825300114114700748351602688},
+ \qquad
+ \frac{13315590597880307893770915}{1267650600228229401496703205376}.
+$$
+Every split covers its parent, so these bounds prove (481.3) throughout the initial rectangle. The interval computation and independent replay certify the whole physical continuum in (481.1). The proof uses the literal signed deficit (479.2) of [Wu v1, Conjecture 3.14 and equation (3.54)](https://arxiv.org/abs/2610.33686v1). The remaining scope includes variable physical fields away from known regions, the rest of the noncollapsed orbit and the sharp norm/time statement.
+
