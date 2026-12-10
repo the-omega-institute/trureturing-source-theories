@@ -1,0 +1,59 @@
+**Theorem 70.1 (Joint shifted-resolvent squared risk under physical Gaussian noise).** Fix integers $N\geq1$ and $L\geq1$, and distinct fixed numbers $\alpha_1,\ldots,\alpha_L\geq1$. Set
+
+$$
+D=2N+1,\qquad q=D+1,\qquad n=q+2,\qquad
+R=\frac1{2q},\qquad \gamma=1-\frac1{4n},
+$$
+
+$$
+H=\mathbf1^\perp\subset\mathbb R^q,\qquad
+w_*=q^{-1}\mathbf1,\qquad
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\}.
+$$
+
+Use the actual labelled positive complete-network family constructed below, with unit vertex masses, no grounds, fixed ports, and known poles $\lambda_j=1+j\epsilon$, $0\leq j\leq D$. Its conductances are at least $3/(4n)$ and its exact gap is $\gamma$ for $0<\epsilon\leq1/(4nD)$. Each reading is
+
+$$
+Z_i=F_w(t_i)+\sigma E_i,\qquad
+F_w(t)=e^{-t}\sum_{j=0}^D w_je^{-j\epsilon t},\qquad
+E_i\overset{\mathrm{iid}}\sim\mathcal N(0,1).                 \tag{70.1}
+$$
+
+Noise is added to the raw physical scalar, before multiplication by $e^{t_i}$. The seed, input and fresh measurement errors are independent. Allow all jointly Borel private causal policies with at most $N$ positive finite ages, including arbitrary large ages, repetitions, stopping, and Borel terminal estimates. The physical input is fixed before the seed and noise. For
+
+$$
+a_\ell(j)=\frac1{\alpha_\ell+j\epsilon},\qquad
+Q_\ell(w)=a_\ell\cdot w,\qquad
+\mathbf Q(w)=(Q_1(w),\ldots,Q_L(w)),
+$$
+
+let
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)
+=\inf_{\mathcal A}\sup_{w\in\mathcal B}
+ \mathbb E\|\widehat{\mathbf Q}_{\mathcal A}-\mathbf Q(w)\|_2^2.
+$$
+
+Put $m=\lfloor N/L\rfloor$ and $d=N+1+m$. There are constants $c,C,\epsilon_0>0$, depending only on $N,L$ and the fixed shifts, such that, simultaneously for $0<\epsilon<\epsilon_0$ and every $\sigma\geq0$,
+
+$$
+\boxed{\quad
+c\bigl(\epsilon^{2d}+\min\{\sigma^2,\epsilon^2\}\bigr)
+\leq\mathfrak R_{N,L}(\epsilon,\sigma)
+\leq C\bigl(\epsilon^{2d}+\min\{\sigma^2,\epsilon^2\}\bigr).
+\quad}                                                        \tag{70.2}
+$$
+
+The same order holds for the joint vector $(1/Q_\ell)_\ell$ under squared Euclidean loss, and for $(V/Q_\ell)_\ell$ under the sum of squared Frobenius losses, where
+
+$$
+V=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad \|V\|_F=1.
+$$
+
+It also holds if each full physical heat matrix has fresh isotropic Gaussian error of covariance $\sigma^2 I$ in its Frobenius space. A deterministic fixed-age design attains the order when $\sigma\leq\epsilon$; the known center suffices when $\sigma>\epsilon$.
+
+For $L=1$, $d=2N+1$, in agreement with the single-target order. For every $L\geq2$, $d<2N+1$: estimating the targets jointly from the same budget has a worse noiseless coalescence exponent than estimating any one target alone. When $L>N$, $m=0$ and $d=N+1$.
+
+**Proof.** All constants below may depend on the fixed parameters but not on the policy, realized ages, $\epsilon$ or $\sigma$.
+

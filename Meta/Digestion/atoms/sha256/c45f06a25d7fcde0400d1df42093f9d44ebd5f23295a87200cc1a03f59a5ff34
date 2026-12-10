@@ -1,0 +1,28 @@
+### 70.5. A uniform joint residual bound for every age list
+
+Now take any list of at most $N$ actual ages. Pad it to $N$ nodes with $x=1$, using known mass without making another physical call. All actual nodes lie in $(0,1)$, repetitions are permitted, and padded nodes lie at $1$. Define $S$ by the actual observation rows and mass row, and put
+
+$$
+g_\epsilon(y)=\prod_{i=1}^N\left(y-\frac{1-x_i}{\epsilon}\right).
+$$
+
+Use the polynomials (70.10) for $0\leq k\leq m$. Their degrees satisfy $N+1+k\leq d\leq D$. Their coefficient vectors lie in $S$, even with repetitions or padding, and their norms are uniformly bounded: all their root factors have roots in $[0,1]$, so their coefficient $\ell^1$ norms are at most $2^{N+k+1}$. Identity (70.11) holds unchanged.
+
+We claim that for every such list, uniformly for small $\epsilon$,
+
+$$
+\max_{1\leq\ell\leq L}\|P_Sa_\ell\|_2\geq c\epsilon^d.
+                                                               \tag{70.16}
+$$
+
+If this failed, choose a sequence $\epsilon\downarrow0$ and lists for which every residual is $o(\epsilon^d)$. Pair with the bounded coefficient vectors above and divide (70.11) by $\epsilon^{N+k+1}$. For every $\ell$ and $0\leq k\leq m$ this gives
+
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_{\ell,\epsilon}(y)
+=o(\epsilon^{m-k})=o(1).                                 \tag{70.17}
+$$
+
+Select the $N$ equations indexed by the balanced multi-index of (70.8). Writing $g_\epsilon=y^N+\sum_{j<N}\eta_jy^j$, their coefficient matrix has the same invertible limit as before. Thus these equations force the coefficients $\eta_j$ to converge to those of the monic balanced limiting polynomial. This conclusion does not assume bounded ages or bounded $y_i$.
+
+There is an index $\ell_0$ with $n_{\ell_0}=m$, since $N<L(m+1)$. Equation (70.17) for that index at $k=m$ forces one additional limiting moment to vanish. Together with the balanced equations it is a system of total size $N+1$ for a degree-$N$ polynomial. Section 70.2 rules this out. This contradiction proves (70.16), including arbitrarily late times, repetitions, padding and stopping.
+

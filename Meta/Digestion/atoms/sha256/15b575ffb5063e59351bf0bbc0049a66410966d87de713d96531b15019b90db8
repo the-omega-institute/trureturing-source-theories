@@ -1,0 +1,55 @@
+### 70.1. The actual positive graph and its several resolvents
+
+Here is the physical realization, included to fix all normalizations. In $\mathbb R^n$ let
+
+$$
+z=n^{-1/2}\mathbf1,\qquad e=(1,-1,0,\ldots,0)/\sqrt2.
+$$
+
+Let $s$ have its two port entries equal to $\sqrt{q/(2n)}$ and its $q$ hidden entries equal to $-\sqrt{2/(qn)}$. The vectors $z,s,e$ are orthonormal. Fix an orthonormal frame $E$ of $\{z,s\}^\perp$ with first column $e$. For $w\in\mathcal B$ put
+
+$$
+h_w=(\sqrt{w_j})_{j=0}^D,\qquad b_w=e_1-h_w,\qquad
+U_w=I-\frac{2b_wb_w^{\mathsf T}}{b_w^{\mathsf T}b_w},
+$$
+
+$$
+L_w=\gamma ss^{\mathsf T}
+ +EU_w\operatorname{diag}(1,1+\epsilon,\ldots,1+D\epsilon)
+       U_w^{\mathsf T}E^{\mathsf T}.                         \tag{70.3}
+$$
+
+Since $w_j\geq1/(2q)>0$ and $\sum_jw_j=1$, $b_w\neq0$ and $U_we_1=h_w$. The spectrum is $\{0,\gamma,1,1+\epsilon,\ldots,1+D\epsilon\}$, and
+
+$$
+L_w\mathbf1=0,\qquad
+\|L_w-(I-zz^{\mathsf T})\|_{\mathrm{op}}\leq\frac1{4n}.
+$$
+
+Thus every off-diagonal entry is at most $-3/(4n)$: assigning conductance $-(L_w)_{ab}$ to each edge gives a strictly positive complete graph with the stated masses and gap. The labelled topology, ports and spectral poles are fixed for each $\epsilon$; $w$ parametrizes the unknown conductances.
+
+Let $J$ insert the two ports and let $O$ be the two-by-two all-ones matrix. Every column of $E$ other than its first has zero port entries, since it is orthogonal to $z,s,e$. Spectral calculus gives
+
+$$
+\mathcal H_w(t)=J^{\mathsf T}e^{-tL_w}J
+=\frac On+\frac q{2n}e^{-\gamma t}O+F_w(t)V.                \tag{70.4}
+$$
+
+The $O$ terms are known, $\langle O,V\rangle_F=0$, and $\|V\|_F=1$. Projection onto $V$ is exactly (70.1). Under isotropic matrix noise the orthogonal coordinates, after subtracting their known means, are independent ancillary Gaussians. They can be generated from private coins as needed, so using them in future causal actions is included in the scalar policy class. Conversely a matrix policy can ignore them.
+
+For $\alpha_\ell>1$ the balanced element of the resolvent of this same graph is
+
+$$
+e^{\mathsf T}(L_w+(\alpha_\ell-1)I)^{-1}e
+=\sum_{j=0}^D\frac{w_j}{\alpha_\ell+j\epsilon}=Q_\ell(w).
+                                                               \tag{70.5}
+$$
+
+At $\alpha_\ell=1$ the corresponding expression is $e^{\mathsf T}L_w^\dagger e$. Equivalently, for all shifts,
+
+$$
+Q_\ell(w)=\int_0^\infty e^{-(\alpha_\ell-1)t}F_w(t)\,dt.
+$$
+
+In particular these are several targets of one physical network, measured through one common heat experiment. For positive shifts $V/Q_\ell$ is the inverse on the balanced port line; only at zero shift do we identify it with the ungrounded two-port Kron matrix of §§68–69.
+

@@ -1,0 +1,41 @@
+### 70.6. A fixed-before-seed prior for the full Borel causal lower bound
+
+First take noiseless readings. Draw $w$ uniformly on $\mathcal B$, independently before the private seed. Freeze that seed. Given a transcript, the conditional law of $w$ is uniform on its affine section of the ball. To prove the assertion, start with the uniform ball; at each conditioned history the next Borel action is fixed. Conditioning its linear read leaves the uniform measure on the resulting affine section by ordinary linear disintegration. A dependent row changes nothing. Induction proves the assertion for all stages, including Borel branching and stopping: within a fibre earlier replies, chosen ages and stopping decisions are identical. All conditional claims are almost everywhere.
+
+If the final section has radius $\rho$, dimension $h$ and direction space $S$, then $D-N\leq h\leq D$ and its covariance is $\rho^2P_S/(h+2)$. Hence
+
+$$
+\operatorname{tr}\operatorname{Cov}(\mathbf Q\mid\text{seed, transcript})
+=\frac{\rho^2}{h+2}\sum_{\ell=1}^L\|P_Sa_\ell\|_2^2.
+                                                               \tag{70.18}
+$$
+
+The expected section-radius factor is exactly
+
+$$
+\mathbb E\frac{\rho^2}{h+2}=\frac{R^2}{D+2}.               \tag{70.19}
+$$
+
+Indeed a uniform radius-$\rho$ ball of dimension $h$ has coordinate second moment $\rho^2/(h+2)$. An independent linear read, after normalization on that section, reveals a coordinate $z$ and leaves radius squared $\rho^2-z^2$ and dimension $h-1$. Thus the expected new ratio is
+$(\rho^2-\rho^2/(h+2))/(h+1)=\rho^2/(h+2)$. Redundant reads preserve the ratio. Iterate for at most $N$ stages, padding stopped runs by stages that reveal nothing, and average the seed.
+
+For completeness the stronger radius statement used in §69 also holds here. Continue the coordinate analysis to exactly $N$ independent coordinates, adding at each stage a unit coordinate in the remaining section if the actual read is redundant there. Subsequent physical actions still use their original histories; the added coordinates are only analytical information. Borel auxiliary directions can be selected by projecting an ordered fixed basis and taking its first nonzero projection. A uniform $h$-ball coordinate has density proportional to $(\rho^2-z^2)^{(h-1)/2}$, so the conditional normalized coordinate law depends only on $h$, regardless of the adapted direction. Iterating gives the same refined radius law as $N$ fixed orthonormal coordinates of a uniform $D$-ball:
+
+$$
+\rho_N\leq\rho,\qquad
+\frac{\rho_N^2}{R^2}\sim
+\operatorname{Beta}\left(\frac{D-N}{2}+1,\frac N2\right).
+                                                               \tag{70.20}
+$$
+
+The beta formula follows by integrating out the remaining $D-N$ coordinates: the squared norm of the revealed coordinates divided by $R^2$ has law $\operatorname{Beta}(N/2,(D-N)/2+1)$. In particular $\mathbb E\rho^2\geq R^2(D-N+2)/(D+2)>0$. Either this fact with $h+2\leq D+2$, or the exact identity (70.19), suffices below.
+
+Conditional mean-square optimality, (70.16), (70.18) and (70.19) give Bayes risk at least $c\epsilon^{2d}R^2/(D+2)$. This is a minimax lower bound because the prior is fixed before the seed; no hard input has been chosen after seeing a policy's random coins.
+
+For any $\sigma\geq0$, a noiseless causal policy can simulate a noisy one by generating independent seed-side Gaussians and adding $\sigma E_i$ to each raw physical read before applying its next action. Its loss distribution at every fixed input is unchanged. Therefore
+
+$$
+\mathfrak R_{N,L}(\epsilon,\sigma)\geq c\epsilon^{2d}.
+                                                               \tag{70.21}
+$$
+
