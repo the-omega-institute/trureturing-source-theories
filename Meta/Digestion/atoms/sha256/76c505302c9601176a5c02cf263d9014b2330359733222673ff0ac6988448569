@@ -1,0 +1,51 @@
+### 1130.4. Compact uniformity and every environmental ratio
+
+Put $\beta_0=(1-r_1)/2$, $\Lambda_1=\log((1+r_1)/(1-r_1))$, $z_i=z(r_i)$. Uniform positive bounds for $D_0$ and for both quadratic coefficients in (1130.9) are
+$$
+\begin{gathered}
+d_* =\min\left\{1+r_0,\frac{1-r_1}{r_1}(1-\sqrt{1-r_0^2})\right\},\\
+\gamma_* =\min\left\{2r_0,\frac{z_0^2(1-z_1)^{10}}{144},
+\frac{2r_0^3}{3\Lambda_1^3}\right\}>0.
+\end{gathered}
+\tag{1130.16}
+$$
+The last bound uses $\Lambda-2r\ge2r^3/3$. All norms below are operator norms. On $I\times[-1,1]^2$ set $K_D=1+\sup(\|\partial_\kappa D\|+\|\partial_\eta D\|)$ and $\rho_0=\min\{1,d_* /(4K_D)\}$. Then $D\succeq d_*I/2$ on the $\rho_0$ square, so $\mathcal E$ is analytic there. Set
+$$
+K_3=1+\frac16\max_{i+j=3}\sup\|\partial_\kappa^i\partial_\eta^j\mathcal E\|,
+\qquad\rho=\min\{\rho_0,\gamma_* /(8K_3)\},
+$$
+with the supremum over $I\times[-\rho_0,\rho_0]^2$. These are finite derivative bounds of explicit analytic functions. Taylor's theorem gives a remainder at most $K_3(|\kappa|+|\eta|)^3\le4K_3\rho(\kappa^2+\eta^2)$ on the $\rho$ square. Hence
+$$
+\mathcal E\succeq(\gamma_*/2)(\kappa^2+\eta^2)I_2.
+\tag{1130.17}
+$$
+
+To control all other ratios analytically, first write the exact tangent gap
+$$
+g_+=4\int_0^1\alpha^s\beta^{1-s}
+[sx+(1-s)y-x^sy^{1-s}]\,ds.
+$$
+For $f_s(q)=q^s(1-q)^{1-s}$, $-f_s''(q)=s(1-s)q^{s-2}(1-q)^{-1-s}\ge s(1-s)$. Its tangent at $q=1/2$ is $sq+(1-s)(1-q)$. Thus the bracket is at least $s(1-s)(x-y)^2/8$. The same proof with the weights interchanged applies to $g_-$. Since $\alpha^s\beta^{1-s}\ge\beta_0$, both gaps are at least $\beta_0(x-y)^2/12$. Equation (1130.7) now gives
+$$
+\mathcal M(r,0,\eta)\succeq\mu I_4\quad(|\eta|\ge\rho),\qquad
+\mu=\min\{d_*,(\beta_0/12)\tanh^2(\rho/2)\}>0.
+\tag{1130.18}
+$$
+There is also an explicit derivative bound on the entire unbounded ratio range:
+$$
+\|\partial_\kappa\mathcal M\|\le K_{\rm all}
+=26/\beta_0+34/\beta_0^2+48/\beta_0^4,
+\quad |\kappa|\le1,\quad r\in I,\quad\eta\in\mathbb R.
+\tag{1130.19}
+$$
+Indeed $|u'|,|v'|,|a'|\le2$, $|\theta'|\le1$, $a\ge\beta_0$, and $|\delta'|\le2/\beta_0+2/\beta_0^2$. Also $\|F\|,\|G\|\le1$, $\|F'\|,\|G'\|\le3$, so the $W$ slack derivative is at most $8/\beta_0^2+24/\beta_0$. Define $F_s=(\sqrt x\,pE+\sqrt y\,Ep)/(\sqrt x+\sqrt y)$. The residual representation $R=F_s-\Omega_0(E)/h$, identifying matrices with their entry vectors, has $\|F_s\|\le\alpha$ and $0\le\Omega_0\le\Omega\le\alpha hI$, giving $\|R\|\le2$; its explicit entries give $\|R'\|\le\sqrt6<3$. Since $|d'|\le6$, $d\ge\beta_0^2$, $4h\le2$, the source rank-one derivative is at most $24/\beta_0^2+48/\beta_0^4$. The $S$ term is independent of $\kappa$. Summing proves (1130.19), uniformly in every real $\eta$.
+
+Choose $\varepsilon_I=\min\{\rho,\mu/(2K_{\rm all})\}$. Equations (1130.18)–(1130.19) give $\mathcal M\succeq\mu I/2$ for $|\eta|\ge\rho$. Locally set $K_T=1+\sup\|D^{-1}C\|$, with the supremum on $I\times[-\rho,\rho]^2$, and
+$$
+c_{\rm loc}=\frac{\min\{d_*/4,\gamma_*/2\}}{K_T^2},\qquad
+c_I=\min\{c_{\rm loc},\mu/4\}.
+$$
+Completing the $D$ square, whose inverse shear norm is at most $K_T$, proves $\mathcal M\succeq c_{\rm loc}(\kappa^2+\eta^2)I$ locally; here $\kappa^2+\eta^2\le2$. Outside the local ratio range use $\kappa^2+\min\{\eta^2,1\}\le2$. This proves (1130.2).
+
+For an additional direct tail check, let $\alpha_1=(1+r_1)/2$. Uniformly in orientation, $b_\pm\ge2\beta_0$, $\|R\|\le2\alpha_1$, $\|S\|\le\alpha_1$ and $d\ge\beta_0^2$. Thus the source norm is at most $C_Ih$, $C_I=4[\alpha_1+4\alpha_1^2/\beta_0^2]$. Since $h=\tanh(\eta/2)/\eta\le1/|\eta|$, (1130.6) gives $\mathcal M\succeq\beta_0I$ whenever $|\eta|\ge C_I/\beta_0$. The preceding derivative proof already covers this whole tail; no infinite-ratio endpoint or numerical extrapolation is used.
+

@@ -1,0 +1,4 @@
+## 1130. A uniform forward-diagonal strip for the adaptive Petz budget
+
+This extends the adaptive weight of §1129 to a neighborhood of the forward diagonal orientation at every compact faithful radius interval. The comparison is Theory `877b20837965dd2edb045f4fc2e008fae88ac0ea`, continuation XX, blob `5d9e49fc957f4aecf1dbf237221077fcc73e201b`, including §§1128–1129. Traces are ordinary, logarithms natural, and trace norms unhalved. The physical cost and residual remain exactly (1128.3).
+
