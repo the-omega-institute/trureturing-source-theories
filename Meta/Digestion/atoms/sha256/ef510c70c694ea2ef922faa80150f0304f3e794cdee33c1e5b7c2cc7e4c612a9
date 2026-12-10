@@ -1,0 +1,60 @@
+### 72.1. Exact moments and the moving-kernel binomial expansion
+
+For any realized list of $N$ ages set
+$$
+x_i=e^{-\epsilon s_i},\qquad y_i=(1-x_i)/\epsilon,\qquad
+g_\epsilon(y)=\prod_{i=1}^N(y-y_i),
+$$
+$$
+p_k=\operatorname{coeff}\left[(1-X)^{k+1}
+                       \prod_{i=1}^N(x_i-X)\right],\quad0\leq k\leq N.
+$$
+Every $p_k$ is in the actual kernel
+$$
+S_Y=H\cap\bigcap_{i=1}^N b(x_i)^\perp,\qquad b(x)=(1,x,\ldots,x^D).
+$$
+Its norm is bounded uniformly for $x_i\in[0,1]$, including repeated
+nodes. When the nodes are distinct these vectors form a basis of $S_Y$:
+the vanishing constraints are exactly divisibility by
+$(1-X)\prod_i(x_i-X)$, and the extra factors $(1-X)^k$ span the
+remaining degree-$N$ polynomial space.
+
+Let $\nu_\epsilon$ be the pushforward, under $y=(1-x)/\epsilon$,
+of $\epsilon^{-1}x^{\alpha/\epsilon-1}\,dx$ on $(0,1)$.
+Beta integration gives exactly
+$$
+m_j(\epsilon)=\int y^j\,d\nu_\epsilon
+=\frac{j!}{\prod_{a=0}^j(\alpha+a\epsilon)},\qquad
+m_j(\epsilon)\longrightarrow\frac{j!}{\alpha^{j+1}}.
+\tag{72.5}
+$$
+Since $a_\beta\cdot\operatorname{coeff}P
+=\epsilon^{-1}\int_0^1P(x)x^{\beta/\epsilon-1}\,dx$, set
+$$
+\tau_k=\epsilon^{-(N-k)}\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon,
+\qquad \langle a_\alpha,p_k\rangle=\epsilon^D\tau_k.
+\tag{72.6}
+$$
+If the coefficients of $g_\epsilon$ stay in a bounded set, then
+uniformly for $c\geq0$ in a fixed compact set,
+$$
+\epsilon^{-D}\langle a_{\alpha+\epsilon c},p_k\rangle
+=\sum_{r=0}^{N-k}(-1)^r\binom cr\tau_{k+r}+O(\epsilon),
+\qquad0\leq k\leq N.
+\tag{72.7}
+$$
+Indeed the shifted density is $(1-\epsilon y)^c\,d\nu_\epsilon$.
+On $0\leq\epsilon y\leq1/2$, Taylor's theorem through degree $N-k$
+has remainder bounded by $C(\epsilon y)^{N-k+1}$, uniformly in $c$.
+After multiplication by $\epsilon^{-(N-k)}y^{k+1}g_\epsilon(y)$,
+its absolute integral is $O(\epsilon)$ by (72.5) and bounded
+coefficients. On the remaining interval $y>1/(2\epsilon)$, the
+density of $\nu_\epsilon$ is
+$(1-\epsilon y)^{\alpha/\epsilon-1}$, bounded for small $\epsilon$
+by $e^{-(\alpha-\epsilon)y}$. Also $(1-\epsilon y)^c\leq1$.
+Every omitted polynomial integral on that interval is exponentially
+small, even after multiplication by any of the fixed negative powers
+of $\epsilon$ above. Finally the $r$th Taylor term is exactly
+$(-1)^r\binom cr\tau_{k+r}$ by (72.6). This proves (72.7), without
+assuming that the individual $\tau_j$ are bounded.
+

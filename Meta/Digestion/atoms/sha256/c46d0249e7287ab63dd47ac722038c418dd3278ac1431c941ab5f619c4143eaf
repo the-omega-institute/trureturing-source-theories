@@ -1,0 +1,9 @@
+**Corollary 72.2 (One read and an arbitrary shift cluster).** For $N=1$, let $\bar c=L^{-1}\sum_{\ell=1}^L c_\ell$. The exact coefficient in Theorem 72.1 is
+
+$$
+\frac{R^2}{\alpha^8}\max\left\{\frac L5,4\sum_{\ell=1}^L(c_\ell-\bar c)^2\right\}
++\frac{L\kappa^2e^{4/\alpha}}{4\alpha^2}.
+$$
+
+*Proof.* In the orthonormal basis of §71 the first column of the bias matrix is $\alpha^{-4}/\sqrt5$ times the all-ones vector. Its second column has entries $t_0-b_\alpha/2-c_\ell b_\alpha$ with $b_\alpha=2/\alpha^4$. Its squared operator norm is bounded below by the squared norm of its first column and by the minimum squared norm of its second column. The choice $t_0=b_\alpha(\bar c+1/2)$ centers the second column and makes the columns orthogonal, attaining the maximum of these two lower bounds. The positive Radau node $2/\alpha$ and weight $1/(2\alpha)$ give the noise term. $\square$
+

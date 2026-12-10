@@ -1,0 +1,114 @@
+### 72.2. Finite optimization and deterministic physical attainment
+
+Because $c_1=0$, the first row has pairings
+$(t_0,\ldots,t_{N-1},b_\alpha)$ against the fixed basis $C_k$.
+Norm equivalence in this finite space makes $\|G_c(t)\|_{\rm op}^2$
+coercive in $t$. It is continuous and convex, so it has a minimizer
+$t^*$. For any prescribed finite $t$, solve for a monic degree-$N$
+polynomial $g_\epsilon$ the equations
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon
+      =\epsilon^{N-k}t_k,\qquad0\leq k<N.
+\tag{72.8}
+$$
+The coefficient matrix is
+$[m_{k+j+1}(\epsilon)]_{0\leq k,j<N}$. Its limit is the positive
+definite moment Gram matrix for $y e^{-\alpha y}\,dy$.
+Thus the solution exists for all small $\epsilon$ and converges to
+the monic orthogonal polynomial for that measure. Its roots are the
+distinct positive $r_i/\alpha$. The perturbed polynomial therefore
+has distinct positive real roots $y_{i,\epsilon}$, with
+$y_{i,\epsilon}\to r_i/\alpha$ and $\epsilon y_{i,\epsilon}<1$.
+They give actual physical ages
+$$
+s_{i,\epsilon}=-\epsilon^{-1}\log(1-\epsilon y_{i,\epsilon})
+\longrightarrow r_i/\alpha.
+\tag{72.9}
+$$
+Orthogonality and the monic Radau norm yield
+$$
+\tau_N\longrightarrow
+\int y^{N+1}g_0(y)e^{-\alpha y}\,dy
+=\int y g_0(y)^2e^{-\alpha y}\,dy
+=b_\alpha.
+\tag{72.10}
+$$
+The middle equality subtracts $y g_0(y)(y^N-g_0(y))$ and uses
+orthogonality; the final norm is $N!(N+1)!$ at $\alpha=1$ and
+scales by $\alpha^{-2N-2}$.
+For this deterministic design $p_k\to C_k$. Equations (72.7)–(72.10)
+and the basis Gram inverse imply
+$$
+\epsilon^{-D}P_{S_Y}a_{\beta_{\ell,\epsilon}}
+\longrightarrow g_\ell(t),\qquad1\leq\ell\leq L.
+\tag{72.11}
+$$
+
+Project each $P_Ha_{\beta_{\ell,\epsilon}}$ onto the span of the
+centered raw physical rows $e^{-s_i}P_Hb(x_i)$. Write the coefficients
+as $A_{\ell i,\epsilon}$ and use the estimator
+$$
+\widehat Q_\ell=a_{\beta_{\ell,\epsilon}}\cdot w_*
+ +\sum_{i=1}^N A_{\ell i,\epsilon}
+      (Z_i-e^{-s_i}b(x_i)\cdot w_*).
+$$
+Its residual is exactly $P_{S_Y}a_{\beta_{\ell,\epsilon}}$.
+To compute the raw noise coefficient, let
+$B_j=P_H(\binom aj)_{a=0}^D$, $1\leq j\leq D$, and let
+$u_k\in H$ be the dual basis, $B_j\cdot u_k=\delta_{jk}$.
+Newton's identity gives
+$$
+b(x)\cdot u_k=(x-1)^k,\qquad
+\epsilon^{-k}a_\beta\cdot u_k
+=(-1)^k\frac{k!}{\prod_{a=0}^k(\beta+a\epsilon)}.
+\tag{72.12}
+$$
+Pair the projection identity with $\epsilon^{-k}u_k$, $1\leq k\leq N$.
+By (72.11) the residual contributes $O(\epsilon^{D-k})=o(1)$.
+The resulting square linear system for $A_{\ell i,\epsilon}$
+converges to the invertible positive-node Vandermonde system
+$$
+\sum_i A_{\ell i}e^{-r_i/\alpha}(-r_i/\alpha)^k
+=(-1)^k\frac{k!}{\alpha^{k+1}},\qquad1\leq k\leq N.
+$$
+Radau exactness identifies its unique solution as
+$$
+A_{\ell i,\epsilon}\longrightarrow
+\frac{\omega_i^0 e^{r_i/\alpha}}{\alpha}.
+\tag{72.13}
+$$
+The zero node contributes no positive-degree moments. All labels have
+the same limit, regardless of their finite cluster offsets.
+Independence and centering of raw errors give the exact risk identity
+$$
+\sup_{w\in\mathcal B}\mathbb E\|\widehat{\mathbf Q}-\mathbf Q_\epsilon(w)\|^2
+=R^2\|\mathcal E_\epsilon\|_{\rm op}^2
+ +\sigma_\epsilon^2\sum_{\ell=1}^L\sum_{i=1}^N A_{\ell i,\epsilon}^2,
+\tag{72.14}
+$$
+where $\mathcal E_\epsilon:H\to\mathbb R^L$ has the residual rows.
+Taking $t=t^*$ proves the upper bound in (72.3). Attainment here means
+attainment of the asymptotic coefficient, not existence of a finite-noise
+minimax policy for every $\epsilon$.
+
+For clarity, prove the dual as well. The spectral identity is
+$\|G_c(t)\|_{\rm op}^2=\max_{W\succeq0,\operatorname{tr}W=1}q_W(t)$.
+At a minimizer $t^*$, the subdifferential of this compact maximum of
+smooth convex quadratics is the convex hull of the active gradients.
+Since it contains zero, a convex combination of active matrices gives
+$W_*$ with $\nabla q_{W_*}(t^*)=0$ and
+$q_{W_*}(t^*)=B_{N,L}(c)$. A convex quadratic with zero gradient is
+globally minimized there. This proves the first equality and attainment
+in (72.4). In the convention $A_{\rm const}$, direct expansion gives
+$$
+q_W(t)=t^{\mathsf T}M(W)t+2d(W)^{\mathsf T}t+a(W).
+$$
+The matrix $M$ is a Gram matrix. If $v\in\ker M$, then
+$(\sum v_i A_i)W^{1/2}=0$, so $v^{\mathsf T}d=0$.
+Hence $d\in\operatorname{ran}M$ and minimizing the quadratic gives
+the pseudoinverse formula in (72.4). This is also a semidefinite
+optimization: its primal minimizes $s$ subject to
+$$
+\begin{pmatrix}sI_L&G_c(t)\\G_c(t)^{\mathsf T}&I_m\end{pmatrix}\succeq0.
+$$
+

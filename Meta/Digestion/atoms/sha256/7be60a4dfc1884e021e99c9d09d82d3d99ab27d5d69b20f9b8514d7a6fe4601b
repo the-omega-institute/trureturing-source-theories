@@ -1,0 +1,11 @@
+## 72. Exact joint critical risk for an arbitrary finite cluster of resolvent shifts
+
+This section continues §§69–71 on the same actual positive spectral-ball
+family. The append-only source baseline is
+`926d32abd82c941eaacdda2f3dfffd8849e0b16c`, manuscript
+`docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`.
+The ordinary proof below develops and audits the supplied `proof.txt`.
+In particular, the limiting optimization retains every labelled target,
+the kernel expansion is made in the actual moving kernel, and a single
+finite mixture supplies both contributions to the lower bound.
+

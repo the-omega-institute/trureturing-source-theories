@@ -1,0 +1,88 @@
+### 72.3. Causal localization and a uniform representation on the actual kernel
+
+For a lower bound, consider any policy sequence with worst-input risk
+$\leq C_0\epsilon^{2D}$, as suffices by (72.14). Complete stopped
+policies to $N$ actual calls at a fixed positive age, retain all replies,
+and leave the original output unchanged. Let $Y$ comprise the seed and
+these replies; the ages are Borel functions of $Y$. Extra data can only
+improve the Bayes estimator used below.
+
+Under the uniform prior $U$ on $\mathcal B$, freeze the seed and the
+entire independent error vector. As in §69.2, successive affine-linear
+disintegration leaves the input uniform on its actual affine ball
+section. If its dimension and radius are $d_Y$ and $\rho$, then
+$$
+\operatorname{tr}\operatorname{Cov}_U(\mathbf Q_\epsilon\mid Y,E)
+=\frac{\rho^2}{d_Y+2}
+  \sum_{\ell=1}^L\|P_{S_Y}a_{\beta_{\ell,\epsilon}}\|^2.
+\tag{72.15}
+$$
+Dependent rows impose no new constraint. The analytical Borel
+rank-$N$ completion from §69.2 gives a refined radius $\rho_N\leq\rho$
+with
+$$
+\rho_N^2/R^2\sim
+\operatorname{Beta}((D-N)/2+1,N/2)
+$$
+at each fixed seed and error vector. This follows by revealing one
+orthonormal coordinate of a uniform section at each rank-increasing
+step; its conditional density depends only on the current dimension
+and radius, so iteration has the fixed-coordinate beta law.
+The genie Bayes risk is bounded by the given policy risk. Thus
+Markov's inequality on $\rho_N\geq R\epsilon^{1/4}$ and the beta
+lower tail give, using fixed finite $L$,
+$$
+\mathbb P_U(G_\epsilon^c)=O(\epsilon^{1/2}),\qquad
+G_\epsilon=
+\left\{\max_{1\leq\ell\leq L}
+\|P_{S_Y}a_{\beta_{\ell,\epsilon}}\|
+\leq\epsilon^{D-1/2}\right\}.
+\tag{72.16}
+$$
+The event $G_\epsilon$ is measurable in actual data $Y$; it does not
+include the genie radius or hidden errors.
+
+The base label is unshifted for every $\epsilon$. Its pairings with
+the uniformly bounded $p_k$, $0\leq k<N$, imply on $G_\epsilon$
+$$
+\left|\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon\right|
+\leq C\epsilon^{N-k-1/2}.
+\tag{72.17}
+$$
+Writing $g_\epsilon=y^N+\sum_{j<N}\gamma_jy^j$, this is the same
+invertible moment system as (72.8), with right-hand side tending
+uniformly to the orthogonality equations. Consequently its coefficients
+converge uniformly to those of the limiting monic orthogonal polynomial.
+All actual $y_i$, and then all ages, converge uniformly as unordered
+lists to the distinct positive $r_i/\alpha$. In particular repetitions
+cannot occur on $G_\epsilon$ for sufficiently small $\epsilon$, even
+though they remain fully admissible off it. Equations (72.10) and
+(72.7) apply there uniformly, and
+$$
+\tau_N\to b_\alpha,\qquad
+\|p_k-C_k\|=O(\epsilon),\qquad
+\|P_{S_Y}-P_{S_0}\|=O(\epsilon).
+\tag{72.18}
+$$
+The $O(\epsilon)$ bounds require only bounded $y_i$, not a rate of
+their convergence: $x_i=1-\epsilon y_i$. The projector estimate
+follows by the fixed full-rank limiting basis and its Gram inverse.
+
+For $v=\sum_{k=0}^N v_kC_k\in S_0$, $\|v\|\leq1$, the
+coefficients $v_k$ are bounded. Both $P_{S_Y}v$ and
+$\sum v_kp_k$ are in $S_Y$, and their difference is $O(\epsilon)$.
+Its pairing with any target is $O(\epsilon^{D+1/2})$ by (72.16).
+For parameters $d=(d_1,\ldots,d_L)$ and $z$, denote by
+$G_{d,z}(t)$ the map defined by (72.2) with $c_\ell=d_\ell$ and
+$t_N=z$. We have proved the operator statement
+$$
+\epsilon^{-D}
+ (a_{\beta_{\ell,\epsilon}}\cdot P_{S_Y}v)_{\ell=1}^L
+=G_{c_\epsilon,\tau_N}(\tau_0,\ldots,\tau_{N-1})v+o(1),
+\tag{72.19}
+$$
+uniformly over $G_\epsilon$ and the unit ball of $S_0$.
+No boundedness of $\tau_0,\ldots,\tau_{N-1}$ is claimed or needed.
+In particular we have not replaced $c_\epsilon$ by $c$ inside a
+product with a possibly unbounded moment.
+

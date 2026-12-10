@@ -1,0 +1,50 @@
+### 72.7. Duplicated targets and the check against §71
+
+Every label contributes one squared-error coordinate. Thus identical
+shifts give identical rows in (72.2), counted with their multiplicity;
+they do not give extra physical observations. If all $c_\ell=0$,
+every row is the same. Put $C_N=\operatorname{coeff}(1-X)^D$.
+The single-row minimum is achieved by
+$g=b_\alpha C_N/\|C_N\|^2$, since the only fixed pairing is
+$\langle g,C_N\rangle=b_\alpha$, and the other pairings are free.
+Consequently
+$$
+B_{N,L}(0,\ldots,0)
+=\frac{L b_\alpha^2}{\binom{2D}{D}}.
+\tag{72.35}
+$$
+This includes shifts which are distinct at positive $\epsilon$ but
+merge with $c_\ell=0$, without any additional convergence-rate
+assumption. At $L=1$, $\alpha=1$, it recovers §69.
+
+For $N=1,L=2$, write $c_2=c\geq0$. The vectors
+$$
+e_0=C_1/\sqrt{20},\qquad e_1=C_0-C_1/2
+$$
+are orthonormal, as in (71.2). Here $b_\alpha=2/\alpha^4$.
+Writing $s=t_0-b_\alpha/2$, the two rows in this basis are
+$$
+g_1=(b_\alpha/\sqrt{20},s),\qquad
+g_2=(b_\alpha/\sqrt{20},s-cb_\alpha).
+$$
+For every $s$, evaluation on $e_0$ gives squared norm
+$b_\alpha^2/10$, and evaluation on $e_1$ gives
+$s^2+(s-cb_\alpha)^2\geq c^2b_\alpha^2/2$.
+At $s=cb_\alpha/2$ the two columns are orthogonal, so both lower
+bounds are attained jointly in their maximum. Therefore
+$$
+B_{1,2}(0,c)=\frac{2}{\alpha^8}\max\{1/5,c^2\},\qquad
+2V_\alpha=\frac{e^{4/\alpha}}{2\alpha^2}.
+$$
+Substitution in (72.3) is exactly (71.1), including $c=0$ and the
+tie $c=1/\sqrt5$. In this case (72.8) gives
+$$
+y_\epsilon=\frac2{\alpha+2\epsilon}
+             -\epsilon\,t_0/m_1(\epsilon),\qquad
+t_0=(1+c)/\alpha^4,
+$$
+which has the same first-order tuning as (71.4). Both constructions
+use actual positive finite physical ages. The result is for arbitrary
+fixed finite $N,L$ and finite $\kappa$; it makes no uniform-in-budget
+or growing-label assertion. $\square$
+

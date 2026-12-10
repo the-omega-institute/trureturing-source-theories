@@ -1,0 +1,87 @@
+### 72.6. Within-prior physical Gaussian information and addition
+
+Suppose $\kappa>0$, so $\sigma_\epsilon>0$ eventually. Use the
+deterministic directions $d_k^{\rm par}=\epsilon^{-k}u_k$ from
+(72.12), $1\leq k\leq N$. The physical mean derivative row is
+$$
+v_\epsilon(s)_k=e^{-s}
+        ((e^{-\epsilon s}-1)/\epsilon)^k,\qquad
+|v_\epsilon(s)_k|\leq e^{-s}s^k\quad(s>0).
+\tag{72.30}
+$$
+This global bound controls all bad-history ages. For each fixed
+prior label $a$, its joint prior–likelihood score has covariance
+$$
+I_a=J_a+\sigma_\epsilon^{-2}
+           \mathbb E_a\sum_{i=1}^N
+                    v_\epsilon(s_i)^{\mathsf T}v_\epsilon(s_i),
+\qquad \|J_a\|\leq C h^{-2}\epsilon^{-2N}.
+\tag{72.31}
+$$
+To justify this for arbitrary Borel causality, write the conditional
+reply density, given the seed, as a product of sequential Gaussian
+densities. At fixed recorded replies the action $s_i$ is fixed when
+differentiating in the input. Only the physical mean is differentiated.
+The likelihood-score increments have conditional mean zero, so their
+cross covariances and their cross covariance with the prior score
+vanish by martingale orthogonality. The prior information bound follows
+from (72.22) and its finite directional Fisher information.
+
+The good-event probability tends to one under every $\pi_a$.
+Uniform node localization and (72.30) give
+$$
+\sigma_\epsilon^2 I_a\longrightarrow T^{\mathsf T}T,
+\qquad T_{ik}=e^{-r_i/\alpha}(-r_i/\alpha)^k.
+\tag{72.32}
+$$
+Indeed $\sigma_\epsilon^2\|J_a\|
+=O(h^{-2}\epsilon^{2D-2N})=o(1)$. The matrix $T$ is invertible
+because its positive nodes are distinct. For every target label
+$\ell$ the directional target derivative vector tends by (72.12) to
+$$
+u_{\alpha,k}=(-1)^k k!/\alpha^{k+1},\quad1\leq k\leq N.
+$$
+Integration by parts against the compactly supported prior gives,
+for any square-integrable estimator of that coordinate, error–score
+covariance $u_{\ell,\epsilon}$ (up to an irrelevant common sign).
+There is no boundary term. Apply the vector Cauchy–Schwarz information
+inequality to the posterior mean under $\pi_a$ to obtain
+$$
+\mathbb E_a\operatorname{Var}(Q_\ell\mid Y,A=a)
+\geq u_{\ell,\epsilon}^{\mathsf T}I_a^{-1}u_{\ell,\epsilon}
+=\sigma_\epsilon^2
+  \{u_\alpha^{\mathsf T}(T^{\mathsf T}T)^{-1}u_\alpha+o(1)\}
+=\sigma_\epsilon^2(V_\alpha+o(1)).
+\tag{72.33}
+$$
+The final identity solves $T^{\mathsf T}z=u_\alpha$ by Radau
+exactness: $z_i=\omega_i^0e^{r_i/\alpha}/\alpha$.
+All labels here belong to two fixed finite sets, so summing (72.33)
+over $\ell$ and averaging over $a$ preserves the $o(1)$ error.
+No independence of errors in different estimated targets is asserted
+or needed for a covariance trace.
+
+For this very same prior mixture the exact conditional covariance
+decomposition is
+$$
+\mathbb E\operatorname{tr}\operatorname{Cov}(\mathbf Q_\epsilon\mid Y)
+=\sum_a p_a\mathbb E_a
+       \operatorname{tr}\operatorname{Cov}(\mathbf Q_\epsilon\mid Y,A=a)
+ +B_\epsilon^{\rm between}.
+\tag{72.34}
+$$
+Its left side is bounded above by the policy's worst-input risk.
+Adding (72.29) and (72.33) in (72.34), and only then letting the
+fixed $\eta$ decrease to zero, proves the lower bound in (72.3).
+When $\kappa=0$, (72.15)–(72.29) remain valid, including at zero
+measurement variance; nonnegativity of the within-prior term suffices.
+
+For precise minimax quantifiers, along any sequence $\epsilon\downarrow0$
+choose policies within $\epsilon^{2D+1}$ of the infimum. The upper
+bound makes their scaled risks bounded. For each fixed $\eta$, the
+same $2(N+1)$ physical priors, defined by (72.21)–(72.22), apply to
+all these policies. The proof may construct couplings using a policy's
+histories, but never chooses its true input after observing a seed.
+Taking the liminf for that sequence and then $\eta\downarrow0$
+proves the asserted minimax limit without assuming a minimizing policy.
+
