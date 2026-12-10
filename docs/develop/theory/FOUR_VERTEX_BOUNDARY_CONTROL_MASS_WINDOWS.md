@@ -641,3 +641,600 @@ The lift intertwines the passive diffusion with the finite heat flow on every pr
 The author proof refines the fixed-parameter estimates of the parent volume, §§38–40. An independent GPT Pro review checked the two scaling calculations and requested explicit prefix-wise Gaussian conditioning and quantitative native slack, given in §§11–12. The $O(T)$ windows around the normalized thresholds remain open in general. Formal coverage is pending.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Critical relative windows for a known four-vertex label
+
+
+Fix a known label in the native experiment of [Zero-net control and heat spectral inversion](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md), §§38–39. All graph and physical bounds are
+fixed. Thus
+
+$$
+
+ \mathcal A=\{(p,\alpha):p\geq0,\ m=\mathbf1^\top p\in[m_0,H],\quad
+ 0\leq\alpha_j\leq\epsilon_jm\ (j=0,1),\quad |\alpha_2|\leq\rho m\},
+
+$$
+
+where $H>0$, $0\leq m_0\leq H$, and all three gain widths are positive.
+The signal is $f_\theta(t)=e_0^\top e^{-tL}p+ \alpha_0+\alpha_1t+\alpha_2t^2$ and the target is
+$X(\theta)=(-3,0,1,2)p/\sqrt{14}$. Each complete Borel error curve of
+norm at most $\delta$ is fixed before the independent private seed.
+Every query age lies in $[0,T]$, and repeats return the same value.
+Write $R_5^{\rm fix}$ for the infimum over deterministic sets of at most
+five ages, chosen before that seed, with arbitrary Borel processing.
+Write $R_5$ for arbitrary Borel causal policies of pathwise cap five,
+including private randomization, repeats and stopping.
+
+Use the exact threshold and alternant from §39:
+
+$$
+
+ \delta_* =\delta_{\rm phys}(T),\quad
+ D_* =\delta_*\|\nu_T\|_{\mathrm{TV}}=D_5+O(T),\quad
+ a=1-\delta/\delta_*\in[0,1].
+
+$$
+
+Here $R_\infty=(1-a)D_*$ and $D_5>0$ is the native first-five-jet
+width, not a width in an unrestricted calibration model.
+
+### 15.1. Uniform fixed-design critical coefficient
+
+**Theorem 15.1 (Uniform fixed-design critical coefficient).**
+There are $C,T_0>0$, depending only on the fixed native parameters,
+such that, for $0<T<T_0$ and $0\leq a\leq1$,
+
+$$
+
+ a(D_*-CT)\leq R_5^{\rm fix}-R_\infty\leq aD_* .             \tag{15.1}
+
+$$
+
+The lower bound holds for every deterministic design with at most five
+ages, with the same constant, including clustered and repeated ages.
+Consequently, whenever $a(T)/T\to\lambda\in[0,\infty)$,
+
+$$
+
+ \frac{R_5^{\rm fix}-R_\infty}{T}\longrightarrow\lambda D_5. \tag{15.2}
+
+$$
+
+For $a\leq\Lambda T$ the error from $aD_*$ in (15.1) is $O_\Lambda(T^2)$.
+For all sufficiently small $T$, the infimum is strictly separated from
+the whole-record value at every $\delta<\delta_*$.
+
+Proof.
+Let $J$ denote the six Taylor coefficients, $K=J(\mathcal A-\mathcal A)$,
+and $\mathcal L$ the target functional in these coordinates. The native
+zero-mass inverse gives $h_j(t)=t^j+O(t^6)$, with
+$\mathcal L(h_0)=\mathcal L(h_1)=\mathcal L(h_2)=0$ and
+$\mathcal L(h_5)=\kappa>0$. The normalized functions
+$T^{-j}h_j(Ts)$ converge to $s^j$ in every fixed derivative norm.
+Evaluation at six fixed fractions therefore gives the uniform bound
+
+$$
+
+ \|g(T\,\cdot)\|_{C^4[0,1]}\leq C\|g\|_{[0,T]}
+ \qquad(g\in\mathcal S).                                  \tag{15.3}
+
+$$
+
+For any at most five distinct ages, extend the list to five distinct
+nodes and apply Newton divided differences of orders zero through four
+to the first five normalized columns. The limiting matrix is triangular
+with unit diagonal and a uniformly bounded inverse, even as nodes
+coalesce. Derivative bounds control its perturbation uniformly. Thus
+the signal $2c\delta_*G_T$, where $G_T$ is the unit alternant, can be
+interpolated there by a native zero-mass perturbation of norm
+
+$$
+
+                         O(T|c|).                         \tag{15.4}
+
+$$
+
+Repeated nodes impose no additional equation.
+
+Choose native radial endpoints with contrast $2\delta_*G_T$ and
+half-target gap $D_*$. Contract both toward the common native
+relative-interior reference by $\eta=ATa$. Every nonconstant defining
+inequality gains at least $c_0\eta$ slack; mass equalities are retained.
+By (15.4), a perturbation at one endpoint of norm $O(Ta)$ changes the
+contrast on the prescribed ages by $-2\delta_*(a-\eta)G_T$.
+A fixed sufficiently large $A$ makes this perturbation physical.
+The resulting sampled contrast is $2\delta G_T$ and its half-target
+gap is at least $D_*-CTa$. Assign the complete analytic errors
+$-\delta G_T,+\delta G_T$. The sampled records coincide, independently
+of every processing seed. This proves the lower bound in (15.1).
+
+For completeness, the known-label threshold estimator admits a useful
+quantitative refinement. Write the facets of $K$ as $g_lz\leq h_l$,
+$h_l>0$, and set $z_T=J(2\delta_*G_T)$. Since
+$z_T\to\omega e_5$, $\omega=2D_5/\kappa>0$, every facet active for
+small $T$ has $g_{l5}>0$, uniformly bounded away from zero among the
+finite possible facets. Represent one such $g$ by its unique measure
+$\nu_g$ on the six contacts. Uniformly over these choices,
+
+$$
+
+ (\nu_T)_i=\kappa T^{-5}v_i+O(T^{-4}),\qquad
+ (\nu_g)_i=g_5T^{-5}v_i+O(T^{-4}),\qquad
+ v_i=\prod_{k\ne i}(s_i(0)-s_k(0))^{-1}.
+
+$$
+
+All $v_i\ne0$. Hence
+
+$$
+
+ \alpha=\min_i\frac{(\nu_T)_i}{(\nu_g)_i}
+       =\frac\kappa{g_5}+O(T),\qquad
+ \mu=\nu_T-\alpha\nu_g
+
+$$
+
+has the retained alternant signs, at most five atoms, and
+$\|\mu\|_{\mathrm{TV}}=O(T^{-4})$. Add the midpoint of the residual
+$\alpha g$ over the absolute native signal set to $\int Y\,d\mu$.
+The width of that residual is $\alpha h_K(g)$, so its error is at most
+
+$$
+
+ \delta\|\mu\|_{\mathrm{TV}}+\frac\alpha2h_K(g)
+       =D_*-a\delta_*\|\mu\|_{\mathrm{TV}}\leq D_* .              \tag{15.5}
+
+$$
+
+This is one fixed contact deletion, with possibly further zero weights.
+Subtracting $R_\infty$ proves (15.1); (15.2) and strictness follow.
+$\square$
+
+The upper bound $R_5\leq D_*$ also follows directly from the inherited
+known-label threshold equality and monotonicity in $\delta$. The
+$O(T^{-4})$ remaining measure in (15.5) identifies its smaller noise
+sensitivity. In particular, without any face reserve,
+
+$$
+
+                  0\leq R_5-R_\infty\leq aD_* .           \tag{15.6}
+
+$$
+
+### 15.2. Native tangent coefficient for separated limiting nodes
+
+**Theorem 15.2 (Native tangent coefficient for separated limiting nodes).**
+Let $t_r(T)/T\to s_r$, $r=1,\ldots,5$, with distinct limiting fractions.
+Let $g_lz\leq h_l$ range over the actual facets of $K$ active at
+$\omega e_5$, and put
+
+$$
+
+ \beta_l=\frac{\lambda_4-\kappa g_{l4}/g_{l5}}2,\qquad
+ \phi(b)=\min_l\beta_l b,\qquad
+ W_4=\sum_r\left|\prod_{v\ne r}(s_r-s_v)\right|^{-1},
+
+$$
+
+
+
+$$
+
+ I_S=\left[-\omega\sum_rs_r-\frac{\omega W_4}{512},
+            -\omega\sum_rs_r+\frac{\omega W_4}{512}\right],\qquad
+ B_S=\max_{b\in I_S}\phi(b).
+
+$$
+
+Here $\lambda_4=\mathcal L(h_4)$. If $a(T)=\lambda T+o(T)$ with
+finite $\lambda\geq0$, the fixed-design risk satisfies
+
+$$
+
+ \mathcal R_S=D_5+TB_S+o(T),\qquad
+ \frac{\mathcal R_S-R_\infty}{T}
+       \longrightarrow B_S-d_1+\lambda D_5,                \tag{15.7}
+
+$$
+
+where $D_*=D_5+Td_1+O(T^2)$ and
+$d_1=\phi(-5\omega/2)$. Only convergence of the node fractions is required.
+
+Proof.
+An equivalent native endpoint LP makes attainability explicit. Let
+
+$$
+
+ F=\{w=(\theta_+,\theta_-)\in\mathcal A^2:
+             J(w)=\omega e_5\},
+
+$$
+
+and let $C$ be the tangent cone of $\mathcal A^2$ at a relative-interior
+point $\bar w$ of $F$. Thus $C$ imposes exactly the native inequalities
+active throughout $F$, together with native affine equalities. Then
+
+$$
+
+ B_S=\max\left\{\frac{\lambda_4b+\kappa c}{2}:
+ v\in C,\ J_0(v)=\cdots=J_3(v)=0,\ J_4(v)=b,\ J_5(v)=c,
+ b\in I_S\right\}.                                      \tag{15.8}
+
+$$
+
+Polyhedral tangent projection gives precisely
+$g_{l4}b+g_{l5}c\leq0$, proving the facet form above.
+
+The five separated evaluations imply $J_j=O(T^{5-j})$ for $j<5$.
+An active radial facet bounds $J_5\leq\omega+O(T)$, while the first
+theorem bounds the optimizing target below by $D_5+O(T)$. Thus
+$J_5=\omega+O(T)$. A polyhedral error bound for the fiber $F$ puts an
+optimizing endpoint pair within $O(T)$ of $F$. Its bounded difference
+quotient belongs, along subsequences, to $C$. The normalized limiting
+signal is
+
+$$
+
+ P(s)=\omega s^5+bs^4+\sum_{j=0}^3c_js^j,\qquad
+                         |P(s_r)|\leq\omega/512 .         \tag{15.9}
+
+$$
+
+Its fourth divided difference is $\omega\sum_rs_r+b$. The image of
+the five independent value intervals in (15.9) is exactly
+$[-\omega W_4/512,\omega W_4/512]$. This yields (15.8) as an upper bound.
+
+Conversely fix a feasible $v$ in (15.8) and a polynomial in (15.9).
+The pair $\bar w+Tv$ is physical for small $T$. Set
+
+$$
+
+ d(T)=\max_r|t_r(T)/T-s_r|,\qquad
+                   \eta(T)=T\sqrt{T+d(T)}=o(T).
+
+$$
+
+Contract this pair toward the common native reference by $\eta(T)$.
+It gains physical slack of order $\eta(T)$. Prescribe the lower jets
+$T^{5-j}c_j$ for $j<4$. At the actual nodes prescribe values
+$2\delta P(s_r)/(\omega/512)$, which obey the exact sample constraints.
+Interpolation using jets zero through four corrects the discrepancies
+at native cost
+
+$$
+
+ O\bigl(T(T+d(T))+T\eta(T)\bigr)=o(\eta(T)).
+
+$$
+
+All corrections preserve mass and cost $o(T)$ in target. This realizes
+every feasible LP value to first order, including boundary value
+constraints in (15.9). The compatible-range formula (38.7) proves (15.7).
+Finally, the radial alternant has first-order fourth jet
+$-5\omega/2$, since its leading coefficients are $512,-1280$.
+The radial function of a fixed polytope is a finite minimum of analytic
+facet quotients along this analytic ray. It has a one-sided analytic
+branch for small positive $T$, giving the stated expansion and $d_1$.
+$\square$
+
+For the Chebyshev contacts with $T$ deleted,
+$I_S=[-5\omega/2,-3\omega/2]$; with zero deleted,
+$I_S=[-7\omega/2,-5\omega/2]$. An interior deletion puts
+$-5\omega/2$ strictly inside $I_S$. Therefore deletion has no first-order
+penalty exactly when $\max_{I_S}\phi=\phi(-5\omega/2)$. For a unique
+active facet with $\beta<0$, deleting $T$ passes this test and every
+interior deletion has positive penalty. It is also an exact threshold
+deletion for small $T$: the contact ratios obey
+
+$$
+
+ \frac{(\nu_T)_i}{(\nu_g)_i}
+ =\frac\kappa{g_5}+\frac{2\beta}{g_5}T(s_i(0)-3)+O(T^2),
+
+$$
+
+so their unique minimum is at $s_5=1$. A vanishing $\beta$ requires
+higher-order analysis.
+
+### 15.3. Causal coefficient under a uniform physical face reserve
+
+**Theorem 15.3 (Causal coefficient under a uniform physical face reserve).**
+Suppose radial endpoints can be chosen with native linear maps
+$B_+,B_-:\mathbb R^5\to\mathbb R^7$ such that, uniformly for small $T$,
+both $\theta_\sigma+B_\sigma Z$ are physical for $\|Z\|\leq r_*>0$,
+and their signal increments are the same
+$\sum_{j=0}^4Z_jH_j(t)$. Assume the first five jets of the $H_j$ are
+the identity, $H_j(t)=t^j+O(t^5)$, with uniformly bounded analytic
+remainders and native maps. The radius $r_*$ is independent of $T$.
+Then for some fixed $K$,
+
+$$
+
+ a(D_*-KT)\leq R_5-R_\infty\leq aD_* .                   \tag{15.10}
+
+$$
+
+Hence (15.2) and strict separation for every $\delta<\delta_*$ hold for
+the full private-seed causal class under this reserve hypothesis.
+
+Proof.
+At the uncontracted endpoints fix errors $\mp\delta G_T$ and draw
+$Z\sim N(0,r_*^2I_5)$ conditioned on $\|Z\|\leq r_*$. These are complete
+physical input laws independent of the policy seed. Their base observed
+contrast is $2a\delta_*G_T$, whose normalized $C^4$ norm is $O(aT^5)$.
+The divided-difference argument gives, on every at most five-age list,
+an interpolating common-nuisance shift of norm at most $CaT$.
+
+First omit the cutoff. At a fixed seed and numerical prefix let $A$ be
+the preceding nuisance-row matrix. Sequential Gaussian conditioning
+gives covariance $r_*^2P_{\ker A}$ and mean $A^\dagger(y-f_\sigma)$.
+For the next row $v$, interpolate the base contrast on this prefix and
+this next age by $d$, $\|d\|\leq CaT$. The predictive mean discrepancy
+is $vP_{\ker A}d$ and the common variance is
+$r_*^2\|vP_{\ker A}\|^2$. A dependent row gives equal point masses.
+The entropy chain rule over at most five innovations gives transcript
+variation $O(aT/r_*)$, also including the independent seed. Stopped
+paths are padded with dummy symbols. Only past numerical responses
+determine a next age; no future conditioning is used.
+
+For truncation append an independent standard Gaussian vector $\xi$.
+The posterior reconstructions
+$A^\dagger(y-f_\sigma)+r_*P_{\ker A}\xi$ have their original Gaussian
+marginals and differ on a common augmented transcript by at most $CaT$.
+Their radius-$r_*$ cutoff events can disagree only in a Gaussian radial
+shell of width $CaT$, of probability $O(aT/r_*)$. Restrict and divide
+by the common fixed positive cutoff probability, then discard $\xi$.
+The same variation bound holds for the physical priors, without a
+constant tail loss.
+
+Clip any output $W$ to $[-3H/\sqrt{14},2H/\sqrt{14}]$. Centering of
+the cutoff preserves the two base target means. The inequalities
+$|W-X_+|\geq X_+-W$, $|W-X_-|\geq W-X_-$ bound equal-prior risk below
+by $D_*$ minus half the target interval length times transcript
+variation. Hence $R_5\geq D_*-KaT$. Combine with (15.6).
+No actual input or error is chosen after observing the seed.
+$\square$
+
+### 15.4. Physical reserve and its opposite positivity face
+
+**Proposition 15.4 (Physical reserve and its opposite positivity face).**
+Take the actual plus graph with $M=256$, $\gamma=1$, $q=1/256$,
+$H=m_0=1$, and $\epsilon_1=\rho=1/20$. Let $R$ be the native centered
+six-jet inverse and $y_5$ its fifth temperature column in vertex
+coordinates. The following two regimes occur.
+
+(i) If $\epsilon_0=10^{-6}$, the unique limiting radial facet is
+$\Delta\alpha_0\leq\epsilon_0$. Both temperatures can be strictly
+positive with all other gain constraints strict. Fixing mass and offset
+leaves the same five directions at both endpoints: three centered
+temperatures, slope and quadratic gain. Their first-five-jet determinant
+is exactly
+
+$$
+
+                 -\frac{26992344809373697\sqrt3}{211106232532992}\ne0.
+
+$$
+
+Thus a fixed physical radius exists and (15.10) applies. Here
+$D_5\simeq0.00639977647295$ and $\beta\simeq-0.456510335601$.
+
+(ii) If $\epsilon_0=1/20$, the unique limiting radial facet is
+$d_2+d_3\leq1$. The temperatures are exactly
+$p_+=\omega y_5^+$ and $p_-=\omega y_5^-$, supported respectively on
+$\{2,3\}$ and $\{0,1\}$; all gain facets may be strict. Each minimal
+native endpoint face has dimension four. Their analytic signal tangent
+spaces have intersection exactly the three calibration polynomials.
+Here $D_5\simeq0.267216493197$ and
+$\beta\simeq-0.0000437809644093$. The fixed-design coefficient still
+holds and $T$ is exactly deletable at the threshold for small $T$.
+
+Proof.
+At fixed mass one the exact chord inequalities are
+$\sum_{i\in S}d_i\leq1$ for every nonempty proper vertex subset,
+$|\Delta\alpha_0|\leq\epsilon_0$,
+$|\Delta\alpha_1|\leq1/20$, $|\Delta\alpha_2|\leq1/10$.
+Their converse lift is
+$p_+=d^++r\mathbf1$, $p_-=d^-+r\mathbf1$,
+$r=(1-\sum d_i^+)/4$, with gains in their original intervals.
+Substitution of the algebraic inverse of (38.1), (38.5) gives the stated
+unique facets, strict remaining inequalities, determinant and slope
+signs. All these comparisons are exact algebraic signs in the accompanying
+replay; their strictness persists for small $T$.
+
+In (ii), each temperature tangent has dimension one. Equality of two
+face signal increments forces their heat difference to be a quadratic
+polynomial. Independence of the three positive exponential modes and
+the calibration polynomials forces the centered temperature difference
+to vanish. The disjoint support tangents then intersect only at zero.
+Both signal face spaces have rank four, their union rank five, and
+their intersection rank three. More generally, a physical law with
+mean at either endpoint is supported in every active face: each
+nonnegative affine slack has expectation zero. Therefore a centered,
+mean-preserving physical prior there cannot supply five common nuisance
+directions, even if it is nonsymmetric.
+$\square$
+
+### 15.5. A genuine positive-width mass slab with the same causal reserve
+
+Keep the actual plus graph of Proposition 15.4, $H=1$,
+$\epsilon_0=10^{-6}$ and $\epsilon_1=\rho=1/20$, and set exactly
+
+$$
+
+m_0=\frac{999999}{1000000}<H,\qquad w=H-m_0=10^{-6}.
+
+$$
+
+The jet normal $g(z)=(Rz)_{\mathrm{gain},0}$ reads
+$m/4+\alpha_0$ on an individual absolute signal. Its exact global
+support over the native chord set is therefore
+
+$$
+
+h_K(g)=H(1/4+\epsilon_0)-m_0/4
+      =w/4+\epsilon_0H=\frac{1}{800000}.\tag{15.11}
+
+$$
+
+At zero horizon put $\omega=h_K(g)/(D_5^{\mathrm{gain}})_0$,
+where $D_5^{\mathrm{gain}}=R_{\mathrm{gain}}e_5$ is the gain part
+of the inverse's fifth column, distinct from the scalar minimax width $D_5$.
+At positive $T$ put $u_T=T^5J(G_T)$ and take the scaled radial amplitude
+$h_K(g)/(g^\top u_T)$. For the resulting ray jet vector $z$, write
+$y=B(Rz)_{\mathrm{temp}}$, $\Delta_1=(Rz)_{\mathrm{gain},1}$,
+and $\Delta_2=(Rz)_{\mathrm{gain},2}$. Here $B$ is the centered
+orthonormal vertex basis of the native plus graph. The global supporting
+bound is attained by the following native endpoints:
+
+$$
+
+\begin{aligned}
+p_+&=H\mathbf1/4+y/2,&p_-&=m_0\mathbf1/4-y/2,\\
+\alpha_0^+&=\epsilon_0H,&\alpha_0^-&=0,\\
+\alpha_1^+&=\epsilon_1m_0/2+\Delta_1/2,
+&\alpha_1^-&=\epsilon_1m_0/2-\Delta_1/2,\\
+\alpha_2^+&=\Delta_2/2,&\alpha_2^-&=-\Delta_2/2.
+\end{aligned}\tag{15.12}
+
+$$
+
+Their masses are exactly $H$ and $m_0$. The actual offset difference is
+$(Rz)_{\mathrm{gain},0}-w/4=\epsilon_0H$, as required by those unequal
+masses. All temperatures, slope bounds and quadratic bounds have strict
+limiting slack, by substitution in the exact native inverse. Continuity
+retains it for small positive $T$. Thus (15.11)–(15.12) attain the global
+supporting bound and certify the actual radial optimum; no free offset
+budget or relaxed projected polytope is used.
+
+At each endpoint keep its own mass and offset fixed and vary centered
+temperature, slope and quadratic coefficient. These are the same five
+signal directions as in Proposition 15.4(i), with the same nonsingular
+first-five-jet matrix. Their other native slacks have positive limits,
+so they contain a uniform positive native ball. Theorem 15.3 therefore
+applies to arbitrary private-seed causal policies in this genuine mass
+interval. Here $D_5$ is exactly $5/4$ of its value in Proposition 15.4(i),
+approximately $0.00799972059118$. The low endpoint's slope and quadratic
+budgets are $\epsilon_1m_0$ and $\rho m_0$; the high endpoint's larger
+budgets are not substituted for them.
+
+### 15.6. Transfer, provenance and the remaining causal scope
+
+These results concern bounded ages and uniform physical radii for fixed
+positive graph parameters. Without the stated reserve, the general
+known-label causal conclusion at $a/T\to\lambda$ is only
+
+$$
+
+ 0\leq\liminf\frac{R_5-R_\infty}{T}
+ \leq\limsup\frac{R_5-R_\infty}{T}\leq\lambda D_5.
+
+$$
+
+The opposite positivity face obstructs this prior construction; it does
+not disprove a general causal critical coefficient. Unknown-label
+nonconvex chord unions and queries outside $[0,T]$ are not covered.
+
+For prepared positive metric-graph experiments to which §14 applies,
+its exact policy correspondence transfers these known-label results:
+adding or subtracting the same known response at every queried age
+preserves target loss, query cap, private randomization, stopping,
+the complete pre-seed error curves and repeated readings. The native
+physical parameter set and each endpoint's mass-coupled gain bounds
+are retained. The face-reserve hypothesis is retained whenever the
+arbitrary-causal coefficient is transferred.
+
+The author supplied the proof and native physical examples, including
+the exact unequal-mass lift in §15.5. An independent mathematical audit
+checked the uniform fixed-age estimates, slow-node tangent attainability,
+prefix-wise Gaussian conditioning and truncation, and physical face
+ranks, and supplied the publication section converted here from TeX.
+The audited Theory pin was `932f45733072b5bcb6d5e967d68369e893883c43`;
+both parent manuscripts are byte-identical at
+`fcf90aeb295cc0872ced612515756ed21bfa6052`. The native model, alternant, threshold, compatible-range
+formula and Gaussian comparison machinery are inherited from parent
+§§38–39 and this volume §§11–14. The additions are the uniform
+fixed-design critical estimate, quantitative normal cancellation,
+native tangent LP and reserve-conditional causal specialization.
+Exact algebraic and high-precision finite diagnostics corroborate
+the fixtures; the continuum and arbitrary-causal quantifiers follow
+from the ordinary proofs. No Lean/kernel or official formal acceptance
+is asserted.
+
+### 15.7. Portable exact algebra for the physical examples
+
+This is the exact algebraic-sign function of the audited native replay,
+unchanged, with only imports, assertion helper and output wrapper.
+Run with Python 3 and SymPy. It checks the physical radial facets,
+strict remaining inequalities, both tangent-slope signs, the common
+five-jet determinant and the unequal-mass native slack. It does not
+certify continuum or arbitrary-causal quantifiers; the preceding
+ordinary proofs supply those. No repository or external file is read
+and no file is written. The exact matrices $J$ and $B$ are also the
+definitions of the centered plus graph $L=BJB^	op$ used above.
+
+```python
+import itertools
+import json
+
+def check(condition, label):
+    assert condition, label
+
+def exact_algebra():
+    import sympy as s
+    rt=s.sqrt
+    J=s.Matrix([[32,-rt(2),0],[-rt(2),s.Rational(63,2),s.Rational(1,256)],
+                [0,s.Rational(1,256),s.Rational(65,2)]])
+    B=s.Matrix([[3/rt(12),0,0],[-1/rt(12),1/rt(6),-1/rt(2)],
+                [-1/rt(12),-2/rt(6),0],[-1/rt(12),1/rt(6),1/rt(2)]])
+    jet=s.zeros(6)
+    for j in range(6):
+        jet[j,:3]=rt(3)/2*((-J)**j)[0,:]/s.factorial(j)
+        if j<3:jet[j,j+3]=1
+    R=jet.inv()
+    x=s.Matrix([-3,0,1,2])/rt(14)
+    target=x.T*B*R[:3,:]
+    yo=B*R[:3,5]
+    g=(B[2,:]+B[3,:])*R[:3,:]
+    beta=s.simplify((target[4]-target[5]*g[4]/g[5])/2)
+    bo=s.simplify((target[4]-target[5]*R[3,4]/R[3,5])/2)
+    W=jet[:5,:3].row_join(s.Matrix([[0,0],[1,0],[0,1],[0,0],[0,0]]))
+    determinant=s.simplify(W.det())
+    check(beta.is_negative is True,'exact positivity-facet tangent slope sign')
+    check(bo.is_negative is True,'exact offset-facet tangent slope sign')
+    check(determinant.is_negative is True,'exact common-five-direction jet determinant')
+    # Exact algebraic comparisons establish which original native facet is first.
+    for eps0,kind in [(s.Rational(1,20),'positivity'),(s.Rational(1,10**6),'offset')]:
+        if kind=='positivity': omega=s.simplify(1/(yo[2]+yo[3]))
+        else: omega=s.simplify(eps0/R[3,5])
+        for S in itertools.chain.from_iterable(itertools.combinations(range(4),n) for n in range(1,4)):
+            slack=s.simplify(1-omega*sum(yo[i] for i in S))
+            if kind=='positivity' and S==(2,3):
+                check(slack==0,'exact active positivity facet')
+            else:
+                check(slack.is_positive is True,'exact strict native temperature facet')
+        for j,width in [(3,eps0),(4,s.Rational(1,20)),(5,s.Rational(1,10))]:
+            slack=s.simplify(width-omega*s.Abs(R[j,5]))
+            if kind=='offset' and j==3:
+                check(slack==0,'exact active offset facet')
+            else:
+                check(slack.is_positive is True,'exact strict original gain widths')
+    slab_m0=s.Rational(999999,10**6)
+    slab_eps0=s.Rational(1,10**6)
+    slab_omega=s.simplify(((1-slab_m0)/4+slab_eps0)/R[3,5])
+    for sign,mass in [(1,s.Integer(1)),(-1,slab_m0)]:
+        for yi in yo:
+            check(s.simplify(mass/4+sign*slab_omega*yi/2).is_positive is True,
+                  'exact strictly positive temperatures in genuine mass slab')
+    for j,width in [(4,slab_m0/s.Integer(20)),(5,slab_m0/s.Integer(10))]:
+        check(s.simplify(width-slab_omega*s.Abs(R[j,5])).is_positive is True,
+              'exact strict mass-coupled slab gain slack')
+    return {'status':'passed','method':'exact SymPy algebraic signs, no floating comparison',
+            'positivity_beta_exact':str(beta),'offset_beta_exact':str(bo),
+            'common_five_direction_jet_determinant_exact':str(determinant)}
+
+
+print(json.dumps(exact_algebra(), indent=2))
+```
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,58 @@
+**Proposition 15.4 (Physical reserve and its opposite positivity face).**
+Take the actual plus graph with $M=256$, $\gamma=1$, $q=1/256$,
+$H=m_0=1$, and $\epsilon_1=\rho=1/20$. Let $R$ be the native centered
+six-jet inverse and $y_5$ its fifth temperature column in vertex
+coordinates. The following two regimes occur.
+
+(i) If $\epsilon_0=10^{-6}$, the unique limiting radial facet is
+$\Delta\alpha_0\leq\epsilon_0$. Both temperatures can be strictly
+positive with all other gain constraints strict. Fixing mass and offset
+leaves the same five directions at both endpoints: three centered
+temperatures, slope and quadratic gain. Their first-five-jet determinant
+is exactly
+
+$$
+
+                 -\frac{26992344809373697\sqrt3}{211106232532992}\ne0.
+
+$$
+
+Thus a fixed physical radius exists and (15.10) applies. Here
+$D_5\simeq0.00639977647295$ and $\beta\simeq-0.456510335601$.
+
+(ii) If $\epsilon_0=1/20$, the unique limiting radial facet is
+$d_2+d_3\leq1$. The temperatures are exactly
+$p_+=\omega y_5^+$ and $p_-=\omega y_5^-$, supported respectively on
+$\{2,3\}$ and $\{0,1\}$; all gain facets may be strict. Each minimal
+native endpoint face has dimension four. Their analytic signal tangent
+spaces have intersection exactly the three calibration polynomials.
+Here $D_5\simeq0.267216493197$ and
+$\beta\simeq-0.0000437809644093$. The fixed-design coefficient still
+holds and $T$ is exactly deletable at the threshold for small $T$.
+
+Proof.
+At fixed mass one the exact chord inequalities are
+$\sum_{i\in S}d_i\leq1$ for every nonempty proper vertex subset,
+$|\Delta\alpha_0|\leq\epsilon_0$,
+$|\Delta\alpha_1|\leq1/20$, $|\Delta\alpha_2|\leq1/10$.
+Their converse lift is
+$p_+=d^++r\mathbf1$, $p_-=d^-+r\mathbf1$,
+$r=(1-\sum d_i^+)/4$, with gains in their original intervals.
+Substitution of the algebraic inverse of (38.1), (38.5) gives the stated
+unique facets, strict remaining inequalities, determinant and slope
+signs. All these comparisons are exact algebraic signs in the accompanying
+replay; their strictness persists for small $T$.
+
+In (ii), each temperature tangent has dimension one. Equality of two
+face signal increments forces their heat difference to be a quadratic
+polynomial. Independence of the three positive exponential modes and
+the calibration polynomials forces the centered temperature difference
+to vanish. The disjoint support tangents then intersect only at zero.
+Both signal face spaces have rank four, their union rank five, and
+their intersection rank three. More generally, a physical law with
+mean at either endpoint is supported in every active face: each
+nonnegative affine slack has expectation zero. Therefore a centered,
+mean-preserving physical prior there cannot supply five common nuisance
+directions, even if it is nonsymmetric.
+$\square$
+

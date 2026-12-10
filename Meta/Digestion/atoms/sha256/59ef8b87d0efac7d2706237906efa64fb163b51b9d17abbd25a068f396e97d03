@@ -1,0 +1,76 @@
+### 15.7. Portable exact algebra for the physical examples
+
+This is the exact algebraic-sign function of the audited native replay,
+unchanged, with only imports, assertion helper and output wrapper.
+Run with Python 3 and SymPy. It checks the physical radial facets,
+strict remaining inequalities, both tangent-slope signs, the common
+five-jet determinant and the unequal-mass native slack. It does not
+certify continuum or arbitrary-causal quantifiers; the preceding
+ordinary proofs supply those. No repository or external file is read
+and no file is written. The exact matrices $J$ and $B$ are also the
+definitions of the centered plus graph $L=BJB^	op$ used above.
+
+```python
+import itertools
+import json
+
+def check(condition, label):
+    assert condition, label
+
+def exact_algebra():
+    import sympy as s
+    rt=s.sqrt
+    J=s.Matrix([[32,-rt(2),0],[-rt(2),s.Rational(63,2),s.Rational(1,256)],
+                [0,s.Rational(1,256),s.Rational(65,2)]])
+    B=s.Matrix([[3/rt(12),0,0],[-1/rt(12),1/rt(6),-1/rt(2)],
+                [-1/rt(12),-2/rt(6),0],[-1/rt(12),1/rt(6),1/rt(2)]])
+    jet=s.zeros(6)
+    for j in range(6):
+        jet[j,:3]=rt(3)/2*((-J)**j)[0,:]/s.factorial(j)
+        if j<3:jet[j,j+3]=1
+    R=jet.inv()
+    x=s.Matrix([-3,0,1,2])/rt(14)
+    target=x.T*B*R[:3,:]
+    yo=B*R[:3,5]
+    g=(B[2,:]+B[3,:])*R[:3,:]
+    beta=s.simplify((target[4]-target[5]*g[4]/g[5])/2)
+    bo=s.simplify((target[4]-target[5]*R[3,4]/R[3,5])/2)
+    W=jet[:5,:3].row_join(s.Matrix([[0,0],[1,0],[0,1],[0,0],[0,0]]))
+    determinant=s.simplify(W.det())
+    check(beta.is_negative is True,'exact positivity-facet tangent slope sign')
+    check(bo.is_negative is True,'exact offset-facet tangent slope sign')
+    check(determinant.is_negative is True,'exact common-five-direction jet determinant')
+    # Exact algebraic comparisons establish which original native facet is first.
+    for eps0,kind in [(s.Rational(1,20),'positivity'),(s.Rational(1,10**6),'offset')]:
+        if kind=='positivity': omega=s.simplify(1/(yo[2]+yo[3]))
+        else: omega=s.simplify(eps0/R[3,5])
+        for S in itertools.chain.from_iterable(itertools.combinations(range(4),n) for n in range(1,4)):
+            slack=s.simplify(1-omega*sum(yo[i] for i in S))
+            if kind=='positivity' and S==(2,3):
+                check(slack==0,'exact active positivity facet')
+            else:
+                check(slack.is_positive is True,'exact strict native temperature facet')
+        for j,width in [(3,eps0),(4,s.Rational(1,20)),(5,s.Rational(1,10))]:
+            slack=s.simplify(width-omega*s.Abs(R[j,5]))
+            if kind=='offset' and j==3:
+                check(slack==0,'exact active offset facet')
+            else:
+                check(slack.is_positive is True,'exact strict original gain widths')
+    slab_m0=s.Rational(999999,10**6)
+    slab_eps0=s.Rational(1,10**6)
+    slab_omega=s.simplify(((1-slab_m0)/4+slab_eps0)/R[3,5])
+    for sign,mass in [(1,s.Integer(1)),(-1,slab_m0)]:
+        for yi in yo:
+            check(s.simplify(mass/4+sign*slab_omega*yi/2).is_positive is True,
+                  'exact strictly positive temperatures in genuine mass slab')
+    for j,width in [(4,slab_m0/s.Integer(20)),(5,slab_m0/s.Integer(10))]:
+        check(s.simplify(width-slab_omega*s.Abs(R[j,5])).is_positive is True,
+              'exact strict mass-coupled slab gain slack')
+    return {'status':'passed','method':'exact SymPy algebraic signs, no floating comparison',
+            'positivity_beta_exact':str(beta),'offset_beta_exact':str(bo),
+            'common_five_direction_jet_determinant_exact':str(determinant)}
+
+
+print(json.dumps(exact_algebra(), indent=2))
+```
+

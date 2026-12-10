@@ -1,0 +1,43 @@
+### 15.6. Transfer, provenance and the remaining causal scope
+
+These results concern bounded ages and uniform physical radii for fixed
+positive graph parameters. Without the stated reserve, the general
+known-label causal conclusion at $a/T\to\lambda$ is only
+
+$$
+
+ 0\leq\liminf\frac{R_5-R_\infty}{T}
+ \leq\limsup\frac{R_5-R_\infty}{T}\leq\lambda D_5.
+
+$$
+
+The opposite positivity face obstructs this prior construction; it does
+not disprove a general causal critical coefficient. Unknown-label
+nonconvex chord unions and queries outside $[0,T]$ are not covered.
+
+For prepared positive metric-graph experiments to which §14 applies,
+its exact policy correspondence transfers these known-label results:
+adding or subtracting the same known response at every queried age
+preserves target loss, query cap, private randomization, stopping,
+the complete pre-seed error curves and repeated readings. The native
+physical parameter set and each endpoint's mass-coupled gain bounds
+are retained. The face-reserve hypothesis is retained whenever the
+arbitrary-causal coefficient is transferred.
+
+The author supplied the proof and native physical examples, including
+the exact unequal-mass lift in §15.5. An independent mathematical audit
+checked the uniform fixed-age estimates, slow-node tangent attainability,
+prefix-wise Gaussian conditioning and truncation, and physical face
+ranks, and supplied the publication section converted here from TeX.
+The audited Theory pin was `932f45733072b5bcb6d5e967d68369e893883c43`;
+both parent manuscripts are byte-identical at
+`fcf90aeb295cc0872ced612515756ed21bfa6052`. The native model, alternant, threshold, compatible-range
+formula and Gaussian comparison machinery are inherited from parent
+§§38–39 and this volume §§11–14. The additions are the uniform
+fixed-design critical estimate, quantitative normal cancellation,
+native tangent LP and reserve-conditional causal specialization.
+Exact algebraic and high-precision finite diagnostics corroborate
+the fixtures; the continuum and arbitrary-causal quantifiers follow
+from the ordinary proofs. No Lean/kernel or official formal acceptance
+is asserted.
+

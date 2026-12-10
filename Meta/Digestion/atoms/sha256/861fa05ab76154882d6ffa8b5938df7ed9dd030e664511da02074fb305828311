@@ -1,0 +1,57 @@
+**Theorem 15.3 (Causal coefficient under a uniform physical face reserve).**
+Suppose radial endpoints can be chosen with native linear maps
+$B_+,B_-:\mathbb R^5\to\mathbb R^7$ such that, uniformly for small $T$,
+both $\theta_\sigma+B_\sigma Z$ are physical for $\|Z\|\leq r_*>0$,
+and their signal increments are the same
+$\sum_{j=0}^4Z_jH_j(t)$. Assume the first five jets of the $H_j$ are
+the identity, $H_j(t)=t^j+O(t^5)$, with uniformly bounded analytic
+remainders and native maps. The radius $r_*$ is independent of $T$.
+Then for some fixed $K$,
+
+$$
+
+ a(D_*-KT)\leq R_5-R_\infty\leq aD_* .                   \tag{15.10}
+
+$$
+
+Hence (15.2) and strict separation for every $\delta<\delta_*$ hold for
+the full private-seed causal class under this reserve hypothesis.
+
+Proof.
+At the uncontracted endpoints fix errors $\mp\delta G_T$ and draw
+$Z\sim N(0,r_*^2I_5)$ conditioned on $\|Z\|\leq r_*$. These are complete
+physical input laws independent of the policy seed. Their base observed
+contrast is $2a\delta_*G_T$, whose normalized $C^4$ norm is $O(aT^5)$.
+The divided-difference argument gives, on every at most five-age list,
+an interpolating common-nuisance shift of norm at most $CaT$.
+
+First omit the cutoff. At a fixed seed and numerical prefix let $A$ be
+the preceding nuisance-row matrix. Sequential Gaussian conditioning
+gives covariance $r_*^2P_{\ker A}$ and mean $A^\dagger(y-f_\sigma)$.
+For the next row $v$, interpolate the base contrast on this prefix and
+this next age by $d$, $\|d\|\leq CaT$. The predictive mean discrepancy
+is $vP_{\ker A}d$ and the common variance is
+$r_*^2\|vP_{\ker A}\|^2$. A dependent row gives equal point masses.
+The entropy chain rule over at most five innovations gives transcript
+variation $O(aT/r_*)$, also including the independent seed. Stopped
+paths are padded with dummy symbols. Only past numerical responses
+determine a next age; no future conditioning is used.
+
+For truncation append an independent standard Gaussian vector $\xi$.
+The posterior reconstructions
+$A^\dagger(y-f_\sigma)+r_*P_{\ker A}\xi$ have their original Gaussian
+marginals and differ on a common augmented transcript by at most $CaT$.
+Their radius-$r_*$ cutoff events can disagree only in a Gaussian radial
+shell of width $CaT$, of probability $O(aT/r_*)$. Restrict and divide
+by the common fixed positive cutoff probability, then discard $\xi$.
+The same variation bound holds for the physical priors, without a
+constant tail loss.
+
+Clip any output $W$ to $[-3H/\sqrt{14},2H/\sqrt{14}]$. Centering of
+the cutoff preserves the two base target means. The inequalities
+$|W-X_+|\geq X_+-W$, $|W-X_-|\geq W-X_-$ bound equal-prior risk below
+by $D_*$ minus half the target interval length times transcript
+variation. Hence $R_5\geq D_*-KaT$. Combine with (15.6).
+No actual input or error is chosen after observing the seed.
+$\square$
+
