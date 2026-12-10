@@ -1,0 +1,24 @@
+## 99. A direct hard-support bound and its sharp large-shift terms
+
+Continue §§91–98 at Theory pin `8f3882e78f341127857b37ffde30572b94f546d6`. Keep the original null, both literal collar preparations, exact entropy roots (92.3), all four Fock masses (92.4), and the exact intersection projection (97.2). In particular,
+
+$$
+g_1=\xi-a>0,\quad g_2=\xi,\quad \delta=\beta-\alpha>0,
+\quad s_1=c,\quad s_2=c-1,
+\quad h_m\to0,\quad \sqrt m h_m^2\to\infty,
+\quad v_{j,m}=o(h_m^2).
+$$
+
+The physical parameters and an admissible sufficiently large $c$ are fixed before $m\to\infty$. Only subsequently is $c\to\infty$ taken, with $p,a,b$ fixed. No joint limit with $c=c_m$ is asserted.
+
+Let $T_m(R)=\Pi_{\mathrm{hard},m}(R)$ of (97.2), and define its threshold exponent by
+
+$$
+H_{\mathrm{hard},m}^\varepsilon
+=\sup\{R:\operatorname{Tr}\rho^{\otimes m}T_m(R)\ge1-\varepsilon\},
+\qquad 0<\varepsilon<1.
+\tag{99.1}
+$$
+
+Effects $0\le T\le T_m(R)$ at the same defining threshold $R$ cannot increase acceptance, so allowing them gives the same supremum. The restriction in (99.1) concerns the defining spectral cutoff; it does not optimize the actual cost exponent of an effect chosen from an unrelated, looser cutoff. Each $T_m(R)$ meets both original alternative budgets by §97.
+

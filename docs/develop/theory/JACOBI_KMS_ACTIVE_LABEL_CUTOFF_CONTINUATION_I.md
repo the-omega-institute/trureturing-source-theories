@@ -3509,3 +3509,232 @@ For the original common cut, retain the two uncut-defined PVMs and their fixed f
 The physical realization, Schur score theorem and cutoff estimates are inherited from §§91–96. The added result is the global supporting inequality and the resulting optimum within finite deterministic fixed-axis splits with positive limiting fractions. Adaptive readouts, growing collections of vanishing-fraction batches and the unrestricted collective coefficient remain outside this theorem. The independent `axis-splitting-audit.txt` checks the analytic argument; the checked `replay-axis-splitting.json` records the one-sided symbolic expansion and 65-digit specimens at $(g_1,g_2)=(1/2,1)$, $c=20,80,320$, including 843 supporting-grid and 24 far-axis cases. Its positive loss improvements approach $G_*\simeq0.006532985218873432$. These bounded specimens supplement the proof of the global statement; no new formal verification or literature-priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 99. A direct hard-support bound and its sharp large-shift terms
+
+Continue §§91–98 at Theory pin `8f3882e78f341127857b37ffde30572b94f546d6`. Keep the original null, both literal collar preparations, exact entropy roots (92.3), all four Fock masses (92.4), and the exact intersection projection (97.2). In particular,
+
+$$
+g_1=\xi-a>0,\quad g_2=\xi,\quad \delta=\beta-\alpha>0,
+\quad s_1=c,\quad s_2=c-1,
+\quad h_m\to0,\quad \sqrt m h_m^2\to\infty,
+\quad v_{j,m}=o(h_m^2).
+$$
+
+The physical parameters and an admissible sufficiently large $c$ are fixed before $m\to\infty$. Only subsequently is $c\to\infty$ taken, with $p,a,b$ fixed. No joint limit with $c=c_m$ is asserted.
+
+Let $T_m(R)=\Pi_{\mathrm{hard},m}(R)$ of (97.2), and define its threshold exponent by
+
+$$
+H_{\mathrm{hard},m}^\varepsilon
+=\sup\{R:\operatorname{Tr}\rho^{\otimes m}T_m(R)\ge1-\varepsilon\},
+\qquad 0<\varepsilon<1.
+\tag{99.1}
+$$
+
+Effects $0\le T\le T_m(R)$ at the same defining threshold $R$ cannot increase acceptance, so allowing them gives the same supremum. The restriction in (99.1) concerns the defining spectral cutoff; it does not optimize the actual cost exponent of an effect chosen from an unrelated, looser cutoff. Each $T_m(R)$ meets both original alternative budgets by §97.
+
+**Theorem 99.1 (Direct bound within the original hard supports).** Put
+
+$$
+\begin{gathered}
+A_c=g_1c^2,\qquad B_c=g_2(c-1)^2,\qquad
+U_c=\frac{A_cB_c}{A_c+B_c},\\
+L_c=\frac{c^2-1}{g_1^{-1}+(c+1)((c-1)g_2)^{-1}},\\
+\ell_c^-:=\liminf_{m\to\infty}
+\frac{mI-H_{\mathrm{hard},m}^\varepsilon}{\delta mh_m^2},\qquad
+\ell_c^+:=\limsup_{m\to\infty}
+\frac{mI-H_{\mathrm{hard},m}^\varepsilon}{\delta mh_m^2}.
+\end{gathered}
+\tag{99.2}
+$$
+
+Then
+
+$$
+L_c\le\ell_c^-\le\ell_c^+\le U_c.
+\tag{99.3}
+$$
+
+The same bounds hold for the transferred hard construction in the original common-cut experiment, with worst rejection over both actual cut nulls and both actual cut alternative budgets. Moreover,
+
+$$
+\begin{aligned}
+U_c-L_c
+&=\frac{g_1g_2^2(c-1)^3}
+{[g_2(c-1)+g_1(c+1)][g_2(c-1)^2+g_1c^2]},\\
+0<U_c-L_c&<\frac{g_1g_2^2}{(g_1+g_2)^2},\qquad c>1,\\
+U_c-L_c&\longrightarrow\frac{g_1g_2^2}{(g_1+g_2)^2}.
+\end{aligned}
+\tag{99.4}
+$$
+
+Consequently both envelopes have the same first two large-$c$ terms:
+
+$$
+\ell_c^\pm
+=\frac{g_1g_2}{g_1+g_2}c^2
+-\frac{2g_1^2g_2}{(g_1+g_2)^2}c+O(1).
+\tag{99.5}
+$$
+
+No existence of a fixed-$c$ loss limit, finite-$c$ optimal coefficient, or boundary acceptance law is asserted.
+
+### 99.1. An exact finite polynomial inside both supports
+
+Use the null-centered spin-polynomial representation
+
+$$
+f(z)=\sum_{k=0}^d a_kz^k,\qquad
+\|f\|_d^2=\sum_{k=0}^d\frac{|a_k|^2}{\binom dk}
+=\frac{d+1}{\pi}\int_{\mathbb C}
+\frac{|f(z)|^2}{(1+|z|^2)^{d+2}}\,d^2z.
+\tag{99.6}
+$$
+
+The normalized null number vector is $\sqrt{\binom dk}z^k$. The alternative high centers in this coordinate are exactly
+$z_1=-\tan(ch)$ and $z_2=-\tan((c-1)h)$. The rotated number-$k$ polynomial is proportional to
+$(1+z_jz)^{d-k}(z-z_j)^k$. It follows that membership in the alternative-$j$ tail $k\ge K_j$ is equivalent to a zero of multiplicity at least $K_j$ at $z_j$. Hence the intersection in (97.2) is exactly the degree-at-most-$d$ polynomial space divisible by $(z-z_1)^{K_1}(z-z_2)^{K_2}$. These are the original two same-side centers; no reflected alternative is introduced.
+
+Consider any deterministic block sequence with
+
+$$
+h\to0,\qquad dh^2\to\infty,\qquad
+\frac{K_j}{dh^2}\to\alpha_j\ge0,\qquad
+S:=\frac{\alpha_1}{c^2}+\frac{\alpha_2}{(c-1)^2}<1.
+\tag{99.7}
+$$
+
+Fix an integer $J\ge0$, independently of the sequence. Eventually $N=d-K_1-K_2-J>0$. Set
+
+$$
+\begin{gathered}
+b_1=\cot(ch),\qquad b_2=\cot((c-1)h),\qquad
+b_0=-\frac{K_1b_1+K_2b_2}{N},\\
+F_{d,J}(z)=(1+b_1z)^{K_1}(1+b_2z)^{K_2}(1+b_0z)^N,\\
+\eta_d=\frac{K_1b_1^2+K_2b_2^2+Nb_0^2}{d-J}\longrightarrow S.
+\end{gathered}
+\tag{99.8}
+$$
+
+Every $F_{d,J}(z)P(\sqrt d z)$ with $\deg P\le J$ lies in the exact intersection. The additional factor selects trial vectors inside that intersection; it changes no physical state or spectral cutoff. We have $F_{d,J}(0)=1$ and $F'_{d,J}(0)=0$ exactly. Weighted scalar AM–GM, applied to $|1+b_iz|^2$ with weights $K_1,K_2,N$ divided by $d-J$, gives the global estimate
+
+$$
+|F_{d,J}(z)|^2\le(1+\eta_d|z|^2)^{d-J}.
+\tag{99.9}
+$$
+
+Indeed the weighted linear term vanishes by $K_1b_1+K_2b_2+Nb_0=0$. This estimate holds on the whole complex plane, including its large-$|z|$ region in the spin-sphere integral. We omit zero weights when a cutoff is zero.
+
+### 99.2. Finite Gram limits and exhaustion of the mixed null
+
+Since $b_j=O(h^{-1})$, $K_j=O(dh^2)$, and $b_0=O(h)$, exact linear cancellation and Taylor expansion give, locally uniformly in $u\in\mathbb C$,
+
+$$
+F_{d,J}(u/\sqrt d)\longrightarrow e^{-Su^2/2}.
+\tag{99.10}
+$$
+
+The quadratic coefficient tends to $-S/2$; the summed absolute cubic remainder is bounded by
+$O((dh^2)^{-1/2})+O(|h|^3/\sqrt d)$ on each bounded $u$ set. Both signs of $h$ are allowed.
+
+For each fixed $J$, the Gram matrix of
+$F_{d,J}(z)(\sqrt d z)^r$, $0\le r\le J$, converges to that of $e^{-Su^2/2}u^r$ in the Bargmann–Fock norm
+
+$$
+\|f\|_{\mathcal B}^2=\pi^{-1}\int_{\mathbb C}|f(u)|^2e^{-|u|^2}\,d^2u.
+\tag{99.11}
+$$
+
+To justify the integral limit globally, fix $\eta<1$ with $\eta_d\le\eta$ eventually. For $x\ge0$,
+
+$$
+\log\frac{1+\eta x}{1+x}
+\le-\frac{(1-\eta)x}{1+x}.
+\tag{99.12}
+$$
+
+On $|z|\le r_0$, use $u=\sqrt d z$ in (99.6). Equations (99.9)–(99.12) bound each diagonal Gram integrand by a fixed integrable Gaussian times $|u|^{2r}$. On $|z|>r_0$ the ratio $(1+\eta|z|^2)/(1+|z|^2)$ is bounded by a fixed $q<1$. Since $r\le J$,
+$d^r|z|^{2r}/(1+|z|^2)^J\le d^J$; the remaining integrable factor $(1+|z|^2)^{-2}$ makes this region $O(d^{J+1}q^{d-J})$. Mixed entries follow by Cauchy–Schwarz. Locally uniform coefficient convergence and $\binom dk/d^k\to1/k!$ also give the overlaps with every fixed null number vector.
+
+For $0\le S<1$, the increasing spaces $e^{-Su^2/2}\mathbb C[u]_{\le J}$ have dense union in $\mathcal B$. This is a standard squeezing fact: under the unitary Bargmann transform, the unitary dilation $f(x)\mapsto e^{r/2}f(e^rx)$, $\tanh r=S$, sends the Hermite basis to a complete basis whose $k$th member is $e^{-Su^2/2}$ times a degree-$k$ polynomial with nonzero leading coefficient. Thus its first $J+1$ members span precisely the displayed space.
+
+The limiting finite Gram matrix is positive definite. The distance from any fixed null number vector to the full exact intersection is at most its distance to the trial span in (99.8). First take the block limit with $J$ fixed, using Gram and overlap convergence; then let $J\to\infty$. Density proves that the intersection projection has expectation tending to one in every fixed null number vector. No degree $J$ growing with $m$ is needed.
+
+The actual conditional null in each block is the truncated thermal mixture
+$e^{-\xi k}/Z_d$, not just its $k=0$ vector. Its mass above $k=L$ is at most $e^{-\xi(L+1)}/(1-e^{-\xi})$, uniformly in $d$. Taking the block limit for the finitely many $k\le L$ and then $L\to\infty$ proves conditional acceptance tending to one under (99.7).
+
+### 99.3. The physical block law, threshold bounds, and the successive limit
+
+At $R=mI-\delta\zeta mh_m^2$, use the exact $p_{C,0},q_{j,C,0}$ and cutoffs (97.1), (97.5), including every scalar, determinant and multiplicity factor. Their original null block law gives jointly
+
+$$
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\qquad
+\frac{K_j}{dh_m^2}\xrightarrow{\mathbb P}
+\alpha_j=(s_j^2-\zeta/g_j)_+.
+\tag{99.13}
+$$
+
+The exact roots give $I_j(t_j)=I-\delta g_js_j^2h_m^2+o(h_m^2)$. The count errors $O_{\mathbb P}(\sqrt m)$, ceilings and $\log(m+1)$ are negligible because $\sqrt m=o(mh_m^2)$. This uses no condition $\sqrt m h_m^4\to0$.
+
+For $U_c<\zeta<\min(A_c,B_c)$, both $\alpha_j$ are positive and
+
+$$
+S=2-\zeta\left(\frac1{A_c}+\frac1{B_c}\right)<1.
+\tag{99.14}
+$$
+
+The deterministic block argument applies uniformly on a probability-tending-to-one neighborhood of these limits: otherwise a sequence of bad blocks converging to the same parameters would contradict that argument. Acceptance is bounded by one elsewhere. Reinstating the full block probabilities proves
+$\operatorname{Tr}\rho^{\otimes m}T_m(R)\to1$. Such a $\zeta$ is therefore feasible at every fixed positive rejection level eventually. Letting $\zeta\downarrow U_c$ proves $\ell_c^+\le U_c$.
+
+The lower bound $\ell_c^-\ge L_c$ is Theorem 97.1, not a new converse. Its same-axis Blaschke exponent (97.7) satisfies
+
+$$
+E(c,c)=0,\qquad
+\partial_{R_*}E(c,c)=\frac2c
+\left[g_1^{-1}+\frac{c+1}{(c-1)g_2}\right](\zeta-L_c).
+\tag{99.15}
+$$
+
+For $\zeta<L_c$ the derivative is negative, and a fixed radius $R_*>c$ sufficiently close to $c$ yields vanishing acceptance. The positive cutoff regime is valid since $L_c<\min(A_c,B_c)$. Threshold nesting then gives (99.3).
+
+Algebra gives the first identity in (99.4). Each denominator factor strictly exceeds $(g_1+g_2)(c-1)$ and $(g_1+g_2)(c-1)^2$, respectively, proving its uniform constant bound. Division by the appropriate powers of $c$ gives its limit. Finally,
+
+$$
+U_c=\frac{g_1g_2}{g_1+g_2}c^2
+-\frac{2g_1^2g_2}{(g_1+g_2)^2}c+O(1),
+$$
+
+so (99.3)–(99.4) imply (99.5) for both envelopes. All block limits, trial-space limits and testing bounds above are taken at fixed $c$.
+
+### 99.4. Both actual cut nulls and the original ordinary Petz map
+
+Delete the same remote bond in the reference and both preparation Hamiltonians, and form ordinary Petz from that cut reference and its actual retained compression, exactly as in §§91–92. The faithful compact-chart estimates (92.23) give, for every $k,j$,
+
+$$
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,
+\qquad
+\sup_{0\le T\le I}
+|\operatorname{Tr}T(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})|
+\le C\sqrt m B_m=o(1).
+\tag{99.16}
+$$
+
+Here $B_m=o(m^{-1/2})$. The second inequality uses $D(\widehat\rho_k\Vert\rho)=O(B_m^2)$, tensorization and Pinsker; it does not require $mB_m\to0$.
+
+For reported threshold $R$, run the original uncut-defined projection $T_m(R+CmB_m)$. Its two uncut costs are at most $e^{-R-CmB_m}$, so tensor Loewner comparison gives each actual cut cost at most $e^{-R}$. Equation (99.16) transfers its acceptance, or its vanishing acceptance, separately to both actual nulls. The internal cutoff shift satisfies
+$mB_m=o(\sqrt m)=o(mh_m^2)$ and is covered by (99.13) and §97's stable obstruction. Hence (99.3)–(99.5) hold for this transferred class at worst cut-null rejection. All exact cut entropy centers differ from $I$ by $o(h_m^2)$ and may replace it at this scale.
+
+This implementation retains exact support in the original defining spaces of §97. It does not assert exact support in intersections reconstructed from the cut densities; small density error alone would not imply that claim. Equal cut nulls and exact cut Schur symmetry are unnecessary. The inherited exponential collar bound permits one common logarithmic cutoff.
+
+### 99.5. Placement and attribution
+
+The addition to the pinned manuscript is the exact cancellation polynomial (99.8), its global norm control, and its exhaustion of the actual mixed null inside the original same-side supports. Sections 23–26 of the preceding volume already treat closed bracketing and geometric-mean converses; §§77–80 give exact Gram formulations and the disjoint-cap region. Those results are retained. They do not supply this direct bound where both forbidden caps overlap. Section 97 supplies $L_c$; §§95–98 already supply attainable loss $O(c)$ through other readouts. Thus (99.5) sharpens the obstruction for this specified hard construction. It gives no quadratic converse for arbitrary effects and no improved bound on the unrestricted whole-power mixture-entropy loss.
+
+The spin/Bargmann representation, Hermite completeness, squeezing, weighted scalar AM–GM, physical inverse chart, ordinary fermionic Petz formula, Schur decomposition and common-cut estimates retain their existing attribution. For squeezed spin semiclassics specifically, see Rousseva–Uribe, [arXiv:2008.04406](https://arxiv.org/html/2008.04406); neither squeezing nor its local Gaussian form is claimed as new.
+
+A bounded primary-source comparison on 10 December 2026 read Mosonyi–Szilágyi–Weiner [arXiv:2011.04645v2](https://arxiv.org/html/2011.04645v2), Frenkel–Mosonyi–Vrana–Weiner [arXiv:2503.13379v5](https://arxiv.org/html/2503.13379v5), Grootveld [arXiv:2606.27442v3](https://arxiv.org/html/2606.27442v3), and Kanazawa–Yamasaki [arXiv:2605.20776v1](https://arxiv.org/html/2605.20776v1). The first two provide the inherited comparison-operator and mean framework; the latter two concern empirical-operator tests and fixed mixed-source Stein exponents. They do not evaluate the cutoff-constrained moving family in (99.1). The recent Liu–Wang [arXiv:2611.39646](https://arxiv.org/html/2611.39646) concerns unitary-query complexity with small error, and Nuradha et al. [arXiv:2611.30038](https://arxiv.org/html/2611.30038) concerns the noncommutative minimum and binary testing. Neither supplies the exact two-zero support construction here. This establishes a distinct ordinary Theory addition relative to the checked library and sources, not a worldwide priority claim.
+
+Independent symbolic checks verify (99.4), (99.5), (99.14) and (99.15). Exact rational spin fixtures verify both same-side forbidden eigenspaces and the finite projection identities; a full four-sector exact-root diagnostic and bounded three-vector Gram quadratures supplement the analytic proof. These are research checks, not Lean/kernel verification or official acceptance. A fixed-$c$ optimal hard coefficient and boundary law, soft spectral leakage, and the unrestricted mixture coefficient remain open.
+
+## 追加锚（本行以下为增补区）

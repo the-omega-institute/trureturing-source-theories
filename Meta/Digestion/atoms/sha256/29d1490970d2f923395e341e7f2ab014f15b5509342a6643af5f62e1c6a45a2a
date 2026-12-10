@@ -1,0 +1,20 @@
+### 99.4. Both actual cut nulls and the original ordinary Petz map
+
+Delete the same remote bond in the reference and both preparation Hamiltonians, and form ordinary Petz from that cut reference and its actual retained compression, exactly as in §§91–92. The faithful compact-chart estimates (92.23) give, for every $k,j$,
+
+$$
+e^{-CB_m}\tau_j\le\widehat\tau_j\le e^{CB_m}\tau_j,
+\qquad
+\sup_{0\le T\le I}
+|\operatorname{Tr}T(\widehat\rho_k^{\otimes m}-\rho^{\otimes m})|
+\le C\sqrt m B_m=o(1).
+\tag{99.16}
+$$
+
+Here $B_m=o(m^{-1/2})$. The second inequality uses $D(\widehat\rho_k\Vert\rho)=O(B_m^2)$, tensorization and Pinsker; it does not require $mB_m\to0$.
+
+For reported threshold $R$, run the original uncut-defined projection $T_m(R+CmB_m)$. Its two uncut costs are at most $e^{-R-CmB_m}$, so tensor Loewner comparison gives each actual cut cost at most $e^{-R}$. Equation (99.16) transfers its acceptance, or its vanishing acceptance, separately to both actual nulls. The internal cutoff shift satisfies
+$mB_m=o(\sqrt m)=o(mh_m^2)$ and is covered by (99.13) and §97's stable obstruction. Hence (99.3)–(99.5) hold for this transferred class at worst cut-null rejection. All exact cut entropy centers differ from $I$ by $o(h_m^2)$ and may replace it at this scale.
+
+This implementation retains exact support in the original defining spaces of §97. It does not assert exact support in intersections reconstructed from the cut densities; small density error alone would not imply that claim. Equal cut nulls and exact cut Schur symmetry are unnecessary. The inherited exponential collar bound permits one common logarithmic cutoff.
+

@@ -1,0 +1,43 @@
+### 99.3. The physical block law, threshold bounds, and the successive limit
+
+At $R=mI-\delta\zeta mh_m^2$, use the exact $p_{C,0},q_{j,C,0}$ and cutoffs (97.1), (97.5), including every scalar, determinant and multiplicity factor. Their original null block law gives jointly
+
+$$
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\qquad
+\frac{K_j}{dh_m^2}\xrightarrow{\mathbb P}
+\alpha_j=(s_j^2-\zeta/g_j)_+.
+\tag{99.13}
+$$
+
+The exact roots give $I_j(t_j)=I-\delta g_js_j^2h_m^2+o(h_m^2)$. The count errors $O_{\mathbb P}(\sqrt m)$, ceilings and $\log(m+1)$ are negligible because $\sqrt m=o(mh_m^2)$. This uses no condition $\sqrt m h_m^4\to0$.
+
+For $U_c<\zeta<\min(A_c,B_c)$, both $\alpha_j$ are positive and
+
+$$
+S=2-\zeta\left(\frac1{A_c}+\frac1{B_c}\right)<1.
+\tag{99.14}
+$$
+
+The deterministic block argument applies uniformly on a probability-tending-to-one neighborhood of these limits: otherwise a sequence of bad blocks converging to the same parameters would contradict that argument. Acceptance is bounded by one elsewhere. Reinstating the full block probabilities proves
+$\operatorname{Tr}\rho^{\otimes m}T_m(R)\to1$. Such a $\zeta$ is therefore feasible at every fixed positive rejection level eventually. Letting $\zeta\downarrow U_c$ proves $\ell_c^+\le U_c$.
+
+The lower bound $\ell_c^-\ge L_c$ is Theorem 97.1, not a new converse. Its same-axis Blaschke exponent (97.7) satisfies
+
+$$
+E(c,c)=0,\qquad
+\partial_{R_*}E(c,c)=\frac2c
+\left[g_1^{-1}+\frac{c+1}{(c-1)g_2}\right](\zeta-L_c).
+\tag{99.15}
+$$
+
+For $\zeta<L_c$ the derivative is negative, and a fixed radius $R_*>c$ sufficiently close to $c$ yields vanishing acceptance. The positive cutoff regime is valid since $L_c<\min(A_c,B_c)$. Threshold nesting then gives (99.3).
+
+Algebra gives the first identity in (99.4). Each denominator factor strictly exceeds $(g_1+g_2)(c-1)$ and $(g_1+g_2)(c-1)^2$, respectively, proving its uniform constant bound. Division by the appropriate powers of $c$ gives its limit. Finally,
+
+$$
+U_c=\frac{g_1g_2}{g_1+g_2}c^2
+-\frac{2g_1^2g_2}{(g_1+g_2)^2}c+O(1),
+$$
+
+so (99.3)–(99.4) imply (99.5) for both envelopes. All block limits, trial-space limits and testing bounds above are taken at fixed $c$.
+
