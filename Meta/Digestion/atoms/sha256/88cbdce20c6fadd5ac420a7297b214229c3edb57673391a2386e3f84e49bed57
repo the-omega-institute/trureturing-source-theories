@@ -1,0 +1,11 @@
+## 485. Exact relaxed Gibbs negativity after all inherited weighted lower profiles
+
+Continue §§482–483, keeping IV.255/267's ordinary trace, natural logs,
+target-first transitions, occupation order $00,01,10,11$, and literal
+CAR jumps $J_w=e\otimes I$, $J_c=Z\otimes e$. This result strengthens
+§483's scalar relaxation; it imposes no simultaneous loop-phase Gram
+condition from §484. The earlier Spin(6) fixed-charge minimum in
+Reference and Control §32B, Theorem 32.4 and
+`wu-cubic-unequal-near-diagonal/rank-two-spectral-reduction.txt`
+is reused with its original normalization, not claimed as new.
+

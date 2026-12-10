@@ -1,0 +1,43 @@
+**Lemma 485.1 (all weights as one interval intersection).** Put
+$a=h_w^2$, $b=h_c^2$, $q=|h_w|+|h_c|\le1$, and $D_w,D_c\ge0$.
+The entire nonnegative-weight family (483.9) holds if and only if
+some $x\in[0,1]$ satisfies
+$$
+ \begin{aligned}
+ P_w(x)&=x^2-D_wx+a\le0,\\
+ P_c(x)&=(1-x)^2-D_c(1-x)+b\le0,\\
+ P_d(x)&=x^2-(1+a-b)x+a\le0.
+ \end{aligned} \tag{485.1}
+$$
+Here $D_j=2(1-S_j)$, where $S_j=\operatorname{Tr}(PJ_jPJ_j^*)$
+for a physical rank-two projection; $h_j=\operatorname{Tr}(PJ_jJ_j^*)-1$.
+
+*Proof.* Use $\psi_h(X)=h^2/X$ for $X>0$, $\psi_0(0)=0$, and
+$\psi_h(0)=+\infty$ for $h\ne0$. The domain
+$K_h=\{X\ge0:\sum X_j=1,\ \sum\psi_{h_j}(X_j)\le1\}$ is nonempty
+exactly when $q\le1$, by Cauchy and $X_j=|h_j|/q$ when $q>0$.
+It is compact. On it $f_j(X)=X_j+\psi_{h_j}(X_j)$ is finite and
+continuous. Consequently $E_h=f(K_h)+\mathbb R_+^2$ is closed and
+upward closed; convexity of the perspectives makes $E_h$ convex.
+Separating a point outside $E_h$ requires a nonnegative normal,
+because any negative component makes its infimum on $E_h$ equal
+to $-\infty$. Thus all (483.9) are exactly $D\in E_h$.
+For $X=(x,1-x)$ with $0<x<1$, clearing positive denominators gives
+(485.1). At $x=0$ feasibility means $a=0$, $b\le1$,
+$D_w\ge0$, $D_c\ge1+b$; at $x=1$ it means $b=0$, $a\le1$,
+$D_c\ge0$, $D_w\ge1+a$. Under the stated charge and sign hypotheses
+these are exactly (485.1)'s endpoint tests. $\square$
+
+Each monic quadratic gives a closed interval with center and
+discriminant respectively
+$$
+ (D_w/2,D_w^2-4a),\quad
+ (1-D_c/2,D_c^2-4b),\quad
+ ((1+a-b)/2,(1+a-b)^2-4a).
+$$
+Intersect these with $[0,1]$; a negative discriminant means empty.
+All endpoint comparisons reduce to $\sqrt r+\sqrt s\ge t$:
+accept if $t\le0$ or $t^2\le r+s$; otherwise accept exactly when
+$4rs\ge(t^2-r-s)^2$. Both squarings then have nonnegative sides.
+The charge-domain hypothesis must be retained at the endpoints.
+

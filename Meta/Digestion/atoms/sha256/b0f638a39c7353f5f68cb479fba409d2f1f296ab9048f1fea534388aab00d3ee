@@ -1,0 +1,39 @@
+**Proposition 485.2 (a survivor of every weighted lower profile).**
+Let $\mathcal R_W$ be precisely $\mathcal R$ of Proposition 483.1
+with (483.9) imposed for every nonnegative weight pair on every
+two-element target set. Put $N=200000000000000$. The tables
+$$
+ NW=\begin{pmatrix}
+11908&0&10&10\\
+199999991971178&11741&6&8005080\\
+8004882&166&69694271183&16299874\\
+104&88&199860587152696&69694271074
+\end{pmatrix},\qquad
+ NC=\begin{pmatrix}
+53425714888&45802&1730650&12505768\\
+0&52128288497&0&13626560\\
+199893134280338&69774687864&18537144348&11753336\\
+7666&199825955062780&3259116&87001892387
+\end{pmatrix} \tag{485.2}
+$$
+belong to $\mathcal R_W$, yet at roots $u=(2,1,1/8,1/16)$,
+exponent $3$, and root odds $(2,16)$ their formal original deficit is
+$$
+ \Delta_{\rm rel}
+ =-\frac{20776588461840173}{1047409521600000000000000}
+ <-\frac1{51000000}. \tag{485.3}
+$$
+
+*Exact certificate.* Define $q_i^j=\sum_kV^j_{ik}$ and, for each cut
+$A$, $S_j^+=\sum_{i\in A,k\notin A}V^j_{ik}$,
+$S_j^-=\sum_{i\in A,k\notin A}V^j_{ki}$,
+$D_j=S_j^++S_j^-$, $h_j=\sum_{i\in A}q_i^j-1$.
+All eight balances hold, giving $S_j^+-S_j^-=2h_j$.
+The following exact joint points have the indicated strict residual
+lower bounds, componentwise:
+
+| Cuts $A$ | Joint $x$ | $(-P_w,-P_c,-P_d)$ greater than |
+| --- | --- | --- |
+| $01,23$ | $7/100000000$ | $(7/10^{16},1/10^{11},7/10^{11})$ |
+| $02,13$ | $5729/5730$ | $(1/10^7,5/10^{12},6/10^8)$ |
+| $03,12$ | $1/2$ | $(7/10,7/10,6/25)$ |

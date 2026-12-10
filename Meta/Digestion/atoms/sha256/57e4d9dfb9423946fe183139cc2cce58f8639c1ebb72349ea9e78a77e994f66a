@@ -1,0 +1,15 @@
+**Exact evidence.** The preserved author proof, interval replay and
+direct-perspective replay, together with the independent review
+`audit_replay.py`, all support this scoped result. The two author
+replays reproduced their complete saved JSON; the review replay
+uses sealed rational inputs and imports no author checker.
+Evidence is retained in the persistent research directory
+`next-frontiers-dec10/wu-full-weighted-profile-review`:
+`sealed/witness.json` SHA-256
+`3601607f329ebe53ac041b3958ffda911806f7349e7df1c1e346d8e6420a1570`;
+`audit-output.json` SHA-256
+`73d6969f1d74536b71a5e8daad1598d9e6d754d5c73aa0717adec6c50c4142cd`.
+The exact scripts, source pins and provenance are sealed in
+`evidence.json`. No floating search is used as proof, and no
+Lean/kernel, official acceptance or physical counterexample is claimed.
+
