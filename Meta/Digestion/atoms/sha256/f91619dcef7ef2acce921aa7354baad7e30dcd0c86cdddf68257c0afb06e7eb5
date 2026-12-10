@@ -1,0 +1,41 @@
+### 86.1. The physical two-port map
+
+Branch $j$ consists of a cable of unknown length $b_j>0$ from $v_L$ to its hub and a cable of unknown length $c_j>0$ from that hub to $v_R$. Both have conductivity and density $a_j>0$. Left and right boundary tips are named and prescribed. At the hub permit a normalized load of the form (84.1), now denoted by
+
+$$
+ L(x)=\eta x+\gamma+\sum_{i=1}^k\frac{c_i x}{x+\lambda_i},
+ \qquad \eta\ge0,\quad\gamma,c_i>0,\quad
+ 0<\lambda_1<\cdots<\lambda_k,\qquad x=z^2.
+ \tag{86.1}
+$$
+
+Its finite lumped conductance/mass realizations are as in §84. In particular $L$ is rational, analytic at zero, even after substitution $x=z^2$, and $L(0)=\gamma>0$. It has no pole on the positive physical axis. A zero hub mass is allowed. Internal realizations with the same effective $L$ are identified at this stage.
+
+Set $F_d=z\coth(dz)$ and $G_d=z\operatorname{csch}(dz)$. Eliminating the hub from its two positive cable conormal blocks gives the junction contribution
+
+$$
+ aM(b,c,L)=a\begin{pmatrix}F_b&0\\0&F_c\end{pmatrix}
+ -\frac{a}{L+F_b+F_c}
+ \begin{pmatrix}G_b\\G_c\end{pmatrix}
+ \begin{pmatrix}G_b&G_c\end{pmatrix}.
+ \tag{86.2}
+$$
+
+Here and below $L$ in a response formula means $L(z^2)$. Positivity of the full cable/load form implies $M\succ0$ for $z>0$. Write
+
+$$
+ S=\sum_j a_jM(b_j,c_j,L_j),\quad
+ P=1+z^2,\quad E=z\coth(\beta z),\quad
+ C=z\operatorname{csch}(\beta z),\quad V=P+E.
+$$
+
+Two experiments injecting a unit current at one named tip at a time, recording both tip temperatures, give the full symmetric impedance matrix
+
+$$
+ T=\left[VI-C^2(VI+S)^{-1}\right]^{-1},\qquad
+ S=C^2(VI-T^{-1})^{-1}-VI.
+ \tag{86.3}
+$$
+
+The first formula follows by eliminating the junctions after the hubs. The junction matrix is $VI+S\succ0$ and $VI-T^{-1}=C^2(VI+S)^{-1}\succ0$, so the displayed inverses are legitimate. The boundary form also gives $T^{-1}\succeq PI$. Thus raw transfer equality at a shift is equivalent to $S$ equality there. Every finite set of these transformations is analytic near physical data.
+

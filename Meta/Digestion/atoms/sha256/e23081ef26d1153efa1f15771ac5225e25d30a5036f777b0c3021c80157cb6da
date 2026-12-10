@@ -1,0 +1,4 @@
+### 86.2. A fixed dimension budget gives a common finite design
+
+A full coordinate chart specifies a finite branch count, every visible load order, and which hub masses are fixed at zero or free and positive. Its coordinates are all branch weights, lengths and canonical load coefficients, with ordered distinct poles inside each load. Collisions of complete branch profiles are allowed. For a positive-mass branch the dimensions are $4+2k$ in the equal-half model and $5+2k$ in the unequal-half model; a mass fixed at zero removes one. A budget $D$ here bounds these full dimensions, including every freely varying weight. Compact restrictions may be imposed afterward. In particular this is not an intrinsic dimension count for an arbitrary constrained family whose common weight-scaling freedom has been removed.
+

@@ -1,0 +1,11 @@
+### 86.3. One weighted Dirichlet energy at the junctions
+
+The next observation changes the controlled ports. Prescribe the two junction temperatures in a fixed ratio $w=(u,v)$, where $uv\ne0$ and $u^2\ne v^2$, for example $w=(1,2)$. Record the single scalar $uI_L+vI_R$ of the required junction currents. If the original leads remain attached and their remote tips have zero applied current, eliminating those tips gives the known scalar loading
+
+$$
+ Q_w(z)=w^TS(z)w+\left(P+E-\frac{C^2}{V}\right)(u^2+v^2).
+ \tag{86.11}
+$$
+
+Indeed the tip temperatures are $(C/V)w$, so each lead contributes $E-C^2/V$ at its junction. For an isolated branch assembly with the leads removed, the known loading is just $P(u^2+v^2)$. Subtract the appropriate known term to obtain $w^TSw$. This measurement requires Dirichlet control at the junctions and is not a single scalar at the two remote tips.
+

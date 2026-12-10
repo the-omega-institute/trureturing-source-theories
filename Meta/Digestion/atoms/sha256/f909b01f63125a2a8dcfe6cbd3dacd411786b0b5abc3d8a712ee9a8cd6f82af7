@@ -1,0 +1,27 @@
+**Theorem 86.5 (A single weighted junction scalar identifies oriented profiles).** In the class of Theorem 86.1, the scalar curve $Q_w$ on any nonempty open positive band identifies exactly the same oriented grouped triples and total weights. In Theorem 86.3 the same generic $2D$ shifts also suffice if each full tip matrix is replaced by this one junction Dirichlet scalar. This asserts exact identification; no conditioning bound uniform as $u^2-v^2\to0$ is claimed.
+
+*Proof.* The lattice identity and longest-half pole classification in Theorem 86.1 are unchanged. We must separate the projected residues at that pole using their full formal series, since their leading constants alone are scalars. If only the symmetric type occurs, its residue is nonzero because $u+v\ne0$. If asymmetric types occur, their common shorter half $D$, load and hub denominator give a common nonzero residue factor. Divide by $-G_{L_0}^2/(F'_{L_0}+F'_D)$, where primes denote $Y$ derivatives at the pole. Put $r=G_D/G_{L_0}$. It has positive formal order one and a nonzero linear coefficient: $G_D$ is $z$ times a nonzero constant at $Y=\xi$, whereas $G_{L_0}$ has nonzero constant. The two orientations project to
+
+$$
+ (u+vr)^2,\qquad(v+ur)^2.
+ \tag{86.12}
+$$
+
+These polynomials are linearly independent over real constants. Their equal nonzero linear coefficients force opposite coefficients in a vanishing combination, and their different constants then force both to vanish. Evaluation at the positive-order series $r$ preserves every nonzero constant-coefficient polynomial, by looking at its lowest nonzero degree.
+
+Suppose a symmetric type shares the pole with an asymmetric type. Their hub equations imply $L_A-L_S/2=-F_D$. The left side is even in $z$, so the coefficient of $z$ on the right vanishes. Hence $q_D(\xi)=-1$. The transverse exponents must vanish, and the $Y$ exponent of $q_D$ is congruent to $N/2$ modulo $N$. Since $0<D<L_0$, this forces $D=L_0/2$. Write $t=q_D$, so $q_{L_0}=t^2$. Direct differentiation of (86.4) gives
+
+$$
+ \frac{F_D'}{F_{L_0}'}=\frac{(1+t)^2}{2t},\qquad
+ r^2=\frac{G_D^2}{G_{L_0}^2}=\frac{(1+t)^2}{t}.
+$$
+
+After division by the common nonzero factor $-G_{L_0}^2/[F_{L_0}'(1+r^2/2)]$, the three possible residues are the two polynomials (86.12) and
+
+$$
+ \frac{(u+v)^2}{2}\left(1+\frac{r^2}{2}\right).
+ \tag{86.13}
+$$
+
+Their coefficient matrix in $1,r,r^2$ has determinant $3uv(u-v)(u+v)^3/2\ne0$. Thus all signed type coefficients vanish, even in the genuine three-way collision. Longest-half peeling proves the scalar fibre theorem. Subtracting the known term in (86.11) leaves a branch sum homogeneous in weights, so the normalized pair and finite-zero graph proof of Theorem 86.3 applies to this scalar without further changes. $\square$
+
