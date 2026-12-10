@@ -1,0 +1,153 @@
+Referee verdictThe central mathematical argument is sound: the exponent  $4k+3$  is supported by a uniform positive divided-difference obstruction, and unrestricted escape of passive poles does not defeat that obstruction. The compactification of the pole parameters is the particularly important step. It handles poles escaping at arbitrary rates, rather than merely poles remaining in a prescribed compact parameter region.I do not find a counterexample to the proposed exponent from the passive-pole freedom.There are, however, two levels of assertion to distinguish:The abstract effective-load approximation and its minimax exponent.Its translation into the stated physical reading model, including the realization of the approximating loads.The first can be audited essentially completely from the supplied proof. The second uses some model-specific transfer and realization assertions that are not defined explicitly in the question. I will distinguish what is proved from what still needs those hypotheses.1. The Robin resolvent representation is correctPut  $p=s^2x$ ,  $v=\gamma _0s/2$ , and let  $L_v$  be the positive Robin–Dirichlet operator specified in the question.The positivity assertion follows from its quadratic form:
+$$\langle f,L_vf\rangle
+=\int_0^1|f'|^2\,dy+v|f(0)|^2,
+\qquad f(1)=0.$$
+Poincaré's inequality gives a positive lower spectral bound uniform for  $v\geq0$ .Let  $U_0$  be the harmonic solution. The resolvent identity gives
+$$U_p=U_0-p(L_v+p)^{-1}U_0.$$
+Integration by parts, using the Robin condition at zero and the fixed Dirichlet value at one, gives
+$$U_p'(1)-U_0'(1)=p\langle U_p,U_0\rangle.$$
+Now write  $R_v=L_v^{-1}$ . Since
+$$U_p=(I+pR_v)^{-1}U_0,$$
+the spectral theorem gives a finite positive measure  $\mu_v$  such that
+$$\langle U_p,U_0\rangle
+=\int\frac{d\mu_v(u)}{1+pu}.$$
+Consequently,
+$$\boxed{
+H_s(x)=H_s(0)+2sx
+\int\frac{d\mu_v(u)}{1+s^2xu}.
+}$$
+The sign is important: for  $s>0$ , this is an increasing function of  $x$ , as required.Infinite support is also established correctly.At  $v=0$ ,  $U_0=1$ , and the eigenfunctions are proportional to
+$$\cos((j+\tfrac12)\pi y).$$
+Their inner products with  $1$  are all nonzero. Thus the spectral measure has infinitely many distinct positive support points.For  $v$  near zero, the Robin resolvent and  $U_0$  vary continuously in operator norm and  $L^2$ , respectively. Every fixed finite moment matrix therefore remains positive definite. This is exactly the finite-order persistence needed in the argument; no uniform infinite-dimensional perturbation claim is necessary.The negative-length-displacement case is correctly separated: if  $s<0$ , then at any two fixed ordered positive shifts,
+$$H_s(x_1)-H_s(x_0)
+=2s(x_1-x_0)+O(s^2)<0$$
+for sufficiently small negative  $s$ . Monotonicity of every admissible candidate load then gives the linear obstruction.2. The divided-difference obstruction survives arbitrary pole escapeThis is the decisive part of the proof, and I find it correct.Let
+$$n=2k+2,\qquad p_j=\lambda_j^{-1},$$
+with zero padding to  $k$  factors. Set
+$$Q(x)=\prod_{j=1}^k\frac{1+p_jx}{1+p_jX}.$$
+For every admissible candidate,
+$$\deg(\ell Q^2)\leq 2k+1=n-1.$$
+This remains true when the polynomial part  $\eta x$  is present. It is important not to omit that term: the degree bound is precisely why the  $2k+2$ -nd divided difference works.Also,
+$$0<Q(x_i)\leq1.$$
+Writing  $[x_0,\ldots,x_n]$  for the divided difference,
+$$\left|[x_0,\ldots,x_n](H_sQ^2)\right|
+\leq
+E\sum_{i=0}^n
+\frac{Q(x_i)^2}{\prod_{r\ne i}|x_i-x_r|}.$$
+The constant term  $H_s(0)Q^2$  disappears because its degree is at most  $2k$ .The rational-function computation is correct. For  $a>0$ ,
+$$\frac{xQ(x)^2}{1+ax}
+=
+P(x)-\frac{Q(-1/a)^2}{a(1+ax)},$$
+where  $\deg P\leq2k$ .Furthermore,
+$$[x_0,\ldots,x_n]\frac1{1+ax}
+=
+\frac{a^n}{\prod_i(1+ax_i)}$$
+because  $n$  is even. Thus
+$$\begin{aligned}
+\left|[x_0,\ldots,x_n](H_sQ^2)\right|
+=2s\int
+\frac{
+a\displaystyle\prod_{j=1}^k
+\left(\frac{a-p_j}{1+p_jX}\right)^2
+}{
+\displaystyle\prod_{i=0}^n(1+ax_i)
+}\,d\mu_v(u),
+\end{aligned}$$
+where  $a=s^2u$ .In particular, there is no cancellation between different spectral components. The positivity is genuine, not an estimate obtained by discarding potentially cancelling terms.The crucial compactificationSet  $t_j=p_j/s^2$ . The numerator becomes
+$$2s^{4k+3}
+\int
+\frac{
+u\prod_j
+\left(\frac{u-t_j}{1+s^2Xt_j}\right)^2
+}{
+\prod_i(1+s^2ux_i)
+}\,d\mu_v(u).$$
+For  $s^2X\leq1$ ,
+$$1+s^2Xt_j\leq1+t_j.$$
+Therefore the integral is bounded below by the same expression with each factor replaced by
+$$\frac{u-t_j}{1+t_j}
+=A_ju-(1-A_j),
+\qquad A_j=\frac1{1+t_j}\in[0,1].$$
+This is the correct direction of the inequality.The compactification is particularly effective:
+$$[0,\infty]\longrightarrow[0,1],
+\qquad
+t\longmapsto\frac1{1+t}.$$
+It includes all three possibilities:Finite limiting scaled poles.Poles escaping to infinity at arbitrary rates.Zero or padded factors.For every  $A=(A_1,\ldots,A_k)\in[0,1]^k$ , the polynomial
+$$P_A(u)=\prod_j(A_ju-(1-A_j))$$
+is nonzero. This includes  $A_j=0$ , where the corresponding factor is  $-1$ .Since  $u\,d\mu_0(u)$  has infinite support,
+$$\int uP_A(u)^2\,d\mu_0(u)>0.$$
+The integral depends continuously on  $A$ , and the parameter cube is compact. Hence
+$$\boxed{
+\min_{A\in[0,1]^k}
+\int uP_A(u)^2\,d\mu_0(u)>0.
+}$$
+This is the key uniformity argument. It does not require any upper or lower bound on the original pole locations or residues.Finally, only moments through degree  $2k+1$  are needed, since
+$$\deg(uP_A^2)\leq2k+1.$$
+Their convergence from  $\mu_v$  to  $\mu_0$  is sufficient. The denominator involving the fixed shifts is uniformly bounded above.Combining these facts proves
+$$\boxed{
+E\geq c\,s^{4k+3}.
+}$$
+The constant can depend on the fixed shifts,  $k$ , and reference data, but not on the candidate pole locations or residues.I find no gap in this argument.3. Gauss–Radau construction and sharpnessThe quadrature construction is also correct.Apply Gaussian quadrature with prescribed node zero to the measure  $\mu_v$ . Equivalently, let  $P_k$  be the monic orthogonal polynomial of degree  $k$  for
+$$d\nu_v(u)=u\,d\mu_v(u).$$
+Infinite support implies that its  $k$  roots are distinct and lie in the interior of the convex hull of the positive support. Write them as  $u_1,\ldots,u_k$ .Interpolation at  $0,u_1,\ldots,u_k$ , followed by division by  $uP_k(u)$ , proves exactness through degree  $2k$ . The weights are positive: apply exactness to the square of each cardinal polynomial. This gives
+$$\int f\,d\mu_v
+=
+w_0f(0)+\sum_{j=1}^kw_jf(u_j),
+\qquad \deg f\leq2k,$$
+with every  $w_j>0$ .The required positive Gram matrices persist for small  $v$  by the moment-continuity argument already established.Now define
+$$\ell_s(x)=H_s(0)+
+2sx\left(w_0+
+\sum_{j=1}^k\frac{w_j}{1+s^2u_jx}\right).$$
+Its parameters are exactly
+$$\gamma=H_s(0),\qquad
+\eta=2sw_0,$$
+and
+$$\lambda_j=\frac1{s^2u_j},
+\qquad
+c_j=2sw_j\lambda_j.$$
+All required strict inequalities hold.For  $k=0$ , the same construction is simply the mass at zero.Uniform approximation errorThis step deserves an explicit remainder calculation.For  $y\geq0$ ,
+$$\frac1{1+y}
+=
+\sum_{r=0}^{2k}(-y)^r+
+\frac{y^{2k+1}}{1+y}.$$
+The quadrature integrates the polynomial part exactly. Since both the original measure and the quadrature measure have bounded support and finite mass, their remainder integrals differ by at most
+$$C(s^2x)^{2k+1}.$$
+The outer factor  $2sx$  therefore gives
+$$\boxed{
+|\ell_s(x)-H_s(x)|
+\leq C s^{4k+3}x^{2k+2},
+\qquad x\geq0.
+}$$
+In particular, the exponent has not been lost in passing from moment matching to an all-positive- $x$  estimate.Physical leaf realizationFor a leaf with edge conductance  $G$ , ground conductance  $g>0$ , and capacity  $C$ , its effective hub contribution is
+$$G\frac{g+Cx}{G+g+Cx}
+=
+\frac{Gg}{G+g}
++
+\frac{G^2}{\lambda}\frac{x}{x+\lambda},
+\qquad
+\lambda=\frac{G+g}{C}.$$
+Given a desired term  $c x/(x+\lambda)$ , take
+$$G=\sqrt{c\lambda},
+\qquad C=\frac{G+g}{\lambda}.$$
+The coefficient of the rational term is then exactly  $c$ . The positive constant contribution can be paid out of the hub ground. Because there are finitely many leaves and  $H_s(0)>0$ , the positive leaf grounds can be chosen sufficiently small.Thus the assertion about strictly positive leaf grounds is valid, provided the hub-ground adjustment is included. Merely adding leaf grounds without adjusting the hub ground would change the effective constant.4. All-positive-shift optimalityThe all-positive-shift construction follows from the quadrature approximation, but it is important to check the unbounded range of shifts.Let  $\psi(b,\ell;z)$  denote the symmetric physical reading. The claimed comparison is
+$$\psi(b_0-s,\ell_s;z)
+-
+\psi(b_0,\gamma_0;z).$$
+By construction,
+$$\psi(b_0-s,H_s;z)=\psi(b_0,\gamma_0;z).$$
+For  $0<z\leq1$ , the load error is bounded by
+$$C s^{4k+3}z^{4k+4}.$$
+For  $z\geq1$ , the polynomial growth is compensated by the exponential derivative bound:
+$$\left|\partial_\ell\psi\right|
+\leq C e^{-b_0z}.$$
+Consequently,
+$$\sup_{z>0}
+|\psi(b_0-s,\ell_s;z)-\psi(b_0,\gamma_0;z)|
+\leq C's^{4k+3}.$$
+The argument works because the derivative bound is asserted uniformly along the entire segment between the two positive loads, not just at the reference load.This establishes the claimed indistinguishability construction for deterministic uniform error.Indeed, two parameter points separated in length by  $s$ , whose entire data functions differ by at most  $Cs^{4k+3}$ , cannot be uniformly distinguished under deterministic error of that order. Thus no uniform length-recovery modulus with exponent strictly larger than
+$$\frac1{4k+3}$$
+can hold over the stated model.The distinction between fixed probes and adaptive probes is handled correctly: a uniform bound over all positive shifts automatically includes any finite collection of adaptive symmetric probes.5. Remaining model-dependent obligationsI would retain three explicit qualifications before accepting the entire physical theorem as stated.A. Uniform local inversion of the symmetric transfer.The proof uses
+$$|\ell(x_i)-H_s(x_i)|\leq C\epsilon$$
+at the prescribed shifts.This must be uniform over admissible candidate loads, not merely pointwise analytic invertibility at the reference parameter. In particular, the relevant inverse derivative must remain bounded in the chosen reference data ball.If this is an established property of the original transfer formula, the reduction is valid. It is not independently derivable from the formulas reproduced in the question alone.B. Uniform lead transformation.The final physical comparison requires the asserted uniform Lipschitz estimate for the known lead transformation. The exponential derivative estimate for the hub load is sufficient to handle large shifts, but it does not by itself prove that an additional transformation preserves the bound.This should be recorded as a separate lemma with its precise domain and constants.C. The antisymmetric-shift assertion.The statement that one antisymmetric shift recovers length through  $z\coth(bz)$  is plausible if the antisymmetric channel exactly eliminates the hub load. It is not needed for the sharp symmetric exponent, and I would not include it in the theorem without specifying the measurement formula and its inversion.6. Consolidated theorem assessmentClaimReferee assessmentRobin resolvent representationCorrectPositive spectral measureCorrectInfinite support at the limiting Robin conditionCorrectPersistence of required moment matricesCorrectPolynomial annihilation with  $2k+3$  shiftsCorrectRational divided-difference identityCorrectUniformity under arbitrary pole escapeCorrectUniform lower bound on the compactified familyCorrectGauss–Radau exactness through degree  $2k$ CorrectStrict positivity of quadrature parametersCorrect $O(s^{4k+3})$  global effective-load approximationCorrectPhysical realization with positive leaf groundsCorrect with the stated hub-ground adjustmentMinimax optimality under uniform symmetric data errorCorrect, conditional on the physical transfer estimatesAntisymmetric recovery assertionRequires its explicit measurement formulaFinal conclusionAbstract exponent proof passesI find no actual gap in the central  $4k+3$  argument. In particular, the strongest feature is that the lower bound is uniform over the compactified pole family, including its boundary at infinity. This is what makes arbitrary passive pole escape harmless.The matching construction is not merely a formal moment-matching heuristic: positive Gauss–Radau quadrature supplies admissible loads with exactly the required number of poles and strictly positive parameters.The resulting effective-load minimax exponent is
+$$\boxed{\alpha_{\mathrm{sharp}}=\frac1{4k+3}.}$$
+For  $k=0$ , this gives  $1/3$ , as claimed.My recommendation is to accept the abstract mathematical theorem and retain the physical theorem with two explicit dependencies: uniform local inversion of the symmetric transfer and uniform Lipschitz control of the lead transformation. Those are the remaining verification obligations, not defects in the divided-difference or quadrature proof.No priority or novelty conclusion is implied by this audit.

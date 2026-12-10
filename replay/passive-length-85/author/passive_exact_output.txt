@@ -1,0 +1,7 @@
+Exact shared divisor and symmetric two-versus-one alias verified
+Robin transport Taylor expansion and cubic coefficient verified
+k=0: positive Radau moment error 1/3; divided difference verified
+k=1: positive Radau moment error 1/1575; divided difference verified
+k=2: positive Radau moment error 1/9823275; divided difference verified
+k=3: positive Radau moment error 1/273922023375; divided difference verified
+Fixed zero central mass: odd divided-difference sign and coefficient verified

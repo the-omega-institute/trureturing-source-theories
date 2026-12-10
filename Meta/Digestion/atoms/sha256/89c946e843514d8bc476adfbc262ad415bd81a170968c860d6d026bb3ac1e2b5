@@ -1,0 +1,28 @@
+**Theorem 85.2 (Minimal deterministic exact symmetric count).** At this reference the minimal deterministic local symmetric scalar count is $N$ in (85.1), also for arbitrary deterministic adaptive shift selection. In particular, at $k=0$ allowing central mass gives three, while imposing zero central mass gives two. The alternatives in this exact-count lower bound may depend on the deterministic protocol.
+
+*Proof.* Theorem 85.1 gives sufficiency of any $N$ distinct shifts. For necessity fix $N-1$ distinct positive $x_i$, take $s>0$ small, and put
+
+$$
+ D_s(u)=\prod_{i=0}^{N-2}(1+s^2x_i u),\qquad d\nu_s(u)=D_s(u)^{-1}d\mu_v(u).
+ \tag{85.10}
+$$
+
+The required finite moment matrices converge to those of $\mu_0$. Apply to $\nu_s$ the same positive quadrature as above: degree $2k$ Radau for $\mathcal C_+$, degree $2k-1$ Gauss for $\mathcal C_0$. With nodes $u_r$ and weights $w_r$ set $W_r=w_rD_s(u_r)>0$. For $j>0$, the target slope between $x_0$ and $x_j$ is
+
+$$
+ \frac{H_s(x_j)-H_s(x_0)}{x_j-x_0}
+ =2s\int\frac{d\mu_v(u)}{(1+s^2x_0u)(1+s^2x_ju)}.
+ \tag{85.11}
+$$
+
+Relative to $\nu_s$, its integrand is $D_s(u)/[(1+s^2x_0u)(1+s^2x_ju)]$, a polynomial of degree $N-3$: $2k$ or $2k-1$, respectively. Exact quadrature makes every slope equal to that of
+
+$$
+ \widetilde L_s(x)=\gamma_s+2sx\sum_r\frac{W_r}{1+s^2xu_r}.
+ \tag{85.12}
+$$
+
+Choose its constant to match the base value at $x_0$. Since $\sum W_r$ stays bounded and $H_s(x_0)\to\gamma_0$, $\gamma_s\to\gamma_0>0$. Equation (85.12) is a positive admissible load with exactly $k$ positive poles and the permitted central mass. It matches every reference reading at length $b_0-s$. For $\mathcal C_0,k=0$ there is only one query; choose the constant $H_s(x_0)>0$ instead.
+
+For fewer or repeated queries pad the list by distinct positive shifts. Run a deterministic adaptive protocol on the exact reference transcript and freeze its finite query list. The construction supplies one different length matching that entire list. Induction makes the subsequent queries and stopping decision identical. Thus no such protocol with fewer than $N$ queries can exclude every nearby different length. This argument is deterministic and does not choose an alternative after a private random seed. $\square$
+
