@@ -1,0 +1,65 @@
+### 101.3. Exact centering, joint scores and both cut nulls
+
+Write $R=mI-\delta\zeta mh_m^2$. The exact entropy equations give
+
+$$
+\bar\gamma_{j,m}(R)=\frac{\sin^2(s_jh_m)}{h_m^2}
+-\frac\zeta{g_{j,m}}-\frac{v_{j,m}}{\delta h_m^2g_{j,m}}.
+\tag{101.17}
+$$
+
+Near $J_c$ this converges in $C^1$ in $\zeta$ to $s_j^2-\zeta/g_j$. The limiting tip derivative is $-\sum_j\nu_j/g_j<0$ by (100.14). The local zero exists uniquely and satisfies (101.3); its charges converge to $\gamma_j^*>0$ and its charge derivatives converge to $\nu_j$. Formula (101.3), rather than its leading expansion, is needed: omitted corrections can be of order $mh_m^4$, which need not be $o(\sqrt m)$ under (101.1).
+
+Under the unconditioned block marginal $p_{C,0}Z_d$, couple the actual thermal number $k$ as in (92.16)–(92.18). Exactly,
+
+$$
+\begin{gathered}
+(N_0,N_H,N_L,N_2)\sim\operatorname{Mult}_m(V,\beta,\alpha,V),\qquad
+N_H=r+d-k,\quad N_L=r+k,\\
+d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1),\\
+\ell_{1,C}-mI_1(t_{1,m})
+=-t_{1,m}(N_2+N_L-mp)+t_{1,m}k,\\
+\ell_{2,C}-mI_2(t_{2,m})=-t_{2,m}(N_2-N_0).
+\end{gathered}
+\tag{101.18}
+$$
+
+The $+t_1k$ term is tight, not an independence assumption. Set $X_{j,C}=(\ell_{j,C}-mI_j(t_{j,m}))/\sqrt m$. Contracting $\operatorname{diag}\pi-\pi\pi^{\mathsf T}$, $\pi=(V,\beta,\alpha,V)$, with rows $-t_1(0,0,1,1)$ and $-t_2(-1,0,0,1)$ gives raw single-copy covariance
+
+$$
+\begin{pmatrix}
+t_1^2(V+\alpha)(1-V-\alpha)&t_1t_2V\\
+t_1t_2V&2t_2^2V
+\end{pmatrix}.
+\qquad
+(X_{1,C},X_{2,C})\Rightarrow(X_1,X_2)\sim N(0,\Sigma),\quad
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix}.
+\tag{101.19}
+$$
+
+The simplification uses $V+\alpha=p$. Both vacuum/double sectors and the positive cross covariance are essential.
+
+At $R=\bar R_m+\sqrt m\,s$, the exact ceiling formula (100.4) has positive cutoffs with probability tending to one. With $\bar\gamma_j=\bar\gamma_{j,m}(\bar R_m)$,
+
+$$
+\begin{aligned}
+L_m\left[\frac{K_j}{dh_m^2}-\bar\gamma_j\right]
+&=L_m\left(\frac{m\delta}d-1\right)\bar\gamma_j
++\frac m d\frac{s-X_{j,C}}{g_{j,m}}+o_{\mathbb P}(1)\\
+&=\frac{s-X_{j,C}}{\delta g_j}+o_{\mathbb P}(1),\\
+L_m\eta_C&\Rightarrow A_0(s-Z),\qquad
+A_0=\frac{\nu_1/g_1+\nu_2/g_2}{\delta}>0,\qquad
+Z=q_1X_1+q_2X_2.
+\end{aligned}
+\tag{101.20}
+$$
+
+The $d$ fluctuation term is $O_{\mathbb P}(h_m^2)$, the log term is $O(\log m/\sqrt m)$, and the ceiling term is $O(m^{-1/2})$. The tip's uniform quadratic remainder multiplied by $L_m$ is $O_{\mathbb P}(L_m^{-1})$. Thus this expansion retains all larger deterministic terms while controlling the shrinking random gap.
+
+Contracting the full $\Sigma$ proves $\operatorname{Var}Z=\sigma_{\mathrm{hard},c}^2$. Equivalently the single-copy projected score is $-(q_1a+q_2b)(Q_L-p)-q_2b(Q_H-(1-p))$ for independent $Q_L\sim\operatorname{Bern}(p)$, $Q_H\sim\operatorname{Bern}(1-p)$. In particular the variance exceeds the independent-*score* formula $q_1^2Va^2+2q_2^2Vb^2$ by $2q_1q_2Vab>0$.
+
+Apply the uniform spin step outside $|L_m\eta_C|\le b_0$ on the probability-tending-to-one compact chart. The remaining accepted mass lies between zero and the probability of this strip. By (101.20), its limiting upper bound tends to zero as $b_0\downarrow0$, since $Z$ is nondegenerate Gaussian. Acceptance tends to $\Pr(Z>s)$, proving the first line of (101.5). The decreasing nesting of $T_m(R)$ brackets the threshold supremum between any two fixed displacements around $\sigma_{\mathrm{hard},c}\Phi^{-1}(\varepsilon)$, proving the second line even with finite cutoff jumps. Positivity makes the full projection maximize acceptance among $0\le T\le T_m(R)$ at that same defining threshold.
+
+The original finite-budget argument of §97 applies unchanged. For the actual cut, (100.26) gives both tensor Loewner cost comparisons and, separately for $k=1,2$,
+$\sup_{0\le T\le I}|\operatorname{Tr}T(\widehat\rho_{k,m}^{\otimes m}-\rho^{\otimes m})|\le C\sqrt m B_m=o(1)$. The internal positive shift $CmB_m$ pays both actual costs and is $o(\sqrt m)$. Monotone bracketing transfers (101.5) to that shift, then the separate null bounds transfer the same law to each actual cut null and their maximum. The same quantile argument gives the transferred supremum. This requires neither equality of the cut nulls nor $mB_m\to0$. $\square$
+

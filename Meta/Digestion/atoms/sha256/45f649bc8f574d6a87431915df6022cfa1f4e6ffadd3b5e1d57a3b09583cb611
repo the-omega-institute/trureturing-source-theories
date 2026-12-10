@@ -1,0 +1,59 @@
+### 101.2. Uniform transition in the exact finite-degree spaces
+
+Put $n=dh^2$ and take the **exact charges** $\gamma_j=K_j/n$, with integer orders $K_j$, in that chart. By §99.1 the actual two tail spaces intersect in
+
+$$
+\mathcal M_d=P\mathbb C[z]_{\le d-K},\quad
+P=\prod_j(z+\tan(s_jh))^{K_j},\quad K=K_1+K_2,
+\qquad
+\|p\|_d^2=\frac{d+1}{\pi}\int|p|^2(1+|z|^2)^{-d-2}dA.
+\tag{101.12}
+$$
+
+Indeed the rotated number-$k$ polynomial has the factors $(1+z_jz)^{d-k}(z-z_j)^k$, $z_j=-\tan(s_jh)$; tail membership is exactly vanishing to order $K_j$ at that same node. Eventually $K<d$. Let $e_{d,k}=\sqrt{\binom dk}z^k$ and $\Pi_d$ be projection onto $\mathcal M_d$.
+
+If $\eta:=\eta_{h^2}>0$ and $n\eta^2\to\infty$, the exact evaluation bound for a unit spin polynomial is $|p(hw)|^2\le\exp(np_{h^2}(w))$. Apply maximum modulus to $p(hw)e^{-nG(w)/2}/\prod_j\mathcal B_j(w)^{K_j}$, where $\operatorname{Re}G=H_\Omega[p_{h^2}]$. The node singularities are removable and the boundary modulus is at most one. Thus $|p(hw)|^2\le\exp(n[p_{h^2}+u])$. On $|w|=n^{-1/2}=o(\eta)$ use (101.11); Cauchy's coefficient bound at $|z|=d^{-1/2}$ gives, for fixed $k$,
+
+$$
+\langle e_{d,k},\Pi_de_{d,k}\rangle\le C_k e^{-c_0n\eta^2}.
+\tag{101.13}
+$$
+
+The prefactor is bounded because $d^k/\binom dk\to k!$.
+
+For $\eta<0$ put $t=|\eta|$ and suppose $nt^2\to\infty$. Use the global weight with **$\lambda=1$**,
+
+$$
+\begin{gathered}
+\phi_0=(d+2)\log(1+|z|^2)-2\log|P|,\qquad
+\phi=\phi_0+n u(z/h)\le\phi_0,\\
+\phi_{z\bar z}=\frac{d+2-d\mathbf1_{h\Omega}}{(1+|z|^2)^2}>0,\qquad
+\phi(z)=2(d+2-K)\log|z|+O(1)\quad(|z|\to\infty).
+\end{gathered}
+\tag{101.14}
+$$
+
+The source logarithms cancel exactly, and zero extension gives a global real $C^1$, locally $C^{1,1}$ weight. Its inside curvature numerator is $2$ (Laplacian numerator $8$); on the cutoff derivative support outside the hole it remains $d+2$.
+
+Choose one smooth radial $\chi$ equal to one on $|w|\le1/4$, zero for $|w|\ge1/2$, and set $q_{\rm loc}=\chi(z/(ht))e_{d,k}/P$, extended by zero. Its support misses $h\Omega$ and all nodes. The support-local weighted estimate (100.19) gives $\bar\partial F=\bar\partial q_{\rm loc}$ and
+
+$$
+\frac{d+1}{\pi}\int |F|^2e^{-\phi}dA
+\le\frac C{nt^2}\Pr_{d,k}\{|z|\ge |h|t/4\}
+\le\frac{C_k}{(nt^2)^2}.
+\tag{101.15}
+$$
+
+Here $\Pr_{d,k}$ is the exact radial spin law; its $x=|z|^2$ density is $(d+1)\binom dk x^k(1+x)^{-d-2}dx$, and $\mathbb Ex=(k+1)/(d-k)$. Markov proves the second inequality. For completeness the estimate used is $\int|F|^2e^{-\phi}\le\int|\bar\partial q_{\rm loc}|^2e^{-\phi}/\phi_{z\bar z}$. The integration-by-parts, Hahn–Banach and Riesz proof in (100.19) needs no global curvature lower bound. Convolution by a positive mollifier and local weak compactness recover it for this $C^{1,1}$ weight; on the derivative support weights and curvatures converge smoothly, staying comparable to $d$. No extra quadratic term at infinity is added.
+
+The entire function $q=q_{\rm loc}-F$ is in $L^2(e^{-\phi})$. By (101.14), circle orthogonality and Tonelli, a nonzero coefficient of degree $l$ requires convergence of $\int^\infty r^{2l-2(d+2-K)+1}dr$. This diverges for $l\ge d+1-K$, logarithmically at equality. Therefore $\deg q\le d-K$ exactly. The trial $Pq=\chi e_{d,k}-PF$ belongs to the actual space (101.12); $\phi\le\phi_0$ bounds $\|PF\|_d^2$ by (101.15). Hence
+
+$$
+1-\langle e_{d,k},\Pi_de_{d,k}\rangle
+\le C_k\big[(nt^2)^{-1}+(nt^2)^{-2}\big].
+\tag{101.16}
+$$
+
+These estimates are uniform on the compact chart for bounded $k$. For $d/m\to\delta$ and $|\eta|\ge b_0/L_m$ with fixed $b_0>0$,
+$n\eta^2\ge(\delta/2)b_0^2/h_m^2\to\infty$ and $n^{-1/2}/(b_0/L_m)=O(|h_m|/b_0)\to0$. They therefore prove a uniform step on this shrinking band: acceptance tends to zero on its positive side and to one on its negative side. The actual null number law is $e^{-\xi k}/\sum_{r=0}^de^{-\xi r}$, with tail at $k>L$ at most $e^{-\xi(L+1)}/(1-e^{-\xi})$. First truncate $k$, then exhaust this uniform tail. This proves the same statement for the actual conditional thermal acceptance. All scalings hold for either sign of $h$.
+

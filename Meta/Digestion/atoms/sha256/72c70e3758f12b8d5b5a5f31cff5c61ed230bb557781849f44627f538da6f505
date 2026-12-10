@@ -1,0 +1,71 @@
+### 101.1. Exact spherical nodes, residues and sign
+
+*Proof.* Near the positive merged planar contact of §100 use
+
+$$
+\begin{gathered}
+f(v)=B+Rv+\frac{Uv}{1-qv},\quad R,U>0,\quad0<q<1,\\
+B=-c,\quad q=1/y,\quad
+R=(y+\Delta/y)/2,\quad U=(1-q^2)(y-\Delta/y)/2,
+\quad\Delta=\gamma_1^*-\gamma_2^*,\\
+N(v)=Bv(v-q)+R(v-q)+Uv,\qquad
+D_e(v)=v(v-q)+e f(v)N(v),\qquad M_e(v)=\frac{N(v)}{D_e(v)}.
+\end{gathered}
+\tag{101.6}
+$$
+
+The divided difference $R+U/[(1-qv)(1-qu)]$ cannot vanish on the closed disk: the product in its denominator cannot be a negative real number, since each factor has argument of magnitude strictly below $\pi/2$. The same argument gives $f'\ne0$. These properties persist on a slightly larger disk and a small parameter chart. Fix $1<r<1/q$ uniformly there. The denominator $D_e$ is holomorphic on $|v|\le r$. On $|v|=r$, uniformly on a compact chart, $|efN|<|v(v-q)|$ for small $e$. Rouché gives exactly two zeros in that disk. At $e=0$ they are the simple zeros $0,q$, with $N(0)=-qR\ne0$, $N(q)=qU\ne0$. Real IFT supplies two distinct simple real roots $v_1,v_2$ inside the unit disk; $N(v_j)f'(v_j)\ne0$. Thus these, and only these, give genuine poles in the domain. Clearing $1-qv$ can give a quartic equation; any other zeros lie outside $|v|\le r$.
+
+Prescribe the two nodes and residues by the square real map
+
+$$
+(B,R,U,q)\longmapsto
+\left(f(v_1),f(v_2),
+\frac{N(v_1)f'(v_1)}{D_e'(v_1)},
+\frac{N(v_2)f'(v_2)}{D_e'(v_2)}\right).
+\tag{101.7}
+$$
+
+At $e=0$ it has an explicit smooth right inverse: for nodes $x_1<x_2$, let $\ell=x_2-x_1$, apply §100.1's scalar inverse to charges $\gamma_j/\ell^2$ at nodes $0,1$, then multiply the resulting map by $\ell$ and translate by $x_1$. Values scale by $\ell$, residues by $\ell^2$. Differentiating this right inverse proves that the square Jacobian is invertible. Parametric IFT therefore gives the unique nearby map for every small $e$ and nearby prescribed $(\omega_1,\omega_2,\gamma_1,\gamma_2)$, smoothly and uniformly on a compact chart. Define $\Omega=f(\mathbb D)$ and $\eta_e=f(1)$.
+
+On the unit circle $M_e(v)=\overline{f(v)}/(1+e|f(v)|^2)$. Hence $S_e=M_e\circ f^{-1}$ is meromorphic on $\Omega$, with precisely the prescribed nodes and residues. Write $a_e(w)=(1+e|w|^2)^{-2}$. Cauchy–Green and residues give
+
+$$
+\partial_w p_e=\frac{\bar w}{1+e|w|^2},\qquad
+\int_\Omega H a_e\,dA
+=\frac1{2i}\int_{\partial\Omega}HS_e\,dw
+=\pi\sum_j\gamma_jH(\omega_j).
+\tag{101.8}
+$$
+
+This holds first for analytic $H$ across the closure and then for all harmonic extensions of continuous boundary data: approximate their disk boundary values uniformly by trigonometric polynomials and transport their harmonic extensions through $f^{-1}$. Taking real and imaginary parts gives the rule for the approximants, and uniform convergence gives the claim. In particular $\pi^{-1}\int_\Omega a_e=\gamma_1+\gamma_2$. For exact spin charges $\gamma_j=K_j/(dh^2)$, the normalized spherical area is
+
+$$
+\frac1\pi\int_{h\Omega}\frac{dA(z)}{(1+|z|^2)^2}
+=h^2\sum_j\gamma_j=\frac{K_1+K_2}{d}<1.
+\tag{101.9}
+$$
+
+This fixes the residue and capacity normalization, including the factors $\pi,h^2,d$.
+
+Let $H_\Omega[p_e]$ be harmonic extension and $\mathcal B_j$ the transported disk Blaschke factors with zeros $\omega_j$. Define
+
+$$
+u=H_\Omega[p_e]-p_e+2\sum_j\gamma_j\log|\mathcal B_j|,
+\qquad \Delta u=-4a_e+4\pi\sum_j\gamma_j\delta_{\omega_j}.
+\tag{101.10}
+$$
+
+Here $u=0$ on the boundary. Green's identity with harmonic extensions of arbitrary continuous boundary data, using (101.8) and the source terms, gives $\int_{\partial\Omega}H\partial_nu=0$, hence $\partial_nu=0$ pointwise. Thus $\nabla u=0$ there. Equivalently $\partial_wu+\partial_wp_e-S_e$ is holomorphic with zero boundary data, so it vanishes: there is no omitted holomorphic term.
+
+At $e=0$, §100.1 proves $u<0$ off the nodes. This sign persists uniformly: on a compact core away from nodes and boundary it follows by smooth dependence; near node $j$ the expression is $2\gamma_j\log|w-\omega_j|$ plus a uniformly bounded smooth part, with $\gamma_j$ bounded below. In a source-free boundary collar all derivatives through order three are uniform. Differentiating $\nabla u=0$ tangentially annihilates the tangent column of its Hessian, so its trace yields $\partial_{nn}u=-4a_e$. Consequently
+
+$$
+u(\zeta-t n(\zeta))=-2a_e(\zeta)t^2+O(t^3),\qquad t\downarrow0,
+\tag{101.11}
+$$
+
+uniformly in the chart. This is negative on a uniform interior collar, completing the sign proof. Extend $u$ by zero outside $\Omega$; the matching value and gradient introduce no interface measure, and the extension is locally $C^{1,1}$ away from the sources.
+
+All nonconstant Taylor coefficients of $f$ are positive, so its unique rightmost point is $\eta_e=f(1)$, with outward normal $+1$. The compact family has a uniform tubular radius. If $\eta_e>0$ tends to zero, the origin is at interior normal distance $\eta_e$ and $u\le-c_0\eta_e^2$ on every disk about zero of radius $o(\eta_e)$. If $\eta_e<0$, the disk $|w|<|\eta_e|/2$ misses the entire domain, since $\operatorname{Re}w\le\eta_e$ on $\overline\Omega$. No convexity assumption is used.
+
