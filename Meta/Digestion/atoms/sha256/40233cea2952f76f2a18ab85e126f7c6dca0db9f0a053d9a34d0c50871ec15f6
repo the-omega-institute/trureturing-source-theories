@@ -1,0 +1,113 @@
+### 1132.3. Cleared determinant and the exact rational witness
+
+All expressions in this paragraph are polynomials over $\mathbb Q[r,g,v]$, with $u=1-v$. Write $Q=raP$ and define
+
+$$
+\begin{gathered}
+A=a[(1-g)(r+g)-2r\alpha\beta]+2\beta r^2v,\\
+B_0=a[(1-g)(r-g)-2r\alpha\beta]+2\beta r^2v,\quad
+C=2ra\alpha\beta,\quad E_0=2\beta r^2v,\quad J=AB_0-C^2,\\
+L_w=E_0[B_0\alpha^2u^2+A\beta^2v^2-2C\alpha\beta uv]+Js/2,\\
+L_R=E_0a^2[B_0\alpha^2+A\beta^2-2C\alpha\beta]+Jg^2s/2,\\
+c_x=\beta(a-gv),\quad c_z=\alpha(gu-a),\quad c_y=a\alpha\beta(v-u),\\
+L_\times=\tfrac s2[Ac_x^2+B_0c_z^2+2Cc_xc_z]+E_0c_y^2,\\
+N=adE_0J+4radL_w-2ra^2L_R-8r^2a^2L_\times.
+\end{gathered}
+\tag{1132.10}
+$$
+
+The three-dimensional rank-two determinant identity is
+
+$$
+\det(P+tww^T+qR_sR_s^T)=\det P+t\,w^T\operatorname{adj}(P)w
++q\,R_s^T\operatorname{adj}(P)R_s+tq(w\times R_s)^TP(w\times R_s).
+$$
+
+It follows by multilinearity in columns, or by the determinant lemma followed by the two-dimensional Gram determinant identity. Substituting $t=4/a$, $q=-2/d$ gives $\det M_s=N/(r^3a^4d)$. Exact polynomial division gives
+
+$$
+N=rva^2H,\quad \deg_{r,g,v}H=(9,6,4),\qquad
+\det M_s=\frac{vH}{r^2a^2d}.
+\tag{1132.11}
+$$
+
+The portable replay below independently obtains $H$ from the direct determinant of the original four-coordinate matrix. It also checks (1132.8) and (1132.10), rather than assuming the rank-two formula to construct the determinant.
+
+The physical logarithmic mean lies in the arithmetic box
+
+$$
+\sqrt{\alpha\beta}\le m\le\frac{1+4\sqrt{\alpha\beta}}6.
+\tag{1132.12}
+$$
+
+For a proof, put $q=\Lambda/2$, $G_0=\sqrt{\alpha\beta}$. Then $m=G_0\sinh(q)/q$ and $1/2=G_0\cosh(q)$. The lower bound is $\sinh q\ge q$. The upper bound is equivalent to
+
+$$
+\cosh q+2-3\sinh(q)/q
+=\sum_{n\ge2}\frac{(2n-2)q^{2n}}{(2n+1)!}\ge0.
+$$
+
+Set $z=r/(1+\sqrt{1-r^2})\in(0,1)$. The entire interval (1132.12) is parametrized by
+
+$$
+r=\frac{2z}{1+z^2},\quad
+m=\frac{1-z^2+(2/3)tz^2}{2(1+z^2)},\quad
+g=\frac{2z^2(1-t/3)}{1+z^2},\quad 0\le t\le1.
+$$
+
+Clearing denominators in $H$ gives the exact identity
+
+$$
+(1+z^2)^9H(r(z),g(z,t),v)=z^4\Pi(z,t,v),\qquad
+\deg\Pi=(14,6,4).
+\tag{1132.13}
+$$
+
+Let $B_i^n(t)=\binom ni t^i(1-t)^{n-i}$. The finite certificate is
+
+$$
+\Pi=\sum_{i=0}^{14}\sum_{j=0}^6\sum_{k=0}^4c_{ijk}B_i^{14}(z)B_j^6(t)B_k^4(v),
+\qquad c_{ijk}\ge0,\quad\min_{j,k}c_{0jk}=\frac89.
+\tag{1132.14}
+$$
+
+All 525 rational numbers are specified without external data by (1132.10)–(1132.13) and the coefficient formula
+
+$$
+c_{ijk}=\sum_{a_0\le i,b_0\le j,c_0\le k}
+[z^{a_0}t^{b_0}v^{c_0}]\Pi\,
+\frac{\binom i{a_0}}{\binom{14}{a_0}}
+\frac{\binom j{b_0}}{\binom6{b_0}}
+\frac{\binom k{c_0}}{\binom4{c_0}}.
+$$
+
+The replay checks every sign and reconstructs every monomial coefficient from the resulting Bernstein expansion. Its canonical rational table has SHA-256 `39df4c376c1869e0130aa777183e86f12957a56ecf3aafdfda4993241e9724c9`. The first row is also independently identified by
+
+$$
+\Pi(0,t,v)=1-t^2/9+v(5-2t/3+t^2/9).
+$$
+
+Nonnegativity and the Bernstein partition of unity imply
+
+$$
+\Pi(z,t,v)\ge\frac89(1-z)^{14}>0\quad(0<z<1,\ 0\le t,v\le1).
+\tag{1132.15}
+$$
+
+Thus $H>0$. For $v>0$, (1132.11) and the rank-one necessity and sufficiency proved above give $M_s>0$. More explicitly, the right side of (1132.9) minus its left side equals
+
+$$
+\frac{d\det M_s}{\det B}=\frac{vH}{r^2a^2\det B}>0.
+$$
+
+Together with (1132.7), this proves positivity of the full complex gap at every nonforward orientation, including the reverse endpoint.
+
+At $v=0$ the original matrix itself, without a singular coordinate rescaling, is exactly
+
+$$
+\mathcal M=\operatorname{diag}(b_++2\alpha,0,0,b_--2\beta).
+\tag{1132.16}
+$$
+
+The first outside entry is positive. For the last, $b_--2\beta=4m(m-\beta)/r-2\beta$ is increasing on (1132.12) and at $m=G_0$ equals $2\beta(1-2G_0)/r>0$. Hence exactly two complex coordinate directions saturate. In original retained coordinates the balanced limit at $r=0$ is $\operatorname{diag}(2,0,0,0)$. Homogeneity restores arbitrary balanced $x=y>0$. Finally the exact tracial identity (1128.17) says $q_{1/2,1/2}(D)=q_p(D)$ for every Hermitian $D$; its balanced budget proves the scalar assertion, including the identity and imaginary off-diagonal directions.
+

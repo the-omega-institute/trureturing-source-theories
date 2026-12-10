@@ -1,0 +1,76 @@
+### 1132.2. The original complex gap and the positive-base reduction
+
+*Proof of Theorem 1132.1.* We first recall the exact matrix being certified, so that the normalization and the complex coordinates are explicit. Normalize $x+y=1$ and use the ordered eigenbasis $(+,-)$ of $p$. With $z=(Z_{++},Z_{+-},Z_{-+},Z_{--})^T$, set
+
+$$
+\begin{gathered}
+h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+f_+=\frac{\alpha\sqrt x+\beta\sqrt y}{\sqrt x+\sqrt y},\quad
+f_-=\frac{\beta\sqrt x+\alpha\sqrt y}{\sqrt x+\sqrt y},\quad d=a^2+\gamma s,\\
+R=(a\alpha,\theta(f_+-n_+),\theta(f_--n_-),a\beta)^T,\\
+S=\begin{pmatrix}\alpha\beta&0&0&-\alpha\beta\\0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta\end{pmatrix},\\
+F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\qquad G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T.
+\end{gathered}
+$$
+
+The exact gap, with no discarded coordinates, is (1129.7):
+
+$$
+\begin{aligned}
+\mathcal M={}&\operatorname{diag}(b_++\delta,xb_++yb_-+\delta,xb_-+yb_++\delta,b_-+\delta)\\
+&+\frac4a(xFF^T+yGG^T)-4h(S+RR^T/d).
+\end{aligned}
+\tag{1132.6}
+$$
+
+For clarity, the source inverse in (1132.2), after the retained trace constraint, is $\Omega_0=hS$. Completing the independent complex $s_0$ square leaves its scalar cost $d/h$ and residual vector $R$. The source dual is thus $4h(S+RR^T/d)$. The independent $w,w'$ duals leave the positive slack $4(xFF^T+yGG^T)/a$ from the $4pEp/a$ budget. This explains the pairing factor four and the original order of the two environmental eigenvalues. For $z=z_R+iz_I$, the real symmetric matrix satisfies $z^*\mathcal Mz=z_R^T\mathcal Mz_R+z_I^T\mathcal Mz_I$.
+
+At $x=y=1/2$, exactly $h=1/2$, $n_+=n_-=m$, and $f_+=f_-=1/2$. Put
+
+$$
+g=1-2m,\qquad b_+=(1-g)(r+g)/r,\qquad b_-=(1-g)(r-g)/r.
+$$
+
+Thus $\gamma=g$ depends on $r$; it is not a free physical parameter. The gap commutes with exchange of its two cross coordinates. On their antisymmetric vector it has eigenvalue
+
+$$
+\lambda_a=\delta+2r^2s/a.
+\tag{1132.7}
+$$
+
+On the orthonormal ordered slice $(++, (+- + -+)/\sqrt2, --)$ it is
+
+$$
+\begin{gathered}
+M_s=P+\frac4a ww^T-\frac2d R_sR_s^T,\qquad d=a^2+gs,\\
+P=\begin{pmatrix}b_++\delta-2\alpha\beta&0&2\alpha\beta\\0&\delta&0\\2\alpha\beta&0&b_-+\delta-2\alpha\beta\end{pmatrix},\\
+w=(\alpha u,\sqrt{s/2},\beta v)^T,\qquad R_s=(a\alpha,g\sqrt{s/2},a\beta)^T.
+\end{gathered}
+\tag{1132.8}
+$$
+
+The mean inequalities proved below imply $0\le g\le G=1-\sqrt{1-r^2}<r^2$. The outside block of $P-\delta I$ is $\operatorname{diag}(b_+,b_-)-2\alpha\beta(1,-1)(1,-1)^T$. Its determinant is
+
+$$
+b_+b_--2\alpha\beta(b_++b_-)=(1-g)f(g),\qquad
+f(g)=r^2-g-\frac{g^2(1-g)}{r^2}.
+$$
+
+Both $b_\pm>0$. On $[0,G]$, $f'(g)=-1+(3g^2-2g)/r^2<0$, because $3g^2-2g\le g<r^2$. Since $r^2=G(2-G)$,
+
+$$
+f(G)=\frac{G(1-G)^2}{2-G}>0.
+$$
+
+The outside block is positive definite: conjugating its rank-one subtraction by $\operatorname{diag}(\sqrt{b_+},\sqrt{b_-})^{-1}$ leaves $I-tt^T$, whose only nonunit eigenvalue is its positive determinant. Consequently $P>0$ whenever $v>0$, because $\delta>0$. Set $B=P+4ww^T/a>0$.
+
+The rank-one criterion is necessary and sufficient. Indeed, congruence by $B^{-1/2}$ sends $M_s$ to $I-2qq^T/d$, $q=B^{-1/2}R_s$. Its eigenvalues are $1,1,1-2\|q\|^2/d$. Hence $M_s\succeq0$ if and only if $2R_s^TB^{-1}R_s\le d$, and $M_s>0$ if and only if the inequality is strict. Sherman–Morrison makes that last inequality exactly
+
+$$
+2R_s^TP^{-1}R_s-
+\frac{(8/a)(R_s^TP^{-1}w)^2}{1+(4/a)w^TP^{-1}w}<d.
+\tag{1132.9}
+$$
+
+It remains to prove this scalar inequality. A determinant suffices here precisely because the positive matrix has only one downdate direction.
+

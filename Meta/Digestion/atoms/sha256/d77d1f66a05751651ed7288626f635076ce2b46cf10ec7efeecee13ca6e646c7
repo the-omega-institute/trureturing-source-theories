@@ -1,0 +1,54 @@
+### 1132.1. Setting, exact antecedents and statement
+
+For positive numbers define the logarithmic mean by
+
+$$
+m(x,y)=\int_0^1x^t y^{1-t}\,dt.
+$$
+
+Write a faithful qubit, initially in real gauge, as
+
+$$
+p=\frac12\begin{pmatrix}1+r\cos\omega&r\sin\omega\\r\sin\omega&1-r\cos\omega\end{pmatrix},\quad
+0<r<1,\quad 0\le\omega\le\pi.
+$$
+
+Put $\alpha=(1+r)/2$, $\beta=(1-r)/2$, $\Lambda=\log(\alpha/\beta)$, $m=m(\alpha,\beta)=r/\Lambda$, $u=\cos^2(\omega/2)$, $v=\sin^2(\omega/2)$, $\theta=\sin\omega/2$, $s=uv=\theta^2$, and $a=\alpha u+\beta v=p_{00}$. If $E=|0\rangle\langle0|$ and $P_\pm$ are the spectral projections of $p$, use exactly the weight of (1129.3), equivalently (1130.4):
+
+$$
+\begin{gathered}
+b_+=\frac{4(\alpha-m)}{\Lambda},\qquad b_-=\frac{4(m-\beta)}{\Lambda},\qquad
+\delta=\frac{2\beta rv}{a},\\
+\mathcal A_p=\frac{4pEp}{a}+b_+P_++b_-P_-+\delta I,
+\qquad \operatorname{Tr}\mathcal A_p=K(r)=4(\alpha+m).
+\end{gathered}
+\tag{1132.1}
+$$
+
+This weight is positive. The trace identity follows from $b_++b_-=4m$ and $r^2uv=a(1-a)-\alpha\beta$. At $r=0$ its continuous expression in the original retained basis is $\mathcal A_{I/2}=\operatorname{diag}(3,1)$ and $K(0)=4$.
+
+Here $q_p$ is the scalar squared dual (1128.9), including all Hermitian test coordinates. For precision, with $B_p=\mathrm D\log_p$, it is the squared dual of $\operatorname{Tr}DN_p(A,s_0,w)$ for the real positive quadratic cost
+
+$$
+\begin{gathered}
+\lambda_p(A,s_0,w)=\tfrac12\operatorname{Tr}AB_p(A)-s_0A_{00}+\tfrac a2s_0^2+a|w|^2,\\
+N_p(A,s_0,w)=A-\begin{pmatrix}as_0&cs_0/2+a\bar w\\cs_0/2+aw&2c\operatorname{Re}w\end{pmatrix},
+\quad A=A^*,\quad\operatorname{Tr}A=0,\quad s_0\in\mathbb R,\quad w\in\mathbb C,
+\end{gathered}
+$$
+
+where $c=p_{01}$. The pair quantity $q_{xy}$ is the squared dual of $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$ for the full complex cost and residual (1128.10). Explicitly, for traceless complex $X=\left(\begin{smallmatrix}h_0&z_0\\q_0&-h_0\end{smallmatrix}\right)$ and independent $s_0,w,w'\in\mathbb C$, define
+
+$$
+\begin{gathered}
+\mathcal B_{xy}(X)=\sum_{i,l}\frac{P_iXP_l}{m(p_ix,p_ly)},\qquad
+f_x=\frac{\sqrt x}{\sqrt x+\sqrt y},\quad f_y=1-f_x,\\
+L_{xy}=\operatorname{Tr}X^*\mathcal B_{xy}(X)-\frac{2\operatorname{Re}(\bar h_0s_0)}{m(x,y)}
++\frac{a|s_0|^2}{m(x,y)}+\frac{a|w|^2}{x}+\frac{a|w'|^2}{y},\\
+M_{xy}=X-\begin{pmatrix}as_0&cf_ys_0+a\sqrt{x/y}\,w'\\cf_xs_0+a\sqrt{y/x}\,w&c(\sqrt{y/x}\,w+\sqrt{x/y}\,w')\end{pmatrix}.
+\end{gathered}
+\tag{1132.2}
+$$
+
+The supremum of the squared pairing divided by $L_{xy}$ is $q_{xy}(Z)$. In physical coordinates $w=W_{jk}$ and $w'=\overline{W_{kj}}$ are independent. Neither $X$ nor $Z$ is restricted to be Hermitian.
+

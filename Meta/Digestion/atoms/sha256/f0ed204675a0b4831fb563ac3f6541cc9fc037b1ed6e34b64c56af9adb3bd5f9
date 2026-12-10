@@ -1,0 +1,56 @@
+### 1132.4. Uniform balanced margin and the adjacent strip
+
+We give positive compact constants to justify the ratio extension at the degenerate forward point. Since $g\le r^2$ and $r^2s=a(1-a)-\alpha\beta$, we have $d\le a-\alpha\beta\le1$ and $a\le1$. Equations (1132.11), (1132.13) and (1132.15) imply
+
+$$
+\det M_s\ge\frac{v z^2(1-z)^{14}}{576}.
+$$
+
+Indeed $r^2=4z^2/(1+z^2)^2$ and $(1+z^2)^7\le128$. Also $P\preceq4I$: $b_\pm\le4m\le2$ and $\delta\le2$. The identity $\|w\|^2=a^2+r^2s/2\le a$ yields $0<M_s\preceq B\preceq8I$ for $v>0$. Therefore its least eigenvalue is at least $\det(M_s)/64$. The antisymmetric eigenvalue satisfies $\lambda_a\ge\delta\ge2\beta rv$.
+
+For $I=[r_0,r_1]$, write $\beta_0=(1-r_1)/2$ and $z_i=z(r_i)$, and set
+
+$$
+c_{\rm bal}=\min\left\{2\beta_0r_0,\frac{z_0^2(1-z_1)^{14}}{36864}\right\}>0.
+$$
+
+Continuity at $v=0$ gives, at every orientation,
+
+$$
+\mathcal M(r,\omega,0)\succeq c_{\rm bal}v I_4\qquad(r\in I).
+\tag{1132.17}
+$$
+
+Invoke precisely Theorem 1130.1: for some $e_F\in(0,1]$ and $c_F>0$, uniformly for $r\in I$ and every real ratio $\eta$,
+
+$$
+\mathcal M(r,\kappa,\eta)\succeq c_F[\kappa^2+\min\{\eta^2,1\}]I_4\quad(|\kappa|\le e_F).
+$$
+
+Here $\kappa=\tan(\omega/2)$. Put $v_F=e_F^2/(1+e_F^2)$. The entries of (1132.6) are analytic near $I\times[0,\pi]\times[-1,1]$: the logarithmic-mean coincidences are removable, $a\ge\beta_0$ and $d\ge a^2$. Thus the explicitly defined number
+
+$$
+L_I=1+\sup_{r\in I,\,0\le\omega\le\pi,\,|\eta|\le1}
+\|\partial_\eta\mathcal M(r,\omega,\eta)\|
+$$
+
+is finite. Choose
+
+$$
+\varepsilon_I=\min\{1,c_{\rm bal}v_F/(2L_I)\},\qquad
+c_I=\min\{c_F,c_{\rm bal}v_F/4\}.
+\tag{1132.18}
+$$
+
+If $v\le v_F$, then $\kappa\le e_F$ and $\kappa^2\ge v$, so the forward theorem proves (1132.4). If $v\ge v_F$, (1132.17) and integration of the derivative give
+
+$$
+\mathcal M(r,\omega,\eta)\succeq(c_{\rm bal}v-L_I|\eta|)I_4
+\succeq\tfrac12c_{\rm bal}v I_4
+\succeq\tfrac12c_{\rm bal}v_F I_4.
+$$
+
+Since $v+\eta^2\le2$, this also gives (1132.4) with (1132.18). In particular, the forward degeneracy is handled by its proved joint angular-ratio estimate, not by a bare continuity assertion at a singular matrix.
+
+For $0\le r\le R<1$, use the small-radius all-ratio result of Theorem 1131.1(ii). Choose its $r_*>0$. If $R>r_*$, combine it with (1132.18) on $[r_*/2,R]$. If $R\le r_*$, it already supplies the whole positive-radius interval. At $r=0$, in original retained coordinates the exact gap is $\operatorname{diag}(3-2h,1-2h,1-2h,1-2h)\succeq0$ for every ratio. This proves the assertion with $\varepsilon(R)>0$.
+

@@ -1,0 +1,70 @@
+### 1132.5. Full physical assembly, original marginals and phase
+
+For a fixed environmental eigenbasis and a single full Hermitian contraction $T$, Proposition 1128.2 gives exactly
+
+$$
+Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)
++\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk}),\qquad\bar T=\sum_j\tau_jT_{jj}.
+$$
+
+All pairs are balanced if $\tau=I_n/n$. If its spectral log-diameter is at most $\varepsilon_I$, every pair has $|\log(\tau_j/\tau_k)|\le\varepsilon_I$. In either case the proved scalar and pair budgets give
+
+$$
+Q_{p,\tau}(T)\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}
+=\operatorname{Tr}(\mathcal A_p\otimes\tau)T^2\le\operatorname{Tr}\mathcal A_p=K(r).
+$$
+
+Only the nonnegative centering term $q_p(\bar T)$ has been dropped. No separate optimization of different blocks of $T$ occurs. The corresponding Riesz assembly uses scalar vectors at $T_{jj}-\bar T$ and independent complex pair vectors at $T_{jk}$; it places $X,X^*$ in $H_{jk},H_{kj}$, $s_0,\bar s_0$ in $S_{jk},S_{kj}$, and $w,\overline{w'}$ in $W_{jk},W_{kj}$. Every source pair has retained trace zero and all scalar vectors have weighted mean zero. Consequently $\operatorname{Tr}_EH=\operatorname{Tr}_BH=0$ in the reduced gauge, $S$ is Hermitian traceless, and $W$ is arbitrary complex traceless. Trace duality proves (1132.5). For $n=1$ the reduced tangent space is zero and $Q=0$.
+
+We spell out the physical interpretation to distinguish the two original marginals from marginals of the return. For general Hermitian traceless $S,D$, complex traceless $W$, and $H=H^*$ with $\operatorname{Tr}_EH=0$, $\operatorname{Tr}_BH=D$, let
+
+$$
+\begin{gathered}
+C_\epsilon=\frac{\epsilon^2(S-D)}{1+\epsilon^2},\quad
+\rho_{\epsilon,t}=p\otimes\tau+t(H+p\otimes C_\epsilon),\\
+\sigma_{\epsilon,t}=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2(\tau+tS)&\epsilon tW^*\\\epsilon tW&\tau+tD\end{pmatrix},\qquad
+Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2}.
+\end{gathered}
+\tag{1132.19}
+$$
+
+For small $|t|$ these are faithful density matrices, uniformly in $\epsilon>0$, by the positive Schur complement $\tau+tS-t^2W^*(\tau+tD)^{-1}W$ and a positive neighborhood of $p\otimes\tau$. Direct partial traces give
+
+$$
+\operatorname{Tr}_E\rho_{\epsilon,t}=p,\quad
+\operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_{\epsilon,t}=\operatorname{Tr}_B\sigma_{\epsilon,t}
+=\tau+t(D+C_\epsilon).
+\tag{1132.20}
+$$
+
+In particular the environmental identity holds entry by entry, including off-diagonal entries; it uses the full $C_\epsilon$. The retained identity uses $\operatorname{Tr}W=\operatorname{Tr}S=\operatorname{Tr}D=0$.
+
+For completeness the physical cost and residual are exactly (1128.3). With $R_0=p\otimes\tau$, $B_{R_0}=\mathrm D\log_{R_0}$, $T_0=\sqrt\tau$, $U_0=\mathrm D\sqrt\tau(S)$, $V_0=\mathrm D\sqrt\tau(D)$, and $b=1-a$, they are
+
+$$
+\begin{aligned}
+L_{\rm phys}={}&\tfrac12\operatorname{Tr}HB_{R_0}(H)-\operatorname{Tr}H_{00}B_\tau(S)
+-\operatorname{Tr}H_{11}B_\tau(D)\\
+&+\tfrac a2\operatorname{Tr}SB_\tau(S)+\tfrac b2\operatorname{Tr}DB_\tau(D)
++a\operatorname{Tr}W^*\tau^{-1}W,\\
+F_{00}={}&aS,\quad F_{01}=c(U_0T_0+T_0V_0)+aT_0W^*T_0^{-1},\quad F_{10}=F_{01}^*,\\
+F_{11}={}&bD+c(T_0^{-1}WT_0+T_0W^*T_0^{-1}),\qquad M_{\rm phys}=H-F.
+\end{aligned}
+\tag{1132.21}
+$$
+
+The gauge $(H,S,D,W)\mapsto(H-p\otimes D,S-D,0,W)$ preserves these quantities, by $B_{R_0}(p\otimes D)=I\otimes B_\tau(D)$ and the Sylvester identity for $\mathrm D\sqrt\tau$. Thus the reduced assembly restores all the original constraints.
+
+Let $Y$ be the actual ordinary Petz return of (1128.1), and $\Delta=D(\rho\Vert\sigma)-D(p\Vert Q_\epsilon)$. Theorem 1128.1, for each fixed faithful datum and tangent, gives along $\epsilon=t^4$
+
+$$
+\Delta_{t^4,t}=t^2L_{\rm phys}+o(t^2),\qquad
+\rho_{t^4,t}-Y_{t^4,t}=tM_{\rm phys}+o(t).
+$$
+
+When $L_{\rm phys}>0$, (1132.5) bounds the limiting actual finite ratio by $K(r)$. If $L_{\rm phys}=0$, the inherited exact characterization is $H=p\otimes D$, $S=D$, $W=0$, and the finite paths are products with identical environmental state, zero loss and zero residual.
+
+Finally let $U_\phi=\operatorname{diag}(e^{i\phi},1)$. Set $p'=U_\phi pU_\phi^*$, $H'=(U_\phi\otimes I)H(U_\phi^*\otimes I)$, and $W'=e^{-i\phi}W$, leaving $S,D,\tau$ fixed. Then both $\rho$ and $\sigma$ in (1132.19) are conjugated by $U_\phi\otimes I$, since $U_\phi$ commutes with $Q_\epsilon$. Their ordinary Petz return is conjugated by the same unitary. Both original partial-trace identities, the loss, trace norm and tangent cost are preserved, and $\mathcal A_{p'}=U_\phi\mathcal A_pU_\phi^*$. This proves every phase assertion. $\square$
+

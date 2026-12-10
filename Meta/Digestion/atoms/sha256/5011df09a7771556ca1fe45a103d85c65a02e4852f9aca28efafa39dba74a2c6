@@ -1,0 +1,6 @@
+# Ordinary Petz marginal noise and boundary testing — Continuation XXI
+
+This volume continues [Continuation XX, §§1128–1131](https://github.com/the-omega-institute/trureturing-source-theories/blob/cbe2a04d7d6b62ec9aeb1501d934044c3a275fe6/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md). It supplies an exact balanced-pair certificate for the adaptive operator weight and a neighborhood of balanced environmental ratios at every compact faithful retained spectrum. The preceding volume remains unchanged.
+
+The manuscript is an append-only reference input for `generic-v1` digestion. Its existing text, claim numbers and source identity are to remain fixed after publication; subsequent corrections and extensions belong after its terminal append anchor. These are ordinary mathematical proofs, with a finite exact polynomial certificate. No Lean kernel verification or frozen status is asserted. Traces are ordinary, logarithms natural, and trace norms unhalved.
+
