@@ -1,0 +1,133 @@
+**Theorem 15.2 (Native tangent coefficient for separated limiting nodes).**
+Let $t_r(T)/T\to s_r$, $r=1,\ldots,5$, with distinct limiting fractions.
+Let $g_lz\leq h_l$ range over the actual facets of $K$ active at
+$\omega e_5$, and put
+
+$$
+
+ \beta_l=\frac{\lambda_4-\kappa g_{l4}/g_{l5}}2,\qquad
+ \phi(b)=\min_l\beta_l b,\qquad
+ W_4=\sum_r\left|\prod_{v\ne r}(s_r-s_v)\right|^{-1},
+
+$$
+
+
+
+$$
+
+ I_S=\left[-\omega\sum_rs_r-\frac{\omega W_4}{512},
+            -\omega\sum_rs_r+\frac{\omega W_4}{512}\right],\qquad
+ B_S=\max_{b\in I_S}\phi(b).
+
+$$
+
+Here $\lambda_4=\mathcal L(h_4)$. If $a(T)=\lambda T+o(T)$ with
+finite $\lambda\geq0$, the fixed-design risk satisfies
+
+$$
+
+ \mathcal R_S=D_5+TB_S+o(T),\qquad
+ \frac{\mathcal R_S-R_\infty}{T}
+       \longrightarrow B_S-d_1+\lambda D_5,                \tag{15.7}
+
+$$
+
+where $D_*=D_5+Td_1+O(T^2)$ and
+$d_1=\phi(-5\omega/2)$. Only convergence of the node fractions is required.
+
+Proof.
+An equivalent native endpoint LP makes attainability explicit. Let
+
+$$
+
+ F=\{w=(\theta_+,\theta_-)\in\mathcal A^2:
+             J(w)=\omega e_5\},
+
+$$
+
+and let $C$ be the tangent cone of $\mathcal A^2$ at a relative-interior
+point $\bar w$ of $F$. Thus $C$ imposes exactly the native inequalities
+active throughout $F$, together with native affine equalities. Then
+
+$$
+
+ B_S=\max\left\{\frac{\lambda_4b+\kappa c}{2}:
+ v\in C,\ J_0(v)=\cdots=J_3(v)=0,\ J_4(v)=b,\ J_5(v)=c,
+ b\in I_S\right\}.                                      \tag{15.8}
+
+$$
+
+Polyhedral tangent projection gives precisely
+$g_{l4}b+g_{l5}c\leq0$, proving the facet form above.
+
+The five separated evaluations imply $J_j=O(T^{5-j})$ for $j<5$.
+An active radial facet bounds $J_5\leq\omega+O(T)$, while the first
+theorem bounds the optimizing target below by $D_5+O(T)$. Thus
+$J_5=\omega+O(T)$. A polyhedral error bound for the fiber $F$ puts an
+optimizing endpoint pair within $O(T)$ of $F$. Its bounded difference
+quotient belongs, along subsequences, to $C$. The normalized limiting
+signal is
+
+$$
+
+ P(s)=\omega s^5+bs^4+\sum_{j=0}^3c_js^j,\qquad
+                         |P(s_r)|\leq\omega/512 .         \tag{15.9}
+
+$$
+
+Its fourth divided difference is $\omega\sum_rs_r+b$. The image of
+the five independent value intervals in (15.9) is exactly
+$[-\omega W_4/512,\omega W_4/512]$. This yields (15.8) as an upper bound.
+
+Conversely fix a feasible $v$ in (15.8) and a polynomial in (15.9).
+The pair $\bar w+Tv$ is physical for small $T$. Set
+
+$$
+
+ d(T)=\max_r|t_r(T)/T-s_r|,\qquad
+                   \eta(T)=T\sqrt{T+d(T)}=o(T).
+
+$$
+
+Contract this pair toward the common native reference by $\eta(T)$.
+It gains physical slack of order $\eta(T)$. Prescribe the lower jets
+$T^{5-j}c_j$ for $j<4$. At the actual nodes prescribe values
+$2\delta P(s_r)/(\omega/512)$, which obey the exact sample constraints.
+Interpolation using jets zero through four corrects the discrepancies
+at native cost
+
+$$
+
+ O\bigl(T(T+d(T))+T\eta(T)\bigr)=o(\eta(T)).
+
+$$
+
+All corrections preserve mass and cost $o(T)$ in target. This realizes
+every feasible LP value to first order, including boundary value
+constraints in (15.9). The compatible-range formula (38.7) proves (15.7).
+Finally, the radial alternant has first-order fourth jet
+$-5\omega/2$, since its leading coefficients are $512,-1280$.
+The radial function of a fixed polytope is a finite minimum of analytic
+facet quotients along this analytic ray. It has a one-sided analytic
+branch for small positive $T$, giving the stated expansion and $d_1$.
+$\square$
+
+For the Chebyshev contacts with $T$ deleted,
+$I_S=[-5\omega/2,-3\omega/2]$; with zero deleted,
+$I_S=[-7\omega/2,-5\omega/2]$. An interior deletion puts
+$-5\omega/2$ strictly inside $I_S$. Therefore deletion has no first-order
+penalty exactly when $\max_{I_S}\phi=\phi(-5\omega/2)$. For a unique
+active facet with $\beta<0$, deleting $T$ passes this test and every
+interior deletion has positive penalty. It is also an exact threshold
+deletion for small $T$: the contact ratios obey
+
+$$
+
+ \frac{(\nu_T)_i}{(\nu_g)_i}
+ =\frac\kappa{g_5}+\frac{2\beta}{g_5}T(s_i(0)-3)+O(T^2),
+
+$$
+
+so their unique minimum is at $s_5=1$. A vanishing $\beta$ requires
+higher-order analysis.
+

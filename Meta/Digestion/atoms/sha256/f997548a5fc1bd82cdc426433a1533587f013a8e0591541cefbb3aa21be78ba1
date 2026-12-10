@@ -1,0 +1,121 @@
+**Theorem 15.1 (Uniform fixed-design critical coefficient).**
+There are $C,T_0>0$, depending only on the fixed native parameters,
+such that, for $0<T<T_0$ and $0\leq a\leq1$,
+
+$$
+
+ a(D_*-CT)\leq R_5^{\rm fix}-R_\infty\leq aD_* .             \tag{15.1}
+
+$$
+
+The lower bound holds for every deterministic design with at most five
+ages, with the same constant, including clustered and repeated ages.
+Consequently, whenever $a(T)/T\to\lambda\in[0,\infty)$,
+
+$$
+
+ \frac{R_5^{\rm fix}-R_\infty}{T}\longrightarrow\lambda D_5. \tag{15.2}
+
+$$
+
+For $a\leq\Lambda T$ the error from $aD_*$ in (15.1) is $O_\Lambda(T^2)$.
+For all sufficiently small $T$, the infimum is strictly separated from
+the whole-record value at every $\delta<\delta_*$.
+
+Proof.
+Let $J$ denote the six Taylor coefficients, $K=J(\mathcal A-\mathcal A)$,
+and $\mathcal L$ the target functional in these coordinates. The native
+zero-mass inverse gives $h_j(t)=t^j+O(t^6)$, with
+$\mathcal L(h_0)=\mathcal L(h_1)=\mathcal L(h_2)=0$ and
+$\mathcal L(h_5)=\kappa>0$. The normalized functions
+$T^{-j}h_j(Ts)$ converge to $s^j$ in every fixed derivative norm.
+Evaluation at six fixed fractions therefore gives the uniform bound
+
+$$
+
+ \|g(T\,\cdot)\|_{C^4[0,1]}\leq C\|g\|_{[0,T]}
+ \qquad(g\in\mathcal S).                                  \tag{15.3}
+
+$$
+
+For any at most five distinct ages, extend the list to five distinct
+nodes and apply Newton divided differences of orders zero through four
+to the first five normalized columns. The limiting matrix is triangular
+with unit diagonal and a uniformly bounded inverse, even as nodes
+coalesce. Derivative bounds control its perturbation uniformly. Thus
+the signal $2c\delta_*G_T$, where $G_T$ is the unit alternant, can be
+interpolated there by a native zero-mass perturbation of norm
+
+$$
+
+                         O(T|c|).                         \tag{15.4}
+
+$$
+
+Repeated nodes impose no additional equation.
+
+Choose native radial endpoints with contrast $2\delta_*G_T$ and
+half-target gap $D_*$. Contract both toward the common native
+relative-interior reference by $\eta=ATa$. Every nonconstant defining
+inequality gains at least $c_0\eta$ slack; mass equalities are retained.
+By (15.4), a perturbation at one endpoint of norm $O(Ta)$ changes the
+contrast on the prescribed ages by $-2\delta_*(a-\eta)G_T$.
+A fixed sufficiently large $A$ makes this perturbation physical.
+The resulting sampled contrast is $2\delta G_T$ and its half-target
+gap is at least $D_*-CTa$. Assign the complete analytic errors
+$-\delta G_T,+\delta G_T$. The sampled records coincide, independently
+of every processing seed. This proves the lower bound in (15.1).
+
+For completeness, the known-label threshold estimator admits a useful
+quantitative refinement. Write the facets of $K$ as $g_lz\leq h_l$,
+$h_l>0$, and set $z_T=J(2\delta_*G_T)$. Since
+$z_T\to\omega e_5$, $\omega=2D_5/\kappa>0$, every facet active for
+small $T$ has $g_{l5}>0$, uniformly bounded away from zero among the
+finite possible facets. Represent one such $g$ by its unique measure
+$\nu_g$ on the six contacts. Uniformly over these choices,
+
+$$
+
+ (\nu_T)_i=\kappa T^{-5}v_i+O(T^{-4}),\qquad
+ (\nu_g)_i=g_5T^{-5}v_i+O(T^{-4}),\qquad
+ v_i=\prod_{k\ne i}(s_i(0)-s_k(0))^{-1}.
+
+$$
+
+All $v_i\ne0$. Hence
+
+$$
+
+ \alpha=\min_i\frac{(\nu_T)_i}{(\nu_g)_i}
+       =\frac\kappa{g_5}+O(T),\qquad
+ \mu=\nu_T-\alpha\nu_g
+
+$$
+
+has the retained alternant signs, at most five atoms, and
+$\|\mu\|_{\mathrm{TV}}=O(T^{-4})$. Add the midpoint of the residual
+$\alpha g$ over the absolute native signal set to $\int Y\,d\mu$.
+The width of that residual is $\alpha h_K(g)$, so its error is at most
+
+$$
+
+ \delta\|\mu\|_{\mathrm{TV}}+\frac\alpha2h_K(g)
+       =D_*-a\delta_*\|\mu\|_{\mathrm{TV}}\leq D_* .              \tag{15.5}
+
+$$
+
+This is one fixed contact deletion, with possibly further zero weights.
+Subtracting $R_\infty$ proves (15.1); (15.2) and strictness follow.
+$\square$
+
+The upper bound $R_5\leq D_*$ also follows directly from the inherited
+known-label threshold equality and monotonicity in $\delta$. The
+$O(T^{-4})$ remaining measure in (15.5) identifies its smaller noise
+sensitivity. In particular, without any face reserve,
+
+$$
+
+                  0\leq R_5-R_\infty\leq aD_* .           \tag{15.6}
+
+$$
+

@@ -1,0 +1,36 @@
+## 15. Critical relative windows for a known four-vertex label
+
+
+Fix a known label in the native experiment of [Zero-net control and heat spectral inversion](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md), §§38–39. All graph and physical bounds are
+fixed. Thus
+
+$$
+
+ \mathcal A=\{(p,\alpha):p\geq0,\ m=\mathbf1^\top p\in[m_0,H],\quad
+ 0\leq\alpha_j\leq\epsilon_jm\ (j=0,1),\quad |\alpha_2|\leq\rho m\},
+
+$$
+
+where $H>0$, $0\leq m_0\leq H$, and all three gain widths are positive.
+The signal is $f_\theta(t)=e_0^\top e^{-tL}p+ \alpha_0+\alpha_1t+\alpha_2t^2$ and the target is
+$X(\theta)=(-3,0,1,2)p/\sqrt{14}$. Each complete Borel error curve of
+norm at most $\delta$ is fixed before the independent private seed.
+Every query age lies in $[0,T]$, and repeats return the same value.
+Write $R_5^{\rm fix}$ for the infimum over deterministic sets of at most
+five ages, chosen before that seed, with arbitrary Borel processing.
+Write $R_5$ for arbitrary Borel causal policies of pathwise cap five,
+including private randomization, repeats and stopping.
+
+Use the exact threshold and alternant from §39:
+
+$$
+
+ \delta_* =\delta_{\rm phys}(T),\quad
+ D_* =\delta_*\|\nu_T\|_{\mathrm{TV}}=D_5+O(T),\quad
+ a=1-\delta/\delta_*\in[0,1].
+
+$$
+
+Here $R_\infty=(1-a)D_*$ and $D_5>0$ is the native first-five-jet
+width, not a width in an unrestricted calibration model.
+

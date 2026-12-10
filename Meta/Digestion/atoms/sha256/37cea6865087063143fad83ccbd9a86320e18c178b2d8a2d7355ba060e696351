@@ -1,0 +1,63 @@
+### 15.5. A genuine positive-width mass slab with the same causal reserve
+
+Keep the actual plus graph of Proposition 15.4, $H=1$,
+$\epsilon_0=10^{-6}$ and $\epsilon_1=\rho=1/20$, and set exactly
+
+$$
+
+m_0=\frac{999999}{1000000}<H,\qquad w=H-m_0=10^{-6}.
+
+$$
+
+The jet normal $g(z)=(Rz)_{\mathrm{gain},0}$ reads
+$m/4+\alpha_0$ on an individual absolute signal. Its exact global
+support over the native chord set is therefore
+
+$$
+
+h_K(g)=H(1/4+\epsilon_0)-m_0/4
+      =w/4+\epsilon_0H=\frac{1}{800000}.\tag{15.11}
+
+$$
+
+At zero horizon put $\omega=h_K(g)/(D_5^{\mathrm{gain}})_0$,
+where $D_5^{\mathrm{gain}}=R_{\mathrm{gain}}e_5$ is the gain part
+of the inverse's fifth column, distinct from the scalar minimax width $D_5$.
+At positive $T$ put $u_T=T^5J(G_T)$ and take the scaled radial amplitude
+$h_K(g)/(g^\top u_T)$. For the resulting ray jet vector $z$, write
+$y=B(Rz)_{\mathrm{temp}}$, $\Delta_1=(Rz)_{\mathrm{gain},1}$,
+and $\Delta_2=(Rz)_{\mathrm{gain},2}$. Here $B$ is the centered
+orthonormal vertex basis of the native plus graph. The global supporting
+bound is attained by the following native endpoints:
+
+$$
+
+\begin{aligned}
+p_+&=H\mathbf1/4+y/2,&p_-&=m_0\mathbf1/4-y/2,\\
+\alpha_0^+&=\epsilon_0H,&\alpha_0^-&=0,\\
+\alpha_1^+&=\epsilon_1m_0/2+\Delta_1/2,
+&\alpha_1^-&=\epsilon_1m_0/2-\Delta_1/2,\\
+\alpha_2^+&=\Delta_2/2,&\alpha_2^-&=-\Delta_2/2.
+\end{aligned}\tag{15.12}
+
+$$
+
+Their masses are exactly $H$ and $m_0$. The actual offset difference is
+$(Rz)_{\mathrm{gain},0}-w/4=\epsilon_0H$, as required by those unequal
+masses. All temperatures, slope bounds and quadratic bounds have strict
+limiting slack, by substitution in the exact native inverse. Continuity
+retains it for small positive $T$. Thus (15.11)–(15.12) attain the global
+supporting bound and certify the actual radial optimum; no free offset
+budget or relaxed projected polytope is used.
+
+At each endpoint keep its own mass and offset fixed and vary centered
+temperature, slope and quadratic coefficient. These are the same five
+signal directions as in Proposition 15.4(i), with the same nonsingular
+first-five-jet matrix. Their other native slacks have positive limits,
+so they contain a uniform positive native ball. Theorem 15.3 therefore
+applies to arbitrary private-seed causal policies in this genuine mass
+interval. Here $D_5$ is exactly $5/4$ of its value in Proposition 15.4(i),
+approximately $0.00799972059118$. The low endpoint's slope and quadratic
+budgets are $\epsilon_1m_0$ and $\rho m_0$; the high endpoint's larger
+budgets are not substituted for them.
+
