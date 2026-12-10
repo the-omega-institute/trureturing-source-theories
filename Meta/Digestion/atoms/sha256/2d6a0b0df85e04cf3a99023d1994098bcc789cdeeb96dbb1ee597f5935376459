@@ -1,0 +1,71 @@
+### 1136.1. Relative entropy and the exact nonnegative quadratic terms
+
+*Proof.* The reference Schur complement satisfies
+$0\preceq Q\preceq\chi^2\tau$ and $A\succeq(1-\chi-\chi^2)\tau$.
+For each datum the source is positive for sufficiently small
+reference parameter and (1128.2) applies exactly. The limits
+(1128.6)–(1128.7) give
+
+$$
+ Y_0=
+ \begin{pmatrix}\sqrt A&0\\T^{-1}W&T\end{pmatrix}
+ (p\otimes I)
+ \begin{pmatrix}\sqrt A&0\\T^{-1}W&T\end{pmatrix}^*,\qquad
+ \Delta_0=D(R+H\Vert R)-\operatorname{Tr}(a\tau+X)(\log A-\log\tau),
+\tag{1136.3}
+$$
+
+where $X=H_{00}=-H_{11}$. The loss formula uses the exact cancellation
+of the retained reference logarithm and $\log R=\log p\otimes I+I\otimes\log\tau$.
+
+For positive matrices of arbitrary trace set
+$D^+(B\Vert C)=\operatorname{Tr}B(\log B-\log C)-\operatorname{Tr}B+\operatorname{Tr}C$.
+Put $P=\tau+X/a$, and write $\|Z\|_U^2=\operatorname{Tr}Z B_U(Z)$ for
+Hermitian $Z$, where $B_U=\mathrm D\log_U$. The entropy in (1136.3)
+has the exact decomposition
+
+$$
+ \Delta_0=D(R+H\Vert R)-aD(P\Vert\tau)+aD^+(P\Vert A)+a\operatorname{Tr}Q .
+\tag{1136.4}
+$$
+
+Indeed $\operatorname{Tr}P=1$ and $\operatorname{Tr}A=1-\operatorname{Tr}Q$.
+The corresponding quadratic form is exactly
+
+$$
+ L=G+\tfrac a2\|Z\|_\tau^2+a\operatorname{Tr}Q,\qquad
+ G=\tfrac12\|H\|_R^2-\tfrac1{2a}\|X\|_\tau^2,\qquad
+ Z=X/a-S .
+\tag{1136.5}
+$$
+
+The retained pinching contraction for the BKM metric gives
+$\|H\|_R^2\ge(a^{-1}+b^{-1})\|X\|_\tau^2$. Thus $G\ge
+a\|H\|_R^2/2$ and $G\ge\|X\|_\tau^2/(2b)$. All three summands in
+(1136.5) are nonnegative.
+
+If the endpoints of $D^+(B\Vert C)$ lie between
+$(1-e)U$ and $(1+e)U$, then its ratio to
+$\tfrac12\|B-C\|_U^2$ lies in $[(1+e)^{-1},(1-e)^{-1}]$
+whenever the quadratic term is positive. To see this, interpolate
+$C+t(B-C)$ and integrate its BKM metric with weight $1-t$.
+For each resolvent parameter, the quadratic form of
+$X\mapsto (C+t(B-C)+sI)^{-1}X(C+t(B-C)+sI)^{-1}$ is ordered by
+the tensor products of the corresponding lower and upper resolvents.
+Multiplying each of two positive tensor factors preserves order in
+each factor. Integrate and use $B_{cU}=c^{-1}B_U$ to give the stated
+bounds. Zero increment gives equality.
+
+Apply this to the first two terms in (1136.4), with $e=\chi$.
+The $P$ bound follows by compressing $-\chi R\preceq H\preceq\chi R$.
+Their combined error relative to $G$ is bounded in absolute value by
+$C\chi(\|H\|_R^2+\|X\|_\tau^2/a)\le C'\chi L/a$.
+For the third term apply the same comparison with $e=2\chi$
+and $P-A=Z+Q$. Since $B_\tau$ is positive and $B_\tau(\tau)=I$,
+$0\preceq B_\tau(Q)\preceq\chi^2 I$. In particular
+$\|Q\|_\tau\le\chi\sqrt{\operatorname{Tr}Q}$.
+By Cauchy–Schwarz and (1136.5), replacing $Z+Q$ by $Z$ in
+$\tfrac a2\|Z+Q\|_\tau^2$ costs at most
+$(\sqrt2\chi+\chi^2/2)L$. The resolvent comparison costs $O(\chi L)$.
+This proves the first bound.
+

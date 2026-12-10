@@ -1,0 +1,33 @@
+**Theorem 1136.1 (Relative error controlled by the genuine Hessian).**
+There is a universal $C$ such that, for $\chi\le1/8$, the exact
+ordinary Petz return and entropy loss from (1128.1) have limits
+$Y_0,\Delta_0$ as the reference parameter tends to zero through
+positive values. Write $L,M$ for (1128.3) in this chart. Then
+
+$$
+ |\Delta_0-L|\le C\frac{\chi}{a}L,\qquad
+ \|(R+H)-Y_0-M\|_1\le C\frac{\chi}{\sqrt a}\sqrt L .
+\tag{1136.1}
+$$
+
+The constants are independent of environment dimension, spectral
+floor and coherence, and of the retained spectrum. The two original
+marginals hold on the actual finite-reference paths.
+
+Suppose the adaptive Hessian bound of (1132.5) holds at the stated
+data, in particular throughout the faithful-boundary region of
+Theorem 1135.1. Then whenever $L>0$ and $C\chi/a<1$,
+
+$$
+ \frac{\|(R+H)-Y_0\|_1^2}{\Delta_0}
+ \le \frac{(\sqrt{K(r)}+C\chi/\sqrt a)^2}{1-C\chi/a}.
+\tag{1136.2}
+$$
+
+For a sequence of such data with $\chi/a\to0$, $L>0$, one can choose
+positive reference parameters tending to zero so that the actual
+finite ratios satisfy (1136.2) up to $o(1)$. In particular along
+such a sequence approaching the near-pure retained boundary, the
+limsup is at most four even when the environmental dimensions and
+spectral ratios diverge.
+

@@ -1005,3 +1005,255 @@ proved orientation and ratio regions and the nonlinear $C(2)$ and
 $C(3)$ questions stay open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1136. Dimension-independent relative errors in the matched Petz collapse
+
+Use the actual reference and source of (1128.1) in the $D=0$ chart,
+and absorb the displacement $t$ into $H,S,W$. Thus $`H=H^*`$ and
+$`S=S^*`$, while $W$ is arbitrary complex. Let $R=p\otimes\tau$,
+$a=p_{00}>0$, $b=1-a$, and $T=\sqrt\tau$. Keep $\operatorname{Tr}_E H=0$,
+$\operatorname{Tr}_B H=0$ and the original trace conditions on $S,W$.
+Set
+
+$$
+ \chi=\max\{\|R^{-1/2}HR^{-1/2}\|,
+             \|\tau^{-1/2}S\tau^{-1/2}\|,
+             \|\tau^{-1/2}W\tau^{-1/2}\|\},\qquad
+ Q=W^*\tau^{-1}W,\qquad A=\tau+S-Q .
+$$
+
+In particular $S,W$ are traceless. With
+$C_\epsilon=\epsilon^2S/(1+\epsilon^2)$, the actual paths are
+
+$$
+\begin{gathered}
+\rho_\epsilon=R+H+p\otimes C_\epsilon,\qquad
+\sigma_\epsilon=\frac1{1+\epsilon^2}
+\begin{pmatrix}\epsilon^2(\tau+S)&\epsilon W^*\\\epsilon W&\tau\end{pmatrix},\\
+\operatorname{Tr}_E\rho_\epsilon=p,\qquad
+\operatorname{Tr}_E\sigma_\epsilon=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_\epsilon=\operatorname{Tr}_B\sigma_\epsilon
+=\tau+C_\epsilon,
+\end{gathered}
+$$
+
+
+Here $Q_\epsilon$ is the retained reference of (1128.1), distinct
+from the Schur correction $Q$. The environmental identity holds
+entry by entry, including off-diagonal entries.
+
+Use the Hermitian $p$ in the real gauge of §1128. The phase
+unitaries of §1132 give the complex gauge as well.
+
+**Theorem 1136.1 (Relative error controlled by the genuine Hessian).**
+There is a universal $C$ such that, for $\chi\le1/8$, the exact
+ordinary Petz return and entropy loss from (1128.1) have limits
+$Y_0,\Delta_0$ as the reference parameter tends to zero through
+positive values. Write $L,M$ for (1128.3) in this chart. Then
+
+$$
+ |\Delta_0-L|\le C\frac{\chi}{a}L,\qquad
+ \|(R+H)-Y_0-M\|_1\le C\frac{\chi}{\sqrt a}\sqrt L .
+\tag{1136.1}
+$$
+
+The constants are independent of environment dimension, spectral
+floor and coherence, and of the retained spectrum. The two original
+marginals hold on the actual finite-reference paths.
+
+Suppose the adaptive Hessian bound of (1132.5) holds at the stated
+data, in particular throughout the faithful-boundary region of
+Theorem 1135.1. Then whenever $L>0$ and $C\chi/a<1$,
+
+$$
+ \frac{\|(R+H)-Y_0\|_1^2}{\Delta_0}
+ \le \frac{(\sqrt{K(r)}+C\chi/\sqrt a)^2}{1-C\chi/a}.
+\tag{1136.2}
+$$
+
+For a sequence of such data with $\chi/a\to0$, $L>0$, one can choose
+positive reference parameters tending to zero so that the actual
+finite ratios satisfy (1136.2) up to $o(1)$. In particular along
+such a sequence approaching the near-pure retained boundary, the
+limsup is at most four even when the environmental dimensions and
+spectral ratios diverge.
+
+### 1136.1. Relative entropy and the exact nonnegative quadratic terms
+
+*Proof.* The reference Schur complement satisfies
+$0\preceq Q\preceq\chi^2\tau$ and $A\succeq(1-\chi-\chi^2)\tau$.
+For each datum the source is positive for sufficiently small
+reference parameter and (1128.2) applies exactly. The limits
+(1128.6)–(1128.7) give
+
+$$
+ Y_0=
+ \begin{pmatrix}\sqrt A&0\\T^{-1}W&T\end{pmatrix}
+ (p\otimes I)
+ \begin{pmatrix}\sqrt A&0\\T^{-1}W&T\end{pmatrix}^*,\qquad
+ \Delta_0=D(R+H\Vert R)-\operatorname{Tr}(a\tau+X)(\log A-\log\tau),
+\tag{1136.3}
+$$
+
+where $X=H_{00}=-H_{11}$. The loss formula uses the exact cancellation
+of the retained reference logarithm and $\log R=\log p\otimes I+I\otimes\log\tau$.
+
+For positive matrices of arbitrary trace set
+$D^+(B\Vert C)=\operatorname{Tr}B(\log B-\log C)-\operatorname{Tr}B+\operatorname{Tr}C$.
+Put $P=\tau+X/a$, and write $\|Z\|_U^2=\operatorname{Tr}Z B_U(Z)$ for
+Hermitian $Z$, where $B_U=\mathrm D\log_U$. The entropy in (1136.3)
+has the exact decomposition
+
+$$
+ \Delta_0=D(R+H\Vert R)-aD(P\Vert\tau)+aD^+(P\Vert A)+a\operatorname{Tr}Q .
+\tag{1136.4}
+$$
+
+Indeed $\operatorname{Tr}P=1$ and $\operatorname{Tr}A=1-\operatorname{Tr}Q$.
+The corresponding quadratic form is exactly
+
+$$
+ L=G+\tfrac a2\|Z\|_\tau^2+a\operatorname{Tr}Q,\qquad
+ G=\tfrac12\|H\|_R^2-\tfrac1{2a}\|X\|_\tau^2,\qquad
+ Z=X/a-S .
+\tag{1136.5}
+$$
+
+The retained pinching contraction for the BKM metric gives
+$\|H\|_R^2\ge(a^{-1}+b^{-1})\|X\|_\tau^2$. Thus $G\ge
+a\|H\|_R^2/2$ and $G\ge\|X\|_\tau^2/(2b)$. All three summands in
+(1136.5) are nonnegative.
+
+If the endpoints of $D^+(B\Vert C)$ lie between
+$(1-e)U$ and $(1+e)U$, then its ratio to
+$\tfrac12\|B-C\|_U^2$ lies in $[(1+e)^{-1},(1-e)^{-1}]$
+whenever the quadratic term is positive. To see this, interpolate
+$C+t(B-C)$ and integrate its BKM metric with weight $1-t$.
+For each resolvent parameter, the quadratic form of
+$X\mapsto (C+t(B-C)+sI)^{-1}X(C+t(B-C)+sI)^{-1}$ is ordered by
+the tensor products of the corresponding lower and upper resolvents.
+Multiplying each of two positive tensor factors preserves order in
+each factor. Integrate and use $B_{cU}=c^{-1}B_U$ to give the stated
+bounds. Zero increment gives equality.
+
+Apply this to the first two terms in (1136.4), with $e=\chi$.
+The $P$ bound follows by compressing $-\chi R\preceq H\preceq\chi R$.
+Their combined error relative to $G$ is bounded in absolute value by
+$C\chi(\|H\|_R^2+\|X\|_\tau^2/a)\le C'\chi L/a$.
+For the third term apply the same comparison with $e=2\chi$
+and $P-A=Z+Q$. Since $B_\tau$ is positive and $B_\tau(\tau)=I$,
+$0\preceq B_\tau(Q)\preceq\chi^2 I$. In particular
+$\|Q\|_\tau\le\chi\sqrt{\operatorname{Tr}Q}$.
+By Cauchy–Schwarz and (1136.5), replacing $Z+Q$ by $Z$ in
+$\tfrac a2\|Z+Q\|_\tau^2$ costs at most
+$(\sqrt2\chi+\chi^2/2)L$. The resolvent comparison costs $O(\chi L)$.
+This proves the first bound.
+
+### 1136.2. Square-root errors of general positive matrices
+
+For any Hermitian $V$ with $-e\tau\preceq V\preceq e\tau$, $e<1$,
+write $K=\sqrt{\tau+V}-T$, $J_\tau=\mathrm D\sqrt\tau$ and
+$J=J_\tau(V)-K$. Let $R_s=(\tau+sI)^{-1}$ and
+$R'_s=(\tau+V+sI)^{-1}$. The square-root integral and the resolvent
+identity give
+
+$$
+ J=\frac1\pi\int_0^\infty\sqrt s\,R_s V R'_s V R_s\,ds\succeq0 .
+\tag{1136.6}
+$$
+
+Since $R'_s\preceq(1-e)^{-1}R_s$ and $V R_s V\preceq
+V\tau^{-1}V\preceq e^2\tau$, this proves
+$J\preceq e^2T/[2(1-e)]$, using $J_\tau(\tau)=T/2$.
+The exact square-root equation gives
+$TJ+JT=K^2$, so $\operatorname{Tr}TJ=\|K\|_2^2/2$.
+For an eigenvalue $t_i$ of $T$,
+$t_i\sqrt s/(t_i^2+s)\le1/2$. Apply this in the trace of the
+resolvent upper bound in (1136.6), in the eigenbasis of $\tau$.
+It gives
+
+$$
+ \|K\|_2^2=2\operatorname{Tr}TJ
+ \le\frac{\|V\|_\tau^2}{\pi(1-e)} .
+$$
+
+Moreover $\operatorname{Tr}J^2\le e^2\operatorname{Tr}TJ/[2(1-e)]$
+by the preceding Loewner bound and positivity of $J$. Thus
+
+$$
+ \|J\|_2\le \frac{e}{2\sqrt{1-e}}\|K\|_2 .
+\tag{1136.7}
+$$
+
+All these bounds use the ordinary Hilbert–Schmidt norm.
+
+Apply (1136.6)–(1136.7) with $V=S-Q$ and $e=2\chi$.
+By (1136.5),
+$\|S\|_\tau\le\|X\|_\tau/a+\|Z\|_\tau\le C\sqrt L/a$
+and $\|Q\|_\tau\le\chi\sqrt{L/a}$.
+Also $\|J_\tau(Q)\|_2\le\|Q\|_\tau/\sqrt 2$ because the squared
+Sylvester divided difference $1/(\sqrt u+\sqrt v)^2$ is at most
+$1/[2m(u,v)]$. Hence for $K=\sqrt A-T$,
+
+$$
+ \|K\|_2\le C\sqrt L/a,\qquad
+ \|K-J_\tau(S)\|_2\le C\chi\sqrt L/a .
+\tag{1136.8}
+$$
+
+Expand the block product for $Y_0$ in (1136.3). The difference
+$Y_0-R-F$, with $F$ from (1128.3), has diagonal blocks $-aQ$ and
+$`aT^{-1}WW^*T^{-1}`$. Its upper off-diagonal block is
+
+$$
+ c\bigl(K-J_\tau(S)\bigr)T+aK W^*T^{-1}.
+$$
+
+Here $|c|\le\sqrt a$, $\|T\|_2=1$ and
+$`\|W^*T^{-1}\|_2=\sqrt{\operatorname{Tr}Q}\le\chi`$.
+The sum of trace norms of the diagonal blocks is
+$2a\operatorname{Tr}Q\le2\chi\sqrt{aL}$ because
+$\operatorname{Tr}Q\le L/a$ as well. Hilbert–Schmidt
+Cauchy–Schwarz on the two products gives a trace norm at most
+$C\chi\sqrt L/\sqrt a$ for the upper off-diagonal block. Its
+adjoint gives the other block. This proves the second estimate
+in (1136.1).
+
+Now apply the adaptive Hessian bound $\|M\|_1\le\sqrt{K(r)L}$
+and the lower bound on $\Delta_0$ in (1136.1). This gives (1136.2).
+For each datum with $L>0$, (1136.3) and (1128.2) allow a positive
+reference parameter small enough that
+
+$$
+|\Delta_\epsilon-\Delta_0|\le\xi L,\qquad
+\|(\rho_\epsilon-Y_\epsilon)-((R+H)-Y_0)\|_1\le\xi\sqrt L
+$$
+
+
+for any prescribed $\xi>0$. Along a sequence choose $\xi_n\downarrow0$
+and then choose each reference parameter separately, with
+$0<\epsilon_n<1/n$, to satisfy these two inequalities. Since
+$\chi_n/a_n\to0$, the loss denominator is positive for all sufficiently
+large $n$, and these normalized errors change the bound (1136.2)
+by $o(1)$. No dimension-uniform rate of collapse in $\epsilon$ is used.
+If also $r\to1$,
+$K(r)=4(\alpha+r/\Lambda)\to4$. This yields the asserted actual
+finite ratios with the stated reference choice. The comparison
+depends on this choice in joint limits and concerns the matched
+$D=0$ chart. $\square$
+
+### 1136.3. Provenance and scope of the relative estimate
+
+This is a `repo-derived` extension of the physical collapse in §1128,
+the adaptive Hessian bound (1132.5), and its all-ratio near-boundary
+region in Theorem 1135.1. The continuation author supplied the ordinary
+proof; the sole Theory writer independently checked the entropy
+decomposition, metric comparisons, square-root remainder and physical
+paths, and clarified the separately chosen reference parameters. The
+writing and intake use the repository's `theory-volume-template` and
+`codex-theory-ingest` skills. This is ordinary mathematics without
+Lean verification. The result retains the matched $D=0$ scope and
+does not assert a uniform collapse rate for arbitrary simultaneous
+reference-parameter choices or a global nonlinear Petz bound.
+
+## 追加锚（本行以下为增补区）
