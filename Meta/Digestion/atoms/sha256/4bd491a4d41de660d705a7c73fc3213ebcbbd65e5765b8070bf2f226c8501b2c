@@ -1,0 +1,39 @@
+**Proposition 90.3 (Unretuned supercritical drift collapses the compound sign gap).**
+
+Retain the source tilts $I_1(a_m)=I+\lambda/(2\sqrt m)$ and $I_2(b_m)=I-\lambda/(2\sqrt m)$, but suppose $z_m\to0$ and $\sqrt m\,z_m\to\infty$. Then the compound exponent for either sign has the label-1 binary coefficient
+$\lambda/2+\sigma_1\Phi^{-1}(\varepsilon)$; the difference of the sign exponents divided by $\sqrt m$ tends to zero.
+
+*Proof.* The already computed coefficient in (89.2) is
+
+$$
+c_b=\frac{Z(Z-1)}V+\frac{Z^2\xi}\delta>0,\qquad
+D(b_m,z_m)=I_2(b_m)+c_{b_m}z_m+O(z_m^2),\quad Z=Z(b).
+$$
+
+Uniform analyticity near fixed $b>0$ gives the exact relative center separation
+
+$$
+\Delta_m=\sqrt m(D_{2,m}-D_{1,m})
+=-\lambda+c_b\sqrt m\,z_m(1+o(1))\longrightarrow+\infty.
+\tag{90.29}
+$$
+
+At $R=mD_{1,m}+\sqrt m\,x$, the Gaussian union differs from its first marginal by a quantity between zero and
+$\Phi((x-\Delta_m)/\sigma_{2,m})$, where $\sigma_{i,m}^2=(\Sigma_m)_{ii}$. Thus (90.22) gives
+
+$$
+\left|\widehat\pi_{s,m}(R,R)-\Phi(x/\sigma_{1,m})\right|
+\le\mathcal E_m+\Phi((x-\Delta_m)/\sigma_{2,m}).
+\tag{90.30}
+$$
+
+The marginal variances are uniformly positive and bounded. They are the same under both signs: label 1 is unchanged and the second score merely exchanges its scalar outcomes. Both sign Gaussian risks lie in the same interval of length at most the displayed tail, so
+
+$$
+|\widehat\pi_{+,m}(R,R)-\widehat\pi_{-,m}(R,R)|
+\le2\mathcal E_m+\Phi((x-\Delta_m)/\sigma_{2,m})\longrightarrow0.
+\tag{90.31}
+$$
+
+The first marginal converges to its nondegenerate Gaussian, and strict crossing brackets give the claimed common exponent coefficient and vanishing normalized sign gap. This does not contradict (89.19), which concerns each fixed finite effective drift and supplies no uniform positive gap as that drift diverges. The failure follows from actual testing comparisons, not a virtual likelihood. $\square$
+

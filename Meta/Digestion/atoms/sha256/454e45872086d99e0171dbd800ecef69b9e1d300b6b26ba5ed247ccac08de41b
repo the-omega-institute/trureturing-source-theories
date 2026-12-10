@@ -1,0 +1,120 @@
+**Theorem 90.4 (The quartic crossover after linear physical compensation).**
+
+Fix sufficiently small positive $b$ and its tied $a$. Expand the actual entropy as
+
+$$
+\begin{aligned}
+D(b,z)&=I_2(b)+c_bz+d_bz^2+O_b(z^3),\\
+A_b&=c_b/I_2'(b),\qquad b_{\mathrm{lin}}(z)=b-A_bz,\\
+E_b&=d_b-c_b'A_b+\tfrac12I_2''(b)A_b^2.
+\end{aligned}
+\tag{90.32}
+$$
+
+For all sufficiently small fixed $b>0$, $E_b>0$. Use actual preparations at $a$ and $b_{\mathrm{lin}}(z_m)$, with $z_m=h_m^2\to0$ and the same common physical cutoff. At $R=mI+\sqrt m\,x$ their risks have the following limits:
+
+$$
+\widehat\pi_{s,m}(R,R)\longrightarrow
+\begin{cases}
+\Gamma_{\Sigma_s}(x,x),&\sqrt m\,z_m^2\to0,\\
+\Gamma_{\Sigma_s}(x,x-E_bH^4),&h_m=H m^{-1/8},\ H>0,\\
+\Phi(x/\sigma_1),&\sqrt m\,z_m^2\to\infty.
+\end{cases}
+\tag{90.33}
+$$
+
+At the middle boundary the exponent crossing obeys
+
+$$
+0<x_{\varepsilon,s}(0,E_bH^4)-x_{\varepsilon,s}(0,0)<E_bH^4.
+\tag{90.34}
+$$
+
+In the last regime the normalized compound sign gap again collapses. Exact physical compensation removes this residual for every $z_m\to0$.
+
+*Proof.* The coefficients can be evaluated without an unresolved operator covariance. At fixed $b$ put
+
+$$
+\begin{aligned}
+u&=Ve^{-b}/Z,&v&=Ve^b/Z,& A&=\alpha/Z,&B&=\beta/Z,\\
+\Delta&=B-A,&Q(z)&=\sqrt{\Delta^2+4z},&
+\mu_\pm(z)&=(A+B+2z\pm Q(z))/2,\\
+H_P&=2V\log V+\alpha\log\alpha+\beta\log\beta.
+\end{aligned}
+$$
+
+The exact entropy is
+
+$$
+D(b,z)=H_P-\tfrac12\log[(u-z)(v-z)]
+-\frac{\delta\Delta}{2Q(z)}\log\frac{\mu_+(z)}{\mu_-(z)}.
+\tag{90.35}
+$$
+
+Indeed the middle diagonal log entries are half the log determinant plus or minus $\Delta/(2Q)$ times the log eigenvalue ratio. After weighting them by $\alpha,\beta$, the scalar contributions combine with the determinant term because $V+(\alpha+\beta)/2=1/2$. This proves (90.35), for either sign, directly from the actual return.
+
+For explicit second-order evaluation define
+
+$$
+\begin{aligned}
+F_1&=\frac{1+1/\Delta}{B}-\frac{1-1/\Delta}{A},\\
+F_2&=-\frac{1/B+1/A}{\Delta^3}
+-\frac{(1+1/\Delta)^2}{2B^2}
++\frac{(1-1/\Delta)^2}{2A^2}.
+\end{aligned}
+$$
+
+Here $F_1,F_2$ are respectively the $z$ and $z^2$ coefficients of $\log(\mu_+/\mu_-)$, whose constant is $\xi$. Expanding $\Delta/Q=1-2z/\Delta^2+6z^2/\Delta^4+O(z^3)$ in (90.35) gives
+
+$$
+d_b=\frac{1/u^2+1/v^2}{4}
+-\frac\delta2\left[F_2-\frac{2F_1}{\Delta^2}
++\frac{6\xi}{\Delta^4}\right].
+\tag{90.36}
+$$
+
+Together with the explicit $c_b$ in Proposition 90.3, this specifies every coefficient in (90.32). Taylor expansion in the physical parameter $b$ now yields
+
+$$
+D(b_{\mathrm{lin}}(z),z)=I+E_bz^2+O_b(z^3).
+\tag{90.37}
+$$
+
+To prove its positive sign, let $c_0=\xi/\delta>0$. Analyticity at $b=0$ and the explicit $c_b$ give
+
+$$
+\begin{aligned}
+c_b&=c_0+O(b^2),&c_b'&=O(b),&d_b&=O(1),\\
+I_2'(b)&=2Vb+O(b^3),&I_2''(b)&=2V+O(b^2).
+\end{aligned}
+$$
+
+Substitution in (90.32) gives
+
+$$
+E_b=\frac{c_0^2}{4Vb^2}+O(1)>0
+\tag{90.38}
+$$
+
+for all sufficiently small positive $b$. Fix such a $b$ before $m\to\infty$. Uniformity as $b\downarrow0$ is not claimed; the limiting Gaussian would degenerate there. Although $A_b$ grows as $b\downarrow0$, for fixed $b$ the actual displacement $A_bz_m$ tends to zero and eventually stays inside the faithful positive-bond chart.
+
+The exact centers are $D_{1,m}=I$ and $D_{2,m}=I+E_bz_m^2+O_b(z_m^3)$. Also $\Sigma_m\to\Sigma_s$. Applying (90.22) proves the first two limits in (90.33). At the boundary, the second threshold is strictly lower than $x$, and its Gaussian coordinate derivative is positive. Integrating the derivative in (90.26), which lies strictly between zero and one along the finite segment, gives (90.34). This is a strict observable shift, not just an upper Taylor remainder.
+
+In the last regime, even when higher normalized Taylor terms diverge, their ratio to $E_bz_m^2$ is $O_b(z_m)\to0$. The center separation therefore tends positively to infinity. The tail argument (90.30)–(90.31) proves the singleton limit and collapse of the sign gap.
+
+Finally the exact implicit root in (90.23) with target $I$ has expansion
+
+$$
+b_{\mathrm{exact}}(z)=b-A_bz-
+\frac{E_b}{I_2'(b)}z^2+O_b(z^3).
+\tag{90.39}
+$$
+
+Its exact, rather than truncated, definition sets $D(b_{\mathrm{exact}}(z),z)=I$ throughout a neighborhood of zero, so Corollary 90.2 applies to every $z_m\to0$. For example $h_m=m^{-1/10}$ has $\sqrt m\,h_m^4=m^{1/10}\to\infty$: linear compensation loses the second label, whereas exact physical calibration retains the coupled law. The graph, reference, recovery, common cut and collective cost constraints remain the same. $\square$
+
+The derivation is from the supplied 10 December 2026 research `proof.txt`; this section reviews and expands its conditional block estimates. The physical inverse chart, ordinary half-line Petz identification and uniform cutoff estimates retain the provenance of §§86–89 and the preceding volume, including [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The Schur reduction is the one already used in §§18–24 of that volume and §89, with [Keyl and Werner, arXiv:quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1). The additional probabilistic input is the dimension-two convex-set Berry–Esseen theorem cited in the proof. The quantitative triangular extension and nonlinear compensation mechanism are research-derived here; no worldwide priority claim is made.
+
+The accompanying research replay output reports complete sector dimensions and trace sums through $m=8$, the generic two-coordinate score/block coupling, independent spin rotation moments, actual unequal-budget projection costs through $m=48$, a dense-effect compression check, and independent 75-digit differentiation through $z^2$. The $m=16$ cost example uses the zero projection; the $m=32,48$ examples have nonzero null acceptance. These are algebraic checks, not finite-row optimal-risk computations or physical-chart radius certificates. At the illustrative algebraic point $p=2/5$, $e^b=11/10$, the reported coefficients are $c_b=4.0814741492620885385$, $A_b=89.274148852113619143$, $E_b=1867.1807600693598751$. For $H=.05$ the predicted residual is $.01166987975043349922$, approached by direct exact-entropy evaluations. Positivity for sufficiently small fixed physical $b$ is proved by (90.38), independently of these samples.
+
+The supplied proof also records a limited read-only Lean overlap check at main-repository revision `daf04fa13a62a9074156964c869efd5ed44e1406`: `ReferencePetzChannel.lean`, `PetzCoreTraceStability.lean` and `SupportAwareRelativeEntropy.lean` provide nearby finite channel or trace-log ingredients, not a formal verification of this physical triangular theorem. That prior inspection is not an exhaustive non-overlap certificate. This section claims no Lean formalization, freezing, official acceptance, optimal error rate, fixed-coherence limit, theorem for two arbitrary coherent labels, or enlarged cutoff window. Exact finite-copy binary ROC equivalence across signs remains the uncut statement of Theorem 87.1 and Corollary 89.2; the cut statements use (90.21), not an asserted exact cut symmetry.
+

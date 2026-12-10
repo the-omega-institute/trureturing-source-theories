@@ -1,0 +1,77 @@
+**Corollary 90.2 (Exact physical calibration, coupled crossings and changing worst labels).**
+
+In the sign subfamily fix sufficiently small $a,b>0$ with $I_1(a)=I_2(b)=I$, where
+
+$$
+\begin{aligned}
+I_1(a)&=\log(1-p+pe^a)-pa,\\
+Z(b)&=1+2V(\cosh b-1),\qquad I_2(b)=\log Z(b),\\
+D(b,z)&=D(\rho\Vert\tau_2^s(b,\sqrt z)).
+\end{aligned}
+$$
+
+For any $u_m,v_m\to0$ and any $z_m\to0$, unique nearby actual tilts satisfy
+
+$$
+I_1(a_m)=I+u_m,\qquad D(b_m,z_m)=I+v_m.
+\tag{90.23}
+$$
+
+Implement these tilts through (90.1), with one common cut as above. If $\sqrt m\,u_m\to d_1$ and $\sqrt m\,v_m\to d_2$ are finite, then
+
+$$
+\begin{aligned}
+\widehat\pi_{s,m}(mI+\sqrt m\,x,mI+\sqrt m\,x)
+&\longrightarrow\Gamma_{\Sigma_s}(x-d_1,x-d_2),\\
+\Sigma_s&=V\begin{pmatrix}a^2&s ab\\s ab&2b^2\end{pmatrix}.
+\end{aligned}
+\tag{90.24}
+$$
+
+The common-budget exponent $\widehat H_{s,m}(\varepsilon)$ has coefficient $x_{\varepsilon,s}(d_1,d_2)$, the unique crossing of (90.24) at $\varepsilon\in(0,1)$. Both labels contribute strictly at finite drifts, and $x_{\varepsilon,+}>x_{\varepsilon,-}$. In particular exact calibration $u_m=v_m=0$ restores the coupled law for every $h_m=o(1)$, including $h_m=H m^{-1/10}$.
+
+*Proof.* Swapping $s$ swaps the vacuum and double masses while fixing the middle matrix, so $D(b,z)$ is exactly sign independent. The faithful matrix logarithm is analytic; conjugation by a middle diagonal sign matrix sends $h$ to $-h$, so this entropy is analytic in $(b,z)$ near $(b,0)$. Now $D(b,0)=I_2(b)$ and $\partial_bD(b,0)=I_2'(b)>0$; also $I_1'(a)>0$. The implicit function theorem gives the exact physical roots (90.23), eventually within the same chart. With $c_b=\partial_zD(b,0)$,
+
+$$
+b_m=b+\frac{v_m-c_bz_m}{I_2'(b)}
++O((|v_m|+z_m)^2).
+\tag{90.25}
+$$
+
+This expansion describes the roots; it does not replace their exact definition. Equation (90.5) yields $\Sigma_m\to\Sigma_s$, and (90.22) proves (90.24). Positive definiteness gives strictly positive coordinate derivatives of $\Gamma$ at finite thresholds. Its diagonal crossing is unique, continuous and strict, with limits zero and one at the two infinities. Thresholds just below and above this crossing bracket the exponent; equivalently use error levels $\varepsilon\pm\eta$ then let $\eta\downarrow0$. The derivative of $\Phi_2$ in correlation is its positive bivariate density. Since the correlations are $s/\sqrt2$, the plus union probability is strictly smaller, and its crossing strictly larger.
+
+For finite drift perturbations $e=(e_1,e_2)$, monotonicity, translation covariance and implicit differentiation give
+
+$$
+\begin{aligned}
+\min_i e_i&\le x_{\varepsilon,s}(d+e)-x_{\varepsilon,s}(d)
+\le\max_i e_i,\\
+\partial_{d_i}x_{\varepsilon,s}
+&=\frac{\partial_i\Gamma_{\Sigma_s}}
+{\partial_1\Gamma_{\Sigma_s}+\partial_2\Gamma_{\Sigma_s}}\in(0,1),
+\end{aligned}
+\tag{90.26}
+$$
+
+where derivatives are evaluated at the crossing. Thus one-copy entropy errors $o(m^{-1/2})$ preserve the coefficient. On compact drift sets the crossing density has a positive lower bound; local smooth dependence on positive definite covariance then bounds the normalized finite-row exponent error by $C(\mathcal E_m+\|\Sigma_m-\Sigma_s\|)$ plus the normalized calibration error.
+
+For an explicit changing-label construction put $q_\varepsilon=\Phi^{-1}(\varepsilon)$, $r_m=m^{-1/4}$, $h_m=H m^{-1/10}$ with $H>0$, and $\sigma_1=a\sqrt V$, $\sigma_2=b\sqrt{2V}$. In (90.23) use
+
+$$
+(u_m,v_m)=
+\begin{cases}
+(-\sigma_1q_\varepsilon/\sqrt m,r_m),&m\text{ even},\\
+(r_m,-\sigma_2q_\varepsilon/\sqrt m),&m\text{ odd}.
+\end{cases}
+\tag{90.27}
+$$
+
+On each parity the inactive normalized center tends to $+\infty$. Theorem 90.1 is uniform at these diverging thresholds, so the risk at $mI+\sqrt m\,x$ tends on that parity to the active marginal with unique crossing $x=0$. Bracketing on both parities yields
+
+$$
+\widehat H_{s,m}(\varepsilon)=mI+o(\sqrt m).
+\tag{90.28}
+$$
+
+The marginal testing comparisons used here also hold with one constraint alone: for label 2 use (90.14) in every block and the one-label version of (90.17)–(90.19); for label 1 use its diagonal likelihood test and the same converse. The cut comparison remains valid. Hence the unique asymptotically worst marginal label is 1 on even rows and 2 on odd rows. If either fixed label is deleted, then on the parity where that deleted label was worst the retained binary risk at $mI+A\sqrt m$ tends to zero for each fixed $A$, so its normalized exponent correction diverges positively. This is the preceding commuting switching idea realized in the actual noncommuting supercritical physical family; it asserts no exact finite-row redundancy of the other constraint. $\square$
+
