@@ -818,3 +818,191 @@ The physical lifting, exact coefficients and positive-loss certificate retain at
 This is an ordinary mathematical proof. Exact rational arithmetic and symbolic differentiation checked (1115.6) and the Taylor coefficient in (1115.7); the existence and continuation quantifiers follow from the proof, not numerical tests. No uniform flag bound, prescribed direction of the strict gaps, matching of the return environmental marginals, or faithful infinite-set assertion is claimed. No Lean validation, ingestion or publication is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 1116. Threshold identities for the full ordinary return, with the existing coefficient-four boundary
+
+Continuation V, Theorem 462.1, gives
+$$
+e^2\le4(1-e^{-a})\le4a
+\tag{1116.1}
+$$
+for commuting input densities and any CPTP channel. Proposition 463.1 shows that four is sharp even with a retained qubit. This section controls the same full ordinary return by integrating the actual transition weights across likelihood thresholds. The integrated certificate improves (1116.1) on the rational measurement in Proposition 1116.2.
+
+Let $\rho,\sigma$ be densities on finite-dimensional carriers, $[\rho,\sigma]=0$, and $\operatorname{supp}\rho\subseteq p=\operatorname{supp}\sigma$. Let $\Phi$ be any CPTP map with finite-dimensional output, and set
+
+$$
+\begin{gathered}
+S=\Phi(\sigma),\quad X=\Phi(\rho),\quad
+\mathcal R(Z)=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma,\\
+Y=\mathcal R(X),\quad a=D(\rho\Vert\sigma)-D(X\Vert S),\quad
+e=\|\rho-Y\|_1,\quad A=\sigma^{-1}\rho=\sum_i\lambda_iP_i.
+\end{gathered}
+\tag{1116.2}
+$$
+
+All powers use the entire positive supports; logarithms are natural and trace norms are unhalved. The supported map $\mathcal R:\mathcal B(\operatorname{supp}S)\to\mathcal B(p)$ is CPTP. On ambient carriers use $\mathcal R(qZq)+\operatorname{Tr}((I-q)Z)\omega$, where $q=\operatorname{supp}S$ and $\omega$ is a fixed density on $p$. The supported and completed maps agree on $X$ and $S$. Write
+
+$$
+\begin{aligned}
+K(F)&=p\Phi^*\!\left(S^{-1/2}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/2}\right)p,\\
+s_i&=\operatorname{Tr}\sigma P_i,\quad T_i=\Phi(\sigma P_i),\quad
+J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2}.
+\end{aligned}
+\tag{1116.3}
+$$
+
+Here $K(I)=I$, $\operatorname{Tr}\sigma K(F)=\operatorname{Tr}\sigma F$, $J_{ij}=J_{ji}\ge0$, and $\sum_jJ_{ij}=s_i$, as in §§424 and 431. In particular $Y=\sqrt\sigma K(A)\sqrt\sigma$ is the actual normalized return, and $m\sigma\le Y\le M\sigma$ for $m=\min\lambda_i$, $M=\max\lambda_i$. For $\Phi=\operatorname{Tr}_E$ this is exactly
+
+$$
+Y=\sqrt\sigma[I_E\otimes Q_R^{-1/2}P_RQ_R^{-1/2}]\sqrt\sigma,
+\quad P_R=\operatorname{Tr}_E\rho,\quad Q_R=\operatorname{Tr}_E\sigma,
+$$
+
+and $a$ is the actual discarded entropy $\Delta$. The conclusions allow arbitrary finite source and retained dimensions, positive-support spectra and likelihood counts.
+
+**Theorem 1116.1 (integrated likelihood-threshold certificate).** For the commuting inputs and supported return in (1116.2)–(1116.3), define
+
+$$
+\begin{gathered}
+P_t=\mathbf1_{(t,\infty)}(A),\quad s_t=\operatorname{Tr}\sigma P_t,
+\quad B_t=K(P_t),\quad \Gamma_t=\sqrt\sigma B_t\sqrt\sigma,\\
+J_t=\operatorname{Tr}\sigma P_t(I-B_t)
+=\operatorname{Tr}(I-P_t)\Gamma_t
+=\sum_{\lambda_i>t\ge\lambda_j}J_{ij},\qquad h_t=\min(s_t,1-s_t).
+\end{gathered}
+\tag{1116.4}
+$$
+
+For $Q=\int_0^\infty J_t\,dt$ and $\eta=\int_0^\infty h_t\,dt$, the full residual satisfies $e\le Q+\sqrt{Q(4\eta-3Q)}$. In particular (1116.7) and (1116.9) give two computable trace certificates.
+
+**Proof.** For each threshold, $0\le\Gamma_t\le\sigma$, $\operatorname{Tr}\Gamma_t=s_t$, and $P_t\Gamma_tP_t\le\sigma P_t$. The leakage equality follows by subtracting $\operatorname{Tr}P_t\Gamma_t$ from the common trace $s_t$; the crossing formula follows from $K(I-P_t)=\sum_{\lambda_j\le t}K(P_j)$. The complementary projection has the same leakage $J_t$ and the negative residual, since $\mathcal R\Phi(\sigma)=\sigma$.
+
+For completeness, normalize $\omega=\sigma P_t/s_t$ and $\tau=\Gamma_t/s_t$ when $s_t>0$. With $r=J_t/s_t$, domination gives $\|\omega-P_t\tau P_t\|_1=r$. A pure density has
+$\|\tau-P_t\tau P_t\|_1=\sqrt{4r-3r^2}$, by the two eigenvalues of its full residual block. Convexity of trace norm and concavity of $r\mapsto\sqrt{4r-3r^2}$ prove the same upper bound for a mixed density. This estimate explicitly includes its off-diagonal blocks. Using whichever of $P_t,I-P_t$ has smaller mass gives
+
+$$
+\|\sigma P_t-\Gamma_t\|_1
+\le J_t+\sqrt{4h_tJ_t-3J_t^2},\qquad 0\le J_t\le h_t.
+\tag{1116.5}
+$$
+
+If $h_t=0$, both leakage and residual vanish. Define the finite scalar quantities
+
+$$
+\begin{aligned}
+Q&=\int_0^\infty J_t\,dt
+=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j),\\
+\eta&=\int_0^\infty h_t\,dt
+=\min_{b\in\mathbb R}\operatorname{Tr}\sigma|A-bI|
+\le\min\{1-m,M-1\}\le1,\\
+E_2&=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j)^2.
+\end{aligned}
+\tag{1116.6}
+$$
+
+The median identity for $\eta$ follows by splitting the absolute-deviation integral at a reference-weighted median; $b=m,M$ give its two displayed upper bounds. Layer cake is a finite matrix identity,
+$\rho-Y=\int_0^\infty(\sigma P_t-\Gamma_t)dt$. Integrating (1116.5) and applying Cauchy–Schwarz to $\sqrt{J_t}$ and $\sqrt{4h_t-3J_t}$ proves
+
+$$
+\boxed{\quad e\le Q+\sqrt{Q(4\eta-3Q)},\qquad
+e^2\le\min\left\{E_2,\frac{16}{3}\eta Q\right\},\quad 0\le Q\le\eta.\quad}
+\tag{1116.7}
+$$
+
+Here $e^2\le E_2$ is exactly Lemma 431.1. For the other squared bound use
+$(\sqrt r+\sqrt{4-3r})^2\le16/3$ at $r=Q/\eta$; Cauchy–Schwarz proves this inequality, with equality at $r=1/3$. The zero-$\eta$ case is exact recovery.
+
+Retaining the scalar integral before the last relaxation in §424 gives
+
+$$
+\begin{gathered}
+a\ge B_m:=\sum_{\lambda_i>\lambda_j}J_{ij}(\lambda_i-\lambda_j)^2
+\int_0^\infty\frac{1+mu}{(1+\lambda_i u)^2(1+\lambda_j u)^2}\,du
+\ge Q\overline W,\\
+\overline W=Q^{-1}\sum_{\lambda_i>\lambda_j}
+J_{ij}(\lambda_i-\lambda_j)W(\lambda_j/\lambda_i),\\
+W(r)=(1-r)\int_0^\infty\frac{du}{(1+u)^2(1+ru)^2}
+=\frac{1-r^2+2r\log r}{(1-r)^2}\quad(0<r<1),\\
+W(0)=1,\qquad W(1)=0.
+\end{gathered}
+\tag{1116.8}
+$$
+
+The $m$ refinement is the unrelaxed comparison already in §431.2. For the displayed scalar evaluation, putting $v=u/(1+u)$ and then $w=1-(1-r)v$ reduces the integral to
+$(1-r)^{-3}\int_r^1(1-r/w)^2dw$; its primitive is $w-2r\log w-r^2/w$. Dominated convergence proves both endpoints from the integral, avoiding cancellation in the quotient formula. Positivity and the strict decrease of the factor $1-r$ show that $W$ decreases strictly on $[0,1]$.
+
+For a zero source eigenvalue use $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$: all $P_i,T_i,J_{ij},K$ and the reference supports stay fixed, while $\lambda_{i,\varepsilon}=(1-\varepsilon)\lambda_i+\varepsilon$. Actual entropies and full returns are continuous on these fixed finite supports. For each distinct pair the high likelihood has a positive limit; since $m_\varepsilon\le\lambda_{j,\varepsilon}$, the kernel in $B_m$ is bounded by $(1+\lambda_{i,\varepsilon}u)^{-2}$, a common integrable majorant near the limit. Thus $B_m$ also converges. In particular a positive-to-zero pair contributes $J_{ij}\lambda_i$ to $Q\overline W$, and no coincident-zero integral is assigned. Singular references are handled by the initial support restriction. Threshold endpoints are harmless in the finite integrals; their strict/open convention in (1116.4) is fixed throughout.
+
+When $Q>0$, $B_m\ge Q\overline W>0$, and the resulting range of certified actual scores includes
+
+$$
+\frac{e^2}{a}\le\min\left\{
+\frac{4(1-e^{-a})}{a},\ \frac{E_2}{B_m},\
+\frac{[Q+\sqrt{Q(4\eta-3Q)}]^2}{B_m}\right\}
+\le\frac{16\eta}{3\overline W}.
+\tag{1116.9}
+$$
+
+If $Q=0$, Lemma 431.1 gives $Y=\rho$, and data processing in both directions gives $a=0$.
+
+The example below uses the rational logarithm comparison
+
+$$
+2\sum_{k=0}^{n-1}\frac{z^{2k+1}}{2k+1}
+\le\log\frac{1+z}{1-z}
+\le2\sum_{k=0}^{n-1}\frac{z^{2k+1}}{2k+1}
++\frac{2z^{2n+1}}{(2n+1)(1-z^2)}
+\tag{1116.10}
+$$
+
+for $0\le z<1$. This follows by summing the odd terms of the logarithm series and bounding the positive remainder by a geometric series. The cubic Taylor bound gives $e^{7/10}>2$ and hence $\log 64<21/5$. Substitution in (1116.8) gives $W(1/64)>121/135$.
+
+**Proposition 1116.2 (strict refinement on a rational CPTP measurement).** There is a three-level commuting pair with connected Petz transition graph for which the integrated certificate in (1116.9) is strictly smaller than the coefficient in (1116.1).
+
+**Proof.** Take
+
+$$
+\sigma=\frac1{4161}\operatorname{diag}(4096,64,1),\quad
+\rho=I_3/3,\quad
+(\lambda_1,\lambda_2,\lambda_3)=(1387/4096,1387/64,1387).
+\tag{1116.11}
+$$
+
+These are three strictly positive levels separated by 64; the old cap coefficient is $11362304/2731>6$, and $f(\rho,\sigma)^2=73/171<1/2$. For a direct small-loss example use the orthogonal matrix
+
+$$
+H=\frac1{500001}
+\begin{pmatrix}-499999&-1000&-1000\\-1000&500000&-1\\-1000&-1&500000\end{pmatrix},
+\qquad\Phi_H(Z)=\operatorname{diag}(HZH^*).
+\tag{1116.12}
+$$
+
+Its Kraus operators $|k\rangle\langle h_k|$ make it CPTP. If $S_k=\sum_iH_{ki}^2s_i$, then $X=I_3/3$ and its entire return and transitions are
+
+$$
+Y_{ij}=\sqrt{s_is_j}\sum_k\frac{H_{ki}H_{kj}}{3S_k},\qquad
+J_{ij}=s_is_j\sum_k\frac{H_{ki}^2H_{kj}^2}{S_k}.
+\tag{1116.13}
+$$
+
+All off-diagonal $J_{ij}$ are positive and all three off-diagonal entries of $Y$ are nonzero. Exact rational arithmetic gives $\eta=2709/4096$ and
+
+$$
+\begin{gathered}
+a=\frac13\log R,\quad
+R=\frac{S_1S_2S_3}{s_1s_2s_3}
+=\frac{1394568165323039989739655420210241}{1371758573470507764060685871319616},
+\quad 1<R<103/100,\\
+0<a<1/100,\qquad
+\frac{e^2}{a}<\frac{16}{3}\frac{2709/4096}{121/135}
+=\frac{121905}{30976}<\frac{199}{50}
+<\frac{4(1-e^{-a})}{a}.
+\end{gathered}
+\tag{1116.14}
+$$
+
+The last comparison follows from $1-e^{-a}\ge a-a^2/2$. The upper bound $121905/30976$ comes from the integrated term in (1116.9). The connected transition graph and the three nonzero off-diagonal return entries follow directly from (1116.13).
+
+Section 424 supplies the Petz transition matrix and the BKM comparison. Lemma 431.1 supplies the squared-difference estimate in (1116.7), and §431.2 retains the numerator $1+mu$ of the loss kernel. Section 433 uses the single-projection trace-norm estimate in its two-likelihood analysis. The integrated estimate uses both complementary thresholds and yields the median-deviation factor in (1116.7). For every fixed separation of likelihood ratios, the coefficient-four limit in §463 remains attainable by its three-likelihood family $x/(1-x),1,(1-x)/x$ as $x\downarrow 0$.
+
+## 追加锚（本行以下为增补区）

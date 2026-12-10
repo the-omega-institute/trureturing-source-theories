@@ -1,0 +1,41 @@
+## 1116. Threshold identities for the full ordinary return, with the existing coefficient-four boundary
+
+Continuation V, Theorem 462.1, gives
+$$
+e^2\le4(1-e^{-a})\le4a
+\tag{1116.1}
+$$
+for commuting input densities and any CPTP channel. Proposition 463.1 shows that four is sharp even with a retained qubit. This section controls the same full ordinary return by integrating the actual transition weights across likelihood thresholds. The integrated certificate improves (1116.1) on the rational measurement in Proposition 1116.2.
+
+Let $\rho,\sigma$ be densities on finite-dimensional carriers, $[\rho,\sigma]=0$, and $\operatorname{supp}\rho\subseteq p=\operatorname{supp}\sigma$. Let $\Phi$ be any CPTP map with finite-dimensional output, and set
+
+$$
+\begin{gathered}
+S=\Phi(\sigma),\quad X=\Phi(\rho),\quad
+\mathcal R(Z)=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma,\\
+Y=\mathcal R(X),\quad a=D(\rho\Vert\sigma)-D(X\Vert S),\quad
+e=\|\rho-Y\|_1,\quad A=\sigma^{-1}\rho=\sum_i\lambda_iP_i.
+\end{gathered}
+\tag{1116.2}
+$$
+
+All powers use the entire positive supports; logarithms are natural and trace norms are unhalved. The supported map $\mathcal R:\mathcal B(\operatorname{supp}S)\to\mathcal B(p)$ is CPTP. On ambient carriers use $\mathcal R(qZq)+\operatorname{Tr}((I-q)Z)\omega$, where $q=\operatorname{supp}S$ and $\omega$ is a fixed density on $p$. The supported and completed maps agree on $X$ and $S$. Write
+
+$$
+\begin{aligned}
+K(F)&=p\Phi^*\!\left(S^{-1/2}\Phi(\sqrt\sigma F\sqrt\sigma)S^{-1/2}\right)p,\\
+s_i&=\operatorname{Tr}\sigma P_i,\quad T_i=\Phi(\sigma P_i),\quad
+J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2}.
+\end{aligned}
+\tag{1116.3}
+$$
+
+Here $K(I)=I$, $\operatorname{Tr}\sigma K(F)=\operatorname{Tr}\sigma F$, $J_{ij}=J_{ji}\ge0$, and $\sum_jJ_{ij}=s_i$, as in §§424 and 431. In particular $Y=\sqrt\sigma K(A)\sqrt\sigma$ is the actual normalized return, and $m\sigma\le Y\le M\sigma$ for $m=\min\lambda_i$, $M=\max\lambda_i$. For $\Phi=\operatorname{Tr}_E$ this is exactly
+
+$$
+Y=\sqrt\sigma[I_E\otimes Q_R^{-1/2}P_RQ_R^{-1/2}]\sqrt\sigma,
+\quad P_R=\operatorname{Tr}_E\rho,\quad Q_R=\operatorname{Tr}_E\sigma,
+$$
+
+and $a$ is the actual discarded entropy $\Delta$. The conclusions allow arbitrary finite source and retained dimensions, positive-support spectra and likelihood counts.
+

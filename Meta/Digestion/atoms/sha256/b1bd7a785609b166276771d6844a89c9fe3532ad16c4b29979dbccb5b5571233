@@ -1,0 +1,48 @@
+**Proposition 1116.2 (strict refinement on a rational CPTP measurement).** There is a three-level commuting pair with connected Petz transition graph for which the integrated certificate in (1116.9) is strictly smaller than the coefficient in (1116.1).
+
+**Proof.** Take
+
+$$
+\sigma=\frac1{4161}\operatorname{diag}(4096,64,1),\quad
+\rho=I_3/3,\quad
+(\lambda_1,\lambda_2,\lambda_3)=(1387/4096,1387/64,1387).
+\tag{1116.11}
+$$
+
+These are three strictly positive levels separated by 64; the old cap coefficient is $11362304/2731>6$, and $f(\rho,\sigma)^2=73/171<1/2$. For a direct small-loss example use the orthogonal matrix
+
+$$
+H=\frac1{500001}
+\begin{pmatrix}-499999&-1000&-1000\\-1000&500000&-1\\-1000&-1&500000\end{pmatrix},
+\qquad\Phi_H(Z)=\operatorname{diag}(HZH^*).
+\tag{1116.12}
+$$
+
+Its Kraus operators $|k\rangle\langle h_k|$ make it CPTP. If $S_k=\sum_iH_{ki}^2s_i$, then $X=I_3/3$ and its entire return and transitions are
+
+$$
+Y_{ij}=\sqrt{s_is_j}\sum_k\frac{H_{ki}H_{kj}}{3S_k},\qquad
+J_{ij}=s_is_j\sum_k\frac{H_{ki}^2H_{kj}^2}{S_k}.
+\tag{1116.13}
+$$
+
+All off-diagonal $J_{ij}$ are positive and all three off-diagonal entries of $Y$ are nonzero. Exact rational arithmetic gives $\eta=2709/4096$ and
+
+$$
+\begin{gathered}
+a=\frac13\log R,\quad
+R=\frac{S_1S_2S_3}{s_1s_2s_3}
+=\frac{1394568165323039989739655420210241}{1371758573470507764060685871319616},
+\quad 1<R<103/100,\\
+0<a<1/100,\qquad
+\frac{e^2}{a}<\frac{16}{3}\frac{2709/4096}{121/135}
+=\frac{121905}{30976}<\frac{199}{50}
+<\frac{4(1-e^{-a})}{a}.
+\end{gathered}
+\tag{1116.14}
+$$
+
+The last comparison follows from $1-e^{-a}\ge a-a^2/2$. The upper bound $121905/30976$ comes from the integrated term in (1116.9). The connected transition graph and the three nonzero off-diagonal return entries follow directly from (1116.13).
+
+Section 424 supplies the Petz transition matrix and the BKM comparison. Lemma 431.1 supplies the squared-difference estimate in (1116.7), and §431.2 retains the numerator $1+mu$ of the loss kernel. Section 433 uses the single-projection trace-norm estimate in its two-likelihood analysis. The integrated estimate uses both complementary thresholds and yields the median-deviation factor in (1116.7). For every fixed separation of likelihood ratios, the coefficient-four limit in §463 remains attainable by its three-likelihood family $x/(1-x),1,(1-x)/x$ as $x\downarrow 0$.
+
