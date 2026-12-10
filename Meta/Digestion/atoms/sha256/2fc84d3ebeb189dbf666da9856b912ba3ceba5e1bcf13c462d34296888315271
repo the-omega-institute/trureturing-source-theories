@@ -1,0 +1,27 @@
+### 487.6. Source precedence, extension significance and replay evidence
+
+The original norm/time threshold is Wu's (3.53):
+
+$$
+ \|\Phi_t\|_{p\to r}\le1
+ \quad\Longleftrightarrow\quad
+ e^{-2t}\le\frac{B_p(\beta)}{B_r(\beta)},\qquad
+ B_s(\beta)=\frac{\sinh(\beta/(2s'))}{\sinh(\beta/(2s))},\quad
+ B_s(0)=s-1.
+ \tag{487.34}
+$$
+
+Conjecture 3.14 asks this for $1<p\le r<\infty$ and bounded $A$. Wu v1 already proves the crossing range $p\le2\le r$ in Theorem 3.12 and the tracial case in Remark 3.15. The sufficient signed-spin program (3.54) quantifies over every finite signed-spin system with $1\le\mu_j^4\le e^\beta$, every commutation-sign choice, every $1<s<\infty$ and every positive invertible input. The present result concerns exponent three, one pair of actual CAR fields and the precise four-root sector above. It does not prove that signed-spin program, a new norm/time threshold, or the unrestricted conjecture.
+
+The pinned Theory supplies the following precedence and boundaries.
+
+| Input | Exact role and retained attribution |
+| --- | --- |
+| IV.255,267–268,270–277 | Original transition costs and entropy, shared budgets, sharp projection coupling, spectator-Bloch family, occupation elimination, saturation identities and stability constant $288$. |
+| Reference and Control §32B, Theorem 32.4, and the prior Spin(6) reduction cited by IX.482–485 | The full weighted fixed-charge lower minimum, including its equal-weight lower profile. These lower profiles are inherited. |
+| IX.482 | The sharp upper profile and mixed-direction interpretation. |
+| IX.484 | Exact loop-Gram equivalence with both directed-root capacities, and the existing rational lower floor. |
+| IX.485 | The equivalence of all weights to one simultaneous closed perspective intersection per cut. |
+| IX.486 | The joined negative table, its exact score, and its already established nilpotency and adjoint-CAR exclusion. |
+| `wu-coupled-car-diagonal-closure/coordinator-real-disk-criterion.txt` and `coordinator-annuli-reduction.txt` | Supplied structural inputs for the eleven real disk directions and the two-complex-variable annulus reduction, independently rederived in Propositions 487.2–487.3. |
+| `wu-coupled-car-diagonal-closure/proof.txt` and its two replay scripts | The sector dual certificate, equality reduction, rational Gaussian physical frame and phase-coupling fixtures audited here. |

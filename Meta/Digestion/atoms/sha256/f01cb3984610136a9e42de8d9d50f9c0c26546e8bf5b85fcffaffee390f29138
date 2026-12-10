@@ -1,0 +1,6 @@
+# Wu cubic signed cold spectral transfer, continuation X — an exact sign sector and shared-edge CAR feasibility
+
+This volume continues [Continuation IX, §§483–486](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md) at immutable Theory commit [`cbe2a04d7d6b62ec9aeb1501d934044c3a275fe6`](https://github.com/the-omega-institute/trureturing-source-theories/commit/cbe2a04d7d6b62ec9aeb1501d934044c3a275fe6). Continuation IX and its existing sections remain byte-for-byte unchanged. This new volume uses `generic-v1` and preserves its published text; subsequent additions belong after its terminal append anchor.
+
+The original model, one-mode theorem, coefficient and Conjecture 3.14 are due to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1). The results here are ordinary mathematical proofs with finite exact arithmetic. Formalization and any frozen proof status belong to the main repository's separate verification process.
+

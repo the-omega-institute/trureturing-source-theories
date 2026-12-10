@@ -1,0 +1,30 @@
+**Proposition 487.2 (exact disk criteria).** For any $d\in\mathbb C^4$ and nonnegative $R$, the system $Bu=d$, $|u_{ij}|\le R_{ij}$ is feasible exactly when
+
+$$
+ \operatorname{Re}\sum_i\overline{y_i}d_i
+ \le\sum_{i<j}R_{ij}|y_i+y_j|
+ \qquad\text{for every }y\in\mathbb C^4.
+ \tag{487.22}
+$$
+
+If $d=e^{i\theta}h$ for a real vector $h$, feasibility is equivalent to the following eleven absolute-value cuts:
+
+$$
+ \begin{aligned}
+ |h_i|&\le\sum_{j\ne i}R_{ij} &&(4\text{ cuts}),\\
+ \left|2h_i-\sum_jh_j\right|
+ &\le2\sum_{\substack{j<k\\j,k\ne i}}R_{jk} &&(4\text{ cuts}),\\
+ |h_i+h_j-h_k-h_l|&\le2(R_{ij}+R_{kl})
+ &&(3\text{ complementary pair partitions}).
+ \end{aligned}
+ \tag{487.23}
+$$
+
+Proof. The image under $B$ of the product of closed disks is compact and convex in $\mathbb C^4\cong\mathbb R^8$. Its support function at $y$ is the right side of (487.22), since each edge can align independently with $y_i+y_j$. Real hyperplane separation proves the converse. The plus sign records the nonoriented incidence and cannot be replaced by a difference.
+
+In the collinear case rotate by $e^{-i\theta}$ and take real parts of any feasible edge allocation. Conversely a real allocation gives a complex one. Thus the exact real image is the zonotope $B\prod_e[-R_e,R_e]$, with support function $\sum_eR_e|y_i+y_j|$ for real $y$.
+
+For completeness, the hyperplanes $y_i+y_j=0$ split $\mathbb R^4$ into pointed polyhedral cones: their common kernel is zero because the full graph contains triangles. On each cone the support inequality is linear, so it suffices on that cone's extreme rays. Such a ray annihilates three independent edge columns. A three-edge graph on four vertices is either a spanning tree or a triangle and one isolated vertex. The triangle equations force its three coordinates to zero and yield one coordinate normal $e_i$. A tree forces equal absolute values and opposite signs across its bipartition. Up to overall sign the resulting normals are the four $e_i$ and the seven nonconstant sign vectors in $\{-1,1\}^4$ with first entry $+1$. Their supports are exactly (487.23). These directions suffice with arbitrary zero radii too, because the same linearity argument applies without a full-dimensional image. The finite replay enumerates all twenty three-edge graphs and recovers precisely these eleven directions. $\square$
+
+For noncollinear complex charges (487.22) remains the exact dual test. Applying (487.23) separately to real projections is not used as a sufficient test: the complex edge allocation must be simultaneous.
+

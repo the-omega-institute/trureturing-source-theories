@@ -1,0 +1,73 @@
+**Proposition 487.4 (an open physical part of the sector).** Sector (487.8) contains a relatively open set in the full complex unitary frame manifold with all thirty-two transition entries positive and both loop Grams of rank exactly two.
+
+Proof. Let
+
+$$
+ R=\begin{pmatrix}4/5&-3/5\\3/5&4/5\end{pmatrix},\qquad U_0=R\otimes I.
+$$
+
+Let $H_{ij}(\omega)$ be identity off coordinates $i,j$ and have the block
+
+$$
+ \begin{pmatrix}
+ 99/101&-(20/101)\bar\omega\\
+ (20/101)\omega&99/101
+ \end{pmatrix}
+ \quad\text{on }i,j.
+ \tag{487.28}
+$$
+
+Right-multiply $U_0$ by $H_{01}(i)$, $H_{12}(1)$, $H_{23}(i)$ in that order, then reorder the columns as $(3,1,2,0)$. Call the result $U$. Every factor is exactly unitary, with rational Gaussian entries. Set $A^a=U^{\ast}J_aU$ and $V^a_{ij}=|A^a_{ij}|^2$. This is one actual common frame, not separately chosen transition matrices or loop phases. In particular all full CAR identities hold.
+
+Exact rational substitution gives
+
+$$
+ \begin{aligned}
+ \min_{a,i,j}V^a_{ij}&=\frac{104132014720000}{110462212541120451001}>0,\\
+ \max_{a,i,j}V^a_{ij}&=\frac{5758449452848800576}{6767854410175500625}<1,\\
+ 9(W_{00}+W_{11})-C_{00}-C_{11}-C_{33}
+ &=\frac{2681297547663585239112030192}{704265643832481075413250625}>0.
+ \end{aligned}
+ \tag{487.29}
+$$
+
+For each mode take $w^a=(z_0^a+z_1^a,z_0^a+z_2^a,z_0^a+z_3^a)$ and its real Gram $G^a_{rs}=\operatorname{Re}(w_r^a\overline{w_s^a})$. Both determinants vanish. For the warm Gram its principal minor on coordinates $2,3$ is positive; for the cold Gram its principal minor on coordinates $1,3$ is positive, with exact values respectively
+
+$$
+ \frac{1476306425328854777856}{1126825030131969720661201},\qquad
+ \frac{45304573474043909804506742784}{117257864492369852051862561201601}.
+ \tag{487.30}
+$$
+
+Here Gram coordinates are numbered $1,2,3$ in partition order $01|23,02|13,03|12$. Construction as real Grams proves PSD and rank at most two; the positive minors prove rank exactly two. Their traces, all three required offdiagonals and the inverse loop reconstruction (484.4) agree exactly. For all twelve mode/pair capacities, the replay checks the sign-safe equivalent conditions
+
+$$
+ r=1-V^{1-a}_{ij}-V^{1-a}_{ji}-(q_i^a-q_j^a)^2-|z_i^a+z_j^a|^2\ge0,
+ \qquad r^2\ge4V^{1-a}_{ij}V^{1-a}_{ji}.
+ \tag{487.31}
+$$
+
+This retains both directed roots.
+
+For the full weighted family, feasible interior perspective points $X_w$ for cuts $01,02,03,12,13,23$ are, respectively,
+
+$$
+ \frac{23}{1024},\quad\frac{75}{1024},\quad\frac{367}{512},\quad
+ \frac{367}{512},\quad\frac{75}{1024},\quad\frac{23}{1024}.
+ \tag{487.32}
+$$
+
+All three residuals $-P_w,-P_c,-P_d$ of (485.1) are strictly positive at each proposed point; their exact fractions are retained in the replay output. This proves every nonnegative weight on each cut by Lemma 485.1, rather than a finite sample of weights. The same frame satisfies every other retained condition by physical necessity. The independent replay additionally checks all eight balances, ten budgets, twelve projection rows, twenty-eight occupation rows, individual loop bounds, all six sharp profiles, the identities giving all twenty-four signed mixed directions, all $221$ selected affine rows raw and balance-shifted, and all $96$ relabelled stability inequalities with constant $288$. Trace-zero actual loops supply all separate polygons, and (487.31) supplies the continuous spectator inequalities and all their tangent consequences.
+
+The exact scores are
+
+$$
+ \Phi=\frac{4475912410144994345626000287529092087}{2458248312007018057405899835842560000},\qquad
+ \Delta_{\rm rel}=\frac{497323601127221593958444476392121343}{2458848470286316645798821198107170000}>0.
+ \tag{487.33}
+$$
+
+The replay also verifies (487.17) on this point and all four incidence equations (487.27), both cross annuli and the phase identity (487.26) from its actual amplitudes.
+
+Strict sector slack, positive entries and a positive two-minor in each real Gram persist under small complex unitary perturbations. Physical loop Grams always have rank at most two. Thus a neighborhood of this frame has both ranks two and remains in the sector. The four distinct positive masses are unchanged throughout this variation, so all these densities are faithful. This proves the proposition. $\square$
+

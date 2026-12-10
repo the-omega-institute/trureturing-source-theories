@@ -1,0 +1,52 @@
+{
+  "section": 487,
+  "theory_pin": "cbe2a04d7d6b62ec9aeb1501d934044c3a275fe6",
+  "verdict": "PASS",
+  "review_verdict": "VALID_WITH_STATED_SCOPE",
+  "review_evidence_sha256": "b8c9bb7b860d3dc074f2e040725d67ddaf1e1d879248b3ec6d205f7e34ef53d1",
+  "reviewed_manuscript_sha256": "f8dba5c56c18075280b667c5184f5b836d0a8c7b578a946114729271d729c62b",
+  "published_manuscript_sha256": "14a511f41a494cedab04f2e420e5a2d24dd15a8e9daf11d15fb66c2419d44518",
+  "original_audit_replay_sha256": "95c18043424f521973757b07027fc9717f39f0d1a265d27c4628cfeae496da7f",
+  "original_audit_output_sha256": "a918dd36e95ee08e220c25ee0ffa3b974f2ddc30c8012b7c29a0cbf643f50b3c",
+  "public_artifact_sha256": {
+    "docs/develop/wu-shared-car-sector-487/audit_replay.py": "7098b2650524689a88dd4079fbc754e8c6edc9ec725ba297b353b615b5f25d5a",
+    "docs/develop/wu-shared-car-sector-487/audit-output.json": "9c2adcba404f538f97aafb37d8d85d3776f5fe5a1e249885645a1d26f380c262"
+  },
+  "existing_input": {
+    "path": "docs/develop/theory/wu-warm-coherence-evidence/sharp/bloch-cuts.json",
+    "sha256": "3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6",
+    "blob": "07f5f9f6dfc681568001e69c725e85ec1bf8168a"
+  },
+  "all_mathematical_output_fields_exact": true,
+  "changed_output_fields": [
+    "sealed_input_sha256"
+  ],
+  "mathematical_computations_unchanged": true,
+  "artifact_instruction_edits_only": true,
+  "corrected_warm_gram_minor_coordinates": [
+    2,
+    3
+  ],
+  "private_review_archive": "The complete sealed proof, original checkers and outputs, pinned prior volumes and cached Wu v1 remain in the durable private review archive. The public replay imports none of them; original cross-check expectations are literal exact constants. Original hashes and attribution remain in the manuscript.",
+  "original_review_file_sha256": {
+    "WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": "f8dba5c56c18075280b667c5184f5b836d0a8c7b578a946114729271d729c62b",
+    "audit-output.json": "a918dd36e95ee08e220c25ee0ffa3b974f2ddc30c8012b7c29a0cbf643f50b3c",
+    "audit_replay.py": "95c18043424f521973757b07027fc9717f39f0d1a265d27c4628cfeae496da7f",
+    "author/coordinator-annuli-reduction.txt": "9f0f56809cf35089d311283da72d39e09ca8513a1ee559a2b2386307cf546476",
+    "author/coordinator-real-disk-criterion.txt": "4089cce8d087bfd8e32de24f5433ab1c3b43be23658a7f3b6e89a8d7f37c58db",
+    "author/exact-output.json": "a17315323d1b36afb7c5525acc6d53937b831dadece54f126bfb9c487e6517f1",
+    "author/exact_replay.py": "fee90abd54513d6733747a03f6b51362c9b48a5ec683b7a9300235d5d5b617f9",
+    "author/independent-output.json": "95e60b86946f3ef96dd7faf2e8c3b0369c530d83827da1ffe1d4f16405c87f20",
+    "author/independent_check.py": "90e0ba39b9ae45efe005544bfb5a55a1d7e944efa381a80170a44637a6272193",
+    "author/proof.txt": "14ee8e501e9d6ce449ab0ff6287523cc3473bbe69b1950221088de0b33f4efaf",
+    "pinned/bloch-cuts.json": "3b6eb250d8972f6434221b9c7bf94b28658d1bc52a143ef339fb583e5eaf91f6",
+    "pinned/theory-IV.txt": "cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76",
+    "pinned/theory-IX.txt": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7",
+    "pinned/wu-primary-excerpts.txt": "58d8098cbae9370c689c588a1ec134dcef923c99ca9fe6d245f7f984c618887e",
+    "pinned/wu-v1.html": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "source-precedence-search.txt": "85030a341b31784c883388a53b76db98d71fd2048a610ba98090b4545ba581a8",
+    "writer-handoff.txt": "690462d7d7dcf80fe04d7692e703b8c004ccbc879fa8f763c2a865ca00434864"
+  },
+  "scope": "Sector theorem plus exact one-relation incidence/annulus criteria. No global physical sign or conjecture closure.",
+  "dependencies": "Python standard library and the existing SHA-pinned cut rows only; assertions enabled; no network or writes."
+}
