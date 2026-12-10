@@ -673,3 +673,335 @@ physical antecedents are in §§1130.4–1130.5 and 1132. This is a
 repository-derived ordinary proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 1134. The logarithmic strip at the faithful boundary
+
+**Theorem 1134.1 (A logarithmic threshold in the retained log ratio).**
+There is a universal $\Lambda_0>1$ such that the exact complex gap
+(1132.6) of the adaptive weight (1132.1) satisfies
+$$
+ \mathcal M(r,\omega,\eta)\succeq
+ \frac1{132}\min\{|\eta|/\Lambda,1\}B
+ \quad\text{if}\quad
+ \Lambda\ge\Lambda_0,\quad |\eta|\ge16\log\Lambda ,
+\tag{1134.1}
+$$
+where $\Lambda=\log(\alpha/\beta)$, $\eta=\log(x/y)$ and $B$ is the
+diagonal budget in (1133.1). This includes every retained orientation
+and coherence phase. The bound applies to the same arbitrary complex
+test matrices and exact retained trace constraint as Theorem 1133.1.
+
+**Proof.** By the pair exchange in Theorem 1133.1 take $\eta>0$. Theorem
+1133.1 covers $|\eta|\ge 16(1+\Lambda)$, so it suffices for $\Lambda\ge1$
+to treat $16\log\Lambda\le\eta\le32\Lambda$. Put
+$$
+ \kappa=\eta/\Lambda,\qquad n=\frac{\kappa}{1+\kappa},\qquad g=1-n.
+$$
+In this region $g\ge1/33$. Write $q=e^{-\eta}$. Both
+$q\le\Lambda^{-16}$ and $\beta=(1+e^\Lambda)^{-1}=O(\Lambda^{-16})$
+as $\Lambda\to\infty$. All estimates below are uniform in the stated
+region and within each specified orientation range. We have
+$$
+ n_+=n+O(\beta+q),\qquad
+ 0\le n_-\le C\Lambda(\beta+q),\qquad
+ \gamma=g+O(\Lambda^{-15}).
+\tag{1134.2}
+$$
+The formula for $n_+$ is (1133.2). Since $1/h=O(\eta)=O(\Lambda)$,
+the arithmetic-mean upper bound on $m(\beta x,\alpha y)$ gives the
+bound for $n_-$, including the coincidence $\eta=\Lambda$. Also
+$$
+ |f_+-1|+|f_-|\le 2(\beta+\sqrt q)=O(\Lambda^{-8}).
+\tag{1134.3}
+$$
+Use the exact primary scale and its ratio to the source term,
+$$
+ b_+=\frac4\Lambda(\alpha-r/\Lambda),\qquad
+ A_0=\frac{4h}{b_+}
+ =\frac{1-q}{1+q}\frac{\Lambda}{\eta(\alpha-r/\Lambda)} .
+\tag{1134.4}
+$$
+Then $B_{11}=b_+$, $B_{22}/b_+=1+O(q)$, and
+$B_{33},B_{44}\asymp\Lambda^{-2}$. Here $b_-=4(r/\Lambda-\beta)/\Lambda$
+and $yb_+=O(q/\Lambda)$. The same estimates give $\gamma\ge1/66$
+for large $\Lambda$.
+
+First suppose $u\le\beta$. Then $a\le u+\beta\le2\beta$ and
+$\delta=2\beta r(1-u)/a\ge r(1-\beta)$. The source norm
+$\|S+RR^*/d\|$ stays bounded using $d\ge a^2$,
+$d\ge\theta^2/66$, and $0\le n_\pm,f_\pm\le1$.
+Thus $4h(S+RR^*/d)$ has norm $O(1/\eta)=o(1)$, and (1132.6)
+gives $\mathcal M\succeq B$ on this orientation range.
+
+For $u\ge\beta$ put $d_0=u^2+g\theta^2$, where $\theta^2=u(1-u)$.
+We have $d_0\ge gu$ and $|a-u|\le\beta$. In particular
+$$
+ \frac{|a^2-u^2|}{d_0}\le\frac{3\beta}{g},\qquad
+ \frac{\theta^2}{d_0}\le\frac1g,\qquad
+ \frac{|a-u|}{\sqrt{d_0}}\le\sqrt{\frac{\beta}{g}} .
+\tag{1134.5}
+$$
+With (1134.2) these give $d/d_0=1+O(\Lambda^{-15})$.
+Let $L$ be the two-coordinate matrix on the first two coordinates,
+$$
+ L=\begin{pmatrix}0&0\\0&n\end{pmatrix}
+ +\frac1{d_0}
+   \begin{pmatrix}u\\g\theta\end{pmatrix}
+   \begin{pmatrix}u&g\theta\end{pmatrix}.
+\tag{1134.6}
+$$
+Extend $L$ by zero on the other two coordinates. Uniformly for $u\ge\beta$,
+$$
+ 4h B^{-1/2}(S+RR^*/d)B^{-1/2}=A_0 L+O(\Lambda^{-2})
+\tag{1134.7}
+$$
+in operator norm. Indeed for $E_B=\sqrt{b_+}B^{-1/2}$ the first two
+diagonal entries are $1+O(q)$ and the last two are $O(\sqrt\Lambda)$.
+In $E_B S E_B$ all terms other than the primary cross entry are
+$O(\Lambda\beta+\Lambda n_-)$, and that entry is $n+O(\beta+q)$.
+For $E_B R/\sqrt d$, the first two entries approximate
+$(u,g\theta)/\sqrt{d_0}$ within $O(\Lambda^{-8})$ using
+(1134.2), (1134.3) and (1134.5). The third has size at most
+$C\sqrt\Lambda(|f_-|+n_-)$ and the fourth has size at most
+$C\sqrt\Lambda\beta$. These errors are $O(\Lambda^{-7})$.
+The vectors have bounded norm. Multiplication by $A_0=O(\Lambda)$
+leaves an error $O(\Lambda^{-2})$ in the normalized form.
+
+In the first two coordinates put
+$$
+ e=(\sqrt u,\sqrt{1-u}),\qquad
+ v=(-\sqrt{1-u},\sqrt u).
+$$
+Extend these by zero on the last two coordinates. The positive term
+from $F$ in (1132.6), normalized by $B$, is $A\,ww^*$, where
+$w=B^{-1/2}F/\|B^{-1/2}F\|$ and $A=4x\|B^{-1/2}F\|^2/a$.
+The primary two coordinates of $F$ are
+$\alpha\sqrt u\,e$ and have size at least a constant times
+$\sqrt{\Lambda u}$ after normalization by $B$. The last two
+coordinates have norm at most $C\Lambda\beta$, whose ratio
+to $\sqrt{\Lambda u}$ is at most $C\sqrt{\Lambda\beta}$.
+Also $B_{11}/B_{22}=1+O(q)$, so
+$\|w-e\|=O(q+\sqrt{\Lambda\beta})$.
+The bound $\alpha u\le a\le2u$ gives constants
+$c'>0$ and $C'$ with $c'\Lambda\le A\le C'\Lambda$.
+Consequently the normalized $F$ term equals $Aee^*$ up to
+$O(\Lambda^{-2})$ in operator norm.
+
+The vectors $e,v$ diagonalize (1134.6). In fact
+$e^T(u,g\theta)=\sqrt u(g+nu)$ and
+$v^T(u,g\theta)=-nu\sqrt{1-u}$. The contribution to $e^*Lv$ from
+the rank-one term is $-n\sqrt{u(1-u)}$, which cancels the diagonal
+term. The diagonal values are
+$$
+ e^*Le=1,\qquad v^*Lv=\frac{un}{g+nu}\le n .
+\tag{1134.8}
+$$
+Thus $I-A_0L+Aee^*$ has eigenvalue at least $1-A_0+A$ on $e$,
+at least $1-A_0n$ on $v$, and exactly one on the remaining
+two coordinates. The first bound tends to infinity uniformly,
+since $A\ge c'\Lambda$ and $A_0=O(\Lambda/\eta)=o(\Lambda)$.
+By (1134.4),
+$$
+ A_0n=\frac{1-q}{1+q}\frac1{(1+\eta/\Lambda)(\alpha-r/\Lambda)} .
+$$
+For large $\Lambda$, $\alpha-r/\Lambda\ge1-2/\Lambda$. The denominator
+is at most $33$ and exceeds one by at least
+$(\eta-66)/\Lambda\ge\eta/(2\Lambda)$, since $\eta\ge16\log\Lambda$.
+Therefore $1-A_0n\ge\eta/(66\Lambda)$. The $O(\Lambda^{-2})$ errors
+in (1134.7) and in the $F$ term are absorbed by half this bound
+for large $\Lambda$. The other slack terms of (1132.6) are positive.
+This gives (1134.1) on the intermediate region. The small-$u$ estimate
+and Theorem 1133.1 cover the other regions. The same phase conjugation
+and homogeneity as in that theorem apply. $\square$
+
+For $\Lambda\ge\Lambda_0$, an arbitrary finite faithful environment
+whose distinct eigenvalues have log separations at least
+$16\log\Lambda$ satisfies the physical Hessian and pointwise ratio
+bounds (1132.5). Apply Theorem 1134.1 on the unbalanced pairs
+and Theorem 1132.1 on the balanced pairs and scalar terms. This
+uses the same assembly with both marginal constraints as
+Corollary 1133.2. The remaining regime near the faithful boundary,
+including fixed unbalanced ratios, and the nonlinear uniform
+constants require further estimates.
+
+## 追加锚（本行以下为增补区）
+
+## 1135. All environmental ratios near the rank-one retained boundary
+
+**Theorem 1135.1 (A uniform faithful-boundary region for the full complex pair).**
+There is a universal $\Lambda_*<\infty$ such that (1132.6) is positive
+semidefinite for every $\Lambda=\log(\alpha/\beta)\ge\Lambda_*$,
+every environmental ratio $x/y>0$, every retained orientation and
+every coherence phase. The adaptive weight remains (1132.1). For
+every such retained state and every finite faithful environment,
+the Hessian and the pointwise limiting actual ratio satisfy
+(1132.5) with both original marginal constraints.
+
+**Proof.** By Theorem 1134.1 and pair exchange, it remains to consider
+$0\le\eta=\log(x/y)\le16\log\Lambda$ with $x+y=1$. All estimates
+below are uniform on that interval as $\Lambda\to\infty$. Work in
+the coordinates of (1132.6). Put $q=e^{-\eta}$ and
+$$
+ a_s=\frac1{1+\sqrt q},\qquad b_s=\frac{\sqrt q}{1+\sqrt q},
+ \qquad V=(f_+-n_+,f_--n_-)^T,\qquad D_{xy}=\operatorname{diag}(x,y).
+$$
+The symbol $V$ in this proof refers only to the two cross coordinates.
+The denominator estimates from the exact logarithmic means give
+$$
+ 0\le n_+\le C\frac{1+\eta}{\Lambda},\qquad
+ 0\le n_-\le Cq\frac{1+\eta}{\Lambda},\qquad \gamma=1-o(1).
+\tag{1135.1}
+$$
+Indeed $n_+=(\alpha-\beta q)\eta/[(1-q)(\Lambda+\eta)]$ and
+$n_-=(\alpha q-\beta)\eta/[(1-q)(\Lambda-\eta)]$ on the interval.
+Use $\eta/(1-e^{-\eta})\le1+\eta$, with its continuous value at
+zero. Also $q\ge\Lambda^{-16}$ and $\beta=O(e^{-\Lambda})$.
+Since $f_+\ge\alpha a_s$ and $f_-\ge\alpha b_s$, (1135.1) makes
+both entries of $V$ nonnegative for large $\Lambda$. Their sum is
+$\gamma$. Write $F,G$ for the exact vectors in (1132.6).
+
+The leading coefficient norm for the cross-coordinate comparison is
+$$
+ t_s=\frac{a_s^2}{x}+\frac{b_s^2}{y}
+     =\frac{2}{1+2\sqrt{xy}},\qquad
+ h t_s=\frac{\tanh(\eta/4)}{\eta/2}\le\frac12 .
+\tag{1135.2}
+$$
+The expression at zero is its limit. The weighted norm of
+$V-(a_s,b_s)$ in $D_{xy}^{-1}$ tends to zero. To see it, replacing
+$f_\pm$ by $a_s,b_s$ costs at most $2\beta/\sqrt y=o(1)$ in norm,
+and subtracting $n_\pm$ costs $O((1+\eta)/\Lambda)$ by (1135.1),
+since $x\ge1/2$ and $q/\sqrt y\le\sqrt{2q}$. Since
+$a_s^2+b_s^2=t_s/2$ and $h\le1/2$, this gives
+$$
+ Y=\frac{4h}{\gamma}VV^*
+ \preceq (2+o(1))D_{xy},\qquad
+ Y\preceq (1+o(1))I_2 .
+\tag{1135.3}
+$$
+The first bound uses weighted Cauchy–Schwarz and the second uses
+the Euclidean norm.
+
+We also need the part of the diagonal budget reserved after paying
+$4hS$. In the cross coordinates it is nonnegative. In fact the
+weighted arithmetic-geometric mean inequality integrated in $t$ gives
+$$
+ 4h n_+=4m(\alpha x,\beta y)
+ \le xb_++yb_- ,
+$$
+and the other cross coordinate follows with the eigenvalues exchanged.
+On the two outside coordinates, $S$ is the rank-one form
+$\alpha\beta|z_{++}-z_{--}|^2$, while $b_+\asymp\Lambda^{-1}$ and
+$b_-\asymp\Lambda^{-2}$. Consequently the outside part of $B-4hS$
+dominates half its outside diagonal budget for all large $\Lambda$.
+These statements hold uniformly in the orientation.
+
+Suppose first $u\ge3\beta$. Let $a',b'$ be the unique coefficients
+satisfying
+$$
+ \begin{pmatrix}\alpha&\beta\\\beta&\alpha\end{pmatrix}
+ \begin{pmatrix}a'\\b'\end{pmatrix}=V.
+$$
+The determinant of this matrix is $r$, and
+$(a',b')^T=(a_s,b_s)^T-
+\left(\begin{smallmatrix}\alpha&\beta\\\beta&\alpha\end{smallmatrix}\right)^{-1}
+(n_+,n_-)^T$. Hence
+$a'+b'=\gamma$. The correction in the $D_{xy}^{-1}$ norm is $o(1)$
+by (1135.1) and $\beta/\sqrt y=o(1)$, so
+$h(|a'|^2/x+|b'|^2/y)\le1/2+o(1)$.
+The residual has the exact splitting
+$$
+ R=a'F+b'G+J,\qquad
+ J=(\alpha(a-\gamma u),0,0,\beta(a-\gamma v))^T .
+\tag{1135.4}
+$$
+Also $a\ge\alpha u$ and
+$$
+ d/a=a+\gamma u(1-u)/a
+ \ge\alpha u+(3\gamma/4)(1-u)\ge3/4-o(1),
+$$
+using $a\le u+\beta$. Weighted Cauchy–Schwarz consequently bounds
+$$
+ \frac{4h}{d}(a'F+b'G)(a'F+b'G)^*
+ \preceq (2/3+o(1))\,\frac4a(xFF^*+yGG^*) .
+\tag{1135.5}
+$$
+The vector $J$ contributes only outside. Its first coordinate
+has size at most $u(n_++n_-)+\beta$ because $a-u=\beta(1-2u)$.
+The last has size at most $2\beta$. By $d\ge c u$, $u\ge3\beta$,
+and the two scales of $b_\pm$,
+$$
+ \frac{4h}{d} J^*B^{-1}J
+ \le C\left[\frac{(1+\eta)^2}{\Lambda}+\Lambda^2\beta\right]=o(1).
+\tag{1135.6}
+$$
+For any complex test vector, Young's inequality bounds the squared
+pairing against (1135.4) by $5/4$ times that against $a'F+b'G$ plus
+$5$ times that against $J$. The first contribution is covered by
+(1135.5). The second is covered by the reserved half of the outside
+diagonal budget by (1135.6). The nonnegative cross budget and $\delta I$
+then give the claim on this orientation region.
+
+Next let $\beta^{3/2}\le u\le3\beta$. Here $a\asymp u+\beta$,
+$d\ge c u$, and $a/\sqrt d=O(\beta^{1/4})$. In block embeddings
+below, identify a two-by-two cross-coordinate matrix with its
+extension by zero on the outside coordinates. In operator norm
+the source rank term obeys
+$$
+ \frac{4h}{d}RR^*\preceq Y+o(1)I_4.
+$$
+Indeed $R=a(\alpha,0,0,\beta)^T+\theta(0,V_1,V_2,0)^T$.
+The first vector divided by $\sqrt d$ is $O(\beta^{1/4})$,
+and $\theta^2/d\le1/\gamma$ controls the other vector. The
+positive term and the diagonal correction satisfy
+$$
+ \frac4a(xFF^*+yGG^*)=\frac{4u}{a}D_{xy}+o(1),\qquad
+ \delta I_4=\frac{2\beta}{a}I_4+o(1)
+\tag{1135.7}
+$$
+in the same norms and embeddings. For the first identity,
+the outside entries of $F,G$ divided by $\sqrt a$ are
+$O(\sqrt\beta)$, and their cross entries divided by $\sqrt a$
+differ by $o(1)$ from $\sqrt{u/a}(1,0)$ and $\sqrt{u/a}(0,1)$.
+For the second identity use $r(1-u)=1+o(1)$ and $\beta/a=O(1)$.
+
+Set $l=u/a$, $b=\beta/a$ on this range. Both coefficients are
+bounded, $l+b\ge1$, and $b\ge1/4$. Since $Y\succeq0$,
+(1135.3) implies
+$$
+ 4l D_{xy}+2b I_4-Y
+ \succeq l(4D_{xy}-Y)+b(2I_4-Y)
+ \succeq b(1-o(1))I_4 .
+$$
+This absorbs the errors in (1135.7) and the source rank estimate.
+The nonnegative $B-4hS$ finishes the intermediate orientation range.
+
+Finally suppose $0\le u\le\beta^{3/2}$. Here
+$\delta\ge2-O(\sqrt\beta)$. To bound the full source norm, use
+the exact vector splitting $R=a(\alpha,0,0,\beta)^T+
+\theta(0,V_1,V_2,0)^T$ and weighted Cauchy–Schwarz with
+$d=a^2+\gamma\theta^2$. It bounds $RR^*/d$ by the sum of the
+outside square of $(\alpha,\beta)^T$ and the cross square
+$VV^*/\gamma$. The former plus the outside part of $S$ equals
+$\operatorname{diag}(\alpha,\beta)$. For the latter,
+$V_1,V_2\ge0$ and $V_1+V_2=\gamma$ imply
+$VV^*/\gamma\preceq\gamma I_2$. The cross part of $S$ is bounded
+above by $(n_++n_-)I_2=(1-\gamma)I_2$. Therefore
+$S+RR^*/d\preceq I_4$. Now $4h\le2$, so the remaining diagonal
+deficit is at most $O(\sqrt\beta)I_4$, which $B$ dominates
+for large $\Lambda$ because its smallest entry is at least a
+constant times $\Lambda^{-2}$. This covers all orientations.
+
+The argument uses (1132.6) for the entire complex test space. The
+pair exchange and phase conjugation are as in Theorem 1133.1.
+For every finite faithful environment, combine the proved pair
+bounds with the scalar budget of Theorem 1132.1 and its exact
+assembly (§1132.5). This gives (1132.5), including original
+marginals and the positive-cost pointwise limiting ratio. $\square$
+
+The proof closes the adaptive pair gap uniformly at sufficiently
+large retained $\Lambda$. The compact faithful radii outside the
+proved orientation and ratio regions and the nonlinear $C(2)$ and
+$C(3)$ questions stay open.
+
+## 追加锚（本行以下为增补区）
