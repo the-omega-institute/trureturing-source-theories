@@ -1,0 +1,38 @@
+**Inherited weighted boundary and attribution.** The Spin(6)
+fixed-charge reduction underlying Reference and Control §32B,
+Theorem 32.4 already gives, for nonnegative weights $\eta_w,\eta_c$,
+$$
+ \eta_wD_w+\eta_cD_c\ge
+ \min_{\substack{X_w+X_c=1,\ X_j\ge0\\
+                  \sum_j h_j^2/X_j\le1}}
+ \sum_j\eta_j(X_j+h_j^2/X_j).
+ \tag{483.9}
+$$
+The zero conventions are inherited. At weights $(1/2,1)$, if
+$h_c^2\ge1/2$, this implies $D_w/2+D_c\ge1+h_c^2$:
+writing $X_w=u$, subtracting the bound from the minimized
+expression gives
+$$
+ u\!\left(-\tfrac12+\frac{h_c^2}{1-u}\right)
+       +\frac{h_w^2}{2u}\ge0.
+$$
+On $A=\{0,1\}$, table (483.2) violates this inherited consequence
+by $3692635298776996369/10^{26}$. It therefore survives the
+specified total-charge profiles, but not the full inherited weighted
+family. No claim that (483.7) is its first available physical
+separator is made.
+
+IV.275 supplies the earlier negative Gibbs table; IV.276–277 and
+IX.482 already exclude that older family. The present exact table
+proves negativity persists for precisely $\mathcal R$; the elementary
+complementary-loop deduction supplies another explicit coupling cut.
+The prior lower profiles and all-exponent $2+2$ closure retain their
+attribution. Jinsong Wu retains attribution for the original model,
+functional, sharp one-mode theorem and Conjecture 3.14. This
+nonphysical table decides neither the actual Gibbs-spectrum orbit
+nor general four-level positivity nor the original conjecture.
+The author exact replay and an independent rational replay both
+completed successfully; the independent audit additionally used the
+published constant 288 and exposed (483.9)'s scope boundary.
+This is ordinary mathematical proof with exact arithmetic.
+

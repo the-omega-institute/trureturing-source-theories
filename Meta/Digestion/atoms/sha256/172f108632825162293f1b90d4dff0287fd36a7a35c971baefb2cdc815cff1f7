@@ -1,0 +1,77 @@
+**Proposition 483.2 (complementary-loop physical certificate).**
+For every common complex physical frame and complementary pairs
+$\{i,j\}\mid\{k,l\}$, the following necessary inequality holds:
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2+(q_i^b-q_j^b)^2+
+ \max\!\left\{
+  (\sqrt{V^b_{ii}}-\sqrt{V^b_{jj}})^2,
+  (\sqrt{V^b_{kk}}-\sqrt{V^b_{ll}})^2
+ \right\}\le1.
+ \tag{483.5}
+$$
+Indeed, $z_r^b=\langle\psi_r,J_b\psi_r\rangle$ satisfy
+$\sum_r z_r^b=\operatorname{Tr}J_b=0$, so the two complementary
+loop sums have equal modulus. Both differences of magnitudes are
+bounded by this modulus. Substitution in the physical IV.270.3
+proves (483.5), with the cold parity sign intact and no real-frame
+assumption.
+
+For every real $t$ and $s>0$, tangent and Young inequalities give
+$$
+ V^a_{ij}+V^a_{ji}+2t(q_i^b-q_j^b)
+ +(1-s)V^b_{kk}+(1-s^{-1})V^b_{ll}\le1+t^2.
+ \tag{483.6}
+$$
+For $a=w,b=c,(i,j,k,l)=(0,1,2,3),t=0,s=2$, this reads
+$$
+ W_{01}+W_{10}-C_{22}+\tfrac12C_{33}\le1.
+ \tag{483.7}
+$$
+Table (483.2) exceeds its physical bound by exactly
+$$
+ \frac{2426417987}{20000000000000}>\frac1{10000}.
+ \tag{483.8}
+$$
+Thus (483.7) strictly strengthens $\mathcal R$. The nonlinear
+(483.5) also has excess greater than $1/10000$. These are explicit
+separation margins, without an assertion of a positive physical
+full-deficit margin. $\square$
+
+**Inherited weighted boundary and attribution.** The Spin(6)
+fixed-charge reduction underlying Reference and Control §32B,
+Theorem 32.4 already gives, for nonnegative weights $\eta_w,\eta_c$,
+$$
+ \eta_wD_w+\eta_cD_c\ge
+ \min_{\substack{X_w+X_c=1,\ X_j\ge0\\
+                  \sum_j h_j^2/X_j\le1}}
+ \sum_j\eta_j(X_j+h_j^2/X_j).
+ \tag{483.9}
+$$
+The zero conventions are inherited. At weights $(1/2,1)$, if
+$h_c^2\ge1/2$, this implies $D_w/2+D_c\ge1+h_c^2$:
+writing $X_w=u$, subtracting the bound from the minimized
+expression gives
+$$
+ u\!\left(-\tfrac12+\frac{h_c^2}{1-u}\right)
+       +\frac{h_w^2}{2u}\ge0.
+$$
+On $A=\{0,1\}$, table (483.2) violates this inherited consequence
+by $3692635298776996369/10^{26}$. It therefore survives the
+specified total-charge profiles, but not the full inherited weighted
+family. No claim that (483.7) is its first available physical
+separator is made.
+
+IV.275 supplies the earlier negative Gibbs table; IV.276–277 and
+IX.482 already exclude that older family. The present exact table
+proves negativity persists for precisely $\mathcal R$; the elementary
+complementary-loop deduction supplies another explicit coupling cut.
+The prior lower profiles and all-exponent $2+2$ closure retain their
+attribution. Jinsong Wu retains attribution for the original model,
+functional, sharp one-mode theorem and Conjecture 3.14. This
+nonphysical table decides neither the actual Gibbs-spectrum orbit
+nor general four-level positivity nor the original conjecture.
+The author exact replay and an independent rational replay both
+completed successfully; the independent audit additionally used the
+published constant 288 and exposed (483.9)'s scope boundary.
+This is ordinary mathematical proof with exact arithmetic.
+

@@ -1,0 +1,42 @@
+**Proposition 483.1 (a precisely scoped surviving table).** Let
+$\mathcal R$ impose nonnegativity, IV.255's eight balances and ten
+shared budgets, all twelve IV.268 rows, IV.271's twenty-eight projected
+common-occupation inequalities, and the entire IV.275.1 pairwise
+phase-blind family. On every two-element target set also impose
+$$
+ 1+q^2\le D_w+D_c\le F(q),\qquad q=|h_w|+|h_c|\le1,
+ \tag{483.1}
+$$
+where $F$ is (482.2), together with all four refined mixed directions
+(482.6). Finally impose every individual loop bound
+$V^a_{ii}\le q_i^a(1-q_i^a)$, the separate trace-zero loop polygons,
+and all relabelled IV.277 inequalities with their published constant
+$288$. This specifies scalar lower profiles; it does not include the
+full inherited weighted fixed-charge profiles discussed below.
+
+Put $N=20000000000000$. The following integer tables, divided by $N$,
+belong to $\mathcal R$:
+$$
+ NW=\begin{pmatrix}
+224811&0&0&18\\
+19999999029806&6844&0&738518\\
+520552&217986&6581564695&1428756\\
+2&2&19986834703316&6581564694
+\end{pmatrix},\qquad
+ NC=\begin{pmatrix}
+4904732171&746086&136480&320862\\
+0&4767805265&0&1144210\\
+19990189331460&6597595508&1605570608&1795336\\
+770&19983864903666&0&8065917578
+\end{pmatrix}.
+ \tag{483.2}
+$$
+At the exact Gibbs roots $x=(2,1,1/8,1/16)$, their formal
+density-normalized original deficit is
+$$
+ \Delta_{\rm rel}
+ =-\frac{2243020680190223}{104740952160000000000000}
+ <-\frac1{50000000}.
+ \tag{483.3}
+$$
+
