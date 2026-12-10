@@ -2550,3 +2550,192 @@ and append draft were prepared from the supplied proof and exact
 reports without delegation, oracle use, builds or repository mutation.
 
 ## 追加锚（本行以下为增补区）
+
+## 54. Sharp conserved clean-prefix recovery with four static substitutions
+
+This section continues the two Smith volumes through §53 at verified Theory
+source commit `877b20837965dd2edb045f4fc2e008fae88ac0ea`. The unrestricted
+four-substitution scalar cap $55$ is the result of main-volume §§7, 11 and
+14, with quotient precision in §19. The unrestricted three-substitution
+full-current and full-response cap $44$ is Theorem 51.1; its common-row
+continuation sharpness is in §52. The results below concern two prescribed
+four-substitution prefixes, with no supplied scalar or CSS label.
+
+**Theorem 54.1 (Exact additional caps eight and seven).** Keep the native
+$78$-vertex, $94$-edge mask with rows $(ab,ac,cb,ad,db)$ and internally
+private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$. All paths follow their
+source row orientation. Each original vertical is oriented lower to upper.
+Over every $R=\mathbb Z/d$, $d\ge2$, an honest input is the residue of an
+integral mask circulation, extended by zero to the fixed finite ambient
+edge set. One whole received word differs on at most four coordinates and
+is fixed before the private seed. Every query reads a fresh original edge.
+
+Take all twenty first readings, then take the remaining row occurrences
+`ULQUPQ` of the scalar order `UPLQULQUPQ`, omitting the third $U_{ab}$
+and third $Q_{ab}$ readings.
+Thus the $48$-query prefix has multiplicities $(2,2,2,2)$ on $ab$ and
+$(3,2,2,3)$ on each other row, with no vertical read. Condition only on
+agreement of all readings within each path and conservation of the five
+reported row totals. The exact additional full-residue-current cap is
+eight. For the unmodified clean conserved $50$-query scalar prefix,
+with multiplicities $(3,2,2,3)$ on every row, it is seven. The corresponding
+fixed-prefix totals are $48+8=56$ and $50+7=57$.
+
+Both equalities hold also for pointwise almost-sure zero-error private
+randomization with a uniform almost-sure hard cap. At every prime power
+$d=p^k$, including $p=2,k=1$, the same equalities hold for the entire
+ambient modular response $A_pi(z)$ on the retained complex of §45.8.
+
+*Proof.* Use the head-positive incidence $D$ and write
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+\tag{54.1}
+$$
+
+The reported path coefficients define a comparison residue current $C$
+by (54.1). It is inferred from the actual prefix, without an oracle for
+row totals. Every such residue current lifts integrally: write
+$T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$ to integers, then set
+$Q=T-U-P-L$ and $V=-D(U+P)$. Subtract $C$ to normalize the prefix to zero.
+
+A changed coefficient costs its full prefix multiplicity, at least two.
+At most two coefficients can therefore change. A single changed path
+coefficient cannot be conserved; two distinct changed rows form a forest, whose
+leaf equation forces a zero coefficient over every $R$. Consequently two
+nonzero changes must be opposite and lie on the same row. For the
+$48$-prefix the complete compatible-current fibre, with no additional
+conditioning on a target or on the true totals, is
+
+$$
+\{C\}\ \cup\ \{C+\alpha W:\ 0\ne\alpha\in R,\ W\in\mathcal W\},
+\quad
+\mathcal W=\{U_{ab}-P_{ab},U_{ab}-L_{ab},U_{ab}-Q_{ab},
+P_{ab}-L_{ab},P_{ab}-Q_{ab},L_{ab}-Q_{ab},
+P_{ac}-L_{ac},P_{cb}-L_{cb},P_{ad}-L_{ad},P_{db}-L_{db}\}.
+\tag{54.2}
+$$
+
+Each displayed path difference includes its actual vertical vector from
+(54.1) and is an integral circulation. In particular an upper-minus-lower
+$ab$ difference has $(V_a,V_b,V_c,V_d)=(1,-1,0,0)$; same-layer connectors
+have zero verticals. There are exactly $1+10(d-1)$ distinct residue currents.
+Every nonzero member has spent all four substitutions on the prefix, so
+all its future replies are honest. The candidate $C$ may have four future
+errors. For the $50$-prefix only the five shapes $P_e-L_e$ remain, giving
+exactly $1+5(d-1)$ currents with the same respective costs zero and four.
+
+For the upper bound replace each subsequent raw reply at $q$ by its bit
+$b=\mathbf1_{r\ne C(q)}$. For a nonzero candidate this is exactly the
+support bit of $W$, independently of its nonzero amplitude, including
+nonunits and elements of order two. For $C$ each bit one costs one error.
+Keep support hypotheses of cost at most four and give cost $c$ weight
+$5-c$. On the $48$-prefix query the two original verticals $V_a,V_b$.
+The nonzero support groups for replies $00,01,10,11$ have sizes
+$2,2,2,4$, respectively. Including $C$, the remaining weights are
+$7,6,6,7$. Query the first unused original coordinate separating live
+supports. Every reply decreases weight by at least one.
+
+The support words, including zero, have minimum physical binary distance
+nine. Indeed they are distinct reductions of integral circulations
+modulo two; their differences contain a cycle, and the literal prism
+has girth nine. If two live supports agreed on all unused coordinates,
+their distance would be at most their combined observed costs, at most
+eight. A fresh separating edge therefore always exists. At most six
+more queries leave one hypothesis. If it is nonzero, some continuation
+reply has bit one, since otherwise $C$ would remain live. That reply is
+honest, and its coefficient $W(q)\in\{1,-1\}$ gives
+$\alpha=W(q)(r-C(q))$. This recovers the full current in eight additional
+queries. For the $50$-prefix, query $V_a$: either reply leaves total weight
+seven, since it meets three of the five supports. Six further queries
+finish, proving the seven-query upper bound. Every query here is an
+original segment or a single-use original vertical.
+
+For the $48$-prefix lower bound, give zero at the first two continuation
+queries. At least two shapes of $\mathcal W$ remain unhit. If neither
+same-layer $ab$ connector was hit, they suffice. If both were hit, both
+queries were on $ab$ horizontals, leaving the four outside shapes unhit.
+If exactly one was hit, one query was on its horizontal support; the
+other coordinate hits at most three of the four outside shapes, so an
+outside shape also remains. Constant ambient queries obey the same bound.
+
+Any two shapes $W,W'$ can be signed so that $0,W,\varepsilon W'$ have
+at most two values at every coordinate, with $\varepsilon\in\{1,-1\}$.
+Different rows overlap on at most one vertical, whose signs can be
+aligned. In one row, two connectors are disjoint, a connector and a
+rectangle share at most one path, and two rectangles already agree on
+all shared paths and verticals. Fix any $0\ne\delta\in R$ and use the
+three distinct admissible currents $C,C+\delta W,C+\varepsilon\delta W'$.
+After the two zero replies their remaining error allowances are four,
+zero and zero. At every later node restrict replies to the two predicted
+values, adding an arbitrary different residue when all predictions agree.
+In a depth-five binary adaptive tree, $C$ admits
+$\sum_{j=0}^4\binom5j=31$ transcripts; each other current admits its
+truthful transcript. Correct recovery requires these $33$ transcripts to
+be disjoint across outputs, but there are only $32$ binary strings.
+Early stopping can be padded with fresh original coordinates. Thus seven
+additional queries cannot suffice. For the $50$-prefix, a single zero
+reply leaves at least two of its five shapes unhit, since a vertical
+meets at most three and a horizontal at most one. The same five-query
+count excludes a total continuation cap of six.
+
+Every finite lower-bound transcript completes to a static whole word:
+assign its recorded replies on queried coordinates and that candidate's
+honest values elsewhere. Its total discrepancy cost is at most four.
+For fixed modulus and finite ambient set there are finitely many relevant
+residue-current/whole-word pairs. Choose integral representatives and
+intersect their probability-one correctness and cap events for a private
+randomized policy. A seed in this intersection would give a deterministic
+policy with the same smaller cap on every pair, contradicting the lower
+bound. This argument keeps the experimental word fixed before its seed.
+
+Finally use the unchanged full ambient integer boundaries of §45.8:
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j,\qquad GA_p=A_pG=I\pmod{p^k}.
+\tag{54.3}
+$$
+
+For an integral input lift $\widetilde z$, put $x=i(\widetilde z)$.
+Then $B_1x=0$ and $A_px-x=B_2(pB_2^{\mathsf T}x)$ is an actual integral
+boundary before reduction. Writing $z=\widetilde z\bmod p^k$, the output maps
+$z\mapsto A_pi(z)$ and $y\mapsto\operatorname{res}_{\rm mask}(Gy)$ are inverse
+on the response image and require no queries. They retain every ambient
+output coordinate and the identical input, physical oracle, static word,
+prefix and seed. This proves both response equalities. $\square$
+
+The research packet `smith-native-four-current` supplies `proof.txt`,
+`certify.py`, `verify.py`, `native_clean_policy.py`, both certificates and
+the saved results and static witnesses. The proof SHA-256 is
+`25d9ebfcd9636e9f737b229b7d5c42e64784212ad6b66fe81ec125be6c69ff95`;
+the $48$- and $50$-prefix certificate hashes are respectively
+`559357ca33ee55357598d6946a7c6947ef48e419c5a162edaa172fbe3b4e6b24` and
+`fc01757e4971b9037a893c08aac7c84aaefbc5a65ee97698bea2b414dbf028dc`.
+An independent review reran the source generator and both isolated
+Python checkers on local copies: certificates, results and witnesses
+were byte-identical to the originals. The $75$- and $47$-node upper trees
+and all $317$ and $25$ lower type patterns passed. On the $94$-edge mask,
+the complete normalized binary fibres contain $179{,}457$ and $149{,}991$
+static words, respectively; these are not ambient-word enumeration counts.
+The source checkers also tested nonzero amplitudes over
+$d=2,\ldots,12,16,18$, specified integral translations and third-value
+errors, with no incorrect currents or repeated original coordinates.
+Finite enumeration corroborates the universal proof; no new ambient
+matrix reconstruction or Lean/kernel verification was performed.
+
+The retained geometry and integral model belong to §§5, 15, 30.2, 43.5
+and 44.1; the circuit witnesses and unrestricted four-current lower bound
+$56$ to §45.2 and (45.19); the weight method to §45.4; and full ambient
+response equivalence to §§39 and 45.8. The present contribution is the
+complete conserved clean-$48$ fibre and its exact-eight continuation,
+together with exact seven for the unmodified clean-$50$ prefix. Source
+comparison was bounded to the two Smith volumes through §53 at the stated
+pin. The review used one independent mathematical review agent and local
+exact checks, with no oracle, build or repository mutation. These are
+repo-derived conditional results, without an external priority claim.
+They give no unrestricted four-substitution upper bound $56$ or lower
+bound $57$, and no unrestricted four-case optimality theorem.
+
+## 追加锚（本行以下为增补区）
