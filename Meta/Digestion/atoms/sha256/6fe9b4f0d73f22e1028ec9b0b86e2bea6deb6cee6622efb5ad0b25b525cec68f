@@ -1,0 +1,67 @@
+**Corollary 89.2 (Strict readout gap, quantum shift and both sign crossings).**
+
+For each fixed finite $k>0$ and finite $x$, the evaluated risk lies strictly inside §88's window:
+
+$$
+G_s(x,x-k\gamma;\lambda)
+<G_s(x,x-kc;\lambda)
+<G_s(x,x-kt;\lambda).
+\tag{89.17}
+$$
+
+Let $\pi^{\rm diag}_{s,m}$ optimize over all effects diagonal in the fixed occupation-word basis, including randomized collective rules. Then
+
+$$
+\lim_m\bigl[\pi^{\rm diag}_{s,m}(mI+\sqrt m\,x)
+-\pi_{s,m}(mI+\sqrt m\,x)\bigr]
+=G_s(x,x-kt;\lambda)-G_s(x,x-kc;\lambda)>0.
+\tag{89.18}
+$$
+
+Thus a single sequence of physical collective tests achieves a strict limiting improvement over the best rule in that entire readout class. At every $0<\varepsilon<1$, the quantum and diagonal exponents have the strict relation
+
+$$
+X_s(t)<X_s(c)<X_s(\gamma),\qquad
+\lim_m\frac{H_{+,m}(\varepsilon)-H_{-,m}(\varepsilon)}{\sqrt m}
+=x_+(\varepsilon;\lambda-kc)-x_-(\varepsilon;\lambda-kc)>0.
+\tag{89.19}
+$$
+
+These risk gaps and exponent statements also hold for the same common cuts, optimizing the worst rejection over both actual cut nulls.
+
+For each admissible row and each label separately, the two uncut binary experiments have exactly identical optimal ROC curves across signs at every tensor power and every null-error level. If only one labelled alternative constraint is retained, the two binary second-order coefficients are
+
+$$
+B_1=\frac\lambda2+\sigma_1\Phi^{-1}(\varepsilon),\qquad
+B_2=-\frac\lambda2+kc+\sigma_2\Phi^{-1}(\varepsilon).
+\tag{89.20}
+$$
+
+Their ordering switches, identically for both signs, at
+
+$$
+\lambda=kc+(\sigma_2-\sigma_1)\Phi^{-1}(\varepsilon).
+\tag{89.21}
+$$
+
+For either sign the compound crossing $X_s(c)$ lies strictly below both $B_1$ and $B_2$. The quantum shift relative to the diagonal readout shifts the binary switch by $kJ$ and shifts the compound law through the same $c=t+J$.
+
+*Proof.* The Gaussian union function has strictly positive coordinate derivatives at finite thresholds, because $|s/\sqrt2|<1$. Equations (89.2), $t<c<\gamma$ and the exact diagonal limit in §88 give (89.17) and (89.18). Applying the same cutoff comparisons to the diagonal class transfers its limit as well. For any sequence of diagonal feasible effects, its rejection is at least the diagonal optimum. The direct projections in (89.11) attain the quantum limit by (89.10)–(89.15), which proves the achievability assertion.
+
+For a variable coefficient $d$, the crossing solves $G_s(X_s(d),X_s(d)-kd;\lambda)=\varepsilon$. Implicit differentiation gives
+
+$$
+\frac{dX_s(d)}{dd}
+=k\frac{\partial_2G_s}{\partial_1G_s+\partial_2G_s}\in(0,k).
+$$
+
+This proves the first comparison in (89.19). The derivative of $\Phi_2(u,v;\rho)$ in $\rho$ is its strictly positive bivariate density. Therefore $G_+(y,y;d)<G_-(y,y;d)$ for finite $y,d$, so their level crossings satisfy $x_+(\varepsilon;d)>x_-(\varepsilon;d)$. Take $d=\lambda-kc$ to obtain the sign gap for every fixed finite $k$, without a small-$k$ restriction.
+
+For binary ROC equivalence, the same unitary as in Theorem 87.1 exchanges $00$ and $11$ and fixes the middle states. It preserves $\rho$ and conjugates $\tau_{2,m}^+(h_m)$ to $\tau_{2,m}^-(h_m)$. Its tensor powers preserve the entire binary risk set. Label 1 is identical under the signs. This statement concerns each labelled binary test separately, with arbitrary effects. The unitary need not preserve label 1 simultaneously, so it does not equate the compound experiments. No exact finite-cut ROC symmetry is asserted.
+
+Keeping just one coordinate in (89.10)–(89.15) gives the binary converse. For label 2 alone use the same spectral test in every block. For label 1 alone use the usual diagonal likelihood threshold. These direct tests give (89.20), and equality gives (89.21). At either marginal crossing, the other Gaussian coordinate contributes a positive open rectangle to the union rejection probability. Its compound crossing is therefore strictly smaller. The cutoff comparison transfers these binary coefficients too.
+
+When $k=0$, (89.2) reduces to $G_s(x,x;\lambda)$ and (89.3) reduces to $x_s(\varepsilon;\lambda)$. The strict compound sign gap persists, while the quantum and diagonal limits coincide and the strict inequalities in (89.17)–(89.18) become equalities. The $kJ$ shift vanishes. Noncommutativity at $k=0$ requires nonzero $h_m$, and its survival under cutting requires an additional comparison such as $B_m=o(|h_m|)$. For $k>0$, $|h_m|\asymp m^{-1/4}$ and the inherited $B_m=o(m^{-1/2})$ already supplies that comparison. The uncut commutator entries $(2p-1)h_m$ and $(q-(1-p))h_m$ then remain nonzero under the cut perturbations. Nonzero limiting physical-site hopping expectations preserve nonproductness, and the chart preserves positive pre-deletion bonds. $\square$
+
+The spin argument specializes §§18–20 of the preceding volume to this sign pair, where label 1 can be controlled on the common reducing blocks before the rotated label-2 projection. The physical chart, half-line estimates and ordinary fermionic Gaussian Petz formula retain their predecessor provenance, including [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). The supplied 10 December 2026 research proof and the owner's converse give the derivation. Formalization and official acceptance remain outstanding. This result evaluates this physical family for fixed finite $k$. It does not resolve the general two-coherent-label problem or general composite quantum Stein asymptotics.
+
