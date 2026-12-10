@@ -1,0 +1,158 @@
+**Theorem 490.2 (the entire complex moving Gibbs orbit on the closed rectangle).** For every $(r,R)\in\mathcal K$ and every complex orthonormal frame in (490.4), the original deficit with its actual cap satisfies
+
+$$
+T\Delta_{r,R}(\rho_\Psi)\ge
+\frac45(1-W_{10})+\frac1{5000}(1-W_{32})
++\frac1{1500}C_{30}+\frac45C_{02}\ge0.
+\tag{490.9}
+$$
+
+Equality $\Delta_{r,R}(\rho_\Psi)=0$ holds exactly at $\rho_\Psi=D_{r,R}$. For any positive overall scale in (490.3), equality is exactly $X=cI$, $c>0$.
+
+**Proof.** The modular identity $GJG^{-1}=t^{-1/2}J$ gives the directed energy cell
+
+$$
+\gamma_t(t^3x^3+y^3-t^2x^2y-txy^2)=\gamma_t(tx-y)^2(tx+y).
+\tag{490.10}
+$$
+
+Indeed $GL_t(G^{-1}YG^{-1})G=\{J^*J,Y\}/(1+t^3)+t^3\{JJ^*,Y\}/(1+t^3)-2tJ^*YJ/(1+t^3)-2t^2JYJ^*/(1+t^3)$; contracting with $(9/8)Y^2$ yields (490.10). This retains the rates and prefactor of the original physical functional.
+
+On the orbit, $\operatorname{Tr}\rho_\Psi\log\rho_\Psi=\operatorname{Tr}D\log D$, and $\log D=cI-3\log r\,J_wJ_w^*-3\log R\,J_cJ_c^*$. The reference empty occupations are $(0,1,0,1)$ and $(0,0,1,1)$. Hence, for $(t_w,f_w)=(r,f_w)$ and $(t_c,f_c)=(R,f_c)$, the exact Gibbs-centered functional is
+
+$$
+\begin{gathered}
+G^a_{ij}=\gamma_{t_a}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,\\
+K=f_w(1+R^{-3})+f_c(r^3+1)R^{-3},\qquad
+\Phi=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij}.
+\end{gathered}
+\tag{490.11}
+$$
+
+The entropy is exactly affine in these occupations on this spectral family. No entropy approximation is used. Half-diagonal centering sets $y_i^a=G^a_{ii}/2$ and $R^a_{ij}=G^a_{ij}-(G^a_{ii}+G^a_{jj})/2$. The balances give $\sum_{ij}(y_i+y_j)V_{ij}=\sum_i y_i$. For generic $(t,f)$, direct expansion yields
+
+$$
+R_{t,f}(x,y)=\frac{x-y}{2}\bigl[(\gamma_t(t^3+t^2+t-1)-f)x^2
++(\gamma_t(t^3-t^2+t-1)-f)xy
++(\gamma_t(t^3-t^2-t-1)-f)y^2\bigr].
+\tag{490.12}
+$$
+
+At the actual cold coefficient (490.2) this factors exactly as
+
+$$
+R^c(x,y)=(x-y)(Rx-y)(dx+ey),\quad
+d=\frac{9R^2(R+2)}{4(R+1)(R^4+R^2+1)},\quad
+e=\frac{9R(2R+1)}{4(R+1)(R^4+R^2+1)}.
+\tag{490.13}
+$$
+
+Both $d,e$ are positive. The ordered roots in (490.1) therefore give precisely three negative cold costs, $R^c_{10}=-p$, $R^c_{21}=-h$, $R^c_{32}=-q$, with
+
+$$
+\begin{gathered}
+p=(r-1)(R-r)(d+er),\quad
+h=(1-r/R)(r-1)(dr/R+e),\quad q=pR^{-3},\\
+\eta=(R+2)/(2R+1),\quad
+u=R^c_{30}=(r-1)(r-1/R)e(\eta+r),\\
+\nu-2h=(r-1)eB_c,\qquad
+B_c=r^2-\eta r-2+(2\eta r^2+r-\eta)/R.
+\end{gathered}
+\tag{490.14}
+$$
+
+All diagonal costs and $R^c_{20},R^c_{31}$ vanish; the six entries $i<j$ and the entry $30$ are positive. For example, $19/35\le\eta\le17/31$ gives $r^2-\eta r-2\ge1421/3100>0$ and $2\eta r^2+r-\eta\ge142977/27125>0$, already proving $B_c>0$ on the whole box.
+
+For the warm costs put $m=f_w/\gamma_r$ and
+
+$$
+\begin{gathered}
+c_0=(r^3+r^2+r-1-m)/2,\quad c_1=(r^3-r^2+r-1-m)/2,\\
+c_2=(r^3-r^2-r-1-m)/2,\quad Q(z)=c_0z^2+c_1z+c_2,\quad\tau=r/R,\\
+A=\frac98(r-1)^2(r+1)-\frac{f_w}2(r^3-1),\quad B=AR^{-3}.
+\end{gathered}
+\tag{490.15}
+$$
+
+The finite certificate below proves $c_0,c_1,Q(1),-Q(\tau)>0$. Thus $Q$ increases on $z\ge0$. Since $R^w(x,y)=\gamma_r(x-y)y^2Q(x/y)$, all six forward warm costs are positive. The four small reversed ratios at $20,30,21,31$ are respectively $1/R,1/(rR),r/R,1/R$, all at most $\tau$; their costs are positive too. The only negative warm entries are $R^w_{10}=-A$ and $R^w_{32}=-B$.
+
+At the Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$ and all other transitions vanish, so the exact centered constant is $K+\sum_{a,i}y_i^a=A+B$. Algebraically, if $s_t=\gamma_t(1+t^3-t^2-t)-f_t$, the identities $f_w+s_r(1+r^3)/2=A$ and $s_R/2+f_c/(1+R^3)=0$ prove this, including the cold thermal identity $f_c(R^3-1)=(9/4)(1+R^3-R^2-R)$.
+
+Charge only five upper rows: the two capacities $W_{10}+C_{10}\le1$, $W_{32}+C_{32}\le1$, the polar row in (490.5), and the redundant bounds $W_{10},W_{32}\le1$. Their nonnegative slack multipliers are
+
+$$
+(p,q,h,d_4,d_5),\qquad d_4=A-p-64h,\qquad d_5=(A-p)R^{-3}.
+\tag{490.16}
+$$
+
+Starting from the centered matrices, the residual $S$ has $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=\nu-2h$, and every other entry equals $R^a_{ij}$. Since $p+q+64h+d_4+d_5=A+B$, the full primal-dual identity, with zero constant remainder, is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+q(1-W_{32}-C_{32})\\
+&+h(64-64W_{10}-C_{21}+2C_{30})
++d_4(1-W_{10})+d_5(1-W_{32}).
+\end{aligned}
+\tag{490.17}
+$$
+
+Here are the certified lower bounds, rounded down to multiples of $10^{-6}$ from the exact interval minima. Every entry is strictly positive.
+
+| Expression | Uniform rational lower bound |
+| --- | ---: |
+| $c_0$ | $1195863/250000$ |
+| $c_1$ | $1167509/1000000$ |
+| $Q(1)$ | $5216909/1000000$ |
+| $-Q(r/R)$ | $3869/1000000$ |
+| $A-p$ | $120593/125000$ |
+| $d_4$ | $165261/200000$ |
+| $d_5$ | $21/100000$ |
+| $B_c$ | $108599/125000$ |
+| $\nu-2h$ | $673/1000000$ |
+| $R^c_{02}$ | $849923/1000000$ |
+| $p$ | $126719/1000000$ |
+| $h$ | $1387/1000000$ |
+
+For completeness, the finite continuum certificate is fully specified. Use all $512$ closed cells
+
+$$
+[19/10+i/320,19/10+(i+1)/320]\times[15+j/4,15+(j+1)/4],
+\quad0\le i<64,\quad0\le j<8.
+\tag{490.18}
+$$
+
+They cover every boundary as well as the interior. The [standard-library checker](../../../../replay/wu-moving-field-490/check_exact.py) evaluates (490.13)–(490.16) with closed rational intervals: four endpoint products for multiplication, exact reciprocal when zero is excluded, and exact interval powers. All denominators here are positive. At each rational log endpoint $t>0$, write $z=(t-1)/(t+1)$ and use
+
+$$
+S_{12}(t)=2\sum_{k=0}^{11}\frac{z^{2k+1}}{2k+1},\qquad
+|\log t-S_{12}(t)|\le\frac{2|z|^{25}}{25(1-z^2)}.
+\tag{490.19}
+$$
+
+The tail has the sign of $z$, by the convergent atanh series. Endpoint monotonicity encloses the interval log. For the cold field use $\log R=4\log2+\log(R/16)$. The relevant bounds are $|z|\le11/31$ for warm endpoints, $z=1/3$ for $\log2$, and $|z|\le1/31$ for $R/16$. The checker verifies endpoint error below $10^{-11}$ while retaining the full rational enclosures. Every cell passes all twelve strict inequalities in the table. These are interval bounds on continuum cells, rather than point samples. Sparse rational polynomial coefficient comparisons additionally prove the factorizations and constant identities after clearing positive denominators; literal four-by-four arithmetic checks the signed CAR relations.
+
+In particular $d_4>4/5$, $d_5>1/5000$, $\nu-2h>1/1500$, $R^c_{02}>4/5$. All 32 residuals in (490.17) are nonnegative, so retaining those four terms proves (490.9). At $(r,R)=(2,16)$ the checker reconstructs exactly
+
+$$
+\begin{gathered}
+T=36873/4096,\quad K=3161745/5963776,\quad A=639/416,\quad p=8496/53261,\\
+h=207/106522,\quad\nu=279/53261,\quad d_4=2134143/1704352,\\
+d_5=2346111/6981025792,\quad\nu-2h=72/53261,\quad R^c_{02}=34425/30848.
+\end{gathered}
+\tag{490.20}
+$$
+
+These match the original short Pro certificate. In particular the original point also has $\Phi\ge(5/4)(1-W_{10})+(1-W_{32})/3000+C_{30}/750+C_{02}$.
+
+If $\Phi=0$, (490.9) forces $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in contraction and Cauchy–Schwarz gives, up to column phases,
+
+$$
+\psi_0=|1\rangle\otimes\varphi,\quad\psi_1=|0\rangle\otimes\varphi,\quad
+\psi_2=|1\rangle\otimes\xi,\quad\psi_3=|0\rangle\otimes\xi,
+\qquad \varphi\perp\xi.
+\tag{490.21}
+$$
+
+Writing $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$, two-dimensional unitarity and the literal signed cold jump give $C_{02}=|\langle\varphi,e\xi\rangle|^2=|\beta_0|^4$. Thus $\varphi$ is cold-full and $\xi$ cold-empty up to phases, and $\rho_\Psi=D$. Conversely, the four Gibbs eigenvalues are distinct on $\mathcal K$; a frame representing $D$ has only these individual phases, and (490.11) vanishes. Finally $Y^3/S=D$ is equivalent to $X=S^{1/3}I$, proving the homogeneous equality assertion. $\square$
+

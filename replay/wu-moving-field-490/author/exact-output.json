@@ -1,0 +1,47 @@
+{
+  "arithmetic": "Fraction; no floating point",
+  "atanh_terms": 12,
+  "base_point": {
+    "A": "639/416",
+    "cold02": "34425/30848",
+    "cold30_residual": "72/53261",
+    "d4": "2134143/1704352",
+    "d5": "2346111/6981025792"
+  },
+  "box": {
+    "R": [
+      "15",
+      "17"
+    ],
+    "r": [
+      "19/10",
+      "21/10"
+    ]
+  },
+  "cells": 512,
+  "certified_lower_bounds": {
+    "A_minus_p": "120593/125000",
+    "cold02": "849923/1000000",
+    "cold30_residual": "673/1000000",
+    "cold_bracket": "108599/125000",
+    "d4": "165261/200000",
+    "d5": "21/100000",
+    "h": "1387/1000000",
+    "p": "126719/1000000",
+    "warm_c0": "1195863/250000",
+    "warm_c1": "1167509/1000000",
+    "warm_forward_Q1": "5216909/1000000",
+    "warm_reversed_minus_Qtau": "3869/1000000"
+  },
+  "grid": [
+    64,
+    8
+  ],
+  "status": "PASS",
+  "uniform_deficit_coefficients": {
+    "cold02": "4/5",
+    "cold30_residual": "1/1500",
+    "d4": "4/5",
+    "d5": "1/5000"
+  }
+}

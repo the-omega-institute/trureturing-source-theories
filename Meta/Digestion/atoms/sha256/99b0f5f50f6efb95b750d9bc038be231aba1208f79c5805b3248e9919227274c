@@ -1,0 +1,4 @@
+### 490.3. Warm coherence and the sharp order of Gibbs-distance stability
+
+Let $P_w$ be the physical warm-full projector and let $\pi_w(\rho)=P_w\rho P_w+(I-P_w)\rho(I-P_w)$ be its pinching.
+

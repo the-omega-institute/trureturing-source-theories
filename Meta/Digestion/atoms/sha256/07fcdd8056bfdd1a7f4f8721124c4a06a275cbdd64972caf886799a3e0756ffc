@@ -1,0 +1,49 @@
+### 490.1. The original physical functional and the common-frame polar lemma
+
+In physical tensor order (warm, cold), put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$ and $J_c=Z\otimes e$. Display matrices and spectra in the reference order $(e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$, so
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\\
+(r,R)\in\mathcal K=[19/10,21/10]\times[15,17],\qquad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=D_{r,R}=d_r\otimes d_R,\\
+x=(r,1,r/R,1/R),\quad m_i=x_i^3,\quad
+T=\sum_i m_i=(1+r^3)(1+R^{-3}),\qquad D=\operatorname{diag}(m_i)/T.
+\end{gathered}
+\tag{490.1}
+$$
+
+The actual fields are $3\log r$ and $3\log R$; the common cap is the actual $\beta=3\log R$. Wu v1 (3.55), with exponent $s=3$ and conjugate exponent $s'=3/2$, gives
+
+$$
+\alpha=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+f_c=\alpha(3\log R)=\frac{9(R^2-1)}{4(R^2+R+1)},\quad
+f_w=f_c\frac{\log r}{\log R},\quad \gamma_t=\frac9{4(1+t^3)}.
+\tag{490.2}
+$$
+
+For a positive observable $X$, write $G=D^{1/6}$, $Y=GXG$ and $S=\operatorname{Tr}Y^3$. Retain the original positive generator, in its physical bare representation,
+
+$$
+\begin{gathered}
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L_t=\frac{2K_J+2t^3K_{J^*}}{1+t^3},\qquad L=L_r+L_R,\\
+\mathcal H_D(Y^3)=\operatorname{Tr}(Y^3\log Y^3)-S\log S-\operatorname{Tr}(Y^3\log D),\\
+\Delta_{\rm hom}(X)=\frac98\operatorname{Tr}(Y^2GL(X)G)-\alpha\mathcal H_D(Y^3),\qquad
+\Delta_{r,R}(\rho)=\Delta_{\rm hom}(D^{-1/6}\rho^{1/3}D^{-1/6}).
+\end{gathered}
+\tag{490.3}
+$$
+
+The last expression uses a trace-one density. In general $\rho=Y^3/S$ gives $\Delta_{\rm hom}(X)=S\Delta_{r,R}(\rho)$. The diagonal signed-Wick conjugation in the all-real volume's (15.2) commutes with $D$, so it transports this literal signed realization to Wu's original degree generator, preserving the deficit and scalar equality. No unsigned cold jump is substituted.
+
+For an arbitrary complex orthonormal frame $\Psi=(\psi_0,\ldots,\psi_3)$ define
+
+$$
+\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|,\quad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\quad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2,\quad
+\Phi=T\Delta_{r,R}(\rho_\Psi).
+\tag{490.4}
+$$
+

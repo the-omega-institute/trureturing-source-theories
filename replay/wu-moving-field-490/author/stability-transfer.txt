@@ -1,0 +1,65 @@
+A quantitative consequence of a direct bound Phi>= c_w(1-W10+1-W32)+c_c C02.
+
+Write a=1-W10, b=1-W32 and e=a+b. P is the physical warm-full projector,
+Q=|psi0><psi0|+|psi2><psi2| the indicated spectral projector of rho.
+Then ||P-Q||HS^2=2 sum_i=0,2 ||(I-P)psi_i||^2 <=2e by warm contractions.
+The physical warm-block pinching pi obeys
+ ||rho-pi(rho)||HS=||[P,rho]||HS=||[P-Q,rho]||HS
+ <= diam(spec(rho)) ||P-Q||HS <= sqrt(2e).
+The commutator bound follows entrywise in the eigenframe of rho. Thus
+ Delta(rho) >= c_w ||rho-pi(rho)||HS^2/(2T)
+on the entire moving Gibbs orbit. Use c_w=1/5000 on the full field box,
+T<12, giving denominator 120000. At fixed original odds c_w=1/3000
+and T<10 give denominator 60000. The
+power two is reached to leading order by rotating two distinct Gibbs
+eigenvalues of opposite warm occupations.
+
+For a sharp-order quartic bound on physical Gibbs distance, use the
+full ideal frame theta from the Pro same-frame lemma, with ||Psi-Theta||HS
+<=sqrt(8a) and theta0,theta1 on warm full/empty x phi. Choose xi orthogonal
+to phi. In theta2,theta3's warm x xi plane, theta2 has warm-empty component
+of norm <= sqrt(b)+||theta2-psi2|| <=sqrt(b)+2sqrt(a). The warm-full probability
+of theta3 is the same by orthonormality. Align both theta2,theta3 to their
+respective intended warm basis vectors (each phase can be chosen as a
+phase of xi on its column). Their Frobenius distance to the resulting
+product frame Theta* is <=2(sqrt(b)+2sqrt(a)). Thus
+ ||Psi-Theta*||HS <= (sqrt(8)+4)sqrt(a)+2sqrt(b)<=8 sqrt(e).
+The physical state rho* represented by Theta* is d_w tensor the cold
+Gibbs state whose full line is phi. In that product frame the same cold
+reverse amplitude at 02 has modulus p=|<0,phi>|^2. The difference from the
+actual sqrt(C02) is <=d0+d2 <=sqrt(2)||Psi-Theta*||HS <=12sqrt(e).
+Thus p^2<=2 C02+288e. Moreover
+ ||rho-rho*||HS<=16sqrt(e), ||rho*-D||HS<=sqrt(2p).
+For e<=2 this yields
+ ||rho-D||HS^4 <= 8 (16^4 e^2 + 4p^2) <= 1100000 e + 64 C02.
+Consequently on the full field box c_w=1/5000, c_c=4/5, T<12
+give Delta >= ||rho-D||HS^4/(7*10^10). The last Taylor
+power is sharp, attained in order by warm-Gibbs cold rotations, for which
+Delta=[9R(R^2-1)^2/(4(1+R^3)^2)] sin^4(theta) exactly and D distance is
+positive constant times |sin(theta)|. This globally quantifies different
+flat-direction (cold) and transverse (warm) exponents on the entire
+certified moving isospectral orbit. It requires only the same physical
+transition inequalities, and can be retained as a corollary of the
+short direct certification. All proofs here use the HS norm.
+
+A full spectral tube over any verified compact field rectangle.
+Assume the moving Gibbs isospectral sign is strict away from D_{r,R}
+on a compact positive two-field rectangle. From all-real Theorem 15.1
+(the known uniform local Gibbs theorem for bounded biases), every
+parameter tuple shares a radius for the normalized observable
+ Xhat = X / Tr(D X), X=D^{-1/6}rho^{1/3}D^{-1/6}.
+Assume no uniform cube-root spectral radius for all real parameter tuples
+and all eigenframes. Then choose a sequence of actual nonpositive
+non-Gibbs densities whose roots approach the moving Gibbs roots.
+Compactness of the rectangle and U(4), positivity of the Gibbs roots,
+and continuity of the original functional give a limiting physical
+nonpositive isospectral frame. By the strict isospectral theorem, the
+limiting density is the limiting D. The displayed normalization depends
+continuously on state and parameters, so Xhat tends to I. The known
+uniform local theorem then gives strict positivity for every sufficiently
+late non-Gibbs input, a contradiction. Hence one strictly positive
+uniform spectral radius exists for the whole rectangle, with Gibbs-only
+equality. This makes a tube over all orientations, not just a small
+state-space ball about D. This result can use the certified two-odds
+rectangle directly and makes no assumption of warm-classical positivity
+at cold odds below 16. Preserve Theorem 15.1's attribution.

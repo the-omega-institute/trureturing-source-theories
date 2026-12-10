@@ -1,0 +1,47 @@
+{
+  "section": 490,
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "original_artifacts_sha256": {
+    "author/manuscript.txt": "86cbb12a2778a13bc5fcbeaedf47b9c0960c4c5106e79b75c19bad2395810526",
+    "check_exact.py": "ba4b1f8cf9143369b5957e45f4a3d64cad82ac36a856561a23310d5ed5efca7e",
+    "author/exact-output.json": "b55e7d352027a3d3f4f57c32f99f94c63a54540195d89e69167f9ecdd5db4f7b",
+    "author/stability-transfer.txt": "75fa9ea93b4f980c8dfebef6fde81fbc9ee9da17a71a8b0bb1fc716a49b241cf",
+    "oracle/direct-answer.txt": "36f296d06357f2ab73309f11bad6e776b170601bd89426df8eab503afeda9e5d",
+    "oracle/direct-answer.sse": "ec515ca5623f6768d2d067610e4c22bb5a7d1c36a796f69e52e74d96afeb822e",
+    "oracle/direct-ask.json": "d6be325578716312091632fcc8a82c0a8caced2cd1c6fa82d16d9cdb5be944f5",
+    "check_bounds.py": "6c3a8b59435bc6b2cd4bfebc7326c0402518e5e80c2f351991a7e38f64b12125",
+    "exact-output.json": "b55e7d352027a3d3f4f57c32f99f94c63a54540195d89e69167f9ecdd5db4f7b",
+    "bounds-output.json": "bda8b7781d124d9cf1f4300644d06f5f09efd8c30e3b6c00288bf0f186db8738"
+  },
+  "oracle": {
+    "task_id": "4c468656-6687-4e34-8996-8a610d48d1a1",
+    "conversation_id": "conv_3199d8671ef26d86",
+    "pool": "chrono-chatgpt-pro-pool",
+    "model_label": "chatgpt-6-pro",
+    "observed_model_switcher": "gpt_6_pro",
+    "observed_model_effort": "pro",
+    "chatgpt_url": "https://chatgpt.com/c/6b1af7c5-2848-83ec-b8b5-e45899cb2514",
+    "usage_estimated": true
+  },
+  "oracle_stream_answer_exact": true,
+  "scope": "Original cubic signed two-mode physical generator; actual fields 3 log r, 3 log R, actual cap 3 log R; all complex eigenframes of the moving Gibbs spectrum on [19/10,21/10] x [15,17].",
+  "roles": {
+    "oracle": "Direct five-upper-row certificate at (2,16), directed joint capacities and universal complex polar comparison with coefficient 64.",
+    "rectangle_author": "Moving-field manuscript, cold factorization, exact 512-cell continuum interval certificate and Gibbs-only equality.",
+    "stability_note": "Supplied compact quantitative corollary and compactness transfer from the published all-real uniform local Gibbs theorem.",
+    "publication_writer": "Editorial integration; exact replay; independent arithmetic for norm-bound constants and cold rotation; analytic recheck of the corollary and tube."
+  },
+  "claims": {
+    "Lemma 490.1": "Directed joint capacity and same-frame polar inequality, credited to the original Pro direct answer.",
+    "Theorem 490.2": "Global moving Gibbs isospectral sign and Gibbs-only equality over the full closed field rectangle.",
+    "Corollary 490.3": "Uniform warm-coherence quadratic and Gibbs-distance quartic bounds, with sharp local orders.",
+    "Corollary 490.4": "Existence of a positive spectral radius uniform over the compact field rectangle, all complex eigenframes."
+  },
+  "scope_distinctions": [
+    "All-real Theorem 15.1 is an inherited local state/observable neighborhood, with its original author and physical-source-recheck credit.",
+    "X.489.1 gives an explicit 10^-15 unnormalized-root radius at fixed (2,16); no explicit uniform radius is asserted here.",
+    "The independent 50-constant geometric argument and twelve-row fixed-parameter reconstruction are not inputs to this 64-constant moving-rectangle proof. Their independent status and credit are unchanged."
+  ],
+  "editorial_changes": "Complete author text preserved verbatim in author/manuscript.txt; published proof uses section 490 decimal labels, integrates supplied stability note and proof-source attribution, and gives portable replay links.",
+  "formalization": "Ordinary mathematical proof and exact finite arithmetic; no Lean/kernel or official formalization acceptance."
+}

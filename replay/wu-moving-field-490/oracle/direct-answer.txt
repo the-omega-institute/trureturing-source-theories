@@ -1,0 +1,206 @@
+The direct global certificate uses only the 32 physical transition probabilities. It requires no loop-Gram variables, localization certificate, Hessian estimate or Taylor remainder.The key additional universal linear inequality isCode64 W10 + C21 − 2 C30 ≤ 64.I give its full proof below, followed by the exact rational LP dual and residual tables.1. Theorem and normalizationUse the ordered basis(e0,e1,e2,e3) = (|11>,|01>,|10>,|00>).The original signed jumps areJw = E10 + E32,
+Jc = −E20 + E31,where Eij = |ei><ej|.For an arbitrary complex orthonormal frame ψ0,...,ψ3, putWij = |<ψi,Jw ψj>|²,
+Cij = |<ψi,Jc ψj>|².Retain the unnormalized spectral rootsr = (2,1,1/8,1/16),
+T = Σi ri³ = 36873/4096.The actual trace-one Gibbs density isD = diag(32768,4096,8,1)/36873.Define the exact costsGw_ij = (1/4)(2ri−rj)²(2ri+rj)
+        − (765/1456)ri³,
+
+Gc_ij = (9/16388)(16ri−rj)²(16ri+rj)
+        − (765/364)ri³.The fields satisfyfc = (9/4)(16²−1)/(16²+16+1) = 765/364,
+fw = fc/4 = 765/1456.At the Gibbs frame the only nonzero transition probabilities areW10 = W32 = C20 = C31 = 1.The raw cost sum at that frame is exactlyGw_10 + Gw_32 + Gc_20 + Gc_31
+= −3161745/5963776.Consequently the Gibbs-centered deficit in the supplied root normalization isΦ = 3161745/5963776
+    + Σij Gw_ij Wij
+    + Σij Gc_ij Cij.For trace-one spectral roots the corresponding deficit is Φ/T.Theorem. Every actual complex orthonormal frame satisfiesΦ ≥ (2134143/1704352)(1−W10)
+   + (2346111/6981025792)(1−W32)
+   + (72/53261) C30
+   + (34425/30848) C02.In particular,Φ ≥ (5/4)(1−W10)
+   + (1/3000)(1−W32)
+   + (1/750) C30
+   + C02
+   ≥ 0.Equality holds precisely at the Gibbs density.2. Complete linear constraint systemWrite X for either W or C.The following is the complete constraint system used by the certificate.2.1. NonnegativityFor all i,j in {0,1,2,3},Wij ≥ 0,
+Cij ≥ 0.2.2. Eight CAR balance equalitiesFor each i in {0,1,2,3},Σj (Wij + Wji) = 1,
+Σj (Cij + Cji) = 1.The diagonal variable occurs twice in each balance.Indeed, for either jump J,J*J + JJ* = I,and completeness of the common eigenframe givesΣj |<ψi,Jψj>|² = <ψi,JJ*ψi>,
+
+Σj |<ψj,Jψi>|² = <ψi,J*Jψi>.Adding proves the balances.2.3. Directed joint capacitiesFor every i,j,Wij + Cij ≤ 1.To prove this, take arbitrary complex u,v satisfying|u|² + |v|² = 1,and putA = uJw + vJc.The signed CAR relations giveAA* + A*A = I.In particular ||A||op ≤ 1. Hence|u<ψi,Jwψj> + v<ψi,Jcψj>|² ≤ 1.Taking the supremum over complex unit pairs (u,v) proves the claimed capacity.The two charged instances areW10 + C10 ≤ 1,
+W32 + C32 ≤ 1.The same capacities and nonnegativity imply the redundant upper boundsW10 ≤ 1,
+W32 ≤ 1.We include these two redundant rows explicitly to display a conventional LP dual.2.4. Common-frame comparison rowThe additional charged inequality is64 W10 + C21 − 2 C30 ≤ 64.Equivalently,C21 ≤ 2 C30 + 64(1−W10).Its proof is given in Section 3.It is universal for these two signed matrices and does not depend on the spectrum or on the deficit coefficients.By relabeling the four frame indices, the same argument gives64 Wji + Ckj − 2 Cℓi ≤ 64for every ordered quadruple (i,j,k,ℓ) of distinct indices. Only the instance (0,1,2,3) receives a nonzero multiplier.No other linear or semidefinite constraints are needed.3. Proof of the common-frame comparisonI prove the stronger amplitude estimate|√C21 − √C30| ≤ √(32(1−W10)).Puta = 1−W10.Thus 0 ≤ a ≤ 1.LetH = span(e0,e2),
+L = span(e1,e3).These are respectively the warm-full and warm-empty subspaces. The jump Jw restricts to a unitary identification from H onto L and vanishes on L.3.1. Construct an ideal warm pairLets = ||ΠH ψ0||.When s > 0, defineθ0 = ΠH ψ0 / s,
+θ1 = Jw θ0.When s = 0, choose any unit θ0 in H and again set θ1 = Jw θ0. In this case W10 = 0 and a = 1.In all cases there is a unit cold vector φ such thatθ0 = |1> ⊗ φ,
+θ1 = |0> ⊗ φ.Moreover,Jw ψ0 = s θ1,soW10 = s² |<ψ1,θ1>|².Since both factors belong to [0,1],|<ψ0,θ0>|² = s² ≥ 1−a,
+
+|<ψ1,θ1>|² ≥ 1−a.Choose the phases of ψ0 and ψ1 so that their respective overlaps with θ0 and θ1 are nonnegative real.All transition probabilities remain unchanged under these phase choices.For i = 0,1,||ψi−θi||²
+= 2−2|<ψi,θi>|
+≤ 2(1−√(1−a))
+≤ 2a.Therefore||ψ0−θ0||² + ||ψ1−θ1||² ≤ 4a.    (A)3.2. Bound the complementary leakageLet P be the orthogonal projection ontospan(θ0,θ1) = C²_w ⊗ φ.Since θi belongs to ran P for i = 0,1,||(I−P)ψi||²
+≤ 1−|<ψi,θi>|²
+≤ a.Completeness of the original frame and rank P = 2 giveΣj=2,3 ||Pψj||²
+= 2−Σi=0,1 ||Pψi||²
+= Σi=0,1 ||(I−P)ψi||²
+≤ 2a.                              (B)This uses the literal common orthonormal frame.3.3. Complete the ideal frame by polar decompositionDefine operators from C² into the physical four-dimensional space byΨ = [ψ2 ψ3],
+B = (I−P)Ψ.ThenB*B = I₂−Ψ*PΨ,and consequently0 ≤ B*B ≤ I₂.Write|B| = (B*B)^(1/2).Choose an isometry F from C² onto ran(I−P) satisfyingB = F|B|.Such an F exists even when B is singular. Take a singular value decomposition and extend the polar partial isometry between the unused kernel and cokernel directions. Both source and target have dimension two.Define[θ2 θ3] = F.The four θi form an orthonormal frame.Since ran F is contained in ran(I−P),F*Ψ = F*(I−P)Ψ = F*B = |B|.Hence the exact squared error of the complementary pair is||ψ2−θ2||² + ||ψ3−θ3||²
+= ||Ψ−F||HS²
+= Tr(Ψ*Ψ) + Tr(F*F) − 2 Re Tr(F*Ψ)
+= 4−2 Tr|B|
+= 2 Tr(I₂−|B|).Every singular value x of B belongs to [0,1]. Therefore1−x ≤ 1−x².Functional calculus givesI₂−|B| ≤ I₂−|B|².Using (B),||ψ2−θ2||² + ||ψ3−θ3||²
+≤ 2 Tr(I₂−|B|²)
+= 2 Tr(Ψ*PΨ)
+= 2 Σj=2,3 ||Pψj||²
+≤ 4a.                              (C)Combining (A) and (C),Σi=0,...,3 ||ψi−θi||² ≤ 8a.         (D)There is no small-angle assumption in this construction.3.4. Exact equality of the ideal cold amplitudesChoose any unit cold vector φ⊥ orthogonal to φ.The natural warm-ordered orthonormal bases of ran P and ran(I−P) are respectivelyθ0 = |1> ⊗ φ,
+θ1 = |0> ⊗ φ,andh′ = |1> ⊗ φ⊥,
+l′ = |0> ⊗ φ⊥.The literal signed cold jump isJc = diag(−1,1) ⊗ |0><1|,where the warm coordinate order is (1,0).Putγ = <φ⊥, |0><1| φ>.Then(I−P)Jc θ0 = −γ h′,
+(I−P)Jc θ1 =  γ l′.The matrix of the map(I−P)JcP : ran P → ran(I−P)in these natural bases is exactlyγ diag(−1,1).Because θ2,θ3 are another orthonormal basis of ran(I−P), there is a complex unitary matrix Q of size two such that[θ2 θ3] = [h′ l′] Q.Therefore the matrix with entriesM11 = <θ2,Jc θ0>,
+M12 = <θ2,Jc θ1>,
+M21 = <θ3,Jc θ0>,
+M22 = <θ3,Jc θ1>isM = γ Q* diag(−1,1).In particular M is a scalar multiple of a two-by-two unitary.For every complex two-by-two unitary R,|R12|² = 1−|R11|² = |R21|²,by its first row and first column normalization.Applying this to M gives the exact identity|<θ2,Jc θ1>| = |<θ3,Jc θ0>|.         (E)This step retains the original signed cold jump and allows arbitrary complex polar factors.3.5. Transfer the ideal equality to the actual frameWritedi = ||ψi−θi||.Since ||Jc||op = 1, for any indices i,j,|<ψi,Jc ψj> − <θi,Jc θj>|
+≤ |<ψi−θi,Jc ψj>|
+  + |<θi,Jc(ψj−θj)>|
+≤ di + dj.The reverse triangle inequality gives||<ψi,Jc ψj>| − |<θi,Jc θj>||
+≤ di + dj.Use this twice, together with (E), to obtain|√C21 − √C30|
+≤ d2+d1+d3+d0.By Cauchy–Schwarz and (D),d0+d1+d2+d3
+≤ 2√(d0²+d1²+d2²+d3²)
+≤ 2√(8a)
+= √(32a).Thus√C21 ≤ √C30 + √(32a).Finally, the elementary inequality(x+y)² ≤ 2x²+2y²yieldsC21 ≤ 2 C30 + 64a
+    = 2 C30 + 64(1−W10).This proves the required universal linear comparison, including the singular polar case and the endpoint a = 0.4. Exact balance multipliersWe now construct the LP certificate.For either cost matrix G define its balance-centered matrix byR_ij = G_ij − (G_ii+G_jj)/2.The exact equality multipliers areyw_i = Gw_ii/2 = (327/2912) ri³,
+
+yc_i = Gc_ii/2 = −(45/87724) ri³.Explicitly, in index order 0,1,2,3,yw = (
+    327/364,
+    327/2912,
+    327/1490944,
+    327/11927552
+),
+
+yc = (
+    −90/21931,
+    −45/87724,
+    −45/44914688,
+    −45/359317504
+).For any balanced transition matrix X,Σij (yi+yj) Xij
+= Σi yi Σj (Xij+Xji)
+= Σi yi.ThereforeΣij G_ij Xij
+= Σi yi + Σij R_ij Xij.This accounts for all eight equality rows exactly, including diagonal multiplicity.The equality-multiplier sums areΣi yw_i = 12057471/11927552,
+
+Σi yc_i = −6885/1490944.5. Exact centered cost tablesFor independent reproduction, at x = ri and y = rj, direct expansion givesRw(x,y)
+= (x−y)(3967x²+1055xy−401y²)/2912,
+
+Rc(x,y)
+= 36(x−y)(16x−y)(96x+11y)/372827.Substitution of the four rational roots gives the following complete integer matrices.Row and column order throughout is 0,1,2,3.1703936 Rw =
+
+[        0, 10285056, 17691960, 18137511 ]
+[ −2617344,        0,  2095416,  2211495 ]
+[  1402440,   106056,        0,     2511 ]
+[  1651401,   175305,     −639,        0 ]and54539264 Rc =
+
+[        0, 33140736, 60863400, 62791461 ]
+[ −8699904,        0,  7123176,  7607925 ]
+[        0,  −105984,        0,     8091 ]
+[   285696,        0,    −2124,        0 ]Thus the complete negative-entry list isRw_10 = −639/416,
+Rw_32 = −639/1703936,
+
+Rc_10 = −8496/53261,
+Rc_21 = −207/106522,
+Rc_32 = −531/13634816.The relevant positive and zero entries areRc_20 = 0,
+Rc_31 = 0,
+Rc_30 = 279/53261,
+Rc_02 = 34425/30848.Every entry outside the stated negative-entry list is nonnegative.For convenience setA = 639/416,
+B = 639/1703936,
+
+p = 8496/53261,
+q = 531/13634816,
+h = 207/106522,
+
+u = 279/53261,
+v = 34425/30848.The centered Gibbs constant satisfies the exact identity3161745/5963776 + Σi yw_i + Σi yc_i
+= A+B.Indeed,3161745/5963776
++ 12057471/11927552
+− 6885/1490944
+= 18325881/11927552
+= 639/416 + 639/1703936.ConsequentlyΦ = A+B + Σij Rw_ij Wij + Σij Rc_ij Cij.6. Exact rational upper-row multipliersOrder the five charged inequality rows as follows.B1 X = W10+C10          ≤ 1,
+B2 X = W32+C32          ≤ 1,
+B3 X = 64W10+C21−2C30   ≤ 64,
+B4 X = W10              ≤ 1,
+B5 X = W32              ≤ 1.Here X denotes the combined 32-variable vector.Use the following nonnegative slack multipliers.d1 = p = 8496/53261,
+
+d2 = q = 531/13634816,
+
+d3 = h = 207/106522,
+
+d4 = A−p−64h
+   = 2134143/1704352,
+
+d5 = B−q
+   = 2346111/6981025792.All other inequality multipliers are zero.In the convention of a minimization dual using nonpositive upper-row multipliers z, takez = −d.Explicitly,z = (
+    −8496/53261,
+    −531/13634816,
+    −207/106522,
+    −2134143/1704352,
+    −2346111/6981025792
+).The equality multipliers are exactly the eight values in Section 4.The rational identities behind the fourth and fifth multipliers are639/416
+− 8496/53261
+− 64(207/106522)
+= 2134143/1704352,and639/1703936
+− 531/13634816
+= 2346111/6981025792.The residual cold coefficient at 30 isu−2h
+= 279/53261 − 2(207/106522)
+= 72/53261
+> 0.The dual constant is exactly zero.Indeed, withb = (1,1,64,1,1),we haved·b = p+q+64h+d4+d5
+    = A+B.Therefore3161745/5963776
++ Σi yw_i + Σi yc_i
+− d·b
+= 0.There is no negative residual repair, numerical tolerance or discarded constant.7. Complete exact residual checkLet G denote the combined cost vector and E the eight balance rows.In the signed dual convention defineS = G − Eᵀy − Bᵀz
+  = G − Eᵀy + Bᵀd.Starting from the centered matrices in Section 5, the only modified warm entries areSw_10 = −A+p+64h+d4 = 0,
+
+Sw_32 = −B+q+d5 = 0.The only modified cold entries areSc_10 = −p+p = 0,
+
+Sc_32 = −q+q = 0,
+
+Sc_21 = −h+h = 0,
+
+Sc_30 = u−2h = 72/53261.The complete residual matrices are therefore1703936 Sw =
+
+[       0, 10285056, 17691960, 18137511 ]
+[       0,        0,  2095416,  2211495 ]
+[ 1402440,   106056,        0,     2511 ]
+[ 1651401,   175305,        0,        0 ]and54539264 Sc =
+
+[     0, 33140736, 60863400, 62791461 ]
+[     0,        0,  7123176,  7607925 ]
+[     0,        0,        0,     8091 ]
+[ 73728,        0,        0,        0 ]All 32 residuals are nonnegative integers divided by positive integer denominators.The exact primal-dual identity isΦ
+= Σij Sw_ij Wij
+  + Σij Sc_ij Cij
+  + p(1−W10−C10)
+  + q(1−W32−C32)
+  + h(64−64W10−C21+2C30)
+  + d4(1−W10)
+  + d5(1−W32).Every summand on the right is nonnegative for an actual complex physical frame.This already proves global nonnegativity.8. Explicit quantitative lower boundRetain the two final slack terms and the two positive residuals Sc_30 and Sc_02.The exact identity givesΦ ≥ d4(1−W10)
+   + d5(1−W32)
+   + Sc_30 C30
+   + Sc_02 C02.Substituting the fractions,Φ ≥ (2134143/1704352)(1−W10)
+   + (2346111/6981025792)(1−W32)
+   + (72/53261) C30
+   + (34425/30848) C02.The following exact rational differences are positive.2134143/1704352 − 5/4
+= 3703/1704352 > 0,
+
+2346111/6981025792 − 1/3000
+= 7163401/2617884672000 > 0,
+
+72/53261 − 1/750
+= 739/39945750 > 0,
+
+34425/30848 − 1
+= 3577/30848 > 0.Consequently the simpler quantitative estimate isΦ ≥ (5/4)(1−W10)
+   + (1/3000)(1−W32)
+   + (1/750) C30
+   + C02.The normalized trace-one deficit satisfies the same inequality multiplied by 4096/36873.9. Gibbs-only equalitySuppose Φ = 0.The quantitative lower bound and nonnegativity forceW10 = 1,
+W32 = 1,
+C30 = 0,
+C02 = 0.Since1 = W10
+  ≤ ||Jw ψ0||²
+  = ||ΠH ψ0||²
+  ≤ 1,we obtain ψ0 in H. Equality in Cauchy–Schwarz forces ψ1 to be Jwψ0 up to phase.Likewise W32 = 1 forces ψ2 in H and ψ3 to be Jwψ2 up to phase.Therefore, after independent eigenvector phase choices, the frame has the formψ0 = |1> ⊗ φ,
+ψ1 = |0> ⊗ φ,
+
+ψ2 = |1> ⊗ χ,
+ψ3 = |0> ⊗ χ,where φ,χ are an orthonormal basis of the cold two-dimensional space.Writeφ = α|1> + β|0>,with|α|²+|β|² = 1.By two-dimensional unitarity,|<1,χ>|² = |β|².The signed cold jump givesJc ψ2 = −|1> ⊗ |0><1|χ>.HenceC02
+= |<ψ0,Jc ψ2>|²
+= |<φ,0>|² |<1,χ>|²
+= |β|⁴.Since C02 = 0, necessarily β = 0.Thus φ is the cold-full vector up to phase, and χ is the cold-empty vector up to phase.It follows that each ψi equals ei up to phase. ConsequentlyUDU* = D.Conversely, because the four eigenvalues of D are distinct, every eigenframe representing D differs from the displayed Gibbs frame only by individual phases. Those phases preserve the transition probabilities, and the Gibbs-centered deficit is zero.This proves both directions of the equality characterization.10. Scope of the certificateThe direct proof establishes the global sign and Gibbs-only equality on the entire actual complex unitary orbit of the fixed spectrumdiag(32768,4096,8,1)/36873with the original signed jumps and cubic root odds (2,16).The LP uses eight balance equalities, five charged upper rows, and nonnegativity of the 32 transition probabilities. Its dual value is exactly zero, and every residual is explicitly nonnegative.The essential physical input is the common-frame comparison proved in Section 3. It is what permits the negative cold coefficient at 21 to be absorbed while preserving a strictly positive coefficient at 30.No general Wu conjecture, other-spectrum result or arbitrary-temperature result follows from this certificate alone.

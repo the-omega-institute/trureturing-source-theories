@@ -1,0 +1,14 @@
+{
+  "T_less_than": 12,
+  "T_upper_bound": "4330142/421875",
+  "arithmetic": "independent Fraction polynomial coefficients and rational comparisons",
+  "coherence_denominator": 120000,
+  "cold_distance_squared_identity": "2 Tr(d_r^2) [(R^3-1)/(R^3+1)]^2 sin(theta)^2",
+  "cold_rotation_identity": "9 R (R^2-1)^2 sin(theta)^4 / [4(1+R^3)^2]",
+  "cold_rotation_polynomial_identity": true,
+  "geometric_and_uniform_tube_proofs": "analytic, in manuscript; not certified by finite arithmetic",
+  "original_odds_coherence_denominator": 60000,
+  "quartic_denominator": 70000000000,
+  "quartic_intermediate_e_coefficient": 1057792,
+  "status": "PASS"
+}

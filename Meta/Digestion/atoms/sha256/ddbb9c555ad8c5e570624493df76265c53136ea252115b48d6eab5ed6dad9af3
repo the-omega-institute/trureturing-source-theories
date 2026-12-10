@@ -1,0 +1,19 @@
+### 490.5. Sources, proof credit, exact replay and remaining scope
+
+The literature model, entropy, coefficient, signed-spin formulation, one-mode result and conjecture belong to Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.2), (2.4), (3.20)–(3.27), (3.54)–(3.55). Wu's crossing-range theorem and tracial case, and the repository's equal-actual-odds Theorem 33.1, retain their stated scope and priority. The symbol $r$ here denotes warm cubic root odds, rather than Wu's target exponent. The original Wu HTML consulted by the author has SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`.
+
+The direct five-upper-row identity, directed capacities and original polar comparison with constant $64$ are from the supplied Pro direct answer, preserved [verbatim](../../../../replay/wu-moving-field-490/oracle/direct-answer.txt). Its preserved streaming evidence records task `4c468656-6687-4e34-8996-8a610d48d1a1`, model label `chatgpt-6-pro`, observed switcher `gpt_6_pro` and effort `pro`. This is a direct proof contribution at $(2,16)$, rather than a purported Pro review of the later moving rectangle. The local Codex rectangle author supplied the exact moving-field proof, cold factorization, sign analysis, closed interval certificate and Gibbs-only equality. The complete [author manuscript](../../../../replay/wu-moving-field-490/author/manuscript.txt), original checker and passing output are preserved without editing their bytes. The publication writer replayed the checker, integrated the author proof into §490, and rederived the quantitative corollary and compactness transfer from the supplied [stability note](../../../../replay/wu-moving-field-490/author/stability-transfer.txt), checking their constants and the literal cold rotation separately.
+
+The new parameter-box certificate is independent of the localization/Hessian route in §§488–489. The earlier local Gibbs theorems and cold quartic flat directions, including VI.403.1, VI.404.1/408.1, VI.406.1, all-real Theorem 15.1 and VII.454.2, retain their original credit. Theorem 490.2 adds a direct proof over an explicit moving-field rectangle; Corollary 490.3 supplies uniform quantitative bounds on those entire orbits, and Corollary 490.4 transfers to a uniform spectral tube using the already published local theorem. None is presented as the first local Gibbs neighborhood or the first cold quartic law. Source precedence is scoped to the supplied Wu v1 and targeted Theory sources, rather than an exhaustive literature novelty claim.
+
+From the repository root, with assertions enabled, run:
+
+```sh
+python3 -B replay/wu-moving-field-490/check_exact.py
+python3 -B replay/wu-moving-field-490/check_bounds.py
+```
+
+Both need only Python's standard library. The first reports PASS for all 512 closed rational cells and reconstructs the original point exactly; the second reports PASS for the corollary constants and cold polynomial identities. The [provenance manifest](../../../../replay/wu-moving-field-490/provenance.json) records original artifact hashes, publication roles, model evidence and exact replay outputs. These finite checks support the displayed analytic proofs; they do not by themselves certify the universal polar or compactness arguments. No Lean/kernel verification or official formalization acceptance is claimed.
+
+Outside the spectral tube, arbitrary four-root spectra still introduce an additional spectral entropy term; the thermal zeros, exact dual constant and charge scalings used here need not persist. The field pairs outside $\mathcal K$, other exponents, more modes and Wu's unrestricted Conjecture 3.14 remain outstanding. Existing historical claims and ledger dispositions are preserved.
+
