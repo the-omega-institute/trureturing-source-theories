@@ -1,0 +1,40 @@
+**Corollary 74.3 (Sharp finite-order gap and minimum fibre rank).**
+On either isolated version of $A_m$, a nonidentity flat source satisfies
+$$
+\begin{aligned}
+f-\operatorname{Re}\operatorname{tr}U
+ &\geq\delta_m:=1-\cos(2\pi/m)\geq 8/m^2,\\
+H_v(t)&\geq e^{-4t}t^4\delta_m/12
+       \geq \frac{2e^{-4t}t^4}{3m^2}\quad(t>0).
+\end{aligned}
+\tag{74.6}
+$$
+For the normalized one-port return $y_U(t)=f^{-1}\operatorname{tr}
+(e^{-tL_U})_{vv}$, the separation from the known scalar return is at
+least $g_t=e^{-4t}t^4\delta_m/(12f)$ at every fixed positive time. Declare
+the source trivial precisely when
+$y_U(t)>(e^{-tL_0})_{vv}-g_t/2$. One such exact scalar reading decides
+trivial versus nontrivial holonomy on the isolated gadget. Rank one
+suffices and is the minimum positive fibre
+rank. For every fixed rank $f$, the minimal leading deficit is exactly
+$\delta_m/12$, attained by $U=\operatorname{diag}
+(e^{2\pi i/m},1,\ldots,1)$. This representation has exact order $m$.
+
+*Proof.* Since $U^m=I_f$, its eigenvalues are $m$th roots of unity. A
+nonidentity eigenvalue has deficit at least $\delta_m$, and all other
+eigenvalue deficits are nonnegative. Moreover
+$\delta_m=2\sin^2(\pi/m)\geq8/m^2$ by concavity of sine on
+$[0,\pi/2]$. Equation (74.4) proves the claims and the attaining example.
+The power four is exact since its leading coefficient is positive; the
+all-time lower bound itself need not be an equality at positive time.
+Both the trivial source and this nontrivial source occur on the same
+$A_m$, so zero queries cannot decide between them, including for private
+randomized policies required to be correct almost surely on every fixed
+source. Thus the exact noiseless scalar query cap is one. For $m>2$,
+a primitive line character and its conjugate have distinct oriented
+phases but the same scalar returns at all vertices and times: their
+Laplacians are complex conjugates and diagonal scalar heat entries are
+real. Thus this identity decision does not in general recover the
+oriented phase.
+$\square$
+

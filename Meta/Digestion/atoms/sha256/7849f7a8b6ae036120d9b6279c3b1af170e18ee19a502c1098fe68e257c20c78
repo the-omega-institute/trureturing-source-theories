@@ -1,0 +1,20 @@
+**Proposition 74.4 (Bridge locality and its precise zero-test boundary).**
+In a bridge-tree assembly of §73, (74.5) and the local coefficient (74.4)
+still hold at a private original-diamond vertex. That coefficient detects
+only its local generator. However $H_v(t)=0$ at any positive time is
+equivalent to triviality of the entire connected assembly's holonomy
+representation. In particular a trivial local generator does not imply
+zero return deficit when a remote factor is active.
+
+*Proof.* The common graph still has degree at most four, and bridges
+belong to no cycle. The local four-cycle argument is unchanged. If a
+remote based loop has nonidentity holonomy, join $v$ to it by an edge
+path and return along the reversed path. This is a finite closed walk
+at $v$ with conjugate nonidentity holonomy and edge weight one. Its term
+in (74.5) is strictly positive for every $t>0$. Conversely a trivial
+representation makes every term zero. With all remote factors trivial,
+the isolated local zero criterion is recovered. There is no assertion
+that a one-port all-time zero test isolates one factor against arbitrary
+remote sources, or that the global fundamental group is the finite
+abelian homology group. $\square$
+

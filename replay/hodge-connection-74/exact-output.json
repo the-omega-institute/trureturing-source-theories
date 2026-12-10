@@ -1,0 +1,1414 @@
+{
+  "status": "PASS",
+  "sources": {
+    "author_bytes_exact": true,
+    "current_source_sections_exact": [
+      73,
+      74,
+      30
+    ],
+    "published_section_73_graph_and_patterns_exact": true
+  },
+  "presentations": [
+    {
+      "m": 2,
+      "original_generators": 3,
+      "adjacent_free_word_witnesses": 2,
+      "A_presentation": "C_m",
+      "B_presentation": "1"
+    },
+    {
+      "m": 3,
+      "original_generators": 4,
+      "adjacent_free_word_witnesses": 3,
+      "A_presentation": "C_m",
+      "B_presentation": "1"
+    },
+    {
+      "m": 4,
+      "original_generators": 5,
+      "adjacent_free_word_witnesses": 4,
+      "A_presentation": "C_m",
+      "B_presentation": "1"
+    },
+    {
+      "m": 5,
+      "original_generators": 6,
+      "adjacent_free_word_witnesses": 5,
+      "A_presentation": "C_m",
+      "B_presentation": "1"
+    },
+    {
+      "m": 8,
+      "original_generators": 9,
+      "adjacent_free_word_witnesses": 8,
+      "A_presentation": "C_m",
+      "B_presentation": "1"
+    }
+  ],
+  "base_walks": [
+    {
+      "m": 2,
+      "stages": 3,
+      "vertices": 10,
+      "edges": 13,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    },
+    {
+      "m": 3,
+      "stages": 4,
+      "vertices": 13,
+      "edges": 17,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    },
+    {
+      "m": 4,
+      "stages": 5,
+      "vertices": 16,
+      "edges": 21,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "-1/24"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    },
+    {
+      "m": 5,
+      "stages": 6,
+      "vertices": 19,
+      "edges": 25,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 6,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 6,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    },
+    {
+      "m": 8,
+      "stages": 9,
+      "vertices": 28,
+      "edges": 37,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 5,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 6,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 6,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 7,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 7,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 8,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 8,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 9,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 9,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1/24"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    }
+  ],
+  "distinct_boundaries": [
+    {
+      "m": 2,
+      "q": 3,
+      "distinct_faces": [
+        1280,
+        1280
+      ],
+      "tag_generators_killed": 9,
+      "graph_vertices": 37,
+      "actual_polygon_words_verified": 2560
+    },
+    {
+      "m": 3,
+      "q": 4,
+      "distinct_faces": [
+        7168,
+        7168
+      ],
+      "tag_generators_killed": 12,
+      "graph_vertices": 49,
+      "actual_polygon_words_verified": 14336
+    }
+  ],
+  "lifted_walks": [
+    {
+      "m": 2,
+      "stages": 12,
+      "vertices": 37,
+      "edges": 49,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            2
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/12"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    },
+    {
+      "m": 3,
+      "stages": 16,
+      "vertices": 49,
+      "edges": 65,
+      "ports": [
+        {
+          "stage": 1,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 1,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            54,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 2,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 3,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 0,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        },
+        {
+          "stage": 4,
+          "private_path": 1,
+          "M4_return_group_ring": [
+            50,
+            1,
+            1
+          ],
+          "heat_deficit_t4_group_ring": [
+            "1/12",
+            "-1/24",
+            "-1/24"
+          ]
+        }
+      ],
+      "operator_orders_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonnegative_shifted_weights": true,
+      "signed_convolution_exact": true
+    }
+  ],
+  "bridge": {
+    "local_generator": "1",
+    "remote_generator_order": 2,
+    "local_t4_deficit": [
+      "0",
+      "0"
+    ],
+    "first_remote_length": 12,
+    "remote_leading_group_ring": [
+      "1/239500800",
+      "-1/239500800"
+    ]
+  },
+  "scope": "Exact finite graph/free-word/group-ring replay; the universal proof is primary."
+}

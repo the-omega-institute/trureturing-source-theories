@@ -1,0 +1,51 @@
+### 74.5. Prior detector, observation scope, provenance and replay
+
+The earlier detector is [Smith/CSS Theory §30](SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md#30-torsion-logical-flux-from-one-scalar-heat-return),
+published in [PR #955](https://github.com/the-omega-institute/trureturing-source-theories/pull/955)
+and requested in [#1862](https://github.com/the-omega-institute/trureturing-requests/issues/1862).
+It uses a marked three-edge circle in a triangulated cylinder, a cubic
+local coefficient and a short-time remainder separator, allowing remote
+nontrivial flat sources even in its local zero sector. Here the exact
+cyclic presentation, four-edge private diamond and nonnegative shifted
+walk comparison give an all-time separator on the very complexes with
+identical untwisted lower heat and all graded traces in §73. Its
+distinct-boundary lift is included, without changing its positive graph.
+Proposition 74.4 records why the isolated criterion has a different remote
+source qualification from that earlier short-time theorem.
+
+The added observable is the scalar trace return for an actively supplied
+connection known to be flat on the chosen complex. For example the
+primitive character of $A_m$ is not a flat connection on $B_m$.
+Under that flatness promise a positive deficit excludes isolated $B_m$;
+both models admit the zero-deficit trivial source.
+This requires extra connection/flatness access beyond §73's untwisted
+oracle; no identical-data test is claimed within that oracle. Degree-two
+traces here remain the untwisted ones of §73. The connection operator is
+the finite graph vertex Laplacian. No fourth-time derivative or Taylor
+coefficient for a metric-cable heat kernel is asserted. Face lengths
+and edge-face incidence continue to grow as in §73.
+
+The author input is retained verbatim as
+[flat-connection-transfer.txt](../../../replay/hodge-connection-74/author/flat-connection-transfer.txt),
+from the same research wave as §73. The present publication audit
+reconstructed the noncommutative cancellation and walk argument, checked
+the prior detector at its current source, and made explicit the fixed
+rank attaining example and global bridge zero criterion. It also uses
+the sharper $\|4I-L_U\|\leq4$ bound; the input's bound eight suffices.
+No flaw requiring a correction of §73 or of the input's scoped theorem
+was found. Fundamental-group presentations, tree gauge and unitary walk
+comparison are standard ingredients proved here in the required form;
+no literature-wide priority or new external review is claimed.
+
+Run the standard-library [exact replay](../../../replay/hodge-connection-74/check_exact.py)
+with `python3 replay/hodge-connection-74/check_exact.py`.
+It verifies source-section and author hashes, actual graph/tree words,
+free-word cancellation witnesses, nonnegative shifted-walk weights and
+signed unshifted coefficients for representative $m$, both private paths,
+and the distinct-boundary lift. It checks the exact group-ring
+fourth-order coefficient and a bridge example with zero local fourth
+coefficient but a later remote contribution. The arbitrary-$m$,
+all-rank and all-time claims follow from the complete proofs above,
+not numerical heat samples or extrapolation from finite replay.
+No Lean/kernel verification or frozen coverage is claimed.
+
