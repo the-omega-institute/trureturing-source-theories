@@ -1,0 +1,111 @@
+**Theorem 1142.2 (Every environmental ratio and the physical tangent limit).**
+For $11/20\le r\le13/20$, every $x,y>0$, every orientation and phase,
+and every independently complex $Z\in M_2(\mathbb C)$,
+$$
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z.
+ \tag{1142.5}
+$$
+Fix any finite faithful environmental density $\tau$. There is no
+spectral-ratio restriction on $\tau$. Every admissible physical tangent
+of Theorem 1128.1, with its original source and both original marginal
+constraints, satisfies
+$$
+ \max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+ \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},\qquad
+ K(r)=4\left(\frac{1+r}{2}+\frac r{\log((1+r)/(1-r))}\right).
+ \tag{1142.6}
+$$
+For the actual ordinary Petz return on the physical finite paths of
+§1139.3, the pointwise limiting ratio is at most $K(r)$ when
+$L_{\rm phys}>0$. The zero-cost case is the inherited exact product
+path with zero loss and residual.
+
+**Proof.** Theorem 1142.1 covers $|\eta|\le2$, Theorem 1139.1 covers
+$2\le|\eta|\le8$, and Theorem 1141.1 covers $|\eta|\ge8$.
+All endpoints are included. Homogeneity restores the arbitrary common
+normalization of $x,y$. These results use the same four-coordinate gap
+and the same $\mathcal A_p$, so give (1142.5) for every pair.
+The scalar budget is still Theorem 1132.1. For one full Hermitian
+contraction $T$ the original assembly reads
+$$
+ \begin{aligned}
+ Q_{p,\tau}(T)
+ &=\sum_j\tau_jq_p(T_{jj})
+   -q_p\left(\sum_j\tau_jT_{jj}\right)
+   +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})\\
+ &\le\operatorname{Tr}[(\mathcal A_p\otimes\tau)T^2]
+ \le\operatorname{Tr}\mathcal A_p=K(r).
+ \end{aligned}
+$$
+Only the nonnegative scalar centering term is dropped. Trace duality
+gives the second inequality in (1142.6). Here $H=H^*$,
+$\operatorname{Tr}_EH=0$, $\operatorname{Tr}_BH=D$, $S,D$ are
+Hermitian traceless, and $W$ is arbitrary complex traceless, with the
+original costs in (1132.21). In each pair $\operatorname{Tr}X=0$ and
+$s_0,w,w'$ remain independent complex coordinates; the independent
+$W_{jk}$ and $\overline{W_{kj}}$ are retained.
+
+For the finite paths keep exactly
+$C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$ and
+$$
+ \operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+ \operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho_{\epsilon,t}
+ =\operatorname{Tr}_B\sigma_{\epsilon,t}
+ =\tau+t(D+C_\epsilon).
+$$
+These equalities include environmental off-diagonal entries and are
+constraints on the original source and reference. For their actual
+ordinary return $Y$ and entropy loss $\Delta$, along $\epsilon=t^4$,
+$$
+ \Delta=t^2L_{\rm phys}+o(t^2),\qquad
+ \rho-Y=tM_{\rm phys}+o(t),\qquad
+ \lim_{t\to0}\frac{\|\rho-Y\|_1^2}{\Delta}
+ =\frac{\|M_{\rm phys}\|_1^2}{L_{\rm phys}}\le K(r)
+ \quad(L_{\rm phys}>0).
+$$
+If $L_{\rm phys}=0$, the exact characterization is
+$H=p\otimes D$, $S=D$, $W=0$, yielding zero loss and residual.
+This is the fixed-instance physical Hessian and its pointwise boundary
+ratio. $\square$
+
+### 1142.1. Exact replay, authorship and scope
+
+The continuation author supplied the exact deflation proof
+[`proof.txt`](../../../replay/petz-1142/proof.txt), SHA-256
+`e2d6636533974b3b3f1a25b13aae60f8d6b61b997f744a8aab9d89232af653a7`.
+Its unchanged portable checker
+[`deflated_verify.py`](../../../replay/petz-1142/deflated_verify.py),
+[`exact_scalars.py`](../../../replay/petz-1142/exact_scalars.py),
+[`published_replay.py`](../../../replay/petz-1142/published_replay.py),
+and [`deflated-certificate.json`](../../../replay/petz-1142/deflated-certificate.json)
+are accompanied by exact hashes in
+[`provenance.json`](../../../replay/petz-1142/provenance.json).
+The published primitive is unchanged from §1139.4, SHA-256
+`0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad`.
+The local [`pinned-source.txt`](../../../replay/petz-1142/pinned-source.txt)
+is the exact canonical manuscript at the stated immutable revision,
+SHA-256 `e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813`.
+From the replay directory, with assertions enabled, run
+`python3 -B deflated_verify.py --verify`. It uses only the Python
+standard library. Running without arguments deterministically regenerates
+the supplied certificate. Floating pilot searches are not proof inputs.
+
+The new deflation and determinant estimate are a `repo-derived` extension.
+The scalar budget, physical complex dual, phase transport and both
+marginal constraints retain their original attribution in §§1128,
+1132–1133 and 1139. The all-ratio join uses the published tail of §1141.
+The publication writer independently replayed the exact author artifacts
+and checked the quantitative eigenvalue estimate and physical assembly.
+The sibling audit independently checked the exact symbolic deflation,
+endpoint and constants, and replayed the full partition. Its completed
+final verdict and verification receipt hashes are recorded in the
+provenance bundle. No exhaustive external novelty claim is made.
+
+These are ordinary mathematical proofs on the stated retained-radius
+band. The formerly unclaimed near-balanced interval is now covered;
+the unrestricted nonlinear $C(2)$ problem remains open. No uniform
+finite-loss bound, uniformity over escaping spectra, dimensions or tangent
+norms, or Lean/kernel acceptance is asserted.
+

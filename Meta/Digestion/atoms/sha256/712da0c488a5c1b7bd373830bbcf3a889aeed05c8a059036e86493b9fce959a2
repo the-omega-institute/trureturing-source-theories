@@ -1,0 +1,39 @@
+### 1142.1. Exact replay, authorship and scope
+
+The continuation author supplied the exact deflation proof
+[`proof.txt`](../../../replay/petz-1142/proof.txt), SHA-256
+`e2d6636533974b3b3f1a25b13aae60f8d6b61b997f744a8aab9d89232af653a7`.
+Its unchanged portable checker
+[`deflated_verify.py`](../../../replay/petz-1142/deflated_verify.py),
+[`exact_scalars.py`](../../../replay/petz-1142/exact_scalars.py),
+[`published_replay.py`](../../../replay/petz-1142/published_replay.py),
+and [`deflated-certificate.json`](../../../replay/petz-1142/deflated-certificate.json)
+are accompanied by exact hashes in
+[`provenance.json`](../../../replay/petz-1142/provenance.json).
+The published primitive is unchanged from §1139.4, SHA-256
+`0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad`.
+The local [`pinned-source.txt`](../../../replay/petz-1142/pinned-source.txt)
+is the exact canonical manuscript at the stated immutable revision,
+SHA-256 `e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813`.
+From the replay directory, with assertions enabled, run
+`python3 -B deflated_verify.py --verify`. It uses only the Python
+standard library. Running without arguments deterministically regenerates
+the supplied certificate. Floating pilot searches are not proof inputs.
+
+The new deflation and determinant estimate are a `repo-derived` extension.
+The scalar budget, physical complex dual, phase transport and both
+marginal constraints retain their original attribution in §§1128,
+1132–1133 and 1139. The all-ratio join uses the published tail of §1141.
+The publication writer independently replayed the exact author artifacts
+and checked the quantitative eigenvalue estimate and physical assembly.
+The sibling audit independently checked the exact symbolic deflation,
+endpoint and constants, and replayed the full partition. Its completed
+final verdict and verification receipt hashes are recorded in the
+provenance bundle. No exhaustive external novelty claim is made.
+
+These are ordinary mathematical proofs on the stated retained-radius
+band. The formerly unclaimed near-balanced interval is now covered;
+the unrestricted nonlinear $C(2)$ problem remains open. No uniform
+finite-loss bound, uniformity over escaping spectra, dimensions or tangent
+norms, or Lean/kernel acceptance is asserted.
+

@@ -1,0 +1,271 @@
+ORDINARY PETZ: EXACT DEFLATION OF THE BALANCED-FORWARD CORNER
+
+Source pin ed02d70776e2339770bc308f4013072d01cbc2f5, Continuation XXI,
+sections 1132 and 1139, with the full physical antecedents of section 1128.
+Pinned source SHA256 e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813.
+This is a local ordinary-mathematical proof, not a Lean or publication claim.
+The complete closed region |eta|<=2 is proved below, with all orientations,
+phases and independently complex test/source coordinates. In particular,
+
+ M >= [sin^2(omega/2)+eta^2]/135000000 * I_4.
+
+Together with section 1139 and the existing >=8 tail, this proves the
+original adaptive pair budget at EVERY environmental ratio on the stated
+radius interval. No unproved join to the balanced endpoint remains.
+
+1. Preserve the ORIGINAL four-coordinate matrix and all sources.
+Use exactly (1139.4)-(1139.5), normalized x+y=1 and eta=log(x/y).
+Write alpha=A=(1+r)/2, beta=B=(1-r)/2, Lambda=log(A/B), m=r/Lambda,
+u=cos^2(omega/2), v=1-u, theta=sqrt(uv), a=A*u+B*v,
+d=a^2+gamma*u*v. Coordinates are (++, +-, -+, --), independently complex.
+The weight is precisely A_p of (1132.1), with original trace 4(A+m).
+No source trace constraint, either independent complex w,w', original
+marginal condition, orientation or phase is removed or relaxed.
+
+Define the ORIGINAL nonnegative cross base gaps
+
+ g_+ = x*b_+ + y*b_- - 4*h*n_+,
+ g_- = x*b_- + y*b_+ - 4*h*n_-.
+
+Weighted arithmetic-geometric mean in the integral formulas for b_+,
+b_- gives g_+,g_->0 when eta!=0; both are zero when eta=0.
+In fact, throughout |eta|<=2,
+
+                    g_+,g_- >= (7/4320)*eta^2.                 (A)
+
+Here is a direct quantitative proof. For 0<t<1,
+f_t(q)=q^t(1-q)^(1-t) obeys -f_t''(q)>=t(1-t). Its tangent at q=1/2
+is t*q+(1-t)*(1-q). Taylor's integral remainder implies
+
+ t*x+(1-t)*y-x^t*y^(1-t) >= t(1-t)*(x-y)^2/8.
+
+Multiply by 4*A^t*B^(1-t), integrate t from 0 to 1, and use B>=7/40.
+This gives g_+>=(7/480)*(x-y)^2; the interchanged weights give g_-.
+As x-y=tanh(eta/2), concavity of tanh on [0,1] gives
+|x-y|>=|eta|*tanh(1)/2>|eta|/3. The exact positive Taylor partial sum
+1+2+2+8/6=19/3>5 proves exp(2)>5, hence tanh(1)>2/3.
+This proves (A), including eta=0 by equality.
+
+2. Exact deflation, with an extension at the singular endpoint.
+Set L_v=diag(1,sqrt(v),sqrt(v),1). For v>0 define N by
+
+ a*M = L_v*N*L_v + a*diag(0,g_+,g_-,0).                       (B)
+
+Introduce the deflated vectors
+
+ F'=(A*u,A*sqrt(u),B*sqrt(u),B*v)^T,
+ G'=(A*u,B*sqrt(u),A*sqrt(u),B*v)^T,
+ R'=(a*A,sqrt(u)*(f_+-n_+),sqrt(u)*(f_--n_-),a*B)^T.
+
+Put reserve=2*B*r*v and let T' have just the following nonzero entries:
+
+ T'00 = a*(b_+-4*h*A*B)+reserve,
+ T'33 = a*(b_--4*h*A*B)+reserve,
+ T'03 = T'30 = 4*a*h*A*B,
+ T'11 = T'22 = 2*B*r.
+
+Then (B) holds identically for
+
+        N = T' + 4*x*F'F'^T + 4*y*G'G'^T - (4*a*h/d)*R'R'^T. (C)
+
+All quantities in (C) extend continuously to u=1 and eta=0, with
+h=1/2, n_+=n_-=m at eta=0. At v=0, (B) is still an exact identity:
+the two cross coordinates of M are precisely g_+,g_- and all their
+couplings vanish. In particular no division at v=0 is used in replay.
+The rank-one denominator remains d=a^2+gamma*u*v; it is NOT replaced
+by the denominator of a fictitious source with theta=sqrt(u).
+
+3. Why a determinant proves the required matrix assertion.
+The outside block of T' is a times the outside block of Bbudget-4hS,
+plus reserve times the identity. Since h<=1/2, it dominates a*D_0,
+where D_0=diag(b_+,b_-)-2*A*B*(1,-1)(1,-1)^T>0 by (1139.6).
+Its two cross diagonals are 2*B*r>0. Thus T'>0 on the entire CLOSED
+domain, including balanced ratios and both orientation endpoints.
+Consequently C'=T'+4*x*F'F'^T+4*y*G'G'^T>0, and N is a SINGLE
+positive rank-one subtraction from C'. Congruence by C'^(-1/2)
+shows that determinant positivity is equivalent to N>0.
+
+For completeness the source proof of D_0>0 uses g=1-2m and
+G=1-sqrt(1-r^2): 0<=g<=G<r^2, b_+,b_->0, and
+
+ det(D_0)=(1-g)*[r^2-g-g^2*(1-g)/r^2].
+
+The bracket decreases on [0,G], and at G equals
+G*(1-G)^2/(2-G)>0. Conjugation of its rank-one subtraction by
+diag(b_+,b_-)^(-1/2) then proves positive definiteness.
+
+4. Deterministic exact replay of the deflated determinant.
+The replay published in section 1139.4 is copied unchanged as
+published_replay.py (SHA256
+0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad).
+The adapted replay is deflated_verify.py. It uses EXACTLY the published
+rank expansion and special wedge minors, replacing only the base cross
+diagonals by 2*B*r and the paired cross theta factor uv by u.
+This is exactly (C). The same universal integer-polynomial algebra
+check proves the determinant identity with arbitrary cross factor.
+The denominator d is kept at its original value. The polynomial
+certified is d*det(N), degree at most eight in u.
+
+The scalar interval routines in exact_scalars.py use the published
+160-bit outward integer arithmetic, logarithm series, exponential
+series and monotone logarithmic means. The radial b_+,b_- bounds are
+the same direct/Taylor intersection as in the published replay.
+The only added endpoint branch sets x=h=1/2 and n_+=n_-=m at eta=0,
+which is an exact identity. The published monotonicity of n_+,n_-,h,x
+then encloses closed intervals starting at zero. It remains valid
+through coincident mean arguments, including eta=Lambda; no singular
+quotient is evaluated or skipped. gamma is intersected with its proved
+[0,1] interval, and d>=a^2>0 throughout.
+
+Each leaf is a closed continuous (r,eta,u) box, not a point sample.
+On its u interval, the exact polynomial is put into Bernstein form.
+Positive lower endpoints on every Bernstein coefficient certify
+positivity throughout the leaf. Dyadic de Casteljau subdivision, if
+needed, preserves coverage. The stored binary partition exhausts the
+entire initial closed box, and verification consumes exactly every
+code with an empty final stack.
+
+5. Certificate, actual margin and an explicit endpoint estimate.
+The exact generator produced 4,267 CLOSED parameter boxes covering
+
+ r in [11/20,13/20], eta in [0,2], u in [0,1].
+
+The partition has 8,533 nodes and maximum depth 15. All orientation
+Bernstein coefficients pass on each leaf without further de Casteljau
+subdivision. Its ACTUAL lower bound is
+
+ mu = 2247870315826351973585008782004473178094011
+      /1461501637330902918203684832716283019655932542976
+    > 1/1000000,
+
+                         d*det(N) >= mu.                      (D)
+
+The certificate is deflated-certificate.json. Its exact verifier walks
+the entire stored tree and recomputes every leaf with the published
+outward arithmetic. The separate generation and verification output
+files preserve the real arithmetic result; pilots never enter (D).
+
+Here is an explicit matrix estimate, not just strictness. Since
+
+ d <= a^2+u*v <= (33/40)^2+1/4 = 1489/1600 < 1,
+
+(D) gives det(N)>=mu. Positivity of N was established in step 3.
+The negative rank-one term in (C) can only lower its trace. Moreover,
+
+ Tr(T') <= 2*a+4*B*r*(v+1) <= 141/50,
+ ||F'||^2=||G'||^2
+   = A^2*u^2+B^2*v^2+(A^2+B^2)*u
+   <= 2*(A^2+B^2) <= 117/80.
+
+Thus Tr(N)<=141/50+117/20=867/100<9. The product of any three
+positive eigenvalues is at most (Tr(N)/3)^3<27. Consequently
+
+                            N >= (mu/27)*I_4.                 (E)
+
+Combining (A), (B), (E), a<=1 and v+eta^2<=5 gives the quantitative
+balanced-neighborhood theorem throughout the FULL CLOSED domain:
+
+ M >= (mu/135)*(v+eta^2)*I_4
+   >= (1/135000000)*(sin^2(omega/2)+eta^2)*I_4.                (F)
+
+Indeed the two outside coordinates dominate mu/27; each cross
+coordinate dominates (mu/27)*v+(7/4320)*eta^2. The exact value of mu
+satisfies mu/135<7/4320. These imply (F) coordinatewise.
+For v+eta^2>0 the last displayed lower bound can be made strict using
+mu>10^-6. At the sole point u=1,eta=0 the two cross modes are EXACT
+zeros; the outside diagonal is diag(b_++2*A,b_--2*B)>0. Thus there
+is no missing join or residual neighborhood in 0<|eta|<2.
+
+6. Signs, arbitrary complex tests, phase and every original marginal.
+The exact real-gauge matrix controls independent real and imaginary
+parts of every complex Z, via z^*M z=Re(z)^T M Re(z)+Im(z)^T M Im(z).
+Exchanging x,y and replacing Z by Z^* permutes the two cross coordinates
+and F,G. It proves the same statement for negative eta, without
+restricting Z to be Hermitian or identifying the two physical W modes.
+A retained diagonal unitary U_phi=diag(exp(i*phi),1), with the source
+and reference transformed as in section 1132.5 and W'=exp(-i*phi)*W,
+unitarily conjugates the exact gap. It preserves both original marginals,
+the cost, loss, trace norm and A_p, so every coherence phase is covered.
+Homogeneity restores arbitrary common normalization of x,y>0.
+
+Combining (F) with section 1139 (2<=|eta|<=8) and the existing exact
+norm comparison in ../petz-compact-tail/proof.txt (|eta|>=8) proves
+THE ORIGINAL pair budget for EVERY environmental ratio:
+
+ q_xy(Z) <= x Tr(A_p ZZ^*) + y Tr(A_p Z^*Z),
+ r in [11/20,13/20], x,y>0, Z arbitrary in M_2(C),
+ every orientation and phase.
+
+The scalar budget remains exactly Theorem 1132.1. Therefore for ANY
+fixed finite faithful environmental density tau, with NO remaining
+spectral-ratio restriction, every admissible physical tangent of
+Theorem 1128.1 satisfies
+
+ max_{T=T^*, -I<=T<=I} Q_{p,tau}(T) <= K(r),
+ ||M_phys||_1^2 <= K(r)*L_phys,
+ K(r)=4*((1+r)/2+r/log((1+r)/(1-r))).
+
+For one full Hermitian contraction T the exact assembly is
+
+ Q(T)=sum_j tau_j*q_p(T_jj)-q_p(sum_j tau_j*T_jj)
+          +sum_{j<k}q_{tau_j,tau_k}(T_jk)
+     <= Tr[(A_p tensor tau)*T^2] <= Tr(A_p)=K(r).
+
+Only the nonnegative scalar centering term is dropped. All complex
+pair sources have Tr(X)=0, with independent s_0,w,w' retained.
+For the finite physical paths of section 1139.3 keep precisely
+
+ C_epsilon=epsilon^2*(S-D)/(1+epsilon^2),
+ Tr_E(rho)=p,  Tr_E(sigma)=Q_epsilon,
+ Tr_B(rho)=Tr_B(sigma)=tau+t*(D+C_epsilon).
+
+The last equality includes off-diagonal entries and refers to the
+ORIGINAL source and reference, not the returned state. Along epsilon=t^4
+for their actual ordinary Petz return Y and actual entropy loss Delta,
+
+ Delta=t^2*L_phys+o(t^2),  rho-Y=t*M_phys+o(t).
+
+For positive L_phys, the pointwise limiting ratio is at most K(r).
+For zero L_phys the inherited exact product-path characterization
+H=p tensor D, S=D, W=0 gives zero loss and residual. This is the
+fixed-instance physical Hessian and its pointwise boundary ratio. It
+asserts no uniform nonlinear finite-loss bound or universal C(2).
+
+7. Obstruction search and provenance of evidence.
+Before proof, pilot.py searched 5,475 deterministic full original-gap
+points, including eta=0, small positive eta, eta=Lambda, both orientation
+endpoints and orientations accumulating at the forward endpoint.
+No eigenvalue below -10^-12 was observed. The minimum -2.22e-16 was
+at the EXACT balanced-forward zero. This floating diagnostic is not
+used as proof and does not certify any sign. schur_pilot.py additionally
+tested the full desingularized Schur factor at 5,445 points; again these
+samples are diagnostic only. The exact proof (A)-(F) rules out a physical
+obstruction throughout the requested domain and preserves the exact
+saturation at the corner.
+
+All local writes are inside the authorized petz-balanced-gap directory.
+The shared checkout, all other research directories and all Git/remote
+state are read only. No Lean, worktree, download, external service or
+other worker is used. Unique proof, deterministic code, certificate and
+replay outputs are retained here as the requested deliverable evidence.
+
+REPLAY COMMANDS (assertions enabled; no numerical library needed):
+
+ python3 -B deflated_verify.py            # deterministic regeneration
+ python3 -B deflated_verify.py --verify   # independent full cover replay
+
+Generation prints to generation.txt; the final measured verification
+prints to verification.txt, with process resource usage in resources.txt.
+source-checkpoint.json pins the exact manuscript and unchanged published
+replay. tail-dependency.json hashes the existing read-only tail proof and
+its exact PASS receipt used only for the all-ratio corollary. The proof
+of |eta|<=2 is independent of that tail dependency.
+
+FINAL TERMINAL VERIFICATION: PASS, exit code 0. The final code replayed
+all 4,267 closed boxes and the universal polynomial determinant identities
+in 33.22 seconds. Measured maximum resident set size: 17,661,952 bytes
+(about 16.84 MiB); zero swaps. Resource receipt: resources.txt.
+No background job remains. No worktree or external temporary material was
+created. The abandoned unneeded direct-Schur helper was removed; only the
+small proof, exact replay, source pin, certificate and diagnostic evidence
+remain in this authorized persistent directory.

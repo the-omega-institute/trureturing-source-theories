@@ -3204,3 +3204,273 @@ acceptance, universal finite-loss estimate or uniformity over escaping
 spectra, dimensions and tangent norms is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 1142. The all-ratio ordinary Petz tangent theorem
+
+This append closes the balanced-to-intermediate ratio interval for the
+original adaptive weight of §1132, on the retained-radius band used in
+§§1139 and 1141. The full source, complex coordinates and physical
+antecedents remain those of §§1128, 1132 and 1139. Earlier text and atom
+bytes are preserved. The immutable analytic source is Continuation XXI
+at `ed02d70776e2339770bc308f4013072d01cbc2f5`.
+
+**Theorem 1142.1 (Quantitative near-balanced gap, including the endpoint).**
+Let $11/20\le r\le13/20$, $\alpha=(1+r)/2$, $\beta=(1-r)/2$,
+$\Lambda=\log(\alpha/\beta)$ and $m=r/\Lambda$. Use the original
+four-coordinate gap $\mathcal M$ in (1139.4)–(1139.5), the weight
+$\mathcal A_p$ in (1132.1), and the independent complex pair source in
+(1132.2). Normalize $x+y=1$, put $\eta=\log(x/y)$,
+$u=\cos^2(\omega/2)$ and $v=1-u$. For every orientation and coherence
+phase,
+$$
+ |\eta|\le2\quad\Longrightarrow\quad
+ \mathcal M\succeq\frac{\mu}{135}(v+\eta^2)I_4
+ \succeq\frac{\sin^2(\omega/2)+\eta^2}{135000000}I_4,
+ \qquad
+ \mu=\frac{2247870315826351973585008782004473178094011}
+ {1461501637330902918203684832716283019655932542976}
+ >10^{-6}.
+ \tag{1142.1}
+$$
+At $u=1$, $\eta=0$, the gap is exactly
+$\operatorname{diag}(b_++2\alpha,0,0,b_--2\beta)$, with both outside
+entries positive. Thus the two cross modes are exact zeros. Everywhere
+else in this closed domain the gap is positive definite.
+
+**Proof.** All scalar quantities $h,n_\pm,f_\pm,\gamma,a,d,b_\pm$
+are exactly those of (1139.4); in particular
+$a=\alpha u+\beta v$ and $d=a^2+\gamma uv$. First put
+$$
+ g_+=xb_++yb_--4hn_+,\qquad
+ g_-=xb_-+yb_+-4hn_-.
+$$
+Their integral formulas give, on the whole closed interval $|\eta|\le2$,
+$$
+ g_\pm\ge\frac7{4320}\eta^2.
+ \tag{1142.2}
+$$
+Indeed, for $0<t<1$, $f_t(q)=q^t(1-q)^{1-t}$ has
+$-f_t''(q)\ge t(1-t)$. The Taylor remainder at $q=1/2$ gives
+$$
+ tx+(1-t)y-x^ty^{1-t}\ge\frac{t(1-t)}8(x-y)^2.
+$$
+Multiplying by $4\alpha^t\beta^{1-t}$ and integrating proves
+$g_+\ge(7/480)(x-y)^2$, since $\beta\ge7/40$; interchanging the
+radial weights proves the same for $g_-$. Also
+$|x-y|=\tanh(|\eta|/2)\ge |\eta|\tanh(1)/2>|\eta|/3$ for
+$0<|\eta|\le2$. Here $e^2>\sum_{j=0}^3 2^j/j!=19/3>5$ proves
+$\tanh(1)>2/3$. At zero both sides of (1142.2) vanish.
+
+The following deflation is an identity of the original matrix. With
+$L_v=\operatorname{diag}(1,\sqrt v,\sqrt v,1)$, define
+$$
+ \begin{gathered}
+ F'=(\alpha u,\alpha\sqrt u,\beta\sqrt u,\beta v)^T,\qquad
+ G'=(\alpha u,\beta\sqrt u,\alpha\sqrt u,\beta v)^T,\\
+ R'=(a\alpha,\sqrt u(f_+-n_+),\sqrt u(f_--n_-),a\beta)^T,\qquad
+ \zeta=2\beta rv,\\
+ T'_{00}=a(b_+-4h\alpha\beta)+\zeta,\quad
+ T'_{33}=a(b_--4h\alpha\beta)+\zeta,\\
+ T'_{03}=T'_{30}=4ah\alpha\beta,\qquad
+ T'_{11}=T'_{22}=2\beta r,
+ \end{gathered}
+$$
+with all other entries of $T'$ zero. Then
+$$
+ \begin{aligned}
+ N&=T'+4xF'F'^T+4yG'G'^T-\frac{4ah}{d}R'R'^T,\\
+ a\mathcal M&=L_vNL_v+a\operatorname{diag}(0,g_+,g_-,0).
+ \end{aligned}
+ \tag{1142.3}
+$$
+For $v>0$ this follows by direct substitution in (1139.5), using
+$a\delta=2\beta rv$. Every expression in the first line extends
+continuously to $v=0$ and $\eta=0$; the latter endpoint has
+$x=h=1/2$, $n_+=n_-=m$. The second line therefore holds at the
+endpoints too. Its denominator remains $a^2+\gamma uv$ throughout.
+
+Since $h\le1/2$, the outside block of $T'$ dominates $aD_0$, where
+$$
+ D_0=\operatorname{diag}(b_+,b_-)
+       -2\alpha\beta(1,-1)(1,-1)^T\succ0
+$$
+by (1139.6). Explicitly, for $g=1-2m$ and
+$G=1-\sqrt{1-r^2}$, §1132 gives $0\le g\le G<r^2$ and
+$$
+ \det D_0=(1-g)\left[r^2-g-\frac{g^2(1-g)}{r^2}\right].
+$$
+The bracket decreases on $[0,G]$ and at $G$ equals
+$G(1-G)^2/(2-G)>0$; conjugating the rank-one subtraction by
+$\operatorname{diag}(b_+,b_-)^{-1/2}$ proves $D_0\succ0$.
+The two cross entries of $T'$ are $2\beta r>0$. Thus
+$C'=T'+4xF'F'^T+4yG'G'^T\succ0$ on the full closed domain.
+The matrix $N$ is one positive rank-one subtraction from $C'$.
+Congruence by $C'^{-1/2}$ shows that $\det N>0$ implies $N\succ0$.
+
+It remains to certify this determinant uniformly. The portable exact
+replay in §1142.1 recomputes
+$$
+ d\det N\ge\mu
+ \quad\text{on }[11/20,13/20]\times[0,2]\times[0,1]
+ \text{ in }(r,\eta,u).
+ \tag{1142.4}
+$$
+It uses the exact determinant and special wedge expansion of §1139.4,
+with cross diagonals $2\beta r$ and cross square factor $u$. The
+unchanged universal integer-polynomial check allows an arbitrary cross
+factor, so verifies this substitution. The denominator still uses
+$uv$. The polynomial $d\det N$ has degree at most eight in $u$.
+Outward 160-bit integer intervals enclose the logarithmic and
+exponential series and monotone logarithmic means. The radial bounds
+intersect the direct and first-order Taylor enclosures of §1139.2.
+The only balanced-endpoint branch is the exact value stated above.
+Coincident mean arguments, including $\eta=\Lambda$, use the same
+valid mean enclosure. The proved $0\le\gamma\le1$ is retained.
+
+The stored binary partition has 8,533 nodes and 4,267 closed boxes,
+maximum depth 15. On each box all lower endpoints of the Bernstein
+coefficients on its full $u$ interval are positive. No additional
+de Casteljau subdivision is needed for these leaves. The verifier
+recomputes every leaf, consumes the entire partition with an empty
+final stack, and obtains exactly the rational minimum $\mu$ in
+(1142.1). Thus (1142.4) certifies the full continuous closed box.
+
+As $d\le(33/40)^2+1/4=1489/1600<1$, this implies
+$\det N\ge\mu$. Moreover
+$$
+ \begin{gathered}
+ \operatorname{Tr}T'\le2a+4\beta r(v+1)\le141/50,\\
+ \|F'\|^2=\|G'\|^2
+ =\alpha^2u^2+\beta^2v^2+(\alpha^2+\beta^2)u
+ \le2(\alpha^2+\beta^2)\le117/80,\\
+ \operatorname{Tr}N\le141/50+117/20=867/100<9.
+ \end{gathered}
+$$
+The product of any three positive eigenvalues is at most
+$(\operatorname{Tr}N/3)^3<27$, so $N\succeq(\mu/27)I_4$.
+In (1142.3) divide by $a\le1$ and use (1142.2). The outside
+coordinates dominate $\mu/27$ and each cross coordinate dominates
+$(\mu/27)v+(7/4320)\eta^2$. Since $v+\eta^2\le5$ and
+$\mu/135<7/4320$, these prove (1142.1) for $\eta\ge0$.
+
+For any complex $z$, $z^*\mathcal Mz$ is the sum of the same real
+quadratic form on $\operatorname{Re}z$ and $\operatorname{Im}z$.
+Exchanging $x,y$ and replacing $Z$ by $Z^*$ permutes the cross
+coordinates and $F,G$, covering negative $\eta$. The diagonal unitary
+of §1132.5, with $W'=e^{-i\phi}W$, conjugates the exact gap and
+preserves both original marginals, costs, loss and adaptive weight.
+At $u=1$, $\eta=0$, direct substitution gives the displayed diagonal;
+its outside block is positive by (1142.3). $\square$
+
+**Theorem 1142.2 (Every environmental ratio and the physical tangent limit).**
+For $11/20\le r\le13/20$, every $x,y>0$, every orientation and phase,
+and every independently complex $Z\in M_2(\mathbb C)$,
+$$
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z.
+ \tag{1142.5}
+$$
+Fix any finite faithful environmental density $\tau$. There is no
+spectral-ratio restriction on $\tau$. Every admissible physical tangent
+of Theorem 1128.1, with its original source and both original marginal
+constraints, satisfies
+$$
+ \max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+ \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},\qquad
+ K(r)=4\left(\frac{1+r}{2}+\frac r{\log((1+r)/(1-r))}\right).
+ \tag{1142.6}
+$$
+For the actual ordinary Petz return on the physical finite paths of
+§1139.3, the pointwise limiting ratio is at most $K(r)$ when
+$L_{\rm phys}>0$. The zero-cost case is the inherited exact product
+path with zero loss and residual.
+
+**Proof.** Theorem 1142.1 covers $|\eta|\le2$, Theorem 1139.1 covers
+$2\le|\eta|\le8$, and Theorem 1141.1 covers $|\eta|\ge8$.
+All endpoints are included. Homogeneity restores the arbitrary common
+normalization of $x,y$. These results use the same four-coordinate gap
+and the same $\mathcal A_p$, so give (1142.5) for every pair.
+The scalar budget is still Theorem 1132.1. For one full Hermitian
+contraction $T$ the original assembly reads
+$$
+ \begin{aligned}
+ Q_{p,\tau}(T)
+ &=\sum_j\tau_jq_p(T_{jj})
+   -q_p\left(\sum_j\tau_jT_{jj}\right)
+   +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})\\
+ &\le\operatorname{Tr}[(\mathcal A_p\otimes\tau)T^2]
+ \le\operatorname{Tr}\mathcal A_p=K(r).
+ \end{aligned}
+$$
+Only the nonnegative scalar centering term is dropped. Trace duality
+gives the second inequality in (1142.6). Here $H=H^*$,
+$\operatorname{Tr}_EH=0$, $\operatorname{Tr}_BH=D$, $S,D$ are
+Hermitian traceless, and $W$ is arbitrary complex traceless, with the
+original costs in (1132.21). In each pair $\operatorname{Tr}X=0$ and
+$s_0,w,w'$ remain independent complex coordinates; the independent
+$W_{jk}$ and $\overline{W_{kj}}$ are retained.
+
+For the finite paths keep exactly
+$C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$ and
+$$
+ \operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+ \operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho_{\epsilon,t}
+ =\operatorname{Tr}_B\sigma_{\epsilon,t}
+ =\tau+t(D+C_\epsilon).
+$$
+These equalities include environmental off-diagonal entries and are
+constraints on the original source and reference. For their actual
+ordinary return $Y$ and entropy loss $\Delta$, along $\epsilon=t^4$,
+$$
+ \Delta=t^2L_{\rm phys}+o(t^2),\qquad
+ \rho-Y=tM_{\rm phys}+o(t),\qquad
+ \lim_{t\to0}\frac{\|\rho-Y\|_1^2}{\Delta}
+ =\frac{\|M_{\rm phys}\|_1^2}{L_{\rm phys}}\le K(r)
+ \quad(L_{\rm phys}>0).
+$$
+If $L_{\rm phys}=0$, the exact characterization is
+$H=p\otimes D$, $S=D$, $W=0$, yielding zero loss and residual.
+This is the fixed-instance physical Hessian and its pointwise boundary
+ratio. $\square$
+
+### 1142.1. Exact replay, authorship and scope
+
+The continuation author supplied the exact deflation proof
+[`proof.txt`](../../../replay/petz-1142/proof.txt), SHA-256
+`e2d6636533974b3b3f1a25b13aae60f8d6b61b997f744a8aab9d89232af653a7`.
+Its unchanged portable checker
+[`deflated_verify.py`](../../../replay/petz-1142/deflated_verify.py),
+[`exact_scalars.py`](../../../replay/petz-1142/exact_scalars.py),
+[`published_replay.py`](../../../replay/petz-1142/published_replay.py),
+and [`deflated-certificate.json`](../../../replay/petz-1142/deflated-certificate.json)
+are accompanied by exact hashes in
+[`provenance.json`](../../../replay/petz-1142/provenance.json).
+The published primitive is unchanged from §1139.4, SHA-256
+`0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad`.
+The local [`pinned-source.txt`](../../../replay/petz-1142/pinned-source.txt)
+is the exact canonical manuscript at the stated immutable revision,
+SHA-256 `e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813`.
+From the replay directory, with assertions enabled, run
+`python3 -B deflated_verify.py --verify`. It uses only the Python
+standard library. Running without arguments deterministically regenerates
+the supplied certificate. Floating pilot searches are not proof inputs.
+
+The new deflation and determinant estimate are a `repo-derived` extension.
+The scalar budget, physical complex dual, phase transport and both
+marginal constraints retain their original attribution in §§1128,
+1132–1133 and 1139. The all-ratio join uses the published tail of §1141.
+The publication writer independently replayed the exact author artifacts
+and checked the quantitative eigenvalue estimate and physical assembly.
+The sibling audit independently checked the exact symbolic deflation,
+endpoint and constants, and replayed the full partition. Its completed
+final verdict and verification receipt hashes are recorded in the
+provenance bundle. No exhaustive external novelty claim is made.
+
+These are ordinary mathematical proofs on the stated retained-radius
+band. The formerly unclaimed near-balanced interval is now covered;
+the unrestricted nonlinear $C(2)$ problem remains open. No uniform
+finite-loss bound, uniformity over escaping spectra, dimensions or tangent
+norms, or Lean/kernel acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

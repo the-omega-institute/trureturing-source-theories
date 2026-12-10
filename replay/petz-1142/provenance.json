@@ -1,0 +1,42 @@
+{
+  "source_pin": "ed02d70776e2339770bc308f4013072d01cbc2f5",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md",
+  "source_sha256": "e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813",
+  "authors": "Continuation author: exact deflation proof, verifier and certificate; publication writer: append, exact replay and physical assembly review; independent sibling carrier: symbolic and continuous-cover audit. Earlier authorship and source licenses retained.",
+  "classification": "repo-derived ordinary mathematical tangent theorem; unrestricted nonlinear C(2) remains open",
+  "artifacts_sha256": {
+    "proof.txt": "e2d6636533974b3b3f1a25b13aae60f8d6b61b997f744a8aab9d89232af653a7",
+    "deflated_verify.py": "cefcc199792f713ba994fe8dba58a5c76a3058ffafda6dea66fc30e9193195e5",
+    "deflated-certificate.json": "2687bca4537ad9ba27090d412003791ce88bff89c291c823f55fa01b928e5ab7",
+    "exact_scalars.py": "dbab8b91a366ac8d63b0226ba06db50b9db4b612c3a6d540e6d7713a4a8e6cf9",
+    "published_replay.py": "0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad",
+    "pinned-source.txt": "e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813",
+    "source-checkpoint.json": "dba612d19267a0d3ec552dd283829270080a4112660bb7a408618a6e2bf7bbf9",
+    "tail-dependency.json": "079f8e8ab45de2506071fed5327264031eac1c58c9a5cf68066cd050624b023e"
+  },
+  "replay_command": "python3 -B deflated_verify.py --verify",
+  "author_replay": {
+    "exit_code": 0,
+    "sha256": "45650faaf7da3591945d9d194b7b797c351757905506e9c4697b6d3dd29951d8",
+    "closed_boxes": 4267,
+    "minimum": {
+      "numerator": "2247870315826351973585008782004473178094011",
+      "denominator": "1461501637330902918203684832716283019655932542976"
+    }
+  },
+  "independent_audit": {
+    "stage": "complete",
+    "verdict": "PASS; no mathematical corrections required",
+    "audit_directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-and-q61-dec11-next/petz-balanced-audit",
+    "collected_after_terminal_final": true,
+    "collected_only_final_and_receipts": true,
+    "sha256": {
+      "final.txt": "a25c2f00fa566fd85c63d8ed2f4b749b2dae82777b9e14b3af0a3d29298065b4",
+      "replay-verification.txt": "755f10d0858aa15b16c727323e3f996cfabc8f863b1707774681c745fb5934c8",
+      "symbolic-verification.txt": "b051ce948151f77a500b8fbcabfd7829596884551b7fa09bd117605410e46142",
+      "replay-resources.txt": "65c8d6d3d061df8c30d52f8798247796119f2cf2d3e77d7c64582d108b143d35",
+      "symbolic-resources.txt": "1aba1945adb255ad4f36ee8cc4a1bdc7a6f58276dfef11ba03bf9b743daa9924"
+    }
+  },
+  "tail_dependency": "Published Theorem 1141.1; exact author artifact hashes retained in tail-dependency.json. The near-balanced proof is independent of this dependency."
+}
