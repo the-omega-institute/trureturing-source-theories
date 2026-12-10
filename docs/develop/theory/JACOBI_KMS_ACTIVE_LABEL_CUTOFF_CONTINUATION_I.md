@@ -3046,3 +3046,56 @@ Every stopped adaptive protocol is such an effect, and applying the same instrum
 Finally §92.4's same particle-pattern/Schur/null-axis-number PVM and §92.5's transfer already prove the stated collective benchmark and its strict inequality. Its physical realization, exact probabilities, constants and provenance are inherited, rather than asserted anew. The new ingredients here are (94.3)–(94.10) for bounded coherent blocks and the used-count-compensated adaptive transcript. Exact finite checks include a stopped block retaining quantum input and measuring a complex entangled PVM; its perturbations cancel over all leaves while failing to cancel at individual stopping lengths. These checks support the finite identities, while the analytic proof supplies the quantifiers. No mixture-variance result is used. Constants and late-row thresholds may depend on the fixed $K$; growing block caps, persistent coherent memory, the unrestricted collective optimum and a boundary risk law remain outside this result.
 
 ## 追加锚（本行以下为增补区）
+
+## 95. Exact loss for a rotated Schur occupation axis
+
+Keep the four-sector physical states, the exact entropy roots (92.3)–(92.4), and both actual common-cut nulls. In particular $\sqrt m\,h_m^2\to\infty$. Fix $v\in\mathbb R$ before the copy limit. Measure the particle sectors and Schur labels as in §92, then measure occupation in the basis rotated by $v h_m$ in every spin carrier. Write $s_1=c$, $s_2=c-1$, $g_1=\xi-a$, $g_2=\xi$, $A_g=1-e^{-g}$, and $Z_g=e^g+e^{-g}-2$.
+
+**Theorem 95.1 (Sharp coefficient for the fixed readout).** Define $H(x)=-x\log x-(1-x)\log(1-x)$ on $[0,1]$, with its continuous endpoint values. For $u,z>0$, put
+$$
+\Phi(u,z)=\max_{0\le x\le u}\{x(1+\log(z/x))+uH(x/u)\}.
+\tag{95.1}
+$$
+The term at zero is zero. Put $\Phi(0,z)=\Phi(u,0)=0$. Define
+$$
+C_j(v)=\delta\{g_j(s_j^2-v^2)-A_{g_j}(s_j+v)^2+
+                      \Phi(v^2,Z_{g_j}(s_j+v)^2)\},\qquad C(v)=\max_j C_j(v).
+\tag{95.2}
+$$
+For every fixed $0<\varepsilon<1$, the optimum common exponent achievable by classical postprocessing of this one physical PVM is
+$$
+mI-C(v)mh_m^2+o(mh_m^2).
+\tag{95.3}
+$$
+The formula holds under the original common cut with $B_m=o(m^{-1/2})$ and worst rejection over both actual cut nulls.
+
+*Proof.* Condition on the unchanged particle pattern and on the symmetric spin degree $d$. The unrotated null number $N=d/2-J_z$ has the truncated geometric law of §92. Its first two moments are uniformly bounded. The number in the rotated basis is $d/2-\cos(2vh)J_z\pm\sin(2vh)J_x$. The off-diagonal operator $J_x$ has zero mean and zero symmetrized covariance with $J_z$ in the null. Its squared mean is $\frac12\mathbb E[d/2+dN-N^2]$. Thus the rotated occupation $k$ has mean $d\sin^2(vh)+O(1)$ and variance $O(1+dh^2)$. The unrotated coupling of §92 still gives $d=m\delta+O_{\mathbb P}(\sqrt m)+O_{\mathbb P}(1)$ because the Schur label precedes the occupation measurement. For $T=dh^2$ it follows that $T\to\infty$ in probability and $k/T\to v^2$ in probability.
+
+For a middle block of positive eigenvalues $B>A$, write $g=\log(B/A)$. After a relative rotation through angle $wh$, put $b',a'$ for the two diagonal entries and $b_{\rm off}$ for its off-diagonal entry. Then
+$$
+b'/B=1-A_g\sin^2(wh),\qquad
+a'/b'\to e^{-g},\qquad
+\frac{|b_{\rm off}|^2}{h^2 b'a'}\to Z_g w^2.
+\tag{95.4}
+$$
+Use the exact sum (92.16) after factoring out $(b')^{d-k}(a')^k$. Consider a deterministic sequence with $T\to\infty$, $k/T\to u<\infty$, $h\to0$, and $\log(d+1)=o(T)$. For $w\ne0$ and a positive limiting gap, uniformly over integers $0\le i\le k$, the logarithm of the $i$-th term divided by $T$ equals
+$$
+x(1+\log(z/x))+(k/T)H(i/k)+o(1),
+\qquad x=i/T,\quad z=Z_g w^2.
+\tag{95.5}
+$$
+Indeed the falling-factor error in $\binom{d-k}{i}$ is $O(k^2/d)=O(Th^2)$, the factorial estimates have error $O(\log(d+1))$, and the $z$-approximation has bounded $i/T$. The $i=0$ term is one. The logarithm of the number of terms is $o(T)$, so the sum tends on this scale to (95.1). At $u=0$ the same upper bound tends to zero. At $w=0$ the entire inner sum is one. Hence $\log(F/B^d)/T$ tends to $-gu-A_g w^2+\Phi(u,Z_g w^2)$. On the physical rows $\log(d+1)=o(T)$ holds in probability because $mh^2/\sqrt m\to\infty$. Applying the deterministic result along typical subsequences proves the probability version.
+
+For $u,z>0$, differentiating the expression in (95.1) gives $x^2=z(u-x)$, with a unique interior root. Substitution yields $\Phi=x+u\log(u/(u-x))$. In the null $u=v^2,\ w=v,\ g=\xi$, the root is $u(1-e^{-\xi})$, so the entire null correction $-\xi u-A_\xi v^2+\Phi(u,Z_\xi v^2)$ is zero, also at $v=0$. For label $j$ the relative angle is $-(s_j+v)h$. Keep all determinant, multiplicity and scalar sector factors from (92.16). The log score using the aligned $k=0$ middle factors is $mI_j(t_j)+O_{\mathbb P}(\sqrt m)$, by coupling the unchanged block law to the tight null-axis occupation and its multinomial counts. Exact entropy calibration gives $I_j(t_j)=I-\delta g_j s_j^2 h^2+o(h^2)$. This proves convergence of both exact measured scores to $mI-C_j(v)mh^2+o_{\mathbb P}(mh^2)$.
+
+Accept when both measured log scores exceed the common threshold. Classical change of measure bounds both costs and gives attainment at (95.3) by thresholds with arbitrarily small positive slack on the $mh^2$ scale. Conversely, for a binding label, let $L$ be its log likelihood and $t\in[0,1]$ the conditional probability of accepting given the measured outcome. Every test of cost at most $e^{-R}$ satisfies $\mathbb E_P[t\,1_{\{L<R-\gamma\}}]\le e^{-\gamma}$. Take $R$ above the claimed value by $\eta mh^2$ and $\gamma=\eta mh^2/2$. The complementary event has vanishing null probability. This proves the upper exponent bound.
+
+For the common cut the faithful Loewner comparison (92.20) bounds every outcome probability ratio between the cut and uncut alternatives by $\exp(\pm CmB_m)$. Both actual null laws are $o(1)$ from the uncut law in total variation by tensor Pinsker. An uncut score threshold with margin $CmB_m=o(mh^2)$ meets both actual costs. The same comparisons transfer the converse while taking the worst rejection over the actual nulls. $\square$
+
+**Corollary 95.2 (Strict improvement and linear loss for large $c$).** The optimum attained among these rotated axes is strictly better than the null-axis coefficient in §92. For fixed gaps and sufficiently large $c$, the axis $v=-c$ alone gives an $O(c)$ coefficient, with label-one loss zero and label-two loss $2\delta c(2\sinh(\xi/2)-\xi)+O(1)$.
+
+*Proof.* For $v>0$ small, $\Phi(v^2,Z_g(s+v)^2)=O(v^2\log(1/v))$ by (95.1) uniformly over $0\le x\le v^2$ at a fixed $s>0$. Both $C_j$ therefore decrease by $2\delta A_{g_j}s_j v+o(v)$ from their values at $v=0$. At $v=-c$, (95.2) gives $C_1=0$ and $C_2=\delta[\xi(1-2c)-A_\xi+\Phi(c^2,Z_\xi)]$. The saddle root divided by $c$ tends to $\sqrt{Z_\xi}$, and the closed formula for $\Phi$ gives $\Phi(c^2,Z_\xi)=2c\sqrt{Z_\xi}+O(1)$. This proves the large-$c$ bound in the successive limit with $c$ fixed on each copy sequence. Through §93 it is an upper bound on the normalized whole-power entropy loss. $\square$
+
+The Schur representation and the original cutoff comparison are inherited from §§91–93. The accompanying rotated-axis proof and replay check the finite binomial coefficients, saddle limits and faithful cutoff comparisons. The entropy coefficient for arbitrary collective measurements remains open.
+
+## 追加锚（本行以下为增补区）

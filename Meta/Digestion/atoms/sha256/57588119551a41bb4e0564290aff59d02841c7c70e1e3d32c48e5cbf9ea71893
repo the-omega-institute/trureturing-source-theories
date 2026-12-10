@@ -1,0 +1,6 @@
+**Corollary 95.2 (Strict improvement and linear loss for large $c$).** The optimum attained among these rotated axes is strictly better than the null-axis coefficient in §92. For fixed gaps and sufficiently large $c$, the axis $v=-c$ alone gives an $O(c)$ coefficient, with label-one loss zero and label-two loss $2\delta c(2\sinh(\xi/2)-\xi)+O(1)$.
+
+*Proof.* For $v>0$ small, $\Phi(v^2,Z_g(s+v)^2)=O(v^2\log(1/v))$ by (95.1) uniformly over $0\le x\le v^2$ at a fixed $s>0$. Both $C_j$ therefore decrease by $2\delta A_{g_j}s_j v+o(v)$ from their values at $v=0$. At $v=-c$, (95.2) gives $C_1=0$ and $C_2=\delta[\xi(1-2c)-A_\xi+\Phi(c^2,Z_\xi)]$. The saddle root divided by $c$ tends to $\sqrt{Z_\xi}$, and the closed formula for $\Phi$ gives $\Phi(c^2,Z_\xi)=2c\sqrt{Z_\xi}+O(1)$. This proves the large-$c$ bound in the successive limit with $c$ fixed on each copy sequence. Through §93 it is an upper bound on the normalized whole-power entropy loss. $\square$
+
+The Schur representation and the original cutoff comparison are inherited from §§91–93. The accompanying rotated-axis proof and replay check the finite binomial coefficients, saddle limits and faithful cutoff comparisons. The entropy coefficient for arbitrary collective measurements remains open.
+

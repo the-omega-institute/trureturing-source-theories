@@ -1,0 +1,4 @@
+## 95. Exact loss for a rotated Schur occupation axis
+
+Keep the four-sector physical states, the exact entropy roots (92.3)–(92.4), and both actual common-cut nulls. In particular $\sqrt m\,h_m^2\to\infty$. Fix $v\in\mathbb R$ before the copy limit. Measure the particle sectors and Schur labels as in §92, then measure occupation in the basis rotated by $v h_m$ in every spin carrier. Write $s_1=c$, $s_2=c-1$, $g_1=\xi-a$, $g_2=\xi$, $A_g=1-e^{-g}$, and $Z_g=e^g+e^{-g}-2$.
+
