@@ -1,0 +1,8 @@
+## 1141. Closing the compact-radius Petz tail with the original source
+
+This append uses the canonical Theory revision
+`ed02d70776e2339770bc308f4013072d01cbc2f5`, specifically §§1132,
+1133 and 1139. It extends the explicit region in Theorem 1139.1
+without changing its adaptive weight, pair cost or physical tangent.
+The earlier manuscript and atom bytes remain unchanged.
+

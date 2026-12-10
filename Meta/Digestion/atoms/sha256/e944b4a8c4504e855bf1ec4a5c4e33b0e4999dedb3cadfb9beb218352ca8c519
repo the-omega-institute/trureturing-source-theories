@@ -1,0 +1,39 @@
+### 1141.1. Replay, authorship and scope
+
+The continuation author supplied the recovered exact proof
+[`proof.txt`](../../../replay/petz-1141/proof.txt), SHA-256
+`d2b309042a85c13556863194ce8f45aaeb8f00ba3a9ecdfd236783897c94b0d8`,
+matching the original result entry in the author's checkpoint.
+The immutable canonical XXI manuscript at the stated pin has SHA-256
+`e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813`.
+The new proof sharpens the relative estimates of §1133 on this radius
+band and closes the interval left between §§1139 and 1133. The scalar
+budget, actual complex dual and two-marginal physical transport retain
+their original sources and attribution in §§1132–1133 and 1139.
+This is a `repo-derived` extension; exhaustive external novelty is not
+asserted.
+
+The unchanged author verifier
+[`analytic_verify.py`](../../../replay/petz-1141/analytic_verify.py)
+has SHA-256
+`35068a2b52378587809f8829764e0d5d0e5120a97d393a90c3e67161a61c7c14`.
+Its unchanged dependency
+[`published_replay.py`](../../../replay/petz-1141/published_replay.py)
+is extracted exactly from the published Python block in §1139.4,
+SHA-256 `0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad`.
+From their directory run `python3 -B analytic_verify.py` with assertions
+enabled. It uses only the Python standard library, checks its dependency
+hash, recomputes the two closed radial enclosures and every displayed
+rational constant, and writes `exact-certificate.json`. No sampling is
+used in the proof. A separate publication audit independently recomputed
+the radial enclosures with direct rational atanh-series intervals,
+checked all relative constants and reviewed the full complex and
+physical assembly.
+
+These are ordinary proofs of a tangent pair region and its fixed-instance
+physical Hessian and pointwise boundary-ratio consequence. The remaining
+interval $0<|\eta|<2$ outside previously proved strips is unclaimed.
+The unrestricted nonlinear $C(2)$ problem remains open. No Lean/kernel
+acceptance, universal finite-loss estimate or uniformity over escaping
+spectra, dimensions and tangent norms is asserted.
+

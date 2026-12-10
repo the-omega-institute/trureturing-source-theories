@@ -1,0 +1,196 @@
+ORDINARY PETZ: THE INTERMEDIATE COMPACT RANGE IS CLOSED
+
+Source pin: ed02d70776e2339770bc308f4013072d01cbc2f5.
+Source: ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md,
+Theorems 1132.1, 1133.1 and 1139.1. Source hash: source-checkpoint.txt.
+This is an independent local research result, not a publication or Lean claim.
+
+THEOREM. Use exactly the adaptive weight, actual trace-zero pair source,
+independent complex s_0,w,w', and full four-coordinate gap M in (1139.5).
+For 11/20 <= r <= 13/20, every orientation 0 <= u <= 1, every coherence
+phase, and normalized x+y=1 with |eta|=|log(x/y)| >= 8,
+
+    M >= (241/1200) B > (1/5) B,
+    B = diag(b_+, x b_+ + y b_-, x b_- + y b_+, b_-).
+
+Consequently, combined with Theorem 1139.1, the ORIGINAL pair budget
+
+    q_xy(Z) <= x Tr(A_p Z Z*) + y Tr(A_p Z* Z)
+
+holds for every |log(x/y)| >= 2, all Z in M_2(C), and arbitrary common
+normalization of x,y>0. Balanced pairs and the adjacent strip retain
+Theorem 1132.1. In particular the requested entire range [8,41] is closed.
+
+BOUNDED NUMERICAL PILOT (diagnostic only).
+Before certification, pilot.py evaluated the original matrix at radii
+0.55,0.60,0.65, ratios 8,8.25,9,10,12,16,24,32,41 and 33 orientations
+including both endpoints: 891 evaluations. No negative eigenvalue was
+observed. Its minimum sampled eigenvalue was 0.521744000675966 at
+r=0.65, eta=8, u=1. See pilot.json. This sampling is not used in the proof.
+The exact theorem now excludes a true failure anywhere in this domain.
+
+PROOF (all symbols and coordinates are those of (1139.4)-(1139.5)).
+By pair exchange it suffices to take eta>=8. Put q=exp(-eta),
+alpha=(1+r)/2, beta=(1-r)/2 and Lambda=log(alpha/beta).
+
+1. Exact elementary constants.
+Monotonicity of Lambda and outward rational logarithm enclosures give
+
+    6/5 < log(31/9) <= Lambda <= log(33/7) < 25/16,
+    Lambda/r < 3,   31/40 <= alpha <= 33/40,
+    7/40 <= beta <= 9/40,   alpha beta <= 279/1600.
+
+The exact verifier proves b_- > 3/5 on the two CLOSED radius intervals
+[11/20,3/5] and [3/5,13/20], using interval first-order Taylor enclosures.
+Explicitly, with m=r/Lambda and Lambda'=2/(1-r^2),
+
+    m'=(Lambda-r Lambda')/Lambda^2,
+    b_-'=4[(m'+1/2)/Lambda-(m-beta)Lambda'/Lambda^2].
+
+On each interval [c-h,c+h], b_-(c)+[-h,h] b_-'([c-h,c+h]) is enclosed
+using the published exact outward dyadic arithmetic with denominator
+2^160. Each lower endpoint exceeds 3/5; their exact rational endpoints
+are in exact-certificate.json. This is a continuous two-box certificate,
+not a test at two radii. The log algorithm and tail bounds are exactly
+the published replay's interval primitives.
+
+For b_+, put ell=Lambda/(2r)>1. Direct algebra gives
+
+    b_+-1 = (ell-1)(1-r ell)/(r ell^2) > 0,
+
+because r ell=Lambda/2<1. Also b_+>=b_- since m<=1/2 and
+b_+-b_-=4(1-2m)/Lambda.
+
+The positive Taylor sum sum_{k=0}^7 4^k/k!=16319/315>50 proves e^4>50.
+Thus q<1/2500, x>2500/2501>99/100, and
+
+    B_22 >= 99/100,   B_33 >= 3/5.
+
+All displayed inequalities in this step are replayed exactly without
+floating point by analytic_verify.py.
+
+2. Bound the entire S in the B metric.
+Its outside 2x2 block has relative norm
+
+    alpha beta(1/b_+ + 1/b_-) <= (279/1600)(1+5/3)=93/200.
+
+The integral representation of n_+ gives n_+<=alpha. The exact formula
+(1133.2) gives n_-<=beta eta/(eta-Lambda). Hence
+
+    n_+/B_22 <= (33/40)/(99/100)=5/6,
+    n_-/B_33 <= [(9/40)/(1-25/128)]/(3/5)=48/103.
+
+The outside block and both cross coordinates together give S <= (5/6)B.
+No coordinate has been discarded.
+
+3. Bound the entire rank-one source term, uniformly in orientation.
+Let p_0=f_+-n_+, q_0=f_--n_- and set
+
+    A_0=alpha^2/b_+ + beta^2/b_-,
+    C_0=|p_0|^2/B_22 + |q_0|^2/B_33.
+
+The key estimate keeps the denominator d=a^2+gamma u(1-u):
+
+    R* B^{-1} R / d
+      = [a^2 A_0 + u(1-u) C_0]/[a^2+gamma u(1-u)]
+      <= max{A_0, C_0/gamma}.
+
+This weighted-average identity is also valid at u=0,1, since a>0.
+First, A_0 <= (33/40)^2 + (5/3)(9/40)^2=153/200.
+
+The exact mean bounds (1133.3), whose first two inequalities hold whenever
+eta>Lambda, yield
+
+    0 <= alpha-n_+ <= alpha Lambda/(eta+Lambda),
+    0 <= n_--beta <= beta Lambda/(eta-Lambda).
+
+The differences of f_+,f_- from alpha,beta have absolute value
+r exp(-eta/2)/(1+exp(-eta/2)). Since eta exp(-eta/2) decreases for eta>=8,
+its value is less than 8/50=4/25. Therefore
+
+    eta |p_0| <= (33/40)(25/16)+13/125
+                  =22289/16000 < 7/5,
+    eta |q_0| <= [(9/40)(25/16)/(1-25/128)]+13/125
+                  =6964/12875 < 11/20.
+
+Consequently
+
+    C_0 < [(100/99)(7/5)^2+(5/3)(11/20)^2]/eta^2
+        = (19673/7920)/eta^2 < 5/(2 eta^2).
+
+Finally the exact formula (1133.2), coth(eta/2)>=1, and eta r>Lambda give
+
+    gamma = Lambda[eta r coth(eta/2)-Lambda]/(eta^2-Lambda^2)
+          >= (Lambda r/eta)(1-Lambda/(eta r))
+          >= (6/5)(11/20)(5/8)/eta = 33/(80 eta) > 0.
+
+It follows that C_0/gamma <=200/(33 eta)<=25/33<153/200.
+Thus R* B^{-1} R/d <=153/200, and Cauchy-Schwarz gives
+
+    RR*/d <= (153/200)B.
+
+4. Conclude for the original full complex gap.
+In (1139.5), delta I and 4(xFF*+yGG*)/a are positive semidefinite.
+Also h=tanh(eta/2)/eta <=1/eta. Thus
+
+    M >= [1-(4/eta)(5/6+153/200)] B
+      >= [1-(1/2)(959/600)] B
+       = (241/1200)B > (1/5)B.
+
+This proves ALL orientations on the infinite interval eta>=8. The source
+rank-one term and both complex cross coordinates are retained. The same
+real symmetric matrix acts on the real and imaginary parts of arbitrary
+complex Z separately. Exchanging x,y and Z,Z* permutes the two cross
+coordinates and F,G, proving negative eta. The retained phase unitary
+conjugates both the exact gap and its budget; homogeneity restores x+y.
+
+EXACT DOWNSTREAM CONSEQUENCE (unchanged statement and budgets).
+For every fixed finite faithful environmental state tau whose EVERY
+pair satisfies tau_j=tau_k or |log(tau_j/tau_k)|>=2, and every retained
+qubit of radius r in [11/20,13/20], all admissible physical tangents of
+Theorem 1128.1 with BOTH original marginal constraints obey
+
+    max_{T=T*, -I<=T<=I} Q_{p,tau}(T) <= K(r),
+    ||M_phys||_1^2 <= K(r) L_phys,
+    K(r)=4[(1+r)/2+r/log((1+r)/(1-r))].
+
+Pairs in the qualitative adjacent strip of Theorem 1132.1, or any other
+previously proved pair region, can also be included when EVERY pair is
+covered. A largest-ratio condition alone is insufficient.
+
+Indeed, the scalar budgets are those of Theorem 1132.1. For one full
+Hermitian contraction T, the exact assembly is
+
+    Q(T)=sum_j tau_j q_p(T_jj)-q_p(sum_j tau_j T_jj)
+         +sum_{j<k}q_{tau_j,tau_k}(T_jk)
+        <= Tr[(A_p tensor tau) T^2] <= Tr A_p=K(r).
+
+Only the nonnegative centering term is dropped. Trace duality gives the
+stated physical residual inequality. The source gauge, original costs,
+independent W_jk and conjugate W_kj, and finite paths in section 1139.3
+remain exactly the same. In particular these paths have
+
+    Tr_E rho=p,   Tr_E sigma=Q_epsilon,
+    Tr_B rho=Tr_B sigma=tau+t(D+C_epsilon),
+    C_epsilon=epsilon^2(S-D)/(1+epsilon^2).
+
+The environmental equality includes off-diagonal entries. For the ACTUAL
+ordinary return and loss in section 1139.3, along epsilon=t^4,
+
+    Delta=t^2 L_phys+o(t^2),   rho-Y=t M_phys+o(t).
+
+If L_phys>0, lim ||rho-Y||_1^2/Delta <=K(r). If L_phys=0, the inherited
+exact characterization H=p tensor D, S=D, W=0 gives product paths with
+zero loss and residual. This is the fixed-instance physical Hessian and
+pointwise boundary-ratio statement, not the unrestricted original C(2).
+The interval 0<|eta|<2 outside existing proved strips remains unclaimed.
+
+CHECKPOINT AND REPLAY.
+Run: python3 -B analytic_verify.py
+It passed and produced exact-certificate.json and exact-verification.txt.
+The published replay extraction is unchanged; its SHA-256 is checked on
+every run. pilot.py and pilot.json preserve the bounded numerical pilot.
+All files are only in the authorized petz-compact-tail directory. No Lean,
+repository or remote writes, worktree, delegated job or background process
+was used. No temporary tree/package was created; the small retained files
+are the requested unique proof/checkpoint evidence.

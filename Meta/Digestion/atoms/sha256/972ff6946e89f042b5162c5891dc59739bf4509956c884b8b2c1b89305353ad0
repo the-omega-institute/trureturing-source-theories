@@ -1,0 +1,117 @@
+**Theorem 1141.1 (Every orientation on the entire remaining tail).**
+Use exactly the full complex pair dual (1132.2), with
+$\operatorname{Tr}X=0$ and independent $s_0,w,w'\in\mathbb C$,
+the weight $\mathcal A_p$ of (1132.1), and the four-coordinate gap
+$\mathcal M$ of (1139.5). For a faithful retained qubit of radius
+$11/20\le r\le13/20$, every orientation $0\le u\le1$ and coherence
+phase, and positive $x,y$ normalized by $x+y=1$,
+$$
+ |\eta|=|\log(x/y)|\ge8
+ \quad\Longrightarrow\quad
+ \mathcal M\succeq\frac{241}{1200}B\succ\frac15B,\qquad
+ B=\operatorname{diag}(b_+,xb_++yb_-,xb_-+yb_+,b_-).
+ \tag{1141.1}
+$$
+Consequently, combining this theorem with Theorem 1139.1 gives
+$$
+ |\log(x/y)|\ge2
+ \quad\Longrightarrow\quad
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                    +y\operatorname{Tr}\mathcal A_pZ^*Z
+ \quad(Z\in M_2(\mathbb C)),
+ \tag{1141.2}
+$$
+with arbitrary common normalization of $x,y>0$.
+
+**Proof.** By pair exchange take $\eta\ge8$. Retain all notation
+of (1139.4)–(1139.5), and put $q=e^{-\eta}$. Exact logarithm
+enclosures and monotonicity give
+$$
+ \frac65<\log\frac{31}{9}\le\Lambda\le\log\frac{33}{7}<\frac{25}{16},
+ \quad\frac\Lambda r<3,\quad
+ \alpha\le\frac{33}{40},\quad\beta\le\frac9{40},\quad
+ \alpha\beta\le\frac{279}{1600}.
+$$
+The interval first-order Taylor enclosure from §1139.2, on the two
+closed intervals $[11/20,3/5]$ and $[3/5,13/20]$, proves $b_->3/5$.
+Explicitly, with $m=r/\Lambda$, it uses
+$$
+ \Lambda'=\frac2{1-r^2},\quad
+ m'=\frac{\Lambda-r\Lambda'}{\Lambda^2},\quad
+ b_-'=4\left[\frac{m'+1/2}{\Lambda}
+             -\frac{(m-\beta)\Lambda'}{\Lambda^2}\right],
+$$
+and encloses $b_-(c)+[-h,h]b_-'([c-h,c+h])$ on each interval.
+The replay below recomputes both lower endpoints with exact outward
+arithmetic of denominator $2^{160}$. This certifies whole intervals.
+For $\ell=\Lambda/(2r)>1$,
+$$
+ b_+-1=\frac{(\ell-1)(1-r\ell)}{r\ell^2}>0,
+ \qquad b_+-b_-=\frac{4(1-2m)}\Lambda\ge0,
+$$
+since $r\ell=\Lambda/2<1$ and $m\le1/2$.
+The positive Taylor sum $\sum_{k=0}^7 4^k/k!=16319/315>50$ gives
+$q<1/2500$ and $x>2500/2501>99/100$. Thus
+$B_{22}\ge99/100$ and $B_{33}\ge3/5$.
+
+The outside block of $S$ has relative norm
+$\alpha\beta(1/b_++1/b_-)\le93/200$. The integral representation
+gives $n_+\le\alpha$, and (1133.2) gives
+$n_-\le\beta\eta/(\eta-\Lambda)$. Its other relative entries obey
+$$
+ \frac{n_+}{B_{22}}\le\frac56,\qquad
+ \frac{n_-}{B_{33}}\le
+ \frac{(9/40)/(1-25/128)}{3/5}=\frac{48}{103}.
+$$
+Therefore $S\preceq(5/6)B$ on the entire four-coordinate space.
+
+Write $p_0=f_+-n_+$, $q_0=f_--n_-$ and
+$$
+ A_0=\frac{\alpha^2}{b_+}+\frac{\beta^2}{b_-},\qquad
+ C_0=\frac{|p_0|^2}{B_{22}}+\frac{|q_0|^2}{B_{33}}.
+$$
+The first two mean inequalities in (1133.3) hold whenever
+$\eta>\Lambda$. Moreover,
+$|f_+-\alpha|=|f_--\beta|=r e^{-\eta/2}/(1+e^{-\eta/2})$ and
+$\eta e^{-\eta/2}\le8e^{-4}<4/25$. Hence
+$$
+ \eta|p_0|\le\frac{22289}{16000}<\frac75,\qquad
+ \eta|q_0|\le\frac{6964}{12875}<\frac{11}{20},\qquad
+ C_0<\frac{19673}{7920\eta^2}<\frac5{2\eta^2}.
+$$
+The exact formula (1133.2) and $\coth(\eta/2)\ge1$ give
+$$
+ \gamma=\frac{\Lambda[\eta r\coth(\eta/2)-\Lambda]}
+                  {\eta^2-\Lambda^2}
+ \ge\frac{\Lambda r}{\eta}
+          \left(1-\frac{\Lambda}{\eta r}\right)
+ \ge\frac{33}{80\eta}>0.
+$$
+Crucially, keep the full denominator $d=a^2+\gamma u(1-u)$:
+$$
+ \frac{R^*B^{-1}R}{d}
+ =\frac{a^2A_0+u(1-u)C_0}{a^2+\gamma u(1-u)}
+ \le\max\{A_0,C_0/\gamma\}
+ \le\max\left\{\frac{153}{200},\frac{25}{33}\right\}
+ =\frac{153}{200}.
+$$
+Here $A_0\le(33/40)^2+(5/3)(9/40)^2=153/200$ and
+$C_0/\gamma\le200/(33\eta)\le25/33$.
+This weighted-average estimate includes $u=0,1$, since $a>0$.
+Cauchy–Schwarz yields $RR^*/d\preceq(153/200)B$.
+Finally $h=\tanh(\eta/2)/\eta\le1/\eta$ and both remaining
+slack terms in (1139.5) are positive semidefinite, so
+$$
+ \mathcal M\succeq
+ \left[1-\frac4\eta\left(\frac56+\frac{153}{200}\right)\right]B
+ \succeq\left(1-\frac{959}{1200}\right)B
+ =\frac{241}{1200}B\succ\frac15B.
+$$
+For arbitrary complex $z$, the same real symmetric gap acts on its
+real and imaginary parts separately. Exchanging $x,y$ and $Z,Z^*$
+permutes the two cross coordinates and $F,G$. The phase unitary of
+§1132.5 conjugates the exact gap and budget together. Homogeneity
+restores the common eigenvalue scale. This proves (1141.1) and,
+using the closed interval $2\le|\eta|\le8$ of Theorem 1139.1,
+(1141.2). $\square$
+

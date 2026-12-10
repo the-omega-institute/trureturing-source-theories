@@ -2989,3 +2989,218 @@ experiment is assumed. These are ordinary mathematical proofs,
 without a claim of Lean kernel verification.
 
 ## 追加锚（本行以下为增补区）
+
+## 1141. Closing the compact-radius Petz tail with the original source
+
+This append uses the canonical Theory revision
+`ed02d70776e2339770bc308f4013072d01cbc2f5`, specifically §§1132,
+1133 and 1139. It extends the explicit region in Theorem 1139.1
+without changing its adaptive weight, pair cost or physical tangent.
+The earlier manuscript and atom bytes remain unchanged.
+
+**Theorem 1141.1 (Every orientation on the entire remaining tail).**
+Use exactly the full complex pair dual (1132.2), with
+$\operatorname{Tr}X=0$ and independent $s_0,w,w'\in\mathbb C$,
+the weight $\mathcal A_p$ of (1132.1), and the four-coordinate gap
+$\mathcal M$ of (1139.5). For a faithful retained qubit of radius
+$11/20\le r\le13/20$, every orientation $0\le u\le1$ and coherence
+phase, and positive $x,y$ normalized by $x+y=1$,
+$$
+ |\eta|=|\log(x/y)|\ge8
+ \quad\Longrightarrow\quad
+ \mathcal M\succeq\frac{241}{1200}B\succ\frac15B,\qquad
+ B=\operatorname{diag}(b_+,xb_++yb_-,xb_-+yb_+,b_-).
+ \tag{1141.1}
+$$
+Consequently, combining this theorem with Theorem 1139.1 gives
+$$
+ |\log(x/y)|\ge2
+ \quad\Longrightarrow\quad
+ q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                    +y\operatorname{Tr}\mathcal A_pZ^*Z
+ \quad(Z\in M_2(\mathbb C)),
+ \tag{1141.2}
+$$
+with arbitrary common normalization of $x,y>0$.
+
+**Proof.** By pair exchange take $\eta\ge8$. Retain all notation
+of (1139.4)–(1139.5), and put $q=e^{-\eta}$. Exact logarithm
+enclosures and monotonicity give
+$$
+ \frac65<\log\frac{31}{9}\le\Lambda\le\log\frac{33}{7}<\frac{25}{16},
+ \quad\frac\Lambda r<3,\quad
+ \alpha\le\frac{33}{40},\quad\beta\le\frac9{40},\quad
+ \alpha\beta\le\frac{279}{1600}.
+$$
+The interval first-order Taylor enclosure from §1139.2, on the two
+closed intervals $[11/20,3/5]$ and $[3/5,13/20]$, proves $b_->3/5$.
+Explicitly, with $m=r/\Lambda$, it uses
+$$
+ \Lambda'=\frac2{1-r^2},\quad
+ m'=\frac{\Lambda-r\Lambda'}{\Lambda^2},\quad
+ b_-'=4\left[\frac{m'+1/2}{\Lambda}
+             -\frac{(m-\beta)\Lambda'}{\Lambda^2}\right],
+$$
+and encloses $b_-(c)+[-h,h]b_-'([c-h,c+h])$ on each interval.
+The replay below recomputes both lower endpoints with exact outward
+arithmetic of denominator $2^{160}$. This certifies whole intervals.
+For $\ell=\Lambda/(2r)>1$,
+$$
+ b_+-1=\frac{(\ell-1)(1-r\ell)}{r\ell^2}>0,
+ \qquad b_+-b_-=\frac{4(1-2m)}\Lambda\ge0,
+$$
+since $r\ell=\Lambda/2<1$ and $m\le1/2$.
+The positive Taylor sum $\sum_{k=0}^7 4^k/k!=16319/315>50$ gives
+$q<1/2500$ and $x>2500/2501>99/100$. Thus
+$B_{22}\ge99/100$ and $B_{33}\ge3/5$.
+
+The outside block of $S$ has relative norm
+$\alpha\beta(1/b_++1/b_-)\le93/200$. The integral representation
+gives $n_+\le\alpha$, and (1133.2) gives
+$n_-\le\beta\eta/(\eta-\Lambda)$. Its other relative entries obey
+$$
+ \frac{n_+}{B_{22}}\le\frac56,\qquad
+ \frac{n_-}{B_{33}}\le
+ \frac{(9/40)/(1-25/128)}{3/5}=\frac{48}{103}.
+$$
+Therefore $S\preceq(5/6)B$ on the entire four-coordinate space.
+
+Write $p_0=f_+-n_+$, $q_0=f_--n_-$ and
+$$
+ A_0=\frac{\alpha^2}{b_+}+\frac{\beta^2}{b_-},\qquad
+ C_0=\frac{|p_0|^2}{B_{22}}+\frac{|q_0|^2}{B_{33}}.
+$$
+The first two mean inequalities in (1133.3) hold whenever
+$\eta>\Lambda$. Moreover,
+$|f_+-\alpha|=|f_--\beta|=r e^{-\eta/2}/(1+e^{-\eta/2})$ and
+$\eta e^{-\eta/2}\le8e^{-4}<4/25$. Hence
+$$
+ \eta|p_0|\le\frac{22289}{16000}<\frac75,\qquad
+ \eta|q_0|\le\frac{6964}{12875}<\frac{11}{20},\qquad
+ C_0<\frac{19673}{7920\eta^2}<\frac5{2\eta^2}.
+$$
+The exact formula (1133.2) and $\coth(\eta/2)\ge1$ give
+$$
+ \gamma=\frac{\Lambda[\eta r\coth(\eta/2)-\Lambda]}
+                  {\eta^2-\Lambda^2}
+ \ge\frac{\Lambda r}{\eta}
+          \left(1-\frac{\Lambda}{\eta r}\right)
+ \ge\frac{33}{80\eta}>0.
+$$
+Crucially, keep the full denominator $d=a^2+\gamma u(1-u)$:
+$$
+ \frac{R^*B^{-1}R}{d}
+ =\frac{a^2A_0+u(1-u)C_0}{a^2+\gamma u(1-u)}
+ \le\max\{A_0,C_0/\gamma\}
+ \le\max\left\{\frac{153}{200},\frac{25}{33}\right\}
+ =\frac{153}{200}.
+$$
+Here $A_0\le(33/40)^2+(5/3)(9/40)^2=153/200$ and
+$C_0/\gamma\le200/(33\eta)\le25/33$.
+This weighted-average estimate includes $u=0,1$, since $a>0$.
+Cauchy–Schwarz yields $RR^*/d\preceq(153/200)B$.
+Finally $h=\tanh(\eta/2)/\eta\le1/\eta$ and both remaining
+slack terms in (1139.5) are positive semidefinite, so
+$$
+ \mathcal M\succeq
+ \left[1-\frac4\eta\left(\frac56+\frac{153}{200}\right)\right]B
+ \succeq\left(1-\frac{959}{1200}\right)B
+ =\frac{241}{1200}B\succ\frac15B.
+$$
+For arbitrary complex $z$, the same real symmetric gap acts on its
+real and imaginary parts separately. Exchanging $x,y$ and $Z,Z^*$
+permutes the two cross coordinates and $F,G$. The phase unitary of
+§1132.5 conjugates the exact gap and budget together. Homogeneity
+restores the common eigenvalue scale. This proves (1141.1) and,
+using the closed interval $2\le|\eta|\le8$ of Theorem 1139.1,
+(1141.2). $\square$
+
+**Corollary 1141.2 (Physical budgets when every pair is covered).**
+Fix a finite faithful environmental density $\tau$ such that every
+pair of eigenvalues satisfies $\tau_j=\tau_k$ or
+$|\log(\tau_j/\tau_k)|\ge2$. For the same retained radius band,
+every admissible physical tangent of Theorem 1128.1 obeys
+$$
+ \max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+ \|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys},\qquad
+ K(r)=4\left(\frac{1+r}{2}+\frac r{\log((1+r)/(1-r))}\right).
+ \tag{1141.3}
+$$
+Here $H=H^*$, $\operatorname{Tr}_EH=0$,
+$\operatorname{Tr}_BH=D$, $S,D$ are Hermitian traceless, and $W$
+is arbitrary complex traceless, with the original costs of (1132.21).
+Pairs in the adjacent strip of Theorem 1132.1 or other previously
+proved regions can also be included, provided every pair is covered.
+A largest-ratio condition alone is insufficient.
+
+**Proof.** The scalar budgets remain Theorem 1132.1. For one full
+Hermitian contraction $T$, the unchanged exact assembly is
+$$
+ \begin{aligned}
+ Q_{p,\tau}(T)
+ &=\sum_j\tau_j q_p(T_{jj})
+   -q_p\left(\sum_j\tau_jT_{jj}\right)
+   +\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})\\
+ &\le\operatorname{Tr}[(\mathcal A_p\otimes\tau)T^2]
+ \le\operatorname{Tr}\mathcal A_p=K(r).
+ \end{aligned}
+$$
+Only the nonnegative centering term is dropped. The independent
+$W_{jk}$ and $\overline{W_{kj}}$, trace-zero sources, gauge,
+$L_{\rm phys}$ and $M_{\rm phys}$ are exactly those of §1139.3.
+Trace duality proves (1141.3). For its finite paths retain
+$C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$ and both original
+marginal identities, including all environmental off-diagonal entries:
+$$
+ \operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+ \operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+ \operatorname{Tr}_B\rho_{\epsilon,t}
+ =\operatorname{Tr}_B\sigma_{\epsilon,t}=\tau+t(D+C_\epsilon).
+$$
+For the actual ordinary return and loss in §1139.3, along
+$\epsilon=t^4$ one has $\Delta=t^2L_{\rm phys}+o(t^2)$ and
+$\rho-Y=tM_{\rm phys}+o(t)$. If $L_{\rm phys}>0$, the limiting
+ratio is at most $K(r)$; if $L_{\rm phys}=0$, the inherited exact
+characterization $H=p\otimes D$, $S=D$, $W=0$ gives product paths
+with zero loss and residual. $\square$
+
+### 1141.1. Replay, authorship and scope
+
+The continuation author supplied the recovered exact proof
+[`proof.txt`](../../../replay/petz-1141/proof.txt), SHA-256
+`d2b309042a85c13556863194ce8f45aaeb8f00ba3a9ecdfd236783897c94b0d8`,
+matching the original result entry in the author's checkpoint.
+The immutable canonical XXI manuscript at the stated pin has SHA-256
+`e67edebdef43031b91d5a82962b2f1394b65678a40096c8e9be528109bbc7813`.
+The new proof sharpens the relative estimates of §1133 on this radius
+band and closes the interval left between §§1139 and 1133. The scalar
+budget, actual complex dual and two-marginal physical transport retain
+their original sources and attribution in §§1132–1133 and 1139.
+This is a `repo-derived` extension; exhaustive external novelty is not
+asserted.
+
+The unchanged author verifier
+[`analytic_verify.py`](../../../replay/petz-1141/analytic_verify.py)
+has SHA-256
+`35068a2b52378587809f8829764e0d5d0e5120a97d393a90c3e67161a61c7c14`.
+Its unchanged dependency
+[`published_replay.py`](../../../replay/petz-1141/published_replay.py)
+is extracted exactly from the published Python block in §1139.4,
+SHA-256 `0a48b201cf9fe9f69b58b00cb8eb81912a514935dcf21d36fbe9232d04c2a1ad`.
+From their directory run `python3 -B analytic_verify.py` with assertions
+enabled. It uses only the Python standard library, checks its dependency
+hash, recomputes the two closed radial enclosures and every displayed
+rational constant, and writes `exact-certificate.json`. No sampling is
+used in the proof. A separate publication audit independently recomputed
+the radial enclosures with direct rational atanh-series intervals,
+checked all relative constants and reviewed the full complex and
+physical assembly.
+
+These are ordinary proofs of a tangent pair region and its fixed-instance
+physical Hessian and pointwise boundary-ratio consequence. The remaining
+interval $0<|\eta|<2$ outside previously proved strips is unclaimed.
+The unrestricted nonlinear $C(2)$ problem remains open. No Lean/kernel
+acceptance, universal finite-loss estimate or uniformity over escaping
+spectra, dimensions and tangent norms is asserted.
+
+## 追加锚（本行以下为增补区）
