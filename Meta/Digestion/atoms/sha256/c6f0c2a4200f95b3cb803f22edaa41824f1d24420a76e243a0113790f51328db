@@ -1,0 +1,17 @@
+**Proposition 480.2 (A faithful four-root example at unequal fields).** At $(r,R)=(2,16)$, take $(a,b,c,d)=(1,99/100,1/4,1/100)$. Every angle and phase has strictly positive original deficit. The conclusion persists in an open neighborhood of these roots and fields inside $1<r<R$ and the physical two-block orbit.
+
+**Proof.** Here $P_{\min}=1/9$ and $d^3/(b^3+d^3)=1/970300<1/18$. From (479.1) and (479.4),
+$$
+ g=\frac{213}{1456\log 2}>\frac17,\qquad \kappa(16)=\frac{36}{241}.
+$$
+The inequality uses $\log 2<1$ and $213/1456>1/7$. The exact rational comparison is
+$$
+ \frac{36}{241}\left(\frac1{100}\right)\left(\frac{24}{100}\right)
+                 \left(\frac94\right)
+ < \frac4{7\cdot81}\left(\frac{99}{100}\right)^3.
+\tag{480.3}
+$$
+Thus the two tests of Theorem 480.1 hold strictly. The four endpoints are strictly positive, and Theorem 479.1's strict margin gives strict positivity in the interior angles. At an angle boundary the four positive endpoints are combined with nonnegative weights of sum one and the phase term vanishes. The strict inequalities persist by continuity. All four roots are positive and distinct, and the physical observable is obtained by the congruence in §479.1.
+
+On the collapsed slice $a=b$, the vanishing phase term was already included in Theorem 479.1. Theorem 480.1 gives a quantitative extension to independent moving roots. The example in Proposition 480.2 has ordered middle cube gap $(99/100)^3-(1/4)^3>1/2$, outside the small middle-gap regime of Theorem 36.1, and the physical fields are outside the field box of Theorem 479.2. The full noncollapsed orbit, unrestricted inputs and the sharp time equivalence in Wu's Conjecture 3.14 remain open.
+
