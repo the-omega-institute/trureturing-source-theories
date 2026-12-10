@@ -1,0 +1,23 @@
+**Proposition 198.3 (A persistent spurious interval for the deterministic score quantizer).** Let $c=1/2$ and $a=(\sqrt2-1)/2$, with complete two-state Bob. Alice has exactly $P:A\to A$, $X:A\to B$, $Y:B\to A$, whose adjacency matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ has positive square. Use
+
+$$
+M_P=\begin{pmatrix}0&c\\0&c\end{pmatrix},\qquad
+M_X=\begin{pmatrix}0&1\\a&a\end{pmatrix},\qquad
+M_Y=\begin{pmatrix}0&1\\-a&-a\end{pmatrix}.
+\tag{198.6}
+$$
+
+With literal zero rows at every free Alice start, the exact $A$-mode reachable normalized rows have coordinates $R_A=\{0,c\}$, writing the row as $(0,x)$. For the deterministic quantizer (198.5), at $h=2^{-n}$, $n\ge1$, their reachable counterparts have coordinates
+
+$$
+R_{A,h}=\{jh:0\le j\le c/h\},\qquad
+d_H(R_{A,2^{-n}},R_A)=\tfrac14\quad(n\ge2).
+\tag{198.7}
+$$
+
+*Proof.* The difference map for $\begin{pmatrix}0&1\\d&d\end{pmatrix}$ is $x\mapsto\operatorname{clip}(x+d,[0,1])$, since its two output columns are $\min(0,x+d)$ and $\min(1,x+d)$. The edge $P$ resets to $c$. Every return at $A$ is either $P$ or $XY$. On $x=0,c$, the two translations of $XY$ cancel without clipping because $c+a<1$. A free start at $B$ followed by $Y$ also gives coordinate zero at $A$. Both coordinates are attained by positive words, and there are no others.
+
+For a dyadic mesh write $a=kh+r$, where $k\ge0$ and $0<r<h$; irrationality ensures the latter inequalities. If $x$ is a mesh coordinate in $[0,c]$, rounding after $X$ gives $x+kh$. If $x\ge h$, the subsequent $Y$ gives unrounded difference $x-r$, whose floor is $x-h$. At $x=0$ the difference clips to zero. The rounded $XY$ return is therefore exactly $x\mapsto\max(x-h,0)$. The reset $P$ sets $c$, so its successive returns visit every stated mesh point; the free $B$ start adds only zero. For $n\ge2$, the coordinate $1/4$ occurs and has distance $1/4$ from $\{0,1/2\}$; no point of that interval is farther from its endpoints. $\square$
+
+The exact reachable class is finite at each mode. Nevertheless vanishing local errors in this specific deterministic scalar-certification graph do not approximate its geometry. Bias accumulates along the neutral physical return $XY$. The same construction works with rational $a=1/3$ on every dyadic mesh, so the phenomenon does not assert a newly difficult rational exact-value class. It refutes geometric completeness of this quantizer, while allowing stronger exact invariant descriptions.
+

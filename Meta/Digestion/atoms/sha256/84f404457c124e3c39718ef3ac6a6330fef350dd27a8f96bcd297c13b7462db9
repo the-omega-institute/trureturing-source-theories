@@ -1,0 +1,16 @@
+### 198.1. Original physical semantics and the source's finite-state step
+
+Alice commits to one whole legal physical word $w=e_1\cdots e_n$ in $H$. Bob, knowing that word, chooses one whole legal responding walk in $G$. Both starts and both terminal vertices are free, as in §194.1 and the displayed finite-game definition immediately before Meyerovitch and Young's equation (6). For each actual Alice edge define
+
+$$
+M_e(i,j)=\min_{f:i\to j}P(f,e),\qquad
+F_e(A)_j=\min_i\{A_i+M_e(i,j)\},\qquad A(0)=\mathbf0.
+\tag{198.1}
+$$
+
+An absent Bob transition has matrix entry $+\infty$. Splitting responding walks at their last edge proves that $A(w)=F_{e_n}\cdots F_{e_1}(\mathbf0)$ records every terminal Bob cost and $F(w)=\min_j A(w)_j$ is the original offline payoff. Thus $V_n=\max_{|w|=n}F(w)$ and $V=\lim_nV_n/n$. No responding walk is selected online and no endpoint is reset.
+
+Rows are normalized by $A\mapsto A-\min A\,\mathbf1$; finite whole-word matrices by $B\mapsto B-\min_{ij}B_{ij}\,\mathbf1$. A true reachable closure consists of actual finite-word outputs, with the Alice mode retained. Distances below use the sup norm and its induced Hausdorff metric on nonempty compact sets. Whole-word matrix orbits use positive lengths, avoiding the infinite-entry empty product.
+
+The downloaded v1 TeX, `original-source/arxiv_v1_1_.tex`, gives the offline formula at lines 427–435 and Question 6.1 at lines 1213–1215. The preceding prose puts Bob in $H$, but the displayed formula and payoff domain put him in $G$; we follow the formula. The original localized-matrix argument at lines 738–746 takes a powerset of a **finite integer box** and applies pigeonhole; lines 1105–1117 use that finiteness again for follower sets. A bounded $K$ box does not supply the same finite set. The results below test this precise replacement rather than claim a new version of the paper's integer theorem. [Original source](https://arxiv.org/html/2603.21449v1) · [Original questions](https://arxiv.org/html/2603.21449v1#S6)
+

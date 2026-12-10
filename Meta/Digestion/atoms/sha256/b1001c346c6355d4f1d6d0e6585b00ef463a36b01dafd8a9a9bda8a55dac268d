@@ -1,0 +1,37 @@
+**Proposition 198.1 (Bounded primitive family with arbitrarily slow orbit-prefix approximation).** Let Alice have one vertex and one loop, and Bob have two vertices with all four transitions, including loops. For $t\in K\cap[0,1]$ use the literal physical matrix
+
+$$
+M_t=\begin{pmatrix}0&1\\1&t\end{pmatrix}.
+$$
+
+Both primitive exponents are one and all payoffs lie in $[0,1]$. For every $n\ge1$,
+
+$$
+M_t^{\otimes n}=\begin{pmatrix}0&1\\1&\min(nt,2)\end{pmatrix},\qquad
+A(e^n)=(0,\min(nt,1)),\qquad V_n=V=0.
+\tag{198.2}
+$$
+
+All these normalized matrices lie in the same box $[0,2]^4$. Let $R_t$ be the closure of their positive-length orbit and $R_{t,N}$ its truncation through length $N$. For $t>0$,
+
+$$
+d_H(R_t,R_0)=2,\qquad
+d_H(R_t,R_{t,N})=\max(0,2-Nt).
+\tag{198.3}
+$$
+
+The corresponding normalized free-row orbit jumps by distance one at $t=0$ and has truncation error $\max(0,1-Nt)$.
+
+*Proof.* Write $B_s=\begin{pmatrix}0&1\\1&s\end{pmatrix}$ for $0\le s\le2$. Direct min-plus multiplication gives $B_s\otimes M_t=B_{\min(2,s+t)}$, proving the product formula. Minimizing each column gives the row formula. Nonnegative payoffs and Bob's constant state-zero walk give $F(e^n)=0$. For $t>0$ the orbit reaches $B_2$ at time $\lceil2/t\rceil$ and is thereafter fixed; for $t=0$ it is the singleton $\{B_0\}$. Since $\|B_s-B_{s'}\|_\infty=|s-s'|$, the Hausdorff formulas follow, and the row calculation is identical with cap one. $\square$
+
+There is therefore no finite truncation modulus depending only on these fixed graphs, their primitive exponents, payoff bound one and coordinate bound two: for any proposed horizon $N\ge1$, the rational input $t=1/(4N)$ has error $7/4$. If $t=2^{-B}$, a matrix error at most $\varepsilon<2$ requires
+
+$$
+N\ge\left\lceil(2-\varepsilon)2^B\right\rceil.
+\tag{198.4}
+$$
+
+This is an exponential lower bound for prefix enumeration in an input of binary length $O(B)$, not a lower bound for all symbolic algorithms. Each specified orbit here is explicitly soluble. With one legal word at every horizon that word is automatically non-improvable; moreover $V_n=0$, so the paper's localization and min-normalization coincide. These are actual localized non-improvable matrices.
+
+Equation (198.3) also proves discontinuity of the orbit-closure operator at zero in the ordinary real parameter metric. Consequently there is no continuous computation of this compact-set output from arbitrary real payoff oracles in the usual Hausdorff representation. Finite-precision answers at the zero oracle are compatible with sufficiently small positive $t$, while the two closures remain distance two apart. This statement concerns real-oracle input and does not establish noncomputability from exact rational or quadratic-field codes.
+

@@ -1,0 +1,42 @@
+### 198.6. Physical replay fixtures, source checks and remaining scope
+
+The supplied exact replay uses rational pairs $a+b\sqrt2$, sign comparisons by squares, and actual infinite entries for absent Bob transitions. Its rotation fixture has one-vertex Alice with two loops, complete two-state Bob, $\theta=\sqrt2-1$, and matrices
+
+$$
+M_\delta=\begin{pmatrix}-\delta/2&1-\delta/2\\\delta/2&\delta/2\end{pmatrix},
+\qquad \delta\in\{\theta,\theta-1\}.
+\tag{198.13}
+$$
+
+The difference update is $x\mapsto\operatorname{clip}(x+\delta,[0,1])$. Choosing the two increments to maintain $x_n=\{n\theta\}$ gives a whole predetermined Alice word with zero coordinate mean and bounded endpoint row. The diagonal candidate sum is zero on either edge, so the mean never increases on any word. Hence its independently known value is zero; this fixture is a sanity check, not a new exact-value class.
+
+The genuinely sparse fixture has Bob support $0\to0,0\to1,1\to2,2\to0$, with primitive exponent four, and Alice edges $A\to A$, $A\to B$, $B\to A$. In that order its literal matrices are
+
+$$
+\begin{pmatrix}\sqrt2-1&1/3&+\infty\\+\infty&+\infty&1+\sqrt2\\-2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}2/3&1-\sqrt2&+\infty\\+\infty&+\infty&-1\\\sqrt2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}-1&2&+\infty\\+\infty&+\infty&1-\sqrt2\\1/2&+\infty&+\infty\end{pmatrix}.
+\tag{198.14}
+$$
+
+It exercises the last-$b$-step bound without completing Bob's graph or changing physical time. The observed certificate sizes are:
+
+| Physical fixture | Relative mesh $\varepsilon=h/\Omega$ | Reachable states | Bound (198.10) | Edges |
+| --- | --- | --- | --- | --- |
+| Rotation | $1/2$ | 1 | 8 | 2 |
+| Rotation | $1/4$ | 3 | 12 | 6 |
+| Rotation | $1/8$ | 6 | 20 | 12 |
+| Rotation | $1/16$ | 6 | 36 | 12 |
+| Sparse | $1/2$ | 6 | 1,014 | 11 |
+| Sparse | $1/4$ | 14 | 2,646 | 24 |
+
+The retained `replay-result.json` reports 400 product/free-row horizons, 27 height/rate cases, 417 neutral pseudoorbit steps, 511 two-edge returns on nine dyadic meshes for Proposition 198.3, six delayed suffixes, and all six rounded graph certificates. Across those certificates it checks 356 whole Alice words through horizon five, 920 whole lawful Bob walks in endpoint enumerations through horizon three, all 67 potential inequalities, and an attaining cycle for each graph. A further 81 two-vertex cases compare the cycle-mean formula with direct simple-cycle enumeration. Counts include repeated checks across meshes.
+
+For this draft, the supplied replay was rerun in memory with only its two artifact writes and final print omitted. It exited zero, reproduced the supplied result exactly, and reproduced all six stored graphs, potentials and attaining cycles after JSON serialization. This is a rerun of the supplied implementation, not a claim of an independently implemented checker. The independent mathematical review traced the propositions to their literal physical matrices and compared the new claims with the fixed-pin antecedents. Finite replay corroborates arithmetic; the displayed proofs supply the universal and infinite-time statements. No Lean verification or repository build is claimed.
+
+Retained source checks dated 2026-12-10 include the arXiv abstract/history, author query and topic query. They show only v1 of `2603.21449` (22 March 2026), alongside *Non-alternating mean payoff games*, `2505.02183v2` (18 May 2025). The retained OpenAlex record `W7140158823`, updated 24 November 2026, reports zero citations, and its citing-work query has zero results. These successful checks found no newer solution; they are not an exhaustive literature search. The originating proof reports unusable Google and DuckDuckGo responses, Semantic Scholar HTTP 429, and unrelated Bing results; those are not evidence of absence. This draft reviews retained responses rather than claim a new live literature sweep.
+
+The arguments are `repo-derived` ordinary mathematical deductions from the supplied `q61/proof.txt`, `replay.py`, `replay-result.json` and `rounded-certificates.json`, with the primary TeX and retained metadata above. The original paper owns the offline game and integer finiteness theorem. Base §§2,8,22, Continuation II §§116–120, Continuation III §183, and this volume §§194,196–197 retain their prior attribution. In particular, the coarse orbit-modulus, fixed-input rounding and suffix-rate obstructions are distinct from base §22's exact-output theorem; the scalar conclusions are already prior.
+
+The unresolved geometric question is whether some stronger representation approximates exact $K$-coded true reachable closures with a modulus depending on the full input while preserving all actual words and closed boundaries. Propositions 198.1–198.4 neither establish nor refute that general possibility. Shrinking intervals in $K$ do not force their real limit to lie in $K$, and at equality they need not terminate a closed comparison. Base Theorem 22.1 continues to govern unrestricted exact output with decidable zero comparison; unrestricted field membership remains open. No solution of Question 6.2, unrestricted occupation classification, or completeness theorem for finite invariant certificates is asserted.
+

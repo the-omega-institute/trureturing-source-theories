@@ -1310,3 +1310,223 @@ An independent Codex CLI audit checked the six-state construction, the projected
 The abstract result is conditional on the specified actual prefix, suffix, tight assignments and extended recurrence. It does not provide an existence algorithm for those data, require a finite atlas, or classify occupations attainable by arbitrary Alice words. The finite verifier assumes its stated supplied polyhedral data. Unrestricted Q6.1 exact computation and field membership, existence/completeness of arbitrary recurrent atlases or finite face certificates, and unrestricted occupation reachability remain open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 198. Literal min-plus orbit nonuniformity and the geometric limits of scalar rounding
+
+This section follows §197 at fixed Theory revision `45b1d91f8dd9cb2052605a3bb2564d8b20841425`. Put $K=\mathbb Q(\sqrt2)$ with its positive real embedding. The new conclusions are explicit obstructions to geometric approximation of actual localized classes and to a suffix-uniform attraction rate. The supporting scalar construction is compared with the already stronger finite-precision results of [Continuation II, §§116–120](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md#116-finite-precision-with-exact-per-edge-baselines); neither sparse-Bob approximation nor its fixed-dimension complexity is claimed anew.
+
+The exact-output obstruction is already [base Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#22-undecidability-of-exact-value-with-a-fixed-payoff-alphabet): no general terminating exact-value algorithm with decidable zero comparison exists, even on the specified primitive fixed-alphabet family under the promise $V\in K$. That repository theorem is distinct from the still-unresolved membership question: does every arbitrary primitive $K$ input have $V\in K$? The present results do not resolve that question.
+
+### 198.1. Original physical semantics and the source's finite-state step
+
+Alice commits to one whole legal physical word $w=e_1\cdots e_n$ in $H$. Bob, knowing that word, chooses one whole legal responding walk in $G$. Both starts and both terminal vertices are free, as in §194.1 and the displayed finite-game definition immediately before Meyerovitch and Young's equation (6). For each actual Alice edge define
+
+$$
+M_e(i,j)=\min_{f:i\to j}P(f,e),\qquad
+F_e(A)_j=\min_i\{A_i+M_e(i,j)\},\qquad A(0)=\mathbf0.
+\tag{198.1}
+$$
+
+An absent Bob transition has matrix entry $+\infty$. Splitting responding walks at their last edge proves that $A(w)=F_{e_n}\cdots F_{e_1}(\mathbf0)$ records every terminal Bob cost and $F(w)=\min_j A(w)_j$ is the original offline payoff. Thus $V_n=\max_{|w|=n}F(w)$ and $V=\lim_nV_n/n$. No responding walk is selected online and no endpoint is reset.
+
+Rows are normalized by $A\mapsto A-\min A\,\mathbf1$; finite whole-word matrices by $B\mapsto B-\min_{ij}B_{ij}\,\mathbf1$. A true reachable closure consists of actual finite-word outputs, with the Alice mode retained. Distances below use the sup norm and its induced Hausdorff metric on nonempty compact sets. Whole-word matrix orbits use positive lengths, avoiding the infinite-entry empty product.
+
+The downloaded v1 TeX, `original-source/arxiv_v1_1_.tex`, gives the offline formula at lines 427–435 and Question 6.1 at lines 1213–1215. The preceding prose puts Bob in $H$, but the displayed formula and payoff domain put him in $G$; we follow the formula. The original localized-matrix argument at lines 738–746 takes a powerset of a **finite integer box** and applies pigeonhole; lines 1105–1117 use that finiteness again for follower sets. A bounded $K$ box does not supply the same finite set. The results below test this precise replacement rather than claim a new version of the paper's integer theorem. [Original source](https://arxiv.org/html/2603.21449v1) · [Original questions](https://arxiv.org/html/2603.21449v1#S6)
+
+### 198.2. No coarse uniform modulus for true localized orbits
+
+**Proposition 198.1 (Bounded primitive family with arbitrarily slow orbit-prefix approximation).** Let Alice have one vertex and one loop, and Bob have two vertices with all four transitions, including loops. For $t\in K\cap[0,1]$ use the literal physical matrix
+
+$$
+M_t=\begin{pmatrix}0&1\\1&t\end{pmatrix}.
+$$
+
+Both primitive exponents are one and all payoffs lie in $[0,1]$. For every $n\ge1$,
+
+$$
+M_t^{\otimes n}=\begin{pmatrix}0&1\\1&\min(nt,2)\end{pmatrix},\qquad
+A(e^n)=(0,\min(nt,1)),\qquad V_n=V=0.
+\tag{198.2}
+$$
+
+All these normalized matrices lie in the same box $[0,2]^4$. Let $R_t$ be the closure of their positive-length orbit and $R_{t,N}$ its truncation through length $N$. For $t>0$,
+
+$$
+d_H(R_t,R_0)=2,\qquad
+d_H(R_t,R_{t,N})=\max(0,2-Nt).
+\tag{198.3}
+$$
+
+The corresponding normalized free-row orbit jumps by distance one at $t=0$ and has truncation error $\max(0,1-Nt)$.
+
+*Proof.* Write $B_s=\begin{pmatrix}0&1\\1&s\end{pmatrix}$ for $0\le s\le2$. Direct min-plus multiplication gives $B_s\otimes M_t=B_{\min(2,s+t)}$, proving the product formula. Minimizing each column gives the row formula. Nonnegative payoffs and Bob's constant state-zero walk give $F(e^n)=0$. For $t>0$ the orbit reaches $B_2$ at time $\lceil2/t\rceil$ and is thereafter fixed; for $t=0$ it is the singleton $\{B_0\}$. Since $\|B_s-B_{s'}\|_\infty=|s-s'|$, the Hausdorff formulas follow, and the row calculation is identical with cap one. $\square$
+
+There is therefore no finite truncation modulus depending only on these fixed graphs, their primitive exponents, payoff bound one and coordinate bound two: for any proposed horizon $N\ge1$, the rational input $t=1/(4N)$ has error $7/4$. If $t=2^{-B}$, a matrix error at most $\varepsilon<2$ requires
+
+$$
+N\ge\left\lceil(2-\varepsilon)2^B\right\rceil.
+\tag{198.4}
+$$
+
+This is an exponential lower bound for prefix enumeration in an input of binary length $O(B)$, not a lower bound for all symbolic algorithms. Each specified orbit here is explicitly soluble. With one legal word at every horizon that word is automatically non-improvable; moreover $V_n=0$, so the paper's localization and min-normalization coincide. These are actual localized non-improvable matrices.
+
+Equation (198.3) also proves discontinuity of the orbit-closure operator at zero in the ordinary real parameter metric. Consequently there is no continuous computation of this compact-set output from arbitrary real payoff oracles in the usual Hausdorff representation. Finite-precision answers at the zero oracle are compatible with sufficiently small positive $t$, while the two closures remain distance two apart. This statement concerns real-oracle input and does not establish noncomputability from exact rational or quadratic-field codes.
+
+### 198.3. Fixed-input failures of outer saturation and deterministic rounding
+
+**Proposition 198.2 (Saturated local-error reachability need not converge).** Fix the integer game $N=M_0$ from Proposition 198.1, and put $\Phi(X)=(X\otimes N)^0$, where the superscript denotes min-normalization. Its true matrix orbit after the first edge is $\{N\}$. For every $\delta>0$ there is a finite $\delta$-pseudoorbit from $N$ to the zero matrix, at distance one from that true class, within $[0,1]^4$.
+
+*Proof.* For $0\le c\le1$, the matrix $J_c=\begin{pmatrix}0&c\\c&0\end{pmatrix}$ satisfies $\Phi(J_c)=J_c$. Choose $k$ with $1/k\le\delta$ and set $X_j=J_{1-j/k}$ for $0\le j\le k$. Then $X_0=N$, $X_k=J_0$, and $\|X_{j+1}-\Phi(X_j)\|_\infty=1/k$. At $\delta=1/k$ all these states are exact mesh nodes. $\square$
+
+Thus an outer mesh graph containing every edge $X\to Y$ with $\|Y-\Phi(X)\|_\infty\le\delta$, saturated over all times from $N$, has Hausdorff error at least one at every mesh $1/k$. The row version is $x\mapsto\operatorname{clip}(x,[-1,1])$ for $x=A_1-A_0$: the true free-start row stays zero, while arbitrarily small local errors can traverse its interval of fixed points. The obstruction is to unbounded-time shadowing, not to finite-time error estimates or exact invariant certificates.
+
+The deterministic score quantizer is more restrictive than that outer graph, but it too can fail geometrically on one fixed exact input. At each edge, for a normalized row $z$ set
+
+$$
+y=F_e(z),\qquad m=\min_j y_j,\qquad
+Q_h(e,z)_j=h\left\lfloor\frac{y_j-m}{h}\right\rfloor.
+\tag{198.5}
+$$
+
+The exact minimum $m$ is retained as a scalar edge weight. This is rounding of normalized coordinates after each physical update; it is distinct from the payoff-table rounding of Theorem 116.1.
+
+**Proposition 198.3 (A persistent spurious interval for the deterministic score quantizer).** Let $c=1/2$ and $a=(\sqrt2-1)/2$, with complete two-state Bob. Alice has exactly $P:A\to A$, $X:A\to B$, $Y:B\to A$, whose adjacency matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ has positive square. Use
+
+$$
+M_P=\begin{pmatrix}0&c\\0&c\end{pmatrix},\qquad
+M_X=\begin{pmatrix}0&1\\a&a\end{pmatrix},\qquad
+M_Y=\begin{pmatrix}0&1\\-a&-a\end{pmatrix}.
+\tag{198.6}
+$$
+
+With literal zero rows at every free Alice start, the exact $A$-mode reachable normalized rows have coordinates $R_A=\{0,c\}$, writing the row as $(0,x)$. For the deterministic quantizer (198.5), at $h=2^{-n}$, $n\ge1$, their reachable counterparts have coordinates
+
+$$
+R_{A,h}=\{jh:0\le j\le c/h\},\qquad
+d_H(R_{A,2^{-n}},R_A)=\tfrac14\quad(n\ge2).
+\tag{198.7}
+$$
+
+*Proof.* The difference map for $\begin{pmatrix}0&1\\d&d\end{pmatrix}$ is $x\mapsto\operatorname{clip}(x+d,[0,1])$, since its two output columns are $\min(0,x+d)$ and $\min(1,x+d)$. The edge $P$ resets to $c$. Every return at $A$ is either $P$ or $XY$. On $x=0,c$, the two translations of $XY$ cancel without clipping because $c+a<1$. A free start at $B$ followed by $Y$ also gives coordinate zero at $A$. Both coordinates are attained by positive words, and there are no others.
+
+For a dyadic mesh write $a=kh+r$, where $k\ge0$ and $0<r<h$; irrationality ensures the latter inequalities. If $x$ is a mesh coordinate in $[0,c]$, rounding after $X$ gives $x+kh$. If $x\ge h$, the subsequent $Y$ gives unrounded difference $x-r$, whose floor is $x-h$. At $x=0$ the difference clips to zero. The rounded $XY$ return is therefore exactly $x\mapsto\max(x-h,0)$. The reset $P$ sets $c$, so its successive returns visit every stated mesh point; the free $B$ start adds only zero. For $n\ge2$, the coordinate $1/4$ occurs and has distance $1/4$ from $\{0,1/2\}$; no point of that interval is farther from its endpoints. $\square$
+
+The exact reachable class is finite at each mode. Nevertheless vanishing local errors in this specific deterministic scalar-certification graph do not approximate its geometry. Bias accumulates along the neutral physical return $XY$. The same construction works with rational $a=1/3$ on every dyadic mesh, so the phenomenon does not assert a newly difficult rational exact-value class. It refutes geometric completeness of this quantizer, while allowing stronger exact invariant descriptions.
+
+### 198.4. Recurrent slacks alone supply no suffix-uniform rate
+
+**Proposition 198.4 (Fixed game, prefix and recurrent matrix, arbitrarily delayed attraction).** Take one-vertex Alice with loops $P,N,R$, complete two-state Bob, and
+
+$$
+M_P=\begin{pmatrix}0&1\\0&1\end{pmatrix},\qquad
+M_N=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+M_R=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\tag{198.8}
+$$
+
+The actual free-start prefix $P$ produces $A(0)=(0,1)$. Fix $C(0)=0$, identity tight assignments, and, for each integer $T\ge0$, the whole legal suffix $N^TRRR\cdots$. The reference remains $C(n)=0$, all slacks are nonnegative, and their entrywise infimum and liminf are the same fixed matrix $\Delta=0$. Its zero graph is strongly connected. Nevertheless
+
+$$
+A(n)-C(n)=
+\begin{cases}
+(0,1),&0\le n\le T,\\
+(0,0),&n\ge T+1.
+\end{cases}
+\tag{198.9}
+$$
+
+*Proof.* The matrix $N$ fixes $(0,1)$, whereas $R$ sends it to zero. Both fix the reference zero row with tight diagonal candidates. Off-diagonal slacks equal one during $N$ and zero at every $R$, which verifies the all-time lower bound and recurrent-infimum hypotheses of §§196–197. Their shortest-path limit is zero, and the literal updates give (198.9). $\square$
+
+For any claimed convergence time based only on this fixed game, prefix row, $\Delta$ and centered accuracy less than $1/2$, choose $T$ at least that time. The centered error is still $(-1/2,1/2)$. Thus there is no rate uniform over all such legal suffixes, even though every suffix here is eventually constant and computable. The window regulator $N(\varepsilon)$ in Lemma 197.9 is additional information.
+
+A global tight cap does not repair the missing rate. Replace $M_P$ by $M_P-\tfrac12\mathbf1$. Every physical matrix then has designated diagonal sum zero, so its candidate inequalities make the coordinate mean nonincreasing on every word. The words $N^n$ attain zero, giving the original value $V=0$. The prefix row is now $(-1/2,1/2)$, stays there for $T$ suffix steps, and becomes $(-1/2,-1/2)$ at the first $R$. The reference, recurrent matrix and centered error through time $T$ are unchanged.
+
+### 198.5. What the score quantizer still certifies, and what was already prior
+
+**Lemma 198.5 (Supporting scalar error and state bound for (198.5)).** Let $G,H$ be arbitrary finite primitive physical directed multigraphs, $d=|V_G|$, and let $b\ge1$ make Bob's Boolean adjacency power positive. Write $p_-,p_+$ for the least and greatest actual physical edge-pair payoffs and $\Omega=p_+-p_-$. For $h\in K$, $h>0$, the reachable graph of (198.5), initialized at $(v,0)$ for every Alice vertex $v$, is finite. If $r_h$ is its maximum reachable cycle mean, then
+
+$$
+r_h\le V\le r_h+h,
+\qquad
+|\mathcal S_h|\le |V_H|\,d\bigl(\lfloor b\Omega/h+b\rfloor+1\bigr)^{d-1}.
+\tag{198.10}
+$$
+
+It has at most $d\bigl(\lfloor b\Omega/h+b\rfloor+1\bigr)^{d-1}|E_H|$ edges, retaining every parallel physical Alice label. A reachable cycle and a finite potential certify the two scalar endpoints. These conclusions validate the particular quantizer in Proposition 198.3; they do not assert a new general approximation theorem or improve the earlier sparse state bound.
+
+*Proof.* Along a fixed whole legal word let $z_t$ be the quantized normalized row, $s_t$ the sum of its recorded minima, and $B_t=s_t\mathbf1+z_t$. Flooring, monotonicity and additive homogeneity give
+
+$$
+F_{e_{t+1}}(B_t)-h\mathbf1\le B_{t+1}\le F_{e_{t+1}}(B_t),
+\qquad B_t\le A_t\le B_t+th\mathbf1.
+$$
+
+Since $\min z_t=0$, this implies $s_t\le F(w[1:t])\le s_t+th$ for every word and every prefix.
+
+For any finite starting row $U$ and any $b$ actual Alice edges, unrounded evolution has each coordinate between $\min U+bp_-$ and $\min U+bp_+$. The upper bound uses an actual length-$b$ Bob path from a minimizing coordinate of $U$ to each terminal vertex. Compare the rounded and unrounded evolutions over only their last $b$ steps, from the same rounded starting row. Their coordinate discrepancies lie between $-bh$ and zero, so rounded spread is at most $b\Omega+bh$. At $t<b$, backwards Bob paths into every terminal vertex and the literal zero start give spread at most $t\Omega+th$. Thus every reachable $z$ has coordinates $k_jh$ with $\min k_j=0$ and $0\le k_j\le\lfloor b\Omega/h+b\rfloor$. Choosing a zero coordinate proves the row count. Every physical outgoing Alice edge gives one deterministic transition, proving the edge count. Missing Bob transitions remain infinite throughout.
+
+Subtract $r_h$ from every reachable graph edge weight $m$. Every cycle has nonpositive reduced weight. The maximum reduced weight of a finite path starting at $s$, including the empty path, defines a finite $H(s)\in K$: deleting nonpositive cycles leaves a simple path. Every transition $s\to s'$ satisfies
+
+$$
+m\le r_h+H(s)-H(s').
+\tag{198.11}
+$$
+
+Telescoping and the wordwise bound yield $F(w)\le |w|(r_h+h)+\operatorname{osc}H$, hence the upper endpoint. Follow a physical access path to an attaining graph cycle and repeat its physical labels. The rounded scalar has rate $r_h$ at every horizon, including terminal fragments, and the true offline payoff is at least that scalar. This proves the lower endpoint without restarting Bob between cycles. $\square$
+
+At $h=\varepsilon\Omega$, $\Omega>0$, the state bound in (198.10) is $|V_H|d(\lfloor b/\varepsilon+b\rfloor+1)^{d-1}$. If $\Omega=0$, the value is exactly the common payoff. For decreasing $h_n=\Omega2^{-n}$, taking running maxima of $r_{h_n}$ and running minima of $r_{h_n}+h_n$ gives nested scalar intervals of width at most $\Omega2^{-n}$. This says nothing about Hausdorff convergence of their normalized state sets; Proposition 198.3 disproves that implication for this very quantizer.
+
+The sharper antecedent is Theorem 116.1: retaining exact per-Alice-edge baselines and rounding only the within-edge variation $W$ gives
+
+$$
+|V_H|\,d\bigl(1+b\lfloor W/h\rfloor\bigr)^{d-1},\qquad W\le\Omega.
+\tag{198.12}
+$$
+
+Proposition 117.1 already gives its Bellman upper potential and physical periodic lower witness, and Corollary 119.1 already proves polynomial bit time in the input length and $1+W/h$ for fixed $d$. Its bound is no larger than (198.10). Section 194 independently supplies arbitrary-primitive physical splicing, effective pressure enclosures and periodic whole-word certificates. The new use of the score quantizer here is its explicit geometric counterexample, together with a direct check that scalar certification survives that failure. Cycle-mean computation itself is standard: R. M. Karp, *A characterization of the minimum cycle mean in a digraph*, Discrete Mathematics 23 (1978), 309–311, [DOI 10.1016/0012-365X(78)90011-0](https://doi.org/10.1016/0012-365X(78)90011-0).
+
+For comparison, on fixed physical graphs $\|P-P'\|_\infty\le\eta$ gives $|F_P(w)-F_{P'}(w)|\le |w|\eta$ and therefore $|V(P)-V(P')|\le\eta$. Scalar value is Lipschitz even though the true orbit closure in Proposition 198.1 is discontinuous.
+
+### 198.6. Physical replay fixtures, source checks and remaining scope
+
+The supplied exact replay uses rational pairs $a+b\sqrt2$, sign comparisons by squares, and actual infinite entries for absent Bob transitions. Its rotation fixture has one-vertex Alice with two loops, complete two-state Bob, $\theta=\sqrt2-1$, and matrices
+
+$$
+M_\delta=\begin{pmatrix}-\delta/2&1-\delta/2\\\delta/2&\delta/2\end{pmatrix},
+\qquad \delta\in\{\theta,\theta-1\}.
+\tag{198.13}
+$$
+
+The difference update is $x\mapsto\operatorname{clip}(x+\delta,[0,1])$. Choosing the two increments to maintain $x_n=\{n\theta\}$ gives a whole predetermined Alice word with zero coordinate mean and bounded endpoint row. The diagonal candidate sum is zero on either edge, so the mean never increases on any word. Hence its independently known value is zero; this fixture is a sanity check, not a new exact-value class.
+
+The genuinely sparse fixture has Bob support $0\to0,0\to1,1\to2,2\to0$, with primitive exponent four, and Alice edges $A\to A$, $A\to B$, $B\to A$. In that order its literal matrices are
+
+$$
+\begin{pmatrix}\sqrt2-1&1/3&+\infty\\+\infty&+\infty&1+\sqrt2\\-2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}2/3&1-\sqrt2&+\infty\\+\infty&+\infty&-1\\\sqrt2&+\infty&+\infty\end{pmatrix},\quad
+\begin{pmatrix}-1&2&+\infty\\+\infty&+\infty&1-\sqrt2\\1/2&+\infty&+\infty\end{pmatrix}.
+\tag{198.14}
+$$
+
+It exercises the last-$b$-step bound without completing Bob's graph or changing physical time. The observed certificate sizes are:
+
+| Physical fixture | Relative mesh $\varepsilon=h/\Omega$ | Reachable states | Bound (198.10) | Edges |
+| --- | --- | --- | --- | --- |
+| Rotation | $1/2$ | 1 | 8 | 2 |
+| Rotation | $1/4$ | 3 | 12 | 6 |
+| Rotation | $1/8$ | 6 | 20 | 12 |
+| Rotation | $1/16$ | 6 | 36 | 12 |
+| Sparse | $1/2$ | 6 | 1,014 | 11 |
+| Sparse | $1/4$ | 14 | 2,646 | 24 |
+
+The retained `replay-result.json` reports 400 product/free-row horizons, 27 height/rate cases, 417 neutral pseudoorbit steps, 511 two-edge returns on nine dyadic meshes for Proposition 198.3, six delayed suffixes, and all six rounded graph certificates. Across those certificates it checks 356 whole Alice words through horizon five, 920 whole lawful Bob walks in endpoint enumerations through horizon three, all 67 potential inequalities, and an attaining cycle for each graph. A further 81 two-vertex cases compare the cycle-mean formula with direct simple-cycle enumeration. Counts include repeated checks across meshes.
+
+For this draft, the supplied replay was rerun in memory with only its two artifact writes and final print omitted. It exited zero, reproduced the supplied result exactly, and reproduced all six stored graphs, potentials and attaining cycles after JSON serialization. This is a rerun of the supplied implementation, not a claim of an independently implemented checker. The independent mathematical review traced the propositions to their literal physical matrices and compared the new claims with the fixed-pin antecedents. Finite replay corroborates arithmetic; the displayed proofs supply the universal and infinite-time statements. No Lean verification or repository build is claimed.
+
+Retained source checks dated 2026-12-10 include the arXiv abstract/history, author query and topic query. They show only v1 of `2603.21449` (22 March 2026), alongside *Non-alternating mean payoff games*, `2505.02183v2` (18 May 2025). The retained OpenAlex record `W7140158823`, updated 24 November 2026, reports zero citations, and its citing-work query has zero results. These successful checks found no newer solution; they are not an exhaustive literature search. The originating proof reports unusable Google and DuckDuckGo responses, Semantic Scholar HTTP 429, and unrelated Bing results; those are not evidence of absence. This draft reviews retained responses rather than claim a new live literature sweep.
+
+The arguments are `repo-derived` ordinary mathematical deductions from the supplied `q61/proof.txt`, `replay.py`, `replay-result.json` and `rounded-certificates.json`, with the primary TeX and retained metadata above. The original paper owns the offline game and integer finiteness theorem. Base §§2,8,22, Continuation II §§116–120, Continuation III §183, and this volume §§194,196–197 retain their prior attribution. In particular, the coarse orbit-modulus, fixed-input rounding and suffix-rate obstructions are distinct from base §22's exact-output theorem; the scalar conclusions are already prior.
+
+The unresolved geometric question is whether some stronger representation approximates exact $K$-coded true reachable closures with a modulus depending on the full input while preserving all actual words and closed boundaries. Propositions 198.1–198.4 neither establish nor refute that general possibility. Shrinking intervals in $K$ do not force their real limit to lie in $K$, and at equality they need not terminate a closed comparison. Base Theorem 22.1 continues to govern unrestricted exact output with decidable zero comparison; unrestricted field membership remains open. No solution of Question 6.2, unrestricted occupation classification, or completeness theorem for finite invariant certificates is asserted.
+
+## 追加锚（本行以下为增补区）
