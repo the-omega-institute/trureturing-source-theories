@@ -4862,3 +4862,139 @@ The physical Hessian, complex dual and transport are inherited from §1128; the 
 The width is positive by finite derivative bounds; no numerical width is claimed. This strip and §1129's separate coherent region do not cover general orientations or radii escaping $0$ or $1$. General validity of the weight, unrestricted $C(2)$ and $C(2)=6$ remain open. Physical limits are pointwise in fixed faithful finite data and tangents, with no uniform finite-loss remainder over escaping data. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1131. Reverse compact strips and all orientations at small spectrum radius
+
+This append uses Theory `241b107f1f10c0b9ba4e1b6acd32ff4478d7e0bb`, continuation XX through §1130, blob `b159c103d78808b779b90718e2f63a2a2afcf236`. It extends the regions where the adaptive weight works; earlier open-scope statements retain their historical meaning. Traces are ordinary, logarithms natural, and trace norms unhalved. The cost and residual are exactly (1128.3), with both original marginal constraints.
+
+**Theorem 1131.1 (Two regions, every finite faithful environment).** Put $\alpha=(1+r)/2$, $\beta=(1-r)/2$, $0<r<1$, and
+
+$$
+p=\tfrac12\begin{pmatrix}1+r\cos\omega&r\sin\omega\\r\sin\omega&1-r\cos\omega\end{pmatrix},\quad
+u=\cos^2(\omega/2),\ v=\sin^2(\omega/2),\ \theta=\tfrac12\sin\omega,\quad0\le\omega\le\pi.
+$$
+
+Use $a=\alpha u+\beta v$, $\delta=2\beta rv/a$ and precisely $\mathcal A_p$ of (1130.4), so $\operatorname{Tr}\mathcal A_p=K(r)=4[\alpha+m(\alpha,\beta)]$. Both budgets (1129.5) hold in either of these regions: (i) for every compact $I\subset(0,1)$, a uniform open strip $r\in I$, $|k|\le\varepsilon_I$ about the reverse diagonal, with $k=\cot(\omega/2)$ in real gauge; (ii) all orientations for $0<r\le r_*$, for some $r_*>0$. Arbitrary coherence phases are included. For every finite faithful density matrix $\tau$ and every tangent of Theorem 1128.1, in either region,
+
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(r),\qquad
+\|M_{\rm phys}\|_1^2\le K(r)L_{\rm phys}.
+\tag{1131.1}
+$$
+
+For $x+y=1$, $\eta=\log(x/y)$, the full complex pair gap satisfies $\mathcal M\succeq c_I I_4$ on the reverse strip, and, in physical coordinates, for some $c_*>0$,
+
+$$
+\widehat{\mathcal M}(r,\omega,\eta)\succeq c_*[r\sin^2(\omega/2)+\min\{\eta^2,1\}]I_4\quad(0<r\le r_*).
+\tag{1131.2}
+$$
+
+Thus only the forward balanced case can saturate in (ii); there exactly two cross modes vanish. Numerical widths, radii and orientation-specific sharpness are not asserted.
+
+*Proof.* Throughout use the exact matrix (1130.5)–(1130.6), now with the displayed $u,v,\theta$. For $z=z_R+iz_I$, its gap is $z_R^T\mathcal Mz_R+z_I^T\mathcal Mz_I$. The independent reference modes remain $w=W_{jk}$ and $v_{jk}=\overline{W_{kj}}$ of (1128.10); they are not identified. In physical coordinates their contribution is exactly $4[x|aZ_{01}+cZ_{11}|^2+y|aZ_{10}+cZ_{11}|^2]/a$, $c=r\theta$. Neither $Z$ nor the source pair $X$ is assumed Hermitian.
+
+At the reverse diagonal, in eigen order $(++, +-, -+, --)$, the comparison weight $\mathcal A^0=\operatorname{diag}(6\beta,2\alpha)$ in physical coordinates has gap
+
+$$
+\operatorname{diag}\bigl(2\alpha(1-2h),\ 2\alpha x+2\beta y-4m(\alpha x,\beta y),
+2\beta x+2\alpha y-4m(\beta x,\alpha y),\ 6\beta-4\beta h\bigr)\succeq0.
+$$
+
+Here $h=m(x,y)\le1/2$ and $m(s,t)\le(s+t)/2$. The actual physical weight is $\operatorname{diag}(b_-+4\beta+2r,b_++2r)$; its differences from $\mathcal A^0$ are $s_-=b_--2\beta+2r$ and $s_+=b_+-2\beta$. Writing $\Lambda=\log(\alpha/\beta)$,
+
+$$
+b_+=4\beta\int_0^1q e^{q\Lambda}dq,\quad b_-=4\beta\int_0^1(1-q)e^{q\Lambda}dq,\quad
+s_+\ge\tfrac43\beta\Lambda,\quad s_-\ge2r+\tfrac23\beta\Lambda.
+$$
+
+The inequalities follow from $e^{q\Lambda}\ge1+q\Lambda$. For $I=[r_0,r_1]$, put $\beta_0=(1-r_1)/2$, $s_I=(2/3)\beta_0\log((1+r_0)/(1-r_0))$. The added pair budget is $\operatorname{diag}(s_+,xs_++ys_-,xs_-+ys_+,s_-)$, so $\mathcal M(r,0,\eta)\succeq s_I I_4$ at every ratio. In reverse coordinate $u=k^2/(1+k^2)$, $v=1/(1+k^2)$, $\theta=k/(1+k^2)$, the derivative estimates of (1130.19) apply unchanged: they use only $a\ge\beta_0$, $|u'|,|v'|,|a'|\le2$, $|\theta'|\le1$, $\|R\|\le2$, $\|R'\|<3$, $|d'|\le6$. Consequently
+
+$$
+K_I=26/\beta_0+34/\beta_0^2+48/\beta_0^4,\quad
+\varepsilon_I=\min\{1,s_I/(2K_I)\},\quad c_I=s_I/2
+$$
+
+prove the reverse strip, uniformly on both unbounded ratio tails. Negative $k$ is covered by the same signed real eigenbasis or diagonal conjugation.
+
+For (ii), conjugate (1130.6) by $V_\omega\otimes V_\omega$, $V_\omega=\left(\begin{smallmatrix}\cos(\omega/2)&\sin(\omega/2)\\\sin(\omega/2)&-\cos(\omega/2)\end{smallmatrix}\right)$, in row order $(00,01,10,11)$. Signed $r$ has a removable analytic extension through zero, with $m=1/2-r^2/6+O(r^4)$, $b_\pm=1\pm r/3+O(r^2)$. Exactly, at every ratio,
+
+$$
+\widehat{\mathcal M}(0,\omega,\eta)=\operatorname{diag}(3-2h,1-2h,1-2h,1-2h).
+$$
+
+Split hard coordinate $00$ from $(01,10,11)$ as $\widehat{\mathcal M}=\left(\begin{smallmatrix}D&C\\C^T&B\end{smallmatrix}\right)$ and $\mathcal E=B-C^TD^{-1}C$. At $r=\eta=0$, $D=2$, $C=0$, $B=0$. Put $z=\cos\omega$, $s=\sin\omega$. The complete first $r$ coefficients and their first $\eta$ derivatives there are
+
+$$
+\begin{gathered}
+D_r=1+z/3,\quad C_r=(2s/3,2s/3,0),\quad
+\mathcal E_r=H=\begin{pmatrix}1-z&0&-s/3\\0&1-z&-s/3\\-s/3&-s/3&1-z/3\end{pmatrix},\\
+D_{r\eta}=0,\quad C_{r\eta}=(-11s/24,11s/24,0),\quad
+\mathcal E_{r\eta}=H_1=\tfrac{s}{24}\begin{pmatrix}0&0&1\\0&0&-1\\1&-1&0\end{pmatrix}.
+\end{gathered}
+\tag{1131.3}
+$$
+
+One direct derivation uses $N=\left(\begin{smallmatrix}z&s\\s&-z\end{smallmatrix}\right)$, $p=(I+rN)/2$, $L_N(Z)=NZ$, $R_N(Z)=ZN$. The physical $W$ slack has first coefficient $2z|00\rangle\langle00|+2s[x(|10\rangle\langle00|+|00\rangle\langle10|)+y(|01\rangle\langle00|+|00\rangle\langle01|)]$. The remaining budget has coefficient $(1-z)I+(xL_N+yR_N)/3$. For the source, $4h(S+RR^T/d)$ has coefficient $(L_N+R_N)/2$ at $\eta=0$ and mixed coefficient $(L_N-R_N)/12-s(|K\rangle\langle I|+|I\rangle\langle K|)/24$, where $K=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and these rank-one operators use real entry vectors. These follow directly from $n_\pm=1/2\pm r\eta/12+O(r^2)+O(r\eta^3)$, $f_\pm=1/2\pm r\eta/8+O(r\eta^3)$ and $x=1/2+\eta/4+O(\eta^3)$. Subtracting gives (1131.3); $C(0,\omega,\eta)=0$ makes the Schur correction quadratic in $r$.
+
+Write $\rho=\sin(\omega/2)$, $c_0=\cos(\omega/2)$, $J=\operatorname{diag}(\rho,\rho,1)$. The two leading angular quotients are
+
+$$
+A_0=\begin{pmatrix}2&0&-2c_0/3\\0&2&-2c_0/3\\-2c_0/3&-2c_0/3&2(1+\rho^2)/3\end{pmatrix},\quad
+B_0=\tfrac{c_0}{12}\begin{pmatrix}0&0&1\\0&0&-1\\1&-1&0\end{pmatrix},\quad H=JA_0J,\ H_1=JB_0J.
+$$
+
+The antisymmetric eigenvalue of $A_0$ is $2$. With $q=\rho^2$, its symmetric block has trace $(8+2q)/3$ and determinant $(4+20q)/9$, hence its smaller eigenvalue is at least determinant/trace $=1/6+19q/[6(4+q)]$. Thus $A_0\succeq I/6$ including $\rho=0$.
+
+The needed angular division holds for the complete Schur block, not merely its leading coefficient. At $\omega=0$, $R=(\alpha^2,0,0,\alpha\beta)^T$, $d=\alpha^2$; the terms $S_{03}=-\alpha\beta$ and $R_0R_3/d=\alpha\beta$ cancel. Thus the full gap is exactly the diagonal (1130.7) at every ratio, and ALL offdiagonal entries and their ratio derivatives vanish. The cross entries satisfy
+
+$$
+g_+=4\int_0^1\alpha^q\beta^{1-q}[qx+(1-q)y-x^qy^{1-q}]dq,\quad
+g_\pm(r,0)=\partial_\eta g_\pm(r,0)=0;
+$$
+
+use swapped weights for $g_-$. Also $h'(0)=0$, so $\mathcal E(r,0,0)=\operatorname{diag}(0,0,b_--2\beta)$ and $\partial_\eta\mathcal E(r,0,0)=0$. Angle reversal conjugates the soft coordinates by $\operatorname{diag}(-1,-1,1)$; the upper $2\times2$ block is even and its connections to $11$ are odd. At $r=0$ the value and first $\eta$ derivative at $\eta=0$ vanish for every angle. Joint analytic division therefore gives divisors $r\omega^2$, $r\omega$, $r$ respectively, for BOTH matrices. Since $\sin(\omega/2)/\omega$ is nonzero at zero, there are jointly analytic removable quotients
+
+$$
+\mathcal E(r,\omega,0)=rJA(r,\omega)J,\quad
+\partial_\eta\mathcal E(r,\omega,0)=rJB_1(r,\omega)J,\quad
+A(0,\omega)=A_0,\ B_1(0,\omega)=B_0.
+$$
+
+Taylor division in $\eta$ is also joint: $\mathcal E=rJ(A+\eta B_1)J+\eta^2\mathcal K(r,\omega,\eta)$. At $r=0$, $\mathcal K=[(1-2h)/\eta^2]I$, with removable value $I/12$ at zero, and $\mathcal K\succeq I/48$ for $|\eta|\le1$. Indeed, for $q=|\eta|/2\le1/2$, $1-\tanh(q)/q=\int_0^1\tanh^2(tq)dt\ge q^2/12$, using $\tanh v\ge v/2$ on $[0,1/2]$.
+
+All continuity statements here are uniform on the compact angle interval. Choose $0<d_0\le1/4$ with $D\ge1$ for $|r|\le d_0$, $|\eta|\le1$. On it let $L_A=1+\sup\|\partial_r A\|$, $L_B=1+\sup\|B_1\|$, $L_K=1+\sup\|\partial_r\mathcal K\|$; these are finite by the proved analytic divisions. Set
+
+$$
+\eta_0=\min\{1,(24L_B)^{-1}\},\quad r_{\rm loc}=\min\{d_0,(12L_A)^{-1},(96L_K)^{-1}\}.
+$$
+
+Then $A\succeq I/12$, $A+\eta B_1\succeq I/24$, $\mathcal K\succeq I/96$, and $\mathcal E\succeq rJ^2/24+\eta^2I/96$ for $0\le r\le r_{\rm loc}$, $|\eta|\le\eta_0$. This proves positivity in the joint limit without any relative-rate restriction.
+
+For all remaining ratios put $t=x\in[0,1]$. The exact quotients
+
+$$
+n_+=\frac{\alpha x-\beta y}{x-y}\frac{\eta}{\eta+\Lambda},\qquad
+n_-=\frac{\beta x-\alpha y}{x-y}\frac{\eta}{\eta-\Lambda},\qquad h=\tanh(\eta/2)/\eta
+$$
+
+have removable interior coincidences. As $t\to1$, $(h,n_+,n_-,f_+,f_-)\to(0,\alpha,\beta,\alpha,\beta)$; as $t\to0$, the last four limits swap. These limits, and each fixed number of $r$ derivatives, are uniform on compact signed-radius sets: differentiate $\eta/(\eta\pm\Lambda)$ with bounded $\Lambda$ and its derivatives. Thus $K_G=1+\sup\|\partial_r\widehat{\mathcal M}\|<\infty$ on $|r|\le r_{\rm loc}$, all angles and $t\in[0,1]$. No endpoint derivative in $t$ is used. Since $h$ decreases with $|\eta|$, put $\mu=1-2h(\eta_0)>0$ and $r_* =\min\{r_{\rm loc},\mu/(2K_G)\}$. Outside the local ratio interval, $\widehat{\mathcal M}\succeq\mu I/2$. Completing the hard square locally, with $K_T=1+\sup\|D^{-1}C\|$ over $0\le r\le r_*$, all angles and $|\eta|\le\eta_0$, gives $\widehat{\mathcal M}\succeq[r\rho^2+\eta^2]I/(96K_T^2)$. Taking $c_* =\min\{1/(96K_T^2),\mu/4\}$ proves (1131.2), including both infinite-ratio tails.
+
+Homogeneity restores all $x,y>0$. For Hermitian $D$, (1128.17) gives $q_{1/2,1/2}(D)=q_p(D)$, including scalar and imaginary coordinates, so both budgets follow. For the SAME full Hermitian contraction, the exact dual and its marginal-preserving Riesz assembly give
+
+$$
+Q_{p,\tau}(T)=\sum_j\tau_jq_p(T_{jj})-q_p(\bar T)+\sum_{j<k}q_{\tau_j,\tau_k}(T_{jk})
+\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}\le K(r).
+$$
+
+Only the nonnegative centering term was discarded. Proposition 1128.2 retains both partial traces of $H$, Hermitian traceless $S,D$, and arbitrary complex traceless $W$; the dimension-one reduced space is zero. Restoring $D$ by (1128.5) preserves $L,M$. In (1128.1) keep $C_\epsilon=\epsilon^2(S-D)/(1+\epsilon^2)$: the retained source/reference marginals remain $p,Q_\epsilon$, and BOTH original environment marginals are exactly $\tau+t(D+C_\epsilon)$. For $\epsilon=t^4$, (1128.4) gives the stated Hessian bound on the limiting actual ratio when $L>0$; the zero-cost paths are exact zero-loss, zero-residual products. Under $U=\operatorname{diag}(e^{i\phi},1)$, conjugate $p,H$ and replace $W$ by $e^{-i\phi}W$; return, cost and both original constraints are covariant. This proves (1131.1) for every phase. $\square$
+
+The physical Hessian, complex dual and transport are inherited from §1128; the weight and exact gap are §§1129–1130; the scalar weighted lemma and optimum are §1126 and XVIII Theorem 1079.2, with row/column antecedents XVII §§1041–1043 and §1128's correction. The additions are the reverse compact strip, all-orientation small-radius region and joint angular closure. This is a repo-derived analytic result, not an exhaustive literature-priority claim. An initial Codex derivation and separate conditional Pro review were followed by this serial independent Codex CLI audit using the Theory writing skill; the full endpoint identities and constants above discharge the review's qualifications. No Lean verification or additional reviewer consensus is claimed.
+
+The assertions are Hessian bounds with TWO original marginal constraints at each fixed faithful finite datum and tangent. There is no uniform finite-loss remainder over escaping data. General larger-radius orientations, the nonlinear universal $C(2)$ and $C(2)=6$ remain unresolved. A tiny exact replay of the angular lower bound is:
+```python
+from sympy import symbols, cancel, Rational
+q = symbols('q')
+assert cancel((4+20*q)/(3*(8+2*q))-Rational(1,6)-19*q/(6*(4+q))) == 0
+```
+
+## 追加锚（本行以下为增补区）
