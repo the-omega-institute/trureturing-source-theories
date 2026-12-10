@@ -1,0 +1,25 @@
+**Theorem 84.2 (Optimal local scalar count on a positive chart).** Fix every $k_j$ and a labelled reference with distinct pairs $(b_j,L_j)$, positive $\eta_j,\gamma_j,c_{ji}$, and distinct ordered poles. Then $D=\sum_j(4+2k_j)$ distinct symmetric shifts can be chosen in any open positive band to give a local analytic inverse for all canonical coordinates. On a sufficiently small compact full neighbourhood its deterministic norm error under absolute sample error $\epsilon$ is $\Theta(\epsilon)$. Fewer than $D$ smooth scalars cannot have a local Lipschitz inverse. No deterministic adaptive strategy with fewer than $D$ analytic physical scalar queries identifies every parameter in any open such chart, even with irregular query selection.
+
+*Proof.* At the reference use its length lattice only; a length variation has the literal derivative $dq=-2zq\,db$ without being constrained to that lattice. With
+
+$$
+ dL=d\eta\,z^2+d\gamma+\sum_i\left(\frac{dc_i\,z^2}{z^2+\lambda_i}
+       -\frac{c_i z^2\,d\lambda_i}{(z^2+\lambda_i)^2}\right),\qquad
+ dr=-\frac{4z\,dL}{(L-2z)^2},
+$$
+
+the top double pole of $d\psi=2z(r\,dq-q\,dr)/(r-q)^2$ vanishes exactly when
+
+$$
+ dr+2zr\,db=0,\qquad 2dL=db(L^2-4z^2).
+ \tag{84.7}
+$$
+
+Since $dL=O(z^2)$ and $L^2$ has leading term $\eta^2z^4$, this forces $db=0,dL=0$. At $x=-\lambda_i$, the double principal part of $dL$ is $c_i\lambda_i\,d\lambda_i$ and then the simple part is $-\lambda_i\,dc_i$. All load-coordinate differentials vanish. At a maximal exclusive divisor from Theorem 84.1, a vanishing response derivative thus kills every profile direction, and the remaining simple pole kills $da$. Peeling proves injectivity of the $D$-dimensional derivative.
+
+These derivative functions are analytic on any positive band. Their evaluation vectors span $\mathbb R^D$ there, since a linear relation annihilating all evaluations would vanish on the band. Choose $D$ independent, distinct evaluations and apply (84.4) and the inverse function theorem. Local fitting gives the Lipschitz noise upper bound. A short parameter segment and midpoint errors at these fixed readings give the matching linear lower bound. The derivative of a smooth observation map admitting a Lipschitz inverse must be injective, proving the fixed smooth lower count.
+
+For the deterministic adaptive claim, start with a connected analytic chart in the open parameter set. On a common-transcript chart the next query is fixed. Its restriction is either constant, or has a regular local level chart of dimension one less. Retain that chart and freeze its answer. After fewer than $D$ queries a positive-dimensional common-transcript chart remains. All named-vertex impedance queries, and the symmetric queries above, are analytic on a fixed positive realization chart by conormal reduction and positive inversion. Early stopping can be padded. This proves the deterministic assertion without a randomized dimension claim. $\square$
+
+Allowing $\eta$ to open from zero does not meet this derivative hypothesis. Section 85 treats that boundary separately; Theorem 84.1 itself has no positive-mass requirement.
+

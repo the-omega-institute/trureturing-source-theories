@@ -1,0 +1,13 @@
+## 84. Unknown parallel lengths and canonical passive loads
+
+This append extends §§82–83 at source pin `994c65af48c97001e1ddb5de5370c11f97109328`. It keeps their two known length-$\beta$ leads, unit outside masses and grounds, and total-current convention. Branch $j$ has two cables of the same unknown half-length $b_j>0$ and conductivity and density $a_j>0$. In addition to metric cables, this section permits ideal lumped conductance edges and finite lumped loads at the hidden hubs. After eliminating the load vertices with zero applied currents, the normalized hub load is
+
+$$
+ L_j(x)=\eta_jx+\gamma_j+\sum_{i=1}^{k_j}\frac{c_{ji}x}{x+\lambda_{ji}},
+ \qquad x=z^2,\quad \eta_j\ge0,\quad \gamma_j,c_{ji}>0,
+ \quad 0<\lambda_{j1}<\cdots<\lambda_{jk_j}.
+ \tag{84.1}
+$$
+
+The empty sum is allowed; a hub with $\eta_j=0$ obeys its Robin balance. A canonical load omits invisible modes, merges equal poles, and orders the remaining poles. Exact identification below allows arbitrary finite orders and zero hub mass. Derivative and collision assertions explicitly use fixed-order open charts with $\eta_j>0$.
+

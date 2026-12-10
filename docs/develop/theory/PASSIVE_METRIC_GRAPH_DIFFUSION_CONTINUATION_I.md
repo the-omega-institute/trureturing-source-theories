@@ -471,3 +471,173 @@ case included. Sources: the retained Codex proofs
 review `next-frontiers-dec10/heat-many-branches-review/audit.txt`.
 
 ## 追加锚（本行以下为增补区）
+
+## 84. Unknown parallel lengths and canonical passive loads
+
+This append extends §§82–83 at source pin `994c65af48c97001e1ddb5de5370c11f97109328`. It keeps their two known length-$\beta$ leads, unit outside masses and grounds, and total-current convention. Branch $j$ has two cables of the same unknown half-length $b_j>0$ and conductivity and density $a_j>0$. In addition to metric cables, this section permits ideal lumped conductance edges and finite lumped loads at the hidden hubs. After eliminating the load vertices with zero applied currents, the normalized hub load is
+
+$$
+ L_j(x)=\eta_jx+\gamma_j+\sum_{i=1}^{k_j}\frac{c_{ji}x}{x+\lambda_{ji}},
+ \qquad x=z^2,\quad \eta_j\ge0,\quad \gamma_j,c_{ji}>0,
+ \quad 0<\lambda_{j1}<\cdots<\lambda_{jk_j}.
+ \tag{84.1}
+$$
+
+The empty sum is allowed; a hub with $\eta_j=0$ obeys its Robin balance. A canonical load omits invisible modes, merges equal poles, and orders the remaining poles. Exact identification below allows arbitrary finite orders and zero hub mass. Derivative and collision assertions explicitly use fixed-order open charts with $\eta_j>0$.
+
+### 84.1. Physical realization and one symmetric scalar
+
+One realization of a summand has conductance $a c$, leaf mass $a c/\lambda$, and zero leaf ground; the hub has mass $a\eta$ and ground $a\gamma$. An explicit realization with strictly positive grounds uses a sufficiently small $\kappa>0$ and, for every leaf,
+
+$$
+ K_i=a(1+\kappa)c_i,\qquad
+ M_i=\frac{a(1+\kappa)^2c_i}{\lambda_i},\qquad
+ G_i=a\kappa(1+\kappa)c_i,\qquad
+ G_h=a\left(\gamma-\kappa\sum_i c_i\right)>0.
+ \tag{84.2}
+$$
+
+Indeed the leaf Schur term is $K_i-K_i^2/(M_i x+G_i+K_i)=a[\kappa c_i+c_i x/(x+\lambda_i)]$. These edges carry no distributed heat capacity. Replacing them by positive-density metric cables does not preserve this rational formula. More generally, a finite load with positive internal mass matrix $M$ and grounded stiffness $K>0$ has Schur load $\eta x+d-v^T(K+xM)^{-1}v$. Diagonalizing $M^{-1/2}KM^{-1/2}$ gives $\eta x+d-\sum R_i/(x+\lambda_i)$ with $R_i\ge0$. When its static effective ground is positive, this is (84.1), with $c_i=R_i/\lambda_i$ after omitting zero residues. This is a response representation, with no inference about an arbitrary hidden network's topology.
+
+The cable solution with endpoint temperatures $U,W$ is
+
+$$
+ u(t)=\frac{U\sinh(z(b-t))+W\sinh(zt)}{\sinh(zb)}.
+$$
+
+Its entering endpoint currents $(-a u'(0),a u'(b))$ give the conormal block $az\left(\begin{smallmatrix}\coth(bz)&-\operatorname{csch}(bz)\\-\operatorname{csch}(bz)&\coth(bz)\end{smallmatrix}\right)$. Put $F=z\coth(bz)$, $G=z\operatorname{csch}(bz)$, and $q=e^{-2bz}$. Eliminating one hub and its load gives $aFI-aG^2J/(L+2F)$ at the junctions. Its symmetric eigenvalue is $a\psi_{b,L}$, where
+
+$$
+ \psi_{b,L}=F-\frac{2G^2}{L+2F}
+ =z\frac{(L+2z)+(L-2z)q}{(L+2z)-(L-2z)q},\qquad L=L(z^2).
+ \tag{84.3}
+$$
+
+Its antisymmetric eigenvalue is $aF$. Zeros of $L-2z$ are removable in the physical formula. Since $F^2-G^2=z^2$ and $L>0$, the branch Schur matrix is positive.
+
+Write $P=1+z^2$, $E=z\coth(\beta z)$, $C=z\operatorname{csch}(\beta z)$, $V=P+E$, and $S=\sum_j a_j\psi_{b_j,L_j}$. Inject unit current simultaneously at both boundary tips and read the left tip temperature. This one scalar is
+
+$$
+ T_s=\left[V-\frac{C^2}{V+S}\right]^{-1},\qquad
+ S=\frac{C^2}{V-T_s^{-1}}-V,\qquad
+ \frac{\partial T_s}{\partial S}=-\frac{C^2T_s^2}{(V+S)^2}<0.
+ \tag{84.4}
+$$
+
+All physical inverse denominators are positive. Each finite set of readings is locally analytically equivalent to the corresponding $S$ values. The scalar counts below use this simultaneous-current experiment: if only individual impedance entries may be recorded, $T_s=Z_{p_Lp_L}+Z_{p_Rp_L}$ uses two entries.
+
+**Theorem 84.1 (Exact canonical fibre, including massless hubs).** The symmetric curve on any nonempty open positive band determines exactly the distinct pairs $(b,L)$ in any finite model (84.1), and the positive total $A_{b,L}=\sum_{j:(b_j,L_j)=(b,L)}a_j$ of each pair. No rational independence of the lengths is required. Near a labelled fixed-order reference with $g$ distinct pairs, its fibre is the local product of positive fixed-total weight simplices, of dimension $m-g$. Globally branch assignments and permutations remain.
+
+*Proof.* Set $K=\mathbb R(z)$ and $r_L=(L(z^2)+2z)/(L(z^2)-2z)$. It is nonzero and $r_L(0)=1$ because $\gamma>0$, whether or not $\eta=0$. Choose a rational basis of the span of the finitely many lengths in the two compared models and clear coordinate denominators. Thus $b=n_b\cdot\beta$ for integer vectors $n_b$ and rationally independent real numbers $\beta_i$. The functions $X_i=e^{-2\beta_i z}$ are algebraically independent over $K$: a cleared Laurent relation is a finite sum of distinct real exponentials with rational coefficients; extraction of its largest exponential and leading rational power as $z\to+\infty$ rules it out. Curve equality therefore becomes a rational identity in $K(X_1,\ldots,X_r)$, with
+
+$$
+ \psi_{b,L}=z+\frac{2zq}{r_L-q},\qquad q=X^{n_b}.
+$$
+
+Only after obtaining this rational identity, extend its coefficient field to $\mathbb C((z))$. We do not assert exponential independence over that larger field. Write $n_b=Nn_0$ on each primitive rational line, oriented so that its represented lengths have $N>0$. A unimodular Laurent-coordinate change makes $Y=X^{n_0}$ a coordinate. Among the currently represented exponents on this line take a largest $N$ and a load $L$ there. The denominator $Y^N-r_L$ has the simple formal root
+
+$$
+ \alpha=\zeta_N r_L^{1/N},\qquad r_L^{1/N}=1+O(z),
+$$
+
+where $\zeta_N$ is a primitive $N$th root of unity, including $\zeta_1=1$. A denominator on a different rational line cannot share $Y=\alpha$, because its transverse monomial remains nonconstant after this substitution. If $Y^M-r_H$ on the same line shares it, then $\alpha^M=r_H$. Constant terms give $\zeta_N^M=1$, hence $N\mid M$. Maximality gives $M=N$ and then $r_H=r_L$, so $H=L$ by $L=2z(r_L+1)/(r_L-1)$. This divisor is exclusive to this one pair. Its pole numerator $2zr_L$ is nonzero in the coefficient field.
+
+Subtract the two grouped $S$ curves. The simple pole at that exclusive divisor forces the corresponding total-weight difference to be zero. Remove the group and repeat over the remaining finite set. This proves linear independence of the distinct $\psi_{b,L}$ and the exact fibre assertion. The canonical representation of $L$ is unique: $\eta$ is the slope at infinity, $\gamma=L(0)$, and $c_i=-\operatorname{Res}_{x=-\lambda_i}L/\lambda_i$. Positivity prevents cancelled visible poles. Local separated assignments give the claimed simplices. $\square$
+
+The choice of a primitive root is necessary. For example, put
+
+$$
+ \begin{aligned}
+ L_1&=x+2+\frac{x}{x+2}=\frac{(x+1)(x+4)}{x+2},\\
+ L_2&=\frac x2+1+\frac{2x}{3(x+1)}+\frac{x}{2(x+2)}+\frac{4x}{3(x+4)}
+     =\frac{L_1}{2}+\frac{2x}{L_1}.
+ \end{aligned}
+ \tag{84.5}
+$$
+
+Both have positive decorations and $r_{L_2}=r_{L_1}^2$. With lengths $b,2b$, the denominators $Y-r_{L_1}$ and $Y^2-r_{L_2}$ share $Y=r_{L_1}$. The longer branch's divisor $Y=-r_{L_1}$ has constant term $-1$ and is exclusive. Pairwise disjointness of all divisors would be false.
+
+Canonical recovery does not recover actual capacity across unspecified load realizations. The same $L=x+2+x/(x+2)$, with hub mass one, has positive normalized tuples (hub ground, leaf conductance, leaf mass, leaf ground)
+
+$$
+ (3/2,3/2,9/8,3/4),\qquad (1,2,2,2).
+$$
+
+Their total lumped capacities are $17/8$ and $3$. If the zero-leaf-ground realization is fixed, capacity instead is
+
+$$
+ \mathcal E=4+2\beta+\sum_j a_j\left(2b_j+\eta_j+\sum_i c_{ji}/\lambda_{ji}\right).
+ \tag{84.6}
+$$
+
+It is constant on the weight-split fibres, as it is for any one fixed normalized realization per type, scaled by $a_j$. No invariance of observations at added satellite ports is claimed.
+
+**Theorem 84.2 (Optimal local scalar count on a positive chart).** Fix every $k_j$ and a labelled reference with distinct pairs $(b_j,L_j)$, positive $\eta_j,\gamma_j,c_{ji}$, and distinct ordered poles. Then $D=\sum_j(4+2k_j)$ distinct symmetric shifts can be chosen in any open positive band to give a local analytic inverse for all canonical coordinates. On a sufficiently small compact full neighbourhood its deterministic norm error under absolute sample error $\epsilon$ is $\Theta(\epsilon)$. Fewer than $D$ smooth scalars cannot have a local Lipschitz inverse. No deterministic adaptive strategy with fewer than $D$ analytic physical scalar queries identifies every parameter in any open such chart, even with irregular query selection.
+
+*Proof.* At the reference use its length lattice only; a length variation has the literal derivative $dq=-2zq\,db$ without being constrained to that lattice. With
+
+$$
+ dL=d\eta\,z^2+d\gamma+\sum_i\left(\frac{dc_i\,z^2}{z^2+\lambda_i}
+       -\frac{c_i z^2\,d\lambda_i}{(z^2+\lambda_i)^2}\right),\qquad
+ dr=-\frac{4z\,dL}{(L-2z)^2},
+$$
+
+the top double pole of $d\psi=2z(r\,dq-q\,dr)/(r-q)^2$ vanishes exactly when
+
+$$
+ dr+2zr\,db=0,\qquad 2dL=db(L^2-4z^2).
+ \tag{84.7}
+$$
+
+Since $dL=O(z^2)$ and $L^2$ has leading term $\eta^2z^4$, this forces $db=0,dL=0$. At $x=-\lambda_i$, the double principal part of $dL$ is $c_i\lambda_i\,d\lambda_i$ and then the simple part is $-\lambda_i\,dc_i$. All load-coordinate differentials vanish. At a maximal exclusive divisor from Theorem 84.1, a vanishing response derivative thus kills every profile direction, and the remaining simple pole kills $da$. Peeling proves injectivity of the $D$-dimensional derivative.
+
+These derivative functions are analytic on any positive band. Their evaluation vectors span $\mathbb R^D$ there, since a linear relation annihilating all evaluations would vanish on the band. Choose $D$ independent, distinct evaluations and apply (84.4) and the inverse function theorem. Local fitting gives the Lipschitz noise upper bound. A short parameter segment and midpoint errors at these fixed readings give the matching linear lower bound. The derivative of a smooth observation map admitting a Lipschitz inverse must be injective, proving the fixed smooth lower count.
+
+For the deterministic adaptive claim, start with a connected analytic chart in the open parameter set. On a common-transcript chart the next query is fixed. Its restriction is either constant, or has a regular local level chart of dimension one less. Retain that chart and freeze its answer. After fewer than $D$ queries a positive-dimensional common-transcript chart remains. All named-vertex impedance queries, and the symmetric queries above, are analytic on a fixed positive realization chart by conormal reduction and positive inversion. Early stopping can be padded. This proves the deterministic assertion without a randomized dimension claim. $\square$
+
+Allowing $\eta$ to open from zero does not meet this derivative hypothesis. Section 85 treats that boundary separately; Theorem 84.1 itself has no positive-mass requirement.
+
+**Theorem 84.3 (Sharp collided fixed-fibre modulus).** On a fixed-order positive chart as above, allow reference groups of identical pairs. Write $p_g=3+2k_g$ for each group's profile dimension, including length, and $\mathcal F_*$ for the reference fibre. At most $\sum_g(p_g+1)(p_g+2)/2$ distinct symmetric shifts in any open positive band give
+
+$$
+ \operatorname{dist}(\theta,\mathcal F_*)\le C\delta^{1/2}
+ \tag{84.8}
+$$
+
+near the reference, where $\delta$ is maximum raw discrepancy. Singleton groups give exponent one. If a group is collided, the exponent $1/2$ is sharp even for both complete boundary operators uniformly over all positive shifts, at exactly fixed total physical capacity in a fixed realization. On a specified one-sided contrast slice the minimax norm error is $\Theta(\sqrt\epsilon)$. The displayed sample count is an upper bound, not an optimal collision count.
+
+*Proof.* Write profile $t_j=t_g^*+\mu_g+h_j$, with $A_g=\sum_{j\in g}a_j$, $\sum a_jh_j=0$, and $C_g=\sum a_jh_jh_j^T\succeq0$. At finitely many shifts, Taylor expansion gives
+
+$$
+ S-S_* =\sum_g\left[u_g\psi_g+v_g\cdot\nabla\psi_g+\tfrac12\nabla^2\psi_g:C_g\right]+E,
+ \quad u_g=A_g-A_g^*,\quad v_g=A_g\mu_g,
+ \tag{84.9}
+$$
+
+where $|E|\le C\sum_g(|\mu_g|^2+|\mu_g|\operatorname{tr}C_g+\sum_{j\in g}a_j|h_j|^3)$. We prove the displayed linear curve has zero kernel for unrestricted $u_g,v_g$ and positive semidefinite $C_g$. At a maximal exclusive divisor, the third-pole coefficient of the second directional derivative is $4zr B[w]^2$, up to a common nonzero divisor-coordinate factor, with $B[w]=dr[w]+2zr\,db[w]$. Factor $C_g=\sum_n w_nw_n^T$. The highest pole forces $\sum_n B[w_n]^2=0$ in $\mathbb R(z)$. Although the chosen divisor can be complex, substitution $q=r$ leaves this real rational sum of squares. Evaluating at real $z$ outside its finitely many poles kills each summand. Equation (84.7) then kills every $w_n$, hence $C_g$. The double pole kills $v_g$, and the simple pole kills $u_g$. Peel all groups.
+
+The coefficient functions in (84.9) span a space of dimension at most the asserted count; choose that many or fewer evaluations injective on their span. On the compact cone slice $\sum_g(|u_g|+|v_g|+\operatorname{tr}C_g)=1$, the evaluated linear curve has positive minimum norm by its zero-kernel property. On a chart of profile radius $\rho$, the remainder is bounded by $C\rho\sum_g(|\mu_g|+\operatorname{tr}C_g)$. Use (84.4), shrink $\rho$, and absorb it to obtain
+
+$$
+ \sum_g\left(|A_g-A_g^*|+|\mu_g|+\operatorname{tr}C_g\right)\le C\delta.
+$$
+
+Reset each profile to $t_g^*$ and rescale weights by $A_g^*/A_g$. The distance moved is bounded by $C\sum_g(|A_g-A_g^*|+|\mu_g|+\sqrt{\operatorname{tr}C_g})$, proving (84.8). Singleton covariances vanish. Subtracting two positive semidefinite covariances would destroy this cone argument: the assertion is distance to the fixed fibre.
+
+For sharpness change only two collided hub coordinates to $\eta_j(s)=\eta^*+s\xi_j$, where $\sum a_j\xi_j=0$ and some $\xi_j\ne0$. Keep satellite data fixed. Actual capacity stays exactly fixed, and distance to $\mathcal F_*$ is comparable to $|s|$. With their common $F,G$ and $D=L^*(z^2)+2F$,
+
+$$
+ \sum_j\frac{a_j}{D+s\xi_jz^2}-\sum_j\frac{a_j}{D}
+ =s^2\sum_j\frac{a_j\xi_j^2z^4}{D^2(D+s\xi_jz^2)}.
+ \tag{84.10}
+$$
+
+Every denominator is bounded below by a constant times $1+z^2$, uniformly for small $s$, and $G\le1/b$. Thus the symmetric junction eigenvalue changes by $O(s^2)$ uniformly in $z>0$, and its antisymmetric eigenvalue is unchanged. The lead Schur formula $\Lambda_B=VI-C^2K_v^{-1}$ has $K_v\succeq VI$ and $\Lambda_B\succeq PI$. Since $C\le1/\beta$, two resolvent identities bound both boundary operator changes by $Cs^2$ at every positive shift. On $s\ge0$ small, any one fixed symmetric sample has derivative at least $cs$, by (84.10) and the negative derivative in (84.4); integration gives a square-root inverse. Its uniform-curve midpoint oracle gives the matching bounded-noise lower bound, including randomized adaptive boundary probing. An open collided neighbourhood still has the weight-split ambiguity and no vanishing labelled boundary-only risk. $\square$
+
+### 84.4. Provenance, overlap, and exact replay
+
+These are repository-derived ordinary analytic proofs. The total-current reduction and collision method extend §§82–83. Unknown-length local inverses and persistent root coincidences already occur in §§76.5 and 79 of the preceding volume in a different geometry; no claim of outside original priority is made. The additional assertions here concern this parallel placement and one symmetric boundary curve, including the maximal primitive-root argument for genuinely shared divisors and all $\eta\ge0$ with $\gamma>0$. The canonical finite-load spectral representation is a standard Schur/spectral construction. It does not identify an arbitrary load realization's topology or capacity.
+
+The input proof and a separate Codex audit were supplied on 11 December 2026; this publication independently reconstructed the decisive arguments and extended the formal root selection to $z=0$. These reviews belong to the same model family. The [exact replay](../../../replay/passive-length-84/check_exact.py) checks the cable ODE and current signs, physical Schur formula, positive realizations and capacity counterexample, shared divisor, top derivative poles, capacity-preserving contrast, and exact rank-eight and rank-sixteen Jacobians at actual shifts. Run `python3 -B replay/passive-length-84/check_exact.py` from this repository; SymPy 1.14 is sufficient. Its finite checks supplement the quantified written proof and assert no Lean/kernel or frozen certification. Original input bytes are retained with the replay for attribution and reproducibility.
+
+## 追加锚（本行以下为增补区）

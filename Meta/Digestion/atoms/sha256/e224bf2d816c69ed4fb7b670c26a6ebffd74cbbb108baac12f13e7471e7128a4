@@ -1,0 +1,46 @@
+**Theorem 84.1 (Exact canonical fibre, including massless hubs).** The symmetric curve on any nonempty open positive band determines exactly the distinct pairs $(b,L)$ in any finite model (84.1), and the positive total $A_{b,L}=\sum_{j:(b_j,L_j)=(b,L)}a_j$ of each pair. No rational independence of the lengths is required. Near a labelled fixed-order reference with $g$ distinct pairs, its fibre is the local product of positive fixed-total weight simplices, of dimension $m-g$. Globally branch assignments and permutations remain.
+
+*Proof.* Set $K=\mathbb R(z)$ and $r_L=(L(z^2)+2z)/(L(z^2)-2z)$. It is nonzero and $r_L(0)=1$ because $\gamma>0$, whether or not $\eta=0$. Choose a rational basis of the span of the finitely many lengths in the two compared models and clear coordinate denominators. Thus $b=n_b\cdot\beta$ for integer vectors $n_b$ and rationally independent real numbers $\beta_i$. The functions $X_i=e^{-2\beta_i z}$ are algebraically independent over $K$: a cleared Laurent relation is a finite sum of distinct real exponentials with rational coefficients; extraction of its largest exponential and leading rational power as $z\to+\infty$ rules it out. Curve equality therefore becomes a rational identity in $K(X_1,\ldots,X_r)$, with
+
+$$
+ \psi_{b,L}=z+\frac{2zq}{r_L-q},\qquad q=X^{n_b}.
+$$
+
+Only after obtaining this rational identity, extend its coefficient field to $\mathbb C((z))$. We do not assert exponential independence over that larger field. Write $n_b=Nn_0$ on each primitive rational line, oriented so that its represented lengths have $N>0$. A unimodular Laurent-coordinate change makes $Y=X^{n_0}$ a coordinate. Among the currently represented exponents on this line take a largest $N$ and a load $L$ there. The denominator $Y^N-r_L$ has the simple formal root
+
+$$
+ \alpha=\zeta_N r_L^{1/N},\qquad r_L^{1/N}=1+O(z),
+$$
+
+where $\zeta_N$ is a primitive $N$th root of unity, including $\zeta_1=1$. A denominator on a different rational line cannot share $Y=\alpha$, because its transverse monomial remains nonconstant after this substitution. If $Y^M-r_H$ on the same line shares it, then $\alpha^M=r_H$. Constant terms give $\zeta_N^M=1$, hence $N\mid M$. Maximality gives $M=N$ and then $r_H=r_L$, so $H=L$ by $L=2z(r_L+1)/(r_L-1)$. This divisor is exclusive to this one pair. Its pole numerator $2zr_L$ is nonzero in the coefficient field.
+
+Subtract the two grouped $S$ curves. The simple pole at that exclusive divisor forces the corresponding total-weight difference to be zero. Remove the group and repeat over the remaining finite set. This proves linear independence of the distinct $\psi_{b,L}$ and the exact fibre assertion. The canonical representation of $L$ is unique: $\eta$ is the slope at infinity, $\gamma=L(0)$, and $c_i=-\operatorname{Res}_{x=-\lambda_i}L/\lambda_i$. Positivity prevents cancelled visible poles. Local separated assignments give the claimed simplices. $\square$
+
+The choice of a primitive root is necessary. For example, put
+
+$$
+ \begin{aligned}
+ L_1&=x+2+\frac{x}{x+2}=\frac{(x+1)(x+4)}{x+2},\\
+ L_2&=\frac x2+1+\frac{2x}{3(x+1)}+\frac{x}{2(x+2)}+\frac{4x}{3(x+4)}
+     =\frac{L_1}{2}+\frac{2x}{L_1}.
+ \end{aligned}
+ \tag{84.5}
+$$
+
+Both have positive decorations and $r_{L_2}=r_{L_1}^2$. With lengths $b,2b$, the denominators $Y-r_{L_1}$ and $Y^2-r_{L_2}$ share $Y=r_{L_1}$. The longer branch's divisor $Y=-r_{L_1}$ has constant term $-1$ and is exclusive. Pairwise disjointness of all divisors would be false.
+
+Canonical recovery does not recover actual capacity across unspecified load realizations. The same $L=x+2+x/(x+2)$, with hub mass one, has positive normalized tuples (hub ground, leaf conductance, leaf mass, leaf ground)
+
+$$
+ (3/2,3/2,9/8,3/4),\qquad (1,2,2,2).
+$$
+
+Their total lumped capacities are $17/8$ and $3$. If the zero-leaf-ground realization is fixed, capacity instead is
+
+$$
+ \mathcal E=4+2\beta+\sum_j a_j\left(2b_j+\eta_j+\sum_i c_{ji}/\lambda_{ji}\right).
+ \tag{84.6}
+$$
+
+It is constant on the weight-split fibres, as it is for any one fixed normalized realization per type, scaled by $a_j$. No invariance of observations at added satellite ports is claimed.
+

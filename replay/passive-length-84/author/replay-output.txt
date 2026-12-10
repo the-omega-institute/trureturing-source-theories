@@ -1,0 +1,17 @@
+Theory pin: 994c65af48c97001e1ddb5de5370c11f97109328
+Pinned section 83 SHA256: 42bc86fe06ba5e4eb19ea19dc65bb5142dd474662f7757639bb3ed108a619258
+SymPy: 1.14.0
+PASS: physical Schur complement and cancelled conormal formula
+PASS: cable ODE and both physical endpoint-current signs
+PASS: symmetric current (1,1) deembedding and derivative sign
+PASS: exact positive full physical matrix and simultaneous-tip response 142602961/1026893619
+PASS: zero-ground and strictly positive-ground lump realizations
+PASS: same load with normalized lumped capacity 17/8 or 3
+PASS: r_long=r_short^2; shared Y=r_short; exclusive primitive Y=-r_short
+short canonical load: x + x/(x + 2) + 2
+long canonical load: x/2 + x/(2*x + 4) + 4*x/(3*(x + 4)) + 2*x/(3*(x + 1)) + 1
+PASS: top double/triple poles and 2 dl = db (l^2-4z^2)
+PASS: two affine branches, lengths log(2),2 log(2) exact Jacobian rank 8 determinant sign -1 numerator/denominator digits 138 158 rational SHA256 0dfaa550b1a27931c52195af95e381e8391db1faa3bd6c86dd0ac84eeed60b12
+PASS: decorated shared-divisor example exact Jacobian rank 16 determinant sign -1 numerator/denominator digits 295 430 rational SHA256 77b5bae82577a7076d0315dd88bf768269c8755581271e77f5670b913390a870
+PASS: exactly capacity-preserving collided eta contrast; quadratic coefficient 30 x^2/D^3
+ALL EXACT CHECKS PASSED
