@@ -1,0 +1,9 @@
+## 483. Exact relaxed Gibbs negativity after the scalar charged profiles, and a complementary-loop cut
+
+This append continues §482 at immutable Theory pin
+f488576b6892ac45b47d90e82a8ba20a05af94d5. Keep ordinary trace,
+natural logarithms, occupation order $00,01,10,11$, target-first
+transitions, and the literal jumps $J_w=e\otimes I,\ J_c=Z\otimes e$.
+The exponent is $3$, actual root odds are $(2,16)$, actual fields
+are $(3\log2,12\log2)$, and the common cap is $12\log2$.
+

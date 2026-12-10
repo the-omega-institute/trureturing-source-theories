@@ -4128,3 +4128,195 @@ mathematical proof with exact replay, with no Lean/kernel or official
 acceptance claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 483. Exact relaxed Gibbs negativity after the scalar charged profiles, and a complementary-loop cut
+
+This append continues §482 at immutable Theory pin
+f488576b6892ac45b47d90e82a8ba20a05af94d5. Keep ordinary trace,
+natural logarithms, occupation order $00,01,10,11$, target-first
+transitions, and the literal jumps $J_w=e\otimes I,\ J_c=Z\otimes e$.
+The exponent is $3$, actual root odds are $(2,16)$, actual fields
+are $(3\log2,12\log2)$, and the common cap is $12\log2$.
+
+**Proposition 483.1 (a precisely scoped surviving table).** Let
+$\mathcal R$ impose nonnegativity, IV.255's eight balances and ten
+shared budgets, all twelve IV.268 rows, IV.271's twenty-eight projected
+common-occupation inequalities, and the entire IV.275.1 pairwise
+phase-blind family. On every two-element target set also impose
+$$
+ 1+q^2\le D_w+D_c\le F(q),\qquad q=|h_w|+|h_c|\le1,
+ \tag{483.1}
+$$
+where $F$ is (482.2), together with all four refined mixed directions
+(482.6). Finally impose every individual loop bound
+$V^a_{ii}\le q_i^a(1-q_i^a)$, the separate trace-zero loop polygons,
+and all relabelled IV.277 inequalities with their published constant
+$288$. This specifies scalar lower profiles; it does not include the
+full inherited weighted fixed-charge profiles discussed below.
+
+Put $N=20000000000000$. The following integer tables, divided by $N$,
+belong to $\mathcal R$:
+$$
+ NW=\begin{pmatrix}
+224811&0&0&18\\
+19999999029806&6844&0&738518\\
+520552&217986&6581564695&1428756\\
+2&2&19986834703316&6581564694
+\end{pmatrix},\qquad
+ NC=\begin{pmatrix}
+4904732171&746086&136480&320862\\
+0&4767805265&0&1144210\\
+19990189331460&6597595508&1605570608&1795336\\
+770&19983864903666&0&8065917578
+\end{pmatrix}.
+ \tag{483.2}
+$$
+At the exact Gibbs roots $x=(2,1,1/8,1/16)$, their formal
+density-normalized original deficit is
+$$
+ \Delta_{\rm rel}
+ =-\frac{2243020680190223}{104740952160000000000000}
+ <-\frac1{50000000}.
+ \tag{483.3}
+$$
+
+**Exact certificate.** Derive $q_i^a=\sum_jV^a_{ij}$. For each
+two-element set $A$, compute crossing sums $S_a^+,S_a^-$,
+$D_a=S_a^++S_a^-$, and $h_a=\sum_{i\in A}q_i^a-1$.
+Balances give $S_a^+-S_a^-=2h_a$; hence (483.1) proves every
+refined mixed direction. Four cuts use $F(q)=3-q^2$.
+The other two have $q=1218343693/2500000000000$: for
+$r=4+2q^2-D_w-D_c$, exact arithmetic gives $r\ge0$ and
+$r^2-12q^2\ge0$, proving the other branch without rounding.
+
+The following minima or lower bounds are exact:
+
+| Checked class | Count | Certificate |
+| --- | ---: | --- |
+| IV.271 and IV.275 selected affine rows, raw and shifted | 221 each | minimum slack $10646479/16128000000000000$ |
+| Entire IV.275.1 family, both ordered modes | 12 | each slack at least $1/10^{12}$ |
+| Lower total-charge profiles | 6 | minimum slack $118862941324959/(4\cdot10^{26})$ |
+| Individual loop/occupation bounds | 8 | minimum slack $78284130123951/10^{26}$ |
+| Actual IV.277 inequalities with constant 288 | 96 | minimum slack $1386197295918278677839/10^{26}$ |
+
+Here is a self-contained arithmetic procedure for the radical checks.
+For nonnegative rational $u,v$, the predicate
+$\sqrt u-\sqrt v\le r$ is decided as follows:
+if $r\ge0$, put $d=u-v-r^2$ and accept exactly when
+$d\le0$, or $r>0$ and $d^2\le4r^2v$.
+If $r<0$, put $d=v-u-r^2$ and accept exactly when
+$d\ge0$ and $d^2\ge4r^2u$.
+For each IV.275.1 row take
+$$
+ u=4V^a_{ij}V^a_{ji},\quad v=4V^b_{ii}V^b_{jj},\quad
+ r=1-10^{-12}-V^a_{ij}-V^a_{ji}
+ -(q_i^b-q_j^b)^2-V^b_{ii}-V^b_{jj}.
+$$
+All twelve predicates accept. This retains both directed roots.
+Every rational IV.271 tangent/scale row follows; IV.272 shifts add
+only the exact mode totals two. The remaining polynomial conditions
+are direct rational substitutions. For each separate polygon, enclose
+$\sqrt y$ between $n/2^{128}$ and $(n+1)/2^{128}$, where
+$n=\lfloor\sqrt{\lfloor2^{256}y\rfloor}\rfloor$; the sum of
+the other three lower endpoints is at least the selected upper endpoint.
+All eight polygons pass. Every transition is less than one, so
+IV.276's saturation implications have false antecedents.
+
+For completeness set $m_i=x_i^3,\ T=\sum_i m_i=36873/4096$,
+$a_i=q_i^w,\ b_i=q_i^c$,
+$a^0=(0,1,0,1)$, and $b^0=(0,0,1,1)$. The actual deficit is
+evaluated formally on the table by
+$$
+ T\Delta_{\rm rel}=E_2(W)+E_{16}(C)
+ -\frac{765}{1456}\sum_i m_i(a_i-a_i^0)
+ -\frac{765}{364}\sum_i m_i(b_i-b_i^0),
+ \quad
+ E_t(V)=\sum_{ij}\frac9{4(1+t^3)}
+       (tx_i-x_j)^2(tx_i+x_j)V_{ij}.
+ \tag{483.4}
+$$
+These are exactly (482.12)'s positive-generator costs, with both
+physical rates and mixed powers. IV.255's intrinsic entropy is
+$(12399/4096)\log2$, so its contribution is exactly
+$3161745/5963776$. Substitution gives
+$T\Delta_{\rm rel}=-6729062040570669/34905128960000000000000$.
+Division by $T>0$ proves (483.3). $\square$
+
+**Proposition 483.2 (complementary-loop physical certificate).**
+For every common complex physical frame and complementary pairs
+$\{i,j\}\mid\{k,l\}$, the following necessary inequality holds:
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2+(q_i^b-q_j^b)^2+
+ \max\!\left\{
+  (\sqrt{V^b_{ii}}-\sqrt{V^b_{jj}})^2,
+  (\sqrt{V^b_{kk}}-\sqrt{V^b_{ll}})^2
+ \right\}\le1.
+ \tag{483.5}
+$$
+Indeed, $z_r^b=\langle\psi_r,J_b\psi_r\rangle$ satisfy
+$\sum_r z_r^b=\operatorname{Tr}J_b=0$, so the two complementary
+loop sums have equal modulus. Both differences of magnitudes are
+bounded by this modulus. Substitution in the physical IV.270.3
+proves (483.5), with the cold parity sign intact and no real-frame
+assumption.
+
+For every real $t$ and $s>0$, tangent and Young inequalities give
+$$
+ V^a_{ij}+V^a_{ji}+2t(q_i^b-q_j^b)
+ +(1-s)V^b_{kk}+(1-s^{-1})V^b_{ll}\le1+t^2.
+ \tag{483.6}
+$$
+For $a=w,b=c,(i,j,k,l)=(0,1,2,3),t=0,s=2$, this reads
+$$
+ W_{01}+W_{10}-C_{22}+\tfrac12C_{33}\le1.
+ \tag{483.7}
+$$
+Table (483.2) exceeds its physical bound by exactly
+$$
+ \frac{2426417987}{20000000000000}>\frac1{10000}.
+ \tag{483.8}
+$$
+Thus (483.7) strictly strengthens $\mathcal R$. The nonlinear
+(483.5) also has excess greater than $1/10000$. These are explicit
+separation margins, without an assertion of a positive physical
+full-deficit margin. $\square$
+
+**Inherited weighted boundary and attribution.** The Spin(6)
+fixed-charge reduction underlying Reference and Control §32B,
+Theorem 32.4 already gives, for nonnegative weights $\eta_w,\eta_c$,
+$$
+ \eta_wD_w+\eta_cD_c\ge
+ \min_{\substack{X_w+X_c=1,\ X_j\ge0\\
+                  \sum_j h_j^2/X_j\le1}}
+ \sum_j\eta_j(X_j+h_j^2/X_j).
+ \tag{483.9}
+$$
+The zero conventions are inherited. At weights $(1/2,1)$, if
+$h_c^2\ge1/2$, this implies $D_w/2+D_c\ge1+h_c^2$:
+writing $X_w=u$, subtracting the bound from the minimized
+expression gives
+$$
+ u\!\left(-\tfrac12+\frac{h_c^2}{1-u}\right)
+       +\frac{h_w^2}{2u}\ge0.
+$$
+On $A=\{0,1\}$, table (483.2) violates this inherited consequence
+by $3692635298776996369/10^{26}$. It therefore survives the
+specified total-charge profiles, but not the full inherited weighted
+family. No claim that (483.7) is its first available physical
+separator is made.
+
+IV.275 supplies the earlier negative Gibbs table; IV.276–277 and
+IX.482 already exclude that older family. The present exact table
+proves negativity persists for precisely $\mathcal R$; the elementary
+complementary-loop deduction supplies another explicit coupling cut.
+The prior lower profiles and all-exponent $2+2$ closure retain their
+attribution. Jinsong Wu retains attribution for the original model,
+functional, sharp one-mode theorem and Conjecture 3.14. This
+nonphysical table decides neither the actual Gibbs-spectrum orbit
+nor general four-level positivity nor the original conjecture.
+The author exact replay and an independent rational replay both
+completed successfully; the independent audit additionally used the
+published constant 288 and exposed (483.9)'s scope boundary.
+This is ordinary mathematical proof with exact arithmetic.
+
+## 追加锚（本行以下为增补区）

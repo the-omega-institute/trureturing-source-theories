@@ -1,0 +1,39 @@
+**Proposition 483.2 (complementary-loop physical certificate).**
+For every common complex physical frame and complementary pairs
+$\{i,j\}\mid\{k,l\}$, the following necessary inequality holds:
+$$
+ (\sqrt{V^a_{ij}}+\sqrt{V^a_{ji}})^2+(q_i^b-q_j^b)^2+
+ \max\!\left\{
+  (\sqrt{V^b_{ii}}-\sqrt{V^b_{jj}})^2,
+  (\sqrt{V^b_{kk}}-\sqrt{V^b_{ll}})^2
+ \right\}\le1.
+ \tag{483.5}
+$$
+Indeed, $z_r^b=\langle\psi_r,J_b\psi_r\rangle$ satisfy
+$\sum_r z_r^b=\operatorname{Tr}J_b=0$, so the two complementary
+loop sums have equal modulus. Both differences of magnitudes are
+bounded by this modulus. Substitution in the physical IV.270.3
+proves (483.5), with the cold parity sign intact and no real-frame
+assumption.
+
+For every real $t$ and $s>0$, tangent and Young inequalities give
+$$
+ V^a_{ij}+V^a_{ji}+2t(q_i^b-q_j^b)
+ +(1-s)V^b_{kk}+(1-s^{-1})V^b_{ll}\le1+t^2.
+ \tag{483.6}
+$$
+For $a=w,b=c,(i,j,k,l)=(0,1,2,3),t=0,s=2$, this reads
+$$
+ W_{01}+W_{10}-C_{22}+\tfrac12C_{33}\le1.
+ \tag{483.7}
+$$
+Table (483.2) exceeds its physical bound by exactly
+$$
+ \frac{2426417987}{20000000000000}>\frac1{10000}.
+ \tag{483.8}
+$$
+Thus (483.7) strictly strengthens $\mathcal R$. The nonlinear
+(483.5) also has excess greater than $1/10000$. These are explicit
+separation margins, without an assertion of a positive physical
+full-deficit margin. $\square$
+
