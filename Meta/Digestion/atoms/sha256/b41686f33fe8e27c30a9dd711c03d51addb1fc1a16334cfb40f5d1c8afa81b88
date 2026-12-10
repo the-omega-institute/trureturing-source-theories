@@ -1,0 +1,64 @@
+**Theorem 83.1 (Full boundary fibre and supplementary self information).**
+The entire boundary DtN, equivalently boundary impedance, determines
+exactly the distinct pairs $(\eta_g,\gamma_g)$ and their positive
+totals $A_g=\sum_{j\in g}a_j$. Globally the fibre consists of all
+assignments of the named branches onto those profiles with those totals.
+Near a reference with $G_0$ distinct profiles it is the local part of a
+product of positive fixed-total simplices of dimension $m-G_0$.
+Every off-diagonal named-vertex impedance and every self impedance
+outside $H$ is constant on this local fibre. Exactly $m_g-1$ distinct
+hidden self labels per group recover its weights; each chosen label
+needs only one sample at any positive shift. Fewer labels cannot suffice
+even with deterministic adaptive access and complete curves at the
+queried labels. Under an independent smooth interior prior on the
+simplices, any measurable privately randomized rule has probability zero
+of exact recovery on the event that some group has two unread labels.
+The entire fibre preserves the actual total heat capacity
+
+\[
+4+2\beta+2b\sum_g A_g+\sum_g A_g\eta_g.
+\]
+
+*Proof.* Exact cable elimination gives, with $J$ the two-by-two
+all-ones matrix,
+
+\[
+K_v=(P+AF+\ell)I-G^2RJ,\qquad
+\Lambda_B=V_0I-c^2K_v^{-1}.
+\tag{83.1}
+\]
+
+For boundary self and cross $Y,C$, write $T_a=Y-C,T_s=Y+C$. Then
+
+\[
+D_\alpha=\frac{c^2}{V_0-1/T_\alpha},\quad
+A=\frac{D_a-P-\ell}{F},\quad
+R=\frac{D_a-D_s}{2G^2}.
+\tag{83.2}
+\]
+
+The infinitely many poles of $F$ prove its transcendence over
+$\mathbb R(z)$. Partial fractions in $X=2F$, treated as an
+indeterminate over that field, recover exactly the distinct linear
+poles $X+\eta_gz^2+\gamma_g$ and positive residues $A_g$.
+Conversely these determine (83.1). If $Z_R$ is the inverse after
+eliminating the hidden atoms and $e$ sums the two junction coordinates,
+block inversion gives
+
+\[
+Z_{h_j,R}=\frac G{d_j}e^TZ_R,\quad
+Z_{h_i,h_j}=\frac{G^2}{d_id_j}e^TZ_Re\ (i\ne j),\quad
+Z_{h_j,h_j}=\frac1{a_jd_j}+\left(\frac G{d_j}\right)^2e^TZ_Re.
+\tag{83.3}
+\]
+
+Only the indicated hidden self term depends on an individual weight on
+the fibre. Two unread weights in a group can exchange a small positive
+amount without changing a transcript. For the randomized claim fix the
+seed and an ordered list of self labels. All replies and the replayed
+estimate depend only on its read coordinates. If two coordinates in a
+group remain unread, Fubini on the remaining simplex section makes exact
+agreement null. There are finitely many such lists at finite budget;
+integrate over the independent seed. The capacity formula follows from
+the cable integrals and atomic masses. □
+

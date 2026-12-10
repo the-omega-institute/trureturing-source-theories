@@ -1,0 +1,73 @@
+**Theorem 83.2 (Exactly $3m$ raw scalars, including measurable adaptation).**
+Any two distinct positive shifts $z_1,z_2$ give a global labelled
+analytic inverse from the $3m$ scalars
+
+\[
+Y(z_1),\ C(z_1),\ C(z_2),\qquad
+Z_{h_jp_L}(z_1),\ Z_{h_jp_L}(z_2),\ Z_{h_jh_j}(z_1)\quad(j<m).
+\tag{83.4}
+\]
+
+The inverse is locally Lipschitz at every positive point, including all
+collisions. No deterministic adaptive rule with fewer scalars identifies
+every point of any open positive neighborhood, even without regularity
+of its query-selection rule. More strongly, for every Borel adaptive
+rule and estimator with fewer than $3m$ reads and a standard Borel
+private seed, any absolutely continuous parameter prior independent of
+that seed gives zero
+probability of exact recovery. Thus $3m$ is sharp also for measurable
+randomized exact recovery on the full open class.
+
+*Proof.* The three boundary reads give $A,R_1,R_2$: with $A$ known,
+one new cross gives $T_s=T_a+2C$. Set
+
+\[
+W_i=\frac{c_i}{V_{0,i}D_{s,i}-c_i^2},\qquad
+Q_i=\frac{2V_{0,i}}{V_{0,i}D_{s,i}-c_i^2}.
+\]
+
+For $j<m$, (83.3) gives
+
+\[
+d_{j,i}=\frac{G_iW_i}{Z_{h_jp_L}(z_i)},\qquad
+a_j=\left\{d_{j,1}\left[Z_{h_jh_j}(z_1)
+-\left(\frac{G_1}{d_{j,1}}\right)^2Q_1\right]\right\}^{-1}.
+\]
+
+Recover $a_m=A-\sum_{j<m}a_j$ and
+
+\[
+d_{m,i}=\frac{a_m}{R_i-\sum_{j<m}a_j/d_{j,i}},
+\]
+
+then solve $\eta_jz_i^2+\gamma_j=d_{j,i}-2F_i$. Every denominator is
+positive at physical data and the final determinant is $z_1^2-z_2^2\ne0$.
+
+For the deterministic lower bound, restrict successively to connected
+analytic charts having one common transcript. The next query is fixed
+there. Its scalar is either constant or admits a local regular level
+chart, reducing dimension by at most one. Fewer than $3m$ levels leave
+distinct positive parameters with the same transcript.
+
+For randomness one needs more than the existence of these aliases.
+Fix the seed. Initially the parameter law has a coordinate density.
+Inductively condition on the history and an auxiliary countable chart
+label. On each connected analytic chart the next fixed scalar is either
+constant, retaining its coordinate density and dimension, or nonconstant.
+In the latter case its critical set is analytic and null; scalar coarea
+disintegrates the density into densities on regular analytic levels,
+of dimension one less. This construction is measurable for arbitrary
+Borel-selected shifts: treat the frozen shifts and answer values as
+independent parameters in a countable implicit-function chart cover,
+with a Borel partition of overlaps. In a pivot coordinate the fibre
+integration weight is $1/|\partial_i f|$, jointly Borel in those
+parameters. Constancy on a connected chart is the countable condition
+that all first derivatives vanish at its rational coordinate points.
+Retain constant components rather than dividing by their zero
+Jacobians. These observations give the induction also when posterior
+components have different dimensions or atomic next-answer laws.
+After $n<3m$ reads every posterior component has positive dimension
+and a coordinate density. It assigns zero mass to the single estimate
+fixed by the history. Pad stopping rules with ignored reads, then
+integrate over the independent seed. □
+

@@ -1,0 +1,30 @@
+## 83. Arbitrarily many hidden parallel heat paths
+
+Fix $m\ge2$, positive known lengths $b,\beta$, and named vertices
+
+\[
+B=\{p_L,p_R\},\qquad V=\{v_L,v_R\},\qquad H=\{h_1,\ldots,h_m\}.
+\]
+
+The leads $p_Lv_L,p_Rv_R$ have length $\beta$ and conductivity and
+density one. The two length-$b$ edges of each path $v_Lh_jv_R$ both
+have conductivity and density $a_j>0$. The four outside atoms have
+known mass and ground one; the hidden atom has mass $a_j\eta_j$ and
+ground $a_j\gamma_j$, where all $3m$ parameters are independent and
+positive. The raw scalar $Z_{ij}(z)$ is temperature at named vertex
+$i$ per unit total current at named vertex $j$, at Laplace shift
+$z^2>0$, with zero initial state and zero unused currents. Ports in
+this section are these named vertices.
+
+Put
+
+\[
+F=z\coth(bz),\quad G=z\operatorname{csch}(bz),\quad
+\ell=z\coth(\beta z),\quad c=z\operatorname{csch}(\beta z),\quad
+P=1+z^2,\quad V_0=P+\ell,
+\]
+\[
+A=\sum_j a_j,\qquad d_j=2F+\eta_jz^2+\gamma_j,\qquad
+R=\sum_j\frac{a_j}{d_j}.
+\]
+
