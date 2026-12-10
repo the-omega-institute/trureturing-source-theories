@@ -1,0 +1,39 @@
+**Corollary 482.2 (all mixed directions).** Independently for
+$\varepsilon_w,\varepsilon_c\in\{+1,-1\}$,
+$$
+ S_w^{\varepsilon_w}+S_c^{\varepsilon_c}
+ \le\frac{F(q)}2+\varepsilon_wh_w+\varepsilon_ch_c\le2.
+ \tag{482.6}
+$$
+The same upper-profile attainer realizes the first bound in all four
+directions at every charge pair. The difference $4-2q-F(q)$ is
+$2q(\sqrt3-1-q)$ on the first branch and $(1-q)^2$ on the second;
+it is positive for $0<q<1$. Combining this with
+$\varepsilon_wh_w+\varepsilon_ch_c\le q$ proves all
+four inequalities
+$$
+ S_w^++S_c^+\le2,\quad S_w^++S_c^-\le2,\quad
+ S_w^-+S_c^+\le2,\quad S_w^-+S_c^-\le2
+ \tag{482.7}
+$$
+hold, strictly in the interior $0<q<1$. The constant is sharp:
+the parity projections attain it at $q=0$.
+
+For any common complex eigenframe let
+$W^j_{ik}=|\langle\psi_i,J_j\psi_k\rangle|^2$, target first.
+For every two-element target set $A$, apply (482.7) to
+$P_A=\sum_{i\in A}|\psi_i\rangle\langle\psi_i|$, using
+$S_j^+(A)=\sum_{i\in A,k\notin A}W^j_{ik}$ and
+$S_j^-(A)=\sum_{i\in A,k\notin A}W^j_{ki}$.
+Thus all mixed directions hold on all six cuts; complementing
+$A$ reverses both signs. This imposes no two-block restriction.
+It also refines the older IV.267–268 bound to
+$$
+ 2S_w^++D_c\le F(q)+2h_w\le4.
+ \tag{482.8}
+$$
+On IV.268.3's sharp-slope family,
+$h_w=1-2p$, $h_c=0$ and $D_{\rm cut}=3-h_w^2$ near $p=0$,
+so its old left side is exactly $4-4p^2$. The new profile preserves
+the old sharp linear slope and resolves its quadratic slack.
+

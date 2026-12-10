@@ -1,0 +1,74 @@
+**Theorem 482.1 (sharp upper profile at both prescribed charges).**
+The charge domain is precisely $q\le1$, and
+$$
+ D_{\rm cut}\le F(q):=
+ \begin{cases}
+ 4+2q^2-2\sqrt3\,q,&0\le q\le1/\sqrt3,\\
+ 3-q^2,&1/\sqrt3\le q\le1.
+ \end{cases}
+ \tag{482.2}
+$$
+For every prescribed real pair $(h_w,h_c)$ in that diamond there
+is a physical rank-two projection attaining (482.2). There is no
+reality, parity, temperature or two-block hypothesis.
+
+**Proof.** In row order $(00,11)\mid(01,10)$ write
+$$
+ H=2P-I=
+ \begin{pmatrix}uI+A&B\\ B^*&-uI+C\end{pmatrix},
+ \qquad A=A^*,\ C=C^*,\quad \operatorname{Tr}A=\operatorname{Tr}C=0.
+$$
+The diagonal equations of $H^2=I$ give $A^2=C^2=v^2I$,
+$v\ge0$, and compression gives $|u|+v\le1$. If
+$a_z=A_{00}$ and $c_z=C_{00}$, then
+$$
+ h_w=(a_z+c_z)/2,\quad h_c=(a_z-c_z)/2,\quad
+ q=\max(|a_z|,|c_z|)\le v\le1.
+$$
+The literal signed expansion in IV.267.3, equivalently direct
+multiplication by $\sum_j(K_{J_j}+K_{J_j^*})$, gives
+$$
+ \begin{aligned}
+ D_{\rm cut}&=2+2u^2-\operatorname{Re}\det B,\\
+ BB^*&=(1-u^2-v^2)I-2uA,\\
+ |\det B|&=\sqrt{(1-u^2-v^2)^2-4u^2v^2}.
+ \end{aligned}
+ \tag{482.3}
+$$
+Here $K_J(Y)=\{J^*J,Y\}/2-J^*YJ$. The determinant squared
+decreases with $v^2$ on the admissible interval, since its derivative
+is $-2(1+u^2-v^2)\le0$. Thus
+$$
+ D_{\rm cut}\le2+2u^2+
+ \sqrt{(1-u^2-q^2)^2-4u^2q^2},\qquad
+ 0\le u^2\le(1-q)^2.
+ \tag{482.4}
+$$
+With $z=1+q^2-u^2$ this is
+$4+2q^2-2z+\sqrt{z^2-4q^2}$ on $2q\le z\le1+q^2$.
+For $q>0$ its derivative in $z$ is
+$-2+z/\sqrt{z^2-4q^2}$, so the maximum is at
+$z=4q/\sqrt3$ when $q\le1/\sqrt3$, and at $z=1+q^2$
+otherwise. At $q=0$ the bound is $3+u^2\le4$.
+This proves (482.2).
+
+For attainment choose $u\ge0$ with
+$u^2=1+q^2-4q/\sqrt3$ on the first branch and $u=0$ on
+the second. Put
+$$
+ E=uI+qZ,\qquad
+ B=\operatorname{diag}\!\left(
+ \sqrt{1-(u+q)^2},-\sqrt{1-(u-q)^2}\right),\qquad
+ H=\begin{pmatrix}E&B\\B^*&-E\end{pmatrix}.
+ \tag{482.5}
+$$
+One has $u+q\le1$, so the roots are real; $H^2=I$,
+$\operatorname{Tr}H=0$ and $\det B\le0$ give equality.
+Independently conjugate the even and odd row planes by
+$U_e,U_o\in SU(2)$. The traceless diagonal blocks still have
+radius $q$, while their $00$ entries can be chosen as
+$h_w+h_c$ and $h_w-h_c$, respectively. Both lie in $[-q,q]$.
+The cross block becomes $U_eBU_o^*$, preserving its determinant
+and hence $D_{\rm cut}$. Therefore $P=(I+H)/2$ attains the bound
+at every prescribed pair, including $q=0,1$. $\square$
+

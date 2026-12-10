@@ -1,0 +1,83 @@
+**Corollary 482.4 (quadratic separation at the Gibbs spectrum).**
+The negative relaxed Gibbs-spectrum witness of IV.275.1 is excluded
+by the upper branch of (482.2) with exact gap $529/160000$.
+More generally, keep the affine tables of (275.2), with
+$t=1/8+z/2$, for $1/12\le z<1/4$. The same physical cut excludes
+each such table.
+
+*Proof.* For $A=\{0,2\}$ the row sums and crossed entries give
+$$
+\begin{gathered}
+h_w=z-1,\qquad h_c=1/8-3z/2,\qquad
+D_w=2-2z,\qquad D_c=z+1/4,\\
+q=7/8+z/2,\qquad
+D_w+D_c=9/4-z=4-2q.
+\end{gathered}
+\tag{482.16}
+$$
+Here $q>1/\sqrt3$. The difference between the displayed cut mass
+and its physical upper bound is
+$$
+(D_w+D_c)-(3-q^2)=(1-q)^2=(1-4z)^2/64.
+\tag{482.17}
+$$
+At the original $z=27/200$, this equals $529/160000$.
+The true Gibbs-spectrum constants cancel against their diagonal Gibbs
+values. With roots $(2,1,1/8,1/16)$, the Gibbs empty occupation vectors
+in this order are $(0,1,0,1)$ and $(0,0,1,1)$. Subtract their row-field
+changes from the directed energy and divide by cubic mass
+$36873/4096$. The relaxed score in this family is
+$(1014343z-188416)/3491365072$, giving the value in IV.275.3 at
+$z=27/200$. The separation uses the quadratic term in the physical
+cut. IV.276 supplies a separate saturation constraint on this witness.
+$\square$
+
+At fixed signs of $h_w,h_c$, the two physical points $(q,D_{\rm cut})$
+equal to $(0,4)$ and $(1,2)$ have their full line segment in the convex
+hull. Hence all globally valid affine inequalities in these two
+coordinates hold on that segment. For an actual charge interval
+in the upper branch of (482.2), the tangent with rational parameter
+$q_0$ supplies the necessary affine row
+$$
+D_{\rm cut}\le3+q_0^2-2q_0q.
+\tag{482.18}
+$$
+Its excess over the exact branch is $(q-q_0)^2$. At
+$q_0=377/400$ it gives the exact gap in Corollary 482.4 while
+retaining rational coefficients.
+
+**Verification and attribution.** The supplied proof and exact replay
+are `proof.txt` and `rank_two_profile.py` in
+`petz-correlation-and-mps-band-dec10/wu` in the persistent
+crossdomain research tree.
+This publication review read the pinned Theory sections, checked the
+continuum optimization and arbitrary-charge attainment, and freshly
+ran the byte-identical replay with exit zero. Its JSON output exactly
+reproduced the supplied record. A separate Fraction/SymPy check in
+`wu-cut-publication/independent-check.py` verified the general attainer
+algebra, all six target sets and four directions, the old continuous
+constraints, the full physical cell decomposition and (482.14) on
+the same four-level physical fixture.
+
+The exact Gibbs-spectrum evaluation and the charge interval transfer have SHA-256 cda5b6292c88cd0cd2de28bcf459fce819e95c81b2d8b7531223247c66cdd8ef in the persistent research proof.
+
+The original replay also evaluates a nonparity complex physical frame
+with roots $(1/32,1/8,1/2,1)$, actual density spectrum
+$(1,64,4096,32768)/36929$ and odds $(2,16)$. Its mode energies agree
+exactly with the original $9/8$ generator formula, and its normalized
+full deficit has a 192-bit Arb enclosure strictly inside
+$(1.1604543814337897,1.1604543814337899)$. This is one physical
+convention check, without a uniform positivity assertion.
+
+Jinsong Wu retains attribution for the signed model, original
+functional, sharp one-mode theorem and Conjecture 3.14 in
+[Wu v1](https://arxiv.org/abs/2610.33686v1). The new deductions are
+the explicit upper simultaneous-charge profile, its attained mixed
+cuts and the exact relaxation obstruction. The physical parity
+reduction of §34, IV.255's budgets, IV.267–271's constraints and the
+prior Spin(6)/$2+2$ results retain their attribution and scope.
+The unrestricted three- and four-level separated-odds problem and
+the full sharp norm/time conjecture remain open. This is ordinary
+mathematical proof with exact replay, with no Lean/kernel or official
+acceptance claim.
+

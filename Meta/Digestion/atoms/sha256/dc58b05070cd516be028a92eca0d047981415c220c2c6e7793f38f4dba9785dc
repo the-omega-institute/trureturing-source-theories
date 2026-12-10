@@ -1,0 +1,35 @@
+**Verification and attribution.** The supplied proof and exact replay
+are `proof.txt` and `rank_two_profile.py` in
+`petz-correlation-and-mps-band-dec10/wu` in the persistent
+crossdomain research tree.
+This publication review read the pinned Theory sections, checked the
+continuum optimization and arbitrary-charge attainment, and freshly
+ran the byte-identical replay with exit zero. Its JSON output exactly
+reproduced the supplied record. A separate Fraction/SymPy check in
+`wu-cut-publication/independent-check.py` verified the general attainer
+algebra, all six target sets and four directions, the old continuous
+constraints, the full physical cell decomposition and (482.14) on
+the same four-level physical fixture.
+
+The exact Gibbs-spectrum evaluation and the charge interval transfer have SHA-256 cda5b6292c88cd0cd2de28bcf459fce819e95c81b2d8b7531223247c66cdd8ef in the persistent research proof.
+
+The original replay also evaluates a nonparity complex physical frame
+with roots $(1/32,1/8,1/2,1)$, actual density spectrum
+$(1,64,4096,32768)/36929$ and odds $(2,16)$. Its mode energies agree
+exactly with the original $9/8$ generator formula, and its normalized
+full deficit has a 192-bit Arb enclosure strictly inside
+$(1.1604543814337897,1.1604543814337899)$. This is one physical
+convention check, without a uniform positivity assertion.
+
+Jinsong Wu retains attribution for the signed model, original
+functional, sharp one-mode theorem and Conjecture 3.14 in
+[Wu v1](https://arxiv.org/abs/2610.33686v1). The new deductions are
+the explicit upper simultaneous-charge profile, its attained mixed
+cuts and the exact relaxation obstruction. The physical parity
+reduction of §34, IV.255's budgets, IV.267–271's constraints and the
+prior Spin(6)/$2+2$ results retain their attribution and scope.
+The unrestricted three- and four-level separated-odds problem and
+the full sharp norm/time conjecture remain open. This is ordinary
+mathematical proof with exact replay, with no Lean/kernel or official
+acceptance claim.
+
