@@ -1,0 +1,7 @@
+## 1137. Relative collapse estimates uniform in retained population
+
+Keep the actual physical chart and all the definitions of Theorem
+1136.1. Set $E=a\|Z\|_\tau^2/2$ and $N=a\operatorname{Tr}Q$, so
+$L=G+E+N$ by (1136.5). The symbol $N$ in this section is a quadratic
+term, with no copy-number meaning.
+

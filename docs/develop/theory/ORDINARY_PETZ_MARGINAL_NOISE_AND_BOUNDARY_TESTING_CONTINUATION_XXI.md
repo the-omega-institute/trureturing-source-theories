@@ -1257,3 +1257,145 @@ does not assert a uniform collapse rate for arbitrary simultaneous
 reference-parameter choices or a global nonlinear Petz bound.
 
 ## 追加锚（本行以下为增补区）
+
+## 1137. Relative collapse estimates uniform in retained population
+
+Keep the actual physical chart and all the definitions of Theorem
+1136.1. Set $E=a\|Z\|_\tau^2/2$ and $N=a\operatorname{Tr}Q$, so
+$L=G+E+N$ by (1136.5). The symbol $N$ in this section is a quadratic
+term, with no copy-number meaning.
+
+**Theorem 1137.1 (Population-independent collapse errors).** For every
+$\chi\le1/8$, the exact finite-data collapse limits of (1136.3) satisfy
+$$
+ |\Delta_0-L|\le2\chi L,\qquad
+ \|(R+H)-Y_0-M\|_1\le8\chi\sqrt L .
+\tag{1137.1}
+$$
+All constants are independent of the retained population, dimension,
+and environmental spectrum. At any data where the adaptive Hessian
+bound holds, the ratio in (1136.2) is bounded by
+$(\sqrt{K(r)}+8\chi)^2/(1-2\chi)$. Along a sequence with $r\to1$,
+$\chi\to0$ and $L>0$, one can choose small positive reference parameters
+for which the limsup of the actual ratios is at most four.
+Both original marginals hold for each finite physical pair.
+
+### 1137.1. Preserve the entropy difference in the resolvent
+
+*Proof.* For $U>0$ and $-U<V$, put
+$D_s=(U+sI)^{-1/2}V(U+sI)^{-1/2}$ and $\psi(x)=x-\log(1+x)$.
+Integrating the BKM Hessian along $U+tV$ gives
+$$
+ D^+(U+V\Vert U)=\int_0^\infty\operatorname{Tr}\psi(D_s)\,ds.
+\tag{1137.2}
+$$
+The identity reduces inside the functional calculus to
+$\int_0^1(1-t)x^2/(1+tx)^2\,dt=\psi(x)$.
+Let $\iota$ embed the environment in retained block $00$ and apply
+this to $U=R,V=H$. The normalized perturbation of the compressed pair
+$(a\tau+X,a\tau)$ is $V_s^*D_sV_s$, with the isometry
+$V_s=(R+sI)^{1/2}\iota(a\tau+sI)^{-1/2}$.
+Both spectra are in $[-\chi,\chi]$. The two scalar functions
+$$
+ \psi(x)-\frac{x^2}{2(1+\chi)},\qquad
+ \frac{x^2}{2(1-\chi)}-\psi(x)
+$$
+vanish at zero and increase as $|x|$ increases on either half of
+that interval, by differentiation. For either function the trace
+can only decrease under the isometric compression. Indeed positive
+eigenvalues of the compression are bounded by the corresponding
+largest eigenvalues of the full matrix, and negative ones are
+bounded in absolute value by the corresponding smallest eigenvalues.
+Unpaired terms of the full trace are nonnegative. Apply this
+interlacing argument separately to each function and integrate
+(1137.2). The quadratic resolvent difference integrates to $G$,
+because $B_{a\tau}=a^{-1}B_\tau$. Thus
+$$
+ G/(1+\chi)\le D(R+H\Vert R)-aD(P\Vert\tau)\le G/(1-\chi).
+\tag{1137.3}
+$$
+
+Put $e=\chi+\chi^2$ and $E'=a\|Z+Q\|_\tau^2/2$.
+The same resolvent estimate for $D^+(P\Vert A)$ as in §1136 gives
+$$
+ |aD^+(P\Vert A)-E|
+ \le\frac{e E+|E'-E|}{1-e}.
+$$
+Since $\|Q\|_\tau^2\le\chi^2\operatorname{Tr}Q$, the difference
+$|E'-E|$ is bounded by $\sqrt2\chi\sqrt{EN}+\chi^2N/2$.
+Using $\sqrt{2EN}\le E/2+N$ and $\chi\le1/8$ now bounds the
+displayed error by $2\chi(E+N)$. Equation (1137.3) gives
+an error at most $2\chi G$. Insert these into (1136.4) to
+obtain the first bound of (1137.1).
+
+### 1137.2. Control the coherent residual by the same quadratic terms
+
+The needed square-root estimate at the $X$ coordinate is
+$$
+ \frac{|c|}{a}\|J_\tau(X)\|_2\le\sqrt{3G}.
+\tag{1137.4}
+$$
+To prove it, put $Y=|0\rangle\langle0|\otimes B_\tau(X)/a$ in the
+quadratic dual inequality
+$\|H\|_R^2\ge2\operatorname{Tr}HY-\operatorname{Tr}Y\Omega_R(Y)$.
+For eigenvalues $u_i,u_j$ of $\tau$, insert the integral
+formula for $\Omega_R$ from §1128. The retained factors obey
+$(p^s)_{00}(p^{1-s})_{00}=a-(p^s)_{01}(p^{1-s})_{10}$
+and $(p^s)_{01}\ge sc$ in real gauge. The latter inequality uses
+the divided difference of $x^s$ on $(0,1]$, whose derivative
+is at least $s$. Therefore
+$$
+ 2G\ge\frac{c^2}{a^2}
+ \sum_{ij}\frac{|X_{ij}|^2}{m(u_i,u_j)^2}
+ \int_0^1 s(1-s)u_i^su_j^{1-s}\,ds .
+$$
+For $u,v>0$ the scalar factor satisfies
+$$
+ \frac{\int_0^1s(1-s)u^sv^{1-s}\,ds}{m(u,v)^2}
+ =\frac{u+v-2m(u,v)}{(u-v)^2}
+ \ge\frac{2}{3(\sqrt u+\sqrt v)^2}.
+$$
+Twice integrating by parts gives the equality away from $u=v$,
+with continuous extension there. The inequality is equivalent to
+$m(u,v)\le(u+v+4\sqrt{uv})/6$. Write
+$z=\tfrac12\log(u/v)$ and divide by $\sqrt{uv}$. The resulting
+inequality $\sinh z/z\le(\cosh z+2)/3$ follows by comparison of
+power series coefficients. Equality at $z=0$ uses the continuous
+value. The Sylvester divided differences now give (1137.4).
+
+Since $S=X/a-Z$, (1137.4), $|c|\le\sqrt a$ and the square-root
+linear bound in §1136 yield
+$|c|\|J_\tau(S)\|_2\le\sqrt{3G}+\sqrt E\le2\sqrt{G+E}$.
+Also $a\|S-Q\|_\tau\le\sqrt{2+a\chi^2}\sqrt L$ by
+$G\ge\|X\|_\tau^2/(2b)$ and weighted Cauchy–Schwarz on the
+three terms in $X-aZ-aQ$. Equation (1136.7) and its preceding
+bound, with $V=S-Q$ and $e=\chi+\chi^2$, give $a\|K\|_2\le\sqrt L$.
+Indeed $(2+\chi^2)/[\pi(1-e)]<1$ for $\chi\le1/8$.
+
+Write $d=e/(2\sqrt{1-e})\le2\chi/3$. Since
+$K-J_\tau(S)=-J-J_\tau(Q)$, (1136.7) gives
+$$
+ (1-d)|c|\|K-J_\tau(S)\|_2
+ \le2d\sqrt{G+E}+\chi\sqrt{N/2}.
+$$
+Cauchy–Schwarz and $d\le2\chi/3\le1/12$ bound the left-hand
+quantity before its factor $1-d$ by $2\chi\sqrt L$.
+The diagonal blocks in the residual formula of §1136 together
+cost at most $2\chi\sqrt L$. Each off-diagonal block costs at
+most $3\chi\sqrt L$ by the just-proved estimate, $a\|K\|_2\le\sqrt L$,
+$\|W^*T^{-1}\|_2\le\chi$, and $\|T\|_2=1$.
+This proves the second inequality of (1137.1).
+
+The quotient and joint path follow by the per-datum approximation
+of §1136 with tolerance $\xi_i L_i$ for the loss and
+$\xi_i\sqrt{L_i}$ for the residual, where $\xi_i\to0$. The
+resulting actual ratios have upper bound
+$(\sqrt{K(r_i)}+8\chi_i+\xi_i)^2/(1-2\chi_i-\xi_i)$.
+Use Theorem 1135.1 and $K(r_i)\to4$ as $r_i\to1$. $\square$
+
+The compression comparison and the estimate (1137.4) originated
+in the independent GPT Pro audit of Theorem 1136.1. The proof
+above checks the constants and provides the scalar comparison by
+its power series.
+
+## 追加锚（本行以下为增补区）

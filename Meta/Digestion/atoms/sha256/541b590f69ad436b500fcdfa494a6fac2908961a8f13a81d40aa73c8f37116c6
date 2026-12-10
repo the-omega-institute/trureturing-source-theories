@@ -1,0 +1,48 @@
+### 1137.1. Preserve the entropy difference in the resolvent
+
+*Proof.* For $U>0$ and $-U<V$, put
+$D_s=(U+sI)^{-1/2}V(U+sI)^{-1/2}$ and $\psi(x)=x-\log(1+x)$.
+Integrating the BKM Hessian along $U+tV$ gives
+$$
+ D^+(U+V\Vert U)=\int_0^\infty\operatorname{Tr}\psi(D_s)\,ds.
+\tag{1137.2}
+$$
+The identity reduces inside the functional calculus to
+$\int_0^1(1-t)x^2/(1+tx)^2\,dt=\psi(x)$.
+Let $\iota$ embed the environment in retained block $00$ and apply
+this to $U=R,V=H$. The normalized perturbation of the compressed pair
+$(a\tau+X,a\tau)$ is $V_s^*D_sV_s$, with the isometry
+$V_s=(R+sI)^{1/2}\iota(a\tau+sI)^{-1/2}$.
+Both spectra are in $[-\chi,\chi]$. The two scalar functions
+$$
+ \psi(x)-\frac{x^2}{2(1+\chi)},\qquad
+ \frac{x^2}{2(1-\chi)}-\psi(x)
+$$
+vanish at zero and increase as $|x|$ increases on either half of
+that interval, by differentiation. For either function the trace
+can only decrease under the isometric compression. Indeed positive
+eigenvalues of the compression are bounded by the corresponding
+largest eigenvalues of the full matrix, and negative ones are
+bounded in absolute value by the corresponding smallest eigenvalues.
+Unpaired terms of the full trace are nonnegative. Apply this
+interlacing argument separately to each function and integrate
+(1137.2). The quadratic resolvent difference integrates to $G$,
+because $B_{a\tau}=a^{-1}B_\tau$. Thus
+$$
+ G/(1+\chi)\le D(R+H\Vert R)-aD(P\Vert\tau)\le G/(1-\chi).
+\tag{1137.3}
+$$
+
+Put $e=\chi+\chi^2$ and $E'=a\|Z+Q\|_\tau^2/2$.
+The same resolvent estimate for $D^+(P\Vert A)$ as in §1136 gives
+$$
+ |aD^+(P\Vert A)-E|
+ \le\frac{e E+|E'-E|}{1-e}.
+$$
+Since $\|Q\|_\tau^2\le\chi^2\operatorname{Tr}Q$, the difference
+$|E'-E|$ is bounded by $\sqrt2\chi\sqrt{EN}+\chi^2N/2$.
+Using $\sqrt{2EN}\le E/2+N$ and $\chi\le1/8$ now bounds the
+displayed error by $2\chi(E+N)$. Equation (1137.3) gives
+an error at most $2\chi G$. Insert these into (1136.4) to
+obtain the first bound of (1137.1).
+

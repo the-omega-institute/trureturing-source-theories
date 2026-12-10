@@ -1,0 +1,15 @@
+**Theorem 1137.1 (Population-independent collapse errors).** For every
+$\chi\le1/8$, the exact finite-data collapse limits of (1136.3) satisfy
+$$
+ |\Delta_0-L|\le2\chi L,\qquad
+ \|(R+H)-Y_0-M\|_1\le8\chi\sqrt L .
+\tag{1137.1}
+$$
+All constants are independent of the retained population, dimension,
+and environmental spectrum. At any data where the adaptive Hessian
+bound holds, the ratio in (1136.2) is bounded by
+$(\sqrt{K(r)}+8\chi)^2/(1-2\chi)$. Along a sequence with $r\to1$,
+$\chi\to0$ and $L>0$, one can choose small positive reference parameters
+for which the limsup of the actual ratios is at most four.
+Both original marginals hold for each finite physical pair.
+
