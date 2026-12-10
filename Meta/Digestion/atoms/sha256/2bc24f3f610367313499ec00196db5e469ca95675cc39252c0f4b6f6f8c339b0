@@ -1,0 +1,24 @@
+**Theorem 1129.1 (Certified coherent region, arbitrary environment).** Put
+$$
+V_\kappa=\frac1{\sqrt{1+\kappa^2}}
+ \begin{pmatrix}1&\kappa\\\kappa&-1\end{pmatrix},\qquad
+p=V_\kappa\operatorname{diag}(\alpha,\beta)V_\kappa^*,\quad\beta=1-\alpha,
+$$
+$$
+\frac{7999}{10000}\le\alpha\le\frac{8001}{10000},\qquad
+\frac{4999}{10000}\le\kappa\le\frac{5001}{10000}.
+\tag{1129.1}
+$$
+For every finite faithful density matrix $\tau$, and every admissible tangent of Theorem 1128.1, with its $L,M$ defined by (1128.3),
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(2\alpha-1),\qquad
+\|M\|_1^2\le K(2\alpha-1)L.
+\tag{1129.2}
+$$
+The same assertion holds after conjugating $p$ by any retained diagonal unitary. In particular the interior of (1129.1) supplies an open coherent region in real gauge, with arbitrary coherence phase restored by this conjugation. At its center,
+$$
+p=\frac1{25}\begin{pmatrix}17&6\\6&8\end{pmatrix},\qquad
+K(3/5)=\frac{16}{5}+\frac{12}{5\log4}.
+$$
+This is an upper bound; sharpness at these coherent orientations is not asserted. For $L>0$, it bounds the limiting actual finite ratio along $\epsilon=t^4$ in (1128.1). The zero-cost product paths retain their treatment in Theorem 1128.1.
+

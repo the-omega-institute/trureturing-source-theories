@@ -1,0 +1,4 @@
+## 1129. An exact adaptive trace budget on a coherent retained-state region
+
+This section proves the remaining inequality (1128.20) on an explicit region of coherent retained states, for every finite faithful environment. It uses the physical Hessian, exact complex-pair dual and marginal-preserving transport of §1128 without changing their hypotheses or original marginals. All traces are ordinary, logarithms natural, and trace norms unhalved. The comparison is pinned to Theory `68269082fa63a775c8afe839d21bb4887a950154`, continuation XX, blob `314ff2a2a4e8b873e43d1788153603a7cdeec8e7`.
+

@@ -1,0 +1,35 @@
+### 1129.2. Exact compact certificate and analytic tail
+
+By homogeneity and $q_{xy}(Z)=q_{yx}(Z^*)$, it suffices to put
+$\eta=\log(x/y)\ge0$, $x=e^\eta/(1+e^\eta)$, $y=1/(1+e^\eta)$.
+The complete standard-library Python certificate below proves $\mathcal M>0$ on the entire closed box (1129.1) and $0\le\eta\le64$. Its interval endpoints are integers divided by $2^{160}$; every operation rounds outwards by integer floor and ceiling division. Logarithms use binary range reduction and the positive atanh series through power $139$, with remainder at most $z^{141}/[141(1-z^2)]$. Exponentials use the Taylor polynomial of $e^{\eta/128}$ through degree $40$, remainder at most $(\eta/128)^{41}/[41!(1-(\eta/128)/42)]$, followed by seven interval squarings. Coordinatewise monotonicity bounds the logarithmic mean by endpoint values, using its exact equality formula at coincident arguments. The intersection $\gamma\in[0,1]$ uses the proved superadditivity bound.
+
+Outward interval LDL decomposition proves positivity for every parameter represented by each interval; positive pivots follow by induction in the exact LDL recursion. The deterministic subdivision produces 988 closed intervals with no gaps, covering $[0,64]$, and minimum recorded pivot lower bound
+$$
+\frac{2409200267760024825737840545035166394820714382}
+     {1461501637330902918203684832716283019655932542976}>0.
+\tag{1129.8}
+$$
+The parameter box is enclosed throughout each calculation, not sampled at centers or vertices.
+
+For the remaining tail the same exact arithmetic verifies
+$$
+\frac43<\Lambda<\frac32,\quad b_+,b_->\frac12,\quad\delta>0,\quad
+\alpha<\frac{81}{100},\quad \frac23<a<\frac7{10},\quad0<c<\frac14.
+$$
+As Hilbert--Schmidt operators, $0\le\Omega_0\le\Omega\le\alpha h I$, by monotonicity of $m$. Also $\|F_s\|_{\rm HS}\le a+c$, whence $\|R\|\le a+c+\alpha<44/25$. Thus
+$$
+\|4h(S+RR^T/d)\|_{\rm op}
+\le4h\left[\alpha+\frac{(a+c+\alpha)^2}{a^2}\right]
+<\frac{19449}{625}h\le\frac{19449}{625\eta}.
+$$
+For $\eta\ge64$ this is at most $19449/40000<1/2$. The first line of (1129.7) exceeds $I/2$ and its $W_p$ slack is positive, so in fact $\mathcal M>(551/40000)I$ on the entire tail. Adjoints and homogeneity restore every real positive ratio and every scale.
+
+The compact certificate includes $x=y=1/2$. The exact tracial identity (1128.17) gives $q_{1/2,1/2}(D)=q_p(D)$ for every Hermitian $D$, including its scalar part and imaginary off-diagonal part. This proves the first inequality in (1129.5). Finally, for one full Hermitian contraction, (1128.12) and (1129.5) give
+$$
+Q_{p,\tau}(T)\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}
+=\operatorname{Tr}(\mathcal A_p\otimes\tau)T^2
+\le\operatorname{Tr}\mathcal A_p=K(r).
+$$
+Only the nonnegative centering term $q_p(\bar T)$ was dropped. Proposition 1128.2 and the exact original-marginal paths of Theorem 1128.1 yield (1129.2), with every complex pair and arbitrary fixed finite faithful environment retained. $\square$
+

@@ -4176,3 +4176,424 @@ At the main pin, `PetzProjectedHessian`, `PetzWeightedHessianOptimum` and `PetzD
 The bounds are pointwise for each fixed finite faithful datum and its fixed tangents. No uniform finite-loss remainder over escaping dimension, spectra or tangent norms is claimed. The sharpness sequence has the uniformity justified in its own compact neighborhood. Neither (1128.14) nor the exact remaining problem proves or refutes an unrestricted upper bound on $C(2)$ or resolves $C(2)=6$.
 
 ## 追加锚（本行以下为增补区）
+
+## 1129. An exact adaptive trace budget on a coherent retained-state region
+
+This section proves the remaining inequality (1128.20) on an explicit region of coherent retained states, for every finite faithful environment. It uses the physical Hessian, exact complex-pair dual and marginal-preserving transport of §1128 without changing their hypotheses or original marginals. All traces are ordinary, logarithms natural, and trace norms unhalved. The comparison is pinned to Theory `68269082fa63a775c8afe839d21bb4887a950154`, continuation XX, blob `314ff2a2a4e8b873e43d1788153603a7cdeec8e7`.
+
+**Theorem 1129.1 (Certified coherent region, arbitrary environment).** Put
+$$
+V_\kappa=\frac1{\sqrt{1+\kappa^2}}
+ \begin{pmatrix}1&\kappa\\\kappa&-1\end{pmatrix},\qquad
+p=V_\kappa\operatorname{diag}(\alpha,\beta)V_\kappa^*,\quad\beta=1-\alpha,
+$$
+$$
+\frac{7999}{10000}\le\alpha\le\frac{8001}{10000},\qquad
+\frac{4999}{10000}\le\kappa\le\frac{5001}{10000}.
+\tag{1129.1}
+$$
+For every finite faithful density matrix $\tau$, and every admissible tangent of Theorem 1128.1, with its $L,M$ defined by (1128.3),
+$$
+\max_{T=T^*,\,-I\le T\le I}Q_{p,\tau}(T)\le K(2\alpha-1),\qquad
+\|M\|_1^2\le K(2\alpha-1)L.
+\tag{1129.2}
+$$
+The same assertion holds after conjugating $p$ by any retained diagonal unitary. In particular the interior of (1129.1) supplies an open coherent region in real gauge, with arbitrary coherence phase restored by this conjugation. At its center,
+$$
+p=\frac1{25}\begin{pmatrix}17&6\\6&8\end{pmatrix},\qquad
+K(3/5)=\frac{16}{5}+\frac{12}{5\log4}.
+$$
+This is an upper bound; sharpness at these coherent orientations is not asserted. For $L>0$, it bounds the limiting actual finite ratio along $\epsilon=t^4$ in (1128.1). The zero-cost product paths retain their treatment in Theorem 1128.1.
+
+### 1129.1. The explicit operator weight and full complex Schur form
+
+Write $E=|0\rangle\langle0|$, $a=p_{00}$, $c=p_{01}$, and
+$$
+u=\frac1{1+\kappa^2},\quad v=\frac{\kappa^2}{1+\kappa^2},\quad
+\theta=\frac{\kappa}{1+\kappa^2},\quad
+r=\alpha-\beta,\quad \Lambda=\log(\alpha/\beta),\quad m_p=r/\Lambda.
+$$
+Let $P_+,P_-$ be the spectral projections of $p$. Define
+$$
+\begin{split}
+b_+&=\frac{4(\alpha-m_p)}{\Lambda},\qquad
+b_-=\frac{4(m_p-\beta)}{\Lambda},\qquad
+\delta=\frac{2\beta rv}{a},\\
+W_p&=\frac{4pEp}{a},\qquad
+\mathcal A_p=W_p+b_+P_++b_-P_-+\delta I.
+\end{split}
+\tag{1129.3}
+$$
+Since $\beta<m_p<\alpha$, this weight is positive. Moreover
+$$
+\operatorname{Tr}(b_+P_++b_-P_-)=4m_p,\qquad
+\operatorname{Tr}W_p+2\delta=4\alpha,\qquad
+\operatorname{Tr}\mathcal A_p=4(\alpha+m_p)=K(r).
+\tag{1129.4}
+$$
+For the middle identity use $a=\alpha u+\beta v$, $c=r\theta$ and $c^2=a(1-a)-\alpha\beta$. Thus the trace is an algebraic identity, not a numerical fit.
+
+We prove the two local budgets
+$$
+q_p(D)\le\operatorname{Tr}\mathcal A_pD^2\quad(D=D^*),\qquad
+q_{xy}(Z)\le x\operatorname{Tr}\mathcal A_pZZ^*
+                 +y\operatorname{Tr}\mathcal A_pZ^*Z
+\quad(x,y>0,\ Z\in M_2(\mathbb C)).
+\tag{1129.5}
+$$
+For their exact reduction normalize $x+y=1$, and work in the ordered eigenbasis $(+, -)$ of $p$, with reference vector $e=(\sqrt u,\sqrt v)^T$. Set
+$$
+\begin{gathered}
+h=m(x,y),\quad n_+=m(\alpha x,\beta y)/h,\quad
+n_-=m(\beta x,\alpha y)/h,\quad\gamma=1-n_+-n_-,\\
+f_+=\frac{\alpha\sqrt x+\beta\sqrt y}{\sqrt x+\sqrt y},\qquad
+f_-=\frac{\beta\sqrt x+\alpha\sqrt y}{\sqrt x+\sqrt y},\\
+R=(a\alpha,\ \theta(f_+-n_+),\ \theta(f_--n_-),\ a\beta)^T,\qquad
+d=a^2+\gamma\theta^2,\\
+S=\begin{pmatrix}
+\alpha\beta&0&0&-\alpha\beta\\
+0&n_+&0&0\\0&0&n_-&0\\-\alpha\beta&0&0&\alpha\beta
+\end{pmatrix},\\
+F=(\alpha u,\alpha\theta,\beta\theta,\beta v)^T,\qquad
+G=(\alpha u,\beta\theta,\alpha\theta,\beta v)^T.
+\end{gathered}
+\tag{1129.6}
+$$
+Superadditivity of $m$ gives $0\le\gamma\le1$, hence $d\ge a^2$. For $z=(Z_{++},Z_{+-},Z_{-+},Z_{--})^T$, the pair gap in (1129.5) is exactly $z^*\mathcal Mz$, where
+$$
+\begin{split}
+\mathcal M={}&\operatorname{diag}\bigl(b_++\delta,
+ xb_++yb_-+\delta,\ xb_-+yb_++\delta,\ b_-+\delta\bigr)\\
+&+\frac4a(xFF^T+yGG^T)-4h(S+RR^T/d).
+\end{split}
+\tag{1129.7}
+$$
+Here all four test coordinates are complex. To derive the source term directly from (1128.10), let $\Omega=\mathcal B_{x,y}^{-1}$. In this eigenbasis $\Omega/h=\operatorname{diag}(\alpha,n_+,n_-,\beta)$ as an operator on matrix entries. The trace-zero inverse is $\Omega_0=\Omega-h|p\rangle\langle p|$, so $\Omega_0/h=S$. Completing the source square shifts $X$ by $s\Omega_0(E)/h$; its remaining scalar cost is $(d/h)|s|^2$, because
+$$
+a-\langle E,\Omega_0(E)\rangle/h=a^2+\gamma uv.
+$$
+The remaining residual vector is $F_s-\Omega_0(E)/h=R$, where $F_s=(\sqrt x\,pE+\sqrt y\,Ep)/(\sqrt x+\sqrt y)$. Inversion with the physical pairing $2\operatorname{Re}\operatorname{Tr}Z^*M_{xy}$ therefore gives $4hz^*(S+RR^T/d)z$.
+
+The independent complex coordinates $w,v$ of (1128.10) contribute, in the original retained basis,
+$$
+q^W_{xy}(Z)=\frac4a\bigl[x|aZ_{01}+cZ_{11}|^2+y|aZ_{10}+cZ_{11}|^2\bigr].
+$$
+Their $W_p$ budget minus this expression is exactly
+$$
+\frac4a\bigl[x|e^*pZe|^2+y|e^*Zpe|^2\bigr]
+=\frac4a z^*(xFF^T+yGG^T)z,
+$$
+where the last expression uses the eigenbasis. This proves (1129.7), including its orientation and factors, without a Hermitian restriction on $X,Z$ or an identification of $w$ with $v$. A real symmetric positive $\mathcal M$ controls arbitrary complex $z$.
+
+### 1129.2. Exact compact certificate and analytic tail
+
+By homogeneity and $q_{xy}(Z)=q_{yx}(Z^*)$, it suffices to put
+$\eta=\log(x/y)\ge0$, $x=e^\eta/(1+e^\eta)$, $y=1/(1+e^\eta)$.
+The complete standard-library Python certificate below proves $\mathcal M>0$ on the entire closed box (1129.1) and $0\le\eta\le64$. Its interval endpoints are integers divided by $2^{160}$; every operation rounds outwards by integer floor and ceiling division. Logarithms use binary range reduction and the positive atanh series through power $139$, with remainder at most $z^{141}/[141(1-z^2)]$. Exponentials use the Taylor polynomial of $e^{\eta/128}$ through degree $40$, remainder at most $(\eta/128)^{41}/[41!(1-(\eta/128)/42)]$, followed by seven interval squarings. Coordinatewise monotonicity bounds the logarithmic mean by endpoint values, using its exact equality formula at coincident arguments. The intersection $\gamma\in[0,1]$ uses the proved superadditivity bound.
+
+Outward interval LDL decomposition proves positivity for every parameter represented by each interval; positive pivots follow by induction in the exact LDL recursion. The deterministic subdivision produces 988 closed intervals with no gaps, covering $[0,64]$, and minimum recorded pivot lower bound
+$$
+\frac{2409200267760024825737840545035166394820714382}
+     {1461501637330902918203684832716283019655932542976}>0.
+\tag{1129.8}
+$$
+The parameter box is enclosed throughout each calculation, not sampled at centers or vertices.
+
+For the remaining tail the same exact arithmetic verifies
+$$
+\frac43<\Lambda<\frac32,\quad b_+,b_->\frac12,\quad\delta>0,\quad
+\alpha<\frac{81}{100},\quad \frac23<a<\frac7{10},\quad0<c<\frac14.
+$$
+As Hilbert--Schmidt operators, $0\le\Omega_0\le\Omega\le\alpha h I$, by monotonicity of $m$. Also $\|F_s\|_{\rm HS}\le a+c$, whence $\|R\|\le a+c+\alpha<44/25$. Thus
+$$
+\|4h(S+RR^T/d)\|_{\rm op}
+\le4h\left[\alpha+\frac{(a+c+\alpha)^2}{a^2}\right]
+<\frac{19449}{625}h\le\frac{19449}{625\eta}.
+$$
+For $\eta\ge64$ this is at most $19449/40000<1/2$. The first line of (1129.7) exceeds $I/2$ and its $W_p$ slack is positive, so in fact $\mathcal M>(551/40000)I$ on the entire tail. Adjoints and homogeneity restore every real positive ratio and every scale.
+
+The compact certificate includes $x=y=1/2$. The exact tracial identity (1128.17) gives $q_{1/2,1/2}(D)=q_p(D)$ for every Hermitian $D$, including its scalar part and imaginary off-diagonal part. This proves the first inequality in (1129.5). Finally, for one full Hermitian contraction, (1128.12) and (1129.5) give
+$$
+Q_{p,\tau}(T)\le\sum_j\tau_j\operatorname{Tr}\mathcal A_p(T^2)_{jj}
+=\operatorname{Tr}(\mathcal A_p\otimes\tau)T^2
+\le\operatorname{Tr}\mathcal A_p=K(r).
+$$
+Only the nonnegative centering term $q_p(\bar T)$ was dropped. Proposition 1128.2 and the exact original-marginal paths of Theorem 1128.1 yield (1129.2), with every complex pair and arbitrary fixed finite faithful environment retained. $\square$
+
+### 1129.3. Replay source, attribution and scope
+
+Save the following code verbatim as `rational_certificate.py`. With ordinary Python 3 and assertions enabled, run `PYTHONDONTWRITEBYTECODE=1 python3 rational_certificate.py` to generate the finite rational certificate, then `PYTHONDONTWRITEBYTECODE=1 python3 rational_certificate.py --verify` to recompute every interval and pivot and check coverage. The generator and verifier use no numerical library or floating arithmetic. The audited source SHA-256 is `655add2e460847cb70090d7ccf2f2a4ad173c247a06f7f5305f3a9efaf74c293`; its generated `rational_certificate.json` SHA-256 is `0d5d485ef32ce4fd6d1e1e91cb96345637f16bb58f71cacf36c53d49642440ae`. Regeneration makes this statement independently replayable without a separately hosted certificate file. In the code, `HI,LO,KAPPA,RET_S,BP,BM,A00` denote $\alpha,\beta,\kappa,\theta,b_+,b_-,a$; `t` is the log ratio $\eta$, not the physical displacement of §1128.
+
+```python
+"""Rational interval proof for a coherent open region and every environment.
+
+No floating-point arithmetic participates in acceptance.  Endpoints are
+integers divided by 2**BITS; every operation rounds outwards with integer
+division.  The only transcendental bounds come from displayed power series
+with explicit positive remainder bounds.  See proof.txt for the theorem.
+"""
+import json
+from fractions import Fraction as F
+
+BITS = 160
+SCALE = 1 << BITS
+
+
+def ceildiv(a, b):
+    return -((-a)//b)
+
+
+class I:
+    def __init__(self, x=0, hi=None, raw=False):
+        if raw:
+            self.lo, self.hi = x, hi
+        elif isinstance(x, I):
+            self.lo, self.hi = x.lo, x.hi
+        else:
+            q = F(x)
+            self.lo = q.numerator*SCALE//q.denominator
+            self.hi = ceildiv(q.numerator*SCALE, q.denominator)
+        assert self.lo <= self.hi
+
+    def __add__(self, other):
+        y = I(other)
+        return I(self.lo+y.lo, self.hi+y.hi, raw=True)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return I(-self.hi, -self.lo, raw=True)
+
+    def __sub__(self, other):
+        return self + (-I(other))
+
+    def __rsub__(self, other):
+        return I(other) + (-self)
+
+    def __mul__(self, other):
+        y = I(other)
+        vals = [self.lo*y.lo, self.lo*y.hi, self.hi*y.lo, self.hi*y.hi]
+        return I(min(vals)//SCALE, ceildiv(max(vals), SCALE), raw=True)
+
+    __rmul__ = __mul__
+
+    def reciprocal(self):
+        assert self.lo*self.hi > 0
+        return I(SCALE*SCALE//self.hi, ceildiv(SCALE*SCALE, self.lo), raw=True)
+
+    def __truediv__(self, other):
+        return self*I(other).reciprocal()
+
+    def __rtruediv__(self, other):
+        return I(other)*self.reciprocal()
+
+    def __pow__(self, n):
+        assert isinstance(n, int) and n >= 0
+        out = I(1); base = self
+        while n:
+            if n % 2: out = out*base
+            base = base*base; n //= 2
+        return out
+
+
+def atanh_series(z, count=70):
+    """0 <= z <= 1/3; sum through power 2*count-1, bound the tail."""
+    assert 0 <= z.lo and 3*z.hi <= SCALE+3
+    power = z; z2 = z*z; total = I(0)
+    for k in range(count):
+        total = total + power/F(2*k+1)
+        power = power*z2
+    tail = power/(F(2*count+1)*(1-z2))
+    return I(total.lo, total.hi+tail.hi, raw=True)
+
+
+LOG2 = 2*atanh_series(I(F(1,3)))
+
+
+def log_endpoint(q):
+    """An exact rational interval for log(q), for any positive Fraction."""
+    q = F(q); assert q > 0
+    k = q.numerator.bit_length()-q.denominator.bit_length()
+    unit = F(2)**k
+    while q < unit: k -= 1; unit /= 2
+    while q >= 2*unit: k += 1; unit *= 2
+    v = q/unit
+    z = I((v-1)/(v+1))
+    return k*LOG2+2*atanh_series(z)
+
+
+LOG4 = 2*LOG2
+
+
+def exp_interval(t):
+    """0 <= t <= 64.  Taylor at t/128, then seven exact squarings."""
+    assert t.lo >= 0 and t.hi <= 64*SCALE
+    z = t/128; term = I(1); total = term
+    for k in range(1, 41):
+        term = term*z/k
+        total = total+term
+    nextterm = term*z/41
+    tail = nextterm/(1-z/42)
+    out = I(total.lo, total.hi+tail.hi, raw=True)
+    for _ in range(7): out = out*out
+    return out
+
+
+def mean_endpoint(u, v):
+    """m(u,v) at positive rational endpoints; the equality case is exact."""
+    u, v = F(u), F(v)
+    assert u > 0 and v > 0
+    if u == v: return I(u)
+    if u < v: u, v = v, u
+    return I(u-v)/log_endpoint(u/v)
+
+
+def mean_interval(u, v):
+    """The logarithmic mean increases separately in both inputs."""
+    low = mean_endpoint(F(u.lo, SCALE), F(v.lo, SCALE))
+    high = mean_endpoint(F(u.hi, SCALE), F(v.hi, SCALE))
+    return I(low.lo, high.hi, raw=True)
+
+
+def log_interval(v):
+    low=log_endpoint(F(v.lo,SCALE));high=log_endpoint(F(v.hi,SCALE))
+    return I(low.lo,high.hi,raw=True)
+
+
+EPSILON=F(1,10000)
+ALPHA_BOX=(F(4,5)-EPSILON,F(4,5)+EPSILON)
+KAPPA_BOX=(F(1,2)-EPSILON,F(1,2)+EPSILON)
+HI=I(I(ALPHA_BOX[0]).lo,I(ALPHA_BOX[1]).hi,raw=True)
+LO=1-HI
+KAPPA=I(I(KAPPA_BOX[0]).lo,I(KAPPA_BOX[1]).hi,raw=True)
+U=1/(1+KAPPA*KAPPA);V=KAPPA*KAPPA/(1+KAPPA*KAPPA)
+RET_S=KAPPA/(1+KAPPA*KAPPA)
+A00=HI*U+LO*V
+RADIUS=HI-LO
+DELTA=2*LO*RADIUS*V/A00
+LOGP=log_interval(HI/LO)
+MR=RADIUS/LOGP
+BP=4*(HI-MR)/LOGP
+BM=4*(MR-LO)/LOGP
+FV = [HI*U, HI*RET_S, LO*RET_S, LO*V]
+GV = [HI*U, LO*RET_S, HI*RET_S, LO*V]
+
+
+def verify_tail_bounds():
+    """Rational hypotheses for the analytic t>=64 proof in proof.txt."""
+    assert LOGP.lo > I(F(4,3)).hi and LOGP.hi < I(F(3,2)).lo
+    assert BP.lo > SCALE//2 and BM.lo > SCALE//2 and DELTA.lo > 0
+    assert HI.hi < I(F(81,100)).lo
+    assert A00.lo > I(F(2,3)).hi and A00.hi < I(F(7,10)).lo
+    assert (RADIUS*RET_S).hi < I(F(1,4)).lo
+    assert F(19449,625) < 32
+
+
+def gap(left, right):
+    """Enclose the exact real 4x4 pair gap for log(x/y) in [left,right]."""
+    t = I(I(left).lo, I(right).hi, raw=True)
+    e = exp_interval(t)
+    x = e/(1+e); y = 1/(1+e)
+    h = mean_interval(x,y)
+    mp = mean_interval(HI*x,LO*y)
+    mm = mean_interval(LO*x,HI*y)
+    np, nm = mp/h, mm/h
+    gamma = 1-np-nm
+    # The exact gamma is nonnegative by joint concavity of m.  Intersect
+    # this proved bound with the interval enclosure; also gamma <= 1.
+    gamma = I(max(0,gamma.lo), min(SCALE,gamma.hi), raw=True)
+    rootratio = exp_interval(t/2)
+    d = (rootratio-1)/(rootratio+1)
+    fp, fm = (1+RADIUS*d)/2, (1-RADIUS*d)/2
+    R = [I(A00*HI), RET_S*(fp-np), RET_S*(fm-nm), I(A00*LO)]
+    D = A00*A00 + gamma*RET_S*RET_S
+    M = [[I(0) for _ in range(4)] for _ in range(4)]
+    # (budget_B + DELTA*I), with x+y=1 exactly.
+    diagonal = [BP+DELTA, x*BP+y*BM+DELTA,
+                x*BM+y*BP+DELTA, BM+DELTA]
+    for j in range(4): M[j][j] = diagonal[j]
+    # The slack in the W budget, after subtracting the exact W dual.
+    for j in range(4):
+        for k in range(4):
+            M[j][k] = M[j][k] + 4/A00*(x*FV[j]*FV[k]+y*GV[j]*GV[k])
+    # Exact source/S dual: projected Omega plus its scalar Schur update.
+    src = [[I(0) for _ in range(4)] for _ in range(4)]
+    src[0][0] = src[3][3] = I(HI*LO)
+    src[0][3] = src[3][0] = I(-HI*LO)
+    src[1][1], src[2][2] = np,nm
+    for j in range(4):
+        for k in range(4):
+            M[j][k] = M[j][k] - 4*h*(src[j][k]+R[j]*R[k]/D)
+    return M
+
+
+def positive_ldl(M):
+    """Outward interval LDL.  Positive pivots certify every enclosed matrix."""
+    n = len(M); lower = [[I(0) for _ in range(n)] for _ in range(n)]; diag=[]
+    for j in range(n):
+        dj = M[j][j]-sum((lower[j][k]*lower[j][k]*diag[k] for k in range(j)), I(0))
+        if dj.lo <= 0: return None
+        diag.append(dj); lower[j][j] = I(1)
+        for i in range(j+1,n):
+            lower[i][j] = (M[i][j]-sum((lower[i][k]*lower[j][k]*diag[k] for k in range(j)),I(0)))/dj
+    return [d.lo for d in diag]
+
+
+def certificate():
+    verify_tail_bounds()
+    stack = [(F(0),F(64))]; leaves=[]; tried=0
+    while stack:
+        left,right = stack.pop(); tried += 1
+        try:
+            pivots = positive_ldl(gap(left,right))
+        except (AssertionError, ZeroDivisionError):
+            pivots = None
+        if pivots is None:
+            assert right-left > F(1,1<<25), (left,right,'interval too small')
+            mid=(left+right)/2
+            stack.append((mid,right));stack.append((left,mid))
+        else:
+            leaves.append(dict(left=str(left),right=str(right),pivot_lower_numerators=pivots))
+        if tried % 500 == 0:
+            print('certified',len(leaves),'intervals; reached',str(left),'of 64',flush=True)
+    assert leaves[0]['left']=='0' and leaves[-1]['right']=='64'
+    assert all(leaves[k]['right']==leaves[k+1]['left'] for k in range(len(leaves)-1))
+    out=dict(bits=BITS,denominator=str(SCALE),
+             alpha_box=[str(v) for v in ALPHA_BOX],kappa_box=[str(v) for v in KAPPA_BOX],
+             central_p=[["17/25","6/25"],["6/25","8/25"]],
+             ratio_parameter='t=log(x/y)',compact_interval=['0','64'],
+             min_pivot_lower_numerator=min(min(x['pivot_lower_numerators']) for x in leaves),
+             leaves=leaves,interval_evaluations=tried)
+    with open('rational_certificate.json','w') as f: json.dump(out,f,indent=2)
+    print(json.dumps({k:v for k,v in out.items() if k!='leaves'},indent=2))
+
+
+def verify():
+    verify_tail_bounds()
+    with open('rational_certificate.json') as f: cert=json.load(f)
+    assert cert['bits']==BITS and cert['denominator']==str(SCALE)
+    assert cert['alpha_box']==[str(v) for v in ALPHA_BOX]
+    assert cert['kappa_box']==[str(v) for v in KAPPA_BOX]
+    leaves=cert['leaves']
+    assert leaves[0]['left']=='0' and leaves[-1]['right']=='64'
+    for k,row in enumerate(leaves):
+        if k: assert leaves[k-1]['right']==row['left']
+        assert F(row['left']) < F(row['right'])
+        p=positive_ldl(gap(F(row['left']),F(row['right'])))
+        assert p is not None and p==row['pivot_lower_numerators']
+    print('Exact rational replay passed:',len(leaves),'intervals; all LDL lower bounds positive.')
+
+
+if __name__=='__main__':
+    import sys
+    if '--verify' in sys.argv: verify()
+    else: certificate()
+```
+
+The 18-real-coordinate constrained-dual replay and 120-digit actual-state calculation in `verify_continuation.py` are ancillary checks. They retain both original marginal corrections and independent complex pair coordinates; neither numerical agreement nor an optimization grid is used in the proof above. The exact integer certificate, displayed Schur identities and analytic tail suffice.
+
+The physical Hessian, gauge, full complex-pair Riesz assembly and actual marginal transport are reused from §1128. The scalar weighted lemma and equality coefficient come from §1126 and XVIII Theorem 1079.2. The common row/column budget has the antecedents in XVII §§1041--1043, with the population-ordering correction already recorded in §1128; the diagonal specialization and scalar optimum are not new. The additional result here is the explicit adaptive operator weight and its exact certification on the coherent region (1129.1). No exhaustive library or literature-priority claim is made.
+
+Outside (1129.1), validity of this weight for general coherent retained states remains unproved. This section establishes neither a general coefficient-six theorem nor impossibility of the adaptive-weight ansatz. The physical limiting assertions are pointwise in fixed faithful finite data and fixed tangents, without a uniform finite-loss remainder over escaping spectra, dimension or tangent norms. General $C(2)$ and the question $C(2)=6$ remain open.
+
+## 追加锚（本行以下为增补区）
