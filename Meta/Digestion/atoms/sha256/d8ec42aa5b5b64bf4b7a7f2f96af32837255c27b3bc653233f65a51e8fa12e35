@@ -1,0 +1,78 @@
+**Theorem 1107.1 (Full-source physical coefficients and branch masses).** Let
+
+$$
+B=\frac{I+b\cdot\boldsymbol\sigma}{2},\qquad b=(x,0,t),\quad
+x\ge0,\quad x^2+t^2<1,\qquad
+A=\frac{I+a\cdot\boldsymbol\sigma}{2},\quad |a|\le1.
+$$
+
+Fix $0\le m<1$ and any finite original law with $\pi_j>0$, $\sum_j\pi_j=1$, $|z_j|=1$ and $\sum_j\pi_jz_j=m$. With $V_z=\operatorname{diag}(1,z)$, take
+
+$$
+\begin{aligned}
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,&
+\sigma_\pi&=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,&
+\mathcal N&=\operatorname{Tr}_E,\\
+P&=\Phi_m(A),&Q&=\Phi_m(B)>0,&
+L&=Q^{-1/2}PQ^{-1/2},\\
+T_z&=\sqrt B\,V_z^*LV_z\sqrt B,&
+Y_\pi&=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+\end{aligned}
+\tag{1107.1}
+$$
+
+Here $\Phi_m$ acts on Bloch vectors by $M_m=\operatorname{diag}(m,m,1)$. Put
+
+$$
+\begin{gathered}
+d=a-b=(d_x,y,d_z),\quad s=1-m^2,\quad
+\gamma=\sqrt{1-x^2-t^2},\quad q=(mx,0,t),\quad
+\eta=\sqrt{1-m^2x^2-t^2},\\
+H=\gamma I_3+\frac{bb^{\mathsf T}}{1+\gamma},\qquad
+J=q\cdot M_md=m^2x d_x+t d_z,\\
+\ell_0=-\frac{J}{\eta^2},\qquad
+\ell=\frac{M_md}{\eta}+\frac{Jq}{\eta^2(1+\eta)}=(j,k,l).
+\end{gathered}
+\tag{1107.2}
+$$
+
+Thus $k=my/\eta$ and $L=(1+\ell_0)I+\ell\cdot\boldsymbol\sigma$. For $z=c+iv$ on the unit circle the exact residual Bloch vector and returned trace are
+
+$$
+\begin{aligned}
+\operatorname{Bloch}(A-T_z)&=v_0+c v_c+v v_s,\\
+v_0&=d-\ell_0b-lHe_z,\\
+v_c&=-jHe_x-kHe_y,\qquad
+v_s=-kHe_x+jHe_y,\\
+\operatorname{Tr}T_z&=1+x\bigl[j(c-m)+kv\bigr].
+\end{aligned}
+\tag{1107.3}
+$$
+
+Both original environmental marginals are $\operatorname{diag}(\pi_j)$. The returned environmental and retained marginals are exactly
+
+$$
+\operatorname{diag}\bigl(\pi_j\operatorname{Tr}T_{z_j}\bigr),
+\qquad \sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+
+Only the total returned trace is fixed: $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$. No branch normalization is performed.
+
+*Proof.* The positive roots have the explicit expressions
+
+$$
+\sqrt B=\frac{(1+\gamma)I+b\cdot\boldsymbol\sigma}{2\sqrt{1+\gamma}},
+\qquad
+Q^{-1/2}=\frac{(1+\eta)I-q\cdot\boldsymbol\sigma}{\eta\sqrt{1+\eta}}.
+$$
+
+Their squares give $B$ and $Q^{-1}$; their eigenvalues are positive. Expanding the second congruence gives (1107.2). For every real $h$,
+
+$$
+\sqrt B(h\cdot\boldsymbol\sigma)\sqrt B
+=\frac{(b\cdot h)I+(Hh)\cdot\boldsymbol\sigma}{2},\qquad
+\sqrt B I\sqrt B=B.
+$$
+
+The phase conjugation sends $\ell$ to $(jc+kv,kc-jv,l)$. Also $q\cdot\ell=J/\eta^2=-\ell_0$, so $\ell_0+mxj+tl=0$. These identities prove all of (1107.3), including its trace. Averaging the trace uses $\mathbb Ec=m$, $\mathbb Ev=0$. Equivalently, its sum is $\operatorname{Tr}(QL)=\operatorname{Tr}P=1$. These are finite positive-root identities for every source rank. $\square$
+

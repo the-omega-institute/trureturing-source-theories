@@ -1,0 +1,21 @@
+**Proposition 1107.5 (Source-rank and diagonal endpoints).** The formulas (1107.2)–(1107.5) require no source eigenvalue floor and hold for every $A\ge0$, including pure $A$. Their denominators depend only on the faithful reference. At a pure source, the actual loss is still the improper positive Bregman integral of XVIII Theorem 1078.1, with $f(1)=0$.
+
+If $x=0$, including $B=I/2$, the coefficients reduce exactly to
+
+$$
+v_0=(a_x,a_y,0),\quad v_c=-m(a_x,a_y,0),\quad
+v_s=m(-a_y,a_x,0).
+$$
+
+Hence $E^2=s(a_x^2+a_y^2)\le2\Delta$ with arbitrary diagonal source drift. If $m=1$, all original phases equal one and $e=\Delta=0$. If $m=0$, $L$ is diagonal, $T_z$ is phase independent, and XVIII Theorem 1078.2 supplies the known coefficient six.
+
+*Proof.* The source-rank statement follows from the polynomial congruences and the determinant argument, which assume only $A\ge0$. For $x=0$ one has $\eta=\gamma$; substitution gives the displayed coefficients. Their signed Gram eigenvalues are $m^2(a_x^2+a_y^2)$, $0$ and $-s(a_x^2+a_y^2)$, yielding the roof. Here $F_m(b)=0$ and $\nabla F_m(b)=0$, so the actual loss is $F_m(a)$. Since $d f(\sqrt v)/dv=h(\sqrt v)/2\ge1/2$,
+
+$$
+\Delta=f\left(\sqrt{a_z^2+a_x^2+a_y^2}\right)
+ -f\left(\sqrt{a_z^2+m^2(a_x^2+a_y^2)}\right)
+ \ge\frac{s}{2}(a_x^2+a_y^2).
+$$
+
+The other phase endpoints follow directly from the original mean constraint and return formula. At an exactly singular qubit conditional reference, finite supported relative entropy forces $A=B$; its supported ordinary return is then the reference, and $e=\Delta=0$. A rank-one retained reference is handled by its support inverse. These endpoint values do not define the loss of a sequence whose two individual relative entropies diverge at the limiting tuple. $\square$
+

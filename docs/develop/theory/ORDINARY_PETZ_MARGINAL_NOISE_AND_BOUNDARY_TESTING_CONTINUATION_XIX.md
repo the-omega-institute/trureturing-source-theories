@@ -4259,3 +4259,475 @@ $$
 Here $H'$ is nonnegative and nondecreasing, and the power series for $h(v)-h(mv)$ is nondecreasing in $v\ge0$. Proposition 1106.2 gives $2D^2\le\frac32[h(r)-h(mr)]$, so $(1+m^2)c^2$ is bounded by three times this loss increment. The result extends to pure sources by continuity. For sharpness use the faithful examples with $u=-r$ and $w=0$ from Theorem 1104.1 at zero reference population displacement. Their ratio tends to four by taking $m\uparrow1$ at fixed $r$ and then $r\uparrow1$. At each selected finite pair one may perturb $w$ to a sufficiently small nonzero value since the reference is faithful, the loss is positive and the ratio is continuous. Exact rational matrix replay at $(r,m)=(3/5,25/39)$ checks the supplemental affine identities including the branch trace. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 1107. Full Bloch ordinary Petz coordinates, a scalar-transfer obstruction and simultaneous collapse
+
+Use natural logarithms, unhalved trace norms and the standard Pauli matrices with $Y_{01}=-i$. The independently audited Theory source is `600e06b53817a4078631085485a272fb3a9f8c95`, including §1106. This section expands the unrestricted source coordinates in the original phase-flag partial-trace experiment. The determinant sign and upper circle envelope remain attributed to §1097; the lower envelope to §1105; the actual entropy Bregman identity to XVIII Theorem 1078.1. The obstruction proved below concerns a specified scalar supporting quadratic. The actual all-source inequality $e^2\le6\Delta$ remains outstanding.
+
+**Theorem 1107.1 (Full-source physical coefficients and branch masses).** Let
+
+$$
+B=\frac{I+b\cdot\boldsymbol\sigma}{2},\qquad b=(x,0,t),\quad
+x\ge0,\quad x^2+t^2<1,\qquad
+A=\frac{I+a\cdot\boldsymbol\sigma}{2},\quad |a|\le1.
+$$
+
+Fix $0\le m<1$ and any finite original law with $\pi_j>0$, $\sum_j\pi_j=1$, $|z_j|=1$ and $\sum_j\pi_jz_j=m$. With $V_z=\operatorname{diag}(1,z)$, take
+
+$$
+\begin{aligned}
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,&
+\sigma_\pi&=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,&
+\mathcal N&=\operatorname{Tr}_E,\\
+P&=\Phi_m(A),&Q&=\Phi_m(B)>0,&
+L&=Q^{-1/2}PQ^{-1/2},\\
+T_z&=\sqrt B\,V_z^*LV_z\sqrt B,&
+Y_\pi&=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+\end{aligned}
+\tag{1107.1}
+$$
+
+Here $\Phi_m$ acts on Bloch vectors by $M_m=\operatorname{diag}(m,m,1)$. Put
+
+$$
+\begin{gathered}
+d=a-b=(d_x,y,d_z),\quad s=1-m^2,\quad
+\gamma=\sqrt{1-x^2-t^2},\quad q=(mx,0,t),\quad
+\eta=\sqrt{1-m^2x^2-t^2},\\
+H=\gamma I_3+\frac{bb^{\mathsf T}}{1+\gamma},\qquad
+J=q\cdot M_md=m^2x d_x+t d_z,\\
+\ell_0=-\frac{J}{\eta^2},\qquad
+\ell=\frac{M_md}{\eta}+\frac{Jq}{\eta^2(1+\eta)}=(j,k,l).
+\end{gathered}
+\tag{1107.2}
+$$
+
+Thus $k=my/\eta$ and $L=(1+\ell_0)I+\ell\cdot\boldsymbol\sigma$. For $z=c+iv$ on the unit circle the exact residual Bloch vector and returned trace are
+
+$$
+\begin{aligned}
+\operatorname{Bloch}(A-T_z)&=v_0+c v_c+v v_s,\\
+v_0&=d-\ell_0b-lHe_z,\\
+v_c&=-jHe_x-kHe_y,\qquad
+v_s=-kHe_x+jHe_y,\\
+\operatorname{Tr}T_z&=1+x\bigl[j(c-m)+kv\bigr].
+\end{aligned}
+\tag{1107.3}
+$$
+
+Both original environmental marginals are $\operatorname{diag}(\pi_j)$. The returned environmental and retained marginals are exactly
+
+$$
+\operatorname{diag}\bigl(\pi_j\operatorname{Tr}T_{z_j}\bigr),
+\qquad \sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+
+Only the total returned trace is fixed: $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$. No branch normalization is performed.
+
+*Proof.* The positive roots have the explicit expressions
+
+$$
+\sqrt B=\frac{(1+\gamma)I+b\cdot\boldsymbol\sigma}{2\sqrt{1+\gamma}},
+\qquad
+Q^{-1/2}=\frac{(1+\eta)I-q\cdot\boldsymbol\sigma}{\eta\sqrt{1+\eta}}.
+$$
+
+Their squares give $B$ and $Q^{-1}$; their eigenvalues are positive. Expanding the second congruence gives (1107.2). For every real $h$,
+
+$$
+\sqrt B(h\cdot\boldsymbol\sigma)\sqrt B
+=\frac{(b\cdot h)I+(Hh)\cdot\boldsymbol\sigma}{2},\qquad
+\sqrt B I\sqrt B=B.
+$$
+
+The phase conjugation sends $\ell$ to $(jc+kv,kc-jv,l)$. Also $q\cdot\ell=J/\eta^2=-\ell_0$, so $\ell_0+mxj+tl=0$. These identities prove all of (1107.3), including its trace. Averaging the trace uses $\mathbb Ec=m$, $\mathbb Ev=0$. Equivalently, its sum is $\operatorname{Tr}(QL)=\operatorname{Tr}P=1$. These are finite positive-root identities for every source rank. $\square$
+
+**Proposition 1107.2 (Signed coordinates, rank three and the exact physical envelopes).** For $r=|b|>0$, write
+
+$$
+n_b=\frac{(x,0,t)}r,\qquad n_\perp=\frac{(t,0,-x)}r,\qquad
+a=Un_b+Vn_\perp+ye_y,\quad U^2+V^2+y^2\le1.
+$$
+
+Let
+
+$$
+p=He_x=\left(\gamma+\frac{x^2}{1+\gamma},0,\frac{xt}{1+\gamma}\right),
+\quad w=|p|=\sqrt{1-t^2},\quad
+e_1=p/w,\quad e_2=e_y,\quad e_3=(-p_z,0,p_x)/w.
+$$
+
+In this orthonormal basis the coefficient matrix is
+
+$$
+N=[v_0\ v_c\ v_s]
+=\begin{pmatrix}
+A_1&-wj&-wk\\
+y&-\gamma k&\gamma j\\
+A_3&0&0
+\end{pmatrix},\qquad A_1=e_1\cdot v_0,
+$$
+
+$$
+\boxed{\ A_3=-\frac{Vx}{rw\eta}
+ \left[\eta-\gamma+\frac{\gamma s t^2}{1+\eta}\right],\qquad
+\det N=-A_3\gamma w(j^2+k^2).\ }
+\tag{1107.4}
+$$
+
+Define the actual loss and error by
+
+$$
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+For the ordered eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$ of
+
+$$
+G=v_cv_c^{\mathsf T}+v_sv_s^{\mathsf T}-v_0v_0^{\mathsf T},
+$$
+
+the exact upper and lower squared envelopes over the original laws are
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2=|v_0+mv_c|^2+s\lambda_1,
+\qquad E_{\min}^2:=\min_\pi e(\pi)^2=|v_0+mv_c|^2+s\lambda_2.\ }
+\tag{1107.5}
+$$
+
+Each extremum is attained by two distinct original phases with positive weights. If $x>0$, $V\ne0$ and $j^2+k^2>0$, then $N$ is invertible, $G$ has inertia $(+,+,-)$, and $E_{\min}>|v_0+mv_c|$.
+
+*Proof.* One has $Hb=b$ and $H^2=\gamma^2I_3+bb^{\mathsf T}$, proving $|p|^2=1-t^2$. In the real $xz$ plane, $\det H=\gamma$, whence
+
+$$
+e_3\cdot b=\gamma t/w,\qquad
+e_3\cdot(t,0,-x)=-x/w,\qquad e_3\cdot He_z=\gamma/w.
+$$
+
+Substitute $d=(U/r-1)b+(V/r)(t,0,-x)+ye_y$ into (1107.2)–(1107.3). The coefficient of $U/r-1$ in $e_3\cdot v_0$ cancels. The remaining term is $A_3$ in (1107.4). The other two columns follow from $He_y=\gamma e_y$. Expansion along the third row gives the determinant. Since $\eta^2-\gamma^2=sx^2$, the bracket in (1107.4) is strictly positive when $x>0$ and $m<1$. Thus the stated hypotheses make $N$ invertible. Sylvester's inertia law applies to $G=N\operatorname{diag}(-1,1,1)N^{\mathsf T}$.
+
+To justify that these vectors compute the full physical trace norm, put $C_0=B^{-1/2}AB^{-1/2}$. The positive unital map
+
+$$
+X\longmapsto Q^{-1/2}\Phi_m(\sqrt B X\sqrt B)Q^{-1/2}
+$$
+
+sends $C_0$ to $L$. Thus $\lambda_{\min}(C_0)I\le L\le\lambda_{\max}(C_0)I$. On the extremal eigenvectors of $C_0$, the difference $C_0-V_z^*LV_z$ has respectively a nonpositive and a nonnegative Rayleigh value. Its determinant is nonpositive, and congruence gives $\det(A-T_z)\le0$. For a Hermitian qubit matrix $(\tau I+u\cdot\boldsymbol\sigma)/2$ the unhalved norm is $\max(|\tau|,|u|)$; the determinant sign makes it $|u|$. This proves the required norm identification without setting $\tau$ to zero. Apply §1097's upper and §1105's lower circle theorem to obtain (1107.5), including singular $N$ and pure $A$.
+
+For completeness the inherited upper support, when $E>0$, is
+
+$$
+S=N^{\mathsf T}N,\quad J_0=\operatorname{diag}(-1,1,1),\quad
+C=S-\lambda_1J_0,\quad \bar v=(1,m,0)^{\mathsf T},\qquad
+\mathcal L(c,v)=\frac{(1,c,v)C\bar v}{E}.
+$$
+
+It majorizes the branch norm and equals $E$ at the mean. In the nonaffine case, $C\bar v\bar v^{\mathsf T}C/E^2-C=hh^{\mathsf T}\ne0$, and the contact chord is $h\cdot(1,c,v)=0$, with endpoints and weights (1097.2). In the affine case any chord through the mean works. If $E=0$, every admissible branch error vanishes. These extrema vary the original experiment's law at fixed $A,B,m$; they assert no compression of a prescribed environment. $\square$
+
+**Proposition 1107.3 (Strict faithful obstruction to scalar-support transfer).** Let $r>0$, $\xi=x/r$, $\zeta=t/r$, $\alpha^2=m^2\xi^2+\zeta^2$ and $R^2=U^2+V^2+y^2$. The exact output radius is
+
+$$
+|M_ma|^2=\alpha^2U^2+(m^2\zeta^2+\xi^2)V^2
+ -2s\xi\zeta UV+m^2y^2.
+\tag{1107.6}
+$$
+
+Use $f,h$ of XVIII Theorem 1078.1, namely
+
+$$
+f(R)=\tfrac12[(1+R)\log((1+R)/2)+(1-R)\log((1-R)/2)],
+\qquad h(R)=\operatorname{atanh}(R)/R,\quad h(0)=1.
+$$
+
+Define the scalar radial potential $\mathcal F_\alpha(a)=f(|a|)-f(\alpha|a|)$ and
+
+$$
+H_{\rm extra}(a)=f(\alpha|a|)-f(|M_ma|),\qquad
+\mathcal B_K(a,b)=K(a)-K(b)-\nabla K(b)\cdot(a-b).
+$$
+
+The actual loss decomposes as
+
+$$
+\Delta=\mathcal B_{\mathcal F_\alpha}(a,b)+\mathcal B_{H_{\rm extra}}(a,b).
+\tag{1107.7}
+$$
+
+The direct radial extension of the supporting quadratic in (1104.5) is
+
+$$
+Q_{\rm sc}=\frac{1-\alpha^2}{1-\alpha^2r^2}(U-r)^2
+ +\left(1+\alpha^2-\frac{2\alpha^2\gamma}{\eta}\right)(V^2+y^2).
+\tag{1107.8}
+$$
+
+It satisfies $Q_{\rm sc}\le4\mathcal B_{\mathcal F_\alpha}(a,b)$. However, there is no finite constant $C$ such that $Q_{\rm sc}\le C\Delta$ for every physical tuple, even at any fixed $m<1$ and with source, reference and both retained states uniformly faithful.
+
+*Proof.* Expansion of $a=(\xi U+\zeta V,y,\zeta U-\xi V)$ proves (1107.6). The potentials add to $F_m(a)=f(|a|)-f(|M_ma|)$, so XVIII Theorem 1078.1 gives (1107.7). At the reference $(U,V,y)=(r,0,0)$, $H_{\rm extra}=0$ and its only potentially nonzero derivative is
+
+$$
+\partial_V H_{\rm extra}=s\xi\zeta r h(\alpha r).
+$$
+
+The full Bregman remainder must therefore retain that linear subtraction. On the old plane $V=0$, its value and tangential gradient vanish at the reference, and its values are nonnegative, as used in §1104. The scalar inequality for (1107.8) follows from Lemma 1104.2 by replacing its transverse variable with $\sqrt{V^2+y^2}$; here $\eta^2=1-\alpha^2r^2$.
+
+For an equatorial reference $b=(r,0,0)$, one has $\alpha=m$, $U=a_x$ and $V=-a_z$, and
+
+$$
+H_{\rm extra}=f(mR)-f\left(\sqrt{m^2(U^2+y^2)+V^2}\right).
+$$
+
+Its value and full gradient at $b$ vanish. Since $f$ strictly increases with nonnegative radius, $\mathcal B_{H_{\rm extra}}=H_{\rm extra}<0$ for $V\ne0$. Hence the nonnegative-remainder transfer in §1104 does not extend to the full source ball.
+
+For unbounded failure, fix $0\le m<1$ and $0<z_*<1$, and take
+
+$$
+b_r=(r,0,0),\qquad a_r=(r^2,r^2,z_*),\qquad r\downarrow0.
+$$
+
+The reference and retained-reference radii tend to zero; the source and retained-source radii tend to $z_*$. Thus a common positive eigenvalue lower bound exists for all four states at all sufficiently small $r$. All three source coordinates are nonzero. The expansions
+
+$$
+\begin{aligned}
+F_m(b_r)&=sr^2/2+O_m(r^4),\\
+\nabla F_m(b_r)&=(sr+O_m(r^3),0,0),\\
+F_m(a_r)&=s h(z_*)r^4+O_{m,z_*}(r^8)
+\end{aligned}
+$$
+
+follow from the even entropy series at zero and differentiability of $f(\sqrt v)$ at $v=z_*^2$. Consequently
+
+$$
+\Delta_r=sr^2/2-sr^3+O_{m,z_*}(r^4)>0,\qquad
+Q_{\rm sc}(a_r,b_r)\longrightarrow sz_*^2>0.
+\tag{1107.9}
+$$
+
+The quotient tends to infinity. This disproves every finite-constant comparison of this scalar quadratic with the actual loss; it does not disprove a bound on the physical roof. $\square$
+
+**Proposition 1107.4 (Exact finite obstruction with its actual physical score).** Take
+
+$$
+r=\frac{20}{101},\quad\gamma=\frac{99}{101},\quad
+m=\frac{202}{401},\quad q_0=mr=\frac{40}{401},\quad\eta=\frac{399}{401},
+\qquad B=\frac{I+rX}{2},\quad
+A=\frac{I+\frac1{50}X+\frac1{100}Y+\frac12Z}{2}.
+$$
+
+Then $A,B,P,Q$ are faithful, $|a|^2=501/2000$, and all their matrix entries have rational real and imaginary parts. Put $U=1/50$, $y=1/100$, $a_z=1/2$. In standard Bloch coordinates the exact coefficients are
+
+$$
+\begin{aligned}
+v_0&=((U-r)/\eta^2,\ y,\ a_z(1-\gamma/\eta)),\\
+v_c&=(-m(U-r)/\eta^2,\ -m\gamma y/\eta,\ 0),\\
+v_s&=(-my/\eta,\ m\gamma(U-r)/\eta^2,\ 0),\\
+j&=m(U-r)/\eta^2,\qquad k=my/\eta.
+\end{aligned}
+\tag{1107.10}
+$$
+
+Here $V=-1/2$ and $A_3=(1-\gamma/\eta)/2>0$, so the coefficient matrix has rank three. For the original antipodal law with weights $(603/802,199/802)$, the actual branch traces and returned environmental masses are
+
+$$
+\begin{aligned}
+(\operatorname{Tr}T_+,\operatorname{Tr}T_-)
+ &=\left(\frac{79680901}{80396505},\frac{9173877}{8932945}\right),\\
+(\pi_+\operatorname{Tr}T_+,\pi_-\operatorname{Tr}T_-)
+ &=\left(\frac{5338620367}{7164221890},\frac{1825601523}{7164221890}\right).
+\end{aligned}
+\tag{1107.11}
+$$
+
+Their sum is one. The actual loss and all-law upper roof obey the strict rational enclosures
+
+$$
+\begin{aligned}
+0.0122005505457694&<\Delta<0.0122005505457695,\\
+0.0240177774187562&<E^2<0.0240177774187563,\\
+Q_{\rm sc}&=\frac{12326657451382033}{58031630153378000}>17\Delta,
+\qquad E^2<2\Delta.
+\end{aligned}
+\tag{1107.12}
+$$
+
+In particular $E^2/\Delta\approx1.96858$ for this fixture. The scalar comparison $Q_{\rm sc}\le6\Delta$ fails while the physical coefficient-six inequality holds strictly at this tuple.
+
+*Proof and exact certificate.* The identities $r^2+\gamma^2=q_0^2+\eta^2=1$ verify the positive-root parameters. Substitution into (1107.2)–(1107.4) gives (1107.10), and (1107.3) at $z=\pm1$ gives (1107.11). Direct congruence by the displayed positive roots verifies positive branch determinants and negative determinants of $A-T_\pm$. The original retained marginals are $P,Q$; the returned retained marginal is the actual weighted sum in Theorem 1107.1.
+
+Here is an explicit rational procedure for (1107.12). For $0\le v<1$, let
+
+$$
+F_N(v)=\sum_{j=1}^N\frac{v^j}{2j(2j-1)},\qquad
+H_N(v)=\sum_{j=0}^{N-1}\frac{v^j}{2j+1}.
+$$
+
+The positive series give
+
+$$
+\begin{aligned}
+0\le f(\sqrt v)+\log2-F_N(v)
+ &\le\frac{v^{N+1}}{2(N+1)(2N+1)(1-v)},\\
+0\le h(\sqrt v)-H_N(v)
+ &\le\frac{v^N}{(2N+1)(1-v)}.
+\end{aligned}
+$$
+
+Use $N=160$ at $R^2=U^2+y^2+a_z^2$, $S^2=m^2(U^2+y^2)+a_z^2$, $r^2$ and $q_0^2$. Signed interval addition in
+
+$$
+\Delta=f(R)-f(S)-f(r)+f(q_0)
+ -r[h(r)-m^2h(q_0)](U-r)
+$$
+
+gives the asserted strict loss interval; the four $\log2$ terms cancel. To check the roof interval without numerical diagonalization, set $b_0=|v_0+mv_c|^2$ and $\mu_\pm=(L_\pm-b_0)/s$, with $L_-=0.0240177774187562$, $L_+=0.0240177774187563$. All principal minors of $\mu_+I-G$ are nonnegative, while at least one principal minor of $\mu_-I-G$ is negative. For a real symmetric matrix this proves $\mu_-<\lambda_1\le\mu_+$. In this fixture $\det(\mu_+I-G)>0$, so the upper endpoint is also strict. All entries and tests are rational. Finally $Q_{\rm sc}>17$ times the upper loss bound and the upper roof bound is less than twice the lower loss bound. This proves (1107.12). The independent local audit implements precisely these finite checks. $\square$
+
+The last fixture supplies no universal coefficient two or four. A separate finite check in the research proof adapts the inherited high-score direction of XVIII §1078.4 and XIX §1096.3: take $p=9/10$, $c=-1/275+i10^{-8}$, $\beta=625/62499$, $\varepsilon=10^{-8}$, $m=3/5$, and
+
+$$
+A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\qquad
+B=\frac1{1+\beta^2+\varepsilon^2}
+\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix}.
+$$
+
+For the original fair phases $(3\pm4i)/5$, its actual finite score satisfies $e_{\rm fair}^2/\Delta>101/20$. Indeed $d_0=\sqrt{1+(1-m^2)\beta^2}=62501/62499$ exactly, and the root parameters are $\gamma=2\varepsilon/(1+\beta^2+\varepsilon^2)$ and $\eta=d_0\gamma$. The independent audit verifies the rational rank-three residual, faithfulness, positive altered returned masses summing to one, and this strict score inequality. For the near-unit radii it brackets square roots by integer square root at scale $10^{100}$ and encloses logarithms after reduction to $[1,2]$ by 130 terms of the atanh series with its geometric tail. These give rational bounds for the finite Bregman loss and fair branch norms. This corroborates the inherited failure of an unrestricted four bound; the sharper boundary supremum $K_*>5$ remains attributed to §1097.
+
+**Proposition 1107.5 (Source-rank and diagonal endpoints).** The formulas (1107.2)–(1107.5) require no source eigenvalue floor and hold for every $A\ge0$, including pure $A$. Their denominators depend only on the faithful reference. At a pure source, the actual loss is still the improper positive Bregman integral of XVIII Theorem 1078.1, with $f(1)=0$.
+
+If $x=0$, including $B=I/2$, the coefficients reduce exactly to
+
+$$
+v_0=(a_x,a_y,0),\quad v_c=-m(a_x,a_y,0),\quad
+v_s=m(-a_y,a_x,0).
+$$
+
+Hence $E^2=s(a_x^2+a_y^2)\le2\Delta$ with arbitrary diagonal source drift. If $m=1$, all original phases equal one and $e=\Delta=0$. If $m=0$, $L$ is diagonal, $T_z$ is phase independent, and XVIII Theorem 1078.2 supplies the known coefficient six.
+
+*Proof.* The source-rank statement follows from the polynomial congruences and the determinant argument, which assume only $A\ge0$. For $x=0$ one has $\eta=\gamma$; substitution gives the displayed coefficients. Their signed Gram eigenvalues are $m^2(a_x^2+a_y^2)$, $0$ and $-s(a_x^2+a_y^2)$, yielding the roof. Here $F_m(b)=0$ and $\nabla F_m(b)=0$, so the actual loss is $F_m(a)$. Since $d f(\sqrt v)/dv=h(\sqrt v)/2\ge1/2$,
+
+$$
+\Delta=f\left(\sqrt{a_z^2+a_x^2+a_y^2}\right)
+ -f\left(\sqrt{a_z^2+m^2(a_x^2+a_y^2)}\right)
+ \ge\frac{s}{2}(a_x^2+a_y^2).
+$$
+
+The other phase endpoints follow directly from the original mean constraint and return formula. At an exactly singular qubit conditional reference, finite supported relative entropy forces $A=B$; its supported ordinary return is then the reference, and $e=\Delta=0$. A rank-one retained reference is handled by its support inverse. These endpoint values do not define the loss of a sequence whose two individual relative entropies diverge at the limiting tuple. $\square$
+
+**Theorem 1107.6 (An explicit simultaneous full-source collapse without a spectral floor).** For $n\ge2$ set
+
+$$
+\begin{gathered}
+\gamma=1/n,\quad r=\sqrt{1-\gamma^2},\quad t=3/5,\quad
+x=\sqrt{r^2-t^2},\quad b=(x,0,t),\\
+s=\gamma^6,\quad m=\sqrt{1-s},\quad
+a=-b+\gamma^{10}\frac{(t,0,-x)}r+\gamma^{10}e_y.
+\end{gathered}
+\tag{1107.13}
+$$
+
+Use the original fair phases $m\pm i\sqrt s$, with weights $1/2$. Every finite source, reference and retained state is faithful, $U=-r$, $V=y=\gamma^{10}\ne0$, and their four smallest eigenvalues satisfy
+
+$$
+\lambda_{\min}(A)\sim\lambda_{\min}(B)
+\sim\lambda_{\min}(P)\sim\lambda_{\min}(Q)\sim\gamma^2/4.
+$$
+
+For the actual finite-tuple loss and error,
+
+$$
+\boxed{\ \Delta_n\sim\frac{16}{25}\gamma^4\longrightarrow0^+,
+\qquad e_{{\rm fair},n}^2\sim\frac{64}{25}\gamma^4,
+\qquad \frac{e_{{\rm fair},n}^2}{\Delta_n}\longrightarrow4.\ }
+\tag{1107.14}
+$$
+
+*Proof.* Orthogonality gives $|a|^2=r^2+2\gamma^{20}<1$, since $2\gamma^{18}<1$. Also $x^2=16/25-\gamma^2\ge39/100>0$ for $n\ge2$. With $q_0=|M_mb|$,
+
+$$
+q_0^2=r^2-sx^2,\qquad \eta^2=\gamma^2+\gamma^6x^2.
+$$
+
+The four squared-radius gaps are $\gamma^2$, $\gamma^2-2\gamma^{20}$, $\eta^2$ and
+
+$$
+1-|M_ma|^2=\gamma^2-2\gamma^{20}
+ +\gamma^6\left[\left(-x+\gamma^{10}t/r\right)^2+\gamma^{20}\right].
+$$
+
+They are all positive and asymptotic to $\gamma^2$. The identity $\lambda_{\min}((I+u\cdot\boldsymbol\sigma)/2)=(1-|u|^2)/[2(1+|u|)]$ proves the eigenvalue assertions.
+
+First use the opposite source $a^{(0)}=-b$ with the same reference and fair phases. The exact plane formulas of §1104, or direct substitution into (1107.3), give
+
+$$
+\Delta^{(0)}=2[r^2h(r)-q_0^2h(q_0)],\qquad
+(e^{(0)}_{\rm fair})^2=\frac{4sx^2}{\gamma^2+sx^2}.
+\tag{1107.15}
+$$
+
+To make the remainder uniform along the specified simultaneous rates, put $H_0(v)=h(\sqrt v)$, $g(v)=vH_0(v)$ and $\delta=sx^2$. Then
+
+$$
+2g'(v)=H_0(v)+(1-v)^{-1},\qquad
+g''(v)=\tfrac12H_0'(v)+\tfrac12(1-v)^{-2}.
+$$
+
+The positive series gives $0\le H_0'(v)\le[2(1-v)]^{-1}$. On the entire interval $q_0^2\le v\le r^2$, therefore,
+
+$$
+0\le g''(v)\le\frac{3}{4\gamma^4}.
+$$
+
+Taylor's theorem consequently gives the explicit finite bound
+
+$$
+\left|\Delta^{(0)}-\delta[h(r)+\gamma^{-2}]\right|
+ \le\frac{3\delta^2}{4\gamma^4}.
+$$
+
+Since $h(r)=O(\log(1/\gamma))$, $\delta=\gamma^6x^2$ and $x\to4/5$, this proves
+
+$$
+\Delta^{(0)}=x^2\gamma^4+x^2\gamma^6h(r)+O(\gamma^8)
+ \sim x^2\gamma^4,\qquad
+(e^{(0)}_{\rm fair})^2=\frac{4x^2\gamma^4}{1+\gamma^4x^2}
+ \sim4x^2\gamma^4.
+$$
+
+It remains to control the perturbation at the same collapsing reference. The preparation $\mathcal E_\pi(A)=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*$, partial trace, and ordinary Petz map $\mathcal R_\sigma$ are CPTP for every finite $n$. In particular $\operatorname{Tr}\mathcal R_\sigma(X)=\operatorname{Tr}(Q^{-1/2}XQ^{-1/2}Q)=\operatorname{Tr}X$, even when $Q$ has a very small eigenvalue. Trace-norm contractivity yields
+
+$$
+|e_{\rm fair}(a)-e_{\rm fair}(a^{(0)})|
+ \le2\|A-A^{(0)}\|_1=2\sqrt2\,\gamma^{10}.
+\tag{1107.16}
+$$
+
+This estimate uses the whole physical map; it introduces no inverse-eigenvalue factor. On the source segment $a_\theta=-b+\theta\gamma^{10}(n_\perp+e_y)$, one has
+
+$$
+1-|a_\theta|^2\ge\gamma^2-2\gamma^{20}\ge\gamma^2/2,
+\qquad |M_ma_\theta|\le|a_\theta|.
+$$
+
+For $F_m(a)=f(|a|)-f(|M_ma|)$ its gradient is $h(|a|)a-h(|M_ma|)M_m^2a$. Its norm on this segment and at $b$ is $O(\log(1/\gamma))$, uniformly along the family. Integrating the difference of this gradient and $\nabla F_m(b)$ along the segment bounds the change in the actual Bregman loss by
+
+$$
+|\Delta_n-\Delta^{(0)}|=O(\gamma^{10}\log(1/\gamma))=o(\gamma^4).
+$$
+
+Equation (1107.16) similarly gives $e_{{\rm fair},n}^2-(e^{(0)}_{\rm fair})^2=O(\gamma^{12})$. These estimates prove (1107.14), including eventual strict positivity of the loss. In fact XVIII Theorem 1078.1 gives strict positivity at every finite $n$, since $x>0$ and $a\ne b$. The actual returned branch traces are exactly $1\pm mx\gamma^{13}/\eta$; their masses are half these values and sum to one. Thus no normalization or singular-limit entropy substitution enters the proof. $\square$
+
+**Outstanding physical inequality and scope.** With the coefficients of Theorem 1107.1, the all-source coefficient-six target is exactly
+
+$$
+6\mathcal B_{F_m}(a,b)\ \mathrel{\stackrel{?}{\ge}}
+|v_0+mv_c|^2+s\sup_{|n|=1}
+\left[(n\cdot v_c)^2+(n\cdot v_s)^2-(n\cdot v_0)^2\right].
+$$
+
+Proposition 1107.3 rules out only the displayed scalar-transfer mechanism. It supplies no counterexample to this actual inequality, which remains open here. The arbitrary-channel $C(2)=6$ problem remains separate.
+
+Theorem 1107.1 and (1107.4) evaluate the full-source coefficients of the inherited circle theorems. In particular $V\ne0$ is an independent real displacement absent from §1104's source plane. Section 1106.1 already treats the equatorial disk $U=r$ with imaginary and population displacements; §1106.4 treats real sources with $y=0$ and $|U|\ge r$. The faithful counterexample path above has $U=r^2<r$ and all three coordinates nonzero. Its failed scalar quadratic is not the valid anisotropic supporting quadratic in (1106.2). The simultaneous tilted, opposite-source family (1107.13) is a specified joint-rate extension of §1104.3's ordered sharpness construction, distinct from §1106.3's equatorial displacement family. It proves an attained lower example approaching four, not an upper bound on all sources.
+
+The full-coordinate formulas, physical masses, scalar-transfer obstruction and joint-collapse family originate in `complex-phase-mps-20261210/petz-full-bloch/proof.txt`, dated 10 December 2026, initially based on Theory `4b377cb8d7a324708a75c71b8180b118f9c814d3`. This append independently checks them against the fixed source through §1106 and supplies the uniform remainder estimates above. The original proof and its replay were treated as read-only during this audit. The local `audit.py` and `audit-output.txt` provide independent exact algebra and rational finite certificates. These are ordinary mathematical results; no Lean build, ingestion, formal acceptance or publication is claimed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,81 @@
+**Proposition 1107.3 (Strict faithful obstruction to scalar-support transfer).** Let $r>0$, $\xi=x/r$, $\zeta=t/r$, $\alpha^2=m^2\xi^2+\zeta^2$ and $R^2=U^2+V^2+y^2$. The exact output radius is
+
+$$
+|M_ma|^2=\alpha^2U^2+(m^2\zeta^2+\xi^2)V^2
+ -2s\xi\zeta UV+m^2y^2.
+\tag{1107.6}
+$$
+
+Use $f,h$ of XVIII Theorem 1078.1, namely
+
+$$
+f(R)=\tfrac12[(1+R)\log((1+R)/2)+(1-R)\log((1-R)/2)],
+\qquad h(R)=\operatorname{atanh}(R)/R,\quad h(0)=1.
+$$
+
+Define the scalar radial potential $\mathcal F_\alpha(a)=f(|a|)-f(\alpha|a|)$ and
+
+$$
+H_{\rm extra}(a)=f(\alpha|a|)-f(|M_ma|),\qquad
+\mathcal B_K(a,b)=K(a)-K(b)-\nabla K(b)\cdot(a-b).
+$$
+
+The actual loss decomposes as
+
+$$
+\Delta=\mathcal B_{\mathcal F_\alpha}(a,b)+\mathcal B_{H_{\rm extra}}(a,b).
+\tag{1107.7}
+$$
+
+The direct radial extension of the supporting quadratic in (1104.5) is
+
+$$
+Q_{\rm sc}=\frac{1-\alpha^2}{1-\alpha^2r^2}(U-r)^2
+ +\left(1+\alpha^2-\frac{2\alpha^2\gamma}{\eta}\right)(V^2+y^2).
+\tag{1107.8}
+$$
+
+It satisfies $Q_{\rm sc}\le4\mathcal B_{\mathcal F_\alpha}(a,b)$. However, there is no finite constant $C$ such that $Q_{\rm sc}\le C\Delta$ for every physical tuple, even at any fixed $m<1$ and with source, reference and both retained states uniformly faithful.
+
+*Proof.* Expansion of $a=(\xi U+\zeta V,y,\zeta U-\xi V)$ proves (1107.6). The potentials add to $F_m(a)=f(|a|)-f(|M_ma|)$, so XVIII Theorem 1078.1 gives (1107.7). At the reference $(U,V,y)=(r,0,0)$, $H_{\rm extra}=0$ and its only potentially nonzero derivative is
+
+$$
+\partial_V H_{\rm extra}=s\xi\zeta r h(\alpha r).
+$$
+
+The full Bregman remainder must therefore retain that linear subtraction. On the old plane $V=0$, its value and tangential gradient vanish at the reference, and its values are nonnegative, as used in §1104. The scalar inequality for (1107.8) follows from Lemma 1104.2 by replacing its transverse variable with $\sqrt{V^2+y^2}$; here $\eta^2=1-\alpha^2r^2$.
+
+For an equatorial reference $b=(r,0,0)$, one has $\alpha=m$, $U=a_x$ and $V=-a_z$, and
+
+$$
+H_{\rm extra}=f(mR)-f\left(\sqrt{m^2(U^2+y^2)+V^2}\right).
+$$
+
+Its value and full gradient at $b$ vanish. Since $f$ strictly increases with nonnegative radius, $\mathcal B_{H_{\rm extra}}=H_{\rm extra}<0$ for $V\ne0$. Hence the nonnegative-remainder transfer in §1104 does not extend to the full source ball.
+
+For unbounded failure, fix $0\le m<1$ and $0<z_*<1$, and take
+
+$$
+b_r=(r,0,0),\qquad a_r=(r^2,r^2,z_*),\qquad r\downarrow0.
+$$
+
+The reference and retained-reference radii tend to zero; the source and retained-source radii tend to $z_*$. Thus a common positive eigenvalue lower bound exists for all four states at all sufficiently small $r$. All three source coordinates are nonzero. The expansions
+
+$$
+\begin{aligned}
+F_m(b_r)&=sr^2/2+O_m(r^4),\\
+\nabla F_m(b_r)&=(sr+O_m(r^3),0,0),\\
+F_m(a_r)&=s h(z_*)r^4+O_{m,z_*}(r^8)
+\end{aligned}
+$$
+
+follow from the even entropy series at zero and differentiability of $f(\sqrt v)$ at $v=z_*^2$. Consequently
+
+$$
+\Delta_r=sr^2/2-sr^3+O_{m,z_*}(r^4)>0,\qquad
+Q_{\rm sc}(a_r,b_r)\longrightarrow sz_*^2>0.
+\tag{1107.9}
+$$
+
+The quotient tends to infinity. This disproves every finite-constant comparison of this scalar quadratic with the actual loss; it does not disprove a bound on the physical roof. $\square$
+
