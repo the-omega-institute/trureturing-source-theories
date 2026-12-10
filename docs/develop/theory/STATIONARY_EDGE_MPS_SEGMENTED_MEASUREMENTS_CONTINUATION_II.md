@@ -1866,3 +1866,182 @@ $$
 This remains true on every original class spectral pair by compression. Each local projection annihilates every null vector in its fixed slot endpoints and local parity. It therefore annihilates the original null synthesis after global parity and after removal of its common positive parity radical. Each $K_s$ fixes that synthesis, and associating the factors in either order proves (108.5). As a finite exact check take $h=1/2$, supply $(5)$, start vertex one, end vertex two, and the single odd edge $(2,1)$. For the symmetric unit labels in degree zero on both orientation circles in each class, the original cross pairing is $521185594/64072265625>0$. It remains equal to this value after the full-strength dark projection.
 
 ## 追加锚（本行以下为增补区）
+
+## 109. Positive source moments and the cost of physical frame norming
+
+The results concern the actual Definition 94.1 source at Theory pin `a231c6f0ff7f54363a0f94f5fc653dd47f669be3`. Its positive moments, even after the original spectral projections, have flat leading rate $E$. Positive averages of physical parameter vectors have an exponential norming cost on deep bands. A separate finite Fourier comparison supplies a sufficient inequality, but its required asymptotics and the original $E+s$ upper target remain unproved.
+
+### 109.1. Physical conventions and the original projections
+
+Fix $0<h\le1$ and a specified legal supply sequence $\mathcal S=(\ell_1,\ldots,\ell_B)$, with positive integer lengths, $T=\sum_b\ell_b\to\infty$ and $B=o(T)$. Set
+$$
+ r=1/75,\quad a=24/25,\quad b=79/75,\quad R=b/a=79/72,
+ \quad E=E_{\rm pair}(h)>0,\quad p=e^{-ET},
+$$
+$$
+ \kappa=(125/128)^{1/4},\quad c_*=R^{-9}/128,\quad
+ \Gamma=917h^2/17910000,\qquad E\le158h^2/3110321<\Gamma.
+\tag{109.1}
+$$
+Keep the real stationary model of §§90,106: one frame throughout each supply, edge $(i,j)$ meaning $j\to i$, path amplitude $3^{-B/2}\prod\sqrt{M_{ij}}$, every original endpoint tuple $z$ and one GLOBAL count-parity mask $\epsilon$. There is no preparation at an internal cut or normalization of an endpoint sector. The coefficient states here use the original independent probability Haar frames: angular mass $d\theta/(2\pi)$, two circles of mass $1/2$ in each class when $h<1$, and the duplicate alternative circle merged to mass one at $h=1$. The two orientations occupy the same physical sector. These moment statements do not replace Haar by arbitrary priors; the existing physical transfer, when its energy hypothesis is proved, applies to independent Borel priors, including moving, atomic and singular ones.
+
+In sector $\nu=(z,\epsilon)$ let $S_\delta$ be the FULL coefficient substate of §93, and let $W_\delta$ be exactly Definition 94.1's central synthesis, with columns $\sqrt{\alpha_\epsilon w_{\delta,\sigma}}a_{\delta,\sigma,z,\epsilon,k}$, $\alpha_\epsilon=(8/25)^{|\epsilon|}$ and the original surviving index set. Write
+$$
+ Q_\delta=W_\delta W_\delta^*,\quad
+ \Delta_\delta=S_\delta-Q_\delta\succeq0,\quad d_{\delta,\nu}=\operatorname{Tr}\Delta_\delta,
+ \quad A=G_0=W_0^*W_0,\ C=G_h=W_h^*W_h,\ D=W_0^*W_h.
+$$
+For $T\ge10$, §§92–93 give
+$$
+ \sum_{\delta,\nu}d_{\delta,\nu}\le\tau_T
+ :=4\,144^9(1+79^2T^2)75^{-T}+4(200/199)^9e^{-\Gamma T}.
+\tag{109.2}
+$$
+All $S_\delta,Q_\delta$ are positive contractions. Define the ORIGINAL spectral projections and physical substates by
+$$
+ P_\delta^>=\mathbf1_{(p,1]}(G_\delta),\quad
+ G_\delta^>=G_\delta|_{\operatorname{ran}P_\delta^>},\quad
+ D^>=P_0^>DP_h^>,\quad Q_\delta^>=W_\delta P_\delta^>W_\delta^*.
+$$
+Source matrices on projected spaces are understood as maps between these ranges. In particular
+$$
+ t_{ij}=\operatorname{Tr}(Q_0^{i+1}Q_h^{j+1})
+       =\operatorname{Tr}(D^*A^iDC^j)\ge0,\qquad
+ t_{ij}^>=\operatorname{Tr}((D^>)^*(G_0^>)^iD^>(G_h^>)^j).
+\tag{109.3}
+$$
+This trace identity does not commute the two physical states. $D$ retains the negative first Fourier index in (94.1), every complex phase and every orientation interaction; it is never replaced entrywise by a positive source.
+
+### 109.2. Actual positive moments have the same rate above the ridge
+
+**Theorem 109.1 (Finite bounds and uniform growing-degree rate).** Suppose $T\ge10$ and
+$$
+ 128(3b^2/a^3)^B\kappa^{T-3B}\le1.
+\tag{109.4}
+$$
+For integers $m\ge2$ put
+$$
+ L_m=e^{-ET-1/36}(2\pi mT)^{-m}c_*^m
+       (a/9)^{B(m-2)}(a^2/(9b))^{2B}.
+$$
+In every original affine parity sector and for all integers $i,j\ge0$,
+$$
+ L_{i+j+4}-(i+j+4)\tau_T-2R^{2B}e^{-2ET}
+ \le t_{ij}^>\le R^{2B}e^{-ET}.
+\tag{109.5}
+$$
+Consequently, if integers $d_T\ge0$ obey
+$$
+ (d_T+4)\{B+\log[(d_T+4)T]\}=o(T),
+\tag{109.6}
+$$
+then, uniformly in the original sectors and $0\le i+j\le d_T$,
+$$
+ t_{ij}^>=e^{-ET+o(T)}.
+\tag{109.7}
+$$
+With $\mathcal L_p^>X=G_0^>X+XG_h^>+pX$, the actual Sylvester moments likewise satisfy
+$$
+ \mu_k^>:=\langle D^>,(\mathcal L_p^>)^kD^>\rangle_{\rm HS}
+ =\sum_{i+j+l=k}\frac{k!}{i!j!l!}p^l t_{ij}^>
+ =e^{-ET+o(T)},\qquad 0\le k\le d_T.
+\tag{109.8}
+$$
+Remainders refer to the fixed $h$ and specified sparse sequence, with the displayed uniformities; they are not uniform over all sparse sequences. Condition (109.4) is eventual on every such sequence. In particular the above-ridge bare source is eventually nonzero; no specified deeper band is asserted nonzero.
+
+*Proof.* For the original unnormalized real overlap $H_z(M,N)$, the Perron bound and the single global parity estimate of §§86,90 give
+$$
+ H_z(M,N)\ge(a^2/(9b))^B\rho(\mathsf H(M,N))^T,
+ \quad H_z(M,M)\ge(a/9)^B,\quad H_{z,\epsilon}(M,N)\ge H_z(M,N)/128
+$$
+under (109.4). Thus every affine sector is realizable eventually. The FULL coefficient feature is
+$$
+ F_{\delta,\sigma}(\theta)=\sqrt{\alpha_\epsilon}f_{\delta,\sigma}(\theta)
+ =\frac{\sqrt{\alpha_\epsilon}}{b_{\delta,\epsilon}(\theta)}\Pi_\epsilon v_{M,z},
+ \qquad R^{-9/2}\le\frac{\sqrt{\alpha_\epsilon}}{b_{\delta,\epsilon}(\theta)}\le1.
+$$
+Its count coordinates and real-angle kernels are positive, and its true Haar integral is $S_\delta$. Choose an actual pair attaining $E$. At these reference frames the cross kernel is at least $c_*(a^2/(9b))^Be^{-ET/2}$, and each identical-frame same-class kernel is at least $c_*(a/9)^B$. Since $|q'_e|\le2r/3$, $q_e\ge a/3$ and $\sum m_e\le T/2$, every nonzero feature coordinate has $|\partial_\theta\log F[n]|\le T/72$. Restrict each of the $m=u+v$ variables in the true cyclic integral for $\operatorname{Tr}(S_0^uS_h^v)$, $u,v\ge1$, to an arc of radius $1/(mT)$ about its class reference on its chosen actual circle. Each arc has original probability at least $(2\pi mT)^{-1}$, including an unmerged circle's half mass. The product changes by at most the lower factor $e^{-1/36}$; there are two cross links and $m-2$ same-class links. Hence $\operatorname{Tr}(S_0^uS_h^v)\ge L_m$.
+
+For positive contractions, telescoping powers in trace norm gives an absolute deletion error at most $(u+v)\tau_T$ on replacing $S$ by $Q$. No operator monotonicity of noncommuting powers is used. For the original ridge deletion and $u,v\ge2$, functional calculus within each class gives
+$$
+ 0\le\operatorname{Tr}(Q_0^uQ_h^v)
+   -\operatorname{Tr}((Q_0^>)^u(Q_h^>)^v)
+ \le[p^{u-1}+p^{v-1}]\operatorname{Tr}(Q_0Q_h)
+ \le2R^{2B}e^{-2ET}.
+$$
+Use $t_{ij}^>\ge t_{i+1,j+1}^>$ for the lower bound (109.5); the upper bound is the original bare overlap bound. Under (109.6), $\log L_m=-ET-o(T)$ uniformly in the required range, whereas both deletion errors have strictly faster rates. Finally the commuting left and right multiplication operators give (109.8): retain $t_{k0}^>$ for its lower bound and use $(2+p)^kR^{2B}e^{-ET}$ for its upper bound. Positivity was used before Fourier deletion, with the actual signed source recovered by exact trace identities. $\square$
+
+### 109.3. Actual frame tests require exponential total weight
+
+**Theorem 109.2 (Raw and normalized physical parameter tests).** In a fixed original sector let $\Xi_\delta$ be any finite positive measure on actual class-$\delta$ frames, of mass $M_\delta$. Define
+$$
+ B_\Xi=\int|\Pi_\epsilon v_{M,z}\rangle\langle\Pi_\epsilon v_{M,z}|\,d\Xi_\delta(M),
+ \quad S_\Xi=W_\delta^*B_\Xi W_\delta,\quad L_T^{\rm raw}=2(T+1)R^9.
+$$
+On the ENTIRE original central label space,
+$$
+ S_\Xi\preceq L_T^{\rm raw}M_\delta(G_\delta^2+d_{\delta,\nu}G_\delta).
+\tag{109.9}
+$$
+For any nonzero original class spectral band $P$ with $0<G_\delta|_P\preceq t_T I$, put $A_P=PG_\delta P$. If $PS_\Xi P\succeq\eta_T A_P$ with $\eta_T>0$, necessarily
+$$
+ M_\delta\ge\frac{\eta_T}{L_T^{\rm raw}(t_T+d_{\delta,\nu})}.
+\tag{109.10}
+$$
+In particular, for $t_T=e^{-\xi T+o(T)}$, fixed $0<\xi<E$, and $\eta_T=e^{-o(T)}$, this is $M_\delta\ge e^{\xi T-o(T)}$. Subexponential positive total weight cannot norm that band with subexponential loss.
+
+*Proof.* The full feature on one orientation has at most $2d_\epsilon+1\le T+1$ Fourier labels. Writing it as its full weighted synthesis times the angular evaluation vector gives evaluation norm squared $(2d_\epsilon+1)/w_{\delta,\sigma}\le2(T+1)$. Hence $|F\rangle\langle F|\preceq2(T+1)S_\delta$. Passing to the physical vector costs at most $R^9$. Integrating and using $S_\delta=Q_\delta+\Delta_\delta$ gives
+$$
+ W_\delta^*S_\delta W_\delta
+ =G_\delta^2+W_\delta^*\Delta_\delta W_\delta
+ \preceq G_\delta^2+d_{\delta,\nu}G_\delta,
+$$
+proving (109.9). Compress by the SAME spectral projection $P$ and use $PG_\delta^2P\preceq t_TA_P$. Pair with any positive-energy vector to prove (109.10). Since $d_{\delta,\nu}\le\tau_T$ and $\Gamma>E>\xi$, its denominator has rate $\xi$ up to subexponential factors. Under (109.4), $\|\Pi_\epsilon v_{M,z}\|^2\ge(a/9)^B/128$ uniformly in actual frames. Normalizing each TEST vector therefore multiplies the right side of (109.9) by at most $128(9/a)^B=e^{o(T)}$ and preserves the weight-rate lower bound. This does not normalize the physical experiment. $\square$
+
+The scope is positive mixtures of parameter-frame vectors. It excludes neither §108's placement probes nor signed Fourier combinations nor arbitrary word-space tests. A unit Fourier column may require exponentially large signed angular coefficients; (109.10) is not a lower bound on its norming efficiency.
+
+### 109.4. A binding finite Fourier test and the exact open estimate
+
+**Proposition 109.3 (Normalized-Fourier sufficient comparison).** On the actual retained Fourier/orientation coordinates put $J_\delta=\operatorname{diag}(G_\delta)$. A zero diagonal coordinate may be omitted because positivity of the FULL joint Gram forces its entire row, including $D$, to vanish. Suppose exact Hermitian comparisons on the remaining coordinates give $G_\delta\succeq\eta_\delta J_\delta$, with $0<\eta_\delta\le1$ and $\eta=\min(\eta_0,\eta_h)$. For $\mathcal L_pX=AX+XC+pX$ on the unprojected original matrix space,
+$$
+ \begin{aligned}
+ K_p&=\langle D,\mathcal L_p^{-1}D\rangle_{\rm HS}\\
+ &\le\sum_{k,l}\frac{|D_{kl}|^2}{\eta(J_{0,kk}+J_{h,ll})+p}
+ \le\eta^{-1}\sum_{k,l}\frac{|D_{kl}|^2}{J_{0,kk}+J_{h,ll}+p}.
+ \end{aligned}
+\tag{109.11}
+$$
+Quadratic-form inverse order proves the first inequality, and $\eta\le1$ proves the second. The normalized matrix $J_\delta^{-1/2}G_\delta J_\delta^{-1/2}$ is exactly the Gram of the normalized physical Fourier columns. Its lower bound requires all complex off-diagonal entries and original orientation interactions. Nonzero column dependencies can make a positive $\eta$ impossible; it is a hypothesis, not a consequence of normalization. This is an unprojected comparison, never a compression of an inverse.
+
+Thus $\eta\ge e^{-o(T)}$ and a rate-$E$ upper bound on the final scalar score in (109.11), uniformly over original sectors, would suffice for the missing energy bound through the existing transfer. Neither asymptotic requirement is established by column tails or (109.7)–(109.8).
+
+More intrinsically, retain exactly §106.2's bands
+$$
+ P_{\delta,\nu,j}=\mathbf1_{(2^{-j-1},2^{-j}]\cap(p,1]}(G_{\delta,\nu}),
+ \quad 0\le j\le\lfloor ET/\log2\rfloor,\quad
+ Z_{\nu,j,l}=\|P_{0,\nu,j}D_\nu P_{h,\nu,l}\|_{\rm F}^2.
+$$
+The exact remaining obstruction is the unproved estimate
+$$
+ \max_{\nu,j,l}2^{\min(j,l)}Z_{\nu,j,l}\le e^{-ET+o(T)}
+\tag{109.12}
+$$
+with one remainder uniform over sectors and bands on the specified sequence. The corresponding band contribution to $K_p^>$ lies between $2^{\min(j,l)}Z/3$ and $2^{\min(j,l)+1}Z$. There are only $e^{o(T)}$ terms, so (109.12) is equivalent to $K_p^>\le e^{-ET+o(T)}$. At depth $\xi T$, it asks for $Z\le e^{-(E+\xi)T+o(T)}$; the flat global positive-moment rates supply no such localization. Nor does Theorem 109.2 establish capture of this signed source by §108's placement tests. No desired exponent or physical exponent defect follows here. If the missing bound is proved, §§90–94,106 give the original collective minimax exponent $E$ and $F_\pi(e^{-sT})\le e^{-(E+s)T+o(T)}$ for the allowed independent priors; this is not a matching equality for each prior pair.
+
+### 109.5. A generic Gram ambiguity, explicitly outside the MPS model
+
+For comparison ONLY, fix $0<\xi<E/2$, nonnegative integers $d=o(T)$, $m=d+1$, $t=e^{-\xi T}$, $c=p=e^{-ET}$ and $u=1/[m(m+1)]$. Set $\lambda_i=t+iu/2$, $x_i=2\lambda_i+p$ for $0\le i\le m$, and $w_i^{\rm ev,od}=c\binom mi/2^{m-1}$ on the indicated parity, zero otherwise. Both comparison problems have $A=C=\operatorname{diag}(\lambda_i)$ and $D_{\rm ev,od}=\operatorname{diag}(\sqrt{w_i^{\rm ev,od}})$. Eventually $w_i\le c\le t^2\le\lambda_i^2$, so their joint Grams are positive, all class eigenvalues exceed the same ridge $p$, and each class trace is $(m+1)t+1/4<1$. Source-free mutually orthogonal directions can complete both class traces to one with identical spectra in the two problems.
+
+These Grams have finite syntheses: in disjoint two-dimensional spaces take $U_i=\sqrt{\lambda_i}e_i$ and $V_i=\sqrt{\lambda_i}[(\sqrt{w_i}/\lambda_i)e_i+\sqrt{1-w_i/\lambda_i^2}f_i]$. Finite differences give identical bivariate moments through total degree $d$ and identical Sylvester moments through degree $d$, exactly. Yet $K_{\rm ev}=e^{-(E-\xi)T+o(T)}$, $K_{\rm od}=e^{-ET+o(T)}$, with the strictly positive exact gap
+$$
+ K_{\rm ev}-K_{\rm od}
+ =\frac{c\,m!u^m}{2^d\prod_{i=0}^m(2t+p+iu)}>0.
+\tag{109.13}
+$$
+Indeed $c/[2^d(2t+p)]\le K_{\rm ev}\le c/(2t+p)$ and $c/(2t+1/(m+1)+p)\le K_{\rm od}\le c/u$ give these rates; partial fractions give (109.13). At the common floor $q=t$, $\sum_i t^2w_i/x_i^2$ has rate $E$ for the even pair and $E+2\xi$ for the odd pair: use the even zero atom and, for the odd pair, $u\le x_i\le2t+1/(m+1)+p$. Thus generic positivity, identical class spectra and these exact truncated moments do not determine the inverse or floor rate. These are NON-MPS comparison syntheses, not actual physical frames, not a match to the actual MPS moment values, and not a counterexample to the physical $E+s$ target.
+
+**Source and verification.** This repo-derived append adapts `../mps/proof.txt` (SHA-256 `5bde77616a1435159cb963ae677ace8a8e919af4991e092c8947d2742daa6a03`) and `../mps/cross_band_replay.py` (`6e5dd81f74ded9747cfdf0728fa5e40fab455ed80016ecae1298febd46c1023a`), checked against the preserved pinned excerpts and `source-pins.json`. The drafting agent audited the proofs sequentially and reran the replay functions without writing their outputs; every reconstructed result matched the preserved JSON and imported-code hashes. Exact $\mathbb Q(i,\sqrt3)$ checks cover 42 physical bivariate moments, 24 Sylvester expansions, and normalized-Fourier comparisons with dyadic exponents $(11,1)$ and $(12,14)$ on supplies $(8,8)$ at $h=1$ and $(10,1,2)$ at $h=1/2$. The source's global orientation factor is restored in EVERY squared expression, respectively $1/2$ and $1/4$; signed and nonreal entries are retained. A literal $T=5$ shared-parity reconstruction and separately labelled rational NON-MPS degrees $1,3,5,8$ also replayed exactly.
+
+The physical replay uses identity projections on its finite original labels and diagnostic ridges $0,1/1000$, not $e^{-ET}$; these fixtures have no nonempty original above-ridge bands. They verify finite identities and (109.11)'s certificates, not (109.7)'s asymptotics or (109.12). The asymptotic theorems rest on the displayed analytic proofs. No independent external reviewer, literature priority, Lean/kernel verification, official acceptance or solved $E+s$ exponent is claimed. Only this durable append was created; no Git or Lean mutation, build, worktree, PR, external message, download or disposable tree was made.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,12 @@
+### 109.5. A generic Gram ambiguity, explicitly outside the MPS model
+
+For comparison ONLY, fix $0<\xi<E/2$, nonnegative integers $d=o(T)$, $m=d+1$, $t=e^{-\xi T}$, $c=p=e^{-ET}$ and $u=1/[m(m+1)]$. Set $\lambda_i=t+iu/2$, $x_i=2\lambda_i+p$ for $0\le i\le m$, and $w_i^{\rm ev,od}=c\binom mi/2^{m-1}$ on the indicated parity, zero otherwise. Both comparison problems have $A=C=\operatorname{diag}(\lambda_i)$ and $D_{\rm ev,od}=\operatorname{diag}(\sqrt{w_i^{\rm ev,od}})$. Eventually $w_i\le c\le t^2\le\lambda_i^2$, so their joint Grams are positive, all class eigenvalues exceed the same ridge $p$, and each class trace is $(m+1)t+1/4<1$. Source-free mutually orthogonal directions can complete both class traces to one with identical spectra in the two problems.
+
+These Grams have finite syntheses: in disjoint two-dimensional spaces take $U_i=\sqrt{\lambda_i}e_i$ and $V_i=\sqrt{\lambda_i}[(\sqrt{w_i}/\lambda_i)e_i+\sqrt{1-w_i/\lambda_i^2}f_i]$. Finite differences give identical bivariate moments through total degree $d$ and identical Sylvester moments through degree $d$, exactly. Yet $K_{\rm ev}=e^{-(E-\xi)T+o(T)}$, $K_{\rm od}=e^{-ET+o(T)}$, with the strictly positive exact gap
+$$
+ K_{\rm ev}-K_{\rm od}
+ =\frac{c\,m!u^m}{2^d\prod_{i=0}^m(2t+p+iu)}>0.
+\tag{109.13}
+$$
+Indeed $c/[2^d(2t+p)]\le K_{\rm ev}\le c/(2t+p)$ and $c/(2t+1/(m+1)+p)\le K_{\rm od}\le c/u$ give these rates; partial fractions give (109.13). At the common floor $q=t$, $\sum_i t^2w_i/x_i^2$ has rate $E$ for the even pair and $E+2\xi$ for the odd pair: use the even zero atom and, for the odd pair, $u\le x_i\le2t+1/(m+1)+p$. Thus generic positivity, identical class spectra and these exact truncated moments do not determine the inverse or floor rate. These are NON-MPS comparison syntheses, not actual physical frames, not a match to the actual MPS moment values, and not a counterexample to the physical $E+s$ target.
+

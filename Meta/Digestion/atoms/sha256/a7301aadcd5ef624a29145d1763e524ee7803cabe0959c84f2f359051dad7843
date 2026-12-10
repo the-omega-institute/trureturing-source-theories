@@ -1,0 +1,27 @@
+**Theorem 109.2 (Raw and normalized physical parameter tests).** In a fixed original sector let $\Xi_\delta$ be any finite positive measure on actual class-$\delta$ frames, of mass $M_\delta$. Define
+$$
+ B_\Xi=\int|\Pi_\epsilon v_{M,z}\rangle\langle\Pi_\epsilon v_{M,z}|\,d\Xi_\delta(M),
+ \quad S_\Xi=W_\delta^*B_\Xi W_\delta,\quad L_T^{\rm raw}=2(T+1)R^9.
+$$
+On the ENTIRE original central label space,
+$$
+ S_\Xi\preceq L_T^{\rm raw}M_\delta(G_\delta^2+d_{\delta,\nu}G_\delta).
+\tag{109.9}
+$$
+For any nonzero original class spectral band $P$ with $0<G_\delta|_P\preceq t_T I$, put $A_P=PG_\delta P$. If $PS_\Xi P\succeq\eta_T A_P$ with $\eta_T>0$, necessarily
+$$
+ M_\delta\ge\frac{\eta_T}{L_T^{\rm raw}(t_T+d_{\delta,\nu})}.
+\tag{109.10}
+$$
+In particular, for $t_T=e^{-\xi T+o(T)}$, fixed $0<\xi<E$, and $\eta_T=e^{-o(T)}$, this is $M_\delta\ge e^{\xi T-o(T)}$. Subexponential positive total weight cannot norm that band with subexponential loss.
+
+*Proof.* The full feature on one orientation has at most $2d_\epsilon+1\le T+1$ Fourier labels. Writing it as its full weighted synthesis times the angular evaluation vector gives evaluation norm squared $(2d_\epsilon+1)/w_{\delta,\sigma}\le2(T+1)$. Hence $|F\rangle\langle F|\preceq2(T+1)S_\delta$. Passing to the physical vector costs at most $R^9$. Integrating and using $S_\delta=Q_\delta+\Delta_\delta$ gives
+$$
+ W_\delta^*S_\delta W_\delta
+ =G_\delta^2+W_\delta^*\Delta_\delta W_\delta
+ \preceq G_\delta^2+d_{\delta,\nu}G_\delta,
+$$
+proving (109.9). Compress by the SAME spectral projection $P$ and use $PG_\delta^2P\preceq t_TA_P$. Pair with any positive-energy vector to prove (109.10). Since $d_{\delta,\nu}\le\tau_T$ and $\Gamma>E>\xi$, its denominator has rate $\xi$ up to subexponential factors. Under (109.4), $\|\Pi_\epsilon v_{M,z}\|^2\ge(a/9)^B/128$ uniformly in actual frames. Normalizing each TEST vector therefore multiplies the right side of (109.9) by at most $128(9/a)^B=e^{o(T)}$ and preserves the weight-rate lower bound. This does not normalize the physical experiment. $\square$
+
+The scope is positive mixtures of parameter-frame vectors. It excludes neither §108's placement probes nor signed Fourier combinations nor arbitrary word-space tests. A unit Fourier column may require exponentially large signed angular coefficients; (109.10) is not a lower bound on its norming efficiency.
+

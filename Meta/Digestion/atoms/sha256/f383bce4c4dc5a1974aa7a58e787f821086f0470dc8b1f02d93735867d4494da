@@ -1,0 +1,4 @@
+## 109. Positive source moments and the cost of physical frame norming
+
+The results concern the actual Definition 94.1 source at Theory pin `a231c6f0ff7f54363a0f94f5fc653dd47f669be3`. Its positive moments, even after the original spectral projections, have flat leading rate $E$. Positive averages of physical parameter vectors have an exponential norming cost on deep bands. A separate finite Fourier comparison supplies a sufficient inequality, but its required asymptotics and the original $E+s$ upper target remain unproved.
+
