@@ -1,0 +1,155 @@
+**Theorem 88.1 (strictly narrower two-sided critical window for the physical KMS-Jacobi compound test).**
+
+Keep the connected positive-hopping Jacobi half-line, the reference $H_0$, $eta=1$, erased site $1$, observation on sites $1$--$2$, the ordinary Petz map, and the six-coordinate faithful inverse chart of §§86--87. Let $p<1/2$, $V=p(1-p)$, $	heta=\log(p/(1-p))$, and $\ell(y)=(1+e^{-y})^{-1}$. Choose $a,b>0$ with $I_1(a)=I_2(b)=I>0$, and choose $a_m,b_m$ so that
+
+$$
+I_1(a_m)=I+\frac{\lambda}{2\sqrt m},\qquad I_2(b_m)=I-\frac{\lambda}{2\sqrt m}.
+$$
+
+For $s\in\{+1,-1\}$ use the actual returned symbols
+
+$$
+L_{1,m}=\operatorname{diag}(\ell(\theta+a_m),1-p),\qquad
+L_{2,m}^{s}(h)=\begin{pmatrix}\ell(\theta+s b_m)&h\\ h&\ell(-\theta+s b_m)\end{pmatrix}.
+$$
+
+Let $\pi_m(R)$ be the minimum null rejection probability over effects $0\le T\le I$ with $\operatorname{Tr}(T\tau_j^{\otimes m})\le e^{-R}$ for both labelled alternatives. The common null symbol is $K=\operatorname{diag}(p,1-p)$. Suppose $\sqrt m\,h_m^2\to k>0$. Put
+
+$$
+G_s(x_1,x_2;\lambda)=\Phi\!\left(\frac{x_1-\lambda/2}{\sigma_1}\right)+\Phi\!\left(\frac{x_2+\lambda/2}{\sigma_2}\right)-\Phi_2\!\left(\frac{x_1-\lambda/2}{\sigma_1},\frac{x_2+\lambda/2}{\sigma_2};\frac{s}{\sqrt2}\right),
+$$
+
+where $\sigma_1=a\sqrt V$ and $\sigma_2=b\sqrt{2V}$. For the limiting sign pair, let $u,v$ denote the plus-sign entries and set
+
+$$
+r=e^b>1,\qquad Z=e^I=1+V(r+r^{-1}-2),
+$$
+
+$$
+u=\frac{V}{rZ},\quad v=\frac{Vr}{Z},\quad A=\frac{p^2}{Z},\quad B=\frac{(1-p)^2}{Z},
+$$
+
+and
+
+$$
+t=Z(r+r^{-1}-2)=\frac{Z(Z-1)}V>0,\qquad \gamma=t+\frac{p^2+(1-p)^2}{uv}.
+$$
+
+Then, for every finite $x$ and $k>0$,
+
+$$
+G_s(x,x-k\gamma;\lambda)\le \liminf_{m\to\infty}\pi_m(mI+\sqrt m\,x)\le \limsup_{m\to\infty}\pi_m(mI+\sqrt m\,x)\le G_s(x,x-kt;\lambda).
+$$
+
+If $D_0=1/\min(A,B)$ and $C=D_0+1/u+1/v$ is the former bound from (87.14), then $\gamma<C$ and $t>0$. Thus both endpoints are strictly improved. Moreover, among all effects diagonal in the fixed occupation-word basis, the exact second-order coefficient is $t$; the unrestricted quantum coefficient remains open.
+
+*Proof.* In Fock order $(00,10,01,11)$ the null law is
+
+$$
+P=(V,p^2,(1-p)^2,V),
+$$
+
+and the actual label-$2$ return density at the finite row has the form
+
+$$
+\tau_2=(u-z)\oplus\begin{pmatrix}A+z&h\\ h&B+z\end{pmatrix}\oplus(v-z),\qquad z=h^2,
+$$
+
+Here $u,v,A,B$ denote the row-specific entries, obtained from the actual diagonal symbols with $b_m$ in place of $b$. The negative sign interchanges $u,v$ and leaves $A,B$ unchanged. In particular $AB=uv$ and $0\le z<\min(u,v)$. Powers on density matrices and probability laws in the testing proof denote tensor products. Its diagonal law and inverse-diagonal score vector are
+
+$$
+D_z=(u-z,A+z,B+z,v-z),
+$$
+
+$$
+E_z=\left(u-z,\frac{(u-z)(v-z)}{B+z},\frac{(u-z)(v-z)}{A+z},v-z\right).
+$$
+
+The vector $E_z$ is a positive subprobability vector used with its original mass. Indeed $E_z\le D_z$, with differences $z/(B+z)$ and $z/(A+z)$ in the two middle coordinates. For a word of length $m$, let
+
+$$
+L_1=\sum\log(P/Q_1),\qquad S_D=\sum\log(P/D_z),\qquad S_E=\sum\log(P/E_z).
+$$
+
+The exact identity
+
+$$
+S_E-S_D=N_{\rm one}\log\!\left(1+\frac{z}{(u-z)(v-z)}\right)
+$$
+
+shows that the correction comes from the one-particle-sector count. Under $P$, divided by $\sqrt m$, it converges in probability to $k(p^2+(1-p)^2)/(uv)$.
+
+For every real $R$ and $g>0$, the optimal risk satisfies
+
+$$
+P^m\{L_1\le R-g\ \text{or}\ S_E\le R-g\}-2e^{-g/2}\le \pi_m(R)\le P^m\{L_1<R\ \text{or}\ S_D<R\}.
+$$
+
+For the upper bound, measure both occupations on every copy and accept exactly when $L_1\ge R$ and $S_D\ge R$. Change of measure gives both actual alternative costs at most $e^{-R}$. For the lower bound, let $B_j$ be the diagonal projections of the two events on the left and $Y_j=B_j\rho^mB_j$. For every effect $T$, Hilbert--Schmidt Cauchy--Schwarz gives
+
+$$
+(\operatorname{Tr}TY_j)^2\le e^{-R}\operatorname{Tr}\bigl(Y_j(\tau_j^m)^{-1}Y_j\bigr).
+$$
+
+For $j=2$ the last trace is exactly $\sum_{w\in B_2}P^m(w)^2/E_z^m(w)\le e^{R-g}$. For $j=1$ replace $E_z$ by $Q_1$. Since $\rho$ and the $B_j$ are diagonal, the null mass on the union is bounded by $Y_1+Y_2$, proving the converse for every collective effect.
+
+At $z=0$, differentiation gives
+
+$$
+t(q)=\left.\frac d{dz}E_P\log(P/D_z)\right|_{0}=\frac Vu+\frac Vv-\frac{p^2}A-\frac{(1-p)^2}B,
+$$
+
+and
+
+$$
+\gamma(q)=\left.\frac d{dz}E_P\log(P/E_z)\right|_{0}=t(q)+\frac{p^2+(1-p)^2}{uv}.
+$$
+
+The identity uses $AB=uv$ and $u+A+B+v=1$. Uniformly on the faithful compact chart, the score means have $O(z^2)$ remainders. Hence
+
+$$
+\sqrt m\bigl(E_P\log(P/D_z)-I\bigr)\to-\lambda/2+kt,
+$$
+
+$$
+\sqrt m\bigl(E_P\log(P/E_z)-I\bigr)\to-\lambda/2+k\gamma.
+$$
+
+The bounded triangular-array CLT gives the displayed $G_s$ with correlation $s/\sqrt2$. Taking $R=mI+\sqrt m\,x$ and $g\to\infty$, $g=o(\sqrt m)$ proves the window. The four derivatives of $\log(Q/E_z)$ are $1/u$, $1/B+1/u+1/v$, $1/A+1/u+1/v$, and $1/v$; each is at most $C$, with one strict, so $\gamma<C$. Also $t>0$ for the sign pair, while $-D_0<t$ follows from averaging a strict bound. Since $G_s$ is strictly increasing in each finite threshold, both endpoint improvements are strict.
+
+For the exact diagonal optimum, every diagonal collective effect is precisely a classical effect for $(P^m,Q_1^m,D_z^m)$. Its intersection test and converse use $S_D$, and the same CLT yields
+
+$$
+\pi_m^{\rm diag}(mI+\sqrt m\,x)\to G_s(x,x-kt;\lambda).
+$$
+
+If $x_s(\varepsilon;\lambda)$ is the unique solution of $G_s(x,x;\lambda)=\varepsilon$, define
+
+$$
+X_s(c)=\frac{kc}{2}+x_s(\varepsilon;\lambda-kc).
+$$
+
+Then $X_s$ is strictly increasing with derivative in $(0,k)$, and the critical crossing obeys
+
+$$
+X_s(t)\le\liminf\frac{H_m(\varepsilon)-mI}{\sqrt m}\le\limsup\frac{H_m(\varepsilon)-mI}{\sqrt m}\le X_s(\gamma).
+$$
+
+The width is at most $k(\gamma-t)$. A sufficient sign-separation condition is $X_+(t)>X_-(\gamma)$; the simpler condition $k\gamma<\Delta(\varepsilon;\lambda)$, where $\Delta=x_+-x_->0$, improves the former $2Ck<\Delta$.
+
+The genuine quantum entropy correction is
+
+$$
+t_{\rm quant}=t+J,\qquad J=\int_0^\infty\left[\frac{p^2}{(A+y)^2(B+y)}+\frac{(1-p)^2}{(B+y)^2(A+y)}\right]dy,
+$$
+
+with $0<J<(p^2+(1-p)^2)/(uv)$, hence $t<t_{\rm quant}<\gamma$. Substituting $t_{\rm quant}$ into a diagonal Gaussian law would contradict the exact diagonal limit, so this is an obstruction for that readout only, not for arbitrary quantum tests.
+
+Finally, apply the same physical inverse chart and one common cutoff $N_m$ to both preparations, both signs, and the reference. Delete the bond $(N_m,N_m+1)$ and use the cut reference in the ordinary Petz map. With $B_m=o(m^{-1/2})$, the inherited cutoff comparison gives
+
+$$
+\pi_m(R-\delta_m)-e_m\le\widehat\pi_m(R)\le\pi_m(R+\delta_m)+e_m,
+$$
+
+where $\delta_m=o(\sqrt m)$ and $e_m=o(1)$. Therefore the same bounds and diagonal limit hold for the actual cut Gibbs nulls and alternatives. Since $|h_m|\asymp m^{-1/4}$, the commutators remain nonzero after cutting. The common physical cutoff is thus preserved throughout.
+
