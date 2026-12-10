@@ -1,0 +1,4 @@
+## 21. Uniform passive correction and the common quadratic value at the likelihood scale
+
+This section continues §§18–20 at [Theory revision 4856f0c93b931641177010912fe0220803a16759](https://github.com/the-omega-institute/trureturing-source-theories/blob/4856f0c93b931641177010912fe0220803a16759/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md). We prove a uniform second-order expansion of the exact passive value. It identifies the common passive secant left open in (20.38) when $\alpha_j\sim kA_j$. Earlier statements retain their original scope and bytes.
+

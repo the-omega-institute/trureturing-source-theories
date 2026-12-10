@@ -1,0 +1,71 @@
+### 21.5. The exact two-cap optimizer is an attained likelihood exit
+
+We next prove that the renewal estimate applies to the passive value itself. Fix an exposure compact interval and a sufficiently large row. For positive prices $\mu=(\mu_0,\mu_1)$ in a fixed small neighborhood of the symmetric prices $(\lambda_j(s)/2,\lambda_j(s)/2)$, put
+$k_\mu(p)=2[(1-p)\mu_0+p\mu_1]$. These functions have fixed positive lower and upper bounds. Let $T$ denote the exact passive posterior transition operator and $V_\mu$ the passive Lagrange value at prior $p$. Its Bellman equation is
+
+$$
+V_\mu(p)=\min\{g_0(p),wk_\mu(p)+TV_\mu(p)\},
+\qquad 0\le V_\mu\le g_0.
+\tag{21.20}
+$$
+
+To justify both the equation and attainment, start with terminal value $g_0$ and iterate the finite-horizon recursion downward. The bounded limit obeys (21.20) by bounded convergence. Up to the first time this limit equals $g_0$, its Bellman equality gives
+$wk_{\min}\mathbb E_p(\tau\wedge n)\le V_\mu(p)$.
+For every interior prior the resulting exit time has finite mean under the mixture and separately under both arms. Passing to its stop in the bounded value term proves that it attains the limit. Conversely, summing the Bellman inequality through any admissible rule truncated at $n$ and then passing to its finite-armwise-mean stop bounds its objective below by the limit. Thus the limit is $V_\mu$.
+
+A fixed policy's prior objective is affine, so $V_\mu$ is concave. On the left half of the prior interval, $p-V_\mu(p)$ is nonnegative convex and zero at $0$, and on the right the same holds for $1-p-V_\mu(p)$ with zero at $1$. If $g_0(p)<wk_{\min}$, immediate stopping is strictly preferable to a purchase. The midpoint is in continuation for these prices and large rows by the comparison below. Consequently continuation is one interval $(l_\mu,r_\mu)$ containing $1/2$, and its first exit attains $V_\mu$.
+
+We need the uniform comparison (20.15) on the whole stated price neighborhood. This extension follows from its proof: the smooth endpoint construction (20.11)–(20.13) holds throughout that neighborhood. Summing (20.9) with $x=0$ gives the lower bound for near-minimizers, whose mixture scaled means are bounded by $1/k_{\min}$. For the upper bound, the physical exit at the comparison endpoints has $\mathbb E_h\tau=O(1/w)$ separately under each arm by truncated signed Wald summation using (21.11). The smooth continuation extension satisfies (20.16), and its terminal smooth-fit error is $O(A^2)$. All constants use only the same compact positive price and endpoint bounds. Therefore, with $\phi^\mu=\phi_{c_j}^\mu$,
+
+$$
+\sup_{p\in[0,1]}|V_\mu(p)-\phi^\mu(p)|\le Kw.
+\tag{21.21}
+$$
+
+Both exact boundaries are within $KA$ of their comparison boundaries. If an exact boundary lies inside comparison continuation, strict curvature and smooth fit give a lower bound proportional to its squared distance for $g_0-\phi^\mu$ there. Equation (21.21) bounds that distance by $KA$.
+
+For the other direction, suppose a left overhang $(l_\mu,l_\phi)$ has length $\delta>0$. On it set $d(p)=p-V_\mu(p)$. There $0\le d\le Kw$ and the Bellman equality and posterior martingality give
+$\mathbb E[d(p')-d(p)]=wk_\mu(p)$.
+Start at its midpoint and stop on exit from this overhang. At an exit below $l_\mu$, $d=0$. An exit above $l_\phi$ overshoots by at most $KA$, so smooth fit and (21.21) give $d\le K'w$. The entire one-step neighborhood stays below $1/2$. The same bound holds before exit. Summing through truncated exits gives $\mathbb E\tau_{\mathrm{overhang}}\le K'/k_{\min}$. Every path needs at least $\delta/(2KA)$ steps to leave from the midpoint. Thus $\delta\le K''A$. Apply the same argument on the right to $d(p)=1-p-V_\mu(p)$.
+
+Now choose any supporting prices at $(s,s)$. By (19.1) they are interior positive prices and differ from the symmetric ones by $O(A)$. Smooth dependence in (20.11) and the boundary localization just proved give
+
+$$
+a_\mu=-\operatorname{logit}(l_\mu)=\ell_j(s)+O(A),
+\qquad
+b_\mu=\operatorname{logit}(r_\mu)=\ell_j(s)+O(A).
+\tag{21.22}
+$$
+
+The constants are uniform in $s$ and in every choice of supporting prices.
+
+It remains to show that the attained priced exit meets both exact exposure caps. This requires a price differentiability argument. First, stopping is strict inside either stopping interval. On the left set
+$G_\mu(p)=p-wk_\mu(p)-TV_\mu(p)$.
+The Bayesian expectation of a concave posterior value is concave in the prior, as follows by integrating its concave perspective against the two arm densities. Thus $G_\mu$ is convex. It is nonpositive on $[0,l_\mu]$, and $G_\mu(0)=-2\mu_0w<0$. Its chord to $l_\mu$ proves $G_\mu(p)<0$ for $p<l_\mu$. The right side follows from $1-p$ and $\mu_1$.
+
+Near-minimizers at positive prices have uniformly bounded mixture scaled means, so comparison of their affine price objectives makes $V_\mu$ locally uniformly Lipschitz in $\mu$. The same continuity holds for $G_\mu$. Strict stopping outside and strict continuation inside imply continuity of $l_\mu,r_\mu$ in $\mu$.
+
+For the fixed row, $X_j$ is a nonconstant real analytic function of the two phase coordinates with positive analytic density. Its level sets have Haar measure zero. Each nontrivial partial sum is therefore atomless. As prices converge, their exit times from prior $1/2$ converge pathwise. All nearby intervals are contained in a fixed larger bounded likelihood interval. Its exit has finite mean separately under both arms: the stopped signed likelihood is bounded above by its fixed outer level plus $4A$, and truncated Wald summation with signed drift $D_{h,j}>0$ bounds its mean. This integrable outer exit dominates all the nearby exit times. Their exact scaled means $m_h(\mu)$ are consequently continuous in $\mu$.
+
+Set $J(\mu)=V_\mu(1/2)$. Comparing the attained optimal exits at two nearby prices gives
+
+$$
+(\mu'-\mu)\cdot m(\mu')
+\le J(\mu')-J(\mu)
+\le(\mu'-\mu)\cdot m(\mu).
+\tag{21.23}
+$$
+
+Continuity of $m$ proves $\nabla J(\mu)=m(\mu)$. At supporting prices, exact duality (19.10) gives
+$J(\mu)=R_j(s)+s(\mu_0+\mu_1)$.
+For every positive $\mu'$, a feasible minimizing sequence at the two caps $(s,s)$ gives
+$J(\mu')\le R_j(s)+s(\mu'_0+\mu'_1)$.
+The difference has an interior maximum at $\mu$, so
+
+$$
+m_0(\mu)=m_1(\mu)=s,\qquad r(\mu)=R_j(s).
+\tag{21.24}
+$$
+
+This proves attainment in the original passive two-cap class. Equal means have been derived for its optimal exit.
+

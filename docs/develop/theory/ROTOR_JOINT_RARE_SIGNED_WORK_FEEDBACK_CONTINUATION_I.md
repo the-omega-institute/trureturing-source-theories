@@ -2305,3 +2305,539 @@ This section is adapted from the local analytic research checkpoint `complex-pha
 The research checkpoint reports a read-only Lean source audit: nearby Pell arithmetic, reset-clock and divergence identities do not formalize this stopping experiment or supply the new arguments. This contribution makes no new Lean/kernel, frozen-declaration or official-acceptance claim. The extension preserves latent signed work, the two separate original-arm mean inequalities, the two chance conditions, finite-armwise-mean admissibility and the physical observation boundary. It proves no positive feedback lower bound, no common normalized passive-secant limit, and no result for the other model extensions excluded in §18. It requires no build, oracle, publication, ledger operation or shared-source modification to prepare this append block.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Uniform passive correction and the common quadratic value at the likelihood scale
+
+This section continues §§18–20 at [Theory revision 4856f0c93b931641177010912fe0220803a16759](https://github.com/the-omega-institute/trureturing-source-theories/blob/4856f0c93b931641177010912fe0220803a16759/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md). We prove a uniform second-order expansion of the exact passive value. It identifies the common passive secant left open in (20.38) when $\alpha_j\sim kA_j$. Earlier statements retain their original scope and bytes.
+
+### 21.1. Physical scope and result
+
+Retain exactly (20.1)–(20.4), including the finite-row rates $c_j,d_j$, the exposure allocation $u_j(U,\alpha)$ and the four classes
+$\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}$. In particular, for each original arm $h=0,1$,
+
+$$
+\begin{aligned}
+\mathbb E_h(w_j\tau)&\le U,\qquad \mathbb E_h\tau<\infty,\\
+\mathbb P_h(W>0)&\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\end{aligned}
+\tag{21.1}
+$$
+
+The superscript $=$ imposes both actual chance equalities and retains both exposure inequalities. Every later negative work contribution and signed cancellation is included. The unknown arm remains fixed with equal prior, and each purchased run has a fresh preparation under that arm. Both arms execute the impulse before their boundary rule. Arm $0$ resets the shifted momentum, arm $1$ continues it, and reset energy stays outside the impulse-work account.
+
+Purchases precede fresh runs. A purchased run's action may use its actual first wrapped window. Stopping follows completed runs and allows $\tau=0$. The decoder sees the wrapped positions, seed and acquired length. Momentum, lifted trajectories and realized work remain latent. In $\mathcal I_j$, the seed prescribes the entire infinite action schedule, with adaptive acquisition and decoding. No deterministic run cap or exponential stopping-moment condition is added.
+
+Write $A=A_j$, $w=A^2$, $e_j(s)=R_j(s)-f_{c,j}(s)$,
+$\ell_j(s)=H^{-1}(c_js/2)$ and $\lambda_j(s)$ as in (20.3). Throughout this section, uniformity in exposure means uniformity on an arbitrary fixed compact interval $I\subset(0,\infty)$, enlarged slightly when secants are taken.
+
+**Theorem 21.1 (Uniform correction and common likelihood-scale coefficient).** There is an explicit smooth function $E:(0,\infty)\to\mathbb R$, given in (21.33), such that
+
+$$
+\sup_{s\in I}\left|\frac{R_j(s)-f_{c,j}(s)}{A_j^2}-E(s)\right|
+\longrightarrow0.
+\tag{21.2}
+$$
+
+For every fixed $U>0$, $k>0$ and positive sequence $\alpha_j/A_j\to k$, let $u_j=u_j(U,\alpha_j)$ solve (20.4). Then
+
+$$
+\begin{aligned}
+\frac{e_j(U)-e_j(u_j)}{\alpha_j^2}&\longrightarrow0,\\
+R_j(U)-\mathcal V_j(U,\alpha_j)
+&=\alpha_jC_j(U)-\alpha_j^2D_j(U)+o(\alpha_j^2),
+\end{aligned}
+\tag{21.3}
+$$
+
+simultaneously for all four physical classes. Here $C_j$ is exactly (20.3) and
+$D_j(U)=\tfrac12 f_{c,j}''(U)[U-v_j(U)]^2$ is exactly (18.31).
+
+The proof uses the exact passive duality (18.7), (19.10), the ideal two-mean map (18.10), its Jacobian (19.7), the value and every-price estimates (19.1), the boundary-valid verification (20.9), the endpoint system (20.11)–(20.13), and the physical envelope (20.38). We establish the additional renewal and optimizer facts below.
+
+### 21.2. Exact passive kernel and a continuous score component
+
+Use $L,L',\Delta,g,\mu,\kappa,K_j$ from (18.1). Label an integer frequency $(m,n)$ by
+$z=(-L)^j(n-mL)=a+bL^{-1}$, with $a,b\in\mathbb Z$. Multiplication by this algebraic unit and the integral basis change to $(1,L^{-1})$ are unimodular. Consequently the frequencies corresponding to $(a,b)=(1,0),(0,1)$ form an integer unimodular basis of the measured two-torus. Their phase coordinates $\theta,\varphi$ preserve normalized Haar measure.
+
+With $z'=a-bL$, direct expansion gives $q_L(z)=Lz^2+L^{-1}(z')^2=\mu(a^2+b^2)$. The covariance formula (3) of the preceding manuscript, at the exact tie $r_j=L$ in (18.1), is $(m,n)\Sigma_j(m,n)^{\mathsf T}=jq_L(z)$. Fourier transformation of its exact wrapped Gaussian (15.7) gives the complete passive densities
+
+$$
+\begin{aligned}
+p_{0,j}(\theta,\varphi)
+&=\sum_{a,b\in\mathbb Z}A^{a^2+b^2}e^{i(a\theta+b\varphi)},\\
+p_{1,j}(\theta,\varphi)
+&=\sum_{a,b\in\mathbb Z}A^{a^2+b^2}t_j(a,b)e^{i(a\theta+b\varphi)},\\
+t_j(a,b)&=\exp[-gK_jm(a,b)n(a,b)].
+\end{aligned}
+\tag{21.4}
+$$
+
+Indeed the reset coefficient is $\exp[-2\pi^2(m,n)\Sigma_j(m,n)^{\mathsf T}]$, and the covariance addition $K_jJ$ contributes exactly $\exp[-gK_jmn]$. Passive action is zero. The independent Haar initial position has a common law and adds no likelihood.
+
+For completeness, conjugation gives $z'=a-bL$ and
+
+$$
+m=\frac{L^jz'-(-L)^{-j}z}{\Delta},
+\qquad
+n=\frac{L^{j+1}z'-L'(-L)^{-j}z}{\Delta}.
+\tag{21.5}
+$$
+
+Put $E_j=L^{-2j}$ and $\sigma_j=(-1)^j$. Direct multiplication yields, for every row and frequency,
+
+$$
+gK_jmn=\log2\left[(z')^2-\frac2L\sigma_jE_jzz'
+-\frac{E_j^2}{L^2}z^2\right].
+\tag{21.6}
+$$
+
+In particular $t_j(a,b)\le \exp[C(a^2+b^2)]$ uniformly in $j$. If the row in $t_j$ is held fixed, (21.4) is analytic in $A$ in a common neighborhood of zero, with uniformly convergent fixed-order phase derivatives. The densities stay uniformly close to one there. These facts justify the uniform Taylor remainders used below.
+
+Define the four exact attenuation factors
+$\mathsf u_j=t_j(1,0)$, $\mathsf v_j=t_j(0,1)$,
+$\mathsf r_j=t_j(1,1)$ and $\mathsf t_j=t_j(1,-1)$. Their limits are
+
+$$
+u=\frac12,\qquad v=2^{-L^2},\qquad r=\frac14,\qquad
+t=2^{-(6+4\sqrt2)}.
+\tag{21.7}
+$$
+
+The letters $u,v,r,t$ in the Fourier calculations denote these attenuation limits. The exposure allocation remains $u_j(U,\alpha)$ and $v_j(s)$.
+
+Let $C_\theta=e^{i\theta}+e^{-i\theta}$ and $C_\varphi=e^{i\varphi}+e^{-i\varphi}$. For arbitrary attenuation symbols define
+$P=C_\theta+C_\varphi$, $Q=C_\theta C_\varphi$,
+$T=uC_\theta+vC_\varphi$ and
+$V=r(e^{i(\theta+\varphi)}+e^{-i(\theta+\varphi)})
++t(e^{i(\theta-\varphi)}+e^{-i(\theta-\varphi)})$.
+Subscripts $j$ on $T,V$ mean insertion of the exact row factors. The absence of a squared-length-three shell gives
+
+$$
+\begin{aligned}
+p_{0,j}&=1+AP+A^2Q+O(A^4),\\
+p_{1,j}&=1+AT_j+A^2V_j+O(A^4),\\
+X_j/A&\longrightarrow
+Z=2(u-1)\cos\theta+2(v-1)\cos\varphi,\\
+c:=\mathbb E Z^2&=2[(1-u)^2+(1-v)^2]=\lim_jc_j.
+\end{aligned}
+\tag{21.8}
+$$
+
+The convergence of $X_j/A$, where $X_j=\log(p_{1,j}/p_{0,j})$, holds in every fixed $C^q$ norm. Under either arm the phase density converges uniformly to one. Thus $X_j/A$ under arm $1$ and $-X_j/A$ under arm $0$ converge in law to the symmetric, centered, continuous nondegenerate law $\nu$ of $Z$. Since $|Z|\le3-2v<3$, eventually $|X_j/A|\le4$.
+
+There are fixed $d>0$ and $j_0$ such that each of these two scaled increment laws dominates $d\,dy$ on $[3/4,1]$. To verify this directly, at $\varphi=2\pi/3$ the score is $-\cos\theta+1-v$. On $\theta\in[\pi/3,2\pi/3]$ its derivative lies between $\sqrt3/2$ and $1$, and its endpoint values straddle $[3/4,1]$ with a fixed margin. This persists on a small fixed interval of $\varphi$. The $C^1$ convergence and $p_{h,j}\ge1/2$ give a uniform lower density after changing the $\theta$ variable. Translation by $(\pi,\pi)$ gives the same conclusion for the negative score. Decrease $d$ so that $d\le1$.
+
+### 21.3. Fourth-order relative entropies with both arms retained
+
+Let $\operatorname{CT}$ mean the constant Fourier coefficient, or equivalently normalized Haar integration. Set $D=T-P$ and $B=V-Q$. Define
+
+$$
+\begin{aligned}
+\beta_0(u,v,r,t)=\operatorname{CT}\bigl[
+&B^2/2-PDB+(P^2-Q)D^2/2-D^2B\\
+&+(2/3)PD^3+D^4/4\bigr],\\
+\beta_1(u,v,r,t)
+&=\beta_0\text{ with }(P,Q)\text{ and }(T,V)\text{ interchanged}.
+\end{aligned}
+\tag{21.9}
+$$
+
+The resulting exact polynomials are
+
+$$
+\begin{aligned}
+2\beta_0={}&2r^2-8ruv+4ru+4rv-4r
++2t^2-8tuv+4tu+4tv-4t\\
+&+3u^4-4u^3+12u^2v^2-8u^2v-8uv^2+8uv
++3v^4-4v^3+2,\\
+2\beta_1={}&2r^2-4ruv+2t^2-4tuv
++u^4+4u^2v^2-4u+v^4-4v+6.
+\end{aligned}
+\tag{21.10}
+$$
+
+Let $\beta_{h,j}$ insert the exact row factors, and let $\beta_h$ insert (21.7). With $D_{0,j}=-\mathbb E_0X_j$ and $D_{1,j}=\mathbb E_1X_j$,
+
+$$
+D_{h,j}=\frac{c_jA^2}{2}+\beta_{h,j}A^4+O(A^6),
+\qquad \beta_{h,j}\longrightarrow\beta_h.
+\tag{21.11}
+$$
+
+Here and below these one-run expectations use the original physical arms. To prove the expansion, write
+$\delta=p_{1,j}-p_{0,j}=AD+A^2B+O(A^4)$ with exact row factors. Since $\int\delta=0$,
+
+$$
+D_{0,j}=\int\left[
+\frac{\delta^2}{2p_{0,j}}-\frac{\delta^3}{3p_{0,j}^2}
++\frac{\delta^4}{4p_{0,j}^3}+\cdots\right].
+$$
+
+Expanding the denominators through the required orders gives (21.9). The quadratic coefficient is $\operatorname{CT}(D^2)/2=c_j/2$. The fourth shell has zero mean and makes no contribution at order four. Swapping the two densities proves the arm-$1$ formula. Finally the simultaneous translation $(\theta,\varphi)\mapsto(\theta+\pi,\varphi+\pi)$ replaces $A$ by $-A$, because $a^2+b^2$ and $a+b$ have the same parity. Each integrated relative entropy is therefore even analytic in $A$. The common analytic radius following (21.6) gives the uniform $O(A^6)$ remainder.
+
+The arm asymmetry is nonzero. At $u=1/2$, $r=1/4$,
+
+$$
+\begin{aligned}
+\beta_1-\beta_0
+&=t(1-v)-v^4+2v^3+v^2-\frac{13}4v+\frac{23}{16}\\
+&>\frac{23}{16}-\frac{13}{128}-2^{-20}>\frac43,
+\end{aligned}
+\tag{21.12}
+$$
+
+using $0<v<1/32$ and $t>0$. The exact diagonal attenuations $r,t$ both enter (21.10).
+
+### 21.4. Uniform renewal and the exact centered excess variance
+
+Let $H_j^+$ be the first strict ascending ladder height of the walk with increments $X_j/A$ under arm $1$. Let $H_j^-$ be the corresponding height for increments $-X_j/A$ under arm $0$. Their positive drifts follow from (21.11), so both ladder epochs are almost surely finite. Each height belongs to $(0,4]$, and each height law dominates $d\,dy$ on $[3/4,1]$, by the event that the first increment is in that interval.
+
+Let $H$ be the first strict ascending ladder height for the centered increment law $\nu$. Its epoch is also almost surely finite. Indeed the iid CLT gives $\mathbb P(S_n>M)\to1/2$ for each fixed $M$. Thus $\mathbb P(\sup_nS_n=\infty)\ge1/2$, and this event has probability one by the tail zero-one law. Apply the same argument to $-S_n$. Each nonempty partial sum has a continuous law.
+
+For a fixed epoch cutoff $N$, finite-dimensional increment convergence therefore gives convergence of the ladder-height law restricted to epochs at most $N$. The limiting epoch is finite almost surely, so letting $N\to\infty$ proves tightness of these restricted laws and then
+
+$$
+H_j^+\Rightarrow H,\qquad H_j^-\Rightarrow H,\qquad
+\mathbb E(H_j^\pm)^q\longrightarrow\mathbb EH^q
+\quad(q>0).
+\tag{21.13}
+$$
+
+The moment conclusion uses the height bound $4$. It requires no bound on the ladder-epoch means.
+
+Here is a uniform renewal estimate for all height distributions $F$ supported in $(0,4]$ and dominating $d\,dy$ on $[3/4,1]$. In the level variable, the residual life $R_x$ decreases at unit speed and resets to an independent height upon reaching zero. Consider its transition over $30$ level units, starting at residual $z\in[0,4]$. For final residual $y\in J=[3/16,3/8]$, restrict the final height $h$ to $[3/4,1]$ and the intervening $32$ heights to that same interval. Their sum must be $30-z+y-h$, which lies in $[403/16,237/8]\subset(24,32)$.
+
+The convolution of $32$ copies of $\mathbf1_{[3/4,1]}$ is at least $1024^{-31}$ throughout this sum interval. For a prescribed sum $s$, restrict the first $31$ coordinates to within $1/2048$ of $s/32$. The last coordinate differs from $s/32$ by at most $31/2048$. Since
+$s/32\in[403/512,237/256]$, all coordinates remain in $[3/4,1]$. The integration box has volume $1024^{-31}$. Their total is less than $30-z$ because $y<h$, so all these renewals precede the final crossing. Integration over the final height gives
+
+$$
+\begin{aligned}
+P_{30}(z,dy)
+&\ge\frac{d^{33}}{4\cdot1024^{31}}\mathbf1_J(y)\,dy
+=\varepsilon\,\operatorname{Uniform}(J)(dy),\\
+\varepsilon&=\frac{3d^{33}}{64\cdot1024^{31}}>0.
+\end{aligned}
+\tag{21.14}
+$$
+
+This is independent of $F$ and $z$. Coupling its common component every $30$ level units gives a contraction factor $1-\varepsilon$. The invariant residual law and resulting bound are
+
+$$
+\pi_F(dy)=\frac{\mathbb P_F(H>y)}{\mathbb E_FH}\,dy,
+\qquad
+\|\mathcal L(R_x)-\pi_F\|_{\mathrm{TV}}
+\le2(1-\varepsilon)^{\lfloor x/30\rfloor}.
+\tag{21.15}
+$$
+
+One construction of the invariant law chooses a length-biased renewal interval and a uniform point inside it, then attaches independent renewal intervals. Translation of the level origin preserves this stationary renewal construction and gives the displayed residual density. Its normalization follows from $\int_0^\infty\mathbb P(H>y)\,dy=\mathbb EH$. The contraction proves uniqueness and (21.15). The same density follows from renewal reward, since the integral of a test function over a height interval is $\int_0^Hg(y)\,dy$. Positivity of the mean and absence of finite-level accumulation follow from iid positive heights.
+
+Successive strict record-height increments of a walk are iid ladder heights. Its first excess above a positive level is therefore this residual process, initially with residual distributed as its first height. Thus (21.15) applies to both physical walks. By (21.13), the first two stationary excess moments tend to
+
+$$
+\rho=\frac{\mathbb EH^2}{2\mathbb EH},
+\qquad M_2=\frac{\mathbb EH^3}{3\mathbb EH},
+\qquad \chi=M_2-\rho^2.
+\tag{21.16}
+$$
+
+The variance $\chi$ has an exact expression. We give the factorization argument to fix its normalization. Write $\phi_Z(t)=\mathbb Ee^{itZ}$. For $0<z<1$, every finite path has a unique global minimum almost surely, because every nonempty consecutive sum is continuous. Split at that minimum and reverse the prefix. The prefix is then a strictly negative meander, and the suffix is a strictly positive meander, meaning that every noninitial partial sum has the indicated sign. Independence and summation over their lengths factor the discounted Green transform.
+
+Reversal of a positive meander makes its terminal point a strict ascending record. Hence its Green measure is the renewal measure of strict ascending ladder time-height pairs. The negative side has the corresponding description. With ladder epochs $T_\pm$ and positive height magnitudes $H_\pm$, put
+$F_\pm(z,t)=\mathbb E[z^{T_\pm}e^{\pm itH_\pm}]$. The factorization reads
+
+$$
+\frac1{1-z\phi_Z(t)}
+=\frac1{[1-F_+(z,t)][1-F_-(z,t)]}.
+\tag{21.17}
+$$
+
+All sums are absolutely convergent for $z<1$. Invert this identity and let $z\uparrow1$. Almost-sure finiteness of the ladder epochs justifies bounded convergence. Symmetry gives $H_+\stackrel d=H_-\stackrel d=H$. With $h(t)=\mathbb Ee^{itH}$, $h_q=\mathbb EH^q$ and $m_4=\mathbb EZ^4$, comparison of the second and fourth coefficients gives
+
+$$
+\begin{aligned}
+1-\phi_Z(t)&=[1-h(t)][1-h(-t)],\\
+h_1^2&=c/2,\qquad
+h_1h_3/3-h_2^2/4=m_4/24.
+\end{aligned}
+\tag{21.18}
+$$
+
+All these moments exist because heights and increments are bounded. Dividing the second coefficient identity into the fourth yields
+
+$$
+\begin{aligned}
+\chi
+&=\frac{h_3}{3h_1}-\frac{h_2^2}{4h_1^2}
+=\frac{m_4}{12c}\\
+&=\frac{1/16+(1-v)^4+(1-v)^2}{1+4(1-v)^2},
+\qquad v=2^{-L^2}.
+\end{aligned}
+\tag{21.19}
+$$
+
+Indeed independent Haar cosines give
+$m_4=6[(u-1)^4+(v-1)^4]+24(u-1)^2(v-1)^2$.
+The exact value is approximately $0.40306054994$. The stationary law has a nontrivial density, so $\chi>0$.
+
+### 21.5. The exact two-cap optimizer is an attained likelihood exit
+
+We next prove that the renewal estimate applies to the passive value itself. Fix an exposure compact interval and a sufficiently large row. For positive prices $\mu=(\mu_0,\mu_1)$ in a fixed small neighborhood of the symmetric prices $(\lambda_j(s)/2,\lambda_j(s)/2)$, put
+$k_\mu(p)=2[(1-p)\mu_0+p\mu_1]$. These functions have fixed positive lower and upper bounds. Let $T$ denote the exact passive posterior transition operator and $V_\mu$ the passive Lagrange value at prior $p$. Its Bellman equation is
+
+$$
+V_\mu(p)=\min\{g_0(p),wk_\mu(p)+TV_\mu(p)\},
+\qquad 0\le V_\mu\le g_0.
+\tag{21.20}
+$$
+
+To justify both the equation and attainment, start with terminal value $g_0$ and iterate the finite-horizon recursion downward. The bounded limit obeys (21.20) by bounded convergence. Up to the first time this limit equals $g_0$, its Bellman equality gives
+$wk_{\min}\mathbb E_p(\tau\wedge n)\le V_\mu(p)$.
+For every interior prior the resulting exit time has finite mean under the mixture and separately under both arms. Passing to its stop in the bounded value term proves that it attains the limit. Conversely, summing the Bellman inequality through any admissible rule truncated at $n$ and then passing to its finite-armwise-mean stop bounds its objective below by the limit. Thus the limit is $V_\mu$.
+
+A fixed policy's prior objective is affine, so $V_\mu$ is concave. On the left half of the prior interval, $p-V_\mu(p)$ is nonnegative convex and zero at $0$, and on the right the same holds for $1-p-V_\mu(p)$ with zero at $1$. If $g_0(p)<wk_{\min}$, immediate stopping is strictly preferable to a purchase. The midpoint is in continuation for these prices and large rows by the comparison below. Consequently continuation is one interval $(l_\mu,r_\mu)$ containing $1/2$, and its first exit attains $V_\mu$.
+
+We need the uniform comparison (20.15) on the whole stated price neighborhood. This extension follows from its proof: the smooth endpoint construction (20.11)–(20.13) holds throughout that neighborhood. Summing (20.9) with $x=0$ gives the lower bound for near-minimizers, whose mixture scaled means are bounded by $1/k_{\min}$. For the upper bound, the physical exit at the comparison endpoints has $\mathbb E_h\tau=O(1/w)$ separately under each arm by truncated signed Wald summation using (21.11). The smooth continuation extension satisfies (20.16), and its terminal smooth-fit error is $O(A^2)$. All constants use only the same compact positive price and endpoint bounds. Therefore, with $\phi^\mu=\phi_{c_j}^\mu$,
+
+$$
+\sup_{p\in[0,1]}|V_\mu(p)-\phi^\mu(p)|\le Kw.
+\tag{21.21}
+$$
+
+Both exact boundaries are within $KA$ of their comparison boundaries. If an exact boundary lies inside comparison continuation, strict curvature and smooth fit give a lower bound proportional to its squared distance for $g_0-\phi^\mu$ there. Equation (21.21) bounds that distance by $KA$.
+
+For the other direction, suppose a left overhang $(l_\mu,l_\phi)$ has length $\delta>0$. On it set $d(p)=p-V_\mu(p)$. There $0\le d\le Kw$ and the Bellman equality and posterior martingality give
+$\mathbb E[d(p')-d(p)]=wk_\mu(p)$.
+Start at its midpoint and stop on exit from this overhang. At an exit below $l_\mu$, $d=0$. An exit above $l_\phi$ overshoots by at most $KA$, so smooth fit and (21.21) give $d\le K'w$. The entire one-step neighborhood stays below $1/2$. The same bound holds before exit. Summing through truncated exits gives $\mathbb E\tau_{\mathrm{overhang}}\le K'/k_{\min}$. Every path needs at least $\delta/(2KA)$ steps to leave from the midpoint. Thus $\delta\le K''A$. Apply the same argument on the right to $d(p)=1-p-V_\mu(p)$.
+
+Now choose any supporting prices at $(s,s)$. By (19.1) they are interior positive prices and differ from the symmetric ones by $O(A)$. Smooth dependence in (20.11) and the boundary localization just proved give
+
+$$
+a_\mu=-\operatorname{logit}(l_\mu)=\ell_j(s)+O(A),
+\qquad
+b_\mu=\operatorname{logit}(r_\mu)=\ell_j(s)+O(A).
+\tag{21.22}
+$$
+
+The constants are uniform in $s$ and in every choice of supporting prices.
+
+It remains to show that the attained priced exit meets both exact exposure caps. This requires a price differentiability argument. First, stopping is strict inside either stopping interval. On the left set
+$G_\mu(p)=p-wk_\mu(p)-TV_\mu(p)$.
+The Bayesian expectation of a concave posterior value is concave in the prior, as follows by integrating its concave perspective against the two arm densities. Thus $G_\mu$ is convex. It is nonpositive on $[0,l_\mu]$, and $G_\mu(0)=-2\mu_0w<0$. Its chord to $l_\mu$ proves $G_\mu(p)<0$ for $p<l_\mu$. The right side follows from $1-p$ and $\mu_1$.
+
+Near-minimizers at positive prices have uniformly bounded mixture scaled means, so comparison of their affine price objectives makes $V_\mu$ locally uniformly Lipschitz in $\mu$. The same continuity holds for $G_\mu$. Strict stopping outside and strict continuation inside imply continuity of $l_\mu,r_\mu$ in $\mu$.
+
+For the fixed row, $X_j$ is a nonconstant real analytic function of the two phase coordinates with positive analytic density. Its level sets have Haar measure zero. Each nontrivial partial sum is therefore atomless. As prices converge, their exit times from prior $1/2$ converge pathwise. All nearby intervals are contained in a fixed larger bounded likelihood interval. Its exit has finite mean separately under both arms: the stopped signed likelihood is bounded above by its fixed outer level plus $4A$, and truncated Wald summation with signed drift $D_{h,j}>0$ bounds its mean. This integrable outer exit dominates all the nearby exit times. Their exact scaled means $m_h(\mu)$ are consequently continuous in $\mu$.
+
+Set $J(\mu)=V_\mu(1/2)$. Comparing the attained optimal exits at two nearby prices gives
+
+$$
+(\mu'-\mu)\cdot m(\mu')
+\le J(\mu')-J(\mu)
+\le(\mu'-\mu)\cdot m(\mu).
+\tag{21.23}
+$$
+
+Continuity of $m$ proves $\nabla J(\mu)=m(\mu)$. At supporting prices, exact duality (19.10) gives
+$J(\mu)=R_j(s)+s(\mu_0+\mu_1)$.
+For every positive $\mu'$, a feasible minimizing sequence at the two caps $(s,s)$ gives
+$J(\mu')\le R_j(s)+s(\mu'_0+\mu'_1)$.
+The difference has an interior maximum at $\mu$, so
+
+$$
+m_0(\mu)=m_1(\mu)=s,\qquad r(\mu)=R_j(s).
+\tag{21.24}
+$$
+
+This proves attainment in the original passive two-cap class. Equal means have been derived for its optimal exit.
+
+### 21.6. Two-boundary renewal and calibrated localization
+
+Consider a passive likelihood exit from $(-a,b)$ with thresholds in fixed compact positive intervals. On upper exit put $Y_+=(\Lambda_\tau-b)/A$, and on lower exit put $Y_-=(-\Lambda_\tau-a)/A$. These excesses lie in $[0,4]$.
+
+Under arm $1$, first ignore the lower boundary and cross $b/A$. By (21.15), the unrestricted excess expectation of any bounded test function $g$ equals $\pi_j^+(g)+O(\|g\|_\infty e^{-\gamma b/A})$, where $\pi_j^+=\pi_{\mathcal L(H_j^+)}$. On a lower exit, the auxiliary unrestricted walk continues with fresh increments from $-a-AY_-$, at distance $(a+b)/A+Y_-$ in level units from the upper boundary. The actual experiment stops at the lower exit. By the strong Markov property the auxiliary excess expectation on this event is its probability times $\pi_j^+(g)$, up to the same uniform exponential error. Subtracting this contribution gives
+
+$$
+\begin{aligned}
+\mathbb E_1[g(Y_+)\mathbf1_{\mathrm{upper}}]
+&=\mathbb P_1(\mathrm{upper})\pi_j^+(g)
++O(\|g\|_\infty e^{-\gamma_*/A}),\\
+\mathbb E_0[g(Y_-)\mathbf1_{\mathrm{lower}}]
+&=\mathbb P_0(\mathrm{lower})\pi_j^-(g)
++O(\|g\|_\infty e^{-\gamma_*/A}).
+\end{aligned}
+\tag{21.25}
+$$
+
+The second identity uses $-\Lambda$ under arm $0$. The constants are uniform on the threshold compact set.
+
+The exact stopped-transcript identity (13.12) transfers each side to the other arm. For example
+$\mathbb E_0[g(Y_+)\mathbf1_{\mathrm{upper}}]
+=e^{-b}\mathbb E_1[g(Y_+)e^{-AY_+}\mathbf1_{\mathrm{upper}}]$.
+The tilting factor is $1+O(A)$. The two reciprocal normalizations, or (18.10) with bounded overshoot, bound all four exit probabilities away from zero on this compact set. Equations (21.13), (21.15) therefore imply, under either arm and conditional on either side,
+
+$$
+\mathbb E_h[Y_{\mathrm{side}}\mid\mathrm{side}]=\rho+o(1),
+\qquad
+\mathbb E_h[Y_{\mathrm{side}}^2\mid\mathrm{side}]=M_2+o(1),
+\tag{21.26}
+$$
+
+uniformly in the two thresholds. The finite-row excess laws under the two arms may differ.
+
+Apply this result to the exact optimizer of (21.24). By (21.22) its thresholds lie in the required compact set. The mean terminal likelihood on each side has its signed boundary shifted outward by $\rho A+o(A)$. Bounded excesses also give conditional exponential moments $1\pm\rho A+o(A)$. Insert these in the two reciprocal likelihood normalizations. With $M_{c_j}$ denoting exactly the ideal vector in (18.10), signed Wald summation gives
+
+$$
+(m_0,m_1)=M_{c_j}(a+\rho A,b+\rho A)+o(A).
+\tag{21.27}
+$$
+
+To see the normalization explicitly, put $\bar a=a+\rho A$, $\bar b=b+\rho A$. The arm-$0$ upper-exit probability is
+$(e^{\bar a}-1)/(e^{\bar a+\bar b}-1)+o(A)$, and the arm-$1$ lower-exit probability is
+$(e^{\bar b}-1)/(e^{\bar a+\bar b}-1)+o(A)$.
+Under arm $0$,
+$-\mathbb E_0\Lambda_\tau=\bar a-(\bar a+\bar b)\mathbb P_0(\mathrm{upper})+o(A)$.
+The arm-$1$ identity is analogous. Division by $D_{h,j}/w=c_j/2+O(A^2)$ proves (21.27).
+
+Both exact means are $s$. At $(\ell_j(s),\ell_j(s))$, the Jacobian (19.7) has eigenvalues
+$2H'(\ell_j(s))/c_j$ and
+$2[1-\ell_j(s)/\sinh\ell_j(s)]/c_j$.
+They are bounded away from zero uniformly in $s$. The $O(A)$ localization (21.22) selects this local inverse. Applying it to (21.27) proves
+
+$$
+a=\ell_j(s)-\rho A+o(A),
+\qquad b=\ell_j(s)-\rho A+o(A),
+\tag{21.28}
+$$
+
+uniformly in exposure and supporting price. The same first boundary correction follows for both arms from their two exact means.
+
+On either exit side, (21.28) gives
+$(|\Lambda_\tau|-\ell_j(s))/A=Y_{\mathrm{side}}-\rho+o(1)$.
+Together with (21.26) this yields
+
+$$
+\sup_{s\in I}\left|
+\frac{\mathbb E_{\mathrm{mix}}(|\Lambda_\tau|-\ell_j(s))^2}{A^2}
+-\chi\right|\longrightarrow0.
+\tag{21.29}
+$$
+
+All scaled deviations here are uniformly bounded. Exact two-mean calibration has centered the excess and produces the variance in (21.19).
+
+### 21.7. Uniform value correction
+
+Fix $s$ and abbreviate $\ell=\ell_j(s)$, $\lambda=\lambda_j(s)$. Use the scalar function from (19.5),
+$B_{j,s}(x)=q_0(x)+(2\lambda/c_j)H(x)$, with minimum
+$J_{j,s}=f_{c,j}(s)+\lambda s$ at $x=\ell$. Holding this reference price fixed when differentiating,
+
+$$
+B_{j,s}'(\ell)=0,\qquad
+B_{j,s}''(\ell)
+=\frac{H'(\ell)(1+\cosh\ell)}
+{2(\ell+\sinh\ell)^2}>0.
+\tag{21.30}
+$$
+
+The derivative identity follows by differentiating
+$-q_0'(x)/H'(x)=1/[2(x+\sinh x)]$ and then evaluating at $\ell$.
+
+For the exact optimizer with both means equal to $s$, (19.5) is exactly
+
+$$
+e_j(s)=
+\mathbb E_{\mathrm{mix}}[B_{j,s}(|\Lambda_\tau|)-J_{j,s}]
++\lambda s\left[1-\frac{D_{0,j}+D_{1,j}}{c_jw}\right].
+\tag{21.31}
+$$
+
+Taylor expansion at $\ell$, uniform pathwise $O(A)$ localization and (21.29) evaluate the first term as
+$\tfrac12 A^2B_{j,s}''(\ell)\chi+o(A^2)$.
+The third-order Taylor remainder is uniformly $O(A^3)$. Equation (21.11) evaluates the second term. Thus
+
+$$
+\frac{e_j(s)}{A^2}
+=
+\frac{H'(\ell_j(s))(1+\cosh\ell_j(s))}
+{4(\ell_j(s)+\sinh\ell_j(s))^2}\chi
+-\frac{\lambda_j(s)s}{c_j}(\beta_{0,j}+\beta_{1,j})
++o(1),
+\tag{21.32}
+$$
+
+uniformly for $s\in I$. This intermediate formula retains the exact row rate and both quartic arm coefficients.
+
+Let $\ell(s)=H^{-1}(cs/2)$ and $\lambda(s)=c/[4(\ell(s)+\sinh\ell(s))]$, where $c=2[1/4+(1-2^{-L^2})^2]$. Define
+
+$$
+E(s)=
+\frac{H'(\ell(s))(1+\cosh\ell(s))}
+{4(\ell(s)+\sinh\ell(s))^2}\chi
+-\frac{\lambda(s)s}{c}(\beta_0+\beta_1).
+\tag{21.33}
+$$
+
+All constants have the exact definitions (21.7), (21.10), (21.19). This is smooth on $(0,\infty)$. Since $c_j\to c$ and $\beta_{h,j}\to\beta_h$, (21.32) proves (21.2). No comparison between the rate of $c_j\to c$ and $A_j$ has been used.
+
+For completeness the expansion also improves the actual passive slopes. On a slightly larger interval write
+$R_j=f_{c,j}+A^2E+A^2\epsilon_j$ and let
+$\eta_j=\sup|\epsilon_j|\to0$.
+For $h_j=A(A+\sqrt{\eta_j})$, convexity bounds every scalar subgradient by the two secants of length $h_j$. The smooth function $f_{c,j}+A^2E$ has uniformly bounded second derivative, so
+$|g-f_{c,j}'(s)-A^2E'(s)|
+\le Kh_j+2\eta_jA^2/h_j=o(A)$.
+Local absolute continuity of the finite convex value gives
+
+$$
+\sup_{\substack{s\in I\\g\in\partial R_j(s)}}
+|g-f_{c,j}'(s)|=o(A_j),
+\qquad
+|e_j(t)-e_j(s)|\le o(A_j)|t-s|
+\quad(s,t\in I).
+\tag{21.34}
+$$
+
+The little-o bounds are uniform. They have no specified quantitative rate.
+
+### 21.8. The common passive secant and all four physical classes
+
+Equation (20.4) gives $u_j-U=O_U(\alpha_j)$, hence $u_j\to U$. Take a fixed positive compact interval containing these exposures. Equation (21.2) and continuity of $E$ give
+
+$$
+\frac{e_j(U)-e_j(u_j)}{A_j^2}
+=E(U)-E(u_j)+o(1)\longrightarrow0.
+\tag{21.35}
+$$
+
+Since $\alpha_j^2/A_j^2\to k^2>0$, this proves the first assertion in (21.3). The slope estimate (21.34) supplies a second proof using $|u_j-U|=O(\alpha_j)$.
+
+The exact physical envelope (20.38) now applies unchanged to each of the four classes. Its remainder satisfies
+$\alpha_j^3+\alpha_jA_j^2[1+\log(1/A_j)]=o(\alpha_j^2)$.
+Inserting (21.35) in that equation proves the second assertion of (21.3), and in particular
+
+$$
+\frac{R_j(U)-\mathcal V_j(U,\alpha_j)-\alpha_jC_j(U)}
+{\alpha_j^2}
+=-D_j(U)+o(1)\longrightarrow-D(U),
+\tag{21.36}
+$$
+
+where $D(U)$ replaces $c_j,d_j$ by their limits in (18.31).
+
+This application retains the causal physical converse (20.24) and the seven-branch construction (20.25)–(20.33). The four fast exits are calibrated under the two original arms. The two passive-prefix single-kick correction branches use the exact physical chance vectors (20.29). Their common nonnegative seed weights solve (20.31) exactly, and (20.32) enforces each separate mean inequality. The seventh branch is passive. Thus the matching construction belongs to $\mathcal I_j^{=}$, with both actual probabilities $\mathbb P_h(W>0)=\alpha_j$. The class inclusions and the converse establish the same expansion in $\mathcal F_j,\mathcal I_j,\mathcal F_j^{=}$ as well. Every branch has finite mean under each arm and uses the original observations.
+
+The linear centering in (21.36) remains $\alpha_jC_j(U)$. By (18.35)–(18.37), replacement by $\alpha_jC(U)$ carries the separate error $O_U(\alpha_jL^{-2j})$. Its existing bound does not yield $o(\alpha_j^2)$ at this scale. A limiting linear coefficient requires the additional comparison stated there. The coefficient $D_j(U)$ may vanish at a degeneracy $U=v_j(U)$.
+
+### 21.9. Provenance, audit and remaining boundary
+
+This is a repo-derived analytic continuation of the pinned §§18–20. The exact wrapped likelihood and stopped-transcript change of measure are (15.7) and (13.11)–(13.12) of the [preceding manuscript read at the same Theory revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/4856f0c93b931641177010912fe0220803a16759/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md). The inherited optimization and physical envelope inputs were identified after Theorem 21.1. The new work is the explicit score-law minorization, uniform renewal estimate, path-minimum evaluation of $\chi$, fourth-order arm coefficients, attained two-cap passive exit, calibrated boundary shift and uniform correction.
+
+The local research source is pell-passive-secant/proof.txt with replay-output.txt and its exact-algebra replay.py. The independent audit read the Theory sources at the fixed revision named above and reproduced the replay successfully. Its exact checks cover both KL expansions and the arm swap, the rational renewal box, score fourth moment, factorization coefficients and scalar curvature identity. The finite-row quadratic-field checks through row $12$ supplement the all-row algebra (21.5)–(21.6). Decimal evaluations provide consistency evidence. The analytic proofs above establish the renewal law and physical optimizer.
+
+The audit makes explicit the extension of the priced comparison to a whole positive price neighborhood, localization on both sides of each comparison boundary, strict stopping, continuous price-dependent exits and differentiability needed to attain both caps. It also retains the distinct diagonal attenuation factors and both quartic entropy coefficients. These steps complete the arguments required for (21.2)–(21.3). No unresolved gap in those analytic claims is identified by this audit.
+
+The source checkpoint reports nearby generic Lean stopping and drift results, together with Pell arithmetic and divergence identities. This append makes no new Lean/kernel, frozen-declaration or official-acceptance claim. A separate GPT Pro review checked the auxiliary unrestricted-walk comparison, the positive-price exact two-cap calibration, and the compact-exposure Taylor and secant estimates.
+
+The inner feedback window $\alpha=O(A_j^2\log(1/A_j))$, sharpness of the logarithm and positive feedback lower bounds remain open. Equation (21.35) alone gives a vanishing $A_j^2$-normalized secant for coalescing exposures. An $\alpha_j^2$ normalization at $\alpha_j=o(A_j)$ requires further control. The present theorem resolves the common quadratic value at $\alpha_j\sim kA_j$ with exact finite-row centering and all physical constraints.
+
+## 追加锚（本行以下为增补区）

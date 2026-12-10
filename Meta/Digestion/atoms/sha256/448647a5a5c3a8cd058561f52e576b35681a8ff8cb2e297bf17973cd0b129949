@@ -1,0 +1,92 @@
+### 21.4. Uniform renewal and the exact centered excess variance
+
+Let $H_j^+$ be the first strict ascending ladder height of the walk with increments $X_j/A$ under arm $1$. Let $H_j^-$ be the corresponding height for increments $-X_j/A$ under arm $0$. Their positive drifts follow from (21.11), so both ladder epochs are almost surely finite. Each height belongs to $(0,4]$, and each height law dominates $d\,dy$ on $[3/4,1]$, by the event that the first increment is in that interval.
+
+Let $H$ be the first strict ascending ladder height for the centered increment law $\nu$. Its epoch is also almost surely finite. Indeed the iid CLT gives $\mathbb P(S_n>M)\to1/2$ for each fixed $M$. Thus $\mathbb P(\sup_nS_n=\infty)\ge1/2$, and this event has probability one by the tail zero-one law. Apply the same argument to $-S_n$. Each nonempty partial sum has a continuous law.
+
+For a fixed epoch cutoff $N$, finite-dimensional increment convergence therefore gives convergence of the ladder-height law restricted to epochs at most $N$. The limiting epoch is finite almost surely, so letting $N\to\infty$ proves tightness of these restricted laws and then
+
+$$
+H_j^+\Rightarrow H,\qquad H_j^-\Rightarrow H,\qquad
+\mathbb E(H_j^\pm)^q\longrightarrow\mathbb EH^q
+\quad(q>0).
+\tag{21.13}
+$$
+
+The moment conclusion uses the height bound $4$. It requires no bound on the ladder-epoch means.
+
+Here is a uniform renewal estimate for all height distributions $F$ supported in $(0,4]$ and dominating $d\,dy$ on $[3/4,1]$. In the level variable, the residual life $R_x$ decreases at unit speed and resets to an independent height upon reaching zero. Consider its transition over $30$ level units, starting at residual $z\in[0,4]$. For final residual $y\in J=[3/16,3/8]$, restrict the final height $h$ to $[3/4,1]$ and the intervening $32$ heights to that same interval. Their sum must be $30-z+y-h$, which lies in $[403/16,237/8]\subset(24,32)$.
+
+The convolution of $32$ copies of $\mathbf1_{[3/4,1]}$ is at least $1024^{-31}$ throughout this sum interval. For a prescribed sum $s$, restrict the first $31$ coordinates to within $1/2048$ of $s/32$. The last coordinate differs from $s/32$ by at most $31/2048$. Since
+$s/32\in[403/512,237/256]$, all coordinates remain in $[3/4,1]$. The integration box has volume $1024^{-31}$. Their total is less than $30-z$ because $y<h$, so all these renewals precede the final crossing. Integration over the final height gives
+
+$$
+\begin{aligned}
+P_{30}(z,dy)
+&\ge\frac{d^{33}}{4\cdot1024^{31}}\mathbf1_J(y)\,dy
+=\varepsilon\,\operatorname{Uniform}(J)(dy),\\
+\varepsilon&=\frac{3d^{33}}{64\cdot1024^{31}}>0.
+\end{aligned}
+\tag{21.14}
+$$
+
+This is independent of $F$ and $z$. Coupling its common component every $30$ level units gives a contraction factor $1-\varepsilon$. The invariant residual law and resulting bound are
+
+$$
+\pi_F(dy)=\frac{\mathbb P_F(H>y)}{\mathbb E_FH}\,dy,
+\qquad
+\|\mathcal L(R_x)-\pi_F\|_{\mathrm{TV}}
+\le2(1-\varepsilon)^{\lfloor x/30\rfloor}.
+\tag{21.15}
+$$
+
+One construction of the invariant law chooses a length-biased renewal interval and a uniform point inside it, then attaches independent renewal intervals. Translation of the level origin preserves this stationary renewal construction and gives the displayed residual density. Its normalization follows from $\int_0^\infty\mathbb P(H>y)\,dy=\mathbb EH$. The contraction proves uniqueness and (21.15). The same density follows from renewal reward, since the integral of a test function over a height interval is $\int_0^Hg(y)\,dy$. Positivity of the mean and absence of finite-level accumulation follow from iid positive heights.
+
+Successive strict record-height increments of a walk are iid ladder heights. Its first excess above a positive level is therefore this residual process, initially with residual distributed as its first height. Thus (21.15) applies to both physical walks. By (21.13), the first two stationary excess moments tend to
+
+$$
+\rho=\frac{\mathbb EH^2}{2\mathbb EH},
+\qquad M_2=\frac{\mathbb EH^3}{3\mathbb EH},
+\qquad \chi=M_2-\rho^2.
+\tag{21.16}
+$$
+
+The variance $\chi$ has an exact expression. We give the factorization argument to fix its normalization. Write $\phi_Z(t)=\mathbb Ee^{itZ}$. For $0<z<1$, every finite path has a unique global minimum almost surely, because every nonempty consecutive sum is continuous. Split at that minimum and reverse the prefix. The prefix is then a strictly negative meander, and the suffix is a strictly positive meander, meaning that every noninitial partial sum has the indicated sign. Independence and summation over their lengths factor the discounted Green transform.
+
+Reversal of a positive meander makes its terminal point a strict ascending record. Hence its Green measure is the renewal measure of strict ascending ladder time-height pairs. The negative side has the corresponding description. With ladder epochs $T_\pm$ and positive height magnitudes $H_\pm$, put
+$F_\pm(z,t)=\mathbb E[z^{T_\pm}e^{\pm itH_\pm}]$. The factorization reads
+
+$$
+\frac1{1-z\phi_Z(t)}
+=\frac1{[1-F_+(z,t)][1-F_-(z,t)]}.
+\tag{21.17}
+$$
+
+All sums are absolutely convergent for $z<1$. Invert this identity and let $z\uparrow1$. Almost-sure finiteness of the ladder epochs justifies bounded convergence. Symmetry gives $H_+\stackrel d=H_-\stackrel d=H$. With $h(t)=\mathbb Ee^{itH}$, $h_q=\mathbb EH^q$ and $m_4=\mathbb EZ^4$, comparison of the second and fourth coefficients gives
+
+$$
+\begin{aligned}
+1-\phi_Z(t)&=[1-h(t)][1-h(-t)],\\
+h_1^2&=c/2,\qquad
+h_1h_3/3-h_2^2/4=m_4/24.
+\end{aligned}
+\tag{21.18}
+$$
+
+All these moments exist because heights and increments are bounded. Dividing the second coefficient identity into the fourth yields
+
+$$
+\begin{aligned}
+\chi
+&=\frac{h_3}{3h_1}-\frac{h_2^2}{4h_1^2}
+=\frac{m_4}{12c}\\
+&=\frac{1/16+(1-v)^4+(1-v)^2}{1+4(1-v)^2},
+\qquad v=2^{-L^2}.
+\end{aligned}
+\tag{21.19}
+$$
+
+Indeed independent Haar cosines give
+$m_4=6[(u-1)^4+(v-1)^4]+24(u-1)^2(v-1)^2$.
+The exact value is approximately $0.40306054994$. The stationary law has a nontrivial density, so $\chi>0$.
+

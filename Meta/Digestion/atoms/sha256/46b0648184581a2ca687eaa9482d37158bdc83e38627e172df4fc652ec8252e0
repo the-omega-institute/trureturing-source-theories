@@ -1,0 +1,73 @@
+### 21.2. Exact passive kernel and a continuous score component
+
+Use $L,L',\Delta,g,\mu,\kappa,K_j$ from (18.1). Label an integer frequency $(m,n)$ by
+$z=(-L)^j(n-mL)=a+bL^{-1}$, with $a,b\in\mathbb Z$. Multiplication by this algebraic unit and the integral basis change to $(1,L^{-1})$ are unimodular. Consequently the frequencies corresponding to $(a,b)=(1,0),(0,1)$ form an integer unimodular basis of the measured two-torus. Their phase coordinates $\theta,\varphi$ preserve normalized Haar measure.
+
+With $z'=a-bL$, direct expansion gives $q_L(z)=Lz^2+L^{-1}(z')^2=\mu(a^2+b^2)$. The covariance formula (3) of the preceding manuscript, at the exact tie $r_j=L$ in (18.1), is $(m,n)\Sigma_j(m,n)^{\mathsf T}=jq_L(z)$. Fourier transformation of its exact wrapped Gaussian (15.7) gives the complete passive densities
+
+$$
+\begin{aligned}
+p_{0,j}(\theta,\varphi)
+&=\sum_{a,b\in\mathbb Z}A^{a^2+b^2}e^{i(a\theta+b\varphi)},\\
+p_{1,j}(\theta,\varphi)
+&=\sum_{a,b\in\mathbb Z}A^{a^2+b^2}t_j(a,b)e^{i(a\theta+b\varphi)},\\
+t_j(a,b)&=\exp[-gK_jm(a,b)n(a,b)].
+\end{aligned}
+\tag{21.4}
+$$
+
+Indeed the reset coefficient is $\exp[-2\pi^2(m,n)\Sigma_j(m,n)^{\mathsf T}]$, and the covariance addition $K_jJ$ contributes exactly $\exp[-gK_jmn]$. Passive action is zero. The independent Haar initial position has a common law and adds no likelihood.
+
+For completeness, conjugation gives $z'=a-bL$ and
+
+$$
+m=\frac{L^jz'-(-L)^{-j}z}{\Delta},
+\qquad
+n=\frac{L^{j+1}z'-L'(-L)^{-j}z}{\Delta}.
+\tag{21.5}
+$$
+
+Put $E_j=L^{-2j}$ and $\sigma_j=(-1)^j$. Direct multiplication yields, for every row and frequency,
+
+$$
+gK_jmn=\log2\left[(z')^2-\frac2L\sigma_jE_jzz'
+-\frac{E_j^2}{L^2}z^2\right].
+\tag{21.6}
+$$
+
+In particular $t_j(a,b)\le \exp[C(a^2+b^2)]$ uniformly in $j$. If the row in $t_j$ is held fixed, (21.4) is analytic in $A$ in a common neighborhood of zero, with uniformly convergent fixed-order phase derivatives. The densities stay uniformly close to one there. These facts justify the uniform Taylor remainders used below.
+
+Define the four exact attenuation factors
+$\mathsf u_j=t_j(1,0)$, $\mathsf v_j=t_j(0,1)$,
+$\mathsf r_j=t_j(1,1)$ and $\mathsf t_j=t_j(1,-1)$. Their limits are
+
+$$
+u=\frac12,\qquad v=2^{-L^2},\qquad r=\frac14,\qquad
+t=2^{-(6+4\sqrt2)}.
+\tag{21.7}
+$$
+
+The letters $u,v,r,t$ in the Fourier calculations denote these attenuation limits. The exposure allocation remains $u_j(U,\alpha)$ and $v_j(s)$.
+
+Let $C_\theta=e^{i\theta}+e^{-i\theta}$ and $C_\varphi=e^{i\varphi}+e^{-i\varphi}$. For arbitrary attenuation symbols define
+$P=C_\theta+C_\varphi$, $Q=C_\theta C_\varphi$,
+$T=uC_\theta+vC_\varphi$ and
+$V=r(e^{i(\theta+\varphi)}+e^{-i(\theta+\varphi)})
++t(e^{i(\theta-\varphi)}+e^{-i(\theta-\varphi)})$.
+Subscripts $j$ on $T,V$ mean insertion of the exact row factors. The absence of a squared-length-three shell gives
+
+$$
+\begin{aligned}
+p_{0,j}&=1+AP+A^2Q+O(A^4),\\
+p_{1,j}&=1+AT_j+A^2V_j+O(A^4),\\
+X_j/A&\longrightarrow
+Z=2(u-1)\cos\theta+2(v-1)\cos\varphi,\\
+c:=\mathbb E Z^2&=2[(1-u)^2+(1-v)^2]=\lim_jc_j.
+\end{aligned}
+\tag{21.8}
+$$
+
+The convergence of $X_j/A$, where $X_j=\log(p_{1,j}/p_{0,j})$, holds in every fixed $C^q$ norm. Under either arm the phase density converges uniformly to one. Thus $X_j/A$ under arm $1$ and $-X_j/A$ under arm $0$ converge in law to the symmetric, centered, continuous nondegenerate law $\nu$ of $Z$. Since $|Z|\le3-2v<3$, eventually $|X_j/A|\le4$.
+
+There are fixed $d>0$ and $j_0$ such that each of these two scaled increment laws dominates $d\,dy$ on $[3/4,1]$. To verify this directly, at $\varphi=2\pi/3$ the score is $-\cos\theta+1-v$. On $\theta\in[\pi/3,2\pi/3]$ its derivative lies between $\sqrt3/2$ and $1$, and its endpoint values straddle $[3/4,1]$ with a fixed margin. This persists on a small fixed interval of $\varphi$. The $C^1$ convergence and $p_{h,j}\ge1/2$ give a uniform lower density after changing the $\theta$ variable. Translation by $(\pi,\pi)$ gives the same conclusion for the negative score. Decrease $d$ so that $d\le1$.
+
