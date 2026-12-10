@@ -1,0 +1,55 @@
+## 204. An exact no-mixing region with four independent parameters
+
+This append uses the literal physical family of §203 at Theory revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`. It extends the sufficient
+no-mixing region by allowing the certificate columns to depend on the
+parameters. The eleven column templates and the raw-row potential method
+are inherited from §203.2. The new assertion is the following explicit
+four-parameter region and its exact scalar comparison.
+
+**Theorem 204.1.** Write $a=\theta_X$, $u=r_X$, $b=\theta_Y$, $v=r_Y$.
+Suppose
+$$
+ \frac{41}{100}\le a\le\frac{21}{50},\qquad
+ \frac15\le u\le\frac{21}{100},\qquad
+ \frac8{15}\le b\le\frac58,\qquad \frac12\le v<b.
+ \tag{204.1}
+$$
+In both the six-edge and eleven-edge games of §203, the original offline
+values, with every separately prescribed or free initial-vertex convention
+and free terminals, satisfy
+$$
+ V=V_X=\tau=\frac{2-5a}{30},\qquad
+ V_Y=\lambda=\frac{1-2b}{12},\qquad
+ V_X-V_Y\ge\frac1{450}>0.
+ \tag{204.2}
+$$
+The scalar policies $V_X,V_Y$ retain Bob's entire three-vertex graph;
+only Alice's critical choices are restricted to the indicated axis.
+Charged preparations and the original loop are allowed. No word mixing
+the axes improves on the X-only period
+$$
+ P=(X_+R)(X_-R)(X_+R)(X_+R)(X_-R),\qquad |P|=10.
+ \tag{204.3}
+$$
+More precisely, every finite-horizon optimum is $H_n=n\tau+O(1)$.
+The actual word $LP^\infty$ from $A$, or $RLP^\infty$ from $B$, attains
+this rate against whole offline Bob walks. The constants may be chosen
+uniformly on (204.1). The proof works for real parameters; to obtain the
+inputs of §203 impose its additional field hypotheses
+$a,b\in\mathbb Q(\sqrt2)\setminus\mathbb Q$ and
+$u,v\in\mathbb Q(\sqrt2)$.
+
+The region has nonempty interior in all four parameters. For example,
+$$
+ a=\sqrt2-1,\quad u=(\sqrt2-1)/2,\quad
+ b=(1+\sqrt2)/4,\quad v=1/2
+$$
+belongs to it, and gives
+$$
+ V=\frac{7-5\sqrt2}{30},\quad
+ V_Y=\frac{1-\sqrt2}{24},\quad V-V_Y=\frac{23-15\sqrt2}{120}>0.
+$$
+This is a sufficient region, not a claim of maximality or universal
+no-mixing for every unequal-angle/toll input.
+
