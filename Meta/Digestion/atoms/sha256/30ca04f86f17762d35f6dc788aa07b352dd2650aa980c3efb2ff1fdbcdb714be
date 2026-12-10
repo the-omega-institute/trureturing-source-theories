@@ -1,0 +1,52 @@
+### 94.2. The derivative bound and stopping cancellation
+
+At every actual $t=t_2$, the aligned alternative on $\sigma$ is $s_{n,\sigma}F_\sigma$, where
+
+$$
+s_{n,\sigma}=Z_2(t)^{-n}e^{t(n_2-n_0)}.
+$$
+
+Its aligned score is a sum of particle-pattern scores of mean $I_2(t)$ under $\rho$; (94.6) gives baseline $I_2(t)\bar n$. With $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, $G_l=\sum_iJ_i$, $U_l(\phi)=\operatorname{Rot}(\phi)^{\otimes l}$ and $\phi=\phi_2$, write
+
+$$
+U_lF_\sigma U_l^*-F_\sigma
+=\phi A_\sigma+B_\sigma,\qquad
+A_\sigma=[G_l,F_\sigma],\quad\|B_\sigma\|\le C_Kh^2.
+\tag{94.7}
+$$
+
+The Hermitian derivative $A_\sigma$ has no charge blocks except $|q-r|=1$. Positivity of $E$ gives
+
+$$
+\|P_qEP_r\|_1\le\sqrt{a_qa_r},\qquad
+|\operatorname{Tr}(EA_\sigma)|^2\le C_K\sum_{q<r}a_qa_r.
+\tag{94.8}
+$$
+
+For the first inequality factor $E=X^*X$ and apply the Schatten product inequality to $(XP_q)^*(XP_r)$; the second follows by summing charge blocks and finite Cauchy–Schwarz. Thus intra-charge coherence does not create a first-order derivative term.
+
+Put $p_y=\operatorname{Tr}(F_\sigma E)$ and $\Delta_y=\operatorname{Tr}[(U_lF_\sigma U_l^*-F_\sigma)E]$. Then $p_y\ge\alpha^KT$ and $|\Delta_y/p_y|\le C_K|h|$. Crucially,
+
+$$
+\sum_{n,\sigma}\int\Delta_y=0.
+\tag{94.9}
+$$
+
+To see this for internal stopping, use (94.2) on the trace-one rotated null
+$\widetilde\rho=V\oplus\operatorname{Rot}(\phi)D\operatorname{Rot}(\phi)^*\oplus V$
+and on $\rho$. Their full stopped leaf probabilities each sum to one. This proves the unweighted cancellation in (94.9); normalization of the alternatives alone would give only a weighted cancellation and would not suffice.
+
+Since the alternative leaf probability is $s_{n,\sigma}(p_y+\Delta_y)$, exactly
+
+$$
+\begin{aligned}
+d_2-I_2(t_2)\bar n
+&=-\sum_{n,\sigma}\int p_y\log(1+\Delta_y/p_y)\\
+&\le C_K\sum_{n,\sigma}\int\frac{\Delta_y^2}{p_y}
+\le C_K(h^2M+h^4).
+\end{aligned}
+\tag{94.10}
+$$
+
+Here $-\log(1+x)\le-x+Cx^2$ for $|x|\le1/2$, (94.9) removes the linear term, and (94.7)–(94.8) and (94.2) give the last bound. This proves (94.4). The $h^4$ remainder is retained: even a two-single-slot Schur measurement with $M=0$ can have positive quartic gain.
+

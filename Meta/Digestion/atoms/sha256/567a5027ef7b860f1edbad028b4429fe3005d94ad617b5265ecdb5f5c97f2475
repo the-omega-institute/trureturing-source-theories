@@ -1,0 +1,20 @@
+## 94. Every fixed coherent-block bound has the same sharp loss
+
+Continue §92 at Theory revision `6401ac3a685d891fc0a6f8ce2d85c33e02db996f`. Keep exactly its physical states (92.3)–(92.4), compact faithful collar chart, fixed constant $c$ from (92.2), and coefficients $\kappa_2,\kappa_{\rm spin}$ from (92.5). In particular $h_m\to0$, $K_m=\sqrt m\,h_m^2\to\infty$ and $v_{j,m}=o(h_m^2)$. No preparation, reference, recovery map or measurement carrier is changed.
+
+Fix an integer $K\ge1$, independently of $m$. A protocol accesses the independent inputs in successive fresh blocks of at most $K$ copies. It may choose each block instrument from its entire preceding classical record and hypothesis-independent private randomness. Arbitrary joint operations and fresh ancillas are allowed inside a block. Between blocks only classical information survives: no quantum output, persistent ancillary memory or shared entangled ancillary state connects blocks. Measurable kernels, standard Borel outcomes, unrestricted classical memory, early termination and randomized final decisions are allowed.
+
+The block may also stop internally at a random $1\le N\le K$, provided it is a causal instrument: the decision to access input $i$ occurs before that access. Accessing an input counts it, even if its outcome is later ignored. Thus an inspected input cannot be declared unused. The cap $K$ here is fixed; §92's scale $K_m$ diverges.
+
+Let $H_m^{\le K}(\varepsilon)$ denote the optimum common exponent in this class, with the same risks as in §92. For the original common cut, rejection is maximized over its two actual cut Gibbs nulls and the two budgets concern its actual ordinary Petz returns.
+
+**Theorem 94.1.** For every fixed $K\ge1$ and $0<\varepsilon<1$, uncut and under the original common cut with $B_m=o(m^{-1/2})$,
+
+$$
+H_m^{\le K}(\varepsilon)
+=mI-\kappa_2mh_m^2+o(mh_m^2).
+\tag{94.1}
+$$
+
+The upper error is uniform over this entire protocol class for the fixed family and $K$. The unchanged occupation PVM of §92.3 attains (94.1). The unchanged physical collective PVM of §92.4 still attains $mI-\kappa_{\rm spin}mh_m^2+o(mh_m^2)$, with $0<\kappa_{\rm spin}<\kappa_2$. Consequently every fixed block cap has the same strict separation from that actual collective benchmark.
+
