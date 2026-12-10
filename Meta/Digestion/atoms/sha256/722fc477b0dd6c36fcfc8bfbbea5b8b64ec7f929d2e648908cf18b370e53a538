@@ -1,0 +1,105 @@
+### 488.1. Exact localization from the published dual, keeping its slacks
+
+Here are the precise finite-certificate data used in the proof. They also specify a direct independent reproduction of the localization arithmetic. Let
+
+$$
+ v=(W\text{ row-major},C\text{ row-major},d^w_1,d^w_2,d^w_3,d^c_1,d^c_2,d^c_3).
+$$
+
+For each mode set $\ell_i=V^a_{ii}$ and
+
+$$
+ G^a=\begin{pmatrix}
+ d^a_1&(\ell_0-\ell_1-\ell_2+\ell_3)/2&(\ell_0-\ell_1+\ell_2-\ell_3)/2\\
+ (\ell_0-\ell_1-\ell_2+\ell_3)/2&d^a_2&(\ell_0+\ell_1-\ell_2-\ell_3)/2\\
+ (\ell_0-\ell_1+\ell_2-\ell_3)/2&(\ell_0+\ell_1-\ell_2-\ell_3)/2&d^a_3
+ \end{pmatrix}.
+$$
+
+A physical frame supplies $d^a_p=|A^a_{00}+A^a_{jj}|^2$, $j=1,2,3$, respectively. Trace zero makes $G^a$ the real Gram of these three complex loop sums. In particular it is PSD, and its diagonal trace is $\sum_i\ell_i$. Let $Ev=b$ be the eight balances $\sum_j(V^a_{ij}+V^a_{ji})=1$ followed by these two trace identities, so $b=(1,1,1,1,1,1,1,1,0,0)$. Define
+
+$$
+ \begin{aligned}
+ P_{ij}&=W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1,\\
+ Q_{b;ij}(t)&=d^b_{p(ij)}+V^a_{ij}+V^a_{ji}+2t(q_i^b-q_j^b)\le1+t^2\quad(a\ne b),\\
+ L(s)&=C_{00}+(2s-1)q_0^c\le s^2,\qquad
+ H_a(u)=-u^TG^au\le0.
+ \end{aligned}
+$$
+
+Here $p(ij)$ is the partition $01|23,02|13,03|12$ containing $ij$. These are precisely the valid rows of IX.(484.9), including the loop bound $C_{00}\le q_0^c(1-q_0^c)$. Put
+
+$$
+ \begin{gathered}
+ s_0=37/1048576,\quad u_w=(0,-475187/524288,-1),\\
+ u_1=(1,-4865/1048576,-11325/1048576),\quad
+ u_2=(1,-1309/262144,1629/1048576),\quad
+ u_3=(1,-229/65536,113015/524288).
+ \end{gathered}
+$$
+
+Let $B_jv\le b'_j$ be, in order,
+
+$$
+ (P_{01},P_{23},Q_{w;12}(1),H_w(u_w),L(s_0),
+ Q_{c;01}(1/1048576),H_c(u_1),H_c(u_2),H_c(u_3)).
+$$
+
+Their right sides are $(1,1,2,0,s_0^2,1+1048576^{-2},0,0,0)$. Write $a_j=Z_j/10^{18}>0$, where
+
+$$
+ Z=(159523539505484480,32444341862046,653056896321955,
+ 3657872660622309,360199773539445212,364582434613959505,
+ 32813012946265437,226519634988985558,42627812522671),
+$$
+
+and write $y=Y/10^{18}$ with
+
+$$
+ Y=(0,0,-278489186849631,182659093186266,-3455428172957467,
+ -1154824291036293,-649353763855720,641726548934644,
+ -3004815764300355,-6354995546807).
+$$
+
+Extend the costs (488.1) by six zero coordinates, and set $s=c-E^Ty+\sum_j a_jB_j^T$. Direct rational arithmetic gives
+
+$$
+ \eta=\max(0,-\min_ns_n)=\frac{5570488584079}{39093744435200000000000000000},\qquad
+ \beta=\frac{3161745}{5963776}+b\cdot y-\sum_j a_jb'_j
+ =-\frac{1796260114171642670007}{4002222325104640000000000000000}.
+$$
+
+The physical shared loop bounds $W_{ii}+C_{ii}\le1/4$ and the balances give $\sum_nv_n\le5$. The exact dual identity therefore implies, if $\Phi\le0$,
+
+$$
+ \sum_n(s_n+\eta)v_n+\sum_j a_j(b'_j-B_jv)
+ =\Phi-\beta+\eta\sum_nv_n\le5\eta-\beta<B_0.
+ \tag{488.3}
+$$
+
+Every term on the left is nonnegative. Computing the indicated coordinate residuals yields the strict comparisons
+
+$$
+ \begin{gathered}
+ s_n+\eta>17/10\quad\text{at }W_{00},W_{01},W_{02},W_{03},W_{20},W_{30},\\
+ s_{W_{23}}+\eta>1/1900,\qquad a_2>1/31000,\qquad a_5>9/25.
+ \end{gathered}
+ \tag{488.4}
+$$
+
+The warm zero balance reads $1-W_{10}=2W_{00}+W_{01}+W_{02}+W_{03}+W_{20}+W_{30}$. Consequently
+
+$$
+ 1-W_{10}<\frac{2B_0}{17/10}<\epsilon,\qquad q_0^w<\epsilon.
+ \tag{488.5}
+$$
+
+The $L(s_0)$ slack is at least $(q_0^c-s_0)^2$. Since $s_0<\bar q$ and $(9/25)(\bar q-s_0)^2>B_0$, (488.3) also gives
+
+$$
+ q_0^c<\bar q.
+ \tag{488.6}
+$$
+
+All comparisons (488.3)–(488.6) use the exact repaired residuals, not rounded zero residuals or an optimization tolerance.
+

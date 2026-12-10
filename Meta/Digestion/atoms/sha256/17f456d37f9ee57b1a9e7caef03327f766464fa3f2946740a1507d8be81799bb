@@ -1,0 +1,85 @@
+### 488.2. A reducing warm plane and a two-step swap estimate
+
+Choose the relative phase of $\psi_1$ so that $\langle\psi_1,J_w\psi_0\rangle$ is nonnegative real. Then
+
+$$
+ \|\psi_1-J_w\psi_0\|^2\le2(1-\sqrt{W_{10}})<2\epsilon.
+ \tag{488.7}
+$$
+
+Write $\psi_0=|1\rangle\otimes b+|0\rangle\otimes a$, and put $\varphi=b/\|b\|$. Let $P=I_w\otimes|\varphi\rangle\langle\varphi|$. Both $J_w$ and $J_w^*$ leave $P$ and $P^\perp$ invariant. Since $J_w\psi_0$ belongs to $P$,
+
+$$
+ \|(I-P)\psi_0\|^2+\|(I-P)\psi_1\|^2<3\epsilon.
+$$
+
+Completeness gives $\|P\psi_2\|^2+\|P\psi_3\|^2<3\epsilon$. Regard $Q=((I-P)\psi_2,(I-P)\psi_3)$ as a map $\mathbb C^2\to P^\perp$ and let $(\chi_2,\chi_3)=Q(Q^*Q)^{-1/2}$. Its columns are an orthonormal basis of $P^\perp$, and
+
+$$
+ \|Q-(\chi_2,\chi_3)\|\le1-\sqrt{1-3\epsilon}<2\epsilon.
+ \tag{488.8}
+$$
+
+In the basis $(|1\rangle\varphi_\perp,|0\rangle\varphi_\perp)$ write $\chi_2=(\alpha,\gamma)$ and $p=|\gamma|^2$. An arbitrary phase on $\chi_3$ does not affect the following probabilities. The ideal warm probabilities are
+
+$$
+ |\langle\chi_2,J_w\chi_3\rangle|^2=p^2,\qquad
+ |\langle\chi_3,J_w\chi_2\rangle|^2=(1-p)^2.
+$$
+
+Because $P$ reduces $J_w$, the error of either warm amplitude is bounded by the $P$-component product plus the polar errors, hence by $3\epsilon/2+4\epsilon<7\epsilon$. Both amplitudes have modulus at most one. Thus
+
+$$
+ |W_{23}-p^2|<14\epsilon,\qquad
+ |W_{32}-(1-p)^2|<14\epsilon.
+ \tag{488.9}
+$$
+
+The $W_{23}$ residual in (488.4) first gives $p^2<1900B_0+14\epsilon<10^{-6}$, so $p<1/1000$.
+
+On $P^\perp$, the compression of the signed cold jump is $\lambda Z_w$, with $Z_w=\operatorname{diag}(-1,1)$ in the ordered basis (warm full, warm empty) and $\lambda=\langle\varphi_\perp,|0\rangle\langle1|\varphi_\perp\rangle$. The normalized warm-full component obeys
+
+$$
+ |\lambda|^2\le|\langle0,\varphi\rangle|^2
+ \le\frac{q_0^c}{1-q_0^w}<\frac{\bar q}{1-\epsilon}<\frac1{118^2}.
+$$
+
+Moreover $\|\psi_i-\chi_i\|<\sqrt{3\epsilon}+2\epsilon$ for $i=2,3$. Therefore the error of either cold amplitude is less than $2(\sqrt{3\epsilon}+2\epsilon)<1/9000$. The two ideal cold amplitudes have equal squared modulus $4|\lambda|^2p(1-p)$. Applying $(a+b)^2\le2a^2+2b^2$ separately gives
+
+$$
+ C_{23}+C_{32}<\frac{16p(1-p)}{118^2}+\frac4{9000^2}.
+ \tag{488.10}
+$$
+
+The $P_{23}$ slack, priced by $a_2>1/31000$, is less than $31000B_0$. Equations (488.9)–(488.10) imply
+
+$$
+ (2-16/118^2)p(1-p)<31000B_0+28\epsilon+4/9000^2,
+$$
+
+and, using $1-p>999/1000$,
+
+$$
+ p<\frac{31000B_0+28\epsilon+4/9000^2}
+              {(2-16/118^2)(999/1000)}<\bar p.
+ \tag{488.11}
+$$
+
+Let $U$ be the frame matrix in the ordered reference basis, and let $B=U_{LH}$ be one warm offdiagonal block. Its two columns are the warm-empty components of $\psi_0,\psi_2$. Orthogonality of the cold directions $\varphi,\varphi_\perp$, rather than a triangle bound between them, gives
+
+$$
+ \|B\|^2\le\|B\|_{\rm HS}^2
+ <\epsilon+3\epsilon+(\sqrt p+2\epsilon)^2<p+5\epsilon
+ <\bar p+5\epsilon.
+ \tag{488.12}
+$$
+
+Indeed $4\epsilon\sqrt p+4\epsilon^2<\epsilon$ already follows from $p<1/1000$. The other offdiagonal block has the same singular values by unitarity. Since
+
+$$
+ \bar p+5\epsilon<(\bar\kappa-\bar\kappa^3/6)^2
+ \le\sin^2\bar\kappa,
+$$
+
+we have $\kappa:=\arcsin\|B\|<\bar\kappa$.
+

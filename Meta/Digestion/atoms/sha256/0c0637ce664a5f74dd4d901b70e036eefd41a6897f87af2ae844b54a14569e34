@@ -1,0 +1,19 @@
+### 489.1. Exact replay, independent review and source attributions
+
+The companion `replay/wu-orbit-488-489/spectral-slab/check_exact.py` uses only exact fractions and elementary polynomial identities. Its 36 checks verify the extension's constants and the original signed cold-rotation energy, including an independent four-by-four physical substitution. The fixed-orbit checker separately reconstructs the dual residuals and complex Hessian used in §488. Run both from the repository root with assertions enabled:
+
+```sh
+python3 -B replay/wu-orbit-488-489/fixed-orbit/check_exact.py
+python3 -B replay/wu-orbit-488-489/spectral-slab/check_exact.py
+```
+
+The first requires SymPy; the second needs only Python's standard library. The original analytic append units and original checker bytes are archived in the same bundle. The portable spectral checker changes only the historical local-path provenance footer: all 36 arithmetic checks are byte-identical to its archived original. `provenance.json` records the input SHA-256 values, source pin, artifact roles and editorial integration. Saved exact outputs support replay; they do not replace the analytic arguments.
+
+The §488 reconstruction and exact checker are due to the local Codex implementation worker, incorporating the earlier localization draft and Hessian construction credited in §488.5. A separate sshx adversarial audit, preserved as `audit/independent-audit.txt`, independently reconstructed the 38 residuals and the full eight-real-direction Hessian, verified the signed complex block geometry, parity and fourth-order bound, and found no error. Its independently written `audit/independent_replay.py` and `audit/independent-exact.json` also certify an exact nonnegative block-base factorization. Its numerical stress tests were exploratory and are not used as proof.
+
+The later GPT Pro review returned PASS for the fixed-spectrum analytic route. Its preserved `audit/oracle-task.json` records model `chatgpt-6-pro`, observed switcher `gpt_6_pro`, Pro effort, required model match, completed task `afb063e3-0050-4edf-acf2-236ab0dc4486`, and the original response; `audit/oracle-answer.txt` preserves the answer. That reviewer treated the omitted IX.484.3 multiplier table as a premise; the published exact replay reconstructs that table's residuals directly. The review additionally proposed a shorter global certificate. That separate certificate is a companion follow-up and is not an input to either proof here.
+
+The §489 continuation worker supplied the spectral-slab proof and its exact 36-check audit, conditional at drafting time on the §488 localization and transverse estimates. Those estimates are proved in the present delivery, and the enlarged-budget transfer is explicit above. The Theory publication writer integrated the two append units, numbered the corollary and its equations, replayed the checks, and preserved the original units in the replay bundle.
+
+The literature model and one-mode sharp constant remain Jinsong Wu's arXiv:2610.33686v1; inherited full local Gibbs neighborhoods, the cold quartic law and all other repository inputs retain the precise attributions above. The precedence search is scoped to Theory revision `d00cec0879dbe482e6c63557eb7d136fc5bd4f9a` and the targeted manuscripts, not an exhaustive external novelty claim. These are ordinary analytic proofs with exact arithmetic; no Lean/kernel verification or official formalization acceptance is claimed.
+

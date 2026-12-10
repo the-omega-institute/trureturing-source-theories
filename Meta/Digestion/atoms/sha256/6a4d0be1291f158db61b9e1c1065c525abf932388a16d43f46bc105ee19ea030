@@ -1,0 +1,48 @@
+### 488.3. Exact normal coordinates and the correlated complex cold blocks
+
+There is an exact factorization
+
+$$
+ U=V\exp K,\qquad V=V_H\oplus V_L,\qquad
+ K^*=-K,\quad K_{HH}=K_{LL}=0,\quad \|K\|=\kappa.
+ \tag{488.13}
+$$
+
+For clarity, take the right polar decompositions of the invertible diagonal blocks $U_{HH}=V_H A$, $U_{LL}=V_L D$ with $A,D$ positive. Put $N=V^*U=\begin{pmatrix}A&F\\G&D\end{pmatrix}$. Comparing row and column unitarity gives $FF^*=G^*G=I-A^2$ and $F^*F=GG^*=I-D^2$, hence $AF=FD$ and $GA=DG$ by positive square roots. The offdiagonal unitarity equation is $AG^*+FD=0$, so $G^*=-F$. If $F=R\Sigma S^*$ is an SVD, then $A=R\sqrt{I-\Sigma^2}R^*$ and $D=S\sqrt{I-\Sigma^2}S^*$. Taking the offblock of $K$ to be $R(\arcsin\Sigma)S^*$ proves (488.13), including zero singular values. It also proves
+
+$$
+ \|P_H\psi_0-V_He_0\|,\quad
+ \|P_L\psi_1-V_Le_1\|\le1-\cos\kappa.
+$$
+
+Identify $H$ and $L$ with the same cold coordinate order (cold full, cold empty), using the isometry $J_w:H\to L$. Equations (488.7) and (488.13) show that the first columns of $V_H,V_L$, before their independent phase normalization, have distance less than
+
+$$
+ \delta:=\sqrt{2\epsilon}+2(1-\cos\kappa)
+ <\frac1{22360}+\frac1{365^2}<\frac1{18000}.
+ \tag{488.14}
+$$
+
+Their second-coordinate moduli are at most $\sqrt{\bar q}+\kappa^2/2$ and $\sqrt{\bar q}+\kappa^2/2+\delta$, respectively. These are less than $1/118+1/(2\cdot365^2)+1/22360+1/365^2<1/116$.
+
+Independently multiply the first column of each block by the phase making its leading coordinate positive, and multiply the second column by the phase giving determinant one. Right diagonal phases do not change the density or $\Phi$; (488.13) persists after conjugating $K$ by that same diagonal. Thus we may write
+
+$$
+ V_i=\begin{pmatrix}c_i&-\overline{t_i}\\t_i&c_i\end{pmatrix},
+ \qquad c_i=\sqrt{1-|t_i|^2}>9999/10000,\qquad |t_i|<1/116
+ \quad(i=H,L).
+$$
+
+For complex nonzero $a,b$, $|a/|a|-b/|b||\le2|a-b|/\min(|a|,|b|)$. Applied only to the leading-entry phases, its contribution to the second coordinate is multiplied by $|t_i|$. Consequently
+
+$$
+ \begin{aligned}
+ |t_H-t_L|&<\delta\left(1+\frac{2/116}{9999/10000}\right)<1/14000,\\
+ |c_H-c_L|&=\frac{\big||t_H|^2-|t_L|^2\big|}{c_H+c_L}
+ <\frac{2/(116\cdot14000)}{2\cdot9999/10000}<10^{-6}.
+ \end{aligned}
+ \tag{488.15}
+$$
+
+In particular $0\le d_i:=1-c_i=|t_i|^2/(1+c_i)<1/116^2$.
+
