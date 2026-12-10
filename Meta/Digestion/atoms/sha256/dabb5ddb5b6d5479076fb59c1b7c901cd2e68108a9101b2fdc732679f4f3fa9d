@@ -1,0 +1,86 @@
+**Proposition 1107.4 (Exact finite obstruction with its actual physical score).** Take
+
+$$
+r=\frac{20}{101},\quad\gamma=\frac{99}{101},\quad
+m=\frac{202}{401},\quad q_0=mr=\frac{40}{401},\quad\eta=\frac{399}{401},
+\qquad B=\frac{I+rX}{2},\quad
+A=\frac{I+\frac1{50}X+\frac1{100}Y+\frac12Z}{2}.
+$$
+
+Then $A,B,P,Q$ are faithful, $|a|^2=501/2000$, and all their matrix entries have rational real and imaginary parts. Put $U=1/50$, $y=1/100$, $a_z=1/2$. In standard Bloch coordinates the exact coefficients are
+
+$$
+\begin{aligned}
+v_0&=((U-r)/\eta^2,\ y,\ a_z(1-\gamma/\eta)),\\
+v_c&=(-m(U-r)/\eta^2,\ -m\gamma y/\eta,\ 0),\\
+v_s&=(-my/\eta,\ m\gamma(U-r)/\eta^2,\ 0),\\
+j&=m(U-r)/\eta^2,\qquad k=my/\eta.
+\end{aligned}
+\tag{1107.10}
+$$
+
+Here $V=-1/2$ and $A_3=(1-\gamma/\eta)/2>0$, so the coefficient matrix has rank three. For the original antipodal law with weights $(603/802,199/802)$, the actual branch traces and returned environmental masses are
+
+$$
+\begin{aligned}
+(\operatorname{Tr}T_+,\operatorname{Tr}T_-)
+ &=\left(\frac{79680901}{80396505},\frac{9173877}{8932945}\right),\\
+(\pi_+\operatorname{Tr}T_+,\pi_-\operatorname{Tr}T_-)
+ &=\left(\frac{5338620367}{7164221890},\frac{1825601523}{7164221890}\right).
+\end{aligned}
+\tag{1107.11}
+$$
+
+Their sum is one. The actual loss and all-law upper roof obey the strict rational enclosures
+
+$$
+\begin{aligned}
+0.0122005505457694&<\Delta<0.0122005505457695,\\
+0.0240177774187562&<E^2<0.0240177774187563,\\
+Q_{\rm sc}&=\frac{12326657451382033}{58031630153378000}>17\Delta,
+\qquad E^2<2\Delta.
+\end{aligned}
+\tag{1107.12}
+$$
+
+In particular $E^2/\Delta\approx1.96858$ for this fixture. The scalar comparison $Q_{\rm sc}\le6\Delta$ fails while the physical coefficient-six inequality holds strictly at this tuple.
+
+*Proof and exact certificate.* The identities $r^2+\gamma^2=q_0^2+\eta^2=1$ verify the positive-root parameters. Substitution into (1107.2)–(1107.4) gives (1107.10), and (1107.3) at $z=\pm1$ gives (1107.11). Direct congruence by the displayed positive roots verifies positive branch determinants and negative determinants of $A-T_\pm$. The original retained marginals are $P,Q$; the returned retained marginal is the actual weighted sum in Theorem 1107.1.
+
+Here is an explicit rational procedure for (1107.12). For $0\le v<1$, let
+
+$$
+F_N(v)=\sum_{j=1}^N\frac{v^j}{2j(2j-1)},\qquad
+H_N(v)=\sum_{j=0}^{N-1}\frac{v^j}{2j+1}.
+$$
+
+The positive series give
+
+$$
+\begin{aligned}
+0\le f(\sqrt v)+\log2-F_N(v)
+ &\le\frac{v^{N+1}}{2(N+1)(2N+1)(1-v)},\\
+0\le h(\sqrt v)-H_N(v)
+ &\le\frac{v^N}{(2N+1)(1-v)}.
+\end{aligned}
+$$
+
+Use $N=160$ at $R^2=U^2+y^2+a_z^2$, $S^2=m^2(U^2+y^2)+a_z^2$, $r^2$ and $q_0^2$. Signed interval addition in
+
+$$
+\Delta=f(R)-f(S)-f(r)+f(q_0)
+ -r[h(r)-m^2h(q_0)](U-r)
+$$
+
+gives the asserted strict loss interval; the four $\log2$ terms cancel. To check the roof interval without numerical diagonalization, set $b_0=|v_0+mv_c|^2$ and $\mu_\pm=(L_\pm-b_0)/s$, with $L_-=0.0240177774187562$, $L_+=0.0240177774187563$. All principal minors of $\mu_+I-G$ are nonnegative, while at least one principal minor of $\mu_-I-G$ is negative. For a real symmetric matrix this proves $\mu_-<\lambda_1\le\mu_+$. In this fixture $\det(\mu_+I-G)>0$, so the upper endpoint is also strict. All entries and tests are rational. Finally $Q_{\rm sc}>17$ times the upper loss bound and the upper roof bound is less than twice the lower loss bound. This proves (1107.12). The independent local audit implements precisely these finite checks. $\square$
+
+The last fixture supplies no universal coefficient two or four. A separate finite check in the research proof adapts the inherited high-score direction of XVIII §1078.4 and XIX §1096.3: take $p=9/10$, $c=-1/275+i10^{-8}$, $\beta=625/62499$, $\varepsilon=10^{-8}$, $m=3/5$, and
+
+$$
+A=\begin{pmatrix}p&c\\\bar c&1-p\end{pmatrix},\qquad
+B=\frac1{1+\beta^2+\varepsilon^2}
+\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix}.
+$$
+
+For the original fair phases $(3\pm4i)/5$, its actual finite score satisfies $e_{\rm fair}^2/\Delta>101/20$. Indeed $d_0=\sqrt{1+(1-m^2)\beta^2}=62501/62499$ exactly, and the root parameters are $\gamma=2\varepsilon/(1+\beta^2+\varepsilon^2)$ and $\eta=d_0\gamma$. The independent audit verifies the rational rank-three residual, faithfulness, positive altered returned masses summing to one, and this strict score inequality. For the near-unit radii it brackets square roots by integer square root at scale $10^{100}$ and encloses logarithms after reduction to $[1,2]$ by 130 terms of the atanh series with its geometric tail. These give rational bounds for the finite Bregman loss and fair branch norms. This corroborates the inherited failure of an unrestricted four bound; the sharper boundary supremum $K_*>5$ remains attributed to §1097.
+

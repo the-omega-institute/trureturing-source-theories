@@ -1,0 +1,4 @@
+## 1107. Full Bloch ordinary Petz coordinates, a scalar-transfer obstruction and simultaneous collapse
+
+Use natural logarithms, unhalved trace norms and the standard Pauli matrices with $Y_{01}=-i$. The independently audited Theory source is `600e06b53817a4078631085485a272fb3a9f8c95`, including §1106. This section expands the unrestricted source coordinates in the original phase-flag partial-trace experiment. The determinant sign and upper circle envelope remain attributed to §1097; the lower envelope to §1105; the actual entropy Bregman identity to XVIII Theorem 1078.1. The obstruction proved below concerns a specified scalar supporting quadratic. The actual all-source inequality $e^2\le6\Delta$ remains outstanding.
+

@@ -1,0 +1,103 @@
+**Theorem 1107.6 (An explicit simultaneous full-source collapse without a spectral floor).** For $n\ge2$ set
+
+$$
+\begin{gathered}
+\gamma=1/n,\quad r=\sqrt{1-\gamma^2},\quad t=3/5,\quad
+x=\sqrt{r^2-t^2},\quad b=(x,0,t),\\
+s=\gamma^6,\quad m=\sqrt{1-s},\quad
+a=-b+\gamma^{10}\frac{(t,0,-x)}r+\gamma^{10}e_y.
+\end{gathered}
+\tag{1107.13}
+$$
+
+Use the original fair phases $m\pm i\sqrt s$, with weights $1/2$. Every finite source, reference and retained state is faithful, $U=-r$, $V=y=\gamma^{10}\ne0$, and their four smallest eigenvalues satisfy
+
+$$
+\lambda_{\min}(A)\sim\lambda_{\min}(B)
+\sim\lambda_{\min}(P)\sim\lambda_{\min}(Q)\sim\gamma^2/4.
+$$
+
+For the actual finite-tuple loss and error,
+
+$$
+\boxed{\ \Delta_n\sim\frac{16}{25}\gamma^4\longrightarrow0^+,
+\qquad e_{{\rm fair},n}^2\sim\frac{64}{25}\gamma^4,
+\qquad \frac{e_{{\rm fair},n}^2}{\Delta_n}\longrightarrow4.\ }
+\tag{1107.14}
+$$
+
+*Proof.* Orthogonality gives $|a|^2=r^2+2\gamma^{20}<1$, since $2\gamma^{18}<1$. Also $x^2=16/25-\gamma^2\ge39/100>0$ for $n\ge2$. With $q_0=|M_mb|$,
+
+$$
+q_0^2=r^2-sx^2,\qquad \eta^2=\gamma^2+\gamma^6x^2.
+$$
+
+The four squared-radius gaps are $\gamma^2$, $\gamma^2-2\gamma^{20}$, $\eta^2$ and
+
+$$
+1-|M_ma|^2=\gamma^2-2\gamma^{20}
+ +\gamma^6\left[\left(-x+\gamma^{10}t/r\right)^2+\gamma^{20}\right].
+$$
+
+They are all positive and asymptotic to $\gamma^2$. The identity $\lambda_{\min}((I+u\cdot\boldsymbol\sigma)/2)=(1-|u|^2)/[2(1+|u|)]$ proves the eigenvalue assertions.
+
+First use the opposite source $a^{(0)}=-b$ with the same reference and fair phases. The exact plane formulas of §1104, or direct substitution into (1107.3), give
+
+$$
+\Delta^{(0)}=2[r^2h(r)-q_0^2h(q_0)],\qquad
+(e^{(0)}_{\rm fair})^2=\frac{4sx^2}{\gamma^2+sx^2}.
+\tag{1107.15}
+$$
+
+To make the remainder uniform along the specified simultaneous rates, put $H_0(v)=h(\sqrt v)$, $g(v)=vH_0(v)$ and $\delta=sx^2$. Then
+
+$$
+2g'(v)=H_0(v)+(1-v)^{-1},\qquad
+g''(v)=\tfrac12H_0'(v)+\tfrac12(1-v)^{-2}.
+$$
+
+The positive series gives $0\le H_0'(v)\le[2(1-v)]^{-1}$. On the entire interval $q_0^2\le v\le r^2$, therefore,
+
+$$
+0\le g''(v)\le\frac{3}{4\gamma^4}.
+$$
+
+Taylor's theorem consequently gives the explicit finite bound
+
+$$
+\left|\Delta^{(0)}-\delta[h(r)+\gamma^{-2}]\right|
+ \le\frac{3\delta^2}{4\gamma^4}.
+$$
+
+Since $h(r)=O(\log(1/\gamma))$, $\delta=\gamma^6x^2$ and $x\to4/5$, this proves
+
+$$
+\Delta^{(0)}=x^2\gamma^4+x^2\gamma^6h(r)+O(\gamma^8)
+ \sim x^2\gamma^4,\qquad
+(e^{(0)}_{\rm fair})^2=\frac{4x^2\gamma^4}{1+\gamma^4x^2}
+ \sim4x^2\gamma^4.
+$$
+
+It remains to control the perturbation at the same collapsing reference. The preparation $\mathcal E_\pi(A)=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*$, partial trace, and ordinary Petz map $\mathcal R_\sigma$ are CPTP for every finite $n$. In particular $\operatorname{Tr}\mathcal R_\sigma(X)=\operatorname{Tr}(Q^{-1/2}XQ^{-1/2}Q)=\operatorname{Tr}X$, even when $Q$ has a very small eigenvalue. Trace-norm contractivity yields
+
+$$
+|e_{\rm fair}(a)-e_{\rm fair}(a^{(0)})|
+ \le2\|A-A^{(0)}\|_1=2\sqrt2\,\gamma^{10}.
+\tag{1107.16}
+$$
+
+This estimate uses the whole physical map; it introduces no inverse-eigenvalue factor. On the source segment $a_\theta=-b+\theta\gamma^{10}(n_\perp+e_y)$, one has
+
+$$
+1-|a_\theta|^2\ge\gamma^2-2\gamma^{20}\ge\gamma^2/2,
+\qquad |M_ma_\theta|\le|a_\theta|.
+$$
+
+For $F_m(a)=f(|a|)-f(|M_ma|)$ its gradient is $h(|a|)a-h(|M_ma|)M_m^2a$. Its norm on this segment and at $b$ is $O(\log(1/\gamma))$, uniformly along the family. Integrating the difference of this gradient and $\nabla F_m(b)$ along the segment bounds the change in the actual Bregman loss by
+
+$$
+|\Delta_n-\Delta^{(0)}|=O(\gamma^{10}\log(1/\gamma))=o(\gamma^4).
+$$
+
+Equation (1107.16) similarly gives $e_{{\rm fair},n}^2-(e^{(0)}_{\rm fair})^2=O(\gamma^{12})$. These estimates prove (1107.14), including eventual strict positivity of the loss. In fact XVIII Theorem 1078.1 gives strict positivity at every finite $n$, since $x>0$ and $a\ne b$. The actual returned branch traces are exactly $1\pm mx\gamma^{13}/\eta$; their masses are half these values and sum to one. Thus no normalization or singular-limit entropy substitution enters the proof. $\square$
+

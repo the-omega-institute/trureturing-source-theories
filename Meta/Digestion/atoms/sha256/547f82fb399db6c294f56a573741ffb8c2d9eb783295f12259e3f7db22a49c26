@@ -1,0 +1,83 @@
+**Proposition 1107.2 (Signed coordinates, rank three and the exact physical envelopes).** For $r=|b|>0$, write
+
+$$
+n_b=\frac{(x,0,t)}r,\qquad n_\perp=\frac{(t,0,-x)}r,\qquad
+a=Un_b+Vn_\perp+ye_y,\quad U^2+V^2+y^2\le1.
+$$
+
+Let
+
+$$
+p=He_x=\left(\gamma+\frac{x^2}{1+\gamma},0,\frac{xt}{1+\gamma}\right),
+\quad w=|p|=\sqrt{1-t^2},\quad
+e_1=p/w,\quad e_2=e_y,\quad e_3=(-p_z,0,p_x)/w.
+$$
+
+In this orthonormal basis the coefficient matrix is
+
+$$
+N=[v_0\ v_c\ v_s]
+=\begin{pmatrix}
+A_1&-wj&-wk\\
+y&-\gamma k&\gamma j\\
+A_3&0&0
+\end{pmatrix},\qquad A_1=e_1\cdot v_0,
+$$
+
+$$
+\boxed{\ A_3=-\frac{Vx}{rw\eta}
+ \left[\eta-\gamma+\frac{\gamma s t^2}{1+\eta}\right],\qquad
+\det N=-A_3\gamma w(j^2+k^2).\ }
+\tag{1107.4}
+$$
+
+Define the actual loss and error by
+
+$$
+\Delta=D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+For the ordered eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$ of
+
+$$
+G=v_cv_c^{\mathsf T}+v_sv_s^{\mathsf T}-v_0v_0^{\mathsf T},
+$$
+
+the exact upper and lower squared envelopes over the original laws are
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2=|v_0+mv_c|^2+s\lambda_1,
+\qquad E_{\min}^2:=\min_\pi e(\pi)^2=|v_0+mv_c|^2+s\lambda_2.\ }
+\tag{1107.5}
+$$
+
+Each extremum is attained by two distinct original phases with positive weights. If $x>0$, $V\ne0$ and $j^2+k^2>0$, then $N$ is invertible, $G$ has inertia $(+,+,-)$, and $E_{\min}>|v_0+mv_c|$.
+
+*Proof.* One has $Hb=b$ and $H^2=\gamma^2I_3+bb^{\mathsf T}$, proving $|p|^2=1-t^2$. In the real $xz$ plane, $\det H=\gamma$, whence
+
+$$
+e_3\cdot b=\gamma t/w,\qquad
+e_3\cdot(t,0,-x)=-x/w,\qquad e_3\cdot He_z=\gamma/w.
+$$
+
+Substitute $d=(U/r-1)b+(V/r)(t,0,-x)+ye_y$ into (1107.2)–(1107.3). The coefficient of $U/r-1$ in $e_3\cdot v_0$ cancels. The remaining term is $A_3$ in (1107.4). The other two columns follow from $He_y=\gamma e_y$. Expansion along the third row gives the determinant. Since $\eta^2-\gamma^2=sx^2$, the bracket in (1107.4) is strictly positive when $x>0$ and $m<1$. Thus the stated hypotheses make $N$ invertible. Sylvester's inertia law applies to $G=N\operatorname{diag}(-1,1,1)N^{\mathsf T}$.
+
+To justify that these vectors compute the full physical trace norm, put $C_0=B^{-1/2}AB^{-1/2}$. The positive unital map
+
+$$
+X\longmapsto Q^{-1/2}\Phi_m(\sqrt B X\sqrt B)Q^{-1/2}
+$$
+
+sends $C_0$ to $L$. Thus $\lambda_{\min}(C_0)I\le L\le\lambda_{\max}(C_0)I$. On the extremal eigenvectors of $C_0$, the difference $C_0-V_z^*LV_z$ has respectively a nonpositive and a nonnegative Rayleigh value. Its determinant is nonpositive, and congruence gives $\det(A-T_z)\le0$. For a Hermitian qubit matrix $(\tau I+u\cdot\boldsymbol\sigma)/2$ the unhalved norm is $\max(|\tau|,|u|)$; the determinant sign makes it $|u|$. This proves the required norm identification without setting $\tau$ to zero. Apply §1097's upper and §1105's lower circle theorem to obtain (1107.5), including singular $N$ and pure $A$.
+
+For completeness the inherited upper support, when $E>0$, is
+
+$$
+S=N^{\mathsf T}N,\quad J_0=\operatorname{diag}(-1,1,1),\quad
+C=S-\lambda_1J_0,\quad \bar v=(1,m,0)^{\mathsf T},\qquad
+\mathcal L(c,v)=\frac{(1,c,v)C\bar v}{E}.
+$$
+
+It majorizes the branch norm and equals $E$ at the mean. In the nonaffine case, $C\bar v\bar v^{\mathsf T}C/E^2-C=hh^{\mathsf T}\ne0$, and the contact chord is $h\cdot(1,c,v)=0$, with endpoints and weights (1097.2). In the affine case any chord through the mean works. If $E=0$, every admissible branch error vanishes. These extrema vary the original experiment's law at fixed $A,B,m$; they assert no compression of a prescribed environment. $\square$
+

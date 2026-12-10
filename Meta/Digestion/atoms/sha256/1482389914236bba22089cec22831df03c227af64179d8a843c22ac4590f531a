@@ -1,0 +1,14 @@
+**Outstanding physical inequality and scope.** With the coefficients of Theorem 1107.1, the all-source coefficient-six target is exactly
+
+$$
+6\mathcal B_{F_m}(a,b)\ \mathrel{\stackrel{?}{\ge}}
+|v_0+mv_c|^2+s\sup_{|n|=1}
+\left[(n\cdot v_c)^2+(n\cdot v_s)^2-(n\cdot v_0)^2\right].
+$$
+
+Proposition 1107.3 rules out only the displayed scalar-transfer mechanism. It supplies no counterexample to this actual inequality, which remains open here. The arbitrary-channel $C(2)=6$ problem remains separate.
+
+Theorem 1107.1 and (1107.4) evaluate the full-source coefficients of the inherited circle theorems. In particular $V\ne0$ is an independent real displacement absent from §1104's source plane. Section 1106.1 already treats the equatorial disk $U=r$ with imaginary and population displacements; §1106.4 treats real sources with $y=0$ and $|U|\ge r$. The faithful counterexample path above has $U=r^2<r$ and all three coordinates nonzero. Its failed scalar quadratic is not the valid anisotropic supporting quadratic in (1106.2). The simultaneous tilted, opposite-source family (1107.13) is a specified joint-rate extension of §1104.3's ordered sharpness construction, distinct from §1106.3's equatorial displacement family. It proves an attained lower example approaching four, not an upper bound on all sources.
+
+The full-coordinate formulas, physical masses, scalar-transfer obstruction and joint-collapse family originate in `complex-phase-mps-20261210/petz-full-bloch/proof.txt`, dated 10 December 2026, initially based on Theory `4b377cb8d7a324708a75c71b8180b118f9c814d3`. This append independently checks them against the fixed source through §1106 and supplies the uniform remainder estimates above. The original proof and its replay were treated as read-only during this audit. The local `audit.py` and `audit-output.txt` provide independent exact algebra and rational finite certificates. These are ordinary mathematical results; no Lean build, ingestion, formal acceptance or publication is claimed.
+
