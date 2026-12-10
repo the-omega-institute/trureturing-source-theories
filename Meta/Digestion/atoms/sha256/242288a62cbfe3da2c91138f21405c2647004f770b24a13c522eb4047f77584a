@@ -1,0 +1,20 @@
+## 476. Exact matched payment frontier and faithful unequal-odds separation
+
+This appendix follows §§474–475 of this continuation.  It also uses the
+parity-commuting last-qubit orbit calculation in Continuation IV §§197–199.
+Section 474 supplies the exact nonnegative signed-prefix payment
+$\mathcal R$.  Section 475 shows that the conditional term can remain
+negative even after that payment is included, while the full original
+deficit in its example is positive.  Nothing below relabels that conditional
+obstruction, or the one below, as a counterexample to Wu's full inequality.
+The orbit reduction from IV.197–199 is used as an inherited solver; it is not
+claimed again as a new orbit theorem.
+
+The results here are repo-derived deductions for the literal two-mode CAR
+generators, with ordinary traces, natural logarithms, finite actual fields,
+and arbitrary real exponent $p>1$ in the coherent-code part.  The cubic
+separation keeps the actual unequal root odds $(16,64)$, the signed second
+generator, the real powers, and the actual marginal contribution in the full
+deficit.  The unrestricted finite signed-system statement (Wu (3.54)) and
+Conjecture 3.14 remain open.
+

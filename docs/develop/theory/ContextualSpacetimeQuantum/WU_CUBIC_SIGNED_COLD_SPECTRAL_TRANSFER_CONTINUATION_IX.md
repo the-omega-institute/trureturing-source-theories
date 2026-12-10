@@ -1089,3 +1089,743 @@ For the literal four-mode CAR model, $a=|000\rangle$, $b=|111\rangle$ and $V=Z^{
 [Wu, arXiv:2610.33686v1, Remark 3.15 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 476. Exact matched payment frontier and faithful unequal-odds separation
+
+This appendix follows §§474–475 of this continuation.  It also uses the
+parity-commuting last-qubit orbit calculation in Continuation IV §§197–199.
+Section 474 supplies the exact nonnegative signed-prefix payment
+$\mathcal R$.  Section 475 shows that the conditional term can remain
+negative even after that payment is included, while the full original
+deficit in its example is positive.  Nothing below relabels that conditional
+obstruction, or the one below, as a counterexample to Wu's full inequality.
+The orbit reduction from IV.197–199 is used as an inherited solver; it is not
+claimed again as a new orbit theorem.
+
+The results here are repo-derived deductions for the literal two-mode CAR
+generators, with ordinary traces, natural logarithms, finite actual fields,
+and arbitrary real exponent $p>1$ in the coherent-code part.  The cubic
+separation keeps the actual unequal root odds $(16,64)$, the signed second
+generator, the real powers, and the actual marginal contribution in the full
+deficit.  The unrestricted finite signed-system statement (Wu (3.54)) and
+Conjecture 3.14 remain open.
+
+### 476.1. Physical normalization and the exact signed-prefix identity
+
+Let $p>1$, $p'=p/(p-1)$, $s=1/p$, and $C=pp'/2$.  On two qubits
+in the order $00,01,10,11$, put
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e.
+$$
+
+The minus sign in the second CAR jump is retained throughout.  For finite
+actual fields $\beta_i\ge0$, write
+
+$$
+q_i=e^{-\beta_i},\qquad d_i=\frac{\operatorname{diag}(q_i,1)}{1+q_i},
+\qquad D=d_1\otimes d_2.
+$$
+
+For a finite cap $B\ge\max(\beta_1,\beta_2)$, use
+
+$$
+\alpha=
+\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)},
+\qquad \alpha(0)=\frac12.
+$$
+
+For a trace-one positive semidefinite density $\rho$, define
+
+$$
+L_t(\rho,J)=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),
+\qquad v_J=\operatorname{Tr}(\rho JJ^*),
+$$
+
+$$
+E_i(\rho)=\frac{C}{1+q_i}\left[v_{J_i}+q_i(1-v_{J_i})
+ -q_i^sL_{1-s}(\rho,J_i)-q_i^{1-s}L_s(\rho,J_i)\right],
+\qquad
+\Delta(\rho)=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+$$
+
+These are the ordinary-trace density coordinates of Wu (3.54).  Indeed, with
+$G=D^{1/(2p)}$, $X=G^{-1}\rho^{1/p}G^{-1}$, and
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$, sandwiching the positive generator
+$2q_iK_{J_i}+2K_{J_i^*}$ by $G$ gives these expressions.  Positive
+homogeneous rescaling of $X$ multiplies both original sides by the same
+positive mass.
+
+Let $\sigma=\operatorname{Tr}_2\rho$, and let
+$\delta_A(\sigma)=E_1(\sigma)-\alpha D_{\rm rel}(\sigma\Vert d_1)$.  The
+exact prefix excess from §474 is
+
+$$
+R(\rho)=\frac{C}{1+q_1}\left[q_1^s
+ \bigl(L_{1-s}(\sigma,e)-L_{1-s}(\rho,J_1)\bigr)
+ +q_1^{1-s}\bigl(L_s(\sigma,e)-L_s(\rho,J_1)\bigr)\right]\ge0.
+$$
+
+Put
+
+$$
+Q(\rho)=E_2(\rho)+R(\rho)
+ -\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d_2).
+$$
+
+The noncommutative relative-entropy chain rule gives the exact identity
+
+$$
+\Delta(\rho)=\delta_A(\sigma)+Q(\rho).
+\tag{476.1}
+$$
+
+Thus every later conditional comparison is matched to the same marginal
+$\sigma$; no independent marginal minimization is substituted for the
+actual prefix term.
+
+### 476.2. The coherent two-dimensional code and its attained frontier
+
+Fix an orthonormal complex last-qubit basis $(\xi_0,\xi_1)$.  For
+$0\le t\le1$ and $c\in\mathbb C$ with $|c|^2\le t(1-t)$, let
+
+$$
+H=\begin{pmatrix}t&c\\\bar c&1-t\end{pmatrix},\qquad
+W|0\rangle=|0\rangle\otimes\xi_0,\qquad
+W|1\rangle=|1\rangle\otimes\xi_1,
+\qquad \rho=WHW^*.
+$$
+
+This is a physical density, of rank one or two, with prefix marginal
+$\sigma_t=\operatorname{diag}(t,1-t)$.  When $0<t<1$ and $c\ne0$,
+the state is entangled: partial transpose moves the off-diagonal entry to
+the orthogonal complement of the support and has eigenvalues $+|c|,-|c|$.
+No classical replacement is made.
+
+Write
+
+$$
+h_2(t)=-t\log t-(1-t)\log(1-t),\qquad S(H)=-\operatorname{Tr}(H\log H),
+$$
+
+$$
+z=\langle\xi_0,Z\xi_0\rangle\in[-1,1],\qquad m=2t-1,
+$$
+
+$$
+k=\frac{q_2^s+q_2^{1-s}}{1+q_2},\qquad
+\tau=\frac{1-q_2}{1+q_2},\qquad
+\ell=\frac{\beta_2}{2}+\log(1+q_2),
+$$
+
+$$
+K=\frac{Ck}{4},\qquad E_0=\frac C2-\frac{Ck}{4},\qquad
+L=\frac{C\tau-\alpha\beta_2}{2}.
+$$
+
+**Theorem 476.1 (attained frontier and matched full deficit).**  On the
+entire coherent code family,
+
+$$
+R(\rho)=R(t)=\frac{C}{1+q_1}\left[
+q_1^s t^{1-s}(1-t)^s+q_1^{1-s}t^s(1-t)^{1-s}\right],
+\tag{476.2}
+$$
+
+$$
+E_1(\rho)=\frac{C\,[t+q_1(1-t)]}{1+q_1},
+\qquad
+E_2(\rho)=E_0+Kz^2+\frac{C\tau}{2}mz,
+$$
+
+$$
+D_{\rm cond}:=D_{\rm rel}(\rho\Vert\sigma_t\otimes d_2)
+ =h_2(t)-S(H)+\ell+\frac{\beta_2}{2}mz.
+\tag{476.3}
+$$
+
+Set
+
+$$
+z_t=\operatorname{clip}_{[-1,1]}\left(-\frac{Lm}{2K}\right),
+\qquad
+f_t=Kz_t^2+Lmz_t,
+$$
+
+$$
+d_*(t)=\alpha[h_2(t)+\ell]-E_0-f_t.
+\tag{476.4}
+$$
+
+Then
+
+$$
+\alpha D_{\rm cond}-E_2
+ =d_*(t)-\alpha S(H)-[Kz^2+Lmz-f_t]\le d_*(t),
+$$
+
+$$
+Q(\rho)=R(t)-d_*(t)+\alpha S(H)+[Kz^2+Lmz-f_t].
+\tag{476.5}
+$$
+
+The upper debt bound is attained by every pure $H$ with the given diagonal,
+that is, $|c|=\sqrt{t(1-t)}$, together with any basis satisfying
+$z=z_t$.  If $|z_t|<1$, the last bracket in (476.5) is
+$K(z-z_t)^2$; at a clipped endpoint it remains the exact nonnegative
+quadratic excess.
+
+For $R_{\max}=\max_{0\le t\le1}R(t)$ and
+$0<r<R_{\max}$, strict concavity gives exactly two points
+$T_r=\{t:R(t)=r\}$, while $T_{R_{\max}}$ is a singleton.  The exact
+fixed-payment minima are
+
+$$
+\inf_{R=r}Q= r-\max_{t\in T_r}d_*(t),
+$$
+
+$$
+\inf_{R=r}\Delta
+ =\min_{t\in T_r}\left[\delta_A(\sigma_t)+r-d_*(t)\right].
+\tag{476.6}
+$$
+
+Both infima are attained.  In particular, the branch carrying the largest
+conditional debt cannot be paired with the marginal surplus of the other
+branch.
+
+There is also an exact global minimum on this whole code family.  Put
+
+$$
+a_0=\frac{C}{1+q_1}-\alpha[\beta_1+\log(1+q_1)],
+\qquad
+a_1=\frac{Cq_1}{1+q_1}-\alpha\log(1+q_1),
+$$
+
+$$
+b_{\rm pure}=E_0-\alpha\ell+
+\min_{-1\le z\le1}(Kz^2+Lz).
+$$
+
+Then
+
+$$
+\inf_{\rho\ {
+m in\ the\ code\ family}}\Delta(\rho)
+ =\min(a_0,a_1)+b_{\rm pure},
+\tag{476.7}
+$$
+
+and the minimum is attained at a prefix endpoint and its optimal pure last
+qubit.  It is strictly positive at finite fields.
+
+*Proof.*  On the code support,
+
+$$
+W^*(e\otimes I)W=0,
+\qquad W^*(Z\otimes e)W=\langle\xi_0,e\xi_0\rangle I_2.
+$$
+
+The second identity uses both
+$\langle\xi_1,e\xi_1\rangle=-\langle\xi_0,e\xi_0\rangle$ and the
+opposite prefix eigenvalues supplied by the actual signed $Z$-string.  It
+would be false after replacing the signed generator by an unsigned one.
+Powers of $\rho$ remain on this support.  The two earlier joint mixed
+traces vanish, and both last joint mixed traces equal
+$|\langle\xi_0,e\xi_0\rangle|^2=(1-z^2)/4$, even for complex $c$ and
+singular $H$.  The marginal mixed traces are the two terms in (476.2).
+The partial trace gives last occupation $(1+mz)/2$, while the spectral
+entropy is $S(H)$, not the entropy of that occupation diagonal.  This
+proves (476.2)–(476.5).
+
+Direct differentiation gives
+
+$$
+R''(t)=-\frac{s(1-s)R(t)}{t^2(1-t)^2}<0
+\qquad(0<t<1).
+\tag{476.8}
+$$
+
+Together with $R(0)=R(1)=0$ and $R>0$ in the interior, this proves the
+two-branch assertion and (476.6), including attainment.  For a pure $H$,
+the full expression is
+
+$$
+\Delta=t a_0+(1-t)a_1+E_0-\alpha\ell+Kz^2+L(2t-1)z.
+\tag{476.9}
+$$
+
+It is affine in $t$, so minimizing first in $t$ and then in $z$
+proves (476.7).  The one-mode Wu inequality at the actual field,
+coefficient monotonicity, and nonnegativity of relative entropy give
+$b_{\rm pure}\ge0$ and $a_0,a_1\ge0$.  Strictness follows from
+$\alpha\le1/2$, $C\ge2$, $\log(1+q_1)<q_1$, and
+$1+q_1\le2$, which give $a_1>q_1/2>0$.  Also $a_0\ge a_1$: if
+$a=e^{-\beta_1/p}$, $b=e^{-\beta_1/p'}$, and $q_1=ab$, then the
+actual one-mode coefficient satisfies
+
+$$
+\tau_1-h=\frac{(a+b)(1+q_1)-4q_1}{1-q_1^2}\ge0
+$$
+
+by $a+b\ge2\sqrt{q_1}$; increasing the cap only lowers $\alpha$.  At
+$\beta_1=0$ the two endpoint terms agree.  This proves strict positivity
+for all finite fields and real $p>1$.  $\square$
+
+### 476.3. A globally sharp code factor at actual odds $(16,64)$
+
+Now set
+
+$$
+p=3,\qquad \beta_1=12\log2,\qquad \beta_2=B=18\log2,
+$$
+
+so the actual cube-root Gibbs odds are
+
+$$
+q_1=2^{-12}=\frac1{4096},\qquad q_2=2^{-18}=\frac1{262144}.
+$$
+
+They are unequal, and the cap is attained by the second field.  Put
+
+$$
+h=\frac{(1-2^{-6})(1-2^{-12})}{1-2^{-18}},
+\qquad
+\alpha=\frac{9h}{4\cdot18\log2},
+$$
+
+$$
+k=\frac{2^{-6}+2^{-12}}{1+2^{-18}},\qquad
+\tau=\frac{1-2^{-18}}{1+2^{-18}},\qquad
+\theta=\frac{\tau-h}{k},
+$$
+
+$$
+A_2=\frac{C(\tau-h)^2}{4k},\qquad
+A_0=\alpha\ell-\frac C2+\frac{Ck}{4},qquad
+\varepsilon=-(A_0+A_2),\qquad b=\frac{4A_2}{\alpha}.
+$$
+
+Here $C=9/4$, $0<\theta<1$, and the outward rational replay certifies
+
+$$
+\frac15<b<\frac{201}{1000},\qquad \varepsilon>0.
+$$
+
+The unclipped optimum is therefore $z_t=-\theta(2t-1)$, and
+
+$$
+d_*(t)=\alpha h_2(t)+A_0+A_2(2t-1)^2
+ =\alpha\bigl[h_2(t)-bt(1-t)\bigr]-\varepsilon.
+\tag{476.10}
+$$
+
+**Theorem 476.2 (sharp whole-code linear payment).**  There is a unique
+$t_*\in(1/32,1/2)$ solving
+
+$$
+F(t_*):=d_*'(t_*)R(t_*)-d_*(t_*)R'(t_*)=0.
+\tag{476.11}
+$$
+
+The smallest real $\Gamma$ for which
+
+$$
+E_2(\rho)+\Gamma R(\rho)\ge
+\alpha D_{\rm rel}(\rho\Vert\sigma_t\otimes d_2)
+$$
+
+holds on the entire coherent code family is
+
+$$
+\Gamma_{\rm code}=\frac{d_*(t_*)}{R(t_*)}.
+\tag{476.12}
+$$
+
+The exact dyadic intervals certified by `rational-replay.json` are
+
+$$
+\frac{3652599225021436889417}{18889465931478580854784}<t_*<
+\frac{7305198450042873778849}{37778931862957161709568},
+$$
+
+$$
+\frac{1125774027591318586496414081913980173}
+ {664613997892457936451903530140172288}
+ <\Gamma_{\rm code}<
+\frac{562887013795659293251016426826820817}
+ {332306998946228968225951765070086144}.
+$$
+
+In particular,
+
+$$
+1.693876<\Gamma_{\rm code}<1.693877,qquad
+t_*=0.19336699291929256550\ldots,qquad
+\Gamma_{\rm code}=1.69387649246214275477\ldots.
+$$
+
+The exact full-code minimum from (476.7) is positive; the replay gives
+
+$$
+\frac1{2000}<\inf_{\rm code}\Delta<\frac{53}{100000},
+$$
+
+with the enclosed value $0.00051375630046176132255\ldots$.
+
+*Proof of global optimality and uniqueness.*  Set $u=t(1-t)$.  The
+outward rational checks give
+
+$$
+d_*(1/2)>0,\qquad F(1/32)>0,\qquad F(1/2)<0.
+\tag{476.13}
+$$
+
+For $t\le1/32$, if $d_*(t)\le0$, then $d_*'>0$ and $R'>0$ give
+$F>0$.  If $d_*(t)>0$, the two weighted monomials in (476.2) give
+$R'/R\le(2/3-t)/u$, and hence
+
+$$
+\frac{uF}{R}\ge \alpha\left[-\frac t3\log t
+ +\frac23(1-t)\log(1-t)+bu\left(t-\frac13\right)
+ +\frac{\varepsilon}{\alpha}\left(\frac23-t\right)\right]
+$$
+
+$$
+\ge \alpha t\left[\frac{\log(1/t)}3-\frac23-\frac b3\right]>0.
+\tag{476.14}
+$$
+
+Here $\log(1-t)\ge-t/(1-t)$, $b<1$, and $\log32>10/3$.
+
+On $[1/32,1/2]$, differentiation gives
+
+$$
+\frac{F'}{R}=d_*''+\frac{2}{9}\frac{d_*}{u^2},
+$$
+
+$$
+\frac{uF'}{\alpha R}
+ =\frac29\frac{h_2(t)}u-1-\frac29b+2bu
+ -\frac29\frac{\varepsilon/\alpha}{u}.
+\tag{476.15}
+$$
+
+The quotient $h_2(t)/[t(1-t)]$ decreases on $(0,1/2]$.  One direct
+proof writes $x=1-2t$ and expands
+
+$$
+h_2(t)=\log2-
+\sum_{n\ge1}\frac{x^{2n}}{2n(2n-1)}.
+$$
+
+After division by $t(1-t)$, the coefficients are positive tails, so the
+quotient increases with $x$, equivalently decreases with $t$.  On the
+three closed bands
+
+$$
+[1/32,1/20],\qquad [1/20,1/8],\qquad [1/8,1/2],
+$$
+
+monotonicity and the outward logarithm intervals bound the right side of
+(476.15) above by, respectively,
+
+$$
+-\frac{4573}{10^6},\qquad -\frac{71749}{10^6},\qquad
+-\frac{178443}{10^6},
+$$
+
+so $F'<0$ on the whole remaining interval.  Thus the signs in (476.13)
+and the tail result (476.14) isolate exactly one zero.  The ratio
+$d_*/R$ increases before it and decreases after it.
+
+For $t>1/2$, $d_*$ is symmetric while
+$R(t)>R(1-t)$, because $q_1^{1/3}>q_1^{2/3}$.  A positive numerator
+therefore gives a smaller ratio than its reflection; a nonpositive numerator
+cannot maximize the positive ratio.  The endpoints have
+$R=0$ and $d_*=-\varepsilon<0$.  This proves global optimality.
+Equation (476.5) gives the payment inequality and its attainment at the pure
+state with $t=t_*$, $z=-\theta(2t_*-1)$.  The full minimum is the exact
+matched value (476.7), not a conditional minimum.  $\square$
+
+### 476.4. Faithful four-spectrum separation at the same unequal odds
+
+The following orbit calculation is the specialization of IV.197–199.  It
+keeps the actual odds $(16,64)$ and the signed jumps.  Let
+
+$$
+T=4132,
+$$
+
+and let the columns of the Gaussian-rational unitary $V$ be
+
+$$
+V_{:,0}=\left(\frac35,0,0,\frac{4i}{5}\right),\qquad
+V_{:,1}=\left(\frac{4i}{5},0,0,\frac35\right),
+$$
+
+$$
+V_{:,2}=\left(0,\frac5{13},\frac{12(3+4i)}{65},0\right),\qquad
+V_{:,3}=\left(0,-\frac{12(3-4i)}{65},\frac5{13},0\right).
+$$
+
+Set
+
+$$
+M=V\operatorname{diag}(16,1,2,3)V^*,qquad
+\rho_0=\frac{M^3}{T},qquad
+\rho_U=(I\otimes U)\rho_0(I\otimes U)^*,\quad U\in U(2).
+$$
+
+Every $\rho_U$ is faithful with distinct positive spectrum
+
+$$
+\left(\frac{4096}{4132},\frac1{4132},\frac8{4132},\frac{27}{4132}\right).
+$$
+
+The original observable realizing it is
+
+$$
+X_U=D^{-1/6}\rho_U^{1/3}D^{-1/6}>0,
+$$
+
+so no singular-support convention is used in this separation.
+
+For the inherited orbit formula, write $F_j=Z\otimes\sigma_j$ for the
+three Pauli matrices and put
+
+$$
+H_{j\ell}=\operatorname{Tr}(\rho_0^{s}F_j\rho_0^{1-s}F_\ell),
+\qquad A=\operatorname{Re}H,qquad b_z=\operatorname{Im}H_{xy}.
+$$
+
+Let $\lambda_-\le\lambda_+$ be the eigenvalues of the $xy$-block of
+$A$, let $\lambda_z=A_{zz}$, and set
+
+$$
+m=2(\rho_0{}_B)_{00}-1,qquad
+d=\frac{q_2^{1-s}-q_2^s}{1+q_2},qquad
+K=\frac{Ck}{4},
+$$
+
+where $\rho_0{}_B=\operatorname{Tr}_1\rho_0$.  If
+$n\in S^2$ is defined by $U^*ZU=n\cdot\sigma$, then the exact
+conditional orbit is
+
+$$
+Q(\rho_U)=c_0+K,n^TAn+L_0n_z,
+$$
+
+$$
+c_0=R+C/2-K\operatorname{Tr}A
+ -\alpha[S(\sigma)-S(\rho_0)+\ell],
+$$
+
+$$
+L_0=\frac{(C\tau-\alpha\beta_2)m-Cdb_z}{2}.
+\tag{476.16}
+$$
+
+This is the IV.197–199 azimuth elimination written with the actual signed
+last jump.  For fixed $z=n_z$, the transverse quadratic has extrema
+$(1-z^2)\lambda_-$ and $(1-z^2)\lambda_+$.  Hence the attained extrema
+over the entire physical orbit are
+
+$$
+Q_{\min}=c_0+K\lambda_-
+ +\min_{-1\le z\le1}\left[K(\lambda_z-\lambda_-)z^2+L_0z\right],
+$$
+
+$$
+Q_{\max}=c_0+K\lambda_+
+ +\max_{-1\le z\le1}\left[K(\lambda_z-\lambda_+)z^2+L_0z\right].
+\tag{476.17}
+$$
+
+The full orbit minimum is exactly
+
+$$
+\min_{U\in U(2)}\Delta(\rho_U)=\delta_A(\sigma)+Q_{\min}.
+\tag{476.18}
+$$
+
+Both extrema are attained by actual qubit rotations.  The replay gives
+$\lambda_z=1>\lambda_+>\lambda_->0$, so explicitly
+
+$$
+z_*=-\frac{L_0}{2K(1-\lambda_-)},qquad
+Q_{\min}=c_0+K\lambda_--\frac{L_0^2}{4K(1-\lambda_-)},qquad
+Q_{\max}=c_0+K+|L_0|.
+$$
+
+**Theorem 476.3 (faithful compensated orbit).**  At the same real exponent
+and actual unequal root odds $(16,64)$, the outward rational replay proves
+
+$$
+\frac{55}{1000}<R<\frac{56}{1000},qquad
+\frac{33}{100}<\delta_A(\sigma)<\frac{332}{1000},
+$$
+
+$$
+-\frac{45}{1000}<Q_{\min}<-
+\frac{44}{1000},qquad
+-\frac{32}{1000}<Q_{\max}<-
+\frac{31}{1000},
+$$
+
+$$
+\min_U\Delta(\rho_U)>\frac7{25},qquad
+\frac95<\Gamma_{\rm orbit}:=1-\frac{Q_{\min}}R<\frac{181}{100}.
+\tag{476.19}
+$$
+
+The more precise certified enclosures are
+
+$$
+R=0.05536509687624874984076988\ldots,
+$$
+
+$$
+\delta_A=0.3309649924734558055991878\ldots,qquad
+Q_{\min}=-0.04459897131057307321688725\ldots,
+$$
+
+$$
+Q_{\max}=-0.03165544221544922777522407\ldots,qquad
+\min_U\Delta=0.2863660211628827323823006\ldots,
+$$
+
+$$
+\Gamma_{\rm orbit}=1.805543091711011323131183\ldots.
+$$
+
+Consequently $Q(\rho_U)<0$ for every $U\in U(2)$, but the full
+physical deficit $\Delta(\rho_U)=\delta_A+Q(\rho_U)$ is positive for every
+$U$.  The orbit's optimal payment factor is strictly larger than the sharp
+coherent-code factor in Theorem 476.2.
+
+*Proof and exact checks.*  Direct Gaussian-rational multiplication gives
+
+$$
+(\rho_0)_{A,00}=\frac{316746}{872885},qquad
+(\rho_0)_{B,00}=\frac{1255679}{3491540},
+$$
+
+$$
+L_s(\rho_0,J_1)=\frac{210677}{1745770},qquad
+L_{1-s}(\rho_0,J_1)=\frac{12121}{174577},
+$$
+
+$$
+H=
+\begin{pmatrix}
+171207/872885 & 14256/872885+38297i/1745770 & 0\\
+14256/872885-38297i/1745770 & 133191/872885 & 0\\
+0&0&1
+\end{pmatrix}.
+$$
+
+The first two quantities in (476.19) follow from the exact prefix formula
+(476.2) and the actual marginal entropy.  The eigenvalues of the $xy$
+block and (476.17) then give the two conditional extrema and (476.18); all
+logarithms and the square root of the rational discriminant are enclosed by
+outward dyadic rational intervals.  This is an optimization over the entire
+orbit, not a finite sample of rotations.
+
+For the literal original-observable readback, put
+
+$$
+\widetilde G=\operatorname{diag}(1,8,4,32),qquad
+\widetilde M_U=(I\otimes U)M(I\otimes U)^*,qquad
+\widetilde X_U=\widetilde G^{-1}\widetilde M_U\widetilde G^{-1}.
+$$
+
+The physical $G$ is the positive scalar
+$[4097\cdot262145]^{-1/6}$ times $\widetilde G$.  For each literal signed
+jump, the replay evaluates the original generator with rates
+$2/(1+u_i^3)$ and $2u_i^3/(1+u_i^3)$, $u_1=16,u_2=64$, and obtains
+the same rational energies as (476.16).  It then evaluates the entropy from
+the four actual eigenvalues and $\operatorname{Tr}(\rho\log D)$ from the
+actual occupation diagonal of $\log D$.  The density does not commute with
+$D$, so this is quantum relative entropy, not diagonal Shannon entropy.
+
+An explicit genuinely complex orbit member uses
+
+$$
+\zeta=\frac{3+4i}{5},\qquad
+U=\begin{pmatrix}4/5&-3\overline\zeta/5\\3\zeta/5&4/5\end{pmatrix}.
+$$
+
+In the occupation frame,
+
+$$
+\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})
+ =-\frac{4279657159008}{72769217325390625}\ne0.
+\tag{476.20}
+$$
+
+The cycle is invariant under diagonal occupation rephasing.  The replay also
+checks $[\rho,Z\otimes Z]\ne0$,
+$[\rho,I\otimes\rho_B]\ne0$, and $[\rho,D]\ne0$.  Since $\rho_B$ is
+nondegenerate, the second commutator excludes a last-mode classical
+decomposition of the type used in IX.472.  The state is faithful, genuinely
+complex, and outside the rank-two/repeated-middle/equal-actual-odds
+hypotheses mentioned in the preceding continuation.  This does not exclude
+other published sufficient regions.  $\square$
+
+### 476.5. Replay, provenance, and physical scope
+
+The portable checker is the local `replay.py`; it uses only Python's standard
+library, Gaussian rational matrices, exact integer/Fraction comparisons,
+outward dyadic intervals on a $2^{120}$ grid, 80-term positive atanh
+logarithm series with a geometric tail, and exact integer square/cube-root
+bounds.  Running
+
+```text
+python3 -B replay.py
+```
+
+returned `PASS: global sharp coherent-code constant, exact matched full
+deficit, and full complex orbit.`  The run independently rechecked the
+three-band strict curvature bounds and unique Wronskian zero, the code-support
+power identities, the literal signed-generator readback, the actual
+noncommutative marginal/full deficit, and the entire faithful orbit.
+
+The replay read the fixed Theory checkout
+`/Users/macstudio/omega/trureturing-source-theories` at
+`c4643c87c452d22f73e199c5bd49ccd0b5d2461b`.  The inspected IX and IV source
+files have replay hashes
+
+$$
+\operatorname{SHA256}(\mathrm{IX})=
+\texttt{6f68a34aecc6c2adb9d1fe068bca56607887008e0a1c27ba815d36e2f3646ed7},
+$$
+
+$$
+\operatorname{SHA256}(\mathrm{IV})=
+\texttt{cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76}.
+$$
+
+The local proof and replay hashes are
+
+$$
+\operatorname{SHA256}(\texttt{proof.txt})=
+\texttt{653f9ef8f992a79f899154f1c481313ba07321806ada95f6a8ea1b2a19db4d9e4},
+$$
+
+$$
+\operatorname{SHA256}(\texttt{replay.py})=
+\texttt{1eb30a1047d57207a66238f11254d15fd79e9f766527c8e6f8233ec8a5710e95}.
+$$
+
+The source attribution remains Wu, arXiv:2610.33686v1, Conjecture 3.14 and
+Remark 3.15, equations (3.54)–(3.55).  Theorem 476.1, Theorem 476.2 and
+Theorem 476.3 are repo-derived and are not Lean/kernel proofs, official Wu
+acceptance, or a resolution of the original conjecture.  In particular, the
+negative conditional values in (476.19) are compensated by the actual
+positive prefix deficit in the full quantity; they are not counterexamples to
+Wu's full inequality.  The remaining arbitrary signed-system, arbitrary
+actual-field and arbitrary complex-input quantifiers remain open.
+
+## 追加锚（本行以下为增补区）

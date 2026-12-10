@@ -1,0 +1,39 @@
+### 476.2. The coherent two-dimensional code and its attained frontier
+
+Fix an orthonormal complex last-qubit basis $(\xi_0,\xi_1)$.  For
+$0\le t\le1$ and $c\in\mathbb C$ with $|c|^2\le t(1-t)$, let
+
+$$
+H=\begin{pmatrix}t&c\\\bar c&1-t\end{pmatrix},\qquad
+W|0\rangle=|0\rangle\otimes\xi_0,\qquad
+W|1\rangle=|1\rangle\otimes\xi_1,
+\qquad \rho=WHW^*.
+$$
+
+This is a physical density, of rank one or two, with prefix marginal
+$\sigma_t=\operatorname{diag}(t,1-t)$.  When $0<t<1$ and $c\ne0$,
+the state is entangled: partial transpose moves the off-diagonal entry to
+the orthogonal complement of the support and has eigenvalues $+|c|,-|c|$.
+No classical replacement is made.
+
+Write
+
+$$
+h_2(t)=-t\log t-(1-t)\log(1-t),\qquad S(H)=-\operatorname{Tr}(H\log H),
+$$
+
+$$
+z=\langle\xi_0,Z\xi_0\rangle\in[-1,1],\qquad m=2t-1,
+$$
+
+$$
+k=\frac{q_2^s+q_2^{1-s}}{1+q_2},\qquad
+\tau=\frac{1-q_2}{1+q_2},\qquad
+\ell=\frac{\beta_2}{2}+\log(1+q_2),
+$$
+
+$$
+K=\frac{Ck}{4},\qquad E_0=\frac C2-\frac{Ck}{4},\qquad
+L=\frac{C\tau-\alpha\beta_2}{2}.
+$$
+

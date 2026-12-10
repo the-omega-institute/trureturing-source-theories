@@ -1,0 +1,115 @@
+**Theorem 476.3 (faithful compensated orbit).**  At the same real exponent
+and actual unequal root odds $(16,64)$, the outward rational replay proves
+
+$$
+\frac{55}{1000}<R<\frac{56}{1000},qquad
+\frac{33}{100}<\delta_A(\sigma)<\frac{332}{1000},
+$$
+
+$$
+-\frac{45}{1000}<Q_{\min}<-
+\frac{44}{1000},qquad
+-\frac{32}{1000}<Q_{\max}<-
+\frac{31}{1000},
+$$
+
+$$
+\min_U\Delta(\rho_U)>\frac7{25},qquad
+\frac95<\Gamma_{\rm orbit}:=1-\frac{Q_{\min}}R<\frac{181}{100}.
+\tag{476.19}
+$$
+
+The more precise certified enclosures are
+
+$$
+R=0.05536509687624874984076988\ldots,
+$$
+
+$$
+\delta_A=0.3309649924734558055991878\ldots,qquad
+Q_{\min}=-0.04459897131057307321688725\ldots,
+$$
+
+$$
+Q_{\max}=-0.03165544221544922777522407\ldots,qquad
+\min_U\Delta=0.2863660211628827323823006\ldots,
+$$
+
+$$
+\Gamma_{\rm orbit}=1.805543091711011323131183\ldots.
+$$
+
+Consequently $Q(\rho_U)<0$ for every $U\in U(2)$, but the full
+physical deficit $\Delta(\rho_U)=\delta_A+Q(\rho_U)$ is positive for every
+$U$.  The orbit's optimal payment factor is strictly larger than the sharp
+coherent-code factor in Theorem 476.2.
+
+*Proof and exact checks.*  Direct Gaussian-rational multiplication gives
+
+$$
+(\rho_0)_{A,00}=\frac{316746}{872885},qquad
+(\rho_0)_{B,00}=\frac{1255679}{3491540},
+$$
+
+$$
+L_s(\rho_0,J_1)=\frac{210677}{1745770},qquad
+L_{1-s}(\rho_0,J_1)=\frac{12121}{174577},
+$$
+
+$$
+H=
+\begin{pmatrix}
+171207/872885 & 14256/872885+38297i/1745770 & 0\\
+14256/872885-38297i/1745770 & 133191/872885 & 0\\
+0&0&1
+\end{pmatrix}.
+$$
+
+The first two quantities in (476.19) follow from the exact prefix formula
+(476.2) and the actual marginal entropy.  The eigenvalues of the $xy$
+block and (476.17) then give the two conditional extrema and (476.18); all
+logarithms and the square root of the rational discriminant are enclosed by
+outward dyadic rational intervals.  This is an optimization over the entire
+orbit, not a finite sample of rotations.
+
+For the literal original-observable readback, put
+
+$$
+\widetilde G=\operatorname{diag}(1,8,4,32),qquad
+\widetilde M_U=(I\otimes U)M(I\otimes U)^*,qquad
+\widetilde X_U=\widetilde G^{-1}\widetilde M_U\widetilde G^{-1}.
+$$
+
+The physical $G$ is the positive scalar
+$[4097\cdot262145]^{-1/6}$ times $\widetilde G$.  For each literal signed
+jump, the replay evaluates the original generator with rates
+$2/(1+u_i^3)$ and $2u_i^3/(1+u_i^3)$, $u_1=16,u_2=64$, and obtains
+the same rational energies as (476.16).  It then evaluates the entropy from
+the four actual eigenvalues and $\operatorname{Tr}(\rho\log D)$ from the
+actual occupation diagonal of $\log D$.  The density does not commute with
+$D$, so this is quantum relative entropy, not diagonal Shannon entropy.
+
+An explicit genuinely complex orbit member uses
+
+$$
+\zeta=\frac{3+4i}{5},\qquad
+U=\begin{pmatrix}4/5&-3\overline\zeta/5\\3\zeta/5&4/5\end{pmatrix}.
+$$
+
+In the occupation frame,
+
+$$
+\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})
+ =-\frac{4279657159008}{72769217325390625}\ne0.
+\tag{476.20}
+$$
+
+The cycle is invariant under diagonal occupation rephasing.  The replay also
+checks $[\rho,Z\otimes Z]\ne0$,
+$[\rho,I\otimes\rho_B]\ne0$, and $[\rho,D]\ne0$.  Since $\rho_B$ is
+nondegenerate, the second commutator excludes a last-mode classical
+decomposition of the type used in IX.472.  The state is faithful, genuinely
+complex, and outside the rank-two/repeated-middle/equal-actual-odds
+hypotheses mentioned in the preceding continuation.  This does not exclude
+other published sufficient regions.  $\square$
+

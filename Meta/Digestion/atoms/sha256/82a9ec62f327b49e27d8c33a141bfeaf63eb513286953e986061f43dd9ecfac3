@@ -1,0 +1,149 @@
+**Theorem 476.1 (attained frontier and matched full deficit).**  On the
+entire coherent code family,
+
+$$
+R(\rho)=R(t)=\frac{C}{1+q_1}\left[
+q_1^s t^{1-s}(1-t)^s+q_1^{1-s}t^s(1-t)^{1-s}\right],
+\tag{476.2}
+$$
+
+$$
+E_1(\rho)=\frac{C\,[t+q_1(1-t)]}{1+q_1},
+\qquad
+E_2(\rho)=E_0+Kz^2+\frac{C\tau}{2}mz,
+$$
+
+$$
+D_{\rm cond}:=D_{\rm rel}(\rho\Vert\sigma_t\otimes d_2)
+ =h_2(t)-S(H)+\ell+\frac{\beta_2}{2}mz.
+\tag{476.3}
+$$
+
+Set
+
+$$
+z_t=\operatorname{clip}_{[-1,1]}\left(-\frac{Lm}{2K}\right),
+\qquad
+f_t=Kz_t^2+Lmz_t,
+$$
+
+$$
+d_*(t)=\alpha[h_2(t)+\ell]-E_0-f_t.
+\tag{476.4}
+$$
+
+Then
+
+$$
+\alpha D_{\rm cond}-E_2
+ =d_*(t)-\alpha S(H)-[Kz^2+Lmz-f_t]\le d_*(t),
+$$
+
+$$
+Q(\rho)=R(t)-d_*(t)+\alpha S(H)+[Kz^2+Lmz-f_t].
+\tag{476.5}
+$$
+
+The upper debt bound is attained by every pure $H$ with the given diagonal,
+that is, $|c|=\sqrt{t(1-t)}$, together with any basis satisfying
+$z=z_t$.  If $|z_t|<1$, the last bracket in (476.5) is
+$K(z-z_t)^2$; at a clipped endpoint it remains the exact nonnegative
+quadratic excess.
+
+For $R_{\max}=\max_{0\le t\le1}R(t)$ and
+$0<r<R_{\max}$, strict concavity gives exactly two points
+$T_r=\{t:R(t)=r\}$, while $T_{R_{\max}}$ is a singleton.  The exact
+fixed-payment minima are
+
+$$
+\inf_{R=r}Q= r-\max_{t\in T_r}d_*(t),
+$$
+
+$$
+\inf_{R=r}\Delta
+ =\min_{t\in T_r}\left[\delta_A(\sigma_t)+r-d_*(t)\right].
+\tag{476.6}
+$$
+
+Both infima are attained.  In particular, the branch carrying the largest
+conditional debt cannot be paired with the marginal surplus of the other
+branch.
+
+There is also an exact global minimum on this whole code family.  Put
+
+$$
+a_0=\frac{C}{1+q_1}-\alpha[\beta_1+\log(1+q_1)],
+\qquad
+a_1=\frac{Cq_1}{1+q_1}-\alpha\log(1+q_1),
+$$
+
+$$
+b_{\rm pure}=E_0-\alpha\ell+
+\min_{-1\le z\le1}(Kz^2+Lz).
+$$
+
+Then
+
+$$
+\inf_{\rho\ {
+m in\ the\ code\ family}}\Delta(\rho)
+ =\min(a_0,a_1)+b_{\rm pure},
+\tag{476.7}
+$$
+
+and the minimum is attained at a prefix endpoint and its optimal pure last
+qubit.  It is strictly positive at finite fields.
+
+*Proof.*  On the code support,
+
+$$
+W^*(e\otimes I)W=0,
+\qquad W^*(Z\otimes e)W=\langle\xi_0,e\xi_0\rangle I_2.
+$$
+
+The second identity uses both
+$\langle\xi_1,e\xi_1\rangle=-\langle\xi_0,e\xi_0\rangle$ and the
+opposite prefix eigenvalues supplied by the actual signed $Z$-string.  It
+would be false after replacing the signed generator by an unsigned one.
+Powers of $\rho$ remain on this support.  The two earlier joint mixed
+traces vanish, and both last joint mixed traces equal
+$|\langle\xi_0,e\xi_0\rangle|^2=(1-z^2)/4$, even for complex $c$ and
+singular $H$.  The marginal mixed traces are the two terms in (476.2).
+The partial trace gives last occupation $(1+mz)/2$, while the spectral
+entropy is $S(H)$, not the entropy of that occupation diagonal.  This
+proves (476.2)–(476.5).
+
+Direct differentiation gives
+
+$$
+R''(t)=-\frac{s(1-s)R(t)}{t^2(1-t)^2}<0
+\qquad(0<t<1).
+\tag{476.8}
+$$
+
+Together with $R(0)=R(1)=0$ and $R>0$ in the interior, this proves the
+two-branch assertion and (476.6), including attainment.  For a pure $H$,
+the full expression is
+
+$$
+\Delta=t a_0+(1-t)a_1+E_0-\alpha\ell+Kz^2+L(2t-1)z.
+\tag{476.9}
+$$
+
+It is affine in $t$, so minimizing first in $t$ and then in $z$
+proves (476.7).  The one-mode Wu inequality at the actual field,
+coefficient monotonicity, and nonnegativity of relative entropy give
+$b_{\rm pure}\ge0$ and $a_0,a_1\ge0$.  Strictness follows from
+$\alpha\le1/2$, $C\ge2$, $\log(1+q_1)<q_1$, and
+$1+q_1\le2$, which give $a_1>q_1/2>0$.  Also $a_0\ge a_1$: if
+$a=e^{-\beta_1/p}$, $b=e^{-\beta_1/p'}$, and $q_1=ab$, then the
+actual one-mode coefficient satisfies
+
+$$
+\tau_1-h=\frac{(a+b)(1+q_1)-4q_1}{1-q_1^2}\ge0
+$$
+
+by $a+b\ge2\sqrt{q_1}$; increasing the cap only lowers $\alpha$.  At
+$\beta_1=0$ the two endpoint terms agree.  This proves strict positivity
+for all finite fields and real $p>1$.  $\square$
+

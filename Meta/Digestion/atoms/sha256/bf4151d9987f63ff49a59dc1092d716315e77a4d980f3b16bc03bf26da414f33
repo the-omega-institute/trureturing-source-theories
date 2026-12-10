@@ -1,0 +1,48 @@
+### 476.3. A globally sharp code factor at actual odds $(16,64)$
+
+Now set
+
+$$
+p=3,\qquad \beta_1=12\log2,\qquad \beta_2=B=18\log2,
+$$
+
+so the actual cube-root Gibbs odds are
+
+$$
+q_1=2^{-12}=\frac1{4096},\qquad q_2=2^{-18}=\frac1{262144}.
+$$
+
+They are unequal, and the cap is attained by the second field.  Put
+
+$$
+h=\frac{(1-2^{-6})(1-2^{-12})}{1-2^{-18}},
+\qquad
+\alpha=\frac{9h}{4\cdot18\log2},
+$$
+
+$$
+k=\frac{2^{-6}+2^{-12}}{1+2^{-18}},\qquad
+\tau=\frac{1-2^{-18}}{1+2^{-18}},\qquad
+\theta=\frac{\tau-h}{k},
+$$
+
+$$
+A_2=\frac{C(\tau-h)^2}{4k},\qquad
+A_0=\alpha\ell-\frac C2+\frac{Ck}{4},qquad
+\varepsilon=-(A_0+A_2),\qquad b=\frac{4A_2}{\alpha}.
+$$
+
+Here $C=9/4$, $0<\theta<1$, and the outward rational replay certifies
+
+$$
+\frac15<b<\frac{201}{1000},\qquad \varepsilon>0.
+$$
+
+The unclipped optimum is therefore $z_t=-\theta(2t-1)$, and
+
+$$
+d_*(t)=\alpha h_2(t)+A_0+A_2(2t-1)^2
+ =\alpha\bigl[h_2(t)-bt(1-t)\bigr]-\varepsilon.
+\tag{476.10}
+$$
+
