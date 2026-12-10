@@ -1,0 +1,107 @@
+**Corollary 1100.3 (Inherited phase bounds, exact positive loss, and faithful sources).** For a finite law $\pi_j>0$, unitaries $U_j$ on a finite retained space, a density $P$ fixed by every $U_j$, and a faithful density $C$, put
+
+$$
+\Phi(H)=\sum_j\pi_jU_jHU_j^*,\qquad
+B=\sum_j\pi_jU_jCU_j^*\otimes|j\rangle\langle j|,\qquad
+\tau=\operatorname{diag}(\pi_j).
+\tag{1100.19}
+$$
+
+If $[\Phi(\sqrt C),\Phi(C)]=0$, Theorem 1100.1 applies with $Q=\Phi(C)$ and $J=\Phi(\sqrt C)$. Its bound in particular holds for every faithful qubit $C$, diagonal $P$, and phase ensemble $U_j=\operatorname{diag}(1,z_j)$, $|z_j|=1$. This two-value conclusion is inherited from XVI Corollary 992.2, not a new qubit bound.
+
+For every $L>0$, even within two fair phase flags $z=1,-1$ with faithful diagonal qubit sources and faithful references, the exact-loss supremum is
+
+$$
+\boxed{\sup_{\Delta=L}\|P\otimes\tau-Y\|_1^2=4(1-e^{-L}).}
+\tag{1100.20}
+$$
+
+The same value is the supremum in the full class of Theorem 1100.1. Consequently the sharp linear coefficient is four, also with faithful diagonal qubit sources. The prescribed positive limiting-loss construction and linear sharpness are already in XVI Proposition 992.4. The adaptation here prescribes the loss exactly at every finite experiment and retains faithful sources.
+
+*Proof.* The normalized reference in (1100.19) has blocks $U_jCU_j^*$ and the asserted averages and actual marginals follow directly. For two spectral values $\lambda,\mu>0$,
+
+$$
+\sqrt C=\frac{C+\sqrt{\lambda\mu}\,I}{\sqrt\lambda+\sqrt\mu}.
+$$
+
+Thus $J$ is affine in $Q$. Equivalently all normalized spectral projection averages commute with $Q$, as in XVI Corollary 992.2; the scalar case is immediate. Source invariance gives the useful identity
+
+$$
+\Delta=\operatorname{Tr}P[\log Q-\Phi(\log C)]
+=\operatorname{Tr}P(\log Q-\log C).
+\tag{1100.21}
+$$
+
+For the exact-loss adaptation use the faithful conditional references of XIX §1096,
+
+$$
+C_{\varepsilon,\beta}=\frac1S
+\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\qquad
+S=1+\beta^2+\varepsilon^2,\quad \varepsilon>0,\quad \beta\ge0,
+\tag{1100.22}
+$$
+
+with $U_+=I$, $U_-=Z$, $\pi_+=\pi_-=1/2$. Then $\det C=\varepsilon^2/S^2>0$, $\tau=I_E/2$, and the actual retained reference is $Q=\operatorname{diag}(\varepsilon^2,1+\beta^2)/S$. Initially take $P_0=|0\rangle\langle0|$. The positive square-root formula yields
+
+$$
+\sqrt C=\frac1{\sqrt{S(S+2\varepsilon)}}
+\begin{pmatrix}\varepsilon^2+\varepsilon&\beta\varepsilon\\\beta\varepsilon&1+\beta^2+\varepsilon\end{pmatrix}.
+$$
+
+Writing $W_\pm=U_\pm\sqrt C\,U_\pm^*Q^{-1/2}$, the actual returned blocks are $\frac12W_\pm P_0W_\pm^*$. Their vectors are $U_\pm w$, where
+
+$$
+w=\frac{(1+\varepsilon,\beta)^{\mathsf T}}{\sqrt{(1+\varepsilon)^2+\beta^2}},\qquad \|w\|=1.
+$$
+
+Their masses are exactly one half as a consequence of this calculation. Trace-norm additivity and the pure-state formula give
+
+$$
+e_{\varepsilon,0}(\beta)^2:=\|P_0\otimes\tau-Y_0\|_1^2
+=\frac{4\beta^2}{(1+\varepsilon)^2+\beta^2},\qquad
+\Delta_{\varepsilon,0}(\beta)=\log(\varepsilon^2/S)-(\log C_{\varepsilon,\beta})_{00}.
+\tag{1100.23}
+$$
+
+For completeness the required limit holds uniformly on bounded $\beta$ intervals. If $\lambda_-\le\lambda_+$ are the eigenvalues of $C$, then $\lambda_+\to1$, $\lambda_-=\varepsilon^2/(S^2\lambda_+)$, and the $00$ weight $a=(C_{00}-\lambda_-)/(\lambda_+-\lambda_-)$ of the larger spectral projection is $O(\varepsilon^2)$. The spectral gap is uniformly bounded below for sufficiently small $\varepsilon$. Hence
+
+$$
+\begin{aligned}
+\Delta_{\varepsilon,0}(\beta)
+&=\log S+\log\lambda_+-a\log(\lambda_+/\lambda_-)\\
+&\longrightarrow\log(1+\beta^2),
+\end{aligned}
+\tag{1100.24}
+$$
+
+with the last term $O(\varepsilon^2(1+|\log\varepsilon|))$. This is the mean-zero limit of XIX §§1096 and 1098; prescribed limiting-loss sharpness itself is already XVI Proposition 992.4.
+
+Fix $L>0$, set $\beta_*=(e^L-1)^{1/2}$, and choose positive brackets $\beta_n^-<\beta_*<\beta_n^+$ with both endpoints tending to $\beta_*$. Choose $0<\varepsilon_n<1/n$ sufficiently small that
+
+$$
+\Delta_{\varepsilon_n,0}(\beta_n^-)<L<\Delta_{\varepsilon_n,0}(\beta_n^+).
+\tag{1100.25}
+$$
+
+For each such fixed faithful reference parameter, continuity in $\beta$ and the intermediate value theorem already give loss exactly $L$. To obtain faithful sources at the same exact loss, put $P_\delta=\operatorname{diag}(1-\delta,\delta)$. Formula (1100.21) makes the loss affine in $\delta$. Choose $0<\delta_n<\min(1/n,1/2)$ small enough to preserve both strict endpoint inequalities in (1100.25). Continuity then supplies $\widetilde\beta_n\in(\beta_n^-,\beta_n^+)$ with
+
+$$
+\Delta_{\varepsilon_n,\delta_n}(\widetilde\beta_n)=L
+\quad\text{exactly}.
+\tag{1100.26}
+$$
+
+The ordinary Petz map for each fixed $B,Q$ is completely positive and trace preserving, since $\operatorname{Tr}_E B=Q$. Apply its trace-norm contraction to $P_\delta-P_0$, keeping that same reference in both terms. Together with $\|(P_\delta-P_0)\otimes\tau\|_1=2\delta$, this gives the uniform estimate
+
+$$
+\|Y_\delta-Y_0\|_1\le2\delta,\qquad
+|e_{\varepsilon,\delta}(\beta)-e_{\varepsilon,0}(\beta)|\le4\delta.
+\tag{1100.27}
+$$
+
+As $\widetilde\beta_n\to\beta_*$, (1100.23) and (1100.27) prove convergence of the squared residual to $4(1-e^{-L})$. Every finite member has faithful source, joint reference, retained reference and return: the conditional $W_\pm$ are invertible and $P_{\delta_n}>0$. Throughout, the original source/reference marginals are respectively $(P_{\delta_n},I_E/2)$ and $(Q,I_E/2)$. The return remains the whole expression (1100.2). In this particular fair-phase diagonal-source family its environmental marginal is also $I_E/2$, because $\operatorname{Tr}(P_\delta Q^{-1/2}U_\pm C U_\pm^*Q^{-1/2})=1$; its retained marginal is the actual $\frac12\sum_\pm W_\pm P_\delta W_\pm^*$.
+
+Theorem 1100.1 supplies the matching upper bound. Finally let $L_k\downarrow0$ and for each $k$ choose a faithful exact-loss member whose squared residual divided by $L_k$ is within $1/k$ of $4(1-e^{-L_k})/L_k$. This proves the sharp linear coefficient four without an uncontrolled exchange of limits. $\square$
+
+The new general assertion is the removal of averaged-log commutation on the normalized faithful environmental-commutation chart, with the exact six-value physical separation above. The two-value/qubit bound and prescribed limiting-loss sharpness retain their attribution to XVI §§992.2 and 992.4. Exact-loss tuning and faithful-source regularization reuse the continuity mechanism of XIX §1099. No assertion is made for noncommuting $J,Q$, and neither this chart nor its sharp coefficient four settles the unrestricted ordinary-Petz coefficient-six question for arbitrary environments and nonfixed coherent sources.
+

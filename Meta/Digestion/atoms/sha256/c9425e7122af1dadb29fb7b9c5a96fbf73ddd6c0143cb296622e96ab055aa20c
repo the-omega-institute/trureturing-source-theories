@@ -1,0 +1,98 @@
+**Theorem 1100.1 (Square-root commutation on the faithful normalized reference chart).** Let $R,E$ be finite-dimensional retained and environmental spaces. Let $B>0$ be a density with its actual marginals
+
+$$
+Q=\operatorname{Tr}_E B,\qquad \tau=\operatorname{Tr}_R B,
+$$
+
+and suppose $[B,I_R\otimes\tau]=0$. Both marginals are faithful. Define
+
+$$
+T=B(I_R\otimes\tau^{-1})>0,\qquad
+\mathbb E_\tau(H)=\operatorname{Tr}_E[(I_R\otimes\sqrt\tau)H(I_R\otimes\sqrt\tau)],
+\qquad J=\mathbb E_\tau(\sqrt T).
+\tag{1100.1}
+$$
+
+Assume only $[J,Q]=0$. For every retained density $P\ge0$, set $A=P\otimes\tau$ and use the whole ordinary Petz return for the actual channel $\mathcal N=\operatorname{Tr}_E$:
+
+$$
+Y=\mathcal R_{B,\mathcal N}(P)
+=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,
+\qquad \Delta=D(A\Vert B)-D(P\Vert Q).
+\tag{1100.2}
+$$
+
+Then $Y$ is a density and, for every integer $N\ge1$,
+
+$$
+\boxed{F(A,Y)\ge e^{-\Delta/2},\qquad
+\frac12\|A^{\otimes N}-Y^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}.}
+\tag{1100.3}
+$$
+
+Here $F$ is root fidelity, logarithms are natural, and trace norms are unhalved. In particular,
+
+$$
+\|A-Y\|_1^2\le4(1-e^{-\Delta})\le4\Delta.
+\tag{1100.4}
+$$
+
+No commutation of $P$ with $Q,J$, or $\mathbb E_\tau(\log T)$ is assumed; nor is commutation of $\mathbb E_\tau(\log T)$ with $Q$ required.
+
+*Proof.* Environmental commutation makes $T$ positive and commuting with $I_R\otimes\tau$. The actual marginal identities imply
+
+$$
+\operatorname{Tr}_R T=I_E,\qquad \mathbb E_\tau(T)=Q,
+\qquad \mathbb E_\tau(I_{R\otimes E})=I_R.
+\tag{1100.5}
+$$
+
+The weighted partial trace is unital and completely positive. The physical source has retained and environmental marginals $P,\tau$, and the physical reference has marginals $Q,\tau$. The return is normalized by the actual retained reference:
+
+$$
+\operatorname{Tr}Y
+=\operatorname{Tr}\!\left(PQ^{-1/2}(\operatorname{Tr}_E B)Q^{-1/2}\right)=1.
+$$
+
+Its marginals are the actual operators $\operatorname{Tr}_E Y$ and $\operatorname{Tr}_R Y$ obtained from (1100.2); neither is replaced or prescribed to equal the corresponding source marginal. In particular no conditional return is divided by its trace.
+
+Take Hilbert–Schmidt amplitudes
+
+$$
+U=\sqrt P\otimes\sqrt\tau,\qquad
+V=\sqrt B\,(Q^{-1/2}\sqrt P\otimes I_E).
+$$
+
+They have norm one and satisfy $UU^*=A$, $VV^*=Y$. Since $\sqrt B=\sqrt T(I_R\otimes\sqrt\tau)$, their overlap is
+
+$$
+f=\operatorname{Tr}(U^*V)=\operatorname{Tr}(PJQ^{-1/2})
+=\operatorname{Tr}(PX),\qquad X=JQ^{-1/2}>0.
+\tag{1100.6}
+$$
+
+The last positivity uses $[J,Q]=0$ and faithfulness; hence $0<f\le1$. Operator Jensen for the logarithm gives
+
+$$
+2\log J\ge2\mathbb E_\tau(\log\sqrt T)=\mathbb E_\tau(\log T),
+\qquad
+2\log X=2\log J-\log Q\ge\mathbb E_\tau(\log T)-\log Q.
+\tag{1100.7}
+$$
+
+There is no logarithm of a noncommuting product in this step. On the other hand, environmental commutation gives $\log B=\log T+I_R\otimes\log\tau$. Cancelling the supported source entropy and the environmental entropy exactly yields
+
+$$
+\Delta=\operatorname{Tr}P[\log Q-\mathbb E_\tau(\log T)]\ge0.
+\tag{1100.8}
+$$
+
+This is valid even for singular $P$, with $0\log0=0$; $B,Q,\tau$ remain faithful, so every loss is finite. The final nonnegativity is data processing. The spectral projections of $X$ define a probability measure with weights $\operatorname{Tr}(P\Pi_x)$. Scalar Jensen and (1100.7) therefore imply
+
+$$
+\log f\ge\operatorname{Tr}(P\log X)\ge-\Delta/2.
+\tag{1100.9}
+$$
+
+For the vectorization convention $|H\rangle\!\rangle=\sum_{a,b}H_{ab}|a\rangle|\bar b\rangle$, tracing the conjugate register gives $HH^*$. Thus the vectorizations of $U,V$ are unit purifications of the whole states $A,Y$ with overlap $f$. Uhlmann's characterization gives $F(A,Y)\ge f$. Their $N$th tensor powers have overlap $f^N$, and their pure-state difference has trace norm $2\sqrt{1-f^{2N}}$. Partial-trace contractivity proves (1100.3), and $1-e^{-\Delta}\le\Delta$ proves (1100.4). $\square$
+

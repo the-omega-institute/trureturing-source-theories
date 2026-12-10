@@ -1,0 +1,116 @@
+**Proposition 1100.2 (An exact physical six-value separation).** There is a faithful reference on a retained qubit and three classical environmental flags satisfying Theorem 1100.1, with nontracial $Q$ and exactly six distinct eigenvalues of $T$, for which
+
+$$
+[J,Q]=0,\qquad [\mathbb E_\tau(\log T),Q]\ne0.
+\tag{1100.10}
+$$
+
+*Proof.* Let $X,Z$ be the retained Pauli matrices and put
+
+$$
+c=\frac35,\quad t=\frac45,\quad (\eta_1,\eta_2,\eta_3)=(1,-1,1),\qquad
+S_i=u_iI+s_i(cZ+\eta_i tX),
+$$
+
+$$
+(u_1,s_1)=\left(\frac7{10},\frac1{10}\right),\quad
+(u_2,s_2)=\left(\frac{17}{26},\frac7{26}\right),\quad
+(u_3,s_3)=\left(\frac{31}{50},\frac{17}{50}\right).
+\tag{1100.11}
+$$
+
+Since $c^2+t^2=1$, the eigenvalue pairs of $S_i$ are
+
+$$
+\left(\frac45,\frac35\right),\qquad
+\left(\frac{12}{13},\frac5{13}\right),\qquad
+\left(\frac{24}{25},\frac7{25}\right).
+$$
+
+They are strictly positive, and the squared entries of each pair sum to one. Hence $B_i=S_i^2$ are faithful conditional densities with rational matrix entries. Define the positive rational numbers
+
+$$
+q_1=u_2-u_3=\frac{11}{325},\quad
+q_2=u_1-u_3=\frac2{25},\quad
+q_3=u_1-u_2=\frac3{65},\qquad
+p_i=\frac{q_i/s_i}{\sum_jq_j/s_j}.
+$$
+
+Their explicit values are
+
+$$
+(p_1,p_2,p_3)=\frac1{14916}(6545,5746,2625)
+=\left(\frac{595}{1356},\frac{2873}{7458},\frac{875}{4972}\right).
+\tag{1100.12}
+$$
+
+On $R\otimes E$, using the original three flag projectors, take
+
+$$
+B=\sum_{i=1}^3p_iB_i\otimes|i\rangle\langle i|,\qquad
+\tau=\sum_{i=1}^3p_i|i\rangle\langle i|,\qquad
+T=\sum_{i=1}^3B_i\otimes|i\rangle\langle i|.
+\tag{1100.13}
+$$
+
+Thus $B>0$, $[B,I\otimes\tau]=0$, $\operatorname{Tr}_R B=\tau$, $\operatorname{Tr}_E B=Q=\sum_i p_iB_i$, and $\operatorname{Tr}_R T=I_E$. The six distinct positive eigenvalues of the normalized $T$ are exactly
+
+$$
+\frac{16}{25},\ \frac9{25},\ \frac{144}{169},\ \frac{25}{169},\ \frac{576}{625},\ \frac{49}{625}.
+\tag{1100.14}
+$$
+
+These are normalized-reference eigenvalues; the physical joint reference has eigenvalues $p_i(u_i\pm s_i)^2$.
+
+The definitions of the $q_i$ give
+
+$$
+\sum_i p_i\eta_i s_i=0,\qquad
+\sum_i p_i\eta_i u_i s_i=0.
+$$
+
+Consequently the $X$ coefficients in $J=\sum_i p_iS_i$ and $Q=\sum_i p_iS_i^2$ vanish. Their exact remaining coefficients are
+
+$$
+J=\frac{151}{226}I+\frac{1547}{12430}Z,\qquad
+Q=\frac12 I+\frac{2023}{12430}Z.
+\tag{1100.15}
+$$
+
+In particular $Q$ is nontracial and $[J,Q]=0$. For a positive $S_i$ as above, the Pauli coefficient of $\log(S_i^2)$ in direction $cZ+\eta_i tX$ is $\log((u_i+s_i)/(u_i-s_i))$. The $X$ coefficient $h_X$ of $H=\mathbb E_\tau(\log T)$ is therefore
+
+$$
+h_X=\frac{4}{5\cdot14916}
+\left[6545\log\frac43-5746\log\frac{12}{5}+2625\log\frac{24}{7}\right]\ne0.
+\tag{1100.16}
+$$
+
+Indeed, if the bracket vanished, exponentiation would give the rational identity
+
+$$
+\left(\frac43\right)^{6545}
+\left(\frac{12}{5}\right)^{-5746}
+\left(\frac{24}{7}\right)^{2625}=1.
+$$
+
+The $7$-adic valuation of the left side is $-2625$, whereas that of the right side is zero. This proves nonvanishing exactly. Since $H$ has only $I,X,Z$ components and the $Z$ coefficient of $Q$ is nonzero, $[H,Q]=h_X(2023/12430)[X,Z]\ne0$.
+
+For every retained density $P$, the actual source is $P\otimes\tau$ with marginals $P,\tau$, while the reference keeps the marginals $Q,\tau$ in (1100.13). The full returned blocks are
+
+$$
+Y=\sum_i p_i S_iQ^{-1/2}PQ^{-1/2}S_i\otimes|i\rangle\langle i|.
+\tag{1100.17}
+$$
+
+In particular its retained marginal is $\sum_i p_iS_iQ^{-1/2}PQ^{-1/2}S_i$ and its environmental marginal has entries $p_i\operatorname{Tr}(PQ^{-1/2}B_iQ^{-1/2})$. These are the actual return marginals, and their total trace is one. No marginal correction or conditional normalization is used. $\square$
+
+The parent comparison is exact at shared Theory revision `5dda60f4b1f048bcf32158c1260d9bce641bd496`. In XVI Theorem 992.1 the square-root average is $\operatorname{Tr}_E(\sqrt B(I\otimes\sqrt\tau))$, which equals $J$ in (1100.1). On the present faithful chart its kernel average is zero and its averaged logarithm is
+
+$$
+L_B=\operatorname{Tr}_E[(\log B)(I\otimes\tau)]
+=\mathbb E_\tau(\log T)+\operatorname{Tr}(\tau\log\tau)I.
+\tag{1100.18}
+$$
+
+Thus the parent requires both $[J,Q]=0$ and $[\mathbb E_\tau(\log T),Q]=0$ here. Theorem 1100.1 drops the second requirement, and Proposition 1100.2 proves that the weakening is strict on this same normalized faithful physical chart. This comparison does not extend the present theorem to the parent's singular-reference domain or to references failing environmental commutation.
+
