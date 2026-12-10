@@ -1,0 +1,94 @@
+### 72.4. A finite dual witness and fixed physical priors
+
+Let $W_*$ attain (72.4). Fix $\eta\in(0,1)$, independently of
+$\epsilon$, and put
+$$
+W_\eta=(1-\eta)W_*+\eta I_m/m,\qquad
+B_\eta=\inf_t q_{W_\eta}(t)\geq(1-\eta)B_{N,L}(c).
+\tag{72.20}
+$$
+For nearby parameters $(d,z)$ with $d_1=0$, the quadratics
+$\operatorname{tr}(W_\eta G_{d,z}(t)^{\mathsf T}G_{d,z}(t))$
+are uniformly coercive in $t$: their base-row term is at least
+$(\eta/m)\|g_1(t)\|^2$, which controls $\|t\|^2$ by the fixed
+basis Gram inverse. Their coefficients are continuous in $(d,z)$.
+Their minimizers therefore lie in one compact set and their minimum
+values converge to $B_\eta$ as $(d,z)\to(c,b_\alpha)$.
+This observation, applied to (72.19), will control all actual moments.
+
+Diagonalize $W_\eta=\sum_{j=1}^m\lambda_j v_jv_j^{\mathsf T}$
+in an orthonormal basis of $S_0$. Define a fixed finite label set
+$\mathcal A=\{(j,+),(j,-):1\leq j\leq m\}$ with
+$$
+d_{j,\pm}=\pm v_j,\qquad p_{j,\pm}=\lambda_j/2.
+$$
+These labels index prior centers, not target components. They satisfy
+$$
+\sum_{a\in\mathcal A}p_a=1,\qquad
+\sum_a p_a d_a=0,\qquad
+\sum_a p_a d_ad_a^{\mathsf T}=W_\eta.
+\tag{72.21}
+$$
+For each fixed $\eta$ they are chosen once from the limiting finite
+problem, before the policy's seed or errors, and do not vary with
+realized data or with $\epsilon$.
+
+Let $h=R/(1+\log(1/\epsilon))$, $b=R-h$, and on $H$ use the
+normalized density $f(u)=C_D(1-\|u\|^2)_+^2$. Set
+$$
+\pi_0(w)=h^{-D}f((w-w_*)/h),\qquad
+\pi_a(w)=h^{-D}f((w-w_*-b d_a)/h).
+\tag{72.22}
+$$
+All these priors are physical and fixed independently of seed and
+noise. Their densities relative to $U$ are $O((R/h)^D)$, so (72.16)
+gives bad-event probability $o(1)$ under each of this fixed finite
+collection. The density $f$, extended by zero, is globally Lipschitz
+and continuously differentiable, vanishes with its first derivative
+at the boundary, and has finite Fisher information since
+$\|\nabla f\|^2/f=16C_D\|u\|^2$ in the unit ball.
+
+At fixed seed and error vector run the affine experiment on all of
+$w_*+H$ (choose legal Borel continuations on irrelevant histories).
+For a neutral input $w$ define simultaneously for every $a\in\mathcal A$
+$$
+T_a(w)=w+bP_{S_{Y(w)}}d_a.
+\tag{72.23}
+$$
+These Borel maps preserve every reply, selected age and stopping
+decision: induction uses that the translating vector is in the kernel
+of each row of the unchanged history. The inverse subtracts the same
+vector, since the transcript and hence the kernel are unchanged.
+They preserve Lebesgue measure as well. To see this for Borel policies,
+disintegrate successively along each newly independent row at fixed
+earlier history. That row is then fixed, and ordinary linear-coordinate
+Fubini gives intrinsic Lebesgue measure on its affine fibre, with
+transverse factors depending only on the history. Redundant rows add
+no coordinate. Splitting into the finitely many rank patterns, the
+final conditional fibre is translated by a fixed vector while all
+transverse data and factors are unchanged. This preserves the integral
+of every nonnegative function, first on bounded sets and then by
+monotone convergence. No action is differentiated.
+
+On neutral triples (seed, error vector, input) put the density
+$$
+\mathbf1_{G_\epsilon(Y(w))}
+\min\{\pi_0(w),\ \pi_a(T_a(w)):a\in\mathcal A\}
+\tag{72.24}
+$$
+relative to the product seed/error law and ambient Lebesgue measure.
+Its neutral marginal is dominated by the neutral full law, and its
+$a$th image by the full $a$th law, by measure preservation. If the
+density is positive all partner inputs are physical. By (72.18),
+$$
+T_a(w)-(w_*+b d_a)-(w-w_*)=b(P_{S_Y}-I)d_a=O(\epsilon)
+$$
+on $G_\epsilon$. The Lipschitz bound $O(h^{-D-1})$ for the densities,
+integrated over the neutral support of volume $O(h^D)$, loses
+$O(\epsilon/h)$ for each label. Since $|\mathcal A|=2(N+1)$ is
+fixed, (72.24) has mass $M_\epsilon=1-o(1)$. Denote its common
+actual-data image by $\lambda_\epsilon$. It is dominated by every
+full prior data law $P_a$. This construction uses frozen errors only
+to build the coupling; it does not give errors to the estimator or
+make the input priors depend on them.
+

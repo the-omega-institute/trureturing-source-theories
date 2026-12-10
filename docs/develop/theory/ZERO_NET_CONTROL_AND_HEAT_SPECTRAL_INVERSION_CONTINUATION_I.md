@@ -2603,3 +2603,718 @@ physical Gaussian experiment, section-radius localization, common-data
 endpoint transport, and directional within-sign information bound. ∎
 
 ## 追加锚（本行以下为增补区）
+
+
+## 72. Exact joint critical risk for an arbitrary finite cluster of resolvent shifts
+
+This section continues §§69–71 on the same actual positive spectral-ball
+family. The append-only source baseline is
+`926d32abd82c941eaacdda2f3dfffd8849e0b16c`, manuscript
+`docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md`.
+The ordinary proof below develops and audits the supplied `proof.txt`.
+In particular, the limiting optimization retains every labelled target,
+the kernel expansion is made in the actual moving kernel, and a single
+finite mixture supplies both contributions to the lower bound.
+
+**Theorem 72.1 (Exact clustered-shift joint minimax coefficient).**
+Fix arbitrary integers $N,L\geq1$ and a number $\alpha\geq1$. Set
+$$
+D=2N+1,\qquad q=D+1,\qquad R=\frac1{2q},\qquad
+H=\mathbf1^\perp\subset\mathbb R^q,\qquad w_*=q^{-1}\mathbf1,
+$$
+$$
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\}.
+$$
+Use the labelled positive complete-network realization of §70, with
+known poles $1+j\epsilon$, $0\leq j\leq D$, unit vertex masses,
+fixed ports, no grounds, and $0<\epsilon\leq1/(4(q+2)D)$.
+For each label $\ell\in\{1,\ldots,L\}$ let
+$$
+c_{1,\epsilon}=0,\qquad
+c_{\ell,\epsilon}\geq0,\qquad
+c_{\ell,\epsilon}\longrightarrow c_\ell\in[0,\infty),
+\qquad \beta_{\ell,\epsilon}=\alpha+\epsilon c_{\ell,\epsilon}.
+$$
+Thus $c_1=0$. No distinctness is required, either at positive
+$\epsilon$ or in the limit. All shifts are known. Define
+$$
+a_\beta(j)=(\beta+j\epsilon)^{-1},\qquad
+\mathbf Q_\epsilon(w)=(a_{\beta_{\ell,\epsilon}}\cdot w)_{\ell=1}^L.
+$$
+The raw physical observations are
+$$
+Z_i=e^{-s_i}\sum_{j=0}^D w_j e^{-j\epsilon s_i}
+       +\sigma_\epsilon E_i,\qquad E_i\overset{\rm iid}{\sim}\mathcal N(0,1).
+\tag{72.1}
+$$
+The private seed is sampled independently of the input and all errors;
+each error is fresh and independent of previous history. Allow all
+jointly Borel private causal policies with at most $N$ reads, arbitrary
+positive finite ages, repetitions, stopping, and Borel terminal vector
+estimates. All further independent algorithmic randomness can be included
+in the initial seed. Let
+$$
+\mathcal R_\epsilon=
+\inf_{\mathcal A}\sup_{w\in\mathcal B}
+\mathbb E_w\|\widehat{\mathbf Q}_{\mathcal A}-\mathbf Q_\epsilon(w)\|_2^2,
+\qquad \sigma_\epsilon/\epsilon^D\longrightarrow\kappa\in[0,\infty).
+$$
+In particular, the supremum chooses one physical input before the seed
+and measurement errors.
+
+Identify polynomials of degree at most $D$ with their coefficient vectors
+in increasing powers, with the Euclidean coefficient inner product. Put
+$$
+S_0=\{\operatorname{coeff}P:(1-X)^{N+1}\mid P,\ \deg P\leq D\},
+\qquad C_k=\operatorname{coeff}(1-X)^{N+1+k},\quad0\leq k\leq N.
+$$
+This space has dimension $m=N+1$. Let $r_1,\ldots,r_N>0$ and
+$\omega_0^0,\ldots,\omega_N^0$ be the nodes and weights of the
+$e^{-t}\,dt$ Gauss–Radau rule with prescribed node $r_0=0$ from §68.
+Define
+$$
+b_\alpha=\frac{N!(N+1)!}{\alpha^{2N+2}},\qquad
+V_\alpha=\sum_{i=1}^N
+       \left(\frac{\omega_i^0 e^{r_i/\alpha}}{\alpha}\right)^2.
+$$
+For $t=(t_0,\ldots,t_{N-1})\in\mathbb R^N$ set $t_N=b_\alpha$.
+Define $g_\ell(t)\in S_0$ uniquely by
+$$
+\langle g_\ell(t),C_k\rangle
+=\sum_{r=0}^{N-k}(-1)^r\binom{c_\ell}{r}t_{k+r},
+\quad 0\leq k\leq N,\quad1\leq\ell\leq L,
+\tag{72.2}
+$$
+where $\binom c0=1$ and
+$\binom cr=c(c-1)\cdots(c-r+1)/r!$ for $r\geq1$.
+Let $G_c(t):S_0\to\mathbb R^L$ have rows $g_\ell(t)$, and put
+$$
+B_{N,L}(c)=\min_{t\in\mathbb R^N}\|G_c(t)\|_{\rm op}^2.
+$$
+Then
+$$
+\boxed{\displaystyle
+\lim_{\epsilon\downarrow0}\epsilon^{-2D}\mathcal R_\epsilon
+=R^2 B_{N,L}(c)+L\kappa^2 V_\alpha.}
+\tag{72.3}
+$$
+The finite minimum is attained. A deterministic list of $N$ actual
+positive finite ages and affine estimators attains (72.3)
+asymptotically. The same result holds for full physical heat-matrix reads
+with fresh isotropic Gaussian matrix error of covariance
+$\sigma_\epsilon^2 I$ in Frobenius coordinates: projection onto the
+Frobenius-unit matrix $V$ gives (72.1), and the orthogonal components
+are independent ancillary randomness.
+
+Here is also an exact finite convex dual. In any orthonormal coordinates
+on $S_0$, write $G_c(t)=A_{\rm const}+\sum_{j=0}^{N-1}t_jA_j$. For
+$W\succeq0$, $\operatorname{tr}W=1$, set
+$$
+q_W(t)=\operatorname{tr}(W G_c(t)^{\mathsf T}G_c(t)),\quad
+M(W)_{ij}=\operatorname{tr}(W A_i^{\mathsf T}A_j),\quad
+d(W)_i=\operatorname{tr}(W A_i^{\mathsf T}A_{\rm const}),\quad
+a(W)=\operatorname{tr}(W A_{\rm const}^{\mathsf T}A_{\rm const}).
+$$
+Here $0\leq i,j<N$. The dual is
+$$
+\begin{split}
+B_{N,L}(c)
+&=\max_{W\succeq0,\ \operatorname{tr}W=1}\ \inf_{t\in\mathbb R^N}q_W(t)\\
+&=\max_{W\succeq0,\ \operatorname{tr}W=1}
+ \{a(W)-d(W)^{\mathsf T}M(W)^\dagger d(W)}.
+\end{split}
+\tag{72.4}
+$$
+Here $M^\dagger$ is the Moore–Penrose inverse; always
+$d(W)\in\operatorname{ran}M(W)$, and both maxima are attained.
+Thus (72.2)–(72.4) are a finite specification for every fixed $N,L$.
+
+**Proof.** All constants may depend on the fixed $N,L,\alpha$ and a
+bound for the finitely many $c_{\ell,\epsilon}$, but not on a policy
+or its realized histories. All uniform statements over target labels
+mean the maximum over the fixed set $\{1,\ldots,L\}$.
+
+### 72.1. Exact moments and the moving-kernel binomial expansion
+
+For any realized list of $N$ ages set
+$$
+x_i=e^{-\epsilon s_i},\qquad y_i=(1-x_i)/\epsilon,\qquad
+g_\epsilon(y)=\prod_{i=1}^N(y-y_i),
+$$
+$$
+p_k=\operatorname{coeff}\left[(1-X)^{k+1}
+                       \prod_{i=1}^N(x_i-X)\right],\quad0\leq k\leq N.
+$$
+Every $p_k$ is in the actual kernel
+$$
+S_Y=H\cap\bigcap_{i=1}^N b(x_i)^\perp,\qquad b(x)=(1,x,\ldots,x^D).
+$$
+Its norm is bounded uniformly for $x_i\in[0,1]$, including repeated
+nodes. When the nodes are distinct these vectors form a basis of $S_Y$:
+the vanishing constraints are exactly divisibility by
+$(1-X)\prod_i(x_i-X)$, and the extra factors $(1-X)^k$ span the
+remaining degree-$N$ polynomial space.
+
+Let $\nu_\epsilon$ be the pushforward, under $y=(1-x)/\epsilon$,
+of $\epsilon^{-1}x^{\alpha/\epsilon-1}\,dx$ on $(0,1)$.
+Beta integration gives exactly
+$$
+m_j(\epsilon)=\int y^j\,d\nu_\epsilon
+=\frac{j!}{\prod_{a=0}^j(\alpha+a\epsilon)},\qquad
+m_j(\epsilon)\longrightarrow\frac{j!}{\alpha^{j+1}}.
+\tag{72.5}
+$$
+Since $a_\beta\cdot\operatorname{coeff}P
+=\epsilon^{-1}\int_0^1P(x)x^{\beta/\epsilon-1}\,dx$, set
+$$
+\tau_k=\epsilon^{-(N-k)}\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon,
+\qquad \langle a_\alpha,p_k\rangle=\epsilon^D\tau_k.
+\tag{72.6}
+$$
+If the coefficients of $g_\epsilon$ stay in a bounded set, then
+uniformly for $c\geq0$ in a fixed compact set,
+$$
+\epsilon^{-D}\langle a_{\alpha+\epsilon c},p_k\rangle
+=\sum_{r=0}^{N-k}(-1)^r\binom cr\tau_{k+r}+O(\epsilon),
+\qquad0\leq k\leq N.
+\tag{72.7}
+$$
+Indeed the shifted density is $(1-\epsilon y)^c\,d\nu_\epsilon$.
+On $0\leq\epsilon y\leq1/2$, Taylor's theorem through degree $N-k$
+has remainder bounded by $C(\epsilon y)^{N-k+1}$, uniformly in $c$.
+After multiplication by $\epsilon^{-(N-k)}y^{k+1}g_\epsilon(y)$,
+its absolute integral is $O(\epsilon)$ by (72.5) and bounded
+coefficients. On the remaining interval $y>1/(2\epsilon)$, the
+density of $\nu_\epsilon$ is
+$(1-\epsilon y)^{\alpha/\epsilon-1}$, bounded for small $\epsilon$
+by $e^{-(\alpha-\epsilon)y}$. Also $(1-\epsilon y)^c\leq1$.
+Every omitted polynomial integral on that interval is exponentially
+small, even after multiplication by any of the fixed negative powers
+of $\epsilon$ above. Finally the $r$th Taylor term is exactly
+$(-1)^r\binom cr\tau_{k+r}$ by (72.6). This proves (72.7), without
+assuming that the individual $\tau_j$ are bounded.
+
+### 72.2. Finite optimization and deterministic physical attainment
+
+Because $c_1=0$, the first row has pairings
+$(t_0,\ldots,t_{N-1},b_\alpha)$ against the fixed basis $C_k$.
+Norm equivalence in this finite space makes $\|G_c(t)\|_{\rm op}^2$
+coercive in $t$. It is continuous and convex, so it has a minimizer
+$t^*$. For any prescribed finite $t$, solve for a monic degree-$N$
+polynomial $g_\epsilon$ the equations
+$$
+\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon
+      =\epsilon^{N-k}t_k,\qquad0\leq k<N.
+\tag{72.8}
+$$
+The coefficient matrix is
+$[m_{k+j+1}(\epsilon)]_{0\leq k,j<N}$. Its limit is the positive
+definite moment Gram matrix for $y e^{-\alpha y}\,dy$.
+Thus the solution exists for all small $\epsilon$ and converges to
+the monic orthogonal polynomial for that measure. Its roots are the
+distinct positive $r_i/\alpha$. The perturbed polynomial therefore
+has distinct positive real roots $y_{i,\epsilon}$, with
+$y_{i,\epsilon}\to r_i/\alpha$ and $\epsilon y_{i,\epsilon}<1$.
+They give actual physical ages
+$$
+s_{i,\epsilon}=-\epsilon^{-1}\log(1-\epsilon y_{i,\epsilon})
+\longrightarrow r_i/\alpha.
+\tag{72.9}
+$$
+Orthogonality and the monic Radau norm yield
+$$
+\tau_N\longrightarrow
+\int y^{N+1}g_0(y)e^{-\alpha y}\,dy
+=\int y g_0(y)^2e^{-\alpha y}\,dy
+=b_\alpha.
+\tag{72.10}
+$$
+The middle equality subtracts $y g_0(y)(y^N-g_0(y))$ and uses
+orthogonality; the final norm is $N!(N+1)!$ at $\alpha=1$ and
+scales by $\alpha^{-2N-2}$.
+For this deterministic design $p_k\to C_k$. Equations (72.7)–(72.10)
+and the basis Gram inverse imply
+$$
+\epsilon^{-D}P_{S_Y}a_{\beta_{\ell,\epsilon}}
+\longrightarrow g_\ell(t),\qquad1\leq\ell\leq L.
+\tag{72.11}
+$$
+
+Project each $P_Ha_{\beta_{\ell,\epsilon}}$ onto the span of the
+centered raw physical rows $e^{-s_i}P_Hb(x_i)$. Write the coefficients
+as $A_{\ell i,\epsilon}$ and use the estimator
+$$
+\widehat Q_\ell=a_{\beta_{\ell,\epsilon}}\cdot w_*
+ +\sum_{i=1}^N A_{\ell i,\epsilon}
+      (Z_i-e^{-s_i}b(x_i)\cdot w_*).
+$$
+Its residual is exactly $P_{S_Y}a_{\beta_{\ell,\epsilon}}$.
+To compute the raw noise coefficient, let
+$B_j=P_H(\binom aj)_{a=0}^D$, $1\leq j\leq D$, and let
+$u_k\in H$ be the dual basis, $B_j\cdot u_k=\delta_{jk}$.
+Newton's identity gives
+$$
+b(x)\cdot u_k=(x-1)^k,\qquad
+\epsilon^{-k}a_\beta\cdot u_k
+=(-1)^k\frac{k!}{\prod_{a=0}^k(\beta+a\epsilon)}.
+\tag{72.12}
+$$
+Pair the projection identity with $\epsilon^{-k}u_k$, $1\leq k\leq N$.
+By (72.11) the residual contributes $O(\epsilon^{D-k})=o(1)$.
+The resulting square linear system for $A_{\ell i,\epsilon}$
+converges to the invertible positive-node Vandermonde system
+$$
+\sum_i A_{\ell i}e^{-r_i/\alpha}(-r_i/\alpha)^k
+=(-1)^k\frac{k!}{\alpha^{k+1}},\qquad1\leq k\leq N.
+$$
+Radau exactness identifies its unique solution as
+$$
+A_{\ell i,\epsilon}\longrightarrow
+\frac{\omega_i^0 e^{r_i/\alpha}}{\alpha}.
+\tag{72.13}
+$$
+The zero node contributes no positive-degree moments. All labels have
+the same limit, regardless of their finite cluster offsets.
+Independence and centering of raw errors give the exact risk identity
+$$
+\sup_{w\in\mathcal B}\mathbb E\|\widehat{\mathbf Q}-\mathbf Q_\epsilon(w)\|^2
+=R^2\|\mathcal E_\epsilon\|_{\rm op}^2
+ +\sigma_\epsilon^2\sum_{\ell=1}^L\sum_{i=1}^N A_{\ell i,\epsilon}^2,
+\tag{72.14}
+$$
+where $\mathcal E_\epsilon:H\to\mathbb R^L$ has the residual rows.
+Taking $t=t^*$ proves the upper bound in (72.3). Attainment here means
+attainment of the asymptotic coefficient, not existence of a finite-noise
+minimax policy for every $\epsilon$.
+
+For clarity, prove the dual as well. The spectral identity is
+$\|G_c(t)\|_{\rm op}^2=\max_{W\succeq0,\operatorname{tr}W=1}q_W(t)$.
+At a minimizer $t^*$, the subdifferential of this compact maximum of
+smooth convex quadratics is the convex hull of the active gradients.
+Since it contains zero, a convex combination of active matrices gives
+$W_*$ with $\nabla q_{W_*}(t^*)=0$ and
+$q_{W_*}(t^*)=B_{N,L}(c)$. A convex quadratic with zero gradient is
+globally minimized there. This proves the first equality and attainment
+in (72.4). In the convention $A_{\rm const}$, direct expansion gives
+$$
+q_W(t)=t^{\mathsf T}M(W)t+2d(W)^{\mathsf T}t+a(W).
+$$
+The matrix $M$ is a Gram matrix. If $v\in\ker M$, then
+$(\sum v_i A_i)W^{1/2}=0$, so $v^{\mathsf T}d=0$.
+Hence $d\in\operatorname{ran}M$ and minimizing the quadratic gives
+the pseudoinverse formula in (72.4). This is also a semidefinite
+optimization: its primal minimizes $s$ subject to
+$$
+\begin{pmatrix}sI_L&G_c(t)\\G_c(t)^{\mathsf T}&I_m\end{pmatrix}\succeq0.
+$$
+
+### 72.3. Causal localization and a uniform representation on the actual kernel
+
+For a lower bound, consider any policy sequence with worst-input risk
+$\leq C_0\epsilon^{2D}$, as suffices by (72.14). Complete stopped
+policies to $N$ actual calls at a fixed positive age, retain all replies,
+and leave the original output unchanged. Let $Y$ comprise the seed and
+these replies; the ages are Borel functions of $Y$. Extra data can only
+improve the Bayes estimator used below.
+
+Under the uniform prior $U$ on $\mathcal B$, freeze the seed and the
+entire independent error vector. As in §69.2, successive affine-linear
+disintegration leaves the input uniform on its actual affine ball
+section. If its dimension and radius are $d_Y$ and $\rho$, then
+$$
+\operatorname{tr}\operatorname{Cov}_U(\mathbf Q_\epsilon\mid Y,E)
+=\frac{\rho^2}{d_Y+2}
+  \sum_{\ell=1}^L\|P_{S_Y}a_{\beta_{\ell,\epsilon}}\|^2.
+\tag{72.15}
+$$
+Dependent rows impose no new constraint. The analytical Borel
+rank-$N$ completion from §69.2 gives a refined radius $\rho_N\leq\rho$
+with
+$$
+\rho_N^2/R^2\sim
+\operatorname{Beta}((D-N)/2+1,N/2)
+$$
+at each fixed seed and error vector. This follows by revealing one
+orthonormal coordinate of a uniform section at each rank-increasing
+step; its conditional density depends only on the current dimension
+and radius, so iteration has the fixed-coordinate beta law.
+The genie Bayes risk is bounded by the given policy risk. Thus
+Markov's inequality on $\rho_N\geq R\epsilon^{1/4}$ and the beta
+lower tail give, using fixed finite $L$,
+$$
+\mathbb P_U(G_\epsilon^c)=O(\epsilon^{1/2}),\qquad
+G_\epsilon=
+\left\{\max_{1\leq\ell\leq L}
+\|P_{S_Y}a_{\beta_{\ell,\epsilon}}\|
+\leq\epsilon^{D-1/2}\right\}.
+\tag{72.16}
+$$
+The event $G_\epsilon$ is measurable in actual data $Y$; it does not
+include the genie radius or hidden errors.
+
+The base label is unshifted for every $\epsilon$. Its pairings with
+the uniformly bounded $p_k$, $0\leq k<N$, imply on $G_\epsilon$
+$$
+\left|\int y^{k+1}g_\epsilon(y)\,d\nu_\epsilon\right|
+\leq C\epsilon^{N-k-1/2}.
+\tag{72.17}
+$$
+Writing $g_\epsilon=y^N+\sum_{j<N}\gamma_jy^j$, this is the same
+invertible moment system as (72.8), with right-hand side tending
+uniformly to the orthogonality equations. Consequently its coefficients
+converge uniformly to those of the limiting monic orthogonal polynomial.
+All actual $y_i$, and then all ages, converge uniformly as unordered
+lists to the distinct positive $r_i/\alpha$. In particular repetitions
+cannot occur on $G_\epsilon$ for sufficiently small $\epsilon$, even
+though they remain fully admissible off it. Equations (72.10) and
+(72.7) apply there uniformly, and
+$$
+\tau_N\to b_\alpha,\qquad
+\|p_k-C_k\|=O(\epsilon),\qquad
+\|P_{S_Y}-P_{S_0}\|=O(\epsilon).
+\tag{72.18}
+$$
+The $O(\epsilon)$ bounds require only bounded $y_i$, not a rate of
+their convergence: $x_i=1-\epsilon y_i$. The projector estimate
+follows by the fixed full-rank limiting basis and its Gram inverse.
+
+For $v=\sum_{k=0}^N v_kC_k\in S_0$, $\|v\|\leq1$, the
+coefficients $v_k$ are bounded. Both $P_{S_Y}v$ and
+$\sum v_kp_k$ are in $S_Y$, and their difference is $O(\epsilon)$.
+Its pairing with any target is $O(\epsilon^{D+1/2})$ by (72.16).
+For parameters $d=(d_1,\ldots,d_L)$ and $z$, denote by
+$G_{d,z}(t)$ the map defined by (72.2) with $c_\ell=d_\ell$ and
+$t_N=z$. We have proved the operator statement
+$$
+\epsilon^{-D}
+ (a_{\beta_{\ell,\epsilon}}\cdot P_{S_Y}v)_{\ell=1}^L
+=G_{c_\epsilon,\tau_N}(\tau_0,\ldots,\tau_{N-1})v+o(1),
+\tag{72.19}
+$$
+uniformly over $G_\epsilon$ and the unit ball of $S_0$.
+No boundedness of $\tau_0,\ldots,\tau_{N-1}$ is claimed or needed.
+In particular we have not replaced $c_\epsilon$ by $c$ inside a
+product with a possibly unbounded moment.
+
+### 72.4. A finite dual witness and fixed physical priors
+
+Let $W_*$ attain (72.4). Fix $\eta\in(0,1)$, independently of
+$\epsilon$, and put
+$$
+W_\eta=(1-\eta)W_*+\eta I_m/m,\qquad
+B_\eta=\inf_t q_{W_\eta}(t)\geq(1-\eta)B_{N,L}(c).
+\tag{72.20}
+$$
+For nearby parameters $(d,z)$ with $d_1=0$, the quadratics
+$\operatorname{tr}(W_\eta G_{d,z}(t)^{\mathsf T}G_{d,z}(t))$
+are uniformly coercive in $t$: their base-row term is at least
+$(\eta/m)\|g_1(t)\|^2$, which controls $\|t\|^2$ by the fixed
+basis Gram inverse. Their coefficients are continuous in $(d,z)$.
+Their minimizers therefore lie in one compact set and their minimum
+values converge to $B_\eta$ as $(d,z)\to(c,b_\alpha)$.
+This observation, applied to (72.19), will control all actual moments.
+
+Diagonalize $W_\eta=\sum_{j=1}^m\lambda_j v_jv_j^{\mathsf T}$
+in an orthonormal basis of $S_0$. Define a fixed finite label set
+$\mathcal A=\{(j,+),(j,-):1\leq j\leq m\}$ with
+$$
+d_{j,\pm}=\pm v_j,\qquad p_{j,\pm}=\lambda_j/2.
+$$
+These labels index prior centers, not target components. They satisfy
+$$
+\sum_{a\in\mathcal A}p_a=1,\qquad
+\sum_a p_a d_a=0,\qquad
+\sum_a p_a d_ad_a^{\mathsf T}=W_\eta.
+\tag{72.21}
+$$
+For each fixed $\eta$ they are chosen once from the limiting finite
+problem, before the policy's seed or errors, and do not vary with
+realized data or with $\epsilon$.
+
+Let $h=R/(1+\log(1/\epsilon))$, $b=R-h$, and on $H$ use the
+normalized density $f(u)=C_D(1-\|u\|^2)_+^2$. Set
+$$
+\pi_0(w)=h^{-D}f((w-w_*)/h),\qquad
+\pi_a(w)=h^{-D}f((w-w_*-b d_a)/h).
+\tag{72.22}
+$$
+All these priors are physical and fixed independently of seed and
+noise. Their densities relative to $U$ are $O((R/h)^D)$, so (72.16)
+gives bad-event probability $o(1)$ under each of this fixed finite
+collection. The density $f$, extended by zero, is globally Lipschitz
+and continuously differentiable, vanishes with its first derivative
+at the boundary, and has finite Fisher information since
+$\|\nabla f\|^2/f=16C_D\|u\|^2$ in the unit ball.
+
+At fixed seed and error vector run the affine experiment on all of
+$w_*+H$ (choose legal Borel continuations on irrelevant histories).
+For a neutral input $w$ define simultaneously for every $a\in\mathcal A$
+$$
+T_a(w)=w+bP_{S_{Y(w)}}d_a.
+\tag{72.23}
+$$
+These Borel maps preserve every reply, selected age and stopping
+decision: induction uses that the translating vector is in the kernel
+of each row of the unchanged history. The inverse subtracts the same
+vector, since the transcript and hence the kernel are unchanged.
+They preserve Lebesgue measure as well. To see this for Borel policies,
+disintegrate successively along each newly independent row at fixed
+earlier history. That row is then fixed, and ordinary linear-coordinate
+Fubini gives intrinsic Lebesgue measure on its affine fibre, with
+transverse factors depending only on the history. Redundant rows add
+no coordinate. Splitting into the finitely many rank patterns, the
+final conditional fibre is translated by a fixed vector while all
+transverse data and factors are unchanged. This preserves the integral
+of every nonnegative function, first on bounded sets and then by
+monotone convergence. No action is differentiated.
+
+On neutral triples (seed, error vector, input) put the density
+$$
+\mathbf1_{G_\epsilon(Y(w))}
+\min\{\pi_0(w),\ \pi_a(T_a(w)):a\in\mathcal A\}
+\tag{72.24}
+$$
+relative to the product seed/error law and ambient Lebesgue measure.
+Its neutral marginal is dominated by the neutral full law, and its
+$a$th image by the full $a$th law, by measure preservation. If the
+density is positive all partner inputs are physical. By (72.18),
+$$
+T_a(w)-(w_*+b d_a)-(w-w_*)=b(P_{S_Y}-I)d_a=O(\epsilon)
+$$
+on $G_\epsilon$. The Lipschitz bound $O(h^{-D-1})$ for the densities,
+integrated over the neutral support of volume $O(h^D)$, loses
+$O(\epsilon/h)$ for each label. Since $|\mathcal A|=2(N+1)$ is
+fixed, (72.24) has mass $M_\epsilon=1-o(1)$. Denote its common
+actual-data image by $\lambda_\epsilon$. It is dominated by every
+full prior data law $P_a$. This construction uses frozen errors only
+to build the coupling; it does not give errors to the estimator or
+make the input priors depend on them.
+
+### 72.5. Between-prior posterior variance at the sharp joint bias
+
+Let $\mu_a(Y)=\mathbb E_a[\mathbf Q_\epsilon\mid Y]$ be the
+full-prior posterior means. Let $q_0(Y)$ be the neutral conditional
+target mean under (72.24), and $q_a(Y)$ the mean of its $a$th
+partner. Exact equality of actual data in the coupling implies
+$$
+q_a(Y)=q_0(Y)+b(a_{\beta_{\ell,\epsilon}}\cdot P_{S_Y}d_a)_{\ell=1}^L
+\quad\lambda_\epsilon\text{-almost everywhere}.
+\tag{72.25}
+$$
+One must compare these with the full means $\mu_a$. Let $\alpha_a$
+be the coupling marginal and $\mathbb P_a$ the full joint law for
+input, seed and errors. The policy risk bound implies
+$$
+\mathbb E_a\|\mathbf Q_\epsilon-\mu_a(Y)\|^2\leq C_0\epsilon^{2D}.
+$$
+The vector residual measure on data induced by $\mathbb P_a$ is
+zero, by its conditional-mean identity. The measures induced by
+$\alpha_a$ and $\mathbb P_a-\alpha_a$ are therefore opposites.
+Taking total variation, and then Cauchy–Schwarz on the discarded
+nonnegative measure of mass $1-M_\epsilon$, gives the needed
+conditional, rather than merely signed-integral, estimate
+$$
+\int\|q_a(Y)-\mu_a(Y)\|\,d\lambda_\epsilon
+\leq\int\|\mathbf Q_\epsilon-\mu_a(Y)\|
+                   \,d(\mathbb P_a-\alpha_a)
+\leq\sqrt{C_0}\epsilon^D\sqrt{1-M_\epsilon}
+=o(\epsilon^D).
+\tag{72.26}
+$$
+
+For vectors $(z_a)_{a\in\mathcal A}$ define their weighted centered
+norm by
+$$
+\mathcal D(z)=\left(\min_{z\in\mathbb R^L}
+                         \sum_a p_a\|z_a-z\|^2\right)^{1/2}.
+$$
+It is the norm of an orthogonal projection in a fixed weighted
+Hilbert space; hence
+$|\mathcal D(z)-\mathcal D(z')|
+\leq(\sum_a p_a\|z_a-z'_a\|^2)^{1/2}
+\leq\sum_a\sqrt{p_a}\|z_a-z'_a\|$.
+Equations (72.19), (72.21), and (72.25) therefore give uniformly on
+the coupled good data
+$$
+\epsilon^{-D}\mathcal D(q(Y))
+=b\left[\operatorname{tr}\!left(
+ W_\eta G_{c_\epsilon,\tau_N}(\tau)^{\mathsf T}
+              G_{c_\epsilon,\tau_N}(\tau)\right)\right]^{1/2}+o(1)
+\geq b\sqrt{B_\eta}-o(1).
+\tag{72.27}
+$$
+The error bound is absolute even when $\tau$ is unbounded: use the
+norm's Lipschitz property on the additive operator error in (72.19).
+The last inequality uses the continuous, uniformly coercive minima
+from §72.4 and $\tau_N\to b_\alpha$.
+
+Give prior label $A=a$ probability $p_a$. Relative to a common
+dominating data measure write $f_a=dP_a/d\nu$ and
+$l=d\lambda_\epsilon/d\nu$. Pointwise $f_a\geq l$.
+The integrated between-label posterior covariance trace equals
+$$
+B_\epsilon^{\rm between}
+=\int\min_z\sum_a p_af_a(Y)\|\mu_a(Y)-z\|^2\,d\nu(Y)
+\geq\int\mathcal D(\mu(Y))^2\,d\lambda_\epsilon.
+\tag{72.28}
+$$
+By (72.26) and finiteness of $\mathcal A$, the integrals of
+$\mathcal D(\mu)$ and $\mathcal D(q)$ differ by $o(\epsilon^D)$.
+Integrating (72.27) and applying Cauchy–Schwarz to the nonnegative
+function $\mathcal D(\mu)$ gives
+$$
+\liminf_{\epsilon\downarrow0}
+\epsilon^{-2D} B_\epsilon^{\rm between}\geq R^2 B_\eta.
+\tag{72.29}
+$$
+If $B_\eta=0$, the same assertion follows from nonnegativity;
+otherwise the lower bound for its integral is eventually positive
+and its square divided by $M_\epsilon$ proves (72.29).
+
+### 72.6. Within-prior physical Gaussian information and addition
+
+Suppose $\kappa>0$, so $\sigma_\epsilon>0$ eventually. Use the
+deterministic directions $d_k^{\rm par}=\epsilon^{-k}u_k$ from
+(72.12), $1\leq k\leq N$. The physical mean derivative row is
+$$
+v_\epsilon(s)_k=e^{-s}
+        ((e^{-\epsilon s}-1)/\epsilon)^k,\qquad
+|v_\epsilon(s)_k|\leq e^{-s}s^k\quad(s>0).
+\tag{72.30}
+$$
+This global bound controls all bad-history ages. For each fixed
+prior label $a$, its joint prior–likelihood score has covariance
+$$
+I_a=J_a+\sigma_\epsilon^{-2}
+           \mathbb E_a\sum_{i=1}^N
+                    v_\epsilon(s_i)^{\mathsf T}v_\epsilon(s_i),
+\qquad \|J_a\|\leq C h^{-2}\epsilon^{-2N}.
+\tag{72.31}
+$$
+To justify this for arbitrary Borel causality, write the conditional
+reply density, given the seed, as a product of sequential Gaussian
+densities. At fixed recorded replies the action $s_i$ is fixed when
+differentiating in the input. Only the physical mean is differentiated.
+The likelihood-score increments have conditional mean zero, so their
+cross covariances and their cross covariance with the prior score
+vanish by martingale orthogonality. The prior information bound follows
+from (72.22) and its finite directional Fisher information.
+
+The good-event probability tends to one under every $\pi_a$.
+Uniform node localization and (72.30) give
+$$
+\sigma_\epsilon^2 I_a\longrightarrow T^{\mathsf T}T,
+\qquad T_{ik}=e^{-r_i/\alpha}(-r_i/\alpha)^k.
+\tag{72.32}
+$$
+Indeed $\sigma_\epsilon^2\|J_a\|
+=O(h^{-2}\epsilon^{2D-2N})=o(1)$. The matrix $T$ is invertible
+because its positive nodes are distinct. For every target label
+$\ell$ the directional target derivative vector tends by (72.12) to
+$$
+u_{\alpha,k}=(-1)^k k!/\alpha^{k+1},\quad1\leq k\leq N.
+$$
+Integration by parts against the compactly supported prior gives,
+for any square-integrable estimator of that coordinate, error–score
+covariance $u_{\ell,\epsilon}$ (up to an irrelevant common sign).
+There is no boundary term. Apply the vector Cauchy–Schwarz information
+inequality to the posterior mean under $\pi_a$ to obtain
+$$
+\mathbb E_a\operatorname{Var}(Q_\ell\mid Y,A=a)
+\geq u_{\ell,\epsilon}^{\mathsf T}I_a^{-1}u_{\ell,\epsilon}
+=\sigma_\epsilon^2
+  \{u_\alpha^{\mathsf T}(T^{\mathsf T}T)^{-1}u_\alpha+o(1)\}
+=\sigma_\epsilon^2(V_\alpha+o(1)).
+\tag{72.33}
+$$
+The final identity solves $T^{\mathsf T}z=u_\alpha$ by Radau
+exactness: $z_i=\omega_i^0e^{r_i/\alpha}/\alpha$.
+All labels here belong to two fixed finite sets, so summing (72.33)
+over $\ell$ and averaging over $a$ preserves the $o(1)$ error.
+No independence of errors in different estimated targets is asserted
+or needed for a covariance trace.
+
+For this very same prior mixture the exact conditional covariance
+decomposition is
+$$
+\mathbb E\operatorname{tr}\operatorname{Cov}(\mathbf Q_\epsilon\mid Y)
+=\sum_a p_a\mathbb E_a
+       \operatorname{tr}\operatorname{Cov}(\mathbf Q_\epsilon\mid Y,A=a)
+ +B_\epsilon^{\rm between}.
+\tag{72.34}
+$$
+Its left side is bounded above by the policy's worst-input risk.
+Adding (72.29) and (72.33) in (72.34), and only then letting the
+fixed $\eta$ decrease to zero, proves the lower bound in (72.3).
+When $\kappa=0$, (72.15)–(72.29) remain valid, including at zero
+measurement variance; nonnegativity of the within-prior term suffices.
+
+For precise minimax quantifiers, along any sequence $\epsilon\downarrow0$
+choose policies within $\epsilon^{2D+1}$ of the infimum. The upper
+bound makes their scaled risks bounded. For each fixed $\eta$, the
+same $2(N+1)$ physical priors, defined by (72.21)–(72.22), apply to
+all these policies. The proof may construct couplings using a policy's
+histories, but never chooses its true input after observing a seed.
+Taking the liminf for that sequence and then $\eta\downarrow0$
+proves the asserted minimax limit without assuming a minimizing policy.
+
+### 72.7. Duplicated targets and the check against §71
+
+Every label contributes one squared-error coordinate. Thus identical
+shifts give identical rows in (72.2), counted with their multiplicity;
+they do not give extra physical observations. If all $c_\ell=0$,
+every row is the same. Put $C_N=\operatorname{coeff}(1-X)^D$.
+The single-row minimum is achieved by
+$g=b_\alpha C_N/\|C_N\|^2$, since the only fixed pairing is
+$\langle g,C_N\rangle=b_\alpha$, and the other pairings are free.
+Consequently
+$$
+B_{N,L}(0,\ldots,0)
+=\frac{L b_\alpha^2}{\binom{2D}{D}}.
+\tag{72.35}
+$$
+This includes shifts which are distinct at positive $\epsilon$ but
+merge with $c_\ell=0$, without any additional convergence-rate
+assumption. At $L=1$, $\alpha=1$, it recovers §69.
+
+For $N=1,L=2$, write $c_2=c\geq0$. The vectors
+$$
+e_0=C_1/\sqrt{20},\qquad e_1=C_0-C_1/2
+$$
+are orthonormal, as in (71.2). Here $b_\alpha=2/\alpha^4$.
+Writing $s=t_0-b_\alpha/2$, the two rows in this basis are
+$$
+g_1=(b_\alpha/\sqrt{20},s),\qquad
+g_2=(b_\alpha/\sqrt{20},s-cb_\alpha).
+$$
+For every $s$, evaluation on $e_0$ gives squared norm
+$b_\alpha^2/10$, and evaluation on $e_1$ gives
+$s^2+(s-cb_\alpha)^2\geq c^2b_\alpha^2/2$.
+At $s=cb_\alpha/2$ the two columns are orthogonal, so both lower
+bounds are attained jointly in their maximum. Therefore
+$$
+B_{1,2}(0,c)=\frac{2}{\alpha^8}\max\{1/5,c^2\},\qquad
+2V_\alpha=\frac{e^{4/\alpha}}{2\alpha^2}.
+$$
+Substitution in (72.3) is exactly (71.1), including $c=0$ and the
+tie $c=1/\sqrt5$. In this case (72.8) gives
+$$
+y_\epsilon=\frac2{\alpha+2\epsilon}
+             -\epsilon\,t_0/m_1(\epsilon),\qquad
+t_0=(1+c)/\alpha^4,
+$$
+which has the same first-order tuning as (71.4). Both constructions
+use actual positive finite physical ages. The result is for arbitrary
+fixed finite $N,L$ and finite $\kappa$; it makes no uniform-in-budget
+or growing-label assertion. $\square$
+
+**Corollary 72.2 (One read and an arbitrary shift cluster).** For $N=1$, let $\bar c=L^{-1}\sum_{\ell=1}^L c_\ell$. The exact coefficient in Theorem 72.1 is
+
+$$
+\frac{R^2}{\alpha^8}\max\left\{\frac L5,4\sum_{\ell=1}^L(c_\ell-\bar c)^2\right\}
++\frac{L\kappa^2e^{4/\alpha}}{4\alpha^2}.
+$$
+
+*Proof.* In the orthonormal basis of §71 the first column of the bias matrix is $\alpha^{-4}/\sqrt5$ times the all-ones vector. Its second column has entries $t_0-b_\alpha/2-c_\ell b_\alpha$ with $b_\alpha=2/\alpha^4$. Its squared operator norm is bounded below by the squared norm of its first column and by the minimum squared norm of its second column. The choice $t_0=b_\alpha(\bar c+1/2)$ centers the second column and makes the columns orthogonal, attaining the maximum of these two lower bounds. The positive Radau node $2/\alpha$ and weight $1/(2\alpha)$ give the noise term. $\square$
+
+## 追加锚（本行以下为增补区）

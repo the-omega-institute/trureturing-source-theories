@@ -1,0 +1,118 @@
+**Theorem 72.1 (Exact clustered-shift joint minimax coefficient).**
+Fix arbitrary integers $N,L\geq1$ and a number $\alpha\geq1$. Set
+$$
+D=2N+1,\qquad q=D+1,\qquad R=\frac1{2q},\qquad
+H=\mathbf1^\perp\subset\mathbb R^q,\qquad w_*=q^{-1}\mathbf1,
+$$
+$$
+\mathcal B=\{w_*+h:h\in H,\ \|h\|_2\leq R\}.
+$$
+Use the labelled positive complete-network realization of §70, with
+known poles $1+j\epsilon$, $0\leq j\leq D$, unit vertex masses,
+fixed ports, no grounds, and $0<\epsilon\leq1/(4(q+2)D)$.
+For each label $\ell\in\{1,\ldots,L\}$ let
+$$
+c_{1,\epsilon}=0,\qquad
+c_{\ell,\epsilon}\geq0,\qquad
+c_{\ell,\epsilon}\longrightarrow c_\ell\in[0,\infty),
+\qquad \beta_{\ell,\epsilon}=\alpha+\epsilon c_{\ell,\epsilon}.
+$$
+Thus $c_1=0$. No distinctness is required, either at positive
+$\epsilon$ or in the limit. All shifts are known. Define
+$$
+a_\beta(j)=(\beta+j\epsilon)^{-1},\qquad
+\mathbf Q_\epsilon(w)=(a_{\beta_{\ell,\epsilon}}\cdot w)_{\ell=1}^L.
+$$
+The raw physical observations are
+$$
+Z_i=e^{-s_i}\sum_{j=0}^D w_j e^{-j\epsilon s_i}
+       +\sigma_\epsilon E_i,\qquad E_i\overset{\rm iid}{\sim}\mathcal N(0,1).
+\tag{72.1}
+$$
+The private seed is sampled independently of the input and all errors;
+each error is fresh and independent of previous history. Allow all
+jointly Borel private causal policies with at most $N$ reads, arbitrary
+positive finite ages, repetitions, stopping, and Borel terminal vector
+estimates. All further independent algorithmic randomness can be included
+in the initial seed. Let
+$$
+\mathcal R_\epsilon=
+\inf_{\mathcal A}\sup_{w\in\mathcal B}
+\mathbb E_w\|\widehat{\mathbf Q}_{\mathcal A}-\mathbf Q_\epsilon(w)\|_2^2,
+\qquad \sigma_\epsilon/\epsilon^D\longrightarrow\kappa\in[0,\infty).
+$$
+In particular, the supremum chooses one physical input before the seed
+and measurement errors.
+
+Identify polynomials of degree at most $D$ with their coefficient vectors
+in increasing powers, with the Euclidean coefficient inner product. Put
+$$
+S_0=\{\operatorname{coeff}P:(1-X)^{N+1}\mid P,\ \deg P\leq D\},
+\qquad C_k=\operatorname{coeff}(1-X)^{N+1+k},\quad0\leq k\leq N.
+$$
+This space has dimension $m=N+1$. Let $r_1,\ldots,r_N>0$ and
+$\omega_0^0,\ldots,\omega_N^0$ be the nodes and weights of the
+$e^{-t}\,dt$ Gauss–Radau rule with prescribed node $r_0=0$ from §68.
+Define
+$$
+b_\alpha=\frac{N!(N+1)!}{\alpha^{2N+2}},\qquad
+V_\alpha=\sum_{i=1}^N
+       \left(\frac{\omega_i^0 e^{r_i/\alpha}}{\alpha}\right)^2.
+$$
+For $t=(t_0,\ldots,t_{N-1})\in\mathbb R^N$ set $t_N=b_\alpha$.
+Define $g_\ell(t)\in S_0$ uniquely by
+$$
+\langle g_\ell(t),C_k\rangle
+=\sum_{r=0}^{N-k}(-1)^r\binom{c_\ell}{r}t_{k+r},
+\quad 0\leq k\leq N,\quad1\leq\ell\leq L,
+\tag{72.2}
+$$
+where $\binom c0=1$ and
+$\binom cr=c(c-1)\cdots(c-r+1)/r!$ for $r\geq1$.
+Let $G_c(t):S_0\to\mathbb R^L$ have rows $g_\ell(t)$, and put
+$$
+B_{N,L}(c)=\min_{t\in\mathbb R^N}\|G_c(t)\|_{\rm op}^2.
+$$
+Then
+$$
+\boxed{\displaystyle
+\lim_{\epsilon\downarrow0}\epsilon^{-2D}\mathcal R_\epsilon
+=R^2 B_{N,L}(c)+L\kappa^2 V_\alpha.}
+\tag{72.3}
+$$
+The finite minimum is attained. A deterministic list of $N$ actual
+positive finite ages and affine estimators attains (72.3)
+asymptotically. The same result holds for full physical heat-matrix reads
+with fresh isotropic Gaussian matrix error of covariance
+$\sigma_\epsilon^2 I$ in Frobenius coordinates: projection onto the
+Frobenius-unit matrix $V$ gives (72.1), and the orthogonal components
+are independent ancillary randomness.
+
+Here is also an exact finite convex dual. In any orthonormal coordinates
+on $S_0$, write $G_c(t)=A_{\rm const}+\sum_{j=0}^{N-1}t_jA_j$. For
+$W\succeq0$, $\operatorname{tr}W=1$, set
+$$
+q_W(t)=\operatorname{tr}(W G_c(t)^{\mathsf T}G_c(t)),\quad
+M(W)_{ij}=\operatorname{tr}(W A_i^{\mathsf T}A_j),\quad
+d(W)_i=\operatorname{tr}(W A_i^{\mathsf T}A_{\rm const}),\quad
+a(W)=\operatorname{tr}(W A_{\rm const}^{\mathsf T}A_{\rm const}).
+$$
+Here $0\leq i,j<N$. The dual is
+$$
+\begin{split}
+B_{N,L}(c)
+&=\max_{W\succeq0,\ \operatorname{tr}W=1}\ \inf_{t\in\mathbb R^N}q_W(t)\\
+&=\max_{W\succeq0,\ \operatorname{tr}W=1}
+ \{a(W)-d(W)^{\mathsf T}M(W)^\dagger d(W)}.
+\end{split}
+\tag{72.4}
+$$
+Here $M^\dagger$ is the Moore–Penrose inverse; always
+$d(W)\in\operatorname{ran}M(W)$, and both maxima are attained.
+Thus (72.2)–(72.4) are a finite specification for every fixed $N,L$.
+
+**Proof.** All constants may depend on the fixed $N,L,\alpha$ and a
+bound for the finitely many $c_{\ell,\epsilon}$, but not on a policy
+or its realized histories. All uniform statements over target labels
+mean the maximum over the fixed set $\{1,\ldots,L\}$.
+

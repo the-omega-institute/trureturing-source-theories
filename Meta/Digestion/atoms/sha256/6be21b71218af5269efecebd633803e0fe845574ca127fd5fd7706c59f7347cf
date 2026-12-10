@@ -1,0 +1,81 @@
+### 72.5. Between-prior posterior variance at the sharp joint bias
+
+Let $\mu_a(Y)=\mathbb E_a[\mathbf Q_\epsilon\mid Y]$ be the
+full-prior posterior means. Let $q_0(Y)$ be the neutral conditional
+target mean under (72.24), and $q_a(Y)$ the mean of its $a$th
+partner. Exact equality of actual data in the coupling implies
+$$
+q_a(Y)=q_0(Y)+b(a_{\beta_{\ell,\epsilon}}\cdot P_{S_Y}d_a)_{\ell=1}^L
+\quad\lambda_\epsilon\text{-almost everywhere}.
+\tag{72.25}
+$$
+One must compare these with the full means $\mu_a$. Let $\alpha_a$
+be the coupling marginal and $\mathbb P_a$ the full joint law for
+input, seed and errors. The policy risk bound implies
+$$
+\mathbb E_a\|\mathbf Q_\epsilon-\mu_a(Y)\|^2\leq C_0\epsilon^{2D}.
+$$
+The vector residual measure on data induced by $\mathbb P_a$ is
+zero, by its conditional-mean identity. The measures induced by
+$\alpha_a$ and $\mathbb P_a-\alpha_a$ are therefore opposites.
+Taking total variation, and then Cauchy–Schwarz on the discarded
+nonnegative measure of mass $1-M_\epsilon$, gives the needed
+conditional, rather than merely signed-integral, estimate
+$$
+\int\|q_a(Y)-\mu_a(Y)\|\,d\lambda_\epsilon
+\leq\int\|\mathbf Q_\epsilon-\mu_a(Y)\|
+                   \,d(\mathbb P_a-\alpha_a)
+\leq\sqrt{C_0}\epsilon^D\sqrt{1-M_\epsilon}
+=o(\epsilon^D).
+\tag{72.26}
+$$
+
+For vectors $(z_a)_{a\in\mathcal A}$ define their weighted centered
+norm by
+$$
+\mathcal D(z)=\left(\min_{z\in\mathbb R^L}
+                         \sum_a p_a\|z_a-z\|^2\right)^{1/2}.
+$$
+It is the norm of an orthogonal projection in a fixed weighted
+Hilbert space; hence
+$|\mathcal D(z)-\mathcal D(z')|
+\leq(\sum_a p_a\|z_a-z'_a\|^2)^{1/2}
+\leq\sum_a\sqrt{p_a}\|z_a-z'_a\|$.
+Equations (72.19), (72.21), and (72.25) therefore give uniformly on
+the coupled good data
+$$
+\epsilon^{-D}\mathcal D(q(Y))
+=b\left[\operatorname{tr}\!left(
+ W_\eta G_{c_\epsilon,\tau_N}(\tau)^{\mathsf T}
+              G_{c_\epsilon,\tau_N}(\tau)\right)\right]^{1/2}+o(1)
+\geq b\sqrt{B_\eta}-o(1).
+\tag{72.27}
+$$
+The error bound is absolute even when $\tau$ is unbounded: use the
+norm's Lipschitz property on the additive operator error in (72.19).
+The last inequality uses the continuous, uniformly coercive minima
+from §72.4 and $\tau_N\to b_\alpha$.
+
+Give prior label $A=a$ probability $p_a$. Relative to a common
+dominating data measure write $f_a=dP_a/d\nu$ and
+$l=d\lambda_\epsilon/d\nu$. Pointwise $f_a\geq l$.
+The integrated between-label posterior covariance trace equals
+$$
+B_\epsilon^{\rm between}
+=\int\min_z\sum_a p_af_a(Y)\|\mu_a(Y)-z\|^2\,d\nu(Y)
+\geq\int\mathcal D(\mu(Y))^2\,d\lambda_\epsilon.
+\tag{72.28}
+$$
+By (72.26) and finiteness of $\mathcal A$, the integrals of
+$\mathcal D(\mu)$ and $\mathcal D(q)$ differ by $o(\epsilon^D)$.
+Integrating (72.27) and applying Cauchy–Schwarz to the nonnegative
+function $\mathcal D(\mu)$ gives
+$$
+\liminf_{\epsilon\downarrow0}
+\epsilon^{-2D} B_\epsilon^{\rm between}\geq R^2 B_\eta.
+\tag{72.29}
+$$
+If $B_\eta=0$, the same assertion follows from nonnegativity;
+otherwise the lower bound for its integral is eventually positive
+and its square divided by $M_\epsilon$ proves (72.29).
+
