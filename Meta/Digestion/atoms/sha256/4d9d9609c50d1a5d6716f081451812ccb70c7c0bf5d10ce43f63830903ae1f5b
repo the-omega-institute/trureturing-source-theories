@@ -1,0 +1,14 @@
+**Corollary 107.2 (Trace cost of the deletion).** On each such sparse sequence retain all $|k|\le n_*$ in the full coefficient substates. The positive deletion in class $\delta$ has total trace
+$$
+ \operatorname{Tr}(S_\delta-S_\delta^{\le n_*})
+ \le\exp\!\left[-T\log\!\frac{2}{r(1+\delta)}+o(T)\right].
+\tag{107.3}
+$$
+Thus a positive deletion of trace at most $e^{-T\log75+o(T)}$ across the two classes gives disjoint coefficient supports uniformly over the actual sectors. The same cutoff also applies after the §92 deletion.
+
+*Proof.* In an original sector write $d=(T-|\epsilon|)/2$. Factor each row of the full Laurent product as its leading term $H[n]z^d$ times $d$ quadratics in $z^{-1}$. Their constant coefficients are one. The degree-one ratios in modulus are at most $158/(1+\delta)\le158$, and the degree-two ratio in modulus is one. Thus the coefficient at distance $j$ from the top is at most
+$$
+ |H[n]|\,320^j\sum_{\ell=0}^j\binom{d}{\ell}.
+$$
+Indeed at most $j$ factors can leave degree zero. For $\ell$ such factors there are at most $2^\ell$ choices of nonconstant degree, each with modulus at most $158^\ell$. The negative edge has the conjugate bound. For every deleted index $j=O(B+1)$, so the multiplier is $e^{o(T)}$ by the binomial entropy bound when $B=o(T)$. The sum of squared leading terms with the original parity and orientation weights has the bound $144^9[r(1+\delta)/2]^T$ from the legal-path multiplicity calculation in §92. Apply the rowwise bound and sum the $O(B+1)$ deleted indices. This yields (107.3).
+

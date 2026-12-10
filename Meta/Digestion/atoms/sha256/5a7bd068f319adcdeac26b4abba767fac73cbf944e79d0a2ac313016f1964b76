@@ -1,0 +1,10 @@
+**Finite kernel tests.** Exact path-count examples show why Theorem 107.1 requires a length condition. At $h=1$ with supply $(10)$, closed endpoint $0$ and global parity zero, the genuine visiting shortening to length six retains only the two doubled directed triangle rows. Both orientation and alternative coefficients of degree $-1$ then vanish in the visiting synthesis. The original squared cross pairing of the null $+$ and alternative degree-$-1$ unit coordinates equals
+$$
+ \frac12\left(\frac{14873949580004981}{11823135040283203125000}\right)^2>0.
+$$
+At $h=1/2$ with supply $(10,1,2)$, endpoints $((0,0),(1,0),(2,1))$ and odd edges $10,21,22$, use $u=v=(-1,0,0,1,0,0)^\mathsf T$ in the original $(+,-1),(+,0),(+,1),(-,-1),(-,0),(-,1)$ labels. Both adaptive shortenings annihilate the respective vectors, while their original cross pairing is
+$$
+ u^*D v=\frac12\,\frac{5057921340406528}{1731904546916484832763671875}>0 .
+$$
+The first example has nonzero visiting covariances, and the second includes the restored nonvisiting rows. These pairings provide finite obstructions to a uniform, positive quadratic form comparison on all original labels. They use the actual stationary, parity and orientation factors. Theorem 107.1 removes the exact kernel obstruction after its stated deletion on sparse supplies. The remaining rate question concerns quantitative small positive eigenvalues and the inverse-weighted original source in (106.13).
+
