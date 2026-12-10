@@ -1,0 +1,10 @@
+exponent=8, h=2^-6: Delta/(t^2 L) in [0.500244180366, 0.500244180366], e^2/Delta in [1.59960943856, 1.59960943856]
+exponent=8, h=2^-10: Delta/(t^2 L) in [0.500000953675, 0.500000953675], e^2/Delta in [1.59999847412, 1.59999847412]
+exponent=8, h=2^-16: Delta/(t^2 L) in [0.500000000233, 0.500000000233], e^2/Delta in [1.59999999963, 1.59999999963]
+exponent=8, h=2^-24: Delta/(t^2 L) in [0.5, 0.5], e^2/Delta in [1.6, 1.6]
+exponent=16, h=2^-6: Delta/(t^2 L) in [2.42614029061e-11, 2.42851072554e-11], e^2/Delta in [0.119608259539, 0.119725121535]
+exponent=16, h=2^-10: Delta/(t^2 L) in [1.03562973524e-20, 1.03563368586e-20], e^2/Delta in [0.0654305858509, 0.0654308354492]
+exponent=16, h=2^-16: Delta/(t^2 L) in [6.18236012005e-35, 6.18236012581e-35], e^2/Delta in [0.038940022532, 0.0389400225683]
+exponent=16, h=2^-24: Delta/(t^2 L) in [5.16066270051e-54, 5.16066270051e-54], e^2/Delta in [0.0252886299558, 0.0252886299558]
+PASS: 8 exact physical pairs, both original marginals before/after complex rotation,
+actual Petz roots/sandwiches, relative Loewner radius, log intervals, counterchecks.

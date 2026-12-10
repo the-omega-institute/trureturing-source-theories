@@ -1,0 +1,9 @@
+## 1143. Failure of uniform replacement by the collapsed physical Hessian
+
+This append makes the quantifiers in the crossover of §1138 explicit on
+the exact schedule $\epsilon=t^4$ of Theorem 1142.2. It preserves that
+theorem's fixed-datum conclusion. The construction and scalar kernel are
+inherited, not new: this is a `repo-derived` obstruction to a proposed
+uniform bridge, accompanied by a genuinely finite countercheck.
+Logarithms are natural and trace norms are unhalved.
+

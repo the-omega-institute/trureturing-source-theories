@@ -1,0 +1,109 @@
+**Proposition 1143.2 (Actual finite factor-four countercheck).**
+Every finite pair (1143.1), with either exponent and any phase, satisfies
+$$
+ e^2\le4w^2(1-e^{-\Delta/w})\le4w\Delta\le4\Delta,
+ \qquad w=A+B\le1.\tag{1143.9}
+$$
+This is a finite bound on the actual loss and return.
+
+**Proof.** On the active block factor the source and return as $XX^*$
+and $VV^*$, where
+$X=\operatorname{diag}(\sqrt A,\sqrt B)$ and
+$V=\sqrt C\operatorname{diag}(\sqrt{A/u},\sqrt{B/v})$.
+Both squared Hilbert–Schmidt norms are $w$. Diagonalize $C$ with
+eigenvalues $\lambda_j$ and normalized eigenvectors $v_j$.
+Choose row $i$ with weights $A/w,B/w$, then $j$ with conditional
+weights $|(v_j)_i|^2$, and put $T=\sqrt{\lambda_j/C_{ii}}>0$.
+The row spectral identities and (1143.5) give
+$$
+ \mathbb ET^2=1,\qquad
+ \mathbb E\log T=-\Delta/(2w),\qquad
+ \mathbb ET=\operatorname{Tr}(X^*V)/w\ge e^{-\Delta/(2w)}.
+$$
+The last inequality is scalar Jensen. Vectorize $X,V$ and normalize
+by $\sqrt w$. The pure-state trace norm formula and partial-trace
+contraction give $e^2\le4w^2[1-(\mathbb ET)^2]$.
+The inactive blocks are identical, so contribute nothing to this full
+trace norm. Finally $1-e^{-x}\le x$ proves (1143.9). $\square$
+
+### 1143.1. The boundary that fails and the estimate that survives
+
+If $\epsilon,\tau,W$ are held fixed and displacement is denoted $x$,
+the finite-reference quadratic is
+$L_\epsilon=Ah_1(\nu/(\epsilon^2\mu))+Bh_2(\nu/(\epsilon^2\mu))$.
+The same resolvent proof gives, for every $0<x<1$,
+$$
+ 1\le\frac{\Delta_{\epsilon,x}}{x^2L_\epsilon}
+       \le(1-x^2)^{-1}.\tag{1143.10}
+$$
+Thus the actual finite-reference BKM remainder remains uniform here.
+For fixed $\tau$, $\epsilon\to0$ gives $L_\epsilon\to A=L$;
+on the simultaneous paths its ratio to $L$ tends instead to $1/2$
+or zero. The broken step is the uniform replacement of $L_\epsilon$
+by the collapsed quadratic, not the BKM identity or relative Loewner
+comparison. This family has $L>0$, so is never the zero-cost product
+exception in Theorem 1142.2. Its finite score is at most four, whereas
+$K(3/5)=4(4/5+(3/5)/\log4)>4$. The obstruction neither refutes an
+actual finite $K(r)$ inequality by other methods nor decides the
+unrestricted nonlinear ordinary-Petz coefficient $C(2)$ (including
+the conjectural value six).
+
+### 1143.2. Attribution, exact replay and limits of the claim
+
+The two-pole family, return, loss integrals and scale variable are
+Theorem 1138.1 and §1138.2, at Theory revision
+`0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf`. The earlier scalar kernel
+$F(s)=(\sqrt s-1)^2/(s-1-\log s)$ is Corollary 958.2 in Continuation
+XIV; its ownership is unchanged. Theorem 1142.2 at the same revision
+explicitly gives a pointwise physical limit. The present append records
+the two prescribed schedules, full marginal and phase counterchecks,
+the quantified failures (O1)–(O3), and the finite check (1143.9) using
+the known positive scalar law and purification argument. It does not
+claim a new external discovery or a new general finite recovery theorem.
+
+The supplied research author's unchanged
+[`proof.txt`](../../../replay/petz-1143/proof.txt),
+[`replay.py`](../../../replay/petz-1143/replay.py),
+[`replay.log`](../../../replay/petz-1143/replay.log),
+[`replay.json`](../../../replay/petz-1143/replay.json) and
+[`sources.json`](../../../replay/petz-1143/sources.json)
+preserve the full proof and antecedent audit. The publication writer
+independently checked the algebra, limits, quantifiers and amplitude
+proof, reran the author checker and reproduced its log and rational
+certificate byte for byte. An independently written
+[`independent_check.py`](../../../replay/petz-1143/independent_check.py)
+evaluates the actual two-eigenvalue matrix logarithm with outward
+640-bit integer intervals and a 220-term logarithm series with an
+explicit tail. It checks all eight losses against the resolvent bounds,
+and separately checks the root sandwich, trace-zero residual,
+determinant, purification bound and finite score below four.
+Hashes and commands are in
+[`provenance.json`](../../../replay/petz-1143/provenance.json).
+
+In that directory run `python3 -B replay.py`, then
+`python3 -B independent_check.py`, with assertions enabled. Only the
+Python standard library is needed; no repository, package, network,
+eigensolver or floating-point assertion enters either replay.
+The rational parametrization $h=2^{-n}$,
+$t=2h/(1+h^2)$, $\sqrt{1-t^2}=(1-h^2)/(1+h^2)$, for
+$n=6,10,16,24$, makes every root sandwich exact. The author replay
+also checks $q=(3+4i)/5$ and
+$U=\left(\begin{smallmatrix}3/5&4i/5\\4i/5&3/5\end{smallmatrix}\right)$,
+including nonzero imaginary entries of $U\tau U^*$. These eight
+instances reproduce the phenomenon; the analytic proof establishes
+the limits and quantified negations.
+
+The source audit also distinguishes the earlier exact relative modulus
+between two returns from a comparison against the true loss.
+Carlen–Vershynina, *Recovery and the Data Processing Inequality for
+quasi-entropies* (2018), [equation (1.6)](https://arxiv.org/html/1710.08080v3),
+gives a quartic stability estimate with a modular-norm dependent
+constant; their (2.4) is the logarithm resolvent formula. Frenkel,
+*Integral formula for quantum relative entropy implies data processing
+inequality*, Quantum 7, 1102 (2023),
+[Theorem 6](https://arxiv.org/html/2208.12194v4), is an exact entropy
+integral antecedent. Both public texts were checked again for this
+append. No fresh full-text access to Petz's 1988 paper is claimed.
+No exhaustive novelty claim, Lean/kernel acceptance or frozen coverage
+is asserted; the mathematical claims remain available for formalization.
+

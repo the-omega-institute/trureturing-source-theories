@@ -1,0 +1,28 @@
+**Proposition 1143.2 (Actual finite factor-four countercheck).**
+Every finite pair (1143.1), with either exponent and any phase, satisfies
+$$
+ e^2\le4w^2(1-e^{-\Delta/w})\le4w\Delta\le4\Delta,
+ \qquad w=A+B\le1.\tag{1143.9}
+$$
+This is a finite bound on the actual loss and return.
+
+**Proof.** On the active block factor the source and return as $XX^*$
+and $VV^*$, where
+$X=\operatorname{diag}(\sqrt A,\sqrt B)$ and
+$V=\sqrt C\operatorname{diag}(\sqrt{A/u},\sqrt{B/v})$.
+Both squared Hilbert–Schmidt norms are $w$. Diagonalize $C$ with
+eigenvalues $\lambda_j$ and normalized eigenvectors $v_j$.
+Choose row $i$ with weights $A/w,B/w$, then $j$ with conditional
+weights $|(v_j)_i|^2$, and put $T=\sqrt{\lambda_j/C_{ii}}>0$.
+The row spectral identities and (1143.5) give
+$$
+ \mathbb ET^2=1,\qquad
+ \mathbb E\log T=-\Delta/(2w),\qquad
+ \mathbb ET=\operatorname{Tr}(X^*V)/w\ge e^{-\Delta/(2w)}.
+$$
+The last inequality is scalar Jensen. Vectorize $X,V$ and normalize
+by $\sqrt w$. The pure-state trace norm formula and partial-trace
+contraction give $e^2\le4w^2[1-(\mathbb ET)^2]$.
+The inactive blocks are identical, so contribute nothing to this full
+trace norm. Finally $1-e^{-x}\le x$ proves (1143.9). $\square$
+

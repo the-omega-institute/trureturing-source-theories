@@ -1,0 +1,98 @@
+{
+  "section": 1143,
+  "classification": "repo-derived quantified consequence; no external novelty priority claim",
+  "theory_pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+  "antecedents": [
+    "Theorem 1138.1 and section 1138.2: family, root, loss, crossover and noncommuting limits",
+    "Theorem 1142.2: all-ratio collapsed physical Hessian and fixed-datum finite limit",
+    "Continuation XIV Corollary 958.2: scalar kernel",
+    "Prior relative-return modulus work: compares two returns, not present true loss",
+    "Prior controlled-phase finite-pole proof: scalar-law and amplitude method"
+  ],
+  "provenance": {
+    "author": "Supplied continuation research author; proof.txt, replay.py, replay.log, replay.json and sources.json preserved byte for byte",
+    "independent_reviewer": "Separate publication writer; fresh algebraic review and independently written direct spectral-log checker; no claim of external peer or Lean acceptance"
+  },
+  "commands": [
+    "python3 -B replay.py",
+    "python3 -B independent_check.py"
+  ],
+  "requirements": "Python standard library; assertions enabled; no repository or network",
+  "exact_replay": "Gaussian rational matrices and rational log bounds; 8 faithful pairs; both full original marginals before and after complex rotation",
+  "independent_replay": "640-bit outward integers; direct eigenvalue matrix logarithm with stable determinant formula; 220-term log series and explicit tail; 8 actual losses, finite scores and purification checks",
+  "finite_scope": "The constructed family satisfies full-trace-norm e^2<=4Delta at every finite point; no counterexample to finite K(r), no determination of unrestricted C(2)",
+  "source_pin_checks": [
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md",
+      "sha256": "6a7a60bc7d7e53df47fe9b797933d1bf1bc88d42acbf7a34e0964a479bc01666",
+      "exact_pin_verified": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md",
+      "sha256": "8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22",
+      "exact_pin_verified": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md",
+      "sha256": "57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8",
+      "exact_pin_verified": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Divergence/UmegakiBKMPath.lean",
+      "sha256": "5fe4a29ea27a568e52719772b33d475e1f89d7e484843257051cd3bd91c5f139",
+      "exact_pin_verified": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Recovery/NoncommutingQubit/PetzTangentPhysical.lean",
+      "sha256": "38fbb9fca2211b0b18249d91dc531f73714225584151eb30f5ecdf42f014ed55",
+      "exact_pin_verified": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Recovery/PetzPhysicalMarginalMismatch.lean",
+      "sha256": "5b0f3081e2c92649ddb330802819c931312f04455f3af38b5981184ab3521601",
+      "exact_pin_verified": true
+    }
+  ],
+  "review_sha256": "3ff327f2412336d03da74aab58998b70eccd8956c18135723061f0a03ec00494",
+  "files_sha256": {
+    "sources.json": "d147d83c92a2b2c82750dd810e82d35b3c469fe86a3459c8f7bf4d9abe6f55d5",
+    "independent-check.log": "855d870f3e4d71d688f081ab7c849d3dc7e324ef60d948ae040d710d4550d483",
+    "independent-check.json": "44918cbc01561c78029e463efbd5b5779698bf355ffd20ad153ff1091748946d",
+    "replay.json": "e503e1f284f786a1ee523a1b41e2bdebec06e28bbf4689add64c0c87de20ce2f",
+    "replay.py": "4989d23336df1a877298d8b4fe7cddfc7fe2ac418e5fdd95efe5dd1b6364bff7",
+    "replay.log": "2aa74da073a3d20c9b3abc7cdcef75efd587885f24b8f040de38d7f430de9abf",
+    "proof.txt": "fcf96f88fce9549b7a0be50ef099a504cd5e49d865c2bff6f397cf36e502b8ac",
+    "independent_check.py": "803556c257cf2e1bb72f79ca787ee85ff029324265c8733f9741ad285e1cc1b1"
+  },
+  "external_public_text_audit": [
+    {
+      "url": "https://arxiv.org/html/1710.08080v3",
+      "locators": [
+        "(1.6)",
+        "(2.4)"
+      ],
+      "download_sha256": "fd6ff38f17b96ea96d1174219ed93ae477d3356cc1412c462cc27c9053d7ef0c",
+      "checked": "quartic trace-error power and modular-norm factor; logarithm resolvent"
+    },
+    {
+      "url": "https://arxiv.org/html/2208.12194v4",
+      "locators": [
+        "Theorem 6"
+      ],
+      "download_sha256": "a0db5af301fe1b701bd7d6bc55a61b86f239ec73801c6408e89a577a99ce35e1",
+      "checked": "exact relative-entropy integral representation"
+    }
+  ]
+}

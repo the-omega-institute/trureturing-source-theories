@@ -1,0 +1,403 @@
+FINITE ORDINARY PETZ COLLAPSE: A VERIFIED OBSTRUCTION TO UNIFORM
+REPLACEMENT BY THE 1142.2 BOUNDARY HESSIAN
+11 December 2026
+
+Outcome and exact scope
+
+The desired uniform passage through the collapsed quadratic L_phys is
+false, even in a shrinking relative Loewner neighborhood, at fixed source
+qubit radius r=3/5, with a two-dimensional environment and the prescribed
+reference path epsilon=t^4. There are faithful, exactly marginal-matched
+physical pairs for which
+
+  Delta/(t^2 L_phys) -> 1/2,
+
+and another such sequence for which this ratio tends to zero. Thus there
+is not even a positive uniform lower comparison Delta >= c t^2 L_phys
+on all these paths. The analogous uniform first-order approximation of
+the actual ordinary Petz residual by t M_phys also fails. Both the
+reference's relative displacement and all scaled relative tangent norms
+go to zero. The second assertion is stronger than just failure of an
+O(t) relative remainder.
+
+This is the requested obstruction alternative, not a violation of the
+finite inequality with coefficient K(r). In fact the displayed family
+satisfies a genuinely finite bound e^2 <= 4 Delta, proved below. A uniform
+actual finite-reference BKM remainder survives; identifying its quadratic
+with the reference-collapse quadratic is the broken step. General finite
+inequalities for all coherent physical paths, and unrestricted nonlinear
+C(2), are not decided by this counterexample.
+
+0. Pins, reuse and novelty
+
+Theory is used read-only at
+  0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf.
+Main trureturing is used read-only at
+  700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8.
+No Lean, worktree, Git mutation, remote mutation or repository file write
+is used. Source identities and hashes are recorded in sources.json.
+
+The concrete published Theory antecedents are:
+
+ [T20] docs/develop/theory/
+ ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md,
+ Theorem 1128.1, equations (1128.1)--(1128.8). These define the exact
+ physical chart, both original marginals, actual return and loss, and
+ the fixed-datum epsilon=t^4 expansion.
+
+ [T21] the corresponding CONTINUATION_XXI.md:
+ Theorems 1136.1 and 1137.1 control separately collapsed data. The
+ per-datum reference choice at the end of their proofs is explicit.
+ Theorem 1138.1, equations (1138.5)--(1138.12), already proves the
+ physical two-pole crossover and its uniform remainder. Section 1139.3
+ restores exactly the original physical marginal constraints. Theorem
+ 1142.2 covers every environmental ratio in the boundary Hessian, but
+ explicitly makes its finite-path consequence pointwise.
+
+ [T14] CONTINUATION_XIV.md, Corollary 958.2, equation (958.4), already
+ contains the scalar kernel F(s)=(sqrt(s)-1)^2/(s-1-log s), F(1)=1/2,
+ for an eigenvector-source rectangle. The kernel is not new here.
+
+Preceding work inspected, all under the persistent research root
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/:
+
+ compact-petz-and-open-q61-dec11/petz-resonance/proof.txt gives the
+ same two-pole physical family and explicitly explains why a fixed
+ finite spectral ratio obstructs replacing its actual quotient by the
+ collapsed one. It is a direct antecedent, not an independent new result.
+
+ petz-finite-relative-return-20261205/proof.txt proves an exact 2e
+ modulus between two ordinary returns. It does not compare the error
+ to the true loss on the present moving-reference paths.
+
+ petz-sharp-relative-return-modulus-20261205/proof.txt and
+ petz-relative-bkm-joint-limit-audit.txt provide related finite relative
+ stability and actual BKM comparisons, with their stated reference and
+ factorization quantifiers. They do not remove the scale variable s.
+
+ complex-phase-mps-20261210/petz-finite-pole/proof.txt proves finite
+ bounds for a different controlled-phase, classical-flag family. Its
+ positive scalar-law/purification method is also the elementary method
+ used for the countercheck in part 7 below.
+
+The main-library search found PetzTangentPhysical (a tangent at a faithful
+reference), UmegakiBKMPath (an integral identity with common-floor
+continuity), PetzProjectedHessian, PetzWeightedHessianOptimum,
+PetzDiagonalBKMOptimum and PetzPhysicalMarginalMismatch. They do not turn
+Theorem 1142.2 into the missing uniform finite comparison. Their relevant
+files were inspected without compilation or a formal-acceptance claim.
+
+Concrete external published comparisons, checked at their public text:
+
+ Eric A. Carlen and Anna Vershynina, Recovery and the Data Processing
+ Inequality for quasi-entropies, IEEE Trans. Inf. Theory (2018),
+ arXiv:1710.08080v3, introduction equation (1.6). The displayed ordinary
+ recovery stability estimate is quartic in the error and depends on a
+ relative modular operator norm. It is not the dimension- and spectrum-
+ uniform quadratic bridge asked for here. The elementary resolvent
+ formula for log is their equation (2.4).
+ https://arxiv.org/html/1710.08080v3
+ https://doi.org/10.1109/TIT.2018.2812038
+
+ Peter E. Frenkel, Integral formula for quantum relative entropy implies
+ data processing inequality, Quantum 7, 1102 (2023), arXiv:2208.12194v4,
+ Theorem 6: an exact integral representation for relative entropy and
+ data processing. This provides analytic antecedents, not the needed
+ uniform replacement by the collapsed physical Hessian.
+ https://arxiv.org/html/2208.12194v4
+ https://doi.org/10.22331/q-2023-09-07-1102
+
+The ordinary return is Petz's channel formula: D. Petz, Sufficiency of
+channels over von Neumann algebras, QJM 39 (1988), 97--108,
+doi:10.1093/qmath/39.1.97, as cited in the pinned Theory. Its publisher
+page returned HTTP 403 in this session; no fresh full-text inspection
+of that paper is claimed.
+
+Accordingly the result below is an explicit, exactly replayed consequence
+of published repository work, sharpened to the exact epsilon=t^4 schedule
+and to failure of every positive lower comparison. It is not claimed as
+a new external discovery or a new proof of the broad finite problem.
+
+1. Exact quantifiers that fail
+
+Let A range over all faithful finite environments and admissible tangent
+data of Theorem 1128.1 with source radius r=3/5 and relative tangent
+bounds at most one:
+
+ max{ ||(p tensor tau)^(-1/2) H (p tensor tau)^(-1/2)||,
+       ||tau^(-1/2) S tau^(-1/2)||,
+       ||tau^(-1/2) D tau^(-1/2)||,
+       ||tau^(-1/2) W tau^(-1/2)|| } <= 1.
+
+Use exactly its paths at epsilon=t^4. Even on the subfamily with
+H=S=D=0, dim E=2, p=diag(4/5,1/5), there is no function omega(t)->0
+such that, for all these data and all sufficiently small positive t,
+
+ |Delta_(t^4,t)/(t^2 L_phys)-1| <= omega(t),                 (O1)
+
+nor such that
+
+ ||(rho_(t^4,t)-Y_(t^4,t))-t M_phys||_1
+                         <= omega(t) t sqrt(L_phys).       (O2)
+
+In fact there are no universal c>0 and t0>0 for which
+
+ Delta_(t^4,t) >= c t^2 L_phys                             (O3)
+
+for every such datum and every 0<t<t0. In these statements L_phys>0.
+The data are permitted to vary with t. For each fixed datum the
+pointwise statements of 1128.1 and 1142.2 remain intact.
+
+2. A phase-complete two-row physical specialization
+
+Use retained-first order (0H,0L,1H,1L). Fix a=4/5, b=1/5 and any
+q in C with |q|=1. For each exponent m in {8,16} and each 0<t<1/16 set
+
+ epsilon=t^4,  mu=1/(1+t^m),  nu=t^m/(1+t^m),
+ tau=diag(mu,nu),  p=diag(a,b),
+ W=q sqrt(mu nu) |L><H|,  H=S=D=0.
+
+Then Tr W=0 and ||tau^(-1/2) W tau^(-1/2)||=1. This W is generally
+nonreal and is not Hermitian. W_LH and conjugate(W_HL) are independent
+coordinates in the original chart; one is nonzero and the other is zero.
+No illicit W=W* restriction is made.
+
+The path is exactly (1128.1), with its displacement t unaltered:
+
+ rho=p tensor tau,
+ sigma=(1+epsilon^2)^(-1)
+       [[epsilon^2 tau, epsilon t W*],[epsilon t W,tau]],
+ Q=diag(epsilon^2,1)/(1+epsilon^2).
+
+C_epsilon=0 here. The two original marginal identities hold exactly:
+
+ Tr_E rho=p,  Tr_E sigma=Q,  Tr_B rho=Tr_B sigma=tau.        (2.1)
+
+All finite states are faithful. Indeed the reference Schur complement
+is tau-t^2 W* tau^(-1) W = diag(mu(1-t^2),nu)>0.
+
+Let Z=Q tensor tau. Whitening the reference increment gives a matrix
+with only the active offdiagonal entries t conjugate(q), tq. Its
+nonzero eigenvalues are +t and -t. Thus exactly
+
+ (1-t) Z <= sigma <= (1+t) Z.                             (2.2)
+
+The source has relative displacement zero; all reference-relative and
+scaled tangent norms shrink to zero. Unscaled tangents are uniformly
+bounded, and their W-relative norm is exactly one, so this is not an
+unbounded-tangent or growing-dimension artifact.
+
+For any environmental unitary U, simultaneously conjugate everything
+by I_B tensor U, including tau and W. Functional calculus and partial
+trace give the same identities, with tau replaced by U tau U*. This
+permits arbitrary environmental basis and the associated complex
+offdiagonal original marginal entries. The replay includes a nonreal
+rational U and checks these entries exactly. A single valid subfamily
+already disproves the universal statements; a theorem for every complex
+coherence would have to include it.
+
+3. Exact ordinary return and loss
+
+Put
+
+ u=epsilon^2 mu, v=nu, k=sqrt(v/u), s=k^2,
+ A=a mu, B=b nu, d=b epsilon^2/a, c=sqrt(1-t^2).
+
+Thus B/A=d s and s=t^(m-8). On the active rows (0H,1L), the
+unnormalized reference and its positive root are
+
+ C=[[u,t sqrt(uv) conjugate(q)],[t sqrt(uv) q,v]],
+ sqrt(C)=(C+c sqrt(uv) I)/sqrt(u+v+2c sqrt(uv)).            (3.1)
+
+Squaring proves (3.1); its numerator is positive, identifying the
+positive root. The actual normalized Petz formula is
+
+ Y=sqrt(sigma)(Q^(-1/2) p Q^(-1/2) tensor I)sqrt(sigma).
+
+Normalization cancels exactly on the active block, yielding
+
+ Y_active=sqrt(C) diag(a/epsilon^2,b) sqrt(C).
+
+Both inactive rows return their source weights a nu and b mu exactly.
+Multiplication of (3.1) gives
+
+ (Y-rho)_active=[[-z,y conjugate(q)],[yq,z]],
+ y=A t k[1+ck+d(k^2+ck)]/(1+k^2+2ck),
+ z=A t^2 k^2(1-d)/(1+k^2+2ck),
+ e^2:=||rho-Y||_1^2=4(y^2+z^2).                          (3.2)
+
+In particular Tr Y=1. Its marginals are the actual returned marginals
+diag(a-z,b+z) and diag(mu-z,nu+z); they were not substituted for (2.1).
+
+The product logarithms cancel in the TRUE entropy loss, giving
+
+ Delta=A(log u-(log C)_11)+B(log v-(log C)_22).             (3.3)
+
+Resolvents give the first logarithmic difference as
+
+ t^2 uv integral_0^infinity dx/[(u+x)^2(v+x)]
+                   *[1-t^2 uv/((u+x)(v+x))]^(-1).
+
+The second interchanges u,v. The last factor lies in [1,1/(1-t^2)].
+Writing
+
+ h1(s)=s(s-1-log s)/(s-1)^2, h1(1)=1/2, h2(s)=1-h1(s),
+
+the exact resulting bounds are
+
+ t^2 [A h1(s)+B h2(s)] <= Delta
+       <= t^2 [A h1(s)+B h2(s)]/(1-t^2).                  (3.4)
+
+Both h's are positive. The integral for h1 is
+integral_0^infinity s/[(1+x)^2(s+x)] dx. Its rational partial
+fractions are checked coefficient by coefficient in the replay.
+This also proves Delta>0, without subtracting nearly divergent floating
+point relative entropies.
+
+For THESE data (1128.3) gives, with the unscaled W of part 2,
+
+ L_phys=a Tr W* tau^(-1) W=A>0,
+ (M_phys)_active=[[0,-A conjugate(q)],[-Aq,0]],
+ ||M_phys||_1=2A.                                       (3.5)
+
+Consequently the exact first-order mismatch is
+
+ ||(rho-Y)-t M_phys||_1^2=4[(tA-y)^2+z^2].               (3.6)
+
+4. Pole coalescence on the exact epsilon=t^4 path
+
+For m=8 one has u=v, k=s=1 and B/A=d=(b/a)t^8. Equations (3.2)--(3.3)
+reduce to the exact closed expressions
+
+ y=(A+B)t/2, z=(A-B)(1-c)/2,
+ Delta=-(A+B) log(1-t^2)/2.                              (4.1)
+
+Since A->a, B->0, these imply
+
+ Delta/(t^2 L_phys) -> 1/2,
+ ||rho-Y||_1/(t ||M_phys||_1) -> 1/2,
+ ||(rho-Y)-tM_phys||_1/(t sqrt(L_phys)) -> sqrt(a),
+ e^2/Delta -> 2a=8/5.                                  (4.2)
+
+This already disproves (O1) and (O2). A claim with a right side C t
+in either normalized remainder fails by an arbitrarily large factor.
+
+5. Faster environmental collapse destroys every positive lower bound
+
+For m=16 one has s=t^8, k=t^4, d=(b/a)t^8 and B/A=(b/a)t^16.
+From h1(s)~s log(1/s) and h2(s)->1, (3.4) gives
+
+ Delta/(t^2 L_phys) ~ 8 t^8 log(1/t) -> 0.               (5.1)
+
+From (3.2), y/(At)~t^4 and z/(At)=O(t^9), so
+
+ ||rho-Y||_1/(t ||M_phys||_1) ~ t^4 -> 0,
+ ||(rho-Y)-tM_phys||_1/(t sqrt(L_phys)) -> 2 sqrt(a),
+ e^2/Delta ~ a/[2 log(1/t)] -> 0.                       (5.2)
+
+For every proposed c0>0 and t0>0 choose t<t0 sufficiently small in
+this very family. Then Delta<c0 t^2 L_phys. This proves the negation
+of (O3), with all relative controls from part 2 still in force.
+
+6. The exact failed boundary, and the BKM comparison that remains valid
+
+Fix epsilon, tau and W first, and denote displacement temporarily by x.
+In the same family the finite-reference quadratic coefficient is
+
+ L_epsilon=A h1(nu/(epsilon^2 mu))
+                         +B h2(nu/(epsilon^2 mu)).       (6.1)
+
+The actual BKM expansion has the uniform relative remainder
+
+ 1 <= Delta_(epsilon,x)/(x^2 L_epsilon) <= 1/(1-x^2).     (6.2)
+
+This follows from the same resolvent argument for every x in (0,1).
+Its constants require no dimension or spectral floor here. For fixed
+tau, epsilon->0 gives s->infinity, h1->1, h2->0, hence
+L_epsilon->A=L_phys. On our simultaneous paths instead s=1 or s=t^8;
+the ratio L_epsilon/L_phys tends to 1/2 or zero. Thus a valid uniform
+finite-reference BKM estimate is compatible with the obstruction.
+
+In particular it would be incorrect to call this a counterexample to
+the integrated BKM identity or ordinary relative-Loewner comparison.
+It is a counterexample to exchanging reference collapse and displacement
+uniformly over escaping environmental spectra, even when epsilon=t^4
+and relative displacement ->0. A floor/scale separation, control of the
+finite-reference quadratic directly, or a different one-sided proof
+would be needed to obtain the requested all-coherence finite theorem.
+
+7. Finite countercheck: this family does satisfy e^2 <= 4 Delta
+
+This elementary check holds more generally for arbitrary positive u,v,
+0<chi<1, arbitrary phase q, and diagonal source weights A,B>=0 in the
+same two-row physical construction (use chi in place of t). Put w=A+B.
+The inactive rows contribute neither loss nor residual. Normalize the
+active states by w. Matrix amplitude factors of their unnormalized
+states are X=diag(sqrt(A),sqrt(B)) and
+
+ Z=sqrt(C) diag(sqrt(A/u),sqrt(B/v)).
+
+They have Hilbert--Schmidt norms sqrt(w); Tr X*Z is real nonnegative.
+Diagonalize C, with eigenvalues lambda_j and row spectral weights v_ij.
+Choose i with probabilities A/w,B/w, then j with probabilities |v_ij|^2,
+and set T=sqrt(lambda_j/C_ii). This is a positive scalar law with
+
+ E T^2=1, E log T=-Delta/(2w),
+ E T=(Tr X*Z)/w.
+
+Jensen gives E T>=exp(-Delta/(2w)). The pure-state trace-distance
+formula applied to the vectorized amplitude purifications, followed by
+partial-trace contraction, proves
+
+ e^2 <= 4 w^2 [1-exp(-Delta/w)] <= 4 w Delta <= 4 Delta. (7.1)
+
+The final inequality uses w<=1 in the actual density construction.
+This is the known positive-weight product-source mechanism, not an
+unpublished general claim about arbitrary coherent sources. Here
+K(3/5)=4(4/5+(3/5)/log 4)>4, so our obstruction cannot refute even the
+finite K(3/5) inequality on its own subfamily. It obstructs a proposed
+uniform Hessian replacement, not that inequality by every possible
+method and not the conjectural unrestricted C(2)=6.
+
+8. Ranks, endpoints and exact replay
+
+The source retained marginal p has eigenvalues 4/5,1/5 at every stage.
+The reference retained marginal Q has positive eigenvalues
+t^8/(1+t^8),1/(1+t^8) at every finite stage, and tends to rank one.
+The environmental tau is faithful at each stage and tends to rank one.
+The joint reference is faithful at each stage and has collapsing
+eigenvalues. Environment dimension stays two. The zero-cost/product
+exception in 1128.1 is never invoked: L_phys=A>0 throughout.
+
+Unrestricted C(2) allows every supported finite pair and finite
+environment; it is not a uniformity statement about one local chart.
+A bad uniform local expansion neither proves nor disproves a global
+ordinary-Petz coefficient. Conversely fixed-datum directional control
+does not by itself imply any uniform finite theorem.
+
+The single replay is `python3 -B replay.py` in this directory. It uses
+only exact Gaussian rationals and rigorous rational logarithm intervals,
+with no matrix eigensolver, floating-point assertion, external package,
+sampling certificate, or Lean run. Reading displays are approximate;
+replay.json retains the exact endpoints used for every assertion.
+
+For h=2^-n, n=6,10,16,24, put t=2h/(1+h^2). Then sqrt(1-t^2) is the
+exact rational (1-h^2)/(1+h^2). For each m=8,16 the replay reconstructs
+the physical matrices, proves the positive-root squared identity, and
+computes the actual Petz sandwich with exactly cancelled normalization.
+It checks both original partial traces and trace-one return, plus a
+nonreal phase q=(3+4i)/5 and the environmental rotation
+
+ U=[[3/5,4i/5],[4i/5,3/5]].
+
+It verifies the marginal identities again after this rotation, including
+their nonzero imaginary offdiagonal entries, the exact relative radius,
+the partial fractions for h1, directed loss intervals, both remainder
+counterchecks, and actual finite scores below four. Analytic parts 4--6
+prove the full limit and universal-quantifier negations; the eight finite
+instances are an exact reproduction, not a substitute for that proof.
+
+All deliverables remain under the user-authorized petz directory. No
+temporary checkout, build tree, downloaded package or out-of-scope file
+was created; the proof, replay, exact certificate and pin/source evidence
+are the deliberately retained mathematical deliverables.

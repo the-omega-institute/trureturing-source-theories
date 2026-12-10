@@ -1,0 +1,89 @@
+{
+  "pinned_source_checks": [
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md",
+      "sha256": "6a7a60bc7d7e53df47fe9b797933d1bf1bc88d42acbf7a34e0964a479bc01666",
+      "workfile_matches_pin": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XX.md",
+      "sha256": "8f46946bd0079af337ba758dd2a133d2e2a02e348c7486490e6e61f40d584d22",
+      "workfile_matches_pin": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md",
+      "sha256": "57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8",
+      "workfile_matches_pin": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Divergence/UmegakiBKMPath.lean",
+      "sha256": "5fe4a29ea27a568e52719772b33d475e1f89d7e484843257051cd3bd91c5f139",
+      "workfile_matches_pin": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Recovery/NoncommutingQubit/PetzTangentPhysical.lean",
+      "sha256": "38fbb9fca2211b0b18249d91dc531f73714225584151eb30f5ecdf42f014ed55",
+      "workfile_matches_pin": true
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "700398bbdd5ea6cbbb801fd5186c0d3f0d4350d8",
+      "path": "D5/S3/Quantum/Recovery/PetzPhysicalMarginalMismatch.lean",
+      "sha256": "5b0f3081e2c92649ddb330802819c931312f04455f3af38b5981184ab3521601",
+      "workfile_matches_pin": true
+    }
+  ],
+  "preceding_work": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/compact-petz-and-open-q61-dec11/petz-resonance/proof.txt",
+      "sha256": "335d6289439f318793f11421e467335e40d984d94e085f6a462310a0d10a9e77"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-finite-relative-return-20261205/proof.txt",
+      "sha256": "2ecf3d3dbda0f2a21cf4994ecf5423421b672602d5cfab8913d740aad4bb7ee2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-sharp-relative-return-modulus-20261205/proof.txt",
+      "sha256": "fb7c6e1c9401873d92d11f175719bed59ac7b099f7844b306a8f6f8b733ab880"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-relative-bkm-joint-limit-audit.txt",
+      "sha256": "b05f47327d7364bd2ad1b0727f05692f6a2147343d8e0262ff82df9129b42dd8"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/complex-phase-mps-20261210/petz-finite-pole/proof.txt",
+      "sha256": "621203b70b3ad81919b34de850f1daed208a646be12a631a2c89202c677993c9"
+    }
+  ],
+  "external_public_text_checked": [
+    {
+      "url": "https://arxiv.org/html/1710.08080v3",
+      "locator": "Introduction (1.6); log resolvent (2.4)",
+      "title": "Carlen and Vershynina, Recovery and the Data Processing Inequality for quasi-entropies"
+    },
+    {
+      "url": "https://arxiv.org/html/2208.12194v4",
+      "locator": "Theorem 6",
+      "title": "Frenkel, Integral formula for quantum relative entropy implies data processing inequality"
+    }
+  ],
+  "external_access_limitations": [
+    {
+      "url": "https://doi.org/10.1093/qmath/39.1.97",
+      "status": "HTTP 403; citation inspected in pinned Theory, no fresh full-text claim"
+    }
+  ],
+  "proof_sha256": "fcf96f88fce9549b7a0be50ef099a504cd5e49d865c2bff6f397cf36e502b8ac",
+  "replay_sha256": "4989d23336df1a877298d8b4fe7cddfc7fe2ac418e5fdd95efe5dd1b6364bff7",
+  "replay_evidence_sha256": "e503e1f284f786a1ee523a1b41e2bdebec06e28bbf4689add64c0c87de20ce2f"
+}
