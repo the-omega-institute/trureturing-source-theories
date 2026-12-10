@@ -1,0 +1,7 @@
+## 1140. Joint Petz testing with diverging rare occupations
+
+Use the same source, ordinary return, original marginals, and notation
+as in Theorem 1138.1. Let $m$ be the actual copy number and let the
+one-copy parameters tend to their limits along any joint path of
+that theorem. Write $\xi=B/(A+B)$.
+
