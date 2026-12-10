@@ -1,0 +1,23 @@
+**Theorem 20.1 (Exact-passive common envelope).** There are $j_0$, $\alpha_0>0$ and $K_U<\infty$ such that, for every $j\ge j_0$ and $0<\alpha\le\alpha_0$, simultaneously for $\mathcal V_j\in\{\mathcal F_j,\mathcal I_j,\mathcal F_j^{=},\mathcal I_j^{=}\}$,
+
+$$
+B_j-K_U\alpha A_j^2L_{A_j}
+\le\mathcal V_j(U,\alpha)
+\le B_j+K_U\alpha A_j^2.
+\tag{20.5}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+0\le\mathcal I_j-\mathcal F_j&\le K_U\alpha A_j^2L_{A_j},\\
+0\le\mathcal I_j^{=}-\mathcal F_j^{=}&\le K_U\alpha A_j^2L_{A_j},\\
+R_j(U)-\mathcal V_j(U,\alpha)
+&=R_j(U)-B_j(U,\alpha)+O_U(\alpha A_j^2L_{A_j}).
+\end{aligned}
+\tag{20.6}
+$$
+
+The upper construction has seven top-level physical seed branches: four calibrated constant-maximizing-kick exits, two actual passive-prefix single-kick chance corrections, and one passive branch approaching its exact infimum. Each branch has finite mean separately under each arm. The construction belongs to $\mathcal I_j^{=}$ and solves both actual chance equalities exactly. There is no row-dependent lower bound on $\alpha$ in (20.5).
+

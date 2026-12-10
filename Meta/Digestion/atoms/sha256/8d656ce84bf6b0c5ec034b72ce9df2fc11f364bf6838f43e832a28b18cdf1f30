@@ -1,0 +1,74 @@
+### 20.3. Asymmetric potentials at the exact two supporting prices
+
+Fix a reference $s$ and any $(-\mu_0,-\mu_1)\in\partial R_j(s,s)$. By (19.1) and (19.10),
+
+$$
+\begin{aligned}
+S&=\mu_0+\mu_1,\qquad \mu_h>0,\qquad
+|2\mu_h-\lambda_j(s)|\le K_UA,\\
+\inf_{\mathrm{passive}}[r+\mu_0m_0+\mu_1m_1]
+&=R_j(s)+sS,\qquad m_h=\mathbb E_h(w\tau).
+\end{aligned}
+\tag{20.10}
+$$
+
+Put $k(p)=2[(1-p)\mu_0+p\mu_1]$. For every $a\in[c_j,d_j]$, define local endpoints $l_a<1/2<r_a$ by
+
+$$
+\int_{l_a}^{r_a}\frac{k(p)}{z(p)}\,dp=a,
+\qquad
+\int_{l_a}^{r_a}\frac{p\,k(p)}{z(p)}\,dp=\frac a2.
+\tag{20.11}
+$$
+
+At symmetric prices $\mu_0=\mu_1=\lambda/2$, where $\lambda=\lambda_j(s)$, these endpoints are $l_a=q_0(t_a)$ and $r_a=1-l_a$, with $t_a+\sinh t_a=a/(4\lambda)$. For $Q(p)=k(p)/z(p)$, the endpoint Jacobian is
+
+$$
+\begin{pmatrix}-Q(l)&Q(r)\\-lQ(l)&rQ(r)\end{pmatrix},
+\qquad \det=-(r-l)Q(l)Q(r)\ne0.
+\tag{20.12}
+$$
+
+The implicit function theorem and compactness give smooth endpoints with uniformly bounded fixed-order derivatives on one fixed neighborhood of the entire symmetric parameter set, uniformly for $a\in[c_j,d_j]$. Define
+
+$$
+\phi_a^\mu(p)=
+\begin{cases}
+p-\dfrac2a\displaystyle\int_{l_a}^{p}(p-t)\dfrac{k(t)}{z(t)}\,dt,
+&l_a\le p\le r_a,\\
+g_0(p),&p\notin[l_a,r_a].
+\end{cases}
+\tag{20.13}
+$$
+
+The two endpoint equations give matching values and derivatives at $r_a$; matching at $l_a$ is immediate. Thus $\phi_a^\mu$ is concave, $C^1$, uniformly $C^{1,1}$, and at most $g_0$, with curvature $-2k/(az)$ in continuation.
+
+Differentiating (20.11) at fixed $\mu$ gives
+
+$$
+l_a'=\frac{1/2-r_a}{(r_a-l_a)Q(l_a)}<0,
+\qquad
+r_a'=\frac{1/2-l_a}{(r_a-l_a)Q(r_a)}>0.
+$$
+
+Hence the $d_j$ continuation interval strictly contains the $c_j$ interval. The difference $\Delta_\mu=\phi_{c_j}^\mu-\phi_{d_j}^\mu$ is nonnegative, rises on the left strip and falls on the right strip. In the $c_j$ interval,
+
+$$
+\Delta_\mu''(p)
+=-\frac{2k(p)}{z(p)}\left(\frac1{c_j}-\frac1{d_j}\right)
+\le-k_\Delta<0.
+$$
+
+There is a unique maximizer $p_*$, equal to $1/2$ at symmetric prices. Smooth dependence and uniform strict concavity give
+
+$$
+\begin{aligned}
+|p_*-1/2|&\le K_U|\mu_1-\mu_0|,\\
+0\le C(\mu)-\Delta_\mu(1/2)&\le K_U|\mu_1-\mu_0|^2\le K_Uw,
+\qquad C(\mu)=\max_p\Delta_\mu(p).
+\end{aligned}
+\tag{20.14}
+$$
+
+These are statements about explicit comparison potentials, not replacements of the physical observation kernel by a diffusion.
+

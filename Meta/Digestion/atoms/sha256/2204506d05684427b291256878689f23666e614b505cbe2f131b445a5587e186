@@ -1,0 +1,58 @@
+### 20.1. Physical constraints, exact finite rates and the repriced envelope
+
+Retain exactly the parameters in (18.1), the two finite harmonics in (18.3), and the physical classes in (18.2). In particular, with $L=1+\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$, $\kappa=(2\sqrt2)^2\log2/(gL)$, $B=3.27$, $b=B^2/(L\log2)$ and $K_j=\kappa L^{-2j}$, put
+
+$$
+\begin{aligned}
+A&=A_j=e^{-g\mu j/2},\qquad w=A^2,\qquad L_A=1+\log(1/A),\\
+(-L)^j(n_k-m_kL)&=L^k,\qquad k=0,-1,\\
+\eta_{j,k}&=e^{-gK_jm_kn_k},\qquad
+\omega_{j,k}=2\pi\sqrt{K_j}|n_k|,\\
+F_j(q)&=2\sum_{k=0,-1}
+[1+\eta_{j,k}^2-2\eta_{j,k}\cos(\omega_{j,k}\sqrt q)],\\
+c_j&=F_j(0),\qquad d_j=\max_{0\le q\le b}F_j(q).
+\end{aligned}
+\tag{20.1}
+$$
+
+One physical charge $q=x^2$ enters both harmonics. No limiting rate replaces $c_j$ or $d_j$. Uniformly for large $j$, there are fixed positive constants such that $c_*\le c_j<d_j\le d_*$, $d_j-c_j\ge k_*$ and $F_j(q)-c_j\le Kq$.
+
+For each original arm $h=0,1$, every admissible policy satisfies
+
+$$
+\begin{aligned}
+\mathbb E_h(w\tau)&\le U,\qquad \mathbb E_h\tau<\infty,\\
+\mathbb P_h(W>0)&\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i),\qquad |x_i|\le\sqrt b.
+\end{aligned}
+\tag{20.2}
+$$
+
+A superscript $=$ imposes both actual chance equalities, leaving both mean exposure constraints as inequalities. The unknown arm is fixed with equal prior; purchased runs are fresh physical preparations under it. Both arms execute each impulse before the boundary rule; arm $0$ resets the shifted momentum and arm $1$ continues it. Reset energy is outside this impulse account. Momentum and realized work are latent, all later negative work and signed cancellations are retained, and the available data are wrapped positions, seed and acquired length. Purchase precedes the fresh run; a purchased run's kick may use its actual first window; stopping follows completed runs and allows $\tau=0$. In $\mathcal I_j$, the seed prescribes the whole infinite action schedule, while acquisition and decoding remain adaptive. There is no deterministic run cap or exponential stopping-moment requirement.
+
+Use $H(t)=t\tanh(t/2)$, $q_0(t)=(1+e^t)^{-1}$ and $f_a(s)=q_0(H^{-1}(as/2))$. As in (18.4)–(18.5), let
+
+$$
+\begin{aligned}
+\ell&=H^{-1}(c_js/2),\qquad
+\lambda_j(s)=\frac{c_j}{4(\ell+\sinh\ell)},\\
+t_{d,j}(s)+\sinh t_{d,j}(s)&=\frac{d_j}{4\lambda_j(s)},\qquad
+v_j(s)=\frac{2H(t_{d,j}(s))}{d_j},\\
+C_j(s)&=f_{c,j}(s)+\lambda_j(s)s
+-f_{d,j}(v_j(s))-\lambda_j(s)v_j(s).
+\end{aligned}
+\tag{20.3}
+$$
+
+Here $R_j(s)=R_j(s,s)$ is the exact physical passive two-cap value. For fixed $U>0$, define the nearby solution and envelope by
+
+$$
+\begin{aligned}
+(1-\alpha)u+\alpha v_j(u)&=U,\qquad u=u_j(U,\alpha),\\
+B_j(U,\alpha)&=(1-\alpha)R_j(u)+\alpha f_{d,j}(v_j(u)).
+\end{aligned}
+\tag{20.4}
+$$
+
+The implicit function theorem applies uniformly on a fixed compact positive exposure neighborhood: the derivative in $u$ is $1+O_U(\alpha)$. Choose $\alpha_0>0$ and a uniform row threshold so that every $u$ stays in the smaller interval of Theorem 19.1. All constants below are independent of $j$, $0<\alpha\le\alpha_0$, the reference exposure in that interval, the exact supporting subgradient and the policy or beneficial intervention history. They may depend on $U$ and on the fixed physical and correction parameters. Thresholds, rates and prices lie in fixed compact positive sets; a single choice of the smooth cutoff below suffices for all of them.
+

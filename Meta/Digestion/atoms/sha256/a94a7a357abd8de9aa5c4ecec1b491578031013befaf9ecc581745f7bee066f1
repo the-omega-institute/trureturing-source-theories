@@ -1,0 +1,103 @@
+### 20.5. Price sensitivity and exact cancellation in the converse
+
+At $\mu^*=(\lambda/2,\lambda/2)$, $\lambda=\lambda_j(s)$, the central potential values are
+
+$$
+\phi_{c_j}^{\mu^*}(1/2)=f_{c,j}(s)+\lambda s,
+\qquad
+\phi_{d_j}^{\mu^*}(1/2)=f_{d,j}(v_j(s))+\lambda v_j(s).
+$$
+
+Each partial derivative in $\mu_0,\mu_1$ of the first value is $s$, and of the second is $v_j(s)$. To see this, reflection equates the partial derivatives at symmetric prices. On the symmetric path the value at rate $a$ is
+
+$$
+J_a(\lambda)=q_0(t_a)+\frac{2\lambda}{a}H(t_a),
+\qquad t_a+\sinh t_a=\frac a{4\lambda}.
+$$
+
+Threshold stationarity cancels the $t_a$ derivative, so $J_a'(\lambda)=2H(t_a)/a$. Differentiation on this path is $(\partial_{\mu_0}+\partial_{\mu_1})/2$, proving the assertions. Uniform Taylor expansion, (20.10) and (20.14) yield
+
+$$
+C(\mu)=C_j(s)+(s-v_j(s))[S-\lambda_j(s)]+O_U(w).
+\tag{20.17}
+$$
+
+The linear price term is essential. We neither strengthen $S-\lambda=O_U(A)$ nor assume differentiability of $R_j$ or physical arm-reflection symmetry.
+
+Use the exact first-intervention splice (19.13). At the first proposed nonzero kick, the history $\xi$ contains seed, passive prefix, purchased first window and posterior. Let $N$ count remaining acquired runs including the current one, and let $D_\xi$ be the exact interim passive marker minus the proposed continuation's expected terminal Bayes loss and future running prices. Both omit the already sunk current acquisition price. Then
+
+$$
+r+\mu_0\mathbb E_0(w\tau)+\mu_1\mathbb E_1(w\tau)
+\ge R_j(s)+sS
+-\mathbb E_{\mathrm{mix}}[\mathbf1_{\{\text{first intervention},D_\xi>0\}}D_\xi].
+\tag{20.18}
+$$
+
+The inherited conditional physical arguments (18.18)–(18.20), recalled in (19.14)–(19.15), give on $D_\xi>0$
+
+$$
+\begin{aligned}
+\mathbb E_\xi(wN)&\le K_*,\qquad
+r_\xi:=\mathbb P_\xi(W>0)\ge r_*>0,\\
+\mathbb P_\xi(Q>H_0)&\le r_\xi+e^{-H_0/8}+\delta_j\mathbb E_\xi N,
+\qquad Q=\sum x_i^2,\\
+\delta_j&=16e^{-g(\mathfrak s_j-K_j)/2},\qquad
+\mathfrak s_j=j[L^{2j+3}+L^{-2j-3}].
+\end{aligned}
+\tag{20.19}
+$$
+
+These bounds concern the original conditional physical law. For the positive lower bound, condition on a finite transcript and the arm: latent momentum has a normalized product tilt of standard Gaussians, with factors $1+O(A)$ and reciprocal product moment at most $e^{CwN}$. The fixed first-window marginal cancels. Under the reference product, $W$ is $N(Q,4Q)$ and $Q>0$, so its positive-work probability is at least $1/2$. Cauchy–Schwarz and then Jensen with the finite-mean bound give $r_*>0$. This does not assert a Gaussian law for actual stopped work. The charge-tail coupling changes only first-window dependence and retains the normalized physical second-window kernel. Its mismatch probability is at most $\delta_j\mathbb E_\xi N$; on matched paths momenta, actions and all signed work terms coincide. A nonnegative auxiliary work martingale, truncation and Fatou prove the tail bound even when auxiliary paths do not stop. No exponential stopping moment is required.
+
+Apply (20.9) to the actual controlled posterior. Since $c_j\le F_j(x^2)\le d_j$ and $F_j(x^2)-c_j\le Kx^2$,
+
+$$
+\begin{aligned}
+wk(p)+\mathbb E\Delta\phi_{d_j}^\mu&\ge-K_Uw^2,\\
+wk(p)+\mathbb E\Delta\phi_{c_j}^\mu&\ge-K_Uw(w+x^2).
+\end{aligned}
+\tag{20.20}
+$$
+
+Switch from $\phi_{c_j}^\mu$ to $\phi_{d_j}^\mu$ just before the first proposed charge that would make $Q$ exceed $H_0$. There is at most one switch, with loss at most $C(\mu)$ on $\{Q>H_0\}$; charge assigned to the $c_j$ potential is at most $H_0$ pathwise. Summing through the actual remaining stop accumulates at most $K_U[w\mathbb E_\xi(wN)+wH_0]$ in defects. The sunk current price is $O_U(w)$, and (20.15) costs $O_U(w)$. Bounded potentials and finite means justify all truncation limits. Equations (20.19)–(20.20) imply
+
+$$
+D_\xi\le C(\mu)r_\xi
++K_U[w+wH_0+e^{-H_0/8}+\delta_j/w].
+\tag{20.21}
+$$
+
+Choose $H_0=16\log(1/A)\ge1$. Then $e^{-H_0/8}=w$ and $\delta_j/w=o(A^m)$ for every fixed $m>0$. With $r_\xi\ge r_*$,
+
+$$
+D_\xi\le[C(\mu)+K_UwL_A]r_\xi.
+$$
+
+Before this unique intervention all work is zero. Thus the average of $r_\xi$ over its beneficial histories is at most $[\mathbb P_0(W>0)+\mathbb P_1(W>0)]/2\le\alpha$, with every later signed cancellation included in final $W$. Insert this bound in (20.18), then use both separate mean caps and $\mu_h\ge0$:
+
+$$
+r\ge R_j(s)+(s-U)S-\alpha C(\mu)-K_U\alpha wL_A.
+\tag{20.22}
+$$
+
+Take $s=u$ from (20.4). Its exact exposure identity gives $u-U=\alpha[u-v_j(u)]$. Keeping the linear term of (20.17) produces the exact cancellation
+
+$$
+(u-U)S-\alpha(u-v_j(u))(S-\lambda_j(u))
+=\alpha(u-v_j(u))\lambda_j(u).
+\tag{20.23}
+$$
+
+Substitute (20.3) into (20.22):
+
+$$
+\begin{aligned}
+r&\ge R_j(u)-\alpha f_{c,j}(u)
++\alpha f_{d,j}(v_j(u))-K_U\alpha wL_A\\
+&\ge B_j(U,\alpha)-K_U\alpha wL_A.
+\end{aligned}
+\tag{20.24}
+$$
+
+Only in the final line do we use $|R_j(u)-f_{c,j}(u)|\le K_Uw$, already multiplied by $\alpha$. No unmultiplied passive-baseline error enters, even for arbitrarily small positive $\alpha\ll w$. This is the lower half of Theorem 20.1 for every class.
+

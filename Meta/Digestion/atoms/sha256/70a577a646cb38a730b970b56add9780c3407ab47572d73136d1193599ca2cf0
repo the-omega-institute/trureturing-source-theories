@@ -1,0 +1,56 @@
+### 20.2. Signed posterior moments and boundary-valid curvature comparison
+
+We first prove the sharper verification input used in the converse. Let $X$ be the exact observable one-run log-likelihood increment from the normalized wrapped density (15.7), at the actual chosen action. The strong conditional moment input (8.3), conditional on the past and the current first window, is
+
+$$
+\begin{aligned}
+|X|&\le K A,\\
+\mathbb E_hX&=(2h-1)wF_j(x^2)/2+O(w^2),\\
+\mathbb E_hX^2&=wF_j(x^2)+O(w^2),\\
+\mathbb E_hX^3&=O(w^2),\qquad
+\mathbb E_h|X|^4=O(w^2).
+\end{aligned}
+\tag{20.7}
+$$
+
+These retain the exact finite rates. The cubic cancellation comes from the exact-tie square-lattice Fourier shells, as in the discussion after (19.3). It is a signed third-moment assertion; replacing it with the absolute cubic estimate $O(wA)$ loses the improvement.
+
+At interim posterior $p$, let $D=\operatorname{logistic}(\operatorname{logit}p+X)-p$ and $z(p)=p^2(1-p)^2$. The first window has a common law and adds no likelihood. Exact posterior martingality and Taylor expansion of the logistic function, whose fixed-order derivatives are uniformly bounded, give
+
+$$
+\begin{aligned}
+\mathbb E_{\mathrm{mix}}D&=0,\qquad |D|\le KA,\\
+\mathbb E_{\mathrm{mix}}D^2&=z(p)wF_j(x^2)+O(w^2),\\
+\mathbb E_{\mathrm{mix}}D^3&=O(w^2),\qquad
+\mathbb E_{\mathrm{mix}}D^4=O(w^2).
+\end{aligned}
+\tag{20.8}
+$$
+
+For example, $D^2=z(p)X^2+p(1-p)\operatorname{logistic}''(\operatorname{logit}p)X^3+O(X^4)$ and $D^3=p^3(1-p)^3X^3+O(X^4)$. First apply (20.7) under each arm and then average with the true interim posterior weights. Endpoint values follow by continuity; all error bounds are uniform in $p$ and the interim history.
+
+Suppose $k(p)>0$ is affine and uniformly bounded above and below. Let $\phi$ be a concave $C^1$ stopping potential with absolutely continuous derivative, equal to $g_0(p)=\min(p,1-p)$ outside its compact continuation interval, and satisfying $\phi''=-2k/(az)$ inside. Choose a fixed smooth cutoff $0\le\chi\le1$, equal to one on all continuation intervals considered here and supported in $(0,1)$. Set
+
+$$
+G(p)=16+\chi(p)[1/z(p)-16],\qquad G(0)=G(1)=16,
+\qquad V''(p)=-2k(p)G(p)/a.
+$$
+
+The function $G$ is smooth and bounded, $G\ge0$, and $zG\le1$. The residual $\phi-V$ is convex: its almost-everywhere second derivative is zero in continuation and nonnegative outside. Smooth fit excludes derivative atoms. Jensen's inequality therefore gives the exact comparison
+
+$$
+\mathbb E_{\mathrm{mix}}[\phi(p+D)-\phi(p)]
+\ge\mathbb E_{\mathrm{mix}}[V(p+D)-V(p)].
+$$
+
+Taylor-expand the smooth $V$ through degree three. Its fourth derivative is uniformly bounded. Equation (20.8) yields
+
+$$
+\mathbb E_{\mathrm{mix}}\Delta\phi
+\ge-\frac{k(p)}aG(p)z(p)wF_j(x^2)-Kw^2
+\ge-\frac{k(p)}a wF_j(x^2)-Kw^2.
+\tag{20.9}
+$$
+
+This holds through crossings of either free boundary. It neither smooths the physical stopping rule nor assumes any boundary-occupation estimate.
+

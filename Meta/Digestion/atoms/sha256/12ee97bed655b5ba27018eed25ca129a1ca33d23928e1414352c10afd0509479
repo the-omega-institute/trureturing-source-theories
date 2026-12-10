@@ -1,0 +1,4 @@
+## 20. Exact-price cancellation and a microscopic no-feedback window
+
+This section continues [§19 at Theory pin `5dda60f4b1f048bcf32158c1260d9bce641bd496`](https://github.com/the-omega-institute/trureturing-source-theories/blob/5dda60f4b1f048bcf32158c1260d9bce641bd496/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md#19-smooth-fit-passive-calibration-and-the-larger-quadratic-window). The estimates (19.1)–(19.2), exact duality (19.10), and exact passive splice (19.13) remain inputs. We sharpen the common exact-passive envelope and both feedback gaps from $O_U(\alpha A_j)$ to $O_U(\alpha A_j^2[1+\log(1/A_j)])$. This resolves the feedback part of the residual in (19.22) when $A_j^2\log(1/A_j)=o(\alpha_j)$, including $\alpha_j\sim kA_j$ for fixed $k>0$. A common passive secant remains explicit; the argument does not identify its quadratic limit. Existing manuscript bytes and earlier statements are left unchanged.
+

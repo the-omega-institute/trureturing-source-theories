@@ -1,0 +1,32 @@
+### 20.4. The exact passive priced marker to order $w$
+
+Let $V_\mu(p)$ be the exact physical passive Lagrange value at prior $p$, over rules of finite mean under each arm, with per-run posterior price $wk(p)$. Its prior-$p$ objective is the terminal Bayes loss plus $2(1-p)\mu_0\mathbb E_0(w\tau)+2p\mu_1\mathbb E_1(w\tau)$. In particular,
+
+$$
+V_\mu(1/2)=R_j(s)+sS.
+$$
+
+For an already purchased first window $t$, omit its sunk price and put $e_\mu(p,t)=\mathbb E_{\mathrm{passive}}[V_\mu(p'_0)\mid p,Y_1=t]$. We claim
+
+$$
+|V_\mu(p)-\phi_{c_j}^\mu(p)|\le K_Uw,
+\qquad
+|e_\mu(p,t)-\phi_{c_j}^\mu(p)|\le K_Uw
+\tag{20.15}
+$$
+
+uniformly in $p,t$ and all the exact prices in (20.10).
+
+For the lower bound, sum (20.9) for $x=0$ through the rule truncated at $n$. Terminal $g_0$ dominates $\phi_{c_j}^\mu$. Bounded potentials and finite means justify passage to the actual stop. Near-minimizers may be restricted to total priced cost at most $g_0(p)+\varepsilon\le1$, since immediate stopping is admissible. Nonnegative terminal risk and $k\ge k_{\min}>0$ then give $\mathbb E_{\mathrm{mix}}(w\tau)\le1/k_{\min}$. The accumulated defect $Kw^2\mathbb E_{\mathrm{mix}}\tau$ is $O_U(w)$. No restriction is imposed on other admissible policies.
+
+For the upper bound, stop the actual passive posterior upon exit from $(l_{c_j},r_{c_j})$, immediately if already outside. Extend the continuation formula smoothly to a fixed compact neighborhood of this interval. Before exit, (20.8) and the exact continuation curvature imply
+
+$$
+wk(p)+\mathbb E_{\mathrm{mix}}\Delta\phi_{\mathrm{ext}}=O_U(w^2).
+\tag{20.16}
+$$
+
+This physical exit has $\mathbb E_h\tau\le K_U/w$ separately for both arms. Indeed, the signed log-likelihood drift is $c_jw/2+O(w^2)>0$, and the stopped signed log odds are bounded above by a fixed threshold span plus $K_XA$. Truncated Wald summation bounds $\mathbb E_h(\tau\wedge n)$ uniformly and then gives the finite mean. Its posterior overshoot is at most $K_UA$; smooth fit gives $|g_0(p_\tau)-\phi_{\mathrm{ext}}(p_\tau)|\le K_UA^2$. Summing (20.16) proves the upper bound, uniformly even when the start approaches a boundary.
+
+Finally, the derivative of $\phi_{c_j}^\mu$ is uniformly Lipschitz. Conditional on the purchased first window, $\mathbb E(p'_0-p)=0$ and $\mathbb E(p'_0-p)^2=O(w)$. Thus $\mathbb E\phi_{c_j}^\mu(p'_0)=\phi_{c_j}^\mu(p)+O_U(w)$, proving the interim assertion in (20.15). No equilibrium excess distribution, renewal limit or differentiability of a physical overshoot law has been assumed.
+
