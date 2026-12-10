@@ -1845,3 +1845,455 @@ The accompanying research replay output reports complete sector dimensions and t
 The supplied proof also records a limited read-only Lean overlap check at main-repository revision `daf04fa13a62a9074156964c869efd5ed44e1406`: `ReferencePetzChannel.lean`, `PetzCoreTraceStability.lean` and `SupportAwareRelativeEntropy.lean` provide nearby finite channel or trace-log ingredients, not a formal verification of this physical triangular theorem. That prior inspection is not an exhaustive non-overlap certificate. This section claims no Lean formalization, freezing, official acceptance, optimal error rate, fixed-coherence limit, theorem for two arbitrary coherent labels, or enlarged cutoff window. Exact finite-copy binary ROC equivalence across signs remains the uncut statement of Theorem 87.1 and Corollary 89.2; the cut statements use (90.21), not an asserted exact cut symmetry.
 
 ## 追加锚（本行以下为增补区）
+
+## 91. Two coherent returns with an exact-center supercritical compound loss
+
+This section continues §90 at Theory revision `7d5db07d93915abc55faa0bcd920ad5dcbac8893`. It treats a specified nonbracketing geometry in which **both** actual ordinary Petz returns have nonzero transverse angles of the same order. It supplies a strict physical incompatibility with a two-score Gaussian crossing throughout $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, including exact physical entropy calibration. The diagonal-first-return hypothesis of Theorem 90.1 does not cover this family. The preceding volume's §§23–26 already give the angular geometric-mean coefficient and a strict converse at the critical scale; those results and all existing manuscript bytes are retained.
+
+The geometric-mean testing comparison is attributed to [Mosonyi–Szilágyi–Weiner, §IV.A, (IV.95)–(IV.97) and Lemma IV.1](https://arxiv.org/html/2011.04645v2#S4.SS1), and its weighted Kubo–Ando framework to [Frenkel–Mosonyi–Vrana–Weiner, arXiv:2503.13379v5, §§II, IV–V](https://arxiv.org/html/2503.13379v5). The mean and its abstract composite-testing use are not new claims here. The result below applies them to exactly calibrated, moving, two-coherent preparations in the original connected collar and on the original four-dimensional observed carrier. In particular the original null $\rho$ is preserved; no doubled or symmetrized null is substituted.
+
+### 91.1. Literal physical preparations and a positive angular defect
+
+Keep the reference and inverse branch of Proposition 2.1 of the [preceding volume](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md): inverse temperature one, a real zero-onsite connected Jacobi half-line with positive hopping $t$ except for $0<s<t$ on $(4,5)$, erasure of site $1$, observation on sites $1,2$, and four onsite plus first-two-bond preparation coordinates $W$. Write $E$ for retained inclusion, $O$ for observed inclusion, and
+
+$$
+\begin{aligned}
+D_0&=f(H_0),& C_W&=f(H_0+W),& B_0&=E^*D_0E,\\
+A_0&=g(D_0)E\,g(B_0)^{-1},&
+R_W&=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+f(x)&=(1+e^x)^{-1},&g(x)&=\sqrt{x(1-x)},&
+\mathcal F(W)&=(O^*C_WO,O^*R_WO).
+\end{aligned}
+\tag{91.1}
+$$
+
+Here $W$ is understood as its collar-supported embedding. The same reference and retained space occur for both labels. Proposition 2.1 identifies (91.1) with the ordinary normal half-line Petz return, and gives the local analytic inverse of $\mathcal F$. Its finite fermionic formula retains the attribution to [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7). Work in one compact faithful neighborhood strictly inside this positive-bond inverse chart.
+
+Choose $p<1/2$ sufficiently near, and distinct from, the reference symmetric-orbital occupation. Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad\beta=(1-p)^2,
+\quad\delta=\beta-\alpha>0,\\
+\xi=\log(\beta/\alpha),\quad\theta=\log(p/(1-p)),
+\quad\ell(y)=(1+e^{-y})^{-1}.
+\end{gathered}
+$$
+
+Order the orbitals as $(H,L)=(u_-,u_+)$. Use the explicit Fock basis vacuum, $a_-^*|0\rangle$, $a_+^*|0\rangle$, $a_-^*a_+^*|0\rangle$, rather than assigning occupation digits from two different orbital orders. Then
+
+$$
+K=\operatorname{diag}(1-p,p),\qquad
+\rho=\rho_K=\operatorname{diag}(V,\beta,\alpha,V).
+\tag{91.2}
+$$
+
+This is the fixed basis reordering of the original $\operatorname{diag}(V,\alpha,\beta,V)$, not a change of null state. All operators and effects use that same reordering.
+
+Choose sufficiently small fixed $a,b>0$, with $a<\xi$, so that both diagonal target pairs lie in the chart and
+
+$$
+I_1(a)=\log(1-p+pe^a)-pa
+=I_2(b)=\log\!\bigl(1+2V(\cosh b-1)\bigr)=I>0.
+\tag{91.3}
+$$
+
+For spectral occupation pairs in $(H,L)$ order set
+
+$$
+q_1(t)=(1-p,\ell(\theta+t)),\qquad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)).
+$$
+
+If $q=(q_H,q_L)$, write
+
+$$
+s_0=(1-q_H)(1-q_L),\quad s_2=q_Hq_L,\quad
+B=q_H(1-q_L),\quad A=q_L(1-q_H).
+$$
+
+The middle log gaps of the two families are respectively $g_1(t)=\xi-t$ and $g_2(t)=\xi$. Define constants at the fixed limiting tilts by
+
+$$
+\begin{aligned}
+u_1&=(\xi-a)/2,&u_2&=\xi/2,&H&=(u_1+u_2)/2,\\
+w&=\frac{\sinh u_2}{\sinh u_1+\sinh u_2},&
+w_0&=\frac{u_2}{u_1+u_2},&P&=4H(w-w_0),\\
+Q&=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H,\\
+c&=3+\frac{2|Q|}{P},&\kappa&=\delta(Pc+Q).
+\end{aligned}
+\tag{91.4}
+$$
+
+Both $P$ and $\kappa$ are strictly positive. Indeed $u_2>u_1>0$ and $\sinh(u)/u$ strictly increases, so $w>w_0$. Also $Pc+Q=3P+2|Q|+Q\ge3P+|Q|>0$. The possibly large constant $c$ is fixed before taking the copy limit.
+
+**Theorem 91.1 (Two physical coherent returns with exact entropy calibration).** Let $h_m\to0$ and $v_{j,m}\to0$. There are unique nearby positive tilts $t_{1,m}\to a$, $t_{2,m}\to b$ such that the actual preparations
+
+$$
+\begin{aligned}
+\phi_{1,m}&=-ch_m,&\phi_{2,m}&=-(c-1)h_m,\\
+L_{j,m}&=\operatorname{Rot}(\phi_{j,m})
+               \operatorname{diag}q_j(t_{j,m})
+               \operatorname{Rot}(\phi_{j,m})^{\mathsf T},\\
+W_{j,m}&=\mathcal F^{-1}(K,L_{j,m}),&
+\tau_{j,m}&=\rho_{L_{j,m}}
+\end{aligned}
+\tag{91.5}
+$$
+
+have common uncut Gibbs null $\rho$, ordinary Petz alternatives $\tau_{j,m}$, and exact centers $D_{j,m}=D(\rho\Vert\tau_{j,m})=I+v_{j,m}$. For the unnormalized midpoint mean $G_m=\tau_{1,m}\#\tau_{2,m}$,
+
+$$
+J_m:=\frac{D_{1,m}+D_{2,m}}2-D(\rho\Vert G_m)
+=\kappa h_m^2(1+o(1)).
+\tag{91.6}
+$$
+
+For all sufficiently small nonzero $h_m$, both alternatives fail to commute with $\rho$ and with one another. Both null-to-return angles are nonzero fixed multiples of $h_m$. The physical-site hopping expectations have nonzero limits, and all pre-deletion bonds are positive.
+
+*Proof.* The actual quasi-free density of any two-mode symbol is
+
+$$
+\rho_L=\det(I-L)\ \oplus\ [L-\det(L)I_2]\ \oplus\ \det L.
+\tag{91.7}
+$$
+
+Thus each density in (91.5) is $s_{0,j}\oplus M_j\oplus s_{2,j}$ with
+$M_j=\operatorname{Rot}(\phi_j)\operatorname{diag}(B_j,A_j)\operatorname{Rot}(\phi_j)^{\mathsf T}$. It has trace one, and no scalar sector is omitted. Since $t_j\to(a,b)$ and $h\to0$, both targets eventually lie in the same compact chart. Applying its inverse realizes the prescribed pair of Gibbs and returned symbols with one actual initial Hamiltonian per label; prescribing $L_j$ does not change the recovery map.
+
+Rotation invariance of the eigenvalues and scalar sectors gives the exact full-density entropies
+
+$$
+\begin{aligned}
+E_1(t,h)&=I_1(t)+\delta(\xi-t)\sin^2(ch),\\
+E_2(t,h)&=I_2(t)+\delta\xi\sin^2((c-1)h).
+\end{aligned}
+\tag{91.8}
+$$
+
+The log expectation changes by $-\delta g_j\sin^2\phi_j$. Both $I_j'$ are positive at $a,b$, and $\partial_tE_1=I_1'(t)-\delta\sin^2(ch)$ stays positive nearby. The implicit function theorem gives the exact equations $E_j(t_{j,m},h_m)=I+v_{j,m}$ and displacement
+
+$$
+\max_j|t_{j,m}-t_{j,*}|=O(h_m^2+\max_j|v_{j,m}|),
+\qquad(t_{1,*},t_{2,*})=(a,b).
+\tag{91.9}
+$$
+
+These equations, not a finite Taylor compensation, define the preparations.
+
+For completeness the coefficient in (91.6) is the coefficient already derived in preceding-volume §25. Scalar logs of $G$ average exactly, and $\det(M_1\#M_2)=\sqrt{\det M_1\det M_2}$, so the middle log defect is traceless and
+
+$$
+J=\operatorname{Tr}\rho\!\left(\log G-rac{\log\tau_1+\log\tau_2}{2}\right)
+=\delta\left(\log(M_1\#M_2)-\frac{\log M_1+\log M_2}{2}\right)_{HH}.
+$$
+
+Divide $M_j$ by $\sqrt{\det M_j}$. For determinant-one positive $2\times2$ matrices $X,Y$, Cayley–Hamilton gives
+
+$$
+X\#Y=\frac{X+Y}{\sqrt{\det(X+Y)}}.
+\tag{91.10}
+$$
+
+Indeed for $C=X^{-1/2}YX^{-1/2}$, $\det C=1$ and $C^{1/2}=(I+C)/\sqrt{2+\operatorname{Tr}C}$. The removed scalar factors cancel in the log defect.
+
+Rotate the first high orbital to zero; put $\omega=\phi_2-\phi_1$ and $\zeta=-\phi_1$. The traceless vectors of the determinant-one summands have lengths $\sinh u_1,\sinh u_2$ and doubled angles $0,2\omega$. Their sum has doubled angle $2w\omega+O(\omega^3)$. Its determinant-normalized mean has positive log eigenvalue
+
+$$
+H-2w(1-w)\sinh H\cosh H\,\omega^2+O(\omega^4).
+$$
+
+Taking its high-null expectation and subtracting $[u_1\cos(2\zeta)+u_2\cos(2\zeta-2\omega)]/2$ gives
+
+$$
+P\zeta\omega+Q\omega^2+O((|\zeta|+|\omega|)^4).
+\tag{91.11}
+$$
+
+The pure $\zeta^2$ term cancels. Analyticity and simultaneous angle reversal give the uniform fourth-order remainder near the positive limiting gaps. In (91.5), $\zeta=ch$, $\omega=h$, hence
+
+$$
+J_m=\kappa h_m^2+
+O\!\left(h_m^4+\max_j|t_{j,m}-t_{j,*}|h_m^2\right),
+$$
+
+which proves (91.6). The null angle zero lies outside the interval between the two leading returned angles. This nonbracketing position and the unequal positive gaps produce the positive sign; no such sign is asserted for every geometry.
+
+The operator norms of the commutators are
+
+$$
+\begin{aligned}
+\|[\tau_1,\tau_2]\|&=	frac12(B_1-A_1)(B_2-A_2)|\sin(2h)|,\\
+\|[\rho,\tau_j]\|&=	frac12\delta(B_j-A_j)|\sin(2\phi_j)|.
+\end{aligned}
+\tag{91.12}
+$$
+
+Their leading coefficients are nonzero. The limiting orbital gaps are nonzero, so the site hopping covariances in the original two sites are nonzero. Gauge-invariant product states have zero such hopping expectation. Positive bonds and faithfulness persist inside the fixed inverse neighborhood. $\square$
+
+### 91.2. Separate budgets and a converse for all collective effects
+
+For positive definite $r,S$ with $\operatorname{Tr}r=1$, use $D(r\Vert S)=\operatorname{Tr}r(\log r-\log S)$ even when $S$ has trace below one. Set $V(r,S)=\operatorname{Tr}r(\log r-\log S-D(r\Vert S)I)^2$. No normalization of $G_m$ is made.
+
+**Lemma 91.2 (Weighted comparison and finite-row spectral converse).** Suppose $0\le T\le I$ on the full $4^m$-dimensional carrier and
+
+$$
+\operatorname{Tr}T\tau_{j,m}^{\otimes m}\le e^{-R_j},\qquad j=1,2.
+\tag{91.13}
+$$
+
+Then $\operatorname{Tr}TG_m^{\otimes m}\le e^{-\bar R}$, where $\bar R=(R_1+R_2)/2$. If $V_*$ bounds $V(\rho,G_m)$ and $d=\bar R-mD(\rho\Vert G_m)>0$, every such effect has rejection $\alpha=\operatorname{Tr}\rho^{\otimes m}(I-T)$ satisfying
+
+$$
+\alpha\ge
+\left[\sqrt{\left(1-\frac{4mV_*}{d^2}\right)_+}-e^{-d/4}\right]_+^2.
+\tag{91.14}
+$$
+
+At every fixed $0<\varepsilon<1$, the necessary halfspace for $\alpha\le\varepsilon$ is
+
+$$
+\bar R\le mD(\rho\Vert G_m)
++\sqrt{mV(\rho,G_m)}\,q_\varepsilon
++O_\varepsilon(\log(m+1)),\qquad q_\varepsilon=\Phi^{-1}(\varepsilon).
+\tag{91.15}
+$$
+
+*Proof.* The literature-attested weighted mean $A\#_\lambda B=A^{1/2}(A^{-1/2}BA^{-1/2})^\lambda A^{1/2}$ is tensor multiplicative, positively homogeneous with weights $(1-\lambda,\lambda)$ and bounded by $(1-\lambda)A+\lambda B$. Consequently the two original inequalities imply, for every $0\le\lambda\le1$,
+
+$$
+\operatorname{Tr}T(\tau_{1,m}\#_\lambda\tau_{2,m})^{\otimes m}
+\le e^{-[(1-\lambda)R_1+\lambda R_2]}.
+\tag{91.16}
+$$
+
+Apply the arithmetic bound to $e^{R_1}\tau_1^{\otimes m}$ and $e^{R_2}\tau_2^{\otimes m}$; taking its trace against $T$ gives at most one. The case $\lambda=1/2$ is the claimed midpoint cost. This retains the separate exponential weights exactly. It neither restricts $T$ to commute with a state nor replaces the physical budgets by a single assumed mixture constraint.
+
+Let $(r_a,|a\rangle)$ and $(s_b,|b\rangle)$ be spectral pairs of $r,S$. The masses $r_a|\langle a,b\rangle|^2$ form a probability law on $\log(r_a/s_b)$ even if $\operatorname{Tr}S<1$. Its mean and variance are exactly $D(r\Vert S)$ and $V(r,S)$, by expanding both moments. Under tensor powers its variable $L_m$ is an independent sum within each row.
+
+If $\operatorname{Tr}S^{\otimes m}T\le e^{-R}$, split each overlap on $\{L_m\le R-g\}$ into its $I-T$ and $T$ parts. The weighted $\ell^2$ triangle inequality, $(I-T)^2\le I-T$, $T^2\le T$, and $r_a\le e^{R-g}s_b$ there give
+
+$$
+\sqrt{\Pr\{L_m\le R-g\}}
+\le\sqrt{\operatorname{Tr}r^{\otimes m}(I-T)}+e^{-g/2}.
+\tag{91.17}
+$$
+
+Using $r=\rho$, $S=G_m$, $R=\bar R$, $g=d/2$ and Chebyshev proves (91.14). Uniform faithfulness bounds all log-eigenvalue ratios and third centered moments. The variance has the positive limit computed below. Berry–Esseen in (91.17), with $g=2\log(m+1)$, and inversion near the fixed interior Gaussian quantile prove (91.15). $\square$
+
+**Theorem 91.3 (Exact-center risk one under the original common cutoff).** Suppose
+
+$$
+h_m\to0,\qquad \sqrt m\,h_m^2\to\infty.
+\tag{91.18}
+$$
+
+For any bounded threshold displacements $x_{1,m},x_{2,m}$, the infimum rejection under (91.13) with $R_j=mD_{j,m}+\sqrt m\,x_{j,m}$ tends to one. This infimum is over every collective effect. Each binary optimum at its own threshold, in contrast, tends to $\Phi(x_j/\sigma_j)$ whenever $x_{j,m}\to x_j$, where
+
+$$
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix},\qquad
+\sigma_1=a\sqrt V,\quad\sigma_2=b\sqrt{2V},\qquad
+\sigma_G^2=\frac{\Sigma_{11}+2\Sigma_{12}+\Sigma_{22}}4>0.
+\tag{91.19}
+$$
+
+Delete exactly the same bond $(N_m,N_m+1)$ in the reference and both actual input Hamiltonians (91.5), and form ordinary Petz from that cut reference and its actual retained compression. Let $\widehat\rho_{k,m}$ be both actual cut Gibbs nulls and $\widehat\tau_{j,m}$ both actual cut returns. If the original uniform cutoff error satisfies
+
+$$
+B_m=B_{\mathrm{cut},m}=o(m^{-1/2}),
+\tag{91.20}
+$$
+
+the same risk-one conclusion holds for
+
+$$
+\widehat\pi_m(R_1,R_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}T\widehat\tau_{j,m}^{\otimes m}\le e^{-R_j},\ j=1,2}}
+\max_{k=1,2}\operatorname{Tr}\widehat\rho_{k,m}^{\otimes m}(I-T).
+\tag{91.21}
+$$
+
+It also holds with each threshold centered at any selected exact cut entropy $U_{kj,m}=D(\widehat\rho_{k,m}\Vert\widehat\tau_{j,m})$, including $U_{jj,m}$ and $\min_kU_{kj,m}$. Every actual cut null separately has rejection tending to one uniformly over feasible effects.
+
+*Proof.* In the uncut problem the exact deficit in Lemma 91.2 is
+
+$$
+d=mJ_m+\frac{\sqrt m}{2}(x_{1,m}+x_{2,m}).
+\tag{91.22}
+$$
+
+By (91.6) and (91.18), $d/\sqrt m\to\infty$, so (91.14) forces rejection to one, uniformly on bounded displacement sets. The zero effect is feasible, giving the matching upper bound one. In particular the acceptance is at most $O((mh_m^4)^{-1})+2e^{-c_0mh_m^2}$ for a fixed $c_0>0$ on these sets.
+
+At zero angle the centered eigenvalue scores are $-a(X_+-p)$ and $-b(X_++X_--1)$ under the independent original orbital occupations. This gives (91.19), and continuity yields $V(\rho,G_m)\to\sigma_G^2$ and $V(\rho,\tau_{j,m})\to\sigma_j^2$.
+
+The binary direct construction is the one of [Ke Li, §3.2 and Theorem 5](https://arxiv.org/abs/1208.1400v3), already used in preceding-volume §12. Explicitly, for the tensor null eigenpairs $(r_a,|a\rangle)$ put $P_a=\mathbf1\{S^{\otimes m}\le r_ae^{-R}\}$ and let $T$ project onto the span of $P_a|a\rangle$. Ordering $r_a$ increasingly makes the ranges nested. Gram–Schmidt adds at most one vector of $S^{\otimes m}$ expectation $r_ae^{-R}$ for each $a$, so the total cost is at most $e^{-R}$. Since the span contains each $P_a|a\rangle$, rejection is at most $\Pr\{L_m<R\}$. Together with (91.17) and uniform Berry–Esseen this gives the rowwise binary limit and
+
+$$
+H_{j,\mathrm{bin},m}(\varepsilon)
+=mD_{j,m}+\sqrt m\,\sigma_jq_\varepsilon+o(\sqrt m).
+\tag{91.23}
+$$
+
+For cutting, the uniform estimates of preceding-volume §§5,13 and Theorem 87.5 give one-copy density errors $O(B_m)$ on our compact chart, with $B_m\le C_0e^{-c_0(N_m-4)}$. The cut matrices are the actual outputs of (91.1) with its cut reference factors. Define at their exact values
+
+$$
+\widehat G_m=\widehat\tau_{1,m}\#\widehat\tau_{2,m},\qquad
+\widehat J_{k,m}=rac{U_{k1,m}+U_{k2,m}}2
+-D(\widehat\rho_{k,m}\Vert\widehat G_m).
+\tag{91.24}
+$$
+
+Faithful log and mean calculus is locally Lipschitz, so uniformly in $k,j$,
+
+$$
+\begin{aligned}
+U_{kj,m}&=D_{j,m}+O(B_m),\\
+D(\widehat\rho_{k,m}\Vert\widehat G_m)&=D(\rho\Vert G_m)+O(B_m),\\
+\widehat J_{k,m}&=J_m+O(B_m)=\kappa h_m^2(1+o(1)).
+\end{aligned}
+\tag{91.25}
+$$
+
+The last equality uses $B_m/h_m^2=(\sqrt m B_m)/(\sqrt m h_m^2)\to0$. Apply the weighted comparison and spectral converse directly to these actual cut matrices, once for each actual null. Its deficit is (91.22) plus $O(mB_m)=o(\sqrt m)$. The variances stay bounded and tend to (91.19). This proves the stated conclusion for both actual nulls and for all listed exact cut centers. A necessary cut halfspace at worst rejection at most $\varepsilon$ is, for each $k$,
+
+$$
+\bar R\le mD(\widehat\rho_{k,m}\Vert\widehat G_m)
++\sqrt{mV(\widehat\rho_{k,m},\widehat G_m)}\,q_\varepsilon
++O_\varepsilon(\log(m+1)).
+\tag{91.26}
+$$
+
+For the binary achievable coefficient, positivity and the density errors imply the one-copy orders $e^{-CB_m}\tau_{j,m}\le\widehat\tau_{j,m}\le e^{CB_m}\tau_{j,m}$. Tensoring gives threshold shifts $CmB_m=o(\sqrt m)$. Each cut null has relative entropy $D(\widehat\rho_{k,m}\Vert\rho)=O(B_m^2)$: its linear variation vanishes on trace-one perturbations. Tensorization and Pinsker bound the risk change for every effect, for each $k$, by $C\sqrt m B_m=o(1)$. Bracketing the target level by $\varepsilon\pm\eta$ and then $\eta\downarrow0$ gives
+
+$$
+\widehat H_{j,\mathrm{bin},m}(\varepsilon)
+=mD_{j,m}+\sqrt m\,\sigma_jq_\varepsilon+o(\sqrt m),
+\tag{91.27}
+$$
+
+where the binary problem retains both actual cut nulls and only alternative $j$. Any listed exact cut center can replace $D_{j,m}$ here. This argument uses $\sqrt m B_m=o(1)$, not $mB_m=o(1)$. Neither equal cut nulls nor exact cut Schur symmetry is assumed. Also $B_m=o(|h_m|)$ under (91.18)–(91.20), so all order-$h_m$ commutators in (91.12) survive cutting, for either actual null. Nonproductness and positive pre-deletion bonds persist. $\square$
+
+For exact zero displacements, each marginal risk tends to $1/2$. A putative two-score Gaussian union law with covariance (91.19) would give $3/4-\arcsin(1/\sqrt2)/(2\pi)=5/8$; the actual compound risk tends to one. This is an existence obstruction for the specified nonbracketing family, not a claim about all two-coherent or bracketing families.
+
+### 91.3. An actual occupation PVM and the order of the exponent loss
+
+Let $\widehat H_{\mathrm{comp},m}(\varepsilon)=\sup\{R:\widehat\pi_m(R,R)\le\varepsilon\}$, and use the analogous one-alternative definition in (91.27).
+
+**Proposition 91.4 (A feasible physical PVM and loss of order $mh_m^2$).** Measure the occupations of the fixed physical orbitals $u_-,u_+$ on each actual observed copy. Let $P_{k,m}(w)=(\widehat\rho_{k,m})_{ww}$, $Q_{j,m}(w)=(\widehat\tau_{j,m})_{ww}$ on all four outcomes of (91.7), and put
+
+$$
+\mu_{kj,m}=D(P_{k,m}\Vert Q_{j,m}),\qquad
+\mu_{*,m}=\min_{k,j}\mu_{kj,m}.
+$$
+
+For a common variance bound $V_{\mathrm{diag}}$ on the four classical scores, the single diagonal projection accepting on
+
+$$
+\bigcup_{k=1,2}\ \bigcap_{j=1,2}
+\left\{\sum_{\nu=1}^m\log\frac{P_{k,m}(w_\nu)}{Q_{j,m}(w_\nu)}
+\ge R+\log2\right\}
+\tag{91.28}
+$$
+
+has both actual quantum alternative costs at most $e^{-R}$, and worst actual null rejection at most $\varepsilon$ at
+
+$$
+R=m\mu_{*,m}-\sqrt{2mV_{\mathrm{diag}}/\varepsilon}-\log2.
+\tag{91.29}
+$$
+
+If the exact roots have $v_{j,m}=O(m^{-1/2})$, then for a finite constant $C$,
+
+$$
+\begin{aligned}
+mI-Cmh_m^2-O_\varepsilon(\sqrt m)
+&\le\widehat H_{\mathrm{comp},m}(\varepsilon)\\
+&\le m\left(\frac{D_{1,m}+D_{2,m}}2-J_m\right)
++\sqrt m\,\sigma_Gq_\varepsilon+o(\sqrt m),
+\end{aligned}
+\tag{91.30}
+$$
+
+and consequently
+
+$$
+0<\kappa\le\liminf_m
+\frac{mI-\widehat H_{\mathrm{comp},m}(\varepsilon)}{mh_m^2}
+\le\limsup_m
+\frac{mI-\widehat H_{\mathrm{comp},m}(\varepsilon)}{mh_m^2}
+\le C<\infty.
+\tag{91.31}
+$$
+
+Deleting either alternative constraint, while retaining both actual cut nulls, improves the exponent by $\Theta(mh_m^2)$.
+
+*Proof.* On branch $k$, each accepted word satisfies $P_{k,m}^{\otimes m}\ge e^{R+\log2}Q_{j,m}^{\otimes m}$. Change of measure bounds that branch's $Q_j^{\otimes m}$ mass by $e^{-R}/2$ for each $j$. The union of two branches costs at most $e^{-R}$ against either actual alternative. A diagonal projection has these exact quantum traces even for nondiagonal densities. This is a physical PVM on the original two observed modes, not a measurement of simultaneous quantum log likelihoods.
+
+Under actual null $k$, failure of its own branch lies in the union of the two score lower tails. At (91.29) each is at least $\sqrt{2mV_{\mathrm{diag}}/\varepsilon}$ below its mean. Chebyshev and the union bound give worst rejection at most $\varepsilon$. All four probabilities have a uniform positive floor, so the common variance bound exists.
+
+For the uncut diagonal law $P=\operatorname{diag}\rho$, pinching data processing and faithful even-angle calculus give, uniformly on the chart,
+
+$$
+0\le D_{j,m}-D(P\Vert\operatorname{diag}\tau_{j,m})\le Ch_m^2.
+$$
+
+The upper bound follows from bounded second derivatives; the difference vanishes with its first angle derivative at zero. Smooth classical entropy and the actual cut errors imply
+
+$$
+\mu_{*,m}\ge\min_jD_{j,m}-Ch_m^2-CB_m.
+$$
+
+This and (91.29) prove the lower bound in (91.30). For the upper bound use (91.26), (91.25) and convergence of the actual comparison variance. The exact $D_{j,m}$ and exact $J_m$ remain inside the term multiplied by $m$. In particular replacing $J_m$ by $\kappa h_m^2$ is justified only with relative $o(1)$ error on the $mh_m^2$ scale; it need not have $o(\sqrt m)$ error when $\sqrt m h_m^4$ diverges. Equations (91.6), (91.18) and $v_j=O(m^{-1/2})$ give (91.31). Both binary exponents in (91.27) equal $mI+O(\sqrt m)$; comparison with both sides of (91.30) proves the stated deletion gains. No sharp equality of the constants in (91.31) is claimed. $\square$
+
+**Corollary 91.5 (Alternating unique worst binary label).** Fix $0<\varepsilon<1$ and $\eta>0$. Put $(d_{1,m},d_{2,m})=(-\eta,\eta)$ on even rows and $(\eta,-\eta)$ on odd rows. In the exact equations (91.8) use
+
+$$
+v_{j,m}=\frac{d_{j,m}-\sigma_jq_\varepsilon}{\sqrt m}.
+\tag{91.32}
+$$
+
+For every sequence (91.18), with the same common cutoff (91.20),
+
+$$
+\widehat H_{j,\mathrm{bin},m}(\varepsilon)
+=mI+\sqrt m\,d_{j,m}+o(\sqrt m),\qquad
+\frac{\widehat H_{\mathrm{comp},m}(\varepsilon)-mI}{\sqrt m}
+\longrightarrow-\infty.
+\tag{91.33}
+$$
+
+Thus eventually the unique worse binary label is $1$ on even rows and $2$ on odd rows, with normalized gap $2\eta$. Following this marginal label does not remove the compound loss; both constraints remain essential.
+
+*Proof.* Equation (91.27) with the exact roots (91.32) gives the binary expansions. Proposition 91.4 gives the divergent negative compound correction because $\sqrt m h_m^2\to\infty$. For example $h_m=H_0m^{-1/10}$ works for every fixed $H_0>0$, eventually in the chart. At common threshold $mI+\sqrt m\,x$, on each parity the binary risk tends to
+
+$$
+\Phi\!\left(\frac{x-d_{j,m}}{\sigma_j}+q_\varepsilon\right),
+\tag{91.34}
+$$
+
+with $d_{j,m}$ interpreted as its value on that parity. The standardized divisor $\sigma_j$ is necessary. The compound risk tends to one since these common thresholds differ from both exact individual centers by bounded normalized displacements. $\square$
+
+**Corollary 91.6 (Switching with a diverging marginal gap).** Put $r_m=|h_m|m^{-1/4}$. On even rows take $(s_{1,m},s_{2,m})=(-1,1)$ and on odd rows take $(1,-1)$. In (91.8) take $v_{j,m}=s_{j,m}r_m-\sigma_jq_\varepsilon/\sqrt m$. Under (91.18) and (91.20), the binary exponents are $m(I+s_{j,m}r_m)+o(\sqrt m)$. On each parity, at common threshold $m(I-r_m)+\sqrt m\,x$, the active binary rejection tends to $\Phi(q_\varepsilon+x/\sigma_{\mathrm{active}})$ and the other binary rejection tends to zero. The compound rejection tends to one. Removing either constraint increases the exponent at level $\varepsilon$ by order $mh_m^2$.
+
+*Proof.* We have $\sqrt m\,r_m=(\sqrt m\,h_m^2)^{1/2}\to\infty$ and $r_m=o(h_m^2)$. Equation (91.27) gives the two binary exponents. The active binary probability has a bounded displacement from its exact entropy center, so (91.19) and the same-cut comparison give the stated limit. The inactive displacement tends to $-\infty$ in units of $\sqrt m$. Monotonicity of optimal rejection and the binary limit at every fixed displacement give convergence to zero. The geometric-mean deficit for the compound test is $m(J_m-r_m)+O(\sqrt m)$, with cutoff perturbation $O(mB_m)=o(\sqrt m)$. Equations (91.6) and (91.16) give compound rejection tending to one. At fixed level $\varepsilon$, the comparison bound (91.26) puts the compound exponent below $mI-mJ_m+O(\sqrt m)$. The attainable bound (91.29) gives the lower bound $mI-O(mh_m^2)$, using $r_m=o(h_m^2)$. Either surviving binary exponent is $mI+o(mh_m^2)$, proving the deletion gains. $\square$
+
+### 91.4. Attribution, supersession check, replay and scope
+
+The connected collar, physical inverse, ordinary half-line Petz identification, scalar-sector Fock map and uniform common-cut estimates come from preceding-volume Proposition 2.1 and §§5,12–13,23–26, and this continuation's §§87,89–90. The middle mean/log coefficient (91.11) is specifically the inherited coefficient of preceding-volume §25, also developed for weighted means in [adaptive-shell §§91–95](JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md). The numerical and analytic extension here is the exact-entropy-calibrated two-coherent triangular physical family, its risk-one consequence under separate budgets, its actual occupation-PVM bound, and its alternating marginal comparison. It does not replace the older critical-angle theorem or claim to discover noncommutative composite-testing gaps.
+
+The independent 10 December 2026 literature check read the primary records and relevant text of Mosonyi–Szilágyi–Weiner arXiv:2011.04645v2 (IEEE Transactions on Information Theory 68(2), 1032–1067, 2022, DOI `10.1109/TIT.2021.3125683`) and Frenkel–Mosonyi–Vrana–Weiner arXiv:2503.13379v5, revised 6 October 2026. The latter develops comparison operators, weighted Kubo–Ando means and their maximality, strengthening the abstract framework. These ingredients are fully attributed. Theorem IV.3 of the former uses a doubled, symmetrized construction to enforce a tie; (91.8) instead realizes the exact tie on the unchanged original $\rho$ with literal collar preparations. Neither general result by itself specifies the physical chart, the moving $mh_m^2$ loss, or the original two-actual-null cutoff conclusion proved here.
+
+The same check revisited [Gao, arXiv:2610.02134v1, Assumption 1.1 and Theorem 1.2](https://arxiv.org/html/2610.02134v1), whose primary record listed only v1. It is a regularized first-order theorem with ordered tensor-product stability. Even for fixed distinct alternatives $A,B$, the whole-power hulls fail that stability: $A\otimes B$ has different marginals, whereas every element of $\operatorname{conv}\{A^{\otimes2},B^{\otimes2}\}$ has equal marginals. Convexifying one-copy labels and allowing their products would change this experiment. [Berta–Brandão–Hirche, Theorem 1.1](https://arxiv.org/html/1709.07268v2) concerns its fixed closed convex families and first-order regularization. [Tomamichel–Hayashi, Theorem 12 and Axiom 5](https://arxiv.org/html/1511.04874v3) is classical and assumes the specified unique interior minimizing parameter near order one, unlike the tied limiting labels here. [Datta–Pautrat–Rouzé](https://arxiv.org/html/1510.04682v4) and [Pautrat–Wang](https://arxiv.org/html/2010.02177v3) supply binary analytic or modular bounds, rather than a joint law for the present alternatives.
+
+A bounded recent arXiv composite-testing search also surfaced [A Quantum Method of Types, arXiv:2606.27442v3](https://arxiv.org/html/2606.27442v3) and [Generalized quantum Stein's lemma for mixed sources, arXiv:2605.20776v1](https://arxiv.org/html/2605.20776v1). Their checked empirical-operator/large-deviation and fixed mixed-source first-order statements do not assert the present physical triangular result. A fixed mixture of nulls is also a different risk from the maximum over both actual cut nulls in (91.21). This is a scoped supersession check, not an exhaustive novelty certificate or a worldwide priority claim.
+
+The packed/local object overlap search used the pinned Theory blobs, including all three Jacobi manuscripts, and main-library quantum blobs at observed revision `49f651c846c06167d4104b1534a027e254ff5d7d`, with lazy fetching and optional Git locks disabled. Nearby inspected interfaces include `ReferencePetzChannel`, `PetzCoreTraceStability`, `PetzModularFrequencyQuantization`, `SupportAwareRelativeEntropy`, Hiai `GeometricMeanOrder` and `PsiMeanTraceConcavity`, together with Mathlib's scalar CLT and Gaussian-distribution modules at manifest Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The located results supply finite-channel, trace-log, spectral-mass and genuine mean ingredients; the bounded search located no formal theorem of the calibrated JC conclusion. Existing library overlap is retained as provenance, not counted as a new formalization.
+
+The supplied `proof.txt` and `replay.py` were independently reviewed without changing them. The replay was rerun with existing Python 3.12.13, NumPy 2.5.4, SciPy and mpmath 1.3.0, one BLAS thread, and exited zero; its rerun output is byte-identical to the supplied output. It checks the full-Fock exact roots and mean defect, nonzero commutators, spectral-law moments, tensor identities and dense complex effects through dimension $4^3$, and a finite connected same-reference Jacobi Gibbs/Petz example. Its actual $m=48$ common-cut occupation PVM has null acceptances about $1.84\cdot10^{-7}$ and $6.71\cdot10^{-7}$; that checks feasibility and all multinomial weights, not useful finite-sample power. The illustrative $p=2/5,a=1/5$ algebra point is not a certified physical-chart radius.
+
+An additional independent 90-digit audit computes the full $4\times4$ mean by spectral functional calculus rather than the determinant-one shortcut. At three illustrative occupations it verifies exact entropy roots, the positive $J/h^2$ coefficient, trace normalization, the zero-angle control, and the explicit CAR occupation expectations in the reordered basis. A separate dense-pair check verifies the Li span construction and the spectral converse with a subnormalized comparator. The physical inverse-chart existence and all asymptotic conclusions rest on the analytic arguments above, not those finite samples. The draft makes explicit the Fock basis and the standardized Gaussian argument (91.34), resolving the supplied proof's abbreviated notation without changing its mathematical target.
+
+The coefficient inside (91.31), the mixture spectral law for general nonbracketing pairs, and the limit at fixed positive coherence remain open. The proofs above and the accompanying replays are the basis for the statements in this section.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,28 @@
+**Corollary 91.5 (Alternating unique worst binary label).** Fix $0<\varepsilon<1$ and $\eta>0$. Put $(d_{1,m},d_{2,m})=(-\eta,\eta)$ on even rows and $(\eta,-\eta)$ on odd rows. In the exact equations (91.8) use
+
+$$
+v_{j,m}=\frac{d_{j,m}-\sigma_jq_\varepsilon}{\sqrt m}.
+\tag{91.32}
+$$
+
+For every sequence (91.18), with the same common cutoff (91.20),
+
+$$
+\widehat H_{j,\mathrm{bin},m}(\varepsilon)
+=mI+\sqrt m\,d_{j,m}+o(\sqrt m),\qquad
+\frac{\widehat H_{\mathrm{comp},m}(\varepsilon)-mI}{\sqrt m}
+\longrightarrow-\infty.
+\tag{91.33}
+$$
+
+Thus eventually the unique worse binary label is $1$ on even rows and $2$ on odd rows, with normalized gap $2\eta$. Following this marginal label does not remove the compound loss; both constraints remain essential.
+
+*Proof.* Equation (91.27) with the exact roots (91.32) gives the binary expansions. Proposition 91.4 gives the divergent negative compound correction because $\sqrt m h_m^2\to\infty$. For example $h_m=H_0m^{-1/10}$ works for every fixed $H_0>0$, eventually in the chart. At common threshold $mI+\sqrt m\,x$, on each parity the binary risk tends to
+
+$$
+\Phi\!\left(\frac{x-d_{j,m}}{\sigma_j}+q_\varepsilon\right),
+\tag{91.34}
+$$
+
+with $d_{j,m}$ interpreted as its value on that parity. The standardized divisor $\sigma_j$ is necessary. The compound risk tends to one since these common thresholds differ from both exact individual centers by bounded normalized displacements. $\square$
+

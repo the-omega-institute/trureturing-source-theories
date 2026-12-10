@@ -1,0 +1,66 @@
+**Proposition 91.4 (A feasible physical PVM and loss of order $mh_m^2$).** Measure the occupations of the fixed physical orbitals $u_-,u_+$ on each actual observed copy. Let $P_{k,m}(w)=(\widehat\rho_{k,m})_{ww}$, $Q_{j,m}(w)=(\widehat\tau_{j,m})_{ww}$ on all four outcomes of (91.7), and put
+
+$$
+\mu_{kj,m}=D(P_{k,m}\Vert Q_{j,m}),\qquad
+\mu_{*,m}=\min_{k,j}\mu_{kj,m}.
+$$
+
+For a common variance bound $V_{\mathrm{diag}}$ on the four classical scores, the single diagonal projection accepting on
+
+$$
+\bigcup_{k=1,2}\ \bigcap_{j=1,2}
+\left\{\sum_{\nu=1}^m\log\frac{P_{k,m}(w_\nu)}{Q_{j,m}(w_\nu)}
+\ge R+\log2\right\}
+\tag{91.28}
+$$
+
+has both actual quantum alternative costs at most $e^{-R}$, and worst actual null rejection at most $\varepsilon$ at
+
+$$
+R=m\mu_{*,m}-\sqrt{2mV_{\mathrm{diag}}/\varepsilon}-\log2.
+\tag{91.29}
+$$
+
+If the exact roots have $v_{j,m}=O(m^{-1/2})$, then for a finite constant $C$,
+
+$$
+\begin{aligned}
+mI-Cmh_m^2-O_\varepsilon(\sqrt m)
+&\le\widehat H_{\mathrm{comp},m}(\varepsilon)\\
+&\le m\left(\frac{D_{1,m}+D_{2,m}}2-J_m\right)
++\sqrt m\,\sigma_Gq_\varepsilon+o(\sqrt m),
+\end{aligned}
+\tag{91.30}
+$$
+
+and consequently
+
+$$
+0<\kappa\le\liminf_m
+\frac{mI-\widehat H_{\mathrm{comp},m}(\varepsilon)}{mh_m^2}
+\le\limsup_m
+\frac{mI-\widehat H_{\mathrm{comp},m}(\varepsilon)}{mh_m^2}
+\le C<\infty.
+\tag{91.31}
+$$
+
+Deleting either alternative constraint, while retaining both actual cut nulls, improves the exponent by $\Theta(mh_m^2)$.
+
+*Proof.* On branch $k$, each accepted word satisfies $P_{k,m}^{\otimes m}\ge e^{R+\log2}Q_{j,m}^{\otimes m}$. Change of measure bounds that branch's $Q_j^{\otimes m}$ mass by $e^{-R}/2$ for each $j$. The union of two branches costs at most $e^{-R}$ against either actual alternative. A diagonal projection has these exact quantum traces even for nondiagonal densities. This is a physical PVM on the original two observed modes, not a measurement of simultaneous quantum log likelihoods.
+
+Under actual null $k$, failure of its own branch lies in the union of the two score lower tails. At (91.29) each is at least $\sqrt{2mV_{\mathrm{diag}}/\varepsilon}$ below its mean. Chebyshev and the union bound give worst rejection at most $\varepsilon$. All four probabilities have a uniform positive floor, so the common variance bound exists.
+
+For the uncut diagonal law $P=\operatorname{diag}\rho$, pinching data processing and faithful even-angle calculus give, uniformly on the chart,
+
+$$
+0\le D_{j,m}-D(P\Vert\operatorname{diag}\tau_{j,m})\le Ch_m^2.
+$$
+
+The upper bound follows from bounded second derivatives; the difference vanishes with its first angle derivative at zero. Smooth classical entropy and the actual cut errors imply
+
+$$
+\mu_{*,m}\ge\min_jD_{j,m}-Ch_m^2-CB_m.
+$$
+
+This and (91.29) prove the lower bound in (91.30). For the upper bound use (91.26), (91.25) and convergence of the actual comparison variance. The exact $D_{j,m}$ and exact $J_m$ remain inside the term multiplied by $m$. In particular replacing $J_m$ by $\kappa h_m^2$ is justified only with relative $o(1)$ error on the $mh_m^2$ scale; it need not have $o(\sqrt m)$ error when $\sqrt m h_m^4$ diverges. Equations (91.6), (91.18) and $v_j=O(m^{-1/2})$ give (91.31). Both binary exponents in (91.27) equal $mI+O(\sqrt m)$; comparison with both sides of (91.30) proves the stated deletion gains. No sharp equality of the constants in (91.31) is claimed. $\square$
+
