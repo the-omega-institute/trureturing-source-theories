@@ -1,0 +1,89 @@
+### 1126.1. The physical chart and its full Hessian
+
+Fix a faithful qubit density
+
+$$
+p=\begin{pmatrix}a&c\\c&1-a\end{pmatrix},\qquad 0<a<1,\quad c\ge0,\quad p>0,
+$$
+
+and positive flag probabilities $\tau_j$ with $\sum_j\tau_j=1$. A retained diagonal unitary makes $c$ real without restricting any complex tangent. Choose real $s_j,d_j$, complex $w_j$, Hermitian $H_j$, and a Hermitian block matrix $X$, with exactly the constraints
+
+$$
+\sum_j\tau_js_j=\sum_j\tau_jd_j=\sum_j\tau_jw_j=0,\qquad
+\sum_j\tau_jH_j=0,\qquad \operatorname{Tr}H_j=d_j,
+\qquad X_{jj}=0,\quad \operatorname{Tr}X_{jk}=0\quad(j\ne k).
+\tag{1126.1}
+$$
+
+The blocks $X_{jk}$ are arbitrary complex matrices, subject to $X_{kj}=X_{jk}^*$; they need not be Hermitian. For $\epsilon>0$, put
+
+$$
+Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2},\qquad
+\sigma_{\epsilon,t,j}=\frac{\tau_j}{1+\epsilon^2}
+\begin{pmatrix}
+\epsilon^2(1+ts_j)&\epsilon t\overline{w_j}\\
+\epsilon tw_j&1+td_j
+\end{pmatrix},
+$$
+$$
+H_{\epsilon,j}=H_j+\frac{\epsilon^2(s_j-d_j)}{1+\epsilon^2}p,\qquad
+\rho_{\epsilon,t,jj}=\tau_j(p+tH_{\epsilon,j}),\qquad
+\rho_{\epsilon,t,jk}=tX_{jk}\quad(j\ne k).
+\tag{1126.2}
+$$
+
+For each fixed instance, these are faithful normalized states for all sufficiently small $|t|$, uniformly as $\epsilon\downarrow0$. Indeed each reference determinant has positive factor
+$(1+ts_j)(1+td_j)-t^2|w_j|^2$, and the source tends uniformly to the faithful matrix $R=\bigoplus_j\tau_jp$. Their actual marginals are exactly
+
+$$
+\operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+\operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_{\epsilon,t}=\operatorname{Tr}_B\sigma_{\epsilon,t}
+=\operatorname{diag}_j\tau_j\left[1+t\frac{\epsilon^2s_j+d_j}{1+\epsilon^2}\right].
+\tag{1126.3}
+$$
+
+In particular equality includes every off-diagonal entry of both full environment marginals. No conditional density is renormalized.
+
+Keep the original ordinary Petz return and loss
+
+$$
+Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I_E)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+\Delta_{\epsilon,t}=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon),
+\quad e_{\epsilon,t}=\|\rho_{\epsilon,t}-Y_{\epsilon,t}\|_1.
+\tag{1126.4}
+$$
+
+The identity $\operatorname{Tr}Y_{\epsilon,t}=1$ follows from the actual retained reference marginal. The return is flag diagonal, whereas the original source and its scored residual retain $X$.
+
+Let $B_A=D\log_A$, $\Omega_A=B_A^{-1}$, and
+$\Omega_A(V)=\int_0^1A^sVA^{1-s}\,ds$. Define
+
+$$
+\begin{split}
+L_j={}&\tfrac12\operatorname{Tr}H_jB_p(H_j)
+ -s_j(H_j)_{00}-d_j(H_j)_{11}
+ +\tfrac a2s_j^2+\tfrac{1-a}{2}d_j^2+a|w_j|^2,\\
+F_j={}&\begin{pmatrix}
+as_j&c(s_j+d_j)/2+a\overline{w_j}\\
+c(s_j+d_j)/2+aw_j&(1-a)d_j+2c\operatorname{Re}w_j
+\end{pmatrix},\qquad M_j=H_j-F_j,\\
+L={}&\sum_j\tau_jL_j+\tfrac12\operatorname{Tr}XB_R(X),\qquad
+M=\bigoplus_j\tau_jM_j+X.
+\end{split}
+\tag{1126.5}
+$$
+
+Along the simultaneous finite path $\epsilon=t^4$,
+
+$$
+\Delta_{t^4,t}=t^2L+o(t^2),\qquad e_{t^4,t}=|t|\|M\|_1+o(|t|).
+\tag{1126.6}
+$$
+
+For completeness, put $D_j(t)=1+td_j$ and $S_j(t)=1+ts_j-t^2|w_j|^2/D_j(t)$. The preconditioned positive reference root tends to
+$\sqrt{\tau_j}\left(\begin{smallmatrix}\sqrt{S_j}&0\\tw_j/\sqrt{D_j}&\sqrt{D_j}\end{smallmatrix}\right)$.
+The reference logarithm has low eigenvalue logarithm $2\log\epsilon+\log(\tau_jS_j)$, high eigenvalue logarithm $\log(\tau_jD_j)$, and off-diagonal error $O(\epsilon|\log\epsilon|)$. The divergent term cancels against the actual retained entropy. The correction in $H_{\epsilon,j}$ contributes $O(\epsilon^2|\log\epsilon|)$. These estimates are uniform on a small fixed $t$-interval for each instance, since the Schur data and source have positive floors there. Taylor expansion of $\operatorname{Tr}\rho\log\rho$ at $R$ gives $\frac12\operatorname{Tr}AB_R(A)$, with $A=\bigoplus_j\tau_jH_j+X$. The mixed terms vanish because $B_R$ preserves flag blocks. The logarithm of the reference pairs only with diagonal source blocks; no original coherence is omitted from the source entropy. Expanding the triangular return gives exactly $F_j$. Thus (1126.6) concerns finite faithful physical states.
+

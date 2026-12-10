@@ -1,0 +1,106 @@
+**Lemma 1126.1 (Full weighted test covariance).** For every Hermitian test $D$, including its scalar and imaginary Pauli coordinates, the exact squared dual of $(\operatorname{Tr}DM_j)^2/L_j$ under $\operatorname{Tr}H_j=d_j$ is
+
+$$
+\begin{split}
+q(D)={}&2\left[\operatorname{Tr}D\Omega_p(D)-(\operatorname{Tr}pD)^2\right]\\
+&+\frac{2[2a\operatorname{Tr}pD+\operatorname{Tr}D\mathcal K(Z)]^2}{4a^2+bx^2}
++\frac4a\left[(at_x+c(t_0-t_z))^2+a^2t_y^2\right],
+\end{split}
+\tag{1126.7}
+$$
+
+where $D=t_0I+t_xX+t_yY+t_zZ$. It satisfies the stronger, sharp spectral budget
+
+$$
+q(D)\le K(r)\operatorname{Tr}pD^2.
+\tag{1126.8}
+$$
+
+*Proof.* For one branch put $v=(s-d)/2$, $L_0=\operatorname{diag}(s,d)$ and $h_0=H-\Omega_p(L_0)+2avp$. The trace condition makes $h_0$ traceless, and exact completion of squares gives
+
+$$
+L_j=\tfrac12\operatorname{Tr}h_0B_p(h_0)+\tfrac12(4a^2+bx^2)v^2+a|w|^2,
+\quad
+M_j=h_0-v[2ap+\mathcal K(Z)]-
+\begin{pmatrix}0&a\bar w\\aw&2c\operatorname{Re}w\end{pmatrix}.
+\tag{1126.9}
+$$
+
+The variables $h_0,v,w$ are independent; the common shift of $s,d$ has zero cost and residual. Inverting their cost forms yields (1126.7), with the exact inverse-BKM projection onto $\operatorname{Tr}h_0=0$ producing its first subtraction.
+
+To prove (1126.8), let $u=1+z>0$ and use the real coordinate vector $d=(t_0,t_x,t_y,t_z)^{\mathsf T}$. Set
+
+$$
+G=\begin{pmatrix}1&x&0&z\\x&1&0&0\\0&0&1&0\\z&0&0&1\end{pmatrix}>0,
+\quad V=(x,u,0,-x)^{\mathsf T},\quad W=(x,r^2+z,0,-x)^{\mathsf T}.
+$$
+
+Then $d^{\mathsf T}Gd=\operatorname{Tr}pD^2$. Direct expansion of (1126.7), or diagonalization of $\Omega_p$, gives
+
+$$
+Q_b=2G+\frac{2VV^{\mathsf T}}u+2uE_y
+ -\frac{2bWW^{\mathsf T}}{u^2+bx^2}-2br^2E_y,
+\qquad q(D)=d^{\mathsf T}Q_bd.
+\tag{1126.10}
+$$
+
+In particular the scalar coordinate is retained. The underlying covariance identity is
+$\operatorname{Tr}D\Omega_p(D)=t_0^2+2t_0(xt_x+zt_z)+\ell(t_x^2+t_y^2+t_z^2)+b(xt_x+zt_z)^2$, and
+$\operatorname{Tr}D\mathcal K(Z)=b(-xzt_x+x^2t_z)$.
+
+The logarithmic mean dominates the geometric mean:
+$\operatorname{atanh}r\le r/\sqrt{1-r^2}$, as follows by comparing derivatives from zero. Hence
+
+$$
+0\le b\le b_g:=\frac1{1+\sqrt{1-r^2}}.
+\tag{1126.11}
+$$
+
+On the $y$ coordinate, the gap $K(r)G-Q_b$ is exactly $2(r-z)\ge0$. Restrict the remaining matrices and vectors to coordinates $(t_0,t_x,t_z)$. Half that gap is
+
+$$
+\mathcal G_b=(1+r-br^2)G-\frac{VV^{\mathsf T}}u
+ +\frac{bWW^{\mathsf T}}{u^2+bx^2}.
+\tag{1126.12}
+$$
+
+This is matrix concave in $b$, since $b/(u^2+bx^2)$ is concave. It suffices to prove positivity at $0,b_g$. Put $\delta=1-r^2$, $d_0=u^2+x^2=2u-\delta$. Exact inversion gives
+
+$$
+V^{\mathsf T}G^{-1}V=d_0,\quad
+V^{\mathsf T}G^{-1}W=d_0-\delta u,\quad
+W^{\mathsf T}G^{-1}W=d_0-\delta u^2.
+\tag{1126.13}
+$$
+
+At zero, the rank-one threshold is $d_0\le(1+r)u$, whose difference is exactly $(1-r)(r-z)\ge0$.
+
+At $b=b_g$, write $\alpha=1+r-br^2>0$, $D_0=u^2+bx^2>0$. A rank-one Schur complement followed by Sherman–Morrison makes $\mathcal G_b\succeq0$ equivalent to
+
+$$
+P:=b(d_0-\delta u)^2-(d_0-\alpha u)
+ [\alpha D_0+b(d_0-\delta u^2)]\ge0.
+\tag{1126.14}
+$$
+
+The denominator cleared here is positive, since $d_0-\delta u^2=W^{\mathsf T}G^{-1}W\ge0$. To certify (1126.14) exactly, set
+$r=2\eta/(1+\eta^2)$, $b_g=(1+\eta^2)/2$, $0<\eta<1$, and $y=(z+r)/(2r)\in[0,1]$. Polynomial division and expansion give
+
+$$
+P=(r-z)\{B_0(1-y)^2+2B_1y(1-y)+B_2y^2\},
+\tag{1126.15}
+$$
+
+where, with common positive denominator $(1+\eta^2)^4$, the numerators of $B_0,B_1,B_2$ are respectively
+
+$$
+\begin{split}
+&(1-\eta)^6(1+2\eta-\eta^2),\\
+&(1-\eta)^2(1+\eta+3\eta^2+5\eta^3+3\eta^4+11\eta^5-7\eta^6-\eta^7),\\
+&(1-\eta)(1+\eta)^3(1+2\eta^2-2\eta^3+5\eta^4+2\eta^5).
+\end{split}
+$$
+
+All are nonnegative. For the middle numerator use
+$11\eta^5-7\eta^6-\eta^7=3\eta^5+7\eta^5(1-\eta)+\eta^5(1-\eta^2)$; for the last use $2\eta^2-2\eta^3=2\eta^2(1-\eta)$. Thus (1126.14) holds. Concavity proves (1126.12) throughout the physical interval (1126.11). At $r=0$, directly $G=I$, $Q_b=\operatorname{diag}(2,4,4,2)$. This proves (1126.8). No numerical optimization or restriction to real tests is involved. $\square$
+

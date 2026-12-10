@@ -3358,3 +3358,299 @@ Research source `moving-flag-weights.txt` has SHA-256 `d253c9933932d3200aa58410c
 Research source `noncommuting-extension.txt` has SHA-256 `b4a34e177c676a4f6f92ef8b3a23715971ab1eb408b561bc9ae2c42ca5debef7`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1126. Sharp Hessian coefficient with correlated conditional sources and original interflag coherence
+
+**Append navigation and attribution.** The base Theory revision is `8f3882e78f341127857b37ffde30572b94f546d6`. Section 1125 treats finite sources whose flag pinching is a product. Here the pinching may itself be correlated to first order, simultaneously with arbitrary complex original source coherence between flags. The conclusion is a sharp fixed-instance boundary Hessian theorem, not a uniform finite-loss extension of §1125. The scalar equality profile and its optimized value are inherited from Theory XVIII Theorem 1079.2 (and its antecedent 1078.3). The additional result is that no conditional or interflag coordinate in the chart below improves that value. The weighted covariance argument gives the exact coefficient for the enlarged tangent class.
+
+Use natural logarithms, ordinary traces and unhalved trace norms. All partial traces refer to the actual retained qubit B and the actual environment E. Blocks are displayed in flag-first order.
+
+### 1126.1. The physical chart and its full Hessian
+
+Fix a faithful qubit density
+
+$$
+p=\begin{pmatrix}a&c\\c&1-a\end{pmatrix},\qquad 0<a<1,\quad c\ge0,\quad p>0,
+$$
+
+and positive flag probabilities $\tau_j$ with $\sum_j\tau_j=1$. A retained diagonal unitary makes $c$ real without restricting any complex tangent. Choose real $s_j,d_j$, complex $w_j$, Hermitian $H_j$, and a Hermitian block matrix $X$, with exactly the constraints
+
+$$
+\sum_j\tau_js_j=\sum_j\tau_jd_j=\sum_j\tau_jw_j=0,\qquad
+\sum_j\tau_jH_j=0,\qquad \operatorname{Tr}H_j=d_j,
+\qquad X_{jj}=0,\quad \operatorname{Tr}X_{jk}=0\quad(j\ne k).
+\tag{1126.1}
+$$
+
+The blocks $X_{jk}$ are arbitrary complex matrices, subject to $X_{kj}=X_{jk}^*$; they need not be Hermitian. For $\epsilon>0$, put
+
+$$
+Q_\epsilon=\frac{\operatorname{diag}(\epsilon^2,1)}{1+\epsilon^2},\qquad
+\sigma_{\epsilon,t,j}=\frac{\tau_j}{1+\epsilon^2}
+\begin{pmatrix}
+\epsilon^2(1+ts_j)&\epsilon t\overline{w_j}\\
+\epsilon tw_j&1+td_j
+\end{pmatrix},
+$$
+$$
+H_{\epsilon,j}=H_j+\frac{\epsilon^2(s_j-d_j)}{1+\epsilon^2}p,\qquad
+\rho_{\epsilon,t,jj}=\tau_j(p+tH_{\epsilon,j}),\qquad
+\rho_{\epsilon,t,jk}=tX_{jk}\quad(j\ne k).
+\tag{1126.2}
+$$
+
+For each fixed instance, these are faithful normalized states for all sufficiently small $|t|$, uniformly as $\epsilon\downarrow0$. Indeed each reference determinant has positive factor
+$(1+ts_j)(1+td_j)-t^2|w_j|^2$, and the source tends uniformly to the faithful matrix $R=\bigoplus_j\tau_jp$. Their actual marginals are exactly
+
+$$
+\operatorname{Tr}_E\rho_{\epsilon,t}=p,\qquad
+\operatorname{Tr}_E\sigma_{\epsilon,t}=Q_\epsilon,\qquad
+\operatorname{Tr}_B\rho_{\epsilon,t}=\operatorname{Tr}_B\sigma_{\epsilon,t}
+=\operatorname{diag}_j\tau_j\left[1+t\frac{\epsilon^2s_j+d_j}{1+\epsilon^2}\right].
+\tag{1126.3}
+$$
+
+In particular equality includes every off-diagonal entry of both full environment marginals. No conditional density is renormalized.
+
+Keep the original ordinary Petz return and loss
+
+$$
+Y_{\epsilon,t}=\sqrt{\sigma_{\epsilon,t}}
+ (Q_\epsilon^{-1/2}pQ_\epsilon^{-1/2}\otimes I_E)
+ \sqrt{\sigma_{\epsilon,t}},\qquad
+\Delta_{\epsilon,t}=D(\rho_{\epsilon,t}\Vert\sigma_{\epsilon,t})-D(p\Vert Q_\epsilon),
+\quad e_{\epsilon,t}=\|\rho_{\epsilon,t}-Y_{\epsilon,t}\|_1.
+\tag{1126.4}
+$$
+
+The identity $\operatorname{Tr}Y_{\epsilon,t}=1$ follows from the actual retained reference marginal. The return is flag diagonal, whereas the original source and its scored residual retain $X$.
+
+Let $B_A=D\log_A$, $\Omega_A=B_A^{-1}$, and
+$\Omega_A(V)=\int_0^1A^sVA^{1-s}\,ds$. Define
+
+$$
+\begin{split}
+L_j={}&\tfrac12\operatorname{Tr}H_jB_p(H_j)
+ -s_j(H_j)_{00}-d_j(H_j)_{11}
+ +\tfrac a2s_j^2+\tfrac{1-a}{2}d_j^2+a|w_j|^2,\\
+F_j={}&\begin{pmatrix}
+as_j&c(s_j+d_j)/2+a\overline{w_j}\\
+c(s_j+d_j)/2+aw_j&(1-a)d_j+2c\operatorname{Re}w_j
+\end{pmatrix},\qquad M_j=H_j-F_j,\\
+L={}&\sum_j\tau_jL_j+\tfrac12\operatorname{Tr}XB_R(X),\qquad
+M=\bigoplus_j\tau_jM_j+X.
+\end{split}
+\tag{1126.5}
+$$
+
+Along the simultaneous finite path $\epsilon=t^4$,
+
+$$
+\Delta_{t^4,t}=t^2L+o(t^2),\qquad e_{t^4,t}=|t|\|M\|_1+o(|t|).
+\tag{1126.6}
+$$
+
+For completeness, put $D_j(t)=1+td_j$ and $S_j(t)=1+ts_j-t^2|w_j|^2/D_j(t)$. The preconditioned positive reference root tends to
+$\sqrt{\tau_j}\left(\begin{smallmatrix}\sqrt{S_j}&0\\tw_j/\sqrt{D_j}&\sqrt{D_j}\end{smallmatrix}\right)$.
+The reference logarithm has low eigenvalue logarithm $2\log\epsilon+\log(\tau_jS_j)$, high eigenvalue logarithm $\log(\tau_jD_j)$, and off-diagonal error $O(\epsilon|\log\epsilon|)$. The divergent term cancels against the actual retained entropy. The correction in $H_{\epsilon,j}$ contributes $O(\epsilon^2|\log\epsilon|)$. These estimates are uniform on a small fixed $t$-interval for each instance, since the Schur data and source have positive floors there. Taylor expansion of $\operatorname{Tr}\rho\log\rho$ at $R$ gives $\frac12\operatorname{Tr}AB_R(A)$, with $A=\bigoplus_j\tau_jH_j+X$. The mixed terms vanish because $B_R$ preserves flag blocks. The logarithm of the reference pairs only with diagonal source blocks; no original coherence is omitted from the source entropy. Expanding the triangular return gives exactly $F_j$. Thus (1126.6) concerns finite faithful physical states.
+
+### 1126.2. A sharp weighted budget for every Hermitian qubit test
+
+Write $x=2c$, $z=2a-1$, $r=\sqrt{x^2+z^2}<1$,
+$\ell=r/\operatorname{atanh}r$, and $b=(1-\ell)/r^2$, continuously $\ell=1,b=1/3$ at $r=0$. Let
+$J_p(V)=(pV+Vp)/2$, $\mathcal K=J_p-\Omega_p$, and
+
+$$
+K(r)=2+2r+2\ell,\qquad K(0)=4.
+$$
+
+**Lemma 1126.1 (Full weighted test covariance).** For every Hermitian test $D$, including its scalar and imaginary Pauli coordinates, the exact squared dual of $(\operatorname{Tr}DM_j)^2/L_j$ under $\operatorname{Tr}H_j=d_j$ is
+
+$$
+\begin{split}
+q(D)={}&2\left[\operatorname{Tr}D\Omega_p(D)-(\operatorname{Tr}pD)^2\right]\\
+&+\frac{2[2a\operatorname{Tr}pD+\operatorname{Tr}D\mathcal K(Z)]^2}{4a^2+bx^2}
++\frac4a\left[(at_x+c(t_0-t_z))^2+a^2t_y^2\right],
+\end{split}
+\tag{1126.7}
+$$
+
+where $D=t_0I+t_xX+t_yY+t_zZ$. It satisfies the stronger, sharp spectral budget
+
+$$
+q(D)\le K(r)\operatorname{Tr}pD^2.
+\tag{1126.8}
+$$
+
+*Proof.* For one branch put $v=(s-d)/2$, $L_0=\operatorname{diag}(s,d)$ and $h_0=H-\Omega_p(L_0)+2avp$. The trace condition makes $h_0$ traceless, and exact completion of squares gives
+
+$$
+L_j=\tfrac12\operatorname{Tr}h_0B_p(h_0)+\tfrac12(4a^2+bx^2)v^2+a|w|^2,
+\quad
+M_j=h_0-v[2ap+\mathcal K(Z)]-
+\begin{pmatrix}0&a\bar w\\aw&2c\operatorname{Re}w\end{pmatrix}.
+\tag{1126.9}
+$$
+
+The variables $h_0,v,w$ are independent; the common shift of $s,d$ has zero cost and residual. Inverting their cost forms yields (1126.7), with the exact inverse-BKM projection onto $\operatorname{Tr}h_0=0$ producing its first subtraction.
+
+To prove (1126.8), let $u=1+z>0$ and use the real coordinate vector $d=(t_0,t_x,t_y,t_z)^{\mathsf T}$. Set
+
+$$
+G=\begin{pmatrix}1&x&0&z\\x&1&0&0\\0&0&1&0\\z&0&0&1\end{pmatrix}>0,
+\quad V=(x,u,0,-x)^{\mathsf T},\quad W=(x,r^2+z,0,-x)^{\mathsf T}.
+$$
+
+Then $d^{\mathsf T}Gd=\operatorname{Tr}pD^2$. Direct expansion of (1126.7), or diagonalization of $\Omega_p$, gives
+
+$$
+Q_b=2G+\frac{2VV^{\mathsf T}}u+2uE_y
+ -\frac{2bWW^{\mathsf T}}{u^2+bx^2}-2br^2E_y,
+\qquad q(D)=d^{\mathsf T}Q_bd.
+\tag{1126.10}
+$$
+
+In particular the scalar coordinate is retained. The underlying covariance identity is
+$\operatorname{Tr}D\Omega_p(D)=t_0^2+2t_0(xt_x+zt_z)+\ell(t_x^2+t_y^2+t_z^2)+b(xt_x+zt_z)^2$, and
+$\operatorname{Tr}D\mathcal K(Z)=b(-xzt_x+x^2t_z)$.
+
+The logarithmic mean dominates the geometric mean:
+$\operatorname{atanh}r\le r/\sqrt{1-r^2}$, as follows by comparing derivatives from zero. Hence
+
+$$
+0\le b\le b_g:=\frac1{1+\sqrt{1-r^2}}.
+\tag{1126.11}
+$$
+
+On the $y$ coordinate, the gap $K(r)G-Q_b$ is exactly $2(r-z)\ge0$. Restrict the remaining matrices and vectors to coordinates $(t_0,t_x,t_z)$. Half that gap is
+
+$$
+\mathcal G_b=(1+r-br^2)G-\frac{VV^{\mathsf T}}u
+ +\frac{bWW^{\mathsf T}}{u^2+bx^2}.
+\tag{1126.12}
+$$
+
+This is matrix concave in $b$, since $b/(u^2+bx^2)$ is concave. It suffices to prove positivity at $0,b_g$. Put $\delta=1-r^2$, $d_0=u^2+x^2=2u-\delta$. Exact inversion gives
+
+$$
+V^{\mathsf T}G^{-1}V=d_0,\quad
+V^{\mathsf T}G^{-1}W=d_0-\delta u,\quad
+W^{\mathsf T}G^{-1}W=d_0-\delta u^2.
+\tag{1126.13}
+$$
+
+At zero, the rank-one threshold is $d_0\le(1+r)u$, whose difference is exactly $(1-r)(r-z)\ge0$.
+
+At $b=b_g$, write $\alpha=1+r-br^2>0$, $D_0=u^2+bx^2>0$. A rank-one Schur complement followed by Sherman–Morrison makes $\mathcal G_b\succeq0$ equivalent to
+
+$$
+P:=b(d_0-\delta u)^2-(d_0-\alpha u)
+ [\alpha D_0+b(d_0-\delta u^2)]\ge0.
+\tag{1126.14}
+$$
+
+The denominator cleared here is positive, since $d_0-\delta u^2=W^{\mathsf T}G^{-1}W\ge0$. To certify (1126.14) exactly, set
+$r=2\eta/(1+\eta^2)$, $b_g=(1+\eta^2)/2$, $0<\eta<1$, and $y=(z+r)/(2r)\in[0,1]$. Polynomial division and expansion give
+
+$$
+P=(r-z)\{B_0(1-y)^2+2B_1y(1-y)+B_2y^2\},
+\tag{1126.15}
+$$
+
+where, with common positive denominator $(1+\eta^2)^4$, the numerators of $B_0,B_1,B_2$ are respectively
+
+$$
+\begin{split}
+&(1-\eta)^6(1+2\eta-\eta^2),\\
+&(1-\eta)^2(1+\eta+3\eta^2+5\eta^3+3\eta^4+11\eta^5-7\eta^6-\eta^7),\\
+&(1-\eta)(1+\eta)^3(1+2\eta^2-2\eta^3+5\eta^4+2\eta^5).
+\end{split}
+$$
+
+All are nonnegative. For the middle numerator use
+$11\eta^5-7\eta^6-\eta^7=3\eta^5+7\eta^5(1-\eta)+\eta^5(1-\eta^2)$; for the last use $2\eta^2-2\eta^3=2\eta^2(1-\eta)$. Thus (1126.14) holds. Concavity proves (1126.12) throughout the physical interval (1126.11). At $r=0$, directly $G=I$, $Q_b=\operatorname{diag}(2,4,4,2)$. This proves (1126.8). No numerical optimization or restriction to real tests is involved. $\square$
+
+### 1126.3. The constrained full dual and the sharp coefficient
+
+**Theorem 1126.2 (Sharp mixed conditional/interflag Hessian bound).** Every tangent in (1126.1) obeys
+
+$$
+\|M\|_1^2\le K(r)L.
+\tag{1126.16}
+$$
+
+The coefficient is sharp after optimizing the orientation of $p$ at each fixed Bloch radius $r$, uniformly over all finite flag spaces and positive flag laws. Its sharp uniform value is the prior scalar constant
+
+$$
+K_*:=\max_{0\le r\le1}\left(2+2r+\frac{2r}{\operatorname{atanh}r}\right)
+=5.05769147617487649477314308521642223554\ldots<\frac{16}3<6,
+\tag{1126.17}
+$$
+
+with continuous endpoint values four. In particular the enlarged chart does not increase the scalar benchmark of §1079.2.
+
+*Proof.* Let $T=T^*$ be one arbitrary test on the full physical space. Put $D=\Pi T=\bigoplus_jT_j$, $H=T-D$, and $\bar T=\sum_j\tau_jT_j$. In the independent coordinates (1126.9), (1126.1) is exactly zero weighted means for $h_{0,j},v_j,w_j$, modulo the immaterial common population shifts. Orthogonal projection in their common cost metric therefore gives the exact conditional dual
+
+$$
+q_{\rm diag}(T)=\sum_j\tau_jq(T_j-\bar T)
+=\sum_j\tau_jq(T_j)-q(\bar T).
+\tag{1126.18}
+$$
+
+This uses the common weighted-mean constraints, rather than optimizing the conditional branches independently.
+
+For $j<k$, define
+$\Omega_{jk}(S)=\int_0^1(\tau_jp)^sS(\tau_kp)^{1-s}\,ds$ and
+$m_{jk}=m(\tau_j,\tau_k)$, where $m(v,w)=(v-w)/(\log v-\log w)$ is the logarithmic mean. Since $\Omega_{jk}(I)=m_{jk}p$, projection onto the full complex constraint $\operatorname{Tr}X_{jk}=0$ yields
+
+$$
+q_{\rm joint}(T)=q_{\rm diag}(T)
++4\sum_{j<k}\left[\operatorname{Tr}T_{jk}^*\Omega_{jk}(T_{jk})
+ -m_{jk}|\operatorname{Tr}pT_{jk}|^2\right].
+\tag{1126.19}
+$$
+
+This is exactly the squared dual of $(\operatorname{Tr}TM)^2/L$ on all of (1126.1). The factor four comes from pairing $2\operatorname{Re}\operatorname{Tr}T_{jk}^*X_{jk}$ with cost $\operatorname{Tr}X_{jk}^*B_{jk}(X_{jk})$. The projected representative is proportional to
+$\Omega_{jk}(T_{jk})-m_{jk}(\operatorname{Tr}pT_{jk})p$; its trace is zero as a complex number. Thus both real and imaginary environment constraints are included.
+
+For a contraction $T$, retain its single common covariance budget
+
+$$
+A=\operatorname{Tr}RD^2,\qquad V_{\rm off}=\operatorname{Tr}RH^2,
+\qquad A+V_{\rm off}=\operatorname{Tr}RT^2\le1.
+$$
+
+The logarithmic mean is at most the arithmetic mean, so $\Omega_R\preceq J_R$ in the Hilbert–Schmidt quadratic forms. Dropping only the nonnegative projection deficit in (1126.19) gives
+$q_{\rm off}(T)\le2\operatorname{Tr}H\Omega_R(H)\le2V_{\rm off}$.
+Lemma 1126.1 and the exact centering in (1126.18) give
+
+$$
+\begin{split}
+q_{\rm joint}(T)
+&\le K(r)[A-\operatorname{Tr}p\bar T^2]+2V_{\rm off}\\
+&=K(r)\operatorname{Tr}RT^2-[K(r)-2]V_{\rm off}
+ -K(r)\operatorname{Tr}p\bar T^2
+\le K(r).
+\end{split}
+\tag{1126.20}
+$$
+
+All terms concern the same full complex test. In particular no separately optimized trace norms are added. Trace duality now proves (1126.16). If $L=0$, (1126.9) and the faithful BKM metric imply $h_0=v=w=X=0$; hence $H_j=s_jp,d_j=s_j$. The finite paths are then products with the same moving flag law, so their loss and residual vanish identically.
+
+For sharpness take two fair flags, $p=\operatorname{diag}(a,1-a)$, $a=(1+r)/2$, $s=d=0$, $w_+=-1,w_-=1$, $H_+=\left(\begin{smallmatrix}0&m\\m&0\end{smallmatrix}\right)$, $H_-=-H_+$, $m=\ell/2$, and $X=0$. All common constraints hold, and
+$L=a+m$, $\|M\|_1=2(a+m)$, giving equality with $4a+4m=K(r)$. This is the older scalar equality profile of §1079.2, now shown optimal in the enlarged chart. If nonzero original complex interflag coherence is required, add any nonzero admissible complex block multiplied by a parameter tending to zero; continuity yields the same supremum. Equality is not asserted at a nonzero coherent perturbation.
+
+Writing $r=\tanh v$, the unique positive maximizing root satisfies
+$\sinh(2v)=2v(v+1)$. Uniqueness follows because
+$(\sinh(2v)-2v)/(2v^2)$ is a strictly increasing positive power series from zero to infinity. It gives
+$v_*=1.15230149385671252678\ldots$, $r_*=0.81851507927815725888\ldots$, and (1126.17). This scalar optimization is also inherited from §§1078.3,1079.2. The strict comparison with $16/3$ needs no decimal enclosure: $3^n\ge2n+1$ in the positive series gives $\operatorname{atanh}r\ge r/(1-r^2/3)$, hence $K(r)\le4+2r-2r^2/3<16/3$ for $r<1$. At the continuous endpoint $r=1$, $K=4$; compactness therefore gives $K_*<16/3$. $\square$
+
+For every fixed positive-cost tangent, (1126.6) gives
+$\lim_{t\to0}e_{t^4,t}^2/\Delta_{t^4,t}=\|M\|_1^2/L\le K_*$.
+The first-order coefficient for $e/\sqrt\Delta$ is therefore $\sqrt{K_*}$. These statements retain both actual environment marginals, the original collapsing reference, every retained-qubit coordinate and all original interflag coherence. No uniform finite radius under changing flag dimension or spectral floors is claimed. Higher-order tangent degeneracies need their own expansion. Neither §1125's product-pinching hypotheses nor the unrestricted correlated $C(2)$ problem are removed by this boundary theorem.
+
+### Verification and attribution for §1126
+
+An independent Codex CLI reviewer checked the constrained dual against the original finite correlated chart and proved the sharp weighted budget. Its audit and physical replay have SHA-256 fingerprints bac6e52b57df7ee7e0703ccebbf5eaaaac359ae29a9ebee677241544c79c59e0 and 2ff4b633e6720526e5eec1628a03230851bacf335ea08d0cc0d7fd07a1f4eac7. A separate derivation of the Schur comparison checked its polynomial on the full square using a nonnegative array of Bernstein coefficients. The exact algebra replay for that comparison has SHA-256 fingerprint a206892bd2182296c0d6e496fd53e3032ba874f8834c77e12fce1f67f591f904. The scalar maximizing radius and diagonal equalities retain their attribution to Theory XVIII Theorem 1079.2.
+
+## 追加锚（本行以下为增补区）
