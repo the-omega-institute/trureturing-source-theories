@@ -1,0 +1,4 @@
+## 1098. Rank-one ordinary Petz recovery-to-decision transfer at fixed marginals
+
+This section continues §1097 at revision `d2fb59c00b4d7646e97beb096fe93e88f6392274` of `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md`. It adds statements without changing earlier entries. Logarithms are natural and trace norms are unhalved. The parameter $s\in[0,1]$ below is a Chernoff power; factors $1-m^2$ are written explicitly.
+

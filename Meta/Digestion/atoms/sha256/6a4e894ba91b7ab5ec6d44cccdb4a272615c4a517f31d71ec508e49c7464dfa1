@@ -1,0 +1,30 @@
+**Theorem 1098.6 (Robustness for faithful sources).** In the same two ten-flag experiments keep (1098.15) and replace the source by $A_\delta=\operatorname{diag}(1-\delta,\delta)$. For all sufficiently small $\delta>0$, both source–return pairs are faithful and their optimal collective equal-prior exponents still satisfy
+
+$$
+\xi_{\mathrm{antipodal},\delta}>\xi_{\mathrm{fair},\delta}.
+$$
+
+They have the same retained source/reference pair $A_\delta,Q$, the same source and reference environmental marginal $I_{10}/10$, the same reference spectrum, and the same strictly positive loss $D(A_\delta\Vert B)-D(A_\delta\Vert Q)$.
+
+*Proof.* Write $K_z=B^{1/2}V_z^*Q^{-1/2}$ and $T_{\delta,z}=K_zA_\delta K_z^*$. The matrices $K_z$ are invertible, so $T_{\delta,z}>0$ for $0<\delta<1$. The quantum Chernoff theorem [QC] identifies the operational exponent with minus the logarithm of
+
+$$
+C_{\pi,\delta}=\min_{0\le s\le1}C_{\pi,\delta}(s),\qquad
+C_{\pi,\delta}(s)=\sum_j\pi_j\operatorname{Tr}
+\bigl[A_\delta^s T_{\delta,z_j}^{1-s}\bigr].
+\tag{1098.19}
+$$
+
+For $\delta>0$ the two endpoint values are one. At $\delta=0$ they are the supported values in (1098.8). The following argument keeps this distinction explicit.
+
+For each fair flag, $T_{0,z}$ is a rank-one projector of trace one and $\operatorname{Tr}(AT_{0,z})=q$. Its top eigenvalue $\lambda_{\delta,z}$ tends to one, and its top spectral projection $\Pi_{\delta,z}$ tends to $T_{0,z}$. For $0<\delta<1/2$, one nonnegative term in the double spectral expansion of the trace in (1098.19) is
+
+$$
+(1-\delta)^s\lambda_{\delta,z}^{1-s}
+\operatorname{Tr}(A\Pi_{\delta,z})=q+o(1),
+$$
+
+uniformly for $0\le s\le1$. Uniformity follows because both positive bases tend to one and the spectral projections converge. Every other spectral term is nonnegative. Averaging therefore gives $C_{\mathrm{fair},\delta}(s)\ge q-o(1)$ uniformly in $s$. At the fixed interior power $s=1/2$, continuity of positive matrix powers gives convergence to $q$. Hence $C_{\mathrm{fair},\delta}\to q$.
+
+For the antipodal law, (1098.9) supplies a fixed interior $s_0\in(0,1)$ and $\gamma>0$ with $M_{\mathrm{antipodal}}(s_0)=q-\gamma$. At this fixed interior power, continuity gives $C_{\mathrm{antipodal},\delta}(s_0)\to q-\gamma$. Thus, for sufficiently small $\delta$, its minimum is strictly smaller than the fair minimum, proving the exponent inequality. All marginal and loss identities continue to follow from the actual blocks, since $\Phi_m(A_\delta)=A_\delta$. Finally the loss is continuous at zero (indeed it is $\operatorname{Tr}A_\delta(\log Q-\log B)$), and (1098.18) makes its limit positive. Here $\delta$ is fixed before taking the large-copy limit. $\square$
+

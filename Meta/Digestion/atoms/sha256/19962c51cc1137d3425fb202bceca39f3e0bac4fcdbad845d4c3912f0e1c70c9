@@ -1,0 +1,46 @@
+**Theorem 1098.3 (Exact all-laws threshold).** Under Theorem 1098.1 every original phase law satisfies $\xi(\pi)\ge\xi_{\mathrm{fair}}$, and
+
+$$
+\xi(\pi)>\xi_{\mathrm{fair}}
+\quad\Longleftrightarrow\quad
+\mathbb E_\pi[(ra+b)\log a]>0.
+\tag{1098.9}
+$$
+
+All such phase laws have $\xi(\pi)=\xi_{\mathrm{fair}}$ if and only if
+
+$$
+\boxed{\frac br\ge H(U)},\qquad
+H(t)=\frac{t\log t-t+1}{t-1-\log t}\ (t>0,\ t\ne1),\qquad H(1)=1.
+\tag{1098.10}
+$$
+
+*Proof.* $M_\pi$ is convex, $M_\pi(0)=q$, and $M_\pi'(0)=-\mathbb E[(ra+b)\log a]$. A convex function on $[0,1]$ has minimum strictly below its value at zero exactly when its right derivative there is negative. This proves (1098.9).
+
+For $h(t)=(rt+b)\log t$, the tangent remainder at one is exactly
+
+$$
+h(t)-h(1)-h'(1)(t-1)
+=(t-1-\log t)\{rH(t)-b\}.
+\tag{1098.11}
+$$
+
+The function $H$ is strictly increasing on $(0,\infty)$. To verify this without an unstated monotonicity rule, put $p(t)=t\log t-t+1$ and $d_0(t)=t-1-\log t$. For $t\ne1$,
+
+$$
+\frac{p'(t)}{d_0'(t)}=\frac{t\log t}{t-1}=:G(t),\qquad
+G'(t)=\frac{t-1-\log t}{(t-1)^2}>0.
+$$
+
+For $t>1$, $H(t)$ is the weighted average of $G$ on $[1,t]$ with weight $d_0'(x)>0$; adding an upper interval strictly raises this average. For $t<1$ it is the weighted average on $[t,1]$ with weight $-d_0'(x)>0$; removing a lower interval strictly raises it. Both one-sided limits at one are one, by the second-order Taylor expansions of $p$ and $d_0$. Thus $b/r\ge H(U)$ makes (1098.11) nonpositive throughout $[L,U]$, and taking a mean-one expectation gives $\mathbb E h\le0$.
+
+Conversely suppose $b/r<H(U)$. For $0<\delta<1-L$ put mass $(U-1)/(U-1+\delta)$ at $1-\delta$ and mass $\delta/(U-1+\delta)$ at $U$. This law has mean one, and
+
+$$
+\mathbb E h
+=\frac{\delta}{U-1+\delta}
+\{h(U)-h(1)-h'(1)(U-1)\}+O(\delta^2)>0
+$$
+
+for all sufficiently small $\delta$. The bracket is strictly positive by (1098.11). The phase lift in Theorem 1098.1 is finite and physical, proving necessity. $\square$
+

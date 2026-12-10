@@ -1,0 +1,68 @@
+**Theorem 1098.7 (Boundary finite-risk extrema, prefactors, and finite-reference transfer).** Keep the source pole $A=|0\rangle\langle0|$ and the reference family of §1096.1. Fix $\beta>0$, $0\le m<1$ and any finite original law of mean $m$. Put $d^2=1+(1-m^2)\beta^2$ and $q=d^{-2}\in(0,1)$. The limiting return density as $\varepsilon\downarrow0$ has branch vector and scalar data
+
+$$
+w_{0,z}=\frac1d\begin{pmatrix}1\\\beta(1-m\bar z)\end{pmatrix},\qquad
+a_0(z)=\frac{1+\beta^2|1-mz|^2}{d^2},\qquad
+o_0(z)=q,\qquad \mathbb E a_0=1.
+\tag{1098.20}
+$$
+
+For the normalized pair $\rho_\pi,Y_{0,\pi}$ every phase law has exponent $\log d^2$. At every finite $N$ the risk is minimized by the fair conjugate law and maximized by the antipodal law with weights $(1+m)/2$ at $1$ and $(1-m)/2$ at $-1$. More precisely,
+
+$$
+\frac{1-\sqrt{1-q^N}}2
+\le R_{N,0}(\pi)\le R_{N,0}(\mathrm{antipodal}),
+\qquad
+\lim_{N\to\infty}\frac{R_{N,0}(\pi)}{q^N}
+=\begin{cases}
+1/4,&a_0=1\ \text{almost surely},\\
+1/2,&a_0\ \text{is nonconstant}.
+\end{cases}
+\tag{1098.21}
+$$
+
+For the actual finite-reference return on these same original flags set
+
+$$
+b_\varepsilon=\sum_j\pi_j\|T_{\varepsilon,z_j}-T_{0,z_j}\|_1
+=\|Y_{\varepsilon,\pi}-Y_{0,\pi}\|_1.
+$$
+
+Then the optimal equal-prior risks satisfy
+
+$$
+|R_{N,\varepsilon}(\pi)-R_{N,0}(\pi)|\le\frac{Nb_\varepsilon}{4}.
+\tag{1098.22}
+$$
+
+Consequently the prefactor in (1098.21) transfers to moving faithful references $\varepsilon_N>0$ whenever $Nb_{\varepsilon_N}=o(q^N)$. The uniform estimate of §1097.3 gives $b_\varepsilon=O(\varepsilon)$ at fixed $\beta$, so $\varepsilon_N=o(q^N/N)$ suffices; for example $\varepsilon_N=q^{2N}/N$.
+
+*Proof.* Formula (1098.20) is $K_{0,z}|0\rangle$ from Theorem 1096.1. Its mean squared norm is one, so it defines a return density on the original carrier. This is a limit of faithful-reference returns; the reference at zero need not support the source. The rank-two calculation of Theorem 1098.2 applies to this limiting pair. Its Chernoff trace is $q\mathbb E a_0^{-s}\ge q$ by Jensen for $s\ge0$, with equality at $s=0$, proving the common exponent.
+
+For fixed $j=q^N$ let $F_j(t)=(1+t-\sqrt{(1+t)^2-4j})/4$. Here $a_0\ge q$, hence $t\ge j$, and $0<j<1$ makes the discriminant positive. Direct differentiation gives
+
+$$
+F_j''(t)=\frac{j}{((1+t)^2-4j)^{3/2}}>0.
+$$
+
+Since $\mathbb E t=1$, Jensen proves the lower bound and the fair law attains it. For the upper bound let $L_0=a_0(1)$ and $U_0=a_0(-1)$. If they coincide every law gives $a_0=1$. Otherwise, holding the other positive factors fixed makes $F_j(\prod_i a_i)$ convex in each $a_i\in[L_0,U_0]$. Its secant upper bound replaces that factor by the endpoint law of mean one. Apply this successively to the independent factors. The resulting endpoint weights are $(1+m)/2$ and $(1-m)/2$, so the antipodal law attains the upper bound.
+
+For a nonconstant $a_0$, strict Jensen gives $\mathbb E\log a_0<0$. On an infinite independent flag sequence, $t_N\to0$ almost surely by the law of large numbers. Rationalization yields
+
+$$
+\frac{R_{N,0}(\pi)}{q^N}
+=\mathbb E\frac1{1+t_N+\sqrt{(1+t_N)^2-4q^N}}\longrightarrow\frac12.
+$$
+
+The integrand is at most one, so bounded convergence applies. For a constant $a_0$ its mean forces $a_0=1$; substituting $t_N=1$ makes the same limit $1/4$. The strict inequality $q<1$ is used in both limits.
+
+Finally, the source is unchanged, both returns have trace one, and the tensor telescoping bound gives $\|Y_{\varepsilon,\pi}^{\otimes N}-Y_{0,\pi}^{\otimes N}\|_1\le Nb_\varepsilon$. Helstrom's identity then gives (1098.22). Dividing by $q^N$ proves the stated transfer under its explicit scale condition. Thus (1098.21) describes boundary prefactors and their controlled transfer along moving finite references. $\square$
+
+### Sources and scope for §1098
+
+[H] C. W. Helstrom, *Quantum Detection and Estimation Theory*, Academic Press, 1976, binary minimum-error discrimination. The rank-two eigenvalue specialization, including unequal branch traces, is derived in Theorem 1098.2.
+
+[QC] K. M. R. Audenaert, J. Calsamiglia, R. Muñoz-Tapia, E. Bagan, Ll. Masanes, A. Acín and F. Verstraete, *The Quantum Chernoff Bound*, [quant-ph/0610027v1](https://arxiv.org/abs/quant-ph/0610027v1). The finite-dimensional i.i.d. collective testing exponent is used in Theorem 1098.6. The converse attribution is also to M. Nussbaum and A. Szkoła, *The Chernoff lower bound for symmetric quantum hypothesis testing*, [quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), as in §§1088–1089. Chernoff theory and Helstrom's identity are established results.
+
+The scalar reduction, all-laws threshold, envelope, exact witness, faithful-source argument and boundary prefactors here develop the supplied `proof.txt` and `replay.py` dated 10 December 2026, using the physical definitions of §§1096–1097 at the pinned revision above. The audit independently recomputed the positive square roots, original block traces and tensor risks, and checked the endpoint powers and convex-envelope argument. The rational data (1098.17) agree with the supplied replay. These are ordinary mathematical proofs awaiting Lean validation. The scope is the stated rank-one controlled phase model, its specified faithful-source perturbation, and the displayed boundary transfer windows. The unrestricted ordinary Petz coefficient and the arbitrary-faithful-reference loss-normalized optimum left open in §1097 remain open.
+

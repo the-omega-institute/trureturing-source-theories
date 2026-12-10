@@ -1,0 +1,64 @@
+**Theorem 1098.5 (Exact finite-reference witness with uniform ten-flag marginals).** In the family $B_\varepsilon$ of Theorem 1096.1 take
+
+$$
+\varepsilon=3,\qquad \beta=5/3,\qquad m=3/5,\qquad d=5/3,
+\qquad
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix}.
+\tag{1098.15}
+$$
+
+Use ten flags of weight $1/10$ each. The fair experiment assigns $(3+4i)/5$ to five flags and $(3-4i)/5$ to five flags. The antipodal experiment assigns $1$ to eight flags and $-1$ to two flags. Both original phase means are $3/5$. In both experiments the source and reference environmental marginals are $I_{10}/10$, the retained pair is $A,Q$, and the full reference has the same spectrum (the two eigenvalues of $B/10$, each repeated ten times). The same finite loss $\Delta$ is strictly positive, while
+
+$$
+\boxed{\xi_{\mathrm{antipodal}}>\xi_{\mathrm{fair}}
+=-\log(763353/866125)}.
+\tag{1098.16}
+$$
+
+*Proof and exact rational certificate.* The two reference determinants are $729/13225$ and $2025/13225$, so both references are faithful. Exact square-root certificates are
+
+$$
+B^{1/2}=\frac1{13\sqrt{115}}\begin{pmatrix}108&45\\45&61\end{pmatrix},\qquad
+Q^{-1/2}=\frac{\sqrt{115}}{45\sqrt{205}}\begin{pmatrix}79&-27\\-27&126\end{pmatrix}.
+$$
+
+Their product in (1098.1) gives
+
+$$
+\begin{aligned}
+w_z&=\frac1{65\sqrt{205}}
+\begin{pmatrix}948-135\bar z\\395-183\bar z\end{pmatrix},\\
+a(x)&=\frac{1106443-400530x}{866125},\qquad
+o(x)=\frac{916929-255960x}{866125},\\
+L&=\frac{4177}{5125},\qquad U=\frac{8917}{5125},\qquad
+r=\frac{108}{169},\qquad b=\frac{209853}{866125},\\
+q&=\frac{763353}{866125},\qquad
+\frac br=\frac{23317}{61500}<L<1<U,\qquad
+\frac45L+\frac15U=1.
+\end{aligned}
+\tag{1098.17}
+$$
+
+These identities can be checked solely by squaring the two real matrices and expanding the two squared moduli; they supply exact rational evidence for normalization and the strict inequality. Since
+
+$$
+h''(t)=\frac{rt-b}{t^2}>0\quad(L\le t\le U),
+$$
+
+strict Jensen gives $\frac45h(L)+\frac15h(U)>h(1)=0$, and (1098.9) proves (1098.16). The loss identity and all source/reference marginals follow from the original ten blocks in (1098.1). The return's flag weights are $a_j/10$.
+
+For an explicit positive-loss certificate, the resolvent formula for $\log$ gives
+
+$$
+\begin{aligned}
+\Delta&=\langle0,(\log Q-\log B)0\rangle\\
+&=\int_0^\infty
+\frac{(t+34/115)(45^2-27^2)/115^2}
+{\det(B+tI)\det(Q+tI)}\,dt>0.
+\end{aligned}
+\tag{1098.18}
+$$
+
+Both determinants are positive for $t\ge0$; the integral is finite and its integrand is strictly positive. Thus the loss and exponent separation concern actual finite faithful references at a fixed positive loss. $\square$
+

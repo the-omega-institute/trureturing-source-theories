@@ -2103,3 +2103,407 @@ Take $p=1/3$, $c=-1/5+i/4$, $m=3/5$ and $\beta=d=5/3$. The actual source qubit i
 The unrestricted ordinary Petz coefficient $C(2)$ and the loss-normalized optimum at arbitrary faithful references in this controlled model remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1098. Rank-one ordinary Petz recovery-to-decision transfer at fixed marginals
+
+This section continues §1097 at revision `d2fb59c00b4d7646e97beb096fe93e88f6392274` of `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md`. It adds statements without changing earlier entries. Logarithms are natural and trace norms are unhalved. The parameter $s\in[0,1]$ below is a Chernoff power; factors $1-m^2$ are written explicitly.
+
+**Theorem 1098.1 (Normalized physical experiment and scalar reduction).** Let $A=|0\rangle\langle0|$, let $B>0$ be a qubit density with nonzero off-diagonal entry, and let $0<m<1$. A diagonal change of basis makes that entry real and positive while preserving $A$ and all phase rotations. For a finite original law $\pi=(\pi_j,z_j)$ with $\pi_j>0$, $|z_j|=1$ and $\sum_j\pi_jz_j=m$, use the actual experiment of §1097.2:
+
+$$
+\begin{aligned}
+V_z&=\operatorname{diag}(1,z),\qquad Q=\Phi_m(B)>0,\qquad P=\Phi_m(A)=A,\\
+\rho_\pi&=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma_\pi=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,\\
+Y_\pi&=\sqrt{\sigma_\pi}(I_E\otimes Q^{-1/2}AQ^{-1/2})\sqrt{\sigma_\pi}.
+\end{aligned}
+\tag{1098.1}
+$$
+
+Undoing the same conditional $V_{z_j}$ on both tested states gives source block $\pi_jA$ and its own ordinary Petz return block $\pi_j|w_{z_j}\rangle\langle w_{z_j}|$, where
+
+$$
+\begin{aligned}
+w_z&=B^{1/2}V_z^*Q^{-1/2}|0\rangle,\\
+B^{1/2}&=\begin{pmatrix}u&k\\k&v\end{pmatrix},\qquad
+Q^{-1/2}|0\rangle=\begin{pmatrix}g\\h\end{pmatrix},\qquad
+u,v,k,g>0,\quad h<0.
+\end{aligned}
+$$
+
+Put $x=\Re z$, $a(x)=\|w_z\|^2$ and $o(x)=|\langle0,w_z\rangle|^2$. Both are affine in $x$, and
+
+$$
+\begin{aligned}
+a'(x)&=2k(u+v)gh<0,\qquad o(x)=r a(x)+b,\\
+r&=\frac{u}{u+v}>0,\qquad
+b=\frac{(uv-k^2)(ug^2-vh^2)}{u+v},\\
+L&=a(1),\qquad U=a(-1),\qquad 0<L<1<U,\\
+\mathbb E_\pi a&=1,\qquad 0\le o\le a,\qquad
+\mathbb E_\pi o=r+b=:q\in(0,1).
+\end{aligned}
+\tag{1098.2}
+$$
+
+The source and reference environmental marginals are $\operatorname{diag}(\pi_j)$; the return environmental marginal is $\operatorname{diag}(\pi_ja_j)$. In particular $Y_\pi$ has trace one. Every finite law on $[L,U]$ with mean one is realized by such a phase law. The retained source and reference and the loss
+
+$$
+\Delta=D(\rho_\pi\Vert\sigma_\pi)-D(A\Vert Q)
+=D(A\Vert B)-D(A\Vert Q)
+\tag{1098.3}
+$$
+
+are fixed by $B,m$.
+
+*Proof.* The positive square-root formula for a real positive $2\times2$ matrix gives the displayed signs. Direct multiplication gives
+
+$$
+\begin{aligned}
+w_z&=(ug+kh\bar z,\;kg+vh\bar z)^{\mathsf T},\\
+a(x)&=(u^2+k^2)g^2+(v^2+k^2)h^2+2k(u+v)ghx,\\
+o(x)&=u^2g^2+k^2h^2+2ukghx.
+\end{aligned}
+$$
+
+Subtracting $ra$ gives $b$. Invertibility gives $a(x)>0$. Since $\mathbb E_\pi V_zBV_z^*=Q$,
+
+$$
+\mathbb E_\pi a
+=\operatorname{Tr}\!\left(Q^{-1/2}AQ^{-1/2}Q\right)=1.
+$$
+
+Thus $a(m)=1$, and strict decrease with $-1<m<1$ gives $L<1<U$. The inequality $o\le a$ is the squared-component bound. At $z=m+i\sqrt{1-m^2}$ both components of $w_z$ have nonzero imaginary parts, so $0<o(m)<a(m)=1$, proving $0<q<1$. Conversely, invert the affine map $a(x)$; a mean-one law becomes a law on $[-1,1]$ with mean $m$. Replace each $x$ by equal weights on $x\pm i\sqrt{1-x^2}$, merging coincident endpoints. This preserves the real mean and makes the imaginary mean zero. Taking partial traces and using direct-sum relative entropy proves the marginal and loss identities. All blocks retain their actual traces. $\square$
+
+**Theorem 1098.2 (Exact finite-copy risk and elementary asymptotic exponent).** Test $\rho_\pi^{\otimes N}$ against $Y_\pi^{\otimes N}$ with equal priors. For $N$ independent flags drawn under $\pi$, put
+
+$$
+t=\prod_{i=1}^N a_i,\qquad j=\prod_{i=1}^N o_i.
+$$
+
+The exact optimal Bayes risk and its exponent are
+
+$$
+\boxed{R_N(\pi)=\mathbb E_{\pi^{\otimes N}}
+\frac{1+t-\sqrt{(1+t)^2-4j}}4},
+\qquad
+\boxed{\lim_{N\to\infty}-\frac1N\log R_N(\pi)
+=-\log\min_{0\le s\le1}M_\pi(s)},
+\tag{1098.4}
+$$
+
+$$
+M_\pi(s)=\mathbb E_\pi[o a^{-s}]
+=\mathbb E_\pi[(ra+b)a^{-s}].
+$$
+
+An optimal physical test reads the original flag tuple and then uses the positive spectral projection of the source-minus-return difference in that block, with the conditional rotations restored. The fair conjugate phases $m\pm i\sqrt{1-m^2}$ give $a=1$, $o=q$, and hence
+
+$$
+R_N(\mathrm{fair})=\frac{1-\sqrt{1-q^N}}2,
+\qquad \xi_{\mathrm{fair}}=-\log q.
+\tag{1098.5}
+$$
+
+*Proof.* In a flag tuple the unweighted source is a unit rank-one projector and the unweighted return has trace $t$ and squared overlap $j$ with that source. Their difference has at most two nonzero eigenvalues,
+
+$$
+\lambda_\pm=\frac{1-t\pm\sqrt{(1+t)^2-4j}}2.
+$$
+
+Here $0\le j\le t$, so the two signs are opposite or one eigenvalue is zero; the unhalved trace norm is $\sqrt{(1+t)^2-4j}$. Helstrom's binary minimum-error identity [H], summed with the original weights $\prod_i\pi_i$, gives (1098.4), because $\mathbb E t=1$. This is the rank-two Helstrom calculation for subnormalized branches; the two trace-one states are the full direct sums. Rationalization gives
+
+$$
+\frac{j}{2(1+t)}
+\le\frac{1+t-\sqrt{(1+t)^2-4j}}4
+=\frac{j}{1+t+\sqrt{(1+t)^2-4j}}
+\le\frac{j}{1+t}.
+\tag{1098.6}
+$$
+
+Here is a direct proof of the exponent, including minimizing powers at either endpoint. Write $K_N=\mathbb E[j/(1+t)]$. For fixed $s\in[0,1]$, tilt each physical flag weight to
+
+$$
+\widehat\pi_{s,j}=\frac{\pi_j o_j a_j^{-s}}{M_\pi(s)},
+\qquad Z=\sum_{i=1}^N\log a_i.
+$$
+
+Flags with $o_j=0$ receive zero tilted weight. Positivity of $L$ and $q$ ensures $M_\pi(s)>0$, and exactly
+
+$$
+K_N=M_\pi(s)^N\mathbb E_s\frac{e^{sZ}}{1+e^Z}.
+\tag{1098.7}
+$$
+
+The last integrand is at most one. Take a minimizer $s_*$. Differentiation shows that the tilted mean $\mu_*=-M_\pi'(s_*)/M_\pi(s_*)$ of $\log a$ is zero for $0<s_*<1$, nonpositive for $s_*=0$, and nonnegative for $s_*=1$. For any $\eta>0$, the law of large numbers gives probability tending to one to, respectively,
+
+$$
+|Z|\le\eta N,\qquad Z\le\eta N,\qquad Z\ge-\eta N.
+$$
+
+On the appropriate event, $e^{s_*Z}/(1+e^Z)\ge e^{-\eta N}/2$. Combining this with $K_N/2\le R_N\le K_N$ sandwiches the exponential rate between $-\log M_\pi(s_*)$ and $-\log M_\pi(s_*)+\eta$; let $\eta\downarrow0$.
+
+The power convention is $X^0=\mathbf1_{\operatorname{supp}X}$. With this convention,
+
+$$
+\operatorname{Tr}(\rho_\pi^sY_\pi^{1-s})=M_\pi(s)
+\quad(0\le s\le1),\qquad
+M_\pi(0)=q,\quad M_\pi(1)=\mathbb E(o/a).
+\tag{1098.8}
+$$
+
+Indeed $(|w\rangle\langle w|)^{1-s}=a^{-s}|w\rangle\langle w|$, including $s=1$ with the support convention. This also identifies (1098.4) with the known quantum Chernoff exponent [QC]; the rate proof above is elementary in this rank-one model. $\square$
+
+For the degenerate cases omitted from Theorem 1098.1, a diagonal $B$, $m=0$, or $m=1$ gives $a=1$ and constant $o=q$. Formula (1098.5) still applies. For a diagonal $B$ or $m=1$ one has $q=1$ and $R_N=1/2$. The asymptotic prefactor $1/4$ for a constant law used below requires $q<1$.
+
+**Theorem 1098.3 (Exact all-laws threshold).** Under Theorem 1098.1 every original phase law satisfies $\xi(\pi)\ge\xi_{\mathrm{fair}}$, and
+
+$$
+\xi(\pi)>\xi_{\mathrm{fair}}
+\quad\Longleftrightarrow\quad
+\mathbb E_\pi[(ra+b)\log a]>0.
+\tag{1098.9}
+$$
+
+All such phase laws have $\xi(\pi)=\xi_{\mathrm{fair}}$ if and only if
+
+$$
+\boxed{\frac br\ge H(U)},\qquad
+H(t)=\frac{t\log t-t+1}{t-1-\log t}\ (t>0,\ t\ne1),\qquad H(1)=1.
+\tag{1098.10}
+$$
+
+*Proof.* $M_\pi$ is convex, $M_\pi(0)=q$, and $M_\pi'(0)=-\mathbb E[(ra+b)\log a]$. A convex function on $[0,1]$ has minimum strictly below its value at zero exactly when its right derivative there is negative. This proves (1098.9).
+
+For $h(t)=(rt+b)\log t$, the tangent remainder at one is exactly
+
+$$
+h(t)-h(1)-h'(1)(t-1)
+=(t-1-\log t)\{rH(t)-b\}.
+\tag{1098.11}
+$$
+
+The function $H$ is strictly increasing on $(0,\infty)$. To verify this without an unstated monotonicity rule, put $p(t)=t\log t-t+1$ and $d_0(t)=t-1-\log t$. For $t\ne1$,
+
+$$
+\frac{p'(t)}{d_0'(t)}=\frac{t\log t}{t-1}=:G(t),\qquad
+G'(t)=\frac{t-1-\log t}{(t-1)^2}>0.
+$$
+
+For $t>1$, $H(t)$ is the weighted average of $G$ on $[1,t]$ with weight $d_0'(x)>0$; adding an upper interval strictly raises this average. For $t<1$ it is the weighted average on $[t,1]$ with weight $-d_0'(x)>0$; removing a lower interval strictly raises it. Both one-sided limits at one are one, by the second-order Taylor expansions of $p$ and $d_0$. Thus $b/r\ge H(U)$ makes (1098.11) nonpositive throughout $[L,U]$, and taking a mean-one expectation gives $\mathbb E h\le0$.
+
+Conversely suppose $b/r<H(U)$. For $0<\delta<1-L$ put mass $(U-1)/(U-1+\delta)$ at $1-\delta$ and mass $\delta/(U-1+\delta)$ at $U$. This law has mean one, and
+
+$$
+\mathbb E h
+=\frac{\delta}{U-1+\delta}
+\{h(U)-h(1)-h'(1)(U-1)\}+O(\delta^2)>0
+$$
+
+for all sufficiently small $\delta$. The bracket is strictly positive by (1098.11). The phase lift in Theorem 1098.1 is finite and physical, proving necessity. $\square$
+
+**Theorem 1098.4 (Optimized convex envelope and at most three phases).** At fixed $B,m$ the largest attainable exponent is
+
+$$
+\boxed{\max_\pi\xi(\pi)
+=-\log\min_{0\le s\le1}E(s)},\qquad
+E(s)=\operatorname{co}_{[L,U]} f_s(1),\qquad
+f_s(t)=(rt+b)t^{-s},
+\tag{1098.12}
+$$
+
+where $\operatorname{co}$ is the greatest convex minorant. The maximum is attained by a finite phase law with at most three phases. The following rules determine this envelope exactly.
+
+At $s=0$, $f_s$ is affine. At $s=1$, $f_s=r+b/t$ is convex for $b\ge0$ and concave for $b<0$. For $0<s<1$,
+
+$$
+f_s''(t)=s t^{-s-2}\{(1+s)b-(1-s)rt\}.
+\tag{1098.13}
+$$
+
+If $f_s$ is convex throughout, its envelope is itself. If it is concave throughout, its envelope is its chord from $L$ to $U$. In the remaining case set
+
+$$
+c_s=\frac{(1+s)b}{(1-s)r}\in(L,U),\qquad
+D_s(y)=f_s(U)-f_s(y)-(U-y)f_s'(y).
+$$
+
+If $D_s(L)\le0$, set $\ell=L$. Otherwise $\ell$ is the unique zero of $D_s$ in $(L,c_s)$. The envelope is $f_s$ on $[L,\ell]$ and the chord from $\ell$ to $U$ on $[\ell,U]$. Consequently the optimizing mean-one law can be chosen as $a=1$ whenever the envelope equals $f_s$ at one; otherwise $\ell<1$ and its weights are
+
+$$
+\mathbb P(a=\ell)=\frac{U-1}{U-\ell},\qquad
+\mathbb P(a=U)=\frac{1-\ell}{U-\ell},\qquad
+E(s)=\frac{(U-1)f_s(\ell)+(1-\ell)f_s(U)}{U-\ell}.
+\tag{1098.14}
+$$
+
+For the wholly concave case use $\ell=L$ in (1098.14).
+
+*Proof.* For any convex minorant $g\le f_s$, Jensen gives $\mathbb E f_s(a)\ge g(1)$. The point and chord laws just displayed attain the proposed envelope values, so they give the exact minimum over mean-one laws.
+
+It remains to justify the mixed-curvature envelope. One has $D_s'(y)=-(U-y)f_s''(y)<0$ on $(L,c_s)$ and $D_s(c_s)<0$, the latter by strict concavity between $c_s$ and $U$. These facts prove the asserted existence and uniqueness of $\ell$. The slope of the chord from $\ell$ to $U$ equals $f_s'(\ell)$ at an interior root and is at most $f_s'(L)$ when $\ell=L$. The derivative of $f_s$ minus that chord slope first increases, up to $c_s$, and then decreases. It starts nonnegative; since the difference vanishes at both chord endpoints, it stays nonnegative as a function value between them. Thus the chord lies below $f_s$. The proposed piecewise function is convex, with matching slopes at an interior $\ell$. Every convex minorant lies below $f_s$ on $[L,\ell]$ and below the endpoint chord on $[\ell,U]$, proving maximality.
+
+The probability measures on $[L,U]$ with mean one form a compact set. The integrand $f_s(t)$ is continuous jointly on the compact rectangle, so the joint minimum over this set and $s\in[0,1]$ exists. Minimizing first over the law gives (1098.12); the displayed envelope laws show that a finite law attains it. The point $a=U$ corresponds to $x=-1$, hence to the single phase $-1$. The other point $a=\ell$ lifts to at most two conjugate phases. A point mass at $a=1$ lifts to the fair conjugates. This proves the three-phase bound for the optimized exponent. $\square$
+
+**Theorem 1098.5 (Exact finite-reference witness with uniform ten-flag marginals).** In the family $B_\varepsilon$ of Theorem 1096.1 take
+
+$$
+\varepsilon=3,\qquad \beta=5/3,\qquad m=3/5,\qquad d=5/3,
+\qquad
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix}.
+\tag{1098.15}
+$$
+
+Use ten flags of weight $1/10$ each. The fair experiment assigns $(3+4i)/5$ to five flags and $(3-4i)/5$ to five flags. The antipodal experiment assigns $1$ to eight flags and $-1$ to two flags. Both original phase means are $3/5$. In both experiments the source and reference environmental marginals are $I_{10}/10$, the retained pair is $A,Q$, and the full reference has the same spectrum (the two eigenvalues of $B/10$, each repeated ten times). The same finite loss $\Delta$ is strictly positive, while
+
+$$
+\boxed{\xi_{\mathrm{antipodal}}>\xi_{\mathrm{fair}}
+=-\log(763353/866125)}.
+\tag{1098.16}
+$$
+
+*Proof and exact rational certificate.* The two reference determinants are $729/13225$ and $2025/13225$, so both references are faithful. Exact square-root certificates are
+
+$$
+B^{1/2}=\frac1{13\sqrt{115}}\begin{pmatrix}108&45\\45&61\end{pmatrix},\qquad
+Q^{-1/2}=\frac{\sqrt{115}}{45\sqrt{205}}\begin{pmatrix}79&-27\\-27&126\end{pmatrix}.
+$$
+
+Their product in (1098.1) gives
+
+$$
+\begin{aligned}
+w_z&=\frac1{65\sqrt{205}}
+\begin{pmatrix}948-135\bar z\\395-183\bar z\end{pmatrix},\\
+a(x)&=\frac{1106443-400530x}{866125},\qquad
+o(x)=\frac{916929-255960x}{866125},\\
+L&=\frac{4177}{5125},\qquad U=\frac{8917}{5125},\qquad
+r=\frac{108}{169},\qquad b=\frac{209853}{866125},\\
+q&=\frac{763353}{866125},\qquad
+\frac br=\frac{23317}{61500}<L<1<U,\qquad
+\frac45L+\frac15U=1.
+\end{aligned}
+\tag{1098.17}
+$$
+
+These identities can be checked solely by squaring the two real matrices and expanding the two squared moduli; they supply exact rational evidence for normalization and the strict inequality. Since
+
+$$
+h''(t)=\frac{rt-b}{t^2}>0\quad(L\le t\le U),
+$$
+
+strict Jensen gives $\frac45h(L)+\frac15h(U)>h(1)=0$, and (1098.9) proves (1098.16). The loss identity and all source/reference marginals follow from the original ten blocks in (1098.1). The return's flag weights are $a_j/10$.
+
+For an explicit positive-loss certificate, the resolvent formula for $\log$ gives
+
+$$
+\begin{aligned}
+\Delta&=\langle0,(\log Q-\log B)0\rangle\\
+&=\int_0^\infty
+\frac{(t+34/115)(45^2-27^2)/115^2}
+{\det(B+tI)\det(Q+tI)}\,dt>0.
+\end{aligned}
+\tag{1098.18}
+$$
+
+Both determinants are positive for $t\ge0$; the integral is finite and its integrand is strictly positive. Thus the loss and exponent separation concern actual finite faithful references at a fixed positive loss. $\square$
+
+**Theorem 1098.6 (Robustness for faithful sources).** In the same two ten-flag experiments keep (1098.15) and replace the source by $A_\delta=\operatorname{diag}(1-\delta,\delta)$. For all sufficiently small $\delta>0$, both source–return pairs are faithful and their optimal collective equal-prior exponents still satisfy
+
+$$
+\xi_{\mathrm{antipodal},\delta}>\xi_{\mathrm{fair},\delta}.
+$$
+
+They have the same retained source/reference pair $A_\delta,Q$, the same source and reference environmental marginal $I_{10}/10$, the same reference spectrum, and the same strictly positive loss $D(A_\delta\Vert B)-D(A_\delta\Vert Q)$.
+
+*Proof.* Write $K_z=B^{1/2}V_z^*Q^{-1/2}$ and $T_{\delta,z}=K_zA_\delta K_z^*$. The matrices $K_z$ are invertible, so $T_{\delta,z}>0$ for $0<\delta<1$. The quantum Chernoff theorem [QC] identifies the operational exponent with minus the logarithm of
+
+$$
+C_{\pi,\delta}=\min_{0\le s\le1}C_{\pi,\delta}(s),\qquad
+C_{\pi,\delta}(s)=\sum_j\pi_j\operatorname{Tr}
+\bigl[A_\delta^s T_{\delta,z_j}^{1-s}\bigr].
+\tag{1098.19}
+$$
+
+For $\delta>0$ the two endpoint values are one. At $\delta=0$ they are the supported values in (1098.8). The following argument keeps this distinction explicit.
+
+For each fair flag, $T_{0,z}$ is a rank-one projector of trace one and $\operatorname{Tr}(AT_{0,z})=q$. Its top eigenvalue $\lambda_{\delta,z}$ tends to one, and its top spectral projection $\Pi_{\delta,z}$ tends to $T_{0,z}$. For $0<\delta<1/2$, one nonnegative term in the double spectral expansion of the trace in (1098.19) is
+
+$$
+(1-\delta)^s\lambda_{\delta,z}^{1-s}
+\operatorname{Tr}(A\Pi_{\delta,z})=q+o(1),
+$$
+
+uniformly for $0\le s\le1$. Uniformity follows because both positive bases tend to one and the spectral projections converge. Every other spectral term is nonnegative. Averaging therefore gives $C_{\mathrm{fair},\delta}(s)\ge q-o(1)$ uniformly in $s$. At the fixed interior power $s=1/2$, continuity of positive matrix powers gives convergence to $q$. Hence $C_{\mathrm{fair},\delta}\to q$.
+
+For the antipodal law, (1098.9) supplies a fixed interior $s_0\in(0,1)$ and $\gamma>0$ with $M_{\mathrm{antipodal}}(s_0)=q-\gamma$. At this fixed interior power, continuity gives $C_{\mathrm{antipodal},\delta}(s_0)\to q-\gamma$. Thus, for sufficiently small $\delta$, its minimum is strictly smaller than the fair minimum, proving the exponent inequality. All marginal and loss identities continue to follow from the actual blocks, since $\Phi_m(A_\delta)=A_\delta$. Finally the loss is continuous at zero (indeed it is $\operatorname{Tr}A_\delta(\log Q-\log B)$), and (1098.18) makes its limit positive. Here $\delta$ is fixed before taking the large-copy limit. $\square$
+
+**Theorem 1098.7 (Boundary finite-risk extrema, prefactors, and finite-reference transfer).** Keep the source pole $A=|0\rangle\langle0|$ and the reference family of §1096.1. Fix $\beta>0$, $0\le m<1$ and any finite original law of mean $m$. Put $d^2=1+(1-m^2)\beta^2$ and $q=d^{-2}\in(0,1)$. The limiting return density as $\varepsilon\downarrow0$ has branch vector and scalar data
+
+$$
+w_{0,z}=\frac1d\begin{pmatrix}1\\\beta(1-m\bar z)\end{pmatrix},\qquad
+a_0(z)=\frac{1+\beta^2|1-mz|^2}{d^2},\qquad
+o_0(z)=q,\qquad \mathbb E a_0=1.
+\tag{1098.20}
+$$
+
+For the normalized pair $\rho_\pi,Y_{0,\pi}$ every phase law has exponent $\log d^2$. At every finite $N$ the risk is minimized by the fair conjugate law and maximized by the antipodal law with weights $(1+m)/2$ at $1$ and $(1-m)/2$ at $-1$. More precisely,
+
+$$
+\frac{1-\sqrt{1-q^N}}2
+\le R_{N,0}(\pi)\le R_{N,0}(\mathrm{antipodal}),
+\qquad
+\lim_{N\to\infty}\frac{R_{N,0}(\pi)}{q^N}
+=\begin{cases}
+1/4,&a_0=1\ \text{almost surely},\\
+1/2,&a_0\ \text{is nonconstant}.
+\end{cases}
+\tag{1098.21}
+$$
+
+For the actual finite-reference return on these same original flags set
+
+$$
+b_\varepsilon=\sum_j\pi_j\|T_{\varepsilon,z_j}-T_{0,z_j}\|_1
+=\|Y_{\varepsilon,\pi}-Y_{0,\pi}\|_1.
+$$
+
+Then the optimal equal-prior risks satisfy
+
+$$
+|R_{N,\varepsilon}(\pi)-R_{N,0}(\pi)|\le\frac{Nb_\varepsilon}{4}.
+\tag{1098.22}
+$$
+
+Consequently the prefactor in (1098.21) transfers to moving faithful references $\varepsilon_N>0$ whenever $Nb_{\varepsilon_N}=o(q^N)$. The uniform estimate of §1097.3 gives $b_\varepsilon=O(\varepsilon)$ at fixed $\beta$, so $\varepsilon_N=o(q^N/N)$ suffices; for example $\varepsilon_N=q^{2N}/N$.
+
+*Proof.* Formula (1098.20) is $K_{0,z}|0\rangle$ from Theorem 1096.1. Its mean squared norm is one, so it defines a return density on the original carrier. This is a limit of faithful-reference returns; the reference at zero need not support the source. The rank-two calculation of Theorem 1098.2 applies to this limiting pair. Its Chernoff trace is $q\mathbb E a_0^{-s}\ge q$ by Jensen for $s\ge0$, with equality at $s=0$, proving the common exponent.
+
+For fixed $j=q^N$ let $F_j(t)=(1+t-\sqrt{(1+t)^2-4j})/4$. Here $a_0\ge q$, hence $t\ge j$, and $0<j<1$ makes the discriminant positive. Direct differentiation gives
+
+$$
+F_j''(t)=\frac{j}{((1+t)^2-4j)^{3/2}}>0.
+$$
+
+Since $\mathbb E t=1$, Jensen proves the lower bound and the fair law attains it. For the upper bound let $L_0=a_0(1)$ and $U_0=a_0(-1)$. If they coincide every law gives $a_0=1$. Otherwise, holding the other positive factors fixed makes $F_j(\prod_i a_i)$ convex in each $a_i\in[L_0,U_0]$. Its secant upper bound replaces that factor by the endpoint law of mean one. Apply this successively to the independent factors. The resulting endpoint weights are $(1+m)/2$ and $(1-m)/2$, so the antipodal law attains the upper bound.
+
+For a nonconstant $a_0$, strict Jensen gives $\mathbb E\log a_0<0$. On an infinite independent flag sequence, $t_N\to0$ almost surely by the law of large numbers. Rationalization yields
+
+$$
+\frac{R_{N,0}(\pi)}{q^N}
+=\mathbb E\frac1{1+t_N+\sqrt{(1+t_N)^2-4q^N}}\longrightarrow\frac12.
+$$
+
+The integrand is at most one, so bounded convergence applies. For a constant $a_0$ its mean forces $a_0=1$; substituting $t_N=1$ makes the same limit $1/4$. The strict inequality $q<1$ is used in both limits.
+
+Finally, the source is unchanged, both returns have trace one, and the tensor telescoping bound gives $\|Y_{\varepsilon,\pi}^{\otimes N}-Y_{0,\pi}^{\otimes N}\|_1\le Nb_\varepsilon$. Helstrom's identity then gives (1098.22). Dividing by $q^N$ proves the stated transfer under its explicit scale condition. Thus (1098.21) describes boundary prefactors and their controlled transfer along moving finite references. $\square$
+
+### Sources and scope for §1098
+
+[H] C. W. Helstrom, *Quantum Detection and Estimation Theory*, Academic Press, 1976, binary minimum-error discrimination. The rank-two eigenvalue specialization, including unequal branch traces, is derived in Theorem 1098.2.
+
+[QC] K. M. R. Audenaert, J. Calsamiglia, R. Muñoz-Tapia, E. Bagan, Ll. Masanes, A. Acín and F. Verstraete, *The Quantum Chernoff Bound*, [quant-ph/0610027v1](https://arxiv.org/abs/quant-ph/0610027v1). The finite-dimensional i.i.d. collective testing exponent is used in Theorem 1098.6. The converse attribution is also to M. Nussbaum and A. Szkoła, *The Chernoff lower bound for symmetric quantum hypothesis testing*, [quant-ph/0607216](https://arxiv.org/abs/quant-ph/0607216), as in §§1088–1089. Chernoff theory and Helstrom's identity are established results.
+
+The scalar reduction, all-laws threshold, envelope, exact witness, faithful-source argument and boundary prefactors here develop the supplied `proof.txt` and `replay.py` dated 10 December 2026, using the physical definitions of §§1096–1097 at the pinned revision above. The audit independently recomputed the positive square roots, original block traces and tensor risks, and checked the endpoint powers and convex-envelope argument. The rational data (1098.17) agree with the supplied replay. These are ordinary mathematical proofs awaiting Lean validation. The scope is the stated rank-one controlled phase model, its specified faithful-source perturbation, and the displayed boundary transfer windows. The unrestricted ordinary Petz coefficient and the arbitrary-faithful-reference loss-normalized optimum left open in §1097 remain open.
+
+## 追加锚（本行以下为增补区）
