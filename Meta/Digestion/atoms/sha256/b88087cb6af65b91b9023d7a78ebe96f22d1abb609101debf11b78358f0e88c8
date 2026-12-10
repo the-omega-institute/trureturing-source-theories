@@ -1,0 +1,24 @@
+**Theorem 480.1 (A uniform phase bound from warm conditional entropy).** Write $a\ge b>0$ and $c\ge d\ge0$ for the two pairs of roots. Set
+$$
+ g=\alpha(r)-\alpha(R)>0,\qquad
+ P_{\min}=\frac1{1+r^3},\qquad
+ \mathcal G=(a-b)(c-d)(a+b+c+d).
+$$
+If $d^3/(b^3+d^3)\le P_{\min}/2$, then every endpoint satisfies
+$$
+ D_{ij}\ge \frac{g b^3 P_{\min}^2}{2}.
+\tag{480.1}
+$$
+Consequently $\Delta(M)\ge0$ at every angle and phase whenever
+$$
+ \kappa(R)\mathcal G\le 4g b^3 P_{\min}^2 .
+\tag{480.2}
+$$
+On the rank-down face $d=0$, (480.1) improves to $D_{ij}\ge g b^3\log(1+r^{-3})$, and the right side in (480.2) can be replaced by $8g b^3\log(1+r^{-3})$. The same conclusions hold with the two root pairs exchanged.
+
+**Proof.** At a last-classical endpoint, each last-basis vector has one coordinate from each root block. In the last-basis branch containing $d$, its partner is $h\in\{a,b\}$. With $T=a^3+b^3+c^3+d^3$, that branch has mass $(h^3+d^3)/T$ and its diagonal warm conditional density has probability $d^3/(h^3+d^3)$ in the $d$ coordinate. The warm Gibbs probability of that coordinate is at least $P_{\min}$. Hence its relative entropy is at least $P_{\min}^2/2$ by Pinsker in the natural-log convention. For $d=0$ the conditional is pure and its entropy relative to the warm Gibbs state is at least $-\log(1-P_{\min})=\log(1+r^{-3})$.
+
+The one-mode inequality at the warm actual cap bounds its energy below by $\alpha(r)$ times that entropy. Evaluating the conditional term at the common cap therefore retains at least $g$ times its relative entropy. By Theorem 472.1 the original last-classical deficit controls the sum of this conditional term, the other warm conditional and the last-mode term. The latter two are nonnegative by Corollary 472.2. Multiplication by $T$ gives (480.1) and its rank-down improvement.
+
+For any complex $U$, the last-jump entries satisfy $|d_0f_0|=|U_{00}|^2(1-|U_{00}|^2)\le1/4$. Thus the adverse coupling $k$ in (479.6) is at most $\kappa(R)\mathcal G/4$. A common endpoint floor $m$ gives $\sqrt{D_{00}D_{11}}+\sqrt{D_{01}D_{10}}\ge2m$. Taking the floors just proved yields (480.2) and its rank-down version. The argument for the exchanged pairs uses the same warm conditional decomposition.
+

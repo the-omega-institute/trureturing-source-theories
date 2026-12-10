@@ -3653,3 +3653,50 @@ norm contraction or resolve Conjecture 3.14. No Lean/kernel run,
 freezing, official acceptance or publication is claimed by this draft.
 
 ## 追加锚（本行以下为增补区）
+
+## 480. A separated-field rank-down tube for the signed two-CAR deficit
+
+Use the full original deficit (479.2) for Wu v1, Conjecture 3.14 and Remark 3.15, equation (3.54) at exponent three. The real finite actual root odds satisfy $1\le r<R$, and the common cap is $3\log R$. Keep the same physical two-block root matrix, both signed jumps, and the four full endpoint deficits $D_{ij}$ in (479.4)–(479.5). The basis $U$, corner angles and both complex phases are unrestricted.
+
+**Theorem 480.1 (A uniform phase bound from warm conditional entropy).** Write $a\ge b>0$ and $c\ge d\ge0$ for the two pairs of roots. Set
+$$
+ g=\alpha(r)-\alpha(R)>0,\qquad
+ P_{\min}=\frac1{1+r^3},\qquad
+ \mathcal G=(a-b)(c-d)(a+b+c+d).
+$$
+If $d^3/(b^3+d^3)\le P_{\min}/2$, then every endpoint satisfies
+$$
+ D_{ij}\ge \frac{g b^3 P_{\min}^2}{2}.
+\tag{480.1}
+$$
+Consequently $\Delta(M)\ge0$ at every angle and phase whenever
+$$
+ \kappa(R)\mathcal G\le 4g b^3 P_{\min}^2 .
+\tag{480.2}
+$$
+On the rank-down face $d=0$, (480.1) improves to $D_{ij}\ge g b^3\log(1+r^{-3})$, and the right side in (480.2) can be replaced by $8g b^3\log(1+r^{-3})$. The same conclusions hold with the two root pairs exchanged.
+
+**Proof.** At a last-classical endpoint, each last-basis vector has one coordinate from each root block. In the last-basis branch containing $d$, its partner is $h\in\{a,b\}$. With $T=a^3+b^3+c^3+d^3$, that branch has mass $(h^3+d^3)/T$ and its diagonal warm conditional density has probability $d^3/(h^3+d^3)$ in the $d$ coordinate. The warm Gibbs probability of that coordinate is at least $P_{\min}$. Hence its relative entropy is at least $P_{\min}^2/2$ by Pinsker in the natural-log convention. For $d=0$ the conditional is pure and its entropy relative to the warm Gibbs state is at least $-\log(1-P_{\min})=\log(1+r^{-3})$.
+
+The one-mode inequality at the warm actual cap bounds its energy below by $\alpha(r)$ times that entropy. Evaluating the conditional term at the common cap therefore retains at least $g$ times its relative entropy. By Theorem 472.1 the original last-classical deficit controls the sum of this conditional term, the other warm conditional and the last-mode term. The latter two are nonnegative by Corollary 472.2. Multiplication by $T$ gives (480.1) and its rank-down improvement.
+
+For any complex $U$, the last-jump entries satisfy $|d_0f_0|=|U_{00}|^2(1-|U_{00}|^2)\le1/4$. Thus the adverse coupling $k$ in (479.6) is at most $\kappa(R)\mathcal G/4$. A common endpoint floor $m$ gives $\sqrt{D_{00}D_{11}}+\sqrt{D_{01}D_{10}}\ge2m$. Taking the floors just proved yields (480.2) and its rank-down version. The argument for the exchanged pairs uses the same warm conditional decomposition.
+
+**Proposition 480.2 (A faithful four-root example at unequal fields).** At $(r,R)=(2,16)$, take $(a,b,c,d)=(1,99/100,1/4,1/100)$. Every angle and phase has strictly positive original deficit. The conclusion persists in an open neighborhood of these roots and fields inside $1<r<R$ and the physical two-block orbit.
+
+**Proof.** Here $P_{\min}=1/9$ and $d^3/(b^3+d^3)=1/970300<1/18$. From (479.1) and (479.4),
+$$
+ g=\frac{213}{1456\log 2}>\frac17,\qquad \kappa(16)=\frac{36}{241}.
+$$
+The inequality uses $\log 2<1$ and $213/1456>1/7$. The exact rational comparison is
+$$
+ \frac{36}{241}\left(\frac1{100}\right)\left(\frac{24}{100}\right)
+                 \left(\frac94\right)
+ < \frac4{7\cdot81}\left(\frac{99}{100}\right)^3.
+\tag{480.3}
+$$
+Thus the two tests of Theorem 480.1 hold strictly. The four endpoints are strictly positive, and Theorem 479.1's strict margin gives strict positivity in the interior angles. At an angle boundary the four positive endpoints are combined with nonnegative weights of sum one and the phase term vanishes. The strict inequalities persist by continuity. All four roots are positive and distinct, and the physical observable is obtained by the congruence in §479.1.
+
+On the collapsed slice $a=b$, the vanishing phase term was already included in Theorem 479.1. Theorem 480.1 gives a quantitative extension to independent moving roots. The example in Proposition 480.2 has ordered middle cube gap $(99/100)^3-(1/4)^3>1/2$, outside the small middle-gap regime of Theorem 36.1, and the physical fields are outside the field box of Theorem 479.2. The full noncollapsed orbit, unrestricted inputs and the sharp time equivalence in Wu's Conjecture 3.14 remain open.
+
+## 追加锚（本行以下为增补区）
