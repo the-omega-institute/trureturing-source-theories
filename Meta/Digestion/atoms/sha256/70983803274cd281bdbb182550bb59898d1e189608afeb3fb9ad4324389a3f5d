@@ -1,0 +1,18 @@
+### 199.7. Exact replay, attribution and the remaining original problem
+
+The supplied proof and standard-library replay were reviewed against the cached original v1 TeX and the fixed Theory revision above. The TeX's displayed game is at lines 427–435, Question 6.1 at 1213–1215. Its integer-box/pigeonhole arguments at 738–746 and 1105–1117 do not turn a bounded $K$ box into a finite set. The supplied replay was rerun with only its fixed-pin literal updated from `8f3882e78f341127857b37ffde30572b94f546d6` to the revision above; artifact writes were confined to the independent research directory. All twelve present `MEYEROVITCH_YOUNG*.md` files matched their requested-pin blobs byte for byte. No new live literature search is asserted.
+
+An independently written exact checker, importing no supplied checker code, expands (199.5), constructs all physical pair matrices and verifies the small certificates. Both implementations use rational pairs $a+b\sqrt2$ and exact square comparisons for order; floating-point tolerances are not used.
+
+| Exact check | Supplied replay, rerun | Independent replay |
+| --- | --- | --- |
+| Whole legal Alice words, lengths $0$–$3$ | 139 from $A$ | 170 from both $A,B$ |
+| Free Bob start and each prescribed Bob start | 556 endpoint rows, 18,870 whole Bob walks | 680 endpoint rows, 22,512 whole Bob walks |
+| Actual pair formulas | 2,304 point checks | 172 checks at all 43 vertices of the exact branch arrangement |
+| Sorted full-row dominance | 600 point checks | 48 checks on the sorted half-square arrangement |
+| Preparation/loop replacements | Exact supplied point checks | 258 arrangement-vertex checks |
+| Closed uncut survivor counts | $2,3,3,3,2,1,0$ | Same, with all intermediate intervals |
+| First strict-reset arcs and nonnegative potential slacks | All 12 | All 12, with exactly two zero slacks |
+| Same-time preparation rows | 819 for $k=0,\ldots,12$ | 140 for $k=0,\ldots,6$ |
+| Period and actually reached time-21 eigenrow | Exact matrix identities | Independent exact matrix identities; all eight start conventions reach $D$ after $L$ or $RL$, then $P^2$ |
+| Lower bounds at physical prefixes | All 1,281 prefixes of $LP^{128}$ | 492 prefixes across both Alice starts and all four Bob start conventions |

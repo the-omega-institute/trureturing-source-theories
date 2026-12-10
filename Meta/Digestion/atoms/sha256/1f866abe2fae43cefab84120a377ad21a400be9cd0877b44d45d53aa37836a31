@@ -1,0 +1,24 @@
+### 199.6. The true reachable square and a literal coupled continuation
+
+The boundary reduction above is an optimization comparison. The actual projective state remains two dimensional. After $L$, fix $k\ge0$ and choose independently $0\le a,b\le k$. Use $a$ balanced $U_X$ rotation pairs and $k-a$ copies of $U_IR$, followed by $b$ balanced $U_Y$ rotation pairs and $k-b$ copies of $U_IR$. At phase below $q$ choose plus; otherwise choose minus. All signs are fixed by the prescribed counts, before Bob responds. On these preparation phases the $h=1$ designated diagonals attain the minima, and each return fixes the phase.
+
+Putting $x_j=\{j\theta\}$ and $c(x,y)=(-(x+y),2x-y,2y-x)/3$, the **actual full row**, including every fee, at the common physical time $1+4k$ is
+
+$$
+S(w_{kab})=(-1-20k)\mathbf1+c(x_a,x_b).
+\tag{199.19}
+$$
+
+There are exactly $(k+1)^2$ distinct rows at that time. Irrationality makes the $x_j$ distinct; independent irrational rotation and the ability to choose $k\ge\max(a,b)$ make their union dense in $[0,1]^2$. Equation (199.9) gives the opposite inclusion for all positive prefixes ending at $A$. Thus the true reachable closure at $A$ is **exactly** the square, not a postulated ambient box. From other initial vertices the actual prefix $L$, or $RL$, gives the same dense family up to bounded initial time. A finite exceptional row at time zero is not included in this positive-prefix projective closure.
+
+The parked coordinate also changes an actual continuation payoff. At the same length-five preparation prefixes with phases $(\theta,0)$ and $(\theta,\theta)$, the common physical suffix $X_-R$ has respective residual free-terminal payoffs
+
+$$
+-2q/3-r,\qquad -2q/3+r.
+\tag{199.20}
+$$
+
+Each residual subtracts its own prefix's actual free-terminal payoff, including the fee. Their difference is $\theta$. This is compatible with Lemma 199.2: value dominance does not assert equality of wordwise residuals under a one-coordinate projection.
+
+For a second check of scope, $M_X^{-r}(+)$ has three exhibited nonzero two-by-two mixed-difference magnitudes $q,1,1-r$. All are distinct. Row and column offsets cancel in mixed differences, and independent row/column permutations preserve the collection of all such magnitudes. A common-toll matrix has only $|c|,2|c|$ as possible nonzero magnitudes. These literal matrices are therefore outside that offsets/permutations family. The negative off-diagonal coupling is also outside §193's optional **nonnegative** off-diagonal increments.
+

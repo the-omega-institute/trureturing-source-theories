@@ -1,0 +1,31 @@
+**Lemma 199.2 (Sorted full-row dominance).** If $0\le x\le y\le1$, then for either fixed sign, advancing $x$ gives a componentwise larger **full output row** than advancing $y$, after sorting only output coordinates $1,2$ in each row. The scalar score is retained in this comparison.
+
+*Proof.* For plus both gains equal $-\theta/3$. Put
+
+$$
+A=\min(x+\theta,1,y+\theta-r),\qquad
+B=\min(y+\theta,1,x+\theta-r).
+$$
+
+The sorted normalized pairs are $(\min(A,y),\max(A,y))$ and $(x,B)$, since $B\ge x$. Both $A,y$ are at least $x$. If $B\le y$ the larger-coordinate comparison follows; otherwise $B$ is at most each of $x+\theta,1,y+\theta-r$, so $B\le A$.
+
+For minus put $u=\min(x,y-r)$, $v=x-r=\min(y,x-r)$, $a=(q-u)_+$ and $b=(q-v)_+$. Then
+
+$$
+u\ge v,\qquad u-v=\min(r,y-x),\qquad
+0\le b-a\le u-v\le y-x.
+$$
+
+The gains obey $q/3-a\ge q/3-b$. The respective sorted normalized pairs are
+
+$$
+\bigl((u-q)_+,\min(1,y+a)\bigr),\qquad
+\bigl((v-q)_+,\min(1,x+b)\bigr).
+$$
+
+They are ordered componentwise because $u\ge v$ and $y+a\ge x+b$. They are already sorted: the active component is at most $x$ in both cases and the parked component is at least its previous value. Adding the ordered gains proves the full-row assertion. All inequalities are weak. $\square$
+
+For $k$ remaining critical pairs, the optimum terminal minimum $B_k(S)$ is monotone in the raw row, commutes with common scalar shifts, and is symmetric under exchanging coordinates $1,2$. The symmetry exchanges physical $X,Y$ choices and preserves $R$. Lemma 199.2 and finite-horizon backward induction therefore allow an optimal choice to advance a smaller coordinate at each pair, for either chosen sign. This compares Alice's whole-word optima; it makes no online choice of a Bob path.
+
+Sorting the input as $(0,m,M)$, $m\le M$, and raising $M$ to $1$ can only raise $B_k$. From $(0,m,1)$, smaller-coordinate choices keep the parked coordinate exactly $1$; choose $X$ at a tie. Thus the one-dimensional boundary below is an exact upper comparison for every actual core block, including arbitrarily many axis switches. Conversely every fixed boundary word can be run from an actual finite row with only bounded discrepancy: monotonicity and common additive equivariance imply $\|F_w(S)-F_w(T)\|_\infty\le\|S-T\|_\infty$ for every physical word. Literal reachability of the comparison boundary is not assumed.
+
