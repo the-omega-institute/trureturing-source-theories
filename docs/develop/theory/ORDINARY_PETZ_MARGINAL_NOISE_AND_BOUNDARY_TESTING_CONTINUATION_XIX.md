@@ -2797,3 +2797,340 @@ $$
 The untuned boundary choice $r_N=1/N$, $m_N=1-2/N$ has $d_N^2=1+4/N-4/N^2$ and total loss tending to four. The bracket construction instead gives faithful experiments with total loss exactly four and the same limits. Thus even with minimal common flag count and all the original marginal and reference-spectrum constraints, exactly equal total losses do not determine the attained critical collective error.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 1100. Ordinary Petz recovery from averaged square-root commutation alone
+
+**Theorem 1100.1 (Square-root commutation on the faithful normalized reference chart).** Let $R,E$ be finite-dimensional retained and environmental spaces. Let $B>0$ be a density with its actual marginals
+
+$$
+Q=\operatorname{Tr}_E B,\qquad \tau=\operatorname{Tr}_R B,
+$$
+
+and suppose $[B,I_R\otimes\tau]=0$. Both marginals are faithful. Define
+
+$$
+T=B(I_R\otimes\tau^{-1})>0,\qquad
+\mathbb E_\tau(H)=\operatorname{Tr}_E[(I_R\otimes\sqrt\tau)H(I_R\otimes\sqrt\tau)],
+\qquad J=\mathbb E_\tau(\sqrt T).
+\tag{1100.1}
+$$
+
+Assume only $[J,Q]=0$. For every retained density $P\ge0$, set $A=P\otimes\tau$ and use the whole ordinary Petz return for the actual channel $\mathcal N=\operatorname{Tr}_E$:
+
+$$
+Y=\mathcal R_{B,\mathcal N}(P)
+=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt B,
+\qquad \Delta=D(A\Vert B)-D(P\Vert Q).
+\tag{1100.2}
+$$
+
+Then $Y$ is a density and, for every integer $N\ge1$,
+
+$$
+\boxed{F(A,Y)\ge e^{-\Delta/2},\qquad
+\frac12\|A^{\otimes N}-Y^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}.}
+\tag{1100.3}
+$$
+
+Here $F$ is root fidelity, logarithms are natural, and trace norms are unhalved. In particular,
+
+$$
+\|A-Y\|_1^2\le4(1-e^{-\Delta})\le4\Delta.
+\tag{1100.4}
+$$
+
+No commutation of $P$ with $Q,J$, or $\mathbb E_\tau(\log T)$ is assumed; nor is commutation of $\mathbb E_\tau(\log T)$ with $Q$ required.
+
+*Proof.* Environmental commutation makes $T$ positive and commuting with $I_R\otimes\tau$. The actual marginal identities imply
+
+$$
+\operatorname{Tr}_R T=I_E,\qquad \mathbb E_\tau(T)=Q,
+\qquad \mathbb E_\tau(I_{R\otimes E})=I_R.
+\tag{1100.5}
+$$
+
+The weighted partial trace is unital and completely positive. The physical source has retained and environmental marginals $P,\tau$, and the physical reference has marginals $Q,\tau$. The return is normalized by the actual retained reference:
+
+$$
+\operatorname{Tr}Y
+=\operatorname{Tr}\!\left(PQ^{-1/2}(\operatorname{Tr}_E B)Q^{-1/2}\right)=1.
+$$
+
+Its marginals are the actual operators $\operatorname{Tr}_E Y$ and $\operatorname{Tr}_R Y$ obtained from (1100.2); neither is replaced or prescribed to equal the corresponding source marginal. In particular no conditional return is divided by its trace.
+
+Take Hilbert–Schmidt amplitudes
+
+$$
+U=\sqrt P\otimes\sqrt\tau,\qquad
+V=\sqrt B\,(Q^{-1/2}\sqrt P\otimes I_E).
+$$
+
+They have norm one and satisfy $UU^*=A$, $VV^*=Y$. Since $\sqrt B=\sqrt T(I_R\otimes\sqrt\tau)$, their overlap is
+
+$$
+f=\operatorname{Tr}(U^*V)=\operatorname{Tr}(PJQ^{-1/2})
+=\operatorname{Tr}(PX),\qquad X=JQ^{-1/2}>0.
+\tag{1100.6}
+$$
+
+The last positivity uses $[J,Q]=0$ and faithfulness; hence $0<f\le1$. Operator Jensen for the logarithm gives
+
+$$
+2\log J\ge2\mathbb E_\tau(\log\sqrt T)=\mathbb E_\tau(\log T),
+\qquad
+2\log X=2\log J-\log Q\ge\mathbb E_\tau(\log T)-\log Q.
+\tag{1100.7}
+$$
+
+There is no logarithm of a noncommuting product in this step. On the other hand, environmental commutation gives $\log B=\log T+I_R\otimes\log\tau$. Cancelling the supported source entropy and the environmental entropy exactly yields
+
+$$
+\Delta=\operatorname{Tr}P[\log Q-\mathbb E_\tau(\log T)]\ge0.
+\tag{1100.8}
+$$
+
+This is valid even for singular $P$, with $0\log0=0$; $B,Q,\tau$ remain faithful, so every loss is finite. The final nonnegativity is data processing. The spectral projections of $X$ define a probability measure with weights $\operatorname{Tr}(P\Pi_x)$. Scalar Jensen and (1100.7) therefore imply
+
+$$
+\log f\ge\operatorname{Tr}(P\log X)\ge-\Delta/2.
+\tag{1100.9}
+$$
+
+For the vectorization convention $|H\rangle\!\rangle=\sum_{a,b}H_{ab}|a\rangle|\bar b\rangle$, tracing the conjugate register gives $HH^*$. Thus the vectorizations of $U,V$ are unit purifications of the whole states $A,Y$ with overlap $f$. Uhlmann's characterization gives $F(A,Y)\ge f$. Their $N$th tensor powers have overlap $f^N$, and their pure-state difference has trace norm $2\sqrt{1-f^{2N}}$. Partial-trace contractivity proves (1100.3), and $1-e^{-\Delta}\le\Delta$ proves (1100.4). $\square$
+
+**Proposition 1100.2 (An exact physical six-value separation).** There is a faithful reference on a retained qubit and three classical environmental flags satisfying Theorem 1100.1, with nontracial $Q$ and exactly six distinct eigenvalues of $T$, for which
+
+$$
+[J,Q]=0,\qquad [\mathbb E_\tau(\log T),Q]\ne0.
+\tag{1100.10}
+$$
+
+*Proof.* Let $X,Z$ be the retained Pauli matrices and put
+
+$$
+c=\frac35,\quad t=\frac45,\quad (\eta_1,\eta_2,\eta_3)=(1,-1,1),\qquad
+S_i=u_iI+s_i(cZ+\eta_i tX),
+$$
+
+$$
+(u_1,s_1)=\left(\frac7{10},\frac1{10}\right),\quad
+(u_2,s_2)=\left(\frac{17}{26},\frac7{26}\right),\quad
+(u_3,s_3)=\left(\frac{31}{50},\frac{17}{50}\right).
+\tag{1100.11}
+$$
+
+Since $c^2+t^2=1$, the eigenvalue pairs of $S_i$ are
+
+$$
+\left(\frac45,\frac35\right),\qquad
+\left(\frac{12}{13},\frac5{13}\right),\qquad
+\left(\frac{24}{25},\frac7{25}\right).
+$$
+
+They are strictly positive, and the squared entries of each pair sum to one. Hence $B_i=S_i^2$ are faithful conditional densities with rational matrix entries. Define the positive rational numbers
+
+$$
+q_1=u_2-u_3=\frac{11}{325},\quad
+q_2=u_1-u_3=\frac2{25},\quad
+q_3=u_1-u_2=\frac3{65},\qquad
+p_i=\frac{q_i/s_i}{\sum_jq_j/s_j}.
+$$
+
+Their explicit values are
+
+$$
+(p_1,p_2,p_3)=\frac1{14916}(6545,5746,2625)
+=\left(\frac{595}{1356},\frac{2873}{7458},\frac{875}{4972}\right).
+\tag{1100.12}
+$$
+
+On $R\otimes E$, using the original three flag projectors, take
+
+$$
+B=\sum_{i=1}^3p_iB_i\otimes|i\rangle\langle i|,\qquad
+\tau=\sum_{i=1}^3p_i|i\rangle\langle i|,\qquad
+T=\sum_{i=1}^3B_i\otimes|i\rangle\langle i|.
+\tag{1100.13}
+$$
+
+Thus $B>0$, $[B,I\otimes\tau]=0$, $\operatorname{Tr}_R B=\tau$, $\operatorname{Tr}_E B=Q=\sum_i p_iB_i$, and $\operatorname{Tr}_R T=I_E$. The six distinct positive eigenvalues of the normalized $T$ are exactly
+
+$$
+\frac{16}{25},\ \frac9{25},\ \frac{144}{169},\ \frac{25}{169},\ \frac{576}{625},\ \frac{49}{625}.
+\tag{1100.14}
+$$
+
+These are normalized-reference eigenvalues; the physical joint reference has eigenvalues $p_i(u_i\pm s_i)^2$.
+
+The definitions of the $q_i$ give
+
+$$
+\sum_i p_i\eta_i s_i=0,\qquad
+\sum_i p_i\eta_i u_i s_i=0.
+$$
+
+Consequently the $X$ coefficients in $J=\sum_i p_iS_i$ and $Q=\sum_i p_iS_i^2$ vanish. Their exact remaining coefficients are
+
+$$
+J=\frac{151}{226}I+\frac{1547}{12430}Z,\qquad
+Q=\frac12 I+\frac{2023}{12430}Z.
+\tag{1100.15}
+$$
+
+In particular $Q$ is nontracial and $[J,Q]=0$. For a positive $S_i$ as above, the Pauli coefficient of $\log(S_i^2)$ in direction $cZ+\eta_i tX$ is $\log((u_i+s_i)/(u_i-s_i))$. The $X$ coefficient $h_X$ of $H=\mathbb E_\tau(\log T)$ is therefore
+
+$$
+h_X=\frac{4}{5\cdot14916}
+\left[6545\log\frac43-5746\log\frac{12}{5}+2625\log\frac{24}{7}\right]\ne0.
+\tag{1100.16}
+$$
+
+Indeed, if the bracket vanished, exponentiation would give the rational identity
+
+$$
+\left(\frac43\right)^{6545}
+\left(\frac{12}{5}\right)^{-5746}
+\left(\frac{24}{7}\right)^{2625}=1.
+$$
+
+The $7$-adic valuation of the left side is $-2625$, whereas that of the right side is zero. This proves nonvanishing exactly. Since $H$ has only $I,X,Z$ components and the $Z$ coefficient of $Q$ is nonzero, $[H,Q]=h_X(2023/12430)[X,Z]\ne0$.
+
+For every retained density $P$, the actual source is $P\otimes\tau$ with marginals $P,\tau$, while the reference keeps the marginals $Q,\tau$ in (1100.13). The full returned blocks are
+
+$$
+Y=\sum_i p_i S_iQ^{-1/2}PQ^{-1/2}S_i\otimes|i\rangle\langle i|.
+\tag{1100.17}
+$$
+
+In particular its retained marginal is $\sum_i p_iS_iQ^{-1/2}PQ^{-1/2}S_i$ and its environmental marginal has entries $p_i\operatorname{Tr}(PQ^{-1/2}B_iQ^{-1/2})$. These are the actual return marginals, and their total trace is one. No marginal correction or conditional normalization is used. $\square$
+
+The parent comparison is exact at shared Theory revision `5dda60f4b1f048bcf32158c1260d9bce641bd496`. In XVI Theorem 992.1 the square-root average is $\operatorname{Tr}_E(\sqrt B(I\otimes\sqrt\tau))$, which equals $J$ in (1100.1). On the present faithful chart its kernel average is zero and its averaged logarithm is
+
+$$
+L_B=\operatorname{Tr}_E[(\log B)(I\otimes\tau)]
+=\mathbb E_\tau(\log T)+\operatorname{Tr}(\tau\log\tau)I.
+\tag{1100.18}
+$$
+
+Thus the parent requires both $[J,Q]=0$ and $[\mathbb E_\tau(\log T),Q]=0$ here. Theorem 1100.1 drops the second requirement, and Proposition 1100.2 proves that the weakening is strict on this same normalized faithful physical chart. This comparison does not extend the present theorem to the parent's singular-reference domain or to references failing environmental commutation.
+
+**Corollary 1100.3 (Inherited phase bounds, exact positive loss, and faithful sources).** For a finite law $\pi_j>0$, unitaries $U_j$ on a finite retained space, a density $P$ fixed by every $U_j$, and a faithful density $C$, put
+
+$$
+\Phi(H)=\sum_j\pi_jU_jHU_j^*,\qquad
+B=\sum_j\pi_jU_jCU_j^*\otimes|j\rangle\langle j|,\qquad
+\tau=\operatorname{diag}(\pi_j).
+\tag{1100.19}
+$$
+
+If $[\Phi(\sqrt C),\Phi(C)]=0$, Theorem 1100.1 applies with $Q=\Phi(C)$ and $J=\Phi(\sqrt C)$. Its bound in particular holds for every faithful qubit $C$, diagonal $P$, and phase ensemble $U_j=\operatorname{diag}(1,z_j)$, $|z_j|=1$. This two-value conclusion is inherited from XVI Corollary 992.2, not a new qubit bound.
+
+For every $L>0$, even within two fair phase flags $z=1,-1$ with faithful diagonal qubit sources and faithful references, the exact-loss supremum is
+
+$$
+\boxed{\sup_{\Delta=L}\|P\otimes\tau-Y\|_1^2=4(1-e^{-L}).}
+\tag{1100.20}
+$$
+
+The same value is the supremum in the full class of Theorem 1100.1. Consequently the sharp linear coefficient is four, also with faithful diagonal qubit sources. The prescribed positive limiting-loss construction and linear sharpness are already in XVI Proposition 992.4. The adaptation here prescribes the loss exactly at every finite experiment and retains faithful sources.
+
+*Proof.* The normalized reference in (1100.19) has blocks $U_jCU_j^*$ and the asserted averages and actual marginals follow directly. For two spectral values $\lambda,\mu>0$,
+
+$$
+\sqrt C=\frac{C+\sqrt{\lambda\mu}\,I}{\sqrt\lambda+\sqrt\mu}.
+$$
+
+Thus $J$ is affine in $Q$. Equivalently all normalized spectral projection averages commute with $Q$, as in XVI Corollary 992.2; the scalar case is immediate. Source invariance gives the useful identity
+
+$$
+\Delta=\operatorname{Tr}P[\log Q-\Phi(\log C)]
+=\operatorname{Tr}P(\log Q-\log C).
+\tag{1100.21}
+$$
+
+For the exact-loss adaptation use the faithful conditional references of XIX §1096,
+
+$$
+C_{\varepsilon,\beta}=\frac1S
+\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix},\qquad
+S=1+\beta^2+\varepsilon^2,\quad \varepsilon>0,\quad \beta\ge0,
+\tag{1100.22}
+$$
+
+with $U_+=I$, $U_-=Z$, $\pi_+=\pi_-=1/2$. Then $\det C=\varepsilon^2/S^2>0$, $\tau=I_E/2$, and the actual retained reference is $Q=\operatorname{diag}(\varepsilon^2,1+\beta^2)/S$. Initially take $P_0=|0\rangle\langle0|$. The positive square-root formula yields
+
+$$
+\sqrt C=\frac1{\sqrt{S(S+2\varepsilon)}}
+\begin{pmatrix}\varepsilon^2+\varepsilon&\beta\varepsilon\\\beta\varepsilon&1+\beta^2+\varepsilon\end{pmatrix}.
+$$
+
+Writing $W_\pm=U_\pm\sqrt C\,U_\pm^*Q^{-1/2}$, the actual returned blocks are $\frac12W_\pm P_0W_\pm^*$. Their vectors are $U_\pm w$, where
+
+$$
+w=\frac{(1+\varepsilon,\beta)^{\mathsf T}}{\sqrt{(1+\varepsilon)^2+\beta^2}},\qquad \|w\|=1.
+$$
+
+Their masses are exactly one half as a consequence of this calculation. Trace-norm additivity and the pure-state formula give
+
+$$
+e_{\varepsilon,0}(\beta)^2:=\|P_0\otimes\tau-Y_0\|_1^2
+=\frac{4\beta^2}{(1+\varepsilon)^2+\beta^2},\qquad
+\Delta_{\varepsilon,0}(\beta)=\log(\varepsilon^2/S)-(\log C_{\varepsilon,\beta})_{00}.
+\tag{1100.23}
+$$
+
+For completeness the required limit holds uniformly on bounded $\beta$ intervals. If $\lambda_-\le\lambda_+$ are the eigenvalues of $C$, then $\lambda_+\to1$, $\lambda_-=\varepsilon^2/(S^2\lambda_+)$, and the $00$ weight $a=(C_{00}-\lambda_-)/(\lambda_+-\lambda_-)$ of the larger spectral projection is $O(\varepsilon^2)$. The spectral gap is uniformly bounded below for sufficiently small $\varepsilon$. Hence
+
+$$
+\begin{aligned}
+\Delta_{\varepsilon,0}(\beta)
+&=\log S+\log\lambda_+-a\log(\lambda_+/\lambda_-)\\
+&\longrightarrow\log(1+\beta^2),
+\end{aligned}
+\tag{1100.24}
+$$
+
+with the last term $O(\varepsilon^2(1+|\log\varepsilon|))$. This is the mean-zero limit of XIX §§1096 and 1098; prescribed limiting-loss sharpness itself is already XVI Proposition 992.4.
+
+Fix $L>0$, set $\beta_*=(e^L-1)^{1/2}$, and choose positive brackets $\beta_n^-<\beta_*<\beta_n^+$ with both endpoints tending to $\beta_*$. Choose $0<\varepsilon_n<1/n$ sufficiently small that
+
+$$
+\Delta_{\varepsilon_n,0}(\beta_n^-)<L<\Delta_{\varepsilon_n,0}(\beta_n^+).
+\tag{1100.25}
+$$
+
+For each such fixed faithful reference parameter, continuity in $\beta$ and the intermediate value theorem already give loss exactly $L$. To obtain faithful sources at the same exact loss, put $P_\delta=\operatorname{diag}(1-\delta,\delta)$. Formula (1100.21) makes the loss affine in $\delta$. Choose $0<\delta_n<\min(1/n,1/2)$ small enough to preserve both strict endpoint inequalities in (1100.25). Continuity then supplies $\widetilde\beta_n\in(\beta_n^-,\beta_n^+)$ with
+
+$$
+\Delta_{\varepsilon_n,\delta_n}(\widetilde\beta_n)=L
+\quad\text{exactly}.
+\tag{1100.26}
+$$
+
+The ordinary Petz map for each fixed $B,Q$ is completely positive and trace preserving, since $\operatorname{Tr}_E B=Q$. Apply its trace-norm contraction to $P_\delta-P_0$, keeping that same reference in both terms. Together with $\|(P_\delta-P_0)\otimes\tau\|_1=2\delta$, this gives the uniform estimate
+
+$$
+\|Y_\delta-Y_0\|_1\le2\delta,\qquad
+|e_{\varepsilon,\delta}(\beta)-e_{\varepsilon,0}(\beta)|\le4\delta.
+\tag{1100.27}
+$$
+
+As $\widetilde\beta_n\to\beta_*$, (1100.23) and (1100.27) prove convergence of the squared residual to $4(1-e^{-L})$. Every finite member has faithful source, joint reference, retained reference and return: the conditional $W_\pm$ are invertible and $P_{\delta_n}>0$. Throughout, the original source/reference marginals are respectively $(P_{\delta_n},I_E/2)$ and $(Q,I_E/2)$. The return remains the whole expression (1100.2). In this particular fair-phase diagonal-source family its environmental marginal is also $I_E/2$, because $\operatorname{Tr}(P_\delta Q^{-1/2}U_\pm C U_\pm^*Q^{-1/2})=1$; its retained marginal is the actual $\frac12\sum_\pm W_\pm P_\delta W_\pm^*$.
+
+Theorem 1100.1 supplies the matching upper bound. Finally let $L_k\downarrow0$ and for each $k$ choose a faithful exact-loss member whose squared residual divided by $L_k$ is within $1/k$ of $4(1-e^{-L_k})/L_k$. This proves the sharp linear coefficient four without an uncontrolled exchange of limits. $\square$
+
+The new general assertion is the removal of averaged-log commutation on the normalized faithful environmental-commutation chart, with the exact six-value physical separation above. The two-value/qubit bound and prescribed limiting-loss sharpness retain their attribution to XVI §§992.2 and 992.4. Exact-loss tuning and faithful-source regularization reuse the continuity mechanism of XIX §1099. No assertion is made for noncommuting $J,Q$, and neither this chart nor its sharp coefficient four settles the unrestricted ordinary-Petz coefficient-six question for arbitrary environments and nonfixed coherent sources.
+
+**Corollary 1100.4 (Singular normalized references of finite loss).** The bounds of Theorem 1100.1 also hold for a positive semidefinite reference $B$, with faithful actual marginals $Q,\tau$ and finite loss. The same condition $[J,Q]=0$ suffices.
+
+*Proof.* Since $B$ commutes with the faithful environmental marginal, $T=B(I_R\otimes\tau^{-1})$ has the same kernel as $B$. The inequality $\sqrt T\ge T/\sqrt{\|T\|}$ gives $J\ge Q/\sqrt{\|T\|}>0$. Finite loss implies $\operatorname{Tr}[P\,\mathbb E_\tau(\Pi_{\ker T})]=0$, and the supported entropy cancellation gives $\Delta=\operatorname{Tr}[P(\log Q-\mathbb E_\tau(\log_+T))]$, with $\log_+T$ zero on the kernel. Operator Jensen applied to $\sqrt T+\eta I$, with $\eta>0$, gives
+
+$$
+\operatorname{Tr}[P\log(J+\eta I)]
+\ge \operatorname{Tr}[P\,\mathbb E_\tau(\log(\sqrt T+\eta I))].
+$$
+
+The left side converges to $\operatorname{Tr}(P\log J)$. The kernel weight on the right is zero and the positive spectrum is finite, so the right side converges to $\tfrac12\operatorname{Tr}[P\,\mathbb E_\tau(\log_+T)]$. This trace inequality and $[J,Q]=0$ give $\operatorname{Tr}[P\log(JQ^{-1/2})]\ge-\Delta/2$. The amplitudes, scalar Jensen, and tensor-power calculation in Theorem 1100.1 now give the bounds. $\square$
+
+## 追加锚（本行以下为增补区）

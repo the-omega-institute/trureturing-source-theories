@@ -1,0 +1,11 @@
+**Corollary 1100.4 (Singular normalized references of finite loss).** The bounds of Theorem 1100.1 also hold for a positive semidefinite reference $B$, with faithful actual marginals $Q,\tau$ and finite loss. The same condition $[J,Q]=0$ suffices.
+
+*Proof.* Since $B$ commutes with the faithful environmental marginal, $T=B(I_R\otimes\tau^{-1})$ has the same kernel as $B$. The inequality $\sqrt T\ge T/\sqrt{\|T\|}$ gives $J\ge Q/\sqrt{\|T\|}>0$. Finite loss implies $\operatorname{Tr}[P\,\mathbb E_\tau(\Pi_{\ker T})]=0$, and the supported entropy cancellation gives $\Delta=\operatorname{Tr}[P(\log Q-\mathbb E_\tau(\log_+T))]$, with $\log_+T$ zero on the kernel. Operator Jensen applied to $\sqrt T+\eta I$, with $\eta>0$, gives
+
+$$
+\operatorname{Tr}[P\log(J+\eta I)]
+\ge \operatorname{Tr}[P\,\mathbb E_\tau(\log(\sqrt T+\eta I))].
+$$
+
+The left side converges to $\operatorname{Tr}(P\log J)$. The kernel weight on the right is zero and the positive spectrum is finite, so the right side converges to $\tfrac12\operatorname{Tr}[P\,\mathbb E_\tau(\log_+T)]$. This trace inequality and $[J,Q]=0$ give $\operatorname{Tr}[P\log(JQ^{-1/2})]\ge-\Delta/2$. The amplitudes, scalar Jensen, and tensor-power calculation in Theorem 1100.1 now give the bounds. $\square$
+
