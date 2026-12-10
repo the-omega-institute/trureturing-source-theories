@@ -1,0 +1,58 @@
+### 1138.2. Comparison with the separately collapsed chart and the earlier kernel
+
+For the same data the quadratic quantities of (1128.3) are
+$L=A\chi^2$ and $\|M\|_1=2A\chi$. Taking the reference-collapse limit
+first, its exact active return and loss are
+$$
+ Y_0|_{\mathcal A}=
+ \begin{pmatrix}A(1-\chi^2)&A\chi c\\
+                 A\chi c&B+A\chi^2\end{pmatrix},\qquad
+ \Delta_0=-A\log(1-\chi^2).
+$$
+Thus
+$$
+ \frac{\|\rho-Y_0\|_1^2}{\Delta_0}
+ =\frac{4A\chi^2}{-\log(1-\chi^2)}=4A(1+o(1)).
+\tag{1138.12}
+$$
+For a fixed $a$, the actual simultaneous quotient at $s\to1$ is
+$2a$, whereas (1138.12) tends to $4a$. More generally the actual
+quotient agrees asymptotically with the separately collapsed one
+if and only if $s\to\infty$. This is a statement about this family;
+it makes precise why the reference choice in §§1136--1137 cannot be
+replaced by an arbitrary simultaneous reference path. Equation
+(1138.8) gives a limsup at most four in this family and gives four
+when also $a\to1$ and $s\to\infty$.
+
+There is also an exact explanation for the surviving scale. In the
+general $D=0$ chart let
+$$
+ L_0=\begin{pmatrix}\sqrt{A_{\rm eff}}&0\\
+                     \tau^{-1/2}W&\sqrt\tau\end{pmatrix},
+ \qquad E_\epsilon=\operatorname{diag}(\epsilon,1)\otimes I.
+$$
+The polar decomposition
+$L_0E_\epsilon=U_\epsilon\sqrt{(1+\epsilon^2)\sigma}$ has unitary
+$U_\epsilon$, since the matrices are invertible. Its Gram matrix is
+$E_\epsilon L_0^*L_0E_\epsilon=(1+\epsilon^2)\sigma$. Therefore
+$$
+ Y_\epsilon=U_\epsilon^*Y_0U_\epsilon,\qquad
+ Y_0=L_0(p\otimes I)L_0^*.
+$$
+Equal return spectra do not identify residuals relative to the fixed
+physical source. In the general chart the source still includes its
+finite marginal repair from (1128.1); in (1138.1) that repair is zero.
+
+The scalar $F$ is already present in Theory XIV Corollary 958.2,
+at shared revision
+`b60c382267a0c59f46b34fef0d3574097a77049d`, in
+`ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md`.
+That corollary gives the exact directional rectangle optimum for an
+eigenvector source, including $k_B=fF(gq_2/(fq_1))$.
+Here $f=1-t$, $g=t$, $q_1=\epsilon^2/(1+\epsilon^2)$ and
+$q_2=1/(1+\epsilon^2)$ give precisely $gq_2/(fq_1)=s$.
+The assertion here is the uniform finite-pair formula (1138.8) for a
+faithful product source with the actual two original marginals,
+together with the collective and channel conclusions below. The
+earlier scalar kernel itself is not a new claim.
+
