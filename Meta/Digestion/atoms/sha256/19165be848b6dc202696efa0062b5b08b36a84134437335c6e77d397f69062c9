@@ -1,0 +1,128 @@
+### A uniform polynomial bound, including large ages
+
+Let $C$ be the coefficient vector, in ascending powers, of
+$(X-1)^D$, and set
+
+$$
+M=\|C\|_2^2=\sum_{j=0}^D\binom Dj^2=\binom{2D}{D}.
+$$
+
+For any list of $k\leq N$ actual nodes, append $N-k$ copies of $1$. This padding uses known mass and does not add a physical query. Put
+
+$$
+y_i=\frac{1-x_i}{\epsilon},\qquad
+Y=\max_{1\leq i\leq N}y_i,\qquad
+d=\operatorname{coeff}\left[(X-1)\prod_{i=1}^N(X-x_i)^2\right].
+$$
+
+When no read was made all padded $y_i$ are zero. Let
+
+$$
+e(x)=P_Hb(x),\qquad
+W=\operatorname{span}\{e(x_i):i\text{ is an actual read}\},
+\qquad L=H\cap W^\perp,\qquad r=P_La.
+$$
+
+The polynomial defining $d$ vanishes at $1$ and at every observed node, so $d\in L$. Its roots all lie in $[0,1]$, and the modulus of each coefficient is an elementary symmetric function of those roots. Consequently
+
+$$
+\|d\|_2\leq\sqrt M.                                      \tag{68.1}
+$$
+
+Replacing its $2N$ roots $x_i$, counted twice, by $1$ one at a time also gives
+
+$$
+\|d-C\|_2\leq C_N\sum_{i=1}^N(1-x_i)
+\leq C'_N\epsilon Y.                                    \tag{68.2}
+$$
+
+Indeed changing a single root from $x$ to $1$ changes the polynomial by $(1-x)$ times a monic polynomial of degree $D-1$ whose roots are in $[0,1]$. Its coefficient norm is uniformly bounded. This argument requires neither distinct nodes nor a lower bound on their separation.
+
+Introduce the probability measure
+
+$$
+\mu_\epsilon(dx)=\epsilon^{-1}x^{\epsilon^{-1}-1}\,dx
+\quad\text{on }(0,1),
+$$
+
+whose $j$th moment is $a_j$, and the positive monic minimum
+
+$$
+b_\epsilon
+=\min_{\substack{P\text{ monic}\\\deg P=N}}
+ \int_0^1(1-x)P(x)^2\,\mu_\epsilon(dx).
+$$
+
+Then
+
+$$
+-a\cdot d
+=\int_0^1(1-x)\prod_{i=1}^N(x-x_i)^2\,\mu_\epsilon(dx)
+\geq b_\epsilon.                                       \tag{68.3}
+$$
+
+The sign in this formula will be used below.
+
+Here is the exact normalization of the minimum. With $A=1/\epsilon$, let
+
+$$
+\rho(x)=x^{A-1}(1-x),\quad
+g_N(x)=x^{A+N-1}(1-x)^{N+1},\quad
+\kappa_N=(-1)^N\frac{\Gamma(A+2N+1)}{\Gamma(A+N+1)}.
+$$
+
+The polynomial
+
+$$
+P_N^{(A)}(x)=\frac{g_N^{(N)}(x)}{\kappa_N\rho(x)}
+$$
+
+is monic of degree $N$. Integrating by parts $N$ times proves that it is orthogonal to all lower-degree polynomials for $\rho(x)\,dx$. All boundary terms vanish since the derivatives of $g_N$ of order at most $N-1$ vanish at both endpoints. Orthogonality identifies it as the unique monic minimizer. A further integration by parts gives
+
+$$
+\begin{aligned}
+b_\epsilon
+&=A\int_0^1\rho(x)P_N^{(A)}(x)^2\,dx\\
+&=\frac{A(-1)^NN!}{\kappa_N}\int_0^1g_N(x)\,dx\\
+&=\frac{A\,N!(N+1)!\Gamma(A+N)\Gamma(A+N+1)}
+ {(A+2N+1)\Gamma(A+2N+1)^2}\\
+&=\frac{N!(N+1)!\epsilon^D}
+ {(1+N\epsilon)(1+(2N+1)\epsilon)
+  \prod_{j=N+1}^{2N}(1+j\epsilon)^2}.
+\end{aligned}                                         \tag{68.4}
+$$
+
+In particular, with $b=N!(N+1)!$,
+
+$$
+b_\epsilon=b\epsilon^D(1+o(1)).                         \tag{68.5}
+$$
+
+
+We need an additional uniform bound when some ages are large. Let $\nu_\epsilon$ be the pushforward under $y=(1-x)/\epsilon$ of
+$\epsilon^{-1}(1-x)\mu_\epsilon(dx)$. For every integer $m\geq0$,
+
+$$
+\int y^m\,\nu_\epsilon(dy)
+=\frac{(m+1)!}{\prod_{j=1}^{m+1}(1+j\epsilon)}.           \tag{68.6}
+$$
+
+This follows from the beta integral. Thus the moment Gram matrix through degree $N$ converges to that for $y e^{-y}\,dy$, which is positive definite because the integral of a nonzero polynomial square is strictly positive. Its smallest eigenvalue is bounded below for all sufficiently small $\epsilon$.
+
+Write $p_y(y)=\prod_i(y-y_i)$. Changing variables in (68.3) gives
+
+$$
+-a\cdot d=\epsilon^D\int p_y(y)^2\,\nu_\epsilon(dy).
+$$
+
+The leading two coefficients of $p_y$ are $1$ and
+$-\sum_i y_i$. Since all $y_i\geq0$, uniform Gram positivity yields
+
+$$
+-a\cdot d\geq c_N\epsilon^D(1+Y^2),
+\qquad
+\|r\|_2\geq c'_N\epsilon^D(1+Y^2).                     \tag{68.7}
+$$
+
+For the second inequality use $d\in L$, $a\cdot d=r\cdot d$, and (68.1). These statements hold for every realized list, including lists chosen causally from prior readouts.
+

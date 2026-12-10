@@ -1,0 +1,112 @@
+### Sharp residual alignment on common transcripts
+
+Consider an uncensored completed transcript, and use its original final $W,L,r,v_{\rm obs}$ and polynomial $d$. By (68.11) the two conditional target means are
+
+$$
+m_s=a\cdot w_*+a\cdot v_{\rm obs}+s h,\qquad
+h=\frac{R-m_\epsilon}{\sqrt M}\,r\cdot C.
+$$
+
+Since $d\in L$, (68.2) and the sign in (68.3) imply
+
+$$
+\begin{aligned}
+|h|
+&=\frac{R-m_\epsilon}{\sqrt M}|r\cdot C|\\
+&\geq\frac{R-m_\epsilon}{\sqrt M}
+ \bigl(b_\epsilon-C_N\epsilon Y_\epsilon\|r\|_2\bigr).
+\end{aligned}                                         \tag{68.17}
+$$
+
+Indeed $r\cdot d=a\cdot d\leq-b_\epsilon$, and the error in replacing $d$ by $C$ is at most $\|r\|_2\|d-C\|_2$. This supplies the required alignment with the fixed prior direction $C$.
+
+Choose the constant $C_N$ in (68.17), and define, on original terminal transcripts,
+
+$$
+B_\epsilon
+=\frac{C_N\epsilon Y_\epsilon\|r\|_2}{\epsilon^D}.
+$$
+
+Equation (68.12) gives
+
+$$
+\|B_\epsilon\|_{L^p}
+\leq C_N\frac{\epsilon Y_\epsilon}{\sigma}
+=O(\epsilon^{1/8}).
+$$
+
+Consequently
+
+$$
+\mathbb P\{B_\epsilon>\epsilon^{1/16}\}
+=O(\epsilon^{p/16}).                                   \tag{68.18}
+$$
+
+Let $G_\epsilon$ be the set of censored transcripts that are uncensored completions and satisfy $B_\epsilon\leq\epsilon^{1/16}$. On that set $B_\epsilon$ is a function of the observed rows, so its definition is common to both signs. Original and censored probabilities agree on these completions. If
+$\bar{\mathsf P}=(\mathsf P_++\mathsf P_-)/2$, then (68.13) and (68.18) imply
+
+$$
+\bar{\mathsf P}(G_\epsilon)=1-o(1).
+$$
+
+Moreover (68.17) gives, everywhere on this set,
+
+$$
+|h|\geq H_\epsilon
+:=\frac{R-m_\epsilon}{\sqrt M}
+ \bigl(b_\epsilon-\epsilon^{1/16}\epsilon^D\bigr)
+=\frac{R b_\epsilon}{\sqrt M}(1-o(1)).                 \tag{68.19}
+$$
+
+The expression in parentheses is positive for all sufficiently small $\epsilon$, by (68.5).
+
+Let $\Lambda$ be the common part of the two censored laws: relative to $\mathsf P_++\mathsf P_-$, its density is the minimum of their two densities. With total variation defined as half the $L^1$ density difference,
+
+$$
+\Lambda(G_\epsilon)
+\geq\bar{\mathsf P}(G_\epsilon)
+      -\operatorname{TV}(\mathsf P_+,\mathsf P_-)
+=1-o(1).                                               \tag{68.20}
+$$
+
+On uncensored completed histories the original and censored joint laws, including the latent vector, have identical restrictions. Thus (68.11) gives the conditional target means for the original loss on this common set.
+
+The terminal output $z$ is the same function of a seed-inclusive common transcript under either sign. Conditional Jensen gives
+
+$$
+\mathbb E[|z-Q|^p\mid S=s,\text{transcript}]
+\geq |z-m_s|^p.
+$$
+
+For any real $z,m_+,m_-$ and $p=1,2$,
+
+$$
+\frac{|z-m_+|^p+|z-m_-|^p}{2}
+\geq\left|\frac{m_+-m_-}{2}\right|^p
+=|h|^p.                                                \tag{68.21}
+$$
+
+This follows from convexity, applying it to $z-m_+$ and $m_--z$. The factor is the $p$th power of the half-separation. For squared loss it is one quarter of the squared full separation.
+
+Restrict the original unconditioned Bayes loss to these completions, dominate each sign law from below by $\Lambda$, and use (68.19)–(68.21). This yields
+
+$$
+B_p\geq
+ \frac12\int_{G_\epsilon}
+       (|z-m_+|^p+|z-m_-|^p)\,d\Lambda
+\geq H_\epsilon^p\Lambda(G_\epsilon)
+=\left(\frac{R b_\epsilon}{\sqrt M}\right)^p(1-o(1)).
+                                                               \tag{68.22}
+$$
+
+There is no further factor of two from the sign probabilities or the common part. The tail comparison (68.10) transfers (68.22) to the physical truncated prior. That prior is independent of and sampled before the seed, so its Bayes loss is at most the supremum of the expected losses over fixed physical inputs.
+
+It follows that every sequence satisfying (68.8) has physical worst-input risk at least
+
+$$
+\left(\frac{Rb}{\sqrt M}\right)^p\epsilon^{pD}(1-o(1)).
+                                                               \tag{68.23}
+$$
+
+For complete minimax quantifiers, along any sequence $\epsilon_\ell\downarrow0$ select a strategy within $\epsilon_\ell^{pD+1}$ of the infimum. The forthcoming upper bound gives (68.8), and (68.23) yields the desired liminf. Thus no exact optimizer, fixed age cap or seedwise choice of hard input is required.
+

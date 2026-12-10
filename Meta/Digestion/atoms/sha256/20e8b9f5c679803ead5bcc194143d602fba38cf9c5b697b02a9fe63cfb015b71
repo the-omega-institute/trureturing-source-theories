@@ -1,0 +1,56 @@
+**Theorem 68.1 (Full causal randomization does not improve the leading constant).** Fix $N\geq1$, and put
+
+$$
+q=2N+2,\qquad D=q-1=2N+1,\qquad n=q+2,\qquad
+R=\frac1{2q},\qquad \gamma=1-\frac1{4n}.
+$$
+
+For $0<\epsilon\leq1/(4nD)$, use the actual labelled complete-network family of Passive Metric Graph Diffusion §81 and §67, with known poles
+$\lambda_j=1+j\epsilon$, $0\leq j\leq D$, and spectral weights
+
+$$
+\mathcal B=\{w_*+v:v\in H,\ \|v\|_2\leq R\},\qquad
+w_*=\frac1q\mathbf1,\qquad H=\mathbf1^\perp\subset\mathbb R^q.
+$$
+
+Every vertex mass is one. The network has no grounds, every conductance is at least $3/(4n)$, and its exact spectral gap is $\gamma$. The spectral weights satisfy $w_j\geq1/(2q)>0$.
+
+A strategy may use an arbitrary private seed, arbitrary Borel causal choices of positive finite ages, repetitions, early stopping and arbitrary Borel terminal estimation, with at most $N$ full two-port heat reads on each run. The seed is independent of the input and sampled before observations. There is no upper bound on the allowed ages. All later algorithmic randomness may be encoded in the initial seed.
+
+Write
+
+$$
+a_j=(1+j\epsilon)^{-1},\qquad
+Q(w)=a\cdot w,\qquad
+K(w)=\frac{V}{Q(w)},\qquad
+V=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix},
+\qquad \|V\|_F=1.
+$$
+
+For $p\in\{1,2\}$, define
+
+$$
+\mathfrak M_{Q,p}(\epsilon)
+=\inf_{\mathcal A}\sup_{w\in\mathcal B}
+ \mathbb E_\xi|\widehat Q_{\mathcal A}(w,\xi)-Q(w)|^p,
+$$
+
+and define $\mathfrak M_{K,p}$ by replacing the scalar loss with
+$\|\widehat K_{\mathcal A}-K(w)\|_F^p$. The supremum is over fixed physical inputs, and the expectation is over the independent private seed $\xi$.
+
+For each fixed $N$, as $\epsilon\downarrow0$,
+
+$$
+\boxed{\quad
+\mathfrak M_{Q,p}(\epsilon)
+=\mathfrak M_{K,p}(\epsilon)(1+o(1))
+=\left(\frac{R\,N!(N+1)!}
+ {\sqrt{\binom{4N+2}{2N+1}}}\right)^p
+ \epsilon^{p(2N+1)}(1+o(1)).
+\quad}
+$$
+
+A deterministic fixed-age design with positive coefficients on its normalized physical readings attains the constant, with final clipping permitted. Thus private causal randomization improves neither leading constant.
+
+**Proof.** All constants below may depend on the fixed $N$, and none depends on the strategy, the realized ages or their separation.
+

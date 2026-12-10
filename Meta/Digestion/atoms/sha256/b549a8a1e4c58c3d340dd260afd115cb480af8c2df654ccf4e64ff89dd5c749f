@@ -1,0 +1,20 @@
+### Large ages have small probability under this same prior
+
+Set
+
+$$
+Y_\epsilon=\epsilon^{-3/8}.
+$$
+
+For the original policy let $Y_{\max}$ be the largest realized $y$, with value zero for no reads. Apply the pathwise bound (68.7) inside (68.12). It follows that
+
+$$
+\begin{aligned}
+\mathbb P\{Y_{\max}>Y_\epsilon\}
+&\leq\frac{C}{\sigma^p(1+Y_\epsilon^2)^p}\\
+&=O(\epsilon^{p/4}).
+\end{aligned}                                         \tag{68.13}
+$$
+
+This is the unconditioned Gaussian sign mixture that will also be used for sign confusion. It is not a probability estimate imported from another prior. In particular no independence between realized ages and earlier readouts has been assumed.
+

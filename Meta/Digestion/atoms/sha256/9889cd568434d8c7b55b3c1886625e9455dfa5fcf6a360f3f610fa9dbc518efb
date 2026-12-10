@@ -1,0 +1,109 @@
+### The matching positive fixed design
+
+We reproduce the attaining construction to make the upper constant explicit. Let $P_N(y)$ be the monic polynomial orthogonal to all polynomials of degree less than $N$ for $y e^{-y}\,dy$ on $(0,\infty)$. It has the Rodrigues formula
+
+$$
+P_N(y)=(-1)^Ny^{-1}e^y
+ \frac{d^N}{dy^N}(y^{N+1}e^{-y}).
+$$
+
+It is monic, and integration by parts proves orthogonality, with all boundary terms zero. Since $P_N-y^N$ has degree less than $N$,
+
+$$
+\begin{aligned}
+\int_0^\infty yP_N(y)^2e^{-y}\,dy
+&=\int_0^\infty yP_N(y)y^Ne^{-y}\,dy\\
+&=N!\int_0^\infty y^{N+1}e^{-y}\,dy\\
+&=N!(N+1)!=b.
+\end{aligned}                                         \tag{68.24}
+$$
+
+The roots $r_1,\ldots,r_N$ are positive and distinct. Indeed, if fewer than $N$ roots changed sign inside $(0,\infty)$, multiply $P_N$ by the product of those sign-changing factors. The product has one sign throughout that interval and nonzero weighted integral, contradicting orthogonality to the lower-degree multiplier. Thus there are $N$ distinct simple roots in that interval.
+
+Take the nodes $r_0=0,r_1,\ldots,r_N$, their degree-$N$ Lagrange polynomials $\ell_i$, and weights
+
+$$
+\omega_i^0=\int_0^\infty\ell_i(y)e^{-y}\,dy.
+$$
+
+This quadrature is exact through degree $2N$. To see this, divide any polynomial of degree at most $2N$ by $yP_N(y)$. The quotient has degree at most $N-1$ and its divided term has zero integral by orthogonality. That term also vanishes at the nodes. The remaining polynomial has degree at most $N$, so its integral equals the interpolatory quadrature. Applying this exactness to $\ell_i^2$ shows
+
+$$
+\omega_i^0=\int_0^\infty\ell_i(y)^2e^{-y}\,dy>0.
+$$
+
+Finally $yP_N(y)^2$ is monic of degree $D$ and vanishes at all nodes. Equation (68.24) and lower-degree exactness imply the exact $D$th-moment defect
+
+$$
+D!-\sum_{i=0}^N\omega_i^0r_i^D=b.                      \tag{68.25}
+$$
+
+
+For $\epsilon>0$ seek real weights $\omega_0,\ldots,\omega_N$, free nodes $y_1,\ldots,y_N$, and a scalar $\alpha$, with $y_0=0$, such that, with $x_i=1-\epsilon y_i$,
+
+$$
+A_j^{\rm app}=\sum_{i=0}^N\omega_i x_i^j,\qquad
+a_j-A_j^{\rm app}=\epsilon^D\alpha C_j
+\quad(0\leq j\leq D).                                  \tag{68.26}
+$$
+
+The normalized binomial differences are
+
+$$
+m_k(\epsilon)=
+ \epsilon^{-k}\sum_{j=0}^k(-1)^j\binom kj a_j
+=\frac{k!}{\prod_{j=1}^k(1+j\epsilon)},
+\qquad 0\leq k\leq D,
+$$
+
+where $m_0=1$. Put
+$\beta_k=\sum_{j=0}^k(-1)^j\binom kj C_j$.
+Then $\beta_D=-M$, because $D$ is odd. Equations (68.26) are equivalent, for positive $\epsilon$, to
+
+$$
+\sum_{i=0}^N\omega_i y_i^k
+=m_k(\epsilon)-\alpha\epsilon^{D-k}\beta_k,
+\qquad 0\leq k\leq D.                                  \tag{68.27}
+$$
+
+These equations are smooth through $\epsilon=0$. There their first $2N+1$ equations are solved by $\omega_i=\omega_i^0$ and $y_i=r_i$, and (68.25) solves the last one with
+$\alpha=-b/M$.
+
+The Jacobian of the first $2N+1$ equations in the $N+1$ weights and $N$ free nodes is invertible. Its transpose sends a polynomial of degree at most $2N$ to its value at zero, its values at $r_1,\ldots,r_N$, and its derivatives there multiplied by the positive weights. A kernel polynomial has a zero at zero and double zeros at $N$ distinct positive nodes, so it must vanish. The derivatives of these equations in $\alpha$ are zero at $\epsilon=0$, whereas the last equation, written with all terms on the left, has $\alpha$-derivative $\beta_D=-M\neq0$. The full Jacobian is therefore invertible.
+
+The implicit function theorem gives smooth real solutions with positive weights, positive distinct free $y_i$, and
+
+$$
+y_i\longrightarrow r_i,\qquad
+\alpha_\epsilon\longrightarrow-\frac bM.
+$$
+
+For sufficiently small positive $\epsilon$, every $x_i=1-\epsilon y_i$ for $i\geq1$ belongs to $(0,1)$. Hence
+
+$$
+t_i=-\frac{\log(1-\epsilon y_i)}{\epsilon}>0
+$$
+
+is an actual finite physical age, with $t_i\to r_i$. The node $x_0=1$ uses known mass and is not an extra read. The binomial transform is invertible for each positive $\epsilon$, so the coefficient residual in (68.26) is exact.
+
+Using these $N$ fixed ages, form the centered estimate
+
+$$
+\begin{aligned}
+\widehat Q
+&=a\cdot w_*+A^{\rm app}\cdot(w-w_*)\\
+&=a\cdot w_*+\sum_{i=1}^N\omega_i
+ \bigl(e^{t_i}F_w(t_i)-b(x_i)\cdot w_*\bigr).
+\end{aligned}
+$$
+
+All observation coefficients $\omega_i$ are positive. Before final clipping, the coefficients on the original physical scalar heat readings are the positive numbers $\omega_ie^{t_i}$. Since $\|w-w_*\|_2\leq R$, (68.26) gives
+
+$$
+|\widehat Q-Q(w)|
+\leq R\epsilon^D|\alpha_\epsilon|\sqrt M
+=\frac{Rb}{\sqrt M}\epsilon^D(1+o(1)).
+$$
+
+Clipping to $I_\epsilon$ preserves this bound. Taking its $p$th power supplies the matching upper bound for each $p=1,2$. Together with (68.23), this proves the asserted scalar constants.
+

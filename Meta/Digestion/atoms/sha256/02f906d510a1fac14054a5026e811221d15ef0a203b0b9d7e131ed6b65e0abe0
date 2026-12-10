@@ -1,0 +1,57 @@
+### Exact conditioning for adaptive Gaussian reads
+
+Fix the seed for the moment. Center and normalize each observed scalar so it is $e(x)\cdot v$, where $e(x)=P_Hb(x)$. At any reached history, let $W$ be the span of observed rows and $L=H\cap W^\perp$. The readings determine a unique $v_{\rm obs}\in W$ with those row values, the minimum-norm solution of their linear constraints.
+
+For either sign $s$, the exact conditional law is
+
+$$
+\mathcal L(v\mid S=s,\text{history},\xi)
+=
+\mathcal N_H\!\left(v_{\rm obs}+sP_Lu,\ \sigma^2P_L\right).
+                                                               \tag{68.11}
+$$
+
+This formula remains valid for Borel adaptive policies and at their stopping times.
+
+To verify it, the empty history has $W=\{0\}$, $L=H$ and the asserted initial law. At a conditioned history the next row $e$ is already fixed. Put $g=P_Le$. If $g\neq0$, the new scalar is a linear observation of the Gaussian in (68.11). Conditioning removes the component of variance along $g$, leaving covariance
+$\sigma^2P_{L\cap g^\perp}$. If its observed value is $z$, the new minimum-norm solution is
+
+$$
+v_{\rm obs,new}
+=v_{\rm obs}
++\frac{z-e\cdot v_{\rm obs}}{\|g\|_2^2}g.
+$$
+
+The conditional mean is precisely
+
+$$
+v_{\rm obs,new}+sP_{L\cap g^\perp}u.
+$$
+
+If $g=0$, the observation is already determined and the law is unchanged. This proves (68.11) by induction. The row selection, a stop decision or a censor marker is a function of the conditioned history and seed, and imposes no additional constraint along its affine fiber. Repeated and dependent rows fall under $g=0$. Projections and minimum-norm solutions are Borel functions of the finite row matrix, so these formulas specify measurable conditional kernels.
+
+This is a statement about conditional kernels almost everywhere under each sign law. It does not assume Gaussian conditioning at arbitrary null histories. Nor does it treat adaptive rows as independent of the unknown vector.
+
+At the final original transcript, put $r=P_La$. Formula (68.11) gives
+
+$$
+\operatorname{Var}(Q\mid S,\text{transcript},\xi)
+=\sigma^2\|r\|_2^2.
+$$
+
+The best absolute loss for a one-dimensional Gaussian of standard deviation $\tau$ is $\sqrt{2/\pi}\tau$, attained at its mean, and its best squared loss is $\tau^2$. Even an estimator given the sign therefore has conditional loss at least
+
+$$
+k_p\sigma^p\|r\|_2^p,\qquad
+k_1=\sqrt{2/\pi},\quad k_2=1.
+$$
+
+The actual estimator has no more information. Since its auxiliary Bayes loss is $O(\epsilon^{pD})$,
+
+$$
+\mathbb E\|r\|_2^p
+\leq C\frac{\epsilon^{pD}}{\sigma^p}.                    \tag{68.12}
+$$
+
+All expectations here and below include sign, Gaussian and seed unless another law is specified.
+
