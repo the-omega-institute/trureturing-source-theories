@@ -1,0 +1,40 @@
+**Exactly prescribed loss with faithful inputs and returns.** For every $L,\beta>0$ and every sufficiently large $N$, the two three-flag experiments admit common positive $\epsilon_N,\delta_N$ and a single common mean $m_N$ such that
+
+$$
+N\Delta_{\epsilon_N,\delta_N}(m_N)=L\quad\text{exactly},\qquad
+R_{\mathrm{fair},N}\to F(L),\qquad
+R_{\mathrm{anti},N}\to A(L,\beta)>F(L).
+$$
+
+At each $N$ they have identical source, original source/reference retained and environmental marginals, reference spectrum and channel. Their returns are their own actual ordinary Petz returns.
+
+*Proof.* For large $N$, fix the entire compact bracket $I_N=[m_{N,-},m_{N,+}]\subset(0,1)$, where
+
+$$
+m_{N,-}=\sqrt{1-\frac{e^{(L+1/N)/N}-1}{\beta^2}},\qquad
+m_{N,+}=\sqrt{1-\frac{e^{(L-1/N)/N}-1}{\beta^2}}.
+$$
+
+The boundary total losses at its endpoints are $L+1/N$ and $L-1/N$. Choose $\epsilon_N=\delta_N=N^{-3}$ for both assignments and every $m\in I_N$. Uniform regularization gives
+
+$$
+\begin{aligned}
+\sup_{m\in I_N}\left|N\Delta_{\epsilon_N,\delta_N}(m)-N\log d(m)^2\right|
+&\leq N\delta_N\log(1+\beta^2)
++C_\beta N\epsilon_N^2(1+|\log\epsilon_N|)\\
+&=O_\beta(N^{-2})<\frac1{2N}.
+\end{aligned}
+$$
+
+At fixed positive regularizations the loss is continuous in $m$, so its endpoint values straddle $L$. The intermediate value theorem supplies one $m_N\in I_N$ with exact total loss $L$. Evaluate both assignments and their common weights $\pi(m_N)$ at this same solved mean.
+
+Uniformly on the bracket, for $r=(1-m)/2$,
+
+$$
+Nr=\frac{N(e^{(L+\eta_N)/N}-1)}{2\beta^2(1+m)}\longrightarrow\frac{L}{4\beta^2},\qquad |\eta_N|\leq1/N.
+$$
+
+Thus the critical-limit hypothesis holds. The risk regularization error is $O_\beta(N^{-2})$, transferring both attained limits unchanged. This matches the true losses exactly before taking limits, without separately tuning the two assignments. $\square$
+
+The sharp bounds also transfer to arbitrary phase-law sequences on this same uniform regularization window. They are not claimed for arbitrary faithful references satisfying $N\Delta=L$ without a return-approximation hypothesis.
+

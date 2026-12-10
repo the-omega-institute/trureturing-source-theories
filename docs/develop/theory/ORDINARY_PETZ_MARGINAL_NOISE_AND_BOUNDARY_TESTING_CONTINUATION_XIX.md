@@ -2507,3 +2507,293 @@ Finally, the source is unchanged, both returns have trace one, and the tensor te
 The scalar reduction, all-laws threshold, envelope, exact witness, faithful-source argument and boundary prefactors here develop the supplied `proof.txt` and `replay.py` dated 10 December 2026, using the physical definitions of §§1096–1097 at the pinned revision above. The audit independently recomputed the positive square roots, original block traces and tensor risks, and checked the endpoint powers and convex-envelope argument. The rational data (1098.17) agree with the supplied replay. These are ordinary mathematical proofs awaiting Lean validation. The scope is the stated rank-one controlled phase model, its specified faithful-source perturbation, and the displayed boundary transfer windows. The unrestricted ordinary Petz coefficient and the arbitrary-faithful-reference loss-normalized optimum left open in §1097 remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1099. Exact-loss critical collective testing with three common physical flags
+
+Use natural logarithms and unhalved trace norms. The channel is always the actual partial trace $\operatorname{Tr}_E$. Copies are iid within each experiment; the one-copy experiment may depend on $N$. The finite-copy risk formula and extremizers are those of §1098; the arguments below establish the attained critical limits and their faithful, exactly loss-matched realization in the ordinary Petz chart of §§1096–1097.
+
+**Common physical carrier.** Fix $\beta>0$. For $\epsilon>0$, $0<m<1$ and $0\leq\delta<1/2$, set
+
+$$
+C=1+\beta^2,\qquad S=C+\epsilon^2,\qquad d^2=1+\beta^2(1-m^2),
+$$
+
+$$
+B_\epsilon=\frac1S\begin{pmatrix}\epsilon^2&\beta\epsilon\\ \beta\epsilon&C\end{pmatrix},\qquad
+A_\delta=\operatorname{diag}(1-\delta,\delta),\qquad V_z=\operatorname{diag}(1,z),\qquad
+Q_{\epsilon,m}=\Phi_m(B_\epsilon),
+$$
+
+where $\Phi_m$ fixes diagonal entries and multiplies off-diagonal entries by $m$. On the same three labelled flags, use the common positive weights and two phase assignments
+
+$$
+\pi(m)=\left(\frac12,\frac m2,\frac{1-m}2\right),\qquad
+\begin{aligned}
+\text{fair}:&\quad \bigl(m+i\sqrt{1-m^2},\ m-i\sqrt{1-m^2},\ m-i\sqrt{1-m^2}\bigr),\\
+\text{antipodal}:&\quad (1,1,-1).
+\end{aligned}
+$$
+
+Both weighted complex means equal $m$. For any finite unit-circle law $(\pi_j,z_j)$ of this mean, define the actual source and reference
+
+$$
+\rho_{\delta,\pi}=\bigoplus_j\pi_jV_{z_j}A_\delta V_{z_j}^*,\qquad
+\sigma_{\epsilon,\pi}=\bigoplus_j\pi_jV_{z_j}B_\epsilon V_{z_j}^*.
+$$
+
+Their retained marginals are $A_\delta,Q_{\epsilon,m}$, respectively, and both environmental marginals are $\operatorname{diag}(\pi_j)$. Thus the two displayed assignments have the identical source $\operatorname{diag}(\pi(m))\otimes A_\delta$, identical original source/reference marginals, and the same reference spectrum $\{\pi_j\lambda_k(B_\epsilon)\}$. Their respective ordinary Petz returns are
+
+$$
+Y_{\epsilon,\delta,\pi}=\bigoplus_j\pi_jV_{z_j}T_{\epsilon,\delta,z_j}V_{z_j}^*,\qquad
+T_{\epsilon,\delta,z}=K_{\epsilon,z}A_\delta K_{\epsilon,z}^*,\qquad
+K_{\epsilon,z}=B_\epsilon^{1/2}V_z^*Q_{\epsilon,m}^{-1/2}.
+$$
+
+Each full return has trace one, but its branches are not separately normalized. In particular, its environmental and retained marginals are
+
+$$
+\operatorname{diag}\bigl(\pi_j\operatorname{Tr}T_{\epsilon,\delta,z_j}\bigr),\qquad
+\sum_j\pi_jV_{z_j}T_{\epsilon,\delta,z_j}V_{z_j}^*,
+$$
+
+which need not coincide between assignments. The common **true entropy loss** is exactly
+
+$$
+\begin{aligned}
+\Delta_{\epsilon,\delta}(m)
+&=D(\rho_{\delta,\pi}\Vert\sigma_{\epsilon,\pi})-D(A_\delta\Vert Q_{\epsilon,m})\\
+&=D(A_\delta\Vert B_\epsilon)-D(A_\delta\Vert Q_{\epsilon,m})\\
+&=\operatorname{Tr}A_\delta(\log Q_{\epsilon,m}-\log B_\epsilon).
+\end{aligned}
+$$
+
+For $N$ copies the loss is exactly $N\Delta_{\epsilon,\delta}(m)$ and the Petz return is $Y_{\epsilon,\delta,\pi}^{\otimes N}$.
+
+*Proof.* The mean and the diagonal source give the original marginals. Block square roots give the Petz formula. Writing $H=Q_{\epsilon,m}^{-1/2}A_\delta Q_{\epsilon,m}^{-1/2}$,
+
+$$
+\sum_j\pi_j\operatorname{Tr}T_{\epsilon,\delta,z_j}
+=\operatorname{Tr}\left[\left(\sum_j\pi_jV_{z_j}B_\epsilon V_{z_j}^*\right)H\right]
+=\operatorname{Tr}(Q_{\epsilon,m}H)=1.
+$$
+
+Direct-sum relative entropy cancels the flag weights, including $\delta=0$ by supported entropy; tensor additivity and tensorization of the Petz map give the $N$-copy claims. Since $\det B_\epsilon=\epsilon^2/S^2$ and $\det Q_{\epsilon,m}=\epsilon^2d^2/S^2$, all original states, their marginals, and the returns are faithful when $\delta>0$. $\square$
+
+**Boundary risk and finite-copy extremizers (§1098).** Put $A_0=|0\rangle\langle0|$ and
+
+$$
+K_{0,z}=\begin{pmatrix}1/d&0\\ \beta(1-m\bar z)/d&\bar z\end{pmatrix},\qquad
+w_z=K_{0,z}|0\rangle,\qquad T_{0,z}=|w_z\rangle\langle w_z|,
+$$
+
+$$
+q=d^{-2},\qquad a(z)=\|w_z\|^2=\frac{1+\beta^2|1-mz|^2}{d^2},\qquad
+|\langle0,w_z\rangle|^2=q,\qquad \mathbb E_\pi a=1.
+$$
+
+This defines a density limit of finite-reference returns, not an inverse or unsupported entropy at singular $B_0$. For $N$ independent flags drawn from the **original** law $\pi$, write $t=\prod_{i=1}^N a(z_i)$ and $j=q^N$. By §1098 the optimal equal-prior error is
+
+$$
+\mathbb E_\pi R(t,j),\qquad
+R(t,j)=\frac{1+t-\sqrt{(1+t)^2-4j}}4
+=\frac{j}{1+t+\sqrt{(1+t)^2-4j}}.
+$$
+
+It is attained by reading the flag tuple and choosing source on the positive spectral subspace of $A_0^{\otimes N}-\bigotimes_iT_{0,z_i}$, restoring the conditional $V_z$ rotations. The source tuple mass is $\pi_{\mathrm{tuple}}$; the returned-state tuple mass is $\pi_{\mathrm{tuple}}t$. These are unnormalized branch comparisons.
+
+At fixed $m,\beta,N$, the fair law minimizes and the antipodal law maximizes this error among finite iid phase laws of complex mean $m$. To recall the §1098 argument, the rank-two block trace norm gives $R$, and
+
+$$
+\partial_t^2R(t,j)=\frac{j}{((1+t)^2-4j)^{3/2}}>0,\qquad t\geq j,\quad 0<j<1.
+$$
+
+Jensen at $\mathbb Et=1$ gives $R(1,j)$, attained by fair phases with $a=1$. Successive secant bounds in each factor replace $a\in[a(1),a(-1)]$ by its mean-one endpoint law, precisely the antipodal masses $(1+m)/2,(1-m)/2$. The three labels above implement both extremizers on one environmental distribution.
+
+**Attained fair and Poisson limits.** Fix $L>0$, and set $\lambda=L/(4\beta^2)$ and $J=e^{-L}$. If $m_N\in(0,1)$ satisfies $N(1-m_N)/2\to\lambda$, then the boundary optimal errors obey
+
+$$
+\begin{aligned}
+R_{\mathrm{fair},N}&\longrightarrow F(L)=\frac{1-\sqrt{1-e^{-L}}}{2},\\
+R_{\mathrm{anti},N}&\longrightarrow A(L,\beta)
+=\mathbb E_{K\sim\operatorname{Poisson}(\lambda)}R\bigl(J(1+4\beta^2)^K,J\bigr),\\
+A(L,\beta)&>F(L)>0.
+\end{aligned}
+$$
+
+These are sharp limiting lower and upper bounds in this boundary chart at fixed $\beta$ and critical scale, and both are attained.
+
+*Proof.* Put $r_N=(1-m_N)/2$, $d_N^2=1+4\beta^2r_N(1-r_N)$ and $J_N=d_N^{-2N}$. Then $N\log d_N^2\to L$ and $J_N\to J$. The fair product is $t=1$. For the antipodal law, the number $K_N$ of minus flags under the original weights is $\operatorname{Binomial}(N,r_N)$, and exactly
+
+$$
+t_N=J_N(1+4\beta^2r_N^2)^{N-K_N}
+             (1+4\beta^2(1-r_N)^2)^{K_N}.
+$$
+
+Conditioned on $K_N=k$, this tends to $J(1+4\beta^2)^k$ for each fixed $k$. Binomial probabilities converge to Poisson probabilities. Since $0\leq R\leq1/2$, truncate at $k=M$ and pass to the limit in the finite sum; the omitted probability is at most $\mathbb EK_N/(M+1)$, uniformly for large $N$. Letting $M\to\infty$ proves the Poisson formula.
+
+For $T=J(1+4\beta^2)^K$, the Poisson generating function gives $\mathbb ET=J\exp(4\lambda\beta^2)=1$. This nonconstant variable lies in $[J,\infty)$, where $R(\cdot,J)$ is strictly convex, including at $J$ since the denominator there is $(1-J)^3>0$. Strict Jensen gives $A(L,\beta)>R(1,J)=F(L)$. The finite-copy extremizers of §1098 bound every finite iid phase-law sequence of these means and give sharpness. $\square$
+
+**Uniform regularization.** For fixed $\beta$, a constant $C_\beta$ gives, uniformly in $0\leq m\leq1$, $|z|=1$, $0\leq\delta\leq1/2$ and sufficiently small $\epsilon>0$,
+
+$$
+\begin{aligned}
+\|K_{\epsilon,z}-K_{0,z}\|&\leq C_\beta\epsilon,\\
+\|T_{\epsilon,\delta,z}-T_{0,z}\|_1&\leq C_\beta(\epsilon+\delta),\\
+\left|\Delta_{\epsilon,\delta}(m)-(1-\delta)\log d^2\right|
+&\leq C_\beta\epsilon^2(1+|\log\epsilon|).
+\end{aligned}
+$$
+
+For any original phase law of mean $m$, its actual and boundary optimal $N$-copy errors therefore satisfy
+
+$$
+|R_{\epsilon,\delta,\pi,N}-R_{0,\pi,N}|\leq C_\beta N(\epsilon+\delta).
+$$
+
+The constants are independent of the number and weights of flags and remain uniform as $m\to1$.
+
+*Proof.* Let $M_a=\begin{pmatrix}\epsilon^2&a\beta\epsilon\\a\beta\epsilon&C\end{pmatrix}$ and $c_\epsilon=\sqrt{(S+2\epsilon d)/(S+2\epsilon)}$. The positive $2\times2$ square-root formula gives
+
+$$
+K_{\epsilon,z}=c_\epsilon(M_1+\epsilon I)V_z^*(M_m+\epsilon dI)^{-1}.
+$$
+
+The inverse determinant is $\epsilon d(S+2\epsilon d)$. Cancelling $\epsilon$ in the numerator, with $\zeta=\bar z$, yields
+
+$$
+K_{\epsilon,z}=\frac{c_\epsilon}{d(S+2\epsilon d)}
+\begin{pmatrix}
+(1+\epsilon)(C+\epsilon d)-m\beta^2\epsilon\zeta
+&\beta\epsilon((\epsilon+d)\zeta-m(1+\epsilon))\\
+\beta(C+\epsilon d-m(C+\epsilon)\zeta)
+&(C+\epsilon)(\epsilon+d)\zeta-m\beta^2\epsilon
+\end{pmatrix}.
+$$
+
+At $\epsilon=0$ this is $K_{0,z}$. Its denominator is at least one, $1\leq d\leq\sqrt C$, and its coefficients and $\epsilon$ derivatives are bounded on $0\leq m\leq1$, $|z|=1$, $0\leq\epsilon\leq\epsilon_0$. This proves the first estimate and a uniform bound on $K_{\epsilon,z}$. Multiplication and $\|A_\delta-A_0\|_1=2\delta$ give the second. Direct-sum norms average with the original weights, so no flag-count constant occurs.
+
+For the entropy estimate, the eigenvalues $\nu_\pm(a)$ of $M_a$ satisfy, uniformly for $0\leq a\leq1$,
+
+$$
+C\leq\nu_+(a)\leq C+\epsilon^2,\qquad
+\nu_-(a)=\frac{\epsilon^2(C-a^2\beta^2)}{\nu_+(a)},
+$$
+
+$$
+\log\frac{\nu_-(a)}S
+=2\log\epsilon-2\log C+\log(C-a^2\beta^2)+O_\beta(\epsilon^2).
+$$
+
+The $00$ entry of the large-eigenvalue projector is
+
+$$
+\theta_a=\frac{\epsilon^2-\nu_-(a)}{\nu_+(a)-\nu_-(a)}=O_\beta(\epsilon^2),
+$$
+
+and its $11$ entry is $1-\theta_a$. Hence
+
+$$
+\begin{aligned}
+(\log(M_a/S))_{00}
+&=2\log\epsilon-2\log C+\log(C-a^2\beta^2)
+ +O_\beta(\epsilon^2(1+|\log\epsilon|)),\\
+(\log(M_a/S))_{11}&=O_\beta(\epsilon^2(1+|\log\epsilon|)).
+\end{aligned}
+$$
+
+Subtract at $a=m$ and $a=1$: the divergent logarithm cancels, giving the asserted loss estimate with no hidden constant diverging at the critical mean.
+
+Finally, the one-copy source and return errors relative to their own boundary pair are bounded by $2\delta$ and $C_\beta(\epsilon+\delta)$. All full states have trace one. Tensor telescoping and Helstrom's formula bound the risk change by one quarter of the sum of the $N$-copy trace-norm errors. Exact block Helstrom effects attain each actual optimum; boundary effects attain the limiting errors by the same comparison. $\square$
+
+**Exactly prescribed loss with faithful inputs and returns.** For every $L,\beta>0$ and every sufficiently large $N$, the two three-flag experiments admit common positive $\epsilon_N,\delta_N$ and a single common mean $m_N$ such that
+
+$$
+N\Delta_{\epsilon_N,\delta_N}(m_N)=L\quad\text{exactly},\qquad
+R_{\mathrm{fair},N}\to F(L),\qquad
+R_{\mathrm{anti},N}\to A(L,\beta)>F(L).
+$$
+
+At each $N$ they have identical source, original source/reference retained and environmental marginals, reference spectrum and channel. Their returns are their own actual ordinary Petz returns.
+
+*Proof.* For large $N$, fix the entire compact bracket $I_N=[m_{N,-},m_{N,+}]\subset(0,1)$, where
+
+$$
+m_{N,-}=\sqrt{1-\frac{e^{(L+1/N)/N}-1}{\beta^2}},\qquad
+m_{N,+}=\sqrt{1-\frac{e^{(L-1/N)/N}-1}{\beta^2}}.
+$$
+
+The boundary total losses at its endpoints are $L+1/N$ and $L-1/N$. Choose $\epsilon_N=\delta_N=N^{-3}$ for both assignments and every $m\in I_N$. Uniform regularization gives
+
+$$
+\begin{aligned}
+\sup_{m\in I_N}\left|N\Delta_{\epsilon_N,\delta_N}(m)-N\log d(m)^2\right|
+&\leq N\delta_N\log(1+\beta^2)
++C_\beta N\epsilon_N^2(1+|\log\epsilon_N|)\\
+&=O_\beta(N^{-2})<\frac1{2N}.
+\end{aligned}
+$$
+
+At fixed positive regularizations the loss is continuous in $m$, so its endpoint values straddle $L$. The intermediate value theorem supplies one $m_N\in I_N$ with exact total loss $L$. Evaluate both assignments and their common weights $\pi(m_N)$ at this same solved mean.
+
+Uniformly on the bracket, for $r=(1-m)/2$,
+
+$$
+Nr=\frac{N(e^{(L+\eta_N)/N}-1)}{2\beta^2(1+m)}\longrightarrow\frac{L}{4\beta^2},\qquad |\eta_N|\leq1/N.
+$$
+
+Thus the critical-limit hypothesis holds. The risk regularization error is $O_\beta(N^{-2})$, transferring both attained limits unchanged. This matches the true losses exactly before taking limits, without separately tuning the two assignments. $\square$
+
+The sharp bounds also transfer to arbitrary phase-law sequences on this same uniform regularization window. They are not claimed for arbitrary faithful references satisfying $N\Delta=L$ without a return-approximation hypothesis.
+
+**Minimal common flag count.** Within this diagonal-source phase chart, fix a faithful qubit reference $B$, $A_\delta$, $\operatorname{Tr}_E$, real mean $0<m<1$, and the same ordered positive weights for both assignments. Two common flags cannot yield different source-versus-own-return Helstrom risks at any $N$; three suffice above. This concerns common classical labels per copy, not arbitrary environments or sources.
+
+*Proof.* A diagonal retained unitary makes $B$ real, preserves $A_\delta$ and commutes with all $V_z$. For weights $w,1-w$, the unit-phase and mean constraints imply
+
+$$
+2wm\operatorname{Re}z_1=m^2+2w-1,\qquad
+2(1-w)m\operatorname{Re}z_2=m^2+1-2w.
+$$
+
+The weighted imaginary parts sum to zero. Thus two feasible labelled pairs are identical or simultaneous conjugates, including real degeneracies. Since $B,Q,A_\delta$ are real in this gauge, conjugation conjugates the actual source and return. It preserves their difference's trace norm at every tensor power (and all Chernoff overlaps), so risks coincide.
+
+At $m=0$, two positive weights must be equal with antipodal phases. More generally, $Q$ and $H=Q^{-1/2}A_\delta Q^{-1/2}$ are then diagonal; after undoing conditional $V_z$, the return block is $B^{1/2}HB^{1/2}$, independent of $z$. At $m=1$ all positive-weight phases equal $1$, and one flag cannot realize an interior mean. The faithful three-label construction has strictly separated limits, hence strictly separated finite-$N$ risks for every sufficiently large $N$. Each law has only two distinct phases; three labels realize their different mass partitions on the same environmental distribution. $\square$
+
+**Exact finite witness.** The same three-label refinement works at $\epsilon=3$, $\beta=5/3$, $m=3/5$, with weights $(1/2,3/10,1/5)$ and
+
+$$
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix}.
+$$
+
+For $A_0$ and $w_z=B^{1/2}V_z^*Q^{-1/2}|0\rangle$, let $a=\|w_z\|^2$ and $o=|\langle0,w_z\rangle|^2$. Direct arithmetic gives
+
+$$
+a(1)=\frac{4177}{5125},\quad a(-1)=\frac{8917}{5125},\qquad
+o(1)=\frac{660969}{866125},\quad o(-1)=\frac{1172889}{866125},
+$$
+
+$$
+o=r_*a+b_*,\qquad r_*=\frac{108}{169},\quad b_*=\frac{209853}{866125},\qquad
+\mathbb Ea=1,\quad\mathbb Eo=\frac{763353}{866125}.
+$$
+
+Here $a,o$ are affine in $\operatorname{Re}z$, so the displayed affine relation holds for every phase. The one-copy block risk is $R(a,o)$, and
+
+$$
+\frac{d^2}{da^2}R(a,r_*a+b_*)
+=\frac{b_*-r_*(1-r_*)}{((1+a)^2-4(r_*a+b_*))^{3/2}}>0,\qquad
+b_*-r_*(1-r_*)=\frac{1701657}{146375125}>0.
+$$
+
+The fair law has $a=1$; the antipodal mean-one $a$-law is nonconstant. Strict Jensen gives a strict one-copy risk gap. By continuity it persists for sufficiently small common $\delta>0$, making the source and return faithful as well as the reference. Ten equiprobable flags are unnecessary unless a uniform environmental distribution is desired.
+
+For example, $L=4$, $\beta=1$ gives the exact limiting values
+
+$$
+F(4)=\frac{1-\sqrt{1-e^{-4}}}{2},\qquad
+A(4,1)=e^{-1}\sum_{k=0}^{\infty}\frac{R(e^{-4}5^k,e^{-4})}{k!}>F(4).
+$$
+
+The untuned boundary choice $r_N=1/N$, $m_N=1-2/N$ has $d_N^2=1+4/N-4/N^2$ and total loss tending to four. The bracket construction instead gives faithful experiments with total loss exactly four and the same limits. Thus even with minimal common flag count and all the original marginal and reference-spectrum constraints, exactly equal total losses do not determine the attained critical collective error.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,4 @@
+## 1099. Exact-loss critical collective testing with three common physical flags
+
+Use natural logarithms and unhalved trace norms. The channel is always the actual partial trace $\operatorname{Tr}_E$. Copies are iid within each experiment; the one-copy experiment may depend on $N$. The finite-copy risk formula and extremizers are those of §1098; the arguments below establish the attained critical limits and their faithful, exactly loss-matched realization in the ordinary Petz chart of §§1096–1097.
+

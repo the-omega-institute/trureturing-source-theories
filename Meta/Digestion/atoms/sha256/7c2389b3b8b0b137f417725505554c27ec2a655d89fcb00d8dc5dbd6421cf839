@@ -1,0 +1,72 @@
+**Uniform regularization.** For fixed $\beta$, a constant $C_\beta$ gives, uniformly in $0\leq m\leq1$, $|z|=1$, $0\leq\delta\leq1/2$ and sufficiently small $\epsilon>0$,
+
+$$
+\begin{aligned}
+\|K_{\epsilon,z}-K_{0,z}\|&\leq C_\beta\epsilon,\\
+\|T_{\epsilon,\delta,z}-T_{0,z}\|_1&\leq C_\beta(\epsilon+\delta),\\
+\left|\Delta_{\epsilon,\delta}(m)-(1-\delta)\log d^2\right|
+&\leq C_\beta\epsilon^2(1+|\log\epsilon|).
+\end{aligned}
+$$
+
+For any original phase law of mean $m$, its actual and boundary optimal $N$-copy errors therefore satisfy
+
+$$
+|R_{\epsilon,\delta,\pi,N}-R_{0,\pi,N}|\leq C_\beta N(\epsilon+\delta).
+$$
+
+The constants are independent of the number and weights of flags and remain uniform as $m\to1$.
+
+*Proof.* Let $M_a=\begin{pmatrix}\epsilon^2&a\beta\epsilon\\a\beta\epsilon&C\end{pmatrix}$ and $c_\epsilon=\sqrt{(S+2\epsilon d)/(S+2\epsilon)}$. The positive $2\times2$ square-root formula gives
+
+$$
+K_{\epsilon,z}=c_\epsilon(M_1+\epsilon I)V_z^*(M_m+\epsilon dI)^{-1}.
+$$
+
+The inverse determinant is $\epsilon d(S+2\epsilon d)$. Cancelling $\epsilon$ in the numerator, with $\zeta=\bar z$, yields
+
+$$
+K_{\epsilon,z}=\frac{c_\epsilon}{d(S+2\epsilon d)}
+\begin{pmatrix}
+(1+\epsilon)(C+\epsilon d)-m\beta^2\epsilon\zeta
+&\beta\epsilon((\epsilon+d)\zeta-m(1+\epsilon))\\
+\beta(C+\epsilon d-m(C+\epsilon)\zeta)
+&(C+\epsilon)(\epsilon+d)\zeta-m\beta^2\epsilon
+\end{pmatrix}.
+$$
+
+At $\epsilon=0$ this is $K_{0,z}$. Its denominator is at least one, $1\leq d\leq\sqrt C$, and its coefficients and $\epsilon$ derivatives are bounded on $0\leq m\leq1$, $|z|=1$, $0\leq\epsilon\leq\epsilon_0$. This proves the first estimate and a uniform bound on $K_{\epsilon,z}$. Multiplication and $\|A_\delta-A_0\|_1=2\delta$ give the second. Direct-sum norms average with the original weights, so no flag-count constant occurs.
+
+For the entropy estimate, the eigenvalues $\nu_\pm(a)$ of $M_a$ satisfy, uniformly for $0\leq a\leq1$,
+
+$$
+C\leq\nu_+(a)\leq C+\epsilon^2,\qquad
+\nu_-(a)=\frac{\epsilon^2(C-a^2\beta^2)}{\nu_+(a)},
+$$
+
+$$
+\log\frac{\nu_-(a)}S
+=2\log\epsilon-2\log C+\log(C-a^2\beta^2)+O_\beta(\epsilon^2).
+$$
+
+The $00$ entry of the large-eigenvalue projector is
+
+$$
+\theta_a=\frac{\epsilon^2-\nu_-(a)}{\nu_+(a)-\nu_-(a)}=O_\beta(\epsilon^2),
+$$
+
+and its $11$ entry is $1-\theta_a$. Hence
+
+$$
+\begin{aligned}
+(\log(M_a/S))_{00}
+&=2\log\epsilon-2\log C+\log(C-a^2\beta^2)
+ +O_\beta(\epsilon^2(1+|\log\epsilon|)),\\
+(\log(M_a/S))_{11}&=O_\beta(\epsilon^2(1+|\log\epsilon|)).
+\end{aligned}
+$$
+
+Subtract at $a=m$ and $a=1$: the divergent logarithm cancels, giving the asserted loss estimate with no hidden constant diverging at the critical mean.
+
+Finally, the one-copy source and return errors relative to their own boundary pair are bounded by $2\delta$ and $C_\beta(\epsilon+\delta)$. All full states have trace one. Tensor telescoping and Helstrom's formula bound the risk change by one quarter of the sum of the $N$-copy trace-norm errors. Exact block Helstrom effects attain each actual optimum; boundary effects attain the limiting errors by the same comparison. $\square$
+
