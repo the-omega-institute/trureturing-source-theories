@@ -1,0 +1,25 @@
+## 203. Unequal-axis last-cut charts and an exact all-word negative-value family
+
+This ordinary mathematical append follows §202, whose sequential publication
+must finish before this draft is appended. It is prepared against Theory commit
+`932f45733072b5bcb6d5e967d68369e893883c43`, whose Continuation IV contains
+§§199–201. No preceding section is revised. Meyerovitch and Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+arXiv:2603.21449v1, supply the displayed offline game preceding equation (6)
+and Question 6.1: Alice chooses a whole walk before Bob minimizes over whole
+responding walks. Both terminal vertices are free.
+
+Use the literal matrices (200.3), with local parameters
+$$
+ \theta_X,\theta_Y\in K\setminus\mathbb Q,\quad
+ 0<\theta_i<1,\quad\theta_X\ne\theta_Y,\quad
+ r_i\in K,\quad0<r_i<\theta_i,\qquad K=\mathbb Q(\sqrt2).
+$$
+On axis i the two critical matrices have d=theta_i or theta_i-1 and h=-r_i.
+Its two preparations use h=1 and subtract 10 from every entry. Retain U_I=R-10,
+R and the cost -1 loop L. Thus this specifies all eleven physical edges and
+all 99 costs. Removing only the five preparations gives the six-edge core.
+A move followed by R has duration two; L has duration one. Initialize the
+conditional Bob row at zero for free start, or with zero at the prescribed
+vertex and infinity elsewhere. The native update is S'_j=min_i(S_i+M_e(i,j)).
+

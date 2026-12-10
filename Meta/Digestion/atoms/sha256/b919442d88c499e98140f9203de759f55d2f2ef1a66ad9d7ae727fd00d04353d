@@ -1,0 +1,105 @@
+**Theorem 203.1 (Effective uniform lifespan, exact charts and strict subcap).**
+For every such input there is an effective integer B bounding all consecutive
+zero-loss critical-pair words from EVERY real square row
+s*1+(0,x,y), 0<=x,y<=1. After the first positive-loss pair, every later
+pair-boundary iterate of that consecutive critical-pair run lies in an effective
+finite union of closed K segments. The exact
+chart transitions preserve the requested physical labels, singleton contacts,
+native affine scalar gains and durations. An effective epsilon in K, epsilon>0,
+gives a strict negative upper bound for the value. Both the six-edge and
+eleven-edge values equal the critical-pair value v<0 for every prescribed or
+free initial-vertex convention, with free terminals. The lifespan and physical
+transfer also hold for real irrational angles and real tolls; the field
+hypotheses supply the exact algorithms and K-valued loss floor.
+
+*Proof.* Put q_i=1-theta_i. In local active/parked coordinates (x,y), let
+u=min(x,y-r), a=(q-u)_+. Direct native column minima, including R, give
+$$
+ \begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
+ +&-\theta/3&\min(x+\theta,1,y+\theta-r)&y\\
+ -&q/3-a&(u-q)_+&\min(1,y+a).
+ \end{array}
+$$
+The output is (s+g)*1+(0,x',y'). For Y exchange the coordinate indices, using
+its own local parameters. For the mean raw score mu=(S_0+S_1+S_2)/3 the losses are
+$$
+ \ell_+=(x+\theta-x')/3,\qquad
+ \ell_-=(x-u+a+(y+a-1)_+)/3.
+$$
+They are nonnegative. Their zero sets are precisely x<=y-r with, respectively,
+x<=q and x>=q. These are CLOSED guards for each requested sign. At separated
+x=q both signs are uncut, with literal outputs 1 and 0. A strict cut means the
+complement of the requested sign's own guard.
+
+For one axis, scalar closed guards [0,q] and [q,1-r] with translations theta
+and -q contain every uncut constant-axis run. All input circle phases avoid
+the open arc (1-r,1). Its backward irrational-rotation translates cover the
+circle and have a finite subcover. Exact closed-interval pullback search,
+retaining singleton survivors, therefore reaches an empty depth H_i and
+bounds all real-start scalar runs by H_i-1. The circle argument does not
+identify literal endpoints 0 and 1 in the physical system.
+
+An uncut step moves the smaller coordinate and leaves the other parked, so
+max(x,y) cannot decrease. At a switch to axis j, the preceding move has raised
+the maximum by at least r_j. Distinct switches charge distinct moves. Hence,
+with r_min=min(r_X,r_Y), the safe bound
+$$
+ B=(1+\lfloor1/r_{\min}\rfloor)\max(H_X,H_Y)
+$$
+holds for all starts. Irrationality is used separately for the two axes.
+
+Write d_i=theta_i-r_i. A strict X-plus image has x'=1 or x'=y+d_X. A strict
+X-minus image has x'=0 if u<q_X; otherwise a=0 and coupling gives
+x'=y+d_X-1. The corresponding Y images exchange coordinates. Thus the strict
+images lie on the eight square segments
+$$
+ x=0,\ x=1,\ y=0,\ y=1,\quad
+ x-y=d_X,\ x-y=d_X-1,\ y-x=d_Y,\ y-x=d_Y-1.
+$$
+Translate these segments along every closed-guard uncut suffix of length at
+most B. This gives at most 8(4^(B+1)-1)/3 closed segments or singletons, and
+the last strict cut of an actual word proves containment of every later core
+iterate. Extra chart points are allowed; reachability is not asserted for them.
+
+Use x(t)=a_x*t+b_x, y(t)=a_y*t+b_y with directions (1,0),(0,1),(1,1), and
+canonical t=x when a_x=1, otherwise t=y. Split at source ends and the local
+equalities x=q_i, y=q_i+r_i, x=y-r_i and y-x=theta_i. Keep each cut point as
+a singleton and each intervening open interval. All literal minima agree at
+ties. Each target parameter is sigma*t+c with sigma in {-1,0,1}; the gain is
+the actual affine g above. Summing gains reconstructs the entire raw score
+row. For a final unmatched edge e, use the literal one-edge terminal minimum
+s+min_(i,j)((0,x(t),y(t))_i+M_e(i,j)). A start at B first processes R. This
+preserves whole Bob responses, free terminals and odd horizons.
+
+Set H=B+1. For each H-word the total continuous loss is positive on the compact
+square; zero would make every step uncut. The minimum over all words and inputs
+is epsilon>0. Exact affine subdivision and linear minimization over closed K
+polygons compute epsilon in K. This is a BLOCK floor; individual strict losses
+need not be bounded away from zero. Thus v<=-epsilon/(2H)<0.
+
+For completeness, let A_k be the optimized free-terminal payoff of k critical
+pairs from the zero row. Square normalization and monotonicity give
+$$
+ A_k+A_l\le A_{k+l}\le A_k+A_l+1.
+$$
+Superadditivity of A_k and subadditivity of A_k+1 yield a common limit 2v and
+2kv-1<=A_k<=2kv. Consequently every square input satisfies W(w)<=s+2kv+1.
+The fixed X-minus pair has every output coordinate at least s-1+c, where
+c=1-2q_X/3-r_X>q_X/3>0. L outputs (s-1)*1. Every preparation pair has all
+coordinates at most s-7, since uncharged entries are <=2, the fee is 10,
+and R preserves constant upper bounds. Replacing preparations by X-minus
+gains at least 6 with the same duration. Replacing L gains c and ADDS one edge.
+For an A-to-A word of physical length m with b loops and p preparation pairs,
+the resulting pure critical word has length m+b. Therefore
+$$
+ W(\mathrm{old})\le s+v(m+b)+1-cb-6p\le s+vm+1.
+$$
+This time-aware replacement proves the full-game upper bound. Singular-start
+prefixes and unmatched terminal edges have bounded cost. For the lower bound
+use L, or RL from B, followed by optimizing critical words. Native maps are
+monotone, additively equivariant and sup-norm nonexpansive, so any virtual
+period transfers to these actual finite rows with bounded error. This proves
+the value assertions. The atlas has O(4^B) branches with O(B) field operations
+per history; no polynomial bound in original input size is claimed. QED.
+
