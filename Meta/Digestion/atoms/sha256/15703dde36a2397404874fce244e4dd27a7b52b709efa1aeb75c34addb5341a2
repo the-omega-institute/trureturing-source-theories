@@ -1,0 +1,84 @@
+**Theorem 51.1 (exact native three-substitution full-current cap and equivalent modular Hodge response).** For every integer $d\ge 2$, consider the literal native prism whose rows are $ab,ac,cb,ad,db$, whose path lengths are $(U,P,L,Q)=(4,5,4,5)$, and whose four original single-use verticals are retained. If one whole word differs from an integral physical circulation in at most three actual coordinates, and every query reads a fresh original physical segment or original vertical, then
+
+$$
+A_3^{\mathrm{cur}}(d)=A_3^{\mathrm{cur,zr}}(d)=44.
+$$
+
+At every prime-power precision $p^k$, the full modular Hodge response on the same retained complex has the same cap, namely $44$.
+
+### Proof
+
+Write $D$ for the head-positive source-incidence map, with all three routes oriented from $a$ to $b$. For horizontal path coefficients,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+$$
+
+All arithmetic is in $R=\mathbb Z/d$ unless an integral lift is explicitly named. Sections 45.2 and 46 give the lower bound $A_3^{\mathrm{cur}}\ge 44$ for every $d\ge2$: the pair-path integral circuits are distinct full currents, so the lower-bound witnesses apply to full current as well. It remains to prove the matching upper bound.
+
+We use two established continuations. (M) A two-per-path forty-probe stage with any unequal pair admits at most four further physical probes for full current. (U) An unmarked forty-probe stage with nonzero column syndrome leaves four candidates, each obtained by changing one path of the identified row, and admits five further physical probes; the two endpoint verticals and three fresh samples on a long path suffice. A zero-syndrome unmarked stage has the unique honest current.
+
+#### Initial policy
+
+Read one segment from each of the twenty horizontal paths, for $20$ queries, and normalize the replies as $r$. Put
+
+$$
+\gamma_1=D(\text{row sums of }r).
+$$
+
+If $\gamma_1$ is not $\delta D_e$ for a row $e$ and nonzero $\delta$, read all twenty second samples. If a pair is marked, apply (M), for a total of at most $44$. If no pair is marked, at most one path coefficient can differ from its paired reply, at cost two. Such a difference would give a nonzero column syndrome, so in the zero-syndrome case there is no difference and the full current, including $V=-DS$, is known after forty queries.
+
+If $\gamma_1=\delta D_e$, then $e$ and the nonzero $delta$ are unique: the two nonzero coordinates of a nonzero multiple of a simple-graph incidence column identify the endpoints, and the signed entry identifies $delta$. Whenever a partial stage below produces any marked pair, finish all missing second readings to reach forty and invoke (M), again giving at most $44$.
+
+On an unmarked partial stage subtract the comparison current $C$ whose horizontal coefficients are $r$ except that $U_e$ is decreased by $delta$. Then
+
+$$
+DT_C=\gamma_1-\delta D_e=0,\qquad V_C=-DS_C,
+$$
+
+and an integral lift exists. After subtraction all stage replies are zero except the reply on $U_e$, which is $delta$. Let $\varepsilon_i$ be (stage reply minus honest coefficient) on path $i$. Conservation gives
+
+$$
+\sum_i D_{\operatorname{row}(i)}\varepsilon_i=\delta D_e.\tag{1}
+$$
+
+A path with two agreeing replies costs two substitutions when changed; an omitted-second path costs one. Equation (1), together with the substitution budget, classifies every compatible current.
+
+#### Exceptional detour rows: $39+5$
+
+If $e$ is $ac$ or $cb$, omit one outside second reading on a path of $ad$ (or $db$). If $e$ is $ad$ or $db$, omit one on $ac$ (or $cb$). Read the other nineteen second samples, for $39$ queries.
+
+On an unmarked branch there is at most one changed paired path $g$, possibly accompanied by the omitted path $f$. A single changed path must be on $e$ with error $\delta$; a lone change on $f$ cannot satisfy (1). If both change, then
+
+$$
+\delta D_e=\alpha D_f+\beta D_g,\qquad \alpha,\beta\ne0.
+$$
+
+If $g$ shares a row with $e$ or $f$, two-edge forest elimination forces an excluded zero coefficient. Otherwise three distinct source edges occur. Every vertex in their support must have degree at least two, since an incident lone nonzero coefficient cannot cancel even over a composite ring. Hence the three edges would form a triangle. The chosen rows $e,f$ have no common triangle, a contradiction. Thus the complete list is the four cost-two currents obtained by subtracting $\delta$ from exactly one of the four paths of $e$. All outside coefficients, including the coefficient with one reading, are therefore known. Continuation (U) applies directly, using the two endpoint verticals and fresh long-path capacity, and needs at most five more queries. Hence this branch costs at most $39+5=44$.
+
+#### Exceptional common row: $38+6$
+
+Let $e=ab$. Omit the second readings of $U_{ac}$ and $L_{ad}$ and read the other eighteen second samples, for $38$ queries. On the unmarked branch, the normalized replies are $\delta$ on $U_{ab}$ and zero on all other sampled paths. The two omitted coefficient errors have weight one and every other error has weight two. A support of three changed coefficients costs at least four. With no paired change, the only possible rows are $ac$ and $ad$, which cannot sum to $\delta D_{ab}$ by leaf elimination. With one paired change and one omitted change, the triangle argument forces the paired row to be $cb$ (for a change on $U_{ac}$) or $db$ (for a change on $L_{ad}$). For either detour with middle vertex $v\in\{c,d\}$, the exact equation is $x(\mathbf e_v-\mathbf e_a)+y(\mathbf e_b-\mathbf e_v)=\delta(\mathbf e_b-\mathbf e_a)$. The $a$ and $b$ components are $-x=-\delta$ and $y=\delta$. Both equations have unit coefficients in every modulus.
+
+The complete list of normalized integral-current shapes, scaled by $\delta$, is
+
+$$
+\begin{aligned}
+Z&=0,\\
+A&=U_{ab}-P_{ab},\\
+B&=U_{ab}-L_{ab},\\
+C&=U_{ab}-Q_{ab},\\
+C_j&=U_{ab}-U_{ac}-j_{cb},\quad j\in\{U,P,L,Q\},\\
+D_j&=U_{ab}-L_{ad}-j_{db},\quad j\in\{U,P,L,Q\}.
+\end{aligned}
+$$
+
+Undisplayed horizontal coefficients are zero and all verticals are the forced $V=-D(U+P)$. The first four shapes have discrepancy count two and hence at most one future error; the eight triangle shapes have count three and hence no further error. Their source totals are respectively $0$, $(1,-1,-1,0,0)$, and $(1,0,0,-1,-1)$, with the last two in the ordered rows $(ab,ac,cb,ad,db)$. Since $D_{ab}=D_{ac}+D_{cb}=D_{ad}+D_{db}$ over the integers, these source totals have zero incidence. On the upper copy the imbalance $D(U+P)$ is canceled by the verticals $-D(U+P)$. On the lower copy the verticals have opposite sign, giving total imbalance $D(U+P+L+Q)=0$. Every shape is thus an actual integral circulation. Scaling an integral representative of $\delta$ and adding an integral lift of $C$ proves admissibility for every modulus, including nonunit $\delta$.
+
+After subtracting $C$, every coordinate used below has only two relevant honest values. Read the bit $1$ when the reply equals the displayed bit-one value and $0$ otherwise (a third residue is conservatively read as $0$):
+
+| coordinate | bit $0$ | bit $1$ |
+|---|---:|---:|
+| $U_{ab},V_a$ | $0$ | $\delta$ |
+| $V_b$ | $-\delta$ | $0$ |
+| $P_{ab},L_{ab},Q_{ab},U_{ac},L_{ad},U_{cb},L_{cb},U_{db},L_{db}$ | $-\delta$ | $0$ |

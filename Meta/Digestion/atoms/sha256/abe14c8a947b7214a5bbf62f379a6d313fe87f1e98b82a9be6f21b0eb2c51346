@@ -1,0 +1,10 @@
+#### Global deterministic and randomized conclusion
+
+Every legal initial word follows one of four cases: a noncolumn syndrome reaches forty probes and then needs at most four; a detour-column syndrome reaches $39$ and then needs at most five; a common-column syndrome reaches $38$ and then needs at most six; and any partial-stage mark is completed to forty and handled by (M). The maximum is $44$, which with the lower bound proves
+
+$$
+A_3^{\mathrm{cur}}(d)=A_3^{\mathrm{cur,zr}}(d)=44.
+$$
+
+The argument is static for one fixed corrupted whole word. A compatible finite transcript extends by assigning the displayed replies to queried coordinates and honest candidate values elsewhere; errors on unused coordinates only consume budget. For every fixed finite ambient set and modulus, residue-current/word pairs are finite. Choose an integral lift for each pair and intersect the probability-one correctness and uniform-cap events. A seed in this intersection gives a deterministic policy with the same cap, so the result also holds for private randomized pointwise almost-sure exact policies.
+

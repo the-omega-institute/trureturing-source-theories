@@ -1,0 +1,22 @@
+#### Modular Hodge response
+
+Use the retained integer boundary maps from Section 45.8:
+
+$$
+\Delta_1=B_1^TB_1+B_2B_2^T,\qquad A_p=I+p\Delta_1,
+$$
+
+and, modulo $p^k$,
+
+$$
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+$$
+
+Multiplication verifies $A_pA_p^{-1}=I$ modulo $p^k$. On a cycle $x=i(z)$,
+
+$$
+A_px-x=B_2\bigl(pB_2^Tx\bigr),
+$$
+
+which is an actual boundary. Thus the full-current procedure computes $A_pi(z)$ without additional queries. Applying $A_p^{-1}$ to the full response and restricting to the mask recovers the full current without additional queries. The input, whole word, seed, and original query coordinates are identical. Therefore deterministic and randomized full-response caps are exactly $44$ at every prime-power precision. The response is computed on the retained integer complex.
+

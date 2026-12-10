@@ -1,0 +1,12 @@
+### Proof
+
+Write $D$ for the head-positive source-incidence map, with all three routes oriented from $a$ to $b$. For horizontal path coefficients,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+$$
+
+All arithmetic is in $R=\mathbb Z/d$ unless an integral lift is explicitly named. Sections 45.2 and 46 give the lower bound $A_3^{\mathrm{cur}}\ge 44$ for every $d\ge2$: the pair-path integral circuits are distinct full currents, so the lower-bound witnesses apply to full current as well. It remains to prove the matching upper bound.
+
+We use two established continuations. (M) A two-per-path forty-probe stage with any unequal pair admits at most four further physical probes for full current. (U) An unmarked forty-probe stage with nonzero column syndrome leaves four candidates, each obtained by changing one path of the identified row, and admits five further physical probes; the two endpoint verticals and three fresh samples on a long path suffice. A zero-syndrome unmarked stage has the unique honest current.
+

@@ -1802,3 +1802,146 @@ For sharpness fix any nonzero $\delta\in\mathbb Z/d$. Return $\delta$ on one que
 The same bound and sharpness hold for the full modular Hodge response at each prime power. The unrestricted $44$ versus $45$ problem now includes the unmarked branches and strategies that interleave the initial and later queries.
 
 ## 追加锚（本行以下为增补区）
+
+## 51. Exact 44-query full current and modular Hodge recovery
+
+**Theorem 51.1 (exact native three-substitution full-current cap and equivalent modular Hodge response).** For every integer $d\ge 2$, consider the literal native prism whose rows are $ab,ac,cb,ad,db$, whose path lengths are $(U,P,L,Q)=(4,5,4,5)$, and whose four original single-use verticals are retained. If one whole word differs from an integral physical circulation in at most three actual coordinates, and every query reads a fresh original physical segment or original vertical, then
+
+$$
+A_3^{\mathrm{cur}}(d)=A_3^{\mathrm{cur,zr}}(d)=44.
+$$
+
+At every prime-power precision $p^k$, the full modular Hodge response on the same retained complex has the same cap, namely $44$.
+
+### Proof
+
+Write $D$ for the head-positive source-incidence map, with all three routes oriented from $a$ to $b$. For horizontal path coefficients,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+$$
+
+All arithmetic is in $R=\mathbb Z/d$ unless an integral lift is explicitly named. Sections 45.2 and 46 give the lower bound $A_3^{\mathrm{cur}}\ge 44$ for every $d\ge2$: the pair-path integral circuits are distinct full currents, so the lower-bound witnesses apply to full current as well. It remains to prove the matching upper bound.
+
+We use two established continuations. (M) A two-per-path forty-probe stage with any unequal pair admits at most four further physical probes for full current. (U) An unmarked forty-probe stage with nonzero column syndrome leaves four candidates, each obtained by changing one path of the identified row, and admits five further physical probes; the two endpoint verticals and three fresh samples on a long path suffice. A zero-syndrome unmarked stage has the unique honest current.
+
+#### Initial policy
+
+Read one segment from each of the twenty horizontal paths, for $20$ queries, and normalize the replies as $r$. Put
+
+$$
+\gamma_1=D(\text{row sums of }r).
+$$
+
+If $\gamma_1$ is not $\delta D_e$ for a row $e$ and nonzero $\delta$, read all twenty second samples. If a pair is marked, apply (M), for a total of at most $44$. If no pair is marked, at most one path coefficient can differ from its paired reply, at cost two. Such a difference would give a nonzero column syndrome, so in the zero-syndrome case there is no difference and the full current, including $V=-DS$, is known after forty queries.
+
+If $\gamma_1=\delta D_e$, then $e$ and the nonzero $delta$ are unique: the two nonzero coordinates of a nonzero multiple of a simple-graph incidence column identify the endpoints, and the signed entry identifies $delta$. Whenever a partial stage below produces any marked pair, finish all missing second readings to reach forty and invoke (M), again giving at most $44$.
+
+On an unmarked partial stage subtract the comparison current $C$ whose horizontal coefficients are $r$ except that $U_e$ is decreased by $delta$. Then
+
+$$
+DT_C=\gamma_1-\delta D_e=0,\qquad V_C=-DS_C,
+$$
+
+and an integral lift exists. After subtraction all stage replies are zero except the reply on $U_e$, which is $delta$. Let $\varepsilon_i$ be (stage reply minus honest coefficient) on path $i$. Conservation gives
+
+$$
+\sum_i D_{\operatorname{row}(i)}\varepsilon_i=\delta D_e.\tag{1}
+$$
+
+A path with two agreeing replies costs two substitutions when changed; an omitted-second path costs one. Equation (1), together with the substitution budget, classifies every compatible current.
+
+#### Exceptional detour rows: $39+5$
+
+If $e$ is $ac$ or $cb$, omit one outside second reading on a path of $ad$ (or $db$). If $e$ is $ad$ or $db$, omit one on $ac$ (or $cb$). Read the other nineteen second samples, for $39$ queries.
+
+On an unmarked branch there is at most one changed paired path $g$, possibly accompanied by the omitted path $f$. A single changed path must be on $e$ with error $\delta$; a lone change on $f$ cannot satisfy (1). If both change, then
+
+$$
+\delta D_e=\alpha D_f+\beta D_g,\qquad \alpha,\beta\ne0.
+$$
+
+If $g$ shares a row with $e$ or $f$, two-edge forest elimination forces an excluded zero coefficient. Otherwise three distinct source edges occur. Every vertex in their support must have degree at least two, since an incident lone nonzero coefficient cannot cancel even over a composite ring. Hence the three edges would form a triangle. The chosen rows $e,f$ have no common triangle, a contradiction. Thus the complete list is the four cost-two currents obtained by subtracting $\delta$ from exactly one of the four paths of $e$. All outside coefficients, including the coefficient with one reading, are therefore known. Continuation (U) applies directly, using the two endpoint verticals and fresh long-path capacity, and needs at most five more queries. Hence this branch costs at most $39+5=44$.
+
+#### Exceptional common row: $38+6$
+
+Let $e=ab$. Omit the second readings of $U_{ac}$ and $L_{ad}$ and read the other eighteen second samples, for $38$ queries. On the unmarked branch, the normalized replies are $\delta$ on $U_{ab}$ and zero on all other sampled paths. The two omitted coefficient errors have weight one and every other error has weight two. A support of three changed coefficients costs at least four. With no paired change, the only possible rows are $ac$ and $ad$, which cannot sum to $\delta D_{ab}$ by leaf elimination. With one paired change and one omitted change, the triangle argument forces the paired row to be $cb$ (for a change on $U_{ac}$) or $db$ (for a change on $L_{ad}$). For either detour with middle vertex $v\in\{c,d\}$, the exact equation is $x(\mathbf e_v-\mathbf e_a)+y(\mathbf e_b-\mathbf e_v)=\delta(\mathbf e_b-\mathbf e_a)$. The $a$ and $b$ components are $-x=-\delta$ and $y=\delta$. Both equations have unit coefficients in every modulus.
+
+The complete list of normalized integral-current shapes, scaled by $\delta$, is
+
+$$
+\begin{aligned}
+Z&=0,\\
+A&=U_{ab}-P_{ab},\\
+B&=U_{ab}-L_{ab},\\
+C&=U_{ab}-Q_{ab},\\
+C_j&=U_{ab}-U_{ac}-j_{cb},\quad j\in\{U,P,L,Q\},\\
+D_j&=U_{ab}-L_{ad}-j_{db},\quad j\in\{U,P,L,Q\}.
+\end{aligned}
+$$
+
+Undisplayed horizontal coefficients are zero and all verticals are the forced $V=-D(U+P)$. The first four shapes have discrepancy count two and hence at most one future error; the eight triangle shapes have count three and hence no further error. Their source totals are respectively $0$, $(1,-1,-1,0,0)$, and $(1,0,0,-1,-1)$, with the last two in the ordered rows $(ab,ac,cb,ad,db)$. Since $D_{ab}=D_{ac}+D_{cb}=D_{ad}+D_{db}$ over the integers, these source totals have zero incidence. On the upper copy the imbalance $D(U+P)$ is canceled by the verticals $-D(U+P)$. On the lower copy the verticals have opposite sign, giving total imbalance $D(U+P+L+Q)=0$. Every shape is thus an actual integral circulation. Scaling an integral representative of $\delta$ and adding an integral lift of $C$ proves admissibility for every modulus, including nonunit $\delta$.
+
+After subtracting $C$, every coordinate used below has only two relevant honest values. Read the bit $1$ when the reply equals the displayed bit-one value and $0$ otherwise (a third residue is conservatively read as $0$):
+
+| coordinate | bit $0$ | bit $1$ |
+|---|---:|---:|
+| $U_{ab},V_a$ | $0$ | $\delta$ |
+| $V_b$ | $-\delta$ | $0$ |
+| $P_{ab},L_{ab},Q_{ab},U_{ac},L_{ad},U_{cb},L_{cb},U_{db},L_{db}$ | $-\delta$ | $0$ |
+
+A virtual bit mismatch implies an actual coordinate mismatch, so the true row candidate has at most one virtual lie and each triangle candidate has none.
+
+##### Explicit six-query decision tree
+
+Every `READ` is one fresh physical segment of the named path or the named original vertical.
+
+1. Read $V_a$ and call its bit $b$. If $b=0$, set $(R,S,O)=(U_{ab},P_{ab},U_{ac})$ and $(N_0,N_1)=(Z,A)$. If $b=1$, set $(R,S,O)=(L_{ab},Q_{ab},L_{ad})$ and $(N_0,N_1)=(B,C)$.
+2. Read $R$. If its bit is $0$, read $R$ again. If the new bit is $0$, output $N_0$; if it is $1$, read $S$ and output $N_1$ for bit $0$ and $N_0$ for bit $1$.
+3. If the first $R$ bit is $1$, read $S$. If its bit is $0$, output $N_1$. If its bit is $1$, read $O$.
+4. If $O$ has bit $0$, read $V_b$. For $b=0$ the candidate family is $C_j$; for $b=1$ it is $D_j$. If $V_b$ has bit $0$, read $L_{cb}$ (when $b=0$) or $L_{db}$ (when $b=1$): final bit $0$ identifies $j=L$ and bit $1$ identifies $j=Q$. If $V_b$ has bit $1$, read $U_{cb}$ or $U_{db}$: final bit $0$ identifies $j=U$ and bit $1$ identifies $j=P$.
+5. If $O$ has bit $1$, read $V_b$. If its bit is $0$, read $L_{ab}$ and output $B$ for bit $0$ and $C$ for bit $1$. If its bit is $1$, read $U_{ab}$ and output $Z$ for bit $0$ and $A$ for bit $1$.
+
+Triangle candidates are saturated, hence truthful. For $C_j$ the first bit is $0$, while for $D_j$ it is $1; in either family $R=S=1$ and $O=0$. The $V_b$ bit separates upper partners $j=U,P$ from lower partners $j=L,Q$, and the final indicated path separates the two members of each pair. Thus all eight triangles are identified in six probes.
+
+For the row candidates, the truthful first $V_a$ selects the correct pair. Within that pair, $N_0$ has $(R,S)=(0,1)$ and $N_1$ has $(R,S)=(1,0)$. A lie on the first or repeated $R$, or on $S$, is repaired before or at the transition to $O$; a candidate reaching $O$ has already spent its sole lie, so it must answer $O=1$. If the first $V_a$ lies, the same conclusion holds because $R=S=1$ is then truthful. Consequently $V_b$ and the final read are truthful on every long branch. For $Z,A$, $V_b=1$ and $U_{ab}$ distinguishes them; for $B,C$, $V_b=0$ and $L_{ab}$ distinguishes them. This proves correctness for every candidate with at most one virtual lie.
+
+The tree uses at most six continuation queries (early branches use at most four). No path is read beyond its remaining capacity: $U_{ab}$ and $L_{ab}$ are never read three times, $P_{ab}$ and $Q_{ab}$ at most once additionally, omitted paths at most once additionally, and $V_a,V_b$ are distinct original edges. Therefore the common-row branch costs at most $38+6=44$.
+
+#### Global deterministic and randomized conclusion
+
+Every legal initial word follows one of four cases: a noncolumn syndrome reaches forty probes and then needs at most four; a detour-column syndrome reaches $39$ and then needs at most five; a common-column syndrome reaches $38$ and then needs at most six; and any partial-stage mark is completed to forty and handled by (M). The maximum is $44$, which with the lower bound proves
+
+$$
+A_3^{\mathrm{cur}}(d)=A_3^{\mathrm{cur,zr}}(d)=44.
+$$
+
+The argument is static for one fixed corrupted whole word. A compatible finite transcript extends by assigning the displayed replies to queried coordinates and honest candidate values elsewhere; errors on unused coordinates only consume budget. For every fixed finite ambient set and modulus, residue-current/word pairs are finite. Choose an integral lift for each pair and intersect the probability-one correctness and uniform-cap events. A seed in this intersection gives a deterministic policy with the same cap, so the result also holds for private randomized pointwise almost-sure exact policies.
+
+#### Modular Hodge response
+
+Use the retained integer boundary maps from Section 45.8:
+
+$$
+\Delta_1=B_1^TB_1+B_2B_2^T,\qquad A_p=I+p\Delta_1,
+$$
+
+and, modulo $p^k$,
+
+$$
+A_p^{-1}=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+$$
+
+Multiplication verifies $A_pA_p^{-1}=I$ modulo $p^k$. On a cycle $x=i(z)$,
+
+$$
+A_px-x=B_2\bigl(pB_2^Tx\bigr),
+$$
+
+which is an actual boundary. Thus the full-current procedure computes $A_pi(z)$ without additional queries. Applying $A_p^{-1}$ to the full response and restricting to the mask recovers the full current without additional queries. The input, whole word, seed, and original query coordinates are identical. Therefore deterministic and randomized full-response caps are exactly $44$ at every prime-power precision. The response is computed on the retained integer complex.
+
+#### Static verification boundary
+
+The independent checker `python3 -I -B closing_replay.py` reconstructs all twelve integer currents, verifies their source boundaries and forced verticals, checks the decision tree on all $64$ six-bit streams, and verifies every legal virtual error. It checks all weighted error supports of size at most three for $d=2,\ldots,9$ and all nonzero $\delta$, replaying all compatible static physical words, including every possible additional error among all $56$ fresh physical edges and every changed residue. The saved run reports $36$ modulus/delta cases, $46{,}128$ legal static physical words, zero incorrect full-current answers, zero repeated physical coordinates, and maximum continuation depth six. These finite checks corroborate the proof; universality follows from the support classification and the tree argument.
+
+## 追加锚（本行以下为增补区）
