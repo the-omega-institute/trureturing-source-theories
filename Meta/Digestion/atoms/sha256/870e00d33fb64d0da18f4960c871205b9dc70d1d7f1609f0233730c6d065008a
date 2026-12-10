@@ -1,0 +1,75 @@
+**Theorem 478.3 (full complex matrix ball).** Every trace-one complex
+Hermitian matrix $\rho$ with
+
+$$
+z=\|\rho-\rho_0\|_{\rm op}\le10^{-12}
+$$
+
+is faithful, correlated, and has four distinct nonpaired eigenvalues.
+Using its own actual marginal $\sigma=\operatorname{Tr}_2\rho$ in
+(478.2), it satisfies
+
+$$
+Q(\rho)<-\frac2{10^9},\qquad
+\Delta(\rho)>\frac1{21000}.
+\tag{478.17}
+$$
+
+The strict-radius ball is open in all 15 real trace-one Hermitian
+directions, without block, phase, parity, spectrum or marginal constraints.
+
+*Proof.* The exact rational spectrum also gives
+$\lambda_1-10^{-12}>1/5$. Weyl's inequality therefore supplies
+$\rho>I/5$ on the ball and every straight segment to its center.
+Partial trace gives $\sigma>2I/5$. All density and marginal eigenvalues
+are at most one. For $A,B\ge mI$ and $0<t<1$, the resolvent argument
+of IX.477.17 gives
+
+$$
+\|A^t-B^t\|_{\rm op}\le t m^{t-1}\|A-B\|_{\rm op}.
+$$
+
+At the safe common floor $m=1/5$, the sum of these constants for
+$t=1/3,2/3$ is less than three: $5^{2/3}<3$ and $5^{1/3}<2$.
+Dimension-four telescoping with $\|J_i\|=1$ bounds each joint
+mixed-trace change by $12z$. Rank-two occupations change by at most
+$2z$. Since $A\le1$, the two energies together change by less than
+$63z$. On $[1/5,1]$, $|(x\log x)'|\le1$ because $\log5<2$,
+so the intrinsic full entropy changes by at most $4z$.
+The centered Gibbs field term changes by at most $4\beta z<z$,
+as $\beta=3\log(101/100)<3/100$. With $\alpha\le1/2$ this gives
+
+$$
+|\Delta(\rho)-\Delta(\rho_0)|<100z.
+\tag{478.18}
+$$
+
+For the actual varying marginal,
+$\|\sigma-\sigma_0\|_{\rm op}\le2z$. Dimension-two telescoping
+then bounds each marginal mixed-trace change by $12z$ and its
+occupation change by $2z$. Its energy changes by less than
+$(9/4)(2+12)z=31.5z$, its intrinsic entropy by at most $4z$,
+and its centered field term by less than $z$. Consequently
+
+$$
+|\delta_A(\sigma)-\delta_A(\sigma_0)|<34z,\qquad
+|Q(\rho)-Q(\rho_0)|<200z,
+\tag{478.19}
+$$
+
+where the second bound uses the exact identity (478.2), with no
+independently optimized or frozen marginal. Now
+
+$$
+-\frac3{10^9}+200\cdot10^{-12}<-\frac2{10^9},\qquad
+\frac1{20000}-100\cdot10^{-12}>\frac1{21000}.
+$$
+
+Weyl also preserves the consecutive gaps. Each eigenvalue changes by
+at most $z$ and remains in $[0,1]$, so the eigenvalue product defect
+changes by at most $4z$ and stays nonzero. Norm-one observable
+expectations change by at most $4z$; the covariance in (478.16)
+therefore changes by at most $12z$ and stays nonzero. Product states
+have zero covariance for these local observables, which proves
+correlation on the whole ball. $\square$
+

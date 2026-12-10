@@ -1,0 +1,56 @@
+### 478.1. The original signed functional and its actual marginal
+
+Use occupation order $00,01,10,11$, ordinary traces, natural logarithms,
+and exponent $p=3$. For finite real root odds $r>1$, set
+
+$$
+\begin{gathered}
+\beta=3\log r,\qquad \eta=r^{-3},\qquad
+d=\frac{\operatorname{diag}(\eta,1)}{1+\eta},\qquad D=d\otimes d,\\
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e,\qquad C=\frac94,\\
+\alpha(r)=\frac{3(r^2-1)}{4(r^2+r+1)\log r},\qquad \alpha(1)=\frac12.
+\end{gathered}
+$$
+
+For a density $\rho$ put
+
+$$
+\begin{aligned}
+L_t(\rho,J)&=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),
+&v_i&=\operatorname{Tr}(\rho J_iJ_i^*),\\
+E_i(\rho)&=\frac{C}{1+\eta}
+\left[v_i+\eta(1-v_i)-r^{-1}L_{2/3}(\rho,J_i)
+-r^{-2}L_{1/3}(\rho,J_i)\right],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+\tag{478.1}
+$$
+
+These are IX.477.1 at equal attained actual fields and Wu's original
+(3.54)–(3.55) at exponent three. Each density is realized by the original
+positive observable $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. A homogeneous mass
+rescaling multiplies the original deficit by that positive mass.
+In §33.1 the two displayed CAR jumps have the labels interchanged;
+at equal actual fields their summed generator and full deficit are
+exactly the same as (478.1).
+
+Let $\sigma=\operatorname{Tr}_2\rho$, and let $E_A(\sigma)$ be the
+one-mode energy with jump $e$, field $\beta$ and coefficient $\alpha$.
+Retain the entire actual prefix payment:
+
+$$
+\begin{aligned}
+R(\rho)&=E_1(\rho)-E_A(\sigma)\ge0,\\
+\delta_A(\sigma)&=E_A(\sigma)-\alpha D_{\rm rel}(\sigma\Vert d),\\
+Q(\rho)&=E_2(\rho)+R(\rho)
+-\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d),\\
+\Delta(\rho)&=\delta_A(\sigma)+Q(\rho).
+\end{aligned}
+\tag{478.2}
+$$
+
+The nonnegative payment and entropy chain rule are the inherited
+IX.474 and IX.477.10 identities. The obstruction below is $Q<0$.
+The full original $\Delta$ remains strictly positive.
+

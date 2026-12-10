@@ -1,0 +1,76 @@
+**Theorem 478.2 (near-heat scaling).** Fix real $k>0$, put $h=r-1>0$,
+and in (478.3) choose
+
+$$
+c=kh,\qquad d_0=kh+h^3.
+$$
+
+For sufficiently small $h$ these are faithful correlated separable
+densities with four distinct nonpaired eigenvalues, and
+
+$$
+\begin{aligned}
+Q(\rho_h)&=\frac{15}{8}(k^4-k^2)h^4+O_k(h^5),\\
+\Delta(\rho_h)&=\frac9{16}h^2+O_k(h^3),\qquad \rho_h\longrightarrow I_4/4.
+\end{aligned}
+\tag{478.12}
+$$
+
+The quartic coefficient has the exact minimum $-15/32$ within this
+fixed-$k$ scaling family, attained at $k=1/\sqrt2$:
+
+$$
+\frac{15}{8}(k^4-k^2)
+=-\frac{15}{32}+\frac{15}{8}(k^2-1/2)^2.
+\tag{478.13}
+$$
+
+In particular $Q<0$ for every fixed $0<k<1$ and all sufficiently
+small $h>0$. This is not a global optimization over all densities.
+
+*Proof.* The logarithmic singularity in $\alpha(1+h)$ is removable
+using $\log(1+h)/h$. The exact local expansions are
+
+$$
+\begin{gathered}
+A(e^t)=1-t^2+O(t^4),\qquad
+\alpha(e^t)=\frac12-\frac{t^2}{12}+O(t^4),\\
+f(v)=1-\frac49v^2-\frac{28}{243}v^4+O(v^6),\qquad
+g(v)=\frac{v^2}{2}+\frac{v^4}{12}+O(v^6),\\
+H(c)=5c^2+\frac12c^4+O(c^6).
+\end{gathered}
+$$
+
+At $d_0=c$, (478.8) gives $v=3kh+O(h^3)$ and $\tau=O(h)$.
+The quadratic term contributes $-15k^2h^4/8$ and the quartic term
+contributes $15k^4h^4/8$. The opening $d_0-c=h^3$ contributes
+no term through degree four. This also follows directly by Taylor
+expansion of (478.6), as checked symbolically for unrestricted real $k$.
+At $r=1$, the quadratic part of $Q(c,d_0)$ is
+$9(c-d_0)^2/8$; its derivative vanishes on $d_0=c$, which makes
+the opening's effect $O_k(h^5)$ or smaller. The constant qubit deficit is
+
+$$
+\delta(0)=\frac98(1-A)-\alpha\log\cosh(3\log r/2)
+=\frac9{16}h^2+O(h^3).
+$$
+
+Together with (478.8) and analyticity this gives the full-deficit
+coefficient in (478.12). The extreme roots are $1-c,r(1+d_0)$ for
+small $h$, and their product defect is $2rh^3>0$ before cubing.
+The two middle roots differ by
+$(1-2k)h-kh^2-h^3-h^4$, which is nonzero for all sufficiently
+small $h$ for every fixed $k>0$, including $k=1/2$.
+Equation (478.13) proves the asserted minimum. $\square$
+
+For the separate exact specialization $k=1/2$, the replay also checks
+
+$$
+Q=-\frac{45}{128}h^4+\frac{15}{32}h^5
++\frac{2541}{1280}h^6+O(h^7).
+\tag{478.14}
+$$
+
+Thus no positive-temperature interval accumulating at heat can make
+$Q\ge0$ universal after the full actual prefix payment.
+

@@ -1,0 +1,39 @@
+### 478.4. An exact finite witness and a ball with varying actual marginals
+
+Choose in (478.3)
+
+$$
+r=\frac{101}{100},\quad c=\frac1{200},\quad
+d_0=\frac{5001}{1000000},\quad \omega=\frac{3+4i}{5},
+\qquad \rho_0=M^3/T.
+\tag{478.15}
+$$
+
+The sorted root spectrum is exactly
+
+$$
+\left(\frac{199}{200},\frac{100494899}{100000000},
+\frac{201}{200},\frac{101505101}{100000000}\right).
+$$
+
+The four density eigenvalues are the cubes of these rationals divided
+by $T=\operatorname{Tr}M^3$. Outward rational arithmetic certifies
+
+$$
+\begin{gathered}
+-\frac4{10^9}<Q(\rho_0)<-\frac3{10^9},\qquad
+\frac1{20000}<\Delta(\rho_0)<\frac1{15000},\qquad
+\delta_A(\sigma_0)>\frac1{20000},\\
+R(\rho_0)>0,\qquad E_2(\rho_0)>0,\qquad D_{\rm cond}(\rho_0)>0,\\
+\min\operatorname{spec}\rho_0>\frac15,\qquad
+\min_i(\lambda_{i+1}-\lambda_i)>\frac1{100000},\\
+\lambda_1\lambda_4-\lambda_2\lambda_3>\frac1{10000000},\qquad
+\operatorname{Cov}_{\rho_0}(X_\omega\otimes I,I\otimes Z)>\frac1{100}.
+\end{gathered}
+\tag{478.16}
+$$
+
+The eigenvalues here are increasing. Both physical energies and the
+actual prefix payment are retained; this point has strictly positive
+last energy, unlike the paired baseline used to derive (478.8).
+

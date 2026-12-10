@@ -2451,3 +2451,531 @@ actual-field, exponent and complex-input quantifiers of Wu's original
 (3.54) remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 478. Every-positive-temperature obstruction to the exact prefix-paid cubic Wu split, including a near-heat full-matrix ball
+
+This appendix continues IX.477 at the read-only Theory source pin
+`600e06b53817a4078631085485a272fb3a9f8c95`, manuscript
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md`.
+The source ends with §477 and its terminal append anchor. Append this
+section after that anchor, retaining all existing bytes and attribution.
+IX.474 supplies the exact signed prefix payment, IX.475–477 supply the
+earlier cold conditional obstructions and matched-surplus interpretation,
+and IX.477.17 supplies the noncommuting continuity argument reused below.
+
+The equal-actual-odds cubic sign is already established for every complex
+positive semidefinite input by Theorem 33.1 of
+[the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md).
+No new sign theorem for that covered class is claimed. The additional
+result is failure of the exact prefix-paid conditional inequality at
+every finite strictly positive inverse temperature, with faithful
+correlated separable states of four distinct nonpaired eigenvalues.
+The near-heat scaling has an exact quartic coefficient and a quantitative
+ball in all 15 real trace-one complex Hermitian directions. A common
+upper cap permits unequal actual fields; §33 does not settle that wider
+class. An obstruction in its equal-actual-field subcase already excludes
+the proposed universal conditional proof route for that wider class.
+
+### 478.1. The original signed functional and its actual marginal
+
+Use occupation order $00,01,10,11$, ordinary traces, natural logarithms,
+and exponent $p=3$. For finite real root odds $r>1$, set
+
+$$
+\begin{gathered}
+\beta=3\log r,\qquad \eta=r^{-3},\qquad
+d=\frac{\operatorname{diag}(\eta,1)}{1+\eta},\qquad D=d\otimes d,\\
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_1=e\otimes I,\qquad J_2=Z\otimes e,\qquad C=\frac94,\\
+\alpha(r)=\frac{3(r^2-1)}{4(r^2+r+1)\log r},\qquad \alpha(1)=\frac12.
+\end{gathered}
+$$
+
+For a density $\rho$ put
+
+$$
+\begin{aligned}
+L_t(\rho,J)&=\operatorname{Tr}(\rho^tJ\rho^{1-t}J^*),
+&v_i&=\operatorname{Tr}(\rho J_iJ_i^*),\\
+E_i(\rho)&=\frac{C}{1+\eta}
+\left[v_i+\eta(1-v_i)-r^{-1}L_{2/3}(\rho,J_i)
+-r^{-2}L_{1/3}(\rho,J_i)\right],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+\tag{478.1}
+$$
+
+These are IX.477.1 at equal attained actual fields and Wu's original
+(3.54)–(3.55) at exponent three. Each density is realized by the original
+positive observable $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. A homogeneous mass
+rescaling multiplies the original deficit by that positive mass.
+In §33.1 the two displayed CAR jumps have the labels interchanged;
+at equal actual fields their summed generator and full deficit are
+exactly the same as (478.1).
+
+Let $\sigma=\operatorname{Tr}_2\rho$, and let $E_A(\sigma)$ be the
+one-mode energy with jump $e$, field $\beta$ and coefficient $\alpha$.
+Retain the entire actual prefix payment:
+
+$$
+\begin{aligned}
+R(\rho)&=E_1(\rho)-E_A(\sigma)\ge0,\\
+\delta_A(\sigma)&=E_A(\sigma)-\alpha D_{\rm rel}(\sigma\Vert d),\\
+Q(\rho)&=E_2(\rho)+R(\rho)
+-\alpha D_{\rm rel}(\rho\Vert\sigma\otimes d),\\
+\Delta(\rho)&=\delta_A(\sigma)+Q(\rho).
+\end{aligned}
+\tag{478.2}
+$$
+
+The nonnegative payment and entropy chain rule are the inherited
+IX.474 and IX.477.10 identities. The obstruction below is $Q<0$.
+The full original $\Delta$ remains strictly positive.
+
+### 478.2. Exact complex family and an obstruction at every positive temperature
+
+For any $|\omega|=1$, define
+
+$$
+X_\omega=\begin{pmatrix}0&\omega\\\overline\omega&0\end{pmatrix},
+\qquad
+M=(I+cX_\omega)\otimes|0\rangle\langle0|
++r(I-d_0X_\omega)\otimes|1\rangle\langle1|,
+$$
+
+$$
+0<c,d_0<1,\qquad
+N=1+3c^2+r^3(1+3d_0^2),\qquad T=2N,\qquad \rho=M^3/T.
+\tag{478.3}
+$$
+
+Here $d_0$ is a scalar, distinct from the Gibbs matrix $d$.
+The positive root eigenvalues are $1\pm c,r(1\pm d_0)$.
+The density is faithful and separable. Its two normalized prefix blocks
+have opposite nonzero $X_\omega$ components, so it is correlated.
+Its actual marginal and occupations are
+
+$$
+\sigma=\frac{I+uX_\omega}{2},\qquad
+u=\frac{3c+c^3-r^3(3d_0+d_0^3)}{N},\qquad
+v_1=\frac12,\qquad v_2=\frac{1+3c^2}{N}.
+\tag{478.4}
+$$
+
+Literal multiplication with the signed jumps gives
+
+$$
+\begin{aligned}
+T L_{1/3}(\rho,J_1)=T L_{2/3}(\rho,J_1)
+&=1+c^2+r^3(1+d_0^2),\\
+T L_{1/3}(\rho,J_2)&=2r^2(1+d_0^2+2cd_0),\\
+T L_{2/3}(\rho,J_2)&=2r(1+c^2+2cd_0).
+\end{aligned}
+\tag{478.5}
+$$
+
+All unit complex phases are included: conjugation by
+$\operatorname{diag}(\omega,1)\otimes I$ transports $X_1$ to
+$X_\omega$, commutes with $D$, multiplies $J_1$ by a unit scalar and
+preserves $J_2$. Thus it preserves every energy, entropy and marginal
+functional in (478.2). This proves the phase quantifier independently
+of the replay's particular Gaussian-rational phase.
+
+Put
+
+$$
+\begin{gathered}
+A=\frac{r^{-1}+r^{-2}}{1+r^{-3}}=\frac{r}{r^2-r+1},\qquad
+l=\frac{1+c^2+r^3(1+d_0^2)}{2N},\\
+H(x)=(1+x)^3\log(1+x)+(1-x)^3\log(1-x),\\
+g(x)=\frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2,\\
+f(x)=\frac{(1+x)^{1/3}(1-x)^{2/3}
++(1-x)^{1/3}(1+x)^{2/3}}2,\qquad m=\frac{1+f(u)}4.
+\end{gathered}
+$$
+
+The exact formulas, including full spectral entropy and the actual
+marginal entropy, are
+
+$$
+\begin{aligned}
+E_1&=C(1/2-Al),
+&E_2&=\frac{9(c-d_0)^2}{(1+r^{-3})T},
+&R&=CA(m-l),\\
+D_{\rm cond}&:=D_{\rm rel}(\rho\Vert\sigma\otimes d)
+=\frac{3[H(c)+r^3H(d_0)]}{2N}
+-\log\frac{N}{1+r^3}-g(u),\\
+Q&=\frac{9(c-d_0)^2}{(1+r^{-3})T}+CA(m-l)-\alpha D_{\rm cond}.
+\end{aligned}
+\tag{478.6}
+$$
+
+In particular, the signed last energy is exactly zero when $d_0=c$.
+Replacing $J_2$ by the unsigned $I\otimes e$ would destroy that
+cancellation. The field terms cancel in the conditional entropy in
+(478.6) because the same physical $r$ occurs in the second root block
+and in $d$; no reference state has been varied independently.
+
+**Theorem 478.1 (every finite positive temperature).** For every finite
+real $r>1$ and every $|\omega|=1$, all sufficiently small $c>0$ in
+(478.3) with $d_0=c+c^3$ give
+
+$$
+Q(\rho)<0<\Delta(\rho).
+\tag{478.7}
+$$
+
+The densities are faithful, correlated and separable, with four distinct
+eigenvalues that are not a product of two positive two-level spectra.
+
+*Proof.* First set $d_0=c$ and write
+
+$$
+v=\frac{3c+c^3}{1+3c^2},\qquad
+\tau=\frac{r^3-1}{r^3+1},\qquad \sigma_v=\frac{I+vX_\omega}{2}.
+$$
+
+Then $\rho=a\sigma_v\otimes|0\rangle\langle0|
++bZ\sigma_vZ\otimes|1\rangle\langle1|$, with
+$a=(1+r^3)^{-1}$, $b=r^3a$. Its last marginal is exactly $d$,
+$E_2=0$, $E_1=E_A(\sigma_v)$, and its full relative entropy is
+$D_{\rm rel}(\sigma_v\Vert d)$. Its actual prefix marginal is
+$\sigma_{-\tau v}$. Writing $\delta(v)=\delta_A(\sigma_v)$, an even
+function, (478.2) therefore gives
+
+$$
+\begin{aligned}
+Q&=\delta(v)-\delta(\tau v),\\
+\delta(v)&=\delta(0)+\frac{A-2\alpha}{4}v^2
++\left(\frac{7A}{108}-\frac{\alpha}{12}\right)v^4+O(v^6).
+\end{aligned}
+\tag{478.8}
+$$
+
+For every $r>1$ one has $A<2\alpha$. Indeed, with $t=\log r>0$,
+clearing positive denominators makes this exactly
+
+$$
+\begin{aligned}
+F(t)&=3\sinh t(2\cosh t-1)-t(2\cosh t+1)\\
+&=\sum_{n\ge1}\frac{6\cdot4^n-4n-5}{(2n+1)!}t^{2n+1}>0.
+\end{aligned}
+\tag{478.9}
+$$
+
+The first numerator is $15$ and successive increments are
+$18\cdot4^n-4>0$. This is a convergent entire-series proof, not a
+temperature grid check. Since $v=3c+O(c^3)$, at each fixed finite $r>1$,
+
+$$
+Q=\frac94(A-2\alpha)(1-\tau^2)c^2+O(c^4)<0
+\tag{478.10}
+$$
+
+for sufficiently small positive $c$. All functions in (478.6) are
+real analytic near $c=d_0=0$. Their first derivatives vanish there,
+so replacing $d_0=c$ by $c+c^3$ changes $Q$ only by $O(c^4)$;
+$E_2$ itself is $O(c^6)$. The negative quadratic coefficient persists.
+
+For fixed $r>1$ and small $c$, the roots have order
+$1-c<1+c<r(1-d_0)<r(1+d_0)$. Their extreme-minus-middle product is
+
+$$
+(1-c)r(1+d_0)-(1+c)r(1-d_0)=2rc^3>0.
+\tag{478.11}
+$$
+
+Cubing and dividing by $T^2$ preserves this strict sign for the density
+eigenvalue products. A sorted product of two positive two-level spectra
+necessarily satisfies $\lambda_1\lambda_4=\lambda_2\lambda_3$,
+so this spectrum is nonpaired. Finally, §33.1 gives strict full
+positivity: $\rho\ne D$, since its first empty occupation is $1/2$
+whereas that of $D$ is $a<1/2$. The original observable is consequently
+off the scalar equality ray. $\square$
+
+### 478.3. The near-heat quartic coefficient and its precise optimization domain
+
+**Theorem 478.2 (near-heat scaling).** Fix real $k>0$, put $h=r-1>0$,
+and in (478.3) choose
+
+$$
+c=kh,\qquad d_0=kh+h^3.
+$$
+
+For sufficiently small $h$ these are faithful correlated separable
+densities with four distinct nonpaired eigenvalues, and
+
+$$
+\begin{aligned}
+Q(\rho_h)&=\frac{15}{8}(k^4-k^2)h^4+O_k(h^5),\\
+\Delta(\rho_h)&=\frac9{16}h^2+O_k(h^3),\qquad \rho_h\longrightarrow I_4/4.
+\end{aligned}
+\tag{478.12}
+$$
+
+The quartic coefficient has the exact minimum $-15/32$ within this
+fixed-$k$ scaling family, attained at $k=1/\sqrt2$:
+
+$$
+\frac{15}{8}(k^4-k^2)
+=-\frac{15}{32}+\frac{15}{8}(k^2-1/2)^2.
+\tag{478.13}
+$$
+
+In particular $Q<0$ for every fixed $0<k<1$ and all sufficiently
+small $h>0$. This is not a global optimization over all densities.
+
+*Proof.* The logarithmic singularity in $\alpha(1+h)$ is removable
+using $\log(1+h)/h$. The exact local expansions are
+
+$$
+\begin{gathered}
+A(e^t)=1-t^2+O(t^4),\qquad
+\alpha(e^t)=\frac12-\frac{t^2}{12}+O(t^4),\\
+f(v)=1-\frac49v^2-\frac{28}{243}v^4+O(v^6),\qquad
+g(v)=\frac{v^2}{2}+\frac{v^4}{12}+O(v^6),\\
+H(c)=5c^2+\frac12c^4+O(c^6).
+\end{gathered}
+$$
+
+At $d_0=c$, (478.8) gives $v=3kh+O(h^3)$ and $\tau=O(h)$.
+The quadratic term contributes $-15k^2h^4/8$ and the quartic term
+contributes $15k^4h^4/8$. The opening $d_0-c=h^3$ contributes
+no term through degree four. This also follows directly by Taylor
+expansion of (478.6), as checked symbolically for unrestricted real $k$.
+At $r=1$, the quadratic part of $Q(c,d_0)$ is
+$9(c-d_0)^2/8$; its derivative vanishes on $d_0=c$, which makes
+the opening's effect $O_k(h^5)$ or smaller. The constant qubit deficit is
+
+$$
+\delta(0)=\frac98(1-A)-\alpha\log\cosh(3\log r/2)
+=\frac9{16}h^2+O(h^3).
+$$
+
+Together with (478.8) and analyticity this gives the full-deficit
+coefficient in (478.12). The extreme roots are $1-c,r(1+d_0)$ for
+small $h$, and their product defect is $2rh^3>0$ before cubing.
+The two middle roots differ by
+$(1-2k)h-kh^2-h^3-h^4$, which is nonzero for all sufficiently
+small $h$ for every fixed $k>0$, including $k=1/2$.
+Equation (478.13) proves the asserted minimum. $\square$
+
+For the separate exact specialization $k=1/2$, the replay also checks
+
+$$
+Q=-\frac{45}{128}h^4+\frac{15}{32}h^5
++\frac{2541}{1280}h^6+O(h^7).
+\tag{478.14}
+$$
+
+Thus no positive-temperature interval accumulating at heat can make
+$Q\ge0$ universal after the full actual prefix payment.
+
+### 478.4. An exact finite witness and a ball with varying actual marginals
+
+Choose in (478.3)
+
+$$
+r=\frac{101}{100},\quad c=\frac1{200},\quad
+d_0=\frac{5001}{1000000},\quad \omega=\frac{3+4i}{5},
+\qquad \rho_0=M^3/T.
+\tag{478.15}
+$$
+
+The sorted root spectrum is exactly
+
+$$
+\left(\frac{199}{200},\frac{100494899}{100000000},
+\frac{201}{200},\frac{101505101}{100000000}\right).
+$$
+
+The four density eigenvalues are the cubes of these rationals divided
+by $T=\operatorname{Tr}M^3$. Outward rational arithmetic certifies
+
+$$
+\begin{gathered}
+-\frac4{10^9}<Q(\rho_0)<-\frac3{10^9},\qquad
+\frac1{20000}<\Delta(\rho_0)<\frac1{15000},\qquad
+\delta_A(\sigma_0)>\frac1{20000},\\
+R(\rho_0)>0,\qquad E_2(\rho_0)>0,\qquad D_{\rm cond}(\rho_0)>0,\\
+\min\operatorname{spec}\rho_0>\frac15,\qquad
+\min_i(\lambda_{i+1}-\lambda_i)>\frac1{100000},\\
+\lambda_1\lambda_4-\lambda_2\lambda_3>\frac1{10000000},\qquad
+\operatorname{Cov}_{\rho_0}(X_\omega\otimes I,I\otimes Z)>\frac1{100}.
+\end{gathered}
+\tag{478.16}
+$$
+
+The eigenvalues here are increasing. Both physical energies and the
+actual prefix payment are retained; this point has strictly positive
+last energy, unlike the paired baseline used to derive (478.8).
+
+**Theorem 478.3 (full complex matrix ball).** Every trace-one complex
+Hermitian matrix $\rho$ with
+
+$$
+z=\|\rho-\rho_0\|_{\rm op}\le10^{-12}
+$$
+
+is faithful, correlated, and has four distinct nonpaired eigenvalues.
+Using its own actual marginal $\sigma=\operatorname{Tr}_2\rho$ in
+(478.2), it satisfies
+
+$$
+Q(\rho)<-\frac2{10^9},\qquad
+\Delta(\rho)>\frac1{21000}.
+\tag{478.17}
+$$
+
+The strict-radius ball is open in all 15 real trace-one Hermitian
+directions, without block, phase, parity, spectrum or marginal constraints.
+
+*Proof.* The exact rational spectrum also gives
+$\lambda_1-10^{-12}>1/5$. Weyl's inequality therefore supplies
+$\rho>I/5$ on the ball and every straight segment to its center.
+Partial trace gives $\sigma>2I/5$. All density and marginal eigenvalues
+are at most one. For $A,B\ge mI$ and $0<t<1$, the resolvent argument
+of IX.477.17 gives
+
+$$
+\|A^t-B^t\|_{\rm op}\le t m^{t-1}\|A-B\|_{\rm op}.
+$$
+
+At the safe common floor $m=1/5$, the sum of these constants for
+$t=1/3,2/3$ is less than three: $5^{2/3}<3$ and $5^{1/3}<2$.
+Dimension-four telescoping with $\|J_i\|=1$ bounds each joint
+mixed-trace change by $12z$. Rank-two occupations change by at most
+$2z$. Since $A\le1$, the two energies together change by less than
+$63z$. On $[1/5,1]$, $|(x\log x)'|\le1$ because $\log5<2$,
+so the intrinsic full entropy changes by at most $4z$.
+The centered Gibbs field term changes by at most $4\beta z<z$,
+as $\beta=3\log(101/100)<3/100$. With $\alpha\le1/2$ this gives
+
+$$
+|\Delta(\rho)-\Delta(\rho_0)|<100z.
+\tag{478.18}
+$$
+
+For the actual varying marginal,
+$\|\sigma-\sigma_0\|_{\rm op}\le2z$. Dimension-two telescoping
+then bounds each marginal mixed-trace change by $12z$ and its
+occupation change by $2z$. Its energy changes by less than
+$(9/4)(2+12)z=31.5z$, its intrinsic entropy by at most $4z$,
+and its centered field term by less than $z$. Consequently
+
+$$
+|\delta_A(\sigma)-\delta_A(\sigma_0)|<34z,\qquad
+|Q(\rho)-Q(\rho_0)|<200z,
+\tag{478.19}
+$$
+
+where the second bound uses the exact identity (478.2), with no
+independently optimized or frozen marginal. Now
+
+$$
+-\frac3{10^9}+200\cdot10^{-12}<-\frac2{10^9},\qquad
+\frac1{20000}-100\cdot10^{-12}>\frac1{21000}.
+$$
+
+Weyl also preserves the consecutive gaps. Each eigenvalue changes by
+at most $z$ and remains in $[0,1]$, so the eigenvalue product defect
+changes by at most $4z$ and stays nonzero. Norm-one observable
+expectations change by at most $4z$; the covariance in (478.16)
+therefore changes by at most $12z$ and stays nonzero. Product states
+have zero covariance for these local observables, which proves
+correlation on the whole ball. $\square$
+
+### 478.5. Exact replay, independent audit, provenance and remaining scope
+
+The supplied research artifacts are in the persistent directory
+`/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/complex-phase-mps-20261210/wu-full-remaining`:
+`proof.txt`, `replay.py`, `asymptotic.py` and `replay-output.json`.
+The ordinary certificate command is `python3 -B replay.py`, requiring
+SymPy. The independent audit ran the replay with its output writers
+captured in memory and reproduced the supplied JSON exactly, including
+the separately asserted sixth-order series. The audited input hashes are
+
+```text
+proof.txt          6e2ccf388d386fb7b9fb4af332ab7df49aa27109df1bca34909cf6638b8a14d3
+replay.py          545497e0261c5535cd76674817dbef4c7420f9a5e8780b27fec731d3b73ad47f
+asymptotic.py      9739f33749e6865a9bf9c7feef9fb682447d7b7fe852ed5a1bed43f1c42efeb0
+replay-output.json da1910c45b595356c6ceb0dc940ed00dce913ec01f52cecc7d689c453f4f217c
+```
+
+The replay verifies the literal signed complex polynomial traces and
+recomputes the finite witness energies directly from the same matrices.
+An additional independent audit evaluated Wu's original generator
+with $a=(1+r^3)^{-1}$, $b=r^3a$,
+$K_J(X)=\{J^*J,X\}/2-J^*XJ$ and rates $2a,2b$.
+The original $9/8$ symmetric-embedding expression divided by the root
+mass gives exactly
+
+$$
+E_1=\frac{3055963450101201103}{18230763394243029547736},\qquad
+E_2=\frac{515150500000}{458047930280356117386867},
+$$
+
+agreeing with (478.6). In contrast the unsigned last jump gives
+$51525353525150500000/458047930280356117386867$ at the same input.
+The signed original model is essential to the certificate.
+
+All replay sign decisions use outward dyadic intervals on the
+$2^{-200}$ grid. Cube roots are bracketed by exact integer comparisons.
+For a positive rational $x=2^kq$, $1\le q\le2$, use
+$z=(q-1)/(q+1)$ and
+
+$$
+\log q=2\sum_{j=0}^{179}\frac{z^{2j+1}}{2j+1}+\varepsilon,
+\qquad
+0\le\varepsilon\le\frac{2z^{361}}{361(1-z^2)}.
+$$
+
+Range reduction and all arithmetic round outward. The reported
+energy/entropy intervals have width less than $2^{-170}$; finite
+acceptance comparisons are rational. The unrestricted-$k$ quartic
+check is symbolic. Analyticity proves its continuum interpretation,
+and the resolvent proof supplies the full noncommuting ball;
+neither conclusion rests on sampled perturbations.
+
+The supplied replay records its research pin
+`4b377cb8d7a324708a75c71b8180b118f9c814d3`. Read-only exact-pin comparison
+verified that IX and the §33 manuscript have identical bytes at that
+pin and the requested publication base
+`600e06b53817a4078631085485a272fb3a9f8c95`.
+Their respective SHA-256 values at both pins are
+`5a39d3c8e869f0a0f98291b4559ff7ba1c18f7550c8f7723695692d50b5b29c3`
+and `d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511`.
+The overlap audit read IX.474–477 and §33, searched the pinned Wu
+volumes for the conditional and near-heat claims, and distinguished
+VII.449's quadratic root-projection obstruction from the exact
+actual-marginal subtraction (478.2). The inherited conditional sign
+failure, matching identity and ball technique are credited above;
+the new claims are the every-positive-temperature quantifier,
+nonpaired openings and near-heat coefficient with its finite ball.
+This is a scoped repository overlap check, not an exhaustive
+outside-literature priority determination.
+
+The independent source check on 10 December 2026 read the official
+[arXiv abstract](https://arxiv.org/abs/2610.33686) and
+[v1 HTML](https://arxiv.org/html/2610.33686v1).
+The submission history lists only v1, submitted 24 October 2026.
+Jinsong Wu retains attribution for *Sharp Logarithmic Sobolev
+Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*,
+the signed model, Theorem 3.1, (2.4), Conjecture 3.14, and
+Remark 3.15 (3.54)–(3.55). The original exact time equation is unchanged:
+for real $1<p\le q<\infty$, $e^{-2t}\le B_p(\beta)/B_q(\beta)$.
+Here $r$ denotes thermal root odds, not an output norm exponent.
+
+Theorems 478.1–478.3 are repo-derived ordinary mathematical deductions
+from the supplied research artifacts, independently audited and
+transcribed by Codex using the repository Theory volume template.
+The phase family is locally rephasable; no claim of an intrinsic
+complex phase invariant is made. The ball admits arbitrary complex
+perturbations. No Lean/kernel run, freezing, official acceptance,
+oracle consultation or publication is claimed. The negative $Q$
+is compensated by the same state's actual positive marginal surplus;
+the full original Wu deficit stays positive. The unrestricted
+actual-field, exponent, mode-count and signed-system conjecture
+retains its original scope.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,24 @@
+## 478. Every-positive-temperature obstruction to the exact prefix-paid cubic Wu split, including a near-heat full-matrix ball
+
+This appendix continues IX.477 at the read-only Theory source pin
+`600e06b53817a4078631085485a272fb3a9f8c95`, manuscript
+`docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md`.
+The source ends with §477 and its terminal append anchor. Append this
+section after that anchor, retaining all existing bytes and attribution.
+IX.474 supplies the exact signed prefix payment, IX.475–477 supply the
+earlier cold conditional obstructions and matched-surplus interpretation,
+and IX.477.17 supplies the noncommuting continuity argument reused below.
+
+The equal-actual-odds cubic sign is already established for every complex
+positive semidefinite input by Theorem 33.1 of
+[the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md).
+No new sign theorem for that covered class is claimed. The additional
+result is failure of the exact prefix-paid conditional inequality at
+every finite strictly positive inverse temperature, with faithful
+correlated separable states of four distinct nonpaired eigenvalues.
+The near-heat scaling has an exact quartic coefficient and a quantitative
+ball in all 15 real trace-one complex Hermitian directions. A common
+upper cap permits unequal actual fields; §33 does not settle that wider
+class. An obstruction in its equal-actual-field subcase already excludes
+the proposed universal conditional proof route for that wider class.
+
