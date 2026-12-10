@@ -1,0 +1,38 @@
+**Exact finite witness.** The same three-label refinement works at $\epsilon=3$, $\beta=5/3$, $m=3/5$, with weights $(1/2,3/10,1/5)$ and
+
+$$
+B=\frac1{115}\begin{pmatrix}81&45\\45&34\end{pmatrix},\qquad
+Q=\frac1{115}\begin{pmatrix}81&27\\27&34\end{pmatrix}.
+$$
+
+For $A_0$ and $w_z=B^{1/2}V_z^*Q^{-1/2}|0\rangle$, let $a=\|w_z\|^2$ and $o=|\langle0,w_z\rangle|^2$. Direct arithmetic gives
+
+$$
+a(1)=\frac{4177}{5125},\quad a(-1)=\frac{8917}{5125},\qquad
+o(1)=\frac{660969}{866125},\quad o(-1)=\frac{1172889}{866125},
+$$
+
+$$
+o=r_*a+b_*,\qquad r_*=\frac{108}{169},\quad b_*=\frac{209853}{866125},\qquad
+\mathbb Ea=1,\quad\mathbb Eo=\frac{763353}{866125}.
+$$
+
+Here $a,o$ are affine in $\operatorname{Re}z$, so the displayed affine relation holds for every phase. The one-copy block risk is $R(a,o)$, and
+
+$$
+\frac{d^2}{da^2}R(a,r_*a+b_*)
+=\frac{b_*-r_*(1-r_*)}{((1+a)^2-4(r_*a+b_*))^{3/2}}>0,\qquad
+b_*-r_*(1-r_*)=\frac{1701657}{146375125}>0.
+$$
+
+The fair law has $a=1$; the antipodal mean-one $a$-law is nonconstant. Strict Jensen gives a strict one-copy risk gap. By continuity it persists for sufficiently small common $\delta>0$, making the source and return faithful as well as the reference. Ten equiprobable flags are unnecessary unless a uniform environmental distribution is desired.
+
+For example, $L=4$, $\beta=1$ gives the exact limiting values
+
+$$
+F(4)=\frac{1-\sqrt{1-e^{-4}}}{2},\qquad
+A(4,1)=e^{-1}\sum_{k=0}^{\infty}\frac{R(e^{-4}5^k,e^{-4})}{k!}>F(4).
+$$
+
+The untuned boundary choice $r_N=1/N$, $m_N=1-2/N$ has $d_N^2=1+4/N-4/N^2$ and total loss tending to four. The bracket construction instead gives faithful experiments with total loss exactly four and the same limits. Thus even with minimal common flag count and all the original marginal and reference-spectrum constraints, exactly equal total losses do not determine the attained critical collective error.
+

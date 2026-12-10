@@ -1,0 +1,13 @@
+**Minimal common flag count.** Within this diagonal-source phase chart, fix a faithful qubit reference $B$, $A_\delta$, $\operatorname{Tr}_E$, real mean $0<m<1$, and the same ordered positive weights for both assignments. Two common flags cannot yield different source-versus-own-return Helstrom risks at any $N$; three suffice above. This concerns common classical labels per copy, not arbitrary environments or sources.
+
+*Proof.* A diagonal retained unitary makes $B$ real, preserves $A_\delta$ and commutes with all $V_z$. For weights $w,1-w$, the unit-phase and mean constraints imply
+
+$$
+2wm\operatorname{Re}z_1=m^2+2w-1,\qquad
+2(1-w)m\operatorname{Re}z_2=m^2+1-2w.
+$$
+
+The weighted imaginary parts sum to zero. Thus two feasible labelled pairs are identical or simultaneous conjugates, including real degeneracies. Since $B,Q,A_\delta$ are real in this gauge, conjugation conjugates the actual source and return. It preserves their difference's trace norm at every tensor power (and all Chernoff overlaps), so risks coincide.
+
+At $m=0$, two positive weights must be equal with antipodal phases. More generally, $Q$ and $H=Q^{-1/2}A_\delta Q^{-1/2}$ are then diagonal; after undoing conditional $V_z$, the return block is $B^{1/2}HB^{1/2}$, independent of $z$. At $m=1$ all positive-weight phases equal $1$, and one flag cannot realize an interior mean. The faithful three-label construction has strictly separated limits, hence strictly separated finite-$N$ risks for every sufficiently large $N$. Each law has only two distinct phases; three labels realize their different mass partitions on the same environmental distribution. $\square$
+

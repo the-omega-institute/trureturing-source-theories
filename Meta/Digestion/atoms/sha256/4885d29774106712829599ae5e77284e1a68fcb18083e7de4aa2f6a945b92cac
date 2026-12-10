@@ -1,0 +1,24 @@
+**Attained fair and Poisson limits.** Fix $L>0$, and set $\lambda=L/(4\beta^2)$ and $J=e^{-L}$. If $m_N\in(0,1)$ satisfies $N(1-m_N)/2\to\lambda$, then the boundary optimal errors obey
+
+$$
+\begin{aligned}
+R_{\mathrm{fair},N}&\longrightarrow F(L)=\frac{1-\sqrt{1-e^{-L}}}{2},\\
+R_{\mathrm{anti},N}&\longrightarrow A(L,\beta)
+=\mathbb E_{K\sim\operatorname{Poisson}(\lambda)}R\bigl(J(1+4\beta^2)^K,J\bigr),\\
+A(L,\beta)&>F(L)>0.
+\end{aligned}
+$$
+
+These are sharp limiting lower and upper bounds in this boundary chart at fixed $\beta$ and critical scale, and both are attained.
+
+*Proof.* Put $r_N=(1-m_N)/2$, $d_N^2=1+4\beta^2r_N(1-r_N)$ and $J_N=d_N^{-2N}$. Then $N\log d_N^2\to L$ and $J_N\to J$. The fair product is $t=1$. For the antipodal law, the number $K_N$ of minus flags under the original weights is $\operatorname{Binomial}(N,r_N)$, and exactly
+
+$$
+t_N=J_N(1+4\beta^2r_N^2)^{N-K_N}
+             (1+4\beta^2(1-r_N)^2)^{K_N}.
+$$
+
+Conditioned on $K_N=k$, this tends to $J(1+4\beta^2)^k$ for each fixed $k$. Binomial probabilities converge to Poisson probabilities. Since $0\leq R\leq1/2$, truncate at $k=M$ and pass to the limit in the finite sum; the omitted probability is at most $\mathbb EK_N/(M+1)$, uniformly for large $N$. Letting $M\to\infty$ proves the Poisson formula.
+
+For $T=J(1+4\beta^2)^K$, the Poisson generating function gives $\mathbb ET=J\exp(4\lambda\beta^2)=1$. This nonconstant variable lies in $[J,\infty)$, where $R(\cdot,J)$ is strictly convex, including at $J$ since the denominator there is $(1-J)^3>0$. Strict Jensen gives $A(L,\beta)>R(1,J)=F(L)$. The finite-copy extremizers of §1098 bound every finite iid phase-law sequence of these means and give sharpness. $\square$
+
