@@ -1,0 +1,46 @@
+**Theorem 99.1 (Direct bound within the original hard supports).** Put
+
+$$
+\begin{gathered}
+A_c=g_1c^2,\qquad B_c=g_2(c-1)^2,\qquad
+U_c=\frac{A_cB_c}{A_c+B_c},\\
+L_c=\frac{c^2-1}{g_1^{-1}+(c+1)((c-1)g_2)^{-1}},\\
+\ell_c^-:=\liminf_{m\to\infty}
+\frac{mI-H_{\mathrm{hard},m}^\varepsilon}{\delta mh_m^2},\qquad
+\ell_c^+:=\limsup_{m\to\infty}
+\frac{mI-H_{\mathrm{hard},m}^\varepsilon}{\delta mh_m^2}.
+\end{gathered}
+\tag{99.2}
+$$
+
+Then
+
+$$
+L_c\le\ell_c^-\le\ell_c^+\le U_c.
+\tag{99.3}
+$$
+
+The same bounds hold for the transferred hard construction in the original common-cut experiment, with worst rejection over both actual cut nulls and both actual cut alternative budgets. Moreover,
+
+$$
+\begin{aligned}
+U_c-L_c
+&=\frac{g_1g_2^2(c-1)^3}
+{[g_2(c-1)+g_1(c+1)][g_2(c-1)^2+g_1c^2]},\\
+0<U_c-L_c&<\frac{g_1g_2^2}{(g_1+g_2)^2},\qquad c>1,\\
+U_c-L_c&\longrightarrow\frac{g_1g_2^2}{(g_1+g_2)^2}.
+\end{aligned}
+\tag{99.4}
+$$
+
+Consequently both envelopes have the same first two large-$c$ terms:
+
+$$
+\ell_c^\pm
+=\frac{g_1g_2}{g_1+g_2}c^2
+-\frac{2g_1^2g_2}{(g_1+g_2)^2}c+O(1).
+\tag{99.5}
+$$
+
+No existence of a fixed-$c$ loss limit, finite-$c$ optimal coefficient, or boundary acceptance law is asserted.
+

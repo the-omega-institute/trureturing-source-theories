@@ -1,0 +1,46 @@
+### 99.1. An exact finite polynomial inside both supports
+
+Use the null-centered spin-polynomial representation
+
+$$
+f(z)=\sum_{k=0}^d a_kz^k,\qquad
+\|f\|_d^2=\sum_{k=0}^d\frac{|a_k|^2}{\binom dk}
+=\frac{d+1}{\pi}\int_{\mathbb C}
+\frac{|f(z)|^2}{(1+|z|^2)^{d+2}}\,d^2z.
+\tag{99.6}
+$$
+
+The normalized null number vector is $\sqrt{\binom dk}z^k$. The alternative high centers in this coordinate are exactly
+$z_1=-\tan(ch)$ and $z_2=-\tan((c-1)h)$. The rotated number-$k$ polynomial is proportional to
+$(1+z_jz)^{d-k}(z-z_j)^k$. It follows that membership in the alternative-$j$ tail $k\ge K_j$ is equivalent to a zero of multiplicity at least $K_j$ at $z_j$. Hence the intersection in (97.2) is exactly the degree-at-most-$d$ polynomial space divisible by $(z-z_1)^{K_1}(z-z_2)^{K_2}$. These are the original two same-side centers; no reflected alternative is introduced.
+
+Consider any deterministic block sequence with
+
+$$
+h\to0,\qquad dh^2\to\infty,\qquad
+\frac{K_j}{dh^2}\to\alpha_j\ge0,\qquad
+S:=\frac{\alpha_1}{c^2}+\frac{\alpha_2}{(c-1)^2}<1.
+\tag{99.7}
+$$
+
+Fix an integer $J\ge0$, independently of the sequence. Eventually $N=d-K_1-K_2-J>0$. Set
+
+$$
+\begin{gathered}
+b_1=\cot(ch),\qquad b_2=\cot((c-1)h),\qquad
+b_0=-\frac{K_1b_1+K_2b_2}{N},\\
+F_{d,J}(z)=(1+b_1z)^{K_1}(1+b_2z)^{K_2}(1+b_0z)^N,\\
+\eta_d=\frac{K_1b_1^2+K_2b_2^2+Nb_0^2}{d-J}\longrightarrow S.
+\end{gathered}
+\tag{99.8}
+$$
+
+Every $F_{d,J}(z)P(\sqrt d z)$ with $\deg P\le J$ lies in the exact intersection. The additional factor selects trial vectors inside that intersection; it changes no physical state or spectral cutoff. We have $F_{d,J}(0)=1$ and $F'_{d,J}(0)=0$ exactly. Weighted scalar AM–GM, applied to $|1+b_iz|^2$ with weights $K_1,K_2,N$ divided by $d-J$, gives the global estimate
+
+$$
+|F_{d,J}(z)|^2\le(1+\eta_d|z|^2)^{d-J}.
+\tag{99.9}
+$$
+
+Indeed the weighted linear term vanishes by $K_1b_1+K_2b_2+Nb_0=0$. This estimate holds on the whole complex plane, including its large-$|z|$ region in the spin-sphere integral. We omit zero weights when a cutoff is zero.
+
