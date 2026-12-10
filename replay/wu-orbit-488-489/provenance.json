@@ -1,0 +1,38 @@
+{
+  "source_pin": "d00cec0879dbe482e6c63557eb7d136fc5bd4f9a",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "sections": [
+    488,
+    489
+  ],
+  "original_artifacts_sha256": {
+    "fixed-orbit/author-append.txt": "64d9fe11feac49e035f90961de88b757909cf7ca75d283b97b0283ab7e591b81",
+    "fixed-orbit/check_exact.py": "531a1830bf3378791fd87f20578bb3bebbe11af048e34234719edd802881af08",
+    "fixed-orbit/exact-output.json": "e7420a965fd534b086b097378a2e9b779c01587c7c2139d2774c4fea202d9e4c",
+    "fixed-orbit/replay-run.json": "10bf736eb394cf58cd70df3eceeef3db7684860ae9dd2bb9944983f7403ecd3b",
+    "fixed-orbit/source-evidence.json": "fbace721ecb7ed03842851487d1ea1f068bb8afddc0f0f49c75674ed879d88a7",
+    "audit/independent-audit.txt": "acd4fbfb92729af75e965bb3c1c0735fc798761cda9070928e2d3096958884a4",
+    "audit/independent_replay.py": "78fd195efbf63d5747ecc2c2c2ca52753d05e2c914ccd3b27fccb0d459497d78",
+    "audit/independent-exact.json": "eccd976ca635a911a4bcb829a4c05b6676fc336cd2f7d367f6efe51e188995f6",
+    "audit/oracle-answer.txt": "ecfe78a2645dcc36099b6d97d8aecb73aece5312307e8a478768aae3c6019ab3",
+    "audit/oracle-task.json": "b6ef17954b4905f2c794a290c0984a88b1e6a551dd40722a8fdb342b89bfcd5e",
+    "spectral-slab/author-append.txt": "4423c06abe9db887f7f54586dddf157eb917efda2d51b52c8f0fdd2da9d4a1e2",
+    "spectral-slab/check_exact.original.py": "48932e8eb7d6e23ea9995e68946f7e4e08858b1c331f091bdfaecd5a5b487d07",
+    "spectral-slab/exact-output.original.json": "4104c7e751d78a7e1231d7352b6f239b96f250c4a2c08769026b2f5f1a575dff",
+    "spectral-slab/check_exact.py": "9a8bec0f217ccf7ffd1e06ab515ca4fb915346fe906ca732810b2c9e6a3cd5ea"
+  },
+  "spectral_portability": {
+    "arithmetic_prefix_sha256": "04208ef365014efc8a7e34bd496adbd57899ca2df0b732beef224e5d1612ae39",
+    "byte_identical_through": "record('physical_signed_fixture_deficit', physical_deficit)",
+    "change": "Only the local-path provenance footer is replaced; original file and manifest-bearing output are preserved."
+  },
+  "editorial_integration": [
+    "All existing manuscript bytes remain the exact prefix; the section 488 terminal append anchor is retained between units.",
+    "Section 488 changes only companion paths and later-review/scope prose.",
+    "Section 489 receives its section/corollary/equation numbers and explicit discharge of section 488 inputs.",
+    "Earlier local Gibbs neighborhoods and cold quartic law retain original attribution.",
+    "Adds reproducibility and exact audit/model provenance; no separate direct certificate is used."
+  ],
+  "scope": "Original cubic actual odds (2,16), fields (3 log 2,12 log 2), signed CAR jumps, entire complex fixed Gibbs orbit and root spectral slab radius 10^-15; equality only at physical Gibbs.",
+  "formalization": "Ordinary analytic proof and exact arithmetic; no Lean/kernel acceptance claimed."
+}

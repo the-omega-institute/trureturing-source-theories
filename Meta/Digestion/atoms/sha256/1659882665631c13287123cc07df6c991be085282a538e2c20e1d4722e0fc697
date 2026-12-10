@@ -1,0 +1,98 @@
+### 488.4. Exact complex Hessian bounds, and a uniform fourth-order remainder
+
+Write the four independent complex entries of $K_{HL}$, in the order $01,03,21,23$, as $z=(z_0,z_1,z_2,z_3)$. Put $J_a'=V^*J_aV$ and
+
+$$
+ Q_V(K)=\sum_{a,i,j}c^a_{ij}
+ \left(|[J_a',K]_{ij}|^2+
+ \operatorname{Re}\big(\overline{J'_{a,ij}}[[J_a',K],K]_{ij}\big)\right).
+ \tag{488.16}
+$$
+
+This is the coefficient of $s^2$ in $\Phi(Ve^{sK})$. Conjugation by $e^{i\theta}I_H\oplus I_L$ multiplies $K_{HL}$ by a common phase, multiplies the warm jump by a phase, and fixes the cold jump. It leaves the transition probabilities unchanged. Thus the real quadratic form (488.16) is invariant under $z\mapsto e^{i\theta}z$ and has a Hermitian matrix $M$, with $Q_V(K)=z^*Mz$. This retains imaginary directions and their mixed terms.
+
+The exact cost matrices used in this computation are
+
+$$
+ c^w=\begin{pmatrix}
+ 327/182&2565/364&2102523/186368&17209755/1490944\\
+ -765/1456&327/1456&250155/186368&2102523/1490944\\
+ 1283427/745472&130275/745472&327/745472&2565/1490944\\
+ 11137635/5963776&1283427/5963776&-765/5963776&327/5963776
+ \end{pmatrix},
+$$
+
+$$
+ c^c=\begin{pmatrix}
+ -180/21931&899307/1491308&49938435/44914688&7007575347/6108397568\\
+ -244773/1491308&-45/43862&99332019/763549696&49938435/359317504\\
+ -765/186368&-1876221/763549696&-45/22457344&899307/6108397568\\
+ 6929667/6108397568&-765/1490944&-244773/6108397568&-45/179658752
+ \end{pmatrix}.
+$$
+
+Here are rational coefficient bounds valid on the whole neighborhood (488.15):
+
+| Entry | Strict bound |
+| --- | ---: |
+| $M_{00}$ | $>3$ |
+| $M_{11}$ | $>13$ |
+| $M_{22}$ | $>2$ |
+| $M_{33}$ | $>1/250$ |
+| $|M_{01}|$ | $<23/1000$ |
+| $|M_{02}|$ | $<3/500$ |
+| $|M_{03}|$ | $<17/5000$ |
+| $|M_{12}|$ | $<1/4000$ |
+| $|M_{13}|$ | $<3/10000$ |
+| $|M_{23}|$ | $<13/50000$ |
+
+To specify the exact finite arithmetic behind the table, set $t_i=x_i+iy_i$ temporarily, using these $x_i$ only for block coordinates. Substitute $c_i=1-d_i$ into (488.16). Evaluate $Q$ at the four real coordinate unit vectors to obtain the diagonal polynomials. For a pair $i<j$, evaluate at $e_i+e_j$ and $e_i+ie_j$, subtract the two diagonal polynomials and divide by two. These give the real and signed imaginary coefficient polynomials. Each polynomial has rational coefficients in $(x_H,y_H,x_L,y_L,d_H,d_L)$. Replace
+
+$$
+ x_L=x_H+\xi,\quad y_L=y_H+\upsilon,\quad d_L=d_H+\omega.
+$$
+
+For $P=\sum_\alpha p_\alpha X^\alpha$ in $X=(x_H,y_H,d_H,\xi,\upsilon,\omega)$, bound it by $\sum_\alpha|p_\alpha|r^\alpha$, with
+
+$$
+ r=(1/116,1/116,1/116^2,1/14000,1/14000,1/10^6).
+ \tag{488.17}
+$$
+
+For a diagonal, apply this bound after subtracting its constant term. The four constant terms are, in order,
+
+$$
+ 2620791/852176,\quad11778543/851968,\quad
+ 245241/106496,\quad14119551/3490512896.
+$$
+
+For an offdiagonal, add the bounds on its real and imaginary parts. Exact rational comparisons give the displayed table. This is a coefficient enclosure over a full six-dimensional box containing the physical parameters, not a sample of frames. The companion `replay/wu-orbit-488-489/fixed-orbit/check_exact.py` reconstructs these polynomials from the signed jumps and (488.1), verifies all eight real directions and all their mixed coefficients, and prints the unreduced rational enclosures.
+
+With weights $w=(1/10,1/10,1/10,1)$, every diagonal lower bound minus $\sum_{j\ne i}|M_{ij}|w_j/w_i$ exceeds $3/1000$. The smallest of the four table-based margins is $901/250000>3/1000$. The elementary weighted inequality $2|z_i||z_j|\le(w_j/w_i)|z_i|^2+(w_i/w_j)|z_j|^2$ therefore gives
+
+$$
+ Q_V(K)>\frac3{1000}\sum_{j=0}^3|z_j|^2
+ \ge\frac3{1000}\kappa^2\quad(K\ne0).
+ \tag{488.18}
+$$
+
+Let $f(s)=\Phi(Ve^{sK})$. Warm parity $S=I_H\oplus(-I_L)$ commutes with $V$, anticommutes with $K$, sends $J_w$ to $-J_w$ and fixes $J_c$. Thus $f(s)=f(-s)$, including the entropy/occupation contribution already in the costs. In particular $f'(0)=f'''(0)=0$.
+
+For $A_a(s)=e^{-sK}J_a'e^{sK}$ one has $\|A_a^{(n)}(s)\|_{\rm HS}\le(2\kappa)^n\sqrt2$ for real $s$. The binomial formula for the fourth derivative of $|A_{a,ij}|^2$ and Cauchy–Schwarz over $i,j$ imply
+
+$$
+ |f^{(4)}(s)|\le2\left(\max_{ij}|c^w_{ij}|+\max_{ij}|c^c_{ij}|\right)(4\kappa)^4.
+$$
+
+The two maxima are exactly $17209755/1490944$ and $7007575347/6108397568$; their sum is less than $13$. Taylor's theorem on $[0,1]$ now gives
+
+$$
+ |f(1)-f(0)-Q_V(K)|
+ <\frac{26(4\kappa)^4}{24}
+ <\frac{832}{3\cdot365^2}\kappa^2
+ <\frac3{1000}\kappa^2\quad(K\ne0).
+ \tag{488.19}
+$$
+
+The density associated with $V$ is block diagonal in the actual warm occupation basis, with arbitrary independent complex cold conditionals. IV.Theorem 247.1 applies to exactly this family and the same original functional: $f(0)\ge0$, with equality exactly at $D$. If $K\ne0$, (488.18)–(488.19) give $f(1)>f(0)\ge0$, contradicting the assumed $\Phi\le0$. If $K=0$, that same warm-classical theorem gives $\Phi\ge0$, and zero requires $\rho=D$. Conversely $D$ has $W_{10}=W_{32}=C_{20}=C_{31}=1$, every other transition zero, and (488.1) gives zero. This proves the theorem. $\square$
+

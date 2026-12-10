@@ -1,0 +1,232 @@
+INDEPENDENT ADVERSARIAL REVIEW — PASS / APPROVE
+
+Scope: the actual common COMPLEX four-column physical frame, exponent 3,
+root odds (2,16), ordered roots (2,1,1/8,1/16). This is not a sign theorem
+for the nonphysical loop-Gram relaxation or for arbitrary spectra/odds.
+No peer output or oracle response was used. The prescribed caller brief,
+localization draft, author Hessian source, and fixed Theory source were read.
+The computations below reconstruct the coefficients independently.
+
+Evidence files (all beside this file):
+  independent_replay.py       exact SymPy assertions and full real Hessian
+  independent-exact.json      rational bounds and equality factorization
+  independent-replay.log      successful replay stdout
+  physical_search.py          deterministic fallible physical stress tests
+  physical-search.json        all optimization iterates and 80-digit replays
+  physical-search.log         stress-test stdout
+Replay: python3 independent_replay.py
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 physical_search.py
+
+1. Normalization, signed columns, and S_z
+
+Theory HEAD was d00cec0879dbe482e6c63557eb7d136fc5bd4f9a.
+Sources are Continuation X.487, IX.484.3 and IV.247.1, under
+docs/develop/theory/ContextualSpacetimeQuantum/.
+Use e0=11,e1=01,e2=10,e3=00; H=(0,2), L=(1,3).
+Jw[1,0]=Jw[3,2]=1; Jc[2,0]=-1, Jc[3,1]=1.
+Thus in warm blocks Jw_LH=I, Jc_H=-E21, Jc_L=+E21.
+The two cold signs are retained throughout the Hessian, not replaced by
+an unsigned tensor product. Nilpotency and both signed CAR are exact.
+
+G^a_ij = 9/[4(1+t_a^3)] (t_a*x_i-x_j)^2(t_a*x_i+x_j)-f_a*x_i^3,
+f_w=765/1456, f_c=765/364.
+Phi(U)=sum_aij G^a_ij |(U* J_a U)_ij|^2 + 3161745/5963776.
+The constant is essential. Substitution of U=I gives Phi=0 exactly.
+
+Let P_H and P_L be the fixed warm projectors and S_z=z P_H+P_L,
+|z|=1. Then S_z*Jw S_z=z Jw and S_z*Jc S_z=Jc.
+Therefore Phi(S_z U)=Phi(U). Right diagonal column phases also leave
+Phi unchanged. The parity S_-1, or its negative diag(1,-1,1,-1),
+reverses every warm-offblock K. These facts apply with complex phases.
+
+2. The dual budget really gives the stated localization
+
+Reconstruction of all 38 residuals gives exactly
+ eta=5570488584079/39093744435200000000000000000,
+ beta=-1796260114171642670007/4002222325104640000000000000000,
+ b0=5 eta-beta
+   =7359289369922495097461687/16397104865953710080000000000000000
+   < b=9/20000000000.
+For Phi<=0 the exact identity gives
+ sum_n(s_n+eta)v_n + sum_j(-z_j)(b'_j-B_j v) <= b0 < b.
+All terms are nonnegative for a physical frame; sum v<=5 is retained.
+
+All six stated repaired warm residuals exceed 17/10. Warm balance gives
+1-W10 <=2 sum_bad W <2b/(17/10)<eps, eps=1/10^9;
+q0w<eps follows as well. The L(s) price exceeds 9/25, s=37/1048576,
+and its slack is at least (q0c-s)^2. The exact comparison
+(9/25)(1/14000-s)^2>b gives q0c<1/14000.
+The repaired C30 residual exceeds 1/260, hence C30<117 eps.
+
+Choose psi0's e0 entry positive and align psi1 with Jw psi0.
+||psi1-Jw psi0||^2<=2 eps. Also
+|<Jw psi0,Jc psi0>|<=sqrt(q0w q0c), so
+C10 <=5 q0w q0c+(5/4)2eps<3eps.
+Since ||Jc psi0||^2=1-q0c and C00<=q0c(1-q0c),
+1-C20<=2q0c+120eps<1/6900.
+The localization draft's remaining rational metric estimates also pass:
+with h=10001/10000,
+ h(eps+1/14000)<1/118^2,
+ (2h-1)/14000+120h eps<1/118^2,
+ eps+(eps+1/14000)^2<1/12000^2,
+ (2001/1000)3/116^2<1/47^2.
+Thus its modulo-phase HS localization is valid, including equality.
+
+3. P23: the sharper angle bound, with both cold directions
+
+Let phi be psi0's normalized warm-full cold component and
+P=I_w tensor |phi><phi|. Both P and Pperp reduce Jw and Jw*.
+The Pperp leakage of psi0,psi1 has total square <=3eps. Rank equality
+gives ||P psi2||^2+||P psi3||^2<=3eps. If
+X=(Pperp psi2,Pperp psi3)=F (X*X)^(1/2), then F is an orthonormal
+pair in Pperp and ||X-F||op<2eps.
+
+Put p=warm-empty mass of F2. The ideal warm probabilities are
+W23(F)=p^2 and W32(F)=(1-p)^2. Reducing P kills the cross terms;
+the P contribution has amplitude <=3eps/2 and the polar change <=4eps.
+Thus each warm amplitude error is <7eps, and each probability error
+is <14eps. The independently reconstructed repaired W23 residual is
+106051005935473523501786571/195468722176000000000000000000 >1/1900.
+Consequently p^2<1900b+14eps<1/1000^2, so p<1/1000.
+
+On Pperp the cold compression is diag(-z,+z) in the physical warm
+basis, where z=<phi_perp,e phi_perp> is allowed to be complex and
+|z|^2<=q0c/(1-eps)<1/118^2. For any complex orthonormal F2,F3,
+both ideal C23 and C32 are 4|z|^2 p(1-p).
+Each actual cold amplitude differs from the ideal by at most
+2(sqrt(3eps)+2eps)<1/9000. Therefore
+ C23+C32 <16p(1-p)/118^2 +4/9000^2.
+This includes BOTH directions and arbitrary phases.
+
+The P23 price is 16222170931023/500000000000000000 >1/31000.
+Its slack is consequently <31000b but is bounded below by
+ g(p)=2p(1-p)-28eps-16p(1-p)/118^2-4/9000^2.
+g is increasing on [0,1/1000], and exact arithmetic gives
+g(705/10^8)>31000b. Hence p<705/10^8=7.05e-6.
+
+For the lower warm offblock of U, orthogonality of the cold P/Pperp
+components gives
+ ||U_LH||op^2 <=||U_LH||HS^2
+ <=eps+3eps+(sqrt(p)+2eps)^2 <p+5eps.
+The two offblocks of a unitary have the same singular values.
+Since (1/365-(1/365)^3/6)^2>705/10^8+5eps,
+ kappa=arcsin ||U_LH||op <1/365.
+
+4. Exact block-polar factorization and the phase gauges
+
+Let V_H,V_L be the unitary polar factors of U_HH,U_LL. They exist
+since the offblock norm is <1. For W=V*U write its diagonal blocks
+P,Q>0 and upper offblock X. Unitarity gives
+ P=sqrt(I-XX*), Q=sqrt(I-X*X), PX=XQ;
+the offdiagonal equation gives W_LH=-X*.
+Thus W=exp K, K=[0 B;-B* 0],
+ B=(arcsin sqrt(XX*)/sqrt(XX*))X, with the continuous value at zero.
+In particular ||K||op=arcsin ||X||op=kappa and U=V exp K exactly.
+
+The diagonal blocks of exp K differ from I by at most
+delta=1-cos kappa<1/(2*365^2). Thus the first columns of V_H,V_L
+in the identified physical cold coordinates differ by less than
+sqrt(2eps)+2delta<1/18000. Their lower entries each have modulus
+<sqrt(1/14000)+sqrt(2eps)+delta<1/116.
+
+Normalize the leading entry of each first column to positive real;
+choose each second-column phase to make the determinant one. These
+are legitimate right column phases, conjugating K and preserving its
+warm-offblock form and norm. The resulting blocks are
+ V_i=[c_i,-conj(t_i);t_i,c_i], c_i=sqrt(1-|t_i|^2)>9999/10000.
+For nonzero alpha,beta, the phase normalization obeys
+|alpha/|alpha|-beta/|beta||<=2|alpha-beta|/min(|alpha|,|beta|).
+It follows, keeping the small lower-coordinate factor, that
+ |t_H-t_L| <(1+2/(116*(9999/10000)))/18000<1/14000,
+ |c_H-c_L| <(1/116)(1/14000)/(9999/10000)<1/10^6.
+Also 1-c_i<1/116^2. No common real-phase restriction was imposed.
+
+5. Exact base factorization and equality; independent of the global theorem
+
+The signed cold blocks V_i* (+/- E21) V_i are +/- times
+ [c_i conj(t_i), -conj(t_i)^2; c_i^2, -c_i conj(t_i)].
+Keeping BOTH complex columns gives the exact identity
+ Phi(V)= (3825/1024)|c_H t_L-c_L t_H|^2
+        +(34425/30848)|t_H|^4+(34425/246784)|t_L|^4.
+The checker expands the original objective and reduces the difference
+modulo c_H^2+|t_H|^2=1 and c_L^2+|t_L|^2=1: the remainder is zero.
+This supplies nonnegativity and equality iff t_H=t_L=0, without
+having to assume IV.247.1 anew. It agrees with that inherited theorem.
+It also explains why floating-point minimizers stop at very flat,
+nearly zero values while still measurably away from Gibbs.
+
+6. Independent FULL real Hessian, Hermitian representation, Gershgorin
+
+Let B entries be z=(K01,K03,K21,K23). Put A_a=V*J_a V,
+D_a=[A_a,K], E_a=[[A_a,K],K]. The quadratic Taylor coefficient is
+ Q(K)=sum_aij G^a_ij (|D_a,ij|^2+Re(conj(A_a,ij) E_a,ij)).
+This is Phi''(0)/2, not Phi''(0).
+
+The checker forms all 36 entries of the symmetric 8-real-variable
+matrix M by bilinear commutator contraction, including all imaginary
+directions. It exactly verifies M_RR=M_II and M_RI=-M_IR with M_RI
+skew-symmetric. Hence Q=z* H z with H=M_RR-i M_RI Hermitian.
+This also follows from S_z conjugation sending B to zB: phase
+invariance rules out complex bilinear zz terms.
+
+Write c_i=1-d_i. Expand coefficients using variables
+(Re t_H,Im t_H,d_H,Re(t_L-t_H),Im(t_L-t_H),d_L-d_H)
+with absolute radii (1/116,1/116,1/116^2,1/14000,1/14000,1/10^6).
+Each monomial is bounded by its exact coefficient times these radii.
+The independently obtained bounds (rounded DOWN on the diagonal and
+UP offdiagonal) are
+ H00>3.073, H11>13.816, H22>2.301, H33>0.004043;
+ |H01|<0.022401, |H02|<0.005556, |H03|<0.003297,
+ |H12|<0.000242, |H13|<0.000284, |H23|<0.000248.
+All displayed finite decimals are exact rationals in the checker.
+
+With weights w=(1/10,1/10,1/10,1), the unrounded rational
+Gershgorin lower bounds are approximately
+(3.012383054566828,13.791517959372479,2.2931143683350235,
+ 0.0036608312240459153), all strictly >3/1000.
+The rounded table also gives >3/1000 (its last bound is 0.0036601).
+Weighted Young, or similarity by diag(w) and Gershgorin, now yields
+ Q(K)>(3/1000) sum_j |z_j|^2 >=(3/1000) kappa^2 for K!=0.
+
+7. Fourth derivative, evenness, full-orbit sign, and equality
+
+S_-1 commutes with V and reverses K; right column phases do not
+change the objective. Hence f(t)=Phi(V exp(tK)) is even exactly.
+In particular f'(0)=f'''(0)=0. Along the actual unitary path,
+ ||A_a^(n)(t)||HS <=sqrt(2)(2 kappa)^n.
+Leibniz and Cauchy-Schwarz give, including all signed real costs,
+ |f''''(t)| <=2(sum_a max_ij |G^a_ij|)(4 kappa)^4.
+The exact maxima are 17209755/1490944 and 7007575347/6108397568;
+their sum is <13. The exact prefactor multiplying kappa^4 is
+38757970791/5965232.
+Taylor's remainder thus has modulus at most
+ (38757970791/5965232) kappa^4/24
+ <(12919323597/6357744265600) kappa^2
+ <(832/399675) kappa^2 <(3/1000) kappa^2.
+The middle bound uses kappa<1/365; at kappa=0 the remainder is zero.
+
+Consequently, for any hypothetical Phi(U)<=0 and K!=0,
+ Phi(U)>Phi(V)+(14681/15987000) kappa^2>0,
+a contradiction. If K=0, the exact base factorization forces
+t_H=t_L=0. After restoring the harmless column phases, U is the
+Gibbs frame. Thus on the entire actual fixed-spectrum physical orbit
+Phi>=0 and Phi=0 exactly at D of X.(487.11).
+Since Phi=T Delta_rel with T=36873/4096>0, sign/equality transfer
+without a normalization change. This is NOT unrestricted Wu.
+
+8. Falsification effort and operational scope
+
+Deterministic physical tests use seed 488484: 1000 Haar frames,
+16 unconstrained Lie-coordinate local/global starts, and 2000 local
+complex block-polar samples. No negative value beyond roundoff was
+found. All optimization runs reported precision loss rather than
+certified convergence; their iterates, status messages and 80-digit
+reevaluations are preserved. These are exploratory, not the proof.
+Evenness, direct fourth derivatives, quadratic increments and recovery
+of V from the diagonal-block polars were separately stress-tested.
+
+No Lean, git mutation, remote access, new worktree, or repository write
+was performed. Exact replay and review evidence are intentionally
+retained in close-adversarial for the caller's assessment; no disposable
+download/build artifacts were created. The runner envelope and sentinel
+are the explicitly requested exceptions outside that directory.

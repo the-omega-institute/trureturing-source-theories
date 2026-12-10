@@ -1,0 +1,68 @@
+{
+  "precedence": {
+    "comparison": "IV.Theorem 247.1, full complex warm-classical nonnegativity and Gibbs-only equality",
+    "dual": "IX.Proposition 484.3, (484.8)-(484.11)",
+    "exact_cost_and_sector": "X.487; full-orbit sign explicitly outstanding in its terminal paragraph",
+    "original": "Jinsong Wu, arXiv:2610.33686v1; Theorem 3.12, Conjecture 3.14, Remark 3.15, (3.54)-(3.55)",
+    "other_comparisons": [
+      "Reference and Control Theorem 32.4: at most two spectral levels",
+      "Reference and Control Theorem 32.6: exponent in a neighborhood of two",
+      "Rank-two and unequal-temperature Theorem 33.1: equal actual odds",
+      "IV.256/259: c >= 3/20 and c >= 73/500",
+      "IV.285-288: saturated warm sector and a neighborhood"
+    ]
+  },
+  "production": "Local Codex reconstruction and exact replay; no additional Pro/sshx review or remote mutation.",
+  "published_inputs": [
+    {
+      "bytes": 31529,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+      "sha256": "14a511f41a494cedab04f2e420e5a2d24dd15a8e9daf11d15fb66c2419d44518"
+    },
+    {
+      "bytes": 210570,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+      "sha256": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7"
+    },
+    {
+      "bytes": 388888,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+      "sha256": "cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76"
+    },
+    {
+      "bytes": 212286,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/017_032_REFERENCE_AND_CONTROL.md",
+      "sha256": "9d273d43ee4fb21ed925dc3da864b151ded132a1c76d0781a9c61b3c8d515237"
+    },
+    {
+      "bytes": 440207,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511"
+    },
+    {
+      "bytes": 1000582,
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+    }
+  ],
+  "search_scope": "Pinned local Wu volumes and cited Reference and Control results; no identical published full-orbit closure found. No exhaustive external priority or newer-version search.",
+  "source_title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+  "supplied_drafts": [
+    {
+      "bytes": 5752,
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-and-q61-dec11-next/wu-localization/append.txt",
+      "sha256": "4f5e4fa513f350ca8dad30ffd1e1d046243648992b26e2c9fef3760143ce4cf6"
+    },
+    {
+      "bytes": 2253,
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-and-q61-dec11-next/wu-localization/hessian-close.py",
+      "sha256": "b0b112d9b8a026293661b14def2db1b992036aec6c95468ae4e79b3dc6f23a04"
+    }
+  ],
+  "theory_pin": "d00cec0879dbe482e6c63557eb7d136fc5bd4f9a",
+  "title_location": {
+    "element": "title",
+    "line": 4,
+    "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html"
+  }
+}

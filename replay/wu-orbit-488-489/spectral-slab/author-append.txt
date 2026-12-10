@@ -1,0 +1,188 @@
+## An explicit all-frame spectral thickening at the original unequal odds
+
+Use the original ordinary-trace cubic deficit of IV.(246.1), with natural logarithms,
+
+$$
+J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+D=\frac{\operatorname{diag}(1,8)}9\otimes
+  \frac{\operatorname{diag}(1,4096)}{4097},\qquad
+\alpha=\frac{255}{1456\log2}.
+$$
+
+The actual root odds remain $(2,16)$, the actual fields are $(3\log2,12\log2)$, and the common cap is $12\log2$. Write
+
+$$
+\rho_x(U)=\frac{U\operatorname{diag}(x_i^3)U^*}{T_x},\qquad
+T_x=\sum_i x_i^3,\qquad
+\Phi_x(U)=T_x\Delta_{16}(\rho_x(U)),\qquad
+x^0=(2,1,1/8,1/16).
+$$
+
+The following corollary uses the fixed-orbit localization and transverse estimate as inputs. For precision, the localization input is required on the entire dual-budget sublevel $\mathcal B(U)\le B_*=23/(50\cdot10^9)$, rather than only on $\Phi_{x^0}\le0$. Its geometric conclusions are those obtained from $1-W_{10}<\epsilon=10^{-9}$, $q_0^c<1/14000$, and the warm swap bound below: after harmless column phases,
+
+$$
+U=V e^K,\quad K^*=-K,\quad K\text{ is off-block for }H=(0,2),\ L=(1,3),
+\quad \kappa=\|K\|_{\rm op}<1/365.
+$$
+
+Here $V$ maps $H,L$ into the two physical warm occupation planes. In the corresponding cold coordinates its normalized block parameters obey
+
+$$
+|t_H|,|t_L|<1/116,\qquad
+|t_H-t_L|<1/14000,\qquad |c_H-c_L|<10^{-6}.
+$$
+
+The transverse input is the uniform coefficient bound on this whole parameter domain,
+
+$$
+Q_0(V,K):=\frac12\left.\frac{d^2}{ds^2}
+\Phi_{x^0}(Ve^{sK})\right|_{s=0}\ge\frac3{1000}\kappa^2.
+\tag{H}
+$$
+
+The separate fixed-orbit proof supplies these inputs; the argument here does not certify its Hessian calculation or its geometric lemmas anew.
+
+**Corollary (conditional explicit spectral neighborhood and sharp coefficient).** Assume the localization input and (H). If $x$ is positive and sorted with
+
+$$
+\|x-x^0\|_\infty\le10^{-15},
+$$
+
+then for every complex $U\in U(4)$ the original deficit satisfies $\Delta_{16}(\rho_x(U))\ge0$, with equality exactly when $\rho_x(U)=D$. The largest coefficient $a$ for which $E_2+E_{16}\ge aD_{\rm rel}(\rho\Vert D)$ throughout this family is exactly $\alpha$. The strict spectral box contains a full open neighborhood of the entire unitary orbit of $D$ in the trace-one positive cone. Under the original density-to-observable transformation, equality is precisely the positive scalar ray.
+
+Proof. Throughout the straight root segment from $x^0$ to $x$, one has $1/32\le x_i\le3$. A cubic monomial in these coordinates has $\ell^1$ gradient at most $27$. The sum of the absolute coefficients of
+
+$$
+g_t(r,s)=\frac9{4(1+t^3)}
+  (t^3r^3+s^3-t^2r^2s-trs^2)
+$$
+
+is less than $9/2$ for each $t=2,16$. Each transition matrix $V^a_{ij}=|(U^*J_aU)_{ij}|^2$ has total mass two. Thus the change of the unnormalized energy is less than $486\delta$, where $\delta=10^{-15}$.
+
+Crucially, the entropy includes its changing mass:
+
+$$
+H_x=T_xD_{\rm rel}(\rho_x(U)\Vert D)
+=\sum_i x_i^3\log(x_i^3/T_x)
+-\sum_i x_i^3(U^*\log D\,U)_{ii},
+$$
+
+$$
+\partial_{x_i}H_x
+=3x_i^2\{\log(x_i^3/T_x)-(U^*\log D\,U)_{ii}\}.
+$$
+
+Indeed $x_i^3/T_x\ge(1/32)^3/108>2^{-22}$ and $\lambda_{\min}(D)=1/36873>2^{-16}$. Since $1/2<\log2<1$ and $\alpha<1$, the entropy contribution changes by at most $4\cdot27\cdot38\delta=4104\delta$. Consequently
+
+$$
+|\Phi_x(U)-\Phi_{x^0}(U)|<4590\delta<4600\delta.
+\tag{1}
+$$
+
+Use the original certificate of IX.484.3. If $v$ is its 38-component physical lift, $s$ its residual vector, and $z_j\le0$ its upper-row multipliers, its nonnegative budget is
+
+$$
+\mathcal B(U)=\sum_n(s_n+\eta)v_n
+ +\sum_j(-z_j)(b'_j-B_jv)
+=\Phi_{x^0}(U)-\beta+\eta\sum_n v_n.
+$$
+
+Here $\sum_n v_n\le5$ and the exact $\eta,\beta$ are IX.(484.10). If $\Phi_x(U)\le0$, (1) gives
+
+$$
+\mathcal B(U)\le5\eta-\beta+4600\delta
+=\frac{7434716052305882163829687}
+ {16397104865953710080000000000000000}
+<B_*.
+\tag{2}
+$$
+
+All quantities in (2) are in $\Phi$, not in the normalized deficit; $T_{x^0}=36873/4096$ has not been dropped.
+
+Here is the numerical transfer needed by the inherited localization. Its warm estimate remains $2B_* /(17/10)<\epsilon$. The cold tangent price exceeds $9/25$, and
+
+$$
+\frac9{25}\left(\frac1{14000}-\frac{37}{2^{20}}\right)^2>B_*,
+$$
+
+so $q_0^c<1/14000$ remains valid. The inherited $W_{23}$ residual exceeds $1/1900$; the polar warm pair has $W_{23}=p^2$ with error at most $14\epsilon$. Hence $p^2<1900B_*+14\epsilon<10^{-6}$.
+
+For the same polar pair the two warm probabilities sum to $1-2p(1-p)$, with total error at most $28\epsilon$. The inherited cold estimate is
+
+$$
+C_{23}+C_{32}\le\frac{16p(1-p)}{118^2}+\frac4{9000^2}.
+$$
+
+Since the exact $P_{23}$ slack price $32444341862046/10^{18}$ exceeds $1/31000$, it follows that
+
+$$
+p<\frac{31000B_*+28\epsilon+4/9000^2}
+ {(2-16/118^2)(999/1000)}
+=\frac{36094489}{5027092875000}
+<7.2\cdot10^{-6}.
+\tag{3}
+$$
+
+The inherited off-block estimate is $\sin^2\kappa\le\epsilon+3\epsilon+(\sqrt p+2\epsilon)^2<p+5\epsilon$. Exact arithmetic gives
+
+$$
+p+5\epsilon<\left(\frac1{365}-\frac1{6\cdot365^3}\right)^2
+\le\sin^2(1/365).
+$$
+
+Also $\sqrt{2\epsilon}+1/365^2<1/18000$, so the block-column comparison retains its original radius. Thus the localization input applies with the same block parameter bounds and the same (H). This step uses those geometric implications as stated inputs, not a global Hilbert--Schmidt closeness or a cold $C_{20}$ bound.
+
+For every spectrum, the part of $\Phi_x$ depending on $U$ is
+
+$$
+\sum_{a,i,j}c^a_{x,ij}V^a_{ij},\qquad
+c^a_{x,ij}=g_{t_a}(x_i,x_j)-f_ax_i^3,\qquad
+(f_w,f_c)=(765/1456,765/364),
+\tag{4}
+$$
+
+up to a constant depending only on $x$. In particular no fixed-spectrum entropy formula is being used for the varying spectral constant. The previous monomial bound and $f_a<3$ give $\|c_x^a-c_0^a\|_\infty<203\delta$. Since $\|V^*J_aV\|_{\rm HS}=\sqrt2$, the elementary commutator bounds give
+
+$$
+|Q_x(V,K)-Q_0(V,K)|
+\le\sum_a\|c_x^a-c_0^a\|_\infty
+ \bigl(\|[V^*J_aV,K]\|_{\rm HS}^2
+ +\|V^*J_aV\|_{\rm HS}\|[[V^*J_aV,K],K]\|_{\rm HS}\bigr)
+<6500\delta\kappa^2.
+\tag{5}
+$$
+
+The two bracketed terms are bounded by $8\kappa^2$ each. Direct evaluation of the sixteen costs per mode at $x^0$ gives maxima $17209755/1490944$ and $7007575347/6108397568$, whose sum is $38757970791/3054198784$. Adding $406\delta$ still leaves the sum below $13$.
+
+The function $s\mapsto\Phi_x(Ve^{sK})$ is even: physical warm parity fixes $D$, preserves the cold jump and changes only the warm jump's sign. In the block frame it changes $K$ to $-K$. Repeated commutators and Cauchy--Schwarz bound its fourth derivative by $2\cdot13(4\kappa)^4$. Taylor's theorem, (H), and (5) therefore give
+
+$$
+\Phi_x(U)\ge\Phi_x(V)+
+\left(\frac3{1000}-6500\delta-\frac{832}{399675}\right)\kappa^2,
+\qquad
+\frac3{1000}-6500\delta-\frac{832}{399675}
+=\frac{29361999792169}{31974000000000000}>0.
+\tag{6}
+$$
+
+The state $\rho_x(V)$ is classical in the physical warm occupation basis at every positive spectrum. IV.Theorem 247.1 gives $\Phi_x(V)\ge0$, with equality exactly at $D$. Thus the initially nonpositive frame must have $K=0$ and $\rho_x(U)=D$. This proves sign and equality for every frame. For the neighborhood assertion choose the canonical roots $x_i=T_{x^0}^{1/3}\lambda_i(\rho)^{1/3}$: they vary continuously and equal $x_i^0$ on the entire Gibbs orbit. Their strict root box is a full open neighborhood of that orbit contained in the asserted family.
+
+For sharpness take $\rho_\theta=d_w\otimes V_\theta d_RV_\theta^*$ with a real cold rotation, $R=16$, and $p=\sin^2\theta$. This retains exactly the Gibbs spectrum. The warm energy is zero, including the literal parity in the cold jump. With $h=(1+R^3)^{-1}$ and $\gamma_R=9/[4(1+R^3)]$, direct use of the two original mixed traces gives
+
+$$
+E_R=h\gamma_R\{(R-1)^2(R+1)(1+R^3)p(1-p)
+ +(R^2-1)^2(R^2+1)p^2\},
+$$
+
+$$
+D_{\rm rel}(\rho_\theta\Vert D)
+=\frac{3\log R\,(R^3-1)}{1+R^3}p,\qquad
+\Delta_R(\rho_\theta)
+=\frac{9R(R^2-1)^2}{4(1+R^3)^2}p^2.
+$$
+
+At $R=16$ the last coefficient is $8100/58081$. Hence $(E_2+E_{16})/D_{\rm rel}\to\alpha$ as $\theta\to0$, while $\Delta_{16}\sim(8100/58081)\theta^4$. The corollary gives sufficiency and these physical rotations preclude every larger coefficient. This recovers, rather than originates, the cold-orbit law of VI.Proposition 404.1 and Theorem 408.1 and the one-qubit sharpness inherited from Wu v1 Theorem 3.1. $\square$
+
+The new scope is the explicit all-eigenframe spectral box, conditional on the separate fixed-orbit inputs. It is not the first full complex Gibbs neighborhood: VI.Theorem 403.1 already gives one at these same odds, VI.Theorem 406.1 supplies a tube along all cold rotations, the all-real volume's Theorem 15.1 supplies local neighborhoods at every finite fixed dimension and bounded parameter range, and VII.Corollary 454.2 explicitly applies that theorem to two modes. None of these statements quantifies over every complex frame throughout the present spectral box. X.Theorem 487.1 supplies a sector at the exact Gibbs spectrum, not all frames in this box. No identical all-frame near-Gibbs spectral-box theorem was found in the targeted current Wu manuscripts. Moreover, once a full fixed-orbit sign and Gibbs-only equality theorem is established, qualitative spectral thickening already follows from compactness together with the published local Gibbs neighborhood. The additional quantitative content here is the certified radius $10^{-15}$; the local sharp coefficient and the cold quartic law retain their earlier attribution. No conclusion outside this spectral neighborhood, at different actual odds, or for Wu's unrestricted signed-spin conjecture is asserted.
+
+The companion check_exact.py uses only exact fractions and elementary polynomial identities. It verifies the extension's constants and the original signed cold-rotation energy, including an independent four-by-four physical substitution. It does not replay or approve the other owners' fixed-orbit proof or audits. Theory source revision: d00cec0879dbe482e6c63557eb7d136fc5bd4f9a.

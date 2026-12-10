@@ -1,0 +1,7 @@
+{
+  "command": "python3 -B check_exact.py",
+  "elapsed_seconds": 5.813,
+  "exit_code": 0,
+  "stderr": "",
+  "stdout_sha256": "e7420a965fd534b086b097378a2e9b779c01587c7c2139d2774c4fea202d9e4c"
+}

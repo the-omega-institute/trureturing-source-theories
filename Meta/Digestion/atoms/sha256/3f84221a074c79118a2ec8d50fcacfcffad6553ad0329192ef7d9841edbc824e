@@ -1,0 +1,55 @@
+**Theorem 488.1 (fixed-spectrum full-orbit sign and Gibbs-only equality).** Let
+
+$$
+ J_w=|0\rangle\langle1|\otimes I,\qquad
+ J_c=\operatorname{diag}(1,-1)\otimes|0\rangle\langle1|,
+ \qquad x=(2,1,1/8,1/16),\quad m_i=x_i^3,
+ \quad T=36873/4096.
+$$
+
+For every complex orthonormal frame $(\psi_0,\psi_1,\psi_2,\psi_3)$, define
+
+$$
+ A^a_{ij}=\langle\psi_i,J_a\psi_j\rangle,\quad
+ V^a_{ij}=|A^a_{ij}|^2,\quad W=V^w,\quad C=V^c,\quad
+ q_i^a=\sum_jV^a_{ij},\quad
+ \rho=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|.
+$$
+
+At exponent three, actual root odds $(t_w,t_c)=(2,16)$, actual fields $(3\log2,12\log2)$ and common cap $12\log2$, the original deficit satisfies
+
+$$
+ \Phi(\rho)=T\Delta_{\rm rel}(\rho)
+ =\sum_{a,i,j}c^a_{ij}V^a_{ij}+\frac{3161745}{5963776}\ge0,
+ \qquad
+ c^a_{ij}=\frac9{4(1+t_a^3)}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,
+ \quad(f_w,f_c)=(765/1456,765/364).
+ \tag{488.1}
+$$
+
+Equality holds if and only if
+
+$$
+ \rho=D=\frac{\operatorname{diag}(1,8)}9\otimes
+             \frac{\operatorname{diag}(1,4096)}{4097}.
+ \tag{488.2}
+$$
+
+This is the full actual physical unitary orbit with this fixed spectrum. All complex amplitudes and the cold CAR sign are retained. It makes no sign assertion for arbitrary points of the outer relaxations $\mathcal R_{\rm join}$ or $\mathcal R_{\rm diag}$, or for other spectra. Under $M=D^{1/6}XD^{1/6}$ and $\rho=M^3/\operatorname{Tr}M^3$, equality within this spectral scope is exactly $X=cI$, $c>0$.
+
+Proof. Use the ordered reference frame
+
+$$
+ (e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle),
+ \quad H=\operatorname{span}(e_0,e_2),\quad
+ L=\operatorname{span}(e_1,e_3).
+$$
+
+We prove that any frame with $\Phi\le0$ is Gibbs. Throughout the proof put
+
+$$
+ \epsilon=10^{-9},\quad B_0=\frac9{20000000000},\quad
+ \bar q=\frac1{14000},\quad \bar p=\frac{705}{10^8},\quad
+ \bar\kappa=\frac1{365}.
+$$
+

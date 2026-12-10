@@ -1,0 +1,340 @@
+**Theorem 488.1 (fixed-spectrum full-orbit sign and Gibbs-only equality).** Let
+
+$$
+ J_w=|0\rangle\langle1|\otimes I,\qquad
+ J_c=\operatorname{diag}(1,-1)\otimes|0\rangle\langle1|,
+ \qquad x=(2,1,1/8,1/16),\quad m_i=x_i^3,
+ \quad T=36873/4096.
+$$
+
+For every complex orthonormal frame $(\psi_0,\psi_1,\psi_2,\psi_3)$, define
+
+$$
+ A^a_{ij}=\langle\psi_i,J_a\psi_j\rangle,\quad
+ V^a_{ij}=|A^a_{ij}|^2,\quad W=V^w,\quad C=V^c,\quad
+ q_i^a=\sum_jV^a_{ij},\quad
+ \rho=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|.
+$$
+
+At exponent three, actual root odds $(t_w,t_c)=(2,16)$, actual fields $(3\log2,12\log2)$ and common cap $12\log2$, the original deficit satisfies
+
+$$
+ \Phi(\rho)=T\Delta_{\rm rel}(\rho)
+ =\sum_{a,i,j}c^a_{ij}V^a_{ij}+\frac{3161745}{5963776}\ge0,
+ \qquad
+ c^a_{ij}=\frac9{4(1+t_a^3)}(t_ax_i-x_j)^2(t_ax_i+x_j)-f_ax_i^3,
+ \quad(f_w,f_c)=(765/1456,765/364).
+ \tag{488.1}
+$$
+
+Equality holds if and only if
+
+$$
+ \rho=D=\frac{\operatorname{diag}(1,8)}9\otimes
+             \frac{\operatorname{diag}(1,4096)}{4097}.
+ \tag{488.2}
+$$
+
+This is the full actual physical unitary orbit with this fixed spectrum. All complex amplitudes and the cold CAR sign are retained. It makes no sign assertion for arbitrary points of the outer relaxations $\mathcal R_{\rm join}$ or $\mathcal R_{\rm diag}$, or for other spectra. Under $M=D^{1/6}XD^{1/6}$ and $\rho=M^3/\operatorname{Tr}M^3$, equality within this spectral scope is exactly $X=cI$, $c>0$.
+
+Proof. Use the ordered reference frame
+
+$$
+ (e_0,e_1,e_2,e_3)=(|11\rangle,|01\rangle,|10\rangle,|00\rangle),
+ \quad H=\operatorname{span}(e_0,e_2),\quad
+ L=\operatorname{span}(e_1,e_3).
+$$
+
+We prove that any frame with $\Phi\le0$ is Gibbs. Throughout the proof put
+
+$$
+ \epsilon=10^{-9},\quad B_0=\frac9{20000000000},\quad
+ \bar q=\frac1{14000},\quad \bar p=\frac{705}{10^8},\quad
+ \bar\kappa=\frac1{365}.
+$$
+
+### 488.1. Exact localization from the published dual, keeping its slacks
+
+Here are the precise finite-certificate data used in the proof. They also specify a direct independent reproduction of the localization arithmetic. Let
+
+$$
+ v=(W\text{ row-major},C\text{ row-major},d^w_1,d^w_2,d^w_3,d^c_1,d^c_2,d^c_3).
+$$
+
+For each mode set $\ell_i=V^a_{ii}$ and
+
+$$
+ G^a=\begin{pmatrix}
+ d^a_1&(\ell_0-\ell_1-\ell_2+\ell_3)/2&(\ell_0-\ell_1+\ell_2-\ell_3)/2\\
+ (\ell_0-\ell_1-\ell_2+\ell_3)/2&d^a_2&(\ell_0+\ell_1-\ell_2-\ell_3)/2\\
+ (\ell_0-\ell_1+\ell_2-\ell_3)/2&(\ell_0+\ell_1-\ell_2-\ell_3)/2&d^a_3
+ \end{pmatrix}.
+$$
+
+A physical frame supplies $d^a_p=|A^a_{00}+A^a_{jj}|^2$, $j=1,2,3$, respectively. Trace zero makes $G^a$ the real Gram of these three complex loop sums. In particular it is PSD, and its diagonal trace is $\sum_i\ell_i$. Let $Ev=b$ be the eight balances $\sum_j(V^a_{ij}+V^a_{ji})=1$ followed by these two trace identities, so $b=(1,1,1,1,1,1,1,1,0,0)$. Define
+
+$$
+ \begin{aligned}
+ P_{ij}&=W_{ij}+W_{ji}+C_{ij}+C_{ji}\le1,\\
+ Q_{b;ij}(t)&=d^b_{p(ij)}+V^a_{ij}+V^a_{ji}+2t(q_i^b-q_j^b)\le1+t^2\quad(a\ne b),\\
+ L(s)&=C_{00}+(2s-1)q_0^c\le s^2,\qquad
+ H_a(u)=-u^TG^au\le0.
+ \end{aligned}
+$$
+
+Here $p(ij)$ is the partition $01|23,02|13,03|12$ containing $ij$. These are precisely the valid rows of IX.(484.9), including the loop bound $C_{00}\le q_0^c(1-q_0^c)$. Put
+
+$$
+ \begin{gathered}
+ s_0=37/1048576,\quad u_w=(0,-475187/524288,-1),\\
+ u_1=(1,-4865/1048576,-11325/1048576),\quad
+ u_2=(1,-1309/262144,1629/1048576),\quad
+ u_3=(1,-229/65536,113015/524288).
+ \end{gathered}
+$$
+
+Let $B_jv\le b'_j$ be, in order,
+
+$$
+ (P_{01},P_{23},Q_{w;12}(1),H_w(u_w),L(s_0),
+ Q_{c;01}(1/1048576),H_c(u_1),H_c(u_2),H_c(u_3)).
+$$
+
+Their right sides are $(1,1,2,0,s_0^2,1+1048576^{-2},0,0,0)$. Write $a_j=Z_j/10^{18}>0$, where
+
+$$
+ Z=(159523539505484480,32444341862046,653056896321955,
+ 3657872660622309,360199773539445212,364582434613959505,
+ 32813012946265437,226519634988985558,42627812522671),
+$$
+
+and write $y=Y/10^{18}$ with
+
+$$
+ Y=(0,0,-278489186849631,182659093186266,-3455428172957467,
+ -1154824291036293,-649353763855720,641726548934644,
+ -3004815764300355,-6354995546807).
+$$
+
+Extend the costs (488.1) by six zero coordinates, and set $s=c-E^Ty+\sum_j a_jB_j^T$. Direct rational arithmetic gives
+
+$$
+ \eta=\max(0,-\min_ns_n)=\frac{5570488584079}{39093744435200000000000000000},\qquad
+ \beta=\frac{3161745}{5963776}+b\cdot y-\sum_j a_jb'_j
+ =-\frac{1796260114171642670007}{4002222325104640000000000000000}.
+$$
+
+The physical shared loop bounds $W_{ii}+C_{ii}\le1/4$ and the balances give $\sum_nv_n\le5$. The exact dual identity therefore implies, if $\Phi\le0$,
+
+$$
+ \sum_n(s_n+\eta)v_n+\sum_j a_j(b'_j-B_jv)
+ =\Phi-\beta+\eta\sum_nv_n\le5\eta-\beta<B_0.
+ \tag{488.3}
+$$
+
+Every term on the left is nonnegative. Computing the indicated coordinate residuals yields the strict comparisons
+
+$$
+ \begin{gathered}
+ s_n+\eta>17/10\quad\text{at }W_{00},W_{01},W_{02},W_{03},W_{20},W_{30},\\
+ s_{W_{23}}+\eta>1/1900,\qquad a_2>1/31000,\qquad a_5>9/25.
+ \end{gathered}
+ \tag{488.4}
+$$
+
+The warm zero balance reads $1-W_{10}=2W_{00}+W_{01}+W_{02}+W_{03}+W_{20}+W_{30}$. Consequently
+
+$$
+ 1-W_{10}<\frac{2B_0}{17/10}<\epsilon,\qquad q_0^w<\epsilon.
+ \tag{488.5}
+$$
+
+The $L(s_0)$ slack is at least $(q_0^c-s_0)^2$. Since $s_0<\bar q$ and $(9/25)(\bar q-s_0)^2>B_0$, (488.3) also gives
+
+$$
+ q_0^c<\bar q.
+ \tag{488.6}
+$$
+
+All comparisons (488.3)–(488.6) use the exact repaired residuals, not rounded zero residuals or an optimization tolerance.
+
+### 488.2. A reducing warm plane and a two-step swap estimate
+
+Choose the relative phase of $\psi_1$ so that $\langle\psi_1,J_w\psi_0\rangle$ is nonnegative real. Then
+
+$$
+ \|\psi_1-J_w\psi_0\|^2\le2(1-\sqrt{W_{10}})<2\epsilon.
+ \tag{488.7}
+$$
+
+Write $\psi_0=|1\rangle\otimes b+|0\rangle\otimes a$, and put $\varphi=b/\|b\|$. Let $P=I_w\otimes|\varphi\rangle\langle\varphi|$. Both $J_w$ and $J_w^*$ leave $P$ and $P^\perp$ invariant. Since $J_w\psi_0$ belongs to $P$,
+
+$$
+ \|(I-P)\psi_0\|^2+\|(I-P)\psi_1\|^2<3\epsilon.
+$$
+
+Completeness gives $\|P\psi_2\|^2+\|P\psi_3\|^2<3\epsilon$. Regard $Q=((I-P)\psi_2,(I-P)\psi_3)$ as a map $\mathbb C^2\to P^\perp$ and let $(\chi_2,\chi_3)=Q(Q^*Q)^{-1/2}$. Its columns are an orthonormal basis of $P^\perp$, and
+
+$$
+ \|Q-(\chi_2,\chi_3)\|\le1-\sqrt{1-3\epsilon}<2\epsilon.
+ \tag{488.8}
+$$
+
+In the basis $(|1\rangle\varphi_\perp,|0\rangle\varphi_\perp)$ write $\chi_2=(\alpha,\gamma)$ and $p=|\gamma|^2$. An arbitrary phase on $\chi_3$ does not affect the following probabilities. The ideal warm probabilities are
+
+$$
+ |\langle\chi_2,J_w\chi_3\rangle|^2=p^2,\qquad
+ |\langle\chi_3,J_w\chi_2\rangle|^2=(1-p)^2.
+$$
+
+Because $P$ reduces $J_w$, the error of either warm amplitude is bounded by the $P$-component product plus the polar errors, hence by $3\epsilon/2+4\epsilon<7\epsilon$. Both amplitudes have modulus at most one. Thus
+
+$$
+ |W_{23}-p^2|<14\epsilon,\qquad
+ |W_{32}-(1-p)^2|<14\epsilon.
+ \tag{488.9}
+$$
+
+The $W_{23}$ residual in (488.4) first gives $p^2<1900B_0+14\epsilon<10^{-6}$, so $p<1/1000$.
+
+On $P^\perp$, the compression of the signed cold jump is $\lambda Z_w$, with $Z_w=\operatorname{diag}(-1,1)$ in the ordered basis (warm full, warm empty) and $\lambda=\langle\varphi_\perp,|0\rangle\langle1|\varphi_\perp\rangle$. The normalized warm-full component obeys
+
+$$
+ |\lambda|^2\le|\langle0,\varphi\rangle|^2
+ \le\frac{q_0^c}{1-q_0^w}<\frac{\bar q}{1-\epsilon}<\frac1{118^2}.
+$$
+
+Moreover $\|\psi_i-\chi_i\|<\sqrt{3\epsilon}+2\epsilon$ for $i=2,3$. Therefore the error of either cold amplitude is less than $2(\sqrt{3\epsilon}+2\epsilon)<1/9000$. The two ideal cold amplitudes have equal squared modulus $4|\lambda|^2p(1-p)$. Applying $(a+b)^2\le2a^2+2b^2$ separately gives
+
+$$
+ C_{23}+C_{32}<\frac{16p(1-p)}{118^2}+\frac4{9000^2}.
+ \tag{488.10}
+$$
+
+The $P_{23}$ slack, priced by $a_2>1/31000$, is less than $31000B_0$. Equations (488.9)–(488.10) imply
+
+$$
+ (2-16/118^2)p(1-p)<31000B_0+28\epsilon+4/9000^2,
+$$
+
+and, using $1-p>999/1000$,
+
+$$
+ p<\frac{31000B_0+28\epsilon+4/9000^2}
+              {(2-16/118^2)(999/1000)}<\bar p.
+ \tag{488.11}
+$$
+
+Let $U$ be the frame matrix in the ordered reference basis, and let $B=U_{LH}$ be one warm offdiagonal block. Its two columns are the warm-empty components of $\psi_0,\psi_2$. Orthogonality of the cold directions $\varphi,\varphi_\perp$, rather than a triangle bound between them, gives
+
+$$
+ \|B\|^2\le\|B\|_{\rm HS}^2
+ <\epsilon+3\epsilon+(\sqrt p+2\epsilon)^2<p+5\epsilon
+ <\bar p+5\epsilon.
+ \tag{488.12}
+$$
+
+Indeed $4\epsilon\sqrt p+4\epsilon^2<\epsilon$ already follows from $p<1/1000$. The other offdiagonal block has the same singular values by unitarity. Since
+
+$$
+ \bar p+5\epsilon<(\bar\kappa-\bar\kappa^3/6)^2
+ \le\sin^2\bar\kappa,
+$$
+
+we have $\kappa:=\arcsin\|B\|<\bar\kappa$.
+
+### 488.3. Exact normal coordinates and the correlated complex cold blocks
+
+There is an exact factorization
+
+$$
+ U=V\exp K,\qquad V=V_H\oplus V_L,\qquad
+ K^*=-K,\quad K_{HH}=K_{LL}=0,\quad \|K\|=\kappa.
+ \tag{488.13}
+$$
+
+For clarity, take the right polar decompositions of the invertible diagonal blocks $U_{HH}=V_H A$, $U_{LL}=V_L D$ with $A,D$ positive. Put $N=V^*U=\begin{pmatrix}A&F\\G&D\end{pmatrix}$. Comparing row and column unitarity gives $FF^*=G^*G=I-A^2$ and $F^*F=GG^*=I-D^2$, hence $AF=FD$ and $GA=DG$ by positive square roots. The offdiagonal unitarity equation is $AG^*+FD=0$, so $G^*=-F$. If $F=R\Sigma S^*$ is an SVD, then $A=R\sqrt{I-\Sigma^2}R^*$ and $D=S\sqrt{I-\Sigma^2}S^*$. Taking the offblock of $K$ to be $R(\arcsin\Sigma)S^*$ proves (488.13), including zero singular values. It also proves
+
+$$
+ \|P_H\psi_0-V_He_0\|,\quad
+ \|P_L\psi_1-V_Le_1\|\le1-\cos\kappa.
+$$
+
+Identify $H$ and $L$ with the same cold coordinate order (cold full, cold empty), using the isometry $J_w:H\to L$. Equations (488.7) and (488.13) show that the first columns of $V_H,V_L$, before their independent phase normalization, have distance less than
+
+$$
+ \delta:=\sqrt{2\epsilon}+2(1-\cos\kappa)
+ <\frac1{22360}+\frac1{365^2}<\frac1{18000}.
+ \tag{488.14}
+$$
+
+Their second-coordinate moduli are at most $\sqrt{\bar q}+\kappa^2/2$ and $\sqrt{\bar q}+\kappa^2/2+\delta$, respectively. These are less than $1/118+1/(2\cdot365^2)+1/22360+1/365^2<1/116$.
+
+Independently multiply the first column of each block by the phase making its leading coordinate positive, and multiply the second column by the phase giving determinant one. Right diagonal phases do not change the density or $\Phi$; (488.13) persists after conjugating $K$ by that same diagonal. Thus we may write
+
+$$
+ V_i=\begin{pmatrix}c_i&-\overline{t_i}\\t_i&c_i\end{pmatrix},
+ \qquad c_i=\sqrt{1-|t_i|^2}>9999/10000,\qquad |t_i|<1/116
+ \quad(i=H,L).
+$$
+
+For complex nonzero $a,b$, $|a/|a|-b/|b||\le2|a-b|/\min(|a|,|b|)$. Applied only to the leading-entry phases, its contribution to the second coordinate is multiplied by $|t_i|$. Consequently
+
+$$
+ \begin{aligned}
+ |t_H-t_L|&<\delta\left(1+\frac{2/116}{9999/10000}\right)<1/14000,\\
+ |c_H-c_L|&=\frac{\big||t_H|^2-|t_L|^2\big|}{c_H+c_L}
+ <\frac{2/(116\cdot14000)}{2\cdot9999/10000}<10^{-6}.
+ \end{aligned}
+ \tag{488.15}
+$$
+
+In particular $0\le d_i:=1-c_i=|t_i|^2/(1+c_i)<1/116^2$.
+
+### 488.4. Exact complex Hessian bounds, and a uniform fourth-order remainder
+
+Write the four independent complex entries of $K_{HL}$, in the order $01,03,21,23$, as $z=(z_0,z_1,z_2,z_3)$. Put $J_a'=V^*J_aV$ and
+
+$$
+ Q_V(K)=\sum_{a,i,j}c^a_{ij}
+ \left(|[J_a',K]_{ij}|^2+
+ \operatorname{Re}\big(\overline{J'_{a,ij}}[[J_a',K],K]_{ij}\big)\right).
+ \tag{488.16}
+$$
+
+This is the coefficient of $s^2$ in $\Phi(Ve^{sK})$. Conjugation by $e^{i\theta}I_H\oplus I_L$ multiplies $K_{HL}$ by a common phase, multiplies the warm jump by a phase, and fixes the cold jump. It leaves the transition probabilities unchanged. Thus the real quadratic form (488.16) is invariant under $z\mapsto e^{i\theta}z$ and has a Hermitian matrix $M$, with $Q_V(K)=z^*Mz$. This retains imaginary directions and their mixed terms.
+
+The exact cost matrices used in this computation are
+
+$$
+ c^w=\begin{pmatrix}
+ 327/182&2565/364&2102523/186368&17209755/1490944\\
+ -765/1456&327/1456&250155/186368&2102523/1490944\\
+ 1283427/745472&130275/745472&327/745472&2565/1490944\\
+ 11137635/5963776&1283427/5963776&-765/5963776&327/5963776
+ \end{pmatrix},
+$$
+
+$$
+ c^c=\begin{pmatrix}
+ -180/21931&899307/1491308&49938435/44914688&7007575347/6108397568\\
+ -244773/1491308&-45/43862&99332019/763549696&49938435/359317504\\
+ -765/186368&-1876221/763549696&-45/22457344&899307/6108397568\\
+ 6929667/6108397568&-765/1490944&-244773/6108397568&-45/179658752
+ \end{pmatrix}.
+$$
+
+Here are rational coefficient bounds valid on the whole neighborhood (488.15):
+
+| Entry | Strict bound |
+| --- | ---: |
+| $M_{00}$ | $>3$ |
+| $M_{11}$ | $>13$ |
+| $M_{22}$ | $>2$ |
+| $M_{33}$ | $>1/250$ |
+| $|M_{01}|$ | $<23/1000$ |
+| $|M_{02}|$ | $<3/500$ |
+| $|M_{03}|$ | $<17/5000$ |
+| $|M_{12}|$ | $<1/4000$ |
+| $|M_{13}|$ | $<3/10000$ |
+| $|M_{23}|$ | $<13/50000$ |
