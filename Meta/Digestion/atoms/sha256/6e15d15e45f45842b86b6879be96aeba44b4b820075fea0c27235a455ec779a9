@@ -1,0 +1,14 @@
+**Corollary 1122.2 (Critical spectral scaling in the low chart).** On the tuned low chart let $\theta=e^2|\log e|/h^2\to\Theta\in[0,\infty]$ and $n\Delta\to\Lambda\in(0,\infty)$. Then
+$$
+R_n\longrightarrow\Phi\!\left(-\frac32\sqrt{\frac{\Lambda}{3/2+2\Theta}}\right),
+$$
+with value $1/2$ at $\Theta=\infty$.
+
+*Proof.* The low-chart regular loss estimate and projector coefficients in §1121 give
+$$
+\Delta=s^2\left[(3/2+o(1))h^2+(2+o(1))e^2|\log e|\right].
+$$
+Here the linear signed logarithmic term is $O(e|\log e|h^2s^2)$, and the regular errors are $O(s^2(eh+e^2))$. The latter are $o(s^2[h^2+e^2|\log e|])$ by the arithmetic-geometric mean inequality. The collapsed coefficient follows by the binary loss expansion in §1121.
+
+If $\Theta$ is finite then $e/h\to0$, so the same low-chart flag shift and negligible perpendicular component in Theorem 1122.1 hold. The product-state reduction and binary likelihood limit now use $nh^2s^2\to\Lambda/(3/2+2\Theta)$ and give the claimed Gaussian risk. If $\Theta=\infty$, then $n(h^2+e^2)s^2\to0$. Purify the actual source and return using their flag-amplitude stacks $(\sqrt{\tau_j}\psi)_j$ and $(K_j\psi)_j$ with an additional copy of the flag. Their Euclidean distance is $O(s(h+e))$ by analyticity and vanishing at $s=0$ and at $h=e=0$. The product purifications have trace norm distance at most $2\sqrt n$ times this one-copy bound, by the pure-state overlap formula. Contracting to the actual states gives $R_n\to1/2$. $\square$
+
