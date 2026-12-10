@@ -1,0 +1,61 @@
+**Corollary 19.3 (Finite-row quadratic law).** With $D_j(U)$ as in (18.31), the same four classes satisfy, uniformly for every $j\ge j_0$ and $0<\alpha\le\alpha_0$,
+
+$$
+\left|R_j(U)-\mathcal V_j(U,\alpha)
+-\alpha C_j(U)+\alpha^2D_j(U)\right|
+\le K_U(\alpha^3+\alpha A_j).
+\tag{19.19}
+$$
+
+For every positive sequence $\alpha_j\to0$ with $A_j=o(\alpha_j)$,
+
+$$
+\begin{aligned}
+R_j(U)-\mathcal V_j(U,\alpha_j)
+&=\alpha_jC_j(U)-\alpha_j^2D_j(U)+o(\alpha_j^2),\\
+\mathcal I_j(U,\alpha_j)-\mathcal F_j(U,\alpha_j)
+&=o(\alpha_j^2),\\
+\mathcal I_j^{=}(U,\alpha_j)-\mathcal F_j^{=}(U,\alpha_j)
+&=o(\alpha_j^2).
+\end{aligned}
+\tag{19.20}
+$$
+
+In particular,
+
+$$
+R_j(U)-\mathcal V_j(U,\sqrt{A_j})
+=\sqrt{A_j}C_j(U)-A_jD_j(U)+O_U(A_j^{3/2}),
+\tag{19.21}
+$$
+
+and both feedback gaps at this scale are $O_U(A_j^{3/2})$.
+
+For any fixed $M<\infty$ and all $0<\alpha\le M A_j$ in the theorem's range, the precise remaining estimates are
+
+$$
+\begin{aligned}
+\left|R_j(U)-\mathcal V_j(U,\alpha)
+-\alpha C_j(U)+\alpha^2D_j(U)\right|
+&\le K_U(1+M^2A_j)\alpha A_j,\\
+\left|R_j(U)-\mathcal V_j(U,\alpha)-\alpha C_j(U)\right|
+&\le K_{U,M}\alpha A_j.
+\end{aligned}
+\tag{19.22}
+$$
+
+Thus the residual is $O_{U,M}(\alpha A_j)$ at $\alpha=O(A_j)$. At $\alpha\asymp A_j$ it has the quadratic order, and at $\alpha=o(A_j)$ its bound exceeds $\alpha^2$. These estimates leave the microscopic quadratic coefficient and any positive feedback separation unresolved.
+
+**Proof.** The smooth envelope calculation in Theorem 18.4 gives
+
+$$
+\mathscr G_j(U,\alpha)
+=\alpha C_j(U)-\alpha^2D_j(U)+O_U(\alpha^3).
+$$
+
+Combine it with (19.11) to prove (19.19). Divide its error by $\alpha_j^2$ to get $O_U(\alpha_j+A_j/\alpha_j)$, which tends to zero in (19.20). Equation (19.12) proves the two gap assertions. Substitution gives (19.21). For (19.22), use $\alpha^3\le M^2A_j\alpha A_j$ and the uniform bound on $D_j(U)$. $\square$
+
+Every power $\alpha_j=A_j^r$ with $0<r<1$ therefore has the common quadratic law. For arbitrary $0<\alpha\le\alpha_0$, (19.12) also makes either feedback gap divided by $\alpha\sqrt{A_j}$ at most $K_U\sqrt{A_j}$, which tends to zero.
+
+The finite-row qualification remains essential. With $E_j=L^{-2j}$, the inherited coefficient comparison (18.35)–(18.37) adds $O_U(\alpha E_j)$ when $C_j,D_j$ are replaced by their limits. The resulting residual is $O_U(\alpha^3+\alpha A_j+\alpha E_j)$, so the limiting-coefficient quadratic law additionally requires $E_j=o(\alpha_j)$.
+
