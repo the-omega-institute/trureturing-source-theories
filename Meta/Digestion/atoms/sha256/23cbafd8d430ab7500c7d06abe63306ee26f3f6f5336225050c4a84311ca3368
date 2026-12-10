@@ -1,0 +1,4 @@
+## 1120. The finite-reference two-flag tangent bound at every retained spectrum
+
+Use (1119.1) and (1119.3) with a fixed actual retained ratio $0<e\le1$ in place of $\epsilon$. Fix $0<r<1$, and use a displacement $h\to0^+$ with $t_{\rm actual}=ht$, $v-r=h m U$ and $d-r=h m V$, where $m=\sqrt{r(1-r)}$. The phase is $\phi$, and the retained state has diagonal $(a,q)$ with $q=1-a$.
+
