@@ -1,0 +1,183 @@
+**Theorem 67.1 (Sharp deterministic minimax constant for the actual fixed-spectrum heat family).** Use the positive unit-mass spectral-ball family of Passive Metric Graph Diffusion §81, which supplies the existing physical family and beta-Gram result. Fix $N\geq1$, $q=2N+2$, $D=q-1=2N+1$, and $R=1/(2q)$. The known poles are $\lambda_j=1+j\epsilon$, $0\leq j\leq D$, with $\epsilon>0$, and the mass vector ranges over
+
+$$
+\mathcal B=\{w_*+h:\ \mathbf1\cdot h=0,\ \|h\|_2\leq R\},\qquad w_*=(1/q,\ldots,1/q).
+$$
+
+All masses are positive. All masses, poles, supports, and port labels are the actual physical data of §81. Observe the full actual two-port heat matrix at positive finite ages chosen by an arbitrary deterministic Borel causal strategy using at most $N$ reads, with early stopping allowed. Its scalar part is
+
+$$
+F_w(t)=e^{-t}\sum_{j=0}^D w_j e^{-j\epsilon t}.
+$$
+
+Put $a_j=(1+j\epsilon)^{-1}$, $Q=a\cdot w$, and $K=V/Q$, where $\|V\|_F=1$. As $\epsilon\downarrow0$, the deterministic minimax absolute error for $Q$ is
+
+$$
+\mathcal E^{\rm det}_Q(\epsilon)=\frac{R\,N!(N+1)!}{\sqrt{\binom{2D}{D}}}\epsilon^D(1+o(1)).
+$$
+
+The minimax squared error is its square. The same leading absolute Frobenius and squared Frobenius constants hold for $K$. A frozen design, with positive coefficients on the normalized physical observations, attains these leading constants. No upper bound on the allowed ages is needed for the lower bound. For private randomized Borel causal strategies, the minimax squared risk, for either $Q$ or $K$, obeys
+
+$$
+\frac{R^2[N!(N+1)!]^2}{\binom{2D}{D}(q+1)}\epsilon^{2D}(1+o(1))
+\ \leq\ \mathcal R^{\rm ran}(\epsilon)
+\ \leq\ \frac{R^2[N!(N+1)!]^2}{\binom{2D}{D}}\epsilon^{2D}(1+o(1)).
+$$
+
+These bounds do not identify the randomized leading constant.
+
+**Proof.** First we give the exact deterministic causal reduction at each fixed $\epsilon>0$. For any frozen list of $k\leq N$ ages, set $x_i=e^{-\epsilon t_i}\in(0,1)$ and $v(x)=(1,x,\ldots,x^D)$. Multiplying the scalar physical reading by $e^{t_i}$ gives $v(x_i)\cdot w$, and the known mass gives $v(1)\cdot w=1$. Define
+
+$$
+W=\operatorname{span}\{v(1),v(x_1),\ldots,v(x_k)\},\qquad S=W^\perp.
+$$
+
+Run a deterministic causal scheme at $w_*$. This fixes its actual ages and stopping time. For every unit $u\in S$, the points $w_*\pm Ru$ belong to $\mathcal B$, and their entire physical transcripts agree with the central transcript. Induction over the readings proves that the choices of ages and the stopping decisions also agree. Choosing $u$ along $P_Sa$, when nonzero, gives two $Q$ values separated by $2R\|P_Sa\|_2$. Any common output therefore has worst-case absolute error at least $R\|P_Sa\|_2$, and worst-case squared error at least its square. If $P_Sa=0$, both bounds are trivial.
+
+Conversely, the known readings for a frozen list determine the affine estimator
+
+$$
+\widehat Q=a\cdot w_*+(P_Wa)\cdot(w-w_*).
+$$
+
+Its error is $(P_Sa)\cdot(w-w_*)$, of modulus at most $R\|P_Sa\|_2$. Consequently, exactly at fixed $\epsilon$,
+
+$$
+\mathcal E^{\rm det}_Q(\epsilon)
+=R\inf_{\substack{0\leq k\leq N\\t_1,\ldots,t_k\in(0,\infty)}}\operatorname{dist}(a,W),
+\qquad
+\mathcal R^{\rm det}_Q(\epsilon)=[\mathcal E^{\rm det}_Q(\epsilon)]^2.
+$$
+
+Repeated and omitted readings are included in this identity; attainment of the infimum is not assumed.
+
+For the uniform sharp leading lower bound, pad any list of $k\leq N$ nodes with arbitrary elements of $[0,1]$ to obtain $x_1,\ldots,x_N$. Let $c=c(x_1,\ldots,x_N)$ be the coefficient vector of
+
+$$
+p(X)=(X-1)\prod_{i=1}^N(X-x_i)^2.
+$$
+
+It lies in $S$, since $p(1)=p(x_i)=0$ at every observed node. Let $C=(C_0,\ldots,C_D)$ be the coefficient vector of $(X-1)^D$ and put
+
+$$
+M=\sum_{j=0}^D C_j^2=\binom{2D}{D}.
+$$
+
+Each coefficient modulus of $p$ is the corresponding elementary symmetric function of the roots $1,x_1,x_1,\ldots,x_N,x_N$ in $[0,1]$. It is therefore bounded by the corresponding binomial coefficient, and $\|c\|_2\leq\sqrt M$. The moment representation, with $A=1/\epsilon$, gives
+
+$$
+a\cdot c=A\int_0^1 x^{A-1}(x-1)\prod_{i=1}^N(x-x_i)^2\,dx.
+$$
+
+The integrand has a fixed nonpositive sign. By the beta-Gram minimum of Passive Metric Graph Diffusion §81, the minimum over every monic polynomial of degree $N$ under $Ax^{A-1}(1-x)\,dx$ is $b_N(\epsilon)$, where
+
+$$
+b_N(\epsilon)=\frac{A\,N!(N+1)!\,\Gamma(A+N)\Gamma(A+N+1)}{(A+2N+1)\Gamma(A+2N+1)^2}
+\sim N!(N+1)!\epsilon^D.
+$$
+
+Thus $|a\cdot c|\geq b_N(\epsilon)$ and
+
+$$
+\operatorname{dist}(a,W)\geq\frac{|a\cdot c|}{\|c\|_2}\geq\frac{b_N(\epsilon)}{\sqrt M}.
+$$
+
+This bound is uniform over all lists, including schedules depending on $\epsilon$ and arbitrarily large positive finite ages.
+
+We next construct a positive design attaining the bound to leading order. Choose real weights $\omega_0,\ldots,\omega_N$, free nodes $y_1,\ldots,y_N>0$, and $y_0=0$. Set
+
+$$
+x_i=1-\epsilon y_i,\qquad F_j=\sum_{i=0}^N\omega_i x_i^j.
+$$
+
+We seek an exact residual
+
+$$
+a_j-F_j=\epsilon^D\alpha C_j,\qquad 0\leq j\leq D.
+$$
+
+The normalized binomial differences are
+
+$$
+m_k(\epsilon)=\epsilon^{-k}\sum_{j=0}^k(-1)^j\binom{k}{j}a_j
+=\frac{k!}{\prod_{j=1}^k(1+j\epsilon)},\qquad 0\leq k\leq D,
+$$
+
+with the empty product equal to one. Equivalently, $m_k$ is the $k$th moment of $(1-x)/\epsilon$ for the probability measure $Ax^{A-1}\,dx$. The same transform applied to $F_j$ is $\sum_i\omega_i y_i^k$. Put
+
+$$
+b_k=\sum_{j=0}^k(-1)^j\binom{k}{j}C_j.
+$$
+
+The required equations become
+
+$$
+\sum_{i=0}^N\omega_i y_i^k=m_k(\epsilon)-\alpha\epsilon^{D-k}b_k,
+\qquad 0\leq k\leq D.
+$$
+
+They extend smoothly through $\epsilon=0$, and $b_D=-M$ because $D$ is odd. At $\epsilon=0$, the first $2N+1$ equations are the Gauss–Radau moment equations through degree $2N$ for $e^{-t}\,dt$ on $(0,\infty)$ with the prescribed node $0$. Let $r_1,\ldots,r_N$ be the positive distinct roots of the monic polynomial $P_N$ orthogonal for $te^{-t}\,dt$. Interpolatory weights at $0,r_1,\ldots,r_N$ integrate every polynomial of degree at most $2N$: division by $tP_N(t)$ leaves a remainder of degree at most $N$, and the quotient has degree at most $N-1$, so the integral of the divided term vanishes by orthogonality. Each weight is positive, since exactness applied to the square of the corresponding Lagrange polynomial expresses that weight as a strictly positive integral.
+
+The monic polynomial has the Rodrigues formula
+
+$$
+P_N(t)=(-1)^N t^{-1}e^t\frac{d^N}{dt^N}\bigl(t^{N+1}e^{-t}\bigr).
+$$
+
+It has leading coefficient one. Integrating by parts $N$ times against lower powers proves orthogonality; every boundary term vanishes at zero and infinity. Since $P_N-t^N$ has degree less than $N$, the same integrations give
+
+$$
+\int_0^\infty tP_N(t)^2e^{-t}\,dt
+=\int_0^\infty tP_N(t)t^Ne^{-t}\,dt
+=N!\int_0^\infty t^{N+1}e^{-t}\,dt
+=N!(N+1)!=:b.
+$$
+
+The polynomial $tP_N(t)^2$ is monic of degree $D$ and vanishes at every quadrature node. Exactness in lower degrees therefore shows that the defect of the $D$th moment is exactly $b$. Thus the final equation at $\epsilon=0$ holds with $\alpha=-b/M$.
+
+The Jacobian of the first $2N+1$ moment equations with respect to the $N+1$ weights and $N$ free nodes is invertible at this rule. Indeed, its transpose sends a polynomial of degree at most $2N$ to its value at zero, its values at the positive nodes, and its derivatives there multiplied by the nonzero weights. A polynomial in the kernel has a zero at zero and $N$ double zeros at distinct positive nodes, hence must vanish. The derivatives of these first equations with respect to $\alpha$ vanish at $\epsilon=0$. Writing each equation with all terms on the left, the last equation has $\alpha$ derivative $b_D=-M\ne0$. The full Jacobian is therefore invertible.
+
+The implicit function theorem gives a real smooth solution with positive weights, positive distinct $y_i$ having finite nonzero limits, and $\alpha\to-b/M$. For sufficiently small positive $\epsilon$, every free $x_i=1-\epsilon y_i$ lies in $(0,1)$, and
+
+$$
+t_i=-\frac{\log x_i}{\epsilon}\in(0,\infty),\qquad 1\leq i\leq N,
+$$
+
+are genuine physical ages. The node $x_0=1$ represents the known mass, not an additional read. The triangular binomial transform is invertible for $\epsilon>0$, so the residual $a-F=\epsilon^D\alpha C$ is exact, not merely asymptotic. The centered estimator
+
+$$
+\widehat Q=a\cdot w_*+F\cdot(w-w_*)
+=a\cdot w_*+\sum_{i=1}^N\omega_i\bigl(e^{t_i}F_w(t_i)-v(x_i)\cdot w_*\bigr)
+$$
+
+has worst-case absolute error at most
+
+$$
+R\epsilon^D|\alpha|\sqrt M
+=\frac{Rb}{\sqrt M}\epsilon^D(1+o(1)).
+$$
+
+All coefficients $\omega_i$ on the normalized physical readings are positive; the coefficients $\omega_i e^{t_i}$ on the original scalar readings are positive as well. Together with the uniform lower bound, this proves the sharp deterministic constants for $Q$.
+
+For the exact leading Kron transfer, all members satisfy
+
+$$
+\frac1{1+D\epsilon}\leq Q\leq1.
+$$
+
+Clip $\widehat Q$ to this interval, which cannot increase its error, and use $\widehat K=V/\widehat Q$. Inversion has Lipschitz constant at most $(1+D\epsilon)^2$ there. This gives the same leading upper absolute Frobenius constant for $K$. For the indistinguishable pair from the deterministic central transcript, write $Q_\pm=a\cdot(w_*\pm Ru)$. Its exact Frobenius separation is
+
+$$
+\|K_+-K_-\|_F=\frac{|Q_+-Q_-|}{Q_+Q_-}\geq|Q_+-Q_-|.
+$$
+
+Any common matrix estimate has maximum error at least half this separation. The deterministic lower constant thus transfers without loss. Squaring the matching absolute-error bounds gives the squared Frobenius constants.
+
+Finally, for private randomized Borel strategies, use the fixed-before-seed uniform-ball argument of Passive Metric Graph Diffusion §81 in dimension $d=q-1$. The improved uniform coefficient norm bound above gives the squared lower bound
+
+$$
+\frac{R^2 b_N(\epsilon)^2}{M(d+2)}=\frac{R^2 b_N(\epsilon)^2}{M(q+1)}.
+$$
+
+This applies to $Q$ and, by the inversion separation on the same physical interval as in §81, to $K$. The deterministic attaining design is an admissible randomized strategy and gives the squared upper bound with leading constant $R^2b^2/M$. The exact effect of randomizing the ages remains open. $\square$
+
