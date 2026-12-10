@@ -1,0 +1,35 @@
+## 71. Two merging resolvent shifts: the exact one-read joint critical risk
+
+Fix $\alpha\geq1$. In the positive physical spectral ball of §§69–70,
+specialize to $N=1,D=3,q=4,R=1/8$, and write
+$$
+ H=\mathbf1^\perp\subset\mathbb R^4,\qquad
+ w_*=\tfrac14\mathbf1,\qquad
+ \mathcal W=w_*+\{h\in H:\|h\|\leq R\}.
+$$
+The physical realization is the same positive graph realization as in
+§§69–70; the parameter set is not enlarged to signed spectral weights.
+In particular every coordinate of every $w\in\mathcal W$ is at least
+$1/4-R=1/8$. A raw scalar read at an actual finite age $t>0$ is
+$$
+ Z=F_w(t)+\sigma_\epsilon\xi,\qquad
+ F_w(t)=e^{-t}\sum_{j=0}^3w_j e^{-j\epsilon t},\qquad
+ \xi\sim N(0,1).
+$$
+As in §69, isotropic matrix Gaussian noise reduces to this scalar read
+and independent ancillary randomness. A policy may select the age using
+an arbitrary independent private seed, and may stop without using a read.
+The seed, any ancillary randomness, and the selected age are included in
+its data. No noiseless normalization of the raw observation is assumed.
+
+For $a_\beta=((\beta+j\epsilon)^{-1})_{j=0}^3$, put
+$$
+ Q(w)=(a_\alpha\cdot w,a_{\alpha+\delta_\epsilon}\cdot w),\qquad
+ \frac{\delta_\epsilon}{\epsilon}\longrightarrow c\in[0,\infty),\qquad
+ \frac{\sigma_\epsilon}{\epsilon^3}\longrightarrow\kappa\in[0,\infty).
+$$
+Here $\delta_\epsilon,\sigma_\epsilon\geq0$. Let
+$\mathcal R_\epsilon$ be the infimum, over these jointly Borel one-read
+policies and vector estimators, of
+$\sup_{w\in\mathcal W}\mathbb E_w\|\widehat Q-Q(w)\|^2$.
+
