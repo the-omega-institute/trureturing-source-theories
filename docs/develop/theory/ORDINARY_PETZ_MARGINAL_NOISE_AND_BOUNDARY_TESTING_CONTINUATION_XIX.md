@@ -3331,3 +3331,496 @@ Its actual returned branch traces are $\operatorname{Tr}T_+=457/576$ and $\opera
 **本批不主张的。** No claim is made for nondiagonal sources, coherent source rotations, arbitrary environments, or the unrestricted ordinary-Petz coefficient outside this controlled-phase diagonal-source slice. No Lean compilation or formal theorem registration is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 1104. Exact tilted-plane ordinary Petz roof at every faithful reference
+
+This section uses natural logarithms, unhalved trace norms and the standard Pauli matrices, with $Y_{01}=-i$. The Theory source is commit `4856f0c93b931641177010912fe0220803a16759`. Its volume XIX has the same manuscript blob as the research pin `926d32abd82c941eaacdda2f3dfffd8849e0b16c`. Sections 1102 and 1103 already belong to the diagonal-source batch, so this append takes the next available section number. The determinant sign and exact circle roof are inherited from XIX §1097. The actual entropy-loss identity is inherited from XVIII Theorem 1078.1. The purely imaginary displacement is the subcase treated in XIX §1085.
+
+**Theorem 1104.1 (Tilted source plane, exact physical roof and sharp four).** After a diagonal unitary, every faithful qubit reference has the form
+
+$$
+B=\frac{I+r(\xi X+\zeta Z)}2,\qquad
+0\le r<1,\quad \xi\ge0,\quad \xi^2+\zeta^2=1.
+$$
+
+Fix this real unit direction and take the two-dimensional source disk
+
+$$
+A=\frac{I+U(\xi X+\zeta Z)+yY}2,\qquad U^2+y^2\le1.
+$$
+
+At $r=0$ the real unit direction is an additional fixed choice defining the source plane. For $r>0$, put $x=r\xi$, $t=r\zeta$ and $k=U/r$. Then the source is exactly $(I+kxX+yY+ktZ)/2$. In particular, its real Bloch component remains parallel to the reference Bloch component. This theorem has two independent source coordinates $U,y$.
+
+Fix $0\le m<1$ and any finite original phase law satisfying
+
+$$
+\pi_j>0,\quad \sum_j\pi_j=1,\quad |z_j|=1,\quad
+\sum_j\pi_jz_j=m,\qquad V_z=\operatorname{diag}(1,z).
+$$
+
+In environment-first order, use the original states and channel
+
+$$
+\rho=\bigoplus_j\pi_jV_{z_j}AV_{z_j}^*,\qquad
+\sigma=\bigoplus_j\pi_jV_{z_j}BV_{z_j}^*,\qquad
+\mathcal N=\operatorname{Tr}_E.
+$$
+
+Their retained marginals are $P=\Phi_m(A)$ and $Q=\Phi_m(B)>0$, where $\Phi_m$ preserves diagonal entries and multiplies off-diagonal entries by $m$. Both original environmental marginals are $\operatorname{diag}(\pi_j)$. Their ordinary Petz return is
+
+$$
+L=Q^{-1/2}PQ^{-1/2},\qquad
+T_z=\sqrt B\,V_z^*LV_z\sqrt B,\qquad
+Y_{\rm P}=\bigoplus_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*.
+$$
+
+Define the actual loss and residual by
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)
+       =D(A\Vert B)-D(P\Vert Q),\qquad
+e(\pi)=\|\rho-Y_{\rm P}\|_1
+       =\sum_j\pi_j\|A-T_{z_j}\|_1.
+$$
+
+Set
+
+$$
+s=1-m^2,\quad x=r\xi,\quad t=r\zeta,\quad
+\gamma=\sqrt{1-r^2},\quad q^2=m^2x^2+t^2,\quad
+\eta=\sqrt{1-q^2},\quad
+C_m=1+m^2-\frac{2m^2\gamma}{\eta}.
+$$
+
+Then the exact maximum over all such original finite laws is
+
+$$
+\boxed{\ E^2:=\max_\pi e(\pi)^2
+ =\frac{s\xi^2(U-r)^2}{\eta^2}+C_my^2\ \le4\Delta.\ }
+\tag{1104.1}
+$$
+
+For $r>0$ the first term is $s x^2(k-1)^2/\eta^2$. A law with two original phase flags attains the maximum. At fixed $A,B,m$, the loss is independent of the law. It vanishes precisely when $\xi(U-r)=y=0$. Equivalently, either $A=B$ or both $A$ and $B$ are diagonal. Every other source in this disk has finite strictly positive loss.
+
+The coefficient four is the sharp supremum over these finite faithful-reference experiments. The same supremum holds with faithful $A$, $t\ne0$, $k\ne1$, $y\ne0$ and two original phase flags. These conditions allow simultaneous population drift, real-coherence drift and imaginary coherence.
+
+The returned marginals are the actual matrices
+
+$$
+\operatorname{Tr}_E Y_{\rm P}
+ =\sum_j\pi_jV_{z_j}T_{z_j}V_{z_j}^*,\qquad
+\operatorname{Tr}_S Y_{\rm P}
+ =\operatorname{diag}\bigl(\pi_j\operatorname{Tr}T_{z_j}\bigr).
+$$
+
+In particular, each original weight remains in the return formula. Branches retain their traces, and only their original-weighted sum is constrained to be one.
+
+At the additional endpoint $m=1$, every positive-weight phase equals one. The return is exact and $e=\Delta=E=0$.
+
+**Proof of the exact roof.** Write $b=(x,0,t)$ and
+
+$$
+p=\gamma e_x+\frac{x b}{1+\gamma},\qquad
+w=|p|=\sqrt{1-t^2}>0,\qquad
+d=\frac{\xi(U-r)}{\eta^2}.
+$$
+
+The relevant square-root congruences are
+
+$$
+\sqrt B X\sqrt B=\frac{xI+p\cdot\boldsymbol\sigma}{2},\qquad
+\sqrt B Y\sqrt B=\frac{\gamma Y}{2},\qquad
+x\sqrt B X\sqrt B+t\sqrt B Z\sqrt B
+ =\frac{r^2I+b\cdot\boldsymbol\sigma}{2}.
+$$
+
+For $z=c+iv$, the Bloch vector of $A-T_z$ lies in the orthonormal directions $(p/w,e_y)$ and has coordinates $a+b_c c+b_v v$, where
+
+$$
+a=\binom{wd}{y},\qquad
+b_c=\binom{-mwd}{-m\gamma y/\eta},\qquad
+b_v=\binom{-mw y/\eta}{m\gamma d}.
+\tag{1104.2}
+$$
+
+For $r>0$ these formulas follow from
+
+$$
+P=kQ+\frac{1-k}{2}I+\frac{my}{2}Y,\qquad
+Q^{-1/2}YQ^{-1/2}=\frac{2Y}{\eta}.
+$$
+
+Their continuous extension at $r=0$, keeping $U,\xi,\zeta,y$ fixed, proves (1104.2) there as well. All denominators remain positive. Directly, the branch trace is
+
+$$
+\boxed{\ \operatorname{Tr}T_z
+ =1+mx d(c-m)+\frac{mxy}{\eta}v.\ }
+\tag{1104.3}
+$$
+
+Thus $\sum_j\pi_j\operatorname{Tr}T_{z_j}=1$, including branches whose individual traces differ from one.
+
+The finite-reference determinant lemma in XIX §1097, under “Exact finite-reference extremization”, applies to these very $A,B,P,Q,T_z$ and gives $\det(A-T_z)\le0$, including singular $A$. For a Hermitian qubit residual $(\tau I+v\cdot\boldsymbol\sigma)/2$, its full unhalved norm is $\max(|\tau|,|v|)$. The determinant sign gives $|v|\ge|\tau|$. Consequently (1104.2) computes the full norm while retaining the trace (1104.3).
+
+Apply Theorem 1097.1 to the affine vector in (1104.2), embedded in $\mathbb R^3$. Put
+
+$$
+G=b_cb_c^{\mathsf T}+b_vb_v^{\mathsf T}-aa^{\mathsf T}.
+$$
+
+Using $\eta^2=s w^2+m^2\gamma^2$, its off-diagonal entry and discriminant are
+
+$$
+G_{12}=-wdy,\qquad
+(G_{11}-G_{22})^2+4G_{12}^2
+ =\left(\eta^2d^2+\frac{w^2y^2}{\eta^2}\right)^2.
+$$
+
+Its two eigenvalues are
+
+$$
+\lambda=m^2\gamma^2d^2+\frac{m^2w^2y^2}{\eta^2}\ge0,\qquad
+\nu=-s w^2\left(d^2+\frac{y^2}{\eta^2}\right)\le0.
+$$
+
+The extra eigenvalue in $\mathbb R^3$ is zero. Hence the inherited circle theorem gives
+
+$$
+E^2=|a+mb_c|^2+s\lambda
+   =s\eta^2d^2+C_my^2,
+$$
+
+which proves the exact formula and two-phase attainment.
+
+There is also an explicit affine support for every instance. Let $M=[a\ b_c\ b_v]$, $J=\operatorname{diag}(-1,1,1)$, $C=M^{\mathsf T}M-\lambda J$ and $v_0=(1,m,0)^{\mathsf T}$. When $E>0$, the inherited supporting formula is
+
+$$
+\mathcal L(c,v)=\frac{(1,c,v)Cv_0}{E},\qquad
+\mathcal L(c,v)\ge|M(1,c,v)^{\mathsf T}|\quad(c^2+v^2=1),\qquad
+\mathcal L(m,0)=E.
+\tag{1104.4}
+$$
+
+The contact chord and its positive weights are given exactly by (1097.2). In the affine case any chord through the mean attains the roof. When $E=0$, every branch norm vanishes and the zero affine support applies. This extremizes original laws at a fixed retained pair. Each law uses its own original flag experiment and its own recomputed return.
+
+**Lemma 1104.2 (Global supporting quadratic on a two-variable disk).** Let
+
+$$
+f(R)=\frac{(1+R)\log((1+R)/2)+(1-R)\log((1-R)/2)}2,\qquad
+h(R)=\frac{\operatorname{atanh}R}{R},\quad h(0)=1.
+$$
+
+Extend $f$ evenly and continuously to $[-1,1]$. For $0\le a\le1$ define
+
+$$
+F_a(R)=f(R)-f(aR),\qquad H_a(R)=h(R)-a^2h(aR).
+$$
+
+For a fixed $0\le r<1$, put
+
+$$
+\gamma=\sqrt{1-r^2},\quad \eta=\sqrt{1-a^2r^2},\quad
+A_a=\frac{1-a^2}{\eta^2},\quad
+C_a=1+a^2-\frac{2a^2\gamma}{\eta}.
+$$
+
+For every $U^2+y^2\le1$, with $R=\sqrt{U^2+y^2}$, the following global inequality holds:
+
+$$
+\boxed{\ 4\bigl[F_a(R)-F_a(r)-rH_a(r)(U-r)\bigr]
+ \ge A_a(U-r)^2+C_ay^2.\ }
+\tag{1104.5}
+$$
+
+**Proof.** First, for $g(u)=u\operatorname{atanh}u$, $-1<u<1$ and $0\le b<1$,
+
+$$
+\mathcal B_g(u,b):=g(u)-g(b)-g'(b)(u-b)
+ \ge\frac{(u-b)^2}{2(1-b^2)}.
+\tag{1104.6}
+$$
+
+After subtracting the right side, the expression is
+
+$$
+u\bigl(\operatorname{atanh}u-\operatorname{atanh}b\bigr)
+ +\frac{b^2-u^2}{2(1-b^2)}.
+$$
+
+For $u\ge b$, bound the integral of $(1-v^2)^{-1}$ from $b$ to $u$ below by $(u-b)/(1-b^2)$. For $0\le u\le b$, bound its integral from $u$ to $b$ above by $(b-u)/(1-b^2)$. Both give a lower bound $(u-b)^2/[2(1-b^2)]\ge0$ for this expression. For $-b\le u\le0$ both summands are nonnegative. For $u=-c<-b$, the expression exceeds its value at $c$ by $2c\operatorname{atanh}b\ge0$. This proves (1104.6).
+
+The integral identity
+
+$$
+F_a(u)=\frac12\int_{a^2}^1\frac{g(\sqrt v\,u)}v\,dv
+$$
+
+uses the continuous integrand at $v=0$. Applying (1104.6) to its Bregman remainder at $r$ gives the signed radial inequality
+
+$$
+\mathcal B_{F_a}(u,r)
+ \ge\frac{(u-r)^2}{4}\int_{a^2}^1\frac{dv}{1-vr^2}
+ \ge\frac{A_a}{4}(u-r)^2.
+\tag{1104.7}
+$$
+
+Two coefficient inequalities will be used:
+
+$$
+C_a-A_a=a^2(1-\gamma/\eta)^2\ge0,\qquad C_a\le2H_a(r).
+\tag{1104.8}
+$$
+
+For the second, write $T=a^2$, $\eta_T=\sqrt{1-Tr^2}$ and
+
+$$
+K(T)=h(r)-Th(r\sqrt T)
+ -\frac{1+T-2T\gamma/\eta_T}{2}.
+$$
+
+Then $K(1)=0$. The identity $h(u)+uh'(u)=(1-u^2)^{-1}$ yields
+
+$$
+\begin{aligned}
+K'(T)
+ &=-\frac{h(r\sqrt T)+\eta_T^{-2}}2-\frac12
+   +\frac{\gamma}{\eta_T}
+   +\frac{T\gamma r^2}{2\eta_T^3}\\
+ &\le-\frac12h(r\sqrt T)\le-\frac12.
+\end{aligned}
+$$
+
+Indeed the two positive terms combine to $\gamma/(2\eta_T)+\gamma/(2\eta_T^3)$, bounded by $1/2+1/(2\eta_T^2)$. Thus $K(T)\ge(1-T)/2$, proving (1104.8). The power series of $h$ also shows that $H_a(R)$ is nondecreasing for $R\ge0$.
+
+Subtract the right side of (1104.5) divided by four from its bracket and denote the result by $J(R,U)$, using $y^2=R^2-U^2$. At fixed $R$,
+
+$$
+\partial_U J=\frac{C_a-A_a}{2}U+r\left(\frac{A_a}{2}-H_a(r)\right).
+$$
+
+If $R\le r$, this derivative is nonpositive throughout $-R\le U\le R$ by (1104.8). Hence $J(R,U)\ge J(R,R)\ge0$ by (1104.7). If $R\ge r$, then at fixed $U$,
+
+$$
+\partial_R J=R\bigl(H_a(R)-C_a/2\bigr)\ge0.
+$$
+
+Decrease $R$ to $\max(r,|U|)$. For $|U|\le r$, the remaining $J(r,U)$ decreases up to $U=r$ and equals zero there. For $|U|\ge r$, the remaining point has $y=0$ and (1104.7) applies to its signed coordinate $U$. This proves (1104.5). The case $a=1$ has $F_a=H_a=A_a=C_a=0$. All formulas at $r=0$ are continuous. Pure-source endpoints follow by continuity of $f$. $\square$
+
+**Proof of the actual loss comparison in Theorem 1104.1.** Define the scalar attenuation
+
+$$
+a=\sqrt{m^2\xi^2+\zeta^2},\qquad m\le a\le1,\qquad q=ar.
+$$
+
+The actual input and output source radii are
+
+$$
+R^2=U^2+y^2,\qquad S^2=a^2U^2+m^2y^2.
+$$
+
+The restriction of the actual dephasing entropy function in XVIII Theorem 1078.1 is
+
+$$
+\mathcal F(U,y)=f(R)-f(S)=F_a(R)+H_{\rm extra}(U,y),\qquad
+H_{\rm extra}=f(aR)-f(S).
+$$
+
+At the reference point $(r,0)$, $H_{\rm extra}$ and its gradient vanish. Since $d f(\sqrt v)/dv=h(\sqrt v)/2\ge1/2$,
+
+$$
+H_{\rm extra}(U,y)
+ \ge\frac{a^2-m^2}{2}y^2\ge0.
+$$
+
+The cited actual Bregman identity therefore gives exactly
+
+$$
+\Delta=F_a(R)-F_a(r)-rH_a(r)(U-r)+H_{\rm extra}(U,y).
+\tag{1104.9}
+$$
+
+Combining (1104.5) and (1104.9), with $1-a^2=s\xi^2$, yields
+
+$$
+4\Delta\ge\frac{s\xi^2(U-r)^2}{\eta^2}
+ +\bigl[C_a+2(a^2-m^2)\bigr]y^2\ge E^2,
+$$
+
+because
+
+$$
+C_a+2(a^2-m^2)-C_m
+ =(a^2-m^2)(3-2\gamma/\eta)\ge0.
+$$
+
+Here $a$ occurs inside the scalar comparison function. The physical phase mean remains $m$, the channel remains the original partial trace and the actual retained marginals remain $P,Q$. The zero-loss characterization follows from XVIII Theorem 1078.1. This includes diagonal references and the maximally mixed reference. For these endpoints (1104.1) gives respectively $E^2=sy^2$ and $E^2=s(\xi^2U^2+y^2)$. $\square$
+
+**Proposition 1104.3 (Sharpness through faithful tilted experiments).** Fix $0<|t_0|<1$. For $|t_0|<r<1$, take
+
+$$
+t=t_0,\quad x=\sqrt{r^2-t_0^2},\quad k=-1,\quad y=0.
+$$
+
+Then $A,B$ are faithful, and the exact roof and actual loss are
+
+$$
+E^2=\frac{4s x^2}{\eta^2},\qquad
+\Delta=2r^2h(r)-2q^2h(q),\qquad q^2=r^2-sx^2.
+$$
+
+At each fixed faithful pair, first let $m\uparrow1$. Differentiation gives
+
+$$
+\frac{\Delta}{s}\longrightarrow x^2\bigl[h(r)+\gamma^{-2}\bigr],\qquad
+\frac{E^2}{\Delta}\longrightarrow\frac4{1+\gamma^2h(r)}.
+$$
+
+Next let $r\uparrow1$. Since $\gamma^2h(r)\to0$, the scores tend to four. For each selected finite $r,m$, choose a sufficiently small $0<|y|<\gamma$. The source stays faithful, the actual loss stays positive and continuity preserves any prescribed strict score below four. The exact two-phase optimizer realizes this perturbed score. Thus four is sharp in the stated simultaneous-displacement interior. Every experiment in this ordered construction has a faithful reference and finite positive actual loss. $\square$
+
+An additional finite witness uses the original fair phases $m\pm i\sqrt{1-m^2}$ with weights $1/2$ and
+
+$$
+r=\frac{9999}{10001},\quad \gamma=\frac{200}{10001},\quad
+x=\frac{4r}{5},\quad t=\frac{3r}{5},\quad
+v=\frac{100000001}{100000000},\quad
+m=\frac{9/v-v}{8},\quad q=\frac{r(v+9/v)}{10},\quad
+k=-1,\quad y=10^{-8}.
+$$
+
+Here $q^2=m^2x^2+t^2$ exactly and $r^2+y^2<1$. Define
+
+$$
+D_{\rm rad}=r\log\frac{1+r}{1-r}-q\log\frac{1+q}{1-q},\qquad
+E_{\rm rad}^2=\frac{4(1-m^2)x^2}{1-q^2}.
+$$
+
+The same-reference comparison gives
+
+$$
+\Delta\le D_{\rm rad}+\frac{y^2}{2(\gamma^2-y^2)},\qquad
+e_{\rm fair}\ge E_{\rm rad}-(1+m)|y|.
+$$
+
+The first inequality integrates $h(R)\le(1-R^2)^{-1}$ for the source entropy change and retains the nonnegative output entropy change with its subtractive sign. For the second, trace contraction of the physical preparation and Petz maps bounds the residual change by $|y|+m|y|$. At $y=0$, substitution of $c=m$, $v=\pm\sqrt s$ into (1104.2) gives squared branch norm $s\eta^2d^2=E_{\rm rad}^2$, so the fair law attains $E_{\rm rad}$. The exact rational enclosures described below certify $e_{\rm fair}^2/\Delta>399/100$ at this finite, faithful, noncommuting experiment.
+
+**Proposition 1104.4 (Exact tilted complex oblique fixture).** Set
+
+$$
+x=\frac{16}{25},\quad t=\frac35,\quad \gamma=\frac{12}{25},\quad
+m=\frac34,\quad \eta=\frac{16}{25},\quad
+k=-\frac14,\quad y=\frac15.
+$$
+
+The actual source, reference and retained marginals are
+
+$$
+B=\begin{pmatrix}4/5&8/25\\8/25&1/5\end{pmatrix},\qquad
+A=\begin{pmatrix}17/40&-2/25-i/10\\-2/25+i/10&23/40\end{pmatrix},
+$$
+
+$$
+Q=\begin{pmatrix}4/5&6/25\\6/25&1/5\end{pmatrix},\qquad
+P=\begin{pmatrix}17/40&-3/50-3i/40\\-3/50+3i/40&23/40\end{pmatrix}.
+$$
+
+All four are faithful. In particular $\det B=36/625$, $\det Q=64/625$, the source Bloch radius squared is $881/10000$ and the retained source radius squared is $594/10000$. Positive square roots are
+
+$$
+\sqrt B=\frac1{5\sqrt{37}}\begin{pmatrix}26&8\\8&11\end{pmatrix},\qquad
+\sqrt Q=\frac1{5\sqrt{41}}\begin{pmatrix}28&6\\6&13\end{pmatrix}.
+$$
+
+In the orthonormal Bloch directions $((35,0,12)/37,(0,1,0))$, the actual residual vector for $z=c+iv$ is $M(1,c,v)^{\mathsf T}$, where
+
+$$
+M=\begin{pmatrix}-25/16&75/64&-3/16\\1/5&-9/80&-45/64\end{pmatrix}.
+$$
+
+The strictly positive affine support on the whole unit circle is
+
+$$
+\mathcal L(c,v)=\frac{10373-7752c+300v}{80\sqrt{4559}}.
+$$
+
+Indeed $10373^2>7752^2+300^2$, and the following exact identity holds when $c^2+v^2=1$:
+
+$$
+\boxed{\ \mathcal L(c,v)^2-|M(1,c,v)^{\mathsf T}|^2
+ =\frac{225}{256\cdot4559}\,[79(c-3/4)+4v]^2.\ }
+\tag{1104.10}
+$$
+
+Let $R_0=\sqrt{43943}$ and define
+
+$$
+Q_\pm=\frac{12\pm R_0}{25028},\qquad
+z_\pm=(3/4-4Q_\pm)+i79Q_\pm,\qquad
+\pi_+=\frac{R_0-12}{2R_0},\quad
+\pi_-=\frac{R_0+12}{2R_0}.
+$$
+
+Both weights are positive, both phases have modulus one and their original weighted mean is $3/4$. Both lie on the contact line in (1104.10). Therefore the original two-flag experiment attains
+
+$$
+\boxed{\ e_{\max}^2=\mathcal L(3/4,0)^2=\frac{4559}{6400}.\ }
+$$
+
+The actual branch traces are
+
+$$
+\operatorname{Tr}T_z=1-\frac{15}{16}(c-3/4)+\frac3{20}v,\qquad
+\operatorname{Tr}T_{z_\pm}=1+\frac{78}{5}Q_\pm.
+$$
+
+Their original-weighted mean is one, and each differs from one. Thus the returned environmental masses are exactly $\pi_\pm(1+78Q_\pm/5)$. The source and reference environmental masses remain $\pi_\pm$.
+
+The fair law has phases $3/4\pm i\sqrt7/4$ and weights $1/2$. The antipodal law has phases $+1,-1$ and weights $7/8,1/8$. Every phase of these two laws lies strictly off the contact line. Positivity of the affine support and (1104.10) give a strict residual decrease for each law. All three laws have the same actual $P,Q$ and the same true loss
+
+$$
+\Delta=f(\sqrt{881}/100)-f(\sqrt{594}/100)+\log(4/3)
+ +\frac{481h(\sqrt{481}/25)-369h(\sqrt{369}/25)}{2500}.
+\tag{1104.11}
+$$
+
+Each law keeps its own original flag states and recomputed ordinary return. The optimizing chord has the oblique equation $79(c-3/4)+4v=0$. $\square$
+
+**Provenance and exact verification for §1104.** The two-dimensional tilted-plane roof, global supporting quadratic, positive comparison (1104.9), sharp four construction and finite oblique fixture were derived in the research workspace `complex-phase-mps-20261210/petz-nondiagonal`. Its `proof.txt` attributes the equatorial argument, tilted reduction and fixture to an independent local assistant. This append independently audits that proof and reruns its companion `replay.py` with `python3 -B replay.py`. The inherited determinant and circle results retain attribution to XIX §1097. The entropy representation and its zero-loss criterion retain attribution to XVIII Theorem 1078.1. XIX §1085 supplies the previously proved imaginary-only subcase. XIX §§1100–1103 concern the preceding diagonal-source results.
+
+The exact replay passed all checks. SymPy verifies the generic spectral discriminant, eigenvalues, roof, coefficient identity and scalar Bregman identity. It verifies the fixture's positive square roots, actual Petz branches, phase moments, original source and reference marginals, nontrivial branch traces, total returned trace and affine contact certificate. Rational series with explicit positive geometric tails enclose the actual fixture loss and score as
+
+$$
+0.406269295932131628890076671326
+ <\Delta<0.406269295932131628890076671327,
+$$
+
+$$
+1.753378257063755382209522167221
+ <e_{\max}^2/\Delta<1.753378257063755382209522167222.
+$$
+
+Specifically, for $0\le v<1$, the replay uses
+
+$$
+h(\sqrt v)=\sum_{j=0}^{N-1}\frac{v^j}{2j+1}+R_h,\qquad
+0\le R_h\le\frac{v^N}{(2N+1)(1-v)},
+$$
+
+$$
+f(\sqrt v)+\log2=\sum_{j=1}^{N}\frac{v^j}{2j(2j-1)}+R_f,\qquad
+0\le R_f\le\frac{v^{N+1}}{2(N+1)(2N+1)(1-v)}.
+$$
+
+It takes $N=320$ for (1104.11). For a positive logarithm, it reduces its argument to $2^k b$ with $1\le b\le2$, puts $w=(b-1)/(b+1)$ and uses
+
+$$
+\log b=2\sum_{j=0}^{63}\frac{w^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2w^{129}}{129(1-w^2)}.
+$$
+
+The finite $399/100$ witness uses this logarithm enclosure and a lower square-root enclosure obtained by integer square root at scale $10^{40}$. The resulting rational lower bound for $[E_{\rm rad}-(1+m)|y|]^2$ strictly exceeds $399/100$ times the displayed rational upper bound for the actual loss. Decimal values above render certified rational intervals.
+
+The research proof states $x>0$. Extending its quantifier to every faithful reference requires the diagonal and central endpoints and the corresponding zero-loss cases. The fixed-direction formulation of Theorem 1104.1 supplies that repair and keeps the source disk two-dimensional at $B=I/2$. An additional inline exact symbolic audit verifies the general physical residual (1104.2), the branch trace (1104.3), and the central formula $E^2=s(\xi^2U^2+y^2)$. The generic replay declares several symbols nonzero, so the continuous and direct endpoint arguments above provide those cases. The analytic inequalities are proved in this text. The replay checks algebra and explicit rational certificates.
+
+These are repository-derived ordinary mathematical results. Formal Lean acceptance remains unclaimed. An independent third displacement in the real $xz$ plane, arbitrary original coherent environments and the unrestricted ordinary Petz coefficient remain outside the source scope proved here. Two-phase attainment describes an optimizer over original laws at fixed $A,B,m$. A compression channel for a prescribed law requires a separate argument.
+
+## 追加锚（本行以下为增补区）

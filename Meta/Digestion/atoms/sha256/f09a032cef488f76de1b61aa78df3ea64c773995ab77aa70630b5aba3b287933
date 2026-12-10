@@ -1,0 +1,4 @@
+## 1104. Exact tilted-plane ordinary Petz roof at every faithful reference
+
+This section uses natural logarithms, unhalved trace norms and the standard Pauli matrices, with $Y_{01}=-i$. The Theory source is commit `4856f0c93b931641177010912fe0220803a16759`. Its volume XIX has the same manuscript blob as the research pin `926d32abd82c941eaacdda2f3dfffd8849e0b16c`. Sections 1102 and 1103 already belong to the diagonal-source batch, so this append takes the next available section number. The determinant sign and exact circle roof are inherited from XIX §1097. The actual entropy-loss identity is inherited from XVIII Theorem 1078.1. The purely imaginary displacement is the subcase treated in XIX §1085.
+
