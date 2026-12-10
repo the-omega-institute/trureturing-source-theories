@@ -1,0 +1,320 @@
+**Theorem 71.1 (Exact one-read joint critical risk).** The exact joint critical coefficient is
+$$
+ \boxed{\displaystyle
+ \lim_{\epsilon\downarrow0}\epsilon^{-6}\mathcal R_\epsilon
+ =\frac{2R^2}{\alpha^8}\max\!\left\{\frac15,c^2\right\}
+  +\frac{\kappa^2e^{4/\alpha}}{2\alpha^2}.}
+ \tag{71.1}
+$$
+An actual deterministic positive finite age attains this asymptotic
+coefficient. The intrinsic bias branch is active for
+$c<1/\sqrt5$, the separation branch for $c>1/\sqrt5$, and both
+are active at equality. At $c=0$, (71.1) is twice the one-shift
+coefficient. At the base shift $lpha=1$ this agrees with twice the $N=1$ coefficient of §69.
+
+**Proof.** Write
+$$
+ x=e^{-\epsilon t},\quad y=(1-x)/\epsilon,\quad
+ v(x)=(1,x,x^2,x^3),\quad
+ S(x)=H\cap v(x)^\perp.
+$$
+For a polynomial of degree at most three, let $\operatorname{coeff}$
+denote its coefficient vector in increasing powers. Define
+$$
+ C_2(x)=\operatorname{coeff}[(1-X)(x-X)],\qquad
+ C_3(x)=\operatorname{coeff}[(1-X)^2(x-X)].
+$$
+These form a basis of the actual two-dimensional kernel $S(x)$.
+Set $C_j=C_j(1)$. Directly,
+$$
+ \|C_2\|^2=6,\quad \|C_3\|^2=20,\quad
+ \langle C_2,C_3\rangle=10,\qquad
+ e_0=C_3/\sqrt{20},\quad e_1=C_2-C_3/2.
+ \tag{71.2}
+$$
+Thus $e_0,e_1$ are orthonormal and span the limiting kernel.
+The exact beta-moment identities of §70, with the shift parameter
+$\beta$, are
+$$
+ M_k(\beta,\epsilon)=\frac{k!}{\prod_{j=0}^k(\beta+j\epsilon)},\qquad
+ \langle a_\beta,C_2(x)\rangle
+ =\epsilon^2(M_2-yM_1),\qquad
+ \langle a_\beta,C_3(x)\rangle
+ =\epsilon^3(M_3-yM_2).
+ \tag{71.3}
+$$
+These exact identities, rather than a freely chosen limiting information
+row, will determine both branches.
+
+Choose, for all sufficiently small $\epsilon$,
+$$
+ y_\epsilon=\frac2{\alpha+2\epsilon}
+       -\frac{\epsilon+\delta_\epsilon}{\alpha^2},\qquad
+ t_\epsilon=-\epsilon^{-1}\log(1-\epsilon y_\epsilon).
+ \tag{71.4}
+$$
+Then $0<\epsilon y_\epsilon<1$, and
+$t_\epsilon\to2/\alpha$. Let
+$\beta_1=\alpha,\beta_2=\alpha+\delta_\epsilon$ and
+$r_i=P_{S(x)}a_{\beta_i}$. Since $M_2/M_1=2/(\beta+2\epsilon)$,
+(71.3) at (71.4) gives
+$$
+ \epsilon^{-3}\langle a_{\beta_1},C_2(x)\rangle
+ \to(1+c)/\alpha^4,\qquad
+ \epsilon^{-3}\langle a_{\beta_2},C_2(x)\rangle
+ \to(1-c)/\alpha^4,
+$$
+while both scaled $C_3(x)$ pairings tend to $2/\alpha^4$.
+Convergence of the two kernel basis vectors therefore gives
+$$
+ \epsilon^{-3}r_1\to\alpha^{-4}(e_0/\sqrt5+ce_1),\qquad
+ \epsilon^{-3}r_2\to\alpha^{-4}(e_0/\sqrt5-ce_1).
+ \tag{71.5}
+$$
+The squared operator norm of $h\mapsto(r_1\cdot h,r_2\cdot h)$,
+divided by $\epsilon^6$, consequently tends to
+$2\alpha^{-8}\max\{1/5,c^2\}$.
+
+For completeness, use the affine estimator obtained by projecting each
+$P_Ha_{\beta_i}$ onto the centered physical row
+$b=e^{-t}P_Hv(x)$. Its coefficient in the raw read is
+$A_i=\langle P_Ha_{\beta_i},b\rangle/\|b\|^2$.
+Let $B_k=P_H(\binom jk)_{j=0}^3$, $1\leq k\leq3$, and let
+$g_1\in H$ be dual to $B_1$ in this basis:
+$\langle B_k,g_1\rangle=\mathbf1_{k=1}$.
+The exact Newton expansion
+$$
+ P_Ha_\beta=\sum_{k=1}^3(-\epsilon)^k M_k(\beta,\epsilon)B_k
+ \tag{71.6}
+$$
+implies $\langle a_\beta,g_1\rangle=-\epsilon M_1$, and
+$\langle P_Hv(x),g_1\rangle=x-1$.
+Using $\|r_i\|=O(\epsilon^3)$ in the projection identity gives
+$$
+ A_i e^{-t}y=M_1(\beta_i,\epsilon)+O(\epsilon^2),\qquad
+ A_i\to\frac{e^{2/\alpha}}{2\alpha}.
+$$
+Worst-case squared bias and joint variance add exactly for this affine
+estimator. Equations (71.5)–(71.6) prove the upper bound in (71.1).
+
+We prove the lower bound for arbitrary private random ages. It suffices
+to consider policies whose worst-case risk is $O(\epsilon^6)$, since
+the upper bound is finite. If a policy does not read, augment it by an
+age-one read which its estimator ignores. This only provides extra data
+for a lower-bound analyst. Combine all independent private randomness
+into a seed $s$; the augmented age is then a measurable function of
+$s$ alone.
+
+First localize the actual information row. Under the uniform prior on
+$\mathcal W$, reveal the Gaussian error to the analyst. At fixed seed
+and error, §69's affine-section disintegration is the ordinary one-row
+section of a three-dimensional Euclidean ball. Its two-dimensional
+section radius $\rho$ satisfies
+$$
+ \rho^2/R^2\sim\operatorname{Beta}(2,1/2),\qquad
+ \operatorname{tr}\operatorname{Cov}(Q\mid s,Z,\xi)
+ =\frac{\rho^2}{4}\sum_{i=1}^2\|r_i(s)\|^2.
+ \tag{71.7}
+$$
+The radius law is the same for every seed and error. In particular
+$\mathbb E\rho^2=4R^2/5$, so the genie Bayes lower bound yields
+$$
+ \mathbb E_s\sum_i\|r_i(s)\|^2=O(\epsilon^6).
+$$
+Consequently the seed-measurable, hence actual-data-measurable, event
+$$
+ G_\epsilon=\{s:\max_i\|r_i(s)\|\leq\epsilon^{5/2}\}
+ \tag{71.8}
+$$
+has probability $1-O(\epsilon)$. This also exhibits the radius
+localization used in §69: the event
+$\rho\geq R\epsilon^{1/4}$ fails with probability $O(\epsilon)$,
+and on it (71.7) bounds the probability of a bad residual by
+$O(\epsilon^{1/2})$. The radius is used only in the genie argument;
+it is not declared to be observed in the original experiment.
+
+The norms of $C_2(x)$ are uniformly bounded for $0<x<1$.
+The first identity in (71.3) at $\beta=\alpha$, on (71.8), gives
+$$
+ \left|y-\frac2{\alpha+2\epsilon}\right|=O(\epsilon^{1/2}).
+ \tag{71.9}
+$$
+Thus $y\to2/\alpha$ and $t\to2/\alpha$ uniformly on
+$G_\epsilon$, excluding arbitrarily early and late random ages there.
+Moreover
+$P_Hv(x)=(x-1)B_1+O((x-1)^2)$, so
+$$
+ \|P_{S(x)}-P_{S(1)}\|=O(\epsilon)\quad\hbox{on }G_\epsilon,
+ \qquad S(1):=\operatorname{span}\{e_0,e_1\}.
+ \tag{71.10}
+$$
+The notation $S(1)$ here denotes the limiting kernel, not
+$H\cap v(1)^\perp=H$.
+
+We next obtain the sharp between-sign bias from fixed physical priors.
+If $c\leq1/\sqrt5$, take
+$$
+ v=e_0,\qquad L=(Q_1+Q_2)/\sqrt2;
+$$
+if $c\geq1/\sqrt5$, take
+$$
+ v=e_1,\qquad L=(Q_1-Q_2)/\sqrt2.
+$$
+Either choice is valid at the tie. Write $v_s=P_{S(x(s))}v$.
+In the first case $v_s-C_3(x)/\sqrt{20}=O(\epsilon)$ in the actual
+kernel. Its pairing with each target is $O(\epsilon^{7/2})$ by
+(71.8). Equations (71.3) and (71.9) imply
+$\epsilon^{-3}L(v_s)\to\sqrt2/(\sqrt5\alpha^4)$ uniformly on
+$G_\epsilon$. Here and below $L$ on a perturbation means its
+linear part.
+
+In the second case
+$v_s-[C_2(x)-C_3(x)/2]=O(\epsilon)$ in that same kernel.
+For $K(\beta)=M_2(\beta,\epsilon)-yM_1(\beta,\epsilon)$,
+$$
+ \partial_\beta K\to-2/\alpha^4
+$$
+uniformly for $s\in G_\epsilon$ and
+$\beta\in[\alpha,\alpha+\delta_\epsilon]$.
+Thus the difference of the two $C_2(x)$ pairings, divided by
+$\epsilon^3$, tends to $2c/\alpha^4$; the corresponding
+$C_3(x)$ difference tends to zero. The same kernel error estimate
+gives, in either branch,
+$$
+ \epsilon^{-3}L(v_s)\to d,
+ \qquad d=\frac{\sqrt2}{\alpha^4}\max\{1/\sqrt5,c\}>0,
+ \tag{71.11}
+$$
+uniformly on $G_\epsilon$.
+
+Put $h=R/(1+\log(1/\epsilon))$ and $a=R-h$.
+On the three-dimensional space $H$, choose the normalized smooth
+radial density
+$$
+ f(u)=C\exp[-1/(1-\|u\|^2)]\mathbf1_{\{\|u\|<1\}},
+ \qquad f_h(u)=h^{-3}f(u/h).
+$$
+Let $\pi_\pm$ have densities $f_h(w-w_*\mp av)$.
+They are supported in $\mathcal W$, fixed before the seed and noise,
+and have finite directional Fisher information bounded by
+$C h^{-2}\|d'\|^2$ in every direction $d'\in H$.
+Their densities relative to the uniform ball are
+$O((R/h)^3)$. In fact (71.8) holds with the same probability under
+either prior because it depends only on the independent seed.
+
+Use the exact translation
+$$
+ T_s(w)=w-2av_s.
+ \tag{71.12}
+$$
+At fixed seed it preserves Lebesgue measure and the physical mean
+$F_w(t(s))$. Coupling the same Gaussian error therefore preserves
+exactly the full actual data, including the seed; no approximate
+likelihood comparison and no noise revelation is involved. In plus-prior
+coordinates $w=w_*+av+u$, the minus-prior coordinate of $T_s(w)$
+is $u+2a(v-v_s)$. On $G_\epsilon$ this displacement is
+$O(\epsilon)$. Integrating the minimum
+$$
+ \mathbf1_{G_\epsilon}(s)
+ \min\{f_h(u),f_h(u+2a(v-v_s))\}
+ \tag{71.13}
+$$
+against $du$, the seed law, and the common noise law defines a
+subcoupling $\lambda$ of the two actual experiments.
+Since $\|\nabla f_h\|_1=O(h^{-1})$, its mass is
+$m_\epsilon=1-O(\epsilon)-O(\epsilon/h)=1-o(1)$.
+Both coupled inputs remain in their respective physical supports.
+Its pushforward $\ell$ to the common data is dominated by each
+sign's data law $\nu_\pm$, and the target separation is exactly
+$2aL(v_s)$, with fixed positive sign on $G_\epsilon$.
+
+Here is the conditional-mean step needed to retain the sharp constant.
+Let $\mu_\pm(Y)=\mathbb E_\pm[L(w)\mid Y]$.
+The given estimator's $O(\epsilon^6)$ risk implies
+$\mathbb E_\pm|L(w)-\mu_\pm(Y)|^2=O(\epsilon^6)$.
+The integral of this residual under the full sign law is zero.
+The complement of either marginal of $\lambda$ has mass
+$1-m_\epsilon=o(1)$; Cauchy–Schwarz therefore bounds the residual
+integral under that marginal by $o(\epsilon^3)$.
+Using (71.11)–(71.13),
+$$
+ \int(\mu_+-\mu_-)\,d\ell
+ =\int[L(w)-L(T_s(w))]\,d\lambda+o(\epsilon^3)
+ =2R\epsilon^3(d+o(1)).
+ \tag{71.14}
+$$
+For the equal mixture of $\pi_+,\pi_-$, write densities
+$p_\pm=d\nu_\pm/d\nu$ and $l=d\ell/d\nu$ relative to any
+common dominating measure. Since $l\leq\min(p_+,p_-)$,
+$$
+ \frac{p_+p_-}{2(p_++p_-)}\geq\frac l4.
+$$
+The between-sign contribution to the vector posterior covariance trace
+is therefore at least
+$$
+ \frac14\int(\mu_+-\mu_-)^2\,d\ell
+ \geq\frac1{4m_\epsilon}
+       \left[\int(\mu_+-\mu_-)\,d\ell\right]^2
+ =R^2d^2\epsilon^6+o(\epsilon^6).
+ \tag{71.15}
+$$
+This proves the larger of the two bias branches, with equality of their
+values at the tie, against arbitrary private random selection of age.
+
+Finally retain the within-sign noise, rather than replacing it by the
+between-sign obstruction. Suppose first $\kappa>0$, so
+$\sigma_\epsilon>0$ eventually. Apply the directional score argument
+of §69 separately to the two fixed smooth priors, in direction
+$d_1=\epsilon^{-1}g_1$ from (71.6). The target derivative is exactly
+$$
+ a_{\beta_i}\cdot d_1=-M_1(\beta_i,\epsilon)\to-\alpha^{-2},
+$$
+and the raw physical mean derivative is exactly
+$$
+ D_{d_1}F_w(t)=e^{-t}(x-1)/\epsilon=-e^{-t}y,
+ \qquad |D_{d_1}F_w(t)|\leq te^{-t}\leq e^{-1}.
+ \tag{71.16}
+$$
+Uniform age localization on $G_\epsilon$, its seed probability tending
+to one, and this global bound give, under either sign,
+$$
+ \mathbb E_s(D_{d_1}F)^2\to
+ J:=4\alpha^{-2}e^{-4/\alpha}.
+$$
+Let $I_\pm(d_1)$ be the prior directional Fisher information.
+It is $O(h^{-2}\epsilon^{-2})$, hence
+$\sigma_\epsilon^2 I_\pm(d_1)=o(1)$.
+Integration by parts has no boundary term for the displayed smooth
+compactly supported densities. The joint prior–likelihood directional
+score has second moment
+$I_\pm(d_1)+\sigma_\epsilon^{-2}\mathbb E_s(D_{d_1}F)^2$;
+the cross term vanishes by the conditional Gaussian score identity.
+Cauchy–Schwarz, applied to the posterior mean estimator, gives for each
+coordinate and sign
+$$
+ \mathbb E_\pm\operatorname{Var}(Q_i\mid Y,\pm)
+ \geq\frac{M_1(\beta_i,\epsilon)^2}
+ {I_\pm(d_1)+\sigma_\epsilon^{-2}\mathbb E_s(D_{d_1}F)^2}
+ =\sigma_\epsilon^2
+   \left(\frac{e^{4/\alpha}}{4\alpha^2}+o(1)\right).
+ \tag{71.17}
+$$
+The same direction can be used for both coordinates: the loss is the
+trace, so the two scalar inequalities add without assuming independent
+target errors. The conditional covariance identity for the mixture is
+exactly the sum of its within-sign covariance and between-sign
+covariance. Adding (71.17) over coordinates and averaging over signs
+therefore adds
+$\sigma_\epsilon^2(e^{4/\alpha}/(2\alpha^2)+o(1))$ to (71.15).
+For $\kappa=0$, nonnegativity of within-sign covariance suffices;
+(71.7)–(71.15) also apply if noise is identically zero or vanishes on a
+subsequence. This proves the lower bound in (71.1).
+
+The attaining design (71.4) is physical and has positive finite age for
+every sufficiently small $\epsilon$; arbitrary admissible ages may be
+used for the irrelevant remaining values. Thus neither a formal limiting
+row nor a random-age relaxation is needed for attainment. The proof uses
+§70's exact shifted beta moments and §69's one-target Radau residual, and §69's
+physical Gaussian experiment, section-radius localization, common-data
+endpoint transport, and directional within-sign information bound. ∎
+
