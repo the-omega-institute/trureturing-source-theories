@@ -1,0 +1,35 @@
+**Proposition 1112.1 (Independent finite constants).** At (1109.3), direct spectral-log evaluation of the two relative entropies, independently of the supplied replay's entropy-power series, gives (1109.4). Independent overlap enclosures also give
+
+$$
+\begin{aligned}
+2.651319330197743866
+&<-N\log a_H(1/2000)<2.651319330197743867,\\
+1.243540717565564817
+&<-2N\log f_L(1/2000)<1.243540717565564818.
+\end{aligned}
+\tag{1112.2}
+$$
+
+*Proof.* For $C=(I+c\cdot\boldsymbol\sigma)/2$, let $r_c=|c|<1$ and $\lambda_\pm=(1\pm r_c)/2$. The exact spectral formulas are
+
+$$
+\begin{aligned}
+\operatorname{Tr}C\log C&=\lambda_+\log\lambda_++\lambda_-\log\lambda_-,\\
+\operatorname{Tr}A\log C
+&=\frac{\log\lambda_++\log\lambda_-}{2}
++\frac{a\cdot c}{2r_c}(\log\lambda_+-\log\lambda_-),
+\end{aligned}
+\tag{1112.3}
+$$
+
+where $a$ is the Bloch vector of $A$. Evaluate $D(A_h\Vert B)$ and $D(P_h\Vert Q)$ separately from these formulas and subtract. Every radius is enclosed with integer square roots. For a positive rational argument, reduce its logarithm using powers of two to an argument $y\in[1,2]$, and use
+
+$$
+\log y=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+\varepsilon_n,
+\quad z=\frac{y-1}{y+1},\quad
+0\le\varepsilon_n\le\frac{2z^{2n+1}}{(2n+1)(1-z^2)}.
+\tag{1112.4}
+$$
+
+Negative logarithms are obtained by reciprocal arguments. Monotonicity extends the bounds to rational intervals. Applying this also to the overlaps in (1110.3) gives (1112.2). Their first lower endpoint exceeds $64/25$ and their second upper endpoint is below $32/25$. These constants and the uniform proof independently imply the finite risk gap. No large tensor powers or floating-point exponentiation enter the certificates. $\square$
+

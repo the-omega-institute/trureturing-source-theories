@@ -1,0 +1,18 @@
+## 1112. Independent finite loss and exactly prescribed total loss
+
+The direct-sum identity and the common retained pair give the same true loss in both experiments:
+
+$$
+\begin{aligned}
+\Delta(h)
+&=D(\rho_{k,h}\Vert\sigma_k)-D(P_h\Vert Q)\\
+&=D(A_h\Vert B)-D(P_h\Vert Q)\\
+&=F_m(b+hd)-F_m(b)-h\nabla F_m(b)\cdot d,\\
+F_m(a)&=f_0(|a|)-f_0(|Ma|),\\
+f_0(r)&=\tfrac12\bigl[(1+r)\log((1+r)/2)+(1-r)\log((1-r)/2)\bigr].
+\end{aligned}
+\tag{1112.1}
+$$
+
+This is the actual entropy Bregman identity of XVIII Theorem 1078.1 and XIX §1107. It is not the scalar radial support surrogate ruled out in §1107. Relative entropy is additive and the ordinary Petz map tensorizes, so the actual $N$-copy loss is $N\Delta(h)$ and the actual returned state is $Y_{k,h}^{\otimes N}$.
+

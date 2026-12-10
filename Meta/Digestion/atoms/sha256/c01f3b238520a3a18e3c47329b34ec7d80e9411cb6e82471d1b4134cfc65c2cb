@@ -1,0 +1,38 @@
+## 1113. Collective bounds for the inherited faithful score above five
+
+This section transfers an existing finite fixture to testing bounds. The strict score above five and its full-Bloch physical verification belong to XIX §1107 and the supplied antecedent `petz-full-bloch/proof.txt`; they are not new high-score discoveries of this volume.
+
+Keep the two original fair phases $(3\pm4i)/5$, each of weight $1/2$, and
+
+$$
+\begin{gathered}
+\beta=625/62499,\quad \varepsilon=10^{-8},\quad m=3/5,\\
+A=\begin{pmatrix}9/10&-1/275+i10^{-8}\\-1/275-i10^{-8}&1/10\end{pmatrix},\qquad
+B=\frac1{1+\beta^2+\varepsilon^2}
+\begin{pmatrix}\varepsilon^2&\beta\varepsilon\\\beta\varepsilon&1+\beta^2\end{pmatrix}.
+\end{gathered}
+\tag{1113.1}
+$$
+
+The original source/return pair, with its actual unequal returned masses, has
+
+$$
+\begin{aligned}
+0.999936129631458281&<a<0.999936129631458282,\\
+0.999948903660346299&<f<0.999948903660346300.
+\end{aligned}
+\tag{1113.2}
+$$
+
+Thus Lemma 1110.1 proves its actual all-copy bounds
+
+$$
+\frac{1-\sqrt{1-f^{2N}}}{2}\le R_N\le\frac{a^N}{2}
+\qquad\text{for every integer }N\ge1.
+\tag{1113.3}
+$$
+
+For interval-only use, replace $f$ on the left by the lower rational endpoint in (1113.2) and $a$ on the right by the upper endpoint. Equation (1110.3) proves the enclosures with the subnormalized returned $T$ and the original fair weights. The antecedent replay is rerun read-only, retains its own source attribution, and certifies $e_{\rm fair}^2/\Delta>101/20$ at this faithful finite reference. Its actual returned masses are about $0.499999999952000768$ and $0.500000000047999232$.
+
+This fixture is distinct from the matched-residual pair of §1109. Neither (1113.3) nor (1109.2) says that $e^2/\Delta$ determines a testing exponent. In particular no critical matched-residual score above five is asserted.
+

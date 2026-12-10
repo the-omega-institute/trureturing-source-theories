@@ -1,0 +1,140 @@
+**Proposition 1111.1 (Certified uniform local bounds).** For the fixed faithful data and laws of §1109, the full-state overlaps satisfy, for every $0<h\le1/2000$,
+
+$$
+a_H(h)\le1-\frac2{25}h^2,\qquad
+f_L(h)\ge1-\frac{199}{10000}h^2,\qquad
+-2\log f_L(h)<\frac1{25}h^2.
+\tag{1111.1}
+$$
+
+*Proof.* Let $\lambda_1,\lambda_2$ be the eigenvalues of $B$, and express $R_z$ in a $B$ eigenbasis. Its local coefficients are
+
+$$
+c_z=\frac12\sum_{i,j}\frac{|(R_z)_{ij}|^2}
+{(\sqrt{\lambda_i}+\sqrt{\lambda_j})^2},\qquad
+b_z=\frac14\sum_{i,j}\frac{|(R_z)_{ij}|^2}{\lambda_i+\lambda_j}.
+\tag{1111.2}
+$$
+
+The square-root derivative, obtained by solving the Sylvester equation, gives the first coefficient; expansion of (1110.3) gives the second. Each branch overlap has constant term one and linear coefficient $\operatorname{Tr}W_z/2$. That coefficient cancels exactly after averaging with the original law. Thus
+
+$$
+a_k(h)=1-c_kh^2+h^3r_{a,k}(h),\qquad
+f_k(h)=1-b_kh^2+h^3r_{f,k}(h),
+\quad c_k=\sum_iw_{k,i}c_{z_i},\quad b_k=\sum_iw_{k,i}b_{z_i}.
+\tag{1111.3}
+$$
+
+These formulas include trace-changing tangents. For rational evaluation write $R_z=(\alpha I+v\cdot\boldsymbol\sigma)/2$, $r^2=b\cdot b$ and $\beta=b\cdot v$. Then
+
+$$
+\begin{gathered}
+o_z=\frac{v\cdot v-\beta^2/r^2}{4},\qquad
+d_z^{\rm met}=\frac{\alpha^2+\beta^2/r^2-2\alpha\beta}{8\gamma^2},\\
+c_z=d_z^{\rm met}+\frac{o_z}{1+\gamma},\qquad
+b_z=d_z^{\rm met}+\frac{o_z}{2}.
+\end{gathered}
+\tag{1111.4}
+$$
+
+All these branch coefficients are rational. Positive-root intervals for the weights certify
+
+$$
+\begin{aligned}
+0.082511183856573260&<c_H<0.082511183856573261,\\
+0.019359084250314525&<b_L<0.019359084250314526,\\
+c_H-2b_L&>1/25.
+\end{aligned}
+\tag{1111.5}
+$$
+
+Here are explicit uniform remainder certificates, rather than merely pointwise Taylor expansions:
+
+$$
+-\frac32\le r_{a,H}(h)\le\frac1{10},\qquad
+-\frac{11}{50}\le r_{f,L}(h)\le-\frac7{100},
+\qquad 0\le h\le\frac1{2000}.
+\tag{1111.6}
+$$
+
+They are obtained entirely with rational interval arithmetic as follows. Represent every scalar expression by
+
+$$
+x(h)=x_0+x_1h+x_2h^2+h^3r_x(h),\qquad r_x(h)\in I_x,
+\tag{1111.7}
+$$
+
+with exact rational coefficients and a rational interval $I_x$. The determinant and trace polynomials in (1110.3) have degree at most two, so their initial remainder is zero. Addition is componentwise. Multiplication uses full polynomial convolution, folding terms of degree at least three into the remainder interval with $h\in[0,1/2000]$.
+
+For inversion set $p_x(h)=x_0^{-1}-x_1x_0^{-2}h+(x_1^2x_0^{-3}-x_2x_0^{-2})h^2$. If $x(h)p_x(h)=1+h^3u(h)$, the reciprocal remainder is $-u(h)/x(h)$. Every needed denominator is bounded strictly away from zero.
+
+For square roots, the constant $x_0$ is a positive rational square. Set
+
+$$
+y_0=\sqrt{x_0},\quad y_1=\frac{x_1}{2y_0},\quad
+y_2=\frac{x_2-y_1^2}{2y_0},\quad p_y(h)=y_0+y_1h+y_2h^2.
+$$
+
+The exact residual identity is
+
+$$
+\sqrt{x(h)}-p_y(h)
+=h^3\frac{r_x(h)-2y_1y_2-hy_2^2}{\sqrt{x(h)}+p_y(h)}.
+\tag{1111.8}
+$$
+
+Integer-square-root brackets enclose the remaining positive square root in the denominator. Applying these rules to each branch's two expressions (1110.3), then taking the positive-weight average, proves (1111.6). The aggregate constant and linear coefficients are imposed by their exact identities before enclosing the remainder. Independent interval errors in the weights are never treated as a nonzero linear term.
+
+For clarity, the sharper rational interval computations give
+
+$$
+\begin{aligned}
+-1.454152855213&<r_{a,H}(h)<0.087796078050,\\
+-0.211984263051&<r_{f,L}(h)<-0.071820263178.
+\end{aligned}
+$$
+
+Equations (1111.3), (1111.5) and (1111.6) give
+
+$$
+\begin{aligned}
+\frac{1-a_H(h)}{h^2}
+&\ge c_H-\frac{h}{10}>\frac2{25},\\
+\frac{1-f_L(h)}{h^2}
+&\le b_L+\frac{11h}{50}<\frac{199}{10000}.
+\end{aligned}
+$$
+
+Finally $-\log(1-u)\le u/(1-u)$ for $0\le u<1$, and
+
+$$
+\frac{2(199/10000)}{1-(199/10000)(1/2000)^2}<\frac1{25}.
+$$
+
+This proves all of (1111.1). $\square$
+
+To prove the uniform risk gap (1109.2), write $t=Nh^2$. When $127/4\le t\le129/4$, Lemma 1110.1 gives
+
+$$
+R_{H,N}\le\tfrac12e^{-2t/25}
+\le\tfrac12e^{-127/50}<\frac{200}{5041}<\frac1{25}.
+$$
+
+Indeed $e^{127/100}>71/20$. Also $f_L(h)^{2N}>e^{-t/25}\ge e^{-129/100}>4/15$, since $e^{129/100}<15/4$. Consequently
+
+$$
+R_{L,N}>\frac{1-\sqrt{11/15}}2>\frac7{100};
+$$
+
+the last inequality is equivalent to $4/15>4(7/100)(93/100)$. The exponential brackets follow from the positive series for $e^x$ through degree $28$, with tail at most $x^{29}/[29!(1-x/30)]$.
+
+Moreover $R_{L,N}\ge f_L^{2N}/4$, since $1-\sqrt{1-u}\ge u/2$. Thus for every $N\ge1$ in the stated $h$ interval,
+
+$$
+\frac{R_{H,N}}{R_{L,N}}
+\le2\left(\frac{a_H}{f_L^2}\right)^N
+\le2e^{-Nh^2/25}.
+$$
+
+In particular this ratio tends to zero whenever $h_N\to0$ and $Nh_N^2\to\infty$.
+
