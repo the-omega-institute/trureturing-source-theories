@@ -1,0 +1,27 @@
+**Theorem 481.1 (A full original deficit bound on a rank-opening box).** At actual root odds $(r,R)=(2,16)$, normalize the roots so that
+$$
+ a=1,\qquad 0\le b\le1/4,\qquad 0\le d\le1/4,\qquad d\le c\le1 .
+\tag{481.1}
+$$
+For all physical $U,P,Q$ of (479.4), put $w=P_{00}$ and $v=Q_{00}$. The original deficit satisfies
+$$
+ \Delta(M)\ge \frac{wv+(1-w)(1-v)}{32}.
+\tag{481.2}
+$$
+For a common positive scaling of the four roots, multiply the right side by the cube of the scale. This gives one region containing two zero roots, independently opening roots, and four distinct positive roots.
+
+**Proof.** On (481.1), the two opposite endpoint deficits satisfy
+$$
+ D_{00}(t)>1,\qquad D_{11}(t)>\frac1{16},\qquad 0\le t=|U_{00}|^2\le1 .
+\tag{481.3}
+$$
+The exact certificate below proves these inequalities. The other two endpoints are nonnegative by the physical last-classical theorem in §472. For $0\le b,d\le1/4$ and $d\le c\le1$,
+$$
+ (1-b)(c-d)(1+b+c+d)\le c(1+c)\le2.
+$$
+Indeed decreasing $b$ to zero and then decreasing $d$ to zero can only increase that product. Thus $k$ from (479.6) is at most $18/241$, using $t(1-t)\le1/4$ and $\kappa(16)=36/241$. Subtract $1/32$ from the two opposite endpoints in (479.5). Their remaining diagonal factors exceed $31/32$ and $1/32$, and
+$$
+ \frac{31}{32^2}-\left(\frac{18}{241}\right)^2>0 .
+$$
+The associated two-by-two matrix with off-diagonal entry $-k$ is positive definite. Evaluate it at $(\sqrt{wv},\sqrt{(1-w)(1-v)})$. This pays the adverse phase term while leaving the subtracted amount and both nonnegative other endpoint terms, proving (481.2).
+
