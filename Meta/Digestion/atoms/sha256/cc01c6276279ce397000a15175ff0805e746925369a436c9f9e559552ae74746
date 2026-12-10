@@ -1,0 +1,65 @@
+### 206.2. The actual cocycle, fixtures, attribution and remaining problem
+
+For completeness, the unrestricted-toll square-row update has a new plus
+floor. In local active/parked coordinates write
+$z=\min(x+t,1,y+t-r)$, $\alpha=(-z)_+$,
+$u=\min(x,y-r)$ and $\beta=(1-t-u)_+$. The native output is
+$(s+g)\mathbf1+(0,x',y')$, with
+
+$$
+\begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
++&-t/3-\alpha&\max(z,0)&\min(1,y+\alpha)\\
+-&(1-t)/3-\beta&\max(u-(1-t),0)&\min(1,y+\beta).
+\end{array}
+\tag{206.16}
+$$
+
+First taking the three critical column minima and then the three return
+minima proves this formula. Extending §203's old plus gain $-t/3$ to
+$z<0$ would be incorrect. The preparation alphabet itself is unchanged:
+from $L$, balanced $X$ and $Y$ preparation pairs, padded by $U_I R$, still
+reach at physical time $1+4k$ the $(k+1)^2$ phases
+
+$$
+(-1-20k)\mathbf1+c(\{a\theta_X\},\{b\theta_Y\}),\quad
+0\le a,b\le k,\qquad
+c(x,y)=(-(x+y),2x-y,2y-x)/3.
+$$
+
+Their projective closure is the full square by irrationality of each angle,
+as in §203. The exact high-toll weighted quotient computes whole-word
+minimum scores after dominated preparations are eliminated; it does not
+identify the eleven-edge physical reachable rows with one register.
+
+For exact fixtures set $a=\sqrt2/2$, $b=1/2+\sqrt2/5$. With
+$r_X=1+a+1/5$, $r_Y=1+b+2/5$ one gets
+$v_c=V=-\sqrt2/12-1/10$. With $r_X=3+2a/3$,
+$r_Y=3+2b/3+1/10$ both values equal $-1$. With
+$r_X=3+2a/3+1/10$, $r_Y=3+2b/3+1/5$ one gets
+$v_c=-21/20$ while $V=-1$.
+
+The [exact author proof](../../../replay/q61-206/proof.txt),
+[standalone exact replay](../../../replay/q61-206/replay.py) and
+[provenance](../../../replay/q61-206/provenance.json) retain the author's
+sealed bytes. Run `python3 -B replay.py` and `python3 -B independent_check.py`
+with assertions enabled and Python 3; only the standard library is needed.
+The author output reproduced byte for byte after the author's live CLI
+exited. Its affine certificates cover the whole unbounded high-toll domain;
+the independent replay expands the physical matrices separately and checks
+all starts, compulsory returns, actual whole responses and finite horizons.
+Bounded enumeration supplements the universal proofs above.
+
+The base volume and continuations own the full-row min-plus comparison,
+scalar reset and transport framework. Sections 200 and 203 supply the
+return-square lemma, almost-additivity and reachable preparation grid;
+§§203–205 supply the earlier raw-column and pure-axis cones. The new
+results are the exact all-toll preparation elimination, loop reduction,
+sharp boundary, whole-walk sign/switch certificate and matching unbounded
+high-toll optimization, including its physical finite-state quotient.
+No exhaustive external novelty claim is made. Profitable mixing or universal
+no-mixing in $0<r_i<\theta_i$, arbitrary remaining critical quadruples,
+general Question 6.1 and Question 6.2 remain open here. This is ordinary
+mathematics and executable exact arithmetic; no Lean/kernel or frozen
+acceptance is asserted.
+

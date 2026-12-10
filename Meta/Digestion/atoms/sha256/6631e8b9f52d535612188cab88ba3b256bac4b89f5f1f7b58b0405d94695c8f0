@@ -1,0 +1,67 @@
+**Theorem 206.4 (Exactly solved unbounded-toll region and physical finite horizons).**
+If $r_i\ge1+\theta_i$ on both axes and $\rho=\max_i\rho_i$, then
+
+$$
+A_k=k\rho-1\quad(k\ge1),\qquad
+v_c=\rho/2,\qquad V=\max(-1,\rho/2)\in K.
+\tag{206.10}
+$$
+
+A five-state weighted graph computes every free-terminal finite-horizon
+score from free Bob start exactly. Finitely many exact initial transients
+extend it to every prescribed start. For free Bob start and Alice $A$, put
+$H_0=0$; for $n\ge1$ its exact original optimum is
+
+$$
+H_n=-n+\max\left(0,\lfloor n/2\rfloor(\rho+2)-1,
+                       \lceil n/2\rceil(\rho+2)-2\right).
+\tag{206.11}
+$$
+
+For Alice $B$ the horizon-$n$ optimum is $H_{n-1}$, $n\ge1$.
+
+**Proof.** Lemma 206.3 bounds every critical word by $k\rho-1$. For a
+maximizing axis write $r=1+t+z$. Its plus edge and return satisfy, in local
+indices,
+
+$$
+(0,0,1)\xrightarrow{M_+}(-t/3,-t/3-z,1-t/3)
+\xrightarrow{R}(0,0,1)+\rho\mathbf1.
+\tag{206.12}
+$$
+
+From zero the first pair gives $(0,0,1)+(\rho-1)\mathbf1$. Thus the
+all-plus word attains $k\rho-1$ for every $k$; (206.7) proves (206.10).
+This is a matching lower proof for the entire unbounded regime, rather
+than an upper certificate or a sampled cycle.
+
+For exact duration-one states use $A_0,A_X,A_Y,B_X,B_Y$, initialized at
+$A_0$. From each $A_h$, $L$ has weight $-1$ to $A_0$. Axis-$i$ plus/minus
+edges lead to $B_i$ with weights $\rho_i-1+\mathbf1_{h=i}$ and that
+quantity minus $2/3$, taking the indicator to be zero at $h=0$.
+$R:B_i\to A_i$ has weight zero. All five states are allowed terminals.
+Equation (206.9) proves the pair transitions. An unmatched last critical
+edge has the same terminal score as its completed pair, because $R$
+preserves the minimum of every row. Although its raw intermediate row
+may depend on $h$ and the sign, its only continuation is $R$, whose output
+phase is $C_i$ and whose minimum gain is zero. This proves the exact
+weighted quotient, including odd horizons. For a prescribed Bob start,
+keep the first critical edge and its return literally: this gives a known
+square row, and the next critical pair obeys (206.9). Any $L$ immediately
+enters $A_0$. These give finitely many initial states and exact field
+weights. An initial $R$ handles Alice start $B$.
+
+For (206.11), a word containing $k\ge1$ critical edges and $b$ loops has
+score at most $k\rho-b-1$, using the exact reset at each loop and the fact
+that a final unmatched edge has the completed pair's minimum. All loops
+before one all-plus block on the best axis attain equality. An $A$-ending
+word has $n=2k+b$; a $B$-ending word has $n=2k+b-1$. Maximize the two
+linear expressions at their largest feasible $k$ when $\rho+2\ge0$;
+when $\rho+2<0$, all critical candidates lose to $L^n$. This is precisely
+(206.11). The initial $R$ from $B$ gives the zero row at cost zero for free
+Bob start. Lemma 206.1 preserves these optima in the eleven-edge game.
+The rate-attaining infinite physical words are $L^\infty$ if
+$\rho/2\le-1$, and $L(i_+R)^\infty$ from $A$ or $RL(i_+R)^\infty$ from
+$B$ if $\rho/2\ge-1$. Nonexpansiveness and the actual reset transfer the
+lower bound to every Bob start; partial periods have bounded cost. $\square$
+

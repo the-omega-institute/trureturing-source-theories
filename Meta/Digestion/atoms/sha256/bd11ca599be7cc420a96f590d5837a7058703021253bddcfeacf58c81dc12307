@@ -1,0 +1,31 @@
+**Lemma 206.1 (Same-horizon elimination of every charged preparation).**
+The optimized eleven-edge and six-edge scores agree at every finite
+physical horizon, for every independently prescribed/free pair of starts,
+with both terminals free. More generally the same replacement proof works
+at a common preparation fee
+
+$$
+T\ge T_*:=3+\max(1-\theta_X,1-\theta_Y)/3.
+\tag{206.4}
+$$
+
+This is the exact necessary and sufficient fee for simultaneous entrywise
+replacement of all preparation-return pairs by $LL$, not a claim about
+necessity for other global preservation arguments.
+
+**Proof.** The maximum entries of an uncharged preparation followed by its
+physical $R$ are $1-t/3$ for plus, $1+(1-t)/3$ for minus, and $1$ for
+$U_I$. Literal min-plus multiplication gives these maxima and $R\otimes R=R$.
+The minus pair's $(0,\mathrm{parked})$ entry is $1+(1-t)/3$. Since
+$L\otimes L$ is the constant matrix $-2$, (206.4) is necessary and sufficient
+for all these entrywise comparisons. The maximum uncharged single-edge
+entries are respectively $1+2t/3$, $1+(1-t)/3$ and $1$. Their sufficient
+fees for replacement by $L$ are at most $8/3<T_*$. Thus a last unmatched
+preparation can also be replaced. Complete pair replacements retain duration
+two and endpoints $A,A$; the final single replacement retains duration one
+and changes only the free Alice terminal. Entrywise order propagates through
+every prefix/suffix, including singular starts. Each original word is
+dominated by a core word of exactly the same horizon and initial vertices.
+The reverse word-set inclusion proves equality. The fee remains $10$ below.
+$\square$
+

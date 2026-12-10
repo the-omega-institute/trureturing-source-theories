@@ -4096,3 +4096,386 @@ outside the proved regimes, profitable mixing there, general K membership
 in Q6.1 and Question 6.2 remain unresolved.
 
 ## 追加锚（本行以下为增补区）
+
+## 206. Sharp all-toll preservation and exact high-toll optimization on the actual unequal-axis game
+
+This append uses the fixed antecedent Theory revision
+`63a3e9fc7fc0e0445a585a5aa36f9329e873ff51`, including §§200 and 203–205.
+It retains the literal eleven-edge preparation game and its six-edge core.
+The restriction $r_i<\theta_i$ is now removed. The all-toll preservation
+boundary, whole offline response and exact high-toll reduction below are
+additional results; they do not settle arbitrary critical optimization or
+small-toll mixing.
+
+Meyerovitch and Young, *Rationality and computability of the covering radius
+for sofic shifts*, [arXiv:2603.21449v1, §4](https://arxiv.org/html/2603.21449v1#S4),
+define the finite game by Alice's whole walk followed by Bob's whole response.
+We use their displayed formula preceding (6), with Bob in $G$ and Alice in
+$H$, rather than the adjacent prose's $H/H$ typo. Their
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for finite-time exact output and membership in $K=\mathbb Q(\sqrt2)$
+for arbitrary primitive graphs. Both requests remain open in this append.
+Fresh independent downloads of the abstract and v1 HTML on 11 December 2026
+Singapore time matched the author's captured bytes; the abstract listed
+only v1, submitted 22 March 2026 at 23:37:47 UTC.
+
+### 206.1. Literal parameters, physical time and starts
+
+Take unequal irrational $\theta_X,\theta_Y\in K\cap(0,1)$ and arbitrary
+finite $r_X,r_Y\in K$, $r_i>0$. The comparisons below also hold for real
+parameters in these ranges. For local indices $(0,\mathrm{active},\mathrm{parked})$
+and $d=t$ or $t-1$, set
+
+$$
+C(d)=\begin{pmatrix}0&\min(1,1-d)&1\\
+-\max(0,-d)&0&1\\0&-r&0\end{pmatrix},\qquad
+M_X(d)_{ij}=C(d)_{ij}+(-d,2d,-d)_j/3.
+\tag{206.1}
+$$
+
+For $X$ use $t=\theta_X,r=r_X$; for $Y$ use its own parameters and exchange
+indices $1,2$ in both rows and columns. Retain
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Alice's four critical edges $X_\pm,Y_\pm$ go $A\to B$, her compulsory
+return $R$ goes $B\to A$, and $L$ goes $A\to A$. Bob has all nine directed
+edges on $0,1,2$. The eleven-edge game adds the four preparations obtained
+by replacing $-r$ in (206.1) by $1$ and subtracting $10$ from every entry,
+and $U_I=R-10:A\to B$. Every edge has duration one. Alice's two adjacency
+matrices are $\begin{pmatrix}1&4\\1&0\end{pmatrix}$ and
+$\begin{pmatrix}1&9\\1&0\end{pmatrix}$; their squares are positive, as is
+Bob's adjacency. These are actual primitive graph instances with all original
+labels, rather than an added dominated component.
+
+For an incoming conditional Bob row $S$ define
+
+$$
+F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad W(w;S)=\min_j F_w(S)_j.
+\tag{206.2}
+$$
+
+Initialize $S=0$ for free Bob start, or $S_h=0,S_i=+\infty$ for $i\ne h$
+for prescribed start $h$. Alice's start may independently be prescribed or
+free. Both terminal vertices are free throughout. Splitting a whole Bob
+walk at its last physical edge proves (206.2); no intermediate minimum
+restarts Bob. The maps preserve order, commute with scalar shifts and are
+nonexpansive in the sup norm on finite rows. Every return gives
+
+$$
+F_R(T)=s\mathbf1+(0,x,y),\qquad s=\min T,\quad 0\le x,y\le1.
+\tag{206.3}
+$$
+
+This follows directly from its three column minima, also for a nonempty
+singular input. In particular $R$ preserves the terminal minimum, and
+$L$ sends every row to $(\min S-1)\mathbf1$.
+
+**Lemma 206.1 (Same-horizon elimination of every charged preparation).**
+The optimized eleven-edge and six-edge scores agree at every finite
+physical horizon, for every independently prescribed/free pair of starts,
+with both terminals free. More generally the same replacement proof works
+at a common preparation fee
+
+$$
+T\ge T_*:=3+\max(1-\theta_X,1-\theta_Y)/3.
+\tag{206.4}
+$$
+
+This is the exact necessary and sufficient fee for simultaneous entrywise
+replacement of all preparation-return pairs by $LL$, not a claim about
+necessity for other global preservation arguments.
+
+**Proof.** The maximum entries of an uncharged preparation followed by its
+physical $R$ are $1-t/3$ for plus, $1+(1-t)/3$ for minus, and $1$ for
+$U_I$. Literal min-plus multiplication gives these maxima and $R\otimes R=R$.
+The minus pair's $(0,\mathrm{parked})$ entry is $1+(1-t)/3$. Since
+$L\otimes L$ is the constant matrix $-2$, (206.4) is necessary and sufficient
+for all these entrywise comparisons. The maximum uncharged single-edge
+entries are respectively $1+2t/3$, $1+(1-t)/3$ and $1$. Their sufficient
+fees for replacement by $L$ are at most $8/3<T_*$. Thus a last unmatched
+preparation can also be replaced. Complete pair replacements retain duration
+two and endpoints $A,A$; the final single replacement retains duration one
+and changes only the free Alice terminal. Entrywise order propagates through
+every prefix/suffix, including singular starts. Each original word is
+dominated by a core word of exactly the same horizon and initial vertices.
+The reverse word-set inclusion proves equality. The fee remains $10$ below.
+$\square$
+
+**Lemma 206.2 (Exact all-toll loop reduction).** Let $A_k$ be the optimized
+score from zero over $k$ critical-return pairs, with $A_0=0$. There exists
+a finite real $v_c$ such that
+
+$$
+2kv_c-1\le A_k\le2kv_c.
+\tag{206.5}
+$$
+
+For words starting and ending at Alice $A$ with free Bob start, the exact
+horizon-$n$ optimum is
+
+$$
+B_n=\max_{0\le k\le\lfloor n/2\rfloor}\{A_k-(n-2k)\}.
+\tag{206.6}
+$$
+
+For the original free-terminal game, from every independently
+prescribed/free pair of starts,
+
+$$
+V=\max(v_c,-1),\qquad V_n=nV+O(1).
+\tag{206.7}
+$$
+
+**Proof.** A pair word ending at minimum $s$ has its entire row between
+$s\mathbf1$ and $(s+1)\mathbf1$, by (206.3). Concatenation and monotonicity
+give $A_k+A_l\le A_{k+l}\le A_k+A_l+1$. Fekete's lemma for $A_k$ and
+$A_k+1$ gives the same normalized limit $2v_c$ and (206.5).
+
+Split any $A$-to-$A$ word into critical blocks separated by $b$ copies of
+$L$. The actual reset identity of $L$ gives exactly the sum of the block
+scores from zero, minus $b$. Superadditivity bounds this by $A_N-b$, where
+$N$ is the total pair count. One optimizing $N$-pair block followed by all
+$b$ loops attains this bound. This proves (206.6), without a restart or
+wordwise rearrangement assertion for arbitrary words. Equation (206.5)
+then gives $B_n=n\max(v_c,-1)+O(1)$: use $k=0$ if $v_c\le-1$, and
+$k=\lfloor n/2\rfloor$ otherwise, retaining the possible one-edge loop.
+
+For prescribed starts, process $R$ first from Alice $B$, or the first
+complete $A$-to-$A$ block of length at most two from $A$. The resulting
+finite row has form (206.3), with uniformly bounded initial scalar at the
+fixed parameters. Remove a possible final unmatched critical edge as well.
+Every matrix entry is bounded at the fixed input, so these deletions cost
+$O(1)$; the square-row discrepancy from its constant minimum is at most one
+for every subsequent suffix. This proves the upper bound for all original
+words. For the lower bound, $L$ from $A$, or $RL$ from $B$, produces the
+actual constant row $-\mathbf1$ from every Bob start. Append an optimizing
+critical word with at most one padding loop, or only loops. These are lawful
+words at every sufficiently large horizon and yield the matching lower
+bound. Small horizons are absorbed in the constant. Free Alice start takes
+the maximum of its two prescribed-start optima. Lemma 206.1 transfers the
+result to the eleven-edge game at the same horizons. $\square$
+
+**Lemma 206.3 (A single whole offline response with sign and switch costs).**
+Write $\rho_i=1-r_i+2\theta_i/3$, $p(X)=2,p(Y)=1$. For a $k$-pair critical
+word $w$, let $k_i$ count axes, $N_-$ minus signs and $S_w$ successive changes
+of axis. For every finite incoming row $S$,
+
+$$
+W(w;S)\le S_{p(i_1)}+\sum_i k_i\rho_i-\frac23N_--S_w-1.
+\tag{206.8}
+$$
+
+If both $r_i\ge1+\theta_i$, equality holds in (206.8) for every square
+input $s\mathbf1+(0,x,y)$, $0\le x,y\le1$.
+
+**Proof.** Start Bob at the first axis's parked vertex. For each critical
+edge take parked-to-active, of cost $-r_i+2d/3$. On the next $R$, go to the
+parked vertex of the next requested axis. This costs one for equal axes and
+zero for different axes. On the last $R$, take any zero-cost outgoing edge;
+its terminal is free. This is one matched whole responding walk, of cost
+
+$$
+S_{p(i_1)}+\sum_j(-r_{i_j}+2d_j/3)+k-1-S_w,
+$$
+
+which is exactly (206.8). Dependence on the next axis is permitted by the
+original offline order.
+
+For equality, write $r=1+t+z$, $z\ge0$. Direct column minima of the TWO
+physical updates on any square input give
+
+$$
+F_{i_\pm R}(S)=C_i+
+\left[S_{p(i)}+\rho_i-1-\frac23\mathbf1_{\pm=-}\right]\mathbf1,
+\qquad C_X=(0,0,1),\ C_Y=(0,1,0).
+\tag{206.9}
+$$
+
+Here the coupling edge followed by $R$ attains all three native output
+minima. For plus, after removing the common shift the active minimum uses
+$\min(x+t,1,y+t-r)=y-1-z\le0$, and the new parked coordinate is
+$\min(1,r-t)=1$. For minus, $\min(x,y-r)=y-r<1-t$ and the new parked
+coordinate is $\min(1,1-t+r)=1$. These inequalities include every competing
+physical path and all seam ties. After the first pair the phase is $C_i$;
+its parked coordinate for the next axis is one for equal axes, zero for
+unequal axes. Iterating (206.9) therefore makes (206.8) an equality for the
+whole word. $\square$
+
+**Theorem 206.4 (Exactly solved unbounded-toll region and physical finite horizons).**
+If $r_i\ge1+\theta_i$ on both axes and $\rho=\max_i\rho_i$, then
+
+$$
+A_k=k\rho-1\quad(k\ge1),\qquad
+v_c=\rho/2,\qquad V=\max(-1,\rho/2)\in K.
+\tag{206.10}
+$$
+
+A five-state weighted graph computes every free-terminal finite-horizon
+score from free Bob start exactly. Finitely many exact initial transients
+extend it to every prescribed start. For free Bob start and Alice $A$, put
+$H_0=0$; for $n\ge1$ its exact original optimum is
+
+$$
+H_n=-n+\max\left(0,\lfloor n/2\rfloor(\rho+2)-1,
+                       \lceil n/2\rceil(\rho+2)-2\right).
+\tag{206.11}
+$$
+
+For Alice $B$ the horizon-$n$ optimum is $H_{n-1}$, $n\ge1$.
+
+**Proof.** Lemma 206.3 bounds every critical word by $k\rho-1$. For a
+maximizing axis write $r=1+t+z$. Its plus edge and return satisfy, in local
+indices,
+
+$$
+(0,0,1)\xrightarrow{M_+}(-t/3,-t/3-z,1-t/3)
+\xrightarrow{R}(0,0,1)+\rho\mathbf1.
+\tag{206.12}
+$$
+
+From zero the first pair gives $(0,0,1)+(\rho-1)\mathbf1$. Thus the
+all-plus word attains $k\rho-1$ for every $k$; (206.7) proves (206.10).
+This is a matching lower proof for the entire unbounded regime, rather
+than an upper certificate or a sampled cycle.
+
+For exact duration-one states use $A_0,A_X,A_Y,B_X,B_Y$, initialized at
+$A_0$. From each $A_h$, $L$ has weight $-1$ to $A_0$. Axis-$i$ plus/minus
+edges lead to $B_i$ with weights $\rho_i-1+\mathbf1_{h=i}$ and that
+quantity minus $2/3$, taking the indicator to be zero at $h=0$.
+$R:B_i\to A_i$ has weight zero. All five states are allowed terminals.
+Equation (206.9) proves the pair transitions. An unmatched last critical
+edge has the same terminal score as its completed pair, because $R$
+preserves the minimum of every row. Although its raw intermediate row
+may depend on $h$ and the sign, its only continuation is $R$, whose output
+phase is $C_i$ and whose minimum gain is zero. This proves the exact
+weighted quotient, including odd horizons. For a prescribed Bob start,
+keep the first critical edge and its return literally: this gives a known
+square row, and the next critical pair obeys (206.9). Any $L$ immediately
+enters $A_0$. These give finitely many initial states and exact field
+weights. An initial $R$ handles Alice start $B$.
+
+For (206.11), a word containing $k\ge1$ critical edges and $b$ loops has
+score at most $k\rho-b-1$, using the exact reset at each loop and the fact
+that a final unmatched edge has the completed pair's minimum. All loops
+before one all-plus block on the best axis attain equality. An $A$-ending
+word has $n=2k+b$; a $B$-ending word has $n=2k+b-1$. Maximize the two
+linear expressions at their largest feasible $k$ when $\rho+2\ge0$;
+when $\rho+2<0$, all critical candidates lose to $L^n$. This is precisely
+(206.11). The initial $R$ from $B$ gives the zero row at cost zero for free
+Bob start. Lemma 206.1 preserves these optima in the eleven-edge game.
+The rate-attaining infinite physical words are $L^\infty$ if
+$\rho/2\le-1$, and $L(i_+R)^\infty$ from $A$ or $RL(i_+R)^\infty$ from
+$B$ if $\rho/2\ge-1$. Nonexpansiveness and the actual reset transfer the
+lower bound to every Bob start; partial periods have bounded cost. $\square$
+
+**Theorem 206.5 (Sharp closed preservation boundary).** For all the positive
+tolls in §206.1, put $D=\min_i(r_i-2\theta_i/3)$. Then
+
+$$
+V=v_c\ \Longleftrightarrow\ D\le3,\qquad
+V=-1\ \Longleftrightarrow\ D\ge3.
+\tag{206.13}
+$$
+
+If $D\ge3$, $v_c=(1-D)/2$; thus at $D=3$ both values are exactly $-1$,
+whereas at $D>3$ the retained loop strictly improves the critical value.
+For every supplied $z\in K$ the exact closed reduction is
+
+$$
+V\ge z\quad\Longleftrightarrow\quad[z\le-1\ \text{or}\ v_c\ge z].
+\tag{206.14}
+$$
+
+Inside Theorem 206.4's domain this is a terminating field comparison,
+including equality. Outside it, (206.14) is a reduction to the remaining
+critical optimization, not a universal algorithm.
+
+**Proof.** At arbitrary positive $r$, a single axis's all-plus period has
+rate
+
+$$
+v_i^+=-t/6+\tfrac12\min(0,1+t-r).
+\tag{206.15}
+$$
+
+The high-toll branch is (206.12). For $r\le1+t$ put $\kappa=t-r\ge-1$
+and $C=(\min(0,\kappa),\kappa,0)$. Literal column minima give
+$F_{M_+}(C)=C-t\mathbf1/3$ and $F_R(C)=C$: check separately
+$\kappa\ge0$ and $-1\le\kappa\le0$. Nonexpansiveness transfers this
+finite eigenrow to zero and, after one physical edge, every prescribed
+Bob start. If $D<3$, an axis realizing $D$ has either
+$v_i^+=-t/6>-1$ or $v_i^+=(1-r+2t/3)/2>-1$. Hence $v_c>-1$ and (206.7)
+gives $V=v_c$. If $D\ge3$, each $r_i\ge3+2\theta_i/3>1+\theta_i$,
+so Theorem 206.4 gives $v_c=(1-D)/2$. This proves all equality and strict
+cases in (206.13). Equation (206.14) follows directly from (206.7).
+$\square$
+
+### 206.2. The actual cocycle, fixtures, attribution and remaining problem
+
+For completeness, the unrestricted-toll square-row update has a new plus
+floor. In local active/parked coordinates write
+$z=\min(x+t,1,y+t-r)$, $\alpha=(-z)_+$,
+$u=\min(x,y-r)$ and $\beta=(1-t-u)_+$. The native output is
+$(s+g)\mathbf1+(0,x',y')$, with
+
+$$
+\begin{array}{c|c|c|c}
+ &g&x'&y'\\\hline
++&-t/3-\alpha&\max(z,0)&\min(1,y+\alpha)\\
+-&(1-t)/3-\beta&\max(u-(1-t),0)&\min(1,y+\beta).
+\end{array}
+\tag{206.16}
+$$
+
+First taking the three critical column minima and then the three return
+minima proves this formula. Extending §203's old plus gain $-t/3$ to
+$z<0$ would be incorrect. The preparation alphabet itself is unchanged:
+from $L$, balanced $X$ and $Y$ preparation pairs, padded by $U_I R$, still
+reach at physical time $1+4k$ the $(k+1)^2$ phases
+
+$$
+(-1-20k)\mathbf1+c(\{a\theta_X\},\{b\theta_Y\}),\quad
+0\le a,b\le k,\qquad
+c(x,y)=(-(x+y),2x-y,2y-x)/3.
+$$
+
+Their projective closure is the full square by irrationality of each angle,
+as in §203. The exact high-toll weighted quotient computes whole-word
+minimum scores after dominated preparations are eliminated; it does not
+identify the eleven-edge physical reachable rows with one register.
+
+For exact fixtures set $a=\sqrt2/2$, $b=1/2+\sqrt2/5$. With
+$r_X=1+a+1/5$, $r_Y=1+b+2/5$ one gets
+$v_c=V=-\sqrt2/12-1/10$. With $r_X=3+2a/3$,
+$r_Y=3+2b/3+1/10$ both values equal $-1$. With
+$r_X=3+2a/3+1/10$, $r_Y=3+2b/3+1/5$ one gets
+$v_c=-21/20$ while $V=-1$.
+
+The [exact author proof](../../../replay/q61-206/proof.txt),
+[standalone exact replay](../../../replay/q61-206/replay.py) and
+[provenance](../../../replay/q61-206/provenance.json) retain the author's
+sealed bytes. Run `python3 -B replay.py` and `python3 -B independent_check.py`
+with assertions enabled and Python 3; only the standard library is needed.
+The author output reproduced byte for byte after the author's live CLI
+exited. Its affine certificates cover the whole unbounded high-toll domain;
+the independent replay expands the physical matrices separately and checks
+all starts, compulsory returns, actual whole responses and finite horizons.
+Bounded enumeration supplements the universal proofs above.
+
+The base volume and continuations own the full-row min-plus comparison,
+scalar reset and transport framework. Sections 200 and 203 supply the
+return-square lemma, almost-additivity and reachable preparation grid;
+§§203–205 supply the earlier raw-column and pure-axis cones. The new
+results are the exact all-toll preparation elimination, loop reduction,
+sharp boundary, whole-walk sign/switch certificate and matching unbounded
+high-toll optimization, including its physical finite-state quotient.
+No exhaustive external novelty claim is made. Profitable mixing or universal
+no-mixing in $0<r_i<\theta_i$, arbitrary remaining critical quadruples,
+general Question 6.1 and Question 6.2 remain open here. This is ordinary
+mathematics and executable exact arithmetic; no Lean/kernel or frozen
+acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

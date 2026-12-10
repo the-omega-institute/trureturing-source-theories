@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "all_return_and_singular_rows": 124,
+    "all_start_odd_even_quotient_equalities": 192,
+    "all_start_same_horizon_equalities": 240,
+    "closed_threshold_comparisons": 16,
+    "high_toll_five_state_transitions": 7856,
+    "independent_whole_offline_Bob_paths": 1700,
+    "original_free_terminal_closed_formula": 36,
+    "physical_reachable_state_layers": 111796,
+    "pure_axis_matching_lower_eigenperiods": 10,
+    "same_horizon_physical_preparation_domination": 25,
+    "sharp_fee_exact_pair_witnesses": 20
+  },
+  "method": "Independent expanded physical matrices and exact Fraction arithmetic; universal statements audited analytically, not inferred from bounded cases",
+  "status": "PASS"
+}

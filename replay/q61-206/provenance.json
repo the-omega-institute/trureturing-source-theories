@@ -1,0 +1,42 @@
+{
+  "source_pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "author": "Original Q6.1 research author in ../q61; exact sealed proof and replay retained",
+  "publisher": "Independent Codex mathematical auditor; expanded physical-edge Fraction replay",
+  "original_source": {
+    "authors": "Tom Meyerovitch and Aidan Young",
+    "title": "Rationality and computability of the covering radius for sofic shifts",
+    "arxiv": "2603.21449v1",
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "question": "Question 6.1; still open in general"
+  },
+  "commands": [
+    "python3 -B replay.py",
+    "python3 -B independent_check.py"
+  ],
+  "dependencies": "Python 3 standard library; assertions enabled",
+  "scope": "All-positive-toll exact preparation/loop preservation, sharp D=3 boundary, whole offline Bob sign/switch costs and exact high-toll finite-state optimization on the actual unequal-axis family",
+  "unresolved": [
+    "General Q6.1 and unrestricted K membership",
+    "Arbitrary remaining critical quadruples",
+    "Small-toll mixing and universal no-mixing",
+    "Question 6.2"
+  ],
+  "author_replay_byte_identical": true,
+  "author_cli_exited_before_replay": true,
+  "historical_summary_checksum": "source-pins.json final.txt entry is obsolete; exact received summary hash is recorded in source-pin-audit.json. Proof/replay/output match sealed hashes.",
+  "license": "Original research and audit follow the existing Theory license. Official arXiv HTML retained as attributed primary-source verification, with exact URLs and hashes; no original authorship claim.",
+  "artifacts": {
+    "arxiv-current.html": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+    "arxiv-v1.html": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "final.txt": "1f78955cd194eef5fa995485640bd1465e8b0b3e1b6f92bf960f2774cbeea43a",
+    "independent-check.json": "9abc403d289ad66542b84a81b98dd3d7e5a31caa27a75f3ad738f55911f02e69",
+    "independent-review.txt": "6cb426c3bc0b24dcca0a2bb81d53cf7fe6d1ac614b69612def539f8b8b6dcd11",
+    "independent_check.py": "8f8a3f039341ff474bc04340053d19e6891d5c306b5181fc316a1880200f896c",
+    "proof.txt": "ca3bfa4ff11129712d03839e88014b1d6bf59eb62112e9ae1c83370b5ea22f4d",
+    "replay-output.json": "76973c4b2f432892e7c405ffbf1f1cadaf903a5e447276794b86df356e4303b8",
+    "replay.py": "78db3b66faa5b0347bf33dff9ba8b00285924c58fceb52fb868627662c3f9291",
+    "source-live.json": "64e5dc3699e1bd8a9f0e031384950f9e305e81bd2dcc3a730d52da4cff3d63cc",
+    "source-pin-audit.json": "80bcfc154b7ce297f10d6131d70e52a2889ed8b13824e34db8e5f44bab5cdc32",
+    "source-pins.json": "29788de86e170b3bcc20002a256966864ef08431cfefdf7382b810b09aa6147d"
+  }
+}

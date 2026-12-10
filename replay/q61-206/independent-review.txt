@@ -1,0 +1,125 @@
+Independent audit of the actual unequal-axis Q6.1 theorem, 11 December 2026
+
+Result: PASS for the stated family. No substantive mathematical gap found.
+General Question 6.1, arbitrary remaining critical optimization and small-toll
+mixing are explicitly unresolved. This is ordinary proof review and exact
+arithmetic, not Lean/kernel verification or frozen coverage.
+
+The author CLI had exited before the exact proof/replay were copied and run.
+Author proof SHA-256 ca3bfa4ff11129712d03839e88014b1d6bf59eb62112e9ae1c83370b5ea22f4d;
+replay SHA-256 78db3b66faa5b0347bf33dff9ba8b00285924c58fceb52fb868627662c3f9291.
+The replay exited zero and reproduced replay-output.json byte for byte.
+The current author's final.txt summary has different bytes from its historical
+final_artifacts receipt. That receipt is preserved; source-pin-audit.json
+records current received bytes. The proof, replay and output match their
+sealed hashes. No claim relies on the obsolete final-summary checksum.
+
+Primary source and antecedents
+
+Independently downloaded https://arxiv.org/abs/2603.21449 and
+https://arxiv.org/html/2603.21449v1. Both exactly match the author's saved
+HTML. Submission history lists only v1, 22 March 2026 at 23:37:47 UTC.
+Read original section 4's whole-walk choice order and its displayed finite
+max-min formula and equation (6), and original Question 6.1. Bob is in G in
+the displayed formula; the adjacent H/H prose typo is not followed.
+Q6.1 asks about arbitrary primitive graphs, finite-time exact computation
+and Q(sqrt(2)) membership. The audited restricted result is not that solution.
+
+Rechecked exact local Git blobs of the base and continuations I--IV at
+63a3e9fc7fc0e0445a585a5aa36f9329e873ff51, with lazy fetch and optional
+locks disabled. All five SHA-256 values match the author receipt. Read the
+relevant physical matrices, full-row interpretation and all-start scope in
+IV 200, 203, 204 and 205. The new results do not simply repeat their r<t
+claims; they repair the plus-floor branch for larger tolls and prove a new
+all-toll loop boundary. Earlier full-row, return-square, almost-additive and
+preparation-grid ingredients are attributed explicitly.
+
+Analytic audit
+
+1. All 99 literal costs and the six-edge deletion are retained. Alice's
+adjacency matrices have positive squares; Bob's graph is complete. The
+field inputs are real exact K payoffs, not a translated threshold or an
+auxiliary dominated graph. A critical edge plus R always has duration two.
+
+2. The uncharged preparation-return maxima are 1-t/3, 1+(1-t)/3 and 1.
+Thus pair replacement by LL is exactly characterized by
+T>=3+max(1-theta_X,1-theta_Y)/3. The minus (0,parked) entry supplies the
+necessity witness for that entrywise method. Single-edge maxima give weaker
+fee requirements, covering a final unmatched preparation by L. All other
+endpoints and durations match. Terminal Alice freedom is used precisely
+for the unmatched edge. Entrywise inequalities propagate through the whole
+suffix and singular start; no density or asymptotic replacement is used.
+
+3. Every R preserves the minimum and yields s*1+(0,x,y), 0<=x,y<=1.
+For critical optima, A_k+A_l<=A_(k+l)<=A_k+A_l+1 yields a genuine limit
+and 2kv_c-1<=A_k<=2kv_c, with no sign assumption. Actual L resets give
+B_n=max_k[A_k-(n-2k)] exactly. This is an optimized concatenation identity,
+not an assertion that every word may be rearranged unchanged. It yields
+V=max(v_c,-1) and nV+O(1) at every physical horizon.
+
+4. A lawful Bob response starts parked, uses every coupling edge, and uses
+its compulsory R to park for the next requested axis. Same-axis transitions
+cost one and switches cost zero. The last R costs zero with free terminal.
+Its total is S_p(first)+sum k_i rho_i-2N_minus/3-Switches-1. All endpoints
+match; the -1 is a final boundary correction, not an intermediate reset.
+Bob may inspect the next axis because his response is offline.
+
+5. Under r_i>=1+theta_i, direct two-edge minima of EVERY square row equal
+C_i+[S_p(i)+rho_i-1-(2/3)1_minus]*1. The coupling-plus-return path attains
+all three output coordinates, with all competitors dominated, including
+r_i=1+theta_i. Iteration makes the whole-word path bound an equality.
+The maximizing pure plus word has first-pair score rho-1 and each later
+pair increment rho. This proves the matching lower bound on the entire
+unbounded high-toll regime, A_k=k rho-1 and v_c=rho/2, not just at fixtures.
+
+6. The three return phases 0,C_X,C_Y, split into A and B physical states,
+produce the exact five-state duration-one quotient. ALL five terminals are
+allowed. R preserves any terminal minimum and is the only continuation
+from B, so the B quotient remains exact even for an unmatched last edge.
+Prescribed Bob starts require finitely many actual initial raw states: a
+first return gives a known square row; the next pair has the constant-phase
+form. A first L resets immediately, and Alice B has an initial R. Both
+free and prescribed Alice/Bob conventions thus preserve exact endpoints.
+The explicit H_n formula retains the B-ending ceil(n/2) case, as well as
+the A-ending floor(n/2) case and the all-loop competitor.
+
+7. The low-toll pure plus eigenrow
+C=(min(0,t-r),t-r,0), t-r>=-1, proves rate -t/6. At larger tolls the
+rate is (1-r+2t/3)/2. If D<3 one of these rates is >-1. If D>=3 both
+axes satisfy r_i>1+theta_i and the exact high-toll theorem gives
+v_c=(1-D)/2. Hence V=v_c iff D<=3; V=-1 iff D>=3. The D=3 equality
+case and all z<=-1 versus v_c>=z comparisons are retained exactly.
+The field formula is an algorithm only on the solved domain; elsewhere
+this is a reduction to the outstanding critical optimization.
+
+8. Direct native minima give the displayed positive-floor continuation
+(25), including z<0, where using the old constant plus gain would fail.
+The unchanged preparation-only construction is independent of critical
+tolls and still supplies a dense two-coordinate projective square. The
+weighted score quotient does not contradict or compress those literal
+preparation reachability states.
+
+Independent executable check
+
+independent_check.py imports none of the author's routines. It expands the
+physical matrices directly, uses Fraction arithmetic, and reconstructs
+whole responses and legal original words. It checks 124 return/singular
+rows, 240 same-horizon all-start optima, 192 all-start odd/even quotient
+optima, 1700 whole Bob walks, 36 original free-terminal closed formulas,
+sharp fee witnesses, pure lower eigenperiods and closed comparisons.
+The author replay independently checks exact K fixtures and affine slack
+certificates on the WHOLE unbounded high-toll domain. These finite tests
+support the analytic arguments; they do not establish the universal
+quantifiers by enumeration.
+
+Publication scope
+
+Prepared an append after IV 205, preserving every earlier byte and ending
+with the native append anchor. Canonical lemmas 206.1--206.3 and theorems
+206.4--206.5 include proofs. The exact author's proof/replay/output and
+this audit are preserved in the portable bundle. Only existing authorized
+request 1930 will receive an ordinary supplement after exact remote
+acceptance. No Lean, main-repository, source retirement or extra request
+mutation is part of this delivery. One sparse linked Theory publication
+tree is allocated only after Petz and Wu publish, pass acceptance and
+retire; the root owns synchronization of the shared dev checkout.

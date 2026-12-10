@@ -1,0 +1,42 @@
+**Theorem 206.5 (Sharp closed preservation boundary).** For all the positive
+tolls in §206.1, put $D=\min_i(r_i-2\theta_i/3)$. Then
+
+$$
+V=v_c\ \Longleftrightarrow\ D\le3,\qquad
+V=-1\ \Longleftrightarrow\ D\ge3.
+\tag{206.13}
+$$
+
+If $D\ge3$, $v_c=(1-D)/2$; thus at $D=3$ both values are exactly $-1$,
+whereas at $D>3$ the retained loop strictly improves the critical value.
+For every supplied $z\in K$ the exact closed reduction is
+
+$$
+V\ge z\quad\Longleftrightarrow\quad[z\le-1\ \text{or}\ v_c\ge z].
+\tag{206.14}
+$$
+
+Inside Theorem 206.4's domain this is a terminating field comparison,
+including equality. Outside it, (206.14) is a reduction to the remaining
+critical optimization, not a universal algorithm.
+
+**Proof.** At arbitrary positive $r$, a single axis's all-plus period has
+rate
+
+$$
+v_i^+=-t/6+\tfrac12\min(0,1+t-r).
+\tag{206.15}
+$$
+
+The high-toll branch is (206.12). For $r\le1+t$ put $\kappa=t-r\ge-1$
+and $C=(\min(0,\kappa),\kappa,0)$. Literal column minima give
+$F_{M_+}(C)=C-t\mathbf1/3$ and $F_R(C)=C$: check separately
+$\kappa\ge0$ and $-1\le\kappa\le0$. Nonexpansiveness transfers this
+finite eigenrow to zero and, after one physical edge, every prescribed
+Bob start. If $D<3$, an axis realizing $D$ has either
+$v_i^+=-t/6>-1$ or $v_i^+=(1-r+2t/3)/2>-1$. Hence $v_c>-1$ and (206.7)
+gives $V=v_c$. If $D\ge3$, each $r_i\ge3+2\theta_i/3>1+\theta_i$,
+so Theorem 206.4 gives $v_c=(1-D)/2$. This proves all equality and strict
+cases in (206.13). Equation (206.14) follows directly from (206.7).
+$\square$
+

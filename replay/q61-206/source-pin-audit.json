@@ -1,0 +1,52 @@
+{
+  "pin": "63a3e9fc7fc0e0445a585a5aa36f9329e873ff51",
+  "author_live_cli": [],
+  "author_cli_exited": true,
+  "checked_at_utc": "2026-12-10T23:17:13.754700+00:00",
+  "artifacts": {
+    "proof.txt": {
+      "sha256": "ca3bfa4ff11129712d03839e88014b1d6bf59eb62112e9ae1c83370b5ea22f4d",
+      "bytes": 23368
+    },
+    "replay.py": {
+      "sha256": "78db3b66faa5b0347bf33dff9ba8b00285924c58fceb52fb868627662c3f9291",
+      "bytes": 16935
+    },
+    "replay-output.json": {
+      "sha256": "76973c4b2f432892e7c405ffbf1f1cadaf903a5e447276794b86df356e4303b8",
+      "bytes": 1317
+    },
+    "final.txt": {
+      "sha256": "1f78955cd194eef5fa995485640bd1465e8b0b3e1b6f92bf960f2774cbeea43a",
+      "bytes": 522
+    },
+    "source-pins.json": {
+      "sha256": "29788de86e170b3bcc20002a256966864ef08431cfefdf7382b810b09aa6147d",
+      "bytes": 2495
+    },
+    "source-live.json": {
+      "sha256": "64e5dc3699e1bd8a9f0e031384950f9e305e81bd2dcc3a730d52da4cff3d63cc",
+      "bytes": 636
+    }
+  },
+  "theory_blobs": {
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md": "0c184fca58b725918676043c8c05cdd950f2eccb16b5774850a1e0e4d5a7214c"
+  },
+  "arxiv-current.html": {
+    "url": "https://arxiv.org/abs/2603.21449",
+    "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+    "bytes": 37843,
+    "matches_author": true
+  },
+  "arxiv-v1.html": {
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "bytes": 676204,
+    "matches_author": true
+  },
+  "summary_receipt_note": "Author final.txt historical receipt hash differs from received final summary; proof/replay/output match sealed hashes. No mathematical claim depends on the historical final-summary hash."
+}
