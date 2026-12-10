@@ -1,0 +1,70 @@
+**Proposition 1106.3 (Sharp four with both displacements moving).** Let $\tau\downarrow0$ and choose the original fair two-flag experiment with
+
+$$
+\gamma=\tau^2,\quad r=\sqrt{1-\tau^4},\quad
+s=\tau^6,\quad m=\sqrt{1-\tau^6},\quad
+y=\tau^4,\quad w=\tau^5.
+\tag{1106.11}
+$$
+
+Then $A,B$ are faithful, $yw\ne0$, $\Delta>0$, and $e^2/\Delta\to4$.
+
+*Proof.* The source constraint is strict for all sufficiently small positive $\tau$, because
+
+$$
+1-r^2-y^2-w^2=\tau^4-\tau^8-\tau^{10}>0.
+$$
+
+Here
+
+$$
+\eta^2=\tau^4+\tau^6-\tau^{10},\qquad
+t=\log(\eta/\gamma)=\tfrac12\log(1+\tau^2-\tau^6)\sim\tau^2/2.
+$$
+
+The series in (1106.9) has $J(v)\to1/2$ as $v\uparrow1$, by telescoping its coefficients. Both arguments in (1106.10) approach one uniformly, so $\beta\sim t$. Since $h(mr)=O(\log(1/\tau))$,
+
+$$
+\alpha=\beta+s h(mr)\sim t,\qquad
+C=s+2m^2(1-e^{-t})\sim2t,\qquad D^2=O(t^2).
+$$
+
+On the radius-squared ranges in (1106.7), $1-v$ is bounded below by a positive constant times $\tau^4$. The elementary series bound $H'(v)\le1/[2(1-v)]$ gives a uniform $O(\tau^{-4})$ bound. Taylor's formula along the segment therefore yields
+
+$$
+2\Delta=\alpha y^2+\beta w^2
+ +O\bigl((y^2+w^2)^2\tau^{-4}\bigr)
+\sim t y^2,
+$$
+
+because the error is $O(\tau^{12})=o(t y^2)$ and $w^2/y^2=\tau^2$. The exact fair roof is $e^2=Cy^2+D^2w^2\sim2t y^2$. This proves the score limit four using the actual finite positive loss. If instead $y=w=\tau^4$, the same argument gives score limit two, as in the research proof. $\square$
+
+**Exact finite check.** A faithful simultaneous-displacement fixture is
+
+$$
+r=\frac35,\quad m=\frac{25}{39},\quad y=\frac15,\quad w=\frac14,
+\quad \gamma=\frac45,\quad \eta=\frac{12}{13},\quad
+z_\pm=\frac{25\pm8i\sqrt{14}}{39},\quad \pi_\pm=\frac12.
+$$
+
+Here $r^2+y^2+w^2<1$. Its original retained and environmental marginals are exactly those in (1106.1). The two return traces are
+
+$$
+\operatorname{Tr}T_{z_\pm}=1\pm\frac{2\sqrt{14}}{117}.
+$$
+
+Both branches have the same squared full trace norm
+
+$$
+Cy^2+D^2w^2=\frac{13259}{456300},\qquad
+\det A=\frac{43}{320},\quad \det B=\frac4{25}.
+$$
+
+Their original-weighted returned traces sum to one. The companion exact replay checks these statements by multiplying the positive square roots and the original return matrices, and independently evaluates the whole-state ordinary Petz formula for partial trace. It verifies both original environmental marginals, both retained marginals and the actual returned marginals. It also checks the generic identities (1106.5)–(1106.6), the exact second-moment deficit and the positive coefficients in (1106.9).
+
+**Attribution, overlap and scope.** The disk theorem, supporting loss quadratic, fixed-$r,m$ optimum and simultaneous-displacement sharpness originate in `complex-phase-mps-20261210/petz-equatorial-transverse/proof.txt`, dated 10 December 2026. The zero-mean population reduction and improved bound are proposed in its companion `population-refinement.txt`. This append independently audits both arguments and supplies a local exact symbolic matrix replay. The physical determinant and general circle-envelope mechanisms retain attribution to XIX §1097 and §1105. The entropy Bregman identity retains attribution to XVIII Theorem 1078.1. The $w=0$ roof, fixed-reference coefficient and uniform four inequality retain attribution to XIX §1085.
+
+At this equatorial reference, §1104's source disk is $(I+UX+yY)/2$. Its intersection with the present disk has $w=0$ and $U=r$. Thus nonzero $w$ is an actual population displacement outside that earlier disk. Section 1105 already provides general upper and lower phase envelopes, so the roof here is an evaluated specialization with an additional sharp loss comparison. The diagonal-source statements of §§1101–1103 do not cover the present population-only line, whose real coherence remains $r>0$.
+
+Theorem 1106.1 fixes the real source coherence to $r$. Proposition 1106.4 treats a separate real source slice with variable real coherence and population. The exact replay verifies algebra and a finite physical fixture. Its decimal stationary-point and sharpness-path evaluations are supplementary numerical checks. The inequalities and asymptotic limits are proved above, and formal Lean acceptance is unclaimed.
+

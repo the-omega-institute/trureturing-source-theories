@@ -1,0 +1,41 @@
+**Proposition 1106.3 (Sharp four with both displacements moving).** Let $\tau\downarrow0$ and choose the original fair two-flag experiment with
+
+$$
+\gamma=\tau^2,\quad r=\sqrt{1-\tau^4},\quad
+s=\tau^6,\quad m=\sqrt{1-\tau^6},\quad
+y=\tau^4,\quad w=\tau^5.
+\tag{1106.11}
+$$
+
+Then $A,B$ are faithful, $yw\ne0$, $\Delta>0$, and $e^2/\Delta\to4$.
+
+*Proof.* The source constraint is strict for all sufficiently small positive $\tau$, because
+
+$$
+1-r^2-y^2-w^2=\tau^4-\tau^8-\tau^{10}>0.
+$$
+
+Here
+
+$$
+\eta^2=\tau^4+\tau^6-\tau^{10},\qquad
+t=\log(\eta/\gamma)=\tfrac12\log(1+\tau^2-\tau^6)\sim\tau^2/2.
+$$
+
+The series in (1106.9) has $J(v)\to1/2$ as $v\uparrow1$, by telescoping its coefficients. Both arguments in (1106.10) approach one uniformly, so $\beta\sim t$. Since $h(mr)=O(\log(1/\tau))$,
+
+$$
+\alpha=\beta+s h(mr)\sim t,\qquad
+C=s+2m^2(1-e^{-t})\sim2t,\qquad D^2=O(t^2).
+$$
+
+On the radius-squared ranges in (1106.7), $1-v$ is bounded below by a positive constant times $\tau^4$. The elementary series bound $H'(v)\le1/[2(1-v)]$ gives a uniform $O(\tau^{-4})$ bound. Taylor's formula along the segment therefore yields
+
+$$
+2\Delta=\alpha y^2+\beta w^2
+ +O\bigl((y^2+w^2)^2\tau^{-4}\bigr)
+\sim t y^2,
+$$
+
+because the error is $O(\tau^{12})=o(t y^2)$ and $w^2/y^2=\tau^2$. The exact fair roof is $e^2=Cy^2+D^2w^2\sim2t y^2$. This proves the score limit four using the actual finite positive loss. If instead $y=w=\tau^4$, the same argument gives score limit two, as in the research proof. $\square$
+

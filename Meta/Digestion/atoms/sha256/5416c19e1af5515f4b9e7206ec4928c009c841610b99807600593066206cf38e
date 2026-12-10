@@ -1,0 +1,44 @@
+**Proposition 1106.2 (Exact global population coefficient and zero-mean reduction).** In the population-only direction $y=0$, the sharp score coefficient over all $r,m,w$ and original finite phase laws is
+
+$$
+\boxed{\ K_{\mathrm{pop}}
+=\max_{0<g<1}\frac{2(1-g)^2}{h(\sqrt{1-g^2})-1}
+<\frac32.\ }
+\tag{1106.8}
+$$
+
+For each fixed $t=\log(\eta/\gamma)>0$, the coefficient $2D^2/\beta$ is maximized at $m=0$. Every value in the variational maximum is approached by faithful original experiments with $m=0$, $r=\sqrt{1-g^2}$ and $w\to0$, $w\ne0$. In this direction the residual is independent of the phase law.
+
+*Proof.* Multiplying the differentiated series for $H$ by $1-v$ gives
+
+$$
+J(v):=(1-v)H'(v)
+=\frac13+\sum_{k=1}^{\infty}\frac{v^k}{(2k+1)(2k+3)}.
+\tag{1106.9}
+$$
+
+Hence $J$ is strictly increasing on $[0,1)$ and $J(v)\ge1/3$. At a fixed $t>0$, write $u=\gamma^2$. The admissible range is $0<u\le e^{-2t}$, since
+
+$$
+r^2=1-u,\qquad m^2r^2=1-u e^{2t}\ge0.
+$$
+
+A change of variables in $\beta=\int_{m^2r^2}^{r^2}H'(v)\,dv$ gives
+
+$$
+\beta=\int_0^{2t}J(1-u e^z)\,dz.
+\tag{1106.10}
+$$
+
+This denominator strictly decreases with $u$. Its minimum is at $u=e^{-2t}$, which is exactly $m=0$. The numerator $2D^2=2(1-e^{-t})^2$ depends only on $t$. Therefore the reduction to $m=0$ is exact, and $g=e^{-t}$ yields (1106.8).
+
+The displayed function is positive and continuous for $0<g<1$. It tends to zero at both endpoints: as $g\uparrow1$, use $h(r)-1\sim r^2/3$ with $r^2=1-g^2$; as $g\downarrow0$, use $h(\sqrt{1-g^2})\to\infty$. Thus its maximum is attained in the interior. The fixed-reference axis limit in Theorem 1106.1 proves sharpness for the actual loss, with source positivity preserved.
+
+For the explicit uniform bound, (1106.10) gives $\beta\ge2t/3$. Also
+
+$$
+\frac{d}{dt}(1-e^{-t})^2=2e^{-t}(1-e^{-t})\le\frac12,
+$$
+
+so $(1-e^{-t})^2<t/2$ for every $t>0$. Consequently $2D^2/\beta<3/2$. Since the global maximum in (1106.8) is attained, it too is strictly less than $3/2$. $\square$
+

@@ -1,0 +1,4 @@
+## 1106. Sharp population and phase disk at an equatorial nondiagonal reference
+
+Use natural logarithms, unhalved trace norms and the standard Pauli matrices, with $Y_{01}=-i$. The read-only Theory source for this section is commit `4b377cb8d7a324708a75c71b8180b118f9c814d3`. The physical experiment is the original phase-flag partial trace of §§1097 and 1104–1105. The new source disk fixes the real coherence at its reference value and allows independent imaginary coherence and population displacement.
+
