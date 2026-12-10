@@ -1,0 +1,408 @@
+EXACT K-VALUED NO-MIXING ON AN UPPER-ANGLE TOLL CONE
+An all-word axis-frequency certificate for the literal unequal-axis family
+11 December 2026
+
+K means Q(sqrt(2)). Source pin: d00cec0879dbe482e6c63557eb7d136fc5bd4f9a.
+The original question is Meyerovitch--Young, arXiv:2603.21449v1, Q6.1.
+This is an ordinary mathematical proof with a bounded exact checker.
+
+1. The theorem
+
+Write a=theta_X, u=r_X, b=theta_Y, v=r_Y. On EACH axis assume
+
+    1/2 <= theta_i < 5/6,
+    2 theta_i - 5/6 <= r_i < theta_i.                       (1)
+
+For the literal inputs of Theory section 203 additionally require
+a,b in K\Q, a!=b, and u,v in K. The proof works for all real parameters
+in (1), including equal angles as an auxiliary extension. In particular,
+all tolls are positive. The real parameter region has interior in all four
+independent parameters.
+
+THEOREM. In BOTH the literal six-edge and eleven-edge games of sections
+203--204, for every separately prescribed or free Alice/Bob start and with
+both terminal vertices free,
+
+    V_X = (1-2a)/12,       V_Y = (1-2b)/12,
+    V = max(V_X,V_Y) = (1-2 min(a,b))/12 in K.              (2)
+
+Here V_i restricts only Alice's critical choices to axis i; Bob retains his
+entire three-vertex graph. All original charged preparations and the loop
+remain allowed in these scalar restrictions. Thus the two independent
+scalar upper certificates concern EXACTLY the same parameters and physical
+game as the mixed bound.
+
+An optimal period is
+
+    Q_i = (i_+ R)(i_- R),       physical duration FOUR,     (3)
+
+on the smaller-angle axis. The actual infinite word is L Q_i^infinity
+from A, or R L Q_i^infinity from B. More explicitly, if H_n is any of the
+finite-horizon optima just described, then the following uniform estimate
+holds throughout (1):
+
+    n V - 5 <= H_n <= n V + 7.                             (4)
+
+The same estimate holds for the scalar restrictions with V replaced by V_i.
+
+The upper bound is stronger than the no-mixing value assertion. For EVERY
+finite raw conditional Bob row S and EVERY critical-pair word w containing
+k_X X pairs and k_Y Y pairs, with arbitrary signs and ordering,
+
+    W(w;S) <= 2 k_X V_X + 2 k_Y V_Y + min(S) + 1/3.        (5)
+
+There is no restriction on word length, period, switches, runs, reachability,
+or terminal Bob vertex. In particular, if a<b, each use of a Y pair costs
+(b-a)/3 relative to the optimal X rate, up to one bounded boundary term.
+An asymptotically optimal full physical word has zero density of Y critical
+pairs, loops, and charged preparations. Sparse mixtures may still attain
+the same limiting rate; no claim excludes them.
+
+This is a new sufficient no-mixing regime relative to the pinned sections
+203--204, not a universal answer for all unequal-angle inputs or for Q6.1.
+It is disjoint from the section-204 region, where one angle is below 1/2.
+It uses a four-edge optimal period instead of that region's ten-edge period.
+The method of finite raw-row columns and the physical transfer are prior
+Theory methods. The present addition is the five-column axis-dependent
+rate certificate, the cone (1), and the quantitative all-word bound (5).
+
+2. Exact physical game and the offline order
+
+Bob has vertices 0,1,2 and all nine directed edges, including loops.
+For an X edge with d=t or t-1 and toll r, set
+
+    C(d) = [[0, min(1,1-d), 1],
+            [-max(0,-d), 0, 1],
+            [0, -r, 0]],
+    M_X(d)(i,j) = C(d)(i,j) + (-d,2d,-d)_j/3.             (6)
+
+For a Y edge use its own t,r and exchange indices 1,2 in BOTH rows and
+columns. Retain
+
+    R = [[0,1,1], [0,0,1], [0,1,0]],      L(i,j)=-1.
+
+Alice's critical edges X+,X-,Y+,Y- go A->B, R goes B->A, and L goes A->A.
+The eleven-edge game additionally has the four preparations obtained by
+replacing the coupling -r in (6) by +1 and subtracting 10 from EVERY entry,
+and U_I=R-10:A->B. Each physical edge has duration one. A critical or
+preparation edge has its actual compulsory return R unless it is the last
+edge of the word. The six-edge game removes just the five preparations.
+Alice's adjacency matrices are [[1,4],[1,0]] and [[1,9],[1,0]], whose squares
+are positive; Bob's adjacency matrix is positive. These are primitive graphs.
+
+For free Bob start initialize S=(0,0,0). For prescribed Bob start h put
+S_h=0 and the other entries +infinity. At each physical edge e update
+
+    F_e(S)_j = min_i (S_i+M_e(i,j)),
+    W(w;S) = min_j F_w(S)_j.                              (7)
+
+Induction by splitting whole Bob walks at their last edge proves (7).
+The maximization over whole Alice words occurs outside this minimum, exactly
+as in the displayed finite game preceding equation (6) of the original v1
+paper. A return, period boundary, potential comparison, or replacement does
+not restart Bob. On finite rows the maps are monotone, additively equivariant
+and nonexpansive in sup norm.
+
+Let A_e=M_e tensor R, with the min-plus product. This notation always means
+the TWO physical edges in this order. For a column c,
+
+    (A_e c)_i = min_{k,l} (M_e(i,k)+R(k,l)+c_l).           (8)
+
+3. Five columns and twenty complete Bellman comparisons
+
+Put
+
+    rho_X=(1-2a)/6=2V_X,     rho_Y=(1-2b)/6=2V_Y,
+    E_X=u+5/6-2a,           E_Y=v+5/6-2b,
+    F_X=5/6-a,              F_Y=5/6-b,
+    C_X=b-a+u,              C_Y=a-b+v.
+
+The following FIVE columns are affine functions of the actual parameters:
+
+    c_0 = (0,0,0),
+    c_1 = (1/6, a-5/6, a-u-5/6),
+    c_2 = (1/6, b-v-5/6, b-5/6),
+    c_3 = (1/3, 2a-5/3, 2a-u-5/3),
+    c_4 = (1/3, 2b-v-5/3, 2b-5/3).                       (9)
+
+All entries are <=1/3. We prove
+
+    A_e c_j <= rho_axis(e)*1 + c_D_e(j)                  (10)
+
+with dominators, in action order X+,X-,Y+,Y-,
+
+    j        D_X+   D_X-   D_Y+   D_Y-
+    0          0      1      0      2
+    1          0      3      0      4
+    2          0      3      0      4
+    3          0      3      0      4
+    4          0      3      0      4.                    (11)
+
+Here is the full literal-path certificate of (10). In a code kl the path
+starting at the specified Bob vertex is i -> k on the critical edge and
+k -> l on R. Each cell lists the paths for source vertices i=0,1,2 in order.
+These are individual WHOLE-PAIR paths; they need not minimize throughout (1).
+
+    j        X+          X-          Y+          Y-
+    0     00/00/00    00/00/10    00/00/00    00/20/00
+    1     00/00/00    00/11/11    00/00/00    00/22/22
+    2     00/00/00    00/11/11    00/00/00    00/22/22
+    3     02/02/02    02/11/11    02/02/02    02/22/22
+    4     01/01/01    01/11/11    01/01/01    01/22/22.  (12)
+
+For each such path define its exact affine slack
+
+    s_jei = rho_axis(e) + (c_D_e(j))_i
+            - M_e(i,k) - R(k,l) - (c_j)_l.               (13)
+
+Writing T(x)=(x,x,x), all SIXTY slacks are the following table:
+
+    j       X+              X-               Y+              Y-
+    0     T(1/6)           T(0)             T(1/6)           T(0)
+    1     T(0)             T(0)             T(0)             (0,C_X,C_X)
+    2     T(0)             (0,C_Y,C_Y)       T(0)             T(0)
+    3     T(E_X)           (E_X,F_X,F_X)     T(E_X)           (E_X,E_X+b,E_X+b)
+    4     T(E_Y)           (E_Y,E_Y+a,E_Y+a) T(E_Y)           (E_Y,F_Y,F_Y).
+                                                               (14)
+
+Equations (6), (9), and (11)--(13) directly give every identity in (14).
+For example, j=1,e=Y-,i=1 uses k=l=2. Its slack is b-a+u.
+At j=3,e=Y-,i=0 the path is 0->0->2, and its slack is u+5/6-2a.
+Every quantity in (14) is nonnegative: E_X,E_Y>=0 by (1), F_X,F_Y>=0,
+a,b>=1/2, and
+
+    C_X=E_X+a+b-5/6 >=1/6,
+    C_Y=E_Y+a+b-5/6 >=1/6.                               (15)
+
+The minimum in (8) is no greater than the specified single-path cost.
+Consequently (13)--(15) prove (10) for all real parameters in (1).
+This is an algebraic certificate of an entire cone, not a finite sampling
+argument or an unproved stopping criterion.
+
+4. All-word bound and independent scalar upper certificates
+
+For a finite raw row S define
+
+    H(S)=max_{0<=j<=4} min_i (S_i+(c_j)_i).
+
+The zero column and the entry bound on (9) imply
+
+    min S <= H(S) <= min S+1/3.                           (16)
+
+Row/column duality for the same whole-walk min-plus matrices gives
+
+    H(F_eR(S))
+      = max_j min_i (S_i+(A_e c_j)_i)
+      <= rho_axis(e)+max_j min_i(S_i+(c_D_e(j))_i)
+      <= rho_axis(e)+H(S).                               (17)
+
+Iterate (17) over the requested critical-pair word, and use (16). This proves
+(5). The two different rates in (17) are the mechanism: even an arbitrary
+mixed word receives only the sum of its own axis rates, with one fixed
+boundary allowance.
+
+There are also two INDEPENDENT complete scalar upper certificates. Restrict
+the columns to {c_0,c_1,c_3} and the actions to X+,X-. Table (11) is closed
+on this subset, so (16)--(17) give W<=2kV_X+min S+1/3 for every X word.
+The subset {c_0,c_2,c_4}, with actions Y+,Y-, gives the same assertion for Y.
+All physical costs, parameters, Bob walks and endpoints remain exactly those
+in (6)--(7). No search for scalar periods is used as a scalar upper bound.
+
+5. Matching four-edge physical periods
+
+For an axis with parameters t,r use local coordinates (0,active,parked) and
+the raw row C=(0,t-r,1). Let z=2t-r and G=(1-2t)/3. The FOUR actual physical
+updates of Q=(+ R)(- R) are
+
+    C --M+--> (0,z,1)-t/3
+      -- R--> (0,z,1)-t/3
+      --M---> C+G
+      -- R--> C+G.                                      (18)
+
+The notation subtracts or adds the displayed scalar to ALL three entries.
+Indeed 0<=t-r<=1, 0<=z<=5/6<1, z>=1-r because 2t>=1, and
+z>=1-t because 3t-r-1>=2t-1>=0. Direct native column minima give (18).
+One attaining predecessor for each target column in local coordinates is,
+at the four edges respectively,
+
+    (0,1,0), (0,1,0), (0,2,0), (0,1,0).                 (19)
+
+All competing predecessor inequalities hold, including every endpoint and
+tie. Exchanging coordinates 1,2 gives the Y version. Thus
+
+    F_Q_i(C_i)=C_i+4V_i*1,
+    C_X=(0,a-u,1),    C_Y=(0,1,b-v).                     (20)
+
+Let B_Q_h(p,q) be the minimum cost of a WHOLE four-edge Bob response from
+Bob vertex p to Bob vertex q along the chosen axis-h period. Equation (20)
+says that every entry satisfies
+
+    B_Q_h(p,q) >= 4V_h + (C_h)_q - (C_h)_p.              (21)
+
+The inequalities telescope along every whole Bob response across periods;
+neither intermediate Bob vertex is chosen anew. The final minimum stays free.
+
+For every Bob start, L from A produces exactly (-1,-1,-1); from B, RL does
+the same, since each row of R has minimum zero. Since 0<=C_h<=1,
+(-1,-1,-1)>=C_h-2*1. Monotonicity and (20) give, after k periods,
+
+    F_Q_h^k(-1,-1,-1) >= C_h+(4kV_h-2)*1.               (22)
+
+At most three edges of the next period remain. Every critical entry is >=-1
+on (1), and every R entry is nonnegative, so this remainder lowers the free
+terminal score by at most 3. The initial prefix has length one or two and
+V_h<=0. This proves the lower bound nV_h-5 for all n; the possible n=1 prefix
+from B is R itself, of score zero. In particular the actual fixed words in
+the theorem attain the asserted rates from every start, at every physical
+horizon, with free terminals.
+
+6. Preparations, loops, arbitrary starts, and uniform constants
+
+After any positive prefix ending at A the row is
+
+    s*1+(0,x,y),       0<=x,y<=1.                        (23)
+
+This follows immediately from R: its zeroth output is the input minimum,
+and its other two outputs are between that minimum and it plus one. L gives
+a constant row. This remains true after prescribed singular Bob starts.
+
+Fix a replacement axis h with angle t,toll r and put
+
+    c=1-2(1-t)/3-r >= (1-t)/3 >=1/18.                    (24)
+
+Every critical minus matrix entry is >=-2(1-t)/3-r. Because the input (23)
+and R are componentwise nonnegative after removing s, the actual minus pair
+has EVERY output component >=s-1+c. The one-edge L has output exactly
+(s-1)*1. Thus replacing L by this two-edge minus pair improves the row by
+at least c, while ADDING ONE physical edge.
+
+Every uncharged preparation entry is <=2; hence its charged entry is <=-8.
+On (23) the preparation's outputs are all <=s-7, and R preserves that constant
+upper bound. The replacement critical minus pair is >=s-1+c in each component.
+Replacing any of the five preparation pairs therefore improves EVERY component
+by at least 6, at the SAME physical duration two. The fee -10 is retained on
+every entry; there is no uncharged preparation in this comparison.
+
+Consider an A-to-A physical word of length m from (23), with B loops and
+P preparation pairs. Replace its loops and preparations successively.
+Every replacement ends at A, so (23) holds at each replacement input;
+monotonicity and scalar equivariance propagate and accumulate all gains.
+The resulting word is pure critical, has duration m+B, and its output row
+dominates the original by cB+6P.
+
+Choose h to be the smaller-angle axis and write tau=V_h. From (5), the new
+critical word has score <=s+tau(m+B)+1/3. Therefore
+
+    W(old;S) <= s+tau*m+1/3-(c-tau)B-6P
+              <= s+tau*m+1/3.                           (25)
+
+This is the required duration-aware transfer, with tau<=0. It covers arbitrary
+numbers, placements and types of the original preparations and the one-edge
+loop. For a scalar restriction choose its own axis for all replacements and
+use its three-column upper certificate instead. Equation (25) then holds
+with tau=V_X or tau=V_Y respectively.
+
+For the quantitative version take a<b, h=X, and let N_Y be the number of Y
+critical pairs in this A-to-A word. Replacements leave that count unchanged.
+By (5), the stronger estimate is
+
+    W(old;S) <= s+V_X*m+1/3 - (b-a)N_Y/3
+                - (c-V_X)B - 6P.                       (26)
+
+All three penalties are nonnegative, and c-V_X>=1/18. For arbitrary start
+and terminal conventions the same inequality holds with a uniformly bounded
+additive constant, by discarding only the bounded pieces described next.
+Hence a positive asymptotic density of any penalized type is incompatible
+with attaining V_X. Exchange X,Y for b<a.
+
+To make the start and terminal constants explicit, every literal physical
+entry is in [-11,2] on the CLOSED domain of (1). From a prescribed Alice start
+at B remove the initial R; from a start at A remove its first complete
+A-to-A block (L or an edge followed by R). Its length ell is <=2; its row is
+finite and satisfies (23), with s<=4. If a word is too short for that block,
+it has length one and its score is <=2. After the prefix, remove a possible
+last unmatched A->B edge, of length d<=1; this changes an upper bound for the
+terminal minimum by at most +2. The intervening A-to-A word obeys (25).
+As -1/18<=tau<=0, for all remaining cases
+
+    W(w) <= 4+tau(n-ell-d)+1/3+2
+           <= n*tau+6+1/3+3/18 < n*tau+7.               (27)
+
+The one-edge cases obey this bound as well. It is uniform in every prescribed
+Bob start and in both Alice starts. Taking free starts, or any mixture of
+prescribed and free starts, preserves the inequalities. Together with (22)
+this proves (4). It also proves equality of the six-edge and eleven-edge
+values, both scalar equalities, and the mixed equality (2). In particular
+neither offline order, free terminals nor odd physical horizons were changed.
+
+7. A literal unequal-axis K fixture
+
+Take
+
+    a=sqrt(2)/2,       u=3/5,
+    b=1/2+sqrt(2)/5,   v=3/4.                            (28)
+
+Both angles are irrational in K, are different, and both inequalities in
+(1) are strict at this fixture. Exact ordered arithmetic in K gives
+
+    V=V_X=(1-sqrt(2))/12,
+    V_Y=-sqrt(2)/30,
+    V_X-V_Y=(5-3sqrt(2))/60>0.                           (29)
+
+For instance the last comparison follows from 25>18; all other required
+comparisons reduce to rational square comparisons as well. The checker
+performs them without floating arithmetic. The attained physical period
+is X+ R X- R. No optimized value from different scalar parameters enters (29).
+
+8. Bounded exact verification and provenance
+
+Run, with assertions enabled and without any dependencies,
+
+    python3 -B check_certificate.py
+
+The checker writes no files and imports no derivation or prior checker.
+It reconstructs the literal matrices (6), checks all SIXTY path-slack
+identities in (14), and verifies all TWENTY Bellman comparisons. It also
+checks both complete three-column scalar certificates, all EIGHT actual
+eigenperiod edges against all native column predecessors, all ELEVEN physical
+edge matrices including every charged preparation, the replacement bounds,
+primitive adjacency matrices, and the literal K fixture (28)--(29).
+
+For a second exact verification of the parameter quantifier, close (1) by
+allowing theta<=5/6 and r<=theta. Each local (theta,r) domain is the triangle
+with vertices (1/2,1/6), (1/2,1/2), (5/6,5/6). The product has exactly NINE
+vertices. Every slack is affine, so checking these nine vertices proves it
+throughout the whole product of triangles. The checker performs 540 Bellman
+vertex checks and 4,140 rational vertex inequalities altogether. No inequality
+for a concave minimum is inferred merely from its vertex values: a fixed
+literal path is already specified for EACH upper comparison in (12), and a
+fixed predecessor with ALL competitor inequalities is supplied in (19).
+The analytic nonnegativity proof (15) independently explains the ten slacks.
+
+The source pin was checked in the shared, read-only Theory checkout at
+/Users/macstudio/omega/trureturing-source-theories. The relevant exact source
+file SHA-256 identities and prior proof hashes are recorded in source-pins.json;
+pinned-sections-203-204.txt preserves the exact source sections used here.
+The previously completed proof in
+../../compact-petz-and-open-q61-dec11/q61/proof.txt was read and reused for
+the matrix conventions, finite-column antecedent, and duration-aware transfer.
+That prior result is already section 204 at the current pin, and is not
+presented as a new result here.
+
+The captured original arXiv v1 HTML was read at its displayed whole-walk
+finite game and Q6.1. No new version or live-publication check is asserted.
+The original problem belongs to Tom Meyerovitch and Aidan Young. Theory base
+volume and sections 182--183,199--204 supply the scalar/reset, raw-row and
+physical-transfer antecedents. No exhaustive external priority claim is made.
+
+Discovery used a bounded inspection of periods of at most four pairs at
+eight rational fixtures. It supplied no all-word or scalar upper conclusion.
+The proof above and its constant-size certificate replace that finite probe.
+There was no large search, Lean run, worktree, repository change, remote write,
+oracle invocation or delegated review. All new artifacts are confined to
+this persistent research directory. The checker creates no temporary files.
+
+The first remaining quantifier is exact optimization for every unequal-axis
+quadruple outside the proved regimes. A profitable mixed-axis example there,
+general K membership in original Q6.1, and Question 6.2 remain unresolved.
+QED.

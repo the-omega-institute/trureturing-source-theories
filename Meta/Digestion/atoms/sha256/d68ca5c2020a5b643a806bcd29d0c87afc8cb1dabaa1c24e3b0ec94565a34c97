@@ -1,0 +1,36 @@
+### 205.4. Matching four-edge physical periods
+
+In local coordinates $(0,\mathrm{active},\mathrm{parked})$ set
+$C=(0,t-r,1)$, $z=2t-r$, and $G=(1-2t)/3$. Direct native column minima give
+$$
+ C\xrightarrow{M_+}(0,z,1)-t\mathbf1/3
+ \xrightarrow{R}(0,z,1)-t\mathbf1/3
+ \xrightarrow{M_-}C+G\mathbf1
+ \xrightarrow{R}C+G\mathbf1.
+ \tag{205.12}
+$$
+Indeed $0\le t-r\le1$, $0\le z\le5/6<1$,
+$z\ge1-r$ because $2t\ge1$, and $z\ge1-t$ because
+$3t-r-1\ge2t-1\ge0$. Attaining predecessor triples at the four edges
+are $(0,1,0),(0,1,0),(0,2,0),(0,1,0)$; all competing predecessors satisfy
+the corresponding inequalities, including ties. Exchange $1,2$ for Y.
+Thus $F_{Q_h}(C_h)=C_h+4V_h\mathbf1$, where
+$C_X=(0,a-u,1)$ and $C_Y=(0,1,b-v)$ here denote eigenrows, distinct from
+the cross slacks in §205.2.
+
+If $B_{Q_h}(p,q)$ is the minimum cost of a whole four-edge Bob response,
+the eigenrow equality implies, for every $p,q$,
+$$
+ B_{Q_h}(p,q)\ge4V_h+(C_h)_q-(C_h)_p.
+ \tag{205.13}
+$$
+These inequalities telescope across periods without resetting intermediate
+Bob vertices. For every Bob start, $L$ from $A$, or $RL$ from $B$, gives
+exactly $(-1,-1,-1)$. Since $0\le C_h\le1$, this row is at least
+$C_h-2\mathbf1$. After $k$ periods the row is at least
+$C_h+(4kV_h-2)\mathbf1$. At most three further physical edges remain;
+critical entries are at least $-1$ and $R$ entries are nonnegative, so
+the remainder costs at most three. Since $V_h\le0$ and the prefix has
+length one or two, the score is at least $nV_h-5$ at every horizon.
+The one-edge prefix from $B$ is $R$ itself, with score zero.
+

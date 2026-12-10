@@ -1,0 +1,45 @@
+**Theorem 205.1 (Upper-angle cone and axis-frequency certificate).**
+Write $a=\theta_X,u=r_X,b=\theta_Y,v=r_Y$. On each axis assume
+$$
+ \frac12\le\theta_i<\frac56,\qquad
+ 2\theta_i-\frac56\le r_i<\theta_i.
+ \tag{205.1}
+$$
+For the literal inputs impose additionally $a,b\in K\setminus\mathbb Q$,
+$a\ne b$, and $u,v\in K$. In both the six-edge and eleven-edge games,
+for every separately prescribed or free Alice/Bob start and free terminals,
+$$
+ V_X=\frac{1-2a}{12},\qquad V_Y=\frac{1-2b}{12},\qquad
+ V=\max(V_X,V_Y)=\frac{1-2\min(a,b)}{12}\in K.
+ \tag{205.2}
+$$
+Here a scalar restriction restricts only Alice's critical choices to its
+axis; Bob keeps his entire graph, and all original charged preparations
+and the loop remain allowed. The proof works throughout the real region
+(205.1), including equal angles as an auxiliary extension.
+
+The smaller-angle axis $h$ attains the value with the four-physical-edge
+period $Q_h=(h_+R)(h_-R)$. The actual words $LQ_h^\infty$ from $A$ and
+$RLQ_h^\infty$ from $B$ attain this rate. Every corresponding finite-horizon
+optimum satisfies
+$$
+ nV-5\le H_n\le nV+7,
+ \tag{205.3}
+$$
+uniformly on (205.1); the same bounds hold for the scalar restrictions
+with $V$ replaced by $V_i$. More strongly, for every finite raw Bob row
+$S$ and every critical-pair word $w$ with $k_X,k_Y$ pairs of the two axes,
+$$
+ W(w;S)\le 2k_XV_X+2k_YV_Y+\min S+\frac13.
+ \tag{205.4}
+$$
+Signs, ordering, switches, length and terminal Bob vertex are unrestricted.
+For unequal angles an asymptotically optimal full physical word has zero
+density of critical pairs on the larger-angle axis, loops and preparations.
+Sparse mixtures may still attain the value.
+
+This region has interior in all four independent parameters. It is disjoint
+from (204.1), which has one angle below $1/2$, and uses a four-edge period
+instead of that region's ten-edge period. No maximality, universal
+no-mixing theorem or general Q6.1 resolution is asserted.
+

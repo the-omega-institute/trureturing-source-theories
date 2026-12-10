@@ -1,0 +1,12 @@
+## 205. Exact K-valued no-mixing on an upper-angle toll cone
+
+This independent addition follows §204 and preserves all preceding bytes.
+Its source pin is `d00cec0879dbe482e6c63557eb7d136fc5bd4f9a`.
+Use the literal unequal-axis games of §§203–204 and
+$K=\mathbb Q(\sqrt2)$. Meyerovitch and Young, *Rationality and computability
+of the covering radius for sofic shifts*, arXiv:2603.21449v1, supply the
+original game and Question 6.1. Alice chooses a whole physical walk before
+Bob minimizes over whole responding walks; both terminal vertices are free.
+The prescribed-start statements below strengthen these original free-start
+semantics without replacing them.
+
