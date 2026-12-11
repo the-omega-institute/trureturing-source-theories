@@ -1,0 +1,76 @@
+**Corollary 76.6 (Represented conductor and actual CSS flux).** Correct
+multiplicity recovery computes exactly
+$\ell=\operatorname{lcm}_{n_k>0}m/\gcd(m,k)$, with
+$\operatorname{im}\rho=C_\ell$ and $\ker\rho=\langle g^\ell\rangle$.
+The conductor-separated pairs of Proposition 76.3 attain the stated
+closed-case time powers, so asking only for the conductor does not
+improve those powers. No conductor-only optimal rank prefactor is
+deduced from Proposition 76.4's pigeonhole pairs.
+
+For a prime $p\mid m$ under the additional promise $U^p=I$, occupied
+$k=(m/p)a$ give the actual dual CSS logical-flux labels
+$a\in\mathbb F_p$. On the unchanged ambient graph, (76.5) may use
+arithmetic field parameter $p$ and the sharp exponent
+
+$$
+R=\begin{cases}3,&p\text{ odd},\ f=1,\\4,&\text{otherwise}.
+\end{cases}
+\tag{76.18}
+$$
+
+The corresponding Bernoulli powers are five and seven. These bounds
+recover supplied flat source labels, not encoded quantum states, and
+add no logical qudit or distance improvement.
+
+*Proof.* Character orders are the stated divisors, so the conductor
+formula is (75.11). The §73 cocycle is one on the first original
+alternate edge of each stage and zero on the other edges and tags.
+It pairs to one with every original $b_i$ and annihilates all faces
+modulo $p$. Thus $a$ times it is exactly the stated dual label under
+the homology/Pauli commutator pairing with the inherited ordered sign.
+A nonzero zero-sum integer difference on $p$ roots cannot have
+$\chi_1=0$: its polynomial would be a multiple of $\Phi_p$ with
+value zero at one. At odd $p$ and rank one, distinct sines give order
+three; $2\delta_0$ versus $\delta_1+\delta_{p-1}$ attains order four
+at rank two and after padding. For $p=2$, $\delta_0$ versus
+$\delta_1$ attains order four. These pairs have different conductors.
+The norm and graph bounds remain valid with arithmetic parameter $p$;
+the graph itself is not replaced by $A_p$. $\square$
+
+### 76.7. Fixed-time limitation, provenance and independent replay
+
+At any fixed positive algebraic $t$, §75 gives distinct exact readings
+for $M=\binom{f+m-1}{m-1}$ candidates. Their values lie in
+$[e^{-8t},1]$, so ordering them gives an actual same-rank pair with
+$0<|\Delta y(t)|\leq(1-e^{-8t})/(M-1)$. It need not separate
+conductors. Lindemann–Weierstrass supplies exact injectivity at that
+time, not an effective quantitative margin. This fixed-time obstruction
+and the rank-dependent shrinking window (76.5) are different statements.
+For an unnormalized trace, all separations are multiplied by $f$.
+
+The [author research proof](../../../replay/hodge-noise-76/author/instrument-noise-proof.txt)
+was developed on Theory pin `2d094fc83ee81b573a4d462a0dea28b780aa6316`.
+The [independent exact audit](../../../replay/hodge-noise-76/audit/independent-audit.txt)
+checked it against §§73–75 and the original complexes. Their bytes and
+attribution are retained; existing Theory sources remain The Omega
+Institute/CC-BY-4.0. The preceding written proofs publish the audited
+quantitative extension, while the earlier exact inversion, cycle
+construction and standard arithmetic/statistical ingredients retain
+their original attribution. No external-priority certification, new Pro
+review, Lean/kernel acceptance or frozen coverage is claimed.
+
+Run `python3 replay/hodge-noise-76/check_exact.py` for the adapted
+[author replay](../../../replay/hodge-noise-76/check_exact.py), or
+`python3 replay/hodge-noise-76/independent_replay.py` for the
+[independent implementation](../../../replay/hodge-noise-76/independent_replay.py).
+The latter imports no author mathematical helpers: it reconstructs the
+literal graph and cyclotomic arithmetic, checks 536 ports and 2,544
+family jets, 372 physical arithmetic families through $m=60$, the
+original real/Ramanujan witnesses, 52 rank cases with 17,027 candidates
+(at most 3,654 per case), flux restrictions, 949 nonzero real norms,
+sine-gap attainment at 13 odd primes, and four rigorous rational-time
+enclosures. The [expected outputs and hashes](../../../replay/hodge-noise-76/provenance.json)
+are finite corroboration of the universal proofs, not numerical heat
+fitting or a transcendence test. The scoped formalization follow-up is
+the existing [request #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943).
+

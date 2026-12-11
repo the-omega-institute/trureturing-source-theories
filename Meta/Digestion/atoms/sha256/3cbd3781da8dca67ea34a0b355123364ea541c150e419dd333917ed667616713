@@ -1,0 +1,67 @@
+**Proposition 76.4 (Sharper top-regime rank prefactors).** Write
+$\Delta_{\min}(t)=\min_{n\ne n'}|y_n(t)-y_{n'}(t)|$. For odd $m$
+and $f\geq2g$, put
+
+$$
+F=\lfloor f/g\rfloor,\quad d_p=(p-1)/2,\quad
+b_{\rm top}=g(4F)^{-(d_p-1)},\quad
+M_{\rm sym}=\binom{\lfloor F/2\rfloor+d_p}{d_p},\quad
+\tau_{\rm top}=\min\{\tau,\gamma/b_{\rm top}\},\quad R=4g.
+\tag{76.11}
+$$
+
+Then throughout $0<t\leq\tau_{\rm top}$,
+
+$$
+\frac{b_{\rm top}t^R}{4fR!}\leq\Delta_{\min}(t)
+\leq\frac{3\alpha_g gF\,t^R}{fR!(M_{\rm sym}-1)}.
+\tag{76.12}
+$$
+
+For fixed $m$, both coefficients have rank order $F^{-d_p}$. These
+full-multiplicity prefactor witnesses need not have different conductors.
+For even $m,f\geq g$, the exact limiting coefficient is
+$2\alpha_g g/[f(4g)!]$. For odd $m,g\leq f<2g$, it is
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_{\min}(t)}{t^{4g-1}}
+=\frac{\beta_g g}{f(4g-1)!}\,delta_{\sin}(p),\qquad
+\delta_{\sin}(p)=2\sin(\pi/p)\sin(\pi/(2p)).
+\tag{76.13}
+$$
+
+In these two cases choose respectively $b_{\rm top}=4g$ and
+$b_{\rm top}=4g/p^2$, and use the same definition of $\tau_{\rm top}$;
+the lower bound in (76.12) holds with the relevant $R=R_*$.
+
+*Proof.* At an odd top even jet, the period $b$ above is symmetric and
+has positive mass at most $F$. The nonzero $2A_g/g$ is an algebraic
+integer in the real $p$th cyclotomic field of degree $d_p$, with
+conjugates bounded by $4F$. Thus
+$|b_R|=\alpha_g|A_g|\geq b_{\rm top}$. The same tail estimate applies.
+For lower-order pairs, (76.6)'s proof gives at least
+$\gamma t^{R-1}/[4f(R-1)!]$, which dominates the claimed bound when
+$t\leq\gamma/b_{\rm top}$.
+
+For the upper bound choose all symmetric nonnegative $p$-vectors of
+mass $F$ given by $v_s=v_{-s}=x_s$ and
+$v_0=F-2\sum x_s$, with $\sum x_s\leq\lfloor F/2\rfloor$.
+There are exactly $M_{\rm sym}$ such vectors. Repeat each $g$ times
+and pad by $f-gF$ trivial eigenvalues. Their $A_g$ values are distinct:
+an equal-value difference would be a zero-sum multiple of $\Phi_p$
+of degree at most $p-1$, hence zero. They lie in an interval of length
+$2gF$, so a pair has $0<|\Delta A_g|\leq2gF/(M_{\rm sym}-1)$.
+Its tail is at most half its leading term by (76.7), giving (76.12).
+
+For even $m$ the last period is $(c,-c)$, so the least nonzero
+$|A_g|=2g$. In the odd intermediate-rank regime it is
+$\delta_s-\delta_t$. The sine-difference formula bounds each nonzero
+gap by $2\sin(\pi/p)\sin(\pi/(2p))$ from below. Compatible sum and
+difference residues attain both factors because two is invertible
+modulo $p$. Finally $\sin(\pi/p)\geq2/p$ and
+$\sin(\pi/(2p))\geq1/p$ give the rational lower constant.
+Taking the minimum over finitely many analytic pairs justifies the
+limiting coefficients. The numerical prefactor in (76.5) is deliberately
+conservative; these results distinguish its sharp time power from its
+nonoptimal general rank dependence. $\square$
+

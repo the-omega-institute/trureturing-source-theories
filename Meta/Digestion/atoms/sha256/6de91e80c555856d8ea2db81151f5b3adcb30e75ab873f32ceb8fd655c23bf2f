@@ -1,0 +1,53 @@
+**Theorem 76.1 (Exact rank-sensitive first jet).** Let $p$ be the least
+prime divisor of $m$, $g=m/p$, and
+$r_f=\max\{r:r\mid m,\ r<m,\ r\leq f\}$. For a nonzero difference
+$a=n-n'$ put $B=\sum a_k^+=\sum a_k^-\leq f$ and
+$\chi_r=\sum a_k\zeta_m^{rk}=A_r+iC_r$. Its first nonzero positive
+moment occurs at a proper divisor $r=r(a)$ of $m$, with
+
+$$
+r\leq\min\{B,g\},\qquad
+\nu(a)=\operatorname{ord}_{t=0}(y_n-y_{n'})=
+\begin{cases}4r-1,&C_r\ne0,\\4r,&C_r=0.\end{cases}
+\tag{76.2}
+$$
+
+Consequently, for the finite nonempty set of allowed differences,
+
+$$
+R_*(m,f)=\max_a\nu(a),\qquad 4r_f-1\leq R_*\leq4r_f.
+\tag{76.3}
+$$
+
+*Proof.* Write $M=4I-L_U$ and let $b_j$ be the $j$th derivative of
+$e^{4t}(Q_n-Q_{n'})$ at zero. Before the return threshold $2D+1$,
+the literal walk bound (75.2) gives diagonal winding support
+$|h|\leq\lfloor j/4\rfloor$ and transported-edge support
+$|h|\leq\lfloor(j+1)/4\rfloor$. If moments below $r$ vanish, then
+
+$$
+b_j=0\ (j<4r-1),\quad b_{4r-1}=-\beta_rC_r,\quad
+C_r=0\Longrightarrow b_{4r}=\alpha_rA_r,
+\qquad \beta_r\geq1,quad\alpha_r\geq2.
+\tag{76.4}
+$$
+
+Here $\beta_r$ is the negative winding coefficient of the actual edge
+walk, whose positive coefficient is zero by (75.8). If $w_a,w_b$ are
+the two rooted positive winding coefficients at length $4r$, then
+$\alpha_r=w_a+w_b$; each is at least one by local diamond repetition.
+When $C_r=0$ the edge contribution at order $4r$ vanishes. Thus both
+distinct diagonal roots are included. All closed lengths used here,
+including the extra closing edge, are below $2D+1$, since $r\leq g$.
+
+For $d_0=\gcd(m,r)$, the value $\chi_r$ is a cyclotomic conjugate
+of $\chi_{d_0}$; minimality forces $r=d_0$. If moments through $g$
+vanished, every nontrivial root order $n\mid m$ would be reached by
+$r=m/n\leq g$. Rational conjugacy and $\chi_0=0$ would make the
+degree-$<m$ polynomial $\sum a_kX^k$ vanish at all $m$th roots,
+forcing $a=0$. Finally the Jordan parts give two eigenvalue multisets
+of rank $B$. Equality of their first $B$ power sums forces equality
+of characteristic polynomials by Newton identities, proving $r\leq B$.
+Multiplication by $e^{-4t}/f$ preserves the first nonzero order.
+The lower bound in (76.3) follows from the physical pairs below. $\square$
+

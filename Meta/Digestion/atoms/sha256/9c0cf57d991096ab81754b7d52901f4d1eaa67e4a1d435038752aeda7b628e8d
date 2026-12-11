@@ -1,0 +1,11 @@
+**Proposition 76.3 (Physical near-collisions and all-rank criterion).**
+For a proper divisor $r\mid m$, put $n=m/r$ and
+$H_s(k)=\mathbf1_{\{k\equiv s\pmod n\}}$. Each $H_s$ has rank $r$,
+and its moment at $\ell$ is zero unless $r\mid\ell$, when it equals
+$r\zeta_n^{(\ell/r)s}$. The following are literal flat same-rank sources:
+
+| Condition | Multiplicities before common padding | First order | Conductors |
+| --- | --- | --- | --- |
+| $n$ even | $H_0$, $H_{n/2}$ | $4r$ | $r$, $2r$ |
+| $n$ odd | $2H_0$, $H_1+H_{n-1}$ | $4r$ | $r$, $m$ |
+| $n\geq3$ | $H_0$, $H_1$ | $4r-1$ | $r$, $m$ |

@@ -1,0 +1,25 @@
+## 76. Finite instrument-noise margins and sharp cyclic-port sample powers
+
+This appendix quantifies the positive coherent port (75.10) on exactly the
+isolated $A_m$ complexes of §§73–75. It retains all unit graph weights,
+the original $d=m+1$ stages, and either $D=d$ or the actual distinct-boundary
+lift $D=d+3\lceil\log_2(4m)\rceil$. Fix an edge $e=(a,b)$ incident to an
+original private vertex, oriented along its positive diamond cycle. In
+tree gauge the original chords carry $U$, with $U^m=I_f$; tags and the
+return chord carry identity. The known fibre rank is $f\geq1$, and
+$n=(n_0,\ldots,n_{m-1})$ is a nonnegative integer multiplicity vector
+with $\sum n_k=f$. Use precisely the actual edge transport $T_e$ in
+
+$$
+S_+\xi=\frac{|a\rangle\xi+i|b\rangle T_e\xi}{\sqrt2},\qquad
+y_n(t)=\operatorname{Tr}\!\left[e^{-tL_U}S_+(I_f/f)S_+^*\right]
+      =Q_+(t)/f\in[0,1].
+\tag{76.1}
+$$
+
+This is one normalized preparation and one binary positive effect.
+Coherent access to the actual transport is the calibration assumption
+already prescribed in (75.10); it is not obtained from an untwisted heat
+oracle. Full quantum-output access is a different experiment. The ambient
+torsion order $m$ is fixed, and sources obey the flat cyclic promise.
+
