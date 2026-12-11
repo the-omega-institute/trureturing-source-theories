@@ -1,0 +1,51 @@
+{
+  "theory_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "publication_base": "63d0cba01302b75917498e76372e5b48fd110bb0",
+  "section": 212,
+  "source_id": "meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v",
+  "attribution": {
+    "original_game": "Tom Meyerovitch and Aidan Young, arXiv:2603.21449v1, section 4 and Question 6.1",
+    "supplied_author": "Verbatim proof and replay in author/ own useful-plus deletion, finite closure and the strict/equality fixtures.",
+    "antecedents": "Sections 208–211 retain the native maps, bias, renewal bounds, pure rates and physical transfer.",
+    "publication_audit": "Context-informed independent mathematical audit and implementation; counted-level, repeated-cut, dense-macro and physical-scope checks. No subagent or diverse-model review."
+  },
+  "scope": "Exact field coefficient output on the entire stated section 211 physical family, all starts/free endpoints and native physical clocks. Does not settle arbitrary primitive-graph Q6.1 or Q6.2; no Lean/kernel or frozen claim.",
+  "arxiv_read": {
+    "date": "2026-12-11",
+    "current_version": "v1 only",
+    "abstract": "https://arxiv.org/abs/2603.21449",
+    "html": "https://arxiv.org/html/2603.21449v1",
+    "author_pdf_sha256": "070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1"
+  },
+  "validation": {
+    "independent_exit": 0,
+    "author_strict_exit": 0,
+    "author_equality_exit": 0,
+    "states_per_main_fixture": 1490,
+    "arcs_per_main_fixture": 6698,
+    "deletion_words": 2386,
+    "counted_level_states": [
+      6000,
+      16050
+    ],
+    "counted_level_arcs": [
+      27584,
+      74965
+    ],
+    "native_ingest_added": 7,
+    "coarse_fallbacks": 0,
+    "old_context_histories_preserved": 35,
+    "dense_unpruned_fixture_macros": true
+  },
+  "license": "Repository Apache-2.0; arXiv retains its source license.",
+  "artifacts_sha256": {
+    "author/equality-certificate.json": "efd6f9153ff88669f47c7f4447d874a82d5c2c0421e2abe9b6bdfbede0c2df9d",
+    "author/equality-result.json": "fbc3204e9fa7959cb50f7aa0364f3533bc10db19a61a46279e03f2d01bb39bd1",
+    "author/proof.txt": "8abd9d504d8bf1ae12e9f37ce3a74a6e290604e350d38b6e160f182fbdd906c6",
+    "author/replay.py": "76c2c1878e453e955e064c37718eaa470e8f423228f95977554aeedc4f3e3c19",
+    "author/strict-certificate.json": "5870403806eb3d5b6c9dea91948f914168a8ce6654934969d6e32aa22c04114d",
+    "author/strict-result.json": "154c6eac39bfa04310b02d09b7f900d57ba66951b6eabe38b78bdb7442011d79",
+    "independent-results.txt": "54ba8d2675a46a34eca81781d08034c6829d47214b3417719e4062f124c6bc7b",
+    "independent_check.py": "e9337acf015d1a063946df7afeebe4574f8148464dad15bae1c79feaf9cddedb"
+  }
+}

@@ -1,0 +1,372 @@
+Terminating exact output in the simultaneous tie: useful-plus deletion
+Research proof, 11 December 2026. No repository mutation or Lean claim.
+
+INPUTS AND ATTRIBUTION
+Theory pin: 2d094fc83ee81b573a4d462a0dea28b780aa6316.
+Read continuation V, sections 208--211; its pinned bytes are retained as
+pinned-208-211.txt. SHA256:
+51ab1154f7f3aa9f89a50d2b3bef0813a46ba87f0a85e1b083f1cc7972652f39.
+Read the literal PDF arXiv:2603.21449v1, especially the displayed game in
+section 4 (PDF p.7) and Question 6.1 (PDF p.21). Its SHA256 is
+070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1.
+Meyerovitch and Young own the original problem. Sections 208--211 own
+the physical matrices, single-X finiteness, bias, renewal bound, pure
+rates, standard finite cases, and physical transfer. The contribution
+here is the dominance pruning and the finite useful-plus closure below.
+
+THEOREM
+For the physical finite-Y family of section 211, the simultaneous tie
+p_X = p = -b_*/3 admits terminating exact field output, including when
+1/3+b_* < a_* < d=t-r and D>0. Together with the existing standard
+cases this supplies exact output for the entire stated physical family.
+It does not answer Q6.1 for arbitrary primitive graph pairs, and does
+not assert a finite deterministic evaluator of every word score.
+
+More precisely, construct a finite graph as specified below and take its
+maximum pair-cycle mean q. The answer is lambda=max(p,q), V=lambda/2.
+All graph entries and cycle means belong to K=Q(sqrt(2)) and all tests
+are exact in its specified real embedding. A finite attaining tail and
+comparison with every field threshold, including equality, terminate.
+For every independent prescribed/free Alice/Bob start, with both ends
+free as in the pin, H_n=nV+O(1) at every physical horizon. No edge payoff
+or duration is perturbed.
+
+1. THE NATIVE CENTERED DELETION
+Use global square rows S=s*1+(0,x,y), 0<=x,y<=1. Write U for the
+zero-price Y-plus with least excess a=a_* and angle b=b_*>0. All other
+zero-price Y-pluses have the same angle and greater excess, so their
+native physical matrices are entrywise <= U's matrix. Replacing them
+by U preserves duration and improves the full conditional row. This
+is exactly section 211's existing minimal-excess elimination. The same
+entrywise order holds for the minus sign, so an implementation may also
+coalesce those zero-price reset labels, or simply keep every reset arc.
+
+Let T_U denote the pair (critical edge followed by R), and center its
+gain at p=-b/3. The literal row identity of Lemma 210.2 gives
+
+ T_U(S)-p*1 =
+   s*1+(0,x,min(y+b,x-a))                 if x>=a,
+   s*1+(x-a,x,x-a)                       if x<a.
+
+In the second case this is componentwise <=S. In the first case it is
+componentwise <=S exactly when y>=x-a. Thus retain U only on the guard
+
+                    x>a AND y<x-a.                    (A)
+
+When retained, U has scalar gain exactly p, keeps x fixed, and strictly
+increases y to min(y+b,x-a). When it is not retained, DELETE it.
+This includes x=a and y=x-a: closed equality is deleted safely.
+
+This is an order assertion about three full conditional coordinates,
+not an assertion about an observed Bob endpoint. All centered maps
+T_e-p*1 preserve componentwise order and commute with scalar addition.
+Scan any complete renewal, skipping a U when (A) fails at the current
+retained row. Induction over the original word shows that the retained
+centered row dominates the original centered row at every scan point.
+After the final Y-minus both normalized rows are C=(0,1,0). If k letters
+were deleted, and (G,m), (G',m') are the original and retained gains and
+pair lengths, then
+
+                  G-mp <= G'-m'p,  m'=m-k.             (B)
+
+The order induction remains valid when prior deletions changed the row:
+the guard is always tested at the retained current row. Counted positive-
+price letters are not deleted. In particular any original renewal of
+mean >p has a retained renewal of at least that mean, since its positive
+centered numerator weakly increases while its denominator decreases.
+More generally if every retained renewal has mean <=lambda and lambda>=p,
+(B) proves the same for every original renewal. Saturated repetitions
+of U disappear under this rule; beneficial partial runs remain literal.
+
+2. A FINITE CLOSURE LEMMA (THE ALGORITHM'S TERMINATION PROOF)
+Fix 0<r<t<1 with t irrational, 0<b<1, 0<=a<1, and any finite set E
+of square seeds. Consider the exact X_+, X_- pair maps together with
+U only on (A). The set of normalized reachable rows is finite.
+This lemma needs no relation between a,d,b or p_X.
+
+Proof. Put q=1-t, d=t-r. The X maps are, with u=min(x,y-r),
+
+ X+: x'=min(x+t,1,y+d), y'=y, g=-t/3;
+ X-: x'=max(u-q,0), y'=min(1,y+(q-u)_+),
+     g=q/3-(q-u)_+.
+
+All X maps make y nondecreasing, as does every retained U. For X call
+the requested step uncut when x<=y-r and x<=q for plus, or x<=y-r and
+x>=q for minus. These are the CLOSED guards of section 208. An uncut
+step keeps y and adds t or t-1 to x. All its input phases lie in
+[0,1-r]. Irrational rotation by t hits the open forbidden arc (1-r,1)
+within a finite uniform number H of steps from every circle phase.
+Indeed the inverse translates of that arc cover the compact circle.
+Take H large enough that no uncut run has length >H. Physical endpoints
+0 and 1 remain distinct; a phase equal to 1 cannot be the input of an
+uncut step, so this circle hitting bound is valid at those endpoints.
+
+Define the finite translation set
+
+          T={n*t-k : 0<=k<=n<=H}.
+
+A strict X cut outputs active coordinate 0, 1, y+d, or y+d-1, with y
+always the NEW parked coordinate. For minus with u<q this is x'=0;
+for a coupling cut with u>=q it is y+d-1 and y stays fixed. Plus cuts
+give 1 or y+d. Subsequent uncut suffixes have length <=H. Before the
+first cut an X-only seed prefix also has length <=H. Consequently,
+within every X run whose first step is a cut, active coordinates have
+the forms c or y+c, with c in
+
+          C=({0,1,d,d-1} union {x0 : (x0,y0) in E})+T.
+
+The initial X run from a seed has the same property because x0+T is
+included. Seed values y0 need no symbolic dependence on variable y.
+
+Immediately after any nonempty retained U run, x-y>=a>=0. Since r>0,
+x>y-r, so the next X step is a STRICT COUPLING CUT, regardless of sign.
+Its plus output is min(1,y+d) with unchanged y; its minus output is
+max(y+d-1,0), with y'=max(y,1-d). In particular it forgets the previous
+active phase. This justifies reusing the SAME finite C for every X run,
+rather than generating a new translation alphabet at every switch.
+
+Compress each maximal consecutive retained U run to one block only for
+the following finiteness proof (the executable graph keeps its actual
+individual pairs and gains). In a block x is fixed, and
+
+            y_out=min(y_in+k*b, x-a),
+
+where 1<=k<=N=ceil(1/b); every retained pair strictly increases y and a
+block cannot continue once it saturates. At a block's input x=c or
+x=y_in+c for c in C (or it starts at a seed, already included). Its
+total y update is one of:
+
+  * a positive constant increment k*b;
+  * a reset to the fixed constant c-a, if x=c and it saturates;
+  * a positive constant increment c-a, if x=y_in+c and it saturates.
+
+For X-minus updates within a run, if the winning u is y-r, a changing
+y resets to 1-d. If u=x=c, a changing y is min(1,y+q-c) with q-c>0.
+If u=x=y+c, it resets to min(1,q-c). Equality of competing branches
+gives the same native output. Plus and uncut steps do not change y.
+The first X-minus after U was separately handled above and resets to
+1-d when changing. Capping at 1 is another fixed reset.
+
+Thus at X steps and whole U-block boundaries, y changes only by
+positive increments from the finite alphabet
+
+ I={b} union {q-c>0:c in C} union {c-a>0:c in C},
+
+or by increasing to a fixed target in the finite set
+
+ R0={1,1-d} union {min(1,q-c):c in C} union {c-a:c in C},
+
+discarding targets outside [0,1]. An increment k*b is k copies of b.
+Let delta=min I>0. Across a path, there are at most floor(1/delta)
+increment events (counting a k*b block as k) and at most |R0| strictly
+changing reset events: by monotonicity a fixed reset target cannot
+increase y a second time. All other steps preserve y. Equivalently y
+is a seed/reset target plus a bounded sum from I. Hence only finitely
+many boundary y values occur. Intermediate U-block values add j*b for
+0<=j<=N to a finite list and are also finite; x is fixed in each such
+block. All X rows use the finite types c or y+c above. Therefore the
+entire normalized pruned closure is finite.
+
+For a concrete bound, the number of nonempty retained U blocks is at
+most B=floor(1/delta)+|R0|, so the number of retained U pairs is at most
+N*B. This is intentionally a loose bound; it is not a search heuristic.
+For example a constant saturation of arbitrarily small increment is
+charged to its fixed reset target, not to delta. This distinction is
+essential. One may use the existing single-X closure between those
+finitely many U pairs instead of enumerating all bounded sums.
+
+At K inputs H is itself effectively obtainable: enumerate inverse
+translates of (1-r,1) until their union covers the circle. This is an
+exact finite interval-cover test using ordered K endpoints; terminate
+when every endpoint and every intervening cell is covered. Irrationality
+and compactness prove that this search terminates. Thus C, I, delta,
+R0, N and B are computable before any large enumeration. Alternatively,
+exact BFS without an a priori H terminates by the proven lemma. QED.
+
+3. THE FINITE EXACT OPTIMIZER AND EQUALITY CERTIFICATE
+Now impose the tie p=p_X=-b_*/3. If D<=0 use the existing direct answer.
+For D>0 let P be the Y-plus labels with positive c_j=p+b_j/3. If P is
+nonempty put c=min_{j in P}c_j and J=floor(D/c); otherwise put J=0.
+The renewal inequality of Lemma 211.1 proves that a renewal with more
+than J positive-price nonreset letters cannot beat p. A sharper weighted
+counter may be used, but is unnecessary. All zero-price Y-pluses have
+already been replaced by U.
+
+At level 0 take the finite pruned closure of {C} from part 2. At each
+level j<J, take all positive-price Y-plus images of level j, with their
+literal gains, and close the resulting finite seed set under the same
+pruned X,U maps at level j+1. Keep equal phases at different levels
+distinct. Retain the two X arcs, every U arc satisfying (A), counted
+Y-plus arcs to the next level, and EVERY Y_i-minus reset from EVERY
+vertex to (0,C). A reset has its own literal gain, resets normalized
+phase C, and physical duration two. No Bob state is reset. Each graph
+vertex and edge is an actual physical conditional-row transition.
+Part 2 proves that this graph is finite and that exact expansion halts.
+
+Compute its maximum cycle mean q by any terminating finite weighted
+graph algorithm over ordered K, and lambda=max(p,q). Every retained
+renewal is a closed graph walk and has rate <=lambda. Every omitted
+positive-price renewal has rate <=p by the unchanged original renewal
+bound. For a renewal within the price budget, apply part 1's pruning;
+the retained renewal belongs to the graph, and (B) bounds the original
+rate by lambda as well. Thus ALL complete renewals are bounded by
+lambda. Pure periods attain p. An attaining graph cycle is physically
+reachable from C, so it gives a genuine eventual periodic tail of rate
+q, with no online Bob information. Therefore section 211's renewal
+identity gives EXACTLY this lambda for the full pair core.
+
+In particular equality lambda=p is decided by a finite certificate:
+there is a graph potential v with
+
+                 g(u,v)+v_u-v_v <= p
+
+on EVERY retained arc, together with the proven deletion rule, finite
+closure and price budget. Conversely a graph cycle of mean >p supplies
+the strict incumbent. A potential can be found by finite longest paths
+at centered weights g-p after ruling out positive cycles. This is an
+equality certificate, not an unbounded search for a strict incumbent.
+All comparisons are closed and exact. No claim that positive losses in
+the section 210 bias have a uniform gap is needed.
+
+4. WHOLE OFFLINE RESPONSE, PHYSICAL CLOCK, STARTS AND THRESHOLDS
+The conditional recurrence is T_M(S)_j=min_i(S_i+M_ij); its iterates
+compute the minimum over Bob's entire responding path for the fixed
+whole Alice word. All preceding order inequalities concern this entire
+row. A renewal reset means normalized conditional row C, never a
+restart of Bob's actual vertex. Native pair gains telescope with the
+actual conditional rows, including all ties and Bob endpoint competitors.
+
+Apply sections 210--211's unchanged physical transfer. Initial and final
+incomplete renewals have bounded correction by the common X bias;
+complete renewals have no constant per renewal. Thus every square
+pair word of length k has gain <=k*lambda+O(1). Preparation-return
+pairs are dominated entrywise at the same duration by LL; an unmatched
+preparation is dominated by L. Fee 10 is unchanged, label by label.
+Loop cost is -1, while lambda>=p_X>=-t/3>-1/3, so the physical value is
+max(lambda/2,-1)=lambda/2. Here is a direct upper transfer that does not
+charge a renewal error once per loop. Every entry of the X-minus pair
+matrix is >-1: the critical matrix entries are >=-r-2(1-t)/3>-1 and
+R has nonnegative entries. Thus its native two-edge matrix dominates
+the one-edge matrix L entrywise. Replace each of l loops by an X-minus
+pair. The conditional row improves and physical length becomes n+l.
+Complete a final unmatched critical edge with one hypothetical R if
+necessary; it does not change the terminal minimum. The no-loop bound
+is (n+l+epsilon)*lambda/2+O(1), where epsilon is 0 or 1. Since lambda<=0,
+this is <=n*lambda/2+O(1), with one constant independent of the number
+of loops. Initial singular/forced-return fragments cost only a bounded
+constant. Lower attainment uses the actual period at its actual clock.
+
+From Alice B the initial R is compulsory. From singular Bob starts,
+apply the literal first pair or L; those finitely many rows become
+square. For the lower tail, L or RL gives a common finite constant row;
+a Y-minus reaches C and a finite graph path reaches the attaining
+cycle. If p rather than q wins, use the existing pure attaining period
+and bounded comparison of finite rows. A final unmatched critical edge
+has unchanged minimum after a hypothetical R. Free terminals permit
+every partial final period. Fixed prefixes, odd horizons and partial
+periods contribute O(1), uniformly over the finitely many prescribed/
+free start conventions. Hence H_n=n*lambda/2+O(1) for EVERY physical n.
+
+All field data are built from literal native min-plus matrices and
+finite operations in K. A finite graph maximum cycle mean is a cycle
+sum divided by an integer, so lambda and V are represented K elements.
+Return those coefficients, the attaining eventual tail, and compare
+V with a supplied z in K by the exact sign of V-z (including zero).
+The existing threshold-relative budget is not reused as a substitute
+for equality recognition. Here equality recognition is supplied by the
+new finite graph and its all-renewal upper proof.
+
+STATUS
+This is a standalone ordinary mathematical proof, with a supplemental
+native-matrix exact replay in replay.py. Neither proof nor replay
+claims Lean/kernel verification. The conclusion is restricted to the
+physical family in section 211; the literal paper's general Q6.1 and
+Q6.2 remain outside this claim.
+
+5. SUPPLEMENTAL EXACT FIXTURES AND EXECUTABLE ENTRY POINT
+Both fixtures use
+
+ t=sqrt(2)/2, r=8/25, b_*=t-2/3, a_*=19/50,
+ p=2/9-sqrt(2)/6.
+
+Exact field comparison verifies 1/3+b_*<a_*<d. The complete boundary
+X graph has an upper potential at p, and the period X_- R X_+ R X_- R
+has eigenrow (0,d,1) and physical rate p/2. Thus the tie is established
+independently by a native graph upper certificate and physical product.
+
+Equality fixture:
+ b_1=9/200,
+ a_1=(1-b_1+b_*)/3-1/1000=107/1125+sqrt(2)/6.
+Its pure-Y rate is <p; D=1/1000>0, c_1>D, so J=0. The finite pruned
+graph has 1490 vertices and 6698 arcs. Its exact feasible potential at p
+bounds EVERY arc; 752 U transitions are omitted and each is checked
+componentwise dominated by the centered identity. The answer is
+
+                       V=1/9-sqrt(2)/12.
+
+Strict fixture:
+ b_1=9/10, a_1=0, again with pure-Y rate <p and J=0. It has the same
+pruned normalized closure. The exact all-arc potential matches the
+8-physical-edge period (Y_*^+ R)^3 Y_1^- R and gives
+
+                       V=7/80-sqrt(2)/16 > p/2.
+
+In both cases a literal physical matrix product verifies the attaining
+row identity and ALL NINE Bob endpoint inequalities. The replay also
+checks all seven charged preparations, all free/singular Bob first rows,
+the forced initial return and common-reset entries. Those finite checks
+supplement, rather than replace, part 4's all-start/all-horizon proof.
+
+The common conservative bounds, computed BEFORE graph expansion, are
+H=4 with rotation max-gap 1-sqrt(2)/2<r, |C|=40,
+delta=sqrt(2)/2-7/10, |R0|=22, N=25, B=162, and N*B=4050.
+The phase graph expansion uses no guessed horizon bound or tolerance.
+
+Run from this directory, with Python 3 standard library and assertions:
+
+ python3 -B replay.py --fixture equality
+ python3 -B replay.py --fixture strict
+
+The supplied equality-certificate.json and strict-certificate.json can
+instead be verified without reachability search or optimization:
+
+ python3 -B replay.py --fixture equality --verify-saved
+ python3 -B replay.py --fixture strict --verify-saved
+
+The static replay checks the COMPLETE successor inventory, all native
+arc weights and all feasible-potential inequalities, every omitted U
+guard, reachability of every listed vertex, the original price budget,
+the pure-X upper graph, the attaining physical product and all nine
+Bob endpoints. It includes 23 explicit closed-guard/first-X-cut probes.
+Outputs are equality-replay.log, strict-replay.log and
+static-certificates.log; the exact summary files are *-result.json.
+
+For arbitrary represented inputs in the simultaneous tie, import the
+standalone module and call
+
+ solve_tie(t, r, [(b_1,a_1),...,(b_s,a_s)])
+
+with each field input represented by K(Fraction(rational_part),
+Fraction(sqrt2_part)). The default has no resource or length cutoff.
+It computes p_X by exact Karp optimization of the finite native X graph,
+computes all pure-Y rates, checks the tie, constructs the proven-finite
+pruned graph, and first tests the exact equality potential at p. If a
+positive cycle exists, exact Karp optimization computes the graph mean
+and a tight-arc cycle extracts the attaining tail. Karp uses two passes
+and O(number of vertices) field storage. Both phases are finite graph
+algorithms; this is not enumeration waiting for an incumbent. The
+returned fields include exact pair_rate and value, the attaining word
+and eigenrow, graph potential, normalized states, edges and original-Y
+index mapping. For pure-X equality the lower-tail entry uses bounded
+row comparison as in part 4; for a graph winner a finite prefix from C
+is also returned.
+
+generic-solver.log records a run of this reusable solver, without
+supplying p or a proposed answer, on the D>0 equality fixture. It returns
+V=1/9-sqrt(2)/12 and the three-pair X eigenperiod. A separate two-vertex
+positive-cycle test exercises exact Karp and tight-cycle extraction;
+the physical strict fixture above independently checks the positive
+value against a complete graph potential and actual physical product.
+
+No separate reviewer or oracle was used. The proof and replay are
+authored mathematical research, not a claim of external acceptance.

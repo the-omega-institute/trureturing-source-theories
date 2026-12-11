@@ -1,0 +1,62 @@
+**Lemma 212.3 (Finite useful closure from every finite seed list).** Fix $0<r<t<1$ with irrational t, $0<b<1$, $0\le a<1$, and any finite set of square seeds. Under the two native X pairs and U restricted to $x>a$, $y<x-a$, only finitely many normalized rows are reachable. Exact forward expansion at field inputs terminates. This lemma requires no further relation among a, b, $d=t-r$ and $p_X$.
+
+Proof. Put $q=1-t$, $d=t-r$, $u=\min(x,y-r)$. The literal pair maps are
+
+$$
+\begin{aligned}
+X_+:&\quad x'=\min(x+t,1,y+d),\quad y'=y,\quad g=-t/3,\\
+X_-:&\quad x'=\max(u-q,0),\quad y'=\min(1,y+(q-u)_+),\quad
+g=q/3-(q-u)_+.
+\end{aligned}
+\tag{212.5}
+$$
+
+All retained maps make y nondecreasing. Use §208.1's closed uncut X guards: $x\le y-r$, and $x\le q$ for plus or $x\ge q$ for minus. An uncut step keeps y and translates x by t or $t-1$. Its input lies in $[0,1-r]$. The inverse translates of the open forbidden arc $(1-r,1)$ cover the circle by irrationality; a finite subcover bounds every uncut run by some H. Physical zero and one stay distinct. In particular a physical phase one cannot be an uncut input, so using the circle for this bound loses no endpoint case.
+
+After a strict X cut the active coordinate, expressed using the NEW y, is $0,1,y+d$ or $y+d-1$. A minus with $u<q$ outputs zero; a coupling cut with $u\ge q$ outputs $y+d-1$ with y unchanged. Plus cuts output one or $y+d$. Let
+
+$$
+\mathcal T=\{nt-k:0\le k\le n\le H\},\qquad
+\mathcal C=(\{0,1,d,d-1\}\cup\{x_0:\text{seed }(x_0,y_0)\})+\mathcal T.
+\tag{212.6}
+$$
+
+These are finite sets. Every X row in a run starting at a seed, or starting with a strict cut, has active coordinate c or $y+c$ for some $c\in\mathcal C$.
+
+There is no accumulating new coefficient alphabet at switches. After any nonempty retained U run, $x-y\ge a\ge0$, whence $x>y-r$. The next requested X step is necessarily a STRICT coupling cut. Direct substitution gives its plus image $x'=\min(1,y+d)$ with unchanged y, and its minus image
+
+$$
+x'=\max(y+d-1,0),\qquad y'=\max(y,1-d).
+\tag{212.7}
+$$
+
+Thus it forgets the old active phase, and the SAME set $\mathcal C$ works for every X run.
+
+For this finiteness proof only, group consecutive retained U pairs into maximal nonempty blocks. The executable graph retains every individual pair. In a block x is fixed and
+
+$$
+y_{\rm out}=\min(y_{\rm in}+kb,x-a),\qquad 1\le k\le N=\lceil1/b\rceil.
+\tag{212.8}
+$$
+
+At its input, x is c or $y_{\rm in}+c$. A nonsaturated block adds kb. A saturated block with $x=c$ resets y to the fixed target $c-a$; a saturated block with $x=y_{\rm in}+c$ adds the positive constant $c-a$. For X-minus changes, the winning branch $u=y-r$ resets y to $1-d$. If $u=x=c$, a change is $y\mapsto\min(1,y+q-c)$ with $q-c>0$; if $u=x=y+c$, it resets to $\min(1,q-c)$. Tied winning branches agree on the native output. Capping at one is a fixed reset. Equation (212.7) covers the first X after each U block.
+
+Consequently, at X steps and U-block boundaries, every changing y update is a positive increment from the finite alphabet
+
+$$
+\mathcal I=\{b\}\cup\{q-c>0:c\in\mathcal C\}\cup\{c-a>0:c\in\mathcal C\},
+\tag{212.9}
+$$
+
+or an increase to a fixed target in
+
+$$
+\mathcal R=\bigl(\{1,1-d\}\cup\{\min(1,q-c):c\in\mathcal C\}
+\cup\{c-a:c\in\mathcal C\}\bigr)\cap[0,1].
+\tag{212.10}
+$$
+
+Count kb as k copies of b. With $\delta=\min\mathcal I>0$, monotonicity and $y\le1$ allow at most $\lfloor1/\delta\rfloor$ increment events along a path. Each fixed reset target can strictly increase y at most once, so there are at most $|\mathcal R|$ changing resets. Thus y is a seed/reset target plus a bounded sum from a finite alphabet. In particular a constant saturation with an arbitrarily small increase is charged to its fixed reset target; it is not falsely bounded below by $\delta$. Every U block strictly increases y, so there are at most $B=\lfloor1/\delta\rfloor+|\mathcal R|$ blocks and at most NB useful U pairs. Intermediate block rows add $jb$ for $0\le j\le N$ to finitely many inputs and keep x fixed. The X rows use (212.6), proving finiteness of every row, not just the block boundaries.
+
+At K inputs an H can also be computed by enumerating inverse open arcs until their union covers the circle, checking endpoints and intervening cells by exact field order. Irrationality proves termination. A strict maximum-gap certificate for the rotated endpoints is another sufficient terminating test. The algorithm may instead expand exact successors without computing H: the proven finiteness guarantees termination. No unrepresented-real algorithm is claimed. $\square$
+
