@@ -61,3 +61,7 @@ Conversely, if an allowed (k)-direction collection is dependent, realize its per
 The MSRD/MR-LRC composition is established coding theory: see Martínez-Peñas–Kschischang, arXiv:1809.11158, Construction 1, Proposition 1, and Theorem 2. The present statement translates that rank-profile condition into a deterministic positive-uniform tensor realization and proves exact RT for every individual boundary subset of this bouquet topology. Perfect-tensor RT for connected regions and probabilistic random-stabilizer exactness are known, but do not provide this deterministic all-subset finite-field bouquet statement. No claim is made for arbitrary graphs, arbitrary phases, or gravitational duality.
 
 Bertrand's postulate gives a prime (p) with (k<p<2k), so (Q=p^2<4k^2).
+
+## Reproducing the finite certificate
+
+Download the linked source and run `python3 verify_bouquet_k_msrd.py`. The default command evaluates k = 2, 3 and 4. It checks 256, 4,096 and 65,536 boundary subsets respectively, and reports the rank, cut and entropy comparisons for each case. [Certificate source](https://github.com/the-omega-institute/trureturing-tools/blob/1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/rt/verify_bouquet_k_msrd.py)
