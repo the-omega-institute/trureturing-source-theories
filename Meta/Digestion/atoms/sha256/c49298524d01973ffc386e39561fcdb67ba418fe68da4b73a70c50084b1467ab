@@ -1,0 +1,11 @@
+### 218.2. A sharp closed reward interval with every-horizon bounds
+
+Put $s=\sqrt2$, $p=1$, $q=s$, $R=3/4$, $t_P=t_N=1$, $t_J=\rho$. Alice has one vertex with the three loops. Thus both graphs are primitive, Bob is complete on two states, and the actual matrices are
+
+$$
+P=\begin{pmatrix}3/2&9/4\\5/4&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}1-s/2&7/4-s/2\\7/4+s/2&1+s/2\end{pmatrix},\quad
+J_\rho=\begin{pmatrix}\rho+3/4&\rho\\\rho&\rho+3/4\end{pmatrix}.
+\tag{218.5}
+$$
+

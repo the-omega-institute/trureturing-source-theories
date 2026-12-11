@@ -1,0 +1,326 @@
+INDEPENDENT AUDIT — APPROVE
+12 December 2026; ordinary mathematical review and exact Python replay.
+Mathematical acceptance and publication remain the owner's decisions.
+
+Audited proposal:
+  ../q61-three-matrix-membership/proof.txt
+  SHA-256 e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2
+Audited author program:
+  ../q61-three-matrix-membership/replay.py
+  SHA-256 b9fe9dca4a438cd8bd790c817bee2701396e1aa0e00b3d2fa1b669cff9bfdba6
+Immutable Theory: 1cfb207a24cbc172890aef5009f46c164ccecaff.
+
+No mathematical blocker was found in Theorem 1, Theorem 2, Proposition 3,
+or the reset-return discussion, with their stated hypotheses. The
+conclusions concern a narrow-radius three-matrix class and a strict
+counterexample to deletion down to two matrices. They do not answer
+unrestricted two-state or three-matrix field membership, and do not
+provide two-state undecidability or nonmembership.
+
+1. Actual question, immutable sources and antecedent
+
+I read the actual Meyerovitch–Young v1 equation (6) and Question 6.1.
+Independent HTTP GETs of the v1 HTML and abstract both succeeded; their
+byte hashes match the supplied saved HTML exactly. The abstract's
+submission history lists v1, 22 March 2026 23:37:47 UTC. The original
+paper is Tom Meyerovitch and Aidan Young, Rationality and computability
+of the covering radius for sofic shifts, arXiv:2603.21449v1, CC BY 4.0.
+This is a source/version check, not an external novelty survey.
+
+The controlling displayed definition is
+  V_n = max_{p in W_n(H)} min_{q in W_n(G)} sum_i P(q_i,p_i),
+  V = lim V_n/n.
+Thus Alice fixes a WHOLE legal walk and Bob subsequently minimizes over
+his WHOLE responding walk. Both endpoints of the walks in that display
+are unrestricted. The preceding prose repeats H where Bob's graph
+should be G; I used the displayed definition, not that typographical
+repetition. Q6.1 separately asks for a terminating exact-value algorithm
+and membership in Q(sqrt(2)) for arbitrary primitive graph pairs.
+
+All Theory reads used git show at the exact pin, with GIT_NO_LAZY_FETCH=1
+and GIT_OPTIONAL_LOCKS=0, in the shared source checkout. Its moving HEAD
+was not used as the source. The base volume and Continuations I and V
+were checked at that pin. source-receipt.json records complete file
+hashes, section locations and source identity; source-context.txt
+preserves the relevant excerpts.
+
+The attribution checks pass:
+* Section 22's fixed-alphabet exact-output impossibility uses complete
+  NINE-state Bob and promises values in K. It is not nonmembership and
+  does not establish the same hardness with two-state Bob.
+* Section 63 and ancestor proof section 3 already give the discrete orbit
+  lemma for two isometries with a reflection, including two reflections.
+* Sections 64–65 include the mortality method and later arbitrary-
+  controller exact algorithm for two physical matrices. The proposal
+  correctly credits that later algorithm instead of treating its
+  reset-versus-uncut comparison as still open.
+* Section 97 already contains the signed clipping normal form, matrices
+  (97.8)–(97.9), and a sufficient finite-search criterion. Section 27
+  concerns full-guard translation occupation matching.
+* Sections 216–217 concern the same eleven-edge THREE-state-Bob family,
+  respectively its natural cap and exact negative values on two domains.
+  They are not unrestricted three-matrix/two-state results.
+
+Both ancestor files in next-q61-value-membership-finite-alphabet-20261203
+are byte-identical to their published pinned counterparts. Their hashes
+are exactly the two hashes quoted in proposal lines 55–57.
+
+The present orbit GROUP lemma is therefore prior. The specific addition
+verified here is the narrow-radius reduction of magnitude dynamics to
+that lemma, together with the explicit strict three-matrix example and
+its interval/certificate/reset analysis. No external priority judgment
+is made. Section 97.1's original orientation-lift test need not apply:
+the P,N loops have opposite shifts 1,-sqrt(2) and rational rank two in
+the connected lift. Finiteness follows from the actual narrow guards.
+
+2. Physical matrices, reflection and all endpoint conventions
+
+For a score row A, direct column minima give
+  A'_j = min_i(A_i+M(i,j)).
+With x=A_0-A_1 and m=(A_0+A_1)/2, the three matrices give exactly
+  P: x'=clip(x+p),  m'-m=t_P-|x+p-x'|/2;
+  N: x'=clip(x-q),  m'-m=t_N-|x-q-x'|/2;
+  J: x'=-clip(x),   m'-m=t_J-|x-clip(x)|/2,
+where clipping is to [-R,R]. The equality cases agree. In particular
+J is a genuine slope -1 reflection on the positive-length interval
+[-R,R]; its diagonal excess R is retained. It is not a projective reset
+inside that strip. All twelve costs are finite, and Bob has both loops
+and both cross transitions. P,N,J are three distinct physical matrices.
+
+Every physical edge has duration one. The scalar m is retained throughout,
+and the literal free terminal score is m-|x|/2. The dynamic program uses
+both incoming candidates in each column, including switches by Bob.
+Alice's choice of a next letter can be computed from the entire prefix's
+deterministic score row without observing Bob's realized state; this
+still defines a predetermined whole Alice word, not an online game.
+
+Free Bob start is (0,0). A fixed Bob start has one finite initial entry;
+the first physical matrix makes both entries finite and its row
+difference is +R or -R. Thereafter the same recurrence applies. The
+free-start minimizing Bob walk can have only its FIRST edge replaced to
+start from any prescribed Bob vertex, preserving the first destination
+and every later edge. Completeness proves, word by word for n>=1,
+  0 <= W_fixed-W_free <= max_{e,i,i',j}|M_e(i,j)-M_e(i',j)|.
+For the explicit matrices that constant is sqrt(2)+3/4, independent of
+rho. Consequently the asymptotic value and the claimed fixed-start
+upper/lower bounds follow. At n=0 the optimal score is zero directly.
+
+For arbitrary primitive Alice, the correct graph has states (actual
+Alice vertex, signed difference), and only ACTUAL outgoing Alice edges.
+One starts from the specified vertex and x=0, or all permitted initial
+vertices if the start is free. Every transition retains edge identity.
+For fixed Bob starts one may instead seed the actual post-first-edge
+profiles. No infeasible full-alphabet path is added. Primitive common-
+length connectors, together with monotonicity, additive homogeneity and
+sup-norm nonexpansiveness of the min-plus updates, transfer values among
+Alice starts with only constant time and bounded score changes. They
+also transfer an attaining periodic TAIL even if its exact score phase
+after the connector differs. Terminals remain free throughout.
+
+The independent replay additionally checked a genuinely constrained
+three-vertex primitive controller with edges
+  0--J-->0, 0--P-->1, 1--N-->0, 1--P-->2, 2--J-->1.
+Its actual products have 12,12,13 reachable states for the three free-
+Bob Alice starts and value 9/10 in each case. The actual first-row
+profile explorations for each fixed Bob start give that same value.
+This test illustrates the controller bookkeeping; the arbitrary-
+controller assertion is justified by the proof, not by this example.
+
+3. General finite-orbit theorem, INCLUDING the closed radius boundary
+
+For R<=p,q, an uncut P from x in [-R,R] must have
+  x<=R-p<=0 and x+p>=p-R>=0.
+Thus |x'|=p-|x|. An uncut N similarly starts nonnegative and ends
+nonpositive, giving |x'|=q-|x|. J preserves |x|, while a strict clip
+sets |x'|=R. These statements include p=R, q=R, x=0 and guard endpoints;
+no positive lower bound on an overshoot is assumed. The sign remains
+part of the later scoring graph, so taking magnitudes proves finiteness
+without identifying states with different successors or gains.
+
+Starting from magnitude 0, or R after a strict clip (also the seed for
+a prescribed Bob start), all magnitudes therefore belong to the orbits
+of r_p(u)=p-u and r_q(u)=q-u. For d=|p-q|>0 the orbit from z is contained
+in (z+dZ) union (p-z+dZ), since two reflections compose to translation
+by p-q. Intersect with [0,R]. Each such lattice has at most
+floor(R/d)+1 points; two seeds give at most 4(floor(R/d)+1) magnitudes
+and at most twice that many signed states. If p=q each seed's orbit is
+contained in {z,p-z}. This establishes a finite over-cover even when
+p/q is irrational and uncut trajectories are immortal. Guards and Alice
+legality only reduce reachability; they are enforced in exploration.
+
+The finite reachable product graph labels each edge with its actual
+mean gain in F and native unit duration. The largest reachable simple-
+cycle mean lambda is in F. Cycle deletion bounds every length-n path's
+gain above by n lambda+O(1); reaching and repeating a maximizing cycle,
+then taking its partial prefix, gives n lambda-O(1) at every large n.
+Free terminal correction has absolute size at most R/2. This proves
+the actual optimized value and an eventually periodic word attaining
+its LIMITING rate. It does not assert a single word exactly optimizes
+every finite horizon.
+
+For rational-pair K inputs, exact comparisons, equality, relevant floors,
+BFS closure and finite maximum cycle means are effective. Theorem 1's
+algorithmic assertions are explicitly for represented K; no computation
+on unrepresented arbitrary real rewards is inferred from its field-
+membership assertion over general F. No mortality promise or cutoff
+on the time to the next reset is needed.
+
+4. Exact example, reward endpoints and every physical horizon
+
+The independent program constructs the graph from the LITERAL matrix
+column minima, independently of the author's phase-graph construction.
+It finds precisely the nine signed states in table (9) and checks all
+27 transitions and actual mean gains against the author receipt. All
+states have explicit legal access words. There are 30 simple cycles:
+11 uncut and 19 containing a strict reset. The cycle enumeration keeps
+parallel letter edges and counts each directed cycle up to rotation.
+
+Independently of potential (10), each simple cycle's mean has the form
+constant+(number of Js/duration)*rho. Intersecting ALL inequalities
+  cycle mean <= (3+rho)/4
+gives exactly
+  7/2-2sqrt(2) <= rho <= 1.
+The proposed potential provides a second, wordwise proof. I verified
+every displayed slack in (11), every terminal inequality (12), and all
+nonnegativities at the two interval endpoints. All these expressions
+are affine in rho on a graph whose states and clips do not depend on
+rho, so this establishes the complete real interval, not sample points.
+Here a=(1-rho)/4 lies in [0,sqrt(2)/2-5/8] with upper end <1/12.
+For nonzero states |x|>=1/4, H_i>=0, and H_0<=1/8; these justify the
+terminal correction used in the all-word upper bound.
+
+The native eight-letter uncut cycle C=NPJPNPJP from +3/4 has trajectory
+  3/4, 3/4-s, 7/4-s, s-7/4, s-3/4,
+  -3/4, 1/4, -1/4, 3/4,    s=sqrt(2).
+Both boundary ties are uncut. Its mean gain is 6+2rho, not a compound
+one-step reward. Prefix P from physical zero reaches +3/4 with mean
+gain 7/8. Prefix deviations inside C are
+  0,a,2a,-a,0,a,2a,-a,0.
+Together with |x|/2<=3/8 these prove for every n>=0
+  n(3+rho)/4-1/2 <= A_n <= n(3+rho)/4.
+No incomplete period or terminal minimum has been dropped. The fixed-
+start bounds follow from the uniform first-edge comparison in part 2.
+The independent replay also checks the actual predetermined PC-infinity
+prefix through 321 horizons at both endpoints and optimized exact
+physical-state dynamic programming through n=256 at both endpoints and
+rho=4/5. These are additional crosschecks, not substitutes for the proof.
+
+Below rho_0=7/2-2s, B=NPNPJP from +3/4 has duration six, gain
+rho+25/4-s, and exactly one strict reset, on its THIRD letter. It is
+physically reached by prefix P and returns to the same phase. Its rate
+exceeds (3+rho)/4 by (rho_0-rho)/12 for EVERY rho<rho_0. At rho_0 it
+ties. Above rho=1, J alone from physical zero gives rate rho, exceeding
+(3+rho)/4. At rho=1 it ties. Thus the formula's parameter interval is
+indeed precisely the stated CLOSED interval. The irrational example
+rho=4/5+(s-1)/100 has V=379/400+s/400 as stated.
+
+5. Pair restrictions and strictness
+
+Independent cycle means and independently constructed upper potentials
+agree with the stated pair values throughout the interval. I also
+checked the actual printed pair potentials, including the transient
+initial entries; negative transient potentials cause no problem.
+Each pair graph has six simple cycles. The actual lower cycles are
+  PN: NPNPP, duration 5, gain 6-s;
+  PJ: JPJP, duration 4, gain 2+2rho;
+  NJ: JNJN, duration 4, gain 2+2rho.
+The PN cycle has strict resets at letters 3 and 5; the other two are
+uncut. The actual access prefixes P,P,N reach the respective phases.
+The PN reachable graph has no uncut directed cycle, consistently with
+the proof's statement. Completeness handles prescribed Bob starts.
+
+Consequently
+  V(P,N)=(6-s)/5,   V(P,J)=V(N,J)=(1+rho)/2.
+The minimum full-minus-PN gap over the closed interval is
+  (17-12s)/40>0,
+using 289>288. The full-minus-reflected-pair gap is (1-rho)/4, strictly
+positive exactly for rho<1 in that interval. At rho=4/5 the values are
+  full 19/20; PN (6-s)/5; PJ=NJ=9/10,
+with gaps (4s-5)/20>0 and 1/20. Thus the strict pair-deletion and closed-
+threshold counterexamples really use three distinct physical matrices,
+one primitive Alice vertex, and the original complete two-state Bob.
+At rho=1 the reflected pairs tie; no strictness is claimed there.
+
+6. Reset-containing returns and why the finite graph still works
+
+At rho=4/5, the maximum uncut simple-cycle mean is 19/20. The largest
+resetting simple-cycle mean is achieved by B=NPNPJP and is
+  (141/20-s)/6 = 47/40-s/6 < 19/20.
+The independent enumeration confirms both exact expressions. Every
+reset-containing closed walk decomposes into simple cycles, at least
+one of which contains a reset. Every other cycle has rate <=19/20.
+Since durations are positive, the walk's duration-weighted average is
+STRICTLY below 19/20. State zero is transient apart from its J loop
+and cannot contribute a reset-containing closed walk.
+
+This does NOT imply the supremum of reset-return rates is the best
+resetting SIMPLE-cycle rate. From reset profile +R, the word C^kP has
+its first strict reset precisely at its final P, returns to +R, and has
+  duration 8k+1; gain 8k*(19/20)+1/2.
+Its rate is
+  19/20 - (9/20)/(8k+1),
+strictly below and increasing to 19/20. Therefore the supremum over
+all reset-containing closed walks, and already over these first-reset
+self-returns, is 19/20 and is not attained. The replay directly checks
+the salient k=0,1,2,7,31 witnesses, including all intermediate states,
+gains, unit durations and the absence of earlier strict clips.
+
+The first-reset-arrow multigraph has finitely many reset profiles but
+infinitely many arrows and unbounded physical arrow durations. No finite
+duration cutoff for its supremum follows from profile finiteness. The
+ordinary EXPANDED physical graph, however, really has nine signed states
+and 27 unit edges. Its simple cycles can be enumerated finitely. Long
+first-return arrows are ordinary long walks with repeated internal
+states there; they insert uncut cycles. The maximum cycle mean computes
+the FULL value without requiring a reset supremum to be attained or
+separated from the uncut rate. This distinction is explicit and correct
+in proposal section 6; it is not a gap being repaired by the audit.
+
+The ancestor's affine reward/displacement sufficient criterion fails
+at this example for the stated reason. On each orientation sheet the
+P,N loop equations with equal reward 1 force h=0 and lambda=1. Summing
+the two J crossing equations then forces rho=lambda, false at rho=4/5.
+Failure of that sufficient certificate is not a nonmembership result.
+
+7. Executed verification and deliverables
+
+Independent replay:
+  python3 -I -B independent_replay.py
+Exit status 0; empty stderr. No author module is imported. All arithmetic
+uses exact rational pairs and rational-square ordering, without floats.
+The graph is reconstructed by raw column minima. It verifies the nine-
+state closure, all edge gains, 30 cycles, exact reward interval, printed
+potentials/slacks, pair values, native clock witnesses, reset supremum
+sequence, constrained Alice products and the all-horizon certificates.
+It also checks 147 generic normal-form cases covering equal p=q,
+p=R or q=R, inactive branches, boundary ties, negative rewards and
+inputs outside the invariant strip.
+
+The literal offline crosscheck enumerates every Alice word through
+horizon six with free Bob start, and all fixed-Bob responses through
+horizon four: 1,333 word/start checks and 115,082 complete Bob walks.
+Actual sums, raw column minima, accumulated means and terminal minima
+agree exactly. Both terminal Bob vertices remain available throughout.
+
+I separately reran the original author program from its immutable source
+path with the audit directory as its output working directory. It exited
+0 with empty stderr and produced an output BYTE-IDENTICAL to the supplied
+author replay-output.json, SHA-256
+  e4b54d090bb88350d658fc172f0be9ffaa1b73b5ec3859bd6b81573012879a7d.
+Its graph, values and cycle counts agree with the independent replay.
+Source hashes were checked again at closure; no audited input changed.
+
+Essential audit files are audit.txt, independent_replay.py and
+independent-replay-output.json. source-receipt.json and source-context.txt
+identify the exact sources. The two replay stdout files and reproduced
+author-replay-output.json preserve execution evidence; stderr files are
+empty. Required runner result.json and completion.sentinel are published
+separately in the specified runner attempt directory, atomically in the
+required order.
+
+No repository edits, new worktree, Lean, Pro, delegation, external writes
+or publication were performed. All worker-created artifacts are confined
+to the assigned audit directory and required runner attempt directory.
+No worktree, package download, cache, test clone or build was created, so
+none requires cleanup. Durable audit/replay evidence is retained as the
+requested delivery. Acceptance and publication remain with the owner.

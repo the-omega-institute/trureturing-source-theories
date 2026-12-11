@@ -1,0 +1,4 @@
+## 218. Narrow-radius three-matrix field membership and strict pair deletion
+
+This addition uses immutable Theory `aca843a789e4e279346b38c349f39ba24a06f3fd`. It concerns the literal offline game of Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 and equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice fixes a whole legal walk before Bob minimizes over his whole responding walk. Both terminal vertices are free. The results below extend a bounded physical class; unrestricted Q6.1 remains outstanding.
+

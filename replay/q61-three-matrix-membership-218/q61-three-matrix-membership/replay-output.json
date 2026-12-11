@@ -1,0 +1,1863 @@
+{
+  "arithmetic": "rational pairs a+b*sqrt(2); exact sign by rational squares",
+  "parameters": {
+    "p": [
+      "1",
+      "0"
+    ],
+    "q": [
+      "0",
+      "1"
+    ],
+    "radius": [
+      "3/4",
+      "0"
+    ],
+    "translation_rewards": [
+      "1",
+      "0"
+    ],
+    "reflection_reward": [
+      "4/5",
+      "0"
+    ]
+  },
+  "matrices": {
+    "P": [
+      [
+        [
+          "3/2",
+          "0"
+        ],
+        [
+          "9/4",
+          "0"
+        ]
+      ],
+      [
+        [
+          "5/4",
+          "0"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ]
+    ],
+    "N": [
+      [
+        [
+          "1",
+          "-1/2"
+        ],
+        [
+          "7/4",
+          "-1/2"
+        ]
+      ],
+      [
+        [
+          "7/4",
+          "1/2"
+        ],
+        [
+          "1",
+          "1/2"
+        ]
+      ]
+    ],
+    "J": [
+      [
+        [
+          "31/20",
+          "0"
+        ],
+        [
+          "4/5",
+          "0"
+        ]
+      ],
+      [
+        [
+          "4/5",
+          "0"
+        ],
+        [
+          "31/20",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "solutions": [
+    {
+      "letters": [
+        "P",
+        "N",
+        "J"
+      ],
+      "states": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/4",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0"
+        ],
+        [
+          "3/4",
+          "-1"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "7/4",
+          "-1"
+        ],
+        [
+          "-3/4",
+          "1"
+        ],
+        [
+          "-1/4",
+          "0"
+        ],
+        [
+          "-7/4",
+          "1"
+        ]
+      ],
+      "value": [
+        "19/20",
+        "0"
+      ],
+      "period": "NPJPNPJP",
+      "period_start": 1,
+      "period_gain": [
+        "38/5",
+        "0"
+      ],
+      "potential": [
+        [
+          "1/40",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ],
+        [
+          "1/20",
+          "0"
+        ],
+        [
+          "1/20",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ],
+        [
+          "3/20",
+          "0"
+        ],
+        [
+          "3/20",
+          "0"
+        ]
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "7/8",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "11/8",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-9/20",
+            "1/2"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "J",
+          "target": 0,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "3/20",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "1/2",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "9/20",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "N",
+          "target": 3,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "J",
+          "target": 2,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "P",
+          "target": 4,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "1",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-1/20",
+            "1/2"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "J",
+          "target": 1,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/10",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "P",
+          "target": 5,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "7/4",
+            "-1"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-4/5",
+            "1"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "J",
+          "target": 6,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/10",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "3/4",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "1/10",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "3/2",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-3/5",
+            "1/2"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "J",
+          "target": 7,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "0",
+            "1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "17/20",
+            "-1/2"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "9/4",
+            "-1"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-27/20",
+            "1"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "J",
+          "target": 8,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "5/4",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-3/10",
+            "1/2"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "J",
+          "target": 3,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "5/4",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-1/5",
+            "1/2"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "J",
+          "target": 4,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "3/10",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "P",
+          "target": 6,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "1/2",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "11/20",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "J",
+          "target": 5,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "3/10",
+            "0"
+          ]
+        }
+      ],
+      "simple_cycle_count": 30,
+      "best_uncut_cycle_rate": [
+        "19/20",
+        "0"
+      ],
+      "best_resetting_simple_cycle_rate": [
+        "47/40",
+        "-1/6"
+      ]
+    },
+    {
+      "letters": [
+        "P",
+        "N"
+      ],
+      "states": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/4",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0"
+        ],
+        [
+          "3/4",
+          "-1"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "7/4",
+          "-1"
+        ]
+      ],
+      "value": [
+        "6/5",
+        "-1/5"
+      ],
+      "period": "NPNPP",
+      "period_start": 1,
+      "period_gain": [
+        "6",
+        "-1"
+      ],
+      "potential": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "9/20",
+          "-1/5"
+        ],
+        [
+          "-1/5",
+          "1/5"
+        ],
+        [
+          "13/20",
+          "-2/5"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "17/20",
+          "-3/5"
+        ]
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "7/8",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "11/8",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "3/20",
+            "1/10"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "1/2",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "7/10",
+            "-1/5"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "N",
+          "target": 3,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "P",
+          "target": 4,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "1",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "1/5",
+            "3/10"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "P",
+          "target": 5,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "7/4",
+            "-1"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "3/10",
+            "1/5"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "3/4",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "3/2",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-1/10",
+            "1/10"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "0",
+            "1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "8/5",
+            "-11/10"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "N",
+          "target": 2,
+          "gain": [
+            "9/4",
+            "-1"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "simple_cycle_count": 6,
+      "best_uncut_cycle_rate": null,
+      "best_resetting_simple_cycle_rate": [
+        "6/5",
+        "-1/5"
+      ]
+    },
+    {
+      "letters": [
+        "P",
+        "J"
+      ],
+      "states": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/4",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "-1/4",
+          "0"
+        ]
+      ],
+      "value": [
+        "9/10",
+        "0"
+      ],
+      "period": "JPJP",
+      "period_start": 1,
+      "period_gain": [
+        "18/5",
+        "0"
+      ],
+      "potential": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ]
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "7/8",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "1/40",
+            "0"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "J",
+          "target": 0,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/10",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "1/2",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "2/5",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "J",
+          "target": 2,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "P",
+          "target": 3,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "J",
+          "target": 1,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "3/4",
+            "0"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "3/20",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "J",
+          "target": 4,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "P",
+          "target": 1,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "J",
+          "target": 3,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        }
+      ],
+      "simple_cycle_count": 6,
+      "best_uncut_cycle_rate": [
+        "9/10",
+        "0"
+      ],
+      "best_resetting_simple_cycle_rate": [
+        "17/20",
+        "0"
+      ]
+    },
+    {
+      "letters": [
+        "N",
+        "J"
+      ],
+      "states": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0"
+        ],
+        [
+          "3/4",
+          "0"
+        ],
+        [
+          "3/4",
+          "-1"
+        ],
+        [
+          "-3/4",
+          "1"
+        ]
+      ],
+      "value": [
+        "9/10",
+        "0"
+      ],
+      "period": "JNJN",
+      "period_start": 1,
+      "period_gain": [
+        "18/5",
+        "0"
+      ],
+      "potential": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/10",
+          "0"
+        ]
+      ],
+      "edges": [
+        {
+          "source": 0,
+          "letter": "N",
+          "target": 1,
+          "gain": [
+            "11/8",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-19/40",
+            "1/2"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "J",
+          "target": 0,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/10",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "N",
+          "target": 1,
+          "gain": [
+            "1",
+            "-1/2"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-1/10",
+            "1/2"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "J",
+          "target": 2,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "N",
+          "target": 3,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "J",
+          "target": 1,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "N",
+          "target": 1,
+          "gain": [
+            "7/4",
+            "-1"
+          ],
+          "strict_reset": true,
+          "upper_slack": [
+            "-17/20",
+            "1"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "J",
+          "target": 4,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "N",
+          "target": 1,
+          "gain": [
+            "1",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "J",
+          "target": 3,
+          "gain": [
+            "4/5",
+            "0"
+          ],
+          "strict_reset": false,
+          "upper_slack": [
+            "1/5",
+            "0"
+          ]
+        }
+      ],
+      "simple_cycle_count": 6,
+      "best_uncut_cycle_rate": [
+        "9/10",
+        "0"
+      ],
+      "best_resetting_simple_cycle_rate": [
+        "71/60",
+        "-1/3"
+      ]
+    }
+  ],
+  "raw_bob_checks": 1333,
+  "bob_walks_enumerated": 115082,
+  "closed_interval_certificate": [
+    {
+      "reflection_reward": [
+        "7/2",
+        "-2"
+      ],
+      "value": [
+        "13/8",
+        "-1/2"
+      ],
+      "pair_reflection_value": [
+        "9/4",
+        "-1"
+      ],
+      "full_potential": [
+        [
+          "-2",
+          "3/2"
+        ],
+        [
+          "-5/4",
+          "1"
+        ],
+        [
+          "-5/8",
+          "1/2"
+        ],
+        [
+          "-5/8",
+          "1/2"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-5/4",
+          "1"
+        ],
+        [
+          "-15/8",
+          "3/2"
+        ],
+        [
+          "-15/8",
+          "3/2"
+        ]
+      ],
+      "full_edge_inequalities": 27,
+      "full_terminal_inequalities": 9,
+      "reflected_pair_edge_inequalities": 20,
+      "full_slacks": [
+        {
+          "source": 0,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-9/8",
+            "1"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "J",
+          "target": 0,
+          "slack": [
+            "-15/8",
+            "3/2"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "9/8",
+            "-1/2"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "N",
+          "target": 3,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "J",
+          "target": 2,
+          "slack": [
+            "-5/2",
+            "2"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "P",
+          "target": 4,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "5/8",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "J",
+          "target": 1,
+          "slack": [
+            "-5/4",
+            "1"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "P",
+          "target": 5,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-1/8",
+            "1/2"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "J",
+          "target": 6,
+          "slack": [
+            "-5/4",
+            "1"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "17/8",
+            "-3/2"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "3/4",
+            "-1/2"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "J",
+          "target": 7,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "23/8",
+            "-2"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "J",
+          "target": 8,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "3/8",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "J",
+          "target": 3,
+          "slack": [
+            "-5/2",
+            "2"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-7/8",
+            "1"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "J",
+          "target": 4,
+          "slack": [
+            "-15/4",
+            "3"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "P",
+          "target": 6,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-1/8",
+            "1/2"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "J",
+          "target": 5,
+          "slack": [
+            "-15/4",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "reflection_reward": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "1",
+        "0"
+      ],
+      "pair_reflection_value": [
+        "1",
+        "0"
+      ],
+      "full_potential": [
+        [
+          "-1/8",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "full_edge_inequalities": 27,
+      "full_terminal_inequalities": 9,
+      "reflected_pair_edge_inequalities": 20,
+      "full_slacks": [
+        {
+          "source": 0,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-1/2",
+            "1/2"
+          ]
+        },
+        {
+          "source": 0,
+          "letter": "J",
+          "target": 0,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "N",
+          "target": 3,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 1,
+          "letter": "J",
+          "target": 2,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "P",
+          "target": 4,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "0",
+            "1/2"
+          ]
+        },
+        {
+          "source": 2,
+          "letter": "J",
+          "target": 1,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "P",
+          "target": 5,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-3/4",
+            "1"
+          ]
+        },
+        {
+          "source": 3,
+          "letter": "J",
+          "target": 6,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "1/4",
+            "0"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-1/2",
+            "1/2"
+          ]
+        },
+        {
+          "source": 4,
+          "letter": "J",
+          "target": 7,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "1",
+            "-1/2"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-5/4",
+            "1"
+          ]
+        },
+        {
+          "source": 5,
+          "letter": "J",
+          "target": 8,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "-1/4",
+            "1/2"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 6,
+          "letter": "J",
+          "target": 3,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "P",
+          "target": 1,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "-1/4",
+            "1/2"
+          ]
+        },
+        {
+          "source": 7,
+          "letter": "J",
+          "target": 4,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "P",
+          "target": 6,
+          "slack": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "N",
+          "target": 2,
+          "slack": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "source": 8,
+          "letter": "J",
+          "target": 5,
+          "slack": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "max_resetting_simple_cycle": {
+    "period": "NPNPJP",
+    "start": [
+      "3/4",
+      "0"
+    ],
+    "duration": 6,
+    "gain": [
+      "141/20",
+      "-1"
+    ],
+    "rate": [
+      "47/40",
+      "-1/6"
+    ]
+  }
+}

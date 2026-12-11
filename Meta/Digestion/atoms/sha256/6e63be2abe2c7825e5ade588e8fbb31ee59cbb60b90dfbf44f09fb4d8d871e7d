@@ -1,0 +1,28 @@
+### 218.1. Physical matrices, finite reflection orbits and exact values
+
+Let $F\subseteq\mathbb R$ be a field, $p,q,R>0$ and $t_P,t_N,t_J\in F$, with $p,q,R\in F$. Alice has any finite primitive directed multigraph, with parallel edges retaining identity. Each edge has duration one and carries one of exactly three distinct physical matrices, all three types occurring. Bob has exactly two states and all four transitions, including both loops. Row is Bob source and column is Bob destination:
+
+$$
+Q(\delta,t)=\begin{pmatrix}t+\delta/2&t+\delta/2+R\\t-\delta/2+R&t-\delta/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J=\begin{pmatrix}t_J+R&t_J\\t_J&t_J+R\end{pmatrix}.
+\tag{218.1}
+$$
+
+For a whole Alice word $w=e_1\cdots e_n$, use $(T_eA)_j=\min_i(A_i+M_e(i,j))$ and $W(w;A)=\min_j(T_{e_n}\cdots T_{e_1}A)_j$. Free Bob start is $A=(0,0)$; prescribed Bob start $i$ is $A_i=0$, $A_{1-i}=+\infty$. Let $A_n$ be the maximum of $W$ over the actual legal words with the specified or free Alice start, and $V=\lim_n A_n/n$. These recurrences retain every matrix entry and follow by splitting off the last Bob edge. They give no observation of Bob's realized state to Alice.
+
+For a finite score row put $x=A_0-A_1$, $m=(A_0+A_1)/2$, and $c(y)=\operatorname{clip}_{[-R,R]}(y)$. Both incoming candidates in both columns give
+
+$$
+\begin{array}{c|c|c}
+ &x'&m'-m\\ \hline
+P&c(x+p)&t_P-|x+p-x'|/2\\
+N&c(x-q)&t_N-|x-q-x'|/2\\
+J&-c(x)&t_J-|x-c(x)|/2
+\end{array}
+\qquad W=m-|x|/2.
+\tag{218.2}
+$$
+
+All boundary ties agree. A reset for $P,N$ means a **strict** clip; equality at a guard endpoint is uncut. $J$ is a genuine slope $-1$ reflection on the positive-length interval $[-R,R]$, with no reset there. Every output lies in that strip; a fixed Bob start's first physical row has difference $+R$ or $-R$. Neither a reset nor a cycle boundary restarts Bob or discards $m$.
+

@@ -1,0 +1,95 @@
+{
+  "pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+  "sources": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "bytes": 374282
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+      "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+      "bytes": 470415
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md",
+      "sha256": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215",
+      "bytes": 293382
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md",
+      "sha256": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419",
+      "bytes": 187666
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+      "bytes": 320725
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "sha256": "fb3a79624c450b80e3c90c9307acb423b333ba942f3c49f1feb05a550f31ecc8",
+      "bytes": 213999
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.21449",
+      "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+      "bytes": 37843
+    },
+    {
+      "url": "https://arxiv.org/html/2603.21449v1",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "bytes": 676204
+    }
+  ],
+  "ancestor_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-value-membership-finite-alphabet-20261203/proof.txt",
+      "sha256": "89f62be96282eaab10020953442f8f50292e16c72b8dfd2f259773ba1a36e609",
+      "bytes": 18344,
+      "published_sibling_identical": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-value-membership-finite-alphabet-20261203/owner-uncut-mortality.txt",
+      "sha256": "5244ed6a135e4fd3059f77188cd7ddd25f3d29453b4834149607bd492e97460b",
+      "bytes": 6083,
+      "published_sibling_identical": true
+    }
+  ],
+  "fresh_version_check": {
+    "retrieved_at": "2026-12-11T19:21:15.272726+00:00",
+    "listed_versions": [
+      "[v1]"
+    ],
+    "latest_observed": "v1",
+    "submitted": "2026-03-22T23:37:47Z",
+    "comprehensive_literature_search": false
+  },
+  "retained_excerpts": [
+    {
+      "path": "prior-section-216.txt",
+      "sha256": "0c33442200cf934302a81cae6871f579df9232f806d650f9842761e0bcdaecc0"
+    },
+    {
+      "path": "prior-section-217.txt",
+      "sha256": "4e6f414edfd9e4d5e01e268a38226de75fd375bd62a7fbe598ab39360c2cbbcb"
+    },
+    {
+      "path": "prior-section-22.txt",
+      "sha256": "c5e8febfbfccc7e0835eb5f74d562435d0ff483c1ad87c57af40bd3f24be4eff"
+    },
+    {
+      "path": "prior-section-63.txt",
+      "sha256": "45f238b94506bdd37f0f4a74418666798124ca028d90e3a4fa69332fb82ae468"
+    },
+    {
+      "path": "prior-section-65.txt",
+      "sha256": "3b29fbf3759396991900bdffb0d9d743c623aeb5993fb51270bfcd58e72e53e9"
+    },
+    {
+      "path": "prior-section-97.txt",
+      "sha256": "6cb903008b6f823b39b8384af4023d16ca8fec3400d556907b9cf31159a2f02d"
+    }
+  ],
+  "access_scope": "Read-only pinned repository and ancestor reads; public arXiv reads. Worker writes confined to assigned attempt."
+}
