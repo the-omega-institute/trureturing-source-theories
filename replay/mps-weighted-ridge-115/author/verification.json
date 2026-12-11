@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "theory_pin": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+  "sources": [
+    {
+      "commit": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "working_file_matches_pin_at_check": true
+    },
+    {
+      "commit": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "working_file_matches_pin_at_check": true
+    },
+    {
+      "commit": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+      "bytes": 249812,
+      "sha256": "bbf165b64b7e570c38ab1752032acb0229ce7d15a25a0258b2de2a52b96ab372",
+      "working_file_matches_pin_at_check": true
+    }
+  ],
+  "exact_scalar_checks": 483,
+  "physical_controls": {
+    "precision_bits": 192,
+    "computational_threads": 1,
+    "imported_author_replay": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-verified-wave-dec11/mps/physical-source-mass/exact_source_replay.py",
+    "imported_author_sha256": "7368fcc5c5f84071c41358ca94ab57160c976af632e3b60d4590ed28ae472099",
+    "fixtures": [
+      {
+        "supply": [
+          8
+        ],
+        "closed_vertices": [
+          0
+        ],
+        "T": 8,
+        "stationary_squared_factor": "1/3",
+        "global_parity": "one shared even mask",
+        "null_orientation_masses": [
+          "1/2",
+          "1/2"
+        ],
+        "alternative_merged_mass": "1",
+        "original_surviving_labels": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        "legal_even_count_cells": 18,
+        "nonreal_source_entries": 0,
+        "exact_gram_sha256": "c68d8372730c92d7132b2c240bfe6498be5e0170bc2271cac9ee9e1f1d6a9273",
+        "matches_preserved_original_gram": true,
+        "finite_projection": "unprojected; diagnostic t, no original-ridge claim",
+        "rational_tests": [
+          {
+            "diagnostic_dyadic_m": 1,
+            "rational_degree_per_class": 6,
+            "distinct_poles_per_class": 3,
+            "weighted_residual_over_source_squared": "[1.4005137518220088603316635388925149233895535785628e-11 +/- 1.47e-61]",
+            "certified_upper_ratio": "[0.222222222222222222222222222222222222222222222222222222222 +/- 2.27e-58]",
+            "original_source_phase_and_residual_identity": true
+          },
+          {
+            "diagnostic_dyadic_m": 3,
+            "rational_degree_per_class": 20,
+            "distinct_poles_per_class": 5,
+            "weighted_residual_over_source_squared": "[1.321261138114746149693123706705532526747237362e-19 +/- 6.34e-65]",
+            "certified_upper_ratio": "[0.0109739368998628257887517146776406035665294924554183813443 +/- 8.35e-60]",
+            "original_source_phase_and_residual_identity": true
+          }
+        ]
+      },
+      {
+        "supply": [
+          4,
+          4
+        ],
+        "closed_vertices": [
+          0,
+          1
+        ],
+        "T": 8,
+        "stationary_squared_factor": "1/9",
+        "global_parity": "one shared even mask",
+        "null_orientation_masses": [
+          "1/2",
+          "1/2"
+        ],
+        "alternative_merged_mass": "1",
+        "original_surviving_labels": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        "legal_even_count_cells": 16,
+        "nonreal_source_entries": 6,
+        "exact_gram_sha256": "43fc586fa83f2429c4721d78260795be2c77e325710bc14935dc732880969113",
+        "matches_preserved_original_gram": true,
+        "finite_projection": "unprojected; diagnostic t, no original-ridge claim",
+        "rational_tests": [
+          {
+            "diagnostic_dyadic_m": 1,
+            "rational_degree_per_class": 6,
+            "distinct_poles_per_class": 3,
+            "weighted_residual_over_source_squared": "[3.98774896556639798384115251888355334960612194191e-15 +/- 5.98e-63]",
+            "certified_upper_ratio": "[0.222222222222222222222222222222222222222222222222222222222 +/- 2.27e-58]",
+            "original_source_phase_and_residual_identity": true
+          },
+          {
+            "diagnostic_dyadic_m": 3,
+            "rational_degree_per_class": 20,
+            "distinct_poles_per_class": 5,
+            "weighted_residual_over_source_squared": "[2.29784839499868675977948534027868633042292e-26 +/- 4.48e-68]",
+            "certified_upper_ratio": "[0.0109739368998628257887517146776406035665294924554183813443 +/- 8.35e-60]",
+            "original_source_phase_and_residual_identity": true
+          }
+        ]
+      }
+    ]
+  },
+  "asymptotic_localization": "analytic consequence of pinned section 114; not finite extrapolation",
+  "scope": "weighted residual bound and restricted polynomial localization; W5 and original floor remain open",
+  "proof_sha256": "5523ff08ee2c0b3f87718e3ec99ddfabd2cb1ffdd71cafbd6dfa6a0f54b17cb3",
+  "checker_sha256": "555b09105fced077811e48042a12115cfd536d71df8b87c040b3a873ccd29ce0"
+}

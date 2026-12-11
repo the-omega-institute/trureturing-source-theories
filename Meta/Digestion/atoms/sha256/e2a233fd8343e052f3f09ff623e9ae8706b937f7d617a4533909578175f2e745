@@ -1,0 +1,4 @@
+## 115. Polynomial spectral localization and a rational weighted remainder for the original MPS
+
+This `repo-derived` append continues §114 and the exact original experiment at Theory pin `9d97fe29dee55daedbdc8f76733a2037dbcd2473`. It localizes the fixed-degree obstruction after BOTH original projections, and constructs a rational trial with a small full weighted remainder. The variational part of that trial retains the unknown Wiener rate. Neither result establishes a new full-floor interval, resolves (111.23), or contradicts the original physical assertion (61.5). The different experiment in §§112–113 is not an input.
+

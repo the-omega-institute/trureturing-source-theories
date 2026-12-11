@@ -1,0 +1,279 @@
+ORIGINAL MPS: POLYNOMIAL SPECTRAL LOCALIZATION AND A RATIONAL WEIGHTED REMAINDER
+11 December 2026. Research note; no publication or formal acceptance.
+
+FIRST FALSIFIABLE CLAIM (P)
+
+Use exactly the physical supply hypotheses of Theorem 114.1, at r=1/75,
+h=1, including its central deletions and BOTH original projections at
+p=exp(-E_pair(1) T). Write Dp=P0 D P1, A=A^>, C=C^>, E=E_pair(1).
+Fix m, s0>0, and put t=exp(-sT), s0<=s<=E, u=T^(-3/2),
+
+ H0=1_[u,infinity)(A), H1=1_[u,infinity)(C),
+ Q=sqrt(T) L  or  Q=T M_t,
+ L X=A X+X C+pX,  M_t X=(A+t)X(C+t).
+
+For EVERY complex coefficient vector b, let
+ R_b=Dp-sum_{j=1}^m b_j Q^j Dp.
+Then, eventually, with constants depending on the fixed sequence and m,
+
+ inf_b ||H0 R_b H1||_F^2 is between c_m T^(-1)e^(-ET)
+                                      and C_m e^(-ET).              (P1)
+
+Thus the actual obstruction of section 114 already survives in a
+polynomial spectral region, after both original projections. For its
+actual degree-m Galerkin residual R_G,
+
+ c_m e^(-(E+s)T)
+ <= t <H0 R_G H1, M_t^(-1)(H0 R_G H1)>
+ <= C_m T^5 e^(-(E+s)T).                                         (P2)
+
+The same lower bound holds for every b, and the infimum over b has an
+upper bound C_m T^3 e^(-(E+s)T). This is a claim about the WEIGHTED
+residual, restricted to explicitly stated spectral projections. It is
+not a claim that the complementary residual is small.
+
+The proof below establishes this claim from the local limits already
+proved in section 114. It does not assume that local Gaussian limits
+hold at frequencies growing like sqrt(T).
+
+INPUT AND PHYSICAL SCOPE
+
+Shared Theory is read-only at commit
+  9d97fe29dee55daedbdc8f76733a2037dbcd2473.
+The three source files were compared with that exact commit. Antecedents:
+base sections 1,15,61, especially (61.5); continuation I sections 90-94;
+continuation II sections 109-114, especially (111.14), (111.23),
+(114.2)-(114.5). Sections 112-113 concern another physical family and
+are not inputs replacing the original model here.
+
+For (P), B is fixed, endpoints are ((v_b,v_b)) in the true blocks,
+T is even, ell_b/T tends to a positive number for each b, and the
+mask is the ONE global even directed-edge-count mask. The six-block
+sequence (110.1) is included. One frame is shared across all blocks.
+The original count feature is
+  3^(-B/2) sqrt(N_z(n)) product_e q_delta,sigma,e^(n_e/2), n even.
+Edges (i,j) mean j -> i. All legal multiplicities N_z(n) are retained.
+Null orientations each have probability 1/2, alternative merged mass
+is one, and angular probability is dtheta/(2pi). Reversal in the true
+closed blocks gives exactly A=(H+B_rev)/2, C=Y*Y, D=X*Y; the odd null
+block is source-free. This is a unitary orientation change, with no
+endpoint normalization or change of prior.
+
+The source is the original complex Fourier coefficient with negative
+first index, positive second index. The stationary squared factor is
+3^(-B). Before the orientation change each null source has factor
+1/sqrt(2), and the reduced source has none. Central labels are exactly
+the original four-extreme deletion intersected with
+  |k|<=ceil(T/18000), |l|<=ceil(T/9000).
+P0 and P1 always mean the original cuts at exp(-ET). H0,H1 are additional
+analysis projections commuting with these cuts, not a replacement
+physical preparation. No new local parity filter is inserted.
+
+1. PROOF OF POLYNOMIAL LOCALIZATION
+
+Put barA=sqrt(T) A and barC=sqrt(T) C. The actual original source
+estimates (114.3) give
+  ||barA||+||barC||<=K, ||Dp||_F<=K e^(-ET/2), ||Q||<=K_Q,           (1)
+uniformly for s0<=s<=E. The norm of Q is its Hilbert--Schmidt operator
+norm. Q is positive and commutes with all left class multiplications
+and all right class multiplications used below.
+
+For j=0,...,m set V_j=Q^j Dp. Section 114 proves that the actual kernels
+of barA V_j barC, after multiplication by exp(ET/2) and the angular
+rescaling (theta,phi)=(theta_*+x/sqrt(T),phi_*+y/sqrt(T)), converge in
+L2([-1,1]^2) to d_* h_j. The finite Gram of h_0,...,h_m is positive
+definite. The proof already includes the exact original central cuts
+and the original P0 and P1, using (114.4). We use those established
+limits rather than replacing Dp by an arbitrary Gaussian source.
+
+The additional polynomial spectral truncation does not change these
+limits. Indeed, u=T^(-3/2), so
+  ||barA(1-H0)||<=T^(-1), ||(1-H1)barC||<=T^(-1).
+Consequently, for each fixed j,
+ ||barA(V_j-H0 V_j H1)barC||_F <= K_j T^(-1)e^(-ET/2).              (2)
+After the local normalization, the L2 error is at most
+  2pi sqrt(T) exp(ET/2) times the global Hilbert--Schmidt error,
+and hence is O(T^(-1/2)). Thus the truncated postfiltered kernels
+have the SAME limits d_* h_j and the SAME positive definite limiting
+Gram. This statement is uniform in the coefficient vector because
+we first prove convergence of the fixed finite Gram, not convergence
+after inserting possibly unbounded coefficients.
+
+The local Gram lower bound and the two-angle Jacobian therefore give
+ ||barA H0 (sum_{j=0}^m c_j V_j) H1 barC||_F^2
+       >= c_m T^(-1)e^(-ET) sum_{j=0}^m |c_j|^2.                 (3)
+Divide by the bounded squared norm of left barA/right barC. Set c0=1,
+cj=-bj. This proves the lower bound in (P1), including arbitrary
+T-dependent complex coefficients. The upper bound takes every bj=0
+and uses (1). Because u>>p eventually, these polynomial bands are
+inside both ORIGINAL above-ridge spaces. In particular they are
+eventually nonempty and actually source-bearing; no Rayleigh-vector
+substitution for a spectral projection was made.
+
+The same proof works with any threshold u_T satisfying T u_T -> 0;
+T^(-3/2) is one explicit convenient choice. It does NOT establish
+source capture at threshold a fixed multiple of T^(-1/2).
+
+2. ACTUAL GALERKIN COEFFICIENTS AND THE WEIGHTED SPLIT
+
+For m>=1 let X_G be the Galerkin solution in the span of
+  Dp,Q Dp,...,Q^(m-1)Dp
+for the positive operator Q. Rescaling X_G gives the original L or
+M_t Galerkin trial. Its residual has the stated form R_G. Write
+mu_j=<Dp,Q^j Dp>. Its coefficient equation is
+
+ H b=v, H_ij=mu_(i+j-1), v_i=mu_(i-1), 1<=i,j<=m.                (4)
+
+This is the Galerkin equation, not the least-squares equation. Since
+0<Q<=K_Q I,
+ sum conj(z_i)H_ij z_j
+ >= K_Q^(-1) ||sum_i z_i Q^i Dp||_F^2
+ >= c_m T^(-1)e^(-ET) ||z||_2^2.                               (5)
+The second inequality follows from (3), even without the constant
+column. Also |v_i|<=K_i e^(-ET). Therefore
+  ||b||_2<=C_m T, ||R_G||_F^2<=C_m T^2 e^(-ET).                 (6)
+For m=0 take R_G=Dp. Constants in (4)-(6) are uniform for s0<=s<=E.
+This polynomial bound on the RESCALED coefficients is essential;
+no arbitrary-coefficient norm upper bound is claimed.
+
+In the true class eigenbases the exact weighted remainder is
+  W_t(R)=t sum_ab |R_ab|^2/((lambda_a+t)(mu_b+t)).                 (7)
+Its contributions from the four H0/H1 rectangles add, with no cross
+terms. On the high/high rectangle, both eigenvalues are at least u,
+so the weight is at most t/u^2=T^3 t. On the whole projected space,
+both eigenvalues are at most K/sqrt(T), so M_t^(-1)>=c T I eventually.
+Combining (P1), (6), and these two scalar inequalities proves (P2).
+The best restricted weighted residual takes b=0 for its upper bound.
+
+On either mixed rectangle, at least one eigenvalue is at least u,
+and the weight in (7) is at most 1/u. Thus, for this actual Galerkin
+residual, the entire complement of low/low satisfies
+
+ W_t(R_G)-W_t((1-H0)R_G(1-H1)) <= C_m T^(7/2)e^(-ET).            (8)
+
+For R=Dp the right side improves to C T^(3/2)e^(-ET). This last
+statement isolates W5 itself: every part with at least one class
+eigenvalue >=T^(-3/2) already meets the rate-E Wiener upper target.
+The unresolved part is the ACTUAL source in
+
+     p<lambda<T^(-3/2), p<mu<T^(-3/2),                          (9)
+
+with the weights (7). Equation (9) includes intermediate scales, not
+only fixed exponential depths. Neither (2) nor the local Gaussian
+limit estimates the source there. In particular, no claim of complete
+polynomial/deep source separation follows from (P1).
+
+3. A FULL WEIGHTED-REMAINDER BOUND WITH EXPLICIT RATIONAL DEGREE
+
+The following complementary bound applies in EVERY original central
+sector, with or without the original two projections. It uses the
+actual D and the physical positivity, and requires no local limit.
+It is a constructive escape from the fixed-degree residual certificate,
+not an upper bound on the variational part of the Wiener score.
+
+For any 0<t<=1 put m=ceil(log_2(1/t)), k=m+1, and define
+
+ sigma_j=2^(j-m), j=0,...,m+1,
+ rho(x)=product_{j=0}^{m+1} (sigma_j-x)/(sigma_j+x),
+ r(x)=rho(x)^k, f(x)=(1-r(x))/x.                                (10)
+
+The apparent pole of f at zero is removable since r(0)=1. Its rational
+type is at most (n-1,n), n=(m+1)(m+2). Let U=A+tI, V=C+tI on the
+actual projected spaces, and form the concrete trial
+
+                 X=f(U) Dp f(V).                              (11)
+
+All poles in A are -(t+sigma_j); all poles in C are identical. These
+are shifted class solves, not an invocation of the target inverse at
+shift t. The smallest shift is t+2^(-m)>=(3/2)t. Only m+2 distinct
+shifts occur, each with multiplicity m+1. This statement does not
+assert low arithmetic precision or uniformly well-conditioned solves.
+
+Every eigenvalue x of U or V belongs to [t,1+t] subset [2^(-m),2].
+Some sigma_j lies in [x,2x], hence its Cayley factor has modulus <=1/3.
+All other factors have modulus <=1. Thus
+
+                ||r(U)||,||r(V)||<=epsilon=3^(-m-1).             (12)
+
+The residual for the ORIGINAL product solve is exactly
+ R=Dp-M_t X=r(U)Dp+Dp r(V)-r(U)Dp r(V).
+It preserves every original complex source phase. Therefore
+ ||R||_F<=(2epsilon+epsilon^2)||Dp||_F<=3epsilon||Dp||_F.
+Using M_t>=t^2 I proves the full bound
+
+ W_t(R)<=9 epsilon^2 ||Dp||_F^2/t
+       <=(2/9)^m ||Dp||_F^2
+       <=t^alpha ||Dp||_F^2 <=t^2 ||Dp||_F^2,
+              alpha=log(9/2)/log(2)>2.                          (R)
+
+For the original source, (109.5) gives ||Dp||_F^2<=R0^(2B)e^(-ET),
+R0=79/72. Thus the actual whole weighted residual obeys
+
+          W_t(R)<=R0^(2B) exp[-(E+alpha s)T], t=exp(-sT).        (13)
+
+This is uniform over EVERY fixed 0<s<=E, hence applies inside every
+uncovered subinterval of that interval, without needing to locate its
+unknown endpoints. It also holds for the direct sum over all original
+sectors, adding at most the factor 64*9^B. For B=o(T) this overhead
+is exp(o(T)). Degrees are O((sT+1)^2), with O(sT+1) distinct poles.
+All original labels, masses, masks and physical projections are kept.
+The simpler exact bound W_t(R)<=t^2||Dp||_F^2 needs no logarithmic
+constant: 9^(-m)<=8^(-m)<=t^3 proves it directly.
+
+An explicit application formula avoids the removable division in (10).
+List the sigma_j cyclically k times as sigma_1',...,sigma_n', and put
+v_i(x)=(sigma_i'-x)/(sigma_i'+x). Then
+ f(x)=sum_{i=1}^n [2/(sigma_i'+x)] product_{h<i} v_h(x).           (14)
+This telescoping identity supplies a finite sequence of shifted solves.
+
+4. WHAT THIS DOES AND DOES NOT DELIVER TO #1241
+
+For the trial (11), completion of the square is the EXACT identity
+ Phi^>(t)=t[2 Re<Dp,X>-<X,M_t X>]+W_t(R).                       (15)
+The residual term now has the explicit bound (13); it need not be
+estimated by an uncontrolled fixed-degree residual norm. The first
+term in brackets is still source-sensitive. Bounding that term by
+exp(-ET+o(T))/t, uniformly over all original sectors and relevant
+scales, remains necessary for W5. The rational approximation theorem
+does not supply that bound merely by existing.
+
+More precisely, set delta=2epsilon+epsilon^2<1. In each true class
+eigenbasis R_ab=[r(lambda_a+t)+r(mu_b+t)
+ -r(lambda_a+t)r(mu_b+t)] Dp_ab. Hence
+  0<=W_t(R)<=delta^2 Phi^>(t),
+  (1-delta^2)Phi^>(t)<=t[2 Re<Dp,X>-<X,M_t X>]<=Phi^>(t).          (16)
+Thus the rational variational value retains the original unknown
+Wiener rate. This is an explicit check against interpreting the small
+remainder as a solution of the physical source-band problem.
+
+Likewise (P2) proves that the actual local fixed-degree obstruction
+costs rate E+s, rather than E-s, in the polynomial high/high weighted
+remainder. The potentially damaging weighted part is restricted by
+(8)-(9), but is not bounded at rate E here. No strict original physical
+floor violation is established.
+
+Accordingly this note proves a restricted spectral localization and a
+full rational weighted-REMAINDER bound on the original experiment.
+It does not announce a new full-floor asymptotic interval, the original
+minimax exponent, a resolution of (111.23), or a counterexample to
+(61.5). The existing physical transfer of sections 90-94,106 remains
+available exactly when its uniform energy hypothesis is proved; it
+cannot be applied to a residual bound alone. In particular the single
+finite sector (111.14) is not extrapolated to an asymptotic interval.
+
+VERIFICATION AND ATTRIBUTION
+
+The local profiles, their finite Gram nonsingularity, physical kernel
+limits, central-deletion control and two original projection argument
+are credited to section 114. This note adds the explicit polynomial
+spectral localization, the Galerkin coefficient bound, the resulting
+weighted split, and specializes an elementary rational Cayley-product
+construction to the original source with a fully displayed remainder.
+No external literature-priority claim is made.
+
+checks.py and verification.json provide source byte pins, exact scalar
+identities/inequalities and small original-source consistency controls.
+Their finite ridges are diagnostic and do not certify a nonempty
+original above-ridge band at small T. The asymptotic claims (P) and (13)
+rest on the displayed proofs, not finite extrapolation. No independent
+reviewer, Lean/kernel check, publication or official acceptance is claimed.

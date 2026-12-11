@@ -1,0 +1,34 @@
+### 115.1. The unchanged physical source and polynomial bands
+
+For the localization, use exactly Theorem 114.1: $r=1/75$, $h=1$, fixed $B\ge1$, closed true endpoints $z=((v_b,v_b))_{b=1}^B$, even $T\to\infty$, and $\ell_b/T\to\lambda_b>0$. A single frame is shared across the true blocks. Keep ONE global even directed-edge-count mask, all legal multiplicities $N_z(n)$, and the original count feature
+
+$$
+ 3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}^{n_e/2},
+ \qquad n\equiv0\pmod2.
+$$
+
+An edge $(i,j)$ means $j\to i$. The angular mass is $d\theta/(2\pi)$; the null orientations each have mass $1/2$, and the duplicate alternative circles merge to mass one. The blockwise reversal unitary gives §114's source-bearing $A=(H+B_{\rm rev})/2$, $C=Y^*Y$, $D=X^*Y$, with an exactly source-free odd null block. Before that unitary, each null source has its original factor $1/\sqrt2$; the reduced source has none. The squared stationary factor remains $3^{-B}$. No endpoint sector is normalized, and no parity reset or preparation is inserted inside a true block.
+
+The central labels are exactly the four-extreme deletion of Definition 94.1 intersected with $|k|\le\lceil T/18000\rceil$ and $|l|\le\lceil T/9000\rceil$. Retain its original complex source coefficient with negative first Fourier index and positive second index. Put $E=E_{\rm pair}(1)$, $p=e^{-ET}$, and retain the ORIGINAL projections
+
+$$
+ P_0=\mathbf1_{(p,1]}(A),\qquad P_1=\mathbf1_{(p,1]}(C),\qquad
+ D_p=P_0DP_1.
+ \tag{115.1}
+$$
+
+Below, $A,C$ denote the restrictions to these two ranges. For a fixed $s_0>0$ with $s_0\le s\le E$, set
+
+$$
+ \begin{gathered}
+ t=e^{-sT},\quad u=T^{-3/2},\quad
+ H_0=\mathbf1_{[u,\infty)}(A),\quad H_1=\mathbf1_{[u,\infty)}(C),\\
+ \mathcal LX=AX+XC+pX,\qquad
+ \mathcal M_tX=(A+tI)X(C+tI),\qquad
+ \mathcal Q=\sqrt T\,\mathcal L\ \text{or}\ T\mathcal M_t.
+ \end{gathered}
+ \tag{115.2}
+$$
+
+These additional $H_0,H_1$ are analysis projections commuting with the original cuts; they do not change the physical preparation. Operator norms of superoperators mean the induced norms on the Hilbert space of Frobenius matrices.
+

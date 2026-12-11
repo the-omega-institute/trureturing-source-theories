@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "provenance": {
+    "theory_commit": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+    "theory_sources": [
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+        "bytes": 386291,
+        "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+        "working_bytes_match_pin": true
+      },
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+        "bytes": 335037,
+        "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+        "working_bytes_match_pin": true
+      },
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+        "bytes": 249812,
+        "sha256": "bbf165b64b7e570c38ab1752032acb0229ce7d15a25a0258b2de2a52b96ab372",
+        "working_bytes_match_pin": true
+      }
+    ],
+    "input_files": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/renewal-wu-compression-dec11/mps-weighted-ridge/proof.txt",
+        "sha256": "5523ff08ee2c0b3f87718e3ec99ddfabd2cb1ffdd71cafbd6dfa6a0f54b17cb3"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/renewal-wu-compression-dec11/mps-weighted-ridge/checks.py",
+        "sha256": "555b09105fced077811e48042a12115cfd536d71df8b87c040b3a873ccd29ce0"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/renewal-wu-compression-dec11/mps-weighted-ridge/verification.json",
+        "sha256": "201e49481a1c7e98891f4ea9a2b265a7fcd0bdf696e25656be88c1e8b99b4ddf"
+      }
+    ]
+  },
+  "scalar_checks": {
+    "exact_assertions": 798,
+    "degree_checks": [
+      {
+        "m": 0,
+        "numerator_degree": 0,
+        "denominator_degree": 2
+      },
+      {
+        "m": 1,
+        "numerator_degree": 4,
+        "denominator_degree": 6
+      },
+      {
+        "m": 2,
+        "numerator_degree": 10,
+        "denominator_degree": 12
+      },
+      {
+        "m": 3,
+        "numerator_degree": 18,
+        "denominator_degree": 20
+      },
+      {
+        "m": 4,
+        "numerator_degree": 28,
+        "denominator_degree": 30
+      },
+      {
+        "m": 5,
+        "numerator_degree": 40,
+        "denominator_degree": 42
+      },
+      {
+        "m": 6,
+        "numerator_degree": 54,
+        "denominator_degree": 56
+      }
+    ],
+    "alpha_formula": "log(9/2)/log(2)",
+    "alpha_gt_2_reason": "9/2 > 4"
+  },
+  "physical_checks": {
+    "precision_bits": 256,
+    "threads": 1,
+    "author_code_imported": false,
+    "fixtures": [
+      {
+        "supply": [
+          8
+        ],
+        "closed_vertices": [
+          0
+        ],
+        "original_labels": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        "global_even_count_cells": 18,
+        "stationary_squared_factor": "1/3",
+        "gram_sha256_matches_supplied_fixture": "c68d8372730c92d7132b2c240bfe6498be5e0170bc2271cac9ee9e1f1d6a9273",
+        "nonreal_source_entries": 0,
+        "galerkin": [
+          {
+            "operator": "L",
+            "degree": 2,
+            "exact_orthogonality": true,
+            "differs_from_least_squares": true
+          },
+          {
+            "operator": "M_t",
+            "degree": 2,
+            "exact_orthogonality": true,
+            "differs_from_least_squares": true
+          }
+        ],
+        "rational_residuals": [
+          {
+            "t": "1",
+            "m": 0,
+            "weighted_residual_over_source_squared": "[3.80830540455481433810393518104789160976390512221109455846293191143370447e-6 +/- 1.91e-78]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "1/2",
+            "m": 1,
+            "weighted_residual_over_source_squared": "[1.400513751822008860331663538892514923389553578562793586433279932166674e-11 +/- 7.55e-81]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "3/10",
+            "m": 2,
+            "weighted_residual_over_source_squared": "[9.1909030138111061299704823605213100901217233113826375542680396360596e-12 +/- 2.11e-80]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "1/8",
+            "m": 3,
+            "weighted_residual_over_source_squared": "[1.3212611381147461496931237067055325267472373615491884078552700239e-19 +/- 5.21e-84]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          }
+        ]
+      },
+      {
+        "supply": [
+          4,
+          4
+        ],
+        "closed_vertices": [
+          0,
+          1
+        ],
+        "original_labels": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        "global_even_count_cells": 16,
+        "stationary_squared_factor": "1/9",
+        "gram_sha256_matches_supplied_fixture": "43fc586fa83f2429c4721d78260795be2c77e325710bc14935dc732880969113",
+        "nonreal_source_entries": 6,
+        "galerkin": [
+          {
+            "operator": "L",
+            "degree": 2,
+            "exact_orthogonality": true,
+            "differs_from_least_squares": true
+          },
+          {
+            "operator": "M_t",
+            "degree": 2,
+            "exact_orthogonality": true,
+            "differs_from_least_squares": true
+          }
+        ],
+        "rational_residuals": [
+          {
+            "t": "1",
+            "m": 0,
+            "weighted_residual_over_source_squared": "[6.2296106909039104946211816290728531758998932629755393609740957944726700e-8 +/- 4.58e-79]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "1/2",
+            "m": 1,
+            "weighted_residual_over_source_squared": "[3.987748965566397983841152518883553349606121941905523575861087933065e-15 +/- 2.05e-82]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "3/10",
+            "m": 2,
+            "weighted_residual_over_source_squared": "[7.55149420947260764615718110942464568734220502149615427043961398817399e-12 +/- 7.11e-81]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          },
+          {
+            "t": "1/8",
+            "m": 3,
+            "weighted_residual_over_source_squared": "[2.2978483949986867597794853402786863304229163009386451432144049e-26 +/- 8.93e-88]",
+            "completion_of_square_enclosed_zero": true,
+            "relative_variational_bound_passed": true
+          }
+        ]
+      }
+    ],
+    "scope": "Original central matrices, unprojected at diagnostic t only."
+  },
+  "script_sha256": "2697aae6517509f3cd30705746cf54b9ca21b1cf41602d38fca77abf75a8011f"
+}

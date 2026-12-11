@@ -1,0 +1,25 @@
+**Proposition 115.4 (Exact variational status).** With the rational trial of Theorem 115.3 and $\delta=2\varepsilon+\varepsilon^2<1$, the original projected Wiener quantity satisfies
+
+$$
+ \begin{aligned}
+ \Phi^>(t)&=t\bigl[2\operatorname{Re}\langle D_p,X\rangle
+                  -\langle X,\mathcal M_tX\rangle\bigr]+W_t(R),\\
+ 0&\le W_t(R)\le\delta^2\Phi^>(t),\\
+ (1-\delta^2)\Phi^>(t)&\le
+ t\bigl[2\operatorname{Re}\langle D_p,X\rangle-\langle X,\mathcal M_tX\rangle\bigr]
+ \le\Phi^>(t),\qquad 1-\delta^2\ge32/81.
+ \end{aligned}
+ \tag{115.18}
+$$
+
+*Proof.* Completion of the square gives the first identity. In the true class eigenbases,
+
+$$
+ R_{ab}=\bigl[r(\lambda_a+t)+r(\mu_b+t)
+              -r(\lambda_a+t)r(\mu_b+t)\bigr](D_p)_{ab}.
+$$
+
+The scalar multiplier has modulus at most $\delta$, which proves the second line and then the third. Since $\varepsilon\le1/3$, $\delta\le7/9$ and $1-\delta^2\ge32/81$. $\square$
+
+Consequently, a rate-$E$ upper bound for the rational variational value is equivalent up to fixed constants to the still unknown rate-$E$ bound for $\Phi^>(t)$. Bounding the bracket in (115.18) by $e^{-ET+o(T)}/t$, uniformly over all original sectors and relevant scales, remains necessary for W5. The rational theorem controls the FULL weighted REMAINDER, not that source-sensitive variational term. Equations (115.10)–(115.12) isolate the remaining low/low energy on the closed/even localization sector, without bounding it. There is no full-floor asymptotic interval or strict original physical violation here. The all-sector asymptotic criterion (111.23), (61.5), and the unrestricted minimax exponent remain unresolved; the one-sector finite certificate (111.14) is not extrapolated. The physical transfer of §§90–94,106 retains its original uniform-energy hypothesis.
+

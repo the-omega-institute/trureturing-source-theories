@@ -1,0 +1,54 @@
+**Proposition 115.2 (Actual fixed-degree coefficients and weighted localization).** For $m\ge1$, let $X_G$ be the Galerkin solution for $\mathcal Q$ in $\operatorname{span}\{D_p,\mathcal QD_p,\ldots,\mathcal Q^{m-1}D_p\}$, and write $R_G=D_p-\mathcal QX_G=D_p-\sum_{j=1}^m b_j\mathcal Q^jD_p$. Then
+
+$$
+ \|b\|_2\le C_mT,\qquad \|R_G\|_F^2\le C_mT^2e^{-ET}.
+ \tag{115.8}
+$$
+
+For $m=0$ put $R_G=D_p$. For either operator in (115.2),
+
+$$
+ c_me^{-(E+s)T}\le W_t(H_0R_GH_1)
+ \le C_mT^5e^{-(E+s)T}.
+ \tag{115.9}
+$$
+
+The lower bound holds for every $R_b$; the infimum over $b$ has upper bound $C_mT^3e^{-(E+s)T}$. Moreover,
+
+$$
+ \begin{aligned}
+ W_t(R_G)-W_t((1-H_0)R_G(1-H_1))&\le C_mT^{7/2}e^{-ET},\\
+ W_t(D_p)-W_t((1-H_0)D_p(1-H_1))&\le CT^{3/2}e^{-ET}.
+ \end{aligned}
+ \tag{115.10}
+$$
+
+All uniformities and physical hypotheses are those of Theorem 115.1.
+
+*Proof.* Set $\mu_j=\langle D_p,\mathcal Q^jD_p\rangle$. Galerkin orthogonality gives the genuine equation, rather than the least-squares normal equation,
+
+$$
+ Hb=v,\qquad H_{ij}=\mu_{i+j-1},\quad v_i=\mu_{i-1},\quad 1\le i,j\le m.
+ \tag{115.11}
+$$
+
+Since $0<\mathcal Q\le K_QI$, (115.6), also with its constant column omitted, implies
+
+$$
+ z^*Hz\ge K_Q^{-1}\left\|\sum_{i=1}^m z_i\mathcal Q^iD_p\right\|_F^2
+ \ge c_mT^{-1}e^{-ET}\|z\|_2^2.
+$$
+
+Also $|v_i|\le K_ie^{-ET}$, proving (115.8). These are coefficients for the RESCALED operator: the $j$th residual coefficient for unscaled $\mathcal L$ or $\mathcal M_t$ is multiplied by $T^{j/2}$ or $T^j$, respectively. Rescaling $X_G$ gives the original solve trial and the same residual.
+
+On high/high the weight in (115.7) is at most $t/u^2=T^3t$. On the whole projected space, (115.4) and $s\ge s_0$ imply $\mathcal M_t^{-1}\succeq cTI$ eventually. Theorem 115.1 and (115.8) give (115.9), with its lower bound for every $b$. Taking $b=0$ gives the restricted infimum upper bound. On every rectangle containing at least one high eigenvalue, the weight is at most $1/u=T^{3/2}$. Summing these orthogonal contributions and using (115.8) proves (115.10). $\square$
+
+Thus the actual fixed-degree high/high weighted obstruction has rate $E+s$, although a crude global inverse bound would suggest $E-s$. Every part of the bare-source Wiener energy with at least one eigenvalue $\ge T^{-3/2}$ already has a rate-$E$ upper bound on this physical sector. The remaining uncontrolled part is the ACTUAL low/low source
+
+$$
+ p<\lambda<T^{-3/2},\qquad p<\mu<T^{-3/2},
+ \tag{115.12}
+$$
+
+with the weights (115.7). This includes intermediate scales. The local Gaussian limit and (115.5) give no source-energy bound there, nor a complete polynomial/deep separation.
+
