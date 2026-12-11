@@ -1,0 +1,110 @@
+**Lemma 498.1 (native cells, reward and paired derivatives).** Let $m\ge1$,
+$d=2^m$, $\varepsilon_{ij}=\varepsilon_{ji}\in\{-1,1\}$ for $i\ne j$, and
+$0\le\beta_j\le\beta\le B<\infty$. With $e=|0\rangle\langle1|$,
+$N=e^*e$, $Z=I-2N$, use the actual signed jumps and reference
+
+$$
+\begin{gathered}
+J_j=\Bigl(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\Bigr)e_j,\qquad
+D=\bigotimes_j\frac{\operatorname{diag}(1,e^{\beta_j})}{1+e^{\beta_j}},\\
+K_V(Y)=\tfrac12\{V^*V,Y\}-V^*YV,\qquad
+L=\sum_j\frac{2K_{J_j}+2e^{\beta_j}K_{J_j^*}}{1+e^{\beta_j}}.
+\end{gathered}
+\tag{498.1}
+$$
+
+The original signed-Wick jumps are
+$\widehat J_j=e_j\prod_{k>j:\,\varepsilon_{jk}=-1}Z_k$.
+The diagonal unitary
+$C|x\rangle=(-1)^{\sum_{i<j:\,\varepsilon_{ij}=-1}x_ix_j}|x\rangle$
+satisfies $C\widehat J_jC=J_j$ and $CD=DC$. Thus conjugating both generator
+and input identifies (498.1) with Wu's degree generator, with its literal
+factor-two rates, and preserves every complex eigenframe and physical time.
+
+For $s>1$, set $s'=s/(s-1)$, $K=ss'$, $\theta=1/s$,
+$G=D^{1/(2s)}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$, where
+$X\ne0$ is complex Hermitian PSD. Retain exactly
+
+$$
+\begin{gathered}
+\alpha=A_s(\beta),\qquad
+A_s(v)=\frac{K\sinh(v/(2s))\sinh(v/(2s'))}{v\sinh(v/2)},\quad A_s(0)=\tfrac12,\\
+\mathcal E_s=\tfrac K4\operatorname{Tr}(M^{s-1}GL(X)G),\\
+H_D=\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D),
+\qquad \Phi_s(\rho)=\frac{\mathcal E_s-\alpha H_D}{T}.
+\end{gathered}
+\tag{498.2}
+$$
+
+Use $0\log0=0$. Every density is realized by
+$X=G^{-1}\rho^{1/s}G^{-1}$, and $\Phi_s(D)=0$.
+
+In any complex eigenframe $v_i$ of $M$, write $p_i=x_i^s$,
+$w^j_{il}=|\langle v_i,J_jv_l\rangle|^2$ (target first), $z_j=e^{\beta_j}$,
+$\gamma_j=K/[2(1+z_j)]$, $U_j=\gamma_jz_j^{1-\theta}$,
+$V_j=\gamma_jz_j^\theta$, and $q_j=\gamma_j(z_j-1)-\alpha\beta_j$.
+The directed energy cell and full normalized deficit are
+
+$$
+\begin{aligned}
+&\gamma_j[z_jp_i+p_l-z_j^{1-\theta}p_i^{1-\theta}p_l^\theta
+-z_j^\theta p_i^\theta p_l^{1-\theta}]w^j_{il},\\
+&\Phi_s=c+\alpha S-R/T,\qquad S=\sum_i(p_i/T)\log(T/p_i),\\
+&c=\sum_j\gamma_jz_j-\alpha\sum_j\log(1+z_j),\\
+&R=\sum_{j,i,l}[U_jp_i^{1-\theta}p_l^\theta
++V_jp_i^\theta p_l^{1-\theta}+q_jp_l]w^j_{il}.
+\end{aligned}
+\tag{498.3}
+$$
+
+All reward coefficients are nonnegative. If $t_B=\tanh(B/2)$, then
+
+$$
+0\le R/T\le m[K(1+t_B)/4+t_B].
+\tag{498.4}
+$$
+
+For every positive ratio $r$, each of the two mixed-cell derivatives
+
+$$
+(1-\theta)U_jr^\theta+\theta V_jr^{1-\theta},\qquad
+\theta U_jr^{1-\theta}+(1-\theta)V_jr^\theta
+$$
+
+is at least $g_j\sqrt r$, where
+
+$$
+g_j=2\sqrt{\theta(1-\theta)U_jV_j}
+=\frac{\sqrt K}{2\cosh(\beta_j/2)}
+\ge g_*:=\frac1{\cosh(B/2)}.
+\tag{498.5}
+$$
+
+Proof. The inherited native identification is III.Theorem 80.2 and all-real
+(15.2); no unsigned jump is substituted at fixed input. Directly
+$GJ_jG^{-1}=z_j^{-1/(2s)}J_j$ and the row/column sums of $w^j$ are
+$1-n_i^j,n_l^j$, where $n_i^j=\langle v_i,N_jv_i\rangle$. Together with
+$\log D=\sum_j[\beta_jN_j-\log(1+z_j)I]$, this proves (498.3), including
+both entropy subtractions and the sign of $q_j$.
+The inherited cap ordering is $0<\alpha\le A_s(\beta_j)\le1/2$.
+For $z>1$,
+
+$$
+A_s(\log z)\log z
+=\frac{K(z^\theta-1)(z^{1-\theta}-1)}{2(z-1)}
+\le\frac{K(\sqrt z-1)^2}{2(z-1)}
+\le\frac{K(z-1)}{2(z+1)}.
+$$
+
+Hence $0\le q_j\le\gamma_j(z_j-1)$, with zero fields by continuity.
+Weighted Young and the row/column sums bound $R_j/T$ by
+$\max\{(1-\theta)U_j+\theta V_j,\ \theta U_j+(1-\theta)V_j+q_j\}$.
+Convexity of $z^\theta$ and $z^{1-\theta}$ in their exponents bounds
+the first entry by $\gamma_jz_j$ and the second by
+$\gamma_j[z_j+2\theta(1-\theta)(z_j-1)]
+=K(1+\tanh(\beta_j/2))/4+\tanh(\beta_j/2)$, proving (498.4).
+Finally $U_jV_j=\gamma_j^2z_j$ and $\theta(1-\theta)=1/K$ give (498.5)
+by AM--GM for every $r>0$. For a loop $i=l$, the two argument derivatives
+sum to $U_j+V_j\ge2g_j$, exactly matching the weight $2w^j_{ii}$.
+Tied masses have $r=1$ and cause no exception. $\square$
+

@@ -3137,3 +3137,315 @@ The diagonal signed-Wick unitary $C_W=\operatorname{diag}(1,1,1,-1)$ commutes wi
 Run `python3 -B replay/wu-real-band-497/replay.py` from the repository root using the pinned SymPy and python-flint versions in `requirements.txt`. It checks 76 exact identities and rigorous Acb enclosures, including directed transition sums, signed CAR and Wick transport, energies, rational entropy bounds, the Majorana gap, the floor constants and the literal Lindblad/trace-dual contractions. The universal conclusions use the proofs above. The full compact-set sign, unrestricted four-root positivity, arbitrary mode/sign systems and Wu's norm/time equivalence remain open. Formalization remains outstanding. [Replay](../../../../replay/wu-real-band-497/replay.py) · [Exact output](../../../../replay/wu-real-band-497/replay-result.json)
 
 ## 追加锚（本行以下为增补区）
+
+## 498. A paired all-sign eigenlabel floor for Wu minimizers
+
+This append follows §497. Its [Theory read anchor][wu498-pin] is revision
+9b09f74bd7483c8c139af469d28445f55bd98b6e, where continuation X ends at §496.
+A fresh read of publication 8b9e42838d2f5511ccfb5bfa266de8257502de63 confirms
+§497 is the latest section. No preceding bytes or claims are rewritten.
+Traces are ordinary and logarithms natural.
+
+**Lemma 498.1 (native cells, reward and paired derivatives).** Let $m\ge1$,
+$d=2^m$, $\varepsilon_{ij}=\varepsilon_{ji}\in\{-1,1\}$ for $i\ne j$, and
+$0\le\beta_j\le\beta\le B<\infty$. With $e=|0\rangle\langle1|$,
+$N=e^*e$, $Z=I-2N$, use the actual signed jumps and reference
+
+$$
+\begin{gathered}
+J_j=\Bigl(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\Bigr)e_j,\qquad
+D=\bigotimes_j\frac{\operatorname{diag}(1,e^{\beta_j})}{1+e^{\beta_j}},\\
+K_V(Y)=\tfrac12\{V^*V,Y\}-V^*YV,\qquad
+L=\sum_j\frac{2K_{J_j}+2e^{\beta_j}K_{J_j^*}}{1+e^{\beta_j}}.
+\end{gathered}
+\tag{498.1}
+$$
+
+The original signed-Wick jumps are
+$\widehat J_j=e_j\prod_{k>j:\,\varepsilon_{jk}=-1}Z_k$.
+The diagonal unitary
+$C|x\rangle=(-1)^{\sum_{i<j:\,\varepsilon_{ij}=-1}x_ix_j}|x\rangle$
+satisfies $C\widehat J_jC=J_j$ and $CD=DC$. Thus conjugating both generator
+and input identifies (498.1) with Wu's degree generator, with its literal
+factor-two rates, and preserves every complex eigenframe and physical time.
+
+For $s>1$, set $s'=s/(s-1)$, $K=ss'$, $\theta=1/s$,
+$G=D^{1/(2s)}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$, where
+$X\ne0$ is complex Hermitian PSD. Retain exactly
+
+$$
+\begin{gathered}
+\alpha=A_s(\beta),\qquad
+A_s(v)=\frac{K\sinh(v/(2s))\sinh(v/(2s'))}{v\sinh(v/2)},\quad A_s(0)=\tfrac12,\\
+\mathcal E_s=\tfrac K4\operatorname{Tr}(M^{s-1}GL(X)G),\\
+H_D=\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D),
+\qquad \Phi_s(\rho)=\frac{\mathcal E_s-\alpha H_D}{T}.
+\end{gathered}
+\tag{498.2}
+$$
+
+Use $0\log0=0$. Every density is realized by
+$X=G^{-1}\rho^{1/s}G^{-1}$, and $\Phi_s(D)=0$.
+
+In any complex eigenframe $v_i$ of $M$, write $p_i=x_i^s$,
+$w^j_{il}=|\langle v_i,J_jv_l\rangle|^2$ (target first), $z_j=e^{\beta_j}$,
+$\gamma_j=K/[2(1+z_j)]$, $U_j=\gamma_jz_j^{1-\theta}$,
+$V_j=\gamma_jz_j^\theta$, and $q_j=\gamma_j(z_j-1)-\alpha\beta_j$.
+The directed energy cell and full normalized deficit are
+
+$$
+\begin{aligned}
+&\gamma_j[z_jp_i+p_l-z_j^{1-\theta}p_i^{1-\theta}p_l^\theta
+-z_j^\theta p_i^\theta p_l^{1-\theta}]w^j_{il},\\
+&\Phi_s=c+\alpha S-R/T,\qquad S=\sum_i(p_i/T)\log(T/p_i),\\
+&c=\sum_j\gamma_jz_j-\alpha\sum_j\log(1+z_j),\\
+&R=\sum_{j,i,l}[U_jp_i^{1-\theta}p_l^\theta
++V_jp_i^\theta p_l^{1-\theta}+q_jp_l]w^j_{il}.
+\end{aligned}
+\tag{498.3}
+$$
+
+All reward coefficients are nonnegative. If $t_B=\tanh(B/2)$, then
+
+$$
+0\le R/T\le m[K(1+t_B)/4+t_B].
+\tag{498.4}
+$$
+
+For every positive ratio $r$, each of the two mixed-cell derivatives
+
+$$
+(1-\theta)U_jr^\theta+\theta V_jr^{1-\theta},\qquad
+\theta U_jr^{1-\theta}+(1-\theta)V_jr^\theta
+$$
+
+is at least $g_j\sqrt r$, where
+
+$$
+g_j=2\sqrt{\theta(1-\theta)U_jV_j}
+=\frac{\sqrt K}{2\cosh(\beta_j/2)}
+\ge g_*:=\frac1{\cosh(B/2)}.
+\tag{498.5}
+$$
+
+Proof. The inherited native identification is III.Theorem 80.2 and all-real
+(15.2); no unsigned jump is substituted at fixed input. Directly
+$GJ_jG^{-1}=z_j^{-1/(2s)}J_j$ and the row/column sums of $w^j$ are
+$1-n_i^j,n_l^j$, where $n_i^j=\langle v_i,N_jv_i\rangle$. Together with
+$\log D=\sum_j[\beta_jN_j-\log(1+z_j)I]$, this proves (498.3), including
+both entropy subtractions and the sign of $q_j$.
+The inherited cap ordering is $0<\alpha\le A_s(\beta_j)\le1/2$.
+For $z>1$,
+
+$$
+A_s(\log z)\log z
+=\frac{K(z^\theta-1)(z^{1-\theta}-1)}{2(z-1)}
+\le\frac{K(\sqrt z-1)^2}{2(z-1)}
+\le\frac{K(z-1)}{2(z+1)}.
+$$
+
+Hence $0\le q_j\le\gamma_j(z_j-1)$, with zero fields by continuity.
+Weighted Young and the row/column sums bound $R_j/T$ by
+$\max\{(1-\theta)U_j+\theta V_j,\ \theta U_j+(1-\theta)V_j+q_j\}$.
+Convexity of $z^\theta$ and $z^{1-\theta}$ in their exponents bounds
+the first entry by $\gamma_jz_j$ and the second by
+$\gamma_j[z_j+2\theta(1-\theta)(z_j-1)]
+=K(1+\tanh(\beta_j/2))/4+\tanh(\beta_j/2)$, proving (498.4).
+Finally $U_jV_j=\gamma_j^2z_j$ and $\theta(1-\theta)=1/K$ give (498.5)
+by AM--GM for every $r>0$. For a loop $i=l$, the two argument derivatives
+sum to $U_j+V_j\ge2g_j$, exactly matching the weight $2w^j_{ii}$.
+Tied masses have $r=1$ and cause no exception. $\square$
+
+**Theorem 498.2 (paired Markov floor without an inverse-power penalty).**
+Fix $1<a\le s\le b<\infty$ and the parameters of Lemma 498.1. Put
+
+$$
+\begin{gathered}
+K_*=\max\{a^2/(a-1),b^2/(b-1)\},\quad
+\mathfrak M=m[K_*(1+t_B)/4+t_B]+\tfrac12\log d,\\
+t=\lceil2m\log(2d)\rceil,\quad A=2t,\quad
+B_0=1+\frac{\mathfrak M+1}{2mg_*},\quad E=2A\log(2eAB_0).
+\end{gathered}
+\tag{498.6}
+$$
+
+Every global minimizer of $\Phi_s$ over all complex densities is faithful and
+
+$$
+\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge e^{-E},
+\qquad \lambda_{\min}(\rho)\ge e^{-E}/d.
+\tag{498.7}
+$$
+
+The same bounds hold for every faithful density stationary under all
+fixed-frame spectral variations. At fixed $a,b,B$, $E=O(m^2\log(m+1))$.
+There is no factor $1/\delta$, $\delta=\min(1/b,1-1/a)$, in (498.6);
+$K_*$ still depends on the exponent band. No endpoint or unbounded-field
+uniformity is asserted.
+
+Proof. We use the inherited native tracial gap one (IX.Theorem 474.4),
+in its exact Hilbert--Schmidt form
+
+$$
+\operatorname{Tr}(F L_{\mathrm{tr}}(F))
+\ge\|F-\operatorname{Tr}(F)I/d\|_{\mathrm{HS}}^2,\qquad
+L_{\mathrm{tr}}=\sum_j(K_{J_j}+K_{J_j^*}).
+\tag{498.8}
+$$
+
+It concerns these same signed jumps. It is not a nontracial mixing premise.
+For completeness, the inherited Pauli calculation is diagonal: if the
+$i$-th Pauli factor is $X$ or $Y$, the $i$-th summand contributes eigenvalue
+$1$; if it is $I$ or $Z$, it contributes $1-\chi_i$ or $1+\chi_i$,
+respectively, where $\chi_i\in\{-1,1\}$ is the parity sign from that jump's
+string. A word containing $X$ or $Y$ has total eigenvalue at least $1$;
+otherwise $\chi_i=1$ and each $Z$ contributes $2$. Only the identity has
+eigenvalue zero. This proves (498.8) for every sign pattern.
+In particular every proper nonzero support projection has a positive
+crossing to its whole kernel. Opening all zero roots to $\epsilon>0$
+in (498.3) therefore changes $\Phi_s$ by
+$-c_1\epsilon-c_2\epsilon^{s-1}
++o(\epsilon+\epsilon^{s-1})$ with $c_1,c_2>0$.
+Pure and normalization terms are $O(\epsilon^s)$, and the entropy term is
+$O(\epsilon^s|\log\epsilon|)$. This descends for every $s>1$.
+Continuity and compactness give a minimizer, and all minimizers are faithful.
+
+At any faithful spectral stationary density, rescale $p_{\max}=1$, set
+$\ell=\log(1/p_{\min})$, and keep a fixed complex eigenframe. Homogeneity
+allows every positive diagonal mass to vary, also at repeated spectra.
+Differentiating (498.3) gives exactly
+
+$$
+\partial_iR=R/T+\alpha[\log(T/p_i)-S]\le\mathfrak M+\ell/2.
+\tag{498.9}
+$$
+
+Define $W_{il}=\sum_j(w^j_{il}+w^j_{li})$, whose row sum is exactly $m$,
+including the loops twice. With $u_i=\sqrt{p_i}$, pair both derivatives
+of each incident cell using (498.5), and discard only nonnegative $q_j$
+derivatives. For every $i$ this gives
+
+$$
+g_*(Wu)_i\le u_i\partial_iR
+\le(\mathfrak M+\ell/2)u_i.
+\tag{498.10}
+$$
+
+All ratios, including those below one, and all loops are included here.
+The choice of frame at a repeated eigenvalue requires no differentiation
+of eigenvectors.
+
+For real $f_i$ and $F=\sum_i f_i|v_i\rangle\langle v_i|$, the exact Dirichlet identity is
+
+$$
+f^\top(mI-W)f=\operatorname{Tr}(F L_{\mathrm{tr}}(F))
+=\tfrac12\sum_{i,l}W_{il}(f_i-f_l)^2.
+$$
+
+Thus (498.8) makes $P=(I+W/m)/2$ a symmetric lazy stochastic matrix with
+mean-zero spectrum in $[0,1-1/(2m)]$. For the $t$ in (498.6),
+$\|P^t-\mathbf1\mathbf1^\top/d\|_2\le e^{-t/(2m)}\le1/(2d)$;
+in particular every entry of $P^t$ is at least $1/(2d)$.
+From (498.10),
+
+$$
+Pu\le C_\ell u,\qquad
+C_\ell=\tfrac12+\frac{\mathfrak M+\ell/2}{2mg_*}
+\le B_0(1+\ell).
+$$
+
+Positivity permits iteration. At an index minimizing $u$ one maximum
+entry is $1$, so
+$1/(2d)\le(P^tu)_i\le[B_0(1+\ell)]^t e^{-\ell/2}$.
+Since $\log(2d)\le t$, this implies
+$\ell\le A\log(eB_0(1+\ell))$.
+For $y=\ell/A$, $A\ge1$, use $1+Ay\le A(1+y)$ and
+$\log(1+y)\le\log2+y/2$ to obtain
+$y\le2\log(2eAB_0)$. This proves (498.7), since
+$\lambda_{\min}=p_{\min}/T$ and $T\le d$.
+Finally $t=\lceil2m(m+1)\log2\rceil$, $\mathfrak M=O(m)$ and
+$B_0=O(1)$ on fixed bands. The stated dimension order follows. $\square$
+
+**Corollary 498.3 (exact compact criterion; unchanged physical clock).**
+For $q=e^{-E}$, the original all-state inequality at each fixed parameter
+tuple is equivalent to $\Phi_s\ge0$ on
+
+$$
+\mathcal C_q=\{\rho\succeq0:\operatorname{Tr}\rho=1,\
+\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q\}.
+\tag{498.11}
+$$
+
+If this compact check has equality exactly at $D$, the only nonzero equality
+inputs are $X=cI$, $c>0$, and every nonzero singular input is strictly
+positive. Indeed every negative global minimum, and every zero under
+nonnegativity, is a global minimizer and hence lies in $\mathcal C_q$;
+whole-kernel descent excludes singular zeros. This supplies a reduction,
+not the missing compact sign certificate.
+
+The norm remains $N_p(X)=\|D^{1/(2p)}XD^{1/(2p)}\|_p$ and the clock remains
+
+$$
+B_p(\beta)=\frac{\sinh((1-1/p)\beta/2)}{\sinh(\beta/(2p))},\quad
+B_p(0)=p-1,\qquad
+\tau(p,r,\beta)=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)},\quad 1<p\le r.
+\tag{498.12}
+$$
+
+In particular direct norm differentiation gives
+
+$$
+\left.\frac{d}{d\eta}\log N_{s+\eta}
+(e^{-\tau(s,s+\eta,\beta)L}X)\right|_{\eta=0}
+=-\frac{\Phi_s(\rho)}{s^2\alpha}.
+$$
+
+Certificates of (498.11) throughout an exponent interval would integrate to
+the original positive-input contraction on that interval. This append
+provides no new global sign or norm/time certificate.
+
+Jinsong Wu retains the original model and conjecture credit:
+[Wu v1, Remark 3.15 and (3.54)--(3.55)][wu498-wu]. The inherited
+[III.Theorem 80.2][wu498-III], [all-real Lemmas 3.1--3.2 and (15.2)][wu498-real],
+and [IX.Theorem 474.4][wu498-IX] supply native identification, cells, cap
+ordering and the tracial gap. Cubic Proposition 34.4/Corollary 34.5, the
+commuting counterpart in §39, and the separately prepared §497 retain their
+support-opening and minimizer-floor priority. No new tracial gap is claimed.
+The existing local theorem (all-real Theorem 15.1) and Wu's established
+tracial and crossing-exponent cases retain their prior scope.
+
+Production context: this preparation uses the theory-volume-template skill
+inside the runner's consensus-rnd:sshx isolated Codex CLI implementation
+envelope. The supplied December 11 author of the three
+wu-expanding-cuts files contributes the cut extension and eigenlabel Markov
+argument; the separate wu-many-mode-minimizer/proof.txt, §6, contributes
+the paired AM--GM derivative and its sharpened reward bound. The recorded
+independent auditor approved the basic Markov floor, not the subsequent
+paired note. This isolated implementation separately rederived
+(498.3)--(498.10) and checked loops and repeated spectra, then combined the
+two proofs serially. Supplementary checks passed in 80 exact rational
+coefficient cases and 300 native matrix cases across all 75 sign patterns
+through four modes, with complex frames and tied masses. These finite
+falsification checks support the analytic proof, not global sign or
+stationarity certification. No new delegation or Pro consultation occurred; model
+family independence of the supplied roles is not established. Exact input
+hashes and audit scope are recorded in the accompanying implementation
+result. These are ordinary analytic proofs, classified repo-derived, with
+no exhaustive external-priority, Lean/kernel, frozen or official acceptance
+claim.
+
+The first remaining gap is to prove sign and equality on the nonlocal
+portion of $\mathcal C_q$ for unrestricted complex densities and native
+signs; already the general two-CAR four-root interior remains open here.
+IX.§475 blocks the proposed unrestricted conditional induction and is not a
+premise of this proof. The floor locates a possible negative minimum; it
+does not determine its sign or resolve Wu's Conjecture 3.14.
+
+[wu498-pin]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+[wu498-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu498-III]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges
+[wu498-real]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+[wu498-IX]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md
+
+## 追加锚（本行以下为增补区）
+
