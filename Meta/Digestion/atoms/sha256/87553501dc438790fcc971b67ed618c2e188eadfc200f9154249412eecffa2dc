@@ -1,0 +1,15 @@
+**Theorem 83.2 (Deterministic shot cap at the exponential scale).** Fix $\gamma,M$ as in (83.1) and $0<\alpha<1$. For all sufficiently small $\varepsilon>0$ there is a Borel estimator taking values in $\mathcal U_{\gamma,M}$, using only (83.3) with the single packet $f$, such that
+
+$$
+\inf_{U\in\mathcal U_{\gamma,M}} \mathbb P_U\{\|\widehat U-U\|_\infty\leq\varepsilon\}\geq1-\alpha.
+$$
+
+Its number of shots is a deterministic integer $N$ satisfying
+
+$$
+N\leq\exp(C_\alpha\varepsilon^{-1/\gamma}).
+\tag{83.4}
+$$
+
+Every chosen age is finite almost surely. The same $N$ bounds the worst expected count. Constants may depend on the fixed graph, packet, $\gamma,M$ and confidence, but not on $U$ or $\varepsilon$. This is an observation-count result; no efficient computation claim is made. The proof is supplied by Lemmas 83.3–83.8 and the final statistical construction.
+

@@ -1,0 +1,45 @@
+**Definition 83.1 (Localized class and fixed observation).** The vertices $v_0,v_1$ are joined by the calibrated arc $e_0$ of length one and another arc of length one. Pendant 0 joins $v_0$ to a Dirichlet leaf and has length $\sqrt2$. Pendant 1 joins $v=v_1$ to a Dirichlet leaf and has coordinate $x\in[0,1]$ starting at $v$. The other three edge potentials are zero. Only the potential $U$ on pendant 1 varies, in the single class
+
+$$
+\begin{aligned}
+\mathcal U_{\gamma,M}&=\{U\in C([0,1]):\tfrac12\leq U\leq\tfrac32,\\
+&\ U(x)=1\text{ for }x\notin K,\\
+&\ [U]_\gamma\leq M\},\qquad\\
+K&=[\tfrac14,\tfrac34],\quad 0<\gamma\leq1,\quad M>0.
+\end{aligned}
+\tag{83.1}
+$$
+
+All conductivities, densities and derivative coefficients are one. On $\mathcal H=\bigoplus_e L^2(e)$ in arclength measure, $A_U$ is associated to
+
+$$
+\begin{aligned}
+\mathfrak a_U[u,w]&=\sum_e\int_e(\overline{u'}w'+V_{U,e}\overline u w),\\
+\quad\mathcal V&=\{u\in\bigoplus_e H^1(e):u\text{ is continuous at the junctions and zero at both leaves}\}.
+\end{aligned}
+$$
+
+Thus its operator domain is edgewise $H^2$, with those value traces and zero sum of derivatives pointing into each incident edge at each junction. There are no vertex masses, delta couplings, extra edges or magnetic fields. Potential continuity is edgewise; potential values on different incident edges need not agree. Inner products are antilinear in the first entry. Nonnegative potentials and the Dirichlet leaves give
+
+$$
+A_U\geq g I,\qquad g=(3+\sqrt2)^{-2}>0.
+\tag{83.2}
+$$
+
+Indeed a path of length at most $3+\sqrt2$ joins a leaf to any point; Cauchy–Schwarz and integration give $\|u\|_2^2\leq(3+\sqrt2)^2\|u'\|_2^2$.
+
+Use one fixed packet $f=\phi_I$ on $e_0$, with $I=[1/4,3/8]$. Explicitly, for $w=1/8$ put
+
+$$
+f(x)=\sqrt{30}\,w^{-5/2}(x-\tfrac14)(\tfrac38-x)\,\mathbf1_I(x),
+$$
+
+zero on other edges. It is the literal packet of Definition 79.1: $f\geq0$, $\|f\|_2=1$, $\int f>0$, $f\in H^1_0(e_0)$ and $\|f'\|_2^2=640$. At a chosen finite age $t\geq0$ the observation is a fresh binary outcome with success probability
+
+$$
+p_U(t)=\langle f,e^{-tA_U}f\rangle\in[0,1].
+\tag{83.3}
+$$
+
+The experiment may choose ages using independent private randomness. There is no imposed maximum age and no observation of a resolvent, point-source state or output vector. The vertex source used below is only an analytic device.
+

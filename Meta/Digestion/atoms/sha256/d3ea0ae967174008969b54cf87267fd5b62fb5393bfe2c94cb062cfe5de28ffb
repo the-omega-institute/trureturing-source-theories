@@ -1,0 +1,106 @@
+**Lemma 83.3 (Kirchhoff positivity and exponential scalar access).** Let $k\geq1$ and $R_U(k)=(A_U+k^2)^{-1}$. Let $u$ solve
+
+$$
+u''=(k^2+U)u,\qquad u(1)=0,\quad u'(1)=-1,
+$$
+
+and set $m_U(-k^2)=-u'(0)/u(0)$. Then $m_U(-k^2)>0$. With $\delta_v$ denoting positive vertex evaluation on the form dual, define
+
+$$
+g_U(k)=\langle f,R_U(k)\delta_v\rangle.
+$$
+
+There are fixed $c,d,C_A,a>0$ such that, uniformly over the class,
+
+$$
+\begin{aligned}
+g_U(k)&\geq c k^{-1}e^{-d k},\qquad\\
+|m_U(-k^2)-m_V(-k^2)|&\leq C_A e^{a k}|Q_U(k)-Q_V(k)|,
+\end{aligned}
+\tag{83.5}
+$$
+
+where $Q_U(k)=k^2\langle f,R_U(k)f\rangle$ is exactly the mean of the physical binary shot after independently choosing $T\sim\operatorname{Exp}(k^2)$.
+
+*Proof.* Vertex evaluation is bounded on $\mathcal V$ by the one-dimensional trace inequality, so the positive definite shifted form has a unique real weak solution for $\delta_v$ as well as for $L^2$ sources. For a nonnegative real source $F$ in either sense, test the equation with $u_-:=\min(u,0)$. It belongs to $\mathcal V$, has derivative $u'\mathbf1_{u<0}$ almost everywhere, and
+
+$$
+\begin{aligned}
+\mathfrak a_U[u_-,u]+k^2\langle u_-,u\rangle\\
+&=\sum_e\int_e(|u_-'|^2+(V_{U,e}+k^2)|u_-|^2)\\
+&=F(u_-)\leq0.
+\end{aligned}
+$$
+
+The left side is nonnegative and controls $\|u_-\|_2^2$, hence $u_-=0$. Continuity on edges then gives pointwise nonnegativity, including all vertex values. This proves positivity for the actual graph form, not separate edge operators.
+
+Let $A^{(2)}$ have the same graph and vertex/leaf conditions, with potential 2 on every edge, and put $u_2=(A^{(2)}+k^2)^{-1}\delta_v$, $u_U=R_U(k)\delta_v$. Since all actual graph potentials satisfy $V_{U,e}\leq2$,
+
+$$
+u_U-u_2=R_U(k)((2-V_U)u_2)\geq0.
+\tag{83.6}
+$$
+
+This follows directly by subtracting the weak equations; the right source is nonnegative in $L^2$.
+
+Set $\kappa=\sqrt{k^2+2}$. On an edge of length $\ell$ with endpoint values $b,c$, the actual constant-potential solution is
+
+$$
+u_2(x)=b\frac{\sinh(\kappa(\ell-x))}{\sinh(\kappa\ell)} +c\frac{\sinh(\kappa x)}{\sinh(\kappa\ell)}.
+\tag{83.7}
+$$
+
+Integration by parts in the vertex-source weak equation gives $-\sum_e\partial_{\mathrm{into},e}u_2(v)=1$. Consequently the exact Kirchhoff source equation is
+
+$$
+\left(\sum_{e\ni v}\kappa\coth(\kappa\ell_e)\right)u_2(v) -\sum_{e\ni v}\frac{\kappa u_2(w_e)}{\sinh(\kappa\ell_e)}=1.
+\tag{83.8}
+$$
+
+Dirichlet endpoints contribute zero values in the second sum. All three lengths incident to $v_1$ are one, and all endpoint values are nonnegative. Thus
+
+$$
+u_2(v)\geq\frac1{3\kappa\coth\kappa}\geq c_0/k
+$$
+
+because $k\leq\kappa\leq\sqrt3 k$ and $\kappa\geq\sqrt3$. The calibrated arc is oriented from $v_0$ to $v_1$. For $x\in I$, its $v_1$ term in (83.7) obeys
+
+$$
+\begin{aligned}
+\frac{\sinh(\kappa x)}{\sinh\kappa}\\
+&=e^{-\kappa(1-x)}\frac{1-e^{-2\kappa x}}{1-e^{-2\kappa}}\\
+&\geq(1-e^{-\sqrt3/2})e^{-3\sqrt3 k/4}.
+\end{aligned}
+$$
+
+The other endpoint term is nonnegative. Integrating against $f$, and using (83.6), proves the first estimate in (83.5).
+
+For completeness derive the precise scalar identity. Remove the interior of pendant 1 and call the remaining graph $\Omega$. On $\Omega$ retain the original traces and the Dirichlet leaf of pendant 0, with $v=v_1$ free. Solving the homogeneous pendant with value $h(v)$ at $v$ and zero at its leaf contributes exactly $m_U(-k^2)\overline{h(v)}w(v)$ to the shifted reduced form. Write the reduced form as
+
+$$
+b_U[h,w]=\sum_{e\subset\Omega}\int_e(\overline{h'}w'+k^2\overline h w) +m_U(-k^2)\overline{h(v)}w(v).
+$$
+
+Restrictions of $R_U(k)f$ and $R_U(k)\delta_v$ are the unique solutions for $f$ and vertex evaluation in this form. Subtract the equations for $b_U,b_V$, whose difference is $(m_U-m_V)\overline{h(v)}w(v)$. Symmetry yields
+
+$$
+\langle f,(R_U(k)-R_V(k))f\rangle =(m_V(-k^2)-m_U(-k^2))g_U(k)g_V(k).
+\tag{83.9}
+$$
+
+Here reciprocity identifies $(R_U(k)f)(v)=g_U(k)$; all objects are real. This identity concerns the observed scalar and does not assert that the two full graph resolvents differ by rank one.
+
+In coordinate $1-x$ the pendant solution starts at zero with derivative one. Its integral equation with nonnegative coefficient $k^2+U$ shows that it and that derivative are positive. Thus $u>0$, $u'<0$ for $x<1$, and $m_U>0$ as claimed.
+
+Finally independently choose each $T$ with density $k^2e^{-k^2t}$ and then perform (83.3). Spectral calculus and (83.2) give
+
+$$
+\begin{aligned}
+\mathbb P_U(X=1)&=\int_0^\infty k^2e^{-k^2t}p_U(t)\,dt\\
+&=k^2\langle f,R_U(k)f\rangle=Q_U(k).
+\end{aligned}
+\tag{83.10}
+$$
+
+Hence $X$ is marginally Bernoulli with this mean; independent fresh ages and shots give independent outcomes. Multiplying (83.9) by $k^2$ and using $g_Ug_V\geq c^2k^{-2}e^{-2dk}$ gives (83.5), for example with $a=2d$, $C_A=c^{-2}$. The $k^2$ factors cancel exactly. $\square$
+

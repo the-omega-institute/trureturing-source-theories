@@ -1,0 +1,373 @@
+Independent auditThe proposed upper bound is mathematically viable, and I do not find a fatal obstruction in the weighted signed-measure inversion or in the Jackson reconstruction. In particular, retaining the finite-interval leaf reflection does not destroy the local triangular inverse: its singular contributions are separated from the target interval.There are, however, several points where the proof needs a more explicit argument. The most important are:Making the weighted-measure contraction and its measurability precise.Proving the local density and triangular stability estimates with the correct domains.Justifying Jackson approximation for the globally signed measure, rather than silently treating it as a globally smooth density.Explicitly propagating the statistical error through the impedance conversion and Chebyshev amplification.Making clear that the randomized-age observations are the actual binary heat observations, not simulated resolvent evaluations.I find these repairable. Subject to the stated companion heat-access identity, the resulting shot complexity is indeed
+$$\boxed{N(\varepsilon)
+   \leq \exp\!\left(C\varepsilon^{-1/\gamma}\right)}$$
+at any fixed confidence level, on the specified compact Hölder subclass.I will distinguish established calculations from the repairs needed to make the argument publication-grade.1. Weighted signed-measure fixed pointThis is the right construction. In particular, it is important that the measure equation retains the terminal atom.Write
+$$M=\|U\|_\infty\leq \frac32,
+\qquad
+\|\mu\|_*=\int_0^\infty e^{-2k_0t}|d\mu(t)|.$$
+The weighted measure space is a convolution Banach algebra:
+$$\|\mu*\lambda\|_*
+\leq \|\mu\|_*\|\lambda\|_*.$$
+For translation,
+$$\|S_b\mu\|_*=e^{-2k_0b}\|\mu\|_*,$$
+and
+$$\|H\|_*=\frac1{2k_0}.$$
+Consider the fixed-point operator
+$$\mathcal T(\mu)_x
+=
+-\delta_{1-x}
+-\int_x^1 U(s)S_{s-x}
+       [H*(\delta_0+\mu_s)^{*2}]\,ds.$$
+For the ball  $\sup_x\|\mu_x\|_*\leq2$ , we have
+$$\|\delta_0+\mu_s\|_*\leq3.$$
+Consequently,
+$$\begin{aligned}
+\|\mathcal T(\mu)_x\|_*
+&\leq 1+
+9M\|H\|_*
+\int_x^1 e^{-2k_0(s-x)}\,ds\\
+&\leq
+1+\frac{9M}{4k_0^2}.
+\end{aligned}$$
+Similarly, using
+$$a^{*2}-b^{*2}=(a-b)*(a+b),$$
+we obtain
+$$\sup_x
+\|\mathcal T(\mu)_x-\mathcal T(\lambda)_x\|_*
+\leq
+\frac{6M}{4k_0^2}
+\sup_s\|\mu_s-\lambda_s\|_*.$$
+Thus the supplied constants are correct: the second factor  $1/(2k_0)$  comes from integrating the translated kernel in  $s$ . It must not be omitted.For sufficiently large  $k_0$ , the operator maps the radius-two ball into itself and is a strict contraction.Measurability deserves one explicit clarificationThere is a slight functional-analytic subtlety: translation of a Dirac mass is not continuous in total variation.Indeed,
+$$\|\delta_a-\delta_b\|_*=e^{-2k_0a}+e^{-2k_0b}
+\quad(a\ne b).$$
+Therefore, one should not claim that  $b\mapsto S_b\delta_0$  is strongly continuous in the weighted-TV norm.Fortunately, strong continuity is unnecessary.Use the space of uniformly bounded measurable measure kernels, with measurability understood through evaluations against bounded Borel test functions. Translation, convolution, and integration preserve kernel measurability. The pointwise TV limit of the iterates remains a measurable kernel.This supplies the missing justification for the integral in (2).Finally, Laplace transformation gives
+$$\widehat\mu_x(k)
+=
+-e^{-2k(1-x)}
+-\frac1{2k}\int_x^1
+e^{-2k(s-x)}U(s)
+(1+\widehat\mu_s(k))^2\,ds.$$
+This is precisely the integral Riccati equation.The scalar contraction has Lipschitz constant at most
+$$\frac{6M}{4k^2},$$
+on the same radius-two ball. Since the actual reflection coefficient satisfies  $|r_U|\leq1$ , uniqueness identifies
+$$\widehat\mu_x(k)=r_U(x,k).$$
+Verdict: the weighted fixed point is sound, including the leaf atom. The measurability qualification should be added.2. The leaf reflection and the forward densityThis is one of the strongest parts of the proposed argument.The terminal condition gives
+$$r_U(1,k)=-1.$$
+Thus the first term in the measure representation is
+$$-\delta_{1-x}.$$
+This is not an unwanted error. It is exactly the reflected terminal contribution.The key observation is that, for
+$$x+t<1,\qquad x\leq s\leq x+t,$$
+we have
+$$x+t-s<1-s.$$
+Therefore the convolution in the integrand is being evaluated strictly before the first reflection time of  $\mu_s$ .On that region, write
+$$(\delta_0+\mu_s)^{*2}
+=
+\delta_0+
+\left(2R_U(s,a)+
+R_U(s,\cdot)*R_U(s,\cdot)(a)\right)da.$$
+Integrating the shifted  $H$ -kernel gives
+$$R_U(x,t)
+=
+-\int_x^{x+t}
+U(s)(\delta_0+\mu_s)^{*2}
+([0,x+t-s])\,ds.$$
+This confirms (4).Uniform bounds and Lipschitz regularityFrom the weighted-TV bound,
+$$|R_U(x,t)|
+\leq
+9M e^{2k_0}
+\qquad (x+t<1).$$
+The density of the absolutely continuous part of the squared measure is
+$$2R_U(s,a)+
+\int_0^a R_U(s,b)R_U(s,a-b)\,db.$$
+It is uniformly bounded.More importantly, it is uniformly Lipschitz in  $a$  on the pre-reflection interval. This follows from the Lipschitz regularity of  $R_U(s,\cdot)$ , which in turn follows from the cumulative representation and boundedness of the density.There is no need for differentiability of  $U$ . Continuity and boundedness suffice for this local Lipschitz conclusion.The moving endpoint  $x+t$  in (4) also causes no difficulty: its contribution is bounded by a constant times the change in  $t$ .Thus the claimed uniform pre-reflection Lipschitz estimate is justified.3. Local triangular stabilityThis is the central inverse argument, and it works.Let
+$$q=U-V,\qquad
+D(x,t)=|R_U(x,t)-R_V(x,t)|.$$
+Subtracting the two density formulas yields
+$$D(x,t)
+\leq
+C\int_x^{x+t}|q(s)|\,ds
++
+C\int_x^{x+t}
+\int_0^{x+t-s}D(s,a)\,da\,ds.
+\tag{10}$$
+The convolution difference is controlled using
+$$R_U*R_U-R_V*R_V
+=
+(R_U-R_V)*R_U+
+R_V*(R_U-R_V).$$
+All nondifference factors are uniformly bounded.Fix  $b<1$  and define
+$$F_b(x)=
+\sup_{0\leq t\leq b-x}D(x,t).$$
+The second term of (10) is bounded by
+$$C\int_x^b F_b(s)\,ds,$$
+because the inner integration interval has length at most one.Hence
+$$F_b(x)
+\leq
+C\int_x^b|q(s)|\,ds+
+C\int_x^b F_b(s)\,ds.$$
+Backward Gronwall gives
+$$F_b(x)
+\leq
+C_1\int_x^b|q(s)|\,ds.$$
+Taking  $b=x+t$  proves the sharper, interval-sensitive estimate
+$$\boxed{
+D(x,t)\leq C_1\int_x^{x+t}|q(s)|\,ds,
+\qquad x+t<1.
+}
+\tag{11}$$
+This is substantially better than a global stability estimate: it preserves the triangular support structure.The measurability of  $F_b$  follows from continuity in  $t$  and taking the supremum over a countable dense subset.The density differenceFor  $t<1$ , the measure  $\nu_U$  has density
+$$B_U(t)=U(t)+
+\int_0^t U(s)
+\left[
+2R_U(s,t-s)+
+(R_U(s,\cdot)*R_U(s,\cdot))(t-s)
+\right]ds.
+\tag{12}$$
+The direct term  $U(t)$  is essential.Subtracting the two formulas and applying (11) gives
+$$\boxed{
+|B_U(t)-B_V(t)-q(t)|
+\leq C_2\int_0^t|q(s)|\,ds.
+}
+\tag{13}$$
+For example, the contribution from the difference of the  $R$ -terms is bounded by
+$$C\int_0^t\int_s^t|q(x)|\,dx\,ds
+\leq C\int_0^t|q(x)|\,dx.$$
+The convolution terms obey the same bound.Now use the fixed support condition:
+$$q(t)=0\qquad (t<1/4).$$
+For  $t\in K=[1/4,3/4]$ ,
+$$|q(t)|
+\leq
+|B_U(t)-B_V(t)|
++
+C_2\int_{1/4}^t|q(s)|\,ds.$$
+Forward Gronwall yields
+$$\boxed{
+\|U-V\|_{L^\infty(K)}
+\leq C_K
+\|B_U-B_V\|_{L^\infty(K)}.
+}
+\tag{14}$$
+This establishes the required local triangular inverse.Important: this is not a generic inverse theorem for Weyl functions. It depends on the actual pre-reflection density decomposition and on the fixed support condition.4. Hölder regularity of the local densityThe claimed regularity is correct, but the proof should distinguish the two contributions.Equation (12) has the form
+$$B_U(t)=U(t)+I_U(t).$$
+The integral term  $I_U$  is uniformly Lipschitz on compact subsets of  $(0,1)$ .Indeed, its bracket is uniformly bounded and Lipschitz in its second variable, and changing  $t$  changes both the integration endpoint and that second variable by at most  $|\Delta t|$ .Therefore
+$$\|I_U\|_{C^{0,1}(K')}
+\leq C_{K'}$$
+for every compact  $K'\subset(0,1)$ .Since  $U$  has a common  $C^\gamma$  bound and  $0<\gamma\leq1$ ,
+$$\boxed{
+\|B_U\|_{C^\gamma(K')}
+\leq C_{K'}.
+}
+\tag{15}$$
+The important consequence is that the density has a uniform Hölder modulus independent of the unknown potential.There is no hidden loss of Hölder exponent.5. Jackson approximation with globally signed dataThis is the most delicate conceptual part, because the pushed-forward measure is not globally a smooth density.The proof correctly avoids assuming that it is.Define the finite signed measure
+$$d\eta_U(t)=e^{-2k_0t}\,d\nu_U(t)$$
+and push it forward under
+$$y=e^{-2t}.$$
+The resulting measure  $\rho_U$  on  $[0,1]$  has uniformly bounded total variation.Its moments are
+$$\int_0^1y^j\,d\rho_U(y)
+=
+G_U(k_0+j).
+\tag{16}$$
+Now introduce
+$$\theta=\arccos(2y-1)$$
+and the even circle measure obtained by splitting mass equally between  $\theta$  and  $-\theta$ .The  $j$ -th cosine coefficient is
+$$\int T_j(2y-1)\,d\rho_U(y).$$
+The monomial coefficient norm satisfies
+$$\|T_j(2y-1)\|_{\ell^1}
+\leq 7^j.$$
+For verification, the recurrence is
+$$T_{j+1}(2y-1)
+=(4y-2)T_j(2y-1)-T_{j-1}(2y-1),$$
+so the coefficient norm obeys
+$$a_{j+1}\leq6a_j+a_{j-1}.$$
+The bound  $a_j\leq7^j$  follows by induction.Consequently, if
+$$\max_{0\leq j\leq 2m}
+|G_U(k_0+j)-G_V(k_0+j)|
+\leq\delta,$$
+then the first  $2m+1$  Fourier coefficients of the difference measure are bounded by
+$$7^j\delta.$$
+Local density after the change of variablesOn the neighborhood corresponding to  $K$ , the density of the even circle measure is
+$$b_U(\theta)
+=
+\frac12 e^{-2k_0t(\theta)}
+B_U(t(\theta))
+\frac{dt}{d\theta}.
+\tag{17}$$
+All factors other than  $B_U$  are fixed smooth functions, and the Jacobian is bounded above and below.Thus
+$$\|b_U\|_{C^\gamma(\Omega_K)}
+\leq C$$
+on a fixed neighborhood  $\Omega_K$  of the target arc.Outside this neighborhood, the measure need only have bounded total variation.That is enough.Jackson kernelTake
+$$J_m(\theta)
+=
+c_m
+\left(
+\frac{\sin((m+1)\theta/2)}
+{\sin(\theta/2)}
+\right)^4.$$
+It is nonnegative, has degree  $2m$ , and is normalized to have integral one.The estimates are
+$$J_m(\theta)
+\leq
+C\min\{m,m^{-3}|\theta|^{-4}\},$$
+and
+$$\int_{-\pi}^{\pi}
+|\theta|^\gamma J_m(\theta)\,d\theta
+\leq Cm^{-\gamma}.$$
+For a point  $\theta_0$  in the target interval, split the convolution integral into two regions.Local region. The measure has a density with a uniform Hölder modulus, so
+$$\int_{\Omega_K}
+J_m(\theta_0-\theta)
+|b_U(\theta)-b_U(\theta_0)|\,d\theta
+\leq Cm^{-\gamma}.$$
+Remote region. The distance from  $\theta_0$  is bounded below. Hence
+$$J_m(\theta_0-\theta)\leq C_Km^{-3}.$$
+The total variation bound therefore gives
+$$\left|
+\int_{\Omega_K^c}
+J_m(\theta_0-\theta)\,d\eta_U(\theta)
+\right|
+\leq C_Km^{-3}.$$
+Since  $m^{-3}\leq m^{-\gamma}$  for  $0<\gamma\leq1$ , this is sufficient.This argument handles all globally signed data, including singular reflected components. It does not discard the leaf atom or any later reflections.The Fourier expansion of  $J_m$ , whose coefficients have absolute value at most one, now gives
+$$\boxed{
+\|B_U-B_V\|_{L^\infty(K)}
+\leq
+C\left[
+m^{-\gamma}
++
+(2m+1)7^{2m}\delta
+\right].
+}
+\tag{18}$$
+The fixed smooth factor in (17) has been divided out.Verdict: the Jackson argument is valid. Its essential hypothesis is local Hölder regularity plus global total-variation control, not global absolute continuity.6. Physical randomized-age binary designThis part also survives the audit, subject to the stated heat-access identity.For  $k\geq1$ , independently sample
+$$T\sim\operatorname{Exp}(k^2).$$
+The binary observation has conditional success probability
+$$p_U(T)=
+\langle f,e^{-TA_U}f\rangle.$$
+Because  $A_U\geq0$  and  $\|f\|_2=1$ ,
+$$0\leq p_U(T)\leq1.$$
+Thus the actual randomized-age observation is Bernoulli, with marginal success probability
+$$\begin{aligned}
+Q_U(k)
+&=\mathbb E[p_U(T)]\\
+&=k^2\int_0^\infty
+e^{-k^2t}
+\langle f,e^{-tA_U}f\rangle\,dt\\
+&=k^2\langle f,(A_U+k^2)^{-1}f\rangle.
+\end{aligned}
+\tag{19}$$
+This is an exact probabilistic identity.It does not require a resolvent measurement. The resolvent is obtained by averaging actual heat observations.Impedance conditioningThe rank-one identity gives
+$$Q_U(k)-Q_V(k)
+=
+k^2(m_V-m_U)g_Ug_V.$$
+With
+$$g_U(k),g_V(k)
+\geq ck^{-1}e^{-Ck},$$
+we get
+$$\boxed{
+|m_U(-k^2)-m_V(-k^2)|
+\leq Ce^{C_3k}|Q_U(k)-Q_V(k)|.
+}
+\tag{20}$$
+The factor  $k^2$  cancels the two  $k^{-1}$  factors. There is no missing polynomial loss.Likewise,
+$$|G_U(k)-G_V(k)|
+\leq4|m_U(-k^2)-m_V(-k^2)|.$$
+Thus the combined data-to-moment amplification is exponential in  $k$ .The positivity comparison with the constant-potential graph is important here. It gives a uniform lower bound on the actual point-source resolvent, rather than relying on a formal high-energy asymptotic.One technical point to retain in the final proof: the packet  $f$  must be nonnegative and have positive integral on an interval with fixed positive separation from the attachment vertex. The constants in the comparison then remain uniform over the class.7. Statistical error and moment amplificationThis is where the exponential shot complexity emerges.Set
+$$k_j=k_0+j,\qquad 0\leq j\leq2m.$$
+Estimate all  $Q_U(k_j)$  to accuracy
+$$\delta_Q=e^{-C_1m}.$$
+Using independent binary observations and Hoeffding's inequality,
+$$\Pr\left(
+\max_{0\leq j\leq2m}
+|\widehat Q_j-Q_U(k_j)|>\delta_Q
+\right)
+\leq
+2(2m+1)e^{-2N_j\delta_Q^2}$$
+if  $N_j$  samples are used per coordinate.A union bound gives the sufficient total budget
+$$N_{\mathrm{shots}}
+=
+O\left(
+m\delta_Q^{-2}\log\frac{m}{\alpha}
+\right).
+\tag{21}$$
+Now suppose the fitted potential  $V$  satisfies
+$$\max_j
+|Q_V(k_j)-\widehat Q_j|
+\leq2\delta_Q.$$
+On the good event,
+$$\max_j|Q_U(k_j)-Q_V(k_j)|
+\leq3\delta_Q.$$
+By (20),
+$$\max_j|G_U(k_j)-G_V(k_j)|
+\leq C e^{C_4m}\delta_Q.$$
+Choose  $C_1$  sufficiently large that
+$$(2m+1)7^{2m}Ce^{C_4m}\delta_Q
+\leq m^{-\gamma}.
+\tag{22}$$
+This is possible with a fixed  $C_1$ .Equation (18) then yields
+$$\|B_U-B_V\|_{L^\infty(K)}
+\leq Cm^{-\gamma}.$$
+Finally, (14) gives
+$$\boxed{
+\|U-V\|_{L^\infty(K)}
+\leq C_*m^{-\gamma}.
+}
+\tag{23}$$
+Taking
+$$m=\left\lceil
+(C_*/\varepsilon)^{1/\gamma}
+\right\rceil$$
+proves the target accuracy.Substitution into (21) gives
+$$\log N_{\mathrm{shots}}
+=
+O(m)
+=
+O(\varepsilon^{-1/\gamma}).$$
+Therefore
+$$\boxed{
+N_{\mathrm{shots}}
+\leq
+\exp\!\left(O(\varepsilon^{-1/\gamma})\right).
+}$$
+The confidence parameter contributes only an additional logarithmic factor to the shot budget when fixed.8. Approximate minimum-distance fittingThe proposed estimator is legitimate, but its definition should be made slightly more explicit.Let  $\mathcal U$  be the admissible potential class.The common Hölder bound, uniform pointwise bounds, and fixed support condition make  $\mathcal U$  compact in  $C([0,1])$ , provided the class is defined with the corresponding closed constraints.The forward map
+$$U\longmapsto
+(Q_U(k_0),\ldots,Q_U(k_0+2m))$$
+is continuous by the resolvent identity or bounded-perturbation Duhamel.Choose a countable dense sequence
+$$(U_\ell)_{\ell\geq1}
+\subset\mathcal U.$$
+For the empirical vector  $\widehat Q$ , select the first index satisfying
+$$\|Q_{U_\ell}-\widehat Q\|_\infty
+\leq
+\inf_{r\geq1}
+\|Q_{U_r}-\widehat Q\|_\infty+\delta_Q.$$
+This is a Borel estimator because the infimum is over countably many measurable functions.On the good event, its discrepancy from the true data vector is at most
+$$3\delta_Q.$$
+This is sufficient for the preceding estimates.There is no need to assume existence of a computationally efficient optimizer. The requested result concerns shot complexity, not runtime.9. Equality of the mathematical and experimental objectsThis deserves a separate check because it is easy to prove a bound for a different observation model inadvertently.Mathematical objectActual experimental counterpartAudit $Q_U(k)$ Binary heat observation with independently sampled Exp $(k^2)$  ageExact $m_U(-k^2)$ Pendant Dirichlet-to-Neumann impedanceExact rank-one interface identity $r_U(x,k)$ Riccati reflection coefficient including the Dirichlet leafExact $\mu_x$ Full weighted reflection measureIncludes terminal atom and subsequent reflections $\nu_U$ Signed measure encoding the full impedance dataExact Laplace representation $B_U(t)$ ,  $t<1$ Local density of the actual signed measureExact before first reflection $G_U(k_0+j)$ Hausdorff moments of the weighted signed measureExactJackson convolutionLocal reconstruction from noisy Fourier coefficientsApproximate, with controlled global signed tailThere is no replacement of the physical experiment by an unphysical negative-energy resolvent shot.There is also no replacement of the finite Dirichlet pendant by a half-line Weyl function.These two distinctions are important.10. Remaining proof repairs and final verdictI would make four changes before treating this as a complete theorem.Repair A — State the measure-kernel construction precisely.Use measurable kernels rather than claiming strong total-variation continuity of translations. This removes the only genuine functional-analytic ambiguity in the fixed-point construction.Repair B — State all density estimates on their correct triangular domains.In particular,
+$$R_U(x,t),\quad
+R_V(x,t)$$
+are compared only when  $x+t<1$ . The density formula for  $B_U$  is used only for  $t<1$ . The fixed interval  $K$  has a positive distance from the reflection boundary.This should be explicit whenever the estimates are invoked.Repair C — State the signed-measure Jackson lemma independently.A useful formulation is:Let  $\eta$  be a finite signed measure on the circle with uniformly bounded total variation. Suppose its restriction to a fixed open neighborhood  $\Omega$  of a compact set  $K_0$  has a density bounded in  $C^\gamma(\Omega)$ . Then the normalized fourth-power Jackson convolution approximates that density uniformly on  $K_0$  with error  $O(m^{-\gamma})$ , with constants depending only on the local Hölder bound, the total-variation bound, and the separation of  $K_0$  from  $\Omega^c$ .The proof is exactly the local/remote decomposition above. This formulation makes clear why global signed singularities are permitted.Repair D — State the complete exponential error budget.It is better to combine the constants into one inequality:
+$$\begin{aligned}
+\|U-V\|_{L^\infty(K)}
+\leq C\bigg[
+m^{-\gamma}
++
+m\,7^{2m}e^{C_4m}\delta_Q
+\bigg].
+\end{aligned}$$
+Then choose  $\delta_Q=e^{-C_1m}$  with
+$$C_1>C_4+2\log7+1,$$
+increasing it if necessary to absorb fixed constants and polynomial factors.This makes the conditioning argument completely transparent.Final theorem assessmentUpper-bound mechanism survives auditOn the stated fixed Kirchhoff graph and fixed localized Hölder subclass, the proposed proof has a coherent chain of exact and approximate maps:
+$$\begin{aligned}
+\text{physical binary heat shots}
+&\longrightarrow Q_U(k)\\
+&\longrightarrow m_U(-k^2)\\
+&\longrightarrow G_U(k)\\
+&\longrightarrow \text{Hausdorff moments}\\
+&\longrightarrow \text{local density }B_U\\
+&\longrightarrow U|_K.
+\end{aligned}$$
+The crucial mathematical feature is the combination of two different stability mechanisms:Exponential instability in recovering the local density from finitely many negative-energy samples, handled by exponentially accurate statistical estimation.Uniformly stable triangular inversion from that local density to the potential, handled by the pre-reflection Volterra structure.The Jackson approximation costs  $m^{-\gamma}$ , while the moment amplification costs exponentially in  $m$ . These costs are compatible with exponentially many shots.Combining this with the independently established lower bound on the same class gives
+$$\boxed{
+\exp(c\varepsilon^{-1/\gamma})
+\ \leq\
+N_{\mathrm{required}}(\varepsilon)
+\ \leq\
+\exp(C\varepsilon^{-1/\gamma})
+}$$
+up to the precise convention for fixed confidence and integer shot budgets.My conclusion: I find no mathematical obstruction to the matching upper bound. The leaf-reflection issue, globally signed measure issue, and randomized-age issue are all resolved by the supplied constructions. The main improvements needed are formalization of the measurable-kernel fixed point and consolidation of the local signed-measure Jackson lemma and error budget. This is a mathematical audit, not a claim of compiled verification, experimental execution, or external priority.

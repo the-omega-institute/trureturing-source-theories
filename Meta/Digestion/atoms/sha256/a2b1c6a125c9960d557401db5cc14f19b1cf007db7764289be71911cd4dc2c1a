@@ -1,0 +1,115 @@
+**Lemma 83.4 (Weighted reflection representation).** There is a fixed positive integer $k_0$ such that for every $U$ in (83.1) there are measurable locally finite signed Borel measure kernels $x\mapsto\mu_{U,x}$ on $[0,\infty)$, $0\leq x\leq1$, with
+
+$$
+\begin{aligned}
+\sup_x\|\mu_{U,x}\|_*&\leq2,\qquad\\
+\|\lambda\|_*&:=\int_0^\infty e^{-2k_0t}|d\lambda(t)|,
+\end{aligned}
+$$
+
+and
+
+$$
+\mu_{U,x}=-\delta_{1-x} -\int_x^1 U(s)S_{s-x}\big[H*(\delta_0+\mu_{U,s})^{*2}\big]\,ds, \qquad H(dt)=dt.
+\tag{83.11}
+$$
+
+Here $S_b$ translates by $b\geq0$. The integral is an integral of signed kernels defined using weighted bounded Borel tests, and is not predicated on TV-norm continuity of translation. Its Laplace transform is the actual reflection coefficient
+
+$$
+\int e^{-2kt}\,d\mu_{U,x}(t)=r_U(x,k):=\frac{k-m_U(x,k)}{k+m_U(x,k)}, \quad m_U(x,k)=-u'(x)/u(x),\quad k\geq k_0,
+\tag{83.12}
+$$
+
+with $r_U(1,k)=-1$. The signed measure
+
+$$
+\nu_U=\int_0^1 U(s)S_s[(\delta_0+\mu_{U,s})^{*2}]\,ds
+\tag{83.13}
+$$
+
+satisfies
+
+$$
+\begin{aligned}
+\|\nu_U\|_*&\leq\frac{9M_0}{2k_0},\qquad M_0=3/2,\quad\\
+G_U(k)&:=\int e^{-2kt}\,d\nu_U(t)\\
+&=-2k(r_U(0,k)+e^{-2k}),
+\end{aligned}
+\tag{83.14}
+$$
+
+and
+
+$$
+|G_U(k)-G_V(k)|\leq4|m_U(-k^2)-m_V(-k^2)|.
+\tag{83.15}
+$$
+
+*Proof.* Multiplication by the positive weight $e^{-2k_0t}$ is an isometric bijection between this measure space and finite signed measures on $[0,\infty)$ in total variation. Thus it is complete; every member has finite variation on compact intervals. Weighted convolution and translation satisfy
+
+$$
+\begin{aligned}
+\|\lambda*\eta\|_*&\leq\|\lambda\|_*\|\eta\|_*,\qquad\\
+\|S_b\lambda\|_*&=e^{-2k_0b}\|\lambda\|_*,\qquad\\
+\|H\|_*&=(2k_0)^{-1}.
+\end{aligned}
+\tag{83.16}
+$$
+
+A measurable weighted signed kernel means that for each bounded Borel $h$, $x\mapsto\int h(t)e^{-2k_0t}d\mu_x(t)$ is Borel. For finite signed kernels on this standard Borel space, variation is also a measurable kernel: one can take suprema over a countable generating algebra on compact intervals and use regularity, then monotone limits. Products, pushforwards under a Borel map, and integrals of such kernels are measurable whenever their variation bounds are integrable. In particular, in weighted coordinates translation is
+
+$$
+e^{-2k_0b}S_b(e^{-2k_0t}\mu(dt)),
+$$
+
+and evaluation against $h$ is the integral of the jointly Borel function $e^{-2k_0b}h(t+b)$. Convolution uses the Borel map $(s,t)\mapsto s+t$. This proves precisely the measurability needed in (83.11), including dependence on $(x,s)$. The norm of a kernel integral is bounded by the integral of its norms, by the variation inequality. No Bochner integral or strong continuity assertion is used: for $a\ne b$, $`\|\delta_a-\delta_b\|_*=e^{-2k_0a}+e^{-2k_0b}`$.
+
+Use the complete space of measurable kernels with finite supremum weighted norm. Completeness follows by taking the measure limit at each $x$ and then the uniform limit of its bounded-test integrals. On its closed radius-two ball, $`\|\delta_0+\mu_s\|_*\leq3`$. The map $\mathcal T$ defined by the right side of (83.11) satisfies
+
+$$
+\begin{aligned}
+\sup_x\|(\mathcal T\mu)_x\|_*\\
+&\leq1+9M_0(2k_0)^{-1}\sup_x\int_x^1 e^{-2k_0(s-x)}ds\\
+&\leq1+\frac{9M_0}{4k_0^2}.
+\end{aligned}
+$$
+
+For two families, factor the difference of convolution squares. The norm of the sum of their two $\delta_0+\mu_s$ factors is at most 6. Therefore
+
+$$
+\|\mathcal T\mu-\mathcal T\lambda\|_{\sup,*} \leq\frac{6M_0}{4k_0^2}\|\mu-\lambda\|_{\sup,*}.
+$$
+
+Choose an integer $k_0$ for which the first bound is at most 2 and the latter constant is below one; $k_0=3$ suffices. Start with $\mu_x^{(0)}=-\delta_{1-x}$. Measurable iteration and uniform weighted-TV convergence give the fixed point and all asserted kernel properties.
+
+The Riccati equation from the actual pendant is
+
+$$
+\begin{aligned}
+m_U'&=m_U^2-k^2-U,\qquad\\
+r_U'&=2kr_U+\frac{U}{2k}(1+r_U)^2.
+\end{aligned}
+$$
+
+Since $m_U>0$, $|r_U|\leq1$; its continuous terminal limit is $-1$. Integrating from that limit gives
+
+$$
+r_U(x,k)=-e^{-2k(1-x)} -\frac1{2k}\int_x^1e^{-2k(s-x)}U(s)(1+r_U(s,k))^2ds.
+\tag{83.17}
+$$
+
+The transform of (83.11) at every real $k\geq k_0$ is exactly (83.17), because $\widehat H(k)=(2k)^{-1}$ and all interchanges are justified by weighted variation. The scalar integral map is a contraction on the sup-norm radius-two ball, with constant at most $6M_0/(4k^2)$. Its unique solution there must equal the actual $r_U$. This proves (83.12), including the terminal atom rather than a half-line substitute.
+
+Equation (83.13) defines a genuine signed kernel integral with norm bounded by $9M_0\int_0^1e^{-2k_0s}ds\leq9M_0/(2k_0)$. Its transform and (83.17) at $x=0$ give (83.14). For two candidates the known leaf term $e^{-2k}$ cancels, and
+
+$$
+\begin{aligned}
+|\Delta G(k)|&=2k|\Delta r_U(0,k)|\\
+&=\frac{4k^2|\Delta m(-k^2)|}{(k+m_U(-k^2))(k+m_V(-k^2))}\\
+&\leq4|\Delta m(-k^2)|.
+\end{aligned}
+$$
+
+This proves (83.15). Every reflection remains in $\mu$ and $\nu$. $\square$
+

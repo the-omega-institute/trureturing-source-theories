@@ -1,0 +1,117 @@
+**Lemma 83.5 (Local density, regularity and triangular stability).** For $x+t<1$, $t\geq0$, the measure $\mu_{U,x}$ has a jointly Borel density with canonical version
+
+$$
+R_U(x,t)=-\int_x^{x+t}U(s)(\delta_0+\mu_{U,s})^{*2}([0,x+t-s])\,ds.
+\tag{83.18}
+$$
+
+On this strict triangular domain $R_U$ is uniformly bounded and uniformly Lipschitz in $t$ for each fixed $x$, with constants independent of $U,x$. The actual measure $\nu_U$ has, on $0\leq t<1$, the continuous density
+
+$$
+\begin{aligned}
+B_U(t)&=U(t)+\int_0^t U(s)L_U(s,t-s)\,ds,\quad\\
+L_U(s,a)&=2R_U(s,a)+\int_0^a R_U(s,b)R_U(s,a-b)\,db.
+\end{aligned}
+\tag{83.19}
+$$
+
+The integral term in $B_U$ is uniformly Lipschitz on each compact subinterval of $[0,1)$; in particular $B_U$ has a uniform $C^\gamma$ bound on $K'=[1/8,7/8]$. For $q=U-V$ there are fixed constants $C_1,C_2,C_K$ such that
+
+$$
+|R_U(x,t)-R_V(x,t)|\leq C_1\int_x^{x+t}|q(s)|\,ds, \qquad x+t<1,
+\tag{83.20}
+$$
+
+$$
+|B_U(t)-B_V(t)-q(t)|\leq C_2\int_0^t|q(s)|\,ds, \qquad t<1,
+\tag{83.21}
+$$
+
+and
+
+$$
+\|U-V\|_\infty=\|U-V\|_{L^\infty(K)} \leq C_K\|B_U-B_V\|_{L^\infty(K)}.
+\tag{83.22}
+$$
+
+*Proof.* For every locally finite signed measure $\lambda$, $`H*\lambda`$ is absolutely continuous on compact intervals, with density $\lambda([0,t])$ for almost every $t$. This follows by integrating $\mathbf1_{a\leq t}$ and applying signed Fubini using local variation. Thus the second term in (83.11) is absolutely continuous, and the only singular part of $\mu_{U,x}$ is its explicit $-\delta_{1-x}$. The density given by Fubini is
+
+$$
+-\int_x^{\min(1,x+t)}U(s)(\delta_0+\mu_{U,s})^{*2}([0,t-s+x])\,ds.
+$$
+
+It is Borel, and for $t<1-x$ this is (83.18). Since $`\|(\delta_0+\mu_{U,s})^{*2}\|_*\leq9`$, variation on $[0,h]$ is at most $9e^{2k_0h}$. For $x+t<1$ we obtain the preliminary pointwise bound
+
+$$
+|R_U(x,t)|\leq9M_0e^{2k_0}=:C_R.
+\tag{83.23}
+$$
+
+For $s<1$ and $0\leq a<1-s$, the atom of $\mu_{U,s}$ at $1-s$ cannot contribute, since all measures have support in $[0,\infty)$. Consequently on $[0,1-s)$ the exact square measure decomposes as
+
+$$
+(\delta_0+\mu_{U,s})^{*2}=\delta_0+L_U(s,a)\,da.
+\tag{83.24}
+$$
+
+At first use the bounded Borel version of $R$ in the convolution. It gives $|L_U|\leq2C_R+C_R^2=:C_L$ on its strict domain. Therefore, for every $h<1-s$,
+
+$$
+(\delta_0+\mu_{U,s})^{*2}([0,h])=1+\int_0^hL_U(s,a)da.
+\tag{83.25}
+$$
+
+There is no atom of $\mu_{U,s}$ at zero for $s<1$, and (83.25) includes the unit atom from $\delta_0$. Substitute this equality into (83.18). For $t_1<t_2<1-x$, subtract the two formulas: on the common $s$ interval the cumulative changes by at most $C_L(t_2-t_1)$, and on the additional interval its absolute value is at most $1+C_L$. Thus
+
+$$
+|R_U(x,t_2)-R_U(x,t_1)|\leq M_0(1+2C_L)|t_2-t_1|.
+$$
+
+This proves that the canonical version is Lipschitz without presupposing any Lipschitz property of $L$. Its equality almost everywhere to the Fubini density is all that was needed in (83.24); continuity now fixes the canonical version everywhere on the triangle. In particular $R_U(x,0)=0$.
+
+The convolution defining $L$ is also uniformly Lipschitz in its second variable: for $a_1<a_2<1-s$, its extra integration interval is bounded by $C_R^2(a_2-a_1)$ and on the common interval the second factor changes by at most $C_R C_{R,\mathrm{Lip}}(a_2-a_1)$. The $2R$ term obeys the same type of bound. Hence $L$ is bounded and uniformly Lipschitz on each of its strict slices, with constants independent of proximity to 1 as long as the arguments remain strictly before reflection.
+
+To prove the density of $\nu$, apply signed Fubini to (83.13) on a compact subinterval of $[0,1)$. The $S_s\delta_0$ contribution is $U(t)dt$. When $s\leq t<1$, the other contribution uses (83.24) at $a=t-s<1-s$. This yields exactly (83.19). Varying $t$ in its integral term changes the upper endpoint by $|\Delta t|$ and the second argument of $L$ by $|\Delta t|$, so boundedness and the slice Lipschitz bound for $L$ give a uniform Lipschitz estimate. Combining it with $[U]_\gamma\leq M$ proves the asserted local Hölder bound and continuity. No derivative of $U$ has been taken.
+
+For stability write $D(x,t)=|R_U(x,t)-R_V(x,t)|$. First, from the difference of the convolution squares and (83.23), for $a<1-s$,
+
+$$
+|L_U(s,a)-L_V(s,a)| \leq2D(s,a)+2C_R\int_0^a D(s,b)db.
+\tag{83.26}
+$$
+
+Subtracting (83.18) using (83.25), the uniformly bounded cumulative terms control the $q$ contribution. Integrating (83.26) in $a$ over an interval of length at most 1 controls the remaining difference. Thus
+
+$$
+D(x,t)\leq C\int_x^{x+t}|q(s)|ds +C\int_x^{x+t}\int_0^{x+t-s}D(s,a)da\,ds, \qquad x+t<1.
+\tag{83.27}
+$$
+
+Fix $b<1$ and for $0\leq x\leq b$ put $F_b(x)=\sup_{0\leq t\leq b-x}D(x,t)$. It is Borel: slice continuity permits taking the supremum over $t=r(b-x)$ with rational $r\in[0,1]$. It is bounded by $2C_R$. Equation (83.27) gives
+
+$$
+F_b(x)\leq C A_b(x)+C\int_x^b F_b(s)ds, \qquad A_b(x)=\int_x^b|q(s)|ds.
+$$
+
+For $s\geq x$, $A_b(s)\leq A_b(x)$. Iterating this inequality $n$ times bounds the inhomogeneous sum by $C A_b(x)\sum_{j=0}^{n-1}C^j(b-x)^j/j!$; the remainder is at most $2C_R C^n(b-x)^n/n!$ and tends to zero. Therefore $F_b(x)\leq C e^C A_b(x)$. Taking $b=x+t<1$ gives (83.20) with the exact interval dependence.
+
+Substitute (83.20) into (83.26) to get
+
+$$
+|L_U(s,a)-L_V(s,a)|\leq C'\int_s^{s+a}|q(z)|dz.
+$$
+
+Subtract (83.19). The $q(s)L_U$ part is bounded by $C_L\int_0^t|q|$. The remaining part is at most
+
+$$
+M_0 C'\int_0^t\int_s^t|q(z)|dz\,ds \leq M_0C'\int_0^t|q(z)|dz.
+$$
+
+This proves (83.21). For $t\in K$ the localization in (83.1) gives
+
+$$
+|q(t)|\leq d+C_2\int_{1/4}^t|q(s)|ds, \qquad d=\|B_U-B_V\|_{L^\infty(K)}.
+$$
+
+Forward Gronwall gives $|q(t)|\leq d e^{C_2(t-1/4)}$, so $C_K=e^{C_2/2}$ suffices for (83.22). Since $q=0$ off $K$ and all functions here are continuous, this is also the full sup norm. No density assertion at the reflection time $t=1$ has been used; the entire measure beyond that time is still retained in (83.13). $\square$
+

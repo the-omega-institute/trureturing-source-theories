@@ -3045,3 +3045,654 @@ acceptance claim. On this shrinking-amplitude Hölder class it does not
 assert inverse discontinuity.
 
 ## 追加锚（本行以下为增补区）
+
+## 83. A fixed-packet exponential upper bound for the localized pendant class
+
+This append proves the matching upper bound from actual binary heat observations on the fixed graph and exact compact localized class of §82. It preserves the finite Dirichlet pendant, unit Kirchhoff coupling, labelled arclength coordinates and absolutely normalized binary effect. The requested base `18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5` ends at §81. During this read-only audit the shared checkout advanced; the published §82 was then read separately at exact revision `2b689aa92caf58d941b09ddddc24faf96f330b46`. Its class and Theorem 82.1 are the antecedent for the two-sided conclusion below. The class is restated explicitly to make the identity checkable. No preceding manuscript bytes or claims are changed by this prepared append.
+
+Publication provenance: the complete approved proof below is from `heat-matching-upper-audit/append-ready-proof.txt` (SHA-256 `79d9385026b0dc8d9f99a771d8fb4968c53d6c4cf8969d35fbb7da8f504cfc3b`); its independent audit is `heat-matching-upper-audit/audit.txt` (SHA-256 `ff798a2b3b9de74e27148af828ccdfb3fba383d2b374c48d3bb1435c2526f5e9`, verdict APPROVE). The audit's proof, source reconciliation and attribution are retained. This preparation through `consensus-rnd:sshx` performs a serial rendering of that supplied result, with no new review seat or Pro consultation. The §82 antecedent is [the published manuscript at the immutable revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/2b689aa92caf58d941b09ddddc24faf96f330b46/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md#82-entire-pendant-transfer-and-exponential-shot-cost-on-the-fixed-ring). Existing source attribution to The Omega Institute and the CC-BY-4.0 license are retained. The changes here are mathematical layout and this provenance paragraph; the approved scientific content and proof are unchanged.
+
+### 83.1. Exact physical class and upper theorem
+
+**Definition 83.1 (Localized class and fixed observation).** The vertices $v_0,v_1$ are joined by the calibrated arc $e_0$ of length one and another arc of length one. Pendant 0 joins $v_0$ to a Dirichlet leaf and has length $\sqrt2$. Pendant 1 joins $v=v_1$ to a Dirichlet leaf and has coordinate $x\in[0,1]$ starting at $v$. The other three edge potentials are zero. Only the potential $U$ on pendant 1 varies, in the single class
+
+$$
+\begin{aligned}
+\mathcal U_{\gamma,M}&=\{U\in C([0,1]):\tfrac12\leq U\leq\tfrac32,\\
+&\ U(x)=1\text{ for }x\notin K,\\
+&\ [U]_\gamma\leq M\},\qquad\\
+K&=[\tfrac14,\tfrac34],\quad 0<\gamma\leq1,\quad M>0.
+\end{aligned}
+\tag{83.1}
+$$
+
+All conductivities, densities and derivative coefficients are one. On $\mathcal H=\bigoplus_e L^2(e)$ in arclength measure, $A_U$ is associated to
+
+$$
+\begin{aligned}
+\mathfrak a_U[u,w]&=\sum_e\int_e(\overline{u'}w'+V_{U,e}\overline u w),\\
+\quad\mathcal V&=\{u\in\bigoplus_e H^1(e):u\text{ is continuous at the junctions and zero at both leaves}\}.
+\end{aligned}
+$$
+
+Thus its operator domain is edgewise $H^2$, with those value traces and zero sum of derivatives pointing into each incident edge at each junction. There are no vertex masses, delta couplings, extra edges or magnetic fields. Potential continuity is edgewise; potential values on different incident edges need not agree. Inner products are antilinear in the first entry. Nonnegative potentials and the Dirichlet leaves give
+
+$$
+A_U\geq g I,\qquad g=(3+\sqrt2)^{-2}>0.
+\tag{83.2}
+$$
+
+Indeed a path of length at most $3+\sqrt2$ joins a leaf to any point; Cauchy–Schwarz and integration give $\|u\|_2^2\leq(3+\sqrt2)^2\|u'\|_2^2$.
+
+Use one fixed packet $f=\phi_I$ on $e_0$, with $I=[1/4,3/8]$. Explicitly, for $w=1/8$ put
+
+$$
+f(x)=\sqrt{30}\,w^{-5/2}(x-\tfrac14)(\tfrac38-x)\,\mathbf1_I(x),
+$$
+
+zero on other edges. It is the literal packet of Definition 79.1: $f\geq0$, $\|f\|_2=1$, $\int f>0$, $f\in H^1_0(e_0)$ and $\|f'\|_2^2=640$. At a chosen finite age $t\geq0$ the observation is a fresh binary outcome with success probability
+
+$$
+p_U(t)=\langle f,e^{-tA_U}f\rangle\in[0,1].
+\tag{83.3}
+$$
+
+The experiment may choose ages using independent private randomness. There is no imposed maximum age and no observation of a resolvent, point-source state or output vector. The vertex source used below is only an analytic device.
+
+**Theorem 83.2 (Deterministic shot cap at the exponential scale).** Fix $\gamma,M$ as in (83.1) and $0<\alpha<1$. For all sufficiently small $\varepsilon>0$ there is a Borel estimator taking values in $\mathcal U_{\gamma,M}$, using only (83.3) with the single packet $f$, such that
+
+$$
+\inf_{U\in\mathcal U_{\gamma,M}} \mathbb P_U\{\|\widehat U-U\|_\infty\leq\varepsilon\}\geq1-\alpha.
+$$
+
+Its number of shots is a deterministic integer $N$ satisfying
+
+$$
+N\leq\exp(C_\alpha\varepsilon^{-1/\gamma}).
+\tag{83.4}
+$$
+
+Every chosen age is finite almost surely. The same $N$ bounds the worst expected count. Constants may depend on the fixed graph, packet, $\gamma,M$ and confidence, but not on $U$ or $\varepsilon$. This is an observation-count result; no efficient computation claim is made. The proof is supplied by Lemmas 83.3–83.8 and the final statistical construction.
+
+### 83.2. Actual Abel access to the scalar impedance
+
+**Lemma 83.3 (Kirchhoff positivity and exponential scalar access).** Let $k\geq1$ and $R_U(k)=(A_U+k^2)^{-1}$. Let $u$ solve
+
+$$
+u''=(k^2+U)u,\qquad u(1)=0,\quad u'(1)=-1,
+$$
+
+and set $m_U(-k^2)=-u'(0)/u(0)$. Then $m_U(-k^2)>0$. With $\delta_v$ denoting positive vertex evaluation on the form dual, define
+
+$$
+g_U(k)=\langle f,R_U(k)\delta_v\rangle.
+$$
+
+There are fixed $c,d,C_A,a>0$ such that, uniformly over the class,
+
+$$
+\begin{aligned}
+g_U(k)&\geq c k^{-1}e^{-d k},\qquad\\
+|m_U(-k^2)-m_V(-k^2)|&\leq C_A e^{a k}|Q_U(k)-Q_V(k)|,
+\end{aligned}
+\tag{83.5}
+$$
+
+where $Q_U(k)=k^2\langle f,R_U(k)f\rangle$ is exactly the mean of the physical binary shot after independently choosing $T\sim\operatorname{Exp}(k^2)$.
+
+*Proof.* Vertex evaluation is bounded on $\mathcal V$ by the one-dimensional trace inequality, so the positive definite shifted form has a unique real weak solution for $\delta_v$ as well as for $L^2$ sources. For a nonnegative real source $F$ in either sense, test the equation with $u_-:=\min(u,0)$. It belongs to $\mathcal V$, has derivative $u'\mathbf1_{u<0}$ almost everywhere, and
+
+$$
+\begin{aligned}
+\mathfrak a_U[u_-,u]+k^2\langle u_-,u\rangle\\
+&=\sum_e\int_e(|u_-'|^2+(V_{U,e}+k^2)|u_-|^2)\\
+&=F(u_-)\leq0.
+\end{aligned}
+$$
+
+The left side is nonnegative and controls $\|u_-\|_2^2$, hence $u_-=0$. Continuity on edges then gives pointwise nonnegativity, including all vertex values. This proves positivity for the actual graph form, not separate edge operators.
+
+Let $A^{(2)}$ have the same graph and vertex/leaf conditions, with potential 2 on every edge, and put $u_2=(A^{(2)}+k^2)^{-1}\delta_v$, $u_U=R_U(k)\delta_v$. Since all actual graph potentials satisfy $V_{U,e}\leq2$,
+
+$$
+u_U-u_2=R_U(k)((2-V_U)u_2)\geq0.
+\tag{83.6}
+$$
+
+This follows directly by subtracting the weak equations; the right source is nonnegative in $L^2$.
+
+Set $\kappa=\sqrt{k^2+2}$. On an edge of length $\ell$ with endpoint values $b,c$, the actual constant-potential solution is
+
+$$
+u_2(x)=b\frac{\sinh(\kappa(\ell-x))}{\sinh(\kappa\ell)} +c\frac{\sinh(\kappa x)}{\sinh(\kappa\ell)}.
+\tag{83.7}
+$$
+
+Integration by parts in the vertex-source weak equation gives $-\sum_e\partial_{\mathrm{into},e}u_2(v)=1$. Consequently the exact Kirchhoff source equation is
+
+$$
+\left(\sum_{e\ni v}\kappa\coth(\kappa\ell_e)\right)u_2(v) -\sum_{e\ni v}\frac{\kappa u_2(w_e)}{\sinh(\kappa\ell_e)}=1.
+\tag{83.8}
+$$
+
+Dirichlet endpoints contribute zero values in the second sum. All three lengths incident to $v_1$ are one, and all endpoint values are nonnegative. Thus
+
+$$
+u_2(v)\geq\frac1{3\kappa\coth\kappa}\geq c_0/k
+$$
+
+because $k\leq\kappa\leq\sqrt3 k$ and $\kappa\geq\sqrt3$. The calibrated arc is oriented from $v_0$ to $v_1$. For $x\in I$, its $v_1$ term in (83.7) obeys
+
+$$
+\begin{aligned}
+\frac{\sinh(\kappa x)}{\sinh\kappa}\\
+&=e^{-\kappa(1-x)}\frac{1-e^{-2\kappa x}}{1-e^{-2\kappa}}\\
+&\geq(1-e^{-\sqrt3/2})e^{-3\sqrt3 k/4}.
+\end{aligned}
+$$
+
+The other endpoint term is nonnegative. Integrating against $f$, and using (83.6), proves the first estimate in (83.5).
+
+For completeness derive the precise scalar identity. Remove the interior of pendant 1 and call the remaining graph $\Omega$. On $\Omega$ retain the original traces and the Dirichlet leaf of pendant 0, with $v=v_1$ free. Solving the homogeneous pendant with value $h(v)$ at $v$ and zero at its leaf contributes exactly $m_U(-k^2)\overline{h(v)}w(v)$ to the shifted reduced form. Write the reduced form as
+
+$$
+b_U[h,w]=\sum_{e\subset\Omega}\int_e(\overline{h'}w'+k^2\overline h w) +m_U(-k^2)\overline{h(v)}w(v).
+$$
+
+Restrictions of $R_U(k)f$ and $R_U(k)\delta_v$ are the unique solutions for $f$ and vertex evaluation in this form. Subtract the equations for $b_U,b_V$, whose difference is $(m_U-m_V)\overline{h(v)}w(v)$. Symmetry yields
+
+$$
+\langle f,(R_U(k)-R_V(k))f\rangle =(m_V(-k^2)-m_U(-k^2))g_U(k)g_V(k).
+\tag{83.9}
+$$
+
+Here reciprocity identifies $(R_U(k)f)(v)=g_U(k)$; all objects are real. This identity concerns the observed scalar and does not assert that the two full graph resolvents differ by rank one.
+
+In coordinate $1-x$ the pendant solution starts at zero with derivative one. Its integral equation with nonnegative coefficient $k^2+U$ shows that it and that derivative are positive. Thus $u>0$, $u'<0$ for $x<1$, and $m_U>0$ as claimed.
+
+Finally independently choose each $T$ with density $k^2e^{-k^2t}$ and then perform (83.3). Spectral calculus and (83.2) give
+
+$$
+\begin{aligned}
+\mathbb P_U(X=1)&=\int_0^\infty k^2e^{-k^2t}p_U(t)\,dt\\
+&=k^2\langle f,R_U(k)f\rangle=Q_U(k).
+\end{aligned}
+\tag{83.10}
+$$
+
+Hence $X$ is marginally Bernoulli with this mean; independent fresh ages and shots give independent outcomes. Multiplying (83.9) by $k^2$ and using $g_Ug_V\geq c^2k^{-2}e^{-2dk}$ gives (83.5), for example with $a=2d$, $C_A=c^{-2}$. The $k^2$ factors cancel exactly. $\square$
+
+### 83.3. A measurable signed reflection kernel including the leaf
+
+**Lemma 83.4 (Weighted reflection representation).** There is a fixed positive integer $k_0$ such that for every $U$ in (83.1) there are measurable locally finite signed Borel measure kernels $x\mapsto\mu_{U,x}$ on $[0,\infty)$, $0\leq x\leq1$, with
+
+$$
+\begin{aligned}
+\sup_x\|\mu_{U,x}\|_*&\leq2,\qquad\\
+\|\lambda\|_*&:=\int_0^\infty e^{-2k_0t}|d\lambda(t)|,
+\end{aligned}
+$$
+
+and
+
+$$
+\mu_{U,x}=-\delta_{1-x} -\int_x^1 U(s)S_{s-x}\big[H*(\delta_0+\mu_{U,s})^{*2}\big]\,ds, \qquad H(dt)=dt.
+\tag{83.11}
+$$
+
+Here $S_b$ translates by $b\geq0$. The integral is an integral of signed kernels defined using weighted bounded Borel tests, and is not predicated on TV-norm continuity of translation. Its Laplace transform is the actual reflection coefficient
+
+$$
+\int e^{-2kt}\,d\mu_{U,x}(t)=r_U(x,k):=\frac{k-m_U(x,k)}{k+m_U(x,k)}, \quad m_U(x,k)=-u'(x)/u(x),\quad k\geq k_0,
+\tag{83.12}
+$$
+
+with $r_U(1,k)=-1$. The signed measure
+
+$$
+\nu_U=\int_0^1 U(s)S_s[(\delta_0+\mu_{U,s})^{*2}]\,ds
+\tag{83.13}
+$$
+
+satisfies
+
+$$
+\begin{aligned}
+\|\nu_U\|_*&\leq\frac{9M_0}{2k_0},\qquad M_0=3/2,\quad\\
+G_U(k)&:=\int e^{-2kt}\,d\nu_U(t)\\
+&=-2k(r_U(0,k)+e^{-2k}),
+\end{aligned}
+\tag{83.14}
+$$
+
+and
+
+$$
+|G_U(k)-G_V(k)|\leq4|m_U(-k^2)-m_V(-k^2)|.
+\tag{83.15}
+$$
+
+*Proof.* Multiplication by the positive weight $e^{-2k_0t}$ is an isometric bijection between this measure space and finite signed measures on $[0,\infty)$ in total variation. Thus it is complete; every member has finite variation on compact intervals. Weighted convolution and translation satisfy
+
+$$
+\begin{aligned}
+\|\lambda*\eta\|_*&\leq\|\lambda\|_*\|\eta\|_*,\qquad\\
+\|S_b\lambda\|_*&=e^{-2k_0b}\|\lambda\|_*,\qquad\\
+\|H\|_*&=(2k_0)^{-1}.
+\end{aligned}
+\tag{83.16}
+$$
+
+A measurable weighted signed kernel means that for each bounded Borel $h$, $x\mapsto\int h(t)e^{-2k_0t}d\mu_x(t)$ is Borel. For finite signed kernels on this standard Borel space, variation is also a measurable kernel: one can take suprema over a countable generating algebra on compact intervals and use regularity, then monotone limits. Products, pushforwards under a Borel map, and integrals of such kernels are measurable whenever their variation bounds are integrable. In particular, in weighted coordinates translation is
+
+$$
+e^{-2k_0b}S_b(e^{-2k_0t}\mu(dt)),
+$$
+
+and evaluation against $h$ is the integral of the jointly Borel function $e^{-2k_0b}h(t+b)$. Convolution uses the Borel map $(s,t)\mapsto s+t$. This proves precisely the measurability needed in (83.11), including dependence on $(x,s)$. The norm of a kernel integral is bounded by the integral of its norms, by the variation inequality. No Bochner integral or strong continuity assertion is used: for $a\ne b$, $`\|\delta_a-\delta_b\|_*=e^{-2k_0a}+e^{-2k_0b}`$.
+
+Use the complete space of measurable kernels with finite supremum weighted norm. Completeness follows by taking the measure limit at each $x$ and then the uniform limit of its bounded-test integrals. On its closed radius-two ball, $`\|\delta_0+\mu_s\|_*\leq3`$. The map $\mathcal T$ defined by the right side of (83.11) satisfies
+
+$$
+\begin{aligned}
+\sup_x\|(\mathcal T\mu)_x\|_*\\
+&\leq1+9M_0(2k_0)^{-1}\sup_x\int_x^1 e^{-2k_0(s-x)}ds\\
+&\leq1+\frac{9M_0}{4k_0^2}.
+\end{aligned}
+$$
+
+For two families, factor the difference of convolution squares. The norm of the sum of their two $\delta_0+\mu_s$ factors is at most 6. Therefore
+
+$$
+\|\mathcal T\mu-\mathcal T\lambda\|_{\sup,*} \leq\frac{6M_0}{4k_0^2}\|\mu-\lambda\|_{\sup,*}.
+$$
+
+Choose an integer $k_0$ for which the first bound is at most 2 and the latter constant is below one; $k_0=3$ suffices. Start with $\mu_x^{(0)}=-\delta_{1-x}$. Measurable iteration and uniform weighted-TV convergence give the fixed point and all asserted kernel properties.
+
+The Riccati equation from the actual pendant is
+
+$$
+\begin{aligned}
+m_U'&=m_U^2-k^2-U,\qquad\\
+r_U'&=2kr_U+\frac{U}{2k}(1+r_U)^2.
+\end{aligned}
+$$
+
+Since $m_U>0$, $|r_U|\leq1$; its continuous terminal limit is $-1$. Integrating from that limit gives
+
+$$
+r_U(x,k)=-e^{-2k(1-x)} -\frac1{2k}\int_x^1e^{-2k(s-x)}U(s)(1+r_U(s,k))^2ds.
+\tag{83.17}
+$$
+
+The transform of (83.11) at every real $k\geq k_0$ is exactly (83.17), because $\widehat H(k)=(2k)^{-1}$ and all interchanges are justified by weighted variation. The scalar integral map is a contraction on the sup-norm radius-two ball, with constant at most $6M_0/(4k^2)$. Its unique solution there must equal the actual $r_U$. This proves (83.12), including the terminal atom rather than a half-line substitute.
+
+Equation (83.13) defines a genuine signed kernel integral with norm bounded by $9M_0\int_0^1e^{-2k_0s}ds\leq9M_0/(2k_0)$. Its transform and (83.17) at $x=0$ give (83.14). For two candidates the known leaf term $e^{-2k}$ cancels, and
+
+$$
+\begin{aligned}
+|\Delta G(k)|&=2k|\Delta r_U(0,k)|\\
+&=\frac{4k^2|\Delta m(-k^2)|}{(k+m_U(-k^2))(k+m_V(-k^2))}\\
+&\leq4|\Delta m(-k^2)|.
+\end{aligned}
+$$
+
+This proves (83.15). Every reflection remains in $\mu$ and $\nu$. $\square$
+
+### 83.4. Strict pre-reflection densities and the Volterra inverse
+
+**Lemma 83.5 (Local density, regularity and triangular stability).** For $x+t<1$, $t\geq0$, the measure $\mu_{U,x}$ has a jointly Borel density with canonical version
+
+$$
+R_U(x,t)=-\int_x^{x+t}U(s)(\delta_0+\mu_{U,s})^{*2}([0,x+t-s])\,ds.
+\tag{83.18}
+$$
+
+On this strict triangular domain $R_U$ is uniformly bounded and uniformly Lipschitz in $t$ for each fixed $x$, with constants independent of $U,x$. The actual measure $\nu_U$ has, on $0\leq t<1$, the continuous density
+
+$$
+\begin{aligned}
+B_U(t)&=U(t)+\int_0^t U(s)L_U(s,t-s)\,ds,\quad\\
+L_U(s,a)&=2R_U(s,a)+\int_0^a R_U(s,b)R_U(s,a-b)\,db.
+\end{aligned}
+\tag{83.19}
+$$
+
+The integral term in $B_U$ is uniformly Lipschitz on each compact subinterval of $[0,1)$; in particular $B_U$ has a uniform $C^\gamma$ bound on $K'=[1/8,7/8]$. For $q=U-V$ there are fixed constants $C_1,C_2,C_K$ such that
+
+$$
+|R_U(x,t)-R_V(x,t)|\leq C_1\int_x^{x+t}|q(s)|\,ds, \qquad x+t<1,
+\tag{83.20}
+$$
+
+$$
+|B_U(t)-B_V(t)-q(t)|\leq C_2\int_0^t|q(s)|\,ds, \qquad t<1,
+\tag{83.21}
+$$
+
+and
+
+$$
+\|U-V\|_\infty=\|U-V\|_{L^\infty(K)} \leq C_K\|B_U-B_V\|_{L^\infty(K)}.
+\tag{83.22}
+$$
+
+*Proof.* For every locally finite signed measure $\lambda$, $`H*\lambda`$ is absolutely continuous on compact intervals, with density $\lambda([0,t])$ for almost every $t$. This follows by integrating $\mathbf1_{a\leq t}$ and applying signed Fubini using local variation. Thus the second term in (83.11) is absolutely continuous, and the only singular part of $\mu_{U,x}$ is its explicit $-\delta_{1-x}$. The density given by Fubini is
+
+$$
+-\int_x^{\min(1,x+t)}U(s)(\delta_0+\mu_{U,s})^{*2}([0,t-s+x])\,ds.
+$$
+
+It is Borel, and for $t<1-x$ this is (83.18). Since $`\|(\delta_0+\mu_{U,s})^{*2}\|_*\leq9`$, variation on $[0,h]$ is at most $9e^{2k_0h}$. For $x+t<1$ we obtain the preliminary pointwise bound
+
+$$
+|R_U(x,t)|\leq9M_0e^{2k_0}=:C_R.
+\tag{83.23}
+$$
+
+For $s<1$ and $0\leq a<1-s$, the atom of $\mu_{U,s}$ at $1-s$ cannot contribute, since all measures have support in $[0,\infty)$. Consequently on $[0,1-s)$ the exact square measure decomposes as
+
+$$
+(\delta_0+\mu_{U,s})^{*2}=\delta_0+L_U(s,a)\,da.
+\tag{83.24}
+$$
+
+At first use the bounded Borel version of $R$ in the convolution. It gives $|L_U|\leq2C_R+C_R^2=:C_L$ on its strict domain. Therefore, for every $h<1-s$,
+
+$$
+(\delta_0+\mu_{U,s})^{*2}([0,h])=1+\int_0^hL_U(s,a)da.
+\tag{83.25}
+$$
+
+There is no atom of $\mu_{U,s}$ at zero for $s<1$, and (83.25) includes the unit atom from $\delta_0$. Substitute this equality into (83.18). For $t_1<t_2<1-x$, subtract the two formulas: on the common $s$ interval the cumulative changes by at most $C_L(t_2-t_1)$, and on the additional interval its absolute value is at most $1+C_L$. Thus
+
+$$
+|R_U(x,t_2)-R_U(x,t_1)|\leq M_0(1+2C_L)|t_2-t_1|.
+$$
+
+This proves that the canonical version is Lipschitz without presupposing any Lipschitz property of $L$. Its equality almost everywhere to the Fubini density is all that was needed in (83.24); continuity now fixes the canonical version everywhere on the triangle. In particular $R_U(x,0)=0$.
+
+The convolution defining $L$ is also uniformly Lipschitz in its second variable: for $a_1<a_2<1-s$, its extra integration interval is bounded by $C_R^2(a_2-a_1)$ and on the common interval the second factor changes by at most $C_R C_{R,\mathrm{Lip}}(a_2-a_1)$. The $2R$ term obeys the same type of bound. Hence $L$ is bounded and uniformly Lipschitz on each of its strict slices, with constants independent of proximity to 1 as long as the arguments remain strictly before reflection.
+
+To prove the density of $\nu$, apply signed Fubini to (83.13) on a compact subinterval of $[0,1)$. The $S_s\delta_0$ contribution is $U(t)dt$. When $s\leq t<1$, the other contribution uses (83.24) at $a=t-s<1-s$. This yields exactly (83.19). Varying $t$ in its integral term changes the upper endpoint by $|\Delta t|$ and the second argument of $L$ by $|\Delta t|$, so boundedness and the slice Lipschitz bound for $L$ give a uniform Lipschitz estimate. Combining it with $[U]_\gamma\leq M$ proves the asserted local Hölder bound and continuity. No derivative of $U$ has been taken.
+
+For stability write $D(x,t)=|R_U(x,t)-R_V(x,t)|$. First, from the difference of the convolution squares and (83.23), for $a<1-s$,
+
+$$
+|L_U(s,a)-L_V(s,a)| \leq2D(s,a)+2C_R\int_0^a D(s,b)db.
+\tag{83.26}
+$$
+
+Subtracting (83.18) using (83.25), the uniformly bounded cumulative terms control the $q$ contribution. Integrating (83.26) in $a$ over an interval of length at most 1 controls the remaining difference. Thus
+
+$$
+D(x,t)\leq C\int_x^{x+t}|q(s)|ds +C\int_x^{x+t}\int_0^{x+t-s}D(s,a)da\,ds, \qquad x+t<1.
+\tag{83.27}
+$$
+
+Fix $b<1$ and for $0\leq x\leq b$ put $F_b(x)=\sup_{0\leq t\leq b-x}D(x,t)$. It is Borel: slice continuity permits taking the supremum over $t=r(b-x)$ with rational $r\in[0,1]$. It is bounded by $2C_R$. Equation (83.27) gives
+
+$$
+F_b(x)\leq C A_b(x)+C\int_x^b F_b(s)ds, \qquad A_b(x)=\int_x^b|q(s)|ds.
+$$
+
+For $s\geq x$, $A_b(s)\leq A_b(x)$. Iterating this inequality $n$ times bounds the inhomogeneous sum by $C A_b(x)\sum_{j=0}^{n-1}C^j(b-x)^j/j!$; the remainder is at most $2C_R C^n(b-x)^n/n!$ and tends to zero. Therefore $F_b(x)\leq C e^C A_b(x)$. Taking $b=x+t<1$ gives (83.20) with the exact interval dependence.
+
+Substitute (83.20) into (83.26) to get
+
+$$
+|L_U(s,a)-L_V(s,a)|\leq C'\int_s^{s+a}|q(z)|dz.
+$$
+
+Subtract (83.19). The $q(s)L_U$ part is bounded by $C_L\int_0^t|q|$. The remaining part is at most
+
+$$
+M_0 C'\int_0^t\int_s^t|q(z)|dz\,ds \leq M_0C'\int_0^t|q(z)|dz.
+$$
+
+This proves (83.21). For $t\in K$ the localization in (83.1) gives
+
+$$
+|q(t)|\leq d+C_2\int_{1/4}^t|q(s)|ds, \qquad d=\|B_U-B_V\|_{L^\infty(K)}.
+$$
+
+Forward Gronwall gives $|q(t)|\leq d e^{C_2(t-1/4)}$, so $C_K=e^{C_2/2}$ suffices for (83.22). Since $q=0$ off $K$ and all functions here are continuous, this is also the full sup norm. No density assertion at the reflection time $t=1$ has been used; the entire measure beyond that time is still retained in (83.13). $\square$
+
+### 83.5. Local Jackson approximation of globally signed data
+
+**Lemma 83.6 (Local Hölder plus global-TV Jackson lemma).** Let $E$ be a compact subset of the circle $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and let $O$ be a fixed open neighborhood of $E$, with $\operatorname{dist}(E,O^c)>0$. Suppose a finite real signed Borel measure $\eta$ has total variation at most $W$ and on $O$ has a density $b$ with $\|b\|_\infty+[b]_\gamma\leq H$, in circular distance. Let
+
+$$
+\begin{aligned}
+J_m(\theta)&=c_m\left(\frac{\sin((m+1)\theta/2)}{\sin(\theta/2)}\right)^4,\\
+\qquad\int_{-\pi}^{\pi}J_m(\theta)d\theta&=1,\qquad m\geq1.
+\end{aligned}
+\tag{83.28}
+$$
+
+Then $J_m$ is a nonnegative trigonometric polynomial of degree $2m$, its Fourier coefficients in the convention $\widehat J_m(j)=\int e^{-ij\theta}J_m(\theta)d\theta$ satisfy $|\widehat J_m(j)|\leq1$, and
+
+$$
+\sup_{\theta\in E}|(J_m*\eta)(\theta)-b(\theta)|\leq C m^{-\gamma}.
+\tag{83.29}
+$$
+
+The constant depends only on $W,H,\gamma$ and the separation. Singular signed mass is allowed everywhere outside $O$.
+
+*Proof.* The squared sine ratio is the modulus square of $\sum_{r=0}^m e^{ir\theta}$; its square has degree $2m$ and is nonnegative. For $|\theta|\leq\pi$ the absolute ratio is at most $C\min(m+1,|\theta|^{-1})$. Integration of the fourth power gives an upper bound $C(m+1)^3$ for its normalizing integral. On $|\theta|\leq1/(m+1)$ the ratio is at least $c(m+1)$, giving the matching lower bound. Therefore
+
+$$
+\begin{aligned}
+J_m(\theta)&\leq C\min\{m,m^{-3}|\theta|^{-4}\},\qquad\\
+\int_{-\pi}^{\pi}|\theta|^\gamma J_m(\theta)d\theta&\leq C_\gamma m^{-\gamma}.
+\end{aligned}
+\tag{83.30}
+$$
+
+The last inequality follows by splitting at $1/m$; $0<\gamma\leq1<3$ ensures that the outer integral has the same bound. Positivity and normalization imply the Fourier coefficient bound.
+
+Choose $r>0$ smaller than half the separation in the statement. At $\theta\in E$ write exactly
+
+$$
+\begin{aligned}
+J_m*\eta(\theta)-b(\theta)
+={}&\int_{d(s,\theta)<r}J_m(\theta-s)(b(s)-b(\theta))ds\\
+&+\int_{d(s,\theta)\geq r}J_m(\theta-s)d\eta(s)
+-b(\theta)\int_{d(s,\theta)\geq r}J_m(\theta-s)ds.
+\end{aligned}
+$$
+
+The first term is at most $H C_\gamma m^{-\gamma}$. The second is at most $C_r Wm^{-3}$ by global variation, and the third at most $C_r Hm^{-3}$. This last term accounts for the omitted constant-density mass. Since $m^{-3}\leq m^{-\gamma}$, (83.29) follows. $\square$
+
+**Lemma 83.7 (Moment stability for the actual reflection measure).** There is a fixed $C$ such that for all $U,V\in\mathcal U_{\gamma,M}$, $m\geq1$ and $\delta\geq0$,
+
+$$
+\begin{aligned}
+\max_{0\leq j\leq2m}|G_U(k_0+j)-G_V(k_0+j)|&\leq\delta\\
+\quad\Longrightarrow\quad\|B_U-B_V\|_{L^\infty(K)}&\leq C[m^{-\gamma}+m7^{2m}\delta].
+\end{aligned}
+\tag{83.31}
+$$
+
+*Proof.* First weight $\nu_U$ to obtain the finite signed measure $e^{-2k_0t}d\nu_U(t)$, then push it forward by $y=e^{-2t}$ to a signed measure $\rho_U$ on $[0,1]$ (with zero mass assigned at $y=0$). Its TV is at most $W=9M_0/(2k_0)$, and
+
+$$
+\int_0^1 y^j d\rho_U(y)=G_U(k_0+j),\qquad j=0,1,\ldots.
+\tag{83.32}
+$$
+
+Let $\theta=\arccos(2y-1)\in[0,\pi]$ and define an even circle measure $\eta_U$ by splitting each mass of $\rho_U$ equally between $\theta$ and $-\theta$. At the endpoints the two copies coincide and still have the same total mass. This Borel pushforward has TV at most $W$. In the convention $\widehat\eta_U(j)=\int e^{-ij\theta}d\eta_U(\theta)$,
+
+$$
+\widehat\eta_U(j)=\int T_{|j|}(2y-1)d\rho_U(y).
+\tag{83.33}
+$$
+
+Write $P_j(y)=T_j(2y-1)$ and let $a_j$ be the sum of the absolute values of its monomial coefficients. The recurrence $P_{j+1}=(4y-2)P_j-P_{j-1}$ gives $a_{j+1}\leq6a_j+a_{j-1}$, with $a_0=1,a_1=3$. Induction gives $a_j\leq7^j$. Thus (83.32) and the hypothesis imply
+
+$$
+|\widehat\eta_U(j)-\widehat\eta_V(j)|\leq7^{|j|}\delta, \qquad |j|\leq2m.
+\tag{83.34}
+$$
+
+On the positive arc corresponding to $0<t<1$, the inverse map is
+
+$$
+t(\theta)=-\log\cos(\theta/2),\qquad \frac{dt}{d\theta}=\frac12\tan(\theta/2).
+$$
+
+Lemma 83.5 and change of variables give the exact local density
+
+$$
+\begin{aligned}
+b_U(\theta)&=a_0(\theta)B_U(t(\theta)),\qquad\\
+a_0(\theta)&=\tfrac12e^{-2k_0t(\theta)}\frac{dt}{d\theta}.
+\end{aligned}
+\tag{83.35}
+$$
+
+The negative arc has the even reflection. On the fixed open arc corresponding to $t\in(1/8,7/8)$ the factor is smooth and strictly positive, and both it and its reciprocal are bounded on any fixed closed neighborhood of the image of $K$. There the densities $b_U$ have a uniform Hölder bound. The global measures may be signed or singular elsewhere, including at and after the actual leaf reflection; they still satisfy the uniform TV bound.
+
+Apply Lemma 83.6 to $\eta_U-\eta_V$ on the compact positive arc $E$ corresponding to $K$, with a slightly smaller fixed neighborhood than the preceding open arc. Its local density is $b_U-b_V$, its local Hölder bound is uniform, and its TV is at most $2W$. Fourier inversion for the finite trigonometric polynomial $J_m$ gives
+
+$$
+J_m*(\eta_U-\eta_V)(\theta) =\frac1{2\pi}\sum_{|j|\leq2m}\widehat J_m(j) (\widehat\eta_U(j)-\widehat\eta_V(j))e^{ij\theta}.
+$$
+
+Its absolute value is at most $(4m+1)7^{2m}\delta/(2\pi)$. Combining with (83.29), then dividing by the positive minimum of $a_0$ on $E$, proves (83.31). Reflection terms have been controlled through their global TV, never removed from the moments. $\square$
+
+### 83.6. Complete scalar amplification and the Borel statistical construction
+
+**Lemma 83.8 (Full finite-data modulus).** There are fixed $C_0\geq1$ and $\beta>0$ such that
+
+$$
+\|U-V\|_\infty\leq C_0\left[m^{-\gamma} +m e^{\beta m}\max_{0\leq j\leq2m}|Q_U(k_0+j)-Q_V(k_0+j)|\right]
+\tag{83.36}
+$$
+
+for all $m\geq1$ and $U,V$ in (83.1). One may take $\beta=2a+2\log7$, where $a$ is the exponential access constant in (83.5), after enlarging $C_0$ to absorb all fixed factors.
+
+*Proof.* If the maximum data discrepancy in (83.36) is $d_Q$, (83.5) and (83.15) give
+
+$$
+\delta_G:=\max_{0\leq j\leq2m}|\Delta G(k_0+j)| \leq4C_Ae^{a(k_0+2m)}d_Q.
+$$
+
+Substitute this exact moment error into (83.31) and then (83.22). The result is
+
+$$
+\|U-V\|_\infty \leq C\left[m^{-\gamma}+m7^{2m}4C_Ae^{ak_0+2am}d_Q\right].
+$$
+
+Absorbing $4C_Ae^{ak_0}$ into $C_0$ proves (83.36). In particular the amplification is exponential in $m$, with no factor $e^{c m\log m}$. $\square$
+
+*Proof of Theorem 83.2.* The class (83.1) is nonempty (it contains $U\equiv1$), uniformly bounded and equicontinuous. It is closed in $C([0,1])$ in sup norm: pointwise bounds, equality to 1 off $K$, and each inequality $|U(x)-U(y)|\leq M|x-y|^\gamma$ persist under uniform limits. Arzelà–Ascoli makes it a compact metric space, hence separable. Fix a dense sequence $(U_\ell)_{\ell\geq1}$ in this exact class once and for all.
+
+For each $m\geq1$ write $L=2m+1$ and
+
+$$
+F_m(U)=(Q_U(k_0),\ldots,Q_U(k_0+2m))\in[0,1]^L.
+$$
+
+It is continuous. For example bounded multiplication by $U-V$ preserves the common operator domain, and the resolvent identity gives
+
+$$
+|Q_U(k)-Q_V(k)| \leq\frac{k^2}{(g+k^2)^2}\|U-V\|_\infty.
+\tag{83.37}
+$$
+
+Thus $S_m=F_m(\mathcal U_{\gamma,M})$ is compact, and the image of the chosen sequence is dense in $S_m$. For every empirical vector $z\in\mathbb R^L$ let
+
+$$
+d_m(z)=\operatorname{dist}_{\ell^\infty}(z,S_m) =\inf_{\ell\geq1}\|z-F_m(U_\ell)\|_\infty.
+$$
+
+This is a finite continuous 1-Lipschitz function. For any fixed $\delta_Q>0$ define
+
+$$
+\begin{aligned}
+\ell_m(z)&=\min\{\ell\geq1:\|z-F_m(U_\ell)\|_\infty<d_m(z)+\delta_Q\},\\
+\qquad\widehat U(z)&=U_{\ell_m(z)}.
+\end{aligned}
+\tag{83.38}
+$$
+
+Density ensures the set is nonempty for every $z$, including empirical vectors far from $S_m$. Each condition in the set is Borel (in fact open); the event that $\ell$ is its first satisfying index is its intersection with the complements of the finitely many preceding conditions. Hence $\ell_m$ and the countably valued estimator into $C([0,1])$ are Borel. This supplies an everywhere-defined deterministic fitting rule without invoking an unspecified argmin selection.
+
+Take
+
+$$
+\begin{aligned}
+c_*&=(3C_0)^{-1},\qquad\\
+\delta_Q&=c_*e^{-(\beta+2)m},\qquad\\
+n&=\left\lceil\frac{\log(2L/\alpha)}{2\delta_Q^2}\right\rceil.
+\end{aligned}
+\tag{83.39}
+$$
+
+For each $j=0,\ldots,2m$, perform exactly $n$ independent shots with the single packet $f$ and independently sampled ages $\operatorname{Exp}((k_0+j)^2)$. The design is nonadaptive; it uses $N=Ln$ shots in every outcome. Every sampled age is finite almost surely, so finitely many shots produce a finite maximum age almost surely. Let $\widehat Q_j$ be the average of the binary outcomes in that group and $z=(\widehat Q_j)_j$. By (83.10) these are averages of independent Bernoulli variables of means $Q_U(k_0+j)$; the ages may be discarded after performing the shots. Hoeffding and a union bound give the uniform event
+
+$$
+\mathbb P_U\{\|z-F_m(U)\|_\infty>\delta_Q\} \leq2L e^{-2n\delta_Q^2}\leq\alpha.
+\tag{83.40}
+$$
+
+On its complement, $d_m(z)\leq\delta_Q$. The selected member in (83.38) therefore has $\|F_m(\widehat U)-z\|_\infty<2\delta_Q$, and
+
+$$
+\|F_m(\widehat U)-F_m(U)\|_\infty<3\delta_Q.
+$$
+
+Equation (83.36) now gives
+
+$$
+\begin{aligned}
+\|\widehat U-U\|_\infty\\
+&\leq C_0m^{-\gamma}+3C_0c_*m e^{-2m}\\
+&\leq(C_0+1)m^{-\gamma}.
+\end{aligned}
+\tag{83.41}
+$$
+
+For the last inequality, $m^{\gamma+1}e^{-2m}\leq m^2e^{-2m}\leq1$ for $m\geq1$. Set $D=C_0+1$ and choose
+
+$$
+m=\max\{1,\lceil(D/\varepsilon)^{1/\gamma}\rceil\}.
+\tag{83.42}
+$$
+
+Then (83.40)–(83.41) prove the required uniform error probability. The deterministic integer cap is explicitly
+
+$$
+N=(2m+1) \left\lceil\frac{9C_0^2}{2}e^{2(\beta+2)m} \log\frac{2(2m+1)}{\alpha}\right\rceil.
+\tag{83.43}
+$$
+
+In particular, uniformly for $m\geq1$,
+
+$$
+N\leq C m e^{2(\beta+2)m}\log\frac{C m}{\alpha}.
+$$
+
+At fixed confidence $\alpha$, taking logarithms bounds this by $\log N\leq C_\alpha m$. For sufficiently small $\varepsilon$, (83.42) gives $m\leq C\varepsilon^{-1/\gamma}$ and therefore (83.4). This establishes a multiplicative upper bound on $N$ of exponential order, rather than a weaker assertion with an extra $\log(1/\varepsilon)$ in its exponent. The cap also gives $\sup_U\mathbb E_U N=N$. All statistical randomness has been realized by legal physical ages and the actual fresh binary shots. $\square$
+
+### 83.7. Matching scope, attribution and verification boundary
+
+**Corollary 83.9 (Matching multiplicative exponential order on the exact same class).** Fix $0<\alpha<1/2$. On exactly the compact class $\mathcal K_{\gamma,M}$ of §82, which equals $\mathcal U_{\gamma,M}$ in (83.1), the minimax worst expected count and the minimax deterministic uniform cap each satisfy, for small $\varepsilon$,
+
+$$
+\exp(c_\alpha\varepsilon^{-1/\gamma}) \leq N_*(\varepsilon,\alpha) \leq\exp(C_\alpha\varepsilon^{-1/\gamma}).
+\tag{83.44}
+$$
+
+This is true both when the experiment allows all §82 private causal queries and when it is restricted to the single fixed packet used here. The cost notions and policy classes in this statement are understood separately.
+
+*Proof.* Theorem 82.1, specifically (82.2), gives the lower bound for all private causal policies, arbitrary unit complex calibrated-arc packets and arbitrary finite ages, including worst expected count. Restricting to one packet preserves that necessary bound. A deterministic uniform cap bounds the worst expected count, so the lower also holds for caps. Theorem 83.2 supplies the upper simultaneously for both costs and policy classes, by a legal nonadaptive single-packet design. The physical definitions coincide exactly: both ring arcs have length 1; pendant 0 has length $\sqrt2$; pendant 1 has length 1; the other three potentials are zero; the varying pendant satisfies the same closed pointwise, support and Hölder inequalities on $K=[1/4,3/4]$; leaf and Kirchhoff conditions and binary effects are unchanged. There is no class enlargement or support shrinkage in combining the two theorems. $\square$
+
+The fixed graph, literal packet normalization, operator and form domains, designated clean pendant, and exact-curve uniqueness class are reused from Definitions 79.1 and Proposition 81.1. In particular the unchanged arc and pendant 0 have disjoint DD spectra $\{\pi^2j^2\}$ and $\{\pi^2l^2/2\}$, so the physical class remains in Theorem 79.2's designated-endpoint setting; the present scalar upper does not require collisions on pendant 1 to be excluded.
+
+The general Riccati/Weyl strategy is classical; compare Barry Simon, “A new approach to inverse spectral theory, I. Fundamental formalism,” arXiv:math/9906118. Here the particular full finite-interval reflection measure, its strict pre-reflection density and triangular inverse have been derived directly. The positive fourth-power Jackson kernel, Chebyshev recurrence, Hausdorff change of variable, positivity of coercive graph forms, resolvent identities, Hoeffding inequality and dense-sequence Borel fitting are standard tools. The candidate construction is from `heat-matching-upper-coordinator.txt`; its physical access companion is `heat-abel-impedance-access.txt`. This append is the independent checking and completed proof of those supplied constructions. The expressly supplied `heat-matching-upper-pro/answer.txt` was compared as an advisory; it is not treated as independent proof of the companion identity or the §82 source.
+
+The requested base pin ends at §81; the separately pinned subsequent §82 was read directly in the shared manuscript, not through its linked worker outputs. The class identity and exact expected-cost lower theorem in that published section were checked before asserting (83.44). The polynomial lower in §81 has not been relabelled exponential. The argument proves no general varying-geometry inverse theorem, no collective-output observation bound, no computational efficiency, no wall-clock or age cap, no global unweighted TV finiteness, no global absolute continuity of the reflection data, and no historical priority. It is ordinary mathematical proof with read-only source checks, not Lean/kernel or experimental verification; no builds or repository writes were performed.
+
+## 追加锚（本行以下为增补区）
