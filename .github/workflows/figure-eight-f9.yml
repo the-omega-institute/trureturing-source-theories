@@ -1,0 +1,68 @@
+name: Reproduce the figure-eight F9 certificate
+on:
+  pull_request:
+    paths:
+      - .github/workflows/figure-eight-f9.yml
+      - Meta/figure-eight-f9/**
+      - Makefile
+      - docs/develop/theory/FIG8_FINITE_FIELD_EXACT_RT.md
+  push:
+    branches: [dev, integration-figure-eight-f9-a5694b06959b]
+    paths:
+      - .github/workflows/figure-eight-f9.yml
+      - Meta/figure-eight-f9/**
+      - Makefile
+      - docs/develop/theory/FIG8_FINITE_FIELD_EXACT_RT.md
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: manuscript
+          sparse-checkout: |
+            /Makefile
+            /Meta/figure-eight-f9
+            /docs/develop/theory/FIG8_FINITE_FIELD_EXACT_RT.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 1e14271f6bbf7b7ed8136a36039f760a42dd73b8
+          path: source
+          sparse-checkout: /tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          version: '2026.11.12'
+          install: false
+      - name: Reproduce the two zero minors and restore the component pin
+        working-directory: manuscript
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          paper=docs/develop/theory/FIG8_FINITE_FIELD_EXACT_RT.md
+          grep -F 'make figure-eight-f9' "$paper"
+          grep -F '1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py' "$paper"
+          python3 -I -B ../source/tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py > "$RUNNER_TEMP/author.stdout"
+          make --no-print-directory figure-eight-f9 > "$RUNNER_TEMP/selected.stdout"
+          cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/selected.stdout"
+          pin=Meta/figure-eight-f9/mise.toml
+          mv "$pin" "$RUNNER_TEMP/withdrawn.toml"
+          status=0
+          make --no-print-directory figure-eight-f9 2>"$RUNNER_TEMP/withdrawn.stderr" || status=$?
+          test "$status" = 2
+          grep -F "$pin" "$RUNNER_TEMP/withdrawn.stderr"
+          mv "$RUNNER_TEMP/withdrawn.toml" "$pin"
+          make --no-print-directory figure-eight-f9 > "$RUNNER_TEMP/restored.stdout"
+          cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/restored.stdout"

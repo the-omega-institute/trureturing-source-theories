@@ -1,0 +1,16 @@
+# Source 9ce50f204f4c0df660ff37777f753e00c76fe4b9
+[tools."http:trureturing-figure-eight-f9"]
+version = "0.1.0-alpha.1.pr.3132"
+bin = "trureturing-figure-eight-f9"
+
+[tools."http:trureturing-figure-eight-f9".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/figure-eight-f9-v0.1.0-alpha.1.pr.3132/trureturing-figure-eight-f9-linux-aarch64"
+checksum = "sha256:f4704a55f4f3a9fe700d4e60827e70f55d4b90c457a8e88ee797a3476ebbcae3"
+
+[tools."http:trureturing-figure-eight-f9".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/figure-eight-f9-v0.1.0-alpha.1.pr.3132/trureturing-figure-eight-f9-linux-x86_64"
+checksum = "sha256:1f39013a64a7e73d2079bc78b44c48f2c042731947732904eeb44bba9b396c78"
+
+[tools."http:trureturing-figure-eight-f9".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/figure-eight-f9-v0.1.0-alpha.1.pr.3132/trureturing-figure-eight-f9-macos-aarch64"
+checksum = "sha256:3bd14756c9286b4f0038faa31f825148a4db79b1a51baf767525bdfba5586d01"

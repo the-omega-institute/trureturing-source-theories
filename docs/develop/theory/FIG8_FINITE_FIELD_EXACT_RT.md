@@ -101,3 +101,5 @@ The connected-region perfect-tensor theorem of Pastawski–Yoshida–Harlow–Pr
 ## Reproducing the finite certificate
 
 Download the linked source and run `python3 verify_fig8_f9_exact_rt.py`. At the stated F₉ witness, the program checks independence of all sets of one, two and three rows and tests all 70 four-row minors. It finds exactly two zero minors, AB and CD. The graph-cut argument is given in the analytic min-cut section above. [Certificate source](https://github.com/the-omega-institute/trureturing-tools/blob/1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py)
+
+From this checkout, run `make figure-eight-f9` to reproduce the same minor checks with the pinned executable. [Executable release](https://github.com/the-omega-institute/trureturing-experiments/releases/tag/figure-eight-f9-v0.1.0-alpha.1.pr.3132)
