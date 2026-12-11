@@ -1,0 +1,189 @@
+{
+  "created_utc": "2026-12-11T10:55:00.065831+00:00",
+  "shared_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "observed_HEAD": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+  "author_underlying_pin": "2fba20d035998416ada971aa25f377d643cbb477",
+  "git_access": "Exact PIN:path git show only, GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0; no fetch, worktree, build, or remote write.",
+  "pin_blob_checks": [
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "exit_code": 0,
+      "sha256": "3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/cable-heat-proof.txt",
+      "exit_code": 0,
+      "sha256": "b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/check_cable_heat.py",
+      "exit_code": 0,
+      "sha256": "2740315100468e04bb95e3c71b60a53f57dd9a3cac69d1ae742f653a5e062299",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/pinned-check-exact-75.py",
+      "exit_code": 0,
+      "sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/pinned-inputs.json",
+      "exit_code": 0,
+      "sha256": "4b82e51defdde4638d03d8ca3b38e5d158b11074eb40a3a738cfab536d7cf0ad",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/pinned-sections-73-75.txt",
+      "exit_code": 0,
+      "sha256": "5e4a14a4dc1d05a5587783885e666b33baa190643156899d534df8da00c147a6",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/verified-sources.txt",
+      "exit_code": 0,
+      "sha256": "f1106912034686d9c8e0d569be668b11917263e9048543cef8b6a049d13c0921",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+      "path": "replay/hodge-cable-77/author/cable-heat-checks.json",
+      "exit_code": 0,
+      "sha256": "2abddcc7ae01f2b1f93ade954526b21541b3722cba1c189c481fa7181eab826c",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "exit_code": 0,
+      "sha256": "3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/cable-heat-proof.txt",
+      "exit_code": 0,
+      "sha256": "b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/check_cable_heat.py",
+      "exit_code": 0,
+      "sha256": "2740315100468e04bb95e3c71b60a53f57dd9a3cac69d1ae742f653a5e062299",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/pinned-check-exact-75.py",
+      "exit_code": 0,
+      "sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/pinned-inputs.json",
+      "exit_code": 0,
+      "sha256": "4b82e51defdde4638d03d8ca3b38e5d158b11074eb40a3a738cfab536d7cf0ad",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/pinned-sections-73-75.txt",
+      "exit_code": 0,
+      "sha256": "5e4a14a4dc1d05a5587783885e666b33baa190643156899d534df8da00c147a6",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/verified-sources.txt",
+      "exit_code": 0,
+      "sha256": "f1106912034686d9c8e0d569be668b11917263e9048543cef8b6a049d13c0921",
+      "matches_author_saved": true,
+      "stderr": ""
+    },
+    {
+      "pin": "2fba20d035998416ada971aa25f377d643cbb477",
+      "path": "replay/hodge-cable-77/author/cable-heat-checks.json",
+      "exit_code": 0,
+      "sha256": "2abddcc7ae01f2b1f93ade954526b21541b3722cba1c189c481fa7181eab826c",
+      "matches_author_saved": true,
+      "stderr": ""
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/proof.txt",
+      "bytes": 40025,
+      "sha256": "d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/replay.py",
+      "bytes": 11479,
+      "sha256": "a3f51f0fb598dac657e3c7bf3cf624456460b626d57c4f7e1850cbf40f3c27f3"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/replay.json",
+      "bytes": 9872,
+      "sha256": "8524d56036294fba514b96ef85d3f0f92d394e9caeaba068ef44fc0584c75d74"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/prior/pin-manifest.json",
+      "bytes": 2137,
+      "sha256": "9f110076b9de91c694712fb94f9a7ffdb159da82eca74c2bb84e77395c10e8d4"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/sources/avdonin-edward-2025.html",
+      "bytes": 300248,
+      "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/sources/2509.02104v1.html",
+      "bytes": 639676,
+      "sha256": "78a050e7e3584a28b7b006e78208e58987019716d1cfbbd93e8585bcf3563fc1"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/sources/rohleder-2015.html",
+      "bytes": 567549,
+      "sha256": "645223bf0f276f99ea02bb41a1fcadadf98fe7c70a8c07c82c36383034fffca5"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/sources/visibility-2016.html",
+      "bytes": 293361,
+      "sha256": "6318419f5222ecb1a93a988a68006ef9bb1284c16f217b83537ea29a20f1ee87"
+    }
+  ],
+  "original_source_fetch": {
+    "url": "https://arxiv.org/html/2508.10121v1",
+    "retrieved_utc": "2026-12-11T10:51:32.140858+00:00",
+    "status": 200,
+    "final_url": "https://arxiv.org/html/2508.10121v1",
+    "bytes": 300248,
+    "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802",
+    "equals_author_saved_html": true
+  },
+  "scope": "Original Avdonin\u2013Edward assumptions independently fetched. Bondarenko closing condition and related visibility claims checked against saved originals. No exhaustive current-status or novelty certification."
+}

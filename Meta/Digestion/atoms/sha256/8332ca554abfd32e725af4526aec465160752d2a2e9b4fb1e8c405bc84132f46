@@ -1,0 +1,119 @@
+### 78.6. Original-source quantifiers and the continuous frontier
+
+Avdonin–Edward, [*An inverse problem on a metric graph with cycle*,
+arXiv:2508.10121v1, 13 August 2025](https://arxiv.org/abs/2508.10121v1),
+Definition 1.1 and Theorem 1, already prove uniqueness for a ring
+with two attached boundary edges (four edges total), unknown
+positive lengths $l_j$, bounded continuous real potentials $q_j$,
+internal Kirchhoff conditions and Dirichlet boundary leaves.
+Their full data are
+$\{\omega_n^2,\partial\phi_1^n(v_1),\partial\phi_3^n(v_2):n\in\mathbb N\}$,
+with normalized eigenfunctions: the second derivative observation
+is along a selected cycle edge at an *internal* vertex. It is
+not aggregate Kirchhoff flux. This is a solved theorem, not a
+conjecture resolved by the present append. Their §2 describes
+further general-graph developments as a programme. Their account
+of Kurasov's two-magnetic-flow Weyl result requires disjoint
+cycle-edge Dirichlet spectra; equilateral zero-potential cables
+cannot be silently placed under that nonresonance assumption.
+The auditor independently retrieved the exact v1 original and
+matched its SHA-256 to the author's source.
+
+Bondarenko, [*Stability of the inverse Sturm–Liouville problem on a
+graph with a cycle*, arXiv:2509.02104v1](https://arxiv.org/abs/2509.02104v1),
+2 September 2025, has known fixed lengths $T_j$, real $L^2$
+potentials, a loop with $r$ spokes and real
+$a\notin\{-1,0,1\}$, with matching
+
+$$
+y_0(0)=a y_0(T_0)=y_j(T_j),\qquad
+y_0'(0)=a^{-1}y_0'(T_0)+\sum_{j=1}^r y_j'(T_j).
+$$
+
+Inverse Problem 2.1 uses the all-Dirichlet spectrum, the $r$
+spectra changing one boundary condition to Neumann, and the
+entire sequence $\sigma_n=\operatorname{sign}H(\lambda_n)$.
+Problem 2.2 equivalently uses normalized characteristic functions.
+For zero-mean potentials in
+$B_Q=\{q:\|q_j\|_{L^2(0,T_j)}\leq Q\text{ for every }j\}$, its metric is
+
+$$
+\delta=\|\rho^{r+1}(\Delta-\widetilde\Delta)(\rho^2)\|_{L^2(\mathbb R)}
++\sum_{j=1}^r\|\rho^r(\Delta_j-\widetilde\Delta_j)(\rho^2)\|_{L^2(\mathbb R)}.
+$$
+
+Theorem 2.3 says *for each* base $q$ there exist
+$\epsilon(q)>0,C(q)$ such that every $\widetilde q$ with the
+same full sign sequence and $\delta\leq\epsilon(q)$ satisfies
+$\|q_j-\widetilde q_j\|_2\leq C(q)\delta$ on every edge,
+including the loop. Theorem 2.5 supplies uniform stability on
+boundary edges in the ball. Section 7 explicitly leaves uniform
+stability for the loop potential $q_0$ open. The missing sufficient
+condition in its (7.2) is one uniform $\epsilon>0$ such that,
+for *every* $n\geq1$,
+
+$$
+(-1)^n\operatorname{sign}(a)d(\lambda_n)\geq2+\epsilon
+\quad(\sigma_n\ne0),\qquad
+(-1)^n\operatorname{sign}(a)d(\lambda_n)=2\quad(\sigma_n=0).
+$$
+
+Here $C_0,S_0$ have initial conditions $(1,0),(0,1)$;
+$\lambda_n$ are zeros of $S_0(T_0,\lambda)$,
+$d=aC_0(T_0,\lambda)+a^{-1}S_0'(T_0,\lambda)$ and
+$H=aC_0(T_0,\lambda)-a^{-1}S_0'(T_0,\lambda)$.
+The $L^2$ ball does not guarantee this gap. The author's bounded
+current-status search also read arXiv:2507.20864v2 (August 2026):
+Definition 2.5 retains its discriminant margin (2.12), and Theorem
+2.6 gives uniform stability on that restricted spectral-data set.
+The January 2026 star-graph theorem arXiv:2601.10652v1 has no loop.
+These do not supply the missing original-data condition.
+
+The real nonunitary matching $|a|\ne1$ cannot be turned into
+unitary $U^m=I$ by a unitary gauge. Impedance changes or endpoint
+mass rescaling would change the physical model. The root gap
+(78.7) is therefore not this loop discriminant margin, and the
+heat data do not silently supply the auxiliary signs or boundary
+spectra. The first unknown continuous length/potential quantifier,
+sufficient observations, uniform stability classes and general
+topology remain outside the proved scope.
+
+Rohleder, [arXiv:1411.3835v3](https://arxiv.org/abs/1411.3835v3),
+20 March 2015, Theorems 3.5 and 4.5, treats vertex Weyl data,
+invisible eigenvalues and positive recovery under multiplicity,
+observed-vertex and nonresonance hypotheses. General vertex data
+do not always give complete spectrum. Kühn–Rohleder,
+[arXiv:1602.03394v3](https://arxiv.org/abs/1602.03394v3),
+18 January 2018, Theorems 3.1 and 4.6, already characterize scalar
+Kirchhoff real resonances and visibility by resonant subgraph
+cycle parity. Proposition 78.9 is a transported-bundle,
+whole-observed-cable specialization, not discovery of the general
+phenomenon. Avdonin–Edward, arXiv:2301.10269v1, already prove
+exact wave controllability on general graphs with suitably chosen
+internal vertex/edge controls of specified regularity; those
+controls are richer than our cable observation.
+
+Other source distinctions checked in the retained derivation:
+Ando et al., arXiv:2409.02605v1, use full DN on finite square and
+hexagonal lattice domains; Valeev, arXiv:2610.18081v2, 23 October
+2026, treats variational potential selection from finitely
+prescribed eigenvalues and leaves measurement-error stability
+for separate analysis; Cheng, arXiv:2611.29644v1, 22 November 2026,
+uses full spectra and independently variable edge weights for a
+finite vertex operator with SU(2) connection; arXiv:2507.18951v2
+uses a coefficient prior and noisy elliptic solutions. None is
+the present fixed metric Bernoulli experiment. The retained
+proof gives query counts and version-specific follow-up searches,
+including the Avdonin–Edward book DOI 10.1515/9783111579313-003
+and Bondarenko DOI 10.1515/jiip-2025-0059. Publication dates alone
+are not new theorems. This bounded search neither establishes
+priority nor exhaustively certifies absence of later solutions.
+The independent audit does not certify every status search.
+
+Thus the decided advance is the signed physical boundary interface,
+its resolving frequency and finite-prior risk, plus direct scalar
+recovery with four preparations. No externally open continuous
+inverse problem is claimed resolved. Higher-rank direct tomography
+still lacks fibre polarization, and unknown handedness requires
+calibration or an antiunitary quotient.
+

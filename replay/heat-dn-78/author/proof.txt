@@ -1,0 +1,789 @@
+SAME-CABLE HEAT TO A TRUE TWO-ENDPOINT BOUNDARY RESPONSE
+11 December 2026. Ordinary proof and bounded exact replay; thinking-stage proposal.
+
+Fixed Theory SHA: 2fba20d035998416ada971aa25f377d643cbb477.
+The explicit heat-inverse assignment and this SHA govern this work. The
+different SHA and other research topics inside the inherited harness are
+not used as substitutes for this assignment.
+
+RESULT AND CLAIM BOUNDARY
+
+On exactly the graph, connection and packets of section 77, the calibrated
+single positive probability curve determines the complementary two-endpoint
+Dirichlet-to-Neumann (DN) matrix up to the common fibre gauge. Conversely,
+one explicitly specified positive spectral parameter of that full matrix
+determines the original unknown integer multiplicities. The reduction is
+finite dimensional, uses the interval DN matrix with its exact spectral
+parameter dependence, and has a geometry-controlled separation. Therefore
+estimating this DN matrix to a fixed resolving accuracy from the original
+bounded-age Bernoulli experiment has the SAME sharp shot order as 77.5.
+
+A second, direct interface uses four normalized preparations on the SAME
+cable, including the original one. At rank one it recovers the true DN
+matrix at every positive spectral parameter by an explicit stable formula,
+without using the cyclic prior. At higher rank it recovers the averaged
+endpoint compliance and an effective admittance; these are not the fibre
+trace of the true DN matrix. An exact rational counterexample is included.
+
+If the sign of the imaginary preparation is unknown, signed DN recovery
+is impossible even with infinitely many measurements at arbitrary ages:
+U=i and U=-i at m=4 give an exact realizable ambiguity. This retains the
+unknown source AND the unknown detector sign. A separate exact dimension
+formula identifies eigenmodes invisible to every preparation on this cable.
+
+These are useful measurement-interface and finite-model results anchored
+to the external cyclic-network inverse programme described below. A real
+explicit open question was found in Bondarenko's 2025 section 7: uniform
+stability for recovery of the internal loop potential. Its original
+nonunitary coupling and spectral/sign data do not match our cable model,
+so I do NOT claim its resolution or a direct reduction to it. In
+particular, the first continuous unknown coefficient/geometry quantifier
+has not been supplied. No literature-wide
+novelty, Lean acceptance, publication, or independent reviewer approval is
+claimed.
+
+1. ORIGINAL SOURCES, ACTUAL STATUS, AND THE FIRST MISSING QUANTIFIER
+
+1.1 External anchor, with original quantifiers.
+
+Avdonin--Edward, "An inverse problem on a metric graph with cycle",
+arXiv:2508.10121v1, 13 August 2025, Definition 1.1 and Theorem 1:
+for the ring with two attached edges (four edges in total), with unknown
+positive lengths l_j and bounded continuous real potentials q_j, Kirchhoff
+conditions at the two internal vertices and Dirichlet conditions at the
+two boundary leaves, the FULL data
+
+  {omega_n^2, partial phi_1^n(v_1), partial phi_3^n(v_2): n in N}
+
+determine all four (l_j,q_j). The second derivative observation is along
+one selected cycle edge at an INTERNAL vertex. This is a solved theorem,
+not the open target. It neither uses one coherent heat probability nor
+states a Bernoulli-noise modulus. In section 2 they explicitly say that
+general graphs require further developments and that they plan to extend
+their method in subsequent work. The paper also describes Kurasov's
+two-magnetic-flow Weyl-matrix theorem with a nonintersection condition on
+the two cycle-edge Dirichlet spectra. Equilateral cables must not be
+silently put under that nonresonance assumption.
+
+The reachable external research programme selected here is stable inverse
+reconstruction on networks with cycles from restricted dynamical/boundary
+data. The precisely reachable step is to supply the boundary response
+from the actual local heat observations, with its sign, quotient and noise
+restrictions explicit. Theorems below supply that step on our graph.
+
+1.2 Checks against already solved nearby results.
+
+An explicit OPEN original, with an essential model boundary, is:
+Bondarenko, "Stability of the inverse Sturm-Liouville problem on a graph
+with a cycle", arXiv:2509.02104v1, 2 September 2025, section 7. It
+considers a loop with r boundary spokes; all lengths T_j are known and
+fixed, potentials q_j are real L2, and the loop matching is
+
+  y_0(0)=a y_0(T_0)=y_j(T_j),
+  y_0'(0)=a^(-1)y_0'(T_0)+sum_(j=1)^r y_j'(T_j),
+  a in R minus {-1,0,1}.
+
+Inverse Problem 2.1 supplies the all-Dirichlet spectrum, each of the r
+spectra obtained by changing one boundary condition to Neumann, AND the
+entire auxiliary sequence sigma_n=sign H(lambda_n) on the loop. Problem
+2.2 equivalently uses their normalized characteristic functions. For
+zero-mean edge potentials set
+
+  B_Q={q: ||q_j||_(L2(0,T_j))<=Q for every j},
+  delta=||rho^(r+1)(Delta-Delta_tilde)(rho^2)||_(L2(R))
+       +sum_(j=1)^r ||rho^r(Delta_j-Delta_j_tilde)(rho^2)||_(L2(R)).
+
+Here C_0,S_0 are the standard interval fundamental solutions with
+C_0(0)=1, C_0'(0)=0, S_0(0)=0, S_0'(0)=1; lambda_n are the zeros of
+S_0(T_0,lambda), d=a C_0(T_0,lambda)+a^(-1)S_0'(T_0,lambda), and
+H=a C_0(T_0,lambda)-a^(-1)S_0'(T_0,lambda).
+
+Theorem 2.3: FOR EACH base q there EXIST epsilon(q)>0 and C(q) such
+that every q_tilde with the SAME full sign sequence and delta<=epsilon
+satisfies ||q_j-q_tilde_j||_2<=C delta on EVERY edge, including the
+loop. Theorem 2.5 gives a uniform estimate for the boundary edges in
+the ball. What section 7 leaves OPEN is uniform stability for the LOOP
+potential q_0 across the ball. Its final sentence is exactly:
+"Thus, the question of the uniform stability for reconstruction of the
+potential q_0 on the loop remains open."
+
+The specific missing sufficient condition is a uniform gap epsilon>0
+at the loop Dirichlet eigenvalues lambda_n, in the notation of that
+paper's (7.2):
+
+  (-1)^n sign(a) d(lambda_n)>=2+epsilon if sigma_n!=0,
+  (-1)^n sign(a) d(lambda_n)=2          if sigma_n=0,
+                                                for EVERY n>=1.
+
+It is not guaranteed by the L2 ball, and that paper does not provide a
+condition on the ORIGINAL graph data ensuring it. A current follow-up
+search is saved as sources/loop-stability-current.{xml,json}; no later
+resolution was found there. This is an explicitly documented open
+condition with a bounded current-status check, not an assertion of
+exhaustive knowledge of the literature.
+
+The follow-up specifically exposed an August 2026 revision of the
+quasiperiodic inverse paper, arXiv:2507.20864v2, which was then read
+at its current version. Its Definition 2.5 still imposes the uniform
+discriminant margin in (2.12), and Theorem 2.6 proves uniform stability
+on that restricted spectral-data set. It does not remove the gap
+assumption or obtain it from the original graph data. The January 2026
+star-graph theorem arXiv:2601.10652v1 was also read; it has no loop.
+Crossref records the cycle-stability article as published 28 October
+2025, DOI 10.1515/jiip-2025-0059. These checks distinguish the remaining
+loop condition from already established conditional and tree results.
+
+Its model mismatch is decisive for this assignment: multiplication by
+real a with |a|!=1 is not unitary transport. Our actual U^m=I preserves
+the fibre norm. A unitary gauge cannot conjugate such a nonunitary scalar
+matching into a Kirchhoff cable holonomy. Changing edge impedances or
+rescaling endpoint masses to simulate it would alter the given graph's
+physical model. Consequently (7.2) is NOT identified with our finite
+root-separation bound (13). Nor does our heat experiment silently supply
+the infinitely many auxiliary signs or several boundary spectra. This
+candidate is a real open anchor for what remains, not a falsely claimed
+object-preserving solution. The actual object-preserving advance is
+the true Kirchhoff boundary interface in sections 2--6.
+
+Rohleder, arXiv:1411.3835v3 (20 March 2015), Theorems 3.5 and 4.5,
+studies recovering spectrum from vertex Titchmarsh--Weyl data. Eigenvalues
+can be invisible; large multiplicity and suitable observed-vertex and
+nonresonance hypotheses give positive recovery results. The assertion
+that general vertex Weyl data always give the complete spectrum is FALSE,
+not an open conjecture to be solved here.
+
+Kuehn--Rohleder, arXiv:1602.03394v3 (18 January 2018), Theorems 3.1 and
+4.6, already characterize scalar Kirchhoff real resonances and their
+visibility using the resonant subgraph and its cycle parity. Our section
+7 is an explicit transported-bundle, whole-observed-cable specialization
+on A_m, not a claim to discover the general scar phenomenon.
+
+Avdonin--Edward, arXiv:2301.10269v1, already proves exact wave
+controllability on GENERAL graphs with suitably chosen internal vertex
+and edge controls of specified regularity. General-graph controllability
+is not asserted open here; these controls are substantially richer than
+our one-cable observation.
+
+Ando et al., arXiv:2409.02605v1, gives inverse DN results for finite square
+and hexagonal lattice domains. A known full DN matrix in that setting
+must not be equated with our unpolarized trace or our different graph.
+
+Valeev, arXiv:2610.18081v2 (23 October 2026), treats variational potential
+selection from finitely prescribed eigenvalues on compact graphs. Its
+introduction explicitly leaves stability with measurement errors for
+separate analysis. It does not settle the restricted local heat-to-DN
+statistical problem considered here.
+
+Cheng, arXiv:2611.29644v1 (22 November 2026), "Inverse spectra and
+Wilson traces of SU(2) connections on finite graphs", gives exact
+fibres and generic stability for full spectra under independent edge
+weight variation. It is a finite vertex operator with tunable weights,
+not our fixed metric heat experiment. Its section 10 lists remaining
+restricted-control separation/conditioning questions. Our use of (5)
+does not turn the original interval evolution into that operator.
+Likewise the 2025 elliptic Bayesian inverse work arXiv:2507.18951v2
+uses a coefficient prior and noisy elliptic solution observations; its
+forward/posterior stability is not the present Bernoulli inverse theorem.
+
+1.3 Status search performed on 11 December 2026.
+
+Saved original article HTML and readable extracts: sources/. Seven
+arXiv metadata queries, sorted by submission date, with up to 100 results
+each and complete returned counts, are in sources/status-search.json
+and the raw XML. Queries include quantum-graph inverse problems, cycles,
+local heat/inverse problems, magnetic inverse problems, both authors,
+and the two visibility titles. Counts respectively: 28,5,2,1,9,1,1.
+The cycles search includes the October 2026 paper above. The joint-author
+search includes their 2026 beam-control papers and no later general
+cyclic inverse-reconstruction paper. A follow-up checked 2610.18081,
+1010.0094, 2301.10269, and 2103.16727. The 2010 Ambarzumyan extension
+is not a general local inverse-geometry theorem; the 2021 accidental
+degeneracy work concerns finite tight-binding algebra.
+
+Three broader follow-up queries are in sources/status-expanded.json
+and raw XML (counts 31,3,1). These found the September 2025 stability
+paper, the November 2026 SU(2) paper and the Bayesian elliptic work;
+their different assumptions are accounted for above. Crossref also
+records the Avdonin--Edward article as a 2 March 2026 book contribution,
+DOI 10.1515/9783111579313-003. Its original arXiv text was read; a
+publication date alone does not establish a new theorem.
+
+This is a documented current search, not an exhaustive theorem that no
+unindexed or differently worded result exists. The 2025 source explicitly
+documents an unfinished programme. It does NOT formulate a single fully
+quantified named open conjecture matching our finite holonomy model.
+The later Bondarenko source supplies the explicit uniform-loop question
+and quantifier above, while also disproving any broad assertion that
+stability on graphs with cycles had never been proved. Accordingly the
+proposed advance is the exact interface below; a claim of resolving
+that externally open original would be unsupported.
+
+1.4 Prior quantifiers retained, and first missing ones.
+
+Prior 77.1--77.5: EVERY m>=2, known finite f>=1, base A_m or its actual
+tag lift, every nonnegative integral multiplicity vector n of sum f,
+known unit geometry and tree-gauge finite-order transport U^m=I. The
+original S=(phi_I+i phi_J)/sqrt(2) is calibrated. For each fixed m,f,
+all pairs are separated at a sufficiently small common t>0, with the
+explicit window 77.9--77.10. First unequal integral character r obeys
+r|m, r<m, r<=min(f,m/p_min). Endpoint geometry and the actual SIGNED
+Kirchhoff path sum give
+
+  y_n(t)-y_n'(t) ~ d(a)t^(7/2) exp(-L(a)^2/(4t)),
+  L=4r-1/2 if Im chi_r !=0; L=4r-1/8 otherwise,          (1)
+
+with the oriented nonzero coefficient exactly as in 77.6. In particular
+q_r>=4^(-r), q_1=1/4, and q_2=5/24 when applicable. The input energy
+is c=640, so 1-y_n(t)=ct+o(t), not a constant-variance Gaussian model.
+For fixed m,f and error alpha in (0,1/2), the original sharp shot order is
+
+  Theta_alpha(t^(-6) exp(L_*^2/(2t))),                  (2)
+
+also under private adaptive ages <=t and a bounded number of shots,
+including the stopping/censoring branch actually proved in 77.5.
+
+Our new target is a true DN matrix on THIS SAME graph. The first missing
+quantifier for the external original programme is unknown continuous
+edge length/potential (and then general topology), together with a
+specified sufficient observation set and a stability class. Recovering
+n on a fixed finite family does not quantify over those coefficients.
+If handedness is not calibrated, signed recovery already fails inside
+our finite family by section 6. If one wants full matrix data at f>1
+without the cyclic model prior, the first missing information is fibre
+polarization, by section 5. These gaps are not filled by formal Laplace
+inversion or by calling a traced scalar reading a full boundary map.
+
+2. THE SAME CABLE, ITS COMPLEMENT, AND AN EXACT FINITE REDUCTION
+
+Keep all section-77 data literally: d=m+1, D=d or
+d+3 ceil(log_2(4m)); stages v_(i-1)--b_i--v_i and
+v_(i-1)--a_i--v_i, all intervals of length one, return v_D--v_0.
+All conductivities and heat capacities are one, with no vertex masses,
+leads, new loops, potentials, or changed vertex conditions. In the source
+gauge transport on v_(i-1)->a_i is U for original stages, otherwise I;
+all other edges have identity transport. The measured edge is
+e=(a_2,v_2), coordinate x from a_2 to v_2, with identity transport.
+
+Let G^o be the graph with the OPEN interior of e removed and retain its
+endpoints B=(a_2,v_2), in that order. This is an analytical decomposition,
+not an alteration of the heat experiment. G^o is connected. At B its
+degrees are 1 and 3; all its other degrees are the original ones.
+Use the parallel frame supplied by e to identify both boundary fibres.
+The remaining gauge freedom is the SAME V in U(f) at both endpoints.
+Independent endpoint gauges would erase information physically supplied
+by the observed cable and are not the quotient used here.
+
+For k>0, Lambda_U(k) is the variational positive DN matrix on G^o:
+solve (-nabla^2+k^2)u=0 with boundary values h=(h_0,h_1), Kirchhoff at
+other vertices, and take the outward NORMAL derivatives of this domain
+at B. Equivalently its quadratic form is the minimum of
+sum integral (|nabla u|^2+k^2|u|^2) with those traces. This convention
+is the negative of derivatives pointing from B into G^o. It fixes all
+signs below. Write
+
+  E(k)=k [[coth k, -csch k],[-csch k,coth k]],
+  b_0(x)=sinh(k(1-x))/sinh k,  b_1(x)=sinh(kx)/sinh k,
+  C_U(k)=(E(k) tensor I_f + Lambda_U(k))^(-1).            (3)
+
+THEOREM A (exact continuous-to-finite boundary reduction).
+For all parameters above, the restriction of (H_U+k^2)^(-1) to e has
+the exact kernel
+
+  G_U(k;x,y)=G_D(k;x,y)I_f
+       + sum_(i,j=0,1) b_i(x) C_U(k)_(ij) b_j(y),
+  G_D(k;x,y)=sinh(k min(x,y))sinh(k(1-max(x,y)))
+                                      /(k sinh k).       (4)
+
+There are N=3D+1 vertices. For oriented edge u->v with transport T,
+form the Nf by Nf vertex matrix by adding the edge block
+
+  k [[coth k I_f, -csch k T^*],
+     [-csch k T, coth k I_f]]                           (5)
+
+at u,v. Denote the assembled matrix on G^o by Q^o. Then
+
+  Lambda_U=Q^o_BB-Q^o_BI (Q^o_II)^(-1)Q^o_IB.            (6)
+
+Q^o_II is invertible. The principal B block of the inverse of the FULL
+graph vertex matrix equals C_U. Diagonalizing U reduces (6) to the
+m known scalar matrices Lambda_(zeta^j)(k), each of size at most N,
+repeated n_j times. Their entries divided by k are rational functions
+of exp(-k) over Q(zeta_m). This is a finite exact reduction of the
+spectral problem. It is not a finite-dimensional heat generator and
+does not discard the infinitely many cable eigenvalues.
+
+Proof. On a unit interval the homogeneous solution with prescribed end
+values is b_0 h_0+b_1 h_1 in parallel frames. Differentiation gives
+(5), and its integrated energy gives the same positive quadratic form.
+Minimizing over the interior vertex values gives (6). Strict positivity
+at k>0 follows from the integral energy, so the inverses exist. Assembling
+the observed edge adds E tensor I only to BB. Block inversion gives (3).
+
+For an L2 forcing j supported on e, write u=u_D+b h on e. The outward
+normal derivative vector of the Dirichlet solution u_D is
+-integral b(y)j(y)dy. Kirchhoff matching with the complement therefore
+reads (E+Lambda)h=integral b(y)j(y)dy, proving (4) first for L2 inputs
+and hence the kernel identity. This derivation includes the original
+endpoint Kirchhoff conditions, rather than imposing Dirichlet conditions
+on the actual measured evolution. Finally (5) has coefficients k times
+rational functions of q=exp(-k); all transports are powers of U. The
+unitary diagonalization and Schur complement prove the finite reduction.
+No discretized heat equation has been introduced. QED.
+
+For the original normalized state let s(x)=(phi_I+i phi_J)/sqrt(2),
+v_j(k)=integral b_j(x)s(x)dx, and put
+
+  Cbar_n(k)_(ij)=(1/f)tr C_U(k)_(ij).
+
+The actual scalar curve satisfies the exact identity
+
+  integral_0^infinity e^(-k^2 t)y_n(t)dt
+       = <s,G_D s> + v(k)^* Cbar_n(k) v(k).              (7)
+
+This follows by the spectral theorem and (4); positivity and trace-one
+normalization justify the integral with bound 1/k^2. In particular one
+scalar Laplace reading is only ONE quadratic form of Cbar. Equation
+(7) alone does not recover a 2 by 2 matrix at one k.
+
+3. A SIGNED BOUNDARY COEFFICIENT, WITH A UNIFORM GEOMETRY BOUND
+
+THEOREM B (the complement remembers U with a controlled margin).
+For every m,f and base/tag graph above,
+
+  lim_(k->infinity) -e^(3k) Lambda_U(k)_(10)/k = U^(-1).
+                                                               (8)
+More quantitatively, for exp(-k)<=1/4,
+
+  || -e^(3k)Lambda_U(k)_(10)/k - U^(-1) ||
+                                      <=128 exp(-k).     (9)
+
+The constant is independent of D,m,f. The signed inverse in (8) comes
+from the actual oriented path a_2 -> v_1 -> b_2 -> v_2 in G^o.
+
+Proof. Put c=coth k, s=csch k, rho=s/c=1/cosh k. Let A be the
+magnetic adjacency matrix of G^o in the transport convention of (5),
+and let D_v be its degree matrix (not its number of stages). All degrees
+are positive. The normalized adjacency D_v^(-1/2) A D_v^(-1/2) is a
+self-adjoint contraction: the inequality follows by summing
+2 Re <x_u,T^*x_v> <= ||x_u||^2+||x_v||^2 over edges. Its interior
+principal block Q is also a contraction. There is no edge between B's
+two vertices after removal of e. With P=A_BI D_I^(-1/2), (6) gives
+
+  Lambda_U/k=c D_B-(s^2/c)P (I-rho Q)^(-1)P^*.           (10)
+
+Here ||P||^2<=3, since D_B^(-1/2)P is a block of that contraction and
+the maximal complementary boundary degree is 3. The n=0 term of the
+Neumann series has zero (10) entry: B's vertices have no common interior
+neighbor. The n=1 term has the unique three-edge path displayed above.
+The two internal degrees are 4 and 2, and its transport is U^(-1).
+Thus this term is
+
+  -(s^3/(8c^2)) U^(-1)                                (11)
+
+in Lambda_(10)/k. The sum of n>=2 terms has norm at most
+
+  3 s^4/[c^3(1-rho)].                                  (12)
+
+Let q=exp(-k)<=1/4. The coefficient e^(3k)s^3/(8c^2) is
+1/[(1-q^2)(1+q^2)^2], differing from 1 by at most q^2. Moreover
+rho<=1/2 and
+
+  e^(3k) * 3s^4/[c^3(1-rho)]
+    =48q/[(1-q^2)(1+q^2)^3(1-rho)]
+    <=(1536/15)q.
+
+Adding q^2 gives less than 128q, proving (9) and (8). This bound sums
+every remaining matrix path; no reflected heat routes were declared
+nonnegative. It uses the spectral interval matrix, not the shifted
+discrete walk of section 75. QED.
+
+Let delta_m=2 sin(pi/m), and fix once and for all
+
+  k_0=log(1024/delta_m),
+  Delta_B=(delta_m/4) k_0 exp(-3k_0)>0.                 (13)
+
+For two true DN matrices use the quotient distance
+
+  d_B([L],[L'])=min_(V in U(f))
+     || L-(I_2 tensor V)L'(I_2 tensor V^*) ||.           (14)
+
+For ANY two different rank-f integral multiplicities,
+
+  d_B([Lambda_n(k_0)],[Lambda_n'(k_0)])>=Delta_B.         (15)
+
+Proof. If two unitaries supported on mth roots have different root
+multiplicities, their operator-norm distance after any conjugation is
+at least delta_m/2. Otherwise along the straight perturbation path the
+circles of radius delta_m/2 around the roots remain in the resolvent
+set by the resolvent Neumann bound; their Riesz projection ranks cannot
+change, contradicting different multiplicities. This argument is
+dimension independent. The bound (9) for each matrix is at most
+delta_m/8 at k_0. Taking their (10) block, using the triangle inequality
+and then multiplying by k_0 exp(-3k_0) gives (15). The minimum in
+(14) exists by compactness. QED.
+
+4. THE ORIGINAL SINGLE POSITIVE PORT: TWO-SIDED MODEL REDUCTION AND NOISE
+
+THEOREM C. Fix m,f, either prescribed graph, and the calibrated +i port
+of 77.2. For the unknown n, all the following carry exactly the same
+model information:
+
+  (i) its whole function y_n(t), t>0;
+  (ii) its one reading y_n(t_0) for 0<t_0<=tau of 77.9;
+  (iii) the root multiplicities n;
+  (iv) [Lambda_n(k_0)] in (14);
+  (v) the whole complementary DN curve up to a common fibre gauge.
+
+All computations from n to the DN curve use (5)--(6), not a change of
+physical operator. Conversely (8), or the quantitative (15) at k_0,
+determines n. The implications from (i),(ii) to n are inherited from
+77.2--77.3, including their integral arithmetic and endpoint geometry.
+The implication n to the entire heat curve uses that the whole original
+operator and input are specified by n up to the same unitary gauge.
+This is an exact finite-model reduction, not a claim that a generic
+single quadratic resolvent value is a full DN matrix. QED.
+
+For every fixed resolving accuracy 0<epsilon_B<Delta_B/2 and fixed
+alpha in (0,1/2), the number of original Bernoulli shots necessary and
+sufficient to estimate [Lambda_n(k_0)] with quotient error at most
+epsilon_B and failure probability at most alpha, uniformly over n, is
+
+  Theta_(m,f,alpha,epsilon_B)(t^(-6) exp(L_*^2/(2t)))
+                                   as t downarrow 0.    (16)
+
+The lower bound holds for the private adaptive ages, stopping and censor
+rules of 77.5, all with ages <=t and at most N shots.
+
+Proof. For the upper bound, use the original nearest-probability
+classifier and output the EXACT finite-matrix DN candidate (6). The
+minimum probability separation is
+D_* t^(7/2)exp(-L_*^2/(4t))(1+o(1)); variance is ct+o(t), c=640.
+Bernstein as in 77.17 gives (16) above. For the lower bound, the
+epsilon_B-balls of all DN candidates are disjoint by (15). Any DN
+estimator meeting this accuracy gives an n classifier by choosing the
+nearest candidate (or its unique epsilon_B-ball). Apply the attaining
+pair and the exact Bernoulli conditional-KL argument 77.18, including
+its bounded-age adaptive transcript. This proves the lower order.
+No constant-variance replacement, noiseless real-valued oracle, or
+unlimited-age experiment is used in (16). QED.
+
+An unknown fixed instrument bias must still fit the probability-unit
+separation budget of 77.10, e.g. less than S(t)/2 for nearest-candidate
+recovery. Increasing N does not eliminate such a fixed bias. The same
+normalized state controls effect calibration by its operator norm, just
+as in 77.3. These noise statements inherit, rather than enlarge, the
+physical coherent-preparation assumption of 77.2.
+
+Downstream implication: within the finite flat-source promise, a
+successful original heat experiment supplies the TRUE boundary response
+needed for subsequent boundary-response analysis of the complement,
+including its signed off-diagonal information. Since the geometry is
+fixed and n known, its meromorphic continuation and all model-predicted
+responses follow from (6). This does not supply a stable analytic
+continuation theorem for arbitrary noisy boundary functions or the
+individual interior spectral derivatives assumed by Avdonin--Edward.
+
+4.1 An actual one-port resolvent effect and its own matched shot order.
+
+There is also a direct spectral-frequency observation using the original
+single preparation. Independently draw T with density k^2 exp(-k^2 T),
+make the original binary heat measurement, and discard the age. The bit
+has probability
+
+  z_n(k)=k^2 integral_0^infinity e^(-k^2t)y_n(t)dt
+        =(1/f)tr S^* [k^2(H_U+k^2)^(-1)] S in [0,1].    (16a)
+
+The bracket is a positive contraction and the random-age construction
+realizes it using exactly the previously assumed heat effect. For each
+pair from (1), define
+
+  e(a)=d(a)sqrt(pi)L(a)^4/16
+      = -15q_r C_r/(f w^3) if C_r!=0,
+         30q_r A_r/(f w^3) if C_r=0.
+
+Then, with m,f fixed,
+
+  z_n(k)-z_n'(k) ~ e(a) k^(-3) exp(-L(a)k),
+  1-z_n(k) ~ c/k^2, c=640.                             (16b)
+
+Proof with the actual endpoint profile, rather than a formal exchange
+of an infinite heat jet: let J_phi(k)=integral_0^w phi(u)e^(-ku)du.
+Equation (20) gives
+J_phi(k)~sqrt(30)w^(-3/2)k^(-2). The scalar interval resolvent identity
+integral e^(-k^2t)g_t(l)dt=e^(-kl)/(2k) implies exactly
+
+  k^2 integral e^(-k^2t) B_w(L,t)dt
+       =(k/2) J_phi(k)^2 e^(-kL)
+       ~ (15/w^3) k^(-3)e^(-kL).                       (16c)
+
+Insert the three complete shortest-route terms of 77.8. After selecting
+the leading one, the remaining small-time bound is a constant times
+t^(-1/2)exp(-(L+w)^2/(4t)); its Laplace transform times k^2 is bounded
+by a constant times k exp(-(L+w)k). This follows from the same scalar
+resolvent integral. Beyond any fixed small time the bounded probability
+difference has transform O(exp(-const*k^2)); the finitely many selected
+B_w terms have the same negligible tail. Thus no large-age or signed-tail
+cancellation changes the coefficient in (16b). Finally substitute u=k^2t
+in (16a) and use 1-y_n(t)<=ct, plus (1-y_n(t))/t -> c. Dominated
+convergence gives the second assertion, uniformly over the finite family.
+QED.
+
+Let E_*=D_*sqrt(pi)L_*^4/16. Finiteness gives
+
+  min_(n!=n')|z_n(k)-z_n'(k)|
+                      ~ E_* k^(-3) exp(-L_* k).         (16d)
+
+In particular a single sufficiently high resolvent-frequency probability
+also identifies n and hence the boundary matrix in Theorem C. For the
+experiment recording only these independent bits at fixed k, the sharp
+shot order for classification or a resolving DN estimate is
+
+  Theta_alpha(k^4 exp(2L_* k)) as k->infinity.           (16e)
+
+Bernstein with variance ~c/k^2 proves the upper bound. For an attaining
+pair the Bernoulli KL is asymptotic to
+(e(a)^2/(2c)) k^(-4)exp(-2L_*k); binary data processing gives the
+matching lower bound. This is a separate physically attainable noise
+model with its own complete quantifiers. It is not a lower bound for
+protocols retaining the chosen ages, adapting the frequency, using other
+preparations, or choosing unrestricted ages. Nor is it a permission to
+apply (16)'s bounded-age lower bound to exponentially distributed ages.
+
+5. FOUR PHYSICAL PREPARATIONS: DIRECT DN TOMOGRAPHY AND ITS PRECISE LIMIT
+
+This section gives an additional interface that does not infer n first.
+It must not be counted as a one-preparation experiment.
+
+Use phi_I, phi_J, (phi_I+phi_J)/sqrt(2), and the original
+(phi_I+i phi_J)/sqrt(2), each tensor the same parallel fibre state I_f/f.
+All four maps from the fibre are isometries; every state is trace-one,
+positive, compactly supported on e and of form energy exactly 640.
+All readings use the original effect exp(-tH_U). There is no signed
+probability. Differencing two probabilities is classical processing of
+two separate experiments.
+
+For a preparation l let p_l(t) be its binary probability and
+hat p_l(k)=integral e^(-k^2t)p_l(t)dt. Let
+
+  M_ab(k)=(1/f)tr <phi_a,(H_U+k^2)^(-1)phi_b>,
+  D_ab(k)=<phi_a,G_D(k)phi_b>,
+  W_aj(k)=integral phi_a(x)b_j(x)dx,  a,b in {I,J}.
+
+Polarization of four measured REAL numbers gives the Hermitian M:
+
+  M_II=hat p_I, M_JJ=hat p_J,
+  Re M_IJ=hat p_R-(hat p_I+hat p_J)/2,
+  Im M_IJ=(hat p_I+hat p_J)/2-hat p_+.                   (17)
+
+The last sign is consistent with 77.2: its h is M_JI, so its plus
+imaginary contribution is -Im M_IJ. Formula (4) now says
+
+  Cbar_n=W^(-1)(M-D)W^(-T),
+  Lambda_eff,n=Cbar_n^(-1)-E.                           (18)
+
+W is ALWAYS invertible for k>0 in the fixed physical geometry. To see
+this exactly, the profile is symmetric around its midpoint; c_I=5/16,
+c_J=11/16. Put
+
+  A_phi(k)=integral_(-w/2)^(w/2) phi(u+w/2)cosh(ku)du,
+  mu=integral phi=sqrt(5w/6).
+
+Then W=[[a,b],[b,a]] with a>b>0 and
+
+  sigma_min(W)=a-b=A_phi(k)sinh(3k/16)/sinh(k/2)>0,
+  A_phi(k)>=mu.                                        (19)
+
+This follows by integrating the odd sinh term to zero and applying
+sinh A-sinh B=2 cosh((A+B)/2)sinh((A-B)/2). Thus on every compact
+positive k interval, the inverse norm has an explicit bound controlled
+by the actual packet endpoints. There is no unspecified geometry limit.
+
+For completeness an exact integral useful for replay is
+
+  J(k)=integral_0^w u(w-u)e^(-ku)du
+       =[(kw-2)+(kw+2)e^(-kw)]/k^3.                     (20)
+
+Writing N_phi=sqrt(30)w^(-5/2),
+W_a0=N_phi J(k)[e^(k(1-a))-e^(-k(1-a-w))]/(2sinh k)
+and W_a1=N_phi J(k)[e^(k(a+w))-e^(-ka)]/(2sinh k), where a
+is the LEFT endpoint of a window. At exp(-k/8)=1/2, their common scalar
+factor leaves the rational matrix [[2047/32,31/4],[31/4,2047/32]],
+whose determinant is 4128705/1024>0. The normalization factor is retained
+in (18); the rational replay is not a replacement packet.
+
+Controlled stability. For all U and all graph sizes under discussion,
+
+  c_0(k) I_2 <= Cbar_n(k) <= E(k)^(-1),
+  c_0(k)=1/[5k coth k].                                 (21)
+
+Indeed 0<=Lambda_U<=3k coth k I_(2f): set all interior vertex values
+to zero as a trial function. There is no edge directly joining B in
+G^o; the trial energy at its boundary is k coth k times the degrees
+1 and 3. Also ||E||=k coth(k/2)<=2k coth k. Invert the resulting
+bounds for E+Lambda and apply the positive normalized fibre trace.
+In particular Lambda_eff>=0. If all four hat p values have absolute
+error <=eta, (17) gives ||delta M||<=3sqrt(2)eta. Let h=sigma_min(W).
+Whenever eta<=c_0 h^2/(6sqrt(2)), (18) and the inverse-difference
+identity give
+
+  ||estimated Lambda_eff-Lambda_eff||
+                       <=6sqrt(2)eta/(h^2 c_0^2).       (22)
+
+Proof: the compliance error is <=3sqrt(2)eta/h^2<=c_0/2. Its
+perturbed inverse has norm <=2/c_0; multiply the two inverse bounds.
+All constants are explicit and independent of D and f. The dependence
+on k and on the packet geometry is essential; this is not a uniform
+high-frequency stability claim. QED.
+
+Physically attainable noise for this interface: independently choose
+T with density k^2 exp(-k^2 T), then perform ONE original binary heat
+measurement with the specified preparation. After discarding T the bit
+has mean r_l=k^2 hat p_l in [0,1]. Ordinary Bernoulli averages estimate
+the four r_l. If their absolute errors are <=beta, take eta=beta/k^2
+in (22). For N shots per preparation, Hoeffding and a union bound give
+failure <=8 exp(-2N beta^2). This is an attainable upper design, not a
+sharp lower bound for this unbounded-age protocol. Retaining T or
+changing its distribution may improve information; (16)'s bounded-age
+lower bound is NOT applied here. A cutoff T_max loses at most
+exp(-k^2 T_max)/k^2 in each hat p and can be budgeted explicitly.
+
+At f=1, Cbar=C_U and Lambda_eff=Lambda_U: (18) gives the TRUE full
+two-endpoint DN matrix directly. The proof of this statement uses
+neither U^m=I nor a prior list of labels. It only uses the known
+observed cable, its four calibrated profiles, and a nonnegative
+self-adjoint Kirchhoff complement. Thus it is an actual interface for
+downstream scalar inverse boundary problems on a graph with cycles.
+It supplies boundary data, not the generally false assertion that
+those data identify every possible complement.
+
+At f>1, diagonalize the cyclic U and write p_j=n_j/f. Then
+
+  Cbar=sum_j p_j (E+Lambda_(zeta^j))^(-1),
+  Lambda_eff=[sum_j p_j(E+Lambda_(zeta^j))^(-1)]^(-1)-E.  (23)
+
+In general this is NOT sum_j p_j Lambda_(zeta^j). The exact replay
+uses m=4, f=2, U=diag(1,-1), exp(-k)=1/2, and gives a nonzero
+rational matrix for their difference divided by k. This is an actual
+flat source, not a signed spectral measure. Therefore simply inverting
+an unpolarized averaged compliance does not furnish the traced true DN
+map, still less its full fibre matrix. Under the cyclic promise,
+Theorem C still reconstructs that full matrix class by identifying n;
+one must keep that extra inference step.
+
+6. AN UNKNOWN SIGNED DETECTOR GIVES A REALIZABLE ALL-AGE OBSTRUCTION
+
+Suppose the calibrated profile phase is only known up to handedness
+s in {+1,-1}: s_s=(phi_I+s i phi_J)/sqrt(2). Its state is still
+positive trace one and has energy 640. Let n^rev_j=n_(-j mod m).
+Complex conjugation in the fixed tree frames is an antiunitary taking
+
+  H_U to H_(conj U),  s_+ to s_-,
+  Lambda_U(k) to conjugate(Lambda_U(k)).
+
+Consequently, for EVERY t>0,
+
+  p_(n,+)(t)=p_(n^rev,-)(t).                             (24)
+
+Take the actual scalar sources m=4, f=1, U=i and U'=-i. Their
+signed DN matrices are distinct. For example at k=log 2 the exact
+replay obtains
+
+  Im [Lambda_i(k)_(10)/k]=443256/3065303 !=0,            (25)
+
+and the other map is its complex conjugate. This also follows from
+(8) without choosing a frequency.
+
+Even arbitrary private adaptive ages and unbounded numbers of shots
+have identical transcript laws for the paired parameters (i,+) and
+(-i,-): at each common history the next chosen-age kernel is the same,
+and (24) makes the bit kernel the same. Induction, or the identical
+infinite product kernels, proves the assertion. An estimator of their
+signed DN targets with resolving accuracy less than half their norm
+distance has worst-case failure at least 1/2. For a norm loss its
+maximum expected loss is at least half their distance, by integrating
+the triangle inequality under the common transcript law. This is a
+genuine obstruction, with no invented Gaussian noise and no alteration
+of Kirchhoff dynamics. Calibrating an external phase sign, or accepting
+the quotient by simultaneous conjugation/time reversal, is necessary
+to remove it. Theorem C's known-handedness assumption cannot be dropped.
+
+7. EXACT INVISIBLE-MODE COUNT ON THE SAME GRAPH
+
+There is also a geometric obstruction to treating same-cable sensing as
+full interior observability. For each integer ell>=1 put lambda=(ell*pi)^2.
+The dimension of eigenfunctions of the ORIGINAL H_U at lambda that
+vanish on the entire observed cable e is exactly
+
+  (D-1)f+n_0, if ell is even;
+  (D-1)f,     if ell is odd.                            (26)
+
+Proof. An eigenfunction zero on e is zero at both its endpoints. At
+lambda=(ell*pi)^2, endpoint values of a homogeneous edge solution
+satisfy u(v)=(-1)^ell T_e u(u). By connectedness, all vertex values
+therefore vanish. In a parallel frame on an oriented remaining edge
+u->v it is sin(ell*pi*x) a_e. Kirchhoff derivatives impose the incidence
+equations whose edge column is +I at u and -(-1)^ell T_e at v.
+Conversely each vector in this incidence kernel gives exactly such an
+eigenfunction, extended by zero on e. No additional invisible modes at
+this lambda have been omitted.
+
+G^o has E'=4D edges and V=3D+1 vertices. The incidence matrix's
+left nullspace consists of parallel sections for transports
+(-1)^ell T_e. For even ell, the surviving original diamonds impose
+U h=h, so its dimension is n_0; all face, tag and return conditions
+are compatible. There are surviving original diamonds since d>=3.
+For odd ell the all-baseline major chain plus the return cable is an
+odd cycle of length 2D+1 with original identity transport. Its twisted
+transport is -I, forcing the parallel section to vanish. Thus the
+incidence rank is Vf-n_0 or Vf, and its nullity is (26). QED.
+
+Every such eigenfunction is orthogonal to every state supported on e,
+and satisfies both zero Dirichlet and zero aggregate normal data at B
+on G^o. These directions contribute no boundary spectral residue.
+This is about invisible eigenspace directions; a different visible mode
+at the same eigenvalue may still produce a pole. It is NOT a proof of
+nonuniqueness of n under the cyclic prior: n_0 and the known geometry
+let Theorem C infer model-predicted hidden multiplicities. A claimed
+transfer from local data to arbitrary individual interior eigenfunctions
+would nevertheless be false. This is the precise observability gap
+relevant to the original boundary-control programme.
+
+8. REPLAY, ATTRIBUTION, AND DELIVERY
+
+Prior graph, transported finite holonomy, shortest winding coefficients,
+endpoint profile geometry, integral character arithmetic, and sharp
+Bernoulli bounds are due to the existing Theory authors, The Omega
+Institute, under CC-BY-4.0. They are reused, not claimed as new results.
+The signed continuum path theorem is Kostrykin--Potthoff--Schrader,
+arXiv:math-ph/0701009v1, Corollary 3.4 with vertexwise standard/magnetic
+scattering. The exact Green/gluing technique has broad prior literature;
+see also Lawrie--Gnutzmann--Tanner, arXiv:2309.11251v1. No priority
+claim is made for Schur complements, polarization, or scar phenomena.
+
+The work supplied here is the explicit application with the transported
+U^(-1) boundary coefficient, the dimension-independent error bound and
+resolving frequency, the finite-model statistical transfer with actual
+Bernoulli variance, the precise trace/inversion distinction, and the
+realizable unknown-handedness witness on the unchanged cable graph.
+
+Run: python3 replay.py (standard library only).
+replay.json reports exact fractions in Q(i) for nine fixtures, including
+m=2,4, the actual m=2 tag count 9, and a high-frequency fixture. It
+independently checks the full vertex inverse against complement
+elimination plus edge gluing, the unique three-edge transport coefficient,
+the invisible-mode incidence ranks, conjugate signed DN witnesses, the
+phase-quadratic identity for the actual packet integral factors, and
+the noncommutation in (23). It never subtracts sampled heat kernels.
+Bounded replay corroborates; it does not replace the all-parameter proofs.
+
+prior/ contains eight exact pinned inputs with SHA-256 hashes, including
+the published section 77 and its author proof and signed-route replay.
+The saved author replay can be imported without its writing main routine
+to check its full signed cable-route calculation on bounded fixtures.
+sources/ records original literature and the current-status search.
+
+The shared checkout was read only. No WT, Lean build, publication,
+provider dispatch or other agent was used. All essential proof, source
+and replay files are in this durable directory; no working clone,
+download archive or extracted build tree was created. Runner envelope
+and sentinel are the only task-owned output outside this directory.

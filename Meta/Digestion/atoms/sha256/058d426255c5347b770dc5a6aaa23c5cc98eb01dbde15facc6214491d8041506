@@ -1,0 +1,16 @@
+**Theorem 78.3 (True DN information under the original finite prior).**
+Fix $m,f$, either prescribed graph and the calibrated $+i$ preparation
+of (77.2). For the unknown $n$, the following determine one another:
+the whole $y_n(t)$ for $t>0$; a single $y_n(t_0)$ at any
+$0<t_0\leq\tau$ of (77.9); $n$; $[\Lambda_n(k_0)]$ under (78.7);
+and the whole complementary DN curve under the same fibre gauge.
+
+*Proof.* The implications from the heat data to $n$ are precisely
+Theorem 77.2 and Corollary 77.3, with their integral arithmetic,
+packet endpoints and signed Kirchhoff path sum. Given $n$, the
+entire original operator and input are fixed up to common unitary
+gauge, hence so are the heat curve and (78.4). Conversely Lemma
+78.2 determines $n$ from the true DN matrix at $k_0$ or its full
+curve. This is finite-prior inference, not generic recovery from
+one quadratic resolvent value. $\square$
+

@@ -1,0 +1,80 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "scope": "Approve the stated finite cyclic prior boundary reconstruction, direct rank-one four-preparation DN interface, exact physical obstructions and scoped statistical transfers. No general continuous-coefficient/geometry inverse theorem or resolution of the cited external open loop condition is established.",
+    "material_defects": [],
+    "nonblocking_comments": [
+      {
+        "location": "proof.txt:673-708",
+        "finding": "The section title says detector sign; the equations explicitly vary coherent preparation-phase handedness. Prefer that terminology. The obstruction correctly varies both source holonomy and phase sign."
+      }
+    ],
+    "strengths": [
+      "Actual positive outward-normal two-endpoint interval DN signs, transport adjoints and Kirchhoff Schur/gluing resolvent checked.",
+      "Unique length-three complementary transport is U^-1 with internal degree factor 1/8; uniform 128 exp(-k) bound and root-multiplicity one-energy quotient separation are valid.",
+      "Resolving DN estimation and multiplicity classification reduce to each other within the finite prior, preserving the bounded-age t^-6 exp(L_*^2/(2t)) Bernoulli rate and its permitted adaptive/stopping/censoring lower bound.",
+      "Direct four-positive-preparation polarization has the correct imaginary sign, an invertible physical packet matrix, and explicit stability; yields true DN at rank one.",
+      "Rank-two physical compliance-versus-traced-DN counterexample and conjugated-phase U=i/-i physical ambiguity reproduced exactly.",
+      "All invisible eigenspace directions at (ell*pi)^2 are counted by the transported incidence nullity, with visible directions at the same eigenvalue explicitly allowed."
+    ],
+    "checks": {
+      "author_replay": {
+        "status": "PASS",
+        "fixtures": 9,
+        "preservation": "Executed exact source with output ROOT redirected; author replay output preserved; proof hash difference explained in audit.txt."
+      },
+      "independent_replay": {
+        "status": "PASS",
+        "fixtures": 11,
+        "command": "python3 /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/independent_replay.py",
+        "arithmetic": "SymPy 1.14.0 exact Gaussian-rational matrix solves; fresh graph and independent Dirichlet/Neumann solves; symbolic profile and KL checks.",
+        "signed_DN_Im_Lambda10_over_k": "443256/3065303",
+        "higher_rank_difference_over_k": [
+          [
+            "-280989748109680/51635949929232193",
+            "-401922260904544/51635949929232193"
+          ],
+          [
+            "-401922260904544/51635949929232193",
+            "-227831696787104/13588407876113735"
+          ]
+        ]
+      },
+      "provenance": {
+        "shared_pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+        "author_underlying_pin": "2fba20d035998416ada971aa25f377d643cbb477",
+        "exact_pin_blob_comparisons": 16,
+        "all_match": true,
+        "accepted_section77_manuscript_identical_at_both_pins": true,
+        "Avdonin_Edward_v1_independent_HTTP_status": 200,
+        "Avdonin_Edward_v1_bytes_match_author": true
+      },
+      "preservation": {
+        "author_inputs_unchanged": true,
+        "shared_repository_clean": true,
+        "worktrees_created": 0,
+        "builds_run": 0,
+        "remote_writes": 0,
+        "additional_agents_or_oracle_used": false
+      }
+    },
+    "original_frontier": {
+      "Avdonin_Edward_assumptions": "Four-edge ring, two attached boundary edges, unknown positive lengths, bounded continuous real potentials, internal Kirchhoff-Neumann and boundary Dirichlet conditions; complete eigenvalues and normalized-eigenfunction derivative data including an internal selected edge. These are not supplied by the local heat experiment.",
+      "decisive_covered_step": "Signed boundary-data interface with explicit resolving frequency and finite-prior risk; direct scalar boundary reconstruction with four preparations.",
+      "remaining": "Continuous unknown lengths/potentials, adequate observations and uniform stability class; cited loop discriminant-margin condition; higher-rank direct fibre tomography; calibration/antiunitary ambiguity; inaccessible individual interior modes.",
+      "literature_status_limit": "Original assumptions and cited saved open-condition text checked; no independent exhaustive current-status or novelty certificate."
+    },
+    "artifacts": {
+      "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/audit.txt",
+      "independent_script": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/independent_replay.py",
+      "independent_results": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/independent-replay.json",
+      "author_replay_results": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/author-replay-verified.json",
+      "provenance": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/provenance.json",
+      "original_excerpts": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/original-source-excerpts.txt",
+      "preservation": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/preservation-check.json"
+    },
+    "cleanup": "No worktree or build/download test tree was created. Requested audit evidence is retained durably; no task-owned disposable tree or archive remains.",
+    "completed_utc": "2026-12-11T10:59:21.568350+00:00"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/audit.txt"
+}

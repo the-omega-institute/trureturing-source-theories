@@ -1,0 +1,60 @@
+**Theorem 78.1 (Exact continuous boundary reduction).** For all the
+preceding parameters, the restriction of $(H_U+k^2)^{-1}$ to $e$ has kernel
+
+$$
+G_U(k;x,y)=G_D(k;x,y)I_f+\sum_{i,j=0}^1b_i(x)(C_U)_{ij}b_j(y),\qquad
+G_D=\frac{\sinh(k\min(x,y))\sinh(k(1-\max(x,y)))}{k\sinh k}.
+\tag{78.2}
+$$
+
+For an oriented edge $u\to v$ with transport $T$, assemble the
+following block at $u,v$ in a $(3D+1)f$ vertex matrix:
+
+$$
+k\begin{pmatrix}\coth k\,I_f&-\operatorname{csch}k\,T^*\\
+-\operatorname{csch}k\,T&\coth k\,I_f\end{pmatrix}.
+\tag{78.3}
+$$
+
+Writing $Q^o$ for the assembly on $G^o$ and $I$ for its interior
+vertices, all required blocks are invertible and
+
+$$
+\Lambda_U=Q^o_{BB}-Q^o_{BI}(Q^o_{II})^{-1}Q^o_{IB}.
+\tag{78.4}
+$$
+
+The $B$ block of the inverse assembly on the full graph is $C_U$.
+Diagonalizing $U$ reduces (78.4) to the $m$ known scalar matrices
+$\Lambda_{\zeta_m^j}(k)$, repeated $n_j$ times. Their entries divided
+by $k$ are rational functions of $e^{-k}$ over $\mathbb Q(\zeta_m)$.
+
+*Proof.* The homogeneous interval solution is $b_0h_0+b_1h_1$ in
+parallel frames. Its outward derivatives and energy give (78.3).
+Minimization over interior traces gives (78.4); strict positivity
+of the continuous energy at $k>0$ proves invertibility. Adding $e$
+adds $E\otimes I_f$ at $BB$, and block inversion gives $C_U$.
+For forcing $j$ supported on $e$, write $u=u_D+bh$. The Dirichlet
+solution's outward normal vector is $-\int b(y)j(y)\,dy$; Kirchhoff
+matching therefore gives $(E+\Lambda)h=\int b(y)j(y)\,dy$, with the
+fibre identity understood. This proves (78.2), including its sign.
+The coefficients in (78.3) are $k$ times rational functions of
+$e^{-k}$ and all transports are powers of $U$, proving the last
+claim. These are spectral-parameter-dependent interval matrices,
+not a discrete heat generator; no cable eigenvalues are discarded.
+$\square$
+
+For the original $s=(\phi_I+i\phi_J)/\sqrt2$, put
+$v_j=\int b_j(x)s(x)\,dx$ and
+$\overline C_{ij}=f^{-1}\operatorname{tr}(C_U)_{ij}$. The spectral
+theorem and (78.2) give exactly
+
+$$
+\int_0^\infty e^{-k^2t}y_n(t)\,dt
+=\langle s,G_Ds\rangle+v^*\overline C_n v.
+\tag{78.5}
+$$
+
+The integral is bounded by $k^{-2}$. At one $k$ this scalar is one
+quadratic form of $\overline C$, not an entire boundary matrix.
+

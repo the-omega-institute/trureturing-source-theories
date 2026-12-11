@@ -1,0 +1,476 @@
+{
+  "status": "PASS",
+  "theory_pin": "2fba20d035998416ada971aa25f377d643cbb477",
+  "arithmetic": "exact fractions in Q(i), no sampled heat kernels",
+  "fixtures": [
+    {
+      "m": 2,
+      "tags": 0,
+      "D": 3,
+      "vertices": 10,
+      "edges": 13,
+      "holonomy": [
+        "1",
+        "0"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "212195/164289",
+            "0"
+          ],
+          [
+            "-29768/164289",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-29768/164289",
+            "0"
+          ],
+          [
+            "163503/54763",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "1/8",
+        "0"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 3,
+        "odd": 2
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 2,
+      "tags": 0,
+      "D": 3,
+      "vertices": 10,
+      "edges": 13,
+      "holonomy": [
+        "-1",
+        "0"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "25/19",
+            "0"
+          ],
+          [
+            "8/57",
+            "0"
+          ]
+        ],
+        [
+          [
+            "8/57",
+            "0"
+          ],
+          [
+            "953/285",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "-1/8",
+        "0"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 2,
+        "odd": 2
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "1",
+        "0"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "53462995/41400849",
+            "0"
+          ],
+          [
+            "-2099096/13800283",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-2099096/13800283",
+            "0"
+          ],
+          [
+            "127160669/41400849",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "1/8",
+        "0"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 5,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "-1",
+        "0"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "25/19",
+            "0"
+          ],
+          [
+            "8/57",
+            "0"
+          ]
+        ],
+        [
+          [
+            "8/57",
+            "0"
+          ],
+          [
+            "953/285",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "-1/8",
+        "0"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 4,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "0",
+        "1"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "3997285/3065303",
+            "0"
+          ],
+          [
+            "0",
+            "-443256/3065303"
+          ]
+        ],
+        [
+          [
+            "0",
+            "443256/3065303"
+          ],
+          [
+            "738692537/229897725",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "0",
+        "-1/8"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 4,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "0",
+        "-1"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "3997285/3065303",
+            "0"
+          ],
+          [
+            "0",
+            "443256/3065303"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-443256/3065303"
+          ],
+          [
+            "738692537/229897725",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "0",
+        "1/8"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 4,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 2,
+      "tags": 9,
+      "D": 12,
+      "vertices": 37,
+      "edges": 49,
+      "holonomy": [
+        "-1",
+        "0"
+      ],
+      "exp_minus_k": "1/2",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "25/19",
+            "0"
+          ],
+          [
+            "8/57",
+            "0"
+          ]
+        ],
+        [
+          [
+            "8/57",
+            "0"
+          ],
+          [
+            "953/285",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "-1/8",
+        "0"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 11,
+        "odd": 11
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "not in range"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "0",
+        "1"
+      ],
+      "exp_minus_k": "1/256",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "287349003680919042493134477683476304070891717818679299/287344619116535276625061787115581537497909539191226365",
+            "0"
+          ],
+          [
+            "0",
+            "-4671055805843703265403591149980905551836479488/78366714304509620897744123758794964772157147052152645"
+          ]
+        ],
+        [
+          [
+            "0",
+            "4671055805843703265403591149980905551836479488/78366714304509620897744123758794964772157147052152645"
+          ],
+          [
+            "15407758069711348426487460641458870469984424946705097112113/5135919355374647024775456638780145606272862946356927895365",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "0",
+        "-1/8"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 4,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "PASS"
+    },
+    {
+      "m": 4,
+      "tags": 0,
+      "D": 5,
+      "vertices": 16,
+      "edges": 21,
+      "holonomy": [
+        "0",
+        "-1"
+      ],
+      "exp_minus_k": "1/256",
+      "boundary_DN_divided_by_k": [
+        [
+          [
+            "287349003680919042493134477683476304070891717818679299/287344619116535276625061787115581537497909539191226365",
+            "0"
+          ],
+          [
+            "0",
+            "4671055805843703265403591149980905551836479488/78366714304509620897744123758794964772157147052152645"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-4671055805843703265403591149980905551836479488/78366714304509620897744123758794964772157147052152645"
+          ],
+          [
+            "15407758069711348426487460641458870469984424946705097112113/5135919355374647024775456638780145606272862946356927895365",
+            "0"
+          ]
+        ]
+      ],
+      "shortest_complement_path_weight": [
+        "0",
+        "1/8"
+      ],
+      "invisible_sine_mode_dimensions": {
+        "even": 4,
+        "odd": 4
+      },
+      "cut_glue_resolvent_identity": "PASS",
+      "high_frequency_bound": "PASS"
+    }
+  ],
+  "unknown_handedness_witness": {
+    "m": 4,
+    "f": 1,
+    "U": "i versus -i",
+    "DN_10_imaginary_part_divided_by_k": "443256/3065303",
+    "equality_of_all_heat_probabilities": "proved by conjugation in proof.txt, with detector phase reversed"
+  },
+  "trace_inverse_obstruction": {
+    "m": 4,
+    "f": 2,
+    "multiplicities": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "effective_minus_average_DN_divided_by_k": [
+      [
+        [
+          "-280989748109680/51635949929232193",
+          "0"
+        ],
+        [
+          "-401922260904544/51635949929232193",
+          "0"
+        ]
+      ],
+      [
+        [
+          "-401922260904544/51635949929232193",
+          "0"
+        ],
+        [
+          "-227831696787104/13588407876113735",
+          "0"
+        ]
+      ]
+    ],
+    "nonzero": true
+  },
+  "packet_W_rational_factor": [
+    [
+      [
+        "2047/32",
+        "0"
+      ],
+      [
+        "31/4",
+        "0"
+      ]
+    ],
+    [
+      [
+        "31/4",
+        "0"
+      ],
+      [
+        "2047/32",
+        "0"
+      ]
+    ]
+  ],
+  "packet_W_rational_determinant": "4128705/1024",
+  "four_packet_polarization_and_compliance_reconstruction": "PASS",
+  "actual_profile_phase_quadratics": {
+    "exp_minus_k_over_8": "1/2",
+    "conjugate_source_and_reversed_detector": "identical exactly",
+    "conjugate_sources_with_same_detector": "different exactly",
+    "scope": "common profile scalar retained analytically in proof.txt; comparison cancels it"
+  },
+  "proof_sha256": "d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c",
+  "script_sha256": "a3f51f0fb598dac657e3c7bf3cf624456460b626d57c4f7e1850cbf40f3c27f3",
+  "scope": "Bounded corroboration. All parameters, tail estimates, physical noise and literature limits require the written proof."
+}

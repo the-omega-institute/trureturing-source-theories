@@ -1,0 +1,67 @@
+**Lemma 78.2 (Uniform signed boundary coefficient and root gap).**
+For every $m,f$ and base/tag graph above, whenever $e^{-k}\leq1/4$,
+
+$$
+\left\|-e^{3k}\frac{(\Lambda_U(k))_{10}}k-U^{-1}\right\|
+\leq128e^{-k}.
+\tag{78.6}
+$$
+
+In particular the left expression without the subtraction tends to
+$U^{-1}$. Define
+
+$$
+\delta_m=2\sin(\pi/m),\quad k_0=\log(1024/\delta_m),\quad
+\Delta_B=\frac{\delta_m}{4}k_0e^{-3k_0},\qquad
+d_B([L],[L'])=\min_{V\in U(f)}\|L-(I_2\otimes V)L'(I_2\otimes V^*)\|.
+\tag{78.7}
+$$
+
+Every two different rank-$f$ integral multiplicity vectors satisfy
+$d_B([\Lambda_n(k_0)],[\Lambda_{n'}(k_0)])\geq\Delta_B>0$.
+
+*Proof.* Put $c=\coth k$, $s_k=\operatorname{csch}k$ and
+$\rho=s_k/c$. Let $A$ be the transported adjacency of $G^o$ in
+(78.3)'s convention and $D_v$ its degree matrix. The normalized
+adjacency is a self-adjoint contraction: sum
+$2\operatorname{Re}\langle x_u,T^*x_v\rangle\leq\|x_u\|^2+\|x_v\|^2$
+over the edges. Its interior compression $Q$ is a contraction.
+For $P=A_{BI}D_I^{-1/2}$, $\|P\|^2\leq3$, using the actual
+complementary degrees $1,3$. Since there is no edge within $B$,
+
+$$
+\Lambda_U/k=cD_B-\frac{s_k^2}{c}P(I-\rho Q)^{-1}P^*.
+\tag{78.8}
+$$
+
+There is no common interior neighbor of the endpoints. The first
+nonzero off-diagonal Neumann term has the unique length-three path
+$a_2\to v_1\to b_2\to v_2$, transport $U^{-1}$ and interior degrees
+$4,2$. Its $(10)$ entry is $-s_k^3U^{-1}/(8c^2)$. The remaining
+terms have norm at most $3s_k^4/[c^3(1-\rho)]$. For $q=e^{-k}\leq1/4$,
+
+$$
+\frac{e^{3k}s_k^3}{8c^2}=\frac1{(1-q^2)(1+q^2)^2},\qquad
+\left|\frac1{(1-q^2)(1+q^2)^2}-1\right|\leq q^2,
+$$
+
+and $\rho\leq1/2$ gives
+
+$$
+e^{3k}\frac{3s_k^4}{c^3(1-\rho)}
+=\frac{48q}{(1-q^2)(1+q^2)^3(1-\rho)}\leq\frac{1536}{15}q.
+$$
+
+This proves (78.6), with no assumption that reflected routes have
+positive sign. Two unitaries supported on the $m$th roots, with
+different root multiplicities, have distance at least $\delta_m/2$
+after any conjugation. Otherwise the straight perturbation path
+stays in the resolvent set on the circles of radius $\delta_m/2$
+around the roots, by the initial normal resolvent bound and a
+Neumann series. Riesz projection ranks cannot change along this
+path, a contradiction. The path itself need not remain normal.
+At $k_0$ each error in (78.6) is at most $\delta_m/8$.
+The triangle inequality on the $(10)$ blocks, followed by scaling
+by $k_0e^{-3k_0}$, gives the stated $\Delta_B$. Compactness of
+$U(f)$ gives the quotient minimum. $\square$
+

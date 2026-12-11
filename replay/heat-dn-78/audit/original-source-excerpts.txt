@@ -1,0 +1,194 @@
+INDEPENDENTLY RETRIEVED ORIGINAL: https://arxiv.org/html/2508.10121v1
+The full response is hashed in source-fetch.json. Excerpt of Introduction and Literature review follows. MathML may duplicate displayed math; no claims are inferred from page chrome.
+
+arXiv:2508.10121v1 [math.AP] 13 Aug 2025
+
+
+
+
+An inverse problem on a metric graph with cycle
+
+
+
+Sergei A. Avdonin
+
+  
+Julian K. Edward
+
+
+August 10, 2025
+
+
+
+
+Abstract Consider a quantum graph consisting of a ring with two attached edges, and assume Kirchhoff-Neumann conditions hold at the internal vertices. Associated to this graph is a Schrödinger type operator L=−Δ+q⁡(x)L=-\Delta+q(x) with Dirichlet boundary conditions at the two boundary nodes. Let {ωn2,φn​(x)}\{\omega_{n}^{2},\ \varphi_{n}(x)\} be the eigenvalues and associated normalized eigenfunctions. Let v1v_{1} be a boundary vertex, and v2v_{2} the adjacent internal vertex.
+Assume we know the following data: {ωn2,∂xφn​(v1),∂xφn​(v2)}.\{\omega_{n}^{2},\partial_{x}\varphi_{n}(v_{1}),\partial_{x}\varphi_{n}(v_{2})\}. Here ∂xφn​(v2)\partial_{x}\varphi_{n}(v_{2}) refers to an outward normal derivative at v2v_{2} along one of the edges incident to the other internal vertex.
+From this data we determine the following unknown quantities: the lengths of edges and the potential functions on each edge.
+
+
+
+
+1 Introduction
+
+v2v_{2}\quade1e_{1}v1v_{1}v3v_{3}e4e_{4}v4v_{4}e3e_{3}e2e_{2}
+Figure 1: A ring with two attached edges
+
+
+
+
+Our inverse problem is considered on a metric graph consisting of a ring with two edges attached to two different points of the ring, see Figure 1.
+This graph Ω={V,E}\Omega=\{V,E\} consists of four vertices,
+V={vi,i=1,…,4}V=\{v_{i},i=1,...,4\}, and four edges, E={ej,j=1,…,4}E=\{e_{j},j=1,...,4\}. We denote the boundary vertices {v1,v4}\{v_{1},v_{4}\} as Γ\Gamma.
+Denote the length of eje_{j} by ljl_{j} . We will often identify edge eje_{j} with the interval (0,lj)(0,l_{j}), with arclength parametrization xx.
+We denote by ϕj\phi_{j} the restriction of function ϕ\phi to the edge ej.e_{j}. Assume qjq_{j} is a bounded, continuous,
+real valued function for all jj.
+
+
+
+
+Let {(ωn2,φn):n≥1}\{(\omega_{n}^{2},\varphi^{n}):n\geq 1\} be the eigenvalues and normalized eigenfunctions
+of the Laplacian on Ω\Omega, with Dirichlet conditions at the boundary, and Kirchhoff-Neumann (KN) conditions at the interior vertices; thus φn\varphi^{n} solves the following eigenvalue problem:
+
+
+
+
+
+−d2​φnd​x2+q⁡(x)​φn=ωn2​φnon{Ω∖V},-\frac{d^{2}\varphi^{n}}{dx^{2}}+q(x)\varphi^{n}={\omega}_{n}^{2}\,\varphi^{n}\quad\rm{on}\ \ \{\Omega\setminus V\},
+
+(1.1)
+
+
+
+
+
+
+∑j∈J⁡(vi)∂φjn​(vi)=0,vi∈V∖Γ,φn|Γ=0,\sum_{j\in J(v_{i})}\partial\varphi^{n}_{j}(v_{i})=0,\ v_{i}\in V\setminus\Gamma,\ \varphi^{n}|_{\Gamma}=0,
+
+(1.2)
+
+
+
+
+
+
+φn​ continuous on ​Ω.\varphi^{n}\mbox{ continuous on }\Omega.
+
+(1.3)
+
+
+Here φjn\varphi^{n}_{j} is the restriction of φn\varphi^{n} to edge eje_{j}, and ∂φjn​(vi)\partial\varphi^{n}_{j}(v_{i}) denotes the derivative of φn\varphi^{n} at viv_{i} pointing away from viv_{i} along eje_{j}.
+
+
+
+Definition 1.1.
+
+
+
+The data for the inverse problem, i.e. the items we are assumed to know, are the spectral data
+
+
+
+
+
+{ωn2,∂φ1n(v1),∂φ3n(v2):n∈ℕ}.\{\omega_{n}^{2},\partial\varphi^{n}_{1}(v_{1}),\partial\varphi^{n}_{3}(v_{2}):n\in\mathbb{N}\}.
+
+
+
+
+
+
+
+The inverse problem is then to determine the unknown quantities: {(qj,lj):j=1,…,4}.\{(q_{j},l_{j}):j=1,...,4\}.
+
+
+
+Theorem 1.
+
+
+
+From the data above, one can recover the set {(lj,qj​(x));j=1,…,4}\{(l_{j},q_{j}(x));j=1,...,4\}.
+
+
+
+
+
+
+2 Literature review
+
+
+
+
+Inverse problems for differential equations on metric graphs attracted the attention of the mathematical and physical communities since the 1990s. (The book by Berkolaiko and Kuchment [1] contains an excellent list of references concerning direct and inverse spectral problem on metric graphs.)
+The first question to be asked when studying inverse problems is how to establish the uniqueness result, i.e. to characterize spectral, or scattering, or dynamical data ensuring a unique solution of the inverse problem. It was shown that inverse boundary spectral and scattering problems for differential equations on graphs with cycles do not, in general, have a unique solution [2, 4, 3, 5].
+The results on stable identification are known only for trees, and, almost exclusively for the case of boundary inputs (controls) and observations (inverse problem on trees with internal observations was studied in [6]).
+It was proved that inverse problem on a tree and is solvable if the actuators and sensors are placed at
+all or all but one of the boundary vertices.
+
+
+
+
+There are two groups of uniqueness results in this direction: for trees with a priori
+known topology and lengths of the edges [7, 8, 9] and for trees with unknown topology [10, 11, 12, 13].
+The most significant result of [10, 11]
+is developing a constructive and robust procedure for the recovery tree’s parameters, which became known as the leaf-peeling (LP) method.
+This method was extended to boundary inverse problems for various types of PDEs on trees
+in a series of our subsequent papers [14, 15, 16, 17, 18, 19].
+Our identification procedure is recursive and allows
+recalculating efficiently the inverse data from the
+original tree to the smaller trees, “pruning” leaves step by step up to the rooted
+edge. Because of its recursive nature, this procedure may serve as a basis for developing
+effective numerical algorithms, see, e.g. [20, 21] as examples of successful numerical realizations.
+
+
+
+
+The LP method is based on the powerful boundary control (BC) method in inverse theory, see [25, 26, 23, 22],
+which uses deep connections between controllability and identifiability of distributed parameter systems.
+The characteristic feature of the BC and LP methods is their locality. Specifically, for inverse problems on graphs, recovering the topology and other parameters of a subgraph by the LP method requires only the
+data related to that subgraph. This property gives the LP method an advantage over other methods and allows us to
+extend our
+approach to graphs with cycles. Solving control and inverse problems for differential equations on general graphs requires new developments of the BC and LP methods.
+In this paper we solve inverse spectral problem for a particular graph with cycle; however, the method we develop can be extended to general graphs, and we plan to do this in our subsequent work.
+
+
+
+
+Now we describe two results from the literature concerning inverse problems on the graph presented in Figure 1.
+V. Yurko (see [28] Sec. 3.1), considered the spectral problem
+(1.1)–(1.3) together with three other spectral problems which differs by the boundary conditions: 1)φ1n(v1)=0,∂φ4n(v4)=0, 2)∂φ1n(v1)=0,φ4n(v4)=0, 3)∂φ1n(v1)=0,∂φ4n(v4)=0.1)\;\varphi^{n}_{1}(v_{1})=0,\,\partial\varphi^{n}_{4}(v_{4})=0,\ 2)\;\partial\varphi^{n}_{1}(v_{1})=0,\,\varphi^{n}_{4}(v_{4})=0,\ 3)\;\partial\varphi^{n}_{1}(v_{1})=0,\,\partial\varphi^{n}_{4}(v_{4})=0.
+Assuming the lengths of all edges are known, he recovered the unknown potentials on all edges from the spectra of these four problems.
+
+
+
+
+P. Kurasov (see [27] Sec 23.3), considered the magnetic Schrödinger equation. As inverse data he took the Weyl matrix function (i.e. Dirichlet-to Neumann map computed on the graph boundary) known at two values of the magnetic flow. He assumed that spectra of the Dirichlet operators on the edges forming the cycle have no common points and proved the uniqueness of the inverse problem recovering the potential on the graph.
+
+
+
+
+The statement of our inverse problem and the method of its solution are quite different from these two works. We prove uniqueness for our problem, and our method does not require any conditions on the lengths of the sides. Furthermore, our constructive proof provides an algorithm to recover
+the lengths of the edges and the potential using the minimal possible data (observations).
+
+
+
+
+
+
+
+BONDARENKO ORIGINAL (author-saved source, independently read, not independently refetched):
+https://arxiv.org/html/2509.02104v1
+
+SEARCH Inverse Problem 2.1 .; offset 14845
+Inverse Problem 2.1 . Given the spectra Λ \Lambda , Λ k \Lambda_{k} ( k = 1 , m ¯ k=\overline{1,m} ) and the signs { σ n } 1 ∞ \{\sigma_{n}\}_{1}^{\infty} , find the potentials { q j } 0 m \{q_{j}\}_{0}^{m} . In this paper, we focus on the stability of recovering the potentials. Therefore, the edge lengths { T j } 0 m \{T_{j}\}_{0}^{m} and the parameter a a are assumed to be known and fixed. Anyway, the reconstruction of this kind of parameters from the spectral data can also be discussed (see, e.g., [ 18 ] ). The eigenvalues of the Sturm-Liouville problems on graphs can be found as the zeros of some entire functions, which are called characteristic functions. In particular, the spectra Λ \Lambda and Λ k \Lambda_{k} ( k = 1 , m ¯ k=\overline{1,m} ) coincide with the zeros of the characteristic functions Δ ⁡ ( λ ) \Delta(\lambda) and Δ k ​ ( λ ) \Delta_{k}(\lambda) ( k = 1 , m ¯ k=\overline{1,m} ), respectively, defined as follows (see [ 19 ] ): Δ ⁡ ( λ ) := ( d ⁡ ( λ ) − 2 ) ​ Δ Π ​ ( λ ) + a ​ h ​ ( λ ) ​ Δ K ​ ( λ ) , \displaystyle\Delta(\lambda):=(d(\lambda)-2)\Delta^{\Pi}(\lambda)+ah(\lambda)\Delta^{K}(\lambda), (2.3) Δ k ​ ( λ ) := ( d ⁡ ( λ ) − 2 ) ​ Δ k Π ​ ( λ ) + a ​ h ​ ( λ ) ​ Δ k K ​ ( λ ) , k = 1 , m ¯ , \displaystyle\Delta_{k}(\lambda):=(d(\lambda)-2)\Delta_{k}^{\Pi}(\lambda)+ah(\lambda)\Delta_{k}^{K}(\lambda),\quad k=\overline{1,m}, (2.4) where d ⁡ ( λ ) d(\lambda) is the so-called Hill-type discriminant related to the quasiperiodic problem (see [ 47 ] ): d ⁡ ( λ ) := a ​ C 0 ​ ( T 0 , λ ) + a − 1 ​ S 0 ′ ​ ( T 0 , λ ) d(\lambda):=aC_{0}(T_{0},\lambda)+a^{-1}S_{0}^{\prime}(T_{0},\lambda) (2.5) and Δ Π ​ ( λ ) := ∏ j = 1 m S j ​ ( T j , λ ) , Δ K ​ ( λ ) := ∑ r = 1 m S r ′ ​ ( T r , λ ) ​ ∏ j = 1 j ≠ r m S j ​ ( T j , λ ) , \displaystyle\Delta^{\Pi}(\lambda):=\prod_{j=1}^{m}S_{j}(T_{j},\lambda),\quad\Delta^{K}(\lambda):=\sum_{r=1}^{m}S_{r}^{\prime}(T_{r},\lambda)\prod_{\begin{subarray}{c}j=1\\ j\neq r\end{subarray}}^{m}S_{j}(T_{j},\lambda), (2.6) Δ k Π ​ ( λ ) := C k ​ ( T k , λ ) ​ ∏ j = 1 j ≠ k m S j ​ ( T j , λ ) , \displaystyle\Delta_{k}^{\Pi}(\lambda):=C_{k}(T_{k},\lambda)\prod_{\begin{subarray}{c}j=1\\ j\neq k\end{subarray}}^{m}S_{j}(T_{j},\lambda), (2.7) Δ k K ​ ( λ ) := C k ′ ​ ( T k , λ ) ​ ∏ j = 1 j ≠ k m S j ​ ( T j , λ ) + C k ​ ( T k , λ ) ​ ∑ r = 1 r ≠ k m S r ′ ​ ( T r , λ ) ​ ∏ j = 1 j ≠ r , j ≠ k m S j ​ ( T j , λ ) . \displaystyle\Delta_{k}^{K}(\lambda):=C_{k}^{\prime}(T_{k},\lambda)\prod_{\begin{subarray}{c}j=1\\ j\neq k\en
+
+SEARCH Theorem 2.3 .; offset 23306
+Theorem 2.3 . Let ℒ = ℒ ⁡ ( 𝐪 ) \mathcal{L}=\mathcal{L}(\mathbf{q}) be a boundary value problem of form ( 1.1 )–( 1.3 ) with 𝐪 ∈ L 2 , ℝ 0 ​ ( G ) \mathbf{q}\in L^{0}_{2,\mathbb{R}}(G) . Then, there exists ε > 0 \varepsilon>0 (depending on ℒ \mathcal{L} ) such that, for any 𝐪 ~ ∈ L 2 , ℝ 0 ​ ( G ) \tilde{\mathbf{q}}\in L_{2,\mathbb{R}}^{0}(G) satisfying the requirements σ n = σ ~ n \sigma_{n}=\tilde{\sigma}_{n} for all n ≥ 1 n\geq 1 and δ := ‖ ρ m + 1 ​ ( Δ − Δ ~ ) ​ ( ρ 2 ) ‖ L 2 ​ ( ℝ ) + ∑ k = 1 m ‖ ρ m ​ ( Δ k − Δ ~ k ) ​ ( ρ 2 ) ‖ L 2 ​ ( ℝ ) ≤ ε , \delta:=\bigl\|\rho^{m+1}(\Delta-\tilde{\Delta})(\rho^{2})\|_{L_{2}(\mathbb{R})}+\sum_{k=1}^{m}\bigl\|\rho^{m}(\Delta_{k}-\tilde{\Delta}_{k})(\rho^{2})\bigr\|_{L_{2}(\mathbb{R})}\leq\varepsilon, (2.16) the following estimates hold: ‖ q j − q ~ j ‖ L 2 ​ ( 0 , T j ) ≤ C ​ δ , j = 0 , m ¯ , \|q_{j}-\tilde{q}_{j}\|_{L_{2}(0,T_{j})}\leq C\delta,\quad j=\overline{0,m}, (2.17) where C C is a constant depending only on ℒ \mathcal{L} . According to Remark 3.7 below, for each fixed problem ℒ \mathcal{L} and every ε > 0 \varepsilon>0 , there exist infinitely many potential vectors 𝐪 ~ \tilde{\mathbf{q}} satisfying the requirements in Theorem 2.3 , so the estimates ( 2.17 ) hold for a non-empty set of potentials. The proof of Theorem 2.3 is based on the following constructive algorithm for solving Inverse Problem 2.2 : Algorithm 2.4 . Suppose that the characteristic functions Δ ⁡ ( λ ) \Delta(\lambda) , Δ k ​ ( λ ) \Delta_{k}(\lambda) ( k = 1 , m ¯ k=\overline{1,m} ), and the signs { σ n } n ≥ 1 \{\sigma_{n}\}_{n\geq 1} are given. We have to find the potentials { q j } 0 m \{q_{j}\}_{0}^{m} . 1. For each k = 1 , m ¯ k=\overline{1,m} , recover q k q_{k} from Δ ⁡ ( λ ) \Delta(\lambda) and Δ k ​ ( λ ) \Delta_{k}(\lambda) . 2. Using { q j } 1 m \{q_{j}\}_{1}^{m} , Δ ⁡ ( λ ) \Delta(\lambda) , and Δ 1 ​ ( λ ) \Delta_{1}(\lambda) , find the Hill-type discriminant d ⁡ ( λ ) d(\lambda) and the Dirichlet eigenvalues { λ n } 1 ∞ \{\lambda_{n}\}_{1}^{\infty} (i.e. the zeros of h ⁡ ( λ ) h(\lambda) ). 3. Solve the quasiperiodic problem on the loop: given d ⁡ ( λ ) d(\lambda) , { λ n } 1 ∞ \{\lambda_{n}\}_{1}^{\infty} , and { σ n } 1 ∞ \{\sigma_{n}\}_{1}^{\infty} , recover q 0 q_{0} . The basic strategy of Algorithm 2.4 coincides with [ 19 , Algorithm 2] . However, the implementation details of steps 1–2 of our algorithm are different, since we focus on proving the stability of the reconstruction. In particular, for the recovery of
+
+SEARCH Theorem 2.5 .; offset 26514
+Theorem 2.5 . Let Q > 0 Q>0 be fixed and a ∈ ℝ ∖ { 0 } a\in\mathbb{R}\setminus\{0\} . Then, for any 𝐪 \mathbf{q} and 𝐪 ~ \tilde{\mathbf{q}} in B Q B_{Q} , there holds ‖ q k − q ~ k ‖ L 2 ​ ( 0 , T k ) ≤ C ⁡ ( ‖ ρ m + 1 ​ ( Δ − Δ ~ ) ​ ( ρ 2 ) ‖ L 2 ​ ( ℝ ) + ‖ ρ m ​ ( Δ k − Δ ~ k ) ​ ( ρ 2 ) ‖ L 2 ​ ( ℝ ) ) \|q_{k}-\tilde{q}_{k}\|_{L_{2}(0,T_{k})}\leq C\left(\|\rho^{m+1}(\Delta-\tilde{\Delta})(\rho^{2})\|_{L_{2}(\mathbb{R})}+\|\rho^{m}(\Delta_{k}-\tilde{\Delta}_{k})(\rho^{2})\|_{L_{2}(\mathbb{R})}\right) (2.18) for k = 1 , m ¯ k=\overline{1,m} , where the constant C C depends only on Q Q . Note that the cases a = ± 1 a=\pm 1 correspond to the periodic and antiperiodic problems on the loop (see the boundary conditions ( 2.9 )). In Theorem 2.3 , we exclude these cases, since we rely on the quasiperiodic inverse spectral theory from [ 47 ] , which is specific for a ≠ ± 1 a\neq\pm 1 . However, a number of results of this paper, especially those concerning the boundary edges (in particular, Theorem 2.5 ), are also valid for a = ± 1 a=\pm 1 . 3 Preliminaries In this section, we provide auxiliary representations of the characteristic functions that participate in formulas ( 2.3 ) and ( 2.4 ). Furthermore, we establish the Lipschitz continuity of those functions with respect to the corresponding potentials and present other preliminaries. Proposition 3.1 ( [ 1 ] , proof of Lemma 1.3.2) . Under the condition q j ∈ L 2 , ℝ 0 ​ ( 0 , T j ) q_{j}\in L_{2,\mathbb{R}}^{0}(0,T_{j}) , the following relations hold: S j ​ ( T j , λ ) = sin ⁡ ρ ​ T j ρ + κ s , j ​ ( ρ ) ρ 2 , S j ′ ​ ( T j , λ ) = cos ⁡ ρ ​ T j + η s , j ​ ( ρ ) ρ , \displaystyle S_{j}(T_{j},\lambda)=\frac{\sin\rho T_{j}}{\rho}+\frac{\kappa_{s,j}(\rho)}{\rho^{2}},\quad S_{j}^{\prime}(T_{j},\lambda)=\cos\rho T_{j}+\frac{\eta_{s,j}(\rho)}{\rho}, (3.1) C j ​ ( T j , λ ) = cos ⁡ ρ ​ T j + κ c , j ​ ( ρ ) ρ , C j ′ ​ ( T j , λ ) = − ρ ​ sin ⁡ ρ ​ T j + η c , j ​ ( ρ ) , \displaystyle C_{j}(T_{j},\lambda)=\cos\rho T_{j}+\frac{\kappa_{c,j}(\rho)}{\rho},\quad C_{j}^{\prime}(T_{j},\lambda)=-\rho\sin\rho T_{j}+\eta_{c,j}(\rho), where κ s , j \kappa_{s,j} , η s , j \eta_{s,j} , κ c , j \kappa_{c,j} , and η c , j \eta_{c,j} are functions of P ​ W ​ ( T j ) PW(T_{j}) , j = 0 , m ¯ j=\overline{0,m} . In particular, the relations ( 3.1 ) imply the following standard asymptotics as | ρ | → ∞ |\rho|\to\infty (see, e.g., [ 3 , Section 1.1] ): S j ​ ( x , λ ) = sin ⁡ ρ ​ x ρ + O ⁡ ( | ρ | − 2 ​ exp ⁡ ( | Im ​ ρ | ​ x ) ) , \di
+
+SEARCH 7 Uniform stability; offset 393
+7 Uniform stability of the inverse problem References License: arXiv.org perpetual non-exclusive license arXiv:2509.02104v1 [math.SP] 02 Sep 2025 Stability of the inverse Sturm-Liouville problem on a graph with a cycle Natalia P. Bondarenko Abstract. In this paper, the Sturm-Liouville operators on a graph with a cycle are considered. We study the inverse spectral problem, which consists in the recovery of the potentials from several spectra and a sequence of signs related to the quasiperiodic problem on the loop. The local stability of this inverse problem on the whole graph is proved. In addition, we investigate its uniform stability. Keywords: inverse Sturm-Liouville problem; quantum graph; stability. AMS Mathematics Subject Classification (2020): 34A55 34B09 34B45 34L40 1 Introduction Consider the graph G G with a cycle presented in Figure 1 . The graph G G consists of the vertices { v j } 0 m \{v_{j}\}_{0}^{m} and the edges { e j } 0 m \{e_{j}\}_{0}^{m} ( m ≥ 1 m\geq 1 ). Each edge e j e_{j} has length T j > 0 T_{j}>0 and joins the vertices v j v_{j} and v 0 v_{0} (i.e. e 0 e_{0} is a loop). Thus { v j } 1 m \{v_{j}\}_{1}^{m} are boundary vertices and v 0 v_{0} is the internal vertex. We consider each edge e j e_{j} as a segment parameterized by x j ∈ [ 0 , T j ] x_{j}\in[0,T_{j}] . The value x j = 0 x_{j}=0 corresponds to the vertex v j v_{j} and x j = T j x_{j}=T_{j} , to v 0 v_{0} . v 0 v_{0} v 1 v_{1} v 2 v_{2} v m v_{m} e 1 e_{1} e 2 e_{2} e m e_{m} e 0 e_{0} Figure 1: Graph G G Consider the following system of the Sturm-Liouville equations on the graph G G : − y j ′′ ​ ( x j ) + q j ​ ( x j ) ​ y j ​ ( x j ) = λ ​ y j ​ ( x j ) , x j ∈ ( 0 , T j ) , j = 0 , m ¯ , -y_{j}^{\prime\prime}(x_{j})+q_{j}(x_{j})y_{j}(x_{j})=\lambda y_{j}(x_{j}),\quad x_{j}\in(0,T_{j}),\quad j=\overline{0,m}, (1.1) with the boundary conditions y j ​ ( 0 ) = 0 , j = 1 , m ¯ , y_{j}(0)=0,\quad j=\overline{1,m}, (1.2) and the matching conditions { y 0 ( 0 ) = a y 0 ( T 0 ) = y j ( T j ) , j = 1 , m ¯ , y 0 ′ ​ ( 0 ) = a − 1 ​ y 0 ′ ​ ( T 0 ) + ∑ j = 1 m y j ′ ​ ( T j ) , \begin{cases}y_{0}(0)=ay_{0}(T_{0})=y_{j}(T_{j}),\quad j=\overline{1,m},\\ y_{0}^{\prime}(0)=a^{-1}y_{0}^{\prime}(T_{0})+\sum\limits_{j=1}^{m}y_{j}^{\prime}(T_{j}),\end{cases} (1.3) where the so-called potentials q j q_{j} belong to the corresponding classes L 2 , ℝ ​ ( 0 , T j ) L_{2,\mathbb{R}}(0,T_{j}) ( j = 0 , m ¯ j=\overline{0,m} ) of real-valued square-integrable functions, λ \lambda is the spectral p
+
+Closing section 7, including condition (7.2):
+ = ∫ γ O ⁡ ( ρ − 1 ) ​ M ^ ​ ( ρ 2 ) ​ 𝑑 ρ , \hat{q}(x)=I_{1}(x)+I_{2}(x),\quad I_{1}(x):=\frac{1}{\pi i}\int_{\gamma}\sin 2\rho x\hat{M}(\rho^{2})\,d\rho,\quad I_{2}(x)=\int_{\gamma}O(\rho^{-1})\hat{M}(\rho^{2})\,d\rho, where O ⁡ ( ρ − 1 ) O(\rho^{-1}) is actually a continuous function of x ∈ [ 0 , T ] x\in[0,T] . Clearly, I 1 ​ ( x ) I_{1}(x) is the Fourier transform of the function M ^ ​ ( ρ 2 ) \hat{M}(\rho^{2}) satisfying ( 4.17 ). Hence I 1 ∈ L 2 ​ ( 0 , T ) , ‖ I 1 ‖ L 2 ​ ( 0 , T ) ≤ C ​ δ k . I_{1}\in L_{2}(0,T),\quad\|I_{1}\|_{L_{2}(0,T)}\leq C\delta_{k}. In view of ( 4.17 ), the integral I 2 ​ ( x ) I_{2}(x) converges absolutely and uniformly on [ 0 , T ] [0,T] , so I 2 ∈ C ⁡ [ 0 , T ] , | I 2 ​ ( x ) | ≤ C ​ δ k , x ∈ [ 0 , T ] . I_{2}\in C[0,T],\quad|I_{2}(x)|\leq C\delta_{k},\quad x\in[0,T]. This together with ( 4.12 ) imply ( 2.18 ). ∎ Analogously to the proofs of Lemmas 5.4 and 5.5 , we can show the uniform stability of Auxiliary Problem 5.4 in the ball B Q B_{Q} . However, there arise difficulties with the uniform stability of Inverse Problem 6.1 . In [ 47 ] , the author has obtained the uniform stability of the quasiperiodic inverse problem under the conditions ( − 1 ) n ​ sign ⁡ a ⋅ d ⁡ ( λ n ) ​ { ≥ 2 + ε if ​ σ n ≠ 0 , = 2 if ​ σ n = 0 , n ≥ 1 , (-1)^{n}\sign a\cdot d(\lambda_{n})\begin{cases}\geq 2+\varepsilon&\text{if}\>\sigma_{n}\neq 0,\\ =2&\text{if}\>\sigma_{n}=0,\end{cases}\quad n\geq 1, (7.2) which are not guaranteed in the ball ‖ q 0 ‖ L 2 ​ ( 0 , 1 ) ≤ Q \|q_{0}\|_{L_{2}(0,1)}\leq Q . Furthermore, the author has not found any conditions in terms of the spectral data of the problem ( 1.1 )–( 1.3 ) on the graph that make it possible to achieve ( 7.2 ) for the spectral data of the corresponding quasiperiodic problem. Thus, the question of the uniform stability for reconstruction of the potential q 0 q_{0} on the loop remains open. Funding. This work was supported by Grant 24-71-10003 of the Russian Science Foundation, https://rscf.ru/en/project/24-71-10003/. References [1] Marchenko, V.A.

@@ -1,0 +1,58 @@
+**Proposition 78.5 (Discarded exponential ages).** Independently
+choose $T$ with density $k^2e^{-k^2T}$, perform the original binary
+heat measurement and discard $T$. The ordinary bit probability is
+
+$$
+z_n(k)=k^2\int_0^\infty e^{-k^2t}y_n(t)\,dt
+=\frac1f\operatorname{tr}S^*[k^2(H_U+k^2)^{-1}]S\in[0,1].
+\tag{78.10}
+$$
+
+For a pair with leading coefficient $d(a)$ and length $L(a)$ in
+§77, set $e(a)=d(a)\sqrt\pi L(a)^4/16$. With $m,f$ fixed,
+
+$$
+z_n-z_{n'}\sim e(a)k^{-3}e^{-L(a)k},\quad
+1-z_n\sim640/k^2,\quad
+\min_{n\ne n'}|z_n-z_{n'}|\sim E_*k^{-3}e^{-L_*k},\quad
+E_*=D_*\sqrt\pi L_*^4/16.
+\tag{78.11}
+$$
+
+At fixed $k$, independent discarded-age bits have sharp classification,
+and resolving-DN, shot order $\Theta_\alpha(k^4e^{2L_*k})$ as
+$k\to\infty$ (with the same fixed finite model and accuracy).
+
+*Proof.* The resolvent effect in brackets is a positive contraction.
+For $J_\phi(k)=\int_0^w\phi(u)e^{-ku}\,du$ and the endpoint convolution
+$B_w(L,t)$ of §77, the scalar heat-resolvent identity gives exactly
+
+$$
+k^2\int_0^\infty e^{-k^2t}B_w(L,t)\,dt
+=\frac{k}{2}J_\phi(k)^2e^{-kL}
+\sim\frac{15}{w^3}k^{-3}e^{-kL},\qquad
+J_\phi(k)\sim\sqrt{30}w^{-3/2}k^{-2}.
+$$
+
+Insert the three complete shortest-route terms of (77.8).
+Their leading coefficients are
+$e(a)=-15q_rC_r/(fw^3)$ when $C_r\ne0$, and
+$e(a)=30q_rA_r/(fw^3)$ when $C_r=0$, in (77.6)'s notation.
+The remaining small-time bound is a constant times
+$t^{-1/2}e^{-(L+w)^2/(4t)}$; its transformed contribution is
+$O(ke^{-(L+w)k})$. Beyond any fixed small time, bounded probability
+differences contribute $O(e^{-c'k^2})$, as do the tails of the
+finitely selected terms. Thus no infinite heat Taylor expansion
+or signed-tail cancellation is assumed. Substitution $u=k^2t$,
+$1-y_n(t)\leq640t$ and dominated convergence give the second
+asymptotic. Finiteness gives the minimum in (78.11).
+Bernstein with variance $\sim640/k^2$ proves the upper order;
+for the attaining pair the Bernoulli KL is
+$\sim e(a)^2k^{-4}e^{-2L_*k}/(2\cdot640)$, giving the lower order
+by binary data processing. $\square$
+
+This is a distinct experiment. Its lower bound does not cover
+retained ages, adaptive frequencies, other preparations or
+unrestricted age choices. The bounded-age lower bound (78.9)
+is not applied to exponentially distributed ages.
+

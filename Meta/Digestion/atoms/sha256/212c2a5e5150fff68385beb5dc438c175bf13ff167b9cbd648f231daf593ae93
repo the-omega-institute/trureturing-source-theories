@@ -1,0 +1,38 @@
+**Proposition 78.9 (Exact whole-cable invisible eigenspace).** For
+every integer $\ell\geq1$, the eigenspace of the original $H_U$
+at $\lambda=(\ell\pi)^2$ consisting of eigenfunctions vanishing
+on the entire observed cable has dimension exactly
+
+$$
+\begin{cases}(D-1)f+n_0,&\ell\text{ even},\\(D-1)f,&\ell\text{ odd}.
+\end{cases}
+\tag{78.22}
+$$
+
+*Proof.* Zero on $e$ gives zero at its endpoints. At this spectral
+value, every edge solution satisfies
+$u(v)=(-1)^\ell T_eu(u)$. Connectedness therefore forces all
+vertex values to zero. The remaining edges have sine amplitudes
+$\sin(\ell\pi x)a_e$ in parallel frames; Kirchhoff equations
+are exactly the incidence kernel whose edge column is $+I$ at
+$u$ and $-(-1)^\ell T_e$ at $v$. Conversely every kernel vector
+extends by zero on $e$ to such an eigenfunction, so none are missed.
+The complement has $4D$ edges and $3D+1$ vertices. The left
+nullspace consists of parallel sections for $(-1)^\ell T_e$.
+For even $\ell$, surviving original diamonds force $Uh=h$;
+all tag and return constraints are compatible, so this space has
+dimension $n_0$. Surviving diamonds exist since $d\geq3$.
+For odd $\ell$, the identity-transport baseline major chain and
+return form an odd cycle of length $2D+1$, with twisted transport
+$-I$, forcing zero. Subtracting the incidence rank from $4Df$
+gives (78.22). $\square$
+
+These directions are orthogonal to every preparation supported on
+$e$, with zero total normal derivative at both complement boundary
+vertices, and hence no boundary spectral residue from these
+directions. A visible direction at the same eigenvalue can still
+produce a pole. This is not nonuniqueness of $n$ inside the prior:
+known geometry and Theorem 78.3 infer the model's hidden dimensions.
+It does obstruct claiming arbitrary individual interior spectral
+data from the cable observation.
+
