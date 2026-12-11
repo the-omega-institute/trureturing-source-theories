@@ -1,0 +1,80 @@
+**Theorem 113.1 (The full physical floor, uniformly in segmentation).**
+Let $\mathcal S=(\ell_1,\ldots,\ell_B)$ be any deterministic supply
+of positive integer lengths with sum $T\ge1$. Put
+$\zeta_T=(B/T)\log9$. For every $s\ge0$,
+$$
+\begin{aligned}
+-\frac1T\log\mathcal F_{{\rm lift},\mathcal S}(e^{-sT})
+ &=\zeta_T+E_{\rm pair}+J(s-\zeta_T)
+       +O_a\!\left(\frac{\log(T+1)}T\right),\\
+J(u)&=\min_{0\le x\le1}\{2I_c(x)+2(u-I_p(x))_+\}.
+\end{aligned}
+\tag{113.2}
+$$
+The error constant depends only on the fixed parameter $a$, uniformly
+over $1\le B\le T$, every arrangement of the block lengths and every
+$s\ge0$. Consequently, for any specified sequence with
+$B(T)/T\to\beta\in[0,1]$, putting $\zeta=\beta\log9$ gives the exact limit
+$$
+\lim_{T\to\infty}-\frac1T\log
+ \mathcal F_{{\rm lift},\mathcal S_T}(e^{-sT})
+ =\zeta+E_{\rm pair}+J(s-\zeta),\qquad s\ge0.
+\tag{113.3}
+$$
+Formula (113.2) also applies when $B(T)/T$ has no limit.
+
+Proof. The physical syntheses (112.20) have eigenvalues $r_BP_T(m)$
+on both sides and actual source $r_BR_T(m)$, with $r_B=9^{-B}$.
+Each of the $9^B$ endpoint sectors has the same mass. Thus their sum is
+exactly
+$$
+\mathcal F_{{\rm lift},\mathcal S}(q)
+ =r_B\sum_{m=-T}^TR_T(m)^2
+       \left(\frac q{2r_BP_T(m)+q}\right)^2.
+\tag{113.4}
+$$
+This rederives (112.22), including its prefactor. A length-one block
+still has nine masses $1/9$ by (112.19); hence this argument includes
+singletons and $B=T$ and uses the true blocks without seam resampling.
+
+For clarity, the type estimate (112.8) is uniform on the entire grid:
+$$
+\log P_{q,T}(m)=-TI_q(m/T)+O_q(\log(T+1)),\qquad |m|\le T.
+\tag{113.5}
+$$
+Indeed the step probabilities are $(q/2,q/2,1-q)$, all positive.
+Each feasible type has mass between $(T+1)^{-3}e^{-TD}$ and
+$e^{-TD}$, with at most $(T+1)^3$ types. Tilting, including the two
+endpoint limits, identifies the constrained continuous minimum with
+$I_q(m/T)$. For $m\ge0$ round $Tr_-$ down and set
+$n_+=n_-+m$, $n_0=T-2n_--m$; exchange the signs for $m<0$.
+The result is feasible and changes every count by at most two.
+The modulus of $v\log v$ on $[0,1]$, and the finite logarithms of the
+fixed step probabilities, change $TD$ by $O_q(\log(T+1))$ uniformly,
+even if a minimizing coordinate vanishes. This proves both bounds.
+
+For $q=e^{-sT}$ set $h=\log(2r_BP_T(m)/q)$. The elementary estimate
+$0\le\log(1+e^h)-h_+\le\log2$, together with the 1-Lipschitz map
+$v\mapsto v_+$, yields
+$$
+\log\left(\frac q{2r_BP_T(m)+q}\right)^2
+ =-2T(s-\zeta_T-I_p(m/T))_++O_p(\log(T+1)).
+\tag{113.6}
+$$
+The error is independent of $B,m,s$. Also
+$\log R_T(m)^2=-T(E_{\rm pair}+2I_c(m/T))+O_a(\log(T+1))$.
+For positive terms, the sum differs from its largest term by a factor
+between one and $2T+1$. Applying this to (113.4) gives (113.2) first
+with the minimum over the integer grid. The same entropy modulus gives
+$|I_q(x)-I_q(y)|=O_q(\delta\log(e/\delta))$ for $|x-y|\le\delta$:
+to increase the mean, move mass from $-1$ or $0$ to $+1$ until the
+required change is reached, and reverse the direction to decrease it.
+At most $\delta$ mass moves, since each move changes its step by at
+least one. Apply this to a minimizing distribution in each direction
+and use the entropy modulus. Thus rounding $x$
+to the grid changes the objective by $O_a(\log(T+1)/T)$, uniformly in
+$u=s-\zeta_T$. Symmetry permits $0\le x\le1$.
+Finally $J$ is 2-Lipschitz in $u$, since every function minimized in
+(113.2) is. This proves (113.3) for every $B/T$ limit, including both
+endpoints, without assuming a rate of convergence for $B/T$. $\square$
+

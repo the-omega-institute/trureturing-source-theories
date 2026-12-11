@@ -1,0 +1,47 @@
+Exact floor exponent at positive density of true block boundaries
+
+Use the physical MPS of proof.txt and its exact floor (27). Take any
+supplies with B(T)/T -> beta in [0,1], and write zeta=beta log 9.
+For any fixed s>0 the full physical floor has exact exponent
+  lim -T^(-1) log F_lift,S(exp(-sT))
+    = zeta + E_pair
+      + min_{0<=x<=1} {2 I_c(x)+2(s-zeta-I_p(x))_+}.
+Here p,c,F and both rate functions are precisely those in proof.txt,
+with c=p/F>p. This holds for dense as well as sparse segmentation
+because only the true factor 9^(-B) enters the exact floor. The actual
+collective risk still has E_coll for every segmentation.
+
+Proof. From the all-harmonic method-of-types estimate (12),
+R_T(m)^2=exp[-T(E_pair+2 I_c(m/T))+O(log(T+1))] and
+P_T(m)=exp[-T I_p(m/T)+O(log(T+1))], uniformly over the full integer
+grid. In (27) the squared filter weight then has exponent
+2(s-zeta-I_p(m/T))_+, uniformly up to o(T) in its logarithm.
+This follows because a sum of two positive terms differs from
+their maximum by a factor at most two, with the constant factor
+in front of the physical mass contributing only O(1). The
+prefactor 9^(-B) gives zeta. Summing 2T+1 nonnegative terms
+reduces the exponent to the grid minimum up to o(1); continuity
+of the rate functions and symmetry give the stated minimum.
+
+For s<=zeta the minimum is zero. For s>zeta put u=s-zeta. If
+0<u<I_p(1), define x_u as the unique solution I_p(x_u)=u;
+the minimum is 2 I_c(x_u). In fact I_c(x) is increasing for
+x>0, and I_c(x)-I_p(x) is strictly decreasing there. To see the
+latter, for each positive tilt t the tilted three-symbol mean
+q sinh(t)/(1-q+q cosh(t)) is strictly increasing in q, so its
+inverse for c is smaller than that for p. These inverses are the
+derivatives of I_c,I_p in the interior. Hence the objective is
+decreasing up to x_u on its active-filter branch and increasing
+after it. At u>=I_p(1) the same argument gives the endpoint
+minimum 2 I_c(1)+2(u-I_p(1)). Both formulas agree at equality.
+
+Whenever zeta<s<zeta+I_p(1), strict failure of the proposed
+rate E_pair+s is equivalent to I_p(x_u)>2 I_c(x_u).
+For F<1/2 this holds throughout a positive neighborhood above
+zeta, since I_q''(0)=1/q and c>2p. Thus, whenever zeta<E_pair,
+a suitably chosen s in the requested interval can detect the
+same source-induced failure with positively dense segmentation.
+For F>=1/2 the maximization in proof.txt shows
+I_p(x)-2 I_c(x)<=0 everywhere. The endpoint formula also then
+gives an exponent at least E_pair+s. These statements concern
+the new physical family constructed in proof.txt.

@@ -1,0 +1,88 @@
+Independent mathematical audit of the supplied dense segmentation floor
+
+Result: the proposed exponent and its endpoint branch are correct for the
+full, pre-additional-parity floor of the new physical family in §112.
+The proof-bearing §113 additionally establishes a finite-T error uniform
+over every true physical segmentation and s>=0, so no B/T convergence
+assumption is needed for the finite-T formula.
+
+Native source boundary
+Read Theory at b348fc5a886751be32e7018f08864d5f4179fc18, delivered
+PR #1193. The four native retained proof atoms 112.2, 112.3, 112.6,
+112.7 were read directly with git show at this exact commit. Each raw
+SHA-256 matches its CAS ID and its exact manuscript byte occurrence.
+Their native context histories contain the pinned manuscript revision.
+The compact source-pin-audit.json records those identities.
+The native retained replay/mps-positive-real-112/proof.txt at the same
+pin is byte-identical to ../mps/proof.txt (SHA-256 a585fee6af07f761e191d66745e1c2b77db6e1df013ab6d955961b66f5ca99e0).
+Its exact equation (27) was directly checked against published (112.22).
+
+Physical normalization
+The note's (27) is the published (112.22). Equation (112.20) gives
+A=C=diag(r_B P_T(m)), D=diag(r_B R_T(m)), r_B=9^(-B).
+There are 9^B orthogonal endpoint sectors; each contributes r_B^2 R^2
+times the filter, so the complete sum has the prefactor r_B, precisely
+as supplied. No endpoint normalization or polynomial rank substitute
+is used. Each stationary block, including length one, has nine masses
+1/9. Thus every 1<=B<=T and every arrangement of positive lengths is
+covered. The shared angle is not independently resampled per block.
+
+Large deviations and limits
+P_{q,T} is a full-support three-symbol probability law, not a two-symbol
+law with parity holes. The constrained entropy minimum is I_q including
+x=+-1. Feasible lattice rounding changes counts by at most two; the
+entropy modulus gives O_q(log(T+1)) in the logarithm uniformly over ALL
+integer charges, including endpoints. Apply q=p,c and R=F^T P_c.
+The map positive-part is 1-Lipschitz, and log(1+exp(h)) differs from
+h_+ by at most log2; thus the filter error is uniform in B,m,s.
+The positive sum loses at most log(2T+1). A direct mass-transport
+argument gives the rate-function entropy modulus at both endpoints,
+and hence the grid-to-continuum error uniformly in the filter parameter.
+The result is O_a(log(T+1)/T) uniformly in 1<=B<=T and s>=0.
+For B/T->beta in [0,1], use J's 2-Lipschitz continuity; the error also
+includes the actual convergence of B/T, for which no rate is assumed.
+Sparse B=o(T), positive density, B=T, singleton mixtures, oscillating
+block arrangements, and sequences lacking a B/T limit are addressed.
+For the last case the finite-T formula holds; no unjustified limiting
+exponent is asserted.
+
+Minimization and endpoints
+For t>0, partial_q mu_q(t)=sinh(t)/(1-q+q cosh(t))^2>0.
+Since c>p, I_c'(x)<I_p'(x) for 0<x<1. This is the required monotonicity
+of I_c-I_p (different from the separate derivative of I_p-2I_c).
+The active objective decreases to x_u and the inactive one increases.
+For u<=0 the minimum is zero; for 0<u<log200 it is 2I_c(x_u);
+for u>=log200 the endpoint is the minimizer. I_q(1)=log(2/q)
+makes the endpoint exponent exactly 2s-zeta. Both junctions agree.
+This includes u=0 and u=log200, without an interior-tilt assumption.
+There is no strict failure when s<=zeta; for u>=log200 the exact
+failure criterion is u<E_pair, directly from that endpoint exponent.
+
+Failure and original scope
+Interior strict failure of rate E_pair+s is exactly I_p(x_u)>2I_c(x_u).
+I_q''(0)=1/q gives coefficient (1-2F)/(2p); F<1/2 therefore supplies
+a nonempty interval just above zeta. If zeta<E_pair one may choose
+s<E_pair. F>=1/2 uses the full maximization already proved in §112.3,
+not merely a quadratic expansion, to exclude failure at every scale,
+including endpoints. The exact common-ancilla identity preserves the
+collective risk for every physical segmentation.
+The supplied phrase 'requested interval' is made precise as the NEW
+family's 0<s<E_pair. It does not change the original g or assert the
+original interval's target. Original M(W,delta), masks, deletions,
+signed source, priors and W5 remain distinct and unresolved.
+Additional global parity changes sector masses; dense parity-floor
+claims do not follow from (112.22) and are explicitly excluded.
+
+Checks and attribution
+checks.py uses only the Python standard library. It reads the native
+retained source/CAS directly, verifies exact rational coefficients by
+both recurrence and multinomial sums, R=F^T P_c, all true compositions
+through T=8 at four rational parameters, stationary physical masses,
+full endpoint-sector summation, and the filter max/sum inequality.
+It additionally compares closed minima and full T=512 log-sums;
+these finite numerical diagnostics do not establish the asymptotic
+theorem. The supplied note is retained verbatim with its SHA-256.
+The §112 author and prior publication are credited; this audit adds
+the uniform finite-T formulation and endpoint simplification.
+No new Pro/sshx consensus, literature priority, Lean/kernel verification,
+formalized coverage or original-anchor solution is claimed.

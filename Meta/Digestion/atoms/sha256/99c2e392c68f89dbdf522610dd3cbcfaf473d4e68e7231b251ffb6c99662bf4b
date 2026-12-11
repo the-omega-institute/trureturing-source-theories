@@ -1,0 +1,23 @@
+### 113.1. Provenance and the original experiment
+
+The supplied [dense-segmentation-floor.txt](../../../replay/mps-dense-floor-113/dense-segmentation-floor.txt)
+provided the variational exponent and branch argument. This append
+audits that argument against the retained native statements and proofs
+of §112 at the fixed commit above, supplies the uniform finite-$T$
+form (113.2), and makes the endpoint simplification explicit. The
+[compact replay](../../../replay/mps-dense-floor-113/checks.py) checks
+exact coefficient and physical-mass identities and finite exponent
+comparisons; it does not replace the uniform analytic proof.
+
+These are statements about the new physical dimension-45 family of
+§112, with independent Haar priors on the two full circles. Formula
+(113.4) is the floor before the additional parity measurement of
+Proposition 112.8; its nonuniform parity-sector masses are not replaced
+by $9^{-B}$. No dense parity-floor formula is inferred here. The
+original three-state $M(W,\delta)$ with $r=1/75$, original masks,
+central and four extreme deletions, signed source, $g$ and priors
+remain distinct. Neither original W5 nor its positive-small-$s$ floor
+target is settled. The interval $0<s<E_{\rm pair}$ in Corollary 113.3
+refers to this new family's pair rate. No Lean, frozen coverage or
+external literature-priority claim is made.
+

@@ -1,0 +1,17 @@
+{
+  "fixed_pin": "b348fc5a886751be32e7018f08864d5f4179fc18",
+  "antecedent_pr": 1193,
+  "publication_base": "c31ce5b43273c0c179c4e7e76a9ab6b8af5dbe38",
+  "supplied_note_sha256": "c8a401677eefd9ac8b534c52656d068417bd1fedb1caa9b9f21f74d5251543da",
+  "append_sha256": "5c944e66ed5a8534c2c4d043e03373846d7450992b7fbcdc9fc7cc349b296c63",
+  "attribution": "Supplied author continuation builds on \u00a7112. Publication audit adds a uniform finite-T theorem and the simplified endpoint, with independent compact checks.",
+  "run": "python3 -B replay/mps-dense-floor-113/checks.py from the repository root; Python 3 standard library only, assertions enabled",
+  "original_scope": "New dimension-45 family, pre-additional-parity full floor; original three-state W5 and original positive-small-s floor remain open.",
+  "files": {
+    "dense-segmentation-floor.txt": "c8a401677eefd9ac8b534c52656d068417bd1fedb1caa9b9f21f74d5251543da",
+    "checks.py": "5e66fc73959de741065c35a5a365329006f4697bc06d5f3e0f5a201aeb87444a",
+    "checks-output.json": "ac467a58854301700277b9e02e01c11a144e994291ef05f93421cb97a71b5bd1",
+    "audit.txt": "6f644601fdf2df4f38905f75acb0ef8a81334e2cf8b12c3e8cec18e8c0280685",
+    "source-pin-audit.json": "6510e29dad8d321e8454cc3f3ba47c2467dc00cc1bc31bc2a6c1559ef32ad06e"
+  }
+}

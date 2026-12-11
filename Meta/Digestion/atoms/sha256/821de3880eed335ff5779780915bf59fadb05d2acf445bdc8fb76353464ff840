@@ -1,0 +1,21 @@
+## 113. The exact physical floor at every segmentation density
+
+This append evaluates the full floor (112.22) of the positive real
+bond-three family in §112. Its fixed antecedent is Theory PR
+[1193](https://github.com/the-omega-institute/trureturing-source-theories/pull/1193),
+commit `b348fc5a886751be32e7018f08864d5f4179fc18`.
+The supplied continuation note calls the same identity (27).
+All endpoint sectors and all charges are retained, with their actual
+physical masses. There is one shared angle over the entire supply.
+
+Use $p=1/100$, $1/25<a<99/100$, $F=a+p$, $c=p/F$ and
+$E_{\rm pair}=-2\log F$ from §112. Thus $0<p<c<1$. Write
+$P_{q,T}(m)=[z^m](1-q+(q/2)(z+z^{-1}))^T$ and
+$$
+M_q(t)=1-q+q\cosh t,\qquad
+I_q(x)=\sup_{t\in\mathbb R}\{xt-\log M_q(t)\},\qquad |x|\le1.
+\tag{113.1}
+$$
+In particular $P_T=P_{p,T}$, $R_T=F^TP_{c,T}$,
+$I_q(0)=0$ and $I_q(\pm1)=\log(2/q)$. All logarithms are natural.
+

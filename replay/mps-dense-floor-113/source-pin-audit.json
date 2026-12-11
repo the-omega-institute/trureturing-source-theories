@@ -1,0 +1,42 @@
+{
+  "pin": "b348fc5a886751be32e7018f08864d5f4179fc18",
+  "pr": 1193,
+  "source": "stationary-edge-mps-segmented-measurements-continuation-ii",
+  "manuscript": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+  "manuscript_sha256": "d262e3e2c5a007ee6bb5edbe3cb1311e5551b9f6da8815ea8b33ddd07065cbb2",
+  "section112_sha256": "d651042747a5f1c3d151799c0fe2e95fa12fc063f1c045c2d6005245fb0bcf42",
+  "claims": {
+    "112.2": {
+      "atom": "ebc9046250abfad928f2bdd9b7569bcc19a853d550c74ed895d9077405038e15",
+      "start_byte": 210701,
+      "end_byte": 213228,
+      "raw_and_occurrence_exact": true
+    },
+    "112.3": {
+      "atom": "b96f279d1c980866a59a1bdc8c77e9a210d94c30e6c9dd9e7a21b68cd14c706f",
+      "start_byte": 213278,
+      "end_byte": 215667,
+      "raw_and_occurrence_exact": true
+    },
+    "112.6": {
+      "atom": "2342504772b4b9a2026b3230a9443501a99b2ceb73bda22dc0fe8038c55ec28a",
+      "start_byte": 218614,
+      "end_byte": 222632,
+      "raw_and_occurrence_exact": true
+    },
+    "112.7": {
+      "atom": "c63ddd4dd32f0da293aff3a9cfe07341cb0e4ee1c6040c0a77bb4719287209ef",
+      "start_byte": 222701,
+      "end_byte": 224122,
+      "raw_and_occurrence_exact": true
+    }
+  },
+  "manuscript_bytes": 228613,
+  "section112_start_byte": 205905,
+  "native_retained_author_proof": {
+    "path": "replay/mps-positive-real-112/proof.txt",
+    "sha256": "a585fee6af07f761e191d66745e1c2b77db6e1df013ab6d955961b66f5ca99e0",
+    "matches_supplied_proof_txt": true,
+    "equation27_matches_published112_22": true
+  }
+}

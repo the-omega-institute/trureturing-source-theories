@@ -3513,3 +3513,189 @@ is invoked. The original $M(W,\delta)$ W5 source-band estimate and
 positive-small-$s$ floor target remain unsettled.
 
 ## 追加锚（本行以下为增补区）
+
+## 113. The exact physical floor at every segmentation density
+
+This append evaluates the full floor (112.22) of the positive real
+bond-three family in §112. Its fixed antecedent is Theory PR
+[1193](https://github.com/the-omega-institute/trureturing-source-theories/pull/1193),
+commit `b348fc5a886751be32e7018f08864d5f4179fc18`.
+The supplied continuation note calls the same identity (27).
+All endpoint sectors and all charges are retained, with their actual
+physical masses. There is one shared angle over the entire supply.
+
+Use $p=1/100$, $1/25<a<99/100$, $F=a+p$, $c=p/F$ and
+$E_{\rm pair}=-2\log F$ from §112. Thus $0<p<c<1$. Write
+$P_{q,T}(m)=[z^m](1-q+(q/2)(z+z^{-1}))^T$ and
+$$
+M_q(t)=1-q+q\cosh t,\qquad
+I_q(x)=\sup_{t\in\mathbb R}\{xt-\log M_q(t)\},\qquad |x|\le1.
+\tag{113.1}
+$$
+In particular $P_T=P_{p,T}$, $R_T=F^TP_{c,T}$,
+$I_q(0)=0$ and $I_q(\pm1)=\log(2/q)$. All logarithms are natural.
+
+**Theorem 113.1 (The full physical floor, uniformly in segmentation).**
+Let $\mathcal S=(\ell_1,\ldots,\ell_B)$ be any deterministic supply
+of positive integer lengths with sum $T\ge1$. Put
+$\zeta_T=(B/T)\log9$. For every $s\ge0$,
+$$
+\begin{aligned}
+-\frac1T\log\mathcal F_{{\rm lift},\mathcal S}(e^{-sT})
+ &=\zeta_T+E_{\rm pair}+J(s-\zeta_T)
+       +O_a\!\left(\frac{\log(T+1)}T\right),\\
+J(u)&=\min_{0\le x\le1}\{2I_c(x)+2(u-I_p(x))_+\}.
+\end{aligned}
+\tag{113.2}
+$$
+The error constant depends only on the fixed parameter $a$, uniformly
+over $1\le B\le T$, every arrangement of the block lengths and every
+$s\ge0$. Consequently, for any specified sequence with
+$B(T)/T\to\beta\in[0,1]$, putting $\zeta=\beta\log9$ gives the exact limit
+$$
+\lim_{T\to\infty}-\frac1T\log
+ \mathcal F_{{\rm lift},\mathcal S_T}(e^{-sT})
+ =\zeta+E_{\rm pair}+J(s-\zeta),\qquad s\ge0.
+\tag{113.3}
+$$
+Formula (113.2) also applies when $B(T)/T$ has no limit.
+
+Proof. The physical syntheses (112.20) have eigenvalues $r_BP_T(m)$
+on both sides and actual source $r_BR_T(m)$, with $r_B=9^{-B}$.
+Each of the $9^B$ endpoint sectors has the same mass. Thus their sum is
+exactly
+$$
+\mathcal F_{{\rm lift},\mathcal S}(q)
+ =r_B\sum_{m=-T}^TR_T(m)^2
+       \left(\frac q{2r_BP_T(m)+q}\right)^2.
+\tag{113.4}
+$$
+This rederives (112.22), including its prefactor. A length-one block
+still has nine masses $1/9$ by (112.19); hence this argument includes
+singletons and $B=T$ and uses the true blocks without seam resampling.
+
+For clarity, the type estimate (112.8) is uniform on the entire grid:
+$$
+\log P_{q,T}(m)=-TI_q(m/T)+O_q(\log(T+1)),\qquad |m|\le T.
+\tag{113.5}
+$$
+Indeed the step probabilities are $(q/2,q/2,1-q)$, all positive.
+Each feasible type has mass between $(T+1)^{-3}e^{-TD}$ and
+$e^{-TD}$, with at most $(T+1)^3$ types. Tilting, including the two
+endpoint limits, identifies the constrained continuous minimum with
+$I_q(m/T)$. For $m\ge0$ round $Tr_-$ down and set
+$n_+=n_-+m$, $n_0=T-2n_--m$; exchange the signs for $m<0$.
+The result is feasible and changes every count by at most two.
+The modulus of $v\log v$ on $[0,1]$, and the finite logarithms of the
+fixed step probabilities, change $TD$ by $O_q(\log(T+1))$ uniformly,
+even if a minimizing coordinate vanishes. This proves both bounds.
+
+For $q=e^{-sT}$ set $h=\log(2r_BP_T(m)/q)$. The elementary estimate
+$0\le\log(1+e^h)-h_+\le\log2$, together with the 1-Lipschitz map
+$v\mapsto v_+$, yields
+$$
+\log\left(\frac q{2r_BP_T(m)+q}\right)^2
+ =-2T(s-\zeta_T-I_p(m/T))_++O_p(\log(T+1)).
+\tag{113.6}
+$$
+The error is independent of $B,m,s$. Also
+$\log R_T(m)^2=-T(E_{\rm pair}+2I_c(m/T))+O_a(\log(T+1))$.
+For positive terms, the sum differs from its largest term by a factor
+between one and $2T+1$. Applying this to (113.4) gives (113.2) first
+with the minimum over the integer grid. The same entropy modulus gives
+$|I_q(x)-I_q(y)|=O_q(\delta\log(e/\delta))$ for $|x-y|\le\delta$:
+to increase the mean, move mass from $-1$ or $0$ to $+1$ until the
+required change is reached, and reverse the direction to decrease it.
+At most $\delta$ mass moves, since each move changes its step by at
+least one. Apply this to a minimizing distribution in each direction
+and use the entropy modulus. Thus rounding $x$
+to the grid changes the objective by $O_a(\log(T+1)/T)$, uniformly in
+$u=s-\zeta_T$. Symmetry permits $0\le x\le1$.
+Finally $J$ is 2-Lipschitz in $u$, since every function minimized in
+(113.2) is. This proves (113.3) for every $B/T$ limit, including both
+endpoints, without assuming a rate of convergence for $B/T$. $\square$
+
+**Proposition 113.2 (Closed formula and the endpoint branch).**
+Put $L_p=I_p(1)=\log(2/p)=\log200$. The function in (113.2) is
+$$
+J(u)=\begin{cases}
+0,&u\le0,\\
+2I_c(x_u),&0<u<L_p,\quad I_p(x_u)=u,\quad 0<x_u<1,\\
+2I_c(1)+2(u-L_p),&u\ge L_p.
+\end{cases}
+\tag{113.7}
+$$
+The inverse $x_u$ is unique. The formulas agree at $u=0$ and $u=L_p$.
+In particular the full exponent in (113.3) is
+$\zeta+E_{\rm pair}$ for $s\le\zeta$, and exactly $2s-\zeta$ for
+$s\ge\zeta+\log200$.
+
+Proof. For $0<q<1$, the tilted mean is
+$\mu_q(t)=q\sinh t/(1-q+q\cosh t)$. It increases strictly in $t$,
+maps $(0,\infty)$ onto $(0,1)$, and
+$\partial_q\mu_q(t)=\sinh t/(1-q+q\cosh t)^2>0$ for $t>0$.
+Therefore $I_c'(x)<I_p'(x)$ for $0<x<1$, while both derivatives are
+positive. If $0<u<L_p$, on $x<x_u$ the objective has derivative
+$2(I_c'-I_p')<0$; on $x>x_u$ its derivative is $2I_c'>0$.
+For $u\ge L_p$ it decreases up to the endpoint, and for $u\le0$
+its minimum is zero at $x=0$. Continuity gives both junctions.
+Since $I_c(1)=\log(2F/p)=L_p+\log F$, substitution proves the
+endpoint exponent $2s-\zeta$, including equality at the junction.
+$\square$
+
+**Corollary 113.3 (Dense physical failure and its scope).**
+For $\zeta<s<\zeta+L_p$, the exact exponent is strictly smaller than
+$E_{\rm pair}+s$ precisely when
+$I_p(x_{s-\zeta})>2I_c(x_{s-\zeta})$. If $F<1/2$ this holds on a
+positive interval immediately above $\zeta$. Whenever
+$\zeta<E_{\rm pair}$, that interval contains an $s$ with
+$0<s<E_{\rm pair}$. This includes positively dense segmentations.
+There is no strict failure for $s\le\zeta$; on the endpoint branch
+$s\ge\zeta+L_p$ it occurs exactly when $s-\zeta<E_{\rm pair}$.
+If $F\ge1/2$, the exponent is at least $E_{\rm pair}+s$ for every
+$\beta\in[0,1]$ and $s\ge0$. The collective Bayes/minimax exponent
+remains exactly $E_{\rm coll}$ of Theorem 112.3 for every segmentation.
+
+Proof. On the interior branch, subtracting $E_{\rm pair}+s$ gives
+$2I_c(x_u)-u$, where $u=s-\zeta$. Since
+$I_q''(0)=1/q$, one has
+$$
+I_p(x)-2I_c(x)=\frac{1-2F}{2p}x^2+o(x^2).
+\tag{113.8}
+$$
+This proves the strict local failure when $F<1/2$ and permits
+$0<u<E_{\rm pair}-\zeta$. The outer-branch comparisons follow by
+subtracting $E_{\rm pair}+s$ from the explicit exponents in
+Proposition 113.2. For $F\ge1/2$, the maximization in
+(112.9)–(112.11) gives $I_p(x)-2I_c(x)\le0$ on $[0,1]$.
+Hence every objective in (113.2) is at least $u$ for $u>0$:
+if $I_p(x)\ge u$ use $2I_c(x)\ge I_p(x)$, and otherwise use
+$2I_c(x)+2(u-I_p(x))\ge2u-I_p(x)>u$.
+For $u\le0$ use $J=0$. This also covers the endpoint branch.
+The testing identity is the exact common-ancilla identity (112.19),
+which has no restriction on $B$. $\square$
+
+### 113.1. Provenance and the original experiment
+
+The supplied [dense-segmentation-floor.txt](../../../replay/mps-dense-floor-113/dense-segmentation-floor.txt)
+provided the variational exponent and branch argument. This append
+audits that argument against the retained native statements and proofs
+of §112 at the fixed commit above, supplies the uniform finite-$T$
+form (113.2), and makes the endpoint simplification explicit. The
+[compact replay](../../../replay/mps-dense-floor-113/checks.py) checks
+exact coefficient and physical-mass identities and finite exponent
+comparisons; it does not replace the uniform analytic proof.
+
+These are statements about the new physical dimension-45 family of
+§112, with independent Haar priors on the two full circles. Formula
+(113.4) is the floor before the additional parity measurement of
+Proposition 112.8; its nonuniform parity-sector masses are not replaced
+by $9^{-B}$. No dense parity-floor formula is inferred here. The
+original three-state $M(W,\delta)$ with $r=1/75$, original masks,
+central and four extreme deletions, signed source, $g$ and priors
+remain distinct. Neither original W5 nor its positive-small-$s$ floor
+target is settled. The interval $0<s<E_{\rm pair}$ in Corollary 113.3
+refers to this new family's pair rate. No Lean, frozen coverage or
+external literature-priority claim is made.
+
+## 追加锚（本行以下为增补区）
