@@ -1,0 +1,497 @@
+POSITIVE REAL INJECTIVE MPS WITH IDENTICAL TRANSFER AND PARENT GAP,
+BUT A STRICT COLLECTIVE TESTING AND SMALL-FLOOR LOSS
+11 December 2026
+
+RESULT AND SCOPE
+
+We construct actual positive-real, length-one injective MPS of bond
+dimension 3. Every tensor in both frame classes has EXACTLY the same
+depolarizing transfer channel. Their two-site support-complement parent
+Hamiltonians have identical spectra and gap exactly 1. Nevertheless the
+optimal full-circle collective minimax exponent is strictly smaller than
+the least fixed-pair exponent. The exact exponent is computed below.
+The responsible source is in interior harmonic sectors above the actual
+pair ridge. This yields a strict E_pair+s floor failure at positive s
+that can be made arbitrarily small. Every deterministic segmentation is
+allowed; the floor conclusion uses B=o(T), with no B log T restriction.
+
+This is a same-transfer/same-parent-gap obstruction, in a new explicit
+physical MPS family. It is NOT a counterexample in the original d=3,
+r=1/75 transition family M(W,delta). Its W5 and positive-small-s problem
+remain open. No original angle, parity sector, cutoff, or prior is changed
+and then mislabeled as an original experiment. The extra physical factor
+in our tensors is essential and is specified in full.
+
+1. EXACT ANTECEDENTS AND WHAT THEY DO NOT ALREADY PROVE
+
+All Theory reads used Git objects at the requested fixed commit
+334b046c5e1e16858903e8624921d4f1c949d094 in
+/Users/macstudio/omega/trureturing-source-theories, without checkout
+mutation. All three complete volume hashes and the exact local inputs
+are checked by replay.py and retained in replay.json. At this pin the
+last numbered MPS section is 111. Continuation II has SHA-256
+fa4e531432f5f39348abda2c4e65f856f19e4a57c485ba328d0270745949ee72.
+
+The goal.json delivery entry names PR 1146, merge
+932f45733072b5bcb6d5e967d68369e893883c43, and published Theorem 111.1,
+Corollary 111.2, Theorem 111.3. Their exact antecedents include base
+sections 1,15,55; Continuation I sections 86,90-94,97; Continuation II
+sections 106-110. The supplied proof is
+next-frontiers-dec10/mps-source-weighted-band/proof.txt; the source-aware
+W1-W5 checkpoint is in
+petz-correlation-and-mps-band-dec10/mps-independent-audit/.
+
+Theorem 91.2 is an especially relevant earlier antecedent: adding shared
+onsite diagonal COMPLEX phases to the original edge tensors already
+gives a same-transfer, same-parent-gap testing separation and a small-s
+floor failure. It explicitly leaves the positive-real original problem
+open. Our result supplies a strictly positive REAL amplitude construction,
+an exact exponent and transition, and interior source-bearing bands.
+It still enlarges the physical family, here by a specified five-coordinate
+factor. It is not credited as the first general same-gap separation.
+
+For orientation, the ORIGINAL unresolved estimate uses every genuine
+supply (ell_b), every endpoint tuple z and one GLOBAL count-parity mask
+epsilon. In Definition 94.1, n=2m+epsilon, actual multiplicity N_z(n),
+stationary amplitude 3^(-B/2), and weight alpha_epsilon=(8/25)^|epsilon|
+are retained. The cutoff is n_delta=ceil(h(1+delta)T/18000), with the
+original four extreme deletions. Both O(2) orientations have mass 1/2,
+except that the duplicate alternative at h=1 is merged to mass 1.
+One frame is shared through ALL blocks under each hypothesis; the
+hypothesis priors are independent.
+
+With those literal syntheses, A_nu=W_0^*W_0, C_nu=W_h^*W_h,
+D_nu=W_0^*W_h, p=exp(-E_pair T), the original bands are
+
+ P_delta,nu,j = 1_{(2^(-j-1),2^(-j)] intersect (p,1]}(G_delta,nu),
+ Z_nu,j,l = ||P_0,nu,j D_nu P_h,nu,l||_F^2.                 (1)
+
+Equation (110.25) asks for max 2^min(j,l) Z <= exp(-E_pair T+o(T)),
+with one remainder uniform over original sectors/bands on each specified
+B=o(T) sequence. Equation (111.23) is its equivalent unprojected
+common-scale Wiener bound, retaining the actual complex signed D:
+
+ max_nu,m 2^(-m) ||(A_nu+2^(-m))^(-1/2)
+                    D_nu(C_nu+2^(-m))^(-1/2)||_F^2
+       <= exp(-E_pair T+o(T)).                              (2)
+
+Section 110's exponential normalized-Fourier defect is compensated in
+its source, and is not a physical exponent counterexample. Section 111
+controls positive common-seam convolutions and one finite nonempty-ridge
+sector, not the unrestricted inverse. In the six closed-block even-mask
+family it has the exact source-free orientation-odd reduction and three
+k mod 3 sectors; those do not apply to arbitrary original endpoints.
+No later MPS solution occurs in the inspected fixed volumes. This is a
+bounded repository check, not a literature-priority claim.
+
+The theorem below shows why length-one injectivity, strictly positive
+real path amplitudes, a fixed transfer mixing gap, and even an identical
+entire parent spectrum cannot by themselves imply (2) or its physical
+floor analogue. The obstruction is more restrictive than a generic Gram
+example: the following are actual normalized tensors and experiments.
+
+2. A STRICTLY POSITIVE REAL CIRCLE, WITH NO COMPLEX PHYSICAL FRAMES
+
+Fix p=1/100 and let
+
+             1/25 < a < 99/100.
+
+In the first three coordinates of R^5 put
+ e=(1,1,1)/sqrt(3), u=(1,-1,0)/sqrt(2), v=(1,1,-2)/sqrt(6).
+Let e_4,e_5 denote the remaining coordinate vectors, and define
+
+ x=(sqrt(a+91/100)+sqrt(99/100-a))/2,
+ y=(sqrt(a+91/100)-sqrt(99/100-a))/2,
+ c_0=(1/5)e+x e_4+y e_5,
+ c_1=(1/5)e+y e_4+x e_5,
+ psi_delta(theta)=c_delta+(1/10)(u cos(theta)+v sin(theta)).  (3)
+
+Here x>y>0, x^2+y^2=19/20, 2xy=a-1/25. Thus
+ ||c_delta||^2=99/100=1-p, <c_0,c_1>=a, ||psi||=1.
+Each of the first three coordinates is at least
+
+             1/(5sqrt(3))-sqrt(2/3)/10 > 0,                (4)
+
+and the other two are x,y. All physical amplitudes are real and
+strictly positive at EVERY angle. In particular this is not a physical
+phase-twist example with complex site amplitudes. Fourier coordinates
+below are only an analysis of these real vectors.
+
+Let U_theta rotate the u,v plane and fix its orthogonal complement.
+Then psi_delta(theta)=U_theta psi_delta(0). The two exact kernels are
+
+ <psi_delta(theta),psi_delta(phi)>=1-p+p cos(phi-theta),
+ <psi_0(theta),psi_1(phi)>=a+p cos(phi-theta).                (5)
+
+The cross kernel is everywhere positive since a>p. Its maximum is
+F=a+p<1. The two full circles are disjoint. The swap S of coordinates
+4 and 5 interchanges them and commutes with U_theta.
+
+For product tensors A_delta,theta^j=psi_delta(theta)_j, the fixed-pair
+pure-state Chernoff exponent per site is -2 log of the overlap. Therefore
+the least pair exponent is exactly
+
+                     E_pair=-2 log F.                     (6)
+
+The same angle is used on all sites and through all true blocks. The
+two hypothesis priors are independent Haar probabilities dtheta/(2pi).
+
+3. EVERY GLOBAL HARMONIC AND THE ACTUAL SOURCE
+
+For T sites write the literal Fourier expansion
+
+ psi_delta(theta)^(tensor T)=sum_{m=-T}^T v_delta,T,m e^(im theta).
+
+The one-site coefficient vectors are c_delta and the two common complex
+vectors (u-i v)/20, (u+i v)/20, of squared norms 1-p,p/2,p/2.
+They have charges 0,+1,-1 for the same physical unitary U_theta.
+Different TOTAL charges m are orthogonal; no per-block charge is read,
+conditioned upon, normalized, or resampled. In particular the Fourier
+expansion of a segmented supply convolves its block charges to this ONE
+global charge and gives exactly the same T-site vectors.
+
+Extracting the NEGATIVE first and positive second Fourier indices of
+(5)^T proves, for every m,n without omission,
+
+ <v_delta,T,m,v_delta,T,n>=1_{m=n} P_T(m),
+ <v_0,T,m,v_1,T,n>=1_{m=n} R_T(m),
+
+ P_T(m)=[z^m](1-p+(p/2)(z+z^(-1)))^T,
+ R_T(m)=[z^m](a+(p/2)(z+z^(-1)))^T.                        (7)
+
+All P_T(m),R_T(m) are positive and sum respectively to 1,F^T.
+Their positivity in THIS family is an exact coefficient identity, not
+an entrywise-absolute-value replacement for a signed physical source.
+All complex columns and both signs of m remain present. There is no
+original edge-count parity filter on the new five-coordinate factor.
+Its genuine symmetry sectors are precisely the total charges above.
+
+Let A_T,C_T be the two Haar mixtures. Their actual synthesis Grams
+are diag(P_T(m)); their cross source is diag(R_T(m)). Equivalently the
+physical eigenvectors are v_delta,T,m/sqrt(P_T(m)). For |m|<T,
+R_T(m)<P_T(m), since a<1-p and at least one allowed word uses a zero
+charge. Thus each interior joint 2-by-2 Gram is positive definite.
+The extremes m=+-T have R=P and an exact common vector. The obstruction
+below is in |m|/T=x_*<1 and does not rely on those extremes. Deleting
+any fixed number of extreme labels does not remove it.
+
+4. EXACT COLLECTIVE MINIMAX EXPONENT, INCLUDING ITS TRANSITION
+
+THEOREM A. For the normalized physical circles (3), all deterministic
+segmentations and all T, the equal-prior Haar Bayes error is
+
+ e_T=(1/2)sum_{m=-T}^T [P_T(m)-sqrt(P_T(m)^2-R_T(m)^2)].     (8)
+
+It also equals the minimum possible maximum classwise error over the
+two entire circles, allowing arbitrary collective POVMs. Moreover
+
+ lim_{T->infinity} -log(e_T)/T = E_coll = -log(f),
+
+ f = F^2                              if F>=1/2,
+ f = p/2+a^2/(1-2p)                    if F<1/2.            (9)
+
+In the second case E_coll<E_pair strictly, with the exact difference
+
+ f-F^2 = p(2a-(1-2p))^2/[2(1-2p)] > 0.                    (10)
+
+PROOF. Charges are orthogonal physical subspaces. In charge m the two
+states have equal unnormalized mass P_T(m) and overlap R_T(m)/P_T(m).
+Their Helstrom formula gives (8), including the common-vector extremes.
+For K_T=sum_m R_T(m)^2/(2P_T(m)), rationalizing the square root gives
+
+                         K_T/2 <= e_T <= K_T.              (11)
+
+The Haar mixtures commute with U_theta^(tensor T). Average a Helstrom
+effect over this compact group; it stays optimal and has constant
+conditional error along each class circle. Averaging also under
+M -> I-S^(tensor T) M S^(tensor T) makes the two conditional errors
+equal, preserving group invariance and Bayes optimality. It attains
+maximum classwise error e_T. Every minimax risk is at least this Haar
+Bayes risk, proving the exact minimax assertion. Operationally the POVM
+first measures total charge, then uses the two-vector Helstrom effect
+in that charge; a fair coin completes a zero difference subspace.
+
+Here is a uniform coefficient argument establishing the exponent rather
+than extrapolating finite examples. For q in (0,1), let
+
+ M_q(t)=1-q+q cosh t,
+ I_q(x)=sup_t {xt-log M_q(t)}, -1<=x<=1.
+
+The three-symbol method of types gives uniformly over all integers
+|m|<=T, for each fixed q,
+
+ log [z^m](1-q+(q/2)(z+z^-1))^T
+               = -T I_q(m/T)+O_q(log(T+1)).                (12)
+
+For completeness, a type (n_+,n_-,n_0) has n_+-n_-=m and weight between
+(T+1)^(-3) exp(-T D(r||q_step)) and exp(-T D(r||q_step)). There are at
+most (T+1)^3 types. Minimizing D on the continuous affine slice gives
+I_q(m/T), by exponential tilting, including endpoint limits. For m>=0
+round T r_- DOWN, set n_+=n_-+m and n_0=T-2n_--m. This is feasible and
+changes each count by at most two; for m<0 swap signs. The entropy
+modulus for this rounding is O(log(T+1)/T), and the linear log(q_step)
+term is O_q(1/T). This proves both bounds in (12), also at the edges.
+
+Set c=p/F. Then R_T(m)=F^T P_c,T(m). Applying (12) in (11), and summing
+the 2T+1 terms, shows that log K_T/T equals, up to O(log(T+1)/T),
+
+        2 log F + max_{-1<=x<=1} [I_p(x)-2I_c(x)].           (13)
+
+Continuity lets the grid maximum converge to the continuous maximum;
+indeed the same entropy modulus gives O(log(T+1)/T) error. We compute
+this maximum explicitly. By symmetry take x>=0. Write y=I_c'(x), so
+
+ x=p sinh(y)/(a+p cosh(y)).
+
+For x>0, comparing the p-tilted mean at 2y to this mean gives a
+difference with the sign of 2a cosh(y)-(1-2p). Consequently
+I_p'(x)-2I_c'(x) is positive BEFORE and negative AFTER
+
+ cosh(y_*)=(1-2p)/(2a),
+ x_*=p sqrt((1-2p)^2-4a^2)/(2a^2+p(1-2p)),                 (14)
+
+when F<1/2. When F>=1/2 it is nonpositive everywhere and the maximum
+is at x=0. This comparison follows directly by putting the two means
+over their positive denominators: their numerator is
+p sinh(y)[2a cosh(y)-(1-2p)].
+
+At the interior maximizing x_*, the Legendre linear terms cancel:
+
+ exp(2 log F+I_p(x_*)-2I_c(x_*))
+   = (a+p cosh y_*)^2/[1-p+p cosh(2y_*)]
+   = p/2+a^2/(1-2p).                                      (15)
+
+The boundary case gives F^2. Equations (11)-(15) prove (9)-(10), with
+log e_T=-E_coll T+O_a(log(T+1)). This is a full collective POVM result,
+not the exponent of a restricted per-site measurement. QED.
+
+5. ACTUAL ABOVE-RIDGE SOURCE, STRICT FLOOR FAILURE, ARBITRARILY SMALL s
+
+Assume F<1/2 and use (14). Define the fixed positive number
+
+ s_*=I_p(x_*)=2x_*y_*-log(1-p+p cosh(2y_*)).                (16)
+
+For m_T the nearest integer to x_*T, (12) gives
+
+ P_T(m_T)=exp(-s_*T+O(log(T+1))),
+ R_T(m_T)^2=exp(-(E_coll+s_*)T+O(log(T+1))).                (17)
+
+In particular the SAME signed source carrying the obstruction is
+retained; these are not source-free small eigenvalues.
+
+For the literal floor in the actual class eigenbases,
+
+ F_T(q)=sum_m R_T(m)^2 [q/(2P_T(m)+q)]^2,                  (18)
+
+take q=exp(-s_*T). By (17) its m_T term is at least
+exp(-(E_coll+s_*)T-O(log(T+1))). Thus whenever s_*<E_pair,
+
+ F_T(exp(-s_*T)) is NOT <= exp(-(E_pair+s_*)T+o(T)).         (19)
+
+This supplies a fixed-s strict failure, not a moving-s heuristic.
+It also supplies an original-style two-sided ridge/band certificate.
+Set p_T=exp(-E_pair T) and use the actual bands in (1) for THIS family.
+Let j_T be the band containing P_T(m_T). If s_*<E_pair, eventually
+P_T(m_T)>p_T on BOTH sides, and
+
+ 2^j_T Z_j_T,j_T >= R_T(m_T)^2/(2P_T(m_T))
+                 =exp(-E_coll T-O(log(T+1))).              (20)
+
+No assertion that a mere Rayleigh vector lies in a band is used:
+v_delta,T,m are literal physical eigenvectors. Similarly, at the
+common dyadic scale t=2^-j_T the actual Wiener score is at least
+R_T(m_T)^2/(8P_T(m_T)). This violates the rate-E_pair W5 analogue.
+The ridge p_T is exactly the pair ridge, not a diagnostic ridge.
+
+An explicit SMALL-s instance is a=12/25. All constants are exact:
+
+ F=49/100, f=2353/9800,
+ E_pair-E_coll=log(117650/117649)>0,
+ x_*=sqrt(97)/2353,
+ y_*=log((49+sqrt(97))/48),
+ s_*=2 sqrt(97)y_*/2353-log(115297/115200).
+
+Arb outward enclosures in the replay prove
+
+ 0.00086417 < s_* < 0.00086418 < E_pair,
+ 0.0000084998 < E_pair-E_coll < 0.0000084999.
+
+Moreover as a increases to 49/100 from below, x_*,y_*,s_* tend to zero,
+while (10) is strictly positive at every parameter before the limit.
+Thus for EVERY s_0>0 some fixed a in (12/25,49/100) has a failure (19)
+at a fixed 0<s_*<s_0. Physical positivity in (4), bond dimension and
+the parent gap below are uniform in this limit. The strict loss tends
+to zero but is nonzero for each chosen family. Since x_* also tends
+to zero, a counterexample can survive any prescribed positive linear
+central charge cutoff, by choosing a sufficiently close to 49/100.
+No original cutoff/deletion-error constants are borrowed for this claim.
+
+6. BOND-3 STATIONARY EDGE LIFT: IDENTICAL TRANSFER AND PARENT SPECTRUM
+
+THEOREM B. On the physical site R^5 tensor (C^3_out tensor C^3_in), set
+
+ T_delta,theta^(j,i,k) = (psi_delta(theta)_j/sqrt(3)) |i><k|,
+                   0<=i,k<3, 1<=j<=5.                    (21)
+
+These are normalized bond-3 tensors, injective already at length one:
+their matrices span M_3. Every nonzero matrix-unit coefficient is
+strictly positive real. Their transfer channel, for EVERY delta,theta,a,
+is exactly
+
+                    E(X)=Tr(X) I_3/3.                    (22)
+
+For any genuine stationary supply (ell_1,...,ell_B), the supplied state
+factorizes, after a fixed regrouping of physical factors, as
+
+ |psi_delta(theta)><psi_delta(theta)|^(tensor T)
+                          tensor tau_S,                  (23)
+
+where tau_S is independent of hypothesis and angle. On each true block
+tau has maximally mixed unpaired boundary halves and a maximally
+entangled state Omega=3^(-1/2)sum_i |i,i> on every internal seam.
+It has nine eigenvalues 1/9 for EVERY positive block length, including
+one. Thus tau_S has rank 9^B and all nonzero eigenvalues
+
+                         r_B=9^(-B).                     (24)
+
+The optimal errors, fixed-pair Chernoff exponents, and minimax identity
+in Theorem A are EXACTLY preserved for all segmentations, with no
+bound on B. For each fixed physical endpoint tuple z there is one
+normalized boundary/bond vector beta_z, and the actual synthesis is
+
+ W_delta,z[m]=3^(-B) v_delta,T,m tensor beta_z,
+ A_z=C_z=diag(r_B P_T(m)), D_z=diag(r_B R_T(m)).             (25)
+
+All 9^B true endpoint tuples are included. This comes from the actual
+path amplitude 3^(-(T+B)/2) times the positive psi site amplitudes;
+there is one initial stationary factor per TRUE block. There is no
+additional preparation or per-block angular prior at an internal cut.
+
+PROOF of the parent claim. The two-site support projector is
+
+ (|psi><psi|_t tensor |psi><psi|_(t+1)) tensor
+ (I_out,t tensor |Omega><Omega|_(in,t;out,t+1) tensor I_in,t+1).
+
+The parent is the sum of its complements, with unit coefficients.
+All one-site |psi><psi| commute with the parent. In their common
+all-one sector it is the sum of Bell-bond projector complements on
+disjoint virtual halves. This has gap exactly 1. In every other
+one-site-status sector, an incident seam is the identity and contributes
+at least 1; all remaining terms are positive. For chains of length at
+least two, open or periodic, this proves gap at least 1, attained by
+exciting one Bell bond in the all-one sector. A site unitary sending
+psi to any fixed reference vector conjugates every parent in the family
+to the same parent. Hence the ENTIRE spectra, not just gap bounds,
+are identical. The stationary endpoints do not change this argument.
+
+Equation (23) follows either from the tensor product construction or
+directly from the legal edge paths. A common trace-one ancillary state
+preserves trace distances and all binary optimal errors; measuring it
+cannot help. This proves the testing assertions. The block boundary
+description proves (24)-(25). QED.
+
+For the lifted family, the full source-band and floor statements remain
+explicit. Band eigenvalues are r_B P_T(m) in every endpoint sector;
+source entries are r_B R_T(m). Summing all endpoint sectors, the selected
+band contribution satisfies
+
+ sum_z 2^j Z_z,j,j >= R_T(m_T)^2/(2P_T(m_T)),               (26)
+
+where j is the actual band of r_B P_T(m_T). In one endpoint sector the
+right side has the factor r_B, which is exp(-o(T)) when B=o(T).
+Also the original physical floor of the lifted states is EXACTLY
+
+ F_lift,S(q)=r_B sum_m R_T(m)^2
+                         [q/(2r_B P_T(m)+q)]^2.           (27)
+
+For ANY specified B=o(T) supply sequence, (17), (24), and s_*<E_pair
+place these actual eigenvalues above p_T on BOTH sides. At fixed q
+=exp(-s_*T), the m_T term of (27) is at least
+exp(-(E_coll+s_*)T-o(T)). Thus the strict violation and source-bearing
+bands persist for every sparse segmentation. The o(T) may depend on
+that specified sequence; no remainder uniform over all sparse sequences
+is claimed. Dense supplies still have exactly Theorem A's testing risk;
+(27), rather than an extrapolated sparse floor exponent, is their formula.
+
+One GLOBAL edge-count parity measurement on the fixed three-state edge
+factor is also allowed, without changing this obstruction. Keep ALL
+realizable (z,epsilon), and put
+
+ w_z,epsilon=3^(-(T+B)) sum_{n mod 2=epsilon} N_z(n).
+
+This is the genuine unnormalized squared norm of the parity-projected
+uniform-edge vector. Its sum over all endpoints and masks is one. The
+same nine-bit parity memory crosses every true block. There are at most
+512*9^B such sectors; none is normalized as an experimental state. In
+each nonzero sector (25) becomes A=C=diag(w_z,epsilon P_T(m)) and
+D=diag(w_z,epsilon R_T(m)). Measuring this common ancillary factor
+preserves the exact Bayes/minimax errors. For B=o(T), at least one of
+these actual sector masses is >=1/(512*9^B)=exp(-o(T)); its literal
+above-ridge bands alone give (20), and its floor term alone gives (19),
+with o(T) losses. All other nonnegative sectors remain included. These
+are actual edge-count masks of the NEW fixed edge factor; the original
+Definition 94.1 weights alpha_epsilon and its deletion estimates are
+not substituted for these physical masses. The replay additionally
+constructs the global-even sector of one T=40 four-block supply with a
+shared-memory legal-path DP, including a singleton block.
+
+7. ACTUAL DOWNSTREAM OBJECTS AND THE BOUNDARY FOR THE ORIGINAL ANCHOR
+
+Testing: the POVM in Theorem A is an explicit optimal collective test,
+and (8)-(10) give its exact exponent and a sharp transition at F=1/2.
+Its failure to achieve E_pair occurs despite identical primitive transfer
+channels and identical parent spectra. The source amplification is the
+interior common harmonic in (17), not a diagonal-Gram surrogate or an
+empty above-ridge fixture.
+
+Tensor networks: (21) is a length-one injective bond-3 matrix-unit tensor
+with the actual stationary blocks and free-boundary masses (24). Thus
+the obstruction is already present after adding a common fixed-point
+edge MPS. Mixing, local positivity and a uniform parent gap cannot serve
+as a stand-alone substitute for the original signed source-band estimate.
+
+Reversible dynamics: for each positive psi, put pi(j)=psi_j^2. The
+one-site heat-bath generator Lf(j)=sum_k pi(k)f(k)-f(j) has gap exactly
+1 and detailed balance. Conjugation by diag(sqrt(pi)) identifies -L
+with I-|psi><psi|. Its product chain and the pair-resampling version
+identify the corresponding projector parents on the product factor.
+These are concrete reversible laws with identical relaxation spectra
+throughout the parameter circles, while their coherent amplitude
+experiments have the testing transition (9). The conditional mean
+generator concerns classical relaxation; it does not identify that
+classical observation experiment with the coherent POVM experiment.
+
+For the ORIGINAL M(W,delta) problem, (1)-(2) still require its exact
+signed D, original global masks, and true segmentation, including its
+four extreme and linear central deletions. Neither our continuous
+orthogonal symmetry nor its diagonal charge Gram is present there:
+the original six-block model only has the stated discrete C3 reduction
+and the closed-block reversal. No change to original E_pair, g, priors,
+or parent-gap guarantee is asserted. The new result excludes a proof
+using injectivity/positivity/transfer mixing/parent gap alone. Additional
+geometry of those original transition amplitudes must do the work.
+
+8. EXACT REPLAY AND PROVENANCE BOUNDARY
+
+Run: python3 -B replay.py
+
+The replay checks the fixed source bytes and goal delivery, exact rational
+circle/charge identities, normalization and cross-kernel constants,
+type coefficients by two independent finite expansions, strict interior
+joint positivity, actual dyadic bands and the pair ridge. It gives a
+rational finite lower certificate at a=1/20, T=40, retaining the actual
+source above BOTH pair ridges and all terms of the selected band.
+Arb balls check the small-s constants at a=12/25 and a sequence approaching
+49/100. The asymptotic theorem is proved in sections 4-6, not inferred
+from these finite checks. No floating eigensolver, dependency installation,
+Lean run, official acceptance, or external-review consensus is claimed.
+
+This is repo-derived continuation in its question and source-aware
+formulation. The positive real five-coordinate construction, exact
+collective exponent/transition, arbitrarily small-s obstruction and
+identical-transfer bond-3 lift are the result proved here. No external
+literature-priority assertion is made.
+
+Only this requested directory was written. No worktree, repository
+mutation, publication, download or disposable build was created. Proof,
+replay and its certificate are retained as durable research evidence.

@@ -1,0 +1,26 @@
+**Lemma 112.1 (The positive real circles).** The vectors in (112.1) have
+unit norm and every coordinate is strictly positive at every angle. With
+$F=a+p<1$, their exact kernels are
+$$
+\begin{aligned}
+\langle\psi_\delta(\theta),\psi_\delta(\phi)\rangle
+ &=1-p+p\cos(\phi-\theta),\\
+\langle\psi_0(\theta),\psi_1(\phi)\rangle
+ &=a+p\cos(\phi-\theta)>0.
+\end{aligned}
+\tag{112.2}
+$$
+The least fixed-pair pure-state Chernoff exponent per site is
+$E_{\rm pair}=-2\log F>0$.
+
+Proof. Direct calculation gives $x>y>0$, $x^2+y^2=19/20$,
+$2xy=a-1/25$, $\|c_\delta\|^2=99/100$, and
+$\langle c_0,c_1\rangle=a$. The first three coordinates are at least
+$1/(5\sqrt3)-\sqrt{2/3}/10>0$, and the other two are $x,y$.
+Orthogonality of $e,u,v$ gives the norm and kernels. The maximum cross
+overlap is $F$, attained at equal angles, and the pure-state Chernoff
+coefficient is the squared overlap. The swap $S$ of coordinates 4 and 5
+exchanges the circles and commutes with rotation $U_\theta$ of the $u,v$
+plane. In particular these are real physical frames; the complex Fourier
+coordinates used next are analytical coordinates. $\square$
+

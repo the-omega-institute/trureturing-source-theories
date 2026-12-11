@@ -1,0 +1,49 @@
+**Theorem 112.2 (Every harmonic and the collective minimax experiment).**
+The within-class synthesis Grams are $\operatorname{diag}P_T(m)$ and the
+actual cross source is $\operatorname{diag}R_T(m)$, with all labels
+$-T\le m\le T$ retained. The equal-prior Haar Bayes error equals the
+minimum possible maximum classwise error over both full circles and is
+$$
+e_T=\frac12\sum_{m=-T}^T
+       \bigl(P_T(m)-\sqrt{P_T(m)^2-R_T(m)^2}\bigr).
+\tag{112.4}
+$$
+For $K_T=\sum_mR_T(m)^2/(2P_T(m))$ one has $K_T/2\le e_T\le K_T$.
+These statements hold at every $T$ and every deterministic segmentation.
+
+Proof. The one-site coefficients are $c_\delta,(u-iv)/20,(u+iv)/20$,
+with squared norms $1-p,p/2,p/2$ and charges $0,+1,-1$. Distinct total
+charges are orthogonal under the same physical unitary $U_\theta$.
+Taking the negative first and positive second Fourier indices of the
+two kernels in (112.2) gives, for every $m,n$,
+$$
+\langle v_{\delta,T,m},v_{\delta,T,n}\rangle
+ =\mathbf1_{m=n}P_T(m),\qquad
+\langle v_{0,T,m},v_{1,T,n}\rangle
+ =\mathbf1_{m=n}R_T(m).
+\tag{112.5}
+$$
+All coefficients are positive, $\sum_mP_T(m)=1$ and $\sum_mR_T(m)=F^T$.
+For $|m|<T$ there is a contributing word with a zero charge, so
+$0<R_T(m)<P_T(m)$ and the joint two-column Gram is positive definite.
+For $m=\pm T$ there is an exact common vector and $R_T(m)=P_T(m)$.
+There is no discarded sign or replacement of an actual signed source by
+its entrywise absolute value. The positivity here follows from the exact
+physical coefficient identity. Segmented Fourier expansion convolves
+block charges to this single total charge; it introduces no separate
+block measurement or new prior.
+
+Each charge is a binary pure-state comparison of equal unnormalized mass
+$P_T(m)$ and normalized overlap $R_T(m)/P_T(m)$. Its Helstrom formula is
+(112.4). Rationalizing the square root proves the two bounds involving
+$K_T$, including the common-vector extremes. Average a Helstrom effect
+over $U_\theta^{\otimes T}$; its error becomes constant on each circle and
+Bayes optimality is preserved. Further average under
+$M\mapsto I-S^{\otimes T}MS^{\otimes T}$. The two classwise errors are then
+equal, while group invariance and optimality remain. The resulting test
+attains maximum classwise error $e_T$. Any minimax error is at least this
+Haar Bayes error. Operationally one measures total charge and then the
+two-vector Helstrom effect, completing a zero-difference space by a fair
+coin. This proves the collective, rather than a restricted receiver,
+statement. $\square$
+

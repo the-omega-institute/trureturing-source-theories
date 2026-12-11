@@ -1,0 +1,8 @@
+### 112.4. Nonempty physical bands and arbitrarily small positive floors
+
+Let $F<1/2$ and put
+$$
+s_* = I_p(x_*)=2x_*y_*-\log(1-p+p\cosh(2y_*))>0.
+\tag{112.12}
+$$
+

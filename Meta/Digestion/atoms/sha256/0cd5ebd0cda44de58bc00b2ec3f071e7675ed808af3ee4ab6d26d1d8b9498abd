@@ -1,0 +1,23 @@
+**Proposition 112.8 (One actual global edge-count parity memory).**
+A genuine global nine-bit edge-count parity measurement on the common
+edge factor also preserves the Bayes/minimax identity and a strict
+source-band and small-floor obstruction for every $B=o(T)$ sequence.
+Keep every realizable endpoint and mask and use its actual mass
+$$
+w_{z,\epsilon}=3^{-(T+B)}\sum_{n\bmod2=\epsilon}N_z(n).
+\tag{112.25}
+$$
+In each nonzero sector $A=C=\operatorname{diag}(w_{z,\epsilon}P_T(m))$
+and $D=\operatorname{diag}(w_{z,\epsilon}R_T(m))$.
+
+Proof. Projecting a uniform legal edge vector onto its count parity
+gives exactly (112.25). The same memory passes through every true
+block; the sector is never normalized as an experiment. The masses
+sum to one, and there are at most $512\cdot9^B$ sectors. The measurement
+acts only on a common ancillary state, hence preserves all testing
+identities. At least one actual mass is at least
+$1/(512\cdot9^B)=e^{-o(T)}$. Using that sector in the preceding band
+and floor proofs loses only $e^{-o(T)}$. Every other nonnegative sector
+is retained. These are masks of the new fixed edge factor, not the
+original Definition 94.1 weights or its deletion estimates. $\square$
+

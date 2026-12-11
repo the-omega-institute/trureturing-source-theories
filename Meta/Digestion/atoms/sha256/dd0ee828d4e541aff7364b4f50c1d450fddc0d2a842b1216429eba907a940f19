@@ -1,0 +1,28 @@
+**Corollary 112.5 (Exact small-$s$ witnesses).** At $a=12/25$,
+$$
+\begin{aligned}
+F&=49/100,& f&=2353/9800,&
+E_{\rm pair}-E_{\rm coll}&=\log(117650/117649),\\
+x_*&=\sqrt{97}/2353,&
+y_*&=\log((49+\sqrt{97})/48),\\
+s_*&=2\sqrt{97}\,y_*/2353-\log(115297/115200).
+\end{aligned}
+\tag{112.16}
+$$
+In particular
+$0.00086417<s_*<0.00086418<E_{\rm pair}$ and
+$0.0000084998<E_{\rm pair}-E_{\rm coll}<0.0000084999$.
+For every $s_0>0$ there is a fixed $a\in(12/25,49/100)$ for which
+Theorem 112.4 fails at a fixed $0<s_*<s_0$.
+
+Proof. Substitute in (112.10)–(112.12); the displayed decimal inequalities
+have outward Arb enclosures in the exact replay and an independent check
+using these radicals. As $a\uparrow49/100$ from below, $x_*,y_*,s_*\to0$,
+whereas (112.7) stays strictly positive at each parameter before the
+limit. Also $E_{\rm pair}\to2\log2>0$. This proves the quantifier with
+fixed positive $s_*$ for each chosen family. The loss tends to zero
+but is nonzero in each such family. Since $x_*\to0$, it can also survive
+any prescribed positive linear central charge cutoff by choosing $a$
+close enough to $49/100$. This uses no original cutoff or deletion-error
+constants. $\square$
+

@@ -1,0 +1,35 @@
+**Theorem 112.7 (Every sparse segmentation retains the obstruction).**
+For the lifted states the exact physical floor is
+$$
+\mathcal F_{{\rm lift},\mathcal S}(q)
+ =r_B\sum_mR_T(m)^2
+       \left(\frac q{2r_BP_T(m)+q}\right)^2.
+\tag{112.22}
+$$
+Fix $a$ with $F<1/2$, $s_*<E_{\rm pair}$, and any specified supply
+sequence with $B=o(T)$. The witness from Theorem 112.4 lies above
+$p_T=e^{-E_{\rm pair}T}$ on both actual spectra, and
+$$
+\mathcal F_{{\rm lift},\mathcal S}(e^{-s_*T})
+ \ge e^{-(E_{\rm coll}+s_*)T-o(T)}.
+\tag{112.23}
+$$
+The actual lifted source-band and Wiener targets at rate $E_{\rm pair}$
+also fail. No $B\log T=o(T)$ hypothesis is required.
+
+Proof. In each endpoint sector the eigenvalues and source are
+$r_BP_T(m)$ and $r_BR_T(m)$; summing over all $1/r_B$ endpoint sectors
+gives (112.22). At $m_T$, (112.13) and $r_B=e^{-o(T)}$ give
+$r_BP_T(m_T)>p_T$ eventually. At fixed $q=e^{-s_*T}$ the floor factor
+has only $e^{-o(T)}$ loss, proving (112.23). For the actual band $j$
+of $r_BP_T(m_T)$,
+$$
+\sum_z2^j Z_{z,j,j}\ge\frac{R_T(m_T)^2}{2P_T(m_T)}.
+\tag{112.24}
+$$
+One endpoint alone loses the factor $r_B=e^{-o(T)}$. The Wiener lower
+bound is analogous. Remainders may depend on the specified sparse
+sequence; uniformity over all sparse sequences is not asserted. For
+dense supplies (112.22) remains the exact formula, and the testing
+identity remains exact; no sparse floor rate is extrapolated. $\square$
+
