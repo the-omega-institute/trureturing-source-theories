@@ -1,0 +1,45 @@
+{
+  "theory_pin": "c13819a851b589e65a6fff633c57f36d07c76b61",
+  "sources": {
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md": {
+      "git_blob": "2b39306ce3449245115148726339fbd413cea6dd",
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194"
+    },
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md": {
+      "git_blob": "040e7aefc485259592f0cccf95b40df6da96a968",
+      "sha256": "69cffa99d8feda376fef8e04eec765dfbeb1986283807d54818c8a3ee0c2fb15"
+    }
+  },
+  "original": {
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "abstract": "https://arxiv.org/abs/2603.21449",
+    "latest_version_observed": "v1",
+    "retrieved_date": "2026-12-11",
+    "html_sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "abstract_sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0"
+  },
+  "section": 210,
+  "credit": {
+    "author": "Supplied mixed-mathematics/renewal-theorem.txt and replay.py; preserved exactly.",
+    "root_review": "Supplied root-audit.txt; preserved exactly.",
+    "publication": "Independent serial proof audit; standalone literal physical-matrix replay; native append and intake."
+  },
+  "scope": "Original eleven-edge mixed family only; optimized limiting values and eventual attainment. Dense every-word deterministic-score obstruction retained. General primitive Q6.1/Q6.2 and a general no-mixing theorem not settled. Ordinary proof and exact certificates, pending Lean/kernel formalization.",
+  "reproduce": [
+    "python3 -B author/replay.py seam",
+    "python3 -B author/replay.py positive",
+    "python3 -B independent/check.py"
+  ],
+  "author_reruns_byte_identical": true,
+  "artifacts": {
+    "author/positive.jsonl": "e9bde7427ef1ac52faf22640290e061c6299b535079fd6c776220526cdf4dd68",
+    "author/renewal-theorem.txt": "b7a0b04abbc0e990aab25713efd9f50d9a79284c228b5eb5cfd8549ee7417311",
+    "author/replay.py": "e6d3581bc50e715c1cd8eb5b9af495826633c3343d4362180825b6588925e023",
+    "author/root-audit.txt": "0fa0b9c4478c74a29dab0d6f55609ff032d4ac451ce4b1c4a0394782b03bd88b",
+    "author/seam.jsonl": "d5bcc8f426b6f0197460805aa924cddd4d5b9c7829667ae9f4841ce242819664",
+    "independent/audit.txt": "46a7f13285ff8da2b46c2e37730b5c2cceb642b3d71df834eb29ad45a6a06420",
+    "independent/check.py": "bee40692b601f322ab33c273890e1806eebe8dcf63b00d040e5104dc4172f5e9",
+    "independent/results.json": "e7d0a69709d245ddf69438760bb18eaf47999b77fa66fde746576e7bd1def913",
+    "source-pin.json": "860bab592deaef4d400fda36ecac92dd2edc5e6423fd7753813a25d5ea48d2b2"
+  }
+}

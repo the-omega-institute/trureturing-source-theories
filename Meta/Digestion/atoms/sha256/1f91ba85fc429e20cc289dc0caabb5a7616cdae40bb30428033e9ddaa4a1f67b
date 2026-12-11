@@ -1,0 +1,79 @@
+**Theorem 210.1 (Exact mixed-quadrant renewal algorithm).** Keep precisely
+§208.1's eleven Alice edges, all nine Bob transitions, duration one for
+every physical edge, preparation charge $10$, and loop cost $-1$. Write
+
+$$
+0<r<t<1,\qquad t\notin\mathbb Q,\qquad 0<b<1,\qquad
+\theta_X=t,\quad r_X=r,\quad \theta_Y=b,\quad r_Y=b+a,\quad a\ge0.
+$$
+
+At represented inputs in $K=\mathbb Q(\sqrt2)$ with its positive real
+embedding, a terminating exact algorithm computes the original value
+$V\in K$, an eventually periodic actual Alice word attaining $V$, and
+comparison with every closed threshold $z\in K$, including equality.
+For each independently prescribed or free Alice/Bob start, with both
+terminals free, $H_n=nV+O(1)$ at every physical horizon. The implicit
+constant depends on the fixed input, uniformly over the finitely many
+start conventions. The same limiting value holds in the six-edge core.
+
+Let $p_X$ be the maximum cycle mean of the complete X-only pair graph
+from the boundary seed $(0,0,1)$; one graph edge represents two physical
+edges. For $0\le a<1$ set
+
+$$
+\begin{aligned}
+N&=\left\lceil(1-a)/b\right\rceil,\quad s_k=\min(kb,1-a),\\
+d_k&=\tfrac13-\max(1-b-s_k,a),\\
+p_Y&=-b/3+\max\left(0,\max_{0\le k\le N}\frac{d_k}{k+1}\right),\\
+p&=\max(p_X,p_Y),\quad c=p+b/3,\quad D=(1-b)/3-a-p.
+\end{aligned}
+\tag{210.1}
+$$
+
+If $c=0$ or $D\le0$, then $V=p/2$. Otherwise $c,D>0$ and the finite
+graph in §210.3, with counter $0\le j\le J=\lfloor D/c\rfloor$, has
+maximum cycle mean $q$ and
+
+$$
+V=\tfrac12\max(p,q),\qquad J\le N.
+\tag{210.2}
+$$
+
+In particular the entire closed slab $1/3\le a<1$ has the direct value
+$\frac12\max(p_X,-b/3)$. For $a\ge1$ the direct value is
+$\frac12\max(p_X,1-a-b/3)$, agreeing at $a=1$. The general construction
+optimizes mixed renewal cycles; it does not assume that a pure axis wins.
+No algorithm for arbitrary primitive graph pairs is asserted.
+
+For completeness the literal matrices are recalled here. In local indices
+$(0,\mathrm{active},\mathrm{parked})$ put
+
+$$
+M_{u,v}(h)_{ij}=
+\begin{pmatrix}0&\min(1,1-h)&1\\-\max(0,-h)&0&1\\0&-v&0\end{pmatrix}_{ij}
++(-h,2h,-h)_j/3,\qquad h\in\{u,u-1\}.
+$$
+
+For X use $(u,v)=(t,r)$; for Y use $(b,b+a)$ and exchange indices $1,2$
+in both rows and columns, including the shifts. Retain
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+The four critical edges go $A\to B$, $R:B\to A$, and $L:A\to A$.
+The other five $A\to B$ edges are the four matrices obtained by replacing
+$-v$ by $1$ and subtracting $10$, and $U_I=R-10$. Alice's original/core
+adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$
+and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$;
+their squares and Bob's adjacency are positive.
+
+Use the conditional row recursion
+$T_e(S)_j=\min_i(S_i+M_e(i,j))$ and terminal score $\min_jT_w(S)_j$.
+The initial row is zero for free Bob start, or one zero and two infinities
+for a prescribed start. This is the minimum over whole responding walks,
+by splitting at the last physical edge. It supplies Alice no Bob endpoint
+observation. A return preserves the minimum and yields
+$s\mathbf1+(0,x,y)$ with $0\le x,y\le1$; the loop gives
+$(\min S-1)\mathbf1$. These are the literal identities of §206.1.
+

@@ -1,0 +1,74 @@
+[
+  {
+    "a": [
+      "0",
+      "0"
+    ],
+    "layer_sizes": [
+      13,
+      27,
+      37,
+      50,
+      63,
+      77,
+      90,
+      104,
+      117,
+      129
+    ],
+    "vertices": 707,
+    "edges": 2699,
+    "potential_rounds": 9,
+    "all_arc_inequalities_verified": true,
+    "actual_X_boundary_vertices": 7,
+    "actual_X_upper": [
+      "7/15",
+      "-1/3"
+    ],
+    "Y_saturation_length": 10,
+    "J": 9,
+    "physical_value": [
+      "7/120",
+      "-1/24"
+    ],
+    "first_row_checks": 24,
+    "closed_contact_checks": 36,
+    "whole_20_edge_endpoint_inequalities": 9
+  },
+  {
+    "a": [
+      "-1/100",
+      "1/100"
+    ],
+    "layer_sizes": [
+      13,
+      32,
+      53,
+      80,
+      111,
+      149,
+      196,
+      250,
+      308,
+      384
+    ],
+    "vertices": 1576,
+    "edges": 5920,
+    "potential_rounds": 9,
+    "all_arc_inequalities_verified": true,
+    "actual_X_boundary_vertices": 7,
+    "actual_X_upper": [
+      "7/15",
+      "-1/3"
+    ],
+    "Y_saturation_length": 10,
+    "J": 9,
+    "physical_value": [
+      "353/6000",
+      "-253/6000"
+    ],
+    "first_row_checks": 24,
+    "closed_contact_checks": 36,
+    "whole_20_edge_endpoint_inequalities": 9
+  }
+]

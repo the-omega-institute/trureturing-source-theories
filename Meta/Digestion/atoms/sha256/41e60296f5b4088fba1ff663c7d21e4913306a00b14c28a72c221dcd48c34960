@@ -1,0 +1,18 @@
+## 210. Effective renewal optimization on the entire mixed quadrant
+
+This append uses the immutable Theory revision
+`c13819a851b589e65a6fff633c57f36d07c76b61`, including literal §§206–209.
+It extends their sufficient finite-state and exact-value regions to the
+whole mixed quadrant below. The finite object constructed here preserves
+the optimized limiting value. Dense actual rows and the deterministic
+all-word score obstructions of §208 remain compatible with this result.
+
+The original game and question are due to Tom Meyerovitch and Aidan Young,
+*Rationality and computability of the covering radius for sofic shifts*,
+[arXiv:2603.21449v1, §4](https://arxiv.org/html/2603.21449v1#S4.E6) and
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1).
+A fresh abstract and v1 HTML read on 11 December 2026 found only v1
+(submitted 22 March 2026, 23:37:47 UTC). We use the displayed game formula:
+Alice chooses her whole walk in $H$ before Bob chooses his whole response
+in $G$. The adjacent prose's $H/H$ typo does not change that convention.
+
